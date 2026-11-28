@@ -13804,3 +13804,17 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   s odkazem na smazanou paměť) přegeneroval balík, ale nenasadil se. Rozdíl proti v111 = dva komentáře, chování ani prompt beze změny.
 - **Provedl:** CODE-tune, `supabase functions deploy claude-proxy` → v112; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): žádný.
+
+## 2026-11-28 (4) — Pre-push: posun větve nebo serveru během smoke už nevede k druhému kolu; hook pošle otestovaný commit sám
+
+- **Proč:** owner 2026-11-28 „zjisti, proč commit a push trvají neskutečně dlouho“, k rozboru CODE-tune „8. ano“. Když během ~2 min
+  smoke jiná session commitla do sdílené větve main nebo pushla, brána push zastavila („pusť push znovu“) a druhý push pustil celý smoke
+  znovu — navíc nad cizím commitem, který s pushem nesouvisí. CODE-tune toho dne: 2 ze 4 pushů dvě kola; V4 čekal minuty.
+- **Co:** `hooks/pre-push.py` při posunu pošle na server přesně otestovaný commit (`git push <remote> <sha>:<větev>`, sha místo jména,
+  takže HTTPS nepodstrčí novější commit); vnořený push projde bránou a smoke přeskočí (commit je zapsaný jako prošlý). Hlášení
+  „✅ HOTOVO … Push NEOPAKUJ“ a seznam commitů, které přibyly — odejdou pushem toho, kdo je udělal. Druhé kolo zůstává jen u
+  non-fast-forward (server má práci, kterou lokálně nemáš). Při pádu smoke hook vypíše commity v pushi s autory (cizí vada se pozná hned).
+- **Ověřeno:** `scripts/utils/test_prepush.py` (zkušební repo, 6 případů) 6/6; stará verze hooku v témže testu 3/6. Přenos lokální,
+  ne HTTPS.
+- **Zbývá:** vadný commit jiné lane ve sdílené větvi dál zastaví push všem, kdo commitnou nad ním (lineární historie) — hook teď jen řekne čí.
+- Affected doc(s): žádný — popis brány je v hlavičce `hooks/pre-push.py`.
