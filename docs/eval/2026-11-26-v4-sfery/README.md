@@ -37,7 +37,8 @@ runa dne: [zdroj-gemini-runa-dne-architektura.md](konzultace/zdroj-gemini-runa-d
 (kritika + návrh, jak V4 třídit) · na rozbor v2 × V4 (2026-11-28): [zdroj-gemini-odpoved-4.md](konzultace/zdroj-gemini-odpoved-4.md) →
 [odpoved-4-rozbor.md](konzultace/odpoved-4-rozbor.md) · na pokračování obrazu a záměnu: [zdroj-gemini-odpoved-5.md](konzultace/zdroj-gemini-odpoved-5.md)
 → [odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md) · na plán testů: [zdroj-gemini-odpoved-6.md](konzultace/zdroj-gemini-odpoved-6.md) →
-[odpoved-6-rozbor.md](konzultace/odpoved-6-rozbor.md).
+[odpoved-6-rozbor.md](konzultace/odpoved-6-rozbor.md) · [zdroj-gemini-odpoved-7.md](konzultace/zdroj-gemini-odpoved-7.md) →
+[odpoved-7-rozbor.md](konzultace/odpoved-7-rozbor.md).
 
 ## Co dál
 1. ✅ Odpověď Gemini na kostru (kolo 3) uložena a rozebrána. Další kolo: opravit sféry proti ownerovým popisům (rozbor oddíl 8).

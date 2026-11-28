@@ -9,9 +9,13 @@ ve v2, takže můžeme mít určité předpoklady.“*
 ## 0. Jak se testuje (platí pro všechny testy)
 1. **Zadání produkční cestou:** lab skládá zadání V4 z funkcí v2 (charakter, jádro, tvary konce, NO COLD READING) přes `vm`, nové kusy vedle
    (kostra 2.33). Každé zadání se před během vytiskne a projde hlídačem slov S01–S15.
-2. **Model:** chování na změnu zadání se testuje **na produkčním modelu přes API** (`gpt-6-sol`; paměť naklady-testovani, výjimka 2 —
-   subagent produkční chování nenapodobí). Každý test dostane číslo pokusu v `docs/kostra/pokusy.json` (P22…) a **počet volání schvaluješ
-   ty** před během; napřed malý pilot.
+2. **První testy tady, bez API** ✅ (owner 2026-11-28: *„z testování máš vědět, jak máme psát, aby to sol řekl správně. Takže první testy
+   určitě tady bez volání API“*). Čtení píše session: zadání produkční cestou, každé čtení **čerstvý subagent-pisatel** jen se zadáním
+   (bez kontextu session; do zadání *„You do not know today's date or the season“* — paměť naklady-testovani). Zadání se píše podle toho,
+   co víme o solu (S01–S15, RUNAR_DESIGN „Slova“), aby se slova, která sol vysloví, do testu vůbec nedostala.
+   **Hranice:** pisatel není sol — produkční vady dřív nenapodobil (📏 Raidho 0/3 proti produkci 4/4). Testy tady proto vyberou **znění
+   a stavbu**; ozvěny slov z pokynu a formule, které dělá jen sol, ukáže až ověření přes API. To přijde **až nad vítězi** a jen s tvým ano
+   k počtu volání (číslo pokusu v `docs/kostra/pokusy.json`, P22…).
 3. **Soudci (předplacení, subagenti):** tvrzení o člověku (M5, kalibrovaný 20/20 a 19/20) · **nese význam téhle runy** (nový soudce, runu
    zná a má tvůj popis; DECISIONS 2026-11-28 (1)) — před prvním použitím ho kalibruju na sadě se známou odpovědí, jako v2 (P11).
 4. **Stroj:** doslovný úsek z obrazu · vlastní slova modelu · „you“ · slovo emoce · opakovaný začátek a stejná konstrukce na stejném místě
@@ -24,24 +28,27 @@ P09, druhá strana P16, P17, P20). **Obraz** = jedna věta z banky v2 (směr 2.2
 Nové obrazy V4 nejsou podmínkou prvních testů. **Sféra** v prvních testech = slovo významu obrazu (sféra je stránka runy — mapa bod 1).
 
 ## 1. Pořadí
-| # | test | rozhodne | API | závisí na |
+Sloupec „čtení“ = kolik čtení napíše pisatel tady (bez API). Ověření přes API přijde až nad vítězi (krok V níž).
+
+| # | test | rozhodne | čtení | závisí na |
 |---|---|---|---|---|
-| T0 | podklady bez modelu: zadání V4 vytištěné · třídění obrazů v2 pro prvních 5 run · kalibrace soudce „nese význam“ | z čeho testujeme | ne | — |
-| T1 | model + hotový obraz + charakter bez „you“ | jak zadání obraz drží a jestli drží 3. osoba | ~18 | T0 |
+| T0 | podklady bez modelu: zadání V4 vytištěné · třídění obrazů v2 pro prvních 5 run · kalibrace soudce „nese význam“ | z čeho testujeme | — | — |
+| T1 | hotový obraz + charakter bez „you“ | jak zadání obraz drží a jestli drží 3. osoba | ~18 | T0 |
 | T2 | **druhy pokračování věty 3** (jeden obraz, víc rozuzlení) | které druhy jdou do losu | ~36 | T1 |
 | T3 | **definiční věta** D1–D4 | jak má znít věta 2 | ~24 | T2 |
 | T4 | **emoce jako tón** (před tahem) | jestli emoce před tahem dává znatelný rozdíl | ~24 | T2, T3 |
-| T5 | islandština vítězných variant | co smí model v IS měnit | ~12 | T1–T4 |
-| T6 | celé čtení V4 vedle v2 + Ask | jde do produkce? | ~20 | T1–T5 |
+| V | **ověření vítězů T1–T4 na solu přes API** (malé n, tvoje ano) | jestli sol dělá totéž co pisatel (ozvěny, formule, „you“) | API ~12–20 | T1–T4 |
+| T5 | islandština vítězných variant | co smí model v IS měnit | ~12 | V |
+| T6 | celé čtení V4 vedle v2 + Ask | jde do produkce? | API ~20 | T1–T5, T7, T8 |
 
 **Doplněno 2026-11-28** (Gemini upozornil, že chybí; [konzultace/odpoved-6-rozbor.md](konzultace/odpoved-6-rozbor.md)) — větve, které musí
 projít **před T6**, jinak by do produkce šla jen část V4:
 
-| # | test | rozhodne | API | závisí na |
+| # | test | rozhodne | čtení | závisí na |
 |---|---|---|---|---|
 | T7 | **volné čtení bez sféry** + **Blank** (nemá sféry) | co člověk dostane, když sféru nevybere | ~12 | tvoje definice volného čtení (8a) · T2, T3 |
-| T8 | **názvy sfér** pro 5 run | táhnou? rozumí jim nováček? sféry téže runy se nepřekrývají (4M3)? | ne | sféry 5 run |
-| R1 | **runa dne → single** (most a volba sféry) | jestli věta runy dne pozve do single čtení | ne | runa dne ([runa-dne.md](runa-dne.md)) · T8 |
+| T8 | **názvy sfér** pro 5 run | táhnou? rozumí jim nováček? sféry téže runy se nepřekrývají (4M3)? | — | sféry 5 run |
+| R1 | **runa dne → single** (most a volba sféry) | jestli věta runy dne pozve do single čtení | — | runa dne ([runa-dne.md](runa-dne.md)) · T8 |
 
 **Land / Craft** vstupuje už v **T0**: při třídění obrazů v2 dostane každý obraz značku režimu (Land · Craft · jiné). Obraz s „jiné“ se do testů
 nebere, nebo se rozepíše; nové obrazy V4 se píšou rovnou v režimu.
@@ -105,6 +112,12 @@ oddíl 3). Pokračování = vítěz T2, pevně.
 - Humor ve zhruba 2–3 z 12 čtení s povolením 🔶 — 📏 lab v3 krok 38.
 **Měří:** slovo emoce · formule · tvoje slepé přiřazení řad. **n:** 3 runy × 4 (3 řady + bez) × 2 = 24.
 
+### V — ověření vítězů na solu (API)
+Vítězné znění z T1–T4 pošle lab na produkční model, malé n (~12–20), s tvým ano k počtu. **Proč:** předpovědi o ozvěnách slov z pokynu
+(S08, S12, S15) a o „you“ platí pro sol, pisatel je napodobit nemusí. **Měří:** totéž jako T1–T4 strojem; liší-li se sol od pisatele,
+platí sol a test se vrací ke znění. **Předpověď:** stavba vět vydrží, ozvěny slov z pokynu se u solu objeví víc než u pisatele 🔶
+(📏 Opus body 1–3 „Slova“ nedělá, sol ano).
+
 ### T5 — islandština
 Vítězné varianty T1–T4 islandsky (zadání psané islandsky od začátku, J7). **Předpověď:** chyby vzniknou hlavně tam, kde model mění hotový
 islandský obraz 🔶 (📏 dvě ze čtyř islandských vět od Gemini neprošly kontrolou). **Měří:** Greynir, is-vazba, kolik model z islandského obrazu
@@ -122,8 +135,11 @@ stav, jen bez oblasti a času. Blank: ve v2 má obrazy v bance i vlastní sáče
 **Co:** názvy sfér pro 5 run (Kenaz, Isa, Wunjo, Nauthiz, Ansuz mají pracovní návrhy; Raidho, Gebo, Hagalaz z testů). **Měří:** (a) soudce
 „nováček“ (nezná runy): z názvu řekne, co čeká, že dostane — sedí to na sféru? · (b) 4M3: sféry téže runy se nepřekrývají · (c) **ty:** který
 název táhne. Podobnost s jinou runou se neměří (DECISIONS 2026-11-28 (1)).
-**Předpověď:** názvy typu *Finding Direction* nováček pochopí, ale netáhnou; obrazové (*Stone Cairn*) táhnou, ale nováček neví, co dostane 🔶
-(z rozhovoru GPT 2026-11-27 — proto návrh dvojice směr + titulek obrazu).
+**Varianty názvu ve výběru sféry:** (1) jen směr (*Finding Direction*) · (2) směr + **podtitul napětí** o 3–5 slovech, který nic neprozradí
+(návrh Gemini 2026-11-28) · (3) obrazný název. **Titulek obrazu** (*Stone Cairn*) patří k obrazu, který se ukáže **až po** výběru — ve výběru
+sféry by obraz prozradil a sféru přilepil k jednomu obrazu (2.13; opraveno 2026-11-28, [konzultace/odpoved-7-rozbor.md](konzultace/odpoved-7-rozbor.md)).
+**Předpověď:** samotný směr nováček pochopí, ale netáhne; obrazný název táhne, ale nováček neví, co dostane 🔶 (rozhovor s GPT 2026-11-27);
+podtitul napětí je pokus mít obojí — netestováno.
 
 ### R1 — runa dne → single (most)
 Věta runy dne a přechod do výběru sféry. **Stroj ani soudce to nezměří** — jestli věta pozve dál, ukáže až chování lidí v appce (testeři),
@@ -138,5 +154,5 @@ Stejné runy, čtení V4 (vítězné volby) a v2 z produkce, naslepo. Plus Ask n
 3. Jestli emoce před tahem dává rozdíl, který člověk pozná (T4).
 
 ## 4. Co je potřeba od tebe
-Před T1: ano k počtům volání (T1 ~18) a ke třem runám. Ostatní otázky jsou v kostře 8a; ty, na kterých stojí nejbližší test, jsou 6 (druhy
-pokračování), 7 (definice) a 9 (pořadí).
+T0 a T1–T4 běží tady bez API (owner 2026-11-28). Ano k počtu volání až před krokem V. Ostatní otázky jsou v kostře 8a; ty, na kterých stojí
+nejbližší testy, jsou 6 (druhy pokračování), 7 (definice) a 17 (volné čtení).
