@@ -85,7 +85,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 | 4J5 | těžká runa nikdy útěchu (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) |
 | 4J6 | Rúnarův hlas: věcný, klidný, bez klišé |
 | 4J7 | islandština se píše islandsky od začátku a ověřuje nástroji (GreynirCorrect, korpus vazeb); nikdy překlad z angličtiny |
-| 4J8 | runa se nevysvětluje slovníkem; člověk se v obrazu pozná sám |
+| 4J8 | runa se nevysvětluje slovníkem; člověk se v obrazu pozná sám — ⚠️ 2026-11-28: jde proti tomu, co owner u v2 potvrdil (definiční věta), a zákaz definice v září 2026 vzal čtením význam (17 %); rozhodne test T3 ([plan-testu.md](plan-testu.md)) |
 | 4J9 | žádný terapeutický slovník (trauma, healing, inner child, mindset, blocks, toxic) |
 | 4J10 | nikdy všechno naráz: co člověk neotevřel, zůstává vidět jako možnost |
 
@@ -129,6 +129,8 @@ emoce (volitelná) → tah runy → volba sféry (nebo „Let the rune choose“
 | otvírá | Shifting · Hopeful · Light | půda v pohybu · první světlo · výdech |
 
 - Mimo devítku **Skip**. **Conflict** je situace s druhým → čip v Asku. 🔶 (devítku navrhl lab, Gemini doporučuje beze změny; owner neschválil)
+- ⚠️ **2026-11-27/28:** novější směr ownera (2.21, 2.34): emoce se modelu nepopisuje a **řídí tón** (skrytá věta tónu + tvar konce); test T4.
+  Odrážky níž o výběru varianty podle emoce jsou starší návrh labu a Gemini.
 - **Emoce vybírá variantu** obrazu podle řady, nepíše text 🔶. Smí vybrat i **kontrast** (přehlíženou stránku), nejen shodu 🔶.
 - **Emoce je přednost, ne filtr** 🔶 (2026-11-27): když člověk varianty své řady u téže sféry už četl, přijde nečtená varianta jiné řady
   (jinak by se počítadlo z 4.3 a výběr podle emoce popřely). Minimum na sféru: jedna varianta na řadu + jedna bez zabarvení (Skip) = 4.
@@ -138,7 +140,7 @@ emoce (volitelná) → tah runy → volba sféry (nebo „Let the rune choose“
   neukládají ani nevyhodnocují 🔶.
 
 ### 4.5 Ask (4K5, 4K6)
-- **Jediné místo, kde píše model** 🔶; smí oslovit „you“; bez rad; s hmotným obrazem runy.
+- ~~Jediné místo, kde píše model~~ — neplatí od 2.23 (model píše i věty 2–4 čtení). Ask smí oslovit „you“; bez rad; s hmotným obrazem runy 🔶.
 - Nabídka: 2 připravené otázky ke sféře (princip · stín) · čipy (v práci · s druhým člověkem · uvnitř · životní runa) · volná otázka s nápovědou
   podle runy.
 - Odpověď ukáže, **kde hledat**, ne co dělat.
@@ -217,7 +219,7 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 6 | **Druhy pokračování věty 3** (B1–B8) — které pustit do prvního testu? Gemini: dvě rozuzlení (B6) napřed | [pokracovani-obrazu.md](pokracovani-obrazu.md) oddíl 2 | bez odpovědi |
 | 7 | **Definiční věta D1–D7** (+ kombinace D2 + D7 od Gemini) — které cesty testovat? | pokracovani-obrazu.md oddíl 3; [konzultace/odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md) | owner *„stojí za hlubší prozkoumání“* (2.30); výběr bez odpovědi |
 | 8 | **Obecná osoba** (*someone who…*) proti konkrétní postavě ve větě 3 | pokracovani-obrazu.md oddíl 4 bod 2 | bez odpovědi |
-| 9 | **Pořadí testů:** 1 obraz × druhy pokračování (3 runy, bez „you“, bez úhlu) → definiční věta | pokracovani-obrazu.md oddíl 5 | Gemini souhlasí; owner bez odpovědi |
+| 9 | **Plán testů T0–T6** (runy Raidho, Gebo, Hagalaz; počty volání API) — ano? | [plan-testu.md](plan-testu.md) | předložen 2026-11-28 |
 | 10 | **Myšlenka ✦** — zůstává ve V4? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
 | 11 | **Pro kdy** (čas, INTENTION) — ve V4 vypustit? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
 | 12 | **Jméno člověka** ve čtení V4 (třetí osoba ho vylučuje)? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |

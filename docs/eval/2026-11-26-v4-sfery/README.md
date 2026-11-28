@@ -19,6 +19,7 @@ a ověřený obraz runy a sféry; model jen v Asku (zatím návrh). Vzniklo z ro
 | [emoce-ve-cteni-resers.md](emoce-ve-cteni-resers.md) | kam emoce dosedá ve výkladu podle praxe a výzkumu (runy, tarot, astrologie, aplikace) |
 | [zasady-pusobeni.md](zasady-pusobeni.md) | co owner řekl s Gemini o tom, jak má Rúnar na člověka působit, a co Gemini navrhl |
 | [v4-v2-mapa.md](v4-v2-mapa.md) | co z V4 už máme ve v2 pod jiným jménem, co je opravdu nové |
+| [plan-testu.md](plan-testu.md) | plán testů single čtení T0–T6: co rozhodnou, předpověď z v2, jak se měří |
 | [pokracovani-obrazu.md](pokracovani-obrazu.md) | jeden obraz, víc pokračování (druhy věty 3), cesty definiční věty, co říká psychologie — návrhy k testu |
 | [v2-v4-rozbor.md](v2-v4-rozbor.md) | hlubší srovnání v2 × V4 (vrstvy zadání, věty, emoce, třídění obrazů v2, postup lab → kód) s návrhy |
 | [inventura-aspekty-sfery.md](inventura-aspekty-sfery.md) | které stránky run už má banka obrazů v2 (vodítko pro sféry; obrazy V4 jsou nové) |
