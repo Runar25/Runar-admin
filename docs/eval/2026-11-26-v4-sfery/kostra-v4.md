@@ -231,6 +231,11 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 14 | **Oblast** ve V4: čipy v Asku? (zbytek 4R2) | 4R2 | bez odpovědi |
 | 15 | **Počet variant** obrazu na sféru (= 4R5), **sféry runy dne jako jediný zdroj** (= 4R6), **kdo navrhne sféry 25 run** (= 4R8) | oddíl 8 | bez odpovědi |
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
+| 19 | **Výborné obrazy** pro 5 run — vybírá owner | [t0/vyber.md](t0/vyber.md) | bez odpovědi |
+| 20 | **Výpadek proudu** (Hagalaz, Kenaz) a **zastavené hodiny** (Isa): Current (zatím ne, 2.4), nebo běžný život? | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
+| 21 | Hagalaz **„in June“** — smí zůstat (měsíc nese špatnou chvíli), nebo přepsat? | odpoved-8-rozbor.md oddíl 2 | bez odpovědi |
+| 22 | Isa **potok pod ledem je slyšet** — útěcha (soudce), nebo tvůj popis („pod ledem může voda stále existovat“)? | odpoved-8-rozbor.md oddíl 2 | bez odpovědi |
+| 23 | **Spustit T1** tady bez API (18 čtení, dva soudci)? | [plan-testu.md](plan-testu.md) | bez odpovědi |
 | 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini
