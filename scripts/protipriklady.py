@@ -444,7 +444,7 @@ PRIPADY = [
  # ㊝ ukládání dokumentů (CODE-tune 2026-11-28): nový zdroj bez hlavičky · nový lab bez README · soukromá složka vypadla z .gitignore
  ('chyti', 'verify_ulozeni.js', 'docs/zdroje/2099-12-30-gpt-protipriklad.md', 'create', '', '# text od GPT bez hlavičky\n'),
  ('chyti', 'verify_ulozeni.js', 'docs/eval/2099-12-30-protipriklad/poznamky.md', 'create', '', '# lab bez README\n'),
- ('chyti', 'verify_ulozeni.js', '.gitignore', 'replace', '\nsoukrome/\n', '\n'),
+ ('chyti', 'verify_ulozeni.js', '.gitignore', 'regex', r'(?m)^soukrome/\r?\n', ''),   # regex: v čisté kopii má .gitignore konce řádků CRLF
  ('nesmi', 'verify_ulozeni.js', 'docs/zdroje/2099-12-30-gemini-protipriklad.md', 'create', '', '# x\nZdroj: Gemini\nDatum: 2099-12-30\nVyužito: zatím nic\n'),
 ]
 
