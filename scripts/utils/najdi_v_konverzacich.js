@@ -20,6 +20,31 @@ function soubory(dir, out = []) {
   return out;
 }
 
+// Řádky souboru od bajtu `od` po kusech 32 MB (2026-11-28, CODE-tune): fs.readFileSync(…, 'utf8') u přepisu nad ~512 MB vyhodí výjimku
+// (strop délky řetězce v Node) a hledání ho tiše přeskočilo — doloženo na přepisu CODE-tune 758 MB, nejdelší session nešla prohledat vůbec.
+// Vrací { radky, konec }: jen celé řádky; konec = bajt za posledním '\n' (rozepsaný poslední řádek přijde příště).
+function radkySouboru(soubor, od = 0, doBajtu = null) {
+  const fd = fs.openSync(soubor, 'r');
+  const radky = []; let pozice = od, zbytek = Buffer.alloc(0), konec = od;
+  const velikost = doBajtu == null ? fs.fstatSync(fd).size : doBajtu;
+  try {
+    const KUS = 32 * 1024 * 1024;
+    while (pozice < velikost) {
+      const buf = Buffer.alloc(Math.min(KUS, velikost - pozice));
+      const n = fs.readSync(fd, buf, 0, buf.length, pozice);
+      if (n <= 0) break;
+      pozice += n;
+      const data = zbytek.length ? Buffer.concat([zbytek, buf.slice(0, n)]) : buf.slice(0, n);
+      const posl = data.lastIndexOf(0x0a);
+      if (posl < 0) { zbytek = data; continue; }
+      for (const l of data.slice(0, posl).toString('utf8').split('\n')) radky.push(l);
+      konec = pozice - (data.length - posl - 1);
+      zbytek = data.slice(posl + 1);
+    }
+  } finally { fs.closeSync(fd); }
+  return { radky, konec };
+}
+
 function text(c, nastroje) {
   if (typeof c === 'string') return [{ druh: 'řeč', t: c }];
   if (!Array.isArray(c)) return [];
@@ -64,9 +89,9 @@ function zpravaZRadku(line, soubor) {
 function hledej(dotaz, opt) {
   const q = norm(dotaz), qRaw = String(dotaz).toLowerCase(), nalezy = [];
   for (const { soubor, zdroj } of opt.prepisy) {
-    let data; try { data = fs.readFileSync(soubor, 'utf8'); } catch (_) { continue; }
+    let radky; try { radky = radkySouboru(soubor).radky; } catch (_) { continue; }
     const sid = path.basename(soubor, '.jsonl').slice(0, 8);
-    for (const line of data.split('\n')) {
+    for (const line of radky) {
       if (!line) continue;
       const lo = line.toLowerCase();
       if (!lo.includes(qRaw) && !norm(line).includes(q)) continue;
@@ -166,4 +191,4 @@ if (require.main === module) {
     for (const x of r.slice(0, max)) console.log('\n' + (x.cas || '?').slice(0, 16).replace('T', ' ') + ' · ' + x.zdroj + ' ' + x.sid + ' · ' + x.kdo + (x.druh !== 'řeč' ? ' (' + x.druh + ')' : '') + '\n  …' + x.ukazka + '…');
   } finally { if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
 }
-module.exports = { hledej, zpravaZRadku, text, vsechnyPrepisy, norm };
+module.exports = { hledej, zpravaZRadku, text, vsechnyPrepisy, norm, radkySouboru };

@@ -15,7 +15,7 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const K = require('./najdi_v_konverzacich.js');
 
-const VERZE = 3;   // 3 = 2026-11-28 přesnější rozlišení owner × systém (najdi_v_konverzacich.js)   // změna tvaru záznamu nebo pravidel klasifikace → rejstřík se postaví znovu
+const VERZE = 4;   // 4 = 2026-11-28 čtení po kusech (přepisy nad 512 MB dřív chyběly);   // 3 = 2026-11-28 přesnější rozlišení owner × systém (najdi_v_konverzacich.js)   // změna tvaru záznamu nebo pravidel klasifikace → rejstřík se postaví znovu
 const VYCHOZI = path.join(os.homedir(), 'runar-eval', 'rejstrik', 'owner.json');
 // Bloky, které do zprávy ownera přidává prostředí, ne owner (připomínky, kontext IDE) — do rejstříku nepatří.
 const CIZI_BLOK = /^\s*<(system-reminder|ide_|local-command|command-|task-notification)/;
@@ -24,15 +24,10 @@ function textOwnera(m) {
   return K.text(m.content, false).map((x) => x.t).filter((t) => t && !CIZI_BLOK.test(t)).join('\n').trim();
 }
 
+// Po kusech přes najdi_v_konverzacich.radkySouboru — přepis nad ~512 MB se jako jeden řetězec načíst nedá (2026-11-28: 758 MB přepis chyběl).
 function prectiOd(soubor, od, velikost) {
-  const fd = fs.openSync(soubor, 'r');
-  try {
-    const buf = Buffer.alloc(velikost - od);
-    fs.readSync(fd, buf, 0, buf.length, od);
-    const konec = buf.lastIndexOf(0x0a);   // jen celé řádky; rozepsaný poslední řádek přijde příště
-    if (konec < 0) return { radky: [], novyOd: od };
-    return { radky: buf.slice(0, konec).toString('utf8').split('\n'), novyOd: od + konec + 1 };
-  } finally { fs.closeSync(fd); }
+  const r = K.radkySouboru(soubor, od, velikost);
+  return { radky: r.radky, novyOd: r.konec };
 }
 
 function aktualizuj(opt = {}) {
