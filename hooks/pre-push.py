@@ -45,6 +45,15 @@
 # druhý push počká, a když mu mezitím první odnese commity na server nebo týž commit otestuje, skončí bez dalšího smoke. Zámek starší
 # než 30 min nebo po mrtvém procesu se přebírá. (2) CELÝ výpis smoke jde do souboru a vady (řádky s ❌) se vypíšou znovu úplně na konci
 # — kdo si výstup pushe zkrátí (`| tail`), přišel o to, CO spadlo (CODE-read toho dne: „2 problémy“, ale které, už nešlo zjistit).
+#
+# 2026-11-28 (CODE-read, owner „8. ano“ přes CODE-tune: „zjisti, proč commit a push trvají neskutečně dlouho“): druhé kolo smoke.
+# Když během ~2 min smoke jiná session commitne (sdílená větev main se posune) nebo pushne, hook dřív push zastavil a řekl „pusť znovu“
+# — a druhý push pak testoval CELÝ smoke znovu, navíc nad cizím commitem, který mu nepatří (CODE-tune 2026-11-28: 2 ze 4 pushů dvě
+# kola; V4 čekal minuty). Otestovaný commit přitom byl v pořádku. Proto hook teď pošle na server PŘESNĚ otestovaný commit sám
+# (`git push <remote> <sha>:<větev>` — sha, ne jméno větve, takže HTTPS nemůže podstrčit novější commit; vnořený push projde touto
+# branou a smoke přeskočí, protože commit je zapsaný jako prošlý). Nový cizí commit zůstane lokálně a odejde pushem toho, kdo ho udělal.
+# Druhé kolo zůstává jen tam, kde je nutné: server má práci, kterou lokálně nemáš (non-fast-forward). A když smoke spadne, hook vypíše
+# commity v pushi s autory — vadný commit jiné lane se pozná hned a neopravuje se za ni.
 import atexit, os, shutil, subprocess, sys, tempfile, time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -202,6 +211,35 @@ if vetve:
         print('[pre-push] OK')
         sys.exit(0)
 
+def commity_v_pushi():
+    """Commity zaklad..cil jako „hash autor: předmět“ (pro výpis, kdo co do pushe přinesl)."""
+    rozsah = (zaklad + '..' + cil) if zaklad else ('-20', cil)
+    a = ['log', '--format=%h %an: %s'] + ([rozsah] if isinstance(rozsah, str) else list(rozsah))
+    return [l[:110] for l in git(*a).stdout.splitlines() if l.strip()]
+
+def posli_otestovane(proc):
+    """Pošle na server přesně otestované commity (sha, ne jméno větve); vrátí True, když to prošlo.
+    Vnořený push jde přes tuhle bránu znovu — commit je zapsaný jako prošlý, smoke se nepustí. Jen jedna úroveň vnoření."""
+    if os.environ.get('RUNAR_PREPUSH_VNORENY'):
+        return False
+    env = dict(os.environ, RUNAR_PREPUSH_VNORENY='1')
+    print('\n[pre-push] ' + proc + ' — posílám otestovaný commit ' + cil[:7] + ' sám (přesně ten, který prošel)…')
+    sys.stdout.flush()
+    for _lok, sha, _cekano, vzd in vetve:
+        try:
+            q = git('push', REMOTE, sha + ':' + vzd, env=env, timeout=600)
+        except Exception as e:
+            print('  push selhal: ' + str(e))
+            return False
+        if q.returncode != 0:
+            print('  push selhal:')
+            print('\n'.join('     ' + l for l in ((q.stdout or '') + (q.stderr or '')).splitlines()[-8:]))
+            return False
+        for l in ((q.stdout or '') + (q.stderr or '')).splitlines():
+            if l.startswith('[pre-push]'):
+                print('  (vnořený push) ' + l[len('[pre-push] '):])
+    return True
+
 def zapsat_proslo():
     try:
         with open(PROSLO, 'w', encoding='utf-8') as f:
@@ -275,26 +313,41 @@ if not ok:
     print('\n[pre-push] CO SPADLO (celý výpis: ' + LOG.replace('\\', '/') + '):')
     for v in (globals().get('VADY') or ['(žádný řádek s ❌ — čti celý výpis)']):
         print('  ' + v)
+    _c = commity_v_pushi()
+    if _c:
+        print('\n[pre-push] V pushi jsou tyto commity (sdílená větev nese i cizí) — spadlo-li to na commitu jiné lane, napiš jí a neopravuj za ni:')
+        for l in _c[:15]:
+            print('  ' + l)
     print('\n[pre-push] ZABLOKOVÁNO — smoke neprošel. Oprav to, nebo `git push --no-verify`.')
     sys.exit(1)
-posunute = []
+zapsat_proslo()   # commit prošel — platí i tehdy, když se mezitím posunula větev nebo server
+posunute, nove = [], []
 for ref, sha, _cekano, _vzd in vetve:
     ted = git('rev-parse', '--verify', '-q', ref).stdout.strip()
     if ted and ted != sha:
-        posunute.append(ref + ': otestován ' + sha[:7] + ', teď ' + ted[:7])
-if posunute:
-    print('\n[pre-push] ZABLOKOVÁNO — během kontroly přibyl commit, který smoke neviděl (' + '; '.join(posunute) + ').')
-    print('  Přes HTTPS by na server odešel ten NOVÝ commit, neotestovaný. Pusť push znovu — otestuje se aktuální stav.')
-    sys.exit(1)
-zapsat_proslo()
+        posunute.append(ref.replace('refs/heads/', '') + ': otestován ' + sha[:7] + ', teď ' + ted[:7])
+        nove += [l[:110] for l in git('log', '--format=%h %an: %s', sha + '..' + ted).stdout.splitlines() if l.strip()]
 _nahore, _posun, _ff = server_ma(vetve)
 if _nahore:
     uz_nahore('Během kontroly')
-if _posun:
-    print('\n[pre-push] ZASTAVENO — během kontroly pushla jiná session (' + '; '.join(_posun) + ').')
-    if _ff:
-        print('  Server by push odmítl („cannot lock ref“). Pusť push znovu — server je předek tvého commitu a ten už prošel, smoke se přeskočí.')
-    else:
-        print('  Server by push odmítl. Na serveru je práce, kterou nemáš: `git pull`, pak push znovu (nový commit projde smoke znovu).')
+if posunute or _posun:
+    proc = ('během kontroly přibyl commit (' + '; '.join(posunute) + ')') if posunute else ''
+    if _posun:
+        proc += (' a ' if proc else '') + 'během kontroly pushla jiná session (' + '; '.join(_posun) + ')'
+    if not _ff:
+        print('\n[pre-push] ZASTAVENO — ' + proc + '.')
+        print('  Na serveru je práce, kterou nemáš: `git pull`, pak push znovu (nový stav projde smoke znovu).')
+        sys.exit(1)
+    if posli_otestovane(proc):
+        print('\n[pre-push] ✅ HOTOVO — otestovaný commit ' + cil[:7] + ' je na serveru. Push NEOPAKUJ.')
+        if nove:
+            print('  Commity, které přibyly během kontroly, zůstaly lokálně a odejdou pushem toho, kdo je udělal (je-li některý tvůj, pushni ho):')
+            for l in nove[:10]:
+                print('    ' + l)
+        print('  Řádek „error: failed to push some refs“ pod tímhle je jen git, který hlásí zastavený původní push — přes HTTPS by poslal')
+        print('  jméno větve, tedy i neotestovaný nový commit. Tvoje práce je nahoře.')
+        sys.exit(1)
+    print('\n[pre-push] ZABLOKOVÁNO — ' + proc + ' a otestovaný commit se nepodařilo poslat samostatně.')
+    print('  Pusť push znovu' + (' — commit ' + cil[:7] + ' už prošel, a je-li pořád špičkou, smoke se přeskočí.' if not posunute else '.'))
     sys.exit(1)
 print('[pre-push] OK')
