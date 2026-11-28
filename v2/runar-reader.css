@@ -614,7 +614,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
    společný rozbalovač .xp-plus — v barvě textu (2026-10-22), srovnaný na inkoust textu. */
 .tn-compact .tn-text{margin:12px 0 0;}
 .tier-notice.curious .tn-btn{border-color:rgba(255,191,0,0.35);}
-/* ── ZÁVOJ ── (owner 2026-11-01, docs/inbox/2026-11-01-teasery.html): zamčená věc po klepnutí — jedna Rúnarova věta (.tn-text) a jedno
+/* ── ZÁVOJ ── (owner 2026-11-01, docs/nahledy/2026-11-01-teasery.html): zamčená věc po klepnutí — jedna Rúnarova věta (.tn-text) a jedno
    tlačítko (.tn-btn.btn-upgrade); staví zavoj() v runar-utils.js, rozzáří svíčka (rozsvit). Rámeček jako pozvánka (.tier-notice), ale zlatý
    a se zářem halo svíčky — ať je vidět, že se rozsvítil právě on, u místa, kde člověk klepl. */
 .zavoj{border:1px solid rgba(255,191,0,0.45);box-shadow:0 0 18px rgba(255,170,40,0.22);padding:14px 16px 16px;margin:14px 0 6px;text-align:center;}
@@ -632,7 +632,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 /* 2026-10-27: BEFORE WE BEGIN je rozbalovač rituálu — tlačítko bez vlastního vzhledu, vypadá jako dřív (vzor .guide-lbl). */
 button.card-lbl{background:none;border:0;padding:0;cursor:pointer;display:block;text-align:left;}
 button.card-lbl:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
-/* ── PAPÍR (owner 2026-10-30 nad náhledem docs/inbox/2026-10-30-papir.html: „papír super, svíčka super“; „before we begin se rozbalí na
+/* ── PAPÍR (owner 2026-10-30 nad náhledem docs/nahledy/2026-10-30-papir.html: „papír super, svíčka super“; „before we begin se rozbalí na
    papír stejně“): „How a reading works“ a BEFORE WE BEGIN. Zavřený = proužek s nadpisem a notou (drží místo v řádku); otevřený list leží
    NAD formulářem (nic neroztahuje), boky lehce natržené (tvar listu, bez zlatých okrajů — owner „oddeláme ty zlaté okraje“). Vlevo text,
    vpravo okraj pro svislou svíčku. Ovládá _papir* v runar-app.js, svíčku runar-svicka.js. */
@@ -913,7 +913,7 @@ input:autofill{filter:none;}
 /* 2026-10-20: text čtení 1.05em (16,8 px) → 1.1875em (19 px) — testeři IS „Letrið er of lítið“ (4910de7c, db5e2b38), owner.
    Totéž čtení životní runy a myšlenka ✦, ať je čtení všude stejně velké. */
 .out-txt{font-size:1.1875em;line-height:1.9;font-style:italic;color:var(--white);}
-/* Pírko Huginna před myšlenkou (2026-10-30, owner „udělej pírko“; náhled docs/inbox/2026-10-29-symbol-myslenky.html): tenká linka v barvě
+/* Pírko Huginna před myšlenkou (2026-10-30, owner „udělej pírko“; náhled docs/nahledy/2026-10-29-symbol-myslenky.html): tenká linka v barvě
    textu, jednou se snese a usadí; čtení i deník (myslenkaSvg v runar-utils.js). */
 .myslenka-pero{width:1.05em;height:1.05em;vertical-align:-0.14em;margin-right:.45em;fill:none;stroke:currentColor;stroke-width:1.5;
   stroke-linecap:round;stroke-linejoin:round;overflow:visible;}
@@ -1053,7 +1053,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 /* 2026-10-27: MY NAMES a SIGN OUT v nabídce pod jménem = položky menu (.sp-item) s odsazením nabídky */
 #auth-dropdown .sp-item{padding:12px 18px;}
 #dd-signout{border-top:1px solid rgba(46,74,112,0.3);}
-/* 2026-10-28 (owner, schválený návrh docs/inbox/2026-10-28-ucet-a-menu-navrh.html) — ikony menu 1,35 × text (jako „+“; hlášení 8bc29ee1:
+/* 2026-10-28 (owner, schválený návrh docs/nahledy/2026-10-28-ucet-a-menu-navrh.html) — ikony menu 1,35 × text (jako „+“; hlášení 8bc29ee1:
    „obálka je moc malá … mělo by to být viditelné cca velikosti písma“), kreslené linkou jako ikony záložek. */
 .sp-ik{display:inline-block;min-width:1.35em;font-size:1.35em;line-height:1;vertical-align:-.1em;margin-right:.4em;text-align:center;}
 .sp-item:has(> .sp-ik){padding-left:2.36em;text-indent:-2.36em;}

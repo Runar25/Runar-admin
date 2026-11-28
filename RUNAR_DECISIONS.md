@@ -7850,7 +7850,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Rozhodl:** KUKY 2026-09-30 *„cowork prý končí nebo co a máš všechno předávat code!“* (aplikace: „Tasks on this computer are being
   deprecated… From October 6, you won't be able to start new ones. For new work on this computer, use Claude Code.“).
 - **Co:** nové handoffy (úkoly, rešerše, obsahové audity) adresuje CODE-tune jiné CODE session; formát beze změny (`psáno proti commitu`,
-  `ZMĚNĚNO:`). Poslední výstup Coworku (rešerše soukromí OpenAI) převzat do `docs/inbox/2026-09-30-cowork-soukromi-openai.md`.
+  `ZMĚNĚNO:`). Poslední výstup Coworku (rešerše soukromí OpenAI) převzat do `docs/zdroje/2026-09-30-cowork-soukromi-openai.md`.
 - Affected doc(s): `CLAUDE.md` (sekce „N paralelních session“ — upozornění u Cowork lanes) — v tomto commitu.
 
 ## 2026-09-30 (10) — OPRAVA (9): Cowork NEKONČÍ — lanes platí beze změny
@@ -7864,7 +7864,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-09-30 (11) — Prompt životní runy bez roku narození (minimalizace údajů, v4.82)
 
-- **Rozhodl:** KUKY 2026-09-30 k otázce z rešerše soukromí (Q2, `docs/inbox/2026-09-30-cowork-soukromi-openai.md`): *„aha, tak to můžeme vynechat“*.
+- **Rozhodl:** KUKY 2026-09-30 k otázce z rešerše soukromí (Q2, `docs/zdroje/2026-09-30-cowork-soukromi-openai.md`): *„aha, tak to můžeme vynechat“*.
 - **Co:** řádek `BORN:` / `FÆDD/UR:` nese jen den a měsíc (*„15 6“* / *„15. 6.“*). Rok dál počítá islandský měsíc v appce (začátek léta se
   rok od roku posouvá — `icelandicMonthKey`); do promptu jde jen jméno měsíce. Důvod: čtení rok nepotřebuje a jel by k modelu do USA navíc
   (čl. 5 odst. 1 c GDPR).
@@ -9059,7 +9059,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
     pro sol), kterou dosud měl jen admin. Přepínač „Read with Opus 5 (test)“ (`opus_toggle`, jen admin) vrací Opus u všech volání.
   - Životní runa a rozbor jména na solu dosud neběžely. Jdou na sol taky: owner řekl „výhradně“ a souhlas testerů jmenuje Anthropic
     jen jako zálohu — kdyby šly na Claude i bez výpadku, text souhlasu by přestal platit. Admin je srovná přepínačem.
-  - Souhlas testerů `tcm_body` EN+IS = znění C z `docs/inbox/2026-09-30-navrh-textu-soukromi.md` (OpenAI čtení píše, Anthropic záloha,
+  - Souhlas testerů `tcm_body` EN+IS = znění C z `docs/zdroje/2026-09-30-navrh-textu-soukromi.md` (OpenAI čtení píše, Anthropic záloha,
     ElevenLabs hlas, vše USA; netrénují na tom, drží nejvýš 30 dní). `tester_consent_at` vynulován u 3 účtů, které souhlasily se
     starým zněním (owner 2026-09-30 „3. ano — v témže nasazení“; týž krok jako 2026-09-11 (8)).
   - `RUNAR_PROMPT_VERSION` → `v5.07-sol-pro-vsechny` (čtení před a po přepnutí se podle verze rozliší).
@@ -9129,7 +9129,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Co:** `v2/runar-privacy.html`, sekce 4 EN+IS (statická záloha v HTML i texty v JS — nesou TÝŽ text): Supabase *„What we store stays
   in the EEA“* · **OpenAI** (USA; co se posílá, u životní runy den a měsíc narození; netrénuje; drží nejvýš 30 dní, výjimky zákon
   a nahlášené zneužití) · Anthropic (USA; jen při výpadku OpenAI; maže do 30 dní) · věta o standardních smluvních doložkách EU ·
-  ElevenLabs (USA; jen když se pustí hlas). Znění = A z `docs/inbox/2026-09-30-navrh-textu-soukromi.md` + OpenAI. Při tom opraveny
+  ElevenLabs (USA; jen když se pustí hlas). Znění = A z `docs/zdroje/2026-09-30-navrh-textu-soukromi.md` + OpenAI. Při tom opraveny
   dvě islandské chyby na téže stránce: *„Engin gögn eru deilt“* → *„Engum gögnum er deilt“* (deila chce 3. pád), *„Lögmætur hagsmunir“*
   → *„Lögmætir hagsmunir“* (korpus 0 × 66). Datum stránky → říjen 2026.
 - **DPA:** nepodepisuje se. Text DPA (účinné 1. 1. 2026, ověřeno na openai.com 2026-10-09): *„supplements, and is incorporated into, the
@@ -11830,7 +11830,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Co:** Gestur = prázdný kámen (Blank) · Leitandi = plamen v kameni Isa · Vegfarandi = stezka B v kameni Othila · Ferðalangur = hory
   s ptákem v kameni Uruz. Kameny z `RUNE_SVGS` (bez run), symbol na středu skutečného obrysu kamene. Pohyb (plamen se chvěje, stezka
   se vlní, pták létá) jen u účtu „you are here“; bez animací v klidu. Záložky: klíček · tři kameny · pero · váček · jasan místo ✧ ✦ ◌ ◈.
-  Kresby: `docs/inbox/2026-10-19-symboly-uctu-a-zalozek.html`.
+  Kresby: `docs/nahledy/2026-10-19-symboly-uctu-a-zalozek.html`.
 - **Proč:** symboly jsou zastávky na cestě, ne stupně — kánon: Standard a Premium nejsou vyšší hodnost (`RUNAR_DESIGN.md` „Příběh uživatele“),
   proto žádné hvězdy, koruny ani počty čárek. Kámen je jazyk appky (§5 „kámen pro runy, které držíš“). Pohyb jen u jednoho kamene, jinak
   přestane ukazovat, kde člověk stojí.
@@ -11843,7 +11843,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   se ukážou až po klepnutí na zamčené pole — štítek té skupiny se rozzáří svíčkou C3 a rozsvítí se i tlačítko v pruhu. Menu návštěvníka
   bez nadpisu „Your account“ a s položkou přihlášení. Ostatní obrazovky (Kolekce, Deník, Životní runa, karta po tahu) mají po jedné pozvánce
   a zůstávají.
-- **Proč:** průchod appkou (`docs/inbox/2026-10-19-pruchod-appkou.md`) našel na obrazovce Spá čtyři pozvánky naráz a zamčené pole, které na
+- **Proč:** průchod appkou (`docs/zdroje/2026-10-19-pruchod-appkou.md`) našel na obrazovce Spá čtyři pozvánky naráz a zamčené pole, které na
   klepnutí nereaguje vůbec — návštěvník nepozná proč. Styl potvrzený týž den (2026-10-19 (7)): Rúnar ukazuje, nevnucuje; nápověda na
   vyžádání (NN/g, kontextová nápověda). Svíčka je týž jazyk jako helper „?“.
 - Affected doc(s): `RUNAR_BACKLOG.md` (Uvítání a navedení) — v témže commitu.
@@ -11905,7 +11905,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 - **Owner** 2026-10-20 (hlášení 116b643c, 0d5a0055, 89e4dc3f): *„to má být sjednocené a ne že jeden text se rozbaluje takhle a druhý jinak …
   Okna, text, font, barvy … musíš to mít někde speciálně napsané, abys to dodržoval? Tak to udělej.“*; k podkladu CODE-read
-  (`docs/inbox/2026-10-20-jednotny-vzhled.md`): *„můžeme to opravit celé a taky podle tebou navrhovaného řešení“*.
+  (`docs/zdroje/2026-10-20-jednotny-vzhled.md`): *„můžeme to opravit celé a taky podle tebou navrhovaného řešení“*.
 - **Co:** (1) **okna** — ✕ u každého, Esc a klik mimo zavřou každé okno (`OKNA_ZAVRI` v `runar-app.js`), kromě souhlasu testera (souhlas je
   podmínka); okno se jménem je `.modal` jako ostatní. (2) **tlačítka** — plné `.btn-full` (malé `.btn-full.small`, dřív 2× `.btn-gold`),
   obrysové jedna velikost (`.btn-upgrade` = `.btn-full.sec` = `.btn-half`). (3) **rozbalovač** — „+“ ZA textem, zlatý, otevřením se otočí na
@@ -11921,7 +11921,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-10-20 (4) — IS prompt: moderní jména světů, bez knižních obratů a kalků, nový úvod postavy, věta o dulspeki pryč
 
-- **Rozhodl:** owner 2026-10-20 k průchodu CODE-read (`docs/inbox/2026-10-20-is-prompt-pruchod.md`): *„7. ano předej. 8. ano. 9. vyndat.
+- **Rozhodl:** owner 2026-10-20 k průchodu CODE-read (`docs/zdroje/2026-10-20-is-prompt-pruchod.md`): *„7. ano předej. 8. ano. 9. vyndat.
   10. navrhni. 11. ano“*.
 - **Co:** (7) přepisy z průchodu — staroseverská jména světů Yggdrasilu (Ásgarðr 0× × Ásgarður 1 826×) na moderní, 16 knižních a jmenných
   míst, kalky, Ask „líka þótt“ (Greynir čte „líka“ jako sloveso) — vše ověřeno Greynirem a korpusem. (8) úvod `DEF_CHAR_IS.identity` bez
@@ -11956,7 +11956,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-10-20 (7) — Deník: pero zapíše do knihy; ikona Rune Reading = dva naše kameny s měnící se runou; UPGRADE v nabídce jako v menu
 
-- **Rozhodl:** owner 2026-10-20 k náhledu `docs/inbox/2026-10-20-kniha-pero-kameny-nahled.html`: *„3 pero“* · *„runa B ale ta co je naspod
+- **Rozhodl:** owner 2026-10-20 k náhledu `docs/nahledy/2026-10-20-kniha-pero-kameny-nahled.html`: *„3 pero“* · *„runa B ale ta co je naspod
   nesmí jít samozřejmě vidět celá a můžeme to udělat tak, že se runy uvnitř budou měnit? stačí jednou po spuštění appky … v tomhle
   případě může“* · *„upgrade your journey by mělo dělat to stejné co dělá v menu … stejný styl. už jsme to řešili“*.
 - **Co:** (1) při otevření deníku pero v záložce JOURNAL pohasne, rozsvítí se u knihy v nadpisu, 3 s píše tři řádky a vrátí se
@@ -11973,7 +11973,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Co:** záložka Rune Reading má zase ikonu tří vržených kamenů (`TAB_IKONY.reading`, DECISIONS 2026-10-19 (8)); dva naše kameny s losovanou
   runou (`_ikonaCteni`) pryč, důvod zůstal v komentáři u `_zalozka` (`runar-app.js`).
 - **Proč neprošla:** ve velikosti záložky (~17 px) obrys kamene i runa splynou a dva obdélníky přes sebe čte oko jako karty. Náhled
-  (`docs/inbox/2026-10-20-kniha-pero-kameny-nahled.html`) ukazoval zvětšeninu vedle skutečné velikosti — rozhodla skutečná velikost v appce.
+  (`docs/nahledy/2026-10-20-kniha-pero-kameny-nahled.html`) ukazoval zvětšeninu vedle skutečné velikosti — rozhodla skutečná velikost v appce.
   Návrat jen s jiným řešením čitelnosti (§21).
 - Affected doc(s): žádný jiný — (7) zůstává záznamem toho, co se zkusilo.
 
@@ -11992,8 +11992,8 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-10-21 (1) — BEFORE WE BEGIN: svíčka místo ✦, při otevření appky se rozzáří
 
-- **Rozhodl:** owner 2026-10-20/21 nad náhledy `docs/inbox/2026-10-20-before-we-begin-symbol-nahled.html` a
-  `docs/inbox/2026-10-21-svicka-lucerna-nahled.html`: *„before we begin by si také zasloužilo hezčí symbol“* → *„A a C“* → *„dej mi návrhy
+- **Rozhodl:** owner 2026-10-20/21 nad náhledy `docs/nahledy/2026-10-20-before-we-begin-symbol-nahled.html` a
+  `docs/nahledy/2026-10-21-svicka-lucerna-nahled.html`: *„before we begin by si také zasloužilo hezčí symbol“* → *„A a C“* → *„dej mi návrhy
   a já vyberu to lepší“* → *„A, při otevření okna ji rozzáříme. jako how a reading works.“*
 - **Co:** před BEFORE WE BEGIN / ÁÐUR EN VIÐ BYRJUM svíčka (A1 z náhledu, tenká linka jako ikony záložek) místo ✦; ✦ z `reader_card1_lbl`
   pryč. Jednou za načtení appky se rozzáří tou svíčkou jako „How a reading works“ (`window.rozsvit`) — až nadpis poprvé dojede na
@@ -12419,7 +12419,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - Affected doc(s): žádný.
 
 ## 2026-10-28 (2) — Účet v liště a menu podle schváleného návrhu: tužka, počet čtení v kolečku, RÚNAR = domů, Instagram a web v menu
-- **Rozhodl:** owner 2026-10-28 k návrhu `docs/inbox/2026-10-28-ucet-a-menu-navrh.html`: *„ano postav to, ale nabídka pod jménem — jméno je
+- **Rozhodl:** owner 2026-10-28 k návrhu `docs/nahledy/2026-10-28-ucet-a-menu-navrh.html`: *„ano postav to, ale nabídka pod jménem — jméno je
   opakování toho, co je v horní liště, a tu tužku jsem chtěl dát právě do té horní lišty, ale až po tom, co uživatel klikne na to jméno
   a lišta se rozbalí“* · *„jen tužka a nota“* (animované) · *„my journal tak asi být nemusí“*. Hlášení 8b554620, b026bd00, 8bc29ee1,
   fc708c38, e1c2ebdd, 228c8f1c, 85d5ea31, 366d49e4, b3118792, 025f5d2d, 912b92ad.
@@ -12571,7 +12571,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-10-30 (2) — Myšlenka na konci čtení: pírko Huginna místo ✦
 
-- **Rozhodl:** owner 2026-10-30 nad náhledem pěti návrhů (`docs/inbox/2026-10-29-symbol-myslenky.html`): *„12. huginn je moc dobrý nápad.
+- **Rozhodl:** owner 2026-10-30 nad náhledem pěti návrhů (`docs/nahledy/2026-10-29-symbol-myslenky.html`): *„12. huginn je moc dobrý nápad.
   udělej pírko“*. Huginn = Myšlenka v kánonu (`RUNAR_DESIGN.md`, „Huginn a Muninn“); jeho role upozornění („drip“) tím zůstává — pírko
   je jen značka myšlenky.
 - **Co:** kresba `myslenkaSvg()` (`v2/runar-utils.js`) před myšlenkou ve čtení i v deníku, tenká linka v barvě textu; při objevení se
@@ -12598,13 +12598,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Rozhodl:** owner 2026-10-30: *„chtěl bych vidět to pírko animované, jako by padalo. Takže padat ve vzduchu ze strany na stranu.
   Pomalu. 3 sec pravá, levá, pravá.“* · k Asku *„stejný jako čtení“* / *„zůstane jak je, svíčka je jen audio“* · k řádku návodu vlevo *„ok“*.
 - **Co:** `.myslenka-pero` (`v2/runar-reader.css`) — pád shora s houpáním, u krajů zpomalí a nakloní se po směru, dosedne před myšlenku;
-  nahrazuje snesení z (2). Bez animací stojí. Náhled `docs/inbox/2026-10-30-pirko-a-symboly.html` bere kresbu i CSS z appky.
+  nahrazuje snesení z (2). Bez animací stojí. Náhled `docs/nahledy/2026-10-30-pirko-a-symboly.html` bere kresbu i CSS z appky.
   Svíčka zůstává jen u zvuku (hlas, rituál, návod); čekání na čtení a Ask = pulzující ᚱ.
 - Affected doc(s): žádný jiný.
 
 ## 2026-10-30 (5) — Svitek před „How a reading works“, kadidlo před BEFORE WE BEGIN, tažená runa na zamčené obrazovce
 
-- **Rozhodl:** owner 2026-10-30 nad náhledem `docs/inbox/2026-10-30-pirko-a-symboly.html`: *„N3 — svitek, který se rozbalí“* · *„Z3 —
+- **Rozhodl:** owner 2026-10-30 nad náhledem `docs/nahledy/2026-10-30-pirko-a-symboly.html`: *„N3 — svitek, který se rozbalí“* · *„Z3 —
   svíčka kadidlo, to by šlo“* · k nápadu runy na zamčené obrazovce *„6. ok“* · k vibraci *„7. to už je moc“* (zamítnuto) · lucerna
   *„symbol je tak malý, že lucerna nejde poznat … třeba ji budeme moci použít větší někde jinde“*.
 - **Co:** (1) Před „How a reading works“ svitek; zavřený návod = svinutý, otevřením se list rozvine a objeví se řádky, zavřením se svine
@@ -12627,7 +12627,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-10-30 (7) — „How a reading works“ a BEFORE WE BEGIN jsou papír se svislou svíčkou; kadidlo K1 jednou vypustí kouř
 
-- **Rozhodl:** owner 2026-10-30 nad náhledem `docs/inbox/2026-10-30-papir.html` (šest kol): *„papír super. Svíčka super.“* ·
+- **Rozhodl:** owner 2026-10-30 nad náhledem `docs/nahledy/2026-10-30-papir.html` (šest kol): *„papír super. Svíčka super.“* ·
   *„before we begin se rozbalí na papír stejně“* · *„oddeláme ty zlaté okraje“* · *„insent kouř výborně“* · *„K1 je dobrý, dej to do
   appky, ale bez těch čárek nad tyčkou“* · dřív *„7. ano“* (smotaný papír = hlas utichne).
 - **Co:** (1) Oba nadpisy jsou PAPÍR: zavřený proužek s nadpisem (+) a notou drží místo v řádku; otevřený se rozvine dolů PŘES formulář
@@ -12688,7 +12688,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-10-31 (4) — Zbytek vad z průchodu appkou: okna appky čekají na volno, souhlas testera jednou, nový účet bez „0 spár eftir“
 
-- **Rozhodl:** owner 2026-10-31 *„napřed všechny vady. to co chybí pro spuštění počká“*; vady 2, 3, 7, 8 z `docs/inbox/2026-10-19-pruchod-appkou.md`.
+- **Rozhodl:** owner 2026-10-31 *„napřed všechny vady. to co chybí pro spuštění počká“*; vady 2, 3, 7, 8 z `docs/zdroje/2026-10-19-pruchod-appkou.md`.
 - **Co:** (2) Souhlas testera po ✕ vyskakoval při každém dalším načtení profilu (obnovení tokenu, po čtení) — teď jednou za načtení
   stránky, dál do dalšího přihlášení jako dřív. (3) Okna, která appka otevírá sama (jméno, souhlas testera), počkají, až nebude otevřené
   jiné okno — „Where to start“ na ně čekalo, obráceně ne. Ťuknutím otevřená úprava jména nečeká. (7) Nový účet: profil se četl dřív, než
@@ -12865,7 +12865,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-11-01 (11) — Jednotné teasery: závoj — co jde ovládat, jde ovládat do chvíle hodnoty, pak jedna věta a jedno tlačítko
 
-- **Rozhodl:** owner 2026-11-01 *„19. ano, ale první mě ukaž, které chceš měnit a pak na co“* → náhled `docs/inbox/2026-11-01-teasery.html`
+- **Rozhodl:** owner 2026-11-01 *„19. ano, ale první mě ukaž, které chceš měnit a pak na co“* → náhled `docs/nahledy/2026-11-01-teasery.html`
   → *„6. všechny“*. Podnět: *„ASK má být pro Rune Seeker teaser … musí vidět navrhované ASK otázky … teasery mít lépe sjednocené“*.
 - **Co:** jedna funkce `zavoj()` (runar-utils.js) a jedna třída `.zavoj` (svíčka `rozsvit`); věta šablonou „… opens with {tier}“ a jedno
   tlačítko (WALK ON AS {TIER} → okno cesty · BECOME A {TIER} → přihlášení · YOUR {CARD} → okno cesty na kartě).
@@ -13513,7 +13513,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-11-19 (6) — Menu přeskládané: skupiny se štítky, jazyk na řádku, pata; UPGRADE YOUR JOURNEY jen pod jménem
 - **Owner** (hlášení 065a5205 *„menu se mi už skoro nevejde na obrazovku … lépe uspořádat, i vizuálně opravit, jak jsou jednotlivé sekce
-  oddělené“*; nad ukázkou `docs/inbox/2026-11-19-menu-navrh.html`): *„upgrade your journey je u účtu, tak to asi necháme jen tam. a v menu
+  oddělené“*; nad ukázkou `docs/nahledy/2026-11-19-menu-navrh.html`): *„upgrade your journey je u účtu, tak to asi necháme jen tam. a v menu
   nebude“*. Mění 2026-10-27 (*„chci upgrade your journey zpět do menu … bude na dvou místech“*).
 - **Co:** přihlášený nemá v menu sekci cesty dál (je pod jménem); návštěvník ji má dál (účet nemá). Pořadí: kód karty · LANGUAGE se
   štítkem a EN | IS na jednom řádku · NOTIFICATIONS · PRIVACY (přepínače) · HELP · FOLLOW (Instagram a WEB / VEFUR vedle sebe; celá
@@ -13818,3 +13818,29 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   ne HTTPS.
 - **Zbývá:** vadný commit jiné lane ve sdílené větvi dál zastaví push všem, kdo commitnou nad ním (lineární historie) — hook teď jen řekne čí.
 - Affected doc(s): žádný — popis brány je v hlavičce `hooks/pre-push.py`.
+
+## 2026-11-28 (5) — Dokumenty: jedno hledání na všechno (i ownerova slova), jedno místo pro každý druh, hlídá stroj
+
+- **Rozhodl:** owner 2026-11-28: *„samotné prohledávání dokumentů a jejich ukládání. Všechna data, která ti píšu, nebo GPT a Gemini. Všechno,
+  aby bylo sladěné tak, že se v tom vyznáte … projít a smazat, co už není potřeba, archivovat“* · *„najdi nejlepší řešení, jak to udělat! Já to
+  hledat nebudu. Vy to hledáte na můj dotaz. Pokud je něco někde schované, dlouhé, že to celé ani nečtete, tak na to vytvoř systém. Všeho bude
+  jen přibývat. Vy si nic nepamatujete.“* — podobu vybral CODE-tune (owner: „nevím, co je nejlepší“).
+- **Proč takhle:** (1) ownerova slova šla najít jen nástrojem, který čte ~3 700 přepisů (34 s) — nikdo ho nepouštěl; `uz_vime` (hooky ho
+  vynucují) neviděl laby, zdroje ani inbox. (2) Texty GPT/Gemini/Coworku neměly místo (inbox, konzultace, „Claude outputs“ mimo git). (3) 49 z 94
+  labů bez README, inbox 59 souborů (nejstarší 104 dní), výjimka „není živý doc“ opsaná v pěti kontrolách. (4) Repo je VEŘEJNÉ → soukromé zvlášť.
+- **Co:**
+  - **Hledání:** `uz_vime.js` = jedno hledání na všechno: kánon, DECISIONS, BACKLOG, paměť, laby, zdroje (i konzultace, inbox, soukrome/,
+    „Claude outputs/“), archiv, hlášení v DB a **tvoje slova** — rejstřík `scripts/utils/rejstrik_ownera.js` (`~/runar-eval/rejstrik/`, mimo repo;
+    4 535 zpráv, první stavba 7 s, pak se dočítá jen nové, hledání ~1 s; obsahuje i vše, co owner vložil). Řazení: víc různých pojmů napřed.
+  - **Klasifikace přepisů** v jedné funkci (`najdi_v_konverzacich.js` `zpravaZRadku`): hlášení session a agentů, souhrny po compactu, skilly,
+    naplánované úlohy a zadání subagentů se dřív počítaly za ownera (444 zpráv z 4 979).
+  - **Místa:** `docs/zdroje/` (doslovné vstupy, hlavička Zdroj/Datum/Využito) · `konzultace/` labu · `soukrome/` (gitignore) · `docs/nahledy/` ·
+    lab = README s Otázka a Výsledek/Stav. Výjimka z kontrol živých docs v jednom seznamu `scripts/utils/mimo_doc_kontrol.json`.
+  - **Úklid (nic smazáno):** inbox → 35 náhledů do `docs/nahledy/`, 11 vstupů do `docs/zdroje/`, 12 sond do `docs/eval/2026-08-09-sondy-uhly/`;
+    odkazy přepsány ve 43 souborech. V inboxu zůstalo jen `rune-cards/` (karty run ke stažení s generátorem —
+    udržuje CODE-web, odkazuje na ně i `dverg-tarot/`, kam Rúnarovy session nesahají; zůstávají podle DECISIONS 2026-10-21). 49 labům README vygenerované z gitu a kánonu (označené jako vygenerované). „Claude outputs/“ (Cowork: konkurence, handoffy)
+    zůstává, kde je — jen do `.gitignore` (obchodní, repo je veřejné) a do hledání.
+  - **Hlídá:** `scripts/verify_ulozeni.js` (smoke ㊝, útoky v `protipriklady.py`): nový zdroj bez hlavičky, nový lab bez README, soukromá
+    složka mimo `.gitignore`, nový soubor v inboxu → FAIL; k tomu samotest rejstříku.
+- **Mimo:** `~/runar-eval` (6,5 GB) jsou data (čtení, hlasy, zálohy), ne dokumenty — zůstává; nic se odtud nemaže.
+- Affected doc(s): memory/working-style.md · memory/protokol-externi-dokumenty.md · memory/MEMORY.md · docs/zdroje/README.md · docs/nahledy/README.md.

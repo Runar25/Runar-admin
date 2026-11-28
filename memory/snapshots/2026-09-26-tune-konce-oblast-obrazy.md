@@ -13,7 +13,7 @@ Owner (KUKY) má vyčerpané tokeny — **nic nezačínat bez jeho pokynu po res
 **Až owner řekne, pořadí (vše rozepsané v RUNAR_BACKLOG.md):**
 1. **Konce čtení** — položka „Konce čtení: víc tvarů (typy 6/7/9)“: návrh obraz / napětí / návrat k otázce + přerozdělení
    podle SEEKING; napřed pilot na Opus 5 (~6 čtení na tvar, stejné losy, 1 slepý soudce). Owner rozdělení ještě NEPOTVRDIL.
-2. **Obrazy od GPT** — `docs/inbox/2026-09-25-gpt-obrazy-24-run-plus-blank.txt` + `…-komplexni-obrazovy-prostor.txt`;
+2. **Obrazy od GPT** — `docs/zdroje/2026-09-25-gpt-obrazy-24-run-plus-blank.txt` + `…-komplexni-obrazovy-prostor.txt`;
    owner: „inspirace, musí být zkrácené či mírně upravené“. EN + IS nativně, ověřit nástroji, ukázat před zapojením.
 3. **Slova oblasti (malování → ne „work“)** + **mapa „co jde do které věty“** — handoff pro CODE-read předán ownerovi v chatu
    (psáno proti f679170). CODE-tune implementuje až podle nálezu CODE-read.

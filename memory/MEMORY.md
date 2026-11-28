@@ -40,7 +40,8 @@ Druh: 🔒 externě ukotveno (etymologie, IS gramatika) · 📜 vytvořený kán
 | Otevřené úkoly | `RUNAR_BACKLOG.md` | stav |
 | Měsíční údržba — postup (oblasti, otázky, pořadí) | `RUNAR_UDRZBA.md` · `scripts/utils/udrzba.py` | 🏛 |
 | GDPR, privacy | `RUNAR_PRIVACY.md` | 🔒 |
-| Co owner řekl dřív | `node scripts/utils/najdi_v_konverzacich.js "<text>"` | stav |
+| Cokoli: co už víme, co owner řekl, laby, zdroje GPT/Gemini/Cowork | `node scripts/utils/uz_vime.js <pojmy>` (vše naráz; celé zprávy `najdi_v_konverzacich.js`) | stav |
+| Kam uložit vstup zvenku, náhled, lab, soukromé | `memory/working-style.md` „Kde ukládat soubory“ · `docs/zdroje/README.md` | 🏛 |
 | Pravidla pro soubor (hook při dotyku) | `scripts/utils/pravidla_mapa.json` | 🏛 |
 | Prófsteinn — test čtení při stížnosti | `scripts/profsteinn.js` | 🔄 |
 | SW verze / commit / co je nasazené | `v2/sw.js` a `git log` — nikdy ne v docu | stav |

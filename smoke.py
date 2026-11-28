@@ -121,6 +121,9 @@ _pred(['node', os.path.join(ROOT, 'scripts', 'verify_spread_prices.js')], captur
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_owned_before_tier.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_founding_flag.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_inbox_freshness.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ulozeni.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ulozeni.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'utils', 'rejstrik_ownera.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_internal_tags.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_prelaunch_open.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_open_reports.js')], capture_output=True, text=True, encoding='utf-8')
@@ -566,6 +569,17 @@ for l in outl:
 warn = [l for l in outl if l.startswith('⚠')]
 summary = warn[0].strip() if warn else (outl[-1].strip() if outl else 'inbox check ran')
 check(summary, True)   # VŽDY True — informační, nikdy neblokuje push
+
+# ㊝ Ukládání dokumentů (CODE-tune 2026-11-28, owner „já to hledat nebudu … vytvoř systém … vy si nic nepamatujete“): zdroj zvenku má
+# hlavičku, nový lab README, soukromé složky jsou v .gitignore (repo je veřejné), do inboxu nic nového. K tomu samotest rejstříku
+# ownerových slov (scripts/utils/rejstrik_ownera.js — z něj hledá uz_vime vrstvu „tvoje slova“).
+print('\n' + chr(0x329D) + ' UKLÁDÁNÍ DOKUMENTŮ A REJSTŘÍK (verify_ulozeni.js)')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ulozeni.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ulozeni.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+r3 = _beh(['node', os.path.join(ROOT, 'scripts', 'utils', 'rejstrik_ownera.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+passed = r.returncode == 0 and r2.returncode == 0 and r3.returncode == 0
+radky = [l for l in (r3.stdout + r2.stdout + r.stdout + r.stderr + r2.stderr + r3.stderr).strip().split('\n') if l.strip()]
+check(radky[-1].strip() if radky else 'kontrola ukládání proběhla', passed, '\n'.join(l for l in radky if 'FAIL' in l) if not passed else '')
 
 # ── Interní tagy: provenience [kánon]/[Agndofa] nesmí prosáknout do user-facing ──
 # 2026-07-30: Yggdrasil bytosti přišly do RUNAR_DESIGN.md s tagy [kánon]/[Agndofa] (katalog od 2026-10-24 v RUNAR_MYTOLOGIE.md).

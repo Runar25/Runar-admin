@@ -1492,7 +1492,7 @@ const UI_TEXT = {
     optout_saved_off: 'Done \u2014 your readings will not be used for analysis',
     optout_err: 'Could not save \u2014 please try again',
     tcm_title: 'YOU ARE A R\u00daNAR TESTER',
-    // 2026-10-09: čtení píše OpenAI, Anthropic jen jako záloha (DECISIONS 2026-10-09 (13)); znění = docs/inbox/2026-09-30-navrh-textu-soukromi.md C.
+    // 2026-10-09: čtení píše OpenAI, Anthropic jen jako záloha (DECISIONS 2026-10-09 (13)); znění = docs/zdroje/2026-09-30-navrh-textu-soukromi.md C.
     tcm_body: 'To help us make the readings better, we store the readings you draw and review their text and the details you enter, to improve the quality of Rúnar. For a reading to exist at all, the details you enter are sent to OpenAI, which writes it (or to Anthropic, if OpenAI is unavailable), and its text to ElevenLabs for the voice — all in the United States. Neither OpenAI nor Anthropic uses them to train its models, and each keeps them for no more than 30 days, to check for misuse. What we keep is stored in the EU, we never sell it, and you can ask us to delete it at any time. You can stop testing whenever you like.',
     tcm_agree: 'I AGREE',
     tree_visitor_dob:   'Your life rune is written into the day you were born. Enter it, and see which one you carry.',
@@ -1745,7 +1745,7 @@ const UI_TEXT = {
     ask_thinking:       'Rúnar listens…',
     ask_teaser:         'Your own questions to Rúnar open with {tier}.',   // 2026-09-25 KUKY (stavba jako q_teaser)
     ask_teaser_more:    'Another question opens with {tier}.',   // 2026-09-30 KUKY: po poslední otázce tarifu (Standard → Premium)
-    // ZÁVOJ (owner 2026-11-01, docs/inbox/2026-11-01-teasery.html): zamčená věc po klepnutí — věta šablonou „… opens with {tier}“ a jedno
+    // ZÁVOJ (owner 2026-11-01, docs/nahledy/2026-11-01-teasery.html): zamčená věc po klepnutí — věta šablonou „… opens with {tier}“ a jedno
     // tlačítko (zavoj v runar-utils.js). ask_zavoj = Rúnarova věta zamčeného Asku (Rune Seeker); po poslední otázce Walkera stojí ask_teaser_more.
     ask_zavoj:          'I hear your question. I answer it for those who walk further with me — it opens with {tier}.',
     zavoj_area:         'Choosing the area of your life opens with {tier}.',   // návštěvník klepl na zamčenou volbu (_zamekKlep, runar-app.js)

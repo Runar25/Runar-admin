@@ -80,9 +80,18 @@ Zastaví-li nasazení hlídač nástroje (auto mode), **není to otázka na owne
 | SQL migrace | `Runar-admin/sql/` — název: `YYYY-MM-DD_popis.sql` |
 | Nový design dokument | `Runar-admin/` root (RUNAR_NAZEV.md) |  <!-- doc-links:ok 2026-07-19 legacy: vzniklo před pravidlem, důvod nedoplněn -->
 | Archivní / dočasný dokument | `Runar-admin/docs/archive/` |
+| Doslovný vstup zvenku (GPT, Gemini, Cowork, ownerův dokument, web) | patří k labu → `docs/eval/<lab>/konzultace/`; jinak `docs/zdroje/RRRR-MM-DD-<od>-<tema>.md` s hlavičkou Zdroj/Datum/Využito (`docs/zdroje/README.md`) |
+| Soukromý podklad (obchod, konkurence, osobní údaje — repo je VEŘEJNÉ) | `soukrome/` v kořeni repa (v `.gitignore`); Cowork `Claude outputs/` |
+| Náhled k rozhodnutí (HTML) | `docs/nahledy/` (stejná hloubka jako dřív inbox — relativní cesty do `v2/` platí) |
+| Nový lab | `docs/eval/RRRR-MM-DD-<tema>/` + `README.md` s řádky Otázka a Výsledek/Stav |
 | POC / experiment HTML | `Runar-admin/docs/archive/` |
 | Živé docs (CLAUDE.md, RUNAR_DESIGN.md, RUNAR_PRICING.md) | `Runar-admin/` root — nikam se nekopírují (§17) |
 | Obrázky, podklady, exporty (i jejich složky) | anglický název, kebab-case (např. runar-icon-blue-rune.jpg) — owner 2026-11-02 *„ukládej je anglicky. všechno.“*; obsah docs zůstává česky (§31), jména skriptů a docs se nemění (owner 2026-11-03 *„nene“*) |
+
+**Najít cokoli** (owner 2026-11-28: *„já to hledat nebudu, vy to hledáte na můj dotaz“*): `node scripts/utils/uz_vime.js <pojmy>` — kánon,
+DECISIONS, BACKLOG, paměť, laby, zdroje, inbox, archiv, hlášení v DB i **ownerova slova ze všech přepisů** (rejstřík `scripts/utils/rejstrik_ownera.js`,
+i to, co vložil od GPT a Gemini). Nález = soubor:řádek + nadpis sekce → čti jen tu sekci. Hlídá `scripts/verify_ulozeni.js` (smoke ㊝).
+Inbox (`docs/inbox/`) je od 2026-11-28 prázdný kromě `rune-cards/` (karty run, CODE-web) — nové vstupy mají místa výš.
 
 **Aktivní utility** (v KOŘENI repa, ne v `scripts/utils/`):
 - `smoke.py` — spustit před každým commitem

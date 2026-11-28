@@ -229,7 +229,7 @@ node scripts/utils/lint_readings.js    <dávka.jsonl>     # zákazy na VÝSTUPU 
 míchá spready se single a šest verzí → `scripts/utils/measure_readings.js` na to sám upozorní. Délku a tvar konce
 mezi nimi neporovnávej.
 
-### IS — islandská probe dávka (2026-08-09, tag v1.4, n=25, `docs/inbox/probe-is-v14.jsonl`)
+### IS — islandská probe dávka (2026-08-09, tag v1.4, n=25, `docs/eval/2026-08-09-sondy-uhly/probe-is-v14.jsonl`)
 
 | co | naměřeno | pozn. |
 |---|---|---|
@@ -245,7 +245,7 @@ mezi nimi neporovnávej.
 | IS gramatika: čtení s flagem | **36 %** | před blokem 88 % |
 | skutečné chyby | **2 / 25** | `hlénu`→`hléinu` · překlep `uppréttt`; zbylých 7 flagů false-pos |
 
-### EN — probe dávky (`docs/inbox/probe-self-life*.jsonl`)
+### EN — probe dávky (`docs/eval/2026-08-09-sondy-uhly/probe-self-life*.jsonl`)
 
 | co | v1.2 (n=25) | v1.3 (n=25) |
 |---|---|---|
@@ -304,7 +304,7 @@ definice se nerozdělují rovnoměrně, drží se na úhlech, které se ptají *
 vadu, kterou Cowork právě odstranil z [0] a [1]** — mluví o runě, ne o životě. Kandidát na stejné
 ošetření → `RUNAR_BACKLOG.md`.
 
-**Tag verzí je u těchhle dvou dávek posunutý:** `docs/inbox/probe-en-angles-v15.jsonl` a
+**Tag verzí je u těchhle dvou dávek posunutý:** `docs/eval/2026-08-09-sondy-uhly/probe-en-angles-v15.jsonl` a
 `probe-is-angles-v15.jsonl` nesou `prompt_version: v1.4`, ale obsahují už přepsané úhly.
 `RUNAR_PROMPT_VERSION` se bumpnul na **v1.5 až po jejich vygenerování** (moje chyba — úhly jsou
 změna promptu). Názvy souborů říkají pravdu, tag ne.

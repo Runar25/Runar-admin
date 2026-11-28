@@ -1054,7 +1054,7 @@ function _showAskMoreTeaser(pod) {
   tEl.style.display = '';
   _refreshAskTeaser();
 }
-// Zamčený Ask po ASK (owner 2026-11-01, schválený náhled docs/inbox/2026-11-01-teasery.html body 1–2): model se NEvolá; pod otázkou se
+// Zamčený Ask po ASK (owner 2026-11-01, schválený náhled docs/nahledy/2026-11-01-teasery.html body 1–2): model se NEvolá; pod otázkou se
 // rozzáří závoj — Rune Seeker: Rúnarova věta ask_zavoj, řádek ask_teaser pod polem zůstává (upozornil předem); Rune Walker po poslední
 // otázce: ask_teaser_more (řádek pod polem ustoupí závoji se stejnou větou). Tlačítko WALK ON AS {TIER} → otevře okno cesty. Otázka
 // čeká u tohoto čtení (_askCeka) a po přechodu na vyšší účet se vrátí do pole (_askPoZmeneUctu). Bránu dál drží proxy (asks_per_reading).
@@ -1597,14 +1597,14 @@ function _updateReadingForm() {
   if (btnSom)  { btnSom.classList.toggle('active', !isMine); btnSom.textContent = t('reading_mode_someone'); }
 
   // Card title — always BEFORE WE BEGIN; append name when user is fully known (MY READING mode)
-  // 2026-10-21 (owner „A“ — svíčka z náhledu docs/inbox/2026-10-21-svicka-lucerna-nahled.html): svíčka místo ✦, tenká linka jako ikony
+  // 2026-10-21 (owner „A“ — svíčka z náhledu docs/nahledy/2026-10-21-svicka-lucerna-nahled.html): svíčka místo ✦, tenká linka jako ikony
   // záložek, ve vlastním prvku #card1-svicka — rozzáří se jen ona (_svickaPriOtevreni v runar-app.js), ne celý nadpis.
   var titleEl = document.getElementById('reader-card1-lbl');
   var nadpis = (knownUser && userName && isMine) ? t('reader_card1_lbl') + ', ' + userName.toUpperCase() : t('reader_card1_lbl');
   // 2026-10-21 (owner „není vycentrovaná … odstraň ten podtácek … celá svíčka s plamenem bude mírně zářit“): bez podtácku; vertical-align 0
   // změřeno inkoustem na střed textu (−0.42em dávalo 5,1 px níž); stálá jemná záře drop-shadow.
   // 2026-10-30 (owner „Z3 — svíčka kadidlo, to by šlo“): kadidlo místo svíčky — rituál nabízí „svíčku nebo kadidlo“ a svíčka teď znamená
-  // přehrávač hlasu. Tvar K1 z náhledu docs/inbox/2026-10-30-papir.html (owner „K1 je dobrý, dej to do appky, ale bez těch čárek nad
+  // přehrávač hlasu. Tvar K1 z náhledu docs/nahledy/2026-10-30-papir.html (owner „K1 je dobrý, dej to do appky, ale bez těch čárek nad
   // tyčkou“): tyčinka šikmo v misce; kouř jen při zapálení (.kad-hori, _svickaPriOtevreni v runar-app.js), vychází z konce tyčinky
   // (15.6, 9.4) — pramínky jsou kreslené od (12, 14), proto posun. Rozmazání kouře = filtr přímo v ikoně (jediná instance na stránce).
   // 2026-10-31 (owner „kadidlo níž než text, znova, tohle už tu bylo“): K1 má těžiště níž než svíčka (inkoust 9,4–20,6 z 24, svíčka byla

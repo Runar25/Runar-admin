@@ -11,7 +11,7 @@
   otázka z významu, oblast jako úhel významu, humor, fáze — po jedné, seznam a výsledky `docs/eval/2026-11-09-v2-vyklad-z-v3/README.md`.
 - [ ] ⏸ **V3 k ledu (owner 2026-11-09):** návrat od `docs/eval/2026-10-23-v3-charakter/v3-k-ledu.md` (stav, otevřené věci, první kroky).
 - [ ] **Kontrola promptu tvorby čtení před spuštěním — 2026-10-16 (CODE-read)** (owner: *„jakákoliv další velká kontrola je vítána…
-  chceme vychytat všechny mouchy“*). Celé nálezy s řádky a hotovými ověřenými IS opravami: `docs/inbox/2026-10-16-kontrola-promptu.md`.
+  chceme vychytat všechny mouchy“*). Celé nálezy s řádky a hotovými ověřenými IS opravami: `docs/zdroje/2026-10-16-kontrola-promptu.md`.
   - ✅ *(CODE-tune 2026-10-16: krize v Asku hotová — v5.10, výjimka v pravidle „mimo téma“, EN + IS.)*
   - ✅ *(CODE-tune 2026-10-16: A2 hotovo — islandský systém v5.12 (blok never bez kalků, pravidlo 2. osoby, množné číslo, ÁVARP,
     pravopis) a buildery v5.13 („Slepptu“, „rún“ místo „rúna“, Kříž „flæði“, „til Heljar“, štítky Podkovy a Yggdrasilu, „í textanum“,
@@ -82,11 +82,11 @@
     charakter. hledali jsme o tom hodně informací a asi je to zase ztracené“*). Dohledáno 2026-10-16 pod jinými názvy: **„LAB přestavby
     promptu“** — výtah změřeného + 7 závěrů + metodika: `memory/snapshots/2026-10-05-lab-co-uz-vime.md` (owner 2026-10-05 *„to budeme celé
     předělávat“*; připraveno, nezačato) · **„Prompt × návody výrobců“ 2026-10-04** (Anthropic Opus 5, OpenAI GPT-6): `docs/archive/RUNAR_BACKLOG_odlozene.md`
-    (body 2, 4–8) a `docs/archive/RUNAR_BACKLOG_hotovo.md` (1, 3) · dnešní kontrola: `docs/inbox/2026-10-16-kontrola-promptu.md` (B6).
+    (body 2, 4–8) a `docs/archive/RUNAR_BACKLOG_hotovo.md` (1, 3) · dnešní kontrola: `docs/zdroje/2026-10-16-kontrola-promptu.md` (B6).
     Jinou rešerši „jak se tvoří charakter“ jsem v konverzacích ani docs nenašel (hledáno: méně zákazů, charakter, persona, přestavba,
     kladné pokyny, V3) — pokud existovala v Cowork, je ztracená.
   - **Nápady pro V3 z návodů výrobců (2026-10-16, CODE-read; řeší se později, v labu, ne v produkci).** Každý: co · proč (zdroj) · jak
-    změřit · riziko. Podklad s citacemi a URL: `docs/inbox/2026-10-16-kontrola-promptu.md` (B6).
+    změřit · riziko. Podklad s citacemi a URL: `docs/zdroje/2026-10-16-kontrola-promptu.md` (B6).
     1. **Role `developer` místo `system` pro sol** (`claude-proxy/index.ts:188`) · OpenAI API reference: pro novější modely „use developer
        messages“, Model Spec vyhrazuje „System“ pravidlům OpenAI · malý vzorek, totéž čtení s rolí system × developer, porovnat dodržení
        pravidel ze systému (zakázaná slova, délka) · riziko: jiné chování modelu u celého promptu → jen lab.
@@ -721,7 +721,7 @@ Nález 2026-08-16: otázka s příznaky infarktu dostala běžné čtení o sbě
 - [ ] **Krize v poli s otázkou (single i spready) 112 nedostane** (CODE-read 2026-10-16, ownerův test Raidho EN): `qBranch` „Let <runa>
   answer: <q>“ (`runar-character.js`) vezme otázku jako zadání výkladu a systémová věta o 112 prohraje; výjimka v5.10 kryje jen Ask.
   Dnes jen admin (pole s otázkou, 2bf5e27). Nutné, než se pole otevře; „Let X answer“ owner drží do testu → měnit až s ním
-  (podklad `docs/inbox/2026-10-16-kontrola-promptu.md` část E). ⏸ *Odloženo spolu s polem (owner 2026-11-01); nutné před jeho otevřením.*
+  (podklad `docs/zdroje/2026-10-16-kontrola-promptu.md` část E). ⏸ *Odloženo spolu s polem (owner 2026-11-01); nutné před jeho otevřením.*
 **Zdroje (2026-10-15):** model-spec.openai.com · openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations ·
 developers.openai.com/api/docs/guides/moderation · anthropic.com/news/protecting-well-being-of-users · anthropic.com/legal/aup ·
 support.claude.com/en/articles/9307344 · artificialintelligenceact.eu/article/50 · raudikrossinn.is (Hjálparsíminn 1717) · pieta.is ·
@@ -1064,7 +1064,7 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
   jedna postava (gesto otevřené dlaně jako u bílé karty), aspoň ~1500 px na výšku, průhledné nebo čistě bílé pozadí; pak vyměnit
   `v2/img/runar-zima.jpg`. Další vzhledy podle oblečení (letní slavnost, půlnoční slunce, polární záře, cestovatel) stejně.
 
-## Z Coworku 2026-10-18 (HANDOFF66 v `docs/inbox/2026-10-18-HANDOFF66_ucty-vypadaji-stejne-visitor-plus-a-formular_COWORK_to_CODE-read-tune.md`, 67 a 68 v `docs/inbox/rune-cards/`; ověřeno CODE-tune proti repu, DECISIONS 2026-10-18 (4))
+## Z Coworku 2026-10-18 (HANDOFF66 v `docs/zdroje/2026-10-18-HANDOFF66_ucty-vypadaji-stejne-visitor-plus-a-formular_COWORK_to_CODE-read-tune.md`, 67 a 68 v `docs/inbox/rune-cards/`; ověřeno CODE-tune proti repu, DECISIONS 2026-10-18 (4))
 ### Účty vypadají a ovládají se stejně — HANDOFF66 (owner: rozdíl jen tam, kde ho chce funkce)
 - [ ] **`RUNAR_PRICING.md` opisuje ceny ve výpočtech marží** (ř. ~232–263 „Standard value vs credits“, tabulka marží, a ~368 mix) — při změně
   ceny v configu se nepřepočítají samy. Přepsat na odkaz + výpočet, nebo nechat jen kalkulačku ve shrine (ta čte config). CODE-tune / owner.
@@ -1086,7 +1086,7 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
   (0.71–1.05em, řádkování 1.6–1.9) → dvě: text 0.92em / 1.8 a poznámka .fine; (b) 25 průhledností zlaté → 4 stupně (.08 tón · .2 rámeček ·
   .4 linka · .7 text); (c) nadpisy sekcí (.card-lbl 0.7, .layer*-lbl, .tree-*-label, .dd-tier 0.58) → 0.65em / 2px / zlatá kromě vrstev
   čtení; (d) ~~`.visitor-lock-hint` vs `.opt`~~ (2026-11-01: `.visitor-lock-hint` pryč, nahradil ho závoj — DECISIONS 2026-11-01 (11)), `.pills-locked` vs `.pill-locked`; (e) `.atab-ikona` pevná velikost. Podklad: CODE-read
-  `docs/inbox/2026-10-20-jednotny-vzhled.md` §1–2. Pozor na ownerovo „velikost závisí od důležitosti“ — jen stejná úroveň. Po každém kusu
+  `docs/zdroje/2026-10-20-jednotny-vzhled.md` §1–2. Pozor na ownerovo „velikost závisí od důležitosti“ — jen stejná úroveň. Po každém kusu
   zúžit základ `scripts/komponenty_zaklad.json` (`--zaklad`) a doplnit soupis. CODE-tune.
 - [ ] **Islandské věty, kterým tester nerozumí (f35d5943 21:05, aa0a852e 00:02 — bez označeného textu):** aa0a852e přišlo ve stejnou minutu
   jako db5e2b38 k Nornám 452a97c5 — nejspíš věta „Í lífi þínu gæti þetta verið kunnugleg nánd sem breytist í hlé, eða hlé sem gefur henni
@@ -1140,7 +1140,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 
 ### Hlášení z appky 2026-10-28 — účet a menu: návrh čeká na ownera (načtena 2026-10-28, CODE-tune; hotové: 01fc1c13, 8a6f3ff6 — 44d2388)
 - [ ] **Lucerna větší někde jinde (owner 2026-10-30):** *„symbol je tak malý, že lucerna nejde poznat. Jinak by to byl dobrý nápad, ale třeba
-  ji budeme moci použít větší někde jinde.“* Kresba N1 v `docs/inbox/2026-10-30-pirko-a-symboly.html`; návod končí větou „I carry the light“.
+  ji budeme moci použít větší někde jinde.“* Kresba N1 v `docs/nahledy/2026-10-30-pirko-a-symboly.html`; návod končí větou „I carry the light“.
   Místo zatím nevybrané — nabídnout, až bude větší symbol potřeba. Owner 2026-11-01: R v lucerně jako ikona → „Nové logo appky“.
 - [ ] **Před spuštěním projít, že všechno sedí (owner 2026-10-28: „bude se to muset projít, že všechno sedí před spuštěním!“):** zásady, nápověda,
   texty a jazyky (EN i IS), menu, okna — celá appka očima uživatele na telefonu i počítači; nález = oprava nebo položka sem.
