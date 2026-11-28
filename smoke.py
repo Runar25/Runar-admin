@@ -85,6 +85,142 @@ def _hooky_pozadi():
                                     capture_output=True, text=True, encoding='utf-8')
 _HOOKY_VLAKNO = threading.Thread(target=_hooky_pozadi, daemon=True)
 _HOOKY_VLAKNO.start()
+# SOUBĚŽNÝ SMOKE (2026-11-28, CODE-tune, owner „8. ano“ k rozboru „proč push trvá tak dlouho“): kontroly běžely jedna po druhé, ač počítač
+# má 16 jader a skoro všechny jen čtou. Každá kontrola s PEVNÝM příkazem (node/python + skript + případně --test) se teď pustí hned tady
+# v poolu vláken a sekce níž si výsledek jen vyzvedne přes _beh() — stejné argumenty, stejné zachytávání výstupu (stdout a stderr zvlášť),
+# pořadí výpisu i vyhodnocení beze změny. Za sebou (přímé subprocess.run níž) zůstávají: útoky na kontroly (protipriklady.py), samotest
+# commit_vlastni a útok rychlých kontrol (vlastní kopie repa přes git worktree) a hooky (vlákno výš, sdílená testovací session).
+# Audit 2026-11-28: žádná z kontrol v poolu nezapisuje do sdíleného souboru (jen vlastní dočasné soubory podle pid / mkdtemp; registr
+# pravidel promptu zapisuje jen s --zapis, cache kontroly DECISIONS přes rename). Nová kontrola, která zapisuje do sdíleného místa nebo
+# potřebuje výsledek jiné kontroly → přidej ji do ZA_SEBOU v patchi, tedy pusť ji přímo subprocess.run, ne přes _beh.
+# Počet vláken 6: spolu s 8 kontrolami v prohlížeči (predem) a vláknem hooků nepřetíží stroj (kontroly s časovým limitem by padaly).
+from concurrent.futures import ThreadPoolExecutor
+_POOL = ThreadPoolExecutor(max_workers=6)
+_BUDOUCI = {}
+def _klic(argv, kw):
+    return (tuple(argv), tuple(sorted(kw.items())))
+def _pred(argv, **kw):
+    _BUDOUCI[_klic(argv, kw)] = _POOL.submit(subprocess.run, argv, **kw)
+def _beh(argv, **kw):
+    b = _BUDOUCI.pop(_klic(argv, kw), None)
+    return b.result() if b is not None else subprocess.run(argv, **kw)
+_pred(['node', os.path.join(ROOT, 'golden_contracts.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_compose_mirror.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_contract_wiring.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_monthly_limits.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_write_surface.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_memory_index.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_canonical_files.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_tree_signals.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_decisions_followthrough.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_doc_links.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_doc_values.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_db_write_checked.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_escape_marks.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_spread_prices.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_owned_before_tier.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_founding_flag.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_inbox_freshness.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_internal_tags.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_prelaunch_open.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_open_reports.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_fresh_dates.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_new_duplicates.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'utils', 'test_spine.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_levers.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_commit_identity.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_rules_registry.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_doc_length.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_shared_tree.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_image_motifs.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_image_register.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ask_hints.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_pill_lang.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_liferune_states.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_image_aspect_key.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_question_injection.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_icelandic_calendar.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_sw_shell.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ending_angle.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_decisions_numbers.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_admin_emails.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_admin_emails.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_tier_features.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'utils', 'test_lever_maps.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_journal_glyphs.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_reading_cost.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_coll_shape.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ask_teaser.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_thought.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_image_area.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_tree_prod_sync.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_hlas_ke_cteni.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_datum_ui.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_datum_ui.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_en_natvrdo.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_en_natvrdo.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_fronta_ucet.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_parametr.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_model_labels.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_readings_db.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_image_pin.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'monitor_ozveny.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_lang_ternary.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_lang_ternary.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_ui.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_ui.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_code_doc_refs.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_code_doc_refs.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ui_text_used.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ui_text_used.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_opt_out.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_opt_out.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_runar_root.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_runar_root.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_rune_glyphs.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_rune_glyphs.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_is_kontrola_jedno_misto.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_is_kontrola_jedno_misto.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_page_copies.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_page_copies.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_edge_imports.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_edge_imports.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_pravidla_mapa.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_nosice.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_nosice.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_zakazy_cesty.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_zakazy_cesty.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_payback_pricing.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_payback_pricing.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_el_historie.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ceny_server.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ops_souhrn.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_necinne_ucty.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_web_push.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_soubory_claude.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_soubory_claude.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_skladani.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_stin.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_mapa_ochran.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_nic_pred_prihlasenim.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_play_bez_nakupu.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_web_appka_jmena.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_web_appka_jmena.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_bez_storage.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_anatomie_promptu.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_onclick_funkce.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_web_hlavicky.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_web_hlavicky.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ritual_hlas.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_ritual_hlas.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_hlas_rezie.js')], capture_output=True, text=True, encoding='utf-8')
+_pred([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_web_runy.py')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_nedefinovane.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_nedefinovane.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 
 print()
 print('══════════════════════════════════════════')
@@ -211,7 +347,7 @@ except FileNotFoundError:
 
 # ── 6. Corrections contract (seed-and-assert, real path) ───
 print('\n⑥ CORRECTIONS CONTRACT (golden_contracts.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'golden_contracts.js')],
+r = _beh(['node', os.path.join(ROOT, 'golden_contracts.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -220,7 +356,7 @@ check(output.split('\n')[0] if output else 'contract ran', passed,
 
 # ── 7. Compose mirror (proxy composeReading == client _parseSegments) ───
 print('\n⑦ COMPOSE MIRROR (verify_compose_mirror.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_compose_mirror.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_compose_mirror.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -230,7 +366,7 @@ check(last if passed else 'compose mirror MISMATCH — update proxy composeReadi
 
 # ── 8. Reading contract wiring (single + all 4 spreads, both langs) ───
 print('\n⑧ CONTRACT WIRING (verify_contract_wiring.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_contract_wiring.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_contract_wiring.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -240,7 +376,7 @@ check(last if passed else 'contract NEDORAZIL do všech builderů', passed,
 
 # ── 9. Monthly cap: config == proxy (§18 — the copy must not drift) ───
 print('\n⑨ MONTHLY CAP (verify_monthly_limits.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_monthly_limits.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_monthly_limits.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -250,7 +386,7 @@ check(last if passed else 'cap v configu != cap vynucovaný proxy', passed,
 
 # ── 10. Write surface: co smí uživatel zapsat (§19 — the seam, not the file) ──
 print('\n⑩ WRITE SURFACE (verify_write_surface.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_write_surface.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_write_surface.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -260,7 +396,7 @@ check(first if passed else 'klient vs granty se rozešly (tichá 403 nebo díra)
 
 # ── 11. Memory index: odkazy vedou někam + nic neverzovaného (§17) ───
 print('\n⑪ MEMORY INDEX (verify_memory_index.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_memory_index.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_memory_index.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -272,7 +408,7 @@ check(first if passed else 'rozbitý odkaz nebo neverzovaný soubor v memory/', 
 # (clean checkout ho nemá, Cowork přes `git show HEAD:` ho nevidí). 2026-07-17: RUNAR_TREE.md
 # ležel untracked 13 dní a Cowork navrhoval udělat konsolidaci, která už byla hotová.
 print('\n⑫ KANONICKÉ SOUBORY (verify_canonical_files.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_canonical_files.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_canonical_files.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -284,7 +420,7 @@ check(first if passed else 'kanonický doc nebo SQL migrace NENÍ v gitu — §1
 # spread mrtvá — klient ukládá area='spread' (marker) + oblast do `aol`, strom četl jen `area`.
 # Data v DB ležela, strom je zahodil. Nic nespadlo → kontrola na výsledku, ne na tvaru kódu.
 print('\n⑬ TREE SIGNÁLY (verify_tree_signals.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_tree_signals.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_tree_signals.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -311,7 +447,7 @@ check(summary if passed else 'mrtvé tvrzení v živém docu (retirovaný pojem 
 # v RUNAR_DECISIONS.md. Prace se udela, rozhodnuti zapise, doc zustane spatne —
 # presne tak vzniklo 97 rozporu nalezenych 2026-07-18. Zpetne nevymaha.
 print('\n⑮ §16 OUTPUT B (verify_decisions_followthrough.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_decisions_followthrough.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_decisions_followthrough.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -327,7 +463,7 @@ check(summary if passed else 'rozhodnuti slibilo opravu docu, ktera se nestala',
 # 2026-07-18: RUNAR_DOC_SYNC.md (nikdy neexistoval), RUNAR_TREE_LAB.md vedený jako živý  # doc-links:ok 2026-10-10 záměrně: historie (kontrola ㉺)
 # (byl v archivu), scripts/utils/ cesty (nástroje jsou v kořeni). Rozšíření ⑪ na celý repo.
 print('\n⑯ DOC ODKAZY (verify_doc_links.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_doc_links.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_doc_links.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -343,7 +479,7 @@ check(summary if passed else 'odkaz do prazdna — doc posila ctenare na neexist
 # je platné. Chytí i přejmenování, které ještě nikoho nenapadlo: „Rune Keeper" propadne
 # ne proto, že je na seznamu, ale proto, že v TIERS není. Čísla hlásí jen žlutě.
 print('\n⑰ DOC HODNOTY (verify_doc_values.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_doc_values.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_doc_values.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -357,7 +493,7 @@ check(summary if passed else 'jmeno tieru, ktere v configu neni (§20 — hodnot
 
 # ── DB zápisy: každý musí pozorovat svůj výsledek (§19) ──────────────
 print('\n⑱ DB ZÁPISY (verify_db_write_checked.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_db_write_checked.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_db_write_checked.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -367,7 +503,7 @@ check(first if passed else 'DB zápis, který tiše selže (supabase-js nevyhazu
 
 # ── Escape značky: každá musí nést důvod + datum (§19.2) ─────────────
 print('\n' + chr(0x2472) + ' ESCAPE ZNAČKY (verify_escape_marks.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_escape_marks.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_escape_marks.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -380,7 +516,7 @@ check(first if passed else 'escape značka umlčuje kontrolu bez zdůvodnění',
 # kopie v SPREAD_CONFIG, tabulka v RUNAR_PRICING) a nic je neporovnávalo. Tak vznikl
 # „founding ritual free": doc sliboval jedno, kód dělal druhé.
 print('\n' + chr(0x2473) + ' CENY SPREADŮ (verify_spread_prices.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_spread_prices.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_spread_prices.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -393,7 +529,7 @@ check(first if passed else 'cena spreadu se rozešla se SPREAD_COSTS (§20 — h
 # tabu zmizela. Příčina bylo POŘADÍ — větev podle tieru se vracela dřív, než se kód
 # zeptal, jestli hotové čtení existuje. Nic nespadlo, obsah prostě zmizel.
 print(chr(0x3251) + ' VLASTNICTVÍ PŘED TIEREM (verify_owned_before_tier.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_owned_before_tier.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_owned_before_tier.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -407,7 +543,7 @@ check(first if passed else 'hotové čtení schované za kontrolou tieru', passe
 # jednou, uzivatel misto nej dostal placene Norny. JS na to neupozorni: cteni
 # neexistujici vlastnosti je undefined, ne chyba.
 print(chr(0x3252) + ' PRIZNAK ZAKLADANI (verify_founding_flag.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_founding_flag.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_founding_flag.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -420,7 +556,7 @@ check(first if passed else 'zalozeni cte vlastnost, kterou nikdo neposila', pass
 # tichým junk drawerem. Tenhle check to dělá HLUČNÝM — ⚠ řádek, ale VŽDY zelená
 # (exit 0). Cadence = práce (Cowork), check = pojistka. Vzor: ⑰ tiskne ℹ, prochází.
 print('\n' + chr(0x3253) + ' INBOX FRESHNESS (verify_inbox_freshness.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_inbox_freshness.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_inbox_freshness.js')],
                    capture_output=True, text=True, encoding='utf-8')
 output = (r.stdout + r.stderr).strip()
 outl = [l for l in output.split('\n') if l.strip()]
@@ -436,7 +572,7 @@ check(summary, True)   # VŽDY True — informační, nikdy neblokuje push
 # Ty jsou INTERNÍ — nesmí do UI/promptu/HTML, jinak je uživatel uvidí ve čtení.
 # (KUKY: „aby se Agndofa nikde nezobrazovala. je to jen interní poznámka.")
 print('\n' + chr(0x3254) + ' INTERNÍ TAGY (verify_internal_tags.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_internal_tags.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_internal_tags.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -450,7 +586,7 @@ check(first if passed else 'interní tag [kánon]/[Agndofa] v user-facing ploše
 # Nehlásí chybu záměrně: ve vývoji jsou tyhle věci legitimně otevřené a padající
 # smoke by se první den vypnul.
 print('\n' + chr(0x3255) + ' PŘED SPUŠTĚNÍM (verify_prelaunch_open.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_prelaunch_open.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_prelaunch_open.js')],
                    capture_output=True, text=True, encoding='utf-8')
 output = (r.stdout + r.stderr).strip()
 first = output.split('\n')[0] if output else 'pre-launch check ran'
@@ -464,7 +600,7 @@ check(first, True, rest)
 # a v promptu zůstalo 14 dní, protože z reportu nevedla cesta zpátky do kódu.
 # Nehlásí chybu — otevřený report je legitimní stav; padající smoke by se vypnul.
 print('\n' + chr(0x3256) + ' NAHLÁŠENÉ FRÁZE (verify_open_reports.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_open_reports.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_open_reports.js')],
                    capture_output=True, text=True, encoding='utf-8')
 output = (r.stdout + r.stderr).strip()
 first = output.split('\n')[0] if output else 'open-reports check ran'
@@ -477,7 +613,7 @@ check(first, True, '\n'.join(output.split('\n')[1:]))
 # záznam" tím tiše obrací. BLOKUJE (na rozdíl od ㉕/㉖): připomínka na tohle dnes selhala
 # devatenáctkrát, blok je jediné, co v tomhle projektu prokazatelně mění chování.
 print('\n' + chr(0x3257) + ' DATUM ZÁZNAMŮ (verify_fresh_dates.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_fresh_dates.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_fresh_dates.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -490,7 +626,7 @@ check(first, passed, '' if passed else '\n'.join(output.split('\n')[1:]))
 # PODRUHÉ, přímo do pravidla o tom. Blokuje jen NOVÉ opakování; starší vypisuje jako ℹ,
 # aby se nezametla (§19.2), ale smoke neshazuje — jinak by se kontrola první den vypnula.
 print('\n' + chr(0x3258) + ' DRUHÁ KOPIE TVRZENÍ (verify_new_duplicates.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_new_duplicates.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_new_duplicates.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -503,7 +639,7 @@ check(first, passed, '\n'.join(output.split('\n')[1:]))
 # vzpomene. 2026-08-17 se ukázalo, oč jde: shrine si nastavoval `{...DEF_CHAR}` a islandský
 # prompt tím přišel o gramatiku. Tenhle test to sám nechytil, protože nikdo nespustil.
 print('\n' + chr(0x3259) + ' PÁTEŘ vs VLASTNÍ POSTAVA (test_spine.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'utils', 'test_spine.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'utils', 'test_spine.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -516,7 +652,7 @@ check(last[-1].strip() if last else 'spine test ran', passed, '' if passed else 
 # sám), úhel má 1 ze 7, shrine přebil celý jazyk. Všechno našel člověk čtením.
 # Kontrola drží MAPU (co kam dochází + proč ne, s datem) a hlásí ZMĚNU proti ní.
 print('\n' + chr(0x325A) + ' PÁKY PROMPTU vs CESTY (verify_prompt_levers.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_levers.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_levers.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -531,7 +667,7 @@ check(radky[-1].strip() if radky else 'lever check ran', passed, '' if passed el
 # SAMOAKTIVAČNÍ: dokud se všechny tři lane nepodepíšou, jen hlásí (blokovat je za pravidlo,
 # o kterém nevědí, by bylo nefér); jakmile se podepíšou všechny, přepne se sama na blokující.
 print('\n' + chr(0x325B) + ' IDENTITA SESSION V COMMITU (verify_commit_identity.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_commit_identity.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_commit_identity.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -540,7 +676,7 @@ prvni = next((l for l in radky if not l.startswith('  ')), radky[-1] if radky el
 check(prvni.strip(), passed, '\n'.join(l for l in radky if l != prvni))
 
 print('\n' + chr(0x325C) + ' REGISTR PRAVIDEL PROMPTU (verify_prompt_rules_registry.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_rules_registry.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_rules_registry.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -549,7 +685,7 @@ prvni = radky[0] if radky else 'registr pravidel probehl'
 check(prvni.strip(), passed, '\n'.join(radky[1:]))
 
 print('\n' + chr(0x325D) + ' DÉLKA ŽIVÝCH DOCŮ (verify_doc_length.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_doc_length.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_doc_length.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -558,7 +694,7 @@ prvni = radky[0] if radky else 'kontrola delky probehla'
 check(prvni.strip(), passed, '\n'.join(radky[1:]))
 
 print('\n' + chr(0x325E) + ' STAV SDÍLENÉHO STROMU (verify_shared_tree.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_shared_tree.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_shared_tree.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -567,7 +703,7 @@ prvni = radky[0] if radky else 'kontrola sdileneho stromu probehla'
 check(prvni.strip(), passed, '\n'.join(radky[1:]))
 
 print('\n' + chr(0x325F) + ' MOTIVY OBRAZU (verify_image_motifs.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_image_motifs.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_image_motifs.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -576,7 +712,7 @@ prvni = radky[0] if radky else 'kontrola motivu probehla'
 check(prvni.strip(), passed, '\n'.join(radky[1:]))
 
 print('\n' + chr(0x3260) + ' REGISTER OBRAZU (verify_image_register.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_image_register.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_image_register.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -588,7 +724,7 @@ check(prvni.strip(), passed, '\n'.join(radky[1:]))
 # je-li životní runa / ptal se člověk na něco) — konstantní seznam nabízel i to, co pro
 # dané čtení neplatí. Tvrzení „je kontextová" musí být dokázané, ne napsané (§24).
 print('\n' + chr(0x3261) + ' NÁPOVĚDA V ASK (verify_ask_hints.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ask_hints.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ask_hints.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -601,7 +737,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # („Svið: Career & Creativity“). Ani jedna polovina toho nespadla — proto kontrola
 # na VÝSLEDKU, ne na tvaru kódu (§19).
 print('\n' + chr(0x3262) + ' PILULKY PŘEŽIJÍ PŘEPNUTÍ JAZYKA (verify_pill_lang.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_pill_lang.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_pill_lang.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -614,7 +750,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # tatáž brána. Kontrola drží i druhou křehkou věc — nabídka za kredity se návštěvníkovi
 # skrývá stylem na prvku, takže se přihlášenému musí VRÁTIT.
 print('\n' + chr(0x3263) + ' ŽIVOTNÍ RUNA PRO VŠECHNY (verify_liferune_states.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_liferune_states.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_liferune_states.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -626,7 +762,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # rozejdou, dostane model dvě verze téže stránky runy — tak vznikl Perthův „focus: hidden
 # things" a z něj „the thing whose meaning waits sealed". Pravidlo dosud hlídala jen paměť.
 print('\n' + chr(0x3264) + ' ASPEKT OBRAZU vs KLÍČ RUNY (verify_image_aspect_key.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_image_aspect_key.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_image_aspect_key.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -638,7 +774,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]))
 # v instrukci single čtení a zbytek stál v promptu volně (ověřeno protlačením). Kontrola hlídá
 # všech šest cest, kudy otázka teče, a že normální otázka projde beze změny.
 print('\n' + chr(0x3265) + ' OTÁZKA NEPŘEPÍŠE INSTRUKCI (verify_question_injection.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_question_injection.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_question_injection.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -650,7 +786,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # dostal owner (4. 7.) „Heyannir"; správně Sólmánuður. Kontrola projde 1900–2100 proti oknům
 # z pramenů (Almanak HÍ) a protlačí výsledek produkčním builderem až do promptu.
 print('\n' + chr(0x3266) + ' MĚSÍC NAROZENÍ = ISLANDSKÝ KALENDÁŘ (verify_icelandic_calendar.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_icelandic_calendar.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_icelandic_calendar.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -661,7 +797,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # SW precache musí nést všechno, co reader načítá, a instalovat s obchvatem HTTP cache.
 # 2026-09-14: cache runar-v398 nesla starý popup (7 souborů mimo precache + addAll přes HTTP cache).
 print('\n' + chr(0x3267) + ' SW PRECACHE ÚPLNÁ A ČERSTVÁ (verify_sw_shell.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_sw_shell.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_sw_shell.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -672,7 +808,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Úhel [6] (seeker v obraze) se nesmí vylosovat s koncem open[1] (kde seeker stojí v obraze)
 # — týž tah dvakrát (handoff CODE-read 2026-09-18, bod C). Kontrola losem, ne tvarem kódu.
 print('\n' + chr(0x3268) + ' ÚHEL × KONEC SE NEPOTKAJÍ (verify_ending_angle.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ending_angle.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ending_angle.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -683,7 +819,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Číslo za datem v RUNAR_DECISIONS.md je jednoznačný klíč. Pravidlo v hlavičce docu nestačilo:
 # 2026-09-23 vznikly za den tři kolize ((6)/(7), (12), (15)) a odkazy ukazovaly na různé záznamy.
 print('\n' + chr(0x3269) + ' ČÍSLA V DECISIONS JEDNOZNAČNÁ (verify_decisions_numbers.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_decisions_numbers.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_decisions_numbers.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -694,10 +830,10 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Seznam adminů je natvrdo v configu klienta i v každé admin edge funkci (ty config načíst nemůžou).
 # 2026-09-23 přibyla sedmá kopie (gpt-review, zrušen 2026-10-09) — shodu dřív nehlídalo nic.
 print('\n' + chr(0x326A) + ' SEZNAM ADMINŮ VŠUDE STEJNÝ (verify_admin_emails.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_admin_emails.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_admin_emails.js')],
                    capture_output=True, text=True, encoding='utf-8')
 # 2026-10-22: + samotest databázové části (stavy před a po sql/2026-10-22_admin_jedno_misto.sql) — produkce se mezi nimi přepnout nedá
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_admin_emails.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_admin_emails.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
 radky = [l for l in output.split('\n') if l.strip()]
@@ -707,7 +843,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Výpis featur tierů (panel účtu + nápověda) se od 2026-09-26 SKLÁDÁ z nastavení (TIER_FEATURES v runar-config.js).
 # KUKY: „abychom to pořád nemuseli dělat manuálně“ — ruční kopie zastaraly (Yggdrasil jako výhoda Premium, Ask chyběl).
 print('\n' + chr(0x326B) + ' FEATURY TIERŮ Z NASTAVENÍ (verify_tier_features.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_tier_features.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_tier_features.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -719,7 +855,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # cizí instrukci a nic nespadne. Test existoval od 2026-08-16, ale ve smoke nebyl a od 2026-09-08 tiše padal (kotva SEEKS
 # = jméno rejstříku, které se tehdy záměrně odebralo). 2026-09-26 kotva = význam věty a test zapojen (BACKLOG, úklid).
 print('\n' + chr(0x326C) + ' MAPY PÁK PODLE POŘADÍ (utils/test_lever_maps.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'utils', 'test_lever_maps.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'utils', 'test_lever_maps.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -730,7 +866,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # §5 v deníku: runy spreadu ze short_text se vykreslí jako kameny z runeSvg, ne jako znaky písma (a Blank nikdy „○“).
 # Do 2026-09-27 to deník dělal textem a nic to nehlídalo (KUKY „jeď bod 4, deník spready glyfy“).
 print('\n' + chr(0x326D) + ' DENÍK: RUNY SPREADU JAKO KAMENY (verify_journal_glyphs.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_journal_glyphs.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_journal_glyphs.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -741,7 +877,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Cena čtení: jeden výpočet (MODEL_PRICES v config + readingCostUsd v utils) pro deník, report i stats.js; admin ji vidí u každého
 # čtení i Asku, běžný uživatel ne (KUKY 2026-09-29 „ať přesně vidíme každé čtení“).
 print('\n' + chr(0x326E) + ' CENA ČTENÍ (verify_reading_cost.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_reading_cost.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_reading_cost.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -752,7 +888,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Texty Kolekce: popis tvaru vedle glyfu + 4 odstavce textu runy — protlačené produkční openCollDetail v obou jazycích
 # (KUKY 2026-09-30 bod 5: „dáme popis do rune collection přesně vedle toho velkého glyfu“). Klíč v datech nestačí (§19.3).
 print('\n' + chr(0x326F) + ' TEXTY KOLEKCE (verify_coll_shape.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_coll_shape.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_coll_shape.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -763,7 +899,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Zamčený Ask + pády jmen tarifů v IS větách (KUKY 2026-09-30: „Standard má druhou, kterou Premium odemyká“; IS „með Vegfarandi“
 # = 1. pád po předložce, is-grammar-qa to nevidí). Stavy tarifů protlačené produkčními funkcemi.
 print('\n' + chr(0x3270) + ' ZAMCENY ASK A PADY TARIFU (verify_ask_teaser.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ask_teaser.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ask_teaser.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -774,7 +910,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Myšlenka ✦ na konec čtení (KUKY 2026-09-30 „nasaď to“, „myšlenka je bez hlasu“): tarif, druh čtení, zdrojová runa, oddělení
 # od textu čtení (a tím od hlasu) — produkční funkce z runar-reading.js a runar-character.js.
 print('\n' + chr(0x3271) + ' MYSLENKA NA KONEC CTENI (verify_thought.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_thought.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_thought.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -785,7 +921,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Obraz podle oblasti (KUKY 2026-10-03 „obraz vybírat podle oblasti, jeď“): zvolená oblast vyřadí obrazy, které patří jen do
 # jiných oblastí (11. sloupec RUNE_IMAGES) — výsledek produkční cestou (single i Norny), EN i IS štítek, bez oblasti beze změny.
 print('\n' + chr(0x3272) + ' OBRAZ PODLE OBLASTI (verify_image_area.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_image_area.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_image_area.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -807,7 +943,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㊶ 2026-10-11 (CODE-tree, port stromu do aplikace): strom v aplikaci = kód labu (build_tree_production.py bere skript labu doslova).
 # Změna labu bez nového výstupu by produkci tiše nechala na staré verzi — owner by na svých čteních viděl jiný strom než v labu.
 print('\n' + chr(0x32B6) + ' STROM V APLIKACI = LAB (verify_tree_prod_sync.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_tree_prod_sync.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_tree_prod_sync.js')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola stromu v aplikaci probehla'
@@ -824,7 +960,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊸ 2026-10-11 (CODE-tune; owner: „jo varianta 7 … ok udělej“): hlas patří ke čtení — jednou ke každému čtení, hlídá ho server a uložený
 # hlas se v deníku pouští znovu. Do té doby proxy přečetla jakýkoli text a „jedno čtení = jeden hlas“ hlídalo jen tlačítko (DECISIONS 2026-10-11 (61)).
 print('\n' + chr(0x32B8) + ' HLAS PATŘÍ KE ČTENÍ (verify_hlas_ke_cteni.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_hlas_ke_cteni.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_hlas_ke_cteni.js')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola hlasu probehla'
@@ -851,9 +987,9 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # islandských dat — Chrome na Windows je nemá a deník psal „May 21, 2026“. Jeden pomocník datumUI (runar-utils.js); kontrola tvrdí
 # výsledek produkčním deníkem a stromem, zdroj (jinde 'is-IS' nesmí) a skutečný Chrome bez okna. DECISIONS 2026-10-11 (67).
 print('\n' + chr(0x32BB) + ' DATUM V JAZYCE UŽIVATELE (verify_datum_ui.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_datum_ui.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_datum_ui.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_datum_ui.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_datum_ui.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
@@ -881,9 +1017,9 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊾ 2026-10-11 (CODE-tune; návrh CODE-read, owner „ano, udělej ty tři chyby“): anglický text natvrdo v JS readeru, který jde do stránky —
 # okno „SPEAK AGAIN IN …?“ a „Voice error: …“ psaly anglicky i v islandské appce a ㉹ ani ㉸ je neviděly. Ráčna, výjimky prázdné.
 print('\n' + chr(0x32BE) + ' ANGLICKÝ TEXT NATVRDO V JS READERU (verify_en_natvrdo.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_en_natvrdo.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_en_natvrdo.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_en_natvrdo.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_en_natvrdo.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
@@ -893,7 +1029,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㊿ 2026-10-12 (CODE-tune): fronta neuložených čtení a Asků patří účtu, který ji vytvořil. Do té doby _flushPending poslal všechno
 # pod právě přihlášeným účtem (resave ukládá podle JWT) — na sdíleném zařízení by se cizí čtení zapsalo do deníku. DECISIONS 2026-10-12 (4).
 print('\n' + chr(0x32BF) + ' FRONTA NEULOŽENÝCH ČTENÍ PATŘÍ ÚČTU (verify_fronta_ucet.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_fronta_ucet.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_fronta_ucet.js')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola fronty neulozenych cteni probehla'
@@ -902,7 +1038,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊀ 2026-10-12 (CODE-tune): prompt závisí jen na jazyku z parametru buildru, ne na globálním lang (rk/rn/rnPrompt/rworld četly globál —
 # spready s jiným globálem měly smíchané jazyky, 16 ze 40 otisků golden). ㊿ byl poslední kroužek v řadě ㊱–㊿; pokračuje se ㊀ (0x3280).
 print('\n' + chr(0x3280) + ' PROMPT JEN Z JAZYKA BUILDRU (verify_jazyk_parametr.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_parametr.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_parametr.js')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola jazyka z parametru probehla'
@@ -912,7 +1048,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # na sol6.1, proč jsi to taky neupravil… Tady v readeru. Což znamená, že nevíš, kde co je.“ Proxy běžela na gpt-6.1-sol, přepínač
 # admina hlásil „GPT-6 sol“ — dvě místa (edge funkce × překlady), která nikdo nehlídal.
 print('\n' + chr(0x3274) + ' STITEK MODELU = MODEL V PROXY (verify_model_labels.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_model_labels.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_model_labels.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -923,7 +1059,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㉵ Databáze čtení v shrine (CODE-tune 2026-10-05, KUKY: „vyberu runu a obraz a uvidím všechna čtení toho obrazu“). Smyšlená
 # čtení (repo je veřejné): obraz EN+IS = jeden řádek přehledu, výběr obrazu, poznámky a ✦ Keep, filtry. Mutace párování IS → FAIL.
 print('\n' + chr(0x3275) + ' DATABAZE CTENI V SHRINE (verify_readings_db.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_readings_db.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_readings_db.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -934,7 +1070,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㉶ Výběr obrazu pro admina (CODE-tune 2026-10-06, KUKY „přidej výběr obrazu pro admina“): admin vybere runě obraz (a význam)
 # a ten drží i mimo sezónu a oblast, single i spread; sáček obrazů runy se nečerpá; ne-admin volbu nemá; prompt_draws nese pin.
 print('\n' + chr(0x3276) + ' VYBER OBRAZU PRO ADMINA (verify_image_pin.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_image_pin.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_image_pin.js')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -945,7 +1081,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㉷ Monitor ozvěn (CODE-tune 2026-10-06, KUKY „potřebuju, aby se to vyhodnocovalo… zapisovat do tabulky“): co z promptu se vrací
 # doslova ve výstupu. Smoke pouští jen samotest na smyšlených čteních (bez databáze) — monitor musí známé ozvěny poznat.
 print('\n' + chr(0x3277) + ' MONITOR OZVEN (monitor_ozveny.js --test)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'monitor_ozveny.js'), '--test'],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'monitor_ozveny.js'), '--test'],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -957,9 +1093,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # v logice, ale `lang === 'is' ? '…' : '…'` kontrola ② nevidí a v2/ jich měl 44 (první počet 57 bral i výběr jazyka).
 # Ráčna: počet na soubor nesmí stoupnout.
 print('\n' + chr(0x3278) + ' TEXT NATVRDO PODLE JAZYKA (verify_lang_ternary.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_lang_ternary.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_lang_ternary.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_lang_ternary.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_lang_ternary.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -971,9 +1107,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # CLAUDE.md §31): v textu pro uživatele, admina nebo model není čeština. Při zavedení našla české admin záložky shrine
 # a českou glosu kořene Óðinn v promptu rozboru jména.
 print('\n' + chr(0x3279) + ' JAZYK KOMUNIKACE (verify_jazyk_ui.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_ui.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_ui.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_ui.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_jazyk_ui.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -984,9 +1120,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㉺ Odkazy z kódu na dokumenty (CODE-read 2026-10-10, kontrola architektury — owner „jak jsi našel README… pozor na to“):
 # ⑯ hlídá odkazy jen v dokumentech; hlavička runar-reporter.js odkazovala na spec, který nikdy neexistoval, a nic to nechytilo.
 print('\n' + chr(0x327A) + ' ODKAZY Z KÓDU NA DOKUMENTY (verify_code_doc_refs.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_code_doc_refs.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_code_doc_refs.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_code_doc_refs.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_code_doc_refs.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -997,9 +1133,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㉽ Mrtvé klíče UI_TEXT (CODE-read 2026-10-10, kontrola architektury): check-translations hlídá jen shodu EN×IS, ne to, jestli
 # klíč někdo čte. Při zavedení 35 mrtvých v obou jazycích (editor charakteru, starý formulář, „3 readings“…) — ráčna podle jmen.
 print('\n' + chr(0x327D) + ' MRTVÉ KLÍČE UI_TEXT (verify_ui_text_used.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ui_text_used.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ui_text_used.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ui_text_used.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ui_text_used.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1010,9 +1146,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㉾ Odhlášení z analýzy (CODE-read 2026-10-10, kontrola architektury část 31): zásady slibují, že čtení odhlášených se do
 # analýzy nedostanou; 11 skriptů četlo readings napřímo a filtr nemělo. Čtení pro analýzu jdou přes scripts/utils/cteni_analyza.sql.
 print('\n' + chr(0x327E) + ' ODHLÁŠENÍ Z ANALÝZY VE SKRIPTECH (verify_opt_out.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_opt_out.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_opt_out.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_opt_out.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_opt_out.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1023,9 +1159,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㉿ Kořen repa z RUNAR_ROOT (CODE-read 2026-10-10, BACKLOG část 37): pre-push pouští smoke v čisté kopii pushovaného commitu;
 # skript s pevnou cestou k repu by tam tiše kontroloval sdílený strom (s cizí rozdělanou prací) a oprava by byla jen na oko.
 print('\n' + chr(0x327F) + ' KOŘEN REPA Z RUNAR_ROOT (verify_runar_root.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_runar_root.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_runar_root.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_runar_root.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_runar_root.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1036,9 +1172,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㉻ Runy písmem (CODE-tune 2026-10-10, KUKY bod 11 „nahradit našimi glyfy“; §5): klíče UI_TEXT s runou na začátku jen přes
 # setRuneText a stránky readeru bez run písmem (kromě ᚱ). Při zavedení našla i ᛜ na stránce soukromí, kterou nikdo nehlásil.
 print('\n' + chr(0x327B) + ' RUNY PÍSMEM (verify_rune_glyphs.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_rune_glyphs.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_rune_glyphs.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_rune_glyphs.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_rune_glyphs.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1061,9 +1197,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # jednodušší na opravu po nějaké změně“): výčet nástrojů kontroly IS a jejich pořadí smí stát jen v CLAUDE.md §2, jinde odkaz.
 # Při zavedení našla 7 kopií mimo §2 (paměti, katalog nástrojů, Prófsteinn, komentář v check-is) — po zániku Yfirlestur zastaraly.
 print('\n' + chr(0x32B1) + ' KONTROLA IS NA JEDNOM MÍSTĚ (verify_is_kontrola_jedno_misto.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_is_kontrola_jedno_misto.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_is_kontrola_jedno_misto.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_is_kontrola_jedno_misto.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_is_kontrola_jedno_misto.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1075,9 +1211,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # angličtinu dvakrát — statické HTML (záloha, než naběhne JS) a slovník v JS. Pravidlo „měnit obojí“ stálo jen v komentáři (§30);
 # při zavedení našla nadpis „Online purchase“ rozešlý od 2026-05-20 (sjednocen v témže commitu).
 print('\n' + chr(0x32B2) + ' KOPIE TEXTŮ STRÁNEK (verify_page_copies.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_page_copies.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_page_copies.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_page_copies.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_page_copies.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1088,9 +1224,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㊳ Importy edge funkcí s přesnou verzí (CODE-tune 2026-10-11, nález CODE-read kolo 2 / 9; owner „8. připrav a pak nasaď“): všech 10
 # funkcí bralo plovoucí `esm.sh/@supabase/supabase-js@2` — každé nasazení jiná knihovna a cizí CDN v cestě. Připnuto na npm: x.y.z.
 print('\n' + chr(0x32B3) + ' IMPORTY EDGE FUNKCÍ S PŘESNOU VERZÍ (verify_edge_imports.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_edge_imports.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_edge_imports.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_edge_imports.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_edge_imports.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1102,7 +1238,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # jakmile se jich dotknou“): mapa scripts/utils/pravidla_mapa.json nesmí ukazovat do prázdna (sloučené §, přejmenovaný nadpis, mrtvá
 # paměť) a hook pravidla_pri_dotyku.py musí projít samotestem. DECISIONS 2026-10-11 (17).
 print('\n' + chr(0x32B4) + ' PRAVIDLA PŘI DOTYKU — MAPA A HOOK (verify_pravidla_mapa.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_pravidla_mapa.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_pravidla_mapa.js')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola mapy pravidel probehla'
@@ -1121,9 +1257,9 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # která kontrola, hook nebo nástroj ho drží, nebo „nevynutitelné + proč“. Padá na nové § bez řádku, řádek pro zrušené §, nosič, který
 # neexistuje nebo ho smoke nepouští. Pravidla o bumpu a o délce doců byla jen próza a obě se porušila — pravidlo bez nosiče je přání.
 print('\n' + chr(0x3281) + ' MAPA NOSIČŮ PRAVIDEL (verify_nosice.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_nosice.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_nosice.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_nosice.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_nosice.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1134,9 +1270,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㊂ Zákazy a cesty (CODE-read 2026-10-13, owner „co s tím? … pokračuj v kontrole“ nad mapou nosičů ㊁): části pravidel, které nedržela
 # žádná kontrola — ᚱ bez ozdob a neskrytý reader-content (§5), jméno nikdy z e-mailu (§12), každý výklad ve všech pěti funkcích (§13).
 print('\n' + chr(0x3282) + ' ZÁKAZY A CESTY §5 §12 §13 (verify_zakazy_cesty.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_zakazy_cesty.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_zakazy_cesty.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_zakazy_cesty.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_zakazy_cesty.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1147,9 +1283,9 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㊃ Kalkulačka návratnosti (CODE-read 2026-10-13; owner „payback nemá být odkaz na claude… nevadí, pokud to bude webovka“): záložka
 # PAYBACK ve shrine čte čísla z tabulek RUNAR_PRICING.md. Kontrola pustí týž parser na doc — tabulky jdou přečíst a položky dají „Celkem“.
 print('\n' + chr(0x3283) + ' KALKULAČKA NÁVRATNOSTI ČTE RUNAR_PRICING (verify_payback_pricing.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_payback_pricing.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_payback_pricing.js')],
                    capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_payback_pricing.js'), '--test'],
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_payback_pricing.js'), '--test'],
                     capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
@@ -1182,7 +1318,7 @@ check((_sh[0] if r.returncode == 0 and _sh else 'commit_vlastni samotest SELHAL'
 # (DECISIONS 2026-10-13 (6)); první skutečný hlas po nasazení tam zůstal — hledalo se jen podle přesného textu a ~5 s. Kontrola protlačí
 # skutečný kód úklidu (smazHistorii) podvrženými odpověďmi ElevenLabs a ověří, kterou položku smaže a co zaloguje.
 print('\n' + chr(0x3285) + ' MAZÁNÍ Z HISTORIE ELEVENLABS (verify_el_historie.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_el_historie.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_el_historie.js')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola mazani historie ElevenLabs probehla'
@@ -1200,7 +1336,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊇ Serverový ceník modelů (CODE-tune 2026-10-14, DECISIONS 2026-10-14 (13)): ranní souhrn provozu počítá cenu čtení na serveru —
 # _shared/ceny_modelu.ts je generované z MODEL_PRICES a readingCostUsd ve v2/; změna jen ve v2/ by souhrn tiše počítala staré ceny.
 print('\n' + chr(0x3287) + ' CENÍK MODELŮ NA SERVERU (verify_ceny_server.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ceny_server.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ceny_server.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola ceniku probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1208,7 +1344,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊈ Hlídání provozu (CODE-tune 2026-10-14, DECISIONS 2026-10-14 (13)): prahy, e-mail jen při změně stavu a ranní souhrn protlačené
 # známými daty — upozornění, které nepřijde, je horší než žádné; to, které chodí pořád, se přestane číst.
 print('\n' + chr(0x3288) + ' HLÍDÁNÍ PROVOZU (verify_ops_souhrn.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ops_souhrn.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ops_souhrn.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola hlidani provozu probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1216,7 +1352,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # Opuštěné účty (CODE-tune 2026-11-01, DECISIONS 2026-11-01 (3)): lhůty upozornění a smazání, ochrany a e-mail na známých datech —
 # účty staré 3 roky v provozu dlouho nebudou, chyba by se ukázala až smazáním něčího účtu.
 print('\n' + 'OPUŠTĚNÉ ÚČTY (verify_necinne_ucty.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_necinne_ucty.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_necinne_ucty.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip() and 'ExperimentalWarning' not in l and 'trace-warnings' not in l]
 posl = [l for l in radky if l.startswith(('OK', 'FAIL'))]
 check((posl[-1] if posl else 'opuštěné účty: bez verdiktu').strip(), r.returncode == 0 and bool(posl) and posl[-1].startswith('OK'), '\n'.join(radky))
@@ -1224,7 +1360,7 @@ check((posl[-1] if posl else 'opuštěné účty: bez verdiktu').strip(), r.retu
 # Upozornění na runu dne (CODE-tune 2026-11-18, DECISIONS 2026-11-18 (1)): podpis VAPID ověřený veřejným klíčem a brána push služeb
 # v kódu i v CHECK tabulky — funkce se tu spustit nedá a chybný podpis by se ukázal jen tím, že ráno nikomu nic nepřijde.
 print('\n' + 'UPOZORNĚNÍ NA RUNU DNE (verify_web_push.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_web_push.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_web_push.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip() and 'ExperimentalWarning' not in l and 'trace-warnings' not in l]
 posl = [l for l in radky if l.startswith(('OK', 'FAIL'))]
 check((posl[-1] if posl else 'web push: bez verdiktu').strip(), r.returncode == 0 and bool(posl) and posl[-1].startswith('OK'), '\n'.join(radky))
@@ -1232,8 +1368,8 @@ check((posl[-1] if posl else 'web push: bez verdiktu').strip(), r.returncode == 
 # ㊉ Mapa souborů (CODE-read 2026-10-15, kolo 4): každý v2/runar-* v „Soubory a jejich zodpovědnost“, nic navíc — chyběly
 # v ní dva moduly shrine od dvou session a nic to nehlídalo. Od 2026-11-26 bydlí v docs/projekt-mapa.md (CLAUDE.md jen odkaz).
 print('\n' + chr(0x3289) + ' MAPA SOUBORŮ APPKY (verify_soubory_claude.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_soubory_claude.js')], capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_soubory_claude.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_soubory_claude.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_soubory_claude.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola mapy souboru probehla'
@@ -1242,8 +1378,8 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㊊ Automatická mazání (CODE-tune 2026-10-16, owner: „chci vždy potvrzení že úloha po 6 měsících proběhla kde a co smazala. musíme mít
 # kontroly! to platí pro všechna podobné příkazy.“): každé mazání v registru MAZANI, jeho kód zapisuje „purge“, ops-watch ho hlídá.
 print('\n' + chr(0x328A) + ' AUTOMATICKÁ MAZÁNÍ (verify_mazani.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js')], capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola automatickych mazani probehla'
@@ -1252,8 +1388,8 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㊋ Soupis komponent (CODE-tune 2026-10-20, owner: „musíš to mít někde speciálně napsané, abys to dodržoval? Tak to udělej.“):
 # nová třída v runar-reader.css použije komponentu ze soupisu (hlavička verify_komponenty.js) nebo má důvod; zaoblení 0; barvy tokeny.
 print('\n' + chr(0x328B) + ' SOUPIS KOMPONENT (verify_komponenty.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js')], capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0 and r2.returncode == 0
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola soupisu komponent probehla'
@@ -1262,7 +1398,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # ㊌ Skládání promptu pro server (CODE-tune 2026-10-21, krok 1 plánu infrastruktury „prompt na server“, owner „ok začni“): balíček
 # supabase/functions/_shared/prompt_skladani.mjs je aktuální a dává bajtově stejný prompt jako prohlížeč (40 golden vzorků).
 print('\n' + chr(0x328C) + ' SKLÁDÁNÍ PROMPTU NA SERVERU (verify_prompt_skladani.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_skladani.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_skladani.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola skladani promptu probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1270,7 +1406,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊍ Stín skládání promptu (CODE-tune 2026-10-21, „prompt na server“ F2): co appka v prohlížeči zapíše (`stin`), z toho server složí
 # tentýž systém i prompt (skutečná appka v Chrome bez okna, 22 vzorků EN+IS) — jinak by F3 tiše změnilo čtení.
 print('\n' + chr(0x328D) + ' STÍN SKLÁDÁNÍ PROMPTU (verify_prompt_stin.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_stin.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_stin.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola stinu promptu probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1279,7 +1415,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # mutace ukázala, že vypnutí ochrany (i `if (!userId) return 401`) nepozná žádná kontrola. Každá ochrana, funkce a mode claude-proxy
 # musí stát v mapě s popisem; změněná nebo nezapsaná ochrana = FAIL.
 print('\n' + chr(0x328E) + ' MAPA OCHRAN EDGE FUNKCÍ (verify_mapa_ochran.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_mapa_ochran.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_mapa_ochran.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola mapy ochran probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1287,7 +1423,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊏ Nic před přihlášením (CODE-read 2026-10-21): stín promptu se dostal před `if (!userId)` (4e966cc) a nic to nechytilo. Před bránou
 # identity žádný zápis, model, fetch ani práce na pozadí.
 print('\n' + chr(0x328F) + ' NIC PŘED PŘIHLÁŠENÍM (verify_nic_pred_prihlasenim.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_nic_pred_prihlasenim.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_nic_pred_prihlasenim.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola pred prihlasenim probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1295,7 +1431,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊐ Google Play bez nákupu (CODE-read 2026-10-21, owner „2. ano, postav to“, návrh CODE-web): appka z Play (?src=play) nesmí mít odkaz
 # ani tlačítko na stránku, odkud se dá zaplatit (consumption-only, DECISIONS 2026-10-19 (4)). Skutečný prohlížeč, JOURNEY_URL podvržené.
 print('\n' + chr(0x3290) + ' GOOGLE PLAY BEZ NÁKUPU (verify_play_bez_nakupu.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_play_bez_nakupu.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_play_bez_nakupu.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola Google Play probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1303,8 +1439,8 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊑ Web × appka — jména (CODE-read 2026-10-21, owner „5. ano, postav to“, návrh CODE-web): web načítá živé soubory appky do téhož prostoru
 # jmen; dvojí deklarace (const v appce × var ve webu) dnes shodila /heim/, /ferdin/, /kort/ na ~10 min. Hlídá i funkce, které web volá.
 print('\n' + chr(0x3291) + ' WEB × APPKA — JMÉNA (verify_web_appka_jmena.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_web_appka_jmena.js')], capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_web_appka_jmena.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_web_appka_jmena.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_web_appka_jmena.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola jmen web × appka probehla'
 check(prvni.strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
@@ -1312,7 +1448,7 @@ check(prvni.strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:
 # ㊒ Bez Supabase Storage (CODE-read 2026-10-22, DECISIONS 2026-10-22 (6)): portrét ze Storage přetáhl egress Supabase Free (11,4 / 5 GB).
 # Statické soubory appky a webu patří do repa; adresa „/storage/v1/object/public/“ v kódu = FAIL.
 print('\n' + chr(0x3292) + ' BEZ SUPABASE STORAGE (verify_bez_storage.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_bez_storage.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_bez_storage.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola storage probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1320,7 +1456,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊓ Anatomie promptu (CODE-tune 2026-10-22, owner: „vědět přesně, z čeho se skládá čtení“): každý řádek promptu patří označenému kusu
 # (_kus) — jinak by anatomie, recept čtení i skladač ve shrine tiše vynechaly, co model dostal.
 print('\n' + chr(0x3293) + ' ANATOMIE PROMPTU (verify_anatomie_promptu.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_anatomie_promptu.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_anatomie_promptu.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola anatomie probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1336,7 +1472,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊕ Funkce z inline handlerů (CODE-read 2026-10-22, ověření (11) bod 1): každé jméno volané z onclick/onchange… v readeru a v šablonách
 # jeho skriptů v běžící appce existuje. Přejmenovaná funkce = mrtvé tlačítko; lapač chyb appky chybu z HTML handleru neodeslal.
 print('\n' + chr(0x3295) + ' FUNKCE Z INLINE HANDLERŮ (verify_onclick_funkce.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_onclick_funkce.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_onclick_funkce.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola inline handleru probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1345,8 +1481,8 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # má ikony, veřejná i náhled při sdílení (og), popisy z UI_TEXT, místní odkazy vedou na soubory, 404.html a favicon.ico existují.
 # Rozdílný popis od UI_TEXT je jen žluté ⚠ (text mění tune, srovná ho příští nasazení webu) — vypíše se i při úspěchu (§19.2).
 print('\n' + chr(0x3296) + ' HLAVIČKY WEBU (verify_web_hlavicky.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_web_hlavicky.js')], capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_web_hlavicky.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_web_hlavicky.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_web_hlavicky.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 for _l in r.stdout.splitlines():
     if _l.startswith('⚠'):
         print('  ' + _l)
@@ -1357,8 +1493,8 @@ check(prvni.strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:
 # ㊗ Hlas rituálu (CODE-tune 2026-10-28, owner: varianta F = hlas rituálu): nahrávka u appky (v2/audio/) je namluvená z dnešního
 # ritual_text — otisk textu v RUNAR_RITUAL_HLAS. Změněný text bez nové nahrávky by zněl starým textem a nikdo by to nepoznal.
 print('\n' + chr(0x3297) + ' HLAS RITUÁLU (verify_ritual_hlas.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ritual_hlas.js')], capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_ritual_hlas.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ritual_hlas.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_ritual_hlas.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola hlasu ritualu probehla'
 check(prvni.strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
@@ -1367,7 +1503,7 @@ check(prvni.strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:
 # intonační značky (_shared/voice_direction.ts). Pojistka: text bez značek = čtení slovo od slova, jinak hlas bez značek — Rúnar nesmí
 # nahlas říct, co ve čtení nestojí. Modul se importuje a pouští na podstrčených odpovědích modelu (model se nevolá).
 print('\n' + chr(0x3298) + ' HLAS VÝKLADU (verify_hlas_rezie.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_hlas_rezie.js')], capture_output=True, text=True, encoding='utf-8')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_hlas_rezie.js')], capture_output=True, text=True, encoding='utf-8')
 for _l in r.stdout.splitlines():
     if _l.startswith('⚠'):
         print('  ' + _l)
@@ -1379,7 +1515,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # web/site/en/runes/ generuje scripts/web_runy.py z dat appky. Ruční úprava stránky nebo změna generátoru bez přegenerování = FAIL;
 # změněný text v appce = jen ⚠ (text mění tune, web nasazuje web — scripts/web_nasad.py stránky před nasazením přegeneruje sám).
 print('\n' + chr(0x3299) + ' STRÁNKY RUN NA WEBU (verify_web_runy.py)')
-r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_web_runy.py')], capture_output=True, text=True, encoding='utf-8')
+r = _beh([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_web_runy.py')], capture_output=True, text=True, encoding='utf-8')
 for _l in r.stdout.splitlines():
     if _l.startswith('⚠'):
         print('  ' + _l)
@@ -1390,12 +1526,12 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # 2026-11-23 (CODE-tune, údržba): nedefinované jméno v appce — za měsíc třikrát „X is not defined“ až u uživatele
 # (tlacitkoNavstevnika, _loadingMotto, loadEl). Parser acorn z Node, deklarace ze všech v2/*.js a HTML.
 print('\n' + chr(0x329A) + ' NEDEFINOVANÁ JMÉNA V APPCE (verify_nedefinovane.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_nedefinovane.js')],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_nedefinovane.js')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[0] if radky else 'kontrola nedefinovanych jmen probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[1:]) if r.returncode != 0 else '')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_nedefinovane.js'), '--test'],
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_nedefinovane.js'), '--test'],
                    capture_output=True, text=True, encoding='utf-8')
 check(((r.stdout + r.stderr).strip().split('\n') or [''])[-1].strip() or 'samotest nedefinovanych jmen', r.returncode == 0)
 
