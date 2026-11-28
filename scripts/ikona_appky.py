@@ -7,7 +7,7 @@
 # v mobilu. necháme i s kamenem.“ → výchozí je holé R se zlatým rámečkem; --kamen dá R v kameni jako na kartě, --bez-ramecku
 # rámeček vynechá (= první náhled).
 # Owner 2026-11-01 (přes CODE-tune): „teď mě napadá R v lucerně. samozřejmě že by muselo být větší, aby šlo R poznat, ale je to
-# zajímavý nápad“ → „5. ano udělej náhled D“. --lucerna: lucerna z kresby N1 (docs/inbox/2026-10-30-pirko-a-symboly.html — tam
+# zajímavý nápad“ → „5. ano udělej náhled D“. --lucerna: lucerna z kresby N1 (docs/nahledy/2026-10-30-pirko-a-symboly.html — tam
 # byla pro návod malá, owner 2026-10-30: „lucerna nejde poznat … třeba ji budeme moci použít větší někde jinde“), R svítí místo
 # plamene. Sklo je proti N1 širší, ať je R co největší; R je i tak menší než bez lucerny (rozměry vypíše main()).
 # Kresba R se nekopíruje: skript volá produkční runeSvg (v2/runar-utils.js) nad RUNE_SVGS.Raidho (v2/runar-svgs.js). Holé R =

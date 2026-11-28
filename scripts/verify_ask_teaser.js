@@ -4,7 +4,7 @@
 // otázce musí stát, který tarif otevírá další; dřív pole jen zmizelo. (2) IS lákací věty dosazovaly jméno tarifu v 1. pádě
 // i po předložce („opnast með Vegfarandi“; korpus „með vegfaranda“ 7 × „með vegfarandi“ 0) — is-grammar-qa to nevidí, takže to
 // hlídá tahle kontrola: pády bydlí v TIERS.*.label_is_dat/_acc a do vět je dává tierLabel().
-// (3) 2026-11-01 (owner, náhled teaserů docs/inbox/2026-11-01-teasery.html body 1–2): zamčený Ask má živé pole a ASK; po ASK se model
+// (3) 2026-11-01 (owner, náhled teaserů docs/nahledy/2026-11-01-teasery.html body 1–2): zamčený Ask má živé pole a ASK; po ASK se model
 // NEvolá a rozzáří se závoj s účtem, který otázku otevře — protlačeno skutečným askRunar() (bod 6 níž), ne tvarem kódu.
 // SLEPÉ MÍSTO (dokázané mutací 2026-09-30): větev `!vt` v _refreshAskTeaser (nejvyšší tarif, teaser viditelný) je pojistka —
 // v dnešních stavech na ni nic nedojde (Premium teaser nikdy neukáže), takže ji tahle kontrola nevidí.

@@ -499,7 +499,7 @@ function _nameModalTexts() {
 }
 
 // Okno, které appka otevírá SAMA (jméno po přihlášení, souhlas testera), počká, až žádné jiné okno nebude otevřené.
-// Vada 3 z průchodu appkou (docs/inbox/2026-10-19-pruchod-appkou.md): „Where to start“ na okno se jménem čekalo, ale obráceně ne —
+// Vada 3 z průchodu appkou (docs/zdroje/2026-10-19-pruchod-appkou.md): „Where to start“ na okno se jménem čekalo, ale obráceně ne —
 // profil, který doběhl až po „Where to start“, otevřel okno se jménem přes něj. Okno otevřené ťuknutím (úprava jména) nečeká.
 function _azBudeVolno(fn, _pokus) {
   if (document.querySelector('.modal-overlay.open')) { if ((_pokus || 0) < 40) setTimeout(function () { _azBudeVolno(fn, (_pokus || 0) + 1); }, 1500); return; }
@@ -914,7 +914,7 @@ function _updateAreaSeekLabels() {
   const albl = document.getElementById('area-lbl');
   const _isVisitor = !currentUser;
   // Štítky zámku u popisků („· Become a … to unveil“, „· {card} unveils all“) pryč 2026-11-01 (owner, náhled teaserů body 3–4,
-  // docs/inbox/2026-11-01-teasery.html): zamčenou volbu vysvětlí závoj u voleb po klepnutí (_zamekKlep).
+  // docs/nahledy/2026-11-01-teasery.html): zamčenou volbu vysvětlí závoj u voleb po klepnutí (_zamekKlep).
   const _optSpan = _isVisitor ? '' : ' <span class="opt">'+t('opt')+'</span>';
   // 2026-09-29 (report KUKY 11:32): „+“ za popiskem rozbalí jednu větu, co volba ve čtení dělá (toggleFormHint níž).
   // 2026-10-20 (owner: „když najedu kurzorem na area, seeking, intention, neobjeví se ručička stejně jako … how a reading works“): tlačítkem
@@ -954,7 +954,7 @@ function _updateTrialTexts() {
 }
 
 // Ikony záložek (owner 2026-10-19, DECISIONS 2026-10-19 (8): „ikony záložek dobrý … runy se dávají do váčku“). Kresby CODE-read
-// (docs/inbox/2026-10-19-symboly-uctu-a-zalozek.html), barva = barva textu záložky (currentColor), takže aktivní záložka je zlatá
+// (docs/nahledy/2026-10-19-symboly-uctu-a-zalozek.html), barva = barva textu záložky (currentColor), takže aktivní záložka je zlatá
 // i s ikonou. Do té doby znaky ✧ ✦ ◌ ◈ v UI_TEXT atab_* — teď je text bez znaku a ikonu přidá _zalozka (jedno místo pro všech pět).
 var TAB_IKONY = {
   liferune:   '<path d="M12 21v-7"/><path d="M12 14c-4 0-6-3-6-6 3 0 6 2 6 6z"/><path d="M12 12c0-4 2.5-6.5 6-6.5 0 3.5-2.5 6.5-6 6.5z"/><path d="M8 21h8"/>',
@@ -1390,7 +1390,7 @@ function _wtsPaint() {
   setText('wts-open', t('wts_open')); setText('wts-later', t('wts_later'));
 }
 // Ikona u BEFORE WE BEGIN (2026-10-21 svíčka rozzářená jednou za načtení appky; od 2026-10-30 kadidlo, které místo rozzáření jednou
-// vypustí kouř — owner nad náhledem docs/inbox/2026-10-30-papir.html: „insent kouř výborně“, „K1 … dej to do appky“). Formulář je pod
+// vypustí kouř — owner nad náhledem docs/nahledy/2026-10-30-papir.html: „insent kouř výborně“, „K1 … dej to do appky“). Formulář je pod
 // Rúnarovou fotkou, proto až ve chvíli, kdy nadpis poprvé dojede na obrazovku (jinak by kouř proběhl mimo dohled). Když je otevřené okno
 // (typicky „Where to start“, které samo rozsvěcí „How a reading works“), kadidlo nehoří — dvě věci naráz by se pletly.
 function _svickaPriOtevreni() {
@@ -1505,7 +1505,7 @@ function _hlasyTextu() {
   });
 }
 // Rituál pod BEFORE WE BEGIN (owner 2026-10-27) a „How a reading works“: nadpis je rozbalovač. Od 2026-10-30 PAPÍR (owner nad náhledem
-// docs/inbox/2026-10-30-papir.html: „papír super, svíčka super“; „before we begin se rozbalí na papír stejně“): zavřený proužek
+// docs/nahledy/2026-10-30-papir.html: „papír super, svíčka super“; „before we begin se rozbalí na papír stejně“): zavřený proužek
 // s nadpisem a notou; otevřený se rozvine dolů PŘES formulář a řádky se objevují, jak list sjíždí; ťuknutí kamkoli vedle ho rychle
 // stáhne a hlas utichne (owner „7. ano“). Nota zavřený papír napřed rozvine, pak se vytáhne svíčka a hraje. Dlouhý text: papír je vysoký
 // jako svíčka i s voskem přetékajícím přes podložku, dál se v něm posouvá (owner 2026-10-31 nad screenshotem telefonu: „zkrátíme okno,
@@ -1755,7 +1755,7 @@ function _kolekceZamek() {
   if (n) { const r = n.getBoundingClientRect(); if (r.top < 56 || r.bottom > (window.innerHeight || 0)) _posunPodListu(n, false, 8); }
   if (b && typeof window.rozsvit === 'function') window.rozsvit(b);
 }
-// Klepnutí na zamčenou volbu ve formuláři (owner 2026-11-01, náhled teaserů body 3–4, docs/inbox/2026-11-01-teasery.html): u voleb, kde
+// Klepnutí na zamčenou volbu ve formuláři (owner 2026-11-01, náhled teaserů body 3–4, docs/nahledy/2026-11-01-teasery.html): u voleb, kde
 // člověk klepl, se rozzáří závoj (zavoj, runar-utils.js); pilulka se nevybere. Návštěvník: „{co} opens with {tier}“ + BECOME A {TIER} →
 // (přihlášení). Rune Seeker, jehož další čtení je volné (_volneCteniDalsi): „všechno otevírá karta“ + YOUR {CARD} → (okno cesty rovnou
 // na kartě, _kartaVOkne). Do té doby návštěvník dostal štítek u popisku a svíčku na tlačítku v horním pruhu (2026-10-19, DECISIONS
@@ -2137,7 +2137,7 @@ function toggleTierDesc() {
 }
 
 // ─── TOPBAR DROPDOWN ─────────────────────────────────────
-// ─── ÚČET V LIŠTĚ (2026-10-28, schválený návrh docs/inbox/2026-10-28-ucet-a-menu-navrh.html) ───
+// ─── ÚČET V LIŠTĚ (2026-10-28, schválený návrh docs/nahledy/2026-10-28-ucet-a-menu-navrh.html) ───
 // Položka menu: úvodní značka textu („? GUIDE & FAQ“) do vlastního <span class="sp-ik"> (1,35 × text) — značka zůstává v překladu (jedno místo).
 // Značka = první slovo bez písmene a číslice (\p{L}\p{N}); rozsah À–ɏ bral i × (U+00D7) za písmeno a „× DELETE ACCOUNT“ zůstal bez ikony.
 function _spText(id, v) {

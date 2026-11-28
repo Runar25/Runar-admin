@@ -206,7 +206,7 @@ const MERENI = `(() => {
       readerRune = null; _lastDrawn = [];
       showAppTab('journal'); await sl(150); if (!a.paused) v.push('hlas hraje dál po přepnutí záložky'); showAppTab('reading');
       _capStop('cap'); ap.classList.remove('visible');
-      // papíry „How a reading works“ a BEFORE WE BEGIN (owner 2026-10-30 nad náhledem docs/inbox/2026-10-30-papir.html): zavřený proužek
+      // papíry „How a reading works“ a BEFORE WE BEGIN (owner 2026-10-30 nad náhledem docs/nahledy/2026-10-30-papir.html): zavřený proužek
       // se vejde (IS má delší nadpis), nota zavřený papír rozvine PŘES obsah (#reader-note se nehne), svislá svíčka se vytáhne a hraje,
       // po dohrání zmizí; ťuknutí vedle papír stáhne
       setLang('is'); await sl(300);

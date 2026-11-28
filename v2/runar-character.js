@@ -640,7 +640,7 @@ var RUNE_IMAGES = [
   ['Berkana','bright','Rabarbarinn teygir sig upp úr kaldri moldinni við suðurvegginn.','The rhubarb noses up through the cold soil by the south wall.','nýtt upphaf','new beginnings','P'],
   // 2026-09-23 (KUKY: „mluvi o teplu a pak fire, pod kamenem to nesedi"): horky pramen je teplo bez svetla i plamene; skryte teplo uz nese [21]. Kyndill = prvni klic Kenaz. Kenaz 3/3.
   ['Kenaz','any','Kyndillinn lýsir aðeins nokkur skref fram á veginn.','The torch lights only a few steps of the way ahead.','kyndill','torch','P'],
-  // ── 2026-09-26: z GPT inspirace (docs/inbox/2026-09-25-gpt-obrazy-24-run-plus-blank.txt), zkráceno na konkrétní islandskou scénu;
+  // ── 2026-09-26: z GPT inspirace (docs/zdroje/2026-09-25-gpt-obrazy-24-run-plus-blank.txt), zkráceno na konkrétní islandskou scénu;
   // nápady o vnitřním stavu („člověk si uvědomí…“) vynechány — ve čtení by z nich bylo tvrzení o nitru. Brána se statickými popisy
   // (3 slepí soudci, docs/eval/2026-09-26-obrazy/) každý 3/3. Neprošly: kajka na hnízdě (Algiz → Berkana 3/3), tölt (Raidho → Ehwaz 3/3).
   // IS vymyšleno islandsky, korpus + is-grammar-qa čisté („sérðu“ nerozparsováno → „sérð þú“).

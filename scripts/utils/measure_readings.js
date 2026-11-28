@@ -5,7 +5,7 @@
 // Do 2026-08-09 se počítala ad-hoc skripty, které nikde nezůstaly — takže baseline
 // nešel zopakovat. Tenhle skript je metoda; čísla z něj bydlí v RUNAR_EVAL_LOG.md.
 //
-//   node scripts/utils/measure_readings.js docs/inbox/probe-is-v14.jsonl
+//   node scripts/utils/measure_readings.js docs/eval/2026-08-09-sondy-uhly/probe-is-v14.jsonl
 //   node scripts/utils/measure_readings.js ~/runar-eval/tester-<datum>.jsonl
 //   node scripts/utils/measure_readings.js a.jsonl b.jsonl        (porovná dávky)
 //   node scripts/utils/measure_readings.js --balance davka.jsonl   (rozložení losovaných pák)

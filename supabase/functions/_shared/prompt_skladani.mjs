@@ -2509,7 +2509,7 @@ function runeSvg(rune, opts) {
 }
 
 // Pírko Huginna před myšlenkou na konci čtení (owner 2026-10-30 „12. huginn je moc dobrý nápad. udělej pírko“; náhled
-// docs/inbox/2026-10-29-symbol-myslenky.html, varianta 1). Huginn = Myšlenka v našem kánonu (RUNAR_DESIGN.md, „Huginn a Muninn“).
+// docs/nahledy/2026-10-29-symbol-myslenky.html, varianta 1). Huginn = Myšlenka v našem kánonu (RUNAR_DESIGN.md, „Huginn a Muninn“).
 // Do té doby ✦ z písma. Model dál píše ✦ jako značku v textu (prompt beze změny) — kresbu dává jen appka: čtení i deník odsud.
 // Pírko se při objevení jednou snese a usadí (.myslenka-pero v runar-reader.css).
 function myslenkaSvg() {
@@ -2684,7 +2684,7 @@ function tp(key, vars) {
   return s;
 }
 
-// ── ZÁVOJ (owner 2026-11-01, schválený náhled docs/inbox/2026-11-01-teasery.html) ─────────────────────────────────────────────
+// ── ZÁVOJ (owner 2026-11-01, schválený náhled docs/nahledy/2026-11-01-teasery.html) ─────────────────────────────────────────────
 // Co se dá ovládat, jde ovládat až do chvíle, kdy přijde hodnota; pak se u toho místa rozzáří závoj: jedna Rúnarova věta a jedno
 // tlačítko (okno cesty, přihlášení, karta). JEDNA funkce a jedna třída (.zavoj) pro Ask, volby ve formuláři i deník — žádné kopie
 // po místech (§18). Rozzáření = svíčka rozsvit (runar-helper.js), táž jako u pozvánek návštěvníka.
@@ -3608,7 +3608,7 @@ function costLabel(u) {
 // ─── ZNAČKY ÚČTŮ (owner 2026-10-19, DECISIONS 2026-10-19 (8)) ───────────────────────────────────────────────────────────────────
 // Kámen z RUNE_SVGS (bez runy — první path je kámen) + symbol na středu jeho skutečného obrysu: Visitor prázdný Blank · Rune Seeker plamen
 // v Isa · Rune Walker stezka v Othila · Rune Wanderer hory s ptákem v Uruz. Symboly jsou zastávky na cestě, ne hodnosti (žádné hvězdy ani
-// koruny). Kresby CODE-read (docs/inbox/2026-10-19-symboly-uctu-a-zalozek.html). JEDINÉ místo: okno v appce i web therunekeeper.com čtou
+// koruny). Kresby CODE-read (docs/nahledy/2026-10-19-symboly-uctu-a-zalozek.html). JEDINÉ místo: okno v appce i web therunekeeper.com čtou
 // odtud (CODE-web 2026-10-19 — do té doby měl tvary opsané v náhledu). Pohyb (plamen, stezka, pták) jen u „you are here“ — třída .zivy,
 // CSS v runar-reader.css; bez animací (prefers-reduced-motion) v klidu.
 var _ZN_STEZKA = { x0: 8, x1: 28, A: 5.2, k: 2.1, w: 3.4, f: 2.4 };
@@ -4420,7 +4420,7 @@ var RUNE_IMAGES = [
   ['Berkana','bright','Rabarbarinn teygir sig upp úr kaldri moldinni við suðurvegginn.','The rhubarb noses up through the cold soil by the south wall.','nýtt upphaf','new beginnings','P'],
   // 2026-09-23 (KUKY: „mluvi o teplu a pak fire, pod kamenem to nesedi"): horky pramen je teplo bez svetla i plamene; skryte teplo uz nese [21]. Kyndill = prvni klic Kenaz. Kenaz 3/3.
   ['Kenaz','any','Kyndillinn lýsir aðeins nokkur skref fram á veginn.','The torch lights only a few steps of the way ahead.','kyndill','torch','P'],
-  // ── 2026-09-26: z GPT inspirace (docs/inbox/2026-09-25-gpt-obrazy-24-run-plus-blank.txt), zkráceno na konkrétní islandskou scénu;
+  // ── 2026-09-26: z GPT inspirace (docs/zdroje/2026-09-25-gpt-obrazy-24-run-plus-blank.txt), zkráceno na konkrétní islandskou scénu;
   // nápady o vnitřním stavu („člověk si uvědomí…“) vynechány — ve čtení by z nich bylo tvrzení o nitru. Brána se statickými popisy
   // (3 slepí soudci, docs/eval/2026-09-26-obrazy/) každý 3/3. Neprošly: kajka na hnízdě (Algiz → Berkana 3/3), tölt (Raidho → Ehwaz 3/3).
   // IS vymyšleno islandsky, korpus + is-grammar-qa čisté („sérðu“ nerozparsováno → „sérð þú“).

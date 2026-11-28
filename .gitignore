@@ -55,3 +55,9 @@ runar-provoz.html
 supabase/.temp/
 # náhled stránek run (scripts/web_runy.py --nahled, CODE-web 2026-11-02) — generovaný, necommitovat
 web/nahled-runy/
+
+# Soukromé podklady (2026-11-28, CODE-tune, owner „najdi nejlepší řešení“ k ukládání dokumentů): repo je VEŘEJNÉ. Co nesmí ven (obchod,
+# konkurence, osobní údaje), ukládá Code do soukrome/, Cowork do „Claude outputs/“. Hledá v nich scripts/utils/uz_vime.js; hlídá
+# scripts/verify_ulozeni.js (smoke). Pozor: nejsou v gitu ani v noční záloze — doslovný text vložený ownerem je i v přepisech konverzací.
+soukrome/
+Claude outputs/

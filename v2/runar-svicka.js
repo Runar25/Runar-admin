@@ -1,5 +1,5 @@
 // runar-svicka.js — JEDINÝ přehrávač appky jako svíčka: hlas čtení, Kolekce, deník (vodorovná, s časem) a rituál s návodem
-// (svislá v okraji papíru, od 2026-10-30 — owner nad náhledem docs/inbox/2026-10-30-papir.html: „papír super, svíčka super“).
+// (svislá v okraji papíru, od 2026-10-30 — owner nad náhledem docs/nahledy/2026-10-30-papir.html: „papír super, svíčka super“).
 //
 // Proč (owner 2026-10-29, hlášení 9c7d57f1 + 63278a3a; náhledy docs/inbox/2026-10-29-prehravac-svicka.*): přehrávač má být svíčka
 // ve stylu run — nota přehraje, jiskra na knotu zapálí, hoří zleva doprava s časem, za plamenem zůstává vosk stékající ze spodní
@@ -98,7 +98,7 @@ function svickaNapoj(prefix) {
   if (!a || !svg || !nota) return null;
   if (_SVICKY[prefix]) _SVICKY[prefix].zrus();
   var ct = document.getElementById(prefix + '-ct'), dr = document.getElementById(prefix + '-dr');
-  // Svislá svíčka (rituál a návod v papíru, owner 2026-10-30 nad náhledem docs/inbox/2026-10-30-papir.html): po ťuknutí na notu se
+  // Svislá svíčka (rituál a návod v papíru, owner 2026-10-30 nad náhledem docs/nahledy/2026-10-30-papir.html): po ťuknutí na notu se
   // pod ní od knotu dolů vytáhne, jiskra ji zapálí, hoří shora dolů až na dno (je vidět konec), po stranách i zepředu stéká vosk, který
   // cestou dolů roste a zůstává, kde vznikl; u paty se tvoří kaluž a přeteče přes hranu podložky. Po dohoření chvíli oharek, pak zmizí.
   // Nahrazuje malou vodorovnou svíčku, která se objevovala až po notě (owner 2026-10-29 „v rituálu se má svíčka objevit až po kliknutí

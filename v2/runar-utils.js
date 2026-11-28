@@ -82,7 +82,7 @@ function runeSvg(rune, opts) {
 }
 
 // Pírko Huginna před myšlenkou na konci čtení (owner 2026-10-30 „12. huginn je moc dobrý nápad. udělej pírko“; náhled
-// docs/inbox/2026-10-29-symbol-myslenky.html, varianta 1). Huginn = Myšlenka v našem kánonu (RUNAR_DESIGN.md, „Huginn a Muninn“).
+// docs/nahledy/2026-10-29-symbol-myslenky.html, varianta 1). Huginn = Myšlenka v našem kánonu (RUNAR_DESIGN.md, „Huginn a Muninn“).
 // Do té doby ✦ z písma. Model dál píše ✦ jako značku v textu (prompt beze změny) — kresbu dává jen appka: čtení i deník odsud.
 // Pírko se při objevení jednou snese a usadí (.myslenka-pero v runar-reader.css).
 function myslenkaSvg() {
@@ -257,7 +257,7 @@ function tp(key, vars) {
   return s;
 }
 
-// ── ZÁVOJ (owner 2026-11-01, schválený náhled docs/inbox/2026-11-01-teasery.html) ─────────────────────────────────────────────
+// ── ZÁVOJ (owner 2026-11-01, schválený náhled docs/nahledy/2026-11-01-teasery.html) ─────────────────────────────────────────────
 // Co se dá ovládat, jde ovládat až do chvíle, kdy přijde hodnota; pak se u toho místa rozzáří závoj: jedna Rúnarova věta a jedno
 // tlačítko (okno cesty, přihlášení, karta). JEDNA funkce a jedna třída (.zavoj) pro Ask, volby ve formuláři i deník — žádné kopie
 // po místech (§18). Rozzáření = svíčka rozsvit (runar-helper.js), táž jako u pozvánek návštěvníka.
@@ -1181,7 +1181,7 @@ function costLabel(u) {
 // ─── ZNAČKY ÚČTŮ (owner 2026-10-19, DECISIONS 2026-10-19 (8)) ───────────────────────────────────────────────────────────────────
 // Kámen z RUNE_SVGS (bez runy — první path je kámen) + symbol na středu jeho skutečného obrysu: Visitor prázdný Blank · Rune Seeker plamen
 // v Isa · Rune Walker stezka v Othila · Rune Wanderer hory s ptákem v Uruz. Symboly jsou zastávky na cestě, ne hodnosti (žádné hvězdy ani
-// koruny). Kresby CODE-read (docs/inbox/2026-10-19-symboly-uctu-a-zalozek.html). JEDINÉ místo: okno v appce i web therunekeeper.com čtou
+// koruny). Kresby CODE-read (docs/nahledy/2026-10-19-symboly-uctu-a-zalozek.html). JEDINÉ místo: okno v appce i web therunekeeper.com čtou
 // odtud (CODE-web 2026-10-19 — do té doby měl tvary opsané v náhledu). Pohyb (plamen, stezka, pták) jen u „you are here“ — třída .zivy,
 // CSS v runar-reader.css; bez animací (prefers-reduced-motion) v klidu.
 var _ZN_STEZKA = { x0: 8, x1: 28, A: 5.2, k: 2.1, w: 3.4, f: 2.4 };

@@ -361,7 +361,7 @@ function populateJournalFilters(entries) {
 }
 
 // Pero v deníku (2026-10-20, owner: „knihu udělat animovanou s perem … pero zmizí z journalu, objeví se a zapíše do knihy, zmizí z knihy
-// a objeví se zase zpět“ → varianta 3 z náhledu docs/inbox/2026-10-20-kniha-pero-kameny-nahled.html). Při každém otevření záložky:
+// a objeví se zase zpět“ → varianta 3 z náhledu docs/nahledy/2026-10-20-kniha-pero-kameny-nahled.html). Při každém otevření záložky:
 // pero v záložce pohasne, rozsvítí se u knihy, 3 s píše tři řádky, pohasne a vrátí se do záložky. Bez animací (prefers-reduced-motion)
 // nic — kniha zůstane s řádky. Polohu bere každý snímek znovu z obrazovky, takže drží i při posunu stránky.
 var _PERO_RADKY = [[13.6, 8.6, 19.2], [13.6, 11.2, 19.4], [13.6, 13.8, 18]];

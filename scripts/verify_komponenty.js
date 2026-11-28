@@ -1,6 +1,6 @@
 // verify_komponenty.js — SOUPIS KOMPONENT APPKY (jediné místo) + kontrola, že ho nový vzhled dodržuje. Smoke ㊋.
 //
-// Proč (owner 2026-10-20, po soupisu rozdílů od CODE-read docs/inbox/2026-10-20-jednotny-vzhled.md): „to má být sjednocené … okna,
+// Proč (owner 2026-10-20, po soupisu rozdílů od CODE-read docs/zdroje/2026-10-20-jednotny-vzhled.md): „to má být sjednocené … okna,
 // text, font, barvy … musíš to mít někde speciálně napsané, abys to dodržoval? Tak to udělej.“ Do té doby každá nová věc dostala
 // vlastní třídu (okno se jménem, .btn-gold 2×, šest podob rozbalovače, čtyři podoby drobné poznámky) — 2026-10-19/20 i moje.
 // Tahle hlavička se ukáže sama při prvním dotyku runar-reader.css / .html (hook pravidla_pri_dotyku.py, mapa „UI readeru a shrine“).

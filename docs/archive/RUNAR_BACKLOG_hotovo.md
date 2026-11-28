@@ -516,7 +516,7 @@
   (c) **technicky** je přepnutí jedna podmínka v `claude-proxy`
   (dnes `isAdmin` → všichni / po jazyce / po typu); fallback na Claude při chybě nebo 50 s timeoutu už existuje; IS čtení přes sol
   od uživatelů zatím 0 — první týden sledovat islandštinu na živých IS textech kontrolami podle CLAUDE.md §2 (do 2026-10-10 tu stálo is-grammar-qa).
-  **Rešerše Cowork HOTOVÁ 2026-09-30** → `docs/inbox/2026-09-30-cowork-soukromi-openai.md` (fakta se zdroji; IS návrhy neověřené).
+  **Rešerše Cowork HOTOVÁ 2026-09-30** → `docs/zdroje/2026-09-30-cowork-soukromi-openai.md` (fakta se zdroji; IS návrhy neověřené).
   Odpovědi CODE na její otázky (ověřeno v kódu): Q1 záložní Anthropic ZŮSTÁVÁ (sol selže → Opus přes MODELS) → souhlas musí
   jmenovat OBA; Q2 prompt životní runy posílá CELÉ datum narození („BORN: den měsíc rok“, runar-character.js), runa se počítá jen
   ze dne a měsíce → rok je navíc (minimalizace, čl. 5 GDPR) — návrh vyndat, čeká na ownera; Q3 obě volání OpenAI jdou přes
@@ -526,7 +526,7 @@
   leaves the European Economic Area“ — text čtení přitom jde do USA; (3) souhlas testerů vynulovat AŽ v nasazení, které přepne;
   (4) rok narození z promptu. Právní text měnit jen s ownerovým ano (a právní kontrolou před publikací).
   **Owner 2026-09-30:** (1) ano — DPA podepíše owner před přepnutím · (2) ano → texty EN+IS připraveny, ověřené:
-  `docs/inbox/2026-09-30-navrh-textu-soukromi.md` (appka runar-privacy.html + agndofa.is + tcm_body pro přepnutí) — čeká na právní
+  `docs/zdroje/2026-09-30-navrh-textu-soukromi.md` (appka runar-privacy.html + agndofa.is + tcm_body pro přepnutí) — čeká na právní
   kontrolu a „publikovat“ · (3) ano — souhlas testerů vynulovat v témže nasazení, které přepne · (4) HOTOVO v4.82 (DECISIONS (11)).
   **Stav 2026-10-09 — přepnuto (DECISIONS 2026-10-09 (13)):** (3) ✅ souhlas `tcm_body` = znění C, `tester_consent_at` vynulován
   u 3 účtů · (c) ✅ proxy · (1) ✅ DPA OpenAI se **nepodepisuje** — platí používáním služby (ověřeno v textu DPA 2026-10-09, DECISIONS
@@ -569,7 +569,7 @@
   2. **Obrazy od GPT pro 24 run + Blank** — **kola 1+2 hotová 2026-09-26** (+13 Fehu, Algiz, Othila, Raidho, Eihwaz, Laguz; +12 Kenaz, Gebo, Isa, Perth, Tiwaz, Mannaz; DECISIONS (10) (11),
      `docs/eval/2026-09-26-obrazy/`); **kolo 3 hotové 2026-09-27** (+16: runy s 6–7 obrazy + Blank přerušení příběhu a zrcadlo; DECISIONS 2026-09-27 (14)).
      Zbývá: Blank rodina **nepřítomnost** (základy bez domu padly 0/3 → Othila — hledat nepřítomnost bez domova/ztráty) · Jera (13) a Ansuz (10)
-     vědomě vynechány · **druhý soubor** `docs/inbox/2026-09-25-gpt-komplexni-obrazovy-prostor.txt`. Zdroj kol 1–3: `docs/inbox/2026-09-25-gpt-obrazy-24-run-plus-blank.txt`.
+     vědomě vynechány · **druhý soubor** `docs/zdroje/2026-09-25-gpt-komplexni-obrazovy-prostor.txt`. Zdroj kol 1–3: `docs/zdroje/2026-09-25-gpt-obrazy-24-run-plus-blank.txt`.
      **Druhý soubor prošel CODE 2026-09-30 (owner „mrkni, co se z toho dá vytáhnout“):** NENÍ to seznam obrazů, ale metoda — jádro,
      napětí a rodiny scén na runu (cíl 40–100 obrazů/runu), „dvojice run X × Y“ (18 rozlišení typu Kenaz = pochodeň × Sowilo = denní
      světlo), „obrazová vzdálenost“ proti podobným scénám po sobě (u nás zčásti značka motivu), 7bodový filtr obrazu. Použitelné:
@@ -1454,8 +1454,8 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
   místo. Zavření okna „Where to start“ rozsvítí napřed popisek, pak „?“. Vzor (CSS) v ukázce z konverzace CODE-read 2026-10-19:
   `@keyframes c3` + `h4` (halo radial-gradient rgba(255,170,40,.32)); dnešní `guideGlow` (2× 1,4 s) owner viděl jako „skoro nejde poznat“.
 - [x] ✅ *(CODE-tune 2026-10-19, DECISIONS 2026-10-19 (10): okno postavené; zbývá JOURNEY_URL až CODE-web spustí nákup a ?src=play do start_url balíčku pro Play)* **Okno Upgrade v appce „Your journey with Rúnar“ (owner 2026-10-19 směr i vzhled schválil — „to vypadá dobře“, kosočtverec
-  nahrazen kameny se symboly, DECISIONS 2026-10-19 (8)) → CODE-tune.** Ukázka okna `docs/inbox/2026-10-19-okno-upgrade-ukazka.html`,
-  symboly `docs/inbox/2026-10-19-symboly-uctu-a-zalozek.html`; výpis účtů z `tierFeatures()` (jako náhled webu CODE-web), ne z pracovních vět.
+  nahrazen kameny se symboly, DECISIONS 2026-10-19 (8)) → CODE-tune.** Ukázka okna `docs/nahledy/2026-10-19-okno-upgrade-ukazka.html`,
+  symboly `docs/nahledy/2026-10-19-symboly-uctu-a-zalozek.html`; výpis účtů z `tierFeatures()` (jako náhled webu CODE-web), ne z pracovních vět.
   Ukázka CODE-read 2026-10-19: účty jako kameny na cestě (Gestur → Leitandi → Vegfarandi → Ferðalangur), „you are here“ svíčkou, přepínač
   měsíčně / ročně (roční = cena za měsíc + „dva měsíce jsou dar“, bez přeškrtnutých cen), upgrade („Walk on as …“ → therunekeeper.com),
   downgrade od konce období, správa / zrušení předplatného, u Leitandi Rúnakort. V appce z Google Play bez cen, tlačítek i odkazů na nákup
@@ -1463,7 +1463,7 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
   u placených účtů jen „Coming soon“. Vstup: menu (místo TAKTU FERÐINA LENGRA) a rozbalovací okno se jménem. **Ceny předplatného do
   configu** (dnes jen `RUNAR_PRICING.md` „Subscription Pricing“) — okno i web je čtou odtud (§10, §20). Texty EN + IS (§2).
 - [x] ✅ *(CODE-tune 2026-10-19: TAB_IKONY + _zalozka v runar-app.js, styl .atab-ikona; ověřeno v náhledu 375 px, smoke ㉼ ㊽)* **Ikony záložek místo znaků ✧ ✦ ◌ ◈ (owner 2026-10-19, DECISIONS 2026-10-19 (8)) → CODE-tune.** Life Rune klíček, Rune Reading
-  tři vržené kameny, Journal havraní pero, Runes Collection váček na runy, Tree of Life jasan — kresby v `docs/inbox/2026-10-19-symboly-uctu-a-zalozek.html`.
+  tři vržené kameny, Journal havraní pero, Runes Collection váček na runy, Tree of Life jasan — kresby v `docs/nahledy/2026-10-19-symboly-uctu-a-zalozek.html`.
   Znaky dnes stojí v textech UI_TEXT (`atab_*`) → vyndat do SVG, záložky nesmí zmizet (§32, smoke ㉼).
 - [x] ✅ *(CODE-tune 2026-10-19)* **Ceny předplatného v configu** (DECISIONS 2026-10-19 (7) bod 4): `TIERS.*.price_isk_month` / `price_isk_year`;
   kalkulačka návratnosti a `verify_payback_pricing.js` je čtou odtud, tabulka v `RUNAR_PRICING.md` odkazuje.
@@ -1478,7 +1478,7 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
 
 ### Délka živých doců (smoke ㉝, obnoveno potřetí 2026-10-20, CODE-tune)
 - [x] ✅ *(CODE-tune 2026-10-20, prompt v5.18; „móta textann“ 0× → „móta frásögnina“ 7×, všechny tři varianty Ask „nýtt umfjöllunarefni“, i štítky Yggdrasilu v SPREAD_CONFIG + Níðavellir → Niðavellir)* **IS prompt — přepisy z průchodu (owner 2026-10-20, DECISIONS 2026-10-20 (4)) → CODE-tune.** Seznam s řádky, důvody a ověřenými
-  zněními: `docs/inbox/2026-10-20-is-prompt-pruchod.md`. Schváleno: jména světů Yggdrasilu moderně (Ásgarður, Vanaheimur, Álfheimur,
+  zněními: `docs/zdroje/2026-10-20-is-prompt-pruchod.md`. Schváleno: jména světů Yggdrasilu moderně (Ásgarður, Vanaheimur, Álfheimur,
   Miðgarður, Jötunheimar, Svartálfaheimur, Niflheimur); knižní a jmenná místa (B) a kalky; Ask „líka þótt … væntir“ → „jafnvel þótt
   spurningin búist við öðru“; úvod `DEF_CHAR_IS.identity` → „Rúnar er vörður rúnanna og leiðsögumaður um heim Agndofa, sem byggir á
   íslenskri náttúru, sögu og gömlu rúnunum.“; věta „Hann sýnir ekki dulspeki. Hann býr einfaldlega í henni.“ (ř. 1595) **pryč**. Nechat:
@@ -1498,7 +1498,7 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
   Norn** (`runar-character.js` landing IS) → „NIÐURLAGIÐ — Síðasta setningin er Skuldar. Þar nefnir Rúnar tvennt sem þetta gæti verið hjá
   leitandanum núna, og leitandinn metur sjálfur hvort á við. Það sprettur af því sem var, því sem er að gerast og því sem er fram undan.
   Hann segir það með orðum myndarinnar. Engin spá, enginn boðskapur og engin huggun.“ (Greynir OK; „hvort á við“ 61×, „sprettur af því“ 71×).
-  ✅ `IS_NATIVE_CHECKLIST.md` bod 5 opraven (CODE-read f57a570). Prompt verze + sledovat v čteních testerů. Rozbor příčiny: `docs/inbox/2026-10-20-jednotny-vzhled.md` § 6 a zpráva CODE-read.
+  ✅ `IS_NATIVE_CHECKLIST.md` bod 5 opraven (CODE-read f57a570). Prompt verze + sledovat v čteních testerů. Rozbor příčiny: `docs/zdroje/2026-10-20-jednotny-vzhled.md` § 6 a zpráva CODE-read.
 
 ### Hlášení z appky 2026-10-19 / 20 (načtena 2026-10-20, CODE-tune; hotové: df67acda, 62283c8c — a56aa46)
 - [x] ✅ *(CODE-tune 2026-10-20, 2e0cfd1 · 5863e36 · 70cbdc5 · b19598d · d88dc2d; DECISIONS 2026-10-20 (3); zbytek položka níž)* **Jeden vzhled pro stejnou věc — soupis komponent a kontrola (owner, hlášení 116b643c, 0d5a0055, 89e4dc3f):** *„to má být sjednocené
@@ -1560,7 +1560,7 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
   hlasem Rúnara, schválení ownerem, pak stavět.
 
 ### Hlášení z appky 2026-10-28 — účet a menu: návrh čeká na ownera (načtena 2026-10-28, CODE-tune; hotové: 01fc1c13, 8a6f3ff6 — 44d2388)
-- [x] ✅ *(CODE-tune 2026-10-28, DECISIONS 2026-10-28 (2))* **Architektura účtu a menu — návrh ke schválení:** `docs/inbox/2026-10-28-ucet-a-menu-navrh.html` (skutečné styly appky). Hlášení
+- [x] ✅ *(CODE-tune 2026-10-28, DECISIONS 2026-10-28 (2))* **Architektura účtu a menu — návrh ke schválení:** `docs/nahledy/2026-10-28-ucet-a-menu-navrh.html` (skutečné styly appky). Hlášení
   8b554620 (menu znovu, zarovnání, velikost, privacy dvakrát), b026bd00 (co menu obvykle má a co chybí), 8bc29ee1 (ikonky malé — 1,35 × text),
   fc708c38 (runa před kódem karty → kreslená karta), e1c2ebdd (MY NAMES → jméno s ✎, kde je délka předplatného — data zatím nejsou),
   228c8f1c (RÚNAR vlevo = domů v appce, web do menu, v Play skrytý), 85d5ea31 / 366d49e4 / b3118792 / 025f5d2d (počet čtení v kolečku za
@@ -1714,7 +1714,7 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
   **Google Play bez provize — co hlídat dál** (pravidlo consumption-only → `RUNAR_PRICING.md` „Platby v appkách z obchodů“).
 
 ### Účty vypadají a ovládají se stejně — HANDOFF66 (owner: rozdíl jen tam, kde ho chce funkce)
-- [x] ✅ *(CODE-read 2026-11-01: hotovo jako mapa `docs/inbox/2026-10-19-pruchod-appkou.md`; vady z ní opravila CODE-tune 2026-10-31, návrhy žijí v D–H.)* **CODE-read: matice stav × plocha** (Visitor · Rune Seeker · Standard · Premium/tester · admin × menu, formulář, spready, Ask, hlas,
+- [x] ✅ *(CODE-read 2026-11-01: hotovo jako mapa `docs/zdroje/2026-10-19-pruchod-appkou.md`; vady z ní opravila CODE-tune 2026-10-31, návrhy žijí v D–H.)* **CODE-read: matice stav × plocha** (Visitor · Rune Seeker · Standard · Premium/tester · admin × menu, formulář, spready, Ask, hlas,
   Kolekce, Životní runa, okna, toasty, ⚑ a „?“) — z kódu; Standard v DB nemá nikdo (2026-10-18: 4× rune_seeker, 1× premium).
 - [x] ✅ *(úklid 2026-10-31, owner „12. ano“, CODE-tune: okno se nevnucuje, stačí helper (DECISIONS 2026-10-19 (7)); okno cesty / UPGRADE 2026-10-19 (10); menu 2026-10-27 (5), (8); „How a reading works“ s hlasem 2026-10-30 (1). Zbytek žije v D–H a „Ask pro RS“ níž.)* **Uvítání a navedení: Visitor při návštěvě, nový Rune Seeker po první registraci** (owner 2026-10-19 bod 11, místo přepisu první věty
   Visitorova výpisu: *„všechno má omezené, já bych si dokázal představit nějaké uvítací okno, welcome visitor … heslovitě, že může
@@ -1729,9 +1729,9 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
   works** (záblesk nebo pomalé zvětšení) — s rešerší, jak to udělat nevtíravě. Owner: *„nikde nemáme klikací okno Upgrade … zapomněl jsem
   vytvořit, jak na něj upgradovat.“* Ceny jsou zatím jen v `RUNAR_PRICING.md`, platby (Shopify / Rapyd) nepostavené. Stavět CODE-tune
   po ownerově ano.
-  ➕ **Mapa dnešního stavu hotová (CODE-read 2026-10-19):** `docs/inbox/2026-10-19-pruchod-appkou.md` (krok × co se objeví × kdy ×
+  ➕ **Mapa dnešního stavu hotová (CODE-read 2026-10-19):** `docs/zdroje/2026-10-19-pruchod-appkou.md` (krok × co se objeví × kdy ×
   smysl). Návrhy čekají na ownerovo potvrzení stylu.
-- [x] ✅ *(CODE-tune 2026-10-31, owner „napřed všechny vady“, DECISIONS 2026-10-31 (4): 2, 3, 7 a 8 opravené; IS `gift_card_btn` „+ RÚNAKORT“ bez slovesa × EN „+ GET A …“ nechané — kratší IS tlačítko není vada, jen jiná délka.)* **Vady z průchodu appkou (CODE-read 2026-10-19 → CODE-tune)** — detail a místa v kódu: `docs/inbox/2026-10-19-pruchod-appkou.md`
+- [x] ✅ *(CODE-tune 2026-10-31, owner „napřed všechny vady“, DECISIONS 2026-10-31 (4): 2, 3, 7 a 8 opravené; IS `gift_card_btn` „+ RÚNAKORT“ bez slovesa × EN „+ GET A …“ nechané — kratší IS tlačítko není vada, jen jiná délka.)* **Vady z průchodu appkou (CODE-read 2026-10-19 → CODE-tune)** — detail a místa v kódu: `docs/zdroje/2026-10-19-pruchod-appkou.md`
   „Vady“. ✅ *(CODE-tune 2026-10-19, owner „6. ano oprav je“, 29dd249 + 67ca401)* vady 1, 4, 5, 6: okno se jménem se nevrací · nový
   účet bez „again“ · toast Yggdrasilu jednou · Rune Seeker bez čtení má po DRAW ANOTHER / START OVER formulář s větou o Rúnakortu.
   **Zbývá** (jen z kódu, ověřit v prohlížeči): 2 souhlas testera se vrací stejně · 3 okno se jménem a „Where to start“ naráz ·
@@ -1798,12 +1798,12 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
   svíčka během přehrávání ubývá (vosk nerovně stéká po spodní hraně); pauza = obláček, který fouká ke špičce — ťuknutí krátce sfoukne plamen;
   dohoří → 3 s zůstane, pak se za 1,5–2 s z vosku zase složí celá. Rituál: táž svíčka zmenšená, bez času. *„Uvidíme, jak to bude vypadat,
   popřípadě upravíme.“* → napřed náhled (animovaný, telefon), pak stavba.
-  **Náhled 2 (2026-10-29, `docs/inbox/2026-10-29-prehravac-svicka.html`), owner:** hoří zleva doprava, nota se houpe, svíčka v řádce
+  **Náhled 2 (2026-10-29, `docs/nahledy/2026-10-29-prehravac-svicka.html`), owner:** hoří zleva doprava, nota se houpe, svíčka v řádce
   s časem a výšky textu, vosk až po odhoření jako nesouměrné rampouchy ze spodní hrany, pauza = čáry větru (*„1. čáry“*), jiskra rovnou
   na knotu (*„2. teď je to dobré“*), svíčka nahrazuje přehrávač (stejné proporce, rituál kratší). Okénko „Tap again to stop“ **pryč** —
   *„bude to napsané někde v návodu“* → při stavbě řádek do nápovědy (`runar-help.html`, EN + IS).
   ✅ *(CODE-tune 2026-10-29: postaveno — `v2/runar-svicka.js` pro čtení, Kolekci, deník i rituál, svíčka je posuvník, stejné mezery
-  na telefonu, nápověda EN + IS; DECISIONS 2026-10-29 (3). Náhled s kódem appky: `docs/inbox/2026-10-29-prehravac-svicka-3.html`.)*
+  na telefonu, nápověda EN + IS; DECISIONS 2026-10-29 (3). Náhled s kódem appky: `docs/nahledy/2026-10-29-prehravac-svicka-3.html`.)*
 
 ### Hlášení z appky 2026-10-30 / 11-03 (načtena 2026-11-03, CODE-tune; hotové: e38ccdc8 — 2c91619, bc222bc2 ✦ Keep)
 - [x] ✅ *(CODE-tune 2026-11-03, owner „5. a“, DECISIONS 2026-11-03 (3): přilepený pod lištou, vrací na začátek té záložky.)* **Proužek se šipkou v Lífsrúnin / deníku / Safn rúna vede do čtení (be8d2237)** — owner 2026-10-30: *„nedělá … co bych chtěl. Měla

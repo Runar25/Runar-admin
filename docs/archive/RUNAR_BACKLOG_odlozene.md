@@ -370,7 +370,7 @@
   1. **Mnohem víc konců čtení s otázkou, s ohledem na runu** — owner: *„líbí se mi otázky na konci a chtěl bych, abychom jich udělali
      mnohem víc… pro některou runu se může hodit něco jiného než pro jinou.“* Dnes `ENDING_OPEN/HEAVY` mají po 1 otázkovém tvaru.
      Návrh zítra: pool otázkových konců + vazba na runu (např. z otázek run v Kolekci) → změřit opakování před/po.
-  2. **Druhý soubor obrazů od GPT** → `docs/inbox/2026-09-25-gpt-komplexni-obrazovy-prostor.txt` (jádro · napětí · obrazové rodiny ·
+  2. **Druhý soubor obrazů od GPT** → `docs/zdroje/2026-09-25-gpt-komplexni-obrazovy-prostor.txt` (jádro · napětí · obrazové rodiny ·
      dvojice run „X × Y“ · systém proti opakování s obrazovou vzdáleností). Zpracovat spolu s prvním souborem.
   3. **Hagalaz: „Hagalaz opens the field where the boards once stood“** — owner: *„nevím, jestli se mi líbí, že Rúnar používá runu jako
      nástroj pro něco, co nejde úplně poznat z obrazu.“* Podívat se na esenční rámec [1] („the rune … is the one doing something“).
