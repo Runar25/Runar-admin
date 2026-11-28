@@ -12,6 +12,28 @@
 import io, os, re, shutil, subprocess, sys, tempfile
 R = (os.environ.get('RUNAR_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')).replace('\\', '/')
 
+# OTISK VSTUPŮ (2026-11-28, CODE-tune, owner „9. udělej sám“ k rozboru pomalého pushe): samotest a útok (dočasná kopie repa, 15 podstrčených
+# vad) stály ~6,5 s při každém smoke, i když se nic, na čem závisí, nezměnilo. Závisí na: tomhle skriptu, rychle_kontroly.py, kontrolách
+# z PRIPADY a souborech, do kterých se vada podstrkuje — z nich otisk; prošel-li běh se stejným otiskem, nepouští se znovu (stejný princip
+# jako cache útoků v scripts/protipriklady.py). Otisk ve společném .git (sdílí ho čistá kopie pre-push). RUNAR_RYCHLE_VSE=1 = pustit vždy.
+import hashlib, json
+def _otisk():
+    h = hashlib.sha1()
+    soubory = [R + '/scripts/verify_rychle_kontroly.py', R + '/scripts/utils/rychle_kontroly.py']
+    soubory += sorted(set(R + '/scripts/' + p[0] for p in PRIPADY)) + sorted(set(R + '/' + p[1] for p in PRIPADY))
+    for f in soubory:
+        h.update(f.encode('utf-8'))
+        try:
+            h.update(open(f, 'rb').read().replace(b'\r\n', b'\n'))
+        except OSError:
+            h.update(b'chybi')
+    return h.hexdigest()
+try:
+    _gd = subprocess.run(['git', '-C', R, 'rev-parse', '--git-common-dir'], capture_output=True, text=True).stdout.strip()
+    OTISK_P = os.path.join(os.path.abspath(os.path.join(R, _gd)) if not os.path.isabs(_gd) else _gd, 'runar-rychle-utok.json')
+except Exception:
+    OTISK_P = None
+
 r = subprocess.run([sys.executable, '-X', 'utf8', R + '/scripts/utils/rychle_kontroly.py', '--test'], capture_output=True, text=True, encoding='utf-8',
                    env=dict(os.environ, RUNAR_ROOT=R), timeout=120)
 print((r.stdout or '').strip() or ('FAIL  rychlé kontroly: samotest nic nevypsal — ' + (r.stderr or '').strip()[-200:]))
@@ -41,6 +63,14 @@ PRIPADY = [
 ]
 sys.path.insert(0, R + '/scripts/utils')
 import rychle_kontroly as rk
+OTISK = _otisk()
+if OTISK_P and not os.environ.get('RUNAR_RYCHLE_VSE'):
+    try:
+        if json.load(open(OTISK_P, encoding='utf-8')).get('otisk') == OTISK:
+            print('OK    rychlé kontroly: útok beze změny vstupů od posledního úspěchu (otisk ' + OTISK[:8] + ') — nepouští se znovu; samotest prošel')
+            sys.exit(0)
+    except (OSError, ValueError):
+        pass
 W = tempfile.mkdtemp(prefix='rychle-utok-'); os.rmdir(W)
 g = subprocess.run(['git', '-C', R, 'worktree', 'add', '--detach', W, 'HEAD'], capture_output=True, text=True)
 if g.returncode != 0:
@@ -81,5 +111,10 @@ for x in vady:
 if vady:
     print('FAIL  rychlé kontroly — útok na skutečných výstupech: ' + str(len(vady)) + ' z ' + str(len(PRIPADY)) + ' případů nesedí')
     sys.exit(1)
+if OTISK_P:
+    try:
+        json.dump({'otisk': OTISK}, open(OTISK_P, 'w', encoding='utf-8'))
+    except OSError:
+        pass   # otisk je jen zrychlení
 print('OK    rychlé kontroly: samotest + útok na skutečných výstupech (' + str(len(PRIPADY)) + ' vad ve ' + str(len(set(p[0] for p in PRIPADY)))
       + ' kontrolách: staged soubor zastaví, cizí ne)')
