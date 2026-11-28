@@ -26,6 +26,7 @@ function over(R) {
   }
   for (const x of ls('docs/eval')) {
     if (!x.isDirectory() || datum(x.name) < '2026-11-29') continue;
+    if (!fs.readdirSync(path.join(R, 'docs/eval', x.name)).length) continue;   // prázdná složka není lab (git ji neuloží; zůstane po útoku ㊵)
     const rm = path.join(R, 'docs/eval', x.name, 'README.md');
     if (!fs.existsSync(rm)) { vady.push('docs/eval/' + x.name + ': lab bez README.md (Otázka, Výsledek/Stav)'); continue; }
     const t = fs.readFileSync(rm, 'utf8');
@@ -53,6 +54,8 @@ function samotest() {
   chk('3. nový lab bez README spadne', over(t).some((v) => /2026-12-02-novy: lab bez README/.test(v)));
   mk('docs/eval/2026-12-02-novy/README.md', '# jen nadpis\n');
   chk('4. README bez Otázky spadne', over(t).some((v) => /chybí řádek/.test(v)));
+  fs.mkdirSync(path.join(t, 'docs/eval/2026-12-04-prazdny'), { recursive: true });
+  chk('4b. prázdná složka labu se nepočítá', !over(t).some((v) => /2026-12-04-prazdny/.test(v)));
   fs.rmSync(path.join(t, 'docs/eval/2026-12-02-novy'), { recursive: true });
   mk('.gitignore', 'soukrome/\n');
   chk('5. „Claude outputs/“ mimo .gitignore spadne', over(t).some((v) => /Claude outputs/.test(v)));
