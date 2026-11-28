@@ -52,6 +52,15 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 22. **Emoce na obou místech** (před tahem i po čtení); kde zůstane a jestli vůbec, rozhodnou testy. Pojmenovat pocit má smysl spíš jako
     symbolickou otázku; emoce ve čtení jako **čočka** ([emoce-ve-cteni-resers.md](emoce-ve-cteni-resers.md)).
 
+**Směr ownera 2026-11-28** (k [v2-v4-rozbor.md](v2-v4-rozbor.md)):
+23. **Píšeme jen obraz, ne všechny čtyři věty.** Obraz se taky mění (model ho upravuje). Pro ostatní věty se hledají **vstupy**, které modelu
+    řeknou, aby vyšel žádaný směr, závěr nebo otázka — podobně jako ve v2. V2 v tom pomůže (zapsané testy vstupů a výstupů), ale neopisuje se.
+24. **Obrazy v2 mohou zůstat, pokud jsou dobré** — potřebujeme mechanismus, jak oddělit výborné, dobré a nedostačující. Napřed pár prvních
+    silných obrazů. Islandská kontrola zůstává.
+25. **Emoce:** postavit všechno z v2 proti V4, najít průniky a co změnit, aby vzniklo čtení V4; V4 má trochu jiný cíl než v2 a je to celý
+    komplex (každé slovo v zadání ovlivňuje čtení — proto lab v3).
+26. **Spready:** začneme tím, jak to máme teď; řeší se, až na ně přijde čas.
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
@@ -206,6 +215,9 @@ Kostra v2 (`docs/kostra/`) je napojená na produkční kód; V4 v kódu není, p
 kalibrované soudce (4M1, 4M2) a slova se známým účinkem. Až V4 půjde do produkce, stane se z ní nová verze kostry.
 
 ## 11. Čtení V4 a model (lab, 2026-11-27)
+> **2026-11-28:** owner (bod 2.23) — píšeme jen obraz, ostatní věty vznikají ze vstupů. Tabulka níž (pevné věty 2 a 4 podle Gemini) tím
+> neplatí jako cíl; srovnání po větách a vrstvách zadání s návrhy: [v2-v4-rozbor.md](v2-v4-rozbor.md) oddíly 2–4.
+
 **Podoba čtení V4 se nestaví z vět v2** (owner 2026-11-27 k prvnímu návrhu tohoto oddílu: *„tím neděláš V4, ale v2“*). Výchozí ukázky jsou
 v rozhovoru s Gemini ([konzultace/zdroj-gemini-architektura.txt](konzultace/zdroj-gemini-architektura.txt), Kenaz Craft & Shaping, Heavy ×
 Restless): **pevný obraz sféry o čtyřech větách** — scéna · mechanika runy · třecí bod · dozvuk; emoce u Gemini mění jemně věty 1 a 3,

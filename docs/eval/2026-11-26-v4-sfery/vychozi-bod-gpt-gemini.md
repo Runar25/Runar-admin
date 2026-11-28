@@ -26,7 +26,7 @@ ne norma** — owner: *„pravidla se pořád mění, je to směr. Někdy funguj
 - **V4 je nový ekosystém**, jiný než dnešní produkce (v2); spoustu věcí může být lepší postavit znovu ✅.
 - **Základ je runa dne.** Svým zněním má v člověku vyvolat něco, co bude chtít **ten den prozkoumat hlouběji v single čtení** ✅.
 - **Odkaz z runy dne do single čtení** ✅; rituály povedou na spready — později ✅. Hledáme, jak člověka u appky udržet ✅.
-- Nejdřív single čtení; spready (Norny) až potom ✅.
+- Nejdřív single čtení; spready (Norny) až potom ✅ — začnou tak, jak jsou dnes, a řeší se, až na ně přijde čas ✅.
 
 ## 2. Hlas Rúnara (jádro, platí všude)
 | zásada | stav |
@@ -108,7 +108,10 @@ Pracovní tok 🔶 (pořadí emoce je otevřené, viz 6):
    sféru, Rúnar mezi jejími obrazy vybere ten, který člověk ještě nečetl. ❓ Jestli má obraz nést i atmosféru podle emoce, nebo emoce
    působí jen na to, jak Rúnar promlouvá (viz 6).
 5. ❓ Co přesně smí model v obraze upravit, a jak se úprava ověří v islandštině.
-6. **Každá věta čtení má mít vstup, který ji mírně pozmění** ✅ (owner). Jaký vstup ke které větě — ❓.
+6. **Píšeme jen obraz, ne všechny věty čtení** ✅ (owner 2026-11-28). Ostatní věty píše model ze vstupů, které mu řeknou, aby vyšel žádaný
+   směr, závěr nebo otázka. **Každá věta čtení má mít vstup, který ji mírně pozmění** ✅. Jaký vstup ke které větě — ❓.
+6a. **Obrazy z dnešní produkce mohou zůstat, pokud jsou dobré** ✅; hledá se způsob, jak oddělit výborné, dobré a nedostačující. Napřed pár
+   silných obrazů. Islandská kontrola zůstává ✅.
 7. Zábrany modelu z dnešní produkce zůstávají (žádné studené čtení — model nesmí člověku říkat, co v něm je; a další pravidla, která ho
    usměrňují) ✅. Mění se hlavně způsob výkladu: dnes dostává každá věta čtení pokyn, co se v ní má objevit; ve V4 se to pravděpodobně změní.
 

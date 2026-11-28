@@ -34,9 +34,12 @@ Odkazy do v2: části čtení K1–K6 a vstupy V1–V12 v `docs/kostra/KOSTRA.md
 1. **Člověk význam runy vidí a volí** (sféra). Ve v2 je význam skrytý v losu.
 2. **Text obrazu je předem napsaný a ověřený**; model ho jen upravuje. Ve v2 píše model celé čtení.
 3. **Emoce** jako vstup v produkci.
-4. **Paměť objevování** — které stránky runy člověk už viděl. Ve v2 se ukládá deník čtení, ale přehled stránek runy ne (jestli se ukládá
-   slovo významu z losu, neověřeno).
-5. **Sféry ve spreadu** vybrané pozicí (Norny).
+4. ~~Paměť objevování~~ → **přesunuto do „máme“ (2026-11-28, ověřeno):** každé uložené čtení nese slovo významu a obraz
+   (`readings.prompt_draws`, 304 / 363 čtení od 2026-08-10) a los ze sáčku je uložený na serveru pro každého člověka (`prompt_state`).
+   Nový je jen **přehled pro člověka** (co z runy už viděl). Podrobně [v2-v4-rozbor.md](v2-v4-rozbor.md) oddíl 8.
+5. **Sféry ve spreadu** vybrané pozicí (Norny) — owner 2026-11-28: začneme tím, jak to máme teď; až na to přijde čas.
+
+Hlubší srovnání (vrstvy zadání, věty, emoce, obrazy, postup lab → kód): [v2-v4-rozbor.md](v2-v4-rozbor.md).
 
 ## 3. Co z toho plyne (návrh labu 🔶)
 1. Většina **mechaniky V4 už ve v2 běží a je změřená**: los ze sáčku, vstup na každou větu, skrytý text za volbou člověka, soudci. Nová je
