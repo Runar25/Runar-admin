@@ -13783,7 +13783,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Proč:** slepý soudce dělal úkol, který čtenář nikdy nedělá (hádat runu z textu). Trestal tím oprávněný překryv run a tlačil k přehnaným
   rozdílům. Vadu, kterou měl chytat — text bez obsahu runy (EVAL_LOG 2026-09-09: 17 % čtení neslo význam) — změří přímo soudce, který
   runu zná, a stroj „nese prostý význam“. Test záměny přišel do labu z podkladů Gemini a GPT (2026-11-23, 2026-11-26), ne od ownera.
-- Affected doc(s): `docs/kostra/KOSTRA.md` (M3, K2; data v kostra.json), `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` (4.2, 4M1, 4M3),
+- Affected doc(s): `docs/kostra/KOSTRA.md` (M3, K2; generuje se z dat kostry), `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` (4.2, 4M1, 4M3),
   `test-zameny/README.md`, `v2-v4-rozbor.md`, `pokracovani-obrazu.md`, `README.md` — v témže commitu.
 
 ## 2026-11-28 (2) — Stop hook: „neověřeno“ o kódu nebo datech projde jen s důvodem, proč ověřit nejde
