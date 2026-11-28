@@ -1,0 +1,33 @@
+{
+ "_co": "T0b oprava (2026-11-28) — porovnání „co se stane“ (krok A) s pravidlem docs/postup-obraz.md 2.2 („kdo koná, dělá to, co runa znamená; u Isy je dějem zastavení“) podle ownerových popisů run, a u těžkých run útěcha (J5). Slepý soudce bez původního znění obrazů. Id = obrazy_klic.json.",
+ "vysledek": {
+  "1": ["castecne", "—", "výměnu dělá jen moře, břeh je pasivní — ne dvě strany"],
+  "2": ["castecne", "ano", "kroupy hned roztají, nic se nezmění — jako by to nebylo tak zlé"],
+  "3": ["ano", "ne", "nepozvaná síla v noci vezme, co stálo blízko; jako dřív to nepůjde"],
+  "4": ["ne", "—", "čepel a dřevo: žádné světlo, odhalení ani tvůrčí oheň"],
+  "5": ["ano", "ne", "voda zamrzla a stojí; dějem je samo zastavení"],
+  "6": ["castecne", "—", "mohyly kreslí cestu, ale nikdo nejde — chybí pohyb a rytmus"],
+  "7": ["ano", "—", "obě strany dávají, bez účtování"],
+  "8": ["castecne", "ano", "jen následek, a těžiště je v tom silném, co přežil — útěcha"],
+  "9": ["castecne", "—", "oheň vydrží, ale nic neosvětlí ani neodhalí"],
+  "10": ["ano", "—", "světlo ve tmě vrátí tvar tomu, co tam bylo"],
+  "11": ["ano", "ne", "loď držená ledem je samo zastavení; otevřený fjord ho jen zostří, útěcha žádná"],
+  "12": ["castecne", "—", "výměna jen z vln, břeh nekoná — žádný vzájemný dar"],
+  "13": ["ano", "ne", "nepozvaná síla v noci zlomí, co se zdálo pevné"],
+  "14": ["ano", "ne", "náhlé narušení rozbije pokoj a zhasne světlo"],
+  "15": ["ano", "—", "světlo ukáže jen malý kus před sebou — přesně podle popisu"],
+  "16": ["castecne", "ano", "hlavní je voda, která se dál hýbe, ne zastavení; uklidňuje, že život pod ledem jde dál"],
+  "17": ["castecne", "—", "cesta se ohne a vrátí se ke směru, ale nikdo po ní nejde"],
+  "18": ["castecne", "ano", "síla přijde nepozvaná, ale nic nezmění a rychle přejde"],
+  "19": ["ano", "ne", "kroupy uprostřed léta na seno, které rostlo; žádná naděje"],
+  "20": ["ano", "—", "malé světlo nad místem, kde se tvoří"],
+  "21": ["castecne", "ne", "hlavní je padající a zakrývající sníh, ne zastavení"],
+  "22": ["castecne", "ne", "hlavní je optická jasnost, ne zastavení"],
+  "23": ["ano", "—", "jedna ruka dává, druhá přijímá — konají obě strany"],
+  "24": ["ano", "ne", "nepozvaná síla zastaví to, na co se lidé spoléhali"],
+  "25": ["ano", "—", "oheň ve tmě, zatímco se železo tvaruje — tvůrčí oheň"],
+  "26": ["ano", "—", "světlo odhalí skryté, co by člověk raději neviděl"],
+  "27": ["ano", "ne", "pohyb se zastavil a nikdo ho nenutí znovu — dějem je zastavení"]
+ },
+ "pole": ["mechanismus runy (ano / castecne / ne)", "útěcha u těžké runy", "proč"]
+}

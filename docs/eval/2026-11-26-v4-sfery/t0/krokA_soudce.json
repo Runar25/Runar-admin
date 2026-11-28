@@ -1,0 +1,33 @@
+{
+ "_co": "T0b oprava (2026-11-28) — krok 3.4(a) z docs/postup-obraz.md, který v prvním třídění chyběl: slepý soudce vidí JEN obraz (žádnou runu) a napíše, kdo koná a co se stane; navíc test kamery (návrh Gemini 2026-11-28: jeden 3sekundový záběr bez vypravěče) a personifikace. Id = obrazy_klic.json.",
+ "vysledek": {
+  "1": ["the sea", "Waves bring things onto the shore and pull other things away at the same moment.", "ano", "ano"],
+  "2": ["the hail", "Hail beats down on a roof and melts right away.", "ano", "ne"],
+  "3": ["the river", "The river rises during the night and carries off things that stood close to the bank.", "ne", "ne"],
+  "4": ["a blade (cutting wood)", "Wood shavings curl off a cutting blade.", "ano", "ne"],
+  "5": ["the pond", "A pond is frozen over and lies still.", "ne", "ano"],
+  "6": ["nothing acts", "A line of cairns stands across a mountain heath, each visible from the one before.", "ne", "ne"],
+  "7": ["the neighbours", "Neighbours shovel snow away from each other's doors, one house after the other.", "ne", "ne"],
+  "8": ["nothing acts", "After a storm, one tree is still standing while the others are down.", "ne", "ne"],
+  "9": ["the embers", "Embers keep glowing under the ash through the night.", "ne", "ne"],
+  "10": ["someone striking a match", "A match is lit in a dark room and the room becomes visible again.", "ano", "ne"],
+  "11": ["nothing acts", "The boat is held fast by ice in the harbour while the fjord beyond is open water.", "ano", "ne"],
+  "12": ["the shore / the waves", "Each wave brings one thing back onto the shore and leaves another out at sea.", "ne", "ano"],
+  "13": ["the gale", "A gale knocked the fence down overnight and the field now lies open.", "ne", "ne"],
+  "14": ["the storm", "A storm smashes a window and the candles on the table go out.", "ano", "ne"],
+  "15": ["the torch", "A torch lights only a short stretch of the path ahead.", "ano", "ne"],
+  "16": ["the stream", "Water can be heard flowing under a layer of ice.", "ne", "ne"],
+  "17": ["nothing acts", "A track curves around a lava field and rejoins its straight line beyond it.", "ano", "ne"],
+  "18": ["the squall", "A sudden gust hits under a clear sky and dies away quickly.", "ano", "ne"],
+  "19": ["the hail", "Hail sweeps over a summer hayfield and stops before the sky clears.", "ne", "ne"],
+  "20": ["the lamp", "One lamp is lit above a workbench.", "ano", "ne"],
+  "21": ["the snow", "Snow falls straight down without wind and silently covers everything.", "ano", "ne"],
+  "22": ["nothing acts", "In very cold, clear air a farm across the fjord appears very near.", "ne", "ne"],
+  "23": ["two hands", "One hand offers an object and another hand takes it.", "ano", "ne"],
+  "24": ["the storm (cutting the power)", "The power fails during a storm and all automatic machines stop.", "ne", "ne"],
+  "25": ["the forge (and implied smith)", "A forge glows in a dark shed while a piece of iron is shaped.", "ano", "ne"],
+  "26": ["the lamp", "Lamplight reveals a fine crack in a cup that was not noticed from a distance.", "ne", "ne"],
+  "27": ["nothing acts", "A wall clock has stopped and has not been wound.", "ne", "ne"]
+ },
+ "pole": ["kdo koná", "co se stane", "test kamery (3 s bez vypravěče)", "personifikace"]
+}

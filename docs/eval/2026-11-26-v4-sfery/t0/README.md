@@ -21,6 +21,16 @@ soudce „nese význam“. Owner 2026-11-28: *„6. ano“* (spustit T0). Nic se
 4. **Režim:** Land 15 · Craft 7 · jiné 5 (moderní: zápalka při výpadku proudu, výpadek proudu, okno a svíčky, hodiny, dvě ruce).
 5. **Gebo má jen jeden silný dobrý obraz bez „you“** (sousedé si po bouři odhrabou dveře); ostatní silné obrazy Gebo jsou s „you“.
 
+### T0b oprava — podle postupu pro obrazy (2026-11-28, po konfrontaci s Gemini)
+Gemini ([../konzultace/zdroj-gemini-odpoved-8.md](../konzultace/zdroj-gemini-odpoved-8.md)) upozornil, že soudce značí „napětí v ději: ne“
+u tichých obrazů s plnou silou (Isa loď, Raidho mohyly). Měl pravdu v příčině: **otázku „napětí v ději = akce“ jsem si vymyslel** místo
+postupu v `docs/postup-obraz.md` — ten říká *„U Isy je tím dějem zastavení“* (2.2) a předepisuje strojovou kontrolu tvaru (3.1) a slepou
+kontrolu „kdo koná a co se stane“ (3.4a); obojí jsem v prvním třídění vynechal, stejně jako kontrolu útěchy u těžkých run (J5).
+Doplněno: kontrola tvaru · krok A (`krokA_soudce.json`) · krok B — mechanismus runy a útěcha (`krokB_soudce.json`) → nové `vyber.md`:
+**10 obrazů s vadou, 17 bez vady.** Nově s vadou: Hagalaz strom s kořeny, poryv, kroupy na střeše (útěcha), Hagalaz „in June“ (přesný čas),
+Isa rybník (personifikace), Isa potok pod ledem (útěcha — sporné, tvůj popis Isy má „pod ledem může voda stále existovat“).
+Rozbor Geminiho hodnocení: [../konzultace/odpoved-8-rozbor.md](../konzultace/odpoved-8-rozbor.md).
+
 ## T0c — kalibrace soudce „nese význam“
 Sada se známou odpovědí (`kalibrace_build.js` → `kalibrace/`): 9 čtení z labu, 3 chiméry (věta o významu z jiné runy), 4 „prázdné metafory“ ze
 září 2026. Dva soudci naslepo, dvě kola:
