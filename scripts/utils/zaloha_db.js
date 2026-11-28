@@ -115,13 +115,23 @@ function smazStare(dnes, slozky) {
 
 // Kopie na Drive; když disk není (Drive pro počítač neběží / účet odpojen), chyba → exit 1 a řádek v logu, ať to není tiché.
 // 2026-11-23: neběží-li Drive pro počítač, zkusit ho spustit a počkat (2026-11-11 až 19 nebyl připojený — 9 nocí jen lokální záloha).
+// 2026-11-28 (zkouška naostro, owner „5. ano“, Drive ukončen přes Quit): dřív se spouštěl launch.bat přes shell — `spawn(…, {shell:true})`
+// cestu neuvozuje, cmd dostal `C:/Program Files/…` rozdělené na mezeře a Drive se nespustil vůbec (po 3 min 0 procesů, záloha exit 1).
+// Proto přímo GoogleDriveFS.exe z nejnovější složky verze (stejně ho hledá launch.bat), bez shellu.
+const DRIVE_FS = 'C:/Program Files/Google/Drive File Stream';
+function driveExe() {
+  let verze = [];
+  try { verze = fs.readdirSync(DRIVE_FS).filter((d) => /^\d+(\.\d+)*$/.test(d) && fs.existsSync(path.join(DRIVE_FS, d, 'GoogleDriveFS.exe'))); } catch (e) { return null; }
+  const cislo = (d) => d.split('.').map(Number);
+  verze.sort((a, b) => { const x = cislo(a), y = cislo(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0); } return 0; });
+  return verze.length ? path.join(DRIVE_FS, verze[0], 'GoogleDriveFS.exe') : null;
+}
 function pripojDrive() {
   const koren = path.parse(DRIVE).root;
   if (fs.existsSync(koren)) return true;
-  const exe = ['C:/Program Files/Google/Drive File Stream/launch.bat', 'C:/Program Files/Google/Drive File Stream/GoogleDriveFS.exe']
-    .find((f) => fs.existsSync(f));
+  const exe = driveExe();
   if (!exe) return false;
-  try { require('child_process').spawn(exe, [], { detached: true, stdio: 'ignore', shell: exe.endsWith('.bat') }).unref(); } catch (e) { return false; }
+  try { require('child_process').spawn(exe, [], { detached: true, stdio: 'ignore' }).unref(); } catch (e) { return false; }
   const konec = Date.now() + 3 * 60 * 1000;
   while (Date.now() < konec) {
     Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);   // 5 s
