@@ -13797,3 +13797,10 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Proč:** pravidlo stálo jen v paměti (`ask-owner-for-checks-you-cannot-run`) a porušilo se opakovaně; podle CLAUDE.md §30 ho dělá stroj.
   Hranice: stroj chytí jen to, co session sama nazve neověřeným; sebejisté nepravdivé tvrzení nechytí.
 - Affected doc(s): `CLAUDE.md` §30 (řádek „Zpráva ownerovi“), `memory/ask-owner-for-checks-you-cannot-run.md` — v témže commitu.
+
+## 2026-11-28 (3) — Nasazeno: claude-proxy v112 (jen komentáře v balíku promptu)
+
+- **Proč:** `udrzba.py` (kontrola `nasazene_vs_repo.py`) hlásil ROZDÍL v `_shared/prompt_skladani.mjs`: commit 3055197 (2026-11-26, komentáře
+  s odkazem na smazanou paměť) přegeneroval balík, ale nenasadil se. Rozdíl proti v111 = dva komentáře, chování ani prompt beze změny.
+- **Provedl:** CODE-tune, `supabase functions deploy claude-proxy` → v112; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): žádný.
