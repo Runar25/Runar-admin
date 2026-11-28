@@ -60,6 +60,14 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 25. **Emoce:** postavit všechno z v2 proti V4, najít průniky a co změnit, aby vzniklo čtení V4; V4 má trochu jiný cíl než v2 a je to celý
     komplex (každé slovo v zadání ovlivňuje čtení — proto lab v3).
 26. **Spready:** začneme tím, jak to máme teď; řeší se, až na ně přijde čas.
+27. **Bez „you“ se zkusí** (k rozboru oddíl 2, střet charakteru se 3. osobou): *„zkusíme bez you a uvidíme“*. Pro test V4 tedy charakter bez
+    řádky „Second person, consistent“ (jen lab; produkce v2 beze změny).
+28. **Celý pevný obraz ne** — byl by pořád stejný. Cíl: **víc se mají měnit věty 2–3**; možná proměnou přes životní situace nebo příklady ze
+    života, ke kterým si člověk vztáhne vlastní zkušenost. **Jeden obraz o jedné větě může mít víc pokračování (rozuzlení)**, a pak nezevšední.
+    Hledat i jiná řešení; *„je to psychologie, takže hledáme cesty, kdekoliv jsou“*. Návrhy: [pokracovani-obrazu.md](pokracovani-obrazu.md).
+29. **Úhel otevření:** zkusit bez něj (*„ok“*).
+30. **Definiční věta** (věta 2) *„určitě stojí za hlubší prozkoumání“*: jaké jsou cesty → varianty otestovat a zjistit, co je lepší. V4 je ve stavu
+    tvorby — klademe si otázky a hledáme odpovědi i alternativní odpovědi.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
