@@ -72,6 +72,8 @@ PRIPADY = [
  ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/rychle_kontroly.py', 'replace', '            (blok if je_staged(c, st) else cizi).append((k, l.strip()))', '            blok.append((k, l.strip()))'),
  # ㊄ pravidlo 6 kontroly zpráv (CODE-tune 2026-10-14): schovaná otázka projde, když je podmínka vypnutá
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', '        ceka = CEKA.search(bod)', '        ceka = None'),
+ # ㊄ pravidlo 7 kontroly zpráv (CODE-read 2026-11-28): ověřitelné „neověřeno“ projde, když kontrola přestane poznat data
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', "r'uklád|uložen|záznam|", "r'xukládx|"),
  # past §11 v pravidla_pri_dotyku (CODE-read 2026-10-14): vzor islandského escape přestane sedět → samotest hooku (㊴) musí padnout
  ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_pri_dotyku.py', 'replace', '(?:u00|x)(e1|e9|', '(?:u00q|xq)(e1|e9|'),
  # ㊅ mazání z historie ElevenLabs (CODE-tune 2026-10-14): úklid bez hledání podle request_id — 14. 10. tak hlas v historii zůstal

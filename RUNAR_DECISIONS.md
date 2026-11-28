@@ -13769,3 +13769,31 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   napřed ukázka, pak rozhodnutí; (3) Kenaz nedostane sféru *kaun* (vřed, horečka; návrh Gemini Fever & Exposure) — o sféře rozhoduje owner,
   ne historický zdroj (paměť `vyznamy-run-historie-jen-zdroj`).
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `runa-dne.md` — v témže commitu.
+
+## 2026-11-28 (1) — Záměna s jinou runou není vada; soudce měří, jestli text nese význam téhle runy
+
+- **Rozhodl:** owner 2026-11-28 (k rozboru v2 × V4, bod 14): *„to, jestli jde poznat runa, není tak důležité … člověk ví, o jakou runu
+  jde, nehádá na základě čtení, pro jakou runu to může být. Je potřeba k tomu přihlédnout, co má soudce doopravdy dělat … ta runa vyjadřuje
+  svým významem něco, co se může dotýkat i jiné runy. Rád bych měl tohle už rozsouzené.“* Navazuje na owner 2026-11-27 k názvům sfér
+  (*„pokud si některé sféry jiných run budou podobné, to je v pořádku“*).
+- **Co:** (1) Že čtení, obraz nebo sféra může sedět i na jinou runu, **není vada** — ve v2 ani ve V4. (2) Měřítko vady je, jestli text
+  **nese význam téhle runy** podle ownerova popisu a není prázdný; soudce runu **zná** a dostane její popis. (3) Slepé poznávání runy
+  (v2 M3, V4 4M1, test záměny 2026-11-27) se jako měřítko vady nepoužívá; smí zůstat jako údaj. (4) Platí dál: dvě sféry **téže** runy
+  se mají lišit (4M3) — jde o pestrost, ne o záměnu.
+- **Proč:** slepý soudce dělal úkol, který čtenář nikdy nedělá (hádat runu z textu). Trestal tím oprávněný překryv run a tlačil k přehnaným
+  rozdílům. Vadu, kterou měl chytat — text bez obsahu runy (EVAL_LOG 2026-09-09: 17 % čtení neslo význam) — změří přímo soudce, který
+  runu zná, a stroj „nese prostý význam“. Test záměny přišel do labu z podkladů Gemini a GPT (2026-11-23, 2026-11-26), ne od ownera.
+- Affected doc(s): `docs/kostra/kostra.json` (M3, K2) + `KOSTRA.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` (4.2, 4M1, 4M3),
+  `test-zameny/README.md`, `v2-v4-rozbor.md`, `pokracovani-obrazu.md`, `README.md` — v témže commitu.
+
+## 2026-11-28 (2) — Stop hook: „neověřeno“ o kódu nebo datech projde jen s důvodem, proč ověřit nejde
+
+- **Rozhodl:** owner 2026-11-28: *„asi se to nauč, že to máš napřed ověřit, když můžeš, ale tohle se děje opakovaně“* · *„pokud to nemáš
+  vynucené, nic tě nedonutí to číst“* (k zápisu do paměti, že co jde ověřit, ověřím sám).
+- **Co:** kontrola zprávy ownerovi (`hooks/claude/runar-zprava-check.py`) dostala pravidlo 7: věta s *neověřeno / nevím, jestli /
+  nekontroloval*, která mluví o kódu, souboru nebo datech, zastaví konec tahu, dokud v ní není důvod, proč ověřit nejde (nemám přístup,
+  až po nasazení, chování modelu, rozhodne owner …). Pravidlo 4 už „neověřeno“ nenabízí jako únik. Test: `scripts/verify_hooky_claude.py`
+  (doslova věta, kterou owner vrátil), útok: `scripts/protipriklady.py`.
+- **Proč:** pravidlo stálo jen v paměti (`ask-owner-for-checks-you-cannot-run`) a porušilo se opakovaně; podle CLAUDE.md §30 ho dělá stroj.
+  Hranice: stroj chytí jen to, co session sama nazve neověřeným; sebejisté nepravdivé tvrzení nechytí.
+- Affected doc(s): `CLAUDE.md` §30 (řádek „Zpráva ownerovi“), `memory/ask-owner-for-checks-you-cannot-run.md` — v témže commitu.

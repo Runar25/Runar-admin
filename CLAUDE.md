@@ -133,7 +133,7 @@ Co se má dít pokaždé, udělá skript, nebo zastaví práci, když se vynech�
   otázky); při každé zprávě ownera oznámení změn systému (pravidla, hooky, paměť, DECISIONS) od jiné session — přečti, co se tě
   týká; ownerova stížnost „máš to zapsané“ se zapíše do `docs/audit/selhani/` — zařaď ji, jinak tě Stop hook nepustí.
 - **Zpráva ownerovi** (Stop-hook): body a otázky číslované; návrh nebo otázka na rozhodnutí jen po `node scripts/utils/uz_vime.js <pojmy>`
-  v témže tahu; co čeká na ownera, polož jako otázku s otazníkem; „nejspíš/zřejmě“ o kódu jen s „neověřeno“.
+  v témže tahu; co čeká na ownera, polož jako otázku s otazníkem; „nejspíš/zřejmě“ ani „neověřeno“ o kódu a datech bez důvodu, proč ověřit nejde — jde-li to, ověř.
 - **Sdílené docy** (`RUNAR_*.md`, `CLAUDE.md`, `memory/`, `_SDILENE`) commituje jen `commit_vlastni.py`; Edit na ně zastaví hook →
   `commit_vlastni.py uprav <lane> <soubor> <stary.txt> <novy.txt>` nebo `cv.zapis`. Mazání cizích řádků z posledních 24 h jen s `RUNAR_CIZI_OK`.
 - **Pravidla při dotyku** (hook): první sáhnutí na soubor z `scripts/utils/pravidla_mapa.json` vypíše živá pravidla; zápis do docs/paměti až po

@@ -44,3 +44,5 @@ jsi to neověřoval? … k takové věci potřebuješ moje ano? … ověřit je 
 **Jak to aplikovat:** než do zprávy nebo docu napíšeš „neověřeno“, zeptej se, jestli to jde ověřit čtením kódu, dotazem do DB (jen čtení)
 nebo skriptem. Jde-li → **ověř a napiš výsledek**, bez ptaní. „Neověřeno“ smí zůstat jen u toho, co ověřit nejde (budoucí chování modelu,
 co chce owner), a pak s důvodem, proč to nejde.
+🔒 **Od 2026-11-28 to hlídá stroj** (owner: *„pokud to nemáš vynucené, nic tě nedonutí to číst“*): Stop hook, pravidlo 7
+(`hooks/claude/runar-zprava-check.py`, DECISIONS 2026-11-28 (2)).
