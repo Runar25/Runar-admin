@@ -24,17 +24,26 @@ const AGE_DAYS  = 10;   // soubor ležící déle = nevysává se
 
 const sh = (cmd) => execSync(cmd, { cwd: R, encoding: 'utf8', maxBuffer: 1 << 26 }).trim();
 
-// tracked + untracked *.md v inboxu, mimo README
-const tracked   = sh('git ls-files "' + DIR + '*.md"').split('\n').filter(Boolean);
-const untracked = sh('git ls-files --others --exclude-standard "' + DIR + '*.md"').split('\n').filter(Boolean);
+// tracked + untracked *.md v inboxu, mimo README (quotepath=off: jména s diakritikou bez escapů, ať sedí s výpisem logu níž)
+const tracked   = sh('git -c core.quotepath=off ls-files "' + DIR + '*.md"').split('\n').filter(Boolean);
+const untracked = sh('git -c core.quotepath=off ls-files --others --exclude-standard "' + DIR + '*.md"').split('\n').filter(Boolean);
 const all = [...tracked, ...untracked].filter(p => p.split('/').pop().toLowerCase() !== 'readme.md');
 
 const nowSec = Math.floor(Date.now() / 1000);
+// První commit, který soubor přidal = jeho stáří v inboxu. 2026-11-28 (CODE-tune, owner „7. ano“ k rozboru pomalého pushe): dřív
+// `git log` pro každý soubor zvlášť — 60 souborů = 60 procesů gitu, 11,7 s ve smoke. Teď jeden průchod logem inboxu: u každé cesty
+// nejstarší commit, ve kterém se objeví (log jde od nejnovějšího, takže platí poslední zápis) — totéž jako dřív `--reverse` po souborech.
+const prvniCommit = {};
+{
+  let ct = null;
+  for (const l of sh('git -c core.quotepath=off log --format=@%ct --name-only -- "' + DIR + '"').split('\n')) {
+    if (l.startsWith('@')) ct = parseInt(l.slice(1), 10);
+    else if (l.trim() && ct !== null) prvniCommit[l.trim()] = ct;
+  }
+}
 const ageDaysOf = (rel) => {
-  // první commit, který soubor přidal = jeho stáří v inboxu
-  const out = sh('git log --format=%ct --reverse -- "' + rel + '"').split('\n').filter(Boolean);
-  if (!out.length) return null;              // untracked → git čas nezná
-  return Math.floor((nowSec - parseInt(out[0], 10)) / 86400);
+  if (!(rel in prvniCommit)) return null;    // untracked → git čas nezná
+  return Math.floor((nowSec - prvniCommit[rel]) / 86400);
 };
 
 const warnings = [];
