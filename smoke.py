@@ -70,7 +70,9 @@ def vysledek(skript):
 # 2026-10-13 (téhož dne, owner „pokračuj v kontrole“): po prvních dvou trvalo smoke 72 s a nejdražší zbylo dalších pět kontrol s prohlížečem
 # (základ produkce 12 s, založení stromu 8,5 s, verze v hlášení 7 s, hlas v appce 5 s, místa větví 5 s). Žádná nepíše do sdílených
 # souborů a každá si bere volný port a vlastní dočasný profil — proto jdou na pozadí taky.
-for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js'):
+# 2026-11-28 (CODE-tune, owner „6. ano“ po rozboru „proč push trvá tak dlouho“): + ㊔ verify_telefon.js — nejdelší kontrola (50 s), běžela
+# sama až na konci, ač má taky vlastní port i profil; na pozadí smoke 145 s → 112 s, telefon zelený (měřeno v čisté kopii, 1 běh každé verze).
+for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js', 'verify_telefon.js'):
     predem(_s)
 
 print()
@@ -1317,7 +1319,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊔ Appka na telefonu (CODE-read 2026-10-22, owner „5. 1 a 2, udělej to“): 375 px s dotykem, návštěvník i přihlášený — nic nepřečuhuje
 # přes okraj, stránka se neposouvá do strany. Kontroly dosud jely jen v okně počítače; owner appku používá hlavně na telefonu.
 print('\n' + chr(0x3294) + ' APPKA NA TELEFONU (verify_telefon.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_telefon.js')], capture_output=True, text=True, encoding='utf-8')
+r = vysledek('verify_telefon.js')   # spuštěno předem na pozadí (predem nahoře)
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola telefonu probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
