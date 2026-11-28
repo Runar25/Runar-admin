@@ -122,6 +122,13 @@ def over(d):
         ok('kontrola zpráv zastaví schovanou otázku i vedle jiné položené', 'SCHOVANÁ OTÁZKA' in r.stdout, r.stdout[:150])
         r = zprava('1. Otázka runy z Kolekce opsaná ve 2 ze 4 čtení, vstup se vrací v poslední větě.')
         ok('kontrola zpráv pustí „otázku runy“ z obsahu čtení', 'SCHOVANÁ OTÁZKA' not in r.stdout, r.stdout[:150])
+        # pravidlo 7 (CODE-read 2026-11-28): doslova věta, kterou owner vrátil — šla ověřit kódem a dotazem do DB
+        r = zprava('18. Paměť objevování. Jestli dnes ukládáme z losu slovo významu, které by se na to dalo použít, jsem neověřoval.')
+        ok('kontrola zpráv zastaví ověřitelné „neověřeno“', 'OVĚŘITELNÉ NEOVĚŘENO' in r.stdout, r.stdout[:150] + r.stderr[-150:])
+        r = zprava('1. Že ranní upozornění přijde i na iPhonu, je neověřeno — nejde to ověřit bez telefonu, až po nasazení.')
+        ok('kontrola zpráv pustí „neověřeno“ s důvodem', 'OVĚŘITELNÉ NEOVĚŘENO' not in r.stdout, r.stdout[:150])
+        r = zprava('1. Jak se model zachová na hotový obraz, je neověřeno — chování modelu ukáže až test.')
+        ok('kontrola zpráv pustí neověřené chování modelu', 'OVĚŘITELNÉ NEOVĚŘENO' not in r.stdout, r.stdout[:150])
 
         p = prepis('1. Hotovo.'); soubory.append(p)
         r = py(d, 'runar-context.py', {'session_id': SID, 'transcript_path': p, 'source': 'startup'})

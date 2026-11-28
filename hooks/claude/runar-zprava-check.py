@@ -26,6 +26,11 @@
 #    můžu přehlédnout.“ Ve zprávě stálo „tvé odpovědi čekají i dvě otázky k islandštině…“ — bez jediné položené otázky; pravidlo 1 chytá
 #    jen otazník bez čísla. Zpráva, která říká, že na ownera čeká otázka, odpověď nebo rozhodnutí, projde, jen když aspoň jednu otázku
 #    POLOŽÍ: řádek s číslem (nebo odsazený pod číslem) a otazníkem. Citace v „…“ se nepočítají. I v krátké odpovědi.
+# 7) OVĚŘITELNÉ „NEOVĚŘENO“ (2026-11-28, CODE-read): ownerovi jsem napsal „jestli dnes ukládáme z losu slovo významu … jsem neověřoval“ —
+#    šlo to ověřit za pár minut (kód + dotaz do DB). Owner: „proč mi píšeš něco, co můžeš ověřit, že jsi to neověřoval? … ověřit je věc, co
+#    máš udělat automaticky“ a „pokud to nemáš vynucené, nic tě nedonutí to číst“ (DECISIONS 2026-11-28 (2)). Pravidlo 4 dosud „neověřeno“
+#    samo nabízelo jako únik. Věta s neověřeno/nevím, jestli/nekontroloval, která mluví o kódu, souboru nebo datech, projde jen s DŮVODEM,
+#    proč ověřit nejde (nejde/nelze ověřit, nemám přístup, až po nasazení, naostro, chování modelu, rozhodne owner …). Citace se nepočítají.
 # Zastaví jen jednou za sebou (stop_hook_active) — přepsaná zpráva už projde. Chyba čtení = nic neblokuje.
 import json, os, re, sys
 
@@ -123,7 +128,20 @@ def main():
            and re.search(r'\.(js|py|md|svg|html|ts|json|css)\b|\b(soubor|kód|funkc|server|skript|hook|tabulk|sloup|přepínač)', veta, re.I) \
            and not re.search(r'neověř|nevím', veta, re.I):
             vady.append('NEOVĚŘENÉ TVRZENÍ: „' + veta.strip()[:90] + '“ — tvrzení o kódu/souboru s „nejspíš/pravděpodobně“. Ověř (otevři soubor, '
-                        'najdi volajícího, zkontroluj přepínač), nebo napiš výslovně „neověřeno“ (CLAUDE.md §24).')
+                        'najdi volajícího, zkontroluj přepínač, dotaz do DB jen čtením). „Neověřeno“ jen s důvodem, proč ověřit nejde (CLAUDE.md §24).')
+            break
+    # 7) OVĚŘITELNÉ „NEOVĚŘENO“ — i v krátké odpovědi (2026-11-28)
+    NEOVER = re.compile(r'neověř|nevím,? jestli|nevím,? zda|nekontroloval|nezjišťoval|nezjistil jsem', re.I)
+    OVERITELNE = re.compile(r'\.(js|py|md|svg|html|ts|json|css|sql)\b|\b(soubor|kód|funkc|server|skript|hook|tabulk|sloup|databáz|DB\b|'
+                            r'uklád|uložen|záznam|commit|prompt_|appk|nasazen)', re.I)
+    DUVOD = re.compile(r'nejde (to )?ověřit|nelze (to )?ověřit|nedá se (to )?ověřit|ověřit nejde|nemám přístup|nevidím do|bez přístupu|až po nasazení|'
+                       r'naostro|přihlášen|chování model|model (to )?(udělá|napíše|zachová)|rozhodne owner|rozhodneš|tvoje rozhodnutí|budouc|'
+                       r'mimo (repo|Supabase)|až (poběží|pustíme|test)|bez API', re.I)
+    for veta in re.split(r'(?<=[.!?])\s+|\n', bez_citaci):
+        if NEOVER.search(veta) and OVERITELNE.search(veta) and not DUVOD.search(veta):
+            vady.append('OVĚŘITELNÉ NEOVĚŘENO: „' + veta.strip()[:90] + '“ — jde-li to ověřit (kód, soubor, dotaz do DB jen čtením, skript), '
+                        'OVĚŘ a napiš výsledek, bez ptaní. „Neověřeno“ jen s důvodem, proč to nejde (owner 2026-11-28: „ověřit je věc, co máš '
+                        'udělat automaticky a nezdržovat mě tím“).')
             break
     # 5) PŘÍKAZY OWNEROVI — i v krátké odpovědi (2026-10-13)
     for blok in re.findall(r'```([a-zA-Z]*)\n(.*?)```', zprava, flags=re.S):

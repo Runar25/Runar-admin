@@ -62,7 +62,7 @@ blíží v2 víc než Gemini (pevné čtyři věty): mění se, **z čeho** vět
 | věta | v2: z čeho vzniká a co model dělá 📏 | V4: co má dělat | co vzít z v2 | vstup, který ji mírně pozmění 🔶 | co otestovat napřed |
 |---|---|---|---|---|---|
 | **1 obraz** | obraz ~12 slov + úhel; obraz v 1. větě vždy, ve 2/3 čtení aspoň 3 slova za sebou; přidá 5–7 vlastních slov (*beneath, still, thin* — zvyky modelu) | náš hotový obraz sféry, model doladí, co chybí pro výklad ✅ | pravidla obrazu J4, K1.2–K1.5; brána islandštiny; past obraz × úhel (P21) | **varianta z knihovny** (los ze sáčku) — ta sama mění větu nejvíc; jemně: emoce? (❓ owner 2.13: model obraz popisuje doslova) | **kolik model z hotového obrazu změní a čím** (měřák doslovnosti z v2 obráceně: chceme vysoký podíl) |
-| **2 mechanika runy** | slovo významu + rámec *„stands for“* + sloveso z losu; slovo převzato 74 %, sloveso 56/56 | jak tahle stránka runy funguje — bez slovníku (4J8) | K2.1–K2.2; zkušenost P05 (bez definice) a P06 (slovo samo = štítek 3/3, dvě strany vlastnější) | **věta mechaniky sféry** jako zdroj; na los **která ze dvou stránek mechaniky** (jako dnes los slova významu) | jestli věta 2 bez definice nese runu (soudci runy M3 — kalibrovaní) |
+| **2 mechanika runy** | slovo významu + rámec *„stands for“* + sloveso z losu; slovo převzato 74 %, sloveso 56/56 | jak tahle stránka runy funguje — bez slovníku (4J8) | K2.1–K2.2; zkušenost P05 (bez definice) a P06 (slovo samo = štítek 3/3, dvě strany vlastnější) | **věta mechaniky sféry** jako zdroj; na los **která ze dvou stránek mechaniky** (jako dnes los slova významu) | jestli věta 2 bez definice nese význam téhle runy (soudce runu zná; záměna není vada — DECISIONS 2026-11-28 (1)) |
 | **3 třecí bod** | oblast + čas; 📏 oblast hlavně ozvěnou slova; P16 druhá strana bez nálepky 6/6; P20 stín vlastními slovy 3/3 | kde síla sféry tlačí nebo co stojí (napětí) | **P09 úhly pohledu** (dvě strany · bod zlomu · přehlížená stránka · cena · podmínka · časování) — data pro 5 run hotová; P16, P20 | **los úhlu pohledu** na napětí sféry (P09 je přesně tenhle vstup) | P09 na sféře místo na runě — nejbližší hotový pokus, čeká jen na data sfér |
 | **4 dozvuk / otevření** | tvar konce + otázka runy; tvar ve 4. větě 77 %; známé vady: *„Where in your life…“* šablona, opsaná otázka, S01 *holds* | nechat to otevřené; tady se mluví podle emoce (2.21) | tvary ENDING_OPEN/HEAVY, K4.2–K4.4 | **sada tvarů podle emoce** (jako SEEK_SHAPE) + otázka ke sféře jako zdroj | oddíl 4 |
 
@@ -114,7 +114,8 @@ dobré, nedostačující. Napřed budeme chtít pár prvních silných obrazů. 
 **Mechanismus — tři síta 🔶:**
 1. **Stroj (bez API):** délka a jeden děj (K1.3), přítomnost, dnešní scéna (slovo, které drží dobu — P02), past obraz × úhel (P21),
    islandština (Greynir, is-vazba), opakující se motiv v téže runě. Co neprojde → **nedostačující** s důvodem.
-2. **Slepí soudci (subagent, předplacené):** (a) runa poznatelná z obrazu bez jména (M3, kalibrovaný); (b) scéna představitelná a bez
+2. **Soudci (subagent, předplacené):** (a) obraz **nese význam téhle runy** — soudce runu zná a dostane ownerův popis; záměna s jinou
+   runou není vada (DECISIONS 2026-11-28 (1); dřív tu stálo „runa poznatelná naslepo“); (b) scéna představitelná a bez
    předmětu navíc (M1 — **napřed kalibrovat**, kalibrační dvojice v kostře v2 už jsou); (c) napětí nese děj, ne přídavné jméno (K1.5);
    (d) **nové pro V4:** kterou stránku runy obraz nese — **sedí na sféru?** Co projde → **dobrý**.
 3. **Owner:** z dobrých dostane krátký výběr (nejvýš 2–3 na runu, seřazené podle soudců a podle toho, co z obrazu model ve skutečných

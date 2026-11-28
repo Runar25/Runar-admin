@@ -1,5 +1,9 @@
 # Test záměny sfér pěti run (4M1) — 2026-11-27
 
+> ⚠️ **2026-11-28 — záměna s jinou runou není vada** (owner, `RUNAR_DECISIONS.md` 2026-11-28 (1)): člověk ví, kterou runu vytáhl, a nehádá ji
+> ze čtení. Výsledek níž je **údaj** (které věty se čtou i jako jiná runa), ne seznam propadlých sfér. Měřítko je, jestli věta nese význam
+> téhle runy.
+
 **Vlastní jen:** zadání, předpověď a výsledek slepého testu záměny pro sféry Kenaz, Isa, Wunjo, Nauthiz a Ansuz. Věty: [vety.json](vety.json)
 (25 vět: 16 doslova od Gemini z odpovědi 3, 9 opravených nebo doplněných labem podle ownerových popisů run). Proč: rozbor odpovědi 3, oddíl 2
 a 8 ([odpoved-3-rozbor.md](../konzultace/odpoved-3-rozbor.md)). Owner 2026-11-27: *„Ano, otestuj“*.

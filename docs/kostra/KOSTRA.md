@@ -51,7 +51,7 @@ Pokusy na této části: P01 (přijato) · P02 (poučení) · P03 (odloženo) ·
 ### K2 Význam (věta 2)
 
 **V kódu od:** 2026-05-15 (nejstarší kus části)  
-**Práce:** co obraz ukazuje o runě — tak, aby to neplatilo o jiné runě  
+**Práce:** co obraz ukazuje o runě — tak, aby to neslo její význam (smí se dotýkat i jiné runy — DECISIONS 2026-11-28 (1))  
 **Co má v člověku vyvolat:** člověk pochopí, co runa je, bez slovníku (owner: owner 2026-10-30 („chybí vysvětlení, čím runa sama je“))  
 **Z čeho vzniká:** V6 slovo významu, V9 sloveso esence · kusy zadání: RUNE-MEANING (od 2026-05-15), ESSENCE (od 2026-07-14)
 
@@ -65,7 +65,7 @@ Pravidla:
 - **K2.3** sloveso esence jen z doložených v textech o runách (los) — *DECISIONS 2026-10-06 (10), od 2026-10-06*
 
 Měření:
-- **M3** z čtení bez jména runy jde poznat runa — dva slepí soudci runy · kalibrováno 2026-11-23: 9/9, podvržená věta 3/3 (docs/eval/2026-11-23-kostra-cteni/soudci)
+- **M3** čtení nese význam téhle runy a není prázdné; záměna s jinou runou není vada (owner 2026-11-28, DECISIONS 2026-11-28 (1)) — soudce, který runu zná a dostane ownerův popis (nový) · stroj: nese prostý význam (EVAL_LOG 2026-09-09); slepé poznání runy jen jako údaj · nový soudce nekalibrovaný; staré slepé poznání kalibrováno 2026-11-23: 9/9, podvržená věta 3/3 (docs/eval/2026-11-23-kostra-cteni/soudci) — od 2026-11-28 není měřítko vady
 - **M4** věta neopakuje zdroj ani slovo losu jako štítek — stroj: doslovný úsek ze zdroje · používá se v labech
 
 Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):

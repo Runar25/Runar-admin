@@ -69,7 +69,7 @@ co z cest níž je lepší, rozhodne test.
 | D6 | **definice mimo čtení** | věta 2 bez definice; význam sféry stojí v UI (Kolekce, pod jménem sféry) | čtení zůstane obrazem, význam je vidět | člověk, který UI nečte, význam nedostane |
 
 **Test 🔶:** 3 runy (různé povahy, např. Kenaz · Isa · Gebo) × jeden obraz × D1–D4 (D5, D6 podle výsledku). Stroj: nese čtení prostý význam
-(měřák z 2026-09-09) · slepí soudci runy M3. **Owner čte texty** a rozhoduje, z které věty si *„člověk hned něco vezme“*.
+(měřák z 2026-09-09) · soudce, který runu zná, posoudí, jestli věta nese její význam (záměna není vada — DECISIONS 2026-11-28 (1)). **Owner čte texty** a rozhoduje, z které věty si *„člověk hned něco vezme“*.
 
 ## 4. Co říká psychologie a praxe
 Rešerše přes web (subagent, 2026-11-28). Většina studií je čtená z abstraktu nebo sekundárního popisu, velikosti účinků se neuvádějí.

@@ -68,6 +68,12 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 29. **Úhel otevření:** zkusit bez něj (*„ok“*).
 30. **Definiční věta** (věta 2) *„určitě stojí za hlubší prozkoumání“*: jaké jsou cesty → varianty otestovat a zjistit, co je lepší. V4 je ve stavu
     tvorby — klademe si otázky a hledáme odpovědi i alternativní odpovědi.
+31. **Strom života** (roste dnes z oblasti, času a hledání): *„to se asi bude celé měnit“*.
+32. **Třídění obrazů v2: začít pěti runami** (*„ano“*). Soudce obrazu neposuzuje, jestli jde poznat runa, ale jestli obraz nese její význam
+    (DECISIONS 2026-11-28 (1)).
+33. **Postup:** V4 se staví v labu z kusů v2 a do kódu jde jako druhá cesta vedle v2 — *„napřed testujeme tady a po schválení půjde do
+    produkce“*.
+34. Návrhy pro věty 1–4 (rozbor oddíl 3) a emoci jako tón (oddíl 4): *„zasloužilo by si otestovat“* · *„ok“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -90,13 +96,14 @@ emoce (volitelná) → tah runy → volba sféry (nebo „Let the rune choose“
 
 ### 4.2 Sféry runy (4K0)
 - Sféra = stránka runy, kterou jde runu číst (Kenaz: odhalení, tvarování…). **Počet podle runy** ✅. Blank sféry nemá.
-- **Test sféry** 🔶: (1) stojí na ownerově popisu runy, nebo ji owner schválí; (2) **záměna** — platí pro **text obrazu** (musí nést tuto
-  runu), **ne pro název sféry**: název člověk vidí až u vybrané runy a podobná sféra jiné runy je v pořádku (owner 2026-11-27, bod 2.12);
-  (3) **odlišnost** — dvě sféry téže runy nesdílí jeden mechanismus.
+- **Test sféry** 🔶: (1) stojí na ownerově popisu runy, nebo ji owner schválí; (2) **nese význam téhle runy** — soudce runu zná a dostane
+  ownerův popis; **záměna s jinou runou není vada** ✅ (owner 2026-11-28, DECISIONS 2026-11-28 (1): *„člověk ví, o jakou runu jde, nehádá
+  na základě čtení“*); (3) **odlišnost** — dvě sféry **téže** runy nesdílí jeden mechanismus (jinak není co zkoušet příště).
 - **Název v UI** 🔶: měřítko je, jestli **táhne** (emoce, zvědavost); jen název + značka „otevřeno“. Pracovní podoba (GPT): srozumitelný směr
   (*Finding Direction*), silný obraz (*Stone Cairn*) jako titulek obrazu pod ním.
 - **Stav:** žádná runa nemá schválené sféry. Kenaz pracovně: Insight & Clarity · Craft & Shaping · Drive & Friction (Fever & Exposure ✅ pryč).
   Kenaz je **směrované světlo ve tmě** (pochodeň, jiskra, ohniště), které odhalí tvar — tím se liší od Sowilo (slunce, denní jas).
+- ⚠️ **2026-11-28:** záměna už není měřítko vady (DECISIONS 2026-11-28 (1)); výsledek níž platí jen jako údaj, ne jako „propadly“.
 - **Test záměny 2026-11-27** (4M1, věta o mechanice sféry, čtyři slepí soudci s ownerovými popisy; [test-zameny/](test-zameny/README.md)):
   - propadly Wunjo Clean Joint (čte se jako Gebo nebo Ehwaz) a Nauthiz Bare Exposure (čte se jako Hagalaz),
   - slabé jsou Hard Friction, Slack String, Thin Ice a Sharp Air,
@@ -172,9 +179,9 @@ a ledu (spíš Hagalaz). Podrobně: [runa-dne.md](runa-dne.md).
 ## 7. Měření
 | id | co | jak |
 |---|---|---|
-| 4M1 | z textu bez jména runy jde poznat runa | slepí soudci (kalibrovaní ve v2) |
+| 4M1 | text **nese význam téhle runy** podle ownerova popisu a není prázdný; záměna s jinou runou není vada ✅ (2026-11-28) | soudce zná runu a její popis (nový, nekalibrovaný); stroj: nese prostý význam (měřák 2026-09-09) |
 | 4M2 | žádné tvrzení o člověku, žádná rada | dva soudci, vada jen při shodě (kalibrovaní ve v2) |
-| 4M3 | z textu jde poznat sféra; sféry téže runy se neslévají | slepý soudce: text + seznam sfér runy (nový) |
+| 4M3 | sféry **téže** runy se neslévají (pestrost) | slepý soudce: text + seznam sfér runy (nový) |
 | 4M4 | varianta v knihovně nese atmosféru své řady emocí a emoci nejmenuje (měří značení knihovny, ne model — obraz model nepíše) | stroj + slepý soudce: text → řada (nový) |
 | 4M5 | varianty téže sféry se neopakují | stroj: nejdelší společný úsek |
 | 4M6 | islandština | GreynirCorrect + korpus vazeb |
@@ -201,7 +208,7 @@ a ledu (spíš Hagalaz). Podrobně: [runa-dne.md](runa-dne.md).
 
 **Názory:**
 1. **Sféry jsou teď hlavní práce.** Bez schválených sfér nejde napsat obraz, emoci ani runu dne. První krok je sada sfér pro pár run různé povahy
-   a hned test záměny proti ostatním runám.
+   a hned test záměny proti ostatním runám. *(2026-11-28: záměna není vada — DECISIONS 2026-11-28 (1); test = nese význam téhle runy.)*
 2. **Knihovna místo modelu v obrazu** je správně kvůli islandštině: GreynirCorrect odmítl větu o životní runě a i opravenou větu Nauthiz.
 3. **Třetí osoba** u runy dne šetří islandštinu (jedna varianta místo tří rodů). U single čtení ale ve v2 nesla most k člověku; čekáme na ownera.
 4. **Světlo je u Kenaz kánon** („světlo, které něco odhalí“), vadí jen světlo všude. Odlišit od Sowilo směrovaným světlem ve tmě.
@@ -222,7 +229,7 @@ a ledu (spíš Hagalaz). Podrobně: [runa-dne.md](runa-dne.md).
 
 ## 10. Vztah ke kostře v2
 Kostra v2 (`docs/kostra/`) je napojená na produkční kód; V4 v kódu není, proto **zůstávají oddělené**. V4 si z v2 bere jen odkazem: jádro,
-kalibrované soudce (4M1, 4M2) a slova se známým účinkem. Až V4 půjde do produkce, stane se z ní nová verze kostry.
+kalibrovaného soudce tvrzení (4M2) a slova se známým účinkem (4M1 od 2026-11-28 nový soudce, viz oddíl 7). Až V4 půjde do produkce, stane se z ní nová verze kostry.
 
 ## 11. Čtení V4 a model (lab, 2026-11-27)
 > **2026-11-28:** owner (bod 2.23) — píšeme jen obraz, ostatní věty vznikají ze vstupů. Tabulka níž (pevné věty 2 a 4 podle Gemini) tím
