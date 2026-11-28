@@ -193,7 +193,7 @@ Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Z
   145 / 247 / 350 / 486, tabulka výnosů s fixními $186 místo $230)* **Přepočet `RUNAR_PRICING.md` z dnešních dat** (nález D): `node scripts/utils/pricing_tabulka.js` dnes dává Premium IS nejhorší $2.99
   (doc $3.26), Standard IS $1.70 ($1.86); „Variable per paying user“ ~0.96 je stará hodnota (z tabulky vzoru vychází ~0.72) a na ní
   visí 237 ISK a break-even. Přepočítat celý řetěz najednou a ověřit `verify_payback_pricing.js`.
-- [ ] **Neověřené z opravy A:** spuštění Google Drive při odpojeném Disku (`zaloha_db.js` `pripojDrive`) — naostro neodzkoušeno.
+- [x] ✅ *(CODE-tune 2026-11-28, owner „5. ano“: Drive ukončen přes Quit, celá noční záloha naostro — 1. běh exit 1, Drive se nespustil: launch.bat přes shell s neuvozenou cestou „Program Files“; oprava = GoogleDriveFS.exe z nejnovější verze bez shellu; 2. běh exit 0, H: připojen sám, archiv na Disku stejně velký)* **Neověřené z opravy A:** spuštění Google Drive při odpojeném Disku (`zaloha_db.js` `pripojDrive`).
 
 ## Profil / personalizace
 
