@@ -227,6 +227,7 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 14 | **Oblast** ve V4: čipy v Asku? (zbytek 4R2) | 4R2 | bez odpovědi |
 | 15 | **Počet variant** obrazu na sféru (= 4R5), **sféry runy dne jako jediný zdroj** (= 4R6), **kdo navrhne sféry 25 run** (= 4R8) | oddíl 8 | bez odpovědi |
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
+| 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | bez odpovědi (2.15 „není hotové“) |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini
 

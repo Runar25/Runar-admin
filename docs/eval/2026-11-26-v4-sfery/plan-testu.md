@@ -34,6 +34,18 @@ Nové obrazy V4 nejsou podmínkou prvních testů. **Sféra** v prvních testech
 | T5 | islandština vítězných variant | co smí model v IS měnit | ~12 | T1–T4 |
 | T6 | celé čtení V4 vedle v2 + Ask | jde do produkce? | ~20 | T1–T5 |
 
+**Doplněno 2026-11-28** (Gemini upozornil, že chybí; [konzultace/odpoved-6-rozbor.md](konzultace/odpoved-6-rozbor.md)) — větve, které musí
+projít **před T6**, jinak by do produkce šla jen část V4:
+
+| # | test | rozhodne | API | závisí na |
+|---|---|---|---|---|
+| T7 | **volné čtení bez sféry** + **Blank** (nemá sféry) | co člověk dostane, když sféru nevybere | ~12 | tvoje definice volného čtení (8a) · T2, T3 |
+| T8 | **názvy sfér** pro 5 run | táhnou? rozumí jim nováček? sféry téže runy se nepřekrývají (4M3)? | ne | sféry 5 run |
+| R1 | **runa dne → single** (most a volba sféry) | jestli věta runy dne pozve do single čtení | ne | runa dne ([runa-dne.md](runa-dne.md)) · T8 |
+
+**Land / Craft** vstupuje už v **T0**: při třídění obrazů v2 dostane každý obraz značku režimu (Land · Craft · jiné). Obraz s „jiné“ se do testů
+nebere, nebo se rozepíše; nové obrazy V4 se píšou rovnou v režimu.
+
 Později (v kostře, ne teď): emoce **po** čtení (reflexe → Ask) · otázky k sebepoznání (tři cesty, 2.16) · D2 + D7 (definice podle zkušenosti) ·
 paměť objevování · spready (2.26).
 
@@ -97,6 +109,25 @@ oddíl 3). Pokračování = vítěz T2, pevně.
 Vítězné varianty T1–T4 islandsky (zadání psané islandsky od začátku, J7). **Předpověď:** chyby vzniknou hlavně tam, kde model mění hotový
 islandský obraz 🔶 (📏 dvě ze čtyř islandských vět od Gemini neprošly kontrolou). **Měří:** Greynir, is-vazba, kolik model z islandského obrazu
 změnil. **Rozhodne:** co smí model v IS měnit (8a bod 13). **n:** ~12.
+
+### T7 — volné čtení bez sféry a Blank
+**Napřed potřebuje tvoji definici** (kostra 2.15: *„není hotové“*). Návrh k rozhodnutí 🔶: volné čtení = obraz z kteréhokoli obrazu runy
+(los ze sáčku přes všechny sféry), věta 2 nese **celou** runu, ne stránku (definice runy, ne sféry). Blank = totéž bez sfér. „Nechat Rúnara
+vybrat“ je jiná volba (los sféry, člověk ji pak uvidí).
+**Předpověď z v2:** volné čtení se bude chovat jako dnešní single bez vstupů 🔶 (📏 mapa: v2 bez vstupů = výchozí stav) — tedy dobře změřený
+stav, jen bez oblasti a času. Blank: ve v2 má obrazy v bance i vlastní sáček.
+**Měří:** totéž jako T2/T3; ty porovnáš se čtením přes sféru — liší se dost, aby volba „žádná“ dávala smysl?
+
+### T8 — názvy sfér (bez modelu čtení)
+**Co:** názvy sfér pro 5 run (Kenaz, Isa, Wunjo, Nauthiz, Ansuz mají pracovní návrhy; Raidho, Gebo, Hagalaz z testů). **Měří:** (a) soudce
+„nováček“ (nezná runy): z názvu řekne, co čeká, že dostane — sedí to na sféru? · (b) 4M3: sféry téže runy se nepřekrývají · (c) **ty:** který
+název táhne. Podobnost s jinou runou se neměří (DECISIONS 2026-11-28 (1)).
+**Předpověď:** názvy typu *Finding Direction* nováček pochopí, ale netáhnou; obrazové (*Stone Cairn*) táhnou, ale nováček neví, co dostane 🔶
+(z rozhovoru GPT 2026-11-27 — proto návrh dvojice směr + titulek obrazu).
+
+### R1 — runa dne → single (most)
+Věta runy dne a přechod do výběru sféry. **Stroj ani soudce to nezměří** — jestli věta pozve dál, ukáže až chování lidí v appce (testeři),
+a do té doby tvoje čtení. Patří do labu runy dne ([runa-dne.md](runa-dne.md)); tady jen pořadí: až budou názvy sfér (T8).
 
 ### T6 — celé čtení V4 vedle v2
 Stejné runy, čtení V4 (vítězné volby) a v2 z produkce, naslepo. Plus Ask nad čtením V4. **Rozhodne:** schválení pro produkci (2.33).
