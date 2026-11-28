@@ -274,6 +274,15 @@ def novy_text_hity(text, radky, maxn=8):
     return [(round(h[0] * 100), h[1], h[2], h[3], h[4]) for h in hity[:maxn]]
 
 
+def bez_kotev(hity, kod):
+    # 2026-11-28 (CODE-tune, 3 plané poplachy za den): řádek kánonu, který skript sám nese jako kotvu (s.replace(a, b) / count(a) == 1), je
+    # ten, který se právě přepisuje — ne „podobné místo“. Doklad: odškrtnutí položky BACKLOGu („- [ ] X“ → „- [x] ✅ … X“) hook ukázal tutéž položku.
+    # Porovnává se bez bílých znaků a jen u řádků delších než 40 znaků (kratší se vyskytují náhodou).
+    if not kod: return hity
+    k = re.sub(r'\s+', '', kod)
+    return [h for h in hity if len(h[4]) <= 40 or re.sub(r'\s+', '', h[4]) not in k]
+
+
 def kanon_hity(km, maxn=8):
     radky = kanon_radky()
     vzor = {k: re.compile(r'(?<![^\W\d_])' + re.escape(k)) for k in km}
@@ -374,12 +383,20 @@ def primy_zapis_sdileneho(kod):
     # doslovný řetězec, poskládaný (R + '/v2/x.js') nebo proměnná, které skript přiřadil řetězec. kod má zpětná lomítka už jako '/'.
     if not kod: return []
     prirazeni = {}
+    # 2026-11-28 (CODE-tune): cesta poskládaná z DOČASNÉ složky (mkdtemp, tempfile, git worktree) není sdílený strom — dřív zápis
+    # do smoke.py v dočasné kopii pro měření hook zastavil jako zápis do sdíleného smoke.py. Dočasná = proměnná, jejíž přiřazení volá
+    # mkdtemp/tempfile/TemporaryDirectory, nebo z takové proměnné vznikla (os.path.join(tmp, …)).
+    docasne = set()
     for jm, rhs in re.findall(r'^\s*([A-Za-z_]\w*)\s*=\s*([^\n]+)$', kod, re.M):
         prirazeni[jm] = re.findall(r"""['"]([^'"]+)['"]""", rhs)
+        if re.search(r'mkdtemp|tempfile\.|TemporaryDirectory|mkdtempSync', rhs) or any(re.search(r'\b' + d + r'\b', rhs) for d in docasne):
+            docasne.add(jm)
     out = []
     for arg in re.findall(r"""(?:\bopen|writeFileSync|appendFileSync)\(\s*([^,\n]+?)\s*,\s*(?:['"][wa]|[^)\n]*\bmode\s*=\s*['"][wa])""", kod):
+        if any(re.search(r'\b' + d + r'\b', arg) for d in docasne): continue
         kusy = re.findall(r"""['"]([^'"]+)['"]""", arg)
         for jm in re.findall(r'[A-Za-z_]\w*', arg):
+            if jm in docasne: kusy = []; break
             kusy += prirazeni.get(jm, [])
         for k in kusy:
             rel = k.replace(chr(92), '/')
@@ -494,7 +511,7 @@ def rozhodni(vstup):
         nt = novy_text(KOD_SKRIPTU or volny, radky)
         klic_nt = hashlib.sha1(nt.encode('utf-8')).hexdigest()[:12] if nt else ''   # hash() je náhodný pro každý proces
         if nt and klic_nt not in s.setdefault('novy_ukazan', []):
-            hh = novy_text_hity(nt, radky)
+            hh = bez_kotev(novy_text_hity(nt, radky), KOD_SKRIPTU or volny)
             if hh:
                 s['novy_ukazan'] = (s['novy_ukazan'] + [klic_nt])[-50:]
                 zpravy.append('⛔ TEXT, KTERÝ ZAPISUJEŠ, MÁ PODOBNÁ MÍSTA V KÁNONU — napřed ověř, že nepíšeš podruhé, a co tam stojí, ať nepíšeš proti tomu (§20).\n'
@@ -724,6 +741,12 @@ def samotest():
     chk('60. zápis do nového labu docs/eval/ → oblast text pro model',
         (lambda d: d and 'text pro model' in d)(V('Edit', sid='t3', file_path=R + '/docs/eval/2099-01-01-novy/x.md', new_string='a')))
     chk('61. příkaz s RUNAR_POKUS= → oblast text pro model', (lambda d: d and 'text pro model' in d)(V('Bash', sid='t4', command='RUNAR_POKUS=P17 node x.js')))
+    chk('62. zápis do smoke.py v dočasné kopii (mkdtemp) není zápis do sdíleného', not primy_zapis_sdileneho(
+        "tmp = tempfile.mkdtemp()/np = os.path.join(tmp, 'smoke.py')/nopen(p, 'w').write(s)".replace('/n', chr(10))))
+    chk('63. zápis do sdíleného smoke.py v repu se dál chytí', primy_zapis_sdileneho("p = os.path.join(R, 'smoke.py')" + chr(10) + "open(p, 'w').write(s)") == ['smoke.py'])
+    _h = [(80, 'RUNAR_BACKLOG.md', 12, ['x'], '- [ ] **Neověřené z opravy A:** spuštění Google Drive při odpojeném Disku — naostro neodzkoušeno.')]
+    chk('64. řádek, který skript sám přepisuje (kotva), se jako podobné místo neukáže', bez_kotev(_h, "a = '- [ ] **Neověřené z opravy A:** spuštění Google Drive při odpojeném Disku — naostro neodzkoušeno.'") == [])
+    chk('65. podobné místo, které skript nenese, se ukáže dál', bez_kotev(_h, "a = 'něco jiného'") == _h)
     for jm, v in ok: print(('OK    ' if v else 'FAIL  ') + jm)
     return 0 if all(v for _, v in ok) else 1
 
