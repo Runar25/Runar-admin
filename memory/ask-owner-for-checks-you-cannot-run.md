@@ -37,3 +37,10 @@ Jeden dotaz do DB je fakt. Souvisí: [[verify-agent-claims-about-code]], [[paste
 **How to apply:** dotaz napsat rovnou spustitelný (plná cesta / hotové SQL, žádné placeholdery),
 říct **co z výsledku poznám** a **co udělám podle které varianty** — ať Kuky neposílá data do
 prázdna. Jeden dotaz, ne série. Když se dá mezitím pracovat na něčem nezávislém, pracovat.
+
+⛔ **Druhá strana téhož (owner 2026-11-28):** napsal jsem ownerovi *„jestli dnes ukládáme slovo významu z losu, jsem neověřoval“* — věc,
+kterou jsem uměl ověřit za pár minut (kód + `supabase db query --linked`). Owner: *„tak to ověř. proč mi píšeš něco, co můžeš ověřit, že
+jsi to neověřoval? … k takové věci potřebuješ moje ano? … ověřit je věc, co máš udělat automaticky a nezdržovat mě tím.“*
+**Jak to aplikovat:** než do zprávy nebo docu napíšeš „neověřeno“, zeptej se, jestli to jde ověřit čtením kódu, dotazem do DB (jen čtení)
+nebo skriptem. Jde-li → **ověř a napiš výsledek**, bez ptaní. „Neověřeno“ smí zůstat jen u toho, co ověřit nejde (budoucí chování modelu,
+co chce owner), a pak s důvodem, proč to nejde.

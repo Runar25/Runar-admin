@@ -63,7 +63,7 @@ Vrstvy pravdy: kanonická = root `RUNAR_*.md`, `memory/*.md`, `CLAUDE.md` · his
 - [read-token-from-clipboard.md](read-token-from-clipboard.md) — eval token si načti ze schránky sám
 - [runar-api-key-file.md](runar-api-key-file.md) — Anthropic klíč v `~/.claude/runar-api-key.txt`, ownera nežádat
 - [ukladej-cteni-a-hlasy.md](ukladej-cteni-a-hlasy.md) — každé čtení i hlas z pokusu uložit s tím, z čeho vznikl (archiv hlasů)
-- [ask-owner-for-checks-you-cannot-run.md](ask-owner-for-checks-you-cannot-run.md) — co Code neověří, napřed zkusit, pak vyžádat od ownera
+- [ask-owner-for-checks-you-cannot-run.md](ask-owner-for-checks-you-cannot-run.md) — co Code neověří, napřed zkusit, pak vyžádat od ownera; co ověřit jde, ověř sám a nepiš „neověřeno“ (owner 2026-11-28)
 - [vyznamy-run-historie-jen-zdroj.md](vyznamy-run-historie-jen-zdroj.md) — významy run hledáme nové; historie je zdroj, ne mez
 - [match-existing-visual-first.md](match-existing-visual-first.md) — nové UI: napřed existující vizuál
 - [verify-agent-claims-about-code.md](verify-agent-claims-about-code.md) — handoff, rozbor GPT i shoda Cowork↔Code = tvrzení k ověření na HEAD; „Cowork tvrdí“ ≠ „KUKY rozhodl“
