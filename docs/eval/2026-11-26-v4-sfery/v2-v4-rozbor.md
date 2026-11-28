@@ -41,7 +41,7 @@ Zadání čtení v2 = systémové zadání (charakter) + zadání čtení poskl�
 | ⚠️ charakter: *„Second person, consistent ("you", "your")“* | každá věta k člověku | obraz V4 ve **třetí osobě** (runa dne ✅, single ❓ 4R1) | **střet:** model dostane hotový obraz ve 3. osobě a pravidlo „vždy you“ → předpověď: přepíše ho do „you“. Řádku pro V4 změnit podle 4R1, jinak test obrazu měří charakter, ne obraz |
 | **NO COLD READING**, jádro J1–J7 | zákaz tvrzení o člověku, předpovědi, rady | zůstává ✅ (2.18) | beze změny |
 | **hlavička** `DRAWN RUNE: Kenaz — focus on: fire` | runa + slovo významu z losu | sféra (člověk ji vybral a vidí) | slovo z hlavičky se vysloví (📏 S08: 17/33). Ve v2 to vadilo, protože slovo bylo **materiál kostky** podaný jako vědění; sféru si člověk **zvolil**, takže jejím opakováním se nic neskrytého netvrdí. Přesto ne jako štítek: sféru dát jako **zdroj** (věta mechaniky sféry), ne jméno |
-| **blok THE IMAGE** + řádek IMAGE | obraz ~12 slov; *„Let it become your own seeing … down to one detail the sentence does not name“*; *„Add a new object … only when the reading needs it“* | obraz **2–4 věty, hotový**, model ho jen upraví ✅ (2.14, 16) | **napsat znovu.** Ve v2 sloveso „zdroje“ záměrně **brání** opisu (📏 „použij tenhle text“ zvedl doslovný opis 12 % → 56 %, IS). Ve V4 chceme opak: obraz má zůstat. Tentýž známý účinek (S10) se tu stává nástrojem: obraz rámovat jako text, který zazní, a říct, **co** smí model změnit |
+| **blok THE IMAGE** + řádek IMAGE | obraz ~12 slov; *„Let it become your own seeing … down to one detail the sentence does not name“*; *„Add a new object … only when the reading needs it“* | obraz **hotový**, model ho jen upraví ✅ (2.14, 2.23); **délka ❓** (opraveno 2026-11-28: „2–4 věty“ byl návrh Gemini z doby, kdy obraz byl celé čtení — [odpoved-4-rozbor.md](konzultace/odpoved-4-rozbor.md)) | **napsat znovu.** Ve v2 sloveso „zdroje“ záměrně **brání** opisu (📏 „použij tenhle text“ zvedl doslovný opis 12 % → 56 %, IS). Ve V4 chceme opak: obraz má zůstat. Tentýž známý účinek (S10) se tu stává nástrojem: obraz rámovat jako text, který zazní, a říct, **co** smí model změnit |
 | **úhel otevření** (6 v losu) | aby věta 1 byla pokaždé jiná; model podle úhlu přidá 5–7 vlastních slov (📏) | rozmanitost dávají **varianty obrazu v knihovně** | úhel ve V4 ztrácí svou práci a nese riziko (📏 úhel [3] vyráběl pant; P21: 11 obrazů neunese žádný úhel). Napřed **zkusit bez úhlu** (obrácená páka) |
 | **esence** `Kenaz stands for …` + sloveso z korpusu | definiční věta 2 | 🔶 4J8 „runa se nevysvětluje slovníkem“ | **střet s v2 K2-A.** Nejbližší zkoušená věc je K2-B (P05: runa nejmenovaná 3/3, věta 2 parafráze zdroje). Zdroj = věta mechaniky sféry (oddíl 3, věta 2) |
 | **oblast** (AREA, podoby oblasti) | obraz dosedne na oblast; filtruje obrazy | z čtení pryč; čipy v Asku 🔶 (4R2) | podoby oblasti jsou hotové znění pro čipy Asku; filtr obrazů podle oblasti odpadá |
@@ -50,7 +50,7 @@ Zadání čtení v2 = systémové zadání (charakter) + zadání čtení poskl�
 | **tvar konce** (ENDING_OPEN / HEAVY, 5 tvarů) | věta 4; 📏 tvar se projeví ve větě 4 v 77 % | ✅ střídání losem jako ve v2 | vzít tvary (jsou změřené, vady známé), sadu vybírá emoce |
 | **otázka runy** z Kolekce | zdroj konce; 📏 pod „konči otázkou“ opsána skoro doslova 4/14 | otázka ke sféře (❓ jedna ze tří cest, 2.16) | psát jako zdroj, ne vzorovou větu (S11) |
 | **myšlenka ✦** | věta na cestu z odstavce runy | ve V4 nezmíněno | ❓ owner: zůstává? |
-| **délka** (4 věty, 50–58 slov) | cena a hlas (Z4) | obraz 2–4 věty + věty modelu | délka se změní → přepočítat cenu a hlas, až bude tvar |
+| **délka** (4 věty, 50–58 slov) | cena a hlas (Z4) | obraz (délka ❓) + věty modelu | délka se změní → přepočítat cenu a hlas, až bude tvar |
 | **jméno a místo jména** | oslovení jménem z losu | ❓ | podle 4R1 (třetí osoba jméno vylučuje) |
 | **islandština** | model píše islandsky živě, korekce slov | obraz předem ověřený ✅; **model ho ale upravuje** | ⚠️ úprava vrací riziko: každá změna islandského obrazu musí projít kontrolou (Greynir, is-vazba), nebo model v IS mění méně |
 | **strom života** (mimo zadání) | roste z oblasti, času a hledání | tyhle vstupy ve V4 nejsou | ⚠️ závislost: stromu ubudou vstupy → ❓ nahradit sférou a emocí (CODE-tree) |
@@ -120,8 +120,9 @@ dobré, nedostačující. Napřed budeme chtít pár prvních silných obrazů. 
 3. **Owner:** z dobrých dostane krátký výběr (nejvýš 2–3 na runu, seřazené podle soudců a podle toho, co z obrazu model ve skutečných
    čteních udělal). **Výborný je jen ten, který vybere owner** — pocit síly obrazu stroj ani soudce nezměří.
 
-**Pro V4 navíc:** obraz v2 má ~12 slov, obraz V4 2–4 věty. Výborný obraz v2 je tedy **jádro scény** pro obraz V4, ne hotový text: rozepsat
-ho tak, aby nesl i třecí bod sféry, a znovu projít islandskou kontrolou. **Začátek:** prvních pět run, z každé jeden výborný obraz → první
+**Pro V4 navíc:** obraz v2 má ~12 slov; délka obrazu V4 je otevřená (❓ jedna věta, nebo víc). Je-li obraz V4 jedna věta, výborný obraz
+v2 může zůstat skoro tak, jak je (třecí bod pak nese věta 3 ze vstupu); je-li delší, je výborný obraz v2 **jádro scény**, které se rozepíše.
+V obou případech znovu islandská kontrola. **Začátek:** prvních pět run, z každé jeden výborný obraz → první
 obrazy V4.
 
 ## 6. Co ve V4 nemá data a má se testovat první 🔶

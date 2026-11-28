@@ -95,6 +95,8 @@ emoce (volitelná) → tah runy → volba sféry (nebo „Let the rune choose“
   - věty psané z ownerových popisů prošly všechny, ale z části díky shodě slov s popisem.
 
 ### 4.3 Obraz sféry (4K1)
+- ⚠️ **2026-11-28:** odstavec níž je z doby, kdy obraz byl celé čtení. Podle 2.23 píšeme jen obraz a ostatní věty píše model ze vstupů →
+  **délka obrazu ❓** (jedna věta, nebo víc; Gemini cituje ownera *„obraz, který je 1 věta“* — owner potvrdí). [konzultace/odpoved-4-rozbor.md](konzultace/odpoved-4-rozbor.md)
 - **Přísady, ne osnova** 🔶: scéna · mechanika runy · třecí bod (kde síla tlačí nebo co stojí) · dozvuk. Text má **2–4 věty**, délka podle scény;
   pevné pořadí čtyř vět ne (dělalo by šablonu).
 - **Odkud:** obraz dodáváme my z knihovny; **model ho jen upravuje** podle toho, co mu chybí pro výklad (owner 2026-11-27, bod 2.14).
