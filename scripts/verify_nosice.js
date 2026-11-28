@@ -174,7 +174,9 @@ if (process.argv.includes('--test')) {
 }
 
 const claude = fs.readFileSync(path.join(R, 'CLAUDE.md'), 'utf8');
-const smoke = fs.readFileSync(path.join(R, 'smoke.py'), 'utf8');
+// 2026-11-28 (CODE-tune, souběžný smoke): řádky `_pred(...)` jen předspouštějí kontrolu v poolu — jméno v nich neznamená, že ji sekce
+// smoke pořád vyzvedne a vyhodnotí. Bez vynechání by sekce smazaná se seznamem _pred netknutým prošla jako nosič (útok ㊁ v protipriklady.py).
+const smoke = fs.readFileSync(path.join(R, 'smoke.py'), 'utf8').split('\n').filter((l) => !/^_pred\(/.test(l)).join('\n');
 const r = over(MAPA, claude, smoke, jeSouborRepo, jeMimoDomov);
 if (process.argv.includes('--vypis')) {
   for (const s of Object.keys(MAPA)) {

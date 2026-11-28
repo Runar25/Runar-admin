@@ -22,7 +22,7 @@ def _otisk():
     soubory = [R + '/scripts/verify_rychle_kontroly.py', R + '/scripts/utils/rychle_kontroly.py']
     soubory += sorted(set(R + '/scripts/' + p[0] for p in PRIPADY)) + sorted(set(R + '/' + p[1] for p in PRIPADY))
     for f in soubory:
-        h.update(f.encode('utf-8'))
+        h.update(os.path.relpath(f, R).replace('\\', '/').encode('utf-8'))   # relativně: čistá kopie pre-push má jinou absolutní cestu
         try:
             h.update(open(f, 'rb').read().replace(b'\r\n', b'\n'))
         except OSError:
