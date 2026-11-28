@@ -111,7 +111,7 @@ emoce (volitelná) → tah runy → volba sféry (nebo „Let the rune choose“
 
 ### 4.3 Obraz sféry (4K1)
 - ⚠️ **2026-11-28:** odstavec níž je z doby, kdy obraz byl celé čtení. Podle 2.23 píšeme jen obraz a ostatní věty píše model ze vstupů →
-  **délka obrazu ❓** (jedna věta, nebo víc; Gemini cituje ownera *„obraz, který je 1 věta“* — owner potvrdí). [konzultace/odpoved-4-rozbor.md](konzultace/odpoved-4-rozbor.md)
+  **délka obrazu: směr jedna věta s víc pokračováními** 🔶 (owner 2.28; zkouší se). [konzultace/odpoved-4-rozbor.md](konzultace/odpoved-4-rozbor.md)
 - **Přísady, ne osnova** 🔶: scéna · mechanika runy · třecí bod (kde síla tlačí nebo co stojí) · dozvuk. Text má **2–4 věty**, délka podle scény;
   pevné pořadí čtyř vět ne (dělalo by šablonu).
 - **Odkud:** obraz dodáváme my z knihovny; **model ho jen upravuje** podle toho, co mu chybí pro výklad (owner 2026-11-27, bod 2.14).
@@ -200,6 +200,31 @@ a ledu (spíš Hagalaz). Podrobně: [runa-dne.md](runa-dne.md).
 7. **4R7** Norny bez Asku: spojovací text od modelu, nebo jen tři obrazy?
 8. **4R8** Sféry všech 25 run — kdo navrhne první sadu a podle čeho (ownerovy popisy run)?
 9. **4R9** Režim obrazu (Land, Craft): volí ho člověk, nebo ho knihovna střídá sama? (Gemini počítá s volbou člověka; kostra to dosud neříkala.)
+
+### 8a. Na co owner ještě neodpověděl — sběrný seznam (od 2026-11-28)
+Owner 2026-11-28: *„vrátíme se ke všemu, na co jsem neodpověděl. Takže to hlavně nezapomeň.“* **Tohle je jediné místo** pro otevřené otázky
+a návrhy labu V4, které čekají na ownera. Když owner odpoví, položka se **přesune do oddílu 2** (směr) nebo do DECISIONS a tady se smaže;
+nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš: 4R1 částečně (2.27 bez „you“ se zkusí), 4R2 hledání ✅ do Asku
+(2.19), oblast otevřená; 4R3 a 4R9 směrem 2.14; 4R7 až se spready (2.26).
+
+| # | otázka / návrh | odkud | stav |
+|---|---|---|---|
+| 1 | **Emoce, první test:** jen jako tón (skrytá věta tónu + tvar konce) + občasný humor, pár run, tři emoce z různých řad? | lab 2026-11-27 | owner *„vrátíme se k tomu“*; návrh rozpracovaný v [v2-v4-rozbor.md](v2-v4-rozbor.md) oddíl 4 |
+| 2 | **„Lonely“** — patří mezi emoce? | lab 2026-11-27 | bez odpovědi |
+| 3 | **Devítka emocí** (4.4) schválit, nebo změnit? (= 4R4) | 2026-11-26 | počet je náčrt (2.15) |
+| 4 | **Třídění podkladů V4** do `docs/v4/` (kostra, postřehy, slovník, oblasti, zdroje, ven, testy, šablona) + postup příjmu podnětů zvenku | [konzultace/sfery-2026-11-27-rozbor.md](konzultace/sfery-2026-11-27-rozbor.md) oddíl 4 | ani schváleno, ani zamítnuto |
+| 5 | **Šablona** pro vstupy zvenku (GPT, Gemini) | owner 2026-11-27 *„pak z toho uděláme šablonu“* | čeká, až bude třídění (4) |
+| 6 | **Druhy pokračování věty 3** (B1–B8) — které pustit do prvního testu? Gemini: dvě rozuzlení (B6) napřed | [pokracovani-obrazu.md](pokracovani-obrazu.md) oddíl 2 | bez odpovědi |
+| 7 | **Definiční věta D1–D7** (+ kombinace D2 + D7 od Gemini) — které cesty testovat? | pokracovani-obrazu.md oddíl 3; [konzultace/odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md) | owner *„stojí za hlubší prozkoumání“* (2.30); výběr bez odpovědi |
+| 8 | **Obecná osoba** (*someone who…*) proti konkrétní postavě ve větě 3 | pokracovani-obrazu.md oddíl 4 bod 2 | bez odpovědi |
+| 9 | **Pořadí testů:** 1 obraz × druhy pokračování (3 runy, bez „you“, bez úhlu) → definiční věta | pokracovani-obrazu.md oddíl 5 | Gemini souhlasí; owner bez odpovědi |
+| 10 | **Myšlenka ✦** — zůstává ve V4? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
+| 11 | **Pro kdy** (čas, INTENTION) — ve V4 vypustit? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
+| 12 | **Jméno člověka** ve čtení V4 (třetí osoba ho vylučuje)? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
+| 13 | **Islandština:** co smí model v hotovém islandském obraze změnit, a jak se úprava ověří? | 4.3 | bez odpovědi |
+| 14 | **Oblast** ve V4: čipy v Asku? (zbytek 4R2) | 4R2 | bez odpovědi |
+| 15 | **Počet variant** obrazu na sféru (= 4R5), **sféry runy dne jako jediný zdroj** (= 4R6), **kdo navrhne sféry 25 run** (= 4R8) | oddíl 8 | bez odpovědi |
+| 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini
 

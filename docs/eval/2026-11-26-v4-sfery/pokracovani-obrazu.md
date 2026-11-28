@@ -114,6 +114,9 @@ Praxe tarotu je z webů a recenzí (slabý zdroj).
 **Nejsilnější argument proti** [O]: situace ve třetí osobě se dá číst jako povídka o cizím („to nejsem já“) a čtení pak působí odtažitě.
 Studie, která by to srovnala mimo přesvědčování, **neexistuje** → rozhodne test a ownerovo čtení.
 
+**Kombinace D2 + D7** (Gemini 2026-11-28, [odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md)): definice sféry, plnější při prvním setkání,
+pak jen naznačená. Ověřeno: databáze ví, kolikrát kdo kterou runu četl (jen přihlášení, uložená čtení).
+
 **D7 — definice podle zkušenosti** (z bodu 10): první čtení runy (nebo sféry) s definicí, další s naznačením nebo bez. Doplněno do tabulky
 v oddílu 3 jen jako cesta; test až po D1–D4.
 

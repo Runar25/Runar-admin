@@ -34,11 +34,13 @@ runa dne: [zdroj-gemini-runa-dne-architektura.md](konzultace/zdroj-gemini-runa-d
 (owner × Gemini × GPT, 2026-11-27): [zdroj-gemini-kenaz-oblasti.txt](konzultace/zdroj-gemini-kenaz-oblasti.txt) (předchůdce) →
 [zdroj-gemini-gpt-sfery.txt](konzultace/zdroj-gemini-gpt-sfery.txt) → [sfery-2026-11-27-rozbor.md](konzultace/sfery-2026-11-27-rozbor.md)
 (kritika + návrh, jak V4 třídit) · na rozbor v2 × V4 (2026-11-28): [zdroj-gemini-odpoved-4.md](konzultace/zdroj-gemini-odpoved-4.md) →
-[odpoved-4-rozbor.md](konzultace/odpoved-4-rozbor.md).
+[odpoved-4-rozbor.md](konzultace/odpoved-4-rozbor.md) · na pokračování obrazu a záměnu: [zdroj-gemini-odpoved-5.md](konzultace/zdroj-gemini-odpoved-5.md)
+→ [odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md).
 
 ## Co dál
 1. ✅ Odpověď Gemini na kostru (kolo 3) uložena a rozebrána. Další kolo: opravit sféry proti ownerovým popisům (rozbor oddíl 8).
-2. Owner rozhodne otevřené otázky (kostra oddíl 8).
+2. Owner rozhodne otevřené otázky — **všechno, na co ještě neodpověděl, je v kostře oddíl 8a** (jediný sběrný seznam; owner 2026-11-28
+   *„vrátíme se ke všemu, na co jsem neodpověděl“*).
 3. Sféry pro prvních pět run → test: nese význam téhle runy (4M1) a sféry téže runy se neslévají (4M3) → owner schválí. Záměna s jinou
    runou **není vada** (DECISIONS 2026-11-28 (1)); slepý test záměny 2026-11-27 ([test-zameny/](test-zameny/README.md)) je jen údaj.
 4. Runa dne Kenaz: věty ve tvaru obraz + význam, třetí osoba, islandsky od začátku, Greynir.
