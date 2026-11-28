@@ -33,6 +33,34 @@ function text(c, nastroje) {
   return out;
 }
 
+// Jeden řádek přepisu → { e, m, kdo } (kdo: owner · claude · session · systém · nástroj · souhrn), nebo null, není-li to zpráva.
+// Jediné místo klasifikace — sdílí ji hledání (hledej níž) i rejstřík ownerových slov (scripts/utils/rejstrik_ownera.js), §18.
+// 2026-11-28 (CODE-tune): přepis subagenta (agent-*.jsonl, i v podsložce subagents/) začíná zadáním od Claude, ne od ownera —
+// dřív se hlásilo jako „owner“ (doloženo: hledání „rune of the day“ ukázalo „CODE agent-ab · owner“ se zadáním pro agenta).
+function zpravaZRadku(line, soubor) {
+  let e; try { e = JSON.parse(line); } catch (_) { return null; }
+  let typ = e.type, m = e.message || {};
+  // Zpráva poslaná během práce session se ukládá jako attachment „queued_command“ (origin human = owner, peer = jiná session/agent),
+  // ne jako `user` — doloženo 2026-10-11: ownerova věta „pravidelná záloha z konverzace“ by jinak nešla najít. (queue-operation = kopie, přeskočit.)
+  if (typ === 'attachment' && e.attachment && e.attachment.type === 'queued_command') {
+    const o = e.attachment.origin, k = o && typeof o === 'object' ? o.kind : null;
+    typ = 'user'; m = { content: String(e.attachment.prompt || '') }; e = Object.assign({}, e, { _kind: k || 'system' });
+  }
+  if (typ !== 'user' && typ !== 'assistant') return null;
+  let kdo = 'claude';
+  if (typ === 'user') {
+    const c = m.content, s = typeof c === 'string' ? c.trimStart() : (Array.isArray(c) && c[0] && c[0].type === 'text' ? String(c[0].text || '').trimStart() : '');
+    if (Array.isArray(c) && c.some((b) => b && b.type === 'tool_result')) kdo = 'nástroj';
+    else if (e.isCompactSummary) kdo = 'souhrn';
+    else if (e._kind === 'peer' || /^(<(cross-session-message|agent-message)|Another Claude session sent a message|\[Cross-session )/.test(s)) kdo = 'session';
+    // 2026-11-28: i souhrn po compactu, načtení skillu, naplánovaná úloha, přerušení a pokyn k pokračování — v rejstříku se tvářily jako owner
+    else if ((e._kind && e._kind !== 'human') || /^(<(task-notification|system-reminder|local-command|command-|scheduled-task)|Stop hook feedback|This session is being continued from a previous|Base directory for this skill:|\[Request interrupted|Continue from where you left off|\[object Object\]|\[SYSTEM NOTIFICATION)/.test(s)) kdo = 'systém';
+    else if (soubor && /^agent-/.test(path.basename(soubor))) kdo = 'session';
+    else kdo = 'owner';
+  }
+  return { e, m, kdo };
+}
+
 function hledej(dotaz, opt) {
   const q = norm(dotaz), qRaw = String(dotaz).toLowerCase(), nalezy = [];
   for (const { soubor, zdroj } of opt.prepisy) {
@@ -42,24 +70,9 @@ function hledej(dotaz, opt) {
       if (!line) continue;
       const lo = line.toLowerCase();
       if (!lo.includes(qRaw) && !norm(line).includes(q)) continue;
-      let e; try { e = JSON.parse(line); } catch (_) { continue; }
-      let typ = e.type, m = e.message || {};
-      // Zpráva poslaná během práce session se ukládá jako attachment „queued_command“ (origin human = owner, peer = jiná session/agent),
-      // ne jako `user` — doloženo 2026-10-11: ownerova věta „pravidelná záloha z konverzace“ by jinak nešla najít. (queue-operation = kopie, přeskočit.)
-      if (typ === 'attachment' && e.attachment && e.attachment.type === 'queued_command') {
-        const o = e.attachment.origin, k = o && typeof o === 'object' ? o.kind : null;
-        typ = 'user'; m = { content: String(e.attachment.prompt || '') }; e = Object.assign({}, e, { _kind: k || 'system' });
-      }
-      if (typ !== 'user' && typ !== 'assistant') continue;
-      let kdo = 'claude';
-      if (typ === 'user') {
-        const c = m.content, s = typeof c === 'string' ? c.trimStart() : '';
-        if (Array.isArray(c) && c.some((b) => b && b.type === 'tool_result')) kdo = 'nástroj';
-        else if (e.isCompactSummary) kdo = 'souhrn';
-        else if (e._kind === 'peer' || /^<(cross-session-message|agent-message)/.test(s)) kdo = 'session';
-        else if ((e._kind && e._kind !== 'human') || /^(<(task-notification|system-reminder|local-command|command-)|Stop hook feedback)/.test(s)) kdo = 'systém';
-        else kdo = 'owner';
-      }
+      const z = zpravaZRadku(line, soubor);
+      if (!z) continue;
+      const { e, m, kdo } = z;
       if ((kdo === 'systém') && !opt.nastroje) continue;
       if (opt.kdo && kdo !== opt.kdo) continue;
       if (kdo === 'nástroj' && !opt.nastroje) continue;
@@ -124,6 +137,14 @@ function samotest() {
   chk('7. zpráva od agenta i jiné session = „session“, ne owner', r.filter((x) => x.kdo === 'session').length === 2);
   chk('8. queue-operation se nepočítá dvakrát', own.filter((x) => /pravidelná/.test(x.ukazka)).length === 1);
   chk('6. nic nenajde → prázdno', hledej('neexistujicislovo', { prepisy: P }).length === 0);
+  const fa = path.join(t, 'agent-ab12cd.jsonl');
+  fs.writeFileSync(fa, rad({ type: 'user', timestamp: '2026-10-12T10:00:00Z', message: { content: 'zadání pro agenta: zaloha' } }) + '\n');
+  const fs2 = path.join(t, 'def67890.jsonl');
+  fs.writeFileSync(fs2, [rad({ type: 'user', timestamp: '2026-10-12T10:00:00Z', message: { content: 'Another Claude session sent a message: <agent-message>zaloha</agent-message>' } }),
+    rad({ type: 'user', timestamp: '2026-10-12T10:01:00Z', message: { content: [{ type: 'text', text: 'This session is being continued from a previous conversation. zaloha' }] } }),
+    rad({ type: 'user', timestamp: '2026-10-12T10:02:00Z', message: { content: [{ type: 'text', text: 'Base directory for this skill: x zaloha' }] } })].join('\n') + '\n');
+  chk('10. hand-back agenta, souhrn po compactu (i jako pole bloků) a skill nejsou owner', hledej('zaloha', { prepisy: [{ soubor: fs2, zdroj: 'CODE' }], kdo: 'owner' }).length === 0);
+  chk('9. zadání v přepisu subagenta není owner', hledej('zaloha', { prepisy: [{ soubor: fa, zdroj: 'CODE' }], kdo: 'owner' }).length === 0);
   fs.rmSync(t, { recursive: true, force: true });
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   return ok.every(([, v]) => v) ? 0 : 1;
@@ -145,4 +166,4 @@ if (require.main === module) {
     for (const x of r.slice(0, max)) console.log('\n' + (x.cas || '?').slice(0, 16).replace('T', ' ') + ' · ' + x.zdroj + ' ' + x.sid + ' · ' + x.kdo + (x.druh !== 'řeč' ? ' (' + x.druh + ')' : '') + '\n  …' + x.ukazka + '…');
   } finally { if (tmp) fs.rmSync(tmp, { recursive: true, force: true }); }
 }
-module.exports = { hledej };
+module.exports = { hledej, zpravaZRadku, text, vsechnyPrepisy, norm };
