@@ -41,6 +41,23 @@ if (!targets.length) {
   process.exit(0);
 }
 
+// CACHE SPLNĚNÝCH ŘÁDKŮ (2026-11-28, CODE-tune, owner „9. udělej sám“ k rozboru pomalého pushe): blame 757 řádků = 3 dávky po ~2,5 s
+// a průchod celou historií ~1,8 s při každém smoke (pod zátěží smoke až 20 s). DECISIONS se jen připisuje a splněný slib zůstane splněný
+// (historie jen roste), takže řádek, který jednou prošel, se příště jen přečte z cache. Klíč = číslo řádku + jeho přesný text: změněný
+// nebo posunutý řádek cache mine a zkontroluje se znovu (miss stojí jen blame, nikdy falešný průchod). Nesplněné (FAIL) se necachují —
+// můžou se splnit pozdějším commitem docu. Cache se zahodí, když se změní tenhle skript (otisk VERZE). Soubor ve společném .git (sdílí ho
+// i čistá kopie pre-push). Nejde-li cache číst ani zapsat, kontrola jede celá jako dřív.
+const path = require('path');
+const VERZE = require('crypto').createHash('sha1').update(fs.readFileSync(__filename)).digest('hex');
+let CACHE_P = null, cache = {};
+try {
+  CACHE_P = path.resolve(R, execSync('git rev-parse --git-common-dir', { cwd: R, encoding: 'utf8' }).trim(), 'runar-followthrough-cache.json');
+  const c = JSON.parse(fs.readFileSync(CACHE_P, 'utf8'));
+  if (c.verze === VERZE && c.radky) cache = c.radky;
+} catch (e) { /* bez cache */ }
+const klic = (t) => t.line + '\t' + lines[t.line - 1];
+const novaCache = {};
+
 // RYCHLOST (2026-10-10, CODE-read — kontrola architektury; CODE-tune hlásil smoke 30+ min): dřív `git blame -L n,n` zvlášť
 // pro každý z ~340 řádků nad souborem o 9 000 řádcích, plus `show`/`log` znovu pro tytéž commity a soubory. Teď JEDEN blame celého
 // souboru a JEDEN průchod historií (`git log --name-only`) místo `show`/`log`/`ls-files` pro každý řádek. Změřeno: 575 s → 5 s.
@@ -55,9 +72,10 @@ function blameOf(lineNo) {
     // čísla řádků celého souboru, parser níž beze změny.
     try {
       const { spawnSync } = require('child_process');
-      for (let k = 0; k < targets.length; k += 300) {
+      const kBlame = targets.filter((t) => !cache[klic(t)]);   // jen řádky, které cache nezná
+      for (let k = 0; k < kBlame.length; k += 300) {
         const args = ['blame', '--line-porcelain'];
-        for (const t of targets.slice(k, k + 300)) args.push('-L', t.line + ',' + t.line);
+        for (const t of kBlame.slice(k, k + 300)) args.push('-L', t.line + ',' + t.line);
         args.push('--', DOC);
         const r = spawnSync('git', args, { cwd: R, encoding: 'utf8', maxBuffer: 1 << 26 });
         if (r.status !== 0) throw new Error(r.stderr || 'git blame selhal');
@@ -98,10 +116,17 @@ function hist() {
 const stale = [], legacy = [];
 
 for (const t of targets) {
+  const kc = cache[klic(t)];
+  if (kc) {
+    novaCache[klic(t)] = kc;
+    for (const n of kc.legacy || []) legacy.push({ doc: DOC + ':' + t.line, when: kc.when, sha: kc.sha, name: n, exists: true });
+    continue;
+  }
   // commit, kterým ten řádek vznikl
   const bi = blameOf(t.line);
   if (!bi) continue;
   const sha = bi.sha, when = bi.when;
+  const staleDriv = stale.length, legacyDriv = legacy.length;
   // Rozepsaný, ještě nezacommitovaný řádek: blame vrací samé nuly. Nelze soudit slib,
   // který zatím není v historii — a hlavně: PRÁVĚ TEĎ ho autor možná plní. Kontrola
   // ho uvidí při dalším běhu, až bude commitnutý. (Chyba nalezena 2026-07-19: bez
@@ -139,6 +164,16 @@ for (const t of targets) {
     const hit = { doc: DOC + ':' + t.line, when, sha: sha.slice(0, 7), name, exists };
     (when >= ENFORCE_FROM ? stale : legacy).push(hit);
   }
+  if (stale.length === staleDriv) {   // řádek bez nesplněného slibu → do cache (i s informativními historickými nálezy)
+    novaCache[klic(t)] = { sha: sha.slice(0, 7), when, legacy: legacy.slice(legacyDriv).map((h) => h.name) };
+  }
+}
+if (CACHE_P) {
+  try {
+    const tmp = CACHE_P + '.' + process.pid + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify({ verze: VERZE, radky: novaCache }));
+    fs.renameSync(tmp, CACHE_P);
+  } catch (e) { /* cache je jen zrychlení */ }
 }
 
 if (legacy.length) {
