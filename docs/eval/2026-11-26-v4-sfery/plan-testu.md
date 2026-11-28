@@ -64,7 +64,7 @@ paměť objevování · spready (2.26).
   soudci → tvůj výběr ([v2-v4-rozbor.md](v2-v4-rozbor.md) oddíl 5). Výstup: 2–3 kandidáti na runu, ty vybereš výborné.
 - **Kalibrace soudce „nese význam“:** sada se známou odpovědí (texty, které význam nesou × prázdné metafory jako v září 2026).
 
-### T1 — model a hotový obraz
+### T1 — model a hotový obraz — ✅ hotovo 2026-11-28, výsledek [t1/README.md](t1/README.md) (B drží 3. osobu 6/6; věta 3 bez vstupu formule)
 **Co se mění:** (a) charakter bez řádky *„Second person, consistent“* (owner 2.27) · (b) obraz podaný jako text, který má zaznít (ne jako
 zdroj) · (c) bez úhlu otevření (2.29). Obrácená páka: malé rameno **s** řádkou „you“.
 **Předpověď z v2:**

@@ -239,7 +239,7 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
 | 19 | **Výborné obrazy** (A) pro 5 run — vybírá owner | [knihovna/prehled.md](knihovna/prehled.md) | owner *„těžko říct“* (2.40) — vrátí se po čtení T1/T2 |
 | 20 | **Kenaz zápalka při výpadku proudu** — patří do Current (zatím ne, 2.4)? (Hagalaz výpadek a Isa hodiny owner nechal, 2.40) | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
-| 23 | **Spustit T1** tady bez API (18 čtení, dva soudci)? | [plan-testu.md](plan-testu.md) | bez odpovědi |
+| 23 | **Spustit T2** (druhy pokračování věty 3) na základě ramene B z T1? | [t1/README.md](t1/README.md) | T1 hotovo 2026-11-28 (owner „ano pusť T1“) |
 | 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini
