@@ -58,7 +58,7 @@ paměť objevování · spready (2.26).
 
 ## 2. Testy jeden po druhém
 
-### T0 — podklady (bez modelu)
+### T0 — podklady (bez modelu) — ✅ hotovo 2026-11-28, výsledek [t0/README.md](t0/README.md)
 - **Zadání V4** pro Raidho/Gebo/Hagalaz vytisknout a projít slovo po slově otázkou *„vadilo by mi to ve čtení doslova?“* (RUNAR_DESIGN „Slova“).
 - **Třídění obrazů v2** (owner 2.32, začít pěti runami: Raidho, Gebo, Hagalaz + Kenaz, Isa — u těch dvou máme pracovní sféry): síto stroj →
   soudci → tvůj výběr ([v2-v4-rozbor.md](v2-v4-rozbor.md) oddíl 5). Výstup: 2–3 kandidáti na runu, ty vybereš výborné.

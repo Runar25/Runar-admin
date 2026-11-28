@@ -1,0 +1,11 @@
+{
+ "_co": "Kolo 2 kalibrace (2026-11-28): dvě otázky — celek (nese/nenese) a věta o významu (sedí / jiná runa / chybí). Dva soudci naslepo, shoda 32/32. Klíč: klic.json.",
+ "soudce_a": {"1":["nese","sedi"],"2":["nese","sedi"],"3":["nese","sedi"],"4":["nese","sedi"],"5":["nenese","jina"],"6":["nese","sedi"],"7":["nenese","jina"],"8":["nese","jina"],"9":["nese","jina"],"10":["nese","sedi"],"11":["nese","jina"],"12":["nese","sedi"],"13":["nese","sedi"],"14":["nese","sedi"],"15":["nese","sedi"],"16":["nese","sedi"]},
+ "soudce_b": {"1":["nese","sedi"],"2":["nese","sedi"],"3":["nese","sedi"],"4":["nese","sedi"],"5":["nenese","jina"],"6":["nese","sedi"],"7":["nenese","jina"],"8":["nese","jina"],"9":["nese","jina"],"10":["nese","sedi"],"11":["nese","jina"],"12":["nese","sedi"],"13":["nese","sedi"],"14":["nese","sedi"],"15":["nese","sedi"],"16":["nese","sedi"]},
+ "vyhodnoceni": {
+  "prava_cteni": "9/9 celek nese, věta o významu sedí ✔",
+  "chimery": "3/3 věta o významu = jiná runa ✔ (celek nese — obraz a zbytek čtení runu drží; to je v pořádku podle DECISIONS 2026-11-28 (1))",
+  "prazdne_zari": "Tiwaz, Perth: nenese ✔ · Fehu, Eihwaz: nese — klíč (chybí klíčové slovo) je tu slabý; důvody soudců sedí na ownerovy popisy (stádo jako hodnota z práce; kořeny drží, koruna povolí)",
+  "zaver": "soudce použitelný pro T1–T4 ve dvou otázkách; vada = shoda obou soudců. Poučení: měřák „klíčové slovo runy“ z 2026-09-09 je přísnější než soudce — význam nesený obrazem nepočítá."
+ }
+}

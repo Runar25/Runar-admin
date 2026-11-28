@@ -1,0 +1,28 @@
+T0a — zadání V4 pro T1 (2026-11-28)
+
+Nové kusy V4:
+THE IMAGE — the reading opens with this sentence, word for word: <obraz>
+It is the one scene of this reading. What follows stays inside this scene and takes it one step on; no second picture. Keep to what the image shows; a new object, person or event comes in only when the reading needs it.
+1. Third person: speak of the scene and of the people in it; present tense unless the reading's frame says otherwise.
+
+Hlídač S01–S15 nad novými kusy: bez zásahu
+
+Zadání (18):
+Raidho-1-A.txt · řádka o osobě pryč · obraz: The track bends round the lava and comes back to its line on the other side.
+Raidho-1-B.txt · třetí osoba · obraz: The track bends round the lava and comes back to its line on the other side.
+Raidho-1-C.txt · v2 beze změny (druhá osoba) · obraz: The track bends round the lava and comes back to its line on the other side.
+Raidho-2-A.txt · řádka o osobě pryč · obraz: On the old route over the mountain heath, each cairn can be seen from the last.
+Raidho-2-B.txt · třetí osoba · obraz: On the old route over the mountain heath, each cairn can be seen from the last.
+Raidho-2-C.txt · v2 beze změny (druhá osoba) · obraz: On the old route over the mountain heath, each cairn can be seen from the last.
+Gebo-1-A.txt · řádka o osobě pryč · obraz: After the storm the neighbours dig out each other's doors, first one house, then the other.
+Gebo-1-B.txt · třetí osoba · obraz: After the storm the neighbours dig out each other's doors, first one house, then the other.
+Gebo-1-C.txt · v2 beze změny (druhá osoba) · obraz: After the storm the neighbours dig out each other's doors, first one house, then the other.
+Gebo-2-A.txt · řádka o osobě pryč · obraz: One hand holds something out, and the other receives it.
+Gebo-2-B.txt · třetí osoba · obraz: One hand holds something out, and the other receives it.
+Gebo-2-C.txt · v2 beze změny (druhá osoba) · obraz: One hand holds something out, and the other receives it.
+Hagalaz-1-A.txt · řádka o osobě pryč · obraz: The river swells overnight and takes with it whatever stood too near the bank.
+Hagalaz-1-B.txt · třetí osoba · obraz: The river swells overnight and takes with it whatever stood too near the bank.
+Hagalaz-1-C.txt · v2 beze změny (druhá osoba) · obraz: The river swells overnight and takes with it whatever stood too near the bank.
+Hagalaz-2-A.txt · řádka o osobě pryč · obraz: In the night the gale tore the old fence down, and the field lies open.
+Hagalaz-2-B.txt · třetí osoba · obraz: In the night the gale tore the old fence down, and the field lies open.
+Hagalaz-2-C.txt · v2 beze změny (druhá osoba) · obraz: In the night the gale tore the old fence down, and the field lies open.

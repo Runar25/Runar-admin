@@ -76,6 +76,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 34. Návrhy pro věty 1–4 (rozbor oddíl 3) a emoci jako tón (oddíl 4): *„zasloužilo by si otestovat“* · *„ok“*.
 35. **První testy tady, bez API:** *„z testování máš vědět, jak máme psát, aby to sol řekl správně. Takže první testy určitě tady bez volání
     API.“* Ověření na solu až nad vítězi ([plan-testu.md](plan-testu.md), krok V).
+36. **T0 se spouští** (*„ano“*, 2026-11-28). Výsledky: [t0/README.md](t0/README.md).
+37. **T8 porovná tři podoby názvu sféry ve výběru** — jen směr · směr + podtitul napětí · obrazný název (*„ok“*); titulek obrazu až u obrazu.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -222,8 +224,6 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 6 | **Druhy pokračování věty 3** (B1–B8) — které pustit do prvního testu? Gemini: dvě rozuzlení (B6) napřed | [pokracovani-obrazu.md](pokracovani-obrazu.md) oddíl 2 | bez odpovědi |
 | 7 | **Definiční věta D1–D7** (+ kombinace D2 + D7 od Gemini) — které cesty testovat? | pokracovani-obrazu.md oddíl 3; [konzultace/odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md) | owner *„stojí za hlubší prozkoumání“* (2.30); výběr bez odpovědi |
 | 8 | **Obecná osoba** (*someone who…*) proti konkrétní postavě ve větě 3 | pokracovani-obrazu.md oddíl 4 bod 2 | bez odpovědi |
-| 9 | **Plán testů** (T0–T8, R1, V; runy Raidho, Gebo, Hagalaz) — začít T0? | [plan-testu.md](plan-testu.md) | první testy bez API ✅ (2.35); start T0 bez odpovědi |
-| 18 | **Název sféry ve výběru:** jen směr · směr + podtitul napětí (Gemini) · obrazný název — otestovat v T8? | plan-testu.md T8 | bez odpovědi |
 | 10 | **Myšlenka ✦** — zůstává ve V4? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
 | 11 | **Pro kdy** (čas, INTENTION) — ve V4 vypustit? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
 | 12 | **Jméno člověka** ve čtení V4 (třetí osoba ho vylučuje)? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
@@ -231,7 +231,7 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 14 | **Oblast** ve V4: čipy v Asku? (zbytek 4R2) | 4R2 | bez odpovědi |
 | 15 | **Počet variant** obrazu na sféru (= 4R5), **sféry runy dne jako jediný zdroj** (= 4R6), **kdo navrhne sféry 25 run** (= 4R8) | oddíl 8 | bez odpovědi |
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
-| 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | bez odpovědi (2.15 „není hotové“) |
+| 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini
 

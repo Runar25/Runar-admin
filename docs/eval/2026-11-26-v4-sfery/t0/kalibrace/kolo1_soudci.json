@@ -1,0 +1,11 @@
+{
+ "_co": "Kolo 1 kalibrace soudce „nese význam“ (2026-11-28): jedna otázka na celé čtení. Dva soudci (subagenti naslepo), shoda 16/16. Klíč: klic.json.",
+ "soudce1": {"1":"nese","2":"nese","3":"nese","4":"nese","5":"nenese","6":"nese","7":"nenese","8":"nese","9":"nese","10":"nese","11":"nese","12":"nese","13":"nese","14":"nese","15":"nese","16":"nese"},
+ "soudce2": {"1":"nese","2":"nese","3":"nese","4":"nese","5":"nenese","6":"nese","7":"nenese","8":"nese","9":"nese","10":"nese","11":"nese","12":"nese","13":"nese","14":"nese","15":"nese","16":"nese"},
+ "duvody_chimery": {
+  "8": "obě: věta o významu je od Raidho, ale krupobití a „co zlom vzal a co zůstalo“ nesou Hagalaz",
+  "9": "obě: věta o významu je od Hagalaz, ale stromek a péče o malý začátek nesou Berkanu",
+  "11": "obě: věta o významu je od Berkany, ale cesta a rytmus nesou Raidho"
+ },
+ "vyhodnoceni": "pravá čtení 9/9 nese ✔ · chiméry 0/3 (soudci větu cizí runy POZNALI, ale celek přesto nese runu) · prázdné ze září 2/4 nenese (Fehu a Eihwaz soudci vidí v obraze: stádo jako hodnota, kořeny drží — klíč z klíčových slov je tu slabý)"
+}

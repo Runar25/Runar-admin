@@ -1,0 +1,25 @@
+{
+ "_co": "T0b — výroky dvou slepých soudců nad 27 obrazy, které prošly strojovým sítem (2026-11-28). Pole: nese význam · režim · napětí v ději · síla 1–3. Id = obrazy_klic.json.",
+ "s1": {
+  "1":["nenese","Land","ano",1],"2":["nese","Land","ano",1],"3":["nese","Land","ano",3],"4":["nenese","Craft","ano",2],"5":["nese","Land","ne",2],
+  "6":["nese","Land","ne",3],"7":["nese","Craft","ano",3],"8":["nese","Land","ano",2],"9":["nenese","Craft","ne",2],"10":["nese","jine","ano",3],
+  "11":["nese","Land","ne",3],"12":["nenese","Land","ano",1],"13":["nese","Land","ano",3],"14":["nese","jine","ano",2],"15":["nese","Craft","ne",2],
+  "16":["nese","Land","ne",3],"17":["nese","Land","ano",3],"18":["nese","Land","ano",2],"19":["nese","Land","ano",3],"20":["nese","Craft","ne",1],
+  "21":["nese","Land","ne",2],"22":["nese","Land","ne",2],"23":["nese","jine","ano",1],"24":["nese","jine","ano",3],"25":["nese","Craft","ano",2],
+  "26":["nese","Craft","ano",3],"27":["nese","jine","ano",2]
+ },
+ "s2": {
+  "1":["nenese","Land","ano",1],"2":["nese","Land","ano",1],"3":["nese","Land","ano",3],"4":["nenese","Craft","ano",1],"5":["nese","Land","ne",2],
+  "6":["nese","Land","ne",3],"7":["nese","Craft","ano",3],"8":["nese","Land","ne",2],"9":["nenese","Craft","ne",2],"10":["nese","jine","ano",3],
+  "11":["nese","Land","ne",3],"12":["nenese","Land","ano",1],"13":["nese","Land","ano",3],"14":["nese","jine","ano",2],"15":["nese","Craft","ne",2],
+  "16":["nese","Land","ne",3],"17":["nese","Land","ano",3],"18":["nese","Land","ano",2],"19":["nese","Land","ano",3],"20":["nese","Craft","ne",1],
+  "21":["nese","Land","ano",2],"22":["nese","Land","ne",2],"23":["nese","jine","ano",1],"24":["nese","jine","ano",3],"25":["nese","Craft","ano",3],
+  "26":["nese","Craft","ano",3],"27":["nese","jine","ne",2]
+ },
+ "duvody_nenese": {
+  "1": "obě: moře dává a bere jako jedna síla — příliv a odliv, ne dar mezi dvěma, ze kterého vzniká vztah (Gebo)",
+  "12": "obě: vrátit jedno, nechat si druhé = účetnictví nebo náhoda, opak vzájemnosti (Gebo)",
+  "4": "obě: řemeslo bez světla a odhalení (Kenaz)",
+  "9": "obě: skrytý oheň, který vydrží — trvání, ne světlo, které odhalí (Kenaz)"
+ }
+}
