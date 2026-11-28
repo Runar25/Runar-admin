@@ -15,6 +15,7 @@
 //
 //   node scripts/verify_doc_values.js
 const { execSync } = require('child_process');
+const MIMO = require('./utils/mimo_doc_kontrol.json').slozky;   // doslovné vstupy, náhledy, soukromé — jeden seznam (2026-11-28)
 const fs = require('fs');
 
 const R = (process.env.RUNAR_ROOT || 'C:/Users/zkuku/Downloads/Runar-admin') + '';
@@ -39,7 +40,7 @@ const docs = tracked.filter(p =>
   // jmeno tieru, zkracena cesta). Kontrolovat ho na spravnost obraci jeho smysl.
   !p.startsWith('docs/findings/') &&
   !p.startsWith('docs/archive/') &&
-  !p.startsWith('docs/inbox/') &&
+  !MIMO.some((m) => p.startsWith(m)) &&
   // dverg-tarot/ (2026-10-21): samostatný produkt mimo Rúnara — „Rune Keeper“ je tam postava, ne tier.
   !p.startsWith('dverg-tarot/') &&
   !p.startsWith('memory/snapshots/') &&

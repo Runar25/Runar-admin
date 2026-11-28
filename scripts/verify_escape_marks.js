@@ -13,6 +13,7 @@
 //
 //   node scripts/verify_escape_marks.js
 const { execSync } = require('child_process');
+const MIMO = require('./utils/mimo_doc_kontrol.json').slozky;   // doslovné vstupy, náhledy, soukromé — jeden seznam (2026-11-28)
 const fs = require('fs');
 const R = (process.env.RUNAR_ROOT || 'C:/Users/zkuku/Downloads/Runar-admin') + '';
 
@@ -26,7 +27,7 @@ const DATE = /\b\d{4}-\d{2}-\d{2}\b/;
 const docs = execSync('git ls-files "*.md"', { cwd: R, encoding: 'utf8' })
   .split('\n').map(s => s.trim()).filter(Boolean)
   // archiv a snapshoty jsou historie — ty se nehlídají (stejná zásada jako u ⑮)
-  .filter(p => !p.startsWith('docs/archive/') && !p.startsWith('docs/inbox/') && !p.includes('/snapshots/'));
+  .filter(p => !p.startsWith('docs/archive/') && !MIMO.some((m) => p.startsWith(m)) && !p.includes('/snapshots/'));
 
 let fail = 0, total = 0;
 

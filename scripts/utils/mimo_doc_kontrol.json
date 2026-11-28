@@ -1,0 +1,10 @@
+{
+ "poznamka": "Složky, které NEJSOU živé docy: doslovné vstupy a podklady (od ownera, GPT, Gemini, Coworku), náhledy k rozhodnutím, soukromé. Kontroly živých docs (check-docs.py, verify_doc_links, verify_doc_values, verify_escape_marks, verify_spread_prices) je přeskakují — cituje se v nich i to, co je špatně nebo zastaralé. Nová taková složka = řádek SEM, ne do každé kontroly zvlášť (2026-11-28, CODE-tune). Hledá v nich scripts/utils/uz_vime.js. Kam co ukládat: memory/working-style.md „Kde ukládat soubory“.",
+ "slozky": [
+  "docs/inbox/",
+  "docs/zdroje/",
+  "docs/nahledy/",
+  "soukrome/",
+  "Claude outputs/"
+ ]
+}

@@ -33,9 +33,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # se nekontroluje vubec: opravovat se ma original, ne necí odbocka.
 # 'dverg-tarot' (2026-10-21, DECISIONS 2026-10-21 (2)): samostatný produkt mimo Rúnara — „Rune Keeper“ je tam postava, ne tier;
 # Rúnarovy pojmy se na něj nevztahují.
-SKIP_DIRS  = ('docs/archive', 'docs/inbox', 'docs/findings', 'memory/snapshots', '_cowork_snap',
-              'node_modules', '.git', '.claude/worktrees', 'dverg-tarot',
-              'Claude outputs')   # 2026-11-14 (CODE-read, owner „tak ty problémy vyřešte“): podklady od Coworku mimo git = intake jako
+SKIP_DIRS  = ('docs/archive', 'docs/findings', 'memory/snapshots', '_cowork_snap',
+              'node_modules', '.git', '.claude/worktrees', 'dverg-tarot')
+# 2026-11-28 (CODE-tune): inbox, zdroje, náhledy, soukromé a „Claude outputs“ z jednoho seznamu scripts/utils/mimo_doc_kontrol.json (§18)
+import json as _json
+SKIP_DIRS += tuple(x.rstrip('/') for x in _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts', 'utils', 'mimo_doc_kontrol.json'), encoding='utf-8'))['slozky'])   # 2026-11-14 (CODE-read, owner „tak ty problémy vyřešte“): podklady od Coworku mimo git = intake jako
                                   # docs/inbox, ne živý doc; tři citace v handoffech 69/70 držely smoke ve sdíleném stromě červený
 SKIP_FILES = ('RUNAR_DECISIONS.md', 'check-docs.py')
 
