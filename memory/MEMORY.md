@@ -74,6 +74,7 @@ Vrstvy pravdy: kanonická = root `RUNAR_*.md`, `memory/*.md`, `CLAUDE.md` · his
 - [ceske-nazvy-spreadu-v-kodu.md](ceske-nazvy-spreadu-v-kodu.md) — ve v2/ názvy spreadů anglicky
 - [guard-test-the-lifecycle.md](guard-test-the-lifecycle.md) — nová kontrola do smoke: projdi všechny stavy hlídané věci; `count != 1` v patchi = duplikát, napřed zjisti proč
 - [read-the-check-before-push.md](read-the-check-before-push.md) — pipe do grepu zahodí exit kód; čti verdikt
+- [push-jednou-na-ukol.md](push-jednou-na-ukol.md) — commity úkolu pushni jednou na konci, na pozadí; po „Push NEOPAKUJ“ neopakuj
 - [napred-dohledej-co-uz-je.md](napred-dohledej-co-uz-je.md) — před měřením/položkou prohledej docs a git log ostatních lane
 - [parallel-code-sessions-collision.md](parallel-code-sessions-collision.md) — víc session ve sdíleném stromě: commit_vlastni, pathspec nikdy prázdný, status před sáhnutím
 - [loading-a-page-proves-existence-not-authenticity.md](loading-a-page-proves-existence-not-authenticity.md) — načtená URL ≠ pravá stránka

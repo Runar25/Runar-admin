@@ -98,7 +98,7 @@ PRIPADY = [
  # 2026-11-26: sloučená § žijí jen v řádku „Sloučené:“ indexu — přesměrování v něm (mapa říká jinak) → musí spadnout
  ('chyti', 'verify_nosice.js', 'CLAUDE.md', 'replace', '§27→§25', '§27→§21'),
  ('chyti', 'verify_nosice.js', 'smoke.py', 'regex',
-  r"(JAZYK KOMUNIKACE \(verify_)jazyk_ui(\.js\)'\)\r?\nr = subprocess\.run\(\['node', os\.path\.join\(ROOT, 'scripts', 'verify_)jazyk_ui(\.js'\)\],\r?\n[^\n]*\r?\nr2 = subprocess\.run\(\['node', os\.path\.join\(ROOT, 'scripts', 'verify_)jazyk_ui", r'\g<1>x\g<2>x\g<3>x'),
+  r"(JAZYK KOMUNIKACE \(verify_)jazyk_ui(\.js\)'\)\r?\nr = _beh\(\['node', os\.path\.join\(ROOT, 'scripts', 'verify_)jazyk_ui(\.js'\)\],\r?\n[^\n]*\r?\nr2 = _beh\(\['node', os\.path\.join\(ROOT, 'scripts', 'verify_)jazyk_ui", r'\g<1>x\g<2>x\g<3>x'),   # 2026-11-28: sekce volá _beh (souběžný smoke); seznam _pred(…) jméno nese dál — nosiče ho ignorují
  # kolo 3 / 4a (2026-10-11)
  ('chyti', 'verify_doc_links.js', 'RUNAR_DESIGN.md', 'append', '', '\n\nOdkaz do prázdna: `docs/neexistuje-xyz.md`\n'),
  ('chyti', 'verify_escape_marks.js', 'RUNAR_DESIGN.md', 'append', '', '\n\nřádek s holou značkou <!-- doc-links:ok -->\n'),
