@@ -13843,4 +13843,6 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   - **Hlídá:** `scripts/verify_ulozeni.js` (smoke ㊝, útoky v `protipriklady.py`): nový zdroj bez hlavičky, nový lab bez README, soukromá
     složka mimo `.gitignore`, nový soubor v inboxu → FAIL; k tomu samotest rejstříku.
 - **Mimo:** `~/runar-eval` (6,5 GB) jsou data (čtení, hlasy, zálohy), ne dokumenty — zůstává; nic se odtud nemaže.
+- **Nasazeno:** claude-proxy v113 — balík `_shared/prompt_skladani.mjs` se změnil jen ve dvou komentářích (cesta `docs/inbox/` → `docs/zdroje/`,
+  `docs/nahledy/`); `nasazene_vs_repo.py claude-proxy` = HEAD. Hook pravidla_pri_dotyku bez dvou planých poplachů (kotva, dočasná kopie) — 5f66135.
 - Affected doc(s): memory/working-style.md · memory/protokol-externi-dokumenty.md · memory/MEMORY.md · docs/zdroje/README.md · docs/nahledy/README.md.
