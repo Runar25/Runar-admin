@@ -74,6 +74,17 @@ def vysledek(skript):
 # sama až na konci, ač má taky vlastní port i profil; na pozadí smoke 145 s → 112 s, telefon zelený (měřeno v čisté kopii, 1 běh každé verze).
 for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js', 'verify_telefon.js'):
     predem(_s)
+# 2026-11-28 (CODE-tune, owner „7. ano“): ㊄ verify_hooky_claude.py — běh i --test (každý ~9 s, ~30 spuštění hooků) jedou ve vlákně na pozadí
+# od začátku smoke. ZA SEBOU, ne souběžně: oba používají tutéž testovací session (markery ~/.claude/tree-guard/verify-hooky-test*).
+# Žádná jiná kontrola tu session nepoužívá. Výsledky si ㊄ vyzvedne níž (_HOOKY_VLAKNO.join).
+import threading
+_HOOKY = {}
+def _hooky_pozadi():
+    for _k, _arg in (('beh', []), ('test', ['--test'])):
+        _HOOKY[_k] = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_hooky_claude.py')] + _arg,
+                                    capture_output=True, text=True, encoding='utf-8')
+_HOOKY_VLAKNO = threading.Thread(target=_hooky_pozadi, daemon=True)
+_HOOKY_VLAKNO.start()
 
 print()
 print('══════════════════════════════════════════')
@@ -1150,10 +1161,8 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # po startu, tree-guard a záloha přepisu dostanou známý vstup a musí dát očekávaný výsledek. Spadlý hook nic nezastaví — Claude Code chybu
 # hooku jen zaloguje —, takže rozbití by se jinak projevilo až tím, že hlídání přestane hlídat.
 print('\n' + chr(0x3284) + ' HOOKY CLAUDE CODE (verify_hooky_claude.py)')
-r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_hooky_claude.py')],
-                   capture_output=True, text=True, encoding='utf-8')
-r2 = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_hooky_claude.py'), '--test'],
-                    capture_output=True, text=True, encoding='utf-8')
+_HOOKY_VLAKNO.join()   # běh i samotest jely na pozadí od začátku smoke (vlákno nahoře u predem)
+r, r2 = _HOOKY['beh'], _HOOKY['test']
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
 radky = [l for l in output.split('\n') if l.strip()]
