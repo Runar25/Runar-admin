@@ -1,0 +1,782 @@
+{
+ "_co": "Knihovna obrazů V4 se známkou u zdroje — viz README.md. Měň přes znamky.js dej, ne ručně.",
+ "obrazy": [
+  {
+   "id": "raidho-v2-01",
+   "runa": "Raidho",
+   "en": "a sheep-track winding of its own accord",
+   "is": "Kindagatan liðast af sjálfu sér",
+   "vyznam": "natural rhythm",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "útržek, ne věta — obraz V4 je jedna věta (kostra 2.28)"
+    }
+   ]
+  },
+  {
+   "id": "raidho-v2-02",
+   "runa": "Raidho",
+   "en": "On the long walk across the snowy heath you find your rhythm and stop counting the steps.",
+   "is": "Á langri göngu yfir snævi þakta heiðina finnur þú taktinn og hættir að telja skrefin.",
+   "vyznam": "natural rhythm",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [
+    "you-prepsat"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "„you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit)"
+    }
+   ]
+  },
+  {
+   "id": "raidho-v2-03",
+   "runa": "Raidho",
+   "en": "On the old route over the mountain heath, each cairn can be seen from the last.",
+   "is": "Á gömlu leiðinni yfir heiðina sést hver varða frá þeirri síðustu.",
+   "vyznam": "the road",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 6,
+   "stitky": [
+    "chybi-pohyb"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "C",
+     "proc": "mechanismus jen částečně (mohyly kreslí cestu, ale nikdo nejde — chybí pohyb a rytmus), síla 6/6"
+    }
+   ]
+  },
+  {
+   "id": "raidho-v2-04",
+   "runa": "Raidho",
+   "en": "a road vanishing round the next bend",
+   "is": "Vegurinn hverfur fyrir næstu beygju",
+   "vyznam": "movement",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "útržek, ne věta — obraz V4 je jedna věta (kostra 2.28)"
+    }
+   ]
+  },
+  {
+   "id": "raidho-v2-05",
+   "runa": "Raidho",
+   "en": "From the pass you look back, and your tracks in the snow make one line down the valley.",
+   "is": "Af skarðinu lítur þú til baka, og sporin þín í snjónum mynda eina línu niður dalinn.",
+   "vyznam": "the road",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [
+    "you-prepsat"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "„you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit)"
+    }
+   ]
+  },
+  {
+   "id": "raidho-v2-06",
+   "runa": "Raidho",
+   "en": "The track bends round the lava and comes back to its line on the other side.",
+   "is": "Slóðin sveigir fyrir hraunið og kemur aftur á sína línu hinum megin.",
+   "vyznam": "the road",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 6,
+   "stitky": [
+    "chybi-pohyb"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "C",
+     "proc": "mechanismus jen částečně (cesta se ohne a vrátí se ke směru, ale nikdo po ní nejde), síla 6/6"
+    }
+   ]
+  },
+  {
+   "id": "gebo-v2-01",
+   "runa": "Gebo",
+   "en": "The sea gives and takes on the shore in the same breath.",
+   "is": "Sjórinn gefur og tekur á fjörunni í sömu andránni.",
+   "vyznam": "giving and receiving",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 2,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "nenese význam runy (oba soudci)"
+    }
+   ]
+  },
+  {
+   "id": "gebo-v2-02",
+   "runa": "Gebo",
+   "en": "The shore returns one thing and keeps another with every wave.",
+   "is": "Fjaran skilar einu og hirðir annað með hverri báru.",
+   "vyznam": "giving and receiving",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 2,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "nenese význam runy (oba soudci)"
+    }
+   ]
+  },
+  {
+   "id": "gebo-v2-03",
+   "runa": "Gebo",
+   "en": "One hand holds something out, and the other receives it.",
+   "is": "Önnur höndin réttir eitthvað fram og hin tekur á móti því.",
+   "vyznam": "giving and receiving",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "jine",
+   "mechanismus": "ano",
+   "sila": 2,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "mechanismus ano, síla 2/6"
+    }
+   ]
+  },
+  {
+   "id": "gebo-v2-04",
+   "runa": "Gebo",
+   "en": "On a cold evening two share one blanket, each pulling it a little less their own way so it covers both.",
+   "is": "Tvö deila einu teppi á köldu kvöldi og hvort togar það ögn minna til sín svo það nái yfir bæði.",
+   "vyznam": "balance",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "dlouhý (> 20 slov)"
+    }
+   ]
+  },
+  {
+   "id": "gebo-v2-05",
+   "runa": "Gebo",
+   "en": "A stranger helps push your car out of the drift and only waves as he leaves.",
+   "is": "Ókunnugur hjálpar þér að ýta bílnum úr skaflinum og veifar bara þegar hann fer.",
+   "vyznam": "gift",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [
+    "you-prepsat"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "„you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit)"
+    }
+   ]
+  },
+  {
+   "id": "gebo-v2-06",
+   "runa": "Gebo",
+   "en": "You lend the neighbour your trailer, and in the autumn a leg of lamb turns up on your step.",
+   "is": "Þú lánar nágrannanum kerruna þína, og um haustið liggur lambalæri á tröppunum hjá þér.",
+   "vyznam": "giving and receiving",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [
+    "you-prepsat"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "„you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit)"
+    }
+   ]
+  },
+  {
+   "id": "gebo-v2-07",
+   "runa": "Gebo",
+   "en": "After the storm the neighbours dig out each other's doors, first one house, then the other.",
+   "is": "Eftir óveðrið moka nágrannarnir frá dyrunum hvor hjá öðrum, fyrst á einum bænum og svo á hinum.",
+   "vyznam": "companionship",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Craft",
+   "mechanismus": "ano",
+   "sila": 6,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 6/6"
+    }
+   ]
+  },
+  {
+   "id": "hagalaz-v2-01",
+   "runa": "Hagalaz",
+   "en": "The squall strikes out of a clear sky and is gone just as fast.",
+   "is": "Élið skellur á úr heiðskíru og er farið jafn skjótt.",
+   "vyznam": "nature force|disruption",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 4,
+   "stitky": [
+    "utecha"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "útěcha u těžké runy (J5): síla přijde nepozvaná, ale nic nezmění a rychle přejde"
+    }
+   ]
+  },
+  {
+   "id": "hagalaz-v2-02",
+   "runa": "Hagalaz",
+   "en": "The hail hammers the roof and melts in an instant.",
+   "is": "Haglið lemur þakið og bráðnar á augabragði.",
+   "vyznam": "transformation|hail",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 2,
+   "stitky": [
+    "utecha"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "útěcha u těžké runy (J5): kroupy hned roztají, nic se nezmění — jako by to nebylo tak zlé"
+    }
+   ]
+  },
+  {
+   "id": "hagalaz-v2-03",
+   "runa": "Hagalaz",
+   "en": "In the night the gale tore the old fence down, and the field lies open.",
+   "is": "Í nótt reif rokið gömlu girðinguna niður og túnið liggur opið.",
+   "vyznam": "clearing",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "ano",
+   "sila": 6,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 6/6"
+    }
+   ]
+  },
+  {
+   "id": "hagalaz-v2-04",
+   "runa": "Hagalaz",
+   "en": "The power goes out in the storm, and everything that runs by itself stops.",
+   "is": "Rafmagnið fer af í óveðrinu og allt sem gengur sjálfkrafa stöðvast.",
+   "vyznam": "disruption|nature force",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "jine",
+   "mechanismus": "ano",
+   "sila": 6,
+   "stitky": [
+    "dnesni-slovo"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 6/6"
+    },
+    {
+     "datum": "2026-11-28",
+     "kdo": "owner",
+     "znamka": null,
+     "proc": "„hagalaz je technicky správný“ (k výpadku proudu)"
+    }
+   ]
+  },
+  {
+   "id": "hagalaz-v2-05",
+   "runa": "Hagalaz",
+   "en": "After the storm, only the tree with deep roots is still standing.",
+   "is": "Eftir óveðrið stendur aðeins tréð sem átti djúpar rætur.",
+   "vyznam": "transformation|clearing",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 4,
+   "stitky": [
+    "utecha"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "útěcha u těžké runy (J5): jen následek, a těžiště je v tom silném, co přežil — útěcha"
+    }
+   ]
+  },
+  {
+   "id": "hagalaz-v2-06",
+   "runa": "Hagalaz",
+   "en": "Hail rakes the hayfield in June and is gone before the sky clears.",
+   "is": "Haglél lemur túnið í júní og er farið áður en birtir til.",
+   "vyznam": "hail|nature force",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "ano",
+   "sila": 6,
+   "stitky": [
+    "presny-cas"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 6/6; kontrola tvaru: přesný čas „in June“"
+    },
+    {
+     "datum": "2026-11-28",
+     "kdo": "owner",
+     "znamka": null,
+     "proc": "„in June“ — „zůstat“"
+    }
+   ]
+  },
+  {
+   "id": "hagalaz-v2-07",
+   "runa": "Hagalaz",
+   "en": "The river swells overnight and takes with it whatever stood too near the bank.",
+   "is": "Áin bólgnar á einni nóttu og tekur með sér það sem stóð of nálægt bakkanum.",
+   "vyznam": "nature force|disruption",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "ano",
+   "sila": 6,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 6/6"
+    }
+   ]
+  },
+  {
+   "id": "hagalaz-v2-08",
+   "runa": "Hagalaz",
+   "en": "The storm breaks the window and puts out the candles on the table.",
+   "is": "Óveðrið brýtur rúðuna og slekkur á kertunum á borðinu.",
+   "vyznam": "disruption|nature force",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "jine",
+   "mechanismus": "ano",
+   "sila": 4,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "C",
+     "proc": "mechanismus runy ano, síla 4/6"
+    }
+   ]
+  },
+  {
+   "id": "kenaz-v2-01",
+   "runa": "Kenaz",
+   "en": "The forge glows in the dark shed and the iron takes its shape.",
+   "is": "Aflinn glóir í dimmri smiðjunni og hamarinn mótar járnið.",
+   "vyznam": "fire",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Craft",
+   "mechanismus": "ano",
+   "sila": 5,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 5/6"
+    }
+   ]
+  },
+  {
+   "id": "kenaz-v2-02",
+   "runa": "Kenaz",
+   "en": "The embers stay alive under the ash until morning.",
+   "is": "Glæðurnar lifa undir öskunni fram á morgun.",
+   "vyznam": "inner light",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Craft",
+   "mechanismus": "castecne",
+   "sila": 4,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "nenese význam runy (oba soudci)"
+    }
+   ]
+  },
+  {
+   "id": "kenaz-v2-03",
+   "runa": "Kenaz",
+   "en": "A single lamp burns over the workbench.",
+   "is": "Það logar á einum lampa yfir hefilbekknum.",
+   "vyznam": "inner light",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Craft",
+   "mechanismus": "ano",
+   "sila": 2,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "mechanismus ano, síla 2/6"
+    }
+   ]
+  },
+  {
+   "id": "kenaz-v2-04",
+   "runa": "Kenaz",
+   "en": "The shavings curl away from the blade.",
+   "is": "Spænirnir liðast undan egginni.",
+   "vyznam": "creativity",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Craft",
+   "mechanismus": "ne",
+   "sila": 3,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "nenese význam runy (oba soudci)"
+    }
+   ]
+  },
+  {
+   "id": "kenaz-v2-05",
+   "runa": "Kenaz",
+   "en": "The torch lights only a few steps of the way ahead.",
+   "is": "Kyndillinn lýsir aðeins nokkur skref fram á veginn.",
+   "vyznam": "torch",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Craft",
+   "mechanismus": "ano",
+   "sila": 4,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "C",
+     "proc": "mechanismus runy ano, síla 4/6"
+    }
+   ]
+  },
+  {
+   "id": "kenaz-v2-06",
+   "runa": "Kenaz",
+   "en": "Under the lamp the hairline crack in the cup shows, though no one saw it from across the room.",
+   "is": "Undir lampanum sést hárfín sprunga í bollanum, þótt enginn hafi séð hana frá hinum enda stofunnar.",
+   "vyznam": "knowledge",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Craft",
+   "mechanismus": "ano",
+   "sila": 6,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 6/6"
+    }
+   ]
+  },
+  {
+   "id": "kenaz-v2-07",
+   "runa": "Kenaz",
+   "en": "A match is struck in the power cut, and the whole room gets its shape back.",
+   "is": "Kveikt er á eldspýtu í rafmagnsleysinu, og allt herbergið tekur aftur á sig mynd.",
+   "vyznam": "fire",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "jine",
+   "mechanismus": "ano",
+   "sila": 6,
+   "stitky": [
+    "dnesni-slovo"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 6/6"
+    }
+   ]
+  },
+  {
+   "id": "kenaz-v2-08",
+   "runa": "Kenaz",
+   "en": "You switch on the lamp over the table, and only then do you see the empty chair.",
+   "is": "Þú kveikir á lampanum yfir borðinu og sérð þá fyrst auða stólinn.",
+   "vyznam": "knowledge",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [
+    "you-prepsat"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "„you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit)"
+    }
+   ]
+  },
+  {
+   "id": "isa-v2-01",
+   "runa": "Isa",
+   "en": "The windless snowfall comes straight down and covers everything without a sound.",
+   "is": "Lognkafaldið fellur beint niður og hylur allt hljóðlaust.",
+   "vyznam": "stillness",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 4,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "postup-obraz 3.2: vzor vady („sníh zakrývá všechno“ není nehybnost)"
+    }
+   ]
+  },
+  {
+   "id": "isa-v2-02",
+   "runa": "Isa",
+   "en": "The pond has iced over and waits without asking for anything.",
+   "is": "Tjörnin er ísi lögð og bíður án þess að biðja um neitt.",
+   "vyznam": "waiting",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "ano",
+   "sila": 4,
+   "stitky": [
+    "personifikace"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "personifikace: A pond is frozen over and lies still."
+    }
+   ]
+  },
+  {
+   "id": "isa-v2-03",
+   "runa": "Isa",
+   "en": "The cup of coffee goes cold on the table while you wait.",
+   "is": "Kaffibollinn kólnar á borðinu meðan þú bíður.",
+   "vyznam": "waiting",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": null,
+   "mechanismus": null,
+   "sila": null,
+   "stitky": [
+    "you-prepsat"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "„you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit)"
+    }
+   ]
+  },
+  {
+   "id": "isa-v2-04",
+   "runa": "Isa",
+   "en": "Under the ice the stream can still be heard.",
+   "is": "Undir ísnum heyrist enn í læknum.",
+   "vyznam": "ice",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 6,
+   "stitky": [
+    "utecha",
+    "mozna-utecha"
+   ],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "X",
+     "proc": "útěcha u těžké runy (J5): hlavní je voda, která se dál hýbe, ne zastavení; uklidňuje, že život pod ledem jde dál"
+    },
+    {
+     "datum": "2026-11-28",
+     "kdo": "owner",
+     "znamka": "?",
+     "proc": "„fakt nevím. musí se to ukázat jako dobré čtení později“"
+    }
+   ]
+  },
+  {
+   "id": "isa-v2-05",
+   "runa": "Isa",
+   "en": "The clock on the wall has stopped and no one has wound it.",
+   "is": "Klukkan á veggnum hefur stöðvast og enginn hefur dregið hana upp.",
+   "vyznam": "waiting",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "jine",
+   "mechanismus": "ano",
+   "sila": 4,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "C",
+     "proc": "mechanismus runy ano, síla 4/6"
+    },
+    {
+     "datum": "2026-11-28",
+     "kdo": "owner",
+     "znamka": "B",
+     "proc": "„hodiny se mi celkem líbily. zatím necháme“ (B = výklad labu)"
+    }
+   ]
+  },
+  {
+   "id": "isa-v2-06",
+   "runa": "Isa",
+   "en": "The boat lies frozen in at the harbour, and the fjord beyond it is open water.",
+   "is": "Báturinn situr fastur í ísnum í höfninni, en úti á firðinum er enginn ís.",
+   "vyznam": "pause",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "ano",
+   "sila": 6,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "B",
+     "proc": "mechanismus runy ano, síla 6/6"
+    }
+   ]
+  },
+  {
+   "id": "isa-v2-07",
+   "runa": "Isa",
+   "en": "In the hard frost the air is so clear that the farm across the fjord looks close enough to touch.",
+   "is": "Í frostinu er loftið svo tært að bærinn handan fjarðarins virðist innan seilingar.",
+   "vyznam": "clarity through cold",
+   "puvod": "banka v2 (RUNE_IMAGES)",
+   "rezim": "Land",
+   "mechanismus": "castecne",
+   "sila": 4,
+   "stitky": [],
+   "historie": [
+    {
+     "datum": "2026-11-28",
+     "kdo": "soudci+stroj",
+     "znamka": "D",
+     "proc": "mechanismus castecne, síla 4/6"
+    }
+   ]
+  }
+ ]
+}

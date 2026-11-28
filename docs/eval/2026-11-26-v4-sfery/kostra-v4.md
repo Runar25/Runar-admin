@@ -78,6 +78,12 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     API.“* Ověření na solu až nad vítězi ([plan-testu.md](plan-testu.md), krok V).
 36. **T0 se spouští** (*„ano“*, 2026-11-28). Výsledky: [t0/README.md](t0/README.md).
 37. **T8 porovná tři podoby názvu sféry ve výběru** — jen směr · směr + podtitul napětí · obrazný název (*„ok“*); titulek obrazu až u obrazu.
+38. **Roční období teď stranou** (*„dáme teď roční období stranou“*, 2026-11-28): knihovna V4 obrazy podle období nefiltruje.
+39. **Známky u zdroje:** každý vstup má známku přímo v datech, ne jen v chatu — *„silné, méně silné, slabé, klidně víc rozlišení … mít to
+    přímo u zdroje. Platí i pro ostatní vstupy“*. Systém: [knihovna/README.md](knihovna/README.md) (A–D, X, ?; historie kdo/kdy/proč).
+40. Obrazy (2026-11-28): Hagalaz výpadek proudu *„technicky správný“* · Isa hodiny *„celkem se mi líbily, zatím necháme“* · Hagalaz „in June“
+    *„zůstat“* · Isa potok pod ledem *„fakt nevím, musí se to ukázat jako dobré čtení“* (?) · výborné *„těžko říct“*. Zapsáno u zdroje
+    (knihovna/obrazy.json).
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -231,10 +237,8 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 14 | **Oblast** ve V4: čipy v Asku? (zbytek 4R2) | 4R2 | bez odpovědi |
 | 15 | **Počet variant** obrazu na sféru (= 4R5), **sféry runy dne jako jediný zdroj** (= 4R6), **kdo navrhne sféry 25 run** (= 4R8) | oddíl 8 | bez odpovědi |
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
-| 19 | **Výborné obrazy** pro 5 run — vybírá owner | [t0/vyber.md](t0/vyber.md) | bez odpovědi |
-| 20 | **Výpadek proudu** (Hagalaz, Kenaz) a **zastavené hodiny** (Isa): Current (zatím ne, 2.4), nebo běžný život? | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
-| 21 | Hagalaz **„in June“** — smí zůstat (měsíc nese špatnou chvíli), nebo přepsat? | odpoved-8-rozbor.md oddíl 2 | bez odpovědi |
-| 22 | Isa **potok pod ledem je slyšet** — útěcha (soudce), nebo tvůj popis („pod ledem může voda stále existovat“)? | odpoved-8-rozbor.md oddíl 2 | bez odpovědi |
+| 19 | **Výborné obrazy** (A) pro 5 run — vybírá owner | [knihovna/prehled.md](knihovna/prehled.md) | owner *„těžko říct“* (2.40) — vrátí se po čtení T1/T2 |
+| 20 | **Kenaz zápalka při výpadku proudu** — patří do Current (zatím ne, 2.4)? (Hagalaz výpadek a Isa hodiny owner nechal, 2.40) | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
 | 23 | **Spustit T1** tady bez API (18 čtení, dva soudci)? | [plan-testu.md](plan-testu.md) | bez odpovědi |
 | 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
