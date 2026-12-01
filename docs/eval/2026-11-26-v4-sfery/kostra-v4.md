@@ -93,6 +93,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 43. **Los věty 3 a další krok** (*„ano, pokračuj s T3“*, 2026-12-01, k návrhu labu a Gemini): do losu **B1** situace ze života · **B2** zákonitost
     jinde · **B3** napětí runy (víc znění zdroje) · **B4 jen „přes míru“** · **B5 jen „po“** · **B6** dvě rozuzlení (se soudcem pravdivosti);
     konec víc znění bez společného slova; u těžké runy změřit těžké znění ve větě 3 (v T3). „You“ jako pozorovatel až po T3 (8a bod 24).
+44. **Věta 2 = D1** (*„1. ano“*, 2026-12-01, k T3): definice runy jako ve v2 (řádek ESSENCE, sloveso z losu korpusu); **D3 vyřazeno**;
+    D2 až se schválenými sférami ([t3/README.md](t3/README.md)).
+45. **Raidho stezka kolem lávy: B6 nelosovat** (*„2. ano“*, 2026-12-01); fakt o lávě se do zadání nedopisuje (slovo ze zadání se vrací).
+46. **Dál T4, „you“ jako pozorovatel až po něm** (*„3. ano, pusť T4“*, 2026-12-01).
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -248,9 +252,11 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
 | 19 | **Výborné obrazy** (A) pro 5 run — vybírá owner | [knihovna/prehled.md](knihovna/prehled.md) | owner *„těžko říct“* (2.40) — vrátí se po čtení T1/T2 |
 | 20 | **Kenaz zápalka při výpadku proudu** — patří do Current (zatím ne, 2.4)? (Hagalaz výpadek a Isa hodiny owner nechal, 2.40) | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
-| 25 | **Věta 2 = D1 (definice runy jako ve v2)?** D3 nebrat; D2 až se schválenými sférami | [t3/README.md](t3/README.md) | T3 hotovo 2026-12-01 |
-| 26 | **Raidho stezka kolem lávy: B6 (dvě rozuzlení) nelosovat?** Model si 3× vymyslel, že přes lávu se dojde dřív | t3/README.md, t2/README.md | bez odpovědi |
-| 24 | **„You“ jako pozorovatel ve scéně** (ne hodnocený čtenář) — zkusit jako variantu vedle třetí osoby? (2.27 „zkusíme bez you“) | odpoved-10-rozbor.md 1.6, 2.1 | podnět Gemini 2026-12-01 |
+| 25 | **Věta 2 = D1 (definice runy jako ve v2)?** D3 nebrat; D2 až se schválenými sférami | [t3/README.md](t3/README.md) | ✅ owner 2026-12-01 *„1. ano“* → 2.44 |
+| 26 | **Raidho stezka kolem lávy: B6 (dvě rozuzlení) nelosovat?** Model si 3× vymyslel, že přes lávu se dojde dřív | t3/README.md, t2/README.md | ✅ owner 2026-12-01 *„2. ano“* → 2.45 |
+| 27 | **Emoce před tahem = jen sada tvarů konce, bez řádku tónu?** (T4: řádek tónu 0 měřitelného účinku; řadu nese konec) — napřed obrácená páka | [t4/README.md](t4/README.md) | bez odpovědi |
+| 28 | **Slepé řazení T4 ownerem** — 24 čtení bez označení řady | t4/slepe-razeni.md | čeká na ownera |
+| 24 | **„You“ jako pozorovatel ve scéně** (ne hodnocený čtenář) — zkusit jako variantu vedle třetí osoby? (2.27 „zkusíme bez you“) | odpoved-10-rozbor.md 1.6, 2.1 | owner 2026-12-01 *„3. ano, pusť T4“* → až po T4 (2.46) |
 | 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini

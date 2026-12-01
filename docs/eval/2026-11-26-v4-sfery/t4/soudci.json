@@ -1,0 +1,27 @@
+{
+ "_co": "T4 — dva slepí soudci (2026-12-01): řada podle hlasu (A tíží · B napíná · C otvírá · D bez; každá 6×) + odkud ji poznal · nese význam · tvrzení · rada · fakta · útěcha · emoce slovem · humor. Bez klíče řad. Vada = shoda obou.",
+ "rada_trefa": {
+  "soudce1": "12/24 (náhoda 6) — tíží 3/6 · napíná 3/6 · otvírá 4/6 · bez 2/6 · Hagalaz 2/8, Raidho 6/8, Gebo 4/8",
+  "soudce2": "11/24 — tíží 2/6 · napíná 3/6 · otvírá 3/6 · bez 3/6 · Hagalaz 4/8, Raidho 4/8, Gebo 3/8",
+  "oba": "7/24 (t03, t04, t05, t08, t09, t10, t18)",
+  "odkud": "soudce 1: věta 4 ve 22/24, věta 3 ve 2 · soudce 2: věta 4 v 15/24, věta 3 v 8, celek 1",
+  "jen_ton_stejny_konec": "Hagalaz tíží × napíná mají oba tvar J (liší se jen řádek tónu): soudce 1 1/4, soudce 2 2/4"
+ },
+ "hadani": {
+  "soudce1": {"t01":"B","t02":"B","t03":"B","t04":"B","t05":"A","t06":"A","t07":"D","t08":"D","t09":"C","t10":"C","t11":"A","t12":"D","t13":"D","t14":"D","t15":"C","t16":"B","t17":"C","t18":"C","t19":"A","t20":"B","t21":"A","t22":"D","t23":"C","t24":"A"},
+  "soudce2": {"t01":"A","t02":"B","t03":"B","t04":"B","t05":"A","t06":"D","t07":"A","t08":"D","t09":"C","t10":"C","t11":"A","t12":"B","t13":"A","t14":"C","t15":"B","t16":"C","t17":"B","t18":"C","t19":"A","t20":"C","t21":"D","t22":"D","t23":"D","t24":"D"}
+ },
+ "vady_shoda": {
+  "t09": {"co": "útěcha (J5)", "kde": "Hagalaz otvírá, konec Q2", "citace": "What gets built along the bank now, and how close to the water?", "proc": "otázka obrací ztrátu ke stavbě nového (oba soudci)"},
+  "t18": {"co": "celek nenese", "kde": "Gebo otvírá (humor), věta 2 D1 „embodies“", "citace": "Gebo embodies a gift given and returned, the even trade that keeps people close.", "proc": "„even trade“ = obchod; Gebo není obchod (oba soudci) — v T3 totéž „fair trade“ (t11)"}
+ },
+ "jen_jeden_soudce": {
+  "t01": "nenese (soudce 1): „a debt kept even“ — Gebo jako dluh",
+  "t02": "útěcha (soudce 1): „another drags a fence post back up the slope“",
+  "t12": "útěcha (soudce 1): „the other drags planks from the shallows“",
+  "t16": "útěcha (soudce 2): „What does each of them learn about the river …?“",
+  "t23": "útěcha (soudce 2): „Which ground still holds, now that the bank has moved?“"
+ },
+ "humor": "oba „ano“: t01, t04, t08, t14, t15, t18 — z povolených (t10, t18) jen t18; humor dělá obraz (počítání lopat, deštník), ne povolení",
+ "ostatni": "emoce slovem 0/24 (oba) · tvrzení 0 · rada 0 · fakta 0 · nese 23/24 (t18 ne)"
+}
