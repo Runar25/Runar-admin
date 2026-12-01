@@ -13894,3 +13894,17 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (`golden_dump.js` proti baseline, jen řádek IMAGE/MYND). Baseline obnovena. Stav P22 vede CODE-read v kostře pokusů; popis sloupců
   banky stojí u RUNE_IMAGES v kódu (§20).
 - Affected doc(s): scripts/golden/golden_baseline.json.
+
+## 2026-12-01 (4) — Hagalaz bez útěchy: do zadání jen první půlka otázky runy (test v produkci, v5.26-hagalaz-bez-utechy)
+
+- **Rozhodl:** owner 2026-12-01 na otázku „je u Hagalazu ‚co zůstane‘ kánon, nebo útěcha?“: *„otestujem bez útěchy“*; podobu vybral CODE-tune.
+- **Proč:** produkce sol (v4.89–v5.20) — konec Hagalazu nabídne nadějnou stranu v ~17 z 19 čtení, u každého tvaru konce (jedna možnost 2/2,
+  dvě 8/9, otázka 4/4, napětí 3/4) a u každého významu (disruption 8, clearing 6, transformation 4). Společné má 15 z 19 otázku runy v zadání
+  *„… — and what will remain when the storm has passed?“* (z Kolekce, `coll_rune`), kterou konec převypráví (*„…or it may still be holding“*);
+  těžký konec „without comfort“ to nepřebil. Předávka V4 (útěchu dělá tvar se dvěma možnostmi) se na solu nepotvrdila.
+- **Co:** `RUNE_Q_JEN_PRVNI = ['Hagalaz']` (runar-utils.js) — do zadání jde jen *„what is falling in your life now?“* / *„Hvað er að falla í lífi
+  þínu núna?“*. Text v Kolekci zůstává celý. Jen single bez vlastní otázky a s koncem, který otázku runy dostává (ne konec-otázka).
+- **Hranice:** n = 19, útěchu jsem počítal sám (ne slepý soudce). Konec-otázka (4/4 útěcha) otázku runy nedostává — tam tahle změna nic
+  nezmění; zůstane-li útěcha i jinde, další na řadě je význam (`clearing`, `transformation`) a obraz stromu s hlubokými kořeny.
+- **Vyhodnocení:** owner testuje v produkci; drží-li čtení bez útěchy, zůstane, jinak se vrátí a hledá se dál.
+- Affected doc(s): RUNAR_BACKLOG.md.

@@ -13,13 +13,15 @@
     may give you a reason to continue“) v ~17 z 19 čtení Hagalazu (sol, v4.89–v5.20; moje čtení, ne slepý soudce): jedna možnost 2/2,
     dvě možnosti 8/9, otázka 4/4, napětí 3/4. Hypotéza V4 „tvar se dvěma možnostmi vede k útěše“ se na solu nepotvrdila (n malé). Zdroj
     útěchy spíš obsah runy: klíče `transformation, clearing`, obraz „only the tree with deep roots“ a ownerův popis *„co po tom zůstane“*.
-    Jiné těžké runy (Nauthiz, Tiwaz) tak neutěšují. Čeká na ownera: je „co zůstane“ u Hagalazu kánon, nebo útěcha?
+    Jiné těžké runy (Nauthiz, Tiwaz) tak neutěšují. → owner 2026-12-01 *„otestujem bez útěchy“*: v5.26 bez druhé půlky otázky runy
+    (DECISIONS 2026-12-01 (4)); čeká na ownerův test v produkci.
   - [ ] **Gebo jako obchod/dluh** (popis: *„Gebo proto není obchod“*): produkce sol 1 ze 2 čtení (*„without settling the debt at once“*) —
-    n nestačí; 58 z 219 uložených EN čtení Gebo (labů s jinými prompty) nese trade/debt/owe. Ověřit jen API během na solu (ownerovo ano).
+    n nestačí; 58 z 219 uložených EN čtení Gebo (labů s jinými prompty) nese trade/debt/owe. Owner 2026-12-01: API ne, otestuje v produkci.
+    Stopa: EN otázka runy v zadání končí *„without repaying it at once?“* — čtení z ní udělalo *„without settling the debt at once“*.
   - [x] ✖ „By morning“ u Hagalazu: sol 2/19 a obě jsou z obrazu řeky („swells overnight“), ne vymyšlené — vada pisatele labu, ne v2.
   - [x] ✖ „This may be“ na začátku konce: sol 1/132 — v2 to nedělá. Formule „can go that way / ordinary“: sol 1/132 — nedělá.
   - [ ] **Pravdivost obrazů banky** (mohyla „nothing past it“, láva „dojde se dřív“ — lab; owner 2026-12-01 *„pokud tvoříš obraz, tak si
-    zjisti, jestli co říkáš je pravda“*): návrh soudce pravdivosti nad RUNE_IMAGES (bez API, subagent) — čeká na ownerovo ano.
+    zjisti, jestli co říkáš je pravda“*): owner 2026-12-01 „ano projdi“ — kontrola všech obrazů banky běží (CODE-tune).
 - [ ] **Výklad run z V3 do v2 (CODE-read lab → CODE-tune, owner 2026-11-09, DECISIONS 2026-11-09 (1)):** druhá strana významu, moderní významy,
   otázka z významu, oblast jako úhel významu, humor, fáze — po jedné, seznam a výsledky `docs/eval/2026-11-09-v2-vyklad-z-v3/README.md`.
 - [ ] ⏸ **V3 k ledu (owner 2026-11-09):** návrat od `docs/eval/2026-10-23-v3-charakter/v3-k-ledu.md` (stav, otevřené věci, první kroky).
