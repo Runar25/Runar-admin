@@ -91,6 +91,9 @@ Zastaví-li nasazení hlídač nástroje (auto mode), **není to otázka na owne
 **Najít cokoli** (owner 2026-11-28: *„já to hledat nebudu, vy to hledáte na můj dotaz“*): `node scripts/utils/uz_vime.js <pojmy>` — kánon,
 DECISIONS, BACKLOG, paměť, laby, zdroje, inbox, archiv, hlášení v DB i **ownerova slova ze všech přepisů** (rejstřík `scripts/utils/rejstrik_ownera.js`,
 i to, co vložil od GPT a Gemini). Nález = soubor:řádek + nadpis sekce → čti jen tu sekci. Hlídá `scripts/verify_ulozeni.js` (smoke ㊝).
+Od 2026-12-01 nahoře **nejlepší nálezy napříč vším** (seskupené po záznamu), synonyma česky/anglicky/islandsky (`scripts/utils/pojmy.json` —
+nový pojem psaný víc způsoby = skupina tam), zrušené rozhodnutí nese ⚠ ZRUŠENO. **Ke každé zprávě ownera hledá hook sám** (`hooks/claude/runar-oznameni.py`,
+8 nejlepších míst v kontextu „CO UŽ K TÉHLE ZPRÁVĚ OWNERA MÁME“) — přečti je, než odpovíš nebo navrhneš.
 Inbox (`docs/inbox/`) je od 2026-11-28 prázdný kromě `rune-cards/` (karty run, CODE-web) — nové vstupy mají místa výš.
 
 **Aktivní utility** (v KOŘENI repa, ne v `scripts/utils/`):

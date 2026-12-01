@@ -13846,3 +13846,20 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nasazeno:** claude-proxy v113 — balík `_shared/prompt_skladani.mjs` se změnil jen ve dvou komentářích (cesta `docs/inbox/` → `docs/zdroje/`,
   `docs/nahledy/`); `nasazene_vs_repo.py claude-proxy` = HEAD. Hook pravidla_pri_dotyku bez dvou planých poplachů (kotva, dočasná kopie) — 5f66135.
 - Affected doc(s): memory/working-style.md · memory/protokol-externi-dokumenty.md · memory/MEMORY.md · docs/zdroje/README.md · docs/nahledy/README.md.
+
+## 2026-12-01 (1) — Hledání samo ke každé zprávě ownera; synonyma, nejlepší nálezy nahoře, zrušená rozhodnutí označená; přepisy po kusech
+
+- **Rozhodl:** owner 2026-12-01 *„jde to udělat ještě lépe?“* k systému z 2026-11-28 (5); podobu vybral CODE-tune (owner 2026-11-28: „najdi nejlepší řešení“).
+- **Proč (změřeno na skutečných dotazech):** (1) „runa dne V4“ = 332 řádků v 17 sekcích, týž záznam 4× — session to nečte; (2) „day rune“ 1 nález,
+  „runa dne“ 61, „rún dagsins“ 3 — jeden pojem, tři jazyky; (3) DECISIONS 2026-11-26 (8) vypadal platně, ač ho (9) zrušil; (4) uz_vime vynucoval
+  Stop hook jen před návrhem — na ownerovu otázku mohla session odpovědět z hlavy; (5) `soukrome/` a „Claude outputs/“ bez zálohy;
+  (6) přepisy nad ~512 MB (strop řetězce v Node) se v hledání i v rejstříku tiše přeskočily — největší session (758 MB) nešla prohledat.
+- **Co:** `uz_vime.js` — nahoře NEJLEPŠÍ NÁLEZY napříč vším, seskupené po záznamu (místo + počet řádků), pod tím vrstvy po 3 místech (`--vse` =
+  vše po řádcích, `--strucne` = 8 míst); synonyma `scripts/utils/pojmy.json` (skupina = jeden pojem, skóre počítá pojmy, ne slova); záznam DECISIONS,
+  který pozdější ruší („(N) neplatí“, „ruší (N)“, „opravuje (N) z DATUM“), nese ⚠ ZRUŠENO → kým. Hook `hooks/claude/runar-oznameni.py`
+  (UserPromptSubmit) ke každé zprávě ownera s aspoň 3 vzácnými slovy pustí `uz_vime --strucne` a 8 míst dá session do kontextu (~1 s).
+  Přepisy se čtou po kusech 32 MB (`najdi_v_konverzacich.radkySouboru`) — rejstřík 4 535 → 6 631 zpráv. Noční `zaloha_konverzaci.js` balí i
+  `soukrome/` a „Claude outputs/“ (šifrovaně, nový archiv jen při změně).
+- **Mez:** hledání je slovní, ne významové — co je řečeno úplně jinými slovy a není ve skupině synonym, nenajde (vektorové hledání by chtělo
+  model a posílání textu ven; zatím ne). Obsah souborů, které owner jen připojí (@soubor mimo repo), v rejstříku není — jen jeho zpráva s cestou.
+- Affected doc(s): memory/working-style.md.
