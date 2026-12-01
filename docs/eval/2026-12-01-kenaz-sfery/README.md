@@ -16,7 +16,9 @@ přesah do ostatních sfér“. Vlastní: sféry Kenaz pro v2, tabulku obraz × 
 | **S3 Péče o oheň** (návrh místo Drive & Friction) | oheň potřebuje potravu; čemu věnuješ pozornost, roste; bez péče zhasne | eldur sem þarf næringu / fire that needs feeding |
 
 **S3 místo „Drive & Friction“:** pracovní jméno z labu V4 (`inventura-aspekty-sfery.md` ř. 45) v ownerově popisu Kenaz oporu nemá;
-„oheň potřebuje potravu … bez péče zase zhasne“ ano. Rozhodne owner.
+„oheň potřebuje potravu … bez péče zase zhasne“ ano. Owner 2026-12-01: *„může být, jen test může odhalit, jestli je to správně“*.
+**Štítek sféry:** owner *„musím vědět, co testuju — u obrazu ať je napsané zkráceně na začátku S1, 2, 3 … to stejné v reportu“* →
+předáno CODE-tune: štítek ve volbě obrazu (admin) a řádek „sphere:“ v READING COMPOSITION. O02–O04 zůstávají v bance (owner „nech je tam“).
 Slova významu: islandsky psáno islandsky, Greynir OK; korpus: „ljósið sýnir“ 24, „sem ljósið“ 326, „skapandi kraftur“ 29, „þarf næringu“ 52.
 Slovo významu se ve čtení objevuje doslova (S08, sol 17/33) — proto znění, které doslova nevadí.
 
