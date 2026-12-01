@@ -7,6 +7,19 @@
 ---
 
 ## Čtení a islandština — co zbývá (prompt prakticky hotový, owner 2026-10-12)
+- [ ] **Vady v2 z labu V4 — ověřeno na produkci (předávka Rúnar V4 2026-12-01 proti ef1a11c, owner *„musí být nahlášeno, prověřeno
+  a opraveno ve v2 … předej to Tune“*; CODE-tune, `najdi_cteni.js --zdroj produkce --model sol`, `--dle draws.ending`).** Lab měřil pisatele-subagenty, ne sol:
+  - [ ] **Hagalaz utěšuje — u solu nezávisle na tvaru konce.** Konec nabídne nadějnou stranu („…or it may still be holding“, „what remains
+    may give you a reason to continue“) v ~17 z 19 čtení Hagalazu (sol, v4.89–v5.20; moje čtení, ne slepý soudce): jedna možnost 2/2,
+    dvě možnosti 8/9, otázka 4/4, napětí 3/4. Hypotéza V4 „tvar se dvěma možnostmi vede k útěše“ se na solu nepotvrdila (n malé). Zdroj
+    útěchy spíš obsah runy: klíče `transformation, clearing`, obraz „only the tree with deep roots“ a ownerův popis *„co po tom zůstane“*.
+    Jiné těžké runy (Nauthiz, Tiwaz) tak neutěšují. Čeká na ownera: je „co zůstane“ u Hagalazu kánon, nebo útěcha?
+  - [ ] **Gebo jako obchod/dluh** (popis: *„Gebo proto není obchod“*): produkce sol 1 ze 2 čtení (*„without settling the debt at once“*) —
+    n nestačí; 58 z 219 uložených EN čtení Gebo (labů s jinými prompty) nese trade/debt/owe. Ověřit jen API během na solu (ownerovo ano).
+  - [x] ✖ „By morning“ u Hagalazu: sol 2/19 a obě jsou z obrazu řeky („swells overnight“), ne vymyšlené — vada pisatele labu, ne v2.
+  - [x] ✖ „This may be“ na začátku konce: sol 1/132 — v2 to nedělá. Formule „can go that way / ordinary“: sol 1/132 — nedělá.
+  - [ ] **Pravdivost obrazů banky** (mohyla „nothing past it“, láva „dojde se dřív“ — lab; owner 2026-12-01 *„pokud tvoříš obraz, tak si
+    zjisti, jestli co říkáš je pravda“*): návrh soudce pravdivosti nad RUNE_IMAGES (bez API, subagent) — čeká na ownerovo ano.
 - [ ] **Výklad run z V3 do v2 (CODE-read lab → CODE-tune, owner 2026-11-09, DECISIONS 2026-11-09 (1)):** druhá strana významu, moderní významy,
   otázka z významu, oblast jako úhel významu, humor, fáze — po jedné, seznam a výsledky `docs/eval/2026-11-09-v2-vyklad-z-v3/README.md`.
 - [ ] ⏸ **V3 k ledu (owner 2026-11-09):** návrat od `docs/eval/2026-10-23-v3-charakter/v3-k-ledu.md` (stav, otevřené věci, první kroky).

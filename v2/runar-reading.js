@@ -101,7 +101,7 @@ function _paintImgPin() {
     si.innerHTML = '<option value="">— ' + escapeHtml(t('img_pin_random')) + ' —</option>' + rows.map(function (x) {
       var id = _imgId(x);
       return '<option value="' + escapeHtml(id) + '"' + (row && _imgId(row) === id ? ' selected' : '') + '>' +
-        escapeHtml(zkr(isIs ? x[2] : x[3]) + sezona(x)) + '</option>';
+        escapeHtml((x[11] ? x[11] + ' · ' : '') + zkr(isIs ? x[2] : x[3]) + sezona(x)) + '</option>';   // P22: sféra na začátku (owner „co testuju“)
     }).join('');
   }
   var alt = row ? String(row[isIs ? 4 : 5] || '').split('|') : [];
@@ -145,6 +145,11 @@ function _slozeniCteni() {
   var ang = isIs ? READING_ANGLES_IS : READING_ANGLES;
   if (typeof d.angle === 'number') out.push('angle: ' + ang[d.angle]);
   if (d.image) out.push('image: ' + d.image + (d.place ? ' (place: ' + d.place + ')' : ''));
+  // P22 2026-12-01 (owner „to stejné platí v reportu, abych viděl, co vidět mám“): sféra obrazu z 12. sloupce RUNE_IMAGES
+  if (d.image && typeof RUNE_IMAGES !== 'undefined') {
+    var obr = String(d.image).slice(0, 40), sf = RUNE_IMAGES.filter(function (x) { return x[11] && (x[2].slice(0, 40) === obr || x[3].slice(0, 40) === obr); })[0];
+    if (sf) out.push('sphere: ' + sf[11] + ' (' + sf[5] + ')');
+  }
   var ai = (typeof _areaIdx === 'function' && readerUser) ? _areaIdx(readerUser.area) : -1;
   if (typeof d.area_face === 'number' && ai >= 0) out.push('area face: ' + AREA_FACES[ai][d.area_face][isIs ? 'is' : 'en'][0]);
   if (d.ending) {

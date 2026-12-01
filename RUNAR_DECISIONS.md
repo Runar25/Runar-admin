@@ -13878,3 +13878,16 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Slepé ověření obecného soudce na 69 nahlášených + 69 nenahlášených čteních: správný druh u 6 z 19 ownerových vad, plané u 10 z 23 chválených
   → obecný soudce jako automatická kontrola nestačí (`docs/eval/2026-12-01-rozbor-hlaseni/README.md`).
 - Affected doc(s): `CLAUDE.md` §29, `docs/kostra/KOSTRA.md` (generováno), `docs/eval/2026-12-01-rozbor-hlaseni/README.md` — v témže commitu.
+
+## 2026-12-01 (3) — P22: obrazy Kenaz se sférami v produkci, sféra viditelná pro admina (v5.25-kenaz-sfery)
+
+- **Rozhodl:** owner 2026-12-01 *„udělej mi to na Kenaz a já ho budu testovat na produkci“* a *„musím ale vědět, co testuju. U obrazu ať je
+  napsané zkráceně na začátku, že je to sféra … to stejné platí v reportu“*; obsah (obrazy, slova sfér, IS ověřená) dodal CODE-read
+  (`docs/eval/2026-12-01-kenaz-sfery/README.md`, pokus P22), zapsal CODE-tune.
+- **Co:** RUNE_IMAGES Kenaz — zápalka → svíčka; pochodeň, prasklina v hrnku, svíčka, prázdná židle = S1 „what the light shows“; výheň + skica
+  + hlína = S2 „creative power“; popel přes uhlíky, táborák, nápad na ubrousku = S3 „fire that needs feeding“. 12. sloupec banky = štítek
+  sféry (prompt ho nečte); admin ho vidí ve volbě obrazu („S1 · …“) a v READING COMPOSITION („sphere: S1 (…)“). Uhlíky, lampa nad hoblicí
+  a hobliny beze změny (owner „nech je tam“). Platí pro každého, kdo vytáhne Kenaz, ne jen pro admina.
+- **Výjimka z kontroly ㉤ (aspekt = klíč runy):** slova sfér v `k` Kenazu nejsou — záměrně, to je předmět testu. Výjimka jen pro řádky se
+  štítkem sféry, vypisuje se žlutě. Po vyhodnocení P22 se slova sfér buď stanou klíčem runy, nebo štítek i výjimka odejdou.
+- Affected doc(s): docs/kostra/pokusy.json (P22 — stav vede CODE-read); popis sloupců banky je u RUNE_IMAGES v kódu (§20).
