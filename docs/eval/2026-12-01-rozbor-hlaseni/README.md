@@ -52,6 +52,17 @@ v důvodech zmiňuje). Záporné = čtení, která owner pochválil, ne čtení 
 závisí na ownerově kánonu (VD29 — co runa znamená) nebo na vstupu, který soudce nevidí (VD30 — oblast), potřebují ten kánon a celé vstupy
 čtení z DB, ne text z hlášení.
 
+**Druhé kolo (owner „2. ano 3. ano“):**
+- VD29 ve dvou krocích (soudce napřed napíše, co podle čtení runa znamená, pak srovná s `RUNAR_POPISY_RUN.md`): chycené **1 / 12**, plané
+  5 / 57 chválených, 0 / 10 jiných. Soudce je k významu shovívavý: „Wunjo = klid a soulad“ i „Blank = kámen bez znaku“ bere jako shodu,
+  owner obojí hlásil. Jeho věta z kroku 1 („co si čtenář odnese“) je ale užitečná sama — owner ji může srovnat s popisem runy rychleji
+  než celé čtení.
+- VD30 na čteních z DB s celými vstupy (oblast, podoba oblasti, obraz, úhel; 8 ownerových vad, 21 chválených): chycené **1 / 8**, plané 3 / 21.
+  Kde owner viděl oblast „naroubovanou“, soudce ji vidí vetkanou („prodej krávy = dávání a přijímání, sedí“).
+- **Závěr:** u VD29 a VD30 soudce ownerovo měřítko nenapodobí — obě vady jsou o vkusu a o tom, co owner od runy a oblasti čeká, ne o tom,
+  co je v textu proti vstupu. Měřitelná část VD30 (podoba oblasti doslova ve čtení) už běží v kódu (monitor ozvěn, „podoba oblasti opsaná“).
+  Zbytek = ownerův verdikt; soudce jen připraví větu „co si čtenář odnese“.
+
 ## 4. Další krok (návrh)
 Soudce ano/ne pro jednotlivé druhy, napřed pro otevřené a časté: VD23 detail navíc, VD24 úhel × obraz, VD29 význam nevyplývá,
 VD30 oblast × obraz, VD25 nesrozumitelné slovo. Pro každý: ownerova hlášení jako kladné příklady, ownerem chválená čtení jako záporné,
