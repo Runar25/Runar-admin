@@ -116,7 +116,14 @@ def main():
                             # bez časů (staré přepisy, testy) se počítá každé načtení; jinak jen to, ze kterého seznam vznikl
                             if nejstarsi is None or t is None or t >= nejstarsi - datetime.timedelta(minutes=5):
                                 nacetla = True
-        if nacetla:
+        # 2026-12-01: závazek „soudce:VDxx“ (nacti_cteni.js — soudce vad nad novými čtením) má vlastní pokyn, ne „--hotovo“
+        soudci = {k: v for k, v in k_zapisu.items() if k.startswith('soudce:')}
+        if nacetla and soudci:
+            vady.append('SOUDCE NESPUŠTĚN: ' + ', '.join(str(v.get('soudce')) + ' (sada ' + str(v.get('sada')) + ')' for v in soudci.values())
+                        + ' — pusť podagenta se zadáním docs/kostra/soudci/<VDxx>.md na tu sadu, pak node scripts/nacti_cteni.js --soudce <VDxx> <výstup>.')
+            for k in soudci:
+                k_zapisu.pop(k, None)
+        if nacetla and k_zapisu:
             vady.append('HLÁŠENÍ BEZ ZÁPISU: ' + str(len(k_zapisu)) + ' načtených hlášení nemá zapsáno, co se s nimi stalo ('
                         + ', '.join(k[:8] + ' „' + str(v.get('zprava', ''))[:40] + '“' for k, v in list(k_zapisu.items())[:4])
                         + '). Ke každému: node scripts/nacti_cteni.js --hotovo <id8> "<co se udělalo>", nebo --backlog <id8> "<položka>" '

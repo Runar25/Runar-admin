@@ -42,6 +42,19 @@ const sqlText = (t) => String(t || '').replace(/'/g, "''");
 const K_ZAPISU = path.join(os.homedir(), '.claude', 'runar-hlaseni-k-zapisu.json');
 const kZapisu = () => { try { return JSON.parse(fs.readFileSync(K_ZAPISU, 'utf8')); } catch (e) { return {}; } };
 const ulozKZapisu = (o) => { try { fs.writeFileSync(K_ZAPISU, JSON.stringify(o, null, 1)); } catch (e) {} };
+// --soudce <VDxx> <výstup.json>: výsledek podagenta-soudce (docs/kostra/soudci/<VDxx>.md) — vypíše nálezy a smaže závazek „soudce:VDxx“,
+// který Stop-hook drží, dokud soudce neproběhne (owner 2026-12-01: kontrola se má dít sama, ne až si někdo vzpomene — CLAUDE.md §30).
+if (arg('--soudce')) {
+  const v = arg('--soudce'), soubor = process.argv[process.argv.indexOf('--soudce') + 2];
+  let odp = null; try { odp = JSON.parse(fs.readFileSync(soubor, 'utf8')); } catch (e) { odp = null; }
+  if (!/^VD\d+$/.test(v || '') || !Array.isArray(odp)) { console.log('Použití: --soudce VD23 <výstup soudce .json> (pole {cislo, odpoved, citat, proc})'); process.exit(1); }
+  const ano = odp.filter((o) => o.odpoved === 'ano'), nelze = odp.filter((o) => o.odpoved === 'nelze');
+  console.log('══ SOUDCE ' + v + ': ' + odp.length + ' čtení · ano ' + ano.length + ' · nelze ' + nelze.length);
+  for (const o of ano) console.log('   ⚠ ' + o.cislo + ' — „' + (o.citat || '') + '“ (' + (o.proc || '') + ')');
+  if (ano.length) console.log('   → nálezy ukaž ownerovi; potvrzená vada = hlášení / registr ' + v + ' (verify_kostra.js --vady)');
+  const kz = kZapisu(); for (const k of Object.keys(kz)) if (k.indexOf('soudce:' + v) === 0) delete kz[k]; ulozKZapisu(kz);
+  process.exit(0);
+}
 // --hotovo / --backlog: jedno hlášení podle prvních znaků id (musí sedět právě jedno)
 for (const [prep, stav, popis] of [['--hotovo', 'fixed', 'hotovo'], ['--backlog', 'triaged', 'backlog']]) {
   const id = arg(prep);
@@ -116,6 +129,27 @@ if (cteni.some((r) => r.area !== 'spread' && r.short_text && r.prompt_draws)) {
     const K = require('./kostra_vstupy.js');
     for (const r of cteni) if (r.area !== 'spread' && r.short_text && r.prompt_draws) console.log(K.kratky(r).join('\n'));
   } catch (e) { console.log('   ⚠ rozbor se nepovedl: ' + kratce(e.message, 200)); }
+  // Soudci vad (2026-12-01, owner „1. ano“): sada nových čtení pro každého soudce v docs/kostra/soudci/ (mimo repo — texty lidí);
+  // spuštění podagenta drží Stop-hook přes závazek „soudce:VDxx“, dokud nepřijde výsledek (--soudce). Kalibrace v hlavičce soudce.
+  const SOUDCI = path.join(ROOT, 'docs', 'kostra', 'soudci');
+  const jedn = cteni.filter((r) => r.area !== 'spread' && r.lang === 'en' && r.short_text && r.prompt_draws);
+  if (jedn.length && fs.existsSync(SOUDCI) && !process.argv.includes('--bez-zapisu')) {
+    const UH = (() => { try { const c = {}; require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'v2', 'runar-utils.js'), 'utf8')
+      .match(/const READING_ANGLES = \[[\s\S]*?\n\];/)[0].replace('const READING_ANGLES', 'this.U'), c); return c.U; } catch (e) { return []; } })();
+    const kz = kZapisu();
+    for (const f of fs.readdirSync(SOUDCI).filter((x) => /^VD\d+\.md$/.test(x))) {
+      const v = f.replace('.md', '');
+      const sada = jedn.map((r) => { const d = typeof r.prompt_draws === 'string' ? JSON.parse(r.prompt_draws) : r.prompt_draws;
+        return { cislo: String(r.id).slice(0, 8), runa: r.rune_name, image: d.image || '', angle: typeof d.angle === 'number' ? (UH[d.angle] || '') : '', cteni: r.short_text }; });
+      const vstup = path.join(os.tmpdir(), 'runar_soudce_' + v + '_' + new Date().toISOString().slice(0, 10) + '.json');
+      fs.writeFileSync(vstup, JSON.stringify(sada, null, 1));
+      kz['soudce:' + v + ':' + new Date().toISOString().slice(0, 16)] = { nacteno: new Date().toISOString().slice(0, 16), zprava: 'soudce ' + v + ' nespuštěn',
+        session: process.env.CLAUDE_CODE_SESSION_ID || null, soudce: v, sada: vstup };
+      console.log('\n══ SOUDCE ' + v + ' (' + sada.length + ' nových čtení): pusť podagenta — zadání docs/kostra/soudci/' + f + ', sada ' + vstup
+        + ', výstup např. ' + vstup.replace('.json', '_odp.json') + '; pak node scripts/nacti_cteni.js --soudce ' + v + ' <výstup>. Do té doby Stop-hook tah neukončí.');
+    }
+    ulozKZapisu(kz);
+  }
   if (!process.argv.includes('--bez-zapisu')) {
     const k = cp.spawnSync('node', [path.join(__dirname, 'kostra_vstupy.js'), '--zapis'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     console.log(k.status === 0 ? '   souhrn obnoven: docs/kostra/VSTUPY.md' : '   ⚠ souhrn VSTUPY.md se neobnovil: ' + kratce(k.stderr, 200));
