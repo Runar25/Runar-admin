@@ -32,6 +32,9 @@ Co navrhuji nového (podněty k rozhodnutí):
 1. **Ověřeno — útěcha v T1 visí na tvaru konce:** zadání T1 u Hagalazu: tvary se **dvěma možnostmi** („holds out two things …“, „holds, at the
    same time, two things …“) → útěcha **4 z 5** (z06, z09, z12, z18; z03 ne) · tvar s **jednou možností** („names what this may be …“) → **0 z 1**
    (z15). Malé n; směr sedí na Geminiho výklad. V T2 (jiná znění konce) u Hagalazu útěcha v konci 0, ve větě 3 2× (B1, B2).
+   ⚠️ **2026-12-01 večer, CODE-tune na produkci (sol): neplatí pro sol.** Hagalaz utěšuje ~17 z 19 čtení **při jakémkoli tvaru** (jedna možnost
+   2/2, dvě 8/9, otázka 4/4, napětí 3/4; RUNAR_BACKLOG „Vady v2 z labu V4“). „4 z 5 proti 0 z 1“ je chování pisatele-subagenta s n = 1 na
+   druhé straně. Příčina u solu spíš obsah runy (klíče *transformation, clearing*, ownerův popis *„co po tom zůstane“*) — otázka pro ownera.
 2. **Návrh do losu** je teď blízko návrhu labu (B4 jen „přes míru“, B5 jen „po“, B6 se soudcem pravdivosti, B3 s víc zněními zdroje). Rozhoduje owner.
 3. **Pořadí:** těžké znění ve větě 3 změřit dřív, než se druhy u těžkých run ořežou · „you“ jako pozorovatel až po T3 — lab souhlasí.
 4. Gemini tu nic nepovyšuje na rozhodnutí; vše je podnět.

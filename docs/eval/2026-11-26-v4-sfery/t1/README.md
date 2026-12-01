@@ -52,6 +52,8 @@ dvojici. Platí pro stavbu a znění, ne pro chování solu.
 runu. Dodatečně dva slepí soudci jen na útěchu: **4 ze 6** čtení Hagalazu (z06, z09, z12, z18 — vedle ztráty nadějná možnost: *„room that was not
 there before“*). Upozornil Gemini (viděl 3). Těžké znění konce (*„without comfort or softening“*) tomu nezabránilo. Rozbor:
 [../konzultace/odpoved-10-rozbor.md](../konzultace/odpoved-10-rozbor.md).
+⚠️ **Sol (CODE-tune 2026-12-01, produkce):** útěcha u Hagalazu nevisí na tvaru konce — ~17 z 19 při každém tvaru. Výklad „dvě možnosti → útěcha“
+platí jen pro pisatele (n = 5 proti 1); omezení konců těžké runy v T3/T4 proto u solu nic nezaručuje.
 
 **Vada, kterou soudci neměli jak chytit — nepravdivé fakto (owner 2026-12-01):** z16 *„A walker at one cairn sees the next, and nothing past
 it“* — *„v mlze asi vidíš jen jeden cairn, ale za pěkného počasí jich vidíš určitě víc“*. Soudci v T1 pravdivost nehodnotili; od T2 ano

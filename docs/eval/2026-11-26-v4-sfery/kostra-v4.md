@@ -254,6 +254,7 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 20 | **Kenaz zápalka při výpadku proudu** — patří do Current (zatím ne, 2.4)? (Hagalaz výpadek a Isa hodiny owner nechal, 2.40) | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
 | 25 | **Věta 2 = D1 (definice runy jako ve v2)?** D3 nebrat; D2 až se schválenými sférami | [t3/README.md](t3/README.md) | ✅ owner 2026-12-01 *„1. ano“* → 2.44 |
 | 26 | **Raidho stezka kolem lávy: B6 (dvě rozuzlení) nelosovat?** Model si 3× vymyslel, že přes lávu se dojde dřív | t3/README.md, t2/README.md | ✅ owner 2026-12-01 *„2. ano“* → 2.45 |
+| 29 | **Hagalaz: je „co po tom zůstane“ kánon, nebo útěcha?** Sol utěšuje ~17 z 19 při každém tvaru konce (CODE-tune); soudce J5 v labu počítá „what survives“ jako útěchu — odpověď mění i soudce V4 | RUNAR_BACKLOG „Vady v2 z labu V4“, t1/README.md | bez odpovědi |
 | 27 | **Emoce před tahem = jen sada tvarů konce, bez řádku tónu?** (T4: řádek tónu 0 měřitelného účinku; řadu nese konec) — napřed obrácená páka | [t4/README.md](t4/README.md) | bez odpovědi |
 | 28 | **Slepé řazení T4 ownerem** — 24 čtení bez označení řady | t4/slepe-razeni.md | čeká na ownera |
 | 24 | **„You“ jako pozorovatel ve scéně** (ne hodnocený čtenář) — zkusit jako variantu vedle třetí osoby? (2.27 „zkusíme bez you“) | odpoved-10-rozbor.md 1.6, 2.1 | owner 2026-12-01 *„3. ano, pusť T4“* → až po T4 (2.46) |
