@@ -42,6 +42,8 @@ možnost nebo otázka. 3 runy × 4 cesty × 2 = 24 čtení, čerství pisatelé.
 2. **Raidho: „keeps its heading/direction“ v 6/12** — věta o významu se u Raidho skládá z obrazu (*„comes back to its line“*) — formule tématu.
 3. Soudce 2 navíc: Hagalaz *„drafts she never saved elsewhere“* podsouvá vinu (Hagalaz není trest) · Gebo *„help given tends to come back“* jde
    proti „dávat bez jistoty, že se vrátí“.
+4. **D4 staví větu 2 z rekvizit obrazu** (doplněno po poznámce Gemini, [konzultace/zdroj-gemini-odpoved-12.md](../konzultace/zdroj-gemini-odpoved-12.md)):
+   věta 2 sdílí obsahové slovo s obrazem u D4 v **5 z 6** (*door* 2×, *bend* 2×, *bank*), u D1 ve 2 z 6, u D2 a D3 v 0 z 6 (shoda tvaru slova, n = 6).
 
 **Návrh labu 🔶:** věta 2 = **D1** (definice runy, slovesa z korpusu) — nejvíc si z ní nováček odnese, potvrzuje ownerovo *„člověk si z toho
 hned něco vezme“* (2026-08-26); **D3 nebrat** (bez definice čtení ztrácí význam — podruhé změřeno). D2 jako varianta, až budou schválené
