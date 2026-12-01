@@ -35,6 +35,7 @@ const IS_DLUH_STROP = 0;
 const polozky = (s) => String(s || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
 let fail = 0;
 const chybiEN = [], chybiIS = [], bezRuny = [], neparove = [], vicVyznamu = [], poradi = [];
+const sfery = [];   // P22: řádky se sférou (výjimka, vypisuje se)
 
 for (const row of IMGS) {
   const r = RUNES.find((x) => x.n === row[0]);
@@ -43,6 +44,10 @@ for (const row of IMGS) {
   if (!aEN || !aIS) { chybiEN.push(row[0] + ' — PRÁZDNÝ ASPEKT'); continue; }
   // 2026-10-05: obraz smí nést víc významů „a|b“ (krok A, _seasonalImagery). Každý musí být klíč runy a oba jazyky musí mít
   // STEJNĚ alternativ — los bere týž index pro IS i EN; při nerovnosti by islandské a anglické čtení dostalo jiný význam.
+  // 2026-12-01 (P22, owner „udělej mi to na Kenaz a já ho budu testovat na produkci“): řádek se sférou (index 11 'S1'|'S2'|'S3')
+  // nese jako focus slovo SFÉRY, které v k není — právě to se testuje (docs/eval/2026-12-01-kenaz-sfery/README.md). Výjimka platí
+  // jen pro takový řádek a vypisuje se žlutě; po vyhodnocení P22 se buď slova sfér stanou klíčem runy, nebo štítek i výjimka odejdou.
+  if (/^S[1-9]$/.test(String(row[11] || ''))) { sfery.push(row[0] + ' ' + row[11] + ': „' + aEN + '“ / „' + aIS + '“'); continue; }
   const altEN = aEN.split('|').map((x) => x.trim()), altIS = aIS.split('|').map((x) => x.trim());
   if (altEN.length !== altIS.length) { neparove.push(r.n + ': EN ' + altEN.length + ' × IS ' + altIS.length + ' („' + aEN + '“ / „' + aIS + '“)'); continue; }
   altEN.forEach((a) => { if (!a || !polozky(r.k).includes(a.toLowerCase())) chybiEN.push(r.n + ': „' + a + '" není v k'); });
@@ -93,6 +98,10 @@ if (chybiPolozek > PARITA_STROP) {
   }
 }
 
+if (sfery.length) {
+  console.log('  ⚠  ' + sfery.length + ' obrazů se sférou (P22, test na produkci) nese slovo sféry mimo klíč runy — záměrně, do vyhodnocení P22:');
+  sfery.forEach((x) => console.log('        ' + x));
+}
 if (bezRuny.length) {
   fail++;
   console.log('FAIL  obraz ukazuje na runu, která neexistuje: ' + bezRuny.join(', '));

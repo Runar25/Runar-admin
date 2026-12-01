@@ -361,6 +361,9 @@ var RUNE_IMG_SEASONS = {
 // tyz pojmenovany motiv neprijde dvakrat po sobe. Hlida smoke ㉟ (verify_image_motifs).
 // 11. sloupec (volitelny, 2026-10-03): OBLASTI — kody IMG_OBLAST_KODY, do kterych oblasti scena SAMA patri (prodej, dilna,
 // rodinny stul, dva lide…). Bez znacky = obraz bez vlastni oblasti, sedi kamkoli. Vybira _imgPodleOblasti, hlida smoke ㉲.
+// 12. sloupec (volitelny, 2026-12-01, P22): SFERA — stitek 'S1'|'S2'|'S3' u obrazu, ktery owner testuje jako sferu runy
+// (docs/eval/2026-12-01-kenaz-sfery/README.md). Prompt ho necte; vidi ho jen admin ve volbe obrazu a v READING COMPOSITION
+// (owner: „musim ale vedet, co testuju … to stejne plati v reportu“).
 // chleba z obrazu, nasel owner okem — prumery ji nevidely) — soudce 3 hlasy
 // nad cistym IS textem proti k_is (docs/eval/2026-08-22-aspekty/). Cte ji jen islandska
 // vetev single builderu; prazdny retezec = bez vetsiny hlasu, spadne na nahodne klice.
@@ -403,7 +406,7 @@ var RUNE_IMAGES = [
   // 2026-10-01 (KUKY „vsech 7, nasad“, kontrola dvojic run): zavej, ktera si cestu najde SAMA, je tvar Laguz („Water finds its own way“),
   // brana s popisy Laguz 3/3. Raidho ve ctenich zije chuzi, ne veci, ktera se hybe sama. Rytmus nalezeny az chuzi (popis Raidho), Raidho 3/3.
   ['Raidho','cold','Á langri göngu yfir snævi þakta heiðina finnur þú taktinn og hættir að telja skrefin.','On the long walk across the snowy heath you find your rhythm and stop counting the steps.','taktur','natural rhythm','P'],
-  ['Kenaz','any','Aflinn glóir í dimmri smiðjunni og hamarinn mótar járnið.','The forge glows in the dark shed and the iron takes its shape.','eldur','fire','D', '', '', '', 'cg'],
+  ['Kenaz','any','Aflinn glóir í dimmri smiðjunni og hamarinn mótar járnið.','The forge glows in the dark shed and the iron takes its shape.','skapandi kraftur','creative power','D', '', '', '', 'cg', 'S2'],   // P22 2026-12-01: sféra S2
   ['Kenaz','any','Glæðurnar lifa undir öskunni fram á morgun.','The embers stay alive under the ash until morning.','innra ljós','inner light','D'],
   // 2026-09-21 (report #7, KUKY: „Blade pak svetlo — ten blade tam nezapada!"): puvodni radek
   // nesl lampu I hoblinu, model pak stavel scenu z jednoho a esenci z druheho. Rozdeleno;
@@ -639,7 +642,7 @@ var RUNE_IMAGES = [
   ['Berkana','bright','Æðarkollan leiðir ungana sína niður að vatninu fyrsta morguninn.','The eider leads her ducklings down to the water on their first morning.','umhyggja','nurturing','P', '', '', 'postava'],
   ['Berkana','bright','Rabarbarinn teygir sig upp úr kaldri moldinni við suðurvegginn.','The rhubarb noses up through the cold soil by the south wall.','nýtt upphaf','new beginnings','P'],
   // 2026-09-23 (KUKY: „mluvi o teplu a pak fire, pod kamenem to nesedi"): horky pramen je teplo bez svetla i plamene; skryte teplo uz nese [21]. Kyndill = prvni klic Kenaz. Kenaz 3/3.
-  ['Kenaz','any','Kyndillinn lýsir aðeins nokkur skref fram á veginn.','The torch lights only a few steps of the way ahead.','kyndill','torch','P'],
+  ['Kenaz','any','Kyndillinn lýsir aðeins nokkur skref fram á veginn.','The torch lights only a few steps of the way ahead.','það sem ljósið sýnir', 'what the light shows','P', '', '', '', '', 'S1'],   // P22: sféra S1
   // ── 2026-09-26: z GPT inspirace (docs/zdroje/2026-09-25-gpt-obrazy-24-run-plus-blank.txt), zkráceno na konkrétní islandskou scénu;
   // nápady o vnitřním stavu („člověk si uvědomí…“) vynechány — ve čtení by z nich bylo tvrzení o nitru. Brána se statickými popisy
   // (3 slepí soudci, docs/eval/2026-09-26-obrazy/) každý 3/3. Neprošly: kajka na hnízdě (Algiz → Berkana 3/3), tölt (Raidho → Ehwaz 3/3).
@@ -666,14 +669,21 @@ var RUNE_IMAGES = [
   ['Laguz', 'any', 'Áin hverfur ofan í hraunið og kemur aftur upp sem lind langt niðri í dalnum.', 'The river sinks into the lava field and rises again as a spring far down the valley.', 'dulvitund', 'the unconscious', 'E'],
   // ── 2026-09-26 kolo 2 (runy s 5 obrazy): brána se statickými popisy 12/12 (10 × 3/3; Isa jasný mrazivý vzduch 2/3 → Sowilo 1,
   // Perth mlha a ovce 2/3 → Dagaz 1). IS korpus + is-grammar-qa čisté.
-  ['Kenaz', 'any', 'Undir lampanum sést hárfín sprunga í bollanum, þótt enginn hafi séð hana frá hinum enda stofunnar.', 'Under the lamp the hairline crack in the cup shows, though no one saw it from across the room.', 'þekking', 'knowledge', 'D'],
-  ['Kenaz', 'any', 'Kveikt er á eldspýtu í rafmagnsleysinu, og allt herbergið tekur aftur á sig mynd.', 'A match is struck in the power cut, and the whole room gets its shape back.', 'eldur', 'fire', 'D'],
+  ['Kenaz', 'any', 'Undir lampanum sést hárfín sprunga í bollanum, þótt enginn hafi séð hana frá hinum enda stofunnar.', 'Under the lamp the hairline crack in the cup shows, though no one saw it from across the room.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', '', 'S1'],   // P22: sféra S1
+  // P22 2026-12-01: zápalka (význam „fire“) → svíčka, sféra S1 (owner „udělej mi to na Kenaz“; README labu)
+  ['Kenaz', 'any', 'Kveikt er á kerti í rafmagnsleysinu, og allt herbergið tekur aftur á sig mynd.', 'A candle is lit in the power cut, and the whole room gets its shape back.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', '', 'S1'],
   // 2026-10-04 (KUKY „A, nasaď to bez brány“) — BEZ identitní brány, na ownerovo slovo (DECISIONS 2026-10-04 (1)). Scéna z jeho Asku
   // (Kenaz × Family & Home, 2026-10-02: stůl s lampou, prázdná židle). Statické znění „lamp over the kitchen table lights every chair…“
   // dala brána k Othile 2/3 (kuchyňský stůl = domov; EVAL_LOG 2026-10-03 (4)). Tohle nese OKAMŽIK, kdy světlo odhalí — popis Kenazu
   // „světlo, které ukáže něco, co bychom raději neviděli“; bez „kitchen“ a „every chair“. 'f': jinde by prázdná židle tvrdila něco o
   // něčím životě. IS korpus: „sérð þá“ 910 · „þá fyrst að“ 432 · „sá þá fyrst“ 61 · „auða stólinn“ 7 · „kveikir á lampanum“ 5.
-  ['Kenaz', 'any', 'Þú kveikir á lampanum yfir borðinu og sérð þá fyrst auða stólinn.', 'You switch on the lamp over the table, and only then do you see the empty chair.', 'þekking', 'knowledge', 'D', '', '', '', 'f'],
+  ['Kenaz', 'any', 'Þú kveikir á lampanum yfir borðinu og sérð þá fyrst auða stólinn.', 'You switch on the lamp over the table, and only then do you see the empty chair.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', 'f', 'S1'],   // P22: sféra S1
+  // P22 2026-12-01 (CODE-read, docs/eval/2026-12-01-kenaz-sfery/README.md; IS Greynir + korpus u vazeb): S2 tvořivá síla, S3 oheň, který potřebuje živit
+  ['Kenaz', 'any', 'Seint um kvöldið tekur skissan loks á sig þá mynd sem hún hafði leitað að.', 'Late in the evening the sketch finally takes the shape she had been looking for.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],
+  ['Kenaz', 'any', 'Leirinn hitnar í höndum hans þar til hann springur ekki lengur og heldur lögun sinni.', 'The clay warms in his hands until it stops cracking and holds its shape.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],
+  ['Kenaz', 'any', 'Fyrir svefninn setur hún ösku yfir glæðurnar svo að eldurinn lifi til morguns.', 'Before bed she covers the embers with ash, so the fire lives until morning.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
+  ['Kenaz', 'any', 'Varðeldurinn logar aðeins meðan einhver heldur áfram að bæta á eldinn.', 'The campfire burns only as long as someone keeps feeding it.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3'],
+  ['Kenaz', 'any', 'Hugmyndin sem hún krotaði á servíettu lifir enn af því að hún snýr alltaf aftur að henni.', 'The idea she scribbled on a napkin is still alive because she keeps coming back to it.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
   ['Gebo', 'any', 'Þú lánar nágrannanum kerruna þína, og um haustið liggur lambalæri á tröppunum hjá þér.', 'You lend the neighbour your trailer, and in the autumn a leg of lamb turns up on your step.', 'að gefa og þiggja', 'giving and receiving', 'D'],
   ['Gebo', 'cold', 'Eftir óveðrið moka nágrannarnir frá dyrunum hvor hjá öðrum, fyrst á einum bænum og svo á hinum.', 'After the storm the neighbours dig out each other\'s doors, first one house, then the other.', 'félagsskapur', 'companionship', 'P'],
   ['Isa', 'cold', 'Báturinn situr fastur í ísnum í höfninni, en úti á firðinum er enginn ís.', 'The boat lies frozen in at the harbour, and the fjord beyond it is open water.', 'hlé', 'pause', 'E'],

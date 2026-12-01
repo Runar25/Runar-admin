@@ -25,7 +25,7 @@ const IMGS = vm.runInContext('RUNE_IMAGES', S);
 const RUNES = vm.runInContext('RUNES', S);
 let fail = 0;
 
-// 1) struktura: 7 sloupcu · 8 (motiv neprazdny) · 9 (jadro: motiv smi byt '', index 8 = 'jadro') · 10 (postava: index 9) · 11 (oblasti: index 10)
+// 1) struktura: 7 sloupcu · 8 (motiv neprazdny) · 9 (jadro: motiv smi byt '', index 8 = 'jadro') · 10 (postava: index 9) · 11 (oblasti: index 10) · 12 (sfera: index 11)
 for (const row of IMGS) {
   // 2026-08-23: register (povinny) na indexu 6, motiv (volitelny) na 7 — viz ㊱.
   // 2026-09-19: radek s JADREM ma 9 sloupcu — [8]==='jadro', motiv na [7] smi byt ''.
@@ -37,7 +37,11 @@ for (const row of IMGS) {
   // i [9] postava smi byt ''. Bez teto vetve by pravidlo o tvaru shodilo kazdy oznaceny radek (34 FAIL pri zavedeni).
   const ok11 = row.length === 11 && typeof row[10] === 'string' && row[10] !== '' && typeof row[7] === 'string'
     && (row[8] === '' || row[8] === 'jadro') && (row[9] === '' || row[9] === 'postava');
-  if (!ok9 && !ok10 && !ok11 && (row.length < 7 || row.length > 8 || (row.length === 8 && !(typeof row[7] === 'string' && row[7])))) {
+  // 2026-12-01 (P22): radek se SFEROU ma 12 sloupcu — [11] = 'S1'|'S2'|'S3' (stitek pro admina, prompt ho necte), [10] oblasti smi byt '',
+  // [7]–[9] jako u 11 sloupcu. Bez teto vetve shodilo pravidlo o tvaru 10 radku Kenaz.
+  const ok12 = row.length === 12 && /^S[1-9]$/.test(String(row[11])) && typeof row[10] === 'string' && typeof row[7] === 'string'
+    && (row[8] === '' || row[8] === 'jadro') && (row[9] === '' || row[9] === 'postava');
+  if (!ok9 && !ok10 && !ok11 && !ok12 && (row.length < 7 || row.length > 8 || (row.length === 8 && !(typeof row[7] === 'string' && row[7])))) {
     fail++; console.log('FAIL  vadny radek (' + row[0] + '): ' + row.length + ' sloupcu / prazdny motiv');
   }
 }
