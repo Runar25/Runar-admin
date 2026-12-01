@@ -406,6 +406,27 @@
     "P18"
    ],
    "datum": "2026-11-24"
+  },
+  {
+   "id": "P22",
+   "nazev": "Kenaz se sférami ve v2 (sféra = obraz ze sféry + slovo významu sféry)",
+   "sloty": [
+    "K1",
+    "K2"
+   ],
+   "hypoteza": "v2 beze změny zadání unese sféru jako vstup; čtení dostane směr zvolené stránky runy, bez dokreslování (obraz unese sféru, jak je)",
+   "stav": "připraveno",
+   "slozka": "docs/eval/2026-12-01-kenaz-sfery",
+   "prompt": "v5.24-image",
+   "n": "3 sféry × 3–4 obrazy (10), owner testuje na produkci volbou obrazu (IMG_PIN)",
+   "vysledek": "tabulka obraz × sféra: každý obraz unese právě jednu sféru (slepý soudce); 6 nových obrazů, IS ověřeno",
+   "owner": "2026-12-01 „udělej mi to na Kenaz a já ho budu testovat na produkci“",
+   "dalsi": "CODE-tune zapíše řádky do RUNE_IMAGES; owner testuje a pošle rozbor",
+   "souvisi": [
+    "P21"
+   ],
+   "datum": "2026-12-01",
+   "zdroje": []
   }
  ],
  "_zdroje": "Pole zdroje (od 2026-11-25): cesty k souborům, ze kterých pokus bere obsah vstupu (významy, popisy, obrazy). Stav zdroje vlastní kostra.json „zdroje_stav“. Povinné pro pokusy vzniklé od 2026-11-25; prázdný seznam = pokus nebere obsah z žádného zdroje mimo produkci."
