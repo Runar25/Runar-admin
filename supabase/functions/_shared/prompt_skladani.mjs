@@ -124,7 +124,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.25-kenaz-sfery';   // 2026-12-01 P22: obrazy Kenaz se sférami
+const RUNAR_PROMPT_VERSION = 'v5.26-hagalaz-no-comfort';   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -3332,10 +3332,17 @@ function _runeQuestion(rune, lang) {
   if (!p) return '';
   var i = p.indexOf(':');
   var q = (i !== -1 ? p.slice(i + 1) : p).trim();
+  // Runa z RUNE_Q_JEN_PRVNI dostane jen otázku PŘED pomlčkou (text v Kolekci zůstává celý).
+  if (RUNE_Q_JEN_PRVNI.indexOf(rune.n) !== -1 && q.indexOf(' — ') !== -1) q = q.slice(0, q.indexOf(' — ')).trim() + '?';
   if (!q) return '';
   var r = RUNE_Q_LINE[lang === 'is' ? 'is' : 'en'];
   return r[0] + q + r[1];
 }
+// 2026-12-01 (owner „otestujem bez útěchy“, DECISIONS 2026-12-01 (4)): Hagalaz utěšoval v ~17 z 19 produkčních čtení solu (v4.89–v5.20),
+// ať byl tvar konce jakýkoli; 15 z 19 dostalo do zadání otázku runy „… — and what will remain when the storm has passed?“ a konec ji
+// převyprávěl („…or it may still be holding“). Těžký konec „without comfort“ to nepřebil. Pro test jde do zadání jen první půlka.
+// Po testu: neutěšuje-li to a čtení drží, zůstane; jinak ven a hledat jinde (význam „clearing/transformation“, obraz stromu s kořeny).
+var RUNE_Q_JEN_PRVNI = ['Hagalaz'];
 // Věta s otázkou runy — 2026-10-10 (ráčna ㉸) z větve `lang === 'is' ? …` do dat po jazycích; bajty promptu beze změny.
 // [0] = text před otázkou, [1] = za ní.
 var RUNE_Q_LINE = {
