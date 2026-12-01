@@ -28,7 +28,8 @@ const git = (cmd) => execSync('git ' + cmd, { cwd: R, encoding: 'utf8', maxBuffe
 const lines = fs.readFileSync(R + '/' + DOC, 'utf8').split('\n');
 
 // `Affected doc(s): CLAUDE.md §2 · memory/MEMORY.md · runar-config.js`
-const NAME = /[\w./-]+\.(?:md|js|ts|py|sql)/g;
+// 2026-12-01: + json/mjs a hranice za příponou — „golden_baseline.json“ se dřív četlo jako „golden_baseline.js“ (FAIL „není v gitu“).
+const NAME = /[\w./-]+\.(?:md|json|mjs|js|ts|py|sql)(?![\w])/g;
 const targets = [];
 lines.forEach((line, i) => {
   if (!/Affected doc\(s\)/i.test(line)) return;
