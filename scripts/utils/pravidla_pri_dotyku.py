@@ -199,7 +199,9 @@ STOP = set(bezd(w) for w in """pokracuj pokracujeme pokracovat kontrole kontrolu
 zkontroluj napis myslim protoze ktery ktera ktere kterou takze jeste porad nejak vlastne session sessions rekni chci nechci budeme muzeme
 pokud kdyz jsem jsme jsou bude nebude neni tohle tento tato toto taky treba opravdu vsechno vsechny vsichni neco nekdo nikdo jinak potom
 takhle takto stale furt jenom proste samozrejme dobre jasne mozna aspon kazdy kazda kazde nejaky nejaka nejake jejich mame mate maji
-code tune tree read cowork owner ownera nemusis musis muzes kdyby abych abys tvoje tvuj moje muj""".split())
+code tune tree read cowork owner ownera nemusis musis muzes kdyby abych abys tvoje tvuj moje muj
+rekli rekla rekl rikal rikala rikam rikas rikali napsal napsala zeptal zeptam podivej udelal udelala zjisti najdi nejlepsi lepsi lepe
+otazka otazky odpoved odpovez""".split())   # 2026-12-01: slova otázek ownera — automatické hledání k jeho zprávě (runar-oznameni.py) je bralo jako téma
 def kmeny(text):
     out = []
     for w in re.findall(r'[^\W\d_]{5,}', bezd(text)):

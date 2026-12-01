@@ -90,13 +90,50 @@ def oznameni(hook):
     return t if len(t) <= STROP else t[:STROP - 20] + '\n…(zkráceno)'
 
 
+# CO UŽ K TÉHLE ZPRÁVĚ MÁME (2026-12-01, CODE-tune, owner „jde to udělat ještě lépe?“ k systému dokumentů; předtím 2026-11-28: „já to hledat
+# nebudu, vy to hledáte na můj dotaz … vy si nic nepamatujete“). uz_vime vynucoval Stop hook jen PŘED NÁVRHEM — na ownerovu otázku
+# („co jsme řekli o …“) mohla session odpovědět z hlavy. Teď se ke každé zprávě ownera hledá samo: slova = kmeny() z hooku pravidel
+# (vzácná slova ≥ 5 písmen bez běžných, jedna funkce pro oba hooky), uz_vime --strucne = 8 nejlepších míst napříč kánonem, laby, zdroji
+# a jeho dřívějšími slovy. Krátké zprávy („ano“, „pokračuj“, „7. ano“) se nehledají. Selže-li cokoli, zpráva projde bez toho (hook nesmí zdržet).
+def souvislosti(hook):
+    prompt = str(hook.get('prompt') or '')
+    if not prompt.strip() or prompt.lstrip().startswith('<'):
+        return ''
+    try:
+        sys.path.insert(0, os.path.join(REPO, 'scripts', 'utils'))
+        from pravidla_pri_dotyku import kmeny
+        km = kmeny(prompt)
+    except Exception:
+        return ''
+    if len(km) < 3:
+        return ''
+    try:
+        r = subprocess.run(['node', os.path.join(REPO, 'scripts', 'utils', 'uz_vime.js')] + km[:7] + ['--strucne', '--bez-db'],
+                           cwd=REPO, capture_output=True, text=True, encoding='utf-8', timeout=25)
+    except Exception:
+        return ''
+    out = (r.stdout or '').strip()
+    if '## NEJLEPŠÍ NÁLEZY' not in out:
+        return ''
+    out = out[out.index('## NEJLEPŠÍ NÁLEZY'):]
+    out = out if len(out) <= 2600 else out[:2580] + '\n…'
+    return ('CO UŽ K TÉHLE ZPRÁVĚ OWNERA MÁME (hledáno samo: uz_vime ' + ' '.join(km[:7]) + ') — než odpovíš nebo navrhneš, podívej se na to; '
+            'víc: node scripts/utils/uz_vime.js <pojmy>\n' + out)
+
+
 def main():
     try:
         raw = sys.stdin.read() if not sys.stdin.isatty() else ''
         hook = json.loads(raw) if raw.strip() else {}
         t = oznameni(hook)
     except Exception:
-        t = ''
+        t, hook = '', {}
+    try:
+        sv = souvislosti(hook)
+    except Exception:
+        sv = ''
+    if sv:
+        t = (t + '\n\n' + sv) if t else sv
     if t:
         sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': t}}, ensure_ascii=False))
 
