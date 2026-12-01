@@ -21,7 +21,10 @@
   - [x] ✖ „By morning“ u Hagalazu: sol 2/19 a obě jsou z obrazu řeky („swells overnight“), ne vymyšlené — vada pisatele labu, ne v2.
   - [x] ✖ „This may be“ na začátku konce: sol 1/132 — v2 to nedělá. Formule „can go that way / ordinary“: sol 1/132 — nedělá.
   - [ ] **Pravdivost obrazů banky** (mohyla „nothing past it“, láva „dojde se dřív“ — lab; owner 2026-12-01 *„pokud tvoříš obraz, tak si
-    zjisti, jestli co říkáš je pravda“*): owner 2026-12-01 „ano projdi“ — kontrola všech obrazů banky běží (CODE-tune).
+    zjisti, jestli co říkáš je pravda“*): owner 2026-12-01 „ano projdi“ — subagent prošel všech 195 obrazů: 2 nepravdivé (142 Berkana
+    ovce rodí v zimě — na Islandu v květnu; 53 Eihwaz jeřáb se v poryvu položí a narovná), 21 pochybných (absolutní „only/nothing/never“,
+    půlnoční slunce v Reykjavíku, trnité keře na Islandu, nový obraz Kenaz s hlínou). Doslova `docs/zdroje/2026-12-01-subagent-pravdivost-obrazu.md`.
+    Čeká na ownera: které opravit (nový IS i EN text obrazu = obsah).
 - [ ] **Výklad run z V3 do v2 (CODE-read lab → CODE-tune, owner 2026-11-09, DECISIONS 2026-11-09 (1)):** druhá strana významu, moderní významy,
   otázka z významu, oblast jako úhel významu, humor, fáze — po jedné, seznam a výsledky `docs/eval/2026-11-09-v2-vyklad-z-v3/README.md`.
 - [ ] ⏸ **V3 k ledu (owner 2026-11-09):** návrat od `docs/eval/2026-10-23-v3-charakter/v3-k-ledu.md` (stav, otevřené věci, první kroky).

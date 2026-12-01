@@ -13907,4 +13907,6 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Hranice:** n = 19, útěchu jsem počítal sám (ne slepý soudce). Konec-otázka (4/4 útěcha) otázku runy nedostává — tam tahle změna nic
   nezmění; zůstane-li útěcha i jinde, další na řadě je význam (`clearing`, `transformation`) a obraz stromu s hlubokými kořeny.
 - **Vyhodnocení:** owner testuje v produkci; drží-li čtení bez útěchy, zůstane, jinak se vrátí a hledá se dál.
+- **Nasazeno 2026-12-01** (owner *„10. ano“*): `claude-proxy` v114 (P22, Kenaz se sférami) a v115 (tahle změna);
+  `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): RUNAR_BACKLOG.md.
