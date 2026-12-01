@@ -120,7 +120,8 @@ Důvod se píše k té změně, ne do zvláštního seznamu: **kód** → koment
 ⚠️ **CLAUDE.md nenese historii ani doklady** — „do X tu stálo …“, citace a příběhy patří do DECISIONS / `docs/pravidla-duvody.md`.
 ### §29 — Hlášení z appky: načíst → označit přečtené → udělat → hotové uzavřít, nehotové do BACKLOGu (platí pro VŠECHNY session)
 Stav v `bug_reports.status` je jediný zdroj (`new` / `triaged` / `fixed`). Načíst = `node scripts/nacti_cteni.js` (ukáže `new` a označí `triaged`).
-Každé načtené hlášení v tomtéž tahu dostane `--hotovo <id8> "<co, commit>"` nebo `--backlog <id8> "<položka>"` (i „čeká na ownera: …“);
+Každé načtené hlášení v tomtéž tahu dostane `--hotovo <id8> "<co, commit>"` nebo `--backlog <id8> "<položka>"` (i „čeká na ownera: …“)
+a povinně `--vada <VDxx|mimo:…>` — zařadí se JEDNOU do registru vad (`docs/kostra/hlaseni.json`; přehled `verify_kostra.js --vady`);
 Stop-hook tah neukončí, dokud něco zbývá. Neřeš hlášení, které už `new` není. ✦ Keep = uložený text, jen se označí přečtený.
 ### §30 — Nic nesmí viset na paměti session: pravidlo, které se opakovaně porušuje, dělá stroj (platí pro VŠECHNY session)
 Co se má dít pokaždé, udělá skript, nebo zastaví práci, když se vynechá. Úplný seznam nosičů (co hlídá které pravidlo):

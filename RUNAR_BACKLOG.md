@@ -1201,3 +1201,12 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   tarifu ElevenLabs — nahrávat až na první žádost. Cena (kredit, nebo zdarma) = rozhodnutí ownera.
 - [x] ✅ *(CODE-tune 2026-11-18, DECISIONS 2026-11-18 (2))* **Nápověda u AREA / SEEKING / INTENTION / THE SITUATION (fe7a3143):** *„po kliku na plus rozbalit stejně jako how a reading works,
   ať se nemusí posouvat celý text pod ním“*. Návrh: táž komponenta papír — věta se rozvine přes formulář, ťuknutím vedle se stáhne.
+
+### Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-12-01, CODE-read; zařazení v docs/kostra/hlaseni.json, vady v kostře `--vady`)
+- [ ] **5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí:** owner se ptá, jaké jsou další možnosti, aby chodilo vždy. → CODE-tune (push v PWA).
+- [ ] **519f6d22 — READING COMPOSITION neukazuje všechny vstupy:** chybí, co člověk vyplnil (oblast, seeking, intention) a umístění jména
+  (`_slozeniCteni`, v2/runar-reading.js). Owner 2026-12-01 „ano, předat“ → CODE-tune.
+- [ ] **fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“:** čeká na ownera, jestli text vypustit.
+- [ ] **12967a15 — „Texti birtist á ensku en ekki íslensku“ (v906, čtení):** hlášení bez označeného textu; čeká na ownera, který text.
+- [ ] **8a22120d, 4c83224d, e1d7fd32 — detail navíc a úhel × obraz:** vady VD23 a VD24 v kostře (příčina u VD23 doložena složeným zadáním:
+  pokyn obrazu „down to one detail the sentence does not name“); úhly podle obrazu a skupin run → pokus P21 a lab V4.

@@ -13863,3 +13863,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Mez:** hledání je slovní, ne významové — co je řečeno úplně jinými slovy a není ve skupině synonym, nenajde (vektorové hledání by chtělo
   model a posílání textu ven; zatím ne). Obsah souborů, které owner jen připojí (@soubor mimo repo), v rejstříku není — jen jeho zpráva s cestou.
 - Affected doc(s): memory/working-style.md.
+
+## 2026-12-01 (2) — Registr vad: každé hlášení se zařadí jednou (vada VDxx nebo „mimo“), přehled ukáže, co se vrátilo po opravě
+
+- **Proč:** owner 2026-12-01 *„tohle čtení hlášení děláme pořád dokola místo toho, aby to bylo jednou provždy hotové, tak aby se z toho dalo číst …
+  co navrhuješ?“* → *„1. ano 2. ano 3. dělej to ty“*. Do té doby se u hlášení ukládal jen stav a poznámka (stará zavřena „hromadně: staré,
+  zpracované v konverzacích“), takže každé načtení třídilo všechno znovu (kniha selhání 2026-12-01-203359).
+- **Co:** vady v `docs/kostra/kostra.json` mají stálé id **VDxx** (V už značí vstup), `kde` vznikají (banka · los · pokyn · kombinace · model · ask)
+  a u vyřešených `od` (datum opravy). Přibylo 16 vad z rozboru 350 hlášení (VD23–VD38). Vazba hlášení → vada bydlí JEN v
+  `docs/kostra/hlaseni.json` (id8, datum, verze; bez textů). `nacti_cteni.js --hotovo/--backlog` bez `--vada` neprojde a hlášení zapíše.
+  `verify_kostra.js`: hlášení s neznámou vadou nebo nezařazené = FAIL; hlášení k vyřešené vadě po datu opravy = POZOR „vrátilo se“; `--vady` = přehled.
+  Označování hlášení v DB dělá od teď i CODE-read (owner „3. dělej to ty“).
+- **Ověřeno:** `verify_kostra.js --test` 24 útoků (7 nových); registr sám ukázal VD04 šeď (5 hlášení po opravě) a VD15 tvrzení o čtenáři (3 po opravě).
+  Slepé ověření obecného soudce na 69 nahlášených + 69 nenahlášených čteních: správný druh u 6 z 19 ownerových vad, plané u 10 z 23 chválených
+  → obecný soudce jako automatická kontrola nestačí (`docs/eval/2026-12-01-rozbor-hlaseni/README.md`).
+- Affected doc(s): `CLAUDE.md` §29, `docs/kostra/KOSTRA.md` (generováno), `docs/eval/2026-12-01-rozbor-hlaseni/README.md` — v témže commitu.
