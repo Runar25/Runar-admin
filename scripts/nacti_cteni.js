@@ -51,6 +51,8 @@ if (arg('--soudce')) {
   const ano = odp.filter((o) => o.odpoved === 'ano'), nelze = odp.filter((o) => o.odpoved === 'nelze');
   console.log('══ SOUDCE ' + v + ': ' + odp.length + ' čtení · ano ' + ano.length + ' · nelze ' + nelze.length);
   for (const o of ano) console.log('   ⚠ ' + o.cislo + ' — „' + (o.citat || '') + '“ (' + (o.proc || '') + ')');
+  // soudce s větou pro ownera (VD29: co podle čtení runa znamená) — vypsat u všech, owner ji srovná s popisem runy sám
+  for (const o of odp.filter((x) => x.krok1)) console.log('   ' + (o.odpoved === 'ano' ? '⚠' : '·') + ' ' + o.cislo + ' ' + (o.runa || '') + ': ' + o.krok1);
   if (ano.length) console.log('   → nálezy ukaž ownerovi; potvrzená vada = hlášení / registr ' + v + ' (verify_kostra.js --vady)');
   const kz = kZapisu(); for (const k of Object.keys(kz)) if (k.indexOf('soudce:' + v) === 0) delete kz[k]; ulozKZapisu(kz);
   process.exit(0);
