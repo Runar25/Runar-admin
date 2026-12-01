@@ -10,6 +10,8 @@
 //      takže novější archiv je nadmnožina staršího; přebalí se jen přepis, který od minula změnil velikost nebo čas;
 //   3. hooky a nastavení z ~/.claude (*.py, *.sh, settings*.json) — do 2026-10-11 žily jen tam, bez kopie (BACKLOG 2026-08-17); nový archiv
 //      jen když se něco změnilo (otisk);
+//   3b. soukromé podklady z repa (soukrome/, „Claude outputs/“ — v .gitignore, repo je veřejné, jinde záloha není; 2026-12-01, CODE-tune):
+//      celá složka do jednoho archivu, nový jen když se obsah změnil (otisk) — jako hooky;
 //   4. archiv se ověří (`7z t`); NIC SE NEMAŽE — ani archiv přepisu, který Claude Code mezitím smazal (to je smysl zálohy).
 // Jen lokálně (~/runar-eval/zaloha-konverzaci), ne na Drive: přepisy nesou i výpisy z DB s e-maily testerů. Pouští ji noční zaloha_db.js.
 //   node scripts/utils/zaloha_konverzaci.js            · --test (samotest v dočasných složkách)
@@ -30,7 +32,7 @@ function soubory(dir, re, out = []) {
 }
 
 function zalohuj(opt) {
-  const { zdroje, hooky, cil } = opt;
+  const { zdroje, hooky, cil, slozky } = opt;
   fs.mkdirSync(cil, { recursive: true });
   const stavP = path.join(cil, 'stav.json');
   let stav = {}; try { stav = JSON.parse(fs.readFileSync(stavP, 'utf8')); } catch (_) {}
@@ -63,10 +65,21 @@ function zalohuj(opt) {
       stav.__hooky = otisk; hookyStav = jm + ' (' + hs.length + ' souborů)';
     }
   }
+  let soukStav = 'beze změny';
+  for (const sl of slozky || []) {
+    let fs_ = []; try { fs_ = soubory(sl.dir, /./); } catch (_) {}
+    if (!fs_.length) continue;
+    const otisk = crypto.createHash('sha1').update(fs_.sort().map((p) => p + ':' + fs.statSync(p).size + ':' + Math.floor(fs.statSync(p).mtimeMs)).join('|')).digest('hex');
+    const klic = '__slozka_' + sl.jm;
+    if (stav[klic] === otisk) continue;
+    const jm = sl.jm + '-' + new Date().toISOString().slice(0, 10) + '.7z';
+    pack(path.join(cil, jm), [sl.dir]);
+    stav[klic] = otisk; soukStav = (soukStav === 'beze změny' ? '' : soukStav + ', ') + jm + ' (' + fs_.length + ' souborů)';
+  }
   fs.writeFileSync(stavP, JSON.stringify(stav, null, 1));
-  const radek = new Date().toISOString() + ' přepisy: ' + nove + ' zabaleno, ' + beze + ' beze změny · hooky: ' + hookyStav;
+  const radek = new Date().toISOString() + ' přepisy: ' + nove + ' zabaleno, ' + beze + ' beze změny · hooky: ' + hookyStav + ' · soukromé: ' + soukStav;
   fs.appendFileSync(path.join(cil, 'log.txt'), radek + '\n');
-  return { nove, beze, hookyStav, radek };
+  return { nove, beze, hookyStav, soukStav, radek };
 }
 
 function samotest() {
@@ -74,7 +87,8 @@ function samotest() {
   fs.mkdirSync(path.join(src, 'a'), { recursive: true }); fs.mkdirSync(hk);
   fs.writeFileSync(path.join(src, 'a', 's1.jsonl'), '{"x":1}\n'); fs.writeFileSync(path.join(src, 's2.jsonl'), '{"y":2}\n');
   fs.writeFileSync(path.join(hk, 'hook.py'), 'print(1)\n');
-  const o = { zdroje: [{ jm: 'code', dir: src }], hooky: hk, cil };
+  const sk = path.join(t, 'soukrome'); fs.mkdirSync(sk); fs.writeFileSync(path.join(sk, 'konkurence.md'), 'tajné\n');
+  const o = { zdroje: [{ jm: 'code', dir: src }], hooky: hk, cil, slozky: [{ jm: 'soukrome', dir: sk }] };
   const ok = [], chk = (jm, v) => ok.push([jm, !!v]);
   let r = zalohuj(o); chk('1. první běh zabalí oba přepisy a hooky', r.nove === 2 && /hooky-/.test(r.hookyStav));
   r = zalohuj(o); chk('2. druhý běh nic nepřebaluje', r.nove === 0 && r.beze === 2 && r.hookyStav === 'beze změny');
@@ -88,6 +102,9 @@ function samotest() {
   chk('5. archiv jde rozšifrovat a nese poslední stav přepisu', fs.readFileSync(path.join(ven, 's2.jsonl'), 'utf8') === '{"y":2}\n{"y":3}\n');
   fs.writeFileSync(path.join(hk, 'hook.py'), 'print(2)\n');
   r = zalohuj(o); chk('6. změněný hook → nová záloha hooků', /hooky-/.test(r.hookyStav));
+  chk('7. soukromá složka zabalena při prvním běhu, pak jen při změně', fs.readdirSync(cil).some((f) => /^soukrome-/.test(f)) && r.soukStav === 'beze změny');
+  fs.writeFileSync(path.join(sk, 'novy.md'), 'další\n');
+  r = zalohuj(o); chk('8. nový soubor v soukromé složce → nový archiv', /soukrome-/.test(r.soukStav));
   fs.rmSync(t, { recursive: true, force: true });
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   return ok.every(([, v]) => v) ? 0 : 1;
@@ -100,6 +117,7 @@ if (require.main === module) {
       zdroje: [{ jm: 'code', dir: path.join(H, '.claude', 'projects') },
                { jm: 'cowork', dir: path.join(H, 'AppData', 'Roaming', 'Claude', 'local-agent-mode-sessions') }],
       hooky: path.join(H, '.claude'),
+      slozky: [{ jm: 'soukrome', dir: path.join(__dirname, '..', '..', 'soukrome') }, { jm: 'claude-outputs', dir: path.join(__dirname, '..', '..', 'Claude outputs') }],
       cil: process.env.RUNAR_ZALOHA_KONV_CIL || path.join(H, 'runar-eval', 'zaloha-konverzaci'),
     });
     console.log('OK    ' + r.radek);
