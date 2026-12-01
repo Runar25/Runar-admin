@@ -71,7 +71,8 @@ for (const [prep, stav, popis] of [['--hotovo', 'fixed', 'hotovo'], ['--backlog'
   const i = HJ.hlaseni.findIndex((x) => x.id === meta.id);
   if (i >= 0) HJ.hlaseni[i] = zaznam; else HJ.hlaseni.push(zaznam);
   fs.writeFileSync(HP, JSON.stringify(HJ, null, 1) + '\n');
-  console.log('   registr: ' + meta.id + ' → ' + (vadyH.join(', ') || vada) + ' (docs/kostra/hlaseni.json — commitni)');
+  try { cp.execFileSync('node', [path.join(ROOT, 'scripts', 'verify_kostra.js'), '--zapis'], { cwd: ROOT, stdio: 'ignore' }); } catch (e) { console.log('   ⚠ KOSTRA.md se nepřegenerovala — pusť node scripts/verify_kostra.js --zapis'); }
+  console.log('   registr: ' + meta.id + ' → ' + (vadyH.join(', ') || vada) + ' (docs/kostra/hlaseni.json + KOSTRA.md — commitni)');
   const kz = kZapisu(); let zbyva = 0;
   for (const k of Object.keys(kz)) { if (k.indexOf(id) === 0) delete kz[k]; else zbyva++; }
   ulozKZapisu(kz);
