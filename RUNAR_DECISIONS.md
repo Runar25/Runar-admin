@@ -13895,7 +13895,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   banky stojí u RUNE_IMAGES v kódu (§20).
 - Affected doc(s): scripts/golden/golden_baseline.json.
 
-## 2026-12-01 (4) — Hagalaz bez útěchy: do zadání jen první půlka otázky runy (test v produkci, v5.26-hagalaz-bez-utechy)
+## 2026-12-01 (4) — Hagalaz bez útěchy: do zadání jen první půlka otázky runy (test v produkci, v5.26-hagalaz-no-comfort)
 
 - **Rozhodl:** owner 2026-12-01 na otázku „je u Hagalazu ‚co zůstane‘ kánon, nebo útěcha?“: *„otestujem bez útěchy“*; podobu vybral CODE-tune.
 - **Proč:** produkce sol (v4.89–v5.20) — konec Hagalazu nabídne nadějnou stranu v ~17 z 19 čtení, u každého tvaru konce (jedna možnost 2/2,
