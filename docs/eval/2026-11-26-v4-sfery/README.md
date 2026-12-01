@@ -39,7 +39,9 @@ runa dne: [zdroj-gemini-runa-dne-architektura.md](konzultace/zdroj-gemini-runa-d
 [odpoved-4-rozbor.md](konzultace/odpoved-4-rozbor.md) · na pokračování obrazu a záměnu: [zdroj-gemini-odpoved-5.md](konzultace/zdroj-gemini-odpoved-5.md)
 → [odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md) · na plán testů: [zdroj-gemini-odpoved-6.md](konzultace/zdroj-gemini-odpoved-6.md) →
 [odpoved-6-rozbor.md](konzultace/odpoved-6-rozbor.md) · [zdroj-gemini-odpoved-7.md](konzultace/zdroj-gemini-odpoved-7.md) →
-[odpoved-7-rozbor.md](konzultace/odpoved-7-rozbor.md).
+[odpoved-7-rozbor.md](konzultace/odpoved-7-rozbor.md) · konfrontace obrazů: [zdroj-gemini-odpoved-8.md](konzultace/zdroj-gemini-odpoved-8.md) →
+[odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) · známkování: [zdroj-gemini-odpoved-9.md](konzultace/zdroj-gemini-odpoved-9.md) ·
+k T1, T2 a „you“: [zdroj-gemini-odpoved-10.md](konzultace/zdroj-gemini-odpoved-10.md) → [odpoved-10-rozbor.md](konzultace/odpoved-10-rozbor.md).
 
 ## Co dál
 1. ✅ Odpověď Gemini na kostru (kolo 3) uložena a rozebrána. Další kolo: opravit sféry proti ownerovým popisům (rozbor oddíl 8).

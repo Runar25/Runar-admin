@@ -245,7 +245,8 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
 | 19 | **Výborné obrazy** (A) pro 5 run — vybírá owner | [knihovna/prehled.md](knihovna/prehled.md) | owner *„těžko říct“* (2.40) — vrátí se po čtení T1/T2 |
 | 20 | **Kenaz zápalka při výpadku proudu** — patří do Current (zatím ne, 2.4)? (Hagalaz výpadek a Isa hodiny owner nechal, 2.40) | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
-| 23 | **Které druhy pokračování (B1–B6) jdou do losu?** A u těžké runy pojistka i ve větě 3? | [t2/README.md](t2/README.md), čtení v t2/mereni.md | T2 hotovo 2026-12-01 |
+| 23 | **Které druhy pokračování (B1–B6) jdou do losu?** A u těžké runy pojistka i ve větě 3? | [t2/README.md](t2/README.md), čtení v t2/mereni.md; podnět Gemini a rozbor: [konzultace/odpoved-10-rozbor.md](konzultace/odpoved-10-rozbor.md) | T2 hotovo 2026-12-01; Gemini: B1, B2, B3, B6, B4 jen „přes míru“ |
+| 24 | **„You“ jako pozorovatel ve scéně** (ne hodnocený čtenář) — zkusit jako variantu vedle třetí osoby? (2.27 „zkusíme bez you“) | odpoved-10-rozbor.md 1.6, 2.1 | podnět Gemini 2026-12-01 |
 | 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini

@@ -48,6 +48,11 @@ dvojici. Platí pro stavbu a znění, ne pro chování solu.
   ≥ 3× (jen 2 obrazy v produkci od 2026-10-09), se začátky věty 3 liší. *„By morning“* má sol 4/339 → formule z T1 je z mého řádku „takes it
   one step on“, ne zvyk solu. Ve V4 bez oblasti a jména věta 3 nemá, co by ji měnilo → potvrzuje T2.
 
+**⚠️ Oprava 2026-12-01 — útěcha u Hagalazu, kterou jsem nehlásil:** soudci T1 útěchu (J5) neposuzovali, takže „0 vad“ výš neplatí pro těžkou
+runu. Dodatečně dva slepí soudci jen na útěchu: **4 ze 6** čtení Hagalazu (z06, z09, z12, z18 — vedle ztráty nadějná možnost: *„room that was not
+there before“*). Upozornil Gemini (viděl 3). Těžké znění konce (*„without comfort or softening“*) tomu nezabránilo. Rozbor:
+[../konzultace/odpoved-10-rozbor.md](../konzultace/odpoved-10-rozbor.md).
+
 **Vada, kterou soudci neměli jak chytit — nepravdivé fakto (owner 2026-12-01):** z16 *„A walker at one cairn sees the next, and nothing past
 it“* — *„v mlze asi vidíš jen jeden cairn, ale za pěkného počasí jich vidíš určitě víc“*. Soudci v T1 pravdivost nehodnotili; od T2 ano
 (kostra 2.42). Já jsem to čtení ownerovi poslal jako ukázku bez kontroly faktů.
