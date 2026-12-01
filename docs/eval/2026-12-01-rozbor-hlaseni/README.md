@@ -4,6 +4,10 @@
 API“; k hlášením: „aby to bylo jednou provždy hotové, tak aby se z toho dalo číst“. Vlastní tenhle lab: postup a výsledek ověření. Registr vad
 bydlí v `docs/kostra/kostra.json` (přehled `node scripts/verify_kostra.js --vady`), vazba hlášení → vada v `docs/kostra/hlaseni.json`.*
 
+**Otázka:** jaké druhy vad owner v hlášeních vidí, kde v řetězu vznikají a pozná je soudce stejně jako owner?
+**Výsledek:** 350 hlášení zařazeno do registru (16 nových vad VD23–VD38); obecný soudce s 11 druhy jako automatická kontrola nestačí
+(oddíl 2). **Stav:** běží — soudci ano/ne po jednotlivých vadách (oddíl 3).
+
 ## 1. Co se udělalo
 1. **Všech 350 hlášení** (bug_reports bez zpráv čtenářům, 2026-07-13 → 2026-12-01; owner 316, Sigrún 31, testeři 3) přečetli tři kodéři
    (subagenti, bez API) po třetinách: volný kód každého hlášení, oblast, část čtení, příčina podle hlásitele. Texty zůstaly mimo repo.
