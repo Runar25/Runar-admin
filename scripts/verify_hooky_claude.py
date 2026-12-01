@@ -76,7 +76,9 @@ def over(d):
         # Stavy: cizí změna od posledního pohledu → ukáže · podruhé (viděno) → mlčí · změna mé vlastní lane → mlčí.
         tmpl = tempfile.mkdtemp(prefix='verify-ozn-')
         oenv = dict(os.environ, RUNAR_LANE_DIR=tmpl, RUNAR_ROOT=R)
-        sysc = subprocess.run(['git', 'log', '-1', '--no-merges', '--format=%h\t%an', '--', 'CLAUDE.md'], cwd=R, capture_output=True, text=True,
+        # 2026-12-01 (CODE-tune): nejnovější commit do SYSTÉMOVÉ cesty (ne jen CLAUDE.md) — „viděno“ = jeho rodič, takže výpis nese právě jeden
+        # commit. S posledním commitem CLAUDE.md (166c7de) a desítkami systémových commitů po něm narazil výpis na STROP dřív, než k němu došel.
+        sysc = subprocess.run(['git', 'log', '-1', '--no-merges', '--format=%h\t%an', '--', 'CLAUDE.md', 'hooks', 'memory', 'RUNAR_DECISIONS.md'], cwd=R, capture_output=True, text=True,
                               encoding='utf-8').stdout.strip().split('\t')
         if len(sysc) == 2:
             hsys, autor = sysc
@@ -86,7 +88,7 @@ def over(d):
                 return py(d, 'runar-oznameni.py', {'session_id': SID, 'hook_event_name': 'UserPromptSubmit'}, env=oenv)
             open(os.path.join(tmpl, SID + '.videno'), 'w', encoding='utf-8').write(predtim)
             r = ozn('CODE-cizi-test')
-            ok('oznámení ukáže cizí změnu systému (CLAUDE.md ' + hsys + ')', 'ZMĚNA SYSTÉMU' in r.stdout and hsys in r.stdout, r.stdout[:160] + r.stderr[-160:])
+            ok('oznámení ukáže cizí změnu systému (' + hsys + ')', 'ZMĚNA SYSTÉMU' in r.stdout and hsys in r.stdout, r.stdout[:160] + r.stderr[-160:])
             r = ozn('CODE-cizi-test')
             ok('oznámení podruhé mlčí (viděno)', not r.stdout.strip(), r.stdout[:160])
             open(os.path.join(tmpl, SID + '.videno'), 'w', encoding='utf-8').write(predtim)
