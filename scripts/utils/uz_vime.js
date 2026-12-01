@@ -15,7 +15,8 @@
 // labů, docs/inbox, soukrome/ a „Claude outputs/“ (Cowork) — poslední dvě jsou v .gitignore, repo je veřejné; (4) zbytek docs/archive.
 // Řazení: řádek s víc RŮZNÝMI pojmy napřed, pak novější — s přibývajícími docy by jinak relevantní nález zapadl pod stovky jednoslovných.
 // Nález ukazuje soubor:řádek a nadpis sekce → čti jen tu sekci (Read s offset), ne celý dlouhý doc.
-//   node scripts/utils/uz_vime.js <pojem> [<pojem> …] [--bez-db] [--bez-konverzaci] [--max 12]
+//   node scripts/utils/uz_vime.js <pojem> [<pojem> …] [--bez-db] [--bez-konverzaci] [--max 12] [--vse] [--strucne]
+//   --vse = každá vrstva po řádcích (dřívější výstup) · --strucne = jen 8 nejlepších míst (hook při zprávě ownera, runar-oznameni.py)
 // Víc pojmů = hledá se kterýkoli z nich. Výstup jen do konzole.
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
@@ -27,10 +28,17 @@ if (!pojmy.length) { console.log('použití: node scripts/utils/uz_vime.js <poje
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Bez diakritiky na obou stranách (2026-10-11): „zalozeni“ najde „založení“ a naopak.
 const bezd = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const RE0 = new RegExp(pojmy.map((p) => esc(bezd(p))).join('|'), 'i');
+// Synonyma (2026-12-01): pojem, který se píše víc způsoby (česky / anglicky / islandsky / v kódu), je v scripts/utils/pojmy.json jedna skupina.
+// KONCEPTY = pro každý zadaný pojem seznam jeho podob; skóre řádku = počet RŮZNÝCH pojmů (synonyma téhož pojmu se nesčítají).
+const norm0 = (t) => bezd(t).toLowerCase();
+let SKUPINY = []; try { SKUPINY = JSON.parse(fs.readFileSync(path.join(__dirname, 'pojmy.json'), 'utf8')).skupiny.map((g) => g.map(norm0)); } catch (e) {}
+const KONCEPTY = pojmy.map((p) => { const q = norm0(p); const g = SKUPINY.find((x) => x.includes(q)); return g ? [...new Set([q, ...g])] : [q]; });
+const HLEDANE = [...new Set([].concat(...KONCEPTY))];
+const ROZSIRENO = HLEDANE.filter((x) => !pojmy.map(norm0).includes(x));
+const STRUCNE = argv.includes('--strucne');
+const RE0 = new RegExp(HLEDANE.map((p) => esc(p)).join('|'), 'i');
 const RE = { test: (t) => RE0.test(bezd(t)) };
-const POJMY0 = pojmy.map((p) => bezd(p).toLowerCase());
-const skore = (t) => { const n = bezd(t).toLowerCase(); return POJMY0.filter((p) => n.includes(p)).length; };
+const skore = (t) => { const n = norm0(t); return KONCEPTY.filter((k) => k.some((p) => n.includes(p))).length; };
 // Soubory pod složkou (rekurzivně), nejnovější cesta napřed (laby a zdroje nesou datum v názvu).
 function pod(dir, re, out = []) {
   let e; try { e = fs.readdirSync(path.join(REPO, dir), { withFileTypes: true }); } catch (_) { return out; }
@@ -86,31 +94,82 @@ vrstva('zdroje — GPT, Gemini, Cowork, vložené texty (doslova; rozhodnutí je
 const KRYTO = /^docs\/archive\/(RUNAR_BACKLOG_|RUNAR_EVAL_LOG-)/;
 vrstva('archiv (docs/archive) — historie', pod('docs/archive', TEXT).filter((f) => !KRYTO.test(f)));
 
+// ── Výstup (2026-12-01, CODE-tune, owner „jde to udělat ještě lépe?“): na „runa dne V4“ dřív 332 řádků v 17 sekcích a týž záznam 4× (řádek
+// po řádku). Teď: (1) NEJLEPŠÍ NÁLEZY napříč vším nahoře — seskupené po záznamu/sekci (jeden řádek = jedno místo + kolik řádků v něm),
+// řazené: víc pojmů → novější → kánon před laby a zdroji; (2) pod tím každá vrstva jen počtem a třemi nejlepšími místy; --vse = vše
+// po řádcích jako dřív. (3) Zrušené rozhodnutí se pozná: záznam DECISIONS, který pozdější záznam ruší („(8) neplatí“, „ruší (N)“,
+// „opravuje (N) z DATUM“), nese ⚠ zrušeno → kým. Dřív (8) a (9) z 2026-11-26 vypadaly stejně platně.
 let celkem = 0;
+const DATUM = /(\d{4}-\d{2}-\d{2})/;
+const PRIORITA = (jm) => /^RUNAR_DECISIONS|^RUNAR_BACKLOG|^CLAUDE|^memory|^tvoje/.test(jm) ? 0 : /^RUNAR_/.test(jm) ? 1 : /^laby/.test(jm) ? 2 : /^zdroje/.test(jm) ? 3 : 4;
+// Zrušené záznamy DECISIONS: datum (N) → čím zrušeno
+const zruseno = {};
+try {
+  const r = fs.readFileSync(path.join(REPO, 'RUNAR_DECISIONS.md'), 'utf8').split(/\r?\n/);
+  let hl = null, hd = '', telo = 0;
+  for (const l of r) {
+    const m = /^## (\d{4}-\d{2}-\d{2}) \((\d+)\)/.exec(l);
+    if (m) { hl = m[1] + ' (' + m[2] + ')'; hd = m[1]; telo = 0; }
+    if (!hl || ++telo > 8) continue;   // jen nadpis a první řádky záznamu — tam stojí, co ruší
+    for (const x of l.matchAll(/\((\d+)\)(?:\s+z\s+(\d{4}-\d{2}-\d{2}))?\s+neplat|(?:ruší|opravuje|nahrazuje)\s+(?:záznam\s+)?\((\d+)\)(?:\s+z\s+(\d{4}-\d{2}-\d{2}))?/gi)) {
+      const cil = (x[2] || x[4] || hd) + ' (' + (x[1] || x[3]) + ')';
+      if (cil !== hl) zruseno[cil] = hl;
+    }
+  }
+} catch (e) {}
+const skupiny = [];
 for (const [jm, hity, podleCesty] of souhrn) {
   if (!hity.length) continue;
   celkem += hity.length;
-  // víc různých pojmů napřed; při shodě novější napřed — kánon roste na konec souboru, laby a zdroje nesou datum v cestě (pod() řadí od nejnovější)
-  const poradi = podleCesty ? hity.slice() : hity.slice().reverse();
-  const h = poradi.map((x, i) => [x, i]).sort((a, b) => (b[0].skore || 0) - (a[0].skore || 0) || a[1] - b[1]).map((x) => x[0]).slice(0, MAX);
-  console.log('\n## ' + jm + ' — ' + hity.length + ' nálezů' + (hity.length > MAX ? ' (ukázáno ' + MAX + ': nejvíc pojmů, pak nejnovější)' : ''));
-  for (const x of h) console.log(' ' + x.stav + ' ' + x.kde + (x.h ? '  [' + x.h + ']' : '') + '\n      ' + x.radek);
+  const g = new Map();
+  hity.forEach((x, i) => {
+    const soubor = x.kde.replace(/:\d+$/, '');
+    const k = soubor + '#' + x.h;
+    const datum = (DATUM.exec(x.h) || DATUM.exec(soubor) || [])[1] || '';
+    const zaz = /^RUNAR_DECISIONS/.test(soubor) ? ((/^(\d{4}-\d{2}-\d{2}) \((\d+)\)/.exec(x.h) || [])[0] || '') : '';
+    const pozice = podleCesty ? -i : i;   // laby a zdroje: pod() řadí od nejnovější; kánon roste na konec souboru
+    const s = g.get(k);
+    if (!s) g.set(k, { jm, soubor, h: x.h, nej: x, n: 1, datum, pozice, zrus: zaruseno(zaz), stav: x.stav });
+    else { s.n++; if ((x.skore || 0) > (s.nej.skore || 0)) s.nej = x; if (x.stav.trim() && !s.stav.trim()) s.stav = x.stav; }
+  });
+  skupiny.push([jm, [...g.values()], hity.length]);
 }
-// Tvoje slova: rejstřík ownerových zpráv (dočte nové přepisy, ~1 s). Selže-li, řekne to — ticho by znamenalo „owner nic neřekl“.
+function zaruseno(zaz) { return zaz && zruseno[zaz] ? '⚠ ZRUŠENO → ' + zruseno[zaz] + ' ' : ''; }
+const radkaSkupiny = (s) => ' ' + s.stav + ' ' + s.zrus + s.nej.kde + (s.h ? '  [' + s.h.slice(0, 100) + ']' : '') + (s.n > 1 ? '  (+' + (s.n - 1) + ' ř.)' : '')
+  + '\n      ' + s.nej.radek.slice(0, 160);
+const poradi = (a, b) => (b.nej.skore || 0) - (a.nej.skore || 0) || (b.datum || '').localeCompare(a.datum || '') || PRIORITA(a.jm) - PRIORITA(b.jm) || b.pozice - a.pozice;
+// Tvoje slova (rejstřík ownerových zpráv) — do nejlepších nálezů i do vlastní vrstvy
+let owner = [], ownerChyba = '';
 if (!argv.includes('--bez-konverzaci')) {
-  try {
-    const o = require('./rejstrik_ownera.js').hledejOwner(pojmy);
-    if (o.length) {
-      celkem += o.length;
-      console.log('\n## tvoje slova (owner v přepisech CODE i Cowork, i vložené texty) — ' + o.length + ' zpráv' + (o.length > MAX ? ' (ukázáno ' + MAX + ': nejvíc pojmů, pak nejnovější)' : ''));
-      for (const x of o.slice(0, MAX)) console.log('    ' + (x.cas || '?').slice(0, 16).replace('T', ' ') + ' · ' + x.zdroj + ' ' + x.sid
-        + (x.delka > 2000 ? ' · dlouhá zpráva (' + x.delka + ' znaků) — celá: najdi_v_konverzacich.js' : '') + '\n      …' + x.ukazka + '…');
-    }
-  } catch (e) { console.log('\n(tvoje slova nenačtena: ' + String(e.message).slice(0, 120) + ' — zkus node scripts/utils/najdi_v_konverzacich.js)'); }
+  try { owner = require('./rejstrik_ownera.js').hledejOwner(HLEDANE, { koncepty: KONCEPTY }); } catch (e) { ownerChyba = String(e.message).slice(0, 120); }
 }
-if (!argv.includes('--bez-db')) {
+const ownerSk = owner.map((x, i) => ({ jm: 'tvoje slova', soubor: 'přepis ' + x.zdroj + ' ' + x.sid, h: '', datum: (x.cas || '').slice(0, 10), pozice: -i, zrus: '', stav: '  ',
+  n: 1, nej: { skore: x.skore, kde: (x.cas || '?').slice(0, 16).replace('T', ' ') + ' · ' + x.zdroj + ' ' + x.sid + ' · tvoje slova'
+    + (x.delka > 2000 ? ' (dlouhá, ' + x.delka + ' znaků — celá: najdi_v_konverzacich.js)' : ''), radek: '…' + x.ukazka + '…' } }));
+const vse = [].concat(...skupiny.map((s) => s[1]), ownerSk).sort(poradi);
+const TOP = STRUCNE ? 8 : MAX;
+if (ROZSIRENO.length) console.log('(hledáno i jako: ' + ROZSIRENO.join(' · ') + ' — synonyma ze scripts/utils/pojmy.json)');
+if (vse.length) {
+  console.log('\n## NEJLEPŠÍ NÁLEZY napříč vším (' + vse.length + ' míst; víc pojmů → novější → kánon před laby) — čti jen tu sekci (soubor:řádek)');
+  for (const s of vse.slice(0, TOP)) console.log(radkaSkupiny(s));
+}
+if (!STRUCNE) {
+  console.log('\n## PODLE VRSTEV (počet; 3 nejlepší místa — celé po řádcích: --vse)');
+  for (const [jm, sk, n] of skupiny) {
+    const t = sk.slice().sort(poradi);
+    console.log('\n# ' + jm + ' — ' + n + ' ř. v ' + sk.length + ' místech');
+    for (const s of (argv.includes('--vse') ? t.slice(0, MAX) : t.slice(0, 3))) console.log(radkaSkupiny(s));
+  }
+  if (owner.length) {
+    celkem += owner.length;
+    console.log('\n# tvoje slova (owner v přepisech CODE i Cowork, i vložené texty) — ' + owner.length + ' zpráv');
+    for (const s of ownerSk.slice().sort(poradi).slice(0, argv.includes('--vse') ? MAX : 3)) console.log(radkaSkupiny(s));
+  }
+}
+if (ownerChyba) console.log('\n(tvoje slova nenačtena: ' + ownerChyba + ' — zkus node scripts/utils/najdi_v_konverzacich.js)');
+if (!argv.includes('--bez-db') && !STRUCNE) {
   try {
-    const kde = pojmy.map((p) => "message ilike '%" + p.replace(/'/g, "''") + "%' or notes ilike '%" + p.replace(/'/g, "''") + "%'").join(' or ');
+    const kde = HLEDANE.map((p) => "message ilike '%" + p.replace(/'/g, "''") + "%' or notes ilike '%" + p.replace(/'/g, "''") + "%'").join(' or ');
     const sql = 'select left(id::text, 8) as id, created_at::date as den, status, left(coalesce(notes, \'\'), 160) as notes, left(message, 120) as message from bug_reports where '
       + kde + ' order by created_at desc limit ' + MAX;
     const src = cp.execSync('supabase db query --linked "' + sql.replace(/"/g, '\\"') + '"', { cwd: REPO, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });

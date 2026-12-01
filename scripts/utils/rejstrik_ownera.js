@@ -67,12 +67,13 @@ function aktualizuj(opt = {}) {
 // pojmy: pole slov; nález = zpráva s aspoň jedním pojmem. Řazení: víc různých pojmů napřed, pak novější. Ukázka kolem prvního výskytu.
 function hledejOwner(pojmy, opt = {}) {
   const { rej } = opt.rej ? { rej: opt.rej } : aktualizuj(opt);
-  const q = pojmy.map((p) => K.norm(p)).filter(Boolean);
+  // opt.koncepty (uz_vime.js, synonyma z pojmy.json): skóre = počet RŮZNÝCH pojmů, synonyma téhož pojmu se nesčítají
+  const koncepty = (opt.koncepty || pojmy.map((p) => [p])).map((k) => k.map((p) => K.norm(p)).filter(Boolean)).filter((k) => k.length);
   const out = [];
   for (const z of Object.values(rej.soubory)) {
     for (const x of z.zpravy) {
       const n = K.norm(x.t);
-      const shod = q.filter((p) => n.includes(p));
+      const shod = koncepty.map((k) => k.find((p) => n.includes(p))).filter(Boolean);
       if (!shod.length) continue;
       const i = n.indexOf(shod[0]);
       const ukazka = x.t.slice(Math.max(0, i - 140), i + shod[0].length + 220).replace(/\s+/g, ' ').trim();
