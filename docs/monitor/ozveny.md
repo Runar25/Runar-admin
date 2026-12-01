@@ -444,3 +444,86 @@ Bez varování.
 
 Bez varování.
 <!-- do: 2026-11-18 09:51:55.101565+00 -->
+
+## 2026-11-19 · čtení po 2026-11-18 09:51 → 2026-11-19 16:02
+
+Čtení 3 · Asků 2 · modely: gpt-6-sol 5
+
+| vstup → výstup | vše | sol | opus | poznámka |
+|---|---|---|---|---|
+| ⚠ obraz opsán (≥ 4 slova za sebou) | 2/3 | 2/3 | — | věta 1: 2 |
+| význam z hlavičky doslova v textu (definiční věta, záměr) | 2/3 | 2/3 | — | věta 1: 1 · posl.: 1 |
+| sloveso z losu hned za jménem runy (záměr, v5.01) | 2/2 | 2/2 | — | věta 2: 1 · 3: 1 · is the rune of 1, signifies 1 |
+| nejčastější sloveso po jménu runy (er) | 1/1 | 1/1 | — | er 1 |
+| podoba oblasti opsaná (≥ 3 slova) | 2/2 | 2/2 | — | „care given and“ · „sem koma á eftir“ věta 3: 2 |
+| otázka runy z Kolekce opsaná (≥ 3 slova) | 0/2 | 0/2 | — |   |
+| pokyn úhlu opsaný (≥ 4 slova) | 0/3 | 0/3 | — |  |
+| pokyn konce opsaný (≥ 4 slova) | 0/3 | 0/3 | — |  |
+| Ask: slova otázky zopakovaná | 0/2 | 0/2 | — |  |
+| Ask: „drawn“ (runa tažená / netažená) | 0/2 | 0/2 | — |  |
+| Ask: „the rune / reading does not say“ | 1/2 | 1/2 | — |  |
+| Ask: „leaves … open“ | 1/2 | 1/2 | — |  |
+| Ask: „not a promise / verdict / sign“ | 0/2 | 0/2 | — |  |
+| Ask: „…, or not“ | 0/2 | 0/2 | — |  |
+
+**Odkud se to bere** (vstup čtení / text čtení / pevný text promptu podle živých builderů):
+- Ask „the rune / reading does not say“ 1× — v promptu slova „say“: „If the seeker says they do not understand, or asks for it…“ · „HOW YOU SPEAK › …abstract, mystical-sounding lines that say nothing plain — if it cannot be…“ (+1)
+- Ask „leaves … open“ 1× — v promptu není → zvyk modelu (nebo vstup, který monitor nezná)
+
+**⚠ Upozornit ownera:** obraz opsán (≥ 4 slova za sebou) 2/3 · obraz opsán (≥ 4 slova za sebou) (sol) 2/3
+<!-- do: 2026-11-19 16:02:59.819167+00 -->
+
+## 2026-11-24 · čtení po 2026-11-19 16:02 → 2026-11-24 13:35
+
+Čtení 6 · Asků 7 · modely: gpt-6-sol 13
+
+| vstup → výstup | vše | sol | opus | poznámka |
+|---|---|---|---|---|
+| obraz opsán (≥ 4 slova za sebou) | 2/6 | 2/6 | — | věta 1: 1 · 2: 1 |
+| význam z hlavičky doslova v textu (definiční věta, záměr) | 5/6 | 5/6 | — | věta 2: 3 · 3: 2 |
+| sloveso z losu hned za jménem runy (záměr, v5.01) | 6/6 | 6/6 | — | věta 2: 4 · 3: 2 · signifies 1, symbolizes 2, embodies 1, represents 2 |
+| nejčastější sloveso po jménu runy (—) | — | — | — |  |
+| podoba oblasti opsaná (≥ 3 slova) | 1/5 | 1/5 | — | „will to continue“ věta posl.: 1 |
+| otázka runy z Kolekce opsaná (≥ 3 slova) | 1/5 | 1/5 | — | „what is changing“ věta posl.: 1 |
+| pokyn úhlu opsaný (≥ 4 slova) | 1/6 | 1/6 | — | věta 1: 1 |
+| pokyn konce opsaný (≥ 4 slova) | 0/6 | 0/6 | — |  |
+| Ask: slova otázky zopakovaná | 2/7 | 2/7 | — | „the loose stones“ · „you may be“ |
+| Ask: „drawn“ (runa tažená / netažená) | 0/7 | 0/7 | — |  |
+| Ask: „the rune / reading does not say“ | 0/7 | 0/7 | — |  |
+| Ask: „leaves … open“ | 0/7 | 0/7 | — |  |
+| Ask: „not a promise / verdict / sign“ | 1/7 | 1/7 | — |  |
+| Ask: „…, or not“ | 0/7 | 0/7 | — |  |
+
+**Odkud se to bere** (vstup čtení / text čtení / pevný text promptu podle živých builderů):
+- Ask „not a promise / verdict / sign“ 1× — v promptu není → zvyk modelu (nebo vstup, který monitor nezná)
+
+Bez varování.
+<!-- do: 2026-11-24 13:35:14.225395+00 -->
+
+## 2026-12-01 · čtení po 2026-11-24 13:35 → 2026-12-01 12:42
+
+Čtení 7 · Asků 7 · modely: gpt-6-sol 14
+
+| vstup → výstup | vše | sol | opus | poznámka |
+|---|---|---|---|---|
+| ⚠ obraz opsán (≥ 4 slova za sebou) | 5/7 | 5/7 | — | věta 1: 3 · 2: 2 |
+| význam z hlavičky doslova v textu (definiční věta, záměr) | 6/7 | 6/7 | — | věta 2: 2 · 3: 2 · posl.: 2 |
+| sloveso z losu hned za jménem runy (záměr, v5.01) | 7/7 | 7/7 | — | věta 2: 4 · 3: 3 · stands for 4, signifies 1, is the rune of 1, symbolizes 1 |
+| nejčastější sloveso po jménu runy (—) | — | — | — |  |
+| podoba oblasti opsaná (≥ 3 slova) | 0/1 | 0/1 | — |   |
+| ⚠ otázka runy z Kolekce opsaná (≥ 3 slova) | 2/3 | 2/3 | — | „is not ready to open“ · „you can no longer“ věta posl.: 2 |
+| pokyn úhlu opsaný (≥ 4 slova) | 0/7 | 0/7 | — |  |
+| pokyn konce opsaný (≥ 4 slova) | 0/7 | 0/7 | — |  |
+| Ask: slova otázky zopakovaná | 1/7 | 1/7 | — | „worn inner wall“ |
+| Ask: „drawn“ (runa tažená / netažená) | 0/7 | 0/7 | — |  |
+| Ask: „the rune / reading does not say“ | 0/7 | 0/7 | — |  |
+| Ask: „leaves … open“ | 1/7 | 1/7 | — |  |
+| Ask: „not a promise / verdict / sign“ | 1/7 | 1/7 | — |  |
+| Ask: „…, or not“ | 0/7 | 0/7 | — |  |
+
+**Odkud se to bere** (vstup čtení / text čtení / pevný text promptu podle živých builderů):
+- Ask „leaves … open“ 1× — v promptu není → zvyk modelu (nebo vstup, který monitor nezná)
+- Ask „not a promise / verdict / sign“ 1× — v promptu není → zvyk modelu (nebo vstup, který monitor nezná)
+
+**⚠ Upozornit ownera:** obraz opsán (≥ 4 slova za sebou) 5/7 · obraz opsán (≥ 4 slova za sebou) (sol) 5/7 · otázka runy z Kolekce opsaná (≥ 3 slova) 2/3 · otázka runy z Kolekce opsaná (≥ 3 slova) (sol) 2/3
+<!-- do: 2026-12-01 12:42:49.528693+00 -->

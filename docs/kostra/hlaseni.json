@@ -1,0 +1,2291 @@
+{
+ "_co": "Hlášení z appky → vada z registru (docs/kostra/kostra.json, VDxx) nebo „mimo“ (UI, chyba appky, chvála…). JEDINÉ místo této vazby. Bez textů a jmen (repo je veřejné): jen id8, datum, verze appky. Roztříděno jednou 2026-12-01 (CODE-read, 350 hlášení, owner „1. ano“); nová hlášení sem zapisuje node scripts/nacti_cteni.js --hotovo/--backlog <id8> … --vada <VDxx|mimo:…>.",
+ "hlaseni": [
+  {
+   "id": "d52e38ca",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "e957e255",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "islandština"
+  },
+  {
+   "id": "db08ad9c",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "UI"
+  },
+  {
+   "id": "c79e05d1",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "islandština"
+  },
+  {
+   "id": "cea6d2dd",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "8c693946",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "cd85e4ed",
+   "datum": "2026-07-13",
+   "verze": "v149",
+   "mimo": "UI"
+  },
+  {
+   "id": "39ecfad2",
+   "datum": "2026-07-13",
+   "verze": "v149",
+   "mimo": "UI"
+  },
+  {
+   "id": "31369ddc",
+   "datum": "2026-07-13",
+   "verze": "v151",
+   "mimo": "jiné"
+  },
+  {
+   "id": "a1f36aaa",
+   "datum": "2026-07-13",
+   "verze": "v151",
+   "mimo": "jiné"
+  },
+  {
+   "id": "80f0d0f8",
+   "datum": "2026-07-13",
+   "verze": "v167",
+   "vady": [
+    "VD38"
+   ]
+  },
+  {
+   "id": "13046f0f",
+   "datum": "2026-07-13",
+   "verze": "v167",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "88393c5c",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "islandština"
+  },
+  {
+   "id": "ddfb7d1f",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "islandština"
+  },
+  {
+   "id": "18770b40",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "1bd560ee",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "2dfcd94c",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "05811b00",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "UI"
+  },
+  {
+   "id": "51208f96",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "islandština"
+  },
+  {
+   "id": "25ea03ec",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "00c37ebf",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "islandština"
+  },
+  {
+   "id": "8f77ecf4",
+   "datum": "2026-07-13",
+   "verze": "v167",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "8303d095",
+   "datum": "2026-07-13",
+   "verze": "v167",
+   "mimo": "UI"
+  },
+  {
+   "id": "53a38982",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "islandština"
+  },
+  {
+   "id": "ca8b8e8f",
+   "datum": "2026-07-13",
+   "verze": "v149",
+   "mimo": "islandština"
+  },
+  {
+   "id": "1b0cb430",
+   "datum": "2026-07-13",
+   "verze": "v149",
+   "mimo": "islandština"
+  },
+  {
+   "id": "42527570",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "a3adaadf",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "islandština"
+  },
+  {
+   "id": "81201600",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "islandština"
+  },
+  {
+   "id": "a30c3f67",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "islandština"
+  },
+  {
+   "id": "f99b033e",
+   "datum": "2026-07-13",
+   "verze": "v109",
+   "mimo": "islandština"
+  },
+  {
+   "id": "96285791",
+   "datum": "2026-07-13",
+   "verze": "v171",
+   "mimo": "UI"
+  },
+  {
+   "id": "a5e9df72",
+   "datum": "2026-07-14",
+   "verze": "v183",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "9c64314a",
+   "datum": "2026-07-14",
+   "verze": "v183",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "bb768e30",
+   "datum": "2026-07-15",
+   "verze": "v192",
+   "mimo": "UI"
+  },
+  {
+   "id": "4e57cbfe",
+   "datum": "2026-07-15",
+   "verze": "v192",
+   "mimo": "islandština"
+  },
+  {
+   "id": "ecd75db5",
+   "datum": "2026-07-15",
+   "verze": "v192",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "e16b604b",
+   "datum": "2026-07-15",
+   "verze": "v192",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "0a8294b6",
+   "datum": "2026-07-17",
+   "verze": "v207",
+   "mimo": "islandština"
+  },
+  {
+   "id": "ff968415",
+   "datum": "2026-07-17",
+   "verze": "v207",
+   "mimo": "islandština"
+  },
+  {
+   "id": "9ba3d4df",
+   "datum": "2026-07-17",
+   "verze": "v207",
+   "mimo": "islandština"
+  },
+  {
+   "id": "27309a80",
+   "datum": "2026-07-17",
+   "verze": "v207",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "38c0ec2b",
+   "datum": "2026-07-20",
+   "verze": "v235",
+   "vady": [
+    "VD38"
+   ]
+  },
+  {
+   "id": "661847a8",
+   "datum": "2026-07-20",
+   "verze": "v235",
+   "mimo": "UI"
+  },
+  {
+   "id": "6329e8e6",
+   "datum": "2026-07-20",
+   "verze": "v235",
+   "mimo": "UI"
+  },
+  {
+   "id": "ca40aa9a",
+   "datum": "2026-07-20",
+   "verze": "v235",
+   "vady": [
+    "VD38"
+   ]
+  },
+  {
+   "id": "e69ce476",
+   "datum": "2026-07-24",
+   "verze": "v242",
+   "mimo": "islandština"
+  },
+  {
+   "id": "bc4aafc8",
+   "datum": "2026-07-30",
+   "verze": "v242",
+   "mimo": "islandština"
+  },
+  {
+   "id": "d9a6cc16",
+   "datum": "2026-08-02",
+   "verze": "v245",
+   "mimo": "islandština"
+  },
+  {
+   "id": "df98686b",
+   "datum": "2026-08-11",
+   "verze": "v295",
+   "mimo": "UI"
+  },
+  {
+   "id": "383ff28b",
+   "datum": "2026-08-12",
+   "verze": "v295",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "dfb23530",
+   "datum": "2026-08-12",
+   "verze": "v295",
+   "mimo": "UI"
+  },
+  {
+   "id": "5cbb0f3a",
+   "datum": "2026-08-13",
+   "verze": "v297",
+   "vady": [
+    "VD26"
+   ]
+  },
+  {
+   "id": "378b1bc1",
+   "datum": "2026-09-02",
+   "verze": "v359",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "97f3776d",
+   "datum": "2026-09-05",
+   "verze": "v359",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "fc41e7e9",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "eee697e1",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "mimo": "UI"
+  },
+  {
+   "id": "c8eb4119",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "vady": [
+    "VD35"
+   ]
+  },
+  {
+   "id": "379920ef",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "vady": [
+    "VD36"
+   ]
+  },
+  {
+   "id": "6217f475",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "mimo": "chvála"
+  },
+  {
+   "id": "c7a1162b",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "e5a7fba9",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "vady": [
+    "VD28"
+   ]
+  },
+  {
+   "id": "7c4225d1",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "mimo": "chvála"
+  },
+  {
+   "id": "0e9ce8c3",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "mimo": "chvála"
+  },
+  {
+   "id": "1e53f10b",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "vady": [
+    "VD25",
+    "VD29"
+   ]
+  },
+  {
+   "id": "bb4deb62",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "vady": [
+    "VD25"
+   ]
+  },
+  {
+   "id": "018fbd7c",
+   "datum": "2026-09-21",
+   "verze": "v417",
+   "vady": [
+    "VD26"
+   ]
+  },
+  {
+   "id": "e3f4cb85",
+   "datum": "2026-09-22",
+   "verze": "v420",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "11bccdeb",
+   "datum": "2026-09-22",
+   "verze": "v420",
+   "vady": [
+    "VD28"
+   ]
+  },
+  {
+   "id": "54c23c79",
+   "datum": "2026-09-22",
+   "verze": "v420",
+   "mimo": "popis runy"
+  },
+  {
+   "id": "b848c876",
+   "datum": "2026-09-22",
+   "verze": "v420",
+   "mimo": "chvála"
+  },
+  {
+   "id": "10c0223d",
+   "datum": "2026-09-22",
+   "verze": "v420",
+   "vady": [
+    "VD35"
+   ]
+  },
+  {
+   "id": "665b36b1",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD31"
+   ]
+  },
+  {
+   "id": "d85dde57",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD26"
+   ]
+  },
+  {
+   "id": "8578ae18",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "ef3768ed",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "362e463c",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "6d3ea126",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "5b633260",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "3d34eed2",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD31"
+   ]
+  },
+  {
+   "id": "9c954a18",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "bb048b3f",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "6fc381c2",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "6e820d72",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "UI"
+  },
+  {
+   "id": "edf05023",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD25"
+   ]
+  },
+  {
+   "id": "d509c9de",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD04"
+   ]
+  },
+  {
+   "id": "7a6b9901",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "popis runy"
+  },
+  {
+   "id": "d3648fb8",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD04",
+    "VD30"
+   ]
+  },
+  {
+   "id": "58571ca4",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "83e6549b",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "8ac2a5ea",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "edb8be15",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD32"
+   ]
+  },
+  {
+   "id": "5acd632e",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "vady": [
+    "VD26"
+   ]
+  },
+  {
+   "id": "b8c7d01f",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "jiné"
+  },
+  {
+   "id": "264592ff",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "45582f3b",
+   "datum": "2026-09-22",
+   "verze": "v421",
+   "mimo": "chvála"
+  },
+  {
+   "id": "b4dd05a7",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD32",
+    "VD35"
+   ]
+  },
+  {
+   "id": "bed10ca0",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "chvála"
+  },
+  {
+   "id": "124a435d",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "návrh"
+  },
+  {
+   "id": "a160dbf3",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "14d64eb2",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "UI"
+  },
+  {
+   "id": "799080f7",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD27"
+   ]
+  },
+  {
+   "id": "bba65804",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "chvála"
+  },
+  {
+   "id": "2b54e2e1",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "chvála"
+  },
+  {
+   "id": "b560195d",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "chvála"
+  },
+  {
+   "id": "88a1ff5b",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "UI"
+  },
+  {
+   "id": "c42ddb51",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD34"
+   ]
+  },
+  {
+   "id": "c7c015b2",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "300c806c",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "návrh"
+  },
+  {
+   "id": "7dc40b28",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD25",
+    "VD30"
+   ]
+  },
+  {
+   "id": "c534cc24",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "3cbd73fe",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "98301204",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "chvála"
+  },
+  {
+   "id": "93a13df7",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "0bd09308",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD35"
+   ]
+  },
+  {
+   "id": "c59c87f3",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "vady": [
+    "VD27"
+   ]
+  },
+  {
+   "id": "339b339a",
+   "datum": "2026-09-23",
+   "verze": "v425",
+   "mimo": "UI"
+  },
+  {
+   "id": "1d8dc2e7",
+   "datum": "2026-09-23",
+   "verze": "v427",
+   "vady": [
+    "VD27"
+   ]
+  },
+  {
+   "id": "e3a5964a",
+   "datum": "2026-09-24",
+   "verze": "v438",
+   "mimo": "chvála"
+  },
+  {
+   "id": "c7d7779c",
+   "datum": "2026-09-24",
+   "verze": "v438",
+   "vady": [
+    "VD15"
+   ]
+  },
+  {
+   "id": "ca4d1723",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "vady": [
+    "VD15"
+   ]
+  },
+  {
+   "id": "603be1c8",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "mimo": "UI"
+  },
+  {
+   "id": "5fb7da3a",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "vady": [
+    "VD04"
+   ]
+  },
+  {
+   "id": "446d0947",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "vady": [
+    "VD04"
+   ]
+  },
+  {
+   "id": "fc08d88e",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "vady": [
+    "VD36"
+   ]
+  },
+  {
+   "id": "aa1a1681",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "ce6786d1",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "mimo": "chvála"
+  },
+  {
+   "id": "26a98bc6",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "mimo": "chvála"
+  },
+  {
+   "id": "048ffd4c",
+   "datum": "2026-09-25",
+   "verze": "v452",
+   "vady": [
+    "VD23"
+   ]
+  },
+  {
+   "id": "33a91704",
+   "datum": "2026-09-25",
+   "verze": "v458",
+   "vady": [
+    "VD35"
+   ]
+  },
+  {
+   "id": "55b2ce63",
+   "datum": "2026-09-26",
+   "verze": "v467",
+   "vady": [
+    "VD35"
+   ]
+  },
+  {
+   "id": "0d859fdc",
+   "datum": "2026-09-26",
+   "verze": "v467",
+   "mimo": "jiné"
+  },
+  {
+   "id": "1bbb43bd",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "mimo": "UI"
+  },
+  {
+   "id": "1493e28e",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "mimo": "UI"
+  },
+  {
+   "id": "978e6a83",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "mimo": "chvála"
+  },
+  {
+   "id": "39a1480e",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "mimo": "chvála"
+  },
+  {
+   "id": "fcf38a4c",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "mimo": "chvála"
+  },
+  {
+   "id": "db446800",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "66b22f1a",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "mimo": "chvála"
+  },
+  {
+   "id": "73a417be",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "vady": [
+    "VD36"
+   ]
+  },
+  {
+   "id": "45bfd2e6",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "mimo": "chvála"
+  },
+  {
+   "id": "573b298d",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "5e7114f9",
+   "datum": "2026-09-28",
+   "verze": "v488",
+   "vady": [
+    "VD26"
+   ]
+  },
+  {
+   "id": "d2162fdb",
+   "datum": "2026-09-29",
+   "verze": "v497",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "4d04513d",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "chvála"
+  },
+  {
+   "id": "e13298b2",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "ff99fe02",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "UI"
+  },
+  {
+   "id": "0bc399af",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "chvála"
+  },
+  {
+   "id": "e1862f99",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "chvála"
+  },
+  {
+   "id": "1ef17b1d",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "chvála"
+  },
+  {
+   "id": "5bc6e365",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "90c88a68",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "f0cc8d3a",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "UI"
+  },
+  {
+   "id": "1bb2bd73",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "UI"
+  },
+  {
+   "id": "d3043601",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "UI"
+  },
+  {
+   "id": "8062a082",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "UI"
+  },
+  {
+   "id": "48b3942c",
+   "datum": "2026-09-29",
+   "verze": "v498",
+   "mimo": "UI"
+  },
+  {
+   "id": "c0088ba3",
+   "datum": "2026-09-29",
+   "verze": "v499",
+   "mimo": "spready"
+  },
+  {
+   "id": "c64a4baa",
+   "datum": "2026-09-29",
+   "verze": "v499",
+   "mimo": "spready"
+  },
+  {
+   "id": "53bfb5a2",
+   "datum": "2026-09-29",
+   "verze": "v499",
+   "mimo": "spready"
+  },
+  {
+   "id": "09947032",
+   "datum": "2026-09-30",
+   "verze": "v425",
+   "mimo": "chvála"
+  },
+  {
+   "id": "745594bb",
+   "datum": "2026-09-30",
+   "verze": "v425",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "08abed87",
+   "datum": "2026-10-01",
+   "verze": "v518",
+   "mimo": "UI"
+  },
+  {
+   "id": "e8112e34",
+   "datum": "2026-10-01",
+   "verze": "v518",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "c541a02f",
+   "datum": "2026-10-01",
+   "verze": "v518",
+   "vady": [
+    "VD23",
+    "VD33"
+   ]
+  },
+  {
+   "id": "354707cf",
+   "datum": "2026-10-01",
+   "verze": "v518",
+   "vady": [
+    "VD33"
+   ]
+  },
+  {
+   "id": "585df9d3",
+   "datum": "2026-10-01",
+   "verze": "v518",
+   "mimo": "nejasné"
+  },
+  {
+   "id": "242511d8",
+   "datum": "2026-10-01",
+   "verze": "v518",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "98096408",
+   "datum": "2026-10-01",
+   "verze": "v518",
+   "mimo": "chvála"
+  },
+  {
+   "id": "98e30f16",
+   "datum": "2026-10-01",
+   "verze": "v518",
+   "vady": [
+    "VD02"
+   ]
+  },
+  {
+   "id": "9cf387a8",
+   "datum": "2026-10-02",
+   "verze": "v518",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "f96800b3",
+   "datum": "2026-10-02",
+   "verze": "v518",
+   "mimo": "UI"
+  },
+  {
+   "id": "3cb74a05",
+   "datum": "2026-10-02",
+   "verze": "v518",
+   "mimo": "UI"
+  },
+  {
+   "id": "617ef40e",
+   "datum": "2026-10-02",
+   "verze": "v518",
+   "vady": [
+    "VD02",
+    "VD30"
+   ]
+  },
+  {
+   "id": "2b53289b",
+   "datum": "2026-10-02",
+   "verze": "v518",
+   "mimo": "chvála"
+  },
+  {
+   "id": "b3f8657e",
+   "datum": "2026-10-02",
+   "verze": "v518",
+   "vady": [
+    "VD33"
+   ]
+  },
+  {
+   "id": "0d47c6a0",
+   "datum": "2026-10-03",
+   "verze": "v527",
+   "mimo": "chvála"
+  },
+  {
+   "id": "bf70c5d9",
+   "datum": "2026-10-03",
+   "verze": "v527",
+   "mimo": "chvála"
+  },
+  {
+   "id": "54481a0b",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "4d42311e",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "2fba43cb",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "5a8fd17e",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "vady": [
+    "VD34"
+   ]
+  },
+  {
+   "id": "1adc74b3",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "5d2a6509",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "cc4fbe32",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "vady": [
+    "VD34"
+   ]
+  },
+  {
+   "id": "c2e78424",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "4eb4383a",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "model"
+  },
+  {
+   "id": "28298ae3",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "vady": [
+    "VD25",
+    "VD30"
+   ]
+  },
+  {
+   "id": "67516711",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "4909ac3e",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "62b4dca7",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "d6513c2b",
+   "datum": "2026-10-03",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "82cf782b",
+   "datum": "2026-10-04",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "4b3887a7",
+   "datum": "2026-10-04",
+   "verze": "v533",
+   "mimo": "model"
+  },
+  {
+   "id": "2d588710",
+   "datum": "2026-10-04",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "60a54ab4",
+   "datum": "2026-10-04",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "2a7ad9c7",
+   "datum": "2026-10-04",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "c382a62d",
+   "datum": "2026-10-04",
+   "verze": "v533",
+   "mimo": "chvála"
+  },
+  {
+   "id": "6528340c",
+   "datum": "2026-10-04",
+   "verze": "v534",
+   "mimo": "chvála"
+  },
+  {
+   "id": "b8755a9d",
+   "datum": "2026-10-04",
+   "verze": "v534",
+   "mimo": "chvála"
+  },
+  {
+   "id": "f0a97afb",
+   "datum": "2026-10-04",
+   "verze": "v534",
+   "mimo": "chvála"
+  },
+  {
+   "id": "2ebfdc5d",
+   "datum": "2026-10-04",
+   "verze": "v534",
+   "vady": [
+    "VD34"
+   ]
+  },
+  {
+   "id": "afd7b5aa",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "04f80fff",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "vady": [
+    "VD23"
+   ]
+  },
+  {
+   "id": "6e64eab7",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "vady": [
+    "VD33"
+   ]
+  },
+  {
+   "id": "5a6ae15c",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "mimo": "chvála"
+  },
+  {
+   "id": "af90ab20",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "mimo": "chvála"
+  },
+  {
+   "id": "6e6a3504",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "mimo": "chvála"
+  },
+  {
+   "id": "81748924",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "mimo": "chvála"
+  },
+  {
+   "id": "05f3cb04",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "mimo": "chvála"
+  },
+  {
+   "id": "f2921433",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "vady": [
+    "VD23"
+   ]
+  },
+  {
+   "id": "198dd0f6",
+   "datum": "2026-10-05",
+   "verze": "v538",
+   "mimo": "model"
+  },
+  {
+   "id": "dbaf8407",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "33047015",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "b9d92d70",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "vady": [
+    "VD36"
+   ]
+  },
+  {
+   "id": "44a4047c",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "mimo": "chvála"
+  },
+  {
+   "id": "40a8b255",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "vady": [
+    "VD36"
+   ]
+  },
+  {
+   "id": "4694933b",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "vady": [
+    "VD26"
+   ]
+  },
+  {
+   "id": "dc8e301a",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "vady": [
+    "VD36"
+   ]
+  },
+  {
+   "id": "c748c744",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "vady": [
+    "VD30"
+   ]
+  },
+  {
+   "id": "71d03c9b",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "mimo": "chvála"
+  },
+  {
+   "id": "496bb75d",
+   "datum": "2026-10-06",
+   "verze": "v548",
+   "vady": [
+    "VD26"
+   ]
+  },
+  {
+   "id": "656bfc4c",
+   "datum": "2026-10-06",
+   "verze": "v555",
+   "mimo": "chvála"
+  },
+  {
+   "id": "cb7dbe69",
+   "datum": "2026-10-06",
+   "verze": "v555",
+   "mimo": "dotaz"
+  },
+  {
+   "id": "96ccba91",
+   "datum": "2026-10-06",
+   "verze": "v556",
+   "mimo": "chvála"
+  },
+  {
+   "id": "20d9fd93",
+   "datum": "2026-10-06",
+   "verze": "v557",
+   "mimo": "chvála"
+  },
+  {
+   "id": "4ccbe13c",
+   "datum": "2026-10-07",
+   "verze": "v562",
+   "mimo": "chvála"
+  },
+  {
+   "id": "ad99d912",
+   "datum": "2026-10-07",
+   "verze": "v562",
+   "mimo": "chvála"
+  },
+  {
+   "id": "58dac1cc",
+   "datum": "2026-10-07",
+   "verze": "v562",
+   "vady": [
+    "VD04"
+   ]
+  },
+  {
+   "id": "e9dd12e5",
+   "datum": "2026-10-07",
+   "verze": "v562",
+   "mimo": "chvála"
+  },
+  {
+   "id": "2e6aa64d",
+   "datum": "2026-10-07",
+   "verze": "v562",
+   "mimo": "jiné"
+  },
+  {
+   "id": "e9897395",
+   "datum": "2026-10-07",
+   "verze": "v562",
+   "mimo": "UI"
+  },
+  {
+   "id": "e2b3647d",
+   "datum": "2026-10-07",
+   "verze": "v562",
+   "mimo": "dotaz"
+  },
+  {
+   "id": "4da5d566",
+   "datum": "2026-10-07",
+   "verze": "v562",
+   "mimo": "chvála"
+  },
+  {
+   "id": "9d002712",
+   "datum": "2026-10-08",
+   "verze": "v564",
+   "mimo": "chvála"
+  },
+  {
+   "id": "744028f4",
+   "datum": "2026-10-08",
+   "verze": "v564",
+   "vady": [
+    "VD37"
+   ]
+  },
+  {
+   "id": "0aeb00a5",
+   "datum": "2026-10-08",
+   "verze": "v564",
+   "vady": [
+    "VD15",
+    "VD30"
+   ]
+  },
+  {
+   "id": "5620ecf0",
+   "datum": "2026-10-08",
+   "verze": "v564",
+   "mimo": "chvála"
+  },
+  {
+   "id": "24c6c548",
+   "datum": "2026-10-08",
+   "verze": "v564",
+   "mimo": "UI"
+  },
+  {
+   "id": "b4365ead",
+   "datum": "2026-10-09",
+   "verze": "v564",
+   "mimo": "jiné"
+  },
+  {
+   "id": "83f2d16c",
+   "datum": "2026-10-09",
+   "verze": "v564",
+   "mimo": "jiné"
+  },
+  {
+   "id": "58a0c728",
+   "datum": "2026-10-09",
+   "verze": "v574",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "048c14c1",
+   "datum": "2026-10-09",
+   "verze": "v574",
+   "mimo": "jiné"
+  },
+  {
+   "id": "26cac032",
+   "datum": "2026-10-10",
+   "verze": "v578",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "588187cc",
+   "datum": "2026-10-10",
+   "verze": "v578",
+   "mimo": "UI"
+  },
+  {
+   "id": "bc1ab90e",
+   "datum": "2026-10-10",
+   "verze": "v578",
+   "mimo": "UI"
+  },
+  {
+   "id": "e9b05776",
+   "datum": "2026-10-10",
+   "verze": "v578",
+   "mimo": "UI"
+  },
+  {
+   "id": "eae3bf84",
+   "datum": "2026-10-10",
+   "verze": "v578",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "6998c9be",
+   "datum": "2026-10-10",
+   "verze": "v578",
+   "mimo": "jiné"
+  },
+  {
+   "id": "0681916e",
+   "datum": "2026-10-12",
+   "verze": "v665",
+   "mimo": "UI"
+  },
+  {
+   "id": "c68119ac",
+   "datum": "2026-10-12",
+   "verze": "v665",
+   "mimo": "UI"
+  },
+  {
+   "id": "457a5a6f",
+   "datum": "2026-10-13",
+   "verze": "v681",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "564fac2a",
+   "datum": "2026-10-13",
+   "verze": "v681",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "1e562586",
+   "datum": "2026-10-13",
+   "verze": "v681",
+   "mimo": "UI"
+  },
+  {
+   "id": "b674e012",
+   "datum": "2026-10-13",
+   "verze": "v681",
+   "mimo": "UI"
+  },
+  {
+   "id": "9370d81b",
+   "datum": "2026-10-13",
+   "verze": "v681",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "6282e405",
+   "datum": "2026-10-14",
+   "verze": "v686",
+   "mimo": "islandština"
+  },
+  {
+   "id": "7ef640b5",
+   "datum": "2026-10-15",
+   "verze": "v688",
+   "mimo": "UI"
+  },
+  {
+   "id": "daa0417e",
+   "datum": "2026-10-16",
+   "verze": "v696",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "59c64907",
+   "datum": "2026-10-16",
+   "verze": "v696",
+   "mimo": "krize"
+  },
+  {
+   "id": "972e2a7e",
+   "datum": "2026-10-16",
+   "verze": "v696",
+   "mimo": "UI"
+  },
+  {
+   "id": "ca5fab4b",
+   "datum": "2026-10-16",
+   "verze": "v696",
+   "mimo": "UI"
+  },
+  {
+   "id": "e6dfb5cf",
+   "datum": "2026-10-16",
+   "verze": "v696",
+   "mimo": "jiné"
+  },
+  {
+   "id": "3b79eac3",
+   "datum": "2026-10-19",
+   "verze": "v714",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "f35d5943",
+   "datum": "2026-10-19",
+   "verze": "v718",
+   "mimo": "islandština"
+  },
+  {
+   "id": "4910de7c",
+   "datum": "2026-10-19",
+   "verze": "v718",
+   "mimo": "UI"
+  },
+  {
+   "id": "db5e2b38",
+   "datum": "2026-10-20",
+   "verze": "v718",
+   "mimo": "UI"
+  },
+  {
+   "id": "aa0a852e",
+   "datum": "2026-10-20",
+   "verze": "v718",
+   "mimo": "islandština"
+  },
+  {
+   "id": "df67acda",
+   "datum": "2026-10-20",
+   "verze": "v731",
+   "mimo": "UI"
+  },
+  {
+   "id": "62283c8c",
+   "datum": "2026-10-20",
+   "verze": "v731",
+   "mimo": "UI"
+  },
+  {
+   "id": "bd915d60",
+   "datum": "2026-10-20",
+   "verze": "v731",
+   "mimo": "UI"
+  },
+  {
+   "id": "89e4dc3f",
+   "datum": "2026-10-20",
+   "verze": "v731",
+   "mimo": "UI"
+  },
+  {
+   "id": "0d5a0055",
+   "datum": "2026-10-20",
+   "verze": "v731",
+   "mimo": "UI"
+  },
+  {
+   "id": "116b643c",
+   "datum": "2026-10-20",
+   "verze": "v731",
+   "mimo": "UI"
+  },
+  {
+   "id": "84976d5d",
+   "datum": "2026-10-20",
+   "verze": "v731",
+   "mimo": "UI"
+  },
+  {
+   "id": "162cffe1",
+   "datum": "2026-10-21",
+   "verze": "v770",
+   "mimo": "UI"
+  },
+  {
+   "id": "c978e1cf",
+   "datum": "2026-10-22",
+   "verze": "v780",
+   "mimo": "chvála"
+  },
+  {
+   "id": "9690cf12",
+   "datum": "2026-10-22",
+   "verze": "v780",
+   "mimo": "chvála"
+  },
+  {
+   "id": "6deb9bb3",
+   "datum": "2026-10-22",
+   "verze": "v780",
+   "mimo": "UI"
+  },
+  {
+   "id": "05ea40ab",
+   "datum": "2026-10-22",
+   "verze": "v780",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "41004321",
+   "datum": "2026-10-23",
+   "verze": "v797",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "737150f1",
+   "datum": "2026-10-23",
+   "verze": "v797",
+   "mimo": "UI"
+  },
+  {
+   "id": "f9b5b7f2",
+   "datum": "2026-10-23",
+   "verze": "v797",
+   "mimo": "jiné"
+  },
+  {
+   "id": "f624f328",
+   "datum": "2026-10-23",
+   "verze": "v797",
+   "mimo": "UI"
+  },
+  {
+   "id": "c7ca6a41",
+   "datum": "2026-10-23",
+   "verze": "v797",
+   "mimo": "UI"
+  },
+  {
+   "id": "c9976b4e",
+   "datum": "2026-10-23",
+   "verze": "v797",
+   "mimo": "UI"
+  },
+  {
+   "id": "51efe091",
+   "datum": "2026-10-27",
+   "verze": "v803",
+   "mimo": "UI"
+  },
+  {
+   "id": "889be739",
+   "datum": "2026-10-27",
+   "verze": "v803",
+   "mimo": "UI"
+  },
+  {
+   "id": "5439bcc1",
+   "datum": "2026-10-27",
+   "verze": "v803",
+   "mimo": "UI"
+  },
+  {
+   "id": "36f14a03",
+   "datum": "2026-10-27",
+   "verze": "v803",
+   "mimo": "texty appky"
+  },
+  {
+   "id": "d65a6bb4",
+   "datum": "2026-10-27",
+   "verze": "v803",
+   "vady": [
+    "VD25"
+   ]
+  },
+  {
+   "id": "bf44ef3d",
+   "datum": "2026-10-27",
+   "verze": "v803",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "8b554620",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "b026bd00",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "8bc29ee1",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "fc708c38",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "e1c2ebdd",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "228c8f1c",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "85d5ea31",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "366d49e4",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "b3118792",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "5fdcca95",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "hlas"
+  },
+  {
+   "id": "025f5d2d",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "912b92ad",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "01fc1c13",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "8a6f3ff6",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "47b63e3f",
+   "datum": "2026-10-28",
+   "verze": "v817",
+   "mimo": "UI"
+  },
+  {
+   "id": "17245e7e",
+   "datum": "2026-10-29",
+   "verze": "v828",
+   "mimo": "návrh"
+  },
+  {
+   "id": "d8358547",
+   "datum": "2026-10-29",
+   "verze": "v828",
+   "mimo": "UI"
+  },
+  {
+   "id": "85aa90bf",
+   "datum": "2026-10-29",
+   "verze": "v828",
+   "mimo": "návrh"
+  },
+  {
+   "id": "e98e5e68",
+   "datum": "2026-10-29",
+   "verze": "v828",
+   "mimo": "UI"
+  },
+  {
+   "id": "9c7d57f1",
+   "datum": "2026-10-29",
+   "verze": "v828",
+   "mimo": "hlas"
+  },
+  {
+   "id": "63278a3a",
+   "datum": "2026-10-29",
+   "verze": "v828",
+   "mimo": "hlas"
+  },
+  {
+   "id": "e38ccdc8",
+   "datum": "2026-10-30",
+   "verze": "v840",
+   "mimo": "UI"
+  },
+  {
+   "id": "be8d2237",
+   "datum": "2026-10-30",
+   "verze": "v840",
+   "mimo": "UI"
+  },
+  {
+   "id": "bc222bc2",
+   "datum": "2026-11-03",
+   "verze": "v861",
+   "mimo": "chvála"
+  },
+  {
+   "id": "9ae64c17",
+   "datum": "2026-11-03",
+   "verze": "v861",
+   "vady": [
+    "VD34"
+   ]
+  },
+  {
+   "id": "037966b4",
+   "datum": "2026-11-10",
+   "verze": "v863",
+   "mimo": "chvála"
+  },
+  {
+   "id": "b38f37e7",
+   "datum": "2026-11-16",
+   "verze": "v875",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "66f64c6b",
+   "datum": "2026-11-16",
+   "verze": "v875",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "64005ae3",
+   "datum": "2026-11-16",
+   "verze": "v875",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "b0f39156",
+   "datum": "2026-11-17",
+   "verze": "v878",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "7ba9af13",
+   "datum": "2026-11-17",
+   "verze": "v878",
+   "mimo": "jiné"
+  },
+  {
+   "id": "7fc812f4",
+   "datum": "2026-11-17",
+   "verze": "v878",
+   "mimo": "islandština"
+  },
+  {
+   "id": "db02d0e0",
+   "datum": "2026-11-18",
+   "verze": "v882",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "d9df437e",
+   "datum": "2026-11-18",
+   "verze": "v882",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "fe7a3143",
+   "datum": "2026-11-18",
+   "verze": "v882",
+   "mimo": "UI"
+  },
+  {
+   "id": "6c8f52d0",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "852ccc73",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "vady": [
+    "VD01"
+   ]
+  },
+  {
+   "id": "fe581227",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "vady": [
+    "VD23",
+    "VD31"
+   ]
+  },
+  {
+   "id": "f05b7671",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "3ab178d9",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "mimo": "islandština"
+  },
+  {
+   "id": "5006ae34",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "fa9cb3e2",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "mimo": "hlas"
+  },
+  {
+   "id": "0c56a131",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "mimo": "UI"
+  },
+  {
+   "id": "065a5205",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "mimo": "UI"
+  },
+  {
+   "id": "872bef97",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "cefeec76",
+   "datum": "2026-11-19",
+   "verze": "v885",
+   "vady": [
+    "VD29",
+    "VD31",
+    "VD23",
+    "VD33",
+    "VD30"
+   ]
+  },
+  {
+   "id": "d1dce7ef",
+   "datum": "2026-11-21",
+   "verze": "v895",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "fa0d9c40",
+   "datum": "2026-11-21",
+   "verze": "v895",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "a18699b4",
+   "datum": "2026-11-21",
+   "verze": "v895",
+   "mimo": "jiné"
+  },
+  {
+   "id": "af3970a4",
+   "datum": "2026-11-24",
+   "verze": "v903",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "426570dc",
+   "datum": "2026-11-24",
+   "verze": "v903",
+   "vady": [
+    "VD02"
+   ]
+  },
+  {
+   "id": "5b0c7375",
+   "datum": "2026-11-25",
+   "verze": "v903",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "519f6d22",
+   "datum": "2026-11-25",
+   "verze": "v903",
+   "mimo": "chvála"
+  },
+  {
+   "id": "fa6b02e7",
+   "datum": "2026-11-27",
+   "verze": "v904",
+   "mimo": "runa dne"
+  },
+  {
+   "id": "12967a15",
+   "datum": "2026-11-29",
+   "verze": "v906",
+   "mimo": "islandština"
+  },
+  {
+   "id": "8a22120d",
+   "datum": "2026-12-01",
+   "verze": "v906",
+   "vady": [
+    "VD23",
+    "VD24"
+   ]
+  },
+  {
+   "id": "4c83224d",
+   "datum": "2026-12-01",
+   "verze": "v906",
+   "vady": [
+    "VD23"
+   ]
+  },
+  {
+   "id": "e1d7fd32",
+   "datum": "2026-12-01",
+   "verze": "v906",
+   "vady": [
+    "VD24"
+   ]
+  }
+ ]
+}

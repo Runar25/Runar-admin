@@ -120,40 +120,96 @@
    ],
    "vady": [
     {
+     "id": "VD01",
+     "kde": "kombinace",
      "t": "pant, dveře chléva",
      "pricina": "úhel [3] „stays fixed“ u obrazu bez pevné věci → model si věc vyrobí",
      "doklad": "DECISIONS 2026-11-19 (1)",
-     "stav": "vyřešeno: úhel [3] mimo los"
+     "stav": "vyřešeno: úhel [3] mimo los",
+     "od": "2026-11-19"
     },
     {
+     "id": "VD02",
+     "kde": "banka",
      "t": "převyprávění celého obrazu (71 % slov obrazu)",
      "pricina": "dlouhý obraz z banky",
      "doklad": "docs/eval/2026-11-09-v2-vyklad-z-v3/README.md oddíl 5",
      "stav": "otevřené"
     },
     {
+     "id": "VD03",
+     "kde": "banka",
      "t": "oheň a krb místo dnešní scény",
      "pricina": "z obrazu chybí slovo, které drží dobu; model doplní z runy",
      "doklad": "pokus P02",
      "stav": "poučení"
     },
     {
+     "id": "VD04",
+     "kde": "pokyn",
      "t": "šeď a počasí v každé scéně (8/9)",
      "pricina": "věta „The image must be sensory…“",
      "doklad": "DECISIONS 2026-09-19 (1)",
-     "stav": "vyřešeno: věta pryč"
+     "stav": "vyřešeno: věta pryč",
+     "od": "2026-09-19"
     },
     {
+     "id": "VD05",
+     "kde": "pokyn",
      "t": "islandské čtení opisuje obraz doslova (56 %)",
      "pricina": "pokyn „notaðu þessa“ (použij tenhle)",
      "doklad": "DECISIONS 2026-08-14 (v2.1)",
-     "stav": "vyřešeno: „héðan kemur myndin…“"
+     "stav": "vyřešeno: „héðan kemur myndin…“",
+     "od": "2026-08-14"
     },
     {
+     "id": "VD06",
+     "kde": "pokyn",
      "t": "„late summer“ a cizí roční doba ve scéně",
      "pricina": "řádek sezóny v zadání",
      "doklad": "DECISIONS 2026-09-20 (3)",
-     "stav": "vyřešeno: sezóna jen ve výběru obrazu"
+     "stav": "vyřešeno: sezóna jen ve výběru obrazu",
+     "od": "2026-09-20"
+    },
+    {
+     "id": "VD23",
+     "kde": "pokyn",
+     "t": "detail navíc, který nenese význam a mate (opotřebovaná stěna poháru, šev mezi taškami, kořeny, okraj nádoby)",
+     "pricina": "pokyn obrazu „down to one detail the sentence does not name“ přikazuje detail, který obraz nemá; zesílí ho úhel mířící na chybějící část",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD24",
+     "kde": "kombinace",
+     "t": "úhel míří na část, kterou obraz nemá (seeker „where it is happening“ u obrazu, kde se nic neděje)",
+     "pricina": "úhel se losuje bez ohledu na obraz (pokus P21)",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD25",
+     "kde": "model",
+     "t": "nesrozumitelné slovo nebo metafora („thaw“, „ice holds the house“, „making a racket“, „voice“ místo „message“)",
+     "pricina": "vlastní výraz modelu; v Asku ho model přizná nebo nevysvětlí",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD26",
+     "kde": "banka",
+     "t": "slabý, rozporný nebo nesrozumitelný obraz v bance (číslo nebo doba v obrazu, postava, o které není jasné, že je čtenář)",
+     "pricina": "obraz v bance napsaný bez kostry (kdo je čtenář, místo, stav, prvek nesoucí význam)",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD27",
+     "kde": "los",
+     "t": "tentýž obraz znovu (rebarbora dvakrát po sobě, mince u Tiwaz opakovaně)",
+     "pricina": "los obrazu bez paměti posledních obrazů",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
     }
    ],
    "varianty": [
@@ -233,40 +289,72 @@
    ],
    "vady": [
     {
+     "id": "VD07",
+     "kde": "pokyn",
      "t": "šablona „<Runa> is …“ na stejném místě",
      "pricina": "pevný rámec esence",
      "doklad": "docs/eval/2026-10-23-v3-charakter/krok46",
-     "stav": "vyřešeno: los sloves"
+     "stav": "vyřešeno: los sloves",
+     "od": "2026-10-23"
     },
     {
+     "id": "VD08",
+     "kde": "pokyn",
      "t": "slovo významu jako štítek („Disruption can…“)",
      "pricina": "zdroj = jen slovo",
      "doklad": "pokus P06",
      "stav": "poučení"
     },
     {
+     "id": "VD09",
+     "kde": "pokyn",
      "t": "runa přebírá cizí činnost („Gebo hands…“, 6/6)",
      "pricina": "rámec esence „runa koná“",
      "doklad": "DECISIONS 2026-09-26 (5)",
-     "stav": "vyřešeno"
+     "stav": "vyřešeno",
+     "od": "2026-09-26"
     },
     {
+     "id": "VD10",
+     "kde": "pokyn",
      "t": "„is that …“ (5/6)",
      "pricina": "anglický rámec esence [1]",
      "doklad": "DECISIONS 2026-09-26 (6)",
-     "stav": "vyřešeno"
+     "stav": "vyřešeno",
+     "od": "2026-09-26"
     },
     {
+     "id": "VD11",
+     "kde": "pokyn",
      "t": "slovesa, kterými angličtina o runách nemluví (marks, exposes)",
      "pricina": "pokyn „in a verb of your own“",
      "doklad": "DECISIONS 2026-10-06 (10)",
-     "stav": "vyřešeno: slovesa z korpusu"
+     "stav": "vyřešeno: slovesa z korpusu",
+     "od": "2026-10-06"
     },
     {
+     "id": "VD12",
+     "kde": "pokyn",
      "t": "slovo z hlavičky doslova ve čtení („the thing whose meaning waits sealed“)",
      "pricina": "sol bere vstup doslova (hlavička „focus on: …“)",
      "doklad": "RUNAR_DESIGN.md „Slova, která dáváme modelu“",
      "stav": "poučení"
+    },
+    {
+     "id": "VD28",
+     "kde": "banka",
+     "t": "obraz v bance posouvá význam runy jinam (čepel u Kenaz, chléb jako sdílení u Fehu)",
+     "pricina": "obraz napsaný mimo známý smysl runy",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD29",
+     "kde": "pokyn",
+     "t": "z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo slovníková, neplyne z obrazu",
+     "pricina": "věta esence („what the rune does“) a slovo významu bez vazby na to, co obraz ukazuje",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
     }
    ],
    "varianty": [
@@ -340,28 +428,55 @@
    ],
    "vady": [
     {
+     "id": "VD13",
+     "kde": "pokyn",
      "t": "cesty v krajině, které v obrazu nejsou",
      "pricina": "oblast rozcestí popsaná jako místo",
      "doklad": "DECISIONS 2026-09-23 (12)",
-     "stav": "vyřešeno"
+     "stav": "vyřešeno",
+     "od": "2026-09-23"
     },
     {
+     "id": "VD14",
+     "kde": "pokyn",
      "t": "slovo „work“ ve čtení",
      "pricina": "slovo v podobě oblasti",
      "doklad": "DECISIONS 2026-09-26 (2)",
-     "stav": "vyřešeno"
+     "stav": "vyřešeno",
+     "od": "2026-09-26"
     },
     {
+     "id": "VD15",
+     "kde": "pokyn",
      "t": "tvrzení o životě čtenáře (EN 9–10/16)",
      "pricina": "oblast zadaná jako „nech význam přistát na tom, co dělá“",
      "doklad": "DECISIONS 2026-08-21",
-     "stav": "vyřešeno: oblast = zdroj obrazu, ne cíl tvrzení"
+     "stav": "vyřešeno: oblast = zdroj obrazu, ne cíl tvrzení",
+     "od": "2026-08-21"
     },
     {
+     "id": "VD16",
+     "kde": "kombinace",
      "t": "poslední věta „neither change was easy to see“ spojená s „given and received“ (Eihwaz, 2026-11-24)",
      "pricina": "podoba oblasti + otázka runy pod koncem se složí do jedné věty",
      "doklad": "čtení 75b6c569; otázka runy Eihwaz v Kolekci",
      "stav": "poučení"
+    },
+    {
+     "id": "VD30",
+     "kde": "kombinace",
+     "t": "oblast se s obrazem tluče, stojí doslova jako štítek, promítne se jen názvem, nebo čtení na oblast neodpoví",
+     "pricina": "podoba oblasti × obraz se nelosují spolu; znění podoby oblasti se přebírá doslova",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD31",
+     "kde": "model",
+     "t": "věta bez vlastní funkce: opakuje předchozí, vata, osobní propojení jen přebírá slova oblasti",
+     "pricina": "role vět 2–4 se v zadání překrývají",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
     }
    ],
    "varianty": [
@@ -460,34 +575,56 @@
    ],
    "vady": [
     {
+     "id": "VD17",
+     "kde": "pokyn",
      "t": "otázka runy opsaná skoro doslova",
      "pricina": "otázka runy pod pokynem „konči otázkou“",
      "doklad": "DECISIONS 2026-10-07 (4)",
-     "stav": "vyřešeno"
+     "stav": "vyřešeno",
+     "od": "2026-10-07"
     },
     {
+     "id": "VD18",
+     "kde": "model",
      "t": "„Where in your life …“ na začátku každé otázky",
      "pricina": "model si šablonu vytvoří sám",
      "doklad": "pokus P04",
      "stav": "otevřené"
     },
     {
+     "id": "VD19",
+     "kde": "pokyn",
      "t": "„You stand…“ na konci (6/6)",
      "pricina": "tvar konce open[1] „name where the seeker stands“",
      "doklad": "DECISIONS 2026-09-20 (1)",
-     "stav": "vyřešeno"
+     "stav": "vyřešeno",
+     "od": "2026-09-20"
     },
     {
+     "id": "VD20",
+     "kde": "pokyn",
      "t": "životní runa si brala závěrečnou větu (10/12)",
      "pricina": "čočka životní runy v zadání",
      "doklad": "DECISIONS 2026-09-10, 2026-09-25 (7)",
-     "stav": "vyřešeno: životní runa jen v Asku"
+     "stav": "vyřešeno: životní runa jen v Asku",
+     "od": "2026-09-10"
     },
     {
+     "id": "VD21",
+     "kde": "pokyn",
      "t": "opsané metafory Confirmation (3/15)",
      "pricina": "řádek „ground beneath the decision … just out of frame“",
      "doklad": "DECISIONS 2026-09-23 (12)",
-     "stav": "vyřešeno: jen „Neither confirm nor refute.“"
+     "stav": "vyřešeno: jen „Neither confirm nor refute.“",
+     "od": "2026-09-23"
+    },
+    {
+     "id": "VD32",
+     "kde": "pokyn",
+     "t": "konec nic neříká nebo jen opakuje obraz",
+     "pricina": "tvar konce bez vazby na význam runy",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
     }
    ],
    "varianty": [
@@ -532,10 +669,21 @@
    "meritka": [],
    "vady": [
     {
+     "id": "VD22",
+     "kde": "pokyn",
      "t": "myšlenka ✦ za JSONem (Opus)",
      "pricina": "pokyn „after everything else“ proti „nothing after“",
      "doklad": "DECISIONS 2026-10-04 (6)",
-     "stav": "vyřešeno: ✦ uvnitř JSONu"
+     "stav": "vyřešeno: ✦ uvnitř JSONu",
+     "od": "2026-10-04"
+    },
+    {
+     "id": "VD33",
+     "kde": "model",
+     "t": "myšlenka ✦ nevychází z runy ani čtení („electricity“, síla přepsaná na „váhu“)",
+     "pricina": "zdroj ✦ volně vyložený modelem",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
     }
    ],
    "varianty": []
@@ -557,7 +705,48 @@
     }
    ],
    "meritka": [],
-   "vady": [],
+   "vady": [
+    {
+     "id": "VD34",
+     "kde": "ask",
+     "t": "Ask opakuje čtení nebo otázku místo vysvětlení",
+     "pricina": "tip Asku žádá to, co čtení už řeklo",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD35",
+     "kde": "ask",
+     "t": "Ask nekonkrétní: věc nepojmenuje, málo možností výkladu",
+     "pricina": "znění tipu Asku",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD36",
+     "kde": "ask",
+     "t": "Ask vysvětluje, že runa byla tažená a ne životní, místo vztahu run",
+     "pricina": "model nechápe, proč se tažená a životní runa spojují",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD37",
+     "kde": "ask",
+     "t": "Ask končí pojistkou („…, or not“, „does not say“)",
+     "pricina": "tvar vstupu × zákazy v pokynech (RUNAR_DESIGN „Slova…“ bod 6)",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    },
+    {
+     "id": "VD38",
+     "kde": "ask",
+     "t": "odpověď Asku useknutá nebo příliš dlouhá",
+     "pricina": "limit délky odpovědi",
+     "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
+     "stav": "otevřené"
+    }
+   ],
    "varianty": []
   }
  ],
@@ -1080,5 +1269,6 @@
    "co": "klíčová slova a data run v produkci",
    "proc": "produkce"
   }
- ]
+ ],
+ "_vady": "Registr vad (owner 2026-12-01: „aby to bylo jednou provždy hotové, tak aby se z toho dalo číst“). Každá vada má stálé id VDxx (V už značí vstup), kde = místo vzniku (banka | los | pokyn | kombinace | model | ask), stav, u vyřešené od = datum opravy. Která hlášení vadu nesou, bydlí JEN v docs/kostra/hlaseni.json (jedno místo); počty a „vrátilo se“ (hlášení novější než oprava) počítá verify_kostra.js."
 }

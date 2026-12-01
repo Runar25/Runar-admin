@@ -43,8 +43,13 @@ Měření:
 - **M2** obraz z banky se nevrací celý — stroj: nejdelší doslovný úsek, podíl slov obrazu · používá se v labech
 
 Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):
-- převyprávění celého obrazu (71 % slov obrazu) ← dlouhý obraz z banky (docs/eval/2026-11-09-v2-vyklad-z-v3/README.md oddíl 5) · otevřené
-- oheň a krb místo dnešní scény ← z obrazu chybí slovo, které drží dobu; model doplní z runy (pokus P02) · poučení
+- **VD02** převyprávění celého obrazu (71 % slov obrazu) ← dlouhý obraz z banky (docs/eval/2026-11-09-v2-vyklad-z-v3/README.md oddíl 5) · otevřené · vzniká: banka · hlášení 3 (posl. 2026-11-24)
+- **VD03** oheň a krb místo dnešní scény ← z obrazu chybí slovo, které drží dobu; model doplní z runy (pokus P02) · poučení · vzniká: banka
+- **VD23** detail navíc, který nenese význam a mate (opotřebovaná stěna poháru, šev mezi taškami, kořeny, okraj nádoby) ← pokyn obrazu „down to one detail the sentence does not name“ přikazuje detail, který obraz nemá; zesílí ho úhel mířící na chybějící část (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 8 (posl. 2026-12-01)
+- **VD24** úhel míří na část, kterou obraz nemá (seeker „where it is happening“ u obrazu, kde se nic neděje) ← úhel se losuje bez ohledu na obraz (pokus P21) (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: kombinace · hlášení 2 (posl. 2026-12-01)
+- **VD25** nesrozumitelné slovo nebo metafora („thaw“, „ice holds the house“, „making a racket“, „voice“ místo „message“) ← vlastní výraz modelu; v Asku ho model přizná nebo nevysvětlí (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: model · hlášení 6 (posl. 2026-10-27)
+- **VD26** slabý, rozporný nebo nesrozumitelný obraz v bance (číslo nebo doba v obrazu, postava, o které není jasné, že je čtenář) ← obraz v bance napsaný bez kostry (kdo je čtenář, místo, stav, prvek nesoucí význam) (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 7 (posl. 2026-10-06)
+- **VD27** tentýž obraz znovu (rebarbora dvakrát po sobě, mince u Tiwaz opakovaně) ← los obrazu bez paměti posledních obrazů (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: los · hlášení 3 (posl. 2026-09-23)
 
 Pokusy na této části: P01 (přijato) · P02 (poučení) · P03 (odloženo) · P05 (čeká na ownera) · P12 (čeká na ownera) · P13 (odloženo) · P14 (čeká na ownera) · P18 (v produkci) · P21 (čeká na ownera)
 
@@ -69,8 +74,10 @@ Měření:
 - **M4** věta neopakuje zdroj ani slovo losu jako štítek — stroj: doslovný úsek ze zdroje · používá se v labech
 
 Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):
-- slovo významu jako štítek („Disruption can…“) ← zdroj = jen slovo (pokus P06) · poučení
-- slovo z hlavičky doslova ve čtení („the thing whose meaning waits sealed“) ← sol bere vstup doslova (hlavička „focus on: …“) (RUNAR_DESIGN.md „Slova, která dáváme modelu“) · poučení
+- **VD08** slovo významu jako štítek („Disruption can…“) ← zdroj = jen slovo (pokus P06) · poučení · vzniká: pokyn
+- **VD12** slovo z hlavičky doslova ve čtení („the thing whose meaning waits sealed“) ← sol bere vstup doslova (hlavička „focus on: …“) (RUNAR_DESIGN.md „Slova, která dáváme modelu“) · poučení · vzniká: pokyn
+- **VD28** obraz v bance posouvá význam runy jinam (čepel u Kenaz, chléb jako sdílení u Fehu) ← obraz napsaný mimo známý smysl runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 2 (posl. 2026-09-22)
+- **VD29** z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo slovníková, neplyne z obrazu ← věta esence („what the rune does“) a slovo významu bez vazby na to, co obraz ukazuje (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 12 (posl. 2026-11-24)
 
 Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P06 (čeká na ownera) · P11 (přijato) · P14 (čeká na ownera) · P15 (čeká na ownera) · P20 (čeká na ownera)
 
@@ -98,7 +105,9 @@ Měření:
 - **M6** věta 3 přidá něco nového (nepřeformuluje větu 2) — stroj: podíl slov věty 3 obsažených ve větě 2 · kalibrováno 2026-11-23: pravá 0,00–0,13 · přeformulování 0,75
 
 Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):
-- poslední věta „neither change was easy to see“ spojená s „given and received“ (Eihwaz, 2026-11-24) ← podoba oblasti + otázka runy pod koncem se složí do jedné věty (čtení 75b6c569; otázka runy Eihwaz v Kolekci) · poučení
+- **VD16** poslední věta „neither change was easy to see“ spojená s „given and received“ (Eihwaz, 2026-11-24) ← podoba oblasti + otázka runy pod koncem se složí do jedné věty (čtení 75b6c569; otázka runy Eihwaz v Kolekci) · poučení · vzniká: kombinace
+- **VD30** oblast se s obrazem tluče, stojí doslova jako štítek, promítne se jen názvem, nebo čtení na oblast neodpoví ← podoba oblasti × obraz se nelosují spolu; znění podoby oblasti se přebírá doslova (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: kombinace · hlášení 16 (posl. 2026-11-19)
+- **VD31** věta bez vlastní funkce: opakuje předchozí, vata, osobní propojení jen přebírá slova oblasti ← role vět 2–4 se v zadání překrývají (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: model · hlášení 4 (posl. 2026-11-19)
 
 Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P08 (nápad) · P09 (připraveno) · P10 (čeká na ownera) · P11 (přijato) · P16 (čeká na ownera) · P19 (čeká na ownera) · P20 (čeká na ownera)
 
@@ -124,7 +133,8 @@ Měření:
 - **M8** neopisuje otázku runy — stroj: doslovný úsek z otázky runy · měřeno 2026-10-07
 
 Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):
-- „Where in your life …“ na začátku každé otázky ← model si šablonu vytvoří sám (pokus P04) · otevřené
+- **VD18** „Where in your life …“ na začátku každé otázky ← model si šablonu vytvoří sám (pokus P04) · otevřené · vzniká: model
+- **VD32** konec nic neříká nebo jen opakuje obraz ← tvar konce bez vazby na význam runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 2 (posl. 2026-09-23)
 
 Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P11 (přijato) · P17 (čeká na ownera)
 
@@ -138,6 +148,9 @@ Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P11 (přij
 Pravidla:
 - **K5.1** jedna věta, nejvýš 12 slov, z odstavce runy v Kolekci; smí oslovit otázkou — *DECISIONS 2026-09-30 (8), 2026-10-05 (2), od 2026-10-05*
 
+Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):
+- **VD33** myšlenka ✦ nevychází z runy ani čtení („electricity“, síla přepsaná na „váhu“) ← zdroj ✦ volně vyložený modelem (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: model · hlášení 5 (posl. 2026-11-19)
+
 ### K6 Ask (věta po čtení)
 
 **Práce:** rozšíří věty 2–4 na otázku člověka  
@@ -146,7 +159,59 @@ Pravidla:
 Pravidla:
 - **K6.1** tipy podle tvaru konce: dvě strany / proč ta otázka — *DECISIONS 2026-11-23 (2); pokus P07, od 2026-11-23*
 
+Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):
+- **VD34** Ask opakuje čtení nebo otázku místo vysvětlení ← tip Asku žádá to, co čtení už řeklo (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: ask · hlášení 5 (posl. 2026-11-03)
+- **VD35** Ask nekonkrétní: věc nepojmenuje, málo možností výkladu ← znění tipu Asku (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: ask · hlášení 6 (posl. 2026-09-26)
+- **VD36** Ask vysvětluje, že runa byla tažená a ne životní, místo vztahu run ← model nechápe, proč se tažená a životní runa spojují (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: ask · hlášení 6 (posl. 2026-10-06)
+- **VD37** Ask končí pojistkou („…, or not“, „does not say“) ← tvar vstupu × zákazy v pokynech (RUNAR_DESIGN „Slova…“ bod 6) (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: ask · hlášení 1 (posl. 2026-10-08)
+- **VD38** odpověď Asku useknutá nebo příliš dlouhá ← limit délky odpovědi (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: ask · hlášení 3 (posl. 2026-07-20)
+
 Pokusy na této části: P07 (v produkci)
+
+## Registr vad (hlášení → vada: docs/kostra/hlaseni.json; `node scripts/verify_kostra.js --vady`)
+
+Hlášení celkem 350: k vadě čtení 86, mimo čtení 264 (UI 78, chvála 75, islandština 26, chyba appky 22, texty appky 19, jiné 13, runa dne 11, návrh 4, hlas 4, spready 3, model 3, popis runy 2, dotaz 2, nejasné 1, krize 1).
+
+| vada | část | vzniká | stav | hlášení | poslední | po opravě |
+|---|---|---|---|---|---|---|
+| VD30 oblast se s obrazem tluče, stojí doslova jako štítek, promítne se jen  | K3 | kombinace | otevřené | 16 | 2026-11-19 | — |
+| VD29 z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo  | K2 | pokyn | otevřené | 12 | 2026-11-24 | — |
+| VD23 detail navíc, který nenese význam a mate | K1 | pokyn | otevřené | 8 | 2026-12-01 | — |
+| VD26 slabý, rozporný nebo nesrozumitelný obraz v bance | K1 | banka | otevřené | 7 | 2026-10-06 | — |
+| VD25 nesrozumitelné slovo nebo metafora | K1 | model | otevřené | 6 | 2026-10-27 | — |
+| VD35 Ask nekonkrétní: věc nepojmenuje, málo možností výkladu | K6 | ask | otevřené | 6 | 2026-09-26 | — |
+| VD36 Ask vysvětluje, že runa byla tažená a ne životní, místo vztahu run | K6 | ask | otevřené | 6 | 2026-10-06 | — |
+| VD04 šeď a počasí v každé scéně | K1 | pokyn | vyřešeno 2026-09-19 | 5 | 2026-10-07 | ⚠ 5 |
+| VD33 myšlenka ✦ nevychází z runy ani čtení | K5 | model | otevřené | 5 | 2026-11-19 | — |
+| VD34 Ask opakuje čtení nebo otázku místo vysvětlení | K6 | ask | otevřené | 5 | 2026-11-03 | — |
+| VD31 věta bez vlastní funkce: opakuje předchozí, vata, osobní propojení jen | K3 | model | otevřené | 4 | 2026-11-19 | — |
+| VD02 převyprávění celého obrazu | K1 | banka | otevřené | 3 | 2026-11-24 | — |
+| VD15 tvrzení o životě čtenáře | K3 | pokyn | vyřešeno 2026-08-21 | 3 | 2026-10-08 | ⚠ 3 |
+| VD27 tentýž obraz znovu | K1 | los | otevřené | 3 | 2026-09-23 | — |
+| VD38 odpověď Asku useknutá nebo příliš dlouhá | K6 | ask | otevřené | 3 | 2026-07-20 | — |
+| VD24 úhel míří na část, kterou obraz nemá | K1 | kombinace | otevřené | 2 | 2026-12-01 | — |
+| VD28 obraz v bance posouvá význam runy jinam | K2 | banka | otevřené | 2 | 2026-09-22 | — |
+| VD32 konec nic neříká nebo jen opakuje obraz | K4 | pokyn | otevřené | 2 | 2026-09-23 | — |
+| VD01 pant, dveře chléva | K1 | kombinace | vyřešeno 2026-11-19 | 1 | 2026-11-19 | — |
+| VD37 Ask končí pojistkou | K6 | ask | otevřené | 1 | 2026-10-08 | — |
+| VD03 oheň a krb místo dnešní scény | K1 | banka | poučení | — | — | — |
+| VD05 islandské čtení opisuje obraz doslova | K1 | pokyn | vyřešeno 2026-08-14 | — | — | — |
+| VD06 „late summer“ a cizí roční doba ve scéně | K1 | pokyn | vyřešeno 2026-09-20 | — | — | — |
+| VD07 šablona „<Runa> is …“ na stejném místě | K2 | pokyn | vyřešeno 2026-10-23 | — | — | — |
+| VD08 slovo významu jako štítek | K2 | pokyn | poučení | — | — | — |
+| VD09 runa přebírá cizí činnost | K2 | pokyn | vyřešeno 2026-09-26 | — | — | — |
+| VD10 „is that …“ | K2 | pokyn | vyřešeno 2026-09-26 | — | — | — |
+| VD11 slovesa, kterými angličtina o runách nemluví | K2 | pokyn | vyřešeno 2026-10-06 | — | — | — |
+| VD12 slovo z hlavičky doslova ve čtení | K2 | pokyn | poučení | — | — | — |
+| VD13 cesty v krajině, které v obrazu nejsou | K3 | pokyn | vyřešeno 2026-09-23 | — | — | — |
+| VD14 slovo „work“ ve čtení | K3 | pokyn | vyřešeno 2026-09-26 | — | — | — |
+| VD16 poslední věta „neither change was easy to see“ spojená s „given and re | K3 | kombinace | poučení | — | — | — |
+| VD17 otázka runy opsaná skoro doslova | K4 | pokyn | vyřešeno 2026-10-07 | — | — | — |
+| VD18 „Where in your life …“ na začátku každé otázky | K4 | model | otevřené | — | — | — |
+| VD19 „You stand…“ na konci | K4 | pokyn | vyřešeno 2026-09-20 | — | — | — |
+| VD20 životní runa si brala závěrečnou větu | K4 | pokyn | vyřešeno 2026-09-10 | — | — | — |
+| VD21 opsané metafory Confirmation | K4 | pokyn | vyřešeno 2026-09-23 | — | — | — |
+| VD22 myšlenka ✦ za JSONem | K5 | pokyn | vyřešeno 2026-10-04 | — | — | — |
 
 ## Slova a obraty se známým účinkem (hlídač API je ukáže před voláním; výklad: RUNAR_DESIGN.md „Slova, která dáváme modelu“)
 
@@ -290,22 +355,22 @@ Jak s kterým vstupem model pracuje (kolik převezme, do které věty, co si v o
 
 ## Vyřešené vady
 
-- K1: pant, dveře chléva ← úhel [3] „stays fixed“ u obrazu bez pevné věci → model si věc vyrobí (DECISIONS 2026-11-19 (1)) · vyřešeno: úhel [3] mimo los
-- K1: šeď a počasí v každé scéně (8/9) ← věta „The image must be sensory…“ (DECISIONS 2026-09-19 (1)) · vyřešeno: věta pryč
-- K1: islandské čtení opisuje obraz doslova (56 %) ← pokyn „notaðu þessa“ (použij tenhle) (DECISIONS 2026-08-14 (v2.1)) · vyřešeno: „héðan kemur myndin…“
-- K1: „late summer“ a cizí roční doba ve scéně ← řádek sezóny v zadání (DECISIONS 2026-09-20 (3)) · vyřešeno: sezóna jen ve výběru obrazu
-- K2: šablona „<Runa> is …“ na stejném místě ← pevný rámec esence (docs/eval/2026-10-23-v3-charakter/krok46) · vyřešeno: los sloves
-- K2: runa přebírá cizí činnost („Gebo hands…“, 6/6) ← rámec esence „runa koná“ (DECISIONS 2026-09-26 (5)) · vyřešeno
-- K2: „is that …“ (5/6) ← anglický rámec esence [1] (DECISIONS 2026-09-26 (6)) · vyřešeno
-- K2: slovesa, kterými angličtina o runách nemluví (marks, exposes) ← pokyn „in a verb of your own“ (DECISIONS 2026-10-06 (10)) · vyřešeno: slovesa z korpusu
-- K3: cesty v krajině, které v obrazu nejsou ← oblast rozcestí popsaná jako místo (DECISIONS 2026-09-23 (12)) · vyřešeno
-- K3: slovo „work“ ve čtení ← slovo v podobě oblasti (DECISIONS 2026-09-26 (2)) · vyřešeno
-- K3: tvrzení o životě čtenáře (EN 9–10/16) ← oblast zadaná jako „nech význam přistát na tom, co dělá“ (DECISIONS 2026-08-21) · vyřešeno: oblast = zdroj obrazu, ne cíl tvrzení
-- K4: otázka runy opsaná skoro doslova ← otázka runy pod pokynem „konči otázkou“ (DECISIONS 2026-10-07 (4)) · vyřešeno
-- K4: „You stand…“ na konci (6/6) ← tvar konce open[1] „name where the seeker stands“ (DECISIONS 2026-09-20 (1)) · vyřešeno
-- K4: životní runa si brala závěrečnou větu (10/12) ← čočka životní runy v zadání (DECISIONS 2026-09-10, 2026-09-25 (7)) · vyřešeno: životní runa jen v Asku
-- K4: opsané metafory Confirmation (3/15) ← řádek „ground beneath the decision … just out of frame“ (DECISIONS 2026-09-23 (12)) · vyřešeno: jen „Neither confirm nor refute.“
-- K5: myšlenka ✦ za JSONem (Opus) ← pokyn „after everything else“ proti „nothing after“ (DECISIONS 2026-10-04 (6)) · vyřešeno: ✦ uvnitř JSONu
+- **VD01** K1: pant, dveře chléva ← úhel [3] „stays fixed“ u obrazu bez pevné věci → model si věc vyrobí (DECISIONS 2026-11-19 (1)) · vyřešeno: úhel [3] mimo los od 2026-11-19 · hlášení 1 (posl. 2026-11-19)
+- **VD04** K1: šeď a počasí v každé scéně (8/9) ← věta „The image must be sensory…“ (DECISIONS 2026-09-19 (1)) · vyřešeno: věta pryč od 2026-09-19 · hlášení 5 (posl. 2026-10-07) · ⚠ po opravě 5
+- **VD05** K1: islandské čtení opisuje obraz doslova (56 %) ← pokyn „notaðu þessa“ (použij tenhle) (DECISIONS 2026-08-14 (v2.1)) · vyřešeno: „héðan kemur myndin…“ od 2026-08-14
+- **VD06** K1: „late summer“ a cizí roční doba ve scéně ← řádek sezóny v zadání (DECISIONS 2026-09-20 (3)) · vyřešeno: sezóna jen ve výběru obrazu od 2026-09-20
+- **VD07** K2: šablona „<Runa> is …“ na stejném místě ← pevný rámec esence (docs/eval/2026-10-23-v3-charakter/krok46) · vyřešeno: los sloves od 2026-10-23
+- **VD09** K2: runa přebírá cizí činnost („Gebo hands…“, 6/6) ← rámec esence „runa koná“ (DECISIONS 2026-09-26 (5)) · vyřešeno od 2026-09-26
+- **VD10** K2: „is that …“ (5/6) ← anglický rámec esence [1] (DECISIONS 2026-09-26 (6)) · vyřešeno od 2026-09-26
+- **VD11** K2: slovesa, kterými angličtina o runách nemluví (marks, exposes) ← pokyn „in a verb of your own“ (DECISIONS 2026-10-06 (10)) · vyřešeno: slovesa z korpusu od 2026-10-06
+- **VD13** K3: cesty v krajině, které v obrazu nejsou ← oblast rozcestí popsaná jako místo (DECISIONS 2026-09-23 (12)) · vyřešeno od 2026-09-23
+- **VD14** K3: slovo „work“ ve čtení ← slovo v podobě oblasti (DECISIONS 2026-09-26 (2)) · vyřešeno od 2026-09-26
+- **VD15** K3: tvrzení o životě čtenáře (EN 9–10/16) ← oblast zadaná jako „nech význam přistát na tom, co dělá“ (DECISIONS 2026-08-21) · vyřešeno: oblast = zdroj obrazu, ne cíl tvrzení od 2026-08-21 · hlášení 3 (posl. 2026-10-08) · ⚠ po opravě 3
+- **VD17** K4: otázka runy opsaná skoro doslova ← otázka runy pod pokynem „konči otázkou“ (DECISIONS 2026-10-07 (4)) · vyřešeno od 2026-10-07
+- **VD19** K4: „You stand…“ na konci (6/6) ← tvar konce open[1] „name where the seeker stands“ (DECISIONS 2026-09-20 (1)) · vyřešeno od 2026-09-20
+- **VD20** K4: životní runa si brala závěrečnou větu (10/12) ← čočka životní runy v zadání (DECISIONS 2026-09-10, 2026-09-25 (7)) · vyřešeno: životní runa jen v Asku od 2026-09-10
+- **VD21** K4: opsané metafory Confirmation (3/15) ← řádek „ground beneath the decision … just out of frame“ (DECISIONS 2026-09-23 (12)) · vyřešeno: jen „Neither confirm nor refute.“ od 2026-09-23
+- **VD22** K5: myšlenka ✦ za JSONem (Opus) ← pokyn „after everything else“ proti „nothing after“ (DECISIONS 2026-10-04 (6)) · vyřešeno: ✦ uvnitř JSONu od 2026-10-04
 
 ## Zkoušené zdroje významů
 

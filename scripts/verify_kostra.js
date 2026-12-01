@@ -11,6 +11,11 @@
 //   node scripts/verify_kostra.js            kontrola (FAIL = vada, zastaví commit přes rychle_kontroly.py)
 //   node scripts/verify_kostra.js --zapis    přegeneruje docs/kostra/KOSTRA.md
 //   node scripts/verify_kostra.js --hledej "slova"   najde pokusy, pravidla a vady se stejnými slovy (nápad už tu může být)
+//   node scripts/verify_kostra.js --vady     registr vad: id, část, kde vzniká, stav, kolik hlášení, poslední, „vrátilo se“
+// Owner 2026-12-01: „tohle čtení hlášení děláme pořád dokola místo toho, aby to bylo jednou provždy hotové, tak aby se z toho dalo číst“.
+// Proto: každá vada v kostra.json má stálé id VDxx (V značí vstup), kde = místo vzniku a u vyřešené od = datum opravy; která hlášení ji nesou, bydlí JEN
+// v docs/kostra/hlaseni.json (zapisuje nacti_cteni.js --vada). Kontrola: hlášení s neznámou vadou nebo bez zařazení = FAIL; hlášení k vyřešené
+// vadě novější než oprava = POZOR „vrátilo se“ (vada se vrátila, nebo je oprava neúplná — rozhodne člověk, ne stroj).
 //   node scripts/verify_kostra.js --vznik    doplní do kostra.json, odkdy je který kus v kódu (první commit se znakem kusu)
 //   node scripts/verify_kostra.js --test     útoky na kontrolu (musí padnout)
 // Owner 2026-11-24: „v kostře bych chtěl také vidět, kdy která část vznikla“ → u kusu „v kódu od“ (git), u části nejstarší kus,
@@ -25,6 +30,18 @@ const nacti = () => ({ k: JSON.parse(fs.readFileSync(D + 'kostra.json', 'utf8'))
 // Slova se známým účinkem (docs/kostra/slova.json) a záznamy běhů pokusů (docs/kostra/behy/*.json píše hlídač API při každém puštěném
 // volání; behy-zpetne.json = dohledáno zpětně z přepisů a logu). Owner 2026-11-25: „pokud něco uděláme a pak se k tomu vrátíme později,
 // tak nevíš, kdy a jak jsi to dělal“. Chybí-li soubor (čistá kopie před prvním commitem), bere se prázdný.
+const hlaseniData = () => { try { return JSON.parse(fs.readFileSync(D + 'hlaseni.json', 'utf8')).hlaseni || []; } catch (e) { return null; } };
+const KDE_VADY = ['banka', 'los', 'pokyn', 'kombinace', 'model', 'ask'];
+// Pro každou vadu: hlášení, která ji nesou, poslední datum a ta, která přišla PO opravě (od). Jedno místo výpočtu pro kontrolu, přehled i --vady.
+function registr(k, H) {
+  const o = [];
+  for (const s of k.sloty) for (const v of s.vady) {
+    const h = (H || []).filter((x) => (x.vady || []).includes(v.id)).sort((a, b) => a.datum.localeCompare(b.datum));
+    const po = v.od ? h.filter((x) => x.datum > v.od) : [];
+    o.push({ v, slot: s.id, n: h.length, posl: h.length ? h[h.length - 1].datum : '', po });
+  }
+  return o;
+}
 const slovaData = () => { try { return JSON.parse(fs.readFileSync(D + 'slova.json', 'utf8')).slova || []; } catch (e) { return []; } };
 const behyData = () => {
   const out = [];
@@ -95,7 +112,24 @@ function kontrola(k, p, md, exist, kusyNyni, kusyStare) {
     for (const m of s.meritka) reg(m.id, 'kostra.json');
     for (const v of s.varianty || []) { reg(v.id, 'kostra.json'); if (v.pokus && !p.pokusy.find((x) => x.id === v.pokus)) vady.push('docs/kostra/kostra.json: varianta ' + v.id + ' odkazuje na neznámý pokus ' + v.pokus); }
     for (const v of s.vstupy) if (!k.vstupy.find((x) => x.id === v)) vady.push('docs/kostra/kostra.json: ' + s.id + ' odkazuje na neznámý vstup ' + v);
-    for (const v of s.vady) if (!v.pricina || !v.doklad) vady.push('docs/kostra/kostra.json: vada „' + v.t + '“ u ' + s.id + ' bez příčiny nebo dokladu'); }
+    for (const v of s.vady) if (!v.pricina || !v.doklad) vady.push('docs/kostra/kostra.json: vada „' + v.t + '“ u ' + s.id + ' bez příčiny nebo dokladu');
+    for (const v of s.vady) { if (!/^VD\d{2,}$/.test(v.id || '')) { vady.push('docs/kostra/kostra.json: vada „' + v.t + '“ u ' + s.id + ' nemá id VDxx'); continue; }
+      reg(v.id, 'kostra.json');
+      if (!KDE_VADY.includes(v.kde)) vady.push('docs/kostra/kostra.json: vada ' + v.id + ' má kde „' + v.kde + '“ mimo ' + KDE_VADY.join(' | '));
+      if (v.od && !/^\d{4}-\d{2}-\d{2}$/.test(v.od)) vady.push('docs/kostra/kostra.json: vada ' + v.id + ' má od mimo RRRR-MM-DD'); } }
+  const H = k.__H || hlaseniData();
+  if (H === null) varov.push('docs/kostra/hlaseni.json chybí nebo se nedá přečíst — vazba hlášení → vada se nekontroluje');
+  else {
+    const vid = new Set(k.sloty.flatMap((s) => s.vady.map((v) => v.id))), hid = new Set();
+    for (const x of H) {
+      if (hid.has(x.id)) vady.push('docs/kostra/hlaseni.json: hlášení ' + x.id + ' je tam dvakrát'); hid.add(x.id);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.datum || '')) vady.push('docs/kostra/hlaseni.json: hlášení ' + x.id + ' bez data RRRR-MM-DD');
+      if (!(x.vady || []).length && !x.mimo) vady.push('docs/kostra/hlaseni.json: hlášení ' + x.id + ' nemá vadu ani „mimo“ — zařaď ho');
+      for (const v of x.vady || []) if (!vid.has(v)) vady.push('docs/kostra/hlaseni.json: hlášení ' + x.id + ' odkazuje na neznámou vadu ' + v + ' (nová vada → napřed do kostra.json)');
+    }
+    for (const r of registr(k, H)) if (r.po.length) varov.push('vada ' + r.v.id + ' („' + r.v.t.slice(0, 50) + '…“) je vyřešená od ' + r.v.od + ', ale ' + r.po.length
+      + ' hlášení přišlo potom (' + r.po.map((x) => x.id + ' ' + x.datum).join(', ') + ') — vrátila se, nebo je oprava neúplná');
+  }
   for (const v of k.vstupy) reg(v.id, 'kostra.json');
   for (const z of k.zavislosti) reg(z.id, 'kostra.json');
   for (const r of k.otevrene) { reg(r.id, 'kostra.json'); if (r.pokus && !p.pokusy.find((x) => x.id === r.pokus)) vady.push('docs/kostra/kostra.json: otevřené ' + r.id + ' odkazuje na neznámý pokus ' + r.pokus); }
@@ -139,7 +173,8 @@ function kontrola(k, p, md, exist, kusyNyni, kusyStare) {
 function generuj(k, p) {
   // Owner 2026-11-25: „uděláme pořádek v kostře, ať můžeme oddělit, co je pro nás na použití, a co je starší verze, která je pro kontrolu“.
   // Proto tři oddíly: A platí (k použití) · B rozpracované (čeká na rozhodnutí) · C starší verze a poučení (jen pro kontrolu).
-  const L = [], slova = slovaData(), behy = behyData();
+  const L = [], slova = slovaData(), behy = behyData(), H = k.__H || hlaseniData() || [], RG = registr(k, H);
+  const hl = (v) => { const r = RG.find((x) => x.v === v); return r && r.n ? ' · hlášení ' + r.n + ' (posl. ' + r.posl + ')' + (r.po.length ? ' · ⚠ po opravě ' + r.po.length : '') : ''; };
   const vyreseno = (v) => /^vyřešeno/.test(v.stav || '');
   const beh = (id) => { const b = behy.filter((x) => x.pokus === id).sort((x, y) => (x.cas || '').localeCompare(y.cas || ''));
     return b.length ? b.length + '× (posl. ' + String(b[b.length - 1].cas || '').slice(0, 10) + (b.some((x) => x.zpetne) ? ', část zpětně' : '') + ')' : '—'; };
@@ -165,11 +200,18 @@ function generuj(k, p) {
     for (const r of s.pravidla) L.push('- **' + r.id + '** ' + r.t + ' — *' + r.zdroj + ', od ' + r.od + '*');
     if (s.meritka.length) { L.push('', 'Měření:'); for (const m of s.meritka) L.push('- **' + m.id + '** ' + m.t + ' — ' + m.nastroj + ' · ' + m.stav); }
     const ot = s.vady.filter((v) => !vyreseno(v));
-    if (ot.length) { L.push('', 'Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):'); for (const v of ot) L.push('- ' + v.t + ' ← ' + v.pricina + ' (' + v.doklad + ') · ' + v.stav); }
+    if (ot.length) { L.push('', 'Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):'); for (const v of ot) L.push('- **' + v.id + '** ' + v.t + ' ← ' + v.pricina + ' (' + v.doklad + ') · ' + v.stav + ' · vzniká: ' + v.kde + hl(v)); }
     const po = p.pokusy.filter((x) => x.sloty.includes(s.id));
     if (po.length) L.push('', 'Pokusy na této části: ' + po.map((x) => x.id + ' (' + x.stav + ')').join(' · '));
     L.push('');
   }
+  L.push('## Registr vad (hlášení → vada: docs/kostra/hlaseni.json; `node scripts/verify_kostra.js --vady`)', '',
+    'Hlášení celkem ' + H.length + ': k vadě čtení ' + H.filter((x) => (x.vady || []).length).length + ', mimo čtení ' + H.filter((x) => x.mimo).length
+    + ' (' + Object.entries(H.filter((x) => x.mimo).reduce((a, x) => { a[x.mimo] = (a[x.mimo] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).map(([m, n]) => m + ' ' + n).join(', ') + ').', '',
+    '| vada | část | vzniká | stav | hlášení | poslední | po opravě |', '|---|---|---|---|---|---|---|');
+  for (const r of RG.slice().sort((a, b) => b.n - a.n || a.v.id.localeCompare(b.v.id))) L.push('| ' + r.v.id + ' ' + r.v.t.split(' (')[0].slice(0, 70) + ' | ' + r.slot + ' | ' + r.v.kde + ' | '
+    + (vyreseno(r.v) ? 'vyřešeno' + (r.v.od ? ' ' + r.v.od : '') : r.v.stav.split(':')[0]) + ' | ' + (r.n || '—') + ' | ' + (r.posl || '—') + ' | ' + (r.po.length ? '⚠ ' + r.po.length : '—') + ' |');
+  L.push('');
   const sp = slova.filter((w) => w.stav === 'platí');
   if (sp.length) {
     L.push('## Slova a obraty se známým účinkem (hlídač API je ukáže před voláním; výklad: RUNAR_DESIGN.md „Slova, která dáváme modelu“)', '',
@@ -206,7 +248,7 @@ function generuj(k, p) {
   for (const r of k.otevrene) L.push('- **' + r.id + '** ' + r.t + (r.pokus ? ' (' + r.pokus + ')' : ''));
   L.push('', '# C. Starší verze a poučení — jen pro kontrolu', '');
   for (const s of ['poučení', 'odloženo', 'vyřazeno']) { const po = st([s]); if (!po.length) continue; L.push('## Pokusy: ' + s, ''); tabPokusy(po); }
-  const vy = []; for (const s of k.sloty) for (const v of s.vady) if (vyreseno(v)) vy.push('- ' + s.id + ': ' + v.t + ' ← ' + v.pricina + ' (' + v.doklad + ') · ' + v.stav);
+  const vy = []; for (const s of k.sloty) for (const v of s.vady) if (vyreseno(v)) vy.push('- **' + v.id + '** ' + s.id + ': ' + v.t + ' ← ' + v.pricina + ' (' + v.doklad + ') · ' + v.stav + (v.od ? ' od ' + v.od : '') + hl(v));
   if (vy.length) L.push('## Vyřešené vady', '', ...vy, '');
   if (k.vyznamy && k.vyznamy.zkouseno.length) { L.push('## Zkoušené zdroje významů', ''); for (const v of k.vyznamy.zkouseno) L.push('- ' + v.co + ' — ' + v.kde + ' · ' + v.stav); L.push(''); }
   const ss = slova.filter((w) => w.stav === 'starší');
@@ -244,6 +286,13 @@ function test() {
   utok('varianta s neznámým pokusem', (c) => { c.k.sloty[1].varianty[0].pokus = 'P99'; });
   utok('kus bez data vzniku', (c) => { delete c.k.vznik.ANGLE; });
   utok('pokus bez data', (c) => { c.p.pokusy[0].datum = ''; });
+  // 2026-12-01 registr vad: hlášení s neznámou vadou · hlášení nezařazené · vada bez id · dvakrát stejné id vady · neznámé místo vzniku
+  const H0 = hlaseniData() || [{ id: 'aaaaaaaa', datum: '2026-12-01', vady: ['VD01'] }];
+  utok('hlášení s neznámou vadou', (c) => { c.k.__H = H0.concat([{ id: 'zzzzzzzz', datum: '2026-12-01', vady: ['VD99'] }]); });
+  utok('hlášení bez vady i bez mimo', (c) => { c.k.__H = H0.concat([{ id: 'zzzzzzzz', datum: '2026-12-01' }]); });
+  utok('vada bez id', (c) => { delete c.k.sloty[0].vady[0].id; });
+  utok('dvakrát stejné id vady', (c) => { c.k.sloty[1].vady[0].id = c.k.sloty[0].vady[0].id; });
+  utok('neznámé místo vzniku vady', (c) => { c.k.sloty[0].vady[0].kde = 'nevím'; });
   // 2026-11-25 (owner: P20 vzal neověřenou tabulku): nový pokus bez zdrojů · zdroj mimo rejstřík · přijatý pokus z neověřeného zdroje
   utok('nový pokus bez pole zdroje', (c) => { c.p.pokusy[0].datum = '2026-11-26'; delete c.p.pokusy[0].zdroje; });
   utok('zdroj pokusu mimo rejstřík stavu', (c) => { c.p.pokusy[0].zdroje = ['docs/neznamy-zdroj.md']; });
@@ -255,9 +304,15 @@ function test() {
   const r1 = kontrola(c.k, c.p, null, exist, ted, () => stareK2), r2 = kontrola(c.k, c.p, null, exist, ted, () => stareJine);
   if (!r1.varov.some((v) => v.startsWith(x.id) && v.includes('ESSENCE'))) sel.push('změna kusu ESSENCE u pokusu na K2 neohlášena');
   if (r2.varov.some((v) => v.startsWith(x.id))) sel.push('změna nesouvisejícího kusu FORMAT ohlášena jako relevantní');
+  // „vrátilo se“: hlášení k vyřešené vadě po datu opravy musí dát POZOR; hlášení před opravou ne
+  const c3 = kopie(), vv = c3.k.sloty.flatMap((s) => s.vady).find((v) => v.od);
+  c3.k.__H = [{ id: 'pppppppp', datum: '2099-01-01', vady: [vv.id] }];
+  if (!kontrola(c3.k, c3.p, null, exist, ted, null).varov.some((v) => v.startsWith('vada ' + vv.id))) sel.push('hlášení po opravě neohlášeno jako „vrátilo se“');
+  c3.k.__H = [{ id: 'pppppppp', datum: '2000-01-01', vady: [vv.id] }];
+  if (kontrola(c3.k, c3.p, null, exist, ted, null).varov.some((v) => v.startsWith('vada ' + vv.id))) sel.push('hlášení před opravou ohlášeno jako „vrátilo se“');
   if (sel.length) { console.log('FAIL scripts/verify_kostra.js --test: útok neprošel: ' + sel.join(' · ')); process.exit(1); }
   const r = kontrola(k, p, null, (f) => fs.existsSync(f), ted, kusyVerze);
-  console.log('OK  verify_kostra --test: 17 útoků chyceno; skutečná data ' + (r.vady.length ? r.vady.length + ' vad' : 'čistá'));
+  console.log('OK  verify_kostra --test: 24 útoků chyceno; skutečná data ' + (r.vady.length ? r.vady.length + ' vad' : 'čistá'));
 }
 
 const a = process.argv.slice(2);
@@ -271,6 +326,12 @@ else if (a[0] === '--vznik') {
     const r = cp.execFileSync('git', ['log', '--reverse', '-S', znak, '--format=%ad %h', '--date=short', '--', 'v2/'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n')[0];
     if (r) { const [od, commit] = r.split(' '); k.vznik[kus] = { od, commit, znak }; n++; } else console.log('POZOR znak „' + znak + '“ (' + kus + ') v historii v2/ nenalezen'); }
   fs.writeFileSync(D + 'kostra.json', JSON.stringify(k, null, 1) + '\n'); console.log('doplněno ' + n + ' dat vzniku');
+}
+else if (a[0] === '--vady') {
+  const { k } = nacti(); const H = hlaseniData() || []; const RG = registr(k, H).sort((x, y) => y.n - x.n || x.v.id.localeCompare(y.v.id));
+  console.log('REGISTR VAD (kostra.json) × hlášení (hlaseni.json, ' + H.length + ' hlášení)');
+  for (const r of RG) console.log(r.v.id + '  ' + r.slot + '  ' + r.v.kde.padEnd(9) + '  ' + (/^vyřešeno/.test(r.v.stav) ? 'vyřešeno ' + (r.v.od || '') : r.v.stav.split(':')[0]).padEnd(20)
+    + '  hlášení ' + String(r.n).padStart(2) + (r.posl ? '  posl. ' + r.posl : '') + (r.po.length ? '  ⚠ PO OPRAVĚ ' + r.po.length + ': ' + r.po.map((x) => x.id).join(' ') : '') + '  ' + r.v.t.slice(0, 70));
 }
 else if (a[0] === '--hledej') { const { k, p } = nacti(); const n = hledej(k, p, a.slice(1).join(' ')); if (!n.length) console.log('nic podobného'); for (const [s, id, t] of n) console.log(id + '  (' + s + ')  ' + t); }
 else {

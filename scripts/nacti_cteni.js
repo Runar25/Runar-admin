@@ -14,6 +14,9 @@
 //      Hotové:   node scripts/nacti_cteni.js --hotovo <id8> "<co se udělalo, commit>"   → „fixed“
 //      Nehotové: node scripts/nacti_cteni.js --backlog <id8> "<položka v RUNAR_BACKLOG.md>" → zůstane „triaged“ s odkazem
 //      ✦ Keep = „nechat“ (uložený text, ne úkol) — označí se přečtené a dál se neřeší.
+//      Od 2026-12-01 povinně i --vada <VDxx[,VDyy]|mimo:<oblast>> (owner: „aby to bylo jednou provždy hotové, tak aby se z toho dalo číst“):
+//      hlášení se zařadí do registru vad JEDNOU, při zpracování, a zapíše do docs/kostra/hlaseni.json (jen id, datum, verze — bez textu).
+//      Nová vada → napřed do docs/kostra/kostra.json (sloty[].vady). Přehled: node scripts/verify_kostra.js --vady.
 //   node scripts/nacti_cteni.js [--od 2026-10-06] [--vystup <soubor.json>] [--bez-zapisu]
 //   --bez-zapisu = monitor jen vypíše, nepřipíše do tabulky (zkušební běh — neposune značku pro ownerovo příští „načti“)
 'use strict';
@@ -44,13 +47,31 @@ for (const [prep, stav, popis] of [['--hotovo', 'fixed', 'hotovo'], ['--backlog'
   const id = arg(prep);
   if (!id) continue;
   const pozn = process.argv[process.argv.indexOf(prep) + 2] || '';
-  if (!/^[0-9a-f-]{6,36}$/i.test(id) || !pozn.trim()) { console.log('Použití: ' + prep + ' <id8> "<poznámka>"'); process.exit(1); }
+  if (!/^[0-9a-f-]{6,36}$/i.test(id) || !pozn.trim()) { console.log('Použití: ' + prep + ' <id8> "<poznámka>" --vada <VDxx[,VDyy]|mimo:<oblast>>'); process.exit(1); }
+  const vada = arg('--vada');
+  const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'kostra', 'kostra.json'), 'utf8'));
+  const znamé = new Set(reg.sloty.flatMap((s) => s.vady.map((v) => v.id)));
+  const vadyH = /^mimo:/.test(vada || '') ? [] : String(vada || '').split(',').map((x) => x.trim()).filter(Boolean);
+  if (!vada || (!/^mimo:\S/.test(vada) && (!vadyH.length || vadyH.some((v) => !znamé.has(v))))) {
+    console.log('Chybí nebo nesedí --vada. Dej číslo vady z registru (node scripts/verify_kostra.js --vady), víc čárkou: --vada VD23,VD24 · '
+      + 'mimo čtení: --vada mimo:UI | mimo:chyba appky | mimo:islandština | mimo:runa dne | mimo:chvála … · nová vada → napřed do docs/kostra/kostra.json.');
+    process.exit(1);
+  }
   const kolik = dotaz("select count(*) as n from bug_reports where id::text like '" + id + "%'");
   if (Number(kolik[0] && kolik[0].n) !== 1) { console.log('Id „' + id + '“ nesedí na právě jedno hlášení (' + (kolik[0] && kolik[0].n) + ').'); process.exit(1); }
   const r = dotaz("update bug_reports set status='" + stav + "'" + (stav === 'fixed' ? ', resolved_at=now()' : '')
     + ", notes=coalesce(nullif(notes,'') || ' · ', '') || '" + new Date().toISOString().slice(0, 10) + ' ' + popis + ': ' + sqlText(pozn) + "'"
     + " where id::text like '" + id + "%' returning id, status");
   console.log((r[0] ? r[0].id.slice(0, 8) + ' → ' + r[0].status : 'nic') + ' (' + popis + ')');
+  // registr: hlášení → vada (jedno místo vazby; commit souboru je na session — jako každá změna v docs/)
+  const meta = dotaz("select left(id::text,8) as id, created_at::date::text as datum, coalesce(app_version,'') as verze from bug_reports where id::text like '" + id + "%'")[0];
+  const HP = path.join(ROOT, 'docs', 'kostra', 'hlaseni.json');
+  const HJ = JSON.parse(fs.readFileSync(HP, 'utf8'));
+  const zaznam = Object.assign({ id: meta.id, datum: meta.datum, verze: meta.verze }, vadyH.length ? { vady: vadyH } : { mimo: vada.slice(5) });
+  const i = HJ.hlaseni.findIndex((x) => x.id === meta.id);
+  if (i >= 0) HJ.hlaseni[i] = zaznam; else HJ.hlaseni.push(zaznam);
+  fs.writeFileSync(HP, JSON.stringify(HJ, null, 1) + '\n');
+  console.log('   registr: ' + meta.id + ' → ' + (vadyH.join(', ') || vada) + ' (docs/kostra/hlaseni.json — commitni)');
   const kz = kZapisu(); let zbyva = 0;
   for (const k of Object.keys(kz)) { if (k.indexOf(id) === 0) delete kz[k]; else zbyva++; }
   ulozKZapisu(kz);
