@@ -13890,4 +13890,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   a hobliny beze změny (owner „nech je tam“). Platí pro každého, kdo vytáhne Kenaz, ne jen pro admina.
 - **Výjimka z kontroly ㉤ (aspekt = klíč runy):** slova sfér v `k` Kenazu nejsou — záměrně, to je předmět testu. Výjimka jen pro řádky se
   štítkem sféry, vypisuje se žlutě. Po vyhodnocení P22 se slova sfér buď stanou klíčem runy, nebo štítek i výjimka odejdou.
-- Affected doc(s): docs/kostra/pokusy.json (P22 — stav vede CODE-read); popis sloupců banky je u RUNE_IMAGES v kódu (§20).
+- **Golden:** 8 ze 40 vzorků (výklady) mají jiný obraz — banka Kenaz má víc řádků, sáček obrazů se posunul; jiný rozdíl není
+  (`golden_dump.js` proti baseline, jen řádek IMAGE/MYND). Baseline obnovena. Stav P22 vede CODE-read v kostře pokusů; popis sloupců
+  banky stojí u RUNE_IMAGES v kódu (§20).
+- Affected doc(s): scripts/golden/golden_baseline.json.
