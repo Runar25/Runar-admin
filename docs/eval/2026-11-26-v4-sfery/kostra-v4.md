@@ -84,6 +84,12 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 40. Obrazy (2026-11-28): Hagalaz výpadek proudu *„technicky správný“* · Isa hodiny *„celkem se mi líbily, zatím necháme“* · Hagalaz „in June“
     *„zůstat“* · Isa potok pod ledem *„fakt nevím, musí se to ukázat jako dobré čtení“* (?) · výborné *„těžko říct“*. Zapsáno u zdroje
     (knihovna/obrazy.json).
+41. **Všechno jen tady, žádné volání API** (*„pusť to. Všechno děláme jen tady, žádné volání API“*, 2026-12-01). Jak se zachová sol, se
+    zjišťuje z dat, která o něm už máme (*„jestli to dělá sol, můžeš zjistit už teď podle toho, jak jsme ho už testovali“*), a zadání se píše
+    podle toho, co sol opakuje (*„právě proto máš využít toho, co víme z v2 … a jak to máme psát, aby to neopakoval“*).
+42. **Fakta musí být pravdivá** (2026-12-01, ke čtení T1 *„A walker at one cairn sees the next, and nothing past it“*): *„v mlze asi vidíš jen
+    jeden cairn, ale za pěkného počasí jich vidíš určitě víc. Nemůžeme si vymyslet něco, co člověk zná a vidí, že to je jinak, než popisujeme.
+    Pokud tvoříš obraz, tak si zjisti, jestli co říkáš, je pravda.“* → u obrazů ověřit fakta; u čtení soudce „pravdivost“ (od T2).
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -239,7 +245,7 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
 | 19 | **Výborné obrazy** (A) pro 5 run — vybírá owner | [knihovna/prehled.md](knihovna/prehled.md) | owner *„těžko říct“* (2.40) — vrátí se po čtení T1/T2 |
 | 20 | **Kenaz zápalka při výpadku proudu** — patří do Current (zatím ne, 2.4)? (Hagalaz výpadek a Isa hodiny owner nechal, 2.40) | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
-| 23 | **Spustit T2** (druhy pokračování věty 3) na základě ramene B z T1? | [t1/README.md](t1/README.md) | T1 hotovo 2026-11-28 (owner „ano pusť T1“) |
+| 23 | **Které druhy pokračování (B1–B6) jdou do losu?** A u těžké runy pojistka i ve větě 3? | [t2/README.md](t2/README.md), čtení v t2/mereni.md | T2 hotovo 2026-12-01 |
 | 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini

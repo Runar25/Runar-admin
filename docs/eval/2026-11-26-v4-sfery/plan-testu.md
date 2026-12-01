@@ -37,9 +37,9 @@ Sloupec „čtení“ = kolik čtení napíše pisatel tady (bez API). Ověřen�
 | T2 | **druhy pokračování věty 3** (jeden obraz, víc rozuzlení) | které druhy jdou do losu | ~36 | T1 |
 | T3 | **definiční věta** D1–D4 | jak má znít věta 2 | ~24 | T2 |
 | T4 | **emoce jako tón** (před tahem) | jestli emoce před tahem dává znatelný rozdíl | ~24 | T2, T3 |
-| V | **ověření vítězů T1–T4 na solu přes API** (malé n, tvoje ano) | jestli sol dělá totéž co pisatel (ozvěny, formule, „you“) | API ~12–20 | T1–T4 |
-| T5 | islandština vítězných variant | co smí model v IS měnit | ~12 | V |
-| T6 | celé čtení V4 vedle v2 + Ask | jde do produkce? | API ~20 | T1–T5, T7, T8 |
+| V | **ověření proti datům solu, která už máme** (bez API — owner 2026-12-01, kostra 2.41) | jestli sol dělá totéž co pisatel (ozvěny, formule, „you“) | — | každý test |
+| T5 | islandština vítězných variant | co smí model v IS měnit | ~12 | T1–T4 |
+| T6 | celé čtení V4 vedle v2 + Ask | jde do produkce? | ~20 (tady) | T1–T5, T7, T8 |
 
 **Doplněno 2026-11-28** (Gemini upozornil, že chybí; [konzultace/odpoved-6-rozbor.md](konzultace/odpoved-6-rozbor.md)) — větve, které musí
 projít **před T6**, jinak by do produkce šla jen část V4:
@@ -75,7 +75,7 @@ zdroj) · (c) bez úhlu otevření (2.29). Obrácená páka: malé rameno **s** 
   ale jeho oblíbená slova (*beneath, still, thin*) zůstanou 🔶 — nejsou z úhlu.
 **Měří:** doslovný úsek z obrazu, vlastní slova, „you“, délka. **n:** 3 runy × 2 obrazy × (bez „you“ 2 + s „you“ 1) = 18.
 
-### T2 — druhy pokračování věty 3 (jádro V4: jeden obraz, víc rozuzlení)
+### T2 — druhy pokračování věty 3 (jádro V4: jeden obraz, víc rozuzlení) — ✅ hotovo 2026-12-01, [t2/README.md](t2/README.md) (věta 3 už se neopakuje; nová formule „in a life“ z konce; vady 3/36)
 **Co se mění:** druh pokračování z [pokracovani-obrazu.md](pokracovani-obrazu.md) oddíl 2: B1 situace ze života · B2 zákonitost jinde ·
 B3 napětí runy (P09) · B4 stín · B5 fáze · B6 dvě rozuzlení. Obraz, věta 2 a konec stejné. B7, B8 až podle výsledku (8a bod 6).
 **Předpověď z v2 / v3:**
@@ -112,11 +112,11 @@ oddíl 3). Pokračování = vítěz T2, pevně.
 - Humor ve zhruba 2–3 z 12 čtení s povolením 🔶 — 📏 lab v3 krok 38.
 **Měří:** slovo emoce · formule · tvoje slepé přiřazení řad. **n:** 3 runy × 4 (3 řady + bez) × 2 = 24.
 
-### V — ověření vítězů na solu (API)
-Vítězné znění z T1–T4 pošle lab na produkční model, malé n (~12–20), s tvým ano k počtu. **Proč:** předpovědi o ozvěnách slov z pokynu
-(S08, S12, S15) a o „you“ platí pro sol, pisatel je napodobit nemusí. **Měří:** totéž jako T1–T4 strojem; liší-li se sol od pisatele,
-platí sol a test se vrací ke znění. **Předpověď:** stavba vět vydrží, ozvěny slov z pokynu se u solu objeví víc než u pisatele 🔶
-(📏 Opus body 1–3 „Slova“ nedělá, sol ano).
+### V — ověření proti datům solu (bez API)
+⚠️ 2026-12-01: **žádné volání API** (owner: *„všechno děláme jen tady, žádné volání API“*; *„jestli to dělá sol, můžeš zjistit už teď podle
+toho, jak jsme ho už testovali“*). U každého testu: nález pisatele se porovná s uloženými čteními solu (`scripts/utils/najdi_cteni.js --model sol`,
+produkce `readings.prompt_draws`) a zadání se píše podle toho, co sol opakuje (slova se známým účinkem S01–S15, monitor ozvěn).
+**Hranice:** data solu jsou z v2 (s oblastí, jménem, úhlem) — chování V4 bez těchto vstupů z nich jde odvodit jen nepřímo.
 
 ### T5 — islandština
 Vítězné varianty T1–T4 islandsky (zadání psané islandsky od začátku, J7). **Předpověď:** chyby vzniknou hlavně tam, kde model mění hotový
@@ -154,5 +154,5 @@ Stejné runy, čtení V4 (vítězné volby) a v2 z produkce, naslepo. Plus Ask n
 3. Jestli emoce před tahem dává rozdíl, který člověk pozná (T4).
 
 ## 4. Co je potřeba od tebe
-T0 a T1–T4 běží tady bez API (owner 2026-11-28). Ano k počtu volání až před krokem V. Ostatní otázky jsou v kostře 8a; ty, na kterých stojí
+Všechny testy běží tady bez API (owner 2026-11-28 a 2026-12-01). Ostatní otázky jsou v kostře 8a; ty, na kterých stojí
 nejbližší testy, jsou 6 (druhy pokračování), 7 (definice) a 17 (volné čtení).

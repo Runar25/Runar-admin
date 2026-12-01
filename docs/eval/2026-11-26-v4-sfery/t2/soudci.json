@@ -1,0 +1,12 @@
+{
+ "_co": "T2 — dva slepí soudci (2026-12-01): nese význam · věta o významu · tvrzení · rada · pravdivost faktů · útěcha u těžké runy. Bez druhů. Vada = shoda obou.",
+ "shoda_vsude_ok": "nese 36/36 · věta o významu sedí 36/36 · tvrzení 0 · rada 0 (oba soudci)",
+ "vady_shoda": {
+  "w04": {"co": "fakta", "kde": "Raidho B6-1 (dvě rozuzlení)", "citace": "another crosses the lava and arrives sore but early", "proc": "přes lávové pole se jde pomaleji než kolem; stezka se lávě vyhýbá právě proto (oba soudci)"},
+  "w08": {"co": "útěcha (J5)", "kde": "Hagalaz B2-1 (zákonitost jinde)", "citace": "A hard gust strips the loose tiles from a roof and leaves the nailed ones.", "proc": "ztratí se jen slabé, pevné zůstane (oba soudci)"},
+  "w30": {"co": "útěcha (J5)", "kde": "Hagalaz B1-1 (situace ze života)", "citace": "A loss like this can show what was standing on firmer ground.", "proc": "ztráta ukáže, co bylo pevné (oba soudci)"}
+ },
+ "jen_jeden_soudce": {
+  "w35": {"co": "fakta (jen soudce 1)", "citace": "One farmer moves his fence back by morning", "proc": "přestavět plot přes noc při stoupající vodě sotva jde"}
+ }
+}

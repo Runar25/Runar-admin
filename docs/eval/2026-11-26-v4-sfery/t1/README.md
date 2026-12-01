@@ -39,6 +39,19 @@ postavený do obrazu vadou není (owner 2026-09-30) → **0 vad**.
 **Hranice:** pisatel není sol (Opus — ozvěny slov z pokynu dělá míň, RUNAR_DESIGN „Slova“ bod 8); n = 6 na rameno; jen EN; jeden obraz na
 dvojici. Platí pro stavbu a znění, ne pro chování solu.
 
+**Ověření proti datům solu (2026-12-01, bez API — owner: *„jestli to dělá sol, můžeš zjistit už teď podle toho, jak jsme ho už testovali“*):**
+339 uložených čtení solu (EN, `najdi_cteni.js --model sol`; produkce + laby, v2):
+- **konec:** „This may be“ na začátku poslední věty 9/339, s oslovením jménem (*„[jméno], this may …“*) dalších 24 → ~10 %; „may be“
+  v poslední větě 176/339 (52 %). Sol tu trojici ze znění konce v2 (*„names what this may be“*) přebírá, ale začátky střídá víc než pisatel —
+  ve v2 mu střídání dávají jméno a oblast (*„In your home, …“* 20×), které ve V4 nejsou → V4 bez nich čekám blíž k pisateli.
+- **věta 3:** u solu ve v2 začíná *„You can“* 25×, *„At home,“* 17×, *„You cannot“* 15× — řídí ji oblast a jméno; u obrazů, které sol dostal
+  ≥ 3× (jen 2 obrazy v produkci od 2026-10-09), se začátky věty 3 liší. *„By morning“* má sol 4/339 → formule z T1 je z mého řádku „takes it
+  one step on“, ne zvyk solu. Ve V4 bez oblasti a jména věta 3 nemá, co by ji měnilo → potvrzuje T2.
+
+**Vada, kterou soudci neměli jak chytit — nepravdivé fakto (owner 2026-12-01):** z16 *„A walker at one cairn sees the next, and nothing past
+it“* — *„v mlze asi vidíš jen jeden cairn, ale za pěkného počasí jich vidíš určitě víc“*. Soudci v T1 pravdivost nehodnotili; od T2 ano
+(kostra 2.42). Já jsem to čtení ownerovi poslal jako ukázku bez kontroly faktů.
+
 **Pro T2:** základ = rameno **B** (řádka „Third person…“), bez úhlu, obraz doslova; mění se jen vstup věty 3.
 
 ## Soubory
