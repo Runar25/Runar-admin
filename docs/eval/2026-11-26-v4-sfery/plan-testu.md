@@ -89,7 +89,7 @@ B3 napětí runy (P09) · B4 stín · B5 fáze · B6 dvě rozuzlení. Obraz, vě
 **Měří:** tvrzení o člověku (M5) · nese význam · M6 · formule · „you“; **ty** seřadíš druhy podle toho, co tě vtáhne. **n:** 3 runy × 6 druhů
 × 2 = 36. **Rozhodne:** které druhy jdou do losu.
 
-### T3 — definiční věta (věta 2)
+### T3 — definiční věta (věta 2) — ✅ hotovo 2026-12-01, [t3/README.md](t3/README.md) (D1 nejlepší 5/6, D3 0/6 klíčové slovo; těžké znění ve větě 3 zabralo)
 **Co se mění:** D1 definice jako ve v2 · D2 definice sféry · D3 zákon z obrazu · D4 dvě strany ([pokracovani-obrazu.md](pokracovani-obrazu.md)
 oddíl 3). Pokračování = vítěz T2, pevně.
 **Předpověď z v2:**

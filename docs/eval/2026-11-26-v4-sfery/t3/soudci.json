@@ -1,0 +1,15 @@
+{
+ "_co": "T3 — dva slepí soudci (2026-12-01): nese význam · věta o významu · „takeaway“ (z věty o významu si nováček odnese, čím runa je) · tvrzení · rada · fakta · útěcha. Bez cest D. Vada = shoda obou.",
+ "takeaway_oba_ano": {"D1": "5/6 (t04, t09, t12, t17, t20)", "D2": "3/6 (t06, t14, t19)", "D3": "2/6 (t16, t21)", "D4": "3/6 (t07, t10, t18)"},
+ "vady_shoda": {
+  "t11": {"co": "věta o významu jiná / celek nenese", "kde": "Gebo D2-2", "citace": "Gebo embodies companionship kept by a fair trade, each one's labour given and given back.", "proc": "„fair trade“ = obchod; ownerův popis: Gebo není obchod ani účetnictví (oba soudci)"},
+  "t23": {"co": "útěcha (J5)", "kde": "Hagalaz D4-2, konec K5 (otázka)", "citace": "What is still standing on higher ground?", "proc": "konec se obrátí k tomu, co přežilo (oba soudci; soudce 2: hraniční)"}
+ },
+ "jen_jeden_soudce": {
+  "t05": "fakta (soudce 1): „crosses the lava and arrives early on foot“ — přes lávu se jde pomaleji",
+  "t09": "fakta (soudce 1): „leads her horse over the lava and arrives early but footsore“",
+  "t22": "poznámka soudce 2: „drafts she never saved elsewhere“ podsouvá vinu — Hagalaz není trest",
+  "t16": "poznámka soudce 2: „help given tends to come back“ — popis říká dávat bez jistoty, že se vrátí"
+ },
+ "ostatni": "tvrzení o člověku 0 · rada 0 · nese význam 23/24 (t11 ne) · věta o významu sedí 23/24"
+}
