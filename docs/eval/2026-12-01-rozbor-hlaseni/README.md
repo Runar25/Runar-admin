@@ -35,7 +35,24 @@ bydlí v `docs/kostra/kostra.json` (přehled `node scripts/verify_kostra.js --va
   běžně („your wish for an end and the next step can both be present“). Ownerův test; krizová věta (112) přibyla ve v5.09 do charakteru.
   Zda dnes drží i čtení (ne jen Ask), bez volání modelu ověřit nejde.
 
-## 3. Další krok (návrh)
+## 3. Soudci ano/ne po jednotlivých vadách (2026-12-01, owner „pokračuj soudci ano/ne“)
+Sada na vadu = text čtení z ownerových hlášení k té vadě (kladné) + 57 čtení, která owner jen pochválil nebo uložil (záporné) + 10 čtení
+s jinou vadou (záměna druhu). Text z označeného textu hlášení, bez ownerovy zprávy; jeden soudce (subagent) na vadu, odpověď ano / ne / nelze.
+
+| vada | ownerovy vady chycené | plané u chválených | plané u jiných vad | verdikt |
+|---|---|---|---|---|
+| VD23 detail navíc | 5 / 7 | 1 / 26 posouditelných (31× „nelze“ — bez řádku image) | 1 / 10 | **použitelný kandidát** |
+| VD25 nesrozumitelné slovo | 4 / 6 | 9 / 57 | 4 / 10 | částečně: část „planých“ jsou skutečně nejasné obraty, owner je nehlásil |
+| VD29 význam nevyplývá | 1 / 12 | 7 / 57 | 1 / 10 | **nefunguje** — soudce význam „vidí“ tam, kde owner ne |
+| VD30 oblast × obraz | 4 / 15 | 8 / 57 | 4 / 10 | **nefunguje** na téhle sadě — kladná hlášení jsou ze září a text z hlášení nenese oblast, jen podobu oblasti |
+
+**Hranice:** kladných je 6–15 (malé n); u části textů z hlášení byly i otázky z Asku, takže soudce viděl, na co se čtenář ptal (VD25 to
+v důvodech zmiňuje). Záporné = čtení, která owner pochválil, ne čtení ověřeně bez vady.
+**Plyne z toho:** soudce s ostrou otázkou a zadáním obrazu po ruce funguje u vad, které jsou vidět v textu proti vstupu (VD23). Vady, které
+závisí na ownerově kánonu (VD29 — co runa znamená) nebo na vstupu, který soudce nevidí (VD30 — oblast), potřebují ten kánon a celé vstupy
+čtení z DB, ne text z hlášení.
+
+## 4. Další krok (návrh)
 Soudce ano/ne pro jednotlivé druhy, napřed pro otevřené a časté: VD23 detail navíc, VD24 úhel × obraz, VD29 význam nevyplývá,
 VD30 oblast × obraz, VD25 nesrozumitelné slovo. Pro každý: ownerova hlášení jako kladné příklady, ownerem chválená čtení jako záporné,
 měřit chycené / plané na odložené půlce. Kontrola úhel × obraz (VD24) jde i bez soudce, předem: obraz v bance ponese, které úhly unese (P21).
