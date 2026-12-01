@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-01 20:33:59",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "lane": "CODE-read",
+ "citace": "1. tohle cteni hlaseni delame porad dokola mistot oho aby  to bylu jednou pro vzdy hotove tak aby se z toho dalo cist. spousta vad je odstranena a pokazde kdzy to nacitas tak delas tu praci znova a znova. tohle se musi jednou pro vzdy vyresit. co navrhujes?\n2. |ano.",
+ "co": "Výsledek zpracování hlášení se nikde neukládá ve tvaru, ze kterého jde číst: §29 drží jen stav (new/triaged/fixed) a poznámku; stará hlášení zavřena „hromadně: staré, zpracované v konverzacích“. Vazba hlášení → druh vady → příčina → oprava (verze) chybí, takže každé „načti hlášení“ znovu čte a třídí totéž (dnes 350 hlášení třemi kodéry).",
+ "kde_bydlelo": "Druhy vad s příčinou a stavem bydlí v docs/kostra/kostra.json (sloty[].vady, KOSTRA.md „Známé vady“ a „Vyřešené vady“) — ale bez id, bez odkazu na hlášení a bez verze opravy; nacti_cteni.js --hotovo/--backlog vadu nežádá.",
+ "trida": "nezapsáno",
+ "zabrani": "Návrh předložen ownerovi 2026-12-01: vady v kostra.json dostanou stálé id (Vxx), verzi opravy a seznam hlášení; docs/kostra/hlaseni.json (jen id8, datum, verze, vada — bez textů) se naplní jednou ze 350 zakódovaných hlášení; nacti_cteni.js --hotovo/--backlog nepustí bez --vada <Vxx|nova|mimo>; hlášení po verzi opravy u vyřešené vady smoke/verify_kostra ohlásí jako „vrátilo se“. Do schválení nic z toho neplatí.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
