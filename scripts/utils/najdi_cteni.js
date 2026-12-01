@@ -11,7 +11,7 @@
 //   filtry: --typ cteni|ask · --model sol|opus|<část jména> · --runa Thurisaz · --lang en|is · --od 2026-09-24 (produkce)
 //           --text <regex> (text výstupu) · --prompt <regex> (jen záznamy s uloženým promptem) · --zdroj <část cesty>
 //           --draws klic=regex (produkce: např. ending=2$) · --bez-db · --jen-db
-//   --dle    seskupení tabulky (výchozí zdroj,model,lang,typ; další: runa, verze, rameno)
+//   --dle    seskupení tabulky (výchozí zdroj,model,lang,typ; další: runa, verze, rameno, draws.<klíč> např. draws.ending)
 //   --vypis N vypíše N textů (jména uživatelů maskovaná [jméno]) · --cele celé · --otazka i otázku uživatele (jen pro rozbor Asku)
 //   Výstup jen do konzole: texty nesou jména a ownerova čtení, do repa nepatří (DECISIONS 2026-08-08).
 'use strict';
@@ -125,7 +125,9 @@ const shoda = F.text ? (x) => re(F.text).test(x.text) : null;
 
 const sk = {};
 for (const x of C) {
-  const k = DLE.map((p) => p === 'zdroj' ? x.zdroj.split('/').slice(0, 2).join('/') : String(x[p] === undefined || x[p] === '' ? '—' : x[p])).join(' · ');
+  // 2026-12-01: „draws.<klíč>“ = los promptu (např. draws.ending „heavy:1“) — rozdělit čtení podle tvaru konce bez vlastního dotazu do DB
+  const pole = (p) => p.startsWith('draws.') ? (x.draws || {})[p.slice(6)] : x[p];
+  const k = DLE.map((p) => p === 'zdroj' ? x.zdroj.split('/').slice(0, 2).join('/') : String(pole(p) === undefined || pole(p) === '' ? '—' : pole(p))).join(' · ');
   const g = sk[k] = sk[k] || { n: 0, s: 0 }; g.n++; if (shoda && shoda(x)) g.s++;
 }
 console.log('záznamů: ' + C.length + (shoda ? ' · s textem /' + F.text + '/: ' + C.filter(shoda).length : '') + '   (seskupení: ' + DLE.join(', ') + ')');
