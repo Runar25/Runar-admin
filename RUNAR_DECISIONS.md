@@ -13910,3 +13910,15 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nasazeno 2026-12-01** (owner *„10. ano“*): `claude-proxy` v114 (P22, Kenaz se sférami) a v115 (tahle změna);
   `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): RUNAR_BACKLOG.md.
+
+## 2026-12-02 (1) — Pravdivé obrazy: Berkana, Eihwaz a Kenaz (hlína) opraveny (v5.27-true-images)
+
+- **Rozhodl:** owner 2026-12-02 *„13. ano“* (opravit dva nepravdivé obrazy) a *„14. změň“* (obraz Kenaz s hlínou před testem P22).
+- **Proč:** kontrola pravdivosti celé banky (`docs/eval/2026-12-02-pravdivost-obrazu/README.md`): ovce na Islandu rodí v květnu, ne
+  v zimě; dřevnatý jeřáb se poryvem nepoloží a nenarovná; suchá hlína praská a teplo rukou ji vysouší víc.
+- **Co:** Berkana *„In the darkest of winter the ewes carry their lambs inside the warm sheep-house“* (význam nurturing, motiv lamb drží) ·
+  Eihwaz *„The young birch by the farmhouse bends low in the gust and rights itself…“* (resilience) · Kenaz S2 *„He works the clay with
+  wet hands until it stops cracking and holds its shape“*. IS Greynir OK, vazby v korpusu (README labu). Identita obrazu (sáček, volba
+  admina) se mění s IS textem — starý pin na tyto tři obrazy přestane platit.
+- **Návrhy k 21 pochybným** čekají na ownerův výběr (README labu).
+- Affected doc(s): RUNAR_BACKLOG.md.
