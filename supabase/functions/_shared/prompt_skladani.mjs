@@ -124,7 +124,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.28-hagalaz-thought';   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
+const RUNAR_PROMPT_VERSION = 'v5.29-clear-images';   // 2026-12-02: 18 pochybných obrazů pravdivě a srozumitelně (+ 2 EN)   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -4156,7 +4156,7 @@ var RUNE_IMG_SEASONS = {
 // vetev single builderu; prazdny retezec = bez vetsiny hlasu, spadne na nahodne klice.
 var RUNE_IMAGES = [
   // 2026-09-23: přestěhováno od Fehu — obě brány ho čtou jako Jeru 3/3 (úroda v pravý čas, ne bohatství).
-  ['Jera','bright','Berjalyngið þyngist af bláberjum þegar ágúst kemur.','The berry-heath grows heavy with bilberries when August comes.','uppskera','harvest','P'],
+  ['Jera','bright','Berjalyngið þyngist af bláberjum síðla í ágúst.','The berry-heath grows heavy with blueberries in late August.','uppskera','harvest','P'],
   // 2026-09-23 (KUKY: „chleba je spis share nez plenty"): chleba neni Fehu — soudci ho ctou jako Jera 3/3, proto presunut tam. Misto nej fe (= jmeno runy), ktere roste a hybe se. Fehu 2/3 (soused Jera).
   ['Fehu','any','Féð er komið af fjalli og hjörðin er stærri en í vor.','The sheep are down from the mountain, and the flock is bigger than it was in spring.','auður','wealth','P'],
   // 2026-09-09: nahrazeno — puvodni obraz („The scree withstands every spring storm
@@ -4219,8 +4219,8 @@ var RUNE_IMAGES = [
   ['Wunjo','any','Húsið fyllist af röddum áður en maturinn er tilbúinn.','The house fills with voices before the food is ready.','að tilheyra','belonging','D', '', '', '', 'f'],
   ['Wunjo','any','Ein rödd byrjar sönginn og stofan tekur undir, línu fyrir línu.','One voice starts the song and the room finds it line by line.','að tilheyra','belonging','D'],
   ['Wunjo','any','Þú kemur inn úr kuldanum og einhver hefur kynt ofninn.','You come in out of the cold and someone has lit the stove.','að tilheyra','belonging','D', '', '', '', 'fhl'],
-  ['Hagalaz','cold','Élið skellur á úr heiðskíru og er farið jafn skjótt.','The squall strikes out of a clear sky and is gone just as fast.','náttúruöfl|truflun','nature force|disruption','E'],   // 2026-10-05: dva významy (krok A) — důvod u _seasonalImagery
-  ['Hagalaz','cold','Haglið lemur þakið og bráðnar á augabragði.','The hail hammers the roof and melts in an instant.','umbreyting|hagl','transformation|hail','E'],   // 2026-10-05 B: +1 význam z k4 (4/4), vyrovnává podíly významů Hagalazu (transformation jen 1+1 — ownerovi)
+  ['Hagalaz','cold','Élið skellur á í sólskininu og er farið jafn skjótt.','The squall strikes in the middle of sunshine and is gone just as fast.','náttúruöfl|truflun','nature force|disruption','E'],   // 2026-10-05: dva významy (krok A) — důvod u _seasonalImagery
+  ['Hagalaz','cold','Haglið lemur þakið og er horfið innan klukkustundar.','The hail hammers the roof and has melted away within the hour.','umbreyting|hagl','transformation|hail','E'],   // 2026-10-05 B: +1 význam z k4 (4/4), vyrovnává podíly významů Hagalazu (transformation jen 1+1 — ownerovi)
   ['Nauthiz','cold','Vorhretið lætur lambið leita fast að ylnum.','The spring cold-snap makes the lamb press close for warmth.','þroski','growth through challenge','P', '', '', 'postava'],
   ['Nauthiz','any','Þú prjónar áfram þótt garnið sé við það að klárast.','You keep knitting though the yarn is almost out.','þrýstingur','growth through challenge','D'],
   // 2026-09-10 (davka 1, Cowork): Nauthiz mel dosazitelnou JEDINOU stranku sveho
@@ -4230,14 +4230,14 @@ var RUNE_IMAGES = [
   ['Nauthiz','any','Þú notar peningana sem þú varst að leggja fyrir, því þakið bíður ekki fram á vor.','You use the money you were setting aside, because the roof will not wait for spring.','nauðsyn','necessity','D', '', '', '', 'fc'],
   ['Nauthiz','any','Svefninn tekur þig í miðri setningu, því líkaminn lætur ekki þræta við sig lengur.','Sleep takes you mid-sentence, because the body will not be argued with any longer.','nauðsyn','necessity','D', '', '', '', 'hc'],
   ['Nauthiz','any','Það skrapar í botninn á mjölkassanum þremur dögum áður en báturinn á að koma.','The flour bin scrapes empty three days before the boat is due.','þörf','need','D', '', '', '', 'fc'],
-  ['Nauthiz','any','Plantan í glugganum snýr sér að glerinu, að þeirri einu stund birtu sem hún fær.','The plant on the sill turns itself flat to the glass, toward the one hour of light it gets.','þörf','need','D'],
+  ['Nauthiz','any','Plantan í glugganum snýr sér að glerinu, að þeirri einu sólarstund sem hún fær.','The plant on the sill turns toward the glass, toward the one hour of sun it gets.','þörf','need','D'],
   ['Nauthiz','any','Reipið hefur þrútnað í bleytunni og hnúturinn gefur sig ekki, hvernig sem þú togar.','The rope has swollen tight in the wet and the knot will not give, however you pull.','þrýstingur','constraint','P'],
   ['Isa','cold','Lognkafaldið fellur beint niður og hylur allt hljóðlaust.','The windless snowfall comes straight down and covers everything without a sound.','kyrrstaða','stillness','E'],
   ['Isa','cold','Tjörnin er ísi lögð og bíður án þess að biðja um neitt.','The pond has iced over and waits without asking for anything.','að bíða','waiting','E'],
   ['Isa','any','Kaffibollinn kólnar á borðinu meðan þú bíður.','The cup of coffee goes cold on the table while you wait.','að bíða','waiting','D'],
   // 2026-11-19 (owner: obraz, který si člověk jednoduše představí): seno, které schne k obracení → jahody, Jera 3/3.
   ['Jera','bright','Jarðarberin við vegginn þroskast hægt og þú bíður þar til þau eru tilbúin.','The strawberries by the wall ripen slowly, and you wait until they are ready.','þolinmæði','patience','P'],
-  ['Jera','any','Daginn lengir hægt fram á vorið.','The day lengthens slowly toward spring.','þolinmæði','patience','E'],
+  ['Jera','any','Daginn lengir um nokkrar mínútur á hverjum degi fram á vorið.','The day lengthens by a few minutes every day toward spring.','þolinmæði','patience','E'],
   // 2026-10-01 (kontrola dvojic): testo = skryte zrani (Ingwaz ma skyr pres noc); starsi zneni testa se ve 2 ze 3 cteni stocilo k cekani
   // a „quiet working underneath“. Leto se vraci v zime (popis Jery: sklizis, co jsi udelal driv); zadne seti ani pestovani (KUKY u chleba 2026-09-23).
   // Jera 2/3 — treti hlas Isa s poznamkou „prirozeneji Jera, ale Jera uz ma obraz“ = vada zadani brany (par 1:1), ne obrazu.
@@ -4259,8 +4259,8 @@ var RUNE_IMAGES = [
   // 2026-09-23 (KUKY: chléb a setí se mu nelíbí): chléb pryč, odměna za dlouhou práci jako lopapeysa. Brána s popisy 3/3.
   // Korpus: í allan vetur 5325, loksins tilbúin 160, lopapeysan sem 44; is-grammar-qa čisté.
   ['Jera','any','Lopapeysan sem þú prjónaðir í allan vetur er loksins tilbúin.','The sweater you knitted all winter is finally finished.','umbun','reward','D', '', '', '', 'cfg'],
-  ['Eihwaz','any','Unga birkihríslan við bæinn sveigist í hviðunni og réttir sig um leið og hana lægir.','The young birch by the farmhouse bends low in the gust and rights itself the moment it drops.','seigla','resilience','P'],
-  ['Eihwaz','any','Þegar skriðan fer af stað tekur rótin álagið og jörðin fyrir ofan hana fer hvergi.','When the scree starts to slide the root takes the strain and the ground above it goes nowhere.','seigla','resilience','P'],
+  ['Eihwaz','any','Unga birkihríslan við bæinn sveigist í hviðunni og réttir sig um leið og hana lægir.','The young birch by the farmhouse bends low in the gust and rights itself the moment the wind drops.','seigla','resilience','P'],
+  ['Eihwaz','any','Brekkan þar sem birkið bindur jarðveginn fer hvergi þegar skriðan fellur úr berri hlíðinni við hliðina.','The slope where the birch binds the soil stays put when the landslide comes down the bare hillside beside it.','seigla','resilience','P'],
   ['Perth','any','Andartak glittir í eitthvað á botni lónsins áður en gruggið hylur það aftur.','For a moment something glints on the lagoon bed before the silt covers it again.','hið hulda sem kemur í ljós','the hidden coming to light','E'],
   ['Perth','any','Í lágri sól koma fótsporin í ljós yfir túnið, andartak, áður en birtan breytist og þau hverfa.','In the low sun a whole trail of footprints comes to light across the field, for a moment, before the light shifts and they are gone.','hið hulda sem kemur í ljós','the hidden coming to light','E'],
   // 2026-09-22 (KUKY „udelej", popis Perth: „ne *nic nevim*, ale *jeste nevim*… mozna ted neni
@@ -4276,7 +4276,7 @@ var RUNE_IMAGES = [
   // 2026-09-22 (dve ohniska): svetlo + cesta + dvere — zustava svetlo v okne jako cin ochrany.
   // 2026-09-23 (identitni brana, 3 slepi soudci): okno cetli jako Othila 3/3 (domov), i opravene „v necase" -> sob na strazi, Algiz 3/3 ve dvou kolech. Lampa ne: pozemek Kenaz [22].
   ['Algiz','any','Hreindýrið lyftir höfðinu og er á varðbergi.','The reindeer lifts its head, on guard.','vernd','protection','P', '', '', 'postava'],
-  ['Sowilo','bright','Miðnætursólin sest aldrei alveg um Jónsmessuna.','The midnight sun never quite sets around Midsummer.','sól','sun','E','midnight-sun'],
+  ['Sowilo','bright','Um Jónsmessuna dýfir sólin sér rétt aðeins í hafið og nóttin er björt.','Around Midsummer the sun only just dips into the sea, and the night stays bright.','sól','sun','E','midnight-sun'],
   ['Sowilo','bright','Sólin brýst loks í gegn og glampar á blautu grjóti.','The sun finally breaks through and glints on the wet stones.','skýrleiki','clarity','E'],
   // 2026-09-09: nahrazeno — „never tilts" je nehybnost, tedy pole Isy; soudce cetl
   // Tiwaz jako Isu opakovane (nejcastejsi jednotliva zamena celeho testu, 5x).
@@ -4302,7 +4302,7 @@ var RUNE_IMAGES = [
   ['Thurisaz','bright','Brenninetlan vex við dyrnar; sá sem fer of hratt fram hjá brennir sig á henni.','The nettle grows by the door; whoever goes past too fast gets stung.','þyrnir','thorn','P'],
   ['Hagalaz','any','Í nótt reif rokið gömlu girðinguna niður og túnið liggur opið.','In the night the gale tore the old fence down, and the field lies open.','hreinsun','clearing','E'],
   ['Hagalaz','any','Rafmagnið fer af í óveðrinu og allt sem gengur sjálfkrafa stöðvast.','The power goes out in the storm, and everything that runs by itself stops.','truflun|náttúruöfl','disruption|nature force','D'],   // 2026-10-05 B: +1 význam z k4 (4/4), vyrovnává podíly významů Hagalazu
-  ['Hagalaz','any','Eftir óveðrið stendur aðeins tréð sem átti djúpar rætur.','After the storm, only the tree with deep roots is still standing.','umbreyting|hreinsun','transformation|clearing','E'],   // 2026-10-05 B: +1 význam z k4 (4/4), vyrovnává podíly významů Hagalazu (transformation 0/4 — ownerovi)
+  ['Hagalaz','any','Eftir óveðrið stendur enn tréð sem á djúpar rætur.','After the storm, the tree with deep roots is still standing.','umbreyting|hreinsun','transformation|clearing','E'],   // 2026-10-05 B: +1 význam z k4 (4/4), vyrovnává podíly významů Hagalazu (transformation 0/4 — ownerovi)
   // 2026-09-23 (KUKY „2. ano“): 9 obrazů z ownerových popisů run (audit obrazů, sekce 5) — brána S POPISY 3/3 každý;
   // „dva nesou jedno koryto“ vyřazen (Ehwaz 3/3). + Jera: sušená ryba (jaro–září) a uzené jehněčí (zima), ať má Jera
   // v každém ročním období dost variant po odchodu chleba. IS: kandidati prošli korpusem + is-grammar-qa (audit 2026-09-23).
@@ -4333,7 +4333,7 @@ var RUNE_IMAGES = [
   // 16 z 18 prošlo (15 zařazeno; 14× 3/3, skyr 2/3), kontroly 2/2. Vyřazeno: pupeny na holé bříze (Ingwaz 3/3),
   // palčáky, ze kterých dítě vyrostlo (Jera 3/3), a žitné těsto u horkého pramene (prošlo, ale je to zase chléb —
   // owner 2026-09-23 chléb u Jery nechtěl). IS: korpus + is-grammar-qa (workflow tenke-runy-obrazy).
-  ['Uruz','cold','Hreindýrstarfurinn öslar snjóinn upp að bringu og hægir ekki á sér.','The reindeer stag wades through chest-deep snow and does not slow down.','frumkraftur','raw power','P', '', '', 'postava'],
+  ['Uruz','cold','Hreindýrstarfurinn öslar snjóinn upp að bringu og heldur áfram.','The reindeer stag wades through chest-deep snow and keeps going.','frumkraftur','raw power','P', '', '', 'postava'],
   ['Uruz','cold','Þú rekur járnkarlinn af öllu afli í frosna jörðina og hún gefur sig.','You drive the iron bar into the frozen ground with all your might, and it gives way.','frumkraftur','raw power','P'],
   ['Uruz','any','Strákurinn fer í sjómann við stóra bróður sinn og vinnur í fyrsta sinn.','The boy arm-wrestles his big brother and wins for the first time.','styrkur','strength','D', '', '', '', 'f'],
   ['Berkana','any','Nýfædda barnið liggur í fyrsta sinn í fangi móður sinnar.','The newborn lies in its mother\'s arms for the first time.','fæðing','birth','P', '', '', '', 'fh'],   // 2026-11-14: osoba navíc pryč (KUKY: „osoba si musí zasloužit být v obraze“), brána k8 3/3, DECISIONS 2026-11-14 (6)
@@ -4343,13 +4343,13 @@ var RUNE_IMAGES = [
   // 2026-11-19 (owner: obraz, který si člověk jednoduše představí): skyr ze starého (cizinec si ho nepředstaví) → těsto pod utěrkou, Ingwaz 3/3.
   ['Ingwaz','any','Deigið lyftir sér undir dúknum á meðan enginn horfir.','The dough rises under the cloth while no one is watching.','möguleiki','potential','D'],
   ['Ingwaz','cold','Fylfull hryssa krafsar í snjóinn úti í haga; folaldið fæðist ekki fyrr en með vorinu.','A mare in foal paws the snow in the pasture; her foal will not be born until spring.','nýtt líf','new life','P', '', '', 'postava'],
-  ['Dagaz','any','Síðasta haftið í göngunum er sprengt og dagsbirtan skín inn hinum megin frá.','The last wall of rock in the tunnel is blasted, and daylight shines in from the other side.','bylting','breakthrough','P'],
+  ['Dagaz','any','Síðasta haftið í göngunum er sprengt og í fyrsta sinn blæs loft í gegn hinum megin frá.','The last wall of rock in the tunnel is blasted, and for the first time air blows through from the other side.','bylting','breakthrough','P'],
   ['Dagaz','bright','Þú stendur uppi í skarðinu milli tveggja dala; fyrir aftan þig er enn dimmt en fram undan er orðið bjart.','You stand high in the pass between two valleys; behind you it is still dark, and ahead it has grown light.','tímamót','turning point','P'],
-  ['Dagaz','bright','Um lágnættið verður allt hljótt eitt andartak; svo syngja fuglarnir aftur og nýr dagur er runninn upp.','At midnight all goes quiet a moment; then the birds sing again, and a new day has dawned.','dögun','dawn','E'],
+  ['Dagaz','bright','Í bjartri sumarnóttinni verður allt hljótt eitt andartak; svo syngja fuglarnir aftur og nýr dagur er runninn upp.','In the bright summer night all goes quiet a moment; then the birds sing again, and a new day has dawned.','dögun','dawn','E'],
   ['Blank','bright','Þú flettir gestabókinni í fjallaskálanum og kemur að auðri síðu.','You leaf through the guestbook in the mountain hut and come to a blank page.','óskrifað blað','unwritten potential','D'],
   ['Blank','bright','Þú leitar að nafni dalsins á kortinu, en þar stendur ekkert.','You look for the valley\'s name on the map, but nothing is written there.','hið óþekkta','the unknown','P'],
-  ['Blank','bright','Svartur sandur teygir sig út að sjóndeildarhring og hvergi sjást kennileiti.','Black sand stretches out to the horizon, and nowhere are any landmarks to be seen.','tómið','the void','E'],
-  ['Berkana','bright','Birkið laufgast fyrst allra, þótt jörðin sé enn köld.','The birch leafs out before all the rest, though the ground is still cold.','nýtt upphaf','new beginnings','P'],
+  ['Blank','bright','Svartur sandur teygir sig út í þokuna og hvergi sjást kennileiti.','Black sand stretches out into the fog, and nowhere are any landmarks to be seen.','tómið','the void','E'],
+  ['Berkana','bright','Birkið laufgast þótt jörðin sé enn köld.','The birch leafs out though the ground is still cold.','nýtt upphaf','new beginnings','P'],
   ['Berkana','bright','Lömbin stíga fyrstu sporin úti í maí.','The lambs take their first steps outside in May.','nýtt upphaf','new beginnings','P','lamb'],
   ['Berkana','any','Fyrsta skref barnsins yfir gólfið er óstöðugt en ákveðið.','The child\'s first step across the floor is unsteady but sure.','nýtt upphaf','new beginnings','D', '', '', '', 'fg'],
   ['Ehwaz','any','Hesturinn finnur vaðið yfir jökulána þótt þú sjáir það ekki.','The horse finds the ford across the glacial river though you cannot see it.','traust milli tveggja','trust','P'],
@@ -4393,7 +4393,7 @@ var RUNE_IMAGES = [
   ['Othila','any','Skaftið á gömlu ausunni er slitið þar sem aðrar hendur héldu um það.','The handle of the old ladle is worn smooth where other hands held it.','arfur','inheritance','D'],
   // 2026-09-25: EN obou řádků níž pojmenuje svítání — dřív „The turn of the light“ (kalk „Ljósaskiptin“) dal „grey hour“.
   ['Dagaz','any','Ljósaskiptin koma án þess að þú takir eftir hvenær nóttin varð að degi.','Dawn comes without your noticing when night became day.','dögun','dawn','E'],
-  ['Dagaz','cold','Fyrsta skíman snýr aftur eftir svartasta skammdegið.','The first glimmer returns after the blackest midwinter dark.','dögun','dawn','E'],
+  ['Dagaz','cold','Eftir margar vikur í skugga fjallsins nær sólin aftur niður í fjörðinn.','After many weeks in the mountain\'s shadow, the sun reaches down into the fjord again.','dögun','dawn','E'],
   ['Dagaz','any','Þú vaknar og birtan í herberginu hefur þegar breyst.','You wake, and dawn has already changed the light in the room.','umbreyting','turning point','D'],
   // 2026-10-01 (kontrola dvojic): za mlhou NECO je — ve 4 z 5 cteni („the home beyond it stands“, „the far shore“) = slovnik Perth, brana Perth 3/3.
   // Prazdna runa = chybi znak, ne skryta vec (popis: „Nehledej vyznam tam, kde zatim zadny neni“). Nebe bez znameni k pocasi, Blank 3/3 (druha volba Perth 3x).
@@ -4421,11 +4421,11 @@ var RUNE_IMAGES = [
   ['Isa','any','Klukkan á veggnum hefur stöðvast og enginn hefur dregið hana upp.','The clock on the wall has stopped and no one has wound it.','kyrrstaða','waiting','D'],
   // 2026-10-01 (kontrola dvojic): zelenajici trava = viditelny rust (Berkana); jedine cteni (2026-09-21) muselo napsat protimluv („greens… shows nothing“),
   // brana Berkana 2, Isa 1. Pysja v nore zraje uzavrena a ven jde az hotova (popis Ingwaz), Ingwaz 3/3. Zvire v hlavni roli -> 'postava'.
-  ['Ingwaz','bright','Lundapysjan hírist allt sumarið inni í holunni þar sem enginn sér hana og fer ekki fyrr en hún er tilbúin að halda út á hafið.','The puffin chick huddles deep in its burrow all summer where no one sees it, and does not leave until it is ready for the sea.','innri vöxtur','inner development','P', '', '', 'postava'],
+  ['Ingwaz','bright','Lundapysjan hírist vikum saman inni í holunni þar sem enginn sér hana og fer ekki fyrr en hún er tilbúin að halda út á hafið.','The puffin chick huddles deep in its burrow for weeks where no one sees it, and does not leave until it is ready for the sea.','innri vöxtur','inner development','P', '', '', 'postava'],
   ['Ingwaz','bright','Eggið liggur heilt í hreiðrinu, hlýtt, og ekkert í því sést enn.','The egg lies whole in the nest, warm, and nothing of it shows yet.','möguleiki','potential','P'],
-  ['Thurisaz','any','Þyrnigerðið hleypir engu í gegn án þess að taka eitthvað í staðinn.','The thorn hedge lets nothing through without cost.','þyrnir|vernd','thorn|protection','P'],   // 2026-10-05 C: oba dosavadní významy (IS i EN soudci) potvrzeny v k4 4/4 → dvojice
-  ['Thurisaz','cold','Þyrnóttur runninn stendur ber og svartur í hríðinni, en broddarnir bíða enn.','The thorn-bush stands bare and black in the blizzard, but the spines are still waiting.','þyrnir|aðgát','thorn|caution','E'],   // 2026-10-05 C: oba dosavadní významy (IS i EN soudci) potvrzeny v k4 4/4 → dvojice
-  ['Berkana','cold','Í svartasta skammdeginu ganga ærnar með lömbin inni í hlýja fjárhúsinu.','In the darkest of winter the ewes carry their lambs inside the warm sheep-house.','umhyggja','nurturing','D','lamb', '', 'postava'],
+  ['Thurisaz','any','Rósarunninn við vegginn hleypir engri hendi í gegn án þess að rispa hana.','The rosebush by the wall lets no hand through without a scratch.','þyrnir|vernd','thorn|protection','P'],   // 2026-10-05 C: oba dosavadní významy (IS i EN soudci) potvrzeny v k4 4/4 → dvojice
+  ['Thurisaz','cold','Rósarunninn við húsið stendur ber í hríðinni, en þyrnarnir eru þar enn.','The rosebush by the house stands bare in the blizzard, but its thorns are still there.','þyrnir|aðgát','thorn|caution','E'],   // 2026-10-05 C: oba dosavadní významy (IS i EN soudci) potvrzeny v k4 4/4 → dvojice
+  ['Berkana','cold','Í svartasta skammdeginu ganga ærnar með lömbin inni í fjárhúsinu.','In the darkest of winter the ewes are in lamb inside the sheep-house.','umhyggja','nurturing','D','lamb', '', 'postava'],
   ['Berkana','bright','Æðarkollan leiðir ungana sína niður að vatninu fyrsta morguninn.','The eider leads her ducklings down to the water on their first morning.','umhyggja','nurturing','P', '', '', 'postava'],
   ['Berkana','bright','Rabarbarinn teygir sig upp úr kaldri moldinni við suðurvegginn.','The rhubarb noses up through the cold soil by the south wall.','nýtt upphaf','new beginnings','P'],
   // 2026-09-23 (KUKY: „mluvi o teplu a pak fire, pod kamenem to nesedi"): horky pramen je teplo bez svetla i plamene; skryte teplo uz nese [21]. Kyndill = prvni klic Kenaz. Kenaz 3/3.
@@ -4496,7 +4496,7 @@ var RUNE_IMAGES = [
   // or yarn, as in cloth“) — sol z něj dělal nit 2/2 (čtení 00bd8b0e, 43a1fce2) a trn neměl sílu Thurisazu. EN doloženo v knihách
   // (Ngram: „thorns tore“, „thorn tore“, „tore his sleeve“); IS rífa + 4. p. (ISLEX „hann datt og reif buxurnar“, korpus „reif buxurnar“
   // 48), is-grammar-qa čisté. Bez identitní brány, na ownerovo slovo (vzor: Kenaz, DECISIONS 2026-10-04 (1)).
-  ['Thurisaz', 'any', 'Þyrnir rífur ermina einu skrefi frá gilbrúninni.', 'A thorn tears your sleeve one step short of the gully\'s edge.', 'aðgát', 'caution', 'P'],
+  ['Thurisaz', 'any', 'Þú hrasar og hvass hraunsteinn rífur gat á ermina einu skrefi frá gilbrúninni.', 'You stumble, and a sharp lava stone tears a hole in your sleeve one step short of the gully\'s edge.', 'aðgát', 'caution', 'P'],
   ['Wunjo', 'any', 'Morguninn eftir rifrildið hlæið þið bæði að því sama.', 'The morning after the quarrel, you both laugh at the same thing.', 'sátt', 'harmony', 'D', '', '', '', 'lf'],
   // 2026-10-05 (KUKY „přepsat trajekt“): „On the wedding day, the storm keeps the ferry in harbour.“ nesl vlastní příběh (svatba, hosté),
   // bouře v něm jen zdržela a krupobití si model dodal sám; podoba oblasti „generace“ se na svatbu přilepila (čtení 948649a5:
