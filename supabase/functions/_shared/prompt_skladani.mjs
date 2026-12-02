@@ -124,7 +124,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.26-hagalaz-no-comfort';   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
+const RUNAR_PROMPT_VERSION = 'v5.27-true-images';   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -4259,7 +4259,7 @@ var RUNE_IMAGES = [
   // 2026-09-23 (KUKY: chléb a setí se mu nelíbí): chléb pryč, odměna za dlouhou práci jako lopapeysa. Brána s popisy 3/3.
   // Korpus: í allan vetur 5325, loksins tilbúin 160, lopapeysan sem 44; is-grammar-qa čisté.
   ['Jera','any','Lopapeysan sem þú prjónaðir í allan vetur er loksins tilbúin.','The sweater you knitted all winter is finally finished.','umbun','reward','D', '', '', '', 'cfg'],
-  ['Eihwaz','any','Reyniviðurinn við bæinn leggst flatur í hviðunni og réttir sig um leið og hana lægir.','The rowan by the farmhouse bends flat in the gust and rights itself the moment it drops.','seigla','resilience','P'],
+  ['Eihwaz','any','Unga birkihríslan við bæinn sveigist í hviðunni og réttir sig um leið og hana lægir.','The young birch by the farmhouse bends low in the gust and rights itself the moment it drops.','seigla','resilience','P'],
   ['Eihwaz','any','Þegar skriðan fer af stað tekur rótin álagið og jörðin fyrir ofan hana fer hvergi.','When the scree starts to slide the root takes the strain and the ground above it goes nowhere.','seigla','resilience','P'],
   ['Perth','any','Andartak glittir í eitthvað á botni lónsins áður en gruggið hylur það aftur.','For a moment something glints on the lagoon bed before the silt covers it again.','hið hulda sem kemur í ljós','the hidden coming to light','E'],
   ['Perth','any','Í lágri sól koma fótsporin í ljós yfir túnið, andartak, áður en birtan breytist og þau hverfa.','In the low sun a whole trail of footprints comes to light across the field, for a moment, before the light shifts and they are gone.','hið hulda sem kemur í ljós','the hidden coming to light','E'],
@@ -4425,7 +4425,7 @@ var RUNE_IMAGES = [
   ['Ingwaz','bright','Eggið liggur heilt í hreiðrinu, hlýtt, og ekkert í því sést enn.','The egg lies whole in the nest, warm, and nothing of it shows yet.','möguleiki','potential','P'],
   ['Thurisaz','any','Þyrnigerðið hleypir engu í gegn án þess að taka eitthvað í staðinn.','The thorn hedge lets nothing through without cost.','þyrnir|vernd','thorn|protection','P'],   // 2026-10-05 C: oba dosavadní významy (IS i EN soudci) potvrzeny v k4 4/4 → dvojice
   ['Thurisaz','cold','Þyrnóttur runninn stendur ber og svartur í hríðinni, en broddarnir bíða enn.','The thorn-bush stands bare and black in the blizzard, but the spines are still waiting.','þyrnir|aðgát','thorn|caution','E'],   // 2026-10-05 C: oba dosavadní významy (IS i EN soudci) potvrzeny v k4 4/4 → dvojice
-  ['Berkana','cold','Ærin ber inni í húsi um miðjan vetur og lambið finnur hlýjuna í myrkrinu.','The ewe gives birth indoors in midwinter and the lamb finds the warmth in the dark.','umhyggja','nurturing','D','lamb', '', 'postava'],
+  ['Berkana','cold','Í svartasta skammdeginu ganga ærnar með lömbin inni í hlýja fjárhúsinu.','In the darkest of winter the ewes carry their lambs inside the warm sheep-house.','umhyggja','nurturing','D','lamb', '', 'postava'],
   ['Berkana','bright','Æðarkollan leiðir ungana sína niður að vatninu fyrsta morguninn.','The eider leads her ducklings down to the water on their first morning.','umhyggja','nurturing','P', '', '', 'postava'],
   ['Berkana','bright','Rabarbarinn teygir sig upp úr kaldri moldinni við suðurvegginn.','The rhubarb noses up through the cold soil by the south wall.','nýtt upphaf','new beginnings','P'],
   // 2026-09-23 (KUKY: „mluvi o teplu a pak fire, pod kamenem to nesedi"): horky pramen je teplo bez svetla i plamene; skryte teplo uz nese [21]. Kyndill = prvni klic Kenaz. Kenaz 3/3.
@@ -4467,7 +4467,7 @@ var RUNE_IMAGES = [
   ['Kenaz', 'any', 'Þú kveikir á lampanum yfir borðinu og sérð þá fyrst auða stólinn.', 'You switch on the lamp over the table, and only then do you see the empty chair.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', 'f', 'S1'],   // P22: sféra S1
   // P22 2026-12-01 (CODE-read, docs/eval/2026-12-01-kenaz-sfery/README.md; IS Greynir + korpus u vazeb): S2 tvořivá síla, S3 oheň, který potřebuje živit
   ['Kenaz', 'any', 'Seint um kvöldið tekur skissan loks á sig þá mynd sem hún hafði leitað að.', 'Late in the evening the sketch finally takes the shape she had been looking for.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],
-  ['Kenaz', 'any', 'Leirinn hitnar í höndum hans þar til hann springur ekki lengur og heldur lögun sinni.', 'The clay warms in his hands until it stops cracking and holds its shape.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],
+  ['Kenaz', 'any', 'Hann hnoðar leirinn með blautum höndum þar til leirinn springur ekki lengur og heldur lögun sinni.', 'He works the clay with wet hands until it stops cracking and holds its shape.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],
   ['Kenaz', 'any', 'Fyrir svefninn setur hún ösku yfir glæðurnar svo að eldurinn lifi til morguns.', 'Before bed she covers the embers with ash, so the fire lives until morning.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
   ['Kenaz', 'any', 'Varðeldurinn logar aðeins meðan einhver heldur áfram að bæta á eldinn.', 'The campfire burns only as long as someone keeps feeding it.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3'],
   ['Kenaz', 'any', 'Hugmyndin sem hún krotaði á servíettu lifir enn af því að hún snýr alltaf aftur að henni.', 'The idea she scribbled on a napkin is still alive because she keeps coming back to it.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
