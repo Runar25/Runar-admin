@@ -625,6 +625,14 @@
      "pricina": "tvar konce bez vazby na význam runy",
      "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
      "stav": "otevřené"
+    },
+    {
+     "id": "VD39",
+     "kde": "kombinace",
+     "t": "dvě otázky za sebou: čtení končí otázkou a pod ✦ stojí další otázka",
+     "pricina": "tvar konce „a question“ se losuje nezávisle na myšlence ✦, která bývá také otázkou",
+     "doklad": "čtení 21f28faa (2026-12-02), docs/eval/2026-12-01-kenaz-sfery/README.md oddíl 4",
+     "stav": "otevřené"
     }
    ],
    "varianty": [

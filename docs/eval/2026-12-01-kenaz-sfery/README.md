@@ -62,3 +62,16 @@ mechanismus sféry u všech deseti (věty soudce v kroku A). Zkouška čtením p
 - **Jak sféru zvolí člověk** — v testu ji volí owner volbou obrazu (`IMG_PIN`); UI volby sféry pro uživatele se dělá až po testu.
 - **Stinná strana Kenaz** (světlo, které ukáže, co bychom raději neviděli) je uvnitř S1 (O06, O08), ne zvlášť.
 - **Po testu:** ownerův rozbor + soudci VD23 a VD29 nad čteními (`node scripts/nacti_cteni.js`); co se ukáže, jde do tabulky výš.
+
+## 4. První testy na produkci a rozbor s Gemini (2026-12-02)
+Zdroj doslova: `konzultace/2026-12-02-gemini-vrstvy-obrazu.md`. Owner: „největší problém se ukázal být úhel, který zasazuje seekera do
+pozic, které obraz nenabízí“.
+- **Výheň (S2, úhel [1] „smallest detail“, čtení 21f28faa):** věta 1 „a dull patch remains where the glow does not reach“ — slova
+  *edge, dull, patch, remains, where, reach* nejsou v žádném vstupu (rozbor `kostra_vstupy.js`); úhel chtěl místo, které obraz nemá, a model
+  sféru obrátil (žár → kam žár nedosáhne). Vada VD24 a VD23. **Soudce VD23 ji nechytil** („tmavé místo plyne z tmavé kůlny“) — první
+  ostrý případ, který minul: detail, který sféru obrací, se do jeho otázky nevejde.
+- **Věta významu** „Kenaz embodies creative power made visible…“ = slovo sféry doslova (VD12 / S08) ve slovníkovém rámci.
+- **Dvě otázky za sebou:** tvar konce „a question“ + otázka pod ✦. Nová vada do registru.
+- **Popel přes uhlíky (S3, čtení 96ecdd69):** obraz ve 3. osobě („she“) se kvůli pravidlu oslovení stal „you“; úhel [0] přidal
+  *hearth, eye, settles, thin, grey*; soudce VD29 hlásí, že věta významu míří k „uchování žáru“, ne k odhalení — srovnává s popisem celé
+  runy, ne se sférou S3. Soudce VD29 pro sféry potřebuje popis sféry.
