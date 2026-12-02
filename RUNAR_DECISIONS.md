@@ -13971,3 +13971,15 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Hranice:** jeden slepý čtenář (Claude, islandština „dobrá, ne rodilá“, jak sám uvedl); jen znalost modelu. Téměř dvojice
   (Hagalaz élið × kroupy, dva Thurisaz s růží) nechány — jiná sezóna, nic nepravdivého.
 - Affected doc(s): RUNAR_BACKLOG.md, docs/eval/2026-12-02-pravdivost-obrazu/README.md.
+
+## 2026-12-02 (5) — Obrazy z pěti domén (Land, Craft, Hearth, Wayfaring, Body); moderní obrazy zatím vyřazené
+
+- **Rozhodl:** owner 2026-12-02 k návrhu Gemini (`docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-pet-domen.md`):
+  *„1. všech pět 2. moderní asi zatím vyřadíme a budeme doplňovat až později 3. ano předej“* (V4).
+- **Co:** nové obrazy (sféry v2, P22, a dál) berou hmotu z pěti domén: Land (krajina, živly, zvířata) · Craft (nástroje, dílna, kov, dřevo,
+  vlna, kámen) · Hearth (dům, oheň, jídlo, nádoby, dveře) · Wayfaring (cesta, loď, lano, brod, náklad) · Body (dech, ruka, zrak, chůze, únava
+  — tělo postavy ve scéně, nikdy tvrzení o čtenáři, J2). Moderní technika (telefon, auto, kancelář, plast, výpadek proudu…) zatím ne.
+  Rozšiřuje 2026-11-26 (6) (V4: Land a Craft, Current zatím ne) — předáno V4. Mění postup obrazu 2.4 („dnešní doba“) pro nové obrazy:
+  scéna, kterou člověk zná, ale bez moderní techniky.
+- **Vynucuje:** `scripts/verify_obrazy_navrh.js` (pole domena povinné, moderní slova = FAIL; 10 útoků).
+- Affected doc(s): `docs/postup-obraz.md` oddíl 5 bod 8 — v témže commitu.
