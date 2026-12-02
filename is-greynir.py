@@ -43,12 +43,19 @@ STARE_DNI = 14   # starší kontrola aktualizací = varování (úloha běží t
 
 try:
     import reynir_correct as rc
-except ImportError:
+except ImportError as _chyba:
     rc = None
     if os.path.exists(VPY) and os.path.normcase(os.path.abspath(sys.executable)) != os.path.normcase(os.path.abspath(VPY)):
         sys.exit(subprocess.call([VPY, '-X', 'utf8', os.path.abspath(__file__)] + sys.argv[1:]))
     if '--aktualizace' not in sys.argv:
-        print('GreynirCorrect není nainstalovaný (čekám ho v %s) — instalace: DECISIONS 2026-10-10 (40).' % VENV)
+        # Ve venv samotném import spadl = venv existuje, ale nejde načíst (2026-12-02: Windows Application Control zablokoval
+        # DLL _trie). Dřív tu stálo „není nainstalovaný“ i v tomhle případě — hláška lhala o příčině (§19.2).
+        if os.path.exists(VPY):
+            print('GreynirCorrect ve %s NEJDE NAČÍST: %s' % (VENV, _chyba))
+            if 'Application Control' in str(_chyba):
+                print('  → Windows (Smart App Control / Application Control) blokuje knihovnu; povolit může jen owner ve Windows Security.')
+        else:
+            print('GreynirCorrect není nainstalovaný (čekám ho v %s) — instalace: DECISIONS 2026-10-10 (40).' % VENV)
         sys.exit(2)
 
 
