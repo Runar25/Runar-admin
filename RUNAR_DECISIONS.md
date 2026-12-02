@@ -13920,5 +13920,6 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Eihwaz *„The young birch by the farmhouse bends low in the gust and rights itself…“* (resilience) · Kenaz S2 *„He works the clay with
   wet hands until it stops cracking and holds its shape“*. IS Greynir OK, vazby v korpusu (README labu). Identita obrazu (sáček, volba
   admina) se mění s IS textem — starý pin na tyto tři obrazy přestane platit.
+- **Nasazeno 2026-12-02:** `claude-proxy` v116; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - **Návrhy k 21 pochybným** čekají na ownerův výběr (README labu).
 - Affected doc(s): RUNAR_BACKLOG.md.
