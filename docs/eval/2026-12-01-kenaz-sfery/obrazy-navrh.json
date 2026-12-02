@@ -35,19 +35,20 @@
   {
    "id": "K-S3-poleno",
    "sfera": "S3 Péče o oheň",
-   "en": "A log goes onto the embers, and the flames come back to life.",
+   "en": "Putting a log onto the embers brings the flames back to life.",
    "is": "Viðarkubbur er lagður á glæðurnar og logarnir lifna við á ný.",
    "is_overeno": "Greynir OK; korpus „lagður á“ 5865, „á glæðurnar“ 13, „lifna við“ 1940, „við á ný“ 674 (podmět + sloveso jako dvojice v korpusu 0 — vazba je „lifna við“)",
    "seeker": "v ději",
    "skrtaci": "poleno na uhlíky → plameny znovu ožijí — péče oživí oheň, bez ní by zhasl",
    "slova": {
+    "putting": "čin péče — přiložit; kdo přikládá, je seeker (věta ho nejmenuje)",
     "log": "potrava ohně = pozornost a péče, kterou člověk dá",
-    "goes onto": "čin péče, přiložit",
     "embers": "co zbylo z nápadu nebo zájmu, který skoro vyhasl",
+    "brings": "příčina a následek: péče → oheň znovu žije",
     "flames": "nápad nebo zájem, který zase hoří",
-    "come back to life": "čemu dáš pozornost, znovu roste"
+    "life": "čemu dáš pozornost, znovu roste"
    },
-   "poznamka": "nahrazuje „The campfire burns only as long as it is fed“ — slepý soudce: je to pravidlo, ne okamžik, chybí ruka a poleno"
+   "poznamka": "nahrazuje „The campfire burns only as long as it is fed“ — slepý soudce: je to pravidlo, ne okamžik, chybí ruka a poleno · 2026-12-02 owner: „nemůže být něco jako putting a log onto…?“ — „goes onto“ (poleno jde samo) → „Putting … brings“: čin a jeho následek v jedné větě, bez osoby. IS beze změny (trpný rod nese týž děj)."
   }
  ]
 }

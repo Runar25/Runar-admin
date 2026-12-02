@@ -69,3 +69,9 @@ tvořit či upravovat obrazy a přicházet na ně“*. Metodika od Gemini doslov
 6. **Vynucuje stroj:** návrh obrazu žije v `docs/eval/**/obrazy-navrh.json` a `scripts/verify_obrazy_navrh.js` ho bez délky, osoby se
    zdůvodněním, významu každého slova, seekera, sféry, škrtací zkoušky a ověřené islandštiny nepustí do commitu (pre-commit).
    Nové pravidlo z tvorby → sem a do té kontroly.
+7. **Pořadí tvorby — lidský význam napřed, obraz až potom** (owner 2026-12-02, z Gemini: `docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-lidsky-vyznam-napred.md`):
+   (1) lidská situace obyčejnou řečí, 1–2 věty, děj se stínem (co se stane, když je toho moc, málo, nebo ve špatnou chvíli), bez
+   terapeutického slovníku; (2) rozložit ji na 3–4 role; (3) teprve teď hmota (Land / Craft) se stejnými rolemi a vztahy; (4) mapovací klíč
+   a obraz, kde každé slovo nese jednu roli. Zdroje lidského významu v tomhle pořadí: ownerův popis runy (`RUNAR_POPISY_RUN.md`) → cesty
+   runy (`docs/eval/2026-11-23-kostra-cteni/cesty-25-run.md`) → moderní významy (`docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md`, jen směr).
+   Každá sféra téže runy míří na jiný lidský úhel.
