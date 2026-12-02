@@ -14013,3 +14013,22 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nasazeno 2026-12-02** (owner *„3. ano“*): `claude-proxy` v117 = v5.28 (3), v5.29 (4), v5.30 (6) a v5.31 (tenhle záznam) naráz;
   `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
+
+## 2026-12-02 (8) — P22: sféra obrazu Kenazu řídí i úhel, konec a ✦ (jen single, v5.32-kenaz-sphere-steers)
+
+- **Rozhodl:** owner 2026-12-02 (session CODE-read) k návrhu „jak sféru dostat do čtení, stačí jen pro Kenaz“: *„1. ano 2. všechny tři“*;
+  data navrhl CODE-read (`docs/eval/2026-12-01-kenaz-sfery/sfery-data.json`), zapsal CODE-tune.
+- **Proč:** sféra řídila jen obraz a „focus on“. Ownerova čtení 2026-12-02: S2 *„dull patch“* a S3 *„grey ash“* z úhlu [1] „smallest
+  detail“; ✦ u S2 i S3 o světle na další krok, protože zdroj ✦ byl Kolekce Kenaz[0] = S1.
+- **Co:** data `SFERY_RUN` (runar-character.js; produkční kopie dat z labu — prompt lab nečte). Padne-li u single obraz se sférou
+  (12. sloupec): úhel jen z indexů sféry (S1 0·1·4, S2 0·2·5, S3 6·2·5), za slosovaný tvar konce věta sféry (*„The ending stays with …“*),
+  ✦ ze zdroje sféry (S2, S3; S1 zůstává Kolekce[0]). Obraz bez sféry a spready beze změny. Vidět: `prompt_draws` (`sfera`, `sfera_runa`,
+  `sfera_mysl`, úhel jako dosud) a READING COMPOSITION („sphere steering: …“).
+- **Ověřeno:** ㉶ oddíl 6 — všech 6 obrazů Kenazu zvolených jako admin, 144 zadání EN+IS produkční cestou (builder → `_promptKonec` →
+  `_promptDraws`): úhel vždy ze sady a každá sféra prošla všechny své úhly, věta konce 144/144, ✦ správný zdroj, Fehu a Kenaz v Nornách bez
+  sféry. Mutace (úhel bez sféry · konec bez věty · ✦ jen z Kolekce · sféra i ve spreadu) 4/4 chyceny. IS vět konce: Greynir čisté. Golden
+  40/40 beze změny (golden Kenaz single nemá).
+- **Hranice:** registr pravidel ㉜ věty sféry nevidí (skenuje bez zvoleného obrazu Kenazu) — prověřeno ručně vedle `_noColdRead` a zákazu
+  rady: věta konce říká, u čeho konec zůstane, nic o člověku. Riziko k měření (CODE-read po ownerových čteních): věta konce jako formule
+  (RUNAR_DESIGN „Slova…“ bod 12) a doslova u solu (bod 1); úhlů je na sféru jen tři.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
