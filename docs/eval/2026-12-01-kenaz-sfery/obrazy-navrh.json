@@ -14,7 +14,8 @@
     "hairline crack": "něco, co tam bylo celou dobu, a raději bychom to neviděli",
     "shows": "odhalení — jakmile to světlo ukáže, už to nejde nevidět",
     "cup": "něco známého, co máme denně v ruce"
-   }
+   },
+   "domena": "Hearth"
   },
   {
    "id": "K-S2-vyhen",
@@ -30,7 +31,8 @@
     "iron": "co je tuhé a drží starý tvar",
     "gives way": "chvíle, kdy se věc dá změnit, vytvořit, opravit",
     "hammer": "čin, kterým člověk tvar dá"
-   }
+   },
+   "domena": "Craft"
   },
   {
    "id": "K-S3-poleno",
@@ -48,7 +50,8 @@
     "flames": "nápad nebo zájem, který zase hoří",
     "life": "čemu dáš pozornost, znovu roste"
    },
-   "poznamka": "nahrazuje „The campfire burns only as long as it is fed“ — slepý soudce: je to pravidlo, ne okamžik, chybí ruka a poleno · 2026-12-02 owner: „nemůže být něco jako putting a log onto…?“ — „goes onto“ (poleno jde samo) → „Putting … brings“: čin a jeho následek v jedné větě, bez osoby. IS beze změny (trpný rod nese týž děj)."
+   "poznamka": "nahrazuje „The campfire burns only as long as it is fed“ — slepý soudce: je to pravidlo, ne okamžik, chybí ruka a poleno · 2026-12-02 owner: „nemůže být něco jako putting a log onto…?“ — „goes onto“ (poleno jde samo) → „Putting … brings“: čin a jeho následek v jedné větě, bez osoby. IS beze změny (trpný rod nese týž děj).",
+   "domena": "Hearth"
   }
  ]
 }

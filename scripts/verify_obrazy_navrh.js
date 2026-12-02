@@ -12,7 +12,9 @@
 //   - KAŽDÉ plnovýznamové slovo obrazu má v poli slova svůj význam v člověku — „každý prvek v obraze má svůj význam“ (owner 2026-12-02);
 //     úhel pohledu (blízko, daleko, z dálky) do obrazu nepatří, dodá ho úhel (owner 2026-12-02);
 //   - seeker: v ději | pozorovatel | jen čtenář (owner 2026-12-02: seeker nikdy semínko, kůň, pes);
-//   - sféra, islandská verze a záznam ověření islandštiny (CLAUDE.md §2: Greynir + korpus), škrtací zkouška (postup-obraz 3.2) napsaná.
+//   - sféra, islandská verze a záznam ověření islandštiny (CLAUDE.md §2: Greynir + korpus), škrtací zkouška (postup-obraz 3.2) napsaná;
+//   - doména: Land | Craft | Hearth | Wayfaring | Body a žádná moderní technika (owner 2026-12-02: „všech pět“ · „moderní asi zatím
+//     vyřadíme a budeme doplňovat až později“; seznam MODERNI se rozšíří, až owner moderní obrazy vrátí).
 //
 //   node scripts/verify_obrazy_navrh.js          kontrola všech docs/eval/**/obrazy-navrh.json (FAIL zastaví commit, rychle_kontroly.py)
 //   node scripts/verify_obrazy_navrh.js --test   útoky (musí padnout)
@@ -21,6 +23,8 @@ const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..')).replace(/\\/
 const MAX = 16;
 const OSOBA = /\b(he|she|his|her|him|they|them|their|someone|somebody|stranger|neighbours?|woman|man|boy|girl|child|children|kids?|friend|people|person|everyone|smith|farmer|mother|father)\b/i;
 const SEEKER = ['v ději', 'pozorovatel', 'jen čtenář'];
+const DOMENY = ['Land', 'Craft', 'Hearth', 'Wayfaring', 'Body'];
+const MODERNI = /\b(phone|phones|screen|laptop|computer|email|message|car|cars|bus|train|engine|motor|office|plastic|power cut|switch(es|ed)? on|light switch|bulb|socket|traffic|elevator|lift|napkin)\b/i;
 const FUNKCNI = new Set(('a an the and or but so of in on at to from by with for as into onto over under than then that this these those it its is are was were be been ' +
   'has have had do does did not no only just still each one every all any some while when where until because if there here up out off back down away again ' +
   'what which who whom whose own same such very too also').split(' '));
@@ -41,6 +45,9 @@ function zkontroluj(soubor, data) {
     if (os && !String(o.osoba_duvod || '').trim()) v.push(kde + ': osoba „' + os[0] + '“ bez osoba_duvod — obejde se obraz bez ní? (DECISIONS 2026-11-14 (6))');
     if (!SEEKER.includes(o.seeker)) v.push(kde + ': seeker musí být ' + SEEKER.join(' | '));
     if (!String(o.sfera || '').trim()) v.push(kde + ': chybí sfera');
+    if (!DOMENY.includes(o.domena)) v.push(kde + ': domena musí být ' + DOMENY.join(' | ') + ' (owner 2026-12-02)');
+    const mod = en.match(MODERNI);
+    if (mod) v.push(kde + ': moderní věc „' + mod[0] + '“ — moderní obrazy jsou zatím vyřazené (owner 2026-12-02)');
     if (!String(o.is || '').trim()) v.push(kde + ': chybí islandská verze (is)');
     if (!String(o.is_overeno || '').trim()) v.push(kde + ': chybí is_overeno (Greynir + korpus, CLAUDE.md §2)');
     if (!String(o.skrtaci || '').trim()) v.push(kde + ': chybí skrtaci (kdo + sloveso po vyškrtání přívlastků, postup-obraz 3.2)');
@@ -62,7 +69,7 @@ function najdi(dir, out) {
 }
 
 function test() {
-  const dobry = { obrazy: [{ id: 'T1', en: 'Under the lamp a hairline crack shows in the cup.', is: 'x', is_overeno: 'Greynir OK', sfera: 'S1', seeker: 'pozorovatel',
+  const dobry = { obrazy: [{ id: 'T1', en: 'Under the lamp a hairline crack shows in the cup.', is: 'x', is_overeno: 'Greynir OK', sfera: 'S1', seeker: 'pozorovatel', domena: 'Hearth',
     skrtaci: 'prasklina se ukáže', slova: { lamp: 'pozornost zblízka', 'hairline crack': 'co tam bylo celou dobu', shows: 'odhalení', cup: 'něco známého' } }] };
   const sel = [];
   const utok = (jm, fn) => { const c = JSON.parse(JSON.stringify(dobry)); fn(c.obrazy[0]); if (!zkontroluj('t', c).length) sel.push(jm); };
@@ -75,8 +82,10 @@ function test() {
   utok('bez islandštiny', (o) => { o.is = ''; });
   utok('bez ověření IS', (o) => { o.is_overeno = ''; });
   utok('bez škrtací zkoušky', (o) => { o.skrtaci = ''; });
+  utok('bez domény', (o) => { delete o.domena; });
+  utok('moderní věc', (o) => { o.en = 'In the power cut a hairline crack shows in the cup.'; o.slova['power cut'] = 'x'; });
   if (sel.length) { console.log('FAIL scripts/verify_obrazy_navrh.js --test: ' + sel.join(' · ')); process.exit(1); }
-  console.log('OK  verify_obrazy_navrh --test: 8 útoků chyceno, správný obraz prošel');
+  console.log('OK  verify_obrazy_navrh --test: 10 útoků chyceno, správný obraz prošel');
 }
 
 if (process.argv[2] === '--test') test();
