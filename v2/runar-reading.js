@@ -150,6 +150,10 @@ function _slozeniCteni() {
     var obr = String(d.image).slice(0, 40), sf = RUNE_IMAGES.filter(function (x) { return x[11] && (x[2].slice(0, 40) === obr || x[3].slice(0, 40) === obr); })[0];
     if (sf) out.push('sphere: ' + sf[11] + ' (' + sf[5] + ')');
   }
+  // P22 2026-12-02: co sféra v tomhle čtení řídila (SFERY_RUN) — úhel z její sady, věta konce, zdroj ✦
+  var sfR = d.sfera && typeof SFERY_RUN !== 'undefined' && SFERY_RUN[d.sfera_runa] && SFERY_RUN[d.sfera_runa][d.sfera];
+  if (sfR) out.push('sphere steering: angle from the ' + d.sfera + ' set · ending line: ' + sfR.konec[isIs ? 'is' : 'en']
+    + ' · thought source: ' + (d.sfera_mysl ? d.sfera_mysl + ' (sphere)' : 'Collection'));
   var ai = (typeof _areaIdx === 'function' && readerUser) ? _areaIdx(readerUser.area) : -1;
   if (typeof d.area_face === 'number' && ai >= 0) out.push('area face: ' + AREA_FACES[ai][d.area_face][isIs ? 'is' : 'en'][0]);
   if (d.ending) {
