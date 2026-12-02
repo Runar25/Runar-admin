@@ -688,6 +688,10 @@ var RUNE_IMAGES = [
   // výš přepsána na místě (do 2026-12-02: „…, þótt enginn hafi séð hana frá hinum enda stofunnar.“ / „…, though no one saw it from across the room.“).
   ['Kenaz', 'any', 'Á steðjanum lætur glóandi járnið undan hamrinum.', 'On the anvil, the glowing iron gives way under the hammer.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],
   ['Kenaz', 'any', 'Viðarkubbur er lagður á glæðurnar og logarnir lifna við á ný.', 'Putting a log onto the embers brings the flames back to life.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
+  // P22 2026-12-02 (owner „1. vedle nich“): atmosférické varianty týchž sfér — srovnání obyčejný × atmosférický obraz (obrazy-navrh.json, -atm).
+  ['Kenaz', 'any', 'Við kertaljós sést hárfín sprunga í bollanum.', 'By candlelight, a hairline crack shows in the cup.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', '', 'S1'],
+  ['Kenaz', 'any', 'Á steðjanum fljúga neistar þegar glóandi járnið lætur undan hamrinum.', 'On the anvil, sparks fly as the glowing iron gives way under the hammer.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],
+  ['Kenaz', 'any', 'Á köldu kvöldi er viðarkubbur lagður á glæðurnar og logarnir lifna við á ný.', 'On a cold evening, putting a log onto the embers brings the flames back to life.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
   ['Gebo', 'any', 'Þú lánar nágrannanum kerruna þína, og um haustið liggur lambalæri á tröppunum hjá þér.', 'You lend the neighbour your trailer, and in the autumn a leg of lamb turns up on your step.', 'að gefa og þiggja', 'giving and receiving', 'D'],
   ['Gebo', 'cold', 'Eftir óveðrið moka nágrannarnir frá dyrunum hvor hjá öðrum, fyrst á einum bænum og svo á hinum.', 'After the storm the neighbours dig out each other\'s doors, first one house, then the other.', 'félagsskapur', 'companionship', 'P'],
   ['Isa', 'cold', 'Báturinn situr fastur í ísnum í höfninni, en úti á firðinum er enginn ís.', 'The boat lies frozen in at the harbour, and the fjord beyond it is open water.', 'hlé', 'pause', 'E'],
