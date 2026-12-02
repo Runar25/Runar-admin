@@ -20,7 +20,7 @@ Známky: A výborné (jen owner) · B silné · C použitelné · D slabé · X 
 | **B** | gebo-v2-07 | After the storm the neighbours dig out each other's doors, first one house, then the other. |  | mechanismus runy ano, síla 6/6 |  |
 | **D** | gebo-v2-03 | One hand holds something out, and the other receives it. |  | mechanismus ano, síla 2/6 |  |
 | **D** | gebo-v2-04 | On a cold evening two share one blanket, each pulling it a little less their own way so it covers both. |  | dlouhý (> 20 slov) |  |
-| **D** | gebo-v2-05 | A stranger helps push your car out of the drift and only waves as he leaves. | you-prepsat | „you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit) |  |
+| **D** | gebo-v2-05 | A stranger helps push your car out of the drift and only waves as he leaves. | you-prepsat, moderni-zatim-ne | „you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit) |  |
 | **D** | gebo-v2-06 | You lend the neighbour your trailer, and in the autumn a leg of lamb turns up on your step. | you-prepsat | „you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit) |  |
 | **X** | gebo-v2-01 | The sea gives and takes on the shore in the same breath. |  | nenese význam runy (oba soudci) |  |
 | **X** | gebo-v2-02 | The shore returns one thing and keeps another with every wave. |  | nenese význam runy (oba soudci) |  |
@@ -30,7 +30,7 @@ Známky: A výborné (jen owner) · B silné · C použitelné · D slabé · X 
 | známka | id | obraz | štítky | proč (soudci + stroj) | owner |
 |---|---|---|---|---|---|
 | **B** | hagalaz-v2-03 | In the night the gale tore the old fence down, and the field lies open. |  | mechanismus runy ano, síla 6/6 |  |
-| **B** | hagalaz-v2-04 | The power goes out in the storm, and everything that runs by itself stops. | dnesni-slovo | mechanismus runy ano, síla 6/6 | „hagalaz je technicky správný“ (k výpadku proudu) |
+| **B** | hagalaz-v2-04 | The power goes out in the storm, and everything that runs by itself stops. | dnesni-slovo, moderni-zatim-ne | mechanismus runy ano, síla 6/6 | „hagalaz je technicky správný“ (k výpadku proudu) |
 | **B** | hagalaz-v2-06 | Hail rakes the hayfield in June and is gone before the sky clears. | presny-cas | mechanismus runy ano, síla 6/6; kontrola tvaru: přesný čas „in June“ | „in June“ — „zůstat“ |
 | **B** | hagalaz-v2-07 | The river swells overnight and takes with it whatever stood too near the bank. |  | mechanismus runy ano, síla 6/6 |  |
 | **C** | hagalaz-v2-08 | The storm breaks the window and puts out the candles on the table. |  | mechanismus runy ano, síla 4/6 |  |
@@ -44,7 +44,7 @@ Známky: A výborné (jen owner) · B silné · C použitelné · D slabé · X 
 |---|---|---|---|---|---|
 | **B** | kenaz-v2-01 | The forge glows in the dark shed and the iron takes its shape. |  | mechanismus runy ano, síla 5/6 |  |
 | **B** | kenaz-v2-06 | Under the lamp the hairline crack in the cup shows, though no one saw it from across the room. |  | mechanismus runy ano, síla 6/6 |  |
-| **B** | kenaz-v2-07 | A match is struck in the power cut, and the whole room gets its shape back. | dnesni-slovo | mechanismus runy ano, síla 6/6 |  |
+| **B** | kenaz-v2-07 | A match is struck in the power cut, and the whole room gets its shape back. | dnesni-slovo, moderni-zatim-ne | mechanismus runy ano, síla 6/6 |  |
 | **C** | kenaz-v2-05 | The torch lights only a few steps of the way ahead. |  | mechanismus runy ano, síla 4/6 |  |
 | **D** | kenaz-v2-03 | A single lamp burns over the workbench. |  | mechanismus ano, síla 2/6 |  |
 | **D** | kenaz-v2-08 | You switch on the lamp over the table, and only then do you see the empty chair. | you-prepsat | „you“ v obraze (V4 3. osoba — přepsat, nebo vyřadit) |  |

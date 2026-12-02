@@ -220,7 +220,8 @@
    "mechanismus": null,
    "sila": null,
    "stitky": [
-    "you-prepsat"
+    "you-prepsat",
+    "moderni-zatim-ne"
    ],
    "historie": [
     {
@@ -348,7 +349,8 @@
    "mechanismus": "ano",
    "sila": 6,
    "stitky": [
-    "dnesni-slovo"
+    "dnesni-slovo",
+    "moderni-zatim-ne"
    ],
    "historie": [
     {
@@ -586,7 +588,8 @@
    "mechanismus": "ano",
    "sila": 6,
    "stitky": [
-    "dnesni-slovo"
+    "dnesni-slovo",
+    "moderni-zatim-ne"
    ],
    "historie": [
     {
