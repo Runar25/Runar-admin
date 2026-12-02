@@ -85,7 +85,7 @@ function _paintImgPin() {
   if (!box) return;
   if (!admin || !readerRune) { box.style.display = 'none'; return; }
   var runa = readerRune.n, isIs = lang === 'is';
-  var rows = RUNE_IMAGES.filter(function (row) { return row[0] === runa; });
+  var rows = RUNE_IMAGES.filter(function (row) { return row[0] === runa && !_imgVypnuto(row); });   // vypnuté (IMG_VYPNUTE) se nenabízí
   var p = IMG_PIN[runa] || {}, row = null;
   for (var i = 0; i < rows.length; i++) if (_imgId(rows[i]) === p.img) row = rows[i];
   var zkr = function (s) { s = String(s || ''); return s.length > 64 ? s.slice(0, 64) + '…' : s; };
