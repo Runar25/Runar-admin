@@ -13954,3 +13954,20 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Hranice:** n = 18 čtení s ✦, útěchu jsem počítal sám; ozvěna v těle čtení je souběh, ne dokázaná příčina (bez obrácené páky).
 - **Vyhodnocení:** spolu s v5.26 v ownerově testu v produkci. Neudrží-li čtení bez útěchy, vrátit `Hagalaz: 2`.
 - Affected doc(s): RUNAR_BACKLOG.md.
+
+## 2026-12-02 (4) — Obrazy pravdivě a srozumitelně: 18 pochybných řádků banky + 2 EN (v5.29-clear-images)
+
+- **Rozhodl:** owner 2026-12-02 *„15. ano“* (navrhni opravy) a na otázku, které návrhy zapsat: *„7. udelej to tak aby jste to vsichni
+  pochopili“*; provedl CODE-tune.
+- **Jak jsem to pochopil:** zapsat všechny a měřítkem je, že obraz pochopí každý čtenář (model, soudce, člověk) napoprvé správně. Zkouška:
+  slepý čtenář (čerstvý subagent, jen 21 obrazů IS + EN, bez mých důvodů) u každého řekne, co se děje, co je nepravda, co je nejasné
+  a jestli IS = EN.
+- **Výsledek slepého čtení:** nepravdivé 0/21; špatně pochopitelné nebo IS ≠ EN 7: rostlina „flat to the glass“, „scree“ ≠ *skriða*
+  a kořeny bez vlastníka, *lágnætti* ≠ „bright small hours“, kámen u rokle (jak trhá rukáv), *„carry their lambs“* (čte se jako jehňata
+  v zimě — i v produkci od v5.27), *„it drops“* u břízy (čte se jako bříza — taky v5.27), neohrabaná IS u stromu (*átti*, *enn*). Vše
+  přepsáno. IS: Greynir 7/7 čisté; obrat bez dokladu v korpusu (*um bjarta sumarnóttina* 0×) nahrazen *í bjartri sumarnóttinni* (43×).
+- **Co:** 20 řádků `RUNE_IMAGES` (runar-character.js); seznam starých a nových znění je v labu `docs/eval/2026-12-02-pravdivost-obrazu/README.md`.
+  Golden 2/40 vzorků, jen řádek obrazu (baseline obnovena). Nechány: 2 Fehu a 74 Fehu (nález slabý).
+- **Hranice:** jeden slepý čtenář (Claude, islandština „dobrá, ne rodilá“, jak sám uvedl); jen znalost modelu. Téměř dvojice
+  (Hagalaz élið × kroupy, dva Thurisaz s růží) nechány — jiná sezóna, nic nepravdivého.
+- Affected doc(s): RUNAR_BACKLOG.md, docs/eval/2026-12-02-pravdivost-obrazu/README.md.
