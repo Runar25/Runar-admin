@@ -75,3 +75,43 @@ pozic, které obraz nenabízí“.
 - **Popel přes uhlíky (S3, čtení 96ecdd69):** obraz ve 3. osobě („she“) se kvůli pravidlu oslovení stal „you“; úhel [0] přidal
   *hearth, eye, settles, thin, grey*; soudce VD29 hlásí, že věta významu míří k „uchování žáru“, ne k odhalení — srovnává s popisem celé
   runy, ne se sférou S3. Soudce VD29 pro sféry potřebuje popis sféry.
+
+## 5. Obrazy Kenaz podle nového zadání (owner 2026-12-02)
+Zadání ownera: obraz = scéna, kterou si člověk snadno představí (*„tohle není fráze, ale úkol — takhle musí vypadat každý obraz“*);
+**každý prvek v obraze má svůj význam** (vrstva → co znamená v člověku); vrstvy dovolí číst různé síly runy = sféry; model dostane
+jasný obraz „kde je a co vidí“, okolí (čedič u Isy) smí přidat sám; u každého obrazu musí být jasné, **kde stojí seeker** (v ději ·
+pozorovatel · jen čtenář — nikdy semínko, kůň, pes). Významy vrstev z ownerova popisu Kenaz (`RUNAR_POPISY_RUN.md`), ne ze slov Gemini.
+
+| sféra | obraz (EN) | verdikt | seeker |
+|---|---|---|---|
+| S1 | Under the lamp a hairline crack shows in the cup that looked whole from across the room. | **ponechat, upraveno** | drží hrnek / dívá se |
+| S1 | In the power cut one candle brings the table back out of the dark, while the rest of the room stays unseen. | **ponechat, upraveno** (dřív „celá místnost“ — popis Kenaz: *neosvítí celý svět*) | v místnosti |
+| S1 | The torch lights only a few steps of the way ahead. | ponechat | jde |
+| S1 | You switch on the lamp over the table, and only then do you see the empty chair. | silný, ale citlivý (ztráta) — rozhodne owner | rozsvítí |
+| S2 | On the anvil the glowing iron takes the shape of the hammer blows, and sparks fly off it. | **ponechat, upraveno** (dřív bez kladiva a kovadliny) | pozorovatel nebo ten, kdo kove |
+| S2 | He works the clay with wet hands until it stops cracking and holds its shape. | ponechat (v5.27) | ruce v hlíně |
+| S2 | Late in the evening the sketch finally takes the shape she had been looking for. | slabší — málo vrstev | pozorovatel |
+| S3 | The idea she scribbled on a napkin is still alive because she keeps coming back to it. | ponechat | pozorovatel / sám |
+| S3 | The campfire burns only as long as someone keeps feeding it. | ponechat | u ohně |
+| S3 | Before bed she covers the embers with ash, so the fire lives until morning. | **vyřadit z testu** (owner: zvláštní, že takový obraz máme; dnes to nikdo nedělá) — S3 potřebuje náhradu | — |
+| — | The embers stay alive under the ash until morning. · A single lamp burns over the workbench. · The shavings curl away from the blade. | mimo test (slepý soudce: Kenaz slabě / ne; lampa = kulisa bez děje) | — |
+
+**Vrstvy čtyř nejsilnějších (prvek → co znamená v člověku):**
+- *Prasklina:* lampa zblízka → pozornost na malý prostor · hrnek → něco známého, denně v ruce · vlasová prasklina → co tam bylo celou dobu
+  a raději bychom to neviděli · „z druhého konce místnosti vypadal celý“ → odstup, ze kterého je všechno v pořádku.
+- *Svíčka:* výpadek proudu → chvíle, kdy přestane fungovat, na co se spoléháš (zimní bouře) · jedna svíčka → malé světlo, které máš ·
+  stůl se vrátí z tmy → věc, která tam byla, dostane obrys · zbytek místnosti neviditelný → nevidíš všechno, jen to blízké.
+- *Výheň:* žár → zájem a pozornost, bez kterých se věc nepohne · kladivo → čin · kovadlina → pevný odpor, o který se tvar opře ·
+  jiskry → co při tvoření odlétá.
+- *Ubrousek:* ubrousek → náhodný, křehký začátek · načmáraný nápad → myšlenka ve chvíli, kdy vznikla · vrací se k němu → pozornost
+  ji živí; bez ní by zůstala ležet.
+
+**Islandsky upravených tří** (psáno islandsky, Greynir OK; korpus: „virtist heill“ 8, „fram úr myrkrinu“ 17, „á steðjanum“ 6,
+„neistar fljúga“ 10, „hamarshögg“ 325, „á sig lögun“ 12, „sést ekki“ 7307):
+- Undir lampanum sést hárfín sprunga í bollanum sem virtist heill frá hinum enda stofunnar.
+- Í rafmagnsleysinu dregur eitt kerti borðið aftur fram úr myrkrinu, en restin af stofunni sést ekki.
+- Á steðjanum tekur glóandi járnið á sig lögun hamarshögganna og neistar fljúga af því.
+
+**Seeker jako pole obrazu (návrh):** banka už má sloupec pro zvíře v hlavní roli (`postava`, od 2026-09-30 po čtení, kde se čtenář stal
+ovčáckým psem). Stejně má mít každý obraz roli seekera: *v ději · pozorovatel · jen čtenář*. Úhel „postav seekera tam, kde se to děje“
+smí jen u obrazu s rolí „v ději“ nebo „pozorovatel“.
