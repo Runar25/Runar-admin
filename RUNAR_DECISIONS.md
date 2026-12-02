@@ -13999,3 +13999,15 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Hranice:** Kenaz má teď tři obrazy, všechny `any` — po sobě se střídají jen tři scény (sáček obrazů hlídá, aby nepadl tentýž dvakrát
   za sebou). Platí do vyhodnocení testu; pak se rozhodne, co z vypnutých přepracovat.
 - Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`), zpráva předána.
+
+## 2026-12-02 (7) — P22: ke třem obrazům sfér Kenazu tři atmosférické varianty vedle nich (v5.31-kenaz-atmosphere)
+
+- **Rozhodl:** owner 2026-12-02 (session CODE-read) *„1. vedle nich“* — atmosférické varianty přidat vedle dnešních tří, ať jde srovnat
+  obyčejný × atmosférický obraz; návrh CODE-read (`docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json`, id s příponou `-atm`); zapsal CODE-tune.
+- **Co:** S1 *„By candlelight, a hairline crack shows in the cup.“* · S2 *„On the anvil, sparks fly as the glowing iron gives way under the
+  hammer.“* · S3 *„On a cold evening, putting a log onto the embers brings the flames back to life.“* (IS v návrhu; Greynir u mě čisté).
+  Id se s žádným obrazem Kenazu (ani vypnutým) nekříží — hlídá to patch. `IMG_VYPNUTE` beze změny; Kenaz losuje ze šesti, dva na sféru
+  (ověřeno `_runeImageCandidates`). Golden 8/40, jen řádek obrazu.
+- **Hranice:** který obraz padl (obyčejný × atmosférický), ukáže admin ve volbě obrazu a v READING COMPOSITION podle textu; zvláštní
+  štítek varianty nemá. Rozšiřuje 2026-12-02 (6).
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
