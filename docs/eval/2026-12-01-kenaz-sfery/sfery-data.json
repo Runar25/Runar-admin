@@ -1,0 +1,48 @@
+{
+ "_proc": "Owner 2026-12-02: „navrhni, jak ji tam dostat, stačí jen pro Kenaz“ → „1. ano 2. všechny tři“. Sféra dnes řídí jen obraz a „focus on“; úhel, konec a ✦ o ní nevěděly (čtení 2026-12-02: S2 „dull patch“ z úhlu [1], S3 „grey ash“ z úhlu [1]; ✦ u S2 i S3 o světle na další krok = S1). Úhly podle P21 (přidané věci 28 % u nekrytého úhlu × 5 % u krytého) a role seekera: „seeker uvnitř“ [6] jen u obrazu, kde je seeker v ději.",
+ "_indexy_uhlu": "READING_ANGLES v v2/runar-utils.js: 0 celek→jedno · 1 nejmenší detail · 2 pohyb · 3 MIMO LOS · 4 co není vidět · 5 hrana · 6 seeker uvnitř",
+ "_overeni_is": "Greynir OK 2026-12-02 (všech 6 vět). Korpus: „heldur sig við“ 871, „sig við það“ 9824, „komið í ljós“ 26604, „á sig mynd“ 2122, „hlúa að“ 13057, „slokkni ekki“ 19, „hægt að skapa“ 1037, „skapa úr því“ 36, „það eða breyta“ 27, „fær athygli“ 230, „eins og logi“ 86, „logi sem“ 35, „sem slokknar“ 29, „ekki er hlúð“ 30, „hlúð að honum“ 172, „þarf næringu“ 52.",
+ "sfery": {
+  "S1": {
+   "nazev": "Odhalení",
+   "uhly": [
+    0,
+    1,
+    4
+   ],
+   "konec_en": "The ending stays with what has now come into view.",
+   "konec_is": "Endirinn heldur sig við það sem nú er komið í ljós.",
+   "mysl_zdroj": "Kolekce odstavec 0 (UI_TEXT.*.coll_rune.Kenaz[0]) — beze změny, je to S1"
+  },
+  "S2": {
+   "nazev": "Tvoření",
+   "uhly": [
+    0,
+    2,
+    5
+   ],
+   "konec_en": "The ending stays with what is now taking shape.",
+   "konec_is": "Endirinn heldur sig við það sem er nú að taka á sig mynd.",
+   "mysl_en": "Once a thing has taken shape, it can be built on, mended or changed.",
+   "mysl_is": "Þegar eitthvað hefur tekið á sig mynd er hægt að skapa úr því, bæta það eða breyta því.",
+   "mysl_puvod": "RUNAR_POPISY_RUN.md Kenaz: „A s tím přichází možnost něco vytvořit, opravit nebo změnit.“ (EN jako Kolekce [2] „can now be built on, mended or changed“)"
+  },
+  "S3": {
+   "nazev": "Péče o oheň",
+   "uhly": [
+    6,
+    2,
+    5
+   ],
+   "konec_en": "The ending stays with what needs tending so it does not go out.",
+   "konec_is": "Endirinn heldur sig við það sem þarf að hlúa að svo að það slokkni ekki.",
+   "mysl_en": "Fire needs feeding. What is given attention can grow. An idea is like a flame that goes out if no one tends it.",
+   "mysl_is": "Eldur þarf næringu. Það sem fær athygli getur vaxið. Hugmynd er eins og logi sem slokknar ef ekki er hlúð að honum.",
+   "mysl_puvod": "RUNAR_POPISY_RUN.md Kenaz: „oheň potřebuje potravu. To, čemu věnuješ pozornost, může růst. Nápad může být plamenem — ale bez péče zase zhasne.“"
+  }
+ },
+ "rizika": [
+  "méně úhlů = víc opakování (2 obrazy × 3 úhly na sféru)",
+  "konec: přidaný požadavek se projeví jako formule (RUNAR_DESIGN „Slova, která dáváme modelu“ bod 12) a sol říká vstup doslova (bod 1) — proto jiná slova než focus on; měřit opakování fráze sféry ve větě 3 a 4"
+ ]
+}

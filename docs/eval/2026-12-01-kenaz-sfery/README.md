@@ -115,3 +115,6 @@ pozorovatel · jen čtenář — nikdy semínko, kůň, pes). Významy vrstev z 
 **Seeker jako pole obrazu (návrh):** banka už má sloupec pro zvíře v hlavní roli (`postava`, od 2026-09-30 po čtení, kde se čtenář stal
 ovčáckým psem). Stejně má mít každý obraz roli seekera: *v ději · pozorovatel · jen čtenář*. Úhel „postav seekera tam, kde se to děje“
 smí jen u obrazu s rolí „v ději“ nebo „pozorovatel“.
+
+## 7. Sféra i v úhlu, konci a ✦ (owner 2026-12-02 „1. ano 2. všechny tři“)
+Dnes sféra řídí jen obraz a „focus on“ (věty 1–3); úhel, konec a ✦ běží jako před sférami (čtení 2026-12-02: S2 „dull patch“ a S3 „grey ash“ z úhlu „nejmenší detail“; ✦ u S2 i S3 o světle na další krok, protože zdroj ✦ = Kolekce [0] = S1). Data: `sfery-data.json` — povolené úhly (S1 0·1·4, S2 0·2·5, S3 6·2·5), směr konce a zdroj ✦ podle sféry, EN + IS (Greynir + korpus). Kód zapisuje CODE-tune; každá ze tří věcí má být vidět v READING COMPOSITION. Měřit: úhel jen z povolených (produkční cesta, 6 obrazů), opakování fráze sféry ve větě 3 a 4, soudci VD23/VD29 nad ownerovými čteními.
