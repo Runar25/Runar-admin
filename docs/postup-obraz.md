@@ -74,4 +74,5 @@ tvořit či upravovat obrazy a přicházet na ně“*. Metodika od Gemini doslov
    terapeutického slovníku; (2) rozložit ji na 3–4 role; (3) teprve teď hmota (Land / Craft) se stejnými rolemi a vztahy; (4) mapovací klíč
    a obraz, kde každé slovo nese jednu roli. Zdroje lidského významu v tomhle pořadí: ownerův popis runy (`RUNAR_POPISY_RUN.md`) → cesty
    runy (`docs/eval/2026-11-23-kostra-cteni/cesty-25-run.md`) → moderní významy (`docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md`, jen směr).
-   Každá sféra téže runy míří na jiný lidský úhel.
+   Každá sféra téže runy míří na jiný lidský úhel. **Zdroje jsou výchozí bod, ne seznam** (owner 2026-12-02: *„nechci, aby došlo k omylu — lidských situací je mnohem víc, než co je tu popsáno“*); katalog lidských situací od Gemini jako inspirace:
+   `docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md` (jeho přiřazení k runám je návrh, ne kánon).

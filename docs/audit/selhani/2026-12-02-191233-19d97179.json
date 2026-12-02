@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-02 19:12:33",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "lane": "CODE-read",
+ "citace": "1. pak bude potreba vypnout ostatni obrazy. nechci je uplne odstranit neco pujde prepracovat. \n\n2. nechci aby doslo k omylu. lidskeych situaci je mnohem vic nez co je tu popsano. \n\nod gemini.\n\n<pasted_content id=\"491b\">\nAby se ti při tvorbě dalších run neopakovala stejná témata pořád dokola (jen pozornost, čin a načasování), je nejlepší mít před sebou katalog lidských situací a třecích bodů rozděl",
+ "co": "Není to stížnost na zapomenutou věc: owner upřesňuje („nechci, aby došlo k omylu — lidských situací je mnohem víc, než co je tu popsáno“), aby bod 7 postupu obrazu nečetl nikdo jako uzavřený seznam zdrojů lidského významu.",
+ "kde_bydlelo": "docs/postup-obraz.md oddíl 5 bod 7 (zapsáno týž den)",
+ "trida": "jiné",
+ "zabrani": "Bod 7 doplněn: zdroje jsou výchozí bod, ne seznam; katalog situací od Gemini uložen jako směr.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
