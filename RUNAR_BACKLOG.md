@@ -14,7 +14,8 @@
     dvě možnosti 8/9, otázka 4/4, napětí 3/4. Hypotéza V4 „tvar se dvěma možnostmi vede k útěše“ se na solu nepotvrdila (n malé). Zdroj
     útěchy spíš obsah runy: klíče `transformation, clearing`, obraz „only the tree with deep roots“ a ownerův popis *„co po tom zůstane“*.
     Jiné těžké runy (Nauthiz, Tiwaz) tak neutěšují. → owner 2026-12-01 *„otestujem bez útěchy“*: v5.26 bez druhé půlky otázky runy
-    (DECISIONS 2026-12-01 (4)); čeká na ownerův test v produkci.
+    (DECISIONS 2026-12-01 (4)); 2026-12-02 i myšlenka ✦ bez odstavce „It is not punishment… some things remain“ (v5.28, DECISIONS
+    2026-12-02 (3)); čeká na ownerův test v produkci.
   - [ ] **Gebo jako obchod/dluh** (popis: *„Gebo proto není obchod“*): produkce sol 1 ze 2 čtení (*„without settling the debt at once“*) —
     n nestačí; 58 z 219 uložených EN čtení Gebo (labů s jinými prompty) nese trade/debt/owe. Owner 2026-12-01: API ne, otestuje v produkci.
     Stopa: EN otázka runy v zadání končí *„without repaying it at once?“* — čtení z ní udělalo *„without settling the debt at once“*.

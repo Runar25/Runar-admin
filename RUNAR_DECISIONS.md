@@ -13938,3 +13938,19 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Ověřeno:** dočasný klon s nainstalovanými hooky — pathspec commit zdroje promptu: balík v commitu, index čistý, ㉞ OK; cizí staged
   práce v balíku zůstane staged. Obrácená páka: se starým post-commit týž commit nechá `MM` a nová ㉞ spadne. Útoky na ㉞ 3/3.
 - Affected doc(s): hooks/install-hooks.py.
+
+## 2026-12-02 (3) — Hagalaz: myšlenka ✦ už neroste z útěchy v Kolekci (v5.28-hagalaz-thought)
+
+- **Rozhodl:** owner 2026-12-02 *„8. neni problem utechy nekde jinde nez v obraze?“* (k testu *„otestujem bez utechy“*, 2026-12-01 (4));
+  podobu vybral CODE-tune.
+- **Proč:** je. Řádek ✦ (každý přihlášený tarif s `reading_thought`, admin taky) dostával u Hagalazu jako zdroj 3. odstavec Kolekce —
+  *„It is not punishment, and it does not say everything must fall. Some things remain because their roots go deep.“* To je útěcha
+  sama. Sol v4.89–v5.20 (produkce): ✦ 18/18 o tom, co zůstane nebo drží; v těle čtení ozvěny téhož odstavce (*„without calling it
+  punishment“*, *„not a verdict against you“*, *„without erasing everything“* ×2, *„not the loss of everything“*). v5.26 ubrala jen
+  druhou půlku otázky runy; tenhle druhý zdroj v zadání zůstal. Táž ✦ na totéž téma už v auditu `RUNAR_EVAL_LOG.md` 2026-10-07 (1)
+  (typ 2: Hagalaz 20/23); jeho typ 9 (*not a verdict / not a punishment*, vše Hagalaz), připsaný zákazům verdiktu, má doslovný zdroj tady. Obraz stromu s kořeny je v losu 9 z 80 zadání (seed), ✦ ve všech.
+- **Co:** `THOUGHT_ODSTAVEC` (runar-character.js) bez Hagalazu → ✦ z 1. odstavce (*„hail that falls without warning… changes what looked
+  solid“*). Text v Kolekci zůstává celý. Ve hře zůstávají významy `clearing` (22/80 zadání) a `transformation` (7/80) a obraz stromu.
+- **Hranice:** n = 18 čtení s ✦, útěchu jsem počítal sám; ozvěna v těle čtení je souběh, ne dokázaná příčina (bez obrácené páky).
+- **Vyhodnocení:** spolu s v5.26 v ownerově testu v produkci. Neudrží-li čtení bez útěchy, vrátit `Hagalaz: 2`.
+- Affected doc(s): RUNAR_BACKLOG.md.
