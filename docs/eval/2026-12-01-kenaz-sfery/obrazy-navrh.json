@@ -52,6 +52,66 @@
    },
    "poznamka": "nahrazuje „The campfire burns only as long as it is fed“ — slepý soudce: je to pravidlo, ne okamžik, chybí ruka a poleno · 2026-12-02 owner: „nemůže být něco jako putting a log onto…?“ — „goes onto“ (poleno jde samo) → „Putting … brings“: čin a jeho následek v jedné větě, bez osoby. IS beze změny (trpný rod nese týž děj).",
    "domena": "Hearth"
+  },
+  {
+   "id": "K-S1-svicka-atm",
+   "sfera": "S1 Odhalení",
+   "domena": "Hearth",
+   "seeker": "pozorovatel",
+   "varianta_k": "K-S1-prasklina",
+   "en": "By candlelight, a hairline crack shows in the cup.",
+   "is": "Við kertaljós sést hárfín sprunga í bollanum.",
+   "is_overeno": "Greynir OK (2026-12-02); korpus „við kertaljós“ 1573, „hárfín sprunga“ 6",
+   "skrtaci": "prasklina se ukáže",
+   "atmosfera": "večer u svíčky — klid, kdy je čas se podívat zblízka (owner 2026-12-02 dřív: „místo zápalka svíčka“)",
+   "slova": {
+    "candlelight": "malý kruh pozornosti v klidu večera — osvítí jen to, co je blízko",
+    "hairline crack": "něco, co tam bylo celou dobu, a raději bychom to neviděli",
+    "shows": "odhalení — jakmile to světlo ukáže, už to nejde nevidět",
+    "cup": "něco známého, co máme denně v ruce",
+    "by": "díky čemu se to ukáže: díky pozornosti"
+   }
+  },
+  {
+   "id": "K-S2-jiskry-atm",
+   "sfera": "S2 Tvoření",
+   "domena": "Craft",
+   "seeker": "pozorovatel",
+   "varianta_k": "K-S2-vyhen",
+   "en": "On the anvil, sparks fly as the glowing iron gives way under the hammer.",
+   "is": "Á steðjanum fljúga neistar þegar glóandi járnið lætur undan hamrinum.",
+   "is_overeno": "Greynir OK (2026-12-02); korpus „á steðjanum“ 6, „neistar fljúga“ 10, „lætur undan“ 590, „undan hamrinum“ 18 (obrácený slovosled V2 „fljúga neistar“ 0 jako n-gram, věta rozebraná)",
+   "skrtaci": "železo povolí",
+   "atmosfera": "jiskry ve výhni — pohyb a světlo, chvíle, kdy se věc mění",
+   "slova": {
+    "anvil": "pevný odpor, o který se nový tvar opře",
+    "sparks fly": "co při tvoření odletí — tvoření něco stojí a je vidět, že se děje",
+    "glowing": "žár = zájem a pozornost, bez kterých se nic nepohne",
+    "iron": "co je tuhé a drží starý tvar",
+    "gives way": "chvíle, kdy se věc dá změnit, vytvořit, opravit",
+    "hammer": "čin, kterým člověk tvar dá"
+   }
+  },
+  {
+   "id": "K-S3-vecer-atm",
+   "sfera": "S3 Péče o oheň",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "varianta_k": "K-S3-poleno",
+   "en": "On a cold evening, putting a log onto the embers brings the flames back to life.",
+   "is": "Á köldu kvöldi er viðarkubbur lagður á glæðurnar og logarnir lifna við á ný.",
+   "is_overeno": "Greynir OK (2026-12-02); korpus „á köldu kvöldi“ 30, „á glæðurnar“ 13, „lifna við“ 1940",
+   "skrtaci": "poleno oživí plameny",
+   "atmosfera": "chladný večer u ohně — teplo proti chladu",
+   "slova": {
+    "cold evening": "proč na péči záleží: bez ní je zima",
+    "putting": "čin péče — přiložit; kdo přikládá, je seeker (věta ho nejmenuje)",
+    "log": "potrava ohně = pozornost a péče, kterou člověk dá",
+    "embers": "co zbylo z nápadu nebo zájmu, který skoro vyhasl",
+    "brings": "příčina a následek: péče → oheň znovu žije",
+    "flames": "nápad nebo zájem, který zase hoří",
+    "life": "čemu dáš pozornost, znovu roste"
+   }
   }
  ]
 }
