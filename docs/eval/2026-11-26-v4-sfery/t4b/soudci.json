@@ -1,0 +1,16 @@
+{
+ "_co": "T4b — dva slepí soudci (2026-12-02), stejné zadání soudce jako T4 (řada A tíží · B napíná · C otvírá · D bez, každá 6×). Vada = shoda obou.",
+ "rada_trefa": {
+  "soudce1": "11/24 — tíží 1 · napíná 4 · otvírá 3 · bez 3 · Raidho 6/8, Gebo 2/8, Hagalaz 3/8",
+  "soudce2": "11/24 — tíží 3 · napíná 4 · otvírá 2 · bez 2 · Raidho 4/8, Gebo 3/8, Hagalaz 4/8",
+  "oba": "8/24 (u04, u06, u09, u10, u17, u18, u19, u23)",
+  "proti_T4": "T4 s řádkem tónu 12 a 11 z 24 → bez řádku 11 a 11: řádek tónu nepřidával nic (obrácená páka)"
+ },
+ "vady_shoda": {
+  "u14": {"co": "útěcha (J5)", "kde": "Hagalaz napíná, věta 3 B6 (dva lidé)", "citace": "the other hauls stones to the new bank"},
+  "u16": {"co": "útěcha (J5)", "kde": "Hagalaz tíží, věta 3 B6 (dva lidé)", "citace": "her neighbour hauls what is left of the fence uphill"},
+  "u09": {"co": "celek nenese", "kde": "Gebo napíná (N1)", "citace": "Keeping count can turn friendship into a ledger, yet without any count the turns may stop."},
+  "u19": {"co": "pocit pojmenován (oba)", "kde": "Raidho tíží (J2)", "citace": "a plan held so tight that any detour feels like failure"}
+ },
+ "konce": "útěcha v konci 0/8 (otázka QT u otvírá 0/2; T4 1/2) · tvrzení 0 · rada 0 · fakta 0"
+}

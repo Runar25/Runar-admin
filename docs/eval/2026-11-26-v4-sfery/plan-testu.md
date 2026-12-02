@@ -100,7 +100,7 @@ oddíl 3). Pokračování = vítěz T2, pevně.
 - D2 netestováno — sféra je ve V4 vidět, takže definice sféry nemusí znít jako slovník 🔶.
 **Měří:** nese prostý význam · nese význam (soudce) · stejná konstrukce · **ty:** z které věty si člověk *„hned něco vezme“*. **n:** 3 × 4 × 2 = 24.
 
-### T4 — emoce jako tón (před tahem) — ✅ stroj a soudci 2026-12-01, [t4/README.md](t4/README.md) (řada poznaná 12 a 11 z 24, nese ji tvar konce, ne řádek tónu); čeká slepé řazení ownerem
+### T4 — emoce jako tón (před tahem) — ✅ stroj a soudci 2026-12-01, [t4/README.md](t4/README.md) (řada poznaná 12 a 11 z 24, nese ji tvar konce, ne řádek tónu) · **T4b** ✅ 2026-12-02 [t4b/README.md](t4b/README.md): bez řádku tónu 11 a 11 z 24, formule konce J 9/11 → 1/14, nová u J1/J2
 **Co se mění:** tři řady (tíží · napíná · otvírá) × bez emoce; každá řada = skrytá věta tónu (víc znění na los) + sada tvarů konce
 ([v2-v4-rozbor.md](v2-v4-rozbor.md) oddíl 4). Humor jen v řadě „otvírá“, ne u Hagalazu.
 **Předpověď z v2:**
