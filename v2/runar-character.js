@@ -1885,7 +1885,12 @@ var THOUGHT_LINE = {
 // druhá strana runy), protože jejich 1. odstavec je metafora a model ji nesl do otázky — reporty 2026-10-01: Uruz „weight to
 // pass without asking leave“, Thurisaz „sharp edge ask for your care“. Ansuz s 1. odstavcem o člověku owner označil „keep“.
 // Čte i kontrola ㉱ (verify_thought.js) — jedno místo.
-var THOUGHT_ODSTAVEC = { Fehu: 2, Uruz: 2, Thurisaz: 2, Hagalaz: 2, Isa: 2, Jera: 2, Eihwaz: 2, Perth: 2,
+// 2026-12-02 (test „Hagalaz bez útěchy“, owner „11. otestujem bez utechy“ + „8. neni problem utechy nekde jinde nez v obraze?“): Hagalaz
+// z mapy VEN → 1. odstavec („hail that falls without warning… changes what looked solid“). Jeho 3. odstavec („It is not punishment… Some
+// things remain because their roots go deep“) je útěcha sama a šel do KAŽDÉHO čtení s ✦ — doklad sol v4.89–v5.20: ✦ 18/18 o tom, „co
+// zůstane / drží“, a odtud i do těla čtení („without calling it punishment“, „not a verdict against you“, „without erasing everything“).
+// Text v Kolekci zůstává celý. Neudrží-li test čtení bez útěchy, vrátit Hagalaz: 2 (DECISIONS 2026-12-02 (3)).
+var THOUGHT_ODSTAVEC = { Fehu: 2, Uruz: 2, Thurisaz: 2, Isa: 2, Jera: 2, Eihwaz: 2, Perth: 2,
                          Sowilo: 2, Tiwaz: 2, Berkana: 2, Ehwaz: 2, Laguz: 2, Ingwaz: 2, Othila: 2, Dagaz: 2 };
 function _thoughtLine(lng, rune) {
   if (!rune || typeof UI_TEXT === 'undefined') return '';

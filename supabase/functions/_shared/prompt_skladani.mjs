@@ -124,7 +124,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.27-true-images';   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
+const RUNAR_PROMPT_VERSION = 'v5.28-hagalaz-thought';   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -5672,7 +5672,12 @@ var THOUGHT_LINE = {
 // druhá strana runy), protože jejich 1. odstavec je metafora a model ji nesl do otázky — reporty 2026-10-01: Uruz „weight to
 // pass without asking leave“, Thurisaz „sharp edge ask for your care“. Ansuz s 1. odstavcem o člověku owner označil „keep“.
 // Čte i kontrola ㉱ (verify_thought.js) — jedno místo.
-var THOUGHT_ODSTAVEC = { Fehu: 2, Uruz: 2, Thurisaz: 2, Hagalaz: 2, Isa: 2, Jera: 2, Eihwaz: 2, Perth: 2,
+// 2026-12-02 (test „Hagalaz bez útěchy“, owner „11. otestujem bez utechy“ + „8. neni problem utechy nekde jinde nez v obraze?“): Hagalaz
+// z mapy VEN → 1. odstavec („hail that falls without warning… changes what looked solid“). Jeho 3. odstavec („It is not punishment… Some
+// things remain because their roots go deep“) je útěcha sama a šel do KAŽDÉHO čtení s ✦ — doklad sol v4.89–v5.20: ✦ 18/18 o tom, „co
+// zůstane / drží“, a odtud i do těla čtení („without calling it punishment“, „not a verdict against you“, „without erasing everything“).
+// Text v Kolekci zůstává celý. Neudrží-li test čtení bez útěchy, vrátit Hagalaz: 2 (DECISIONS 2026-12-02 (3)).
+var THOUGHT_ODSTAVEC = { Fehu: 2, Uruz: 2, Thurisaz: 2, Isa: 2, Jera: 2, Eihwaz: 2, Perth: 2,
                          Sowilo: 2, Tiwaz: 2, Berkana: 2, Ehwaz: 2, Laguz: 2, Ingwaz: 2, Othila: 2, Dagaz: 2 };
 function _thoughtLine(lng, rune) {
   if (!rune || typeof UI_TEXT === 'undefined') return '';
