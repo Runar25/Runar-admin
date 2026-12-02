@@ -64,12 +64,18 @@ const fehuLove = padne(() => S.buildReadingPrompt(u('Love & Relationships'), run
 const fehuBez = padne(() => S.buildReadingPrompt(u(''), runa('Fehu'), 'en', []), 300);
 ocek('single Fehu × Love: prodej nepadne', ma(fehuLove, PRODEJ).length === 0 && fehuLove.size > 0, [...fehuLove].join(' | '));
 ocek('single Fehu bez oblasti: prodej padá', ma(fehuBez, PRODEJ).length > 0, [...fehuBez].join(' | '));
-const kenazRod = padne(() => S.buildReadingPrompt(u('Family & Home'), runa('Kenaz'), 'en', []), 300);
-const kenazRodIs = padne(() => S.buildReadingPrompt(u(AREAS.is[AREAS.en.indexOf('Family & Home')]), runa('Kenaz'), 'is', []), 300);
-const kenazBezIs = padne(() => S.buildReadingPrompt(u(''), runa('Kenaz'), 'is', []), 300);
-ocek('single Kenaz × Family: dílna nepadne (EN)', ma(kenazRod, DILNA).length === 0 && kenazRod.size > 0, [...kenazRod].join(' | '));
-ocek('single Kenaz × Fjölskylda (IS štítek): dílna nepadne', ma(kenazRodIs, DILNA).length === 0 && kenazRodIs.size > 0, [...kenazRodIs].join(' | '));
-ocek('single Kenaz bez oblasti (IS): dílna padá — IS větev vidí', ma(kenazBezIs, DILNA).length > 0, [...kenazBezIs].join(' | '));
+// 2026-12-02 (P22, DECISIONS 2026-12-02 (6)): dílenské obrazy Kenazu jsou vypnuté (IMG_VYPNUTE) — islandská větev se proto zkouší na Fehu
+// (prodej), jinak by „dílna padá“ spadlo jen proto, že obraz los nenabízí, a „nepadne“ by prošlo naprázdno.
+const fehuLoveIs = padne(() => S.buildReadingPrompt(u(AREAS.is[AREAS.en.indexOf('Love & Relationships')]), runa('Fehu'), 'is', []), 300);
+const fehuBezIs = padne(() => S.buildReadingPrompt(u(''), runa('Fehu'), 'is', []), 300);
+ocek('single Fehu × Ást (IS štítek): prodej nepadne', ma(fehuLoveIs, PRODEJ).length === 0 && fehuLoveIs.size > 0, [...fehuLoveIs].join(' | '));
+ocek('single Fehu bez oblasti (IS): prodej padá — IS větev vidí', ma(fehuBezIs, PRODEJ).length > 0, [...fehuBezIs].join(' | '));
+// Vypnuté obrazy nepadnou nikdy (EN i IS, s oblastí i bez) a runa přitom obraz dostane.
+const VYP = IM.filter((r) => vm.runInContext('_imgVypnuto', S)(r)).map((r) => r[3]);
+for (const [jm, set] of [['EN bez oblasti', padne(() => S.buildReadingPrompt(u(''), runa('Kenaz'), 'en', []), 300)],
+                         ['IS bez oblasti', padne(() => S.buildReadingPrompt(u(''), runa('Kenaz'), 'is', []), 300)],
+                         ['EN × Family', padne(() => S.buildReadingPrompt(u('Family & Home'), runa('Kenaz'), 'en', []), 300)]])
+  ocek('single Kenaz ' + jm + ': vypnutý obraz nepadne (' + VYP.length + ' vypnutých), padá ' + set.size, set.size > 0 && ![...set].some((t) => VYP.indexOf(t) !== -1), [...set].join(' | '));
 const norny = padne(() => S.buildNornsPrompt(u('Love & Relationships'), ['Fehu', 'Kenaz', 'Isa'].map(runa), 'en', []), 300);
 ocek('Norny × Love: prodej ani dílna nepadnou', ma(norny, PRODEJ.concat(DILNA)).length === 0 && norny.size > 0, [...norny].join(' | '));
 

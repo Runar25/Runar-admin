@@ -669,7 +669,7 @@ var RUNE_IMAGES = [
   ['Laguz', 'any', 'Áin hverfur ofan í hraunið og kemur aftur upp sem lind langt niðri í dalnum.', 'The river sinks into the lava field and rises again as a spring far down the valley.', 'dulvitund', 'the unconscious', 'E'],
   // ── 2026-09-26 kolo 2 (runy s 5 obrazy): brána se statickými popisy 12/12 (10 × 3/3; Isa jasný mrazivý vzduch 2/3 → Sowilo 1,
   // Perth mlha a ovce 2/3 → Dagaz 1). IS korpus + is-grammar-qa čisté.
-  ['Kenaz', 'any', 'Undir lampanum sést hárfín sprunga í bollanum, þótt enginn hafi séð hana frá hinum enda stofunnar.', 'Under the lamp the hairline crack in the cup shows, though no one saw it from across the room.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', '', 'S1'],   // P22: sféra S1
+  ['Kenaz', 'any', 'Undir lampanum sést hárfín sprunga í bollanum.', 'Under the lamp, a hairline crack shows in the cup.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', '', 'S1'],   // P22: sféra S1
   // P22 2026-12-01: zápalka (význam „fire“) → svíčka, sféra S1 (owner „udělej mi to na Kenaz“; README labu)
   ['Kenaz', 'any', 'Kveikt er á kerti í rafmagnsleysinu, og allt herbergið tekur aftur á sig mynd.', 'A candle is lit in the power cut, and the whole room gets its shape back.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', '', 'S1'],
   // 2026-10-04 (KUKY „A, nasaď to bez brány“) — BEZ identitní brány, na ownerovo slovo (DECISIONS 2026-10-04 (1)). Scéna z jeho Asku
@@ -684,6 +684,10 @@ var RUNE_IMAGES = [
   ['Kenaz', 'any', 'Fyrir svefninn setur hún ösku yfir glæðurnar svo að eldurinn lifi til morguns.', 'Before bed she covers the embers with ash, so the fire lives until morning.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
   ['Kenaz', 'any', 'Varðeldurinn logar aðeins meðan einhver heldur áfram að bæta á eldinn.', 'The campfire burns only as long as someone keeps feeding it.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3'],
   ['Kenaz', 'any', 'Hugmyndin sem hún krotaði á servíettu lifir enn af því að hún snýr alltaf aftur að henni.', 'The idea she scribbled on a napkin is still alive because she keeps coming back to it.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
+  // P22 2026-12-02 (CODE-read, postup obrazu oddíl 5; owner chce testovat v produkci): obrazy sfér z obrazy-navrh.json — S1 prasklina
+  // výš přepsána na místě (do 2026-12-02: „…, þótt enginn hafi séð hana frá hinum enda stofunnar.“ / „…, though no one saw it from across the room.“).
+  ['Kenaz', 'any', 'Á steðjanum lætur glóandi járnið undan hamrinum.', 'On the anvil, the glowing iron gives way under the hammer.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],
+  ['Kenaz', 'any', 'Viðarkubbur er lagður á glæðurnar og logarnir lifna við á ný.', 'Putting a log onto the embers brings the flames back to life.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
   ['Gebo', 'any', 'Þú lánar nágrannanum kerruna þína, og um haustið liggur lambalæri á tröppunum hjá þér.', 'You lend the neighbour your trailer, and in the autumn a leg of lamb turns up on your step.', 'að gefa og þiggja', 'giving and receiving', 'D'],
   ['Gebo', 'cold', 'Eftir óveðrið moka nágrannarnir frá dyrunum hvor hjá öðrum, fyrst á einum bænum og svo á hinum.', 'After the storm the neighbours dig out each other\'s doors, first one house, then the other.', 'félagsskapur', 'companionship', 'P'],
   ['Isa', 'cold', 'Báturinn situr fastur í ísnum í höfninni, en úti á firðinum er enginn ís.', 'The boat lies frozen in at the harbour, and the fjord beyond it is open water.', 'hlé', 'pause', 'E'],
@@ -750,6 +754,7 @@ function _runeImageCandidates(drawn, bucket) {
   var names = list.map(function (r) { return r.n; });
   return RUNE_IMAGES.filter(function (row) {
     if (names.indexOf(row[0]) === -1) return false;
+    if (_imgVypnuto(row)) return false;   // vypnuté obrazy (IMG_VYPNUTE) los nenabídne
     var seasons = RUNE_IMG_SEASONS[row[1]] || RUNE_IMG_SEASONS.any;
     return seasons.indexOf(bucket) !== -1;
   });
@@ -768,6 +773,25 @@ var _imgAspektEN = '';
 // i sáček. _imgPinPouzit = poslední stavěný prompt jel na zvoleném obrazu → prompt_draws.pin (databáze čtení ho označí 📌).
 var IMG_PIN = null;
 var _imgPinPouzit = false;
+// VYPNUTÉ OBRAZY — v bance zůstávají (párování starých čtení v shrine, sféra v reportu, přepracování), ale los ani volba admina je
+// nenabídne a dřívější volba admina se ignoruje. Vrátit obraz = smazat jeho id ze seznamu.
+// P22 2026-12-02 (owner: „pak bude potřeba vypnout ostatní obrazy. nechci je úplně odstranit, něco půjde přepracovat“): Kenaz se v produkci
+// testuje jen na třech obrazech sfér (S1 prasklina, S2 kovadlina, S3 poleno; DECISIONS 2026-12-02 (6)). Id = runa + 24 znaků IS (_imgId).
+var IMG_VYPNUTE = [
+  'Kenaz|Aflinn glóir í dimmri sm',
+  'Kenaz|Glæðurnar lifa undir ösk',
+  'Kenaz|Það logar á einum lampa ',
+  'Kenaz|Spænirnir liðast undan e',
+  'Kenaz|Kyndillinn lýsir aðeins ',
+  'Kenaz|Kveikt er á kerti í rafm',
+  'Kenaz|Þú kveikir á lampanum yf',
+  'Kenaz|Seint um kvöldið tekur s',
+  'Kenaz|Hann hnoðar leirinn með ',
+  'Kenaz|Fyrir svefninn setur hún',
+  'Kenaz|Varðeldurinn logar aðein',
+  'Kenaz|Hugmyndin sem hún krotað'
+];
+function _imgVypnuto(row) { return IMG_VYPNUTE.indexOf(_imgId(row)) !== -1; }
 function _imgId(row) { return row[0] + '|' + row[2].slice(0, 24); }   // identita obrazu pro sáček i volbu: IS sloupec = oba jazyky
 function _imgPinRow(drawn) {
   if (!IMG_PIN) return null;
@@ -776,7 +800,7 @@ function _imgPinRow(drawn) {
     var p = IMG_PIN[list[i].n];
     if (!p || !p.img) continue;
     for (var j = 0; j < RUNE_IMAGES.length; j++)
-      if (RUNE_IMAGES[j][0] === list[i].n && _imgId(RUNE_IMAGES[j]) === p.img) return { row: RUNE_IMAGES[j], vyz: p.vyz };
+      if (RUNE_IMAGES[j][0] === list[i].n && _imgId(RUNE_IMAGES[j]) === p.img && !_imgVypnuto(RUNE_IMAGES[j])) return { row: RUNE_IMAGES[j], vyz: p.vyz };
   }
   return null;
 }
