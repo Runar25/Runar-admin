@@ -71,7 +71,7 @@ pozic, které obraz nenabízí“.
   sféru obrátil (žár → kam žár nedosáhne). Vada VD24 a VD23. **Soudce VD23 ji nechytil** („tmavé místo plyne z tmavé kůlny“) — první
   ostrý případ, který minul: detail, který sféru obrací, se do jeho otázky nevejde.
 - **Věta významu** „Kenaz embodies creative power made visible…“ = slovo sféry doslova (VD12 / S08) ve slovníkovém rámci.
-- **Dvě otázky za sebou:** tvar konce „a question“ + otázka pod ✦. Nová vada do registru.
+- **Dvě otázky za sebou:** tvar konce „a question“ + otázka pod ✦. (Nebyla to vada: myšlenka ✦ smí oslovit otázkou — kostra K5.1, RUNAR_DESIGN ř. 173; owner 2026-12-02.)
 - **Popel přes uhlíky (S3, čtení 96ecdd69):** obraz ve 3. osobě („she“) se kvůli pravidlu oslovení stal „you“; úhel [0] přidal
   *hearth, eye, settles, thin, grey*; soudce VD29 hlásí, že věta významu míří k „uchování žáru“, ne k odhalení — srovnává s popisem celé
   runy, ne se sférou S3. Soudce VD29 pro sféry potřebuje popis sféry.

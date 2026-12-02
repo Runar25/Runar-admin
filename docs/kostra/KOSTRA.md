@@ -135,7 +135,6 @@ Měření:
 Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):
 - **VD18** „Where in your life …“ na začátku každé otázky ← model si šablonu vytvoří sám (pokus P04) · otevřené · vzniká: model
 - **VD32** konec nic neříká nebo jen opakuje obraz ← tvar konce bez vazby na význam runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 2 (posl. 2026-09-23)
-- **VD39** dvě otázky za sebou: čtení končí otázkou a pod ✦ stojí další otázka ← tvar konce „a question“ se losuje nezávisle na myšlence ✦, která bývá také otázkou (čtení 21f28faa (2026-12-02), docs/eval/2026-12-01-kenaz-sfery/README.md oddíl 4) · otevřené · vzniká: kombinace
 
 Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P11 (přijato) · P17 (čeká na ownera)
 
@@ -213,7 +212,6 @@ Hlášení celkem 351: k vadě čtení 87, mimo čtení 264 (UI 78, chvála 75, 
 | VD20 životní runa si brala závěrečnou větu | K4 | pokyn | vyřešeno 2026-09-10 | — | — | — |
 | VD21 opsané metafory Confirmation | K4 | pokyn | vyřešeno 2026-09-23 | — | — | — |
 | VD22 myšlenka ✦ za JSONem | K5 | pokyn | vyřešeno 2026-10-04 | — | — | — |
-| VD39 dvě otázky za sebou: čtení končí otázkou a pod ✦ stojí další otázka | K4 | kombinace | otevřené | — | — | — |
 
 ## Slova a obraty se známým účinkem (hlídač API je ukáže před voláním; výklad: RUNAR_DESIGN.md „Slova, která dáváme modelu“)
 

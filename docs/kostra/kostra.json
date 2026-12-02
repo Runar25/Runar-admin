@@ -625,14 +625,6 @@
      "pricina": "tvar konce bez vazby na význam runy",
      "doklad": "roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)",
      "stav": "otevřené"
-    },
-    {
-     "id": "VD39",
-     "kde": "kombinace",
-     "t": "dvě otázky za sebou: čtení končí otázkou a pod ✦ stojí další otázka",
-     "pricina": "tvar konce „a question“ se losuje nezávisle na myšlence ✦, která bývá také otázkou",
-     "doklad": "čtení 21f28faa (2026-12-02), docs/eval/2026-12-01-kenaz-sfery/README.md oddíl 4",
-     "stav": "otevřené"
     }
    ],
    "varianty": [
@@ -1278,5 +1270,5 @@
    "proc": "produkce"
   }
  ],
- "_vady": "Registr vad (owner 2026-12-01: „aby to bylo jednou provždy hotové, tak aby se z toho dalo číst“). Každá vada má stálé id VDxx (V už značí vstup), kde = místo vzniku (banka | los | pokyn | kombinace | model | ask), stav, u vyřešené od = datum opravy. Která hlášení vadu nesou, bydlí JEN v docs/kostra/hlaseni.json (jedno místo); počty a „vrátilo se“ (hlášení novější než oprava) počítá verify_kostra.js."
+ "_vady": "Registr vad (owner 2026-12-01: „aby to bylo jednou provždy hotové, tak aby se z toho dalo číst“). Každá vada má stálé id VDxx (V už značí vstup), kde = místo vzniku (banka | los | pokyn | kombinace | model | ask), stav, u vyřešené od = datum opravy. Která hlášení vadu nesou, bydlí JEN v docs/kostra/hlaseni.json (jedno místo); počty a „vrátilo se“ (hlášení novější než oprava) počítá verify_kostra.js. Nová vada (od VD39 výš) nese pole proti_pravidlum = id pravidel kostry, se kterými byla porovnána (owner 2026-12-02: „jak to, že si nezjistíš, co máme v appce, předtím než to napíšeš“ — VD39 „dvě otázky“ odporovala K5.1)."
 }

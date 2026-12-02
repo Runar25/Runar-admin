@@ -116,7 +116,13 @@ function kontrola(k, p, md, exist, kusyNyni, kusyStare) {
     for (const v of s.vady) { if (!/^VD\d{2,}$/.test(v.id || '')) { vady.push('docs/kostra/kostra.json: vada „' + v.t + '“ u ' + s.id + ' nemá id VDxx'); continue; }
       reg(v.id, 'kostra.json');
       if (!KDE_VADY.includes(v.kde)) vady.push('docs/kostra/kostra.json: vada ' + v.id + ' má kde „' + v.kde + '“ mimo ' + KDE_VADY.join(' | '));
-      if (v.od && !/^\d{4}-\d{2}-\d{2}$/.test(v.od)) vady.push('docs/kostra/kostra.json: vada ' + v.id + ' má od mimo RRRR-MM-DD'); } }
+      if (v.od && !/^\d{4}-\d{2}-\d{2}$/.test(v.od)) vady.push('docs/kostra/kostra.json: vada ' + v.id + ' má od mimo RRRR-MM-DD');
+      // 2026-12-02: vada zapsaná bez pohledu do pravidel kostry (VD39 „dvě otázky“ odporovala K5.1 „smí oslovit otázkou“) → nová vada nese,
+      // se kterými pravidly byla porovnána; neznámé id pravidla = FAIL
+      if (Number(v.id.slice(2)) >= 39) {
+        const pr = v.proti_pravidlum, zn = new Set(k.sloty.flatMap((x) => x.pravidla.map((r) => r.id)).concat(k.jadro.map((j) => j.id)));
+        if (!Array.isArray(pr) || !pr.length) vady.push('docs/kostra/kostra.json: vada ' + v.id + ' nemá proti_pravidlum — napřed ji porovnej s pravidly kostry (KOSTRA.md) a zapiš jejich id');
+        else for (const r of pr) if (!zn.has(r)) vady.push('docs/kostra/kostra.json: vada ' + v.id + ' odkazuje na neznámé pravidlo ' + r); } } }
   const H = k.__H || hlaseniData();
   if (H === null) varov.push('docs/kostra/hlaseni.json chybí nebo se nedá přečíst — vazba hlášení → vada se nekontroluje');
   else {
@@ -293,6 +299,7 @@ function test() {
   utok('vada bez id', (c) => { delete c.k.sloty[0].vady[0].id; });
   utok('dvakrát stejné id vady', (c) => { c.k.sloty[1].vady[0].id = c.k.sloty[0].vady[0].id; });
   utok('neznámé místo vzniku vady', (c) => { c.k.sloty[0].vady[0].kde = 'nevím'; });
+  utok('nová vada bez porovnání s pravidly', (c) => { c.k.sloty[3].vady.push({ id: 'VD99', kde: 'pokyn', t: 'x', pricina: 'y', doklad: 'z', stav: 'otevřené' }); });
   // 2026-11-25 (owner: P20 vzal neověřenou tabulku): nový pokus bez zdrojů · zdroj mimo rejstřík · přijatý pokus z neověřeného zdroje
   utok('nový pokus bez pole zdroje', (c) => { c.p.pokusy[0].datum = '2026-11-26'; delete c.p.pokusy[0].zdroje; });
   utok('zdroj pokusu mimo rejstřík stavu', (c) => { c.p.pokusy[0].zdroje = ['docs/neznamy-zdroj.md']; });
@@ -312,7 +319,7 @@ function test() {
   if (kontrola(c3.k, c3.p, null, exist, ted, null).varov.some((v) => v.startsWith('vada ' + vv.id))) sel.push('hlášení před opravou ohlášeno jako „vrátilo se“');
   if (sel.length) { console.log('FAIL scripts/verify_kostra.js --test: útok neprošel: ' + sel.join(' · ')); process.exit(1); }
   const r = kontrola(k, p, null, (f) => fs.existsSync(f), ted, kusyVerze);
-  console.log('OK  verify_kostra --test: 24 útoků chyceno; skutečná data ' + (r.vady.length ? r.vady.length + ' vad' : 'čistá'));
+  console.log('OK  verify_kostra --test: 25 útoků chyceno; skutečná data ' + (r.vady.length ? r.vady.length + ' vad' : 'čistá'));
 }
 
 const a = process.argv.slice(2);

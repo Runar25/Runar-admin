@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-02 17:40:13",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "lane": "CODE-read",
+ "citace": "3. to je myslenka. jak to ze si nezjistis co mame v apce predtim nez to napises. jaka vada? \n4. spis to bulo zajimave, ale je pravda ze je to zvlastni, ze takovy obraz vubec mame. \n5. zkusime jak to bude fungovat pokud vse v obraze bude mit svuj vyznam. me to dava smysl a uz nejakou dobu jsem to chtel. \n6. precte si obraz ktery nabizi nejakou scenu kterou si dokaze nednoduse predstavit. tohle neni",
+ "co": "Do registru vad jsem zapsal VD39 „dvě otázky za sebou (konec otázkou + otázka pod ✦)“, aniž bych se podíval na pravidla myšlenky ✦: K5.1 v kostře říká „smí oslovit otázkou“ a owner ✦ považuje za dobrou. Vadu jsem převzal z rozboru Gemini, který kód Rúnara nezná.",
+ "kde_bydlelo": "docs/kostra/kostra.json, část K5 Myšlenka ✦, pravidlo K5.1 (a v2/runar-character.js _thoughtLine)",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "verify_kostra.js: nová vada (VD39 a výš) bez pole proti_pravidlum (id pravidel kostry, se kterými byla porovnána) = FAIL; hook při dotyku kostry zápis nepustí bez kontroly. VD39 odstraněna.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
