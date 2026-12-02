@@ -13983,3 +13983,19 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   scéna, kterou člověk zná, ale bez moderní techniky.
 - **Vynucuje:** `scripts/verify_obrazy_navrh.js` (pole domena povinné, moderní slova = FAIL; 10 útoků).
 - Affected doc(s): `docs/postup-obraz.md` oddíl 5 bod 8 — v témže commitu.
+
+## 2026-12-02 (6) — P22: Kenaz v produkci jen na třech obrazech sfér, ostatních 12 vypnuto, ne smazáno (v5.30-kenaz-three-spheres)
+
+- **Rozhodl:** owner 2026-12-02 (session CODE-read) *„1. pak bude potřeba vypnout ostatní obrazy. nechci je úplně odstranit, něco půjde
+  přepracovat.“*; obrazy navrhl CODE-read (`docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json`, prošly `verify_obrazy_navrh.js`) a předal
+  CODE-tune k zapsání; provedl CODE-tune.
+- **Co:** v bance S1 *„Under the lamp, a hairline crack shows in the cup.“* (přepis téže scény na místě — id obrazu se nemění), nově
+  S2 *„On the anvil, the glowing iron gives way under the hammer.“* a S3 *„Putting a log onto the embers brings the flames back to life.“*
+  (IS v návrhu ověřena Greynirem a korpusem). Nový datový seznam `IMG_VYPNUTE` (runar-character.js, id obrazů): vypnutý obraz nenabídne
+  los, výběr obrazu u admina ani dřívější volba admina; v bance zůstává kvůli párování starých čtení v shrine, sféře v reportu a
+  přepracování. Vrátit = smazat id ze seznamu. Vypnuto 12 obrazů Kenazu (i sféry z v5.25).
+- **Ověřeno:** ㉲ nově hlídá, že vypnutý obraz nepadne (EN, IS, s oblastí i bez); obrácená páka bez filtru 3/3 FAIL. Islandský případ ㉲
+  přesunut z dílny Kenazu na prodej u Fehu (dílna je vypnutá, test by jinak padal nebo prošel naprázdno). Golden 8/40, jen řádek obrazu.
+- **Hranice:** Kenaz má teď tři obrazy, všechny `any` — po sobě se střídají jen tři scény (sáček obrazů hlídá, aby nepadl tentýž dvakrát
+  za sebou). Platí do vyhodnocení testu; pak se rozhodne, co z vypnutých přepracovat.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`), zpráva předána.
