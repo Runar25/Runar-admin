@@ -160,6 +160,8 @@ PRIPADY = [
  # podstrčená verze stejná jako HEAD a útok padal na „podstrčení se neprojevilo“. Verze jsou monotónní, a4cc4b6 se od HEAD liší napořád.
  ('chyti', 'verify_shared_tree.js', 'v2/sw.js', 'stage', 'a4cc4b6', ''),
  ('chyti', 'verify_shared_tree.js', 'v2/runar-verze.js', 'stage', 'a4cc4b6', ''),
+# 2026-12-02: balík promptu — starší obsah v indexu, strom = HEAD (mina po pathspec commitu, 3× 2026-12-01/02)
+('chyti', 'verify_shared_tree.js', 'supabase/functions/_shared/prompt_skladani.mjs', 'stage', '8a6f87a', ''),
  ('chyti', 'verify_commit_identity.js', '(historie)', 'commit', 'Runar Admin', ''),
  # kolo 3 / 4f (2026-10-11): peníze, soukromí, jazyk
  ('chyti', 'verify_founding_flag.js', 'v2/runar-reading.js', 'replace', "var _isFounding = (o.kind === 'NORNS'", "var _isFounding = (o.mode === 'norns'"),

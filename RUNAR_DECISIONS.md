@@ -13923,3 +13923,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nasazeno 2026-12-02:** `claude-proxy` v116; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - **Návrhy k 21 pochybným** čekají na ownerův výběr (README labu).
 - Affected doc(s): RUNAR_BACKLOG.md.
+
+## 2026-12-02 (2) — Po pathspec commitu už nezůstane v indexu starý balík promptu (post-commit + ㉞)
+
+- **Rozhodl:** owner 2026-12-02 *„Do this task here: Fix stale bundle left in git index after commit“*; provedl CODE-tune.
+- **Proč:** 3× za 2026-12-01/02 (po 8a6f87a, 4f8658b, da69230) `git status` ukázal `MM supabase/functions/_shared/prompt_skladani.mjs`:
+  HEAD i strom nesly nový balík, hlavní index starý (staged diff vracel změnu). Holý commit kterékoli session by na server poslal
+  starý prompt; smoke by to chytil až při pushi. Příčina: pre-commit od 2026-10-21 balík přegeneruje a git-adduje, ale při
+  `git commit -- <cesty>` dostane přidaný soubor jen dočasný index commitu, ne hlavní — táž mina jako sw.js 2026-08-02. post-commit
+  srovnával jen `sw.js` a `runar-verze.js` (podle čísla verze) a ㉞ hlídal jen ty dva. Nebyla to vada `commit_vlastni`.
+- **Co:** `hooks/post-commit.py` srovná index i u balíku, podle OBSAHU: index ≠ HEAD a strom = HEAD → `git restore --staged`
+  (cizí rozdělanou práci, kde strom ≠ HEAD, nechá). `scripts/verify_shared_tree.js` (㉞) tentýž stav hlásí jako minu; útok
+  v `protipriklady.py` (starší balík do indexu).
+- **Ověřeno:** dočasný klon s nainstalovanými hooky — pathspec commit zdroje promptu: balík v commitu, index čistý, ㉞ OK; cizí staged
+  práce v balíku zůstane staged. Obrácená páka: se starým post-commit týž commit nechá `MM` a nová ㉞ spadne. Útoky na ㉞ 3/3.
+- Affected doc(s): hooks/install-hooks.py.
