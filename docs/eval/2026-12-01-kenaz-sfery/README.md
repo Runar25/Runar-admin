@@ -76,7 +76,7 @@ pozic, které obraz nenabízí“.
   *hearth, eye, settles, thin, grey*; soudce VD29 hlásí, že věta významu míří k „uchování žáru“, ne k odhalení — srovnává s popisem celé
   runy, ne se sférou S3. Soudce VD29 pro sféry potřebuje popis sféry.
 
-## 5. Obrazy Kenaz podle nového zadání (owner 2026-12-02)
+## 5. Obrazy Kenaz podle nového zadání (owner 2026-12-02) — ⛔ NEPLATÍ: napsáno bez kritérií postupu (7 z 8 neprojde verify_obrazy_navrh.js); nové návrhy jen v obrazy-navrh.json
 Zadání ownera: obraz = scéna, kterou si člověk snadno představí (*„tohle není fráze, ale úkol — takhle musí vypadat každý obraz“*);
 **každý prvek v obraze má svůj význam** (vrstva → co znamená v člověku); vrstvy dovolí číst různé síly runy = sféry; model dostane
 jasný obraz „kde je a co vidí“, okolí (čedič u Isy) smí přidat sám; u každého obrazu musí být jasné, **kde stojí seeker** (v ději ·
