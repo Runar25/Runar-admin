@@ -38,6 +38,26 @@ for (const soubor of ['sw.js', 'runar-verze.js']) {
   }
 }
 
+// 1b. 2026-12-02 (CODE-tune): balík promptu pro server — pre-commit ho git-adduje jako sw.js, po pathspec commitu zůstal v indexu starý
+// (3× 2026-12-01/02). Verzi nenese → obsah: index ≠ HEAD a strom = HEAD = zastaralý index (mina). Strom ≠ HEAD = rozdělaná práce, jen ℹ.
+for (const soubor of ['supabase/functions/_shared/prompt_skladani.mjs']) {
+  try {
+    const head = git('rev-parse HEAD:' + soubor).trim(), index = git('rev-parse :' + soubor).trim();
+    const strom = git('hash-object -- ' + soubor).trim();
+    if (index !== head && strom === head) {
+      fail++;
+      radky.push(soubor + ': v INDEXU je starší obsah než v HEAD (strom = HEAD) — holý commit by na server poslal starý prompt.');
+      radky.push('       Sroubek: `git restore --staged ' + soubor + '` (obsah souboru nemeni); post-commit to dela sam.');
+    } else if (index !== head) {
+      radky.push('ℹ  ' + soubor + ': index i strom se liší od HEAD — rozdělaná práce, ne mina');
+    } else {
+      radky.push('ℹ  ' + soubor + ': index = HEAD — mina nenastrazena');
+    }
+  } catch (e) {
+    radky.push('ℹ  ' + soubor + ': stav indexu nelze zjistit (' + String(e.message).slice(0, 60) + ')');
+  }
+}
+
 // 2. cizi lock — hlasi, nemaze
 try {
   const lock = path.join(ROOT, '.git', 'index.lock');
@@ -57,7 +77,7 @@ try {
 } catch (e) { /* zadny audit = zadny sirotek */ }
 
 if (!fail) {
-  console.log('  OK    sdileny strom: zadna z minu (sw.js / runar-verze.js v indexu, cizi lock) nehrozi');
+  console.log('  OK    sdileny strom: zadna z minu (sw.js / runar-verze.js / balik promptu v indexu, cizi lock) nehrozi');
   radky.forEach((r) => console.log('       ' + r));
   process.exit(0);
 }

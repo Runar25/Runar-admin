@@ -41,5 +41,5 @@ for name in HOOKS:
 
 print('[install] Hooky nainstalovány ✅')
 print('[install] pre-commit: IS lint + SW bump · pre-push: smoke musí projít'
-      ' · post-commit: srovná index u sw.js')
+      ' · post-commit: srovná index u sw.js, runar-verze.js a balíku promptu')
 print('[install] Obejít vědomě: git push --no-verify')

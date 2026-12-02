@@ -23,6 +23,11 @@ SW = 'v2/sw.js'
 # takže po každém pathspec commitu s JS zůstal v indexu pozadu (nalezeno: index v686, HEAD i strom v688 — `MM` v git status, který
 # vypadá jako cizí staged práce). Pokusem v čistém repu ověřeno: soubor, který hook přidá při pathspec commitu, hlavní index nedostane.
 GENEROVANE = [SW, 'v2/runar-verze.js']
+# 2026-12-02 (CODE-tune): i balík promptu pro server. Pre-commit ho od 2026-10-21 přegeneruje a git-adduje, kdykoli commit nese zdroj
+# promptu — a po pathspec commitu zůstal v hlavním indexu starý (3× za 2026-12-01/02: `MM prompt_skladani.mjs`, staged diff vracel změnu;
+# holý commit by na server poslal starý prompt). Číslo verze nenese → srovnává se OBSAH: index ≠ HEAD a soubor ve stromě = HEAD
+# znamená zastaralý index, ne cizí rozdělanou práci (ta by měla strom jiný než HEAD) — jen pak se index srovná.
+GENEROVANE_OBSAH = ['supabase/functions/_shared/prompt_skladani.mjs']
 
 
 def verze(text):
@@ -35,6 +40,18 @@ def git(args):
     r = subprocess.run(['git'] + args, cwd=REPO, capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
 
+
+def blob(args):
+    out = git(args)
+    return out.strip() if out else None
+
+
+for soubor in GENEROVANE_OBSAH:
+    head, index = blob(['rev-parse', 'HEAD:' + soubor]), blob(['rev-parse', ':' + soubor])
+    strom = blob(['hash-object', '--', soubor]) if os.path.exists(os.path.join(REPO, soubor)) else None
+    if head and index and strom and index != head and strom == head:
+        subprocess.run(['git', 'restore', '--staged', soubor], cwd=REPO, capture_output=True, text=True)
+        print('[hook] %s: index mel starsi obsah nez HEAD — index srovnan (obsah souboru nedotcen)' % soubor)
 
 for soubor in GENEROVANE:
     head = verze(git(['show', 'HEAD:' + soubor]))
