@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
- "zapsano": "2026-11-19",
- "prompt_version": "v5.24-image",
+ "zapsano": "2026-12-02",
+ "prompt_version": "v5.29-clear-images",
  "pravidla": [
   {
    "hash": "084253a8b9d6",
@@ -268,7 +268,7 @@
    "zacatek": "AFTER THE READING — inside the JSON, at the end of the last \"text\" val"
   },
   {
-   "hash": "2c809078e72b",
+   "hash": "3c391ca14293",
    "lang": "en",
    "zdroj": "myslenka[Hagalaz]",
    "zacatek": "AFTER THE READING — inside the JSON, at the end of the last \"text\" val"
@@ -1366,7 +1366,7 @@
    "zacatek": "Á EFTIR LESTRINUM: Í lok síðasta textans inni í JSON-fylkinu kemur ein"
   },
   {
-   "hash": "ec8a0d25e28e",
+   "hash": "48d2eec949eb",
    "lang": "is",
    "zdroj": "myslenka[Hagalaz]",
    "zacatek": "Á EFTIR LESTRINUM: Í lok síðasta textans inni í JSON-fylkinu kemur ein"
