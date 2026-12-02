@@ -106,7 +106,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.31-kenaz-atmosphere';   // 2026-12-02: P22 Kenaz + 3 atmosférické varianty vedle tří sfér   // 2026-12-02: P22 Kenaz jen tři obrazy sfér, ostatní vypnuté   // 2026-12-02: 18 pochybných obrazů pravdivě a srozumitelně (+ 2 EN)   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
+const RUNAR_PROMPT_VERSION = 'v5.32-kenaz-sphere-steers';   // 2026-12-02: P22 sféra Kenazu řídí úhel, konec a ✦ (SFERY_RUN)   // 2026-12-02: P22 Kenaz + 3 atmosférické varianty vedle tří sfér   // 2026-12-02: P22 Kenaz jen tři obrazy sfér, ostatní vypnuté   // 2026-12-02: 18 pochybných obrazů pravdivě a srozumitelně (+ 2 EN)   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte

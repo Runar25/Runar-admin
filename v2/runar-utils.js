@@ -448,6 +448,15 @@ function _promptDraws(prompt, lang) {
     // 2026-09-30: myšlenka ✦ na konci (THOUGHT_MARK) — rozbor pozná, že ji prompt žádal.
     var tM = (typeof THOUGHT_MARK !== 'undefined') ? THOUGHT_MARK[isIs ? 'is' : 'en'] : '';
     if (tM && p.indexOf(tM) !== -1) out.thought = 1;
+    // P22 2026-12-02: sféra obrazu řídila úhel a konec (věta sféry v promptu) a případně zdroj ✦ (SFERY_RUN, runar-character.js).
+    if (typeof SFERY_RUN !== 'undefined')
+      Object.keys(SFERY_RUN).forEach(function (rn) {
+        Object.keys(SFERY_RUN[rn]).forEach(function (sf) {
+          var x = SFERY_RUN[rn][sf], L = isIs ? 'is' : 'en';
+          if (p.indexOf(x.konec[L]) !== -1) { out.sfera = sf; out.sfera_runa = rn; }
+          if (x.mysl && p.indexOf(x.mysl[L]) !== -1) out.sfera_mysl = sf;
+        });
+      });
 
     var heavyP = isIs ? ENDING_HEAVY_IS : ENDING_HEAVY;
     var openP  = isIs ? ENDING_OPEN_IS  : ENDING_OPEN;

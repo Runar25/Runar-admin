@@ -796,6 +796,41 @@ var IMG_VYPNUTE = [
   'Kenaz|Hugmyndin sem hún krotað'
 ];
 function _imgVypnuto(row) { return IMG_VYPNUTE.indexOf(_imgId(row)) !== -1; }
+
+// SFÉRA OBRAZU ŘÍDÍ ČTENÍ (P22, owner 2026-12-02 „1. ano 2. všechny tři“; návrh CODE-read docs/eval/2026-12-01-kenaz-sfery/sfery-data.json).
+// Proč: sféra (12. sloupec RUNE_IMAGES) do té doby řídila jen obraz a „focus on“ — úhel, konec a ✦ o ní nevěděly. Ownerova čtení
+// 2026-12-02: S2 „dull patch“ a S3 „grey ash“ z úhlu [1] „smallest detail“; ✦ u S2 i S3 o světle na další krok, protože zdroj ✦ =
+// Kolekce Kenaz[0] = S1. Padne-li u SINGLE obraz runy se sférou, vezme se odsud: `uhly` = povolené indexy READING_ANGLES (runar-utils.js),
+// `konec` = věta za slosovaný tvar konce, `mysl` = zdroj ✦ místo Kolekce (chybí-li, zůstává Kolekce). Obraz bez sféry a spready beze změny.
+// Riziko k měření (CODE-read): věta konce jako formule (RUNAR_DESIGN „Slova…“ bod 12) a doslova u solu (bod 1). IS: Greynir + korpus
+// v sfery-data.json (_overeni_is). Čtou: buildReadingPromptSingle, _thoughtRuny, _promptDraws (sfera, sfera_mysl), READING COMPOSITION.
+var SFERY_RUN = {
+  Kenaz: {
+    S1: { uhly: [0, 1, 4],
+          konec: { en: 'The ending stays with what has now come into view.', is: 'Endirinn heldur sig við það sem nú er komið í ljós.' } },
+    S2: { uhly: [0, 2, 5],
+          konec: { en: 'The ending stays with what is now taking shape.', is: 'Endirinn heldur sig við það sem er nú að taka á sig mynd.' },
+          mysl: { en: 'Once a thing has taken shape, it can be built on, mended or changed.',
+                  is: 'Þegar eitthvað hefur tekið á sig mynd er hægt að skapa úr því, bæta það eða breyta því.' } },
+    S3: { uhly: [6, 2, 5],
+          konec: { en: 'The ending stays with what needs tending so it does not go out.', is: 'Endirinn heldur sig við það sem þarf að hlúa að svo að það slokkni ekki.' },
+          mysl: { en: 'Fire needs feeding. What is given attention can grow. An idea is like a flame that goes out if no one tends it.',
+                  is: 'Eldur þarf næringu. Það sem fær athygli getur vaxið. Hugmynd er eins og logi sem slokknar ef ekki er hlúð að honum.' } },
+  },
+};
+// Sféra obrazu, který TOHLE čtení vylosovalo (stash _imgSfera = 'Runa|S2', nastavuje _seasonalImagery) — jen pro tutéž runu.
+function _sfera(drawn) {
+  if (!drawn || !_imgSfera) return null;
+  var p = _imgSfera.split('|');
+  return (p[0] === drawn.n && SFERY_RUN[p[0]] && SFERY_RUN[p[0]][p[1]]) || null;
+}
+function _sferaUhel(drawn, lang) {
+  var sf = _sfera(drawn);
+  if (!sf) return '';
+  var A = lang === 'is' ? READING_ANGLES_IS : READING_ANGLES;
+  return A[sf.uhly[Math.floor(Math.random() * sf.uhly.length)]] || '';
+}
+function _sferaKonec(drawn, lang) { var sf = _sfera(drawn); return sf ? ' ' + sf.konec[lang === 'is' ? 'is' : 'en'] : ''; }
 function _imgId(row) { return row[0] + '|' + row[2].slice(0, 24); }   // identita obrazu pro sáček i volbu: IS sloupec = oba jazyky
 function _imgPinRow(drawn) {
   if (!IMG_PIN) return null;
@@ -818,6 +853,7 @@ function _imgPinRow(drawn) {
 // IS kontrola 2026-09-30 (docs/eval/2026-09-30-postava-is). Příznak nastavuje _seasonalImagery, čtou buildReadingPromptSingle
 // a buildNornsPromptFate; _promptDraws zapisuje, že pokyn v promptu byl. Cross / Horseshoe / Yggdrasil pokyn NEMAJÍ (netestováno).
 var _imgPostava = false;
+var _imgSfera = '';   // 'Runa|S2' — sféra vylosovaného obrazu (12. sloupec), čte _sfera (P22, SFERY_RUN)
 var IMG_POSTAVA = {
   en: {
     jmenuj: 'The main figure of this picture is not the seeker, and the seeker has not seen the picture: name the figure plainly the first time it appears.',
@@ -902,6 +938,7 @@ function _seasonalImagery(lang, drawn, area) {
   _imgAspektIS = '';
   _imgAspektEN = '';
   _imgPostava = false;
+  _imgSfera = '';
   _imgPinPouzit = false;
   var placePair = null;   // [is, en] misto pro radek s jadrem; null = uplny obraz bez mista
   var m = new Date().getMonth() + 1;
@@ -976,6 +1013,7 @@ function _seasonalImagery(lang, drawn, area) {
       _imgAspektIS = (aIS[aI] || '').trim();
       _imgAspektEN = (aEN[aI] || '').trim();
       _imgPostava = hit[9] === 'postava';   // zvíře v hlavní roli → pokyn za obraz (IMG_POSTAVA)
+      _imgSfera = hit[11] ? hit[0] + '|' + hit[11] : '';   // P22: sféra obrazu → úhel, konec a ✦ (SFERY_RUN)
       // Jadro dostava MISTO losem ze seznamu sveho registru (sacek: klic per registr).
       if (hit[8] === 'jadro' && IMG_PLACES[hit[6]]) {
         var mista = IMG_PLACES[hit[6]];
@@ -1920,11 +1958,11 @@ var THOUGHT_LINE = {
 // Text v Kolekci zůstává celý. Neudrží-li test čtení bez útěchy, vrátit Hagalaz: 2 (DECISIONS 2026-12-02 (3)).
 var THOUGHT_ODSTAVEC = { Fehu: 2, Uruz: 2, Thurisaz: 2, Isa: 2, Jera: 2, Eihwaz: 2, Perth: 2,
                          Sowilo: 2, Tiwaz: 2, Berkana: 2, Ehwaz: 2, Laguz: 2, Ingwaz: 2, Othila: 2, Dagaz: 2 };
-function _thoughtLine(lng, rune) {
+function _thoughtLine(lng, rune, sfera) {
   if (!rune || typeof UI_TEXT === 'undefined') return '';
   var L = lng === 'is' ? 'is' : 'en';
   var odst = UI_TEXT[L] && UI_TEXT[L].coll_rune && UI_TEXT[L].coll_rune[rune.n];
-  var zdroj = odst && odst[THOUGHT_ODSTAVEC[rune.n] || 0];
+  var zdroj = (sfera && sfera.mysl && sfera.mysl[L]) || (odst && odst[THOUGHT_ODSTAVEC[rune.n] || 0]);   // P22: sféra s vlastní myšlenkou
   if (!zdroj) return '';
   var jm = L === 'is' ? rnPrompt(rune, L) : (rune.n === 'Blank' ? 'the Blank rune' : rune.n);
   return THOUGHT_LINE[L](jm, zdroj);
@@ -1942,7 +1980,7 @@ function _myslenkaPro(tier, admin) { return !!(TIERS[admin ? 'premium' : tier] |
 function _thoughtRuny(kind, runes, lng) {
   if (!Object.prototype.hasOwnProperty.call(_THOUGHT_SOURCE, kind)) return '';
   var r = (runes || [])[_THOUGHT_SOURCE[kind]];
-  return r ? _thoughtLine(lng, r) : '';
+  return r ? _thoughtLine(lng, r, kind === 'SINGLE' ? _sfera(r) : null) : '';   // sféra obrazu jen u single (P22)
 }
 function _promptKonec(kind, runes, lng, sMyslenkou) {
   var out = '';
@@ -2080,7 +2118,7 @@ function buildReadingPromptSingle(u, drawn, lang, corrections) {
     _kus('INTENTION', 'intention', 'whole', u.intention ? _intentionContext(u.intention, lang) : ''),
   ].filter(Boolean).join('\n');
   // Uhel se losuje JEDNOU a predava i losu konce (vylouceni uhel[6] x open[1], bod C).
-  var angleDraw = _randomAngle(lang);
+  var angleDraw = _sferaUhel(drawn, lang) || _randomAngle(lang);   // P22: obraz se sférou → úhel jen z jejích (SFERY_RUN)
   // 2026-09-25: JEDEN los podoby oblasti pro řádek oblasti i most — jinak by obraz dosedl na jedno a konec mířil jinam.
   var areaFace = _drawAreaFace(u.area);
   return [
@@ -2108,7 +2146,7 @@ function buildReadingPromptSingle(u, drawn, lang, corrections) {
     // potreboval jen zrusena vyluka uhel[6] x open[1].
     // hasQ: 2026-09-26 návrat k otázce jen s otázkou. Otázka runy jako zdroj poslední věty (2026-09-24) — jen bez vlastní otázky tazatele
     // a od 2026-10-07 ne u konce ve tvaru otázky (sol ji tam opisoval) → _konecSOtazkouRuny, runar-utils.js.
-    _kus('ENDING', 'ending draw + seeking/area/question', 'last', _konecSOtazkouRuny(_endingShape(drawn, lang, u.seeking, u.area, areaFace, hasQ), drawn, lang, hasQ)),
+    _kus('ENDING', 'ending draw + seeking/area/question', 'last', _konecSOtazkouRuny(_endingShape(drawn, lang, u.seeking, u.area, areaFace, hasQ), drawn, lang, hasQ) + _sferaKonec(drawn, lang)),   // P22: + věta sféry
     // Čočka životní runy (v4.4–v4.59) z builderu ODEBRÁNA 2026-09-26 (úklid) — od v4.60 byla vypnutá (životní runa jen
     // v Asku); _lensContext zůstává jako laboratorní funkce, návrat jen podle §26.
     _kus('NAME-PLACEMENT', 'name + draw', 'whole', S.closing(u.name)) + _kus('LANGUAGE', 'fixed', 'whole', S.langInstr ? S.langInstr : '') + _kus('CORRECTIONS', 'corrections', 'whole', getCorrPrompt(lang, corrections)),

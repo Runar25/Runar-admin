@@ -100,5 +100,46 @@ let cizi = 0;
 for (let i = 0; i < 60; i++) if (S.buildReadingPrompt(u('Career & Creativity'), H, 'en', []).indexOf(bez(okno[3])) !== -1) cizi++;
 rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: obraz cizí oblasti 0× z 60, pin se nezapisuje');
 
+// 6) P22 2026-12-02 (owner „1. ano 2. všechny tři“, DECISIONS 2026-12-02 (8)): sféra obrazu řídí úhel, konec a ✦ — jen single.
+//    Každý obraz Kenazu se sférou se zvolí (IMG_PIN) a zadání se postaví produkční cestou EN i IS (builder → _promptKonec → _promptDraws).
+//    Mutace 2026-12-02: úhel bez sféry (jen _randomAngle) · konec bez věty sféry · ✦ jen z Kolekce · sféra i ve spreadu → každá FAIL.
+{
+  const SF = vm.runInContext('SFERY_RUN', S), K = runa('Kenaz'), UI = vm.runInContext('UI_TEXT', S);
+  const ANG = { en: vm.runInContext('READING_ANGLES', S), is: vm.runInContext('READING_ANGLES_IS', S) };
+  const sfRady = IM.filter((r) => r[0] === 'Kenaz' && r[11] && !S._imgVypnuto(r));
+  let uhel = 0, konec = 0, mysl = 0, draws = 0, n = 0;
+  const uhlyVidene = {};
+  for (const row of sfRady) {
+    vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
+    const sf = SF.Kenaz[row[11]];
+    for (const L of ['en', 'is']) for (let i = 0; i < 12; i++) {
+      n++;
+      const p = S.buildReadingPrompt(u(''), K, L, []) + S._promptKonec('SINGLE', [K], L, true);
+      const d = S._promptDraws(p, L) || {};
+      if (sf.uhly.indexOf(d.angle) === -1) uhel++;
+      (uhlyVidene[row[11]] = uhlyVidene[row[11]] || new Set()).add(d.angle);
+      if (p.indexOf(sf.konec[L]) === -1) konec++;
+      const zdroj = sf.mysl ? sf.mysl[L] : UI[L].coll_rune.Kenaz[0];
+      if (p.indexOf(zdroj) === -1 || (sf.mysl && p.indexOf(UI[L].coll_rune.Kenaz[0]) !== -1)) mysl++;
+      if (d.sfera !== row[11] || d.sfera_runa !== 'Kenaz' || (sf.mysl ? d.sfera_mysl !== row[11] : d.sfera_mysl)) draws++;
+    }
+  }
+  const vsechny = Object.keys(uhlyVidene).every((k) => uhlyVidene[k].size === SF.Kenaz[k].uhly.length);
+  rekni(sfRady.length >= 3 && !uhel && vsechny, 'sféra → úhel jen z její sady (' + sfRady.length + ' obrazů × EN/IS, ' + n + ' zadání; každá sféra prošla všechny své úhly)');
+  rekni(!konec, 'sféra → za tvarem konce věta sféry (' + n + '/' + n + ')');
+  rekni(!mysl, 'sféra → ✦ ze zdroje sféry (S2, S3), S1 z Kolekce[0]');
+  rekni(!draws, 'prompt_draws nese sfera, sfera_runa a sfera_mysl');
+  // bez sféry beze změny: jiná runa, a Kenaz ve spreadu (sféra řídí jen single)
+  vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(sfRady.find((r) => r[11] === 'S2')), vyz: '' } }) + ';', S);
+  const pF = S.buildReadingPrompt(u(''), runa('Fehu'), 'en', []) + S._promptKonec('SINGLE', [runa('Fehu')], 'en', true);
+  const dF = S._promptDraws(pF, 'en') || {};
+  const pN = S.buildNornsPrompt(u(''), ['Fehu', 'Isa', 'Kenaz'].map(runa), 'en', []) + S._promptKonec('NORNS', ['Fehu', 'Isa', 'Kenaz'].map(runa), 'en', true);
+  const dN = S._promptDraws(pN, 'en') || {};
+  const zadnaVeta = (p) => !Object.keys(SF.Kenaz).some((k) => p.indexOf(SF.Kenaz[k].konec.en) !== -1 || (SF.Kenaz[k].mysl && p.indexOf(SF.Kenaz[k].mysl.en) !== -1));
+  rekni(!dF.sfera && zadnaVeta(pF) && !dN.sfera && zadnaVeta(pN) && pN.indexOf(UI.en.coll_rune.Kenaz[0]) !== -1,
+    'bez sféry beze změny: Fehu single i Kenaz ve spreadu (Norny, ✦ z Kolekce) bez věty sféry');
+  vm.runInContext('IMG_PIN = null;', S);
+}
+
 if (fail) { console.log('\n' + fail + ' selhalo'); process.exit(1); }
-console.log('\nOK    výběr obrazu pro admina: obraz i význam drží (mimo sezónu i oblast, single i spread), sáček netknutý, ne-admin bez volby, pin v prompt_draws');
+console.log('\nOK    výběr obrazu pro admina: obraz i význam drží (mimo sezónu i oblast, single i spread), sáček netknutý, ne-admin bez volby, pin v prompt_draws; sféra obrazu řídí úhel, konec a ✦ (single)');
