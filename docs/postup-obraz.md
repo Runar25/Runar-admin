@@ -55,3 +55,17 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
 ## 4. Kdo rozhoduje
 Že je runa v obraze poznat, neznamená, že je obraz dobrý — o tom rozhoduje owner. Co z oddílu 3 doloženo není, se ownerovi ukáže
 jako nedoložené, ne jako hotové.
+
+## 5. Obraz z funkčních vrstev (směr ownera 2026-12-02, roste s tvorbou)
+Owner: *„zkusíme, jak to bude fungovat, pokud vše v obraze bude mít svůj význam“* · *„tahle pravidla budou přibývat tím, jak budeme
+tvořit či upravovat obrazy a přicházet na ně“*. Metodika od Gemini doslova: `docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-metodika-vrstev.md`
+(směr, ne pravidlo; zkouší se v P22/P23). Co z ní a z ownerových slov platí pro psaní obrazu:
+1. **Každé slovo má zasloužené místo:** prvek scény = vrstva s významem v člověku (z ownerova popisu runy, ne ze slov Gemini). Co význam
+   nemá, jde pryč. Úhel pohledu (blízko, daleko, z dálky) do obrazu nepatří — dodá ho úhel.
+2. **Délka podle potřeby:** 1. věta smí mít i 6 slov, *„pokud je to, co potřebuje“* (owner); horní mez 16.
+3. **Scéna, kterou si člověk snadno představí** — *„tohle není fráze, ale úkol, takhle musí vypadat každý obraz“* (owner).
+4. **Jednoduše:** víc obrazů s různými vrstvami, ne jeden přecpaný (owner k riziku seznamu).
+5. **Seeker:** v ději · pozorovatel · jen čtenář — nikdy semínko, kůň, pes (owner).
+6. **Vynucuje stroj:** návrh obrazu žije v `docs/eval/**/obrazy-navrh.json` a `scripts/verify_obrazy_navrh.js` ho bez délky, osoby se
+   zdůvodněním, významu každého slova, seekera, sféry, škrtací zkoušky a ověřené islandštiny nepustí do commitu (pre-commit).
+   Nové pravidlo z tvorby → sem a do té kontroly.
