@@ -14010,4 +14010,6 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (ověřeno `_runeImageCandidates`). Golden 8/40, jen řádek obrazu.
 - **Hranice:** který obraz padl (obyčejný × atmosférický), ukáže admin ve volbě obrazu a v READING COMPOSITION podle textu; zvláštní
   štítek varianty nemá. Rozšiřuje 2026-12-02 (6).
+- **Nasazeno 2026-12-02** (owner *„3. ano“*): `claude-proxy` v117 = v5.28 (3), v5.29 (4), v5.30 (6) a v5.31 (tenhle záznam) naráz;
+  `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
