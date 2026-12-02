@@ -13,7 +13,8 @@ ROLE = r'\b(father|mother|grandmother|grandfather|sister|brother|daughter|son|hu
 # 2026-11-16: „your <role>“ je tvrzení o čtenářově rodině → červená; role postavy v obraze („its mother“) zůstává žlutá v ROLE.
 TVRZENI = r'\b(you (once|used to|grew up|remember|have always)|your (childhood|family|past)|your (grand)?(father|mother|parents?|sister|brother|daughter|son|husband|wife|aunt|uncle)|family calls?)\b'
 PONAUCENI = r'\b(whoever|whenever|the more\b.*\bthe more|as long as|always|never)\b'
-OSOBA = r'\b(someone|stranger|neighbours?|woman|man|boy|girl|child|children|kids?|friend|people|person|everyone|party|families)\b'
+# 2026-12-02: + zájmena he/she/his/her/him/they — „He works the clay“ a „she“ prošly bez žluté (owner: „není to stejné jako she is doing?“)
+OSOBA = r'\b(he|she|his|her|him|they|them|their|someone|stranger|neighbours?|woman|man|boy|girl|child|children|kids?|friend|people|person|everyone|party|families)\b'
 STOJI = r'\b(stands?|lies|waits?|burns|hangs|sits)\b'
 DRUHA_UDALOST = r';|\band then\b|, and (later|afterwards)\b'
 
