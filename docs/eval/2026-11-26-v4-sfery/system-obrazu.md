@@ -51,8 +51,9 @@ vymyslet obraz … musíš brát v potaz všechny ovlivňující faktory, ne jen
 6. **Islandsky** psáno islandsky, Greynir + korpus (CLAUDE.md §2).
 7. **Owner** dává konečnou známku; jen owner dává A. Odmítnuté obrazy jdou do `knihovna/stare/` s jeho slovy.
 
-## 4. Co hlídá stroj (`scripts/verify_obrazy_navrh.js`, pre-commit; `--test` 25 útoků)
-Vrstvy 3–6 s citací doslova z popisu a ≥ 2 podobami · sféra s dějem mezi ≥ 2 existujícími vrstvami, citací, situací a stínem · seznam jevišť ·
+## 4. Co hlídá stroj (`scripts/verify_obrazy_navrh.js`, pre-commit; `--test` 27 útoků)
+Vrstvy 3–6 s citací doslova z popisu a ≥ 2 podobami · sféra s dějem mezi ≥ 2 existujícími vrstvami, citací, situací a stínem · seznam jevišť,
+každé s jednou z pěti domén ·
 obraz: sféra existuje, jeviště ze seznamu, každé slovo začíná vrstvou (V1…) nebo J, všechny vrstvy děje sféry v obraze jsou, ≤ 16 slov,
 osoba se zdůvodněním, seeker, doména, žádná moderní technika, **žádné míle a stopy**, islandština s ověřením, škrtací zkouška, **posouzení** ·
 runa s ≥ 3 obrazy nesmí mít symbol ve všech. Stroj nepozná vkus ani pravdu — ty posoudí soudce a owner.
