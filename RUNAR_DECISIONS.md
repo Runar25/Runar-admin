@@ -14042,3 +14042,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (nasazení bez ownerova ano v konverzaci zastavila); povolení v `~/.claude/settings.json` (`Bash(supabase functions deploy *)`) existuje.
 - **Nasazeno 2026-12-03:** `claude-proxy` v118 = v5.32-kenaz-sphere-steers (2026-12-02 (8)); `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): memory/nasazuj-claude-proxy-sam.md, memory/MEMORY.md.
+
+## 2026-12-03 (2) — Myšlenka ✦ jen u single, ze všech spreadů pryč (v5.33-thought-single-only)
+
+- **Rozhodl:** owner, hlášení z appky 1df15b4c (2026-12-03, účet Kuky): *„Měli by jsme odstranit myšlenku že všech spreadu.“*; předal
+  CODE-read, provedl CODE-tune. Mění 2026-09-30 (✦ u Kříže a Norn) a 2026-10-03 (KUKY *„myšlenku ✦ i pro Podkovu a Yggdrasil“*).
+- **Co:** `_THOUGHT_SOURCE = { SINGLE: 0 }` (runar-character.js) — Kříž, Norny, Podkova ani Yggdrasil ✦ nedostanou, ani Premium. Single beze
+  změny (i sféry Kenazu, 2026-12-02 (8)). Parser a kresba ✦ ve spreadu zůstávají kvůli starým záznamům v deníku.
+- **Ověřeno:** ㉱ `verify_thought.js` hlídá, že žádný spread ✦ nemá (EN+IS); obrácená páka (Kříž zpět do mapy) → FAIL v obou jazycích.
+  Golden 40/40 beze změny. Důvod, proč ✦ ve spreadu vadila, owner neuvedl — návrat jen s ním (§21).
+- Affected doc(s): žádný — `RUNAR_SPREADY.md` o ✦ nepíše.
