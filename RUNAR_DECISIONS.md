@@ -14065,3 +14065,12 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Otevřené po testu (CODE-read):** oba obrazy mají seekera v ději; sada úhlů S1 [0,1,4] úhel [6] „seeker inside“ nemá — sady se nemění.
 - **Nasazeno 2026-12-03** (zmocnění 2026-12-03 (1)): `claude-proxy` v120 = v5.34; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): žádný — stav testu P22 vede lab CODE-read (README labu Kenaz se sférami).
+
+## 2026-12-03 (4) — P22: Kenaz S2 dostal obraz „místo s událostí“ vedle dnešních (v5.35-kenaz-s2-event)
+
+- **Rozhodl:** owner 2026-12-03 (session CODE-read) *„1. ano“* na hledání obrazu s událostí i pro S2; návrh CODE-read (`K-S2-cara-ud`,
+  brána run Kenaz 2/3, 1× Ansuz); zapsal CODE-tune. Doplňuje 2026-12-03 (3).
+- **Co:** S2 *„The line you keep drawing wrong comes right at last, late at night by the lamp.“* (IS Greynir čisté). Nic nevypnuto —
+  Kenaz losuje z devíti, ke každé sféře tři (místo · atmosféra · událost). Sféra řídí úhel, konec a ✦ (2026-12-02 (8)). Golden 8/40,
+  jen řádek obrazu.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read.
