@@ -53,6 +53,13 @@ for soubor in GENEROVANE_OBSAH:
         subprocess.run(['git', 'restore', '--staged', soubor], cwd=REPO, capture_output=True, text=True)
         print('[hook] %s: index mel starsi obsah nez HEAD — index srovnan (obsah souboru nedotcen)' % soubor)
 
+# 2026-12-03 (CODE-tune, owner „14. proveď podle návrhu“; memory nasazuj-claude-proxy-sam): commit, který mění prompt na serveru, potřebuje
+# nasazení claude-proxy — owner dal trvalé zmocnění (DECISIONS 2026-12-03 (1)) a pravidlo se do session samo nedostane, proto připomínka tady.
+_zmeny = (git(['diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD']) or '').split()
+if any(z == 'supabase/functions/_shared/prompt_skladani.mjs' or z.startswith('supabase/functions/claude-proxy/') for z in _zmeny):
+    print('[hook] commit mění prompt / claude-proxy → po pushi nasaď: supabase functions deploy claude-proxy --project-ref pmitxjvkeovijreepror '
+          '--no-verify-jwt, pak python -X utf8 scripts/utils/nasazene_vs_repo.py claude-proxy a ownerovi verzi promptu a SW (memory nasazuj-claude-proxy-sam)')
+
 for soubor in GENEROVANE:
     head = verze(git(['show', 'HEAD:' + soubor]))
     index = verze(git(['show', ':' + soubor]))

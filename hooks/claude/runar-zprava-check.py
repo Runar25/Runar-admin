@@ -150,6 +150,26 @@ def main():
                         'OVĚŘ a napiš výsledek, bez ptaní. „Neověřeno“ jen s důvodem, proč to nejde (owner 2026-11-28: „ověřit je věc, co máš '
                         'udělat automaticky a nezdržovat mě tím“).')
             break
+    # 8) CELÁ CESTA (2026-12-03, CODE-tune; memory cela-cesta-k-souboru, owner 2026-11-28 „Napiš mi tu ten soubor, ať ho můžu jednoduše
+    #    najít a kopírovat.“): soubor ve zprávě ownerovi celou cestou od disku. Pravidlo se od 2026-11-01 do žádné session nedostalo
+    #    (scripts/utils/pamet_ctenost.py) → stroj. Bloky kódu (``` ```) se nepočítají — to je text pro jiný nástroj, ne pro ownera.
+    bez_bloku = re.sub(r'```.*?```', '', zprava, flags=re.S)
+    REL = re.compile(r'(?<![\w:\\/.~-])((?:[\w.-]+[\\/])+[\w.-]+\.(?:md|json|jsonl|html|txt|csv|tsv|py|js|mjs|ts|sql|png|jpg))(?![\w])')
+    rel = REL.findall(bez_bloku)
+    if rel:
+        vady.append('CELÁ CESTA: „' + rel[0] + '“ — soubor ve zprávě ownerovi piš celou cestou od disku (C:\\Users\\zkuku\\Downloads\\Runar-admin\\…), '
+                    'u každého souboru zvlášť (memory cela-cesta-k-souboru).')
+    # 9) SQL ODKAZEM (2026-12-03; memory paste-sql-explicitly, owner 2026-07-14 „jako minule nevím co je“): SQL se vkládá celé, ne odkazem.
+    if re.search(r'\bSQL\b', bez_bloku) and re.search(r'jako (minule|posledně|předtím|včera)|stejn\w* SQL', bez_bloku, re.I):
+        vady.append('SQL ODKAZEM: zpráva posílá ownera k SQL „jako minule“ — vlož celé SQL do bloku ```sql``` a nad něj, kam patří '
+                    '(memory paste-sql-explicitly).')
+    # 10) EXTRÉMNÍ VÝSLEDEK (2026-12-03; memory sanity-check-measurements): 0/N, N/N nebo 100 % u měření bez zmínky, že se měření
+    #     ověřilo protipříkladem / obrácenou pákou / útokem — takový výsledek bývá chyba měřáku.
+    if re.search(r'(?<![\d,.])(0\s*(/|z|ze)\s*\d{2,}|(\d{2,})\s*(/|z|ze)\s*\3|100\s*%)(?![\d,])', bez_bloku) \
+       and re.search(r'měř|měření|soud[ce]|nález|výsled', bez_bloku, re.I) \
+       and not re.search(r'protipříklad|pák|obrácen|mutac|útok|spadl|chycen|FAIL|kontrol\w* (ho|to|ji) chyt', bez_bloku, re.I):
+        vady.append('EXTRÉMNÍ VÝSLEDEK: zpráva hlásí 0/N, N/N nebo 100 % u měření bez ověření měřáku — napřed protipříklad nebo obrácená páka, '
+                    'pak hlas, a napiš, čím jsi to ověřil (memory sanity-check-measurements).')
     # 5) PŘÍKAZY OWNEROVI — i v krátké odpovědi (2026-10-13)
     for blok in re.findall(r'```([a-zA-Z]*)\n(.*?)```', zprava, flags=re.S):
         if blok[0].lower() == 'sql':

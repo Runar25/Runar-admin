@@ -365,6 +365,13 @@ def pasti(cmd):
     if re.search(r'grep\b[^|;&\n]*OK\|FAIL[^|;&\n]*&&', cmd):
         out.append('⛔ PAST: `grep … OK|FAIL … &&` pustí další krok i při FAIL (grep najde řádek FAIL a skončí úspěšně). Jako podmínku '
                    'použij `| grep -q "^OK"` nebo exit kód kontroly (memory read-the-check-before-push; 2026-10-11 tak prošel commit při FAIL).')
+    # 2026-12-03 (CODE-tune, inventura pravidel v paměti): `cd <repo> && …` / `cd <repo>; …` před příkazem rozbije shodu s povolenými
+    # příkazy v nastavení a owner pak kliká „Allow“ (memory bash-no-cd-prefix, od 2026-07). Pravidlo se do session nedostalo ani jednou
+    # od 2026-11-01 (scripts/utils/pamet_ctenost.py) a CODE-tune ho týž den porušil v desítkách příkazů — proto past.
+    if re.match(r'\s*cd\s+("[^"]*"|\'[^\']*\'|\S+)\s*(&&|;)\s*\S', cmd):
+        out.append('⛔ PAST: `cd <složka> && …` / `cd …; …` před příkazem — povolené příkazy v nastavení se pak neshodují a owner kliká „Allow“. '
+                   'Pusť `cd "' + KANON + '"` jako SAMOSTATNÝ první příkaz tahu (složka v tahu drží) a pak příkazy '
+                   'holé, bez cd (memory bash-no-cd-prefix).')
     return out
 
 
@@ -694,6 +701,10 @@ def samotest():
     chk('40. ${S} a S="…" taky', V('Bash', sid='s12', command='S="' + sd + '"; python -X utf8 ${S}/' + sn) is not None)
     chk('26. heredoc s \\n v těle → past', V('Bash', sid='p1', command='python - <<' + chr(39) + 'EOF' + chr(39) + chr(10) + 'print("a' + chr(92) + 'nb")' + chr(10) + 'EOF') is not None)
     chk('27. heredoc bez zpětného lomítka projde', V('Bash', sid='p2', command='cat <<EOF' + chr(10) + 'ahoj' + chr(10) + 'EOF') is None)
+    chk('67. cd <repo> && příkaz → past', V('Bash', sid='p67', command='cd /c/x/repo && git status') is not None)
+    chk('68. cd "<repo>"; příkaz → past', V('Bash', sid='p68', command='cd "C:/x/repo"; git log -1') is not None)
+    chk('69. samotné cd → projde', V('Bash', sid='p69', command='cd "C:/x/repo"') is None)
+    chk('70. git -C <repo> → projde', V('Bash', sid='p70', command='git -C C:/x/repo status') is None)
     chk('28. grep OK|FAIL && commit → past', V('Bash', sid='p3', command='node x.js | grep -E "^(OK|FAIL)" && git commit -m x') is not None)
     chk('30. holý cat > /dev/null → past', V('Bash', sid='p5', command='X=1; cat > /dev/null; echo a') is not None)
     chk('31. cat se souborem a cat <<EOF projdou', V('Bash', sid='p6', command='cat soubor.txt | head') is None and V('Bash', sid='p7', command='cat <<EOF' + chr(10) + 'ahoj' + chr(10) + 'EOF') is None)

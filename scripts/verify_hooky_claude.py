@@ -132,6 +132,18 @@ def over(d):
         r = zprava('1. Jak se model zachová na hotový obraz, je neověřeno — chování modelu ukáže až test.')
         ok('kontrola zpráv pustí neověřené chování modelu', 'OVĚŘITELNÉ NEOVĚŘENO' not in r.stdout, r.stdout[:150])
 
+        # pravidla 8–10 (CODE-tune 2026-12-03): celá cesta · SQL odkazem · extrémní výsledek bez protipříkladu
+        r = zprava('1. Výběr je v t0' + chr(92) + 'vyber.md, ve stejné složce.')
+        ok('kontrola zpráv zastaví zkrácenou cestu', 'CELÁ CESTA' in r.stdout, r.stdout[:150] + r.stderr[-150:])
+        r = zprava('1. Výběr je v C:' + chr(92) + 'Users' + chr(92) + 'zkuku' + chr(92) + 't0' + chr(92) + 'vyber.md a v https://example.com/a/b.html.')
+        ok('kontrola zpráv pustí celou cestu i adresu', 'CELÁ CESTA' not in r.stdout, r.stdout[:150])
+        r = zprava('1. Pusť ten SQL jako minule.')
+        ok('kontrola zpráv zastaví SQL odkazem', 'SQL ODKAZEM' in r.stdout, r.stdout[:150])
+        r = zprava('1. Měření: obraz se opsal ve 12/12 čtení.')
+        ok('kontrola zpráv zastaví extrémní výsledek bez protipříkladu', 'EXTRÉMNÍ VÝSLEDEK' in r.stdout, r.stdout[:150])
+        r = zprava('1. Měření: obraz se opsal ve 12/12 čtení; protipříklad (obraz bez jména) měřák chytil.')
+        ok('kontrola zpráv pustí extrémní výsledek s protipříkladem', 'EXTRÉMNÍ VÝSLEDEK' not in r.stdout, r.stdout[:150])
+
         p = prepis('1. Hotovo.'); soubory.append(p)
         r = py(d, 'runar-context.py', {'session_id': SID, 'transcript_path': p, 'source': 'startup'})
         ok('kontext po startu vrátí pravidla', r.returncode == 0 and len(r.stdout) > 500 and 'RUNAR' in r.stdout, str(len(r.stdout)) + ' zn. ' + r.stderr[-150:])
