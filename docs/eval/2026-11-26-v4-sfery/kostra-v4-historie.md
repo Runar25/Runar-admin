@@ -164,6 +164,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 62. **Po přečtení všech obrazů sféry se jede od začátku** (2026-12-03 večer, k 8.39): když člověk přečte všechny obrazy sféry, nabídka
     začne znovu od prvního. Zároveň owner řekl, že zatím neviděl obraz, který by stál za to, a chce vidět kompletní obraz s jeho vrstvami,
     s tím, co dělají, a se sférami, které nese.
+63. **Obrazy jsou mýtické, ne reálná aplikace** (2026-12-03 večer, k obrazu Gebo u krbu): lab vyřadil scénu „dva u ohně na pláži“, protože
+    na islandské pláži táborák potřebuje povolení a dříví patří majitelům. Owner: obrazy nikde netvrdí, že jsou na Islandu, a i kdyby, tyhle
+    věci se neřeší — děláme mýtické runy a islandskou přírodu bereme jako zdroj obrazů. Pravda v obraze znamená jen to, co člověk zná ze
+    zkušenosti (fyzika, příroda, běžný život), ne předpisy a vlastnictví. Jako příklad dal chatu v horách za špatného počasí, kde člověk
+    najde dřevo.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

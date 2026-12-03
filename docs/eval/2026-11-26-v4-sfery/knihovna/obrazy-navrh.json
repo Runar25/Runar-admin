@@ -64,7 +64,7 @@
   },
   {
    "id": "G-S1-kreslo",
-   "scena": "G-krb: krb, dva lidé, jedno teplé křeslo u ohně. Jedna chvíle ze dvou stran — kdo dá (S1) a kdo přijme (S2). Sféru S3 (prostor, který patří oběma) tenhle obraz nenese. Cesta k němu: dva u ohně na pláži padli na pravdě (táborák na islandské pláži potřebuje povolení, naplavené dříví patří majitelům pozemků — island.is, ust.is); poleno do krbu v letní chatě = dar bez příjemce, „kdo nic nepřinesl“ = účetnictví.",
+   "scena": "G-krb: krb, dva lidé, jedno teplé křeslo u ohně. Jedna chvíle ze dvou stran — kdo dá (S1) a kdo přijme (S2). Sféru S3 (prostor, který patří oběma) tenhle obraz nenese. ⚠️ Cestou lab mylně vyřadil „dva u ohně na pláži“ kvůli povolení a vlastnictví dříví — to se neřeší (kostra H63); poleno do krbu = dar bez příjemce, „kdo nic nepřinesl“ = účetnictví.",
    "sfera": "Gebo S1",
    "jeviste": "krb",
    "domena": "Hearth",
@@ -79,12 +79,12 @@
     "other": "V3 — druhá strana, ten, komu dar patří"
    },
    "skrtaci": "jeden vstane z křesla u ohně a pokyne druhému — dar opouští ruku",
-   "pravda": "krb a křeslo u ohně zná skoro každý; v islandských letních chatách jsou kamna a krby běžné (nabídky chat, dříví se kupuje)",
+   "pravda": "křeslo u ohně a uvolnit ho druhému zná skoro každý",
    "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté obrazy); 4 kola: pláž → chata → teplé křeslo → gesto. S1 jistě, jen jedna sféra · Gebo, ne obchod · viditelný čin k jednomu člověku, cena jen naznačená (teplé místo) · škála: střední až silná, „skoro“ — chybí viditelná cena a „nikdo nežádal“; mávnutí může znít jako zdvořilost hostitele · pohlednice: střední"
   },
   {
    "id": "G-S2-kreslo",
-   "scena": "G-krb: krb, dva lidé, jedno teplé křeslo u ohně. Jedna chvíle ze dvou stran — kdo dá (S1) a kdo přijme (S2). Sféru S3 (prostor, který patří oběma) tenhle obraz nenese. Cesta k němu: dva u ohně na pláži padli na pravdě (táborák na islandské pláži potřebuje povolení, naplavené dříví patří majitelům pozemků — island.is, ust.is); poleno do krbu v letní chatě = dar bez příjemce, „kdo nic nepřinesl“ = účetnictví.",
+   "scena": "G-krb: krb, dva lidé, jedno teplé křeslo u ohně. Jedna chvíle ze dvou stran — kdo dá (S1) a kdo přijme (S2). Sféru S3 (prostor, který patří oběma) tenhle obraz nenese. ⚠️ Cestou lab mylně vyřadil „dva u ohně na pláži“ kvůli povolení a vlastnictví dříví — to se neřeší (kostra H63); poleno do krbu = dar bez příjemce, „kdo nic nepřinesl“ = účetnictví.",
    "sfera": "Gebo S2",
    "jeviste": "krb",
    "domena": "Hearth",
@@ -101,6 +101,67 @@
    "skrtaci": "druhý si sedne a tentokrát se nebrání — přijmout bez splácení",
    "pravda": "odmítání laskavosti z hrdosti a chvíle, kdy ji člověk poprvé přijme, jsou všední zkušenost",
    "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté obrazy); 4 kola: pláž → chata → teplé křeslo → gesto. S2 pravděpodobně (čte se i jako konec sporu) · Gebo, ne obchod · čin vidět (sedne si), cena = hrdost, nese ji „tentokrát“ · škála: střední; „this time doesn't argue“ soudce označil za nejsilnější místo obou vět (přidává historii) · s větou S1 tatáž chvíle ze dvou stran"
+  },
+  {
+   "id": "G-S2-chata",
+   "scena": "G-chata: chata v horách, venku bouře, u kamen suché dřevo od někoho, koho poutník nezná. Tři strany jedné scény: přijmout (přijde z bouře a najde dřevo), dát (než odejde zpátky do bouře, nachystá dřevo dalšímu), prostor, který patří všem (chatu drží ti, kdo tudy jdou). Scénu dal owner (kostra H63); obrazy jsou mýtické, předpisy a vlastnictví se neřeší.",
+   "sfera": "Gebo S2",
+   "jeviste": "chata-v-horach",
+   "domena": "Wayfaring",
+   "seeker": "v ději",
+   "en": "Out of the storm, the walker finds dry wood by the hut stove, left by someone.",
+   "is": "Úr óveðrinu kemur göngumaðurinn í skálann og finnur þurran við hjá ofninum sem einhver skildi eftir.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „úr óveðrinu“ 69, „þurran við“ 5, „hjá ofninum“ 16, „einhver skildi eftir“ 27; IS přidává „přijde do chaty“",
+   "slova": {
+    "out of the storm": "J — chata v horách za špatného počasí: potřeba, proč na daru záleží",
+    "walker finds": "V3 — ten, kdo přijímá: dostane, o co nežádal",
+    "dry wood by the hut stove": "V2 — dar: teplo, které někdo nechal",
+    "left by someone": "V5 — dárce neznámý, není komu splácet"
+   },
+   "skrtaci": "poutník z bouře najde u kamen suché dřevo od někoho — přijmout bez splácení",
+   "pravda": "chata v horách, bouře, dřevo nachystané u kamen — zkušenost lidí, kteří chodí po horách",
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S2 jistě, jen jedna sféra · Gebo, ne obchod · úleva silná, cena u nepřítomného dárce · škála: střední · pohlednice: nízká až střední",
+   "osoba_duvod": "„someone“ je dárce, kterého poutník nezná — bez něj by dar neměl odkud přijít a nebylo by komu nesplácet"
+  },
+  {
+   "id": "G-S1-chata",
+   "scena": "G-chata: chata v horách, venku bouře, u kamen suché dřevo od někoho, koho poutník nezná. Tři strany jedné scény: přijmout (přijde z bouře a najde dřevo), dát (než odejde zpátky do bouře, nachystá dřevo dalšímu), prostor, který patří všem (chatu drží ti, kdo tudy jdou). Scénu dal owner (kostra H63); obrazy jsou mýtické, předpisy a vlastnictví se neřeší.",
+   "sfera": "Gebo S1",
+   "jeviste": "chata-v-horach",
+   "domena": "Wayfaring",
+   "seeker": "v ději",
+   "en": "Before going back out into the storm, the walker stacks wood for whoever comes next.",
+   "is": "Áður en göngumaðurinn fer aftur út í óveðrið staflar hann við fyrir þann sem kemur næst.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „aftur út í“ 3755, „út í óveðrið“ 104, „staflar hann“ 3, „fyrir þann sem“ 5061, „sem kemur næst“ 332; ⚠️ „hann“ obecný mužský rod",
+   "slova": {
+    "before going back out into the storm": "J — chata za špatného počasí; cena: čas a teplo, než vyjde do bouře",
+    "walker stacks": "V1 — ruka, která dává",
+    "wood": "V2 — dar: něco svého, co tu zůstane",
+    "whoever comes next": "V3 — příjemce, kterého nezná; bez jistoty, že se to vrátí"
+   },
+   "skrtaci": "poutník nachystá dřevo pro dalšího, než vyjde do bouře — dát bez jistoty návratu",
+   "pravda": "nechat v chatě dřevo dalšímu je zvyk lidí z hor",
+   "nahrazuje": "„Before leaving the hut, the walker stacks dry wood by the stove for whoever comes next.“ — soudce: cena jen naznačená, chybí bouře; upraveno bez nového kola",
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S1 jistě, jen jedna sféra · Gebo, ne obchod; riziko: může znít jako povinnost (zvyk chat) · škála: střední až silná, nejblíž sušence · pohlednice: nízká · ⚠️ konečné znění (s bouří) soudce znovu neměřil"
+  },
+  {
+   "id": "G-S3-chata",
+   "scena": "G-chata: chata v horách, venku bouře, u kamen suché dřevo od někoho, koho poutník nezná. Tři strany jedné scény: přijmout (přijde z bouře a najde dřevo), dát (než odejde zpátky do bouře, nachystá dřevo dalšímu), prostor, který patří všem (chatu drží ti, kdo tudy jdou). Scénu dal owner (kostra H63); obrazy jsou mýtické, předpisy a vlastnictví se neřeší.",
+   "sfera": "Gebo S3",
+   "jeviste": "chata-v-horach",
+   "domena": "Wayfaring",
+   "seeker": "pozorovatel",
+   "en": "The hut belongs to no one; it is warm because each one who passed left wood.",
+   "is": "Enginn á skálann; þar er hlýtt af því að hver sem kom skildi eftir við.",
+   "is_overeno": "Greynir OK (2026-12-03, znění „hver sem fór um“); korpus „enginn á“ 8731, „þar er hlýtt“ 15, „hver sem kom“ 10, „skildi eftir við“ 20",
+   "slova": {
+    "hut belongs to no one": "V4 — prostor, který patří všem a nikomu",
+    "warm": "V4 — co mezi nimi vzniklo",
+    "each one who passed left wood": "V5 — nikdo nepočítá, každý přidá"
+   },
+   "skrtaci": "chata nepatří nikomu a je teplá, protože každý nechal dřevo — prostor, který patří všem",
+   "pravda": "horské chaty drží ti, kdo jimi procházejí",
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S3 pravděpodobně · Gebo ano, ale je to poučka bez činu — čte se jako cedulka na zdi · škála: SLABÁ · návrh soudce: popel cizích lidí v kamnech, další poutník poklekne a zapálí · ⚠️ přepsat"
   }
  ]
 }

@@ -27,7 +27,8 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
   v Asku. Cílem je, aby se člověk vracel, protože si z appky něco odnese (H11).
 - Obraz je cesta, jak čtení udělat poutavým a dostat do něj **islandskou přírodu** — ne ozdoba (H56; rozbor P3 v system-obrazu.md).
 - Lab zkouší všechno tady, bez volání API; do kódu jde V4 až po schválení jako druhá cesta vedle v2 (H33, H35, H41).
-- **Fakta musí sedět s tím, co člověk zná** — nepravdivý detail (mohyla, kterou za jasna vidíš jinak) čtení shodí; jednotky metrické (H42, H56).
+- **Fakta musí sedět s tím, co člověk zná** — nepravdivý detail (mohyla, kterou za jasna vidíš jinak) čtení shodí; jednotky metrické (H42, H56). Pravda tu znamená jen zkušenost člověka (fyzika, příroda, běžný
+  život): obrazy jsou mýtické, islandská příroda je jejich zdroj, ne místo, které obraz tvrdí — předpisy, povolení ani vlastnictví se neřeší (H63).
 
 ## 2. Tok pro člověka
 | část | co platí a proč | stav |

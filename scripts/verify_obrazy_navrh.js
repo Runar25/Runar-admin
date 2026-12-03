@@ -124,7 +124,7 @@ function zkontroluj(soubor, data, sfData, popisText) {
     if (bez.length) v.push(kde + ': slovo bez místa ve významu: ' + bez.join(', '));
     for (const [k, vyz] of Object.entries(slova)) if (!String(vyz || '').trim()) v.push(kde + ': slovo „' + k + '“ nemá význam');
     if (plny && sfData) {
-      if (!String(o.posouzeni || '').trim()) v.push(kde + ': chybí posouzeni (soudce, který runu ZNÁ: nese sféru, nese význam podle popisu, pravda na Islandu, ownerovy vzory)');
+      if (!String(o.posouzeni || '').trim()) v.push(kde + ': chybí posouzeni (soudce, který runu ZNÁ: nese sféru, nese význam podle popisu, věrohodnost podle zkušenosti, ownerovy vzory)');
       if (!jevIds.has(o.jeviste)) v.push(kde + ': jeviště „' + (o.jeviste || '') + '“ není v seznamu jevišť');
       const m = String(o.sfera || '').match(/^(\S+) (S\d+)$/);
       const runa = m && sfData.runy && sfData.runy[m[1]];

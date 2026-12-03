@@ -13,7 +13,7 @@ ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj
 | P1 | **Záměna pojmů: „vrstvou“ jsem nazval sféru.** Owner 2026-12-02 popsal vrstvy jako síly runy, které se dají vyložit každá zvlášť, a sféry jako to, co se mezi nimi děje; postup-obraz 5.1 říkal totéž (prvek scény = vrstva s lidským významem). Já v postupu 5.10 a v souboru vrstev Isy (dnes `knihovna/stare/vrstvy-2026-12-03-zamena-pojmu.json`) napsal „vrstva runy = sféra“. Každá sféra pak dostala vlastní scénu bez společných sil a děj mezi silami, který owner v obraze chce (kostra H55), neměl kde vzniknout. | `stare/vrstvy-2026-12-03-zamena-pojmu.json` (soubor jménem vrstvy, uvnitř sféry) | oddíl 2 (pojmy); `sfery-vrstvy.json` má vrstvy a sféry zvlášť; stroj chce u sféry děj mezi ≥ 2 vrstvami |
 | P2 | **Měřítko táhlo k symbolu runy.** Bránou byl soudce „runa z 25 jednořádkových významů“ — proti DECISIONS 2026-11-28 (1): záměna s jinou runou není vada, protože člověk ví, jakou runu táhl. Jednořádek Hagalazu začíná „hail“, Isy „ice“, Raidho „the road“ — obraz prošel, jen když symbol nesl. | Hagalaz S3: strom přes cestu → Raidho, zahrada s břízou → Eihwaz; po přidání slova „hail“ → Hagalaz. Konečná sada: Hagalaz 3/3 kroupy, Isa 3/3 led/mráz/sníh, Raidho 3/3 cesta | soudce runu ZNÁ a posuzuje, jestli obraz nese její význam podle ownerova popisu (pole `posouzeni`); stroj zastaví runu, jejíž ≥ 3 obrazy všechny stojí na symbolu |
 | P3 | **Ownerův vkus jsem nahradil soudcem-modelem.** Ownerovy vzory (oheň v krbu, chůze po pláži, výšlap, cesta lesem; dva u ohně na pláži; mokré dřevo) jsem nepoužil jako měřítko; „sám se vidí 1–5“ dal nemocnému v posteli 5/5. A ztratila se islandská příroda, přitom podle ownera (2026-12-02) je obraz právě cesta, jak čtení udělat poutavým a dostat do něj Island. | 5 z 12 odmítnutých obrazů bez přírody (nemocný, dopis, deštník, zahradní slavnost, šála) | jeviště z pěti domén (oddíl 2); ownerovy vzory jsou měřítko síly — soudce je dostává se silnými i odmítnutými jako stupnici; poslední slovo má owner |
-| P4 | **Island a pravda jen v islandštině.** Anglická věta měla míle, islandská km; pravdivost jsem hlídal fyzikálně, ne kulturně. | R-S2 „counting miles“ (IS „kílómetra“) | stroj zastaví míle, stopy, yardy, libry; u obrazu pole `pravda` (proč to na Islandu platí) |
+| P4 | **Míle v angličtině.** Anglická věta měla míle, islandská km — owner počítá v kilometrech a metrech. | R-S2 „counting miles“ (IS „kílómetra“) | stroj zastaví míle, stopy, yardy, libry |
 | P5 | **Oprava po kouscích.** Šest kol slepých soudců za odpoledne, přes 25 znění; každé kolo opravilo jednu větu podle posledního soudce. Celek (rozmanitost runy, příroda, ownerův vkus) nehlídal nikdo. | knihovna/stare/… pole `nahrazuje` | postup v oddílu 3 začíná celou runou (vrstvy a sféry napřed, pak sada obrazů), soudce posuzuje sadu runy, ne větu |
 | P6 | **Kostra byla zápis, ne návrh.** 55 ownerových výroků chronologicky; novější rušil starší bez škrtu (emoce: bod 21 → 47 → 52); otevřené otázky na dvou místech; oddíly 4–11 opravované jen poznámkami ⚠️. | kostra-v4.md do 2026-12-03 → [kostra-v4-historie.md](kostra-v4-historie.md) | nová [kostra-v4.md](kostra-v4.md): podle částí systému, u každé části „co platí teď“ a odkaz na zdroj; historie zvlášť, beze změny |
 | P7 | **Pravidla obrazu na šesti místech** (postup-obraz oddíl 5, kostra, knihovna/README, Kenaz README, rešerše „proč se člověk pozná“, Gemini konzultace); hook je ukazuje po kusech. | — | tenhle soubor je jediný průchod; ostatní na něj odkazují |
@@ -37,6 +37,9 @@ ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj
   pro sféru vznikne, až se do takového prostředí dostanou vrstvy runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Seznam jevišť tím nekončí. Krásné místo je jen kulisa — obraz je, **co se na něm stane** (rešerše
   [proc-se-clovek-pozna.md](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md)).
 - **Obraz** — jeviště + slova + děj sféry v jedné větě (≤ 16 slov). Každé plnovýznamové slovo nese vrstvu nebo jeviště.
+- **Věrohodnost** — obraz je mýtický; islandská příroda je zdroj obrazů, ne místo, které obraz tvrdí. Pravdivý musí být jen v tom, co
+  člověk zná ze zkušenosti (fyzika, příroda, běžný život) — jako mohyly, které za jasna vidíš jinak než v mlze. Předpisy, povolení,
+  vlastnictví a podobná „realita aplikace“ se neřeší (kostra H42, H63). 2026-12-03 to lab porušil: vyřadil oheň na pláži kvůli povolení.
 
 ## 3. Postup (oba směry vedou do stejných dat)
 1. **Runa celá napřed:** vrstvy (3–6) s citacemi a podobami → sféry (děj mezi vrstvami, situace, stín). Zapisuje se do
@@ -48,7 +51,7 @@ ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj
 4. **Sada runy, ne věta:** 1–3 obrazy na sféru (owner 2026-12-03); posuzuje se celá runa: různé podoby vrstev, různá jeviště, žádné opakování
    symbolu.
 5. **Posouzení** (soudce runu zná, dostane ownerův popis, sféry a ownerovy silné i odmítnuté vzory): nese sféru · nese význam runy podle popisu ·
-   pravda na Islandu · ownerova škála silný/střední/slabý · útěcha nebo rada · pět znaků z rešerše. Hádání runy z 25 jednořádků se už
+   věrohodnost (zkušenost člověka) · ownerova škála silný/střední/slabý · útěcha nebo rada · pět znaků z rešerše. Hádání runy z 25 jednořádků se už
    nepoužívá (P2).
 6. **Islandsky** psáno islandsky, Greynir + korpus (CLAUDE.md §2).
 7. **Owner** dává konečnou známku; jen owner dává A. Odmítnuté obrazy jdou do `knihovna/stare/` s jeho slovy.
@@ -68,7 +71,7 @@ runa s ≥ 3 obrazy nesmí mít symbol ve všech. Stroj nepozná vkus ani pravdu
 | S3 Postaru to nejde | V1 vzala V2, zbývá V6 | skriða (V1) · stará stezka (V2) · z vedlejšího údolí (V6) | výšlap | *After the landslide the old trail is gone, and the climb starts from the next valley.* |
 
 Soudce (runu znal): každý obraz nese svou sféru (S1 a S2 jistě, S3 pravděpodobně), všechny nesou význam Hagalazu podle popisu, všechny jsou
-pravdivé pro Island (sneaker waves na Reynisfjara, vraky odkryté bouří na jižním pobřeží, skriður beroucí stezky), všechny řadí k ownerovým
+věrohodné (vlna, která doběhne dál než ostatní, podemletý břeh s odkrytým vrakem, sesuv přes stezku), všechny řadí k ownerovým
 silným vzorům; mírná útěcha u skály a „jde to jinudy“. Kroupy v žádném. Islandsky Greynir OK, korpus u obrazu. Hranice: jeden soudce, model.
 Data: [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json).
 
@@ -117,7 +120,7 @@ stane člověku) · **stín** (co když je toho moc, málo, nebo přijde ve špa
 Kontrola: dvě sféry téže runy nemají stejný děj; situace bez terapeutického slovníku; stín není rada; těžká runa bez útěchy (4J5).
 
 **Krok 3 — Slova (podoby pro sféru).** Pro každou vrstvu v ději sféry vyber jednu podobu ze seznamu z kroku 1. V sadě runy podoby střídej.
-Kontrola: hmatatelné a nadčasové (žádná moderní technika); pravdivé na Islandu; jednotky metrické. Příklad S1: V1 = vlna, V2 = boty a deka.
+Kontrola: hmatatelné a nadčasové (žádná moderní technika); věrohodné podle zkušenosti člověka; jednotky metrické. Příklad S1: V1 = vlna, V2 = boty a deka.
 
 **Krok 4 — Jeviště.** Vyber zážitek, ve kterém ta slova přirozeně jsou, z jedné z pěti domén (Land · Craft · Hearth · Wayfaring · Body).
 Vzory prostředí (pláž, výšlap, les, krb) jsou jen prostředí: kde se k runě hodí, použij je a dostaň do nich vrstvy runy. Jeviště je kulisa:
@@ -138,7 +141,7 @@ nebo přiznat. Příklad: *„Á ströndinni nær ein aldan miklu lengra en hina
 
 **Krok 7 — Posouzení.** Soudce (subagent bez kontextu) runu **zná** a dostane ownerův popis, sféry a ownerovy silné i odmítnuté vzory
 (pochválené: [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json); odmítnuté: `knihovna/stare/`, krok43 oddíl 1).
-Otázky: nese tuhle sféru, a jen ji? · nese význam runy podle popisu (ne jen slovo „kroupy“)? · pravda na Islandu? · ownerova škála
+Otázky: nese tuhle sféru, a jen ji? · nese význam runy podle popisu (ne jen slovo „kroupy“)? · věrohodné podle zkušenosti? · ownerova škála
 silný/střední/slabý? · útěcha nebo rada? · pět znaků (všední chvíle · čin s cenou · dvě síly nebo zadrhnutí · lidský stav přes fyziku · co se
 stane). Hádání runy z 25 jednořádků ne (táhne k symbolu).
 

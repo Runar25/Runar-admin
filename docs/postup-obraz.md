@@ -90,5 +90,5 @@ každé s tím, co znamená a proč platí. Nové pravidlo z tvorby přibude sem
    — každá jiná, žádný systém. Do večera 2026-12-03 tu navíc stála záměna pojmů (vrstva = sféra), rozbor P1 v system-obrazu.md. Starý obraz
    banky se nepřepisuje — buď síly a sféru nese, jak je, nebo vznikne nový.
 11. **Soudce runu zná, nehádá ji** (DECISIONS 2026-11-28 (1)). Hádání runy z 25 jednořádků táhlo obrazy k symbolu (Hagalaz 3/3 kroupy). Bránou
-   je posouzení: nese sféru, nese význam podle popisu runy, je pravdivý na Islandu, jak obstojí proti ownerovým pochváleným i odmítnutým
+   je posouzení: nese sféru, nese význam podle popisu runy, je věrohodný podle zkušenosti člověka (ne předpisů — kostra V4 H63), jak obstojí proti ownerovým pochváleným i odmítnutým
    obrazům (`docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json`, `knihovna/stare/`).
