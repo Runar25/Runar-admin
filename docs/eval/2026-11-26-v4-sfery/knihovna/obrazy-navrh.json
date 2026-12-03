@@ -20,7 +20,8 @@
    },
    "skrtaci": "vlna vezme boty a deku — narušení, které nepřišlo na zavolání",
    "pravda": "tzv. sneaker waves na islandských černých plážích (Reynisfjara) — skutečné a známé",
-   "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S1 sure, jen jedna sféra · význam Hagalazu ano (síla, kterou nikdo neřídí; ztráta malá) · pravda na Islandu ano · ownerova škála SILNÁ (chůze po pláži; deku položíš za poslední vlnu a nestačí to) · útěcha ne · pět znaků 3,5/5"
+   "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S1 sure, jen jedna sféra · význam Hagalazu ano (síla, kterou nikdo neřídí; ztráta malá) · pravda na Islandu ano · ownerova škála SILNÁ (chůze po pláži; deku položíš za poslední vlnu a nestačí to) · útěcha ne · pět znaků 3,5/5",
+   "model_odhad": "věta je scéna, dotvoří nejspíš okolí pláže (písek, pěna, vítr); úhel „pevná věc“ nemá oporu — nelosovat; „co je mimo dohled“ svede k moři pod vodou (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
   },
   {
    "id": "H-S2-pobrezi",
@@ -42,7 +43,8 @@
    "skrtaci": "procházka po bouři ukáže: břeh pryč, vrak odkrytý, skála stojí — co je pryč, co se ukázalo, co zůstalo",
    "pravda": "bouře na islandském pobřeží podemílají břeh a odkrývají vraky v písku (jižní pobřeží); skály stojí",
    "nahrazuje": "kolo 1 „After the storm the dunes are cut back, an old wreck shows, the big rock hasn't moved.“ — bez člověka (škála střední), „dunes“ méně typické · znění 2 „Walking out after the storm: the shore cut back, a wreck uncovered, the rock unmoved.“ — Gemini 2026-12-03: dvojtečka a výčet bez slovesa zní jako poznámka; jeho návrh „Walking out after the storm shows the shore cut back, a wreck uncovered, and the rock unmoved.“ má 17 slov (limit 16) → bez „out“ a „and“ · zkoušeno a horší: „After the storm the shore is cut back, a wreck lies bare, the rock still stands.“ (soudce: obraz zvenku) · „On the storm-cut shore the walker finds a wreck laid bare beside the unmoved rock.“ (soudce: „co je pryč“ jen tušené, škála střední)",
-   "posouzeni": "Soudce runu ZNAL (ownerův popis, sféry, ownerovy vzory). Znění Gemini zkrácené na 16 slov: S2 likely až sure (břeh pryč / vrak odkrytý / skála stojí) · člověk je v chvíli: ano („a walk“) · pravda na Islandu ano · útěcha mírně (skála — stav, ne slib) · plynulost: částečně (výčet tří stavů). Předchozí znění s dvojtečkou: S2 sure, škála silná, ale telegrafické (Gemini)."
+   "posouzeni": "Soudce runu ZNAL (ownerův popis, sféry, ownerovy vzory). Znění Gemini zkrácené na 16 slov: S2 likely až sure (břeh pryč / vrak odkrytý / skála stojí) · člověk je v chvíli: ano („a walk“) · pravda na Islandu ano · útěcha mírně (skála — stav, ne slib) · plynulost: částečně (výčet tří stavů). Předchozí znění s dvojtečkou: S2 sure, škála silná, ale telegrafické (Gemini).",
+   "model_odhad": "výčet tří stavů model rozvede do popisu pláže; úhel „nejmenší detail“ má oporu (vrak), „pohyb, který probíhá“ ne — bouře už je pryč (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
   },
   {
    "id": "H-S3-skrida",
@@ -60,7 +62,8 @@
    },
    "skrtaci": "sesuv vzal starou stezku, výstup začíná z vedlejšího údolí — postaru to nejde",
    "pravda": "skriður na Islandu berou stezky, ty se zavírají nebo vedou jinudy (Vestfirðir, východní fjordy)",
-   "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S3 likely, jen jedna sféra · význam Hagalazu ano (už nejde pokračovat přesně jako předtím, cena = delší cesta) · pravda na Islandu ano · ownerova škála SILNÁ (výšlap) · útěcha mírně („jde to jinudy“) · pět znaků 3 ano, 2 částečně"
+   "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S3 likely, jen jedna sféra · význam Hagalazu ano (už nejde pokračovat přesně jako předtím, cena = delší cesta) · pravda na Islandu ano · ownerova škála SILNÁ (výšlap) · útěcha mírně („jde to jinudy“) · pět znaků 3 ano, 2 částečně",
+   "model_odhad": "dotvoří svah, kameny, cestu do údolí; „co je mimo dohled“ svede k údolí za hřebenem — pozor na slib, že tam je lépe (útěcha) (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
   },
   {
    "id": "G-S1-kreslo",
@@ -80,7 +83,8 @@
    },
    "skrtaci": "jeden vstane z křesla u ohně a pokyne druhému — dar opouští ruku",
    "pravda": "křeslo u ohně a uvolnit ho druhému zná skoro každý",
-   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté obrazy); 4 kola: pláž → chata → teplé křeslo → gesto. S1 jistě, jen jedna sféra · Gebo, ne obchod · viditelný čin k jednomu člověku, cena jen naznačená (teplé místo) · škála: střední až silná, „skoro“ — chybí viditelná cena a „nikdo nežádal“; mávnutí může znít jako zdvořilost hostitele · pohlednice: střední"
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté obrazy); 4 kola: pláž → chata → teplé křeslo → gesto. S1 jistě, jen jedna sféra · Gebo, ne obchod · viditelný čin k jednomu člověku, cena jen naznačená (teplé místo) · škála: střední až silná, „skoro“ — chybí viditelná cena a „nikdo nežádal“; mávnutí může znít jako zdvořilost hostitele · pohlednice: střední",
+   "model_odhad": "dotvoří místnost (kamna, okno, tma venku); věta 3 potřebuje cenu — v obraze je jen naznačená (místo u dveří chybí), model ji může vymyslet (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
   },
   {
    "id": "G-S2-kreslo",
@@ -100,7 +104,8 @@
    },
    "skrtaci": "druhý si sedne a tentokrát se nebrání — přijmout bez splácení",
    "pravda": "odmítání laskavosti z hrdosti a chvíle, kdy ji člověk poprvé přijme, jsou všední zkušenost",
-   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté obrazy); 4 kola: pláž → chata → teplé křeslo → gesto. S2 pravděpodobně (čte se i jako konec sporu) · Gebo, ne obchod · čin vidět (sedne si), cena = hrdost, nese ji „tentokrát“ · škála: střední; „this time doesn't argue“ soudce označil za nejsilnější místo obou vět (přidává historii) · s větou S1 tatáž chvíle ze dvou stran"
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté obrazy); 4 kola: pláž → chata → teplé křeslo → gesto. S2 pravděpodobně (čte se i jako konec sporu) · Gebo, ne obchod · čin vidět (sedne si), cena = hrdost, nese ji „tentokrát“ · škála: střední; „this time doesn't argue“ soudce označil za nejsilnější místo obou vět (přidává historii) · s větou S1 tatáž chvíle ze dvou stran",
+   "model_odhad": "dotvoří, kdo co dřív odmítal („this time“) — riziko, že vymyslí minulost těch dvou (studené čtení); držet věty 2–4 u přijetí (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
   },
   {
    "id": "G-S2-chata",
@@ -121,7 +126,8 @@
    "skrtaci": "poutník z bouře najde u kamen suché dřevo od někoho — přijmout bez splácení",
    "pravda": "chata v horách, bouře, dřevo nachystané u kamen — zkušenost lidí, kteří chodí po horách",
    "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S2 jistě, jen jedna sféra · Gebo, ne obchod · úleva silná, cena u nepřítomného dárce · škála: střední · pohlednice: nízká až střední",
-   "osoba_duvod": "„someone“ je dárce, kterého poutník nezná — bez něj by dar neměl odkud přijít a nebylo by komu nesplácet"
+   "osoba_duvod": "„someone“ je dárce, kterého poutník nezná — bez něj by dar neměl odkud přijít a nebylo by komu nesplácet",
+   "model_odhad": "dotvoří chatu (stůl, okno, sníh na botách); „kdo dřevo nechal“ láká k vymyšlenému příběhu dárce — obraz ho nechává neznámého, věta 2 nesmí (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
   },
   {
    "id": "G-S1-chata",
@@ -130,19 +136,20 @@
    "jeviste": "chata-v-horach",
    "domena": "Wayfaring",
    "seeker": "v ději",
-   "en": "Before going back out into the storm, the walker stacks wood for whoever comes next.",
-   "is": "Áður en göngumaðurinn fer aftur út í óveðrið staflar hann við fyrir þann sem kemur næst.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „aftur út í“ 3755, „út í óveðrið“ 104, „staflar hann“ 3, „fyrir þann sem“ 5061, „sem kemur næst“ 332; ⚠️ „hann“ obecný mužský rod",
+   "en": "Before going back out into the storm, the walker splits wood for whoever comes next.",
+   "is": "Áður en göngumaðurinn fer aftur út í óveðrið klýfur hann við fyrir þann sem kemur næst.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „aftur út í“ 3755, „út í óveðrið“ 104, „klýfur hann“ 18, „kljúfa við“ 8, „fyrir þann sem“ 5061, „sem kemur næst“ 332; ⚠️ „hann“ obecný mužský rod",
    "slova": {
     "before going back out into the storm": "J — chata za špatného počasí; cena: čas a teplo, než vyjde do bouře",
-    "walker stacks": "V1 — ruka, která dává",
+    "walker splits": "V1 — ruka, která dává: dřevo si musí udělat sám (vlastní práce)",
     "wood": "V2 — dar: něco svého, co tu zůstane",
     "whoever comes next": "V3 — příjemce, kterého nezná; bez jistoty, že se to vrátí"
    },
-   "skrtaci": "poutník nachystá dřevo pro dalšího, než vyjde do bouře — dát bez jistoty návratu",
+   "skrtaci": "poutník naseká dřevo pro dalšího, než vyjde do bouře — dát bez jistoty návratu, vlastní prací",
    "pravda": "nechat v chatě dřevo dalšímu je zvyk lidí z hor",
-   "nahrazuje": "„Before leaving the hut, the walker stacks dry wood by the stove for whoever comes next.“ — soudce: cena jen naznačená, chybí bouře; upraveno bez nového kola",
-   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S1 jistě, jen jedna sféra · Gebo, ne obchod; riziko: může znít jako povinnost (zvyk chat) · škála: střední až silná, nejblíž sušence · pohlednice: nízká · ⚠️ konečné znění (s bouří) soudce znovu neměřil"
+   "nahrazuje": "„Before leaving the hut, the walker stacks dry wood by the stove for whoever comes next.“ — soudce: cena jen naznačená, chybí bouře; upraveno bez nového kola · „…the walker stacks wood for whoever comes next.“ — owner 2026-12-03: dřevo si musí udělat sám → splits",
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S1 jistě, jen jedna sféra · Gebo, ne obchod; riziko: může znít jako povinnost (zvyk chat) · škála: střední až silná, nejblíž sušence · pohlednice: nízká · ⚠️ konečné znění (s bouří) soudce znovu neměřil · ⚠️ znění „splits“ (owner) soudce znovu neměřil",
+   "model_odhad": "dotvoří bouři za dveřmi a ruce; cenu nese bouře — je v obraze, věta 3 ji smí použít bez vymýšlení (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
   },
   {
    "id": "G-S3-chata",
@@ -161,7 +168,8 @@
    },
    "skrtaci": "chata nepatří nikomu a je teplá, protože každý nechal dřevo — prostor, který patří všem",
    "pravda": "horské chaty drží ti, kdo jimi procházejí",
-   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S3 pravděpodobně · Gebo ano, ale je to poučka bez činu — čte se jako cedulka na zdi · škála: SLABÁ · návrh soudce: popel cizích lidí v kamnech, další poutník poklekne a zapálí · ⚠️ přepsat"
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S3 pravděpodobně · Gebo ano, ale je to poučka bez činu — čte se jako cedulka na zdi · škála: SLABÁ · návrh soudce: popel cizích lidí v kamnech, další poutník poklekne a zapálí · ⚠️ přepsat",
+   "model_odhad": "poučka dá modelu jen pojem (patří nikomu) — bez scény si okolí vymyslí celé; přepsat na scénu (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
   }
  ]
 }

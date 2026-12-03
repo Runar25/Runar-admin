@@ -77,6 +77,8 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
 - **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
   ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější
   obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38).
+- **Co model s obrazem udělá:** obraz vždy dá do věty 1, často doslova, a přidá 5–7 vlastních slov (okolí, detail, co chce úhel); když
+  obraz nemá, na co úhel nebo věta 3 ukáže, model to vymyslí. Proto se u každého obrazu napřed zapíše odhad (system-obrazu.md oddíl 8, H64).
 - **Známky u zdroje:** každý obraz má známku přímo v datech, jen owner dává A — aby se hodnocení neztratilo v chatu (H39;
   [knihovna/README.md](knihovna/README.md)).
 

@@ -136,6 +136,9 @@ Příklad S1: *„On the beach one wave runs far past the rest and takes the sho
 | shoes and blanket | V2 — co vypadalo bezpečně položené |
 Škrtací zkouška: kdo + sloveso („vlna vezme boty a deku“) = děj sféry S1.
 
+**Krok 5b — Co s obrazem udělá model.** Podle oddílu 8 odhadni, co model k obrazu přidá (okolí, detail, co si vezme úhel) a jestli obraz
+má, na co se úhly a věta 3 odvolají. Zapiš do pole `model_odhad`; když odhad ukáže díru, uprav obraz, nebo úhel k obrazu nelosuj.
+
 **Krok 6 — Islandsky.** Napsat islandsky, ne přeložit; GreynirCorrect; vazby v korpusu (Risamálheild), počty zapsat u obrazu, nula = přepsat
 nebo přiznat. Příklad: *„Á ströndinni nær ein aldan miklu lengra en hinar og tekur skóna og teppið.“*
 
@@ -159,3 +162,21 @@ Slovo bez vrstvy jde pryč; děj, který žádnou sféru nenese, není obraz run
 **Kde obraz stojí ve čtení:** věta 1 = obraz · věta 2 = vnitřní kompas (vrstvy přeložené na lidský princip) · věta 3 = třecí bod (další vrstva
 v akci) · věta 4 = závěrečný hrot (otázka; emoce smí měnit jen ji) · definice runy jako samostatná věta pod čtením. Věty 3 a 4 v téhle podobě
 zatím neověřené (kostra oddíl 5).
+
+## 8. Co s obrazem udělá model (změřeno ve v2 — platí bez ohledu na verzi zadání)
+Owner 2026-12-03: model obraz hlavně sám upravuje a přidává do něj podle instrukcí; co asi udělá, je potřeba vědět dřív, než obraz napíšeme
+(kostra H64). Změřeno na 53 produkčních čteních (EN, model sol) — celý rozbor:
+[../2026-11-27-jak-model-pracuje/pro-gpt-gemini.md](../2026-11-27-jak-model-pracuje/pro-gpt-gemini.md) oddíly 4 a 5.
+1. **Obraz jde vždy do první věty** a ve dvou třetinách čtení z něj model opíše aspoň tři slova za sebou → obraz se píše tak, jak má
+   zaznít; co v něm nemá zaznít, v něm nesmí být.
+2. **Model přidá 5–7 vlastních slov** do první věty: dotvoří místo a okolí (krátký obraz rozvine do scény — kuchyň, kamna, zeď, zem), přidá
+   detail, který mu zadání přikáže, a dotvoří to, na co ukazuje úhel. Nejvíc přidává u obrazů, které jsou spíš myšlenka než scéna.
+3. **Když úhel chce něco, co obraz nemá, model to vyrobí** — úhel „jediná věc, která stojí pevně“ u obrazu bez pevné věci dal pant, okno,
+   sloupek plotu (proto je mimo los). Totéž hrozí u úhlů „nejmenší detail“ a „co je mimo dohled“. → Obraz musí mít to, na co se úhly ukazují,
+   nebo se k němu ty úhly nelosují. Stejné je to s větou 3: síla, kterou použije, musí v obraze být (jinak vada „detail navíc“, VD23).
+4. **Model má oblíbená slova** napříč runami: *beneath, still, thin, while, cannot see* — nejsou z žádného vstupu. Do obrazu je nepsat,
+   jinak se ve čtení zdvojí (úsudek labu, neměřeno).
+5. **Co stojí v zadání, model vysloví** (slovo z pokynu, „focus on …“, sloveso z rámce) → do zadání jen slova, která nevadí doslova.
+6. **Runa a její slova táhnou slovník vět 2 a 3** (klíčová slova runy 81 %, slovo významu 74 %).
+**Hranice:** jen angličtina, jen sol, n = 53; shoda slova neříká, odkud přišlo — příčinu dokáže jen pokus s odebraným vstupem. Islandsky
+nezměřeno. **Ve tvorbě:** každý obraz má pole `model_odhad` — co k němu model nejspíš přidá a čeho se tím obraz musí vyvarovat; hlídá stroj.

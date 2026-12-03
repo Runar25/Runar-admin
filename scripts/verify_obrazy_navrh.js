@@ -124,6 +124,8 @@ function zkontroluj(soubor, data, sfData, popisText) {
     if (bez.length) v.push(kde + ': slovo bez místa ve významu: ' + bez.join(', '));
     for (const [k, vyz] of Object.entries(slova)) if (!String(vyz || '').trim()) v.push(kde + ': slovo „' + k + '“ nemá význam');
     if (plny && sfData) {
+      // owner 2026-12-03 (kostra H64): co model s obrazem udělá, se ví napřed — system-obrazu.md oddíl 8
+      if (!String(o.model_odhad || '').trim()) v.push(kde + ': chybí model_odhad — co model k obrazu nejspíš přidá (okolí, detail, úhel) a čeho se obraz musí vyvarovat (system-obrazu.md oddíl 8)');
       if (!String(o.posouzeni || '').trim()) v.push(kde + ': chybí posouzeni (soudce, který runu ZNÁ: nese sféru, nese význam podle popisu, věrohodnost podle zkušenosti, ownerovy vzory)');
       if (!jevIds.has(o.jeviste)) v.push(kde + ': jeviště „' + (o.jeviste || '') + '“ není v seznamu jevišť');
       const m = String(o.sfera || '').match(/^(\S+) (S\d+)$/);
@@ -165,7 +167,7 @@ function test() {
       V3: { nazev: 'co je pryč', lidsky: 'l', citace: ['C'], podoby: ['a', 'b'] } },
     sfery: { S1: { nazev: 'Narušení', citace: ['C'], deje: 'V1 během chvíle vezme V2', vrstvy: ['V1', 'V2'], situace: 's', stin: 'x' } } } } };
   const ob = (id, en, slova) => ({ id, sfera: 'Hagalaz S1', jeviste: 'plaz', en, is: 'x', is_overeno: 'Greynir OK', seeker: 'v ději', domena: 'Land',
-    skrtaci: 'vlna vezme deku', posouzeni: 'soudce zná runu: S1 sure', slova });
+    skrtaci: 'vlna vezme deku', posouzeni: 'soudce zná runu: S1 sure', model_odhad: 'přidá okolí pláže', slova });
   const dobry = { sfery: 'sfery-vrstvy.json', obrazy: [ob('T1', 'On the beach one wave takes the blanket.', { beach: 'J — pláž', wave: 'V1 — síla zvenčí', takes: 'V1 — bere', blanket: 'V2 — co vypadalo bezpečně' })] };
   const sel = [];
   let pocet = 0;
@@ -188,6 +190,7 @@ function test() {
   utok('moderní věc', (o) => { o.en = 'On the beach one wave takes the phone.'; o.slova.phone = 'V2 — x'; });
   utok('míle', (o) => { o.en = 'A mile up the beach one wave takes the blanket.'; o.slova.mile = 'J — x'; });
   utok('bez posouzení', (o) => { o.posouzeni = ''; });
+  utok('bez odhadu, co udělá model', (o) => { delete o.model_odhad; });
   utok('jeviště mimo seznam', (o) => { o.jeviste = 'kancelar'; });
   utok('sféra, která neexistuje', (o) => { o.sfera = 'Hagalaz S9'; });
   utok('slovo bez vrstvy', (o) => { o.slova.blanket = 'co vypadalo bezpečně'; });

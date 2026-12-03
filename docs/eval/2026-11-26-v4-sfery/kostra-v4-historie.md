@@ -169,6 +169,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     věci se neřeší — děláme mýtické runy a islandskou přírodu bereme jako zdroj obrazů. Pravda v obraze znamená jen to, co člověk zná ze
     zkušenosti (fyzika, příroda, běžný život), ne předpisy a vlastnictví. Jako příklad dal chatu v horách za špatného počasí, kde člověk
     najde dřevo.
+64. **Co model s obrazem udělá, se ví napřed** (2026-12-03 večer, k průchodu chaty): model obraz hlavně sám upravuje a přidává do něj podle
+    instrukcí; to se neliší podle verze zadání a lab to má znát, kdykoli sahá na obraz nebo na to, co má model říkat — co model asi udělá, je
+    podle ownera hodně důležité. Zapsat, ať se to nehledá pořád znovu. K chatě: dřevo si poutník může muset udělat sám; věty 3 a 4 ukázky se
+    mu nelíbí (obraz je jednoduchý, ukazuje od začátku, co se děje, není to velká metafora); poslední věta S1 dobrá — přidá tření, že by
+    poutník měl oplatit stejně a nachystat dřevo dalšímu. Chce chatu obohatit a najít víc variant.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

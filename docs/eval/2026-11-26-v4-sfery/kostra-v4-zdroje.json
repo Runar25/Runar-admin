@@ -280,6 +280,10 @@
   "H63": {
    "typ": "směr",
    "overeno": "upřesňuje H42 (mohyly v mlze = zkušenost člověka, ne předpis) a H56 (Island jako zdroj přírody v obraze); jádro bez rozporu"
+  },
+  "H64": {
+   "typ": "pokyn",
+   "overeno": "souhlasí s měřením v docs/eval/2026-11-27-jak-model-pracuje/pro-gpt-gemini.md (53 čtení) a s RUNAR_DESIGN „Slova, která dáváme modelu“ bod 1; nosič: verify_obrazy_navrh.js (model_odhad) + mapa pravidel"
   }
  }
 }

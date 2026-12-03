@@ -52,28 +52,81 @@ Ukázka téhož jádra s jiným povrchem (S2): *„Out of the snowstorm, the wal
 7. **Povrch je vyměnitelný, jádro ne** — aby šlo čtení obměňovat bez ztráty sféry.
 8. **Věrohodnost podle zkušenosti** a ověřená islandština (system-obrazu.md).
 
-## 4. Ukázková čtení (cíl, napsaný ručně labem — ne výstup modelu)
-**S2 Přijmout** · obraz: *Out of the storm, the walker finds dry wood by the hut stove, left by someone.*
+## 4. Ukázková čtení (cíl, napsaný ručně labem — ne výstup modelu; 2. verze po ownerovi)
+Owner k 1. verzi: obraz je jednoduchý, od začátku ukazuje, co se děje — není to velká metafora, takže věty 3 a 4 nemají přidávat aforismus.
+Věta 3 bere další sílu přímo ze scény; věta 4 je prostá otázka. Poslední věta S1 zůstává: přidá tření — poutník může přemýšlet, jestli
+by měl oplatit stejně a nachystat dřevo tomu, kdo přijde po něm. Věta 4 u S2 je ownerův návrh. Dřevo si poutník u S1 musí nasekat sám (owner).
+
+**S2 Přijmout**
 1. Out of the storm, the walker finds dry wood by the hut stove, left by someone.
-2. Some help arrives from a hand that is already gone, and asks for nothing, because there is no one left to thank.
-3. The harder part comes after the cold: letting the warmth be enough, without first looking for someone to owe.
-4. Can warmth be taken from a hand that will never be met?
+2. Help can come from someone who is already gone and will never be thanked.
+3. The fire takes at once, and whoever left the wood is nowhere to be seen.
+4. Can warmth be taken from a hand that will never know?
 — pod čtením: *Gebo — the gift that arises between two sides.*
 
-**S1 Dát** · obraz: *Before going back out into the storm, the walker stacks wood for whoever comes next.*
-1. Before going back out into the storm, the walker stacks wood for whoever comes next.
-2. A gift weighs most when it leaves the hand for someone whose face will never be seen.
-3. The wood is stacked by cold hands, and the minutes it takes are minutes the storm will not give back.
+**S1 Dát**
+1. Before going back out into the storm, the walker splits wood for whoever comes next.
+2. A gift can go to someone whose face will never be seen.
+3. The splitting takes time, and the storm outside does not wait.
 4. What would be left in the hut if each one who passed had only taken?
 — pod čtením: *Gebo — the gift that arises between two sides.*
 
-**S3 Prostor pro všechny** — nová věta obrazu místo poučky (lab, neověřeno): *The stove holds the ash of strangers' fires, and the next walker
-kneels to light another.* Jádro: chata patří všem, kdo tudy jdou (popel cizích ohňů), a drží ji jen to, že každý přidá (rozdělá další).
+**S3 Prostor pro všechny** — místo poučky scéna (lab, neověřeno): *Next winter the walker finds the stacked wood gone and a fresh stack in its
+place.* Jádro: chatu drží ti, kdo tudy jdou; nikdo nepočítá, kdo co vzal a kdo co přinesl — výměna bez účtu přes čas.
 
-**Emoce (jen věta 4 nebo věta mimo čtení, kostra oddíl 6):** u S2 třeba pro řadu „tíží“ věta mimo čtení podle vzoru, který owner schválil:
+**Emoce (jen věta 4 nebo věta mimo čtení, kostra oddíl 6):** u řady „tíží“ věta mimo čtení podle vzoru, který owner schválil:
 *„Sometimes the wood that waits is still damp — it will burn, given time.“* (návrh, neověřeno).
 
-## 5. Co dál s tímhle obrazem (kroky, ne otázky)
-1. Slepý soudce (runu zná): ukázková čtení S1, S2 — nese čtení sféru, drží jádro, je věta 3 z obrazu, nebo domyšlená?
-2. Rodina S2: tři povrchy (sněhová bouře, liják, mlha) × stejné jádro → liší se čtení dost, aby se člověku neopakovalo? (odpověď na oddíl 1 měřením)
-3. Teprve potom: jak to říct modelu (vstupy, klíčová slova) — owner to teď odložil.
+## 5. Varianty chaty — co všechno obraz dokáže (hledání, lab, neověřeno soudcem ani islandsky)
+**Dar (co poutník najde nebo nechá):**
+| varianta | sféra | ukázka |
+|---|---|---|
+| nachystaná polena | S2 | *Out of the storm, the walker finds dry wood by the hut stove, left by someone.* |
+| jen sekera a špalky — dřevo si musí nasekat sám (owner) | S1 | *Before going back out into the storm, the walker splits wood for whoever comes next.* |
+| poslední polínko | S2 / S1 | *One log is left by the stove; the walker burns half and leaves the rest.* |
+| třísky složené v kamnech, sirky na okně | S2 | *Soaked through, the walker finds kindling laid in the stove and matches on the sill.* |
+| vlhké dřevo, hoří pomalu | emoce „tíží“ | věta mimo čtení (oddíl 4) |
+| místo dřeva vlastní suché ponožky na kamnech | S1 | *The walker leaves a dry pair of socks on the stove rail for whoever arrives wet.* |
+**Lidé:**
+| varianta | sféra | ukázka |
+|---|---|---|
+| přijde druhý promrzlý poutník | S1 | *When a soaked stranger comes in, the walker moves off the warm bench and feeds the stove.* |
+| dva cizí celou noc u jedněch kamen | S3 | *Two strangers keep one stove going all night, and neither counts who fed it more.* |
+**Věci v chatě:**
+| varianta | sféra | ukázka |
+|---|---|---|
+| kniha návštěv se jmény těch, kdo tu topili | S3 | *In the hut book, the walker adds a name under all the strangers who kept it warm.* |
+| vzkaz na stole | S2 | *On the table a note in pencil: dry wood behind the door.* |
+| popel cizích ohňů v kamnech | S3 | *The stove holds the ash of strangers' fires, and the walker kneels to light another.* |
+| lucerna na okně, aby chatu našel další | S1 | *Leaving at dawn, the walker sets the lantern in the window for whoever is still out there.* |
+**Chvíle:** příchod (S2) · noc (S3) · odchod (S1) · návrat příští zimu (S3 — dřevo, které nechal, je pryč, a na jeho místě nové).
+**Počasí (povrch):** sněhová bouře · liják · vichr · mlha · mráz — jádro se nemění, mění se, jak velká je úleva a cena.
+
+**Táž chata pro jiné runy** (jedno jeviště, jiný děj — nápady k ověření proti popisům run):
+| runa | děj v chatě |
+|---|---|
+| Isa | chata zapadaná sněhem; ven se nedá, dokud bouře nepřejde |
+| Nauthiz | žádné dřevo, studené ruce, poutník musí sekat, aby přežil noc |
+| Hagalaz | bouře utrhne okenici a v chatě se najednou fouká |
+| Kenaz | první jiskra v kamnech — chata dostane ve světle tvar |
+| Jera | dřevo nasekané v létě hřeje v lednové bouři |
+| Algiz | střecha nad hlavou, závora proti větru |
+| Raidho | tyče, které ve sněhu značí cestu k chatě |
+| Wunjo | teplo po bouři, ponožky se suší na kamnech |
+
+## 6. Co ještě chybí, než bude obraz hotový pro čtení
+1. **Co udělá model** — doplněno: system-obrazu.md oddíl 8, u každého obrazu pole `model_odhad` (stroj ho chce).
+2. **Islandština** ukázkových čtení a nových variant — zatím jen u tří obrazů v datech.
+3. **Definice pod čtením** (*Gebo — the gift that arises between two sides.*) — anglické znění ověřit zdrojem (RUNAR_DESIGN „Slova, která
+   dáváme modelu“ bod 9) a islandsky napsat.
+4. **Jméno sféry ve výběru** — co člověk uvidí, než obraz otevře (test T8).
+5. **Ask** — kam vedou dveře z věty 4 (připravené otázky ke sféře).
+6. **Emoce** — věta mimo čtení pro každou řadu (tíží · napíná · otvírá); zatím jen „tíží“.
+7. **Jiný seeker** — chata očima pozorovatele (někdo, kdo už u kamen sedí), ne jen poutníka.
+8. **Runa dne** — jedna věta z chaty (obraz i význam v ní, třetí osoba).
+
+## 7. Další kroky
+1. Slepý soudce (runu zná): ukázková čtení S1, S2 — nese čtení sféru, drží jádro, bere věta 3 sílu z obrazu, nebo si ji domýšlí?
+2. Rodina S2: tři povrchy (sněhová bouře, liják, mlha) × stejné jádro → liší se čtení dost, aby se člověku neopakovalo?
+3. Varianty z oddílu 5: soudce vybere nejsilnější na sféru; islandsky napsat a ověřit ty, které projdou.
+4. Teprve potom: jak to říct modelu (vstupy, klíčová slova) — owner to teď odložil.
