@@ -154,6 +154,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     člověk tu chvíli zná ze svého života a něco v něm pohne) říká, jakou váhu má obraz mít; **vzory prostředí** (chůze po pláži, výšlap,
     cesta lesem, oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz
     pro sféru vznikne, až se do takového prostředí dostanou vrstvy runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky.
+60. **Napřed porozumět, pak zapsat** (2026-12-03 večer, k celé dokumentaci obrazu V4): owner chce, aby lab každé pravidlo uměl vysvětlit
+    vlastními slovy — kde v dokumentu stojí jen jeho slova bez popisu, je to podle něj nejspíš špatně a má se to opravit a dodělat
+    (*„pokud tam jsou moje slova čistě zapsaná bez pořádného popisu, tak je to pravděpodobně špatně“*).
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

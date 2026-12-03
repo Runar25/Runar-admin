@@ -3,34 +3,35 @@
 **Vlastní:** příčiny selhání obrazů V4 a jeden systém, jak obraz vzniká (pojmy, postup, data, měření, stroj). Kostra V4 na něj odkazuje
 ([kostra-v4.md](kostra-v4.md) oddíl 4); pravidla psaní věty dál bydlí v [docs/postup-obraz.md](../../postup-obraz.md).
 
-**Proč (owner 2026-12-03, doslova):** *„já nejedu v mílích, ale km a metrech. Za mě to jsou špatné obrazy. Dostal jsi jasné indicie, co já
-považuji za dobré, a dáš tam nemocného v posteli … když máš Hagalaz, tak jediný obraz, který dokážeš stvořit, je krupobití, a přitom význam
-té runy je rozmanitější … chci, abys našel příčinu! … napřed vrstva, potom obraz. Klidně to dělej obráceně, mě je to jedno, ale najdi
-systém, jak to dělat. Pokud máme vytvořenou nějakou sféru, tak víme, co by měla dělat, a hledáme pro ni slova. Pokud máme slova, můžeme
-vymyslet obraz … musíš brát v potaz všechny ovlivňující faktory, ne jen dílčí věci.“*
+**Proč:** owner 2026-12-03 odmítl 12 obrazů — anglicky v mílích místo kilometrů, nemocný v posteli místo obrazu, který člověka zasáhne,
+a u Hagalazu jen krupobití, ačkoli runa znamená víc. Chtěl najít příčinu a jeden systém, jak obraz tvořit: začít se smí sférou i slovy,
+ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj sféry obraz ukazuje (kostra H56).
 
 ## 1. Příčiny (každá s dokladem)
 | # | příčina | doklad | co ji teď zastaví |
 |---|---|---|---|
-| P1 | **Záměna pojmů: „vrstvou“ jsem nazval sféru.** Owner 2026-12-02 (17:40, bod 11): *„máme vrstvy, které se dají vyložit zvlášť, a sféry, které jsou interakce mezi vrstvami“*; postup-obraz 5.1: *„prvek scény = vrstva s významem v člověku“*. Já v postupu 5.10 a v souboru vrstev Isy (dnes `knihovna/stare/vrstvy-2026-12-03-zamena-pojmu.json`) napsal „vrstva runy = sféra“. Každá sféra pak dostala vlastní scénu bez společných sil a „dynamika v podobě vrstev“ (owner 2026-12-03) neměla kde vzniknout. | `stare/vrstvy-2026-12-03-zamena-pojmu.json` (soubor jménem vrstvy, uvnitř sféry) | oddíl 2 (pojmy); `sfery-vrstvy.json` má vrstvy a sféry zvlášť; stroj chce u sféry děj mezi ≥ 2 vrstvami |
-| P2 | **Měřítko táhlo k symbolu runy.** Bránou byl soudce „runa z 25 jednořádkových významů“ — proti DECISIONS 2026-11-28 (1) (*„záměna s jinou runou není vada; člověk ví, o jakou runu jde“*). Jednořádek Hagalazu začíná „hail“, Isy „ice“, Raidho „the road“ — obraz prošel, jen když symbol nesl. | Hagalaz S3: strom přes cestu → Raidho, zahrada s břízou → Eihwaz; po přidání slova „hail“ → Hagalaz. Konečná sada: Hagalaz 3/3 kroupy, Isa 3/3 led/mráz/sníh, Raidho 3/3 cesta | soudce runu ZNÁ a posuzuje, jestli obraz nese její význam podle ownerova popisu (pole `posouzeni`); stroj zastaví runu, jejíž ≥ 3 obrazy všechny stojí na symbolu |
-| P3 | **Ownerův vkus jsem nahradil soudcem-modelem.** Ownerovy vzory (oheň v krbu, chůze po pláži, výšlap, cesta lesem; dva u ohně na pláži; mokré dřevo) jsem nepoužil jako měřítko; „sám se vidí 1–5“ dal nemocnému v posteli 5/5. A ztratila se islandská příroda — owner 2026-12-02: *„obraz je prostě jen forma, jak to čtení udělat zajímavější, jak do něj dostat islandskou tematiku, přírodu“*. | 5 z 12 odmítnutých obrazů bez přírody (nemocný, dopis, deštník, zahradní slavnost, šála) | jeviště z pěti domén (oddíl 2); ownerovy vzory jsou měřítko síly — soudce je dostává se silnými i odmítnutými jako stupnici; poslední slovo má owner |
+| P1 | **Záměna pojmů: „vrstvou“ jsem nazval sféru.** Owner 2026-12-02 popsal vrstvy jako síly runy, které se dají vyložit každá zvlášť, a sféry jako to, co se mezi nimi děje; postup-obraz 5.1 říkal totéž (prvek scény = vrstva s lidským významem). Já v postupu 5.10 a v souboru vrstev Isy (dnes `knihovna/stare/vrstvy-2026-12-03-zamena-pojmu.json`) napsal „vrstva runy = sféra“. Každá sféra pak dostala vlastní scénu bez společných sil a děj mezi silami, který owner v obraze chce (kostra H55), neměl kde vzniknout. | `stare/vrstvy-2026-12-03-zamena-pojmu.json` (soubor jménem vrstvy, uvnitř sféry) | oddíl 2 (pojmy); `sfery-vrstvy.json` má vrstvy a sféry zvlášť; stroj chce u sféry děj mezi ≥ 2 vrstvami |
+| P2 | **Měřítko táhlo k symbolu runy.** Bránou byl soudce „runa z 25 jednořádkových významů“ — proti DECISIONS 2026-11-28 (1): záměna s jinou runou není vada, protože člověk ví, jakou runu táhl. Jednořádek Hagalazu začíná „hail“, Isy „ice“, Raidho „the road“ — obraz prošel, jen když symbol nesl. | Hagalaz S3: strom přes cestu → Raidho, zahrada s břízou → Eihwaz; po přidání slova „hail“ → Hagalaz. Konečná sada: Hagalaz 3/3 kroupy, Isa 3/3 led/mráz/sníh, Raidho 3/3 cesta | soudce runu ZNÁ a posuzuje, jestli obraz nese její význam podle ownerova popisu (pole `posouzeni`); stroj zastaví runu, jejíž ≥ 3 obrazy všechny stojí na symbolu |
+| P3 | **Ownerův vkus jsem nahradil soudcem-modelem.** Ownerovy vzory (oheň v krbu, chůze po pláži, výšlap, cesta lesem; dva u ohně na pláži; mokré dřevo) jsem nepoužil jako měřítko; „sám se vidí 1–5“ dal nemocnému v posteli 5/5. A ztratila se islandská příroda, přitom podle ownera (2026-12-02) je obraz právě cesta, jak čtení udělat poutavým a dostat do něj Island. | 5 z 12 odmítnutých obrazů bez přírody (nemocný, dopis, deštník, zahradní slavnost, šála) | jeviště z pěti domén (oddíl 2); ownerovy vzory jsou měřítko síly — soudce je dostává se silnými i odmítnutými jako stupnici; poslední slovo má owner |
 | P4 | **Island a pravda jen v islandštině.** Anglická věta měla míle, islandská km; pravdivost jsem hlídal fyzikálně, ne kulturně. | R-S2 „counting miles“ (IS „kílómetra“) | stroj zastaví míle, stopy, yardy, libry; u obrazu pole `pravda` (proč to na Islandu platí) |
 | P5 | **Oprava po kouscích.** Šest kol slepých soudců za odpoledne, přes 25 znění; každé kolo opravilo jednu větu podle posledního soudce. Celek (rozmanitost runy, příroda, ownerův vkus) nehlídal nikdo. | knihovna/stare/… pole `nahrazuje` | postup v oddílu 3 začíná celou runou (vrstvy a sféry napřed, pak sada obrazů), soudce posuzuje sadu runy, ne větu |
 | P6 | **Kostra byla zápis, ne návrh.** 55 ownerových výroků chronologicky; novější rušil starší bez škrtu (emoce: bod 21 → 47 → 52); otevřené otázky na dvou místech; oddíly 4–11 opravované jen poznámkami ⚠️. | kostra-v4.md do 2026-12-03 → [kostra-v4-historie.md](kostra-v4-historie.md) | nová [kostra-v4.md](kostra-v4.md): podle částí systému, u každé části „co platí teď“ a odkaz na zdroj; historie zvlášť, beze změny |
 | P7 | **Pravidla obrazu na šesti místech** (postup-obraz oddíl 5, kostra, knihovna/README, Kenaz README, rešerše „proč se člověk pozná“, Gemini konzultace); hook je ukazuje po kusech. | — | tenhle soubor je jediný průchod; ostatní na něj odkazují |
 
 ## 2. Pojmy (jeden význam každý)
-- **Runa** — význam je jen ownerův popis (`RUNAR_POPISY_RUN.md`). Ostatní zdroje (cesty runy, moderní významy, Gemini) jsou nápad, ne zdroj.
+- **Runa** — co runa znamená, bere lab dnes z ownerových popisů (`RUNAR_POPISY_RUN.md`) a z nich citace pro vrstvy a sféry. Jestli je to
+  jediný zdroj, nebo jeden z několika, je otevřené (kostra 8.38) — popisy vznikly 2026-09-22 jako návod pro uživatele a zdroj nápadů. Cesty
+  runy, moderní významy a Gemini jsou nápady, které se proti popisu ověří.
 - **Vrstva** — jedna síla nebo prvek runy s lidským významem, společná pro celou runu (Hagalaz: síla zvenčí · co vypadalo pevně · co je pryč ·
   co se ukázalo · co zůstalo · jinak než předtím). Každá má citaci z popisu a **víc fyzických podob** (síla zvenčí = kroupy, vlna, skriða,
   vichr) — aby obraz nestál pořád na symbolu.
 - **Sféra** — jeden děj mezi vrstvami (Hagalaz S1: „síla zvenčí během chvíle změní, co vypadalo pevně“). Má citaci, situaci obyčejnou řečí
-  a stín. Owner: *„sféry jsou interakce mezi vrstvami“*.
-- **Slovo** — konkrétní podoba vrstvy v jedné scéně. Owner 2026-12-03: *„pokud máme sféru, víme, co by měla dělat, a hledáme pro ni slova“*.
+  a stín. Proto má runa víc sfér: každá je jiný děj mezi týmiž silami (kostra H50, H57).
+- **Slovo** — konkrétní podoba síly v jedné scéně (vlna je jedna z podob „síly zvenčí“). Když víme, co se ve sféře má stát, hledáme
+  pro každou sílu slovo; obráceně ze slov skládáme obraz (kostra H56).
 - **Jeviště** — zážitek, který zná skoro každý, vždy z jedné z **pěti domén** (Land, Craft, Hearth, Wayfaring, Body — D 2026-12-02 (5)).
   Seznam se rozšiřuje systematicky po doménách (brod přes řeku, loď na vlnách, dílenský stůl, práh dveří, dech v mrazu …), aby se pro 25 run
-  neopakovala pořád pláž a výšlap. Ownerovy vzory jsou dvojí (kostra H58, H59): dva druhy ownerových vzorů měří dvě různé věci: **vzor citu** (kluk posune poslední sušenku sestře — malý čin, který něco stojí;
+  neopakovala pořád pláž a výšlap. Ownerovy vzory jsou dvojí a měří dvě různé věci (kostra H58, H59): **vzor citu** (kluk posune poslední sušenku sestře — malý čin, který něco stojí;
   člověk tu chvíli zná ze svého života a něco v něm pohne) říká, jakou váhu má obraz mít; **vzory prostředí** (chůze po pláži, výšlap,
   cesta lesem, oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz
   pro sféru vznikne, až se do takového prostředí dostanou vrstvy runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Seznam jevišť tím nekončí. Krásné místo je jen kulisa — obraz je, **co se na něm stane** (rešerše
@@ -42,7 +43,7 @@ vymyslet obraz … musíš brát v potaz všechny ovlivňující faktory, ne jen
    [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json).
 2. **Sféra → slova:** pro každou vrstvu v ději sféry vyber podobu — u každé runy aspoň jednou jinou než symbol (Hagalaz ne vždy kroupy).
 3. **Slova → jeviště → obraz:** které jeviště z pěti domén tu podobu přirozeně má (vlna → pláž, skriða → výšlap) a co se na něm stane.
-   Obráceně je to stejně dobré (owner: *„klidně to dělej obráceně“*): začnu jevištěm nebo slovy a zpětně zapíšu, kterou vrstvu které slovo
+   Obráceně je to stejně dobré (owner to dovolil, kostra H56): začnu jevištěm nebo slovy a zpětně zapíšu, kterou vrstvu které slovo
    nese a který děj je sféra — stroj kontroluje totéž.
 4. **Sada runy, ne věta:** 1–3 obrazy na sféru (owner 2026-12-03); posuzuje se celá runa: různé podoby vrstev, různá jeviště, žádné opakování
    symbolu.
@@ -72,8 +73,8 @@ silným vzorům; mírná útěcha u skály a „jde to jinudy“. Kroupy v žád
 Data: [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json).
 
 ## 6. Oprava podle Gemini (2026-12-03 večer) — co bylo špatně a proč
-Owner 2026-12-03: *„máš tam chyby. Moje poznámky, které nejsou cesta pro systém, jsi uvedl jako kostru … to má zůstat, jak to je, že nevím,
-jak to bude … chci, abys prošel to, co ti opravil, a zjistil, proč to je špatně. Gemini verze je poslední správná.“*
+Owner 2026-12-03 přijal opravu od Gemini jako platnou a chtěl, aby lab u každé chyby našel, proč vznikla — hlavně proč se jeho
+pochybnosti a otázky dostaly do kostry jako pravidla (kostra H57).
 
 | # | co bylo špatně | proč to vzniklo | co platí teď |
 |---|---|---|---|
@@ -88,9 +89,9 @@ pochybnost, nebo příklad — a aniž bych ji přiložil k jádru a k novějš�
 pochybnost a přemýšlení nahlas zůstávají v historii (kostra-v4.md „Jak číst a jak psát“). Předání od jiné session je taky jen zpráva —
 ownerova slova se čtou celá v přepisu, ne ve shrnutí.
 
-## 7. Návod krok za krokem (owner 2026-12-03: „dej mi podrobný návod, takže sféry, vrstvy atd.“)
-Příklad v každém kroku: Hagalaz ([knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json)). Zdroj významu je jen ownerův popis runy
-(`RUNAR_POPISY_RUN.md`). Všechno, co přijde odjinud (Gemini, jiná session, i ownerova věta), se napřed ověří — čím je a jestli sedí s jádrem.
+## 7. Návod krok za krokem (na ownerovu žádost 2026-12-03)
+Příklad v každém kroku: Hagalaz ([knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json)). Citace pro vrstvy a sféry se dnes berou z ownerova popisu runy
+(`RUNAR_POPISY_RUN.md`; jestli jediný zdroj — kostra 8.38). Všechno, co přijde odjinud (Gemini, jiná session, i ownerova věta), se napřed ověří — čím je a jestli sedí s jádrem.
 
 **Krok 1 — Vrstvy (síly runy).** Přečti celý popis a vypiš síly a prvky, které v něm působí — 3 až 6.
 Ke každé zapiš: **název** · **lidský význam** (co to je v životě člověka, obyčejnou řečí) · **citaci doslova** z popisu · **podoby** (aspoň dvě
@@ -103,7 +104,7 @@ fyzické, z různých domén — ne jen symbol runy).
 | V4 co se ukázalo | co bylo zakryté a teď je vidět | „Některé se ukázaly.“ | vrak v písku · kámen pod drnem · díra ve střeše |
 | V5 co zůstalo | co drželo samo (kořeny), ne odměna | „…některé možná přežily … pevné kořeny.“ | skála · stará bříza · brambory pod zemí |
 | V6 jinak než předtím | postaru to nejde — ne slib, že bude líp | „…kdy už není možné pokračovat přesně tak jako předtím.“ | výstup z vedlejšího údolí · zavřená stará cesta |
-Kontrola: každá vrstva má citaci; žádná nepochází z Gemini ani z „moderních významů“; podoby nejsou všechny symbol (kroupy).
+Kontrola: každá vrstva má citaci z popisu; nápad odjinud (Gemini, moderní významy) se proti popisu ověří; podoby nejsou všechny symbol (kroupy).
 
 **Krok 2 — Sféry (děje mezi vrstvami).** Najdi v popisu místa, kde se něco **děje mezi dvěma a více vrstvami**. Každé takové místo je sféra;
 runa jich má, kolik popis dovolí. Ke každé zapiš: **název** · **děj** („V1 během chvíle změní V2“) · **citaci** · **situaci** obyčejnou řečí (co se
@@ -149,7 +150,7 @@ stane). Hádání runy z 25 jednořádků ne (táhne k symbolu).
 **Krok 10 — Owner.** Owner dává známku (A jen on). Odmítnuté jdou do `knihovna/stare/` s jeho slovy; z důvodu odmítnutí se může stát
 pravidlo — pak do tohoto souboru a do stroje.
 
-**Obráceně** (owner: „klidně to dělej obráceně“): začni jevištěm nebo slovy, napiš větu a zpětně ke každému slovu zapiš vrstvu a k ději sféru.
+**Obráceně** (dovoleno, kostra H56): začni jevištěm nebo slovy, napiš větu a zpětně ke každému slovu zapiš vrstvu a k ději sféru.
 Slovo bez vrstvy jde pryč; děj, který žádnou sféru nenese, není obraz runy. Kroky 6–10 stejně.
 
 **Kde obraz stojí ve čtení:** věta 1 = obraz · věta 2 = vnitřní kompas (vrstvy přeložené na lidský princip) · věta 3 = třecí bod (další vrstva

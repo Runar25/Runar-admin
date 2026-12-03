@@ -11,7 +11,9 @@
 //   - každé H citované v kostře existuje v historii i v rejstříku;
 //   - řádek oddílů 1–7 bez 🔶/❓ (= platí) cituje aspoň jedno H typu rozhodnutí/směr a žádné H typu otázka/pochybnost/přemýšlení/
 //     příklad/hodnocení;
-//   - přebité H (pole prekonano) smí stát jen na řádku, který cituje i to, co ho přebilo.
+//   - přebité H (pole prekonano) smí stát jen na řádku, který cituje i to, co ho přebilo;
+//   - v oddílech 1–7 žádná citace v uvozovkách „…“ delší než 10 slov — ownerova slova bydlí v historii, kostra říká vlastními slovy,
+//     co pravidlo znamená a proč (owner 2026-12-03: „pokud tam jsou moje slova čistě zapsaná bez pořádného popisu, je to pravděpodobně špatně“).
 // Životní cyklus: kostra nebo historie chybí → FAIL s důvodem (lab V4 existuje, soubory nemají zmizet tiše); řádek bez H se nehlídá
 // (jádro, odkazy na D a soubory); nové H v historii bez záznamu = FAIL.
 //   node scripts/verify_kostra_v4.js          kontrola
@@ -20,6 +22,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..')).replace(/\\/g, '/');
 const DIR = 'docs/eval/2026-11-26-v4-sfery/';
 const PLATNE_TYPY = ['rozhodnutí', 'směr'];
+const MAX_CITACE = 10;
 const TYPY = ['rozhodnutí', 'směr', 'otázka', 'pochybnost', 'přemýšlení', 'příklad', 'hodnocení'];
 
 function hVHistorii(hist) {
@@ -45,6 +48,10 @@ function zkontroluj(kostra, hist, rej) {
   if (i1 < 0 || i8 < 0) { v.push(K + ': chybí oddíl 1 nebo 8 — nejde rozlišit, co platí'); return v; }
   const pred = kostra.slice(0, i1).split('\n').length;
   kostra.slice(i1, i8).split('\n').forEach((radek, k) => {
+    for (const c of radek.match(/„[^“]*“/g) || []) {
+      const n = c.split(/\s+/).filter(Boolean).length;
+      if (n > MAX_CITACE) v.push(K + ':' + (pred + k) + '  citace o ' + n + ' slovech — napiš vlastními slovy, co znamená a proč platí; doslovné znění patří do historie');
+    }
     const cit = [...new Set(radek.match(/\bH\d+\b/g) || [])];
     if (!cit.length) return;
     const kde = K + ':' + (pred + k);
@@ -85,6 +92,7 @@ function test() {
   { const r = R(); r.zdroje.H1.typ = 'otázka'; utok('platný řádek jen s otázkou', dobra, hist, r); }
   utok('kostra bez oddílu 8', dobra.replace('## 8. O\n', ''), hist, rej);
   utok('historie bez oddílu 2', dobra, '# h\n', rej);
+  utok('dlouhá ownerova citace místo popisu', dobra.replace('- platí (H1)', '- platí (H1): owner „tohle je jako kostra, která nás má provázet celým systémem, já chtěl robustní návrh“'), hist, rej);
   if (sel.length) { console.log('FAIL scripts/verify_kostra_v4.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_kostra_v4 --test: ' + n + ' útoků chyceno, správná kostra prošla');
 }

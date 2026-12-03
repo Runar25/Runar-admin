@@ -259,6 +259,10 @@
   "H59": {
    "typ": "směr",
    "overeno": "owner potvrdil formulaci labu; souhlasí s H54, s rešerší proc-se-clovek-pozna.md (krásné místo je kulisa) a s RUNAR_DESIGN „Co má čtení v člověku vyvolat“ bod 2 (sušenka = čin s cenou); upřesňuje H58 (vzory prostředí nejsou hotové obrazy); obdoba D 2026-10-21 (5) Vegvísir „místo je jen prostředí“"
+  },
+  "H60": {
+   "typ": "směr",
+   "overeno": "souhlasí s pamětí ownerovo-slovo-neni-spec (verdikt zapsat srozumitelně, ne jeho slova; 2026-10-27) a s H58 (ověřit vše); platí pro kostru, system-obrazu.md a postup-obraz oddíl 5"
   }
  }
 }

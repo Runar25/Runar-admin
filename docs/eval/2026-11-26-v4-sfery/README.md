@@ -45,12 +45,12 @@ runa dne: [zdroj-gemini-runa-dne-architektura.md](konzultace/zdroj-gemini-runa-d
 [odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) · známkování: [zdroj-gemini-odpoved-9.md](konzultace/zdroj-gemini-odpoved-9.md) ·
 k T1, T2 a „you“: [zdroj-gemini-odpoved-10.md](konzultace/zdroj-gemini-odpoved-10.md) → [odpoved-10-rozbor.md](konzultace/odpoved-10-rozbor.md) · reakce: [zdroj-gemini-odpoved-11.md](konzultace/zdroj-gemini-odpoved-11.md).
 
-## Co dál
-1. ✅ Odpověď Gemini na kostru (kolo 3) uložena a rozebrána. Další kolo: opravit sféry proti ownerovým popisům (rozbor oddíl 8).
-2. Owner rozhodne otevřené otázky — **všechno, na co ještě neodpověděl, je v kostře oddíl 8a** (jediný sběrný seznam; owner 2026-11-28
-   *„vrátíme se ke všemu, na co jsem neodpověděl“*).
-3. Sféry pro prvních pět run → test: nese význam téhle runy (4M1) a sféry téže runy se neslévají (4M3) → owner schválí. Záměna s jinou
-   runou **není vada** (DECISIONS 2026-11-28 (1)); slepý test záměny 2026-11-27 ([test-zameny/](test-zameny/README.md)) je jen údaj.
-4. Runa dne Kenaz: věty ve tvaru obraz + význam, třetí osoba, islandsky od začátku, Greynir.
-5. Ukázka sfér v Kolekci run (owner: *„koukneme na to, jak to bude vypadat“*).
-6. Až bude single: Norny.
+## Co dál (stav 2026-12-03)
+1. Owner rozhodne otevřené věci — jediné místo je [kostra-v4.md](kostra-v4.md) oddíl 8 (dřív 8a); hlavně schválení sil a sfér Isa, Raidho,
+   Gebo, Hagalaz (8.37) a zdroj významu runy (8.38).
+2. Obrazy podle systému ([system-obrazu.md](system-obrazu.md) oddíl 7) pro schválené sféry: 1–3 na sféru, měřené proti ownerovým pochváleným
+   obrazům ([knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json)); ukázka Hagalaz hotová, citová váha u vlny malá.
+3. Test dramaturgie čtyř vět (věty 3 a 4 neověřené — kostra oddíl 5).
+4. Runa dne Kenaz: věty ve tvaru obraz + význam, třetí osoba, islandsky od začátku.
+5. Ukázka sfér v Kolekci run — napřed ukázka, pak rozhodnutí (kostra H9).
+6. Až bude single: spready.
