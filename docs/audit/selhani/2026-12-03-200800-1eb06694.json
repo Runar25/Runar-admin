@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-03 20:08:00",
+ "session": "1eb06694",
+ "lane": "CODE-read (Rúnar V4)",
+ "citace": "1. nedodrzis co mas v pamtei. neplati jen rpo tuhle udalost ale pro vsechno! jak to napravit? predej to TUNE tady resime neco jineho.",
+ "co": "Lab V4 zapsal do kostry ownerovu pochybnost a otázky jako pravidla a jeho příklady jevišť jako úplný seznam, přestože memory ownerovo-slovo-neni-spec (od 2026-09-12) říká opak; porušeno 2026-09-12, 09-27, 10-27 a 12-03 (doklady předávka V4 → CODE-tune 2026-12-03).",
+ "kde_bydlelo": "memory/ownerovo-slovo-neni-spec.md — bez nosiče: není v mapě pravidel ani v hooku, žádná kontrola (z 52 feedback pamětí je bez nosiče 30)",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "Úzce už hlídá scripts/verify_kostra_v4.js (typ ownerova bodu v kostře V4, commity 56a9030, 2af1554). Systémově: návrh CODE-tune ownerovi 2026-12-03 — spouště pravidel z paměti v chvíli činu + registr nosičů i pro paměť (čeká na schválení).",
+ "_co": "Doplnil CODE-tune 2026-12-03 ručně: hook runar-stiznost.py tuto stížnost minul (vzor „nedodrž…“ chyběl, opraveno v 63fc29a). Čas = čas ownerovy zprávy v přepisu."
+}
