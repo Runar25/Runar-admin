@@ -1,5 +1,5 @@
 {
- "_co": "Vrstvy (sféry) Isy — napřed jen Isa (owner 2026-12-03: „udělej napřed jen třeba Isu, ať vím, že to chápeš“) — PRVNÍ krok tvorby obrazu, obrazy na ně se skládají až potom (docs/postup-obraz.md oddíl 5 bod 7 a 10). Owner 2026-12-03: „v zásadě stále nechápeš, jak se má tvořit obraz a proč jsem tě navedl na to, že se má jako první udělat vrstva a pak na ni skládat obraz … Kenaz se sférami prošel takovou modifikací“. Vzor: Kenaz P22 (docs/eval/2026-12-01-kenaz-sfery/README.md §1: 3 sféry z ownerova popisu → obrazy, každý unese právě jednu sféru). Každá sféra: citace z ownerova popisu runy (RUNAR_POPISY_RUN.md, stroj ji tam hledá doslova) → mechanismus → lidská situace obyčejnou řečí se stínem → 3–4 role se vztahem. Obraz pak dostane hmotu (doména) se STEJNÝMI rolemi a každá role má ve větě slovo. Kontrola: node scripts/verify_obrazy_navrh.js. Obrazy na ně: obrazy-navrh.json. Stav: 🔶 čeká na ownera.",
+ "_co": "Vrstvy (sféry) Isy, Raidho, Geba a Hagalazu — napřed jen Isa (owner 2026-12-03: „udělej napřed jen třeba Isu, ať vím, že to chápeš“), pak ostatní tři (owner 2026-12-03 18:32 „1. ano“ na otázku, jestli je předělat po vrstvách stejně) — PRVNÍ krok tvorby obrazu, obrazy na ně se skládají až potom (docs/postup-obraz.md oddíl 5 bod 7 a 10). Owner 2026-12-03: „v zásadě stále nechápeš, jak se má tvořit obraz a proč jsem tě navedl na to, že se má jako první udělat vrstva a pak na ni skládat obraz … Kenaz se sférami prošel takovou modifikací“. Vzor: Kenaz P22 (docs/eval/2026-12-01-kenaz-sfery/README.md §1: 3 sféry z ownerova popisu → obrazy, každý unese právě jednu sféru). Každá sféra: citace z ownerova popisu runy (RUNAR_POPISY_RUN.md, stroj ji tam hledá doslova) → mechanismus → lidská situace obyčejnou řečí se stínem → 3–4 role se vztahem. Obraz pak dostane hmotu (doména) se STEJNÝMI rolemi a každá role má ve větě slovo. Kontrola: node scripts/verify_obrazy_navrh.js. Obrazy na ně: obrazy-navrh.json. Stav: 🔶 čeká na ownera.",
  "_mimo": "Sféry Gemini, které popis nenese (inventura-aspekty-sfery.md §2): Isa „Fragility & Thin Ice“, „Isolation & Preservation“ — v ownerově popisu Isy není křehkost ani samota; nepoužito. Katalog situací Gemini (konzultace P22) jen jako inspirace u situací, ne jako zdroj sféry.",
  "runy": {
   "Isa": {
@@ -87,6 +87,253 @@
      }
     ],
     "pozor": "jasnost se kryje se Sowilo a Kenaz S1 — u Isy ji nese zastavení okolí, ne světlo"
+   }
+  },
+  "Raidho": {
+   "S1": {
+    "nazev": "Rytmus se najde chůzí",
+    "citace": [
+     "Kroky se střídají. Jeden následuje druhý.",
+     "Některé věci můžeš naplánovat, ale rytmus cesty objevíš až tím, že po ní jdeš."
+    ],
+    "mechanismus": "tempo cesty nejde naplánovat; najde se samo, až když člověk jde",
+    "situace": "Člověk začne něco dělat a první kus jde ztěžka. Tempo nejde naplánovat dopředu — najde se samo, až když už jde.",
+    "stin": "čekat s vykročením, až bude rytmus jasný; nebo to vzdát po prvním těžkém kusu",
+    "role": [
+     {
+      "role": "začátek",
+      "vztah": "kroky ještě bez rytmu, jde to ztěžka"
+     },
+     {
+      "role": "cesta",
+      "vztah": "dělá se chůzí, ne plánem"
+     },
+     {
+      "role": "rytmus",
+      "vztah": "najde se sám, nejde naplánovat"
+     }
+    ],
+    "pozor": "pohled zpět („teprve zpětně je vidět, že vytvořily cestu“) slepý soudce 2× četl jako Jera (odměna trpělivosti) a stopy jako pohlednici — proto vrstva stojí na rytmu, ne na ohlédnutí"
+   },
+   "S2": {
+    "nazev": "Stačí další krok",
+    "citace": [
+     "Možná právě teď není potřeba vidět celou cestu.",
+     "Stačí si všimnout, kde stojíš a jaký je tvůj další krok."
+    ],
+    "mechanismus": "celá cesta vidět být nemusí; jistý je jen nejbližší krok",
+    "situace": "Člověk je uprostřed něčeho, konec nevidí, a přesto ví, co je nejbližší krok.",
+    "stin": "čekat, až bude vidět celá cesta, znamená stát; jít, aniž by si všiml, kde stojí, znamená bloudit",
+    "role": [
+     {
+      "role": "místo, kde stojí",
+      "vztah": "jediná jistá věc"
+     },
+     {
+      "role": "nejbližší krok",
+      "vztah": "to, co je vidět"
+     },
+     {
+      "role": "zbytek cesty",
+      "vztah": "to, co vidět není a vidět nemusí"
+     }
+    ],
+    "pozor": "skryté táhne k Perth (soudce: vrchol schovaný za hřebenem → Perth), těžkost k Nauthiz (strmé stoupání → Nauthiz); obraz nesmí znít jako rada „nekoukej na konec“"
+   },
+   "S3": {
+    "nazev": "Kam ta cesta vede",
+    "citace": [
+     "odpovídá způsob, kterým jdeš, tomu, kam skutečně směřuješ?",
+     "nebo jen pokračuješ v cestě, kterou jsi už jednou začal?"
+    ],
+    "mechanismus": "cesta, která se jde dlouho, se v jednu chvíli porovná s cílem",
+    "situace": "Člověk jde dál něčím, co kdysi začal, a v jednu chvíli porovná, kam to vede, s tím, kam chtěl dojít.",
+    "stin": "pokračovat jen proto, že už se jde; nebo vidět ztracený směr v každé zatáčce, i když cesta drží",
+    "role": [
+     {
+      "role": "cíl",
+      "vztah": "kam chtěl dojít"
+     },
+     {
+      "role": "stezka pod nohama",
+      "vztah": "kudy skutečně jde — už dlouho"
+     },
+     {
+      "role": "odchylka",
+      "vztah": "kam stezka vede místo cíle"
+     },
+     {
+      "role": "chvíle porovnání",
+      "vztah": "kdy se obojí položí vedle sebe"
+     }
+    ],
+    "pozor": "cesty-25-run: nesmí znít jako výzva otočit; popis se jen ptá"
+   }
+  },
+  "Gebo": {
+   "S1": {
+    "nazev": "Dát",
+    "citace": [
+     "Dar má smysl právě proto, že něco opouští tvoji ruku.",
+     "Možná je to čas. Možná důvěra, pozornost, práce nebo část sebe sama."
+    ],
+    "mechanismus": "dar je dar, protože něco svého opustí ruku dárce",
+    "situace": "Člověk dá druhému něco svého — teplo, čas, práci — a sám to pak nemá.",
+    "stin": "kdo dává a tiše počítá, udělá z daru dluh; kdo nedá nic, mezi dvěma nic nevznikne",
+    "role": [
+     {
+      "role": "dárce",
+      "vztah": "ten, komu věc patřila"
+     },
+     {
+      "role": "co opouští ruku",
+      "vztah": "jeho vlastní, má pro něj cenu"
+     },
+     {
+      "role": "příjemce",
+      "vztah": "druhá strana"
+     }
+    ],
+    "pozor": "T3, T4, T4b: Gebo sklouzává k obchodu — v obraze žádné pořadí ani počítání; velká oběť táhne k Tiwaz (bunda a „walks on shivering“ → Tiwaz)"
+   },
+   "S2": {
+    "nazev": "Přijmout",
+    "citace": [
+     "A stejně tak můžeš něco přijmout, aniž bys hned věděl, co s tím uděláš.",
+     "co dokážeš přijmout, aniž bys za to musel okamžitě něco vracet?",
+     "Gebo proto není obchod."
+    ],
+    "mechanismus": "dar se dá přijmout, aniž by se hned splácel",
+    "situace": "Člověk, který nerad bere, dostane pomoc, o kterou nežádal — a přijme ji, aniž by ji hned splácel.",
+    "stin": "kdo hned splácí, mění dar na obchod; kdo neumí přijmout, nenechá druhého dát",
+    "role": [
+     {
+      "role": "příjemce",
+      "vztah": "ten, kdo nerad bere"
+     },
+     {
+      "role": "dar",
+      "vztah": "přišel bez žádosti"
+     },
+     {
+      "role": "přijetí",
+      "vztah": "vezme si, nic hned nesplácí"
+     }
+    ],
+    "pozor": "vrácení čehokoli (hrnec „with thanks“) soudce čte jako splácení — opak vrstvy"
+   },
+   "S3": {
+    "nazev": "Prostor, který patří oběma",
+    "citace": [
+     "Dvě síly se setkají a na chvíli mezi nimi vznikne prostor, který patří oběma.",
+     "Něco, co nejde vlastnit.",
+     "Skutečný dar není dar, pokud je vynucený."
+    ],
+    "mechanismus": "co vznikne mezi dvěma, patří oběma a drží, dokud si to nikdo nepřitáhne",
+    "situace": "Dva lidé spolu něco sdílejí a to, co mezi nimi vznikne, nepatří ani jednomu. Drží, dokud si to ani jeden nepřitáhne k sobě.",
+    "stin": "jakmile jeden začne vlastnit nebo vymáhat, společné zmizí; když jeden musí platit za to, že smí zůstat, není to výměna",
+    "role": [
+     {
+      "role": "dvě strany",
+      "vztah": "dva, ani jeden navrch"
+     },
+     {
+      "role": "společná věc",
+      "vztah": "patří oběma, nejde vlastnit"
+     },
+     {
+      "role": "nikdo netáhne k sobě",
+      "vztah": "každý kus dá, nic se nevynucuje"
+     }
+    ],
+    "pozor": "útulná scéna (přikrývka) soudce čte jako Wunjo a pohlednici; cesty-25-run cesta 3 („ukonči výměnu“) je nejblíž vztahové radě"
+   }
+  },
+  "Hagalaz": {
+   "S1": {
+    "nazev": "Narušení, které nepřišlo na zavolání",
+    "citace": [
+     "Ledové zrno dopadne na krajinu a během několika okamžiků změní něco, co ještě před chvílí vypadalo pevně.",
+     "Je to narušení, které nepřišlo na zavolání.",
+     "Je to síla, kterou člověk nemůže řídit.",
+     "Hagalaz ale není trest."
+    ],
+    "mechanismus": "síla zvenčí během chvíle změní, s čím se počítalo; nikoho netrestá",
+    "situace": "Něco, s čím člověk počítal, se během chvíle změní zvenčí — bez varování a bez jeho viny.",
+    "stin": "hledat v tom trest nebo vinu; snažit se zastavit, co zastavit nejde",
+    "role": [
+     {
+      "role": "síla zvenčí",
+      "vztah": "nikdo ji neřídí a nikdo ji nezavolal"
+     },
+     {
+      "role": "co vypadalo pevně",
+      "vztah": "na co se člověk spoléhal"
+     },
+     {
+      "role": "krátká chvíle",
+      "vztah": "stane se to během okamžiků"
+     },
+     {
+      "role": "bez výběru",
+      "vztah": "zasáhne všechno stejně, nikoho netrestá"
+     }
+    ],
+    "pozor": "těžká runa: bez útěchy (owner 2026-07-17) a bez viny („whatever stood too near“ vinu podsouvá)"
+   },
+   "S2": {
+    "nazev": "Po bouři: co je pryč, co se ukázalo, co stojí",
+    "citace": [
+     "Když bouře odejde, krajina není stejná. Některé věci jsou pryč. Některé se ukázaly. A některé možná přežily právě proto, že měly skutečně pevné kořeny.",
+     "Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?"
+    ],
+    "mechanismus": "po bouři je vidět, co je pryč, co se ukázalo a co stojí",
+    "situace": "Když je po všem, člověk obchází, co bylo, a vidí, co je pryč, co se ukázalo a co stojí dál.",
+    "stin": "útěcha, že všechno bylo k dobru; nebo vidět jen to, co je pryč",
+    "role": [
+     {
+      "role": "co je pryč",
+      "vztah": "ztráta, beze slova o smyslu"
+     },
+     {
+      "role": "co se ukázalo",
+      "vztah": "bylo zakryté, teď je vidět"
+     },
+     {
+      "role": "co stojí",
+      "vztah": "drželo samo — kořeny"
+     },
+     {
+      "role": "pohled po bouři",
+      "vztah": "chvíle, kdy je to vidět"
+     }
+    ],
+    "pozor": "hranice útěchy: owner 2026-12-03 „mě je jedno, jak to bude. Klidně vytvoř první obraz … dynamiku v podobě vrstev“ → obraz jen ukazuje, co je pryč, co se ukázalo a co stojí, beze slova o smyslu. Padly: plot na shnilém sloupku + stará bříza → Eihwaz; + kamenná zeď → Othila, „lies flat on its rotten post“ fyzikálně divné. Co stojí, táhne k vytrvalosti a základu — proto kroupy v obraze napřed a co stojí je nenápadné (brambory pod zemí)"
+   },
+   "S3": {
+    "nazev": "Postaru to už nejde",
+    "citace": [
+     "Spíš ukazuje na okamžik, kdy už není možné pokračovat přesně tak jako předtím.",
+     "Hagalaz tedy neříká, že všechno musí být zničeno."
+    ],
+    "mechanismus": "po události přestane platit dřívější cesta",
+    "situace": "Po události už nejde dělat věci postaru — to, co dřív drželo nebo vedlo, tam není.",
+    "stin": "postavit přesně to samé znovu, jako by se nic nestalo; nebo vidět jen zkázu, i když nezmizelo všechno",
+    "role": [
+     {
+      "role": "dřívější pořádek",
+      "vztah": "co vedlo a drželo"
+     },
+     {
+      "role": "zlom",
+      "vztah": "síla zvenčí, která ho ukončila"
+     },
+     {
+      "role": "postaru to nejde",
+      "vztah": "stará cesta je zavřená"
+     }
+    ],
+    "pozor": "cesta a objížďka táhnou k Raidho („the walk now goes another way“ → Raidho) — obraz končí zavřenou starou cestou, ne novou trasou; „pod ledem může být něco, co čekalo na změnu“ obraz nenese (útěcha by hrozila)"
    }
   }
  }

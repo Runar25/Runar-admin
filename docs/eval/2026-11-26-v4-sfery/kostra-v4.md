@@ -105,7 +105,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 **Směr ownera 2026-12-03** (CODE 19d97179 18:10 a tahle session; ověřeno `najdi_v_konverzacich.js --kdo owner`):
 50. **Napřed vrstva, pak na ni obraz** (*„stále nechápeš, jak se má tvořit obraz … jako první udělat vrstva a pak na ni skládat obraz“* ·
     *„udělej napřed jen třeba Isu, ať vím, že to chápeš“*). Isa: [knihovna/vrstvy.json](knihovna/vrstvy.json) → [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json)
-    (78e1a2b); postup-obraz oddíl 5 bod 10. Raidho, Gebo, Hagalaz čekají na ownerovo ano.
+    (78e1a2b); postup-obraz oddíl 5 bod 10. Raidho, Gebo, Hagalaz owner 18:32 *„1. ano“* → tytéž soubory (8 obrazů; Hagalaz S2 viz 55).
 51. **Nejsilnější obrazy = typický zážitek, člověk je jeho součástí** (*„člověk se musí cítit být součástí obrazu. Nepůjde to vždy na 100 %,
     ale určitě pro nejsilnější obrazy to dokážeme. Otevřený oheň v krbu, chůze po pláži, výšlap na kopec nebo horu, cesta lesem — to všechno
     jsou jasně typické obrazy, které naprostá většina lidí zažila“*). **Napřed 1–3 nejlepší obrazy na sféru** jako základ (*„proto jedeme
@@ -119,6 +119,12 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 53. **Věty 2–4 přepsat** (k Kenaz v5.32: *„je otázka, jestli jsme schopni změnit znění 2, 3 a 4 věty. 4. věta nedělá dobrotu, chce to lepší
     formu. Mě se u druhé věty zatím asi líbí to, že vysvětlí, co se skrývá v obrazu, místo toho, aby prodlužovalo obraz do nekonečna. 3. věta
     teď už nevím, co má dělat a co dělá teď“*). Doklady: hlášení VD31, VD18, VD29, VD32 (518be03).
+54. **Obraz, ve kterém se člověk pozná — ne pohlednice** (18:32: *„ty obrazy akorát lépe popsané jsou zajímavým prožitkem, ke kterým si lidé
+    rádi obrazí, když chtějí mít hezké myšlenky. My potřebujeme obrazy, ve kterých se lidé uvidí. Najdi, proč tomu tak je, nebo není.“*).
+    Slepý soudce u obrazu měří SÁM SE VIDÍ 1–5 a POHLEDNICE (knihovna/obrazy-navrh.json `_sam_se_vidi`); proč — zjišťuje Runar-read.
+55. **Dynamika vrstev v obraze** (k vrstvám a obrazům: *„mě je jedno, jak to bude. Klidně vytvoř první obraz, ale prostě v nich chci mít tu
+    dynamiku v podobě vrstev tak, aby to zapadalo do sfér“*). Obraz nese pohyb mezi rolemi vrstvy (co bylo → co se stane → co zůstane),
+    ne jen stav; Hagalaz S2 se tvoří i bez rozhodnuté hranice útěchy.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -276,12 +282,12 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 20 | **Kenaz zápalka při výpadku proudu** — patří do Current (zatím ne, 2.4)? (Hagalaz výpadek a Isa hodiny owner nechal, 2.40) | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
 | 25 | **Věta 2 = D1 (definice runy jako ve v2)?** D3 nebrat; D2 až se schválenými sférami | [t3/README.md](t3/README.md) | ✅ owner 2026-12-01 *„1. ano“* → 2.44 |
 | 26 | **Raidho stezka kolem lávy: B6 (dvě rozuzlení) nelosovat?** Model si 3× vymyslel, že přes lávu se dojde dřív | t3/README.md, t2/README.md | ✅ owner 2026-12-01 *„2. ano“* → 2.45 |
-| 29 | **Hagalaz: je „co po tom zůstane“ kánon, nebo útěcha?** Sol utěšuje ~17 z 19 při každém tvaru konce (CODE-tune); soudce J5 v labu počítá „what survives“ jako útěchu — odpověď mění i soudce V4 | RUNAR_BACKLOG „Vady v2 z labu V4“, t1/README.md | owner 2026-12-02 *„to nevím. zjisti, jak to je!“* → zjištěno: ownerův popis (RUNAR_POPISY_RUN.md) má „co po tom zůstane“ jako **otevřenou otázku** a *„některé možná přežily … pevné kořeny“* (kánon); pravidlo ownera 2026-07-17: těžké runy *„konec bez měkké útěchy“*; 2026-12-01 *„otestujem bez útěchy“* → produkce v5.26 + v5.28 (DECISIONS 2026-12-01 (4), 2026-12-02 (3)); **produkčních čtení Hagalazu od té doby 0** → test ještě neběžel. Rozpor labu: soudce J5 počítá „what survives is the strong part“ jako útěchu — to je věta z popisu |
+| 29 | **Hagalaz: je „co po tom zůstane“ kánon, nebo útěcha?** Sol utěšuje ~17 z 19 při každém tvaru konce (CODE-tune); soudce J5 v labu počítá „what survives“ jako útěchu — odpověď mění i soudce V4 | RUNAR_BACKLOG „Vady v2 z labu V4“, t1/README.md | owner 2026-12-02 *„to nevím. zjisti, jak to je!“* → zjištěno: ownerův popis (RUNAR_POPISY_RUN.md) má „co po tom zůstane“ jako **otevřenou otázku** a *„některé možná přežily … pevné kořeny“* (kánon); pravidlo ownera 2026-07-17: těžké runy *„konec bez měkké útěchy“*; 2026-12-01 *„otestujem bez útěchy“* → produkce v5.26 + v5.28 (DECISIONS 2026-12-01 (4), 2026-12-02 (3)); **produkčních čtení Hagalazu od té doby 0** → test ještě neběžel. **2026-12-03:** owner *„mě je jedno, jak to bude. Klidně vytvoř první obraz“* → obraz Hagalaz S2 bez slova o smyslu (2.55); otázka útěchy u čtení (sol) dál otevřená. Rozpor labu: soudce J5 počítá „what survives is the strong part“ jako útěchu — to je věta z popisu |
 | 27 | **Emoce před tahem = jen sada tvarů konce, bez řádku tónu?** (T4: řádek tónu 0 měřitelného účinku; řadu nese konec) — napřed obrácená páka | [t4/README.md](t4/README.md) | bez odpovědi |
 | 28 | **Slepé řazení T4 ownerem** — 24 čtení bez označení řady | t4/slepe-razeni.md | owner 2026-12-02 odpověděl k obrazům (2.49), řazení nedělal; list zůstává k dispozici |
 | 30 | **Konce: J jen J3 a J4; J1 a J2 přepsat? B6 (dva lidé) u Hagalazu nelosovat?** (T4b: „It might be met“ 5/5, „In a person's days“ 4/4; útěcha ve 2 ze 4 B6 u Hagalazu) | [t4b/README.md](t4b/README.md) | bez odpovědi |
 | 31 | **Emoce: ke tvaru konce přidat větu směru po vzoru Gemini (tíží / napíná / otvírá / nejistota) a změřit tvrzení a radu proti T4b?** | [konzultace/zdroj-gemini-odpoved-14.md](konzultace/zdroj-gemini-odpoved-14.md) | bez odpovědi |
-| 32 | **Knihovna: návrh přepracování obrazů Raidho, Gebo, Hagalaz, Isa** (16 návrhů, 4 vyřadit) — schválit, nebo upravit? | [knihovna/navrh-prepracovani.md](knihovna/navrh-prepracovani.md) | bez odpovědi |
+| 32 | **Knihovna: návrh přepracování obrazů Raidho, Gebo, Hagalaz, Isa** (16 návrhů, 4 vyřadit) — schválit, nebo upravit? | [knihovna/navrh-prepracovani.md](knihovna/navrh-prepracovani.md) | ⛔ neplatí — obrácený postup (owner 2026-12-03); nahrazeno vrstvami a obrazy → 2.50, 2.54, 2.55 |
 | 24 | **„You“ jako pozorovatel ve scéně** (ne hodnocený čtenář) — zkusit jako variantu vedle třetí osoby? (2.27 „zkusíme bez you“) | odpoved-10-rozbor.md 1.6, 2.1 | owner 2026-12-01 *„3. ano, pusť T4“* → až po T4 (2.46) |
 | 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
