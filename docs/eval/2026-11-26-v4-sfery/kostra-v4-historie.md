@@ -149,6 +149,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     to dobrý nápad. To, že to jiná session nenašla a ty jsi to nezkontroloval, je největší chyba. Všechno, co dostaneš od někoho, musíš
     zkontrolovat. I ode mě. 4. ty „obrazy“, co jsem napsal, jsou měřítko pro to, co já nazývám obraz, který v člověku vytvoří dojem, že je
     v obraze, protože to funguje u mě. Pokud je můžeme použít pro nějaké runy, můžeme na ně vytvořit obrazy.“*
+59. **Vzor citu a vzory prostředí** (2026-12-03 večer; lab vysvětlil vlastními slovy, owner potvrdil *„ano, tak to zapiš“*):
+    dva druhy ownerových vzorů měří dvě různé věci: **vzor citu** (kluk posune poslední sušenku sestře — malý čin, který něco stojí;
+    člověk tu chvíli zná ze svého života a něco v něm pohne) říká, jakou váhu má obraz mít; **vzory prostředí** (chůze po pláži, výšlap,
+    cesta lesem, oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz
+    pro sféru vznikne, až se do takového prostředí dostanou vrstvy runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

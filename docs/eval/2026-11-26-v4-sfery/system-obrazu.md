@@ -30,9 +30,10 @@ vymyslet obraz … musíš brát v potaz všechny ovlivňující faktory, ne jen
 - **Slovo** — konkrétní podoba vrstvy v jedné scéně. Owner 2026-12-03: *„pokud máme sféru, víme, co by měla dělat, a hledáme pro ni slova“*.
 - **Jeviště** — zážitek, který zná skoro každý, vždy z jedné z **pěti domén** (Land, Craft, Hearth, Wayfaring, Body — D 2026-12-02 (5)).
   Seznam se rozšiřuje systematicky po doménách (brod přes řeku, loď na vlnách, dílenský stůl, práh dveří, dech v mrazu …), aby se pro 25 run
-  neopakovala pořád pláž a výšlap. Ownerovy vzory (oheň v krbu, chůze po pláži, výšlap, cesta lesem, dva u ohně na pláži) jsou **měřítko
-  obrazu, ve kterém má člověk dojem, že je v obraze** — a kde se k runě hodí, vytvoří se na ně obraz (owner 2026-12-03, kostra H58); hranice
-  seznamu to nejsou. Krásné místo je jen kulisa — obraz je, **co se na něm stane** (rešerše
+  neopakovala pořád pláž a výšlap. Ownerovy vzory jsou dvojí (kostra H58, H59): dva druhy ownerových vzorů měří dvě různé věci: **vzor citu** (kluk posune poslední sušenku sestře — malý čin, který něco stojí;
+  člověk tu chvíli zná ze svého života a něco v něm pohne) říká, jakou váhu má obraz mít; **vzory prostředí** (chůze po pláži, výšlap,
+  cesta lesem, oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz
+  pro sféru vznikne, až se do takového prostředí dostanou vrstvy runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Seznam jevišť tím nekončí. Krásné místo je jen kulisa — obraz je, **co se na něm stane** (rešerše
   [proc-se-clovek-pozna.md](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md)).
 - **Obraz** — jeviště + slova + děj sféry v jedné větě (≤ 16 slov). Každé plnovýznamové slovo nese vrstvu nebo jeviště.
 
@@ -118,8 +119,8 @@ Kontrola: dvě sféry téže runy nemají stejný děj; situace bez terapeutick�
 Kontrola: hmatatelné a nadčasové (žádná moderní technika); pravdivé na Islandu; jednotky metrické. Příklad S1: V1 = vlna, V2 = boty a deka.
 
 **Krok 4 — Jeviště.** Vyber zážitek, ve kterém ta slova přirozeně jsou, z jedné z pěti domén (Land · Craft · Hearth · Wayfaring · Body).
-Ownerovy vzory (oheň v krbu, chůze po pláži, výšlap, cesta lesem) jsou měřítko — obraz, ve kterém má člověk dojem, že je v něm; kde se k runě
-hodí, použij přímo je. Jeviště je kulisa: **na jevišti se musí stát děj sféry**. Příklad S1: vlna → pláž (Land).
+Vzory prostředí (pláž, výšlap, les, krb) jsou jen prostředí: kde se k runě hodí, použij je a dostaň do nich vrstvy runy. Jeviště je kulisa:
+**na jevišti se musí stát děj sféry** a mít citovou váhu jako vzor citu (sušenka sestře). Příklad S1: vlna → pláž (Land).
 
 **Krok 5 — Věta obrazu.** Jeviště + slova + děj sféry v jedné větě: přítomný čas, jeden děj, nejvýš 16 slov. Každé plnovýznamové slovo nese
 vrstvu nebo jeviště (co nenese nic, jde pryč). Osoba jen, když bez ní děj není (seeker: v ději · pozorovatel · jen čtenář).
@@ -134,7 +135,8 @@ Příklad S1: *„On the beach one wave runs far past the rest and takes the sho
 **Krok 6 — Islandsky.** Napsat islandsky, ne přeložit; GreynirCorrect; vazby v korpusu (Risamálheild), počty zapsat u obrazu, nula = přepsat
 nebo přiznat. Příklad: *„Á ströndinni nær ein aldan miklu lengra en hinar og tekur skóna og teppið.“*
 
-**Krok 7 — Posouzení.** Soudce (subagent bez kontextu) runu **zná** a dostane ownerův popis, sféry a ownerovy silné i odmítnuté vzory.
+**Krok 7 — Posouzení.** Soudce (subagent bez kontextu) runu **zná** a dostane ownerův popis, sféry a ownerovy silné i odmítnuté vzory
+(pochválené: [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json); odmítnuté: `knihovna/stare/`, krok43 oddíl 1).
 Otázky: nese tuhle sféru, a jen ji? · nese význam runy podle popisu (ne jen slovo „kroupy“)? · pravda na Islandu? · ownerova škála
 silný/střední/slabý? · útěcha nebo rada? · pět znaků (všední chvíle · čin s cenou · dvě síly nebo zadrhnutí · lidský stav přes fyziku · co se
 stane). Hádání runy z 25 jednořádků ne (táhne k symbolu).

@@ -8,7 +8,8 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
 
 ## 1. Než obraz napíšu
 1. **Co už owner o obrazech té runy řekl** — `node scripts/utils/uz_vime.js <runa> obraz` a
-   `docs/eval/2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md` oddíl 1 (co chválil, co odmítl a proč). Pochválený obraz se
+   `docs/eval/2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md` oddíl 1 (co chválil, co odmítl a proč); **všechny pochválené obrazy na jednom
+   místě:** `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` (od 2026-12-03, s druhem a ověřenou citací). Pochválený obraz se
    nepřepisuje, odmítnutý se nevrací.
 2. **Mechanismus runy jednou větou se slovesem:** co se v té stránce runy stane a mezi kým. Zdrojem je ownerův popis runy
    (`RUNAR_POPISY_RUN.md`); obraz ale není přepis jedné jeho věty do krajiny.

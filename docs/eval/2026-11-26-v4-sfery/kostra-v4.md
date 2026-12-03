@@ -56,8 +56,10 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
   hlídá `scripts/verify_obrazy_navrh.js`.
 - **Sféry:** runa jich má, kolik dovolí (H3); sféra je směr z napětí runy a podnět k zvědavosti (H12); zdroj = ownerův popis runy; záměna
   s jinou runou není vada (H32, D 2026-11-28 (1)); Kenaz bez vředu (H8).
-- **Ownerovy vzory** (oheň v krbu, chůze po pláži, výšlap, cesta lesem) jsou měřítko obrazu, ve kterém má člověk dojem, že je v obraze;
-  kde se k runě hodí, vytvoří se na ně obraz (H58).
+- **Ownerovy vzory — dva druhy** (H58, H59): dva druhy ownerových vzorů měří dvě různé věci: **vzor citu** (kluk posune poslední sušenku sestře — malý čin, který něco stojí;
+  člověk tu chvíli zná ze svého života a něco v něm pohne) říká, jakou váhu má obraz mít; **vzory prostředí** (chůze po pláži, výšlap,
+  cesta lesem, oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz
+  pro sféru vznikne, až se do takového prostředí dostanou vrstvy runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Kde se prostředí k runě hodí, obraz vznikne v něm.
 - **Obraz:** úplně nový, rozmanitý (H2); dodáváme ho my, model ho jen upravuje (H14, H23); typický zážitek, ve kterém se člověk pozná, ne
   pohlednice (H51, H54); **1–3 nejsilnější obrazy na sféru** jako základ (H51); každé slovo má význam (owner 2026-12-02); pět domén, moderní
   zatím ne (D 2026-12-02 (5)); roční období stranou (H38); atmosféra = lidský prožitek (postup-obraz 5.9).

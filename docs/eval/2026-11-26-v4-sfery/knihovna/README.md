@@ -25,6 +25,8 @@ jen zapsané v chatu. Mít to přímo u zdroje. Platí i pro ostatní vstupy …
   `prehled.md` (seřazený podle platné známky).
 - `node docs/eval/2026-11-26-v4-sfery/knihovna/znamky.js dej <id> <A|B|C|D|X|?> --kdo owner --proc "<ownerova slova>"` — připíše známku
   do historie. **Ownerovu známku z chatu zapisuje lab hned v témže tahu** (paměť znamky-u-zdroje).
+- `pochvalene-obrazy.json` — **jediný rejstřík obrazů, které owner chválil** (druh: cit · prostředí · fyzický zákon · všední věc …; citace ownera
+  ověřená v přepisu; co přebilo novější slovo; co je nejasné).
 - `sfery-vrstvy.json` — vrstvy a sféry run, seznam jevišť; `obrazy-navrh.json` — obrazy podle systému ([../system-obrazu.md](../system-obrazu.md)),
   kontrola `node scripts/verify_obrazy_navrh.js`. `stare/` — odmítnuté a neplatné návrhy jen jako záznam (s ownerovými slovy).
 - Další druhy vstupů (sféry, druhy pokračování, cesty definiční věty, tvary konce, věty runy dne) dostanou vlastní soubor se **stejným tvarem**
