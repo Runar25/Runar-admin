@@ -14053,3 +14053,14 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Golden 40/40 beze změny. Důvod, proč ✦ ve spreadu vadila, owner neuvedl — návrat jen s ním (§21).
 - **Nasazeno 2026-12-03** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v119 = v5.33; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): žádný — doc o spreadech myšlenku ✦ nezmiňuje (ověřeno grepem).
+
+## 2026-12-03 (3) — P22: ke Kenazu dva obrazy „místo s událostí“ vedle dnešních (v5.34-kenaz-events)
+
+- **Rozhodl:** owner 2026-12-03 (session CODE-read) *„1. ano“* na srovnání „jen místo“ × „místo s událostí“; návrh CODE-read
+  (`docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json`, `K-S1-host-ud`, `K-S3-mokre-ud`; brána run Kenaz 3/3 a 2/3); zapsal CODE-tune.
+- **Co:** S1 *„Setting out the best cup for a guest, you see the crack by candlelight.“* · S3 *„The log you add is still wet, and the fire
+  hisses and smokes before it catches.“* Nic nevypnuto — Kenaz losuje z osmi (3× S1, 2× S2, 3× S3). Sféra řídí úhel, konec a ✦ i u nich
+  (2026-12-02 (8)); ve volbě obrazu u admina je pozná text. Id se s žádným obrazem Kenazu nekříží (assert v patchi). IS Greynir čisté,
+  golden 8/40 jen řádek obrazu.
+- **Otevřené po testu (CODE-read):** oba obrazy mají seekera v ději; sada úhlů S1 [0,1,4] úhel [6] „seeker inside“ nemá — sady se nemění.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
