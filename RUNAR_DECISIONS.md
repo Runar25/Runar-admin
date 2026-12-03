@@ -14077,3 +14077,22 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (zůstala ve slotu zprávy po zablokovaném pokusu; obsah = obraz S2, verze, golden). Pushnuto — historie sdílené větve se nepřepisuje.
 - **Nasazeno 2026-12-03** (zmocnění 2026-12-03 (1)): `claude-proxy` v121 = v5.35; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): žádný — stav testu P22 vede lab CODE-read.
+
+## 2026-12-03 (5) — Pořádek pravidel změřen; úklid kořene a ztišení šumu hooků (první krok)
+
+- **Rozhodl:** owner 2026-12-03 *„jak dobře jsou všechna pravidla, paměť a další pomocné soubory organizované? čekám tam chaos.“* →
+  *„13. ano 14. ano“* (13 = připravit plán sloučení pravidel do jednoho domova spolu se spoušťmi pravidel z paměti; 14 = začít ztišením
+  šumu a úklidem). Provedl CODE-tune.
+- **Změřeno:** tvar v pořádku — 391 živých docs bez mrtvého odkazu, z 322 ownerových citací v kánonu jen 1 na dvou místech, index paměti
+  62/62, kontroly zelené. Nepořádek je v množství a rozptylu: pravidla bydlí nejméně na sedmi místech (CLAUDE.md 196 ř., working-style 180,
+  52 feedback pamětí 1 696, pravidla-duvody 421, postup obrazu 93, KOSTRA 383, RUNAR_DESIGN „Slova“), 30 z 52 pamětí bez nosiče, `docs`
+  1 773 souborů / 98 labů, DECISIONS 791 záznamů (48 za 7 dní).
+- **Šum hooků** (`scripts/utils/sum_hooku.py`, všechny přepisy od 2026-11-01): „podobná místa v kánonu“ 116 zarážek, po 60 zápis zopakován
+  beze změny, 27 vedlo ke změně; síla shody (3–6 slov) ani záznam téhož dne užitečné od planých neoddělily; zásahy jen do BACKLOGu 11 —
+  10 beze změny, 0 změněno. Pasti v příkazech (44), hlídač API (5) a „napřed si přečti“ (22, z toho 14 přečetl a pokračoval) zabírají.
+- **Co:** (a) „podobná místa“ už neukazují BACKLOG (`pravidla_pri_dotyku.py`, samotest 67, případ 66 obrácenou pákou FAIL); zbytek kontroly
+  zůstává — nemám rozlišovač, který by plané oddělil. (b) Úklid kořene: pryč stará kopie `golden_dump.js` (nic ji nevolá) a mrtvé
+  `is-grammar-qa.py` (70ae232). Nechány: `scripts/paka.js` (funguje, jen o něm nikdo neví), `scripts/utils/vypadky_sim.js` (nástroj
+  z DECISIONS 2026-10-22 (9)), `_savepng.js` / `_savestate.js` (nástroje CODE-tree). 37 nepropojených dokumentů leží v labech — historie, beze změny.
+- **Dál:** plán „jeden domov pro pravidla“ (bod 13) se spoušťmi pravidel z paměti — napřed ownerovi.
+- Affected doc(s): žádný — stav vlastní kód a nástroj `sum_hooku.py`.
