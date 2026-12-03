@@ -240,7 +240,13 @@ const vlastni = Object.keys(MAPA).filter((s) => !MAPA[s].slouceno);
 const plne = vlastni.filter((s) => (MAPA[s].drzi || []).length && !MAPA[s].castecne).length;
 const cast = vlastni.filter((s) => (MAPA[s].drzi || []).length && MAPA[s].castecne).length;
 const nic = vlastni.filter((s) => !(MAPA[s].drzi || []).length).length;
-const vMape = new Set([].concat(...JSON.parse(fs.readFileSync(path.join(R, 'scripts/utils/pravidla_mapa.json'), 'utf8')).oblasti.map((o) => o.pamet || [])));
+// 2026-12-03 (CODE-tune, owner „pokračuj s převodem mapy do hlaviček pamětí“): seznamy `pamet` z mapy převedeny do hlaviček pamětí
+// (spoust_soubor / spoust_obsah). Mapa je dál nést nesmí — jinak by spoušť měla dvě místa a rozešla se (§20).
+const mapaOblasti = JSON.parse(fs.readFileSync(path.join(R, 'scripts/utils/pravidla_mapa.json'), 'utf8')).oblasti;
+const vMape = new Set();
+mapaOblasti.filter((o) => (o.pamet || []).length).forEach((o) => console.log('FAIL  mapa pravidel: oblast „' + o.oblast + '“ nese klíč pamet ('
+  + o.pamet.join(', ') + ') — spoušť paměti patří do její hlavičky (spoust_soubor / spoust_obsah), ne do mapy'));
+if (mapaOblasti.some((o) => (o.pamet || []).length)) process.exit(1);
 const pameti = nactiPamet();
 const vadyPam = overPamet(pameti, vMape, jeSouborRepo, claude);
 vadyPam.forEach((v) => console.log('FAIL  ' + v));
