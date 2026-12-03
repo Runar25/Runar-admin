@@ -46,7 +46,7 @@ Příklady (návrhy na ukázku, neověřené islandsky, neprošly postupem): les
 kterému jdeš, se ukáže jako falešný a skutečný je až za ním · pláž — příliv už zakryl kameny, po kterých jsi přišel · krb — mokré dřevo syčí a kouří.
 
 ## První data (V4, 2026-12-03, commit 98dd2f1)
-Slepý soudce (subagent, 1 na kolo) dával obrazům Isy, Raidho, Gebo a Hagalazu „sám se vidí“ 1–5 a „pohlednice“ ano/ne (, pole ). Pohlednice (zamrzlá řeka, jezero s farmou, přikrývka pro dva) dostaly 2; chvíle, kde se něco pokazí nebo člověk dělá něco tělem (kroupy na zahradní slavnosti, rýč od zmrzlé země, polévka pro toho, kdo nerad bere), dostaly 4. Směr sedí se závěrem výš (událost × místo). Hranice: jeden soudce, model, ne člověk; n = 11 obrazů.
+Slepý soudce (subagent, 1 na kolo) dával obrazům Isy, Raidho, Gebo a Hagalazu „sám se vidí“ 1–5 a „pohlednice“ ano/ne (`docs/eval/2026-11-26-v4-sfery/knihovna/obrazy-navrh.json`, pole `_sam_se_vidi`). Pohlednice (zamrzlá řeka, jezero s farmou, přikrývka pro dva) dostaly 2; chvíle, kde se něco pokazí nebo člověk dělá něco tělem (kroupy na zahradní slavnosti, rýč od zmrzlé země, polévka pro toho, kdo nerad bere), dostaly 4. Směr sedí se závěrem výš (událost × místo). Hranice: jeden soudce, model, ne člověk; n = 11 obrazů.
 
 ## Hranice
 Žádná studie netestuje obrazy run; výzkum dává směr, ne důkaz. Ověří to až čtení (owner) a srovnání obrazu „místo“ × „místo s událostí“ na
