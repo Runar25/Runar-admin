@@ -14,6 +14,7 @@ a ověřený obraz runy a sféry; model jen v Asku (zatím návrh). Vzniklo z ro
 |---|---|
 | [kostra-v4.md](kostra-v4.md) | **jediná kostra V4** — co platí teď, podle částí systému; otevřené jen v oddílu 8 (přestavěno 2026-12-03) |
 | [kostra-v4-historie.md](kostra-v4-historie.md) | původní kostra do 2026-12-03: ownerova slova doslova (H1–H55), jen záznam |
+| [pruchod-chata.md](pruchod-chata.md) | jeden obraz (Gebo, chata v horách) celou cestou: musí mít sféra stejný obraz (jádro × povrch), co musí obraz splnit pro čtení, ukázková čtení |
 | [system-obrazu.md](system-obrazu.md) | **jak vzniká obraz**: příčiny selhání, pojmy (vrstva, sféra, slovo, jeviště, obraz), postup, stroj, ukázka Hagalaz |
 | [vychozi-bod-gpt-gemini.md](vychozi-bod-gpt-gemini.md) | společný výchozí bod pro GPT a Gemini — přepisuje se z kostry, ne naopak |
 | [runa-dne.md](runa-dne.md) | pracovní záznam runy dne: rozhodnutí v pořadí, návrhy vět Kenaz a jejich kontrola |
