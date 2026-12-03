@@ -3,6 +3,7 @@ name: strop-serveru-neni-narok
 description: Limit v proxy (MONTHLY_LIMITS, VOICE_MONTHLY_LIMIT_TESTER…) je horní mez, ne nárok uživatele — co tier dostane, ověř průchodem appkou (co se mu nabídne), ne čtením stropu
 metadata:
   type: feedback
+spoust_obsah: MONTHLY_LIMITS|VOICE_MONTHLY_LIMIT
 ---
 
 Číslo stropu na serveru (např. `VOICE_MONTHLY_LIMIT = 5` v `elevenlabs-proxy`) **neříká, co uživatel dostane**. Říká jen, kde server zastaví.

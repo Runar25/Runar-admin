@@ -3,6 +3,7 @@ name: napred-existujici-postup
 description: Než postavím měření nebo otázku pro soudce, najdu existující postup (u obrazů docs/postup-obraz.md oddíl 3) a jdu podle něj — vlastní otázka „napětí = akce“ četla kánon špatně
 metadata:
   type: feedback
+spoust_obsah: (?i)soudce|judge|brana_build
 ---
 
 Než postavím měření, třídění nebo otázku pro soudce, **najdu, jestli na to už postup existuje, a jdu podle něj**. U obrazů je to

@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-08-26T20:31:04.443Z
+spoust_soubor: docs/eval/**/README.md
 ---
 
 Když se generují nebo měří čtení, **vždy ownerovi ukázat i samotný text** — celá čtení nebo

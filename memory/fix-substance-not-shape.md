@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-08-03T22:00:01.303Z
+spoust_soubor: supabase/functions/**, sql/**
 ---
 
 Dvakrát po sobě (2026-08-03: #2b voice gate, #4 spread cost) jsem našel „díru", opravil

@@ -5,6 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
+nosic: nevynutitelné — od 2026-12 si session píšou přímo (SendMessage), owner text nepřenáší; zbytek je úsudek
 ---
 
 Any text Kuky is meant to pass on to another session — instructions for Cowork, for CODE-tree, a handoff, a SQL block, anything he relays rather than reads — goes in a fenced code block, so it renders with a copy button. Never as prose he has to select by hand.

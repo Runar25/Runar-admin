@@ -3,6 +3,7 @@ name: nasazuj-claude-proxy-sam
 description: claude-proxy nasazuj sám hned po ověření a pushi, bez ptaní — trvalé ownerovo zmocnění (2026-12-03); pak mu napiš verzi promptu a SW
 metadata:
   type: feedback
+nosic: hooks/post-commit.py — připomínka nasazení po commitu promptu
 ---
 
 Ověřenou změnu, která potřebuje `claude-proxy` (prompt, balík `prompt_skladani.mjs`, server), nasaď hned po pushi

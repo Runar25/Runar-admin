@@ -4,6 +4,7 @@ description: "Když ověření pomůže a Code se k němu sám nedostane (logy e
 metadata:
   node_type: memory
   type: feedback
+nosic: hooks/claude/runar-zprava-check.py — pravidlo 7 (ověřitelné „neověřeno“)
 ---
 
 Když je něco potřeba ověřit a Code se k tomu sám nedostane, **požádat Kukyho, aby to spustil** —

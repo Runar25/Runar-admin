@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-08-16T19:12:16.561Z
+spoust_obsah: (?i)eval.?token|RUNAR_EVAL_TOKEN
 ---
 
 Když vyprší `C:\Users\zkuku\.runar-eval-token` (Supabase JWT, platnost přesně 60 minut),

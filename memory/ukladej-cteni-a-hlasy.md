@@ -3,6 +3,7 @@ name: ukladej-cteni-a-hlasy
 description: Každé vygenerované čtení i hlas se ukládá (mimo repo) s tím, z čeho vzniklo — ať máme s čím porovnávat
 metadata:
   type: feedback
+nosic: scripts/utils/zaloha_cteni.js (Stop hook) + scripts/utils/hlas_archiv.js
 ---
 
 Všechno, co při pokusech vygenerujeme — čtení i nahrávky hlasu — se ukládá natrvalo, i s textem, modelem a nastavením.

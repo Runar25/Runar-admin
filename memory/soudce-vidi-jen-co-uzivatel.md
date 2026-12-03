@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-09-29T18:22:06.881Z
+spoust_obsah: (?i)soudc|judge
 ---
 
 Slepý soudce hodnotící čtení dostává **jen to, co uživatel skutečně vidí** — text čtení a to, co ukazuje aplikace (jméno runy, oblast).

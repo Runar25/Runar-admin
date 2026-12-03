@@ -3,6 +3,7 @@ name: modelove-stromy-neposilat
 description: Ownerovi ukazuj jeho strom (před/po); stromy vymyšlených lidí jen pro vlastní měření — a jeho okrajovou poznámku k obrázku nerozebírej otázkami
 metadata:
   type: feedback
+spoust_soubor: tree-lab-*/**
 ---
 
 Ownerovi posílej k vizuální změně stromu **jeho strom před a po**. Modelové stromy vymyšlených lidí (logy svět / minulost / nitro) slouží

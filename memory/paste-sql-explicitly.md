@@ -5,6 +5,8 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
+nosic: hooks/claude/runar-zprava-check.py — pravidlo 9 (SQL odkazem)
+spoust_soubor: sql/**
 ---
 
 When telling Kuky to run a migration or take an action, ALWAYS paste the exact SQL (or exact steps) inline in the message, in a code block. Never say "run it like last time" / "spusť to jako minule" / reference a file path to open — Kuky does not track which prior thing that was and it just causes friction.

@@ -4,6 +4,7 @@ description: "Standard pro Cowork content/research/eval handoffy — 12 navyku: 
 metadata:
   node_type: memory
   type: feedback
+nosic: nevynutitelné v Code — pravidlo pro Cowork, který hooky nemá (čte tutéž paměť)
 ---
 
 <!-- Puvodni frontmatter od Coworku (2026-08-18). Prepsan na tvar, ktery ma vsech ~30

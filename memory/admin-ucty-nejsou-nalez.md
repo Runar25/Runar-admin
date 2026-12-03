@@ -3,6 +3,8 @@ name: admin-ucty-nejsou-nalez
 description: Data admin účtů (ownerovy a testovací účty v ADMIN_EMAILS) nejsou nález o soukromí uživatelů — nehlásit je ownerovi jako problém; rok narození u nich zůstává
 metadata:
   type: feedback
+spoust_zprava: (?i)soukrom|gdpr|rok narozen
+spoust_obsah: (?i)soukrom|rok narozen|privacy
 ---
 
 **Účty týmu** (2 admin + 2 testovací Rune Seeker, CLAUDE.md „Účty“) nejsou uživatelé. Co v nich zbylo ze starších verzí appky (rok narození,

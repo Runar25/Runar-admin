@@ -3,6 +3,8 @@ name: protokol-externi-dokumenty
 description: "Protokol pro externí dokumenty (patche, design docy): jak je přijímat a kam zapsat"
 metadata:
   type: feedback
+spoust_soubor: docs/inbox/**, docs/zdroje/**
+spoust_zprava: <pasted_content
 ---
 
 *Přesunuto doslova z `working-style.md` 2026-11-19 (délka docu, smoke ㉝).*

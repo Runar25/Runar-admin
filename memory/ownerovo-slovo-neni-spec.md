@@ -4,6 +4,8 @@ description: "Kukyho konverzační přídavné jméno není zadání — než ho
 metadata:
   node_type: memory
   type: feedback
+nosic: scripts/verify_decisions_followthrough.js — typ ownerovy věty v DECISIONS (od 2026-12-04)
+spoust_soubor: docs/kostra/**, memory/*.md
 ---
 
 **KUKY 2026-09-12: „vyčerpávající je fráze. Jsi schopný ji popsat, co znamená? Asi ne — takže se máš

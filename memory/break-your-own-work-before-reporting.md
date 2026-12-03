@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-10-10T18:58:56.772Z
+nosic: CLAUDE.md §25 (napřed se sám vyvrať) — tahle paměť nese jen doklady
 ---
 
 **KUKY 2026-08-14: „dřív jsi rozbíjel a přestal jsi to zase dělat."** Je to návyk, ne úkol na

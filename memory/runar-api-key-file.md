@@ -3,6 +3,7 @@ name: runar-api-key-file
 description: Anthropic API klíč pro generování dávek bydlí v ~/.claude/runar-api-key.txt (mimo repo); gen_direct.js si ho vezme sám — ownera o něj nežádat
 metadata:
   type: feedback
+spoust_obsah: runar-api-key|ANTHROPIC_API_KEY
 ---
 
 Klíč k `api.anthropic.com` leží v `C:\Users\zkuku\.claude\runar-api-key.txt`.

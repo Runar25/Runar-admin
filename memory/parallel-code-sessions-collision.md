@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 19d97179-39e7-4098-bebb-c437e7df8e6e
   modified: 2026-10-10T18:07:03.671Z
+nosic: scripts/utils/commit_vlastni.py + hooks/pre-commit.py (sdílené soubory jen přes commit_vlastni)
 ---
 
 Repo běží s VÍCE Code session naráz ve **sdíleném pracovním stromě a sdíleném git indexu** (ne jen víc

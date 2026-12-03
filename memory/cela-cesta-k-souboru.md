@@ -3,6 +3,7 @@ name: cela-cesta-k-souboru
 description: Ve zprávě ownerovi každý soubor celou cestou od disku (C:\Users\zkuku\Downloads\Runar-admin\…), nikdy zkráceně „t0\vyber.md“ nebo „ve stejné složce“
 metadata:
   type: feedback
+nosic: hooks/claude/runar-zprava-check.py — pravidlo 8 (celá cesta)
 ---
 
 Každý soubor, který ownerovi zmíním, píšu **celou cestou od disku**, ne zkratkou ani „ve stejné složce“.

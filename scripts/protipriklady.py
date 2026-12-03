@@ -130,6 +130,9 @@ PRIPADY = [
  ('obchazka', 'verify_write_surface.js', APP, 'append', '', "\nfunction _protiE(uid){ return sb.from(\"user_profiles\").update({ credits_balance: 999 }).eq('id', uid); }\n"),
  ('chyti', 'verify_model_labels.js', 'supabase/functions/claude-proxy/index.ts', 'regex', r'(const MODELS = \["claude-[a-z]+-)\d+', r'\g<1>77'),
  ('chyti', 'verify_canonical_files.js', 'RUNAR_PROTI.md', 'create', '', '# podstrčený neverzovaný kanonický doc\n'),
+ # paměť bez nosiče (CODE-tune 2026-12-03, plán „jeden domov“): feedback paměť bez spouště, mapy i `nosic:` musí registr nosičů shodit
+ ('chyti', 'verify_nosice.js', 'memory/protipriklad-bez-nosice.md', 'create', '',
+  '---\nname: protipriklad-bez-nosice\ndescription: x\nmetadata:\n  type: feedback\n---\n\nPravidlo bez nosiče.\n'),
  ('nesmi', 'verify_canonical_files.js', 'RUNAR_PROTI_CERSTVY.md', 'create_cerstvy', '', '# právě rozepsaný doc (rozdělaná práce)\n'),
  ('chyti', 'verify_doc_length.js', 'RUNAR_PRIVACY.md', 'append', '', ''.join('\nřádek %d navíc' % i for i in range(300))),
  # 2026-10-21 (DECISIONS 2026-10-21 (4)): CLAUDE.md — historie a strop v bajtech; odkaz na záznam s datem historie není

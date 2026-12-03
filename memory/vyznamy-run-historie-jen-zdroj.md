@@ -3,6 +3,7 @@ name: vyznamy-run-historie-jen-zdroj
 description: Významy run hledáme nové; historie je jen zdroj inspirace, ne mez — „historicky doložené“ není argument
 metadata:
   type: feedback
+spoust_obsah: (?i)historicky dolož|historically attested
 ---
 
 Významy run pro Rúnara **hledáme nové** (owner to říká dlouho, 2026-11-02 důrazně). Historie (runové básně, etymologie)

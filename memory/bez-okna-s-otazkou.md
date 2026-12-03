@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 1eb06694-9b7a-4085-9109-b701a8016683
   modified: 2026-11-27T17:31:21.315Z
+nosic: nevynutitelné — okno s otázkou (wrap_up) je nástroj aplikace, hook ho nevidí
 ---
 
 Na konci tahu volat wrap_up jen s recapem, **bez `ask` a `actions`**; otázky, na které chci odpověď, napsat číslovaně do závěrečné zprávy.

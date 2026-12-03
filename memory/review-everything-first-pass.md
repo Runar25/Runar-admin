@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 2f04e7f0-ff3f-4abe-a0a1-00d926b53219
   modified: 2026-10-03T17:09:59.471Z
+spoust_zprava: (?i)(zkontroluj|projdi|revize)\W+(\w+\W+){0,3}(text|překlad|web|obchod)
 ---
 
 When reviewing texts (e.g. agndofa.is, EN translation of an IS original), read **all** texts in **both** languages in the first pass, including the source language, and only then hand over the complete list.

@@ -3,6 +3,7 @@ name: neposilat-praci-coworku
 description: Co jde udělat v Code, udělá Code sám — žádný handoff Coworku přes ownera
 metadata:
   type: feedback
+spoust_zprava: (?i)cowork
 ---
 
 Úkol, který Code umí udělat sám (úklid souborů, přesun, oprava odkazů — i ve složce `Claude outputs/`), Code udělá a Cowork z toho

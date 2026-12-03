@@ -3,6 +3,7 @@ name: push-jednou-na-ukol
 description: Commity úkolu pushni jednou na konci tahu, push pusť na pozadí a pracuj dál; po „✅ HOTOVO … Push NEOPAKUJ“ push neopakuj
 metadata:
   type: feedback
+spoust_obsah: git push
 ---
 
 Víc commitů jednoho úkolu pushni **jedním** pushem na konci, ne po každém commitu. Push pouštěj **na pozadí** (Bash `run_in_background`)

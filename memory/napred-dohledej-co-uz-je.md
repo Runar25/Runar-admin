@@ -3,6 +3,7 @@ name: napred-dohledej-co-uz-je
 description: Než začneš měřit/analyzovat/zakládat položku — prohledej RUNAR_PRICING/DECISIONS/BACKLOG a git log ostatních lane za poslední dny; paralelní session to často už udělaly
 metadata:
   type: feedback
+nosic: scripts/utils/pravidla_pri_dotyku.py — brána uz_vime před zápisem do docs
 ---
 
 KUKY 2026-09-24: *„hodně kroků opakuješ, přitom už byly jednou udělané. Špatně si ověřuješ, co už máme hotové. Jak to?"*

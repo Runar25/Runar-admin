@@ -3,6 +3,7 @@ name: write-for-owner-not-process
 description: Ownerovi piš co je důležité (rozhodnutí/výsledek), ne proces „co jsi řekl / co budu hledat"
 metadata:
   type: feedback
+nosic: hooks/claude/runar-zprava-check.py — číslování, schovaná otázka, příkazy ownerovi
 ---
 
 KUKY 2026-07-30 (řečeno VÍCEKRÁT, podruhé naštvaně): „píšeš hrozně moc informací jak nad tím přemýšlíš… já nemám čas si to číst a zaplňuje mi to chat!! celá stránka je jak nad tím přemýšlíš — to mi nic nedá."

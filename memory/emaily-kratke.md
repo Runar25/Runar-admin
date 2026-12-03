@@ -3,6 +3,7 @@ name: emaily-kratke
 description: Každý e-mail, který Rúnar posílá (provoz, přihlašovací kód, web), musí být krátký — vejde se na jednu obrazovku telefonu
 metadata:
   type: feedback
+spoust_obsah: (?i)předmět e-mailu|subject:|send-email|resend
 ---
 Owner 2026-10-14 po zkušebním ranním souhrnu hlídání provozu: *„maily nesmí zabírat moc místa. to myslím obecně.“*
 Platí pro každý e-mail, který posíláme: hlídání provozu (`supabase/functions/_shared/ops_souhrn.ts`), přihlašovací kód

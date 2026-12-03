@@ -3,6 +3,7 @@ name: v4-vady-v2-predat-tune
 description: Vada, kterou lab V4 najde a kterou dělá i produkce v2, se v labu neřeší — nahlásit Runar-tune s doklady a ověřením na datech solu
 metadata:
   type: feedback
+spoust_soubor: docs/eval/2026-11-26-v4-sfery/**
 ---
 
 Vady, které v labu V4 najdu a které dělá i produkční v2 (útěcha u těžké runy s koncem „dvě možnosti“, Gebo jako obchod, formule

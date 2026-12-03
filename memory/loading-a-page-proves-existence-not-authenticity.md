@@ -3,6 +3,7 @@ name: loading-a-page-proves-existence-not-authenticity
 description: "Načtení stránky ověří, že existuje — ne že je pravá; u webových zdrojů zjisti, kdo ji vlastní a jestli jsou účty skutečné"
 metadata:
   type: feedback
+spoust_soubor: docs/zdroje/**
 ---
 
 **Načtení URL ověří EXISTENCI, ne AUTENTICITU.** „Ověřeno přímým načtením" u webového zdroje

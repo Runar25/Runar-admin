@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-09-30T02:45:46.603Z
+spoust_obsah: (?i)tvar runy|rune shape|tah runy
 ---
 
 Popis vzhledu runy (Kolekce, návod, copy) musí sedět na to, co člověk vidí v aplikaci — kresbu `RUNE_SVGS`

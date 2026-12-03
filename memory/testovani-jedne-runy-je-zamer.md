@@ -3,6 +3,7 @@ name: testovani-jedne-runy-je-zamer
 description: Owner testuje jednu runu opakovaně ZÁMĚRNĚ (týž obraz, táž oblast a hledání → co model udělá jinak); jeho pozorování nevysvětluj jeho metodou, dohledej konkrétní případ
 metadata:
   type: feedback
+spoust_obsah: nacti_cteni\.js
 ---
 
 Owner (KUKY) testuje opakovaně tutéž runu (2026-10: Hagalaz desítkykrát) **schválně**: chce vidět týž obraz víckrát a jestli

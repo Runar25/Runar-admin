@@ -3,6 +3,7 @@ name: sanity-check-measurements
 description: Extrémně čistý výsledek měření (0/N, 100 %) je RED FLAG — ověř samotné měření protipříkladem, ne fragile bash-inline, než ho ohlásíš jako nález
 metadata:
   type: feedback
+nosic: hooks/claude/runar-zprava-check.py — pravidlo 10 (extrémní výsledek)
 ---
 
 Nástroj/skript může měřit **tiše špatně** a vrátit sebejistě znějící nesmysl.

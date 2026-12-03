@@ -3,6 +3,7 @@ name: ostatni-session-hledej-list-sessions
 description: Session Rúnara (Runar-tune, Rúnar V4, TREE, web) najdeš přes list_sessions, ne ListAgents; zprávu doručí send_message i nečinné session
 metadata:
   type: feedback
+spoust_zprava: <cross-session-message
 ---
 
 Session Rúnara běží v desktopové appce. `ListAgents` je NEVIDÍ — ukazuje jen subagenty a živé peery. Seznam dá

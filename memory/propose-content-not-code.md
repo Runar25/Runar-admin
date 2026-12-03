@@ -4,6 +4,7 @@ description: "Cowork navrhuje obsah a POPISUJE strukturu slovy — nikdy nedodá
 metadata:
   node_type: memory
   type: feedback
+nosic: nevynutitelné v Code — pravidlo pro Cowork, který hooky nemá (čte tutéž paměť)
 ---
 
 Cowork dodal jako odpověď na „přepiš `_domainContext`" **hotovou JavaScriptovou funkci** —

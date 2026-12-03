@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-09-22T09:17:36.046Z
+spoust_obsah: filter\(Boolean\)|parallel\(|pipeline\(
 ---
 
 Ve workflow vrací `agent()` **null** i když agent spadne (limit, API chyba) — ne jen když nic
