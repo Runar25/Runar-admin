@@ -23,7 +23,7 @@ vůbec. Bez dopočtu z `journal.jsonl` by se to četlo jako „banka je hotová"
 - Neověřené **vypiš jmenovitě** do `RUNAR_BACKLOG.md` a řekni ownerovi „neposouzené kandidáty",
   ne „čisté". Ticho o useknutém ověření je horší než červená.
 
-Táž rodina jako [[read-the-check-before-push]] (pipe do grepu zahodí exit kód) a
+Táž rodina jako past „grep … OK|FAIL … &&“ v hooku (pipe do grepu zahodí exit kód) a
 [[sanity-check-measurements]] (čisté číslo = red flag): **zahozený signál se tváří jako dobrá
 zpráva.** Souvisí s [[break-your-own-work-before-reporting]] — útok na vlastní práci platí
 i na nástroj, kterým útočím (CLAUDE.md §25 B).

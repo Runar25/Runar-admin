@@ -17,4 +17,4 @@ na push“: *„10. ano“*. Pravidlo „push ihned“ (CLAUDE.md §7, §17) pla
 - Hlášení pre-push „✅ HOTOVO … Push NEOPAKUJ“ (DECISIONS 2026-11-28 (4)): push je hotový, druhý by testoval cizí commit — neopakuj.
 - „nic nového k odeslání“ = moje commity odnesl push jiné session; ověř `git branch -r --contains <sha>` a jdi dál.
 - Nasazení edge funkce dál jen z pushnutého stavu (working-style „Explore → Plan → Implement“).
-Souvisí: [[read-the-check-before-push]], [[parallel-code-sessions-collision]].
+Souvisí: [[parallel-code-sessions-collision]].

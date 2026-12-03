@@ -20,7 +20,7 @@ moc čistý výsledek je nejčastěji chyba měření, ne realita.
 2. **Protipříklad.** Najdi jeden konkrétní vzorek, který by výsledku odporoval (když prompt
    jméno runy SÁM dodává, „0 pojmenování" je nesmysl — mělo mě to praštit).
 3. **Žádná fragile logika v shellu.** Regex/měření piš do `.js`/`.py` souboru, ne do
-   `node -e "…"` přes bash — escapování se tiše rozbije. Souvisí [[read-the-check-before-push]], [[bash-no-cd-prefix]].
+   `node -e "…"` přes bash — escapování se tiše rozbije. Souvisí [[bash-no-cd-prefix]].
 4. **Když tě někdo opraví číslem, PŘEMĚŘ načisto** dřív, než se hádáš nebo trváš na svém.
 
 **Druhý způsob, jak měření mlčí: metrika už JE na podlaze.** 2026-08-14 jsem navrhl

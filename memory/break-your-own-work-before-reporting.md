@@ -35,7 +35,7 @@ chtěl. Neověřují, jestli jsem chtěl správnou věc. Na to je jen jedna cest
 je z tohohle dne). Nález bez testu se vrátí.
 
 Souvisí: CLAUDE.md §25 B (útok na nástroj) · CLAUDE.md §24 ·
-[[read-the-check-before-push]].
+past „grep … OK|FAIL … &&“ v hooku pravidla_pri_dotyku.py.
 
 **4. Proti ownerovým větám z posledního zadání, jedna po druhé (2026-10-03, CODE-tree).** Zóny jsem změřil
 ze všech stran (skákání, strany, výšky, okrajové případy) a ohlásil „25 pramenů“ — a přitom owner v zadání
