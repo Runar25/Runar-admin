@@ -14166,3 +14166,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Ověřeno:** nastavení je platný JSON; samotest hooku 75 (případy 71–74, obrácená páka 3 FAIL).
 - **Nosič:** scripts/utils/pravidla_pri_dotyku.py
 - Affected doc(s): žádný — nastavení je mimo repo, zapsáno tady.
+
+## 2026-12-03 (10) — Pravidla v paměti zkrácená na pravidlo + jak; doklady a historie doslova v archivu
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„pokračuj se zkrácením textů pamětí“* (plán `docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md`,
+  krok 3); provedl CODE-tune.
+- **Co:** 29 feedback pamětí delších než 12 řádků zkráceno na pravidlo a „jak“ (nejvýš ~10 řádků) s odkazem na
+  `docs/archive/pamet-doklady/<jméno>.md`, kde je původní text DOSLOVA (důvody, ownerovy citace, doklady). Hlavičky se spouštěmi beze změny.
+  Feedback paměti: 1 696 → 850 řádků celkem, tělo průměrně 7 řádků, nejdelší 13. Hook je tak ukazuje celé, ne „začátek — přečti si zbytek“.
+- **Hranice:** obsah pravidel jsem zhušťoval sám — co zůstalo jen v archivu, je historie, ne pravidlo. Odstavec V4 v `ownerovo-slovo-neni-spec`
+  (2af1554, týž den) zkrácen s `RUNAR_CIZI_OK`, V4 o tom ví. Pravidla pro Cowork zkrácena taky — Cowork má celé znění v archivu.
+  Ověřeno: memory index, nosiče, doc odkazy, mapa pravidel, jedno místo kontroly IS — zelené.
+- **Nosič:** scripts/verify_nosice.js, scripts/utils/pravidla_pri_dotyku.py
+- **Kde co bydlí:** pravidlo = paměť; doklady k paměti = archiv (v rozcestníku MEMORY.md vedle `docs/pravidla-duvody.md`, který je zamrzlý
+  záznam ke CLAUDE.md a nové důvody nebere).
+- Affected doc(s): memory/MEMORY.md.

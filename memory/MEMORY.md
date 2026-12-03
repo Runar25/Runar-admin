@@ -26,7 +26,7 @@ Druh: 🔒 externě ukotveno (etymologie, IS gramatika) · 📜 vytvořený kán
 | Prompty, buildery, délky čtení, IS gramatika | `v2/runar-character.js` | 🔒 · 📜 hlas |
 | Model čtení (`SOL_MODEL`) + záloha (`MODELS`) | `supabase/functions/claude-proxy/index.ts` | 🔄 |
 | Pravidla §1+, lanes, commit prefixy | `CLAUDE.md` | 🏛 |
-| Proč pravidlo zní, jak zní (důvody, doklady, historie) · podrobnosti stavu systémů | `docs/pravidla-duvody.md` · `docs/projekt-mapa.md` (na požádání) | 🏛 |
+| Proč pravidlo zní, jak zní (důvody, doklady, historie) · podrobnosti stavu systémů | `docs/pravidla-duvody.md` (CLAUDE.md) · `docs/archive/pamet-doklady/<jméno>.md` (paměť) · `docs/projekt-mapa.md` (na požádání) | 🏛 |
 | Proč je něco tak (datovaná rozhodnutí) | `RUNAR_DECISIONS.md` | log |
 | Business, kredity | `RUNAR_PRICING.md` | 🔄 |
 | Fyzické produkty, Rúnakort jako karta, balíčky | `RUNAR_PRODUKTY.md` | 🔄 |
