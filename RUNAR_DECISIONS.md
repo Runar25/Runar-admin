@@ -14091,8 +14091,8 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   beze změny, 27 vedlo ke změně; síla shody (3–6 slov) ani záznam téhož dne užitečné od planých neoddělily; zásahy jen do BACKLOGu 11 —
   10 beze změny, 0 změněno. Pasti v příkazech (44), hlídač API (5) a „napřed si přečti“ (22, z toho 14 přečetl a pokračoval) zabírají.
 - **Co:** (a) „podobná místa“ už neukazují BACKLOG (`pravidla_pri_dotyku.py`, samotest 67, případ 66 obrácenou pákou FAIL); zbytek kontroly
-  zůstává — nemám rozlišovač, který by plané oddělil. (b) Úklid kořene: pryč stará kopie `golden_dump.js` (nic ji nevolá) a mrtvé
-  `is-grammar-qa.py` (70ae232). Nechány: `scripts/paka.js` (funguje, jen o něm nikdo neví), `scripts/utils/vypadky_sim.js` (nástroj
+  zůstává — nemám rozlišovač, který by plané oddělil. (b) Úklid kořene: pryč stará kopie `golden_dump.js` (nic ji nevolá, 70ae232).
+  `is-grammar-qa.py` smazán a hned vrácen — je to náhrobek s odkazem na §2 a míří na něj paměť i podklady Dverg Tarotu (smoke: odkaz do prázdna). Nechány: `scripts/paka.js` (funguje, jen o něm nikdo neví), `scripts/utils/vypadky_sim.js` (nástroj
   z DECISIONS 2026-10-22 (9)), `_savepng.js` / `_savestate.js` (nástroje CODE-tree). 37 nepropojených dokumentů leží v labech — historie, beze změny.
 - **Dál:** plán „jeden domov pro pravidla“ (bod 13) se spoušťmi pravidel z paměti — napřed ownerovi.
 - Affected doc(s): žádný — stav vlastní kód a nástroj `sum_hooku.py`.
