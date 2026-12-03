@@ -1,0 +1,20 @@
+{
+ "K-S1-host": {
+  "ok": 3,
+  "kam": []
+ },
+ "K-S2-maslo": {
+  "ok": 0,
+  "kam": [
+   "Uruz",
+   "Uruz",
+   "Uruz"
+  ]
+ },
+ "K-S3-mokre": {
+  "ok": 2,
+  "kam": [
+   "Jera"
+  ]
+ }
+}

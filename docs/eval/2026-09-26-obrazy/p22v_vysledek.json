@@ -1,0 +1,24 @@
+{
+ "K-S2-testo": {
+  "ok": 0,
+  "kam": [
+   "Uruz",
+   "Uruz",
+   "Uruz"
+  ]
+ },
+ "K-S2-cara": {
+  "ok": 2,
+  "kam": [
+   "Ansuz"
+  ]
+ },
+ "K-S2-vosk": {
+  "ok": 0,
+  "kam": [
+   "Uruz",
+   "Ingwaz",
+   "Uruz"
+  ]
+ }
+}
