@@ -513,7 +513,12 @@ def rozhodni(vstup):
         nt = novy_text(KOD_SKRIPTU or volny, radky)
         klic_nt = hashlib.sha1(nt.encode('utf-8')).hexdigest()[:12] if nt else ''   # hash() je náhodný pro každý proces
         if nt and klic_nt not in s.setdefault('novy_ukazan', []):
-            hh = bez_kotev(novy_text_hity(nt, radky), KOD_SKRIPTU or volny)
+            # 2026-12-03 (CODE-tune, owner „14. ano“ — ztišit šum): zásahy do BACKLOGu se jako „podobné místo“ neukazují. Měřeno na všech
+            # přepisech od 2026-11-01: 116 zarážek, po 60 session zopakovala zápis beze změny; zarážky jen s BACKLOGem 11 — 10 beze změny,
+            # 0 změněno. Položky BACKLOGu jsou stav úkolu, ne pravidlo ani rozhodnutí; síla shody (3–6 slov) ani záznam téhož dne užitečné
+            # od planých neoddělily, proto se jinak nic nemění. Co je nového, dál určuje celý kánon (novy_text výš).
+            # Přeměřit: python -X utf8 scripts/utils/sum_hooku.py <od-data>.
+            hh = bez_kotev(novy_text_hity(nt, [r for r in radky if r[0] != 'RUNAR_BACKLOG.md']), KOD_SKRIPTU or volny)
             if hh:
                 s['novy_ukazan'] = (s['novy_ukazan'] + [klic_nt])[-50:]
                 zpravy.append('⛔ TEXT, KTERÝ ZAPISUJEŠ, MÁ PODOBNÁ MÍSTA V KÁNONU — napřed ověř, že nepíšeš podruhé, a co tam stojí, ať nepíšeš proti tomu (§20).\n'
@@ -664,6 +669,14 @@ def samotest():
     d = skript('n1', novy)
     chk('35. nový text podobný řádku v kánonu → ukáže to místo', d and 'PODOBNÁ MÍSTA' in d and 'RUNAR_DECISIONS.md:1' in d)
     chk('36. týž skript podruhé projde', skript('n1', novy) is None)
+    # 66: tentýž text, ale podobné místo stojí jen v BACKLOGu → nezastaví (2026-12-03, šum: 10 z 11 takových zarážek beze změny)
+    _JMENA = ['RUNAR_DECISIONS.md', 'RUNAR_BACKLOG.md']
+    def _prepis(cesta, text): io.open(cesta, 'w', encoding='utf-8').write(text)   # jen dočasná kopie kánonu testu (kd)
+    _fd, _fb = os.path.join(kd, _JMENA[0]), os.path.join(kd, _JMENA[1])
+    _dec, _bl = io.open(_fd, encoding='utf-8').read(), io.open(_fb, encoding='utf-8').read()
+    _prepis(_fb, _bl + _dec); _prepis(_fd, '- jiný záznam\n')
+    chk('66. podobné místo jen v BACKLOGu → nezastaví', skript('n66', novy.replace('(44)', '(66)')) is None)   # jiný obsah: hook ukazuje jednou na obsah
+    _prepis(_fb, _bl); _prepis(_fd, _dec)
     kotva = ('a = "- **Ověřeno:** útok obrácenou pákou — chyba podstrčená do čisté kopie (mrtvý klíč UI_TEXT) smoke shodí, sdílený strom ne.' +
              chr(92) + 'n"' + chr(10) + 's = cv.cti("RUNAR_DECISIONS.md", R)' + chr(10) + 'cv.zapis("RUNAR_DECISIONS.md", s.replace(a, a + "x"), "CODE-read", R)' + chr(10))
     chk('37. kotva, která už v kánonu stojí, se za nový text nebere', skript('n2', kotva) is None)
