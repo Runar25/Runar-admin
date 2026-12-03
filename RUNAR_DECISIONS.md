@@ -14063,4 +14063,4 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (2026-12-02 (8)); ve volbě obrazu u admina je pozná text. Id se s žádným obrazem Kenazu nekříží (assert v patchi). IS Greynir čisté,
   golden 8/40 jen řádek obrazu.
 - **Otevřené po testu (CODE-read):** oba obrazy mají seekera v ději; sada úhlů S1 [0,1,4] úhel [6] „seeker inside“ nemá — sady se nemění.
-- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (README labu Kenaz se sférami).
