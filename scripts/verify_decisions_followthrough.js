@@ -27,6 +27,86 @@ const git = (cmd) => execSync('git ' + cmd, { cwd: R, encoding: 'utf8', maxBuffe
 
 const lines = fs.readFileSync(R + '/' + DOC, 'utf8').split('\n');
 
+// ── NOSIČ A TYP OWNEROVY CITACE (2026-12-03, CODE-tune; owner „13. ano“ a „12. všude“; DECISIONS 2026-12-03 (7)) ──────────────────
+// Proč: ze 121 ownerových stížností bydlelo porušené pravidlo 34× v CLAUDE.md / docs / DECISIONS a 24× z toho bylo zapsané, ale ve
+// chvíli práce neukázané (DECISIONS 2026-12-03 (6)). Rozhodnutí v DECISIONS je historie; pravidlo, které má platit dál, potřebuje NOSIČ.
+// A ownerova otázka nebo pochybnost se zapisovala jako rozhodnutí (memory ownerovo-slovo-neni-spec, porušeno 4×).
+// Od NOSIC_FROM musí každý záznam mít:
+//   - **Nosič:** co pravidlo drží — cesta ke kontrole / hooku / nástroji / paměti (musí existovat), § CLAUDE.md (musí existovat),
+//     nebo „žádný — <proč>“ (jednorázová změna, nic trvalého).
+//   - **Rozhodl:** s typem ownerovy věty: rozhodnutí · pokyn · směr · otázka · pochybnost · příklad · hodnocení · stížnost · přemýšlení.
+//     Typ „rozhodnutí“ / „pokyn“ u citací, které jsou samé otázky (končí „?“), neprojde — otázka není rozhodnutí.
+const NOSIC_FROM = '2026-12-04';
+const TYPY = /(?<![\p{L}])(rozhodnutí|pokyn\p{L}*|směr\p{L}*|otázk\p{L}*|pochybnost\p{L}*|příklad\p{L}*|hodnocení|stížnost\p{L}*|přemýšlení)/iu;
+function kontrolaNosice(radky, existuje) {
+  const vady = []; let zaznam = null;
+  const konec = () => {
+    if (!zaznam || zaznam.datum < NOSIC_FROM) return;
+    const z = zaznam, kde = 'RUNAR_DECISIONS.md:' + z.radek + ' (' + z.datum + ')';
+    if (!z.nosic) vady.push(kde + ' — chybí řádek „- **Nosič:** …“ (co pravidlo drží, nebo „žádný — proč“)');
+    else {
+      const hodnota = z.nosic.replace(/^- \*\*Nosič:\*\*\s*/, '').trim();
+      const cesty = (hodnota.match(/[\w./-]+\.(?:js|py|json|md|mjs|ts|sh)(?![\w])/g) || []);
+      const para = (hodnota.match(/§\s?(\d+)/g) || []).map((p) => p.replace(/\D/g, ''));
+      if (!/^žádný\s+—\s+\S/.test(hodnota) && !cesty.length && !para.length)
+        vady.push(kde + ' — Nosič „' + hodnota.slice(0, 50) + '“ nejmenuje soubor ani §, ani „žádný — proč“');
+      cesty.filter((c) => !existuje.soubor(c)).forEach((c) => vady.push(kde + ' — Nosič jmenuje ' + c + ', který v repu není'));
+      para.filter((p) => !existuje.para(p)).forEach((p) => vady.push(kde + ' — Nosič jmenuje §' + p + ', který v CLAUDE.md není'));
+    }
+    if (!z.rozhodl) vady.push(kde + ' — chybí řádek „- **Rozhodl:** …“');
+    else {
+      const typ = z.rozhodl.match(TYPY);
+      if (!typ) vady.push(kde + ' — Rozhodl neříká, čím ownerova věta je (rozhodnutí / pokyn / směr / otázka / pochybnost / příklad / hodnocení / stížnost / přemýšlení)');
+      const cit = (z.rozhodl.match(/„[^“]*“/g) || []).map((c) => c.slice(1, -1).trim());
+      if (typ && /^(rozhodnutí|pokyn)/i.test(typ[1]) && cit.length && cit.every((c) => /\?\s*$/.test(c)))
+        vady.push(kde + ' — ownerova citace je otázka, ale Rozhodl ji vede jako „' + typ[1] + '“ (otázka není rozhodnutí — memory ownerovo-slovo-neni-spec)');
+    }
+  };
+  radky.forEach((l, i) => {
+    const h = l.match(/^## (\d{4}-\d{2}-\d{2})\b/);
+    if (h) { konec(); zaznam = { datum: h[1], radek: i + 1, nosic: null, rozhodl: null }; return; }
+    if (!zaznam) return;
+    if (/^- \*\*Nosič:\*\*/.test(l)) zaznam.nosic = l;
+    if (/^- \*\*Rozhodl:\*\*/.test(l)) zaznam.rozhodl = l + ' ' + (radky[i + 1] && /^\s{2}\S/.test(radky[i + 1]) ? radky[i + 1] : '');
+  });
+  konec();
+  return vady;
+}
+const CLAUDE_TXT = fs.existsSync(R + '/CLAUDE.md') ? fs.readFileSync(R + '/CLAUDE.md', 'utf8') : '';
+const EXISTUJE = {
+  soubor: (c) => fs.existsSync(R + '/' + c) || fs.existsSync(R + '/scripts/' + c) || fs.existsSync(R + '/scripts/utils/' + c)
+    || fs.existsSync(R + '/hooks/claude/' + c) || fs.existsSync(R + '/memory/' + c),
+  para: (p) => new RegExp('### §' + p + '\\b').test(CLAUDE_TXT) || new RegExp('§' + p + '→').test(CLAUDE_TXT),
+};
+if (process.argv.includes('--test-nosic')) {
+  // životní cyklus záznamu: starý bez nosiče projde · nový bez nosiče / se špatným nosičem / bez typu / otázka jako rozhodnutí neprojde
+  const ex = { soubor: (c) => c === 'scripts/verify_x.js' || c === 'CLAUDE.md', para: (p) => p === '20' };
+  const Z = (d, nos, roz) => ['## ' + d + ' (1) — x', '', roz === undefined ? '- **Rozhodl:** owner (pokyn) *„udělej to“*' : roz, nos === undefined ? '- **Nosič:** scripts/verify_x.js' : nos];
+  const P = [
+    ['starý záznam bez nosiče projde', Z('2026-12-03', '', '- **Rozhodl:** owner *„x?“*'), 0],
+    ['nový se správným nosičem a typem projde', Z('2026-12-04'), 0],
+    ['nosič § existující projde', Z('2026-12-04', '- **Nosič:** CLAUDE.md §20'), 0],
+    ['nosič „žádný — proč“ projde', Z('2026-12-04', '- **Nosič:** žádný — jednorázová oprava textu'), 0],
+    ['bez řádku Nosič neprojde', Z('2026-12-04', ''), 1],
+    ['nosič s neexistujícím souborem neprojde', Z('2026-12-04', '- **Nosič:** scripts/neni.js'), 1],
+    ['nosič s neexistujícím § neprojde', Z('2026-12-04', '- **Nosič:** §99'), 1],
+    ['nosič bez souboru, §, i „žádný“ neprojde', Z('2026-12-04', '- **Nosič:** budu si pamatovat'), 1],
+    ['Rozhodl bez typu neprojde', Z('2026-12-04', undefined, '- **Rozhodl:** owner *„udělej to“*'), 1],
+    ['otázka vedená jako rozhodnutí neprojde', Z('2026-12-04', undefined, '- **Rozhodl:** owner (rozhodnutí) *„nemůže to být jinak?“*'), 1],
+    ['otázka vedená jako otázka projde', Z('2026-12-04', undefined, '- **Rozhodl:** CODE-tune na ownerovu otázku *„nemůže to být jinak?“*'), 0],
+  ];
+  let zle = 0;
+  for (const [jm, txt, ma] of P) { const n = kontrolaNosice(txt.filter((x) => x !== ''), ex).length; const ok = ma ? n > 0 : n === 0; if (!ok) zle++; console.log((ok ? 'OK    ' : 'FAIL  ') + jm + (ok ? '' : ' (vad ' + n + ')')); }
+  console.log(zle ? 'FAIL  samotest nosiče: ' + zle + ' z ' + P.length : 'OK    samotest nosiče: ' + P.length + ' stavů');
+  process.exit(zle ? 1 : 0);
+}
+const NOSIC_VADY = kontrolaNosice(lines, EXISTUJE);
+if (NOSIC_VADY.length) {
+  console.log('FAIL  záznam DECISIONS bez nosiče nebo s ownerovou větou bez typu (od ' + NOSIC_FROM + '):');
+  NOSIC_VADY.forEach((v) => console.log('  · ' + v));
+  process.exit(1);
+}
+
 // `Affected doc(s): CLAUDE.md §2 · memory/MEMORY.md · runar-config.js`
 // 2026-12-01: + json/mjs a hranice za příponou — „golden_baseline.json“ se dřív četlo jako „golden_baseline.js“ (FAIL „není v gitu“).
 const NAME = /[\w./-]+\.(?:md|json|mjs|js|ts|py|sql)(?![\w])/g;
