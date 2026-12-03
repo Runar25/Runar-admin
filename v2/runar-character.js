@@ -1975,7 +1975,10 @@ function _thoughtLine(lng, rune, sfera) {
 // Myšlenka (2026-09-30, KUKY „nasaď to“) jen pro tarif s TIERS.*.reading_thought (admin = premium, jako Ask); otestované EVAL_LOG
 // 2026-09-30 (4)(6); 2026-10-03 (KUKY „myšlenku ✦ i pro Podkovu a Yggdrasil“) i Horseshoe a Yggdrasil. Připomínka délky jen u single
 // (2026-10-04, audit promptu bod 2: s číslem ÚPLNĚ na konci — za ✦; viz _lengthReminder).
-var _THOUGHT_SOURCE = { SINGLE: 0, KRIZ: 0, NORNS: 2, HORSESHOE: 6, YGGDRASIL: 3 };
+// 2026-12-03 (owner, hlášení 1df15b4c: „Měli by jsme odstranit myšlenku že všech spreadu.“; DECISIONS 2026-12-03 (2)): ✦ jen u single,
+// ze všech spreadů pryč. Do té doby KRIZ: 0, NORNS: 2, HORSESHOE: 6, YGGDRASIL: 3 (zdrojové pozice a důvody výš). Návrat = vrátit klíče
+// do mapy (§21: napřed pojmenovat, co na ✦ ve spreadu vadilo). Parser a kresba ✦ ve spreadu zůstávají (staré záznamy v deníku).
+var _THOUGHT_SOURCE = { SINGLE: 0 };
 function _myslenkaPro(tier, admin) { return !!(TIERS[admin ? 'premium' : tier] || {}).reading_thought; }
 function _thoughtRuny(kind, runes, lng) {
   if (!Object.prototype.hasOwnProperty.call(_THOUGHT_SOURCE, kind)) return '';

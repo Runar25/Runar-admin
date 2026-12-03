@@ -60,14 +60,13 @@ for (const L of ['en', 'is']) {
   // Ansuz dál 1. odstavec (owner „keep“). Hlídá, že mapa opravdu platí, ne jen že existuje.
   ocek(L + ' single: Uruz bez 1. odstavce', ODST.Uruz === 2 && s1.indexOf(UI[L].coll_rune.Uruz[0]) === -1);
   ocek(L + ' single: Ansuz 1. odstavec', TF('SINGLE', [runa('Ansuz')], L).indexOf(UI[L].coll_rune.Ansuz[0]) !== -1);
-  ocek(L + ' Kříž: zdroj = střed', k.indexOf(zdroj('Blank')) !== -1 && k.indexOf(zdroj('Sowilo')) === -1);
-  ocek(L + ' Norny: zdroj = Skuld', n.indexOf(zdroj('Perth')) !== -1 && n.indexOf(zdroj('Nauthiz')) === -1);
-  // 2026-10-03 (KUKY „i pro Podkovu a Yggdrasil“): Podkova = runa 7 Výsledek, Yggdrasil = runa 4 Midgard; ostatní pozice zdrojem nejsou.
+  // 2026-12-03 (owner, hlášení 1df15b4c; DECISIONS 2026-12-03 (2)): spready ✦ NEMAJÍ — žádný druh spreadu, žádná pozice, i pro Premium.
+  // Do té doby: Kříž střed, Norny Skuld, Podkova runa 7, Yggdrasil runa 4 (2026-10-03 KUKY „i pro Podkovu a Yggdrasil“).
   const sedm = ['Fehu', 'Uruz', 'Thurisaz', 'Ansuz', 'Raidho', 'Kenaz', 'Gebo'].map(runa);
   const devet = ['Wunjo', 'Hagalaz', 'Nauthiz', 'Isa', 'Jera', 'Eihwaz', 'Perth', 'Algiz', 'Sowilo'].map(runa);
   const hs = TF('HORSESHOE', sedm, L), yg = TF('YGGDRASIL', devet, L);
-  ocek(L + ' Podkova: zdroj = runa 7 (Výsledek)', hs.indexOf(MARK[L]) === 0 && hs.indexOf(zdroj('Gebo')) !== -1 && hs.indexOf(zdroj('Fehu')) === -1);
-  ocek(L + ' Yggdrasil: zdroj = runa 4 (Midgard)', yg.indexOf(MARK[L]) === 0 && yg.indexOf(zdroj('Isa')) !== -1 && yg.indexOf(zdroj('Wunjo')) === -1 && yg.indexOf(zdroj('Sowilo')) === -1);
+  for (const [jm, t, runy] of [['Kříž', k, pet], ['Norny', n, tri], ['Podkova', hs, sedm], ['Yggdrasil', yg, devet]])
+    ocek(L + ' ' + jm + ': bez myšlenky ✦', t.indexOf(MARK[L]) === -1 && !runy.some((r) => t.indexOf(zdroj(r.n)) !== -1), t.slice(0, 60));
   // _promptDraws pozná, že prompt myšlenku nesl
   ocek(L + ' _promptDraws.thought', (S._promptDraws('X\n' + s1, L) || {}).thought === 1);
 }
@@ -103,4 +102,4 @@ for (const [jm, kus] of [['single prompt', "prompt += _promptKonec('SINGLE', [dr
     && th[1].indexOf('Hverju') !== -1 && th.every((x) => x.indexOf('PÍRKO ') === 0 && x.indexOf('✦') === -1), JSON.stringify(th));
 }
 if (vady.length) { vady.forEach((v) => console.log('FAIL  ' + v)); console.log('CELKEM ' + vady.length + ' vad v myšlence ✦'); process.exit(1); }
-console.log('OK    myšlenka ✦: Rune Seeker/Standard/Premium/admin (návštěvník ne), single·Kříž·Norny·Podkova·Yggdrasil se správnou zdrojovou runou (EN+IS), oddělená od textu a hlasu — i v deníku (zlatý řádek)');
+console.log('OK    myšlenka ✦: Rune Seeker/Standard/Premium/admin (návštěvník ne), jen single se správnou zdrojovou runou, spready bez ✦ (EN+IS), oddělená od textu a hlasu — i v deníku (zlatý řádek)');

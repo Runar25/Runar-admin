@@ -124,7 +124,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.32-kenaz-sphere-steers';   // 2026-12-02: P22 sféra Kenazu řídí úhel, konec a ✦ (SFERY_RUN)   // 2026-12-02: P22 Kenaz + 3 atmosférické varianty vedle tří sfér   // 2026-12-02: P22 Kenaz jen tři obrazy sfér, ostatní vypnuté   // 2026-12-02: 18 pochybných obrazů pravdivě a srozumitelně (+ 2 EN)   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
+const RUNAR_PROMPT_VERSION = 'v5.33-thought-single-only';   // 2026-12-03: ✦ jen u single, ze spreadů pryč (hlášení 1df15b4c)   // 2026-12-02: P22 sféra Kenazu řídí úhel, konec a ✦ (SFERY_RUN)   // 2026-12-02: P22 Kenaz + 3 atmosférické varianty vedle tří sfér   // 2026-12-02: P22 Kenaz jen tři obrazy sfér, ostatní vypnuté   // 2026-12-02: 18 pochybných obrazů pravdivě a srozumitelně (+ 2 EN)   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -5771,7 +5771,10 @@ function _thoughtLine(lng, rune, sfera) {
 // Myšlenka (2026-09-30, KUKY „nasaď to“) jen pro tarif s TIERS.*.reading_thought (admin = premium, jako Ask); otestované EVAL_LOG
 // 2026-09-30 (4)(6); 2026-10-03 (KUKY „myšlenku ✦ i pro Podkovu a Yggdrasil“) i Horseshoe a Yggdrasil. Připomínka délky jen u single
 // (2026-10-04, audit promptu bod 2: s číslem ÚPLNĚ na konci — za ✦; viz _lengthReminder).
-var _THOUGHT_SOURCE = { SINGLE: 0, KRIZ: 0, NORNS: 2, HORSESHOE: 6, YGGDRASIL: 3 };
+// 2026-12-03 (owner, hlášení 1df15b4c: „Měli by jsme odstranit myšlenku že všech spreadu.“; DECISIONS 2026-12-03 (2)): ✦ jen u single,
+// ze všech spreadů pryč. Do té doby KRIZ: 0, NORNS: 2, HORSESHOE: 6, YGGDRASIL: 3 (zdrojové pozice a důvody výš). Návrat = vrátit klíče
+// do mapy (§21: napřed pojmenovat, co na ✦ ve spreadu vadilo). Parser a kresba ✦ ve spreadu zůstávají (staré záznamy v deníku).
+var _THOUGHT_SOURCE = { SINGLE: 0 };
 function _myslenkaPro(tier, admin) { return !!(TIERS[admin ? 'premium' : tier] || {}).reading_thought; }
 function _thoughtRuny(kind, runes, lng) {
   if (!Object.prototype.hasOwnProperty.call(_THOUGHT_SOURCE, kind)) return '';

@@ -136,8 +136,9 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   const pN = S.buildNornsPrompt(u(''), ['Fehu', 'Isa', 'Kenaz'].map(runa), 'en', []) + S._promptKonec('NORNS', ['Fehu', 'Isa', 'Kenaz'].map(runa), 'en', true);
   const dN = S._promptDraws(pN, 'en') || {};
   const zadnaVeta = (p) => !Object.keys(SF.Kenaz).some((k) => p.indexOf(SF.Kenaz[k].konec.en) !== -1 || (SF.Kenaz[k].mysl && p.indexOf(SF.Kenaz[k].mysl.en) !== -1));
-  rekni(!dF.sfera && zadnaVeta(pF) && !dN.sfera && zadnaVeta(pN) && pN.indexOf(UI.en.coll_rune.Kenaz[0]) !== -1,
-    'bez sféry beze změny: Fehu single i Kenaz ve spreadu (Norny, ✦ z Kolekce) bez věty sféry');
+  // 2026-12-03: spready ✦ nemají vůbec (hlášení 1df15b4c, DECISIONS 2026-12-03 (2)) — Norny tu hlídají jen to, že sféra spread neřídí.
+  rekni(!dF.sfera && zadnaVeta(pF) && !dN.sfera && zadnaVeta(pN) && pN.indexOf('✦') === -1,
+    'bez sféry beze změny: Fehu single i Kenaz ve spreadu (Norny, bez ✦) bez věty sféry');
   vm.runInContext('IMG_PIN = null;', S);
 }
 
