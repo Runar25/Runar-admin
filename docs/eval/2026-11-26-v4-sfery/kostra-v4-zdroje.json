@@ -1,0 +1,260 @@
+{
+ "_co": "Rejstřík zdrojů kostry V4: každý ownerův bod oddílu 2 v kostra-v4-historie.md (H<n>) má TYP (rozhodnutí · směr · otázka · pochybnost · přemýšlení · příklad · hodnocení) a OVĚŘENO (proti čemu byl zkontrolován: jádro, novější body, měření). Řádek kostry, který platí, se smí opřít jen o rozhodnutí nebo směr, ne o přebitý bod. Owner 2026-12-03: „jak to, že jsi to jen zapsal bez ověření? … všechno, co dostaneš od někoho, musíš zkontrolovat. I ode mě.“ Kontrola: node scripts/verify_kostra_v4.js.",
+ "zdroje": {
+  "H1": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu; novější H11 rozvádí"
+  },
+  "H2": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu; „jeden obraz na runu“ zpřesnilo H51 (1–3 na sféru) — platí rozmanitost"
+  },
+  "H3": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H4": {
+   "typ": "rozhodnutí",
+   "overeno": "nahradilo D 2026-12-02 (5) (pět domén)",
+   "prekonano": [
+    "D"
+   ]
+  },
+  "H5": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H6": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H7": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu; třetí osoba souhlasí s H27"
+  },
+  "H8": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H9": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu; „napřed ukázka“ — rozhodnutí až po ní"
+  },
+  "H10": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H11": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H12": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu; záměna není vada (H32) souhlasí"
+  },
+  "H13": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H14": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu; souhlasí s H23 a 4J7 (ověřený obraz)"
+  },
+  "H15": {
+   "typ": "směr",
+   "overeno": "owner sám: „počet je náčrt“ — zkoumá se; jádro 4J1–4J10 bez rozporu"
+  },
+  "H16": {
+   "typ": "rozhodnutí",
+   "overeno": "rozhodnuto testovat tři cesty, pořadí otevřené (oddíl 8)"
+  },
+  "H17": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu; prostředí rozšířilo D 2026-12-02 (5)"
+  },
+  "H18": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H19": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H20": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H21": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu; souhlasí s měřením S08/S12 (slovo ze zadání se vysloví)"
+  },
+  "H22": {
+   "typ": "směr",
+   "overeno": "místo emoce upřesnilo H47 a H57",
+   "prekonano": [
+    "H47",
+    "H57"
+   ]
+  },
+  "H23": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu; souhlasí s H14"
+  },
+  "H24": {
+   "typ": "směr",
+   "overeno": "obrazy v2 nahrazuje systém (H49, H56)",
+   "prekonano": [
+    "H49"
+   ]
+  },
+  "H25": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H26": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H27": {
+   "typ": "rozhodnutí",
+   "overeno": "zkouší se (test), jádro 4J1–4J10 bez rozporu"
+  },
+  "H28": {
+   "typ": "směr",
+   "overeno": "dramaturgii vět upřesnilo H57",
+   "prekonano": [
+    "H57"
+   ]
+  },
+  "H29": {
+   "typ": "rozhodnutí",
+   "overeno": "owner „ok“ ke zkoušce; jádro 4J1–4J10 bez rozporu"
+  },
+  "H30": {
+   "typ": "přemýšlení",
+   "overeno": "owner: „stojí za hlubší prozkoumání“ — ne rozhodnutí; věta 2 rozhodlo H57/H58"
+  },
+  "H31": {
+   "typ": "přemýšlení",
+   "overeno": "owner: „to se asi bude celé měnit“ — odhad"
+  },
+  "H32": {
+   "typ": "rozhodnutí",
+   "overeno": "D 2026-11-28 (1); jádro 4J1–4J10 bez rozporu"
+  },
+  "H33": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H34": {
+   "typ": "rozhodnutí",
+   "overeno": "souhlas s testem, ne s obsahem vět; jádro 4J1–4J10 bez rozporu"
+  },
+  "H35": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H36": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H37": {
+   "typ": "rozhodnutí",
+   "overeno": "souhlas s testem T8; jádro 4J1–4J10 bez rozporu"
+  },
+  "H38": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H39": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H40": {
+   "typ": "hodnocení",
+   "overeno": "hodnocení konkrétních obrazů — údaj u zdroje (knihovna), ne pravidlo"
+  },
+  "H41": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H42": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu; rozšířeno o jednotky (H56)"
+  },
+  "H43": {
+   "typ": "rozhodnutí",
+   "overeno": "souhlas s testem T3 (los věty 3); dramaturgii věty 3 určilo H57",
+   "prekonano": [
+    "H57"
+   ]
+  },
+  "H44": {
+   "typ": "rozhodnutí",
+   "overeno": "věta 2 = definice jako ve v2 (k T3); překonalo H57 (vnitřní kompas) a H58 (definice jako věta pod čtením)",
+   "prekonano": [
+    "H57",
+    "H58"
+   ]
+  },
+  "H45": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H46": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H47": {
+   "typ": "rozhodnutí",
+   "overeno": "souhlas s T4: tón 0 účinku (měřeno); jádro 4J1–4J10 bez rozporu"
+  },
+  "H48": {
+   "typ": "rozhodnutí",
+   "overeno": "pořadí práce (konce před T5); jádro 4J1–4J10 bez rozporu"
+  },
+  "H49": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H50": {
+   "typ": "rozhodnutí",
+   "overeno": "pojmy opravilo H56/H57 (vrstva ≠ sféra) — pořadí platí, výklad pojmu ne",
+   "prekonano": [
+    "H56"
+   ]
+  },
+  "H51": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu; příklady jevišť = měřítko (H58)"
+  },
+  "H52": {
+   "typ": "přemýšlení",
+   "overeno": "owner se ptal („jak by to mohlo fungovat? je to dobrý nápad?“, „nevím, jestli je to dobrá cesta“); cesta (b) porušuje 4J2 a 4J7 → rozhodlo H57"
+  },
+  "H53": {
+   "typ": "pochybnost",
+   "overeno": "owner: „nevím, co má dělat“ — ne směr; věty určilo H57"
+  },
+  "H54": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu; doloženo rešerší proc-se-clovek-pozna.md"
+  },
+  "H55": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu"
+  },
+  "H56": {
+   "typ": "směr",
+   "overeno": "jádro 4J1–4J10 bez rozporu; „najdi systém“ → system-obrazu.md"
+  },
+  "H57": {
+   "typ": "rozhodnutí",
+   "overeno": "Gemini oprava ověřena bod po bodu proti jádru (4J2, 4J7, 4J8) a D 2026-12-02 (5); jediná chyba Gemini: H-S2 17 slov (limit 16)"
+  },
+  "H58": {
+   "typ": "rozhodnutí",
+   "overeno": "definice runy jako věta pod čtením souhlasí s 4J8 a s ownerovým 2026-12-02 18:04 („chci ji vidět i mimo naše 4 věty a mimo Ask“); „ověřit vše, i ode mě“ = CLAUDE.md §24"
+  }
+ }
+}

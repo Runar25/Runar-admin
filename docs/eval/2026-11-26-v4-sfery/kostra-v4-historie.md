@@ -144,6 +144,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     jak to bude … Gemini ti to opravil. Protože v tom máš pořád chaos, tak chci, abys prošel to, co ti opravil, a zjistil, proč to je
     špatně. Gemini verze je poslední správná.“* Gemini: věta 2 = vnitřní kompas, věta 3 = třecí bod, věta 4 = závěrečný hrot; emoce jen ve
     větě 4 nebo mimo čtení (ne přepis obrazu); jeviště z pěti domén; H-S2 plynuleji. → [system-obrazu.md](system-obrazu.md) oddíl 6.
+58. **Definice runy pod čtením; ověřit všechno; vzory jako měřítko** (2026-12-03 večer, doslova): *„jak to, že jsi to jen zapsal bez ověření?
+    … 2. slovníková definice může být uvedena někde jinde. Dáme to jako větu stejnou, co máme myšlenku pod čtením. 3. já si taky myslel, že je
+    to dobrý nápad. To, že to jiná session nenašla a ty jsi to nezkontroloval, je největší chyba. Všechno, co dostaneš od někoho, musíš
+    zkontrolovat. I ode mě. 4. ty „obrazy“, co jsem napsal, jsou měřítko pro to, co já nazývám obraz, který v člověku vytvoří dojem, že je
+    v obraze, protože to funguje u mě. Pokud je můžeme použít pro nějaké runy, můžeme na ně vytvořit obrazy.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

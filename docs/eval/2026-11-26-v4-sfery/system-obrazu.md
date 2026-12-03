@@ -31,7 +31,8 @@ vymyslet obraz … musíš brát v potaz všechny ovlivňující faktory, ne jen
 - **Jeviště** — zážitek, který zná skoro každý, vždy z jedné z **pěti domén** (Land, Craft, Hearth, Wayfaring, Body — D 2026-12-02 (5)).
   Seznam se rozšiřuje systematicky po doménách (brod přes řeku, loď na vlnách, dílenský stůl, práh dveří, dech v mrazu …), aby se pro 25 run
   neopakovala pořád pláž a výšlap. Ownerovy vzory (oheň v krbu, chůze po pláži, výšlap, cesta lesem, dva u ohně na pláži) jsou **měřítko
-  síly**, ne hranice seznamu. Krásné místo je jen kulisa — obraz je, **co se na něm stane** (rešerše
+  obrazu, ve kterém má člověk dojem, že je v obraze** — a kde se k runě hodí, vytvoří se na ně obraz (owner 2026-12-03, kostra H58); hranice
+  seznamu to nejsou. Krásné místo je jen kulisa — obraz je, **co se na něm stane** (rešerše
   [proc-se-clovek-pozna.md](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md)).
 - **Obraz** — jeviště + slova + děj sféry v jedné větě (≤ 16 slov). Každé plnovýznamové slovo nese vrstvu nebo jeviště.
 

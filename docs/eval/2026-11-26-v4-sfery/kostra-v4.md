@@ -9,6 +9,9 @@ rušil starší bez škrtu (rozbor P6: [system-obrazu.md](system-obrazu.md)).
 - Zdroj v závorce: **H<n>** = bod oddílu 2 v [kostra-v4-historie.md](kostra-v4-historie.md) (ownerova slova doslova, do 2026-12-03, H50–H55
   ze 3. 12.) · **D** = `RUNAR_DECISIONS.md`. Historie se nepřepisuje.
 - Nový ownerův výrok **přepíše řádek tady** (a doslovná citace jde do historie jako další H); nepřidává se další bod na konec.
+- **Všechno, co přijde — od ownera, jiné session, Gemini — se napřed ověří** proti jádru, novějším bodům a měření (owner 2026-12-03: *„všechno,
+  co dostaneš od někoho, musíš zkontrolovat. I ode mě.“*). Každý bod historie má v [kostra-v4-zdroje.json](kostra-v4-zdroje.json) typ a co
+  bylo ověřeno; `node scripts/verify_kostra_v4.js` (pre-commit) nepustí platný řádek, který stojí na otázce, pochybnosti nebo přebitém bodu.
 - **Do kostry jde jen rozhodnutí a směr.** Ownerova otázka, pochybnost („nevím, co má dělat“), přemýšlení nahlas a příklad zůstávají jen
   v historii — nikdy jako pravidlo ani jako citace v řádku (owner 2026-12-03: *„moje poznámky, které nejsou cesta pro systém, jsi uvedl jako
   kostru“*). Před zápisem zkontrolovat proti jádru (oddíl 3) a proti novějšímu zdroji; rozbor [system-obrazu.md](system-obrazu.md) oddíl 6.
@@ -16,8 +19,7 @@ rušil starší bez škrtu (rozbor P6: [system-obrazu.md](system-obrazu.md)).
 
 ## 1. Cíl
 - V4 je **nový ekosystém** výkladu, ne další verze promptu v2; Rúnar zůstává (H1, H11). Základ je **runa dne**, která v člověku vyvolá něco,
-  co chce ten den prozkoumat v **single** čtení; pak Ask. Hledáme, jak člověka u appky udržet a aby se vracel — *„musí si od nás něco
-  odnést“* (H11, owner 2026-12-03 v H52).
+  co chce ten den prozkoumat v **single** čtení; pak Ask. Hledáme, jak člověka u appky udržet (H11).
 - Obraz je forma, jak čtení udělat zajímavým a dostat do něj **islandskou přírodu** (owner 2026-12-02, [system-obrazu.md](system-obrazu.md) P3).
 - Staví se **v labu z kusů v2**, do kódu jde jako **druhá cesta vedle v2** po schválení (H33). **Všechno tady, žádné volání API** (H35, H41).
 - **Fakta musí být pravdivá** — co člověk zná, musí sedět (H42); jednotky metrické (owner 2026-12-03).
@@ -50,11 +52,12 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
 ## 4. Obsah runy: vrstvy, sféry, obrazy — systém v [system-obrazu.md](system-obrazu.md)
 - **Pojmy** (owner 2026-12-02: *„vrstvy, které se dají vyložit zvlášť, a sféry, které jsou interakce mezi vrstvami“*): **vrstva** = síla runy
   s lidským významem a víc fyzickými podobami · **sféra** = děj mezi vrstvami · **slovo** = podoba vrstvy ve scéně · **jeviště** = zážitek,
-  který zná skoro každý, z pěti domén (D 2026-12-02 (5)) · **obraz** = jeviště + slova + děj sféry (H55). Pořadí: sféra → co dělá → slova → obraz, nebo obráceně (H50, owner
-  2026-12-03). Data: [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json), [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json);
+  který zná skoro každý, z pěti domén (D 2026-12-02 (5)) · **obraz** = jeviště + slova + děj sféry (H55). Pořadí: sféra → co dělá → slova → obraz, nebo obráceně (H50, H56). Data: [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json), [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json);
   hlídá `scripts/verify_obrazy_navrh.js`.
 - **Sféry:** runa jich má, kolik dovolí (H3); sféra je směr z napětí runy a podnět k zvědavosti (H12); zdroj = ownerův popis runy; záměna
   s jinou runou není vada (H32, D 2026-11-28 (1)); Kenaz bez vředu (H8).
+- **Ownerovy vzory** (oheň v krbu, chůze po pláži, výšlap, cesta lesem) jsou měřítko obrazu, ve kterém má člověk dojem, že je v obraze;
+  kde se k runě hodí, vytvoří se na ně obraz (H58).
 - **Obraz:** úplně nový, rozmanitý (H2); dodáváme ho my, model ho jen upravuje (H14, H23); typický zážitek, ve kterém se člověk pozná, ne
   pohlednice (H51, H54); **1–3 nejsilnější obrazy na sféru** jako základ (H51); každé slovo má význam (owner 2026-12-02); pět domén, moderní
   zatím ne (D 2026-12-02 (5)); roční období stranou (H38); atmosféra = lidský prožitek (postup-obraz 5.9).
@@ -72,7 +75,8 @@ owner 2026-12-03 k opravě od Gemini: *„Gemini verze je poslední správná“
 | věta | co dělá | stav |
 |---|---|---|
 | 1 vstupní brána | hotový obraz z knihovny se všemi vrstvami sféry; model ho jen upravuje; úhel otevření zkusit bez něj (H29) | ✅ |
-| 2 vnitřní kompas | přeloží vrstvy z věty 1 do obecného lidského principu, ve třetí osobě, **bez slovníkové definice runy** — aby čtenář věděl, na co se v obrazu dívá | ✅ směr (nahrazuje „definici jako ve v2“, H44); test zatím ne |
+| 2 vnitřní kompas | přeloží vrstvy z věty 1 do obecného lidského principu, ve třetí osobě, **bez slovníkové definice runy** — aby čtenář věděl, na co se v obrazu dívá (H57) | ✅ směr; test zatím ne |
+| definice runy | slovníková definice runy jako **samostatná věta pod čtením**, stejně jako myšlenka ✦ — mimo čtyři věty i mimo Ask (H58) | ✅ směr; podoba a místo v UI zatím ne |
 | 3 třecí bod | zapojí další vrstvu obrazu (vedlejší účinek, přílišná síla, špatná chvíle) a ukáže, kde v lidském jednání vzniká chyba nebo slepé místo; neopakuje kulisy věty 1 | 🔶 neověřeno — jak to dopadne, ukáže test |
 | 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi vrstvami; otevírá dveře do Asku; emoce smí měnit jen tady (oddíl 6) | 🔶 neověřeno — jak to dopadne, ukáže test |
 | osoba | třetí osoba bez „you“ (H27); „you“ jako pozorovatel až po T4 (H46) | ✅ zkouší se |
@@ -94,7 +98,7 @@ co v zadání stojí jako slovo, model vysloví (S08, S12) — emoci mu nepojmen
 | [T0](t0/README.md) | zadání V4, třídění obrazů v2, kalibrace soudce | hotovo 2026-11-28 |
 | [T1](t1/README.md) | drží zadání hotový obraz, zůstane 3. osoba? | 2026-11-28 |
 | [T2](t2/README.md) | víc pokračování jednoho obrazu (věta 3) | 2026-12-01 |
-| [T3](t3/README.md) | jak má znít věta 2 → D1 (H44) | 2026-12-01 |
+| [T3](t3/README.md) | jak má znít věta 2 (tehdy definice D1; dnes kompas a definice pod čtením — H57, H58) | 2026-12-01 |
 | [T4](t4/README.md), [T4b](t4b/README.md) | emoce jako tón → tón 0 účinku; konce s formulí | 2026-12-01/02 |
 | T5 | islandsky | čeká na opravu konců (H48) |
 Měřítka čtení 4M1–4M7: [kostra-v4-historie.md](kostra-v4-historie.md) oddíl 7 (4M1: soudce runu zná, záměna není vada). Měřítka obrazu:
