@@ -86,3 +86,70 @@ jak to bude … chci, abys prošel to, co ti opravil, a zjistil, proč to je šp
 pochybnost, nebo příklad — a aniž bych ji přiložil k jádru a k novějšímu zdroji. **Pravidlo:** do kostry jde jen rozhodnutí a směr; otázka,
 pochybnost a přemýšlení nahlas zůstávají v historii (kostra-v4.md „Jak číst a jak psát“). Předání od jiné session je taky jen zpráva —
 ownerova slova se čtou celá v přepisu, ne ve shrnutí.
+
+## 7. Návod krok za krokem (owner 2026-12-03: „dej mi podrobný návod, takže sféry, vrstvy atd.“)
+Příklad v každém kroku: Hagalaz ([knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json)). Zdroj významu je jen ownerův popis runy
+(`RUNAR_POPISY_RUN.md`). Všechno, co přijde odjinud (Gemini, jiná session, i ownerova věta), se napřed ověří — čím je a jestli sedí s jádrem.
+
+**Krok 1 — Vrstvy (síly runy).** Přečti celý popis a vypiš síly a prvky, které v něm působí — 3 až 6.
+Ke každé zapiš: **název** · **lidský význam** (co to je v životě člověka, obyčejnou řečí) · **citaci doslova** z popisu · **podoby** (aspoň dvě
+fyzické, z různých domén — ne jen symbol runy).
+| vrstva | lidský význam | citace | podoby |
+|---|---|---|---|
+| V1 síla zvenčí | co přijde bez zavolání a nikdo to neřídí; není to trest | „Je to narušení, které nepřišlo na zavolání.“ | kroupy · vlna, která doběhne dál · sesuv (skriða) · vichr · příval |
+| V2 co vypadalo pevně | na co se člověk spoléhal | „…změní něco, co ještě před chvílí vypadalo pevně.“ | věci na pláži · stará stezka · plán dne · stan · plot |
+| V3 co je pryč | ztráta, beze slova o smyslu | „Některé věci jsou pryč.“ | podemletý břeh · odnesené věci |
+| V4 co se ukázalo | co bylo zakryté a teď je vidět | „Některé se ukázaly.“ | vrak v písku · kámen pod drnem · díra ve střeše |
+| V5 co zůstalo | co drželo samo (kořeny), ne odměna | „…některé možná přežily … pevné kořeny.“ | skála · stará bříza · brambory pod zemí |
+| V6 jinak než předtím | postaru to nejde — ne slib, že bude líp | „…kdy už není možné pokračovat přesně tak jako předtím.“ | výstup z vedlejšího údolí · zavřená stará cesta |
+Kontrola: každá vrstva má citaci; žádná nepochází z Gemini ani z „moderních významů“; podoby nejsou všechny symbol (kroupy).
+
+**Krok 2 — Sféry (děje mezi vrstvami).** Najdi v popisu místa, kde se něco **děje mezi dvěma a více vrstvami**. Každé takové místo je sféra;
+runa jich má, kolik popis dovolí. Ke každé zapiš: **název** · **děj** („V1 během chvíle změní V2“) · **citaci** · **situaci** obyčejnou řečí (co se
+stane člověku) · **stín** (co když je toho moc, málo, nebo přijde ve špatnou chvíli) · **seznam vrstev** v ději.
+| sféra | děj | situace | stín |
+|---|---|---|---|
+| S1 Narušení, které nepřišlo na zavolání | V1 během chvíle změní V2 | s čím člověk počítal, se během chvíle změní zvenčí, bez varování a bez jeho viny | hledat trest nebo vinu; zastavovat, co zastavit nejde |
+| S2 Po bouři | když V1 odejde, jsou vedle sebe V3, V4, V5 | po všem člověk obchází, co bylo: co je pryč, co se ukázalo, co stojí | útěcha, že vše bylo k dobru; nebo vidět jen ztrátu |
+| S3 Postaru to už nejde | V1 vzala V2 a zbývá V6 | po události už nejde dělat věci postaru | postavit totéž znovu, jako by nic; vidět jen zkázu |
+Kontrola: dvě sféry téže runy nemají stejný děj; situace bez terapeutického slovníku; stín není rada; těžká runa bez útěchy (4J5).
+
+**Krok 3 — Slova (podoby pro sféru).** Pro každou vrstvu v ději sféry vyber jednu podobu ze seznamu z kroku 1. V sadě runy podoby střídej.
+Kontrola: hmatatelné a nadčasové (žádná moderní technika); pravdivé na Islandu; jednotky metrické. Příklad S1: V1 = vlna, V2 = boty a deka.
+
+**Krok 4 — Jeviště.** Vyber zážitek, ve kterém ta slova přirozeně jsou, z jedné z pěti domén (Land · Craft · Hearth · Wayfaring · Body).
+Ownerovy vzory (oheň v krbu, chůze po pláži, výšlap, cesta lesem) jsou měřítko — obraz, ve kterém má člověk dojem, že je v něm; kde se k runě
+hodí, použij přímo je. Jeviště je kulisa: **na jevišti se musí stát děj sféry**. Příklad S1: vlna → pláž (Land).
+
+**Krok 5 — Věta obrazu.** Jeviště + slova + děj sféry v jedné větě: přítomný čas, jeden děj, nejvýš 16 slov. Každé plnovýznamové slovo nese
+vrstvu nebo jeviště (co nenese nic, jde pryč). Osoba jen, když bez ní děj není (seeker: v ději · pozorovatel · jen čtenář).
+Příklad S1: *„On the beach one wave runs far past the rest and takes the shoes and blanket.“*
+| slovo | nese |
+|---|---|
+| beach | J — chůze po pláži |
+| wave · runs far past the rest · takes | V1 — síla zvenčí, během chvíle, není to trest |
+| shoes and blanket | V2 — co vypadalo bezpečně položené |
+Škrtací zkouška: kdo + sloveso („vlna vezme boty a deku“) = děj sféry S1.
+
+**Krok 6 — Islandsky.** Napsat islandsky, ne přeložit; GreynirCorrect; vazby v korpusu (Risamálheild), počty zapsat u obrazu, nula = přepsat
+nebo přiznat. Příklad: *„Á ströndinni nær ein aldan miklu lengra en hinar og tekur skóna og teppið.“*
+
+**Krok 7 — Posouzení.** Soudce (subagent bez kontextu) runu **zná** a dostane ownerův popis, sféry a ownerovy silné i odmítnuté vzory.
+Otázky: nese tuhle sféru, a jen ji? · nese význam runy podle popisu (ne jen slovo „kroupy“)? · pravda na Islandu? · ownerova škála
+silný/střední/slabý? · útěcha nebo rada? · pět znaků (všední chvíle · čin s cenou · dvě síly nebo zadrhnutí · lidský stav přes fyziku · co se
+stane). Hádání runy z 25 jednořádků ne (táhne k symbolu).
+
+**Krok 8 — Sada runy.** 1–3 obrazy na sféru. Celá runa: různá jeviště, různé podoby vrstev; symbol runy nesmí být ve všech obrazech.
+
+**Krok 9 — Zápis a stroj.** Vrstvy a sféry do `knihovna/sfery-vrstvy.json`, obrazy do `knihovna/obrazy-navrh.json`;
+`node scripts/verify_obrazy_navrh.js` — při commitu běží sám a nepustí, co nesplní kroky 1–8 (oddíl 4).
+
+**Krok 10 — Owner.** Owner dává známku (A jen on). Odmítnuté jdou do `knihovna/stare/` s jeho slovy; z důvodu odmítnutí se může stát
+pravidlo — pak do tohoto souboru a do stroje.
+
+**Obráceně** (owner: „klidně to dělej obráceně“): začni jevištěm nebo slovy, napiš větu a zpětně ke každému slovu zapiš vrstvu a k ději sféru.
+Slovo bez vrstvy jde pryč; děj, který žádnou sféru nenese, není obraz runy. Kroky 6–10 stejně.
+
+**Kde obraz stojí ve čtení:** věta 1 = obraz · věta 2 = vnitřní kompas (vrstvy přeložené na lidský princip) · věta 3 = třecí bod (další vrstva
+v akci) · věta 4 = závěrečný hrot (otázka; emoce smí měnit jen ji) · definice runy jako samostatná věta pod čtením. Věty 3 a 4 v téhle podobě
+zatím neověřené (kostra oddíl 5).
