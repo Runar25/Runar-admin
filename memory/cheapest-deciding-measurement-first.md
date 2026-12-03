@@ -6,7 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-09-30T23:12:06.710Z
-spoust_obsah: RUNAR_API_ANO|RUNAR_POKUS
+spoust_obsah: RUNAR_API_ANO|RUNAR_POKUS|\[\[nastroj:Agent\]\]
 ---
 
 Než spustíš drahé měření (agenti, dávky, workflow), udělej **to nejlevnější měření, které

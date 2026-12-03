@@ -4,6 +4,7 @@ description: "Načtení stránky ověří, že existuje — ne že je pravá; u 
 metadata:
   type: feedback
 spoust_soubor: docs/zdroje/**
+spoust_obsah: \[\[nastroj:web\]\]
 ---
 
 **Načtení URL ověří EXISTENCI, ne AUTENTICITU.** „Ověřeno přímým načtením" u webového zdroje
