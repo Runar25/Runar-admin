@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-08-04T19:27:13.652Z
+spoust_soubor: v2/runar-translations.js, v2/runar-help.html, v2/runar-privacy.html, web/site/**
 ---
 
 Každá copy, kterou uvidí uživatel (hlášky, nadpisy, tlačítka, teasery), je Rúnarův hlas — nikdy generické vymýšlení naslepo.

@@ -4,6 +4,7 @@ description: Každý e-mail, který Rúnar posílá (provoz, přihlašovací kó
 metadata:
   type: feedback
 spoust_obsah: (?i)předmět e-mailu|subject:|send-email|resend
+spoust_soubor: supabase/functions/_shared/ops_souhrn.ts, supabase/functions/ops-watch/**, supabase/functions/waitlist-join/**, supabase/templates/**
 ---
 Owner 2026-10-14 po zkušebním ranním souhrnu hlídání provozu: *„maily nesmí zabírat moc místa. to myslím obecně.“*
 Platí pro každý e-mail, který posíláme: hlídání provozu (`supabase/functions/_shared/ops_souhrn.ts`), přihlašovací kód

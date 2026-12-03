@@ -5,6 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
+spoust_soubor: v2/runar-reader.html, v2/runar-reader.css, v2/runar-shrine.html
 ---
 
 Before adding ANY new UI to Rúnar, FIRST read how the existing UI does that same job, then match it exactly. Applies to border-radius, colours, shades, fonts, sizes, spacing, hover and disabled states — everything. Never invent a new visual value.

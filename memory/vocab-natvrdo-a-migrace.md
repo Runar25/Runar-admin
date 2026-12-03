@@ -3,6 +3,7 @@ name: vocab-natvrdo-a-migrace
 description: "Jak najít natvrdo zapsané vocab/tier termíny a po přejmenování ručně grepnout staré (k CLAUDE.md §13, §10)"
 metadata:
   type: reference
+spoust_soubor: v2/runar-config.js
 ---
 
 *Přesunuto doslova z `working-style.md` 2026-11-19 (délka docu, smoke ㉝).*

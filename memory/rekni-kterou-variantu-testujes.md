@@ -4,6 +4,8 @@ description: "Než pustíš test, napiš jednou větou, kterou variantu testuje 
 metadata:
   node_type: memory
   type: feedback
+spoust_soubor: docs/eval/**, docs/kostra/**
+spoust_obsah: vypis_v2|\.postav\(|buildReadingPrompt|buildSysPrompt|RUNAR_POKUS=|DRAWN RUNE|End on one |/v1/responses|chat/completions|messages\.create
 ---
 
 Před každým testem jedna věta: „testuju variantu X (definice …), netestuju Y“ — owner tak omyl chytí v první zprávě.

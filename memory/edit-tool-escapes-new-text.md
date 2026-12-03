@@ -3,6 +3,7 @@ name: edit-tool-escapes-new-text
 description: "Edit tool na řádku s \\uXXXX (runar-translations.js) přepíše i NOVÝ text na escape sekvence; řádek se smíšenými escape a hotovými písmeny nenajde vůbec — tam patch skriptem"
 metadata:
   type: feedback
+spoust_soubor: v2/runar-translations.js
 ---
 
 V souborech s `\uXXXX` (runar-translations.js, smíšené escape a hotová písmena) nástroj Edit zapíše i nový text jako escape, nebo řádek nenajde.

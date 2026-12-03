@@ -4,6 +4,7 @@ description: "When writing an automated check, test it against every lifecycle s
 metadata:
   node_type: memory
   type: feedback
+spoust_soubor: scripts/verify_*.js, smoke.py, hooks/**, scripts/protipriklady.py
 ---
 
 When adding a check to `smoke.py`, do not stop at "green on good input, red on bad input". Enumerate the **states the inspected thing passes through** and run the check against each: not yet written · written but uncommitted · committed just now · edited later · renamed · moved to archive · deleted. A guard is code that runs on every commit for months; the states it will actually meet are the lifecycle, not the two cases you had in mind while writing it.

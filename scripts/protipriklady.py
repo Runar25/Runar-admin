@@ -130,6 +130,8 @@ PRIPADY = [
  ('obchazka', 'verify_write_surface.js', APP, 'append', '', "\nfunction _protiE(uid){ return sb.from(\"user_profiles\").update({ credits_balance: 999 }).eq('id', uid); }\n"),
  ('chyti', 'verify_model_labels.js', 'supabase/functions/claude-proxy/index.ts', 'regex', r'(const MODELS = \["claude-[a-z]+-)\d+', r'\g<1>77'),
  ('chyti', 'verify_canonical_files.js', 'RUNAR_PROTI.md', 'create', '', '# podstrčený neverzovaný kanonický doc\n'),
+ # spoušť paměti zpátky v mapě (CODE-tune 2026-12-03, převod mapy do hlaviček): mapa s klíčem pamet musí registr nosičů shodit
+ ('chyti', 'verify_nosice.js', 'scripts/utils/pravidla_mapa.json', 'replace', '"oblast": "config",', '"oblast": "config", "pamet": ["bash-no-cd-prefix"],'),
  # paměť bez nosiče (CODE-tune 2026-12-03, plán „jeden domov“): feedback paměť bez spouště, mapy i `nosic:` musí registr nosičů shodit
  ('chyti', 'verify_nosice.js', 'memory/protipriklad-bez-nosice.md', 'create', '',
   '---\nname: protipriklad-bez-nosice\ndescription: x\nmetadata:\n  type: feedback\n---\n\nPravidlo bez nosiče.\n'),

@@ -4,6 +4,7 @@ description: Významy run hledáme nové; historie je jen zdroj inspirace, ne me
 metadata:
   type: feedback
 spoust_obsah: (?i)historicky dolož|historically attested
+spoust_soubor: v2/runar-svgs.js, RUNAR_POPISY_RUN.md
 ---
 
 Významy run pro Rúnara **hledáme nové** (owner to říká dlouho, 2026-11-02 důrazně). Historie (runové básně, etymologie)

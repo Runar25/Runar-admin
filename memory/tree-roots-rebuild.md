@@ -5,6 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 174bab46-0d9e-4850-99aa-cc0917e4046f
+spoust_soubor: v2/runar-tree-prod.js, v2/runar-tree.js, v2/tree-lab-*/**, build_*composer.py, build_tree_production.py
 ---
 
 Co z léta 2026 (přestavba kořenů v labu) platí dál a nebydlí jinde. Stavbu stromu (ramena, vedlejší větve, prameny, kořeny a kolik čeho)

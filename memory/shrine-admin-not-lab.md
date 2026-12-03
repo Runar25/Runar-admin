@@ -3,6 +3,7 @@ name: shrine-admin-not-lab
 description: "runar-shrine.html je admin, ne lab — změny čtení se tam netestují a `teach` píše rovnou do produkce (runar_static_audio)"
 metadata:
   type: reference
+spoust_soubor: v2/runar-reader.html, v2/runar-reader.css, v2/runar-shrine.html
 ---
 
 *Přesunuto z `working-style.md` 2026-11-25 (audit nositelů pravidel): ukáže se při dotyku shrine (mapa „UI readeru a shrine“).*

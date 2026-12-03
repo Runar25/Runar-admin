@@ -5,6 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
+spoust_soubor: scripts/verify_*.js, smoke.py, hooks/**, scripts/protipriklady.py
 ---
 
 In the Rúnar repo, do NOT prefix Bash commands with `cd "C:/Users/zkuku/Downloads/Runar-admin" && …`, and do NOT append `2>&1 | tail -N` (or any pipe) to a command that has an allowlist rule. Both silently break the permission allowlist and make Kuky click "Allow" on commands that are already approved.

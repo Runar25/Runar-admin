@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
   modified: 2026-08-26T20:37:29.405Z
+spoust_soubor: v2/runar-character.js
 ---
 
 Znaky silného čtení, které owner opakovaně potvrdil (celkový záměr vlastní RUNAR_DESIGN „Co má čtení v člověku vyvolat“):

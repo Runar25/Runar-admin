@@ -5,6 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b
+spoust_soubor: v2/runar-translations.js, v2/runar-character.js
 ---
 
 Islandština: napřed urči rod podstatného jména (kk / kvk / hk), teprve pak tvar přídavného; rod neodhaduj z koncovky ani z angličtiny.

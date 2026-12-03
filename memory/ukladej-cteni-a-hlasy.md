@@ -4,6 +4,8 @@ description: Každé vygenerované čtení i hlas se ukládá (mimo repo) s tím
 metadata:
   type: feedback
 nosic: scripts/utils/zaloha_cteni.js (Stop hook) + scripts/utils/hlas_archiv.js
+spoust_soubor: docs/eval/**, docs/kostra/**
+spoust_obsah: vypis_v2|\.postav\(|buildReadingPrompt|buildSysPrompt|RUNAR_POKUS=|DRAWN RUNE|End on one |/v1/responses|chat/completions|messages\.create
 ---
 
 Všechno, co při pokusech vygenerujeme — čtení i nahrávky hlasu — se ukládá natrvalo, i s textem, modelem a nastavením.
