@@ -14073,4 +14073,6 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Co:** S2 *„The line you keep drawing wrong comes right at last, late at night by the lamp.“* (IS Greynir čisté). Nic nevypnuto —
   Kenaz losuje z devíti, ke každé sféře tři (místo · atmosféra · událost). Sféra řídí úhel, konec a ✦ (2026-12-02 (8)). Golden 8/40,
   jen řádek obrazu.
+- **Kód je v commitu a465748**, který nese omylem zprávu „[docsync] DECISIONS 2026-12-03 (3): nasazeno claude-proxy v120“
+  (zůstala ve slotu zprávy po zablokovaném pokusu; obsah = obraz S2, verze, golden). Pushnuto — historie sdílené větve se nepřepisuje.
 - Affected doc(s): žádný — stav testu P22 vede lab CODE-read.
