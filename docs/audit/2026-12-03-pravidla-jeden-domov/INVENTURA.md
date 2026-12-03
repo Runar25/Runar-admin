@@ -5,6 +5,11 @@ sama otevřela) + **hook** (vypsal ho hook při dotyku); měří `scripts/utils/
 Navazuje na `docs/audit/2026-11-25-pamet-a-pravidla/nositele.json` (186 nositelů, kdy se MAJÍ dostat do kontextu); tady je změřeno,
 kdy se tam OPRAVDU dostaly. Návrh třídy je můj — **schvaluje owner**, nic se zatím nepřesouvá.
 
+**Stav (2026-12-03 večer):** owner *„14. proveď podle návrhu“*. Hotovo: stroj převzal `bash-no-cd-prefix`, `cela-cesta-k-souboru`,
+`paste-sql-explicitly`, `sanity-check-measurements`, `nasazuj-claude-proxy-sam`; pryč `api-guard-py-false-positive`, `ceske-nazvy-spreadu-v-kodu`,
+`read-the-check-before-push` (DECISIONS 2026-12-03 (7)). **Oprava návrhu:** `cowork-handoff-quality-bar` a `propose-content-not-code` zůstávají —
+Cowork čte tutéž paměť a jeho skill Code neupravuje.
+
 **Souhrn:** 52 pravidel, 1696 řádků; do žádné session se od 1. 11. nedostalo **34**. Návrh: S 15 (udělá stroj (hook / kontrola), text zkrátit nebo pryč) · P 31 (spoušť v situaci + krátký text) · V 1 (platí vždy → jedna věta do CLAUDE.md / karty) · A 5 (pryč nebo sloučit jinam)
 
 | pravidlo | ř. | read | hook | návrh | spoušť / mechanismus |
