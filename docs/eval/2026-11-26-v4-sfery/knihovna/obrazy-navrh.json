@@ -1,5 +1,5 @@
 {
- "_co": "Obrazy V4 podle systému ../system-obrazu.md: sféra → co dělá (děj mezi vrstvami) → slova (podoby vrstev) → jeviště z ownerových vzorů → obraz. Zatím jen Hagalaz jako ukázka systému (owner 2026-12-03: „když máš Hagalaz, tak jediný obraz, který dokážeš stvořit, je krupobití“). Předchozích 12 obrazů owner odmítl („za mě to jsou špatné obrazy“) → stare/obrazy-navrh-2026-12-03-owner-spatne.json.",
+ "_co": "Obrazy V4 podle systému ../system-obrazu.md: sféra → co dělá (děj mezi vrstvami) → slova (podoby vrstev) → jeviště z ownerových vzorů → obraz. Zatím jen Hagalaz jako ukázka systému (owner 2026-12-03: „když máš Hagalaz, tak jediný obraz, který dokážeš stvořit, je krupobití“). Předchozích 12 obrazů owner odmítl („za mě to jsou špatné obrazy“) → stare/obrazy-navrh-2026-12-03-owner-spatne.json. Gebo u krbu (G-S1-kreslo, G-S2-kreslo): první obraz ukázaný jako celek — scéna, vrstvy, co dělají, sféry (owner 2026-12-03, kostra H62).",
  "sfery": "sfery-vrstvy.json",
  "obrazy": [
   {
@@ -61,6 +61,46 @@
    "skrtaci": "sesuv vzal starou stezku, výstup začíná z vedlejšího údolí — postaru to nejde",
    "pravda": "skriður na Islandu berou stezky, ty se zavírají nebo vedou jinudy (Vestfirðir, východní fjordy)",
    "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S3 likely, jen jedna sféra · význam Hagalazu ano (už nejde pokračovat přesně jako předtím, cena = delší cesta) · pravda na Islandu ano · ownerova škála SILNÁ (výšlap) · útěcha mírně („jde to jinudy“) · pět znaků 3 ano, 2 částečně"
+  },
+  {
+   "id": "G-S1-kreslo",
+   "scena": "G-krb: krb, dva lidé, jedno teplé křeslo u ohně. Jedna chvíle ze dvou stran — kdo dá (S1) a kdo přijme (S2). Sféru S3 (prostor, který patří oběma) tenhle obraz nenese. Cesta k němu: dva u ohně na pláži padli na pravdě (táborák na islandské pláži potřebuje povolení, naplavené dříví patří majitelům pozemků — island.is, ust.is); poleno do krbu v letní chatě = dar bez příjemce, „kdo nic nepřinesl“ = účetnictví.",
+   "sfera": "Gebo S1",
+   "jeviste": "krb",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "en": "One gets up from the chair by the fire and waves the other into it.",
+   "is": "Annar stendur upp úr stólnum við eldinn og bendir hinum að setjast í hann.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „stendur upp úr“ 5771, „upp úr stólnum“ 555, „stólnum við“ 240, „við eldinn“ 2140, „bendir hinum“ 4, „að setjast“ 36224 („hinum að setjast“ 0)",
+   "slova": {
+    "gets up": "V1 — ruka, která dává: vzdá se svého místa, nikdo nežádal",
+    "chair by the fire": "V2 — dar: nejlepší, teplé místo; má cenu pro toho, kdo ho měl",
+    "waves": "V1 — nabídne gestem, ne slovem",
+    "other": "V3 — druhá strana, ten, komu dar patří"
+   },
+   "skrtaci": "jeden vstane z křesla u ohně a pokyne druhému — dar opouští ruku",
+   "pravda": "krb a křeslo u ohně zná skoro každý; v islandských letních chatách jsou kamna a krby běžné (nabídky chat, dříví se kupuje)",
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté obrazy); 4 kola: pláž → chata → teplé křeslo → gesto. S1 jistě, jen jedna sféra · Gebo, ne obchod · viditelný čin k jednomu člověku, cena jen naznačená (teplé místo) · škála: střední až silná, „skoro“ — chybí viditelná cena a „nikdo nežádal“; mávnutí může znít jako zdvořilost hostitele · pohlednice: střední"
+  },
+  {
+   "id": "G-S2-kreslo",
+   "scena": "G-krb: krb, dva lidé, jedno teplé křeslo u ohně. Jedna chvíle ze dvou stran — kdo dá (S1) a kdo přijme (S2). Sféru S3 (prostor, který patří oběma) tenhle obraz nenese. Cesta k němu: dva u ohně na pláži padli na pravdě (táborák na islandské pláži potřebuje povolení, naplavené dříví patří majitelům pozemků — island.is, ust.is); poleno do krbu v letní chatě = dar bez příjemce, „kdo nic nepřinesl“ = účetnictví.",
+   "sfera": "Gebo S2",
+   "jeviste": "krb",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "en": "Waved into the chair by the fire, the other sits down, and this time doesn't argue.",
+   "is": "Hinn sest í stólinn við eldinn sem honum var boðinn og maldar ekki í móinn í þetta sinn.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „sest í stólinn“ 193, „var boðinn“ 1528, „malda í móinn“ 665, „ekki í móinn“ 20, „í þetta sinn“ 12574 („maldar ekki í“ 0 — zápor rozdělí ustálené spojení); ⚠️ „hinn“, „honum“ obecný mužský rod (gramatika, ne korpus)",
+   "slova": {
+    "waved": "V1 — dar přišel od druhého, bez žádosti",
+    "chair by the fire": "V2 — dar: teplé místo",
+    "other sits down": "V3 — ten, kdo přijímá: sedne si",
+    "this time doesn't argue": "V5 — přijme bez vyvažování a splácení; dřív odmítal (pýcha)"
+   },
+   "skrtaci": "druhý si sedne a tentokrát se nebrání — přijmout bez splácení",
+   "pravda": "odmítání laskavosti z hrdosti a chvíle, kdy ji člověk poprvé přijme, jsou všední zkušenost",
+   "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté obrazy); 4 kola: pláž → chata → teplé křeslo → gesto. S2 pravděpodobně (čte se i jako konec sporu) · Gebo, ne obchod · čin vidět (sedne si), cena = hrdost, nese ji „tentokrát“ · škála: střední; „this time doesn't argue“ soudce označil za nejsilnější místo obou vět (přidává historii) · s větou S1 tatáž chvíle ze dvou stran"
   }
  ]
 }

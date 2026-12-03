@@ -71,8 +71,8 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
   oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz pro sféru vznikne,
   až se do takového prostředí dostanou síly runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Pochválené obrazy:
   [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json).
-- **Obraz** je jednotka knihovny pod sférou: Rúnar vybírá ten, který člověk ještě nečetl, model ho jen upraví (H17); co nabídnout, až člověk
-  přečte všechny obrazy sféry, je otevřené (8.39). Obrazy knihovny se skoro všechny předělají podle systému (H49).
+- **Obraz** je jednotka knihovny pod sférou: Rúnar vybírá ten, který člověk ještě nečetl, model ho jen upraví (H17); když člověk přečte všechny
+  obrazy sféry, jede se znovu od začátku (H62). Obrazy knihovny se skoro všechny předělají podle systému (H49).
 - **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
   ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější
   obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38).
@@ -125,7 +125,7 @@ Měřítka čtení 4M1–4M7: [kostra-v4-historie.md](kostra-v4-historie.md) odd
 ## 8. Otevřené (jediné místo; čísla zůstávají z dřívějšího oddílu 8a)
 Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše řádek v oddílech 1–7 a tady ho smaže. Uzavřeno 2026-12-03: 1, 6, 7, 10
 (myšlenka ✦ se ve V4 neřeší), 19, 20, 25, 26, 27, 30–36 (vyřešeno systémem obrazu a dramaturgií — oddíly 4–6), 38 (popisy run =
-výchozí zdroj, ne jediný — oddíl 4, H61).
+výchozí zdroj, ne jediný — oddíl 4, H61), 39 (po přečtení všech obrazů sféry od začátku — oddíl 4, H62).
 | # | otevřené | odkud |
 |---|---|---|
 | 2 | patří „Lonely“ mezi emoce? | lab 2026-11-27 |
@@ -142,7 +142,6 @@ výchozí zdroj, ne jediný — oddíl 4, H61).
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
 | 29 | Hagalaz „co po tom zůstane“ ve čtení (sol): útěcha, nebo kánon? Obraz je hotový bez slova o smyslu | t1/README.md |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
-| 39 | **co nabídnout, až člověk přečte všechny obrazy sféry** | H17 |
 
 ## 9. Jak lab pracuje
 - Bez API; soudci = subagenti bez kontextu (paměť naklady-testovani). Před návrhem `node scripts/utils/uz_vime.js`; ownerova slova se čtou

@@ -272,6 +272,10 @@
   "H61": {
    "typ": "rozhodnutí",
    "overeno": "popisy run jako výchozí, ne jediný zdroj souhlasí s pamětí vyznamy-run-historie-jen-zdroj (historie zdroj, ne mez) a se vznikem popisů 2026-09-22 (návod + nápady); kaskádu provádí lab, hlídá stroj (CLAUDE.md §30: pravidlo porušené podruhé → mechanismus)"
+  },
+  "H62": {
+   "typ": "rozhodnutí",
+   "overeno": "jádro bez rozporu; souhlasí s H17 (Rúnar vybírá nečtený obraz) — po vyčerpání sady se počítadlo vynuluje; rozmanitost (H2) drží velikost sady 1–3 na sféru (H51) a víc sfér"
   }
  }
 }

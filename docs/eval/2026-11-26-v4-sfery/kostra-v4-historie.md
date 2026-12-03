@@ -161,6 +161,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     popisy run jsou výchozí zdroj významu, ne jediný. A upozornil, že pravidla, která si lab zapíše, nedodržuje: historie roste a pozdější
     session ji číst nebude. Chce kaskádu — hlavní verzi navrchu a pod ní to, z čeho vychází, tak aby na sebe navazovaly; provedení nechal
     na labu, „ale pořádně“.
+62. **Po přečtení všech obrazů sféry se jede od začátku** (2026-12-03 večer, k 8.39): když člověk přečte všechny obrazy sféry, nabídka
+    začne znovu od prvního. Zároveň owner řekl, že zatím neviděl obraz, který by stál za to, a chce vidět kompletní obraz s jeho vrstvami,
+    s tím, co dělají, a se sférami, které nese.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
