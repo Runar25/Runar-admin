@@ -14155,3 +14155,14 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Účinnost se změří `pamet_ctenost.py` a knihou selhání za dva týdny.
 - **Nosič:** scripts/verify_nosice.js, scripts/utils/pravidla_pri_dotyku.py, hooks/claude/runar-oznameni.py
 - Affected doc(s): žádný další — inventura (7) už nese stav.
+
+## 2026-12-03 (9) — Hook při dotyku dostává i podagenta a web (matcher PreToolUse v nastavení Claude Code)
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„12. připrav“* a pak (pokyn) *„tenhle soubor nemůžu upravovat… proč to neuděláš sám?“*; změnil CODE-tune.
+- **Co:** v uživatelském nastavení Claude Code (`settings.json` v ~/.claude, mimo repo; doc-links:ok 2026-12-03) matcher druhého PreToolUse hooku
+  (`scripts/utils/pravidla_pri_dotyku.py`) rozšířen o `Agent|Task|WebFetch|WebSearch|mcp__Claude_Browser__navigate|mcp__Claude_Browser__preview_start`.
+  Hook u nich bere jen spouště z pamětí (značka `[[nastroj:Agent]]` / `[[nastroj:web]]`, bf18e35), mapu pravidel ne. Nic se neoslabuje —
+  přidávají se nástroje, u kterých se pravidla ukážou. Platí v nově spuštěných session.
+- **Ověřeno:** nastavení je platný JSON; samotest hooku 75 (případy 71–74, obrácená páka 3 FAIL).
+- **Nosič:** scripts/utils/pravidla_pri_dotyku.py
+- Affected doc(s): žádný — nastavení je mimo repo, zapsáno tady.
