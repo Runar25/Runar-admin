@@ -14051,4 +14051,4 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   změny (i sféry Kenazu, 2026-12-02 (8)). Parser a kresba ✦ ve spreadu zůstávají kvůli starým záznamům v deníku.
 - **Ověřeno:** ㉱ `verify_thought.js` hlídá, že žádný spread ✦ nemá (EN+IS); obrácená páka (Kříž zpět do mapy) → FAIL v obou jazycích.
   Golden 40/40 beze změny. Důvod, proč ✦ ve spreadu vadila, owner neuvedl — návrat jen s ním (§21).
-- Affected doc(s): žádný — `RUNAR_SPREADY.md` o ✦ nepíše.
+- Affected doc(s): žádný — doc o spreadech myšlenku ✦ nezmiňuje (ověřeno grepem).
