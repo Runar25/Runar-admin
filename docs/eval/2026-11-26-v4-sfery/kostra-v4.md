@@ -102,6 +102,24 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 49. **Obrazy knihovny se budou skoro všechny předělávat** (*„myslím, že všechny obrazy plus minus budeme předělávat … některé obrazy se hodit
     nebudou. To je realita. Většina se bude muset opravit“*, 2026-12-02) — podle postupu obrazu oddíl 5 (vrstvy napřed, pak obraz, atmosféra).
 
+**Směr ownera 2026-12-03** (CODE 19d97179 18:10 a tahle session; ověřeno `najdi_v_konverzacich.js --kdo owner`):
+50. **Napřed vrstva, pak na ni obraz** (*„stále nechápeš, jak se má tvořit obraz … jako první udělat vrstva a pak na ni skládat obraz“* ·
+    *„udělej napřed jen třeba Isu, ať vím, že to chápeš“*). Isa: [knihovna/vrstvy.json](knihovna/vrstvy.json) → [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json)
+    (78e1a2b); postup-obraz oddíl 5 bod 10. Raidho, Gebo, Hagalaz čekají na ownerovo ano.
+51. **Nejsilnější obrazy = typický zážitek, člověk je jeho součástí** (*„člověk se musí cítit být součástí obrazu. Nepůjde to vždy na 100 %,
+    ale určitě pro nejsilnější obrazy to dokážeme. Otevřený oheň v krbu, chůze po pláži, výšlap na kopec nebo horu, cesta lesem — to všechno
+    jsou jasně typické obrazy, které naprostá většina lidí zažila“*). **Napřed 1–3 nejlepší obrazy na sféru** jako základ (*„proto jedeme
+    prvně 1–3 nejlepší a nejsilnější obrazy se sférami, abychom měli základ, na kterém můžeme stavět“*).
+52. **Emoce — zkoušet obě cesty zároveň** a srovnat (*„měli bychom možná zkoušet obě verze zároveň, ať vidím, jak to vypadá a co bude lépe
+    fungovat“*): (a) mimo čtení jedna věta navíc, jen když člověk emoci zvolí · (b) skrytá ve čtení jako událost v obraze, o které člověk neví
+    (*„maskujeme ve všech čteních emoci za nějakou událost ve čtení“*). Emoce mění předmět i čin v obraze podle role seekera (*„prasklinu si
+    nevšimne, protože se nesoustředí, je rozrušený“*); člověk si má odnést poučení *„jinou formou a snad i zábavnější“*. Schválený vzor věty
+    a rozbor: [../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md).
+    Navazuje na 47 (tvar konce); při sporu platí tenhle novější směr.
+53. **Věty 2–4 přepsat** (k Kenaz v5.32: *„je otázka, jestli jsme schopni změnit znění 2, 3 a 4 věty. 4. věta nedělá dobrotu, chce to lepší
+    formu. Mě se u druhé věty zatím asi líbí to, že vysvětlí, co se skrývá v obrazu, místo toho, aby prodlužovalo obraz do nekonečna. 3. věta
+    teď už nevím, co má dělat a co dělá teď“*). Doklady: hlášení VD31, VD18, VD29, VD32 (518be03).
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

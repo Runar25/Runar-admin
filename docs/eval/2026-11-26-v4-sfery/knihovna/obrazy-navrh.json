@@ -1,6 +1,7 @@
 {
  "_co": "Obrazy Isy složené NA vrstvy (vrstvy.json): vrstva → lidská situace → role → hmota se stejnými rolemi → věta, kde každá role má slovo (docs/postup-obraz.md oddíl 5 bod 7 a 10). Owner 2026-12-03: „udělej napřed jen třeba Isu, ať vím, že to chápeš“. Předchozích 16 návrhů (obrazy-navrh-2026-12-02-neplatne.json) vzniklo obráceně — opravou obrazů banky a významem dopsaným zpětně — a neplatí. Slepé kontroly: 3 kola × 2 soudci (subagenti bez kontextu), výsledky u obrazu. Kontrola: node scripts/verify_obrazy_navrh.js.",
  "vrstvy": "vrstvy.json",
+ "_typicky_zazitek": "Měřeno 2026-12-03 proti ownerovu směru (kostra-v4 bod 51: „člověk se musí cítit být součástí obrazu … typické obrazy, které naprostá většina lidí zažila“). Slepý soudce (1 subagent, bez kontextu), 1–5: ZAŽIL (kolik dospělých to zažilo) / UVNITŘ (je čtenář uvnitř chvíle). Kotvy z ownerových příkladů: oheň v krbu 4/4 · pláž 4/4 · cesta lesem 5/3 · výšlap na kopec 4/5. Isa: řeka 2/2 („obecné tvrzení, nikdo tam nestojí“) · rýč 2/4 (tělesné, ale málokdo kopal zmrzlou zem) · jezero 3/2 (zamrzlé jezero a farma, obraz zvenku). Všechny tři Isy pod kotvami → bodu 51 nevyhovují. Hranice: n = 1 soudce, jedno kolo; neměří, jestli obraz nese vrstvu (to už slepá kontrola u obrazu).",
  "obrazy": [
   {
    "id": "I-S1-reka",
