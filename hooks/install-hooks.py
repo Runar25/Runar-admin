@@ -10,7 +10,8 @@ REPO      = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOOKS_DIR = os.path.join(REPO, '.git', 'hooks')
 # pre-commit = rychlé (IS lint + SW bump) · pre-push = smoke brána (~14 s)
 # post-commit = srovná index u sw.js, aby po pathspec commitu nezůstala mina
-HOOKS = ['pre-commit', 'pre-push', 'post-commit']
+# commit-msg (2026-12-03) = zpráva nesmí být kopií minulého commitu (zablokovaný příkaz nepřepsal soubor se zprávou)
+HOOKS = ['pre-commit', 'pre-push', 'post-commit', 'commit-msg']
 
 if not os.path.isdir(HOOKS_DIR):
     print('ERROR: .git/hooks/ nenalezeno — jsi v kořeni repozitáře?')
@@ -27,8 +28,13 @@ for name in HOOKS:
         # Git for Windows (bash) zavolá python přes PATH
         wrapper = (
             '#!/bin/sh\n'
-            f'python -X utf8 "$(git rev-parse --show-toplevel)/hooks/{name}.py"\n'
+            f'python -X utf8 "$(git rev-parse --show-toplevel)/hooks/{name}.py" "$@"\n'
         )
+        if name == 'commit-msg':
+            # 2026-12-03: kopie repa na starším commitu (protipříklady, worktree) hook ještě nemá → projít, ne spadnout
+            wrapper = ('#!/bin/sh\n'
+                       f'f="$(git rev-parse --show-toplevel)/hooks/{name}.py"; [ -f "$f" ] || exit 0\n'
+                       'python -X utf8 "$f" "$@"\n')
         with open(DEST, 'w', encoding='utf-8', newline='\n') as f:
             f.write(wrapper)
         print(f'[install] Vytvořen: {DEST}  (→ hooks/{name}.py)')
@@ -41,5 +47,5 @@ for name in HOOKS:
 
 print('[install] Hooky nainstalovány ✅')
 print('[install] pre-commit: IS lint + SW bump · pre-push: smoke musí projít'
-      ' · post-commit: srovná index u sw.js, runar-verze.js a balíku promptu')
+      ' · post-commit: srovná index u sw.js, runar-verze.js a balíku promptu · commit-msg: zpráva není kopií minulé')
 print('[install] Obejít vědomě: git push --no-verify')
