@@ -14032,3 +14032,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   rady: věta konce říká, u čeho konec zůstane, nic o člověku. Riziko k měření (CODE-read po ownerových čteních): věta konce jako formule
   (RUNAR_DESIGN „Slova…“ bod 12) a doslova u solu (bod 1); úhlů je na sféru jen tři.
 - Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
+
+## 2026-12-03 (1) — claude-proxy nasazuje CODE-tune sám po ověření, bez ptaní (trvalé zmocnění ownera); nasazeno v118 (v5.32)
+
+- **Rozhodl:** owner 2026-12-02 (session CODE-read) *„řekni mu, ať to dělá automaticky. tohle je otravný.“* a v session CODE-tune
+  2026-12-03 na otázku „Platí trvalý souhlas, že `claude-proxy` po ověření nasazuju vždy sám?“: *„3. platí“*.
+- **Co:** ověřenou a pushnutou změnu `claude-proxy` CODE-tune nasadí hned, ověří `nasazene_vs_repo.py` a ownerovi napíše verzi promptu
+  a SW. Postup a hranice → memory `nasazuj-claude-proxy-sam`. Ptaní posledních dvou týdnů způsobila kontrola automatického režimu
+  (nasazení bez ownerova ano v konverzaci zastavila); povolení v `~/.claude/settings.json` (`Bash(supabase functions deploy *)`) existuje.
+- **Nasazeno 2026-12-03:** `claude-proxy` v118 = v5.32-kenaz-sphere-steers (2026-12-02 (8)); `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): memory/nasazuj-claude-proxy-sam.md, memory/MEMORY.md.
