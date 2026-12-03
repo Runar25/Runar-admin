@@ -73,7 +73,9 @@ if bad:
 # smoke.py (CODE-tree 2026-10-11): kontroly do něj přidávají všechny session (㊵ CODE-read, ㊶ ㊷ CODE-tree…) — pathspec by bral cizí.
 # Soubory appky od 2026-10-11 (CODE-read; owner: „technická otázka, vyřešte“): jen ty, do kterých píše víc session — commit 4eb6905
 # vzal necommitnuté kusy CODE-tree v runar-reading.js a runar-translations.js. Zbytek appky dál pathspec (kolize tam nejsou).
-_SDILENE = re.compile(r'^(CLAUDE\.md|RUNAR_[^/]*\.md|memory/.+\.md|scripts/protipriklady\.py|smoke\.py'
+# 2026-12-03 (CODE-tune): + scripts/utils/pravidla_mapa.json — pathspec commit 53c927c (CODE-tune) vzal necommitnuté přídavky V4 v mapě
+# i s přeformátováním celého souboru (rozbilo dva útoky v protipříkladech); do mapy píšou CODE-tune, CODE-read i V4.
+_SDILENE = re.compile(r'^(CLAUDE\.md|RUNAR_[^/]*\.md|memory/.+\.md|scripts/protipriklady\.py|smoke\.py|scripts/utils/pravidla_mapa\.json'
                       r'|v2/runar-(reading|translations|tree)\.js|v2/runar-reader\.(html|css))$')
 _sd = [p for p in staged if _SDILENE.match(p)]
 if _sd and os.environ.get('RUNAR_VLASTNI') != '1':
