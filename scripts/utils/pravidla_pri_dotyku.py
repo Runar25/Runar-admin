@@ -27,6 +27,11 @@ KANON = os.environ.get('PRAVIDLA_KANON', R)   # kde se hledá, jestli ownerův p
 LIMIT = 4000
 PISE = {'Edit', 'Write', 'NotebookEdit', 'MultiEdit'}
 SHELL = {'Bash', 'PowerShell'}
+# 2026-12-03 (CODE-tune, owner „12. připrav“): podagent a web — hook je dostane, až je owner přidá do matcheru v ~/.claude/settings.json.
+def dalsi_nastroj(tool):
+    if tool in ('Agent', 'Task'): return 'Agent'
+    if tool in ('WebFetch', 'WebSearch') or tool.startswith('mcp__Claude_Browser__') or tool.startswith('mcp__claude-in-chrome__'): return 'web'
+    return ''
 
 
 def cti(p, limit=None):
@@ -517,11 +522,16 @@ def rozhodni(vstup):
                     'necommitnuté kusy. Místo open(…, "w") v skriptu: s = cv.cti(soubor, R); …; cv.zapis(soubor, s, "<CODE-lane>", R).\n\n'
                     '(Hook pravidla_pri_dotyku.py — sdílené soubory; nahlásil CODE-tree 2026-10-11)')
         obsah = KOD_SKRIPTU + chr(10) + str(inp.get('command', ''))
+    elif dalsi_nastroj(tool):
+        # jen spouště z pamětí: značka nástroje + text, který podagent / web dostane (zadání, adresa, dotaz)
+        cesty, volny = [], ''
+        obsah = '[[nastroj:' + dalsi_nastroj(tool) + ']] ' + ' '.join(str(inp.get(k) or '') for k in ('description', 'prompt', 'url', 'query', 'text'))
     else:
         return None
     mapa = json.loads(cti(MAPA))
     mapa['oblasti'] = mapa['oblasti'] + spouste_pameti()   # spouště z hlaviček pamětí (2026-12-03)
     hit = oblasti_pro(cesty, volny, mapa, obsah)
+    if dalsi_nastroj(tool): hit = [o for o in hit if o['oblast'].startswith('paměť ')]
     if not hit: return None
     p, s = nacti_stav(vstup.get('session_id') or 'nosid')
     projdi_prepis(vstup.get('transcript_path'), s)
@@ -727,6 +737,14 @@ def samotest():
     chk('68. cd "<repo>"; příkaz → past', V('Bash', sid='p68', command='cd "C:/x/repo"; git log -1') is not None)
     chk('69. samotné cd → projde', V('Bash', sid='p69', command='cd "C:/x/repo"') is None)
     chk('70. git -C <repo> → projde', V('Bash', sid='p70', command='git -C C:/x/repo status') is None)
+    chk('71. podagent → ukáže paměť o nejlevnějším měření (spoušť [[nastroj:Agent]])',
+        (lambda d: d and 'paměť cheapest-deciding-measurement-first' in d)(V('Agent', sid='p71', prompt='Shrň soubor.', description='x')))
+    chk('72. podagent jako soudce → ukáže paměť o slepém soudci', (lambda d: d and 'paměť soudce-vidi-jen-co-uzivatel' in d)(
+        V('Agent', sid='p72', prompt='Jsi slepý soudce, ohodnoť čtení.', description='x')))
+    chk('73. web → ukáže paměť o pravosti stránky', (lambda d: d and 'paměť loading-a-page-proves-existence-not-authenticity' in d)(
+        V('WebFetch', sid='p73', url='https://example.com', prompt='co tam je')))
+    chk('74. podagent mapu pravidel nedostane (brána uz_vime, docs)', (lambda d: not d or 'pravidla a docs' not in d)(
+        V('Agent', sid='p74', prompt='zapiš do RUNAR_DECISIONS.md', description='x')))
     chk('28. grep OK|FAIL && commit → past', V('Bash', sid='p3', command='node x.js | grep -E "^(OK|FAIL)" && git commit -m x') is not None)
     chk('30. holý cat > /dev/null → past', V('Bash', sid='p5', command='X=1; cat > /dev/null; echo a') is not None)
     chk('31. cat se souborem a cat <<EOF projdou', V('Bash', sid='p6', command='cat soubor.txt | head') is None and V('Bash', sid='p7', command='cat <<EOF' + chr(10) + 'ahoj' + chr(10) + 'EOF') is None)
