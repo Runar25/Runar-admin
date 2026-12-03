@@ -4,29 +4,32 @@
  "_typicky_zazitek": "Měřeno 2026-12-03 proti ownerovu směru (kostra-v4 bod 51: „člověk se musí cítit být součástí obrazu … typické obrazy, které naprostá většina lidí zažila“). Slepý soudce (1 subagent, bez kontextu), 1–5: ZAŽIL (kolik dospělých to zažilo) / UVNITŘ (je čtenář uvnitř chvíle). Kotvy z ownerových příkladů: oheň v krbu 4/4 · pláž 4/4 · cesta lesem 5/3 · výšlap na kopec 4/5. Isa: řeka 2/2 („obecné tvrzení, nikdo tam nestojí“) · rýč 2/4 (tělesné, ale málokdo kopal zmrzlou zem) · jezero 3/2 (zamrzlé jezero a farma, obraz zvenku). Všechny tři Isy pod kotvami → bodu 51 nevyhovují. Hranice: n = 1 soudce, jedno kolo; neměří, jestli obraz nese vrstvu (to už slepá kontrola u obrazu).",
  "obrazy": [
   {
-   "id": "I-S1-reka",
+   "id": "I-S1-ryba",
    "vrstva": "Isa S1",
    "sfera": "Isa S1 Zastavení, ne konec",
    "domena": "Land",
-   "seeker": "pozorovatel",
-   "en": "The river lies frozen until the thaw, and the water is still there beneath.",
-   "is": "Áin er ísilögð þar til hlánar, en vatnið er þar enn undir.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „er ísilögð“ 17, „þar til hlánar“ 11, „en vatnið er“ 179, „er þar enn“ 824, „þar enn undir“ 8 (první znění „fram að hláku“ 0 → vyměněno)",
+   "seeker": "v ději",
+   "en": "Lying on the frozen pond, the child watches a fish drift below, waiting for spring.",
+   "is": "Barnið liggur á frosinni tjörninni og horfir á fisk sem líður hægt undir ísnum og bíður vorsins.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „frosinni tjörninni“ 5, „undir ísnum“ 256, „líður hægt“ 92, „fisk sem“ 2391, „bíður vorsins“ 16 („horfir á fisk“ 0); IS „ryba, která pomalu pluje“",
+   "osoba_duvod": "dítě je ten, kdo se dívá skrz led — bez něj by zbyl jen stav rybníka (pohlednice, kvůli které padla řeka)",
    "role": {
-    "co se hýbalo": "river",
-    "zastavení": "lies frozen",
-    "co trvá pod povrchem": "water beneath",
-    "čas, který ještě nenastal": "until the thaw"
+    "co se hýbalo": "fish drift",
+    "zastavení": "frozen pond",
+    "co trvá pod povrchem": "below",
+    "čas, který ještě nenastal": "waiting for spring"
    },
    "slova": {
-    "river": "co se hýbalo a hýbat se zase bude",
-    "lies frozen": "zastavení — povrch se nehne",
-    "thaw": "čas, který ještě nenastal; přijde sám",
-    "water": "co trvá — život věci",
-    "beneath": "není to vidět, ale je to tam"
+    "lying on the frozen pond": "člověk je na zastaveném povrchu, tělem v mrazu",
+    "child watches": "dívá se, nic nepřinutí",
+    "fish drift": "co se hýbe dál — život věci",
+    "below": "pod povrchem, skoro neviditelné",
+    "waiting for spring": "čas, který ještě nenastal; přijde sám"
    },
-   "skrtaci": "řeka stojí zamrzlá a voda pod ní dál je — zastavení, ne konec",
-   "slepa_kontrola": "vrstva: 3/3 kola správně (2× jistě, 1× pravděpodobně) · runa: Isa 1. volba 3/3 (2. Laguz — voda pod ledem) · pravda: ano; pochybnost soudců: rychlé ledovcové řeky úplně nezamrzají — obraz mluví o jedné řece, ne o všech · rada: ne"
+   "skrtaci": "dítě na zamrzlém rybníce vidí pod ledem rybu, která čeká na jaro — zastavení, ne konec",
+   "nahrazuje": "kolo 3 „The river lies frozen until the thaw, and the water is still there beneath.“ — pět znaků 0,5/5, sám se vidí 2, pohlednice (owner 18:32 „obrazy, ve kterých se lidé uvidí“) · kolo 4 „The washing on the line has frozen stiff; it will dry, just not today.“ — Jera",
+   "slepa_kontrola": "kolo 4: runa Isa 1. (2. Perth — skryté pod ledem) · vrstva A likely · pravda ano (ryby pod ledem žijí, přes čistý led jsou vidět) · rada ne · sám se vidí 4/5 · pohlednice ANO (soudce) · pět znaků 3,5/5",
+   "pet_znaku": "3,5/5"
   },
   {
    "id": "I-S2-ryc",
@@ -53,33 +56,33 @@
    },
    "skrtaci": "rýč se odrazí od zmrzlé země — tlak čas nepřeskočí",
    "nahrazuje": "kolo 1 „The hole chopped around the boat has frozen over again by morning.“ — soudce: lodě v islandských přístavech zamrzají zřídka (nepravda) a runa Nauthiz · kolo 2 „The door frozen shut will not give to pushing, but opens easily once it thaws.“ — dveře = práh, runa Thurisaz",
-   "slepa_kontrola": "vrstva: správně v kole 3 (pravděpodobně; dveře v kole 2 jistě) · runa: Isa 1. volba (2. Jera — čekání na čas) · pravda: ano, zmrzlá země odloží kopání; pochybnost: na pobřeží a jihu země často povolí a znovu zamrzne · rada: ne · chybí: „nebo se tlakem poškodí“ ze stínu (obraz nese jen marnost tlaku)"
+   "slepa_kontrola": "vrstva: správně v kole 3 (pravděpodobně; dveře v kole 2 jistě) · runa: Isa 1. volba (2. Jera — čekání na čas) · pravda: ano, zmrzlá země odloží kopání; pochybnost: na pobřeží a jihu země často povolí a znovu zamrzne · rada: ne · chybí: „nebo se tlakem poškodí“ ze stínu (obraz nese jen marnost tlaku)",
+   "pet_znaku": "3,5/5"
   },
   {
-   "id": "I-S3-jezero",
+   "id": "I-S3-dopis",
    "vrstva": "Isa S3",
    "sfera": "Isa S3 Jedna věc v tichu",
-   "domena": "Land",
-   "seeker": "pozorovatel",
-   "en": "Across the still, frozen lake, one farm on the far side stands out sharp.",
-   "is": "Handan við kyrrt, frosið vatnið sést skýrt einn bær.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „handan við“ 8020, „frosið vatnið“ 5, „kyrrt vatnið“ 4, „vatnið sést“ 7, „sést skýrt“ 117, „einn bær“ 201; ⚠️ „skýrt einn“ 0 — slovosled s podmětem na konci neověřen (alternativa „sést einn bær skýrt“: „bær skýrt“ 0)",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "en": "Snowed in, the house goes quiet, and the letter left unanswered lies on the table.",
+   "is": "Húsið er fennt inni, allt verður hljótt og ósvarað bréfið liggur á borðinu.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „fennt inni“ 9, „allt verður hljótt“ 17, „bréfið liggur“ 4, „liggur á borðinu“ 580 („ósvarað bréf“ 0)",
    "role": {
-    "ruch, který ustal": "still",
-    "ticho": "frozen lake",
-    "jedna věc": "one farm stands out sharp"
+    "ruch, který ustal": "snowed in",
+    "ticho": "house goes quiet",
+    "jedna věc": "letter left unanswered"
    },
    "slova": {
-    "still": "ruch ustal, nic se nehýbe",
-    "frozen lake": "ticho a nehybnost — zastavený svět",
-    "across": "pohled přes prázdný prostor",
-    "farm": "jedna věc, která vystoupí",
-    "far side": "byla daleko a v ruchu přehlédnutá",
-    "stands out sharp": "najednou ji je jasně vidět"
+    "snowed in": "svět venku se zastavil, ruch ustal",
+    "house goes quiet": "ticho — nic se neděje",
+    "letter left unanswered": "ta jedna věc, která v ruchu zůstala ležet",
+    "lies on the table": "je přímo před ním, už nejde přehlížet"
    },
-   "skrtaci": "přes zamrzlé jezero ostře vystoupí jedna farma — když se svět zastaví, zůstane jedna věc",
-   "nahrazuje": "kolo 1 „When the wind drops in the hard frost, one farm across the fjord stands out sharp.“ — bez ledu runa Sowilo (jasnost), Isa ani 2. volba",
-   "slepa_kontrola": "vrstva: 3/3 kola správně (2× jistě) · runa: Isa 1. volba v kolech 2 a 3 (2. Perth — co bylo nevidět, se ukáže) · pravda: ano za jasného mrazivého dne, ne každý den · rada: ne · chybí: ruch, ve kterém věc zanikala, je jen v „still“"
+   "skrtaci": "zasněžený dům ztichne a na stole leží nezodpovězený dopis — v tichu zůstane jedna věc",
+   "nahrazuje": "kolo 3 „Across the still, frozen lake, one farm on the far side stands out sharp.“ — pět znaků 0/5, sám se vidí 2, pohlednice · kolo 4 „Snowed in, with the house quiet, the broken chair put off all autumn stands in view.“ — Perth",
+   "slepa_kontrola": "kola 4 a 5: runa Isa 1. 2/2 (2. Perth, Ansuz — dopis = zpráva) · vrstva B likely 2/2 · pravda ano · rada mírně („odpověz“) · sám se vidí 4 a 5 · pohlednice ne · pět znaků 3/5 (nic se neděje, jen ticho)",
+   "pet_znaku": "3/5"
   },
   {
    "id": "R-S1-tempo",
@@ -104,7 +107,8 @@
    },
    "skrtaci": "první míle se vleče, pak si nohy najdou tempo — rytmus se najde chůzí",
    "nahrazuje": "kolo 1 „Halfway up the hill, the walker looks back and sees the path the steps have made.“ — Jera, pravda sporná (vlastní kroky jako cesta vidět nejsou) · kolo 2 „Step by step up the snowy slope; looking back, the walker sees a path of footprints.“ — Jera, pohlednice → ohlédnutí z vrstvy pryč",
-   "slepa_kontrola": "kolo 3: runa Raidho 1. volba (likely; 2. Ehwaz) · vrstva správně (sure) · pravda ano · rada mírně („vydrž začátek“) · sám se vidí 4/5 · pohlednice ne"
+   "slepa_kontrola": "kolo 3: runa Raidho 1. volba (likely; 2. Ehwaz) · vrstva správně (sure) · pravda ano · rada mírně („vydrž začátek“) · sám se vidí 4/5 · pohlednice ne",
+   "pet_znaku": "4,5/5"
   },
   {
    "id": "R-S2-zatacka",
@@ -129,7 +133,8 @@
    },
    "skrtaci": "chodec přestane počítat míle a jde k další zatáčce — stačí další krok",
    "nahrazuje": "kolo 1 „On the long climb each rise hides the top; the walker sees only the next stretch.“ — Perth (skryté) · kolo 2 „On the steep climb the walker stops looking up and watches only the next step.“ — Nauthiz (strmost = těžkost), rada",
-   "slepa_kontrola": "kolo 3: runa Raidho 1. volba (guess; 2. Ehwaz) · vrstva správně (likely) · pravda ano · rada mírně („nekoukej na celou vzdálenost“) · sám se vidí 3/5 · pohlednice trochu"
+   "slepa_kontrola": "kolo 3: runa Raidho 1. volba (guess; 2. Ehwaz) · vrstva správně (likely) · pravda ano · rada mírně („nekoukej na celou vzdálenost“) · sám se vidí 3/5 · pohlednice trochu",
+   "pet_znaku": "3,5/5"
   },
   {
    "id": "R-S3-jezero",
@@ -156,7 +161,8 @@
    },
    "skrtaci": "po hodině chůze se chodec zastaví: jezero je za ním — kam ta cesta vede?",
    "nahrazuje": "kolo 1 „Deep in the forest, the walker stops: the path has slowly turned away from the lake.“ — nejasné („turned away“), pravda sporná",
-   "slepa_kontrola": "kolo 2: runa Raidho 1. volba (guess; 2. Mannaz) · vrstva správně (kolo 2 likely, kolo 3 sure) · pravda ano · jasnost částečně (příčina neřečena) · rada ne · sám se vidí 4/5 · pohlednice ne"
+   "slepa_kontrola": "kolo 2: runa Raidho 1. volba (guess; 2. Mannaz) · vrstva správně (kolo 2 likely, kolo 3 sure) · pravda ano · jasnost částečně (příčina neřečena) · rada ne · sám se vidí 4/5 · pohlednice ne",
+   "pet_znaku": "4,5/5"
   },
   {
    "id": "G-S1-sala",
@@ -183,7 +189,8 @@
    },
    "skrtaci": "přítel dá druhému svou šálu — dar opouští ruku",
    "nahrazuje": "kolo 1 „On the cold walk home, one friend gives the other their jacket and walks on shivering.“ — Tiwaz (oběť)",
-   "slepa_kontrola": "kolo 2: runa Gebo 1. volba (sure; 2. Wunjo) · vrstva správně (likely) · pravda ano · rada ne · sám se vidí 3/5 · pohlednice trochu (něžné) · chybí: „bez jistoty, že se ti to vrátí“ — obraz nese jen dar z vlastního"
+   "slepa_kontrola": "kolo 2: runa Gebo 1. volba (sure; 2. Wunjo) · vrstva správně (likely) · pravda ano · rada ne · sám se vidí 3/5 · pohlednice trochu (něžné) · chybí: „bez jistoty, že se ti to vrátí“ — obraz nese jen dar z vlastního",
+   "pet_znaku": "4/5"
   },
   {
    "id": "G-S2-polevka",
@@ -208,7 +215,8 @@
    },
    "skrtaci": "ten, kdo nikdy nežádá o pomoc, jí sousedovu polévku — přijmout bez splácení",
    "nahrazuje": "kolo 1 „A neighbour brings soup to the sick house; for now, the pot goes back with thanks.“ — soudce četl jako okamžité splácení (opak vrstvy), „for now“ nejasné",
-   "slepa_kontrola": "kolo 2: runa Gebo 1. volba (likely; 2. Nauthiz) · vrstva správně (sure) · pravda ano · jasnost většinou (kdo polévku přinesl, je jen naznačené) · rada ne · sám se vidí 4/5 · pohlednice ne"
+   "slepa_kontrola": "kolo 2: runa Gebo 1. volba (likely; 2. Nauthiz) · vrstva správně (sure) · pravda ano · jasnost většinou (kdo polévku přinesl, je jen naznačené) · rada ne · sám se vidí 4/5 · pohlednice ne",
+   "pet_znaku": "5/5"
   },
   {
    "id": "G-S3-destnik",
@@ -232,7 +240,8 @@
    },
    "skrtaci": "dva pod jedním deštníkem, každý má jedno mokré rameno — co je mezi nimi, patří oběma",
    "nahrazuje": "kolo 1 „Two share one blanket on a cold evening, and neither pulls it to their side.“ — Wunjo, pohlednice („ideál, ne prožitek“)",
-   "slepa_kontrola": "kola 2 a 3: runa Gebo 1. volba (likely; 2. Wunjo) · vrstva správně (sure) · pravda ano · rada ne · sám se vidí 4/5 · pohlednice částečně (útulné, ale poznatelné)"
+   "slepa_kontrola": "kola 2 a 3: runa Gebo 1. volba (likely; 2. Wunjo) · vrstva správně (sure) · pravda ano · rada ne · sám se vidí 4/5 · pohlednice částečně (útulné, ale poznatelné)",
+   "pet_znaku": "4,5/5"
   },
   {
    "id": "H-S1-kroupy",
@@ -258,7 +267,8 @@
     "runs for the house": "plán se rozpadne"
    },
    "skrtaci": "přijdou kroupy a za pár minut celá zahradní slavnost utíká dovnitř — narušení, které nikdo nezavolal",
-   "slepa_kontrola": "kola 1–3: runa Hagalaz 1. volba 3/3 (sure; 2. Thurisaz) · vrstva správně 2/2 (sure) · pravda ano · rada ne · sám se vidí 4/5 · pohlednice ne"
+   "slepa_kontrola": "kola 1–3: runa Hagalaz 1. volba 3/3 (sure; 2. Thurisaz) · vrstva správně 2/2 (sure) · pravda ano · rada ne · sám se vidí 4/5 · pohlednice ne",
+   "pet_znaku": "4/5"
   },
   {
    "id": "H-S3-strom",
@@ -282,33 +292,38 @@
    },
    "skrtaci": "kroupy a vichr srazily strom přes starou cestu — tudy už to nejde",
    "nahrazuje": "kolo 1 „The storm laid a tree across the forest path; the walk now goes another way.“ — Raidho (objížďka = cesta) · kolo 2 „After the storm the old shed is gone, and the tools now hang in the barn.“ — Othila, nejasné · kolo 2 „The hailstorm felled…“ — soudce: samy kroupy strom nesrazí → přidán vichr",
-   "slepa_kontrola": "kolo 2 (hailstorm): runa Hagalaz 1. (likely; 2. Othila) · kolo 3 (hail and gale): Hagalaz 1. (likely; 2. Thurisaz) · vrstva správně (likely) · pravda ano · rada ne · sám se vidí 2–3/5 · chybí: „pod ledem může být něco, co čekalo na změnu“"
+   "slepa_kontrola": "kolo 2 (hailstorm): runa Hagalaz 1. (likely; 2. Othila) · kolo 3 (hail and gale): Hagalaz 1. (likely; 2. Thurisaz) · vrstva správně (likely) · pravda ano · rada ne · sám se vidí 2–3/5 · chybí: „pod ledem může být něco, co čekalo na změnu“ · ⚠️ nejslabší: pět znaků 1/5 (nikdo nic nedělá, stav po události); pokusy s člověkem padly — houpačka pod jabloní → vrstva B, lávka a cesta do školy → Raidho, zahradník zryje záhon → rada „začni znovu“ a vrstva C",
+   "pet_znaku": "1/5"
   },
   {
    "id": "H-S2-zahrada",
    "vrstva": "Hagalaz S2",
    "sfera": "Hagalaz S2 Po bouři: co je pryč, co se ukázalo, co stojí",
    "domena": "Hearth",
-   "seeker": "pozorovatel",
-   "en": "After the hail, the lettuce is shredded, the roof shows a leak, the potatoes are untouched.",
-   "is": "Eftir haglélið er salatið tætt, þakið lekur og kartöflurnar eru óskemmdar.",
-   "is_overeno": "Greynir OK (2026-12-03; i první znění „Eftir haglið“); korpus „eftir haglélið“ 4 („eftir haglið“ 0 → vyměněno), „salatið er“ 193, „er tætt“ 79, „þakið lekur“ 37, „kartöflurnar eru“ 652, „eru óskemmdar“ 13; IS „střecha teče“ místo „střecha ukáže díru“",
+   "seeker": "v ději",
+   "en": "After the hail, the gardener walks the rows: lettuce shredded, the roof leaking, potatoes untouched.",
+   "is": "Eftir haglélið gengur garðyrkjumaðurinn um garðinn; salatið er tætt, þakið lekur og kartöflurnar eru óskemmdar.",
+   "is_overeno": "Greynir OK (2026-12-03; „milli beðanna“ Greynir hlásil jako překlep → „um garðinn“); korpus „eftir haglélið“ 4, „gengur um garðinn“ 5, „salatið er“ 193, „er tætt“ 79, „þakið lekur“ 37, „kartöflurnar eru“ 652, „eru óskemmdar“ 13 („gengur garðyrkjumaðurinn“ 0 — inverze); IS „chodí po zahradě“ místo „po řádcích“",
    "role": {
-    "co je pryč": "lettuce is shredded",
-    "co se ukázalo": "roof shows a leak",
-    "co stojí": "potatoes are untouched",
+    "co je pryč": "lettuce shredded",
+    "co se ukázalo": "roof leaking",
+    "co stojí": "potatoes untouched",
     "pohled po bouři": "after the hail"
    },
    "slova": {
-    "after the hail": "když je po všem — pohled po bouři",
-    "lettuce is shredded": "co je pryč, beze slova o smyslu",
-    "roof shows a leak": "co bylo zakryté a teď se ukázalo",
-    "potatoes are untouched": "co drželo samo — pod zemí, kořeny"
+    "after the hail": "když je po všem",
+    "gardener walks the rows": "člověk obchází, co bylo — počítá škody",
+    "lettuce shredded": "co je pryč, beze slova o smyslu",
+    "roof leaking": "co bylo zakryté a teď se ukázalo",
+    "potatoes untouched": "co drželo samo — pod zemí, kořeny"
    },
-   "skrtaci": "po kroupách: salát rozervaný, střecha teče, brambory nedotčené — co je pryč, co se ukázalo, co stojí",
-   "nahrazuje": "kolo 1 „After the storm the fence lies flat on its rotten post; the old birch still stands.“ — Eihwaz · kolo 3 „After hail and gale the fence lies flat on its rotten post; the stone wall stands.“ — Othila, fyzikálně divné · kolo 4 „…the old roof leak drips…“ — „old“ = nic se neukázalo",
-   "slepa_kontrola": "kolo 4 („old roof leak“): Hagalaz 1. (likely; 2. Eihwaz), pravda ano (kroupy trhají listovou zeleninu, hlízy pod zemí ne), útěcha mírně, sám 3/5 · kolo 5 (konečné znění): Hagalaz 1. (sure; 2. Perth — díra = skryté vyjde najevo), vrstva C sure, „revealed“ nese „shows“, útěcha ne, sám 3/5, pohlednice ne"
+   "skrtaci": "zahradník po kroupách obchází řádky: salát pryč, střecha teče, brambory celé — co je pryč, co se ukázalo, co stojí",
+   "nahrazuje": "kolo 1 „After the storm the fence lies flat on its rotten post; the old birch still stands.“ — Eihwaz · kolo 3 „After hail and gale the fence lies flat on its rotten post; the stone wall stands.“ — Othila, fyzikálně divné · kolo 4 „…the old roof leak drips…“ — „old“ = nic se neukázalo · kolo 5 „After the hail, the lettuce is shredded, the roof shows a leak, the potatoes are untouched.“ — nikdo nic nedělá, pět znaků 1,5/5",
+   "slepa_kontrola": "kolo 6: runa Hagalaz 1. (likely; 2. Jera — počítání úrody) · vrstva C sure · pravda ano · útěcha mírně (brambory) · sám se vidí 4/5 (dřív 3) · pohlednice ne · pět znaků 3,5/5",
+   "pet_znaku": "3,5/5"
   }
  ],
- "_sam_se_vidi": "Owner 2026-12-03 18:32: „ty obrazy … jsou zajímavým prožitkem, ke kterým si lidé rádi obrazí, když chtějí mít hezké myšlenky. My potřebujeme obrazy, ve kterých se lidé uvidí.“ Slepý soudce u každého obrazu: SÁM SE VIDÍ 1–5 (myslí si běžný dospělý „tohle se mi stalo“) a POHLEDNICE ano/ne. Isa (kolo s ostatními): řeka 2 a pohlednice · jezero 2 a pohlednice · rýč 4. Raidho/Gebo/Hagalaz 8 obrazů: 4/5 kroupy, polévka, deštník, tempo, jezero za zády · 3/5 šála, zatáčka · 2–3/5 strom. Hranice: 1 soudce na kolo, subagent, ne člověk; „najdi, proč tomu tak je“ zjišťuje Runar-read."
+ "_sam_se_vidi": "Owner 2026-12-03 18:32: „ty obrazy … jsou zajímavým prožitkem, ke kterým si lidé rádi obrazí, když chtějí mít hezké myšlenky. My potřebujeme obrazy, ve kterých se lidé uvidí.“ Slepý soudce u každého obrazu: SÁM SE VIDÍ 1–5 (myslí si běžný dospělý „tohle se mi stalo“) a POHLEDNICE ano/ne. Isa (kolo s ostatními): řeka 2 a pohlednice · jezero 2 a pohlednice · rýč 4. Raidho/Gebo/Hagalaz 8 obrazů: 4/5 kroupy, polévka, deštník, tempo, jezero za zády · 3/5 šála, zatáčka · 2–3/5 strom. Hranice: 1 soudce na kolo, subagent, ne člověk; „najdi, proč tomu tak je“ zjišťuje Runar-read.",
+ "_pet_znaku": "Pět kontrolních otázek z rešerše Runar-read (docs/eval/2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md „Znaky“, b9aa7cd): všední chvíle · čin nebo volba s cenou · dvě síly / zadrhnutí · lidský stav přes fyziku · co se STANE. Slepý soudce ano = 1, částečně = 0,5 → pole pet_znaku u obrazu. Kolo 2026-12-03 nad 12 obrazy: Isa řeka 0,5 a jezero 0 → nahrazeny (ryba pod ledem 3,5, nezodpovězený dopis 3); Hagalaz zahrada 1,5 → zahradník obchází řádky 3,5; Hagalaz strom 1 zůstává (pokusy padly). Hranice: 1 soudce na kolo, subagent, jen podle textu.",
+ "_kontrola_tvaru": "kontrola_tvaru.py 2026-12-03 nad 12 obrazy: červených 0, žlutých 10 — odpovědi: osoby (child, friend, neighbour, their) mají osoba_duvod; „garden party“ je plán, ne osoba · „waits“ u rýče: koná rýč (bounces), čekání je důsledek · „lies“ u dopisu: pravda, děj chybí — soudce pět znaků 3/5, slabina zapsaná · „never“ u polévky: popis člověka (kdo nerad bere), ne pravidlo · „;“ u tempa a stromu: příčina → důsledek jedné události, ne dvě scény"
 }
