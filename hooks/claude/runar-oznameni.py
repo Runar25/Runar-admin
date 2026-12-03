@@ -121,6 +121,36 @@ def souvislosti(hook):
             'víc: node scripts/utils/uz_vime.js <pojmy>\n' + out)
 
 
+def spouste_zpravy(hook):
+    # 2026-12-03 (CODE-tune, plán docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md): paměť s `spoust_zprava: <regex>` v hlavičce se
+    # přidá do kontextu, když na regex sedí příchozí zpráva — ownerova i od jiné session (<cross-session-message …>). Neblokuje.
+    import re as _re
+    txt = str(hook.get('prompt') or '')
+    if not txt.strip():
+        return ''
+    d = os.path.join(REPO, 'memory')
+    out = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.md'):
+            continue
+        try:
+            t = open(os.path.join(d, f), encoding='utf-8').read().replace('\r', '')
+        except Exception:
+            continue
+        hl = _re.match(r'^---\n([\s\S]*?)\n---\n', t)
+        sz = _re.search(r'^spoust_zprava:\s*(.+)$', hl.group(1), _re.M) if hl else None
+        if not sz:
+            continue
+        try:
+            if not _re.search(sz.group(1).strip().strip("'\""), txt):
+                continue
+        except _re.error:
+            continue
+        telo = t[hl.end():].strip()
+        out.append('── paměť ' + f[:-3] + ' (spoušť: zpráva)\n' + (telo if len(telo) <= 1500 else telo[:1480] + '\n…'))
+    return ('PRAVIDLA Z PAMĚTI K TÉHLE ZPRÁVĚ (spouště v hlavičkách pamětí):\n\n' + '\n\n'.join(out)) if out else ''
+
+
 def main():
     try:
         raw = sys.stdin.read() if not sys.stdin.isatty() else ''
@@ -134,6 +164,12 @@ def main():
         sv = ''
     if sv:
         t = (t + '\n\n' + sv) if t else sv
+    try:
+        sp = spouste_zpravy(hook)
+    except Exception:
+        sp = ''
+    if sp:
+        t = (t + '\n\n' + sp) if t else sp
     if t:
         sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': t}}, ensure_ascii=False))
 

@@ -140,6 +140,55 @@ function over(mapa, claude, smoke, jeSoubor, jeMimo) {
 function jeSouborRepo(rel) { return /\//.test(rel) ? fs.existsSync(path.join(R, rel)) : najdi(rel); }
 function jeMimoDomov(p) { return fs.existsSync(p.replace(/^~/, os.homedir())); }
 
+// ── PAMĚŤ (2026-12-03, CODE-tune; plán docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md) ──────────────────────────────────────────
+// Z 52 feedback pamětí se 34 od 2026-11-01 do žádné session nedostalo (scripts/utils/pamet_ctenost.py). Pravidlo v paměti musí mít nosiče:
+//   mapa pravidel (scripts/utils/pravidla_mapa.json, klíč pamet) · spoušť v hlavičce (spoust_soubor / spoust_obsah / spoust_zprava — čte
+//   pravidla_pri_dotyku.py a runar-oznameni.py) · nebo `nosic:` — soubor v repu, CLAUDE.md §N, nebo „nevynutitelné — proč“.
+function overPamet(pameti, vMape, jeSoubor, claudeTxt) {
+  const vady = [];
+  for (const [jm, hl] of pameti) {
+    if (!/^\s*type:\s*feedback/m.test(hl)) continue;
+    if (vMape.has(jm) || /^spoust_(soubor|obsah|zprava):\s*\S/m.test(hl)) continue;
+    const n = (hl.match(/^nosic:\s*(.+)$/m) || [])[1];
+    if (!n) { vady.push('paměť ' + jm + ': bez nosiče — dej jí spoušť (spoust_soubor / spoust_obsah / spoust_zprava) nebo `nosic:`'); continue; }
+    if (/^nevynutitelné[^—]*—\s*\S/.test(n.trim())) continue;
+    const cesty = n.match(/[\w./-]+\.(?:js|py|json|md|mjs|ts|sh)(?![\w])/g) || [];
+    const para = (n.match(/§\s?(\d+)/g) || []).map((p) => p.replace(/\D/g, ''));
+    if (!cesty.length && !para.length) { vady.push('paměť ' + jm + ': nosic „' + n.slice(0, 50) + '“ nejmenuje soubor, § ani „nevynutitelné — proč“'); continue; }
+    cesty.filter((c) => c !== 'CLAUDE.md' && !jeSoubor(c)).forEach((c) => vady.push('paměť ' + jm + ': nosic jmenuje ' + c + ', který v repu není'));
+    para.filter((p) => !new RegExp('### §' + p + '\\b').test(claudeTxt)).forEach((p) => vady.push('paměť ' + jm + ': nosic jmenuje §' + p + ', který v CLAUDE.md není'));
+  }
+  return vady;
+}
+function nactiPamet() {
+  const d = path.join(R, 'memory'), out = [];
+  for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.md'))) {
+    const m = fs.readFileSync(path.join(d, f), 'utf8').replace(/\r/g, '').match(/^---\n([\s\S]*?)\n---/);
+    if (m) out.push([f.slice(0, -3), m[1]]);
+  }
+  return out;
+}
+if (process.argv.includes('--test-pamet')) {
+  const fb = 'metadata:\n  type: feedback';
+  const P = [
+    ['v mapě projde', [['a', fb]], new Set(['a']), 0], ['spoušť projde', [['a', fb + '\nspoust_obsah: x']], new Set(), 0],
+    ['nosic soubor projde', [['a', fb + '\nnosic: hooks/x.py']], new Set(), 0], ['nosic § projde', [['a', fb + '\nnosic: CLAUDE.md §25']], new Set(), 0],
+    ['nevynutitelné s důvodem projde', [['a', fb + '\nnosic: nevynutitelné — úsudek']], new Set(), 0],
+    ['nevynutitelné v Code s důvodem projde', [['a', fb + '\nnosic: nevynutitelné v Code — Cowork']], new Set(), 0],
+    ['nevynutitelné bez důvodu padne', [['a', fb + '\nnosic: nevynutitelné']], new Set(), 1],
+    ['jiný typ než feedback se nehlídá', [['a', 'metadata:\n  type: reference']], new Set(), 0],
+    ['bez nosiče padne', [['a', fb]], new Set(), 1], ['nosic neexistující soubor padne', [['a', fb + '\nnosic: hooks/neni.py']], new Set(), 1],
+    ['nosic neexistující § padne', [['a', fb + '\nnosic: §99']], new Set(), 1], ['nosic bez ničeho padne', [['a', fb + '\nnosic: budu si pamatovat']], new Set(), 1],
+  ];
+  let zle = 0;
+  for (const [jm, pam, mapa, ma] of P) {
+    const n = overPamet(pam, mapa, (c) => c === 'hooks/x.py', '### §25 — x').length;
+    if (ma ? !n : n) { zle++; console.log('FAIL  samotest paměti: ' + jm); }
+  }
+  console.log(zle ? 'FAIL  samotest paměti: ' + zle + ' z ' + P.length : 'OK    samotest paměti: ' + P.length + ' stavů');
+  process.exit(zle ? 1 : 0);
+}
+
 if (process.argv.includes('--test')) {
   const C = 'Podle témat: … Sloučené: §2→§1.\n### §1 — a\nx\n### §3 — c\ny\n';
   const C_PAHYL = C + '### §2 — b\n→ §1 (sloučeno)\n';                 // sloučené s nadpisem-pahýlem (stará podoba)
@@ -191,6 +240,11 @@ const vlastni = Object.keys(MAPA).filter((s) => !MAPA[s].slouceno);
 const plne = vlastni.filter((s) => (MAPA[s].drzi || []).length && !MAPA[s].castecne).length;
 const cast = vlastni.filter((s) => (MAPA[s].drzi || []).length && MAPA[s].castecne).length;
 const nic = vlastni.filter((s) => !(MAPA[s].drzi || []).length).length;
-if (r.vady.length) { console.log('FAIL  mapa nosičů: ' + r.vady.length + ' vad (scripts/verify_nosice.js, MAPA)'); process.exit(1); }
+const vMape = new Set([].concat(...JSON.parse(fs.readFileSync(path.join(R, 'scripts/utils/pravidla_mapa.json'), 'utf8')).oblasti.map((o) => o.pamet || [])));
+const pameti = nactiPamet();
+const vadyPam = overPamet(pameti, vMape, jeSouborRepo, claude);
+vadyPam.forEach((v) => console.log('FAIL  ' + v));
+if (r.vady.length || vadyPam.length) { console.log('FAIL  mapa nosičů: ' + (r.vady.length + vadyPam.length) + ' vad (scripts/verify_nosice.js — MAPA, paměť)'); process.exit(1); }
+const nFb = pameti.filter(([, h]) => /^\s*type:\s*feedback/m.test(h)).length;
 console.log('OK    nosiče pravidel: ' + r.pocet + ' § v CLAUDE.md — ' + plne + ' drží stroj, ' + cast + ' jen zčásti, ' + nic
-  + ' nevynutitelné, ' + (r.pocet - vlastni.length) + ' sloučené');
+  + ' nevynutitelné, ' + (r.pocet - vlastni.length) + ' sloučené · paměť: ' + nFb + ' pravidel, každé s nosičem');

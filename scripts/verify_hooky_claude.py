@@ -144,6 +144,12 @@ def over(d):
         r = zprava('1. Měření: obraz se opsal ve 12/12 čtení; protipříklad (obraz bez jména) měřák chytil.')
         ok('kontrola zpráv pustí extrémní výsledek s protipříkladem', 'EXTRÉMNÍ VÝSLEDEK' not in r.stdout, r.stdout[:150])
 
+        # spouště pravidel z paměti (CODE-tune 2026-12-03): zpráva od jiné session přidá paměti se spoust_zprava, ownerovo „3. ano“ ne
+        r = py(d, 'runar-oznameni.py', {'session_id': SID + 'sp', 'prompt': '<cross-session-message from="x">psáno proti commitu abc</cross-session-message>'})
+        ok('spoušť zprávy: zpráva jiné session přidá paměť verify-agent-claims-about-code', 'paměť verify-agent-claims-about-code' in r.stdout, r.stdout[:150])
+        r = py(d, 'runar-oznameni.py', {'session_id': SID + 'sp', 'prompt': '3. ano'})
+        ok('spoušť zprávy: obyčejná odpověď ownera paměť nepřidá', 'PRAVIDLA Z PAMĚTI' not in r.stdout, r.stdout[:150])
+
         p = prepis('1. Hotovo.'); soubory.append(p)
         r = py(d, 'runar-context.py', {'session_id': SID, 'transcript_path': p, 'source': 'startup'})
         ok('kontext po startu vrátí pravidla', r.returncode == 0 and len(r.stdout) > 500 and 'RUNAR' in r.stdout, str(len(r.stdout)) + ' zn. ' + r.stderr[-150:])

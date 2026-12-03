@@ -164,6 +164,27 @@ def pamet(jm):
     return t2.strip(), 'memory/' + jm + '.md'
 
 
+def spouste_pameti():
+    # 2026-12-03 (CODE-tune, plán docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md): pravidlo v paměti nese svou spoušť v hlavičce —
+    # `spoust_soubor: glob, glob` a/nebo `spoust_obsah: <regex na zapisovaný text / příkaz>`. Udělá z ní oblast stejného druhu jako mapa:
+    # ukáže se při dotyku, jednou za session a znovu po compactu. Proč: 34 z 52 pamětí se od 2026-11-01 do žádné session nedostalo
+    # (scripts/utils/pamet_ctenost.py) — mapa se řídí složkami, pravidla situacemi. Spoušť bydlí jen v paměti (jedno místo).
+    out = []
+    try: soubory = sorted(os.listdir(R + '/memory'))
+    except Exception: return out
+    for f in soubory:
+        if not f.endswith('.md'): continue
+        hl = re.match(r'^---\n([\s\S]*?)\n---', cti(R + '/memory/' + f).replace('\r', ''))
+        if not hl: continue
+        so = re.search(r'^spoust_soubor:\s*(.+)$', hl.group(1), re.M)
+        ob = re.search(r'^spoust_obsah:\s*(.+)$', hl.group(1), re.M)
+        if not so and not ob: continue
+        o = {'oblast': 'paměť ' + f[:-3], 'cesty': [g.strip() for g in so.group(1).split(',') if g.strip()] if so else [], 'pamet': [f[:-3]]}
+        if ob: o['obsah'] = ob.group(1).strip().strip("'\"")
+        out.append(o)
+    return out
+
+
 def hlavicka(p):
     out = []
     for l in cti(R + '/' + p).split('\n'):
@@ -499,6 +520,7 @@ def rozhodni(vstup):
     else:
         return None
     mapa = json.loads(cti(MAPA))
+    mapa['oblasti'] = mapa['oblasti'] + spouste_pameti()   # spouště z hlaviček pamětí (2026-12-03)
     hit = oblasti_pro(cesty, volny, mapa, obsah)
     if not hit: return None
     p, s = nacti_stav(vstup.get('session_id') or 'nosid')
