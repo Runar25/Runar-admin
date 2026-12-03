@@ -1,0 +1,105 @@
+{
+ "kandidati": [
+  "K-S1-host",
+  "K-S2-maslo",
+  "K-S3-mokre"
+ ],
+ "soudci": [
+  [
+   {
+    "n": 1,
+    "id": "K-S3-mokre",
+    "spravne": "R22",
+    "kody": {
+     "R22": "Kenaz",
+     "R60": "Nauthiz",
+     "R95": "Jera"
+    }
+   },
+   {
+    "n": 2,
+    "id": "K-S1-host",
+    "spravne": "R22",
+    "kody": {
+     "R55": "Perth",
+     "R64": "Dagaz",
+     "R22": "Kenaz"
+    }
+   },
+   {
+    "n": 3,
+    "id": "K-S2-maslo",
+    "spravne": "R22",
+    "kody": {
+     "R95": "Jera",
+     "R22": "Kenaz",
+     "R18": "Uruz"
+    }
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "id": "K-S1-host",
+    "spravne": "R21",
+    "kody": {
+     "R21": "Kenaz",
+     "R58": "Perth",
+     "R17": "Dagaz"
+    }
+   },
+   {
+    "n": 2,
+    "id": "K-S3-mokre",
+    "spravne": "R21",
+    "kody": {
+     "R81": "Nauthiz",
+     "R21": "Kenaz",
+     "R35": "Jera"
+    }
+   },
+   {
+    "n": 3,
+    "id": "K-S2-maslo",
+    "spravne": "R21",
+    "kody": {
+     "R35": "Jera",
+     "R21": "Kenaz",
+     "R30": "Uruz"
+    }
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "id": "K-S1-host",
+    "spravne": "R63",
+    "kody": {
+     "R28": "Perth",
+     "R76": "Dagaz",
+     "R63": "Kenaz"
+    }
+   },
+   {
+    "n": 2,
+    "id": "K-S3-mokre",
+    "spravne": "R63",
+    "kody": {
+     "R63": "Kenaz",
+     "R38": "Nauthiz",
+     "R86": "Jera"
+    }
+   },
+   {
+    "n": 3,
+    "id": "K-S2-maslo",
+    "spravne": "R63",
+    "kody": {
+     "R86": "Jera",
+     "R63": "Kenaz",
+     "R26": "Uruz"
+    }
+   }
+  ]
+ ]
+}

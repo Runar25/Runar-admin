@@ -112,6 +112,59 @@
     "flames": "nápad nebo zájem, který zase hoří",
     "life": "čemu dáš pozornost, znovu roste"
    }
+  },
+  {
+   "id": "K-S1-host-ud",
+   "sfera": "S1 Odhalení",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "varianta_k": "K-S1-prasklina",
+   "druh": "místo s událostí",
+   "en": "Setting out the best cup for a guest, you see the crack by candlelight.",
+   "is": "Þegar þú setur fram besta bollann handa gesti sérðu sprungu við kertaljósið.",
+   "is_overeno": "Greynir OK 2026-12-03; korpus „setur fram“ 3670, „besta bolla“ 9, „handa gesti“ 1, „við kertaljósið“ 12 (tvar „besta bollann“ jako n-gram 0, Greynir rozebral)",
+   "skrtaci": "vidíš prasklinu",
+   "osoba_duvod": "host = cena odhalení: vadu uvidí i někdo druhý",
+   "slepa_kontrola": {
+    "runa": "brána docs/eval/2026-09-26-obrazy/p22u_* (3 soudci, popisy z RUNAR_POPISY_RUN): Kenaz 3/3 (proti Perth, Dagaz)",
+    "sam_se_vidi": "4/5 (jen místo „Under the lamp…“ 3, „By candlelight…“ 2)",
+    "pohlednice": "ne"
+   },
+   "slova": {
+    "setting out": "chvíle, kdy chceš ukázat to nejlepší",
+    "best cup": "na co jsi hrdý, co máš za celé",
+    "guest": "někdo druhý, před kým to má obstát",
+    "see": "odhalení — už to nejde nevidět",
+    "crack": "vada, kterou bys raději neviděl",
+    "candlelight": "malé světlo pozornosti, osvítí jen to blízké"
+   }
+  },
+  {
+   "id": "K-S3-mokre-ud",
+   "sfera": "S3 Péče o oheň",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "varianta_k": "K-S3-poleno",
+   "druh": "místo s událostí",
+   "en": "The log you add is still wet, and the fire hisses and smokes before it catches.",
+   "is": "Viðarkubburinn sem þú bætir á eldinn er enn blautur og eldurinn hvæsir og rýkur áður en kviknar í honum.",
+   "is_overeno": "Greynir OK 2026-12-03; korpus „bæta á eldinn“ 19, „enn blautur“ 46, „hvæsir og“ 59, „og rýkur“ 321, „kviknar í honum“ 14, „áður en kviknar“ 13",
+   "skrtaci": "oheň syčí a kouří, než chytne",
+   "slepa_kontrola": {
+    "runa": "brána docs/eval/2026-09-26-obrazy/p22u_* (3 soudci, popisy z RUNAR_POPISY_RUN): Kenaz 2/3 (1× Jera; proti Nauthiz, Jera)",
+    "sam_se_vidi": "4/5 (suché poleno 4, ale „pohlednice“)",
+    "pohlednice": "ne"
+   },
+   "slova": {
+    "log": "pozornost a péče, kterou člověk dává",
+    "add": "čin péče — přiložit (seeker)",
+    "still wet": "co ještě není připravené — nápad, který nedozrál, špatná chvíle",
+    "fire": "zájem, nápad, vztah, který živíš",
+    "hisses": "odpor, ozve se tření",
+    "smokes": "místo světla zatím jen dým",
+    "before catches": "nakonec chytne — péče se vyplatí, jen ne hned"
+   }
   }
- ]
+ ],
+ "_srovnani_misto_udalost": "Owner 2026-12-03 „1. ano“ na srovnání „jen místo“ × „místo s událostí“ (rešerše proc-se-clovek-pozna.md). Slepý soudce „sám se vidí“ 1–5 a „pohlednice“ na 9 obrazech Kenazu: jen místo — svíčka-prasklina 2, lampa-prasklina 3, kovadlina 1, jiskry 1, poleno 4, poleno za chladného večera 4 (všechny „pohlednice“); s událostí — host 4, mokré dřevo 4, máslo 5 (ne pohlednice). Máslo (S2 „warm the knife and try again“) neprošlo bránou run: 0/3, vždy Uruz → vyřazeno, S2 zatím bez obrazu s událostí. Hranice: jeden soudce, model."
 }
