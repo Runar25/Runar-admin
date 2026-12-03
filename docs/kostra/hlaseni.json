@@ -2295,6 +2295,44 @@
     "VD24",
     "VD12"
    ]
+  },
+  {
+   "id": "1df15b4c",
+   "datum": "2026-12-03",
+   "verze": "v918",
+   "mimo": "pokyn ownera, ne vada čtení"
+  },
+  {
+   "id": "4b2993fe",
+   "datum": "2026-12-03",
+   "verze": "v918",
+   "mimo": "pochvala, bez vady"
+  },
+  {
+   "id": "82b54093",
+   "datum": "2026-12-03",
+   "verze": "v918",
+   "vady": [
+    "VD31",
+    "VD18"
+   ]
+  },
+  {
+   "id": "78c96168",
+   "datum": "2026-12-03",
+   "verze": "v918",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "aa400efc",
+   "datum": "2026-12-03",
+   "verze": "v918",
+   "vady": [
+    "VD31",
+    "VD32"
+   ]
   }
  ]
 }

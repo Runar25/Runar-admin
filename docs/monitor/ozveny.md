@@ -554,3 +554,35 @@ Bez varování.
 
 Bez varování.
 <!-- do: 2026-12-02 12:46:37.875233+00 -->
+
+## 2026-12-03 · čtení po 2026-12-02 12:46 → 2026-12-03 13:55
+
+Čtení 6 · Asků 0 · modely: gpt-6-sol 6
+
+| vstup → výstup | vše | sol | opus | poznámka |
+|---|---|---|---|---|
+| obraz opsán (≥ 4 slova za sebou) | 0/6 | 0/6 | — |  |
+| význam z hlavičky doslova v textu (definiční věta, záměr) | 1/6 | 1/6 | — | věta 3: 1 |
+| sloveso z losu hned za jménem runy (záměr, v5.01) | 6/6 | 6/6 | — | věta 2: 3 · 3: 3 · stands for 1, represents 2, symbolizes 2, signifies 1 |
+| nejčastější sloveso po jménu runy (—) | — | — | — |  |
+| podoba oblasti opsaná (≥ 3 slova) | — | — | — |   |
+| otázka runy z Kolekce opsaná (≥ 3 slova) | 0/6 | 0/6 | — |   |
+| pokyn úhlu opsaný (≥ 4 slova) | 2/6 | 2/6 | — | věta 1: 2 |
+| pokyn konce opsaný (≥ 4 slova) | 0/6 | 0/6 | — |  |
+| Ask: slova otázky zopakovaná | — | — | — |  |
+| Ask: „drawn“ (runa tažená / netažená) | — | — | — |  |
+| Ask: „the rune / reading does not say“ | — | — | — |  |
+| Ask: „leaves … open“ | — | — | — |  |
+| Ask: „not a promise / verdict / sign“ | — | — | — |  |
+| Ask: „…, or not“ | — | — | — |  |
+
+Opakované fráze ve čteních (≥ 30 %): „log settles onto the“ 2 · „settles onto the embers“ 2 · „onto the embers and“ 2 · „you now see clearly“ 2
+
+**Odkud se to bere** (vstup čtení / text čtení / pevný text promptu podle živých builderů):
+- „log settles onto the“ ve čteních 2× — v promptu není → zvyk modelu (nebo vstup, který monitor nezná)
+- „settles onto the embers“ ve čteních 2× — v promptu není → zvyk modelu (nebo vstup, který monitor nezná)
+- „onto the embers and“ ve čteních 2× — v promptu slova „onto, ember“: „THE IMAGE › …evening, putting a log onto the embers brings the flames back to…“
+- „you now see clearly“ ve čteních 2× — v promptu slova „now, see, clearly“: „THE IMAGE › …question ("what do you see more clearly than before — and what…“ · „THE IMAGE › …question ("what do you see more clearly than before — and what…“
+
+Bez varování.
+<!-- do: 2026-12-03 13:55:37.365879+00 -->

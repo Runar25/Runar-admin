@@ -1,29 +1,29 @@
 # Jak model pracuje se vstupy (GENEROVANÉ `node scripts/kostra_vstupy.js --zapis`, needitovat)
 
-Čtení jedné runy ze solu, EN: **62**. Slovo = kmen plnovýznamového slova. „Převzal“ = aspoň jedno slovo vstupu ve větě; „doslova“ = úsek ≥ 3 slov. Shoda neříká příčinu (§25); vstupy podle dnešních builderů. Kostra: `docs/kostra/KOSTRA.md` (vstupy V1–V12).
+Čtení jedné runy ze solu, EN: **68**. Slovo = kmen plnovýznamového slova. „Převzal“ = aspoň jedno slovo vstupu ve větě; „doslova“ = úsek ≥ 3 slov. Shoda neříká příčinu (§25); vstupy podle dnešních builderů. Kostra: `docs/kostra/KOSTRA.md` (vstupy V1–V12).
 
 ## 1. Každý vstup: jak často ho model převezme a do které věty
 
 | vstup | čtení s ním | převzal | věta 1 | věta 2 | věta 3 | věta 4+ | doslova ≥ 3 slova |
 |---|---|---|---|---|---|---|---|
-| obraz | 62 | 100 % | 100 % | 45 % | 39 % | 24 % | 66 % |
-| slovo významu | 62 | 76 % | 6 % | 35 % | 32 % | 11 % | 0 % |
-| úhel | 62 | 73 % | 52 % | 21 % | 18 % | 18 % | 13 % |
+| obraz | 68 | 100 % | 100 % | 44 % | 37 % | 25 % | 65 % |
+| slovo významu | 68 | 78 % | 6 % | 37 % | 35 % | 13 % | 0 % |
+| úhel | 68 | 69 % | 50 % | 19 % | 16 % | 18 % | 15 % |
 | podoba oblasti | 24 | 96 % | 17 % | 13 % | 38 % | 79 % | 17 % |
-| tvar konce | 62 | 95 % | 39 % | 26 % | 44 % | 76 % | 21 % |
-| otázka runy | 45 | 93 % | 18 % | 36 % | 33 % | 80 % | 24 % |
-| klíčová slova runy | 62 | 82 % | 19 % | 42 % | 45 % | 24 % | 0 % |
+| tvar konce | 68 | 94 % | 38 % | 25 % | 41 % | 75 % | 24 % |
+| otázka runy | 51 | 94 % | 18 % | 33 % | 35 % | 82 % | 22 % |
+| klíčová slova runy | 68 | 82 % | 19 % | 43 % | 46 % | 22 % | 0 % |
 
 ## 2. Co si model v obraze (věta 1) přidal sám — podle úhlu otevření
 
 Slova věty 1, která nestojí v žádném vstupu čtení. Opakuje-li se slovo u téhož úhlu, je to zvyk úhlu (u úhlu [3] tak vznikl pant).
 
 - **úhel [0]** (9 čtení) — „Open with one quick glance at the whole image, then let everything fal…“ · průměr vlastních slov ve větě 1: 6.7 · opakují se: see 7, only 5, moment 3, while 2, faint 2, place 2, reaches 2, eye 2, yet 2, hearth 2
-- **úhel [1]** (8 čtení) — „Open on the smallest detail in the image, the part someone would walk …“ · průměr vlastních slov ve větě 1: 7.5 · opakují se: beneath 3, beside 2, thin 2, rests 2, where 2, remains 2, while 2
-- **úhel [2]** (15 čtení) — „Open with the motion already underway in the image. If nothing moves, …“ · průměr vlastních slov ve větě 1: 6.5 · opakují se: against 3, runs 3, ground 3, branches 3, beneath 3, hand 2, wall 2, white 2, thread 2, down 2, wind 2, torn 2, past 2, stones 2, red 2
+- **úhel [1]** (9 čtení) — „Open on the smallest detail in the image, the part someone would walk …“ · průměr vlastních slov ve větě 1: 7.4 · opakují se: thin 3, beneath 3, where 3, beside 2, rests 2, dark 2, remains 2, while 2
+- **úhel [2]** (17 čtení) — „Open with the motion already underway in the image. If nothing moves, …“ · průměr vlastních slov ve větě 1: 6.5 · opakují se: against 3, runs 3, ground 3, branches 3, beneath 3, hand 2, wall 2, white 2, thread 2, down 2, wind 2, torn 2, past 2, while 2, stones 2
 - **úhel [3]** (7 čtení) — „Open with the one thing in the image that stays fixed while the rest g…“ · průměr vlastních slov ve větě 1: 5.4 · opakují se: hand 2, fence 2, post 2, loose 2, against 2
-- **úhel [4]** (10 čtení) — „Open with the part of the image that is out of sight — under it, behin…“ · průměr vlastních slov ve větě 1: 7.2 · opakují se: beneath 6, cannot 5, see 4, beyond 3, grass 2, frost 2, still 2
-- **úhel [5]** (5 čtení) — „Open at the edge of the image, where one thing turns into another.…“ · průměr vlastních slov ve větě 1: 6.8 · opakují se: reaches 2, still 2
+- **úhel [4]** (11 čtení) — „Open with the part of the image that is out of sight — under it, behin…“ · průměr vlastních slov ve větě 1: 7.2 · opakují se: beneath 7, cannot 5, see 4, beyond 3, grass 2, far 2, frost 2, still 2, stays 2
+- **úhel [5]** (7 čtení) — „Open at the edge of the image, where one thing turns into another.…“ · průměr vlastních slov ve větě 1: 6.4 · opakují se: reaches 2, still 2
 - **úhel [6]** (8 čtení) — „Open by setting the seeker inside the image, at the spot where it is h…“ · průměr vlastních slov ve větě 1: 5.9 · opakují se: stand 5, beside 3, wet 2, worn 2, rests 2
 
 ## 3. Obrazy, ke kterým model přidává nejvíc vlastního (kandidáti na past obraz × úhel)
