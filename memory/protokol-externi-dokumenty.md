@@ -7,24 +7,9 @@ spoust_soubor: docs/inbox/**, docs/zdroje/**
 spoust_zprava: <pasted_content
 ---
 
-*Přesunuto doslova z `working-style.md` 2026-11-19 (délka docu, smoke ㉝).*
-
-## Protokol pro externí dokumenty (PATCHES, DESIGN DOCS, atd.)
-Když uživatel přinese soubor zvenku (@soubor nebo obsah vložen do chatu):
-
-1. PŘEČÍST celý dokument — žádné zkratky
-2. AUDIT: Co z toho už je v kódu? Co je jen design? Co je nové rozhodnutí?
-3. ULOŽIT DOSLOVA (od 2026-11-28): text, ze kterého se rozhoduje nebo na který se bude odkazovat, jde celý a beze změn do
-   `docs/eval/<lab>/konzultace/` (patří k labu) nebo `docs/zdroje/` s hlavičkou Zdroj/Datum/Využito; soukromý do `soukrome/` (repo je
-   veřejné). Co owner jen vložil do chatu, najde i bez uložení `uz_vime.js` (vrstva „tvoje slova“) — uložení je pro odkaz a pro Cowork.
-4. ZAPSAT do správných souborů:
-   - Rozhodnutí → RUNAR_DECISIONS.md · příkazné pravidlo → CLAUDE.md (§16, §28)
-   - Tree (model, zóny, signály, Gathering) → RUNAR_TREE.md · vzhled → RUNAR_TREE_RENDER.md · úkoly → RUNAR_BACKLOG.md
-   - Stack, soubory, DB, tier → CLAUDE.md („Soubory") + `runar-config.js` (sklad „shrnutí všeho“ zrušen 2026-07-18, §20)
-   - Workflow, coding rules → working-style.md
-5. Implementovat co jde BEZ stromu/DB — datové definice do kódu
-6. Co čeká → RUNAR_BACKLOG.md (stav nepatří do CLAUDE.md ani paměti, §20.4)
-7. Říct co bylo zapsáno kam a co čeká na implementaci
-
-NIKDY nepředpokládat že obsah dokumentu je zachycen jen proto, že jsme o něm mluvili.
-Kontext v chatu zmizí při /compact — důležité musí být v souborech.
+Dokument zvenku (patch, design doc, vložený text, rozbor GPT / Gemini):
+1. Přečíst celý. 2. Audit: co už je v kódu, co je jen návrh, co je nové rozhodnutí (tvrzení ověřit — [[verify-agent-claims-about-code]]).
+3. Text, ze kterého se rozhoduje, uložit doslova do `docs/eval/<lab>/konzultace/` nebo `docs/zdroje/` (hlavička Zdroj / Datum / Využito; soukromý do `soukrome/`).
+4. Zapsat ke správnému vlastníkovi: rozhodnutí → DECISIONS · pravidlo → CLAUDE.md · strom → RUNAR_TREE · úkoly → BACKLOG.
+5. Implementovat, co jde bez stromu a DB; co čeká, do BACKLOGu. 6. Říct, co bylo zapsáno kam.
+Doklady a historie: docs/archive/pamet-doklady/protokol-externi-dokumenty.md
