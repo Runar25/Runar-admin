@@ -24,10 +24,11 @@
 const fs = require('fs'), path = require('path');
 const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..')).replace(/\\/g, '/');
 const DIR = 'docs/eval/2026-11-26-v4-sfery/';
-const PLATNE_TYPY = ['rozhodnutí', 'směr'];
+// typ „pokyn“ (2026-12-03): paměť ownerovo-slovo-neni-spec ho po zkrácení (CODE-tune) počítá mezi typy, které smí do pravidel
+const PLATNE_TYPY = ['rozhodnutí', 'pokyn', 'směr'];
 const MAX_CITACE = 10;
 const MAX_RADKU = 120;
-const TYPY = ['rozhodnutí', 'směr', 'otázka', 'pochybnost', 'přemýšlení', 'příklad', 'hodnocení'];
+const TYPY = ['rozhodnutí', 'pokyn', 'směr', 'otázka', 'pochybnost', 'přemýšlení', 'příklad', 'hodnocení'];
 
 function hVHistorii(hist) {
   const i = hist.indexOf('## 2.'), j = hist.indexOf('## 3.', i);
