@@ -347,7 +347,7 @@ def projdi_prepis(tp, s):
 # ---------- pasti v příkazech (opakovaně porušená pravidla, poznatelná z textu příkazu) ----------
 # Proč (KUKY 2026-10-11): „kritika musí být vyřešena. proto se necháváš kontrolovat, aby se ti nestávalo.“ Obě pasti stály jen v paměti
 # a padly znovu týž den: heredoc s \\n / \\\\ 2× (paměť zrušena 2026-11-25 — past drží tenhle hook, CLAUDE.md §30) a grep na OK|FAIL jako podmínka commitu
-# (memory read-the-check-before-push; commit prošel i při FAIL).
+# (od 2026-12-03 jen tady — paměť read-the-check-before-push zrušena; commit prošel i při FAIL).
 def pasti(cmd):
     out = []
     m = re.search(r"<<-?\s*['\"]?([A-Za-z_]\w*)['\"]?", cmd)
@@ -364,7 +364,7 @@ def pasti(cmd):
         out.append('⛔ PAST: `cat` bez souboru čte standardní vstup, který tu nikdy nepřijde — příkaz zůstane viset. Smaž ho, nebo mu dej soubor.')
     if re.search(r'grep\b[^|;&\n]*OK\|FAIL[^|;&\n]*&&', cmd):
         out.append('⛔ PAST: `grep … OK|FAIL … &&` pustí další krok i při FAIL (grep najde řádek FAIL a skončí úspěšně). Jako podmínku '
-                   'použij `| grep -q "^OK"` nebo exit kód kontroly (memory read-the-check-before-push; 2026-10-11 tak prošel commit při FAIL).')
+                   'použij `| grep -q "^OK"` nebo exit kód kontroly (2026-10-11 tak prošel commit při FAIL; `| tail -1` ukáže verdikt, jen když je poslední).')
     # 2026-12-03 (CODE-tune, inventura pravidel v paměti): `cd <repo> && …` / `cd <repo>; …` před příkazem rozbije shodu s povolenými
     # příkazy v nastavení a owner pak kliká „Allow“ (memory bash-no-cd-prefix, od 2026-07). Pravidlo se do session nedostalo ani jednou
     # od 2026-11-01 (scripts/utils/pamet_ctenost.py) a CODE-tune ho týž den porušil v desítkách příkazů — proto past.

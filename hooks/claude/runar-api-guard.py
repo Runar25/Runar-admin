@@ -313,7 +313,7 @@ def main():
              '2) Když odpověď v datech není nebo je vzorek malý: řekni to ownerovi (co v datech je, kolik, proč nestačí) a domluvte se. '
              'Teprve s jeho výslovným ano spusť příkaz s RUNAR_API_ANO=<počet volání> a RUNAR_API_ZAMER="<co pokus rozhodne; když tak → …, '
              'jinak → …>" na začátku. Malý vzorek; nad 50 volání navíc RUNAR_API_OWNER="<ownerova slova>". '
-             # 2026-12-03 (CODE-tune, owner „14. proveď podle návrhu“): obsah paměti api-guard-py-false-positive patří k hlášce, kterou vysvětluje.
+             # 2026-12-03 (CODE-tune, owner „14. proveď podle návrhu“): obsah zrušené paměti api-guard-py-false-positive patří k hlášce, kterou vysvětluje.
              'PLANÝ POPLACH? Hlídač čte skript, který příkaz spouští, a hledá v něm API. Zastaví i skript, který API nevolá, ale slova o API '
              'obsahuje, a příkaz se dvěma jmény .py za sebou („a.py b.py“ čte jako „py b.py“). Nevolá-li tvůj příkaz model: dvě jména .py do '
              'souboru a `--pathspec-from-file`; text o API do datového souboru, který skript načte. Hlídač neměň bez ownerova slova.')

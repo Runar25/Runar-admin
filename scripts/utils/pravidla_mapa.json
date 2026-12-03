@@ -13,7 +13,7 @@
       "cesty": ["v2/*.js"],
       "pravidla": ["§1", "§10", "§13", "§18"],
       "docs": [{"soubor": "docs/projekt-mapa.md", "nadpis": "Soubory a jejich zodpovědnost"}],
-      "pamet": ["ceske-nazvy-spreadu-v-kodu"]
+      "pamet": []
     },
     {
       "oblast": "překlady",
@@ -125,7 +125,7 @@
       "cesty": ["scripts/verify_*.js", "smoke.py", "hooks/**", "scripts/protipriklady.py"],
       "pravidla": ["§30"],
       "hlavicky": ["scripts/protipriklady.py"],
-      "pamet": ["guard-test-the-lifecycle", "read-the-check-before-push", "api-guard-py-false-positive", "bash-no-cd-prefix"]
+      "pamet": ["guard-test-the-lifecycle", "bash-no-cd-prefix"]
     },
     {
       "oblast": "tvorba obrazů",
