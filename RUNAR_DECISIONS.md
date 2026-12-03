@@ -14112,3 +14112,24 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   stejnou cestu (nosič, nebo pryč) musí projít i pravidla schovaná v DECISIONS a docs.
 - **Hranice:** třídy a „kde bydlelo“ jsou z auditu (ruční zařazení), dosah měří jen Read a výpis hooku (ne Grep ani čtení skriptem).
 - Affected doc(s): docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md.
+
+## 2026-12-03 (7) — Pravidla z paměti převzal stroj (první část inventury); DECISIONS od 2026-12-04 s řádkem Nosič a typem ownerovy věty
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„12. ano 13. ano 14. proveď podle návrhu“* — 12 = začít pravidly, která převezme stroj; 13 = povinný
+  řádek „co pravidlo drží“ v DECISIONS; 14 = provést inventuru (`docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md`) podle návrhu.
+  Dřív týž den (pokyn) *„12. všude“* — zarážka na ownerovy citace všude. Provedl CODE-tune.
+- **Co (hotovo):**
+  1. ⑮ `verify_decisions_followthrough.js`: záznam od 2026-12-04 musí mít `- **Nosič:**` (soubor nebo § musí existovat, jinak „žádný — proč“)
+     a v `- **Rozhodl:**` typ ownerovy věty (rozhodnutí · pokyn · směr · otázka · pochybnost · příklad · hodnocení · stížnost · přemýšlení);
+     citace, které jsou samé otázky, nesmí stát jako rozhodnutí. Samotest `--test-nosic` 11 stavů, 2 útoky v protipříkladech.
+  2. Stroj místo paměti: past `cd <repo> && …` (pravidla_pri_dotyku.py, případy 67–70) · Stop hook: celá cesta k souboru, SQL odkazem
+     „jako minule“, extrémní výsledek (0/N, N/N, 100 %) bez protipříkladu (verify_hooky_claude 42/42, obrácená páka 3 FAIL) · post-commit
+     připomene nasazení claude-proxy · hláška hlídače API vysvětlí planý poplach.
+  3. Hook `commit-msg` (hooks/commit-msg.py, instaluje install-hooks.py): zpráva nesmí být kopií posledních 30 commitů. Týž den 2× odešel
+     commit se zprávou minulého — a465748 (obraz S2) a f932b91 (bod 2 výš) — když hook zablokoval příkaz se zápisem zprávy.
+  4. Pryč tři paměti, které celé drží stroj: `api-guard-py-false-positive`, `ceske-nazvy-spreadu-v-kodu`, `read-the-check-before-push`.
+     Oprava návrhu inventury: dvě pravidla „jen pro Cowork“ zůstávají v paměti — Cowork čte tutéž paměť (junction) a jeho skill Code neupravuje.
+- **Dál (rozpracované):** spouště pro pravidla v situaci (31) a zkrácení textů na pravidlo + jak, historie do `docs/pravidla-duvody.md`;
+  zbylé „stroj“ paměti zkrátit na odkaz na nosič; zarážka na ownerovy citace i mimo DECISIONS (paměť, kostry, docs).
+- **Nosič:** scripts/verify_decisions_followthrough.js, scripts/utils/pravidla_pri_dotyku.py, hooks/claude/runar-zprava-check.py, hooks/commit-msg.py
+- Affected doc(s): memory/MEMORY.md, docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md.
