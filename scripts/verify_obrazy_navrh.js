@@ -1,28 +1,34 @@
-// verify_obrazy_navrh.js — návrh obrazu do banky nesmí ownerovi přijít, dokud neprojde kritérii (docs/postup-obraz.md).
+// verify_obrazy_navrh.js — návrh obrazu do banky nesmí ownerovi přijít, dokud neprojde kritérii (docs/postup-obraz.md oddíl 5,
+// systém: docs/eval/2026-11-26-v4-sfery/system-obrazu.md).
 //
 // Proč (owner 2026-12-02): „proč vytváříš takhle dlouhý obraz bez toho, aniž bys ho prošel kritikou, o které jsme se už bavili?“ ·
-// „proč he works the clay? není to stejné jako she is doing?“ · „ty to zapomeneš, jak to vynucovat? … pravidla nečteš“. CODE-read
-// psal přepisy obrazů Kenaz (P22) bez kroků postupu: 17–21 slov, „he/she/someone“ bez důvodu, slova bez místa ve významu. Kontrola
-// tvaru (docs/eval/2026-09-26-obrazy/kontrola_tvaru.py) osobu poznávala jen podle podstatných jmen — zájmena he/she propouštěla — a byla
-// dobrovolná. Proto: návrhy obrazů žijí v souborech docs/eval/**/obrazy-navrh.json a tahle kontrola je pustí do commitu jen celé.
+// „ty to zapomeneš, jak to vynucovat? … pravidla nečteš“. Návrhy obrazů žijí v docs/eval/**/obrazy-navrh.json a tahle kontrola je pustí
+// do commitu jen celé (rychle_kontroly.py).
 //
-// Pravidla (zdroj v závorce):
-//   - nejvýš 16 slov (RUNAR_DESIGN „Délka a tvar obrazu“: kolem 12; ownerem chválené 11–16);
-//   - osoba (he, she, someone, woman…) jen s polem osoba_duvod — „pokud se obraz obejde bez té osoby, je tam zbytečná“ (DECISIONS 2026-11-14 (6));
-//   - KAŽDÉ plnovýznamové slovo obrazu má v poli slova svůj význam v člověku — „každý prvek v obraze má svůj význam“ (owner 2026-12-02);
-//     úhel pohledu (blízko, daleko, z dálky) do obrazu nepatří, dodá ho úhel (owner 2026-12-02);
-//   - seeker: v ději | pozorovatel | jen čtenář (owner 2026-12-02: seeker nikdy semínko, kůň, pes);
-//   - sféra, islandská verze a záznam ověření islandštiny (CLAUDE.md §2: Greynir + korpus), škrtací zkouška (postup-obraz 3.2) napsaná;
-//   - doména: Land | Craft | Hearth | Wayfaring | Body a žádná moderní technika (owner 2026-12-02: „všech pět“ · „moderní asi zatím
-//     vyřadíme a budeme doplňovat až později“; seznam MODERNI se rozšíří, až owner moderní obrazy vrátí).
-//   - VRSTVA NAPŘED (owner 2026-12-03: „v zásadě stále nechápeš, jak se má tvořit obraz a proč jsem tě navedl na to, že se má jako první
-//     udělat vrstva a pak na ni skládat obraz … řekl bych, že jsi to odignoroval“): CODE-read 2026-12-02 opravil 16 obrazů banky a význam
-//     („sféru“) jim dopsal zpětně — stroj to pustil, protože hlídal slova, ne pořadí. Proto: soubor s návrhy má pole vrstvy (cesta k vrstvy.json
-//     vedle), každý obraz pole vrstva („<Runa> S<n>“) a role (KAŽDÁ role té vrstvy → slova obrazu, která ji nesou). Vrstva sama: citace
-//     z ownerova popisu runy (hledá se doslova v RUNAR_POPISY_RUN.md), mechanismus, situace, stín a 3–4 role se vztahem (postup-obraz 5.7, 5.10).
-//     Výjimka PRED_VRSTVAMI: Kenaz P22 — sféry vznikly napřed (README §1), ale role k nim zapsané nejsou.
+// Model (owner 2026-12-02: „máme vrstvy, které se dají vyložit zvlášť, a sféry, které jsou interakce mezi vrstvami“ · 2026-12-03: „pokud
+// máme sféru, víme, co by měla dělat, a hledáme pro ni slova. Pokud máme slova, můžeme vymyslet obraz“):
+//   VRSTVA  = síla nebo prvek runy s lidským významem (Hagalaz: síla zvenčí · co vypadalo pevně · co se ukáže …), citace z ownerova popisu;
+//   SFÉRA   = jeden děj mezi vrstvami („V1 během chvíle vezme V2“), citace z popisu, situace se stínem;
+//   SLOVO   = fyzická podoba vrstvy v jedné scéně (vlna, skriða, kroupy — ne pořád symbol runy);
+//   JEVIŠTĚ = místo nebo zážitek, který zná skoro každý (ownerovy vzory: oheň v krbu, pláž, výšlap, les);
+//   OBRAZ   = jeviště + slova + děj sféry v jedné větě.
+// Chyba, kterou to zastavuje (CODE-read 2026-12-03, rozbor system-obrazu.md): „vrstvou“ jsem nazval sféru, každá sféra dostala vlastní
+// scénu bez společných sil, a slepý soudce „runa z 25 jednořádků“ (proti DECISIONS 2026-11-28 (1)) táhl obrazy k symbolu runy — Hagalaz
+// 3/3 kroupy, Isa 3/3 led, Raidho 3/3 cesta (owner: „když máš Hagalaz, tak jediný obraz, který dokážeš stvořit, je krupobití“).
 //
-//   node scripts/verify_obrazy_navrh.js          kontrola všech docs/eval/**/obrazy-navrh.json (FAIL zastaví commit, rychle_kontroly.py)
+// Pravidla obrazu (zdroj v závorce):
+//   - nejvýš 16 slov (RUNAR_DESIGN „Délka a tvar obrazu“); osoba jen s osoba_duvod (DECISIONS 2026-11-14 (6));
+//   - KAŽDÉ plnovýznamové slovo má v poli slova význam, který začíná vrstvou té runy (V1…) nebo J (jeviště) — „vše v obraze má svůj
+//     význam“ (owner 2026-12-02); všechny vrstvy děje sféry v obraze jsou;
+//   - sféra „<Runa> S<n>“ existuje, jeviště je ze seznamu jevišť; seeker, doména, žádná moderní technika (owner 2026-12-02);
+//   - jednotky metrické — owner 2026-12-03: „já nejedu v mílích, ale km a metrech“;
+//   - islandština + záznam ověření (CLAUDE.md §2), škrtací zkouška, posouzení soudcem, který runu ZNÁ (ne hádání runy);
+//   - runa se třemi a více obrazy nesmí mít symbol runy (kroupy, led, cesta) ve všech.
+// Výjimka PRED_SFERAMI: Kenaz P22 — vznikl před tímto modelem; kontroluje se jen tvar.
+// Životní cyklus: soubor bez obrazů, s jedním obrazem, s obrazy jedné runy pod třemi (symbol se nepočítá), přesunutý do stare/ (nehledá se
+// — hledá se jen jméno obrazy-navrh.json), sfery-vrstvy.json chybí nebo je rozbitý (FAIL s důvodem).
+//
+//   node scripts/verify_obrazy_navrh.js          kontrola všech docs/eval/**/obrazy-navrh.json (FAIL zastaví commit)
 //   node scripts/verify_obrazy_navrh.js --test   útoky (musí padnout)
 const fs = require('fs'), path = require('path');
 const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..')).replace(/\\/g, '/');
@@ -31,11 +37,13 @@ const OSOBA = /\b(he|she|his|her|him|they|them|their|someone|somebody|stranger|n
 const SEEKER = ['v ději', 'pozorovatel', 'jen čtenář'];
 const DOMENY = ['Land', 'Craft', 'Hearth', 'Wayfaring', 'Body'];
 const MODERNI = /\b(phone|phones|screen|laptop|computer|email|message|car|cars|bus|train|engine|motor|office|plastic|power cut|switch(es|ed)? on|light switch|bulb|socket|traffic|elevator|lift|napkin)\b/i;
+const IMPERIAL = /\b(miles?|feet|foot|yards?|inch(es)?|pounds?|fahrenheit|acres?)\b/i;
+const SYMBOL = { Hagalaz: /\bhail/i, Isa: /\b(ice|icy|frozen|frost)/i, Raidho: /\b(road|path|trail|track)s?\b/i, Kenaz: /\b(fire|flame|torch|lamp|candle)/i };
 const FUNKCNI = new Set(('a an the and or but so of in on at to from by with for as into onto over under than then that this these those it its is are was were be been ' +
   'has have had do does did not no only just still each one every all any some while when where until because if there here up out off back down away again ' +
   'what which who whom whose own same such very too also').split(' '));
 
-const PRED_VRSTVAMI = new Set(['docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json']);
+const PRED_SFERAMI = new Set(['docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json']);
 const norm = (t) => String(t || '').replace(/\s+/g, ' ').trim();
 let POPISY = null;
 function popisy() {
@@ -43,67 +51,98 @@ function popisy() {
   return POPISY;
 }
 
-function zkontrolujVrstvy(kde, vr, popisText) {
+function zkontrolujSfery(kde, sf, popisText) {
   const v = [];
-  const runy = (vr && vr.runy) || {};
-  if (!Object.keys(runy).length) v.push(kde + ': vrstvy bez run (pole runy)');
-  if (!popisText) v.push(kde + ': RUNAR_POPISY_RUN.md nejde načíst — citace vrstev nelze ověřit');
-  for (const [runa, sfery] of Object.entries(runy)) for (const [sid, x] of Object.entries(sfery || {})) {
-    const k = kde + ' ' + runa + ' ' + sid;
-    for (const p of ['nazev', 'mechanismus', 'situace', 'stin']) if (!norm(x[p])) v.push(k + ': chybí ' + p + ' (postup-obraz 5.7: lidská situace se stínem napřed)');
-    const cit = Array.isArray(x.citace) ? x.citace : [];
-    if (!cit.length) v.push(k + ': chybí citace z ownerova popisu runy — vrstva se bere z popisu, ne z obrazu');
-    if (popisText) for (const c of cit) if (!popisText.includes(norm(c))) v.push(k + ': citace není doslova v RUNAR_POPISY_RUN.md: „' + c + '“');
-    const role = Array.isArray(x.role) ? x.role : [];
-    if (role.length < 3 || role.length > 4) v.push(k + ': ' + role.length + ' rolí (má být 3–4)');
-    for (const r of role) if (!norm(r.role) || !norm(r.vztah)) v.push(k + ': role bez jména nebo vztahu');
+  const runy = (sf && sf.runy) || {};
+  if (!Object.keys(runy).length) v.push(kde + ': žádné runy (pole runy)');
+  if (!popisText) v.push(kde + ': RUNAR_POPISY_RUN.md nejde načíst — citace nelze ověřit');
+  const jev = Array.isArray(sf && sf.jeviste) ? sf.jeviste : [];
+  if (!jev.length) v.push(kde + ': chybí seznam jevišť (pole jeviste)');
+  for (const j of jev) if (!norm(j.id) || !norm(j.nazev) || !norm(j.zdroj)) v.push(kde + ': jeviště bez id, názvu nebo zdroje');
+  const cit = (k, c) => {
+    if (!Array.isArray(c) || !c.length) { v.push(k + ': chybí citace z ownerova popisu runy'); return; }
+    if (popisText) for (const x of c) if (!popisText.includes(norm(x))) v.push(k + ': citace není doslova v RUNAR_POPISY_RUN.md: „' + x + '“');
+  };
+  for (const [runa, r] of Object.entries(runy)) {
+    const vr = (r && r.vrstvy) || {}, sfery = (r && r.sfery) || {};
+    const n = Object.keys(vr).length;
+    if (n < 3 || n > 6) v.push(kde + ' ' + runa + ': ' + n + ' vrstev (má být 3–6 sil runy)');
+    for (const [id, x] of Object.entries(vr)) {
+      const k = kde + ' ' + runa + ' ' + id;
+      if (!/^V\d+$/.test(id)) v.push(k + ': id vrstvy musí být V<n>');
+      if (!norm(x.nazev) || !norm(x.lidsky)) v.push(k + ': vrstva bez názvu nebo lidského významu');
+      cit(k, x.citace);
+      if (!Array.isArray(x.podoby) || x.podoby.length < 2) v.push(k + ': vrstva potřebuje aspoň 2 fyzické podoby (jinak je obraz pořád stejný symbol)');
+    }
+    if (!Object.keys(sfery).length) v.push(kde + ' ' + runa + ': žádná sféra');
+    for (const [id, x] of Object.entries(sfery)) {
+      const k = kde + ' ' + runa + ' ' + id;
+      for (const p of ['nazev', 'deje', 'situace', 'stin']) if (!norm(x[p])) v.push(k + ': chybí ' + p + ' (sféra = děj mezi vrstvami se stínem)');
+      cit(k, x.citace);
+      const vv = Array.isArray(x.vrstvy) ? x.vrstvy : [];
+      if (vv.length < 2) v.push(k + ': sféra je děj mezi vrstvami — potřebuje aspoň 2 vrstvy');
+      for (const z of vv) if (!vr[z]) v.push(k + ': vrstva ' + z + ' u runy není');
+    }
   }
   return v;
 }
 
 function obsahova(en) { return (en.toLowerCase().match(/[a-z']+/g) || []).filter((w) => !FUNKCNI.has(w) && !/^(you|your)$/.test(w)); }
 
-function zkontroluj(soubor, data, vrstvyData, popisText) {
+function zkontroluj(soubor, data, sfData, popisText) {
   const v = [];
   const obrazy = (data && data.obrazy) || [];
-  const sVrstvami = !PRED_VRSTVAMI.has(soubor);
-  if (sVrstvami && !vrstvyData) v.push(soubor + ': chybí vrstvy (pole vrstvy → vrstvy.json) — napřed vrstva, pak obraz (owner 2026-12-03)');
-  if (sVrstvami && vrstvyData) v.push(...zkontrolujVrstvy(soubor + ' → vrstvy', vrstvyData, popisText));
+  const plny = !PRED_SFERAMI.has(soubor);
+  if (plny && !sfData) v.push(soubor + ': chybí sfery (pole sfery → sfery-vrstvy.json) — napřed sféra a vrstvy, pak slova a obraz (owner 2026-12-03)');
+  if (plny && sfData) v.push(...zkontrolujSfery(soubor + ' → sfery', sfData, popisText));
   if (!obrazy.length) v.push(soubor + ': pole obrazy je prázdné');
+  const jevIds = new Set(((sfData && sfData.jeviste) || []).map((j) => j.id));
+  const poRune = {};
   for (const o of obrazy) {
     const kde = soubor + ' ' + (o.id || '?');
     const en = String(o.en || '');
     const n = en.split(/\s+/).filter(Boolean).length;
     if (!en) v.push(kde + ': chybí en');
-    if (n > MAX) v.push(kde + ': ' + n + ' slov (nejvýš ' + MAX + ') — škrtej vysvětlování a úhel pohledu, ne příčinu ani důsledek');
+    if (n > MAX) v.push(kde + ': ' + n + ' slov (nejvýš ' + MAX + ')');
     const os = en.match(OSOBA);
-    if (os && !String(o.osoba_duvod || '').trim()) v.push(kde + ': osoba „' + os[0] + '“ bez osoba_duvod — obejde se obraz bez ní? (DECISIONS 2026-11-14 (6))');
+    if (os && !String(o.osoba_duvod || '').trim()) v.push(kde + ': osoba „' + os[0] + '“ bez osoba_duvod (DECISIONS 2026-11-14 (6))');
     if (!SEEKER.includes(o.seeker)) v.push(kde + ': seeker musí být ' + SEEKER.join(' | '));
     if (!String(o.sfera || '').trim()) v.push(kde + ': chybí sfera');
-    if (sVrstvami && vrstvyData) {
-      const m = String(o.vrstva || '').match(/^(\S+) (S\d+)$/);
-      const vr = m && vrstvyData.runy && vrstvyData.runy[m[1]] && vrstvyData.runy[m[1]][m[2]];
-      if (!vr) v.push(kde + ': vrstva „' + (o.vrstva || '') + '“ není ve vrstvách — obraz se skládá NA vrstvu, která už existuje');
-      else {
-        const enl = en.toLowerCase(), ro = o.role || {};
-        for (const r of vr.role || []) {
-          const sl = norm(ro[r.role]);
-          if (!sl) v.push(kde + ': role „' + r.role + '“ nemá v obraze slovo — každá role vrstvy musí v obraze být');
-          else for (const w of sl.toLowerCase().split(' ')) if (!enl.includes(w)) v.push(kde + ': role „' + r.role + '“ → „' + w + '“ v obraze není');
-        }
-        for (const k of Object.keys(ro)) if (!(vr.role || []).some((r) => r.role === k)) v.push(kde + ': role „' + k + '“ ve vrstvě ' + o.vrstva + ' není');
-      }
-    }
-    if (!DOMENY.includes(o.domena)) v.push(kde + ': domena musí být ' + DOMENY.join(' | ') + ' (owner 2026-12-02)');
+    if (!DOMENY.includes(o.domena)) v.push(kde + ': domena musí být ' + DOMENY.join(' | '));
     const mod = en.match(MODERNI);
-    if (mod) v.push(kde + ': moderní věc „' + mod[0] + '“ — moderní obrazy jsou zatím vyřazené (owner 2026-12-02)');
+    if (mod) v.push(kde + ': moderní věc „' + mod[0] + '“ (owner 2026-12-02)');
+    const imp = en.match(IMPERIAL) || String(o.is || '').match(/\bmíl/i);
+    if (imp) v.push(kde + ': jednotka „' + imp[0] + '“ — owner 2026-12-03: „já nejedu v mílích, ale km a metrech“');
     if (!String(o.is || '').trim()) v.push(kde + ': chybí islandská verze (is)');
     if (!String(o.is_overeno || '').trim()) v.push(kde + ': chybí is_overeno (Greynir + korpus, CLAUDE.md §2)');
-    if (!String(o.skrtaci || '').trim()) v.push(kde + ': chybí skrtaci (kdo + sloveso po vyškrtání přívlastků, postup-obraz 3.2)');
+    if (!String(o.skrtaci || '').trim()) v.push(kde + ': chybí skrtaci (postup-obraz 3.2)');
     const slova = o.slova || {};
     const bez = [...new Set(obsahova(en))].filter((w) => !Object.keys(slova).some((k) => k.toLowerCase().split(/\s+/).includes(w)));
-    if (bez.length) v.push(kde + ': slovo bez místa ve významu: ' + bez.join(', ') + ' — každé slovo obrazu má v poli slova svůj význam v člověku, jinak pryč');
+    if (bez.length) v.push(kde + ': slovo bez místa ve významu: ' + bez.join(', '));
     for (const [k, vyz] of Object.entries(slova)) if (!String(vyz || '').trim()) v.push(kde + ': slovo „' + k + '“ nemá význam');
+    if (plny && sfData) {
+      if (!String(o.posouzeni || '').trim()) v.push(kde + ': chybí posouzeni (soudce, který runu ZNÁ: nese sféru, nese význam podle popisu, pravda na Islandu, ownerovy vzory)');
+      if (!jevIds.has(o.jeviste)) v.push(kde + ': jeviště „' + (o.jeviste || '') + '“ není v seznamu jevišť');
+      const m = String(o.sfera || '').match(/^(\S+) (S\d+)$/);
+      const runa = m && sfData.runy && sfData.runy[m[1]];
+      const sf = runa && runa.sfery && runa.sfery[m[2]];
+      if (!sf) v.push(kde + ': sféra „' + (o.sfera || '') + '“ není v sfery-vrstvy.json — obraz se skládá na sféru, která už existuje');
+      else {
+        (poRune[m[1]] = poRune[m[1]] || []).push(en);
+        const nesene = new Set();
+        for (const [k, vyz] of Object.entries(slova)) {
+          const id = (String(vyz).match(/^\s*(V\d+|J)\b/) || [])[1];
+          if (!id) v.push(kde + ': slovo „' + k + '“ — význam musí začínat vrstvou (V1…) nebo J (jeviště)');
+          else if (id !== 'J' && !(runa.vrstvy || {})[id]) v.push(kde + ': slovo „' + k + '“ → ' + id + ', ale ta vrstva u runy ' + m[1] + ' není');
+          else nesene.add(id);
+        }
+        for (const z of sf.vrstvy || []) if (!nesene.has(z)) v.push(kde + ': děj sféry potřebuje vrstvu ' + z + ' — v obraze ji nenese žádné slovo');
+      }
+    }
+  }
+  for (const [runa, ens] of Object.entries(poRune)) {
+    const re = SYMBOL[runa];
+    if (re && ens.length >= 3 && ens.every((e) => re.test(e))) v.push(soubor + ' ' + runa + ': všech ' + ens.length + ' obrazů stojí na symbolu runy (' + re.source + ') — význam runy je širší (owner 2026-12-03 „jediný obraz je krupobití“)');
   }
   return v;
 }
@@ -118,38 +157,58 @@ function najdi(dir, out) {
 }
 
 function test() {
-  const VR = { runy: { Kenaz: { S1: { nazev: 'Odhalení', citace: ['C'], mechanismus: 'm', situace: 's', stin: 'x',
-    role: [{ role: 'pozornost', vztah: 'v' }, { role: 'co tam bylo', vztah: 'v' }, { role: 'známá věc', vztah: 'v' }] } } } };
-  const dobry = { vrstvy: 'vrstvy.json', obrazy: [{ id: 'T1', vrstva: 'Kenaz S1', role: { pozornost: 'lamp', 'co tam bylo': 'hairline crack', 'známá věc': 'cup' }, en: 'Under the lamp a hairline crack shows in the cup.', is: 'x', is_overeno: 'Greynir OK', sfera: 'S1', seeker: 'pozorovatel', domena: 'Hearth',
-    skrtaci: 'prasklina se ukáže', slova: { lamp: 'pozornost zblízka', 'hairline crack': 'co tam bylo celou dobu', shows: 'odhalení', cup: 'něco známého' } }] };
+  const SF = { jeviste: [{ id: 'plaz', nazev: 'chůze po pláži', zdroj: 'owner' }], runy: { Hagalaz: {
+    vrstvy: { V1: { nazev: 'síla zvenčí', lidsky: 'l', citace: ['C'], podoby: ['vlna', 'kroupy'] }, V2: { nazev: 'co vypadalo pevně', lidsky: 'l', citace: ['C'], podoby: ['deka', 'stan'] },
+      V3: { nazev: 'co je pryč', lidsky: 'l', citace: ['C'], podoby: ['a', 'b'] } },
+    sfery: { S1: { nazev: 'Narušení', citace: ['C'], deje: 'V1 během chvíle vezme V2', vrstvy: ['V1', 'V2'], situace: 's', stin: 'x' } } } } };
+  const ob = (id, en, slova) => ({ id, sfera: 'Hagalaz S1', jeviste: 'plaz', en, is: 'x', is_overeno: 'Greynir OK', seeker: 'v ději', domena: 'Land',
+    skrtaci: 'vlna vezme deku', posouzeni: 'soudce zná runu: S1 sure', slova });
+  const dobry = { sfery: 'sfery-vrstvy.json', obrazy: [ob('T1', 'On the beach one wave takes the blanket.', { beach: 'J — pláž', wave: 'V1 — síla zvenčí', takes: 'V1 — bere', blanket: 'V2 — co vypadalo bezpečně' })] };
   const sel = [];
-  const ZK = (c, vr) => zkontroluj('t', c, vr === undefined ? VR : vr, 'C');
-  const utok = (jm, fn, fv) => {
-    const c = JSON.parse(JSON.stringify(dobry)), vr = JSON.parse(JSON.stringify(VR));
-    fn(c.obrazy[0]); if (fv) fv(vr);
-    if (!ZK(c, vr).length) sel.push(jm);
+  let pocet = 0;
+  const ZK = (c, sf) => zkontroluj('t', c, sf === undefined ? SF : sf, 'C');
+  const utok = (jm, fn, fs2) => {
+    pocet++;
+    const c = JSON.parse(JSON.stringify(dobry)), sf = JSON.parse(JSON.stringify(SF));
+    fn(c.obrazy[0], c); if (fs2) fs2(sf);
+    if (!ZK(c, sf).length) sel.push(jm);
   };
   if (ZK(dobry).length) sel.push('správný obraz neprošel: ' + ZK(dobry).join(' · '));
-  utok('17 slov', (o) => { o.en = 'Under the lamp a hairline crack shows in the cup that looked whole from across the room.'; });
-  utok('he bez důvodu', (o) => { o.en = 'He holds the cup under the lamp.'; o.slova.holds = 'drží'; });
-  utok('she bez důvodu', (o) => { o.en = 'Under the lamp she sees a hairline crack in the cup.'; o.slova.sees = 'vidí'; });
-  utok('slovo bez významu', (o) => { o.en = 'Under the lamp a hairline crack shows in the old cup.'; });
+  utok('17 slov', (o) => { o.en = 'On the beach one wave runs far past all the rest and takes the blanket and the shoes away.'; });
+  utok('she bez důvodu', (o) => { o.en = 'On the beach one wave takes her blanket.'; });
+  utok('slovo bez významu', (o) => { o.en = 'On the beach one wave takes the old blanket.'; });
   utok('bez seekera', (o) => { delete o.seeker; });
   utok('bez islandštiny', (o) => { o.is = ''; });
   utok('bez ověření IS', (o) => { o.is_overeno = ''; });
   utok('bez škrtací zkoušky', (o) => { o.skrtaci = ''; });
   utok('bez domény', (o) => { delete o.domena; });
-  utok('moderní věc', (o) => { o.en = 'In the power cut a hairline crack shows in the cup.'; o.slova['power cut'] = 'x'; });
-  if (!ZK(dobry, null).length) sel.push('bez vrstev');
-  utok('vrstva, která neexistuje', (o) => { o.vrstva = 'Kenaz S9'; });
-  utok('role bez slova v obraze', (o) => { delete o.role['známá věc']; });
-  utok('role se slovem, které v obraze není', (o) => { o.role['známá věc'] = 'bowl'; });
-  utok('role, kterou vrstva nemá', (o) => { o.role['navíc'] = 'lamp'; });
-  utok('vrstva bez situace', () => {}, (vr) => { vr.runy.Kenaz.S1.situace = ''; });
-  utok('citace mimo popis runy', () => {}, (vr) => { vr.runy.Kenaz.S1.citace = ['vymyšleno']; });
-  utok('dvě role', () => {}, (vr) => { vr.runy.Kenaz.S1.role.pop(); });
+  utok('moderní věc', (o) => { o.en = 'On the beach one wave takes the phone.'; o.slova.phone = 'V2 — x'; });
+  utok('míle', (o) => { o.en = 'A mile up the beach one wave takes the blanket.'; o.slova.mile = 'J — x'; });
+  utok('bez posouzení', (o) => { o.posouzeni = ''; });
+  utok('jeviště mimo seznam', (o) => { o.jeviste = 'kancelar'; });
+  utok('sféra, která neexistuje', (o) => { o.sfera = 'Hagalaz S9'; });
+  utok('slovo bez vrstvy', (o) => { o.slova.blanket = 'co vypadalo bezpečně'; });
+  utok('slovo s vrstvou, kterou runa nemá', (o) => { o.slova.blanket = 'V7 — x'; });
+  utok('děj sféry bez vrstvy V2', (o) => { o.slova.blanket = 'V1 — x'; });
+  utok('všechny tři obrazy kroupy', (o, c) => { o.en = 'The hail takes the blanket.'; o.slova = { hail: 'V1 — x', takes: 'V1 — x', blanket: 'V2 — x' };
+    c.obrazy.push({ ...o, id: 'T2' }, { ...o, id: 'T3' }); });
+  pocet++; if (!ZK(dobry, null).length) sel.push('bez sfér');
+  utok('citace mimo popis', () => {}, (sf) => { sf.runy.Hagalaz.vrstvy.V1.citace = ['vymyšleno']; });
+  utok('vrstva s jedinou podobou', () => {}, (sf) => { sf.runy.Hagalaz.vrstvy.V1.podoby = ['kroupy']; });
+  utok('sféra bez děje', () => {}, (sf) => { sf.runy.Hagalaz.sfery.S1.deje = ''; });
+  utok('sféra s jednou vrstvou', () => {}, (sf) => { sf.runy.Hagalaz.sfery.S1.vrstvy = ['V1']; });
+  utok('sféra s neznámou vrstvou', () => {}, (sf) => { sf.runy.Hagalaz.sfery.S1.vrstvy = ['V1', 'V9']; });
+  utok('dvě vrstvy u runy', () => {}, (sf) => { delete sf.runy.Hagalaz.vrstvy.V3; });
+  utok('bez jevišť', () => {}, (sf) => { sf.jeviste = []; });
+  // nesmí spadnout: dva obrazy s kroupami (pod tři se symbol nepočítá) a Kenaz P22 bez sfér
+  const dva = JSON.parse(JSON.stringify(dobry));
+  dva.obrazy[0].en = 'The hail takes the blanket.'; dva.obrazy[0].slova = { hail: 'V1 — x', takes: 'V1 — x', blanket: 'V2 — x' };
+  dva.obrazy.push({ ...dva.obrazy[0], id: 'T2' });
+  if (ZK(dva).length) sel.push('falešně červená: dva obrazy s kroupami');
+  const kenaz = { obrazy: [{ ...dobry.obrazy[0] }] };
+  if (zkontroluj('docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json', kenaz, null, 'C').length) sel.push('falešně červená: Kenaz P22 bez sfér');
   if (sel.length) { console.log('FAIL scripts/verify_obrazy_navrh.js --test: ' + sel.join(' · ')); process.exit(1); }
-  console.log('OK  verify_obrazy_navrh --test: 18 útoků chyceno, správný obraz prošel');
+  console.log('OK  verify_obrazy_navrh --test: ' + pocet + ' útoků chyceno, 2 správné případy prošly');
 }
 
 if (process.argv[2] === '--test') test();
@@ -159,12 +218,12 @@ else {
   for (const s of soubory) {
     const rel = path.relative(ROOT, s).replace(/\\/g, '/');
     let d = null; try { d = JSON.parse(fs.readFileSync(s, 'utf8')); } catch (e) { vady.push(rel + ': není platný JSON'); continue; }
-    let vr = null;
-    if (d && typeof d.vrstvy === 'string') {
-      try { vr = JSON.parse(fs.readFileSync(path.join(path.dirname(s), d.vrstvy), 'utf8')); } catch (e) { vady.push(rel + ': vrstvy „' + d.vrstvy + '“ nejdou načíst'); }
+    let sf = null;
+    if (d && typeof d.sfery === 'string') {
+      try { sf = JSON.parse(fs.readFileSync(path.join(path.dirname(s), d.sfery), 'utf8')); } catch (e) { vady.push(rel + ': sfery „' + d.sfery + '“ nejdou načíst'); }
     }
-    vady.push(...zkontroluj(rel, d, vr, popisy()));
+    vady.push(...zkontroluj(rel, d, sf, popisy()));
   }
   if (vady.length) { for (const v of vady) console.log('FAIL  ' + v); process.exit(1); }
-  console.log('OK  návrhy obrazů: ' + soubory.length + ' souborů, každý obraz na vrstvě s rolemi, každé slovo má význam, osoby se zdůvodněním, nejvýš ' + MAX + ' slov');
+  console.log('OK  návrhy obrazů: ' + soubory.length + ' souborů — sféra = děj mezi vrstvami, každé slovo nese vrstvu nebo jeviště, metrické jednotky, nejvýš ' + MAX + ' slov');
 }

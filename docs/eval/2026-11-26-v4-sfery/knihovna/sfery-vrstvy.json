@@ -1,0 +1,536 @@
+{
+ "_co": "Sféry a vrstvy run pro obrazy V4 (systém: ../system-obrazu.md). VRSTVA = síla nebo prvek runy s lidským významem, citace z ownerova popisu (RUNAR_POPISY_RUN.md), víc fyzických podob (aby obraz nestál pořád na symbolu runy). SFÉRA = jeden děj mezi vrstvami (owner 2026-12-02: „máme vrstvy, které se dají vyložit zvlášť, a sféry, které jsou interakce mezi vrstvami“). JEVIŠTĚ = zážitek, který zná skoro každý — jen ownerovy vzory, další přidá nebo schválí owner. Obraz = jeviště + slova (podoby vrstev) + děj sféry; každé slovo nese vrstvu nebo jeviště. Owner 2026-12-03: „pokud máme sféru, víme, co by měla dělat, a hledáme pro ni slova. Pokud máme slova, můžeme vymyslet obraz.“ Kontrola: node scripts/verify_obrazy_navrh.js. Stav: 🔶 návrh labu; sféry Raidho, Gebo, Hagalaz, Isa owner neschválil, jen směr.",
+ "jeviste": [
+  {
+   "id": "krb",
+   "nazev": "oheň v krbu",
+   "zdroj": "owner 2026-12-03 18:10 „otevřený oheň v krbu“"
+  },
+  {
+   "id": "plaz",
+   "nazev": "chůze po pláži",
+   "zdroj": "owner 2026-12-03 18:10 „chůze po pláži“"
+  },
+  {
+   "id": "vyslap",
+   "nazev": "výšlap na kopec nebo horu",
+   "zdroj": "owner 2026-12-03 18:10 „výšlap na kopec nebo horu“"
+  },
+  {
+   "id": "les",
+   "nazev": "cesta lesem",
+   "zdroj": "owner 2026-12-03 18:10 „cesta lesem“"
+  },
+  {
+   "id": "ohen-na-plazi",
+   "nazev": "dva u ohně na pláži",
+   "zdroj": "owner 2026-12-02 (atmosféra) „když dva lidi sedí u ohně na pláži, je ta atmosféra“"
+  }
+ ],
+ "runy": {
+  "Hagalaz": {
+   "vrstvy": {
+    "V1": {
+     "nazev": "síla zvenčí",
+     "lidsky": "co přijde bez zavolání a nikdo to neřídí; není to trest",
+     "citace": [
+      "Je to narušení, které nepřišlo na zavolání.",
+      "Je to síla, kterou člověk nemůže řídit."
+     ],
+     "podoby": [
+      "kroupy",
+      "vlna, která doběhne dál než ostatní",
+      "sesuv (skriða)",
+      "vichr",
+      "příval vody"
+     ]
+    },
+    "V2": {
+     "nazev": "co vypadalo pevně",
+     "lidsky": "na co se člověk spoléhal — plán, věc, cesta",
+     "citace": [
+      "změní něco, co ještě před chvílí vypadalo pevně.",
+      "Něco, na co ses spoléhal, přestane fungovat."
+     ],
+     "podoby": [
+      "věci položené na pláži",
+      "stará stezka",
+      "plán dne",
+      "stan",
+      "plot"
+     ]
+    },
+    "V3": {
+     "nazev": "co je pryč",
+     "lidsky": "ztráta, beze slova o smyslu",
+     "citace": [
+      "Některé věci jsou pryč."
+     ],
+     "podoby": [
+      "podemletý břeh",
+      "odnesené věci",
+      "stezka pod sesuvem"
+     ]
+    },
+    "V4": {
+     "nazev": "co se ukázalo",
+     "lidsky": "co bylo zakryté a teď je vidět",
+     "citace": [
+      "Některé se ukázaly."
+     ],
+     "podoby": [
+      "vrak v písku",
+      "kámen pod drnem",
+      "díra ve střeše"
+     ]
+    },
+    "V5": {
+     "nazev": "co zůstalo",
+     "lidsky": "co drželo samo — kořeny, ne odměna",
+     "citace": [
+      "A některé možná přežily právě proto, že měly skutečně pevné kořeny."
+     ],
+     "podoby": [
+      "skála",
+      "stará bříza",
+      "brambory pod zemí"
+     ]
+    },
+    "V6": {
+     "nazev": "jinak než předtím",
+     "lidsky": "postaru to nejde — ne slib, že bude líp",
+     "citace": [
+      "Spíš ukazuje na okamžik, kdy už není možné pokračovat přesně tak jako předtím."
+     ],
+     "podoby": [
+      "výstup z vedlejšího údolí",
+      "zavřená stará cesta",
+      "jiné místo na oheň"
+     ]
+    }
+   },
+   "sfery": {
+    "S1": {
+     "nazev": "Narušení, které nepřišlo na zavolání",
+     "citace": [
+      "Ledové zrno dopadne na krajinu a během několika okamžiků změní něco, co ještě před chvílí vypadalo pevně.",
+      "Je to narušení, které nepřišlo na zavolání.",
+      "Je to síla, kterou člověk nemůže řídit.",
+      "Hagalaz ale není trest."
+     ],
+     "deje": "V1 během chvíle změní V2",
+     "vrstvy": [
+      "V1",
+      "V2"
+     ],
+     "situace": "Něco, s čím člověk počítal, se během chvíle změní zvenčí — bez varování a bez jeho viny.",
+     "stin": "hledat v tom trest nebo vinu; snažit se zastavit, co zastavit nejde",
+     "pozor": "těžká runa: bez útěchy (owner 2026-07-17) a bez viny („whatever stood too near“ vinu podsouvá)"
+    },
+    "S2": {
+     "nazev": "Po bouři: co je pryč, co se ukázalo, co stojí",
+     "citace": [
+      "Když bouře odejde, krajina není stejná. Některé věci jsou pryč. Některé se ukázaly. A některé možná přežily právě proto, že měly skutečně pevné kořeny.",
+      "Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?"
+     ],
+     "deje": "když V1 odejde, jsou vedle sebe V3, V4 a V5",
+     "vrstvy": [
+      "V3",
+      "V4",
+      "V5"
+     ],
+     "situace": "Když je po všem, člověk obchází, co bylo, a vidí, co je pryč, co se ukázalo a co stojí dál.",
+     "stin": "útěcha, že všechno bylo k dobru; nebo vidět jen to, co je pryč",
+     "pozor": "hranice útěchy: owner 2026-12-03 „mě je jedno, jak to bude. Klidně vytvoř první obraz … dynamiku v podobě vrstev“ → obraz jen ukazuje, co je pryč, co se ukázalo a co stojí, beze slova o smyslu. Padly: plot na shnilém sloupku + stará bříza → Eihwaz; + kamenná zeď → Othila, „lies flat on its rotten post“ fyzikálně divné. Co stojí, táhne k vytrvalosti a základu — proto kroupy v obraze napřed a co stojí je nenápadné (brambory pod zemí)"
+    },
+    "S3": {
+     "nazev": "Postaru to už nejde",
+     "citace": [
+      "Spíš ukazuje na okamžik, kdy už není možné pokračovat přesně tak jako předtím.",
+      "Hagalaz tedy neříká, že všechno musí být zničeno."
+     ],
+     "deje": "V1 vzala V2 a zbývá V6",
+     "vrstvy": [
+      "V2",
+      "V6"
+     ],
+     "situace": "Po události už nejde dělat věci postaru — to, co dřív drželo nebo vedlo, tam není.",
+     "stin": "postavit přesně to samé znovu, jako by se nic nestalo; nebo vidět jen zkázu, i když nezmizelo všechno",
+     "pozor": "cesta a objížďka táhnou k Raidho („the walk now goes another way“ → Raidho) — obraz končí zavřenou starou cestou, ne novou trasou; „pod ledem může být něco, co čekalo na změnu“ obraz nenese (útěcha by hrozila)"
+    }
+   }
+  },
+  "Isa": {
+   "vrstvy": {
+    "V1": {
+     "nazev": "pohyb",
+     "lidsky": "co se hýbalo a hýbat se zase bude",
+     "citace": [
+      "Pohyb, který ještě před chvílí pokračoval, se zastaví"
+     ],
+     "podoby": [
+      "voda v potoce",
+      "ryba",
+      "rozdělaná práce",
+      "rozjetý den"
+     ]
+    },
+    "V2": {
+     "nazev": "zastavení",
+     "lidsky": "led — povrch, který se nehne; ne konec",
+     "citace": [
+      "Je to led, zastavení a nehybnost."
+     ],
+     "podoby": [
+      "led",
+      "zamrzlá zem",
+      "sníh, který zavře dům",
+      "bezvětří"
+     ]
+    },
+    "V3": {
+     "nazev": "co trvá pod povrchem",
+     "lidsky": "není to vidět, ale je to tam",
+     "citace": [
+      "Pod ledem může voda stále existovat. Jen její pohyb není vidět."
+     ],
+     "podoby": [
+      "voda pod ledem",
+      "ryba pod ledem",
+      "kořeny pod sněhem"
+     ]
+    },
+    "V4": {
+     "nazev": "čas, který nenastal",
+     "lidsky": "proč se to nehýbe — přijde samo",
+     "citace": [
+      "protože ještě nenastal jeho čas."
+     ],
+     "podoby": [
+      "obleva",
+      "jaro",
+      "ráno"
+     ]
+    },
+    "V5": {
+     "nazev": "tlak",
+     "lidsky": "kdo chce pohyb hned — síla, která čas nenahradí",
+     "citace": [
+      "Rozbít led. Zatlačit. Přinutit věci, aby se znovu rozběhly."
+     ],
+     "podoby": [
+      "rýč",
+      "sekera na led",
+      "rameno na zamrzlých dveřích"
+     ]
+    },
+    "V6": {
+     "nazev": "jedna věc v tichu",
+     "lidsky": "co v ruchu zanikalo a teď je vidět",
+     "citace": [
+      "Když se okolní svět zastaví, zůstane před tebou jedna věc. Jedna linie. Jeden okamžik."
+     ],
+     "podoby": [
+      "jeden dopis",
+      "jeden zvuk",
+      "jedna stopa ve sněhu"
+     ]
+    }
+   },
+   "sfery": {
+    "S1": {
+     "nazev": "Zastavení, ne konec",
+     "citace": [
+      "Voda ztuhne.",
+      "Isa nemusí znamenat konec. Spíš okamžik, kdy se něco nemůže pohnout dál, protože ještě nenastal jeho čas.",
+      "Pod ledem může voda stále existovat. Jen její pohyb není vidět."
+     ],
+     "deje": "V2 zastaví V1, V3 trvá, dokud nepřijde V4",
+     "vrstvy": [
+      "V1",
+      "V2",
+      "V3"
+     ],
+     "situace": "Něco, co se hýbalo, se zastaví — ne proto, že skončilo, ale protože ještě není čas. Uvnitř to trvá, jen to není vidět.",
+     "stin": "brát zastavení jako konec a vzdát to",
+     "pozor": "tekoucí voda táhne k Laguz (slepý soudce u potoka pod ledem) — nahoře musí vládnout nehybnost, život pod ní jen tušený"
+    },
+    "S2": {
+     "nazev": "Nedá se urychlit",
+     "citace": [
+      "Člověk má v takové chvíli často potřebu něco udělat. Rozbít led. Zatlačit. Přinutit věci, aby se znovu rozběhly.",
+      "Některé věci se nedají urychlit.",
+      "je potřeba skutečně něco změnit — nebo je potřeba chvíli vydržet a nechat věci být?"
+     ],
+     "deje": "V5 tlačí proti V2 a V4 nepřeskočí",
+     "vrstvy": [
+      "V5",
+      "V2"
+     ],
+     "situace": "Člověk chce věc, která stojí, rozhýbat silou — a ona se nepohne, nebo se tlakem poškodí.",
+     "stin": "tlačit dřív, než je čas; a z druhé strany: nechat být i to, co změnu potřebuje (popis klade obě možnosti)",
+     "pozor": "„počkej“ zní jako rada; trpělivost se kryje s Jera a Nauthiz — obraz nese marnost tlaku, ne pokyn čekat"
+    },
+    "S3": {
+     "nazev": "Jedna věc v tichu",
+     "citace": [
+      "Když se okolní svět zastaví, zůstane před tebou jedna věc. Jedna linie. Jeden okamžik.",
+      "Je to ticho, ve kterém se ukáže, co zůstává, když přestaneš tlačit."
+     ],
+     "deje": "když V2 zastaví ruch, zůstane V6",
+     "vrstvy": [
+      "V2",
+      "V6"
+     ],
+     "situace": "Když všechno kolem ztichne a nic se neděje, člověk najednou jasně vidí jednu věc, kterou v ruchu přehlížel.",
+     "stin": "ticho brát jako prázdnotu; nebo ho hned něčím zaplnit",
+     "pozor": "jasnost se kryje se Sowilo a Kenaz S1 — u Isy ji nese zastavení okolí, ne světlo"
+    }
+   }
+  },
+  "Raidho": {
+   "vrstvy": {
+    "V1": {
+     "nazev": "krok",
+     "lidsky": "jeden úkon, sám nic neukáže",
+     "citace": [
+      "Kroky se střídají. Jeden následuje druhý."
+     ],
+     "podoby": [
+      "krok",
+      "záběr vesla",
+      "šlápota ve sněhu"
+     ]
+    },
+    "V2": {
+     "nazev": "cesta z kroků",
+     "lidsky": "co kroky vytvoří — vidět až zpětně",
+     "citace": [
+      "A teprve zpětně je vidět, že vytvořily cestu.",
+      "Cesta sama něco vytváří."
+     ],
+     "podoby": [
+      "stezka",
+      "stopy",
+      "brázda za lodí"
+     ]
+    },
+    "V3": {
+     "nazev": "rytmus",
+     "lidsky": "tempo, které se nenaplánuje, najde se v chůzi",
+     "citace": [
+      "rytmus cesty objevíš až tím, že po ní jdeš"
+     ],
+     "podoby": [
+      "tempo",
+      "dech do kopce",
+      "rytmus vesel"
+     ]
+    },
+    "V4": {
+     "nazev": "kam směřuje",
+     "lidsky": "cíl, se kterým se cesta porovná",
+     "citace": [
+      "odpovídá způsob, kterým jdeš, tomu, kam skutečně směřuješ?"
+     ],
+     "podoby": [
+      "vrchol",
+      "chata",
+      "jezero",
+      "světlo v okně"
+     ]
+    },
+    "V5": {
+     "nazev": "co není vidět",
+     "lidsky": "zatáčka, za kterou cesta mizí",
+     "citace": [
+      "Jindy se stáčí a člověk chvíli neví, proč musí právě tudy."
+     ],
+     "podoby": [
+      "zatáčka",
+      "hřeben",
+      "mlha"
+     ]
+    },
+    "V6": {
+     "nazev": "kde stojíš",
+     "lidsky": "jediná jistá věc — místo a další krok",
+     "citace": [
+      "Stačí si všimnout, kde stojíš a jaký je tvůj další krok."
+     ],
+     "podoby": [
+      "místo na svahu",
+      "kámen pod nohou",
+      "rozcestí"
+     ]
+    }
+   },
+   "sfery": {
+    "S1": {
+     "nazev": "Rytmus se najde chůzí",
+     "citace": [
+      "Kroky se střídají. Jeden následuje druhý.",
+      "Některé věci můžeš naplánovat, ale rytmus cesty objevíš až tím, že po ní jdeš."
+     ],
+     "deje": "V1 za V1, až se najde V3",
+     "vrstvy": [
+      "V1",
+      "V3"
+     ],
+     "situace": "Člověk začne něco dělat a první kus jde ztěžka. Tempo nejde naplánovat dopředu — najde se samo, až když už jde.",
+     "stin": "čekat s vykročením, až bude rytmus jasný; nebo to vzdát po prvním těžkém kusu",
+     "pozor": "pohled zpět („teprve zpětně je vidět, že vytvořily cestu“) slepý soudce 2× četl jako Jera (odměna trpělivosti) a stopy jako pohlednici — proto vrstva stojí na rytmu, ne na ohlédnutí"
+    },
+    "S2": {
+     "nazev": "Stačí další krok",
+     "citace": [
+      "Možná právě teď není potřeba vidět celou cestu.",
+      "Stačí si všimnout, kde stojíš a jaký je tvůj další krok."
+     ],
+     "deje": "z V6 je vidět další V1, zbytek schová V5",
+     "vrstvy": [
+      "V6",
+      "V1",
+      "V5"
+     ],
+     "situace": "Člověk je uprostřed něčeho, konec nevidí, a přesto ví, co je nejbližší krok.",
+     "stin": "čekat, až bude vidět celá cesta, znamená stát; jít, aniž by si všiml, kde stojí, znamená bloudit",
+     "pozor": "skryté táhne k Perth (soudce: vrchol schovaný za hřebenem → Perth), těžkost k Nauthiz (strmé stoupání → Nauthiz); obraz nesmí znít jako rada „nekoukej na konec“"
+    },
+    "S3": {
+     "nazev": "Kam ta cesta vede",
+     "citace": [
+      "odpovídá způsob, kterým jdeš, tomu, kam skutečně směřuješ?",
+      "nebo jen pokračuješ v cestě, kterou jsi už jednou začal?"
+     ],
+     "deje": "V2 se položí vedle V4",
+     "vrstvy": [
+      "V2",
+      "V4"
+     ],
+     "situace": "Člověk jde dál něčím, co kdysi začal, a v jednu chvíli porovná, kam to vede, s tím, kam chtěl dojít.",
+     "stin": "pokračovat jen proto, že už se jde; nebo vidět ztracený směr v každé zatáčce, i když cesta drží",
+     "pozor": "cesty-25-run: nesmí znít jako výzva otočit; popis se jen ptá"
+    }
+   }
+  },
+  "Gebo": {
+   "vrstvy": {
+    "V1": {
+     "nazev": "ruka, která dává",
+     "lidsky": "dárce — tomu věc patřila",
+     "citace": [
+      "Jedna ruka něco podává."
+     ],
+     "podoby": [
+      "ruka s jídlem",
+      "ruka s polenem",
+      "ruka se šálou"
+     ]
+    },
+    "V2": {
+     "nazev": "dar",
+     "lidsky": "co opouští ruku a má cenu pro toho, kdo dává",
+     "citace": [
+      "Dar má smysl právě proto, že něco opouští tvoji ruku.",
+      "Možná je to čas. Možná důvěra, pozornost, práce nebo část sebe sama."
+     ],
+     "podoby": [
+      "jídlo",
+      "čas",
+      "práce",
+      "teplo"
+     ]
+    },
+    "V3": {
+     "nazev": "ruka, která přijímá",
+     "lidsky": "druhá strana — smí vzít",
+     "citace": [
+      "Druhá přijímá."
+     ],
+     "podoby": [
+      "natažená ruka",
+      "ten, kdo jí",
+      "ten, kdo se ohřeje"
+     ]
+    },
+    "V4": {
+     "nazev": "prostor mezi",
+     "lidsky": "co vznikne mezi dvěma a patří oběma",
+     "citace": [
+      "na chvíli mezi nimi vznikne prostor, který patří oběma."
+     ],
+     "podoby": [
+      "společný oheň",
+      "jedna deka",
+      "jeden stůl"
+     ]
+    },
+    "V5": {
+     "nazev": "bez účtu",
+     "lidsky": "nic se nepočítá ani nevynucuje",
+     "citace": [
+      "Není v ní účetnictví typu já jsem dal tolik, ty mi dlužíš tolik.",
+      "Skutečný dar není dar, pokud je vynucený."
+     ],
+     "podoby": [
+      "nikdo netáhne k sobě",
+      "nic se nevrací hned",
+      "nikdo nepočítá"
+     ]
+    }
+   },
+   "sfery": {
+    "S1": {
+     "nazev": "Dát",
+     "citace": [
+      "Dar má smysl právě proto, že něco opouští tvoji ruku.",
+      "Možná je to čas. Možná důvěra, pozornost, práce nebo část sebe sama."
+     ],
+     "deje": "V1 pustí V2 k V3",
+     "vrstvy": [
+      "V1",
+      "V2",
+      "V3"
+     ],
+     "situace": "Člověk dá druhému něco svého — teplo, čas, práci — a sám to pak nemá.",
+     "stin": "kdo dává a tiše počítá, udělá z daru dluh; kdo nedá nic, mezi dvěma nic nevznikne",
+     "pozor": "T3, T4, T4b: Gebo sklouzává k obchodu — v obraze žádné pořadí ani počítání; velká oběť táhne k Tiwaz (bunda a „walks on shivering“ → Tiwaz)"
+    },
+    "S2": {
+     "nazev": "Přijmout",
+     "citace": [
+      "A stejně tak můžeš něco přijmout, aniž bys hned věděl, co s tím uděláš.",
+      "co dokážeš přijmout, aniž bys za to musel okamžitě něco vracet?",
+      "Gebo proto není obchod."
+     ],
+     "deje": "V3 vezme V2 a drží V5",
+     "vrstvy": [
+      "V3",
+      "V2",
+      "V5"
+     ],
+     "situace": "Člověk, který nerad bere, dostane pomoc, o kterou nežádal — a přijme ji, aniž by ji hned splácel.",
+     "stin": "kdo hned splácí, mění dar na obchod; kdo neumí přijmout, nenechá druhého dát",
+     "pozor": "vrácení čehokoli (hrnec „with thanks“) soudce čte jako splácení — opak vrstvy"
+    },
+    "S3": {
+     "nazev": "Prostor, který patří oběma",
+     "citace": [
+      "Dvě síly se setkají a na chvíli mezi nimi vznikne prostor, který patří oběma.",
+      "Něco, co nejde vlastnit.",
+      "Skutečný dar není dar, pokud je vynucený."
+     ],
+     "deje": "V4 drží, dokud platí V5",
+     "vrstvy": [
+      "V4",
+      "V5"
+     ],
+     "situace": "Dva lidé spolu něco sdílejí a to, co mezi nimi vznikne, nepatří ani jednomu. Drží, dokud si to ani jeden nepřitáhne k sobě.",
+     "stin": "jakmile jeden začne vlastnit nebo vymáhat, společné zmizí; když jeden musí platit za to, že smí zůstat, není to výměna",
+     "pozor": "útulná scéna (přikrývka) soudce čte jako Wunjo a pohlednici; cesty-25-run cesta 3 („ukonči výměnu“) je nejblíž vztahové radě"
+    }
+   }
+  }
+ }
+}

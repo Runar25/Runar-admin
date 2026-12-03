@@ -1,329 +1,65 @@
 {
- "_co": "Obrazy Isy, Raidho, Geba a Hagalazu složené NA vrstvy (vrstvy.json): vrstva → lidská situace → role → hmota se stejnými rolemi → věta, kde každá role má slovo (docs/postup-obraz.md oddíl 5 bod 7 a 10). Owner 2026-12-03: „udělej napřed jen třeba Isu, ať vím, že to chápeš“. Předchozích 16 návrhů (obrazy-navrh-2026-12-02-neplatne.json) vzniklo obráceně — opravou obrazů banky a významem dopsaným zpětně — a neplatí. Slepé kontroly: 3 kola × 2 soudci (subagenti bez kontextu), výsledky u obrazu. Kontrola: node scripts/verify_obrazy_navrh.js.",
- "vrstvy": "vrstvy.json",
- "_typicky_zazitek": "Měřeno 2026-12-03 proti ownerovu směru (kostra-v4 bod 51: „člověk se musí cítit být součástí obrazu … typické obrazy, které naprostá většina lidí zažila“). Slepý soudce (1 subagent, bez kontextu), 1–5: ZAŽIL (kolik dospělých to zažilo) / UVNITŘ (je čtenář uvnitř chvíle). Kotvy z ownerových příkladů: oheň v krbu 4/4 · pláž 4/4 · cesta lesem 5/3 · výšlap na kopec 4/5. Isa: řeka 2/2 („obecné tvrzení, nikdo tam nestojí“) · rýč 2/4 (tělesné, ale málokdo kopal zmrzlou zem) · jezero 3/2 (zamrzlé jezero a farma, obraz zvenku). Všechny tři Isy pod kotvami → bodu 51 nevyhovují. Hranice: n = 1 soudce, jedno kolo; neměří, jestli obraz nese vrstvu (to už slepá kontrola u obrazu).",
+ "_co": "Obrazy V4 podle systému ../system-obrazu.md: sféra → co dělá (děj mezi vrstvami) → slova (podoby vrstev) → jeviště z ownerových vzorů → obraz. Zatím jen Hagalaz jako ukázka systému (owner 2026-12-03: „když máš Hagalaz, tak jediný obraz, který dokážeš stvořit, je krupobití“). Předchozích 12 obrazů owner odmítl („za mě to jsou špatné obrazy“) → stare/obrazy-navrh-2026-12-03-owner-spatne.json.",
+ "sfery": "sfery-vrstvy.json",
  "obrazy": [
   {
-   "id": "I-S1-ryba",
-   "vrstva": "Isa S1",
-   "sfera": "Isa S1 Zastavení, ne konec",
+   "id": "H-S1-vlna",
+   "sfera": "Hagalaz S1",
+   "jeviste": "plaz",
    "domena": "Land",
    "seeker": "v ději",
-   "en": "Lying on the frozen pond, the child watches a fish drift below, waiting for spring.",
-   "is": "Barnið liggur á frosinni tjörninni og horfir á fisk sem líður hægt undir ísnum og bíður vorsins.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „frosinni tjörninni“ 5, „undir ísnum“ 256, „líður hægt“ 92, „fisk sem“ 2391, „bíður vorsins“ 16 („horfir á fisk“ 0); IS „ryba, která pomalu pluje“",
-   "osoba_duvod": "dítě je ten, kdo se dívá skrz led — bez něj by zbyl jen stav rybníka (pohlednice, kvůli které padla řeka)",
-   "role": {
-    "co se hýbalo": "fish drift",
-    "zastavení": "frozen pond",
-    "co trvá pod povrchem": "below",
-    "čas, který ještě nenastal": "waiting for spring"
-   },
+   "en": "On the beach one wave runs far past the rest and takes the shoes and blanket.",
+   "is": "Á ströndinni nær ein aldan miklu lengra en hinar og tekur skóna og teppið.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „á ströndinni“ 7259, „nær lengra“ 378, „miklu lengra en“ 794, „lengra en hinar“ 14, „tekur skóna“ 63",
    "slova": {
-    "lying on the frozen pond": "člověk je na zastaveném povrchu, tělem v mrazu",
-    "child watches": "dívá se, nic nepřinutí",
-    "fish drift": "co se hýbe dál — život věci",
-    "below": "pod povrchem, skoro neviditelné",
-    "waiting for spring": "čas, který ještě nenastal; přijde sám"
+    "beach": "J — chůze po pláži",
+    "wave": "V1 — síla zvenčí, nikdo ji nezavolal",
+    "runs far past the rest": "V1 — během chvíle, dál než kdokoli čekal",
+    "takes": "V1 — bere, není to trest",
+    "shoes and blanket": "V2 — co vypadalo bezpečně položené"
    },
-   "skrtaci": "dítě na zamrzlém rybníce vidí pod ledem rybu, která čeká na jaro — zastavení, ne konec",
-   "nahrazuje": "kolo 3 „The river lies frozen until the thaw, and the water is still there beneath.“ — pět znaků 0,5/5, sám se vidí 2, pohlednice (owner 18:32 „obrazy, ve kterých se lidé uvidí“) · kolo 4 „The washing on the line has frozen stiff; it will dry, just not today.“ — Jera",
-   "slepa_kontrola": "kolo 4: runa Isa 1. (2. Perth — skryté pod ledem) · vrstva A likely · pravda ano (ryby pod ledem žijí, přes čistý led jsou vidět) · rada ne · sám se vidí 4/5 · pohlednice ANO (soudce) · pět znaků 3,5/5",
-   "pet_znaku": "3,5/5"
+   "skrtaci": "vlna vezme boty a deku — narušení, které nepřišlo na zavolání",
+   "pravda": "tzv. sneaker waves na islandských černých plážích (Reynisfjara) — skutečné a známé",
+   "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S1 sure, jen jedna sféra · význam Hagalazu ano (síla, kterou nikdo neřídí; ztráta malá) · pravda na Islandu ano · ownerova škála SILNÁ (chůze po pláži; deku položíš za poslední vlnu a nestačí to) · útěcha ne · pět znaků 3,5/5"
   },
   {
-   "id": "I-S2-ryc",
-   "vrstva": "Isa S2",
-   "sfera": "Isa S2 Nedá se urychlit",
+   "id": "H-S2-pobrezi",
+   "sfera": "Hagalaz S2",
+   "jeviste": "plaz",
    "domena": "Land",
    "seeker": "v ději",
-   "en": "The spade bounces off the frozen ground, and the digging waits for the thaw.",
-   "is": "Skóflan hrekkur af frosinni jörðinni og verkið bíður þar til hlánar.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „frosinni jörðinni“ 10, „hrekkur af“ 116, „verkið bíður“ 3, „bíður þar til“ 206, „þar til hlánar“ 11 (dvojice podmět + sloveso „skóflan hrekkur“ 0 — vazba je „hrekkur af“)",
-   "role": {
-    "ten, kdo tlačí": "digging",
-    "co stojí": "frozen ground",
-    "tlak": "spade bounces off",
-    "čas": "waits for the thaw"
-   },
+   "en": "Walking out after the storm: the shore cut back, a wreck uncovered, the rock unmoved.",
+   "is": "Á göngu eftir storminn er fjaran rofin, gamalt flak komið í ljós og kletturinn óhaggaður.",
+   "is_overeno": "Greynir OK (2026-12-03; „Gengið út eftir storminn: …“ E001 → přepsáno); korpus „á göngu eftir“ 68, „eftir storminn“ 124, „fjaran er“ 79, „gamalt flak“ 10, „komið í ljós“ 26604, „óhaggaður“ 503 („fjaran rofin“ 0, „kletturinn óhaggaður“ 0); IS „starý vrak“",
    "slova": {
-    "spade": "síla, kterou člověk tlačí",
-    "bounces off": "tlak nic nezmůže, věc se nepohne",
-    "frozen ground": "co stojí — drží to led, ne vzdor",
-    "digging": "práce, kterou chce člověk rozhýbat hned",
-    "waits": "čas se nedá přeskočit",
-    "thaw": "kdy to povolí samo"
+    "walking out": "J — chůze po pláži, člověk vyjde ven",
+    "after the storm": "V1 — když síla odejde",
+    "shore cut back": "V3 — co je pryč",
+    "wreck uncovered": "V4 — co bylo zakryté a ukázalo se",
+    "rock unmoved": "V5 — co drželo samo"
    },
-   "skrtaci": "rýč se odrazí od zmrzlé země — tlak čas nepřeskočí",
-   "nahrazuje": "kolo 1 „The hole chopped around the boat has frozen over again by morning.“ — soudce: lodě v islandských přístavech zamrzají zřídka (nepravda) a runa Nauthiz · kolo 2 „The door frozen shut will not give to pushing, but opens easily once it thaws.“ — dveře = práh, runa Thurisaz",
-   "slepa_kontrola": "vrstva: správně v kole 3 (pravděpodobně; dveře v kole 2 jistě) · runa: Isa 1. volba (2. Jera — čekání na čas) · pravda: ano, zmrzlá země odloží kopání; pochybnost: na pobřeží a jihu země často povolí a znovu zamrzne · rada: ne · chybí: „nebo se tlakem poškodí“ ze stínu (obraz nese jen marnost tlaku)",
-   "pet_znaku": "3,5/5"
+   "skrtaci": "po bouři: břeh pryč, vrak odkrytý, skála stojí — co je pryč, co se ukázalo, co zůstalo",
+   "pravda": "bouře na islandském pobřeží podemílají břeh a odkrývají vraky v písku (jižní pobřeží); skály stojí",
+   "nahrazuje": "kolo 1 „After the storm the dunes are cut back, an old wreck shows, the big rock hasn't moved.“ — bez člověka (škála střední), „dunes“ méně typické",
+   "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S2 sure (S1 a S3 jen v pozadí) · význam Hagalazu ano, téměř bod po bodu z popisu · pravda na Islandu ano · ownerova škála SILNÁ (chůze po pláži, člověk je v obraze) · útěcha mírně (skála — stav, ne slib) · pět znaků 3 ano, 2 částečně"
   },
   {
-   "id": "I-S3-dopis",
-   "vrstva": "Isa S3",
-   "sfera": "Isa S3 Jedna věc v tichu",
-   "domena": "Hearth",
+   "id": "H-S3-skrida",
+   "sfera": "Hagalaz S3",
+   "jeviste": "vyslap",
+   "domena": "Land",
    "seeker": "v ději",
-   "en": "Snowed in, the house goes quiet, and the letter left unanswered lies on the table.",
-   "is": "Húsið er fennt inni, allt verður hljótt og ósvarað bréfið liggur á borðinu.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „fennt inni“ 9, „allt verður hljótt“ 17, „bréfið liggur“ 4, „liggur á borðinu“ 580 („ósvarað bréf“ 0)",
-   "role": {
-    "ruch, který ustal": "snowed in",
-    "ticho": "house goes quiet",
-    "jedna věc": "letter left unanswered"
-   },
+   "en": "After the landslide the old trail is gone, and the climb starts from the next valley.",
+   "is": "Eftir skriðuna er gamla gönguleiðin horfin og gangan á fjallið hefst í næsta dal.",
+   "is_overeno": "Greynir OK (2026-12-03); korpus „eftir skriðuna“ 63, „er horfin“ 2539, „gangan á fjallið“ 6, „í næsta dal“ 41 („gamla gönguleiðin“ 0, „gönguleiðin horfin“ 0)",
    "slova": {
-    "snowed in": "svět venku se zastavil, ruch ustal",
-    "house goes quiet": "ticho — nic se neděje",
-    "letter left unanswered": "ta jedna věc, která v ruchu zůstala ležet",
-    "lies on the table": "je přímo před ním, už nejde přehlížet"
+    "after the landslide": "V1 — síla zvenčí (skriða)",
+    "old trail is gone": "V2 — na co se spoléhal, už není",
+    "climb starts from the next valley": "V6 — postaru to nejde, jde se jinudy a dál"
    },
-   "skrtaci": "zasněžený dům ztichne a na stole leží nezodpovězený dopis — v tichu zůstane jedna věc",
-   "nahrazuje": "kolo 3 „Across the still, frozen lake, one farm on the far side stands out sharp.“ — pět znaků 0/5, sám se vidí 2, pohlednice · kolo 4 „Snowed in, with the house quiet, the broken chair put off all autumn stands in view.“ — Perth",
-   "slepa_kontrola": "kola 4 a 5: runa Isa 1. 2/2 (2. Perth, Ansuz — dopis = zpráva) · vrstva B likely 2/2 · pravda ano · rada mírně („odpověz“) · sám se vidí 4 a 5 · pohlednice ne · pět znaků 3/5 (nic se neděje, jen ticho)",
-   "pet_znaku": "3/5"
-  },
-  {
-   "id": "R-S1-tempo",
-   "vrstva": "Raidho S1",
-   "sfera": "Raidho S1 Rytmus se najde chůzí",
-   "domena": "Wayfaring",
-   "seeker": "v ději",
-   "en": "On the long road the first mile drags; after that the feet find their own pace.",
-   "is": "Á langri leið er fyrsti spölurinn þungur en svo kemur takturinn af sjálfu sér.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „spölurinn er“ 9, „fyrsta spölinn“ 139, „takturinn kemur“ 7, „af sjálfu sér“ 9611 („fyrsti spölurinn“ 0; IS „takt přijde sám“ místo „nohy najdou tempo“ — „fæturnir finna“ 0)",
-   "osoba_duvod": "their = nohy toho, kdo jde; bez něj by nebylo, kdo tempo najde",
-   "role": {
-    "začátek": "first mile drags",
-    "cesta": "long road",
-    "rytmus": "feet find their own pace"
-   },
-   "slova": {
-    "long road": "něco, co se dělá dlouho — cesta, která už začala",
-    "first mile drags": "začátek jde ztěžka, rytmus ještě není",
-    "after": "až když už se jde",
-    "feet find their own pace": "rytmus se najde sám, nikdo ho nenaplánoval"
-   },
-   "skrtaci": "první míle se vleče, pak si nohy najdou tempo — rytmus se najde chůzí",
-   "nahrazuje": "kolo 1 „Halfway up the hill, the walker looks back and sees the path the steps have made.“ — Jera, pravda sporná (vlastní kroky jako cesta vidět nejsou) · kolo 2 „Step by step up the snowy slope; looking back, the walker sees a path of footprints.“ — Jera, pohlednice → ohlédnutí z vrstvy pryč",
-   "slepa_kontrola": "kolo 3: runa Raidho 1. volba (likely; 2. Ehwaz) · vrstva správně (sure) · pravda ano · rada mírně („vydrž začátek“) · sám se vidí 4/5 · pohlednice ne",
-   "pet_znaku": "4,5/5"
-  },
-  {
-   "id": "R-S2-zatacka",
-   "vrstva": "Raidho S2",
-   "sfera": "Raidho S2 Stačí další krok",
-   "domena": "Wayfaring",
-   "seeker": "v ději",
-   "en": "On the long road the walker stops counting miles and walks to the next bend.",
-   "is": "Á langri leið hættir göngumaðurinn að telja kílómetra og gengur bara fram að næstu beygju.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „hættir að telja“ 53, „telja kílómetra“ 4, „fram að næstu“ 1553, „næstu beygju“ 103 („að næstu beygju“ 0, „hættir göngumaðurinn“ 0 — inverze po příslovečném určení); IS přidává „bara“ (jen)",
-   "role": {
-    "místo, kde stojí": "long road",
-    "nejbližší krok": "next bend",
-    "zbytek cesty": "stops counting miles"
-   },
-   "slova": {
-    "long road": "uprostřed něčeho dlouhého",
-    "walker": "ten, kdo je na cestě",
-    "stops counting miles": "přestane měřit, kolik zbývá — celou cestu vidět nepotřebuje",
-    "walks": "jde dál",
-    "next bend": "nejbližší krok, to jediné vidět"
-   },
-   "skrtaci": "chodec přestane počítat míle a jde k další zatáčce — stačí další krok",
-   "nahrazuje": "kolo 1 „On the long climb each rise hides the top; the walker sees only the next stretch.“ — Perth (skryté) · kolo 2 „On the steep climb the walker stops looking up and watches only the next step.“ — Nauthiz (strmost = těžkost), rada",
-   "slepa_kontrola": "kolo 3: runa Raidho 1. volba (guess; 2. Ehwaz) · vrstva správně (likely) · pravda ano · rada mírně („nekoukej na celou vzdálenost“) · sám se vidí 3/5 · pohlednice trochu",
-   "pet_znaku": "3,5/5"
-  },
-  {
-   "id": "R-S3-jezero",
-   "vrstva": "Raidho S3",
-   "sfera": "Raidho S3 Kam ta cesta vede",
-   "domena": "Wayfaring",
-   "seeker": "v ději",
-   "en": "After an hour on the path, the walker stops: the lake is behind, not ahead.",
-   "is": "Eftir klukkutíma á stígnum staldrar göngumaðurinn við; vatnið er að baki, ekki fram undan.",
-   "is_overeno": "Greynir OK (2026-12-03; dvojtečka → středník po Z002); korpus „staldrar við“ 655, „er að baki“ 2649, „ekki fram undan“ 16, „vatnið er að“ 111",
-   "role": {
-    "cíl": "lake",
-    "stezka pod nohama": "path",
-    "odchylka": "behind not ahead",
-    "chvíle porovnání": "stops"
-   },
-   "slova": {
-    "after an hour": "jde to už dlouho — cesta jednou začatá",
-    "path": "kudy skutečně jde",
-    "walker": "ten, kdo jde",
-    "stops": "chvíle, kdy porovná",
-    "lake": "kam chtěl dojít",
-    "behind not ahead": "cesta vede jinam než cíl"
-   },
-   "skrtaci": "po hodině chůze se chodec zastaví: jezero je za ním — kam ta cesta vede?",
-   "nahrazuje": "kolo 1 „Deep in the forest, the walker stops: the path has slowly turned away from the lake.“ — nejasné („turned away“), pravda sporná",
-   "slepa_kontrola": "kolo 2: runa Raidho 1. volba (guess; 2. Mannaz) · vrstva správně (kolo 2 likely, kolo 3 sure) · pravda ano · jasnost částečně (příčina neřečena) · rada ne · sám se vidí 4/5 · pohlednice ne",
-   "pet_znaku": "4,5/5"
-  },
-  {
-   "id": "G-S1-sala",
-   "vrstva": "Gebo S1",
-   "sfera": "Gebo S1 Dát",
-   "domena": "Wayfaring",
-   "seeker": "v ději",
-   "en": "On the cold walk home, one friend puts their scarf round the other's neck.",
-   "is": "Á kaldri leið heim setur annar vinurinn trefilinn sinn um hálsinn á hinum.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „trefilinn sinn“ 20, „um hálsinn á“ 1602",
-   "osoba_duvod": "dar vzniká jen mezi dvěma: bez dárce a příjemce není Gebo",
-   "role": {
-    "dárce": "friend",
-    "co opouští ruku": "their scarf",
-    "příjemce": "other's neck"
-   },
-   "slova": {
-    "cold walk home": "obyčejná chvíle, kdy to druhému chybí",
-    "friend": "dárce — ten, komu šála patří",
-    "puts": "dá, podá z ruky",
-    "their scarf": "něco vlastního, co pak sám nemá",
-    "round": "kolem — k druhému",
-    "other's neck": "příjemce"
-   },
-   "skrtaci": "přítel dá druhému svou šálu — dar opouští ruku",
-   "nahrazuje": "kolo 1 „On the cold walk home, one friend gives the other their jacket and walks on shivering.“ — Tiwaz (oběť)",
-   "slepa_kontrola": "kolo 2: runa Gebo 1. volba (sure; 2. Wunjo) · vrstva správně (likely) · pravda ano · rada ne · sám se vidí 3/5 · pohlednice trochu (něžné) · chybí: „bez jistoty, že se ti to vrátí“ — obraz nese jen dar z vlastního",
-   "pet_znaku": "4/5"
-  },
-  {
-   "id": "G-S2-polevka",
-   "vrstva": "Gebo S2",
-   "sfera": "Gebo S2 Přijmout",
-   "domena": "Hearth",
-   "seeker": "v ději",
-   "en": "Sick in bed, the one who never asks for help eats the neighbour's soup.",
-   "is": "Veikur í rúminu borðar sá sem aldrei biður um hjálp súpuna frá nágrannanum.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „biður um hjálp“ 303, „súpuna frá“ 15; ⚠️ „veikur“ a „sá sem“ jsou obecný mužský rod (islandská gramatika, ne korpus) — u ženy by bylo „veik“, „sú sem“",
-   "osoba_duvod": "přijetí potřebuje dva: toho, kdo nerad bere, a souseda, který dá",
-   "role": {
-    "příjemce": "never asks for help",
-    "dar": "neighbour's soup",
-    "přijetí": "eats"
-   },
-   "slova": {
-    "sick in bed": "chvíle, kdy člověk pomoc potřebuje",
-    "never asks for help": "ten, kdo nerad bere a hned by splácel",
-    "eats": "přijme — vezme si, nic hned nevrací",
-    "neighbour's soup": "dar, o který nežádal"
-   },
-   "skrtaci": "ten, kdo nikdy nežádá o pomoc, jí sousedovu polévku — přijmout bez splácení",
-   "nahrazuje": "kolo 1 „A neighbour brings soup to the sick house; for now, the pot goes back with thanks.“ — soudce četl jako okamžité splácení (opak vrstvy), „for now“ nejasné",
-   "slepa_kontrola": "kolo 2: runa Gebo 1. volba (likely; 2. Nauthiz) · vrstva správně (sure) · pravda ano · jasnost většinou (kdo polévku přinesl, je jen naznačené) · rada ne · sám se vidí 4/5 · pohlednice ne",
-   "pet_znaku": "5/5"
-  },
-  {
-   "id": "G-S3-destnik",
-   "vrstva": "Gebo S3",
-   "sfera": "Gebo S3 Prostor, který patří oběma",
-   "domena": "Wayfaring",
-   "seeker": "v ději",
-   "en": "Two walk under one umbrella, and each ends up with one wet shoulder.",
-   "is": "Tvö ganga undir sömu regnhlíf og bæði blotna á annarri öxlinni.",
-   "is_overeno": "Greynir OK (2026-12-03; první znění „undir einni regnhlíf“ — Greynir hlásil překlep „einnig“); korpus „undir sömu regnhlíf“ 14, „á annarri öxlinni“ 104, „blotna á“ 39 („blotna á annarri“ 0); IS „pod stejným deštníkem“",
-   "role": {
-    "dvě strany": "two",
-    "společná věc": "one umbrella",
-    "nikdo netáhne k sobě": "each ends up with one wet shoulder"
-   },
-   "slova": {
-    "two": "dvě strany, ani jedna navrch",
-    "walk": "jdou spolu",
-    "one umbrella": "společná věc — patří oběma",
-    "each ends up with one wet shoulder": "nikdo si ji nepřitáhne; každý kus dá"
-   },
-   "skrtaci": "dva pod jedním deštníkem, každý má jedno mokré rameno — co je mezi nimi, patří oběma",
-   "nahrazuje": "kolo 1 „Two share one blanket on a cold evening, and neither pulls it to their side.“ — Wunjo, pohlednice („ideál, ne prožitek“)",
-   "slepa_kontrola": "kola 2 a 3: runa Gebo 1. volba (likely; 2. Wunjo) · vrstva správně (sure) · pravda ano · rada ne · sám se vidí 4/5 · pohlednice částečně (útulné, ale poznatelné)",
-   "pet_znaku": "4,5/5"
-  },
-  {
-   "id": "H-S1-kroupy",
-   "vrstva": "Hagalaz S1",
-   "sfera": "Hagalaz S1 Narušení, které nepřišlo na zavolání",
-   "domena": "Hearth",
-   "seeker": "v ději",
-   "en": "Mid-afternoon the hail comes, and in minutes the whole garden party runs for the house.",
-   "is": "Um miðjan dag gerir haglél og á nokkrum mínútum flýr öll garðveislan inn í hús.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „gerir haglél“ 3, „nokkrum mínútum“ 7385, „garðveislan“ 12, „flýr inn“ 41, „inn í hús“ 4569 (první „skellur haglið á“: „skellur haglið“ 0)",
-   "role": {
-    "síla zvenčí": "hail comes",
-    "co vypadalo pevně": "garden party",
-    "krátká chvíle": "in minutes",
-    "bez výběru": "whole"
-   },
-   "slova": {
-    "mid afternoon": "uprostřed klidného dne, bez varování",
-    "hail comes": "síla zvenčí, nikdo ji nezavolal",
-    "in minutes": "během chvíle",
-    "whole": "všechny stejně, nikoho nevybírá",
-    "garden party": "plán, na který se spoléhali",
-    "runs for the house": "plán se rozpadne"
-   },
-   "skrtaci": "přijdou kroupy a za pár minut celá zahradní slavnost utíká dovnitř — narušení, které nikdo nezavolal",
-   "slepa_kontrola": "kola 1–3: runa Hagalaz 1. volba 3/3 (sure; 2. Thurisaz) · vrstva správně 2/2 (sure) · pravda ano · rada ne · sám se vidí 4/5 · pohlednice ne",
-   "pet_znaku": "4/5"
-  },
-  {
-   "id": "H-S3-strom",
-   "vrstva": "Hagalaz S3",
-   "sfera": "Hagalaz S3 Postaru to už nejde",
-   "domena": "Wayfaring",
-   "seeker": "pozorovatel",
-   "en": "Hail and gale felled a tree across the old path; that way is closed now.",
-   "is": "Haglél og rok felldu tré þvert yfir gamla stíginn og sú leið er lokuð núna.",
-   "is_overeno": "Greynir OK (2026-12-03); korpus „haglél og rok“ 5, „felldu tré“ 10, „þvert yfir stíginn“ 14, „gamla stíginn“ 6, „sú leið er“ 623, „leið er lokuð“ 14 („hagl og hvassviðri“ 0 → vyměněno)",
-   "role": {
-    "dřívější pořádek": "old path",
-    "zlom": "hail and gale felled",
-    "postaru to nejde": "that way is closed now"
-   },
-   "slova": {
-    "hail and gale": "síla zvenčí",
-    "felled a tree across": "zlom — stalo se to najednou",
-    "old path": "jak se to dělalo dřív",
-    "that way is closed now": "postaru to už nejde"
-   },
-   "skrtaci": "kroupy a vichr srazily strom přes starou cestu — tudy už to nejde",
-   "nahrazuje": "kolo 1 „The storm laid a tree across the forest path; the walk now goes another way.“ — Raidho (objížďka = cesta) · kolo 2 „After the storm the old shed is gone, and the tools now hang in the barn.“ — Othila, nejasné · kolo 2 „The hailstorm felled…“ — soudce: samy kroupy strom nesrazí → přidán vichr",
-   "slepa_kontrola": "kolo 2 (hailstorm): runa Hagalaz 1. (likely; 2. Othila) · kolo 3 (hail and gale): Hagalaz 1. (likely; 2. Thurisaz) · vrstva správně (likely) · pravda ano · rada ne · sám se vidí 2–3/5 · chybí: „pod ledem může být něco, co čekalo na změnu“ · ⚠️ nejslabší: pět znaků 1/5 (nikdo nic nedělá, stav po události); pokusy s člověkem padly — houpačka pod jabloní → vrstva B, lávka a cesta do školy → Raidho, zahradník zryje záhon → rada „začni znovu“ a vrstva C",
-   "pet_znaku": "1/5"
-  },
-  {
-   "id": "H-S2-zahrada",
-   "vrstva": "Hagalaz S2",
-   "sfera": "Hagalaz S2 Po bouři: co je pryč, co se ukázalo, co stojí",
-   "domena": "Hearth",
-   "seeker": "v ději",
-   "en": "After the hail, the gardener walks the rows: lettuce shredded, the roof leaking, potatoes untouched.",
-   "is": "Eftir haglélið gengur garðyrkjumaðurinn um garðinn; salatið er tætt, þakið lekur og kartöflurnar eru óskemmdar.",
-   "is_overeno": "Greynir OK (2026-12-03; „milli beðanna“ Greynir hlásil jako překlep → „um garðinn“); korpus „eftir haglélið“ 4, „gengur um garðinn“ 5, „salatið er“ 193, „er tætt“ 79, „þakið lekur“ 37, „kartöflurnar eru“ 652, „eru óskemmdar“ 13 („gengur garðyrkjumaðurinn“ 0 — inverze); IS „chodí po zahradě“ místo „po řádcích“",
-   "role": {
-    "co je pryč": "lettuce shredded",
-    "co se ukázalo": "roof leaking",
-    "co stojí": "potatoes untouched",
-    "pohled po bouři": "after the hail"
-   },
-   "slova": {
-    "after the hail": "když je po všem",
-    "gardener walks the rows": "člověk obchází, co bylo — počítá škody",
-    "lettuce shredded": "co je pryč, beze slova o smyslu",
-    "roof leaking": "co bylo zakryté a teď se ukázalo",
-    "potatoes untouched": "co drželo samo — pod zemí, kořeny"
-   },
-   "skrtaci": "zahradník po kroupách obchází řádky: salát pryč, střecha teče, brambory celé — co je pryč, co se ukázalo, co stojí",
-   "nahrazuje": "kolo 1 „After the storm the fence lies flat on its rotten post; the old birch still stands.“ — Eihwaz · kolo 3 „After hail and gale the fence lies flat on its rotten post; the stone wall stands.“ — Othila, fyzikálně divné · kolo 4 „…the old roof leak drips…“ — „old“ = nic se neukázalo · kolo 5 „After the hail, the lettuce is shredded, the roof shows a leak, the potatoes are untouched.“ — nikdo nic nedělá, pět znaků 1,5/5",
-   "slepa_kontrola": "kolo 6: runa Hagalaz 1. (likely; 2. Jera — počítání úrody) · vrstva C sure · pravda ano · útěcha mírně (brambory) · sám se vidí 4/5 (dřív 3) · pohlednice ne · pět znaků 3,5/5",
-   "pet_znaku": "3,5/5"
+   "skrtaci": "sesuv vzal starou stezku, výstup začíná z vedlejšího údolí — postaru to nejde",
+   "pravda": "skriður na Islandu berou stezky, ty se zavírají nebo vedou jinudy (Vestfirðir, východní fjordy)",
+   "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S3 likely, jen jedna sféra · význam Hagalazu ano (už nejde pokračovat přesně jako předtím, cena = delší cesta) · pravda na Islandu ano · ownerova škála SILNÁ (výšlap) · útěcha mírně („jde to jinudy“) · pět znaků 3 ano, 2 částečně"
   }
- ],
- "_sam_se_vidi": "Owner 2026-12-03 18:32: „ty obrazy … jsou zajímavým prožitkem, ke kterým si lidé rádi obrazí, když chtějí mít hezké myšlenky. My potřebujeme obrazy, ve kterých se lidé uvidí.“ Slepý soudce u každého obrazu: SÁM SE VIDÍ 1–5 (myslí si běžný dospělý „tohle se mi stalo“) a POHLEDNICE ano/ne. Isa (kolo s ostatními): řeka 2 a pohlednice · jezero 2 a pohlednice · rýč 4. Raidho/Gebo/Hagalaz 8 obrazů: 4/5 kroupy, polévka, deštník, tempo, jezero za zády · 3/5 šála, zatáčka · 2–3/5 strom. Hranice: 1 soudce na kolo, subagent, ne člověk; „najdi, proč tomu tak je“ zjišťuje Runar-read.",
- "_pet_znaku": "Pět kontrolních otázek z rešerše Runar-read (docs/eval/2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md „Znaky“, b9aa7cd): všední chvíle · čin nebo volba s cenou · dvě síly / zadrhnutí · lidský stav přes fyziku · co se STANE. Slepý soudce ano = 1, částečně = 0,5 → pole pet_znaku u obrazu. Kolo 2026-12-03 nad 12 obrazy: Isa řeka 0,5 a jezero 0 → nahrazeny (ryba pod ledem 3,5, nezodpovězený dopis 3); Hagalaz zahrada 1,5 → zahradník obchází řádky 3,5; Hagalaz strom 1 zůstává (pokusy padly). Hranice: 1 soudce na kolo, subagent, jen podle textu.",
- "_kontrola_tvaru": "kontrola_tvaru.py 2026-12-03 nad 12 obrazy: červených 0, žlutých 10 — odpovědi: osoby (child, friend, neighbour, their) mají osoba_duvod; „garden party“ je plán, ne osoba · „waits“ u rýče: koná rýč (bounces), čekání je důsledek · „lies“ u dopisu: pravda, děj chybí — soudce pět znaků 3/5, slabina zapsaná · „never“ u polévky: popis člověka (kdo nerad bere), ne pravidlo · „;“ u tempa a stromu: příčina → důsledek jedné události, ne dvě scény"
+ ]
 }

@@ -12,14 +12,16 @@ a ověřený obraz runy a sféry; model jen v Asku (zatím návrh). Vzniklo z ro
 ## Kde co leží
 | soubor | co vlastní |
 |---|---|
-| [kostra-v4.md](kostra-v4.md) | **jediná kostra V4** — co platí, co je návrh, otevřené otázky, názory labu a co je potřeba od Gemini |
+| [kostra-v4.md](kostra-v4.md) | **jediná kostra V4** — co platí teď, podle částí systému; otevřené jen v oddílu 8 (přestavěno 2026-12-03) |
+| [kostra-v4-historie.md](kostra-v4-historie.md) | původní kostra do 2026-12-03: ownerova slova doslova (H1–H55), jen záznam |
+| [system-obrazu.md](system-obrazu.md) | **jak vzniká obraz**: příčiny selhání, pojmy (vrstva, sféra, slovo, jeviště, obraz), postup, stroj, ukázka Hagalaz |
 | [vychozi-bod-gpt-gemini.md](vychozi-bod-gpt-gemini.md) | společný výchozí bod pro GPT a Gemini — přepisuje se z kostry, ne naopak |
 | [runa-dne.md](runa-dne.md) | pracovní záznam runy dne: rozhodnutí v pořadí, návrhy vět Kenaz a jejich kontrola |
 | [emoce.md](emoce.md) | odkud je devítka emocí (naše P10 × Gemini) a proč takhle |
 | [emoce-ve-cteni-resers.md](emoce-ve-cteni-resers.md) | kam emoce dosedá ve výkladu podle praxe a výzkumu (runy, tarot, astrologie, aplikace) |
 | [zasady-pusobeni.md](zasady-pusobeni.md) | co owner řekl s Gemini o tom, jak má Rúnar na člověka působit, a co Gemini navrhl |
 | [v4-v2-mapa.md](v4-v2-mapa.md) | co z V4 už máme ve v2 pod jiným jménem, co je opravdu nové |
-| [knihovna/](knihovna/README.md) | **vstupy V4 se známkou u zdroje** (A–D, X, ?; historie kdo/kdy/proč) — zatím obrazy 5 run |
+| [knihovna/](knihovna/README.md) | **vstupy V4 se známkou u zdroje** (A–D, X, ?; historie kdo/kdy/proč); sféry a vrstvy run (`sfery-vrstvy.json`), návrhy obrazů (`obrazy-navrh.json`), odmítnuté v `stare/` |
 | [plan-testu.md](plan-testu.md) | plán testů single čtení T0–T6: co rozhodnou, předpověď z v2, jak se měří |
 | [pokracovani-obrazu.md](pokracovani-obrazu.md) | jeden obraz, víc pokračování (druhy věty 3), cesty definiční věty, co říká psychologie — návrhy k testu |
 | [v2-v4-rozbor.md](v2-v4-rozbor.md) | hlubší srovnání v2 × V4 (vrstvy zadání, věty, emoce, třídění obrazů v2, postup lab → kód) s návrhy |

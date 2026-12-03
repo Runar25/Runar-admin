@@ -44,7 +44,7 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
 2. **Škrtací zkouška:** vyškrtnout přívlastky a okolnosti. Co zbude (kdo + sloveso), musí být mechanismus z 1.2.
    Vzor vady: „The windless snowfall … covers everything“ → „sníh zakrývá všechno“ není nehybnost.
 3. **Zkouška opakem:** dá-li se runové slovo vyměnit za opačné a děj se nezmění, runu nese to slovo, ne děj.
-4. **Slepá kontrola ve dvou krocích** (soudci tady, bez volání API): (a) soudce vidí jen obraz, žádné runy, a napíše, kdo koná a co se
+4. **Slepá kontrola ve dvou krocích** (soudci tady, bez volání API; ⚠️ krok (b) od 2026-12-03 jen jako údaj, ne brána — bod 5.11): (a) soudce vidí jen obraz, žádné runy, a napíše, kdo koná a co se
    stane; ta věta se porovná s 1.2. (b) Jiný soudce vybírá runu z 25 jednovětých mechanismů — ne z popisů, ze kterých obraz vznikl
    (nástroj `docs/eval/2026-09-26-obrazy/brana_build.py` + `brana_vyhodnot.py`). Projde jen obojí.
 5. **Islandsky:** psáno islandsky od začátku a ověřeno nástroji (`CLAUDE.md` §2).
@@ -81,8 +81,13 @@ tvořit či upravovat obrazy a přicházet na ně“*. Metodika od Gemini doslov
 10. **Vrstva se píše a ukládá DŘÍV než obraz** (owner 2026-12-03: *„v zásadě stále nechápeš, jak se má tvořit obraz a proč jsem tě navedl
    na to, že se má jako první udělat vrstva a pak na ni skládat obraz“*). Chyba, kterou to zastavuje: 2026-12-02 vzniklo 16 návrhů
    (Raidho, Gebo, Hagalaz, Isa) opravou obrazů banky a „sféra“ se k nim dopsala zpětně z hotové věty — 16 obrazů, 16 různých „sfér“.
-   Správně (vzor Kenaz P22 a Isa `docs/eval/2026-11-26-v4-sfery/knihovna/vrstvy.json`): (1) 2–4 vrstvy runy, každá s citací z ownerova
-   popisu, mechanismem, situací a stínem a 3–4 rolemi; (2) teprve pak hmota se stejnými rolemi; (3) obraz, kde má každá role slovo
-   (pole `role`); (4) slepá kontrola i ve směru vrstvy: soudce bez kontextu přiřadí obrazy k situacím. Starý obraz banky se nepřepisuje
-   — buď vrstvu nese, jak je, nebo vznikne nový. Vynucuje `scripts/verify_obrazy_navrh.js` (soubor bez `vrstvy`, obraz bez `vrstva`,
-   role bez slova nebo citace, která v popisu runy není = FAIL).
+   ⛔ **2026-12-03 opraveno:** tenhle bod do večera nazýval „vrstvou“ sféru (záměna pojmů, rozbor P1). Platí systém
+   [`docs/eval/2026-11-26-v4-sfery/system-obrazu.md`](eval/2026-11-26-v4-sfery/system-obrazu.md): **vrstva** = síla nebo prvek runy
+   s lidským významem (bod 1), společná pro celou runu, s víc fyzickými podobami; **sféra** = děj mezi vrstvami (owner 2026-12-02: *„sféry,
+   které jsou interakce mezi vrstvami“*); **slovo** = podoba vrstvy ve scéně; **jeviště** = zážitek z ownerových vzorů; obraz = jeviště + slova
+   + děj sféry. Owner 2026-12-03: *„pokud máme sféru, víme, co by měla dělat, a hledáme pro ni slova. Pokud máme slova, můžeme vymyslet obraz
+   … klidně to dělej obráceně, ale najdi systém“*. Data `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json`; vynucuje
+   `scripts/verify_obrazy_navrh.js` (slovo bez vrstvy, sféra bez děje mezi vrstvami, jeviště mimo seznam, míle, runa se symbolem ve všech
+   obrazech = FAIL). Starý obraz banky se nepřepisuje — buď vrstvy a sféru nese, jak je, nebo vznikne nový.
+11. **Soudce runu ZNÁ, nehádá ji** (DECISIONS 2026-11-28 (1)). Hádání runy z 25 jednořádků táhlo obrazy k symbolu (Hagalaz 3/3 kroupy) —
+   bránou je posouzení: nese sféru, nese význam podle ownerova popisu, pravda na Islandu, ownerovy silné i odmítnuté vzory jako stupnice.
