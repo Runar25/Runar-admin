@@ -10,7 +10,8 @@
 //   VRSTVA  = síla nebo prvek runy s lidským významem (Hagalaz: síla zvenčí · co vypadalo pevně · co se ukáže …), citace z ownerova popisu;
 //   SFÉRA   = jeden děj mezi vrstvami („V1 během chvíle vezme V2“), citace z popisu, situace se stínem;
 //   SLOVO   = fyzická podoba vrstvy v jedné scéně (vlna, skriða, kroupy — ne pořád symbol runy);
-//   JEVIŠTĚ = místo nebo zážitek, který zná skoro každý (ownerovy vzory: oheň v krbu, pláž, výšlap, les);
+//   JEVIŠTĚ = místo nebo zážitek, který zná skoro každý, z pěti domén (D 2026-12-02 (5)); ownerovy vzory (oheň v krbu, pláž, výšlap,
+//             les) jsou měřítko síly, ne hranice seznamu (oprava Gemini 2026-12-03);
 //   OBRAZ   = jeviště + slova + děj sféry v jedné větě.
 // Chyba, kterou to zastavuje (CODE-read 2026-12-03, rozbor system-obrazu.md): „vrstvou“ jsem nazval sféru, každá sféra dostala vlastní
 // scénu bez společných sil, a slepý soudce „runa z 25 jednořádků“ (proti DECISIONS 2026-11-28 (1)) táhl obrazy k symbolu runy — Hagalaz
@@ -59,6 +60,8 @@ function zkontrolujSfery(kde, sf, popisText) {
   const jev = Array.isArray(sf && sf.jeviste) ? sf.jeviste : [];
   if (!jev.length) v.push(kde + ': chybí seznam jevišť (pole jeviste)');
   for (const j of jev) if (!norm(j.id) || !norm(j.nazev) || !norm(j.zdroj)) v.push(kde + ': jeviště bez id, názvu nebo zdroje');
+  // jeviště z pěti domén, ne nahodile (D 2026-12-02 (5); oprava Gemini 2026-12-03, owner „Gemini verze je poslední správná“)
+  for (const j of jev) if (!DOMENY.includes(j.domena)) v.push(kde + ': jeviště „' + (j.id || '?') + '“ bez domény ' + DOMENY.join(' | '));
   const cit = (k, c) => {
     if (!Array.isArray(c) || !c.length) { v.push(k + ': chybí citace z ownerova popisu runy'); return; }
     if (popisText) for (const x of c) if (!popisText.includes(norm(x))) v.push(k + ': citace není doslova v RUNAR_POPISY_RUN.md: „' + x + '“');
@@ -157,7 +160,7 @@ function najdi(dir, out) {
 }
 
 function test() {
-  const SF = { jeviste: [{ id: 'plaz', nazev: 'chůze po pláži', zdroj: 'owner' }], runy: { Hagalaz: {
+  const SF = { jeviste: [{ id: 'plaz', nazev: 'chůze po pláži', zdroj: 'owner', domena: 'Land' }], runy: { Hagalaz: {
     vrstvy: { V1: { nazev: 'síla zvenčí', lidsky: 'l', citace: ['C'], podoby: ['vlna', 'kroupy'] }, V2: { nazev: 'co vypadalo pevně', lidsky: 'l', citace: ['C'], podoby: ['deka', 'stan'] },
       V3: { nazev: 'co je pryč', lidsky: 'l', citace: ['C'], podoby: ['a', 'b'] } },
     sfery: { S1: { nazev: 'Narušení', citace: ['C'], deje: 'V1 během chvíle vezme V2', vrstvy: ['V1', 'V2'], situace: 's', stin: 'x' } } } } };
@@ -200,6 +203,8 @@ function test() {
   utok('sféra s neznámou vrstvou', () => {}, (sf) => { sf.runy.Hagalaz.sfery.S1.vrstvy = ['V1', 'V9']; });
   utok('dvě vrstvy u runy', () => {}, (sf) => { delete sf.runy.Hagalaz.vrstvy.V3; });
   utok('bez jevišť', () => {}, (sf) => { sf.jeviste = []; });
+  utok('jeviště bez domény', () => {}, (sf) => { delete sf.jeviste[0].domena; });
+  utok('jeviště s doménou mimo pět', () => {}, (sf) => { sf.jeviste[0].domena = 'Current'; });
   // nesmí spadnout: dva obrazy s kroupami (pod tři se symbol nepočítá) a Kenaz P22 bez sfér
   const dva = JSON.parse(JSON.stringify(dobry));
   dva.obrazy[0].en = 'The hail takes the blanket.'; dva.obrazy[0].slova = { hail: 'V1 — x', takes: 'V1 — x', blanket: 'V2 — x' };

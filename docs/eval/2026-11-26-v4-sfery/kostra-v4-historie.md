@@ -138,6 +138,12 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     jedno, ale najdi systém, jak to dělat. Pokud máme vytvořenou nějakou sféru, tak víme, co by měla dělat, a hledáme pro ni slova. Pokud
     máme slova, můžeme vymyslet obraz. Neptej se mě na žádné otázky, dokud ten bordel a chaos nevyřešíš! … musíš brát v potaz všechny
     ovlivňující faktory, ne jen dílčí věci.“* → [system-obrazu.md](system-obrazu.md), nová [kostra-v4.md](kostra-v4.md).
+57. **Oprava od Gemini je poslední správná** (2026-12-03 večer, k nové kostře, doslova): *„máš tam chyby. Moje poznámky, které nejsou cesta
+    pro systém, jsi uvedl jako kostru. … „3. věta teď už nevím, co má dělat“ … „4. věta nedělá dobrotu, chce to lepší formu“. Tohle nebylo
+    myšleno k zapsání jako směr. To snad jde poznat z toho textu, kde říkám, že nevím, jak to je. Takže to má zůstat, jak to je, že nevím,
+    jak to bude … Gemini ti to opravil. Protože v tom máš pořád chaos, tak chci, abys prošel to, co ti opravil, a zjistil, proč to je
+    špatně. Gemini verze je poslední správná.“* Gemini: věta 2 = vnitřní kompas, věta 3 = třecí bod, věta 4 = závěrečný hrot; emoce jen ve
+    větě 4 nebo mimo čtení (ne přepis obrazu); jeviště z pěti domén; H-S2 plynuleji. → [system-obrazu.md](system-obrazu.md) oddíl 6.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

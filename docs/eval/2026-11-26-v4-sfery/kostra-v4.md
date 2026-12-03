@@ -9,6 +9,9 @@ rušil starší bez škrtu (rozbor P6: [system-obrazu.md](system-obrazu.md)).
 - Zdroj v závorce: **H<n>** = bod oddílu 2 v [kostra-v4-historie.md](kostra-v4-historie.md) (ownerova slova doslova, do 2026-12-03, H50–H55
   ze 3. 12.) · **D** = `RUNAR_DECISIONS.md`. Historie se nepřepisuje.
 - Nový ownerův výrok **přepíše řádek tady** (a doslovná citace jde do historie jako další H); nepřidává se další bod na konec.
+- **Do kostry jde jen rozhodnutí a směr.** Ownerova otázka, pochybnost („nevím, co má dělat“), přemýšlení nahlas a příklad zůstávají jen
+  v historii — nikdy jako pravidlo ani jako citace v řádku (owner 2026-12-03: *„moje poznámky, které nejsou cesta pro systém, jsi uvedl jako
+  kostru“*). Před zápisem zkontrolovat proti jádru (oddíl 3) a proti novějšímu zdroji; rozbor [system-obrazu.md](system-obrazu.md) oddíl 6.
 - Otevřené věci jen v oddílu 8. Soubory labu a co je platné: [README.md](README.md).
 
 ## 1. Cíl
@@ -39,15 +42,15 @@ rušil starší bez škrtu (rozbor P6: [system-obrazu.md](system-obrazu.md)).
 | 4J5 | těžká runa nikdy útěchu (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) |
 | 4J6 | Rúnarův hlas: věcný, klidný, bez klišé |
 | 4J7 | islandština psaná islandsky a ověřená nástroji (Greynir, korpus) |
-| 4J8 | definice runy ve větě 2 jako ve v2 (H44); člověk se v obrazu pozná sám |
+| 4J8 | runa se nevysvětluje slovníkem: věta 2 je vnitřní kompas, ne definice (oddíl 5); člověk se v obrazu pozná sám |
 | 4J9 | žádný terapeutický slovník |
 | 4J10 | nikdy všechno naráz: co člověk neotevřel, zůstává vidět jako možnost |
 Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem S01–S15 v `docs/kostra/KOSTRA.md`) (H18).
 
 ## 4. Obsah runy: vrstvy, sféry, obrazy — systém v [system-obrazu.md](system-obrazu.md)
 - **Pojmy** (owner 2026-12-02: *„vrstvy, které se dají vyložit zvlášť, a sféry, které jsou interakce mezi vrstvami“*): **vrstva** = síla runy
-  s lidským významem a víc fyzickými podobami · **sféra** = děj mezi vrstvami · **slovo** = podoba vrstvy ve scéně · **jeviště** = zážitek
-  z ownerových vzorů · **obraz** = jeviště + slova + děj sféry (H55). Pořadí: sféra → co dělá → slova → obraz, nebo obráceně (H50, owner
+  s lidským významem a víc fyzickými podobami · **sféra** = děj mezi vrstvami · **slovo** = podoba vrstvy ve scéně · **jeviště** = zážitek,
+  který zná skoro každý, z pěti domén (D 2026-12-02 (5)) · **obraz** = jeviště + slova + děj sféry (H55). Pořadí: sféra → co dělá → slova → obraz, nebo obráceně (H50, owner
   2026-12-03). Data: [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json), [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json);
   hlídá `scripts/verify_obrazy_navrh.js`.
 - **Sféry:** runa jich má, kolik dovolí (H3); sféra je směr z napětí runy a podnět k zvědavosti (H12); zdroj = ownerův popis runy; záměna
@@ -63,23 +66,26 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
 | Hagalaz | 6 vrstev, 3 sféry | 3 — ukázka systému (vlna na pláži, pobřeží po bouři, skriða na výstupu) | 🔶 čeká na ownera |
 | Isa, Raidho, Gebo | vrstvy a sféry | žádné — 12 obrazů owner odmítl 2026-12-03 (`knihovna/stare/`) | 🔶 |
 
-## 5. Single čtení (věty)
-| věta | co platí | stav |
+## 5. Single čtení (věty) — dramaturgie čtyř vět
+Zdroj: metodika Gemini, kterou owner předal 2026-12-02 ([../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-metodika-vrstev.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-metodika-vrstev.md));
+owner 2026-12-03 k opravě od Gemini: *„Gemini verze je poslední správná“*. Věty 2–4 píše model ze vstupů (H23); obraz dodáváme my (H14).
+| věta | co dělá | stav |
 |---|---|---|
-| 1 obraz | hotový obraz z knihovny; model ho jen upravuje; úhel otevření zkusit bez něj (H14, H29) | ✅ |
-| 2 | definice runy jako ve v2, sloveso z losu korpusu (H44); owneru se líbí, že *„vysvětlí, co se skrývá v obrazu“* (H53) | ✅ |
-| 3 | los druhu pokračování B1–B6, Raidho láva bez B6 (H43, H45); owner: *„3. věta teď už nevím, co má dělat“* (H53) | ❓ 8.33 |
-| 4 / konec | tvar konce místo řádku tónu (H47), napřed opravit konce, pak T5 (H48); owner: *„4. věta nedělá dobrotu, chce to lepší formu“* (H53) | ❓ 8.27, 8.30, 8.34 |
-| celkem | píšeme jen obraz, ostatní věty ze vstupů (H23); věty 2–3 se mají měnit (H28); každá věta má vstup (H20) | ✅ |
+| 1 vstupní brána | hotový obraz z knihovny se všemi vrstvami sféry; model ho jen upravuje; úhel otevření zkusit bez něj (H29) | ✅ |
+| 2 vnitřní kompas | přeloží vrstvy z věty 1 do obecného lidského principu, ve třetí osobě, **bez slovníkové definice runy** — aby čtenář věděl, na co se v obrazu dívá | ✅ směr (nahrazuje „definici jako ve v2“, H44); test zatím ne |
+| 3 třecí bod | zapojí další vrstvu obrazu (vedlejší účinek, přílišná síla, špatná chvíle) a ukáže, kde v lidském jednání vzniká chyba nebo slepé místo; neopakuje kulisy věty 1 | 🔶 neověřeno — jak to dopadne, ukáže test |
+| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi vrstvami; otevírá dveře do Asku; emoce smí měnit jen tady (oddíl 6) | 🔶 neověřeno — jak to dopadne, ukáže test |
 | osoba | třetí osoba bez „you“ (H27); „you“ jako pozorovatel až po T4 (H46) | ✅ zkouší se |
-Co víme z v2 o modelu: bere vstup doslova — obraz v knihovně musí být napsaný, jak má zaznít; co v zadání stojí jako slovo, model vysloví
-(S08, S12) — emoci mu nepojmenovávat (H21).
+Testy T2–T4b měřily dřívější podobu vět (los druhu pokračování ve větě 3, definice ve větě 2, tvary konce) — jejich data platí jako údaj
+o modelu, ne jako rozhodnutí o dramaturgii. Co víme z v2 o modelu: bere vstup doslova — obraz v knihovně musí být napsaný, jak má zaznít;
+co v zadání stojí jako slovo, model vysloví (S08, S12) — emoci mu nepojmenovávat (H21).
 
 ## 6. Emoce
-- **Teď platí:** zkoušet **obě cesty zároveň** a srovnat (H52): (a) jedna věta navíc mimo čtení, jen když člověk emoci zvolí; (b) skrytá ve
-  čtení jako **událost v obraze**, o které člověk neví — emoce mění předmět i čin podle role seekera (*„prasklinu si nevšimne, protože je
-  rozrušený“*). Vzor věty schválený ownerem: *„Někdy to, co teď přikládáš, není suché poleno, ale mokré dřevo – potřebuje čas vyschnout, než
-  začne hřát.“* ([../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md))
+- **Obraz a věty 1–3 se podle emoce nemění** — obraz je ověřený (vrstvy, islandština z knihovny, 4J7) a „nevšimne si, protože je rozrušený“
+  by bylo tvrzení o člověku (4J2). Emoce smí měnit jen **větu 4** (tvar konce, směr pohledu) nebo **jednu větu mimo čtení**, když ji člověk
+  zvolí (oprava Gemini 2026-12-03, owner *„Gemini verze je poslední správná“*). Vzor věty mimo čtení, který owner schválil: *„Někdy to, co teď
+  přikládáš, není suché poleno, ale mokré dřevo – potřebuje čas vyschnout, než začne hřát.“*
+  ([../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md))
 - Platí dál: emoce se modelu nepojmenuje (H21); řádek tónu pryč, T4 0 účinku (H47); počet emocí je náčrt (H15).
 
 ## 7. Měření a testy
@@ -97,7 +103,9 @@ Měřítka čtení 4M1–4M7: [kostra-v4-historie.md](kostra-v4-historie.md) odd
 ## 8. Otevřené (jediné místo; dřív oddíl 8a historie, čísla zůstávají)
 Když owner odpoví, řádek se přepíše do oddílů 1–7 a tady se smaže. Uzavřeno při přestavbě 2026-12-03: 1 (→ H52), 6 a 7 (→ H43, H44),
 10 (owner 2026-12-02: *„myšlenka ✦ má svoje pravidla … tu vůbec neřešíme“*), 19 (obrazy v2 nahrazuje systém), 20 (svíčka místo zápalky, P22),
-25, 26, 32 (návrh přepracování neplatí, oddíl 4).
+25, 26, 32 (návrh přepracování neplatí, oddíl 4). Večer 2026-12-03 po opravě Gemini: 27, 30, 31 (konce a věta směru nahrazuje
+dramaturgie, oddíly 5 a 6), 33–36 (dřívější „věta 3, věta 4, emoce obě cesty, jeviště“ — byly to ownerovy pochybnosti a otázky zapsané
+jako úkol; vyřešeno v oddílech 5, 6 a v system-obrazu.md).
 | # | otevřené | odkud |
 |---|---|---|
 | 2 | „Lonely“ mezi emocemi? | lab 2026-11-27 |
@@ -111,14 +119,8 @@ Když owner odpoví, řádek se přepíše do oddílů 1–7 a tady se smaže. U
 | 16 | otázky k sebepoznání — pořadí testů tří cest | H16 |
 | 17 | volné čtení bez sféry | plan-testu.md T7 |
 | 24 | „you“ jako pozorovatel — po T4 | H46 |
-| 27, 30 | konce s jednou možností: nechat dvě znění bez formule, dvě přepsat? Hagalaz bez losu dvou lidí ve větě 3? | t4b/README.md |
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
 | 29 | Hagalaz „co po tom zůstane“ ve čtení (sol): útěcha, nebo kánon? Obraz hotový bez slova o smyslu (H55) | t1/README.md |
-| 31 | věta směru podle emoce ke tvaru konce — změřit radu a tvrzení | konzultace/zdroj-gemini-odpoved-14.md |
-| 33 | **věta 3: co má dělat** | H53 |
-| 34 | **věta 4: lepší forma** | H53 |
-| 35 | **emoce obě cesty: návrh testu** (věta mimo čtení × událost v obraze) | H52 |
-| 36 | **jeviště:** seznam má jen ownerovy vzory — kdo a jak ho rozšíří | system-obrazu.md |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
 
 ## 9. Jak lab pracuje

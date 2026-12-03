@@ -28,20 +28,21 @@
    "jeviste": "plaz",
    "domena": "Land",
    "seeker": "v ději",
-   "en": "Walking out after the storm: the shore cut back, a wreck uncovered, the rock unmoved.",
+   "en": "A walk after the storm shows the shore cut back, a wreck uncovered, the rock unmoved.",
    "is": "Á göngu eftir storminn er fjaran rofin, gamalt flak komið í ljós og kletturinn óhaggaður.",
    "is_overeno": "Greynir OK (2026-12-03; „Gengið út eftir storminn: …“ E001 → přepsáno); korpus „á göngu eftir“ 68, „eftir storminn“ 124, „fjaran er“ 79, „gamalt flak“ 10, „komið í ljós“ 26604, „óhaggaður“ 503 („fjaran rofin“ 0, „kletturinn óhaggaður“ 0); IS „starý vrak“",
    "slova": {
-    "walking out": "J — chůze po pláži, člověk vyjde ven",
+    "walk": "J — chůze po pláži, člověk je venku",
+    "shows": "J — co člověk na procházce uvidí",
     "after the storm": "V1 — když síla odejde",
     "shore cut back": "V3 — co je pryč",
     "wreck uncovered": "V4 — co bylo zakryté a ukázalo se",
     "rock unmoved": "V5 — co drželo samo"
    },
-   "skrtaci": "po bouři: břeh pryč, vrak odkrytý, skála stojí — co je pryč, co se ukázalo, co zůstalo",
+   "skrtaci": "procházka po bouři ukáže: břeh pryč, vrak odkrytý, skála stojí — co je pryč, co se ukázalo, co zůstalo",
    "pravda": "bouře na islandském pobřeží podemílají břeh a odkrývají vraky v písku (jižní pobřeží); skály stojí",
-   "nahrazuje": "kolo 1 „After the storm the dunes are cut back, an old wreck shows, the big rock hasn't moved.“ — bez člověka (škála střední), „dunes“ méně typické",
-   "posouzeni": "Soudce (subagent) runu ZNAL a dostal ownerův popis, tři sféry a ownerovy silné i odmítnuté vzory; runu nehádal (DECISIONS 2026-11-28 (1)). S2 sure (S1 a S3 jen v pozadí) · význam Hagalazu ano, téměř bod po bodu z popisu · pravda na Islandu ano · ownerova škála SILNÁ (chůze po pláži, člověk je v obraze) · útěcha mírně (skála — stav, ne slib) · pět znaků 3 ano, 2 částečně"
+   "nahrazuje": "kolo 1 „After the storm the dunes are cut back, an old wreck shows, the big rock hasn't moved.“ — bez člověka (škála střední), „dunes“ méně typické · znění 2 „Walking out after the storm: the shore cut back, a wreck uncovered, the rock unmoved.“ — Gemini 2026-12-03: dvojtečka a výčet bez slovesa zní jako poznámka; jeho návrh „Walking out after the storm shows the shore cut back, a wreck uncovered, and the rock unmoved.“ má 17 slov (limit 16) → bez „out“ a „and“ · zkoušeno a horší: „After the storm the shore is cut back, a wreck lies bare, the rock still stands.“ (soudce: obraz zvenku) · „On the storm-cut shore the walker finds a wreck laid bare beside the unmoved rock.“ (soudce: „co je pryč“ jen tušené, škála střední)",
+   "posouzeni": "Soudce runu ZNAL (ownerův popis, sféry, ownerovy vzory). Znění Gemini zkrácené na 16 slov: S2 likely až sure (břeh pryč / vrak odkrytý / skála stojí) · člověk je v chvíli: ano („a walk“) · pravda na Islandu ano · útěcha mírně (skála — stav, ne slib) · plynulost: částečně (výčet tří stavů). Předchozí znění s dvojtečkou: S2 sure, škála silná, ale telegrafické (Gemini)."
   },
   {
    "id": "H-S3-skrida",

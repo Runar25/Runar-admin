@@ -84,7 +84,7 @@ tvořit či upravovat obrazy a přicházet na ně“*. Metodika od Gemini doslov
    ⛔ **2026-12-03 opraveno:** tenhle bod do večera nazýval „vrstvou“ sféru (záměna pojmů, rozbor P1). Platí systém
    [`docs/eval/2026-11-26-v4-sfery/system-obrazu.md`](eval/2026-11-26-v4-sfery/system-obrazu.md): **vrstva** = síla nebo prvek runy
    s lidským významem (bod 1), společná pro celou runu, s víc fyzickými podobami; **sféra** = děj mezi vrstvami (owner 2026-12-02: *„sféry,
-   které jsou interakce mezi vrstvami“*); **slovo** = podoba vrstvy ve scéně; **jeviště** = zážitek z ownerových vzorů; obraz = jeviště + slova
+   které jsou interakce mezi vrstvami“*); **slovo** = podoba vrstvy ve scéně; **jeviště** = zážitek, který zná skoro každý, z pěti domén (bod 8; ownerovy vzory jsou měřítko síly); obraz = jeviště + slova
    + děj sféry. Owner 2026-12-03: *„pokud máme sféru, víme, co by měla dělat, a hledáme pro ni slova. Pokud máme slova, můžeme vymyslet obraz
    … klidně to dělej obráceně, ale najdi systém“*. Data `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json`; vynucuje
    `scripts/verify_obrazy_navrh.js` (slovo bez vrstvy, sféra bez děje mezi vrstvami, jeviště mimo seznam, míle, runa se symbolem ve všech

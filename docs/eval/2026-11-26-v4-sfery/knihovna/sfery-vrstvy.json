@@ -1,30 +1,65 @@
 {
- "_co": "Sféry a vrstvy run pro obrazy V4 (systém: ../system-obrazu.md). VRSTVA = síla nebo prvek runy s lidským významem, citace z ownerova popisu (RUNAR_POPISY_RUN.md), víc fyzických podob (aby obraz nestál pořád na symbolu runy). SFÉRA = jeden děj mezi vrstvami (owner 2026-12-02: „máme vrstvy, které se dají vyložit zvlášť, a sféry, které jsou interakce mezi vrstvami“). JEVIŠTĚ = zážitek, který zná skoro každý — jen ownerovy vzory, další přidá nebo schválí owner. Obraz = jeviště + slova (podoby vrstev) + děj sféry; každé slovo nese vrstvu nebo jeviště. Owner 2026-12-03: „pokud máme sféru, víme, co by měla dělat, a hledáme pro ni slova. Pokud máme slova, můžeme vymyslet obraz.“ Kontrola: node scripts/verify_obrazy_navrh.js. Stav: 🔶 návrh labu; sféry Raidho, Gebo, Hagalaz, Isa owner neschválil, jen směr.",
+ "_co": "Sféry a vrstvy run pro obrazy V4 (systém: ../system-obrazu.md). VRSTVA = síla nebo prvek runy s lidským významem, citace z ownerova popisu (RUNAR_POPISY_RUN.md), víc fyzických podob (aby obraz nestál pořád na symbolu runy). SFÉRA = jeden děj mezi vrstvami (owner 2026-12-02: „máme vrstvy, které se dají vyložit zvlášť, a sféry, které jsou interakce mezi vrstvami“). JEVIŠTĚ = zážitek, který zná skoro každý, vždy z jedné z pěti domén (Land, Craft, Hearth, Wayfaring, Body — D 2026-12-02 (5)); seznam se rozšiřuje systematicky po doménách, aby se pro 25 run neopakovala pořád pláž a výšlap (oprava Gemini 2026-12-03). Ownerovy vzory (krb, pláž, výšlap, les, dva u ohně na pláži) jsou měřítko síly, ne hranice seznamu. Obraz = jeviště + slova (podoby vrstev) + děj sféry; každé slovo nese vrstvu nebo jeviště. Owner 2026-12-03: „pokud máme sféru, víme, co by měla dělat, a hledáme pro ni slova. Pokud máme slova, můžeme vymyslet obraz.“ Kontrola: node scripts/verify_obrazy_navrh.js. Stav: 🔶 návrh labu; sféry Raidho, Gebo, Hagalaz, Isa owner neschválil, jen směr.",
  "jeviste": [
   {
    "id": "krb",
    "nazev": "oheň v krbu",
-   "zdroj": "owner 2026-12-03 18:10 „otevřený oheň v krbu“"
+   "zdroj": "owner 2026-12-03 18:10 „otevřený oheň v krbu“",
+   "domena": "Hearth"
   },
   {
    "id": "plaz",
    "nazev": "chůze po pláži",
-   "zdroj": "owner 2026-12-03 18:10 „chůze po pláži“"
+   "zdroj": "owner 2026-12-03 18:10 „chůze po pláži“",
+   "domena": "Land"
   },
   {
    "id": "vyslap",
    "nazev": "výšlap na kopec nebo horu",
-   "zdroj": "owner 2026-12-03 18:10 „výšlap na kopec nebo horu“"
+   "zdroj": "owner 2026-12-03 18:10 „výšlap na kopec nebo horu“",
+   "domena": "Land"
   },
   {
    "id": "les",
    "nazev": "cesta lesem",
-   "zdroj": "owner 2026-12-03 18:10 „cesta lesem“"
+   "zdroj": "owner 2026-12-03 18:10 „cesta lesem“",
+   "domena": "Land"
   },
   {
    "id": "ohen-na-plazi",
    "nazev": "dva u ohně na pláži",
-   "zdroj": "owner 2026-12-02 (atmosféra) „když dva lidi sedí u ohně na pláži, je ta atmosféra“"
+   "zdroj": "owner 2026-12-02 (atmosféra) „když dva lidi sedí u ohně na pláži, je ta atmosféra“",
+   "domena": "Hearth"
+  },
+  {
+   "id": "brod",
+   "nazev": "brod přes studenou řeku",
+   "domena": "Wayfaring",
+   "zdroj": "Gemini 2026-12-03 (oprava, owner: „Gemini verze je poslední správná“) z pěti domén D 2026-12-02 (5)"
+  },
+  {
+   "id": "lod",
+   "nazev": "loď na vlnách",
+   "domena": "Wayfaring",
+   "zdroj": "Gemini 2026-12-03 (oprava, owner: „Gemini verze je poslední správná“) z pěti domén D 2026-12-02 (5)"
+  },
+  {
+   "id": "dilna",
+   "nazev": "dílenský stůl",
+   "domena": "Craft",
+   "zdroj": "Gemini 2026-12-03 (oprava, owner: „Gemini verze je poslední správná“) z pěti domén D 2026-12-02 (5)"
+  },
+  {
+   "id": "prah",
+   "nazev": "práh dveří",
+   "domena": "Hearth",
+   "zdroj": "Gemini 2026-12-03 (oprava, owner: „Gemini verze je poslední správná“) z pěti domén D 2026-12-02 (5)"
+  },
+  {
+   "id": "dech-v-mrazu",
+   "nazev": "dech v mrazu",
+   "domena": "Body",
+   "zdroj": "Gemini 2026-12-03 (oprava, owner: „Gemini verze je poslední správná“) z pěti domén D 2026-12-02 (5)"
   }
  ],
  "runy": {
