@@ -1,9 +1,15 @@
-# Knihovna V4 — návrh přepracování obrazů po vrstvách (2026-12-02)
+# Knihovna V4 — návrh přepracování obrazů po vrstvách (2026-12-02) — ⛔ NEPLATÍ
+
+> ⛔ **2026-12-03:** postup obrácený — obrazy banky opravené a význam („sféra“) k nim dopsaný zpětně, žádná vrstva napřed. Owner:
+> *„v zásadě stále nechápeš, jak se má tvořit obraz a proč jsem tě navedl na to, že se má jako první udělat vrstva a pak na ni skládat
+> obraz … řekl bych, že jsi to odignoroval“* · *„udělej napřed jen třeba Isu, ať vím, že to chápeš“*. Nově: vrstvy Isy `vrstvy.json`,
+> obrazy na ně `obrazy-navrh.json`; těchto 16 návrhů leží v `obrazy-navrh-2026-12-02-neplatne.json` jen jako záznam. Zjištění níž
+> (slepé kontroly, R1 → Perth, I3 → Laguz, co je moderní) dál platí jako fakta o obrazech banky.
 
 **Proč:** owner 2026-12-02: *„myslím, že všechny obrazy plus minus budeme předělávat. Read teď pracoval na tom, jak má být obraz sestaven,
 napřed vrstvy a pak obraz, atmosféra atd. Podívej se na to a navrhni změny, některé obrazy se hodit nebudou. To je realita. Většina se
 bude muset opravit.“* Postup: [../../../postup-obraz.md](../../../postup-obraz.md) oddíl 5 (každé slovo s významem v člověku, lidský význam
-napřed, seeker, doména, bez moderní techniky, ≤ 16 slov). Návrhy: `obrazy-navrh.json` (projde `scripts/verify_obrazy_navrh.js`).
+napřed, seeker, doména, bez moderní techniky, ≤ 16 slov). Návrhy: `obrazy-navrh-2026-12-02-neplatne.json` (tehdy prošly `scripts/verify_obrazy_navrh.js`).
 **Jen Raidho, Gebo, Hagalaz, Isa** — Kenaz předělává P22 (`docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json`, v produkci od v5.30).
 
 ## Ověření (postup oddíl 3)

@@ -78,3 +78,11 @@ tvořit či upravovat obrazy a přicházet na ně“*. Metodika od Gemini doslov
    `docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md` (jeho přiřazení k runám je návrh, ne kánon).
 8. **Domény a doba** (owner 2026-12-02, RUNAR_DECISIONS.md 2026-12-02 (5)): hmota obrazu z pěti domén — Land · Craft · Hearth · Wayfaring · Body (tělo postavy, ne čtenáře). **Moderní technika zatím ne** (telefon, auto, kancelář, plast, výpadek proudu…); bod 2.4 „dnešní doba“ platí jako „scéna, kterou člověk zná“, ne jako moderní kulisa. Hlídá `scripts/verify_obrazy_navrh.js`.
 9. **Atmosféra = lidský prožitek** (owner 2026-12-02): *„atmosféra je myšlena jako lidský prožitek … to, když dva lidi sedí u ohně na pláži, je ta atmosféra“*. Vychází z obrazu, ne z pokynu modelu — *„atmosféra má spíš vycházet z obrazu“*; nemusí být za každých okolností a bude se testovat (první: Kenaz S1–S3 obyčejný × atmosférický obraz vedle sebe, P22). Atmosférické slovo musí mít význam jako každé jiné (bod 1). Běžné věci, které člověk zná odjakživa (zrcadlo, svíčka, hrnek), nejsou „moderní technika“ (bod 8). Podnět: `docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-atmosfera.md`.
+10. **Vrstva se píše a ukládá DŘÍV než obraz** (owner 2026-12-03: *„v zásadě stále nechápeš, jak se má tvořit obraz a proč jsem tě navedl
+   na to, že se má jako první udělat vrstva a pak na ni skládat obraz“*). Chyba, kterou to zastavuje: 2026-12-02 vzniklo 16 návrhů
+   (Raidho, Gebo, Hagalaz, Isa) opravou obrazů banky a „sféra“ se k nim dopsala zpětně z hotové věty — 16 obrazů, 16 různých „sfér“.
+   Správně (vzor Kenaz P22 a Isa `docs/eval/2026-11-26-v4-sfery/knihovna/vrstvy.json`): (1) 2–4 vrstvy runy, každá s citací z ownerova
+   popisu, mechanismem, situací a stínem a 3–4 rolemi; (2) teprve pak hmota se stejnými rolemi; (3) obraz, kde má každá role slovo
+   (pole `role`); (4) slepá kontrola i ve směru vrstvy: soudce bez kontextu přiřadí obrazy k situacím. Starý obraz banky se nepřepisuje
+   — buď vrstvu nese, jak je, nebo vznikne nový. Vynucuje `scripts/verify_obrazy_navrh.js` (soubor bez `vrstvy`, obraz bez `vrstva`,
+   role bez slova nebo citace, která v popisu runy není = FAIL).

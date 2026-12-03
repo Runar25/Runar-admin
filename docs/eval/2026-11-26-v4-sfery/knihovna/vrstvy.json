@@ -1,0 +1,93 @@
+{
+ "_co": "Vrstvy (sféry) Isy — napřed jen Isa (owner 2026-12-03: „udělej napřed jen třeba Isu, ať vím, že to chápeš“) — PRVNÍ krok tvorby obrazu, obrazy na ně se skládají až potom (docs/postup-obraz.md oddíl 5 bod 7 a 10). Owner 2026-12-03: „v zásadě stále nechápeš, jak se má tvořit obraz a proč jsem tě navedl na to, že se má jako první udělat vrstva a pak na ni skládat obraz … Kenaz se sférami prošel takovou modifikací“. Vzor: Kenaz P22 (docs/eval/2026-12-01-kenaz-sfery/README.md §1: 3 sféry z ownerova popisu → obrazy, každý unese právě jednu sféru). Každá sféra: citace z ownerova popisu runy (RUNAR_POPISY_RUN.md, stroj ji tam hledá doslova) → mechanismus → lidská situace obyčejnou řečí se stínem → 3–4 role se vztahem. Obraz pak dostane hmotu (doména) se STEJNÝMI rolemi a každá role má ve větě slovo. Kontrola: node scripts/verify_obrazy_navrh.js. Obrazy na ně: obrazy-navrh.json. Stav: 🔶 čeká na ownera.",
+ "_mimo": "Sféry Gemini, které popis nenese (inventura-aspekty-sfery.md §2): Isa „Fragility & Thin Ice“, „Isolation & Preservation“ — v ownerově popisu Isy není křehkost ani samota; nepoužito. Katalog situací Gemini (konzultace P22) jen jako inspirace u situací, ne jako zdroj sféry.",
+ "runy": {
+  "Isa": {
+   "S1": {
+    "nazev": "Zastavení, ne konec",
+    "citace": [
+     "Voda ztuhne.",
+     "Isa nemusí znamenat konec. Spíš okamžik, kdy se něco nemůže pohnout dál, protože ještě nenastal jeho čas.",
+     "Pod ledem může voda stále existovat. Jen její pohyb není vidět."
+    ],
+    "mechanismus": "co se hýbalo, se zastaví, protože ještě není čas; uvnitř to trvá, jen to není vidět",
+    "situace": "Něco, co se hýbalo, se zastaví — ne proto, že skončilo, ale protože ještě není čas. Uvnitř to trvá, jen to není vidět.",
+    "stin": "brát zastavení jako konec a vzdát to",
+    "role": [
+     {
+      "role": "co se hýbalo",
+      "vztah": "pohyb před zastavením"
+     },
+     {
+      "role": "zastavení",
+      "vztah": "led — povrch, který se nehne"
+     },
+     {
+      "role": "co trvá pod povrchem",
+      "vztah": "není vidět, ale je"
+     },
+     {
+      "role": "čas, který ještě nenastal",
+      "vztah": "proč se to nehýbe"
+     }
+    ],
+    "pozor": "tekoucí voda táhne k Laguz (slepý soudce u potoka pod ledem) — nahoře musí vládnout nehybnost, život pod ní jen tušený"
+   },
+   "S2": {
+    "nazev": "Nedá se urychlit",
+    "citace": [
+     "Člověk má v takové chvíli často potřebu něco udělat. Rozbít led. Zatlačit. Přinutit věci, aby se znovu rozběhly.",
+     "Některé věci se nedají urychlit.",
+     "je potřeba skutečně něco změnit — nebo je potřeba chvíli vydržet a nechat věci být?"
+    ],
+    "mechanismus": "co stojí, nejde rozhýbat silou; tlak čas nepřeskočí",
+    "situace": "Člověk chce věc, která stojí, rozhýbat silou — a ona se nepohne, nebo se tlakem poškodí.",
+    "stin": "tlačit dřív, než je čas; a z druhé strany: nechat být i to, co změnu potřebuje (popis klade obě možnosti)",
+    "role": [
+     {
+      "role": "ten, kdo tlačí",
+      "vztah": "chce pohyb hned"
+     },
+     {
+      "role": "co stojí",
+      "vztah": "nepohne se"
+     },
+     {
+      "role": "tlak",
+      "vztah": "síla, která čas nenahradí"
+     },
+     {
+      "role": "čas",
+      "vztah": "nedá se přeskočit"
+     }
+    ],
+    "pozor": "„počkej“ zní jako rada; trpělivost se kryje s Jera a Nauthiz — obraz nese marnost tlaku, ne pokyn čekat"
+   },
+   "S3": {
+    "nazev": "Jedna věc v tichu",
+    "citace": [
+     "Když se okolní svět zastaví, zůstane před tebou jedna věc. Jedna linie. Jeden okamžik.",
+     "Je to ticho, ve kterém se ukáže, co zůstává, když přestaneš tlačit."
+    ],
+    "mechanismus": "když okolí ustane, vystoupí jedna věc ostře",
+    "situace": "Když všechno kolem ztichne a nic se neděje, člověk najednou jasně vidí jednu věc, kterou v ruchu přehlížel.",
+    "stin": "ticho brát jako prázdnotu; nebo ho hned něčím zaplnit",
+    "role": [
+     {
+      "role": "ruch, který ustal",
+      "vztah": "co dřív zakrývalo"
+     },
+     {
+      "role": "ticho",
+      "vztah": "nic se nehýbe"
+     },
+     {
+      "role": "jedna věc",
+      "vztah": "vystoupí ostře"
+     }
+    ],
+    "pozor": "jasnost se kryje se Sowilo a Kenaz S1 — u Isy ji nese zastavení okolí, ne světlo"
+   }
+  }
+ }
+}
