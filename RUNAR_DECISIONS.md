@@ -14181,3 +14181,15 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Kde co bydlí:** pravidlo = paměť; doklady k paměti = archiv (v rozcestníku MEMORY.md vedle `docs/pravidla-duvody.md`, který je zamrzlý
   záznam ke CLAUDE.md a nové důvody nebere).
 - Affected doc(s): memory/MEMORY.md.
+
+## 2026-12-03 (11) — Spoušť pravidla z paměti bydlí jen v jeho hlavičce; mapa pravidel seznamy pamětí nenese
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„pokračuj s převodem mapy do hlaviček pamětí“* (plán `docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md`:
+  nosič nahrazuje, nepřidává); provedl CODE-tune. Uzavírá bod „seznamy pamet v mapě zůstávají vedle spouští“ z 2026-12-03 (8).
+- **Co:** 11 oblastí `scripts/utils/pravidla_mapa.json` předalo 17 pamětem své cesty (`spoust_soubor`), oblast „text pro model“ i vzor obsahu
+  (`spoust_obsah`); klíč `pamet` z mapy pryč. Mapa dál nese § CLAUDE.md, sekce docs, hlavičky kontrol a bránu uz_vime; pravidla z paměti
+  ukazuje hook podle jejich hlaviček (jednou za session a po compactu).
+- **Ověřeno:** živě 6/6 — dotyk configu, promptu, stromu, labu, kontrol a skript pokusu ukázaly tytéž paměti jako dřív mapa (sdílený soubor
+  nástrojem Edit hook zastaví dřív, jako předtím). Samotest hooku 75, nosiče 49/49, útok „klíč pamet zpět v mapě“ registr shodí (protipříklady 5/5).
+- **Nosič:** scripts/verify_nosice.js
+- Affected doc(s): žádný — mapa a paměti jsou samy změnou.
