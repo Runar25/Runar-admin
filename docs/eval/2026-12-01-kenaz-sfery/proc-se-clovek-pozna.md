@@ -47,6 +47,11 @@ kterému jdeš, se ukáže jako falešný a skutečný je až za ním · pláž 
 
 ## První data (V4, 2026-12-03, commit 98dd2f1)
 Slepý soudce (subagent, 1 na kolo) dával obrazům Isy, Raidho, Gebo a Hagalazu „sám se vidí“ 1–5 a „pohlednice“ ano/ne (`docs/eval/2026-11-26-v4-sfery/knihovna/obrazy-navrh.json`, pole `_sam_se_vidi`). Pohlednice (zamrzlá řeka, jezero s farmou, přikrývka pro dva) dostaly 2; chvíle, kde se něco pokazí nebo člověk dělá něco tělem (kroupy na zahradní slavnosti, rýč od zmrzlé země, polévka pro toho, kdo nerad bere), dostaly 4. Směr sedí se závěrem výš (událost × místo). Hranice: jeden soudce, model, ne člověk; n = 11 obrazů.
+Druhé kolo (V4, commit 0d6dba7, 12 obrazů podle pěti znaků výš, pole `pet_znaku`): pohlednice padly (Isa řeka 0,5/5, jezero 0/5,
+Hagalaz zahrada bez člověka 1,5/5) a náhrady s člověkem, který koná, dostaly 3–3,5 (ryba pod ledem s dítětem, dopis bez odpovědi
+v zasněženém domě, zahradník obchází řádky), runa i vrstva u nich zůstaly. Obrazy s konajícím člověkem celkem 3,5–5. **Ale přidaný člověk
+sám nestačí:** u Hagalazu S3 (strom přes cestu, 1/5) tři pokusy s člověkem posunuly obraz k Raidho, na jinou vrstvu nebo k radě — člověk
+musí konat to, co dělá runa, ne cokoli.
 
 ## Hranice
 Žádná studie netestuje obrazy run; výzkum dává směr, ne důkaz. Ověří to až čtení (owner) a srovnání obrazu „místo“ × „místo s událostí“ na
