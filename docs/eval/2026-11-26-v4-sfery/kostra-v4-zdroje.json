@@ -1,5 +1,5 @@
 {
- "_co": "Rejstřík zdrojů kostry V4: každý ownerův bod oddílu 2 v kostra-v4-historie.md (H<n>) má TYP (rozhodnutí · směr · otázka · pochybnost · přemýšlení · příklad · hodnocení) a OVĚŘENO (proti čemu byl zkontrolován: jádro, novější body, měření). Řádek kostry, který platí, se smí opřít jen o rozhodnutí nebo směr, ne o přebitý bod. Owner 2026-12-03: „jak to, že jsi to jen zapsal bez ověření? … všechno, co dostaneš od někoho, musíš zkontrolovat. I ode mě.“ Kontrola: node scripts/verify_kostra_v4.js.",
+ "_co": "Rejstřík zdrojů kostry V4: každý ownerův bod oddílu 2 v kostra-v4-historie.md (H<n>) má TYP (rozhodnutí · směr · otázka · pochybnost · přemýšlení · příklad · hodnocení) a OVĚŘENO (proti čemu byl zkontrolován: jádro, novější body, měření). Řádek kostry, který platí, se smí opřít jen o rozhodnutí nebo směr, ne o přebitý bod. Owner 2026-12-03: „jak to, že jsi to jen zapsal bez ověření? … všechno, co dostaneš od někoho, musíš zkontrolovat. I ode mě.“ Kontrola: node scripts/verify_kostra_v4.js. KASKÁDA (owner 2026-12-03, H61): kostra-v4.md je jediná verze, kterou session čte, a musí být úplná; historie je jen původ. Stroj proto zastaví commit, když platný bod (rozhodnutí/směr) není citovaný v kostře a není přebitý (prekonano) ani jednorázový (jednorazove).",
  "zdroje": {
   "H1": {
    "typ": "rozhodnutí",
@@ -148,7 +148,8 @@
   },
   "H34": {
    "typ": "rozhodnutí",
-   "overeno": "souhlas s testem, ne s obsahem vět; jádro 4J1–4J10 bez rozporu"
+   "overeno": "souhlas s testem, ne s obsahem vět; jádro 4J1–4J10 bez rozporu",
+   "jednorazove": "souhlas spustit test (návrhy vět, tón) — test proběhl (T3, T4)"
   },
   "H35": {
    "typ": "rozhodnutí",
@@ -156,7 +157,8 @@
   },
   "H36": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "jednorazove": "T0 spuštěn a hotový 2026-11-28"
   },
   "H37": {
    "typ": "rozhodnutí",
@@ -199,7 +201,10 @@
   },
   "H45": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu; los druhů věty 3 nahradila dramaturgie čtyř vět (H57) — pravidlo B6 u Raidho lávy patřilo k losu",
+   "prekonano": [
+    "H57"
+   ]
   },
   "H46": {
    "typ": "rozhodnutí",
@@ -263,6 +268,10 @@
   "H60": {
    "typ": "směr",
    "overeno": "souhlasí s pamětí ownerovo-slovo-neni-spec (verdikt zapsat srozumitelně, ne jeho slova; 2026-10-27) a s H58 (ověřit vše); platí pro kostru, system-obrazu.md a postup-obraz oddíl 5"
+  },
+  "H61": {
+   "typ": "rozhodnutí",
+   "overeno": "popisy run jako výchozí, ne jediný zdroj souhlasí s pamětí vyznamy-run-historie-jen-zdroj (historie zdroj, ne mez) a se vznikem popisů 2026-09-22 (návod + nápady); kaskádu provádí lab, hlídá stroj (CLAUDE.md §30: pravidlo porušené podruhé → mechanismus)"
   }
  }
 }

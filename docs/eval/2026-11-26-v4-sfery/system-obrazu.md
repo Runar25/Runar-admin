@@ -19,9 +19,9 @@ ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj
 | P7 | **Pravidla obrazu na šesti místech** (postup-obraz oddíl 5, kostra, knihovna/README, Kenaz README, rešerše „proč se člověk pozná“, Gemini konzultace); hook je ukazuje po kusech. | — | tenhle soubor je jediný průchod; ostatní na něj odkazují |
 
 ## 2. Pojmy (jeden význam každý)
-- **Runa** — co runa znamená, bere lab dnes z ownerových popisů (`RUNAR_POPISY_RUN.md`) a z nich citace pro vrstvy a sféry. Jestli je to
-  jediný zdroj, nebo jeden z několika, je otevřené (kostra 8.38) — popisy vznikly 2026-09-22 jako návod pro uživatele a zdroj nápadů. Cesty
-  runy, moderní významy a Gemini jsou nápady, které se proti popisu ověří.
+- **Runa** — výchozím zdrojem významu jsou ownerovy popisy run (`RUNAR_POPISY_RUN.md`), ne jediným (kostra H61): z nich jdou citace pro
+  vrstvy a sféry; klíčová slova v2, mytologie, cesty runy, moderní významy a nápady Gemini doplňují — ověří se proti popisu, a lidských
+  situací je víc než ve zdrojích.
 - **Vrstva** — jedna síla nebo prvek runy s lidským významem, společná pro celou runu (Hagalaz: síla zvenčí · co vypadalo pevně · co je pryč ·
   co se ukázalo · co zůstalo · jinak než předtím). Každá má citaci z popisu a **víc fyzických podob** (síla zvenčí = kroupy, vlna, skriða,
   vichr) — aby obraz nestál pořád na symbolu.
@@ -90,8 +90,8 @@ pochybnost a přemýšlení nahlas zůstávají v historii (kostra-v4.md „Jak 
 ownerova slova se čtou celá v přepisu, ne ve shrnutí.
 
 ## 7. Návod krok za krokem (na ownerovu žádost 2026-12-03)
-Příklad v každém kroku: Hagalaz ([knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json)). Citace pro vrstvy a sféry se dnes berou z ownerova popisu runy
-(`RUNAR_POPISY_RUN.md`; jestli jediný zdroj — kostra 8.38). Všechno, co přijde odjinud (Gemini, jiná session, i ownerova věta), se napřed ověří — čím je a jestli sedí s jádrem.
+Příklad v každém kroku: Hagalaz ([knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json)). Citace pro vrstvy a sféry se berou z ownerova popisu runy
+(`RUNAR_POPISY_RUN.md` — výchozí zdroj, ne jediný; kostra H61). Všechno, co přijde odjinud (Gemini, jiná session, i ownerova věta), se napřed ověří — čím je a jestli sedí s jádrem.
 
 **Krok 1 — Vrstvy (síly runy).** Přečti celý popis a vypiš síly a prvky, které v něm působí — 3 až 6.
 Ke každé zapiš: **název** · **lidský význam** (co to je v životě člověka, obyčejnou řečí) · **citaci doslova** z popisu · **podoby** (aspoň dvě

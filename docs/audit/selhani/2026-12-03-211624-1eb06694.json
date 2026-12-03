@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-03 21:16:24",
+ "session": "1eb06694-9b7a-4085-9109-b701a8016683",
+ "lane": "CODE-read",
+ "citace": "8.38 popisy run jsou výchozí zdroj, ne jediný\nnezapomen ze jakokoliv pravidla ktera udelat nedodrzujes. kdyz vidim H60 tak se desim toho ze tak je neco co by jsi mel cist a pokud to roste tak to pozdeji cist nebudes. nejaka cascadova metoda nebo cokoliv je pro tebe lepsi jak mit hlavni verzi a ostatni pod ni jako to z ceho se vychazi tak aby to na sebe postupne navazovalo pokud to hledas... udelej",
+ "co": "Pravidla, která si lab sám zapíše (kostra V4 „Jak číst a jak psát“, paměť ownerovo-slovo-neni-spec), pak nedodržuje; a historie kostry V4 (H1–H60) roste jako seznam, který by pozdější session musela číst celý — a nečte ho. Owner se bojí, že pravidla v ní zapadnou.",
+ "kde_bydlelo": "docs/eval/2026-11-26-v4-sfery/kostra-v4.md (Jak číst a jak psát) · kostra-v4-historie.md oddíl 2 · memory/ownerovo-slovo-neni-spec.md",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "Kaskáda s kontrolou: kostra-v4.md je jediná verze, kterou session čte, a musí být úplná — scripts/verify_kostra_v4.js (pre-commit) zastaví commit, když platný bod historie (rozhodnutí/směr, nepřebitý, ne jednorázový) není zapracovaný v kostře, a když platná část kostry přeroste strop řádků (detail patří do dokumentu části). Historie je jen původ, nikdy se číst nemusí.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

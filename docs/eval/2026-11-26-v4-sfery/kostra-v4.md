@@ -4,7 +4,11 @@
 slova doslova bydlí jen v [kostra-v4-historie.md](kostra-v4-historie.md). Do 2026-12-03 tu stálo 55 výroků chronologicky a novější rušil
 starší bez škrtu — kostra nemohla vést práci (rozbor P6 v [system-obrazu.md](system-obrazu.md)).
 
-**Jak číst a jak psát:**
+**Kaskáda — jak číst** (H61): (1) **tahle kostra** je jediná verze, kterou je potřeba číst; je úplná — každý platný ownerův bod je tu
+zapracovaný; (2) **dokumenty částí** (systém obrazu, postup obrazu, testy) nesou detail, na který kostra odkazuje; (3) **historie a rejstřík
+zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. Že nic platného nezůstalo jen dole a že kostra nepřerostla, hlídá stroj.
+
+**Jak psát:**
 - Řádek = co platí a proč. ✅ rozhodl owner · 🔶 návrh labu, owner neschválil · ❓ otevřené (jen oddíl 8).
 - Zdroj v závorce: **H<n>** = bod oddílu 2 historie · **D** = `RUNAR_DECISIONS.md`. U H je v [kostra-v4-zdroje.json](kostra-v4-zdroje.json)
   zapsané, čím ownerova věta je (rozhodnutí, směr, otázka, pochybnost …) a proti čemu ji lab ověřil.
@@ -12,8 +16,9 @@ starší bez škrtu — kostra nemohla vést práci (rozbor P6 v [system-obrazu.
   slovy a teprve pak přepíše řádek tady; doslovné znění jde do historie. Citace ownera v řádku nestačí — když lab neumí říct, co věta znamená
   a proč platí, nezapisuje ji.
 - Do kostry jde jen rozhodnutí a směr. Otázka, pochybnost a přemýšlení nahlas zůstávají v historii.
-- Hlídá `node scripts/verify_kostra_v4.js` (pre-commit): platný řádek nesmí stát na otázce, pochybnosti ani přebitém bodu a nesmí nést
-  dlouhou ownerovu citaci místo popisu.
+- Hlídá `node scripts/verify_kostra_v4.js` (pre-commit): každý platný bod historie je v kostře zapracovaný (nebo označený jako přebitý či
+  jednorázový); platný řádek nestojí na otázce, pochybnosti ani přebitém bodu; žádná dlouhá ownerova citace místo popisu; oddíly 1–7 mají
+  strop délky — co se nevejde, patří do dokumentu části.
 
 ## 1. Cíl
 - V4 je **nový způsob výkladu**, ne další verze promptu v2; postava Rúnara zůstává (H1, H11). Lab staví z kusů v2 jen to, co obstojí; nic se
@@ -53,9 +58,12 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
 - **Jak tomu lab rozumí** (H50, H56, H57): runa má několik **sil** (vrstev) — každá znamená něco v lidském životě a dá se ukázat víc fyzickými
   podobami. **Sféra** je jeden děj mezi těmi silami (u Hagalazu: síla zvenčí během chvíle změní, na co se člověk spoléhal) — proto má runa víc
   sfér a každá ukazuje jinou stránku. **Obraz** postaví ten děj na místo, které člověk zná, a každé slovo v něm nese některou sílu. Pořadí je
-  sféra → co v ní má nastat → slova pro síly → obraz; jde to i obráceně, ale na konci musí jít ke každému slovu říct, kterou sílu nese.
+  sféra → co v ní má nastat → slova pro síly → obraz; jde to i obráceně, ale na konci musí jít ke každému slovu říct, kterou sílu nese. Obraz
+  tak ukazuje děj mezi silami, ne jen stav (H55).
   Data: [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json), [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json); hlídá
   `scripts/verify_obrazy_navrh.js`.
+- **Zdroj významu runy:** ownerovy popisy run (`RUNAR_POPISY_RUN.md`) jsou výchozí zdroj, ne jediný — síly a sféry z nich berou citace,
+  ale lidských situací je víc a další zdroje (klíčová slova v2, mytologie, cesty run, moderní významy) se proti nim ověří (H61).
 - **Sféry:** runa jich má tolik, kolik jí význam dovolí (H3); sféra je směr, kterým se na runu dá podívat, a má člověka zaujmout (H12);
   záměna s jinou runou není vada, protože člověk ví, jakou runu táhl (H32, D 2026-11-28 (1)); Kenaz bez sféry nemoci (H8).
 - **Dva druhy ownerových vzorů** (H58, H59): **vzor citu** (kluk posune poslední sušenku sestře — malý čin, který něco stojí; člověk tu
@@ -63,6 +71,8 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
   oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz pro sféru vznikne,
   až se do takového prostředí dostanou síly runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Pochválené obrazy:
   [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json).
+- **Obraz** je jednotka knihovny pod sférou: Rúnar vybírá ten, který člověk ještě nečetl, model ho jen upraví (H17); co nabídnout, až člověk
+  přečte všechny obrazy sféry, je otevřené (8.39). Obrazy knihovny se skoro všechny předělají podle systému (H49).
 - **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
   ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější
   obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38).
@@ -86,6 +96,7 @@ Obraz dodáváme my, věty 2–4 píše model ze vstupů (H14, H23).
 | definice runy | slovníková definice runy jako samostatná věta pod čtením, podobně jako myšlenka ✦ — owner ji chce mít, ale mimo čtyři věty (H58) | ✅ směr; podoba a místo v UI zatím ne |
 | 3 třecí bod | zapojí další sílu obrazu (vedlejší účinek, přílišná síla, špatná chvíle) a ukáže, kde v lidském jednání vzniká chyba nebo slepé místo; kulisy věty 1 neopakuje | 🔶 neověřeno — ukáže test |
 | 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami; vede do Asku; jen tady smí působit emoce (oddíl 6) | 🔶 neověřeno — ukáže test |
+| každá věta | každá věta dostane vlastní vstup, který ji mírně pozmění — aby dvě čtení téže runy nezněla stejně (H20) | ✅ směr |
 | osoba | čtení ve třetí osobě bez „you“, aby neříkalo nic o čtenáři (H27); „you“ jako pozorovatel se zkusí až po T4 (H46) | ✅ zkouší se |
 Testy T2–T4b měřily starší podobu vět; jejich data platí jako údaj o modelu, ne jako rozhodnutí o dramaturgii. Z v2 víme, že model bere
 vstup doslova — obraz v knihovně musí být napsaný tak, jak má zaznít, a slovo emoce mu nedáváme, jinak ho vysloví (S08, S12; H21).
@@ -95,6 +106,8 @@ vstup doslova — obraz v knihovně musí být napsaný tak, jak má zaznít, a 
   něco o člověku (4J2, 4J7). Emoce smí působit jen ve **větě 4** (tvar konce, směr pohledu) nebo v **jedné větě mimo čtení**, když ji člověk
   zvolí (H57). Owner schválil vzor takové věty: obraz z obrazu runy (mokré dřevo místo suchého polena — potřebuje čas, než začne hřát),
   podaný jako možnost „někdy…“, bez tvrzení o čtenáři ([../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md)).
+- Emoce je vstup, který člověk může zvolit před tahem (H5); jak ji použít, se staví proti tomu, co z v2 víme o modelu a co v2 s emocí
+  dělala, ne od nuly (H25).
 - Modelu se emoce nepojmenuje (H21); řádek tónu v zadání nic nezměnil, proto pryč (H47, měřeno v T4); seznam emocí je zatím náčrt (H15).
 
 ## 7. Měření a testy
@@ -111,7 +124,8 @@ Měřítka čtení 4M1–4M7: [kostra-v4-historie.md](kostra-v4-historie.md) odd
 
 ## 8. Otevřené (jediné místo; čísla zůstávají z dřívějšího oddílu 8a)
 Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše řádek v oddílech 1–7 a tady ho smaže. Uzavřeno 2026-12-03: 1, 6, 7, 10
-(myšlenka ✦ se ve V4 neřeší), 19, 20, 25, 26, 27, 30–36 (vyřešeno systémem obrazu a dramaturgií — oddíly 4–6).
+(myšlenka ✦ se ve V4 neřeší), 19, 20, 25, 26, 27, 30–36 (vyřešeno systémem obrazu a dramaturgií — oddíly 4–6), 38 (popisy run =
+výchozí zdroj, ne jediný — oddíl 4, H61).
 | # | otevřené | odkud |
 |---|---|---|
 | 2 | patří „Lonely“ mezi emoce? | lab 2026-11-27 |
@@ -128,7 +142,7 @@ Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
 | 29 | Hagalaz „co po tom zůstane“ ve čtení (sol): útěcha, nebo kánon? Obraz je hotový bez slova o smyslu | t1/README.md |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
-| 38 | **zdroj významu runy:** `RUNAR_POPISY_RUN.md` vznikl jako návod pro uživatele a zdroj nápadů (2026-09-22), lab z něj dnes bere citace pro vrstvy a sféry — je jediným zdrojem, nebo jedním z několika (klíčová slova v2, mytologie, cesty run, moderní významy)? | lab 2026-12-03 |
+| 39 | **co nabídnout, až člověk přečte všechny obrazy sféry** | H17 |
 
 ## 9. Jak lab pracuje
 - Bez API; soudci = subagenti bez kontextu (paměť naklady-testovani). Před návrhem `node scripts/utils/uz_vime.js`; ownerova slova se čtou

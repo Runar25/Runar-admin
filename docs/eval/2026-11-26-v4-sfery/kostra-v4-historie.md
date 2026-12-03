@@ -157,6 +157,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 60. **Napřed porozumět, pak zapsat** (2026-12-03 večer, k celé dokumentaci obrazu V4): owner chce, aby lab každé pravidlo uměl vysvětlit
     vlastními slovy — kde v dokumentu stojí jen jeho slova bez popisu, je to podle něj nejspíš špatně a má se to opravit a dodělat
     (*„pokud tam jsou moje slova čistě zapsaná bez pořádného popisu, tak je to pravděpodobně špatně“*).
+61. **Popisy run = výchozí zdroj, ne jediný; kaskáda místo rostoucího seznamu** (2026-12-03 večer): owner odpověděl na 8.38 — ownerovy
+    popisy run jsou výchozí zdroj významu, ne jediný. A upozornil, že pravidla, která si lab zapíše, nedodržuje: historie roste a pozdější
+    session ji číst nebude. Chce kaskádu — hlavní verzi navrchu a pod ní to, z čeho vychází, tak aby na sebe navazovaly; provedení nechal
+    na labu, „ale pořádně“.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

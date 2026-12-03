@@ -47,7 +47,7 @@ k T1, T2 a „you“: [zdroj-gemini-odpoved-10.md](konzultace/zdroj-gemini-odpov
 
 ## Co dál (stav 2026-12-03)
 1. Owner rozhodne otevřené věci — jediné místo je [kostra-v4.md](kostra-v4.md) oddíl 8 (dřív 8a); hlavně schválení sil a sfér Isa, Raidho,
-   Gebo, Hagalaz (8.37) a zdroj významu runy (8.38).
+   Gebo, Hagalaz (8.37).
 2. Obrazy podle systému ([system-obrazu.md](system-obrazu.md) oddíl 7) pro schválené sféry: 1–3 na sféru, měřené proti ownerovým pochváleným
    obrazům ([knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json)); ukázka Hagalaz hotová, citová váha u vlny malá.
 3. Test dramaturgie čtyř vět (věty 3 a 4 neověřené — kostra oddíl 5).

@@ -12,7 +12,7 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
    místě:** `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` (od 2026-12-03, s druhem a ověřenou citací). Pochválený obraz se
    nepřepisuje, odmítnutý se nevrací.
 2. **Mechanismus runy jednou větou se slovesem:** co se v té stránce runy stane a mezi kým. Výchozím zdrojem je ownerův popis runy
-   (`RUNAR_POPISY_RUN.md`; jestli jediným, je otevřené — kostra V4 8.38); obraz ale není přepis jedné jeho věty do krajiny.
+   (`RUNAR_POPISY_RUN.md` — výchozí, ne jediný; kostra V4 H61); obraz ale není přepis jedné jeho věty do krajiny.
 3. **Podoba podle významu runy** (owner 2026-11-14: „záleží podle významu runy. ne vždy to snad musí být věc?“): koná člověk, zvíře,
    věc nebo živel — ten, na kom je mechanismus z bodu 2 vidět. `RUNAR_DESIGN.md` „Typ obrazu“ říká, která podoba sedí které stránce.
    Dvě podoby, které owner chválí: situace, kterou zažil skoro každý · fyzický zákon, který JE tím významem („most stojí, jen když ho
@@ -77,7 +77,7 @@ každé s tím, co znamená a proč platí. Nové pravidlo z tvorby přibude sem
 7. **Lidský význam:** síly a sféry runy se berou z ownerova popisu runy (citace); cesty runy (`docs/eval/2026-11-23-kostra-cteni/cesty-25-run.md`),
    moderní významy (`docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md`) a katalog situací od Gemini
    (`docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md`) jsou nápady, které se proti popisu ověří. Lidských
-   situací je mnohem víc než ve zdrojích — zdroje jsou výchozí bod, ne seznam (owner 2026-12-02). Jestli je popis jediný zdroj: kostra V4 8.38.
+   situací je mnohem víc než ve zdrojích — zdroje jsou výchozí bod, ne seznam (owner 2026-12-02). Popis je výchozí zdroj, ne jediný (kostra V4 H61).
    (Do 2026-12-03 tu stál starší postup přes „role“ — nahradil ho systém se silami runy.)
 8. **Pět domén, moderní technika zatím ne:** hmota obrazu z Land · Craft · Hearth · Wayfaring · Body (tělo postavy, ne čtenáře). Telefon,
    auto, kancelář, plast, výpadek proudu zatím ne — owner je vyřadil a vrátí později (DECISIONS 2026-12-02 (5)). Dnešní doba (bod 2.4)
