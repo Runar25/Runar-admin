@@ -14133,3 +14133,25 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   zbylé „stroj“ paměti zkrátit na odkaz na nosič; zarážka na ownerovy citace i mimo DECISIONS (paměť, kostry, docs).
 - **Nosič:** scripts/verify_decisions_followthrough.js, scripts/utils/pravidla_pri_dotyku.py, hooks/claude/runar-zprava-check.py, hooks/commit-msg.py
 - Affected doc(s): memory/MEMORY.md, docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md.
+
+## 2026-12-03 (8) — Pravidla v paměti mají spoušť nebo nosiče; registr nosičů nepustí paměť bez nich
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„14. proveď podle návrhu“* (inventura `docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md`);
+  navazuje na (7). Provedl CODE-tune.
+- **Co:**
+  1. Spoušť v hlavičce paměti — jediné místo, kde bydlí: `spoust_soubor: glob, …` a `spoust_obsah: <regex>` čte `pravidla_pri_dotyku.py`
+     (pravidlo ukáže při dotyku / zápisu, jednou za session a znovu po compactu), `spoust_zprava: <regex>` čte `runar-oznameni.py` (pravidlo
+     přidá ke zprávě ownera nebo jiné session, neblokuje). Pravidla, která drží hook nebo kontrola, mají `nosic:` (soubor / §); pravidla
+     jen pro Cowork `nosic: nevynutitelné v Code — …` (Cowork čte tutéž paměť, hooky nemá).
+  2. 38 pamětí dostalo spoušť nebo nosiče (zbylé jsou v mapě pravidel). `verify_nosice.js` hlídá všech 49 feedback pamětí: bez nosiče FAIL
+     (samotest `--test-pamet` 12 stavů, útok v protipříkladech).
+- **Ověřeno:** živě — zápis do `docs/zdroje` ukázal dvě paměti se spouští soubor, příkaz s pokusem paměť o nejlevnějším měření, zpráva jiné
+  session paměti o ověřování předávek; ownerovo „3. ano“ nic. Spouště zabraly i na práci téže session (zápis paměti, `git push`).
+  Testy hooků 44/44, protipříklady 4/4. Neplatný regex (`(?i)` uprostřed) by hook tiše přeskočil — test platnosti regexů ho chytil.
+- **Hranice a co zbývá:** PreToolUse hook běží jen u Edit/Write/Bash — spoušť „volám podagenta / čtu web“ by chtěla změnu nastavení Claude
+  Code (ownerovo rozhodnutí, nedělal jsem). Texty pamětí se zatím nezkrátily (průměr 32 ř.; cíl pravidlo + jak, historie do
+  `docs/pravidla-duvody.md`). Seznamy `pamet` v mapě pravidel zůstávají vedle spouští — převést je do hlaviček je další krok (nosič nahrazuje,
+  nepřidává). Zarážka na ownerovy citace mimo DECISIONS je zatím připomínka (spoušť `ownerovo-slovo-neni-spec` na `memory/*.md`, kostry), ne zastavení.
+  Účinnost se změří `pamet_ctenost.py` a knihou selhání za dva týdny.
+- **Nosič:** scripts/verify_nosice.js, scripts/utils/pravidla_pri_dotyku.py, hooks/claude/runar-oznameni.py
+- Affected doc(s): žádný další — inventura (7) už nese stav.
