@@ -85,6 +85,11 @@ PRIPADY = [
  # ⑮ §16 output B (CODE-read 2026-10-13): commitnuté rozhodnutí slíbí opravu docu, který se po něm nepohnul (neexistuje)
  ('chyti', 'verify_decisions_followthrough.js', 'RUNAR_DECISIONS.md', 'commit_append', '',
   '\n## 2026-10-13 (99) — protipříklad\n\n- Affected doc(s): `docs/protipriklad-' + 'xyz.' + 'md` — v témže commitu.\n'),
+ # ⑮ nosič a typ ownerovy věty (CODE-tune 2026-12-03, DECISIONS 2026-12-03 (7)): záznam od 2026-12-04 bez řádku Nosič · otázka jako rozhodnutí
+ ('chyti', 'verify_decisions_followthrough.js', 'RUNAR_DECISIONS.md', 'append', '',
+  '\n## 2099-01-01 (1) — protipříklad bez nosiče\n\n- **Rozhodl:** owner (pokyn) *„udělej to“*\n- Affected doc(s): žádný.\n'),
+ ('chyti', 'verify_decisions_followthrough.js', 'RUNAR_DECISIONS.md', 'append', '',
+  '\n## 2099-01-01 (2) — protipříklad otázka jako rozhodnutí\n\n- **Rozhodl:** owner (rozhodnutí) *„není to jinak?“*\n- **Nosič:** žádný — test\n'),
  # ㊃ kalkulačka návratnosti (CODE-read 2026-10-13): položka nákladů změněná bez součtu
  ('chyti', 'verify_payback_pricing.js', 'RUNAR_PRICING.md', 'replace', '| Supabase | 0 ✔ | 25 |', '| Supabase | 0 ✔ | 45 |'),
  # ㊂ zákazy a cesty (CODE-read 2026-10-13): po jednom útoku na každou část
