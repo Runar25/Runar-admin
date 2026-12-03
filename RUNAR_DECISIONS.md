@@ -14191,5 +14191,8 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   ukazuje hook podle jejich hlaviček (jednou za session a po compactu).
 - **Ověřeno:** živě 6/6 — dotyk configu, promptu, stromu, labu, kontrol a skript pokusu ukázaly tytéž paměti jako dřív mapa (sdílený soubor
   nástrojem Edit hook zastaví dřív, jako předtím). Samotest hooku 75, nosiče 49/49, útok „klíč pamet zpět v mapě“ registr shodí (protipříklady 5/5).
-- **Nosič:** scripts/verify_nosice.js
+- **Kolize při převodu:** pathspec commit 53c927c vzal i necommitnuté přídavky V4 v mapě (oblast „tvorba obrazů“) s přeformátováním celého
+  souboru, které rozbilo dva útoky v protipříkladech. 13fbdec vrátil kompaktní formát (obsah beze změny, přídavky V4 v něm), V4 o tom ví.
+  Proto je od 8a0296d mapa v `_SDILENE` (`hooks/pre-commit.py`): zápis jen přes `commit_vlastni`, Edit ji zastaví.
+- **Nosič:** scripts/verify_nosice.js, hooks/pre-commit.py
 - Affected doc(s): žádný — mapa a paměti jsou samy změnou.
