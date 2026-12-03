@@ -14096,3 +14096,19 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   z DECISIONS 2026-10-22 (9)), `_savepng.js` / `_savestate.js` (nástroje CODE-tree). 37 nepropojených dokumentů leží v labech — historie, beze změny.
 - **Dál:** plán „jeden domov pro pravidla“ (bod 13) se spoušťmi pravidel z paměti — napřed ownerovi.
 - Affected doc(s): žádný — stav vlastní kód a nástroj `sum_hooku.py`.
+
+## 2026-12-03 (6) — Pravidla v paměti se k session skoro nedostanou; krok 0 plánu ukázal, že paměť je jen čtvrtina problému
+
+- **Rozhodl:** owner 2026-12-03 *„11. ano 12. všude“* (11 = začít měřením a inventurou plánu `docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md`;
+  12 = zarážka na ownerovy citace platí všude, i v DECISIONS) a otázka *„52 pravidel v paměti… tohle je vyřešené? proč mají pravidla 52
+  a jsou k něčemu. čte je někdo? jak to udělat ještě lépe.“* Měřil CODE-tune.
+- **Dosah** (`scripts/utils/pamet_ctenost.py`, přepisy 24 session od 2026-11-01): z 52 feedback pamětí (1 696 ř.) se do žádné session
+  nedostalo 34; session samy otevřely soubor paměti 4× za měsíc; hook vypsal 18 z nich celkem 104×. Inventura s návrhem po pravidlech:
+  `INVENTURA.md` vedle plánu (stroj 15 · spoušť 31 · vždy 1 · pryč/jinam 5) — návrh, schvaluje owner. Doklad z téhož dne:
+  `bash-no-cd-prefix` porušen v desítkách příkazů této session, nic nezastavilo.
+- **Krok 0 (zpětně, 121 stížností: audit 2026-11-25 + kniha selhání):** pravidlo bydlelo v paměti 33× (27 %; z toho 18 v paměti dnes
+  sloučené), v CLAUDE.md / docs / DECISIONS 34× (24 „zapsáno-neukázáno“), jen v kódu 13×, nikde nebo nejasně 41×. Z 55 případů
+  „zapsáno-neukázáno“ by spouště jen pro paměť pokryly nejvýš 14 (25 %) — pod prahem plánu (50 %), plán se proto vrací ownerovi rozšířený:
+  stejnou cestu (nosič, nebo pryč) musí projít i pravidla schovaná v DECISIONS a docs.
+- **Hranice:** třídy a „kde bydlelo“ jsou z auditu (ruční zařazení), dosah měří jen Read a výpis hooku (ne Grep ani čtení skriptem).
+- Affected doc(s): docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md.
