@@ -173,6 +173,15 @@ def over(d):
         ok('kniha selhání založí záznam ze stížnosti ownera', len(zaz) == 1 and 'KNIHA SELHÁNÍ' in r.stdout, r.stdout[:120] + str(zaz))
         r = py(d, 'runar-stiznost.py', {'prompt': '18. ano 19. ano', 'session_id': SID + 'x'}, env=senv)
         ok('kniha selhání nechá běžnou zprávu být', len(glob.glob(os.path.join(tmps, '*.json'))) == 1 and not r.stdout.strip(), r.stdout[:120])
+        # 2026-12-03 (CODE-tune): ownerova stížnost doslova (lab V4 20:08) dřív prošla bez záznamu; otázka na paměť záznam založit nesmí.
+        # Vlastní složka: název záznamu = čas + začátek id session, v téže vteřině by se přepsal se záznamem výš.
+        tmp2 = tempfile.mkdtemp(prefix='verify-stiznost2-')
+        env2 = dict(os.environ, RUNAR_SELHANI_DIR=tmp2)
+        r = py(d, 'runar-stiznost.py', {'prompt': 'co máš v paměti o Kenazu?', 'session_id': 'q' + SID}, env=env2)
+        ok('kniha selhání: otázka „co máš v paměti“ není stížnost', not glob.glob(os.path.join(tmp2, '*.json')) and not r.stdout.strip(), r.stdout[:120])
+        r = py(d, 'runar-stiznost.py', {'prompt': '1. nedodrzis co mas v pamtei. neplati jen rpo tuhle udalost ale pro vsechno!', 'session_id': 'z' + SID}, env=env2)
+        ok('kniha selhání: „nedodržíš, co máš v paměti“ je stížnost', len(glob.glob(os.path.join(tmp2, '*.json'))) == 1 and 'KNIHA SELHÁNÍ' in r.stdout, r.stdout[:120])
+        shutil.rmtree(tmp2, ignore_errors=True)
         stp = subprocess.run([sys.executable, '-X', 'utf8', d + '/runar-stiznost.py', 'stop'], input=json.dumps({'session_id': SID}), capture_output=True,
                              text=True, encoding='utf-8', env=senv, timeout=60)
         ok('nevyplněný záznam zastaví konec tahu', '"block"' in stp.stdout, stp.stdout[:120])

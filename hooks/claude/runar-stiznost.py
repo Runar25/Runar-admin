@@ -18,7 +18,10 @@ TRIDY = ['nezapsáno', 'zapsáno-neukázáno', 'ukázáno-utopeno', 'ukázáno-p
 # Slova ownerových stížností z auditu (selhani-*.json, 116 případů) — bez diakritiky, malými písmeny.
 STIZNOST = re.compile(r"uz jsme (to )?(delali|resili|zkouseli|meli|rikali)|mas (to )?(zapsan|napsan)|porad dokola|stale dokola|zase dokola|"
                       r"zapominas|zapomnel jsi|po compactu|po kompaktu|proc to nevis|nic nevis|uz (bylo|je) (to )?rozhodnut|nepamatujes|"
-                      r"tocime se v kruhu|ignorujes|kolikrat (ti )?(to )?(mam|musim)|musim (to )?(stale|porad|znovu) opakovat|uz jsem (ti )?(to )?(rikal|psal)")
+                      r"tocime se v kruhu|ignorujes|kolikrat (ti )?(to )?(mam|musim)|musim (to )?(stale|porad|znovu) opakovat|uz jsem (ti )?(to )?(rikal|psal)|"
+                      # 2026-12-03 (CODE-tune): minulo „nedodrzis co mas v pamtei“ (owner, lab V4 20:08) — stížnost na porušené pravidlo z paměti.
+                      # Ne „máš v paměti“ samo: owner se tak i jen ptá („co máš v paměti o Kenazu?“), test níž hlídá obojí.
+                      r"nedodrz(is|ujes|el|ela|uje|ite|ujete)|nedrzis se|porusujes|porusil jsi")
 
 
 def bezd(t):
