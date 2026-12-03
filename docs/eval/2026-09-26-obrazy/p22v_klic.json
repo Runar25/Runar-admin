@@ -1,0 +1,105 @@
+{
+ "kandidati": [
+  "K-S2-testo",
+  "K-S2-cara",
+  "K-S2-vosk"
+ ],
+ "soudci": [
+  [
+   {
+    "n": 1,
+    "id": "K-S2-vosk",
+    "spravne": "R55",
+    "kody": {
+     "R55": "Kenaz",
+     "R18": "Uruz",
+     "R22": "Ingwaz"
+    }
+   },
+   {
+    "n": 2,
+    "id": "K-S2-testo",
+    "spravne": "R55",
+    "kody": {
+     "R60": "Jera",
+     "R18": "Uruz",
+     "R55": "Kenaz"
+    }
+   },
+   {
+    "n": 3,
+    "id": "K-S2-cara",
+    "spravne": "R55",
+    "kody": {
+     "R95": "Dagaz",
+     "R55": "Kenaz",
+     "R64": "Ansuz"
+    }
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "id": "K-S2-testo",
+    "spravne": "R58",
+    "kody": {
+     "R58": "Kenaz",
+     "R81": "Jera",
+     "R30": "Uruz"
+    }
+   },
+   {
+    "n": 2,
+    "id": "K-S2-vosk",
+    "spravne": "R58",
+    "kody": {
+     "R30": "Uruz",
+     "R58": "Kenaz",
+     "R21": "Ingwaz"
+    }
+   },
+   {
+    "n": 3,
+    "id": "K-S2-cara",
+    "spravne": "R58",
+    "kody": {
+     "R35": "Dagaz",
+     "R58": "Kenaz",
+     "R17": "Ansuz"
+    }
+   }
+  ],
+  [
+   {
+    "n": 1,
+    "id": "K-S2-testo",
+    "spravne": "R28",
+    "kody": {
+     "R38": "Jera",
+     "R26": "Uruz",
+     "R28": "Kenaz"
+    }
+   },
+   {
+    "n": 2,
+    "id": "K-S2-vosk",
+    "spravne": "R28",
+    "kody": {
+     "R28": "Kenaz",
+     "R26": "Uruz",
+     "R63": "Ingwaz"
+    }
+   },
+   {
+    "n": 3,
+    "id": "K-S2-cara",
+    "spravne": "R28",
+    "kody": {
+     "R86": "Dagaz",
+     "R28": "Kenaz",
+     "R76": "Ansuz"
+    }
+   }
+  ]
+ ]
+}

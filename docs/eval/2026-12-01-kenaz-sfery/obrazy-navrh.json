@@ -164,7 +164,32 @@
     "smokes": "místo světla zatím jen dým",
     "before catches": "nakonec chytne — péče se vyplatí, jen ne hned"
    }
+  },
+  {
+   "id": "K-S2-cara-ud",
+   "sfera": "S2 Tvoření",
+   "domena": "Craft",
+   "seeker": "v ději",
+   "varianta_k": "K-S2-vyhen",
+   "druh": "místo s událostí",
+   "en": "The line you keep drawing wrong comes right at last, late at night by the lamp.",
+   "is": "Línan sem þú dregur alltaf skakkt verður loksins rétt seint um kvöld við lampann.",
+   "is_overeno": "Greynir OK 2026-12-03; korpus „sem þú dregur“ 247, „alltaf skakkt“ 24, „verður loksins“ 411, „loksins rétt“ 67, „seint um kvöld“ 1342, „við lampann“ 25",
+   "skrtaci": "čára se povede",
+   "slepa_kontrola": {
+    "runa": "brána docs/eval/2026-09-26-obrazy/p22v_*: Kenaz 2/3 (1× Ansuz; proti Dagaz, Ansuz)",
+    "sam_se_vidi": "5/5 (kovadlina 1)",
+    "pohlednice": "ne"
+   },
+   "slova": {
+    "line": "tvar, který hledáš — nápad, věta, řešení",
+    "keep drawing wrong": "tření: zkoušíš znovu a nesedí to",
+    "comes right": "chvíle, kdy se věc spojí a dostane tvar — tvořivá síla",
+    "at last": "stálo to úsilí, nepřišlo to samo",
+    "late night": "čas, kdy zbývá jen soustředění",
+    "lamp": "malé světlo pozornosti, které tvoření umožní"
+   }
   }
  ],
- "_srovnani_misto_udalost": "Owner 2026-12-03 „1. ano“ na srovnání „jen místo“ × „místo s událostí“ (rešerše proc-se-clovek-pozna.md). Slepý soudce „sám se vidí“ 1–5 a „pohlednice“ na 9 obrazech Kenazu: jen místo — svíčka-prasklina 2, lampa-prasklina 3, kovadlina 1, jiskry 1, poleno 4, poleno za chladného večera 4 (všechny „pohlednice“); s událostí — host 4, mokré dřevo 4, máslo 5 (ne pohlednice). Máslo (S2 „warm the knife and try again“) neprošlo bránou run: 0/3, vždy Uruz → vyřazeno, S2 zatím bez obrazu s událostí. Hranice: jeden soudce, model."
+ "_srovnani_misto_udalost": "Owner 2026-12-03 „1. ano“ na srovnání „jen místo“ × „místo s událostí“ (rešerše proc-se-clovek-pozna.md). Slepý soudce „sám se vidí“ 1–5 a „pohlednice“ na 9 obrazech Kenazu: jen místo — svíčka-prasklina 2, lampa-prasklina 3, kovadlina 1, jiskry 1, poleno 4, poleno za chladného večera 4 (všechny „pohlednice“); s událostí — host 4, mokré dřevo 4, máslo 5 (ne pohlednice). Máslo (S2 „warm the knife and try again“) neprošlo bránou run: 0/3, vždy Uruz → vyřazeno, S2 zatím bez obrazu s událostí. Hranice: jeden soudce, model. · S2 kolo 2 (2026-12-03, brána p22v_*): těsto „until the warm kitchen softens it“ 0/3 (Uruz ×3), vosk v dlaních 0/3 (Uruz, Ingwaz) — teplo, které umožní tvar, čtou soudci jako Uruz; čára u lampy 2/3 Kenaz, sám se vidí 5 → přijata. Tvořivost se u Kenazu drží světla, ne tepla."
 }
