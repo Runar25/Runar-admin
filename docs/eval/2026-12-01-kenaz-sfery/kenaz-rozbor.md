@@ -36,7 +36,7 @@ na jiném zdroji a otevírá jiná jeviště. Návrhy, ne kánon; výběr je own
 | J3 | **Poznat** — známé se náhle vybaví: hlas, tvář, cesta | islandské *kenna* = poznat (BÍN); spojení se jménem runy je jen novodobá souvislost, ne etymologie (§23) | hlas v mlze, stopa, kterou poznáš, dům, který poznáš z dálky |
 | J4 | **Naučit / předat** — dovednost jde z ruky do ruky a neubude | *kenna* = učit (BÍN); pochodeň se zapaluje od pochodně | otec učí brousit nůž, svíčka zapálená od svíčky, ukázat cestu |
 | J5 | **Cítit, co bolí** — dokud něco bolí, víš, kde to je | *kenna til* = cítit bolest (BÍN) + *kaun* | otlak v botě, studená ruka, která se ohřívá a brní |
-| J6 | **Tvar uvnitř materiálu** — řemeslník vidí, co v kusu je, a jen to vyndá | ownerův popis (tvořivý oheň) bez světla; naše brána: tvoření je Kenaz, když v něm je vidění tvaru | dřevo, ze kterého vystoupí lžíce; kámen, který se dá rozštípnout po žíle |
+| J6 | **Tvar uvnitř materiálu** — řemeslník vidí, co v kusu je, a jen to vyndá | ownerův popis (tvořivý oheň) bez světla | dřevo, ze kterého vystoupí lžíce; kámen, který se dá rozštípnout po žíle |
 Hranice: J3–J5 stojí na slovníku islandštiny, ne na dokladu, že to runa znamenala — jsou to nápady pro naše kánonické rozhodnutí.
 
 ## 3. Vrstvy — síly Kenazu, každá s mechanikou a podobami (bez prostředí)
@@ -47,7 +47,7 @@ Hranice: J3–J5 stojí na slovníku islandštiny, ne na dokladu, že to runa zn
 | V3 | **Malý okruh** — pozornost má mez | „neosvítí celý svět. Jen malý prostor před tebou“ | světlo s dálkou rychle slábne; pozornost jako kužel — co je v něm, se zpracuje, okolí ne (Posner, „spotlight“) | dosáhnout, osvítit jen, zúžit | kruh světla u ohně, kužel lampy, krok vpřed na stezce |
 | V4 | **Obrys / odhalení** — pochopení | „dostane obrys“ · „okamžik, kdy se něco spojí a najednou to začne dávat smysl“ | vhled přichází náhle, bývá správný a dělá radost (Kounios & Beeman); předchází mu chvilka, kdy člověk přestane hledat očima | ukázat, vystoupit, chytit světlo, spojit se, dojít | tvar ze tmy, slovo na jazyku, dílek, který zapadne |
 | V5 | **Nejde to nevidět** — cena poznání | „když světlo dopadne na věc, už ji nemůžeš vidět tak jako předtím“ | kdo ví, nedokáže si vybavit, jak to viděl předtím (hindsight, „curse of knowledge“, Fischhoff 1975) | nejde odvrátit, zůstat | vada na oblíbené věci, pravda o vztahu, chyba ve vlastním díle |
-| V6 | **Materiál, se kterým jde pracovat** — tvoření, oprava, změna | „možnost něco vytvořit, opravit nebo změnit“ | teplo dělá materiál tvárným (kov, sklo, vosk) — ⚠️ naše slepé brány: teplo, které dovolí tvar, čtou soudci jako Uruz (máslo, těsto, vosk 0/3); Kenazem je tvoření, když v něm je **vidění tvaru** (čára u lampy 2/3) | vytvořit, opravit, přetvořit, dát tvar | čára, která se povede; dřevo, ze kterého vystoupí tvar; slovo, které sedne |
+| V6 | **Materiál, se kterým jde pracovat** — tvoření, oprava, změna | „možnost něco vytvořit, opravit nebo změnit“ | teplo dělá materiál tvárným (kov, sklo, vosk) — (slepé brány: máslo, těsto, vosk padly na Uruz — závěr stažený, soudce hádající runu táhne k symbolu; Metoda, past 2) | vytvořit, opravit, přetvořit, dát tvar | čára, která se povede; dřevo, ze kterého vystoupí tvar; slovo, které sedne |
 | V7 | **Palivo / péče** — oheň potřebuje potravu | „to, čemu věnuješ pozornost, může růst … bez péče zase zhasne“ | bez jedné ze tří složek oheň zhasne; mokré palivo napřed jen schne a kouří (teplo jde do vody); malé napřed, velké potom; žhavé uhlíky pod popelem přečkají noc | přiložit, živit, rozdmýchat, přikrýt, dohasínat | poleno, třísky, dech do uhlíků, popel přes žhavé uhlí, lampa, které dochází olej |
 
 ## 4. Sféry = děj mezi vrstvami
@@ -56,14 +56,10 @@ Hranice: J3–J5 stojí na slovníku islandštiny, ne na dokladu, že to runa zn
 | S1 Odhalení | V1 v malém okruhu (V3) dá V2 obrys (V4) — a už to nejde nevidět (V5) | „světlo, které něco odhalí … co bychom raději neviděli“ |
 | S2 Tvoření | co dostalo obrys (V4), s tím se dá pracovat (V6) | „s tím přichází možnost něco vytvořit, opravit nebo změnit“ |
 | S3 Péče o oheň | V7 udrží V1, bez V7 V1 slábne; čemu dáš pozornost, roste | „oheň potřebuje potravu … bez péče zase zhasne“ |
-⛔ **Opraveno 2026-12-04 (owner: „pokud je tam jen moje poznámka a ty to vezmeš jako pravidlo, tak je něco s tebou fakt špatně … kdy a proč to
-vzniklo?“):** tu stál kandidát „S4 Použij, co máš“ a oddíl 5 dělal z poslední otázky popisu „cíl runy“. Obojí je závěr jednoho **čtení**:
-popisy v `RUNAR_POPISY_RUN.md` vznikly 2026-09-22 promptem *„Udělej mi čtení runy <X>. Jako bys mi říkal, co znamená.“* (hlavička toho docu,
-commit 09518a3) — jejich poslední věty („Možná už nějaké máš.“ · „Co právě teď vidíš jasněji…“) jsou rétorický konec čtení, ne pravidlo ani
-sféra. Zůstává jen jako jeden z možných konců.
+Smazaný kandidát S4 a „cíl runy“ z konce čtení — viz Metoda, past 1 (owner 2026-12-04: „je na smazání“).
 
 ## 5. Cíl — co si má člověk odnést
-⛔ Nerozhodnuto. Viz poznámka výš; cíl runy určí owner.
+Nerozhodnuto; cíl runy určí owner.
 
 ## 6. Stín — do detailu (každý s mechanikou, aby šel do obrazu)
 1. **Světlo, které bolí** (kánon) — ukáže, co bychom raději neviděli; mechanika V5: zpátky to nejde.
@@ -98,6 +94,40 @@ vlastních slov · co úhel chce a obraz nemá, model vyrobí · co stojí v zad
 **Doporučení:** A + C dohromady na Kenazu — obraz se nemění, přibude jen zdroj pro věty 2–4. Nejmenší zásah, který jde měřit proti dnešním
 čtením (vady VD31 opakování, VD29 co si čtenář odnese). B až potom, pokud A + C nestačí. Čtení k testu píšu v session produkční cestou;
 API jen s ownerovým ano (malý pilot).
+
+## Skládačka — co z ní máme a co chybí (owner 2026-12-04: „co nám chybí k tomu, abychom tohle puzzle mohli začít dávat dohromady?“)
+Pořadí dílků: **jádro → vrstvy → zárodek slov (pevné místo + proměnná) → jeviště → událost (z napětí nebo stínu) → role seekera → obraz**;
+sféra je jméno pro děj, který obraz mezi vrstvami nese.
+| dílek | stav u Kenazu |
+|---|---|
+| jádra | 7 návrhů (světlo + J1–J6) — chybí ownerův výběr |
+| vrstvy | jen pro světlo (V1–V7); pro J1–J6 chybí, a chybí sloučení: táž síla v několika jádrech (např. „něco skrytého uvnitř“ je ve světle, ve vředu i v materiálu) má být jedna vrstva |
+| zárodky slov s proměnnou | chybí tabulka; první příklad od ownera: bota + kámen / písek / tříska |
+| jeviště × zárodek | chybí tabulka, která jeviště který zárodek přirozeně má (výšlap: bota + kámen, stezka + mlha; pláž: oheň + naplavené dřevo) |
+| událost | ze stínů a napětí (oddíl 6) — u nových jader chybí |
+| počet a jména sfér | **vyplynou z toho**: sféra = děj mezi vrstvami, takže víc vrstev → víc možných dějů; zůstanou jen ty, které owner vezme. Jména se mění z kategorií („Odhalení“) na děj („bolest ukáže místo“). |
+**Ukázka složení (návrh, neověřeno):** jádro J5 → vrstvy „drobné uvnitř“ · „bolest ukáže místo“ · „vyndat a ulevit“ → zárodek bota + [kámen]
+→ jeviště výšlap → událost: zastavit se → *„Halfway up the slope you stop and shake out the pebble that felt like a boulder.“*
+
+## Metoda — jak jsem na to přišel (pro ostatní runy; owner 2026-12-04: „nezapomeň zapsat, jak jsi na to přišel“)
+Owner: první náčrt, ne konečná podoba (*„neber to, že takhle to bude“*); jeviště a vrstvy *„mohla by to být cesta“*. Navazuje na
+`docs/postup-obraz.md` (oddíl 5) a systém V4 (`docs/eval/2026-11-26-v4-sfery/system-obrazu.md`); tohle je krok PŘED nimi — odkud vrstvy.
+1. **Zjisti, odkud je popis runy.** Popisy v `RUNAR_POPISY_RUN.md` vznikly 2026-09-22 jako čtení modelu (*„Udělej mi čtení runy <X>…“*).
+   Jádro z nich vytažené mluví jako to čtení — a obrazy pak taky.
+2. **Jádro jednou větou se slovesem** (co se děje, ne čím runa „je“). Zeptej se: stojí celé na jednom symbolu (u Kenazu světlo a oheň)?
+3. **Hledej jiná jádra z jiných zdrojů**, každý zdroj zvlášť: runové básně (staroanglická · norská · islandská — často si odporují: *cēn*
+   pochodeň × *kaun* vřed), slovo jména v islandštině (`is-vazba.py <slovo>` — BÍN dá významy a vazby: *kenna* = poznat · učit · cítit bolest),
+   ownerův popis bez symbolu (tvořivost bez ohně). Historie je zdroj, ne mez — owner: *„je to historie, ale můžeme ho upravit na moderní
+   význam“* (vřed → kámen v botě). Spojení slova se jménem runy, které doložené není, označ.
+4. **Vrstvy = síly z jader**, každá s mechanikou zvenku (fyzika, psychologie — zdroje s autorem, ne blogy), slovesy a víc podobami než symbol.
+5. **Stíny z mechaniky** (co se stane, když síla chybí, je jí moc, nebo míří jinam) — každý s dějem, aby šel do obrazu.
+6. **Zárodky slov s proměnnou** — owner 2026-12-04: *„když takhle najdeme slova jako bolest v botě, tak už je to kousek k tomu tam přidat
+   kámen, písek … objekt v botě se může měnit. což může platit pro spoustu dalších jevišť.“* Zárodek = pevné místo + proměnný předmět
+   (bota + kámen / písek / tříska); proměnná dává pestrost bez nového obrazu.
+7. **Jeviště** z pěti domén, kde zárodek přirozeně je.
+**Pasti (stalo se u Kenazu):** (1) z rétorického konce čtení jsem udělal sféru S4 a „cíl runy“ — věta z konce čtení není pravidlo;
+(2) soudce, který hádá runu z popisů, táhne k symbolu (máslo, těsto, vosk padly na Uruz, protože v nich není oheň) — závěr „tvoření je
+Kenaz jen se světlem“ je proto stažený; (3) jedno jádro = všechny vrstvy i stíny na jednom symbolu.
 
 ## 9. Hranice
 Historie run (oddíl 1) je zdroj nápadů, ne kánon; stín „vřed“ neschválený. Psychologické a fyzikální mechanismy jsou doložené obecně, ne
