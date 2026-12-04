@@ -14196,3 +14196,19 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Proto je od 8a0296d mapa v `_SDILENE` (`hooks/pre-commit.py`): zápis jen přes `commit_vlastni`, Edit ji zastaví.
 - **Nosič:** scripts/verify_nosice.js, hooks/pre-commit.py
 - Affected doc(s): žádný — mapa a paměti jsou samy změnou.
+
+## 2026-12-04 (1) — Čtení se sférou bez otázky runy z Kolekce v konci (v5.36); rozklad čtení ca12831e po větách
+
+- **Rozhodl:** owner 2026-12-04 (stížnost) *„závěrečná je úplně špatně. Jako z předtím“* + (pokyn) *„Chci to rozložit na prvočinitele,
+  jak přesně každá věta vznikla“* — hlášení 4f2fb126 ke čtení ca12831e (Kenaz, obraz mokrého polena, sféra S3). Opravu a její tvar
+  rozhodl CODE-tune; o větě 2 a 3 (*„druhá věta pro sféry má mít jiný charakter. 3 věta je taková obyčejná“*) rozhodne owner.
+- **Co:** do konce čtení šla i u obrazu se sférou otázka runy z Kolekce; u Kenazu je to obsah sféry S1 („what do you see more clearly“)
+  a sol z ní poskládal začátek poslední věty i u S3. Od v5.36 konec čtení se sférou řídí jen věta sféry (`_konecSferou` v
+  `v2/runar-character.js`), otázka runy zůstává jen čtením bez sféry. Pořadí losů beze změny.
+- **Ověřeno:** rekonstrukce zadání serverovým balíkem v5.35 (seed se stejnými losy jako `prompt_draws` v DB) ukázala otázku S1 v konci;
+  v5.36 ji nemá. ㉶ oddíl 6: 0 z 216 zadání se sférou nese otázku runy, s vrácenou chybou 146 z 216 (obrácená páka).
+- **Rozklad po větách:** `docs/eval/2026-12-04-rozklad-ca12831e/README.md` — věta 1 obraz + úhel, věta 2 essence line + focus doslova
+  (o sféře neví), věta 3 pravidlo „second picture… one step on“ + délka, věta 4 tvar konce + otázka S1 + věta S3, ✦ myšlenka S3.
+  Nález (rozbor zadání, n = 1, neměřeno): důvod „proč to stojí za to“ jde jen do ✦, věta 2 ho dostat nesmí.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 6, smoke ㉶)
+- Affected doc(s): nový rozklad v docs/eval (tento commit); kód je změnou sám.
