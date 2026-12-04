@@ -289,7 +289,7 @@ Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Z
   runu smí pojmenovat bez čísla; den bez tahu = tečka (prázdná runa je runa). Míří na člověka a musí být originální. Kolo 1 (sol, 4 texty):
   začátek 4/4 stejný, pojistka „though…“ 4/4, výčet run. **Kolo 2 až později** (owner *„kolo pustíme později“*): do vstupu **texty run dne,
   které člověk ten týden dostal** (owner *„zkusíme to“*), bez jmen dnů, los začátku.
-- [ ] **Upozornění na runu dne — Android teď, iPhone později** (owner 2026-11-17: *„ok udělej pro android, apple backlog“*). Ranní
+- [x] ✅ *(Android a počítač 2026-11-18, ee9b779; odškrtnuto 2026-12-04 — iPhone a „chodí jen s appkou v pozadí“ zůstávají v položce 5b0c7375 níž)* **Upozornění na runu dne — Android teď, iPhone později** (owner 2026-11-17: *„ok udělej pro android, apple backlog“*). Ranní
   zpráva „Rúnar má pro tebe runu dne“, klepnutí otevře appku na runě dne; zapíná ji člověk sám, tón Huginna, žádné výčitky. Stavba:
   povolení a odběr v appce (service worker `push`), tabulka odběrů, ranní odeslání ze serveru (plánovaná edge funkce, záznam v `BEHY`).
   *(CODE-tune 2026-11-18)* Android a počítač postaveny — DECISIONS 2026-11-18 (1). **Zbývá iPhone:** jen appka přidaná na plochu
@@ -306,7 +306,7 @@ Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Z
   Ask stojí $0,003 EN / $0,006 IS (132 Asků, 128 adminových), marže kreditu −0,2 až −0,5 p. b.; Ask je ale jedna ze tří výhod předplatného.
   Konkurence: 8 z 9 appek jedno předplatné, otázky po kusech Co-Star a Trusted Tarot; ceny kategorie $7–15/měs proti našim ~$28/~$40.
   Data o tom, zda lidé chtějí víc kredity, nejsou. Pozor: v App Store je „Runar: AI Chat & Runes“ (jiný vývojář).
-- [ ] **Rozbor jména nezná dvě jména** (hlášení 7ba9af13, Sigrún 2026-11-17: *„Sigrún er norrænt nafn, sigur og rún“*). V profilu
+- [x] ✅ *(2026-11-17, 7cd60db: rozhoduje první severské z více jmen — `_nameLookup` v `v2/runar-tree.js`; odškrtnuto 2026-12-04)* **Rozbor jména nezná dvě jména** (hlášení 7ba9af13, Sigrún 2026-11-17: *„Sigrún er norrænt nafn, sigur og rún“*). V profilu
   `Sigrún Björg`; `_nameLookup` (`v2/runar-tree.js`) hledá celý řetězec → nenajde → hotová věta „Rúnar sér enga norræna rót…“, přestože
   `Sigrún` v `runar-names.js` je (`norse: true`). Islandská dvě jména jsou běžná. **Čeká na ownera:** rozebrat první severské jméno
   z dvojice, nebo obě? `Björg` v seznamu není — kořen by musel dodat Cowork se zdrojem (§23).
