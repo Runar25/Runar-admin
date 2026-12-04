@@ -287,3 +287,18 @@ pořád opakuje“*. **Ponožky (8.8) neplatí.** Poučení: paměť `ownerovo-s
 | cena vidět na místě | *A walker gives the stranger the bunk by the chimney and lies down by the door.* |
 | S3: co patří oběma, vznikne mezi nimi | *Snowed in, two strangers empty their packs onto one table.* |
 Body 4 a 7 chata dát nemůže: cizí lidé v horské chatě nejsou vztah ani místo, které zná každý. To je hranice jeviště, ne vada skic.
+
+### 8.10 Owner k 8.9 (2026-12-04) — obraz není cíl, cílem je průběh čtení
+- **Sušenka:** jde hlavně o to, že dítě dává něco, co má samo rádo — gesto, chce se podělit. Slova a místo podmínkou nejsou (body 6 a 7
+  v 8.9 neplatí; stačí sedět u stolu).
+- **Lavice:** „dělá, co se od něj čeká“ není přesné — je to pořád hezké gesto (u dítěte roztomilé, učí se dobrým mravům). Setkání cizích
+  v chatě bývá zajímavá chvíle (můžou sdílet, co se jim stalo po cestě). Že někdo pomoc **nabídne**, je důležité říct — pomoc není
+  automatická.
+- **Skici v 8.9 neplatí:** zase „walker“ a „stranger“, lab skáče z extrému do extrému; žádný z obrazů ownera neoslovil.
+- **Směr:** čtení má mít zajímavý průběh. Obraz nebude vždy úžasný, zbytek být může — a úžasný obraz neznamená úžasné čtení. Jde o to,
+  jaké vstupy model dostane: dnes essence a angle, a ty model přenáší do čtení. Odkud která věta přichází, už víme z produkčních čtení a
+  hlášení — rozklad [../2026-12-04-rozklad-ca12831e/README.md](../2026-12-04-rozklad-ca12831e/README.md): věta 1 = obraz + úhel, věta 2 =
+  essence + focus doslova (o sféře neví), věta 3 = pravidlo „druhý obraz o krok dál“ + délka, věta 4 = tvar konce + věta sféry, ✦ = myšlenka sféry.
+- **Důsledek pro průchod:** další krok není nový obraz, ale rozklad naopak — pro ukázková čtení chaty (oddíl 4, 8.6) určit u každé věty,
+  ze kterého vstupu by vznikla a co v tom vstupu musí stát. Věta 3 (třecí bod z jiné věci ve scéně) dnes žádný vstup nemá: pravidlo
+  „druhý obraz o krok dál“ dá jen pokračování obrazu.
