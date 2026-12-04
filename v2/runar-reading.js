@@ -150,6 +150,8 @@ function _slozeniCteni() {
     var obr = String(d.image).slice(0, 40), sf = RUNE_IMAGES.filter(function (x) { return x[11] && (x[2].slice(0, 40) === obr || x[3].slice(0, 40) === obr); })[0];
     if (sf) out.push('sphere: ' + sf[11] + ' (' + sf[5] + ')');
   }
+  // 2026-12-04: plán vět podle sféry (SFERY_VETY) — owner musí vědět, co testuje
+  if (d.vety) out.push('sentence plan: sphere ' + d.vety + ' (' + d.vety_runa + ') · no angle · sentences 2–4 from the sphere sources · thought source: Collection');
   // P22 2026-12-02: co sféra v tomhle čtení řídila (SFERY_RUN) — úhel z její sady, věta konce, zdroj ✦
   var sfR = d.sfera && typeof SFERY_RUN !== 'undefined' && SFERY_RUN[d.sfera_runa] && SFERY_RUN[d.sfera_runa][d.sfera];
   if (sfR) out.push('sphere steering: angle from the ' + d.sfera + ' set · ending line: ' + sfR.konec[isIs ? 'is' : 'en']

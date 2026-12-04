@@ -14228,3 +14228,23 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   shodí (protipříklad). Kontroly ㉟ a aspekt↔klíč pouštějí štítek A–Z vedle S1–S9.
 - **Nosič:** scripts/verify_image_pin.js (oddíl 6), scripts/protipriklady.py
 - Affected doc(s): žádný — data obrazů vlastní lab CODE-read, kód je změnou sám.
+
+## 2026-12-04 (3) — Kenaz sféry A–H: věty 1–4 ze zdrojů sféry, jen angličtina, test v produkci (v5.39)
+
+- **Rozhodl:** owner 2026-12-04 20:56 (rozhodnutí) *„1. zkusime to. 2. ano“* na otázky CODE-read *„Dává ti smysl, co by model dostal u
+  jednotlivých vět?“* a *„Mám to předat Tune k nasazení na test, jen v angličtině?“* (přepis session CODE-read, ověřeno
+  `najdi_v_konverzacich.js`). Zapojení do kódu podle předání CODE-read (proti 9d31ed4); co neřekla, rozhodl CODE-tune (níž).
+- **Co:** u obrazu Kenazu se štítkem A, B, D, E, G nebo H a jen v EN: bez úhlu; za obrazem *„Open with this picture in your own words, adding
+  nothing that is not in it.“* místo věty o vlastním vidění; věta 2 ze ZDROJE 2 sféry místo rámce esence (jméno runy v ní); nová věta 3 ze
+  ZDROJE 3 (kus SENTENCE-3, kostra K2); konec otázkou z NAPĚTÍ sféry místo losovaného tvaru konce i otázky runy. Z pravidel obrazu pro tyto
+  obrazy ven věta *„A second picture … one step on“* (oddělit šla). Zůstává NO COLD READING, jméno pozdě, délka, focus, ✦ z Kolekce.
+  Data jedna tabulka `SFERY_VETY` + `SFERY_VETY_POKYN`, jedna cesta `_vetyPlan` (`v2/runar-character.js`); zdroje doslova z
+  `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 3. prompt_draws nese `vety`, READING COMPOSITION řádek „sentence plan: sphere X“.
+  IS čtení téhož obrazu beze změny. Rozhodl CODE-tune: zdroj končí tečkou, tak za uvozovkami už druhá ne (tvar jako zdroj ✦).
+- **Ověřeno:** zadání produkční cestou (serverový balík) pro 6 obrazů × 6 EN: každý pokyn plánu doslova 1×, bez úhlu, rámce esence,
+  losovaného konce, otázky runy a věty o druhém obrazu, ✦ z Kolekce, draws nese vety i celý obraz; IS téhož obrazu, obraz S3 a Fehu bez plánu
+  (㉶ oddíl 7). Obrácená páka: plán vždy null · plán i pro IS · úhel u plánu ponechán → každá FAIL. Registr ㉜ dostal pooly věty konce sfér
+  (SFERY_RUN — do dneška slepé místo) a plánu vět: 25 nových řádků prošlo vedle zákazů, zaregistrováno (402). Islandsky zatím nic (§2: zdroje
+  se napíšou islandsky po testu).
+- **Nosič:** scripts/verify_image_pin.js (oddíl 7), scripts/verify_prompt_rules_registry.js
+- Affected doc(s): kostra (kus SENTENCE-3, commit 06beae7); návrh vlastní lab CODE-read, kód je změnou sám.
