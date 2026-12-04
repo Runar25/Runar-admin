@@ -106,7 +106,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
 {
   const SF = vm.runInContext('SFERY_RUN', S), K = runa('Kenaz'), UI = vm.runInContext('UI_TEXT', S);
   const ANG = { en: vm.runInContext('READING_ANGLES', S), is: vm.runInContext('READING_ANGLES_IS', S) };
-  const sfRady = IM.filter((r) => r[0] === 'Kenaz' && r[11] && !S._imgVypnuto(r));
+  const sfRady = IM.filter((r) => r[0] === 'Kenaz' && r[11] && SF.Kenaz[r[11]] && !S._imgVypnuto(r));   // řízené sféry (SFERY_RUN)
   let uhel = 0, konec = 0, mysl = 0, draws = 0, n = 0, otRuny = 0;
   const uhlyVidene = {};
   for (const row of sfRady) {
@@ -141,6 +141,23 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   // 2026-12-03: spready ✦ nemají vůbec (hlášení 1df15b4c, DECISIONS 2026-12-03 (2)) — Norny tu hlídají jen to, že sféra spread neřídí.
   rekni(!dF.sfera && zadnaVeta(pF) && !dN.sfera && zadnaVeta(pN) && pN.indexOf('✦') === -1,
     'bez sféry beze změny: Fehu single i Kenaz ve spreadu (Norny, bez ✦) bez věty sféry');
+  // 2026-12-04 (V4 skládačka, owner „1. ano“): obraz se štítkem, který SFERY_RUN nezná (A–Z), jede bez řízení — žádná věta ani ✦ sféry,
+  //   prompt_draws bez sfera, slovo významu z řádku v zadání — a štítek najde READING COMPOSITION (stejný dotaz jako _slozeniCteni
+  //   v runar-reading.js: řádek RUNE_IMAGES podle prvních 40 znaků obrazu z prompt_draws). Mutace 2026-12-04: _sfera s náhradou neznámého štítku za S1 → FAIL
+  //   (štítek přidaný do SFERY_RUN je legitimní změna — obraz pak přejde do řízených výš).
+  const volne = IM.filter((r) => r[0] === 'Kenaz' && r[11] && !SF.Kenaz[r[11]] && !S._imgVypnuto(r));
+  let vVada = 0, vN = 0;
+  for (const row of volne) for (const L of ['en', 'is']) for (let i = 0; i < 4; i++) {
+    vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
+    const p = S.buildReadingPrompt(u(''), K, L, []) + S._promptKonec('SINGLE', [K], L, true);
+    const d = S._promptDraws(p, L) || {};
+    vN++;
+    const obr = String(d.image || '').slice(0, 40);
+    const sl = IM.filter((x) => x[11] && (x[2].slice(0, 40) === obr || x[3].slice(0, 40) === obr))[0];
+    const vetaSfery = Object.keys(SF.Kenaz).some((k) => p.indexOf(SF.Kenaz[k].konec[L]) !== -1 || (SF.Kenaz[k].mysl && p.indexOf(SF.Kenaz[k].mysl[L]) !== -1));
+    if (d.sfera || d.sfera_mysl || vetaSfery || p.indexOf(L === 'is' ? row[4] : row[5]) === -1 || !sl || sl[11] !== row[11]) vVada++;
+  }
+  rekni(volne.length >= 1 && !vVada, 'sféra bez řízení (štítek mimo SFERY_RUN): ' + volne.length + ' obrazů × EN/IS, ' + vN + ' zadání — bez věty a ✦ sféry, slovo významu v zadání, štítek v READING COMPOSITION');
   vm.runInContext('IMG_PIN = null;', S);
 }
 

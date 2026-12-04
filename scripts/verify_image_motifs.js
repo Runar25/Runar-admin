@@ -39,7 +39,7 @@ for (const row of IMGS) {
     && (row[8] === '' || row[8] === 'jadro') && (row[9] === '' || row[9] === 'postava');
   // 2026-12-01 (P22): radek se SFEROU ma 12 sloupcu — [11] = 'S1'|'S2'|'S3' (stitek pro admina, prompt ho necte), [10] oblasti smi byt '',
   // [7]–[9] jako u 11 sloupcu. Bez teto vetve shodilo pravidlo o tvaru 10 radku Kenaz.
-  const ok12 = row.length === 12 && /^S[1-9]$/.test(String(row[11])) && typeof row[10] === 'string' && typeof row[7] === 'string'
+  const ok12 = row.length === 12 && /^(S[1-9]|[A-Z])$/.test(String(row[11])) && typeof row[10] === 'string' && typeof row[7] === 'string'
     && (row[8] === '' || row[8] === 'jadro') && (row[9] === '' || row[9] === 'postava');
   if (!ok9 && !ok10 && !ok11 && !ok12 && (row.length < 7 || row.length > 8 || (row.length === 8 && !(typeof row[7] === 'string' && row[7])))) {
     fail++; console.log('FAIL  vadny radek (' + row[0] + '): ' + row.length + ' sloupcu / prazdny motiv');

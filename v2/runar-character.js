@@ -361,7 +361,8 @@ var RUNE_IMG_SEASONS = {
 // tyz pojmenovany motiv neprijde dvakrat po sobe. Hlida smoke ㉟ (verify_image_motifs).
 // 11. sloupec (volitelny, 2026-10-03): OBLASTI — kody IMG_OBLAST_KODY, do kterych oblasti scena SAMA patri (prodej, dilna,
 // rodinny stul, dva lide…). Bez znacky = obraz bez vlastni oblasti, sedi kamkoli. Vybira _imgPodleOblasti, hlida smoke ㉲.
-// 12. sloupec (volitelny, 2026-12-01, P22): SFERA — stitek 'S1'|'S2'|'S3' u obrazu, ktery owner testuje jako sferu runy
+// 12. sloupec (volitelny, 2026-12-01, P22): SFERA — stitek 'S1'|'S2'|'S3' (ridi uhel, konec a ✦ pres SFERY_RUN) nebo 'A'–'Z'
+// (2026-12-04: pracovni stitek nove sfery z V4, SFERY_RUN ho nezna → obraz jede bez rizeni) u obrazu, ktery owner testuje jako sferu runy
 // (docs/eval/2026-12-01-kenaz-sfery/README.md). Prompt ho necte; vidi ho jen admin ve volbe obrazu a v READING COMPOSITION
 // (owner: „musim ale vedet, co testuju … to stejne plati v reportu“).
 // chleba z obrazu, nasel owner okem — prumery ji nevidely) — soudce 3 hlasy
@@ -696,6 +697,16 @@ var RUNE_IMAGES = [
   ['Kenaz', 'any', 'Þegar þú setur fram besta bollann handa gesti sérðu sprungu við kertaljósið.', 'Setting out the best cup for a guest, you see the crack by candlelight.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', '', 'S1'],
   ['Kenaz', 'any', 'Viðarkubburinn sem þú bætir á eldinn er enn blautur og eldurinn hvæsir og rýkur áður en kviknar í honum.', 'The log you add is still wet, and the fire hisses and smokes before it catches.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
   ['Kenaz', 'any', 'Línan sem þú dregur alltaf skakkt verður loksins rétt seint um kvöld við lampann.', 'The line you keep drawing wrong comes right at last, late at night by the lamp.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],   // P22 2026-12-03: S2 s událostí (-ud)
+  // V4 skládačka 2026-12-04 (CODE-read docs/eval/2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md, owner „1. ano“): sféry A–H jsou
+  // pracovní štítky nových sfér, které SFERY_RUN nezná → obraz jede bez řízení úhlu, konce a ✦ (jako obraz bez sféry); štítek vidí admin
+  // ve volbě obrazu a v READING COMPOSITION. F (oheň potřebuje potravu) = dnešní S3 se stejným slovem významu → pod S3, s řízením.
+  ['Kenaz', 'any', 'Á leiðinni upp hlíðina fer sandur í skónum að ráða hverju skrefi.', 'On the way up the slope, the sand in your boot starts deciding every step.', 'það sem lítill hlutur sýnir', 'what a small thing shows', 'E', '', '', '', '', 'A'],
+  ['Kenaz', 'any', 'Á toppnum hristirðu úr skónum sandkorn sem virtist vera steinn.', 'At the top you shake out a grain of sand that felt like a stone.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'B'],
+  ['Kenaz', 'any', 'Af toppnum sérðu að leiðin sem þú forðaðist var sú stysta allan tímann.', 'From the summit you see the path you avoided was the shortest all along.', 'það sem ekki verður aftur tekið', 'what cannot be taken back', 'E', '', '', '', '', 'D'],
+  ['Kenaz', 'any', 'Þegar þú tálgar skeið við eldavélina lendirðu á kvisti og skaftið verður að sveigja fram hjá honum.', 'Carving a spoon by the stove, you hit a knot, and the handle must curve around it.', 'það sem efniviðurinn leyfir', 'what the material allows', 'D', '', '', '', '', 'E'],
+  ['Kenaz', 'any', 'Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö.', 'On the beach the driftwood runs out, and soon the fire lights only the two of you.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3'],   // skládačka F
+  ['Kenaz', 'any', 'Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast.', 'When the fire on the beach catches, the others come one by one to sit.', 'eldurinn sem safnar fólki saman', 'the fire that gathers people', 'E', '', '', '', '', 'G'],
+  ['Kenaz', 'any', 'Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu.', 'In church on Christmas Eve, a draught takes her candle, and you relight it from yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'H'],
   ['Gebo', 'any', 'Þú lánar nágrannanum kerruna þína, og um haustið liggur lambalæri á tröppunum hjá þér.', 'You lend the neighbour your trailer, and in the autumn a leg of lamb turns up on your step.', 'að gefa og þiggja', 'giving and receiving', 'D'],
   ['Gebo', 'cold', 'Eftir óveðrið moka nágrannarnir frá dyrunum hvor hjá öðrum, fyrst á einum bænum og svo á hinum.', 'After the storm the neighbours dig out each other\'s doors, first one house, then the other.', 'félagsskapur', 'companionship', 'P'],
   ['Isa', 'cold', 'Báturinn situr fastur í ísnum í höfninni, en úti á firðinum er enginn ís.', 'The boat lies frozen in at the harbour, and the fjord beyond it is open water.', 'hlé', 'pause', 'E'],

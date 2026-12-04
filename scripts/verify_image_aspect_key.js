@@ -47,7 +47,8 @@ for (const row of IMGS) {
   // 2026-12-01 (P22, owner „udělej mi to na Kenaz a já ho budu testovat na produkci“): řádek se sférou (index 11 'S1'|'S2'|'S3')
   // nese jako focus slovo SFÉRY, které v k není — právě to se testuje (docs/eval/2026-12-01-kenaz-sfery/README.md). Výjimka platí
   // jen pro takový řádek a vypisuje se žlutě; po vyhodnocení P22 se buď slova sfér stanou klíčem runy, nebo štítek i výjimka odejdou.
-  if (/^S[1-9]$/.test(String(row[11] || ''))) { sfery.push(row[0] + ' ' + row[11] + ': „' + aEN + '“ / „' + aIS + '“'); continue; }
+  if (/^(S[1-9]|[A-Z])$/.test(String(row[11] || '')))   // 2026-12-04: i pracovní štítek A–Z (V4 skládačka)
+  { sfery.push(row[0] + ' ' + row[11] + ': „' + aEN + '“ / „' + aIS + '“'); continue; }
   const altEN = aEN.split('|').map((x) => x.trim()), altIS = aIS.split('|').map((x) => x.trim());
   if (altEN.length !== altIS.length) { neparove.push(r.n + ': EN ' + altEN.length + ' × IS ' + altIS.length + ' („' + aEN + '“ / „' + aIS + '“)'); continue; }
   altEN.forEach((a) => { if (!a || !polozky(r.k).includes(a.toLowerCase())) chybiEN.push(r.n + ': „' + a + '" není v k'); });
