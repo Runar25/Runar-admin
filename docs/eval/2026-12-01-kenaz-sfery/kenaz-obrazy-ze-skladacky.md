@@ -151,6 +151,11 @@ feeding* / *eldur sem þarf næringu* · G *the fire that gathers people* / *eld
 | ostatní přijdou | G | v ději | When the fire on the beach catches, the others come one by one to sit. | Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast. |
 | svíčka v kostele | H | v ději | In church on Christmas Eve, a draught takes her candle, and you relight it from yours. | Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu. |
 
+## Sezóna a svátek (owner 2026-12-04)
+*„pravda, že je to dobrý obraz kolem Vánoc. přes rok by to mělo být něco jiného. dříve jsme sezónu řešili, ale moc úzkostlivě, jelikož třeba Isa
+ji spíš potřebuje. ale svátek by se dal, když tak, vyměnit.“* → svíčka v kostele jen v zimě (předáno CODE-tune: sezóna 'cold'); pro zbytek roku
+se dá týž děj („předat a neubude“) postavit na jiné příležitosti — návrhy až po testu.
+
 ## Hranice
 Návrh; slepý soudce ani čtení zatím ne. Korpus u slov a spojení, Greynir u celých vět; spojení s 0 v korpusu tu nejsou. Islandská pravdivost
 scén (naplavené dřevo, slunovrat, chata s kamny) je obecně známá, ne ověřená zdrojem.
