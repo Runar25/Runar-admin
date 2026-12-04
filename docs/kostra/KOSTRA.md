@@ -58,7 +58,7 @@ Pokusy na této části: P01 (přijato) · P02 (poučení) · P03 (odloženo) ·
 **V kódu od:** 2026-05-15 (nejstarší kus části)  
 **Práce:** co obraz ukazuje o runě — tak, aby to neslo její význam (smí se dotýkat i jiné runy — DECISIONS 2026-11-28 (1))  
 **Co má v člověku vyvolat:** člověk pochopí, co runa je, bez slovníku (owner: owner 2026-10-30 („chybí vysvětlení, čím runa sama je“))  
-**Z čeho vzniká:** V6 slovo významu, V9 sloveso esence · kusy zadání: RUNE-MEANING (od 2026-05-15), ESSENCE (od 2026-07-14)
+**Z čeho vzniká:** V6 slovo významu, V9 sloveso esence · kusy zadání: RUNE-MEANING (od 2026-05-15), ESSENCE (od 2026-07-14), SENTENCE-3 (od 2026-12-04)
 
 Varianty:
 - **K2-A** esenční řádek s definicí: „<Runa> <sloveso z losu> …“ — člověk se dozví, co runa je · produkce
