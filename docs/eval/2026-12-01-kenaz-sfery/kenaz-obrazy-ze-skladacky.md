@@ -94,6 +94,27 @@ Sféru soudce určil u všech osmi. **Shoda s ownerem:** svíčka souseda slabá
 **Rozpor:** lžíci soudce dal „silný“, owner „nedává smysl“ — soudce sám píše, že „different spoon“ je nutné luštit; vkus má owner (systém V4, P3).
 Hranice: jeden soudce, model.
 
+## Proč je lžíce nesrozumitelná a co chybí svíčce (owner 2026-12-04: „nevidím žádný obraz … proč to může být tak nesrozumitelné?“)
+**Lžíce** — *„By the stove, the knife finds a different spoon in the wood than you planned.“*
+1. **Koná nástroj, ne člověk:** podmětem je nůž; člověk z věty zmizel, takže není koho sledovat.
+2. **Sloveso je metafora:** nůž nic „nenajde“ — „finds“ je myšlenka (tvar je ukrytý v materiálu, J6a), ne pohyb, který jde vidět.
+3. **Věc, která ještě neexistuje:** „a different spoon“ je tvar, který ve dřevě teprve je — čtenář nemá na co se dívat.
+4. **Neviditelný plán:** „than you planned“ je obsah hlavy; rozdíl mezi plánem a výsledkem kamera nenatočí.
+5. **Odborná zkušenost:** kdo nikdy nevyřezával, neví, že dřevo nůž stáčí (suk, léta).
+**Příčina:** napsal jsem do věty význam vrstvy („tvar je uvnitř materiálu“) místo fyzického děje, který ten význam ukáže. Model u takových
+obrazů nejvíc přidává (systém V4 oddíl 8: „obrazy, které jsou spíš myšlenka než scéna“).
+**Jak by vypadal viditelně (návrh, neověřeno):** *„Carving a spoon by the stove, you hit a hard knot and the handle has to curve around it.“*
+— suk (co bylo skryté uvnitř) · rukojeť se musí stočit (tvar jiný, než jsi chtěl, a vidět ho).
+**Svíčka souseda** — owner: vidí ji a chápe, chybí kde a proč. „Darkest night of the year“ je náladové slovo, ne důvod: nevíme, kde stojíte,
+proč soused světlo nemá a co by se stalo bez něj.
+**Návrh s místem a důvodem (neověřeno):** *„On Christmas Eve in the churchyard, the wind takes her candle, and you light it again from yours.“*
+— kde: hřbitov na Štědrý den (na Islandu se tam zapalují svíčky na hrobech — korpus „kerti á leiði“ 33, „kirkjugarðinn á aðfangadag“ 19) ·
+proč: vítr sfoukl · cena: světlo pro mrtvého blízkého · děj: předat a neubude.
+
+## Owner k silným obrazům (2026-12-04)
+*„jsou silné. i zrno jako kámen. z vrcholu.. ale to jsou také obrazy, které se líbí mně, ale někdo jiný třeba bude chtít jiné.“* → silné:
+písek do svahu, dva u ohně, zrno jako kámen, z vrcholu; a pro banku: k jedné sféře víc obrazů z různých jevišť, protože vkus se liší.
+
 ## Hranice
 Návrh; slepý soudce ani čtení zatím ne. Korpus u slov a spojení, Greynir u celých vět; spojení s 0 v korpusu tu nejsou. Islandská pravdivost
 scén (naplavené dřevo, slunovrat, chata s kamny) je obecně známá, ne ověřená zdrojem.

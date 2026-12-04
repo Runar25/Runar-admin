@@ -132,7 +132,7 @@ Owner: první náčrt, ne konečná podoba (*„neber to, že takhle to bude“*
 7. **Jeviště** z pěti domén, kde zárodek přirozeně je.
 **Pasti (stalo se u Kenazu):** (1) z rétorického konce čtení jsem udělal sféru S4 a „cíl runy“ — věta z konce čtení není pravidlo;
 (2) soudce, který hádá runu z popisů, táhne k symbolu (máslo, těsto, vosk padly na Uruz, protože v nich není oheň) — závěr „tvoření je
-Kenaz jen se světlem“ je proto stažený; (3) jedno jádro = všechny vrstvy i stíny na jednom symbolu.
+Kenaz jen se světlem“ je proto stažený; (3) jedno jádro = všechny vrstvy i stíny na jednom symbolu. (4) **význam vrstvy napsaný místo děje** — lžíce „the knife finds a different spoon“: koná nástroj, sloveso je metafora, věc ještě neexistuje; owner „nevidím žádný obraz“. Zkouška: dá se to natočit kamerou — kdo co dělá s čím a co se viditelně změní?
 
 ## 9. Hranice
 Historie run (oddíl 1) je zdroj nápadů, ne kánon; stín „vřed“ neschválený. Psychologické a fyzikální mechanismy jsou doložené obecně, ne
