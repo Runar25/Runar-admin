@@ -1,5 +1,8 @@
 # Rozklad čtení ca12831e na prvočinitele (Kenaz S3, mokré poleno) — hlášení 4f2fb126
 
+**Otázka:** z čeho přesně vznikla každá věta čtení ca12831e (owner: „rozložit na prvočinitele“)?
+**Výsledek:** věta 4 = vada kódu (opraveno v5.36); věta 2 o sféře neví; věta 3 = pravidlo druhého obrazu + délka (oddíl „Co z toho plyne“).
+
 Vlastní: odkud přišla každá věta jednoho produkčního čtení (v5.35). Zadání níž je **rekonstrukce** serverovým balíkem z commitu
 před 58b8828 (`supabase/functions/_shared/prompt_skladani.mjs`): seed 68 dává přesně tytéž losy jako `prompt_draws` čtení v DB
 (úhel 2, konec open1, essence 1, sloveso 2, focus „fire that needs feeding“, sféra S3, ✦ z S3, bez jména). Model = `SOL_MODEL`;
