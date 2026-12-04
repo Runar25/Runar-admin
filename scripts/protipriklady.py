@@ -147,6 +147,8 @@ PRIPADY = [
  ('chyti', 'verify_image_pin.js', 'v2/runar-reading.js', 'replace', 'IMG_PIN = admin ? _imgPinMapa() : null;', 'IMG_PIN = _imgPinMapa();'),
  # zvolený obraz začne čerpat sáček (pin se uplatňuje dvakrát — `cand = [pin.row]` i `hit = pin.row`; mutace jen `cand` chování nemění)
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'var hit = pin ? pin.row : null;', 'var hit = null;'),
+ # 2026-12-04 (plán vět podle sféry, v5.39): jen EN — plán i pro IS musí spadnout
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', "  if (lang !== 'en' || !drawn || !_imgSfera) return null;", "  if (!drawn || !_imgSfera) return null;"),
  # 2026-12-04 (V4 skládačka): obraz se štítkem mimo SFERY_RUN jede bez řízení — náhrada za S1 musí spadnout
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'SFERY_RUN[p[0]] && SFERY_RUN[p[0]][p[1]]) || null;', 'SFERY_RUN[p[0]] && (SFERY_RUN[p[0]][p[1]] || SFERY_RUN[p[0]].S1)) || null;'),
  ('chyti', 'verify_image_aspect_key.js', 'v2/runar-runes.js', 'replace',
