@@ -37,6 +37,10 @@ na jiném zdroji a otevírá jiná jeviště. Návrhy, ne kánon; výběr je own
 | J4 | **Naučit / předat** — dovednost jde z ruky do ruky a neubude | *kenna* = učit (BÍN); pochodeň se zapaluje od pochodně | otec učí brousit nůž, svíčka zapálená od svíčky, ukázat cestu |
 | J5 | **Cítit, co bolí** — dokud něco bolí, víš, kde to je | *kenna til* = cítit bolest (BÍN) + *kaun* | otlak v botě, studená ruka, která se ohřívá a brní |
 | J6 | **Tvar uvnitř materiálu** — řemeslník vidí, co v kusu je, a jen to vyndá | ownerův popis (tvořivý oheň) bez světla | dřevo, ze kterého vystoupí lžíce; kámen, který se dá rozštípnout po žíle |
+**Owner 2026-12-04 vzal všech šest** (*„J1, J2, J3, J4, J5, J6“*) — jako náčrt k vyzkoušení. K J6 doplnil vlastní čtení: *„funguje J6 také,
+když řemeslník, keramik a další vidí něco v hlavě, mají nápad v hlavě a pak se ho snaží ztvárnit?“* → J6 má dvě podoby: **J6a tvar v materiálu**
+(vidí, co v kusu je, a vyndá to) · **J6b tvar v hlavě** (nápad, který se snaží dostat ven do materiálu; tření = vyjde to jinak než v hlavě).
+J6b sdílí vrstvu „něco uvnitř, co chce ven“ s J2.
 Hranice: J3–J5 stojí na slovníku islandštiny, ne na dokladu, že to runa znamenala — jsou to nápady pro naše kánonické rozhodnutí.
 
 ## 3. Vrstvy — síly Kenazu, každá s mechanikou a podobami (bez prostředí)
@@ -102,12 +106,13 @@ sféra je jméno pro děj, který obraz mezi vrstvami nese.
 |---|---|
 | jádra | 7 návrhů (světlo + J1–J6) — chybí ownerův výběr |
 | vrstvy | jen pro světlo (V1–V7); pro J1–J6 chybí, a chybí sloučení: táž síla v několika jádrech (např. „něco skrytého uvnitř“ je ve světle, ve vředu i v materiálu) má být jedna vrstva |
-| zárodky slov s proměnnou | chybí tabulka; první příklad od ownera: bota + kámen / písek / tříska |
+| zárodky slov s proměnnou | chybí tabulka; první příklad od ownera: bota + kámen / písek / tříska. Owner 2026-12-04: *„zárodky se asi nebudou hodit stejně na všechno … asi bude muset vzniknout tabulka. něco budou možná sdílet i jiné runy.“* → tabulka zárodků jako společná data napříč runami, u každého zárodku, kterým runám a vrstvám slouží |
 | jeviště × zárodek | chybí tabulka, která jeviště který zárodek přirozeně má (výšlap: bota + kámen, stezka + mlha; pláž: oheň + naplavené dřevo) |
 | událost | ze stínů a napětí (oddíl 6) — u nových jader chybí |
 | počet a jména sfér | **vyplynou z toho**: sféra = děj mezi vrstvami, takže víc vrstev → víc možných dějů; zůstanou jen ty, které owner vezme. Jména se mění z kategorií („Odhalení“) na děj („bolest ukáže místo“). |
 **Ukázka složení (návrh, neověřeno):** jádro J5 → vrstvy „drobné uvnitř“ · „bolest ukáže místo“ · „vyndat a ulevit“ → zárodek bota + [kámen]
 → jeviště výšlap → událost: zastavit se → *„Halfway up the slope you stop and shake out the pebble that felt like a boulder.“*
+**Kontrola (2026-12-04, 1 slepý soudce, popisy Kenaz · Thurisaz · Nauthiz · Raidho z RUNAR_POPISY_RUN):** nese hlavně Raidho („halfway up the slope“ = rozběhnutá cesta), pak Thurisaz (zastavení, ostrá drobnost), Kenaz jen slabě („felt like a boulder“ = věc dostane skutečný obrys). Hranice: soudce měl jen dnešní popis Kenazu (světlo), J5 v něm není; hádání runy táhne k symbolu. Co obraz posune ke Kenazu: chvíle poznání skutečné velikosti, ne cesta — např. *„You shake out the boot: what felt like a boulder is a single grain of sand.“* (neověřeno).
 
 ## Metoda — jak jsem na to přišel (pro ostatní runy; owner 2026-12-04: „nezapomeň zapsat, jak jsi na to přišel“)
 Owner: první náčrt, ne konečná podoba (*„neber to, že takhle to bude“*); jeviště a vrstvy *„mohla by to být cesta“*. Navazuje na
