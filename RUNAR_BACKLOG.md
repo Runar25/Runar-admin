@@ -7,6 +7,12 @@
 ---
 
 ## Čtení a islandština — co zbývá (prompt prakticky hotový, owner 2026-10-12)
+- [ ] **Kenaz se sférou: věta 2 o sféře neví, věta 3 jen pokračuje obrazem (hlášení 4f2fb126, čtení ca12831e, S3; CODE-tune 2026-12-04).**
+  Owner: *„druhá věta pro sféry má mít jiný charakter. 3 věta je taková obyčejná“* + *„Ask vysvětlil lépe, proč je dobře živit oheň
+  i mokrým dřevem“*. Rozklad po větách: `docs/eval/2026-12-04-rozklad-ca12831e/README.md`. Věta 2 = essence line stejná pro všechna
+  čtení (sloveso + focus z obrazu doslova); obsah sféry (S3 „co dostane pozornost, může růst“) jde jen do ✦. Věta 3 = pravidlo
+  „second picture… one step on“ + délka 4 věty. Konec (věta 4) opraven v5.36 (DECISIONS 2026-12-04 (1)).
+  → čeká na ownera: pokus P22 „myšlenka sféry ve větě 2 místo ✦“ proti dnešnímu (sol přes API, malý vzorek, slepý soudce)?
 - [ ] **Vady v2 z labu V4 — ověřeno na produkci (předávka Rúnar V4 2026-12-01 proti ef1a11c, owner *„musí být nahlášeno, prověřeno
   a opraveno ve v2 … předej to Tune“*; CODE-tune, `najdi_cteni.js --zdroj produkce --model sol`, `--dle draws.ending`).** Lab měřil pisatele-subagenty, ne sol:
   - [ ] **Hagalaz utěšuje — u solu nezávisle na tvaru konce.** Konec nabídne nadějnou stranu („…or it may still be holding“, „what remains
