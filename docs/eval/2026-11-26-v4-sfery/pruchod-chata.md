@@ -263,3 +263,27 @@ Soudci posuzovali, jestli obraz nese sféru, ne jestli pohne; vzor citu proti n�
 | S2 dospělý přijímá od dítěte | *A soaked stranger looks at a boy's bare feet, then takes his dry socks.* | tatáž chvíle z druhé strany (Gebo chce obě strany v jedné chvíli, 8.3); přijímá a vidí, co to stálo — dítěti se nesplácí |
 | opačně: dospělý → dítě | *A soaked stranger gives his place by the stove to a shivering girl.* | slabé: péče o dítě je povinnost, ne volný dar — ukazuje, proč na směru záleží |
 Kontrola tvaru (postup 3.1): 0 červených; žlutá „osoba si místo zaslouží“ — u Geba jsou obě strany podstata runy, dítě tu nese cenu.
+
+### 8.9 Owner k 8.8: dítě nemůže být všude (2026-12-04)
+Owner: dítě, které chce nabídnout své ponožky cizímu, je zajímavé a roztomilé, ale dospělý by spíš dal deku; lab se pro sušenku nadchl a
+přenesl ji jinam bez porozumění smyslu — *„přesně takhle to dělá náš model Rúnara. volí tu nejjednodušší cestu jak splnit úkol. a pak ho
+pořád opakuje“*. **Ponožky (8.8) neplatí.** Poučení: paměť `ownerovo-slovo-neni-spec` (pochválený obraz ukazuje smysl, ne povrch).
+**Co všechno sušenka nese** (owner: lavici chybí víc než vzácnost, cena a dárce):
+1. vzácnost — poslední kus;
+2. cena je dárcova vlastní touha (sušenku chce sám), ne námaha;
+3. kdo dává — dítě, od kterého to nikdo nečeká;
+4. vztah, který zná každý z obou stran (sourozenci) — čtenář může být kluk i sestra;
+5. nikdo nežádal — dobrovolnost; druhá půlka věty ukáže, co v záběru není;
+6. tichý pohyb bez slov a bez obřadu (posune přes stůl);
+7. místo, které zná každý (kuchyňský stůl);
+8. věc je malá, pro dárce velká.
+**Lavici chybí skoro všechno:** míst může být víc, cena neznámá, dospělý dělá, co se čeká, mezi cizími v horské chatě se pozná málokdo,
+„waves them“ je gesto hostitele a potřeba mokrého člověka žádá sama.
+**Skici z materiálu chaty, každá z jiného zdroje ceny (lab, neověřené, kontrola tvaru 0 červených):**
+| zdroj | obraz |
+|---|---|
+| vlastní stav, bez slov, příjemce spí (nikdo nežádal) | *A shivering walker lays her own blanket over the sleeping stranger.* |
+| vlastní touha, poslední | *The last of the hot tea goes into the stranger's cup, not the walker's.* |
+| cena vidět na místě | *A walker gives the stranger the bunk by the chimney and lies down by the door.* |
+| S3: co patří oběma, vznikne mezi nimi | *Snowed in, two strangers empty their packs onto one table.* |
+Body 4 a 7 chata dát nemůže: cizí lidé v horské chatě nejsou vztah ani místo, které zná každý. To je hranice jeviště, ne vada skic.
