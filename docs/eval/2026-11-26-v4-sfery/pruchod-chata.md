@@ -3,7 +3,7 @@
 **Vlastní jen:** odpověď na ownerovu otázku, jestli sféra musí mít přesně stejný obraz, a průchod jedním obrazem od scény po čtení — co
 s obrazem jde dělat a co musí splnit, aby se z něj dalo udělat čtení. Systém a pojmy: [system-obrazu.md](system-obrazu.md); data obrazu:
 [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json) (G-S1/S2/S3-chata). **Stav:** 🔶 návrh labu k ownerovu posouzení; ukázková čtení
-napsal lab ručně jako cíl, nejsou to výstupy modelu a slepý soudce je zatím neviděl.
+napsal lab ručně jako cíl, nejsou to výstupy modelu. Soudci je viděli 2026-12-04 (oddíl 8).
 
 **Proč (owner 2026-12-03, vlastními slovy):** obraz chaty je celkem dobrý; owner chce na jednom obrazu projít celou cestu, aby bylo jasné,
 co dělat, a nemuselo se pořád hádat. Bouře může být sněhová i déšť — na tom chce ukázat, jak se hledá, co obraz dokáže. Klíčová slova pro
@@ -126,7 +126,65 @@ place.* Jádro: chatu drží ti, kdo tudy jdou; nikdo nepočítá, kdo co vzal a
 8. **Runa dne** — jedna věta z chaty (obraz i význam v ní, třetí osoba).
 
 ## 7. Další kroky
-1. Slepý soudce (runu zná): ukázková čtení S1, S2 — nese čtení sféru, drží jádro, bere věta 3 sílu z obrazu, nebo si ji domýšlí?
-2. Rodina S2: tři povrchy (sněhová bouře, liják, mlha) × stejné jádro → liší se čtení dost, aby se člověku neopakovalo?
-3. Varianty z oddílu 5: soudce vybere nejsilnější na sféru; islandsky napsat a ověřit ty, které projdou.
+1. ~~Soudce na ukázková čtení a varianty~~ — hotovo 2026-12-04, oddíl 8.
+2. Owner posoudí oddíl 8 sám (owner 2026-12-04: zkontroluje to i on).
+3. Nové obrazy z oddílu 8.4 znovu ke slepému soudci a k posouzení; islandsky napsat a ověřit ty, které projdou.
 4. Teprve potom: jak to říct modelu (vstupy, klíčová slova) — owner to teď odložil.
+
+## 8. Soudci nad čtením a variantami (2026-12-04)
+**Co se testovalo:** 14 variant z oddílu 5 (A–N, klíč níž) a ukázková čtení S2 (X) a S1 (Y) z oddílu 4. Netestovaly se: emoce, S3 jako čtení,
+islandština. Tři subagenti bez kontextu, bez API, každý jen se svým souborem: **slepý** (postup 3.4a — jen věty zamíchané, žádná runa:
+kdo koná, co se mezi lidmi stane, co drhne) · **posouzení** (postup 5.11, krok 7 — runu zná, ownerův popis Geba, vrstvy a sféry, 42
+pochválených a 12 odmítnutých obrazů) · **čtení** (jen to, co vidí uživatel: runa, strana, čtyři věty, věta pod čtením). Moje hodnocení
+jsem zapsal dřív, než soudci odpověděli. Zadání a odpovědi: scratchpad session, ne repo (přepis session 1eb06694). **Hranice:** jeden soudce
+na otázku, model; citace, o které se soudce opřel (Ehwaz pila, sušenka, „stejný obraz jinak popsaný“), v jeho vstupu opravdu jsou —
+ověřeno; poslední slovo má owner.
+
+### 8.1 Varianty
+Klíč: A dřevo/bouře · B třísky/sněhová bouře · C dřevo/déšť · D třísky + sirky · E vzkaz tužkou · F štípe dřevo před odchodem · G ponožky ·
+H uvolní lavici promoklému · I lucerna · J půl polena · K dva cizí u jedněch kamen · L kniha návštěv · M popel cizích ohňů · N příští zima.
+| | slepý soudce (co drhne) | posouzení (runu zná) | já (před soudci) |
+|---|---|---|---|
+| H | nic | **silný** — jediný, kde dar vzniká mezi dvěma v jednu chvíli; jako sušenka | střední+ (bál jsem se šály) |
+| F | nic | střední–silný; příjemce abstraktní; chatový zvyk „doplň, co jsi spálil“ = povinnost → může číst jako splácení | **silný** |
+| K | nic | střední–silný, nejlepší S3; „neither counts“ vrstvu říká, místo aby ji ukázal | silný− |
+| B | kdo byl dárce, nejasné | střední; „gone“ může znít jako mrtvý; chybí čin přijetí | silný− |
+| G | divné mít náhradní ponožky; přiškvaří se | střední–silný, pokud „his last dry pair“ | slabý |
+| E | nikdo v ní, žádné sloveso | střední jako obraz, slabý jako S2 | střední |
+| M | popel bez lidí | střední jako obraz, slabý jako Gebo (kontinuita, ne výměna) | silný− |
+| N | předpokládá, že si pamatuje stoh | střední; „dobro se vrací“ = vyrovnaný účet | střední |
+| A, C | nic | **slabé**, A a C jsou totéž; pasivní příjemce jako odmítnutá polévka | střední+ / střední |
+| D | dárce chybí úplně | slabý–střední; zátiší, nic se nestane | **silný** (spletl jsem se) |
+| I | nehlídaná lucerna nevěrohodná | slabý (vedení = Kenaz/Raidho) | střední |
+| J | půl polena spálit nejde | slabý; „half“ = účet, opak bez účtu | slabý |
+| L | „it“ nejasné | slabý; kniha jmen = evidence | slabý |
+
+### 8.2 Čtení
+| | soudce čtení | já (před soudcem) |
+|---|---|---|
+| X S2 | **střední**: nepřítomný dárce zazní ve všech čtyřech větách, „never“ 2×; věta 3 je úleva a opakování, ne tření; věta 4 rečnická a literární, „taken“ místo „received“ | věta 3 opakuje větu 2 — shoda; věta 4 jsem měl za silnou |
+| Y S1 | **silný s výhradou**: věta 3 skutečné tření (cena daru), věta 4 otevírá vlastní život, lehce moralizuje; nejslabší věta 2 — abstrahuje větu 1 a „gift“ zdvojuje větu pod čtením | věta 3 dobrá — shoda |
+Návrhy oprav (neověřené): X věta 3 — soudce *„The fire burns through the pile fast, and the walker has nothing to put back.“*, já *„Warm again,
+the walker looks round the empty hut for someone to thank.“* (obě berou tření z jiné síly: chuť splatit, a není komu) · Y věta 2 — soudce
+*„Care can be passed forward to people one will never meet.“*
+
+### 8.3 Co z toho plyne
+1. **Žádná z variant A–E nenese S2.** Sféra chce člověka, který nerad bere, a přesto přijme; v A–E poutník dar jen najde. Tím se
+   vysvětluje i slabé čtení X: když dárce v obraze jen chybí, čtení nemá o čem mluvit kromě jeho nepřítomnosti.
+2. **Gebo potřebuje obě strany v jedné chvíli** (postup 2.2: u run o dvou stranách konají obě) — to má jen H. Chata je silná tam, kde jsou
+   dva lidé u jedněch kamen (H, K), ne tam, kde je dárce jen stopa.
+3. **Rodina povrchů (A, B, C) se čte jako totéž čtení podruhé** — počasí je kulisa. Povrch musí změnit chvíli nebo podobu daru, ne jen
+   počasí. Tím se upřesňuje oddíl 1: měnit se smí povrch, ale rozdíl, který člověk pozná, dá jen jiná chvíle nebo jiný dar.
+4. **Past chatového zvyku:** „doplň dřevo, které jsi spálil“ je v chatách norma; obraz, který ji připomíná (F, N), se může číst jako
+   splácení. F to unese, když dřevo jde někomu, kdo přijde (ne náhrada za spálené).
+
+### 8.4 Nové obrazy z nálezů (lab, neověřené soudcem ani islandsky)
+| sféra | obraz | proč |
+|---|---|---|
+| S2 | *The soaked stranger hesitates, then sits on the bench the walker has just warmed.* | H z druhé strany: váhá (nerad bere), sedne si (přijme), teplo po druhém nejde vrátit — bez slova „účet“ |
+| S3 | *Two strangers keep one stove going all night; whoever wakes puts on a log.* | K bez „neither counts“ — bez účtu ukazuje gesto, ne věta |
+| S1 | H beze změny | soudce nejsilnější; „feeds the stove“ zvážit, jestli neředí hlavní gesto |
+Kontrola tvaru (postup 3.1): 0 červených. Žluté zodpovězeno: S2 „stranger“ je přijímající strana, bez něj sféra není; „sits“ není stání,
+je to čin přijetí. Škrtací zkouška: cizí váhá, sedne si = přijme, co nežádal. S3 „whoever wakes“ zní jako zvyk, ne pravidlo — riziko ponaučení
+nechávám soudci; středník drží jednu událost (noc u kamen). Zkouška opakem: „whoever wakes“ → „each in turn“ udělá z noci rozpis služeb (účet),
+děj se změní — význam nese děj, ne slovo. Návrh S2 měl původně „still warm“: *still* je oblíbené slovo modelu (system-obrazu oddíl 8.4), vyměněno.
