@@ -53,6 +53,26 @@ velký byl jen proto, že jsem se nezastavil a nepodíval. Ve čtení **má být
 nebo stud, že to šlo tak snadno. **Model asi řekne** „it was never as big as it felt“ — to je poučka; abychom ji nedostali, musí obraz nést
 konkrétní děj (vysypat botu, uvidět zrnko na dlani) a pokyn modelu nesmí žádat ponaučení (souvisí se zkouškou kázání v systému V4).
 
+## 3b. Věta 4 — otázka z napětí sféry (V4: „závěrečný hrot“)
+V4 má pro větu 4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5): *otevřená, neosobní otázka postavená na napětí mezi silami; vede do
+Asku; jen tady smí působit emoce* — stav „neověřeno, ukáže test“. Cíl runy tedy není jedna věta pro celou runu: každá sféra má své napětí
+(oddíl 3) a z něj vlastní otázku. Pracovní znění (česky, návrh k ownerovi, ne do promptu):
+| sféra | otázka z napětí |
+|---|---|
+| Malé, co bolí, ukáže kde | Jak dlouho se dá jít s něčím malým v botě, než to začne určovat celou cestu? |
+| Pocit × skutečná velikost | Kolik z té tíhy nesl kámen a kolik to, že se nikdo nezastavil? |
+| Kousek po kousku | Stačí vidět kus, aby se dalo udělat další krok? |
+| Už to nejde nevidět | Co zůstane stejné, když to, co se ukázalo, už nejde nevidět? |
+| Co chce ven | Čí je ten tvar, když z rukou vyjde jinak, než byl v hlavě? |
+| Oheň potřebuje potravu | Jak dlouho hřeje oheň, do kterého už nikdo nepřikládá? |
+| Oheň svolá lidi | Kdo přiloží, když u ohně sedí všichni? |
+| Předat a neubude | Co ubude světlu, od kterého se zapálilo jiné? |
+Hranice: otázky jsou vzor směru — model je bude psát sám; vzorová věta v promptu se opisuje (RUNAR_DESIGN „Slova, která dáváme modelu“ bod 10).
+
+**Sdílené obrazy (owner 2026-12-04):** *„nějaký obraz můžou sdílet různé runy, pokud to, co se v obraze děje, je jiné … pokud se mi to nebude
+líbit, tak to opravíme.“* → Jeviště i zárodek smí sdílet víc run; Kenazu patří sféra, jen když DĚJ je Kenazův. Moje otázka „kterou sféru
+přenechat jiné runě“ mířila na děj („oheň svolá lidi“ může být děj Wunja) — rozhodne se u obrazu, ne předem.
+
 ## 4. Co ještě chybí, než z toho složíme obraz
 1. **Cíl runy** — co si má člověk po Kenazu odnést; určí owner (rozbor, oddíl 5).
 2. **Role seekera u každého zárodku** — kdo koná: ty (bota, svíčka), někdo jiný (okno), nikdo (oheň dohasíná).
