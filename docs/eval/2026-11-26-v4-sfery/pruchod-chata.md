@@ -225,7 +225,7 @@ K říká vrstvu nahlas, R nemá událost ani dar.
 **Opravy podle kola 2 (lab, dál neměřeno — další kolo soudců by byla oprava po kouscích, system-obrazu P5; rozhodne owner):**
 | | znění | co opravuje |
 |---|---|---|
-| S1 | *When a soaked stranger comes in, the walker gets up and waves them to the warm bench.* | gesto k příjemci (16 slov) |
+| S1 | *When a soaked stranger comes in, a walker gets up and waves them to the warm bench.* | gesto k příjemci (16 slov); „a walker“ uveden (owner 2026-12-04 „7. ano“) |
 | S2 | *A soaked stranger hesitates, then sits in the warm place a walker has given up.* | záměr („given up“), „a walker“ uveden, teplo jedním zdrojem |
 | čtení S2 | 1. *A soaked stranger hesitates, then sits in the warm place a walker has given up.* 2. *Taking someone's warm place can be harder than staying cold.* 3. *The stranger has nothing to give back, and the walker is not waiting for it.* 4. *What help have you turned down because you could not pay it back?* | věta 3 bez symetrie a bez pojmenování; věta 4 navazuje na tření z věty 3 místo doslovného „seat“ |
 Islandsky zatím nic: žádný z nových obrazů nevyšel jako silný; islandština až po ownerově výběru.
@@ -242,6 +242,10 @@ Islandsky zatím nic: žádný z nových obrazů nevyšel jako silný; islandšt
 - **Věta 4 čtení S2** (*„Can warmth be taken…“*): zůstává (oddíl 4).
 - **Tvář postav** (*„walker“, „stranger“*): owner chce vysvětlit proč. Lab: tvář si místo musí zasloužit stejně jako osoba
   (DECISIONS 2026-11-14 (6)). U chaty by ho nezasloužila: vztah nebo věk přinese vlastní důvod daru (sestra = rodina, starý muž = slušnost
-  „uvolni místo“), který Gebo přebije; „stranger“ naopak nese V5 — cizí se už nepotkají, nemá jak splatit. Sušenka nefunguje kvůli tváři
-  (pekařka tvář má a je „nic neříkající“), ale kvůli ceně a činu. Skutečná vada je jen „the walker“ bez uvedení (soudce čtení).
+  „uvolni místo“), který Gebo přebije; „stranger“ naopak nese V5 — cizí se už nepotkají, nemá jak splatit. Skutečná vada byla „the walker“
+  bez uvedení (soudce čtení) → „a walker“ (owner „7. ano“).
+  ⚠️ **Oprava (owner 2026-12-04):** *„ten čin sestry jako malého dítěte je právě to velmi důležité“* — lab tvrdil, že sušenka funguje jen
+  cenou a činem, ne tím, kdo koná. Špatně: malé dítě je ta cena. Od dítěte nikdo dar nečeká a poslední sušenka je pro ně hodně (v kánonu
+  `RUNAR_DESIGN.md` ř. 96 posune sušenku kluk sestře). Tvář si tedy místo zaslouží, když **mění cenu nebo očekávání činu**; nezaslouží,
+  když přinese vlastní důvod daru (slušnost ke stáří, soucit). U chaty zatím nezkoušeno.
 - **Islandsky:** owner *„napřed EN“*.

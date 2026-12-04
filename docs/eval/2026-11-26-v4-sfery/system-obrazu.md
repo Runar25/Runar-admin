@@ -162,6 +162,11 @@ Slovo bez vrstvy jde pryč; děj, který žádnou sféru nenese, není obraz run
 **Kde obraz stojí ve čtení:** věta 1 = obraz · věta 2 = vnitřní kompas (vrstvy přeložené na lidský princip) · věta 3 = třecí bod (další vrstva
 v akci) · věta 4 = závěrečný hrot (otázka; emoce smí měnit jen ji) · definice runy jako samostatná věta pod čtením. Věty 3 a 4 v téhle podobě
 zatím neověřené (kostra oddíl 5).
+**Kázání ve čtení — zkouška pro soudce (owner 2026-12-04, „8. ano“):** věta, která trochu moralizuje, se automaticky nevyřazuje. Soudce se
+ptá: **přidá věta nový pohled, nebo jen zopakuje ponaučení, které už obraz řekl?** Nový pohled zůstává, opakované ponaučení jde pryč; kázáním je
+verdikt (co je správné, co má člověk udělat). Owner: *„nechtěl bych aby byla automaticky vyloučena jelikož tohle zrovna dodává něco do čtení.
+díky tomu není suché“* — k větě *„What would be left in the hut if each one who passed had only taken?“* (průchod chaty, oddíl 8.7). Platí pro
+soudce a výběr; věta zadání pro model (*„Rúnar never judges, moralizes or lectures.“*) se tím nemění — co v zadání stojí, model zesílí (oddíl 8).
 
 ## 8. Co s obrazem udělá model (změřeno ve v2 — platí bez ohledu na verzi zadání)
 Owner 2026-12-03: model obraz hlavně sám upravuje a přidává do něj podle instrukcí; co asi udělá, je potřeba vědět dřív, než obraz napíšeme
