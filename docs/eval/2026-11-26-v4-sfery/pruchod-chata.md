@@ -249,3 +249,17 @@ Islandsky zatím nic: žádný z nových obrazů nevyšel jako silný; islandšt
   `RUNAR_DESIGN.md` ř. 96 posune sušenku kluk sestře). Tvář si tedy místo zaslouží, když **mění cenu nebo očekávání činu**; nezaslouží,
   když přinese vlastní důvod daru (slušnost ke stáří, soucit). U chaty zatím nezkoušeno.
 - **Islandsky:** owner *„napřed EN“*.
+
+### 8.8 Dítě v chatě, oba směry (lab 2026-12-04, neověřené soudcem ani islandsky)
+Owner k S1 lavice: *„já z toho obrazu úplně necítím nic velkého. co to říká tobě?“* a k sušence *„bude dobré udělat na oba směry“*.
+**Lab:** S1 lavice taky nic velkého neříká. Je správně (dar má záměr i příjemce), ale chybí to, co nese sušenka (pochválený obraz
+*„A boy slides his last biscuit across the kitchen table to his sister, and no one asked.“*): **vzácnost** (poslední), **cena, kterou je vidět**,
+a **kdo dává** (dítě, od kterého dar nikdo nečeká). Dospělý, který mokrému uvolní lavici, dělá, co se čeká — slušnost jako v autobuse.
+Soudci posuzovali, jestli obraz nese sféru, ne jestli pohne; vzor citu proti němu nikdo nepoložil.
+| | obraz | lab |
+|---|---|---|
+| S1 dítě → dospělý | *In the hut, a boy pulls off his only dry socks for a soaked stranger.* | nejsilnější: vlastní věc, „only“, cena vidět (bosé nohy na studené podlaze), dar tam, kde se nečeká |
+| S1 dítě → dospělý | *A girl gives up the only place by the stove to a soaked stranger.* | vzácnost ano, ale místo u kamen není její, je chaty |
+| S2 dospělý přijímá od dítěte | *A soaked stranger looks at a boy's bare feet, then takes his dry socks.* | tatáž chvíle z druhé strany (Gebo chce obě strany v jedné chvíli, 8.3); přijímá a vidí, co to stálo — dítěti se nesplácí |
+| opačně: dospělý → dítě | *A soaked stranger gives his place by the stove to a shivering girl.* | slabé: péče o dítě je povinnost, ne volný dar — ukazuje, proč na směru záleží |
+Kontrola tvaru (postup 3.1): 0 červených; žlutá „osoba si místo zaslouží“ — u Geba jsou obě strany podstata runy, dítě tu nese cenu.
