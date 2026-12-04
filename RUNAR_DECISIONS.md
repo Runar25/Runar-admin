@@ -14212,3 +14212,19 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Nález (rozbor zadání, n = 1, neměřeno): důvod „proč to stojí za to“ jde jen do ✦, věta 2 ho dostat nesmí.
 - **Nosič:** scripts/verify_image_pin.js (oddíl 6, smoke ㉶)
 - Affected doc(s): nový rozklad v docs/eval (tento commit); kód je změnou sám.
+
+## 2026-12-04 (2) — Kenaz: 7 obrazů ze „skládačky“ V4 k testu v produkci; sféry, které SFERY_RUN nezná, jedou bez řízení (v5.37)
+
+- **Rozhodl:** owner 2026-12-04 20:23 (rozhodnutí) *„1. ano“* na otázku CODE-read *„Mám těch pět silných obrazů a dva opravené (lžíci a
+  svíčku) pustit přes soudce, který zná Kenaz, a pak je předat Tune k testu v produkci?“* (přepis session CODE-read, ověřeno
+  `najdi_v_konverzacich.js`). Zapojení do kódu rozhodl CODE-tune podle předání CODE-read (proti 70fe238).
+- **Co:** 7 řádků Kenazu v `RUNE_IMAGES` vedle dnešních, nic se nevypíná; data a slova významu z
+  `docs/eval/2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md` oddíl „K testu v produkci“. Nové sféry A, B, D, E, G, H mají ve 12. sloupci
+  pracovní štítek, který `SFERY_RUN` nezná → `_sfera` vrátí nic a obraz jede jako obraz bez sféry (úhel, konec i ✦ jako dřív); štítek vidí
+  admin ve volbě obrazu a v READING COMPOSITION. Sféra F (oheň potřebuje potravu) má stejné slovo významu jako dnešní S3, proto štítek S3
+  a řízení S3 — ať se testuje stejně jako ostatní obrazy S3.
+- **Ověřeno:** id (runa + 24 znaků IS) bez kolize s 21 řádky Kenazu; IS sedm vět Greynir čisté. ㉶: 6 obrazů × EN/IS = 48 zadání bez věty
+  a ✦ sféry, se slovem významu z řádku a se štítkem nalezeným dotazem READING COMPOSITION; mutace „neznámý štítek → řízení S1“ kontrolu
+  shodí (protipříklad). Kontroly ㉟ a aspekt↔klíč pouštějí štítek A–Z vedle S1–S9.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 6), scripts/protipriklady.py
+- Affected doc(s): žádný — data obrazů vlastní lab CODE-read, kód je změnou sám.
