@@ -1,0 +1,77 @@
+# Kenaz — první obrazy ze skládačky, jeden na sféru (CODE-read 2026-12-04, návrh k ownerovi)
+
+**Vlastní jen:** osm obrazů složených z [kenaz-skladacka.md](kenaz-skladacka.md) (vrstvy L1–L8, zárodky Z1–Z7, sféry oddíl 3) a ke každému:
+z čeho je složený, význam každého slova, otázku z napětí sféry, co má a může být ve čtení a co asi řekne model. Owner 2026-12-04 „1. ano“
+na „složit první obrazy Kenazu, jeden na každou z osmi sfér“. Do produkce nic; výběr a známku dává owner.
+
+**Ověření:** islandština psaná islandsky, Greynir OK u všech osmi vět (2026-12-04), korpus u spojení níž. Slepá kontrola zatím ne — soudce,
+který runu zná (systém V4), až po ownerově výběru. Délka ≤ 16 slov (EN).
+
+## 1. Malé, co bolí, ukáže kde — L2 vyvolá L1 · zárodek Z1 bota + [písek]
+- **EN:** *On the way up the slope, the sand in your boot starts deciding every step.* (15)
+- **IS:** *Á leiðinni upp hlíðina fer sandur í skónum að ráða hverju skrefi.* — „sandur í skónum“ 6, „hverju skrefi“ 1224
+- **Slova:** way up the slope = cesta, která běží, snaha (jeviště výšlap) · sand = drobnost uvnitř (L1) · boot = každodenní krok, se kterým se jde dál ·
+  deciding every step = znamení, které začne řídit všechno (L2 přeroste)
+- **Seeker:** v ději (jde a cítí). **Otázka z napětí:** Jak dlouho se dá jít s něčím malým v botě, než to začne určovat celou cestu?
+- **Má být:** drobnost, která si řekne o pozornost. **Může být:** jít dál, nebo zastavit. **Model asi:** „small things add up“ — poučka; sklouznout k Raidho (cesta).
+
+## 2. Pocit × skutečná velikost — L4 proti L1 · Z1 bota + [kámen → zrnko písku]
+- **EN:** *At the top you shake out a grain of sand that felt like a stone.* (14)
+- **IS:** *Á toppnum hristirðu úr skónum sandkorn sem virtist vera steinn.* — „hrista úr“ 178, „úr skónum“ 5170, „sandkorn sem“ 29
+- **Slova:** at the top = až když je cesta za tebou, je čas se podívat · shake out = vyndat, podívat se (L6) · grain of sand = skutečná velikost (L4) ·
+  felt like a stone = velikost, kterou tomu dal pocit (L1)
+- **Seeker:** v ději. **Otázka:** Kolik z té tíhy nesl kámen a kolik to, že se nikdo nezastavil?
+- **Má být:** chvíle, kdy se věc ukáže v pravé velikosti. **Může být:** úleva i stud, že to šlo tak snadno. **Model asi:** „it was never as big
+  as it felt“ — poučka (owner 2026-12-04: „co tedy znamená, že je to jen písek?“ — odpověď v kenaz-skladacka.md oddíl 3).
+
+## 3. Kousek po kousku — L3 podmíněnost L4 · zárodek svíčka (Z6, proměnná „jen tolik světla“)
+- **EN:** *In the dark hut, the one candle lights only your hands and the knot you untie.* (15)
+- **IS:** *Í dimmum kofanum lýsir eina kertið bara upp hendurnar og hnútinn sem þú leysir.* — „lýsir upp“ 1072, „hnútinn sem“ 94
+- **Slova:** dark hut = tma kolem, Island (jeviště chata) · one candle = malý okruh pozornosti (L3) · only your hands = vidíš jen to, na čem
+  pracuješ · knot you untie = věc, která jde rozplétat po kouscích (L4)
+- **Seeker:** v ději. **Otázka:** Stačí vidět kus, aby šel rozvázat další kus?
+- **Má být:** malé světlo stačí na to, co je teď v rukou. **Může být:** chtít vidět celou místnost. **Model asi:** dokreslí tmu a stíny po stěnách; „one step at a time“.
+
+## 4. Už to nejde nevidět — L4 vyvolá L5 · jeviště výšlap (bez zárodku s proměnnou)
+- **EN:** *From the summit you see the path you avoided was the shortest all along.* (14)
+- **IS:** *Af toppnum sérðu að leiðin sem þú forðaðist var sú stysta allan tímann.* — „sú stysta“ 103, „allan tímann“ 50675
+- **Slova:** summit = místo, odkud je vidět celek · see = odhalení (L4) · path you avoided = co sis nechtěl připustit · shortest all along = pravda,
+  která tam byla celou dobu, a už ji nejde nevidět (L5)
+- **Seeker:** pozorovatel (z vrcholu). **Otázka:** Co zůstane stejné, když to, co se ukázalo, už nejde nevidět?
+- **Má být:** poznání s cenou. **Může být:** lítost, nebo úleva, že to teď víš. **Model asi:** „hindsight“ a výčitka → tvrzení o čtenáři („you avoided…“); hlídat.
+
+## 5. Co chce ven — L1 proti L6 · Z5 dřevo v rukou + [tvar v hlavě → vyjde jinak]
+- **EN:** *By the stove, the knife finds a different spoon in the wood than you planned.* (15)
+- **IS:** *Við eldavélina finnur hnífurinn aðra skeið í viðnum en þú ætlaðir.* — „við eldavélina“ 785, „í viðnum“ 213, „en þú ætlaðir“ 172
+- **Slova:** stove = teplo a klid, kde se tvoří (jeviště chata) · knife = ruka, která dá věci tvar (L6) · different spoon = tvar, který v materiálu
+  byl (J6a), ne ten z hlavy (J6b) · wood = materiál s vlastní vůlí · planned = nápad v hlavě (L1)
+- **Seeker:** v ději. **Otázka:** Čí je ten tvar, když z rukou vyjde jinak, než byl v hlavě?
+- **Má být:** napětí mezi tím, co chci, a tím, co materiál pustí. **Může být:** vyjde lépe, než čekal. **Model asi:** „the shape was always there“ — sochařské klišé.
+
+## 6. Oheň potřebuje potravu — L7 (stín: vyhasínání) · Z2 oheň + [žádné dřevo]
+- **EN:** *On the beach the driftwood runs out, and soon the fire lights only the two of you.* (16)
+- **IS:** *Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö.* — „í fjörunni“ 7236, „rekaviðurinn“ 53, „ykkur tvö“ 317
+- **Slova:** beach = ownerův vzor (dva u ohně na pláži), Island (naplavené dřevo na pobřeží) · driftwood runs out = potrava dochází (L7) ·
+  fire lights only = okruh se zmenšuje (L3) · two of you = co zbude, když se nepřikládá — to nejbližší (osoba: bez nich obraz nemá cenu)
+- **Seeker:** v ději (jeden ze dvou). **Otázka:** Jak dlouho hřeje oheň, do kterého už nikdo nepřikládá?
+- **Má být:** péče, která dochází, a co zůstane. **Může být:** že stačí málo. **Model asi:** romantika dvojice → tvrzení o vztahu čtenáře; hlídat.
+
+## 7. Oheň svolá lidi — L7 ↔ L8 · Z2 oheň + [chytne]
+- **EN:** *When the fire on the beach catches, the others come one by one to sit.* (15)
+- **IS:** *Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast.* — „tekur við sér“ 656, „einn af öðrum“ 1835
+- **Slova:** fire catches = zdroj se rozhoří (L7) · beach = jeviště · the others = lidé, kteří čekali, až bude kde být (L8) · one by one = nikdo nepřijde
+  sám od sebe, dokud nehoří · to sit = zůstat
+- **Seeker:** v ději (ten, kdo zapálil). **Otázka:** Kdo přiloží, když u ohně sedí všichni?
+- **Má být:** oheň drží lidi a lidé oheň. **Může být:** všichni čekají a nikdo nepřiloží. **Model asi:** Wunjo (radost ze společenství) — děj musí zůstat u ohně (owner: sdílené jeviště, jiný děj).
+
+## 8. Předat a neubude — L7 (proměna) · Z6 svíčka + [zapálit druhému]
+- **EN:** *On the darkest night of the year, you light your neighbour's candle from your own.* (15)
+- **IS:** *Á dimmustu nótt ársins kveikirðu á kerti nágrannans með þínu eigin.* — „nótt ársins“ 85, „kveikir á kerti“ 61, „með þínu eigin“ 34
+- **Slova:** darkest night of the year = zimní slunovrat, na Islandu nejdelší tma — kdy světlo nejvíc chybí · light = předat (L7) · neighbour = někdo
+  blízko, ne vlastní (osoba: bez druhého není co předat) · from your own = vlastní světlo, které tím neubude
+- **Seeker:** v ději. **Otázka:** Co ubude světlu, od kterého se zapálilo jiné? (owner: „hluboká otázka“)
+- **Má být:** dát a nepřijít o nic. **Může být:** strach, že ubude. **Model asi:** „light shared is not lessened“ (Jefferson) jako poučka; Gebo (dar).
+
+## Hranice
+Návrh; slepý soudce ani čtení zatím ne. Korpus u slov a spojení, Greynir u celých vět; spojení s 0 v korpusu tu nejsou. Islandská pravdivost
+scén (naplavené dřevo, slunovrat, chata s kamny) je obecně známá, ne ověřená zdrojem.
