@@ -1,0 +1,67 @@
+# Kenaz — skládačka: vrstvy, zárodky, sféry a co čekáme ve čtení (CODE-read 2026-12-04, první náčrt)
+
+**Vlastní jen:** sloučené vrstvy Kenazu z jader J1–J6 + světla, tabulku zárodků (pevné místo + proměnná) s vysvětlením KAŽDÉHO slova,
+sféry jako vztah dvou nebo tří vrstev a to, co z nich čekáme ve čtení. Rozbor, ze kterého to vychází: [kenaz-rozbor.md](kenaz-rozbor.md).
+Owner: první náčrt, ne konečná podoba.
+
+**Proč (owner 2026-12-04, doslova):** *„pokud říkáš, že kámen je ve skutečnosti zrnko písku, tak pro čtenáře to znamená, aha.. co tedy
+znamená to, že je to jen písek? … my si položíme takovou otázku a musíme si na ni odpovědět a předvídat, co model řekne. když něco k něčemu
+přirovnává, tak je potřeba to umět vysvětlit. každé slovo, které používáme, musíme umět vysvětlit … musí si zasloužit své místo. pokud dvě
+vrstvy tvoří sféru, tak musíme vědět, co spolu, proti sobě nebo jakkoliv stojí, a tím vědět, co očekáváme, že bude ve čtení, mělo by být
+nebo mohlo by být.“* · *„ano, pokud nám ještě něco nechybí“*.
+
+## 1. Vrstvy (sloučené — jedna síla = jedna vrstva, i když ji nese víc jader)
+| L | vrstva | lidský význam | jádra | slovesa |
+|---|---|---|---|---|
+| L1 | **Něco uvnitř** | co v sobě nebo kolem sebe máš a nevidíš, nevyslovil jsi nebo ještě nemá tvar | světlo (co bylo ve tmě) · J2 · J5 · J6a · J6b | ležet, skrývat se, tlačit, chtít ven |
+| L2 | **Znamení** | něco upozorní, že tam něco je — nepohodlí, záblesk, tušení, známý zvuk | světlo (paprsek) · J2 (horko) · J3 (hlas) · J5 (bolest) | píchnout, brnět, zablesknout, ozvat se |
+| L3 | **Malý okruh** | vidíš jen to, na co se díváš; poznání jde po kouscích | světlo | dosáhnout jen, zúžit |
+| L4 | **Obrys** | chvíle, kdy pochopíš, co to je a jak velké to doopravdy je | světlo · J3 · J6a | ukázat se, poznat, zapadnout |
+| L5 | **Nejde to vrátit** | co jednou víš, už nevíš jinak — cena poznání | světlo | zůstat, nejít odvrátit |
+| L6 | **Dát ven** | udělat s tím něco: vyndat, vyslovit, opravit, vytvořit | J2 · J5 · J6a · J6b | vyndat, vytřást, otevřít, ztvárnit |
+| L7 | **Živit a předat** | co udržuješ, roste; co předáš, neubude; bez péče zhasne | světlo (oheň) · J4 | přiložit, rozdmýchat, zapálit od, předat |
+| L8 | **Společné místo** | kde hoří, tam se lidé sejdou | J1 | sejít se, sesednout se, zůstat |
+
+## 2. Zárodky — pevné místo + proměnná; každé slovo s významem
+Owner: zárodky se nebudou hodit na všechno a některé budou sdílet i jiné runy → sloupec „i jiné runy“.
+| Z | pevné místo | proměnná → co znamená | vrstvy | jeviště | i jiné runy |
+|---|---|---|---|---|---|
+| Z1 | **bota na noze** (každodenní krok, se kterým se jde dál) | **kámen** = skutečná, ale malá věc · **zrnko písku** = skoro nic: velikost byla jen v pocitu · **tříska** = drobné ostré, co jde hlouběji, když se nechá | L2 → L1 → L4 → L6 | výšlap, pláž, les | Thurisaz (tříska = trn), Raidho (krok na cestě) |
+| Z2 | **oheň v krbu / na pláži** | **suché poleno** = péče, která hned hřeje · **mokré dřevo** = snaha, která napřed kouří, protože materiál není připravený · **žádné dřevo** = co se neživí, slábne | L7, L8 | krb, pláž, chata | Wunjo (spočinutí u ohně) |
+| Z3 | **okno v noci** | **rozsvítí se** = někdo je doma, je kam jít · **zhasne** = místo, ke kterému se šlo, se zavře · **svítí celou noc** = někdo čeká | L8, L2 | cesta k chatě, fjord v noci | Othila (domov) |
+| Z4 | **hlas v mlze** | **známý** = poznáš dřív, než uvidíš · **cizí** = nevíš, ke komu jdeš · **ozvěna** = slyšíš sám sebe | L2, L4 | stezka v mlze, přístav | Ansuz (hlas), Laguz |
+| Z5 | **kus dřeva nebo hlíny v rukou** | **tvar už vidím** = vím, co v tom je (J6a) · **tvar mám v hlavě** = vím, co chci (J6b) · **vyjde jinak** = ruce ukážou, co hlava neviděla | L1, L6, L4 | dílna u kamen, chata | — |
+| Z6 | **svíčka nebo louč** | **zapálit od cizí** = dostat · **zapálit druhému** = předat a neubude · **sfouknout** = vědomě skončit | L7 | chata, cesta tmou | Gebo (dar) |
+| Z7 | **ruka v mrazu** | **brní** = vrací se cit, znamení, že žije · **necítí** = nebezpečí, které nebolí · **hřeje se u ohně** = bolí, než se zahřeje | L2, L1 | výšlap v zimě, sníh | Isa, Nauthiz |
+
+## 3. Sféry — vztah vrstev a co čekáme ve čtení
+Druh vztahu podle typologie napětí z konzultace V4 (`docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-gpt-sfery.txt` ř. 140: protiklad,
+odpor, nejistota, zátěž, proměna, zranitelnost, podmíněnost) + jednoduché „vyvolá“, „živí“.
+| sféra (pracovní jméno = děj) | vrstvy a vztah | má být ve čtení | může být | co asi řekne model (riziko) |
+|---|---|---|---|---|
+| **Malé, co bolí, ukáže kde** | L2 **vyvolá** L1 | drobné znamení ukáže, že uvnitř něco je | zastavit se, nebo jít dál s kamenem | „small things matter“ — kázání; tvrzení o čtenáři („something hurts you“) = NO COLD READING |
+| **Pocit × skutečná velikost** | L4 **proti** L1 (protiklad) | co se zdálo velké, je malé (nebo malé, co je velké) | úleva i stud, že to bylo tak snadné | „it was never as big as it felt“ — moudro; potřebuje konkrétní věc, ne poučku |
+| **Kousek po kousku** | L3 **podmíněnost** L4 | vidíš jen kus, a ten kus stačí na další krok | netrpělivost, chtít vidět všechno | sklouzne k Raidho („one step at a time“) |
+| **Už to nejde nevidět** | L4 **vyvolá** L5 (zranitelnost) | co poznáš, zůstane — a co s tím uděláš | radši bych to neviděl | útěcha („it is better to know“) — rada |
+| **Co chce ven** | L1 **proti** L6 (odpor) | něco uvnitř tlačí ven; ruce nebo slova to dají jinak, než to bylo v hlavě | vyjde lépe, než čekal | „let it out“ — rada |
+| **Oheň potřebuje potravu** | L7 **živí** zdroj (podmíněnost) | co živíš, hoří; bez péče slábne | mokré dřevo: snaha, která napřed jen kouří | „keep feeding your passion“ — kýč |
+| **Oheň svolá lidi** | L7 ↔ L8 (vzájemně) | kde hoří, sejdou se lidé, a lidé oheň drží | nikdo nepřiloží a všichni čekají | Wunjo nebo Gebo místo Kenazu |
+| **Předat a neubude** | L7 → L7 (proměna) | světlo zapálené od světla neubere | dostat od cizího | Gebo (dar) |
+
+**Odpověď na ownerovu otázku „co znamená, že je to jen písek?“** (vzor, jak se ptát u každého přirovnání): pocit nebyl úměrný příčině —
+velký byl jen proto, že jsem se nezastavil a nepodíval. Ve čtení **má být**: chvíle podívat se zblízka (L4 proti L1). **Může být**: úleva,
+nebo stud, že to šlo tak snadno. **Model asi řekne** „it was never as big as it felt“ — to je poučka; abychom ji nedostali, musí obraz nést
+konkrétní děj (vysypat botu, uvidět zrnko na dlani) a pokyn modelu nesmí žádat ponaučení (souvisí se zkouškou kázání v systému V4).
+
+## 4. Co ještě chybí, než z toho složíme obraz
+1. **Cíl runy** — co si má člověk po Kenazu odnést; určí owner (rozbor, oddíl 5).
+2. **Role seekera u každého zárodku** — kdo koná: ty (bota, svíčka), někdo jiný (okno), nikdo (oheň dohasíná).
+3. **Islandská slova** k zárodkům a proměnným — psát islandsky od začátku, ověřit (CLAUDE.md §2); u každé proměnné, že je na Islandu pravdivá.
+4. **Odhad modelu u obrazu** — pole `model_odhad` ze systému V4 (co přidá, co vysloví); v tabulce sfér je zatím jen u sfér.
+5. **Výběr sfér** — kterých z osmi se drží Kenaz a kterou půjčuje jiné runě (Wunjo, Gebo, Raidho).
+6. **Soudce, který runu zná** (systém V4, P2) — ne hádání runy z popisů; dnešní popis Kenazu nová jádra nezná.
+7. **Pokyn modelu** (rozbor, oddíl 8) — až budou obrazy.
+
+## Hranice
+Všechno je návrh CODE-read k ownerovu výběru. Vztahy vrstev a „co asi řekne model“ jsou odhad z měření V4 (`system-obrazu.md` oddíl 8),
+ne měření těchto sfér.
