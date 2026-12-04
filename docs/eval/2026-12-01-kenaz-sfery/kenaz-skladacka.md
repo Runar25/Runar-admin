@@ -54,8 +54,8 @@ nebo stud, že to šlo tak snadno. **Model asi řekne** „it was never as big a
 konkrétní děj (vysypat botu, uvidět zrnko na dlani) a pokyn modelu nesmí žádat ponaučení (souvisí se zkouškou kázání v systému V4).
 
 ## 3b. Věta 4 — otázka z napětí sféry (V4: „závěrečný hrot“)
-V4 má pro větu 4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5): *otevřená, neosobní otázka postavená na napětí mezi silami; vede do
-Asku; jen tady smí působit emoce* — stav „neověřeno, ukáže test“. Cíl runy tedy není jedna věta pro celou runu: každá sféra má své napětí
+V4 má pro větu 4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5): *otevřená, neosobní otázka postavená na napětí mezi silami; jen tady
+smí působit emoce* (Ask zůstává produkční, „vede do Asku“ je verze Gemini k testu — kostra H65) — stav „neověřeno, ukáže test“. Cíl runy tedy není jedna věta pro celou runu: každá sféra má své napětí
 (oddíl 3) a z něj vlastní otázku. Pracovní znění (česky, návrh k ownerovi, ne do promptu):
 | sféra | otázka z napětí |
 |---|---|
