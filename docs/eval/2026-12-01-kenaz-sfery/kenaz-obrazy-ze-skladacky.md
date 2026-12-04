@@ -129,6 +129,28 @@ písek do svahu, dva u ohně, zrno jako kámen, z vrcholu; a pro banku: k jedné
     svíčky, je jen obecné povědomí — neověřeno zdrojem.
 - Owner k silným: přidal **dva u ohně** a **ostatní přijdou k ohni** (*„taky silné“*).
 
+## Soudce u opravené lžíce a svíčky (2026-12-04, 1 subagent, runu zná)
+- **Svíčka v kostele:** sféra H ✔ · nese Kenaz ano · sám se vidí 5 · pohlednice ne · **silný** · mínus: cena malá, kostel a Štědrý den zúží
+  obraz na svátek · lehce ke Gebo.
+- **Lžíce se sukem:** sféra E ✔ · nese Kenaz částečně · sám se vidí 4 · **střední** · mínus: chybí světlo a odhalení, vyřezávání nezná skoro
+  každý · k Nauthiz, poučka „materiál rozhoduje“.
+
+## K testu v produkci (owner 2026-12-04 „1. ano“) — data pro CODE-tune
+Slova významu (focus) nových sfér, IS Greynir OK: A *what a small thing shows* / *það sem lítill hlutur sýnir* („lítill hlutur“ 154) ·
+B *the true size of things* / *raunveruleg stærð hlutanna* (21) · D *what cannot be taken back* / *það sem ekki verður aftur tekið* (113) ·
+E *what the material allows* / *það sem efniviðurinn leyfir* („efniviðurinn“ 1213; celé spojení 0) · F jako dnešní S3 *fire that needs
+feeding* / *eldur sem þarf næringu* · G *the fire that gathers people* / *eldurinn sem safnar fólki saman* (5) · H *light passed on* /
+*ljós sem gengur áfram* („gengur áfram“ 215).
+| obraz | sféra | seeker | EN | IS |
+|---|---|---|---|---|
+| písek do svahu | A | v ději | On the way up the slope, the sand in your boot starts deciding every step. | Á leiðinni upp hlíðina fer sandur í skónum að ráða hverju skrefi. |
+| zrnko jako kámen | B | v ději | At the top you shake out a grain of sand that felt like a stone. | Á toppnum hristirðu úr skónum sandkorn sem virtist vera steinn. |
+| z vrcholu | D | pozorovatel | From the summit you see the path you avoided was the shortest all along. | Af toppnum sérðu að leiðin sem þú forðaðist var sú stysta allan tímann. |
+| lžíce se sukem | E | v ději | Carving a spoon by the stove, you hit a knot, and the handle must curve around it. | Þegar þú tálgar skeið við eldavélina lendirðu á kvisti og skaftið verður að sveigja fram hjá honum. |
+| dva u ohně | F | v ději | On the beach the driftwood runs out, and soon the fire lights only the two of you. | Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö. |
+| ostatní přijdou | G | v ději | When the fire on the beach catches, the others come one by one to sit. | Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast. |
+| svíčka v kostele | H | v ději | In church on Christmas Eve, a draught takes her candle, and you relight it from yours. | Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu. |
+
 ## Hranice
 Návrh; slepý soudce ani čtení zatím ne. Korpus u slov a spojení, Greynir u celých vět; spojení s 0 v korpusu tu nejsou. Islandská pravdivost
 scén (naplavené dřevo, slunovrat, chata s kamny) je obecně známá, ne ověřená zdrojem.
