@@ -72,6 +72,28 @@ který runu zná (systém V4), až po ownerově výběru. Délka ≤ 16 slov (EN
 - **Seeker:** v ději. **Otázka:** Co ubude světlu, od kterého se zapálilo jiné? (owner: „hluboká otázka“)
 - **Má být:** dát a nepřijít o nic. **Může být:** strach, že ubude. **Model asi:** „light shared is not lessened“ (Jefferson) jako poučka; Gebo (dar).
 
+## Ownerův verdikt (2026-12-04)
+- **5 „Co chce ven“ (lžíce u kamen):** *„nedává mi smysl“* → ✘.
+- **8 „Předat a neubude“ (svíčka souseda):** *„je slabé. slovo jako the darkest night of the year ze čtení dramatičtější neudělá. hlavně tomu
+  chybí kde a proč. náhrada mě teď nenapadá“* → ✘ v této podobě; ponaučení pro tvorbu: dramatické slovo nenahradí **kde** (místo) a **proč**
+  (důvod, proč se světlo předává) — obraz potřebuje situaci, ne náladové slovo.
+- Ostatní owner zatím nehodnotil; všech osm poslal slepému soudci (*„pošli všechny“*).
+
+## Slepý soudce, který Kenaz zná (2026-12-04, 1 subagent, obrazy v jiném pořadí, sféry A–H bez přiřazení)
+| obraz | sféra (soudce) | nese Kenaz | sám se vidí | pohlednice | síla | co chybí (soudce) | táhne jinam |
+|---|---|---|---|---|---|---|---|
+| 1 písek do svahu | A ✔ | částečně | 5 | ne | silný | chybí poznání, že teď víš, kde to je | Raidho, Thurisaz |
+| 2 zrnko jako kámen | B ✔ | částečně | 4 | ne | střední | chybí okamžik, kdy se podíváš; zmenšení jen fyzické | poučka, Uruz |
+| 3 svíčka a uzel | C ✔ | ano | 4 | ne | střední | chata není běžný zážitek; proč uzel rozvazuješ | Nauthiz |
+| 4 z vrcholu | D ✔ | částečně | 4 | ne | střední | zní jako poučení zpětně; chybí okamžik odhalení | poučka, Raidho |
+| 5 lžíce u kamen | E ✔ | ano | 4 | ne | silný | řezbářství není běžné; „different spoon“ je nutné luštit | Perth (slabě) |
+| 6 dva u ohně | F ✔ | ano | 5 | ne | silný | zmenšený kruh může vyznít útulně, ne jako ztráta | Wunjo, Isa |
+| 7 ostatní přijdou | G ✔ | ano | 5 | ano | střední | nic nestojí; chybí „a lidé ho udržují“ | Wunjo |
+| 8 svíčka souseda | H ✔ | ano | 4 | ano | střední | nic nestojí, nic se nerozhoduje; vánoční pohlednice | Gebo |
+Sféru soudce určil u všech osmi. **Shoda s ownerem:** svíčka souseda slabá (soudce: pohlednice, nic nestojí ↔ owner: chybí kde a proč).
+**Rozpor:** lžíci soudce dal „silný“, owner „nedává smysl“ — soudce sám píše, že „different spoon“ je nutné luštit; vkus má owner (systém V4, P3).
+Hranice: jeden soudce, model.
+
 ## Hranice
 Návrh; slepý soudce ani čtení zatím ne. Korpus u slov a spojení, Greynir u celých vět; spojení s 0 v korpusu tu nejsou. Islandská pravdivost
 scén (naplavené dřevo, slunovrat, chata s kamny) je obecně známá, ne ověřená zdrojem.
