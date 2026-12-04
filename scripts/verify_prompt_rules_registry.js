@@ -114,6 +114,22 @@ const DATA = /^(PERSON|DRAWN|SEEKER|LIFE|AREA|SEEKING|INTENTION|QUESTION|REALM|E
     if (L !== 'is') (glob('ESSENCE_FRAMES_SOL') || []).forEach((a, i) => pridej(L, 'esence_sol[' + i + ']', a));
     // 2026-09-22: ram Prazdne runy — neni v losu (plyne z runy), fixture ho nikdy nepostavi.
     pridej(L, 'esence[blank]', L === 'is' ? glob('ESSENCE_BLANK_IS') : glob('ESSENCE_BLANK'));
+    // 2026-12-04: věta konce sféry (SFERY_RUN, P22) a plán vět podle sféry (SFERY_VETY, jen EN) — losuje je jen obraz se sférou, fixture
+    // (Thurisaz) je nepostaví, takže je registr do dneška neviděl (slepé místo, CODE-read 2026-12-04). Zdroj ✦ sféry (mysl) jde do řádku ✦,
+    // který se registruje jen pro Kolekci — zbývá jako známé slepé místo (myšlenka sféry je zdroj, ne pravidlo).
+    const SFR = glob('SFERY_RUN') || {};
+    Object.keys(SFR).forEach((rn) => Object.keys(SFR[rn]).forEach((sf) => pridej(L, 'sfera_konec[' + rn + ' ' + sf + ']', SFR[rn][sf].konec[L])));
+    if (L !== 'is') {
+      const VP = glob('SFERY_VETY') || {}, VT = (glob('SFERY_VETY_POKYN') || {}).en;
+      if (!VT) throw new Error('SFERY_VETY_POKYN.en chybí — plán vět by registru unikl');
+      pridej(L, 'plan_vet[v1]', VT.v1);
+      Object.keys(VP).forEach((rn) => Object.keys(VP[rn]).forEach((sf) => {
+        const z = VP[rn][sf], k = rn + ' ' + sf;
+        pridej(L, 'plan_vet[' + k + '].v2', VT.v2.replace('{Z}', z.z2).replace('{R}', rn));
+        pridej(L, 'plan_vet[' + k + '].v3', VT.v3.replace('{Z}', z.z3));
+        pridej(L, 'plan_vet[' + k + '].v4', VT.v4.replace('{N}', z.n));
+      }));
+    }
     // 2026-09-30: pokyn k obrazu se zvířetem (IMG_POSTAVA) — jen u 11 obrazů; fixture ho nevylosuje, takže by ho registr nikdy neviděl.
     pridej(L, 'postava[single]', S._postavaPokyn(L, false));
     pridej(L, 'postava[norny]', S._postavaPokyn(L, true));

@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
- "zapsano": "2026-12-02",
- "prompt_version": "v5.29-clear-images",
+ "zapsano": "2026-12-04",
+ "prompt_version": "v5.39-kenaz-sentence-plan",
  "pravidla": [
   {
    "hash": "084253a8b9d6",
@@ -206,6 +206,138 @@
    "lang": "en",
    "zdroj": "esence[blank]",
    "zacatek": "THE ESSENCE LINE: after the picture, one short line that names the bla"
+  },
+  {
+   "hash": "65546fda2265",
+   "lang": "en",
+   "zdroj": "sfera_konec[Kenaz S1]",
+   "zacatek": "The ending stays with what has now come into view."
+  },
+  {
+   "hash": "bf340cc30737",
+   "lang": "en",
+   "zdroj": "sfera_konec[Kenaz S2]",
+   "zacatek": "The ending stays with what is now taking shape."
+  },
+  {
+   "hash": "2239352fdcb2",
+   "lang": "en",
+   "zdroj": "sfera_konec[Kenaz S3]",
+   "zacatek": "The ending stays with what needs tending so it does not go out."
+  },
+  {
+   "hash": "def08fb7921a",
+   "lang": "en",
+   "zdroj": "plan_vet[v1]",
+   "zacatek": "Open with this picture in your own words, adding nothing that is not i"
+  },
+  {
+   "hash": "84841f99b067",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz A].v2",
+   "zacatek": "Then say in plain words what the picture holds for a person. Your sour"
+  },
+  {
+   "hash": "0ecaf62b471d",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz A].v3",
+   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+  },
+  {
+   "hash": "ad009fc39503",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz A].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"going on wit"
+  },
+  {
+   "hash": "85b9466608c7",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz B].v2",
+   "zacatek": "Then say in plain words what the picture holds for a person. Your sour"
+  },
+  {
+   "hash": "46b798508884",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz B].v3",
+   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+  },
+  {
+   "hash": "5931c8ec5792",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz B].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"the size a t"
+  },
+  {
+   "hash": "3929ee1e6d56",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz D].v2",
+   "zacatek": "Then say in plain words what the picture holds for a person. Your sour"
+  },
+  {
+   "hash": "873bc858b2c0",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz D].v3",
+   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+  },
+  {
+   "hash": "1396df0a4db5",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz D].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"what is now "
+  },
+  {
+   "hash": "54d52321cf82",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz E].v2",
+   "zacatek": "Then say in plain words what the picture holds for a person. Your sour"
+  },
+  {
+   "hash": "36b6245b3485",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz E].v3",
+   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+  },
+  {
+   "hash": "905643e22278",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz E].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"the shape th"
+  },
+  {
+   "hash": "6b2a5d127d57",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz G].v2",
+   "zacatek": "Then say in plain words what the picture holds for a person. Your sour"
+  },
+  {
+   "hash": "5fe0289ac30b",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz G].v3",
+   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+  },
+  {
+   "hash": "2c25705101ff",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz G].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"gathering at"
+  },
+  {
+   "hash": "1c2d09d477fd",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz H].v2",
+   "zacatek": "Then say in plain words what the picture holds for a person. Your sour"
+  },
+  {
+   "hash": "9efaaf809a78",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz H].v3",
+   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+  },
+  {
+   "hash": "9e6f078212ac",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz H].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"giving light"
   },
   {
    "hash": "91a1cf774b59",
@@ -1304,6 +1436,24 @@
    "lang": "is",
    "zdroj": "esence[blank]",
    "zacatek": "KJARNALÍNAN: á eftir myndinni kemur ein stutt lína sem nefnir auðu rún"
+  },
+  {
+   "hash": "e5104ab8a061",
+   "lang": "is",
+   "zdroj": "sfera_konec[Kenaz S1]",
+   "zacatek": "Endirinn heldur sig við það sem nú er komið í ljós."
+  },
+  {
+   "hash": "08f5209735fb",
+   "lang": "is",
+   "zdroj": "sfera_konec[Kenaz S2]",
+   "zacatek": "Endirinn heldur sig við það sem er nú að taka á sig mynd."
+  },
+  {
+   "hash": "fb14fa14cd6c",
+   "lang": "is",
+   "zdroj": "sfera_konec[Kenaz S3]",
+   "zacatek": "Endirinn heldur sig við það sem þarf að hlúa að svo að það slokkni ekk"
   },
   {
    "hash": "368156cdfd52",

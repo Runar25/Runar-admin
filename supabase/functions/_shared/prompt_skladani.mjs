@@ -124,7 +124,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.38-kenaz-christmas-cold';   // 2026-12-04: svíčka v kostele na Štědrý den jen v zimě (owner)
+const RUNAR_PROMPT_VERSION = 'v5.39-kenaz-sentence-plan';   // 2026-12-04: Kenaz sféry A–H, věty 1–4 ze zdrojů sféry (jen EN, test)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -2852,6 +2852,8 @@ function _promptDraws(prompt, lang) {
     if (line) {
       var c = line.indexOf(': ');
       var e = line.indexOf(tail, c);
+      // 2026-12-04: plán vět podle sféry má za obrazem jinou větu (SFERY_VETY_POKYN.en.v1) — bez druhé kotvy by se do obrazu započítala.
+      if (e < 0 && !isIs && typeof SFERY_VETY_POKYN !== 'undefined') e = line.indexOf(' ' + SFERY_VETY_POKYN.en.v1, c);
       if (c > 0) out.image = line.slice(c + 2, e > c ? e : undefined).replace(/\.\s*$/, '').trim();
       // Misto z jadra (2026-09-19): bez zaznamu by ho rekonstrukce hadala — tyz duvod jako
       // u cocky. Obraz se o segment mista ZKRATI, at mereni obrazu nezacne pocitat mista.
@@ -2882,6 +2884,13 @@ function _promptDraws(prompt, lang) {
           var x = SFERY_RUN[rn][sf], L = isIs ? 'is' : 'en';
           if (p.indexOf(x.konec[L]) !== -1) { out.sfera = sf; out.sfera_runa = rn; }
           if (x.mysl && p.indexOf(x.mysl[L]) !== -1) out.sfera_mysl = sf;
+        });
+      });
+    // 2026-12-04: plán vět podle sféry (SFERY_VETY) — které sféry zdroje v promptu stály; jen EN (_vetyPlan).
+    if (!isIs && typeof SFERY_VETY !== 'undefined')
+      Object.keys(SFERY_VETY).forEach(function (rn) {
+        Object.keys(SFERY_VETY[rn]).forEach(function (sf) {
+          if (p.indexOf(SFERY_VETY[rn][sf].z2) !== -1) { out.vety = sf; out.vety_runa = rn; }
         });
       });
 
@@ -4630,6 +4639,54 @@ var SFERY_RUN = {
                   is: 'Eldur þarf næringu. Það sem fær athygli getur vaxið. Hugmynd er eins og logi sem slokknar ef ekki er hlúð að honum.' } },
   },
 };
+// VĚTY PODLE SFÉRY (2026-12-04, owner 20:56 „1. zkusime to. 2. ano“ — test v produkci, JEN angličtina). Návrh a zdroje CODE-read:
+// docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md (oddíl 2 pokyny, oddíl 3 zdroje). Proč: rozklad čtení ca12831e (DECISIONS 2026-12-04
+// (1)) — věta 2 o sféře nevěděla, věta 3 neměla úkol (jen „second picture … one step on“ + délka), konec obecný (VD18, VD31); úhel u sfér
+// obracel význam a „one detail the sentence does not name“ přidával detail (VD23). Platí jen pro obraz se štítkem sféry, který tu má řádek
+// (Kenaz A, B, D, E, G, H): bez úhlu, věta 1 jen obraz vlastními slovy, věty 2–4 ze zdrojů sféry (ZDROJ 2, ZDROJ 3, NAPĚTÍ), tvar konce z losu
+// a otázka runy vypnuté. Zůstává: NO COLD READING, jméno pozdě, délka, focus, ✦ z Kolekce. IS čtení beze změny (zdroje se islandsky napíšou
+// po testu, CLAUDE.md §2). Čtou: buildReadingPromptSingle, _promptDraws (vety), READING COMPOSITION, registr ㉜. Hlídá ㉶ oddíl 7.
+var SFERY_VETY_POKYN = {
+  en: {
+    v1: 'Open with this picture in your own words, adding nothing that is not in it.',
+    v2: 'Then say in plain words what the picture holds for a person. Your source: "{Z}" Let it come from there in your own words; name {R} in this sentence.',
+    v3: 'Then one sentence that stays in the same scene and shows its other side. Your source: "{Z}" No advice.',
+    v4: 'End on one open question that grows out of this tension: "{N}". Not about what the seeker feels or knows, and not a lesson.',
+  },
+};
+var SFERY_VETY = {
+  Kenaz: {
+    A: { z2: 'Something small that rubs with every step shows where attention is needed; it decides the way until someone looks at it.',
+         z3: 'Carried along, the small thing grows until it sets the pace of the whole climb.',
+         n: 'going on with it, or stopping to look' },
+    B: { z2: 'Once looked at, a thing shows its true size; much of the weight came from not stopping.',
+         z3: 'The relief can come with knowing it could have been seen much earlier.',
+         n: 'the size a thing has, and the size it gains while no one looks' },
+    D: { z2: 'Seen from above, what was avoided shows plainly, and what is seen cannot be unseen.',
+         z3: 'Knowing it changes how the way already walked looks, not the steps that were taken.',
+         n: 'what is now seen, and what will be done with it' },
+    E: { z2: 'Making something meets what is already inside the material; the shape comes from the hand and the wood together.',
+         z3: 'Forcing the plan straight through the knot would split the wood.',
+         n: 'the shape that was planned, and the shape the material allows' },
+    G: { z2: 'Where a fire is lit, people gather; the fire keeps them, and they keep the fire.',
+         z3: 'When everyone sits close and waits, no one reaches for the next piece of wood.',
+         n: 'gathering at the warmth, and keeping it alive' },
+    H: { z2: 'Light passed from one flame to another does not grow less in the first.',
+         z3: "Holding on to one's light for fear of losing it leaves the other in the dark.",
+         n: 'giving light, and fearing to have less of it' },
+  },
+};
+// Plán vět pro TOHLE čtení: {runa, stitek, v1, v2, v3, v4} hotové věty, nebo null (jiný jazyk, obraz bez řádku v SFERY_VETY).
+function _vetyPlan(drawn, lang) {
+  if (lang !== 'en' || !drawn || !_imgSfera) return null;
+  var p = _imgSfera.split('|'), x = p[0] === drawn.n && SFERY_VETY[p[0]] && SFERY_VETY[p[0]][p[1]];
+  var T = SFERY_VETY_POKYN.en;
+  if (!x) return null;
+  return { runa: p[0], stitek: p[1], v1: T.v1,
+           v2: T.v2.replace('{Z}', x.z2).replace('{R}', p[0]),
+           v3: T.v3.replace('{Z}', x.z3),
+           v4: T.v4.replace('{N}', x.n) };
+}
 // Sféra obrazu, který TOHLE čtení vylosovalo (stash _imgSfera = 'Runa|S2', nastavuje _seasonalImagery) — jen pro tutéž runu.
 function _sfera(drawn) {
   if (!drawn || !_imgSfera) return null;
@@ -4705,7 +4762,9 @@ function _imgNorm(s) { return String(s || '').trim().replace(/\.\s*$/, '').trim(
 // a jediny NAMERENY ucinek byla barva a pocasi: Raidho grey/wind 8/9 -> bez vety 0/3, grey
 // 4/12 -> 0/12 (RUNAR_EVAL_LOG 2026-09-19 „Odkud grey"). Brzda na pocasi (bod 7) pak netreba.
 // 2026-09-24: IS dorovnána na EN („í sama umhverfi“ + věta o přirovnání na metafoře) — rozbor reportů 2026-09-23.
-function _imageRules(lang) {
+var IMG_DRUHY_OBRAZ_EN = ' A second picture earns its place only when it takes the first one further — the same scene, one step on.';
+function _imageRules(lang, bezDruheho) {
+  if (lang !== 'is' && bezDruheho) return _imageRules('en').replace(IMG_DRUHY_OBRAZ_EN, '');   // plán vět podle sféry (SFERY_VETY)
   if (lang === 'is')
     return 'MYNDIN\nRúnar notar eina mynd í hverjum lestri og ber hana í gegn. Hann telur ekki upp myndir. Önnur mynd á aðeins rétt á sér ef hún færir þá fyrstu einu skrefi lengra, í sama umhverfi. Ef tvær ótengdar myndir standa hlið við hlið segja þær ekkert. Settu aldrei viðlíkingu ofan á myndlíkingu. Myndin verður að tengjast því hvar þessi manneskja stendur núna. Andrúmsloft eitt og sér er skreyting, ekki lestur. Haltu þig við það sem myndin sýnir. Bættu aðeins við nýjum hlut, manneskju eða atburði ef lesturinn þarf á því að halda. Annað lengir bara lesturinn og tekur pláss frá því sem skiptir máli.';
   return 'THE IMAGE\nRúnar uses one image per reading and carries it through; he does not list images. A second picture earns its place only when it takes the first one further — the same scene, one step on. Two unrelated pictures side by side say nothing. Never a simile stacked on a metaphor. The image must connect to where this person is standing right now — atmosphere on its own is decoration, not a reading. Keep to what the image shows. Add a new object, person or event only when the reading needs it; anything else just lengthens the reading and takes room from what matters.';
@@ -4719,8 +4778,8 @@ function _imageRules(lang) {
 // Sezona tim z produktu NEZMIZELA: dal rozhoduje o VYBERU obrazu (_runeImageCandidates
 // filtruje RUNE_IMG_SEASONS proti _seasonBucket), takze zimni obraz v lete neprijde —
 // jen uz neni PRIKAZEM v textu. Nez ji nekdo ozivi: musi vyresit prave ty domaci sceny.
-function _imageBlock(lang, imgLine) {
-  return [_imageRules(lang), imgLine].filter(Boolean).join('\n');
+function _imageBlock(lang, imgLine, bezDruheho) {
+  return [_imageRules(lang, bezDruheho), imgLine].filter(Boolean).join('\n');
 }
 
 // Mista pro JADRA obrazu (2026-09-19, handoff CODE-read #3): radek s jadrem (row[8]==='jadro')
@@ -4858,8 +4917,7 @@ function _seasonalImagery(lang, drawn, area) {
   var phrase = runePhrase || ((lang === 'is') ? img.is : img.en);
   // Misto z losu (jen radky s jadrem). Format testovan CODE-read: stitek „Staður:" dal
   // v is-grammar-qa Z002+E001, cela veta cista — proto IS jako veta, EN jako „Where:".
-  var sees = IMAGE_SEEING[lang === 'is' ? 'is' : 'en'];
-  var seeing = (typeof READ_ENGINE !== 'undefined' && sees[READ_ENGINE]) ? sees[READ_ENGINE] : sees.opus;
+  var seeing = _imageSeeing(lang);
   if (lang === 'is')
     return 'MYND — héðan kemur myndin í þessum lestri: ' + phrase
       + (placePair ? '. Þetta á sér stað ' + placePair[0] : '')
@@ -4872,6 +4930,10 @@ function _seasonalImagery(lang, drawn, area) {
 // jen pro GPT-6 sol: solu snížil převyprávění obrazu (20 → 12 z 28, EVAL_LOG 2026-09-23 (9)); u Opusu 5 bez účinku
 // a +7 % délky (2026-09-24 (13)), proto Opus dál bez něj. IS ověřeno korpusem po trojicích (EVAL_LOG 2026-09-23 (9)).
 // Klíč = READ_ENGINE (runar-utils.js); neznámý engine → opus.
+function _imageSeeing(lang) {
+  var sees = IMAGE_SEEING[lang === 'is' ? 'is' : 'en'];
+  return (typeof READ_ENGINE !== 'undefined' && sees[READ_ENGINE]) ? sees[READ_ENGINE] : sees.opus;
+}
 var IMAGE_SEEING = {
   en: { opus: 'Let it become your own seeing in the text.',
         sol:  'Let it become your own seeing in the text, down to one detail the sentence does not name.' },
@@ -5912,6 +5974,8 @@ function buildReadingPromptSingle(u, drawn, lang, corrections) {
   // na nahodnych klicich (efekt tam zadny a nahoda drzi pestrost).
   var imgLine = _seasonalImagery(lang, drawn, u && u.area);
   if (_imgPostava) imgLine += '\n' + _postavaPokyn(lang, false);   // 2026-09-30: zvíře v hlavní roli → pojmenuj ho (IMG_POSTAVA)
+  var plan = _vetyPlan(drawn, lang);   // 2026-12-04: věty 1–4 ze zdrojů sféry (SFERY_VETY) — jen EN, jen obraz s řádkem plánu
+  if (plan) imgLine = imgLine.replace(_imageSeeing(lang), plan.v1);
   var drawnKws = rk(drawn, lang).split(',').map(function(s){ return s.trim(); }).filter(Boolean);
   // v4.0: vazba plati pro OBE reci (viz komentar u RUNE_IMAGES).
   var _imgAspekt = (lang === 'is') ? _imgAspektIS : _imgAspektEN;
@@ -5940,14 +6004,16 @@ function buildReadingPromptSingle(u, drawn, lang, corrections) {
     _kus('INTENTION', 'intention', 'whole', u.intention ? _intentionContext(u.intention, lang) : ''),
   ].filter(Boolean).join('\n');
   // Uhel se losuje JEDNOU a predava i losu konce (vylouceni uhel[6] x open[1], bod C).
-  var angleDraw = _sferaUhel(drawn, lang) || _randomAngle(lang);   // P22: obraz se sférou → úhel jen z jejích (SFERY_RUN)
+  var angleDraw = plan ? '' : (_sferaUhel(drawn, lang) || _randomAngle(lang));   // P22: obraz se sférou → úhel jen z jejích (SFERY_RUN); plán vět bez úhlu
   // 2026-09-25: JEDEN los podoby oblasti pro řádek oblasti i most — jinak by obraz dosedl na jedno a konec mířil jinam.
   var areaFace = _drawAreaFace(u.area);
   return [
     parts,
-    _kus('ANGLE', 'angle draw', '1', S.angleIntro + angleDraw),
-    _kus('IMAGE', 'image draw', '1 (carried through the reading)', _imageBlock(lang, imgLine)),
-    _kus('ESSENCE', 'rune + verb draw', '2', _describeRule(lang, undefined, drawn)),   // 2026-09-22: runa kvuli Prazdne rune (ESSENCE_BLANK)
+    _kus('ANGLE', 'angle draw', '1', angleDraw ? S.angleIntro + angleDraw : ''),
+    _kus('IMAGE', 'image draw', '1 (carried through the reading)', _imageBlock(lang, imgLine, !!plan)),
+    plan ? _kus('ESSENCE', 'sphere sentence plan (source 2)', '2', plan.v2)
+         : _kus('ESSENCE', 'rune + verb draw', '2', _describeRule(lang, undefined, drawn)),   // 2026-09-22: runa kvuli Prazdne rune (ESSENCE_BLANK)
+    _kus('SENTENCE-3', 'sphere sentence plan (source 3)', '3', plan ? plan.v3 : ''),
     _kus('NO-COLD-READING', 'fixed', 'whole', _noColdRead(lang)),
     _kus('LENGTH', 'length draw', 'whole', _lengthBudget(lang)),   // 2026-08-21: delka je losovana paka, ne pevna radka packu
     // v4.1 (2026-08-22): OBLAST SE VRACI — prvni z odlozenych pak (owner: "at se
@@ -5968,7 +6034,8 @@ function buildReadingPromptSingle(u, drawn, lang, corrections) {
     // potreboval jen zrusena vyluka uhel[6] x open[1].
     // hasQ: 2026-09-26 návrat k otázce jen s otázkou. Otázka runy jako zdroj poslední věty (2026-09-24) — jen bez vlastní otázky tazatele
     // a od 2026-10-07 ne u konce ve tvaru otázky (sol ji tam opisoval) → _konecSOtazkouRuny, runar-utils.js.
-    _kus('ENDING', 'ending draw + seeking/area/question', 'last', _konecSferou(_endingShape(drawn, lang, u.seeking, u.area, areaFace, hasQ), drawn, lang, hasQ)),   // P22: + věta sféry
+    plan ? _kus('ENDING', 'sphere sentence plan (tension)', 'last', plan.v4)
+         : _kus('ENDING', 'ending draw + seeking/area/question', 'last', _konecSferou(_endingShape(drawn, lang, u.seeking, u.area, areaFace, hasQ), drawn, lang, hasQ)),   // P22: + věta sféry
     // Čočka životní runy (v4.4–v4.59) z builderu ODEBRÁNA 2026-09-26 (úklid) — od v4.60 byla vypnutá (životní runa jen
     // v Asku); _lensContext zůstává jako laboratorní funkce, návrat jen podle §26.
     _kus('NAME-PLACEMENT', 'name + draw', 'whole', S.closing(u.name)) + _kus('LANGUAGE', 'fixed', 'whole', S.langInstr ? S.langInstr : '') + _kus('CORRECTIONS', 'corrections', 'whole', getCorrPrompt(lang, corrections)),

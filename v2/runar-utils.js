@@ -425,6 +425,8 @@ function _promptDraws(prompt, lang) {
     if (line) {
       var c = line.indexOf(': ');
       var e = line.indexOf(tail, c);
+      // 2026-12-04: plán vět podle sféry má za obrazem jinou větu (SFERY_VETY_POKYN.en.v1) — bez druhé kotvy by se do obrazu započítala.
+      if (e < 0 && !isIs && typeof SFERY_VETY_POKYN !== 'undefined') e = line.indexOf(' ' + SFERY_VETY_POKYN.en.v1, c);
       if (c > 0) out.image = line.slice(c + 2, e > c ? e : undefined).replace(/\.\s*$/, '').trim();
       // Misto z jadra (2026-09-19): bez zaznamu by ho rekonstrukce hadala — tyz duvod jako
       // u cocky. Obraz se o segment mista ZKRATI, at mereni obrazu nezacne pocitat mista.
@@ -455,6 +457,13 @@ function _promptDraws(prompt, lang) {
           var x = SFERY_RUN[rn][sf], L = isIs ? 'is' : 'en';
           if (p.indexOf(x.konec[L]) !== -1) { out.sfera = sf; out.sfera_runa = rn; }
           if (x.mysl && p.indexOf(x.mysl[L]) !== -1) out.sfera_mysl = sf;
+        });
+      });
+    // 2026-12-04: plán vět podle sféry (SFERY_VETY) — které sféry zdroje v promptu stály; jen EN (_vetyPlan).
+    if (!isIs && typeof SFERY_VETY !== 'undefined')
+      Object.keys(SFERY_VETY).forEach(function (rn) {
+        Object.keys(SFERY_VETY[rn]).forEach(function (sf) {
+          if (p.indexOf(SFERY_VETY[rn][sf].z2) !== -1) { out.vety = sf; out.vety_runa = rn; }
         });
       });
 
