@@ -834,6 +834,13 @@ function _sferaUhel(drawn, lang) {
   var A = lang === 'is' ? READING_ANGLES_IS : READING_ANGLES;
   return A[sf.uhly[Math.floor(Math.random() * sf.uhly.length)]] || '';
 }
+// 2026-12-04 (owner, hlášení 4f2fb126 ke čtení ca12831e, Kenaz S3: „závěrečná je úplně špatně. Jako z předtím“): u obrazu se sférou šla do
+// konce dál otázka runy z Kolekce (u Kenazu „what do you see more clearly…“ = sféra S1) a sol z ní poskládal poslední větu („What you see
+// more clearly may be…“) i u S3. Konec čtení se sférou řídí jen věta sféry; otázka runy jen bez sféry. Pořadí losů beze změny (_endingShape
+// se volá vždy stejně). DECISIONS 2026-12-04 (1).
+function _konecSferou(konec, drawn, lang, hasQ) {
+  return _sfera(drawn) ? konec + _sferaKonec(drawn, lang) : _konecSOtazkouRuny(konec, drawn, lang, hasQ);
+}
 function _sferaKonec(drawn, lang) { var sf = _sfera(drawn); return sf ? ' ' + sf.konec[lang === 'is' ? 'is' : 'en'] : ''; }
 function _imgId(row) { return row[0] + '|' + row[2].slice(0, 24); }   // identita obrazu pro sáček i volbu: IS sloupec = oba jazyky
 function _imgPinRow(drawn) {
@@ -2153,7 +2160,7 @@ function buildReadingPromptSingle(u, drawn, lang, corrections) {
     // potreboval jen zrusena vyluka uhel[6] x open[1].
     // hasQ: 2026-09-26 návrat k otázce jen s otázkou. Otázka runy jako zdroj poslední věty (2026-09-24) — jen bez vlastní otázky tazatele
     // a od 2026-10-07 ne u konce ve tvaru otázky (sol ji tam opisoval) → _konecSOtazkouRuny, runar-utils.js.
-    _kus('ENDING', 'ending draw + seeking/area/question', 'last', _konecSOtazkouRuny(_endingShape(drawn, lang, u.seeking, u.area, areaFace, hasQ), drawn, lang, hasQ) + _sferaKonec(drawn, lang)),   // P22: + věta sféry
+    _kus('ENDING', 'ending draw + seeking/area/question', 'last', _konecSferou(_endingShape(drawn, lang, u.seeking, u.area, areaFace, hasQ), drawn, lang, hasQ)),   // P22: + věta sféry
     // Čočka životní runy (v4.4–v4.59) z builderu ODEBRÁNA 2026-09-26 (úklid) — od v4.60 byla vypnutá (životní runa jen
     // v Asku); _lensContext zůstává jako laboratorní funkce, návrat jen podle §26.
     _kus('NAME-PLACEMENT', 'name + draw', 'whole', S.closing(u.name)) + _kus('LANGUAGE', 'fixed', 'whole', S.langInstr ? S.langInstr : '') + _kus('CORRECTIONS', 'corrections', 'whole', getCorrPrompt(lang, corrections)),

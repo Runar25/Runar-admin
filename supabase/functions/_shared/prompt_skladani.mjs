@@ -124,7 +124,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.35-kenaz-s2-event';   // 2026-12-03: P22 Kenaz + obraz s událostí pro S2   // 2026-12-03: P22 Kenaz + 2 obrazy „místo s událostí“ (S1, S3)   // 2026-12-03: ✦ jen u single, ze spreadů pryč (hlášení 1df15b4c)   // 2026-12-02: P22 sféra Kenazu řídí úhel, konec a ✦ (SFERY_RUN)   // 2026-12-02: P22 Kenaz + 3 atmosférické varianty vedle tří sfér   // 2026-12-02: P22 Kenaz jen tři obrazy sfér, ostatní vypnuté   // 2026-12-02: 18 pochybných obrazů pravdivě a srozumitelně (+ 2 EN)   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
+const RUNAR_PROMPT_VERSION = 'v5.36-sphere-no-rune-question';   // 2026-12-04: čtení se sférou bez otázky runy v konci (hlášení 4f2fb126)   // 2026-12-03: P22 Kenaz + obraz s událostí pro S2   // 2026-12-03: P22 Kenaz + 2 obrazy „místo s událostí“ (S1, S3)   // 2026-12-03: ✦ jen u single, ze spreadů pryč (hlášení 1df15b4c)   // 2026-12-02: P22 sféra Kenazu řídí úhel, konec a ✦ (SFERY_RUN)   // 2026-12-02: P22 Kenaz + 3 atmosférické varianty vedle tří sfér   // 2026-12-02: P22 Kenaz jen tři obrazy sfér, ostatní vypnuté   // 2026-12-02: 18 pochybných obrazů pravdivě a srozumitelně (+ 2 EN)   // 2026-12-02: Hagalaz ✦ z 1. odstavce Kolekce (bez útěchy)   // 2026-12-02: pravdivé obrazy (Berkana, Eihwaz, Kenaz hlína)   // 2026-12-01: Hagalaz bez druhé půlky otázky runy (+ v5.25 Kenaz sféry)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -4630,6 +4630,13 @@ function _sferaUhel(drawn, lang) {
   var A = lang === 'is' ? READING_ANGLES_IS : READING_ANGLES;
   return A[sf.uhly[Math.floor(Math.random() * sf.uhly.length)]] || '';
 }
+// 2026-12-04 (owner, hlášení 4f2fb126 ke čtení ca12831e, Kenaz S3: „závěrečná je úplně špatně. Jako z předtím“): u obrazu se sférou šla do
+// konce dál otázka runy z Kolekce (u Kenazu „what do you see more clearly…“ = sféra S1) a sol z ní poskládal poslední větu („What you see
+// more clearly may be…“) i u S3. Konec čtení se sférou řídí jen věta sféry; otázka runy jen bez sféry. Pořadí losů beze změny (_endingShape
+// se volá vždy stejně). DECISIONS 2026-12-04 (1).
+function _konecSferou(konec, drawn, lang, hasQ) {
+  return _sfera(drawn) ? konec + _sferaKonec(drawn, lang) : _konecSOtazkouRuny(konec, drawn, lang, hasQ);
+}
 function _sferaKonec(drawn, lang) { var sf = _sfera(drawn); return sf ? ' ' + sf.konec[lang === 'is' ? 'is' : 'en'] : ''; }
 function _imgId(row) { return row[0] + '|' + row[2].slice(0, 24); }   // identita obrazu pro sáček i volbu: IS sloupec = oba jazyky
 function _imgPinRow(drawn) {
@@ -5949,7 +5956,7 @@ function buildReadingPromptSingle(u, drawn, lang, corrections) {
     // potreboval jen zrusena vyluka uhel[6] x open[1].
     // hasQ: 2026-09-26 návrat k otázce jen s otázkou. Otázka runy jako zdroj poslední věty (2026-09-24) — jen bez vlastní otázky tazatele
     // a od 2026-10-07 ne u konce ve tvaru otázky (sol ji tam opisoval) → _konecSOtazkouRuny, runar-utils.js.
-    _kus('ENDING', 'ending draw + seeking/area/question', 'last', _konecSOtazkouRuny(_endingShape(drawn, lang, u.seeking, u.area, areaFace, hasQ), drawn, lang, hasQ) + _sferaKonec(drawn, lang)),   // P22: + věta sféry
+    _kus('ENDING', 'ending draw + seeking/area/question', 'last', _konecSferou(_endingShape(drawn, lang, u.seeking, u.area, areaFace, hasQ), drawn, lang, hasQ)),   // P22: + věta sféry
     // Čočka životní runy (v4.4–v4.59) z builderu ODEBRÁNA 2026-09-26 (úklid) — od v4.60 byla vypnutá (životní runa jen
     // v Asku); _lensContext zůstává jako laboratorní funkce, návrat jen podle §26.
     _kus('NAME-PLACEMENT', 'name + draw', 'whole', S.closing(u.name)) + _kus('LANGUAGE', 'fixed', 'whole', S.langInstr ? S.langInstr : '') + _kus('CORRECTIONS', 'corrections', 'whole', getCorrPrompt(lang, corrections)),

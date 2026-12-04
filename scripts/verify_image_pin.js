@@ -107,7 +107,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   const SF = vm.runInContext('SFERY_RUN', S), K = runa('Kenaz'), UI = vm.runInContext('UI_TEXT', S);
   const ANG = { en: vm.runInContext('READING_ANGLES', S), is: vm.runInContext('READING_ANGLES_IS', S) };
   const sfRady = IM.filter((r) => r[0] === 'Kenaz' && r[11] && !S._imgVypnuto(r));
-  let uhel = 0, konec = 0, mysl = 0, draws = 0, n = 0;
+  let uhel = 0, konec = 0, mysl = 0, draws = 0, n = 0, otRuny = 0;
   const uhlyVidene = {};
   for (const row of sfRady) {
     vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
@@ -119,6 +119,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
       if (sf.uhly.indexOf(d.angle) === -1) uhel++;
       (uhlyVidene[row[11]] = uhlyVidene[row[11]] || new Set()).add(d.angle);
       if (p.indexOf(sf.konec[L]) === -1) konec++;
+      if (/grow out of the rune's question|eiga rót í spurningu/.test(p)) otRuny++;   // 2026-12-04: sféra řídí konec sama (4f2fb126)
       const zdroj = sf.mysl ? sf.mysl[L] : UI[L].coll_rune.Kenaz[0];
       if (p.indexOf(zdroj) === -1 || (sf.mysl && p.indexOf(UI[L].coll_rune.Kenaz[0]) !== -1)) mysl++;
       if (d.sfera !== row[11] || d.sfera_runa !== 'Kenaz' || (sf.mysl ? d.sfera_mysl !== row[11] : d.sfera_mysl)) draws++;
@@ -127,6 +128,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   const vsechny = Object.keys(uhlyVidene).every((k) => uhlyVidene[k].size === SF.Kenaz[k].uhly.length);
   rekni(sfRady.length >= 3 && !uhel && vsechny, 'sféra → úhel jen z její sady (' + sfRady.length + ' obrazů × EN/IS, ' + n + ' zadání; každá sféra prošla všechny své úhly)');
   rekni(!konec, 'sféra → za tvarem konce věta sféry (' + n + '/' + n + ')');
+  rekni(!otRuny, 'sféra → v konci není otázka runy z Kolekce (' + otRuny + ' z ' + n + ')');
   rekni(!mysl, 'sféra → ✦ ze zdroje sféry (S2, S3), S1 z Kolekce[0]');
   rekni(!draws, 'prompt_draws nese sfera, sfera_runa a sfera_mysl');
   // bez sféry beze změny: jiná runa, a Kenaz ve spreadu (sféra řídí jen single)
