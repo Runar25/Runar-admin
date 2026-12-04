@@ -55,7 +55,11 @@ Ukázka téhož jádra s jiným povrchem (S2): *„Out of the snowstorm, the wal
 ## 4. Ukázková čtení (cíl, napsaný ručně labem — ne výstup modelu; 2. verze po ownerovi)
 Owner k 1. verzi: obraz je jednoduchý, od začátku ukazuje, co se děje — není to velká metafora, takže věty 3 a 4 nemají přidávat aforismus.
 Věta 3 bere další sílu přímo ze scény; věta 4 je prostá otázka. Poslední věta S1 zůstává: přidá tření — poutník může přemýšlet, jestli
-by měl oplatit stejně a nachystat dřevo tomu, kdo přijde po něm. Věta 4 u S2 je ownerův návrh. Dřevo si poutník u S1 musí nasekat sám (owner).
+by měl oplatit stejně a nachystat dřevo tomu, kdo přijde po něm. Dřevo si poutník u S1 musí nasekat sám (owner).
+⚠️ **Oprava záznamu 2026-12-04:** do té doby tu stálo „věta 4 u S2 je ownerův návrh“. Není doloženo: větu napsal lab v 1. verzi
+(*„…a hand that will never be met?“*) a owner ji ve zprávě 2026-12-03 22:23 nejspíš citoval jako ukázku toho, co se mu nelíbí („3 a 4 se mi
+moc nelíbí … není to velká metafora“), a pochvalu „poslední věta není tak špatná“ dal větě 4 u S1 (tření „oplatit stejně“ sedí jen na S1).
+Lab citaci zapsal jako návrh, aniž ji pochopil. Co owner myslel, se ptám jeho.
 
 **S2 Přijmout**
 1. Out of the storm, the walker finds dry wood by the hut stove, left by someone.
@@ -128,8 +132,9 @@ place.* Jádro: chatu drží ti, kdo tudy jdou; nikdo nepočítá, kdo co vzal a
 ## 7. Další kroky
 1. ~~Soudce na ukázková čtení a varianty~~ — hotovo 2026-12-04, oddíl 8.
 2. Owner posoudí oddíl 8 sám (owner 2026-12-04: zkontroluje to i on).
-3. Nové obrazy z oddílu 8.4 znovu ke slepému soudci a k posouzení; islandsky napsat a ověřit ty, které projdou.
-4. Teprve potom: jak to říct modelu (vstupy, klíčová slova) — owner to teď odložil.
+3. ~~Nové obrazy z oddílu 8.4 ke soudcům~~ — kolo 2 hotovo (8.6). Teď owner vybere z oprav v 8.6; islandsky až potom.
+4. S3 v chatě nemá obraz — hledat jednu událost se zádrhelem, kde to, co patří oběma, vznikne mezi nimi (ne kamna, která patří chatě).
+5. Teprve potom: jak to říct modelu (vstupy, klíčová slova) — owner to teď odložil.
 
 ## 8. Soudci nad čtením a variantami (2026-12-04)
 **Co se testovalo:** 14 variant z oddílu 5 (A–N, klíč níž) a ukázková čtení S2 (X) a S1 (Y) z oddílu 4. Netestovaly se: emoce, S3 jako čtení,
@@ -188,3 +193,37 @@ Kontrola tvaru (postup 3.1): 0 červených. Žluté zodpovězeno: S2 „stranger
 je to čin přijetí. Škrtací zkouška: cizí váhá, sedne si = přijme, co nežádal. S3 „whoever wakes“ zní jako zvyk, ne pravidlo — riziko ponaučení
 nechávám soudci; středník drží jednu událost (noc u kamen). Zkouška opakem: „whoever wakes“ → „each in turn“ udělá z noci rozpis služeb (účet),
 děj se změní — význam nese děj, ne slovo. Návrh S2 měl původně „still warm“: *still* je oblíbené slovo modelu (system-obrazu oddíl 8.4), vyměněno.
+
+### 8.5 Rozbor Gemini (owner vložil 2026-12-04) — každé tvrzení ověřeno
+Doslova: [konzultace/zdroj-gemini-odpoved-15.md](konzultace/zdroj-gemini-odpoved-15.md). Gemini viděl můj rozbor i výsledky soudců, takže
+slepý není — jeho shoda se soudci je souhlas, ne další měření.
+| tvrzení Gemini | ověření | závěr |
+|---|---|---|
+| X: věta 1 nemá druhou stranu, věta 3 opakuje úlevu, věta 4 klišé s „taken“ | totéž řekli posuzovatel i soudce čtení | platí |
+| Y: věta 2 zdvojuje „gift“ z věty pod čtením | totéž soudce čtení | platí |
+| Y: věta 4 moralizuje, porušuje tón | soudce čtení: „lehce moralizuje, ale funguje“; owner 2026-12-03: poslední věta „není tak špatná“, dává tření | **rozpor s ownerem** — věta zůstává, rozhodne owner |
+| „10 ze 14 variant musí ven“ | Gemini jich jmenuje 9 (A–E, J, L, M, N); F nezmiňuje mezi vyřazenými a jeho větu 1 ve čtení Y chválí | počet nesedí; F a G nejsou vyřazené |
+| H bez „and feeds the stove“ | totéž posuzovatel | platí → kolo 2 (P) |
+| nové S2 a S3 „přesně splňují pravidla“ | soudci je v té chvíli neviděli; kolo 2 (8.6) to vyvrátilo u S3 a ukázalo díru u S2 | neplatí bez měření |
+
+### 8.6 Kolo 2 (2026-12-04): H bez přikládání (P), nový S2 (Q), nový S3 (R), nové čtení S2 (Z)
+Stejní tři soudci, nové subagenty, stejné podklady; moje hodnocení zapsané předem.
+| | slepý | posouzení | čtení | já předem |
+|---|---|---|---|---|
+| P S1 *…the walker moves off the warm bench by the stove.* | nejasné, jestli místo nabízí, nebo jen odchází | **střední**: „moves off“ jde číst jako ucuknutí před mokrým člověkem — chybí gesto k příjemci | — | silný− |
+| Q S2 *…hesitates, then sits on the bench the walker has just warmed.* | nejasné, kde je poutník a jestli místo nechal záměrně | **střední, k silnému**: „hesitates“ nese neochotu brát bez nálepky; chybí viditelné nesplácení; lavice teplá od kamen (P) × od těla (Q) | — | silný− |
+| R S3 *…whoever wakes puts on a log.* | koordinace bez slov divná | **slabý–střední**: zvyk přes noc, ne jedna událost; žádný zádrhel; kamna i dřevo patří chatě, nikdo nedává svoje; blízko pochváleného Ehwazu (spolupráce) | — | silný− |
+| Z čtení S2 | — | — | **střední, horní hranice**: věta 1 neuvede poutníka a neřekne, že vstal kvůli cizinci; věta 2 nejsilnější; věta 3 „nothing … nothing“ uhlazené, „asks for nothing“ říká téma; věta 4 „seat“ doslovné (autobus) | střední+ |
+**Shoda tří soudců:** u dvojice lavice chybí **záměr** — dar musí mít směr k příjemci, jinak je to pohyb, ne dar. Postavy jsou role
+(„walker“, „stranger“), kdežto ownerem chválená sušenka má tvář (kluk, sestra).
+**Co z toho plyne:** opravená dvojice je ve skutečnosti pár od krbu (G-S1-kreslo *„One gets up … and waves the other into it“*, G-S2-kreslo
+*„…this time doesn't argue“*) přenesený do chaty; chata k němu přidává promoklého cizince — potřebu a cenu. S3 v chatě zatím nemá obraz:
+K říká vrstvu nahlas, R nemá událost ani dar.
+
+**Opravy podle kola 2 (lab, dál neměřeno — další kolo soudců by byla oprava po kouscích, system-obrazu P5; rozhodne owner):**
+| | znění | co opravuje |
+|---|---|---|
+| S1 | *When a soaked stranger comes in, the walker gets up and waves them to the warm bench.* | gesto k příjemci (16 slov) |
+| S2 | *A soaked stranger hesitates, then sits in the warm place a walker has given up.* | záměr („given up“), „a walker“ uveden, teplo jedním zdrojem |
+| čtení S2 | 1. *A soaked stranger hesitates, then sits in the warm place a walker has given up.* 2. *Taking someone's warm place can be harder than staying cold.* 3. *The stranger has nothing to give back, and the walker is not waiting for it.* 4. *What help have you turned down because you could not pay it back?* | věta 3 bez symetrie a bez pojmenování; věta 4 navazuje na tření z věty 3 místo doslovného „seat“ |
+Islandsky zatím nic: žádný z nových obrazů nevyšel jako silný; islandština až po ownerově výběru.
