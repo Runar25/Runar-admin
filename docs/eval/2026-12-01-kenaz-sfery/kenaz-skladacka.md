@@ -82,6 +82,9 @@ něco ubude, a o to jde. tohle je potřeba v člověku vyvolat, i když jde o ba
 4. **Banalita, která nese velkou myšlenku** — tutéž myšlenku napsal Jefferson (dopis McPhersonovi, 13. 8. 1813): kdo si zapálí svíčku od
    mé, dostane světlo a mně neubude. Otázka z obyčejné věci otevírá velkou (sdílené vědění neubývá).
 Hranice: výzkum je o zvědavosti a paměti obecně, ne o čtení run; jak zapůsobí u nás, ukáže test.
+**Zkouška sféry otázkou (owner 2026-12-04 „1. ano“):** sféra se bere, jen když její napětí unese otázku, která (1) nejde zodpovědět
+„ano/ne“ bez přemýšlení — mezera na dosah, ne samozřejmá; (2) není ponaučení v přestrojení; (3) stojí na konkrétní věci nebo ději z obrazu.
+Soudce konců čtení s těmito měřítky **neprošel kalibrací** (2026-12-04, 1 subagent, 85 čtení z ownerových hlášení): 4 ownerovy vady VD32 nechytil ani jednu (0/4, u všech „stojí na obrazu, otevírá napětí“) a 29 ze 65 pochválených čtení označil jako prázdný konec — měřítka tedy neměří to, co ownerovi na konci vadí; do nacti_cteni nejde, slouží jen jako lidská zkouška sféry při tvorbě. Do promptu se to nepíše (memory co-dela-cteni-silnym: měří se, nevynucuje).
 Hranice: otázky jsou vzor směru — model je bude psát sám; vzorová věta v promptu se opisuje (RUNAR_DESIGN „Slova, která dáváme modelu“ bod 10).
 
 **Sdílené obrazy (owner 2026-12-04):** *„nějaký obraz můžou sdílet různé runy, pokud to, co se v obraze děje, je jiné … pokud se mi to nebude
