@@ -67,17 +67,44 @@ Asku; jen tady smí působit emoce* — stav „neověřeno, ukáže test“. C�
 | Oheň potřebuje potravu | Jak dlouho hřeje oheň, do kterého už nikdo nepřikládá? |
 | Oheň svolá lidi | Kdo přiloží, když u ohně sedí všichni? |
 | Předat a neubude | Co ubude světlu, od kterého se zapálilo jiné? |
+**Ask (owner 2026-12-04):** *„s tím, že vede do Asku, byl Geminiho nápad. pro mě je Ask zatím tím, co je teď v produkci. ale i jeho verzi
+vyzkoušíme.“* → „vede do Asku“ je verze Gemini k testu, ne rozhodnutí; Ask zůstává produkční.
+**Owner k otázce „Co ubude světlu, od kterého se zapálilo jiné?“:** *„je to hluboká otázka … spousta lidí se doopravdy nad tím zamyslí, jestli
+něco ubude, a o to jde. tohle je potřeba v člověku vyvolat, i když jde o banální věc.“*
+**Proč taková otázka působí (rešerše 2026-12-04):**
+1. **Mezera ve vědění** — zvědavost vzniká, když pozornost padne na konkrétní mezeru mezi tím, co člověk ví a chce vědět; nejsilnější je
+   u střední mezery, ne u úplně neznámého ani u jasného (Loewenstein 1994; Golman & Loewenstein; obrácené U ve studii důvěry). Otázka o světle
+   má odpověď na dosah („neubude nic?“), ale ne samozřejmou → střední mezera.
+2. **Odpověď, kterou si člověk najde sám, drží** — co si člověk vytvoří, pamatuje si lépe než přečtené (efekt generování, Slamecka & Graf 1978,
+   mnohokrát zopakovaný, s mezemi). Proto otázka, ne ponaučení.
+3. **Vedené objevování, ne přesvědčování** — v terapii (Padesky) má otázka vést k vlastnímu objevu, ne k odpovědi, kterou tazatel už má;
+   výzkum je řídký: Sokratovské otázky předpovídají zlepšení z jednoho sezení na další (přehled 2023).
+4. **Banalita, která nese velkou myšlenku** — tutéž myšlenku napsal Jefferson (dopis McPhersonovi, 13. 8. 1813): kdo si zapálí svíčku od
+   mé, dostane světlo a mně neubude. Otázka z obyčejné věci otevírá velkou (sdílené vědění neubývá).
+Hranice: výzkum je o zvědavosti a paměti obecně, ne o čtení run; jak zapůsobí u nás, ukáže test.
 Hranice: otázky jsou vzor směru — model je bude psát sám; vzorová věta v promptu se opisuje (RUNAR_DESIGN „Slova, která dáváme modelu“ bod 10).
 
 **Sdílené obrazy (owner 2026-12-04):** *„nějaký obraz můžou sdílet různé runy, pokud to, co se v obraze děje, je jiné … pokud se mi to nebude
 líbit, tak to opravíme.“* → Jeviště i zárodek smí sdílet víc run; Kenazu patří sféra, jen když DĚJ je Kenazův. Moje otázka „kterou sféru
 přenechat jiné runě“ mířila na děj („oheň svolá lidi“ může být děj Wunja) — rozhodne se u obrazu, ne předem.
 
+## 3c. Doplněno 2026-12-04 (owner „2. ano doplň“): role seekera, islandská slova, odhad modelu — u každého zárodku
+| Z | role seekera | islandsky (korpus Risamálheild) | co asi model přidá nebo řekne (odhad z V4 oddílu 8) |
+|---|---|---|---|
+| Z1 bota | **v ději** (ty se zastavíš a vysypeš) | *steinn í skónum* 9 · *sandkorn* 797 · *flís* 4249, *flís í fingri* 5 | dotvoří svah a únavu; řekne „small things“ → poučka; u třísky sklouzne k Thurisazu |
+| Z2 oheň | **v ději** (přikládáš) nebo **pozorovatel** (díváš se) | *eldiviður* 285 · *þurran við* 5 · *blautan við* 12 | přidá praskání, jiskry, chlad za zády; „keep the fire going“ → rada |
+| Z3 okno v noci | **pozorovatel** (jdeš k němu) | *ljós í glugga* 89 · *slokknaði ljósið* 29 | dotvoří tmu a cestu; „someone is waiting“ → tvrzení o čtenáři, hlídat |
+| Z4 hlas v mlze | **v ději** (slyšíš a poznáš) | *í þokunni* 745 · *kunnugleg rödd* 30 · *bergmál* 1230 | přidá chlad a vlhko; u ozvěny „you hear yourself“ → psychologizování |
+| Z5 dřevo nebo hlína v rukou | **v ději** (tvaruješ) | *trébútur* 10 · *leirinn* 1145 | řekne „the shape was always there“ (J6a) — cliché sochaře; hlídat |
+| Z6 svíčka od svíčky | **v ději** (zapaluješ, předáváš) | *kveikja á kerti* 1298 | „light shared is not lessened“ — opíše myšlenku jako poučku; nechat jako otázku |
+| Z7 ruka v mrazu | **v ději** (cítíš) | *náladofi* (brnění) 194 · *dofin* 3244 · *dofnar* 1522 | přidá sníh a výšlap; „pain means you are alive“ → kázání |
+Islandská slova jsou zatím jen slova a spojení v korpusu; celé věty obrazů se ověří Greynirem, až budou (CLAUDE.md §2).
+
 ## 4. Co ještě chybí, než z toho složíme obraz
 1. **Cíl runy** — co si má člověk po Kenazu odnést; určí owner (rozbor, oddíl 5).
-2. **Role seekera u každého zárodku** — kdo koná: ty (bota, svíčka), někdo jiný (okno), nikdo (oheň dohasíná).
-3. **Islandská slova** k zárodkům a proměnným — psát islandsky od začátku, ověřit (CLAUDE.md §2); u každé proměnné, že je na Islandu pravdivá.
-4. **Odhad modelu u obrazu** — pole `model_odhad` ze systému V4 (co přidá, co vysloví); v tabulce sfér je zatím jen u sfér.
+2. ~~Role seekera u každého zárodku~~ — doplněno v 3c.
+3. **Islandská slova** — slova a spojení doplněna v 3c; celé věty až s obrazy; — psát islandsky od začátku, ověřit (CLAUDE.md §2); u každé proměnné, že je na Islandu pravdivá.
+4. **Odhad modelu** — u zárodků doplněn v 3c; u hotového obrazu pole `model_odhad` (systém V4).
 5. **Výběr sfér** — kterých z osmi se drží Kenaz a kterou půjčuje jiné runě (Wunjo, Gebo, Raidho).
 6. **Soudce, který runu zná** (systém V4, P2) — ne hádání runy z popisů; dnešní popis Kenazu nová jádra nezná.
 7. **Pokyn modelu** (rozbor, oddíl 8) — až budou obrazy.
