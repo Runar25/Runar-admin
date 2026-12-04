@@ -247,7 +247,8 @@ Islandsky zatím nic: žádný z nových obrazů nevyšel jako silný; islandšt
   ⚠️ **Oprava (owner 2026-12-04):** *„ten čin sestry jako malého dítěte je právě to velmi důležité“* — lab tvrdil, že sušenka funguje jen
   cenou a činem, ne tím, kdo koná. Špatně: malé dítě je ta cena. Od dítěte nikdo dar nečeká a poslední sušenka je pro ně hodně (v kánonu
   `RUNAR_DESIGN.md` ř. 96 posune sušenku kluk sestře). Tvář si tedy místo zaslouží, když **mění cenu nebo očekávání činu**; nezaslouží,
-  když přinese vlastní důvod daru (slušnost ke stáří, soucit). U chaty zatím nezkoušeno.
+  když přinese vlastní důvod daru (slušnost ke stáří, soucit). U chaty zatím nezkoušeno. ⚠️ Jen úsudek labu, ne pravidlo — vedl
+  k ponožkám (8.8); owner smysl sušenky upřesnil v 8.10.
 - **Islandsky:** owner *„napřed EN“*.
 
 ### 8.8 Dítě v chatě, oba směry (lab 2026-12-04, neověřené soudcem ani islandsky)

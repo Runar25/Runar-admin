@@ -163,8 +163,8 @@ Slovo bez vrstvy jde pryč; děj, který žádnou sféru nenese, není obraz run
 v akci) · věta 4 = závěrečný hrot (otázka; emoce smí měnit jen ji) · definice runy jako samostatná věta pod čtením. Věty 3 a 4 v téhle podobě
 zatím neověřené (kostra oddíl 5).
 **Kázání ve čtení — zkouška pro soudce (owner 2026-12-04, „8. ano“):** věta, která trochu moralizuje, se automaticky nevyřazuje. Soudce se
-ptá: **přidá věta nový pohled, nebo jen zopakuje ponaučení, které už obraz řekl?** Nový pohled zůstává, opakované ponaučení jde pryč; kázáním je
-verdikt (co je správné, co má člověk udělat). Owner: *„nechtěl bych aby byla automaticky vyloučena jelikož tohle zrovna dodává něco do čtení.
+ptá: **přidá věta nový pohled, nebo jen zopakuje ponaučení, které už obraz řekl?** Soudce odpověď zapíše jako údaj; nevyřazuje ani opakované
+ponaučení — o větě rozhoduje čtení jako celek a owner. Owner: *„nechtěl bych aby byla automaticky vyloučena jelikož tohle zrovna dodává něco do čtení.
 díky tomu není suché“* — k větě *„What would be left in the hut if each one who passed had only taken?“* (průchod chaty, oddíl 8.7). Platí pro
 soudce a výběr; věta zadání pro model (*„Rúnar never judges, moralizes or lectures.“*) se tím nemění — co v zadání stojí, model zesílí (oddíl 8).
 
