@@ -115,6 +115,20 @@ proč: vítr sfoukl · cena: světlo pro mrtvého blízkého · děj: předat a 
 *„jsou silné. i zrno jako kámen. z vrcholu.. ale to jsou také obrazy, které se líbí mně, ale někdo jiný třeba bude chtít jiné.“* → silné:
 písek do svahu, dva u ohně, zrno jako kámen, z vrcholu; a pro banku: k jedné sféře víc obrazů z různých jevišť, protože vkus se liší.
 
+## Druhé kolo lžíce a svíčky (owner 2026-12-04)
+- Owner k lžíci: *„nevadí, že koná nůž, protože nemůže konat sám … představím si člověka“*; vadí **dva předměty (nůž a lžíce) bez jasného děje**
+  — *„je dobré vědět, jak ten model pak ta slova použije. kdybys řekl carve wooden spoon, end up to be a fork … jen naznačuji“* (směr:
+  jasný viditelný výsledek, jiný než plán). Verze se sukem: *„3. tohle je dobrý.“*
+  - **EN:** *Carving a spoon by the stove, you hit a knot, and the handle must curve around it.* (16)
+  - **IS:** *Þegar þú tálgar skeið við eldavélina lendirðu á kvisti og skaftið verður að sveigja fram hjá honum.* — Greynir OK; „tálga“ 1211,
+    „á kvisti“ 257, „skaftið“ 2005, „fram hjá honum“ 2095
+- Owner ke svíčce: *„to jsi opravil dobře. je to lépe čitelné. akorát ten popis s hřbitovem asi nebudeme používat. to už je lepší kostel nebo něco jiného.“*
+  - **EN:** *In church on Christmas Eve, a draught takes her candle, and you relight it from yours.* (16)
+  - **IS:** *Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu.* — Greynir OK; „aftansöng á
+    aðfangadag“ 17, „kerti í kirkjunni“ 8, „slokknar á kertinu“ 9, „í dragsúgnum“ 5, „kveikir aftur á“ 18. Že na Islandu lidé v kostele drží
+    svíčky, je jen obecné povědomí — neověřeno zdrojem.
+- Owner k silným: přidal **dva u ohně** a **ostatní přijdou k ohni** (*„taky silné“*).
+
 ## Hranice
 Návrh; slepý soudce ani čtení zatím ne. Korpus u slov a spojení, Greynir u celých vět; spojení s 0 v korpusu tu nejsou. Islandská pravdivost
 scén (naplavené dřevo, slunovrat, chata s kamny) je obecně známá, ne ověřená zdrojem.
