@@ -284,6 +284,10 @@
   "H64": {
    "typ": "pokyn",
    "overeno": "souhlasí s měřením v docs/eval/2026-11-27-jak-model-pracuje/pro-gpt-gemini.md (53 čtení) a s RUNAR_DESIGN „Slova, která dáváme modelu“ bod 1; nosič: verify_obrazy_navrh.js (model_odhad) + mapa pravidel"
+  },
+  "H65": {
+   "typ": "rozhodnutí",
+   "overeno": "citace v přepisu 19d97179 (owner, 2026-12-04); „vede do Asku“ pochází z metodiky Gemini 2026-12-02 (konzultace/2026-12-02-gemini-metodika-vrstev.md), ne od ownera; Ask v produkci beze změny; jádro bez rozporu"
   }
  }
 }

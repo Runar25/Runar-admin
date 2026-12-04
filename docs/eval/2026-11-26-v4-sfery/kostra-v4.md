@@ -98,7 +98,7 @@ Obraz dodáváme my, věty 2–4 píše model ze vstupů (H14, H23).
 | 2 vnitřní kompas | přeloží síly z věty 1 na obecný lidský princip, ve třetí osobě — čtenář pochopí, na co se v obrazu dívá, bez slovníkové definice runy (H57) | ✅ směr; test zatím ne |
 | definice runy | slovníková definice runy jako samostatná věta pod čtením, podobně jako myšlenka ✦ — owner ji chce mít, ale mimo čtyři věty (H58) | ✅ směr; podoba a místo v UI zatím ne |
 | 3 třecí bod | zapojí další sílu obrazu (vedlejší účinek, přílišná síla, špatná chvíle) a ukáže, kde v lidském jednání vzniká chyba nebo slepé místo; kulisy věty 1 neopakuje | 🔶 neověřeno — ukáže test |
-| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami; vede do Asku; jen tady smí působit emoce (oddíl 6) | 🔶 neověřeno — ukáže test |
+| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami; jen tady smí působit emoce (oddíl 6). Ask zůstává produkční; „vede do Asku“ je verze Gemini k testu (H65) | 🔶 neověřeno — ukáže test |
 | každá věta | každá věta dostane vlastní vstup, který ji mírně pozmění — aby dvě čtení téže runy nezněla stejně (H20) | ✅ směr |
 | osoba | čtení ve třetí osobě bez „you“, aby neříkalo nic o čtenáři (H27); „you“ jako pozorovatel se zkusí až po T4 (H46) | ✅ zkouší se |
 Testy T2–T4b měřily starší podobu vět; jejich data platí jako údaj o modelu, ne jako rozhodnutí o dramaturgii. Z v2 víme, že model bere

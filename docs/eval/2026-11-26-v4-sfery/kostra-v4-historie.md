@@ -174,6 +174,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     podle ownera hodně důležité. Zapsat, ať se to nehledá pořád znovu. K chatě: dřevo si poutník může muset udělat sám; věty 3 a 4 ukázky se
     mu nelíbí (obraz je jednoduchý, ukazuje od začátku, co se děje, není to velká metafora); poslední věta S1 dobrá — přidá tření, že by
     poutník měl oplatit stejně a nachystat dřevo dalšímu. Chce chatu obohatit a najít víc variant.
+65. **Věta 4 „vede do Asku“ je nápad Gemini, ne rozhodnutí** (2026-12-04, k Kenazu, předáno session Runar-read, ověřeno v přepisu 19d97179):
+    *„s tim ze vede do ASK byla gemini napad. pro me je ASK zatim tim co je ted v produkci. ale i jeho verzy vyzkousime.“* Ask zůstává
+    takový, jaký je v produkci; verze Gemini (konec čtení jako dveře do Asku) se vyzkouší.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
