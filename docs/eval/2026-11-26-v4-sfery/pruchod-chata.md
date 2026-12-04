@@ -59,7 +59,8 @@ by měl oplatit stejně a nachystat dřevo tomu, kdo přijde po něm. Dřevo si 
 ⚠️ **Oprava záznamu 2026-12-04:** do té doby tu stálo „věta 4 u S2 je ownerův návrh“. Není doloženo: větu napsal lab v 1. verzi
 (*„…a hand that will never be met?“*) a owner ji ve zprávě 2026-12-03 22:23 nejspíš citoval jako ukázku toho, co se mu nelíbí („3 a 4 se mi
 moc nelíbí … není to velká metafora“), a pochvalu „poslední věta není tak špatná“ dal větě 4 u S1 (tření „oplatit stejně“ sedí jen na S1).
-Lab citaci zapsal jako návrh, aniž ji pochopil. Co owner myslel, se ptám jeho.
+Lab citaci zapsal jako návrh, aniž ji pochopil. Owner 2026-12-04: *„je to věta na zamyšlení. s tím co znamená warmth … necháme to. není to
+špatné“* — věta 4 u S2 zůstává jako věta na zamyšlení (co je teplo). Slabé je čtení X jako celek: věta 1 nemá druhou stranu (oddíl 8.2).
 
 **S2 Přijmout**
 1. Out of the storm, the walker finds dry wood by the hut stove, left by someone.
@@ -132,7 +133,8 @@ place.* Jádro: chatu drží ti, kdo tudy jdou; nikdo nepočítá, kdo co vzal a
 ## 7. Další kroky
 1. ~~Soudce na ukázková čtení a varianty~~ — hotovo 2026-12-04, oddíl 8.
 2. Owner posoudí oddíl 8 sám (owner 2026-12-04: zkontroluje to i on).
-3. ~~Nové obrazy z oddílu 8.4 ke soudcům~~ — kolo 2 hotovo (8.6). Teď owner vybere z oprav v 8.6; islandsky až potom.
+3. ~~Nové obrazy z oddílu 8.4 ke soudcům~~ — kolo 2 hotovo (8.6). Owner 2026-12-04: *„napřed EN“* — nejdřív usadit angličtinu
+   (opravy v 8.6), islandsky až potom.
 4. S3 v chatě nemá obraz — hledat jednu událost se zádrhelem, kde to, co patří oběma, vznikne mezi nimi (ne kamna, která patří chatě).
 5. Teprve potom: jak to říct modelu (vstupy, klíčová slova) — owner to teď odložil.
 
@@ -201,7 +203,7 @@ slepý není — jeho shoda se soudci je souhlas, ne další měření.
 |---|---|---|
 | X: věta 1 nemá druhou stranu, věta 3 opakuje úlevu, věta 4 klišé s „taken“ | totéž řekli posuzovatel i soudce čtení | platí |
 | Y: věta 2 zdvojuje „gift“ z věty pod čtením | totéž soudce čtení | platí |
-| Y: věta 4 moralizuje, porušuje tón | soudce čtení: „lehce moralizuje, ale funguje“; owner 2026-12-03: poslední věta „není tak špatná“, dává tření | **rozpor s ownerem** — věta zůstává, rozhodne owner |
+| Y: věta 4 moralizuje, porušuje tón | soudce čtení: „lehce moralizuje, ale funguje“; owner 2026-12-03: poslední věta „není tak špatná“, dává tření | **owner 2026-12-04: zůstává** (8.7) |
 | „10 ze 14 variant musí ven“ | Gemini jich jmenuje 9 (A–E, J, L, M, N); F nezmiňuje mezi vyřazenými a jeho větu 1 ve čtení Y chválí | počet nesedí; F a G nejsou vyřazené |
 | H bez „and feeds the stove“ | totéž posuzovatel | platí → kolo 2 (P) |
 | nové S2 a S3 „přesně splňují pravidla“ | soudci je v té chvíli neviděli; kolo 2 (8.6) to vyvrátilo u S3 a ukázalo díru u S2 | neplatí bez měření |
@@ -227,3 +229,19 @@ K říká vrstvu nahlas, R nemá událost ani dar.
 | S2 | *A soaked stranger hesitates, then sits in the warm place a walker has given up.* | záměr („given up“), „a walker“ uveden, teplo jedním zdrojem |
 | čtení S2 | 1. *A soaked stranger hesitates, then sits in the warm place a walker has given up.* 2. *Taking someone's warm place can be harder than staying cold.* 3. *The stranger has nothing to give back, and the walker is not waiting for it.* 4. *What help have you turned down because you could not pay it back?* | věta 3 bez symetrie a bez pojmenování; věta 4 navazuje na tření z věty 3 místo doslovného „seat“ |
 Islandsky zatím nic: žádný z nových obrazů nevyšel jako silný; islandština až po ownerově výběru.
+
+### 8.7 Owner k rozboru (2026-12-04) a názor labu
+- **Věta 4 čtení S1** (*„What would be left in the hut…“*): zůstává. Owner: *„pokud trochu takhle moralizuje tak mi to klidně nahlas, ale
+  nechtěl bych aby byla automaticky vyloučena jelikož tohle zrovna dodává něco do čtení. díky tomu není suché“* a ptá se, jestli nejsme
+  v něčem příliš přísní. Ověřeno, kde přísnost sedí: soudce čtení ji nevyřadil („SILNÝ s výhradou“), postup-obraz ani skripty kázání
+  nehlídají; vyřadit ji chtěl jen Gemini. Absolutní je jediná věta produkčního zadání *„Rúnar never judges, moralizes or lectures.“*
+  (`v2/runar-character.js:24`). **Názor labu (neměřeno):** kázání je, když Rúnar vynese verdikt nebo řekne, co je správné; tahle otázka
+  verdikt nevynese, jen ukáže řetěz lidí přes čas a závěr nechá hledači — „trochu“ je v tom, že má jednu slušnou odpověď. Zkouška pro
+  soudce: přidá věta nový pohled, nebo jen zopakuje ponaučení obrazu? Pokyn pro model měnit nedoporučuju: co stojí v zadání, model zesílí
+  (system-obrazu oddíl 8).
+- **Věta 4 čtení S2** (*„Can warmth be taken…“*): zůstává (oddíl 4).
+- **Tvář postav** (*„walker“, „stranger“*): owner chce vysvětlit proč. Lab: tvář si místo musí zasloužit stejně jako osoba
+  (DECISIONS 2026-11-14 (6)). U chaty by ho nezasloužila: vztah nebo věk přinese vlastní důvod daru (sestra = rodina, starý muž = slušnost
+  „uvolni místo“), který Gebo přebije; „stranger“ naopak nese V5 — cizí se už nepotkají, nemá jak splatit. Sušenka nefunguje kvůli tváři
+  (pekařka tvář má a je „nic neříkající“), ale kvůli ceně a činu. Skutečná vada je jen „the walker“ bez uvedení (soudce čtení).
+- **Islandsky:** owner *„napřed EN“*.
