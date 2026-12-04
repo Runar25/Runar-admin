@@ -229,7 +229,7 @@ for (const L of ['en', 'is']) {
     const cizi = AREAS2[L === 'is' ? 'en' : 'is'][2];
     rekni(most(cizi, L, 0) === FACES[2][0][L][1], L + '  štítek oblasti v druhém jazyce dá tentýž cíl mostu');
     // celý builder: jeden los pro obojí + zápis do draws; všechny podoby padnou
-    let nesoulad = 0, bezZapisu = 0; const videno = FACES.map(() => new Set());
+    let nesoulad = 0, bezZapisu = 0, sPlanem = 0; const videno = FACES.map(() => new Set());
     for (let n = 0; n < 1200; n++) {
       const i = n % FACES.length;
       const p = bld({ name: 'Anna', area: AREAS2[L][i], seeking: '', question: '', intention: '' }, RUNES2[n % RUNES2.length], L, []);
@@ -237,10 +237,12 @@ for (const L of ['en', 'is']) {
       const k = dr ? dr.area_face : undefined;
       if (typeof k !== 'number') { bezZapisu++; continue; }
       videno[i].add(k);
+      // 2026-12-04 (v5.39, DECISIONS 2026-12-04 (3)): plán vět podle sféry nahrazuje konec otázkou z napětí sféry — most tam není záměrně.
+      if (dr.vety) { sPlanem++; continue; }
       if (p.indexOf(FACES[i][k][L][1]) === -1) nesoulad++;
     }
     rekni(bezZapisu === 0, L + '  _promptDraws zapíše podobu u každého čtení s oblastí (1200 promptů)');
-    rekni(nesoulad === 0, L + '  řádek oblasti a most mají v jednom čtení TUTÉŽ podobu');
+    rekni(nesoulad === 0 && sPlanem < 1200 / 4, L + '  řádek oblasti a most mají v jednom čtení TUTÉŽ podobu' + (sPlanem ? ' (' + sPlanem + ' čtení s plánem vět podle sféry bez mostu — záměr)' : ''));
     rekni(videno.every((st, i) => st.size === FACES[i].length), L + '  všechny podoby padají (' + videno.map((st) => st.size).join('/') + ')');
     const bez = drw(bld({ name: 'Anna', area: '', seeking: '', question: '', intention: '' }, RUNES2[3], L, []), L);
     rekni(bez && bez.area_face === undefined, L + '  bez oblasti se podoba nezapisuje');
