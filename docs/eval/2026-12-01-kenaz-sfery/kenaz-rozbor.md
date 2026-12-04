@@ -26,6 +26,19 @@ Pozn. (§23): stínová stránka „vřed / horečka“ je doložená jen v hist
 **Malé světlo dá obrys tomu, co bylo ve tmě, a co jednou vidíš, už nevidíš jinak; světlo žije, jen dokud ho živíš, a z toho, co dostalo
 obrys, se dá tvořit.**
 
+## 2b. Jiné popisy Kenazu — jádra, která nejsou „světlo ve tmě“ (owner 2026-12-04: „chci nějaké další popisy, které nebudou jako tenhle“)
+Proč: jádro v oddílu 2 je výtah z popisu, který vznikl jako **čtení modelu** (2026-09-22) — a obrazy pak mluví stejně. Každé jádro níž stojí
+na jiném zdroji a otevírá jiná jeviště. Návrhy, ne kánon; výběr je ownerův.
+| # | jádro (mechanismus) | odkud | jeviště, která otevře |
+|---|---|---|---|
+| J1 | **Oheň uprostřed lidí** — kde hoří, tam se lidé shromáždí; síň žije, dokud v ní hoří | staroanglická báseň: plamen „hoří, kde uvnitř odpočívají urození“ | krb ve sdílené chatě, oheň na pláži pro dva, světlo v okně, ke kterému se jde |
+| J2 | **Co je uvnitř, se dere ven** — horko a otok jsou znamení, že tělo bojuje; zahojí se, až se to otevře | norská a islandská báseň: *kaun* = vřed | tříska, která sama vyleze; horečka, která se zlomí; slovo, které musí ven |
+| J3 | **Poznat** — známé se náhle vybaví: hlas, tvář, cesta | islandské *kenna* = poznat (BÍN); spojení se jménem runy je jen novodobá souvislost, ne etymologie (§23) | hlas v mlze, stopa, kterou poznáš, dům, který poznáš z dálky |
+| J4 | **Naučit / předat** — dovednost jde z ruky do ruky a neubude | *kenna* = učit (BÍN); pochodeň se zapaluje od pochodně | otec učí brousit nůž, svíčka zapálená od svíčky, ukázat cestu |
+| J5 | **Cítit, co bolí** — dokud něco bolí, víš, kde to je | *kenna til* = cítit bolest (BÍN) + *kaun* | otlak v botě, studená ruka, která se ohřívá a brní |
+| J6 | **Tvar uvnitř materiálu** — řemeslník vidí, co v kusu je, a jen to vyndá | ownerův popis (tvořivý oheň) bez světla; naše brána: tvoření je Kenaz, když v něm je vidění tvaru | dřevo, ze kterého vystoupí lžíce; kámen, který se dá rozštípnout po žíle |
+Hranice: J3–J5 stojí na slovníku islandštiny, ne na dokladu, že to runa znamenala — jsou to nápady pro naše kánonické rozhodnutí.
+
 ## 3. Vrstvy — síly Kenazu, každá s mechanikou a podobami (bez prostředí)
 | V | vrstva (lidský význam) | citace z popisu | fyzika / psychologie za tím | slovesa | podoby (víc než symbol) |
 |---|---|---|---|---|---|
@@ -43,11 +56,14 @@ obrys, se dá tvořit.**
 | S1 Odhalení | V1 v malém okruhu (V3) dá V2 obrys (V4) — a už to nejde nevidět (V5) | „světlo, které něco odhalí … co bychom raději neviděli“ |
 | S2 Tvoření | co dostalo obrys (V4), s tím se dá pracovat (V6) | „s tím přichází možnost něco vytvořit, opravit nebo změnit“ |
 | S3 Péče o oheň | V7 udrží V1, bez V7 V1 slábne; čemu dáš pozornost, roste | „oheň potřebuje potravu … bez péče zase zhasne“ |
-| (kandidát) S4 Použij, co máš | V1 už je; nehledat další světlo, ale podívat se, co ukazuje | „Možná nejde o to hledat další světlo. Možná už nějaké máš.“ — v našich sférách chybí; je to pointa ownerova popisu |
+⛔ **Opraveno 2026-12-04 (owner: „pokud je tam jen moje poznámka a ty to vezmeš jako pravidlo, tak je něco s tebou fakt špatně … kdy a proč to
+vzniklo?“):** tu stál kandidát „S4 Použij, co máš“ a oddíl 5 dělal z poslední otázky popisu „cíl runy“. Obojí je závěr jednoho **čtení**:
+popisy v `RUNAR_POPISY_RUN.md` vznikly 2026-09-22 promptem *„Udělej mi čtení runy <X>. Jako bys mi říkal, co znamená.“* (hlavička toho docu,
+commit 09518a3) — jejich poslední věty („Možná už nějaké máš.“ · „Co právě teď vidíš jasněji…“) jsou rétorický konec čtení, ne pravidlo ani
+sféra. Zůstává jen jako jeden z možných konců.
 
 ## 5. Cíl — co si má člověk odnést
-Ownerova vlastní otázka z popisu je cílem celé runy: **„Co právě teď vidíš jasněji než předtím — a co s tím uděláš, když už to nejde
-nevidět?“** Tedy: všimnout si světla, které už má, a rozhodnout se, co s tím, co ukázalo. Ne „najdi osvícení“.
+⛔ Nerozhodnuto. Viz poznámka výš; cíl runy určí owner.
 
 ## 6. Stín — do detailu (každý s mechanikou, aby šel do obrazu)
 1. **Světlo, které bolí** (kánon) — ukáže, co bychom raději neviděli; mechanika V5: zpátky to nejde.
