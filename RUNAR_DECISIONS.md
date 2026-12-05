@@ -14458,3 +14458,17 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   návrh osobitého závěru (Norny už ho mají) — `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md`, čeká na ownerovo ano ke znění.
 - **Nosič:** `RUNAR_DESIGN.md` „Délka a tvar obrazu“ bod 5 (opraveno); `scripts/verify_obrazy_navrh.js` jen horní mez 16.
 - Affected doc(s): `RUNAR_DESIGN.md` (bod 5), `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` — v témže commitu.
+
+## 2026-12-05 (14) — Kříž má vlastní závěr: co střed drží pohromadě (v5.41)
+
+- **Rozhodl:** owner 2026-12-05 23:32 (rozhodnutí) *„1. ano, napřed kříž“* v session CODE-read k návrhu závěrů Kříže, Podkovy a Yggdrasilu
+  (`docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` oddíl 4; ověřeno `najdi_v_konverzacich.js`). Navazuje na (13): spready jedou na v2.
+- **Co:** `landing` Kříže (`v2/runar-character.js`, EN i IS) místo sdíleného „what has become visible …“: *„End on what the centre holds
+  together: the one thing the four around it all press on … and no verdict on the seeker's life.“* / *„Endaðu á því sem miðjan heldur saman …
+  Ekki heldur dómur um líf leitandans.“* — záměr Kříže integration (RUNAR_SPREADY „Co má uživatel cítit na konci“). Podkova a Yggdrasil
+  beze změny (další na řadě). Islandské uvozovky „…“ (dřív zavírací ").
+- **Ověřeno (bez API, owner 2026-12-05 „žádné API“):** zadání serverovou cestou EN + IS: nový závěr 1×, starý 0×, Podkova svůj 1× / nový 0×;
+  golden jen 4 vzorky Kříže, jen řádek závěru; registr pravidel 402 OK. IS: Greynir bez nálezu kromě šumu „Endaðu“ (W001) a uvozovek
+  (opraveno); „þrýsta á“ 9888×, „allar fjórar“ 640×, „dómur um“ 1231×. Jak model závěr napíše, změřeno není (API ne) — ukáže čtení.
+- **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
+- Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
