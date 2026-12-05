@@ -1,6 +1,7 @@
 # Runa dne ve V4 — pracovní záznam (od 2026-11-26)
 
-**Platná pravidla runy dne jsou v [kostra-v4.md](kostra-v4.md) oddíl 5.** Tenhle soubor je pracovní záznam: rozhodnutí v pořadí, jak přišla,
+**Platná pravidla runy dne jsou v [kostra-v4.md](kostra-v4.md) oddíl 2.** Kruh runa dne → čtení → ✦ (owner + Gemini 2026-12-05):
+[kruh-rozbor.md](kruh-rozbor.md). Tenhle soubor je pracovní záznam: rozhodnutí v pořadí, jak přišla,
 návrhy vět od Gemini a jejich kontrola.
 
 **Vlastní jen:** obsah runy dne podle V4 (sféry, režimy obrazu, návrhy od Gemini a jejich kontrolu). Knihovnu v produkci vlastní CODE-tune

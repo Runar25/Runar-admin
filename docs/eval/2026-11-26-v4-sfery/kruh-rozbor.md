@@ -1,0 +1,96 @@
+# Kruh od runy dne po myšlenku ✦ — konverzace ownera s Gemini proti kostře V4 (2026-12-05)
+
+**Vlastní jen:** porovnání konverzace [konzultace/zdroj-gemini-kruh-2026-12-05.md](konzultace/zdroj-gemini-kruh-2026-12-05.md) (owner
+2026-12-05: *„hodně to ukazuje směr, kterým bych chtěl jít … od denní runy až po závěrečnou myšlenku, což nakonec tvoří kruh“*) s
+[kostra-v4.md](kostra-v4.md), část po části. Kostru to **zatím nemění**: návrhy řádků níž čekají na ownera (owner: *„může jít postupně …
+abychom měli v kostře všechno správně a organizované. nechci žádné chyby“*). Ownerovy zprávy jsou **O1–O9**, odpovědi Gemini **G1–G9**.
+
+**Typ ownerových vět** (kostra: do kostry jen rozhodnutí a směr): O1, O2 = oprava Gemini · O3 = hodnocení testovacího čtení · O4 = směr
+(„myslím, že to je směr pro 4. větu“, test ukáže) · O5 = **přemýšlení nahlas** („neříkám, že to tak je“) · O6, O7 = rozhodnutí
+(„popsal jsem úplně nový koncept … myšlenka by měla mít největší váhu“) · O8 = směr („přišli jsme asi na to, jak by měla vypadat rune of
+the day“) · O9 = rozhodnutí (destilát ze sfér, proklik do čtení té sféry). Rady Gemini, **jak** to udělat, jsou návrh, ne zadání (owner).
+
+## 0. Odkud přišlo čtení, o kterém se mluví (ověřeno v kódu a labu)
+Je to náš test Kenaz sféry **B „zrnko jako kámen“** z [../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md)
+(D 2026-12-04 (3), v produkci). Věta 3 dostala zdroj *„The relief can come with knowing it could have been seen much earlier.“* — druhou
+stranu jako **úlevu**, ne stín (cenu odkládání). Ownerovo „nevidím stín runy“ (O3) je tedy nález proti našemu zdroji věty 3, ne proti modelu.
+**Myšlenka ✦, kterou owner chválí** (*„What comes into view when you look just one step ahead?“*), nevznikla z obrazu ani ze sféry: v tom
+testu ✦ zůstala z Kolekce (kenaz-vety-navrh oddíl 2) a model ji vzal z 1. odstavce ownerova textu Kenazu (`v2/runar-translations.js:491`:
+*„Kenaz is a light that reaches only a step ahead of you…“*). Proto ji owner „v tom čtení nedokáže úplně vidět“ (O6).
+
+## 1. Kruh jako celek (kostra oddíl 1)
+**Kostra:** začne runou dne → chce runu rozebrat v single → osobní rovina v Asku; člověk se vrací, protože si něco odnese (H11). **Sedí.**
+**Nové (O7, O9):** to, co si člověk odnese, je **myšlenka ✦**; runa dne a čtení jsou spojené **sférou** (ranní věta → čtení téže sféry).
+Freemium (slovo Gemini): runa dne zdarma a bez modelu, čtení a Ask až po prokliku. Sedí s produkcí: runa dne z knihovny bez API
+(D 2026-11-17 (1)); ✦ dnes dostává Rune Seeker, Standard i Premium, návštěvník ne (`v2/runar-config.js` `reading_thought`).
+**Návrh řádku (oddíl 1):** *Kruh: runa dne (věta ze sféry, zdarma, bez modelu) → single téže sféry → myšlenka ✦ jako to, co si člověk odnese
+→ Ask. Spojuje je sféra.*
+
+## 2. Runa dne (kostra oddíl 2, H7, H11; runa-dne.md)
+**Kostra:** jedna kratší věta, obraz i význam v ní, třetí osoba, z knihovny bez modelu, neopakuje se, vede do single (✅ směr).
+**Owner:** runa dne je stejný druh věty jako ✦ — destilát, psaný dopředu jako text, bez API; potřebujeme vědět, čeho se držet a kam míří
+(O8). Destilát **vychází ze sfér**, aby si člověk mohl dělat runu dne zdarma (O9).
+**Co to mění:** otevřená otázka 15 v kostře (*„sféry runy dne = jediný zdroj jejích významů?“*) a „neodsouhlaseno“ v runa-dne.md oddíl 1
+a D 2026-11-26: owner teď vlastním slovem říká, že destilát vychází ze sfér. Nic z H7 tím nepadá.
+**Rady Gemini — ověřeno proti kostře:**
+- „10–16 slov“ (G8) × ✦ „do 12 slov“ (G7, produkce) — Gemini si odporuje; H7 říká jen „kratší věta“. → otázka.
+- „Stopa hmoty“ (G8 pravidlo 2) sedí s H7 (obraz i význam), ale jeho vlastní věta *„Clear sight begins the moment guessing stops.“* hmotu nemá.
+- Těžké runy: Gemini jmenuje 4, jádro 4J5 šest (i Perth, Tiwaz) — platí jádro.
+- *„A blocked pass does not end the climb; it only moves the start…“* je figura „X does not Y; it only Z“, kterou runa-dne.md 4a vede jako tik.
+- *„Stillness on the surface is not failure…“* (Isa) zní jako útěcha u těžké runy (4J5) a nese slova *still, beneath*, která model rád
+  přidává sám (system-obrazu oddíl 8 bod 4) — u statické věty to nevadí, u zdroje pro model ano.
+**Návrh řádku (oddíl 2, runa dne):** *jedna kratší věta — destilát jedné sféry: obraz i význam, třetí osoba, z knihovny bez modelu, neopakuje
+se (H7); proklik otevře single téže sféry, aby člověk viděl situaci, ze které věta vzešla (O9).*
+
+## 3. Single: vstup z runy dne (kostra oddíl 2, single a volba sféry)
+**Kostra:** sféru volí člověk, nebo nechá Rúnara (H13); jedna sféra na čtení, příště jiná (H10, H12).
+**Owner (O9):** když se myšlenka líbila, má jít přečíst čtení té sféry; ✦ na konci vyzní trochu jinak, protože je generovaná.
+**Návrh:** třetí cesta do volby sféry — *sféra z runy dne*. **Otevřené:** co když člověk tu sféru už četl (H10 „příště jiná“)?
+
+## 4. Obraz a věta 1 (kostra oddíly 4 a 5)
+**Kostra:** obraz ukazuje děj mezi silami, ne jen stav (H55); vzor citu (sušenka).
+**Owner:** obraz je typická lidská situace (O3) — sedí. **O5 je přemýšlení nahlas:** síly jako souboj, jednou vyhraje jedna, podruhé
+druhá; když je všechno řečeno ve větě 1, je čtení uzavřené jedním pohybem. Do kostry nejde, dokud owner neřekne, že to je směr. Souvisí:
+věta 1 testu „You shake out a grain…“ podle Gemini (G3) končí příběh hned — owner to nevyvrátil.
+**Otevřené:** má věta 1 nechat souboj sil otevřený (zrnko tlačí × chůze pokračuje), nebo smí ukázat celý děj?
+
+## 5. Věty 2 a 3 (kostra oddíl 5)
+**Owner (O3, hodnocení jednoho čtení):** čtení negraduje — věta 2 už říká velikost, věta 4 ji opakuje, věty 3 a 4 zní skoro stejně, chybí
+stín runy. **Sedí s kostrou:** věta 3 = třecí bod (🔶); oddíl 0 ukazuje, že zdroj věty 3 u sféry B nesl úlevu místo stínu.
+**Návrh pro test (měřítko, ne pravidlo):** žádné dvě věty nenesou tutéž myšlenku ani klíčové slovo (u zrnka *size → small → large*).
+
+## 6. Věta 4 (kostra oddíl 5)
+**Kostra:** otevřená, neosobní otázka z napětí mezi silami; emoce smí působit jen tady (🔶).
+**Owner (O4, směr):** věta 4 má umožnit různé závěry, aby se napříč čteními ukázaly všechny způsoby, jak runu číst — **v jednom čtení jeden**,
+další schovaný losem pro příští čtení téhož obrazu. Sedí s 4J10 (nikdy všechno naráz). Test ukáže, jak moc se závěry liší.
+O3 („myšlenka by mohla být otázkou ve 4. větě“) přebily O6–O7: ✦ je samostatná a nese nejvíc.
+**Rady Gemini:** sada 3–4 úhlů závěru na sféru (A–D u zrnka) a emoce jako filtr losu (G4) — návrh k testu; kostra oddíl 6 emoci ve větě 4
+dovoluje.
+**Návrh řádku:** *otevřená, neosobní otázka z napětí mezi silami; **závěr losovaný** ze závěrů sféry, takže stejný obraz příště skončí jinak
+(O4, 4J10); emoce smí působit jen tady.* (🔶 do testu)
+
+## 7. Myšlenka ✦ (kostra oddíl 8 bod 10 — **dnes chyba**)
+**Kostra:** v oddílu 8 stojí *„Uzavřeno 2026-12-03: … 10 (myšlenka ✦ se ve V4 neřeší)“*; v historii má bod 10 stav „bez odpovědi“.
+**Owner (O6, O7, rozhodnutí):** ✦ je to, co si člověk z celého obrazu odnese — ne příběh. Jednou krátkou větou ho posune dál (u zrnka:
+dívat se o krok dopředu), nenásilně ukáže, jak to dělat líp. Má na konci největší váhu; silná ✦ přebije i slabší čtení. Vychází ze čtení,
+takže se mění s obrazem; smí být hluboká — člověk musí hledat a v Asku se zeptá, jak souvisí s obrazem (O6).
+**Proti jádru:** 4J3 (žádná rada ani rozkaz). Ownerův vzor je **otázka**, ne pokyn, a RUNAR_DESIGN „Myšlenka ✦ smí oslovit člověka“ dovoluje
+otázku nebo tiché pozvání, ne radu, co má v životě udělat → „posune dál“ = otázka nebo postřeh o způsobu pohledu. Gemini dělí stejně (G7).
+**Rozpor ke zvážení:** owner chce ✦ „ze čtení / z obrazu“, ale chválená ✦ přišla z Kolekce (oddíl 0). Zdroj ✦ tedy může být runa
+(Kolekce), sféra, nebo obraz — test to rozhodne.
+**Návrh řádku (nový v oddílu 5):** *myšlenka ✦ — to hlavní, co si člověk odnese: jedna krátká otázka nebo postřeh, který ho posune o krok
+dál ve způsobu pohledu; bez rady a rozkazu (4J3); vychází z principu sféry a mění se s obrazem; smí být hluboká, souvislost s obrazem hledá
+člověk sám nebo v Asku (O6, O7).* Bod 10 v oddílu 8 opravit: ✦ se ve V4 řeší.
+
+## 8. Ask (kostra oddíl 2)
+**Kostra:** Standard 1, Premium 2 (H10); Ask zůstává produkční, „vede do Asku“ je verze Gemini k testu (H65).
+**Owner (O5 přemýšlení, O6):** chvíle souboje sil jsou nápověda, na co se v Asku zeptat (*„už to nesu dlouho“*, *„co kdybych to udělal
+dřív“*); Ask je místo, kde se člověk zeptá, jak ✦ souvisí s obrazem. **Sedí s H65:** produkční Ask volnou otázku zvládne; „polohy“ A–C
+jako čipy (G5) jsou verze Gemini → otevřená otázka 14 (čipy v Asku).
+
+## 9. Chyby v našich dokumentech, které porovnání našlo
+1. **kostra-v4.md oddíl 8:** bod 10 „myšlenka ✦ se ve V4 neřeší“ — owner teď rozhodl opak (O6, O7).
+2. **kostra-v4.md oddíl 8, bod 15** a **runa-dne.md oddíl 1** „sféry jako jediný zdroj — neodsouhlaseno“ — owner teď říká, že destilát
+   vychází ze sfér (O9).
+3. **runa-dne.md, řádek 3:** odkazuje na pravidla runy dne v „kostra-v4.md oddíl 5“; jsou v oddílu 2. (Opraveno 2026-12-05.)
+4. **Zdroj věty 3 u Kenaz sféry B** nese úlevu, ne stín (oddíl 0) — u ostatních sfér A–H ověřit totéž, než se test vyhodnotí.
