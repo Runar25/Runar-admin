@@ -14428,3 +14428,22 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   produkční znění mění CODE-tune“ — neplatí. Navazuje na 2026-12-05 (6) (v2 se do spuštění V4 neopravuje).
 - **Nosič:** žádný — rozhodnutí o rozsahu, nic se nemění v kódu.
 - Affected doc(s): žádný.
+
+## 2026-12-05 (12) — Audit zákazů platí pro V4, ne pro v2; obraz 10–16 slov; co je „verdikt o životě“ a co „pointa“
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) na otázku CODE-tune přes CODE-read „mají se rozhodnutí z auditu promítnout do v2 teď, nebo jen do V4?“:
+  *„1. už řešíme jen V4, všechny informace se staví podklad pro V4, kde má být všechno organizované a navazovat na sebe, každá informace má
+  na sebe navazovat. všechno musí být dohledatelné. 2. žádné API.“* · (rozhodnutí) k délce obrazu *„5. 10-16“* · (pokyn) k pointě *„chci
+  příklad … abys ty sám vůbec věděl, až to někdy budeš číst, co to znamená.“*
+- **Co:** (1) rozhodnutí 2026-12-05 (10) se do produkční v2 nepřenášejí; jsou podklad pro V4 (kostra V4 je převezme a naváže). Žádné API.
+  (2) Obraz má **10–16 slov** — sjednocuje tři hranice (kontrola návrhů ≤ 16, kontrola tvaru > 20, RUNAR_DESIGN „kolem 12“).
+  (3) **Pointa × verdikt o životě:**
+  - **Pointa (smí):** poslední věta, která sváže, co obraz ukázal — mluví o obraze a o tom, co se v něm stalo viditelným. Příklad: *„Only
+    the knot stayed in the wood, and the spoon had to go around it.“* · u Kříže *„Gathered round the centre, the five forces show one
+    thing: the fire holds only while someone keeps feeding it.“*
+  - **Verdikt o životě (nesmí):** věta, která rozhodne, co v životě člověka JE, BUDE nebo co MUSÍ udělat. Příklad: *„So it is time to stop
+    waiting for others.“* · *„This is why your plans keep failing.“* · *„Your relationship has run its course.“*
+  - Zkouška: dá se ta věta říct, aniž víme cokoli o životě čtenáře? Ano → pointa. Ne → verdikt.
+- **Nosič:** `RUNAR_DESIGN.md` „Délka a tvar obrazu“ bod 5 (10–16); `docs/eval/2026-09-26-obrazy/kontrola_tvaru.py` DELKA_MAX 16; dolní mez
+  10 v `scripts/verify_obrazy_navrh.js` předána session V4 (soubor drží V4); kostra V4 převezme audit (předáno).
+- Affected doc(s): `RUNAR_DESIGN.md` (bod 5), `docs/eval/2026-12-05-zakazy-audit/README.md` oddíl 6 — v témže commitu.
