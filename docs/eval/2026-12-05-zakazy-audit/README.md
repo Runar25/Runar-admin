@@ -52,3 +52,7 @@ ve spreadech · bezpečnost Asku (mimo téma, instrukce). Malá n (3–18), ale 
 ## Hranice
 Soupis dělali čtyři subagenti; řádky a citace jsem namátkou ověřil (oddíl 1), ne všechny. „Nedohledáno“ = původ v kódu, gitu ani DECISIONS
 nenalezen. Návrhy jsou CODE-read, ne rozhodnutí.
+
+## 5. Ownerovy odpovědi (2026-12-05) — RUNAR_DECISIONS.md 2026-12-05 (10)
+T1 povoleno (2026-12-05 (8)) · T2 o runách povolit · T3 ano · T4 ne plošně — záleží kde a jak · T5 ano · T7 každý spread svůj typický závěr (ne obecně otázka; dnes tři sdílí formuli „what has become visible“) · T9 ano · T11 projít všechny slovní zákazy — zákaz jen tam, kde Rúnar o věci nemá mluvit nebo má mluvit jinak, jinak řešit vstupem · dobře podložená pravidla (may be, opisování vstupu) zůstávají.
+Délky obrazu (owner „jiné hranice? jaké?“): `scripts/verify_obrazy_navrh.js` nejvýš 16 slov · `docs/eval/2026-09-26-obrazy/kontrola_tvaru.py` červená nad 20 · `RUNAR_DESIGN.md` „Délka a tvar obrazu“ kolem 12, chválené 11–16.
