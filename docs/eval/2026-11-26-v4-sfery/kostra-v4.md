@@ -159,6 +159,9 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
 | 29 | **Hagalaz: útěcha, nebo tvůj popis?** Jádro 4J5 zakazuje u těžké runy útěchu. Tvůj popis Hagalazu ale končí otázkou *„Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?“* a říká, že něco přežije díky pevným kořenům. Model (sol) proto u Hagalazu píše skoro vždy (~17 z 19), co zůstane nebo co vznikne (*„room that was not there before“*), a soudci to berou jako útěchu. Owner 2026-12-01 *„otestujem bez útěchy“* — v produkci od v5.26 jde modelu jen první půlka otázky (D 2026-12-01 (4)); vyhodnocení zatím není. Hranici útěcha × popis řeší i audit zákazů Runar-read (T3). | t1/README.md, RUNAR_POPISY_RUN.md Hagalaz, D 2026-12-01 (4) |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
+| 40 | **Ask ve V4:** co dát modelu, aby přidal, co čtení neřeklo — dnes 32 ze 46 vět odpovědi opakuje čtení (měření CODE-tune, jeden soudce, n 12); v produkci se nemění | D 2026-12-05 (7), BACKLOG 9ae64c17 |
+| 41 | **Měřítka 4M1–4M7 dnes nespouští žádný stroj** — jen tabulka v historii. Návrh CODE-tune: strojová (4M5–4M7) s prahem, který zastaví commit knihovny; soudci (4M1–4M4) při změně varianty; co nic nezastaví → denní souhrn. Prahy dá owner | CODE-tune 2026-12-05 |
+| 42 | **Audit zákazů** (Runar-read): 4J4, 4J8, 4J9 a 4M stojí na Gemini, neměřeno; 4J8 „bez slovníkové definice“ proti měření; „oblíbená slova do obrazu nepsat“ (system-obrazu 8.4) neměřené; jádro a měřítka nemají v rejstříku typ a původ | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md) |
 
 ## 9. Jak lab pracuje
 - Bez API; soudci = subagenti bez kontextu (paměť naklady-testovani). Před návrhem `node scripts/utils/uz_vime.js`; ownerova slova se čtou

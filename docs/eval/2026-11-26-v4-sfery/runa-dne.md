@@ -42,6 +42,7 @@ IS podle Gemini psát od základu (slova *hraun, sprunga, hver, hrafntinna*), ne
 
 ## 4. Kontrola (neměřeno nástrojem, jen čtení; a–d od CODE-tune, e–f V4)
 - a) Šablona „X does not Y; it simply Z“ v PDF (všechny tři ukázky Kenaz Insight) — ve stovkách variant tik; hlídat strojem.
+  ⚠️ Od 2026-12-05 figura povolená (kostra H74) — vadí opakování téže stavby a útěcha u těžké runy, ne figura sama.
 - b) Kenaz Insight je zase světlo (žhnoucí láva). Owner světlo a oheň všude odmítl (*„skoro všude je světlo, fire, lamp, nelíbí se mi to“*).
 - c) Sféry Gemini nikdo neověřil proti jiným runám: Drive & Friction × Uruz / Nauthiz, Fever × Hagalaz / Nauthiz. Owner chce překryv
   *„pořádně zkontrolovat“*.
@@ -86,7 +87,7 @@ Gemini nabízí stejně Isa, Uruz, Ansuz a ptá se na přesné názvy sfér V4 p
 Doslova: [zdroj-gemini-runa-dne-architektura.md](konzultace/zdroj-gemini-runa-dne-architektura.md). Neměřeno, jen proti zapsaným rozhodnutím.
 
 **Sedí:** oddělení denní karty (jedna věta) od hlubší vrstvy · Land priorita 1, Craft 2, Current odložen (DECISIONS (6)) · nezaměnitelnost
-runy · zákaz „does not … it simply“ · islandština psaná islandsky a ověřená (§2) · výrobní postup Land → Craft → kontrola záměny → IS.
+runy · zákaz „does not … it simply“ (od 2026-12-05 neplatí, H74) · islandština psaná islandsky a ověřená (§2) · výrobní postup Land → Craft → kontrola záměny → IS.
 
 **Nesedí:**
 1. **„Ověřený pilotní vzorek KENAZ“ ověřený není.** Jsou to beze změny věty z odpovědi 2 (oddíl 4b): fakta jen od Gemini (h), Craft & Shaping
