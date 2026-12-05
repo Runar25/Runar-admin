@@ -60,7 +60,7 @@ Vrstvy pravdy: kanonická = root `RUNAR_*.md`, `memory/*.md`, `CLAUDE.md` · his
 - [naklady-testovani.md](naklady-testovani.md) — testovací čtení píšeš sám, slepý soudce = subagent; API jen produkční model a srovnání modelů, malý vzorek
 - [handoff-text-in-code-block.md](handoff-text-in-code-block.md) — text k předání jiné session do code blocku
 - [ostatni-session-hledej-list-sessions.md](ostatni-session-hledej-list-sessions.md) — jiné session najdi přes list_sessions (ne ListAgents) a doruč send_message; „neběží“ nikdy bez kontroly (owner 2026-12-02)
-- [nasazuj-claude-proxy-sam.md](nasazuj-claude-proxy-sam.md) — claude-proxy nasazuj sám po ověření a pushi, bez ptaní; pak verze promptu a SW ownerovi (owner 2026-12-03)
+- [nasazuj-claude-proxy-sam.md](nasazuj-claude-proxy-sam.md) — claude-proxy i ostatní edge funkce nasazuj sám po ověření a pushi, bez ptaní; pak verze promptu a SW ownerovi (owner 2026-12-03, 2026-12-05)
 - [neposilat-praci-coworku.md](neposilat-praci-coworku.md) — co umí Code, udělá sám; žádný handoff Coworku přes ownera
 - [paste-sql-explicitly.md](paste-sql-explicitly.md) — SQL pro ownera vlož celé, žádné „jako minule"
 - [read-token-from-clipboard.md](read-token-from-clipboard.md) — eval token si načti ze schránky sám

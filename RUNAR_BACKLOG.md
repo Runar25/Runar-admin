@@ -310,7 +310,7 @@ Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Z
   `Sigrún Björg`; `_nameLookup` (`v2/runar-tree.js`) hledá celý řetězec → nenajde → hotová věta „Rúnar sér enga norræna rót…“, přestože
   `Sigrún` v `runar-names.js` je (`norse: true`). Islandská dvě jména jsou běžná. **Čeká na ownera:** rozebrat první severské jméno
   z dvojice, nebo obě? `Björg` v seznamu není — kořen by musel dodat Cowork se zdrojem (§23).
-- [ ] **Runa dne: komu a jak dlouho zdarma** (hlášení b0f39156, owner 2026-11-17: zdarma týden až 14 dní, týden navíc za přivedeného
+- [x] ✅ *(rozhodnuto 2026-12-05 — owner „bude pořád zdarma“, DECISIONS 2026-12-05 (6); opraveno 2026-12-05 = nic se nemění, zdarma je už dnes · ověřeno 2026-12-05: claude-proxy větev rune_day nic neúčtuje)* **Runa dne: komu a jak dlouho zdarma** (hlášení b0f39156, owner 2026-11-17: zdarma týden až 14 dní, týden navíc za přivedeného
   kamaráda; *„jak to dělají ostatní?“*). Dnes: `RUNE_OF_DAY.open_to: 'testers'`, rozhodnuto „zdarma, jen text, jednou denně, přihlášení“
   (DECISIONS 2026-11-14 (6)). Návrh a srovnání v konverzaci 2026-11-17; **čeká na ownera.**
 - [ ] **Hluboký rozbor čtení Algiz** (hlášení 037966b4, owner 2026-11-10: *„zajímavé čtení, zaslouží si hlubokou analýzu“*; pro CODE-read).
@@ -1233,6 +1233,6 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [x] ✅ *(opraveno 2026-12-05 a20785c — řádky „inputs:“ (oblast, hledání, záměr, otázka, pro koho, životní runa) a „name:“ (kam los poslal jméno, draws.jmeno ze serveru) · ověřeno 2026-12-05: 120 zadání serverovou cestou, EN i IS, se jménem i bez)* **519f6d22 — READING COMPOSITION neukazuje všechny vstupy:** chybí, co člověk vyplnil (oblast, seeking, intention) a umístění jména
   (`_slozeniCteni`, v2/runar-reading.js). Owner 2026-12-01 „ano, předat“ → CODE-tune.
 - [ ] **fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“:** čeká na ownera, jestli text vypustit.
-- [ ] *(kontrola 2026-12-05: anglicky byla RUNA DNE — Sigrún 29. 11. 23:12 Algiz `lang: en` (text_id Algiz-1-en), profil i ostatní dny IS; čtení Norn 23:18 bylo islandsky. Runa dne se vytáhne v jazyce appky v okamžiku tahu a ten den už zůstane. Čeká na ownera: má se po přepnutí jazyka ukázat táž runa v novém jazyce?)* **12967a15 — „Texti birtist á ensku en ekki íslensku“ (v906, čtení):** hlášení bez označeného textu; čeká na ownera, který text.
+- [ ] *(opraveno 2026-12-05 — po přepnutí jazyka táž runa z knihovny v jazyce appky (DECISIONS 2026-12-05 (6)) · ověření: první přepnutí jazyka u runy dne na zařízení)* *(kontrola 2026-12-05: anglicky byla RUNA DNE — Sigrún 29. 11. 23:12 Algiz `lang: en` (text_id Algiz-1-en), profil i ostatní dny IS; čtení Norn 23:18 bylo islandsky. Runa dne se vytáhne v jazyce appky v okamžiku tahu a ten den už zůstane. Čeká na ownera: má se po přepnutí jazyka ukázat táž runa v novém jazyce?)* **12967a15 — „Texti birtist á ensku en ekki íslensku“ (v906, čtení):** hlášení bez označeného textu; čeká na ownera, který text.
 - [ ] **8a22120d, 4c83224d, e1d7fd32 — detail navíc a úhel × obraz:** vady VD23 a VD24 v kostře (příčina u VD23 doložena složeným zadáním:
   pokyn obrazu „down to one detail the sentence does not name“); úhly podle obrazu a skupin run → pokus P21 a lab V4.

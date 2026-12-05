@@ -14324,3 +14324,20 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   a stroj mu věří — rozbor `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 11.
 - **Nosič:** `scripts/verify_kostra_v4.js` (H70 typ přemýšlení → nesmí stát v platném řádku).
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `kostra-v4-zdroje.json`, `kruh-rozbor.md`.
+
+## 2026-12-05 (6) — Runa dne zdarma napořád a ve stejném jazyce jako appka; obrazy banky v2 se už neopravují; edge funkce nasazuje Code sám
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) na otázky CODE-tune: *„1. ano“* (ostatní edge funkce po ověření a pushi nasazovat sám) ·
+  k třetímu odmítnutému obrazu Fehu *„3. to už je jedno. jedeme a doděláváme V4 a to je teď priorita. až bude V4 v produkci, tak nebude
+  potřeba řešit opravy.“* · k runě dne po přepnutí jazyka *„4. platí pro všechno stejné pravidlo. není nic jako tohle z toho vynecháme
+  a bude to v jiném jazyce než zbytek!“* · *„6. bude pořád zdarma.“*
+- **Co:** (1) zmocnění k nasazení platí pro všechny edge funkce (memory `nasazuj-claude-proxy-sam`). (3) Obrazy banky v2 (`RUNE_IMAGES`)
+  se dál neopravují — priorita je V4; obraz lodi u Fehu zůstává. (4) Nic v appce není v jiném jazyce než zbytek: runa dne uložená v jiném
+  jazyce se po přepnutí jazyka (i při načtení dne) ukáže jako TÁŽ runa z knihovny v jazyce appky a řádek dne se přepíše (`claude-proxy`
+  větev rune_day, `_rodJazyk` v `v2/runar-runa-dne.js`); bez modelu. (6) Runa dne je zdarma napořád — žádná zkušební doba; komu se otevře,
+  řídí dál `RUNE_OF_DAY.open_to` (dnes testeři).
+- **Ověřeno:** knihovna má všech 25 run v EN i ve třech islandských rodech (281 schválených textů) — překlad dne vždy bez modelu;
+  kontroly claude-proxy (mapa ochran, nic před přihlášením, zápisy do DB, importy) OK. Doručení po přepnutí jazyka ověří první přepnutí
+  na zařízení (Deno lokálně není).
+- **Nosič:** scripts/i18n-diff.js (statické texty v jednom jazyce); text runy dne drží kód claude-proxy a v2/runar-runa-dne.js, kontrola na něj zatím není.
+- Affected doc(s): RUNAR_BACKLOG.md (runa dne zdarma, 12967a15, Fehu — v témže commitu), memory/nasazuj-claude-proxy-sam.md.
