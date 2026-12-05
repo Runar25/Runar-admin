@@ -7,7 +7,7 @@
 # které by spadly; je to nástroj pro nové a přepisované obrazy.
 import re, subprocess, sys
 
-DELKA_MAX = 20            # RUNAR_DESIGN „Délka a tvar obrazu“: kolem 12; nad 20 je to příběh
+DELKA_MAX = 16            # owner 2026-12-05 „10-16“ (DECISIONS 2026-12-05 (12)); dřív 20 = „nad 20 je to příběh“
 CAS = r'\b(yesterday|tomorrow|last (week|month|year|summer|winter|spring|autumn)|\d+ (days|weeks|months|years) ago|for (weeks|months|years)|a year ago|in (may|june|july|august|september|october|november|december|january|february|march|april))\b'
 ROLE = r'\b(father|mother|grandmother|grandfather|sister|brother|daughter|son|husband|wife|aunt|uncle|forefathers?|ancestors?)\b'
 # 2026-11-16: „your <role>“ je tvrzení o čtenářově rodině → červená; role postavy v obraze („its mother“) zůstává žlutá v ROLE.
