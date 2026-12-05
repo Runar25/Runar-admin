@@ -14416,7 +14416,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   - (rozhodnutí) dobře podložená pravidla: *„slova, která vyloženě svádí překládat obraz jinak, než je žádoucí, což asi může být may be,
     tak nechat zákaz“* — zákazy, které drží tvar konce („may be“) a brání opisování vstupu, zůstávají.
 - **Hotové dřív:** figura „X does not Y; it only Z“ povolená (2026-12-05 (8)).
-- **Nosič:** produkční znění mění CODE-tune (předáno); revizi slovních zákazů dělá CODE-read v labu auditu.
+- **Nosič:** žádný — rozhodnutí o obsahu; převede lab V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md`), v2 se nemění (2026-12-05 (11), (12)); revize slovních zákazů v `docs/eval/2026-12-05-zakazy-audit/README.md`.
 - Affected doc(s): `docs/eval/2026-12-05-zakazy-audit/README.md` oddíl 5 — v témže commitu.
 
 ## 2026-12-05 (11) — Audit zákazů jen do V4; produkční zadání v2 se nemění
