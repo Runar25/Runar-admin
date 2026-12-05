@@ -173,3 +173,46 @@ ho hodnotil nejvýš. **Co by se ztratilo, kdyby se souboj vynutil všude** (sou
 bez něj; (2) u A: obraz nerozhodnutý × rozhodnutý, gradace čtení. **Aby se nezapomnělo:** pole `souboj` (A/B/C + proč) u každé sféry
 v `knihovna/sfery-vrstvy.json`; `scripts/verify_obrazy_navrh.js` nepustí sféru bez něj (útoky „sféra bez ověřeného souboje“, „bez důvodu“).
 Hranice: jeden soudce, n = 13, třídění popisů, ne čtení.
+
+## 15. „O krok dál“ — lab × Gemini, Hagalaz bez útěchy, prahy, rejstřík neověřeného (2026-12-05 noc)
+**Krok dál** (Gemini doslova: konzultace/zdroj-gemini-krok-dal-2026-12-05.md). **Shoda s labem:** věty 1–4 zůstávají uvnitř střetu ve
+scéně, ✦ jde za něj; ✦ není shrnutí obrazu ani rada (4J3); u zrnka stejný příklad. **Gemini přidává, co lab neřekl:** ✦ nese **postoj do
+běžného dne**, ne jen „jak se dívat příště“ (lab to zúžil na pohled); a smí to být i postřeh, ne jen otázka (Gebo *„True generosity leaves
+no ledger behind.“*). **Výhrada labu:** jeho Hagalaz *„… not mourning the trail“* hodnotí smutek jako chybu — u těžké runy blízko útěchy
+a rady; neměřeno.
+
+**Hagalaz bez útěchy — jak má vypadat (owner: bez testování, ukázat správně).** Sféra S2 Po bouři, vrstvy V3 co je pryč · V4 co se
+ukázalo · V5 co zůstalo (kořeny, ne odměna):
+1. *After the storm the bank is cut away, an old hull shows in the sand, and the rock stands where it stood.*
+2. *Hagalaz leaves a plain count: what is gone, what was hidden, what held.*
+3. *The rock held because its roots went deep, not because the storm spared it.*
+4. *What is falling now, and what will stand when the wind has passed?*
+✦ *After a storm, what held shows where the ground was solid.*
+**Hranice:** co zůstalo, se říká jako **fakt v obraze** (skála stojí, protože měla kořeny) a ownerova otázka „co po tom zůstane“ se ptá
+otevřeně — to je kánon. **Útěcha** je, když text dá ztrátě smysl nebo slíbí lepší konec: *„room that was not there before“*, *„it may have
+cleared the way“*, *„something new will grow“*. ✦ jde o krok dál (kde je pevná zem — postoj do dne), neslibuje, že bude líp.
+Pozor: v produkci od v5.26 jde modelu jen první půlka otázky Hagalazu (D 2026-12-01 (4)); ukázka výš ji používá celou, protože útěchu
+nedělá otázka, ale to, co na ni model odpoví.
+
+**Prahy pro měřítka, která umí stroj** (owner: „já to ale nekontroluju. co mám na výběr?“) — práh zastaví commit knihovny sám, owner ho
+dá jednou:
+- **4M6 islandština:** bez volby — každá chyba Greyniru zastaví (CLAUDE.md §2).
+- **4M5 opakování mezi variantami téže sféry:** zastavit při (a) 4, (b) 5, (c) 6 stejných slovech za sebou. Návrh: 5 (krátké spojení
+  „on the beach“ projde, opsaná věta ne).
+- **4M7 figura popření:** (a) nejvýš 1× na jedné obrazovce (čtení + ✦), (b) nejvýš v 1 z 5 variant téže runy, (c) obojí. Návrh: (c).
+- **Možnosti pro ownera celkově:** 1. dát čísla sám · 2. lab dá počáteční čísla, po prvním běhu nad knihovnou je upraví podle toho, co práh
+  zastavil zbytečně · 3. bez prahů, jen do denního souhrnu. Návrh: 2. Model ve čtení se commitem zastavit nedá — jeho výstupy jdou do
+  denního souhrnu (Runar-tune, bod 3 jeho návrhu).
+
+**Rejstřík neověřeného — návrh, jak to nezapomenout** (owner: co je od Gemini, GPT i od nás a není změřené, musí se změřit; oblíbená
+slova označit jako podezřelá a dohledatelně):
+1. **Slova → jeden rejstřík `docs/kostra/slova.json`.** Dnes v něm je 15 slov **ze zadání** se známým účinkem (stav „platí“); čte ho hlídač
+   API. Přidat druh „zvyk modelu“ (slova, která model píše sám: *beneath, still, thin, while, cannot see* — 53 čtení, pro-gpt-gemini.md
+   oddíl 5) a stav **podezřelé** (často, účinek neměřen) · **vadí** (změřeno) · **nevadí** (změřeno, propuštěno), u každého test, kde se
+   to zjistilo. Číst by ho měl i stroj obrazů V4, ne jen hlídač API — pak se podezřelé slovo ukáže, kdykoli ho někdo píše.
+2. **Pravidla a zákazy → u každého původ a „měřeno/neměřeno“.** V4: jádro 4J1–4J10 a měřítka 4M1–4M7 doplnit do `kostra-v4-zdroje.json`
+   (dnes tam jsou jen ownerovy body H); v2: `docs/kostra/kostra.json` má pole `zdroje_stav` — totéž. Neměřené pravidlo zůstává, ale je
+   vidět jako hypotéza s odkazem na test, který ho ověří.
+3. **Audity a rozbory → jen zdroj.** `docs/eval/2026-12-05-zakazy-audit/README.md` je jednorázový; každý jeho nález jde řádkem do 1 nebo 2
+   a audit se pak jen odkazuje. Co v rejstříku není, neexistuje.
+4. **Stroj:** kontrola kostry spadne, když pravidlo nemá původ ani stav měření; souhrnný počet „neměřeno“ jde do denního souhrnu.
