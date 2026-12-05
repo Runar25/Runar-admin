@@ -415,7 +415,7 @@ a co dělá problémy“. Důvod: obrazy kola 3 měly medián 17 slov (starší 
    Dagaz „morning… all at once“ — zkrácený bez nich spadl z 3/3 na **0/3** (zbylo obyčejné světlo → Kenaz/Sowilo).
 4. **Slovo, které nese runu, zůstává; ostatní jde pryč.** Po zkrácení obraz vždy znovu projde branou — kratší obraz může
    identitu ztratit (2026-09-28: 12/15 drželo, 3 ne).
-5. **Délka 10–16 slov** (owner 2026-12-05 „10-16“, RUNAR_DECISIONS.md 2026-12-05 (12); dřív „kolem 12“ — medián zkrácených, které prošly branou; ownerem chválené obrazy 11–16).
+5. **Délka nejvýš 16 slov, kolem 10–16** (owner 2026-12-05 „10-16“ a „spodní hranice není … může to být klidně míň, ale musí to splňovat kritéria“, RUNAR_DECISIONS.md 2026-12-05 (13); dřív „kolem 12“ — medián zkrácených, které prošly branou; ownerem chválené obrazy 11–16).
    ⚠️ **Délka obrazu NEřídí délku první věty čtení** (r = 0,02, n = 72; DECISIONS 2026-09-23 (10)) — důvod ke krácení je
    tvar a opisování (z dlouhého obrazu model převzal 5 ze 7 slov, EVAL_LOG 2026-09-14), ne první věta.
 

@@ -14447,3 +14447,14 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** `RUNAR_DESIGN.md` „Délka a tvar obrazu“ bod 5 (10–16); `docs/eval/2026-09-26-obrazy/kontrola_tvaru.py` DELKA_MAX 16; dolní mez
   10 v `scripts/verify_obrazy_navrh.js` předána session V4 (soubor drží V4); kostra V4 převezme audit (předáno).
 - Affected doc(s): `RUNAR_DESIGN.md` (bod 5), `docs/eval/2026-12-05-zakazy-audit/README.md` oddíl 6 — v témže commitu.
+
+## 2026-12-05 (13) — Oprava (12): 10 slov není dolní mez obrazu; spready jedou na v2, závěry spreadů k návrhu
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) *„spodní hranice není, že to musí být minimálně 10, může to být klidně míň. ale musí to splňovat
+  kritéria pro tvorbu obrazu.“* · (rozhodnutí) *„spready zatím zní celkem dobře na v2, takže dokud je nevyladíme pro V4, budeme používat
+  v2 pro spready“* · (pokyn) *„závěry ze spreadů ano … takže to potřebuju vidět jinak.“*
+- **Co:** obraz nejvýš 16 slov; 10 je orientační, ne mez — rozhoduje, jestli obraz splní kritéria tvorby (postup-obraz oddíl 5, systém V4).
+  Dolní mez se do kontrol nepřidává (zrušeno, co šlo session V4). Spready zůstávají na v2; závěry Kříže, Horseshoe a Yggdrasilu dostanou
+  návrh osobitého závěru (Norny už ho mají) — `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md`, čeká na ownerovo ano ke znění.
+- **Nosič:** `RUNAR_DESIGN.md` „Délka a tvar obrazu“ bod 5 (opraveno); `scripts/verify_obrazy_navrh.js` jen horní mez 16.
+- Affected doc(s): `RUNAR_DESIGN.md` (bod 5), `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` — v témže commitu.
