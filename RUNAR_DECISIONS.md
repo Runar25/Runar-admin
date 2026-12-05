@@ -14248,3 +14248,35 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   se napíšou islandsky po testu).
 - **Nosič:** scripts/verify_image_pin.js (oddíl 7), scripts/verify_prompt_rules_registry.js
 - Affected doc(s): kostra (kus SENTENCE-3, commit 06beae7); návrh vlastní lab CODE-read, kód je změnou sám.
+
+## 2026-12-05 (1) — BACKLOG: u každé položky datum opravy a datum kontroly; hotové hlášení neuzavře otevřenou položku
+
+- **Rozhodl:** owner 2026-12-05 (pravidlo) k bodu 8 přehledu BACKLOGu: *„myslím, že jsme to už opravili. zkontroluj to. přijde mi, že
+  backlog není aktualizovaný. pokud někdo něco opraví i bez toho, aby se díval, jestli je to v backlogu, tak pak to tam zůstane ležet. má
+  se vždy zapsat třeba čas, kdy se provedla kontrola a kdy oprava.“*
+- **Proč:** kontrola téhož dne našla dvě položky opravené 2026-11-01 a měsíc vedené jako otevřené (statické čtení Dagazu, Ask pro Rune
+  Seekera — závoj z 2026-11-01 (11)); 2026-12-04 už dvě další (rozbor dvou jmen, upozornění pro Android). Oprava žila v DECISIONS nebo
+  v DB, položka v BACKLOGu nikoho nezastavila.
+- **Co:** (1) odškrtnutá položka nese *„opraveno RRRR-MM-DD <commit/zdroj> · ověřeno RRRR-MM-DD <jak>“* (u otevřené, kterou někdo prošel,
+  *„kontrola RRRR-MM-DD: <stav>“*); nově odškrtnutý řádek bez obou dat zastaví commit. (2) `nacti_cteni.js --hotovo <id>` hlášení neuzavře,
+  dokud v BACKLOGu visí otevřená položka s jeho id; výjimka `--backlog-ok "<proč>"`. Hranice: oprava bez hlášení a bez pohledu do BACKLOGu
+  stroj nechytí — chytí ji až měsíční údržba nebo čtení BACKLOGu; staré odškrtnuté řádky bez dat zůstávají.
+- **Nosič:** scripts/verify_backlog_data.js (rychlé kontroly při commitu), scripts/nacti_cteni.js (--hotovo)
+- Affected doc(s): RUNAR_BACKLOG.md (12 položek dnes zapsaných novým tvarem, v témže commitu).
+
+## 2026-12-05 (2) — Odpovědi na přehled BACKLOGu: Fehu, READING COMPOSITION, upozornění, kniha kreditů, ㉼ (v5.40)
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) k bodům přehledu z 2026-12-04: *„2. ano problém“* · *„3. kráva na prodej pryč, mléko po okraj
+  může být klidně mléko, ale ve sklenici, voda ve sklenici“* · *„4. dodělej“* · *„6. opravit“ · „7. opravit“* · *„1. neřešíme, není v produkci“*.
+- **Co:** (3) Fehu: vědro mléka → *„You fill the glass with milk right up to the brim.“* / *„Þú fyllir glasið af mjólk alveg upp að barmi.“*
+  (z ownerových možností mléko × voda vybral CODE-tune mléko, voda ve sklenici pod kohoutkem už dvakrát vyšla k jiné runě), kráva prodaná na
+  podzim pryč bez náhrady; v5.40. (4) READING COMPOSITION: řádek vstupů (oblast, hledání, záměr, otázka, pro koho, životní runa) a kam los
+  poslal jméno (`draws.jmeno`, server). (2) `rune-day-push` posílá Urgency high (normal Android ve spánku drží). (6) `credit_ledger.actor`
+  = role z JWT, bez JWT session_user (`sql/2026-12-05_credit_ledger_actor.sql`, puštěno CODE-tune po „opravit“). (7) „+“ u jména účtu
+  v panelu .97em = 1,35× textu (bylo 1,18×; ㉼ ho viděla jen náhodou).
+- **Ověřeno:** Fehu — golden jen řádky obrazu, Greynir bez nálezu, korpus „fyllir glasið af“ 6×; composition — 120 zadání serverovou cestou
+  (EN, IS, se jménem i bez) `draws.jmeno` = věta v zadání; kniha — v transakci s rollbackem service_role / authenticated / postgres, v DB
+  0 DEFINER funkcí s current_user, počet záznamů po zkoušce beze změny; ㉼ — před opravou CSS 2× FAIL, po ní OK. Upozornění: neověřeno
+  (doručení na telefon odsud neměřím) — rozhodne další ráno na ownerově Androidu se zavřenou appkou.
+- **Nosič:** scripts/verify_zaklad_produkce.js (㉼), scripts/verify_write_surface.js (⑩ DEFINER × current_user)
+- Affected doc(s): RUNAR_BACKLOG.md (položky Fehu, composition, upozornění, kniha, ㉼ — v témže commitu).

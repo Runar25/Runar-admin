@@ -128,6 +128,10 @@ PRIPADY = [
  ('chyti', 'verify_write_surface.js', APP, 'append', '', "\nfunction _protiC(uid){ return sb.from('user_profiles').update({ credits_balance: 999 }).eq('id', uid); }\n"),
  ('obchazka', 'verify_write_surface.js', APP, 'append', '', "\nfunction _protiD(uid){ var p = { credits_balance: 999 }; return sb.from('user_profiles').update(p).eq('id', uid); }\n"),
  ('obchazka', 'verify_write_surface.js', APP, 'append', '', "\nfunction _protiE(uid){ return sb.from(\"user_profiles\").update({ credits_balance: 999 }).eq('id', uid); }\n"),
+ # 2026-12-05: položka BACKLOGu odškrtnutá bez data opravy a kontroly musí commit zastavit; s oběma daty projde.
+ ('chyti', 'verify_backlog_data.js', 'RUNAR_BACKLOG.md', 'regex', r'(?m)^- \[ \] (\*\*Video o appce)', r'- [x] ✅ \1'),
+ ('nesmi', 'verify_backlog_data.js', 'RUNAR_BACKLOG.md', 'regex', r'(?m)^- \[ \] (\*\*Video o appce)',
+  r'- [x] ✅ *(opraveno 2099-01-01 proti · ověřeno 2099-01-01 proti)* \1'),
  # 2026-12-05: SECURITY DEFINER funkce, která čte current_user (autor v knize kreditů byl vždy postgres) — nová migrace musí spadnout;
  # táž funkce přepnutá pozdější migrací na INVOKER (jako brána životní runy 2026-11-02) projít musí.
  ('chyti', 'verify_write_surface.js', 'sql/2099-12-30_proti_definer.sql', 'create', '',

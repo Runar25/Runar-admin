@@ -416,7 +416,7 @@ atomický upsert, úklid starších než hodina; stejně tak `use_credit` (atomi
   DECISIONS 2026-09-30 (4); výpis = SQL v hlavičce `sql/2026-09-30_bug_reports_keep_a_limity.sql`.
 - [ ] Eval pipeline: pseudonymizace (opt-out exkluze HOTOVÁ).
 - [~] **Segmentace Faze B — zbytek** — B1 (tap -> segment zezlatne) HOTOVO a v produkci. B2 (deeper_meaning) ZRUSENO ownerem 2026-07-10. NEHOTOVO a nikde jinde nedrzene: „tap odhali VYZNAM POZICE" (popup dnes ukazuje jen jmeno runy + keywords, zadny nazev pozice ze SPREAD_CONFIG) a „geometrie per spread". Zadne datovane rozhodnuti to nerusi -> nemazat bez rozhodnuti ownera.
-- [ ] **Statické čtení Dagaz (Kolekce, s hlasem) odporuje ownerovu popisu run** — EN *„This is not gradual change — this is the breakthrough"*, IS *„umbreytir öllu í einu andartaki"*, kdežto `RUNAR_POPISY_RUN.md` říká, že se nic nestalo jedním velkým pohybem. Nový text runy pod ním (2026-09-24) drží popis, takže si teď na jedné obrazovce odporují. Přegenerovat statické čtení Dagaz (tabulka `runar_static_audio`, EL hlas) — rozhoduje owner. Nalezl kritik textů do Kolekce 2026-09-24. (CODE-tune)
+- [x] ✅ *(opraveno 2026-11-01 — statická čtení Dagazu EN i IS přegenerována (`runar_static_audio` version 2: „The light rarely comes as a blaze. First there is only a faint glow…“) · ověřeno 2026-12-05 v DB: „breakthrough“ ani „umbreytir öllu í einu andartaki“ tam nejsou; položka zůstala otevřená, protože ji oprava neodškrtla)* **Statické čtení Dagaz (Kolekce, s hlasem) odporuje ownerovu popisu run** — EN *„This is not gradual change — this is the breakthrough"*, IS *„umbreytir öllu í einu andartaki"*, kdežto `RUNAR_POPISY_RUN.md` říká, že se nic nestalo jedním velkým pohybem. Nový text runy pod ním (2026-09-24) drží popis, takže si teď na jedné obrazovce odporují. Přegenerovat statické čtení Dagaz (tabulka `runar_static_audio`, EL hlas) — rozhoduje owner. Nalezl kritik textů do Kolekce 2026-09-24. (CODE-tune)
   - **Owner 2026-09-24:** „nový Dagaz zní dobře, ale statická čtení zatím měnit nebudeme — necháme to na později.“ Schválené znění (ověřené is-grammar-qa + korpusem):
     EN: *Dagaz lives at the border between night and day. It rarely comes as a blaze. More often the same thing simply turns, and you see it from its other side. Then the world no longer looks quite as it did. Perhaps there is no new door to look for. Perhaps you already stand on its threshold.*
     IS: *Dagaz býr á mörkunum milli nætur og dags. Hún kemur sjaldnast eins og leiftur. Oftar snýst sami hluturinn einfaldlega við, og þú sérð hann frá hinni hliðinni. Heimurinn lítur þá ekki lengur alveg eins út og áður. Kannski þarf ekki að leita að nýjum dyrum. Kannski stendur þú nú þegar á þröskuldinum.*
@@ -744,7 +744,7 @@ Nález 2026-08-16: otázka s příznaky infarktu dostala běžné čtení o sbě
   placení za čtení s otázkou na sebevraždu — owner: *„Nebo je to protizákonné?“* (rešerše 2026-10-15 to neřešila)? · AI Act čl. 50
   odst. 2 (strojově čitelné označení výstupů AI — text čtení, hlas) se týká Agndofy jako poskytovatele Rúnara? Lhůta do 2. 12. 2026
   platí podle Cooley (Digital Omnibus) jen pro systémy na trhu před 2. 8. 2026 (CODE-web, DECISIONS 2026-11-04 (1)).
-- [ ] **Krize v poli s otázkou (single i spready) 112 nedostane** (CODE-read 2026-10-16, ownerův test Raidho EN): `qBranch` „Let <runa>
+- [ ] *(kontrola 2026-12-05: pole s otázkou má dál jen admin; owner 2026-12-05 „neřešíme, není v produkci“ — oprava až před otevřením pole ostatním, rozcestník „Musí být hotové PŘED prvním cizím přihlášením“)* **Krize v poli s otázkou (single i spready) 112 nedostane** (CODE-read 2026-10-16, ownerův test Raidho EN): `qBranch` „Let <runa>
   answer: <q>“ (`runar-character.js`) vezme otázku jako zadání výkladu a systémová věta o 112 prohraje; výjimka v5.10 kryje jen Ask.
   Dnes jen admin (pole s otázkou, 2bf5e27). Nutné, než se pole otevře; „Let X answer“ owner drží do testu → měnit až s ním
   (podklad `docs/zdroje/2026-10-16-kontrola-promptu.md` část E). ⏸ *Odloženo spolu s polem (owner 2026-11-01); nutné před jeho otevřením.*
@@ -819,7 +819,7 @@ Souběh už zčásti hotový týž den: push s commitem vzniklým během smoke (
 
 ## Soukromí — kontrola GDPR 2026-10-12 (CODE-read; nálezy a důvody jen v `docs/archive/2026-10-12-gdpr-kontrola.md`)
 Čísla v závorce = nález v kontrole. Nic z toho tu neopakuje důvody — ty bydlí v kontrole (§20).
-- [ ] **CODE-tune — souhlas u volné otázky a minimální věk** (DECISIONS 2026-10-12 (7), celé zadání tam): „+“ za THE SITUATION s upozorněním; jednorázové políčko souhlasu (+ věk 13+) při prvním psaní do otázky nebo Asku, uložené k účtu (sloupec a grant = SQL ownera, smoke ⑩), odvolání v menu Privacy; zásady EN + IS: věk 13 a souhlas rodiče, popis souhlasu. IS ověřit (§2).
+- [x] ✅ *(opraveno 2026-10-12 — kód a SQL ownera · kontrola 2026-12-05: „volná otázka“ = co člověk píše sám, tedy pole THE SITUATION (jen admin) a Ask; souhlas dosud nikdo neviděl — admini a testeři mají výjimku, v DB 0 souhlasů. Naživo ověřit běžným účtem → rozcestník „Musí být hotové PŘED prvním cizím přihlášením“)* **CODE-tune — souhlas u volné otázky a minimální věk** (DECISIONS 2026-10-12 (7), celé zadání tam): „+“ za THE SITUATION s upozorněním; jednorázové políčko souhlasu (+ věk 13+) při prvním psaní do otázky nebo Asku, uložené k účtu (sloupec a grant = SQL ownera, smoke ⑩), odvolání v menu Privacy; zásady EN + IS: věk 13 a souhlas rodiče, popis souhlasu. IS ověřit (§2).
       ✅ *(CODE-tune 2026-10-12, krok 1: „+“ za THE SITUATION s upozorněním EN + IS; v zásadách věk 13 a souhlas rodiče; ㊽ (G) hlídá,
       že „+“ nezmizí.)* ✅ *(krok 2 v kódu, CODE-tune 2026-10-12: políčko souhlasu (+ věk 13+) při prvním psaní do otázky nebo Asku, bez něj
       čtení s otázkou nezačne a Ask neodejde; odvolání v menu Privacy smaže i otázku rozdělaného čtení; testeři výjimka; popis v zásadách;
@@ -831,7 +831,7 @@ Souběh už zčásti hotový týž den: push s commitem vzniklým během smoke (
 ## Musí být hotové PŘED prvním cizím přihlášením
 Rozcestník *(úklid 2026-10-31, owner „12. ano“)*: úkoly žijí u svých položek, tady jen co a kde. Hotovou položku odtud smaž.
 - **Prompt na server:** F3 a F4 v „Plán infrastruktury před spuštěním“ (krok 1) — zavře veřejný prompt, libovolný prompt i cenu od prohlížeče.
-- **Pole s otázkou pro ostatní** (dnes jen admin): krize v otázce (sekce „Krize v otázce“), souhlas jmenující správnou firmu
+- **Pole s otázkou a Ask pro ostatní** (pole dnes jen admin, Ask jen admini a testeři): souhlas s otázkou a věk 13+ naživo běžným účtem (dosud ho nikdo neviděl, kontrola 2026-12-05) · krize v otázce (sekce „Krize v otázce“), souhlas jmenující správnou firmu
   (`qconsent_lbl` v „Revize nápovědy, zásad a textů“), brána otázky na serveru („#2b navazující flagy“).
 - **Infrastruktura (owner):** v plánu kroky 2–9 — Supabase Pro, soukromé repo, Cloudflare, DNS, domény, klíče Supabase (do konce 2026);
   strop útraty a statické soubory pryč ze Storage („Ponaučení z přetažení Supabase Free“).
@@ -869,12 +869,12 @@ Procházka je tím úplná.
 - [ ] **Režim „pro někoho jiného" testovat smí** — je to záměr, ne chyba.
 
 ## Zjištěno při auditu — nespěchá, ale ať se neztratí
-- [ ] **Kontrola „základ produkce“ jednou spadla naprázdno** (CODE-read 2026-11-14 večer, pre-push nad commitem 0b3dda9, který měnil jen
+- [x] ✅ *(opraveno 2026-12-05 afa03d8 + 8732fba · ověřeno 2026-12-05: nebyla to náhoda — „+“ u jména účtu v panelu měl u přihlášeného 1,18× textu a kontrola ho viděla jen před schováním; teď .97em = 1,35× a ㉼ ho měří v každém běhu — před opravou 2× FAIL, po ní OK)* **Kontrola „základ produkce“ jednou spadla naprázdno** (CODE-read 2026-11-14 večer, pre-push nad commitem 0b3dda9, který měnil jen
   dokumenty labu). `verify_zaklad_produkce.js` (smoke ㉼) ohlásil 2 vady: „+“ u `#sp-curr-toggle` je 1,18× textu místo 1,35× (po načtení
   a po návratu z liferune). Hned poté prošla sama (`node scripts/verify_zaklad_produkce.js`) i celý smoke při druhém pushi téhož
   commitu. Příčina neověřena — nabízí se měření velikosti dřív, než se v prohlížeči načte písmo, při zatíženém stroji. Výpis pádu:
   `.git/runar-prepush-posledni.log` se přepsal druhým během; znění vady je tady. Vlastník kontroly: CODE-tune.
-- [ ] **Fehu: dva obrazy, které owner odmítl, jsou pořád v bance** (CODE-read 2026-11-14; odmítl je už 2026-11-03 jako „19. století“,
+- [x] ✅ *(opraveno 2026-12-05 7a808f7, v5.40 — owner „kráva na prodej pryč, mléko po okraj může být klidně mléko, ale ve sklenici“: vědro → „You fill the glass with milk right up to the brim.“ / „Þú fyllir glasið af mjólk alveg upp að barmi.“, kráva pryč bez náhrady · ověřeno 2026-12-05: golden jen řádky obrazu, ㉶ obraz × oblast OK, Greynir bez nálezu, korpus „fyllir glasið af“ 6×)* **Fehu: dva obrazy, které owner odmítl, jsou pořád v bance** (CODE-read 2026-11-14; odmítl je už 2026-11-03 jako „19. století“,
   `docs/eval/2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md` oddíl 1.2). Owner 2026-11-14: *„mléko přes okraj bude lepší jako voda
   přes okraj. kráva prodaná na podzim není dobrý obraz. skoro žádný člověk si takovou věc nedokáže představit, o co by mělo jít. a hlavně
   to vůbec není zajímavý obraz.“* Řádky `RUNE_IMAGES`: „The milk spills over the brim of the pail.“ → přepsat na vodu;
@@ -882,7 +882,7 @@ Procházka je tím úplná.
   2026-11-14: špatné obrazy se nahrazují). ⚠️ Voda přes okraj už dvakrát vyšla k jiné runě (sklenice pod kohoutkem: „promrhaná
   hojnost“, Fehu / Laguz; horký pramen: Ingwaz) — nové znění napřed postupem `docs/postup-obraz.md`. Třetí odmítnutý („loď tak plná,
   že sedí hluboko“ — „nevěrohodné“) owner 2026-11-14 nezmínil; zůstává k dotazu. Kdo obrazy píše (CODE-read / CODE-tune), čeká na ownera.
-- [ ] **`credit_ledger.actor` je vždy `postgres`** (CODE-tune 2026-11-02, DECISIONS 2026-11-02 (6)): trigger `ledger_user_profiles` je
+- [x] ✅ *(opraveno 2026-12-05 6b0ab52 — `sql/2026-12-05_credit_ledger_actor.sql` puštěno (owner „opravit“), protipříklady f312c32 · ověřeno 2026-12-05: v transakci s rollbackem service_role → service_role, prohlížeč → authenticated, SQL editor → postgres; v DB 0 DEFINER funkcí s current_user; ⑩ to hlídá v sql/)* **`credit_ledger.actor` je vždy `postgres`** (CODE-tune 2026-11-02, DECISIONS 2026-11-02 (6)): trigger `ledger_user_profiles` je
   `SECURITY DEFINER` (musí být — `credit_ledger` nemá INSERT ani pro service_role) a uvnitř vrací `current_user` vlastníka. 106/106 záznamů
   `postgres`, takže z knihy pohybů nejde poznat, jestli změnu udělal server, prohlížeč nebo SQL editor. Oprava: role z JWT
   (`auth.role()` / `request.jwt.claims`) s `session_user` jako zálohou — SQL pro ownera; ověřit na novém záznamu. Pak kontrola ve smoke:
@@ -1114,7 +1114,7 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
   čtení; (d) ~~`.visitor-lock-hint` vs `.opt`~~ (2026-11-01: `.visitor-lock-hint` pryč, nahradil ho závoj — DECISIONS 2026-11-01 (11)), `.pills-locked` vs `.pill-locked`; (e) `.atab-ikona` pevná velikost. Podklad: CODE-read
   `docs/zdroje/2026-10-20-jednotny-vzhled.md` §1–2. Pozor na ownerovo „velikost závisí od důležitosti“ — jen stejná úroveň. Po každém kusu
   zúžit základ `scripts/komponenty_zaklad.json` (`--zaklad`) a doplnit soupis. CODE-tune.
-- [ ] **Islandské věty, kterým tester nerozumí (f35d5943 21:05, aa0a852e 00:02 — bez označeného textu):** aa0a852e přišlo ve stejnou minutu
+- [ ] *(kontrola 2026-12-05: obě hlášení míří na čtení Norn 452a97c5 (19. 10., v5.17) — jediné islandské čtení před f35d5943. Greynir všech 7 vět bez nálezu; korpus: věta 2 „skottið dillaði sér … allur afturhlutinn tók undir“ — „skottið dillaði“ 0×, „afturhlutinn tók undir“ 0× (správně „dillaði skottinu“ 19×), věta 6 „kunnugleg nánd sem breytist í hlé“ 0×. Čeká na ownera: korekce do promptu?)* **Islandské věty, kterým tester nerozumí (f35d5943 21:05, aa0a852e 00:02 — bez označeného textu):** aa0a852e přišlo ve stejnou minutu
   jako db5e2b38 k Nornám 452a97c5 — nejspíš věta „Í lífi þínu gæti þetta verið kunnugleg nánd sem breytist í hlé, eða hlé sem gefur henni
   nýtt rými.“ (neověřeno). CODE-read: projít čtení 452a97c5 islandsky (§2), u f35d5943 kontext chybí.
   ➕ *CODE-read 2026-11-01:* věta je gramaticky v pořádku (Greynir bez nálezu), ale „kunnugleg nánd“ a „breytist í hlé“ korpus nezná (0×) —
@@ -1176,7 +1176,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   přítele · v Google Play ohodnotit appku · verze appky drobně dole · upozornění. Dnes pro ně chybí obsah.
 
 ### Hlášení z appky 2026-10-29 — design (načtena 2026-10-29, CODE-tune; hotové: 17245e7e — DECISIONS 2026-10-29 (1))
-- [ ] **Ask pro Rune Seekera zřetelněji (d8358547, 85aa90bf):** teaser „Your own questions to Rúnar open with Rune Walker.“ vysvětluje, ale
+- [x] ✅ *(opraveno 2026-11-01 — DECISIONS 2026-11-01 (11), závoj: po ASK se model nevolá, rozzáří se věta „… opens with {tier}“ a WALK ON AS {TIER} · ověřeno 2026-12-05 v kódu (`_askZavoj`, v2/runar-reading.js); položka zůstala otevřená, protože ji oprava neodškrtla)* **Ask pro Rune Seekera zřetelněji (d8358547, 85aa90bf):** teaser „Your own questions to Rúnar open with Rune Walker.“ vysvětluje, ale
   owner chce upozornit víc: *„mít možnost vybrat otázku, kliknout na ASK, kde se pak uživateli označí právě řádek your own question … změnit
   barvu na zlatou a pulsovat, jak to máme už jinde, a změnit barvu zase na tu originální. Otestujeme, jak to bude fungovat a vypadat. Jestli to
   potenciálně použijeme jako základ pro ostatní podobné funkce.“* → napřed náhled (vzor záře: svíčka `window.rozsvit`, `runar-helper.js`).
@@ -1229,10 +1229,10 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   ať se nemusí posouvat celý text pod ním“*. Návrh: táž komponenta papír — věta se rozvine přes formulář, ťuknutím vedle se stáhne.
 
 ### Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-12-01, CODE-read; zařazení v docs/kostra/hlaseni.json, vady v kostře `--vady`)
-- [ ] **5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí:** owner se ptá, jaké jsou další možnosti, aby chodilo vždy. → CODE-tune (push v PWA).
-- [ ] **519f6d22 — READING COMPOSITION neukazuje všechny vstupy:** chybí, co člověk vyplnil (oblast, seeking, intention) a umístění jména
+- [ ] *(opraveno 2026-12-05 d598824 — rune-day-push posílá Urgency high místo normal (normal Android ve spánku drží, dokud appka nebo Chrome neběží) · ověření: další ranní upozornění na ownerově Androidu se zavřenou appkou; iPhone dál čeká)* **5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí:** owner se ptá, jaké jsou další možnosti, aby chodilo vždy. → CODE-tune (push v PWA).
+- [x] ✅ *(opraveno 2026-12-05 a20785c — řádky „inputs:“ (oblast, hledání, záměr, otázka, pro koho, životní runa) a „name:“ (kam los poslal jméno, draws.jmeno ze serveru) · ověřeno 2026-12-05: 120 zadání serverovou cestou, EN i IS, se jménem i bez)* **519f6d22 — READING COMPOSITION neukazuje všechny vstupy:** chybí, co člověk vyplnil (oblast, seeking, intention) a umístění jména
   (`_slozeniCteni`, v2/runar-reading.js). Owner 2026-12-01 „ano, předat“ → CODE-tune.
 - [ ] **fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“:** čeká na ownera, jestli text vypustit.
-- [ ] **12967a15 — „Texti birtist á ensku en ekki íslensku“ (v906, čtení):** hlášení bez označeného textu; čeká na ownera, který text.
+- [ ] *(kontrola 2026-12-05: anglicky byla RUNA DNE — Sigrún 29. 11. 23:12 Algiz `lang: en` (text_id Algiz-1-en), profil i ostatní dny IS; čtení Norn 23:18 bylo islandsky. Runa dne se vytáhne v jazyce appky v okamžiku tahu a ten den už zůstane. Čeká na ownera: má se po přepnutí jazyka ukázat táž runa v novém jazyce?)* **12967a15 — „Texti birtist á ensku en ekki íslensku“ (v906, čtení):** hlášení bez označeného textu; čeká na ownera, který text.
 - [ ] **8a22120d, 4c83224d, e1d7fd32 — detail navíc a úhel × obraz:** vady VD23 a VD24 v kostře (příčina u VD23 doložena složeným zadáním:
   pokyn obrazu „down to one detail the sentence does not name“); úhly podle obrazu a skupin run → pokus P21 a lab V4.
