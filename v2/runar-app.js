@@ -317,7 +317,7 @@ function setLang(l) {
   if (activeAppTab === 'reading' && outputVisible && readerRune && currentUser) {
     if (readerTexts[l]) {
       lang = l; applyLangToggle(l); showCachedReading(l); updateUIText(); updateSidePanel(); buildPills();
-      if (typeof _rodPushKresli === 'function') _rodPushKresli();
+      if (typeof _rodPushKresli === 'function') _rodPushKresli(); if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
     } else {
       pendingLang = l; openLangSwitchModal(l); applyLangToggle(lang);
     }
@@ -339,7 +339,7 @@ function setLang(l) {
   // Deník (2026-10-11, procházka CODE-read): po přepnutí jazyka zůstával v předchozí řeči — prekresliDenik v runar-journal.js.
   if (activeAppTab === 'journal' && typeof prekresliDenik === 'function') prekresliDenik();
   // Upozornění na runu dne (2026-11-18): tlačítko i uložený text upozornění v novém jazyce (runar-runa-dne.js).
-  if (typeof _rodPushKresli === 'function') _rodPushKresli();
+  if (typeof _rodPushKresli === 'function') _rodPushKresli(); if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
 }
 
 function applyLangToggle(l) {
@@ -409,6 +409,7 @@ async function confirmLangSwitch() {
   if (!pendingLang) return;
   lang = pendingLang; pendingLang = null;
   applyLangToggle(lang); updateUIText(); buildPills();
+  if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
   await _generateReading();
 }
 function showCachedReading(l) {

@@ -704,11 +704,29 @@ serve(async (req: Request) => {
         if (denServer.otevreno !== "all" && !isAdmin && !pr?.is_tester) {
           return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 403);
         }
-        const { data: dr, error: dErr } = await sb().from("rune_day").select("rune, text")
+        const { data: dr, error: dErr } = await sb().from("rune_day").select("rune, text, lang, text_id")
           .eq("user_id", userId).eq("den", denDnes).maybeSingle();
         if (dErr) {
           console.error("rune day read failed:", dErr.message);
           return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 503);
+        }
+        // 2026-12-05 (hlášení 12967a15: Sigrún dostala runu dne anglicky, appku měla islandsky; owner „platí pro všechno stejné pravidlo …
+        // nic nebude v jiném jazyce než zbytek“): uložený text dne v jiném jazyce, než ve kterém appka teď žádá → TÁŽ runa z knihovny
+        // v jazyce požadavku (přednost má varianta se stejným číslem), řádek dne se přepíše. Bez modelu, cena 0; jednou denně dál platí
+        // (runa dne se nemění, mění se jen jazyk). Knihovna má všech 25 run v EN i ve třech islandských rodech (ověřeno 2026-12-05).
+        if (dr && !rodZnovu && dr.lang && dr.lang !== denServer.lang) {
+          const rodP = denServer.rod || "hk";
+          const vJazyce = (KNIHOVNA.texty as Array<Record<string, any>>).filter((t) => t.ok && t.runa === dr.rune
+            && t.lang === denServer!.lang && (t.lang !== "is" || t.rod === rodP));
+          const cislo = String(dr.text_id || "").split("-")[1];
+          const t = vJazyce.find((x) => String(x.id).split("-")[1] === cislo) || vJazyce[0];
+          if (t) {
+            const { error: pErr } = await sb().from("rune_day").update({ lang: denServer.lang, text: t.text, text_id: t.id,
+              prompt_version: t.verze ?? null, draws: t.losy ?? null }).eq("user_id", userId).eq("den", denDnes);
+            if (pErr) console.error("rune day language switch persist failed:", pErr.message);   // text vydat i tak — je to týž den a táž runa
+            return json({ text: t.text, rune: dr.rune, stored: true, library: true });
+          }
+          console.error("rune day language switch: no library text for", dr.rune, denServer.lang);
         }
         if (dr && !rodZnovu) return json({ text: dr.text, rune: dr.rune, stored: true });
         // Knihovna (2026-11-17, owner „vyrobíme jich několik a budeme je střídat … čtení jedné runy se nesmí opakovat“): schválený text

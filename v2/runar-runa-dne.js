@@ -46,22 +46,22 @@ function _rodPaint() {
   _rodVid('rod-result', false);
   _rodVid('rod-pane-btn', true);
   _rodPushNacti();
-  sb.from('rune_day').select('rune, text').eq('user_id', currentUser.id).eq('den', _rodDnes()).maybeSingle()
-    .then(function (r) { var ma = !!(r && r.data && r.data.text); if (ma) _rodUkaz(r.data.rune, r.data.text); _rodZUpozorneni(ma); })
+  sb.from('rune_day').select('rune, text, lang').eq('user_id', currentUser.id).eq('den', _rodDnes()).maybeSingle()
+    .then(function (r) { var ma = !!(r && r.data && r.data.text); if (ma) { _rodUkaz(r.data.rune, r.data.text, r.data.lang); _rodJazyk(); } _rodZUpozorneni(ma); })
     .catch(function () {});   // bez tabulky (než owner pustí SQL) zůstane tlačítko; server pak runu dne odmítne
 }
 
 // Kámen = glyf s popupem významu (runar-rune-popup.js: .rlbl-glyph + data-rune/data-kw, jako ve čtení). Hlas (zatím jen admin, owner
 // 2026-11-18 „zatím jen pro admina na vyzkoušení. svislá svíčka jako přehrávač“): nota v pravém okraji textu, pod ní svislá svíčka
 // (runar-svicka.js, týž přehrávač jako papír návodu); nahrávka se dělá až na ťuknutí na notu (_rodHlasNapoj).
-var _rodText = { runa: null, text: '' };
-function _rodUkaz(runa, text) {
+var _rodText = { runa: null, text: '', lang: '' };
+function _rodUkaz(runa, text, jazyk) {
   var r = RUNES.find(function (x) { return x.n === runa; });
   if (!r || !text) return;
   var odst = String(text).split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
   var hlas = _rodAdmin();
   if (typeof _SVICKY !== 'undefined' && _SVICKY.rdv) svickaStop('rdv');
-  _rodText = { runa: r, text: odst.join('\n\n') };
+  _rodText = { runa: r, text: odst.join('\n\n'), lang: jazyk || lang };
   document.getElementById('rod-result').innerHTML =
     '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r)) + '" data-kw="' + escapeHtml(rk(r)) + '">' + runeSvg(r, { frame: true, cls: 'tree-stone' }) + '</span>'
     + '<div class="flbl">' + escapeHtml(rn(r)) + '</div>'
@@ -114,6 +114,20 @@ async function _rodHlas() {
   } finally { _rodHlasBezi = false; }
 }
 
+// 2026-12-05 (hlášení 12967a15, owner „platí pro všechno stejné pravidlo … nic nebude v jiném jazyce než zbytek“): text dne v jiném jazyce,
+// než ve kterém appka teď běží → server vrátí TUTÉŽ runu z knihovny v jazyce appky a řádek dne přepíše (claude-proxy, rune_day).
+// Volá se po přepnutí jazyka (setLang, confirmLangSwitch v runar-app.js) a když se dnešní text načte v jiném jazyce.
+var _rodJazykBezi = false;
+async function _rodJazyk() {
+  if (!_rodMa || !_rodText.runa || !_rodText.lang || _rodText.lang === lang || _rodJazykBezi || !_rodSmi()) return;
+  _rodJazykBezi = true;
+  var L = lang, r = _rodText.runa;
+  try {
+    var res = await callProxy(buildSysPrompt(activeChar, L), buildDayRunePrompt(r, L, corrections), RUNAR_MODES.rune_day.max_tokens, false, 0, null, 'rune_day', null, null);
+    if (res && !res.error && res.text && L === lang) _rodUkaz(res.rune || r.n, res.text, L);
+  } catch (e) { console.error('rune day language switch:', e && e.message); }
+  finally { _rodJazykBezi = false; }
+}
 function rodOtevri() {
   if (!_rodSmi()) return;
   if (_rodMa && !_rodZnovu) { showAppTab('runeday'); return; }   // dnes už taženo → tlačítko pod RÚNAR vede do záložky
@@ -167,7 +181,7 @@ async function _rodCti(r) {
     if (res.error || !res.text) { stav.innerHTML = '<p class="note">' + escapeHtml(t('err_generic')) + '</p>'; return; }
     // Server mohl vrátit dnešní text z jiného zařízení — pak platí jeho runa, ne ta, kterou člověk právě zvolil.
     _rodZnovu = false;
-    _rodUkaz(res.rune || r.n, res.text);
+    _rodUkaz(res.rune || r.n, res.text, lang);
     rodZavri();
     showAppTab('runeday');
   } finally { _rodBezi = false; }
