@@ -14341,3 +14341,17 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   na zařízení (Deno lokálně není).
 - **Nosič:** scripts/i18n-diff.js (statické texty v jednom jazyce); text runy dne drží kód claude-proxy a v2/runar-runa-dne.js, kontrola na něj zatím není.
 - Affected doc(s): RUNAR_BACKLOG.md (runa dne zdarma, 12967a15, Fehu — v témže commitu), memory/nasazuj-claude-proxy-sam.md.
+
+## 2026-12-05 (7) — Ikona appky je modrá runa ᚱ v kameni; převyprávění v Asku se řeší až v Asku V4
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) na otázky CODE-tune *„Mám teď upravit, co Ask dostává, aby vysvětloval a nepřevyprávěl, nebo to
+  necháme pro Ask ve V4?“* a *„Mám modrou runu převést na ikonu appky a nasadit ji?“*: *„1. až ve V4. 2. ano“*.
+- **Co:** (1) `RP_ASK` v produkci se kvůli převyprávění nemění; měření 2026-12-05 (32/46 vět opakuje čtení, BACKLOG 9ae64c17) jde jako podklad
+  do Asku V4 (předáno CODE-read). (2) `v2/icons` z `v2/assets/runar-icon-blue-rune.jpg` skriptem `scripts/ikona_appky_modra.py` (výřez a
+  maskovatelná verze z `web_test_ikon.py` — táž, kterou owner 2026-11-03 viděl na telefonu); manifest nese „any“ a „maskable“ zvlášť
+  (do té doby obě velikosti jen „maskable“, tedy bez celé verze pro iPhone a prohlížeč). Mění 2026-11-02 (10) „kdy do appky, čeká na ownera“.
+- **Hranice:** iPhone si ikonu uloží při přidání na plochu a už ji nemění — kdo appku má na ploše, uvidí novou až po odebrání a novém
+  přidání; Android ji obnoví sám, nepravidelně (dny). Ikonu nejde měnit z appky — webová appka bere ikonu z manifestu, alternativní
+  ikony umí jen nativní appky.
+- **Nosič:** scripts/verify_sw_shell.js (ikony v precache)
+- Affected doc(s): RUNAR_BACKLOG.md (Ikona appky, Ask 9ae64c17 — v témže commitu), v2/assets/README.md.
