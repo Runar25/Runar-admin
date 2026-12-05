@@ -14431,7 +14431,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-12-05 (12) — Audit zákazů platí pro V4, ne pro v2; obraz 10–16 slov; co je „verdikt o životě“ a co „pointa“
 
-- **Rozhodl:** owner 2026-12-05 (rozhodnutí) na otázku CODE-tune přes CODE-read „mají se rozhodnutí z auditu promítnout do v2 teď, nebo jen do V4?“:
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) k tomu, zda rozhodnutí z auditu promítnout do v2 teď, nebo jen do V4 (otázka CODE-tune přes CODE-read):
   *„1. už řešíme jen V4, všechny informace se staví podklad pro V4, kde má být všechno organizované a navazovat na sebe, každá informace má
   na sebe navazovat. všechno musí být dohledatelné. 2. žádné API.“* · (rozhodnutí) k délce obrazu *„5. 10-16“* · (pokyn) k pointě *„chci
   příklad … abys ty sám vůbec věděl, až to někdy budeš číst, co to znamená.“*
