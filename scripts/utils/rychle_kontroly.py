@@ -37,7 +37,10 @@ KONTROLY = ['verify_is_kontrola_jedno_misto.js', 'verify_doc_links.js', 'verify_
             'verify_obrazy_navrh.js',
             # 2026-12-03 (CODE-read, owner „jak to, že jsi to jen zapsal bez ověření? … všechno musíš zkontrolovat, i ode mě“): kostra V4 —
             # platný řádek opřený o ownerovu otázku, pochybnost nebo přebitý bod, nebo bod historie bez typu a ověření zastaví commit
-            'verify_kostra_v4.js']
+            'verify_kostra_v4.js',
+            # 2026-12-05 (CODE-tune, owner „má se vždy zapsat čas, kdy se provedla kontrola a kdy oprava“): nově odškrtnutá položka BACKLOGu
+            # bez data opravy a kontroly zastaví commit
+            'verify_backlog_data.js']
 # 2026-11-24 (CODE-read): „json“ před „js“ a konec slova za příponou — dřív se z „docs/kostra/pokusy.json“ spárovalo „pokusy.js“ a vada
 # ve staged .json souboru commit nezastavila (chytil útok verify_kostra.js v verify_rychle_kontroly.py).
 CESTA = re.compile(r'((?:[A-Za-z]:[\\/])?(?:[\w.@-]+[\\/])*[\w.@-]+\.(?:json|js|py|md|html|css|ts|sql|sh|toml|txt|ps1)(?![\w]))(?::\d+)?')

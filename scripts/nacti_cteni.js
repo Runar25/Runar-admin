@@ -72,6 +72,19 @@ for (const [prep, stav, popis] of [['--hotovo', 'fixed', 'hotovo'], ['--backlog'
       + 'mimo čtení: --vada mimo:UI | mimo:chyba appky | mimo:islandština | mimo:runa dne | mimo:chvála … · nová vada → napřed do docs/kostra/kostra.json.');
     process.exit(1);
   }
+  // 2026-12-05 (owner: „pokud někdo něco opraví i bez toho, aby se díval, jestli je to v backlogu, tak to tam zůstane ležet“): hotové
+  // hlášení nejde uzavřít, dokud v RUNAR_BACKLOG.md visí otevřená položka s jeho id — odškrtni ji (opraveno + ověřeno s datem,
+  // verify_backlog_data.js), nebo napiš, proč zůstává: --backlog-ok "<důvod>" (např. hotová jen část položky).
+  if (stav === 'fixed' && !arg('--backlog-ok')) {
+    const otevrene = fs.readFileSync(path.join(ROOT, 'RUNAR_BACKLOG.md'), 'utf8').split('\n')
+      .map((l, i) => ({ l: l, n: i + 1 })).filter((x) => /^\s*- \[[ ~]\]/.test(x.l) && x.l.indexOf(id.slice(0, 8)) !== -1);
+    if (otevrene.length) {
+      console.log('V RUNAR_BACKLOG.md je otevřená položka s tímhle hlášením — napřed ji odškrtni (opraveno RRRR-MM-DD <commit> · ověřeno RRRR-MM-DD <jak>),'
+        + ' nebo přidej --backlog-ok "<proč zůstává otevřená>":');
+      otevrene.forEach((x) => console.log('  RUNAR_BACKLOG.md:' + x.n + '  ' + x.l.slice(0, 110)));
+      process.exit(1);
+    }
+  }
   const kolik = dotaz("select count(*) as n from bug_reports where id::text like '" + id + "%'");
   if (Number(kolik[0] && kolik[0].n) !== 1) { console.log('Id „' + id + '“ nesedí na právě jedno hlášení (' + (kolik[0] && kolik[0].n) + ').'); process.exit(1); }
   const r = dotaz("update bug_reports set status='" + stav + "'" + (stav === 'fixed' ? ', resolved_at=now()' : '')
