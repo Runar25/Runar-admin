@@ -34,6 +34,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..')).replace(/\\/g, '/');
 const MAX = 16;
+const MIN = 10;   // owner 2026-12-05 „10-16“ (DECISIONS 2026-12-05 (12)) — kratší obraz neunese děj mezi silami
 const OSOBA = /\b(he|she|his|her|him|they|them|their|someone|somebody|stranger|neighbours?|woman|man|boy|girl|child|children|kids?|friend|people|person|everyone|smith|farmer|mother|father)\b/i;
 const SEEKER = ['v ději', 'pozorovatel', 'jen čtenář'];
 const DOMENY = ['Land', 'Craft', 'Hearth', 'Wayfaring', 'Body'];
@@ -112,6 +113,8 @@ function zkontroluj(soubor, data, sfData, popisText) {
     const n = en.split(/\s+/).filter(Boolean).length;
     if (!en) v.push(kde + ': chybí en');
     if (n > MAX) v.push(kde + ': ' + n + ' slov (nejvýš ' + MAX + ')');
+    // Výjimka jen se zapsaným důvodem (obraz v produkci z doby před pravidlem — o přepisu nebo výjimce rozhodne owner).
+    if (n < MIN && !norm(o.delka_vyjimka)) v.push(kde + ': ' + n + ' slov (nejméně ' + MIN + ' — owner 2026-12-05 „10-16“; obraz z doby před pravidlem nese delka_vyjimka s důvodem)');
     const os = en.match(OSOBA);
     if (os && !String(o.osoba_duvod || '').trim()) v.push(kde + ': osoba „' + os[0] + '“ bez osoba_duvod (DECISIONS 2026-11-14 (6))');
     if (!SEEKER.includes(o.seeker)) v.push(kde + ': seeker musí být ' + SEEKER.join(' | '));
@@ -174,7 +177,7 @@ function test() {
       souboj: { typ: 'B', proc: 'p' } } } } } };
   const ob = (id, en, slova) => ({ id, sfera: 'Hagalaz S1', jeviste: 'plaz', en, is: 'x', is_overeno: 'Greynir OK', seeker: 'v ději', domena: 'Land',
     skrtaci: 'vlna vezme deku', posouzeni: 'soudce zná runu: S1 sure', model_odhad: 'přidá okolí pláže', slova });
-  const dobry = { sfery: 'sfery-vrstvy.json', obrazy: [ob('T1', 'On the beach one wave takes the blanket.', { beach: 'J — pláž', wave: 'V1 — síla zvenčí', takes: 'V1 — bere', blanket: 'V2 — co vypadalo bezpečně' })] };
+  const dobry = { sfery: 'sfery-vrstvy.json', obrazy: [ob('T1', 'On the beach one wave runs far and takes the shoes and the blanket.', { runs: 'V1 — běží', far: 'V1 — dál', shoes: 'V2 — co vypadalo bezpečně', beach: 'J — pláž', wave: 'V1 — síla zvenčí', takes: 'V1 — bere', blanket: 'V2 — co vypadalo bezpečně' })] };
   const sel = [];
   let pocet = 0;
   const ZK = (c, sf) => zkontroluj('t', c, sf === undefined ? SF : sf, 'C');
@@ -201,7 +204,8 @@ function test() {
   utok('sféra, která neexistuje', (o) => { o.sfera = 'Hagalaz S9'; });
   utok('slovo bez vrstvy', (o) => { o.slova.blanket = 'co vypadalo bezpečně'; });
   utok('slovo s vrstvou, kterou runa nemá', (o) => { o.slova.blanket = 'V7 — x'; });
-  utok('děj sféry bez vrstvy V2', (o) => { o.slova.blanket = 'V1 — x'; });
+  utok('děj sféry bez vrstvy V2', (o) => { o.slova.blanket = 'V1 — x'; o.slova.shoes = 'V1 — x'; });
+  utok('9 slov bez výjimky', (o) => { o.en = 'On the beach one wave takes the shoes away.'; });
   utok('všechny tři obrazy kroupy', (o, c) => { o.en = 'The hail takes the blanket.'; o.slova = { hail: 'V1 — x', takes: 'V1 — x', blanket: 'V2 — x' };
     c.obrazy.push({ ...o, id: 'T2' }, { ...o, id: 'T3' }); });
   pocet++; if (!ZK(dobry, null).length) sel.push('bez sfér');
@@ -218,9 +222,10 @@ function test() {
   utok('jeviště s doménou mimo pět', () => {}, (sf) => { sf.jeviste[0].domena = 'Current'; });
   // nesmí spadnout: dva obrazy s kroupami (pod tři se symbol nepočítá) a Kenaz P22 bez sfér
   const dva = JSON.parse(JSON.stringify(dobry));
-  dva.obrazy[0].en = 'The hail takes the blanket.'; dva.obrazy[0].slova = { hail: 'V1 — x', takes: 'V1 — x', blanket: 'V2 — x' };
+  dva.obrazy[0].en = 'On the beach the hail takes the blanket and the shoes away.';
+  dva.obrazy[0].slova = { beach: 'J — pláž', hail: 'V1 — x', takes: 'V1 — x', blanket: 'V2 — x', shoes: 'V2 — x' };
   dva.obrazy.push({ ...dva.obrazy[0], id: 'T2' });
-  if (ZK(dva).length) sel.push('falešně červená: dva obrazy s kroupami');
+  if (ZK(dva).length) sel.push('falešně červená: dva obrazy s kroupami (' + ZK(dva).join(' · ') + ')');
   const kenaz = { obrazy: [{ ...dobry.obrazy[0] }] };
   if (zkontroluj('docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json', kenaz, null, 'C').length) sel.push('falešně červená: Kenaz P22 bez sfér');
   if (sel.length) { console.log('FAIL scripts/verify_obrazy_navrh.js --test: ' + sel.join(' · ')); process.exit(1); }
@@ -241,5 +246,5 @@ else {
     vady.push(...zkontroluj(rel, d, sf, popisy()));
   }
   if (vady.length) { for (const v of vady) console.log('FAIL  ' + v); process.exit(1); }
-  console.log('OK  návrhy obrazů: ' + soubory.length + ' souborů — sféra = děj mezi vrstvami, každé slovo nese vrstvu nebo jeviště, metrické jednotky, nejvýš ' + MAX + ' slov');
+  console.log('OK  návrhy obrazů: ' + soubory.length + ' souborů — sféra = děj mezi vrstvami, každé slovo nese vrstvu nebo jeviště, metrické jednotky, ' + MIN + '–' + MAX + ' slov');
 }

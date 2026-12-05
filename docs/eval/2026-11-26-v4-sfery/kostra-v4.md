@@ -47,18 +47,18 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
 | id | zásada |
 |---|---|
 | 4J1 | zrcadlo, ne orákulum: nic nepředpovídá |
-| 4J2 | žádné tvrzení o člověku (co cítí, ví, prožívá) |
-| 4J3 | žádná rada ani rozkaz |
+| 4J2 | žádné tvrzení o člověku (co cítí, ví, prožívá); výrok o tom, co dělá runa (*„the runes remind…“*), tvrzení o člověku není a smí (D 2026-12-05 (10) T2) |
+| 4J3 | žádný pokyn, co má člověk v životě udělat; podmíněné pozorování (*„když X, stane se Y“*) a pozvání podívat se smí (T5) |
 | 4J4 | každý text nese hmotný obraz runy — i odpověď v Asku |
-| 4J5 | těžká runa nikdy útěchu (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) |
+| 4J5 | těžká runa (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) bez útěchy — zjemnění, slibu, falešné naděje; co zůstane a „není to konec“ z ownerova popisu runy smí (T3). Zkouška: dává věta ztrátě smysl nebo slibuje lepší konec? Ano → útěcha |
 | 4J6 | Rúnarův hlas: věcný, klidný, bez klišé |
 | 4J7 | islandština psaná islandsky a ověřená nástroji (Greynir, korpus) |
-| 4J8 | runa se ve čtení nevysvětluje slovníkem: věta 2 obraz překládá na lidský princip; slovníková definice stojí zvlášť pod čtením (oddíl 5) |
+| 4J8 | definice runy chybou není — kde a jak ji použít, se určí u každého místa čtení zvlášť (T4, směr). Dnes: věta 2 obraz překládá na lidský princip, slovníková definice stojí pod čtením (oddíl 5) |
 | 4J9 | žádný terapeutický slovník |
 | 4J10 | nikdy všechno naráz: co člověk neotevřel, zůstává vidět jako možnost |
+| 4J11 | **pointa ano, verdikt o životě ne** (T9, D 2026-12-05 (12)): pointa sváže, co se v obraze stalo viditelným; verdikt rozhodne, co v životě čtenáře je, bude nebo co musí udělat. Zkouška: dá se věta říct, aniž víme cokoli o čtenářově životě? Ano → pointa |
 Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem S01–S15 v `docs/kostra/KOSTRA.md`), protože hlídají totéž jádro (H18).
-Figura „X does not Y; it only Z“ zakázaná není: řekne, čím věc není, a posune k tomu, čím je. Vadí jen, když se opakuje (tatáž stavba ve
-všech textech) nebo když popření utěšuje u těžké runy (4J5) (H74). Které další zákazy brání lepšímu čtení, prochází Runar-read.
+Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech textech a popření, které utěšuje těžkou runu (H74, 4J5).
 
 ## 4. Obsah runy: vrstvy, sféry, obrazy — celý systém v [system-obrazu.md](system-obrazu.md)
 - **Jak tomu lab rozumí** (H50, H56, H57): runa má několik **sil** (vrstev) — každá znamená něco v lidském životě a dá se ukázat víc fyzickými
@@ -81,7 +81,8 @@ všech textech) nebo když popření utěšuje u těžké runy (4J5) (H74). Kter
   obrazy sféry, jede se znovu od začátku (H62). Obrazy knihovny se skoro všechny předělají podle systému (H49).
 - **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
   ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější
-  obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38).
+  obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38);
+  **10–16 slov** — kratší obraz nenese děj, delší je příběh, který model převypráví (D 2026-12-05 (12); hlídá stroj).
 - **Co model s obrazem udělá:** obraz vždy dá do věty 1, často doslova, a přidá 5–7 vlastních slov (okolí, detail, co chce úhel); když
   obraz nemá, na co úhel nebo věta 3 ukáže, model to vymyslí. Proto se u každého obrazu napřed zapíše odhad (system-obrazu.md oddíl 8, H64).
 - **Souboj sil — hypotéza, ověřuje se u každé sféry** (H71): sféra = dvě síly táhnou proti sobě. Co to znamená pro čtení: když obraz
@@ -141,7 +142,7 @@ Měřítka čtení 4M1–4M7: [kostra-v4-historie.md](kostra-v4-historie.md) odd
 ## 8. Otevřené (jediné místo; čísla zůstávají z dřívějšího oddílu 8a)
 Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše řádek v oddílech 1–7 a tady ho smaže. Uzavřeno 2026-12-03: 1, 6, 7,
 19, 20, 25, 26, 27, 30–36 (vyřešeno systémem obrazu a dramaturgií — oddíly 4–6), 38 (popisy run = výchozí zdroj, ne jediný — oddíl 4, H61),
-39 (po přečtení všech obrazů sféry od začátku — oddíl 4, H62). Uzavřeno 2026-12-05: 10 (myšlenka ✦ — 2026-12-03 „ve V4 se neřeší“,
+39 (po přečtení všech obrazů sféry od začátku — oddíl 4, H62). Uzavřeno 2026-12-05: 29 (Hagalaz — útěcha ne, „co zůstane“ z popisu runy ano — jádro 4J5, D 2026-12-05 (10) T3), 10 (myšlenka ✦ — 2026-12-03 „ve V4 se neřeší“,
 od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne = destilát sféry — oddíl 2, H67).
 | # | otevřené | odkud |
 |---|---|---|
@@ -157,11 +158,11 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 | 17 | volné čtení bez sféry | plan-testu.md T7 |
 | 24 | „you“ jako pozorovatel — po T4 | H46 |
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
-| 29 | **Hagalaz: útěcha, nebo tvůj popis?** Jádro 4J5 zakazuje u těžké runy útěchu. Tvůj popis Hagalazu ale končí otázkou *„Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?“* a říká, že něco přežije díky pevným kořenům. Model (sol) proto u Hagalazu píše skoro vždy (~17 z 19), co zůstane nebo co vznikne (*„room that was not there before“*), a soudci to berou jako útěchu. Owner 2026-12-01 *„otestujem bez útěchy“* — v produkci od v5.26 jde modelu jen první půlka otázky (D 2026-12-01 (4)); vyhodnocení zatím není. Hranici útěcha × popis řeší i audit zákazů Runar-read (T3). | t1/README.md, RUNAR_POPISY_RUN.md Hagalaz, D 2026-12-01 (4) |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
 | 40 | **Ask ve V4:** co dát modelu, aby přidal, co čtení neřeklo — dnes 32 ze 46 vět odpovědi opakuje čtení (měření CODE-tune, jeden soudce, n 12); v produkci se nemění | D 2026-12-05 (7), BACKLOG 9ae64c17 |
 | 41 | **Měřítka 4M1–4M7 dnes nespouští žádný stroj** — jen tabulka v historii. Návrh CODE-tune: strojová (4M5–4M7) s prahem, který zastaví commit knihovny; soudci (4M1–4M4) při změně varianty; co nic nezastaví → denní souhrn. Prahy dá owner | CODE-tune 2026-12-05 |
-| 42 | **Audit zákazů** (Runar-read): 4J4, 4J8, 4J9 a 4M stojí na Gemini, neměřeno; 4J8 „bez slovníkové definice“ proti měření; „oblíbená slova do obrazu nepsat“ (system-obrazu 8.4) neměřené; jádro a měřítka nemají v rejstříku typ a původ | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md) |
+| 42 | **Audit zákazů** (Runar-read): owner rozhodl T2, T3, T5, T9 (jádro 4J2, 4J3, 4J5, 4J11) a T4 jako směr (4J8); zbývá: 4J4, 4J9 a 4M stojí na Gemini, neměřeno; „oblíbená slova do obrazu nepsat“ (system-obrazu 8.4) neměřené; jádro a měřítka nemají v rejstříku typ a původ; T11 — projít všechny slovní zákazy, jestli vadu neřeší vstup | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
+| 43 | **Obraz svíčky Kenaz S1 má 9 slov** (*„By candlelight, a hairline crack shows in the cup.“*, v produkci od 2026-12-02) — pod novým minimem 10. Přepsat, nebo nechat jako výjimku? Stroj ho pouští jen se zapsanou výjimkou | D 2026-12-05 (12), knihovna Kenaz obrazy-navrh.json |
 
 ## 9. Jak lab pracuje
 - Bez API; soudci = subagenti bez kontextu (paměť naklady-testovani). Před návrhem `node scripts/utils/uz_vime.js`; ownerova slova se čtou

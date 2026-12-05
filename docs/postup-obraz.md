@@ -65,8 +65,8 @@ každé s tím, co znamená a proč platí. Nové pravidlo z tvorby přibude sem
 1. **Každé slovo nese význam.** Prvek scény je síla runy (vrstva) s významem v lidském životě; slovo, které nenese žádnou sílu ani místo děje,
    je omáčka a jde pryč. Proč: model dostane obraz, ve kterém nic není navíc, a nemá co rozvádět do šířky (owner 2026-12-02). Úhel pohledu
    (zblízka, z dálky) do obrazu nepatří — ten dodá úhel ve čtení.
-2. **Délka podle toho, co obraz potřebuje:** stačí i šest slov, víc než 16 ne. Proč: krátký obraz model nepřevypráví a čtenář ho pobere naráz
-   (owner 2026-12-02; `RUNAR_DESIGN.md` „Délka a tvar obrazu“).
+2. **Délka 10–16 slov** (owner 2026-12-05 „10-16“, DECISIONS 2026-12-05 (12); do té doby „stačí i šest slov“). Proč: pod 10 slov obraz
+   neunese děj mezi silami, nad 16 je to příběh, který model převypráví a čtenář nepobere naráz (`RUNAR_DESIGN.md` „Délka a tvar obrazu“).
 3. **Scénu si člověk představí hned, bez vysvětlování.** Je to podmínka pro každý obraz, ne ozdoba — co si čtenář nepředstaví, to ho nezasáhne
    (owner 2026-12-02).
 4. **Jeden obraz nese jednu sféru.** Má-li runa víc stránek, vznikne víc obrazů; jeden přecpaný obraz se čte jako seznam (owner 2026-12-02).
