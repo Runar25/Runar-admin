@@ -128,6 +128,14 @@ PRIPADY = [
  ('chyti', 'verify_write_surface.js', APP, 'append', '', "\nfunction _protiC(uid){ return sb.from('user_profiles').update({ credits_balance: 999 }).eq('id', uid); }\n"),
  ('obchazka', 'verify_write_surface.js', APP, 'append', '', "\nfunction _protiD(uid){ var p = { credits_balance: 999 }; return sb.from('user_profiles').update(p).eq('id', uid); }\n"),
  ('obchazka', 'verify_write_surface.js', APP, 'append', '', "\nfunction _protiE(uid){ return sb.from(\"user_profiles\").update({ credits_balance: 999 }).eq('id', uid); }\n"),
+ # 2026-12-05: SECURITY DEFINER funkce, která čte current_user (autor v knize kreditů byl vždy postgres) — nová migrace musí spadnout;
+ # táž funkce přepnutá pozdější migrací na INVOKER (jako brána životní runy 2026-11-02) projít musí.
+ ('chyti', 'verify_write_surface.js', 'sql/2099-12-30_proti_definer.sql', 'create', '',
+  'create or replace function public.ledger_user_profiles() returns trigger\nlanguage plpgsql security definer set search_path = pg_catalog, public as $$\n'
+  'begin insert into public.credit_ledger(user_id, asset, delta, actor) values (new.id, \'free\', 1, ' + 'current' + '_user); return new; end $$;\n'),
+ ('nesmi', 'verify_write_surface.js', 'sql/2099-12-30_proti_invoker.sql', 'create', '',
+  'create or replace function public.proti_strazce() returns trigger\nlanguage plpgsql security definer as $$ begin if ' + 'current' + '_user = \'authenticated\' then return null; end if; return new; end $$;\n'
+  'alter function public.proti_strazce() security invoker;\n'),
  ('chyti', 'verify_model_labels.js', 'supabase/functions/claude-proxy/index.ts', 'regex', r'(const MODELS = \["claude-[a-z]+-)\d+', r'\g<1>77'),
  ('chyti', 'verify_canonical_files.js', 'RUNAR_PROTI.md', 'create', '', '# podstrčený neverzovaný kanonický doc\n'),
  # spoušť paměti zpátky v mapě (CODE-tune 2026-12-03, převod mapy do hlaviček): mapa s klíčem pamet musí registr nosičů shodit
