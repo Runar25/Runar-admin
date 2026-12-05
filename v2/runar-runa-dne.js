@@ -282,8 +282,13 @@ var _rodPush = { sub: null, stav: '' };   // stav: '' neznámý · 'on' · 'off'
 function _rodPushUmi() {
   if (typeof VAPID_PUBLIC_KEY !== 'string' || !VAPID_PUBLIC_KEY) return false;
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return false;
+  // 2026-12-05 (owner „6. ok. udělej. řeknu jí to.“ — zkouší Sigrún na iPhonu): Apple web push umí jen appka přidaná na plochu (iOS 16.4+);
+  // v kartě Safari PushManager chybí a výš to vrátí false samo. Z plochy (standalone) se přepínač ukáže i na iPhonu a iPadu; server Apple
+  // službu bere od 2026-11-18 (CHECK v push_subscriptions, SLUZBY ve web_push.ts). Do té doby Apple vypnutý napevno.
   var ua = navigator.userAgent || '';
-  return !(/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));   // Apple = BACKLOG
+  var apple = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var zPlochy = navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  return !apple || zPlochy;
 }
 function _rodB64(s) {
   var t = String(s).replace(/-/g, '+').replace(/_/g, '/');
