@@ -54,6 +54,8 @@ const JS_SHELL = [
   '/Runar-admin/v2/icons/apple-touch-icon.png',
   '/Runar-admin/v2/icons/web-app-manifest-192x192.png',
   '/Runar-admin/v2/icons/web-app-manifest-512x512.png',
+  '/Runar-admin/v2/icons/web-app-manifest-192x192-maskable.png',
+  '/Runar-admin/v2/icons/web-app-manifest-512x512-maskable.png',
 ];
 
 self.addEventListener('install', e => {
