@@ -2967,7 +2967,7 @@ function buildYggdrasilPromptNine(u, runes, lang, corrections) {
     _kus('AREA', 'area', 'whole (where the image lands)', u.area ? _domainContext(u.area, lang) : ''),
     _kus('SEEKING', 'seeking', 'whole (register)', u.seeking ? _registerContext(u.seeking, lang) : ''),
     // v4.13 (2026-08-23, KUKY): dosednutí — S.landing NAHRAZUJE otázkový los _endingShape.
-    // Dvě protichůdné instrukce konce = jedna jede mrtvá (vzor v4.9). Oblouk se MĚŘÍ (scripts/oblouk.py).
+    // Dvě protichůdné instrukce konce = jedna jede mrtvá (vzor v4.9). Oblouk se dnes neměří (oblouk.py smazán 2026-12-05 — nikdo ho nepouštěl).
     _kus('LANDING', 'fixed (spread)', 'last', S.landing),
     _kus('PRIORITY', 'area / seeking', 'whole', (u.area || u.seeking) ? _priorityContext(false, runes, lang) : ''),   // false = bez čočky (odebrána 2026-09-26)
   ].concat(S.beats.map(function (b) { return _kus('INSTRUCTION', 'fixed (spread)', 'whole', b); })).concat([

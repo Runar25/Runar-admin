@@ -18,8 +18,7 @@
 //     8-gram ≥45         36675         93                 ano, ale v šumu
 // V těchhle docích nese tučný úsek právě to tvrzení, o které jde; proto je jednotkou on.
 //
-// BLOKUJE jen NOVÉ opakování (přibylo proti HEAD). Zastaralá opakování se VYPÍŠOU jako ℹ —
-// §19.2 zakazuje tiché zelené — ale smoke neshodí, jinak by se kontrola první den vypnula.
+// BLOKUJE každé opakování (od 2026-12-05 i starší — do té doby jen ℹ, viz konec souboru).
 //
 //   node scripts/verify_new_duplicates.js
 const { execSync } = require('child_process');
@@ -146,8 +145,15 @@ if (nove.length) {
   if (stare.length) console.log('  (a ' + stare.length + ' starších opakování, ta smoke neshazují)');
   process.exit(1);
 }
+// 2026-12-05 (owner k počítání, které nikoho nezastaví: „jestli je to problém, tak se má řešit“): starší opakování do té doby jen ℹ —
+// dvě visela bez následku. Teď FAIL i ona (v čisté kopii; mimo git, bez čeho porovnat, dál jen výpis — bezGitu výš).
+if (stare.length && !bezGitu) {
+  console.log('FAIL  ' + stare.length + ' opakování v kánonu (§20 — jedna informace, jedno místo; je-li to popisek, ne tvrzení, nedělej ho tučně):');
+  for (const s of stare) console.log('  • ' + s);
+  process.exit(1);
+}
 if (stare.length) {
-  console.log('nic nového; POZOR na ' + stare.length + ' starší opakování v kánonu (neblokují)');
+  console.log('nic nového; POZOR na ' + stare.length + ' starší opakování v kánonu (mimo git — nelze porovnat)');
   for (const s of stare) console.log('  ℹ ' + s);
 } else {
   console.log('žádné tvrzení v kánonu nestojí dvakrát');

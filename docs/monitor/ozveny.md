@@ -586,3 +586,27 @@ Opakované fráze ve čteních (≥ 30 %): „log settles onto the“ 2 · „se
 
 Bez varování.
 <!-- do: 2026-12-03 13:55:37.365879+00 -->
+
+## 2026-12-04 · čtení po 2026-12-03 13:55 → 2026-12-04 09:55
+
+Čtení 1 · Asků 1 · modely: gpt-6-sol 2
+
+| vstup → výstup | vše | sol | opus | poznámka |
+|---|---|---|---|---|
+| obraz opsán (≥ 4 slova za sebou) | 0/1 | 0/1 | — |  |
+| význam z hlavičky doslova v textu (definiční věta, záměr) | 1/1 | 1/1 | — | věta 2: 1 |
+| sloveso z losu hned za jménem runy (záměr, v5.01) | 1/1 | 1/1 | — | věta 2: 1 · symbolizes 1 |
+| nejčastější sloveso po jménu runy (—) | — | — | — |  |
+| podoba oblasti opsaná (≥ 3 slova) | — | — | — |   |
+| otázka runy z Kolekce opsaná (≥ 3 slova) | 1/1 | 1/1 | — | „you see more clearly“ věta posl.: 1 |
+| pokyn úhlu opsaný (≥ 4 slova) | 0/1 | 0/1 | — |  |
+| pokyn konce opsaný (≥ 4 slova) | 0/1 | 0/1 | — |  |
+| Ask: slova otázky zopakovaná | 1/1 | 1/1 | — | „the two sides“ |
+| Ask: „drawn“ (runa tažená / netažená) | 0/1 | 0/1 | — |  |
+| Ask: „the rune / reading does not say“ | 0/1 | 0/1 | — |  |
+| Ask: „leaves … open“ | 0/1 | 0/1 | — |  |
+| Ask: „not a promise / verdict / sign“ | 0/1 | 0/1 | — |  |
+| Ask: „…, or not“ | 0/1 | 0/1 | — |  |
+
+Bez varování.
+<!-- do: 2026-12-04 09:55:10.318845+00 -->

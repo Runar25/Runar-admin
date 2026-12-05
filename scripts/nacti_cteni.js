@@ -57,6 +57,14 @@ if (arg('--soudce')) {
   const kz = kZapisu(); for (const k of Object.keys(kz)) if (k.indexOf('soudce:' + v) === 0) delete kz[k]; ulozKZapisu(kz);
   process.exit(0);
 }
+// --plytvani-vyreseno "<co>": uvolní závazky z varování plýtvání (2026-12-05) — co se udělalo, se vypíše do přepisu session.
+if (process.argv.includes('--plytvani-vyreseno')) {
+  const co = process.argv[process.argv.indexOf('--plytvani-vyreseno') + 1] || '';
+  if (co.trim().length < 15) { console.log('Použití: --plytvani-vyreseno "<příčina a oprava, nebo proč to není problém>" (aspoň věta)'); process.exit(1); }
+  const kz = kZapisu(); let n = 0; for (const k of Object.keys(kz)) if (k.indexOf('plytvani:') === 0) { delete kz[k]; n++; } ulozKZapisu(kz);
+  console.log('plýtvání: uvolněno ' + n + ' závazků — ' + co);
+  process.exit(0);
+}
 // --hotovo / --backlog: jedno hlášení podle prvních znaků id (musí sedět právě jedno)
 for (const [prep, stav, popis] of [['--hotovo', 'fixed', 'hotovo'], ['--backlog', 'triaged', 'backlog']]) {
   const id = arg(prep);
@@ -125,8 +133,11 @@ console.log('══ ČTENÍ od ' + od.slice(0, 16) + ': ' + cteni.length + ' (As
   + ' · ' + Object.entries(poJazyku).map(([k, n]) => k + ' ' + n).join(', '));
 console.log('   celé řádky (mimo repo): ' + vystup);
 
-// 2) monitor ozvěn — jen když přibyla čtení (bez nich nemá co měřit a nic nepřipíše)
-if (cteni.length) {
+// 2) monitor ozvěn — jen když přibyla čtení (bez nich nemá co měřit a nic nepřipíše).
+// VYPNUTO 2026-12-05 do spuštění V4 (owner: „vypnout do spuštění V4“): od 2026-11-03 čtyřikrát „⚠ Upozornit ownera: obraz opsán“ a nic se
+// nestalo — v2 se už neopravuje (DECISIONS 2026-12-05 (6)), V4 dělá obraz jinak. Zapnout = MONITOR_OZVEN na true, až V4 poběží v produkci.
+const MONITOR_OZVEN = false;
+if (MONITOR_OZVEN && cteni.length) {
   const okno = arg('--od') ? ['--od', arg('--od')] : ['--nove'];   // táž okna jako čtení výš
   const zapis = !process.argv.includes('--bez-zapisu');
   const r = cp.spawnSync('node', [path.join(__dirname, 'monitor_ozveny.js')].concat(okno, zapis ? ['--zapis'] : []), { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -185,6 +196,15 @@ if (cteni.some((r) => r.lang === 'is')) {
   const p = cp.spawnSync('node', [path.join(__dirname, 'utils', 'plytvani.js'), '--dny', '7', '--kratce'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
   console.log('\n══ PLÝTVÁNÍ VOLÁNÍMI (7 dní)');
   console.log(String(p.stdout || '').split('\n').filter((l) => l.trim()).join('\n') || '   ⚠ přehled se nespustil: ' + kratce(p.stderr, 200));
+  // 2026-12-05 (owner k počítání bez následku: „jestli je to problém, tak se má řešit“): každé varování = závazek, který drží Stop-hook,
+  // dokud session nenapíše, co s ním udělala: node scripts/nacti_cteni.js --plytvani-vyreseno "<příčina a oprava / proč to není problém>".
+  const varPl = String(p.stdout || '').split('\n').map((l) => l.trim()).filter((l) => l.indexOf('⚠') === 0);
+  if (varPl.length) {
+    const kzP = kZapisu();
+    varPl.forEach((v, i) => { kzP['plytvani:' + new Date().toISOString().slice(0, 16) + ':' + i] = { nacteno: new Date().toISOString().slice(0, 16), zprava: kratce(v, 80), session: process.env.CLAUDE_CODE_SESSION_ID || null }; });
+    ulozKZapisu(kzP);
+    console.log('   → ' + varPl.length + ' varování: najdi příčinu a oprav ji, pak node scripts/nacti_cteni.js --plytvani-vyreseno "<co>". Do té doby Stop-hook tah neukončí.');
+  }
 }
 
 // 3) hlášení — NEPŘEČTENÁ (stav „new“), bez ohledu na datum

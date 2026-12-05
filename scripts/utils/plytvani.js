@@ -103,7 +103,11 @@ else {
   el.radek = 'hlas EL (snímek ' + String(sn.taken_at).slice(0, 10) + ', ' + sn.source + ', ' + sn.tier + '): v cyklu ' + used + ' kreditů · brzda na ' + hladina +
     ' (limit ' + lim + ' − dobití ' + DOBITI + ') · zbývá ' + zbyva + (prevod != null ? ' · převod ' + prevod + ' (tarif ' + tarif + ')' : '') +
     (odhad != null ? ' · odhad cyklu ~' + odhad : '') + ' · reset ' + String(sn.next_reset_at).slice(0, 10);
-  if (stari > 2) el.varovani.push('kredity ElevenLabs: snímek stavu je ' + Math.floor(stari) + ' dní starý (' + String(sn.taken_at).slice(0, 10) + ') — stav brzdy nevíme jistě; otevři VOICE ve shrine');
+  // 2026-12-05 (owner k počítání bez následku: „jestli je to problém, tak se má řešit“): snímek pořizuje hlas sám, nejvýš 1× denně
+  // (voice_usage.ts, source daily) — starý snímek bez hlasu od té doby znamená jen, že se stav nezměnil. Varovat jen, když hlas od snímku
+  // běžel víc než 24 h po něm (denniSnimek: nejvýš 1× za 24 h) a nový snímek nevznikl (pak je to vada snímkování). Do té doby hlášeno 11 dní po sobě, nikdo nic neudělal.
+  const hlasPo = stari > 2 ? Number((q("select count(*) n from public.voice_usage where created_at > timestamptz '" + String(sn.taken_at).replace(/'/g, '') + "' + interval '24 hours';")[0] || {}).n || 0) : 0;
+  if (stari > 2 && hlasPo > 0) el.varovani.push('kredity ElevenLabs: snímek stavu je ' + Math.floor(stari) + ' dní starý (' + String(sn.taken_at).slice(0, 10) + '), ale hlas od té doby běžel ' + hlasPo + '× — snímkování (voice_usage.ts saveQuota) selhává');
   if (+sn.brzda_3d > 0) el.varovani.push('brzda kreditů zastavila hlas ' + sn.brzda_3d + '× za 3 dny' + dat(sn.brzda_kdy));
   if (odhad != null && zbyva < odhad - used) el.varovani.push('kredity ElevenLabs: podle dosavadní spotřeby (~' + odhad + ' za cyklus) nevystačí hladina brzdy do resetu ' + String(sn.next_reset_at).slice(0, 10));
   if (prevod != null && odhad != null && prevod < odhad) el.varovani.push('převod kreditů ElevenLabs (' + prevod + ') nevydrží další cyklus (~' + odhad + ') — pak brzda sama spadne na tarif ' + tarif);

@@ -30,6 +30,10 @@ const RUNES = vm.runInContext('RUNES', S);
 // Strop islandského dluhu. Zvednout ho smí JEN datované rozhodnutí, ne „ať to projde".
 // 2026-09-12: splaceno na NULU. Nešlo o volbu mezi synonymy — těch 7 řádků mělo aspekt,
 // který v `k_is` CHYBĚL (viz druhý invariant níž). Doplněním klíčů to spadlo na 0.
+// Páry víc významů, které nejde ověřit pořadím v k / k_is a člověk je ověřil (runa|EN|IS). Do 2026-12-05 se jen vypisovaly „zkontroluj
+// okem“ a nikdo nekontroloval (owner k počítání bez následku: „jestli je to problém, tak se má řešit“). Ověřeno 2026-12-05 (CODE-tune):
+// heritage = arfur (dědictví), wealth = auður (bohatství), material prosperity = velmegun (blahobyt) — týž význam. Nový pár bez zápisu = FAIL.
+const OVERENE_PARY = ['Othila|heritage|arfur', 'Fehu|wealth|auður', 'Fehu|material prosperity|velmegun'];
 const IS_DLUH_STROP = 0;
 
 const polozky = (s) => String(s || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
@@ -59,7 +63,7 @@ for (const row of IMGS) {
     // jinde (např. Fehu má seznamy přeházené) je to viditelný žlutý řádek, ne tiché zelené (§19.2).
     altEN.forEach((a, i) => {
       const ie = polozky(r.k).indexOf(a.toLowerCase()), ii = polozky(r.k_is).indexOf(altIS[i].toLowerCase());
-      if (ie !== ii) poradi.push(r.n + ': „' + a + '“ je ' + (ie + 1) + '. v k, „' + altIS[i] + '“ je ' + (ii + 1) + '. v k_is');
+      if (ie !== ii && OVERENE_PARY.indexOf(r.n + '|' + a + '|' + altIS[i]) === -1) poradi.push(r.n + ': „' + a + '“ je ' + (ie + 1) + '. v k, „' + altIS[i] + '“ je ' + (ii + 1) + '. v k_is');
     });
   }
 }
@@ -92,7 +96,7 @@ if (chybiPolozek > PARITA_STROP) {
   parita.forEach((x) => console.log('        ' + x));
 } else if (chybiPolozek) {
   console.log('  ⚠  ' + chybiPolozek + ' položek chybí v islandských seznamech klíčů (' + parita.length + ' run)'
-              + ' (známý dluh, strop ' + PARITA_STROP + ' — čeká na islandské slovo):');
+              + ' (vědomé rozhodnutí DECISIONS 2026-10-20 (5), strop ' + PARITA_STROP + ' — každé další zastaví):');
   parita.forEach((x) => console.log('        ' + x));
   if (chybiPolozek < PARITA_STROP) {
     console.log('  ℹ  dluh KLESL — sniž `PARITA_STROP` na ' + chybiPolozek + '.');
@@ -131,7 +135,8 @@ if (neparove.length) {
   neparove.forEach((x) => console.log('        ' + x));
 }
 if (poradi.length) {
-  console.log('  ⚠  párování víc významů nejde ověřit pořadím klíčů — zkontroluj okem, že jde o tentýž význam:');
+  fail++;
+  console.log('FAIL  párování víc významů nejde ověřit pořadím klíčů — ověř, že jde o tentýž význam, a pár zapiš do OVERENE_PARY (s datem):');
   poradi.forEach((x) => console.log('        ' + x));
 }
 

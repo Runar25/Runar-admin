@@ -67,9 +67,12 @@ for (const doc of docs) {
   });
 }
 
+// 2026-12-05 (owner k počítání, které nikoho nezastaví: „jestli je to problém, tak se má řešit“): do té doby jen ℹ — tři místa opisovala
+// kapacitu týdny bez následku. Teď FAIL; číslo, které kapacitou není (počet čtení v měření), nese na řádku doc-values:ok s důvodem a datem.
 if (numeric.length) {
-  console.log('ℹ  ' + numeric.length + ' míst opisuje kapacitu 50/75 (vlastník = TIERS.*.monthly_readings):');
-  console.log('     ' + [...new Set(numeric.map(a => a.split(':')[0]))].join(' · '));
+  console.log('FAIL  ' + numeric.length + ' míst opisuje kapacitu 50/75 (vlastník = TIERS.*.monthly_readings) — odkaž na config:');
+  numeric.forEach((a) => console.log('     ' + a));
+  process.exit(1);
 }
 
 if (bad.length) {

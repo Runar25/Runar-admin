@@ -1,18 +1,18 @@
 # Jak model pracuje se vstupy (GENEROVANÉ `node scripts/kostra_vstupy.js --zapis`, needitovat)
 
-Čtení jedné runy ze solu, EN: **68**. Slovo = kmen plnovýznamového slova. „Převzal“ = aspoň jedno slovo vstupu ve větě; „doslova“ = úsek ≥ 3 slov. Shoda neříká příčinu (§25); vstupy podle dnešních builderů. Kostra: `docs/kostra/KOSTRA.md` (vstupy V1–V12).
+Čtení jedné runy ze solu, EN: **69**. Slovo = kmen plnovýznamového slova. „Převzal“ = aspoň jedno slovo vstupu ve větě; „doslova“ = úsek ≥ 3 slov. Shoda neříká příčinu (§25); vstupy podle dnešních builderů. Kostra: `docs/kostra/KOSTRA.md` (vstupy V1–V12).
 
 ## 1. Každý vstup: jak často ho model převezme a do které věty
 
 | vstup | čtení s ním | převzal | věta 1 | věta 2 | věta 3 | věta 4+ | doslova ≥ 3 slova |
 |---|---|---|---|---|---|---|---|
-| obraz | 68 | 100 % | 100 % | 44 % | 37 % | 25 % | 65 % |
-| slovo významu | 68 | 78 % | 6 % | 37 % | 35 % | 13 % | 0 % |
-| úhel | 68 | 69 % | 50 % | 19 % | 16 % | 18 % | 15 % |
+| obraz | 69 | 100 % | 100 % | 45 % | 38 % | 25 % | 65 % |
+| slovo významu | 69 | 78 % | 7 % | 38 % | 35 % | 13 % | 1 % |
+| úhel | 69 | 70 % | 49 % | 19 % | 16 % | 19 % | 14 % |
 | podoba oblasti | 24 | 96 % | 17 % | 13 % | 38 % | 79 % | 17 % |
-| tvar konce | 68 | 94 % | 38 % | 25 % | 41 % | 75 % | 24 % |
-| otázka runy | 51 | 94 % | 18 % | 33 % | 35 % | 82 % | 22 % |
-| klíčová slova runy | 68 | 82 % | 19 % | 43 % | 46 % | 22 % | 0 % |
+| tvar konce | 69 | 94 % | 38 % | 25 % | 41 % | 75 % | 23 % |
+| otázka runy | 52 | 94 % | 19 % | 33 % | 35 % | 83 % | 23 % |
+| klíčová slova runy | 69 | 83 % | 20 % | 43 % | 45 % | 22 % | 0 % |
 
 ## 2. Co si model v obraze (věta 1) přidal sám — podle úhlu otevření
 
@@ -20,7 +20,7 @@ Slova věty 1, která nestojí v žádném vstupu čtení. Opakuje-li se slovo u
 
 - **úhel [0]** (9 čtení) — „Open with one quick glance at the whole image, then let everything fal…“ · průměr vlastních slov ve větě 1: 6.7 · opakují se: see 7, only 5, moment 3, while 2, faint 2, place 2, reaches 2, eye 2, yet 2, hearth 2
 - **úhel [1]** (9 čtení) — „Open on the smallest detail in the image, the part someone would walk …“ · průměr vlastních slov ve větě 1: 7.4 · opakují se: thin 3, beneath 3, where 3, beside 2, rests 2, dark 2, remains 2, while 2
-- **úhel [2]** (17 čtení) — „Open with the motion already underway in the image. If nothing moves, …“ · průměr vlastních slov ve větě 1: 6.5 · opakují se: against 3, runs 3, ground 3, branches 3, beneath 3, hand 2, wall 2, white 2, thread 2, down 2, wind 2, torn 2, past 2, while 2, stones 2
+- **úhel [2]** (18 čtení) — „Open with the motion already underway in the image. If nothing moves, …“ · průměr vlastních slov ve větě 1: 6.6 · opakují se: against 3, runs 3, ground 3, branches 3, beneath 3, hand 2, wall 2, white 2, thread 2, down 2, wind 2, torn 2, past 2, while 2, stones 2
 - **úhel [3]** (7 čtení) — „Open with the one thing in the image that stays fixed while the rest g…“ · průměr vlastních slov ve větě 1: 5.4 · opakují se: hand 2, fence 2, post 2, loose 2, against 2
 - **úhel [4]** (11 čtení) — „Open with the part of the image that is out of sight — under it, behin…“ · průměr vlastních slov ve větě 1: 7.2 · opakují se: beneath 7, cannot 5, see 4, beyond 3, grass 2, far 2, frost 2, still 2, stays 2
 - **úhel [5]** (7 čtení) — „Open at the edge of the image, where one thing turns into another.…“ · průměr vlastních slov ve větě 1: 6.4 · opakují se: reaches 2, still 2
@@ -42,6 +42,7 @@ Slova věty 1, která nestojí v žádném vstupu čtení. Opakuje-li se slovo u
 | In the low sun a whole trail of footprints comes to light across the field, for a moment,  | 1 | 4 | 8.0: beneath, grass, old, lie, until, catches, shallow, hollow |
 | One voice starts the song and the room finds it line by line | 1 | 2 | 8.0: others, join, last, note, carries, past, empty, chair |
 | The card lies face down and no one has turned it over | 1 | 3 | 8.0: corner, pressed, against, table, loose, edge, lifts, but |
+| The log you add is still wet, and the fire hisses and smokes before it catches | 1 | 2 | 8.0: where, meets, thin, grey, smoke, curls, dark, bark |
 | After the storm, only the tree with deep roots is still standing | 3 | 2, 4 | 7.7: wind, can, see, among, fallen, branches, torn, earth, beneath, ground, though, cannot |
 | On the windowsill the seedlings stretch toward the light | 2 | 4, 5 | 7.5: beneath, soil, fine, roots, spread, where, cannot, see, bend, stems, still, thin |
 | Four families have sat at the same table in the farmhouse, and the table has stayed where  | 1 | 1 | 7.0: shallow, groove, marks, chairs, rubbed, floor, beside |
@@ -49,4 +50,3 @@ Slova věty 1, která nestojí v žádném vstupu čtení. Opakuje-li se slovo u
 | The ptarmigan turns white for the snow and brown again for the heath, on a clock older tha | 1 | 1 | 7.0: dark, feather, remains, ankle, while, rest, coat |
 | The horse finds the ford across the glacial river though you cannot see it | 1 | 2 | 7.0: testing, stones, beneath, cloudy, water, before, crossing |
 | The rowan by the farmhouse bends flat in the gust and rights itself the moment it drops | 2 | 2 | 7.0: red, berries, trembling, against, wall, almost, ground, rises, falls, away, still, branches |
-| The turf wall takes the wind so the doorway stays calm | 1 | 0 | 7.0: see, house, under, wide, sky, only, remains |
