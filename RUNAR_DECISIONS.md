@@ -14296,3 +14296,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Hranice: spready věty 1–4 nemají, u nich stojí skoro vše ve „zbytku“.
 - **Nosič:** žádný — je to výpis pro admina, ne pravidlo; jednorázové ověření výš (test mimo repo, scratchpad session).
 - Affected doc(s): žádný — výpis vlastní kód.
+
+## 2026-12-05 (4) — V4: kruh runa dne → single téže sféry → myšlenka ✦; ✦ je to, co si člověk odnese
+
+- **Rozhodl:** owner 2026-12-05 — sdílená konverzace s Gemini (doslova `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-kruh-2026-12-05.md`):
+  *„myšlenka … by měla mít největší váhu na konec, a pokud je myšlenka silná, tak přebije i ne moc dobré čtení runy“* · *„destilát by měl
+  vycházet ze sfér, jelikož chci mít možnost pro uživatele udělat si denní runy zdarma“*; odpovědi labu v session CODE-read: délka runy dne
+  *„10-16“*, ✦ *„má to být spojka u denní runy přes sféry k single čtení“*, po prokliku *„znova ta sféra a hned čtení té sféry“*.
+- **Co (lab V4, kód beze změny):** runa dne = destilát jedné sféry (10–16 slov, bez modelu) → proklik otevře hned single téže sféry →
+  myšlenka ✦ z principu sféry jako to hlavní, co si člověk odnese → Ask. Mění 2026-11-26 „neodsouhlaseno: sféry V4 jako jediný zdroj významů
+  runy dne“ a ownerovo 2026-12-02 „myšlenka ✦ … tu vůbec neřešíme“. Věta 4 s losovaným závěrem a souboj sil ve větě 1 (jen Kenaz) jsou směr k testu.
+- **Ověřeno:** proti jádru V4 (4J3 bez rady — ownerův vzor ✦ je otázka; 4J10 nikdy všechno naráz) a proti produkci: ✦ jen u single
+  (2026-12-03 (2)), zdroj ✦ dnes Kolekce nebo `SFERY_RUN.mysl`, nikdy obraz (`_thoughtLine`). Gemini „každá runa má 3 sféry“ neplatí (kostra H3).
+- **Nosič:** `scripts/verify_kostra_v4.js` (kostra H66–H70 zapracované).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` (oddíly 1, 2, 4, 5, 8), `kostra-v4-historie.md`, `kostra-v4-zdroje.json`,
+  `runa-dne.md`, nový `kruh-rozbor.md`.
