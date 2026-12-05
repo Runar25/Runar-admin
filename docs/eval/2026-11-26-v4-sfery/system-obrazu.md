@@ -36,7 +36,7 @@ ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj
   cesta lesem, oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz
   pro sféru vznikne, až se do takového prostředí dostanou vrstvy runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Seznam jevišť tím nekončí. Krásné místo je jen kulisa — obraz je, **co se na něm stane** (rešerše
   [proc-se-clovek-pozna.md](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md)).
-- **Obraz** — jeviště + slova + děj sféry v jedné větě (10–16 slov, D 2026-12-05 (12)). Každé plnovýznamové slovo nese vrstvu nebo jeviště.
+- **Obraz** — jeviště + slova + děj sféry v jedné větě (nejvýš 16 slov, kolem 10 orientačně — D 2026-12-05 (12), (13)). Každé plnovýznamové slovo nese vrstvu nebo jeviště.
 - **Věrohodnost** — obraz je mýtický; islandská příroda je zdroj obrazů, ne místo, které obraz tvrdí. Pravdivý musí být jen v tom, co
   člověk zná ze zkušenosti (fyzika, příroda, běžný život) — jako mohyly, které za jasna vidíš jinak než v mlze. Předpisy, povolení,
   vlastnictví a podobná „realita aplikace“ se neřeší (kostra H42, H63). 2026-12-03 to lab porušil: vyřadil oheň na pláži kvůli povolení.
@@ -56,11 +56,11 @@ ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj
 6. **Islandsky** psáno islandsky, Greynir + korpus (CLAUDE.md §2).
 7. **Owner** dává konečnou známku; jen owner dává A. Odmítnuté obrazy jdou do `knihovna/stare/` s jeho slovy.
 
-## 4. Co hlídá stroj (`scripts/verify_obrazy_navrh.js`, pre-commit; `--test` 31 útoků)
+## 4. Co hlídá stroj (`scripts/verify_obrazy_navrh.js`, pre-commit; `--test` 30 útoků)
 Vrstvy 3–6 s citací doslova z popisu a ≥ 2 podobami · sféra s dějem mezi ≥ 2 existujícími vrstvami, citací, situací a stínem · u každé sféry
 zapsané, jestli je **souboj dvou sil** (A v obraze · B jedna síla vyhraje vždy · C stav, odhalení, srovnání) a proč — kostra H71 · seznam jevišť,
 každé s jednou z pěti domén ·
-obraz: sféra existuje, jeviště ze seznamu, každé slovo začíná vrstvou (V1…) nebo J, všechny vrstvy děje sféry v obraze jsou, 10–16 slov (kratší jen s delka_vyjimka),
+obraz: sféra existuje, jeviště ze seznamu, každé slovo začíná vrstvou (V1…) nebo J, všechny vrstvy děje sféry v obraze jsou, ≤ 16 slov,
 osoba se zdůvodněním, seeker, doména, žádná moderní technika, **žádné míle a stopy**, islandština s ověřením, škrtací zkouška, **posouzení** ·
 runa s ≥ 3 obrazy nesmí mít symbol ve všech. Stroj nepozná vkus ani pravdu — ty posoudí soudce a owner.
 

@@ -82,7 +82,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
 - **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
   ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější
   obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38);
-  **10–16 slov** — kratší obraz nenese děj, delší je příběh, který model převypráví (D 2026-12-05 (12); hlídá stroj).
+  **nejvýš 16 slov**, kolem 10 orientačně — delší je příběh, který model převypráví; kratší projde, když splní kritéria tvorby (D 2026-12-05 (12), (13)).
 - **Co model s obrazem udělá:** obraz vždy dá do věty 1, často doslova, a přidá 5–7 vlastních slov (okolí, detail, co chce úhel); když
   obraz nemá, na co úhel nebo věta 3 ukáže, model to vymyslí. Proto se u každého obrazu napřed zapíše odhad (system-obrazu.md oddíl 8, H64).
 - **Souboj sil — hypotéza, ověřuje se u každé sféry** (H71): sféra = dvě síly táhnou proti sobě. Co to znamená pro čtení: když obraz
@@ -162,7 +162,6 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 | 40 | **Ask ve V4:** co dát modelu, aby přidal, co čtení neřeklo — dnes 32 ze 46 vět odpovědi opakuje čtení (měření CODE-tune, jeden soudce, n 12); v produkci se nemění | D 2026-12-05 (7), BACKLOG 9ae64c17 |
 | 41 | **Měřítka 4M1–4M7 dnes nespouští žádný stroj** — jen tabulka v historii. Návrh CODE-tune: strojová (4M5–4M7) s prahem, který zastaví commit knihovny; soudci (4M1–4M4) při změně varianty; co nic nezastaví → denní souhrn. Prahy dá owner | CODE-tune 2026-12-05 |
 | 42 | **Audit zákazů** (Runar-read): owner rozhodl T2, T3, T5, T9 (jádro 4J2, 4J3, 4J5, 4J11) a T4 jako směr (4J8); zbývá: 4J4, 4J9 a 4M stojí na Gemini, neměřeno; „oblíbená slova do obrazu nepsat“ (system-obrazu 8.4) neměřené; jádro a měřítka nemají v rejstříku typ a původ; T11 — projít všechny slovní zákazy, jestli vadu neřeší vstup | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
-| 43 | **Obraz svíčky Kenaz S1 má 9 slov** (*„By candlelight, a hairline crack shows in the cup.“*, v produkci od 2026-12-02) — pod novým minimem 10. Přepsat, nebo nechat jako výjimku? Stroj ho pouští jen se zapsanou výjimkou | D 2026-12-05 (12), knihovna Kenaz obrazy-navrh.json |
 
 ## 9. Jak lab pracuje
 - Bez API; soudci = subagenti bez kontextu (paměť naklady-testovani). Před návrhem `node scripts/utils/uz_vime.js`; ownerova slova se čtou
