@@ -1187,7 +1187,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   (z karty tahu i z hotového čtení domů, DECISIONS 2026-10-31 (2)). Tlačítko zpět telefonu dnes appku zavře. Vrátit se, až owner bude vědět.
 
 ### Hlášení z appky 2026-10-30 / 11-03 (načtena 2026-11-03, CODE-tune; hotové: e38ccdc8 — 2c91619, bc222bc2 ✦ Keep)
-- [ ] **Ask na „What is this reading telling me?“ jen převypráví čtení (9ae64c17)** — owner 2026-11-03: *„ASK je od toho aby vysvětlil, ne jen
+- [ ] *(kontrola 2026-12-05, owner „určitě jde o to, na co dáváme modelu, aby ze čtení vytáhl. takže ano“: vada trvá — 12 z 19 produkčních EN Asků od 2026-11-16, slepý soudce (subagent, jen čtení + otázka + odpověď, postup EVAL_LOG 2026-11-03 (1)): 32 ze 46 vět opakuje čtení (70 %), 11/12 „hlavně opakování“; ze 14 nových vět 6 jen pojistka („The reading does not say…“). Co Ask o čtení dostává (`RP_ASK.en.rules`, `v2/runar-character.js`): celé čtení + „speak from what the picture holds“ + „stay with this reading“ + „explain this reading“ + možnosti „drawn from the image and the rune“; pokyn „řekni, co čtení neřeklo“ tam není. Hranice: jeden soudce, n 12, bez kontroly druhým soudcem; netvrdí se, která věta to dělá.)* - [ ] **Ask na „What is this reading telling me?“ jen převypráví čtení (9ae64c17)** — owner 2026-11-03: *„ASK je od toho aby vysvětlil, ne jen
   opakoval co bylo ve čtení. To je jeho důležitá role.“* Čtení efbf762b (Raidho, EN, sol): odpověď vrátila význam z hlavičky („a road you can
   see only a little at a time“) a otázku ze čtení slovo od slova (*„is the direction … one you still choose, or one you chose some time ago?
   It leaves that distinction with you“*) — nic, co čtení neřeklo. Navazuje na 2026-10-03 (13) (Ask nepřevypráví, jak čtení obraz otevřelo,
