@@ -14393,3 +14393,28 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   pak zastaví). Pravidelné souhrny (ops-watch e-mail) se neměnily.
 - **Nosič:** scripts/verify_inbox_freshness.js, scripts/verify_doc_values.js, scripts/verify_new_duplicates.js, scripts/verify_image_aspect_key.js, scripts/nacti_cteni.js
 - Affected doc(s): RUNAR_SPREADY.md (oblouk), RUNAR_PRICING.md (kapacity odkazem), RUNAR_TREE.md, RUNAR_EVAL_LOG.md (odtučněné popisky) — v témže commitu.
+
+## 2026-12-05 (10) — Audit zákazů: ownerovy odpovědi (co se uvolňuje, co zůstává, co se ještě projde)
+
+- **Rozhodl:** owner 2026-12-05 v session CODE-read na body auditu `docs/eval/2026-12-05-zakazy-audit/README.md` (typy vět u každého bodu):
+  - (rozhodnutí) T2 already/remind: *„ano, o runách povolit“* — výroky o tom, co runy dělají („runy připomínají“), smí; zákaz zůstává
+    jen pro tvrzení o tom, co člověk cítí, ví nebo prožívá.
+  - (rozhodnutí) T3 těžké runy: *„ano“* — útěcha (zjemnění, slib, falešná naděje) zakázaná × „co zůstane, není to konec“ z popisu runy povolené.
+  - (směr) T4 definice runy: *„definice runy z podstaty není chyba, ale záleží na tom, kde a jak ji použijeme“* — žádné plošné povolení
+    ani zákaz; místo a podoba se určí u každého místa čtení zvlášť.
+  - (rozhodnutí) T5 rada: *„ano“* — pokyn, co v životě udělat, zakázaný × podmíněné pozorování („když X, stane se Y“) a pozvání podívat se povolené.
+  - (pokyn) T7 spready: *„spready mají mít závěr takový, jaký patří spreadům … Norns mají mít Norns závěr, Kříž, Horseshoe, Yggdrasil také.
+    všechny mají mít svůj osobitý závěr, který je pro ně typický.“* — ne „otázka na konci“ obecně. Stav: designový záměr (RUNAR_SPREADY.md
+    „Co má uživatel cítit na konci“) každému spreadu konec dává, ale Kříž, Horseshoe a Yggdrasil sdílí formuli „what has become visible…“
+    a liší se jen předmětem; Norny mají vlastní (Skuld, dvě možnosti). Moje opora „otázka = znak silného čtení“ byla ownerova chvála
+    otázky ve Vegvísíru 2026-08-26 („Do you kneel at the quiet rim…“), ne u spreadů — přenos byl chybný.
+  - (rozhodnutí) T9 pointa: *„ano“* — zakázat verdikt o životě, ne pointu.
+  - (pokyn) T11 slova hlídače: *„myslím, že ten zákaz je úplně mimo. pravděpodobně pochází z doby, kdy jsme nevěděli, že změnou vstupu
+    vyřešíme problém s nechtěným slovem. tohle bych ještě prošel pořádně, protože podobných věcí může být víc. zákaz není řešení, pokud
+    nechceme vyloženě, aby o nějaké věci Rúnar nemluvil nebo o ní mluvil jinak.“* → projít všechny slovní zákazy (slova.json, seznamy
+    v promptu, kontroly) a u každého zjistit, jestli vadu neřeší vstup.
+  - (rozhodnutí) dobře podložená pravidla: *„slova, která vyloženě svádí překládat obraz jinak, než je žádoucí, což asi může být may be,
+    tak nechat zákaz“* — zákazy, které drží tvar konce („may be“) a brání opisování vstupu, zůstávají.
+- **Hotové dřív:** figura „X does not Y; it only Z“ povolená (2026-12-05 (8)).
+- **Nosič:** produkční znění mění CODE-tune (předáno); revizi slovních zákazů dělá CODE-read v labu auditu.
+- Affected doc(s): `docs/eval/2026-12-05-zakazy-audit/README.md` oddíl 5 — v témže commitu.
