@@ -196,6 +196,19 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     jako směr, owner: *„ty jsi tam zase zapsal moje poznámky jako pravidlo bez toho, aby to bylo jasně řečeno, co to znamená“*): *„určitě by to mohl být
     směr pro tento obraz, a hlavně runu. Nějaké jiné runy budou potřebovat možná něco jiného“*. Obsah O5: zrnko, které se každým krokem zdá
     větší, proti „to ještě vydržím“; když je všechno řečeno ve větě 1, je čtení uzavřené jedním pohybem.
+71. **Souboj sil je směr, lab ho má ověřit u každé runy** (2026-12-05 večer, k opravě H70): *„pokud jsme se s Gemini dohodli na tom, že by to
+    měl být souboj sil, tak to tak je. ty máš snad ověřit, jestli to tak je ve skutečnosti!!! každá runa je jiná a u některých to třeba nebude
+    jen souboj … pokud to nemůžeš hned ověřit, tak uděláš maximum pro to, abychom to zapsali tak, že se na to nezapomene a prověří se to, až
+    budou dostupné části kostry, jako například další sféry run, obrazy run atd.“* · k 6: *„máš se napřed podívat, jestli je to pravda pro
+    všechny runy, nebo zda runa potřebuje trochu jiné zacházení, co si já osobně myslím, že je pravda. ale ty to máš zjistit.“*
+72. **Věta 4: hypotéza, základ aspoň jedno napětí** (2026-12-05 večer): *„ano. je to hypotéza. je potřeba ji otestovat. základ je mít
+    alespoň jednu. pak se posouváme dál.“*
+73. **Emoce a věta 4 / myšlenka ✦ — až po čtení bez emocí** (2026-12-05 večer, k Gemini): *„emoce právě může říct něco o tom, jak by se mohla
+    tvarovat 4. věta nebo myšlenka. je potřeba to zkusit. napřed jedeme bez emocí a přidáme je později.“*
+74. **Figura „X does not Y; it only Z“ povolená; projít zákazy, které brání lepšímu čtení** (2026-12-05 večer): *„aha. takže to povolujeme,
+    budeme muset projet a zkontrolovat všechny zákazy, které by nám bránily v tvorbě lepších čtení či obecně toho, jak může Rúnar mluvit …
+    pokud něco u run máme … ale pak je to zakázané jinde, je nesmysl.“* Audit zákazů předán session Runar-read; k počítání četnosti
+    (4M7): *„k čemu nám to bude, pokud to bude jen někde ležet … kolik takových míst … máme? ať to najde code tune“* — předáno Runar-tune.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -284,7 +297,7 @@ V záhlaví čtení, v obrazu ne; aktivní až v Asku 🔶. Věta pro nováčka:
 | forma | jedna věta, kratší (vzory ownera mají 12–16 slov), **obraz i význam** | ✅ |
 | osoba | **třetí osoba**; bez „you“ a „today“ | ✅ start |
 | obsah | bez rady, rozkazu a předpovědi; nezaměnitelná s jinou runou | ✅ (jádro) |
-| stavba | význam nedovysvětlovat („…because…“); střídat stavbu vět; nikdy „X does not Y; it simply Z“ | 🔶 |
+| stavba | význam nedovysvětlovat („…because…“); střídat stavbu vět; ~~nikdy „X does not Y; it simply Z“~~ — od 2026-12-05 povoleno, vadí jen opakování a útěcha (H74) | 🔶 |
 | zdroj významu | sféry runy z V4 | 🔶 owner nepotvrdil jako jediný zdroj |
 | varianty | sféra × režim (Land, Craft), knihovna, počítadlo | ✅ |
 | islandština | psaná islandsky, ověřená; ve třetí osobě jedna varianta místo tří rodů | ✅ (§2) |
@@ -310,7 +323,7 @@ a ledu (spíš Hagalaz). Podrobně: [runa-dne.md](runa-dne.md).
 | 4M4 | varianta v knihovně nese atmosféru své řady emocí a emoci nejmenuje (měří značení knihovny, ne model — obraz model nepíše) | stroj + slepý soudce: text → řada (nový) |
 | 4M5 | varianty téže sféry se neopakují | stroj: nejdelší společný úsek |
 | 4M6 | islandština | GreynirCorrect + korpus vazeb |
-| 4M7 | žádný tik („does not … it simply“, „is not X, it is Y“) | stroj nad knihovnou |
+| 4M7 | žádný tik („does not … it simply“, „is not X, it is Y“) — od 2026-12-05 figura povolená (H74); jak měřit opakování, aby se na to nezapomnělo, hledá Runar-tune | stroj nad knihovnou |
 
 ## 8. Otevřené otázky (❓) a návrhy čekající na ownera
 > **2026-11-27:** 4R3 a 4R9 odpověděl owner směrem v bodě 2.14 (obraz dodáváme my, model ho upravuje; střídání losem); k 4R1 řekl, že

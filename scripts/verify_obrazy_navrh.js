@@ -81,6 +81,11 @@ function zkontrolujSfery(kde, sf, popisText) {
     for (const [id, x] of Object.entries(sfery)) {
       const k = kde + ' ' + runa + ' ' + id;
       for (const p of ['nazev', 'deje', 'situace', 'stin']) if (!norm(x[p])) v.push(k + ': chybí ' + p + ' (sféra = děj mezi vrstvami se stínem)');
+      // Souboj sil (owner 2026-12-05, kostra H71): hypotéza „sféra = souboj dvou sil“ se ověřuje u KAŽDÉ sféry, ne jednou pro všechny —
+      // „každá runa je jiná“. A = souboj jde ukázat přímo v obraze (nerozhodnuto) · B = jedna síla vyhraje vždy (podstata runy), otevřená
+      // je jen reakce člověka · C = stav po / odhalení / srovnání, tah je jen mezi sférou a stínem (věta 3). Bez zápisu sféra neprojde.
+      const sb = x.souboj || {};
+      if (!/^[ABC]$/.test(String(sb.typ || '')) || !norm(sb.proc)) v.push(k + ': chybí souboj {typ: A|B|C, proc} — ověř, jestli je sféra souboj dvou sil (kostra H71)');
       cit(k, x.citace);
       const vv = Array.isArray(x.vrstvy) ? x.vrstvy : [];
       if (vv.length < 2) v.push(k + ': sféra je děj mezi vrstvami — potřebuje aspoň 2 vrstvy');
@@ -165,7 +170,8 @@ function test() {
   const SF = { jeviste: [{ id: 'plaz', nazev: 'chůze po pláži', zdroj: 'owner', domena: 'Land' }], runy: { Hagalaz: {
     vrstvy: { V1: { nazev: 'síla zvenčí', lidsky: 'l', citace: ['C'], podoby: ['vlna', 'kroupy'] }, V2: { nazev: 'co vypadalo pevně', lidsky: 'l', citace: ['C'], podoby: ['deka', 'stan'] },
       V3: { nazev: 'co je pryč', lidsky: 'l', citace: ['C'], podoby: ['a', 'b'] } },
-    sfery: { S1: { nazev: 'Narušení', citace: ['C'], deje: 'V1 během chvíle vezme V2', vrstvy: ['V1', 'V2'], situace: 's', stin: 'x' } } } } };
+    sfery: { S1: { nazev: 'Narušení', citace: ['C'], deje: 'V1 během chvíle vezme V2', vrstvy: ['V1', 'V2'], situace: 's', stin: 'x',
+      souboj: { typ: 'B', proc: 'p' } } } } } };
   const ob = (id, en, slova) => ({ id, sfera: 'Hagalaz S1', jeviste: 'plaz', en, is: 'x', is_overeno: 'Greynir OK', seeker: 'v ději', domena: 'Land',
     skrtaci: 'vlna vezme deku', posouzeni: 'soudce zná runu: S1 sure', model_odhad: 'přidá okolí pláže', slova });
   const dobry = { sfery: 'sfery-vrstvy.json', obrazy: [ob('T1', 'On the beach one wave takes the blanket.', { beach: 'J — pláž', wave: 'V1 — síla zvenčí', takes: 'V1 — bere', blanket: 'V2 — co vypadalo bezpečně' })] };
@@ -202,6 +208,8 @@ function test() {
   utok('citace mimo popis', () => {}, (sf) => { sf.runy.Hagalaz.vrstvy.V1.citace = ['vymyšleno']; });
   utok('vrstva s jedinou podobou', () => {}, (sf) => { sf.runy.Hagalaz.vrstvy.V1.podoby = ['kroupy']; });
   utok('sféra bez děje', () => {}, (sf) => { sf.runy.Hagalaz.sfery.S1.deje = ''; });
+  utok('sféra bez ověřeného souboje', () => {}, (sf) => { delete sf.runy.Hagalaz.sfery.S1.souboj; });
+  utok('souboj bez důvodu', () => {}, (sf) => { sf.runy.Hagalaz.sfery.S1.souboj.proc = ''; });
   utok('sféra s jednou vrstvou', () => {}, (sf) => { sf.runy.Hagalaz.sfery.S1.vrstvy = ['V1']; });
   utok('sféra s neznámou vrstvou', () => {}, (sf) => { sf.runy.Hagalaz.sfery.S1.vrstvy = ['V1', 'V9']; });
   utok('dvě vrstvy u runy', () => {}, (sf) => { delete sf.runy.Hagalaz.vrstvy.V3; });

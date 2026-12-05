@@ -305,6 +305,22 @@
    "typ": "směr",
    "overeno": "sedí s 4J10 (nikdy všechno naráz) a s větou 4 v oddílu 5 (🔶); owner sám odkazuje na test"
   },
+  "H71": {
+   "typ": "směr",
+   "overeno": "slepý soudce + lab 2026-12-05 na 12 zapsaných sférách (Hagalaz, Isa, Raidho, Gebo) a Kenazu B: souboj přímo v obraze jen u 3 ze 13 (Isa S2, Raidho S1, Kenaz zrnko); stín (tah proti) má každá sféra. Směr platí jako hypotéza ověřovaná po sférách — stroj verify_obrazy_navrh.js nepustí sféru bez zápisu souboje (kruh-rozbor.md oddíl 14)"
+  },
+  "H72": {
+   "typ": "směr",
+   "overeno": "upřesňuje H69; dnes má sféra právě jedno napětí pro větu 4 (kenaz-vety-navrh.md), tedy základ splněn u Kenazu A–H"
+  },
+  "H73": {
+   "typ": "směr",
+   "overeno": "sedí s kostrou oddíl 6 (emoce jen ve větě 4 nebo mimo čtení) a rozšiřuje ji o ✦; pořadí testů: napřed bez emocí"
+  },
+  "H74": {
+   "typ": "rozhodnutí",
+   "overeno": "data najdi_cteni.js: produkce 5/277 EN, v5.x 0; owner figuru používá v hero_quote a v textu Kenazu v Kolekci; zákaz „nikdy“ pochází od Gemini (odpověď 3), ne od ownera; jádro 4J5 dál platí (popření jako útěcha u těžké runy)"
+  },
   "H70": {
    "typ": "přemýšlení",
    "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"

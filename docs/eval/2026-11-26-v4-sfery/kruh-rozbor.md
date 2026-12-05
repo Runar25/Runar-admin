@@ -143,3 +143,33 @@ není dlouhá citace. Typ ownerovy věty ale zapisuje lab sám a nic nezávislé
 3. **4J5 a věta o mokrém dřevě:** není rozpor — jádro platí pro všechno ve V4 (oddíl 3), takže i věta mimo čtení u těžké runy útěchu nesmí.
    Vzor mokrého dřeva je u Kenazu. Dopsat to do oddílu 6 zvlášť by zopakovalo jádro.
 4. **Uzavřít otázku 29 (Hagalaz):** Gemini píše „už jsme si vyjasnili“ — v ownerových přepisech rozhodnutí k bodu 29 není. Zůstává otevřený.
+
+## 14. Souboj sil — ověření na 13 sférách (2026-12-05 večer)
+Owner: souboj sil je směr dohodnutý s Gemini; lab ho má **ověřit u každé runy** a co nejde ověřit hned, zapsat tak, aby se na to
+nezapomnělo (H71). Kritérium: dá se v jedné větě obrazu ukázat, jak dvě síly táhnou proti sobě a ještě není rozhodnuto?
+A = ano, přímo ve scéně · B = jedna síla vyhraje vždy, to je podstata runy; otevřená je jen reakce člověka · C = stav po něčem, odhalení,
+srovnání; tah proti je jen mezi sférou a jejím stínem. Moje třídění zapsané předem, pak jeden slepý soudce (subagent, jen popisy sfér).
+| sféra | lab | soudce | proč (soudce) |
+|---|---|---|---|
+| Hagalaz S1 narušení | B | B | síla zvenčí vyhraje vždy; nerozhodnutá je jen reakce (a ta je stín) |
+| Hagalaz S2 po bouři | C | C | stav po bouři, ztráta, odkryté a zbylé vedle sebe |
+| Hagalaz S3 postaru to nejde | A slabě | C | „postavit totéž znovu“ je jen stín, ve scéně netáhne |
+| Isa S1 zastavení, ne konec | B | B (hraničně C) | zastavení vyhraje, co je pod ledem, nebojuje, čeká |
+| Isa S2 nedá se urychlit | A | A | tlak a led ve scéně, výsledek ani správnost tlačení dané nejsou |
+| Isa S3 jedna věc v tichu | C | C | odhalení, nic proti ničemu netáhne |
+| Raidho S1 rytmus chůzí | A | A | tíha začátku proti rodícímu se tempu |
+| Raidho S2 stačí další krok | A | C | stav vidění, ne dvě síly |
+| Raidho S3 kam ta cesta vede | C | C | srovnání ušlé cesty s cílem |
+| Gebo S1 dát | A | B | ruka pustí, to je dar; váhání je stín |
+| Gebo S2 přijmout | A | B | přijetí proběhne; nutkání splatit je stín |
+| Gebo S3 prostor oběma | C | C (hraničně A) | stav sdíleného prostoru |
+| Kenaz B zrnko | A | A | drobnost tlačí, „ještě vydržím“ vzdoruje, člověk se nezastavil |
+**Shoda 9 ze 13.** Spor je u 4 sfér, kde lab viděl souboj sféry s jejím stínem ve scéně (váhání dárce, nutkání splatit). Soudce: stín je
+reakce, ne druhá síla. Chata 8.6 je doklad pro lab: *„A soaked stranger hesitates, then sits…“* — váhání ukázalo stín ve scéně a posuzovatel
+ho hodnotil nejvýš. **Co by se ztratilo, kdyby se souboj vynutil všude** (soudce): u B by nevyhnutelné vypadalo jako vyjednatelné
+(Hagalaz by krmil stín „zastavit nezastavitelné“), u C by klid a odhalení přebila umělá dramatika a všech 13 obrazů by mělo jednu šablonu.
+**Závěr:** souboj sil platí jako tah mezi sférou a stínem u všech 13; jako nerozhodnutý souboj **v obraze** jen u části. Kde sedí, má
+čtení kam gradovat (zrnko). Kde nesedí, tah nese věta 3 (třecí bod). **Ověřit dál:** (1) u sporných 4: obraz se stínem jako váháním ×
+bez něj; (2) u A: obraz nerozhodnutý × rozhodnutý, gradace čtení. **Aby se nezapomnělo:** pole `souboj` (A/B/C + proč) u každé sféry
+v `knihovna/sfery-vrstvy.json`; `scripts/verify_obrazy_navrh.js` nepustí sféru bez něj (útoky „sféra bez ověřeného souboje“, „bez důvodu“).
+Hranice: jeden soudce, n = 13, třídění popisů, ne čtení.

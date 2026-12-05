@@ -57,6 +57,8 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
 | 4J9 | žádný terapeutický slovník |
 | 4J10 | nikdy všechno naráz: co člověk neotevřel, zůstává vidět jako možnost |
 Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem S01–S15 v `docs/kostra/KOSTRA.md`), protože hlídají totéž jádro (H18).
+Figura „X does not Y; it only Z“ zakázaná není: řekne, čím věc není, a posune k tomu, čím je. Vadí jen, když se opakuje (tatáž stavba ve
+všech textech) nebo když popření utěšuje u těžké runy (4J5) (H74). Které další zákazy brání lepšímu čtení, prochází Runar-read.
 
 ## 4. Obsah runy: vrstvy, sféry, obrazy — celý systém v [system-obrazu.md](system-obrazu.md)
 - **Jak tomu lab rozumí** (H50, H56, H57): runa má několik **sil** (vrstev) — každá znamená něco v lidském životě a dá se ukázat víc fyzickými
@@ -82,6 +84,11 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
   obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38).
 - **Co model s obrazem udělá:** obraz vždy dá do věty 1, často doslova, a přidá 5–7 vlastních slov (okolí, detail, co chce úhel); když
   obraz nemá, na co úhel nebo věta 3 ukáže, model to vymyslí. Proto se u každého obrazu napřed zapíše odhad (system-obrazu.md oddíl 8, H64).
+- **Souboj sil — hypotéza, ověřuje se u každé sféry** (H71): sféra = dvě síly táhnou proti sobě. Co to znamená pro čtení: když obraz
+  ukáže souboj ještě nerozhodnutý (zrnko tlačí, chůze pokračuje), mají věty 2–4 kam gradovat; když věta 1 ukáže celý děj, čtení se točí
+  v kruhu (zrnko: *size → small → large*). **Ověřeno 2026-12-05** na 13 sférách: tah proti (stín) má každá, přímo v obraze jde souboj
+  ukázat jen u 3; u 4 jedna síla vyhraje vždy, protože to je runa, u 6 je sféra stav nebo odhalení a tah žije až ve větě 3 (rozbor
+  [kruh-rozbor.md](kruh-rozbor.md) oddíl 14). Každá sféra nese zápis `souboj` v `knihovna/sfery-vrstvy.json`; nová bez něj neprojde strojem.
 - **Známky u zdroje:** každý obraz má známku přímo v datech, jen owner dává A — aby se hodnocení neztratilo v chatu (H39;
   [knihovna/README.md](knihovna/README.md)).
 
@@ -101,7 +108,7 @@ Obraz dodáváme my, věty 2–4 píše model ze vstupů (H14, H23).
 | 2 vnitřní kompas | přeloží síly z věty 1 na obecný lidský princip, ve třetí osobě — čtenář pochopí, na co se v obrazu dívá, bez slovníkové definice runy (H57) | ✅ směr; test zatím ne |
 | definice runy | slovníková definice runy jako samostatná věta pod čtením, podobně jako myšlenka ✦ — owner ji chce mít, ale mimo čtyři věty (H58) | ✅ směr; podoba a místo v UI zatím ne |
 | 3 třecí bod | zapojí další sílu obrazu (vedlejší účinek, přílišná síla, špatná chvíle) a ukáže, kde v lidském jednání vzniká chyba nebo slepé místo; kulisy věty 1 neopakuje | 🔶 neověřeno — ukáže test |
-| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami; jen tady smí působit emoce (oddíl 6). **Hypotéza k testu (H69):** stejný obraz má příště skončit jiným závěrem, aby se napříč čteními ukázaly různé způsoby, jak runu číst (4J10). V systému to znamená ke každé sféře **sadu napětí** pro větu 4 a los jednoho na čtení — dnes má sféra napětí jedno, takže týž obraz končí pořád stejně. Kolik se závěry opravdu liší, ukáže test. Ask zůstává produkční; „vede do Asku“ je verze Gemini k testu (H65) | 🔶 neověřeno — ukáže test |
+| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami; jen tady smí působit emoce (oddíl 6). **Hypotéza k testu (H69):** stejný obraz má příště skončit jiným závěrem, aby se napříč čteními ukázaly různé způsoby, jak runu číst (4J10). V systému to znamená ke každé sféře **sadu napětí** pro větu 4 a los jednoho na čtení. Základ je aspoň jedno napětí na sféru (Kenaz A–H ho má), pak se přidávají další (H72). Kolik se závěry opravdu liší, ukáže test. Ask zůstává produkční; „vede do Asku“ je verze Gemini k testu (H65) | 🔶 neověřeno — ukáže test |
 | myšlenka ✦ | věta pod čtením, kterou si člověk odnese; owner jí dává největší váhu (H66). **Co to znamená v systému:** každá sféra dostane zapsaný **princip** — jak se na věc dívat o krok dál, než ukazuje děj obrazu (u zrnka v botě: dívat se o krok dopředu, ne jen na bolest pod patou). Z principu se dopředu píše runa dne a model z něj skládá ✦; ✦ proto nesmí shrnout obraz ani zopakovat větu 4 — přidá směr, který v obraze není. Tvar: otázka nebo postřeh do 12 slov, bez příkazu (4J3). Dnes model bere zdroj ✦ z odstavce runy v Kolekci nebo z myšlenky sféry, z obrazu nikdy (`_thoughtLine`) | ✅ směr; principy sfér zapsané nejsou, test ne |
 | každá věta | každá věta dostane vlastní vstup, který ji mírně pozmění — aby dvě čtení téže runy nezněla stejně (H20) | ✅ směr |
 | osoba | čtení ve třetí osobě bez „you“, aby neříkalo nic o čtenáři (H27); „you“ jako pozorovatel se zkusí až po T4 (H46) | ✅ zkouší se |
@@ -115,6 +122,8 @@ vstup doslova — obraz v knihovně musí být napsaný tak, jak má zaznít, a 
   podaný jako možnost „někdy…“, bez tvrzení o čtenáři ([../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md)).
 - Emoce je vstup, který člověk může zvolit před tahem (H5); jak ji použít, se staví proti tomu, co z v2 víme o modelu a co v2 s emocí
   dělala, ne od nuly (H25).
+- **Emoce a konec čtení — později** (H73): emoce může tvarovat větu 4 nebo myšlenku ✦ (která stránka sféry, jak ostrý konec). Zkusí se až
+  potom, co bude hotové a změřené čtení bez emocí.
 - Modelu se emoce nepojmenuje (H21); řádek tónu v zadání nic nezměnil, proto pryč (H47, měřeno v T4); seznam emocí je zatím náčrt (H15).
 
 ## 7. Měření a testy
@@ -148,7 +157,7 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 | 17 | volné čtení bez sféry | plan-testu.md T7 |
 | 24 | „you“ jako pozorovatel — po T4 | H46 |
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
-| 29 | Hagalaz „co po tom zůstane“ ve čtení (sol): útěcha, nebo kánon? Obraz je hotový bez slova o smyslu | t1/README.md |
+| 29 | **Hagalaz: útěcha, nebo tvůj popis?** Jádro 4J5 zakazuje u těžké runy útěchu. Tvůj popis Hagalazu ale končí otázkou *„Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?“* a říká, že něco přežije díky pevným kořenům. Model (sol) proto u Hagalazu píše skoro vždy (~17 z 19), co zůstane nebo co vznikne (*„room that was not there before“*), a soudci to berou jako útěchu. Kde je hranice: „co zůstalo“ jako fakt v obraze (skála stojí) = popis; slib, že to bude k dobru = útěcha? | t1/README.md, RUNAR_POPISY_RUN.md Hagalaz |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
 
 ## 9. Jak lab pracuje

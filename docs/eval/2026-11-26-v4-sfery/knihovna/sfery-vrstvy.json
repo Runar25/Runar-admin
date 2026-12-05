@@ -166,7 +166,11 @@
      ],
      "situace": "Něco, s čím člověk počítal, se během chvíle změní zvenčí — bez varování a bez jeho viny.",
      "stin": "hledat v tom trest nebo vinu; snažit se zastavit, co zastavit nejde",
-     "pozor": "těžká runa: bez útěchy (owner 2026-07-17) a bez viny („whatever stood too near“ vinu podsouvá)"
+     "pozor": "těžká runa: bez útěchy (owner 2026-07-17) a bez viny („whatever stood too near“ vinu podsouvá)",
+     "souboj": {
+      "typ": "B",
+      "proc": "síla zvenčí vyhraje vždy — to je runa; otevřená je jen reakce člověka (stín: trest, zastavit nezastavitelné). Shoda. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     },
     "S2": {
      "nazev": "Po bouři: co je pryč, co se ukázalo, co stojí",
@@ -182,7 +186,11 @@
      ],
      "situace": "Když je po všem, člověk obchází, co bylo, a vidí, co je pryč, co se ukázalo a co stojí dál.",
      "stin": "útěcha, že všechno bylo k dobru; nebo vidět jen to, co je pryč",
-     "pozor": "hranice útěchy: obraz jen ukáže vedle sebe, co je pryč, co se ukázalo a co stojí — beze slova o smyslu a bez slibu, že to bylo k dobru (těžká runa bez útěchy, 4J5); owner nechal hranici na tom, jak obraz dopadne (kostra H55). Padly: plot na shnilém sloupku se starou břízou (soudce: Eihwaz — vytrvalost) a s kamennou zdí (Othila — základ; „lies flat on its rotten post“ fyzikálně divné). Co stojí, táhne k vytrvalosti, proto je ve výsledném obrazu nenápadné (skála)."
+     "pozor": "hranice útěchy: obraz jen ukáže vedle sebe, co je pryč, co se ukázalo a co stojí — beze slova o smyslu a bez slibu, že to bylo k dobru (těžká runa bez útěchy, 4J5); owner nechal hranici na tom, jak obraz dopadne (kostra H55). Padly: plot na shnilém sloupku se starou břízou (soudce: Eihwaz — vytrvalost) a s kamennou zdí (Othila — základ; „lies flat on its rotten post“ fyzikálně divné). Co stojí, táhne k vytrvalosti, proto je ve výsledném obrazu nenápadné (skála).",
+     "souboj": {
+      "typ": "C",
+      "proc": "stav po bouři: pryč, ukázalo se, zůstalo vedle sebe; ve scéně nic netáhne. Shoda. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     },
     "S3": {
      "nazev": "Postaru to už nejde",
@@ -197,7 +205,11 @@
      ],
      "situace": "Po události už nejde dělat věci postaru — to, co dřív drželo nebo vedlo, tam není.",
      "stin": "postavit přesně to samé znovu, jako by se nic nestalo; nebo vidět jen zkázu, i když nezmizelo všechno",
-     "pozor": "cesta a objížďka táhnou k Raidho („the walk now goes another way“ → Raidho) — obraz končí zavřenou starou cestou, ne novou trasou; „pod ledem může být něco, co čekalo na změnu“ obraz nenese (útěcha by hrozila)"
+     "pozor": "cesta a objížďka táhnou k Raidho („the walk now goes another way“ → Raidho) — obraz končí zavřenou starou cestou, ne novou trasou; „pod ledem může být něco, co čekalo na změnu“ obraz nenese (útěcha by hrozila)",
+     "souboj": {
+      "typ": "C",
+      "proc": "staré uspořádání je pryč, tah „postavit totéž znovu“ je jen stín. Soudce C, lab slabé A. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     }
    }
   },
@@ -294,7 +306,11 @@
      ],
      "situace": "Něco, co se hýbalo, se zastaví — ne proto, že skončilo, ale protože ještě není čas. Uvnitř to trvá, jen to není vidět.",
      "stin": "brát zastavení jako konec a vzdát to",
-     "pozor": "tekoucí voda táhne k Laguz (slepý soudce u potoka pod ledem) — nahoře musí vládnout nehybnost, život pod ní jen tušený"
+     "pozor": "tekoucí voda táhne k Laguz (slepý soudce u potoka pod ledem) — nahoře musí vládnout nehybnost, život pod ní jen tušený",
+     "souboj": {
+      "typ": "B",
+      "proc": "zastavení vyhraje vždy, co trvá pod ledem, nebojuje, čeká. Shoda (soudce: hraničně C). slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     },
     "S2": {
      "nazev": "Nedá se urychlit",
@@ -310,7 +326,11 @@
      ],
      "situace": "Člověk chce věc, která stojí, rozhýbat silou — a ona se nepohne, nebo se tlakem poškodí.",
      "stin": "tlačit dřív, než je čas; a z druhé strany: nechat být i to, co změnu potřebuje (popis klade obě možnosti)",
-     "pozor": "„počkej“ zní jako rada; trpělivost se kryje s Jera a Nauthiz — obraz nese marnost tlaku, ne pokyn čekat"
+     "pozor": "„počkej“ zní jako rada; trpělivost se kryje s Jera a Nauthiz — obraz nese marnost tlaku, ne pokyn čekat",
+     "souboj": {
+      "typ": "A",
+      "proc": "tlak proti ledu přímo ve scéně, výsledek ani správnost tlačení nejsou dané. Shoda. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     },
     "S3": {
      "nazev": "Jedna věc v tichu",
@@ -325,7 +345,11 @@
      ],
      "situace": "Když všechno kolem ztichne a nic se neděje, člověk najednou jasně vidí jednu věc, kterou v ruchu přehlížel.",
      "stin": "ticho brát jako prázdnotu; nebo ho hned něčím zaplnit",
-     "pozor": "jasnost se kryje se Sowilo a Kenaz S1 — u Isy ji nese zastavení okolí, ne světlo"
+     "pozor": "jasnost se kryje se Sowilo a Kenaz S1 — u Isy ji nese zastavení okolí, ne světlo",
+     "souboj": {
+      "typ": "C",
+      "proc": "odhalení v tichu, nic proti ničemu netáhne. Shoda. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     }
    }
   },
@@ -420,7 +444,11 @@
      ],
      "situace": "Člověk začne něco dělat a první kus jde ztěžka. Tempo nejde naplánovat dopředu — najde se samo, až když už jde.",
      "stin": "čekat s vykročením, až bude rytmus jasný; nebo to vzdát po prvním těžkém kusu",
-     "pozor": "pohled zpět („teprve zpětně je vidět, že vytvořily cestu“) slepý soudce 2× četl jako Jera (odměna trpělivosti) a stopy jako pohlednici — proto vrstva stojí na rytmu, ne na ohlédnutí"
+     "pozor": "pohled zpět („teprve zpětně je vidět, že vytvořily cestu“) slepý soudce 2× četl jako Jera (odměna trpělivosti) a stopy jako pohlednici — proto vrstva stojí na rytmu, ne na ohlédnutí",
+     "souboj": {
+      "typ": "A",
+      "proc": "tíha začátku proti rodícímu se tempu v každém kroku. Shoda. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     },
     "S2": {
      "nazev": "Stačí další krok",
@@ -436,7 +464,11 @@
      ],
      "situace": "Člověk je uprostřed něčeho, konec nevidí, a přesto ví, co je nejbližší krok.",
      "stin": "čekat, až bude vidět celá cesta, znamená stát; jít, aniž by si všiml, kde stojí, znamená bloudit",
-     "pozor": "skryté táhne k Perth (soudce: vrchol schovaný za hřebenem → Perth), těžkost k Nauthiz (strmé stoupání → Nauthiz); obraz nesmí znít jako rada „nekoukej na konec“"
+     "pozor": "skryté táhne k Perth (soudce: vrchol schovaný za hřebenem → Perth), těžkost k Nauthiz (strmé stoupání → Nauthiz); obraz nesmí znít jako rada „nekoukej na konec“",
+     "souboj": {
+      "typ": "C",
+      "proc": "stav vidění (krok vidět, konec ne). Soudce C, lab A: stín „čekat na celou cestu“ jde ukázat jako zaváhání. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     },
     "S3": {
      "nazev": "Kam ta cesta vede",
@@ -451,7 +483,11 @@
      ],
      "situace": "Člověk jde dál něčím, co kdysi začal, a v jednu chvíli porovná, kam to vede, s tím, kam chtěl dojít.",
      "stin": "pokračovat jen proto, že už se jde; nebo vidět ztracený směr v každé zatáčce, i když cesta drží",
-     "pozor": "cesty-25-run: nesmí znít jako výzva otočit; popis se jen ptá"
+     "pozor": "cesty-25-run: nesmí znít jako výzva otočit; popis se jen ptá",
+     "souboj": {
+      "typ": "C",
+      "proc": "srovnání ušlé cesty s cílem. Shoda. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     }
    }
   },
@@ -536,7 +572,11 @@
      ],
      "situace": "Člověk dá druhému něco svého — teplo, čas, práci — a sám to pak nemá.",
      "stin": "kdo dává a tiše počítá, udělá z daru dluh; kdo nedá nic, mezi dvěma nic nevznikne",
-     "pozor": "T3, T4, T4b: Gebo sklouzává k obchodu — v obraze žádné pořadí ani počítání; velká oběť táhne k Tiwaz (bunda a „walks on shivering“ → Tiwaz)"
+     "pozor": "T3, T4, T4b: Gebo sklouzává k obchodu — v obraze žádné pořadí ani počítání; velká oběť táhne k Tiwaz (bunda a „walks on shivering“ → Tiwaz)",
+     "souboj": {
+      "typ": "B",
+      "proc": "ruka pustí — to je dar; váhání nebo tiché počítání je stín. Soudce B, lab A: stín jde ukázat jako váhání dárce. slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     },
     "S2": {
      "nazev": "Přijmout",
@@ -553,7 +593,11 @@
      ],
      "situace": "Člověk, který nerad bere, dostane pomoc, o kterou nežádal — a přijme ji, aniž by ji hned splácel.",
      "stin": "kdo hned splácí, mění dar na obchod; kdo neumí přijmout, nenechá druhého dát",
-     "pozor": "vrácení čehokoli (hrnec „with thanks“) soudce čte jako splácení — opak vrstvy"
+     "pozor": "vrácení čehokoli (hrnec „with thanks“) soudce čte jako splácení — opak vrstvy",
+     "souboj": {
+      "typ": "B",
+      "proc": "přijetí proběhne; nutkání splatit je stín. Soudce B, lab A: chata Q „hesitates“ ukázala stín ve scéně (8.6). slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     },
     "S3": {
      "nazev": "Prostor, který patří oběma",
@@ -569,7 +613,11 @@
      ],
      "situace": "Dva lidé spolu něco sdílejí a to, co mezi nimi vznikne, nepatří ani jednomu. Drží, dokud si to ani jeden nepřitáhne k sobě.",
      "stin": "jakmile jeden začne vlastnit nebo vymáhat, společné zmizí; když jeden musí platit za to, že smí zůstat, není to výměna",
-     "pozor": "útulná scéna (přikrývka) soudce čte jako Wunjo a pohlednici; cesty-25-run cesta 3 („ukonči výměnu“) je nejblíž vztahové radě"
+     "pozor": "útulná scéna (přikrývka) soudce čte jako Wunjo a pohlednici; cesty-25-run cesta 3 („ukonči výměnu“) je nejblíž vztahové radě",
+     "souboj": {
+      "typ": "C",
+      "proc": "stav sdíleného prostoru, tah přijde se stínem. Shoda (soudce: hraničně A). slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
     }
    }
   }
