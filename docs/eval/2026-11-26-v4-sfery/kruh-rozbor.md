@@ -69,8 +69,10 @@ dovoluje.
 **Návrh řádku:** *otevřená, neosobní otázka z napětí mezi silami; **závěr losovaný** ze závěrů sféry, takže stejný obraz příště skončí jinak
 (O4, 4J10); emoce smí působit jen tady.* (🔶 do testu)
 
-## 7. Myšlenka ✦ (kostra oddíl 8 bod 10 — **dnes chyba**)
-**Kostra:** v oddílu 8 stojí *„Uzavřeno 2026-12-03: … 10 (myšlenka ✦ se ve V4 neřeší)“*; v historii má bod 10 stav „bez odpovědi“.
+## 7. Myšlenka ✦ (kostra oddíl 8 bod 10 — přebité novějším ownerovým slovem)
+**Kostra:** v oddílu 8 stojí *„Uzavřeno 2026-12-03: … 10 (myšlenka ✦ se ve V4 neřeší)“* — z ownerova 2026-12-02 *„myšlenka ✦ má svoje
+pravidla. zatím byla dobrá. tu vůbec neřešíme“*; v historii má bod 10 stav „bez odpovědi“ (nesrovnalost). V produkci je ✦ od 2026-12-03 jen
+u single, ze spreadů pryč (D 2026-12-03 (2)) — s kruhem sedí.
 **Owner (O6, O7, rozhodnutí):** ✦ je to, co si člověk z celého obrazu odnese — ne příběh. Jednou krátkou větou ho posune dál (u zrnka:
 dívat se o krok dopředu), nenásilně ukáže, jak to dělat líp. Má na konci největší váhu; silná ✦ přebije i slabší čtení. Vychází ze čtení,
 takže se mění s obrazem; smí být hluboká — člověk musí hledat a v Asku se zeptá, jak souvisí s obrazem (O6).
@@ -89,7 +91,8 @@ dřív“*); Ask je místo, kde se člověk zeptá, jak ✦ souvisí s obrazem. 
 jako čipy (G5) jsou verze Gemini → otevřená otázka 14 (čipy v Asku).
 
 ## 9. Chyby v našich dokumentech, které porovnání našlo
-1. **kostra-v4.md oddíl 8:** bod 10 „myšlenka ✦ se ve V4 neřeší“ — owner teď rozhodl opak (O6, O7).
+1. **kostra-v4.md oddíl 8:** bod 10 „myšlenka ✦ se ve V4 neřeší“ (owner 2026-12-02) přebil owner 2026-12-05 (O7: *„předtím pro nás myšlenka
+   byla na zkoušku … teď v ní vidím, že to je, co si má z celého obrazu člověk odnést“*); historie má u bodu 10 navíc „bez odpovědi“.
 2. **kostra-v4.md oddíl 8, bod 15** a **runa-dne.md oddíl 1** „sféry jako jediný zdroj — neodsouhlaseno“ — owner teď říká, že destilát
    vychází ze sfér (O9).
 3. **runa-dne.md, řádek 3:** odkazuje na pravidla runy dne v „kostra-v4.md oddíl 5“; jsou v oddílu 2. (Opraveno 2026-12-05.)
