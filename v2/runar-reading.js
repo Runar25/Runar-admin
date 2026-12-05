@@ -134,6 +134,13 @@ function _drawsSPinem(prompt, lang, kusy) {
 // KUKY (report 08:41): „líbilo by se mi vidět v reportu jen pro adminy, z čeho se to čtení složilo“. Čte se zpětně
 // z hotového promptu (_promptDraws — tentýž zápis, který jde do DB), takže je to přesně to, co model dostal.
 // Štítky anglicky: čtou ho oba admini (owner i Sigrún); je to meta, ne text pro uživatele.
+// Vstupy čtení pro READING COMPOSITION (2026-12-05, hlášení 519f6d22) — kopie v okamžiku čtení, ne odkaz na readerUser.
+function _vstupCteni(u) {
+  u = u || {};
+  return { area: u.area || '', seeking: u.seeking || '', intention: u.intention || '', question: u.question || '',
+    name: (typeof _skutecneJmeno === 'function' && _skutecneJmeno(u.name)) ? u.name : '', mode: _readingMode,
+    lifeRune: (u.lifeRune && u.lifeRune.n) || '' };
+}
 function _slozeniCteni() {
   if (!_lastGen || !(currentUser && isAdmin(currentUser.email))) return '';
   var L = _lastGen.lang, isIs = L === 'is', d = _lastGen.draws || _promptDraws(_lastGen.prompt, L) || {};   // F3b: los serveru
@@ -142,6 +149,15 @@ function _slozeniCteni() {
   if (_lastGen.usage && costLabel(_lastGen.usage)) out.push('cost: ' + costLabel(_lastGen.usage));   // 2026-09-29
   // id čtení = spojka report ↔ čtení v DB, 2026-09-25 (do 2026-10-09 i ↔ rozbor GPT v tabulce gpt_reviews — rozbor zrušen, data zůstala)
   if (_lastReadingId) out.push('reading id: ' + _lastReadingId);
+  // 2026-12-05 (hlášení 519f6d22 „Je v reading composition vypsáno vše, co jsem pro toto čtení zadával?“): vstupy člověka v okamžiku
+  // čtení (pilulky se mezitím můžou přepnout) a kam los poslal jméno (draws.jmeno — ze serverového losu, ne z textu prohlížeče).
+  var v = _lastGen.vstup;
+  if (v) {
+    out.push('inputs: area: ' + (v.area || '—') + ' · seeking: ' + (v.seeking || '—') + ' · intention: ' + (v.intention || '—')
+      + ' · question: ' + (v.question ? '"' + v.question + '"' : '—') + ' · for: ' + (v.mode === 'someone' ? 'someone else' : 'myself')
+      + ' · life rune: ' + (v.lifeRune || '—'));
+    out.push('name: ' + (v.name ? v.name + ' · placement: ' + (['in the middle', 'late, near the close', 'not used this time'][d.jmeno] || 'unknown') : '— (no name instruction)'));
+  }
   var ang = isIs ? READING_ANGLES_IS : READING_ANGLES;
   if (typeof d.angle === 'number') out.push('angle: ' + ang[d.angle]);
   if (d.image) out.push('image: ' + d.image + (d.place ? ' (place: ' + d.place + ')' : ''));
@@ -340,7 +356,7 @@ async function _generateReading() {
   return prompt;
   });
   var prompt = _sl.text, _receptL = _sl.kusy.map(function (k) { return k.kus; });
-  _lastGen = { sys: sys, prompt: prompt, lang: lang, kind: 'single' };   // pro rozbor GPT-6 sol (jen admin)
+  _lastGen = { sys: sys, prompt: prompt, lang: lang, kind: 'single', vstup: _vstupCteni(u) };   // pro rozbor GPT-6 sol (jen admin)
 
   // Journal meta for the SERVER-SIDE save (proxy saves it right after the deduction; two writes, not atomic).
   // Only for a logged-in user saving their own reading; null = do not save.
@@ -1448,7 +1464,7 @@ async function _generateSpreadReading(o) {
   return prompt;
   });
   var prompt = _ss.text, _receptS = _ss.kusy.map(function (k) { return k.kus; });
-  _lastGen = { sys: sys, prompt: prompt, lang: lang, kind: o.kind };   // pro rozbor GPT-6 sol (jen admin)
+  _lastGen = { sys: sys, prompt: prompt, lang: lang, kind: o.kind, vstup: _vstupCteni(u) };   // pro rozbor GPT-6 sol (jen admin)
 
   // Journal meta for the SERVER-SIDE save (proxy saves it right after the deduction; two writes, not atomic).
   var _runeDisplay = o.runes.map(function (r) { return ((r.g || '') + ' ' + (rn(r) || '').toUpperCase()).trim(); }).join(' · ');

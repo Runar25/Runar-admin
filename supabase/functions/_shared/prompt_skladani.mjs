@@ -2877,6 +2877,14 @@ function _promptDraws(prompt, lang) {
     // 2026-09-30: myšlenka ✦ na konci (THOUGHT_MARK) — rozbor pozná, že ji prompt žádal.
     var tM = (typeof THOUGHT_MARK !== 'undefined') ? THOUGHT_MARK[isIs ? 'is' : 'en'] : '';
     if (tM && p.indexOf(tM) !== -1) out.thought = 1;
+    // 2026-12-05 (hlášení 519f6d22): kam los poslal jméno — index do NAME_PLACEMENTS (0 uprostřed · 1 pozdě · 2 vůbec). Bez klíče = zadání
+    // žádnou větu o jménu nemělo (jméno chybí nebo je to §12 „you“ / „þú“). Kotví začátek i konec věty, jméno mezi nimi je proměnné.
+    var nP = isIs ? NAME_PLACEMENTS_IS : NAME_PLACEMENTS;
+    for (var ni = 0; ni < nP.length; ni++) {
+      var nC = nP[ni].split('{name}');
+      var nA = p.indexOf(nC[0]);
+      if (nA !== -1 && p.indexOf(nC[1], nA) !== -1) { out.jmeno = ni; break; }
+    }
     // P22 2026-12-02: sféra obrazu řídila úhel a konec (věta sféry v promptu) a případně zdroj ✦ (SFERY_RUN, runar-character.js).
     if (typeof SFERY_RUN !== 'undefined')
       Object.keys(SFERY_RUN).forEach(function (rn) {
