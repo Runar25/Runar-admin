@@ -193,6 +193,17 @@ function _slozeniCteni() {
   var ang = isIs ? READING_ANGLES_IS : READING_ANGLES;
   if (typeof d.angle === 'number') out.push('angle: ' + ang[d.angle]);
   if (d.image) out.push('image: ' + d.image + (d.place ? ' (place: ' + d.place + ')' : ''));
+  // 2026-12-05 (CODE-read, §19.2): pin na obraz, který je vypnutý (IMG_VYPNUTE) nebo z banky zmizel, los tiše přeskočí a výběr ukáže
+  // „náhodně“ — admin by testoval jiný obraz, než si myslí. Výběr vypnuté obrazy nenabízí; tohle chytá pin uložený DŘÍV, než obraz
+  // vypnuli nebo odebrali (2026-12-05 Fehu: vědro a kráva pryč).
+  var pinM = (typeof _imgPinMapa === 'function') ? _imgPinMapa() : {};
+  ((_hdr && _hdr.runes) || (readerRune ? [readerRune] : [])).forEach(function (r) {
+    var pid = r && pinM[r.n] && pinM[r.n].img;
+    if (!pid || typeof RUNE_IMAGES === 'undefined') return;
+    var prow = RUNE_IMAGES.filter(function (x) { return x[0] === r.n && _imgId(x) === pid; })[0];
+    if (prow && !_imgVypnuto(prow)) return;
+    out.push('pinned image for ' + r.n + (prow ? ' is switched off' : ' is no longer in the bank') + ' — drawn instead: ' + (d.image || '?'));
+  });
   // P22 2026-12-01 (owner „to stejné platí v reportu, abych viděl, co vidět mám“): sféra obrazu z 12. sloupce RUNE_IMAGES
   if (d.image && typeof RUNE_IMAGES !== 'undefined') {
     var obr = String(d.image).slice(0, 40), sf = RUNE_IMAGES.filter(function (x) { return x[11] && (x[2].slice(0, 40) === obr || x[3].slice(0, 40) === obr); })[0];
