@@ -14311,3 +14311,16 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** `scripts/verify_kostra_v4.js` (kostra H66–H70 zapracované).
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` (oddíly 1, 2, 4, 5, 8), `kostra-v4-historie.md`, `kostra-v4-zdroje.json`,
   `runa-dne.md`, nový `kruh-rozbor.md`.
+
+## 2026-12-05 (5) — Oprava (4): souboj sil ve větě 1 není směr; věta 4 a myšlenka ✦ v kostře přepsané na to, co znamenají
+
+- **Rozhodl:** owner 2026-12-05 (stížnost) v session CODE-read: *„ty jsi tam zase zapsal moje poznámky jako pravidlo bez toho, aby to bylo
+  jasně řečeno, co to znamená!!!“*
+- **Co:** záznam (4) psal „věta 4 s losovaným závěrem a souboj sil ve větě 1 (jen Kenaz) jsou směr k testu“. Souboj sil owner nazval
+  přemýšlením nahlas a ptal se, jestli lab rozumí principu — z kostry vyndán (H70 = přemýšlení). Věta 4 zůstává hypotézou k testu, přepsaná
+  na význam (sada napětí na sféru, los jednoho na čtení). Řádek ✦ přepsán z ownerových slov na to, co znamená v systému (princip sféry jako
+  zdroj runy dne i ✦; ✦ přidá směr, který v obraze není). Kruh, runa dne a proklik (owner „13. ano“) beze změny.
+- **Ověřeno:** `node scripts/verify_kostra_v4.js` OK. Proč to stroj nechytil: typ ownerovy věty zapisuje lab sám (kostra-v4-zdroje.json)
+  a stroj mu věří — rozbor `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 11.
+- **Nosič:** `scripts/verify_kostra_v4.js` (H70 typ přemýšlení → nesmí stát v platném řádku).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `kostra-v4-zdroje.json`, `kruh-rozbor.md`.
