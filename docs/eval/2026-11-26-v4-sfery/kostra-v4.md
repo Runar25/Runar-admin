@@ -25,6 +25,9 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
   nepřebírá jen proto, že to ve v2 je.
 - Člověk začne **runou dne** — jednou větou, která v něm něco nechá, takže chce runu ten den rozebrat v **single** čtení; osobní rovina přijde
   v Asku. Cílem je, aby se člověk vracel, protože si z appky něco odnese (H11).
+- **Kruh** (H66–H68; rozbor [kruh-rozbor.md](kruh-rozbor.md)): runa dne (destilát jedné sféry, zdarma, bez modelu) → proklik → single
+  **téže sféry**, kde člověk vidí situaci, ze které ranní věta vzešla → **myšlenka ✦** = to, co si odnese → Ask. Spojuje je **princip
+  sféry**: z něj je ranní věta napsaná dopředu i ✦ na konci čtení, která proto vyzní trochu jinak.
 - Obraz je cesta, jak čtení udělat poutavým a dostat do něj **islandskou přírodu** — ne ozdoba (H56; rozbor P3 v system-obrazu.md).
 - Lab zkouší všechno tady, bez volání API; do kódu jde V4 až po schválení jako druhá cesta vedle v2 (H33, H35, H41).
 - **Fakta musí sedět s tím, co člověk zná** — nepravdivý detail (mohyla, kterou za jasna vidíš jinak) čtení shodí; jednotky metrické (H42, H56). Pravda tu znamená jen zkušenost člověka (fyzika, příroda, běžný
@@ -33,8 +36,8 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
 ## 2. Tok pro člověka
 | část | co platí a proč | stav |
 |---|---|---|
-| runa dne | jedna kratší věta, obraz i význam v ní, třetí osoba, z knihovny bez modelu, člověku se neopakuje — krátká a hotová, aby ji šlo ověřit a islandsky napsat dopředu (H7); vede do single (H11) | ✅ směr, věty neschválené ([runa-dne.md](runa-dne.md)) |
-| single | emoce (volitelná) → tah → volba **sféry** (nebo nechá Rúnara) → obraz sféry → čtení → Ask → uložit. Sféru volí člověk, obraz pod ní Rúnar (H13) | 🔶 tok; sféra ≠ obraz ✅ |
+| runa dne | **destilát jedné sféry**: 10–16 slov, obraz i význam, třetí osoba, z knihovny bez modelu, člověku se neopakuje — psaná dopředu, aby ji šlo ověřit a islandsky napsat (H7, H67); nese, ze které sféry je, a vede do single téže sféry (H11, H68) | ✅ směr, věty neschválené ([runa-dne.md](runa-dne.md)) |
+| single | emoce (volitelná) → tah → volba **sféry** (nebo nechá Rúnara) → obraz sféry → čtení → ✦ → Ask → uložit. Sféru volí člověk, obraz pod ní Rúnar (H13). **Z runy dne** se volba přeskočí: otevře se hned čtení její sféry, i když ji člověk už četl (H68) | 🔶 tok; sféra ≠ obraz ✅; vstup z runy dne ✅ |
 | volba sféry | jedna sféra na čtení, příště jiná; jméno sféry má zaujmout, aby člověk chtěl zkusit i další; u runy je vidět, co už otevřel (H10, H12); podobu jména ve výběru rozhodne test T8 (H37) | ✅ směr |
 | Ask | Standard 1, Premium 2 Asky na čtení (H10); otázka „co hledáš“ patří do Asku, ne do čtení (H19); otázky k sebepoznání se zkusí třemi cestami a vybere se podle testu (H16) | ✅ |
 | spready | až bude hotové single (H6, H26) | ✅ odloženo |
@@ -84,7 +87,7 @@ Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem 
 
 | runa | vrstvy a sféry | obrazy | stav |
 |---|---|---|---|
-| Kenaz | 3 sféry (Odhalení, Tvoření, Péče o oheň), starší model bez vrstev | 3 sféry + 3 atmosférické v produkci v2 (P22, D 2026-12-02 (6)–(8)) | ✅ test na produkci |
+| Kenaz | 3 sféry (Odhalení, Tvoření, Péče o oheň), starší model bez vrstev; sféry A–H ze skládačky v testu (D 2026-12-04 (2), (3)) | 3 sféry + 3 atmosférické v produkci v2 (P22, D 2026-12-02 (6)–(8)); u zrnka v botě má věta 1 nechat souboj dvou sil otevřený (zrnko tlačí × „ještě vydržím“) — směr jen pro Kenaz, jiné runy možná jinak (H70) | ✅ test na produkci |
 | Hagalaz | 6 vrstev, 3 sféry | 3 — ukázka systému (vlna na pláži, pobřeží po bouři, sesuv na výstupu); citová váha u vlny malá | 🔶 čeká na ownera |
 | Isa, Raidho, Gebo | vrstvy a sféry | žádné — 12 obrazů owner odmítl 2026-12-03 (`knihovna/stare/`) | 🔶 |
 
@@ -98,7 +101,8 @@ Obraz dodáváme my, věty 2–4 píše model ze vstupů (H14, H23).
 | 2 vnitřní kompas | přeloží síly z věty 1 na obecný lidský princip, ve třetí osobě — čtenář pochopí, na co se v obrazu dívá, bez slovníkové definice runy (H57) | ✅ směr; test zatím ne |
 | definice runy | slovníková definice runy jako samostatná věta pod čtením, podobně jako myšlenka ✦ — owner ji chce mít, ale mimo čtyři věty (H58) | ✅ směr; podoba a místo v UI zatím ne |
 | 3 třecí bod | zapojí další sílu obrazu (vedlejší účinek, přílišná síla, špatná chvíle) a ukáže, kde v lidském jednání vzniká chyba nebo slepé místo; kulisy věty 1 neopakuje | 🔶 neověřeno — ukáže test |
-| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami; jen tady smí působit emoce (oddíl 6). Ask zůstává produkční; „vede do Asku“ je verze Gemini k testu (H65) | 🔶 neověřeno — ukáže test |
+| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami; jen tady smí působit emoce (oddíl 6). V jednom čtení jeden závěr, další schované losem pro příští čtení téhož obrazu, aby se napříč čteními ukázaly všechny způsoby, jak runu číst (H69, 4J10). Ask zůstává produkční; „vede do Asku“ je verze Gemini k testu (H65) | 🔶 neověřeno — ukáže test |
+| myšlenka ✦ | **to hlavní, co si člověk odnese**, s největší vahou — silná ✦ přebije i slabší čtení; čtení má děj kvůli pochopení a zážitku. Jedna krátká otázka nebo postřeh (v produkci do 12 slov), který člověka posune o krok dál ve způsobu pohledu, bez rady a rozkazu (4J3). Vychází z **principu sféry** (jako runa dne), z obrazu bere stopu hmoty; smí být hluboká — souvislost s obrazem hledá člověk sám nebo v Asku (H66) | ✅ směr; test zatím ne |
 | každá věta | každá věta dostane vlastní vstup, který ji mírně pozmění — aby dvě čtení téže runy nezněla stejně (H20) | ✅ směr |
 | osoba | čtení ve třetí osobě bez „you“, aby neříkalo nic o čtenáři (H27); „you“ jako pozorovatel se zkusí až po T4 (H46) | ✅ zkouší se |
 Testy T2–T4b měřily starší podobu vět; jejich data platí jako údaj o modelu, ne jako rozhodnutí o dramaturgii. Z v2 víme, že model bere
@@ -126,9 +130,10 @@ Měřítka čtení 4M1–4M7: [kostra-v4-historie.md](kostra-v4-historie.md) odd
 [system-obrazu.md](system-obrazu.md) oddíl 3 bod 5 — hádání runy z 25 jednořádků už není brána, protože táhlo obrazy k symbolu runy.
 
 ## 8. Otevřené (jediné místo; čísla zůstávají z dřívějšího oddílu 8a)
-Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše řádek v oddílech 1–7 a tady ho smaže. Uzavřeno 2026-12-03: 1, 6, 7, 10
-(myšlenka ✦ se ve V4 neřeší), 19, 20, 25, 26, 27, 30–36 (vyřešeno systémem obrazu a dramaturgií — oddíly 4–6), 38 (popisy run =
-výchozí zdroj, ne jediný — oddíl 4, H61), 39 (po přečtení všech obrazů sféry od začátku — oddíl 4, H62).
+Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše řádek v oddílech 1–7 a tady ho smaže. Uzavřeno 2026-12-03: 1, 6, 7,
+19, 20, 25, 26, 27, 30–36 (vyřešeno systémem obrazu a dramaturgií — oddíly 4–6), 38 (popisy run = výchozí zdroj, ne jediný — oddíl 4, H61),
+39 (po přečtení všech obrazů sféry od začátku — oddíl 4, H62). Uzavřeno 2026-12-05: 10 (myšlenka ✦ — 2026-12-03 „ve V4 se neřeší“,
+od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne = destilát sféry — oddíl 2, H67).
 | # | otevřené | odkud |
 |---|---|---|
 | 2 | patří „Lonely“ mezi emoce? | lab 2026-11-27 |
@@ -138,7 +143,7 @@ výchozí zdroj, ne jediný — oddíl 4, H61), 39 (po přečtení všech obraz�
 | 11, 12 | čas („pro kdy“) a jméno člověka ve V4 | v2-v4-rozbor.md |
 | 13 | co smí model změnit v hotovém islandském obraze a jak se to ověří | oddíl 5 |
 | 14 | oblast života ve V4 — čipy v Asku? | H19 |
-| 15 | sféry runy dne = jediný zdroj jejích významů? kdo navrhne sféry 25 run? | historie 4R6, 4R8 |
+| 15b | kdo navrhne sféry 25 run? | historie 4R8 |
 | 16 | otázky k sebepoznání — pořadí testů tří cest | H16 |
 | 17 | volné čtení bez sféry | plan-testu.md T7 |
 | 24 | „you“ jako pozorovatel — po T4 | H46 |

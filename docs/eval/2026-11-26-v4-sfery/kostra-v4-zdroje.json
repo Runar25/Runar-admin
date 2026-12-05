@@ -288,6 +288,26 @@
   "H65": {
    "typ": "rozhodnutí",
    "overeno": "citace v přepisu 19d97179 (owner, 2026-12-04); „vede do Asku“ pochází z metodiky Gemini 2026-12-02 (konzultace/2026-12-02-gemini-metodika-vrstev.md), ne od ownera; Ask v produkci beze změny; jádro bez rozporu"
+  },
+  "H66": {
+   "typ": "rozhodnutí",
+   "overeno": "ownerovy zprávy v jeho sdílené konverzaci s Gemini (doslova v konzultace/zdroj-gemini-kruh-2026-12-05.md) + odpověď 15 v session 1eb06694; proti jádru 4J3: ownerův vzor ✦ je otázka, ne pokyn, a RUNAR_DESIGN „Myšlenka ✦ smí oslovit člověka“ dovoluje otázku nebo tiché pozvání, ne radu; produkce: ✦ jen single (D 2026-12-03 (2)), zdroj dnes Kolekce nebo SFERY_RUN.mysl (v2/runar-character.js _thoughtLine) — nikdy obraz; přebíjí ownerovo 2026-12-02 „myšlenka ✦ … tu vůbec neřešíme“ (kostra oddíl 8, otevřená otázka 10)"
+  },
+  "H67": {
+   "typ": "rozhodnutí",
+   "overeno": "sedí s H7 (kratší věta, obraz i význam, bez modelu) a D 2026-11-17 (1) (knihovna bez API); rozhoduje otevřenou otázku 15 a „neodsouhlaseno“ v D 2026-11-26 (sféry jako zdroj runy dne)"
+  },
+  "H68": {
+   "typ": "rozhodnutí",
+   "overeno": "rozšiřuje H13 (sféru volí člověk nebo Rúnar) o třetí cestu; výjimka z H10/H12 „příště jiná“ jen pro vstup z runy dne — owner výslovně „znova ta sféra“"
+  },
+  "H69": {
+   "typ": "směr",
+   "overeno": "sedí s 4J10 (nikdy všechno naráz) a s větou 4 v oddílu 5 (🔶); owner sám odkazuje na test"
+  },
+  "H70": {
+   "typ": "směr",
+   "overeno": "owner výslovně jen pro Kenaz a obraz zrnka, jiné runy možná jinak — do kostry jen u Kenazu, ne jako pravidlo pro všechny; sedí s H55 (děj mezi silami, ne stav)"
   }
  }
 }

@@ -20,8 +20,8 @@ Budeš to předávat Code V4“*).
   navrhuje a kontroluje lab V4; CODE-tune přeposílá rozhovor s Gemini a hotové věty nasadí do knihovny. (8) neplatí.
 - **2026-11-26 (10):** *„začneme 3. osobou“* → věty runy dne ve třetí osobě (varianty s „you/today“ zatím ne). Kenaz **bez** sféry
   vředu / horečky (*„obojí mi zní divně“*).
-- **Otevřené — sféry jako jediný zdroj významů runy dne** (otázka CODE-tune 15): „ano“ řekl Gemini, owner vložil jeho text, vlastním slovem
-  nepotvrdil. Směr, ne rozhodnutí.
+- ~~Otevřené — sféry jako jediný zdroj významů runy dne~~ (otázka CODE-tune 15). **Rozhodnuto 2026-12-05** vlastním slovem ownera: věta runy
+  dne je destilát jedné sféry, 10–16 slov, proklik otevře hned čtení té sféry (kostra H67, H68; [kruh-rozbor.md](kruh-rozbor.md)).
 - **Dřívější, platí dál:** knihovna bez API, varianty se člověku neopakují (DECISIONS 2026-11-17 (1)); jedna kratší věta (BACKLOG 18,
   owner 2026-11-21). Další body, jak je předal CODE-tune (neověřeno v DECISIONS): „you/today“ není nutné, zkusí se s ním i bez něj; víc
   moderních významů, u některé runy víc, u jiné míň; variant víc, než se použije, ale musí sedět.

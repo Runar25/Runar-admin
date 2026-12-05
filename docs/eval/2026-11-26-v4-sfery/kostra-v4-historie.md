@@ -177,6 +177,24 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 65. **Věta 4 „vede do Asku“ je nápad Gemini, ne rozhodnutí** (2026-12-04, k Kenazu, předáno session Runar-read, ověřeno v přepisu 19d97179):
     *„s tim ze vede do ASK byla gemini napad. pro me je ASK zatim tim co je ted v produkci. ale i jeho verzy vyzkousime.“* Ask zůstává
     takový, jaký je v produkci; verze Gemini (konec čtení jako dveře do Asku) se vyzkouší.
+66. **Myšlenka ✦ je to, co si člověk odnese** (2026-12-05, konverzace s Gemini, doslova v konzultace/zdroj-gemini-kruh-2026-12-05.md,
+    zprávy O6, O7): *„myšlenka by měla právě uživatele tou jednou krátkou větou posouvat dál … nenásilně říká, jak se zlepšit … čtení runy,
+    a tedy obrazu, je něco, co má mít děj kvůli pochopení a udělat příjemný zážitek, a myšlenka je to, co by si měl z toho odnést … ta myšlenka
+    by měla mít největší váhu na konec, a pokud je myšlenka silná, tak přebije i ne moc dobré čtení runy.“* K otázce labu, z čeho ✦ vychází
+    (2026-12-05, odpověď 15): *„má to být spojka u denní runy přes sféry k single čtení“* + vložená odpověď Gemini
+    (konzultace/zdroj-gemini-mysl-zdroj-2026-12-05.md): ✦ vychází z principu sféry, z obrazu bere stopu hmoty. Přebíjí 2026-12-02
+    *„myšlenka ✦ má svoje pravidla … tu vůbec neřešíme“* (kostra oddíl 8 bod 10).
+67. **Runa dne = destilát sféry** (2026-12-05, O8, O9, odpovědi 9 a 16): *„výhoda denní runy je, že myšlenky může tvořit jako text a
+    nepotřebujeme, aby nám to dělal model přes API“* · *„destilát by měl vycházet ze sfér, jelikož chci mít možnost pro uživatele udělat si
+    denní runy zdarma“* · délka *„10-16“*.
+68. **Proklik z runy dne otevře hned čtení té sféry** (2026-12-05, O9, odpověď 17): *„pokud se mu líbila ta myšlenka, tak by měl mít možnost
+    si přečíst čtení runy té sféry … měl by tam vidět tu situaci, za kterou se skrývá ta myšlenka“* · *„znova ta sféra a hned čtení té sféry“*.
+69. **Věta 4: různé závěry napříč čteními** (2026-12-05, O4): *„4. věta by měla umožňovat více různých závěrů, tak aby byly vysvětleny všechny
+    možnosti, jak číst runu Kenaz. Ale ne v jednom čtení, to bude schované pomocí losu na další stejné čtení … samozřejmě až samotný test
+    odhalí jak moc, ale myslím, že to je směr pro 4. větu.“*
+70. **Souboj dvou sil ve větě 1 — směr pro Kenaz a obraz zrnka** (2026-12-05, O5 přemýšlení nahlas, pak odpověď 14): *„určitě by to mohl být
+    směr pro tento obraz, a hlavně runu. Nějaké jiné runy budou potřebovat možná něco jiného“*. Obsah O5: zrnko, které se každým krokem zdá
+    větší, proti „to ještě vydržím“; když je všechno řečeno ve větě 1, je čtení uzavřené jedním pohybem.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -323,7 +341,7 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 6 | **Druhy pokračování věty 3** (B1–B8) — které pustit do prvního testu? Gemini: dvě rozuzlení (B6) napřed | [pokracovani-obrazu.md](pokracovani-obrazu.md) oddíl 2 | bez odpovědi |
 | 7 | **Definiční věta D1–D7** (+ kombinace D2 + D7 od Gemini) — které cesty testovat? | pokracovani-obrazu.md oddíl 3; [konzultace/odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md) | owner *„stojí za hlubší prozkoumání“* (2.30); výběr bez odpovědi |
 | 8 | **Obecná osoba** (*someone who…*) proti konkrétní postavě ve větě 3 | pokracovani-obrazu.md oddíl 4 bod 2 | bez odpovědi |
-| 10 | **Myšlenka ✦** — zůstává ve V4? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
+| 10 | **Myšlenka ✦** — zůstává ve V4? | v2-v4-rozbor.md oddíl 2 | 2026-12-02 „tu vůbec neřešíme“; 2026-12-05 ano, to hlavní, co si člověk odnese (H66) |
 | 11 | **Pro kdy** (čas, INTENTION) — ve V4 vypustit? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
 | 12 | **Jméno člověka** ve čtení V4 (třetí osoba ho vylučuje)? | v2-v4-rozbor.md oddíl 2 | bez odpovědi |
 | 13 | **Islandština:** co smí model v hotovém islandském obraze změnit, a jak se úprava ověří? | 4.3 | bez odpovědi |

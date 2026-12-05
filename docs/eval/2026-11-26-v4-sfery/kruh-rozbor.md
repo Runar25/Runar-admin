@@ -97,3 +97,18 @@ jako čipy (G5) jsou verze Gemini → otevřená otázka 14 (čipy v Asku).
    vychází ze sfér (O9).
 3. **runa-dne.md, řádek 3:** odkazuje na pravidla runy dne v „kostra-v4.md oddíl 5“; jsou v oddílu 2. (Opraveno 2026-12-05.)
 4. **Zdroj věty 3 u Kenaz sféry B** nese úlevu, ne stín (oddíl 0) — u ostatních sfér A–H ověřit totéž, než se test vyhodnotí.
+
+## 10. Ownerovy odpovědi (2026-12-05) a co se zapsalo
+- **Zapsáno do kostry** (H66–H70): kruh (oddíl 1), runa dne = destilát sféry 10–16 slov (oddíl 2), proklik otevře hned čtení té sféry,
+  i když ji člověk už četl (oddíl 2), věta 4 s losovaným závěrem (oddíl 5, 🔶), myšlenka ✦ jako to hlavní, co si člověk odnese, z principu
+  sféry (oddíl 5), souboj dvou sil ve větě 1 jen u Kenazu (oddíl 4). Otevřené otázky 10 a 15 uzavřené.
+- **Zdroj ✦ v produkci (ověřeno v `v2/runar-character.js` `_thoughtLine`):** myšlenka nikdy nebrala zdroj z obrazu ani ze čtení — bere
+  vlastní myšlenku sféry (`SFERY_RUN.mysl`, jen sféry Kenazu S1–S3 aj.), jinak odstavec runy z Kolekce. Model ✦ píše až za čtením, takže
+  z něj může slova převzít, ale vstupem je runa nebo sféra.
+- **Gemini (konzultace/zdroj-gemini-mysl-zdroj-2026-12-05.md):** ✦ z principu sféry, z obrazu stopa hmoty; runa dne = statické destiláty
+  téže sféry. Sedí s ownerem. Neplatí jeho „každá runa má 3 sféry“ (kostra H3).
+- **Figura „X does not Y; it only Z“ (otázka ownera):** pravidlo „nikdy“ v historii (oddíl 5 runa dne, měřítko 4M7) vzniklo z toho, že tatáž
+  figura stála ve všech třech ukázkách jednoho PDF — tedy z **opakování**, ne z toho, že by figura sama byla vada; změřené to není. Kánon
+  (`RUNAR_DESIGN.md` „Citace a motta“) říká totéž o citacích: střídat, ne dávat pod sebe. Jedno použití může čtení rozšířit — řekne, čím věc
+  není, a posune k tomu, čím je. Isa ji použil špatně: popření tam slouží jako útěcha u těžké runy (4J5). Návrh: 4M7 počítat jako četnost
+  (kolikrát v knihovně a nikdy dvakrát na jedné obrazovce), ne jako zákaz — rozhodne owner.
