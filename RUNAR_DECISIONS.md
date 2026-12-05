@@ -14251,7 +14251,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-12-05 (1) — BACKLOG: u každé položky datum opravy a datum kontroly; hotové hlášení neuzavře otevřenou položku
 
-- **Rozhodl:** owner 2026-12-05 (pravidlo) k bodu 8 přehledu BACKLOGu: *„myslím, že jsme to už opravili. zkontroluj to. přijde mi, že
+- **Rozhodl:** owner 2026-12-05 (pokyn) k bodu 8 přehledu BACKLOGu: *„myslím, že jsme to už opravili. zkontroluj to. přijde mi, že
   backlog není aktualizovaný. pokud někdo něco opraví i bez toho, aby se díval, jestli je to v backlogu, tak pak to tam zůstane ležet. má
   se vždy zapsat třeba čas, kdy se provedla kontrola a kdy oprava.“*
 - **Proč:** kontrola téhož dne našla dvě položky opravené 2026-11-01 a měsíc vedené jako otevřené (statické čtení Dagazu, Ask pro Rune

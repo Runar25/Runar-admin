@@ -134,6 +134,38 @@ function _drawsSPinem(prompt, lang, kusy) {
 // KUKY (report 08:41): „líbilo by se mi vidět v reportu jen pro adminy, z čeho se to čtení složilo“. Čte se zpětně
 // z hotového promptu (_promptDraws — tentýž zápis, který jde do DB), takže je to přesně to, co model dostal.
 // Štítky anglicky: čtou ho oba admini (owner i Sigrún); je to meta, ne text pro uživatele.
+// Zadání po větách pro READING COMPOSITION (2026-12-05, owner přes CODE-read: „v reportech potřebuju vidět, co přesně jde do čtení, tak
+// abych mohl vidět, proč to asi zní tak, jak to zní“). Řádky se BEROU ze zadání (u admina serverové, prompt_admin), neskládají se znovu
+// z dat — owner vidí přesně to, co model dostal. Každý řádek stojí právě jednou: v první skupině, na kterou sedí, jinak ve „rest“ v pořadí
+// zadání. Skupiny poznává podle začátku řádku a podle dat, ze kterých řádek vzniká (konce ENDING_*, věta sféry SFERY_RUN, plán
+// SFERY_VETY_POKYN, NAME_PLACEMENTS). Spready nemají věty 1–4 — u nich skoro vše stojí ve „rest“.
+function _zadaniPoVetach(p, L) {
+  var isIs = L === 'is';
+  var radky = String(p || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+  if (!radky.length) return [];
+  var zac = function (pool) { return (pool || []).map(function (x) { return String(x).split('{')[0].trim(); }).filter(function (x) { return x.length > 12; }); };
+  var ma = function (l, kusy) { return kusy.some(function (k) { return l.indexOf(k) !== -1; }); };
+  var POK = (typeof SFERY_VETY_POKYN !== 'undefined' && SFERY_VETY_POKYN.en) || {};
+  var KONCE = zac(isIs ? ENDING_OPEN_IS.concat(ENDING_HEAVY_IS) : ENDING_OPEN.concat(ENDING_HEAVY)).concat(zac([POK.v4]));
+  if (typeof SFERY_RUN !== 'undefined') Object.keys(SFERY_RUN).forEach(function (r) { Object.keys(SFERY_RUN[r]).forEach(function (sf) {
+    var k = SFERY_RUN[r][sf].konec; if (k && k[isIs ? 'is' : 'en']) KONCE.push(k[isIs ? 'is' : 'en']); }); });
+  var JMENO = isIs ? NAME_PLACEMENTS_IS : NAME_PLACEMENTS;
+  var SK = [
+    ['rune and focus', function (l) { return /^(DRAWN RUNE|DREGNA RÚNIN)\b/.test(l); }],
+    ['sentence 1 — opening, the picture', function (l) { return /^(READING ANGLE|SJÓNARHORN)\b/.test(l) || /^(IMAGE|MYND) — /.test(l); }],
+    ['sentence 2 — the meaning', function (l) { return /^(THE ESSENCE LINE|KJARNALÍNAN)\b/.test(l) || ma(l, zac([POK.v2])); }],
+    ['sentence 3', function (l) { return ma(l, zac([POK.v3])) || /^(The reading is for|Þessi lestur snýst um)\b/.test(l); }],
+    ['sentence 4 — the ending', function (l) { return ma(l, KONCE); }],
+    ['name', function (l) { return JMENO.some(function (x) { var c = x.split('{name}'); return l.indexOf(c[0].trim()) === 0 && l.indexOf(c[1].trim()) !== -1; }); }],
+    ['thought ✦', function (l) { return /^(AFTER THE READING|Á EFTIR LESTRINUM)\b/.test(l); }],
+  ];
+  var sk = SK.map(function (x) { return { jm: x[0], radky: [] }; }), zbytek = { jm: 'rest of the prompt, in order', radky: [] };
+  radky.forEach(function (l) {
+    for (var i = 0; i < SK.length; i++) if (SK[i][1](l)) { sk[i].radky.push(l); return; }
+    zbytek.radky.push(l);
+  });
+  return sk.concat([zbytek]).filter(function (g) { return g.radky.length; });
+}
 // Vstupy čtení pro READING COMPOSITION (2026-12-05, hlášení 519f6d22) — kopie v okamžiku čtení, ne odkaz na readerUser.
 function _vstupCteni(u) {
   u = u || {};
@@ -182,6 +214,11 @@ function _slozeniCteni() {
   if (d.kws) out.push('keywords: ' + d.kws);
   out.push('life-rune lens: ' + (d.lens ? 'yes' : 'no'));
   if (_lastGen.kind === 'single') out.push('rune question under the ending: ' + (/grow out of the rune|eiga rót í spurningu/.test(_lastGen.prompt) ? 'yes' : 'no'));
+  var zad = _zadaniPoVetach(_lastGen.prompt, L);
+  if (zad.length) {
+    out.push('', 'WHAT THE MODEL WAS TOLD — word for word, by the sentence each line steers (' + (_lastGen.promptServer ? 'server prompt' : 'browser prompt — the server draws its own, may differ') + '):');
+    zad.forEach(function (g) { out.push('· ' + g.jm + ':'); g.radky.forEach(function (r) { out.push('    ' + r); }); });
+  }
   return out.join('\n');
 }
 // ─── HLAVIČKA ČTENÍ: tažená runa + volby čtení (2026-09-23) ─────────────────────────────
@@ -376,7 +413,7 @@ async function _generateReading() {
   if (_lastGen && res && res.model) _lastGen.model = res.model;
   // F3b (2026-11-02): model dostal prompt, který složil a vylosoval SERVER — los (Ask: význam runy) a u admina i text bere appka od něj
   if (_lastGen && res && res.draws) _lastGen.draws = res.draws;
-  if (_lastGen && res && res.prompt_admin) _lastGen.prompt = res.prompt_admin;
+  if (_lastGen && res && res.prompt_admin) { _lastGen.prompt = res.prompt_admin; _lastGen.promptServer = true; }
   if (_lastGen && res && res.usage) _lastGen.usage = res.usage;   // 2026-09-29: cena čtení do reportu (costLabel)   // skutečný model (sol může spadnout na Opus) — složení v reportu
   _lastReadingId = (res && res.reading_id) || (_journal ? _journal.id : null);
   _voiceTicket = (res && res.voice) || null;   // jen neuložené čtení; uložené hlas najde podle reading_id
@@ -1489,7 +1526,7 @@ async function _generateSpreadReading(o) {
   if (_lastGen && res && res.model) _lastGen.model = res.model;
   // F3b (2026-11-02): model dostal prompt, který složil a vylosoval SERVER — los (Ask: význam runy) a u admina i text bere appka od něj
   if (_lastGen && res && res.draws) _lastGen.draws = res.draws;
-  if (_lastGen && res && res.prompt_admin) _lastGen.prompt = res.prompt_admin;
+  if (_lastGen && res && res.prompt_admin) { _lastGen.prompt = res.prompt_admin; _lastGen.promptServer = true; }
   if (_lastGen && res && res.usage) _lastGen.usage = res.usage;   // 2026-09-29: cena čtení do reportu (costLabel)
   _lastReadingId = (res && res.reading_id) || (_journalS ? _journalS.id : null);
   _voiceTicket = (res && res.voice) || null;   // jen neuložené čtení; uložené hlas najde podle reading_id
