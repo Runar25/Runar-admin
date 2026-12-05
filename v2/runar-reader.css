@@ -534,6 +534,8 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
    účaří + metriky písma); owner 2026-10-10 vytkl tentýž posun (2,3 px) u starého „+“. Otáčí se kolem středu inkoustu (odchylka 0,4 px). */
 .xp-plus{font-size:.85em;margin-left:0;flex-shrink:0;color:var(--gold);}   /* span stojí vedle textu (Cinzel ~.62em), ne v něm: .85em ≈ 1,35 × text;
    barva = barva textu vedle (všude zlatý: počet čtení, jméno životní runy, účet v panelu, karta deníku) — inherit by vzal rodiče */
+.sp-curr-toggle .xp-plus{font-size:.97em;}   /* 2026-12-05: jméno účtu v panelu má .72em, ne ~.62em → .97em = 1,35 × text. Do té doby .85em = 1,18×;
+   ㉼ to viděla jen náhodou (přihlášený „+“ nevidí návštěvník), BACKLOG „Kontrola základ produkce jednou spadla naprázdno“. */
 .guide-lbl[aria-expanded="true"]::after,.hint-tgl[aria-expanded="true"]::after,.ask-lbl[aria-expanded="true"]::after,#reader-card1-lbl[aria-expanded="true"]::after,
 [aria-expanded="true"] .xp-plus{transform:rotate(45deg);}
 [role="button"][aria-expanded]:focus-visible{outline:1px solid var(--gold);outline-offset:3px;}
