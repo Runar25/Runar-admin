@@ -157,7 +157,7 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 | 17 | volné čtení bez sféry | plan-testu.md T7 |
 | 24 | „you“ jako pozorovatel — po T4 | H46 |
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
-| 29 | **Hagalaz: útěcha, nebo tvůj popis?** Jádro 4J5 zakazuje u těžké runy útěchu. Tvůj popis Hagalazu ale končí otázkou *„Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?“* a říká, že něco přežije díky pevným kořenům. Model (sol) proto u Hagalazu píše skoro vždy (~17 z 19), co zůstane nebo co vznikne (*„room that was not there before“*), a soudci to berou jako útěchu. Kde je hranice: „co zůstalo“ jako fakt v obraze (skála stojí) = popis; slib, že to bude k dobru = útěcha? | t1/README.md, RUNAR_POPISY_RUN.md Hagalaz |
+| 29 | **Hagalaz: útěcha, nebo tvůj popis?** Jádro 4J5 zakazuje u těžké runy útěchu. Tvůj popis Hagalazu ale končí otázkou *„Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?“* a říká, že něco přežije díky pevným kořenům. Model (sol) proto u Hagalazu píše skoro vždy (~17 z 19), co zůstane nebo co vznikne (*„room that was not there before“*), a soudci to berou jako útěchu. Owner 2026-12-01 *„otestujem bez útěchy“* — v produkci od v5.26 jde modelu jen první půlka otázky (D 2026-12-01 (4)); vyhodnocení zatím není. Hranici útěcha × popis řeší i audit zákazů Runar-read (T3). | t1/README.md, RUNAR_POPISY_RUN.md Hagalaz, D 2026-12-01 (4) |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
 
 ## 9. Jak lab pracuje
