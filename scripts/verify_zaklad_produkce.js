@@ -159,7 +159,10 @@ async function main() {
     const kol = await ev("(async function(){ showAppTab('collection'); for (var i=0;i<40;i++){ if (document.querySelectorAll('.coll-cell').length) break; await new Promise(function(r){setTimeout(r,250)}); } var n=document.querySelectorAll('.coll-cell').length; showAppTab('reading'); return n; })()");
     if (kol !== 25) chyby.push('Safn rúna má ' + kol + ' run, ne 25');
     // Simulovaný přihlášený: Spá s fotkou a po startu tahu všech pět výkladů (nic se nenačítá ani neukládá)
-    await krok('přihlášený: Spá', "currentUser = { id: 'smoke-zaklad', email: 'smoke@example.invalid' }; userTier = 'rune_seeker'; showAppTab('reading'); resetReader();");
+    // 2026-12-05 (BACKLOG „Kontrola základ produkce jednou spadla naprázdno“): „+“ u jména účtu v panelu (#sp-curr-toggle) vidí jen přihlášený —
+    // návštěvníkovi ho _applyTierDesc schová. Kontrola ho tak změřila jen, když se stihla podívat před tím schováním (2026-11-14 pád 1,18×, pak
+    // zelená), a 1,18× u přihlášených byla skutečná vada. _applyTierDesc() tady = rozbalovač vidět a změřený v každém běhu.
+    await krok('přihlášený: Spá', "currentUser = { id: 'smoke-zaklad', email: 'smoke@example.invalid' }; userTier = 'rune_seeker'; showAppTab('reading'); resetReader(); _applyTierDesc();");
     await ev("startReading(); 0");
     await cekej(500);
     (await ev(ZAKLAD + '("přihlášený: tah")')).filter((c) => !/Rúnarova fotka skrytá/.test(c)).forEach((c) => chyby.push(c));   // tah přihlášeného fotku schovává záměrně (startReading)
