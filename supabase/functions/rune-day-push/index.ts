@@ -75,7 +75,10 @@ serve(async (req) => {
         try {
           const r = await fetch(o.endpoint, { method: "POST", headers: {
             "Authorization": await vapidHlavicka(o.endpoint, klic, pub, subject, tedS),
-            "TTL": "43200", "Urgency": "normal", "Content-Length": "0" } });
+            // 2026-12-05 (hlášení 5b0c7375: „upozornění dostanu jen tehdy, pokud je aplikace spuštěna v pozadí“): Urgency normal →
+            // Chrome posílá přes FCM normální prioritou a Android ji ve spánku telefonu (Doze) drží do probuzení — dorazí, až když je
+            // Chrome / appka naživu. high = zpráva telefon probudí. Jednou denně a vždy viditelné upozornění, takže high je na místě (RFC 8030 §5.3).
+            "TTL": "43200", "Urgency": "high", "Content-Length": "0" } });
           const vy = vysledekPush(r.status);
           await r.body?.cancel();
           if (vy === "ok") {
