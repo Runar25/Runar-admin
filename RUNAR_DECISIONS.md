@@ -14418,3 +14418,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Hotové dřív:** figura „X does not Y; it only Z“ povolená (2026-12-05 (8)).
 - **Nosič:** produkční znění mění CODE-tune (předáno); revizi slovních zákazů dělá CODE-read v labu auditu.
 - Affected doc(s): `docs/eval/2026-12-05-zakazy-audit/README.md` oddíl 5 — v témže commitu.
+
+## 2026-12-05 (11) — Audit zákazů jen do V4; produkční zadání v2 se nemění
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) na otázku CODE-tune *„Mají se tyhle změny promítnout do dnešního produkčního zadání (v2), každá
+  s malým ověřením a nasazením, nebo jen do V4?“*: *„jen do V4“*.
+- **Co:** rozhodnutí z 2026-12-05 (10) (útěcha × co zůstane, rada × pozorování, verdikt × pointa, výroky o runách, vlastní závěr každého
+  výkladu) se do `v2/runar-character.js` ani `v2/runar-utils.js` nepromítají; nesou se do V4 (lab CODE-read). Upřesňuje (10) „Nosič:
+  produkční znění mění CODE-tune“ — neplatí. Navazuje na 2026-12-05 (6) (v2 se do spuštění V4 neopravuje).
+- **Nosič:** žádný — rozhodnutí o rozsahu, nic se nemění v kódu.
+- Affected doc(s): žádný.
