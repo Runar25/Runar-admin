@@ -14472,3 +14472,14 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (opraveno); „þrýsta á“ 9888×, „allar fjórar“ 640×, „dómur um“ 1231×. Jak model závěr napíše, změřeno není (API ne) — ukáže čtení.
 - **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
 - Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
+
+## 2026-12-05 (15) — Upozornění na runu dne i pro iPhone a iPad (appka z plochy)
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) *„6. ok. udělej. řeknu jí to.“* na nabídku CODE-tune zapnout upozornění pro iPhone (zkouší Sigrún).
+- **Co:** `_rodPushUmi` (`v2/runar-runa-dne.js`) pouští Apple, když appka běží z plochy (standalone); v kartě Safari web push neexistuje
+  (PushManager chybí) a přepínač se dál neukáže. Server Apple službu bere od 2026-11-18 (CHECK v `push_subscriptions`, `SLUZBY`), podpis
+  VAPID nese `sub`, který Apple vyžaduje. Mění 2026-11-18 (1) „iPhone později“.
+- **Ověřeno:** `verify_web_push.js` OK (podpis, brána služeb = SQL, výběr adresátů). Doručení na iPhonu neověřeno — zkouší Sigrún
+  (iOS 16.4+, appka přidaná na plochu, v menu NOTIFICATIONS zapnout). Push bez obsahu u Applu odsud ověřit nejde.
+- **Nosič:** scripts/verify_web_push.js
+- Affected doc(s): RUNAR_BACKLOG.md (5b0c7375 — iPhone) — v témže commitu.
