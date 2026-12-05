@@ -216,3 +216,29 @@ slova označit jako podezřelá a dohledatelně):
 3. **Audity a rozbory → jen zdroj.** `docs/eval/2026-12-05-zakazy-audit/README.md` je jednorázový; každý jeho nález jde řádkem do 1 nebo 2
    a audit se pak jen odkazuje. Co v rejstříku není, neexistuje.
 4. **Stroj:** kontrola kostry spadne, když pravidlo nemá původ ani stav měření; souhrnný počet „neměřeno“ jde do denního souhrnu.
+
+## 16. Hagalaz podle postupu obrazu — chyba labu, opravená ukázka, kontrola Gemini (2026-12-05 noc)
+Owner: Gemini psal Hagalaz *„podle kostry, ne podle toho, jak se má tvořit obraz. což si nejsem jistý, jestli ty sám jsi udělal“*
+(Gemini doslova: konzultace/zdroj-gemini-hagalaz-2026-12-05.md).
+**Lab postup neudělal.** Ukázka v oddílu 15 má větu 1 *„After the storm the bank is cut away, an old hull shows in the sand, and the rock
+stands where it stood.“* — 22 slov (strop 16, postup-obraz 5.2) a vymyšlená, ač knihovna má pro S2 hotový obraz H-S2-pobrezi; věta 1 =
+hotový obraz z knihovny (kostra oddíl 5). Věta 3 navíc jen vysvětlila kořeny (V5), místo aby ukázala tření se stínem sféry.
+**Opravená ukázka podle postupu** (sféra S2, stín: *„útěcha, že všechno bylo k dobru; nebo vidět jen to, co je pryč“*):
+1. *A walk after the storm shows the shore cut back, a wreck uncovered, the rock unmoved.* — obraz z knihovny, 16 slov
+2. *After a blow, what is gone, what was hidden and what held all lie in plain view.* — kompas: síly obrazu jako lidský princip
+3. *The eye goes first to the cut bank, and the wreck, buried for years, is easy to walk past.* — třecí bod: stín „vidět jen ztrátu“, z jiné věci ve scéně (vrak)
+4. *What is falling now, and what will be left standing when the wind drops?* — ownerova otázka, otevřená
+✦ *After a storm, what held shows where the ground was solid.* — krok dál: postoj do dne, žádný slib
+Útěcha by začala slovy jako *„room that was not there before“*, *„it cleared the way“* — dávají ztrátě smysl. Neměřeno, ukázka.
+
+**Kontrola návrhu Gemini:**
+| Gemini | ověření | závěr |
+|---|---|---|
+| Příčina 17/19: model odpovídá na otázku z popisu runy | totéž zjistil CODE-tune (D 2026-12-01 (4): 15 z 19 mělo otázku v zadání) | platí |
+| 1. Čtení nemá dostávat popis runy z Kolekce | v produkci už je: čtení se sférou bez otázky runy (v5.36, D 2026-12-04 (1)), Hagalaz jen půlka otázky (v5.26), ✦ už ne z útěšného odstavce (v5.28, D 2026-12-02 (3)); kostra V4 staví čtení ze sféry, vrstev a obrazu | už platí, nic nového |
+| Věty 1–3 jako jedna souvětí popisu | kostra: 1 obraz z knihovny, 2 kompas, 3 třecí bod — Gemini je slévá, obraz knihovny doslova nepoužil | podle postupu ne |
+| S1 věta 4 „plán cesty“ | ve scéně vlny na pláži žádná cesta není — model by kulisu vymyslel (system-obrazu oddíl 8) | neplatí |
+| ✦ S1 „does not ask permission before it leaves“ | věc, která „se neptá na dovolení“ — zosobnění, z obrazu nevyplývá | slabé |
+| ✦ S3 „… not mourning the trail“ | hodnotí smutek jako chybu — u těžké runy blízko rady (4J3) | sporné (owner ji chválil) |
+| 2. Sféry jen dopad, žádné „co zůstalo“ | proti ownerovu popisu: S2 cituje *„některé možná přežily … kořeny“*, vrstva V5 „co zůstalo — kořeny, ne odměna“; S3 V6 „jinak než předtím — ne slib, že bude líp“ | neplatí — vyřadilo by ownerův kánon |
+| Uzavřít otázku 29 | hranici útěcha × popis owner nerozhodl; test v produkci od v5.26 nevyhodnocen | zůstává otevřená |
