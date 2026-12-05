@@ -2606,7 +2606,11 @@ var RP_KRIZ = {
     // 2026-10-31: osy islandsky a jako EN (dřív klíče „verdandi/skuld/urd“, u runy 3 „urd“ × EN „hidden“) — v5.21
     positions:['RÚNIN 1 (Miðja / Kjarni — nútíð):','RÚNIN 2 (Ofan / Þrá — framtíð):','RÚNIN 3 (Undir / Rót — dulið):','RÚNIN 4 (Að baki / Fortíð — fortíð):','RÚNIN 5 (Framar / Stefna — framtíð):'],
     intro:'Leitandinn dregur fimm rúnir — Áttavitinn.',
-    landing:'NIÐURLAGIÐ — síðasta setningin svarar einu: hvað er orðið sýnilegt nú þegar kraftarnir fimm sjást saman, safnaðir um miðjuna. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir", engin huggun.',
+    // 2026-12-05 (owner „1. ano, napřed kříž“, DECISIONS 2026-12-05 (14)): osobitý závěr Kříže = integrace — co střed drží pohromadě. Do té doby
+    // sdílený s Podkovou a Yggdrasilem („hvað er orðið sýnilegt…“). Znění CODE-read (docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md oddíl 4).
+    // IS: Greynir bez nálezu kromě šumu rozkazovacího „Endaðu“ (W001); „þrýsta á“ 9888×, „allar fjórar“ 640×, „sem heldur saman“ 52×, „dómur um“
+    // 1231×; uvozovky „…“ islandsky (dřív zavírací ").
+    landing:'NIÐURLAGIÐ — Endaðu á því sem miðjan heldur saman. Það er það eina sem allar fjórar í kring þrýsta á. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir“ og engin huggun. Ekki heldur dómur um líf leitandans.',
     langInstr:'',
     instructions:function(ctrName){ return [
       'Lestu allar fimm sem eitt samfellt flæði — ekki sem fimm aðskilda lestra.',
@@ -2626,7 +2630,8 @@ var RP_KRIZ = {
     seeker:'Seeker', lifeRune:'Life rune', area:'Area', seeking:'Seeking', seekJoin:' & ', question:'Question',
     positions:['RUNE 1 (Centre / Core — present):','RUNE 2 (Above / Aspiration — future):','RUNE 3 (Below / Root — hidden):','RUNE 4 (Behind / Past — past):','RUNE 5 (Ahead / Direction — future):'],
     intro:'The seeker draws five runes — the Compass.',
-    landing:'THE LANDING — the last sentence answers one thing: what has become visible now that the five forces are seen together, gathered around the centre. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added.',
+    // 2026-12-05 (owner „1. ano, napřed kříž“, DECISIONS 2026-12-05 (14)): osobitý závěr Kříže (integration, RUNAR_SPREADY „Co má uživatel cítit na konci“).
+    landing:'THE LANDING — End on what the centre holds together: the one thing the four around it all press on. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker\'s life.',
     langInstr:'',
     instructions:function(ctrName){ return [
       'Read all five as one flowing passage — not five separate readings.',
