@@ -192,7 +192,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 69. **Věta 4: různé závěry napříč čteními** (2026-12-05, O4): *„4. věta by měla umožňovat více různých závěrů, tak aby byly vysvětleny všechny
     možnosti, jak číst runu Kenaz. Ale ne v jednom čtení, to bude schované pomocí losu na další stejné čtení … samozřejmě až samotný test
     odhalí jak moc, ale myslím, že to je směr pro 4. větu.“*
-70. **Souboj dvou sil ve větě 1 — směr pro Kenaz a obraz zrnka** (2026-12-05, O5 přemýšlení nahlas, pak odpověď 14): *„určitě by to mohl být
+70. **Souboj dvou sil ve větě 1 — přemýšlení nahlas, ne směr** (2026-12-05, O5, pak odpověď 14; lab to týž den omylem zapsal do kostry
+    jako směr, owner: *„ty jsi tam zase zapsal moje poznámky jako pravidlo bez toho, aby to bylo jasně řečeno, co to znamená“*): *„určitě by to mohl být
     směr pro tento obraz, a hlavně runu. Nějaké jiné runy budou potřebovat možná něco jiného“*. Obsah O5: zrnko, které se každým krokem zdá
     větší, proti „to ještě vydržím“; když je všechno řečeno ve větě 1, je čtení uzavřené jedním pohybem.
 

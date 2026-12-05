@@ -112,3 +112,34 @@ jako čipy (G5) jsou verze Gemini → otevřená otázka 14 (čipy v Asku).
   (`RUNAR_DESIGN.md` „Citace a motta“) říká totéž o citacích: střídat, ne dávat pod sebe. Jedno použití může čtení rozšířit — řekne, čím věc
   není, a posune k tomu, čím je. Isa ji použil špatně: popření tam slouží jako útěcha u těžké runy (4J5). Návrh: 4M7 počítat jako četnost
   (kolikrát v knihovně a nikdy dvakrát na jedné obrazovce), ne jako zákaz — rozhodne owner.
+
+## 11. Oprava 2026-12-05 večer: poznámky zapsané jako pravidlo
+Owner: *„ty jsi tam zase zapsal moje poznámky jako pravidlo bez toho, aby to bylo jasně řečeno, co to znamená!!!“* Owner „13. ano“ pustil
+do kostry jen oddíly 1–3 tohoto rozboru (kruh, runa dne, vstup do single). Lab přidal sám: souboj sil u Kenazu (H70 — owner to nazval
+přemýšlením nahlas a ptal se, jestli lab rozumí principu), větu 4 a řádek ✦ — oba jako přepis ownerových vět, bez toho, co znamenají
+v systému. **Opraveno:** H70 z kostry pryč (typ přemýšlení); věta 4 přepsaná jako hypotéza k testu s významem (sada napětí na sféru, los);
+řádek ✦ přepsaný na to, co znamená (princip sféry jako zdroj runy dne i ✦, ✦ přidá směr, který v obraze není).
+**Proč to nic nechytilo:** `verify_kostra_v4.js` kontroluje tvar — že bod má typ, že platný řádek stojí na rozhodnutí nebo směru, že tam
+není dlouhá citace. Typ ownerovy věty ale zapisuje lab sám a nic nezávislého ho nekontroluje; H70 jsem označil „směr“ a stroj mi věřil.
+
+## 12. Figura „X does not Y; it only Z“ — je pro nás možnost? (owner: „zjisti to!“)
+- **Odkud zákaz:** CODE-tune 2026-11-26 v PDF Gemini viděl tutéž figuru ve všech třech ukázkách (runa-dne.md 4a); Gemini z toho udělal
+  „v celé bance se nesmí vyskytnout“ (odpověď 3) a měřítko 4M7 „žádný tik“. Owner sám k figuře žádné hodnocení neřekl (přepisy: jen vložené
+  texty Gemini).
+- **Data** (`najdi_cteni.js`, anglická čtení, regex popření + „only/simply/just/is“): produkce 5 z 277, ve verzích se solem (v5.x) 0 —
+  tik to v produkci není. V raných pokusech (Opus, srpen) až 16 z 69 — odtud dojem „tiku“.
+- **Kde ji owner bere za dobrou:** produkční citát nad čtením *„The runes do not predict your fate. They remind you of the path you already
+  walk.“* (RUNAR_DESIGN „Citace a motta“ — owner: použitelné, jen **střídat, nedávat pod sebe**) · ownerův vlastní text Kenazu v Kolekci
+  *„a light that reaches only a step ahead of you“* · Gemini Hagalaz *„… not mourning the trail“*, kterou owner pochválil jako Rúnarův hlas.
+- **Závěr:** figura je pro nás možnost. Vadou je **opakování** (tatáž stavba všude) a popření, které **utěšuje** nebo **popírá obraz** (Isa
+  *„is not failure“* = útěcha u těžké runy, 4J5). Jedno použití může čtení rozšířit: řekne, čím věc není, a posune k tomu, čím je.
+  Návrh: 4M7 měřit jako četnost (podíl v knihovně, nikdy dvakrát na jedné obrazovce), ne jako zákaz — rozhodne owner.
+
+## 13. Kontrola kostry od Gemini (konzultace/zdroj-gemini-kontrola-kostry-2026-12-05.md) — ověřeno
+1. **Zobecnit souboj sil na všechny runy:** neplatí — owner řekl „možná jen pro tento obraz a runu“ a nazval to přemýšlením; navíc stavěl
+   na řádku, který lab omylem zapsal (oddíl 11). Souboj ≠ H55: „děj mezi silami“ neříká, že děj musí zůstat nerozhodnutý.
+2. **Emoce by měla tvarovat ✦:** není rozpor, je to nový návrh. Owner řekl, že ✦ vyzní jinak, protože je **generovaná k obrazu** (O9), ne kvůli
+   emoci. Kostra oddíl 6 pouští emoci jen do věty 4 nebo věty mimo čtení — změna je na ownerovi.
+3. **4J5 a věta o mokrém dřevě:** není rozpor — jádro platí pro všechno ve V4 (oddíl 3), takže i věta mimo čtení u těžké runy útěchu nesmí.
+   Vzor mokrého dřeva je u Kenazu. Dopsat to do oddílu 6 zvlášť by zopakovalo jádro.
+4. **Uzavřít otázku 29 (Hagalaz):** Gemini píše „už jsme si vyjasnili“ — v ownerových přepisech rozhodnutí k bodu 29 není. Zůstává otevřený.
