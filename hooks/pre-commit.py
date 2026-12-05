@@ -198,7 +198,9 @@ js_css = [f for f in staged
           and f.endswith(('.js', '.css'))
           and 'sw.js' not in f]
 
-if not js_css:
+# 2026-12-05 (CODE-tune): commit JEN se sw.js (ruční bump, CLAUDE.md §4) dřív skončil tady — runar-verze.js zůstal na staré verzi
+# a rozpor našla až smoke ㊼ v pre-push (5ec7927). Se staged sw.js se jde dál do větve „sw.js already staged“, která verzi srovná.
+if not js_css and not any(f.endswith('sw.js') for f in staged):
     sys.exit(0)  # Žádné JS/CSS změny → OK
 
 # ── Verze běžícího kódu (CODE-tune 2026-10-11, DECISIONS 2026-10-11 (68)): v2/runar-verze.js nese TUTÉŽ verzi jako sw.js ──────────
