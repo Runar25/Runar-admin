@@ -14299,7 +14299,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-12-05 (4) — V4: kruh runa dne → single téže sféry → myšlenka ✦; ✦ je to, co si člověk odnese
 
-- **Rozhodl:** owner 2026-12-05 — sdílená konverzace s Gemini (doslova `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-kruh-2026-12-05.md`):
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) — sdílená konverzace s Gemini (doslova `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-kruh-2026-12-05.md`):
   *„myšlenka … by měla mít největší váhu na konec, a pokud je myšlenka silná, tak přebije i ne moc dobré čtení runy“* · *„destilát by měl
   vycházet ze sfér, jelikož chci mít možnost pro uživatele udělat si denní runy zdarma“*; odpovědi labu v session CODE-read: délka runy dne
   *„10-16“*, ✦ *„má to být spojka u denní runy přes sféry k single čtení“*, po prokliku *„znova ta sféra a hned čtení té sféry“*.
