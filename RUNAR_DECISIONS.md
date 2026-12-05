@@ -14421,8 +14421,8 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 
 ## 2026-12-05 (11) — Audit zákazů jen do V4; produkční zadání v2 se nemění
 
-- **Rozhodl:** owner 2026-12-05 (rozhodnutí) na otázku CODE-tune *„Mají se tyhle změny promítnout do dnešního produkčního zadání (v2), každá
-  s malým ověřením a nasazením, nebo jen do V4?“*: *„jen do V4“*.
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) *„jen do V4“* — odpověď na otázku CODE-tune, zda změny z (10) promítnout do produkčního
+  zadání v2 (každou s malým ověřením a nasazením), nebo jen do V4.
 - **Co:** rozhodnutí z 2026-12-05 (10) (útěcha × co zůstane, rada × pozorování, verdikt × pointa, výroky o runách, vlastní závěr každého
   výkladu) se do `v2/runar-character.js` ani `v2/runar-utils.js` nepromítají; nesou se do V4 (lab CODE-read). Upřesňuje (10) „Nosič:
   produkční znění mění CODE-tune“ — neplatí. Navazuje na 2026-12-05 (6) (v2 se do spuštění V4 neopravuje).
