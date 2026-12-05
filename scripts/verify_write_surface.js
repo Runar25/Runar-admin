@@ -157,4 +157,31 @@ TABLE = 'push_subscriptions';
 GRANT_SQL = 'sql/2026-11-18_push_odbery.sql';
 PRIVILEGED = ['created_at', 'last_sent'];
 celkem += zkontroluj();
+// 2026-12-05 (BACKLOG „credit_ledger.actor je vždy postgres“, owner „opravit“): uvnitř SECURITY DEFINER je current_user vždy vlastník
+// funkce (postgres), takže autor zápisu z něj nejde poznat — kniha pohybů kreditů tak měla 150/150 „postgres“. Opraveno
+// sql/2026-12-05_credit_ledger_actor.sql (role z JWT: auth.role(), bez JWT session_user). Kontrola: POSLEDNÍ definice každé funkce
+// v datovaných migracích (pořadí podle jména souboru = datum) s „security definer“ nesmí current_user číst (komentáře se nepočítají).
+// Hranice: vidí repo, ne DB — živý stav ověří dotaz na pg_proc (prosecdef + pg_get_functiondef ilike '%current_user%'), 2026-12-05 prázdný.
+{
+  const posledni = {};
+  fs.readdirSync(R + 'sql').filter((f) => /^\d{4}-\d{2}-\d{2}_.*\.sql$/.test(f)).sort().forEach((f) => {
+    const t = fs.readFileSync(R + 'sql/' + f, 'utf8');
+    const re = /create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?(\w+)\s*\(([\s\S]*?)\$\$([\s\S]*?)\$\$/gi;
+    let m;
+    while ((m = re.exec(t))) posledni[m[1].toLowerCase()] = { soubor: f, definer: /security\s+definer/i.test(m[2]), telo: m[3] };
+    // pořadí v souboru: create i alter platí v tom pořadí, v jakém v migraci stojí (alter ... security invoker = 2026-11-02 brána životní runy)
+    const ra = /alter\s+function\s+(?:public\.)?(\w+)\s*\([^)]*\)\s+security\s+(invoker|definer)/gi;
+    while ((m = ra.exec(t))) { const k = m[1].toLowerCase(); if (posledni[k]) posledni[k] = Object.assign({}, posledni[k], { definer: m[2].toLowerCase() === 'definer', soubor: f }); }
+  });
+  let spatne = 0;
+  for (const [jm, d] of Object.entries(posledni)) {
+    const bezKomentaru = d.telo.replace(/--[^\n]*/g, '');
+    if (d.definer && /\bcurrent_user\b/i.test(bezKomentaru)) {
+      spatne++;
+      console.log('FAIL  ' + jm + '() v sql/' + d.soubor + ': SECURITY DEFINER čte current_user — uvnitř je to vždy vlastník (postgres), ne kdo volal; použij auth.role() / session_user');
+    }
+  }
+  if (!spatne) console.log('OK    SECURITY DEFINER funkce (' + Object.values(posledni).filter((d) => d.definer).length + ', poslední definice v sql/) nečtou current_user');
+  celkem += spatne;
+}
 process.exit(celkem ? 1 : 0);
