@@ -124,7 +124,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 //    Bump kvůli registru ㉜ (nová instrukční plocha). DECISIONS 2026-11-15 (1).
 // v5.24 (2026-11-19): THE IMAGE — držet se toho, co obraz ukazuje, nic navíc bez funkce; úhel [3] „stays fixed“ mimo los;
 //    obraz Dagaz chlév → horská chata (owner nad čtením 49697887, hlášení 852ccc73). DECISIONS 2026-11-19 (1).
-const RUNAR_PROMPT_VERSION = 'v5.39-kenaz-sentence-plan';   // 2026-12-04: Kenaz sféry A–H, věty 1–4 ze zdrojů sféry (jen EN, test)
+// v5.39 (2026-12-04): Kenaz sféry A–H, věty 1–4 ze zdrojů sféry (jen EN, test). DECISIONS 2026-12-04 (3).
+const RUNAR_PROMPT_VERSION = 'v5.40-fehu-glass';   // 2026-12-05: Fehu — mléko ve sklenici po okraj místo vědra, kráva prodaná na podzim pryč
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -4345,7 +4346,9 @@ var RUNE_IMAGES = [
   // jen první půlka, „nezapomeň krmit“ nese věta sama. Brána s popisy k7 3/3, Greynir čisté.
   ['Fehu','any','Því meira sem er tekið upp af rabarbaranum, því meira kemur upp aftur.','The more rhubarb is pulled, the more comes up again.','auður','wealth','P'],
   ['Fehu','any','Súrdeigsgrunnurinn lifir svo lengi sem hann fær næringu.','The sourdough starter lives as long as it is fed.','auður','wealth','D'],
-  ['Fehu','any','Mjólkin flóir yfir barminn á fötunni.','The milk spills over the brim of the pail.','velmegun','material prosperity','P'],
+  // 2026-12-05 owner: „mléko po okraj může být klidně mléko, ale ve sklenici“ (do té doby vědro, odmítnuté 2026-11-03 jako 19. století).
+  // IS: Greynir bez nálezu; „fyllir glasið af“ 6×, „glas af mjólk“ 125×, „upp að barmi“ 6× (Risamálheild). „Þú hellir…“ Greynir četl jako jeskyni.
+  ['Fehu','any','Þú fyllir glasið af mjólk alveg upp að barmi.','You fill the glass with milk right up to the brim.','velmegun','material prosperity','P'],
   ['Uruz','bright','Nautið rífur sig upp úr mýrinni og heldur áfram.','The bull tears itself up out of the bog and keeps going.','frumkraftur','raw power','P', '', '', 'postava'],
   ['Gebo','cold','Ókunnugur hjálpar þér að ýta bílnum úr skaflinum og veifar bara þegar hann fer.','A stranger helps push your car out of the drift and only waves as he leaves.','gjöf','gift','P'],
   ['Perth','any','Teningurinn liggur enn í bikarnum og enginn hefur kastað.','The die still lies in the cup and no one has thrown.','tilviljun','chance','D'],
@@ -4462,7 +4465,6 @@ var RUNE_IMAGES = [
   // (3 slepí soudci, docs/eval/2026-09-26-obrazy/) každý 3/3. Neprošly: kajka na hnízdě (Algiz → Berkana 3/3), tölt (Raidho → Ehwaz 3/3).
   // IS vymyšleno islandsky, korpus + is-grammar-qa čisté („sérðu“ nerozparsováno → „sérð þú“).
   ['Fehu', 'any', 'Aflinn er seldur á bryggjunni, og um kvöldið eru peningarnir orðnir að nýjum netum.', 'The catch is sold at the harbour, and by evening the money has become new nets.', 'velmegun', 'material prosperity', 'P', '', '', '', 'c'],   // 2026-09-30: viz vlna výš
-  ['Fehu', 'any', 'Kýrin er seld um haustið, og það sem fékkst fyrir hana dugar heimilinu út veturinn.', 'The cow is sold in the autumn, and what she fetched carries the household through the winter.', 'búfé', 'cattle', 'P', '', '', '', 'cf'],
   ['Algiz', 'any', 'Úti á heiðinni brestur í kvisti, og þú stendur kyrr til að hlusta.', 'Out on the heath a twig snaps, and you stand still to listen.', 'vernd', 'protection', 'P'],   // 2026-11-14: osoba navíc pryč (KUKY: „osoba si musí zasloužit být v obraze“), brána k8 3/3, DECISIONS 2026-11-14 (6)
   ['Algiz', 'bright', 'Af hólnum sérð þú hryðjuna koma inn fjörðinn löngu áður en hún nær túninu.', 'From the knoll you see the squall coming up the fjord long before it reaches the hayfield.', 'vernd', 'protection', 'E'],
   // 2026-11-14 (KUKY „3. tak to udělej“, nález CODE-read 2026-11-03): dva obrazy Othily tvrdily čtenářovu minulost (kde vyrůstal)
