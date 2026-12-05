@@ -14355,3 +14355,20 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   ikony umí jen nativní appky.
 - **Nosič:** scripts/verify_sw_shell.js (ikony v precache)
 - Affected doc(s): RUNAR_BACKLOG.md (Ikona appky, Ask 9ae64c17 — v témže commitu), v2/assets/README.md.
+
+## 2026-12-05 (8) — V4: souboj sil je směr ověřovaný u každé sféry; figura „X does not Y; it only Z“ povolená
+
+- **Rozhodl:** owner 2026-12-05 večer (směr + pokyn) v session CODE-read: *„pokud jsme se s Gemini dohodli na tom, že by to měl být souboj
+  sil, tak to tak je. ty máš snad ověřit, jestli to tak je ve skutečnosti!!! každá runa je jiná … pokud to nemůžeš hned ověřit, tak uděláš
+  maximum pro to, abychom to zapsali tak, že se na to nezapomene“*; (rozhodnutí) k figuře popření *„takže to povolujeme“*.
+- **Co:** opravuje (5) — souboj sil je směr (kostra H71), ne jen přemýšlení. Ověřen na 13 sférách: tah proti (stín) má každá, přímo v obraze
+  jde souboj ukázat jen u 3 (Isa S2, Raidho S1, Kenaz zrnko), u 4 jedna síla vyhraje vždy, u 6 je sféra stav nebo odhalení; sporné 4 se
+  vyzkouší. Každá sféra v `knihovna/sfery-vrstvy.json` nese zápis `souboj` (A/B/C + proč). Věta 4: základ aspoň jedno napětí na sféru (H72).
+  Emoce u věty 4 a ✦ až po čtení bez emocí (H73). Figura „X does not Y; it only Z“ není zakázaná, vadí opakování a útěcha (H74); audit všech
+  zákazů dostala Runar-read, místa, kde se počítá a nikdo to nečte, Runar-tune.
+- **Ověřeno:** slepý soudce + lab (shoda 9/13), `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 14; figura: `najdi_cteni.js` — produkce
+  5/277 EN, v5.x 0 (oddíl 12). Hranice: jeden soudce, třídění popisů sfér, ne čtení.
+- **Nosič:** `scripts/verify_obrazy_navrh.js` (sféra bez `souboj` neprojde; útoky „sféra bez ověřeného souboje“, „souboj bez důvodu“) +
+  `scripts/verify_kostra_v4.js` (H71–H74).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `kostra-v4-zdroje.json`, `kruh-rozbor.md`,
+  `system-obrazu.md`, `knihovna/sfery-vrstvy.json`.
