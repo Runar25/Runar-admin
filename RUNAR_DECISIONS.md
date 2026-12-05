@@ -14280,3 +14280,19 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (doručení na telefon odsud neměřím) — rozhodne další ráno na ownerově Androidu se zavřenou appkou.
 - **Nosič:** scripts/verify_zaklad_produkce.js (㉼), scripts/verify_write_surface.js (⑩ DEFINER × current_user)
 - Affected doc(s): RUNAR_BACKLOG.md (položky Fehu, composition, upozornění, kniha, ㉼ — v témže commitu).
+
+## 2026-12-05 (3) — READING COMPOSITION: celé zadání doslova, seřazené podle věty, kterou řádek řídí
+
+- **Rozhodl:** owner 2026-12-05 09:39 (pokyn) v session CODE-read: *„v reportech potřebuju vidět, co přesně jde do čtení, tak abych mohl vidět,
+  proč to asi zní tak, jak to zní“* (ověřeno `najdi_v_konverzacich.js`); návrh rozdělení po větách předala CODE-read, zapojil CODE-tune.
+- **Co:** pod štítky složení oddíl *„WHAT THE MODEL WAS TOLD — word for word, by the sentence each line steers“*: runa a focus · věta 1
+  (úhel, obraz) · věta 2 (esence / zdroj sféry) · věta 3 (zdroj sféry / oblast) · věta 4 (konec: tvar z losu, věta sféry, napětí) · jméno ·
+  ✦ · zbytek zadání v pořadí. Řádky se berou ze serverového zadání (`prompt_admin`), neskládají se z dat; každý řádek právě jednou.
+  Neodešle-li server zadání, výpis to napíše („browser prompt — the server draws its own“). Kód `_zadaniPoVetach` (`v2/runar-reading.js`)
+  odešel v commitu 1f6da61 spolu s opravou DECISIONS (1) — commit_vlastni vzal obě změny souboru naráz.
+- **Ověřeno:** 25 zadání serverovou cestou — Fehu bez sféry 6 × EN/IS, Kenaz se sférou S1–S3 × EN/IS, plán vět A, B, D, E, G, Norny
+  EN/IS: každý řádek zadání ve výpisu právě 1×, obraz ve větě 1, u plánu zdroj ve větě 2 a napětí ve větě 4, u sféry její věta konce ve
+  větě 4. Test zároveň odhalil, že připíchnutí vypnutého obrazu (pochodeň, výheň, skica) tiše padne na jiný obraz — kontrola sféry to chytila.
+  Hranice: spready věty 1–4 nemají, u nich stojí skoro vše ve „zbytku“.
+- **Nosič:** žádný — je to výpis pro admina, ne pravidlo; jednorázové ověření výš (test mimo repo, scratchpad session).
+- Affected doc(s): žádný — výpis vlastní kód.
