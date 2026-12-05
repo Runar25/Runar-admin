@@ -181,6 +181,11 @@ PRIPADY = [
   "runeSvg(r, { frame: true, cls: 'badge-stone' }) + ' ' + escapeHtml(jm)", "escapeHtml(k)"),
  ('chyti', 'verify_tier_features.js', 'v2/runar-config.js', 'replace', 'if (v !== null && v !== undefined) out.push(', 'out.push('),
  ('chyti', 'verify_new_duplicates.js', 'RUNAR_PRIVACY.md', 'append', '', '\n**Bydlí v jiném docu → odkaz, ne převyprávění.**\n'),
+ # 2026-12-05: ℹ → brána. Opis kapacity tieru v docu musí shodit ⑰; inbox: handoffy z 2026-10-18 bez položky BACKLOGu, která je drží;
+ # aspekt↔klíč: neověřený pár víc významů (dřív „zkontroluj okem“).
+ ('chyti', 'verify_doc_values.js', 'RUNAR_PRIVACY.md', 'append', '', '\nStandard má 50 čtení měsíčně.\n'),
+ ('chyti', 'verify_inbox_freshness.js', 'RUNAR_BACKLOG.md', 'regex', r'docs/inbox/rune-cards/generator', 'docs/jinde/generator'),
+ ('chyti', 'verify_image_aspect_key.js', 'scripts/verify_image_aspect_key.js', 'replace', "'Fehu|wealth|auður', ", ''),
  ('chyti', 'verify_fresh_dates.js', 'RUNAR_DECISIONS.md', 'append', '', '\n## 2026-10-01 (99) — podstrčený záznam se starým datem\n\n- test\n'),
  # 2026-10-15 (CODE-read): pevná revize a4cc4b6 místo HEAD~40 — když posledních 40 commitů sw.js neměnilo (samé docs/skripty), byla
  # podstrčená verze stejná jako HEAD a útok padal na „podstrčení se neprojevilo“. Verze jsou monotónní, a4cc4b6 se od HEAD liší napořád.
@@ -482,7 +487,6 @@ PRIPADY = [
 # a kontrola přidaná bez útoku by prošla tiše. Teď: kontrola ve smoke.py, která není v PRIPADY ani tady → FAIL.
 BEZ_UTOKU = {
     'verify_open_reports.js': 'čte hlášení z produkční DB — podstrčit by šlo jen zápisem do DB',
-    'verify_inbox_freshness.js': 'stáří z historie gitu — podstrčit by šlo jen commitem se zfalšovaným datem',
     'verify_prelaunch_open.js': 'jen vypisuje, nikdy nepadá',
     'verify_zaklad_produkce.js': 'chybu si podstrčí sama v každém běhu (samotest: skryté Norny, fotka, chyba JS)',
     'verify_liferune_states.js': 'chybu si podstrčí sama v každém běhu',

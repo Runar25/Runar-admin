@@ -29,7 +29,7 @@ Celek pro všechna čtení → „Co má čtení v člověku vyvolat“ (`RUNAR_
 didakticky). Od v4.14 mají dosednutí (`landing` v packu) **všechny čtyři spready** — sdílená
 formule „co se stalo viditelným…", liší se jen strukturální část (pohyb v čase · síly kolem
 středu · celý oblouk · celý obraz naráz); single drží otázkový los (v4.11). Zda se čtyři
-pocity skutečně dělí, měří oblouk (`scripts/oblouk.py`). → RUNAR_DECISIONS.md 2026-08-23.
+pocity skutečně dělí, se zatím neměří (měřicí skript oblouku nikdo nepouštěl, smazán 2026-12-05; výklady čekají na V4). → RUNAR_DECISIONS.md 2026-08-23.
 
 ### Vztahy mezi taženými runami (KUKY 2026-08-24, syntéza owner+GPT+měření)
 - **Vztah = charakter setkání v obraze** — soulad · tření · mlčení jsou NÁLEZY čtení,

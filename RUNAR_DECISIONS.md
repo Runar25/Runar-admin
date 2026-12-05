@@ -14372,3 +14372,24 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   `scripts/verify_kostra_v4.js` (H71–H74).
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `kostra-v4-zdroje.json`, `kruh-rozbor.md`,
   `system-obrazu.md`, `knihovna/sfery-vrstvy.json`.
+
+## 2026-12-05 (9) — Počítání, které nikoho nezastaví: buď brána, nebo pryč; monitor ozvěn vypnutý do V4
+
+- **Rozhodl:** owner 2026-12-05 (pokyn) v session V4 *„můžeme počítat četnost, ale k čemu nám to bude, pokud to bude jen někde ležet jako
+  počítání, na které si nikdo nevzpomene? kolik takových míst … máme? ať to najde code tune“*; na přehled CODE-tune a otázky „Mám to takhle
+  předělat …?“ a „Má ti monitor ozvěn hlásit opisování obrazu …, nebo ho do spuštění V4 vypnout?“: *„1. ano, ale nevím, k čemu pomůže, že to
+  dostanu do denního hlášení. jestli je to problém, tak se má řešit. 2. vypnout do spuštění V4“*.
+- **Co:** varování nejde do e-mailu ani do souboru — zastaví práci, dokud se problém nevyřeší, nebo zmizí. (1) Inbox ㉓: soubor po lhůtě
+  bez otevřené položky BACKLOGu, která ho drží, zastaví push (dřív jen ⚠; dva handoffy 46 dní). (2) Doc hodnoty ⑰: opis kapacity 50/75
+  = FAIL (dřív ℹ; PRICING odkazuje na config, číslo z měření stromu nese `doc-values:ok`). (3) Druhá kopie tvrzení ㉘: i starší opakování
+  = FAIL (dvě dnešní byly popisky, ne fakta — odtučněny). (4) Aspekt↔klíč: „zkontroluj okem“ → seznam ověřených párů, nový neověřený =
+  FAIL; Uruz EN 3 × IS 2 je vědomé rozhodnutí 2026-10-20 (5), ne dluh. (5) Plýtvání: každé varování je závazek, který drží Stop-hook,
+  dokud session nenapíše, co udělala (`nacti_cteni.js --plytvani-vyreseno`); varování o starém snímku kreditů hlasu bylo planý poplach
+  (snímek vzniká s hlasem, nejvýš 1× za 24 h) — teď jen, když hlas běžel déle po snímku a nový nevznikl. (6) Monitor ozvěn se při
+  načítání hlášení nepouští (`MONITOR_OZVEN` v `scripts/nacti_cteni.js`) — zapnout, až poběží V4; od 2026-11-03 čtyřikrát „Upozornit
+  ownera“ bez následku. (7) Smazány skripty, které nikdo nepouštěl: `measure_sameness.js`, `oblouk.py` (RUNAR_SPREADY a komentář v kódu
+  opraveny). Měřítka V4 4M1–4M7 nespouští žádný stroj — návrh prahů předán V4 (kostra-v4.md oddíl 8, otevřené 41).
+- **Hranice:** vědomé výjimky s koncem zůstávají jako výpis: 25 obrazů se sférou do vyhodnocení P22, dluh délky docs (má lhůtu 30 dní,
+  pak zastaví). Pravidelné souhrny (ops-watch e-mail) se neměnily.
+- **Nosič:** scripts/verify_inbox_freshness.js, scripts/verify_doc_values.js, scripts/verify_new_duplicates.js, scripts/verify_image_aspect_key.js, scripts/nacti_cteni.js
+- Affected doc(s): RUNAR_SPREADY.md (oblouk), RUNAR_PRICING.md (kapacity odkazem), RUNAR_TREE.md, RUNAR_EVAL_LOG.md (odtučněné popisky) — v témže commitu.

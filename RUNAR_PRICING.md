@@ -144,7 +144,7 @@ opus-4-8 in 1889 / out 96 · sonnet-5 in 1889 / out **560** (thinking blow-up, ~
 - Purpose: entry point, credit buyer, gift card recipient
 
 ### Standard (~$28/month)
-- 50 reading-units/month limit
+- monthly reading-unit limit: `TIERS.standard.monthly_readings` (`v2/runar-config.js`)
 - All spreads including Yggdrasil, any time (winter solstice = more strength in the tree — intention, not built yet; `RUNAR_TREE.md`)
 - Full Tree of Life. **Founding Norns are free, once** (ritual — DECISIONS 2026-07-19, it replaced 2026-07-18 „not free“); the proxy
   enforces it by `mode` (`isRitual`, once per `tree_founded_at`), for every signed-in user.
@@ -154,7 +154,7 @@ opus-4-8 in 1889 / out 96 · sonnet-5 in 1889 / out **560** (thinking blow-up, ~
 - Purpose: main product, target for all funnels
 
 ### Premium (~$40/month)  <!-- ~$40 = TIERS.premium.price_isk_month / kurz níž -->
-- 75 reading-units/month limit
+- monthly reading-unit limit: `TIERS.premium.monthly_readings` (`v2/runar-config.js`)
 - Everything in Standard
 - Životní runa a rozbor jména: stejné jako u všech, zdarma a jednou. „Hlubší premium čtení (2000 tokenů)“ kód nikdy nedělal — tentýž
   prompt, jen vyšší strop, který se nedotkl; zrušeno 2026-10-11 (DECISIONS 2026-10-11 (22)).

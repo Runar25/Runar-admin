@@ -509,7 +509,7 @@ vystihnout… čtení dostává hodně omezení a mantinelů… pravdu znáš sp
 2026-10-02 (1), prompt s `READ_ENGINE` daného modelu; Kenaz už s „burns over the workbench" (v4.85). `docs/eval/2026-10-02-oblast-od-prvni-vety/`
 (`test_b_modely.js`, `test_b_opus5.json`, `test_b_sol6.json`).
 
-**Výsledek (1 čtení na větev a runu):**
+Výsledek (1 čtení na větev a runu):
 - **B (jen řádek oblasti):** Opus oblast do scény vtáhne a obraz si nechá — Kenaz *„The house is dark and quiet, the others asleep upstairs,
   and in the back room a single lamp burns over the workbench."* sol 6 jen přidá *„At home, among your family"* (jako 6.1).
 - **B2 (jádro bez místa):** na všech třech modelech obecná scéna; u Fehu se kráva vrátí z aspektu *cattle* (sol 6 *„At the fence, a cow
