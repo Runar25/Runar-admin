@@ -31,5 +31,14 @@ kde patří k typu spreadu (dnes žádný ze tří ji nemá).
 Owner: spready jedou na v2, dokud se nevyladí pro V4 → změna závěrů by šla do v2 (CODE-tune), ale jen po ownerově ano ke znění. Pořadí
 podle ownerova odhadu zájmu: Norny a Kříž napřed, Horseshoe a Yggdrasil potom. Islandská znění se napíšou islandsky až po ano.
 
+## 4. Kříž — owner 2026-12-05 „1. ano, napřed Kříž“ → předáno CODE-tune do v2
+- **EN:** *THE LANDING — End on what the centre holds together: the one thing the four around it all press on. Say it in the words of the
+  image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker's life.*
+- **IS:** *NIÐURLAGIÐ — Endaðu á því sem miðjan heldur saman. Það er það eina sem allar fjórar í kring þrýsta á. Segðu það með orðum myndarinnar.
+  Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir“ og engin huggun. Ekki heldur dómur um líf leitandans.* — Greynir OK (W001 u
+  „Endaðu“ = známý šum rozkazovacího tvaru; „Endaðu á …“ už stojí v produkčních koncích ENDING_*_IS), korpus „heldur saman“ 313,
+  „þrýsta á“ 9888, „allar fjórar“ 640, „það eina sem“ 57006, „dómur um“ 1231.
+- Horseshoe a Yggdrasil potom.
+
 ## Hranice
 Návrh, neměřený; ukázkové věty napsal CODE-read, ne model.
