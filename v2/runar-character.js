@@ -2816,7 +2816,10 @@ var RP_HORSESHOE = {
     seeker:'Leitandi', lifeRune:'Lífsrún', area:'Svið', seeking:'Leitin', seekJoin:' og ', question:'Spurning', langInstr:'',
     positions:['RÚNIN 1 — Fortíð (hvað hefur mótað, í fortíð myndarinnar sjálfrar):','RÚNIN 2 — Nútíð (hvað ríkir nú):','RÚNIN 3 — Dulið / Nánasta framtíð (hvað er að koma upp):','RÚNIN 4 — Hindranir (hvað þyngir róðurinn eða hindrar):','RÚNIN 5 — Ytri kraftar (hvað kemur að utan):','RÚNIN 6 — Innri staða (hvað er inni í þér):','RÚNIN 7 — Niðurstaða (hvert þetta stefnir):'],
     intro:'Leitandinn dregur sjö rúnir — Skeifan.',
-    landing:'NIÐURLAGIÐ — Síðasta setningin svarar einu — hvað sést nú um það hvert þetta allt stefnir, öll leiðin en ekki aðeins síðasta rúnin. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir", engin huggun.',
+    // 2026-12-06 (owner „1. ano“ k „pustit se teď do závěru Podkovy?“, DECISIONS 2026-12-06 (3)): osobitý závěr Podkovy = direction — kam se
+    // celý oblouk naklání, pohyb, ne cíl. Znění CODE-read (zavery-spreadu.md oddíl 6). IS: Greynir bez nálezu kromě šumu „Endaðu“ (W001);
+    // „hvert þetta stefnir“ 108×, „enn í gangi“ 4119×, „ekki áfangastaður“ 83×, „öll leiðin“ 66×.
+    landing:'NIÐURLAGIÐ — Endaðu á því hvert þetta stefnir, öll leiðin en ekki aðeins síðasta rúnin. Það er hreyfing sem er enn í gangi í myndinni, ekki áfangastaður. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir“ og engin huggun. Ekki heldur dómur um líf leitandans.',
     beats:[
       'Lestu allar sjö sem eina samfellda frásögn — ekki sem sjö aðskilda lestra.',
       'Rúnin 7 (Niðurstaða) er ekki spá — sjáðu hana sem stefnu ef þráðurinn heldur áfram.',
@@ -2831,7 +2834,8 @@ var RP_HORSESHOE = {
     seeker:'Seeker', lifeRune:'Life rune', area:'Area', seeking:'Seeking', seekJoin:' & ', question:'Question', langInstr:'',
     positions:['RUNE 1 — Past (what has shaped this, spoken in the image’s own past):','RUNE 2 — Present (what is active now):','RUNE 3 — Hidden / Near future (what is emerging):','RUNE 4 — Challenges (what weighs or blocks):','RUNE 5 — Outside forces (what acts from beyond):','RUNE 6 — Inner state (what lives inside):','RUNE 7 — Outcome (where this is heading):'],
     intro:'The seeker draws seven runes — the Horseshoe.',
-    landing:'THE LANDING — the last sentence answers one thing: what has become visible about where the whole movement is tending — the whole arc, not the last rune alone. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added.',
+    // 2026-12-06: osobitý závěr Podkovy (direction, RUNAR_SPREADY „Co má uživatel cítit na konci“).
+    landing:'THE LANDING — End on the way the whole arc leans, not the last rune alone: a movement still under way in the image, not a place it must arrive. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker\'s life.',
     beats:[
       'Read all seven as one continuous passage — not seven separate readings.',
       'Rune 7 (Outcome) is not prophecy — it is where this energy leads if nothing changes.',

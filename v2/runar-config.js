@@ -109,7 +109,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.39 (2026-12-04): Kenaz sféry A–H, věty 1–4 ze zdrojů sféry (jen EN, test). DECISIONS 2026-12-04 (3).
 // v5.40 (2026-12-05): Fehu — mléko ve sklenici po okraj místo vědra, kráva prodaná na podzim pryč.
 // v5.41 (2026-12-05): Kříž — osobitý závěr: co střed drží pohromadě (EN + IS).
-const RUNAR_PROMPT_VERSION = 'v5.42-yggdrasil-landing';   // 2026-12-06: Yggdrasil — osobitý závěr: co ukáže jen celek (EN + IS)
+// v5.42 (2026-12-06): Yggdrasil — osobitý závěr: co ukáže jen celek (EN + IS).
+const RUNAR_PROMPT_VERSION = 'v5.43-horseshoe-landing';   // 2026-12-06: Horseshoe — osobitý závěr: kam se celý oblouk naklání (EN + IS)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
