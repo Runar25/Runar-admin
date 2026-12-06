@@ -14591,3 +14591,15 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Nález při ověření: menu vyšší než obrazovka se neposouvalo a pata zůstala pod okrajem → menu se posouvá.
 - **Nosič:** žádný — vzhled jedné položky drží `v2/runar-reader.css` (`#sp-pata`).
 - Affected doc(s): žádný (vzhled vlastní CSS).
+
+## 2026-12-06 (8) — V4: runa dne není obraz, ale věta jako myšlenka ✦ z napětí sféry; zkouší se na Kenazu
+
+- **Rozhodl:** owner 2026-12-06 (rozhodnutí) *„denní runa by neměla být obraz. je to podobné jako myšlenka, ale navázané na sféry, třeba jejich napětí …
+  je to kruh, který je potřeba držet“* · (směr) *„myšlenka nemá být převyprávění obrazu, ale jeho hlubší verze“* · (směr) *„máme Kenaz, na
+  kterém všechno teď zkoušíme“*.
+- **Co:** mění 2026-11-26 (7) („obraz i význam v jedné větě“) — neplatí; délka 10–16 slov, třetí osoba, knihovna bez modelu a vazba na sféru
+  (2026-12-05 (4)) platí dál. Lidská situace (jak lidé reagují) není obraz a větu 1 nenahradí. Návrh 25 vět z 2026-12-05 je psaný podle
+  starého pravidla, zůstává jen jako podklad. Pole „tichý předpoklad“ se nezavádí: jeho práci dělá napětí sféry.
+- **Nosič:** kostra V4 oddíly 1, 2, 4 a 5 (H77–H80); k ownerově zprávě o runě dne, ✦, sféře nebo obrazu vypíše `hooks/claude/runar-oznameni.py`
+  živé řádky kostry (testy `scripts/verify_hooky_claude.py`).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 11 — týž den.
