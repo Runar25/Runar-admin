@@ -141,3 +141,31 @@ ani kostru, takže tři z jeho čtyř oprav míří proti ownerovým vlastním s
 **Owner 2026-12-06 k oddílu 9:** Wunjo zůstává celé (*„mně se to líbí … vyvolá to v něm otázku, na kterou si může krásně sám najít odpověď …
 má tahle věta ve skutečnosti více variant, jak ji chápat. takže dokonalé“* — zapsáno v knihovna/pochvalene-obrazy.json; owner citoval „summer“,
 věta má „summit“ — ověřit). Jera *„back in June“* smí — čas mezi pletím a sklizní runu nese (výjimka RUNAR_DESIGN „Délka a tvar obrazu“ 3).
+
+## 10. Proč Wunjo funguje — rozbor labu (2026-12-06), aby se to neztratilo
+Věta: *„Halfway up, they share the coffee and laugh; joy does not wait for the summit.“* Owner: *„vyvolá to v něm otázku, na kterou si může
+krásně sám najít odpověď, jelikož si ji bude hledat v sobě na základě vlastních zkušeností … má tahle věta ve skutečnosti více variant, jak
+ji chápat“*; owner o tom: *„je to core našeho Rúnara. jeho sdělení“*.
+**Co v ní je (lab):**
+1. **Obraz, který zná skoro každý** — přestávka na výšlapu, káva, smích (vzor prostředí výšlap + malá sdílená chvíle). Nese čtyři kusy
+   ownerova popisu Wunja naráz: *„radost, která se může sdílet“* (share), *„smích u stolu“* (laugh), *„uprostřed cesty“* (halfway up),
+   *„nemusí být odměnou za to, že je všechno hotové“* (does not wait for the summit).
+2. **Pravda o světě, ne o čtenáři.** Druhá půlka říká něco o radosti, ne o člověku (4J2), a nic mu neradí (4J3). Přesto se ho dotkne,
+   protože **popírá přesvědčení, které možná nosí** — že radost přijde až po cíli. Ten střet si člověk musí vyřešit v sobě: *„a já?“*.
+   Tím se čtení děje v něm, ne na obrazovce — zrcadlo, ne orákulum.
+3. **Víc pravdivých čtení najednou:** radost je k mání už teď · radost není odměna za výkon · radost nepočká — kdo ji odkládá na vrchol,
+   mine ji. Každé sedí na Wunjo a každý člověk si vezme to, které se ho týká.
+4. **Abstraktní půlka stojí na slově z obrazu** (*summit* ← *halfway up*), takže myšlenka nevisí ve vzduchu (stopa hmoty).
+5. **Figura popření tu pracuje správně** (H74): „does not wait“ nepopírá obraz, popírá běžný předpoklad čtenáře.
+6. **„Does not wait“ dává radosti vlastní vůli** — ona nečeká na nás; to je to svěží místo věty.
+**Zkouška, kterou z toho lab čte (návrh, owner nepotvrdil):** (a) dá se věta vztáhnout na sebe, aniž by o čtenáři něco tvrdila? · (b) posune
+nebo popře přesvědčení, které člověk běžně má? · (c) jde číst aspoň dvěma způsoby, které oba sedí na runu? · (d) myšlenka stojí na slově
+z obrazu?
+**Kritický pohled labu:**
+- **Blízko klišé „cesta je cíl“** — sdělení je stejné; větu zachraňuje konkrétní káva se smíchem a „joy does not wait“. Bez obrazu by to byl
+  plakát.
+- **Chybí napětí před radostí.** Ownerův Wunjo: *„okamžik, který si všimneš právě proto, že přijde po napětí“*. „Halfway up“ námahu jen
+  naznačí. Varianta (16 slov): *„Breathless halfway up, they share the coffee and laugh; joy does not wait for the summit.“* — „breathless“
+  dá tělesnou námahu, po které smích přijde. Neověřeno, IS zatím ne.
+- **„Summer“ místo „summit“:** owner četl „léto“ a našel v tom čekání na lepší časy — na Islandu silné. Roční období jsou ale teď stranou
+  (kostra H38) a obraz je výšlap, proto „summit“; „summer“ jako možná další věta Wunja, až se období vrátí.
