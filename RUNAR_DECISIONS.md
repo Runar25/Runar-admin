@@ -14578,5 +14578,6 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Ověřeno (bez API, owner 2026-12-05 „žádné API“):** IS Greynir 0 nálezů, korpus u kódu; ㉱ `verify_thought.js` hlídá ✦ výkladů
   (zdrojová pozice, věta bez obrazu, žádný odstavec Kolekce) — obrácená páka ve 2 útocích chycena (`protipriklady.py`). Golden: jen
   4 vzorky Yggdrasilu. Jak ✦ zní, ukážou až čtení v appce.
-- **Nosič:** `scripts/verify_thought.js` (㉱) + útoky v `scripts/protipriklady.py`.
+- **Nosič:** `scripts/verify_thought.js` (㉱) + útoky v `scripts/protipriklady.py`; ㉶ `verify_image_pin.js` hlídá dál, že sféra výklad neřídí (119152a).
+- **Nasazeno 2026-12-06** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v132 = v5.44, SW v945; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): `docs/eval/2026-12-06-vyklady-myslenka/README.md` (lab výkladů, oddíl 4) — commit 380079c.
