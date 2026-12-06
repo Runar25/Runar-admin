@@ -169,3 +169,9 @@ z obrazu?
   dá tělesnou námahu, po které smích přijde. Neověřeno, IS zatím ne.
 - **„Summer“ místo „summit“:** owner četl „léto“ a našel v tom čekání na lepší časy — na Islandu silné. Roční období jsou ale teď stranou
   (kostra H38) a obraz je výšlap, proto „summit“; „summer“ jako možná další věta Wunja, až se období vrátí.
+**Owner 2026-12-06:** *„moje chyba, já to špatně přečetl. na summit to taky sedí. a co si tedy myslíš o té verzi se summer?“* — lab:
+„summer“ do obrazu výšlapu nesedí (myšlenka by nestála na slově z obrazu, zkouška d). Sedí do **zimního** obrazu jako druhá věta Wunja
+(kruh počítá se 2–3 destiláty na sféru): *„In the long dark they share the coffee and laugh; joy does not wait for summer.“* (16 slov) ·
+IS *„Í skammdeginu drekka þau kaffi og hlæja; gleðin bíður ekki eftir sumrinu.“* — Greynir OK, korpus «í skammdeginu» 2542, «eftir sumrinu»
+467, «bíður ekki eftir» 189. Silnější než summit v tom, že čekání na lepší časy zná každý (ne každý má „vrchol“), a islandská tma je
+přesně ta chvíle. Riziko: věta patří do zimy — zobrazit ji v červenci by drhlo; roční období jsou teď stranou (H38), rozhodne owner.
