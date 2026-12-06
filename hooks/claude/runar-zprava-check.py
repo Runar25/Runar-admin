@@ -52,6 +52,11 @@ def je_ownerova(rec):
         return False
     return not re.match(r'^(<task-notification>|\[SYSTEM|<system-reminder>|This session is being continued|<command-|Caveat:)', t)
 
+# 2026-12-06 (owner 11:11 „proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!!!!!!!“): hook běží až PO odeslání;
+# do té doby chtěl „zprávu přepiš“ a session poslala celou zprávu podruhé. Teď chce jen doplněk, který vadu opraví.
+DOPLNEK = 'Owner tvou zprávu UŽ VIDÍ — NEPOSÍLEJ ji znovu celou (owner 2026-12-06: „proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!“). Napiš jen krátký doplněk, který vadu opraví (chybějící otázku s číslem, opravenou větu, celou cestu) — nic dalšího neopakuj. Vada: '
+
+
 def main():
     try:
         d = json.load(sys.stdin)
@@ -209,7 +214,7 @@ def main():
                     '(owner 2026-12-06: „proč mi píšeš, co někdo někde udělal … chaos“).')
     if len(zprava) < 400:
         if vady:
-            print(json.dumps({'decision': 'block', 'reason': 'Než skončíš — ' + ' · '.join(vady)}, ensure_ascii=False))
+            print(json.dumps({'decision': 'block', 'reason': DOPLNEK + ' · '.join(vady)}, ensure_ascii=False))
         return
     bez_kodu = re.sub(r'```.*?```', '', zprava, flags=re.S)
     radky = bez_kodu.split('\n')
@@ -233,6 +238,6 @@ def main():
                         '`node scripts/utils/uz_vime.js <pojmy>`. Dohledej, jestli to už není hotové, zamítnuté nebo zapsané '
                         '(RUNAR_DECISIONS, RUNAR_BACKLOG, EVAL_LOG, hlášení v DB) — hotové a zamítnuté znovu nenavrhuj, zapsané jen připomeň s odkazem.')
     if vady:
-        print(json.dumps({'decision': 'block', 'reason': 'Zprávu ownerovi přepiš, než skončíš — ' + ' · '.join(vady)}, ensure_ascii=False))
+        print(json.dumps({'decision': 'block', 'reason': DOPLNEK + ' · '.join(vady)}, ensure_ascii=False))
 
 main()
