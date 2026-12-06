@@ -14562,3 +14562,21 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   a slovník nápovědy shodné (verify_page_copies).
 - **Nosič:** žádný — umístění položky drží markup `v2/runar-reader.html` a `updateDropdown` v `v2/runar-app.js`, nic se neopakuje.
 - Affected doc(s): žádný (menu a nabídku vlastní kód; nápověda `v2/runar-help.html` v témže commitu).
+
+## 2026-12-06 (6) — Výklady: myšlenka ✦ zpět jako pointa celého čtení bez obrazu; závěr Yggdrasilu ustoupí od deváté runy (v5.44)
+
+- **Rozhodl:** owner 2026-12-06 nad prvními čteními s novými závěry (hlášení 6e86f8a6, 9761c318, b3611915) a na otázky CODE-read:
+  (rozhodnutí) *„cítím, že to tam patří … myšlenka jako nosič toho, co si má seeker odnést, speciálně z dlouhého příběhu, mi přijde ještě
+  víc důležitá“* · (pokyn) *„myšlenka musí mít například význam té runy čtený z obrazu … měla by říct, co si má uživatel odnést z toho
+  čtení … musí to hodně vystupovat a zapůsobit na seekera“* · (pokyn) *„v myšlence nemá být obraz vůbec přítomný, má to být význam toho
+  sdělení“* · (rozhodnutí) *„nechal bych konec, jak je, zatím kromě Yggdrasilu“*. Mění 2026-12-03 (2): ✦ už ne jen u single.
+- **Co:** `_THOUGHT_SOURCE` zase s výklady (Kříž střed, Norny Skuld, Podkova runa 7, Yggdrasil runa 4 — volba z 2026-09-30 (12) a 2026-10-03 (7)) a vlastní znění
+  `THOUGHT_LINE_VYKLAD`: jedna věta, nejvýš `THOUGHT_MAX_SLOV` slov, pointa celého čtení, která nese klíčovou runu; bez obrazu, scény
+  a věcí z čtení, bez jména runy, ne otázka, bez rady, tvrzení o člověku a útěchy. Bez odstavce z Kolekce (single ho dál má). Tarif
+  jako u single (`reading_thought`). Závěr Yggdrasilu: poslední věta leží podle formátu JSON v textu deváté runy a čtení f805890a
+  skončilo jejím obrazem → doplněno, že věta přijde za částí deváté runy a ustoupí k celku (EN + IS). Podkova beze změny.
+- **Ověřeno (bez API, owner 2026-12-05 „žádné API“):** IS Greynir 0 nálezů, korpus u kódu; ㉱ `verify_thought.js` hlídá ✦ výkladů
+  (zdrojová pozice, věta bez obrazu, žádný odstavec Kolekce) — obrácená páka ve 2 útocích chycena (`protipriklady.py`). Golden: jen
+  4 vzorky Yggdrasilu. Jak ✦ zní, ukážou až čtení v appce.
+- **Nosič:** `scripts/verify_thought.js` (㉱) + útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/eval/2026-12-06-vyklady-myslenka/README.md` (lab výkladů, oddíl 4) — commit 380079c.
