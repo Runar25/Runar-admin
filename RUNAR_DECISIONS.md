@@ -14615,4 +14615,5 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Ověřeno (bez API):** server skládá totéž co appka (40/40 golden beze změny) · 12 zadání: vždy jedno pokračování, střídá se, ✦ ze sféry · IS Greynir bez nálezu. Co s tím
   udělá sol, ukážou až čtení v appce.
 - **Nosič:** scripts/verify_image_pin.js (oddíl 7) + tři útoky v scripts/protipriklady.py
+- **Nasazeno 2026-12-06** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v133 = v5.45, SW v948; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 7, kostra V4 (H89, H90) — týž den.
