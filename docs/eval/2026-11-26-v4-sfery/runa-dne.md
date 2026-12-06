@@ -110,3 +110,18 @@ Gemini poslal věty Kenaz Land pro Clear Sight, Shaping a Kindling: 15 slov, tř
 ## 5. Další krok
 Sféry Kenaz projít na překryv s ostatními 24 runami (slepý soudce: věta + seznam run, kolikrát trefí Kenaz) — měřítko 4M1 v
 [kostra-v4.md](kostra-v4.md). Bez API, v session.
+
+## 8. Návrh runy dne pro 25 run (CODE-tune 2026-12-05, c44669a) — kontrola labu V4 (2026-12-06)
+Návrh: [../2026-12-05-runa-dne-25/navrh.md](../2026-12-05-runa-dne-25/navrh.md) (owner v session Tune: *„zatím návrh 25 run pro denní runu, tak
+jak to má být podle V4“*). Podklad, ne schválené. Kontrola proti kostře oddíl 2 (runa dne = destilát sféry, 10–16 slov, 3. osoba, obraz i
+význam) a jádru 4J (stroj `kontrola_tvaru.py` + čtení labu, bez soudce):
+1. **Délka a osoba:** 25 × 14–16 slov, všechny ve 3. osobě, žádné „you“. Oblíbená slova modelu (*beneath, still, thin, while*) nikde.
+2. **Červená stroje:** Jera *„… weeded back in June“* — přesný čas; tutéž vadu měl obraz Hagalazu „in June“ (t0/README.md).
+3. **Figura popření:** 5 z 25 (Wunjo *„does not wait“*, Eihwaz *„not break through“*, Sowilo *„no direction, only…“*, Ingwaz *„not a loss“*,
+   Ansuz *„no longer“*) — každá zvlášť v pořádku (H74), dohromady pětina sady ve stejné stavbě; Ingwaz *„not a loss“* utěšuje.
+4. **Útěcha u těžkých run (4J5):** Isa *„the ice lets go in its own time“* — „není to konec“ z ownerova popisu Isy, podle T3 smí; Hagalaz,
+   Nauthiz, Thurisaz, Perth, Tiwaz bez útěchy.
+5. **Kruh nedrží u 21 run:** runa dne má vést do čtení **téže sféry** (H68), ale vrstvy a sféry v knihovně mají jen Hagalaz, Isa, Raidho,
+   Gebo (+ Kenaz v produkci). U ostatních 20 run je sféra návrh z jedné ownerovy věty, bez vrstev a obrazu — proklik by neměl kam vést.
+   Napřed sféry 25 run (otevřené 15b, 37), pak destiláty.
+6. **Postavy bez uvedení:** Sowilo *„the walker“* — kdo? (soudce čtení u chaty hlásil totéž).
