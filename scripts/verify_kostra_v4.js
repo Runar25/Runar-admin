@@ -17,6 +17,10 @@
 //     1–7 mají strop MAX_RADKU řádků, aby kostra nepřerostla v to, co se zase nečte (detail patří do dokumentu části);
 //   - v oddílech 1–7 žádná citace v uvozovkách „…“ delší než 10 slov — ownerova slova bydlí v historii, kostra říká vlastními slovy,
 //     co pravidlo znamená a proč (owner 2026-12-03: „pokud tam jsou moje slova čistě zapsaná bez pořádného popisu, je to pravděpodobně špatně“).
+//   - MAPA (owner 2026-12-06, H83: „v kostře má být všechno … abychom to mohli kdykoliv najít … pokud je něco nezařazeného, musíme to zařadit tak,
+//     abychom to mohli vidět“; změřeno: 38 z 80 dokumentů V4 a Kenazu nešlo z kostry dohledat): každý .md/.json labu V4 a Kenazu má odkaz v oddílu 11,
+//     každý rozhovor řádek v konzultace/README.md, lab od 2026-11-26, který mluví o V4, je v mapě a žádný odkaz mapy nemíří do prázdna.
+//     Mimo mapu: data testů (t0–t4b, test-zameny), stare/, skripty/ — vede k nim README testu. Vada se hlásí na novém souboru, ať zastaví jeho commit.
 // Životní cyklus: kostra nebo historie chybí → FAIL s důvodem (lab V4 existuje, soubory nemají zmizet tiše); řádek bez H se nehlídá
 // (jádro, odkazy na D a soubory); nové H v historii bez záznamu = FAIL.
 //   node scripts/verify_kostra_v4.js          kontrola
@@ -87,6 +91,36 @@ function zkontroluj(kostra, hist, rej) {
   return v;
 }
 
+const KENAZ = 'docs/eval/2026-12-01-kenaz-sfery/';
+function odkazy(text, dir) {
+  const s = new Set();
+  for (const m of text.matchAll(/\]\(([^)#\s]+)/g)) if (!/^https?:/.test(m[1])) s.add(path.posix.normalize(path.posix.join(dir, m[1])).replace(/\/$/, ''));
+  return s;
+}
+// svet = { soubory: [cesty labu V4 a Kenazu], laby: [{ readme, v4 }], je: (cesta) => existuje }
+function zkontrolujMapu(kostra, konz, svet) {
+  const v = [], K = DIR + 'kostra-v4.md', i = kostra.indexOf('\n## 11. Mapa');
+  if (i < 0) return [K + ': chybí oddíl 11 Mapa (H83) — bez něj nejde nic dohledat'];
+  const mapa = odkazy(kostra.slice(i), DIR), rozh = odkazy(konz || '', DIR + 'konzultace/');
+  for (const o of mapa) if (!svet.je(o)) v.push(K + ': mapa (oddíl 11) odkazuje na ' + o + ', který neexistuje');
+  for (const f of svet.soubory) {
+    if (f === K || /\/(t\d\w*|test-zameny|stare|skripty)\//.test(f)) continue;
+    if (/\/konzultace\//.test(f)) {
+      if (/\.(md|txt)$/.test(f) && !/\/README\.md$/.test(f) && !rozh.has(f)) v.push(f + ': rozhovor bez řádku v ' + DIR + 'konzultace/README.md (téma a kde je zpracovaný)');
+    } else if (/\.(md|json)$/.test(f) && !mapa.has(f)) v.push(f + ': není v mapě kostry V4 (oddíl 11) — přidej řádek ke své části, nebo do „Nezařazené“ s tím, kdy to projít');
+  }
+  for (const l of svet.laby) if (l.v4 && ![...mapa].some((m) => m.startsWith(path.posix.dirname(l.readme)))) v.push(l.readme + ': lab mluví o V4, ale není v mapě kostry V4 (oddíl 11)');
+  return v;
+}
+function svetZDisku() {
+  const chod = (d, out) => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) e.isDirectory() ? chod(d + e.name + '/', out) : out.push(d + e.name); return out; };
+  const soubory = [DIR, KENAZ].filter((d) => fs.existsSync(path.join(ROOT, d))).flatMap((d) => chod(d, []));
+  const laby = fs.readdirSync(path.join(ROOT, 'docs/eval'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name.slice(0, 10) >= '2026-11-26')
+    .map((e) => 'docs/eval/' + e.name + '/README.md').filter((r) => fs.existsSync(path.join(ROOT, r)))
+    .map((r) => ({ readme: r, v4: /\bV4\b|kostra-v4/.test(fs.readFileSync(path.join(ROOT, r), 'utf8')) }));
+  return { soubory, laby, je: (p) => fs.existsSync(path.join(ROOT, p)) };
+}
+
 function test() {
   const hist = '# h\n## 2. Co\n1. a\n2. b\n3. c\n4. d\n## 3. X\n';
   const rej = { zdroje: { H1: { typ: 'rozhodnutí', overeno: 'x' }, H2: { typ: 'pochybnost', overeno: 'x' }, H3: { typ: 'směr', overeno: 'x', prekonano: ['H4'] }, H4: { typ: 'rozhodnutí', overeno: 'x' } } };
@@ -110,6 +144,20 @@ function test() {
   { const r = R(); r.zdroje.H5 = { typ: 'směr', overeno: 'x', jednorazove: '' }; utok('jednorázový bez popisu', dobra.replace('(H1)', '(H1, H5)'), hist.replace('4. d\n', '4. d\n5. e\n'), r); }
   utok('kostra přerostla strop', dobra.replace('- platí (H1)\n', '- platí (H1)\n' + '- řádek\n'.repeat(130)), hist, rej);
   utok('dlouhá ownerova citace místo popisu', dobra.replace('- platí (H1)', '- platí (H1): owner „tohle je jako kostra, která nás má provázet celým systémem, já chtěl robustní návrh“'), hist, rej);
+  // mapa: nový dokument, rozhovor a lab bez zařazení, mrtvý odkaz, chybějící oddíl — musí padnout; data testů a lab bez V4 projdou
+  const X = '.m' + 'd';   // smyšlené názvy v ukázkách — kontrola odkazů v kódu je nemá brát jako skutečné dokumenty
+  const mk = '# k\n## 11. Mapa\n| a | [x](a' + X + ') · [k](../2026-12-01-kenaz-sfery/r' + X + ') · [l](../2026-12-09-lab/README' + X + ') · [z](konzultace/README' + X + ') |\n', kz = '| [g](g' + X + ') |';
+  const SV = (zm) => { const s = { soubory: [DIR + 'kostra-v4.md', DIR + 'a' + X, KENAZ + 'r' + X, DIR + 'konzultace/README' + X, DIR + 'konzultace/g' + X, DIR + 't1/cteni.json', DIR + 'knihovna/stare/b.json'],
+    laby: [{ readme: 'docs/eval/2026-12-09-lab/README' + X, v4: true }, { readme: 'docs/eval/2026-12-09-ui/README' + X, v4: false }], je: () => true }; if (zm) zm(s); return s; };
+  if (zkontrolujMapu(mk, kz, SV()).length) sel.push('správná mapa neprošla: ' + zkontrolujMapu(mk, kz, SV()).join(' · '));
+  const um = (jm, k, z, s) => { n++; if (!zkontrolujMapu(k, z, s).length) sel.push(jm); };
+  um('nový dokument labu mimo mapu', mk, kz, SV((s) => s.soubory.push(DIR + 'novy' + X)));
+  um('nový dokument Kenazu mimo mapu', mk, kz, SV((s) => s.soubory.push(KENAZ + 'novy.json')));
+  um('rozhovor mimo rejstřík', mk, kz, SV((s) => s.soubory.push(DIR + 'konzultace/novy' + X)));
+  um('lab o V4 mimo mapu', mk, kz, SV((s) => s.laby.push({ readme: 'docs/eval/2026-12-10-x/README' + X, v4: true })));
+  um('mrtvý odkaz v mapě', mk, kz, SV((s) => { s.je = (p) => !/a\.md$/.test(p); }));
+  um('kostra bez mapy', '# k\n', kz, SV());
+  um('odkaz jen mimo oddíl 11', '# k\n[n](novy' + X + ')\n' + mk.slice(4), kz, SV((s) => s.soubory.push(DIR + 'novy' + X)));
   if (sel.length) { console.log('FAIL scripts/verify_kostra_v4.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_kostra_v4 --test: ' + n + ' útoků chyceno, správná kostra prošla');
 }
@@ -125,6 +173,7 @@ else {
   if (rejT === null) v.push(DIR + 'kostra-v4-zdroje.json: chybí — rejstřík, čím který ownerův bod je a proti čemu byl ověřen');
   else { try { rej = JSON.parse(rejT); } catch (e) { v.push(DIR + 'kostra-v4-zdroje.json: není platný JSON'); } }
   if (!v.length) v.push(...zkontroluj(kostra, hist, rej));
+  if (kostra !== null) v.push(...zkontrolujMapu(kostra.replace(/\r/g, ''), cti(DIR + 'konzultace/README.md'), svetZDisku()));
   if (v.length) { for (const x of v) console.log('FAIL  ' + x); process.exit(1); }
-  console.log('OK  kostra V4: úplná (každý platný bod historie zapracovaný), pod stropem délky, platné řádky jen na ověřeném rozhodnutí nebo směru');
+  console.log('OK  kostra V4: úplná (každý platný bod historie zapracovaný), pod stropem délky, platné řádky jen na ověřeném rozhodnutí nebo směru, každý dokument v mapě');
 }

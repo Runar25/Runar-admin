@@ -170,7 +170,7 @@ def over(d):
             return json.loads(x)['hookSpecificOutput']['additionalContext'] if x.strip() else ''
         r = kos('denni runa by nemel byt obraz, spis jako myslenka, navazana na sfery')
         ok('kostra V4: zpráva bez diakritiky o runě dne ukáže její řádek, ✦ i kruh', '| runa dne |' in r and '| myšlenka ✦ |' in r and '- **Kruh**' in r, r[:200])
-        ok('kostra V4: každý hledaný řádek v kostře je', 'v kostře není' not in kos('denni runa, myslenka, sfera, obraz, 3. veta') , 'oprav KOSTRA_POJMY')
+        ok('kostra V4: každý hledaný řádek v kostře je', 'v kostře není' not in kos('denni runa, myslenka, sfera, obraz, 3. veta, situace, kenaz, kostra') , 'oprav KOSTRA_POJMY')
         ok('kostra V4: „3. ano“ nic nepřidá', 'KOSTRA V4' not in kos('3. ano'), '')
         ok('kostra V4: obrazovka není obraz', 'KOSTRA V4' not in kos('1. obrazovka v menu je moc velka'), '')
         ok('kostra V4: jiná lane ji nedostane', 'KOSTRA V4' not in kos('denni runa a myslenka', 'CODE-tune'), '')

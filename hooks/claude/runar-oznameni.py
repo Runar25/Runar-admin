@@ -161,6 +161,9 @@ KOSTRA_POJMY = [
     (r'\bsfer|napeti', ['- **Sféry:**', '| 4 závěrečný hrot |']),
     (r'\bobraz(y|u|e|em|ech|um)?\b|lidsk\w* situac|vrstv', ['- **Dva druhy ownerových vzorů**', '- **Obraz:**']),
     (r'\b3\.? vet|treti vet|vet\w* 3', ['| 3 třecí bod |']),
+    (r'situac|rchetyp', ['| lidské situace |']),
+    (r'\bkenaz', ['| Kenaz rozebraný |']),
+    (r'kostr|nezarazen', ['## 11. Mapa']),
 ]
 
 

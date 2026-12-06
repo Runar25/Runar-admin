@@ -5,7 +5,7 @@ slova doslova bydlí jen v [kostra-v4-historie.md](kostra-v4-historie.md). Do 20
 starší bez škrtu — kostra nemohla vést práci (rozbor P6 v [system-obrazu.md](system-obrazu.md)).
 
 **Kaskáda — jak číst** (H61): (1) **tahle kostra** je jediná verze, kterou je potřeba číst; je úplná — každý platný ownerův bod je tu
-zapracovaný; (2) **dokumenty částí** (systém obrazu, postup obrazu, testy) nesou detail, na který kostra odkazuje; (3) **historie a rejstřík
+zapracovaný a oddíl 11 je **mapa, kde co leží**, i to, co ještě zařazené není (H83); (2) **dokumenty částí** (systém obrazu, postup obrazu, testy) nesou detail, na který kostra odkazuje; (3) **historie a rejstřík
 zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. Že nic platného nezůstalo jen dole a že kostra nepřerostla, hlídá stroj.
 
 **Jak psát:**
@@ -76,7 +76,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
   chvíli zná ze svého života a něco v něm pohne) říká, jakou váhu má obraz mít; **vzory prostředí** (chůze po pláži, výšlap, cesta lesem,
   oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz pro sféru vznikne,
   až se do takového prostředí dostanou síly runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Pochválené obrazy:
-  [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json). **Lidská situace není obraz** (H75, H79): jak lidé reagují (dva mlčky na lavičce, každý čeká na druhého) se neskládá z vrstev a větu 1 nenahradí; v jiné podobě může najít místo ve čtení (🔶 věty 2 a 3, přes `situace` sféry). Má v sobě víc možností, dobrých i těžkých. Runy popisujeme dnešním životem: příroda islandská, situace dnešní, bez techniky (D 2026-12-02 (5)).
+  [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json). **Lidská situace (archetyp situace) není obraz** (H75, H79, H82; katalog [knihovna/lidske-situace.md](knihovna/lidske-situace.md)): jak lidé reagují (dva mlčky na lavičce, každý čeká na druhého) se neskládá z vrstev a větu 1 nenahradí; v jiné podobě může najít místo ve čtení (🔶 věty 2 a 3, přes `situace` sféry). Má v sobě víc možností, dobrých i těžkých. Runy popisujeme dnešním životem: příroda islandská, situace dnešní, bez techniky (D 2026-12-02 (5)).
 - **Obraz** je jednotka knihovny pod sférou: Rúnar vybírá ten, který člověk ještě nečetl, model ho jen upraví (H17); když člověk přečte všechny
   obrazy sféry, jede se znovu od začátku (H62). Obrazy knihovny se skoro všechny předělají podle systému (H49).
 - **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
@@ -172,3 +172,41 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 ## 10. Vztah ke kostře v2
 Kostra v2 (`docs/kostra/`) je napojená na produkční kód; V4 v kódu není, proto **zůstávají oddělené**. Až V4 půjde do produkce, stane se
 z ní nová verze kostry.
+
+## 11. Mapa — kde co je (jediné místo)
+Platí, co říkají oddíly 1–7. Mapa říká, **kde leží podrobnosti a podklady**, aby šly najít a použít, až budou potřeba (H83). Nový dokument labu bez řádku
+tady neprojde commitem. Stav: ✅ používá se · 📦 podklad, sáhni po něm, až se ta část dělá · ❓ nezařazené.
+
+| část | kde | co v tom je | stav |
+|---|---|---|---|
+| kruh | [kruh-rozbor.md](kruh-rozbor.md) | ownerovy zprávy O1–O9 proti kostře, souboj sil, „o krok dál“ | ✅ |
+| Kenaz rozebraný | [kenaz-rozbor.md](../2026-12-01-kenaz-sfery/kenaz-rozbor.md) · [kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) · [kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) · [kenaz-obrazy-ze-skladacky.md](../2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md) | jádra, vrstvy, stíny a metoda · sféry a otázky · **zdroje vět 2 a 3 a napětí každé sféry** · obrazy | ✅ zkušební runa |
+| Kenaz v produkci | [README.md](../2026-12-01-kenaz-sfery/README.md) · [obrazy-navrh.json](../2026-12-01-kenaz-sfery/obrazy-navrh.json) · [sfery-data.json](../2026-12-01-kenaz-sfery/sfery-data.json) | test P22, obrazy a řízení sfér S1–S3 | ✅ |
+| runa dne | [runa-dne.md](runa-dne.md) (oddíl 11 = platný směr) | věty z napětí sféry pro Kenaz; starší návrhy | ✅ |
+| runa dne, starší | [25 vět](../2026-12-05-runa-dne-25/README.md) · [navrh.md](../2026-12-05-runa-dne-25/navrh.md) · [lab 2026-11-14](../2026-11-14-runa-dne/README.md) | psané jako obrazy; islandština ověřená | 📦 |
+| lidské situace | [knihovna/lidske-situace.md](knihovna/lidske-situace.md) | **archetypy situací** pro 24 run, Kenaz ke sférám | ✅ katalog, řádky 🔶 |
+| proč se člověk pozná | [proc-se-clovek-pozna.md](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md) · [zasady-pusobeni.md](zasady-pusobeni.md) | pět znaků obrazu, výzkum · jak má Rúnar působit | 📦 |
+| napětí 25 run | [napeti/README.md](../2026-11-09-v2-vyklad-z-v3/napeti/README.md) · [obrazy-77-pro-gpt.md](../2026-11-09-v2-vyklad-z-v3/napeti/obrazy-77-pro-gpt.md) | mechanismus a **napětí každé runy jednou větou**, 77 obrazů | 📦 pro sféry dalších run |
+| významy run | [moderni-vyznamy-25-zdroj.md](../2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md) · [zdroj-gpt-2026-11-02-az-04.md](../2026-10-23-v3-charakter/zdroj-gpt-2026-11-02-az-04.md) · [cesty-25-run-v2.md](../2026-11-23-kostra-cteni/cesty-25-run-v2.md) · [inventura-aspekty-sfery.md](inventura-aspekty-sfery.md) | dnešní významy a stíny · výklady s otázkou · cesty · stránky run v bance v2 | 📦 |
+| sféry a vrstvy | [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json) | Hagalaz, Isa, Raidho, Gebo | 🔶 |
+| obraz | [system-obrazu.md](system-obrazu.md) · `docs/postup-obraz.md` · [pruchod-chata.md](pruchod-chata.md) | jak vzniká · pravidla věty · jeden obraz celou cestou | ✅ |
+| obrazy a známky | [knihovna/README.md](knihovna/README.md) · [obrazy-navrh.json](knihovna/obrazy-navrh.json) · [obrazy.json](knihovna/obrazy.json) · [pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json) · [prehled.md](knihovna/prehled.md) · [navrh-prepracovani.md](knihovna/navrh-prepracovani.md) | návrhy, banka se známkami, co owner pochválil; odmítnuté ve `stare/` | ✅ |
+| co owner na obrazech chválí | [krok43-obrazy-dnesni-doba.md](../2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md) · [rozbor-pochvalenych-cteni.md](../2026-11-09-v2-vyklad-z-v3/napeti/rozbor-pochvalenych-cteni.md) · [cil-a-vzory.md](../2026-10-23-v3-charakter/cil-a-vzory.md) · [pravdivost obrazů](../2026-12-02-pravdivost-obrazu/README.md) | dnešní doba, pochválená čtení, vzorové věty, co v bance není pravda | 📦 |
+| věty 2–4 | [pokracovani-obrazu.md](pokracovani-obrazu.md) | jeden obraz, víc pokračování | 📦 k testu |
+| emoce | [emoce.md](emoce.md) · [emoce-ve-cteni-resers.md](emoce-ve-cteni-resers.md) | sada emocí, kam ve výkladu dosedají | 📦 až po čtení bez emocí |
+| jak se chová model | [pro-gpt-gemini.md](../2026-11-27-jak-model-pracuje/pro-gpt-gemini.md) ([README](../2026-11-27-jak-model-pracuje/README.md)) · [co-pridava-model.md](co-pridava-model.md) · [rozklad čtení](../2026-12-04-rozklad-ca12831e/README.md) · [rozbor hlášení](../2026-12-01-rozbor-hlaseni/README.md) | co dělá se vstupem, co přidává sám, druhy vad | ✅ |
+| zákazy | [audit zákazů](../2026-12-05-zakazy-audit/README.md) | co Rúnarovi brání mluvit líp | ✅ otevřené 42 |
+| testy | [plan-testu.md](plan-testu.md) · oddíl 7 · [test-zameny/](test-zameny/README.md) | pořadí a co který rozhodne | ✅ |
+| v2 × V4 | [v4-v2-mapa.md](v4-v2-mapa.md) · [v2-v4-rozbor.md](v2-v4-rozbor.md) | co už máme ve v2 pod jiným jménem | 📦 pro přechod do kódu |
+| výklady | [výklady a ✦](../2026-12-06-vyklady-myslenka/README.md) | závěry a ✦ výkladů ve v2 | 📦 až po single |
+| rozhovory s Gemini a GPT | [konzultace/README.md](konzultace/README.md) · [vychozi-bod-gpt-gemini.md](vychozi-bod-gpt-gemini.md) | rejstřík: téma a kde je zpracované · text pro ně (stav 2026-11-27, starý) | ✅ |
+| zrušené | [tichy-predpoklad.md](tichy-predpoklad.md) | princip věty Wunja; jako součást systému ne | ❌ |
+| původ pravidel | [kostra-v4-historie.md](kostra-v4-historie.md) · [kostra-v4-zdroje.json](kostra-v4-zdroje.json) · [README.md](README.md) | ownerova slova doslova, typ a ověření · vstup do složky | ✅ |
+
+**❓ Nezařazené — projít, až se dělá ta část** (nic se nemaže):
+| co | proč visí | kdy projít |
+|---|---|---|
+| kroky 1–47 labu V3 ([v3-k-ledu.md](../2026-10-23-v3-charakter/v3-k-ledu.md)) | pro V4 je vytažené jen to, co je v mapě výš; druhá strana runy (kroky 39–41) a poloha čtenáře (krok 44) patří k větám 2–4 | před testem vět 2–4 |
+| lab v2 z V3 ([README](../2026-11-09-v2-vyklad-z-v3/README.md)), výměna prostředí v obraze ([obrazy-jadro-a-prostredi.md](../2026-11-09-v2-vyklad-z-v3/obrazy-jadro-a-prostredi.md)) | jádro obrazu zůstane, mění se místo — V4 to zatím neřeší | až budou obrazy Kenazu schválené |
+| dvě situace Kenazu (tvoření bez uznání, příliš mnoho světla) | nemají sféru | při doplnění sfér Kenazu |
+| čekat na někoho, kdo nikdy přijít nechtěl | ownerova situace bez runy | při sférách dalších run |

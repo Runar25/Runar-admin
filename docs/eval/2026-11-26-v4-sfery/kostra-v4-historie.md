@@ -227,6 +227,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     runy, nebo ne?“*
 81. **Tichý předpoklad v celém kruhu je špatně** (2026-12-06): *„za mě je to špatně a z něčeho, co jsem myslel, že bude pro nás určité rozšíření, děláš
     něco, co by to asi nikdy být nemělo.“*
+82. **Archetyp situace** (2026-12-06, k odpovědi Gemini, doslova v konzultace/zdroj-gemini-archetyp-situace-2026-12-06.md): *„přesně popsal to, co já se snažím
+    říct: jsou to archetypy situací, které jsme už nějaké podobné dříve taky dělali a zapisovali.“*
+83. **Kostra drží všechno pohromadě, i nezařazené** (2026-12-06): *„v kostře má být všechno srozumitelně zapsané tak, abychom to mohli kdykoliv najít. kostra nám má
+    pomoct držet všechno pohromadě, a pokud je něco nezařazeného, tak to musíme zařadit tak, abychom to mohli vidět a zařadit, když bude potřeba.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

@@ -349,6 +349,14 @@
    "typ": "hodnocení",
    "overeno": "lab souhlasí: předpoklad je jen jedna strana napětí, které sféry Kenazu už mají; návrh stažen (tichy-predpoklad.md)"
   },
+  "H82": {
+   "typ": "směr",
+   "overeno": "dřívější soupisy nalezené: krok44-zdroj-gpt.md oddíl 3 (24 run po 6, 2026-11-03), katalog Gemini 2026-12-02, Gebo krok30; kostra na ně do 2026-12-06 neodkazovala; sedí s H79"
+  },
+  "H83": {
+   "typ": "pokyn",
+   "overeno": "změřeno 2026-12-06: z 80 dokumentů V4 a Kenazu 38 nešlo z kostry dohledat ani přes jeden další dokument (i kenaz-rozbor.md); nosič: oddíl 11 + scripts/verify_kostra_v4.js"
+  },
   "H70": {
    "typ": "přemýšlení",
    "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"
