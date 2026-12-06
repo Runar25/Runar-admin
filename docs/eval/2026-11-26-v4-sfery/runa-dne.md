@@ -138,3 +138,6 @@ ani kostru, takže tři z jeho čtyř oprav míří proti ownerovým vlastním s
 | 4. Slepý soudce na záměnu (Ansuz × Kenaz, Algiz × Laguz, Perth × Laguz) | owner 2026-11-28: záměna s jinou runou není vada, člověk ví, jakou runu táhl (D 2026-11-28 (1), kostra H32) | soudce na záměnu se nepouští; měří se, jestli věta nese význam své runy |
 | Jera A | kontrola tvaru hlásí přesný čas „in June“; výjimka platí pro slovo, které runu nese — u Jery je čas mezi pletím a sklizní právě to, co runa znamená | rozhodne owner |
 **Co Gemini nezmínil:** kruh (runa dne → čtení téže sféry) u 20 run nedrží, protože jejich sféry nemají vrstvy ani obraz (oddíl 8 bod 5).
+**Owner 2026-12-06 k oddílu 9:** Wunjo zůstává celé (*„mně se to líbí … vyvolá to v něm otázku, na kterou si může krásně sám najít odpověď …
+má tahle věta ve skutečnosti více variant, jak ji chápat. takže dokonalé“* — zapsáno v knihovna/pochvalene-obrazy.json; owner citoval „summer“,
+věta má „summit“ — ověřit). Jera *„back in June“* smí — čas mezi pletím a sklizní runu nese (výjimka RUNAR_DESIGN „Délka a tvar obrazu“ 3).
