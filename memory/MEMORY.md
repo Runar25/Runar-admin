@@ -116,5 +116,5 @@ Vrstvy pravdy: kanonická = root `RUNAR_*.md`, `memory/*.md`, `CLAUDE.md` · his
 - [Celá cesta k souboru](cela-cesta-k-souboru.md) — soubor ve zprávě ownerovi vždy celou cestou od disku, ne „t0\vyber.md“ (owner 2026-11-28)
 - [Napřed existující postup](napred-existujici-postup.md) — před měřením najdi postup (obrazy: docs/postup-obraz.md 3) a jdi podle něj; vlastní otázka pro soudce četla kánon špatně (2026-11-28)
 - [V4: otevřené otázky v oddílu 8](v4-otevrene-otazky-8a.md) — vše, na co owner neodpověděl, žije v kostra-v4.md oddíl 8; kostra = návrh systému, výroky doslova do kostra-v4-historie.md
-- [V4: vady v2 předat Tune](v4-vady-v2-predat-tune.md) — co lab najde a dělá i produkce v2, neřešit v labu: zpráva Runar-tune s doklady
+- [V4: vady v2 nepředávat](v4-vady-v2-predat-tune.md) — co lab najde a dělá i v2, do v2 nejde (v2 se neopravuje, každá session své téma sama)
 - [V4: známky u zdroje](znamky-u-zdroje.md) — každý vstup V4 má známku v knihovna/ (A–D, X, ?, historie); ownerovu známku z chatu zapsat hned

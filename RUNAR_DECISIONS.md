@@ -14535,3 +14535,16 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   „ekki áfangastaður“ 83×, „öll leiðin“ 66×. Jak model závěr napíše, neměřeno.
 - **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
 - Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
+
+## 2026-12-06 (4) — Práce podle témat: jedna session = jedno téma od návrhu po nasazení; ownerovi jen vlastní výsledek
+
+- **Rozhodl:** owner 2026-12-06 (rozhodnutí) *„1. může být“* na návrh CODE-tune k jeho stížnosti *„práce má být jasně rozdělená … jedna session
+  pracuje na jedné věci, tu dodělá a druhá to nemá komentovat … jedna dělá spready, jedna dělá obrazy. kontrolu EN může udělat každá session.
+  vy si tady přehazujete něco, co může ta session udělat sama … tohle se musí okamžitě změnit“* (kniha selhání 2026-12-06-110630).
+- **Co:** lanes v CLAUDE.md podle témat místo „read měří, tune převádí do kódu“: CODE-tune = appka a provoz (+ single v2 do V4); Runar-read
+  = výklady včetně kódu a nasazení; Rúnar V4 = obrazy a V4 včetně převodu do produkce. Každá si sama ověří IS i EN a nasadí. Ownerovi jen
+  vlastní výsledek — Stop-hook CIZÍ PRÁCE (`hooks/claude/runar-zprava-check.py`, pravidlo 10). Při vadě zprávy hook chce jen doplněk, ne
+  celou zprávu znovu (owner 11:11 *„proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!“*). `v2/runar-character.js`
+  a `v2/runar-config.js` mezi sdílenými soubory (`_SDILENE` v `hooks/pre-commit.py`) — sahají do nich teď tři session.
+- **Nosič:** hooks/claude/runar-zprava-check.py (pravidla 10 a DOPLNĚK), hooks/pre-commit.py (`_SDILENE`), scripts/verify_hooky_claude.py
+- Affected doc(s): CLAUDE.md (lanes) — v témže commitu.

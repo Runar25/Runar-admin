@@ -180,10 +180,13 @@ Víc session naráz: **CODE** tune · read · tree · web a k nim **Cowork** (re
 Cowork kód nediagnostikuje, CODE nerozhoduje o obsahu a designu; o kódu se Cowork **ptá** („vidím X — najdi zdroj“).
 **Handoff začíná `psáno proti commitu <hash>`** (zastaralý CODE odmítne sám) a má sekci `ZMĚNĚNO:` (i prázdnou).
 **Lanes** (prefix commitu = lane; `git log` je akční log, do DECISIONS jen co git nevidí: deploy, SQL ownera, rozhodnutí):
-- **CODE-tune** `[tune]`: reading systém, prompty, config, pricing, translations, reader UI/CSS, reporter, auth, app, journal, eval-implementace, copy
-  (vše kromě tree vizuálu). Do produkce jen **malé ověřené opravy, po jedné**; velké zásahy do promptu a jiné modely napřed v labu CODE-read.
-- **CODE-read** `[read]`: čte, testuje, měří — **produkční kód nesahá**; nálezy do `RUNAR_EVAL_LOG.md` / `RUNAR_DESIGN.md`, změny předává CODE-tune.
-  Pod read běží i session **Rúnar V4** (lab `docs/eval/2026-11-26-v4-sfery/`, vstup README): commit jako `CODE-read`, předmět zmíní V4.
+⭐ **Jedna session = jedno téma, od návrhu po nasazení** (DECISIONS 2026-12-06 (4)): navrhne, změří, zapíše do kódu, ověří (IS i EN sama) a nasadí;
+nic, co zvládne sama, nepředává. Ownerovi hlásí jen svůj výsledek (Stop-hook CIZÍ PRÁCE), drží jeden seznam otevřených otázek a neopakuje ho.
+- **CODE-tune** `[tune]`: appka a provoz — reader UI/CSS, translations, config, pricing, auth, app, journal, reporter, hlášení, upozornění, ikony,
+  platby, testy, BACKLOG; single čtení v2 do spuštění V4.
+- **CODE-read** `[read]`, session **Runar-read**: výklady (Norny, Kříž, Podkova, Yggdrasil) — návrh, měření, buildery spreadů, nasazení `claude-proxy`.
+- **CODE-read** `[read]`, session **Rúnar V4**: obrazy a celé V4 (lab `docs/eval/2026-11-26-v4-sfery/`, vstup README) i převod do produkce;
+  předmět commitu zmíní V4.
 - **CODE-tree** `[tree]`: vizuální engine stromu (`runar-tree-prod.js` z `build_tree_production.py`, tree-lab composery, `tree_state`); doc `RUNAR_TREE.md`.
 - **CODE-web** `[web]`: therunekeeper.com (`web/`), registrace, nákup Rúnakortu; appku (`v2/`) jen ČTE, změny předává vlastníkovi.
 - **`dverg-tarot/`** `[dverg]`: Dverg Tarot, samostatný produkt mimo Rúnara; Rúnarovy session nesahají (`dverg-tarot/README.md`) · **Cowork** `[cowork]`: design, docs, eval-obsah, copy, handoffy; repo READ-ONLY přes `git show HEAD:`.
