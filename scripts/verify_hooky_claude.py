@@ -20,8 +20,8 @@ SID = 'verify-hooky-test'
 F = '`' * 3
 
 
-def prepis(text):
-    zaz = [{'type': 'user', 'message': {'role': 'user', 'content': 'co jsi udělal?'}},
+def prepis(text, owner='co jsi udělal?'):
+    zaz = [{'type': 'user', 'message': {'role': 'user', 'content': owner}},
            {'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': text}]}}]
     t = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False, encoding='utf-8')
     t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in zaz))
@@ -143,6 +143,17 @@ def over(d):
         ok('kontrola zpráv zastaví extrémní výsledek bez protipříkladu', 'EXTRÉMNÍ VÝSLEDEK' in r.stdout, r.stdout[:150])
         r = zprava('1. Měření: obraz se opsal ve 12/12 čtení; protipříklad (obraz bez jména) měřák chytil.')
         ok('kontrola zpráv pustí extrémní výsledek s protipříkladem', 'EXTRÉMNÍ VÝSLEDEK' not in r.stdout, r.stdout[:150])
+
+        # pravidlo 10 (CODE-tune 2026-12-06, owner „proč mi píšeš, co někdo někde udělal … chaos“): cizí práce ownerovi ne
+        r = zprava('1. Hotovo.\n2. CODE-read mezitím nasadila závěr Podkovy.')
+        ok('kontrola zpráv zastaví hlášení práce jiné session', 'CIZÍ PRÁCE' in r.stdout, r.stdout[:150] + r.stderr[-150:])
+        r = zprava('1. Lab V4 navrhne sféry.')
+        ok('kontrola zpráv zastaví i „lab V4“', 'CIZÍ PRÁCE' in r.stdout, r.stdout[:150])
+        p = prepis('1. CODE-read pracuje na obrazech V4.', owner='na čem dělá CODE-read?'); soubory.append(p)
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': p, 'session_id': SID})
+        ok('kontrola zpráv pustí zmínku jiné session, když se na ni owner ptal', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
+        r = zprava('1. Závěr Podkovy je v produkci, prompt v5.43.')
+        ok('kontrola zpráv pustí vlastní výsledek', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
 
         # spouště pravidel z paměti (CODE-tune 2026-12-03): zpráva od jiné session přidá paměti se spoust_zprava, ownerovo „3. ano“ ne
         r = py(d, 'runar-oznameni.py', {'session_id': SID + 'sp', 'prompt': '<cross-session-message from="x">psáno proti commitu abc</cross-session-message>'})

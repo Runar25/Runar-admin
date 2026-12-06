@@ -197,6 +197,16 @@ def main():
             vady.append('SCHOVANÁ OTÁZKA: „' + ceka.group(0)[:60] + '“ — zpráva říká, že na ownera něco čeká, ale v tom bodu otázku nepoloží. '
                         'Polož každou zvlášť: „N. <otázka>?“ s vlastním číslem (owner 2026-10-14: „schované v textu můžu přehlédnout“).')
             break
+    # 10) CIZÍ PRÁCE (2026-12-06, owner: „proč mi píšeš, co někdo někde udělal, já na to dostanu novou zprávu, která vytlačuje to, co je
+    #     důležité … chaos!!!! u každé session ne jen tady“; kniha selhání 2026-12-06-110630): ownerovi jen vlastní výsledek. Zpráva, která
+    #     jmenuje jinou session nebo její práci, neodejde — leda se na ni owner ve své poslední zprávě sám ptal (jmenoval ji).
+    SESSIONY = r'\b(CODE-read|CODE-tune|CODE-tree|CODE-web|Runar-read|Runar-tune|Rúnar V4|session V4|labu? V4|lab V4|Cowork|jiná session|jiné session|jinou session)\b'
+    owner_text = text_bloku((zaznamy[start].get('message') or {}).get('content')) if zaznamy else ''
+    cizi_zminka = re.search(SESSIONY, bez_bloku, re.I)
+    if cizi_zminka and not re.search(SESSIONY, owner_text or '', re.I):
+        vady.append('CIZÍ PRÁCE: zpráva ownerovi zmiňuje „' + cizi_zminka.group(0) + '“ — co udělala jiná session, ownerovi nepiš (ona '
+                    'mu napíše sama); piš jen svůj výsledek. Předávka jiné session patří do send_message, ne do zprávy ownerovi '
+                    '(owner 2026-12-06: „proč mi píšeš, co někdo někde udělal … chaos“).')
     if len(zprava) < 400:
         if vady:
             print(json.dumps({'decision': 'block', 'reason': 'Než skončíš — ' + ' · '.join(vady)}, ensure_ascii=False))

@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-06 11:06:30",
+ "session": "12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b",
+ "lane": "CODE-tune",
+ "citace": "z nejakeho duvodu vice session praceje na obrazech a dalsich vecech misto toho aby to dela jen jedna. prace ma byt jasne rozdelena proc ty delas na spreadech zaroven na obrazech a pak mi kazda session posila to co jina udelala? jak se v tom ma ja pak vyznat? me tu porad skacou nova data ze nekdo neco udelal a opravil a zmenil a ja nevim kde jsem. totalni chaos. jedna session pracuje na jedne veci ",
+ "co": "Jedno téma (závěry spreadů, obrazy, runa dne) šlo přes dvě až tři session — jedna navrhla, druhá převedla do kódu — a každá ownerovi hlásila i práci té druhé (CODE-tune přeposílal, co nasadila CODE-read a co rozhodl lab V4); otázky se opakovaly v každé zprávě a nové zprávy vytlačovaly starší důležité.",
+ "kde_bydlelo": "Rozdělení: CLAUDE.md „N paralelních session“ — lanes podle toho, kdo vidí kód (CODE-read „produkční kód nesahá, změny předává CODE-tune“), ne podle tématu. Pravidlo „ownerovi nehlas práci jiné session“ nebylo nikde.",
+ "trida": "nezapsáno",
+ "zabrani": "Stop-hook hooks/claude/runar-zprava-check.py pravidlo 10 CIZÍ PRÁCE: zpráva ownerovi, která jmenuje jinou session, neodejde, leda se na ni owner sám ptal (4 případy ve scripts/verify_hooky_claude.py, 48/48). Rozdělení práce podle témat (jedna session = jedno téma od návrhu po nasazení) do CLAUDE.md po ownerově ano k rozdělení.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
