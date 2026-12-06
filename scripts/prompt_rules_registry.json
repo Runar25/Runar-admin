@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
- "zapsano": "2026-12-04",
- "prompt_version": "v5.39-kenaz-sentence-plan",
+ "zapsano": "2026-12-06",
+ "prompt_version": "v5.45-kenaz-open-image",
  "pravidla": [
   {
    "hash": "084253a8b9d6",
@@ -250,22 +250,34 @@
    "zacatek": "End on one open question that grows out of this tension: \"going on wit"
   },
   {
-   "hash": "85b9466608c7",
+   "hash": "01b0f4b7dcf9",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz B].v2",
    "zacatek": "Then say in plain words what the picture holds for a person. Your sour"
   },
   {
-   "hash": "46b798508884",
+   "hash": "ca63a3005c33",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz B].v3",
-   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+   "zdroj": "plan_vet[Kenaz B.0].v3",
+   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
   },
   {
-   "hash": "5931c8ec5792",
+   "hash": "ddf2d3269d87",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz B].v4",
-   "zacatek": "End on one open question that grows out of this tension: \"the size a t"
+   "zdroj": "plan_vet[Kenaz B.0].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"the pace som"
+  },
+  {
+   "hash": "d52c2e3fec3c",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz B.1].v3",
+   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
+  },
+  {
+   "hash": "4ae564f44ec1",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz B.1].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"how little a"
   },
   {
    "hash": "3929ee1e6d56",
@@ -304,22 +316,34 @@
    "zacatek": "End on one open question that grows out of this tension: \"the shape th"
   },
   {
-   "hash": "6b2a5d127d57",
+   "hash": "6a1979066125",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz G].v2",
    "zacatek": "Then say in plain words what the picture holds for a person. Your sour"
   },
   {
-   "hash": "5fe0289ac30b",
+   "hash": "f8493c527794",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz G].v3",
-   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+   "zdroj": "plan_vet[Kenaz G.0].v3",
+   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
   },
   {
-   "hash": "2c25705101ff",
+   "hash": "6c48341d8b1b",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz G].v4",
-   "zacatek": "End on one open question that grows out of this tension: \"gathering at"
+   "zdroj": "plan_vet[Kenaz G.0].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"a comfort so"
+  },
+  {
+   "hash": "ef3d220ce7ec",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz G.1].v3",
+   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
+  },
+  {
+   "hash": "5147940ea116",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz G.1].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"keeping a go"
   },
   {
    "hash": "1c2d09d477fd",

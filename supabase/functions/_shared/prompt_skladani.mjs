@@ -129,7 +129,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.41 (2026-12-05): Kříž — osobitý závěr: co střed drží pohromadě (EN + IS).
 // v5.42 (2026-12-06): Yggdrasil — osobitý závěr: co ukáže jen celek (EN + IS).
 // v5.43 (2026-12-06): Horseshoe — osobitý závěr: kam se celý oblouk naklání (EN + IS).
-const RUNAR_PROMPT_VERSION = 'v5.44-vyklady-myslenka';   // 2026-12-06: výklady — myšlenka ✦ zpět (význam sdělení, bez obrazu); závěr Yggdrasilu ustoupí od deváté runy k celku (EN + IS)
+// v5.44 (2026-12-06): výklady — myšlenka ✦ zpět (význam sdělení, bez obrazu); závěr Yggdrasilu ustoupí od deváté runy k celku (EN + IS)
+const RUNAR_PROMPT_VERSION = 'v5.45-kenaz-open-image';   // 2026-12-06: Kenaz B a G (EN test) — obraz s otevřeným začátkem, pokračování do věty 3 se střídá, ✦ ze sféry
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -2903,7 +2904,12 @@ function _promptDraws(prompt, lang) {
     if (!isIs && typeof SFERY_VETY !== 'undefined')
       Object.keys(SFERY_VETY).forEach(function (rn) {
         Object.keys(SFERY_VETY[rn]).forEach(function (sf) {
-          if (p.indexOf(SFERY_VETY[rn][sf].z2) !== -1) { out.vety = sf; out.vety_runa = rn; }
+          var sv = SFERY_VETY[rn][sf];
+          if (p.indexOf(sv.z2) === -1) return;
+          out.vety = sf; out.vety_runa = rn;
+          // 2026-12-06: které pokračování obrazu padlo (SFERY_VETY.pokr) a jestli ✦ jela ze zdroje sféry
+          (sv.pokr || []).forEach(function (k, i) { if (p.indexOf(k.z3) !== -1) out.vety_pokr = i; });
+          if (sv.mysl && p.indexOf(sv.mysl) !== -1) out.vety_mysl = 1;
         });
       });
 
@@ -4521,10 +4527,13 @@ var RUNE_IMAGES = [
   // ve volbě obrazu a v READING COMPOSITION. F (oheň potřebuje potravu) = dnešní S3 se stejným slovem významu → pod S3, s řízením.
   ['Kenaz', 'any', 'Á leiðinni upp hlíðina fer sandur í skónum að ráða hverju skrefi.', 'On the way up the slope, the sand in your boot starts deciding every step.', 'það sem lítill hlutur sýnir', 'what a small thing shows', 'E', '', '', '', '', 'A'],
   ['Kenaz', 'any', 'Á toppnum hristirðu úr skónum sandkorn sem virtist vera steinn.', 'At the top you shake out a grain of sand that felt like a stone.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'B'],
+  // 2026-12-06 (owner „zkusíme v appce“): B a G s otevřeným začátkem — co se stane dál, dostane až věta 3 (SFERY_VETY.pokr). Předchozí dva obrazy vypnuté (IMG_VYPNUTE).
+  ['Kenaz', 'any', 'Það er eitthvað í skónum sem meiðir eins og steinn, en áfram er gengið.', 'Something in the boot presses like a stone, and the walk goes on.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'B'],
   ['Kenaz', 'any', 'Af toppnum sérðu að leiðin sem þú forðaðist var sú stysta allan tímann.', 'From the summit you see the path you avoided was the shortest all along.', 'það sem ekki verður aftur tekið', 'what cannot be taken back', 'E', '', '', '', '', 'D'],
   ['Kenaz', 'any', 'Þegar þú tálgar skeið við eldavélina lendirðu á kvisti og skaftið verður að sveigja fram hjá honum.', 'Carving a spoon by the stove, you hit a knot, and the handle must curve around it.', 'það sem efniviðurinn leyfir', 'what the material allows', 'D', '', '', '', '', 'E'],
   ['Kenaz', 'any', 'Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö.', 'On the beach the driftwood runs out, and soon the fire lights only the two of you.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3'],   // skládačka F
   ['Kenaz', 'any', 'Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast.', 'When the fire on the beach catches, the others come one by one to sit.', 'eldurinn sem safnar fólki saman', 'the fire that gathers people', 'E', '', '', '', '', 'G'],
+  ['Kenaz', 'any', 'Eldurinn í fjörunni er að slokkna og allir færa sig aðeins nær.', 'The fire on the beach burns low, and everyone moves a little closer.', 'það sem allir njóta góðs af', 'what everyone enjoys', 'E', '', '', '', '', 'G'],
   // H jen v zimě (owner 2026-12-04 20:34 „dobrý obraz kolem Vánoc. přes rok by to mělo být něco jiného“); admin volba ho pustí kdykoli.
   ['Kenaz', 'cold', 'Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu.', 'In church on Christmas Eve, a draught takes her candle, and you relight it from yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'H'],
   ['Gebo', 'any', 'Þú lánar nágrannanum kerruna þína, og um haustið liggur lambalæri á tröppunum hjá þér.', 'You lend the neighbour your trailer, and in the autumn a leg of lamb turns up on your step.', 'að gefa og þiggja', 'giving and receiving', 'D'],
@@ -4628,7 +4637,10 @@ var IMG_VYPNUTE = [
   'Kenaz|Hann hnoðar leirinn með ',
   'Kenaz|Fyrir svefninn setur hún',
   'Kenaz|Varðeldurinn logar aðein',
-  'Kenaz|Hugmyndin sem hún krotað'
+  'Kenaz|Hugmyndin sem hún krotað',
+  // 2026-12-06: B a G mají obraz s otevřeným začátkem; tyhle střet zavřely hned v 1. větě (hlášení 9a4cdde0)
+  'Kenaz|Á toppnum hristirðu úr s',
+  'Kenaz|Þegar eldurinn í fjörunn'
 ];
 function _imgVypnuto(row) { return IMG_VYPNUTE.indexOf(_imgId(row)) !== -1; }
 
@@ -4665,26 +4677,41 @@ var SFERY_VETY_POKYN = {
     v1: 'Open with this picture in your own words, adding nothing that is not in it.',
     v2: 'Then say in plain words what the picture holds for a person. Your source: "{Z}" Let it come from there in your own words; name {R} in this sentence.',
     v3: 'Then one sentence that stays in the same scene and shows its other side. Your source: "{Z}" No advice.',
+    v3p: 'Then one sentence that stays in the same scene and carries it on. Your source: "{Z}" It belongs to this sentence only. No advice.',
     v4: 'End on one open question that grows out of this tension: "{N}". Not about what the seeker feels or knows, and not a lesson.',
   },
 };
+// OBRAZ NA ČÁSTI (2026-12-06, owner „mnohem lepší. všechno“, „zkusíme v appce“; kostra V4 H87, docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md
+// oddíly 5–7): řádek s `pokr` má obraz, který končí nerozhodnutý; pokračování (z3) jde jen do věty 3 a se svým napětím (n) se střídá ze sáčku — jednou
+// vyhraje jedna síla, podruhé druhá. `mysl` = zdroj ✦ sféry místo Kolekce. KLEC SLOVNÍKU (owner „klec, která nás drží“): z2, n a mysl mluví o člověku,
+// rekvizity obrazu (oheň, dřevo, bota) jsou jen v obraze a v pokračování — sol slova ze zdroje vysloví, proto se neberou zákazem, ale nedají se mu.
 var SFERY_VETY = {
   Kenaz: {
     A: { z2: 'Something small that rubs with every step shows where attention is needed; it decides the way until someone looks at it.',
          z3: 'Carried along, the small thing grows until it sets the pace of the whole climb.',
          n: 'going on with it, or stopping to look' },
-    B: { z2: 'Once looked at, a thing shows its true size; much of the weight came from not stopping.',
-         z3: 'The relief can come with knowing it could have been seen much earlier.',
-         n: 'the size a thing has, and the size it gains while no one looks' },
+    B: { z2: 'What no one looks at keeps the size it feels; a closer look gives a thing its own size.',
+         pokr: [
+           { z3: 'It can be borne a little further, and then a little further, and by now it sets the pace.',
+             n: 'the pace someone chose, and the pace set by what was never looked at' },
+           { z3: 'The boot comes off, and on the palm lies one grain of sand.',
+             n: 'how little a thing is, and how much it weighed' },
+         ],
+         mysl: 'Looking at a thing can be lighter than carrying it unseen.' },
     D: { z2: 'Seen from above, what was avoided shows plainly, and what is seen cannot be unseen.',
          z3: 'Knowing it changes how the way already walked looks, not the steps that were taken.',
          n: 'what is now seen, and what will be done with it' },
     E: { z2: 'Making something meets what is already inside the material; the shape comes from the hand and the wood together.',
          z3: 'Forcing the plan straight through the knot would split the wood.',
          n: 'the shape that was planned, and the shape the material allows' },
-    G: { z2: 'Where a fire is lit, people gather; the fire keeps them, and they keep the fire.',
-         z3: 'When everyone sits close and waits, no one reaches for the next piece of wood.',
-         n: 'gathering at the warmth, and keeping it alive' },
+    G: { z2: 'The better a place feels, the easier it is to stop giving it attention.',
+         pokr: [
+           { z3: 'The driftwood lies just beyond the light, and no one wants to lose their place.',
+             n: 'a comfort so good that no one gets up, and what that comfort costs' },
+           { z3: 'Someone gets up, walks into the dark, and comes back with an armful of driftwood.',
+             n: 'keeping a good place, and being the one who leaves it for the others' },
+         ],
+         mysl: 'What everyone enjoys is easily left to someone else.' },
     H: { z2: 'Light passed from one flame to another does not grow less in the first.',
          z3: "Holding on to one's light for fear of losing it leaves the other in the dark.",
          n: 'giving light, and fearing to have less of it' },
@@ -4696,10 +4723,17 @@ function _vetyPlan(drawn, lang) {
   var p = _imgSfera.split('|'), x = p[0] === drawn.n && SFERY_VETY[p[0]] && SFERY_VETY[p[0]][p[1]];
   var T = SFERY_VETY_POKYN.en;
   if (!x) return null;
+  var k = x.pokr ? x.pokr[+_seasonBagPick('pokr', p[0] + '_' + p[1], x.pokr.map(function (_, i) { return String(i); }))] : x;
   return { runa: p[0], stitek: p[1], v1: T.v1,
            v2: T.v2.replace('{Z}', x.z2).replace('{R}', p[0]),
-           v3: T.v3.replace('{Z}', x.z3),
-           v4: T.v4.replace('{N}', x.n) };
+           v3: (x.pokr ? T.v3p : T.v3).replace('{Z}', k.z3),
+           v4: T.v4.replace('{N}', k.n) };
+}
+// Zdroj ✦ plánu vět (SFERY_VETY.mysl) ve tvaru sféry pro _thoughtLine; jen EN jako plán sám. Bez něj ✦ dál z Kolekce.
+function _vetyMysl(r, lng) {
+  var p = (lng !== 'is' && _imgSfera) ? _imgSfera.split('|') : null;
+  var x = p && r && p[0] === r.n && SFERY_VETY[p[0]] && SFERY_VETY[p[0]][p[1]];
+  return (x && x.mysl) ? { mysl: { en: x.mysl } } : null;
 }
 // Sféra obrazu, který TOHLE čtení vylosovalo (stash _imgSfera = 'Runa|S2', nastavuje _seasonalImagery) — jen pro tutéž runu.
 function _sfera(drawn) {
@@ -5891,7 +5925,7 @@ function _thoughtRuny(kind, runes, lng) {
   var r = (runes || [])[_THOUGHT_SOURCE[kind]];
   if (!r) return '';
   if (kind !== 'SINGLE') { var L = lng === 'is' ? 'is' : 'en'; return THOUGHT_LINE_VYKLAD[L](L === 'is' ? rnPrompt(r, L) : (r.n === 'Blank' ? 'the Blank rune' : r.n)); }
-  return _thoughtLine(lng, r, _sfera(r));   // sféra obrazu jen u single (P22)
+  return _thoughtLine(lng, r, _sfera(r) || _vetyMysl(r, lng));   // sféra obrazu jen u single (P22); plán vět s vlastní myšlenkou (2026-12-06)
 }
 function _promptKonec(kind, runes, lng, sMyslenkou) {
   var out = '';

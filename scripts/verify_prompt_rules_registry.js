@@ -126,8 +126,11 @@ const DATA = /^(PERSON|DRAWN|SEEKER|LIFE|AREA|SEEKING|INTENTION|QUESTION|REALM|E
       Object.keys(VP).forEach((rn) => Object.keys(VP[rn]).forEach((sf) => {
         const z = VP[rn][sf], k = rn + ' ' + sf;
         pridej(L, 'plan_vet[' + k + '].v2', VT.v2.replace('{Z}', z.z2).replace('{R}', rn));
-        pridej(L, 'plan_vet[' + k + '].v3', VT.v3.replace('{Z}', z.z3));
-        pridej(L, 'plan_vet[' + k + '].v4', VT.v4.replace('{N}', z.n));
+        (z.pokr || [z]).forEach((x, i) => {   // 2026-12-06: obraz na části — každé pokračování a jeho napětí zvlášť
+          const kk = 'plan_vet[' + k + (z.pokr ? '.' + i : '') + ']';
+          pridej(L, kk + '.v3', (z.pokr ? VT.v3p : VT.v3).replace('{Z}', x.z3));
+          pridej(L, kk + '.v4', VT.v4.replace('{N}', x.n));
+        });
       }));
     }
     // 2026-09-30: pokyn k obrazu se zvířetem (IMG_POSTAVA) — jen u 11 obrazů; fixture ho nevylosuje, takže by ho registr nikdy neviděl.

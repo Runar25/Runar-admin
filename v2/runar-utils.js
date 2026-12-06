@@ -471,7 +471,12 @@ function _promptDraws(prompt, lang) {
     if (!isIs && typeof SFERY_VETY !== 'undefined')
       Object.keys(SFERY_VETY).forEach(function (rn) {
         Object.keys(SFERY_VETY[rn]).forEach(function (sf) {
-          if (p.indexOf(SFERY_VETY[rn][sf].z2) !== -1) { out.vety = sf; out.vety_runa = rn; }
+          var sv = SFERY_VETY[rn][sf];
+          if (p.indexOf(sv.z2) === -1) return;
+          out.vety = sf; out.vety_runa = rn;
+          // 2026-12-06: které pokračování obrazu padlo (SFERY_VETY.pokr) a jestli ✦ jela ze zdroje sféry
+          (sv.pokr || []).forEach(function (k, i) { if (p.indexOf(k.z3) !== -1) out.vety_pokr = i; });
+          if (sv.mysl && p.indexOf(sv.mysl) !== -1) out.vety_mysl = 1;
         });
       });
 
