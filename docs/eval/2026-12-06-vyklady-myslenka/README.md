@@ -4,6 +4,9 @@
 Závěry výkladů vlastní `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md`. Myšlenku ✦ u single vlastní `v2/runar-character.js`.
 Odchod ✦ z výkladů je zapsaný v RUNAR_DECISIONS.md 2026-12-03 (2).
 
+**Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
+**Stav:** návrh čeká na ownerovu volbu (oprava závěru Yggdrasilu a Podkovy, varianta ✦ V1–V3, dynamika D1–D4).
+
 ## Odkud to jde
 - Owner 2026-12-06 nad prvními čteními s novými závěry (Kříž efdab89b, Yggdrasil f805890a, Norny 71742903): *„čtení zní dobře. hezký příběh
   a dobře se čte, ale to je celé. v single je větší dynamika.“*
