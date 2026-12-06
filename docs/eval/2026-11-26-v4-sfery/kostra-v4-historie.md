@@ -323,7 +323,7 @@ a ledu (spíš Hagalaz). Podrobně: [runa-dne.md](runa-dne.md).
 | 4M4 | varianta v knihovně nese atmosféru své řady emocí a emoci nejmenuje (měří značení knihovny, ne model — obraz model nepíše) | stroj + slepý soudce: text → řada (nový) |
 | 4M5 | varianty téže sféry se neopakují | stroj: nejdelší společný úsek |
 | 4M6 | islandština | GreynirCorrect + korpus vazeb |
-| 4M7 | žádný tik („does not … it simply“, „is not X, it is Y“) — od 2026-12-05 figura povolená (H74); jak měřit opakování, aby se na to nezapomnělo, hledá Runar-tune | stroj nad knihovnou |
+| 4M7 | figura popření (*„does not … it simply“*, *„…, not a loss“*) povolená (H74); vadí **opakování** → brána ve `scripts/verify_obrazy_navrh.js`: nejvýš 1 text s figurou na runu a nejvýš 1 z 10 textů knihovny (2026-12-06; produkce sol 0/277, Opus v srpnu 16/69) | stroj, commit knihovny |
 
 ## 8. Otevřené otázky (❓) a návrhy čekající na ownera
 > **2026-11-27:** 4R3 a 4R9 odpověděl owner směrem v bodě 2.14 (obraz dodáváme my, model ho upravuje; střídání losem); k 4R1 řekl, že

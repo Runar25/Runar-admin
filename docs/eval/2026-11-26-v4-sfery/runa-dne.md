@@ -117,8 +117,9 @@ jak to má být podle V4“*). Podklad, ne schválené. Kontrola proti kostře o
 význam) a jádru 4J (stroj `kontrola_tvaru.py` + čtení labu, bez soudce):
 1. **Délka a osoba:** 25 × 14–16 slov, všechny ve 3. osobě, žádné „you“. Oblíbená slova modelu (*beneath, still, thin, while*) nikde.
 2. **Červená stroje:** Jera *„… weeded back in June“* — přesný čas; tutéž vadu měl obraz Hagalazu „in June“ (t0/README.md).
-3. **Figura popření:** 5 z 25 (Wunjo *„does not wait“*, Eihwaz *„not break through“*, Sowilo *„no direction, only…“*, Ingwaz *„not a loss“*,
-   Ansuz *„no longer“*) — každá zvlášť v pořádku (H74), dohromady pětina sady ve stejné stavbě; Ingwaz *„not a loss“* utěšuje.
+3. **Figura popření:** 3 z 25 — Eihwaz *„its strength is to stand, not break through“*, Sowilo *„no direction, only where…“*,
+   Ingwaz *„a circle closed, not a loss“* (utěšuje). Do 2026-12-06 tu stálo „5 z 25“ — lab počítal i samotné popření (Wunjo, Ansuz),
+   které figurou není (popření + oprava). Zarážka v `scripts/verify_obrazy_navrh.js` (nejvýš 1 z 10) by sadu zastavila: 3 > 2.
 4. **Útěcha u těžkých run (4J5):** Isa *„the ice lets go in its own time“* — „není to konec“ z ownerova popisu Isy, podle T3 smí; Hagalaz,
    Nauthiz, Thurisaz, Perth, Tiwaz bez útěchy.
 5. **Kruh nedrží u 21 run:** runa dne má vést do čtení **téže sféry** (H68), ale vrstvy a sféry v knihovně mají jen Hagalaz, Isa, Raidho,

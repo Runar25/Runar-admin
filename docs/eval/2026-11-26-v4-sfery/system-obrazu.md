@@ -56,7 +56,7 @@ ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj
 6. **Islandsky** psáno islandsky, Greynir + korpus (CLAUDE.md §2).
 7. **Owner** dává konečnou známku; jen owner dává A. Odmítnuté obrazy jdou do `knihovna/stare/` s jeho slovy.
 
-## 4. Co hlídá stroj (`scripts/verify_obrazy_navrh.js`, pre-commit; `--test` 30 útoků)
+## 4. Co hlídá stroj (`scripts/verify_obrazy_navrh.js`, pre-commit; `--test` 32 útoků; figura popření nejvýš 1× na runu a 1 z 10 textů)
 Vrstvy 3–6 s citací doslova z popisu a ≥ 2 podobami · sféra s dějem mezi ≥ 2 existujícími vrstvami, citací, situací a stínem · u každé sféry
 zapsané, jestli je **souboj dvou sil** (A v obraze · B jedna síla vyhraje vždy · C stav, odhalení, srovnání) a proč — kostra H71 · seznam jevišť,
 každé s jednou z pěti domén ·

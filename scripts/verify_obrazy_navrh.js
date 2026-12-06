@@ -226,14 +226,41 @@ function test() {
   if (ZK(dva).length) sel.push('falešně červená: dva obrazy s kroupami (' + ZK(dva).join(' · ') + ')');
   const kenaz = { obrazy: [{ ...dobry.obrazy[0] }] };
   if (zkontroluj('docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json', kenaz, null, 'C').length) sel.push('falešně červená: Kenaz P22 bez sfér');
+  // figura popření: opakování chytit, jednu větu a samotné „only“ pustit
+  pocet++; if (!opakovaniFigury([{ kde: 'a', runa: 'Isa', en: 'The ice is not the end, only a pause.' }, { kde: 'b', runa: 'Isa', en: 'The river is not gone; it simply waits.' }]).length) sel.push('figura 2× u jedné runy');
+  pocet++; if (!opakovaniFigury(Array.from({ length: 10 }, (_, i) => ({ kde: 'x' + i, runa: 'R' + i, en: i < 2 ? 'A circle closed, not a loss.' : 'The wave takes the shoes.' }))).length) sel.push('figura 2 z 10');
+  if (opakovaniFigury([{ kde: 'a', runa: 'Kenaz', en: 'Kenaz is a light that reaches only a step ahead.' }, { kde: 'b', runa: 'Kenaz', en: 'Once the troll is named, no one sees plain rock.' }]).length) sel.push('falešně červená: samotné „only“ / samotné popření');
   if (sel.length) { console.log('FAIL scripts/verify_obrazy_navrh.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_obrazy_navrh --test: ' + pocet + ' útoků chyceno, 2 správné případy prošly');
 }
 
+// ── Figura popření „X does not Y; it only Z“ — OPAKOVÁNÍ, ne figura sama (owner 2026-12-05: „takže to povolujeme“, kostra H74;
+// k počítání: „k čemu nám to bude, pokud to bude jen někde ležet … najdi řešení“, DECISIONS 2026-12-05 (9): počet buď zastaví, nebo pryč).
+// Jedna věta s figurou je v pořádku; vadí, když ji nese mnoho textů — čtenář pak každý den vidí tutéž stavbu. Měřeno: produkce se solem
+// 0 z 277 EN čtení, celá produkce 5/277 (2 %); rané pokusy s Opusem 16/69 (23 %) — odtud dojem „tiku“ (kruh-rozbor.md oddíl 12).
+// Brána: v knihovně V4 nejvýš 1 text s figurou na runu a nejvýš 1 z 10 textů celkem (od 10 textů). Vzor chytá popření + opravu
+// („not … , only / simply / just“, „…, not a loss“), ne samotné „only“ ani samotné popření.
+const FIGURA = [
+  /\b(?:not|no|never|no longer|isn't|doesn't|don't|aren't|wasn't)\b[^.;:]{0,60}?(?:,|;|—|–|:)\s*(?:it\s+|they\s+|but\s+)?(?:is\s+|are\s+)?(?:only|simply|just)\b/i,
+  /,\s+not\s+(?:a|an|the|to)?\s*[a-z]+(?:\s+[a-z]+){0,2}[.!?]?\s*$/i,
+  /\b(?:do|does|is|are)\s+not\b[^.]{0,60}\.\s+(?:They|It)\s+[a-z]+/,   // „The runes do not predict your fate. They remind you…“
+];
+function figura(en) { return FIGURA.some(r => r.test(String(en || ''))); }
+function opakovaniFigury(polozky) {   // polozky: [{kde, runa, en}]
+  const v = [], sFig = polozky.filter(p => figura(p.en));
+  const naRunu = {};
+  for (const p of sFig) (naRunu[p.runa] = naRunu[p.runa] || []).push(p.kde);
+  for (const [r, k] of Object.entries(naRunu)) if (k.length > 1) v.push('figura popření u runy ' + r + ' ' + k.length + '× (nejvýš 1): ' + k.join(', '));
+  if (polozky.length >= 10 && sFig.length > Math.floor(polozky.length / 10))
+    v.push('figura popření v ' + sFig.length + ' z ' + polozky.length + ' textů knihovny (nejvýš 1 z 10 — tatáž stavba všude): ' + sFig.map(p => p.kde).join(', '));
+  return v;
+}
+module.exports = { figura, opakovaniFigury };
+
 if (process.argv[2] === '--test') test();
-else {
+else if (require.main === module) {
   const soubory = najdi(path.join(ROOT, 'docs', 'eval'), []);
-  const vady = [];
+  const vady = [], texty = [];
   for (const s of soubory) {
     const rel = path.relative(ROOT, s).replace(/\\/g, '/');
     let d = null; try { d = JSON.parse(fs.readFileSync(s, 'utf8')); } catch (e) { vady.push(rel + ': není platný JSON'); continue; }
@@ -242,7 +269,12 @@ else {
       try { sf = JSON.parse(fs.readFileSync(path.join(path.dirname(s), d.sfery), 'utf8')); } catch (e) { vady.push(rel + ': sfery „' + d.sfery + '“ nejdou načíst'); }
     }
     vady.push(...zkontroluj(rel, d, sf, popisy()));
+    for (const o of (d && Array.isArray(d.obrazy) ? d.obrazy : [])) {
+      const sfr = String(o.sfera || '');
+      texty.push({ kde: rel + ' ' + o.id, runa: sfr.includes(' ') ? sfr.split(' ')[0] : rel, en: o.en });   // bez jména runy ve sféře = runa souboru
+    }
   }
+  vady.push(...opakovaniFigury(texty));
   if (vady.length) { for (const v of vady) console.log('FAIL  ' + v); process.exit(1); }
   console.log('OK  návrhy obrazů: ' + soubory.length + ' souborů — sféra = děj mezi vrstvami, každé slovo nese vrstvu nebo jeviště, metrické jednotky, nejvýš ' + MAX + ' slov');
 }
