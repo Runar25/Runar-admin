@@ -14544,7 +14544,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Co:** lanes v CLAUDE.md podle témat místo „read měří, tune převádí do kódu“: CODE-tune = appka a provoz (+ single v2 do V4); Runar-read
   = výklady včetně kódu a nasazení; Rúnar V4 = obrazy a V4 včetně převodu do produkce. Každá si sama ověří IS i EN a nasadí. Ownerovi jen
   vlastní výsledek — Stop-hook CIZÍ PRÁCE (`hooks/claude/runar-zprava-check.py`, pravidlo 10). Při vadě zprávy hook chce jen doplněk, ne
-  celou zprávu znovu (owner 11:11 *„proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!“*). `v2/runar-character.js`
-  a `v2/runar-config.js` mezi sdílenými soubory (`_SDILENE` v `hooks/pre-commit.py`) — sahají do nich teď tři session.
-- **Nosič:** hooks/claude/runar-zprava-check.py (pravidla 10 a DOPLNĚK), hooks/pre-commit.py (`_SDILENE`), scripts/verify_hooky_claude.py
+  celou zprávu znovu (owner 11:11 *„proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!“*). `runar-character.js`
+  do `_SDILENE` nejde: hook pravidel při dotyku by u něj zastavil zápis dřív, než ukáže pravidla zadání (samotest 9–11, 50).
+- **Nosič:** hooks/claude/runar-zprava-check.py (pravidla 10 a DOPLNĚK), scripts/verify_hooky_claude.py
 - Affected doc(s): CLAUDE.md (lanes) — v témže commitu.

@@ -180,13 +180,11 @@ Víc session naráz: **CODE** tune · read · tree · web a k nim **Cowork** (re
 Cowork kód nediagnostikuje, CODE nerozhoduje o obsahu a designu; o kódu se Cowork **ptá** („vidím X — najdi zdroj“).
 **Handoff začíná `psáno proti commitu <hash>`** (zastaralý CODE odmítne sám) a má sekci `ZMĚNĚNO:` (i prázdnou).
 **Lanes** (prefix commitu = lane; `git log` je akční log, do DECISIONS jen co git nevidí: deploy, SQL ownera, rozhodnutí):
-⭐ **Jedna session = jedno téma, od návrhu po nasazení** (DECISIONS 2026-12-06 (4)): navrhne, změří, zapíše do kódu, ověří (IS i EN sama) a nasadí;
-nic, co zvládne sama, nepředává. Ownerovi hlásí jen svůj výsledek (Stop-hook CIZÍ PRÁCE), drží jeden seznam otevřených otázek a neopakuje ho.
-- **CODE-tune** `[tune]`: appka a provoz — reader UI/CSS, translations, config, pricing, auth, app, journal, reporter, hlášení, upozornění, ikony,
-  platby, testy, BACKLOG; single čtení v2 do spuštění V4.
-- **CODE-read** `[read]`, session **Runar-read**: výklady (Norny, Kříž, Podkova, Yggdrasil) — návrh, měření, buildery spreadů, nasazení `claude-proxy`.
-- **CODE-read** `[read]`, session **Rúnar V4**: obrazy a celé V4 (lab `docs/eval/2026-11-26-v4-sfery/`, vstup README) i převod do produkce;
-  předmět commitu zmíní V4.
+⭐ **Jedna session = jedno téma, od návrhu po nasazení** (DECISIONS 2026-12-06 (4)): navrhne, změří, zapíše, ověří (IS i EN sama), nasadí; nic, co
+zvládne sama, nepředává; ownerovi jen svůj výsledek (Stop-hook CIZÍ PRÁCE), jeden seznam otevřených otázek bez opakování.
+- **CODE-tune** `[tune]`: appka a provoz (reader UI/CSS, translations, config, pricing, auth, journal, reporter, hlášení, upozornění, platby, testy, BACKLOG, single v2).
+- **CODE-read** `[read]`: session **Runar-read** = výklady (Norny, Kříž, Podkova, Yggdrasil) i s kódem a nasazením · session **Rúnar V4** = obrazy
+  a celé V4 (lab `docs/eval/2026-11-26-v4-sfery/`, vstup README) i převod do produkce, předmět commitu zmíní V4.
 - **CODE-tree** `[tree]`: vizuální engine stromu (`runar-tree-prod.js` z `build_tree_production.py`, tree-lab composery, `tree_state`); doc `RUNAR_TREE.md`.
 - **CODE-web** `[web]`: therunekeeper.com (`web/`), registrace, nákup Rúnakortu; appku (`v2/`) jen ČTE, změny předává vlastníkovi.
 - **`dverg-tarot/`** `[dverg]`: Dverg Tarot, samostatný produkt mimo Rúnara; Rúnarovy session nesahají (`dverg-tarot/README.md`) · **Cowork** `[cowork]`: design, docs, eval-obsah, copy, handoffy; repo READ-ONLY přes `git show HEAD:`.
