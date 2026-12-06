@@ -5,7 +5,7 @@ Závěry výkladů vlastní `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md
 Odchod ✦ z výkladů je zapsaný v RUNAR_DECISIONS.md 2026-12-03 (2).
 
 **Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
-**Stav:** návrh čeká na ownerovu volbu (oprava závěru Yggdrasilu a Podkovy, varianta ✦ V1–V3, dynamika D1–D4).
+**Stav:** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (5)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.
 
 ## Odkud to jde
 - Owner 2026-12-06 nad prvními čteními s novými závěry (Kříž efdab89b, Yggdrasil f805890a, Norny 71742903): *„čtení zní dobře. hezký příběh
@@ -52,3 +52,18 @@ Bez API nejde žádnou z variant změřit na modelu. Zkouší se nasazením a č
 
 ## Hranice
 Návrh, neměřený. „You see“ 6× jen v čtení f805890a; v dalších 24 EN výkladech za 90 dní 4× celkem.
+
+## 4. Ownerova volba (2026-12-06) a co se nasadilo
+- Owner k ukázkám: *„dvě ruce určitě není potřeba pořád používat, to nemá být doslovný posun slov do myšlenky, právě že v myšlence nemá být
+  obraz vůbec přítomný, má to být význam toho sdělení!“* Ukázky V1–V3 nesly slova obrazu (sáně, bahno, dveře), proto žádná neplatí doslova.
+- **v5.44 ✦ výkladu** (EN): *„… a single sentence of at most 12 words: the point of this whole reading, the one thing the seeker takes away.
+  It carries what <runa> is in this reading. Say it as a plain truth about how things are: no picture, no scene and no object from the reading,
+  and name no rune. Not a question, no advice about their life, no claim about what they feel or know, no comfort.“* IS psáno islandsky
+  (Greynir 0 nálezů, korpus v komentáři u `THOUGHT_LINE_VYKLAD` ve `v2/runar-character.js`). Zdrojová runa: Kříž střed, Norny Skuld, Podkova
+  runa 7, Yggdrasil runa 4. Dostane ji tarif s `reading_thought` (jako u single).
+- **v5.44 Yggdrasil:** do závěru přibylo *„This closing sentence comes after the ninth rune's part, at the end of its text: step back from that
+  rune to the whole tree.“* / *„Þessi lokasetning kemur á eftir hluta níundu rúnarinnar, í lok textans. Þar víkur hún frá þeirri rún að
+  heildinni.“* Podkova zatím beze změny (owner: konec nechat, kromě Yggdrasilu).
+- Dynamika: owner *„4. můžeme zkusit. 5. úhel do toho dávat nebudeme. 6. můžeme zkusit. 7. může to být cesta. musíme zkoušet jednu po druhé,
+  ať v tom není guláš.“* → D1, D3, D4 po jedné, až owner přečte čtení s v5.44.
+

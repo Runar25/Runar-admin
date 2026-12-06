@@ -128,7 +128,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.40 (2026-12-05): Fehu — mléko ve sklenici po okraj místo vědra, kráva prodaná na podzim pryč.
 // v5.41 (2026-12-05): Kříž — osobitý závěr: co střed drží pohromadě (EN + IS).
 // v5.42 (2026-12-06): Yggdrasil — osobitý závěr: co ukáže jen celek (EN + IS).
-const RUNAR_PROMPT_VERSION = 'v5.43-horseshoe-landing';   // 2026-12-06: Horseshoe — osobitý závěr: kam se celý oblouk naklání (EN + IS)
+// v5.43 (2026-12-06): Horseshoe — osobitý závěr: kam se celý oblouk naklání (EN + IS).
+const RUNAR_PROMPT_VERSION = 'v5.44-vyklady-myslenka';   // 2026-12-06: výklady — myšlenka ✦ zpět (význam sdělení, bez obrazu); závěr Yggdrasilu ustoupí od deváté runy k celku (EN + IS)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -5872,12 +5873,25 @@ function _thoughtLine(lng, rune, sfera) {
 // 2026-12-03 (owner, hlášení 1df15b4c: „Měli by jsme odstranit myšlenku že všech spreadu.“; DECISIONS 2026-12-03 (2)): ✦ jen u single,
 // ze všech spreadů pryč. Do té doby KRIZ: 0, NORNS: 2, HORSESHOE: 6, YGGDRASIL: 3 (zdrojové pozice a důvody výš). Návrat = vrátit klíče
 // do mapy (§21: napřed pojmenovat, co na ✦ ve spreadu vadilo). Parser a kresba ✦ ve spreadu zůstávají (staré záznamy v deníku).
-var _THOUGHT_SOURCE = { SINGLE: 0 };
+// 2026-12-06 (owner nad prvními čteními s novými závěry: „myšlenka jako nosič toho, co si má seeker odnést, speciálně z dlouhého
+// příběhu, mi přijde ještě víc důležitá“ · „musí mít například význam té runy čtený z obrazu … co je závěrem toho čtení … musí to hodně
+// vystupovat“ · „v myšlence nemá být obraz vůbec přítomný, má to být význam toho sdělení“; DECISIONS 2026-12-06 (5)): ✦ zpět do výkladů.
+// Proti tehdejší ✦ (do 2026-12-03) vlastní znění THOUGHT_LINE_VYKLAD: žádný odstavec z Kolekce, žádný obraz, ne otázka — pointa celého
+// čtení nesená klíčovou runou. Zdrojové pozice beze změny (důvody výš). Důvod odchodu 2026-12-03 owner už neví.
+var _THOUGHT_SOURCE = { SINGLE: 0, KRIZ: 0, NORNS: 2, HORSESHOE: 6, YGGDRASIL: 3 };
+// IS psáno islandsky: Greynir 0 nálezů; korpus „kjarninn í“ 3566 · „í lestrinum“ 308 · „tekur með sér“ 1081 · „í þessum lestri“ 18 ·
+// „einfaldan sannleika“ 15 · „hvernig hlutirnir eru“ 1128 · „enginn hlutur“ 117 · „úr lestrinum“ 47.
+var THOUGHT_LINE_VYKLAD = {
+  en: function (jm) { return THOUGHT_MARK.en + ', one more line set apart — a single sentence of at most ' + THOUGHT_MAX_SLOV + ' words: the point of this whole reading, the one thing the seeker takes away. It carries what ' + jm + ' is in this reading. Say it as a plain truth about how things are: no picture, no scene and no object from the reading, and name no rune. Not a question, no advice about their life, no claim about what they feel or know, no comfort.'; },
+  is: function (jm) { return THOUGHT_MARK.is + '. Línan er ein setning, í mesta lagi ' + THOUGHT_MAX_SLOV + ' orð. Hún stendur sér á parti. Hún er kjarninn í lestrinum, það sem leitandinn tekur með sér. Hún ber það sem ' + jm + ' er í þessum lestri. Segðu það sem einfaldan sannleika um það hvernig hlutirnir eru. Engin mynd, ekkert atvik og enginn hlutur úr lestrinum. Nefndu enga rún. Engin spurning, engin ráð um líf leitandans, engin fullyrðing um hvað hann finnur eða veit og engin huggun.'; },
+};
 function _myslenkaPro(tier, admin) { return !!(TIERS[admin ? 'premium' : tier] || {}).reading_thought; }
 function _thoughtRuny(kind, runes, lng) {
   if (!Object.prototype.hasOwnProperty.call(_THOUGHT_SOURCE, kind)) return '';
   var r = (runes || [])[_THOUGHT_SOURCE[kind]];
-  return r ? _thoughtLine(lng, r, kind === 'SINGLE' ? _sfera(r) : null) : '';   // sféra obrazu jen u single (P22)
+  if (!r) return '';
+  if (kind !== 'SINGLE') { var L = lng === 'is' ? 'is' : 'en'; return THOUGHT_LINE_VYKLAD[L](L === 'is' ? rnPrompt(r, L) : (r.n === 'Blank' ? 'the Blank rune' : r.n)); }
+  return _thoughtLine(lng, r, _sfera(r));   // sféra obrazu jen u single (P22)
 }
 function _promptKonec(kind, runes, lng, sMyslenkou) {
   var out = '';
@@ -6727,7 +6741,7 @@ var RP_YGGDRASIL = {
     // osobitý závěr Yggdrasilu = revelation — co ukáže jen celek devíti run. Znění CODE-read (zavery-spreadu.md oddíl 5). IS: Greynir bez
     // nálezu kromě šumu „Endaðu“ (W001); „kemur í ljós“ 39759×, „ein og sér“ 9938×, „sést í heild“ 6×; „engin rúnanna“ 0× jen pro vzácné
     // slovo — týž tvar „engin þeirra“ 2314×. Věta „Settu breyttu myndina við hlið …“ odpadá (jako u Kříže).
-    landing:'NIÐURLAGIÐ — Endaðu á því eina sem kemur í ljós þegar myndin sést í heild. Engin rúnanna níu sýndi það ein og sér. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir“ og engin huggun. Ekki heldur dómur um líf leitandans.',
+    landing:'NIÐURLAGIÐ — Endaðu á því eina sem kemur í ljós þegar myndin sést í heild. Engin rúnanna níu sýndi það ein og sér. Þessi lokasetning kemur á eftir hluta níundu rúnarinnar, í lok textans. Þar víkur hún frá þeirri rún að heildinni. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir“ og engin huggun. Ekki heldur dómur um líf leitandans.',
     beats:[
       'Þetta eru ekki níu aðskildir lestrar — þetta er eitt líf séð í gegnum níu glugga.',
       // 2026-09-27: „Rúnar 1–3“ = 2. pád / jméno, ne „runy“ → celými větami s rúnirnar (dřív E001 i chyba tvaru).
@@ -6747,7 +6761,7 @@ var RP_YGGDRASIL = {
     positions:['RUNE 1 — Asgard (the seat high enough to see every other world from):','RUNE 2 — Vanaheim (gold that lies in daylight, not dug from under it):','RUNE 3 — Alfheim (a brightness the sun itself is measured against):','RUNE 4 — Midgard (a fence built from a giant\u2019s brows):','RUNE 5 — Jotunheim (weather no fence was ever built to hold):','RUNE 6 — Svartalfheim (hands working unseen, shaping what the others carry):','RUNE 7 — Nidavellir (wealth that was found, not grown):','RUNE 8 — Niflheim (one spring, feeding eleven rivers, fed by none):','RUNE 9 — Hel (the quiet the roots feed on):'],
     intro:'The seeker draws nine runes — the Yggdrasil, nine worlds.',   // 2026-10-11: „Once a year.“ pryč — důvod u IS výš
     // 2026-12-06 (DECISIONS 2026-12-06 (2)): osobitý závěr Yggdrasilu (revelation, RUNAR_SPREADY „Co má uživatel cítit na konci“).
-    landing:'THE LANDING — End on the one thing that only the whole picture shows: something none of the nine runes showed on its own. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker\'s life.',
+    landing:'THE LANDING — End on the one thing that only the whole picture shows: something none of the nine runes showed on its own. This closing sentence comes after the ninth rune\'s part, at the end of its text: step back from that rune to the whole tree. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker\'s life.',
     beats:[
       'This is not nine separate readings — it is one life seen through nine windows.',
       'Runes 1–3 (Crown): what shows itself — speak of what stands in the light and is seen.',
