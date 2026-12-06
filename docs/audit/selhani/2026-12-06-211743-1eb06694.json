@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-06 21:17:43",
+ "session": "1eb06694-9b7a-4085-9109-b701a8016683",
+ "lane": "CODE-read",
+ "citace": "1. presne tak, vzdy tak ma byt schovano vice moznosti, jak pozitivnich tak negativnich a kdyz jsi to ted identifikovat, jsi schopny to udelat i priste a vytvorita takove nechci rict obrazy ale. jak moc chceme aby to byl vylozene obraz? nema byt obraz tvoreny jinak podle vrstev. neni tohle spis jen popis urcite lidske situace ktera v jine forme muze byt  ve cteni najit svoje misto. \n\n4. 3 veta zni ",
+ "co": "Ukázka runy dne jako obrazu na lavičce u Ansuz a tichý předpoklad protažený celým kruhem. Přitom owner 2026-12-05 (O8) řekl, že runa dne je stejný druh věty jako ✦, napětí sfér Kenazu jsou zapsaná a Kenaz je zkušební runa.",
+ "kde_bydlelo": "docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md oddíl 2, konzultace/zdroj-gemini-kruh-2026-12-05.md (O8, O9), docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md oddíl 3. Kostra oddíl 2 ale dál říkala starší „obraz i význam“ (H7) a o Kenazu jako zkušební runě nic.",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "hooks/claude/runar-oznameni.py kostra_v4(): když owner píše o runě dne, myšlence, sféře, obrazu nebo větě, hook k jeho zprávě vypíše živé řádky kostry V4 k tomu pojmu (test ve scripts/verify_hooky_claude.py). Rozpor v kostře opraven (H77–H80).",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

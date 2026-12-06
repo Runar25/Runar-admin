@@ -161,6 +161,21 @@ def over(d):
         r = py(d, 'runar-oznameni.py', {'session_id': SID + 'sp', 'prompt': '3. ano'})
         ok('spoušť zprávy: obyčejná odpověď ownera paměť nepřidá', 'PRAVIDLA Z PAMĚTI' not in r.stdout, r.stdout[:150])
 
+        # kostra V4 k pojmu ve zprávě (CODE-read 2026-12-06, kniha selhání 2026-12-06-211743): živý řádek kostry, i když owner píše bez diakritiky
+        tmpk = tempfile.mkdtemp(prefix='verify-kostra-')
+        kenv = dict(os.environ, RUNAR_LANE_DIR=tmpk, RUNAR_ROOT=R)
+        def kos(text, lane='CODE-read'):
+            open(os.path.join(tmpk, SID + 'kv.txt'), 'w', encoding='utf-8').write(lane)
+            x = py(d, 'runar-oznameni.py', {'session_id': SID + 'kv', 'prompt': text}, env=kenv).stdout
+            return json.loads(x)['hookSpecificOutput']['additionalContext'] if x.strip() else ''
+        r = kos('denni runa by nemel byt obraz, spis jako myslenka, navazana na sfery')
+        ok('kostra V4: zpráva bez diakritiky o runě dne ukáže její řádek, ✦ i kruh', '| runa dne |' in r and '| myšlenka ✦ |' in r and '- **Kruh**' in r, r[:200])
+        ok('kostra V4: každý hledaný řádek v kostře je', 'v kostře není' not in kos('denni runa, myslenka, sfera, obraz, 3. veta') , 'oprav KOSTRA_POJMY')
+        ok('kostra V4: „3. ano“ nic nepřidá', 'KOSTRA V4' not in kos('3. ano'), '')
+        ok('kostra V4: obrazovka není obraz', 'KOSTRA V4' not in kos('1. obrazovka v menu je moc velka'), '')
+        ok('kostra V4: jiná lane ji nedostane', 'KOSTRA V4' not in kos('denni runa a myslenka', 'CODE-tune'), '')
+        shutil.rmtree(tmpk, ignore_errors=True)
+
         p = prepis('1. Hotovo.'); soubory.append(p)
         r = py(d, 'runar-context.py', {'session_id': SID, 'transcript_path': p, 'source': 'startup'})
         ok('kontext po startu vrátí pravidla', r.returncode == 0 and len(r.stdout) > 500 and 'RUNAR' in r.stdout, str(len(r.stdout)) + ' zn. ' + r.stderr[-150:])

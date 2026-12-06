@@ -214,6 +214,19 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 76. **Časové údaje do obrazu nepatří** (2026-12-06, k „For years she saves him the chair…“): *„žádné for years, tohle už jsem vysvětloval“* ·
     *„časové údaje jsou úplně zbytečné, viz čekat na někoho, kdo nikdy nechtěl přijít. proč bych tam měl dávat nějaký časový údaj, aby ho pak
     model použil???“*
+77. **Runa dne není obraz** (2026-12-06, k ukázce labu „On the bench between two people lies a word…“): *„denní runa by neměla být obraz. je to podobné jako
+    myšlenka, ale navázané na sféry, třeba jejich napětí. ale to by mělo být zapsané … je to kruh, který je potřeba držet“*. Totéž říkal 2026-12-05
+    (O8, kruh-rozbor oddíl 2); v kostře ale zůstalo starší „obraz i význam“ z H7.
+78. **Myšlenka ✦ je hlubší verze obrazu** (2026-12-06, k „What could be asked instead of guessed?“ — *„3. věta zní dobře, myšlenka ještě lépe“*):
+    *„myšlenka nemá být převyprávění obrazu, ale jeho hlubší verze. to by sedělo.“*
+79. **Lidská situace není obraz; runy dnešním životem** (2026-12-06, k lavičce a k „čekat na někoho, kdo nikdy přijít nechtěl“): *„není tohle spíš jen popis
+    určité lidské situace, která v jiné formě může ve čtení najít svoje místo“* · *„já nic z tohohle nepovažuju za obraz, ale popis, jak lidé reagují …
+    chci jim dodat to, co lidé v dnešní době prožívají … využíváme IS obrazy přírody, ale situace chceme, aby byly dnešní, teda bez mobilu a další
+    techniky“* · víc možností *„jak pozitivních, tak negativních“*.
+80. **Zkouší se na Kenazu** (2026-12-06): *„máme Kenaz, na kterém všechno teď zkoušíme, tak abychom si ověřili, že víme, jak to máme udělat pro ostatní
+    runy, nebo ne?“*
+81. **Tichý předpoklad v celém kruhu je špatně** (2026-12-06): *„za mě je to špatně a z něčeho, co jsem myslel, že bude pro nás určité rozšíření, děláš
+    něco, co by to asi nikdy být nemělo.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

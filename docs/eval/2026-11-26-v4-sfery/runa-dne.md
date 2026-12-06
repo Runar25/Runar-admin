@@ -13,6 +13,8 @@ Budeš to předávat Code V4“*).
 - **2026-11-26:** *„vidím to tak, že Land a Craft by pro nás měly být směry, kudy se vydat“* → režimy obrazu **Land** (islandská příroda) a
   **Craft** (práce rukou); **Current** (město, technologie) zatím ne. Varianty runy dne = sféra × režim (otázka CODE-tune 16, owner potvrdil
   vlastním slovem Land + Craft).
+- ⚠️ **2026-12-06 přebilo řádek níž: runa dne není obraz** — je to věta jako myšlenka ✦, z napětí sféry (kostra H77, D 2026-12-06 (8)). Oddíly 3–10 tuhle
+  změnu neznají.
 - **2026-11-26 (přes CODE-tune, otázka 13):** *„obraz i význam v jedné větě“* → věta runy dne není čistý obraz; nese obraz i význam a je kratší.
   Důvod otázky: věta stojí sama a nic pod ní význam nevysvětlí (hlášení af3970a4, Sowilo: *„obraz je v pohodě, ale … hůř chápe, co má
   znázorňovat“*); vzor d1dce7ef. Věty Gemini v oddílu 3 a 4b (čistý obraz, 19–20 slov) proto v té podobě neprojdou.
@@ -178,3 +180,22 @@ přesně ta chvíle. Riziko: věta patří do zimy — zobrazit ji v červenci b
 **Owner 2026-12-06 k zimní větě (směr):** *„klidně. zní to jako dobrý směr“* — „summit“ celý rok, „summer“ jako zimní věta téže sféry. Nasadit
 ji půjde, až se rozhodne, jak appka pozná období (H38). Víc než ta věta ownera zajímá její princip pro další runy →
 [tichy-predpoklad.md](tichy-predpoklad.md).
+
+## 11. Runa dne z napětí sféry — Kenaz (lab, 2026-12-06; EN, návrh, owner neschválil)
+Owner: runa dne je *„podobná jako myšlenka, ale navázaná na sféry, třeba jejich napětí“* (H77). Napětí sfér Kenazu jsou zapsaná a běží v testu
+([../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 3), takže se nic nevymýšlí:
+| sféra | napětí (zapsané) | runa dne | co v ní jde najít |
+|---|---|---|---|
+| B pravá velikost věcí | velikost věci × velikost, kterou jí dá to, že se nikdo nepodívá | *In the dark, a thing is free to be any size.* (11) | strach, který roste · nápad, kterému nikdo nestanovil meze · věc, která je ve skutečnosti malá |
+| G oheň svolá lidi | sejít se u tepla × udržet ho | *The fire everyone gathers at is the easiest one to leave unfed.* (12) | společné teplo · každý spoléhá na druhé · kdo vlastně přikládá |
+| H světlo předané dál | dát světlo × bát se, že ubude | *What does a light lose when another is lit from it?* (11) | štědrost beze ztráty · strach, že se člověk rozdá |
+U H je to ownerem pochválená otázka (*„je to hluboká otázka … tohle je potřeba v člověku vyvolat“*, kenaz-skladacka.md 3b).
+
+**Kruh na sféře B:** runa dne *In the dark, a thing is free to be any size.* → proklik → věta 1 je obraz z banky *At the top you shake out a grain of sand that
+felt like a stone.* → věta 3 dostane lidskou situaci jako zdroj: *Telling oneself it can be borne is easier than stopping to look.* → ✦ *Looking is lighter than
+carrying.* Ráno tedy postřeh o tmě, ve čtení situace, za kterou se skrýval, na konci jeho hlubší verze. Žádná z vět neopakuje jinou.
+- **Věta 3:** dnešní zdroj B nese úlevu místo stínu (kruh-rozbor oddíl 9 bod 4, známá vada). „To ještě vydržím“ je ownerovo (O5). Produkce se nemění, dokud
+  to owner neschválí.
+- **Řádek Kenazu v tabulce Gemini** (uhýbání před trhlinou · nasvícení · přímý pohled) popisuje to, co už nesou sféry A, B a S1, a na konci S2. Nové v něm není
+  nic; sféry E, G a H v něm chybí. Jeden řádek na celou runu je málo — napětí patří sféře.
+- **Hranice:** bez islandštiny, bez korpusu, soudce neběžel; posoudí owner.

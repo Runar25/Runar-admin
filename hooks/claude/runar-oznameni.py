@@ -151,6 +151,50 @@ def spouste_zpravy(hook):
     return ('PRAVIDLA Z PAMĚTI K TÉHLE ZPRÁVĚ (spouště v hlavičkách pamětí):\n\n' + '\n\n'.join(out)) if out else ''
 
 
+# KOSTRA V4 K TOMU, O ČEM OWNER PÍŠE (2026-12-06, CODE-read, kniha selhání 2026-12-06-211743: „pokud to nevíš, tak je asi chyba, že tě nic nenutí si to
+# přečíst, když je potřeba“). souvislosti() hledá podle vzácných slov a u zprávy bez diakritiky našla staré texty, ne platný řádek. Tady se k pojmu
+# vypíše ŽIVÝ řádek kostry (nic se neopisuje, §20). Jen lane CODE-read (V4, DECISIONS 2026-12-06 (4)); řádek, který v kostře není, se ohlásí.
+KOSTRA = 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md'
+KOSTRA_POJMY = [
+    (r'denn\w* run|run\w* dne|rune of the day', ['| runa dne |']),
+    (r'myslenk|✦', ['| myšlenka ✦ |']),
+    (r'\bsfer|napeti', ['- **Sféry:**', '| 4 závěrečný hrot |']),
+    (r'\bobraz(y|u|e|em|ech|um)?\b|lidsk\w* situac|vrstv', ['- **Dva druhy ownerových vzorů**', '- **Obraz:**']),
+    (r'\b3\.? vet|treti vet|vet\w* 3', ['| 3 třecí bod |']),
+]
+
+
+def kostra_v4(hook):
+    import re as _re, unicodedata
+    txt = str(hook.get('prompt') or '')
+    if not txt.strip() or _re.match(r'\s*<(?!pasted_content)', txt):
+        return ''
+    lane = cti(os.path.join(LANE_DIR, str(hook.get('session_id') or '') + '.txt'))
+    if lane != 'CODE-read':
+        return ''
+    ploche = ''.join(c for c in unicodedata.normalize('NFD', txt.lower()) if not unicodedata.combining(c))
+    chci = []
+    for vzor, zac in KOSTRA_POJMY:
+        if _re.search(vzor, ploche):
+            chci += [z for z in zac if z not in chci]
+    if not chci:
+        return ''
+    radky = (cti(os.path.join(REPO, KOSTRA)) or '').replace('\r', '').split('\n')
+    out = []
+    for z in ['- **Kruh**', '- **Všechno se zkouší napřed'] + chci:
+        i = next((k for k, r in enumerate(radky) if r.startswith(z)), None)
+        if i is None:
+            out.append('⚠️ řádek „' + z + '“ v kostře není — oprav KOSTRA_POJMY v hooks/claude/runar-oznameni.py')
+            continue
+        blok = [radky[i]]
+        while radky[i].startswith('- ') and i + len(blok) < len(radky) and radky[i + len(blok)].startswith('  '):
+            blok.append(radky[i + len(blok)])
+        b = ' '.join(x.strip() for x in blok)
+        out.append(b if len(b) <= 1100 else b[:1080] + ' …')
+    return ('KOSTRA V4 K TOMU, O ČEM OWNER PÍŠE (' + KOSTRA + ', živé řádky) — odpověz a navrhuj podle nich; když jim ownerova zpráva odporuje, '
+            'řekni to a oprav řádek, nestav vedle něj nové:\n' + '\n'.join(out))
+
+
 def main():
     try:
         raw = sys.stdin.read() if not sys.stdin.isatty() else ''
@@ -170,6 +214,12 @@ def main():
         sp = ''
     if sp:
         t = (t + '\n\n' + sp) if t else sp
+    try:
+        kv = kostra_v4(hook)
+    except Exception:
+        kv = ''
+    if kv:
+        t = (kv + '\n\n' + t) if t else kv
     if t:
         sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': t}}, ensure_ascii=False))
 

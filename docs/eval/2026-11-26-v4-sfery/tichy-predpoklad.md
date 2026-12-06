@@ -1,7 +1,14 @@
 # Tichý předpoklad — princip věty „joy does not wait for the summer“ pro další runy (V4, 2026-12-06)
 
 **Vlastní jen:** rozbor principu, který owner našel ve větě Wunja, návrh předpokladu pro 25 run a první zkoušku na pěti z nich. Větu samu
-rozebírá [runa-dne.md](runa-dne.md) oddíl 10. **Stav: návrh labu, owner neschválil; nic z toho není pravidlo.**
+rozebírá [runa-dne.md](runa-dne.md) oddíl 10.
+
+> ❌ **Jako součást systému zrušeno 2026-12-06** (owner: *„za mě je to špatně“*, H81). Pole `predpoklad`, jeho cesta runou dne, větou 3 a ✦ (oddíly 5–8) ani
+> „další krok“ neplatí. **Proč (lab):** owner přinesl rozšíření — co dnešní lidé prožívají. Lab z něj udělal povinné pole, protáhl jednu myšlenku celým
+> kruhem a stavěl na runě bez sfér místo na Kenazu. Přitom předpoklad je jen jedna strana **napětí sféry**, které Kenaz už zapsané má (u zrnka: „to ještě
+> vydržím“ × podívat se). **Co zůstává:** tabulka v oddílu 3 a ownerovy situace jako **zásoba lidských situací** při tvorbě sfér, vedle katalogu
+> [../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md).
+> Lavička a „čekat na někoho, kdo nikdy přijít nechtěl“ jsou lidské situace, ne obrazy (H79). „Čekat na někoho…“ je ownerův příklad zajímavé situace.
 
 **Zadání (owner 2026-12-06):** *„jde … o princip té věty samotné, toho prožitku, který bych chtěl hlouběji prozkoumat a rozebrat tak, abychom
 to mohli použít i pro jiné runy, jiné situace“* · *„čekáme na lepší časy, na lepší moment, na lepší počasí, lepší příležitost něco říct. máme

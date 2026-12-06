@@ -329,6 +329,26 @@
    "typ": "rozhodnutí",
    "overeno": "sedí s RUNAR_DESIGN „Délka a tvar obrazu“ 3 a D 2026-10-09 (1) (model z podoby „for a long time“ udělal „you have pursued for years“); výjimka, kterou owner 2026-12-06 nechal: Jera „back in June“ (slovo nese runu); stroj verify_obrazy_navrh.js (cas_nese)"
   },
+  "H77": {
+   "typ": "rozhodnutí",
+   "overeno": "shoda s O8 a O9 (konzultace/zdroj-gemini-kruh-2026-12-05.md: runa dne = stejný druh věty jako ✦) a s ownerovými vzory 2026-11-21 (runa-dne.md oddíl 6 bod 3 — žádný není scéna); přebíjí „obraz i význam v jedné větě“ z H7 a D 2026-11-26 (7), zbytek H7 platí; D 2026-12-06 (8)"
+  },
+  "H78": {
+   "typ": "směr",
+   "overeno": "sedí s H66 a řádkem ✦ (neshrnuje obraz); owner zatím soudil jednu větu"
+  },
+  "H79": {
+   "typ": "směr",
+   "overeno": "sedí se systémem obrazu (obraz = vrstvy + děj sféry), s D 2026-12-02 (5) a postup-obraz.md 2.4 a 5.8 (dnešní situace bez techniky); místo ve větách 2 a 3 je návrh labu, owner řekl jen „v jiné formě ve čtení“"
+  },
+  "H80": {
+   "typ": "směr",
+   "overeno": "Kenaz A, B, D, E, G, H má v produkci zdroje vět i napětí (v2/runar-character.js SFERY_VETY, test D 2026-12-04 (3)); ostatní runy ne"
+  },
+  "H81": {
+   "typ": "hodnocení",
+   "overeno": "lab souhlasí: předpoklad je jen jedna strana napětí, které sféry Kenazu už mají; návrh stažen (tichy-predpoklad.md)"
+  },
   "H70": {
    "typ": "přemýšlení",
    "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"
