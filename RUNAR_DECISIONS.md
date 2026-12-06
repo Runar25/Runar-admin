@@ -14505,3 +14505,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** `scripts/utils/test_prepush.py` — 10/10, z toho 3 nové případy (strop, roura, sirotek) a jeden obranný (cizí proces se
   zrecyklovaným pid se nezabije). Proti staré verzi hooku spadnou všechny 3 nové případy (7/10).
 - Affected doc(s): žádný — popis a důvod bydlí v hlavičce `hooks/pre-push.py` (vlastník chování), test v `scripts/utils/test_prepush.py`.
+
+## 2026-12-06 (2) — Yggdrasil má vlastní závěr: co ukáže jen celek (v5.42)
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) *„1. ano, napřed kříž“* (23:32) k tabulce závěrů Kříže, Podkovy a Yggdrasilu a (pokyn)
+  *„vyřeš to, pak yggdrasil“* (23:41), obojí v session CODE-read (ověřeno `najdi_v_konverzacich.js`). Znění
+  `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` oddíl 5. Navazuje na 2026-12-05 (14) (Kříž).
+- **Co:** `landing` Yggdrasilu (`v2/runar-character.js`, EN i IS) místo sdíleného „what has become visible … Set the changed image down
+  beside what the seeker asked about“: *„End on the one thing that only the whole picture shows: something none of the nine runes showed
+  on its own …“* / *„Endaðu á því eina sem kemur í ljós þegar myndin sést í heild. Engin rúnanna níu sýndi það ein og sér …“* — záměr
+  Yggdrasilu revelation (RUNAR_SPREADY). Podkova zatím beze změny.
+- **Ověřeno (bez API, owner „žádné API“):** zadání serverovou cestou EN + IS: nový závěr 1×, starý 0×, Kříž a Podkova svůj 1×; golden jen
+  4 vzorky Yggdrasilu; registr pravidel 402 OK. IS: Greynir bez nálezu kromě šumu „Endaðu“ (W001); „kemur í ljós“ 39759×, „ein og sér“
+  9938×, „sést í heild“ 6×; „engin rúnanna“ 0× jen pro vzácné slovo (týž tvar „engin þeirra“ 2314×). Jak model závěr napíše, neměřeno.
+- **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
+- Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
