@@ -756,7 +756,8 @@ function updateSidePanel() {
     var _admN = document.getElementById('sp-admin'); if (_admN) _admN.style.display = 'none';
     return;
   }
-  accEl.style.display = 'block';
+  // 2026-12-06 (owner: „pod menu je velká mezera mezi linkami“): sekce má jedinou položku (kód karty); skrytá položka nechávala
+  // prázdnou sekci s okraji a čarou → sekce se ukáže jen s ní (viditelnost níž u giftEl).
   if (privEl) {
     privEl.style.display = 'block';
     setText('sp-privacy-lbl', t('sp_privacy_settings_lbl'));
@@ -779,6 +780,7 @@ function updateSidePanel() {
   const giftEl = document.getElementById('sp-gift');
   const hide   = userTier === 'standard' || userTier === 'premium';
   if (giftEl) giftEl.style.display = hide ? 'none' : 'block';
+  accEl.style.display = hide ? 'none' : 'block';
   // 2026-10-28: „ENTER … CODE“ z redeem_card_code (týž popisek jako pole pro kód) bez runy — ikona je kreslená karta (fc708c38)
   setRuneText('sp-gift-txt', tp('redeem_card_code', { card: vl('card', lang, 'dat_def').toUpperCase() }).replace(/^\u16a0\s*/, ''));
   _spText('sp-delete-account', t('sp_delete_account'));
