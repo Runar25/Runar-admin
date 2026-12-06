@@ -1,13 +1,15 @@
 # Tichý předpoklad — princip věty „joy does not wait for the summer“ pro další runy (V4, 2026-12-06)
 
+❌ **Archiv od 2026-12-06 — neplatí, nebrat odsud.** Katalog situací: `docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md`.
+
 **Vlastní jen:** rozbor principu, který owner našel ve větě Wunja, návrh předpokladu pro 25 run a první zkoušku na pěti z nich. Větu samu
-rozebírá [runa-dne.md](runa-dne.md) oddíl 10.
+rozebírá [runa-dne.md](../../eval/2026-11-26-v4-sfery/runa-dne.md) oddíl 10.
 
 > ❌ **Jako součást systému zrušeno 2026-12-06** (owner: *„za mě je to špatně“*, H81). Pole `predpoklad`, jeho cesta runou dne, větou 3 a ✦ (oddíly 5–8) ani
 > „další krok“ neplatí. **Proč (lab):** owner přinesl rozšíření — co dnešní lidé prožívají. Lab z něj udělal povinné pole, protáhl jednu myšlenku celým
 > kruhem a stavěl na runě bez sfér místo na Kenazu. Přitom předpoklad je jen jedna strana **napětí sféry**, které Kenaz už zapsané má (u zrnka: „to ještě
 > vydržím“ × podívat se). **Co zůstává:** tabulka v oddílu 3 a ownerovy situace jako **zásoba lidských situací** při tvorbě sfér, vedle katalogu
-> [../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md).
+> [../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md](../../eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md).
 > Lavička a „čekat na někoho, kdo nikdy přijít nechtěl“ jsou lidské situace, ne obrazy (H79). „Čekat na někoho…“ je ownerův příklad zajímavé situace.
 
 **Zadání (owner 2026-12-06):** *„jde … o princip té věty samotné, toho prožitku, který bych chtěl hlouběji prozkoumat a rozebrat tak, abychom
@@ -32,7 +34,7 @@ má. Jedna obecná myšlenka pro všechny runy by byla kázání.
 | `stin` u sféry (knihovna/sfery-vrstvy.json) | co člověk dělá špatně: Raidho S2 *„čekat, až bude vidět celá cesta“*, Hagalaz S1 *„hledat v tom trest nebo vinu“* | je to chování; předpoklad je důvod, proč to člověk dělá |
 | věta 3 „třecí bod“ (kostra oddíl 5) | ukáže, kde v lidském jednání vzniká chyba nebo slepé místo | nemá zapsané, z čeho slepé místo vzít |
 | „princip sféry“ pro runu dne a ✦ (kostra oddíl 5) | směr o krok dál | u žádné sféry není napsaný |
-| „slepé místo“ (Gemini a GPT 2026-11-23, [../2026-11-23-kostra-cteni/README.md](../2026-11-23-kostra-cteni/README.md)) | *vypadá jako X, bývá Y* | hranice odtamtud platí i tady: jen z runy a obrazu, ne domněnka o čtenářově nitru |
+| „slepé místo“ (Gemini a GPT 2026-11-23, [../2026-11-23-kostra-cteni/README.md](../../eval/2026-11-23-kostra-cteni/README.md)) | *vypadá jako X, bývá Y* | hranice odtamtud platí i tady: jen z runy a obrazu, ne domněnka o čtenářově nitru |
 
 ## 3. Předpoklad pro 25 run
 Pravý sloupec je doslova z `RUNAR_POPISY_RUN.md`; předpoklad z něj odvodil lab. Je to jeden na runu, sféra může mít jiný.
@@ -68,7 +70,7 @@ Pravý sloupec je doslova z `RUNAR_POPISY_RUN.md`; předpoklad z něj odvodil la
 otázky: Ansuz, Mannaz, Laguz · předsudek: Thurisaz, Ansuz (*„může také vytvořit obraz, který skutečnost zakryje“*).
 
 ## 4. Zkouška na pěti runách (2026-12-06, bez API)
-Nová věta, kde předpoklad vyvrátí **scéna**, proti větě téže runy z návrhu [../2026-12-05-runa-dne-25/navrh.md](../2026-12-05-runa-dne-25/navrh.md).
+Nová věta, kde předpoklad vyvrátí **scéna**, proti větě téže runy z návrhu [../2026-12-05-runa-dne-25/navrh.md](runa-dne-25/navrh.md).
 Tři slepí soudci (jen věty, jiné pořadí, mezi nimi Wunjo a schválně plakátová věta o štěstí a cestě), čtvrtý soudce s ownerovými popisy run.
 | runa | věta (EN) | otázka na sebe (3 soudci) | zní jako poučení | nese runu |
 |---|---|---|---|---|
@@ -118,7 +120,7 @@ i tím, že nevysvětlují. Je to směr, ne důkaz. Islandština neproběhla. Dr
 - **Zkouška věty:** umí někdo bez kontextu říct předpoklad i otázku, která ho napadla, a nezní mu to jako poučení? Nese věta runu podle popisu?
 
 ## 6. Gemini: tři póly (stín · neutrální stav · kladný protipól) — posouzení labu
-Doslova: [konzultace/zdroj-gemini-tri-poly-2026-12-06.md](konzultace/zdroj-gemini-tri-poly-2026-12-06.md). Owner: *„mrkni na to a řekni, jak to
+Doslova: [konzultace/zdroj-gemini-tri-poly-2026-12-06.md](../../eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-tri-poly-2026-12-06.md). Owner: *„mrkni na to a řekni, jak to
 vidíš ty. máme něco podobného? kde by to u nás našlo uplatnění? je to dobrý nápad? dá se to udělat ještě lépe?“*
 
 **Co je dobré:**
@@ -149,7 +151,7 @@ ukáže* (fakt ve scéně místo postoje). K tomu *stín z obou stran* (moc i m�
 každou hlavu na cestě → hnízdo je krok od ní. Kladná strana tu je, ale jako věc, kterou člověk uvidí, ne jako rada, jaký má být.
 
 ## 7. Gemini: čtyři výhrady k tomuto rozboru — co platí
-Doslova: [konzultace/zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](konzultace/zdroj-gemini-predpoklad-vyhrady-2026-12-06.md).
+Doslova: [konzultace/zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](../../eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-predpoklad-vyhrady-2026-12-06.md).
 | výhrada | závěr labu |
 |---|---|
 | 1. Wunjo stojí na výroku, jinde ho lab zakazuje | zákaz tu nebyl, ale chybělo, podle čeho poznat výjimku → zkouška škrtnutím (oddíl 5) |
@@ -161,7 +163,7 @@ Doslova: [konzultace/zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](konzultace/z
 Lab navrhl *„Two friends sit back to back, each waiting for the other to speak first.“* Owner (2026-12-06): *„tohle je dobrý princip. sedí beze
 slov vedle sebe na lavičce a čekají jeden na druhého. snažíme se do toho dostat to, že za tím má být schováno více možností.“* K židli:
 *„nudný obraz. ten obraz nenabízí nic zajímavého. něco jako čekat na někoho, kdo nikdy přijít nechtěl.“*
-(Gemini doslova: [konzultace/zdroj-gemini-lavicka-2026-12-06.md](konzultace/zdroj-gemini-lavicka-2026-12-06.md).)
+(Gemini doslova: [konzultace/zdroj-gemini-lavicka-2026-12-06.md](../../eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-lavicka-2026-12-06.md).)
 - **Proč lavička a ne zády k sobě** (shoda s Gemini): zády k sobě už říká „jsou rozhádaní“. Vedle sebe to neříká; může to být hádka, stud,
   omluva, první setkání. Čekání ale musí zůstat: dva mlčící lidé bez něj můžou být jen spokojení a obraz nemá napětí.
 - **„Speak first“ pryč:** *each waiting for the other* nechá otevřené i to, na co čekají.

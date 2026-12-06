@@ -115,4 +115,4 @@ Všechno níž je **návrh labu** 🔶, ne rozhodnutí.
 8. **K 3.10:** jeden obraz jako jednotka a výběr emocí a počítadlem — owner *„zajímavé, rozveď“*.
 9. **K oddílu 4 (třídění):** owner chce napřed **jeden výchozí dokument pro GPT i Gemini**, *„aby se naše cesty sjednotily … budeme mít
    stejný výchozí bod. GPT a Gemini mají tendenci říkat ‚takhle to bude‘, ale ve skutečnosti dávají podněty.“* →
-   [../vychozi-bod-gpt-gemini.md](../vychozi-bod-gpt-gemini.md). Přesun do `docs/v4/` owner neschválil ani nezamítl.
+   [../vychozi-bod-gpt-gemini.md](../../../archive/v4/vychozi-bod-gpt-gemini.md). Přesun do `docs/v4/` owner neschválil ani nezamítl.

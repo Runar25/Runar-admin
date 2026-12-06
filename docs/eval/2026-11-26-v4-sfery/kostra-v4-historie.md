@@ -235,6 +235,13 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     *„zatím asi to nejlepší, co jsi dnes ukázal … ale je to jen jedna runa, ale dobrá“*.
 85. **Obraz na části — přemýšlení nahlas** (2026-12-06, k Gemini „za chůze“): *„když bude náš obraz delší, ale každou část bude model muset použít jinak, v jiné větě,
     jako ty síly proti sobě. pomůže nám to nějak? já přemýšlím nahlas, neříkám, že je to správně.“*
+86. **Starší dokumenty prověřovat, opravené archivovat** (2026-12-06, ke kontrole katalogu situací): *„budeme muset dávat pozor na ty starší dokumenty a prověřovat je.
+    nemůžeme je naslepo použít, a jakmile něco opravíme, starý dokument archivovat, ať se nám neplete do cesty. tím zároveň čistíme kostru od nežádoucích věcí.“*
+87. **Obraz s otevřeným začátkem a pokračováním ve větě 3** (2026-12-06, k ukázkám v kenaz-vety-navrh oddíl 5): *„mnohem lepší. všechno.“* · k ohni: *„tohle tomu chybělo. to, že
+    se někdo musí zvednout, aby šel pro to dřevo, co je blízko, a přenechal tak svoje místo“* · k ranní větě a tmě v botě: *„tohle se mi moc líbí“* · runa dne o ohni s opraveným
+    čtením *„dobrý“*.
+88. **Vědět, jak to má vypadat, a hlavně proč** (2026-12-06): *„samozřejmě pořád je co ladit, ale taky je důležité, že víme, jak by to mělo vypadat, a hlavně proč, co od toho
+    chceme!! to je hrozně důležité!“* · *„aby nezapadlo, že obrazy už máme ne jen Land a Craft, ale další tři“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

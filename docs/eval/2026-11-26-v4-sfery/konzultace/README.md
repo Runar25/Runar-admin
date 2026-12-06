@@ -8,8 +8,8 @@
 | [zdroj-gemini-architektura.txt](zdroj-gemini-architektura.txt) | výchozí rozhovor o V4 (i PDF) | [zasady-pusobeni](../zasady-pusobeni.md), [emoce](../emoce.md) |
 | [pro-gemini-1.md](pro-gemini-1.md) | náš podklad pro Gemini | odpověď 1 |
 | [zdroj-gemini-odpoved-1.md](zdroj-gemini-odpoved-1.md) | odpověď na podklad | [odpoved-1-rozbor](odpoved-1-rozbor.md) |
-| [zdroj-gemini-odpoved-2.md](zdroj-gemini-odpoved-2.md) | věty runy dne Kenaz, reakce na rozbor 1 | [runa-dne](../runa-dne.md) oddíl 4b |
-| [zdroj-gemini-runa-dne-architektura.md](zdroj-gemini-runa-dne-architektura.md) | pravidla runy dne podle Gemini | [runa-dne](../runa-dne.md) oddíl 6 |
+| [zdroj-gemini-odpoved-2.md](zdroj-gemini-odpoved-2.md) | věty runy dne Kenaz, reakce na rozbor 1 | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`) |
+| [zdroj-gemini-runa-dne-architektura.md](zdroj-gemini-runa-dne-architektura.md) | pravidla runy dne podle Gemini | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`) |
 | [zdroj-gemini-kenaz-oblasti.txt](zdroj-gemini-kenaz-oblasti.txt) | předchůdce rozhovoru o sférách (i PDF) | [sfery-2026-11-27-rozbor](sfery-2026-11-27-rozbor.md) |
 | [zdroj-gemini-gpt-sfery.txt](zdroj-gemini-gpt-sfery.txt) | co je sféra: owner × Gemini × GPT (i PDF) | [sfery-2026-11-27-rozbor](sfery-2026-11-27-rozbor.md) |
 | [zdroj-gemini-odpoved-3.md](zdroj-gemini-odpoved-3.md) | na kostru | [odpoved-3-rozbor](odpoved-3-rozbor.md) |
@@ -30,12 +30,13 @@
 | [zdroj-gemini-kontrola-kostry-2026-12-05.md](zdroj-gemini-kontrola-kostry-2026-12-05.md) | kontrola kostry | [kruh-rozbor](../kruh-rozbor.md) oddíl 13 |
 | [zdroj-gemini-krok-dal-2026-12-05.md](zdroj-gemini-krok-dal-2026-12-05.md) | co znamená „o krok dál“ | [kruh-rozbor](../kruh-rozbor.md) oddíl 15 |
 | [zdroj-gemini-hagalaz-2026-12-05.md](zdroj-gemini-hagalaz-2026-12-05.md) | Hagalaz bez útěchy | [kruh-rozbor](../kruh-rozbor.md) oddíl 16 |
-| [zdroj-gemini-runa-dne-25-2026-12-06.md](zdroj-gemini-runa-dne-25-2026-12-06.md) | hodnocení 25 vět runy dne | [runa-dne](../runa-dne.md) oddíl 9 |
-| [zdroj-gemini-tri-poly-2026-12-06.md](zdroj-gemini-tri-poly-2026-12-06.md) | tři póly každé runy (tabulka 25 run) | [tichy-predpoklad](../tichy-predpoklad.md) oddíl 6 |
-| [zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](zdroj-gemini-predpoklad-vyhrady-2026-12-06.md) | výhrady k tichému předpokladu | [tichy-predpoklad](../tichy-predpoklad.md) oddíl 7 |
-| [zdroj-gemini-lavicka-2026-12-06.md](zdroj-gemini-lavicka-2026-12-06.md) | lavička, víc možností | [tichy-predpoklad](../tichy-predpoklad.md) oddíl 8 |
+| [zdroj-gemini-runa-dne-25-2026-12-06.md](zdroj-gemini-runa-dne-25-2026-12-06.md) | hodnocení 25 vět runy dne | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`) |
+| [zdroj-gemini-tri-poly-2026-12-06.md](zdroj-gemini-tri-poly-2026-12-06.md) | tři póly každé runy (tabulka 25 run) | [tichy-predpoklad](../../../archive/v4/tichy-predpoklad.md) oddíl 6 |
+| [zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](zdroj-gemini-predpoklad-vyhrady-2026-12-06.md) | výhrady k tichému předpokladu | [tichy-predpoklad](../../../archive/v4/tichy-predpoklad.md) oddíl 7 |
+| [zdroj-gemini-lavicka-2026-12-06.md](zdroj-gemini-lavicka-2026-12-06.md) | lavička, víc možností | [tichy-predpoklad](../../../archive/v4/tichy-predpoklad.md) oddíl 8 |
 | [zdroj-gemini-archetyp-situace-2026-12-06.md](zdroj-gemini-archetyp-situace-2026-12-06.md) | **archetyp situace není obraz; držet kruh na Kenazu** | [lidske-situace](../knihovna/lidske-situace.md), kostra H82 |
 | [zdroj-gemini-obraz-za-chuze-2026-12-06.md](zdroj-gemini-obraz-za-chuze-2026-12-06.md) | obraz zrnka začne za chůze, střet otevřený | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 5 |
+| [zdroj-gemini-katalog-situaci-2026-12-06.md](zdroj-gemini-katalog-situaci-2026-12-06.md) | kontrola katalogu situací, trojice na sféru, Ask | [lidske-situace](../knihovna/lidske-situace.md) oddíl 4, kostra otevřené 40 |
 
 **Z labu Kenaz** (`docs/eval/2026-12-01-kenaz-sfery/konzultace/`):
 | soubor | téma | zpracováno v |

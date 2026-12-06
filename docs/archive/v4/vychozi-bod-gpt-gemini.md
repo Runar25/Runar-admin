@@ -1,7 +1,9 @@
 # Rúnar V4 — společný výchozí bod pro GPT a Gemini (stav 2026-11-27)
 
+❌ **Archiv od 2026-12-06 — neplatí, nebrat odsud.** Stav z 2026-11-27. Pro GPT a Gemini dávat přímo `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`.
+
 **Vlastní jen:** text, který owner dává GPT a Gemini, aby všichni vycházeli ze stejného stavu V4. Píše ho lab V4 (Claude) z platné kostry
-([kostra-v4.md](kostra-v4.md)); když se kostra změní, tenhle soubor se přepíše z ní, ne naopak. Owner 2026-11-27: *„dáš mi dokument, který dám
+([kostra-v4.md](../../eval/2026-11-26-v4-sfery/kostra-v4.md)); když se kostra změní, tenhle soubor se přepíše z ní, ne naopak. Owner 2026-11-27: *„dáš mi dokument, který dám
 GPT a Gemini, tak aby se naše cesty sjednotily … budeme mít stejný výchozí bod.“*
 
 ---

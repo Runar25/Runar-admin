@@ -83,3 +83,16 @@ feeding.* Napětí B beze změny, G: *staying close to the warmth, and leaving i
 **Co je vidět:** pokračování zůstalo ve větě 3, rozpor u ohně zmizel, věta 4 a ✦ mluví o téže věci. **Slabiny:** první dvě věty jsou v obou pokračováních skoro stejné (týž zdroj 2);
 věty 4 u G oslovují čtenáře přímo. **Hranice:** n = 4, jen EN, pisatel není sol — sol vstupy opisuje víc a mohl by pokračování prozradit už ve větě 1. To ukáže až appka.
 
+## 6. Vzor: co od které části chceme a proč (2026-12-06)
+Owner k oddílu 5: *„mnohem lepší. všechno.“* · *„je důležité, že víme, jak by to mělo vypadat, a hlavně proč, co od toho chceme!“* Pořád je co ladit (H87, H88).
+| část | co od ní chceme | proč | zrnko | oheň | poznáš, že je špatně |
+|---|---|---|---|---|---|
+| runa dne | hádanka z napětí sféry, víc možností | člověk s ní chodí celý den a chce vědět, co je za ní | ve tmě může být věc jakkoli velká | k ohni, kde sedí všichni, se nejsnáz zapomene přiložit | vypráví scénu, nebo má jen jeden výklad |
+| věta 1 | obraz ve chvíli, kdy ještě není rozhodnuto | kdyby bylo po všem, čtení nemá kam jít | v botě něco tlačí a jde se dál | oheň slábne a všichni se přisunou blíž | věc je vyřešená nebo prozrazená |
+| věta 2 | co to znamená pro člověka, se jménem runy | člověk pochopí, na co se dívá | co nikdo neviděl, zůstane tak velké, jak to cítí | teplo lidi svolá a samo potřebuje přiložit | říká něco, co věta 3 popře |
+| věta 3 | co se stane dál — jedna ze dvou sil vyhraje — a **co to někoho stojí** | bez ceny je to jen hezký příběh; tohle ohni chybělo: kdo jde pro dřevo, přijde o své místo | bota dolů a na dlani zrnko · nebo: ještě kousek, a už to určuje krok | dřevo leží kousek za světlem a nikdo nechce přijít o místo · nebo: někdo vstane | nikdo nic neztrácí ani nezíská, nebo opakuje větu 1 |
+| věta 4 | otázka, kterou si člověk nese z napětí | odpověď si najde sám | jak moc věc roste, když se nikdo nedívá? | jak dlouho zůstaneš u tepla, než půjdeš pro dřevo? | dá se odbýt ano/ne, nebo je to poučka |
+| ✦ | hlubší verze obrazu, už bez něj | tohle si odnese do svého dne | co by vážilo míň, kdyby ses na to podíval? | kdo se stará o teplo tam, kde ho sdílíš? | převypráví obraz, nebo s ním nemá nic společného |
+
+**Runa dne a tma v botě:** ranní věta o tmě sedí k zrnku proto, že bota je ta tma — člověk neví, co v ní je. Owner: *„tohle se mi moc líbí.“* Tak mají být ranní věta a obraz
+spojené: ne stejnou scénou, ale tím, že obraz je případ té věty.

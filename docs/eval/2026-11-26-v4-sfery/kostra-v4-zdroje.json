@@ -331,7 +331,7 @@
   },
   "H77": {
    "typ": "rozhodnutí",
-   "overeno": "shoda s O8 a O9 (konzultace/zdroj-gemini-kruh-2026-12-05.md: runa dne = stejný druh věty jako ✦) a s ownerovými vzory 2026-11-21 (runa-dne.md oddíl 6 bod 3 — žádný není scéna); přebíjí „obraz i význam v jedné větě“ z H7 a D 2026-11-26 (7), zbytek H7 platí; D 2026-12-06 (8)"
+   "overeno": "shoda s O8 a O9 (konzultace/zdroj-gemini-kruh-2026-12-05.md: runa dne = stejný druh věty jako ✦) a s ownerovými vzory 2026-11-21 (docs/archive/v4/runa-dne-oddily-2-9.md oddíl 6 bod 3 — žádný není scéna); přebíjí „obraz i význam v jedné větě“ z H7 a D 2026-11-26 (7), zbytek H7 platí; D 2026-12-06 (8)"
   },
   "H78": {
    "typ": "směr",
@@ -347,7 +347,7 @@
   },
   "H81": {
    "typ": "hodnocení",
-   "overeno": "lab souhlasí: předpoklad je jen jedna strana napětí, které sféry Kenazu už mají; návrh stažen (tichy-predpoklad.md)"
+   "overeno": "lab souhlasí: předpoklad je jen jedna strana napětí, které sféry Kenazu už mají; návrh stažen (docs/archive/v4/tichy-predpoklad.md)"
   },
   "H82": {
    "typ": "směr",
@@ -364,6 +364,18 @@
   "H85": {
    "typ": "přemýšlení",
    "overeno": "vyzkoušeno 4 čteními bez API (kenaz-vety-navrh.md oddíl 5): začátek do věty 1, pokračování do věty 3; sol netestován; do kostry až po ownerově slovu"
+  },
+  "H86": {
+   "typ": "pokyn",
+   "overeno": "doklad téhož dne: runa-dne.md dál vedla jen Land a Craft, ač je od D 2026-12-02 (5) pět domén, a pravidlo „obraz i význam“; ze 144 situací GPT prošla proti popisům run menšina. Nosič: kostra oddíl 11 (📦), docs/archive/v4/, verify_kostra_v4.js"
+  },
+  "H87": {
+   "typ": "směr",
+   "overeno": "4 ukázková čtení bez API (kenaz-vety-navrh.md oddíl 5); sedí s H71 (otevřený střet jen u části sfér — proto „kde to sféra unese“), H69 (různé závěry) a T2 (vlastní vstup věty 3); sol netestován"
+  },
+  "H88": {
+   "typ": "pokyn",
+   "overeno": "vzor s důvodem každé věty v kenaz-vety-navrh.md oddíl 6; pět domén podle D 2026-12-02 (5) vypsané v kostře oddíl 4"
   },
   "H70": {
    "typ": "přemýšlení",

@@ -1,6 +1,6 @@
 # Gemini: tři póly každé runy — stín, neutrální stav, kladný protipól (doslova)
 
-**Zdroj:** Gemini, vložil owner do session V4 · **Datum:** 2026-12-06 · **Využito:** [../tichy-predpoklad.md](../tichy-predpoklad.md) oddíl 6 (posouzení).
+**Zdroj:** Gemini, vložil owner do session V4 · **Datum:** 2026-12-06 · **Využito:** [../tichy-predpoklad.md](../../../archive/v4/tichy-predpoklad.md) oddíl 6 (posouzení).
 **Pozor:** podklad, ne pravidlo; co z toho platí, stojí v posouzení.
 
 ---

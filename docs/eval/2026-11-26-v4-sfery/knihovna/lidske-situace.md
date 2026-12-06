@@ -1,68 +1,90 @@
 # Lidské situace k runám (archetypy situací) — jeden katalog
 
-**Vlastní jen:** seznam lidských situací, ve kterých se dnešní člověk pozná, u které runy můžou být a u Kenazu u které sféry. Význam runy vlastní
-`RUNAR_POPISY_RUN.md`, sféry [sfery-vrstvy.json](sfery-vrstvy.json), co je obraz [../system-obrazu.md](../system-obrazu.md).
-Složeno 2026-12-06 ze čtyř míst, která o sobě nevěděla (oddíl 4). Owner: *„archetyp situace, které jsme už nějaké podobné dříve taky dělali a zapisovali“*.
+**Vlastní jen:** lidské situace, ve kterých se dnešní člověk pozná, u které runy můžou být a u Kenazu u které sféry. Význam runy vlastní `RUNAR_POPISY_RUN.md`,
+sféry [sfery-vrstvy.json](sfery-vrstvy.json), co je obraz [../system-obrazu.md](../system-obrazu.md).
+**Stav:** protříděno 2026-12-06 (owner: *„není to úplně ono … budeme muset dávat pozor na ty starší dokumenty a prověřovat je“*, H86). Zařazení je návrh labu; owner
+schválil princip a situace se značkou „owner“.
 
-## 1. Co to je a kde se to použije
-- **Archetyp situace** = jak lidé reagují, bez místa a kulisy („čeká na někoho, kdo nikdy přijít nechtěl“). **Není to obraz** (kostra H79): obraz se skládá
-  z vrstev runy v islandské přírodě a je to věta 1.
-- **Použití (🔶 návrh):** zadání pro sféru (pole `situace`) a zdroj pro větu 2 nebo 3, aby se v obrazu z přírody poznal dnešní člověk. Gemini přidává Ask.
-- **Má v sobě víc možností, dobrých i těžkých** (H75). Situace, která jde číst jen jedním způsobem, je ponaučení.
-- **Jedna situace může patřit víc runám;** rozhoduje úhel (minulost: Eihwaz proměňuje, Isa drží na místě, Othila je v kořenech).
-- **Je to zásoba, ne pravidlo.** Přiřazení k runám je od GPT, Gemini a labu; owner schválil princip, ne jednotlivé řádky. Situací je mnohem víc
-  (owner 2026-12-02). Před použitím: sedí na popis runy? Nic o čtenářově životě netvrdí (4J2)? Časový údaj („celý život“, „léta“) a rodinná role do textu
-  pro model nepatří (H76, krok44 oddíl 4).
+## 1. Co sem smí
+- **Archetyp situace** = jak lidé reagují, bez místa a kulisy. **Není to obraz** (H79); obraz se skládá z vrstev a je to věta 1.
+- **Musí v ní někdo něco dělat nebo nedělat a něco ho to stojí.** „Nechává si větu na lepší chvíli, až ta chvíle odejde“ ano; „touha někam patřit“ ne — z té děj nepostavíš.
+- **Musí stát na ownerově popisu runy.** U každé je věta, o kterou se opírá (doslova).
+- **Má dvě strany, dobrou i těžkou** (H75). U Kenazu jsou zapsané; u dalších run se doplní, až se budou dělat jejich sféry.
+- **Patří pod jednu sféru**, kde určí, na jaký lidský detail míří věty 2 a 3. Stejnou situaci smí mít i jiná runa, když se na ni dívá jinak.
+- Je to zadání pro nás, ne text pro model.
 
-## 2. Kenaz — zařazeno ke sférám (tady se zkouší, H80)
-| situace | sféra | proč | odkud |
+## 2. Kenaz — ke každé sféře jedna (tady se zkouší, H80)
+| sféra | situace | těžká strana | dobrá strana | odkud |
+|---|---|---|---|---|
+| A | nese drobnost dál a říká si, že to ještě vydrží | drobnost začne řídit celou cestu | opravdu to vydrží a dojde | owner |
+| B | nechává dopis neotevřený a v hlavě mu roste | strach je větší než to, co v dopisu je | otevře ho a je to málo | lab („ve tmě to nemělo tvar“) |
+| C | svítí na jednu věc tak zblízka, že nevidí, co je kolem | rozebírá, až přestane prožívat | soustředí se a jednu věc dokončí | GPT „příliš mnoho světla“ |
+| D | uvidí na někom blízkém něco, co už nejde nevidět | nejde to vrátit | zná ho pravdivěji | GPT |
+| E | drží se plánu, i když mu věc v rukou říká něco jiného | zlomí ji | nechá se vést a vyjde něco, co by nevymyslel | GPT, lab |
+| G | každý čeká, že pro dřevo vstane někdo jiný; kdo vstane, přijde o své místo | oheň zhasne všem | někdo se zvedne | owner |
+| H | nechává si, co umí, aby o to nepřišel | druhý zůstane ve tmě | předá to a nic mu neubude | lab |
+| S1 | dojde mu, co měl celou dobu před sebou | raději by to neviděl | věci začnou dávat smysl | GPT |
+| S2 | ví, co je rozbité, a oprava pořád čeká | zvykne si na rozbité | začne spravovat | lab |
+| S3, F | zapálí deset ohňů a žádný neuživí | všechny zhasnou | vybere si jeden | Gemini |
+Sféry A–H: [kenaz-skladacka.md](../../2026-12-01-kenaz-sfery/kenaz-skladacka.md) · S1–S3: [kenaz-rozbor.md](../../2026-12-01-kenaz-sfery/kenaz-rozbor.md) oddíl 4.
+
+## 3. Ostatní runy — zásoba, sféry ještě nejsou
+| runa | situace | opora v popisu runy | odkud |
 |---|---|---|---|
-| náhlé pochopení problému | S1 Odhalení | něco se spojí a dostane obrys | GPT 2026-11-03 |
-| tvoření bez uznání | ❓ nezařazené | nejblíž E (tvar z ruky a materiálu), ta ale o uznání není | GPT 2026-11-03 |
-| ztráta inspirace | S3 Péče o oheň | co se neživí, zhasne | GPT 2026-11-03 |
-| objevení skrytého talentu | E lžíce se sukem | něco uvnitř, co teprve dostane tvar | GPT 2026-11-03 |
-| poznání, které mění pohled na člověka | D z vrcholu | co je vidět, už nejde nevidět | GPT 2026-11-03 |
-| příliš mnoho světla (chce všechno rozebrat, až ztratí schopnost prožít) | ❓ nezařazené | je to stín „oslnění“ (kenaz-rozbor oddíl 6 bod 3), sféru nemá | GPT 2026-11-03 |
-| Ztráta tahu kvůli příliš mnoho rozdělaným věcem | S3 Péče o oheň | pozornost rozdělená na moc ohňů žádný neuživí | Gemini 2026-12-02 |
-| „to ještě vydržím“ — nese drobnost dál, místo aby se zastavil | A, B | drobnost řídí cestu; velikost dává to, že se nikdo nepodívá | owner 2026-12-05 (O5) |
-Sféry: A–H [../../2026-12-01-kenaz-sfery/kenaz-skladacka.md](../../2026-12-01-kenaz-sfery/kenaz-skladacka.md), S1–S3
-[../../2026-12-01-kenaz-sfery/kenaz-rozbor.md](../../2026-12-01-kenaz-sfery/kenaz-rozbor.md) oddíl 4. Sféry G (oheň svolá lidi) a H (předané světlo) vlastní situaci
-zatím nemají.
+| Fehu | drží, co získal, ze strachu, že o to přijde | „To, co necháš stát, může ztratit svou sílu.“ | GPT, Gemini |
+| Uruz | dokazuje sílu, až mu dojde | „Uruz proto není síla, kterou člověk předvádí.“ | GPT, Gemini |
+| Thurisaz | vrátí úder dřív, než se podívá, co je za tím | „Něco v tobě chce okamžitě jednat.“ | GPT |
+|  | bere si osobně, že je na něj někdo ostrý | „Protože za tou ostrou hranou nemusí být nepřítel.“ | owner |
+|  | přejde varování, protože spěchá | „Někdy je to právě překážka, která tě ochrání před krokem, který bys udělal příliš rychle.“ | GPT |
+| Ansuz | dva sedí mlčky vedle sebe a každý čeká, až začne ten druhý | „Může spojit dva lidi.“ | owner |
+|  | domýšlí si, místo aby se zeptal | „Ale může také vytvořit obraz, který skutečnost zakryje.“ | owner, GPT |
+|  | nechává si větu na lepší chvíli, až ta chvíle odejde | „něco v tobě čeká na slovo, kterým to konečně dostane svůj tvar“ | owner, Gemini |
+|  | slyšel tu větu mnohokrát a teprve teď ji uslyší | „ještě jsi neslyšel jeho skutečný význam“ | lab |
+| Raidho | nevykročí, dokud neuvidí celou cestu | „Možná právě teď není potřeba vidět celou cestu.“ | owner, Gemini |
+|  | jde dál jen proto, že už jde | „nebo jen pokračuješ v cestě, kterou jsi už jednou začal?“ | Gemini |
+| Gebo | hned splácí, protože dluh ho tíží víc, než těší dar | „já jsem dal tolik, ty mi dlužíš tolik“ | GPT, Gemini |
+|  | dává dál, i když se z toho stala povinnost | „Skutečný dar není dar, pokud je vynucený.“ | GPT |
+|  | čeká na protislužbu, o kterou si nikdy neřekl | „Není v ní účetnictví“ | Gemini |
+|  | pořád platí za to, že smí zůstat | „pokud jedna strana musí neustále platit za to, že může zůstat“ | GPT |
+| Wunjo | odkládá radost, až bude hotovo, až bude líp | „radost nemusí být odměnou za to, že je všechno hotové“ | owner, GPT |
+|  | drží hezkou chvíli tak pevně, že ji přestane žít | „Proto možná není otázkou, jak si tuto chvíli udržet.“ | lab |
+| Hagalaz | hledá, čím si to zavinil | „Hagalaz ale není trest.“ | owner |
+|  | snaží se zastavit, co zastavit nejde | „Možná proto není nejdůležitější otázka: Jak to zastavím?“ | lab |
+| Nauthiz | tlačí proti tomu, co nejde, a tlak se obrátí proti němu | „tlak se začne obracet dovnitř“ | Gemini |
+|  | zaplní prázdno prvním, co je po ruce | „Možná tedy není potřeba okamžitě hledat způsob, jak nedostatek odstranit.“ | lab |
+| Isa | tlačí, protože nesnese, že se nic neděje | „Přinutit věci, aby se znovu rozběhly.“ | lab |
+|  | čeká na někoho, kdo nikdy přijít nechtěl | „je potřeba skutečně něco změnit — nebo je potřeba chvíli vydržet a nechat věci být?“ | owner; runu navrhl Gemini |
+| Jera | pořád kontroluje, jestli to roste | „Nemusíš každý den vykopávat semeno ze země, abys zjistil, jestli roste.“ | lab |
+|  | diví se, co vyrostlo tam, kde se o nic nestaral | „To, co jsi zanedbal, se může také ukázat.“ | GPT, Gemini |
+| Eihwaz | chce překážku odstranit, místo aby se kolem ní naučil projít | „překážka nemusí být něco, co máš odstranit“ | lab |
+| Perth | vymyslí si odpověď, jen aby nemusel nevědět | „Možná teď není potřeba nádobu rozbíjet, abys zjistil, co je uvnitř.“ | Gemini |
+| Algiz | postaví tak vysokou zeď, že dovnitř neprojde ani pomoc | „A zároveň ochrana nemusí znamenat uzavření.“ | GPT, přepis Gemini |
+|  | přemluví sám sebe, že nic neslyšel | „říká dřív, než to dokáže pojmenovat rozum“ | GPT, Gemini |
+| Sowilo | zmenšuje se, aby nepřekážel | „bez potřeby se zmenšovat“ | lab |
+|  | čeká, až mu někdo potvrdí, že to, co dělá, má cenu | „Slunce se nemusí přesvědčovat, že má svítit.“ | GPT u Kenazu („tvoření bez uznání“), přesun Gemini |
+|  | je si tak jistý, že přestane vidět ostatní | „Příliš ostré světlo může oslnit.“ | GPT |
+| Tiwaz | nechává si otevřené všechny dveře a žádnými neprojde | „kdy už není možné stát všemi směry zároveň“ | Gemini |
+|  | udělá správnou věc, i když ho to něco stojí | „Tiwaz je runa směru, který něco stojí.“ | GPT |
+| Berkana | nenechá druhého udělat vlastní chybu | „Příliš mnoho zásahů může být stejně škodlivých jako žádná péče.“ | GPT, přepis Gemini |
+|  | srovnává svůj začátek s cizím hotovým dílem | „Berkana připomíná, že začátek nemusí být působivý.“ | Gemini |
+| Ehwaz | táhne to sám a zlobí se, že druhý nestačí | „Když jeden táhne jinam než druhý, pohyb se rozpadá.“ | GPT |
+|  | předá věc druhému a otěže drží dál | „Musíš trochu povolit otěže“ | GPT, Gemini |
+| Mannaz | na druhém ho zlobí, co má sám | „teprve díky tomu si všimneš něčeho vlastního“ | Gemini |
+|  | přizpůsobí se všem, až neví, co chce sám | „Kdo jsem, když jsem mezi ostatními?“ | GPT, Gemini |
+| Laguz | ví to dřív, než si to přizná | „co ví dříve, než to dokážeš vysvětlit“ | GPT |
+|  | vezme každý pocit za pravdu | „Ne každý pocit je pravda.“ | lab |
+| Ingwaz | drží věc, která už dozrála | „že to nemusím dál držet uvnitř“ | GPT |
+|  | začíná nové, aby nemusel uzavřít staré | „Začínají uzavřením něčeho starého.“ | Gemini |
+| Othila | nese cizí očekávání, jako by byla jeho | „Jiné můžeš položit zpátky na zem a nechat je skončit u tebe.“ | GPT, Gemini |
+| Dagaz | čeká na velký zlom a změnu, která přišla, přehlédne | „Proto Dagaz nemusí znamenat, že se všechno najednou změní.“ | Gemini |
+|  | hledá další dveře, i když v jedněch stojí | „Možná tedy není potřeba hledat další dveře.“ | lab |
+Prázdná runa situaci nemá.
 
-## 3. Ostatní runy — zásoba, ke sférám nezařazeno (sféry většinou ještě nejsou)
-| runa | GPT 2026-11-03 | Gemini 2026-12-02 | owner 2026-12-06 |
-|---|---|---|---|
-| Fehu | strach ze ztráty toho, co člověk vybudoval · neschopnost přijímat dary (hned potřeba oplatit) · práce, která už nepřináší hodnotu · náhlý příliv možností · záměna hodnoty za cenu (vlastní mnoho, neví, co je důležité) · radost z toho, že se může podělit | Ztráta tahu kvůli příliš mnoho rozdělaným věcem · Zadržování zdroje ze strachu ze ztráty | — |
-| Uruz | síla, o které člověk nevěděl · vyčerpání z neustálého dokazování síly · návrat po dlouhém oslabení · přijetí vlastních limitů · odvaha začít znovu od nuly · potlačovaná energie | Přečerpání vlastní kapacity · Pomalá obnova po vyčerpání | — |
-| Thurisaz | neschopnost říct ne · setkání s vlastní agresivitou · rozhodnutí postavit se silnějšímu · ignorované varování · příliš vysoké obranné zdi · okamžik před nevratným rozhodnutím | Rozpoznání bodu zlomu (Kdy přestat opravovat a kdy začít znovu) · Odmítnutí bez boje | bere si osobně, že je na něj někdo ostrý · předsudek |
-| Ansuz | slova, která člověk nikdy nezapomněl · konečně být vyslyšen · pravda, kterou je těžké vyslovit · pochopení díky cizí zkušenosti · nedorozumění, které mění vztah · ticho, které řekne víc než slova | Slovo vyřčené do prázdna vs. přesný signál | dva sedí mlčky vedle sebe a každý čeká, až začne ten druhý · domýšlí si, místo aby se zeptal toho, kdo to ví · čeká na lepší příležitost něco říct |
-| Raidho | pocit, že člověk žije život někoho jiného · změna směru uprostřed cesty · touha někam patřit · ztráta směru · přijetí vlastního tempa · návrat na místo, odkud kdysi odešel | Volba v mlze (Krok bez jistoty výsledku) · Slepá setrvačnost (Když zvyk běží dál bez smyslu) · Zátěž, kterou nelze odložit uprostřed cesty | čeká na lepší příležitost, než vykročí |
-| Gebo | neschopnost přijmout pomoc bez pocitu dluhu · dávání, které se stalo povinností · vztah, ve kterém jeden jen přijímá · dar se skrytou cenou · setkání dvou lidí, kteří si rozšiřují svět · sdílení bez počítání zásluh | Zadržování zdroje ze strachu ze ztráty · Nevyřčené očekávání (Tichý dluh) | — |
-| Wunjo | pocit, že člověk konečně někam patří · radost, kterou si nedovolí prožít · úspěch bez pocitu štěstí · obyčejný den, který je najednou dokonalý · touha být přijat takový, jaký je · štěstí i bez toho, aby měl všechno vyřešené | Společný tah dvou různých povah | čeká na lepší časy, lepší počasí, lepší chvíli |
-| Hagalaz | ztráta kontroly nad životem · něco se rozpadne a ukáže, že to nebylo pevné · nečekaná událost změní priority · ztráta jistoty, na které stál celý život · pravda vyjde najevo, když už nejde nic zachránit · přerušení něčeho, co nemělo pokračovat | Rozpoznání bodu zlomu (Kdy přestat opravovat a kdy začít znovu) · Rozpad iluze o bezpečí | bere si osobně, co osobní není |
-| Nauthiz | touha po něčem, co nemůže mít · uvědomění, že nemůže mít všechno · žít s důsledky vlastních rozhodnutí · rozlišit, co chce a co potřebuje · čekání, protože jiné možnosti nejsou · nedostatek, který odhalí priority | Přečerpání vlastní kapacity · Tření z nouze (Když chybí nástroj i čas) | — |
-| Isa | minulost, která drží na místě · vztah, ve kterém už nikdo nic neříká · strach udělat první krok · čekání na změnu, kterou musí začít sám · klid po dlouhém období chaosu · odstup, díky kterému vidí situaci jasněji | Přijetí tvrdého faktu bez zjemňování · Ochrana nedozrálého záměru | — |
-| Jera | výsledek dlouholeté práce konečně přichází · sklízí důsledky rozhodnutí · stejná chyba v každém novém vztahu · některé věci potřebují čas · návrat do situace, kterou už jednou prožil · konec etapy a přirozený začátek další | Slepá setrvačnost (Když zvyk běží dál bez smyslu) · Sklizeň toho, co bylo skutečně zaseto | — |
-| Eihwaz | ozvěna minulosti, která se vrací · mění se, ale neví, kým se stává · ztráta staré identity · přijetí něčeho, co nelze změnit · dlouhá vnitřní proměna bez viditelného výsledku · zjištění, že už není tím, kým býval | Rozpoznání bodu zlomu (Kdy přestat opravovat a kdy začít znovu) · Čekání, které není pasivitou | — |
-| Perth | náhodné setkání, které změní život · čekání na výsledek, který nemůže ovlivnit · tajemství nesené celý život · možnost, o které nevěděl · rozhodnutí bez znalosti okolností · překvapení, které se nedá naplánovat | Volba v mlze (Krok bez jistoty výsledku) · Práh mezi starým a novým (Okamžik přepnutí) · Náhoda a věci mimo kontrolu | — |
-| Algiz | potřeba chránit někoho blízkého · naučit se chránit sám sebe · instinkt varuje dřív než rozum · bezpečné místo, kde nemusí nic předstírat · přehnaná ochrana, která omezuje svobodu · někdo se postaví za toho, kdo se nedokáže bránit | Odmítnutí bez boje · Čekání, které není pasivitou | — |
-| Sowilo | konečně vidí, co chce · dosažení dlouho sledovaného cíle · návrat sebevědomí po pochybnostech · věci konečně dávají smysl · touha být viděn a uznán · přílišná jistota, která oslepí vůči ostatním | Ztráta tahu kvůli příliš mnoho rozdělaným věcem | — |
-| Tiwaz | udělat správnou věc, i když to bolí · přiznat vlastní chybu · obrana někoho bez vlastního hlasu · obětovat prospěch kvůli principu · konflikt výhodného a správného · přijetí odpovědnosti za rozhodnutí | Přijetí tvrdého faktu bez zjemňování · Zátěž, kterou nelze odložit uprostřed cesty | — |
-| Berkana | začátek něčeho, co potřebuje ochranu · učí se pečovat i o sebe · nový vztah potřebuje čas · růst, který není vidět · přehnaná péče, která nedovolí druhému dospět · návrat k životu po útlumu | Ochrana nedozrálého záměru · Pomalá obnova po vyčerpání | — |
-| Ehwaz | předání odpovědnosti někomu jinému · důvěra po zklamání · dva lidé se učí spolupracovat · vztah, kde jeden táhne druhého · strach spolehnout se na druhého · společný cíl vyžaduje důvěru | Společný tah dvou různých povah | — |
-| Mannaz | přizpůsobuje se všem kolem · osamělost uprostřed davu · hledání identity mimo očekávání rodiny · jak moc nás formují druzí · přijetí vlastní nedokonalosti · zjištění, že potřebuje druhé | Ztráta vlastního tvaru v davu · Slepý bod vůči sobě samému | předsudek, domněnka o druhém |
-| Laguz | cítí, že něco není v pořádku, neví proč · emoce, které nejde dál potlačovat · ne všechno lze kontrolovat · důvěřovat intuici · přizpůsobení změněným okolnostem · ztráta sebe v emocích druhých | Volba v mlze (Krok bez jistoty výsledku) · Slepý bod vůči sobě samému | — |
-| Ingwaz | nápad, který ještě není připravený · dlouho připravuje změnu, kterou nikdo nevidí · dokončení něčeho, co nosil léta · napětí před důležitým začátkem · něco dozrálo a je čas to pustit · potenciál nevyužitý ze strachu | Ochrana nedozrálého záměru | — |
-| Othila | nese očekávání své rodiny · návrat do domu, ve kterém vyrůstal · zděděný majetek přináší odpovědnost · rozhodnutí přerušit rodinný vzorec · hledání místa, které může nazývat domovem · co chce předat další generaci | Rozlišení mezi majetkem a domovem | — |
-| Dagaz | náhlé pochopení něčeho, co nedávalo smysl · přestane se dívat na sebe očima ostatních · starý způsob života přestane fungovat · změna, která otevře jinou perspektivu · už nemusí pokračovat stejně · nový začátek z dlouholeté zkušenosti | Práh mezi starým a novým (Okamžik přepnutí) | — |
-Prázdná runa situaci nemá. **Bez runy (owner 2026-12-06):** čeká na někoho, kdo nikdy přijít nechtěl.
-
-## 4. Odkud to je a co tu není opsané
-| zdroj | co v něm je navíc |
-|---|---|
-| [krok44-zdroj-gpt.md](../../2026-10-23-v3-charakter/krok44-zdroj-gpt.md) oddíl 3 | „knihovna lidských zkušeností“ (owner × GPT 2026-11-03), oddíl 2 jedna zkušenost u pěti run |
-| [2026-12-02-gemini-katalog-situaci.md](../../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md) | každá situace rozepsaná jednou větou, šest okruhů |
-| [krok30-gebo-katalog.md](../../2026-10-23-v3-charakter/krok30-gebo-katalog.md) a [krok31-uzly-gebo.md](../../2026-10-23-v3-charakter/krok31-uzly-gebo.md) | Gebo do hloubky: sedm oblastí daru s výzkumem, napětím a hranicemi |
-| [cesty-25-run-v2.md](../../2026-11-23-kostra-cteni/cesty-25-run-v2.md) | tři cesty na runu (co se dá udělat a co to stojí), s citacemi z popisů |
-| [tichy-predpoklad.md](../tichy-predpoklad.md) oddíl 3 | co si lidé tiše myslí, ke každé runě s ownerovou větou, která tomu odporuje |
-| [sfery-vrstvy.json](sfery-vrstvy.json) pole `situace` a `stin` | situace sfér Hagalaz, Isa, Raidho, Gebo |
+## 4. Co se při třídění stalo
+- **Vyřazeno:** většina listopadového seznamu od GPT (144 řádků) — stavy a obecné pravdy bez děje (*„touha někam patřit“*, *„náhodné setkání, které změní život“*) nebo věci,
+  které v popisu runy nestojí. Původní seznam zůstává jen jako zdroj: [krok44-zdroj-gpt.md](../../2026-10-23-v3-charakter/krok44-zdroj-gpt.md) oddíl 3. **Odsud ho znovu nebrat.**
+- **Gemini** ([doslova](../konzultace/zdroj-gemini-katalog-situaci-2026-12-06.md)) — převzato: smyčka místo stavu · tvoření bez uznání pryč z Kenazu · splácení daru jen u Gebo ·
+  Algiz (zeď) a Berkana (péče) rozlišené · „čeká na někoho“ u Isy (Laguz je slabší: ten, kdo čeká, nic necítí).
+- **Nepřevzato:** samostatná sféra „oslnění“ u Kenazu. Oslnění patří podle popisu Sowilu, a blízkou sféru „nehledej další světlo“ owner 2026-12-04 nechal smazat. Situace sedí
+  do sféry **C**, která už je: světlo osvítí jen malý prostor. · „3–4 sféry na runu“ — počet určuje význam (H3).
+- **Gebo do hloubky:** [krok30-gebo-katalog.md](../../2026-10-23-v3-charakter/krok30-gebo-katalog.md), [krok31-uzly-gebo.md](../../2026-10-23-v3-charakter/krok31-uzly-gebo.md) — neprověřené proti V4.

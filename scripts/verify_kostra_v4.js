@@ -101,6 +101,9 @@ function odkazy(text, dir) {
 function zkontrolujMapu(kostra, konz, svet) {
   const v = [], K = DIR + 'kostra-v4.md', i = kostra.indexOf('\n## 11. Mapa');
   if (i < 0) return [K + ': chybí oddíl 11 Mapa (H83) — bez něj nejde nic dohledat'];
+  // H86 (owner 2026-12-06: „starý dokument archivovat, ať se nám neplete do cesty“): platné oddíly nesmí stát na archivu
+  const platne = kostra.slice(Math.max(0, kostra.indexOf('\n## 1.')), kostra.indexOf('\n## 8.') > 0 ? kostra.indexOf('\n## 8.') : i);
+  if (/(docs\/|\.\.\/)archive\//.test(platne)) v.push(K + ': platný oddíl (1–7) odkazuje do archivu — přepiš to, co platí, do živého dokumentu (H86)');
   const mapa = odkazy(kostra.slice(i), DIR), rozh = odkazy(konz || '', DIR + 'konzultace/');
   for (const o of mapa) if (!svet.je(o)) v.push(K + ': mapa (oddíl 11) odkazuje na ' + o + ', který neexistuje');
   for (const f of svet.soubory) {
@@ -156,6 +159,7 @@ function test() {
   um('rozhovor mimo rejstřík', mk, kz, SV((s) => s.soubory.push(DIR + 'konzultace/novy' + X)));
   um('lab o V4 mimo mapu', mk, kz, SV((s) => s.laby.push({ readme: 'docs/eval/2026-12-10-x/README' + X, v4: true })));
   um('mrtvý odkaz v mapě', mk, kz, SV((s) => { s.je = (p) => !/a\.md$/.test(p); }));
+  um('platný oddíl stojí na archivu', '# k\n## 1. C\n- viz [x](../../archive/v4/x' + X + ')\n## 8. O\n' + mk.slice(4), kz, SV());
   um('kostra bez mapy', '# k\n', kz, SV());
   um('odkaz jen mimo oddíl 11', '# k\n[n](novy' + X + ')\n' + mk.slice(4), kz, SV((s) => s.soubory.push(DIR + 'novy' + X)));
   if (sel.length) { console.log('FAIL scripts/verify_kostra_v4.js --test: ' + sel.join(' · ')); process.exit(1); }

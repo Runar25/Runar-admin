@@ -1,6 +1,6 @@
 # Gemini: čtyři výhrady k tichému předpokladu (doslova)
 
-**Zdroj:** Gemini, vložil owner do session V4 · **Datum:** 2026-12-06 · **Využito:** [../tichy-predpoklad.md](../tichy-predpoklad.md) oddíly 4, 5 a 7.
+**Zdroj:** Gemini, vložil owner do session V4 · **Datum:** 2026-12-06 · **Využito:** [../tichy-predpoklad.md](../../../archive/v4/tichy-predpoklad.md) oddíly 4, 5 a 7.
 **Pozor:** podklad, ne pravidlo; co z toho platí, stojí v posouzení.
 
 ---

@@ -1,7 +1,7 @@
 # Gemini — hodnocení návrhu runy dne pro 25 run (2026-12-06), doslova
 
 **Vlastní jen:** text, který owner vložil 2026-12-06 se slovy *„code tune pracoval na obrazech … odpověď od gemini“* — hodnocení návrhu
-[../../2026-12-05-runa-dne-25/navrh.md](../../2026-12-05-runa-dne-25/navrh.md). **Zdroj:** zpráva ownera v session 1eb06694. **Datum:**
+[../../2026-12-05-runa-dne-25/navrh.md](../../../archive/v4/runa-dne-25/navrh.md). **Zdroj:** zpráva ownera v session 1eb06694. **Datum:**
 2026-12-06. **Využito:** [../runa-dne.md](../runa-dne.md) oddíl 9 (ověření proti ownerovým popisům run a kostře).
 
 ---

@@ -10,11 +10,10 @@ Rozhovor ownera s Gemini o runě dne přeposílá CODE-tune (owner 2026-11-26: *
 Budeš to předávat Code V4“*).
 
 ## 1. Rozhodnutí ownera
-- **2026-11-26:** *„vidím to tak, že Land a Craft by pro nás měly být směry, kudy se vydat“* → režimy obrazu **Land** (islandská příroda) a
+- **2026-11-26:** *„vidím to tak, že Land a Craft by pro nás měly být směry, kudy se vydat“* (⚠️ přebito 2026-12-02: domén je **pět** — Land, Craft, Hearth, Wayfaring, Body; D 2026-12-02 (5)) → režimy obrazu **Land** (islandská příroda) a
   **Craft** (práce rukou); **Current** (město, technologie) zatím ne. Varianty runy dne = sféra × režim (otázka CODE-tune 16, owner potvrdil
   vlastním slovem Land + Craft).
-- ⚠️ **2026-12-06 přebilo řádek níž: runa dne není obraz** — je to věta jako myšlenka ✦, z napětí sféry (kostra H77, D 2026-12-06 (8)). Oddíly 3–10 tuhle
-  změnu neznají.
+- ⚠️ **2026-12-06 přebilo řádek níž: runa dne není obraz** — je to věta jako myšlenka ✦, z napětí sféry (kostra H77, D 2026-12-06 (8)). Oddíl 10 vznikl před tím.
 - **2026-11-26 (přes CODE-tune, otázka 13):** *„obraz i význam v jedné větě“* → věta runy dne není čistý obraz; nese obraz i význam a je kratší.
   Důvod otázky: věta stojí sama a nic pod ní význam nevysvětlí (hlášení af3970a4, Sowilo: *„obraz je v pohodě, ale … hůř chápe, co má
   znázorňovat“*); vzor d1dce7ef. Věty Gemini v oddílu 3 a 4b (čistý obraz, 19–20 slov) proto v té podobě neprojdou.
@@ -28,121 +27,8 @@ Budeš to předávat Code V4“*).
   owner 2026-11-21). Další body, jak je předal CODE-tune (neověřeno v DECISIONS): „you/today“ není nutné, zkusí se s ním i bez něj; víc
   moderních významů, u některé runy víc, u jiné míň; variant víc, než se použije, ale musí sedět.
 
-## 2. Craft předefinovaný (Gemini, po PDF)
-V PDF byl Craft „ocel, beton, ložisko, akustika“. Teď: **kovářská výheň, dřevo, vlna, nůž, loď, provaz** — tradiční materiál a práce rukou.
-Moderní význam nese situace nebo princip ve větě, ne moderní rekvizita.
-
-## 3. Návrh Gemini: Kenaz, režim Land (EN, třetí osoba), doslova
-| sféra | věta |
-|---|---|
-| Insight & Clarity | A fresh crack in the black lava crust reveals the bright orange glow that has been moving underneath all along. |
-| Craft & Shaping | Where glacial meltwater meets a hot lava flow, steam rises and raw stone is quenched into jagged obsidian. |
-| Drive & Friction | Deep beneath a quiet moss field, water heated by the earth builds pressure until the geyser breaks the surface. |
-| Fever & Exposure | Sulfur steam rising from a bare hillside warms the cold air, yet burns the hand that reaches too close to the vent. |
-
-IS podle Gemini psát od základu (slova *hraun, sprunga, hver, hrafntinna*), ne překládat — souhlasí s §2.
-
-## 4. Kontrola (neměřeno nástrojem, jen čtení; a–d od CODE-tune, e–f V4)
-- a) Šablona „X does not Y; it simply Z“ v PDF (všechny tři ukázky Kenaz Insight) — ve stovkách variant tik; hlídat strojem.
-  ⚠️ Od 2026-12-05 figura povolená (kostra H74) — vadí opakování téže stavby a útěcha u těžké runy, ne figura sama.
-- b) Kenaz Insight je zase světlo (žhnoucí láva). Owner světlo a oheň všude odmítl (*„skoro všude je světlo, fire, lamp, nelíbí se mi to“*).
-- c) Sféry Gemini nikdo neověřil proti jiným runám: Drive & Friction × Uruz / Nauthiz, Fever × Hagalaz / Nauthiz. Owner chce překryv
-  *„pořádně zkontrolovat“*.
-- d) Craft & Shaping (obsidián) = střet ohně a ledu → může sedět i na Hagalaz nebo Isa.
-- e) Drive & Friction (gejzír, tlak pod povrchem) se blíží Perth („skryté vychází na světlo“) — totéž ověřit.
-- f) Přírodní fakta (obsidián z lávy zchlazené vodou, gejzír pod mechovým polem) doložit, než půjdou do knihovny (poučení P01).
-- g) Měřítko: slepí soudci CODE-tune s podstatou run z `RUNAR_POPISY_RUN.md` zamítnou každý význam, který v ownerově popisu runy nestojí.
-  Sféra, která popis rozšiřuje, potřebuje ownerovo slovo dřív, než ji soudci budou posuzovat — jinak propadne vždy.
-
-## 4b. Gemini, odpověď 2 na kontrolu e–f (přeposlal CODE-tune 2026-11-26, owner bez komentáře)
-**Gemini k e):** gejzír má v sobě čekání na skrytý okamžik výstřelu — to je podle něj čistě Perth; Kenaz je kontinuální žár a tření, které si
-razí cestu nebo taví odpor. → Gemini výhradu e) přijal, gejzír u Kenaz nahradil.
-
-**Gemini k f) — tvrzení, ne zdroj:** obsidián (*hrafntinna*) vzniká rychlým ochlazením ryolitové lávy při styku s vodou nebo ledem, u čedičové
-lávy spíš sklovitá kůra nebo hyaloklastit; žár proti ledu pod ledovci (Katla, Grímsvötn); fumaroly (Námafjall / Hverir) mají u ústí kolem
-100 °C i víc. **Stav: neověřeno** — jiný model není zdroj.
-
-**Opravené věty Kenaz Land (doslova):**
-| sféra | věta | změna |
-|---|---|---|
-| Insight & Clarity | A fresh crack in the black lava crust reveals the bright orange glow that has been moving underneath all along. | beze změny (Gemini: Krafla, Fagradalsfjall) |
-| Craft & Shaping | Where glacial meltwater meets advancing lava, clouds of steam rise as molten rock cools into sharp, glassy stone. | obsidián → „glassy stone“ |
-| Drive & Friction | Magma forcing its way upward through solid basalt melts the rock along its edges until a new fissure opens at the surface. | gejzír → trhlinová erupce |
-| Fever & Exposure | Steam rising from a sulfur vent warms the freezing air around it, yet scalds any bare skin that comes too close. | „burns the hand“ → „scalds bare skin“ |
-
-Gemini nabízí stejně Isa, Uruz, Ansuz a ptá se na přesné názvy sfér V4 pro ně — názvy sfér owner zatím neurčil.
-
-**Kontrola odpovědi 2 (neměřeno, jen čtení):**
-- h) *(CODE-tune)* Drive & Friction: magmatická žíla se podle CODE-tune šíří hlavně lámáním horniny tlakem, tavení stěn je vedlejší →
-  „melts the rock along its edges“ doložit. Průnik na povrch se může krýt s Hagalaz (rozbíjející síla) nebo Thurisaz (síla, která prorazí).
-- i) *(CODE-tune)* výhrada b) nevyřešená: Insight zůstal žár a světlo.
-- j) *(CODE-tune)* Craft & Shaping je dál příroda, ne lidská ruka; řemeslo patří do režimu Craft — název sféry a režim se pletou.
-- k) *(CODE-tune)* tři ze čtyř vět jsou láva nebo magma → kulisa se opakuje. *(V4)* Proti ownerovu „rozmanitost je nutná“ a proti
-  měřítku 4M3 (sféry téže runy se mají rozlišit): čtyři sféry v jedné kulise se slejí.
-- l) *(CODE-tune)* všechny čtyři věty jsou čistý obraz bez významu, 19–20 slov. Ownerův vzor runy dne (hlášení d1dce7ef, 2026-11-21) je kratší
-  věta s významem: *„Something unexpected may reveal what was never as firmly in place as it seemed.“* → rozhodnuto (7): obraz i význam
-  v jedné kratší větě.
-- m) *(V4)* Kenaz Fever & Exposure stojí dál na tvrzení „Kenaz = horečka / vřed“ bez zdroje (zasady-pusobeni oddíl 4, pro-gemini-1 otázka 6).
-  ⚠️ Oprava 2026-11-26: zdroj není měřítko (paměť `vyznamy-run-historie-jen-zdroj`); sféru *kaun* schvaluje owner — [odpoved-1-rozbor.md](konzultace/odpoved-1-rozbor.md) 1.1.
-
-## 6. Návrh Gemini „Architektura a pravidla tvorby: Denní runa“ (vložil owner 2026-11-26) — rozbor
-Doslova: [zdroj-gemini-runa-dne-architektura.md](konzultace/zdroj-gemini-runa-dne-architektura.md). Neměřeno, jen proti zapsaným rozhodnutím.
-
-**Sedí:** oddělení denní karty (jedna věta) od hlubší vrstvy · Land priorita 1, Craft 2, Current odložen (DECISIONS (6)) · nezaměnitelnost
-runy · zákaz „does not … it simply“ (od 2026-12-05 neplatí, H74) · islandština psaná islandsky a ověřená (§2) · výrobní postup Land → Craft → kontrola záměny → IS.
-
-**Nesedí:**
-1. **„Ověřený pilotní vzorek KENAZ“ ověřený není.** Jsou to beze změny věty z odpovědi 2 (oddíl 4b): fakta jen od Gemini (h), Craft & Shaping
-   je střet lávy a ledu, který Gemini sám v odpovědi 1 (3.6) přiřadil Hagalazu, tři ze čtyř vět jsou láva (k), islandská verze chybí.
-2. **Proti rozhodnutí (7)** (obraz i význam v jedné kratší větě): všechny čtyři věty jsou čistý obraz o 19–20 slovech. Pravidla v oddílu 3
-   význam ve větě vůbec nežádají.
-3. **Proti ownerovým vzorům** (BACKLOG čtení 18, 2026-11-21): *„Something unexpected may reveal what was never as firmly in place as it seemed.“*
-   · Berkana *„Today, pay attention to something small that is quietly beginning to take shape.“* · Ansuz *„A few words, spoken or heard, may
-   stay with you longer than you expect.“* Dva ze tří mají „you“ nebo „Today“. Pravidla 2 a 3 („třetí osoba“, ne „Today notice…“) by vzory
-   ownera vyřadila. Podle CODE-tune owner chtěl zkusit varianty **s „you/today“ i bez** — to je otevřené, ne zakázané.
-4. **Sféry jako jediný zdroj významů (2A)** — to owner nepotvrdil (oddíl 1). A sféry Kenaz (vč. Fever & Exposure) owner neschválil.
-5. **Kolekce run jako studijní vrstva se sférami (oddíl 1.2)** je změna Kolekce: dnes nese ownerův text runy (`coll_rune`) a popis tvaru.
-   To je samostatné rozhodnutí, ne součást runy dne.
-6. Drobné: oddíl 3 slibuje „pět pravidel“ a vypisuje šest; jméno runy Perth je v návrhu psané jinak než v kódu.
-
-## 7. Kolo 3 (2026-11-27)
-Gemini poslal věty Kenaz Land pro Clear Sight, Shaping a Kindling: 15 slov, třetí osoba, tři kulisy — ale zase čistý obraz bez významu
-(proti (7)). Rozbor a ukázka věty podle (7): [odpoved-3-rozbor.md](konzultace/odpoved-3-rozbor.md) oddíl 4.
-
-## 5. Další krok
-Sféry Kenaz projít na překryv s ostatními 24 runami (slepý soudce: věta + seznam run, kolikrát trefí Kenaz) — měřítko 4M1 v
-[kostra-v4.md](kostra-v4.md). Bez API, v session.
-
-## 8. Návrh runy dne pro 25 run (CODE-tune 2026-12-05, c44669a) — kontrola labu V4 (2026-12-06)
-Návrh: [../2026-12-05-runa-dne-25/navrh.md](../2026-12-05-runa-dne-25/navrh.md) (owner v session Tune: *„zatím návrh 25 run pro denní runu, tak
-jak to má být podle V4“*). Podklad, ne schválené. Kontrola proti kostře oddíl 2 (runa dne = destilát sféry, 10–16 slov, 3. osoba, obraz i
-význam) a jádru 4J (stroj `kontrola_tvaru.py` + čtení labu, bez soudce):
-1. **Délka a osoba:** 25 × 14–16 slov, všechny ve 3. osobě, žádné „you“. Oblíbená slova modelu (*beneath, still, thin, while*) nikde.
-2. **Červená stroje:** Jera *„… weeded back in June“* — přesný čas (výjimka platí jen pro slovo, které runu nese — u Jery nese čas mezi péčí a sklizní, rozhodne owner, oddíl 9); tutéž vadu měl obraz Hagalazu „in June“ (t0/README.md).
-3. **Figura popření:** 3 z 25 — Eihwaz *„its strength is to stand, not break through“*, Sowilo *„no direction, only where…“*,
-   Ingwaz *„a circle closed, not a loss“* (do 2026-12-06 tu lab psal „utěšuje“ — omyl: je to ownerův popis Ingwazu *„ne jako ztráta, ale jako dokončení kruhu“*, oddíl 9). Do 2026-12-06 tu stálo „5 z 25“ — lab počítal i samotné popření (Wunjo, Ansuz),
-   které figurou není (popření + oprava). Zarážka v `scripts/verify_obrazy_navrh.js` (nejvýš 1 z 10) by sadu zastavila: 3 > 2.
-4. **Útěcha u těžkých run (4J5):** Isa *„the ice lets go in its own time“* — „není to konec“ z ownerova popisu Isy, podle T3 smí; Hagalaz,
-   Nauthiz, Thurisaz, Perth, Tiwaz bez útěchy.
-5. **Kruh nedrží u 21 run:** runa dne má vést do čtení **téže sféry** (H68), ale vrstvy a sféry v knihovně mají jen Hagalaz, Isa, Raidho,
-   Gebo (+ Kenaz v produkci). U ostatních 20 run je sféra návrh z jedné ownerovy věty, bez vrstev a obrazu — proklik by neměl kam vést.
-   Napřed sféry 25 run (otevřené 15b, 37), pak destiláty.
-6. **Postavy bez uvedení:** Sowilo *„the walker“* — kdo? (soudce čtení u chaty hlásil totéž).
-
-## 9. Hodnocení Gemini (owner vložil 2026-12-06) — ověřeno proti ownerovým popisům run a kostře
-Doslova: [konzultace/zdroj-gemini-runa-dne-25-2026-12-06.md](konzultace/zdroj-gemini-runa-dne-25-2026-12-06.md). Gemini neviděl ownerovy popisy run
-ani kostru, takže tři z jeho čtyř oprav míří proti ownerovým vlastním slovům.
-| Gemini | ověření | závěr |
-|---|---|---|
-| 1. „Dovysvětlování“ v druhé půlce: Thurisaz *„between impulse and blow…“*, Wunjo *„joy does not wait for the summit“*, Ingwaz *„not a loss“* — nechat jen obraz | runa dne má podle ownerova rozhodnutí nést **obraz i význam v jedné větě** (kostra H7); všechny tři druhé půlky jsou ownerovy popisy run: Thurisaz *„okamžik mezi impulsem a činem“*, Wunjo *„radost nemusí být odměnou … může existovat uprostřed cesty“*, Ingwaz *„ne jako ztráta, ale jako dokončení kruhu“* | neplatí jako vada; u Wunja zůstává otázka vkusu (zní jako citát z pohlednice?) — rozhodne owner |
-| 2. Isa *„the ice lets go in its own time“* = slib, porušuje 4J5 | ownerův popis Isy: *„nemusí znamenat konec … protože ještě nenastal jeho čas“*; owner 2026-12-05 (T3): útěcha ne, „není to konec“ z popisu ano (jádro 4J5) | neplatí |
-| 3. Sjednotit rod (he/she), případně „the walker“ | kostra: třetí osoba (H7) — he i she jsou třetí osoba, islandština rod potřebuje vždy; neuvedený „the walker“ je naopak známá vada (chata, soudce čtení) | neplatí; Sowilo *„the walker“* je jediné místo k opravě |
-| 4. Slepý soudce na záměnu (Ansuz × Kenaz, Algiz × Laguz, Perth × Laguz) | owner 2026-11-28: záměna s jinou runou není vada, člověk ví, jakou runu táhl (D 2026-11-28 (1), kostra H32) | soudce na záměnu se nepouští; měří se, jestli věta nese význam své runy |
-| Jera A | kontrola tvaru hlásí přesný čas „in June“; výjimka platí pro slovo, které runu nese — u Jery je čas mezi pletím a sklizní právě to, co runa znamená | rozhodne owner |
-**Co Gemini nezmínil:** kruh (runa dne → čtení téže sféry) u 20 run nedrží, protože jejich sféry nemají vrstvy ani obraz (oddíl 8 bod 5).
-**Owner 2026-12-06 k oddílu 9:** Wunjo zůstává celé (*„mně se to líbí … vyvolá to v něm otázku, na kterou si může krásně sám najít odpověď …
-má tahle věta ve skutečnosti více variant, jak ji chápat. takže dokonalé“* — zapsáno v knihovna/pochvalene-obrazy.json; owner citoval „summer“,
-věta má „summit“ — ověřit). Jera *„back in June“* smí — čas mezi pletím a sklizní runu nese (výjimka RUNAR_DESIGN „Délka a tvar obrazu“ 3).
+*Oddíly 2–9 (návrhy Gemini, 25 vět a jejich kontrola) stály na pravidle „obraz i význam“ a na doménách jen Land a Craft. Přesunuto 2026-12-06 do
+`docs/archive/v4/runa-dne-oddily-2-9.md`; nebrat odsud věty ani pravidla.*
 
 ## 10. Proč Wunjo funguje — rozbor labu (2026-12-06), aby se to neztratilo
 Věta: *„Halfway up, they share the coffee and laugh; joy does not wait for the summit.“* Owner: *„vyvolá to v něm otázku, na kterou si může
@@ -179,10 +65,10 @@ IS *„Í skammdeginu drekka þau kaffi og hlæja; gleðin bíður ekki eftir su
 přesně ta chvíle. Riziko: věta patří do zimy — zobrazit ji v červenci by drhlo; roční období jsou teď stranou (H38), rozhodne owner.
 **Owner 2026-12-06 k zimní větě (směr):** *„klidně. zní to jako dobrý směr“* — „summit“ celý rok, „summer“ jako zimní věta téže sféry. Nasadit
 ji půjde, až se rozhodne, jak appka pozná období (H38). Víc než ta věta ownera zajímá její princip pro další runy →
-[tichy-predpoklad.md](tichy-predpoklad.md).
+[tichy-predpoklad.md](../../archive/v4/tichy-predpoklad.md).
 
 ## 11. Runa dne z napětí sféry — Kenaz (lab, 2026-12-06; EN, návrh)
-**Owner k větám (2026-12-06):** B *„zní dobře“* · H *„výborné“* · G *„nevím, možná“* (čtení téhož ohně právě kritizoval — zdroje si odporovaly, kenaz-vety-navrh oddíl 5). Celý kruh
+**Owner k větám (2026-12-06):** B *„zní dobře“* · H *„výborné“* · G napřed *„nevím, možná“*, s opraveným čtením ohně (kenaz-vety-navrh oddíl 5) *„dobrý“*. Celý kruh
 na zrnku: *„zatím asi to nejlepší, co jsi dnes ukázal. myslím, že to vystihuje podstatu. ale je to jen jedna runa“*.
 
 Owner: runa dne je *„podobná jako myšlenka, ale navázaná na sféry, třeba jejich napětí“* (H77). Napětí sfér Kenazu jsou zapsaná a běží v testu
