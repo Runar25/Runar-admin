@@ -116,9 +116,9 @@ Návrh: [../2026-12-05-runa-dne-25/navrh.md](../2026-12-05-runa-dne-25/navrh.md)
 jak to má být podle V4“*). Podklad, ne schválené. Kontrola proti kostře oddíl 2 (runa dne = destilát sféry, 10–16 slov, 3. osoba, obraz i
 význam) a jádru 4J (stroj `kontrola_tvaru.py` + čtení labu, bez soudce):
 1. **Délka a osoba:** 25 × 14–16 slov, všechny ve 3. osobě, žádné „you“. Oblíbená slova modelu (*beneath, still, thin, while*) nikde.
-2. **Červená stroje:** Jera *„… weeded back in June“* — přesný čas; tutéž vadu měl obraz Hagalazu „in June“ (t0/README.md).
+2. **Červená stroje:** Jera *„… weeded back in June“* — přesný čas (výjimka platí jen pro slovo, které runu nese — u Jery nese čas mezi péčí a sklizní, rozhodne owner, oddíl 9); tutéž vadu měl obraz Hagalazu „in June“ (t0/README.md).
 3. **Figura popření:** 3 z 25 — Eihwaz *„its strength is to stand, not break through“*, Sowilo *„no direction, only where…“*,
-   Ingwaz *„a circle closed, not a loss“* (utěšuje). Do 2026-12-06 tu stálo „5 z 25“ — lab počítal i samotné popření (Wunjo, Ansuz),
+   Ingwaz *„a circle closed, not a loss“* (do 2026-12-06 tu lab psal „utěšuje“ — omyl: je to ownerův popis Ingwazu *„ne jako ztráta, ale jako dokončení kruhu“*, oddíl 9). Do 2026-12-06 tu stálo „5 z 25“ — lab počítal i samotné popření (Wunjo, Ansuz),
    které figurou není (popření + oprava). Zarážka v `scripts/verify_obrazy_navrh.js` (nejvýš 1 z 10) by sadu zastavila: 3 > 2.
 4. **Útěcha u těžkých run (4J5):** Isa *„the ice lets go in its own time“* — „není to konec“ z ownerova popisu Isy, podle T3 smí; Hagalaz,
    Nauthiz, Thurisaz, Perth, Tiwaz bez útěchy.
@@ -126,3 +126,15 @@ význam) a jádru 4J (stroj `kontrola_tvaru.py` + čtení labu, bez soudce):
    Gebo (+ Kenaz v produkci). U ostatních 20 run je sféra návrh z jedné ownerovy věty, bez vrstev a obrazu — proklik by neměl kam vést.
    Napřed sféry 25 run (otevřené 15b, 37), pak destiláty.
 6. **Postavy bez uvedení:** Sowilo *„the walker“* — kdo? (soudce čtení u chaty hlásil totéž).
+
+## 9. Hodnocení Gemini (owner vložil 2026-12-06) — ověřeno proti ownerovým popisům run a kostře
+Doslova: [konzultace/zdroj-gemini-runa-dne-25-2026-12-06.md](konzultace/zdroj-gemini-runa-dne-25-2026-12-06.md). Gemini neviděl ownerovy popisy run
+ani kostru, takže tři z jeho čtyř oprav míří proti ownerovým vlastním slovům.
+| Gemini | ověření | závěr |
+|---|---|---|
+| 1. „Dovysvětlování“ v druhé půlce: Thurisaz *„between impulse and blow…“*, Wunjo *„joy does not wait for the summit“*, Ingwaz *„not a loss“* — nechat jen obraz | runa dne má podle ownerova rozhodnutí nést **obraz i význam v jedné větě** (kostra H7); všechny tři druhé půlky jsou ownerovy popisy run: Thurisaz *„okamžik mezi impulsem a činem“*, Wunjo *„radost nemusí být odměnou … může existovat uprostřed cesty“*, Ingwaz *„ne jako ztráta, ale jako dokončení kruhu“* | neplatí jako vada; u Wunja zůstává otázka vkusu (zní jako citát z pohlednice?) — rozhodne owner |
+| 2. Isa *„the ice lets go in its own time“* = slib, porušuje 4J5 | ownerův popis Isy: *„nemusí znamenat konec … protože ještě nenastal jeho čas“*; owner 2026-12-05 (T3): útěcha ne, „není to konec“ z popisu ano (jádro 4J5) | neplatí |
+| 3. Sjednotit rod (he/she), případně „the walker“ | kostra: třetí osoba (H7) — he i she jsou třetí osoba, islandština rod potřebuje vždy; neuvedený „the walker“ je naopak známá vada (chata, soudce čtení) | neplatí; Sowilo *„the walker“* je jediné místo k opravě |
+| 4. Slepý soudce na záměnu (Ansuz × Kenaz, Algiz × Laguz, Perth × Laguz) | owner 2026-11-28: záměna s jinou runou není vada, člověk ví, jakou runu táhl (D 2026-11-28 (1), kostra H32) | soudce na záměnu se nepouští; měří se, jestli věta nese význam své runy |
+| Jera A | kontrola tvaru hlásí přesný čas „in June“; výjimka platí pro slovo, které runu nese — u Jery je čas mezi pletím a sklizní právě to, co runa znamená | rozhodne owner |
+**Co Gemini nezmínil:** kruh (runa dne → čtení téže sféry) u 20 run nedrží, protože jejich sféry nemají vrstvy ani obraz (oddíl 8 bod 5).
