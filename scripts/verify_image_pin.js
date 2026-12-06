@@ -138,9 +138,10 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   const pN = S.buildNornsPrompt(u(''), ['Fehu', 'Isa', 'Kenaz'].map(runa), 'en', []) + S._promptKonec('NORNS', ['Fehu', 'Isa', 'Kenaz'].map(runa), 'en', true);
   const dN = S._promptDraws(pN, 'en') || {};
   const zadnaVeta = (p) => !Object.keys(SF.Kenaz).some((k) => p.indexOf(SF.Kenaz[k].konec.en) !== -1 || (SF.Kenaz[k].mysl && p.indexOf(SF.Kenaz[k].mysl.en) !== -1));
-  // 2026-12-03: spready ✦ nemají vůbec (hlášení 1df15b4c, DECISIONS 2026-12-03 (2)) — Norny tu hlídají jen to, že sféra spread neřídí.
-  rekni(!dF.sfera && zadnaVeta(pF) && !dN.sfera && zadnaVeta(pN) && pN.indexOf('✦') === -1,
-    'bez sféry beze změny: Fehu single i Kenaz ve spreadu (Norny, bez ✦) bez věty sféry');
+  // Norny tu hlídají jen to, že sféra spread neřídí. 2026-12-03 až 2026-12-06 spready ✦ neměly (DECISIONS 2026-12-03 (2)); od v5.44 mají
+  // vlastní ✦ výkladu bez obrazu (DECISIONS 2026-12-06 (6)) — ta nesmí nést větu ani myšlenku sféry, a to hlídá zadnaVeta.
+  rekni(!dF.sfera && zadnaVeta(pF) && !dN.sfera && zadnaVeta(pN) && pN.indexOf('the point of this whole reading') !== -1,
+    'bez sféry beze změny: Fehu single i Kenaz ve spreadu (Norny, ✦ výkladu) bez věty sféry');
   // 2026-12-04 (V4 skládačka, owner „1. ano“): obraz se štítkem, který SFERY_RUN nezná (A–Z), jede bez řízení — žádná věta ani ✦ sféry,
   //   prompt_draws bez sfera, slovo významu z řádku v zadání — a štítek najde READING COMPOSITION (stejný dotaz jako _slozeniCteni
   //   v runar-reading.js: řádek RUNE_IMAGES podle prvních 40 znaků obrazu z prompt_draws). Mutace 2026-12-04: _sfera s náhradou neznámého štítku za S1 → FAIL
