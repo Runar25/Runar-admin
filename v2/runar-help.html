@@ -208,7 +208,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
     <div class="help-block">
       <div class="help-block-title" id="s3-redeem-title">HOW TO REDEEM</div>
       <div class="help-block-body" id="s3-redeem-body">
-        <p>Sign in → open the menu → tap <strong>+ {card}</strong> → enter your code → REDEEM. Credits are added instantly. They never expire. They follow your account, not your device.</p>
+        <p>Sign in → tap your name at the top → tap <strong>Enter {card} code</strong> → enter your code → REDEEM. Credits are added instantly. They never expire. They follow your account, not your device.</p>
       </div>
     </div>
     <div class="help-block">
@@ -331,7 +331,7 @@ const CONTENT = {
     's3-online-title':   'ONLINE PURCHASE',
     's3-online-body':    `<p>Soon you will be able to buy a {card} at therunekeeper.com — a digital card you can give or print.</p>`,
     's3-redeem-title':   'HOW TO REDEEM',
-    's3-redeem-body':    `<p>Sign in → open the menu → tap <strong>+ {card}</strong> → enter your code → REDEEM. Credits are added instantly. They never expire. They follow your account, not your device.</p>`,
+    's3-redeem-body':    `<p>Sign in → tap your name at the top → tap <strong>Enter {card} code</strong> → enter your code → REDEEM. Credits are added instantly. They never expire. They follow your account, not your device.</p>`,
     's3-price-title':    'PRICING',
     'pt-card': 'CARD', 'pt-credits': 'CREDITS',
     's4-lbl':  'RÚNAR\'S VOICE',
@@ -392,7 +392,7 @@ const CONTENT = {
     's3-online-title':   'NETKAUP',
     's3-online-body':    `<p>Brátt verður hægt að kaupa {card} á vefnum therunekeeper.com, stafrænt kort sem þú getur gefið eða prentað út.</p>`,
     's3-redeem-title':   'HVERNIG Á AÐ INNLEYSA',
-    's3-redeem-body':    `<p>Skráðu þig inn, opnaðu valmyndina og ýttu á <strong>+ {card}</strong>. Sláðu svo inn kóðann og innleystu hann. Inneignin bætist við samstundis. Hún rennur aldrei út og fylgir reikningnum þínum.</p>`,
+    's3-redeem-body':    `<p>Skráðu þig inn, ýttu á nafnið þitt efst og veldu <strong>Sláðu inn kóðann á {card_dat_def}</strong>. Sláðu svo inn kóðann og innleystu hann. Inneignin bætist við samstundis. Hún rennur aldrei út og fylgir reikningnum þínum.</p>`,
     's3-price-title':    'VERÐLISTI',
     'pt-card': 'KORT', 'pt-credits': 'INNEIGN',
     's4-lbl':  'RÖDD RÚNARS',
@@ -439,9 +439,10 @@ function applyContent() {
   const _v = { seeker_journal: TIERS.rune_seeker.journal,
     seeker:       lang === 'is' ? TIERS.rune_seeker.label_is : TIERS.rune_seeker.label,
     standard:     lang === 'is' ? TIERS.standard.label_is : TIERS.standard.label,
-    // 2026-10-11: jméno položky v menu, kterou se zadává kód karty — appka ji skládá '+ ' + vl('card') (runar-app.js); nápověda psala
-    // „+ Gift Card“ / „+ Gjafakort“, jméno, které appka nikde neukazuje (BACKLOG (o) 1). vl() tu není, stránka načítá jen config.
+    // Jméno karty z VOCAB (vl() tu není, stránka načítá jen config). 2026-12-06: kód karty je v nabídce pod jménem s popiskem
+    // redeem_card_code („ENTER {card} CODE“ / „SLÁÐU INN KÓÐANN Á {card}“ v 3. pádě se členem) — card_dat_def pro islandský text.
     card:         lang === 'is' ? VOCAB.card.is : VOCAB.card.en,
+    card_dat_def: lang === 'is' ? VOCAB.card.is_dat_def : VOCAB.card.en,
     standard_acc: lang === 'is' ? TIERS.standard.label_is_acc : TIERS.standard.label,
     casts:        lang === 'is' ? VOCAB.unit.is_pl : VOCAB.unit.en_pl };
   Object.keys(c).forEach(id => {

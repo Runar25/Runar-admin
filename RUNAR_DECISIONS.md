@@ -14548,3 +14548,17 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   do `_SDILENE` nejde: hook pravidel při dotyku by u něj zastavil zápis dřív, než ukáže pravidla zadání (samotest 9–11, 50).
 - **Nosič:** hooks/claude/runar-zprava-check.py (pravidla 10 a DOPLNĚK), scripts/verify_hooky_claude.py
 - Affected doc(s): CLAUDE.md (lanes) — v témže commitu.
+
+## 2026-12-06 (5) — Kód karty z menu do nabídky pod jménem: pod jménem osobní věci, v menu obecné
+
+- **Rozhodl:** CODE-tune na ownerovu otázku 2026-12-06 *„můžeme přesunout kód karty pod jméno uživatele, kde jsou spíš jeho personální věci, a menu držet
+  to, co je spíš obecné?“* (směr: osobní pod jménem, obecné v menu) — po opravě prázdného pruhu pod MENU (060af42, b102b07). Mění 2026-10-27 (5), kde kód karty zůstal v menu.
+- **Co:** položka „ENTER … CODE“ / „SLÁÐU INN KÓÐANN Á …“ (`redeem_card_code`) je v nabídce pod jménem mezi zůstatkem a UPGRADE YOUR
+  JOURNEY, vzhled jako SIGN OUT (bez ikony — nabídka pod jménem ikony nemá); vidí ji jako dřív jen ten, kdo kartu může uplatnit (ne
+  standard a premium). V menu sekce s kódem karty není. Nápověda (EN i IS) vede „ťukni na své jméno nahoře“ místo „otevři menu → + karta“
+  (položku „+ {card}“ appka neukazuje od 2026-10-28).
+- **Ověřeno (náhled 412 px):** Rune Seeker vidí položku pod jménem (EN i IS), premium ne; klepnutí zavře nabídku a otevře pole pro kód;
+  v menu položka ani prázdná sekce není. IS nápovědy: Greynir bez nálezu, „ýtt á nafnið“ 12×, „nafnið þitt efst“ 11×; statické HTML
+  a slovník nápovědy shodné (verify_page_copies).
+- **Nosič:** žádný — umístění položky drží markup `v2/runar-reader.html` a `updateDropdown` v `v2/runar-app.js`, nic se neopakuje.
+- Affected doc(s): žádný (menu a nabídku vlastní kód; nápověda `v2/runar-help.html` v témže commitu).

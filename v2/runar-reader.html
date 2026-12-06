@@ -217,6 +217,8 @@
             <div class="dd-email" id="dd-email"></div>
             <div class="dd-balance" id="dd-balance"></div>
             <!-- 2026-10-19: z rozbalovacího okna se jménem vede cesta dál (owner nad screenshotem: „žádné tlačítko Upgrade“) -->
+            <!-- 2026-12-06 (owner): kód karty patří k účtu, ne do obecného menu — dřív #sp-gift v menu; jen kdo kartu může uplatnit (updateDropdown) -->
+            <button type="button" class="sp-item" id="dd-gift" onclick="toggleDropdown();showAppTab('reading');toggleRedeem()" style="display:none;"></button>
             <button type="button" class="btn-upgrade dd-journey" id="dd-journey" onclick="openJourney()"></button>
             <button type="button" class="sp-item" id="dd-signout" onclick="toggleDropdown();handleAuthBtn()">SIGN OUT</button>
           </div>
@@ -1010,14 +1012,6 @@
   <div id="sp-signin" style="display:none;">
     <div class="side-panel-section">
       <button class="sp-item" id="sp-signin-btn" onclick="closeSidePanel();openAuthModal()">SIGN IN</button>
-    </div>
-  </div>
-
-  <!-- Deník a kód karty — jen přihlášený -->
-  <div id="sp-account" style="display:none;">
-    <div class="side-panel-section">
-      <!-- 2026-10-28: MY JOURNAL pryč (owner „my journal tak asi být nemusí“); kód karty s kreslenou kartou místo runy (fc708c38) -->
-      <button class="sp-item" id="sp-gift" onclick="showAppTab('reading');toggleRedeem();closeSidePanel()"><span class="sp-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12"/><path d="M3.5 10h17"/><path d="M7 14.5h4"/></svg></span><span id="sp-gift-txt"></span></button>
     </div>
   </div>
 

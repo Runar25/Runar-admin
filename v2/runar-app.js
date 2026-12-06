@@ -705,8 +705,7 @@ async function onQuestionConsentToggle(cb) {
 }
 
 function updateSidePanel() {
-  const accEl = document.getElementById('sp-account');
-  if (!accEl) return;
+  if (!document.getElementById('side-panel')) return;
   _updateInstallBtn();
   // 2026-10-19 (DECISIONS 2026-10-19 (9)): návštěvník účet nemá → bez nadpisu „YOUR ACCOUNT“ (visibility, ať ✕ zůstane vpravo) a s přihlášením.
   setText('sp-tier-header', t('sp_menu_title'));   // 2026-10-27: nadpis MENU / VALMYND (účet je v nabídce pod jménem)
@@ -749,15 +748,12 @@ function updateSidePanel() {
   const dangerEl  = document.getElementById('sp-danger');
   var privEl = document.getElementById('sp-privacy-settings');
   if (!currentUser) {
-    accEl.style.display = 'none';
     if (dangerEl)  dangerEl.style.display  = 'none';
     if (privEl)    privEl.style.display    = 'none';
     setText('sp-privacy-lbl', t('sp_privacy_settings_lbl'));   // štítek a zásady vidí i návštěvník (2026-10-28)
     var _admN = document.getElementById('sp-admin'); if (_admN) _admN.style.display = 'none';
     return;
   }
-  // 2026-12-06 (owner: „pod menu je velká mezera mezi linkami“): sekce má jedinou položku (kód karty); skrytá položka nechávala
-  // prázdnou sekci s okraji a čarou → sekce se ukáže jen s ní (viditelnost níž u giftEl).
   if (privEl) {
     privEl.style.display = 'block';
     setText('sp-privacy-lbl', t('sp_privacy_settings_lbl'));
@@ -776,13 +772,6 @@ function updateSidePanel() {
   const testersLink = document.getElementById('sp-testers-link');
   if (testersLink) testersLink.style.display = isAdmin(currentUser.email) ? 'block' : 'none';
 
-  // Gift card visibility (upgrade handled in YOUR PATH)
-  const giftEl = document.getElementById('sp-gift');
-  const hide   = userTier === 'standard' || userTier === 'premium';
-  if (giftEl) giftEl.style.display = hide ? 'none' : 'block';
-  accEl.style.display = hide ? 'none' : 'block';
-  // 2026-10-28: „ENTER … CODE“ z redeem_card_code (týž popisek jako pole pro kód) bez runy — ikona je kreslená karta (fc708c38)
-  setRuneText('sp-gift-txt', tp('redeem_card_code', { card: vl('card', lang, 'dat_def').toUpperCase() }).replace(/^\u16a0\s*/, ''));
   _spText('sp-delete-account', t('sp_delete_account'));
 
   // Topbar dropdown (logged-in only)
@@ -2225,6 +2214,13 @@ function updateDropdown() {
   setText('dd-journey', t('sp_higher_path') + ' →');
   var _tz = document.getElementById('topbar-tuzka'); if (_tz) _tz.setAttribute('aria-label', t('sp_names_btn').replace(/^\S+\s+/, ''));   // tužka = úprava jména (2026-10-28)
   setText('dd-signout', t('sign_out'));   // 2026-10-19: cesta dál z rozbalovacího okna (openJourney)
+  // Kód karty (2026-12-06 z menu sem — owner: osobní věci pod jménem, menu obecné). Jen kdo kartu může uplatnit: standard a premium ne
+  // (jako dřív v menu). Popisek „ENTER … CODE“ z redeem_card_code bez runy (2026-10-28) — týž jako nad polem pro kód.
+  var _gift = document.getElementById('dd-gift');
+  if (_gift) {
+    _gift.style.display = (userTier === 'standard' || userTier === 'premium') ? 'none' : 'block';
+    setRuneText('dd-gift', tp('redeem_card_code', { card: vl('card', lang, 'dat_def').toUpperCase() }).replace(/^\u16a0\s*/, ''));
+  }
   if (emailEl) emailEl.textContent = currentUser.email;
   if (balEl) {
     if (!profileLoaded) {
