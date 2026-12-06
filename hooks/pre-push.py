@@ -54,6 +54,16 @@
 # branou a smoke přeskočí, protože commit je zapsaný jako prošlý). Nový cizí commit zůstane lokálně a odejde pushem toho, kdo ho udělal.
 # Druhé kolo zůstává jen tam, kde je nutné: server má práci, kterou lokálně nemáš (non-fast-forward). A když smoke spadne, hook vypíše
 # commity v pushi s autory — vadný commit jiné lane se pozná hned a neopravuje se za ni.
+#
+# 2026-12-05 (CODE-read, owner „jak to, že se to stalo! už nechci, aby se to opakovalo!“): push visel přes 30 min a čekaly na něj další
+# session. Doloženo výpisem procesů (23:43): smoke 362176 (start 23:14) a jeho protipriklady.py (start 23:15) pořád běžely, ač jejich
+# pre-push 355408 už byl mrtvý — protipříklady pouštěly znovu ~15 útoků na ㊔ telefon (každý ~1 min) po změně v2 souborů, smoke je
+# drží v capture_output, takže 15+ min nepřišel ani řádek a push vypadal jako zaseknutý. Zabitý hook přitom nezabije své děti: osiřelý
+# smoke dál žral procesor a zpomaloval další pushe. Proto: (1) STROP — smoke smí běžet nejvýš RUNAR_PREPUSH_LIMIT_S (20 min), pak se
+# zabije CELÝ strom procesů (taskkill /T), zámek se pustí a hook řekne proč; protipříklady si hotové útoky ukládají průběžně, další
+# push naváže. (2) ŽIVOT — bez výstupu 60 s hook vypíše, že smoke běží a jak dlouho, ať ho nikdo nezabíjí. (3) SIROTEK — zámek nese pid
+# smoke; kdo přebírá zámek po mrtvém hooku, zabije i jeho osiřelý smoke (jen proces, jehož příkaz je smoke.py v runar-prepush-*).
+# (4) ROURA — výstup se čte, dokud smoke běží, ne dokud se roura zavře: vnuk, který zdědil rouru a žije dál, push už nezdrží.
 import atexit, os, shutil, subprocess, sys, tempfile, time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -104,7 +114,45 @@ if not os.path.isabs(PROSLO):
 
 ZAMEK = os.path.join(os.path.dirname(PROSLO), 'runar-prepush-zamek.txt')
 LOG = os.path.join(os.path.dirname(PROSLO), 'runar-prepush-posledni.log')
-ZAMEK_STARY = 30 * 60   # s; smoke sám trvá minuty
+LIMIT_S = int(os.environ.get('RUNAR_PREPUSH_LIMIT_S', '1200'))   # strop smoke (2026-12-05); běžně 2 min, s útoky na ㊔ až ~15 min
+ZAMEK_STARY = LIMIT_S + 5 * 60   # s; živý hook nikdy nedrží zámek déle než strop smoke + rezerva
+
+def zabij_strom(pid):
+    if os.name == 'nt':
+        subprocess.run(['taskkill', '/T', '/F', '/PID', str(pid)], capture_output=True, timeout=60)
+    else:
+        try:
+            os.killpg(pid, 9)
+        except Exception:
+            try:
+                os.kill(pid, 9)
+            except Exception:
+                pass
+
+def _je_nas_smoke(pid):
+    """Je pid pořád NÁŠ smoke (příkaz smoke.py v runar-prepush-*)? Chrání před zabitím cizího procesu se zrecyklovaným pid."""
+    try:
+        if os.name == 'nt':
+            q = subprocess.run(['powershell', '-NoProfile', '-Command',
+                                '(Get-CimInstance Win32_Process -Filter "ProcessId=%d").CommandLine' % pid],
+                               capture_output=True, text=True, timeout=60)
+            cmd = q.stdout
+        else:
+            cmd = open('/proc/%d/cmdline' % pid).read()
+        cmd = cmd.replace('\\', '/')
+        return 'runar-prepush-' in cmd and 'smoke.py' in cmd
+    except Exception:
+        return False
+
+def uklid_sirotka(obsah):
+    """Zámek po mrtvém hooku: třetí pole = pid jeho smoke. Žije-li ještě a je to opravdu náš smoke, zabije se celý strom."""
+    try:
+        spid = int(obsah.split()[2])
+    except Exception:
+        return
+    if _zije(spid) and _je_nas_smoke(spid):
+        zabij_strom(spid)
+        print('[pre-push] ukončen osiřelý smoke %d po zabitém pushi (běžel by dál naprázdno a zdržoval ostatní)' % spid)
 
 def _zije(pid):
     try:
@@ -112,6 +160,15 @@ def _zije(pid):
         return str(pid) in q.stdout
     except Exception:
         return True   # nejde zjistit (jiný systém) → rozhodne stáří zámku
+
+def zamek_dopis_smoke(spid):
+    try:
+        z = open(ZAMEK, encoding='utf-8').read().split()
+        if z and z[0] == str(os.getpid()):
+            with open(ZAMEK, 'w', encoding='utf-8') as f:
+                f.write('%s %s %d' % (z[0], z[1] if len(z) > 1 else '-', spid))
+    except Exception:
+        pass
 
 def zamek_pust():
     try:
@@ -136,10 +193,12 @@ def zamek_vezmi(popis):
             except OSError:
                 continue   # právě zmizel
             try:
-                pid = int(open(ZAMEK, encoding='utf-8').read().split()[0])
+                obsah = open(ZAMEK, encoding='utf-8').read()
+                pid = int(obsah.split()[0])
             except Exception:
-                pid = 0
+                obsah, pid = '', 0
             if stari > ZAMEK_STARY or (pid and not _zije(pid)) or (not pid and stari > 60):
+                uklid_sirotka(obsah)
                 try:
                     os.remove(ZAMEK)
                 except OSError:
@@ -160,16 +219,58 @@ def uz_proslo(cil_, zaklad_):
                                              or git('merge-base', '--is-ancestor', p[1], zaklad_).returncode == 0)
 
 def smoke_s_logem(cmd, cwd, env):
-    """Pustí smoke, výstup tiskne i ukládá do LOG; vrátí (returncode, řádky s ❌)."""
+    """Pustí smoke, výstup tiskne i ukládá do LOG; vrátí (returncode, řádky s ❌). returncode None = smoke přerušen po LIMIT_S."""
+    import queue, threading
     vady = []
     env = dict(env, PYTHONUNBUFFERED='1')
     with open(LOG, 'w', encoding='utf-8') as f:
-        p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
-        for l in p.stdout:
-            sys.stdout.write(l)
-            f.write(l)
-            if '❌' in l:
-                vady.append(l.strip())
+        p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace',
+                             **({} if os.name == 'nt' else {'start_new_session': True}))
+        zamek_dopis_smoke(p.pid)
+        fronta = queue.Queue()
+        def cti():
+            for l in p.stdout:
+                fronta.put(l)
+            fronta.put(None)
+        threading.Thread(target=cti, daemon=True).start()
+        start = posledni = time.time()
+        konec_procesu = None
+        while True:
+            try:
+                l = fronta.get(timeout=5)
+            except queue.Empty:
+                l = ''
+            if l is None:
+                break
+            ted = time.time()
+            if l:
+                posledni = ted
+                sys.stdout.write(l)
+                f.write(l)
+                if '❌' in l:
+                    vady.append(l.strip())
+                continue
+            if p.poll() is not None:
+                konec_procesu = konec_procesu or ted
+                if ted - konec_procesu > 10:
+                    break   # smoke skončil, rouru drží jen zděděný vnuk — dál se nečeká
+            elif ted - start > LIMIT_S:
+                zabij_strom(p.pid)
+                zprava = ('\n[pre-push] ❌ smoke nedoběhl do %d min — přerušen i se všemi podprocesy. Hotové útoky protipříkladů zůstaly uložené, '
+                          'další push naváže. Celý výpis: %s\n' % (LIMIT_S // 60, LOG.replace('\\', '/')))
+                sys.stdout.write(zprava)
+                f.write(zprava)
+                vady.append('smoke nedoběhl do %d min (strop RUNAR_PREPUSH_LIMIT_S) — přerušen' % (LIMIT_S // 60))
+                try:
+                    p.wait(timeout=30)
+                except Exception:
+                    pass
+                return None, vady
+            elif ted - posledni >= 60:
+                posledni = ted
+                sys.stdout.write('[pre-push] smoke běží %d min (strop %d min) — nevisí, jen dlouho počítá (útoky na kontroly umí trvat minuty). '
+                                 'Nezabíjej ho.\n' % ((ted - start) // 60, LIMIT_S // 60))
+            sys.stdout.flush()
         p.wait()
     sys.stdout.flush()
     return p.returncode, vady
@@ -297,7 +398,10 @@ try:
     ok = _rc == 0
     print('[pre-push] soubory zapomenuté mimo git (sdílený strom)…')
     for s in NAD_SDILENYM:
-        q = subprocess.run(['node', os.path.join(REPO, 'scripts', s)], cwd=REPO, capture_output=True, text=True, encoding='utf-8')
+        try:
+            q = subprocess.run(['node', os.path.join(REPO, 'scripts', s)], cwd=REPO, capture_output=True, text=True, encoding='utf-8', timeout=180)
+        except subprocess.TimeoutExpired:
+            q = subprocess.CompletedProcess([], 1, 'FAIL  ' + s + ' nedoběhl do 3 min — přerušen', '')
         posledni = [l for l in (q.stdout or '').splitlines() if l.strip()][-1:] or ['?']
         print('  ' + ('✅ ' if q.returncode == 0 else '❌ ') + posledni[0])
         if q.returncode != 0:

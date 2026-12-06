@@ -669,6 +669,19 @@ def beh(W, sk):
     return r.returncode, radek
 
 
+def uloz_cache(cache):
+    # 2026-12-05 (CODE-read, owner „už nechci, aby se to opakovalo“): cache se dřív psala jen ve finally na konci běhu. Push, který
+    # pouštěl ~15 útoků na ㊔ telefon (každý ~1 min), byl zabit — a další push je pouštěl všechny znovu. Pre-push teď smoke po stropu
+    # (RUNAR_PREPUSH_LIMIT_S) zabíjí sám, takže hotové útoky se musí uložit hned, ať další push naváže. Zápis přes rename = nikdy půlka.
+    try:
+        tmp = CACHE + '.%d.tmp' % os.getpid()
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump(cache, f, ensure_ascii=False, indent=0)
+        os.replace(tmp, CACHE)
+    except OSError:
+        pass
+
+
 def _bezi(pid):
     try:
         if os.name == 'nt':
@@ -765,6 +778,7 @@ def main():
             spravne = (k1 == 0) if typ == 'nesmi' else (k1 != 0)
             if spravne:
                 cache[klic(p, ja)] = 'ok'
+                uloz_cache(cache)
                 print('  ok   %-8s %s [%s]%s' % (typ, sk, rel, ('  | ' + r1[:90]) if r1 else ''))
             elif typ == 'nesmi':
                 chyby.append('FAIL  %s [%s]: FALEŠNĚ ČERVENÁ na správném kódu (%s)' % (sk, rel, r1[:90]))
@@ -777,10 +791,7 @@ def main():
     finally:
         subprocess.run(['git', '-C', ROOT, 'worktree', 'remove', '--force', W], capture_output=True, env=ENV)
         shutil.rmtree(os.path.dirname(W), ignore_errors=True)
-        try:
-            json.dump(cache, open(CACHE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-        except OSError:
-            pass
+        uloz_cache(cache)
     chyby = pokr + chyby
     for c in chyby:
         print(c)

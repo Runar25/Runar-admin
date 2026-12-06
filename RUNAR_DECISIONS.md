@@ -14483,3 +14483,25 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (iOS 16.4+, appka přidaná na plochu, v menu NOTIFICATIONS zapnout). Push bez obsahu u Applu odsud ověřit nejde.
 - **Nosič:** scripts/verify_web_push.js
 - Affected doc(s): RUNAR_BACKLOG.md (5b0c7375 — iPhone) — v témže commitu.
+
+## 2026-12-06 (1) — Pre-push nesmí viset: strop smoke 20 min, hlášení „nevisí“, úklid osiřelého smoke, útoky se ukládají průběžně
+
+- **Rozhodl:** owner 2026-12-05 (pokyn) *„jak to, že se to stalo! už nechci, aby se to opakovalo! vyřeš to“* — po pushi, na který
+  session čekaly přes 30 min.
+- **Proč (doloženo výpisem procesů 2026-12-05 23:43):** smoke 362176 a jeho `protipriklady.py` běžely dál, ač jejich pre-push 355408 byl
+  mrtvý. Protipříklady po změně v2 souborů pouštěly znovu ~15 útoků na ㊔ telefon (každý ~1 min). Smoke drží jejich výstup
+  v capture_output, takže 15+ min nepřišel ani řádek a push vypadal zaseknutý. Zabitý hook nezabije své děti: osiřelý smoke dál
+  vytěžoval procesor. Test proti staré verzi hooku: smoke, který visí, držel push 303 s (bez stropu). Smoke, který skončil, ale rouru
+  držel jeho vnuk, držel push 304 s. Osiřelý smoke přežil.
+- **Co:** `hooks/pre-push.py`:
+  1. strop smoke `RUNAR_PREPUSH_LIMIT_S` (1200 s), potom taskkill celého stromu, puštění zámku a hlášení proč;
+  2. bez výstupu 60 s hook vypíše „smoke běží N min — nevisí“;
+  3. zámek nese pid smoke a kdo ho přebírá po mrtvém hooku, zabije osiřelý smoke (jen proces se `smoke.py` v `runar-prepush-*`);
+  4. výstup se čte, dokud smoke běží, ne dokud se zavře roura;
+  5. kontroly nad sdíleným stromem mají limit 3 min.
+
+  Zámek se přebírá po stropu + 5 min (dřív 30 min — mění to 2026-11-14 (3), zbytek zámku platí). `scripts/protipriklady.py` ukládá cache po každém úspěšném útoku (dřív jen na
+  konci), takže přerušený běh nepřijde o hotovou práci.
+- **Nosič:** `scripts/utils/test_prepush.py` — 10/10, z toho 3 nové případy (strop, roura, sirotek) a jeden obranný (cizí proces se
+  zrecyklovaným pid se nezabije). Proti staré verzi hooku spadnou všechny 3 nové případy (7/10).
+- Affected doc(s): žádný — popis a důvod bydlí v hlavičce `hooks/pre-push.py` (vlastník chování), test v `scripts/utils/test_prepush.py`.

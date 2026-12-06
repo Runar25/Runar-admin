@@ -31,6 +31,13 @@ if a == 'nonff':
     subprocess.run(['git', '-C', o, '-c', 'core.hooksPath=/dev/null', 'push', '-q', 'origin', 'HEAD:refs/heads/main'])
 if a == 'fail':
     print('  ❌ falešná vada'); sys.exit(1)
+if a in ('visi', 'roura'):
+    # vnuk zdědí rouru smoke (stdout=sys.stdout) a žije dál — jako Chrome nebo node pod kontrolou
+    v = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)'], stdout=sys.stdout, stderr=sys.stdout)
+    open(os.environ['TEST_PIDFILE'], 'w').write(str(v.pid))
+    print('  vnuk ' + str(v.pid), flush=True)
+    if a == 'visi':
+        time.sleep(300)
 print('  ✅ smoke ok')
 '''
 
@@ -122,5 +129,80 @@ def pripad_opak():
         print(r.stdout + r.stderr)
     shutil.rmtree(d, ignore_errors=True)
 pripad_opak()
+
+# 2026-12-05 (CODE-read, owner „už nechci, aby se to opakovalo“): push visel 30+ min, zabitý hook nechal osiřelý smoke běžet dál.
+import time as _t
+def _zije(pid):
+    q = subprocess.run(['tasklist', '/FI', 'PID eq %d' % pid, '/NH'], capture_output=True, text=True)
+    return str(pid) in q.stdout
+def _zabij(pid):
+    subprocess.run(['taskkill', '/T', '/F', '/PID', str(pid)], capture_output=True)
+def _vysledek(nazev, ok, r, extra=''):
+    vysl.append(ok)
+    print(('PASS ' if ok else 'FAIL ') + nazev + '  rc=%d%s' % (r.returncode, extra))
+    if not ok:
+        print(r.stdout + r.stderr)
+
+def pripad_strop():
+    d, bare, sh, oth = setup()
+    commit(sh, 'moje.txt')
+    pidf = os.path.join(d, 'vnuk.txt')
+    env = dict(os.environ, TEST_AKCE='visi', TEST_SHARED=sh, TEST_OTHER=oth, TEST_PIDFILE=pidf, RUNAR_PREPUSH_LIMIT_S='12')
+    t0 = _t.time()
+    r = run(['git', 'push', 'origin', 'main'], sh, env=env, check=False)
+    dt = _t.time() - t0
+    vnuk = int(open(pidf).read())
+    zije = _zije(vnuk)
+    zamek = os.path.exists(os.path.join(sh, '.git', 'runar-prepush-zamek.txt'))
+    out = r.stdout + r.stderr
+    ok = r.returncode != 0 and 'nedoběhl' in out and not zije and not zamek and dt < 90
+    _vysledek('smoke visí → po stropu zabit i s vnukem, zámek puštěn', ok, r, ' %.0f s vnuk_zije=%s zamek=%s' % (dt, zije, zamek))
+    _zabij(vnuk)
+    shutil.rmtree(d, ignore_errors=True)
+
+def pripad_roura():
+    d, bare, sh, oth = setup()
+    s1 = commit(sh, 'moje.txt')
+    pidf = os.path.join(d, 'vnuk.txt')
+    env = dict(os.environ, TEST_AKCE='roura', TEST_SHARED=sh, TEST_OTHER=oth, TEST_PIDFILE=pidf)
+    t0 = _t.time()
+    r = run(['git', 'push', 'origin', 'main'], sh, env=env, check=False)
+    dt = _t.time() - t0
+    ok = r.returncode == 0 and srv(bare) == s1 and dt < 90
+    _vysledek('smoke skončil, rouru drží vnuk → push nečeká na vnuka', ok, r, ' %.0f s' % dt)
+    try:
+        _zabij(int(open(pidf).read()))
+    except Exception:
+        pass
+    shutil.rmtree(d, ignore_errors=True)
+
+def pripad_sirotek():
+    d, bare, sh, oth = setup()
+    s1 = commit(sh, 'moje.txt')
+    # osiřelý smoke: proces se smoke.py v runar-prepush-* a mrtvý hook v zámku
+    sd = os.path.join(d, 'runar-prepush-sirotek'); os.makedirs(sd)
+    open(os.path.join(sd, 'smoke.py'), 'w').write('import time; time.sleep(300)')
+    sirotek = subprocess.Popen([sys.executable, os.path.join(sd, 'smoke.py')])
+    mrtvy = subprocess.Popen([sys.executable, '-c', 'pass']); mrtvy.wait()
+    # cizí živý proces se stejným druhem pid v zámku nesmí padnout (zrecyklovaný pid) — hlídá _je_nas_smoke
+    cizi = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(300)'])
+    open(os.path.join(sh, '.git', 'runar-prepush-zamek.txt'), 'w').write('%d abc1234 %d' % (mrtvy.pid, sirotek.pid))
+    r = run(['git', 'push', 'origin', 'main'], sh, env=dict(os.environ, TEST_AKCE='', TEST_SHARED=sh, TEST_OTHER=oth), check=False)
+    zije = _zije(sirotek.pid)
+    ok1 = r.returncode == 0 and srv(bare) == s1 and 'osiřelý smoke' in (r.stdout + r.stderr) and not zije
+    _vysledek('zámek po zabitém pushi → osiřelý smoke ukončen, push projde', ok1, r, ' sirotek_zije=%s' % zije)
+    # druhé kolo: v zámku pid cizího procesu (není smoke.py v runar-prepush-*) → nesmí ho zabít
+    commit(sh, 'moje3.txt')
+    open(os.path.join(sh, '.git', 'runar-prepush-zamek.txt'), 'w').write('%d abc1234 %d' % (mrtvy.pid, cizi.pid))
+    r = run(['git', 'push', 'origin', 'main'], sh, env=dict(os.environ, TEST_AKCE='', TEST_SHARED=sh, TEST_OTHER=oth), check=False)
+    ok2 = r.returncode == 0 and _zije(cizi.pid)
+    _vysledek('v zámku cizí proces (zrecyklovaný pid) → nezabit', ok2, r)
+    for p in (sirotek, cizi):
+        _zabij(p.pid)
+    shutil.rmtree(d, ignore_errors=True)
+
+pripad_strop()
+pripad_roura()
+pripad_sirotek()
 print('%d/%d' % (sum(vysl), len(vysl)))
 sys.exit(0 if all(vysl) else 1)
