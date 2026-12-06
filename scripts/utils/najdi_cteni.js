@@ -122,6 +122,14 @@ if (F.zdroj) C = C.filter((x) => x.zdroj.indexOf(F.zdroj) !== -1);
 if (F.prompt) C = C.filter((x) => x.prompt && re(F.prompt).test(x.prompt));
 if (F.draws) { const [k, v] = F.draws.split('='); C = C.filter((x) => x.draws && x.draws[k] !== undefined && re(v || '.').test(String(x.draws[k]))); }
 const shoda = F.text ? (x) => re(F.text).test(x.text) : null;
+// --json-ven <soubor>: vybrané záznamy (i se zadáním) jako JSON pro další rozbor (CODE-read 2026-12-06, rozklad „co přidal model sám“).
+// Jen MIMO repo (texty nesou jména a ownerova čtení — DECISIONS 2026-08-08); soubor v repu odmítne.
+if (arg('--json-ven')) {
+  const cil = path.resolve(arg('--json-ven'));
+  if (cil.toLowerCase().startsWith(path.resolve(REPO).toLowerCase())) { console.error('--json-ven: soubor patří mimo repo (scratchpad)'); process.exit(1); }
+  fs.writeFileSync(cil, JSON.stringify(shoda ? C.filter(shoda) : C));
+  console.error('--json-ven: ' + (shoda ? C.filter(shoda) : C).length + ' záznamů → ' + cil);
+}
 
 const sk = {};
 for (const x of C) {
