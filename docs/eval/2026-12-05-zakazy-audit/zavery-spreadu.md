@@ -40,5 +40,18 @@ podle ownerova odhadu zájmu: Norny a Kříž napřed, Horseshoe a Yggdrasil pot
   „þrýsta á“ 9888, „allar fjórar“ 640, „það eina sem“ 57006, „dómur um“ 1231.
 - Horseshoe a Yggdrasil potom.
 
+## 5. Yggdrasil — owner 2026-12-05 „vyřeš to, pak Yggdrasil“ (znění z tabulky oddílu 2, schválené s Křížem) → předáno CODE-tune do v2
+- **EN:** *THE LANDING — End on the one thing that only the whole picture shows: something none of the nine runes showed on its own.
+  Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker's life.*
+- **IS:** *NIÐURLAGIÐ — Endaðu á því eina sem kemur í ljós þegar myndin sést í heild. Engin rúnanna níu sýndi það ein og sér. Segðu það
+  með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir“ og engin huggun. Ekki heldur dómur um líf leitandans.*
+- **Ověření IS (2026-12-06):** Greynir OK u všech 5 vět; „Endaðu“ hlásí W001, což je známý šum rozkazovacího tvaru (stejně jako u Kříže).
+  Korpus: „eina sem kemur“ 1116, „kemur í ljós“ 39759, „myndin í heild“ 57, „myndin sést“ 45, „ein og sér“ 9938.
+  „Engin rúnanna“ dává v korpusu 0, protože slovo „rúnanna“ je vzácné (59×). Tvar engin + 2. pád množného čísla ženského rodu je doložený
+  („engin bókanna“ 8). Vyřazené varianty: „heildarmyndin“ je abstraktní „celkový obraz“ z diskusí (BÍN příklad o obezitě), „engin ein rún“ 0,
+  „sést öll í“ 0.
+- Proti dnešku odpadá „Set the changed image down beside what the seeker asked about“ — stejně jako u Kříže; myšlenka ✦ (runa 4 Midgard)
+  se nemění. Ukázková věta v zadání není (RUNAR_DESIGN „Slova, která dáváme modelu“ bod 10).
+
 ## Hranice
 Návrh, neměřený; ukázkové věty napsal CODE-read, ne model.
