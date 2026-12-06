@@ -5875,7 +5875,7 @@ function _thoughtLine(lng, rune, sfera) {
 // do mapy (§21: napřed pojmenovat, co na ✦ ve spreadu vadilo). Parser a kresba ✦ ve spreadu zůstávají (staré záznamy v deníku).
 // 2026-12-06 (owner nad prvními čteními s novými závěry: „myšlenka jako nosič toho, co si má seeker odnést, speciálně z dlouhého
 // příběhu, mi přijde ještě víc důležitá“ · „musí mít například význam té runy čtený z obrazu … co je závěrem toho čtení … musí to hodně
-// vystupovat“ · „v myšlence nemá být obraz vůbec přítomný, má to být význam toho sdělení“; DECISIONS 2026-12-06 (5)): ✦ zpět do výkladů.
+// vystupovat“ · „v myšlence nemá být obraz vůbec přítomný, má to být význam toho sdělení“; DECISIONS 2026-12-06 (6)): ✦ zpět do výkladů.
 // Proti tehdejší ✦ (do 2026-12-03) vlastní znění THOUGHT_LINE_VYKLAD: žádný odstavec z Kolekce, žádný obraz, ne otázka — pointa celého
 // čtení nesená klíčovou runou. Zdrojové pozice beze změny (důvody výš). Důvod odchodu 2026-12-03 owner už neví.
 var _THOUGHT_SOURCE = { SINGLE: 0, KRIZ: 0, NORNS: 2, HORSESHOE: 6, YGGDRASIL: 3 };

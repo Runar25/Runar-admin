@@ -5,7 +5,7 @@ Závěry výkladů vlastní `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md
 Odchod ✦ z výkladů je zapsaný v RUNAR_DECISIONS.md 2026-12-03 (2).
 
 **Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
-**Stav:** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (5)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.
+**Stav:** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (6)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.
 
 ## Odkud to jde
 - Owner 2026-12-06 nad prvními čteními s novými závěry (Kříž efdab89b, Yggdrasil f805890a, Norny 71742903): *„čtení zní dobře. hezký příběh

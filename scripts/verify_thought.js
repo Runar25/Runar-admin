@@ -60,7 +60,7 @@ for (const L of ['en', 'is']) {
   // Ansuz dál 1. odstavec (owner „keep“). Hlídá, že mapa opravdu platí, ne jen že existuje.
   ocek(L + ' single: Uruz bez 1. odstavce', ODST.Uruz === 2 && s1.indexOf(UI[L].coll_rune.Uruz[0]) === -1);
   ocek(L + ' single: Ansuz 1. odstavec', TF('SINGLE', [runa('Ansuz')], L).indexOf(UI[L].coll_rune.Ansuz[0]) !== -1);
-  // 2026-12-06 (owner „myšlenka … musí hodně vystupovat“, „v myšlence nemá být obraz“; DECISIONS 2026-12-06 (5)): výklady ✦ MAJÍ —
+  // 2026-12-06 (owner „myšlenka … musí hodně vystupovat“, „v myšlence nemá být obraz“; DECISIONS 2026-12-06 (6)): výklady ✦ MAJÍ —
   // vlastní znění THOUGHT_LINE_VYKLAD (pointa celého čtení, bez obrazu a bez odstavce z Kolekce), zdrojová runa Kříž střed, Norny Skuld,
   // Podkova runa 7, Yggdrasil runa 4. Od 2026-12-03 do 2026-12-06 výklady ✦ neměly (DECISIONS 2026-12-03 (2)).
   const sedm = ['Fehu', 'Uruz', 'Thurisaz', 'Ansuz', 'Raidho', 'Kenaz', 'Gebo'].map(runa);
