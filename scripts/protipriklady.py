@@ -327,7 +327,7 @@ PRIPADY = [
  ('chyti', 'verify_image_register.js', 'v2/runar-character.js', 'replace', "bigger than it was in spring.','auður','wealth','P']", "bigger than it was in spring.','auður','wealth','X']"),
  ('chyti', 'verify_thought.js', 'v2/runar-reading.js', 'replace', "return !!currentUser && _myslenkaPro(userTier, isAdmin(currentUser.email));", 'return true;'),
  ('chyti', 'verify_thought.js', 'v2/runar-character.js', 'replace', "function _myslenkaPro(tier, admin) { return !!(TIERS[admin ? 'premium' : tier] || {}).reading_thought; }", "function _myslenkaPro(tier, admin) { return !!admin; }"),
- # ㉱ 2026-12-06 (CODE-read, DECISIONS 2026-12-06 (5)): ✦ výkladu z jiné pozice než střed Kříže · ✦ výkladu bez věty „bez obrazu“
+ # ㉱ 2026-12-06 (CODE-read, DECISIONS 2026-12-06 (6)): ✦ výkladu z jiné pozice než střed Kříže · ✦ výkladu bez věty „bez obrazu“
  ('chyti', 'verify_thought.js', 'v2/runar-character.js', 'replace', 'SINGLE: 0, KRIZ: 0, NORNS: 2', 'SINGLE: 0, KRIZ: 1, NORNS: 2'),
  ('chyti', 'verify_thought.js', 'v2/runar-character.js', 'replace', 'no picture, no scene and no object from the reading, and name no rune', 'name no rune'),
  ('chyti', 'verify_is_kontrola_jedno_misto.js', 'memory/working-style.md', 'append', '', '\nKontrola IS: napřed check-' + 'is.py, pak is-' + 'greynir.py.\n'),
