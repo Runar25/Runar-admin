@@ -2902,7 +2902,11 @@ var RP_YGGDRASIL = {
     // 2026-10-11: konec „Einu sinni á ári.“ pryč — zbytek z doby, kdy byl Yggdrasil jen o slunovratu (a57bbd7); od 2026-07-18 je
     // kdykoliv (CLAUDE.md „Spread systém“) a model větu bral jako fakt o čtení, které uživatel právě dělá. Totéž EN níž.
     intro:'Leitandinn dregur níu rúnir — Yggdrasil, níu heimar.',
-    landing:'NIÐURLAGIÐ — síðasta setningin svarar einu: hvað er orðið sýnilegt nú þegar myndin sést öll í senn. Settu breyttu myndina við hlið þess sem leitandinn spurði um. Ef ekkert var spurt, settu hana við hlið þess sem myndin sjálf ber. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir", engin huggun.',
+    // 2026-12-06 (owner 2026-12-05 23:32 „1. ano, napřed kříž“ k tabulce závěrů, 23:41 „vyřeš to, pak yggdrasil“; DECISIONS 2026-12-06 (2)):
+    // osobitý závěr Yggdrasilu = revelation — co ukáže jen celek devíti run. Znění CODE-read (zavery-spreadu.md oddíl 5). IS: Greynir bez
+    // nálezu kromě šumu „Endaðu“ (W001); „kemur í ljós“ 39759×, „ein og sér“ 9938×, „sést í heild“ 6×; „engin rúnanna“ 0× jen pro vzácné
+    // slovo — týž tvar „engin þeirra“ 2314×. Věta „Settu breyttu myndina við hlið …“ odpadá (jako u Kříže).
+    landing:'NIÐURLAGIÐ — Endaðu á því eina sem kemur í ljós þegar myndin sést í heild. Engin rúnanna níu sýndi það ein og sér. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir“ og engin huggun. Ekki heldur dómur um líf leitandans.',
     beats:[
       'Þetta eru ekki níu aðskildir lestrar — þetta er eitt líf séð í gegnum níu glugga.',
       // 2026-09-27: „Rúnar 1–3“ = 2. pád / jméno, ne „runy“ → celými větami s rúnirnar (dřív E001 i chyba tvaru).
@@ -2921,7 +2925,8 @@ var RP_YGGDRASIL = {
     tiers:['── CROWN — what shows itself ──','── TRUNK — what carries ──','── ROOTS — what feeds ──'],
     positions:['RUNE 1 — Asgard (the seat high enough to see every other world from):','RUNE 2 — Vanaheim (gold that lies in daylight, not dug from under it):','RUNE 3 — Alfheim (a brightness the sun itself is measured against):','RUNE 4 — Midgard (a fence built from a giant\u2019s brows):','RUNE 5 — Jotunheim (weather no fence was ever built to hold):','RUNE 6 — Svartalfheim (hands working unseen, shaping what the others carry):','RUNE 7 — Nidavellir (wealth that was found, not grown):','RUNE 8 — Niflheim (one spring, feeding eleven rivers, fed by none):','RUNE 9 — Hel (the quiet the roots feed on):'],
     intro:'The seeker draws nine runes — the Yggdrasil, nine worlds.',   // 2026-10-11: „Once a year.“ pryč — důvod u IS výš
-    landing:'THE LANDING — the last sentence answers one thing: what has become visible now that the whole image is seen at once. Set the changed image down beside what the seeker asked about (or, if nothing was asked, beside what the image itself carries). Say it in the words of the image. Not a question, no moral, no "this means", no comfort added.',
+    // 2026-12-06 (DECISIONS 2026-12-06 (2)): osobitý závěr Yggdrasilu (revelation, RUNAR_SPREADY „Co má uživatel cítit na konci“).
+    landing:'THE LANDING — End on the one thing that only the whole picture shows: something none of the nine runes showed on its own. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker\'s life.',
     beats:[
       'This is not nine separate readings — it is one life seen through nine windows.',
       'Runes 1–3 (Crown): what shows itself — speak of what stands in the light and is seen.',
