@@ -1378,7 +1378,7 @@ const UI_TEXT = {
     sp_notif_lbl:     'NOTIFICATIONS',
     rod_push_blocked: 'Notifications are blocked. Turn them on for Rúnar in your phone settings.',
     rod_push_title:   'Rune of the day',
-    rod_push_body:    'A new day, a new rune. It is waiting for you.',
+    rod_push_body:    'A new day, a new rune.',   // 2026-12-06 owner: kratší, bez „It is waiting for you.“
     rod_push_test:    'SEND A TEST NOW (ADMIN)',
     rod_push_sent:    'Test sent.',
     back_btn:         '← BACK',            // 2026-11-01: z karty tahu zpět na formulář
@@ -1992,7 +1992,7 @@ const UI_TEXT = {
     sp_notif_lbl:     'TILKYNNINGAR',
     rod_push_blocked: 'Lokað er á tilkynningar. Kveiktu á þeim í stillingum símans.',
     rod_push_title:   'Rún dagsins',
-    rod_push_body:    'Nýr dagur, ný rún. Hún bíður þín.',
+    rod_push_body:    'Nýr dagur, ný rún.',   // 2026-12-06 owner: „Nýr dagur, ný rún.“ (bez „Hún bíður þín.“)
     rod_push_test:    'SENDA PRUFU NÚNA (ADMIN)',
     rod_push_sent:    'Prufa send.',
     back_btn:         '← TIL BAKA',        // 2026-11-01: „til baka“ korpus (běžné)
