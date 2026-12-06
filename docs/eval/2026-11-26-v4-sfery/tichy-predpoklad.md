@@ -150,6 +150,36 @@ Doslova: [konzultace/zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](konzultace/z
 | 3. věta 3 má ukázat cenu, ne co si člověk myslí | platí, převzato. Důvod je poučování; postava ve třetí osobě sama tvrzením o čtenáři není (H27) |
 | 4. všechno jsou omyly, čtení by usvědčovala | platí, že ne v každé sféře. Hranice „jen sféry s třením“ ale nesedí: Wunjo tření nemá a předpoklad tam funguje nejlíp. Rozhoduje popis runy |
 
-## 8. Další krok
+## 8. Lavička — víc možností za jedním obrazem a jak by to šlo celým kruhem
+Lab navrhl *„Two friends sit back to back, each waiting for the other to speak first.“* Owner (2026-12-06): *„tohle je dobrý princip. sedí beze
+slov vedle sebe na lavičce a čekají jeden na druhého. snažíme se do toho dostat to, že za tím má být schováno více možností.“* K židli:
+*„nudný obraz. ten obraz nenabízí nic zajímavého. něco jako čekat na někoho, kdo nikdy přijít nechtěl.“*
+(Gemini doslova: [konzultace/zdroj-gemini-lavicka-2026-12-06.md](konzultace/zdroj-gemini-lavicka-2026-12-06.md).)
+- **Proč lavička a ne zády k sobě** (shoda s Gemini): zády k sobě už říká „jsou rozhádaní“. Vedle sebe to neříká; může to být hádka, stud,
+  omluva, první setkání. Čekání ale musí zůstat: dva mlčící lidé bez něj můžou být jen spokojení a obraz nemá napětí.
+- **„Speak first“ pryč:** *each waiting for the other* nechá otevřené i to, na co čekají.
+- **„Čekat na někoho, kdo nikdy přijít nechtěl“** čte lab jako ownerův příklad **zajímavého** obrazu, který čas nepotřebuje (*„viz“* v bodě 2).
+  Gemini ho čte opačně, jako plochý. Síla je v tom, že čtenář ví, co ten, kdo čeká, ne. Neověřeno u ownera.
+- **Víc možností dává různá čtení:** každá možnost je jedno napětí pro větu 4 (H69, H72). Čtení ukáže jednu, příště jinou; nevyjmenuje je.
+
+**Ukázka (lab, EN, neověřeno; předpoklad „začít má ten druhý“):**
+| místo | text | co dělá |
+|---|---|---|
+| runa dne | *On the bench between two people lies a word neither will pick up first.* | hádanka na celý den; předpoklad je cítit, nikdo ho neřekl |
+| věta 1 | *Two people sit on a bench without a word, each waiting for the other.* | po prokliku scéna, ze které ranní věta vzešla |
+| věta 3 | *Into the quiet, each of them puts an answer the other never gave.* | co to stojí: místo otázky domněnka |
+| věta 4 | *What is the silence on that bench waiting for?* | nechá možnosti otevřené |
+| ✦ | *What could be asked instead of guessed?* | krok z lavičky do běžného dne |
+
+Kontrola tvaru (postup-obraz 3.1) obou obrazů: bez červené. Žluté: lidé si místo zaslouží, slovo Ansuz je mezi dvěma; „lies“ u runy dne — slovo leží,
+protože ho nikdo nezvedá, a to je ten děj. Škrtací zkouška věty 1: dva sedí a čekají jeden na druhého → nevyslovené slovo mezi dvěma
+(*„Může spojit dva lidi.“*, *„něco v tobě čeká na slovo“*). Slabina: Ansuz tu ukazuje slovo, které nezaznělo, stejně jako u omluvy.
+
+**Všude?** Ne. Nejvíc prostoru má runa dne: je to jediná věta a člověk s ní zůstane sám. Věta 3 místo má (třecí bod), ale nemusí stát na předpokladu
+pokaždé. ✦ ho má jen otočit. Projde-li člověk celý kruh v jednom dni, potká tutéž myšlenku třikrát; když se ty tři věty dají zaměnit, je to
+kázání a předpoklad zůstane jen na jednom místě. Owner: *„můžeme to nechat jako potenciální návrh“* — **tak je to vedené.** Runa dne podle V4
+hotová není: existuje návrh 25 vět, neschválený, a 20 run nemá sféry.
+
+## 9. Další krok
 Když owner směr potvrdí: postavit podle toho jednu celou runu (vrstvy, sféry, předpoklady, obrazy). Návrh labu: **Ansuz** — dopadá na ni nejvíc
 ownerových situací (domněnky, předsudky, odkládané slovo). Když obstojí, pole `predpoklad` ke sférám v knihovně a ke zbylým runám.

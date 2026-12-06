@@ -80,8 +80,8 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
 - **Obraz** je jednotka knihovny pod sférou: Rúnar vybírá ten, který člověk ještě nečetl, model ho jen upraví (H17); když člověk přečte všechny
   obrazy sféry, jede se znovu od začátku (H62). Obrazy knihovny se skoro všechny předělají podle systému (H49).
 - **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
-  ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější
-  obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38);
+  ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); **za obrazem má být schováno víc možností** — scéna ukáže postavení, ne důvod (dva mlčky na lavičce, každý čeká na druhého; zády k sobě už by rozhodlo, že jsou rozhádaní), aby si člověk našel svou (H75); napřed 1–3 nejsilnější
+  obrazy na sféru jako základ (H51); hmota z pěti domén, moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38); žádný údaj, jak dlouho to trvá — model ho vezme jako téma (H76);
   **nejvýš 16 slov**, kolem 10 orientačně — delší je příběh, který model převypráví; kratší projde, když splní kritéria tvorby (D 2026-12-05 (12), (13)).
 - **Co model s obrazem udělá:** obraz vždy dá do věty 1, často doslova, a přidá 5–7 vlastních slov (okolí, detail, co chce úhel); když
   obraz nemá, na co úhel nebo věta 3 ukáže, model to vymyslí. Proto se u každého obrazu napřed zapíše odhad (system-obrazu.md oddíl 8, H64).
@@ -162,7 +162,7 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 | 40 | **Ask ve V4:** co dát modelu, aby přidal, co čtení neřeklo — dnes 32 ze 46 vět odpovědi opakuje čtení (měření CODE-tune, jeden soudce, n 12); v produkci se nemění | D 2026-12-05 (7), BACKLOG 9ae64c17 |
 | 41 | **Měřítka 4M1–4M6 dnes nespouští žádný stroj** — jen tabulka v historii (4M7 má od 2026-12-06 bránu v `verify_obrazy_navrh.js`). Podle D 2026-12-05 (9) buď brána, nebo pryč: 4M5 opisování mezi variantami a 4M6 islandština jako brána při commitu knihovny, soudci 4M1–4M4 při změně varianty | CODE-tune 2026-12-05, D 2026-12-05 (9) |
 | 42 | **Audit zákazů** (Runar-read): owner rozhodl T2, T3, T5, T9 (jádro 4J2, 4J3, 4J5, 4J11) a T4 jako směr (4J8); zbývá: 4J4, 4J9 a 4M stojí na Gemini, neměřeno; „oblíbená slova do obrazu nepsat“ (system-obrazu 8.4) neměřené; jádro a měřítka nemají v rejstříku typ a původ; T11 — projít všechny slovní zákazy, jestli vadu neřeší vstup | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
-| 43 | **Tichý předpoklad** (princip věty Wunja): má každá sféra dostat běžné přesvědčení, kterému odporuje, jako zdroj runy dne, věty 3 a ✦? Návrh pro 25 run a první zkouška hotové | [tichy-predpoklad.md](tichy-predpoklad.md), owner 2026-12-06 |
+| 43 | **Tichý předpoklad** (princip věty Wunja): má každá sféra dostat běžné přesvědčení, kterému odporuje, jako zdroj runy dne, věty 3 a ✦? Návrh pro 25 run, první zkouška a ukázka na lavičce hotové; owner 2026-12-06: nechat jako potenciální návrh | [tichy-predpoklad.md](tichy-predpoklad.md), owner 2026-12-06 |
 
 ## 9. Jak lab pracuje
 - Bez API; soudci = subagenti bez kontextu (paměť naklady-testovani). Před návrhem `node scripts/utils/uz_vime.js`; ownerova slova se čtou

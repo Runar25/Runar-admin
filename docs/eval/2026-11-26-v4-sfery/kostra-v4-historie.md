@@ -209,6 +209,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     budeme muset projet a zkontrolovat všechny zákazy, které by nám bránily v tvorbě lepších čtení či obecně toho, jak může Rúnar mluvit …
     pokud něco u run máme … ale pak je to zakázané jinde, je nesmysl.“* Audit zákazů předán session Runar-read; k počítání četnosti
     (4M7): *„k čemu nám to bude, pokud to bude jen někde ležet … kolik takových míst … máme? ať to najde code tune“* — předáno Runar-tune.
+75. **Za obrazem má být schováno víc možností** (2026-12-06, k návrhu dvou přátel zády k sobě): *„tohle je dobrý princip. sedí beze slov vedle
+    sebe na lavičce a čekají jeden na druhého. snažíme se do toho dostat to, že za tím má být schováno více možností.“*
+76. **Časové údaje do obrazu nepatří** (2026-12-06, k „For years she saves him the chair…“): *„žádné for years, tohle už jsem vysvětloval“* ·
+    *„časové údaje jsou úplně zbytečné, viz čekat na někoho, kdo nikdy nechtěl přijít. proč bych tam měl dávat nějaký časový údaj, aby ho pak
+    model použil???“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

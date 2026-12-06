@@ -321,6 +321,14 @@
    "typ": "rozhodnutí",
    "overeno": "data najdi_cteni.js: produkce 5/277 EN, v5.x 0; owner figuru používá v hero_quote a v textu Kenazu v Kolekci; zákaz „nikdy“ pochází od Gemini (odpověď 3), ne od ownera; jádro 4J5 dál platí (popření jako útěcha u těžké runy)"
   },
+  "H75": {
+   "typ": "směr",
+   "overeno": "sedí s H69 a H72 (různé závěry téže sféry), 4J10 (nikdy všechno naráz) a s pochvalou Wunja („více variant, jak ji chápat“, knihovna/pochvalene-obrazy.json); měřeno ne"
+  },
+  "H76": {
+   "typ": "rozhodnutí",
+   "overeno": "sedí s RUNAR_DESIGN „Délka a tvar obrazu“ 3 a D 2026-10-09 (1) (model z podoby „for a long time“ udělal „you have pursued for years“); výjimka, kterou owner 2026-12-06 nechal: Jera „back in June“ (slovo nese runu); stroj verify_obrazy_navrh.js (cas_nese)"
+  },
   "H70": {
    "typ": "přemýšlení",
    "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"

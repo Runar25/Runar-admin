@@ -44,7 +44,7 @@ const MODERNI = /\b(phone|phones|screen|laptop|computer|email|message|car|cars|b
 const IMPERIAL = /\b(miles?|feet|foot|yards?|inch(es)?|pounds?|fahrenheit|acres?)\b/i;
 // Časové slovo, které runu nenese (RUNAR_DESIGN „Délka a tvar obrazu“ 3; owner 2026-12-06: „žádné for years, tohle už jsem vysvětloval“).
 // Do 2026-12-06 to hlídal jen docs/eval/2026-09-26-obrazy/kontrola_tvaru.py, který se musí pustit ručně. Výjimka = cas_nese (proč slovo nese runu).
-const CAS = /\b(yesterday|tomorrow|last (week|month|year|summer|winter|spring|autumn)|(\d+|many|some) (days|weeks|months|years) ago|for (days|weeks|months|years|decades|ages)|a year ago|in (may|june|july|august|september|october|november|december|january|february|march|april))\b/i;
+const CAS = /\b(yesterday|tomorrow|last (week|month|year|summer|winter|spring|autumn)|(\d+|many|some) (days|weeks|months|years) ago|for (days|weeks|months|years|decades|ages|hours)|all (day|night|morning|evening|week|year|winter|summer)|a year ago|in (may|june|july|august|september|october|november|december|january|february|march|april))\b/i;
 const SYMBOL = { Hagalaz: /\bhail/i, Isa: /\b(ice|icy|frozen|frost)/i, Raidho: /\b(road|path|trail|track)s?\b/i, Kenaz: /\b(fire|flame|torch|lamp|candle)/i };
 const FUNKCNI = new Set(('a an the and or but so of in on at to from by with for as into onto over under than then that this these those it its is are was were be been ' +
   'has have had do does did not no only just still each one every all any some while when where until because if there here up out off back down away again ' +
@@ -195,6 +195,7 @@ function test() {
   if (ZK(dobry).length) sel.push('správný obraz neprošel: ' + ZK(dobry).join(' · '));
   utok('17 slov', (o) => { o.en = 'On the beach one wave runs far past all the rest and takes the blanket and the shoes away.'; });
   utok('for years bez důvodu', (o) => { o.en = 'For years one wave takes the blanket on the beach.'; o.slova.years = 'V1 — x'; });
+  utok('all evening bez důvodu', (o) => { o.en = 'All evening one wave takes the blanket on the beach.'; o.slova.evening = 'V1 — x'; });
   utok('she bez důvodu', (o) => { o.en = 'On the beach one wave takes her blanket.'; });
   utok('slovo bez významu', (o) => { o.en = 'On the beach one wave takes the old blanket.'; });
   utok('bez seekera', (o) => { delete o.seeker; });

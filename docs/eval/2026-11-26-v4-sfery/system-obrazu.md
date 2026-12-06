@@ -56,12 +56,12 @@ ale na konci musí být jasné, kterou sílu runy nese které slovo a jaký děj
 6. **Islandsky** psáno islandsky, Greynir + korpus (CLAUDE.md §2).
 7. **Owner** dává konečnou známku; jen owner dává A. Odmítnuté obrazy jdou do `knihovna/stare/` s jeho slovy.
 
-## 4. Co hlídá stroj (`scripts/verify_obrazy_navrh.js`, pre-commit; `--test` 33 útoků; figura popření nejvýš 1× na runu a 1 z 10 textů)
+## 4. Co hlídá stroj (`scripts/verify_obrazy_navrh.js`, pre-commit; `--test` 34 útoků; figura popření nejvýš 1× na runu a 1 z 10 textů)
 Vrstvy 3–6 s citací doslova z popisu a ≥ 2 podobami · sféra s dějem mezi ≥ 2 existujícími vrstvami, citací, situací a stínem · u každé sféry
 zapsané, jestli je **souboj dvou sil** (A v obraze · B jedna síla vyhraje vždy · C stav, odhalení, srovnání) a proč — kostra H71 · seznam jevišť,
 každé s jednou z pěti domén ·
 obraz: sféra existuje, jeviště ze seznamu, každé slovo začíná vrstvou (V1…) nebo J, všechny vrstvy děje sféry v obraze jsou, ≤ 16 slov,
-osoba se zdůvodněním, seeker, doména, žádná moderní technika, **žádné míle a stopy**, časové slovo (*for years*, *in June*) jen s důvodem `cas_nese`, islandština s ověřením, škrtací zkouška, **posouzení** ·
+osoba se zdůvodněním, seeker, doména, žádná moderní technika, **žádné míle a stopy**, časové slovo (*for years*, *all evening*, *in June*) jen s důvodem `cas_nese`, islandština s ověřením, škrtací zkouška, **posouzení** ·
 runa s ≥ 3 obrazy nesmí mít symbol ve všech. Stroj nepozná vkus ani pravdu — ty posoudí soudce a owner.
 
 ## 5. Ukázka: Hagalaz podle systému (2026-12-03)
