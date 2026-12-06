@@ -242,6 +242,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     čtením *„dobrý“*.
 88. **Vědět, jak to má vypadat, a hlavně proč** (2026-12-06): *„samozřejmě pořád je co ladit, ale taky je důležité, že víme, jak by to mělo vypadat, a hlavně proč, co od toho
     chceme!! to je hrozně důležité!“* · *„aby nezapadlo, že obrazy už máme ne jen Land a Craft, ale další tři“*.
+89. **Klec slovníku** (2026-12-06, v konverzaci s Gemini a pak labu): *„neni jednodušší to říct prostě jinak, a tím vystihnout podstatu? vím, že je tu u Kenaz držet něco při životě,
+    tedy ten oheň, ale pak nás to uzavírá v kleci. moc nám to omezuje slovník“* · *„jen vytáhnu jednu věc, a to je klec, která nás drží a nepustí ven“*.
+90. **Věta 4 — ne otázka, na kterou se odpoví „kdokoliv z nich“** (2026-12-06, Gemini): *„nevím, jestli by vůbec tak měla 4. věta vypadat“* · k jeho otázkám u zrnka *„zrna se ti povedla
+    a myslím, že je to dobrý odrazový můstek“* · k ohni *„seeker si řekne: no kdokoliv z těch lidí … blízko u ohně je tak příjemně, že nikdo nejde přiložit“*. Appka: *„ok. zkusíme v appce.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

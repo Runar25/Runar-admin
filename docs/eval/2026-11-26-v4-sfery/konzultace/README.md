@@ -37,6 +37,7 @@
 | [zdroj-gemini-archetyp-situace-2026-12-06.md](zdroj-gemini-archetyp-situace-2026-12-06.md) | **archetyp situace není obraz; držet kruh na Kenazu** | [lidske-situace](../knihovna/lidske-situace.md), kostra H82 |
 | [zdroj-gemini-obraz-za-chuze-2026-12-06.md](zdroj-gemini-obraz-za-chuze-2026-12-06.md) | obraz zrnka začne za chůze, střet otevřený | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 5 |
 | [zdroj-gemini-katalog-situaci-2026-12-06.md](zdroj-gemini-katalog-situaci-2026-12-06.md) | kontrola katalogu situací, trojice na sféru, Ask | [lidske-situace](../knihovna/lidske-situace.md) oddíl 4, kostra otevřené 40 |
+| [zdroj-gemini-klec-slovniku-2026-12-06.md](zdroj-gemini-klec-slovniku-2026-12-06.md) | rozdělený obraz, náplň věty 4, **klec slovníku** | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 7, kostra H89, H90 |
 
 **Z labu Kenaz** (`docs/eval/2026-12-01-kenaz-sfery/konzultace/`):
 | soubor | téma | zpracováno v |

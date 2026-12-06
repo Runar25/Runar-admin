@@ -96,3 +96,34 @@ Owner k oddílu 5: *„mnohem lepší. všechno.“* · *„je důležité, že 
 
 **Runa dne a tma v botě:** ranní věta o tmě sedí k zrnku proto, že bota je ta tma — člověk neví, co v ní je. Owner: *„tohle se mi moc líbí.“* Tak mají být ranní věta a obraz
 spojené: ne stejnou scénou, ale tím, že obraz je případ té věty.
+
+## 7. Klec slovníku a verze v appce (v5.45, 2026-12-06)
+Owner: *„vím, že je tu u Kenaz držet něco při životě, tedy ten oheň, ale pak nás to uzavírá v kleci. moc nám to omezuje slovník“* · *„jen vytáhnu jednu věc, a to je klec, která nás
+drží a nepustí ven“* (konverzace s Gemini: [doslova](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-klec-slovniku-2026-12-06.md)).
+
+**Kde klec je:** v našich podkladech. U ohně měly zdroj věty 2, napětí i zdroj ✦ slova *warmth, feeding, wood* — model je jen vyslovil. Tak vznikla otázka, na kterou jde odpovědět
+„no někdo z nich“ (ownerova výtka).
+**Jak ven:** hmota obrazu je jen ve větě 1 a v pokračování (věta 3). Věta 2, napětí a ✦ dostanou lidskou situaci (u ohně ownerovo *„blízko u ohně je tak příjemně, že nikdo nejde
+přiložit“*).
+**Proč ne zákaz slov, jak navrhuje Gemini:** pojmenované zakázané slovo je samo vstup, který se vrací (RUNAR_DESIGN „Slova, která dáváme modelu“ body 12 a 13, slova.json S12). Slovo, které
+model nedostane, se zakazovat nemusí. Hlídá `scripts/verify_image_pin.js` (oddíl 7, `REKV`).
+
+**Co běží v appce** (data `SFERY_VETY` ve `v2/runar-character.js`; začátky a pokračování z oddílu 5 beze změny):
+| sféra | zdroj věty 2 | napětí, pokračování I | napětí, pokračování II | zdroj ✦ |
+|---|---|---|---|---|
+| B | What no one looks at keeps the size it feels; a closer look gives a thing its own size. | the pace someone chose, and the pace set by what was never looked at | how little a thing is, and how much it weighed | Looking at a thing can be lighter than carrying it unseen. |
+| G | The better a place feels, the easier it is to stop giving it attention. | a comfort so good that no one gets up, and what that comfort costs | keeping a good place, and being the one who leaves it for the others | What everyone enjoys is easily left to someone else. |
+
+**Věta 4** se ptá na místo zlomu mezi silami, ne znovu na totéž, co řekla věta 2 (Gemini; owner k jeho otázkám u zrnka: *„zrna se ti povedla … dobrý odrazový můstek“*). Napětí je proto
+u každého pokračování jiné. Hotovou otázku model nedostává, opsal by ji.
+
+**Ukázky s těmito podklady (podagent, ne sol):**
+- **G I:** The beach fire burns low, and everyone shifts a little closer. Kenaz is the warmth people share, and the better it feels, the less anyone thinks to tend it. There is driftwood
+  just past the light, but fetching it means giving up a warm place. What does a comfort this good cost, when nobody gets up? ✦ Who looks after the good things you share with others?
+- **B I:** Something inside your boot presses like a stone, and you keep walking. Kenaz is the close look that shows a thing's true size, while anything unseen stays as big as it feels. The
+  next stretch is bearable, then the one after, and by now the pressing sets your stride. How much of this pace did you choose? ✦ What might weigh less once you have looked at it?
+
+**Gemini, zbytek:** „Notice…“ jako rozkaz — naše jádro pozvání podívat se dovoluje (4J3), otázka je ale lepší. · „You“ proti třetí osobě (H27) — platí, obraz sám „you“ nemá, doplňuje ho
+model podle produkčního zadání; pro tenhle test se nemění (otevřené 24). · Pokračování prozrazené ve větě 1 — zadání ho váže k větě 3 (*„It belongs to this sentence only“*), ověří appka.
+**Co v appce sledovat:** prozradí se pokračování ve větě 1? · opíše model větu 3 doslova? · střídají se konce? · mluví věta 4 a ✦ o člověku?
+**Hranice:** plán vět jen anglicky; islandsky má nový obraz běžné čtení v2. Sféry A, D, E, H zůstávají ve staré podobě.

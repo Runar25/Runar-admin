@@ -377,6 +377,14 @@
    "typ": "pokyn",
    "overeno": "vzor s důvodem každé věty v kenaz-vety-navrh.md oddíl 6; pět domén podle D 2026-12-02 (5) vypsané v kostře oddíl 4"
   },
+  "H89": {
+   "typ": "směr",
+   "overeno": "u ohně nesly tři ze tří zdrojů mimo obraz slova ohně (kenaz-vety-navrh.md oddíl 5); sedí s RUNAR_DESIGN „Slova, která dáváme modelu“ 1, 12, 13 a slova.json S12 — proto odebrat vstup, ne zakázat slova; nosič verify_image_pin.js"
+  },
+  "H90": {
+   "typ": "směr",
+   "overeno": "sedí s řádkem věty 4 (napětí mezi silami) a pamětí co-dela-cteni-silnym bod 2 (skutečná volba); napětí zvlášť ke každému pokračování, test v appce v5.45"
+  },
   "H70": {
    "typ": "přemýšlení",
    "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"
