@@ -95,3 +95,66 @@ ne produkční model; n = 1 na pole.
 - Proč ne příkaz „najdi zlom“ (D1): `RUNAR_SPREADY.md` „Vztahy mezi taženými runami“ — povinný vztah model vyrobí vždy, hladce a prázdně.
   Proč ne plošně D4: věta o jednom proudu Nornám pomohla, Kříži ne (DECISIONS 2026-08-23, v4.9-mynd).
 **Stav oddílu:** čeká na ownera — nasadit B napřed jen u Kompasu?
+
+## 6. Kompas přes V4 — otevřený obraz a runy jako události (2026-12-06)
+**Podnět:** owner: *„může nám v tom pomoct nějak V4? koukni se do kostry … podle Kenaz zvol jen další 4 runy, udělej jen to nejnutnější, co potřebuješ
+pro vytvoření obrazu a čtení. ale klidně se jen zamysli, jestli přes V4 vede cesta.“* Kostra V4 má spready až po single; tohle je zkouška cesty, v appce nic.
+
+**Princip:** v single V4 začne obraz ve chvíli, kdy ještě není rozhodnuto, a věta 3 řekne, co se stane dál a co to někoho stojí
+(`docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 6). Ve výkladu to, co se stane, přinesou **ostatní runy**: obraz a napětí dá jen střed, každá
+další runa jednu událost ze své sféry a pozice řekne, kam v ději patří. Vztahy dvojic se nikde nepíšou a model je nehledá (`RUNAR_SPREADY.md`
+„Vztahy mezi taženými runami“) — vzniknou tím, že se vše stane v jedné scéně.
+
+**Runy:** Kenaz + Hagalaz, Isa, Raidho, Gebo (jediné další se silami a sférami v `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json`; owner je neschválil).
+| runa · sféra | věta děje (zdroj, když runa není střed) | otevřený obraz a napětí (když je střed) | princip pro ✦ |
+|---|---|---|---|
+| Kenaz | B: *What no one looks at keeps the size it feels; a closer look gives it its own size.* | G: *The fire on the beach burns low, and everyone moves a little closer.* — *staying close to the warmth, and leaving it to fetch wood* | *What everyone needs is easily left for someone else to look after.* |
+| Isa S2 | *Pushed before its time, a thing that has stopped does not move, or the pushing damages it.* | *The cabin door is frozen shut, and a shoulder is already against it.* — *pushing until it gives, and leaving it until it lets go* (nový, 🔶) | *It is hard to tell the thing that needs a push from the thing that needs time.* |
+| Hagalaz S1 | *Something no one called for comes from outside, and what was counted on is no longer there.* | zatím ne | zatím ne |
+| Raidho S1 | *The first stretch is heavy, and the pace is found only by going.* | zatím ne | zatím ne |
+| Gebo S1 | *Someone lets go of something of their own, and then does not have it.* | zatím ne | zatím ne |
+
+**Zkouška:** 2 tahy, místa ostatních run losem. „Dnes“ = produkční zadání v5.44 se stejnými runami, místy a obrazem. Psali čtyři podagenti, každý viděl
+jedno zadání; ne produkční model, n = 1 na pole. Proti „dnes“ se mění víc věcí naráz (vstup run, napětí, pořadí, třetí osoba, zdroj ✦), takže
+zkouška říká, jestli cesta vede, ne která změna to udělala.
+
+**Kompas 1** — střed Kenaz · nad Gebo · pod Hagalaz · za Isa · před Raidho
+- **Dnes:** The fire on the beach has burned low, and its light now reaches only as far as the nearest faces. Everyone moves a little closer, and the warmth each one takes from the embers is sheltered by the backs of the others. Under the fire lie stones that a hard storm threw up the beach, and the same storm broke the driftwood that burns on them now. Before anyone struck a light, that wood lay frozen to the sand for a long while, and a little of the old ice still hisses out of the thickest log. Along the tideline a track runs on past the edge of the glow, and the feet nearest the fire are already dry enough for walking. If the night goes on as it is, the circle loosens at first light and people set off at their own pace, with smoke still in their wool. For now the storm's wood, the slow thaw, the close shoulders and the waiting track all meet in one small bed of embers, red on the underside where the wind cannot reach. ✦ What is understood in a small way is still enough to see by.
+- **V4:** The fire on the beach has burned low, and everyone around it shifts a little closer. Earlier, when the flames first stalled, one man had jabbed at the embers to hurry them, and half of them scattered and went black in the sand. Behind their backs the tide has come up higher than anyone reckoned, and it has already carried off the driftwood they had stacked for the night. A woman gets up and gives her place by the fire to the boy shivering behind her, and the circle closes with no gap left for her. She sets off along the dark beach to look for wood, sinking to the ankles at first, and only well away from the others do her steps begin to fall evenly. By then the warmth has gone out of her clothes, and the voices by the fire are too faint to follow. Back there the embers still give a small red heat, enough to keep everyone sitting close and not enough to last without someone out in the cold. ✦ Whoever tends what everyone shares often gets the smallest share of it.
+
+**Kompas 2** — střed Isa · nad Raidho · pod Kenaz · za Hagalaz · před Gebo
+- **Dnes:** The cabin door is frozen shut, and your shoulder is already against it, close enough to see the white seam of ice that runs from the latch down to the sill. On the other side the road begins at the doorstep, and your weight has found a walking pace against the boards, lean and rest, lean and rest. Behind you, low on the floor where your own back hides it, a small lamp is burning, and its light reaches the seam only when you ease away from the wood. The ice came here as hail, which beat on this door through one hard night, melted into the gap and set there. The storm has long since gone quiet, but its water still holds the frame. If nothing changes, door and shoulder go on trading, warmth passing into the wood and cold coming back through the sleeve, neither one taking more than it gives. Road, lamp, old hail and leaning shoulder all meet in that one white seam, no wider than a finger. ✦ What holds still is held by pressure from every side.
+- **V4:** The cabin door is frozen shut, and a man already has his shoulder against it. In the night a storm came in off the open ground and tore away the porch roof, the one thing that had always kept that door dry. The ice it left feels as thick as the wall to him, but down at the sill, where he has not looked, it is a seam no wider than a finger. His first shoves are heavy and badly timed, and only after a good many of them do his breath and his weight begin to fall together. If he keeps on like this, the warmth he carried here under his coat goes into the boards, shove by shove, and he stands there without it. The lost roof, the unseen seam, the steady shoulder and the spent warmth all come up against the same narrow line of ice, holding the door to its frame. ✦ Until something changes, too little force and too little time look alike.
+
+**Co je vidět (čtení CODE-read, žádný soudce):**
+- Kulisy zmizely: „dnes“ staví z klíčů bouři, led, cestu, lampu a kroupy; ve V4 runy nejsou věci, ale to, co se lidem stane.
+- Kompas 1 V4 má příčinu, čin a cenu: kdo dal své místo, jde pro dřevo do zimy. Je to váha ownerova vzoru citu (sušenka sestře).
+- **Vada 1 — Gebo v Kompasu 2:** dar bez druhého člověka není dar, zbylo z něj jen ztracené teplo. Otevřený obraz středu musí mít místo pro víc
+  než jednoho člověka, jinak vztahové runy nemají kam vstoupit.
+- **Vada 2 — závěr jako soupis:** *„The lost roof, the unseen seam, the steady shoulder and the spent warmth all come up against…“* Stejnou stavbu má
+  5 z 8 textů podagentů z oddílů 5 a 6. Vede k ní náš pokyn v závěru Kříže (*„the one thing the four around it all press on“*). Ve dvou čteních
+  z appky s tímhle závěrem (efdab89b, d655f577) není. Ve V4 verzi závěr přepsat.
+- Delší text: V4 má 7 a 6 vět jako dnes, ale děj je hustší.
+**Stav oddílu:** cesta vede; čeká na ownera, jestli pokračovat větou děje pro všech 25 run. Krok z oddílu 5 (vstup z Kolekce) tím odpadá, V4 řeší totéž lépe.
+
+**Zadání V4, Kompas 1 (celé; systémová část jako v produkci):**
+```
+Five runes are drawn — the Compass. They make one scene, and something in it is not yet decided.
+
+THE SCENE opens with this picture, in your own words, adding nothing that settles it: The fire on the beach burns low, and everyone moves a little closer.
+What is undecided in it: staying close to the warmth, and leaving it to fetch wood.
+
+Each rune brings one thing that happens. Every line in quotes is a source: let it happen in this scene, to the people and things already there, in your own words. Bring in no tree, animal or object that stands for a rune.
+
+RUNE 1 (Kenaz, the centre): the opening picture.
+RUNE 2 (Isa, behind): what had already happened before the picture opens. "Pushed before its time, a thing that has stopped does not move, or the pushing damages it."
+RUNE 3 (Hagalaz, below): what is at work there and no one sees. "Something no one called for comes from outside, and what was counted on is no longer there."
+RUNE 4 (Gebo, above): what someone in the scene now tries. "Someone lets go of something of their own, and then does not have it."
+RUNE 5 (Raidho, ahead): where it goes if nothing else changes, and what it costs someone. "The first stretch is heavy, and the pace is found only by going."
+
+Third person throughout, no "you". Do not name the runes or the positions. One paragraph, 6-7 sentences, each one moving the scene on from the last.
+NO COLD READING: never tell the seeker what is true, stirring, or known inside them — that is an unfalsifiable guess wearing the clothes of knowledge. Describe the image; their inner life is not yours to narrate. The world is not arranging itself around them either: no omen, no preparation, no destiny at work.
+THE LANDING — End on what the centre holds together: the one thing the four around it all press on. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker's life.
+Output format — return ONLY this JSON array, one object per rune in the order listed above, nothing before or after: [{"rune": "(rune name)", "text": "(the part of the flowing reading for this rune)"}]. The text fields joined with a space must read as one seamless passage.
+AFTER THE READING — inside the JSON, at the end of the last "text" value, on a new line beginning with ✦, one more line set apart — a single sentence of at most 12 words: the one thing the seeker takes away. Its source: "What everyone needs is easily left for someone else to look after." Take it one step further than the scene went, in your own words, as a plain truth about how things are: no picture, no scene and no object from the reading, and name no rune. No advice about their life, no claim about what they feel or know, no comfort.
+```
