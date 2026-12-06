@@ -69,12 +69,17 @@ Tři slepí soudci (jen věty, jiné pořadí, mezi nimi Wunjo a schválně plak
 | Raidho | The fog shows one cairn at a time; by evening they have crossed the heath. | potřebuju vidět víc než další krok? | ne | ano |
 | Hagalaz | The gale flattens both farms' fences; it never asked whose they were. | slabě: beru si smůlu osobně? | ne | ano, přes jeden úsudek |
 | Ansuz | All evening the apology waits for a better moment; the last guest takes his coat. | komu dlužím slovo? | ne | zčásti — ukazuje slovo, které nezaznělo |
-| Mannaz | For years she saves him the chair by the stove; he was always too warm there. | je moje laskavost to, co ten druhý chce? | ne | zčásti — omyl je o druhém, ne o sobě |
+| Mannaz ❌ | For years she saves him the chair by the stove; he was always too warm there. | je moje laskavost to, co ten druhý chce? | ne | zčásti — omyl je o druhém, ne o sobě. **Owner odmítl** |
 | *dosavadní* Thurisaz | kladivo nad křivým hřebíkem | jednám dřív, než se podívám? | ano | ano |
 | *dosavadní* Raidho | první kroky v mechu | slabě nebo žádná | ano | ano |
 | *dosavadní* Hagalaz | poryv a stan | žádná | ne | ano |
 | *dosavadní* Ansuz | trol ve skále | jakou nálepku jsem někomu dal? | ne | ano |
 | *dosavadní* Mannaz | sestra stříhá vlasy | co na mně vidí druzí? | ne | ano |
+
+**Owner k větě o židli (2026-12-06):** *„to je co? za prvé žádné for years, tohle už jsem vysvětloval. a nechápu, co to má ukazovat.“* Chyby labu:
+(a) věty šly k ownerovi bez kontroly tvaru, která „for years“ hlásí červeně (postup-obraz 3.1); (b) scéna se musí domýšlet — kdo je ona a on, že
+jí to neřekl, že se ho nezeptala (postup-obraz 5.3: představí si ji člověk hned?). **Soudcům se přitom líbila nejvíc**, takže jejich pořadí
+neříká, jestli větu pochopí člověk při jednom přečtení; bod 1 níž má proto malou váhu. Omluva má podobnou slabinu: „apology waits“ není vidět.
 
 **Co z toho plyne:**
 1. Všichni tři soudci dali na první tři místa židli, omluvu a rybáka. Nové věty nezněly jako poučení; dosavadní Thurisaz a Raidho ano,
@@ -82,16 +87,23 @@ Tři slepí soudci (jen věty, jiné pořadí, mezi nimi Wunjo a schválně plak
 2. Otázku na sebe ale vyvolaly i dosavadní Mannaz a Ansuz — obě už předpoklad vyvracejí scénou.
 3. U Wunja soudci předpoklad i otázku našli, ale označili druhou půlku za poučení a viděli jedno čtení; owner jich vidí víc a větu schválil.
    Platí owner; pro další runy z toho plyne jen to, že s vysloveným popřením je potřeba šetřit.
-4. **Nejsilnější věta ještě nemusí patřit runě.** Židle a omluva zaujaly nejvíc a runu nesou jen zčásti; rybák zvládl obojí. Pořadí proto:
+4. **Co zaujme soudce, nemusí patřit runě.** Židle a omluva runu nesou jen zčásti; rybák ji nese. Pořadí proto:
    předpoklad z popisu runy → scéna, ne naopak.
 **Hranice:** tři soudci jsou týž model, takže jejich shoda není trojí důkaz; na předpoklad se jich zadání ptalo; nové věty se od starých liší
 i tím, že nevysvětlují. Je to směr, ne důkaz. Islandština neproběhla. Drobnost: vítr povalí spíš prkenný plot než drátěný.
 
 ## 5. Jak to udělat líp než jednou větou
-- **Předpoklad vyvrátí scéna, ne výrok.** „X does not Y“ jednou za čas; ve všech runách by z toho byla šablona (kostra, figura H74).
-- **Kde by se použil (návrh):** pole `predpoklad` u sféry vedle `stin`. *Runa dne* ukáže scénu, kde neplatí · *věta 3* ukáže, kde se podle něj
-  člověk chová · *✦* ho otočí do běžného dne · *Ask* může vést k otázce, na kterou se člověk druhého ještě nezeptal. Každé místo jinými
-  slovy; třikrát totéž by bylo ponaučení.
+- **Předpoklad vyvrátí scéna; výrok smí, když bez něj myšlenka zmizí.** Zkouška škrtnutím druhé půlky: Wunjo *„Halfway up, they share the coffee
+  and laugh“* je jen hezká chvíle, čekání na vrchol přidá až výrok → zůstává. Thurisaz *„The hammer halts over the crooked nail“* řekne totéž
+  i bez vysvětlení → škrtnout. Zkouška jen vyřadí zbytečný výrok; jestli ten zbylý nezní jako poučení, posoudí owner. Stavba „X does not Y“
+  nesmí být všude (kostra, H74).
+- **Kde by se použil (návrh):** pole `predpoklad` u sféry vedle `stin`. *Runa dne* ukáže scénu, kde neplatí · *věta 3*
+  ukáže, **co stojí**, když předpoklad trvá — důsledek v ději, ne co si kdo myslí · *věta 4* se zeptá z napětí mezi ním a tím, co se ukázalo
+  (jedno z napětí sféry, H72); předpoklad sám v otázce nezazní · *✦* ho otočí do běžného dne a větu 4 neopakuje · *Ask* může vést k otázce,
+  na kterou se člověk druhého ještě nezeptal. Každé místo jinými slovy; totéž dokola by bylo ponaučení.
+- **Ne v každé sféře.** Vyvracet omyl pořád by člověka usvědčovalo. Kánon to říká taky: *„takhle jsem se na to nikdy nedíval“* je jeden ze čtyř
+  zážitků a žádný není povinný v každém čtení (`RUNAR_DESIGN.md` „Co má čtení v člověku vyvolat“). Pole `predpoklad` proto dostane jen sféra, které
+  ho dává ownerův popis; ostatní stojí na poznání „to znám“ nebo na scéně samotné.
 - **Předpoklad je nástroj pro nás, ne text pro model.** Co sol dostane, to vysloví (`RUNAR_DESIGN.md` „Slova, která dáváme modelu“ body 1
   a 13). Kdyby dostal „lidé si myslí, že…“, napíše to čtenáři. Modelu patří až hotová scéna nebo otočená myšlenka.
 - **Co hlídat:** předpoklad se čtenáři nikdy neřekne (*„myslíš si, že…“* = 4J2); u těžkých run nesmí popření utěšovat (4J5) — Hagalaz smí
@@ -129,6 +141,15 @@ vidíš ty. máme něco podobného? kde by to u nás našlo uplatnění? je to d
 ukáže* (fakt ve scéně místo postoje). K tomu *stín z obou stran* (moc i málo). Příklad Thurisaz: kdo je ostrý, je proti mně → rybák nalétává na
 každou hlavu na cestě → hnízdo je krok od ní. Kladná strana tu je, ale jako věc, kterou člověk uvidí, ne jako rada, jaký má být.
 
-## 7. Další krok
+## 7. Gemini: čtyři výhrady k tomuto rozboru — co platí
+Doslova: [konzultace/zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](konzultace/zdroj-gemini-predpoklad-vyhrady-2026-12-06.md).
+| výhrada | závěr labu |
+|---|---|
+| 1. Wunjo stojí na výroku, jinde ho lab zakazuje | zákaz tu nebyl, ale chybělo, podle čeho poznat výjimku → zkouška škrtnutím (oddíl 5) |
+| 2. chybí věta 4 | platí, doplněno; otázka ale předpoklad nevysloví a v runě dne žádná nebude — tam si ji má položit člověk sám |
+| 3. věta 3 má ukázat cenu, ne co si člověk myslí | platí, převzato. Důvod je poučování; postava ve třetí osobě sama tvrzením o čtenáři není (H27) |
+| 4. všechno jsou omyly, čtení by usvědčovala | platí, že ne v každé sféře. Hranice „jen sféry s třením“ ale nesedí: Wunjo tření nemá a předpoklad tam funguje nejlíp. Rozhoduje popis runy |
+
+## 8. Další krok
 Když owner směr potvrdí: postavit podle toho jednu celou runu (vrstvy, sféry, předpoklady, obrazy). Návrh labu: **Ansuz** — dopadá na ni nejvíc
 ownerových situací (domněnky, předsudky, odkládané slovo). Když obstojí, pole `predpoklad` ke sférám v knihovně a ke zbylým runám.

@@ -22,6 +22,7 @@
 //   - KAŽDÉ plnovýznamové slovo má v poli slova význam, který začíná vrstvou té runy (V1…) nebo J (jeviště) — „vše v obraze má svůj
 //     význam“ (owner 2026-12-02); všechny vrstvy děje sféry v obraze jsou;
 //   - sféra „<Runa> S<n>“ existuje, jeviště je ze seznamu jevišť; seeker, doména, žádná moderní technika (owner 2026-12-02);
+//   - časové slovo (for years, in June) jen s cas_nese — proč nese runu;
 //   - jednotky metrické — owner 2026-12-03: „já nejedu v mílích, ale km a metrech“;
 //   - islandština + záznam ověření (CLAUDE.md §2), škrtací zkouška, posouzení soudcem, který runu ZNÁ (ne hádání runy);
 //   - runa se třemi a více obrazy nesmí mít symbol runy (kroupy, led, cesta) ve všech.
@@ -41,6 +42,9 @@ const SEEKER = ['v ději', 'pozorovatel', 'jen čtenář'];
 const DOMENY = ['Land', 'Craft', 'Hearth', 'Wayfaring', 'Body'];
 const MODERNI = /\b(phone|phones|screen|laptop|computer|email|message|car|cars|bus|train|engine|motor|office|plastic|power cut|switch(es|ed)? on|light switch|bulb|socket|traffic|elevator|lift|napkin)\b/i;
 const IMPERIAL = /\b(miles?|feet|foot|yards?|inch(es)?|pounds?|fahrenheit|acres?)\b/i;
+// Časové slovo, které runu nenese (RUNAR_DESIGN „Délka a tvar obrazu“ 3; owner 2026-12-06: „žádné for years, tohle už jsem vysvětloval“).
+// Do 2026-12-06 to hlídal jen docs/eval/2026-09-26-obrazy/kontrola_tvaru.py, který se musí pustit ručně. Výjimka = cas_nese (proč slovo nese runu).
+const CAS = /\b(yesterday|tomorrow|last (week|month|year|summer|winter|spring|autumn)|(\d+|many|some) (days|weeks|months|years) ago|for (days|weeks|months|years|decades|ages)|a year ago|in (may|june|july|august|september|october|november|december|january|february|march|april))\b/i;
 const SYMBOL = { Hagalaz: /\bhail/i, Isa: /\b(ice|icy|frozen|frost)/i, Raidho: /\b(road|path|trail|track)s?\b/i, Kenaz: /\b(fire|flame|torch|lamp|candle)/i };
 const FUNKCNI = new Set(('a an the and or but so of in on at to from by with for as into onto over under than then that this these those it its is are was were be been ' +
   'has have had do does did not no only just still each one every all any some while when where until because if there here up out off back down away again ' +
@@ -116,6 +120,8 @@ function zkontroluj(soubor, data, sfData, popisText) {
     if (n > MAX) v.push(kde + ': ' + n + ' slov (nejvýš ' + MAX + ')');
     const os = en.match(OSOBA);
     if (os && !String(o.osoba_duvod || '').trim()) v.push(kde + ': osoba „' + os[0] + '“ bez osoba_duvod (DECISIONS 2026-11-14 (6))');
+    const cas = en.match(CAS);
+    if (cas && !String(o.cas_nese || '').trim()) v.push(kde + ': časové slovo „' + cas[0] + '“ bez cas_nese (RUNAR_DESIGN „Délka a tvar obrazu“ 3)');
     if (!SEEKER.includes(o.seeker)) v.push(kde + ': seeker musí být ' + SEEKER.join(' | '));
     if (!String(o.sfera || '').trim()) v.push(kde + ': chybí sfera');
     if (!DOMENY.includes(o.domena)) v.push(kde + ': domena musí být ' + DOMENY.join(' | '));
@@ -188,6 +194,7 @@ function test() {
   };
   if (ZK(dobry).length) sel.push('správný obraz neprošel: ' + ZK(dobry).join(' · '));
   utok('17 slov', (o) => { o.en = 'On the beach one wave runs far past all the rest and takes the blanket and the shoes away.'; });
+  utok('for years bez důvodu', (o) => { o.en = 'For years one wave takes the blanket on the beach.'; o.slova.years = 'V1 — x'; });
   utok('she bez důvodu', (o) => { o.en = 'On the beach one wave takes her blanket.'; });
   utok('slovo bez významu', (o) => { o.en = 'On the beach one wave takes the old blanket.'; });
   utok('bez seekera', (o) => { delete o.seeker; });
