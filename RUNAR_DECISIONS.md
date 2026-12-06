@@ -14520,3 +14520,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   9938×, „sést í heild“ 6×; „engin rúnanna“ 0× jen pro vzácné slovo (týž tvar „engin þeirra“ 2314×). Jak model závěr napíše, neměřeno.
 - **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
 - Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
+
+## 2026-12-06 (3) — Podkova má vlastní závěr: kam se celý oblouk naklání (v5.43)
+
+- **Rozhodl:** owner 2026-12-06 10:52 (rozhodnutí) *„1. ano“* na otázku CODE-read, zda se pustit do závěru Podkovy (ověřeno
+  `najdi_v_konverzacich.js`); znění ze schválené tabulky, `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` oddíl 6. Navazuje na
+  2026-12-05 (14) (Kříž) a 2026-12-06 (2) (Yggdrasil) — všechny čtyři výklady teď mají svůj závěr.
+- **Co:** `landing` Podkovy (`v2/runar-character.js`, EN i IS) místo „what has become visible about where the whole movement is tending“:
+  *„End on the way the whole arc leans, not the last rune alone: a movement still under way in the image, not a place it must arrive …“* /
+  *„Endaðu á því hvert þetta stefnir, öll leiðin en ekki aðeins síðasta rúnin. Það er hreyfing sem er enn í gangi í myndinni, ekki áfangastaður …“*
+  — záměr Podkovy direction (RUNAR_SPREADY).
+- **Ověřeno (bez API):** zadání serverovou cestou EN + IS: nový závěr 1×, starý 0×, Kříž a Yggdrasil svůj; golden jen 4 vzorky Podkovy;
+  registr pravidel 402 OK. IS: Greynir bez nálezu kromě šumu „Endaðu“ (W001); „hvert þetta stefnir“ 108×, „enn í gangi“ 4119×,
+  „ekki áfangastaður“ 83×, „öll leiðin“ 66×. Jak model závěr napíše, neměřeno.
+- **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
+- Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
