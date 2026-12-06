@@ -53,5 +53,17 @@ podle ownerova odhadu zájmu: Norny a Kříž napřed, Horseshoe a Yggdrasil pot
 - Proti dnešku odpadá „Set the changed image down beside what the seeker asked about“ — stejně jako u Kříže; myšlenka ✦ (runa 4 Midgard)
   se nemění. Ukázková věta v zadání není (RUNAR_DESIGN „Slova, která dáváme modelu“ bod 10).
 
+## 6. Podkova (Horseshoe) — owner 2026-12-06 „1. ano“ (k „pustit se teď do závěru Podkovy?“; znění z tabulky oddílu 2) → předáno CODE-tune do v2
+- **EN:** *THE LANDING — End on the way the whole arc leans, not the last rune alone: a movement still under way in the image, not a place
+  it must arrive. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker's life.*
+- **IS:** *NIÐURLAGIÐ — Endaðu á því hvert þetta stefnir, öll leiðin en ekki aðeins síðasta rúnin. Það er hreyfing sem er enn í gangi
+  í myndinni, ekki áfangastaður. Segðu það með orðum myndarinnar. Engin spurning í lokin, enginn boðskapur, ekkert „þetta þýðir“ og engin
+  huggun. Ekki heldur dómur um líf leitandans.*
+- **Ověření IS (2026-12-06):** Greynir OK u všech 5 vět kromě známého šumu W001 u „Endaðu“. Korpus: „hvert þetta stefnir“ 108, „enn í gangi“ 4119,
+  „gangi í myndinni“ 13, „hreyfingu sem er“ 157, „ekki áfangastaður“ 83. „öll leiðin en ekki aðeins síðasta rúnin“ už stojí v dnešním
+  produkčním závěru Podkovy. Vyřazené varianty: „leiðin stefnir“ 0, „þetta allt stefnir“ 0, „boginn allur“ 0 (oblouk jako „bogi“ nezní přirozeně).
+- Proti dnešku: místo „what has become visible about where the whole movement is tending“ pohyb, který v obraze ještě trvá, ne cíl.
+  Ukázková věta v zadání není.
+
 ## Hranice
 Návrh, neměřený; ukázkové věty napsal CODE-read, ne model.
