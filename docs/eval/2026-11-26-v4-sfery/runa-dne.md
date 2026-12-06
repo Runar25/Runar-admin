@@ -175,3 +175,6 @@ z obrazu?
 IS *„Í skammdeginu drekka þau kaffi og hlæja; gleðin bíður ekki eftir sumrinu.“* — Greynir OK, korpus «í skammdeginu» 2542, «eftir sumrinu»
 467, «bíður ekki eftir» 189. Silnější než summit v tom, že čekání na lepší časy zná každý (ne každý má „vrchol“), a islandská tma je
 přesně ta chvíle. Riziko: věta patří do zimy — zobrazit ji v červenci by drhlo; roční období jsou teď stranou (H38), rozhodne owner.
+**Owner 2026-12-06 k zimní větě (směr):** *„klidně. zní to jako dobrý směr“* — „summit“ celý rok, „summer“ jako zimní věta téže sféry. Nasadit
+ji půjde, až se rozhodne, jak appka pozná období (H38). Víc než ta věta ownera zajímá její princip pro další runy →
+[tichy-predpoklad.md](tichy-predpoklad.md).
