@@ -14603,3 +14603,16 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** kostra V4 oddíly 1, 2, 4 a 5 (H77–H80); k ownerově zprávě o runě dne, ✦, sféře nebo obrazu vypíše `hooks/claude/runar-oznameni.py`
   živé řádky kostry (testy `scripts/verify_hooky_claude.py`).
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 11 — týž den.
+
+## 2026-12-06 (9) — Kenaz B a G: obraz s otevřeným začátkem, pokračování ve větě 3, ✦ ze sféry — jen angličtina, test v produkci (v5.45)
+
+- **Rozhodl:** owner 2026-12-06 (rozhodnutí) *„ok. zkusíme v appce.“* na otázku, zda nasadit zrnko a oheň v nové podobě; k ukázkám *„mnohem lepší. všechno.“*
+- **Proč:** dosavadní obrazy B a G střet zavřely v 1. větě a u G si zdroje vět 2 a 3 odporovaly (hlášení 9a4cdde0 *„to nedává smysl“*). Slova ohně ve všech zdrojích
+  držela čtení v jednom slovníku (owner *„klec, která nás drží“*).
+- **Co:** mění 2026-12-04 (3) pro sféry B a G. Nový obraz končí nerozhodnutý; `SFERY_VETY.pokr` = dvě pokračování, každé se svým napětím, střídají se ze sáčku; pokračování jde
+  jen do věty 3. Zdroj věty 2, napětí a ✦ (`mysl`, místo Kolekce) mluví o člověku bez věcí z obrazu. Dva staré obrazy v `IMG_VYPNUTE`. `prompt_draws` nese `vety_pokr`
+  a `vety_mysl`, READING COMPOSITION je ukáže. Islandsky jen nový obraz s běžným čtením; plán vět dál jen EN. Sféry A, D, E, H beze změny.
+- **Ověřeno (bez API):** server skládá totéž co appka (40/40 golden beze změny) · 12 zadání: vždy jedno pokračování, střídá se, ✦ ze sféry · IS Greynir bez nálezu. Co s tím
+  udělá sol, ukážou až čtení v appce.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 7) + tři útoky v scripts/protipriklady.py
+- Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 7, kostra V4 (H89, H90) — týž den.
