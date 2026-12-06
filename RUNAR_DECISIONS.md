@@ -14581,3 +14581,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** `scripts/verify_thought.js` (㉱) + útoky v `scripts/protipriklady.py`; ㉶ `verify_image_pin.js` hlídá dál, že sféra výklad neřídí (119152a).
 - **Nasazeno 2026-12-06** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v132 = v5.44, SW v945; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): `docs/eval/2026-12-06-vyklady-myslenka/README.md` (lab výkladů, oddíl 4) — commit 380079c.
+
+## 2026-12-06 (7) — DELETE ACCOUNT v patě menu červeně a dál od PRIVACY POLICY
+
+- **Rozhodl:** owner 2026-12-06 (rozhodnutí) *„1. ano“* na návrh CODE-tune k jeho úvaze *„přemýšlím, jestli by delete the account nemělo být jiné
+  barvy, třeba červená … je kousek od privacy policy, tak aby to náhodou člověk nezmáčkl“*.
+- **Co:** barva `--danger` (jako potvrzení v okně smazání), mezi položkami paty větší mezera; velikost a místo dole v menu beze změny
+  (pod jménem by stálo hned u SIGN OUT). Potvrzovací okno a třicetidenní lhůta: 2026-11-23 (6).
+  Nález při ověření: menu vyšší než obrazovka se neposouvalo a pata zůstala pod okrajem → menu se posouvá.
+- **Nosič:** žádný — vzhled jedné položky drží `v2/runar-reader.css` (`#sp-pata`).
+- Affected doc(s): žádný (vzhled vlastní CSS).

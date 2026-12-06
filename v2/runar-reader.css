@@ -56,7 +56,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 /* ── SIDE PANEL ── */
 .side-overlay{position:fixed;inset:0;background:rgba(10,12,18,0.55);z-index:150;display:none;backdrop-filter:blur(3px);}
 .side-overlay.open{display:block;}
-.side-panel{position:fixed;top:0;right:-280px;width:260px;height:100dvh;background:var(--panel);border-left:1px solid rgba(46,74,112,0.5);z-index:151;transition:right 0.32s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;padding:0;}
+.side-panel{position:fixed;top:0;right:-280px;width:260px;height:100dvh;background:var(--panel);border-left:1px solid rgba(46,74,112,0.5);z-index:151;transition:right 0.32s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;padding:0;overflow-y:auto;overscroll-behavior:contain;}
+/* 2026-12-06: overflow-y — menu vyšší než obrazovka se neposouvalo a DELETE ACCOUNT zůstalo pod okrajem (412 × 800, admin 849 px; s písmem 140 % 1007 px).
+   Části se nesmršťují, posouvá se celek. */
+.side-panel > *{flex-shrink:0;}
 .side-panel.open{right:0;}
 /* 2026-10-12 (owner „ano“, BACKLOG „Procházka appky“): vlajka hlášení a „?“ (z-index 99998) ležely na telefonu přes otevřený panel
    (151), vlajka v řádku „× DELETE ACCOUNT“. Stav se bere z třídy panelu samého, takže ho neobejde žádná cesta zavření. */
@@ -99,7 +102,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 .sp-tier-detail{font-size:0.71em;color:var(--muted);font-style:italic;line-height:1.6;margin-top:2px;}
 .sp-item.coming.active{opacity:0.85;pointer-events:auto;cursor:pointer;}
 /* danger zone — delete account */
-.sp-danger-zone{padding:10px 24px 18px;border-top:1px solid rgba(255,191,0,0.1);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:22px;row-gap:0;}
+.sp-danger-zone{padding:10px 24px 18px;border-top:1px solid rgba(255,191,0,0.1);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:22px;row-gap:16px;}
 /* 2026-12-06 (owner, screenshot z Androidu: „zarovnání nic moc“): při větším písmu telefonu se obě položky paty lámaly po slovech
    a řádky se rozjely. Položka se neláme uvnitř — když se dvě nevejdou vedle sebe, druhá spadne celá pod první, vlevo. */
 #sp-pata #sp-privacy-link,#sp-pata .sp-delete-btn{white-space:nowrap;}
@@ -111,10 +114,11 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 #sp-follow .sp-item{width:auto;}
 #sp-pata #sp-privacy-link{width:auto;font-size:0.52em;color:var(--muted);opacity:1;padding:8px 0;text-indent:0;}   /* 2026-12-06: bez visícího odsazení ikony (ikona je tu skrytá) */
 #sp-pata #sp-privacy-link .sp-ik{display:none;}
-#sp-pata .sp-delete-btn{width:auto;}
+/* 2026-12-06 (owner „1. ano“): červená jako potvrzení v okně smazání a mezera mezi položkami (row-gap výš), ať si ho nikdo nesplete s PRIVACY POLICY */
+#sp-pata .sp-delete-btn{width:auto;color:var(--danger);}
 /* 2026-11-19: bez průhlednosti — s 0,65 měl text 3,76 : 1 (práh 4,5; verify_citelnost (A), stav přihlášeného) */
 .sp-delete-btn{display:block;width:100%;text-align:left;font-family:'Cinzel',serif;font-size:0.52em;letter-spacing:2px;padding:8px 0;background:none;border:none;color:var(--muted);cursor:pointer;transition:color 0.2s;}
-.sp-delete-btn:hover{color:#ff6b6b;}
+#sp-pata .sp-delete-btn:hover{color:#ff6b6b;}
 /* lang toggle in panel */
 .lang-toggle{display:flex;border:1px solid rgba(255,191,0,0.25);overflow:hidden;width:100%;}
 .lang-btn{flex:1;padding:10px 0;font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2px;border:none;cursor:pointer;transition:all 0.2s;text-align:center;}
