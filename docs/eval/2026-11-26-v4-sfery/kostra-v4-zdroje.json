@@ -357,6 +357,14 @@
    "typ": "pokyn",
    "overeno": "změřeno 2026-12-06: z 80 dokumentů V4 a Kenazu 38 nešlo z kostry dohledat ani přes jeden další dokument (i kenaz-rozbor.md); nosič: oddíl 11 + scripts/verify_kostra_v4.js"
   },
+  "H84": {
+   "typ": "hodnocení",
+   "overeno": "věty v runa-dne.md oddíl 11; H byla pochválená už 2026-12-04 jako otázka (kenaz-skladacka.md 3b)"
+  },
+  "H85": {
+   "typ": "přemýšlení",
+   "overeno": "vyzkoušeno 4 čteními bez API (kenaz-vety-navrh.md oddíl 5): začátek do věty 1, pokračování do věty 3; sol netestován; do kostry až po ownerově slovu"
+  },
   "H70": {
    "typ": "přemýšlení",
    "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"

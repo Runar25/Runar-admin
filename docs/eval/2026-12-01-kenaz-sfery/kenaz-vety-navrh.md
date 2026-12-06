@@ -43,3 +43,43 @@ F (dva u ohně) jede pod S3 s dnešním řízením — mimo tenhle návrh.
 
 ## Hranice
 Návrh, neměřený. Zdroje 2–4 jsou z [kenaz-skladacka.md](kenaz-skladacka.md) (vrstvy, stíny, napětí); EN znění zatím neověřené proti korpusu.
+
+## 5. Obraz na části: otevřený začátek a pokračování (2026-12-06, návrh; v appce nic)
+**Podnět.** Owner nahlas (H85): *„když bude náš obraz delší, ale každou část bude model muset použít jinak, v jiné větě, jako ty síly proti sobě. pomůže nám to
+nějak?“* Gemini ([zdroj](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-obraz-za-chuze-2026-12-06.md)): obraz zrnka má začít za chůze, dokud bota tlačí.
+
+**Doklad, že to potřebujeme — G v appce (hlášení 9a4cdde0).** Věta 2: *„their presence helps the fire stay lit“*, věta 3: *„no one reaches for the next piece of
+wood“*. Owner: *„to nedává smysl“*. **Chyba je v našich zdrojích, ne v modelu:** zdroj 2 tvrdí *„they keep the fire“* a zdroj 3 opak; větu 3 model opsal doslova.
+Dvě síly zapsané jako dvě hotová tvrzení si odporují. Musí to být jeden děj, který ještě není rozhodnutý, a pak co se stalo.
+✦ navíc mluvila o kroku před sebou, ne o ohni (zdroj = Kolekce, ne sféra).
+
+**Gemini ověřeno:** má pravdu, že dnešní obraz B střet zavře dřív, než čtení začne. Nesedí: (1) „schválil jsi v H70“ — H70 je přemýšlení nahlas, směr je až H71 a platí
+po sférách; (2) jeho věta má 17 slov; (3) prozradí hned, že jde o zrnko, takže pravá velikost nemá co odhalit a ze sféry B se stane A (*„the sand in your boot starts
+deciding every step“* už za chůze je). Není to „začít za chůze“, ale **začít v nerozhodnuté chvíli**. Přímo v obraze to jde jen u části sfér (3 ze 13, kruh-rozbor oddíl 14).
+
+**Návrh:** obraz se neprodlužuje (nad 16 slov ho model převypráví, do věty 1 ho dá celý). Rozdělí se: **začátek** jde jen do věty 1, **pokračování** jen do věty 3. Pokračování
+jsou dvě a losují se: jednou vyhraje jedna síla, podruhé druhá (owner O5). Opora: vlastní vstup věty 3 už jednou opakování u téhož obrazu odstranil (T2).
+| sféra | začátek (věta 1) | pokračování I | pokračování II | zdroj ✦ |
+|---|---|---|---|---|
+| B | *Something in the boot presses like a stone, and the walk goes on.* (13) | *It can be borne a little further, and then a little further, and by now it sets the pace.* | *The boot comes off, and on the palm lies one grain of sand.* | *Looking at a thing can be lighter than carrying it unseen.* |
+| G | *The fire on the beach burns low, and everyone moves a little closer.* (13) | *The driftwood lies just beyond the light, and no one wants to lose their place.* | *Someone gets up, walks into the dark, and comes back with an armful of driftwood.* | *What warms everyone is easily left for someone else to feed.* |
+
+Zdroj 2 — B: *What no one looks at keeps the size it feels; a closer look gives a thing its own size.* · G: *Warmth draws people together, and what draws them also needs
+feeding.* Napětí B beze změny, G: *staying close to the warmth, and leaving it to fetch wood*.
+
+**Ukázka (produkční prompt v5.44 s těmito vstupy, 4 čtení, píše podagent, ne sol):**
+- **B I:** Something in your boot presses like a stone, and you keep walking. Left unseen, a thing stays as big as it feels, and Kenaz is the close look that shows its real
+  size. One more stretch is bearable, then another, and now it decides how fast you walk. How much of its size has the walking added? ✦ What do you carry that might weigh
+  less once seen?
+- **B II:** Something in your boot presses like a stone, and you keep walking. Whatever goes unseen stays as big as it feels, and Kenaz is the close look that shows its real
+  size. You pull the boot off, and one grain of sand lies on your palm. How much does a thing grow while no one is looking? ✦ What might weigh less once you have looked at it?
+- **G I:** The fire on the beach is low now, and everyone shifts a little nearer. Kenaz is the warmth that brings people together, and that same warmth has to be fed. Driftwood
+  lies just past the edge of the light, but nobody wants to give up their place. How long do you stay close before going for wood? ✦ Notice who quietly tends the warmth that
+  you and others share.
+- **G II:** The beach fire is burning low, and everyone shifts a little closer. Kenaz is the warmth that brings people together, and that warmth has to be fed. One of them
+  stands, walks out into the dark, and returns with driftwood in both arms. Where are you in this, between the warm circle and the walk for wood? ✦ Who keeps the warmth going
+  in the places you share with others?
+
+**Co je vidět:** pokračování zůstalo ve větě 3, rozpor u ohně zmizel, věta 4 a ✦ mluví o téže věci. **Slabiny:** první dvě věty jsou v obou pokračováních skoro stejné (týž zdroj 2);
+věty 4 u G oslovují čtenáře přímo. **Hranice:** n = 4, jen EN, pisatel není sol — sol vstupy opisuje víc a mohl by pokračování prozradit už ve větě 1. To ukáže až appka.
+

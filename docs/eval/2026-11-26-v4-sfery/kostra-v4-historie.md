@@ -231,6 +231,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     říct: jsou to archetypy situací, které jsme už nějaké podobné dříve taky dělali a zapisovali.“*
 83. **Kostra drží všechno pohromadě, i nezařazené** (2026-12-06): *„v kostře má být všechno srozumitelně zapsané tak, abychom to mohli kdykoliv najít. kostra nám má
     pomoct držet všechno pohromadě, a pokud je něco nezařazeného, tak to musíme zařadit tak, abychom to mohli vidět a zařadit, když bude potřeba.“*
+84. **Runa dne a kruh na Kenazu — hodnocení** (2026-12-06): pravá velikost *„zní dobře“*, světlo předané dál *„výborné“*, oheň *„nevím, možná“*; celý kruh na zrnku
+    *„zatím asi to nejlepší, co jsi dnes ukázal … ale je to jen jedna runa, ale dobrá“*.
+85. **Obraz na části — přemýšlení nahlas** (2026-12-06, k Gemini „za chůze“): *„když bude náš obraz delší, ale každou část bude model muset použít jinak, v jiné větě,
+    jako ty síly proti sobě. pomůže nám to nějak? já přemýšlím nahlas, neříkám, že je to správně.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

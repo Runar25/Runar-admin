@@ -181,7 +181,10 @@ přesně ta chvíle. Riziko: věta patří do zimy — zobrazit ji v červenci b
 ji půjde, až se rozhodne, jak appka pozná období (H38). Víc než ta věta ownera zajímá její princip pro další runy →
 [tichy-predpoklad.md](tichy-predpoklad.md).
 
-## 11. Runa dne z napětí sféry — Kenaz (lab, 2026-12-06; EN, návrh, owner neschválil)
+## 11. Runa dne z napětí sféry — Kenaz (lab, 2026-12-06; EN, návrh)
+**Owner k větám (2026-12-06):** B *„zní dobře“* · H *„výborné“* · G *„nevím, možná“* (čtení téhož ohně právě kritizoval — zdroje si odporovaly, kenaz-vety-navrh oddíl 5). Celý kruh
+na zrnku: *„zatím asi to nejlepší, co jsi dnes ukázal. myslím, že to vystihuje podstatu. ale je to jen jedna runa“*.
+
 Owner: runa dne je *„podobná jako myšlenka, ale navázaná na sféry, třeba jejich napětí“* (H77). Napětí sfér Kenazu jsou zapsaná a běží v testu
 ([../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 3), takže se nic nevymýšlí:
 | sféra | napětí (zapsané) | runa dne | co v ní jde najít |
@@ -191,7 +194,7 @@ Owner: runa dne je *„podobná jako myšlenka, ale navázaná na sféry, třeba
 | H světlo předané dál | dát světlo × bát se, že ubude | *What does a light lose when another is lit from it?* (11) | štědrost beze ztráty · strach, že se člověk rozdá |
 U H je to ownerem pochválená otázka (*„je to hluboká otázka … tohle je potřeba v člověku vyvolat“*, kenaz-skladacka.md 3b).
 
-**Kruh na sféře B:** runa dne *In the dark, a thing is free to be any size.* → proklik → věta 1 je obraz z banky *At the top you shake out a grain of sand that
+**Kruh na sféře B** (obraz věty 1 má novější návrh s otevřeným začátkem, kenaz-vety-navrh oddíl 5)**:** runa dne *In the dark, a thing is free to be any size.* → proklik → věta 1 je obraz z banky *At the top you shake out a grain of sand that
 felt like a stone.* → věta 3 dostane lidskou situaci jako zdroj: *Telling oneself it can be borne is easier than stopping to look.* → ✦ *Looking is lighter than
 carrying.* Ráno tedy postřeh o tmě, ve čtení situace, za kterou se skrýval, na konci jeho hlubší verze. Žádná z vět neopakuje jinou.
 - **Věta 3:** dnešní zdroj B nese úlevu místo stínu (kruh-rozbor oddíl 9 bod 4, známá vada). „To ještě vydržím“ je ownerovo (O5). Produkce se nemění, dokud

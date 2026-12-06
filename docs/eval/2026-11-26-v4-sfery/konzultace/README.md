@@ -35,6 +35,7 @@
 | [zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](zdroj-gemini-predpoklad-vyhrady-2026-12-06.md) | výhrady k tichému předpokladu | [tichy-predpoklad](../tichy-predpoklad.md) oddíl 7 |
 | [zdroj-gemini-lavicka-2026-12-06.md](zdroj-gemini-lavicka-2026-12-06.md) | lavička, víc možností | [tichy-predpoklad](../tichy-predpoklad.md) oddíl 8 |
 | [zdroj-gemini-archetyp-situace-2026-12-06.md](zdroj-gemini-archetyp-situace-2026-12-06.md) | **archetyp situace není obraz; držet kruh na Kenazu** | [lidske-situace](../knihovna/lidske-situace.md), kostra H82 |
+| [zdroj-gemini-obraz-za-chuze-2026-12-06.md](zdroj-gemini-obraz-za-chuze-2026-12-06.md) | obraz zrnka začne za chůze, střet otevřený | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 5 |
 
 **Z labu Kenaz** (`docs/eval/2026-12-01-kenaz-sfery/konzultace/`):
 | soubor | téma | zpracováno v |
