@@ -14641,6 +14641,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Ověřeno (bez API):** `verify_image_pin.js` včetně podstrčených dat a útoků; 400 zadání Kenazu přes serverový balík: nové obrazy padají stejně často jako ostatní, svíčky 7. 12. ani jednou. Islandské věty prošly Greynirem.
   Texty od solu ukážou čtení v appce.
 - **Nosič:** scripts/verify_image_pin.js (oddíly 6–8), scripts/verify_image_motifs.js (štítek)
+- **Nasazeno 2026-12-07** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v135 = v5.47, SW v952; z čisté kopie odeslaného commitu 9745d65, stažený kód = ten commit.
 - Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 9, `kenaz-skladacka.md` oddíl 3, kostra V4 (H95–H98), `system-obrazu.md` oddíly 9 a 10, `kruh-rozbor.md` oddíl 17 — týž den.
 
 ## 2026-12-07 (3) — Kompas podle významu: co runy na svých místech říkají a jedno sdělení celku, ne příběh v obraze; nad = opora, pod = překážka (v5.48)
