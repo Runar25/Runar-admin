@@ -135,7 +135,7 @@ zkouška říká, jestli cesta vede, ne která změna to udělala.
   5 z 8 textů podagentů z oddílů 5 a 6. Vede k ní náš pokyn v závěru Kříže (*„the one thing the four around it all press on“*). Ve dvou čteních
   z appky s tímhle závěrem (efdab89b, d655f577) není. Ve V4 verzi závěr přepsat.
 - Delší text: V4 má 7 a 6 vět jako dnes, ale děj je hustší.
-**Stav oddílu:** cesta vede; čeká na ownera, jestli pokračovat větou děje pro všech 25 run. Krok z oddílu 5 (vstup z Kolekce) tím odpadá, V4 řeší totéž lépe.
+**Stav oddílu:** ❌ owner 2026-12-07 odmítl: *„je to to stejné v bledě modrém. čtu nějaký příběh, ale jsou to jeden obraz za druhým. jen obrazy. to, že se tam nějak objevují osoby, co něco dělají, mi nepřijde nějak zajímavé.“* Děj v obraze tedy chybějící věc není. Pokračuje oddíl 7; krok z oddílu 5 padá taky.
 
 **Zadání V4, Kompas 1 (celé; systémová část jako v produkci):**
 ```
@@ -158,3 +158,47 @@ THE LANDING — End on what the centre holds together: the one thing the four ar
 Output format — return ONLY this JSON array, one object per rune in the order listed above, nothing before or after: [{"rune": "(rune name)", "text": "(the part of the flowing reading for this rune)"}]. The text fields joined with a space must read as one seamless passage.
 AFTER THE READING — inside the JSON, at the end of the last "text" value, on a new line beginning with ✦, one more line set apart — a single sentence of at most 12 words: the one thing the seeker takes away. Its source: "What everyone needs is easily left for someone else to look after." Take it one step further than the scene went, in your own words, as a plain truth about how things are: no picture, no scene and no object from the reading, and name no rune. No advice about their life, no claim about what they feel or know, no comfort.
 ```
+
+## 7. Jak se dělá runový kříž a co má říct (rešerše 2026-12-07)
+**Zadání ownera:** *„zjisti mi, jak má cross výklad run vypadat. jak se má dělat. co má říct!“*
+
+**Váha zdrojů:** osm popisů kříže z pěti run na sedmi webech, většina z nich něco prodává. Rozložení je moderní, převzaté z tarotu; historický runový kříž doložený není
+(říkají to i samy zdroje). Platí tedy jako dnešní zvyk vykladačů, ne jako tradice. Celé ukázky kříže mají jen dva weby (Reflecta, TaroAstral), obě vymyšlené; text Reflecta působí strojově.
+
+**Jak se dělá:**
+1. Kříž odpovídá na **jednu otázku** nebo jedno téma. Vždy.
+2. **Střed** je jádro věci; od něj se čte a všechno se vztahuje k němu.
+3. **Vodorovná osa = čas:** za → střed → před. Neříká se, co tam je, ale **co se mezi nimi změnilo** (zesílilo, došlo, zůstalo nedodělané) a kam to jde, když se nic nezmění.
+4. **Svislá osa = síly proti sobě.** V šesti z osmi popisů nese kříž dvojici překážka a opora (kde leží, se liší), ve dvou zbylých je nahoře možnost nebo vědomé a dole základ
+   nebo skryté (tak to má Rúnar). Obě runy se **čtou proti sobě**: jak jedna odpovídá na druhou.
+5. Nakonec **jedno sdělení celého kříže**. Nejčastější jmenovaná chyba: pět samostatných významů místo toho, co říkají dohromady.
+
+**Z čeho jsou věty v ukázkách** (Raidho, Mannaz, Othila, Gebo, Berkana u TaroAstral; Raidho, Nauthiz, Isa, Gebo, Tiwaz u Reflecta): význam runy na jejím místě, vztah dvou míst,
+situace tazatele, rada. Scéna ani příběh v krajině **není v žádné**. Runy se jmenují.
+
+**Co z toho dělá naše zadání Kříže (v5.45, `RP_KRIZ`):**
+| kříž má | zadání dnes |
+|---|---|
+| říct, co runa na svém místě znamená | „no this means“, význam jen skrytý v obraze |
+| jmenovat runy a místa | „Do not name the runes“, „Do not name the positions“ |
+| porovnat osy | nic; jen „one continuous weave“ |
+| skončit jedním sdělením | „Say it in the words of the image“ |
+| nanejvýš přirovnat | jeden obraz nesený celým čtením |
+Zadání tedy zakazuje přesně to, čím kříž je, a žádá pět pokračování jednoho obrazu. Proto oddíly 3, 5 a 6 (dynamika, vstup run, děj) měnily jen druh obrazů.
+
+**Co převzít nejde:** rady a tvrzení o tazateli (zrcadlo, ne orákulum; 4J2, 4J3). Převzít jde výrok o runě (4J2 ho dovoluje), vztah dvou míst a pointa celku, která platí, aniž
+o čtenáři cokoli víme (4J11). Jmenování run owner 2026-08-23 nechal otevřené (*„zatím dáme nejmenuj … případně změním na jmenuj“*) a definiční větu runy označil za silnou (paměť co-dela-cteni-silnym bod 1).
+
+**Ukázka** — runy z ownerova Kompasu d655f577, dnešní místa; napsal CODE-read, ne model:
+> Ehwaz at the centre: two who move well only while each answers the other. Behind it stands Berkana, something small that was given room to grow. It has grown, and what once needed
+> care now needs to be kept in step. Above is Algiz, which sees where a line should be drawn. Below is Eihwaz, which holds on, even to an old way that no longer serves. One asks for a
+> boundary, the other will not let go, and the two in the middle feel both. Ahead is Nauthiz: if nothing changes, something begins to run short, and the lack shows what was needed and
+> what was only wished for. That is what this cross says: staying together and holding on are not the same thing.
+> ✦ What moves with you, and what do you only carry?
+
+Významy run v ukázce jsou z Kolekce (`UI_TEXT.coll_rune`): Ehwaz souhra, Berkana nechat růst, Algiz hranice, Eihwaz drží mezi starým a novým, Nauthiz nedostatek oddělí potřebu od přání.
+
+**Zdroje:** reflecta.cards/en/learn/runes/five-rune-cross-spread · taroastral.com/en/runes/rune-cross · thalira.com (runes-techniques, rune-casting-divination-guide) · pagangrimoire.com/rune-reading-for-beginners ·
+mysticryst.com (rune-casting-methods-10-different-spreads) · holisticshop.co.uk/articles/guide-runes · grimoire-3sj.pages.dev/guides/rune-casting-tutorial; ke skládání celku: marykgreer.com 2011-09-16, biddytarot.com,
+pagangrimoire.com (Celtic Cross).
+**Stav oddílu:** čeká na ownera — zní takhle kříž, jaký chce; a jestli místa nad a pod změnit na oporu a překážku.
