@@ -203,7 +203,7 @@ Z konverzace s Gemini ([doslova](konzultace/zdroj-gemini-otevreny-cyklus-2026-12
 každá varianta projde celým postupem. Potká-li člověk týž začátek u jiné runy, je to v pořádku, i záměr: věty 2–4 ho vedou jinam, takže vidí týž děj z jiné strany (H96).
 
 ## 10. Sváteční obrazy (2026-12-07, kostra H98)
-**Jak to běží (v5.47):** obraz má místo sezóny jméno svátku (`IMG_SVATKY` v `v2/runar-character.js`). Slunovrat 14.–28. 12., Vánoce 17.–31. 12. Mimo okno nepadne. V okně má u své runy přednost, aby na něj vůbec
+**Jak to běží (v5.47):** obraz má místo sezóny jméno svátku (`IMG_SVATKY` v `v2/runar-character.js`). Okno je týden před svátkem a týden po něm, zatím u slunovratu a Vánoc; přesná data drží kód. Mimo okno nepadne. V okně má u své runy přednost, aby na něj vůbec
 došlo, a pak ho tentýž člověk do konce roku nedostane, u žádné runy. Volba admina okno přeskočí a rok nečerpá. Dnes ho mají obě svíčky Kenazu; slunovrat zatím žádný obraz nemá.
 **Návrhy pro další runy** (lab; owner neschválil, v appce nejsou, islandsky se napíšou až po schválení). Vybrané podle popisu runy, začátek je otevřený:
 | svátek | runa | začátek | o co jde | opora v popisu runy |
