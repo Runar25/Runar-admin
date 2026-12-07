@@ -14628,4 +14628,5 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   runy, výklady a islandština beze změny.
 - **Ověřeno (bez API):** každé zadání plánu má zdroj ✦ sféry a nové znění, staré slovní obraty v něm nejsou; dvě ukázky s konečným zněním bez obracení na čtenáře. Sol ukážou čtení v appce.
 - **Nosič:** scripts/verify_image_pin.js (oddíl 7)
+- **Nasazeno 2026-12-07** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v134 = v5.46, SW v950; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 8, kostra V4 (H91–H94) — týž den.
