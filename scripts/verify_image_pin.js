@@ -184,7 +184,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
       const sedi = varianty.map((v) => v.every((x) => pocet(p, x) === 1));
       const jina = (z.pokr || []).some((k, j) => !sedi[j] && (p.indexOf(k.z3) !== -1 || p.indexOf(k.n) !== -1));   // druhé pokračování v zadání být nesmí
       if (z.pokr) { pokrN++; padlo.push(d.vety_pokr); if (jina || d.vety_pokr !== sedi.indexOf(true) || (z.mysl && (d.vety_mysl !== 1 || pocet(p, z.mysl) !== 1))) pokrVada++; }
-      if (d.vety_mysl !== 1 || /turn it toward the seeker/.test(p) || !/and end there\./.test(p)) pokrVada++;   // 2026-12-07 (fa8567cd „including you“)
+      if (d.vety_mysl !== 1 || /turn it toward the seeker|grown from what/.test(p) || !/and end there\./.test(p)) pokrVada++;   // 2026-12-07 (fa8567cd „including you“)
       const spatne = sedi.filter(Boolean).length !== 1 || /READING ANGLE/.test(p) || /THE ESSENCE LINE/.test(p)
         || KONCE.some((k) => p.indexOf(k) !== -1) || /grow out of the rune's question/.test(p) || /A second picture earns its place/.test(p)
         || (p.indexOf(UI.en.coll_rune.Kenaz[0]) === -1) !== !!z.mysl || d.vety !== row[11] || d.vety_runa !== 'Kenaz' || typeof d.angle === 'number'

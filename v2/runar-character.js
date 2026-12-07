@@ -2059,8 +2059,9 @@ var THOUGHT_LINE = {
 };
 // ✦ plánu vět (SFERY_VETY.mysl, jen EN; 2026-12-07, hlášení fa8567cd a 6fdc986d): bez „turn it toward the seeker“ — z výroku sféry model podle něj udělal
 // „…may need someone to notice it, including you“ a owner to četl jako rozkaz. První půlku pochválil právě proto, že není ukončená a závěr si udělá sám.
-var THOUGHT_LINE_PLAN = function (jm, zdroj) {
-  return THOUGHT_MARK.en + ', one more line set apart — a single sentence of at most ' + THOUGHT_MAX_SLOV + ' words, grown from what ' + jm + ' is, not from the picture. Its source: "' + zdroj
+// Bez „grown from what Kenaz is“: ve dvou ze tří ukázek vrátilo do ✦ pochodeň a světlo (klec slovníku, kostra V4 H89); význam runy nese zdroj sféry.
+var THOUGHT_LINE_PLAN = function (zdroj) {
+  return THOUGHT_MARK.en + ', one more line set apart — a single sentence of at most ' + THOUGHT_MAX_SLOV + ' words. Its source: "' + zdroj
     + '" Say it in your own words, as a question or as something noticed about how things go, and end there. Never advice, never a claim about what the seeker feels or knows.';
 };
 // 2026-10-03 (KUKY „3 ano“): odstavec Kolekce, ze kterého myšlenka roste. Výchozí 1. odstavec ([0]); runy tady berou 3. ([2] =
@@ -2081,7 +2082,7 @@ function _thoughtLine(lng, rune, sfera) {
   var zdroj = (sfera && sfera.mysl && sfera.mysl[L]) || (odst && odst[THOUGHT_ODSTAVEC[rune.n] || 0]);   // P22: sféra s vlastní myšlenkou
   if (!zdroj) return '';
   var jm = L === 'is' ? rnPrompt(rune, L) : (rune.n === 'Blank' ? 'the Blank rune' : rune.n);
-  return (sfera && sfera.plan && L === 'en') ? THOUGHT_LINE_PLAN(jm, zdroj) : THOUGHT_LINE[L](jm, zdroj);
+  return (sfera && sfera.plan && L === 'en') ? THOUGHT_LINE_PLAN(zdroj) : THOUGHT_LINE[L](jm, zdroj);
 }
 // Konec promptu čtení — myšlenka ✦ a připomínka délky (2026-11-02, F3a „prompt na server“, owner „ok, pokračuj s F3a“).
 // Do 2026-11-02 to skládala appka v runar-reading.js (single a _generateSpreadReading), takže server by musel totéž napsat podruhé.
