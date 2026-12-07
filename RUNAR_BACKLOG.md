@@ -1198,6 +1198,12 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   *2026-11-16:* táž půlvěta odebraná u tipu „Where does this get hard?“ — scéna 5/12 → 0/12, pojistka 7 → 10/12; owner *„obraz lepší“*,
   půlvěta zůstává (DECISIONS 2026-11-16 (3), `docs/eval/2026-11-16-ask-tezkost/`).
 
+### Hlášení z appky 2026-12-07 — Kenaz, test V4 (načtena 2026-12-07, CODE-read)
+- [ ] **Kenaz A prozradí hned, co je v botě** (85c118c3 owner *„kazí to celé čtení … B je dobrý přístup“*). Návrh obrazů s otevřeným začátkem pro A, E a H:
+  `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 8; čeká na ownera.
+- [ ] **Sváteční obrazy** (6fdc986d owner: týden před svátkem a po něm, u víc run, každému nejvýš jednou za rok, *„dává tohle nějak smysl?“*). Kostra V4 otevřené 44; čeká na ownera. Dnes smí Štědrý
+  den u Kenazu padnout od října do února (`_seasonBucket`).
+
 ### Hlášení z appky 2026-11-19 — co v tahu nezůstalo hotové (načtena 2026-11-19, CODE-tune)
 - [x] ✅ *(2026-11-19, v5.24, DECISIONS 2026-11-19 (1))* **Obraz si dokresluje předměty — úhel [3] u obrazu bez pevné věci** (852ccc73 owner *„model zbytečně přidává do obrazu věci, které
   nejsou podstatné. Přidává pant. Koukám, jestli to není z angle“*; fe581227 a f05b7671 = rozbor od GPT: nevytvářet nové předměty, rozvíjet

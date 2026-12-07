@@ -14617,3 +14617,15 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** scripts/verify_image_pin.js (oddíl 7) + tři útoky v scripts/protipriklady.py
 - **Nasazeno 2026-12-06** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v133 = v5.45, SW v948; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 7, kostra V4 (H89, H90) — týž den.
+
+## 2026-12-07 (1) — Kenaz A–H: myšlenka ✦ ze sféry u všech a bez obracení na čtenáře; pokyn věty 2 bez slov, která model opisoval (v5.46)
+
+- **Rozhodl:** owner 2026-12-07 (pokyn) hlášeními z appky: fa8567cd *„nevím, jestli je správně takhle na závěr věty říct including you. to je celkem rozkaz“*, 6fdc986d *„koukám, že
+  myšlenka je pořád nějak zaseklá“*. Provedl lab V4 v mezích testu 2026-12-06 (9).
+- **Proč:** všechny tři vady dělalo naše zadání. ✦ u A, D, E, H brala zdroj z Kolekce a pokaždé mluvila o světle a kroku před sebou; *„turn it toward the seeker“* přilepilo k postřehu
+  *„including you“*; *„say in plain words what the picture holds“* dalo ve čtyřech ze šesti čtení *„Kenaz holds this (plain fact)“*.
+- **Co:** `SFERY_VETY.mysl` u všech šesti sfér; ✦ plánu vět má vlastní znění `THOUGHT_LINE_PLAN` (otázka nebo postřeh, a tím končí); nový pokyn věty 2. Jen EN a jen plán vět Kenazu — ostatní
+  runy, výklady a islandština beze změny.
+- **Ověřeno (bez API):** každé zadání plánu má zdroj ✦ sféry a nové znění, staré slovní obraty v něm nejsou; dvě ukázky s konečným zněním bez obracení na čtenáře. Sol ukážou čtení v appce.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 7)
+- Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 8, kostra V4 (H91–H94) — týž den.
