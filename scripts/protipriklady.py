@@ -336,6 +336,9 @@ PRIPADY = [
  ('chyti', 'verify_thought.js', 'v2/runar-character.js', 'replace', "function _myslenkaPro(tier, admin) { return !!(TIERS[admin ? 'premium' : tier] || {}).reading_thought; }", "function _myslenkaPro(tier, admin) { return !!admin; }"),
  # ㉱ 2026-12-06 (CODE-read, DECISIONS 2026-12-06 (6)): ✦ výkladu z jiné pozice než střed Kříže · ✦ výkladu bez věty „bez obrazu“
  ('chyti', 'verify_thought.js', 'v2/runar-character.js', 'replace', 'SINGLE: 0, KRIZ: 0, NORNS: 2', 'SINGLE: 0, KRIZ: 1, NORNS: 2'),
+ # Kompas EN podle významu (2026-12-07, CODE-read): obraz se do něj vrátí · oblast z něj vypadne
+ ('chyti', 'verify_contract_wiring.js', 'v2/runar-character.js', 'replace', '  if (S.vyznam) return _krizVyznam(S, u, runes, lang, corrections);', ''),
+ ('chyti', 'verify_contract_wiring.js', 'v2/runar-character.js', 'replace', "_kus('AREA', 'area', 'whole', u.area ? S.about(u.area) : ''), '',", "'',"),
  ('chyti', 'verify_thought.js', 'v2/runar-character.js', 'replace', 'no picture, no scene and no object from the reading, and name no rune', 'name no rune'),
  ('chyti', 'verify_is_kontrola_jedno_misto.js', 'memory/working-style.md', 'append', '', '\nKontrola IS: napřed check-' + 'is.py, pak is-' + 'greynir.py.\n'),
  # strom ㉳ (CODE-tree 2026-10-11): mutace z hlavičky verify_tree_mista převedené na opakované útoky. Kontrola si lab staví z builderu

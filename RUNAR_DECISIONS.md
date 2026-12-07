@@ -14642,3 +14642,17 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Texty od solu ukážou čtení v appce.
 - **Nosič:** scripts/verify_image_pin.js (oddíly 6–8), scripts/verify_image_motifs.js (štítek)
 - Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 9, `kenaz-skladacka.md` oddíl 3, kostra V4 (H95–H98), `system-obrazu.md` oddíly 9 a 10, `kruh-rozbor.md` oddíl 17 — týž den.
+
+## 2026-12-07 (3) — Kompas podle významu: co runy na svých místech říkají a jedno sdělení celku, ne příběh v obraze; nad = opora, pod = překážka (v5.48)
+
+- **Rozhodl:** owner 2026-12-07 k Kompasu s dějem v obraze: (pokyn) *„je to to stejné v bledě modrém. čtu nějaký příběh, ale jsou to jeden obraz za druhým. jen obrazy … zjisti mi, jak má
+  cross výklad run vypadat. jak se má dělat. co má říct!“* · k ukázce podle rešerše (směr) *„je to lepší než náš příběh, který je dlouhý a nic neřekne“* · ke změně míst nad a pod na to,
+  co pomáhá a co stojí v cestě (rozhodnutí) *„ano“*.
+- **Proč:** zadání Kříže zakazovalo to, čím kříž je — jmenovat runy a místa, říct, co znamenají, porovnat osy a uzavřít sdělením. Rešerše osmi popisů a dvou celých ukázek:
+  `docs/eval/2026-12-06-vyklady-myslenka/README.md` oddíl 7; zkouška oddíl 8.
+- **Co:** EN Kompas bez obrazu, klíčových slov a „one continuous weave“; za runu jde zdroj významu pro její místo (`KRIZ_VYZNAM`, 25 run: co přináší · jak umí stát v cestě), runy se
+  jmenují, konec = jedna věta, kterou žádná runa sama neříká, ✦ = otevřená otázka. Místa nad a pod v EN i IS (zadání, appka, Ask). Islandský styl se nemění, dokud owner EN neschválí.
+  Pro Kříž EN mění 2026-08-23 („zatím nejmenuj“, v4.9), 2026-12-05 (14) (závěr slovy obrazu) a 2026-12-06 (6) (✦ jako pointa). Norny, Podkova a Yggdrasil beze změny.
+- **Ověřeno (bez API):** 5 zkušebních textů od podagentů, ne od produkčního modelu; golden jen 4 vzorky Kříže; IS Greynir 0 nálezů, „stendur í vegi“ 1368× v korpusu.
+- **Nosič:** `scripts/verify_contract_wiring.js`, `scripts/verify_prompt_levers.js`, `scripts/verify_thought.js` + útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `RUNAR_SPREADY.md` (Kříž: místa a jak se čte) — v témže commitu; lab oddíl 8 — commit bf24127.

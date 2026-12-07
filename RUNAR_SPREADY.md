@@ -70,11 +70,14 @@ Strom: větev → kmen. Zakládací rituál.
          [3]
 
 1  střed      — jádro situace, co je teď
-2  nad        — co vědomě vidíš / co aspiruješ
-3  pod        — co je skryté / kořen / podvědomí
+2  nad        — co pomáhá (opora)
+3  pod        — co stojí v cestě (překážka)
 4  za tebou   — co přichází z minulosti
 5  před tebou — kam situace směřuje
 ```
+**Jak se čte** (owner 2026-12-07, změna míst nad a pod a směr výkladu): střed je jádro věci · za → střed → před = co se změnilo a kam to jde, když se nic
+nezmění · opora proti překážce · nakonec jedno sdělení, které žádná runa sama neříká. Na místě překážky ukáže i dobrá runa svou druhou stranu. Výklad říká, co runy
+na svých místech znamenají, ne příběh v obrazech; proč a odkud → `docs/eval/2026-12-06-vyklady-myslenka/README.md` oddíl 7. Islandsky zatím postaru.
 IS pozice: zdroj pravdy `RP_KRIZ.is.positions` (`v2/runar-character.js`), doc je NEOPISUJE (§20).
 Strom: větev s centrálním uzlem a čtyřmi výhonky.
 
