@@ -246,6 +246,16 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     tedy ten oheň, ale pak nás to uzavírá v kleci. moc nám to omezuje slovník“* · *„jen vytáhnu jednu věc, a to je klec, která nás drží a nepustí ven“*.
 90. **Věta 4 — ne otázka, na kterou se odpoví „kdokoliv z nich“** (2026-12-06, Gemini): *„nevím, jestli by vůbec tak měla 4. věta vypadat“* · k jeho otázkám u zrnka *„zrna se ti povedla
     a myslím, že je to dobrý odrazový můstek“* · k ohni *„seeker si řekne: no kdokoliv z těch lidí … blízko u ohně je tak příjemně, že nikdo nejde přiložit“*. Appka: *„ok. zkusíme v appce.“*
+91. **Co chceme předat: nenásilně učit dívat se jinak** (2026-12-07, v konverzaci s Gemini): *„to, že bychom uživatele takhle nenásilně učili, jak přemýšlet nad běžnými životními zkušenostmi, se mi
+    líbí čím dál víc … runy oblečené do moderního kabátu … musí mít skryté sdělení, ale skryté jen tak, aby se uživatel sám sebe musel zeptat: já vím, já nad tím přemýšlel, ale jak to mám teda vidět“* ·
+    první případ **otevřený cyklus**: *„otevřený cyklus je takové odkládání na později, o kterém víme, že lidi obecně žene do problémů … i ho naučit pro něj nevědomě lepším habitům. … takhle zapracovat jednu
+    a později přidávat další“* · Ask: *„ne všechno musíme říct hned, od toho má uživatel Ask … tady je teda asi schované to, proč by měl chtít lepší účet“*.
+92. **Zkoušky obrazu** (2026-12-07): *„tyhle počty, když do obrazu cpeme nějaký počet, není úplně dobré“* · *„ne vždy je to předmět, ne vždy je uživatel v dění, může být i pozorovatel“* · *„zaslouží si
+    místo?“* · *„je potřeba zachovávat fyzikální zákony“* · *„dřevo je nasekané a sekera ve špalku. no a co?“*
+93. **✦ neobracet na čtenáře** (2026-12-07, hlášení fa8567cd): *„nevím, jestli je správně takhle na závěr věty říct including you. to je celkem rozkaz … ten závěr si udělá sám a sám se nad ním
+    zamyslí. nemusíme mu to posouvat.“*
+94. **Sváteční obrazy — otázka** (2026-12-07, hlášení 6fdc986d): *„mohli bychom udělat speciální obrazy pro tyhle významné dny … aktivní jen třeba týden před a týden po té události … dovolit jen max počet
+    nabízení toho svátku … pak bude možné ho dostat zase až napřesrok. jak to vidíš ty? dává tohle nějak smysl?“* · k výměně prvku ve společném obrazu: *„je to jen nápad … je potřeba to zkontrolovat“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

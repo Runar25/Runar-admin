@@ -127,3 +127,45 @@ u každého pokračování jiné. Hotovou otázku model nedostává, opsal by ji
 model podle produkčního zadání; pro tenhle test se nemění (otevřené 24). · Pokračování prozrazené ve větě 1 — zadání ho váže k větě 3 (*„It belongs to this sentence only“*), ověří appka.
 **Co v appce sledovat:** prozradí se pokračování ve větě 1? · opíše model větu 3 doslova? · střídají se konce? · mluví věta 4 a ✦ o člověku?
 **Hranice:** plán vět jen anglicky; islandsky má nový obraz běžné čtení v2. Sféry A, D, E, H zůstávají ve staré podobě.
+
+## 8. Šest čtení v5.45 a co z nich plyne (2026-12-07)
+Owner udělal po jednom čtení A, B, D, E, G, H (sol, EN). Otázky z oddílu 7:
+| co sledovat | výsledek |
+|---|---|
+| prozradí se pokračování ve větě 1? | ne, ani u B, ani u G (po jednom čtení) |
+| opisuje model větu 3? | skoro doslova u obou — zdroj pokračování proto musí být napsaný tak, jak má zaznít |
+| střídají se konce? | neověřeno, každá sféra padla jednou |
+| mluví věta 4 a ✦ o člověku? | věta 4 ano; ✦ viz níž |
+
+**Owner:** B *„zní lépe, když není od začátku rozhodnuto, co je v botě“*; A to prozradí hned a *„kazí to celé čtení“* (85c118c3).
+**Tři vady, všechny z našeho zadání:**
+1. ✦ zaseklá (*„one step ahead“*, *„door“*, *„light“*) u A, D, E, H — braly zdroj z Kolekce. B a G se zdrojem sféry ne. → zdroj sféry mají všechny (v5.46).
+2. *„…, including you“* u G (fa8567cd: *„to je celkem rozkaz“*). Pokyn ✦ říkal *„turn it toward the seeker“* a zdroj byl výrok, tak ho model na čtenáře přilepil. První půlku owner pochválil,
+   protože *„není úplně ukončená“* a závěr si udělá sám. → pokyn pryč, ✦ smí být postřeh a tím skončí (v5.46).
+3. *„Kenaz holds this plain fact…“* ve větě 2 ve čtyřech čteních — slova pokynu *„say in plain words what the picture holds“*. → přepsáno (v5.46).
+V ukázkách vracela ✦ světlo a pochodeň ještě věta *„grown from what Kenaz is“* → pryč taky.
+
+**Oheň bez ztráty místa (owner, fa8567cd):** kdyby nikdo o místo nepřišel, vyšlo by z toho *„udělat něco, co mě nic nestojí a udělá to ostatním radost“*. Nepopírá to cenu z oddílu 6 — je to **třetí
+pokračování** téhož začátku s jiným sdělením. Návrh: *Whoever sits nearest the wood reaches back without getting up, and the fire catches again.*
+
+**Návrhy obrazů pro A, E a H** (owner neschválil; v appce nejsou). U každého pokračování něco získá a něco ztratí, žádné není „správné“:
+| sféra | začátek | pokračování I | pokračování II | odkud |
+|---|---|---|---|---|
+| A — co volá o pozornost | *The kettle whistles on the stove, but the work in hand is almost done.* (14) | *The last stitch goes in, and by then the kettle has boiled dry.* | *The work is set down, the kettle comes off the heat, and the thread is hard to find again.* | owner (konvice, *„tohle je tady dobré“*); vrstva L2 Znamení |
+| E — kolik je akorát | *The pencil line is almost too faint to see, and the paper is soft.* (14) | *The hand presses harder; the line stands out, and the paper tears beside it.* | *The hand goes over it lightly, again and again, and the shape comes slowly.* | owner (tužka moc × málo); lžíce *„ne dostatečně dobrá“* |
+| H — předat světlo | *In church on Christmas Eve, a draught takes her candle but not yours.* (13) | *You tip your flame to hers, and for a moment both of them shake.* | *You cup your hand around yours, and hers goes on smoking in the dark.* | lab; jen kolem Vánoc |
+Zdroje k A: věta 2 *What calls the loudest is not always what matters most, and it goes on calling.* · napětí *finishing one thing, and what went unanswered meanwhile* / *answering at once, and losing
+the thread* · ✦ *Later is also a decision.* K E: věta 2 *With too little, nothing shows; with too much, something gives.* · napětí *making something show, and what that takes out of it* / *how much patience a
+thing asks for, and how much there is*.
+Tužka patří Kenazu (Gemini ji dal Berkaně a Uruzu): čára, která není vidět, nemá obrys, a obrys je Kenaz (L4); owner navíc k jádru J6 sám přidal nápad z hlavy, který se člověk snaží ztvárnit.
+
+**Ukázky (podagent, ne sol):**
+- **A II:** The kettle whistles on the stove, and your work is nearly done. Kenaz speaks of how people answer the loudest call before the one that matters. Once the kettle is off the heat, the work is still
+  there, but the thread is hard to find. What does the whistle cost when it is answered at once? ✦ Leaving something for later is a choice too.
+- **E I:** The pencil line barely shows, and the paper under it is soft. Kenaz is in whatever people make, where too little effort leaves nothing to see and too much breaks something. The hand bears down,
+  and the line comes up dark beside a tear in the paper. How much torn paper is a clear line worth to you? ✦ The finished thing seldom matches the one somebody had in mind.
+- **G II (v5.46):** The beach fire has burned low, and everyone shifts a little closer. Kenaz speaks of how people settle into a good place, and the better it feels, the less they tend it. Someone stands, goes off
+  into the dark, and returns with their arms full of driftwood. Among your people, who leaves the warmth so it can last? ✦ What everyone loves, each assumes someone else is looking after.
+
+**Další sféry a runy:** žhavé pod popelem (S3, bez počtu: *žhavé*, ne *jeden uhlík*) · dřevo pod zatahující se oblohou → Ingwaz (owner *„to je mnohem lepší“*), zkráceno z 20 na 15 slov: *Some of the split wood is
+under the roof; the sky darkens over the rest.* · výhonek v těžké hlíně → Berkana (*„dobrý“*). Isa, Uruz a Ehwaz od Gemini owner označil za slabé.

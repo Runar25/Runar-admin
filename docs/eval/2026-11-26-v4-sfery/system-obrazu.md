@@ -186,3 +186,17 @@ Owner 2026-12-03: model obraz hlavně sám upravuje a přidává do něj podle i
 6. **Runa a její slova táhnou slovník vět 2 a 3** (klíčová slova runy 81 %, slovo významu 74 %).
 **Hranice:** jen angličtina, jen sol, n = 53; shoda slova neříká, odkud přišlo — příčinu dokáže jen pokus s odebraným vstupem. Islandsky
 nezměřeno. **Ve tvorbě:** každý obraz má pole `model_odhad` — co k němu model nejspíš přidá a čeho se tím obraz musí vyvarovat; hlídá stroj.
+
+## 9. Zkoušky věty obrazu od ownera (2026-12-07, kostra H92)
+Z konverzace s Gemini ([doslova](konzultace/zdroj-gemini-otevreny-cyklus-2026-12-07.md)); pouští se po kroku 5:
+1. **„No a co?“** Přečti jen větu 1. Když se nabízí „no a co“, nic v ní netáhne. Sekera ve špalku: no a co. Část dřeva pod střechou a nad zbytkem se stahuje obloha: je o co jít.
+2. **Je to ve větě, nebo jen v hlavě autora?** *„Tím jsi neřekl, že je práce rozdělaná. To v tom nikde není.“*
+3. **Zaslouží si to místo?** Runa o dvou stranách nepotřebuje dvě lodě; stačí vítr a plachta. Dvojice, která jen ilustruje význam, jde pryč.
+4. **Počet jen tehdy, když nese runu.** *Žhavé pod popelem*, ne *jeden uhlík* — model číslo vezme jako téma, stejně jako dobu (H76).
+5. **Fyzika platí.** Loď proti proudu jede, jen to stojí víc sil; na jezeře bez větru stojí. Plachta má moc, málo a akorát.
+6. **Nemusí to být činnost ani předmět v ruce.** Čtenář smí být pozorovatel a scéna může být jen stav mezi dvěma silami.
+7. **Žádné pokračování není to správné** (lab): každé něco dá a něco vezme. Když jedno vyjde jako chyba a druhé jako řešení, je to ponaučení v přestrojení — tak byly postavené dvojice od Gemini („správná
+   míra“ × „přetlačení“).
+**Společný obraz víc run:** owner to dovolil 2026-12-04, když je děj jiný ([kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) oddíl 3b), a 2026-12-07 přidal výměnu jednoho prvku: dřevo a mračno → Ingwaz
+(dokončit), dřevo a zlomená sekera → Nauthiz (chybí nástroj). Je to táž metoda jako zárodek s proměnnou (bota + kámen, písek, tříska). Nápad ke kontrole: výměna mění síly, tedy i runu, takže
+každá varianta projde celým postupem. Stejné jádro by člověk neměl dostat krátce po sobě (H2).

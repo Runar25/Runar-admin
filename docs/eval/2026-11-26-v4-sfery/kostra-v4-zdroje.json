@@ -385,6 +385,22 @@
    "typ": "směr",
    "overeno": "sedí s řádkem věty 4 (napětí mezi silami) a pamětí co-dela-cteni-silnym bod 2 (skutečná volba); napětí zvlášť ke každému pokračování, test v appce v5.45"
   },
+  "H91": {
+   "typ": "směr",
+   "overeno": "sedí s kánonem zrcadlo, ne orákulum, s H66 (nenásilně říká, jak se zlepšit) a 4J3, pokud se návyk nevysloví; riziko ponaučení hlídá system-obrazu.md oddíl 9 bod 7; tarif: výhrada labu ve zprávě ownerovi 2026-12-07"
+  },
+  "H92": {
+   "typ": "směr",
+   "overeno": "sedí s H42, H63 (fakta), H76 (doba jako téma), VD26 (číslo v obrazu); dnešní obrazy s počtem: Hagalaz „one wave“, B „one grain“ — číslo tam nese runu (jedna doběhne dál; pravá velikost)"
+  },
+  "H93": {
+   "typ": "pokyn",
+   "overeno": "příčina: pokyn THOUGHT_LINE „turn it toward the seeker“; opraveno v5.46 jen u plánu vět Kenazu, ostatní runy mají dál produkční znění (RUNAR_DESIGN „Myšlenka smí oslovit člověka“ 2026-09-30 — otázka smí dál)"
+  },
+  "H94": {
+   "typ": "otázka",
+   "overeno": "_seasonBucket: cold = říjen–únor; svátky a runy v RUNAR_MYTOLOGIE.md; H38 (roční období stranou) platí, dokud owner nerozhodne"
+  },
   "H70": {
    "typ": "přemýšlení",
    "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"

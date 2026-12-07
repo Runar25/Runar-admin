@@ -16,7 +16,7 @@ schválil princip a situace se značkou „owner“.
 ## 2. Kenaz — ke každé sféře jedna (tady se zkouší, H80)
 | sféra | situace | těžká strana | dobrá strana | odkud |
 |---|---|---|---|---|
-| A | nese drobnost dál a říká si, že to ještě vydrží | drobnost začne řídit celou cestu | opravdu to vydrží a dojde | owner |
+| A | něco volá o pozornost a on ještě dodělává jiné (**otevřený cyklus**, owner 2026-12-07); dřív: nese drobnost dál a říká si, že to ještě vydrží | drobnost začne řídit celou cestu | opravdu to vydrží a dojde | owner |
 | B | nechává dopis neotevřený a v hlavě mu roste | strach je větší než to, co v dopisu je | otevře ho a je to málo | lab („ve tmě to nemělo tvar“) |
 | C | svítí na jednu věc tak zblízka, že nevidí, co je kolem | rozebírá, až přestane prožívat | soustředí se a jednu věc dokončí | GPT „příliš mnoho světla“ |
 | D | uvidí na někom blízkém něco, co už nejde nevidět | nejde to vrátit | zná ho pravdivěji | GPT |
@@ -73,7 +73,8 @@ Sféry A–H: [kenaz-skladacka.md](../../2026-12-01-kenaz-sfery/kenaz-skladacka.
 |  | přizpůsobí se všem, až neví, co chce sám | „Kdo jsem, když jsem mezi ostatními?“ | GPT, Gemini |
 | Laguz | ví to dřív, než si to přizná | „co ví dříve, než to dokážeš vysvětlit“ | GPT |
 |  | vezme každý pocit za pravdu | „Ne každý pocit je pravda.“ | lab |
-| Ingwaz | drží věc, která už dozrála | „že to nemusím dál držet uvnitř“ | GPT |
+| Ingwaz | nechá věc těsně před koncem na později a nosí ji v hlavě dál (otevřený cyklus) | „Začínají uzavřením něčeho starého.“ | owner |
+|  | drží věc, která už dozrála | „že to nemusím dál držet uvnitř“ | GPT |
 |  | začíná nové, aby nemusel uzavřít staré | „Začínají uzavřením něčeho starého.“ | Gemini |
 | Othila | nese cizí očekávání, jako by byla jeho | „Jiné můžeš položit zpátky na zem a nechat je skončit u tebe.“ | GPT, Gemini |
 | Dagaz | čeká na velký zlom a změnu, která přišla, přehlédne | „Proto Dagaz nemusí znamenat, že se všechno najednou změní.“ | Gemini |
