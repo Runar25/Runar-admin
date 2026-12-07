@@ -14656,4 +14656,5 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Pro Kříž EN mění 2026-08-23 („zatím nejmenuj“, v4.9), 2026-12-05 (14) (závěr slovy obrazu) a 2026-12-06 (6) (✦ jako pointa). Norny, Podkova a Yggdrasil beze změny.
 - **Ověřeno (bez API):** 5 zkušebních textů od podagentů, ne od produkčního modelu; golden jen 4 vzorky Kříže; IS Greynir 0 nálezů, „stendur í vegi“ 1368× v korpusu.
 - **Nosič:** `scripts/verify_contract_wiring.js`, `scripts/verify_prompt_levers.js`, `scripts/verify_thought.js` + útoky v `scripts/protipriklady.py`.
+- **Nasazeno 2026-12-07** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v136 = v5.48, SW v953; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): `RUNAR_SPREADY.md` (Kříž: místa a jak se čte) — v témže commitu; lab oddíl 8 — commit bf24127.
