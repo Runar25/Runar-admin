@@ -130,7 +130,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.42 (2026-12-06): Yggdrasil — osobitý závěr: co ukáže jen celek (EN + IS).
 // v5.43 (2026-12-06): Horseshoe — osobitý závěr: kam se celý oblouk naklání (EN + IS).
 // v5.44 (2026-12-06): výklady — myšlenka ✦ zpět (význam sdělení, bez obrazu); závěr Yggdrasilu ustoupí od deváté runy k celku (EN + IS)
-const RUNAR_PROMPT_VERSION = 'v5.45-kenaz-open-image';   // 2026-12-06: Kenaz B a G (EN test) — obraz s otevřeným začátkem, pokračování do věty 3 se střídá, ✦ ze sféry
+// v5.45 (2026-12-06): Kenaz B a G (EN test) — obraz s otevřeným začátkem, pokračování do věty 3 se střídá, ✦ ze sféry
+const RUNAR_PROMPT_VERSION = 'v5.46-kenaz-thought';   // 2026-12-07: Kenaz A–H (EN test) — ✦ ze sféry u všech a bez obracení na čtenáře; pokyn věty 2 bez „plain“ a „holds“
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -4675,7 +4676,8 @@ var SFERY_RUN = {
 var SFERY_VETY_POKYN = {
   en: {
     v1: 'Open with this picture in your own words, adding nothing that is not in it.',
-    v2: 'Then say in plain words what the picture holds for a person. Your source: "{Z}" Let it come from there in your own words; name {R} in this sentence.',
+    // 2026-12-07: do v5.45 „say in plain words what the picture holds for a person“ → sol v 6 čteních napsal 4× „Kenaz holds this (plain fact)…“ (slovo z pokynu, S01).
+    v2: 'Then one sentence about people rather than the picture, with {R} named in it. Your source: "{Z}" Let it come from there in your own words.',
     v3: 'Then one sentence that stays in the same scene and shows its other side. Your source: "{Z}" No advice.',
     v3p: 'Then one sentence that stays in the same scene and carries it on. Your source: "{Z}" It belongs to this sentence only. No advice.',
     v4: 'End on one open question that grows out of this tension: "{N}". Not about what the seeker feels or knows, and not a lesson.',
@@ -4689,7 +4691,8 @@ var SFERY_VETY = {
   Kenaz: {
     A: { z2: 'Something small that rubs with every step shows where attention is needed; it decides the way until someone looks at it.',
          z3: 'Carried along, the small thing grows until it sets the pace of the whole climb.',
-         n: 'going on with it, or stopping to look' },
+         n: 'going on with it, or stopping to look',
+         mysl: 'Later is also a decision.' },
     B: { z2: 'What no one looks at keeps the size it feels; a closer look gives a thing its own size.',
          pokr: [
            { z3: 'It can be borne a little further, and then a little further, and by now it sets the pace.',
@@ -4700,10 +4703,12 @@ var SFERY_VETY = {
          mysl: 'Looking at a thing can be lighter than carrying it unseen.' },
     D: { z2: 'Seen from above, what was avoided shows plainly, and what is seen cannot be unseen.',
          z3: 'Knowing it changes how the way already walked looks, not the steps that were taken.',
-         n: 'what is now seen, and what will be done with it' },
+         n: 'what is now seen, and what will be done with it',
+         mysl: 'Knowing a thing and doing something about it are two separate steps.' },
     E: { z2: 'Making something meets what is already inside the material; the shape comes from the hand and the wood together.',
          z3: 'Forcing the plan straight through the knot would split the wood.',
-         n: 'the shape that was planned, and the shape the material allows' },
+         n: 'the shape that was planned, and the shape the material allows',
+         mysl: 'What gets made and what was planned are rarely the same thing.' },
     G: { z2: 'The better a place feels, the easier it is to stop giving it attention.',
          pokr: [
            { z3: 'The driftwood lies just beyond the light, and no one wants to lose their place.',
@@ -4714,7 +4719,8 @@ var SFERY_VETY = {
          mysl: 'What everyone enjoys is easily left to someone else.' },
     H: { z2: 'Light passed from one flame to another does not grow less in the first.',
          z3: "Holding on to one's light for fear of losing it leaves the other in the dark.",
-         n: 'giving light, and fearing to have less of it' },
+         n: 'giving light, and fearing to have less of it',
+         mysl: 'Some things do not run out by being given away.' },
   },
 };
 // Plán vět pro TOHLE čtení: {runa, stitek, v1, v2, v3, v4} hotové věty, nebo null (jiný jazyk, obraz bez řádku v SFERY_VETY).
@@ -4733,7 +4739,7 @@ function _vetyPlan(drawn, lang) {
 function _vetyMysl(r, lng) {
   var p = (lng !== 'is' && _imgSfera) ? _imgSfera.split('|') : null;
   var x = p && r && p[0] === r.n && SFERY_VETY[p[0]] && SFERY_VETY[p[0]][p[1]];
-  return (x && x.mysl) ? { mysl: { en: x.mysl } } : null;
+  return (x && x.mysl) ? { plan: true, mysl: { en: x.mysl } } : null;
 }
 // Sféra obrazu, který TOHLE čtení vylosovalo (stash _imgSfera = 'Runa|S2', nastavuje _seasonalImagery) — jen pro tutéž runu.
 function _sfera(drawn) {
@@ -5876,6 +5882,12 @@ var THOUGHT_LINE = {
   // „ráð um það“ 321 · „sprottin af“ 1182 · „sér á parti“ 850 · „taka eftir einhverju“ 57.
   is: function (jm, zdroj) { return THOUGHT_MARK.is + '. Línan er ein setning, í mesta lagi ' + THOUGHT_MAX_SLOV + ' orð. Hún stendur sér á parti og er hugsun sem leitandinn getur tekið með sér, sprottin af því sem ' + jm + ' er en ekki af myndinni. Uppspretta hennar er þessi: „' + zdroj + '“ Láttu hana vaxa upp úr þessu en segðu hana með þínum eigin orðum og beindu henni að leitandanum. Hún er spurning til hans eða hljóðlátt boð um að taka eftir einhverju. Aldrei ráð um það hvað hann eigi að gera og aldrei fullyrðing um hvað hann finnur eða veit.'; },
 };
+// ✦ plánu vět (SFERY_VETY.mysl, jen EN; 2026-12-07, hlášení fa8567cd a 6fdc986d): bez „turn it toward the seeker“ — z výroku sféry model podle něj udělal
+// „…may need someone to notice it, including you“ a owner to četl jako rozkaz. První půlku pochválil právě proto, že není ukončená a závěr si udělá sám.
+var THOUGHT_LINE_PLAN = function (jm, zdroj) {
+  return THOUGHT_MARK.en + ', one more line set apart — a single sentence of at most ' + THOUGHT_MAX_SLOV + ' words, grown from what ' + jm + ' is, not from the picture. Its source: "' + zdroj
+    + '" Say it in your own words, as a question or as something noticed about how things go, and end there. Never advice, never a claim about what the seeker feels or knows.';
+};
 // 2026-10-03 (KUKY „3 ano“): odstavec Kolekce, ze kterého myšlenka roste. Výchozí 1. odstavec ([0]); runy tady berou 3. ([2] =
 // druhá strana runy), protože jejich 1. odstavec je metafora a model ji nesl do otázky — reporty 2026-10-01: Uruz „weight to
 // pass without asking leave“, Thurisaz „sharp edge ask for your care“. Ansuz s 1. odstavcem o člověku owner označil „keep“.
@@ -5894,7 +5906,7 @@ function _thoughtLine(lng, rune, sfera) {
   var zdroj = (sfera && sfera.mysl && sfera.mysl[L]) || (odst && odst[THOUGHT_ODSTAVEC[rune.n] || 0]);   // P22: sféra s vlastní myšlenkou
   if (!zdroj) return '';
   var jm = L === 'is' ? rnPrompt(rune, L) : (rune.n === 'Blank' ? 'the Blank rune' : rune.n);
-  return THOUGHT_LINE[L](jm, zdroj);
+  return (sfera && sfera.plan && L === 'en') ? THOUGHT_LINE_PLAN(jm, zdroj) : THOUGHT_LINE[L](jm, zdroj);
 }
 // Konec promptu čtení — myšlenka ✦ a připomínka délky (2026-11-02, F3a „prompt na server“, owner „ok, pokračuj s F3a“).
 // Do 2026-11-02 to skládala appka v runar-reading.js (single a _generateSpreadReading), takže server by musel totéž napsat podruhé.

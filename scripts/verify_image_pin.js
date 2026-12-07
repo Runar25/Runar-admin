@@ -174,6 +174,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
     const z = VP.Kenaz[row[11]];
     const plan = (k) => [VT.v1, VT.v2.replace('{Z}', z.z2).replace('{R}', 'Kenaz'), (z.pokr ? VT.v3p : VT.v3).replace('{Z}', k.z3), VT.v4.replace('{N}', k.n)];
     const varianty = (z.pokr || [z]).map(plan), padlo = [];
+    if (!z.mysl || REKV.test(z.mysl)) { pokrVada++; console.log('  ✦ bez zdroje sféry nebo s rekvizitou: ' + row[11]); }   // 2026-12-07 (hlášení 6fdc986d: ✦ z Kolekce pořád o kroku před sebou)
     if (z.pokr && [z.z2, z.mysl || ''].concat(z.pokr.map((k) => k.n)).some((t) => REKV.test(t))) { pokrVada++; console.log('  rekvizita obrazu mimo obraz: ' + row[11]); }
     vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
     for (let i = 0; i < 6; i++) {
@@ -183,6 +184,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
       const sedi = varianty.map((v) => v.every((x) => pocet(p, x) === 1));
       const jina = (z.pokr || []).some((k, j) => !sedi[j] && (p.indexOf(k.z3) !== -1 || p.indexOf(k.n) !== -1));   // druhé pokračování v zadání být nesmí
       if (z.pokr) { pokrN++; padlo.push(d.vety_pokr); if (jina || d.vety_pokr !== sedi.indexOf(true) || (z.mysl && (d.vety_mysl !== 1 || pocet(p, z.mysl) !== 1))) pokrVada++; }
+      if (d.vety_mysl !== 1 || /turn it toward the seeker/.test(p) || !/and end there\./.test(p)) pokrVada++;   // 2026-12-07 (fa8567cd „including you“)
       const spatne = sedi.filter(Boolean).length !== 1 || /READING ANGLE/.test(p) || /THE ESSENCE LINE/.test(p)
         || KONCE.some((k) => p.indexOf(k) !== -1) || /grow out of the rune's question/.test(p) || /A second picture earns its place/.test(p)
         || (p.indexOf(UI.en.coll_rune.Kenaz[0]) === -1) !== !!z.mysl || d.vety !== row[11] || d.vety_runa !== 'Kenaz' || typeof d.angle === 'number'
@@ -201,7 +203,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   const pFe = S.buildReadingPrompt(u(''), runa('Fehu'), 'en', []) + S._promptKonec('SINGLE', [runa('Fehu')], 'en', true);
   const bezPlanu = [pS3, pFe].every((p) => /READING ANGLE/.test(p) && p.indexOf(VT.v1) === -1 && !/Your source: "/.test(p) && !(S._promptDraws(p, 'en') || {}).vety);
   rekni(planRady.length >= 6 && !pVada && !isVada && bezPlanu,
-    'plán vět podle sféry: ' + planRady.length + ' obrazů × ' + plN / planRady.length + ' EN zadání — každý pokyn plánu 1×, bez úhlu, esence, losovaného konce, otázky runy a věty o druhém obrazu, ✦ z Kolekce, draws vety (vadných ' + pVada + '); IS téhož obrazu beze změny (vadných ' + isVada + '); S3 a Fehu bez plánu');
+    'plán vět podle sféry: ' + planRady.length + ' obrazů × ' + plN / planRady.length + ' EN zadání — každý pokyn plánu 1×, bez úhlu, esence, losovaného konce, otázky runy a věty o druhém obrazu, ✦ ze sféry, draws vety (vadných ' + pVada + '); IS téhož obrazu beze změny (vadných ' + isVada + '); S3 a Fehu bez plánu');
   vm.runInContext('IMG_PIN = null;', S);
 }
 

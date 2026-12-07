@@ -112,7 +112,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.42 (2026-12-06): Yggdrasil — osobitý závěr: co ukáže jen celek (EN + IS).
 // v5.43 (2026-12-06): Horseshoe — osobitý závěr: kam se celý oblouk naklání (EN + IS).
 // v5.44 (2026-12-06): výklady — myšlenka ✦ zpět (význam sdělení, bez obrazu); závěr Yggdrasilu ustoupí od deváté runy k celku (EN + IS)
-const RUNAR_PROMPT_VERSION = 'v5.45-kenaz-open-image';   // 2026-12-06: Kenaz B a G (EN test) — obraz s otevřeným začátkem, pokračování do věty 3 se střídá, ✦ ze sféry
+// v5.45 (2026-12-06): Kenaz B a G (EN test) — obraz s otevřeným začátkem, pokračování do věty 3 se střídá, ✦ ze sféry
+const RUNAR_PROMPT_VERSION = 'v5.46-kenaz-thought';   // 2026-12-07: Kenaz A–H (EN test) — ✦ ze sféry u všech a bez obracení na čtenáře; pokyn věty 2 bez „plain“ a „holds“
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
