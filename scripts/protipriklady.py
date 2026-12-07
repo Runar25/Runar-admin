@@ -160,11 +160,14 @@ PRIPADY = [
  # zvolený obraz začne čerpat sáček (pin se uplatňuje dvakrát — `cand = [pin.row]` i `hit = pin.row`; mutace jen `cand` chování nemění)
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'var hit = pin ? pin.row : null;', 'var hit = null;'),
  # 2026-12-04 (plán vět podle sféry, v5.39): jen EN — plán i pro IS musí spadnout
- ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', "  if (lang !== 'en' || !drawn || !_imgSfera) return null;", "  if (!drawn || !_imgSfera) return null;"),
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', "  if (lang !== 'en' || !drawn || !_imgPlan) return null;", "  if (!drawn || !_imgPlan) return null;"),
  # 2026-12-06 (CODE-read, V4 obraz na části): pokračování se nestřídá · rekvizita obrazu ve zdroji mimo obraz (klec slovníku) · ✦ ze sféry nedojde
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', "x.pokr[+_seasonBagPick('pokr', p[0] + '_' + p[1], x.pokr.map(function (_, i) { return String(i); }))]", 'x.pokr[0]'),
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'What everyone enjoys is easily left to someone else.', 'A fire everyone enjoys is easily left to someone else.'),
- ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', '_sfera(r) || _vetyMysl(r, lng)', '_sfera(r)'),
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', '_vetyMysl(r, lng) || _sfera(r)', '_sfera(r)'),
+ # 2026-12-07: sváteční obraz bez ročního stropu · bez okna
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', '  if (!_svatekOkno(jm)) return false;', '  if (_svatekOkno(jm)) return true; else return false;'),
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'return !!s && n >= s.od && n <= s.do;', 'return !!s;'),
  # 2026-12-04 (V4 skládačka): obraz se štítkem mimo SFERY_RUN jede bez řízení — náhrada za S1 musí spadnout
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'SFERY_RUN[p[0]] && SFERY_RUN[p[0]][p[1]]) || null;', 'SFERY_RUN[p[0]] && (SFERY_RUN[p[0]][p[1]] || SFERY_RUN[p[0]].S1)) || null;'),
  ('chyti', 'verify_image_aspect_key.js', 'v2/runar-runes.js', 'replace',

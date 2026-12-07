@@ -94,7 +94,7 @@ function _paintImgPin() {
   var ted = _seasonBucket(new Date().getMonth() + 1);
   var sezona = function (x) {
     var lbl = x[1] === 'cold' ? t('img_pin_cold') : x[1] === 'bright' ? t('img_pin_bright') : '';
-    var mimo = (RUNE_IMG_SEASONS[x[1]] || RUNE_IMG_SEASONS.any).indexOf(ted) === -1;
+    var mimo = IMG_SVATKY[x[1]] ? !_svatekOkno(x[1]) : (RUNE_IMG_SEASONS[x[1]] || RUNE_IMG_SEASONS.any).indexOf(ted) === -1;   // sváteční obraz: jen kolem svátku
     return (lbl ? ' · ' + lbl : '') + (mimo ? ' · ' + t('img_pin_offseason') : '');
   };
   if (si) {
@@ -210,8 +210,8 @@ function _slozeniCteni() {
     if (sf) out.push('sphere: ' + sf[11] + ' (' + sf[5] + ')');
   }
   // 2026-12-04: plán vět podle sféry (SFERY_VETY) — owner musí vědět, co testuje
-  if (d.vety) out.push('sentence plan: sphere ' + d.vety + ' (' + d.vety_runa + ') · no angle · sentences 2–4 from the sphere sources'
-    + (typeof d.vety_pokr === 'number' ? ' · continuation ' + (d.vety_pokr + 1) + ' of ' + SFERY_VETY[d.vety_runa][d.vety].pokr.length : '') + ' · thought source: ' + (d.vety_mysl ? 'sphere' : 'Collection'));
+  if (d.vety) out.push('sentence plan: ' + d.vety + ' (' + d.vety_runa + ') · no angle · sentences 2–4 from the sphere sources'
+    + (typeof d.vety_pokr === 'number' ? ' · continuation ' + (d.vety_pokr + 1) + ' of ' + ((SFERY_VETY[d.vety_runa][d.vety] || {}).pokr || []).length : '') + ' · thought source: ' + (d.vety_mysl ? 'sphere' : 'Collection'));
   // P22 2026-12-02: co sféra v tomhle čtení řídila (SFERY_RUN) — úhel z její sady, věta konce, zdroj ✦
   var sfR = d.sfera && typeof SFERY_RUN !== 'undefined' && SFERY_RUN[d.sfera_runa] && SFERY_RUN[d.sfera_runa][d.sfera];
   if (sfR) out.push('sphere steering: angle from the ' + d.sfera + ' set · ending line: ' + sfR.konec[isIs ? 'is' : 'en']
