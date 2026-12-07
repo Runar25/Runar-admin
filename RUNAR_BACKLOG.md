@@ -1199,10 +1199,9 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   půlvěta zůstává (DECISIONS 2026-11-16 (3), `docs/eval/2026-11-16-ask-tezkost/`).
 
 ### Hlášení z appky 2026-12-07 — Kenaz, test V4 (načtena 2026-12-07, CODE-read)
-- [ ] **Kenaz A prozradí hned, co je v botě** (85c118c3 owner *„kazí to celé čtení … B je dobrý přístup“*). Návrh obrazů s otevřeným začátkem pro A, E a H:
-  `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 8; čeká na ownera.
-- [ ] **Sváteční obrazy** (6fdc986d owner: týden před svátkem a po něm, u víc run, každému nejvýš jednou za rok, *„dává tohle nějak smysl?“*). Kostra V4 otevřené 44; čeká na ownera. Dnes smí Štědrý
-  den u Kenazu padnout od října do února (`_seasonBucket`).
+- [x] ✅ *(opraveno 2026-12-07 cda0175, v5.47, DECISIONS 2026-12-07 (2) · ověřeno 2026-12-07 kontrolou zadání `verify_image_pin.js`, čtení v appce ještě ne)* **Kenaz A prozradí hned, co je v botě** (85c118c3). Písek zůstal, vedle něj konvice, tužka a svíčka s otevřeným začátkem.
+- [x] ✅ *(opraveno 2026-12-07 cda0175, v5.47, DECISIONS 2026-12-07 (2) · ověřeno 2026-12-07 kontrolou zadání `verify_image_pin.js`, čtení v appce ještě ne)* **Sváteční obrazy** (6fdc986d): jen týden před svátkem a po něm, každému nejvýš jednou za rok.
+- [ ] **Obrazy pro slunovrat a Vánoce u Jery, Geba a Othily** — návrhy v `docs/eval/2026-11-26-v4-sfery/system-obrazu.md` oddíl 10, čekají na ownera; okno slunovratu se otevírá 14. 12.
 
 ### Hlášení z appky 2026-11-19 — co v tahu nezůstalo hotové (načtena 2026-11-19, CODE-tune)
 - [x] ✅ *(2026-11-19, v5.24, DECISIONS 2026-11-19 (1))* **Obraz si dokresluje předměty — úhel [3] u obrazu bez pevné věci** (852ccc73 owner *„model zbytečně přidává do obrazu věci, které

@@ -14630,3 +14630,15 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** scripts/verify_image_pin.js (oddíl 7)
 - **Nasazeno 2026-12-07** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v134 = v5.46, SW v950; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 8, kostra V4 (H91–H94) — týž den.
+
+## 2026-12-07 (2) — Kenaz: konvice, tužka a druhá svíčka vedle starších obrazů, sféry v jedné řadě S1–S8, sváteční obrazy jen kolem svátku (v5.47)
+
+- **Rozhodl:** owner 2026-12-07 (pokyn): *„žádný místo. písek v botě chci. prostě ho přidej“*, *„není důvod odstraňovat lžíci. prostě přidej tužku“*, *„máš S1, 2, 3 a pak A–F … to je asi nějaká chyba“*; ke svátkům
+  (týden před a po, každému nejvýš jednou za rok, začít Vánocemi a slunovratem) *„15. ok.“* Druhou svíčku a třetí konec ohně přidal lab v mezích testu 2026-12-06 (9).
+- **Proč:** nový obraz starý nevytlačuje, sada se rozšiřuje. Písmena byla pracovní a tři z nich opakovala S1–S3. Štědrý den směl padnout od října do února.
+- **Co:** štítek sféry je jen S1–S9; plán vět se drží obrazu (13. sloupec `RUNE_IMAGES`), protože sféra má víc obrazů. `IMG_SVATKY`: slunovrat 14.–28. 12., Vánoce 17.–31. 12.; v okně má sváteční obraz u své runy přednost,
+  rok se pamatuje na serveru. Plán vět dál jen EN; islandsky nově řídí sféra S1 a S2 i vrchol, lžíci a tužku.
+- **Ověřeno (bez API):** `verify_image_pin.js` včetně podstrčených dat a útoků; 400 zadání Kenazu přes serverový balík: nové obrazy padají stejně často jako ostatní, svíčky 7. 12. ani jednou. Islandské věty prošly Greynirem.
+  Texty od solu ukážou čtení v appce.
+- **Nosič:** scripts/verify_image_pin.js (oddíly 6–8), scripts/verify_image_motifs.js (štítek)
+- Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 9, `kenaz-skladacka.md` oddíl 3, kostra V4 (H95–H98), `system-obrazu.md` oddíly 9 a 10, `kruh-rozbor.md` oddíl 17 — týž den.
