@@ -53,6 +53,18 @@ velký byl jen proto, že jsem se nezastavil a nepodíval. Ve čtení **má být
 nebo stud, že to šlo tak snadno. **Model asi řekne** „it was never as big as it felt“ — to je poučka; abychom ji nedostali, musí obraz nést
 konkrétní děj (vysypat botu, uvidět zrnko na dlani) a pokyn modelu nesmí žádat ponaučení (souvisí se zkouškou kázání v systému V4).
 
+**Jedna řada sfér (2026-12-07, kostra H97).** Písmena A–H byla pracovní a tři z nich opakovala starší S1–S3. Platí jen S; písmena zůstávají ve starších rozborech:
+| platí | sféra | dřív | obrazy s plánem vět (klíč v kódu) |
+|---|---|---|---|
+| S1 | odhalení | S1 + D (už to nejde nevidět) | `vrchol` |
+| S2 | tvoření | S2 + E (co chce ven) | `lzice`, `tuzka` |
+| S3 | péče o oheň | S3 + F (oheň potřebuje potravu) | — |
+| S4 | co volá o pozornost | A (malé, co bolí, ukáže kde) | `pisek`, `konvice` |
+| S5 | pravá velikost věcí | B (pocit × skutečná velikost) | `bota` |
+| S6 | oheň svolá lidi | G | `ohen` |
+| S7 | předané světlo | H (předat a neubude) | `svicka`, `plamen` (obě jen kolem Vánoc) |
+| S8 | kousek po kousku | C | bez obrazu |
+
 ## 3b. Věta 4 — otázka z napětí sféry (V4: „závěrečný hrot“)
 V4 má pro větu 4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5): *otevřená, neosobní otázka postavená na napětí mezi silami; jen tady
 smí působit emoce* (Ask zůstává produkční, „vede do Asku“ je verze Gemini k testu — kostra H65) — stav „neověřeno, ukáže test“. Cíl runy tedy není jedna věta pro celou runu: každá sféra má své napětí

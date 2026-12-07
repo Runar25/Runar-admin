@@ -85,6 +85,6 @@ felt like a stone.* → věta 3 dostane lidskou situaci jako zdroj: *Telling one
 carrying.* Ráno tedy postřeh o tmě, ve čtení situace, za kterou se skrýval, na konci jeho hlubší verze. Žádná z vět neopakuje jinou.
 - **Věta 3:** dnešní zdroj B nese úlevu místo stínu (kruh-rozbor oddíl 9 bod 4, známá vada). „To ještě vydržím“ je ownerovo (O5). Produkce se nemění, dokud
   to owner neschválí.
-- **Řádek Kenazu v tabulce Gemini** (uhýbání před trhlinou · nasvícení · přímý pohled) popisuje to, co už nesou sféry A, B a S1, a na konci S2. Nové v něm není
-  nic; sféry E, G a H v něm chybí. Jeden řádek na celou runu je málo — napětí patří sféře.
+- **Řádek Kenazu v tabulce Gemini** (uhýbání před trhlinou · nasvícení · přímý pohled) popisuje to, co už nesou sféry S4, S5 a S1, a na konci S2. Nové v něm není
+  nic; sféry S2, S6 a S7 v něm chybí. Jeden řádek na celou runu je málo — napětí patří sféře.
 - **Hranice:** bez islandštiny, bez korpusu, soudce neběžel; posoudí owner.

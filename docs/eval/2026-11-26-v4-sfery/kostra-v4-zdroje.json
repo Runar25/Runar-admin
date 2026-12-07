@@ -387,7 +387,7 @@
   },
   "H91": {
    "typ": "směr",
-   "overeno": "sedí s kánonem zrcadlo, ne orákulum, s H66 (nenásilně říká, jak se zlepšit) a 4J3, pokud se návyk nevysloví; riziko ponaučení hlídá system-obrazu.md oddíl 9 bod 7; tarif: výhrada labu ve zprávě ownerovi 2026-12-07"
+   "overeno": "sedí s kánonem zrcadlo, ne orákulum, s H66 (nenásilně říká, jak se zlepšit) a 4J3, pokud se návyk nevysloví; riziko ponaučení hlídá system-obrazu.md oddíl 9 bod 7; výhradu labu k Asku a tarifu owner odmítl (H95)"
   },
   "H92": {
    "typ": "směr",
@@ -404,6 +404,22 @@
   "H70": {
    "typ": "přemýšlení",
    "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"
+  },
+  "H95": {
+   "typ": "směr",
+   "overeno": "sedí s H10 (počet Asků podle tarifu) a H51 (napřed málo silných obrazů na sféru); „možná 2–3 sféry“ je možnost, ne závazek"
+  },
+  "H96": {
+   "typ": "směr",
+   "overeno": "sedí s H87 (význam nesou věty 2–4) a H2, protože text čtení je jiný; každá varianta dál prochází postupem obrazu"
+  },
+  "H97": {
+   "typ": "pokyn",
+   "overeno": "kód: S1–S3 od 2026-12-01, písmena od 2026-12-04 jako pracovní štítky; D, E a F opakovala S1–S3. Sjednoceno v5.47, nosič verify_image_motifs.js (štítek jen S1–S9)"
+  },
+  "H98": {
+   "typ": "rozhodnutí",
+   "overeno": "do v5.46 směl Štědrý den padnout říjen–únor; okno a roční strop v5.47, nosič verify_image_pin.js oddíl 8"
   }
  }
 }

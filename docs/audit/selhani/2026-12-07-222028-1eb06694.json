@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-07 22:20:28",
+ "session": "1eb06694-9b7a-4085-9109-b701a8016683",
+ "lane": "CODE-read",
+ "citace": "6. tohle je pro me hodne silne a dulezite. myslis, ze jsem to slusne rozepsal ale chci sliset kritiku, ne na to jestli je to dobry napad protoze je ale na co tomu chybi, kde by se to dalo rozsirit, upravit. \n7. ty jeho obrazy nebyli moc povedene. me jde spis o tu myslenku. buhuzel gemini neni schopny udrzet jak ma delat stavbu obrazu ikdy to zna a ja to s nim porad dokola resit nebudu. \n8. nesouhl",
+ "co": "Sféry Kenazu měly dvojí značení: S1–S3 z 2026-12-01 a písmena A–H z 2026-12-04, přičemž D, E a F opakovaly S1–S3. Owner to viděl v přehledu obrazů a právem to označil za chybu.",
+ "kde_bydlelo": "v2/runar-character.js (12. sloupec RUNE_IMAGES, komentář „pracovní štítky“); převod písmen na S nebyl nikde.",
+ "trida": "nezapsáno",
+ "zabrani": "scripts/verify_image_motifs.js a verify_image_aspect_key.js pustí jako štítek sféry jen S1–S9; obraz se od sféry odlišuje klíčem ve 13. sloupci (verify_image_pin.js hlídá, že každý klíč má svůj plán). Převod: kenaz-skladacka.md oddíl 3.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

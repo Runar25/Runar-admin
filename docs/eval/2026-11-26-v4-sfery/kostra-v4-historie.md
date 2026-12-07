@@ -256,6 +256,13 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     zamyslí. nemusíme mu to posouvat.“*
 94. **Sváteční obrazy — otázka** (2026-12-07, hlášení 6fdc986d): *„mohli bychom udělat speciální obrazy pro tyhle významné dny … aktivní jen třeba týden před a týden po té události … dovolit jen max počet
     nabízení toho svátku … pak bude možné ho dostat zase až napřesrok. jak to vidíš ty? dává tohle nějak smysl?“* · k výměně prvku ve společném obrazu: *„je to jen nápad … je potřeba to zkontrolovat“*.
+95. **Otevřený cyklus a Ask — nesouhlas s výhradou labu** (2026-12-07): *„nesouhlasím. od toho má Asky, a pokud je použijí tak, jak jsem popsal, tak dobře pro ně. samozřejmě se můžou ptát i na jiné věci … my budeme
+    do produkce postupně přidávat obrazy, takže jich nebude málo. možná budeme začínat i třeba jen s 2–3 sférami a pak je přidávat“*.
+96. **Stejný obraz u jiné runy je v pořádku** (2026-12-07): *„když člověk narazí na stejný obraz a zprvu mu to přijde zvláštní, tak tím, že model nakonec od 2.–4. věty popisuje něco jiného, zase ukáže uživateli
+    se koukat na ten děj z jiné perspektivy“*.
+97. **Přidávat, ne nahrazovat; jedno značení sfér** (2026-12-07): *„žádný místo. písek v botě chci. prostě ho přidej“* · *„taky není důvod odstraňovat lžíci. prostě přidej tužku“* · *„v Kenaz obrazech máš S1, 2, 3
+    a pak A–F … nevím proč, každopádně to je asi nějaká chyba“*.
+98. **Sváteční obrazy — ano** (2026-12-07, k návrhu začít Vánocemi a slunovratem, týden před a po, každému nejvýš jednou za rok): *„14. ok. super.“* · *„15. ok.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

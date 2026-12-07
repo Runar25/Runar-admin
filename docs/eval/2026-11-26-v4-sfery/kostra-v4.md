@@ -39,7 +39,7 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
 | runa dne | **destilát jedné sféry, ne obraz** — stejný druh věty jako myšlenka ✦: postřeh nebo otázka z **napětí sféry**, za kterou si člověk najde víc možností, dobrých i těžkých. Z hmoty v ní zůstane jen stopa; situaci ukáže až čtení (H66, H67, H77). 10–16 slov, třetí osoba, z knihovny bez modelu, člověku se neopakuje — psaná dopředu, aby ji šlo ověřit a islandsky napsat (H7, H67); nese, ze které sféry je, a vede do single téže sféry (H11, H68) | ✅ směr; tři věty pro Kenaz owner pochválil ([runa-dne.md](runa-dne.md) oddíl 11) |
 | single | emoce (volitelná) → tah → volba **sféry** (nebo nechá Rúnara) → obraz sféry → čtení → ✦ → Ask → uložit. Sféru volí člověk, obraz pod ní Rúnar (H13). **Z runy dne** se volba přeskočí: otevře se hned čtení její sféry, i když ji člověk už četl (H68) | 🔶 tok; sféra ≠ obraz ✅; vstup z runy dne ✅ |
 | volba sféry | jedna sféra na čtení, příště jiná; jméno sféry má zaujmout, aby člověk chtěl zkusit i další; u runy je vidět, co už otevřel (H10, H12); podobu jména ve výběru rozhodne test T8 (H37) | ✅ směr |
-| Ask | Standard 1, Premium 2 Asky na čtení (H10); otázka „co hledáš“ patří do Asku, ne do čtení (H19); otázky k sebepoznání se zkusí třemi cestami a vybere se podle testu (H16) | ✅ |
+| Ask | Standard 1, Premium 2 Asky na čtení (H10); otázka „co hledáš“ patří do Asku, ne do čtení (H19); otázky k sebepoznání se zkusí třemi cestami a vybere se podle testu (H16). Čtení neříká všechno: kdo chce otevřenou věc domyslet, má na to Ask (H95) | ✅ |
 | spready | až bude hotové single (H6, H26) | ✅ odloženo |
 | Kolekce run | sféry jako hlubší vrstva u runy — napřed ukázka, pak rozhodnutí (H9) | ✅ směr |
 
@@ -78,10 +78,10 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
   až se do takového prostředí dostanou síly runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Pochválené obrazy:
   [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json). **Lidská situace (archetyp situace) není obraz** (H75, H79, H82; katalog [knihovna/lidske-situace.md](knihovna/lidske-situace.md)): jak lidé reagují (dva mlčky na lavičce, každý čeká na druhého) se neskládá z vrstev a větu 1 nenahradí; v jiné podobě může najít místo ve čtení (🔶 věty 2 a 3, přes `situace` sféry). Má v sobě víc možností, dobrých i těžkých. Runy popisujeme dnešním životem: příroda islandská, situace dnešní, bez techniky (D 2026-12-02 (5)).
 - **Obraz** je jednotka knihovny pod sférou: Rúnar vybírá ten, který člověk ještě nečetl, model ho jen upraví (H17); když člověk přečte všechny
-  obrazy sféry, jede se znovu od začátku (H62). Obrazy knihovny se skoro všechny předělají podle systému (H49).
+  obrazy sféry, jede se znovu od začátku (H62). Týž začátek obrazu smí mít i jiná runa: věty 2–4 pak ukážou týž děj odjinud (H96). Začít se dá se 2–3 sférami a přidávat (H95). Obrazy knihovny se skoro všechny předělají podle systému (H49).
 - **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
   ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější
-  obrazy na sféru jako základ (H51); hmota z **pěti domén** — Land (krajina), Craft (řemeslo), Hearth (dům a oheň), Wayfaring (cesta), Body (tělo) — ne jen Land a Craft; moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38); žádný údaj, jak dlouho to trvá — model ho vezme jako téma (H76);
+  obrazy na sféru jako základ (H51); hmota z **pěti domén** — Land (krajina), Craft (řemeslo), Hearth (dům a oheň), Wayfaring (cesta), Body (tělo) — ne jen Land a Craft; moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38), **svátek** smí: jen týden před ním a po něm a každému nejvýš jednou za rok (H98); žádný údaj, jak dlouho to trvá — model ho vezme jako téma (H76);
   počet jen tehdy, když nese runu, a fyzika musí sedět (H92, zkoušky [system-obrazu.md](system-obrazu.md) oddíl 9); **nejvýš 16 slov**, kolem 10 orientačně — delší je příběh, který model převypráví; kratší projde, když splní kritéria tvorby (D 2026-12-05 (12), (13)).
 - **Co model s obrazem udělá:** obraz vždy dá do věty 1, často doslova, a přidá 5–7 vlastních slov (okolí, detail, co chce úhel); když
   obraz nemá, na co úhel nebo věta 3 ukáže, model to vymyslí. Proto se u každého obrazu napřed zapíše odhad (system-obrazu.md oddíl 8, H64).
@@ -95,7 +95,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
 
 | runa | vrstvy a sféry | obrazy | stav |
 |---|---|---|---|
-| Kenaz | 3 sféry (Odhalení, Tvoření, Péče o oheň), starší model bez vrstev; sféry A–H ze skládačky v testu (D 2026-12-04 (2), (3)) | 3 sféry + 3 atmosférické v produkci v2 (P22, D 2026-12-02 (6)–(8)) | ✅ test na produkci |
+| Kenaz | **jedna řada sfér** (H97): S1 odhalení · S2 tvoření · S3 péče o oheň · S4 co volá o pozornost · S5 pravá velikost věcí · S6 oheň svolá lidi · S7 předané světlo · S8 kousek po kousku (bez obrazu). Dřívější písmena A–H: převod v [kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) oddíl 3 | plán vět má 9 obrazů a drží se **obrazu**, ne sféry; nový obraz se přidává vedle starého (D 2026-12-07 (2)) | ✅ test na produkci |
 | Hagalaz | 6 vrstev, 3 sféry | 3 — ukázka systému (vlna na pláži, pobřeží po bouři, sesuv na výstupu); citová váha u vlny malá | 🔶 čeká na ownera |
 | Isa, Raidho, Gebo | vrstvy a sféry | žádné — 12 obrazů owner odmítl 2026-12-03 (`knihovna/stare/`) | 🔶 |
 
@@ -143,7 +143,7 @@ Měřítka čtení 4M1–4M7: [kostra-v4-historie.md](kostra-v4-historie.md) odd
 Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše řádek v oddílech 1–7 a tady ho smaže. Uzavřeno 2026-12-03: 1, 6, 7,
 19, 20, 25, 26, 27, 30–36 (vyřešeno systémem obrazu a dramaturgií — oddíly 4–6), 38 (popisy run = výchozí zdroj, ne jediný — oddíl 4, H61),
 39 (po přečtení všech obrazů sféry od začátku — oddíl 4, H62). Uzavřeno 2026-12-05: 29 (Hagalaz — útěcha ne, „co zůstane“ z popisu runy ano — jádro 4J5, D 2026-12-05 (10) T3), 10 (myšlenka ✦ — 2026-12-03 „ve V4 se neřeší“,
-od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne = destilát sféry — oddíl 2, H67). Uzavřeno 2026-12-06: 43 (tichý předpoklad jako pole sféry — nezavádí se, práci dělá napětí sféry; rozbor je v archivu).
+od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne = destilát sféry — oddíl 2, H67). Uzavřeno 2026-12-07: 44 (sváteční obrazy — ano, oddíl 4, H98). Uzavřeno 2026-12-06: 43 (tichý předpoklad jako pole sféry — nezavádí se, práci dělá napětí sféry; rozbor je v archivu).
 | # | otevřené | odkud |
 |---|---|---|
 | 2 | patří „Lonely“ mezi emoce? | lab 2026-11-27 |
@@ -160,7 +160,8 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
 | 40 | **Ask ve V4:** co dát modelu, aby přidal, co čtení neřeklo — dnes 32 ze 46 vět odpovědi opakuje čtení (měření CODE-tune, jeden soudce, n 12); v produkci se nemění. Nápad k testu: Ask sáhne po tom, co čtení neukázalo — druhé pokračování obrazu nebo druhá strana lidské situace (Gemini 2026-12-06, lab) | D 2026-12-05 (7), BACKLOG 9ae64c17 |
-| 44 | **Sváteční obrazy** (owner 2026-12-07, *„dává tohle nějak smysl?“*): obraz svátku jen kolem něj, u víc run, a každému člověku nejvýš jednou za rok. Lab: ano — sezóna dnes umí jen „zimu“ (říjen–únor), takže Štědrý den může padnout i v únoru. Svátky a runy k nim už vede `RUNAR_MYTOLOGIE.md` | hlášení 6fdc986d, H94 |
+| 45 | **Co chybí myšlence „učit dívat se jinak“** (H91): kritika labu má sedm bodů — seznam pohledů a jejich rub, návrat téhož pohledu, místo pro odpověď člověka, definice runy, těžké chvíle, jak poznat, že to funguje | [kruh-rozbor.md](kruh-rozbor.md) oddíl 17 |
+| 46 | **Obrazy pro slunovrat a Vánoce u dalších run** (Jera, Gebo, Othila) — tři návrhy; okno a strop jsou hotové | [system-obrazu.md](system-obrazu.md) oddíl 10 |
 | 41 | **Měřítka 4M1–4M6 dnes nespouští žádný stroj** — jen tabulka v historii (4M7 má od 2026-12-06 bránu v `verify_obrazy_navrh.js`). Podle D 2026-12-05 (9) buď brána, nebo pryč: 4M5 opisování mezi variantami a 4M6 islandština jako brána při commitu knihovny, soudci 4M1–4M4 při změně varianty | CODE-tune 2026-12-05, D 2026-12-05 (9) |
 | 42 | **Audit zákazů** (Runar-read): owner rozhodl T2, T3, T5, T9 (jádro 4J2, 4J3, 4J5, 4J11) a T4 jako směr (4J8); zbývá: 4J4, 4J9 a 4M stojí na Gemini, neměřeno; „oblíbená slova do obrazu nepsat“ (system-obrazu 8.4) neměřené; jádro a měřítka nemají v rejstříku typ a původ; T11 — projít všechny slovní zákazy, jestli vadu neřeší vstup | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
 

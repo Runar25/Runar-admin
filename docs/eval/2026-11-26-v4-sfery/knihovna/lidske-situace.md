@@ -13,20 +13,20 @@ schválil princip a situace se značkou „owner“.
 - **Patří pod jednu sféru**, kde určí, na jaký lidský detail míří věty 2 a 3. Stejnou situaci smí mít i jiná runa, když se na ni dívá jinak.
 - Je to zadání pro nás, ne text pro model.
 
-## 2. Kenaz — ke každé sféře jedna (tady se zkouší, H80)
+## 2. Kenaz — ke každé sféře aspoň jedna (tady se zkouší, H80)
 | sféra | situace | těžká strana | dobrá strana | odkud |
 |---|---|---|---|---|
-| A | něco volá o pozornost a on ještě dodělává jiné (**otevřený cyklus**, owner 2026-12-07); dřív: nese drobnost dál a říká si, že to ještě vydrží | drobnost začne řídit celou cestu | opravdu to vydrží a dojde | owner |
-| B | nechává dopis neotevřený a v hlavě mu roste | strach je větší než to, co v dopisu je | otevře ho a je to málo | lab („ve tmě to nemělo tvar“) |
-| C | svítí na jednu věc tak zblízka, že nevidí, co je kolem | rozebírá, až přestane prožívat | soustředí se a jednu věc dokončí | GPT „příliš mnoho světla“ |
-| D | uvidí na někom blízkém něco, co už nejde nevidět | nejde to vrátit | zná ho pravdivěji | GPT |
-| E | drží se plánu, i když mu věc v rukou říká něco jiného | zlomí ji | nechá se vést a vyjde něco, co by nevymyslel | GPT, lab |
-| G | každý čeká, že pro dřevo vstane někdo jiný; kdo vstane, přijde o své místo | oheň zhasne všem | někdo se zvedne | owner |
-| H | nechává si, co umí, aby o to nepřišel | druhý zůstane ve tmě | předá to a nic mu neubude | lab |
 | S1 | dojde mu, co měl celou dobu před sebou | raději by to neviděl | věci začnou dávat smysl | GPT |
+| S1 | uvidí na někom blízkém něco, co už nejde nevidět | nejde to vrátit | zná ho pravdivěji | GPT |
 | S2 | ví, co je rozbité, a oprava pořád čeká | zvykne si na rozbité | začne spravovat | lab |
-| S3, F | zapálí deset ohňů a žádný neuživí | všechny zhasnou | vybere si jeden | Gemini |
-Sféry A–H: [kenaz-skladacka.md](../../2026-12-01-kenaz-sfery/kenaz-skladacka.md) · S1–S3: [kenaz-rozbor.md](../../2026-12-01-kenaz-sfery/kenaz-rozbor.md) oddíl 4.
+| S2 | drží se plánu, i když mu věc v rukou říká něco jiného | zlomí ji | nechá se vést a vyjde něco, co by nevymyslel | GPT, lab |
+| S3 | zapálí deset ohňů a žádný neuživí | všechny zhasnou | vybere si jeden | Gemini |
+| S4 | něco volá o pozornost a on ještě dodělává jiné (**otevřený cyklus**, owner 2026-12-07); dřív: nese drobnost dál a říká si, že to ještě vydrží | drobnost začne řídit celou cestu | opravdu to vydrží a dojde | owner |
+| S5 | nechává dopis neotevřený a v hlavě mu roste | strach je větší než to, co v dopisu je | otevře ho a je to málo | lab („ve tmě to nemělo tvar“) |
+| S6 | každý čeká, že pro dřevo vstane někdo jiný; kdo vstane, přijde o své místo | oheň zhasne všem | někdo se zvedne | owner |
+| S7 | nechává si, co umí, aby o to nepřišel | druhý zůstane ve tmě | předá to a nic mu neubude | lab |
+| S8 | svítí na jednu věc tak zblízka, že nevidí, co je kolem | rozebírá, až přestane prožívat | soustředí se a jednu věc dokončí | GPT „příliš mnoho světla“ |
+Jména sfér a převod starších písmen: [kenaz-skladacka.md](../../2026-12-01-kenaz-sfery/kenaz-skladacka.md) oddíl 3.
 
 ## 3. Ostatní runy — zásoba, sféry ještě nejsou
 | runa | situace | opora v popisu runy | odkud |

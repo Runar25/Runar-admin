@@ -148,7 +148,7 @@ V ukázkách vracela ✦ světlo a pochodeň ještě věta *„grown from what K
 **Oheň bez ztráty místa (owner, fa8567cd):** kdyby nikdo o místo nepřišel, vyšlo by z toho *„udělat něco, co mě nic nestojí a udělá to ostatním radost“*. Nepopírá to cenu z oddílu 6 — je to **třetí
 pokračování** téhož začátku s jiným sdělením. Návrh: *Whoever sits nearest the wood reaches back without getting up, and the fire catches again.*
 
-**Návrhy obrazů pro A, E a H** (owner neschválil; v appce nejsou). U každého pokračování něco získá a něco ztratí, žádné není „správné“:
+**Obrazy pro A, E a H** — od v5.47 v appce vedle starších (oddíl 9). U každého pokračování něco získá a něco ztratí, žádné není „správné“:
 | sféra | začátek | pokračování I | pokračování II | odkud |
 |---|---|---|---|---|
 | A — co volá o pozornost | *The kettle whistles on the stove, but the work in hand is almost done.* (14) | *The last stitch goes in, and by then the kettle has boiled dry.* | *The work is set down, the kettle comes off the heat, and the thread is hard to find again.* | owner (konvice, *„tohle je tady dobré“*); vrstva L2 Znamení |
@@ -169,3 +169,12 @@ Tužka patří Kenazu (Gemini ji dal Berkaně a Uruzu): čára, která není vid
 
 **Další sféry a runy:** žhavé pod popelem (S3, bez počtu: *žhavé*, ne *jeden uhlík*) · dřevo pod zatahující se oblohou → Ingwaz (owner *„to je mnohem lepší“*), zkráceno z 20 na 15 slov: *Some of the split wood is
 under the roof; the sky darkens over the rest.* · výhonek v těžké hlíně → Berkana (*„dobrý“*). Isa, Uruz a Ehwaz od Gemini owner označil za slabé.
+
+## 9. v5.47: obrazy přibyly, nic se neodebralo (2026-12-07)
+Owner: *„žádný místo. písek v botě chci. prostě ho přidej“*, *„není důvod odstraňovat lžíci. prostě přidej tužku“*. Značení sfér je od teď jedno, S1–S8 (převod v [kenaz-skladacka.md](kenaz-skladacka.md) oddíl 3).
+- **Přidáno:** konvice (S4), tužka (S2), svíčka s otevřeným začátkem (S7), třetí pokračování ohně bez ztráty místa (S6). Zdroje vět: `SFERY_VETY` v `v2/runar-character.js`.
+- **Plán vět drží obraz, ne sféra** — písek a konvice jsou táž sféra, ale každý má své pokračování. ✦ *Later is also a decision.* přešla ke konvici, kde je odkládání opravdu vidět; písek má *What is only put up with ends
+  up in charge.*
+- **Obě svíčky jen kolem Vánoc** a nejvýš jednou za rok (system-obrazu.md oddíl 10).
+- **Islandsky:** obrazy S1 a S2 ze skládačky teď dostávají úhel, konec a ✦ své sféry jako ostatní obrazy S1 a S2; dřív jely bez řízení. Plán vět je dál jen anglicky.
+- **Co sledovat v appce:** jestli konvice a tužka neprozradí pokračování ve větě 1; jestli se u ohně střídají tři konce; jestli věta 2 u tužky neskončí jako poučka o správné míře.
