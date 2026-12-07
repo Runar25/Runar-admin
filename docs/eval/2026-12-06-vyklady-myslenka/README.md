@@ -5,7 +5,7 @@ Závěry výkladů vlastní `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md
 Odchod ✦ z výkladů je zapsaný v RUNAR_DECISIONS.md 2026-12-03 (2).
 
 **Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
-**Stav:** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (6)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.
+**Stav (nejnovější je oddíl 8 — Kompas EN podle významu, v5.48 na zkoušku):** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (6)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.
 
 ## Odkud to jde
 - Owner 2026-12-06 nad prvními čteními s novými závěry (Kříž efdab89b, Yggdrasil f805890a, Norny 71742903): *„čtení zní dobře. hezký příběh
@@ -201,4 +201,31 @@ Významy run v ukázce jsou z Kolekce (`UI_TEXT.coll_rune`): Ehwaz souhra, Berka
 **Zdroje:** reflecta.cards/en/learn/runes/five-rune-cross-spread · taroastral.com/en/runes/rune-cross · thalira.com (runes-techniques, rune-casting-divination-guide) · pagangrimoire.com/rune-reading-for-beginners ·
 mysticryst.com (rune-casting-methods-10-different-spreads) · holisticshop.co.uk/articles/guide-runes · grimoire-3sj.pages.dev/guides/rune-casting-tutorial; ke skládání celku: marykgreer.com 2011-09-16, biddytarot.com,
 pagangrimoire.com (Celtic Cross).
-**Stav oddílu:** čeká na ownera — zní takhle kříž, jaký chce; a jestli místa nad a pod změnit na oporu a překážku.
+**Stav oddílu:** owner 2026-12-07: ukázka *„je to lepší než náš příběh, který je dlouhý a nic neřekne“*; změna míst nad a pod *„ano“* → oddíl 8.
+
+## 8. Kompas podle významu — zadání a zkouška (2026-12-07, v5.48)
+**Co se změnilo (EN):** pryč obraz, klíčová slova, „one continuous weave“, zákaz jmenovat runy a oblast „through image“. Místo nich ke každé runě zdroj významu pro její místo
+(`KRIZ_VYZNAM` ve `v2/runar-character.js`: co runa přináší · jak umí stát v cestě), pořadí střed → za → opora proti překážce → kam míří, poslední věta = co říká pět run dohromady,
+✦ = otevřená otázka o krok dál. Nejvýš 130 slov. **IS:** jen nová místa (Stuðningur, Hindrun), styl zatím s obrazem; převede se, až owner schválí EN.
+
+**Zkouška:** píší podagenti, ne model z appky.
+- **Kolo 1 (3 texty):** sdělení mají, ale 3/3 stejnou kostru (*What helps is X, … Against it stands Y, … If nothing changes*) a runu jako jméno s definicí. → přidáno *„a rune enters by what it
+  does to the centre, not as a name followed by its definition“*.
+- **Kolo 2 (2 texty):** runy něco dělají; zůstalo *If nothing changes* (5/5 z obou kol, v zadání stálo 3×) → popisky přepsané. Tahle poslední úprava už zkoušená není.
+
+Kolo 2, runy z čtení d655f577 (střed Ehwaz · za Berkana · nad Algiz · pod Eihwaz · před Nauthiz):
+> At the heart of this is Ehwaz, the bond of two who go well together only as long as each responds to the other. It began with Berkana, as a small thing that needed only space to grow. Space was
+> enough then, but a grown bond also needs a reply. Algiz guards that exchange, awake to what belongs between the two and what does not. Eihwaz pulls against it, setting their strength to push at
+> something that will not give way and can only be passed by another route. Watchfulness can see the thing for what it is, but it cannot make it move. If nothing changes, the bond runs short, and
+> Nauthiz shows which part of it was necessary and which was only wished for. Strength spent on what will not move is taken from the reply two owe each other.
+> ✦ What counts as an answer when nothing is said aloud?
+
+Kolo 2, los (střed Laguz · za Gebo · nad Berkana · pod Uruz · před Wunjo):
+> Laguz is a feeling that understands something early, before it can be put into words. It grew out of Gebo, out of giving and receiving with no tally kept. Where nobody counts, nothing has to be
+> explained, but a feeling without words soon meets the wish for an explanation. Berkana gives that feeling space while it is still small, and lets it gain shape slowly. Uruz crowds it, spending good
+> strength on showing that it is strong. The slow growth cannot win that contest, it can only carry on wherever the proving stops. If nothing changes, this leans toward Wunjo, a lightness that does not
+> wait for everything to be settled. What is still finding its words can be lived with long before it can be defended.
+> ✦ Whose understanding would matter most, if only one person's could?
+
+**Na co se dívat v appce:** jestli model neopisuje zdroj významu doslova (pak by táž runa na témž místě zněla pokaždé stejně) · jestli se nevrací kostra z kola 1 · jestli poslední věta říká víc než jednotlivé runy ·
+jestli text bez obrazu není suchý.

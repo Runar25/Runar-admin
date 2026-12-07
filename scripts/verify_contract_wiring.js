@@ -111,16 +111,20 @@ const BUILDERS = ['single', 'norns', 'kriz', 'horseshoe', 'yggdrasil'];
 // v4.4 (2026-08-22): cocka se vratila (krok 4) -> lens zpet mezi povinne u single.
 // 2026-09-25 (KUKY: „životní runa bude jen na vyžádání v ASK, jinak do čtení zasahovat nebude“): čočka je ZAKÁZANÁ všude —
 // kontrakt se obrátil z „lens povinně“ na „lens nikde“ (_lifeLens vrací null).
-const REQUIRED  = b => b === 'single' ? ['coldread', 'domain', 'register'] : Object.keys(PARTS).filter(k => k !== 'lens');
-const FORBIDDEN = b => b === 'single' ? ['priority', 'lens'] : ['lens'];
+// 2026-12-07 (Kompas EN podle významu, RP_KRIZ.en.vyznam): oblast nese vlastní věta „The matter is:“ a obraz v něm být NESMÍ — „through image“ a „one natural image“
+// by odporovaly „No scene“. IS Kompas má dál plný kontrakt i obraz.
+const BEZ_OBRAZU = (b, L) => b === 'kriz' && L === 'en';
+const REQUIRED  = (b, L) => BEZ_OBRAZU(b, L) ? ['coldread', 'register'] : b === 'single' ? ['coldread', 'domain', 'register'] : Object.keys(PARTS).filter(k => k !== 'lens');
+const FORBIDDEN = (b, L) => BEZ_OBRAZU(b, L) ? ['domain', 'priority', 'lens'] : b === 'single' ? ['priority', 'lens'] : ['lens'];
 let fail = 0;
 
 for (const L of ['en', 'is']) {
   for (const b of BUILDERS) {
     const txt = O[b + '_' + L] || '';
-    const missing = REQUIRED(b).filter(k => !has(txt, k));
+    const missing = REQUIRED(b, L).filter(k => !has(txt, k));
+    if (BEZ_OBRAZU(b, L) && !txt.includes('The matter is: ')) missing.push('oblast (The matter is:)');
     if (missing.length) { fail++; console.log('FAIL  ' + b + '_' + L + '  missing: ' + missing.join(', ')); }
-    const navic = FORBIDDEN(b).filter(k => has(txt, k));
+    const navic = FORBIDDEN(b, L).filter(k => has(txt, k));
     if (navic.length) { fail++; console.log('FAIL  ' + b + '_' + L + '  kostra prolomena — ledova brana v promptu: ' + navic.join(', ')); }
     if (!missing.length && !navic.length) console.log('OK    ' + b + '_' + L + (b === 'single' ? '  kostra: coldread + ledove brany NEJSOU, cocka nikde' : '  domain+register+priority+coldread, cocka nikde'));
     const dup = Object.keys(PARTS).filter(k => times(txt, k) > 1);
@@ -165,7 +169,9 @@ if (!DESCRIBE_MARK.en || !DESCRIBE_MARK.is) {
   const HDR = { en: 'THE IMAGE', is: 'MYNDIN' };
   for (const L of ['en', 'is']) {
     const chybi = ['single', 'norns', 'kriz', 'horseshoe', 'yggdrasil']
+      .filter(b => !BEZ_OBRAZU(b, L))
       .filter(b => { const t = O[b + '_' + L] || ''; return !(t.includes(IMG[L]) && t.includes(HDR[L])); });
+    if (BEZ_OBRAZU('kriz', L) && (O['kriz_' + L] || '').includes(HDR[L])) { fail++; console.log('FAIL  kriz_' + L + '  Kompas podle významu obraz-blok nemá mít'); }
     if (chybi.length) { fail++; console.log('FAIL  obraz-blok chybi ve zprave: ' + chybi.map(b => b + '_' + L).join(', ')); }
     if ((O['system_' + L] || '').includes(IMG[L])) {
       fail++; console.log('FAIL  system_' + L + '  pravidla obrazu se vratila do systemu (M1 presun)');

@@ -187,7 +187,10 @@ const VYJIMKY = {
   thread: { cesty: ['single', 'ask', 'liferune'], proc: 'Vztahova vazba pozic je z podstaty jen pro spready (v4.9, 2026-08-23).' },
   priority: { cesty: ['single', 'ask', 'liferune'], proc: 'Táž příčina jako u `domain`. Ověřeno 2026-08-18.' },
 };
-const zvlast = (klic, cesta) => !!(VYJIMKY[klic] && VYJIMKY[klic].cesty.indexOf(cesta) !== -1);
+// 2026-12-07: výjimka jen pro jeden jazyk — Kompas EN jede podle významu (RP_KRIZ.en.vyznam, _krizVyznam): bez obrazu, klíčových slov (místo nich KRIZ_VYZNAM),
+// vazby a oblasti „through image“. IS má dál obraz, takže pro něj tytéž páky dojít MUSÍ. Až přejde i IS, přesunout do VYJIMKY výš.
+const VYJIMKY_JAZYK = { 'kriz:en': ['image', 'keywords', 'thread', 'domain', 'priority'] };
+const zvlast = (klic, cesta, jaz) => !!(VYJIMKY[klic] && VYJIMKY[klic].cesty.indexOf(cesta) !== -1) || (VYJIMKY_JAZYK[cesta + ':' + jaz] || []).indexOf(klic) !== -1;
 
 const nalezy = [];
 for (const lang of ['en', 'is']) {
@@ -204,9 +207,9 @@ for (const lang of ['en', 'is']) {
       const enAdresa = (p.klic === 'address' && lang === 'en');   // ÁVARP je z principu jen IS
       let znak = hod === null ? '  -  ' : (hod ? ' ano ' : ' NE  ');
       if (enAdresa) znak = '  ·  ';
-      else if (hod === false && zvlast(p.klic, jmeno)) znak = ' (ne)';
+      else if (hod === false && zvlast(p.klic, jmeno, lang)) znak = ' (ne)';
       else if (hod === false) nalezy.push(lang + ' · ' + jmeno + ' · ' + p.klic + ' (' + p.co + ') nedochází a není to zapsaná výjimka');
-      if (hod === true && zvlast(p.klic, jmeno)) nalezy.push(lang + ' · ' + jmeno + ' · ' + p.klic + ' NAOPAK dochází, ačkoli mapa říká, že nemá');
+      if (hod === true && zvlast(p.klic, jmeno, lang)) nalezy.push(lang + ' · ' + jmeno + ' · ' + p.klic + ' NAOPAK dochází, ačkoli mapa říká, že nemá');
       bunky.push(znak.padEnd(10));
     }
     console.log('  ' + p.klic.padEnd(sirka) + bunky.join(''));

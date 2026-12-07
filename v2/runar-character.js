@@ -2163,6 +2163,7 @@ function _thoughtLine(lng, rune, sfera) {
 var _THOUGHT_SOURCE = { SINGLE: 0, KRIZ: 0, NORNS: 2, HORSESHOE: 6, YGGDRASIL: 3 };
 // IS psáno islandsky: Greynir 0 nálezů; korpus „kjarninn í“ 3566 · „í lestrinum“ 308 · „tekur með sér“ 1081 · „í þessum lestri“ 18 ·
 // „einfaldan sannleika“ 15 · „hvernig hlutirnir eru“ 1128 · „enginn hlutur“ 117 · „úr lestrinum“ 47.
+function THOUGHT_LINE_KRIZ_EN(jm) { return THOUGHT_MARK.en + ', one more line set apart — a single open question of at most ' + THOUGHT_MAX_SLOV + ' words for the seeker to carry away. It goes one step past what this reading said about ' + jm + ' and repeats none of it: no picture, no scene and no object from the reading, no rune named. No advice about their life, no claim about what they feel or know.'; }
 var THOUGHT_LINE_VYKLAD = {
   en: function (jm) { return THOUGHT_MARK.en + ', one more line set apart — a single sentence of at most ' + THOUGHT_MAX_SLOV + ' words: the point of this whole reading, the one thing the seeker takes away. It carries what ' + jm + ' is in this reading. Say it as a plain truth about how things are: no picture, no scene and no object from the reading, and name no rune. Not a question, no advice about their life, no claim about what they feel or know, no comfort.'; },
   is: function (jm) { return THOUGHT_MARK.is + '. Línan er ein setning, í mesta lagi ' + THOUGHT_MAX_SLOV + ' orð. Hún stendur sér á parti. Hún er kjarninn í lestrinum, það sem leitandinn tekur með sér. Hún ber það sem ' + jm + ' er í þessum lestri. Segðu það sem einfaldan sannleika um það hvernig hlutirnir eru. Engin mynd, ekkert atvik og enginn hlutur úr lestrinum. Nefndu enga rún. Engin spurning, engin ráð um líf leitandans, engin fullyrðing um hvað hann finnur eða veit og engin huggun.'; },
@@ -2172,6 +2173,8 @@ function _thoughtRuny(kind, runes, lng) {
   if (!Object.prototype.hasOwnProperty.call(_THOUGHT_SOURCE, kind)) return '';
   var r = (runes || [])[_THOUGHT_SOURCE[kind]];
   if (!r) return '';
+  // 2026-12-07: Kompas podle významu končí jedním sdělením celku — ✦ „pointa celého čtení“ by ho jen zopakovala, proto otázka o krok dál (jako v ukázce, kterou owner přijal).
+  if (kind === 'KRIZ' && lng !== 'is') return THOUGHT_LINE_KRIZ_EN(r.n === 'Blank' ? 'the Blank rune' : r.n);
   if (kind !== 'SINGLE') { var L = lng === 'is' ? 'is' : 'en'; return THOUGHT_LINE_VYKLAD[L](L === 'is' ? rnPrompt(r, L) : (r.n === 'Blank' ? 'the Blank rune' : r.n)); }
   return _thoughtLine(lng, r, _vetyMysl(r, lng) || _sfera(r));   // sféra obrazu jen u single (P22); plán vět s vlastní myšlenkou (2026-12-06)
 }
@@ -2713,11 +2716,45 @@ function buildReadingPrompt(u, drawn, lang, corrections) { return buildReadingPr
 //   center(0) verdandi | above(1) skuld | below(2) urd
 //   behind(3) urd      | ahead(4) skuld
 
+// Kompas podle významu (2026-12-07, owner: „jsou to jeden obraz za druhým. jen obrazy … zjisti mi, jak má cross výklad run vypadat … co má říct“, k ukázce
+// „je to lepší než náš příběh, který je dlouhý a nic neřekne“): kříž = co runa znamená na svém místě, osa času, opora proti překážce
+// a jedno sdělení celku. Rešerše docs/eval/2026-12-06-vyklady-myslenka/README.md oddíl 7. Zatím jen EN (zkouška v appce), IS dál s obrazem.
+// Data: [co runa přináší, jak umí stát v cestě]. Místo klíčových slov, protože z věcných slov (yew, birch) model stavěl kulisy: slovo ve výkladu 99/270, když je
+// runa tažená, a 39/1211, když není (tamtéž oddíl 5). Druhá strana je potřeba, protože na místě překážky stojí i dobré runy. Zdroj významu = ownerovy
+// popisy (RUNAR_POPISY_RUN.md) a protříděné situace (docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md); psáno tak, aby nevadilo ani doslova.
+var KRIZ_VYZNAM = {
+  Fehu: ['value that lives only while it moves', 'holding on to what was gained until it loses its worth'],
+  Uruz: ['raw strength that shows when it is needed', 'strength used up on proving itself'],
+  Thurisaz: ['the pause between being struck and striking back', 'an answer given before looking at what is behind the blow'],
+  Ansuz: ['the word that names a thing clearly, and the listening that hears it', 'guessing instead of asking, or a word kept back until its moment has gone'],
+  Raidho: ['a way that is made by taking it, where each step changes the next', 'going on only because the going has already begun'],
+  Kenaz: ['seeing one thing clearly, close at hand', 'looking so closely at one thing that everything around it goes unseen'],
+  Gebo: ['an exchange in which no one keeps count', 'giving or taking that has quietly become a debt'],
+  Wunjo: ['ease that comes while things are still unfinished', 'joy put off until everything is in order'],
+  Hagalaz: ['a disruption no one asked for, after which things cannot go on as before', 'trying to stop what cannot be stopped, or looking for someone to blame'],
+  Nauthiz: ['a lack that separates what is needed from what is only wanted', 'pushing against what cannot be had now, until the pressure turns inward'],
+  Isa: ['a standstill in which one thing can be seen', 'forcing what is not ready to move'],
+  Jera: ['time doing its work on what was sown', 'checking again and again whether it has grown'],
+  Eihwaz: ['holding steady while the old no longer serves and the new has no shape yet', 'fighting an obstacle that can only be gone around'],
+  Perth: ['what is not known yet and is still getting ready', 'making up an answer so as not to be without one'],
+  Algiz: ['watchfulness that knows what to let in and what to keep out', 'a guard held so high that even help cannot get through'],
+  Sowilo: ['clarity in which things show as they are', 'certainty so bright that it stops seeing anyone else'],
+  Tiwaz: ['one direction chosen, and its price accepted', 'keeping every possibility open and taking none'],
+  Berkana: ['something small that grows when it is given room', 'care that meddles so much that nothing can grow on its own'],
+  Ehwaz: ['two who move well only while each answers the other', 'two pulling different ways, or a task handed over but never let go of'],
+  Mannaz: ['seeing oneself through other people', 'fitting in with everyone until one’s own wish is lost'],
+  Laguz: ['a feeling that knows before there are words for it', 'taking every feeling for the truth'],
+  Ingwaz: ['something complete that needs nothing more added', 'beginning something new so as not to close the old'],
+  Othila: ['what has been handed down, and the choice of what to keep', 'carrying other people’s expectations as if they were one’s own'],
+  Dagaz: ['a turn in how a thing is seen, after which it is not the same', 'waiting for a great change and missing the quiet one that has come'],
+  Blank: ['what has no name yet', 'filling the gap before it can show what it is'],
+};
+
 var RP_KRIZ = {
   is: {
     seeker:'Leitandi', lifeRune:'Lífsrún', area:'Svið', seeking:'Leitin', seekJoin:' og ', question:'Spurning',
     // 2026-10-31: osy islandsky a jako EN (dřív klíče „verdandi/skuld/urd“, u runy 3 „urd“ × EN „hidden“) — v5.21
-    positions:['RÚNIN 1 (Miðja / Kjarni — nútíð):','RÚNIN 2 (Ofan / Þrá — framtíð):','RÚNIN 3 (Undir / Rót — dulið):','RÚNIN 4 (Að baki / Fortíð — fortíð):','RÚNIN 5 (Framar / Stefna — framtíð):'],
+    positions:['RÚNIN 1 (Miðja / Kjarni — nútíð):','RÚNIN 2 (Ofan / Stuðningur — það sem styður):','RÚNIN 3 (Undir / Hindrun — það sem stendur í vegi):','RÚNIN 4 (Að baki / Fortíð — fortíð):','RÚNIN 5 (Framar / Stefna — framtíð):'],
     intro:'Leitandinn dregur fimm rúnir — Áttavitinn.',
     // 2026-12-05 (owner „1. ano, napřed kříž“, DECISIONS 2026-12-05 (14)): osobitý závěr Kříže = integrace — co střed drží pohromadě. Do té doby
     // sdílený s Podkovou a Yggdrasilem („hvað er orðið sýnilegt…“). Znění CODE-read (docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md oddíl 4).
@@ -2731,7 +2768,9 @@ var RP_KRIZ = {
       // 2026-09-27: „bærðu þær í röddinn“ — röddinn neexistuje, bærðu = pohni (správně berðu … röddinni); „flettu út“ → „farðu þaðan
       // út á við“ (EN „spiral outward“); pozice 3–5 celými větami (dřív štítek + fragment, E001).
       'Byrjaðu í miðjunni og farðu þaðan út á við. Nefndu ekki staðsetningarnar en láttu þær móta frásögnina.',
-      'Þriðja rúnin (Undir) sýnir það sem liggur í undirmeðvitundinni eða er dulið.',
+      // 2026-12-07: opora × překážka místo touhy a podvědomí (owner „2. ano“); „undirmeðvitund“ navíc odporovalo zákazu studeného čtení. Greynir 0, „stendur í vegi“ 1368×.
+      'Önnur rúnin (Ofan) sýnir það sem styður miðjuna.',
+      'Þriðja rúnin (Undir) sýnir það sem stendur í vegi.',
       'Fjórða rúnin (Að baki) sýnir það sem enn verkar úr fortíðinni. Það er fortíð myndarinnar sjálfrar, aldrei uppfundnir atburðir eða fólk í lífi leitandans.',
       'Fimmta rúnin (Framar) er ekki spá. Hún sýnir hvert þetta stefnir ef ekkert breytist.',
       'Sérhver rún verður að setja mark sitt — láttu allar fimm móta lesturinn gegnum eðli sitt, aldrei aðeins eina eða tvær. Nefndu ekki rúnirnar með nafni; leitandinn sér þær þegar.',
@@ -2741,21 +2780,26 @@ var RP_KRIZ = {
   },
   en: {
     seeker:'Seeker', lifeRune:'Life rune', area:'Area', seeking:'Seeking', seekJoin:' & ', question:'Question',
-    positions:['RUNE 1 (Centre / Core — present):','RUNE 2 (Above / Aspiration — future):','RUNE 3 (Below / Root — hidden):','RUNE 4 (Behind / Past — past):','RUNE 5 (Ahead / Direction — future):'],
-    intro:'The seeker draws five runes — the Compass.',
+    vyznam: true,   // zadání podle významu (_krizVyznam), bez obrazu
+    positions:['RUNE 1 (Centre / Core — the heart of it):','RUNE 2 (Above / Support — what helps):','RUNE 3 (Below / Obstacle — what stands in the way):','RUNE 4 (Behind / Past — what led here):','RUNE 5 (Ahead / Direction — where it is heading):'],
+    intro:'The seeker draws five runes — the Compass. It tells no story. It shows what one matter is made of: its heart, what led to it, what helps, what stands in the way, and where it is heading.',
+    about:function(area){ return 'The matter is: ' + area + '. Name it plainly once, and let every part speak to it.'; },
     // 2026-12-05 (owner „1. ano, napřed kříž“, DECISIONS 2026-12-05 (14)): osobitý závěr Kříže (integration, RUNAR_SPREADY „Co má uživatel cítit na konci“).
-    landing:'THE LANDING — End on what the centre holds together: the one thing the four around it all press on. Say it in the words of the image. Not a question, no moral, no "this means", no comfort added, and no verdict on the seeker\'s life.',
+    landing:'THE LANDING — the last sentence is what the five say together: one plain truth that none of them says alone, and that would hold for anyone standing in such a place. Not a list of what was said, not a question, no advice, no comfort, and no verdict on the seeker\'s life.',
     langInstr:'',
     instructions:function(ctrName){ return [
-      'Read all five as one flowing passage — not five separate readings.',
-      'The centre rune (' + ctrName + ') is the heart — it colours everything.',
-      'Begin at the centre and spiral outward. Do not name the positions.',
-      'Rune 3 (Below): what lies in the subconscious or hidden.',
-      'Rune 4 (Behind): what still acts from the past — spoken in the image’s own past, never events or people invented into the seeker’s life.',
-      'Rune 5 (Ahead): not prophecy — where this energy leads if nothing changes.',
-      'Every rune must leave its mark — let all five shape the reading through their quality, never just one or two. Do not name the runes; the seeker already sees them.',
+      'Speak plainly about what the runes mean here. No scene, no landscape, no people doing things; a comparison may take a few words, never a sentence.',
+      // 2026-12-07: první zkouška (3 texty podagentů) měla 3/3 stejnou kostru „What helps is X, … Against it stands Y, … If nothing changes“ a runu jako jméno s definicí.
+      'The line in quotes under each rune is the source of its meaning on that place. Say it in your own words, and name each rune once.',
+      'After the centre, a rune enters by what it does to the centre, not as a name followed by its definition. The names of the places are for you, not for the text.',
+      'Begin with the centre: ' + ctrName + ', and what it is. Everything else is measured against it.',
+      'Then what led here, and what has changed between that and the centre.',
+      'Then the support against the obstacle: how the one answers the other, or fails to.',
+      // „if nothing changes“ stálo v zadání 3× a začínalo jím 5/5 zkušebních textů → popisky říkají „where it is heading“, podmínka jen tady a jinými slovy.
+      'Then where it is heading as things stand. A direction can still turn, so this is no prophecy.',
+      'Speak of the runes and of how such things are, never of events or people in the seeker’s life, and never of what to do.',
     ]; },
-    closing:function(name){ return _spoj('One paragraph. No breaks. No labels.', _namePlacement(name, 'en'), '6-7 sentences, complete and whole.'); },
+    closing:function(name){ return _spoj('One paragraph. No breaks. No labels.', _namePlacement(name, 'en'), '7-9 short sentences, at most 130 words.'); },
     json:'Output format — return ONLY this JSON array, one object per rune in the order listed above, nothing before or after: [{"rune": "(rune name)", "text": "(the part of the flowing reading for this rune)"}]. The text fields joined with a space must read as one seamless passage.',
   },
 };
@@ -2774,8 +2818,33 @@ function _spreadBlock(r, label, lang) {
   return label + '\n' + rnPrompt(r, lang) + ' — ' + _kwBrief(r, lang);
 }
 
+// Zadání Kompasu podle významu: žádný obraz, žádná vazba „one continuous weave“, oblast vlastní větou (_domainContext říká „through image, never as a stated
+// topic“ a _priorityContext „one natural image“ — obojí by tu odporovalo). Runy v pořadí, ve kterém se o nich mluví: střed, za, nad, pod, před — appka
+// páruje text k runě podle jména (_renderSegments), ne podle pořadí.
+function _krizVyznam(S, u, runes, lang, corrections) {
+  var bloky = [0, 3, 1, 2, 4].map(function (i) {
+    var r = runes[i], v = KRIZ_VYZNAM[r.n];
+    return S.positions[i] + '\n' + rnPrompt(r, lang) + ' — "' + v[i === 2 ? 1 : 0] + '"';
+  }).join('\n\n');
+  return [
+    _kus('PERSON', 'name', '—', _skutecneJmeno(u.name) ? S.seeker + ': ' + u.name : ''),
+    _kus('QUESTION-HEADER', 'question', '—', u.question ? S.question + ': ' + _questionSafe(u.question) : ''), '',
+    _kus('INTRO', 'fixed (spread)', '—', S.intro),
+    _kus('AREA', 'area', 'whole', u.area ? S.about(u.area) : ''), '',
+    _kus('RUNES-POSITIONS', 'rune draw (positions + meanings)', 'each rune its part', bloky), '',
+    _kus('NO-COLD-READING', 'fixed', 'whole', _noColdRead(lang, true)),
+    _kus('SEEKING', 'seeking', 'whole (register)', u.seeking ? _registerContext(u.seeking, lang) : ''),
+  ].concat(S.instructions(rnPrompt(runes[0], lang)).map(function (b) { return _kus('INSTRUCTION', 'fixed (spread) + centre rune', 'whole', b); })).concat([
+    _kus('LANDING', 'fixed (spread)', 'last', S.landing),
+    _kus('LENGTH+NAME', 'name + draw', 'whole', S.closing(u.name)) + _kus('CORRECTIONS', 'corrections', 'whole', getCorrPrompt(lang, corrections)),
+    _kus('ADDRESS', 'address (gender)', 'whole', _addressContext(lang, u)),
+    _kus('FORMAT', 'fixed', '—', S.json),
+  ]).filter(Boolean).join('\n');
+}
+
 function buildKrizPromptCross(u, runes, lang, corrections) {
   var S = RP_KRIZ[lang] || RP_KRIZ.en;
+  if (S.vyznam) return _krizVyznam(S, u, runes, lang, corrections);
   var rCtr = runes[0], rAbo = runes[1], rBel = runes[2], rBeh = runes[3], rAhe = runes[4];
   var ctx = [
     _kus('PERSON', 'name', '—', _skutecneJmeno(u.name) ? S.seeker + ': ' + u.name : ''),

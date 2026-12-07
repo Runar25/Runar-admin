@@ -71,7 +71,8 @@ for (const L of ['en', 'is']) {
   const jmR = (r) => L === 'is' ? S.rnPrompt(r, L) : r.n;
   for (const [jm, t, runy, i] of [['Kříž', k, pet, 0], ['Norny', n, tri, 2], ['Podkova', hs, sedm, 6], ['Yggdrasil', yg, devet, 3]]) {
     const ostatni = runy.filter((r, j) => j !== i && jmR(r) !== jmR(runy[i]));
-    ocek(L + ' ' + jm + ': myšlenka ✦ výkladu, zdroj pozice ' + (i + 1), t.indexOf(MARK[L]) === 0 && t.indexOf(VYKLAD[L]) !== -1 && t.indexOf(BEZ_OBRAZU[L]) !== -1
+    ocek(L + ' ' + jm + ': myšlenka ✦ výkladu, zdroj pozice ' + (i + 1), t.indexOf(MARK[L]) === 0 && t.indexOf(jm === 'Kříž' && L === 'en' ? 'one step past what this reading said about' : VYKLAD[L]) !== -1   // 2026-12-07: Kompas EN končí sdělením, ✦ = otázka o krok dál
+         && t.indexOf(BEZ_OBRAZU[L]) !== -1
          && t.indexOf(' ' + jmR(runy[i]) + ' ') !== -1 && !ostatni.some((r) => t.indexOf(' ' + jmR(r) + ' ') !== -1), t.slice(0, 80));
     ocek(L + ' ' + jm + ': bez odstavce z Kolekce', !runy.some((r) => t.indexOf(zdroj(r.n)) !== -1));
   }
