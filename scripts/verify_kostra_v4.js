@@ -12,6 +12,8 @@
 //   - řádek oddílů 1–7 bez 🔶/❓ (= platí) cituje aspoň jedno H typu rozhodnutí/směr a žádné H typu otázka/pochybnost/přemýšlení/
 //     příklad/hodnocení;
 //   - přebité H (pole prekonano) smí stát jen na řádku, který cituje i to, co ho přebilo;
+//   - od H91: bod typu rozhodnutí/pokyn/směr, který cituje ownerovu OTÁZKU, potřebuje pole otazka (na co se ptal a co dostal za odpověď) — 2026-12-07 lab
+//     opsal otázku „no a co?“ k jedné větě jako zkoušku všech obrazů;
 //   - KASKÁDA (owner 2026-12-03, H61: „historie roste a pozdější session ji číst nebude“): kostra je jediná verze, kterou se čte, proto
 //     musí být úplná — platný bod historie (rozhodnutí/směr) bez pole prekonano ani jednorazove, který kostra necituje = FAIL; a oddíly
 //     1–7 mají strop MAX_RADKU řádků, aby kostra nepřerostla v to, co se zase nečte (detail patří do dokumentu části);
@@ -40,6 +42,13 @@ function hVHistorii(hist) {
   return new Set((blok.match(/^(\d+)\. /gm) || []).map((x) => 'H' + parseInt(x, 10)));
 }
 
+const OTAZKY_OD = 91;   // starší body posouzené ručně
+function textBodu(hist, h) {
+  const i = hist.indexOf('## 2.'), j = hist.indexOf('## 3.', i), blok = i >= 0 ? hist.slice(i, j > i ? j : undefined) : '';
+  const m = blok.replace(/\r/g, '').split(/\n(?=\d+\. )/).find((x) => x.startsWith(h.slice(1) + '. '));
+  return m || '';
+}
+
 function zkontroluj(kostra, hist, rej) {
   const v = [];
   const K = DIR + 'kostra-v4.md', R = DIR + 'kostra-v4-zdroje.json';
@@ -52,6 +61,9 @@ function zkontroluj(kostra, hist, rej) {
     if (!TYPY.includes(z.typ)) v.push(R + ': ' + h + ' typ „' + z.typ + '“ — má být ' + TYPY.join(' | '));
     if (!String(z.overeno || '').trim()) v.push(R + ': ' + h + ' bez pole overeno — proti čemu byl zkontrolován?');
     for (const p of z.prekonano || []) if (p !== 'D' && !zdroje[p]) v.push(R + ': ' + h + ' přebito ' + p + ', ale ' + p + ' v rejstříku není');
+    // 2026-12-08 (owner: „byla to prostě moje otázka, na kterou jsem chtěl dostat odpověď“): otázka v citaci bodu, který má platit jako pravidlo, musí být vysvětlená
+    if (parseInt(h.slice(1), 10) >= OTAZKY_OD && PLATNE_TYPY.includes(z.typ) && /\*„[^“]*\?[^“]*“\*/.test(textBodu(hist, h)) && !String(z.otazka || '').trim())
+      v.push(R + ': ' + h + ' je „' + z.typ + '“, ale cituje ownerovu otázku — otázka není pravidlo. Dej ji do vlastního bodu typu otázka, nebo do pole otazka napiš, na co se ptal a jakou odpověď dostal');
     if ('jednorazove' in z && !String(z.jednorazove || '').trim()) v.push(R + ': ' + h + ' jednorazove bez popisu — co se tím udělalo?');
   }
   const i1 = kostra.indexOf('## 1.'), i8 = kostra.indexOf('## 8.');
@@ -145,6 +157,9 @@ function test() {
   utok('historie bez oddílu 2', dobra, '# h\n', rej);
   { const r = R(); r.zdroje.H5 = { typ: 'směr', overeno: 'x' }; utok('platný bod historie, který kostra necituje', dobra, hist.replace('4. d\n', '4. d\n5. e\n'), r); }
   { const r = R(); r.zdroje.H5 = { typ: 'směr', overeno: 'x', jednorazove: '' }; utok('jednorázový bez popisu', dobra.replace('(H1)', '(H1, H5)'), hist.replace('4. d\n', '4. d\n5. e\n'), r); }
+  { const r = R(); r.zdroje.H95 = { typ: 'směr', overeno: 'x' }; const k95 = dobra.replace('(H1)', '(H1, H95)');
+    utok('ownerova otázka jako pravidlo', k95, hist.replace('4. d\n', '4. d\n95. **X**: *„dřevo a sekera. no a co?“*\n'), r);
+    if (ZK(k95, hist.replace('4. d\n', '4. d\n95. **X**: *„počty do obrazu necpat“*\n'), r).length) sel.push('pokyn bez otázky neprošel'); }
   utok('kostra přerostla strop', dobra.replace('- platí (H1)\n', '- platí (H1)\n' + '- řádek\n'.repeat(130)), hist, rej);
   utok('dlouhá ownerova citace místo popisu', dobra.replace('- platí (H1)', '- platí (H1): owner „tohle je jako kostra, která nás má provázet celým systémem, já chtěl robustní návrh“'), hist, rej);
   // mapa: nový dokument, rozhovor a lab bez zařazení, mrtvý odkaz, chybějící oddíl — musí padnout; data testů a lab bez V4 projdou

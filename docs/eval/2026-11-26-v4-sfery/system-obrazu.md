@@ -187,27 +187,23 @@ Owner 2026-12-03: model obraz hlavně sám upravuje a přidává do něj podle i
 **Hranice:** jen angličtina, jen sol, n = 53; shoda slova neříká, odkud přišlo — příčinu dokáže jen pokus s odebraným vstupem. Islandsky
 nezměřeno. **Ve tvorbě:** každý obraz má pole `model_odhad` — co k němu model nejspíš přidá a čeho se tím obraz musí vyvarovat; hlídá stroj.
 
-## 9. Zkoušky věty obrazu od ownera (2026-12-07, kostra H92)
-Z konverzace s Gemini ([doslova](konzultace/zdroj-gemini-otevreny-cyklus-2026-12-07.md)); pouští se po kroku 5:
-1. **Je v první větě o co jít?** Po přečtení jen věty 1 má být cítit, že něco táhne proti sobě, a čtenář má chtít vědět, jak to dopadne. *Dřevo je nasekané a sekera ve špalku*: všechno je hotové, není na co čekat.
-   *Část dřeva je pod střechou a nad zbytkem se stahuje obloha*: stihne se to, nebo ne? (Do 2026-12-07 se zkouška jmenovala „No a co?“ podle ownerovy poznámky ke Gemini; jako název nebyla srozumitelná.)
-2. **Je to ve větě, nebo jen v hlavě autora?** *„Tím jsi neřekl, že je práce rozdělaná. To v tom nikde není.“*
-3. **Zaslouží si to místo?** Runa o dvou stranách nepotřebuje dvě lodě; stačí vítr a plachta. Dvojice, která jen ilustruje význam, jde pryč.
-4. **Počet jen tehdy, když nese runu.** *Žhavé pod popelem*, ne *jeden uhlík* — model číslo vezme jako téma, stejně jako dobu (H76).
-5. **Fyzika platí.** Loď proti proudu jede, jen to stojí víc sil; na jezeře bez větru stojí. Plachta má moc, málo a akorát.
-6. **Nemusí to být činnost ani předmět v ruce.** Čtenář smí být pozorovatel a scéna může být jen stav mezi dvěma silami.
-7. **Žádné pokračování není to správné** (lab): každé něco dá a něco vezme. Když jedno vyjde jako chyba a druhé jako řešení, je to ponaučení v přestrojení — tak byly postavené dvojice od Gemini („správná
-   míra“ × „přetlačení“).
+## 9. Co owner k obrazům řekl Gemini (2026-12-07, kostra H92)
+[Doslova](konzultace/zdroj-gemini-otevreny-cyklus-2026-12-07.md). Jen to, co owner opravdu řekl jako pokyn:
+1. **Počty do obrazu necpat.** *Žhavé pod popelem*, ne *jeden uhlík* — model číslo vezme jako téma, stejně jako dobu (H76).
+2. **Fyzika platí.** Loď proti proudu jede, jen to stojí víc sil; na jezeře bez větru stojí.
+3. **Nemusí to být předmět ani činnost.** Čtenář může být pozorovatel.
+**Oprava 2026-12-08:** do té doby tu stálo sedm „zkoušek od ownera“. První, „No a co?“, byla ownerova otázka k jedné větě (sekera ve špalku). Gemini na ni odpověděl, že ve větě není žádný střet ani ztráta, a navrhl místo
+ní dřevo pod zatahující se oblohou; zkoušku z té otázky udělal až Gemini a lab ji opsal jako ownerovo pravidlo. Pryč. Že obraz začíná ve chvíli, kdy ještě není rozhodnuto, říká kostra oddíl 5 (H87) a nic dalšího k tomu není potřeba.
 **Společný obraz víc run:** owner to dovolil 2026-12-04, když je děj jiný ([kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) oddíl 3b), a 2026-12-07 přidal výměnu jednoho prvku: dřevo a mračno → Ingwaz
 (dokončit), dřevo a zlomená sekera → Nauthiz (chybí nástroj). Je to táž metoda jako zárodek s proměnnou (bota + kámen, písek, tříska). Nápad ke kontrole: výměna mění síly, tedy i runu, takže
 každá varianta projde celým postupem. Potká-li člověk týž začátek u jiné runy, je to v pořádku, i záměr: věty 2–4 ho vedou jinam, takže vidí týž děj z jiné strany (H96).
 
-## 10. Sváteční obrazy (2026-12-07, kostra H98)
-**Jak to běží (v5.47):** obraz má místo sezóny jméno svátku (`IMG_SVATKY` v `v2/runar-character.js`). Okno je týden před svátkem a týden po něm, zatím u slunovratu a Vánoc; přesná data drží kód. Mimo okno nepadne. V okně má u své runy přednost, aby na něj vůbec
-došlo, a pak ho tentýž člověk do konce roku nedostane, u žádné runy. Volba admina okno přeskočí a rok nečerpá. Dnes ho mají obě svíčky Kenazu; slunovrat zatím žádný obraz nemá.
-**Návrhy pro další runy** (lab; owner neschválil, v appce nejsou, islandsky se napíšou až po schválení). Vybrané podle popisu runy, začátek je otevřený:
-| svátek | runa | začátek | o co jde | opora v popisu runy |
-|---|---|---|---|---|
-| slunovrat | Jera | *The longest night is over, and the morning is no lighter.* (11) | obrat už nastal, ale není vidět: věřit mu, nebo čekat na důkaz? | „Dlouho se nic neděje — alespoň ne tak, aby to bylo vidět.“ |
-| Vánoce | Gebo | *A Christmas gift lies in your hands, and you have nothing to give back.* (14) | přijmout dar, nebo hned hledat, čím ho splatit | „co dokážeš přijmout, aniž bys za to musel okamžitě něco vracet?“ |
-| Vánoce | Othila | *At Christmas the table is laid the old way, and someone asks why.* (13) | zvyk držet, nebo si říct, co z něj je ještě naše | „Co z nich chceš skutečně nést dál?“ |
+## 10. Sváteční obrazy (2026-12-07 a 08, kostra H98)
+Obraz má místo sezóny jméno svátku (`IMG_SVATKY` v `v2/runar-character.js`, tam jsou i data). Mimo dny kolem svátku nepadne. Kolem svátku má u své runy přednost a pak ho tentýž člověk do konce roku nedostane, u žádné runy.
+Volba admina dny přeskočí a nepočítá se. Vánoce: obě svíčky Kenazu a od v5.49 Gebo a Othila. Slunovrat: Jera, ale jen týden **po** něm — obraz říká, že nejdelší noc už je pryč.
+| runa | EN | IS | z popisu runy |
+|---|---|---|---|
+| Jera | *The longest night is over, and the morning is no lighter.* | *Lengsta nóttin er að baki en það birtir ekkert fyrr.* | „Dlouho se nic neděje — alespoň ne tak, aby to bylo vidět.“ |
+| Gebo | *A Christmas gift lies in your hands, and you have nothing to give back.* | *Þú stendur með jólagjöf í höndunum og átt ekkert til að gefa í staðinn.* | „co dokážeš přijmout, aniž bys za to musel okamžitě něco vracet?“ |
+| Othila | *At Christmas the table is laid the old way, and someone asks why.* | *Á jólunum er lagt á borð upp á gamla mátann og einhver spyr hvers vegna.* | „Co z nich chceš skutečně nést dál?“ |
+Owner: *„zkus to“*. Tyhle tři runy nemají plán vět, čtení jde dnešní cestou.

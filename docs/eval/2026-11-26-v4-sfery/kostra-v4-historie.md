@@ -250,8 +250,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     líbí čím dál víc … runy oblečené do moderního kabátu … musí mít skryté sdělení, ale skryté jen tak, aby se uživatel sám sebe musel zeptat: já vím, já nad tím přemýšlel, ale jak to mám teda vidět“* ·
     první případ **otevřený cyklus**: *„otevřený cyklus je takové odkládání na později, o kterém víme, že lidi obecně žene do problémů … i ho naučit pro něj nevědomě lepším habitům. … takhle zapracovat jednu
     a později přidávat další“* · Ask: *„ne všechno musíme říct hned, od toho má uživatel Ask … tady je teda asi schované to, proč by měl chtít lepší účet“*.
-92. **Zkoušky obrazu** (2026-12-07): *„tyhle počty, když do obrazu cpeme nějaký počet, není úplně dobré“* · *„ne vždy je to předmět, ne vždy je uživatel v dění, může být i pozorovatel“* · *„zaslouží si
-    místo?“* · *„je potřeba zachovávat fyzikální zákony“* · *„dřevo je nasekané a sekera ve špalku. no a co?“*
+92. **Obraz: počty, pozorovatel, fyzika** (2026-12-07, v konverzaci s Gemini): *„tyhle počty, když do obrazu cpeme nějaký počet, není úplně dobré“* · *„ne vždy je to předmět, ne vždy je uživatel v dění, může být
+    i pozorovatel“* · *„je potřeba zachovávat fyzikální zákony“*. (Do 2026-12-08 tu byly i dvě ownerovy otázky k jednotlivým větám Gemini, vedené jako pravidlo; pravidlem nejsou.)
 93. **✦ neobracet na čtenáře** (2026-12-07, hlášení fa8567cd): *„nevím, jestli je správně takhle na závěr věty říct including you. to je celkem rozkaz … ten závěr si udělá sám a sám se nad ním
     zamyslí. nemusíme mu to posouvat.“*
 94. **Sváteční obrazy — otázka** (2026-12-07, hlášení 6fdc986d): *„mohli bychom udělat speciální obrazy pro tyhle významné dny … aktivní jen třeba týden před a týden po té události … dovolit jen max počet
@@ -263,6 +263,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 97. **Přidávat, ne nahrazovat; jedno značení sfér** (2026-12-07): *„žádný místo. písek v botě chci. prostě ho přidej“* · *„taky není důvod odstraňovat lžíci. prostě přidej tužku“* · *„v Kenaz obrazech máš S1, 2, 3
     a pak A–F … nevím proč, každopádně to je asi nějaká chyba“*.
 98. **Sváteční obrazy — ano** (2026-12-07, k návrhu začít Vánocemi a slunovratem, týden před a po, každému nejvýš jednou za rok): *„14. ok. super.“* · *„15. ok.“*
+99. **Odpovědi na kritiku labu** (2026-12-08): k Asku *„je to pořád to stejné … seeker se zeptá na otázku a Rúnar mu odpoví. vůbec nechápu, co tam vymýšlíš za nová pojmenování“* · k „no a co?“ *„byla to prostě moje otázka,
+    na kterou jsem chtěl dostat odpověď“* · *„zatím spíš vytváříme všechno tak, abychom zjistili, jestli to funguje“* · k odkládání *„to, že škodí, je zavádějící“* · k paměti na sdělení *„někde zapiš, že se to musí dodělat, než
+    to půjde ven“* · ke sférám *„S jako sféry … S1 mělo třeba 2 obrazy pro jednu sféru, tím jsme snad věděli, kolik máme sfér“* · sváteční obrazy *„zkus to“* · dotáhnout S4 *„ano“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

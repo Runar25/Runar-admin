@@ -391,7 +391,7 @@
   },
   "H92": {
    "typ": "směr",
-   "overeno": "sedí s H42, H63 (fakta), H76 (doba jako téma), VD26 (číslo v obrazu); dnešní obrazy s počtem: Hagalaz „one wave“, B „one grain“ — číslo tam nese runu (jedna doběhne dál; pravá velikost)"
+   "overeno": "sedí s H42, H63 (fakta), H76 (doba jako téma), VD26 (číslo v obrazu). 2026-12-08 vyčištěno: ownerovy otázky „no a co“ a „zaslouží si místo“ patřily k jednotlivým větám Gemini, zkoušku z nich udělal Gemini"
   },
   "H93": {
    "typ": "pokyn",
@@ -407,7 +407,7 @@
   },
   "H95": {
    "typ": "směr",
-   "overeno": "sedí s H10 (počet Asků podle tarifu) a H51 (napřed málo silných obrazů na sféru); „možná 2–3 sféry“ je možnost, ne závazek"
+   "overeno": "sedí s H10 (počet Asků podle tarifu) a H51 (napřed málo silných obrazů na sféru); Ask se nemění (H99); „možná 2–3 sféry“ je možnost, ne závazek"
   },
   "H96": {
    "typ": "směr",
@@ -420,6 +420,10 @@
   "H98": {
    "typ": "rozhodnutí",
    "overeno": "do v5.46 směl Štědrý den padnout říjen–únor; okno a roční strop v5.47, nosič verify_image_pin.js oddíl 8"
+  },
+  "H99": {
+   "typ": "pokyn",
+   "overeno": "odpověď Gemini dohledaná v konzultace/zdroj-gemini-otevreny-cyklus-2026-12-07.md; značení S podle ownerova zadání 2026-12-01 („stačí jen ty S1, 2, 3“); výběr v appce v5.49"
   }
  }
 }

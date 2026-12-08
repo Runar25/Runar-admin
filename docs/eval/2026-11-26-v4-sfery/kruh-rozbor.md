@@ -243,13 +243,10 @@ hotový obraz z knihovny (kostra oddíl 5). Věta 3 navíc jen vysvětlila koře
 | 2. Sféry jen dopad, žádné „co zůstalo“ | proti ownerovu popisu: S2 cituje *„některé možná přežily … kořeny“*, vrstva V5 „co zůstalo — kořeny, ne odměna“; S3 V6 „jinak než předtím — ne slib, že bude líp“ | neplatí — vyřadilo by ownerův kánon |
 | Uzavřít otázku 29 | hranici útěcha × popis owner nerozhodl; test v produkci od v5.26 nevyhodnocen | zůstává otevřená |
 
-## 17. Co chybí myšlence „nenásilně učit dívat se jinak“ (2026-12-07, kritika labu na ownerovu žádost, H91)
-Owner: *„chci slyšet kritiku, ne na to, jestli je to dobrý nápad … ale na to, co tomu chybí, kde by se to dalo rozšířit, upravit.“* Návrhy labu, owner je neschválil.
-1. **Seznam pohledů.** Pojmenovaný je jeden, otevřený cyklus. Každá sféra má mít jeden pohled zapsaný jednou větou; u Kenazu jsou základem zdroje ✦.
-2. **Rub každého pohledu.** Kdy pomáhá a kdy škodí. Odkládání umí uškodit, ale dokončovat všechno hned taky; někdy je „později“ správně. Bez rubu je z pohledu návod.
-3. **Návrat.** Jedno čtení nic nenaučí, učí opakování v jiné podobě. Dnes se střídají obrazy a konce, ale nikde není, který pohled člověk už potkal. Ownerův obraz sdílený více runami (H96) je hotový nástroj návratu.
-4. **Místo pro odpověď člověka.** Čtení končí otázkou a odpověď se ztratí. Runa dne už poznámku v deníku má (DECISIONS 2026-11-17 (2)); totéž pod čtením by šlo po čase ukázat vedle nového čtení.
-5. **Tělo pod kabátem.** Dnešní situace je kabát; co runa znamenala dřív, člověk ve čtení neuvidí. Definice pod čtením je schválený směr (H58) a není postavená.
-6. **Těžké chvíle.** Kdo přijde se ztrátou, nechce se učit. U těžkých run má pohled jen ukazovat, nic nenapravovat (4J5).
-7. **Jak poznáme, že to funguje.** „Sedí to na mě“ neříká nic (RUNAR_DESIGN, Barnum). Znamení jsou: vrátí se, napíše si poznámku, ptá se v Asku dál na totéž.
-**Nejmenší další krok:** S4 (co volá o pozornost) dotáhnout celou: pohled, rub, dva obrazy, které už má, runa dne a poznámka pod čtením.
+## 17. Učit dívat se jinak — co z kritiky labu zůstalo po ownerově odpovědi (2026-12-08, H91, H99)
+Lab 2026-12-07 sepsal sedm výhrad. Owner je prošel; zůstalo tohle:
+1. **Napřed zjistit, jestli to funguje.** Všechno se teď staví kvůli tomu.
+2. **Rúnar si nepamatuje, co už člověku řekl.** Střídají se obrazy a konce, ale nikde není zapsané, jaké sdělení člověk dostal. Musí se dodělat, než to půjde ven (BACKLOG „PŘED SPUŠTĚNÍM“).
+3. **Poznámka u čtení.** Runa dne má v deníku pole, kam si člověk napíše, co v něm zůstalo. Čtení ho nemá. Návrh labu, čeká na ownera.
+4. **Obě cesty bez známky.** Obraz ukáže dvě možnosti, každá něco dá a něco vezme. Slova jako „škodí“ do popisu nepatří: tvrdila by, která cesta je špatná.
+Ostatní výhrady pryč: byly to zkratky labu, kterým nebylo rozumět, nebo opakovaly, co už v kostře je (definice runy pod čtením H58, těžké runy 4J5).
