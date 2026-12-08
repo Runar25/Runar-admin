@@ -1206,9 +1206,10 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
 
 ### Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 2026-12-08, CODE-read)
-- [ ] **Runa dne V4 pro Kenaz do appky** (9f99c6c9 owner *„už bychom měli taky nasadit“*). Je: tři věty, které owner viděl, návrhy pro S2 a S4. Chybí: S1, S3, islandština všech, proklik z runy dne do čtení téže sféry. Bez prokliku
+- [ ] **Runa dne V4 pro Kenaz do appky** (9f99c6c9 owner *„už bychom měli taky nasadit“*). Owner 2026-12-08 21:49 ji napřed řeší s CODE-tune; lab V4 na ni do té doby nesahá. Je: tři věty, které owner viděl, návrhy pro S2 a S4. Chybí: S1, S3, islandština všech, proklik z runy dne do čtení téže sféry. Bez prokliku
   kruh nevede (`docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 18).
 - [ ] **Hodnocení obrazu přímo v hlášení** (2677104d owner *„pořád nevidím, kde je hodnocení obrazu. potřebuju je mít třeba tady v reportech, kde kliknu“*). Známka má jít k obrazu do dat (kostra V4 H39), ne jen do textu hlášení.
+- [ ] **Kovadlina s otevřeným začátkem** (Gemini výměna 103; obraz owner chválil v 2677104d): jednou se tvar povede, jindy se buší do studeného. Napsat podle návodu tak, aby žádná cesta netrestala.
 - [ ] **Hrnek: prasklina nic neříká** (ce7f1a88). Obraz nemá podtext; owner popsal tři pokračování (používat opatrně · dát na poličku · praskne úplně) a chce, aby hrnek byl oblíbený. Podklad pro S1 s otevřeným začátkem (kostra V4 H100).
 
 ### Hlášení z appky 2026-12-07 — Kenaz, test V4 (načtena 2026-12-07, CODE-read)

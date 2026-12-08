@@ -14692,3 +14692,11 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** scripts/verify_obrazy_navrh.js (obraz v appce = obraz v knihovně)
 - **Nasazeno 2026-12-08** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v138 = v5.50, SW v956; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): kostra V4 (H115, H116), `kruh-rozbor.md` oddíly 17 a 18, `kenaz-vety-navrh.md` oddíl 10, `zrcadlo-lucerna.md`, knihovna, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (4) — Zrcadlo má pět jevišť, před čtením pět nálad; Lucerna zatím stejná jako Ask a přístupná i ze Zrcadla
+
+- **Rozhodl:** owner 2026-12-08 (rozhodnutí): *„pět částí života v Zrcadle ok. pět nálad ok. Lucerna bude teda, jak jsem říkal, zatím to stejné jako ASK. bude přístupné i pro Zrcadlo a dál to budeme řešit, až bude vyřešeno to předtím“*.
+- **Co:** jeviště: vztahy · práce a tvoření · směr a rozhodnutí · já a moje návyky · tělo a energie. Nálady: nadšení · klid · napětí · nejistota · únava. V appce zatím nic. Runu dne řeší owner napřed s CODE-tune.
+- **Proč i kontrola:** z rozhovoru s Gemini lab ohlásil jen tři návrhy z 28 výměn. Nově má každá výměna řádek, co s ní a proč.
+- **Nosič:** scripts/verify_kostra_v4.js (rozhovor bez názoru ke každé výměně neprojde)
+- Affected doc(s): kostra V4 (H117, H118), `zrcadlo-lucerna.md` oddíl 3, RUNAR_BACKLOG.md — týž den.
