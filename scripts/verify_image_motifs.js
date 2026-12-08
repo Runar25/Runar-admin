@@ -56,6 +56,8 @@ for (const m of Object.keys(poc)) {
 
 // 3) produkční cestou: nasimuluj "minule padl motiv X" a ověř, že týž motiv nepřijde
 //    znovu, dokud má runa v aktuálním bucketu jiného kandidáta.
+// 2026-12-08: sváteční obraz jde mimo sáček a jen jednou za rok — tady se měří sáček, proto okno zavřené (jinak by kontrola padala 17.–31. 12.)
+vm.runInContext('_svatekOkno = function () { return false; };', S);
 const bucket = vm.runInContext('_seasonBucket(new Date().getMonth() + 1)', S);
 const motivRuny = [...new Set(IMGS.filter(r => r[7]).map(r => r[0]))];
 let overeno = 0;

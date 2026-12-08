@@ -217,6 +217,16 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   den(2026, 12, 17); const prvni = jeSvatek(), pak = kolik(20);
   den(2026, 12, 31); const tyzRok = kolik(10);
   den(2027, 12, 31); const dalsi = jeSvatek(), dalsiPak = kolik(10);
+  // 2026-12-08: obraz „nejdelší noc je pryč“ až po slunovratu · Vánoce jednou za rok napříč runami · štítek S<sféra>.<pořadí> jedinečný a sféra má jméno
+  const padlSv = (r, L) => { const x = (S._promptDraws(S.buildReadingPrompt(u(''), runa(r), L, []), L) || {}).image; const q = IM.find((y) => y[0] === r && y[L === 'is' ? 2 : 3].replace(/\.$/, '') === x); return q ? q[1] : ''; };
+  den(2028, 12, 21); const jPred = Array.from({ length: 20 }, () => padlSv('Jera', 'en')).filter((x) => x === 'solstice').length;
+  den(2028, 12, 22); const jPo = padlSv('Jera', 'is');
+  den(2028, 12, 24); const ge = padlSv('Gebo', 'is'), ot = Array.from({ length: 12 }, () => padlSv('Othila', 'en')).filter((x) => x === 'jol').length;
+  den(2029, 12, 24); const ot2 = padlSv('Othila', 'en');
+  rekni(jPred === 0 && jPo === 'solstice' && ge === 'jol' && ot === 0 && ot2 === 'jol', 'sváteční obraz dalších run: Jera až po slunovratu, Vánoce jednou za rok napříč runami (' + [jPred, jPo, ge, ot, ot2].join('/') + ')');
+  const st2 = IM.filter((r) => r[11] && !S._imgVypnuto(r)).map((r) => r[0] + ' ' + S._imgStitek(r));
+  rekni(st2.length > 10 && new Set(st2).size === st2.length && st2.every((x) => /S\d\.\d+$/.test(x)) && IM.every((r) => !r[11] || S._sferaJmeno(r[0], r[11], 'en') && S._sferaJmeno(r[0], r[11], 'is')),
+    'štítek pro ownera: každý obraz sféry má své S<sféra>.<pořadí> a každá sféra jméno (' + st2.length + ' obrazů)');
   rekni(nic.every((x) => x === 0) && prvni && pak === 0 && tyzRok === 0 && dalsi && dalsiPak === 0,
     'sváteční obraz: jen v okně kolem svátku, hned napoprvé, pak až příští rok (mimo okno ' + nic.join('/') + ', po prvním ' + pak + '/' + tyzRok + '/' + dalsiPak + ')');
 }

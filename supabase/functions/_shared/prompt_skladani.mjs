@@ -133,7 +133,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.45 (2026-12-06): Kenaz B a G (EN test) — obraz s otevřeným začátkem, pokračování do věty 3 se střídá, ✦ ze sféry
 // v5.46 (2026-12-07): Kenaz A–H (EN test) — ✦ ze sféry u všech a bez obracení na čtenáře; pokyn věty 2 bez „plain“ a „holds“
 // v5.47 (2026-12-07): Kenaz — konvice, tužka, druhá svíčka, třetí konec ohně; sféry jedna řada S1–S7; sváteční obrazy jen kolem svátku a jednou za rok
-const RUNAR_PROMPT_VERSION = 'v5.48-compass-meaning';   // 2026-12-07: Kompas EN — význam na místě, dvě osy a jedno sdělení místo příběhu v obraze; místa nad/pod = opora a překážka (EN + IS)
+// v5.48 (2026-12-07): Kompas EN — význam na místě, dvě osy a jedno sdělení místo příběhu v obraze; místa nad/pod = opora a překážka (EN + IS)
+const RUNAR_PROMPT_VERSION = 'v5.49-holiday-images';   // 2026-12-08: sváteční obrazy pro Jeru (po slunovratu), Gebo a Othilu (Vánoce)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -4546,6 +4547,11 @@ var RUNE_IMAGES = [
   // 2026-12-07: místo celé zimy jen kolem Vánoc (IMG_SVATKY). Dřív: H jen v zimě (owner 2026-12-04 20:34 „dobrý obraz kolem Vánoc. přes rok by to mělo být něco jiného“); admin volba ho pustí kdykoli.
   ['Kenaz', 'jol', 'Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu.', 'In church on Christmas Eve, a draught takes her candle, and you relight it from yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S7', 'svicka'],
   ['Kenaz', 'jol', 'Á aðfangadag í kirkjunni slokknar á kertinu hennar í dragsúgnum en ekki á þínu.', 'On Christmas Eve in church, a draught takes her candle but not yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S7', 'plamen'],
+  // 2026-12-08 (owner „14. zkus to“): sváteční obrazy dalších run, okno a jednou za rok v IMG_SVATKY. Zdroj = ownerův popis runy (Jera: „dlouho se nic neděje“,
+  // Gebo: přijmout a nemuset hned vracet, Othila: co z kořenů nést dál).
+  ['Jera', 'solstice', 'Lengsta nóttin er að baki en það birtir ekkert fyrr.', 'The longest night is over, and the morning is no lighter.', 'þolinmæði', 'patience', 'D'],
+  ['Gebo', 'jol', 'Þú stendur með jólagjöf í höndunum og átt ekkert til að gefa í staðinn.', 'A Christmas gift lies in your hands, and you have nothing to give back.', 'að gefa og þiggja', 'giving and receiving', 'D'],
+  ['Othila', 'jol', 'Á jólunum er lagt á borð upp á gamla mátann og einhver spyr hvers vegna.', 'At Christmas the table is laid the old way, and someone asks why.', 'hefðir', 'heritage', 'D'],
   ['Gebo', 'any', 'Þú lánar nágrannanum kerruna þína, og um haustið liggur lambalæri á tröppunum hjá þér.', 'You lend the neighbour your trailer, and in the autumn a leg of lamb turns up on your step.', 'að gefa og þiggja', 'giving and receiving', 'D'],
   ['Gebo', 'cold', 'Eftir óveðrið moka nágrannarnir frá dyrunum hvor hjá öðrum, fyrst á einum bænum og svo á hinum.', 'After the storm the neighbours dig out each other\'s doors, first one house, then the other.', 'félagsskapur', 'companionship', 'P'],
   ['Isa', 'cold', 'Báturinn situr fastur í ísnum í höfninni, en úti á firðinum er enginn ís.', 'The boat lies frozen in at the harbour, and the fjord beyond it is open water.', 'hlé', 'pause', 'E'],
@@ -4610,7 +4616,7 @@ var RUNE_IMAGES = [
 // u kterékoli runy. Padne-li runa se svátečním obrazem, má přednost (dva týdny v roce by ho sáček mezi ostatními skoro nenabídl). Rok drží klíč
 // seasonlast_svatek_<svátek> (server: prompt_state). Volba admina (IMG_PIN) okno přeskočí a rok nečerpá.
 var IMG_SVATKY = {
-  solstice: { od: 1214, do: 1228 },   // zimní slunovrat 21. 12.
+  solstice: { od: 1222, do: 1228 },   // zimní slunovrat 21. 12. — jen týden PO: jediný obraz (Jera) říká, že nejdelší noc už je pryč
   jol:      { od: 1217, do: 1231 },   // Štědrý den 24. 12.
 };
 function _svatekOkno(jm) {
@@ -4693,6 +4699,26 @@ var SFERY_RUN = {
                   is: 'Eldur þarf næringu. Það sem fær athygli getur vaxið. Hugmynd er eins og logi sem slokknar ef ekki er hlúð að honum.' } },
   },
 };
+// JMÉNO A ČÍSLO SFÉRY PRO OWNERA (2026-12-08, „S jako sféry … S1 mělo třeba 2 obrazy pro jednu sféru, tím jsme věděli, kolik máme sfér“): výběr obrazu
+// a složení čtení ukazují S<sféra>.<kolikátý obraz té sféry> a jméno sféry. Do zadání pro model nic z toho nejde.
+var SFERY_JMENA = {
+  Kenaz: {
+    S1: { en: 'what the light shows', is: 'það sem ljósið sýnir' },
+    S2: { en: 'making something', is: 'að skapa' },
+    S3: { en: 'fire that needs feeding', is: 'eldur sem þarf næringu' },
+    S4: { en: 'what calls for attention', is: 'það sem kallar á athygli' },
+    S5: { en: 'the true size of things', is: 'raunveruleg stærð hlutanna' },
+    S6: { en: 'the fire that gathers people', is: 'eldurinn sem safnar fólki saman' },
+    S7: { en: 'light passed on', is: 'ljós sem gengur áfram' },
+  },
+};
+function _sferaJmeno(runa, s, lng) { var j = (SFERY_JMENA[runa] || {})[s]; return j ? j[lng === 'is' ? 'is' : 'en'] : ''; }
+// Pořadí se počítá jen mezi zapnutými obrazy téže runy a sféry; vypnutý obraz (starší čtení) nese jen číslo sféry.
+function _imgStitek(row) {
+  if (!row || !row[11]) return '';
+  var i = RUNE_IMAGES.filter(function (x) { return x[0] === row[0] && x[11] === row[11] && !_imgVypnuto(x); }).indexOf(row);
+  return row[11] + (i === -1 ? '' : '.' + (i + 1));
+}
 // VĚTY PODLE SFÉRY (2026-12-04, owner 20:56 „1. zkusime to. 2. ano“ — test v produkci, JEN angličtina). Návrh a zdroje CODE-read:
 // docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md (oddíl 2 pokyny, oddíl 3 zdroje). Proč: rozklad čtení ca12831e (DECISIONS 2026-12-04
 // (1)) — věta 2 o sféře nevěděla, věta 3 neměla úkol (jen „second picture … one step on“ + délka), konec obecný (VD18, VD31); úhel u sfér

@@ -24,7 +24,8 @@ const { vyrob, CIL } = require('./build_prompt_skladani.js');
   }
   const { vytvorSkladani } = await import(pathToFileURL(CIL).href);
   const zaklad = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'golden', 'golden_baseline.json'), 'utf8'));
-  const bag = {};
+  // svátky jako v golden_dump.js (2026-12-08)
+  const bag = { seasonlast_svatek_jol: String(new Date().getFullYear()), seasonlast_svatek_solstice: String(new Date().getFullYear()) };
   const uloziste = { getItem: (k) => (k in bag ? bag[k] : null), setItem: (k, v) => { bag[k] = String(v); }, removeItem: (k) => { delete bag[k]; } };
   const save = () => JSON.stringify(bag), load = (x) => { Object.keys(bag).forEach((k) => delete bag[k]); Object.assign(bag, JSON.parse(x)); };
   const S = vytvorSkladani({ random: () => 0.5, uloziste, lang: 'en', userGender: 'hk' });

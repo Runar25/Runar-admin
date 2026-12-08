@@ -19,7 +19,9 @@ const M = {};
 Object.getOwnPropertyNames(Math).forEach((k) => { M[k] = Math[k]; });
 M.random = () => 0.5;
 
-const bag = {};
+// 2026-12-08: sváteční obrazy (IMG_SVATKY) letos už „padly“ — jinak by vzorky od 17. do 31. 12. vyšly jinak než po zbytek roku a smoke by zastavil
+// push všem (ověřeno podstrčeným datem 18. a 24. 12.). Svátky samy hlídá verify_image_pin.js oddíl 8.
+const bag = { seasonlast_svatek_jol: String(new Date().getFullYear()), seasonlast_svatek_solstice: String(new Date().getFullYear()) };
 const sandbox = {
   Math: M, JSON: JSON, Date: Date, console: console,
   setTimeout: () => 0, clearTimeout: () => {},
