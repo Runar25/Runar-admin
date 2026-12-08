@@ -638,6 +638,10 @@ Netlify: netlify.com/pricing. Supabase: supabase.com/pricing · /docs/guides/pla
 /docs/guides/platform/custom-domains · /docs/guides/api/api-keys · /docs/reference/cli/supabase-functions-download. Hetzner:
 hetzner.com/cloud/cost-optimized. PostgreSQL: postgresql.org/docs/current/app-pgdump.html.
 
+### PŘED SPUŠTĚNÍM: Rúnar si nepamatuje, jaké sdělení už člověk dostal (2026-12-08)
+Owner 2026-12-08: *„někde zapiš, že se to musí dodělat, než to půjde ven“*. Dnes se u člověka střídají obrazy a konce (`prompt_state`), ale nikde není, co mu čtení řeklo (např. „i později je rozhodnutí“). Může proto
+dostat totéž dvakrát po sobě, nebo se k tomu už nikdy nevrátit v jiné podobě. Základ: `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 17.
+
 ### PŘED SPUŠTĚNÍM: prompt je veřejný a repem to nespravíš (2026-08-16)
 → **Úkol žije v F3 a F4** („Plán infrastruktury před spuštěním“, krok 1); tady zůstává důvod a kontext *(úklid 2026-10-31)*.
 KUKY: *„public repo. jako že se k nim může kdokoliv z venku dostat? i k promptu? nemělo by to
@@ -1201,7 +1205,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 ### Hlášení z appky 2026-12-07 — Kenaz, test V4 (načtena 2026-12-07, CODE-read)
 - [x] ✅ *(opraveno 2026-12-07 cda0175, v5.47, DECISIONS 2026-12-07 (2) · ověřeno 2026-12-07 kontrolou zadání `verify_image_pin.js`, čtení v appce ještě ne)* **Kenaz A prozradí hned, co je v botě** (85c118c3). Písek zůstal, vedle něj konvice, tužka a svíčka s otevřeným začátkem.
 - [x] ✅ *(opraveno 2026-12-07 cda0175, v5.47, DECISIONS 2026-12-07 (2) · ověřeno 2026-12-07 kontrolou zadání `verify_image_pin.js`, čtení v appce ještě ne)* **Sváteční obrazy** (6fdc986d): jen týden před svátkem a po něm, každému nejvýš jednou za rok.
-- [ ] **Obrazy pro slunovrat a Vánoce u Jery, Geba a Othily** — návrhy v `docs/eval/2026-11-26-v4-sfery/system-obrazu.md` oddíl 10, čekají na ownera; okno slunovratu se otevírá 14. 12.
+- [x] ✅ *(opraveno 2026-12-08 ac5f2fa, v5.49 · ověřeno 2026-12-08 kontrolou zadání s podstrčeným datem, čtení v appce ještě ne)* **Obrazy pro slunovrat a Vánoce u Jery, Geba a Othily** (owner *„zkus to“*).
 
 ### Hlášení z appky 2026-11-19 — co v tahu nezůstalo hotové (načtena 2026-11-19, CODE-tune)
 - [x] ✅ *(2026-11-19, v5.24, DECISIONS 2026-11-19 (1))* **Obraz si dokresluje předměty — úhel [3] u obrazu bez pevné věci** (852ccc73 owner *„model zbytečně přidává do obrazu věci, které

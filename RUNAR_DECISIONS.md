@@ -14658,3 +14658,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** `scripts/verify_contract_wiring.js`, `scripts/verify_prompt_levers.js`, `scripts/verify_thought.js` + útoky v `scripts/protipriklady.py`.
 - **Nasazeno 2026-12-07** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v136 = v5.48, SW v953; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): `RUNAR_SPREADY.md` (Kříž: místa a jak se čte) — v témže commitu; lab oddíl 8 — commit bf24127.
+
+## 2026-12-08 (1) — Sváteční obrazy pro Jeru, Gebo a Othilu; výběr obrazu ukazuje sféry jménem a počtem; ownerova otázka není pravidlo (v5.49)
+
+- **Rozhodl:** owner 2026-12-08 (pokyn): k návrhům obrazů *„zkus to“*; ke značení *„S1 mělo třeba 2 obrazy pro jednu sféru, tím jsme snad věděli, kolik máme sfér“*; k „no a co?“ *„byla to prostě moje otázka“*; k paměti na
+  sdělení *„zapiš, že se to musí dodělat, než to půjde ven“*.
+- **Proč:** v seznamu se S1 opakovalo u několika obrazů beze jména, takže z něj nešlo poznat, kolik je sfér. Otázku k jedné větě lab zapsal jako zkoušku všech obrazů.
+- **Co:** tři sváteční obrazy (Jera jen po slunovratu, protože říká, že nejdelší noc je pryč). Výběr obrazu a složení čtení: sféra se jménem a počtem, obrazy S4.1, S4.2. Zkouška „no a co?“ zrušená, Ask beze změny.
+- **Ověřeno (bez API):** kontroly s podstrčeným datem 18. a 24. 12.; dvě z nich by v těch dnech zastavily push všem, opraveno. Islandské věty Greynir a korpus. Čtení od modelu zatím žádné.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 8), scripts/verify_kostra_v4.js (otázka jako pravidlo)
+- Affected doc(s): kostra V4 (H92, H99), `system-obrazu.md` oddíly 9 a 10, `kruh-rozbor.md` oddíl 17, `kenaz-vety-navrh.md` oddíl 10, RUNAR_BACKLOG.md — týž den.
