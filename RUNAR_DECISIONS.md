@@ -14706,4 +14706,5 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Rozhodl:** owner 2026-12-08 (rozhodnutí): *„ASK se bude jmenovat Lucerna“*, *„v lucerně pod zrcadlem žádný obraz používat nebude! to, na co se může uživatel zeptat, je to, co mu máme my nabídnout“*, *„myšlenka bez nálady“*.
 - **Co:** ukázka labu pro Kenaz Tvoření: pět Zrcadel a ke každému tři otázky. Dnešní Ask posílá modelu text čtení i s obrazem; pod Zrcadlem ho nedostane. Souhrn týdne je v BACKLOGu. V appce se nic nezměnilo.
 - **Staženo:** návrh labu nechat větu 4 u obrazu — vycházel z vět Gemini, které byly samy chybné.
+- **Nosič:** žádný — Zrcadlo ani Lucerna v kódu nejsou; až se budou stavět, kontrola zadání ověří, že pod Zrcadlem model nedostane text čtení ani obraz
 - Affected doc(s): kostra V4 (H119), `zrcadlo-lucerna.md`, `kruh-rozbor.md` oddíl 18, RUNAR_BACKLOG.md — týž den.
