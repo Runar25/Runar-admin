@@ -71,7 +71,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
   `scripts/verify_obrazy_navrh.js`.
 - **Zdroj významu runy:** ownerovy popisy run (`RUNAR_POPISY_RUN.md`) jsou výchozí zdroj, ne jediný — síly a sféry z nich berou citace,
   ale lidských situací je víc a další zdroje (klíčová slova v2, mytologie, cesty run, moderní významy) se proti nim ověří (H61).
-- **Sféry:** runa jich má tolik, kolik jí význam dovolí (H3); sféra je směr, kterým se na runu dá podívat, a má člověka zaujmout (H12);
+- **Sféry:** runa jich má tolik, kolik jí význam dovolí (H3), ale začíná se málem, aby člověk poznal, na co kliknout, a přidává se postupně; jméno je srozumitelné i bez znalosti run (H120); sféra je směr, kterým se na runu dá podívat, a má člověka zaujmout (H12);
   záměna s jinou runou není vada, protože člověk ví, jakou runu táhl (H32, D 2026-11-28 (1)); Kenaz bez sféry nemoci (H8).
 - **Dva druhy ownerových vzorů** (H58, H59): **vzor citu** — malé dítě dá poslední sušenku, kterou má samo rádo; je to gesto, chce se podělit (H109). Je to měřítko, ne podmínka každého obrazu ani předloha ke kopírování. **Vzory prostředí** (chůze po
   pláži, výšlap, cesta lesem, oheň v krbu) jsou místa, která zná skoro každý; samy o runě nic neříkají. Pochválené obrazy: [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json).
@@ -95,7 +95,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
 
 | runa | vrstvy a sféry | obrazy | stav |
 |---|---|---|---|
-| Kenaz | **7 sfér s obrazy** (H97, H99): S1 co ukáže světlo · S2 tvoření · S3 oheň, který potřebuje přiložit · S4 co volá o pozornost · S5 pravá velikost věcí · S6 oheň svolá lidi · S7 předané světlo. S = sféra; číslo za tečkou je obraz v ní (S4.2 = druhý obraz čtvrté sféry), tak to ukazuje i výběr v appce. Osmá, kousek po kousku, obraz nemá. Převod starších písmen: [kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) oddíl 3 | nový obraz se přidává vedle starého (D 2026-12-07 (2)); S4 je dotažená celá: [kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 10 | ✅ test na produkci |
+| Kenaz | **3 sféry** (H120): What the Light Shows (co tu bylo celou dobu, dostane obrys) · Taking Shape (něco vzniká a materiál má taky co říct) · Keeping the Flame (co dostane péči, žije). Dřívější S4–S7 jsou napětí a obrazy pod nimi; význam, napětí a návrh runy dne: [kenaz-tri-sfery.md](../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | obrazy zůstávají, nový se přidává vedle starého (H97, D 2026-12-07 (2)); **v appce a v knihovně jsou zatím štítky S1–S7** | ✅ sféry; znění napětí čeká na ownera |
 | Hagalaz | 6 vrstev, 3 sféry | 3 — ukázka systému (vlna na pláži, pobřeží po bouři, sesuv na výstupu); citová váha u vlny malá | 🔶 čeká na ownera |
 | Isa, Raidho, Gebo | vrstvy a sféry | žádné — 12 obrazů owner odmítl 2026-12-03 (`knihovna/stare/`) | 🔶 |
 
@@ -190,7 +190,7 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 | proč se člověk pozná | [proc-se-clovek-pozna.md](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md) · [zasady-pusobeni.md](zasady-pusobeni.md) | pět znaků obrazu, výzkum · jak má Rúnar působit | 📦 |
 | napětí 25 run | [napeti/README.md](../2026-11-09-v2-vyklad-z-v3/napeti/README.md) · [obrazy-77-pro-gpt.md](../2026-11-09-v2-vyklad-z-v3/napeti/obrazy-77-pro-gpt.md) | mechanismus a **napětí každé runy jednou větou**, 77 obrazů | 📦 pro sféry dalších run |
 | významy run | [moderni-vyznamy-25-zdroj.md](../2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md) · [zdroj-gpt-2026-11-02-az-04.md](../2026-10-23-v3-charakter/zdroj-gpt-2026-11-02-az-04.md) · [cesty-25-run-v2.md](../2026-11-23-kostra-cteni/cesty-25-run-v2.md) · [inventura-aspekty-sfery.md](inventura-aspekty-sfery.md) | dnešní významy a stíny · výklady s otázkou · cesty · stránky run v bance v2 | 📦 |
-| kontrola sfér | [2026-12-08-sfery-kontrola](../2026-12-08-sfery-kontrola/README.md) | sféry proti původním rozhovorům: počet, jména, kdo vybírá; návrh Kenazu na tři sféry, čeká na ownera | 🔶 |
+| kontrola sfér | [2026-12-08-sfery-kontrola](../2026-12-08-sfery-kontrola/README.md) | sféry proti původním rozhovorům: počet, jména, kdo vybírá; proč osm a jak ke třem · [kenaz-tri-sfery.md](../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md): napětí, runa dne, nálezy k Zrcadlu | ✅ sféry, 🔶 znění |
 | sféry a vrstvy | [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json) | Hagalaz, Isa, Raidho, Gebo, **Kenaz** (6 sil, 7 sfér), Jera a Othila (jedna sféra) | 🔶 |
 | obraz | [system-obrazu.md](system-obrazu.md) · `docs/postup-obraz.md` · [pruchod-chata.md](pruchod-chata.md) | jak vzniká · pravidla věty · jeden obraz celou cestou | ✅ |
 | obrazy a známky | [knihovna/README.md](knihovna/README.md) · [obrazy-navrh.json](knihovna/obrazy-navrh.json) · [obrazy.json](knihovna/obrazy.json) · [pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json) · [prehled.md](knihovna/prehled.md) · [navrh-prepracovani.md](knihovna/navrh-prepracovani.md) | návrhy, banka se známkami, co owner pochválil; odmítnuté ve `stare/` | ✅ |

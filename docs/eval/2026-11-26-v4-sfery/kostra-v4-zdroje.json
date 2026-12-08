@@ -1277,6 +1277,18 @@
     "nejnizsi_shoda": 0.89,
     "priznaky": []
    }
+  },
+  "H120": {
+   "typ": "rozhodnutí",
+   "overeno": "sedí s H3 (tolik, kolik runa dovolí — přidávat se smí) a H95 (začít se 2–3 sférami a přidávat); přebíjí výčet sedmi sfér v tabulce Kenazu, obrazy z H97 zůstávají; podklad docs/eval/2026-12-08-sfery-kontrola/README.md",
+   "puvod": {
+    "otisk": "5a45439bee72",
+    "kde": [
+     "2026-12-08 22:21 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 0.95,
+    "priznaky": []
+   }
   }
  }
 }

@@ -286,6 +286,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 117. **Pochvala v rozhovoru ještě není směr** (2026-12-08 21:49): *„když řeknu, že se mi to líbí, ale pak to s Gemini probíráme dál, tak se ta myšlenka rozvíjí a vyvíjí se. není automaticky řeknu líbí se mi to, směr“*.
 118. **Pět jevišť, pět nálad, Lucerna jako Ask** (2026-12-08 21:49): *„pět částí života v Zrcadle ok. pět nálad ok. Lucerna bude teda, jak jsem říkal, zatím to stejné jako ASK. bude přístupné i pro Zrcadlo a dál to budeme řešit, až bude vyřešeno to předtím“* · k jménu *„gemini nazval jevištěm. což se mi líbí“*.
 119. **Lucerna pod Zrcadlem bez obrazu, otázky nabízíme my; myšlenka bez nálady** (2026-12-08 večer, k ukázce labu): *„ASK se bude jmenovat Lucerna“* · *„v lucerně pod zrcadlem žádný obraz používat nebude“* · *„to, na co se může uživatel zeptat, je to, co mu máme my nabídnout“* · *„myšlenka bez nálady“* · k větě 4 *„tohle přece vyšlo z toho, co psal Gemini, a sám bys měl poznat, že tam dělal hromadu chyb“*.
+120. **Kenaz tři sféry, srozumitelná jména** (2026-12-08 22:21, k návrhu CODE-tune sloučit osm sfér do tří): *„mně nevadí, že tam bude více sfér, ale 8? to je trochu hodně. jak to má pak uživatel poznat, na co kliknout, je to prostě matoucí“* · *„takže teď je méně více. pak můžeme postupně přidávat nebo obměňovat“* · ke třem sférám *„1. souhlas“* · ke jménům *„srozumitelná. pořád se to testuje“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
