@@ -98,11 +98,19 @@ function _paintImgPin() {
     return (lbl ? ' · ' + lbl : '') + (mimo ? ' · ' + t('img_pin_offseason') : '');
   };
   if (si) {
-    si.innerHTML = '<option value="">— ' + escapeHtml(t('img_pin_random')) + ' —</option>' + rows.map(function (x) {
+    var moznost = function (x) {
       var id = _imgId(x);
       return '<option value="' + escapeHtml(id) + '"' + (row && _imgId(row) === id ? ' selected' : '') + '>' +
-        escapeHtml((x[11] ? x[11] + ' · ' : '') + zkr(isIs ? x[2] : x[3]) + sezona(x)) + '</option>';   // P22: sféra na začátku (owner „co testuju“)
-    }).join('');
+        escapeHtml((x[11] ? _imgStitek(x) + ' · ' : '') + zkr(isIs ? x[2] : x[3]) + sezona(x)) + '</option>';   // P22: sféra na začátku (owner „co testuju“)
+    };
+    // 2026-12-08: obrazy po sférách — nadpis „S4 · jméno (kolik obrazů)“, pod ním S4.1, S4.2; obrazy bez sféry nahoře jako dřív
+    var sfery = rows.map(function (x) { return x[11] || ''; }).filter(function (s, i, a) { return s && a.indexOf(s) === i; }).sort();
+    si.innerHTML = '<option value="">— ' + escapeHtml(t('img_pin_random')) + ' —</option>' +
+      rows.filter(function (x) { return !x[11]; }).map(moznost).join('') +
+      sfery.map(function (s) {
+        var jeji = rows.filter(function (x) { return x[11] === s; }), jm = _sferaJmeno(runa, s, lang);
+        return '<optgroup label="' + escapeHtml(s + (jm ? ' · ' + jm : '') + ' (' + jeji.length + ')') + '">' + jeji.map(moznost).join('') + '</optgroup>';
+      }).join('');
   }
   var alt = row ? String(row[isIs ? 4 : 5] || '').split('|') : [];
   if (sv) {
@@ -207,7 +215,7 @@ function _slozeniCteni() {
   // P22 2026-12-01 (owner „to stejné platí v reportu, abych viděl, co vidět mám“): sféra obrazu z 12. sloupce RUNE_IMAGES
   if (d.image && typeof RUNE_IMAGES !== 'undefined') {
     var obr = String(d.image).slice(0, 40), sf = RUNE_IMAGES.filter(function (x) { return x[11] && (x[2].slice(0, 40) === obr || x[3].slice(0, 40) === obr); })[0];
-    if (sf) out.push('sphere: ' + sf[11] + ' (' + sf[5] + ')');
+    if (sf) out.push('sphere: ' + _imgStitek(sf) + ' (' + (_sferaJmeno(sf[0], sf[11], 'en') || sf[5]) + ')');
   }
   // 2026-12-04: plán vět podle sféry (SFERY_VETY) — owner musí vědět, co testuje
   if (d.vety) out.push('sentence plan: ' + d.vety + ' (' + d.vety_runa + ') · no angle · sentences 2–4 from the sphere sources'

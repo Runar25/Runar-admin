@@ -168,6 +168,9 @@ PRIPADY = [
  # 2026-12-07: sváteční obraz bez ročního stropu · bez okna
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', '  if (!_svatekOkno(jm)) return false;', '  if (_svatekOkno(jm)) return true; else return false;'),
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'return !!s && n >= s.od && n <= s.do;', 'return !!s;'),
+ # 2026-12-08: obraz po slunovratu už před ním · štítek bez pořadí obrazu
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'solstice: { od: 1222,', 'solstice: { od: 1214,'),
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', "(i === -1 ? '' : '.' + (i + 1))", "''"),
  # 2026-12-04 (V4 skládačka): obraz se štítkem mimo SFERY_RUN jede bez řízení — náhrada za S1 musí spadnout
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'SFERY_RUN[p[0]] && SFERY_RUN[p[0]][p[1]]) || null;', 'SFERY_RUN[p[0]] && (SFERY_RUN[p[0]][p[1]] || SFERY_RUN[p[0]].S1)) || null;'),
  ('chyti', 'verify_image_aspect_key.js', 'v2/runar-runes.js', 'replace',
