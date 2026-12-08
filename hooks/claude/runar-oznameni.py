@@ -153,12 +153,14 @@ def spouste_zpravy(hook):
 
 # KOSTRA V4 K TOMU, O ČEM OWNER PÍŠE (2026-12-06, CODE-read, kniha selhání 2026-12-06-211743: „pokud to nevíš, tak je asi chyba, že tě nic nenutí si to
 # přečíst, když je potřeba“). souvislosti() hledá podle vzácných slov a u zprávy bez diakritiky našla staré texty, ne platný řádek. Tady se k pojmu
-# vypíše ŽIVÝ řádek kostry (nic se neopisuje, §20). Jen lane CODE-read (V4, DECISIONS 2026-12-06 (4)); řádek, který v kostře není, se ohlásí.
+# vypíše ŽIVÝ řádek kostry (nic se neopisuje, §20); řádek, který v kostře není, se ohlásí. Lane CODE-read (V4) vždy, ostatní jen když zpráva jmenuje
+# sféru, V4 nebo kostru (CODE-tune 2026-12-08, kniha selhání 2026-12-08-210043: owner se ptal na runu dne V4 session CODE-tune, hook mlčel a odpověď
+# zaměnila sféru za její obraz). Obraz, Ask a deník samy o sobě u ostatních lane znamenají dnešní appku, ne V4.
 KOSTRA = 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md'
 KOSTRA_POJMY = [
     (r'denn\w* run|run\w* dne|rune of the day', ['| runa dne |']),
     (r'myslenk|✦', ['| myšlenka ✦ |']),
-    (r'\bsfer|napeti', ['- **Sféry:**', '| 4 závěrečný hrot |']),
+    (r'\bsfer|napeti', ['- **Jak tomu lab rozumí**', '- **Sféry:**', '| volba sféry |', '| 4 závěrečný hrot |']),
     (r'\bobraz(y|u|e|em|ech|um)?\b|lidsk\w* situac|vrstv', ['- **Dva druhy ownerových vzorů**', '- **Obraz:**']),
     (r'\b3\.? vet|treti vet|vet\w* 3', ['| 3 třecí bod |']),
     (r'\b4\.? vet|ctvrt\w* vet|vet\w* 4', ['| 4 závěrečný hrot |']),
@@ -178,9 +180,9 @@ def kostra_v4(hook):
     if not txt.strip() or _re.match(r'\s*<(?!pasted_content)', txt):
         return ''
     lane = cti(os.path.join(LANE_DIR, str(hook.get('session_id') or '') + '.txt'))
-    if lane != 'CODE-read':
-        return ''
     ploche = ''.join(c for c in unicodedata.normalize('NFD', txt.lower()) if not unicodedata.combining(c))
+    if lane != 'CODE-read' and not _re.search(r'\bsfer|\bv4\b|\bkostr', ploche):
+        return ''
     chci = []
     for vzor, zac in KOSTRA_POJMY:
         if _re.search(vzor, ploche):

@@ -175,7 +175,12 @@ def over(d):
         ok('kostra V4: zpráva o Zrcadle a Lucerně ukáže jejich řádky i pokyn přečíst originál', '| Zrcadlo |' in r and '| Lucerna (Ask) |' in r and 'citace_ownera.py --ukaz' in r, r[:200])
         ok('kostra V4: „3. ano“ nic nepřidá', 'KOSTRA V4' not in kos('3. ano'), '')
         ok('kostra V4: obrazovka není obraz', 'KOSTRA V4' not in kos('1. obrazovka v menu je moc velka'), '')
-        ok('kostra V4: jiná lane ji nedostane', 'KOSTRA V4' not in kos('denni runa a myslenka', 'CODE-tune'), '')
+        ok('kostra V4: jiná lane ji bez slova o V4 nedostane', 'KOSTRA V4' not in kos('denni runa a myslenka', 'CODE-tune'), '')
+        # 2026-12-08, kniha selhání 2026-12-08-210043: doslova ownerova otázka, na kterou hook mlčel
+        r = kos('mame vymyselno jak bude vypadat denni runa pro V4?', 'CODE-tune')
+        ok('kostra V4: jiná lane ji dostane, když owner jmenuje V4', '| runa dne |' in r, r[:200])
+        r = kos('takze si musime definovat co je to sfera', 'CODE-tune')
+        ok('kostra V4: ke sféře i řádek, co sféra je', '- **Jak tomu lab rozumí**' in r and '| volba sféry |' in r and 'v kostře není' not in r, r[:200])
         shutil.rmtree(tmpk, ignore_errors=True)
 
         p = prepis('1. Hotovo.'); soubory.append(p)

@@ -3,9 +3,9 @@
  "session": "12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b",
  "lane": "CODE-tune",
  "citace": "nechapu. takze si musime definovat co je to sfera. jelikoz mi ukazujes obrazu sfer a na ne delas denni runu. mozna to bude dobry smer ale mzslim ze to mame vymyslene jinak\n\n1. vanocni se ma objevit pod svoji sferou kolem vanoc. \n2. protoze je neco spatne. to ze to rika je mozne, ale pokud je definice spravna tak by se to dit nemelo. \n3. tohle prave nechapu. kazda sfera mela mit vice obrazu. ale ne",
- "co": "",
- "kde_bydlelo": "",
- "trida": "",
- "zabrani": "",
+ "co": "V odpovědi na runu dne V4 jsem sféry Kenazu ukázal jen jménem a větou psanou z jednoho obrazu (oheň, světlo), bez toho, co sféra znamená — owner viděl obrazy místo sfér. A u Hagalazu, Isy, Raidha a Geba jsem nevěděl, že jimi owner zkoušel Kompas.",
+ "kde_bydlelo": "Co je sféra: kostra-v4.md oddíl 4 („Jak tomu lab rozumí“, „Sféry“) a historie H12, H13; význam každé sféry Kenazu bez obrazu: knihovna/sfery-vrstvy.json (pole situace). Runy Kompasu: docs/eval/2026-12-06-vyklady-myslenka/README.md oddíl 6, u sfér na to odkaz není.",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "hooks/claude/runar-oznameni.py vypisoval řádky kostry V4 jen lane CODE-read; teď je dostane každá lane, když owner jmenuje sféru, V4 nebo kostru, a ke sféře i řádek, co sféra je. Dvě zkoušky s ownerovými větami ve scripts/verify_hooky_claude.py.",
  "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
 }
