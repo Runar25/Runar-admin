@@ -14669,3 +14669,14 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** scripts/verify_image_pin.js (oddíl 8), scripts/verify_kostra_v4.js (otázka jako pravidlo)
 - **Nasazeno 2026-12-08** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v137 = v5.49, SW v955; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): kostra V4 (H92, H99), `system-obrazu.md` oddíly 9 a 10, `kruh-rozbor.md` oddíl 17, `kenaz-vety-navrh.md` oddíl 10, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (2) — Kostra V4 zkontrolovaná proti původním zprávám; do kruhu přibyly Zrcadlo, Lucerna a návrat; zápis bez dohledaného originálu neprojde
+
+- **Rozhodl:** owner 2026-12-08 (pokyn): *„máš projet celou kostru a udělat kompletní prověření, že na sebe všechno navazuje a kruh se uzavírá“*, *„máš si v tom udělat takový systém, že se to dít nebude“*; (směr) *„Lucerna zatím
+  zůstane ASK v novém kabátu, jen bude mít novou nápovědu otázek“*.
+- **Proč:** lab podruhé za týden zapsal ownerovu otázku jako pravidlo. Rejstřík přitom u bodů ověřoval jen, že neodporují jádru, nikdy proti tomu, co owner opravdu napsal.
+- **Co:** 99 bodů proti originálům: žádný není celý vymyšlený, asi dvacet řádků kostry říkalo víc, něco jiného nebo starší verzi a je opravených. Nové body H100–H114. Zrcadlo = lidská situace sféry v jedné části života, bez obrazu;
+  Lucerna = Ask. Z návrhů Gemini nepřevzata dvoukroková Lucerna, jména emocí ani seznam částí života.
+- **Ověřeno:** čtyři nezávislé posudky bez API, 28 jejich citací znovu dohledaných strojem. V appce se nic nezměnilo.
+- **Nosič:** scripts/utils/citace_ownera.py, scripts/verify_kostra_v4.js
+- Affected doc(s): kostra V4, `kruh-rozbor.md` oddíl 18, `zrcadlo-lucerna.md`, `knihovna/lidske-situace.md`, `system-obrazu.md`, RUNAR_BACKLOG.md — týž den.

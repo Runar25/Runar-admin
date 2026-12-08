@@ -277,6 +277,8 @@ Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Z
   verze: runa dne + jedno volné pole s neměnnou výzvou hlasem zrcadla · volitelné „vrátit se“ (druhá poznámka později) · seznam / kalendář
   bez počítadla · hledání podle runy · uložení na serveru, koncept nikdy tiše neztratit. **První verze postavena** (DECISIONS 2026-11-17 (2));
   na později: zrcadlo měsíce, „tento den před rokem“, export, nálada.
+- [ ] **Týden u runy dne a placený souhrn** (owner ke Gemini, výměny 24 a 26, zapsáno 2026-12-08, do té doby chybělo): člověk vidí celý týden a runu každého dne; souhrn týdne *„už to není zdarma. to se mi líbí“*. Odporuje
+  staršímu „zdarma“ níž → potvrdit s ownerem (kostra V4 otevřené 50). Jméno „týdenní zrcadlo“ nepoužívat, Zrcadlo je teď jiná věc.
 - [ ] **Souhrn týdne / měsíce z run dne** (owner 2026-11-17: *„na základě rune of the day … určitý souhrn za týden, měsíc, kde bude výklad
   z run, co byly rune of the day“*). Vzor: popis větve od CODE-tree (2026-11-14, výstupy `eval_out/vetev_popis_*.json`, owner *„správný
   směr“*, *„jde o runy, obraz není potřeba“*; builder necommitnutý). Owner 2026-11-17: nejčastější runa = základ, ostatní se k ní přidávají
@@ -1201,6 +1203,12 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   (36 volání přes sol) owner 2026-11-04 odmítl (*„2. ne“*) — položka zůstává otevřená, jiný postup napřed s ownerem.
   *2026-11-16:* táž půlvěta odebraná u tipu „Where does this get hard?“ — scéna 5/12 → 0/12, pojistka 7 → 10/12; owner *„obraz lepší“*,
   půlvěta zůstává (DECISIONS 2026-11-16 (3), `docs/eval/2026-11-16-ask-tezkost/`).
+
+### Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 2026-12-08, CODE-read)
+- [ ] **Runa dne V4 pro Kenaz do appky** (9f99c6c9 owner *„už bychom měli taky nasadit“*). Je: tři věty, které owner viděl, návrhy pro S2 a S4. Chybí: S1, S3, islandština všech, proklik z runy dne do čtení téže sféry. Bez prokliku
+  kruh nevede (`docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 18).
+- [ ] **Hodnocení obrazu přímo v hlášení** (2677104d owner *„pořád nevidím, kde je hodnocení obrazu. potřebuju je mít třeba tady v reportech, kde kliknu“*). Známka má jít k obrazu do dat (kostra V4 H39), ne jen do textu hlášení.
+- [ ] **Hrnek: prasklina nic neříká** (ce7f1a88). Obraz nemá podtext; owner popsal tři pokračování (používat opatrně · dát na poličku · praskne úplně) a chce, aby hrnek byl oblíbený. Podklad pro S1 s otevřeným začátkem (kostra V4 H100).
 
 ### Hlášení z appky 2026-12-07 — Kenaz, test V4 (načtena 2026-12-07, CODE-read)
 - [x] ✅ *(opraveno 2026-12-07 cda0175, v5.47, DECISIONS 2026-12-07 (2) · ověřeno 2026-12-07 kontrolou zadání `verify_image_pin.js`, čtení v appce ještě ne)* **Kenaz A prozradí hned, co je v botě** (85c118c3). Písek zůstal, vedle něj konvice, tužka a svíčka s otevřeným začátkem.
