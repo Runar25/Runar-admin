@@ -180,16 +180,18 @@ Owner: *„žádný místo. písek v botě chci. prostě ho přidej“*, *„nen
 - **Co sledovat v appce:** jestli konvice a tužka neprozradí pokračování ve větě 1; jestli se u ohně střídají tři konce; jestli věta 2 u tužky neskončí jako poučka o správné míře.
 
 ## 10. Sféra S4 „co volá o pozornost“ celá (2026-12-08, owner „15. ano“; runa dne a ukázka neschválené)
+**Přepracováno týž den podle návodu.** První verze návod minula: konvice šla rovnou do kódu a runa dne vznikla z pískání, ne ze sféry (owner: *„je to ze sféry, nebo jsi to udělal jen na obraz?“*). Síly a sféra: [sfery-vrstvy.json](../2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json)
+Kenaz S4 — pozornost je u jedné věci a druhá volá zpoza okraje; z ownerova popisu *„Neosvítí celý svět. Jen malý prostor před tebou“*.
 **O čem je:** něco volá a člověk má ruce plné něčeho jiného. Obě možnosti jsou v pořádku, každá něco dá a něco vezme; čtení neříká, která je lepší.
 | část | text | stav |
 |---|---|---|
-| runa dne | *What is still calling after everyone has got used to the sound?* — Co volá dál, i když si na ten zvuk už všichni zvykli? | návrh, 12 slov; není v appce |
+| runa dne | *What still asks for attention, and what has already stopped asking?* — Co si o pozornost ještě říká a co už přestalo? | návrh, 11 slov, ze sféry: sedí na konvici i na písek v botě; není v appce |
 | obraz S4.1 | *On the way up the slope, the sand in your boot starts deciding every step.* | v appce, owner chce nechat |
-| obraz S4.2 | *The kettle whistles on the stove, but the work in hand is almost done.* | v appce od v5.47 |
-| věta 3, dodělá práci | *The last stitch goes in, and by then the kettle has boiled dry.* — má hotovo, voda je pryč | v appce |
-| věta 3, vstane hned | *The work is set down, the kettle comes off the heat, and the thread is hard to find again.* — voda je v pořádku, nit ztracená | v appce |
+| obraz S4.2 | *The kettle whistles, but the unfinished work will not let go.* | v appce od v5.50 |
+| věta 3, zůstane u práce | *The hands keep working, and the whistle gets into every movement.* — dělá dál, ale pískání mu leze do rukou | v appce |
+| věta 3, vstane | *The kettle comes off the heat, and the thread is hard to find again.* — je ticho a nit ztracená | v appce |
 | myšlenka ✦ | *Later is also a decision.* — I „později“ je rozhodnutí | v appce |
-**Proč zrovna tahle runa dne:** najde se v ní zanedbaná věc, člověk, který se pořád ozývá, i něco dobrého, co čeká. Neopakuje větu 2 ani myšlenku; z obrazu v ní zůstal jen zvuk.
-**Ukázka celého čtení (napsal lab, ne model appky):** *The kettle is whistling on the stove, and the work in hand is nearly done. Kenaz shows how the loudest call can drown out the one that matters. The last stitch goes in, and by then the kettle has
-boiled dry. What got finished, and what went unanswered meanwhile?* ✦ *Later is a decision too.*
-**Poznámka u čtení:** v deníku u uloženého čtení stejné pole jako u runy dne, *What stayed with you* (existující text i komponenta). Není postavené, čeká na ownera.
+**Vyvařená voda** je pryč: pískání samo říká, že něco volá. Voda jen trestala toho, kdo zůstal u práce, a dělala z druhé cesty tu správnou.
+**Ukázka celého čtení (napsal lab, ne model appky):** *The kettle is whistling, and the unfinished work will not let go. Kenaz lights one small space at a time, and whatever is left outside it goes on calling. The hands keep working, and the
+whistle gets into every movement. What is it like to stay with one thing and never be quite alone with it?* ✦ *Later is a decision too.*
+**Poznámka u čtení:** owner 2026-12-08: do BACKLOGu.

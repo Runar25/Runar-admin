@@ -246,8 +246,8 @@ hotový obraz z knihovny (kostra oddíl 5). Věta 3 navíc jen vysvětlila koře
 ## 17. Učit dívat se jinak — co z kritiky labu zůstalo po ownerově odpovědi (2026-12-08, H91, H99)
 Lab 2026-12-07 sepsal sedm výhrad. Owner je prošel; zůstalo tohle:
 1. **Napřed zjistit, jestli to funguje.** Všechno se teď staví kvůli tomu.
-2. **Rúnar si nepamatuje, co už člověku řekl.** Střídají se obrazy a konce, ale nikde není zapsané, jaké sdělení člověk dostal. Musí se dodělat, než to půjde ven (BACKLOG „PŘED SPUŠTĚNÍM“).
-3. **Poznámka u čtení.** Runa dne má v deníku pole, kam si člověk napíše, co v něm zůstalo. Čtení ho nemá. Návrh labu, čeká na ownera.
+2. **Rúnar si pamatuje, co člověku řekl** (opraveno 2026-12-08, lab tvrdil opak bez ověření). U každého čtení je v deníku celý text i to, z čeho vzniklo: obraz, pokračování, zdroj myšlenky (`readings.prompt_draws`). Server podle toho nedá tentýž obraz ani pokračování, dokud se nevystřídají ostatní (`prompt_state`), a Ask zná předchozí otázku i odpověď. Model sám starší čtení při psaní nedostává.
+3. **Poznámka u čtení.** Runa dne má v deníku pole, kam si člověk napíše, co v něm zůstalo; čtení ne. Owner: do BACKLOGu.
 4. **Obě cesty bez známky.** Obraz ukáže dvě možnosti, každá něco dá a něco vezme. Slova jako „škodí“ do popisu nepatří: tvrdila by, která cesta je špatná.
 Ostatní výhrady pryč: byly to zkratky labu, kterým nebylo rozumět, nebo opakovaly, co už v kostře je (definice runy pod čtením H58, těžké runy 4J5).
 
@@ -269,7 +269,7 @@ Ostatní výhrady pryč: byly to zkratky labu, kterým nebylo rozumět, nebo opa
 **Kde se kruh dnes trhá** (od nejdůležitějšího):
 1. **Z runy dne nevede cesta do čtení.** Bez ní je kruh jen na papíře. Owner chce runu dne V4 u Kenazu nasadit (H114).
 2. **Návrat v kostře chyběl úplně**, i když ho owner ke Gemini popsal. Doplněno (H106).
-3. **Rúnar si nepamatuje, co už řekl** (BACKLOG „PŘED SPUŠTĚNÍM“). Se Zrcadlem to bude ještě důležitější: části mají jít hlouběji, ne opakovat.
+3. ~~Rúnar si nepamatuje, co už řekl~~ — nebyla to pravda, viz oddíl 17 bod 2.
 4. **Věta 4 a ✦ se můžou krýt.** Jestli věta 4 zůstane u obrazu, jsou od sebe bezpečně; dnes mluví obě o člověku (otevřené 47).
 5. **Ask hodně opakuje čtení** (otevřené 40). Zrcadlo mu dá nový začátek, ale nabídnuté otázky se musí zkusit.
 **Co drží:** sféra opravdu spojuje všechno; runa dne a ✦ jsou stejný druh věty; archetypy situací mají konečně místo.

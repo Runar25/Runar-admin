@@ -238,6 +238,11 @@ function test() {
   pocet++; if (!opakovaniFigury([{ kde: 'a', runa: 'Isa', en: 'The ice is not the end, only a pause.' }, { kde: 'b', runa: 'Isa', en: 'The river is not gone; it simply waits.' }]).length) sel.push('figura 2× u jedné runy');
   pocet++; if (!opakovaniFigury(Array.from({ length: 10 }, (_, i) => ({ kde: 'x' + i, runa: 'R' + i, en: i < 2 ? 'A circle closed, not a loss.' : 'The wave takes the shoes.' }))).length) sel.push('figura 2 z 10');
   if (opakovaniFigury([{ kde: 'a', runa: 'Kenaz', en: 'Kenaz is a light that reaches only a step ahead.' }, { kde: 'b', runa: 'Kenaz', en: 'Once the troll is named, no one sees plain rock.' }]).length) sel.push('falešně červená: samotné „only“ / samotné popření');
+  { const rk = (zm) => Object.assign(['Kenaz', 'any', 'is', 'A b.', '', '', 'D', '', '', '', '', 'S4', 'x'], zm || {}), kn = [{ id: 'K', en: 'A b', is: 'is', sfera: 'Kenaz S4' }];
+    if (vAppce([rk()], {}, kn).length) sel.push('obraz z knihovny v appce neprošel');
+    if (vAppce([rk({ 12: undefined })], {}, []).length) sel.push('falešně červená: obraz v2 bez plánu vět');
+    for (const [jm, r, sv, k] of [['obraz v appce bez návodu', rk(), {}, []], ['jiná islandština v appce', rk({ 2: 'annað' }), {}, kn], ['jiná sféra v appce', rk({ 11: 'S2' }), {}, kn],
+      ['sváteční obraz bez návodu', rk({ 1: 'jol', 12: undefined }), { jol: {} }, []]]) { pocet++; if (!vAppce([r], sv, k).length) sel.push(jm); } }
   if (sel.length) { console.log('FAIL scripts/verify_obrazy_navrh.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_obrazy_navrh --test: ' + pocet + ' útoků chyceno, 2 správné případy prošly');
 }
@@ -265,6 +270,29 @@ function opakovaniFigury(polozky) {   // polozky: [{kde, runa, en}]
 }
 module.exports = { figura, opakovaniFigury };
 
+// ── Obraz V4 v appce musí mít záznam v knihovně (2026-12-08, owner: „děláš návrhy těch obrazů podle našeho návodu??“). Lab 2026-12-06 až 08 přidal osm obrazů
+// rovnou do kódu; kontrola viděla jen obrazy-navrh.json, takže je návod (vrstvy → sféra → slova → posudek) minul. Teď: řádek RUNE_IMAGES s klíčem plánu vět
+// (13. sloupec) nebo svátkem (IMG_SVATKY) má v knihovně záznam se STEJNÝM anglickým i islandským zněním. STARSI = skládačka Kenazu 2026-12-04 (slova a posudek
+// v docs/eval/2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md); seznam se jen zkracuje.
+const STARSI = new Set(['pisek', 'vrchol', 'lzice', 'svicka']);
+function vAppce(radky, svatky, knihovna) {
+  const v = [], n = (s) => norm(s).replace(/\.$/, '');
+  for (const r of radky) {
+    if (!(r[12] || svatky[r[1]]) || STARSI.has(r[12])) continue;
+    const z = knihovna.find((o) => n(o.en) === n(r[3]));
+    if (!z) v.push('v2/runar-character.js: obraz „' + r[3] + '“ (' + r[0] + ') není v knihovně V4 — napřed návod (system-obrazu.md oddíl 7), pak appka');
+    else if (n(z.is) !== n(r[2])) v.push('v2/runar-character.js: obraz „' + r[3] + '“ má v appce jinou islandštinu než v knihovně (' + z.id + ')');
+    else if (String(z.sfera || '').split(' ')[0] !== r[0] || (r[11] && z.sfera !== r[0] + ' ' + r[11])) v.push('v2/runar-character.js: obraz „' + r[3] + '“ je v appce ' + r[0] + ' ' + (r[11] || '') + ', v knihovně ' + z.sfera);
+  }
+  return v;
+}
+function radkyAppky() {
+  const vm = require('vm'), S = { console, window: {}, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} } };
+  vm.createContext(S);
+  for (const f of ['runar-config.js', 'runar-runes.js', 'runar-character.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'v2', f), 'utf8'), S);
+  return { radky: vm.runInContext('RUNE_IMAGES.filter(function (r) { return !_imgVypnuto(r); })', S), svatky: vm.runInContext('IMG_SVATKY', S) };
+}
+
 if (process.argv[2] === '--test') test();
 else if (require.main === module) {
   const soubory = najdi(path.join(ROOT, 'docs', 'eval'), []);
@@ -283,6 +311,10 @@ else if (require.main === module) {
     }
   }
   vady.push(...opakovaniFigury(texty));
+  try {
+    const a = radkyAppky(), kn = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/eval/2026-11-26-v4-sfery/knihovna/obrazy-navrh.json'), 'utf8')).obrazy || [];
+    vady.push(...vAppce(a.radky, a.svatky, kn));
+  } catch (e) { vady.push('v2/runar-character.js: obrazy appky nejdou porovnat s knihovnou V4 — ' + e.message); }
   if (vady.length) { for (const v of vady) console.log('FAIL  ' + v); process.exit(1); }
   console.log('OK  návrhy obrazů: ' + soubory.length + ' souborů — sféra = děj mezi vrstvami, každé slovo nese vrstvu nebo jeviště, metrické jednotky, nejvýš ' + MAX + ' slov');
 }

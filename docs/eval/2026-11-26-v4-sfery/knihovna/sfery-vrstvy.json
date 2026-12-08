@@ -66,6 +66,36 @@
    "nazev": "chata v horách za špatného počasí",
    "domena": "Wayfaring",
    "zdroj": "owner 2026-12-03 (kostra H63): chata v horách při špatném počasí, kde člověk najde dřevo"
+  },
+  {
+   "id": "plotna",
+   "nazev": "konvice na plotně a rozdělaná práce",
+   "domena": "Hearth",
+   "zdroj": "owner 2026-12-07 ke Gemini (výměna 94): pískající konvice a nedodělaná práce, která tě nepustí"
+  },
+  {
+   "id": "kresleni",
+   "nazev": "kreslení tužkou",
+   "domena": "Craft",
+   "zdroj": "owner 2026-12-07 ke Gemini (výměna 88): moc přitlačíš a papír se protrhne, málo a čára není vidět"
+  },
+  {
+   "id": "stedry-vecer",
+   "nazev": "Štědrý večer v kostele se svíčkami",
+   "domena": "Hearth",
+   "zdroj": "owner 2026-12-04 „dobrý obraz kolem Vánoc“"
+  },
+  {
+   "id": "vanocni-stul",
+   "nazev": "vánoční stůl a dárky",
+   "domena": "Hearth",
+   "zdroj": "lab 2026-12-07, owner 2026-12-08 „zkus to“"
+  },
+  {
+   "id": "zimni-rano",
+   "nazev": "ráno po nejdelší noci",
+   "domena": "Land",
+   "zdroj": "lab 2026-12-07, owner 2026-12-08 „zkus to“"
   }
  ],
  "runy": {
@@ -617,6 +647,326 @@
      "souboj": {
       "typ": "C",
       "proc": "stav sdíleného prostoru, tah přijde se stínem. Shoda (soudce: hraničně A). slepý soudce + lab 2026-12-05 (kruh-rozbor.md oddíl 14)"
+     }
+    }
+   }
+  },
+  "Kenaz": {
+   "vrstvy": {
+    "V1": {
+     "nazev": "světlo, které stačí jen na malý prostor",
+     "lidsky": "pozornost, zájem, teplo — je jich omezeně a míří vždy jen někam",
+     "citace": [
+      "Neosvítí celý svět. Jen malý prostor před tebou"
+     ],
+     "podoby": [
+      "kruh světla u ohně",
+      "svíčka",
+      "práce, od které se nejde odtrhnout",
+      "chůze, která jde dál"
+     ]
+    },
+    "V2": {
+     "nazev": "co tam bylo celou dobu",
+     "lidsky": "věc, která čeká nebo volá, ať se na ni díváme, nebo ne",
+     "citace": [
+      "něco, co tam bylo celou dobu, ale ve tmě to nemělo tvar"
+     ],
+     "podoby": [
+      "něco v botě",
+      "pískání konvice",
+      "prasklina v hrnku",
+      "cesta, které se člověk vyhnul"
+     ]
+    },
+    "V3": {
+     "nazev": "obrys",
+     "lidsky": "chvíle, kdy nejasná věc dostane tvar",
+     "citace": [
+      "Něco, co bylo nejasné, dostane obrys."
+     ],
+     "podoby": [
+      "čára tužkou",
+      "zrnko na dlani",
+      "výhled z vrcholu"
+     ]
+    },
+    "V4": {
+     "nazev": "už to nejde nevidět",
+     "lidsky": "poznání, které nejde vzít zpátky",
+     "citace": [
+      "Když světlo dopadne na věc, už ji nemůžeš vidět tak jako předtím."
+     ],
+     "podoby": [
+      "vada na oblíbené věci",
+      "zkratka uviděná až z vrcholu"
+     ]
+    },
+    "V5": {
+     "nazev": "s čím se dá pracovat",
+     "lidsky": "materiál, který má taky co říct",
+     "citace": [
+      "A s tím přichází možnost něco vytvořit, opravit nebo změnit."
+     ],
+     "podoby": [
+      "měkký papír",
+      "dřevo se sukem",
+      "žhavé železo"
+     ]
+    },
+    "V6": {
+     "nazev": "péče",
+     "lidsky": "co oheň potřebuje, aby hořel dál",
+     "citace": [
+      "oheň potřebuje potravu",
+      "bez péče zase zhasne"
+     ],
+     "podoby": [
+      "přiložené dřevo",
+      "plamen přenesený na jinou svíčku",
+      "ruka kolem plamene"
+     ]
+    }
+   },
+   "sfery": {
+    "S1": {
+     "nazev": "Odhalení",
+     "citace": [
+      "světlo, které ukáže něco, co bychom raději neviděli"
+     ],
+     "deje": "V1 dopadne na V2 a platí V4",
+     "vrstvy": [
+      "V1",
+      "V2",
+      "V4"
+     ],
+     "situace": "Člověk uvidí něco, co měl celou dobu před sebou, a už to nejde vzít zpátky.",
+     "stin": "raději se nedívat; nebo vidět už jen tu vadu",
+     "souboj": {
+      "typ": "C",
+      "proc": "odhalení proběhne, tah je v tom, co s ním (lab 2026-12-08)"
+     }
+    },
+    "S2": {
+     "nazev": "Tvoření",
+     "citace": [
+      "A s tím přichází možnost něco vytvořit, opravit nebo změnit."
+     ],
+     "deje": "V3 vzniká ve V5, které má vlastní hlas",
+     "vrstvy": [
+      "V3",
+      "V5"
+     ],
+     "situace": "Člověk něco tvoří a věc mu v rukou říká, kolik snese.",
+     "stin": "tlačit plán silou; nebo nepřitlačit nikdy",
+     "souboj": {
+      "typ": "A",
+      "proc": "kolik přitlačit, není rozhodnuto (lab 2026-12-08)"
+     }
+    },
+    "S3": {
+     "nazev": "Péče o oheň",
+     "citace": [
+      "oheň potřebuje potravu",
+      "To, čemu věnuješ pozornost, může růst."
+     ],
+     "deje": "V6 drží V1, bez ní V1 slábne",
+     "vrstvy": [
+      "V6",
+      "V1"
+     ],
+     "situace": "Co člověk živí, roste; na co zapomene, slábne.",
+     "stin": "zapálit deset ohňů a žádný neuživit",
+     "souboj": {
+      "typ": "A",
+      "proc": "přiloží se, nebo ne (lab 2026-12-08)"
+     }
+    },
+    "S4": {
+     "nazev": "Co volá o pozornost",
+     "citace": [
+      "Neosvítí celý svět. Jen malý prostor před tebou",
+      "To, čemu věnuješ pozornost, může růst."
+     ],
+     "deje": "V1 je u jedné věci a V2 volá zpoza okraje",
+     "vrstvy": [
+      "V1",
+      "V2"
+     ],
+     "situace": "Člověk se něčemu věnuje a něco jiného si říká o jeho pozornost. Na obojí naráz nestačí.",
+     "stin": "běžet za vším, co volá; nebo přestat slyšet",
+     "souboj": {
+      "typ": "A",
+      "proc": "pozornost stačí na jedno a nerozhodlo se, na co (lab 2026-12-08)"
+     }
+    },
+    "S5": {
+     "nazev": "Pravá velikost věcí",
+     "citace": [
+      "něco, co tam bylo celou dobu, ale ve tmě to nemělo tvar"
+     ],
+     "deje": "V2 bez obrysu je velké, jak se cítí, a V1 jde dál kolem",
+     "vrstvy": [
+      "V2",
+      "V1"
+     ],
+     "situace": "Na co se člověk nepodívá, to má velikost pocitu.",
+     "stin": "nést to dál, protože se to ještě dá vydržet",
+     "souboj": {
+      "typ": "A",
+      "proc": "podívat se, nebo jít dál (lab 2026-12-08)"
+     }
+    },
+    "S6": {
+     "nazev": "Oheň svolá lidi",
+     "citace": [
+      "oheň potřebuje potravu"
+     ],
+     "deje": "V1 drží lidi pohromadě, dokud je V6",
+     "vrstvy": [
+      "V1",
+      "V6"
+     ],
+     "situace": "U společného tepla je dobře všem a někdo musí přiložit.",
+     "stin": "každý čeká na druhého",
+     "souboj": {
+      "typ": "A",
+      "proc": "kdo přiloží, není rozhodnuto (lab 2026-12-08)"
+     }
+    },
+    "S7": {
+     "nazev": "Předané světlo",
+     "citace": [
+      "Možná už nějaké máš.",
+      "bez péče zase zhasne"
+     ],
+     "deje": "V1, které mám, může skrz V6 dát světlo jinému a neubude",
+     "vrstvy": [
+      "V1",
+      "V6"
+     ],
+     "situace": "Člověk má něco, co by druhému pomohlo, a bojí se, že o to přijde.",
+     "stin": "nechat si světlo pro sebe",
+     "souboj": {
+      "typ": "A",
+      "proc": "předat, nebo chránit (lab 2026-12-08)"
+     }
+    }
+   }
+  },
+  "Jera": {
+   "vrstvy": {
+    "V1": {
+     "nazev": "čas, který pracuje",
+     "lidsky": "něco se děje samo, i když se na to nikdo nedívá",
+     "citace": [
+      "Jera je čas, který pracuje."
+     ],
+     "podoby": [
+      "nejdelší noc, která skončila",
+      "semeno v zemi",
+      "kynutí"
+     ]
+    },
+    "V2": {
+     "nazev": "zatím nic není vidět",
+     "lidsky": "chvíle, kdy důkaz chybí",
+     "citace": [
+      "Dlouho se nic neděje — alespoň ne tak, aby to bylo vidět."
+     ],
+     "podoby": [
+      "ráno stejně tmavé",
+      "holý záhon"
+     ]
+    },
+    "V3": {
+     "nazev": "co vyroste",
+     "lidsky": "důsledek, dobrý i těžký",
+     "citace": [
+      "čas nakonec odhalí, co skutečně rostlo"
+     ],
+     "podoby": [
+      "úroda",
+      "delší den"
+     ]
+    }
+   },
+   "sfery": {
+    "S1": {
+     "nazev": "Obrat, který ještě není vidět",
+     "citace": [
+      "Dlouho se nic neděje — alespoň ne tak, aby to bylo vidět.",
+      "Některé věci potřebují právě to, co jim člověk nejhůř umí dát — čas a prostor."
+     ],
+     "deje": "V1 už se obrátil a drží V2",
+     "vrstvy": [
+      "V1",
+      "V2"
+     ],
+     "situace": "Něco se už změnilo k lepšímu nebo k horšímu a člověk to ještě nepozná.",
+     "stin": "chtít důkaz hned a vykopat semeno",
+     "souboj": {
+      "typ": "B",
+      "proc": "čas pracuje vždy, otevřená je jen trpělivost člověka (lab 2026-12-08)"
+     }
+    }
+   }
+  },
+  "Othila": {
+   "vrstvy": {
+    "V1": {
+     "nazev": "co přešlo z rukou do rukou",
+     "lidsky": "zvyk nebo věc, kterou tu měli už ti před námi",
+     "citace": [
+      "věci, které přešly z rukou před tebou do tvých"
+     ],
+     "podoby": [
+      "prostřený stůl",
+      "recept",
+      "nářadí po dědovi"
+     ]
+    },
+    "V2": {
+     "nazev": "co si neseme, aniž to víme",
+     "lidsky": "dělá se to, protože se to tak dělá",
+     "citace": [
+      "Je to také všechno, co si člověk nese, aniž si to vždy uvědomuje"
+     ],
+     "podoby": [
+      "postaru",
+      "místo u stolu"
+     ]
+    },
+    "V3": {
+     "nazev": "otázka, co nést dál",
+     "lidsky": "chvíle, kdy se zvyk stane volbou",
+     "citace": [
+      "Co z nich chceš skutečně nést dál?"
+     ],
+     "podoby": [
+      "někdo se zeptá proč",
+      "věc odložená na půdu"
+     ]
+    }
+   },
+   "sfery": {
+    "S1": {
+     "nazev": "Co se dědí",
+     "citace": [
+      "Je to také všechno, co si člověk nese, aniž si to vždy uvědomuje",
+      "Co z nich chceš skutečně nést dál?"
+     ],
+     "deje": "V1 se děje podle V2, dokud nepřijde V3",
+     "vrstvy": [
+      "V1",
+      "V2",
+      "V3"
+     ],
+     "situace": "Doma se něco dělá odjakživa a někdo se zeptá proč.",
+     "stin": "držet zvyk, i když už nic neříká; nebo ho zahodit bez podívání",
+     "souboj": {
+      "typ": "A",
+      "proc": "nechat, nebo změnit (lab 2026-12-08)"
      }
     }
    }

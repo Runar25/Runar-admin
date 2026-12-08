@@ -493,7 +493,7 @@
   },
   "H58": {
    "typ": "rozhodnutí",
-   "overeno": "definice runy jako věta pod čtením souhlasí s 4J8 a s ownerovým 2026-12-02 18:04 („chci ji vidět i mimo naše 4 věty a mimo Ask“); „ověřit vše, i ode mě“ = CLAUDE.md §24",
+   "overeno": "definice runy jako věta pod čtením souhlasí s 4J8 a s ownerovým 2026-12-02 18:04 („chci ji vidět i mimo naše 4 věty a mimo Ask“); „ověřit vše, i ode mě“ = CLAUDE.md §24 · 2026-12-08 owner definici ve čtení nechce (H116); z H58 platí dál ověřovat všechno a vzory jako měřítko",
    "otazka": "řečnická výtka; pravidlem jsou věty o definici pod čtením a o ověřování všeho",
    "puvod": {
     "otisk": "0f341d8843a7",
@@ -1210,6 +1210,35 @@
      "hlášení z appky"
     ],
     "nejnizsi_shoda": 0.33,
+    "priznaky": []
+   }
+  },
+  "H115": {
+   "typ": "pokyn",
+   "overeno": "lab 2026-12-08 návrhy Gemini bez ownerova komentáře jen odložil („nepřevzal jsem“) místo názoru",
+   "otazka": "„asi“ patří k tomu, že pochvala je směr, ne rozhodnutí; pokyn posoudit a zeptat se je jednoznačný",
+   "puvod": {
+    "otisk": "bbee41f43e61",
+    "kde": [
+     "2026-12-08 20:52 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.92,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
+  },
+  "H116": {
+   "typ": "směr",
+   "overeno": "novější než H58 (věta s definicí pod čtením) a 2026-12-05 „nevím, kde se to má použít“; dnešní texty runy dne = supabase/functions/_shared/runa_dne_knihovna.mjs",
+   "otazka": "„přemýšlím“ patří k místu pro statický text; že definice nebude ve čtení, řekl jasně",
+   "puvod": {
+    "otisk": "6476229451de",
+    "kde": [
+     "2026-12-08 20:52 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
   }

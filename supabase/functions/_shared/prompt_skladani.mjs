@@ -134,7 +134,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.46 (2026-12-07): Kenaz A–H (EN test) — ✦ ze sféry u všech a bez obracení na čtenáře; pokyn věty 2 bez „plain“ a „holds“
 // v5.47 (2026-12-07): Kenaz — konvice, tužka, druhá svíčka, třetí konec ohně; sféry jedna řada S1–S7; sváteční obrazy jen kolem svátku a jednou za rok
 // v5.48 (2026-12-07): Kompas EN — význam na místě, dvě osy a jedno sdělení místo příběhu v obraze; místa nad/pod = opora a překážka (EN + IS)
-const RUNAR_PROMPT_VERSION = 'v5.49-holiday-images';   // 2026-12-08: sváteční obrazy pro Jeru (po slunovratu), Gebo a Othilu (Vánoce)
+// v5.49 (2026-12-08): sváteční obrazy pro Jeru (po slunovratu), Gebo a Othilu (Vánoce)
+const RUNAR_PROMPT_VERSION = 'v5.50-kettle-thread';   // 2026-12-08: Kenaz konvice, tužka a druhá svíčka podle návodu — práce, která nepustí; bez vyvařené vody; žádné pokračování netrestá
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -4533,14 +4534,15 @@ var RUNE_IMAGES = [
   // pracovní štítky nových sfér, které SFERY_RUN nezná → obraz jede bez řízení úhlu, konce a ✦ (jako obraz bez sféry); štítek vidí admin
   // ve volbě obrazu a v READING COMPOSITION. F (oheň potřebuje potravu) = dnešní S3 se stejným slovem významu → pod S3, s řízením.
   ['Kenaz', 'any', 'Á leiðinni upp hlíðina fer sandur í skónum að ráða hverju skrefi.', 'On the way up the slope, the sand in your boot starts deciding every step.', 'það sem lítill hlutur sýnir', 'what a small thing shows', 'E', '', '', '', '', 'S4', 'pisek'],
+  // 2026-12-08 konvice podle návodu (knihovna K-S4-konvice): vrácený smysl, který owner pochválil (nedodělaná práce tě nepustí), bez „almost done“.
   // 2026-12-07 (owner: písek nechat, konvici a tužku přidat): další obrazy S4 a S2, oba s otevřeným začátkem.
-  ['Kenaz', 'any', 'Flautan á katlinum gellur en verkið er alveg að klárast.', 'The kettle whistles on the stove, but the work in hand is almost done.', 'það sem kallar á athygli', 'what calls for attention', 'D', '', '', '', '', 'S4', 'konvice'],
+  ['Kenaz', 'any', 'Flautan á katlinum gellur en þú getur ekki slitið þig frá hálfkláruðu verki.', 'The kettle whistles, but the unfinished work will not let go.', 'það sem kallar á athygli', 'what calls for attention', 'D', '', '', '', '', 'S4', 'konvice'],
   ['Kenaz', 'any', 'Á toppnum hristirðu úr skónum sandkorn sem virtist vera steinn.', 'At the top you shake out a grain of sand that felt like a stone.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'S5'],
   // 2026-12-06 (owner „zkusíme v appce“): B a G s otevřeným začátkem — co se stane dál, dostane až věta 3 (SFERY_VETY.pokr). Předchozí dva obrazy vypnuté (IMG_VYPNUTE).
   ['Kenaz', 'any', 'Það er eitthvað í skónum sem meiðir eins og steinn, en áfram er gengið.', 'Something in the boot presses like a stone, and the walk goes on.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'S5', 'bota'],
   ['Kenaz', 'any', 'Af toppnum sérðu að leiðin sem þú forðaðist var sú stysta allan tímann.', 'From the summit you see the path you avoided was the shortest all along.', 'það sem ekki verður aftur tekið', 'what cannot be taken back', 'E', '', '', '', '', 'S1', 'vrchol'],
   ['Kenaz', 'any', 'Þegar þú tálgar skeið við eldavélina lendirðu á kvisti og skaftið verður að sveigja fram hjá honum.', 'Carving a spoon by the stove, you hit a knot, and the handle must curve around it.', 'það sem efniviðurinn leyfir', 'what the material allows', 'D', '', '', '', '', 'S2', 'lzice'],
-  ['Kenaz', 'any', 'Blýantsstrikið sést varla og pappírinn er mjúkur.', 'The pencil line is almost too faint to see, and the paper is soft.', 'hversu mikið er nóg', 'how much is enough', 'D', '', '', '', '', 'S2', 'tuzka'],
+  ['Kenaz', 'any', 'Blýantsstrikið sést varla og pappírinn er þunnur.', 'The pencil barely leaves a line, and the paper is thin.', 'hversu mikið er nóg', 'how much is enough', 'D', '', '', '', '', 'S2', 'tuzka'],
   ['Kenaz', 'any', 'Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö.', 'On the beach the driftwood runs out, and soon the fire lights only the two of you.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3'],   // skládačka F
   ['Kenaz', 'any', 'Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast.', 'When the fire on the beach catches, the others come one by one to sit.', 'eldurinn sem safnar fólki saman', 'the fire that gathers people', 'E', '', '', '', '', 'S6'],
   ['Kenaz', 'any', 'Eldurinn í fjörunni er að slokkna og allir færa sig aðeins nær.', 'The fire on the beach burns low, and everyone moves a little closer.', 'það sem allir njóta góðs af', 'what everyone enjoys', 'E', '', '', '', '', 'S6', 'ohen'],
@@ -4746,12 +4748,14 @@ var SFERY_VETY = {
          z3: 'Carried along, the small thing grows until it sets the pace of the whole climb.',
          n: 'going on with it, or stopping to look',
          mysl: 'What is only put up with ends up in charge.' },
-    konvice: { z2: 'What calls the loudest is not always what matters most, and it goes on calling.',
+    // 2026-12-08 (owner: „to, že se voda vypaří, má nějakou úlohu v obrazu? … dává to něco navíc tomu čtení?“): nedává, jen trestá jednu z cest → pryč.
+    // z2 ze sféry S4 (ownerův popis: světlo jen na malý prostor), ne z hlasitosti konvice; žádná z cest není správná.
+    konvice: { z2: 'Attention reaches one thing at a time, and whatever is left outside it goes on calling.',
          pokr: [
-           { z3: 'The last stitch goes in, and by then the kettle has boiled dry.',
-             n: 'finishing one thing, and what went unanswered meanwhile' },
-           { z3: 'The work is set down, the kettle comes off the heat, and the thread is hard to find again.',
-             n: 'answering at once, and what slips away because of it' },
+           { z3: 'The hands keep working, and the whistle gets into every movement.',
+             n: 'staying with one thing, and never being quite alone with it' },
+           { z3: 'The kettle comes off the heat, and the thread is hard to find again.',
+             n: 'answering what calls, and finding the way back' },
          ],
          mysl: 'Later is also a decision.' },
     bota: { z2: 'What no one looks at keeps the size it feels; a closer look gives a thing its own size.',
@@ -4772,10 +4776,10 @@ var SFERY_VETY = {
          mysl: 'What gets made and what was planned are rarely the same thing.' },
     tuzka: { z2: 'With too little, nothing shows; with too much, something gives.',
          pokr: [
-           { z3: 'The hand presses harder; the line stands out, and the paper tears beside it.',
+           { z3: 'The hand presses harder; the line stands out, and the paper gives under the point.',
              n: 'making something show, and what that takes out of it' },
-           { z3: 'The hand goes over it lightly, again and again, and the shape comes slowly.',
-             n: 'how much patience a thing asks for, and how much there is' },
+           { z3: 'The hand stays light; the paper holds, and the line has to be looked for.',
+             n: 'keeping something whole, and leaving it hard to see' },
          ],
          mysl: 'Enough is a narrow place between too little and too much.' },
     ohen: { z2: 'The better a place feels, the easier it is to stop giving it attention.',
@@ -4795,9 +4799,9 @@ var SFERY_VETY = {
          mysl: 'Some things do not run out by being given away.' },
     plamen: { z2: 'Some things can be shared without anyone ending up with less, and people count them all the same.',
          pokr: [
-           { z3: 'You tip your flame to hers, and for a moment both of them shake.',
+           { z3: 'She tips her candle to yours, and for a moment your flame shakes too.',
              n: 'giving something, and the moment when it looks like losing it' },
-           { z3: 'You cup your hand around yours, and hers goes on smoking in the dark.',
+           { z3: 'You cup a hand around yours until the draught has passed.',
              n: 'keeping what is yours safe, and who goes without' },
          ],
          mysl: 'Fear of having less can outlast having enough.' },

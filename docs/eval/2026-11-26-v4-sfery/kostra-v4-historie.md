@@ -281,6 +281,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 112. **Roční období jen tam, kde ho runa potřebuje** (2026-12-04 20:34 a 2026-12-06 20:08): *„dřív jsme sezónu řešili, ale moc úzkostlivě, jelikož třeba Isa ji spíš potřebuje“* · k zimní větě Wunja: *„klidně. zní to jako dobrý směr“*.
 113. **Kenaz se zkouší v appce** (2026-12-01 21:22 a Gemini výměna 112): *„udělej mi to na Kenaz. a já ho budu testovat na produkci“* · *„udělej to pro Kenaz, jelikož na něm testujeme V4 v produkci“*.
 114. **Runa dne V4 pro Kenaz do appky** (hlášení 9f99c6c9, 2026-12-08): *„Kenaz rune of the day V4 už bychom měli taky nasadit“*.
+115. **Jak číst rozhovory s Gemini** (2026-12-08 20:52): *„já přece po tobě nechci, abys něco slepě přepisoval“* · *„pokud něco Gemini pochválím, tak je to pro tebe impuls, že se mi to líbí a je to směr, kterým asi chci jít“* · *„pokud něco píše Gemini, já to nekomentuju, tak to máš ty projít a dát mi na to svůj názor, jelikož znáš naši kostru“*.
+116. **Definice runy ve čtení ne; staticky jinde** (2026-12-08 20:52): *„ne, definici Kenaz tak úplně nechci. takže takhle historicky ne. určitě teda ne ve čtení“* · *„statické, to je něco jiného. tam přemýšlím, že přesuneme to, co máme teď pro denní runu. zapiš to do backlogu“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

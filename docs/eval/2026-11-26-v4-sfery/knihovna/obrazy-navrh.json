@@ -170,6 +170,179 @@
    "pravda": "horské chaty drží ti, kdo jimi procházejí",
    "posouzeni": "Soudce runu ZNAL (ownerův popis Gebo, vzor sušenky, odmítnuté pohlednice; pravda = jen zkušenost, ne předpisy). Sada: „skoro“. S3 pravděpodobně · Gebo ano, ale je to poučka bez činu — čte se jako cedulka na zdi · škála: SLABÁ · návrh soudce: popel cizích lidí v kamnech, další poutník poklekne a zapálí · ⚠️ přepsat",
    "model_odhad": "poučka dá modelu jen pojem (patří nikomu) — bez scény si okolí vymyslí celé; přepsat na scénu (odhad labu podle system-obrazu.md oddíl 8, neměřeno)"
+  },
+  {
+   "id": "K-S4-konvice",
+   "sfera": "Kenaz S4",
+   "jeviste": "plotna",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "en": "The kettle whistles, but the unfinished work will not let go.",
+   "is": "Flautan á katlinum gellur en þú getur ekki slitið þig frá hálfkláruðu verki.",
+   "is_overeno": "Greynir OK (2026-12-08); korpus „á katlinum“ 58, „flautan gellur“ 49, „slitið þig frá“ 51, „frá hálfkláruðu verki“ 82",
+   "slova": {
+    "kettle": "V2 — věc, která si o pozornost říká",
+    "whistles": "V2 — volá zpoza okraje, slyšet je dál",
+    "unfinished work": "V1 — tam, kam pozornost právě míří",
+    "will let go": "V1 — drží se jednoho a nepustí"
+   },
+   "skrtaci": "konvice píská, práce nepustí — pozornost je u jednoho a druhé volá",
+   "pravda": "konvice na plotně píská, dokud ji někdo nesundá; nic dalšího věta netvrdí",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Sféru nese přesně a jen ji · střední: konvici člověk hned slyší, jakou práci má v ruce, nevidí · otevřené ano · vyvařená voda (starší znění) nic nepřidává a trestá jednu cestu. Pokračování po posudku doladěné (dodělává, ale pískání mu leze do rukou), aby cena byla podobná jako ztracená nit.",
+   "model_odhad": "přidá místnost a druh práce (šití, psaní); smí, druh práce nenese význam; nesmí přidat, že se voda vyvařila",
+   "poznamka": "owner 2026-12-07 „tohle je tady dobré“ ke znění, kde ruka nepustí nedodělanou práci; lab ho 2026-12-07 změnil na „the work in hand is almost done“ bez návodu. Vyvařená voda pryč: owner 2026-12-08 „dává to něco navíc tomu čtení?“ — nedává, trestá jednu z cest."
+  },
+  {
+   "id": "K-S2-tuzka",
+   "sfera": "Kenaz S2",
+   "jeviste": "kresleni",
+   "domena": "Craft",
+   "seeker": "pozorovatel",
+   "en": "The pencil barely leaves a line, and the paper is thin.",
+   "is": "Blýantsstrikið sést varla og pappírinn er þunnur.",
+   "is_overeno": "Greynir OK (2026-12-08); korpus „sést varla“, „er þunnur“, „þunnur pappír“ 34 doložené",
+   "slova": {
+    "pencil": "V3 — čím tvar vzniká",
+    "barely leaves": "V3 — zatím ho skoro není vidět",
+    "line": "V3 — obrys",
+    "paper": "V5 — materiál",
+    "thin": "V5 — moc nesnese"
+   },
+   "skrtaci": "tužka skoro nekreslí, papír je tenký — kolik přitlačit",
+   "pravda": "tenký papír se pod hrotem protrhne",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Původní znění slabé: „the paper is soft“ neřekne, že materiál má své slovo, papír se trhá pod hrotem, ne vedle, a pokračování učila trpělivosti. Přepsáno: tenký papír, obě cesty něco stojí. Přepsané znění znovu neposouzené.",
+   "model_odhad": "přidá ruku a stůl; může rovnou dopsat přitlačení"
+  },
+  {
+   "id": "K-S7-plamen",
+   "sfera": "Kenaz S7",
+   "jeviste": "stedry-vecer",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "en": "On Christmas Eve in church, a draught takes her candle but not yours.",
+   "is": "Á aðfangadag í kirkjunni slokknar á kertinu hennar í dragsúgnum en ekki á þínu.",
+   "is_overeno": "Greynir OK (2026-12-07)",
+   "slova": {
+    "christmas eve": "J — Štědrý večer",
+    "church": "J — kostel se svíčkami",
+    "draught": "V6 — co plamen bez ochrany zhasne",
+    "takes": "V6 — světlo je křehké",
+    "her candle": "V6 — světlo, které potřebuje znovu zapálit",
+    "yours": "V1 — světlo, které mám"
+   },
+   "skrtaci": "průvan zhasne její svíčku, tvoje hoří — předat, nebo chránit",
+   "pravda": "průvan v kostele svíčky zhasíná",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Věta 1 silná, citem nejblíž sušence. Pokračování opravená podle posudku: naklání se zhaslá svíčka k hořící a druhá cesta už neobviňuje.",
+   "model_odhad": "přidá lavice, zpěv, tmu; může rovnou dopsat, že jí světlo dáš",
+   "osoba_duvod": "bez druhého člověka není komu světlo předat"
+  },
+  {
+   "id": "K-S5-bota",
+   "sfera": "Kenaz S5",
+   "jeviste": "vyslap",
+   "domena": "Land",
+   "seeker": "v ději",
+   "en": "Something in the boot presses like a stone, and the walk goes on.",
+   "is": "Það er eitthvað í skónum sem meiðir eins og steinn, en áfram er gengið.",
+   "is_overeno": "Greynir OK (2026-12-06)",
+   "slova": {
+    "something": "V2 — je to tam a nemá tvar",
+    "boot": "J — chůze",
+    "presses": "V2 — hlásí se každým krokem",
+    "like a stone": "V2 — velké, jak se cítí",
+    "walk goes on": "V1 — pozornost je jinde"
+   },
+   "skrtaci": "něco tlačí, chůze pokračuje — nikdo se nepodíval",
+   "pravda": "drobnost v botě tlačí víc, než jak je velká",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Střední s dobrým jádrem: nejsnáz poznatelná tělesná zkušenost; „like a stone“ může mást, v botě kamínek bývá. Owner ji pochválil, beze změny.",
+   "model_odhad": "přidá kopec nebo stezku; nesmí prozradit, že je to zrnko",
+   "poznamka": "owner 2026-12-06 „mnohem lepší. všechno.“"
+  },
+  {
+   "id": "K-S6-ohen",
+   "sfera": "Kenaz S6",
+   "jeviste": "ohen-na-plazi",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "en": "The fire on the beach burns low, and everyone moves a little closer.",
+   "is": "Eldurinn í fjörunni er að slokkna og allir færa sig aðeins nær.",
+   "is_overeno": "Greynir OK (2026-12-06)",
+   "slova": {
+    "fire": "V1 — teplo, které stačí jen na malý kruh",
+    "beach": "J — oheň na pláži",
+    "burns low": "V6 — dochází mu potrava",
+    "everyone": "V1 — teplo drží lidi pohromadě",
+    "moves a little closer": "V1 — kruh se zmenšuje"
+   },
+   "skrtaci": "oheň slábne, všichni se přisunou — nikdo nepřiložil",
+   "pravda": "lidé se k slábnoucímu ohni přisouvají",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Silný, nejlepší z Kenazu: všichni se přisunou a nikdo nejde pro dřevo, a věta to vůbec neříká.",
+   "model_odhad": "přidá noc, moře, vítr",
+   "osoba_duvod": "sféra je o tom, že teplo patří všem",
+   "poznamka": "owner 2026-12-06 „mnohem lepší. všechno.“"
+  },
+  {
+   "id": "J-S1-noc",
+   "sfera": "Jera S1",
+   "jeviste": "zimni-rano",
+   "domena": "Land",
+   "seeker": "pozorovatel",
+   "en": "The longest night is over, and the morning is no lighter.",
+   "is": "Lengsta nóttin er að baki en það birtir ekkert fyrr.",
+   "is_overeno": "Greynir OK (2026-12-08); korpus „er að baki“ 2649, „birtir ekkert“ 13, „ekkert fyrr“ 3315",
+   "slova": {
+    "longest night": "V1 — obrat roku",
+    "over": "V1 — už nastal",
+    "morning": "J — ráno po něm",
+    "lighter": "V2 — nic není vidět"
+   },
+   "skrtaci": "nejdelší noc skončila, ráno je stejné — obrat není vidět",
+   "pravda": "po slunovratu se ráno ještě pár dní rozednívá stejně pozdě nebo později",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Silný: sféru nese přesně, pravda sedí. Pozor: „longest night“ se čte i jako nejtěžší noc v životě.",
+   "model_odhad": "přidá sníh a okno; může slíbit světlo, to je útěcha navíc",
+   "cas_nese": "nejdelší noc je sama o sobě obrat, o kterém Jera je"
+  },
+  {
+   "id": "G-S2-darek",
+   "sfera": "Gebo S2",
+   "jeviste": "vanocni-stul",
+   "domena": "Hearth",
+   "seeker": "v ději",
+   "en": "A Christmas gift lies in your hands, and you have nothing to give back.",
+   "is": "Þú stendur með jólagjöf í höndunum og átt ekkert til að gefa í staðinn.",
+   "is_overeno": "Greynir OK (2026-12-08); korpus „með jólagjöf“ 162, „í höndunum og“ 3007, „gefa í staðinn“ 62",
+   "slova": {
+    "christmas": "J — Vánoce",
+    "gift": "V2 — dar",
+    "lies hands": "V3 — ruka, která přijímá",
+    "nothing to give back": "V5 — účet, který tu nemá být"
+   },
+   "skrtaci": "dárek v rukou a nic na oplátku — přijmout, nebo splácet",
+   "pravda": "nečekaný dárek zná každý",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Střední, spíš níž: sféru nese, ale dárce ve scéně chybí a je to skoro přepis ownerovy otázky z popisu.",
+   "model_odhad": "může dopsat stud nebo slib, že to oplatíš"
+  },
+  {
+   "id": "O-S1-stul",
+   "sfera": "Othila S1",
+   "jeviste": "vanocni-stul",
+   "domena": "Hearth",
+   "seeker": "pozorovatel",
+   "en": "At Christmas the table is laid the old way, and someone asks why.",
+   "is": "Á jólunum er lagt á borð upp á gamla mátann og einhver spyr hvers vegna.",
+   "is_overeno": "Greynir OK (2026-12-08); korpus „lagt á borð“ 367, „á gamla mátann“ 1603, „spyr hvers vegna“ 747",
+   "slova": {
+    "christmas": "J — Vánoce",
+    "table": "V1 — co přešlo z rukou do rukou",
+    "laid": "V1 — dělá se to znovu",
+    "old way": "V2 — tak, jak se to dělá",
+    "someone asks why": "V3 — otázka, co nést dál"
+   },
+   "skrtaci": "prostírá se postaru a někdo se zeptá proč — zvyk se stane volbou",
+   "pravda": "rodinné vánoční zvyky",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Střední, blízko k silnému: situaci člověk pozná hned; „the old way“ je spíš nálepka, jedna viditelná věc by pomohla.",
+   "model_odhad": "může vymyslet, kdo se ptá a co přesně je postaru",
+   "osoba_duvod": "otázku musí někdo položit, jinak zvyk běží dál"
   }
  ]
 }

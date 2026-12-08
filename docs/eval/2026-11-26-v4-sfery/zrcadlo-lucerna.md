@@ -35,7 +35,9 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 *„super volba do Asku“*), nikdy nepředpokládá potíž. Část otázek má vycházet z právě přečteného čtení, z místa, kde se dvě cesty rozešly
 (owner ve výměnách 4 a 63: čtení samo dává náměty, na co se ptát).
 
-## 3. Co řekl jen Gemini (nepřevzato)
+## 3. Co řekl jen Gemini — a názor labu
+Owner 2026-12-08 (H115): co nekomentuje, má lab posoudit a zeptat se. **Názor:** pět částí života je dobrých, pokrývají všechno z dnešních osmi bez překryvu. Pět nálad taky, jen obyčejnými slovy: nadšení · klid · napětí · nejistota ·
+únava. Dvoukroková Lucerna ne, druhý krok dělá práci Zrcadla; dobré z ní je, že nabídnuté otázky vycházejí z toho, co si člověk v Zrcadle vybral.
 | návrh | proč ne |
 |---|---|
 | Lucerna ve dvou krocích, čtyři podskupiny, tři úhly, „mentální modely“, „fáze“ | owner ji po ukázkách označil za *„úplně mimo“* a 2026-12-08 řekl, že Lucerna zůstává Ask |
