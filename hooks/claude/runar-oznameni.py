@@ -161,7 +161,12 @@ KOSTRA_POJMY = [
     (r'\bsfer|napeti', ['- **Sféry:**', '| 4 závěrečný hrot |']),
     (r'\bobraz(y|u|e|em|ech|um)?\b|lidsk\w* situac|vrstv', ['- **Dva druhy ownerových vzorů**', '- **Obraz:**']),
     (r'\b3\.? vet|treti vet|vet\w* 3', ['| 3 třecí bod |']),
-    (r'situac|rchetyp', ['| lidské situace |']),
+    (r'\b4\.? vet|ctvrt\w* vet|vet\w* 4', ['| 4 závěrečný hrot |']),
+    (r'zrcadl', ['| Zrcadlo |']),
+    (r'lucern|\bask\w*', ['| Lucerna (Ask) |']),
+    (r'denik|souhrn|tyden|tydne', ['| návrat |']),
+    (r'emoc|nalad|stav\w* mysl', ['- Emoce je **jediný vstup']),
+    (r'situac|rchetyp', ['- **Lidská situace (archetyp']),
     (r'\bkenaz', ['| Kenaz rozebraný |']),
     (r'kostr|nezarazen', ['## 11. Mapa']),
 ]
@@ -184,7 +189,7 @@ def kostra_v4(hook):
         return ''
     radky = (cti(os.path.join(REPO, KOSTRA)) or '').replace('\r', '').split('\n')
     out = []
-    for z in ['- **Kruh**', '- **Všechno se zkouší napřed'] + chci:
+    for z in ['- **Kruh**', '- **Zkouší se na Kenazu**'] + chci:
         i = next((k for k, r in enumerate(radky) if r.startswith(z)), None)
         if i is None:
             out.append('⚠️ řádek „' + z + '“ v kostře není — oprav KOSTRA_POJMY v hooks/claude/runar-oznameni.py')
@@ -195,7 +200,8 @@ def kostra_v4(hook):
         b = ' '.join(x.strip() for x in blok)
         out.append(b if len(b) <= 1100 else b[:1080] + ' …')
     return ('KOSTRA V4 K TOMU, O ČEM OWNER PÍŠE (' + KOSTRA + ', živé řádky) — odpověz a navrhuj podle nich; když jim ownerova zpráva odporuje, '
-            'řekni to a oprav řádek, nestav vedle něj nové:\n' + '\n'.join(out))
+            'řekni to a oprav řádek, nestav vedle něj nové. Než z jeho zprávy cokoli zapíšeš: python -X utf8 scripts/utils/citace_ownera.py --ukaz "<jeho slova>" '
+            '(celá zpráva, na co odpovídal, jestli to nebyla otázka nebo text Gemini); co není jasné, se napřed zeptej:\n' + '\n'.join(out))
 
 
 def main():
