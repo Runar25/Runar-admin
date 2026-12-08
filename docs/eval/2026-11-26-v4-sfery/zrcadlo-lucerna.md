@@ -21,7 +21,8 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 | 107 | Dechové cvičení, chvilka k zamyšlení — *„přeháním … zkouším vytvářet hypotézy“* | nápad |
 | 112 | Platí, že chceme člověka nenásilně navést k pohledu, který přehlédl | potvrzení H91 |
 | 121 | Lucerna nejvýš 2 věty, kolem 20 slov, má fungovat jako myšlenka | směr, řečeno k dvoukrokové verzi od Gemini |
-| **2026-12-08 20:24** (session) | **Lucerna zatím zůstane Ask v novém kabátu, jen s novou nápovědou otázek.** Jestli dostane nějakou formu i v Zrcadle, neví | **platí, je nejnovější** |
+| **2026-12-08 21:49** (session) | **Pět částí života i pět nálad ok. Lucerna zatím stejná jako Ask, přístupná i ze Zrcadla;** dál se řeší, až bude hotové to předtím. Jméno jeviště se mu líbí | **platí, je nejnovější** |
+| 2026-12-08 20:24 (session) | **Lucerna zatím zůstane Ask v novém kabátu, jen s novou nápovědou otázek.** Jestli dostane nějakou formu i v Zrcadle, neví | směr, upřesněno ve 21:49 |
 
 ## 2. Co z toho plyne
 **Zrcadlo** = lidská situace, kterou princip sféry znamená v jedné části života.
@@ -35,16 +36,42 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 *„super volba do Asku“*), nikdy nepředpokládá potíž. Část otázek má vycházet z právě přečteného čtení, z místa, kde se dvě cesty rozešly
 (owner ve výměnách 4 a 63: čtení samo dává náměty, na co se ptát).
 
-## 3. Co řekl jen Gemini — a názor labu
-Owner 2026-12-08 (H115): co nekomentuje, má lab posoudit a zeptat se. **Názor:** pět částí života je dobrých, pokrývají všechno z dnešních osmi bez překryvu. Pět nálad taky, jen obyčejnými slovy: nadšení · klid · napětí · nejistota ·
-únava. Dvoukroková Lucerna ne, druhý krok dělá práci Zrcadla; dobré z ní je, že nabídnuté otázky vycházejí z toho, co si člověk v Zrcadle vybral.
-| návrh | proč ne |
-|---|---|
-| Lucerna ve dvou krocích, čtyři podskupiny, tři úhly, „mentální modely“, „fáze“ | owner ji po ukázkách označil za *„úplně mimo“* a 2026-12-08 řekl, že Lucerna zůstává Ask |
-| pět jmen stavů mysli (Tah, Klid, Napětí, Mlha, Tíha) | owner řekl jen nejvýš pět a nezapomenout na dobré; jména nepotvrdil |
-| pět jevišť (vztahy · práce a tvoření · směr a rozhodnutí · vnitřní postoj a návyky · tělo a energie) | owner řekl míň než dnešních osm; seznam nepotvrdil → otázka |
-| stejná scéna u dvou run je riziko | owner 2026-12-07 rozhodl opačně (H96) |
-| „zakázaná slova“ v zadání | máme změřeno, že slovo v zákazu model vysloví (S12); slova se mu nedávají |
+## 3. Všechny návrhy Gemini z výměn 97–124 a co s nimi
+Úplný seznam, žádná výměna nechybí (hlídá `scripts/verify_kostra_v4.js`). Owner 2026-12-08: *„co ještě jsi nepřevzal, mě o tom neinformoval?“*
+| výměna | návrh Gemini | co s ním | proč |
+|---|---|---|---|
+| 97 | hrnek má být oblíbený; tři pokračování: používat opatrně, dát na poličku, praskne | **bereme**, BACKLOG | je to ownerův nápad z hlášení ce7f1a88, Gemini ho jen seřadil |
+| 98 | příklady ze života do Asku, na kartu sféry a do výběru po čtení | **bereme** | ownerovi se všechna tři místa líbila |
+| 99 | nálada nemění obraz, jen natočí větu 4 | **bereme** | v kostře už to tak bylo (oddíl 6) |
+| 100 | pět nálad včetně dobrých | **bereme** s obyčejnými jmény: nadšení, klid, napětí, nejistota, únava | owner 2026-12-08 ok |
+| 101 | myšlenka se bude měnit podle nálady | zatím ne | napřed čtení bez nálad (H73); pak zkusit |
+| 102 | dát modelu seznam zakázaných slov, aby v myšlence nebyl obraz | **jinak**: ta slova mu vůbec nedáme | máme změřeno, že slovo ze zákazu model vysloví |
+| 102 | úhel smí změnit jen to, odkud se díváme | **bereme** | shodné s ownerem (H105) |
+| 103 | rozdělit kovadlinu: začátek otevřený, pak se tvar povede, nebo se buší do studeného | **dobrý nápad, neudělaný** | obraz owner chválil (2677104d); druhé pokračování v jeho znění ale trestá, napsat podle návodu znovu |
+| 103 | známka obrazu přímo v hlášení | **bereme**, BACKLOG | owner o to žádá |
+| 104 | pět lidských situací ke kovadlině | **bereme** jako vzor pro Zrcadlo | owner je pochválil |
+| 105 | texty Zrcadla ke sféře, k jednomu obrazu jen výjimečně; člověk si vybere | **bereme** | owner „všechno zní víc než rozumně“ |
+| 106 | věta nad Zrcadlem, proč neotevře všechno: *Too many reflections scatter the eye…* | **myšlenku ano, větu kratší** | zní vyumělkovaně; návrh labu: *One reflection at a time.* |
+| 106 | pod Zrcadlem tlačítko, které pokračuje do Asku | **bereme** | owner 2026-12-08: Lucerna bude přístupná i ze Zrcadla |
+| 107 | pod Zrcadlem ještě jedna otázka na cestu bez psaní | **ne** | to už dělá myšlenka; dvě takové věty by se tloukly |
+| 108 | ke každé situaci skrytě víc pohledů (začátek, později, moc, změna), aby měl Ask z čeho odpovídat | **dobrý nápad na později** | řeší, že Ask hodně opakuje čtení; patří k Lucerně |
+| 109 | oblast života není sféra | **bereme** | owner „to dává smysl“ |
+| 109 | stejná scéna u dvou run je riziko | **ne** | owner rozhodl opačně (H96) |
+| 110 | pět jevišť: vztahy a blízkost, práce a tvoření, směr a rozhodnutí, vnitřní postoj a návyky, tělo a energie | **bereme** | owner 2026-12-08 ok; z dnešních osmi oblastí chybí jen The Unseen |
+| 111 | Lucerna ve dvou krocích s podskupinami | **ne** | owner: Lucerna zůstává Ask |
+| 112 | hotové texty pro Kenaz, pět jevišť a u každého další volby | **texty ne**, náměty ano | mluví o kovu a ohni, což owner hned potom odmítl (117) |
+| 113 | v druhém kroku jiné otázky podle prvního | **ne** | patří k dvoukrokové Lucerně |
+| 114 | zadání pro model pro oba kroky, nízká teplota | **ne** | patří k dvoukrokové Lucerně |
+| 115 | údaje o modelu sol 6 | nic se nemění | lab je neověřoval, nepotřebujeme je |
+| 116 | ukázka celého průchodu | **ne** | owner: Zrcadlo mluví obrazem |
+| 117 | každá část má vlastní úkol a nesmí opakovat předchozí | **bereme** | je to ownerův požadavek |
+| 118 | kratší texty bez rad a bez tvrzení o člověku | pravidlo **bereme**, texty ne | owner: začátek je špatný |
+| 119 | Zrcadlo ukáže sílu a vedle ní drobnost, která nesedí | **bereme jako jednu možnost** | sedí na dvě cesty; nemusí to být vždycky drobnost |
+| 120 | pevné definice všech částí | **máme vlastní** | [kruh-rozbor.md](kruh-rozbor.md) oddíl 18 |
+| 121 | délky: myšlenka 12 slov, Zrcadlo 18–25, Lucerna 16–22 | Zrcadlo **bereme**, Lucerna zůstává jako dnešní Ask | odpovědi Asku mají v angličtině průměrně 53 slov (40–80, n = 30) |
+| 122 | další verze Zrcadla | **ne** | owner: opakuje totéž, co Lucerna |
+| 123 | Zrcadlo bez řešení, to přijde až v odpovědi | **bereme** | owner: Zrcadlo nesmí všechno vyčerpat |
+| 124 | nic nového | — | owner konverzaci ukončil |
 
 ## 4. Co už máme podobného
 | co | v čem se shoduje | v čem ne |

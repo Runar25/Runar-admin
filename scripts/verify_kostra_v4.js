@@ -132,6 +132,16 @@ function zkontrolujMapu(kostra, konz, svet) {
   for (const l of svet.laby) if (l.v4 && ![...mapa].some((m) => m.startsWith(path.posix.dirname(l.readme)))) v.push(l.readme + ': lab mluví o V4, ale není v mapě kostry V4 (oddíl 11)');
   return v;
 }
+// Každá výměna uloženého rozhovoru má řádek, co s ní (2026-12-08, owner: „co ještě jsi nepřevzal, mě o tom neinformoval?“): lab z 28 výměn ohlásil jen tři
+// odložené návrhy. Soubor s nadpisy „## Výměna N“ jmenuje v **Využito** dokument, který ho zpracovává, a ten má tabulku s řádkem „| N | …“ pro každou výměnu.
+function zkontrolujRozhovor(kde, text, cti) {
+  const cisla = [...text.matchAll(/^## Výměna (\d+)/gm)].map((m) => m[1]);
+  if (!cisla.length) return [];
+  const dok = ((text.match(/\*\*Využito:\*\*([^\n]*)/) || [])[1] || '').match(/docs\/[^`,\s]+\.md/g) || [];
+  const obsah = dok.map((p) => cti(p) || '').join('\n'), i = obsah.indexOf('Všechny návrhy'), tab = i < 0 ? '' : obsah.slice(i).split(/\n## /)[0];
+  const chybi = cisla.filter((n) => !new RegExp('^\\| ' + n + ' \\|', 'm').test(tab));
+  return chybi.length ? [kde + ': výměny bez řádku, co s nimi (tabulka „Všechny návrhy“ v ' + (dok.join(', ') || 'dokumentu z pole Využito') + '): ' + chybi.join(', ')] : [];
+}
 function svetZDisku() {
   const chod = (d, out) => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) e.isDirectory() ? chod(d + e.name + '/', out) : out.push(d + e.name); return out; };
   const soubory = [DIR, KENAZ].filter((d) => fs.existsSync(path.join(ROOT, d))).flatMap((d) => chod(d, []));
@@ -188,6 +198,10 @@ function test() {
   um('platný oddíl stojí na archivu', '# k\n## 1. C\n- viz [x](../../archive/v4/x' + X + ')\n## 8. O\n' + mk.slice(4), kz, SV());
   um('kostra bez mapy', '# k\n', kz, SV());
   um('odkaz jen mimo oddíl 11', '# k\n[n](novy' + X + ')\n' + mk.slice(4), kz, SV((s) => s.soubory.push(DIR + 'novy' + X)));
+  { const rz = '**Využito:** `docs/a' + X + '`\n## Výměna 7\nx\n## Výměna 8\ny\n', tb = '## 3. Všechny návrhy\n| 7 | a |\n| 8 | b |\n## 4. Dál\n';
+    if (zkontrolujRozhovor('r', rz, () => tb).length || zkontrolujRozhovor('r', 'starší rozhovor', () => '').length) sel.push('zpracovaný rozhovor neprošel');
+    n++; if (!zkontrolujRozhovor('r', rz, () => tb.replace('| 8 | b |\n', '')).length) sel.push('výměna bez názoru');
+    n++; if (!zkontrolujRozhovor('r', rz, () => '| 7 | a |\n| 8 | b |\n').length) sel.push('rozhovor bez tabulky návrhů'); }
   if (sel.length) { console.log('FAIL scripts/verify_kostra_v4.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_kostra_v4 --test: ' + n + ' útoků chyceno, správná kostra prošla');
 }
@@ -204,6 +218,7 @@ else {
   else { try { rej = JSON.parse(rejT); } catch (e) { v.push(DIR + 'kostra-v4-zdroje.json: není platný JSON'); } }
   if (!v.length) v.push(...zkontroluj(kostra, hist, rej));
   if (kostra !== null) v.push(...zkontrolujMapu(kostra.replace(/\r/g, ''), cti(DIR + 'konzultace/README.md'), svetZDisku()));
+  for (const f of svetZDisku().soubory) if (/\/konzultace\/.*\.md$/.test(f)) v.push(...zkontrolujRozhovor(f, (cti(f) || '').replace(/\r/g, ''), (p) => (cti(p) || '').replace(/\r/g, '')));
   if (v.length) { for (const x of v) console.log('FAIL  ' + x); process.exit(1); }
   console.log('OK  kostra V4: úplná (každý platný bod historie zapracovaný), pod stropem délky, platné řádky jen na ověřeném rozhodnutí nebo směru, každý dokument v mapě');
 }

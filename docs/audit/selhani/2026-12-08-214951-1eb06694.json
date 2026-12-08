@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-08 21:49:51",
+ "session": "1eb06694-9b7a-4085-9109-b701a8016683",
+ "lane": "CODE-read",
+ "citace": "v prve rade.. urcite jsem necekal ze nepochopis konverzaci mezi mnou na gemini. jakou praci jsi schopny vykonavat? zapsal jsi kokotinu do kostry. ja jsem ted nepricetnej. \n3. takze ty to nejsi schony poznat a ja se ptam proc? ty to nectes a jen zapisujes? \n4. oblast života až po čtení, nejvýš pět nálad (i dobré) jako jediný vstup před čtením. tohle je co rozpor v jedine vete. ta veta sama sebe pop",
+ "co": "Z rozhovoru ownera s Gemini (28 výměn) lab ohlásil jen tři odložené návrhy bez vlastního názoru, jednu pochvalu bral jako hotový směr bez toho, kam se myšlenka vyvinula, a tvrdil neověřené věci (Ask 90 slov, Rúnar si nepamatuje).",
+ "kde_bydlelo": "konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md; délka Asku a paměť v databázi čtení a v claude-proxy",
+ "trida": "ukázáno-přejito",
+ "zabrani": "scripts/verify_kostra_v4.js: uložený rozhovor bez řádku ke každé výměně (co s návrhem a proč) neprojde commitem. Kostra „Jak psát“: platí, kam myšlenka došla (H117).",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

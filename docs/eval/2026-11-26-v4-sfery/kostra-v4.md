@@ -17,7 +17,7 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
   a proč platí, nezapisuje ji.
 - **Nový ownerův výrok:** (1) `python -X utf8 scripts/utils/citace_ownera.py --ukaz "<text>"` a přečíst celou zprávu i to, na co odpovídal; (2) do historie doslova; (3) `--zapis` zjistí, kde to řekl, jestli to nebyla otázka, pochybnost nebo text Gemini;
   (4) novější výrok o téže věci přepíše řádek. Co není jasné, se napřed zeptat (H110).
-- **Ownerovy rozhovory s Gemini** (H115): co tam pochválí, je směr. Co Gemini napsal a owner nechal bez komentáře, lab porovná s kostrou, řekne na to svůj názor a zeptá se; ani slepě opsat, ani mlčky zahodit.
+- **Ownerovy rozhovory s Gemini** (H115, H117): čtou se celé a platí, **kam myšlenka došla**, ne první pochvala. Co owner nechal bez komentáře, lab porovná s kostrou, řekne svůj názor a zeptá se; každá výměna má řádek, co s ní (hlídá stroj).
 - Do kostry jde jen rozhodnutí a směr. Otázka, pochybnost a přemýšlení nahlas zůstávají v historii.
 - Hlídá `node scripts/verify_kostra_v4.js` (pre-commit): každý platný bod historie je v kostře zapracovaný (nebo označený jako přebitý či
   jednorázový); platný řádek nestojí na otázce, pochybnosti ani přebitém bodu; žádná dlouhá ownerova citace místo popisu; oddíly 1–7 mají
@@ -40,9 +40,9 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
 | runa dne | **destilát jedné sféry, ne obraz** — stejný druh věty jako myšlenka ✦: postřeh nebo otázka z **napětí sféry**, za kterou si člověk najde víc možností, dobrých i těžkých; situaci ukáže až čtení (H66, H67, H77). Úkol: zaujmout, zůstat v hlavě přes den a vzbudit chuť na čtení (H11). 10–16 slov, pro začátek třetí osoba, z knihovny bez volání modelu, a proto zdarma; člověku se neopakuje (H7, H67); vede do single téže sféry (H68) | ✅ směr; Kenaz: dvě věty owner pochválil, třetí (oheň) s opraveným čtením ([runa-dne.md](runa-dne.md) oddíl 11); v appce běží starší texty, Kenaz se má nasadit (H114) |
 | single | emoce (volitelná) → tah → volba **sféry**, nebo žádné, nebo nechá Rúnara → obraz sféry → čtení → ✦ → Zrcadlo, Lucerna → uložit. Sféru volí člověk, obraz pod ní Rúnar (H13). **Z runy dne** se volba přeskočí: otevře se hned čtení její sféry, i když ji člověk už četl (H68). Jiné vstupy než emoce před čtením nebudou (H103); výběr „co hledáš“ měl jít do Asku (H19), jestli ještě bude, je otevřené (48) | 🔶 tok; sféra ≠ obraz ✅; vstup z runy dne ✅ |
 | volba sféry | jedna sféra na čtení, příště jiná; jméno sféry má zaujmout, aby člověk chtěl zkusit i další; u runy je vidět, co už otevřel (H10, H12); podobu jména ve výběru rozhodne test T8 (H37) | ✅ směr |
-| Zrcadlo | po čtení ho člověk symbolicky otočí a vybere si **část života**; uvidí **lidskou situaci**, ve které se princip sféry děje. Bez obrazu, bez rady a bez tvrzení, co člověk dělá; krátké, nevyčerpá všechno a položí základ pro otázku (H101, H107). Standard jedno, Premium dvě; je napsané, proč ne všechna: méně je více. Napřed psaná dopředu, bez modelu. Vzor, ukázka, co je jen od Gemini: [zrcadlo-lucerna.md](zrcadlo-lucerna.md) | ✅ směr; nic není v appce |
-| Lucerna (Ask) | **dnešní Ask v novém kabátu**: člověk se zeptá, Rúnar odpoví; nová je nápověda otázek (H102, H99). Otázka je na člověku, nabídka nesmí předpokládat potíž. Standard 1, Premium 2 (H10). Čtení neříká všechno: na zbytek se člověk zeptá, a kdo Ask nemá, počká na další čtení (H95). Otázky k sebepoznání se zkusí třemi cestami (H16) | ✅ směr; místo na obrazovce otevřené (48) |
-| návrat | člověk vidí **celý týden** a runu každého dne; k runě dne si píše poznámku a z odpovědi v Asku si jedním ťuknutím uloží větu. Souhrn týdne má být placený a člověk na něj má být zvědavý (H106) | ✅ směr; deník runy dne v appce je, týden ne; placený × zdarma potvrdit (50) |
+| Zrcadlo | po čtení ho člověk symbolicky otočí a vybere si **jeviště**, tedy část života: vztahy · práce a tvoření · směr a rozhodnutí · já a moje návyky · tělo a energie (H118); uvidí **lidskou situaci**, ve které se princip sféry děje. Bez obrazu, bez rady a bez tvrzení, co člověk dělá; krátké, nevyčerpá všechno a položí základ pro otázku (H101, H107). Standard jedno, Premium dvě; je napsané, proč ne všechna: méně je více. Napřed psaná dopředu, bez modelu. Vzor, ukázka, co je jen od Gemini: [zrcadlo-lucerna.md](zrcadlo-lucerna.md) | ✅ směr; nic není v appce |
+| Lucerna (Ask) | **dnešní Ask v novém kabátu**: člověk se zeptá, Rúnar odpoví; nová je nápověda otázek (H102, H99). Otázka je na člověku, nabídka nesmí předpokládat potíž. Standard 1, Premium 2 (H10). Čtení neříká všechno: na zbytek se člověk zeptá, a kdo Ask nemá, počká na další čtení (H95). Otázky k sebepoznání se zkusí třemi cestami (H16) | ✅ zatím stejná jako Ask, přístupná i ze Zrcadla (H118) |
+| návrat | člověk vidí **celý týden** a runu každého dne; k runě dne si píše poznámku a z odpovědi v Asku si jedním ťuknutím uloží větu. Souhrn týdne je otevřený (50, H106) | 🔶; deník runy dne v appce je, týden ne |
 | spready | zatím běží na v2; V4 pro ně, až bude hotové single (H6, H26) | ✅ odloženo |
 | Kolekce run | karta sféry jako hlubší vrstva u runy; napřed ukázka, pak rozhodnutí (H9, H100) | ✅ směr |
 
@@ -125,7 +125,7 @@ vstup doslova — obraz v knihovně musí být napsaný tak, jak má zaznít, a 
   dělala, ne od nuly (H25).
 - **Emoce a konec čtení — později** (H73): emoce může tvarovat větu 4 nebo myšlenku ✦ (která stránka sféry, jak ostrý konec). Zkusí se až
   potom, co bude hotové a změřené čtení bez emocí.
-- Modelu se emoce nepojmenuje (H21); řádek tónu v zadání nic nezměnil, proto pryč (H47, měřeno v T4); **nejvýš pět stavů, i dobré** (H103, H15); jména schválená nejsou.
+- Modelu se emoce nepojmenuje (H21); řádek tónu v zadání nic nezměnil, proto pryč (H47, měřeno v T4); **pět nálad**: nadšení · klid · napětí · nejistota · únava (H118, H103, H15).
 
 ## 7. Měření a testy
 | test | otázka | výsledek |
@@ -143,15 +143,13 @@ Měřítka čtení 4M1–4M7: [kostra-v4-historie.md](kostra-v4-historie.md) odd
 Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše řádek v oddílech 1–7 a tady ho smaže. Uzavřeno 2026-12-03: 1, 6, 7,
 19, 20, 25, 26, 27, 30–36 (vyřešeno systémem obrazu a dramaturgií — oddíly 4–6), 38 (popisy run = výchozí zdroj, ne jediný — oddíl 4, H61),
 39 (po přečtení všech obrazů sféry od začátku — oddíl 4, H62). Uzavřeno 2026-12-05: 29 (Hagalaz — útěcha ne, „co zůstane“ z popisu runy ano — jádro 4J5, D 2026-12-05 (10) T3), 10 (myšlenka ✦ — 2026-12-03 „ve V4 se neřeší“,
-od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne = destilát sféry — oddíl 2, H67). Uzavřeno 2026-12-08: 45 (poznámka u čtení — do BACKLOGu). Uzavřeno 2026-12-07: 44 (sváteční obrazy — ano, oddíl 4, H98). Uzavřeno 2026-12-06: 43 (tichý předpoklad jako pole sféry — nezavádí se, práci dělá napětí sféry; rozbor je v archivu).
+od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne = destilát sféry — oddíl 2, H67). Uzavřeno 2026-12-08: 2, 3 a 14 (pět nálad a pět jevišť, H118), 45 (poznámka u čtení — do BACKLOGu). Uzavřeno 2026-12-07: 44 (sváteční obrazy — ano, oddíl 4, H98). Uzavřeno 2026-12-06: 43 (tichý předpoklad jako pole sféry — nezavádí se, práci dělá napětí sféry; rozbor je v archivu).
 | # | otevřené | odkud |
 |---|---|---|
-| 2, 3 | **jména stavů mysli** — nejvýš pět, i dobré (H103); návrh Gemini Tah, Klid, Napětí, Mlha, Tíha owner nepotvrdil | [zrcadlo-lucerna.md](zrcadlo-lucerna.md) oddíl 3 |
 | 4, 5 | třídění podkladů V4 do `docs/v4/` a šablona pro vstupy zvenku | konzultace/sfery-2026-11-27-rozbor.md |
 | 8 | obecná osoba (*someone who…*) proti postavě ve větě 3 | pokracovani-obrazu.md |
 | 11, 12 | čas („pro kdy“) a jméno člověka ve V4 | v2-v4-rozbor.md |
 | 13 | co smí model změnit v hotovém islandském obraze a jak se to ověří | oddíl 5 |
-| 14 | **části života v Zrcadle** — míň než dnešních osm (H107); návrh pěti od Gemini owner nepotvrdil | [zrcadlo-lucerna.md](zrcadlo-lucerna.md) oddíl 3 |
 | 15b | kdo navrhne sféry 25 run? | historie 4R8 |
 | 16 | otázky k sebepoznání — pořadí testů tří cest | H16 |
 | 17 | volné čtení bez sféry | plan-testu.md T7 |
@@ -160,8 +158,8 @@ od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
 | 40 | **Ask ve V4:** co dát modelu, aby přidal, co čtení neřeklo — dnes 32 ze 46 vět odpovědi opakuje čtení (měření CODE-tune, jeden soudce, n 12); v produkci se nemění. Nápad k testu: Ask sáhne po tom, co čtení neukázalo — druhé pokračování obrazu nebo druhá strana lidské situace (Gemini 2026-12-06, lab) | D 2026-12-05 (7), BACKLOG 9ae64c17 |
 | 47 | **Věta 4: u obrazu, nebo o člověku?** Owner 2026-12-08: pokud věta 4 zůstává u obrazu, je ✦ bez něj. Dnes větě 4 u Kenazu slova obrazu nedáváme | H104, H89 |
-| 48 | **Lucerna:** kde na obrazovce bude (i pod Zrcadlem?) a jak dlouhá má být odpověď — owner u dvoukrokové verze řekl dvě věty a kolem 20 slov, dnešní Ask smí 90; a jestli v ní zůstane „co hledáš“ | H102, H19 |
-| 50 | **Souhrn týdne:** 2026-11-19 zdarma, později ke Gemini placený — platí novější? | H106, BACKLOG „Souhrn týdne“ |
+| 48 | **Lucerna po Zrcadle:** co přesně dostane navíc oproti dnešnímu Asku a jestli v ní zůstane výběr „co hledáš“; řeší se, až bude hotové to předtím (H118) | H102, H19 |
+| 50 | **Souhrn týdne** není postavený a owner neví, jestli bude potřeba (2026-12-08). 2026-11-19 řekl zdarma, později ke Gemini, že placený se mu líbí | H106, BACKLOG „Souhrn týdne“ |
 | 41 | **Měřítka 4M1–4M6 dnes nespouští žádný stroj** — jen tabulka v historii (4M7 má od 2026-12-06 bránu v `verify_obrazy_navrh.js`). Podle D 2026-12-05 (9) buď brána, nebo pryč: 4M5 opisování mezi variantami a 4M6 islandština jako brána při commitu knihovny, soudci 4M1–4M4 při změně varianty | CODE-tune 2026-12-05, D 2026-12-05 (9) |
 | 42 | **Audit zákazů** (Runar-read): owner rozhodl T2, T3, T5, T9 (jádro 4J2, 4J3, 4J5, 4J11) a T4 jako směr (4J8); zbývá: 4J4, 4J9 a 4M stojí na Gemini, neměřeno; „oblíbená slova do obrazu nepsat“ (system-obrazu 8.4) neměřené; jádro a měřítka nemají v rejstříku typ a původ; T11 — projít všechny slovní zákazy, jestli vadu neřeší vstup | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
 

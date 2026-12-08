@@ -283,6 +283,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 114. **Runa dne V4 pro Kenaz do appky** (hlášení 9f99c6c9, 2026-12-08): *„Kenaz rune of the day V4 už bychom měli taky nasadit“*.
 115. **Jak číst rozhovory s Gemini** (2026-12-08 20:52): *„já přece po tobě nechci, abys něco slepě přepisoval“* · *„pokud něco Gemini pochválím, tak je to pro tebe impuls, že se mi to líbí a je to směr, kterým asi chci jít“* · *„pokud něco píše Gemini, já to nekomentuju, tak to máš ty projít a dát mi na to svůj názor, jelikož znáš naši kostru“*.
 116. **Definice runy ve čtení ne; staticky jinde** (2026-12-08 20:52): *„ne, definici Kenaz tak úplně nechci. takže takhle historicky ne. určitě teda ne ve čtení“* · *„statické, to je něco jiného. tam přemýšlím, že přesuneme to, co máme teď pro denní runu. zapiš to do backlogu“*.
+117. **Pochvala v rozhovoru ještě není směr** (2026-12-08 21:49): *„když řeknu, že se mi to líbí, ale pak to s Gemini probíráme dál, tak se ta myšlenka rozvíjí a vyvíjí se. není automaticky řeknu líbí se mi to, směr“*.
+118. **Pět jevišť, pět nálad, Lucerna jako Ask** (2026-12-08 21:49): *„pět částí života v Zrcadle ok. pět nálad ok. Lucerna bude teda, jak jsem říkal, zatím to stejné jako ASK. bude přístupné i pro Zrcadlo a dál to budeme řešit, až bude vyřešeno to předtím“* · k jménu *„gemini nazval jevištěm. což se mi líbí“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

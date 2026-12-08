@@ -1241,6 +1241,30 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H117": {
+   "typ": "pokyn",
+   "overeno": "upřesňuje H115; doklad: pochvala pěti zrcadel ve výměně 105 a její vývoj ve výměnách 117–123",
+   "puvod": {
+    "otisk": "cd16bce446b1",
+    "kde": [
+     "2026-12-08 21:49 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.98,
+    "priznaky": []
+   }
+  },
+  "H118": {
+   "typ": "rozhodnutí",
+   "overeno": "odpověď na návrh labu z 2026-12-08 (pět částí života, nálady obyčejnými slovy); uzavírá otevřené 2, 3, 14",
+   "puvod": {
+    "otisk": "b845c185e6cf",
+    "kde": [
+     "2026-12-08 21:49 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
