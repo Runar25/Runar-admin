@@ -172,7 +172,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 64. **Co model s obrazem udělá, se ví napřed** (2026-12-03 večer, k průchodu chaty): model obraz hlavně sám upravuje a přidává do něj podle
     instrukcí; to se neliší podle verze zadání a lab to má znát, kdykoli sahá na obraz nebo na to, co má model říkat — co model asi udělá, je
     podle ownera hodně důležité. Zapsat, ať se to nehledá pořád znovu. K chatě: dřevo si poutník může muset udělat sám; věty 3 a 4 ukázky se
-    mu nelíbí (obraz je jednoduchý, ukazuje od začátku, co se děje, není to velká metafora); poslední věta S1 dobrá — přidá tření, že by
+    mu nelíbí (obraz je jednoduchý, ukazuje od začátku, co se děje, není to velká metafora); poslední věta „asi není tak špatná“ — přidá tření, že by
     poutník měl oplatit stejně a nachystat dřevo dalšímu. Chce chatu obohatit a najít víc variant.
 65. **Věta 4 „vede do Asku“ je nápad Gemini, ne rozhodnutí** (2026-12-04, k Kenazu, předáno session Runar-read, ověřeno v přepisu 19d97179):
     *„s tim ze vede do ASK byla gemini napad. pro me je ASK zatim tim co je ted v produkci. ale i jeho verzy vyzkousime.“* Ask zůstává
@@ -247,7 +247,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 90. **Věta 4 — ne otázka, na kterou se odpoví „kdokoliv z nich“** (2026-12-06, Gemini): *„nevím, jestli by vůbec tak měla 4. věta vypadat“* · k jeho otázkám u zrnka *„zrna se ti povedla
     a myslím, že je to dobrý odrazový můstek“* · k ohni *„seeker si řekne: no kdokoliv z těch lidí … blízko u ohně je tak příjemně, že nikdo nejde přiložit“*. Appka: *„ok. zkusíme v appce.“*
 91. **Co chceme předat: nenásilně učit dívat se jinak** (2026-12-07, v konverzaci s Gemini): *„to, že bychom uživatele takhle nenásilně učili, jak přemýšlet nad běžnými životními zkušenostmi, se mi
-    líbí čím dál víc … runy oblečené do moderního kabátu … musí mít skryté sdělení, ale skryté jen tak, aby se uživatel sám sebe musel zeptat: já vím, já nad tím přemýšlel, ale jak to mám teda vidět“* ·
+    líbí čím dál víc … runy oblečené do moderního kabátu … musí mít skryté sdělení, ale skryté jen tak, aby se uživatel sám sebe musel zeptat: já vím, já nad tím přemýšlel, ale jak to mám teda vidět, a to je náš okamžik jim ukázat nějaké směry, jak na to koukat“* ·
     první případ **otevřený cyklus**: *„otevřený cyklus je takové odkládání na později, o kterém víme, že lidi obecně žene do problémů … i ho naučit pro něj nevědomě lepším habitům. … takhle zapracovat jednu
     a později přidávat další“* · Ask: *„ne všechno musíme říct hned, od toho má uživatel Ask … tady je teda asi schované to, proč by měl chtít lepší účet“*.
 92. **Obraz: počty, pozorovatel, fyzika** (2026-12-07, v konverzaci s Gemini): *„tyhle počty, když do obrazu cpeme nějaký počet, není úplně dobré“* · *„ne vždy je to předmět, ne vždy je uživatel v dění, může být
@@ -255,7 +255,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 93. **✦ neobracet na čtenáře** (2026-12-07, hlášení fa8567cd): *„nevím, jestli je správně takhle na závěr věty říct including you. to je celkem rozkaz … ten závěr si udělá sám a sám se nad ním
     zamyslí. nemusíme mu to posouvat.“*
 94. **Sváteční obrazy — otázka** (2026-12-07, hlášení 6fdc986d): *„mohli bychom udělat speciální obrazy pro tyhle významné dny … aktivní jen třeba týden před a týden po té události … dovolit jen max počet
-    nabízení toho svátku … pak bude možné ho dostat zase až napřesrok. jak to vidíš ty? dává tohle nějak smysl?“* · k výměně prvku ve společném obrazu: *„je to jen nápad … je potřeba to zkontrolovat“*.
+    nabízení toho svátku … pak bude možné ho dostat zase až napřesrok. jak to vidíš ty? dává tohle nějak smysl?“* · k výměně prvku ve společném obrazu (Gemini výměna 96, ne hlášení): *„je to jen nápad … je potřeba to zkontrolovat“*.
 95. **Otevřený cyklus a Ask — nesouhlas s výhradou labu** (2026-12-07): *„nesouhlasím. od toho má Asky, a pokud je použijí tak, jak jsem popsal, tak dobře pro ně. samozřejmě se můžou ptát i na jiné věci … my budeme
     do produkce postupně přidávat obrazy, takže jich nebude málo. možná budeme začínat i třeba jen s 2–3 sférami a pak je přidávat“*.
 96. **Stejný obraz u jiné runy je v pořádku** (2026-12-07): *„když člověk narazí na stejný obraz a zprvu mu to přijde zvláštní, tak tím, že model nakonec od 2.–4. věty popisuje něco jiného, zase ukáže uživateli
@@ -266,6 +266,21 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 99. **Odpovědi na kritiku labu** (2026-12-08): k Asku *„je to pořád to stejné … seeker se zeptá na otázku a Rúnar mu odpoví. vůbec nechápu, co tam vymýšlíš za nová pojmenování“* · k „no a co?“ *„byla to prostě moje otázka,
     na kterou jsem chtěl dostat odpověď“* · *„zatím spíš vytváříme všechno tak, abychom zjistili, jestli to funguje“* · k odkládání *„to, že škodí, je zavádějící“* · k paměti na sdělení *„někde zapiš, že se to musí dodělat, než
     to půjde ven“* · ke sférám *„S jako sféry … S1 mělo třeba 2 obrazy pro jednu sféru, tím jsme snad věděli, kolik máme sfér“* · sváteční obrazy *„zkus to“* · dotáhnout S4 *„ano“*.
+100. **Podtext obrazu a sdělení vykladače** (Gemini výměny 97–99 a hlášení ce7f1a88): *„každý obraz má mít skrytý podtext“* · k významu praskliny ve vztahu, návyku a představě o sobě: *„takhle si představuju, že bude vypadat sdělení vykladače run“* · *„tohle je přesně to, co bychom měli v sobě mít. a někde mít možnost tohle uživateli sdělit“* · k místům Ask, karta sféry a čipy: *„3 místa k aplikaci se mi líbí“*, *„karta sféry tak výborná“*.
+101. **Zrcadlo** (Gemini výměny 105, 106, 117–119, 123): *„pokud můžeme vytvořit zrcadlo, které uživatel symbolicky otočí, a na druhé straně se zobrazí buď výběr, nebo jedna z možností“* · *„udělat jedno pro standard a 2 pro premium. zrcadel je vždy víc než 2“* · *„ty jsi teď řekl 5 různých zrcadel a to se mi moc a moc líbí“* · *„zrcadlo by nemělo mluvit obrazem. to už má být životní situace“* · *„výklad 4 vět, myšlenka, zrcadlo a lucerna by se neměli opakovat, ale přicházet s hlubším rozšířením“* · *„zrcadlo musí položit základ pro lucernu“*.
+102. **Lucerna je Ask v novém kabátu** (2026-12-08 20:24 a Gemini výměny 107, 111): *„Lucerna zatím zůstane ASK v novém kabátu, jen bude mít novou nápovědu otázek“* · *„já lucernu beru jako ASK“* · *„lucerna je jen symbol, otázka je na seekerovi. není potřeba se ho na něco ptát“*.
+103. **Emoce: nejvýš pět a i dobré; jiné vstupy před čtením nebudou** (Gemini výměny 99, 100, 110): *„spíš bych jich nedával moc, ale max 5 kategorií“* · *„úplně ti z toho vypadly pozitivní stavy mysli“* · o oblasti, hledání a čase: *„ostatní už v V4 nebudou. nové je emoce, která je nahrazuje, a volný text je zatím nedosažitelný“*.
+104. **Myšlenka ✦ je bez obrazu a neopakuje větu 4** (2026-12-06 13:20 a Gemini výměny 100, 102): *„právě že v myšlence nemá být obraz vůbec přítomný, má to být význam toho sdělení“* (řečeno u kříže) · *„myšlenka je to, co by si měl ze čtení uživatel odnést, ale je to hlubší význam bez obrazu“* · *„4. věta a myšlenka se nemají opakovat“*.
+105. **Úhel mění znění, ale drží podstatu obrazu** (Gemini výměna 102 a 2026-12-02 18:04): *„úhel je dobrý v tom, že mění znění textu, ale musí držet podstatu obrazu“* · *„můžeme vytvořit čistý jednoduchý obraz a pomocí úhlu nechat model na něj nahlížet z jiných pozic“*.
+106. **Týden, souhrn, uložená věta** (Gemini výměny 24, 26): *„uživatel vidí vždy celý týden a jednotlivou runu pro každý den“* · *„určitá viditelnost toho, co udělal, je na místě“* · *„uživatel by měl být trochu v napětí s tím, že chce vědět, jaké je shrnutí jeho týdne, ale už to není zdarma. to se mi líbí“* · *„rychlé uložení jedné věty je super“*.
+107. **Oblast života je jeviště, ne sféra** (Gemini výměna 110): *„takže zrcadlo je to, kde se ukážou tyhle jeviště“* · *„area of life jako jeviště by se upravila a sníž počet na přijatelný“* · *„ty jsi řekl jeviště. to dává smysl“*.
+108. **Obraz je forma** (2026-12-02 17:40): *„ten obraz je prostě jen forma, jak to čtení udělat zajímavější. jak do něj dostat islandskou tématiku, přírodu“*.
+109. **Sušenka — oprava výkladu** (2026-12-04 16:16 a 18:07): *„primárně jde o to, že dítě dává něco, co má samo rádo. je to gesto. chce se podělit“* · *„obraz nebude vždy úžasný, ale zbytek být může, a taky úžasný obraz neznamená úžasné čtení“*.
+110. **Kontrola a systém proti špatnému zápisu** (2026-12-08 20:24 a 2026-12-03 20:42): *„všechno to pořádně zkontroluj, ne že zase něco špatně přečteš a zapíšeš“* · *„máš si v tom udělat takový systém, že se to dít nebude“* · *„pokud ti něco není jasné, tak se mě na to zeptej“* · *„už nic nezapisuj, jak to říkám, ale napřed mi řekni lepšími slovy, jak to chápeš“*.
+111. **Každé slovo umět vysvětlit, ne za každou cenu** (2026-12-04 18:16 a 2026-12-02 21:49): *„každé slovo, které používáme, musíme umět vysvětlit“* · *„nejde o to plnit to za každých okolností. taky se to bude muset testovat“*.
+112. **Roční období jen tam, kde ho runa potřebuje** (2026-12-04 20:34 a 2026-12-06 20:08): *„dřív jsme sezónu řešili, ale moc úzkostlivě, jelikož třeba Isa ji spíš potřebuje“* · k zimní větě Wunja: *„klidně. zní to jako dobrý směr“*.
+113. **Kenaz se zkouší v appce** (2026-12-01 21:22 a Gemini výměna 112): *„udělej mi to na Kenaz. a já ho budu testovat na produkci“* · *„udělej to pro Kenaz, jelikož na něm testujeme V4 v produkci“*.
+114. **Runa dne V4 pro Kenaz do appky** (hlášení 9f99c6c9, 2026-12-08): *„Kenaz rune of the day V4 už bychom měli taky nasadit“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

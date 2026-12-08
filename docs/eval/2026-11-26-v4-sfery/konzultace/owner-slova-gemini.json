@@ -1,0 +1,621 @@
+{
+ "_co": "Ownerova vlastní slova ke Gemini z jeho sdílené konverzace (výměny 0–124, 2026-11-26 až 2026-12-08). owner = psal owner, vlozeno = vložil text od Claude/GPT/Gemini. Čte scripts/utils/citace_ownera.py. Odpovědi Gemini tu nejsou.",
+ "zdroj": "https://share.gemini.google/Pum2K2L0zbxH",
+ "vymeny": [
+  {
+   "n": 0,
+   "owner": "V predchozim chatu sme resili denni runu, ten bych se podobne chtel zamerit na runove cteni.\nZacneme runou kenaz.\nSmer denni runy se mi libi a chtel bych toho vyuzit pro runove cteni, kde bude runa popsana jako obraz na kterem.si clovek jednoduseji predstavi co se mu runa snazi rict. Tak jako.mame tarot karty kde je na karte obrazek se svoji symbolikou, aby vypadalo i tohle cteni. 4 vety cc 60 slov, 1 veta obraz popisujici jeden vyznam runy ne vsechny, dalsi 3 cety podle toho jak by to melo runovemu cteni sedet. Tak ja jsme u denniho cteni vytvorili ruzne sfery ktere popisuji samotny vyznam runy, jestli by neco podobneho melo platit i pro vykald run, at nenutime ji delat neco co nechce? Chci kriticky pohled. Podivej se na to z vice uhlu at ti nic neunikne.",
+   "vlozeno": "# Kontext projektu Rúnar – Architektura a tón runového obsahu\nNavazujeme na předchozí práci na systému výkladů a denních textů pro runy (aplikace Rúnar). Zachovej prosím následující dohodnutá pravidla a obsahovou architekturu, ale budeme je nyní aplikovat s novým zaměřením:\n## 1. Architektura obsahu (Oddělení denní karty a studijního profilu)\n**Denní karta (Rune of the Day):** Vždy pouze **jedna samostatná věta** v angličtině. Musí obstát sama o sobě i bez znalosti run (žádné hádanky, žádné vysvětlování v závěru věty).\n**Studijní základ (Rune Collection):** Dobrovolný hlubší materiál pro uživatele, který chce runu poznat. Obsahuje:\n**Fyzikální a hmotnou podstatu:** Ukotvení runy v reálném světě, přírodním zákonu nebo lidské zkušenosti (žádná ezoterická vata).\n**Přirozené významové oblasti (cca 5 oblastí):** Každá runa si definuje své vlastní oblasti podle své podstaty (nepoužíváme univerzální šablonu pro všechny runy).\n**Třecí body (vnitřní napětí):** Každá oblast má dva póly – konstruktivní projev síly vs. její přetečení, nedostatek nebo stín (bez moralizování).\n## 2. Tvrdá pravidla pro styl a tón (Rúnarův hlas)\n**Žádná druhá osoba („you / your“):** Věty nikdy nemíří přímo na uživatele. Mluví ve třetí osobě o světě, řemesle, přírodě a lidské zkušenosti.\n**Žádné rady, rozkazy ani poučování:** Neříkat člověku, co má dělat ani čeho si má všímat. Věta funguje jako neosobní pozorování nebo princip, ve kterém si čtenář najde vlastní význam.\n**Otisk konkrétní runy:** Každá věta musí nést fyzický/hmotný obraz dané runy (např. oheň a kov u Kenaz, led a nehybná voda u Isy, dech a zvuk u Ansuz, kolo a osa u Raidho). Věta nesmí být zaměnitelná s jinou runou.\n**Kontrast místo dovysvětlování:** Nepoužívat konstrukce typu „...protože...“. Postavit vedle sebe dva obrazy nebo napětí a nechat mezeru pro vlastní zamyšlení.\n---\n**Nové zaměření, na které teď přecházíme:**\n[Sem doplň svůj nový směr nebo zadání]\n"
+  },
+  {
+   "n": 1,
+   "owner": "Zajimave. Ted to mame pomoci losu, ale rikas ze by jsme mohli po vybrani runy ukazat uzivateli na co konktretne se muze zeptat? To me predtim nenapadlo. Vo jeste jsem.mohl prehlednout. Zatim se ptame uzivatele na to co ke v printu pred zvolenim runy. Ale je to krkolomne ackoliv se model snazi. Ale peave oblasti jdou slozite na nektere runy napasovat.\nJeste chce pridat kolonku kde si uzivatel muze vyrlbeat z emoci jak se citi. Cca 9 emoci. Klidne si je ted vymysli.",
+   "vlozeno": ""
+  },
+  {
+   "n": 2,
+   "owner": "Ano. A jeste projdi jak obzcejne funguje takove runove cteni. Myslim tim fyzicke. Obycejne tak je nejaka otazka na jterou se clovek pta nebo si to mozna pletu a otazky kladu pri spreadech. Single cteni muze fungovat jinak. U single cteni chce byt svými. Delat to jinak a zajimave.",
+   "vlozeno": ""
+  },
+  {
+   "n": 3,
+   "owner": "Muzeme to vylepsit tim, ze napriklad u remesla nechame uzivatele zadat o co je presne to co ho zajima. Nekdo muze treba byt art painter, jeste me napada ze treba muze hledat inspiraci. Jak dat tyhle kazdodeni podnety jelikoz chveme aby lide s nami zustali a hledali u nas to co sami treba nevidi.",
+   "vlozeno": ""
+  },
+  {
+   "n": 4,
+   "owner": "Vyborne. To daba smysl. Takhle uz mame polozku AslSK runar kde se na to cteni muze uzivatel zeptat. Mame predpripravene otazky ktere se i meni podle toho co muze byt ve cteni zajimave, ale prave tohle doptani, ale tohle jak to rikas je jeste lepsi. Skoro dokonale. Uzivatel si necha udelat runu. Dostane vyklad s nametem na co se ptat jelikoz mu runa da jasne moznosti. Mi ho muzeme nasmerovat stejne jako to nechat na nem, spis mu ukazat cestu co delat dal, na co se ptata tim mu otevirat dvere do poznani run.",
+   "vlozeno": ""
+  },
+  {
+   "n": 5,
+   "owner": "Ano\nAno",
+   "vlozeno": ""
+  },
+  {
+   "n": 6,
+   "owner": "Spis bych chtel aby jsi prosel u nas vsech 25 run a proveril ze je nas system.aplikovatelny na vsechny runy.\nPak napriklad pro ISA jestli jsme schopni vytvorit i jine obrazy nez jen zamrzla puda nebo voda tedy led. Vic si s tou runou pohrát. Dat ji i moderni vzhled. Jak.by to vypadalo.a jestli by to fungovalo?",
+   "vlozeno": ""
+  },
+  {
+   "n": 7,
+   "owner": "Premyslim jestli by jsme tohle nadcasove nemohli udelat na miru uzivatele. Nekdo bude chtit treba vic prirodni obrazy jiny vice moderni s telefonem atd. Tohle je vsechno testovani takze spis je to o objevovani moznosti, limitu a ovirani vsech moznuch dveri. Nechi z toho udelat uplny nesmysl, ale spis premyslim ze ne kazdy clovek ma vkus pro neco co by jsme si mohli stanovit jako nas zaklad, ale dat mu i tuhle moznost muze byt zajimave. Jinak jsme primarne pro IS a Eng ale pouzivame celkem ISlandskou prirodu a tim nabizime neco zajimaveho.",
+   "vlozeno": ""
+  },
+  {
+   "n": 8,
+   "owner": "Zbi to vyborne. Obzvlast se mi libi to ze diky sferam ma uzivatel moznost cidet ze je toho vic na prozkoumani a jelikoz mu nenabidneme vsechno naraz tak ma duvod se vratit. Maximum ASKu je 2 pro premium uzivatele. Standard ma a ASK. Cteni ma za ukol zaujmout, zaujmout na tolik ze se chces vratit v cemz mu pomaha ASK. AsK ma v sobe i volnou otazku, ale tam zalezi jak se umi clovek zeptat. To ze se ale az v ASKu ptal na osobni otazku ve stylu kde muzu hledat inspiraci a vlastne podstata runy by mela jen ukazat kde clovek podle vyznamu runy ma hledat odpodev. Nekdy je cenku nekdy uvnitr, ale navedeme uzivatele po testech na to jak se na to muze zeptat az oberime jak na to model reaguje.\nAle to cele prehozeni otazek dava hodne smysl. U sreadu to pak bude asi trochu jinak, system muzeme upravit.",
+   "vlozeno": ""
+  },
+  {
+   "n": 9,
+   "owner": "Jak velky problem je s pouzivanim you, your? Jak jenlepe vyuzit psychologii v runovem cteni a je to pro nas vibec cesta kterou jit?",
+   "vlozeno": ""
+  },
+  {
+   "n": 10,
+   "owner": "Dodatek ze když si člověk zvolí, jednu sferu priste u stjne runy se mu musi ukazat kterou si predtim vybral aby si molh vybrat jinak. Vsechno musi byt postaveno tak aby to dokazal ovladat kazdy. Chce se mi rict i dite. Musi to byt maximalne intuitivni. My uz mame zaklad ale chce to se posunout dal.\nTenhle smer se mi.libi. na co jsme jeste mohli zapomenout a hodilo by se to do runoveho vykladu?",
+   "vlozeno": ""
+  },
+  {
+   "n": 11,
+   "owner": "Ano.\nAno.",
+   "vlozeno": ""
+  },
+  {
+   "n": 12,
+   "owner": "My ted resime skladani promptu tak ze mame vytvorene obrazy runy. Jelikoz to mame tady rozdelene na sfery tak obraz bude asi muset byt primo delany na sferu. Podle dalsich vstupu je schopny model menit obraz ale spis jen jemne podle toho jake dostava vtupy pro kazdou ze 4 cet, ale tady ted v tomhle systemu dojde k zmene. Pokud are,seeking, intention prijdou az pozdeji skrze ask treba. Ne vsechno je to na devatu co zachovat a co pustit. Plus na zacatku je vstup jak se uzivatel citi coz musi model neka. Zasadit. Co navrhujes?",
+   "vlozeno": ""
+  },
+  {
+   "n": 14,
+   "owner": "image diversity je dulezita. uz to mas vyzkousene, ze pokud ctes stejny text tak te to prestane bavit. souhlasim s tvoji mistrovskeho obrazu, ale musi byt i par dalsich. urcite existuji zpusoby jak to udelat. jsem si tim jisty staci se podivat kolem sebe. co tam najdes?",
+   "vlozeno": ""
+  },
+  {
+   "n": 15,
+   "owner": "pujdeme po land a craft obrazech. land je Island.\npujdeme po land a craft obrazech. land je Island.",
+   "vlozeno": ""
+  },
+  {
+   "n": 17,
+   "owner": "sfer bude tolik kolik dovoli runa. neni potreba se v necem drzet takhle to musi byt.\ndej mi cely navrh jak jsme to udelalii po vsech opravach. at je to ucelene.",
+   "vlozeno": ""
+  },
+  {
+   "n": 18,
+   "owner": "",
+   "vlozeno": "pro-gemini-1"
+  },
+  {
+   "n": 19,
+   "owner": "",
+   "vlozeno": "odpoved-1-rozbor\nzdroj-gemini-odpoved-1"
+  },
+  {
+   "n": 20,
+   "owner": "",
+   "vlozeno": "kostra-v4\nYou said 555444444444444444444444444444444444766666666]\n555444444444444444444444444444444444766666666]"
+  },
+  {
+   "n": 21,
+   "owner": "JAK TED VIDIS ZE KOTRA VYPADA. CO SE ZMENILO OD NASE DRIVEJSIHO CI PUVODNIHO NAPADU?",
+   "vlozeno": "Ukládám odpověď Gemini doslova a porovnávám jeho sféry s tvými popisy run (Gemini je neměl).\nUkládám odpověď Gemini (hotovo) a píšu rozbor: jeho sféry jsem porovnal s tvými popisy run, které neměl.\nRozbor je napsaný a kostra doplněná. Teď pouštím kontroly dokumentů a commituju.\nPushnuto. Ještě ověřuju, jestli otázky, které ti chci položit, nejsou už rozhodnuté.\nOdpověď Gemini jsem uložil doslova a rozebral. Gemini neměl tvoje popisy run, takže jsem jeho sféry s nimi porovnal sám.\nSféry pěti run (Kenaz, Isa, Wunjo, Nauthiz, Ansuz, celkem 16):\n7 stojí na tvém popisu, 6 jen částečně a 2 v něm vůbec nejsou: Thin Ice u Isy a Bare Exposure u Nauthiz.\nDvě jdou proti tvému popisu:Isa: Gemini píše „hloubka pod ledem je nehybná“, ty máš „pod ledem může voda stále existovat, jen její pohyb není vidět“.\nWunjo: Gemini píše „uvolnění po dokončené práci“, ty máš „radost nemusí být odměnou za to, že je všechno hotové“.\nChybí stránky, které v popisech máš:u Isy „ještě nenastal jeho čas“,\nu Nauthiz tlak, který se obrátí dovnitř,\nu Ansuz slovo, které pojmenuje přesně, i slovo, které skutečnost zakryje.\nMůže se splést s jinou runou (zatím neměřeno):\nluk a tětiva u Wunjo s Eihwaz a Tiwaz,\nohniště u Wunjo s Kenaz,\nzrod ohně u Kenaz a Nauthiz.\nDvě sféry Ansuz (dech a nesený zvuk) jsou jeden a týž děj, sloučil bych je.\nRuna dne Kenaz: délka, třetí osoba a tři různé kulisy sedí. Všechny tři věty jsou ale zase čistý obraz bez významu, tedy proti tvému rozhodnutí „obraz i význam v jedné větě“. Do rozboru jsem dal dvě ukázkové věty, ať Gemini vidí, kam míříme. Jedna z nich: „A small light carried into the dark gives shape to what was there all along.“\nPravidla variant: střídat délku a měřítko je dobré. Pevně dané začátky vět podle čísla varianty by ale v celé knihovně udělaly novou šablonu.\nUkázka Kolekce: že se popis sféry ukáže až po otevření ve čtení, sedí s tím, co jsi chtěl. Gemini ale tvůj text runy nahrazuje svou „esencí“. Tvůj text přitom dnes používá i web, myšlenka na konci čtení a otázka runy. Navrhuju tvůj text nechat a sféry přidat pod něj.\nDo kostry jsem doplnil tři věci:emoce vybere variantu přednostně, ale když varianty její řady došly, přijde nečtená z jiné řady,\nměření 4M4 hodnotí knihovnu, ne model,\nnová otázka 4R9.\nOtázky pro tebe:\nMá režim obrazu (Land, Craft) volit člověk, nebo ho má knihovna střídat sama (4R9)?\nMají sféry Thin Ice a Bare Exposure zůstat, i když v tvých popisech nejsou?\nMá Kolekce nechat tvůj text runy a sféry přidat pod něj?\nRozbor pro tebe a pro Gemini: C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-11-26-v4-sfery\\konzultace\\odpoved-3-rozbor.md. Do dalšího kola mu tentokrát přilož svoje popisy run (RUNAR_POPISY_RUN.md)."
+  },
+  {
+   "n": 22,
+   "owner": "3.Zacnu od konce. Jestli je kolekce run mysleno staticke runy v rune collection tak o tom rozhodnu pozdeji. V4 bude uppne jina a je mozne ze budeme.muset predelat celou apku az.na to prijde, ze budeme chtit v4 pouzit.\n2. Sfery tvori uplne od zacatku a muzeme.je udelat jakkoliv chceme. Me ne na tom lobi peave ta cast kdy se prvni vybere max emoce, tak hned prichazi runa a po rune sfera ktera v rune ukazuje jak.se da.runa.videt a popsat. Tak mi clovek muze zvolit ktera sfera je mu v ten okamzit zajimavejsi. Napriklad. Udelam si denni runu a oslovi me. Chtel.bych jit u deni runy hloubeji takze si na ni necham.udelat vyklad, ten mi nabidne sfery a ja si zvolim kde chci hlubsi rozbor s tim ze do ni muzu vlozit moje prozitky. Je to jak kdyz vlovek odevtre knihu na kapitole ktera zrovna mluvi o necem.nad cim premyslel. To cloveka okamzite pohlti jelikoz je to presne to co chtel vedet. V norut se do te myslenky. To je to co by jsme se mu meli snazit nabidnout. V tom je prijde mi v4 unikatni. Denni runa je v tom hrozne dulezita. Ta je jednoducha, porozumitelna a ma presne vyvolat v cloveku klidne pozdeji behem dne tohle chci prozkoumat hloubeji. Tady prizmchazi moment kdy si deni runu necha vylozit. Tady si ho zahavkujeme. Runa dne je pro nas nova takze by to chtelo udelat hlubsi analyzu jak ji uzivatele jinych aplikaci vnimaji. Muze to byt jak tarot, runa, astrologie, psycholigie.\nClaude to porovnava s tim kdo je runar protoze to je co ame hotove. Neco nam fuguje, ale taky postradame to zaujeti ktere potrebujeme uzivateli nabidnout. A prave kombinace denni runa a v navaznosti vyklad runy je to co nas muze posunout dal. Denni runa je staticka. Predem vytvoreny text bez obrazu. Jednorduse pochopitelny, ma za ukol prilakat cloveka a nastartovat v nem rutinu kazdeho dne. Udelat si denni runu. Na ni se pak.ma vsechno nabalovat. Ted se do toho snazime dostat single run. Tak k tomu prijde nejaky ritual norns. Popripade dalsi spreadu, ale postupne. Neda se delat vsechno naraz.\nPredtim jsi navrhl i cast kde se to trochu blizilo gemifikaci. Me se libil ten pohled ale nevim presne o co slo. Najdi mi to.",
+   "vlozeno": ""
+  },
+  {
+   "n": 23,
+   "owner": "2. Se mi libi\nC. Screen ukazuje.jak.vypada dnesni denni runa. Teprve tvorime jeji kratkou verzy. Analyzuj tu kterou jsem ti ted dal.\nMe se spis libi smer kterym ty delas denni runu. Samorzejme je tam misto na upravy. Presne jak jsi ted analyzovat to co clovek rano chce. Tak jak by jsme ho chteli mu pomoc nastartovat jeho rutynu. Kratke cteni ktere by melo idealne v nem zustat cely den a mel by mit chut si na zaklade denni cteni udelat single run reading.\nTady jsi to pochopil spravne. (Pokud tím „bez obrazu“ myslíš bez vizuální ilustrace/obrázku (jen čistý text) nebo bez dlouhého 4větného popisu scény )\n3. Tady to popisujes celkem presne.\nVtupni hacek, moment prohloubeni, otevreni spravne kapitoly, vlozeni vlastniho prozitku, dalsi vrstvy.\nAno takhle to schrnout pro claude. Zapis si to pro sebe jeste to chci doplnit.\nUrcite jsem neco prehled. Mame tu jeste zapisovani do deniku. Hledam i tyhle drobnosti ktere uzivatel chce. Hledam vsechny tyto male drobnosti co to uzivately zpříjemní. Pak udelame dalsi chat kde se budeme venovat sferam a jejich hlubsi analyze a smerovani.",
+   "vlozeno": ""
+  },
+  {
+   "n": 24,
+   "owner": "Dobre poznamky.\nTichy rani ritmus muze byt jednoduse treba den za dnes s runou ktera byla denni runa. Takze uzivatel.vidi vzdy cely tyden a jednotlivou runu pro kazdy den. Z denich run bych pak chtel udelat souhrn. Bud to bude jak sel tyden podle run nebo preba podle tech poznamek co uzivatel uvede. Takovy tydeni souhrn. Takze urcita viditelnost toho co udelal je na miste. Jak ma byt takovy tydeni souhrn resen jeste nevim.\nRychle ulozeni jedne vety se super.\nC. Prechod z denni na single taky parada.\nNas runar.ma svuj hlas, ale to je pres elevenlabs drazsi zalezitost tak jen za poplatek. Single cteni a spready ho maji v sobe jelikoz jsou uz placene. Jen denni runa je zdarma. On boarding.\nTo co budem predvat claude mi das do souboru.",
+   "vlozeno": ""
+  },
+  {
+   "n": 25,
+   "owner": "Chci slyset tvoje postrehy na moje navrhy.\nChci slyset tvoje postrehy na moje navrhy.",
+   "vlozeno": ""
+  },
+  {
+   "n": 26,
+   "owner": "2. Reseni se mi libi a to ze by to bylo placene treni. Uzivatel by mel byt trochu v napenlti s tim, ze chce vedet jake je shrnuti jeho tydne, ale uz to neni zdarma. To se mi libi.",
+   "vlozeno": ""
+  },
+  {
+   "n": 27,
+   "owner": "Dej mi souhrh pro novy gemini chat kde budeme.navazovat na sfery. Je potreba vyresit jak budou sfery vypadat pro vsech 25 run. Podminka neni mit 4 sfery vsude, ale najit maximalni mozny pocet tak aby pasovaly na runy. Vsechnu runy maji nejakou charakteristiky, nektere sfery muzou byt spolecne a jine zase kombinace.\nNapis to at to muzu vlozit do jineho chatu.",
+   "vlozeno": ""
+  },
+  {
+   "n": 28,
+   "owner": "",
+   "vlozeno": "Chybí ti v zadání přiložený soubor RUNAR_POPISY_RUN.md (na konci píšeš „Zde přikládám své popisy run…“, ale text nebo soubor se nepřipojil).\nProtože tvé autorské popisy jsou hlavním kánonem, ze kterého máme vycházet a vůči kterému budeme hlídat jedinečnost každé sféry, pošli mi prosím obsah RUNAR_POPISY_RUN.md.\nJakmile je budu mít, hned navrhnu:\n* Celkovou taxonomii a logiku sfér napříč celou sadou (jak se čočky potkávají, kde se doplňují a jak uhlídat test záměny mezi blízkými runami).\n* Konkrétní návrh sfér pro první logickou skupinu run (název v UI + jedna věta fyzikální/přírodní mechaniky a odlišení)."
+  },
+  {
+   "n": 29,
+   "owner": "Nemam.ho. vypis to tady.\nNemam.ho. vypis to tady.",
+   "vlozeno": ""
+  },
+  {
+   "n": 30,
+   "owner": "Mame tady prvni cteni kde sfera je vudci linie. Asi. Precti si ho mas tam.i popis jak se tvoří a z čeho. Me ten obraz prijde divny. Samozrejme je to vetsinou tim co modelu rikame aby delal a on pka hleda cestu, ale jak by melo vypada dobre znejici cteni. Vidis obeaz ktery pouzil a nakonec co z nej vzeslo. Uhel to ovlivnuje.",
+   "vlozeno": ""
+  },
+  {
+   "n": 31,
+   "owner": "2. Prijde mi ze z onrazu delas dilo. Obraz ma jen vysvetlit v 1 vete sferu, tedy vyznam runy tak jak by si ji clovek mohl nejlepe predstavit a tak aby mu davvala smysl. Aby mu davalo smysl co cte a chpal to. Pokud tohle nezvladneme tak jsme neudelali ukol.\nTo ze v 2 vete ral polisuj slco se deje v kovarne mi prave uz prijde ze to cloveka nebude bavit. Prvni veta ma mmbyt maximalne lritazliva tak aby cloveka hned upoutala k vykladu. Dalsi veta musi byt gradovani celeho obeazu. Popripade jelikoz kazdy obraz bude znit jinak a kazda runa ma jinou mechaniku. Tak se radis zeptam jak by melo 4 vete cteni vypadat z pohledu vyznamu. Na kterou cas by mela byt uprena nejvetsi pozornost. Klidne se to za.me muze stridat jelikoz i runy jsou jinaci povahy a potrebuji jiny pristup.\n3. Je vylozene myslenka na zamyslenou nebo neco co si z toho muze clovek odnest na zaver.",
+   "vlozeno": ""
+  },
+  {
+   "n": 32,
+   "owner": "Ja ti dam svuj proklad ktery me ted napadnut. Ted si budu trochu vymyslet a nebude to asi pasovat oresne na kenaz, ale chci aby jsi pochopil co myslim.\n(Kenaz ci sfera - sila tvoreni& ohen) sila tvoreni je jako kdyz kladivo uderi na kovadline rozhavene zeleze az znel litaji trisky. Kam prave popis toho jak, proc, kdy urcita sila, jak velka, proc ne mala, meni tvar zeleza, proc z nej litaji trisky, mu muze byt vedlejsi efekt....\nNemyslim vzlsechno co jsem napsal dohromady, ale aby scena, obraz mel predpoklady obsahovat ruzne zpusoby reseni. Pokud je v obrazu neco znazorneneho tak by mel prijit popis toho co znazornuje. Nerikame cloveku jak to vylozene aplikovat to uz si musi najit sam, ale musime v nem nejakou otazku vyvolat a to se nestane pokud bude kutat zelezo. Obrazu klidne bude vic ktere budou popisovat jednu scenu.",
+   "vlozeno": ""
+  },
+  {
+   "n": 33,
+   "owner": "Vyborne, tohle je posun. S ted, obraz je pouze zajimave procstedi ktere ma ukazat na lidske vlastnosti, popsal jsi to v rozlozeni sceny na vrstvy.\nKazda vrstva musi pasovat na lidskou cinnost, vlastnost, chovani, lidske mysleni atd. Takze kladivo, jiskra atd musi byl aplikovatelne v ramci obrazu na lidskou vlastnost atd. Kladivo reprezentuje.... jiksra reprezentuje.... atd. Chapeme se?",
+   "vlozeno": ""
+  },
+  {
+   "n": 34,
+   "owner": "Ja ti rozumim, ale aby to clovek pochopil tak jen obraz mu nestaci. On si to nedoplni pokud nevi na co ma koukat. Kazdy obraz by asi mel mit i svuj vnitrni kompas jak na nej koukat.\nUzivatel potrebuje vedet co cte jinak odchazi. Zjisti jestli to tak je nebo ne.\nLaskavost nic nestoji, ale je nezaplaceni. Tohle se mi libi. Shoduje se to s nasi tezi?",
+   "vlozeno": ""
+  },
+  {
+   "n": 35,
+   "owner": "Zkus minpodle vnitrniho kompasu udelat isa.\nZkus minpodle vnitrniho kompasu udelat isa.",
+   "vlozeno": ""
+  },
+  {
+   "n": 36,
+   "owner": "1 a 2 veta zni rozumne. 3 veta se vraci zpet k obrazu a rozhodne nevytvari dalsi napeti. Ztratily se to z toho 4 vety jsou jen 3. Posledni 2 vety musi byt zajimavejsi nez jen opakovani co bylo v obraze. 1. A 2. Veta jsou vtupni branou do runy a jeji sfery. Posledni veta je otazka nebo neco zaverecneho. Jak bude znit 3 veta a 4 veta?",
+   "vlozeno": ""
+  },
+  {
+   "n": 37,
+   "owner": "Zajimavy posun. Prijde mi to velkem srozumitelne. Kde vidim problem. Obraz mel byt rozlozitelny na jednotlive vrstvy ktere meli mit kazdou svou funkci. Poskladal.jsi dobre znejici cteni, ale nedodrzel jsi na cem jsme se schodli o nekolik zprav vysse.",
+   "vlozeno": ""
+  },
+  {
+   "n": 38,
+   "owner": "udelej mi souhrn toho jak jsme se tady bavili o tom, jak se ma tvorit obraz s vstrvami ktere si maji zalosouzit svoje misto.",
+   "vlozeno": ""
+  },
+  {
+   "n": 39,
+   "owner": "co si myslis o tomhle navrhu?",
+   "vlozeno": "Mám tři obrazy Kenaz, pro každou sféru jeden, a islandštinu jsem ověřil. Než ti je ukážu, nechávám je projít slepou kontrolou a zapisuji je do souboru, který hlídá kontrola obrazů.\nTady jsou tři obrazy Kenaz, pro každou sféru jeden. Všechny prošly postupem pro obrazy a kontrolou, která hlídá délku, osobu a význam každého slova.\nS1 Odhalení: Under the lamp, a hairline crack shows in the cup. (10 slov; seeker se dívá)\nlampa = pozornost, která dopadne jen na malý prostor („neosvítí celý svět“)\nvlasová prasklina = něco, co tam bylo celou dobu, a raději bychom to neviděli\nukáže se = odhalení; jakmile to světlo ukáže, už to nejde nevidět\nhrnek = něco známého, co máme denně v ruce\nS2 Tvoření: On the anvil, the glowing iron gives way under the hammer. (11 slov; seeker se dívá)\nkovadlina = pevný odpor, o který se nový tvar opře\nžhavé = zájem a pozornost, bez kterých se nic nepohne\nželezo = co je tuhé a drží starý tvar\npovolí = chvíle, kdy jde věc změnit, vytvořit, opravit\nkladivo = čin\nS3 Péče o oheň: A log goes onto the embers, and the flames come back to life. (13 slov; seeker je v ději, přikládá)\npoleno = pozornost a péče\npřiložit = čin péče\nuhlíky = co zbylo z nápadu nebo zájmu, který skoro vyhasl\nplameny ožijí = čemu dáš pozornost, znovu roste\nCo prošlo:Kontrola tvaru našla 0 vad a stroj potvrdil, že každé slovo má význam.\nSlepý soudce viděl jen věty a u S1 a S2 napsal správně, kdo koná a co se stane, a nenašel žádné zbytečné slovo.\nIslandštinu jsem psal islandsky a ověřil Greynirem i korpusem. Například: Á steðjanum lætur glóandi járnið undan hamrinum.\nCo neprošlo: první verze S3 byla „The campfire burns only as long as it is fed“. Soudce o ní napsal, že je to pravidlo, ne okamžik, chybí ruka i poleno. Nahradil jsem ji polenem na uhlíky.\nLidské významy beru z tvého popisu Kenaz, z cest Kenaz v kostře („feeding a small flame with attention, without which it goes out“) a z moderních významů od GPT (dovednost, řemeslo, tvořivost, odhalení; stín: vyhasnutí, ztráta inspirace).\nVšechno je v C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-12-01-kenaz-sfery\\obrazy-navrh.json a pushnuté. Konec zůstává, jak je.\nOtázky\nJsou to obrazy, které mám dát CODE-tune do banky, abys je otestoval na produkci, nebo je chceš napřed upravit?\nKdyž nevíš, jestli „you“, nebo třetí osobu, mám test připravit tak, aby šlo stejný obraz porovnat v obou variantách?\n"
+  },
+  {
+   "n": 40,
+   "owner": "co ohledne lidskych vyznamu obecne. odkud a jake by jsme meli brat, jak nad nemi premyzslet. precejenom jsou soucasti obrazu. ma se prvne tvorit lidsky vynzma a pak teprve obraz ktery na nej pasuje, nebo jak?",
+   "vlozeno": ""
+  },
+  {
+   "n": 41,
+   "owner": "",
+   "vlozeno": "S3 je upravená podle tebe: Putting a log onto the embers brings the flames back to life. (11 slov). Na „putting“ je dobře vidět, že poleno samo nejde, někdo ho přikládá, a „brings“ ukazuje, co z toho vzejde: péče oheň znovu oživí. Osoba ve větě není, takže přikládá ten, kdo čte. Islandština zůstává, protože trpný rod nese tentýž děj. Kontrolou obraz prošel.\nLidský význam napřed, obraz až potom. Zapsal jsem to do postupu pro obrazy jako bod 7:\nlidská situace obyčejnou řečí, i se stínem (co se stane, když je toho moc, málo, nebo to přijde ve špatnou chvíli);\nrozložit ji na 3–4 role;\nteprve potom hmota (Land nebo Craft) se stejnými rolemi;\nmapovací klíč, kde každé slovo obrazu nese jednu roli.\nZdroje lidského významu beru v tomhle pořadí: tvůj popis runy, cesty runy v kostře, moderní významy jen jako směr. Obě vložené odpovědi Gemini jsem uložil doslova ke konzultacím labu.\nVarování Gemini k testu sedí: model nesmí mapovací klíč ve větách 2–4 odříkávat jako slovník („the lamp is your attention…“). V testu, jak je dnes, model klíč vůbec nedostává, jen obraz a slovo sféry. Kdybychom mu ho dávat chtěli, je to zvláštní pokus.\nVšechno je pushnuté.\nOtázky\nGemini radí dát tři obrazy rovnou do banky a testovat je na produkci. Je to i tvoje rozhodnutí, abych je poslal CODE-tune?\nMám pro tytéž tři obrazy připravit srovnání „you“ proti třetí osobě, jak radí Gemini, a předat ho CODE-tune s testem?"
+  },
+  {
+   "n": 42,
+   "owner": "jake dalsi lidske situace muze aplikovat na runy a jejich vyznamy, sfery, vrstvy?\njake dalsi lidske situace muze aplikovat na runy a jejich vyznamy, sfery, vrstvy?",
+   "vlozeno": ""
+  },
+  {
+   "n": 43,
+   "owner": "co dalsiho muze pouzit k land and craft. nebo se budeme omezovat jen na tyto dva typy?\nco dalsiho muze pouzit k land and craft. nebo se budeme omezovat jen na tyto dva typy?",
+   "vlozeno": ""
+  },
+  {
+   "n": 44,
+   "owner": "Co takhle obraz co vytvari peknou atmosferu. Tim myslim napriklad ohen na blazi? Ale jde mi hlavne o tu atmosferu. To co tvori obraz zajimavym a pro clovek pritazlivym. Slovo pritazlive je taky asi dulezite.",
+   "vlozeno": ""
+  },
+  {
+   "n": 45,
+   "owner": "Polarni zare. Di ani se do ohne, praskani ohne, hrajici plameny. Malovani obrau krajiny( krajina muze byt jakakoliv), malivani.portretu. odraz v zrcadle,",
+   "vlozeno": ""
+  },
+  {
+   "n": 46,
+   "owner": "To ze nejake runy budou sdilet obraz ktery ale bude mit jinou atmosferu je v pohode. Klidne muzu rict jiny dej ve stejnem obraze.",
+   "vlozeno": ""
+  },
+  {
+   "n": 47,
+   "owner": "",
+   "vlozeno": "Atmosférické verze tří obrazů Kenaz. Každé přidané slovo má svůj význam a délka je pod 16 slov:\nS1: „By candlelight, a hairline crack shows in the cup.“ / „Við kertaljós sést hárfín sprunga í bollanum.“ Svíčka podle tvého dřívějšího přání: malý kruh pozornosti a klid večera.\nS2: „Sparks fly as the glowing iron gives way under the hammer on the anvil.“ / „Neistarnir fljúga þegar glóandi járnið lætur undan hamrinum á steðjanum.“ Jiskry jsou to, co při tvoření odletí. Je to i pohyb.\nS3: „On a cold evening, putting a log onto the embers brings the flames back to life.“ / „Á köldu kvöldi er viðarkubbur lagður á glæðurnar og logarnir lifna við á ný.“ Chladný večer říká, proč je péče potřeba."
+  },
+  {
+   "n": 48,
+   "owner": "tezko rict jak je treti osoba dulezita v obrazu jelikoz je to jen startovaci pozice pro model a ten si muze pak udelat podle naseho zadani co chce.",
+   "vlozeno": ""
+  },
+  {
+   "n": 49,
+   "owner": "",
+   "vlozeno": "Atmosférické verze jsou v repu (prompt v5.31-kenaz-atmosphere, SW v916), ale v produkci zatím nejsou. Kenaz losuje ze šesti obrazů, dva na každou sféru. Tune to ověřila produkční funkcí a islandština prošla Greynirem bez nálezu.\nV testu je poznáš podle textu obrazu, štítek je u obou verzí stejný (S1, S2, S3). Ve volbě obrazu a v READING COMPOSITION uvidíš celou větu: svíčka, jiskry a chladný večer jsou atmosférické verze.\nDo produkce se to dostane až nasazením claude-proxy. Tvoje „1. ano“ Tune nebere jako svolení, patřilo na moji otázku. Ptá se tě sama a bez tvé přímé odpovědi nenasadí. Nasazení ponese naráz:\nP22: tři obrazy sfér a k nim tři atmosférické verze;\nHagalaz ✦ bez útěchy (v5.28);\npravdivější obrazy (v5.29).\nOtázka:\nOdpovíš Tune přímo „ano, nasaď claude-proxy“? Bez toho obrazy v produkci testovat nejde."
+  },
+  {
+   "n": 50,
+   "owner": "",
+   "vlozeno": "Greynir už jde. Kontroluju každou větu zvlášť:\nThe atmospheric variants passed the checker and Greynir. Now I'm committing them and sending them to Tune as images alongside the current ones.\nAtmosférické verze jsou u Tune k přidání vedle dnešních tří. Kenaz bude losovat ze šesti obrazů, dva na každou sféru. Islandštinu teď ověřil i Greynir, všechny tři věty jsou OK:\nS1: „By candlelight, a hairline crack shows in the cup.“ / „Við kertaljós sést hárfín sprunga í bollanum.“\nS2: „On the anvil, sparks fly as the glowing iron gives way under the hammer.“ / „Á steðjanum fljúga neistar þegar glóandi járnið lætur undan hamrinum.“\nS3: „On a cold evening, putting a log onto the embers brings the flames back to life.“ / „Á köldu kvöldi er viðarkubbur lagður á glæðurnar og logarnir lifna við á ný.“\nGreynir zase funguje, povolení stačilo. Kontrola teď při selhání ukáže skutečnou příčinu, ne „není nainstalovaný“.\nZapsáno do postupu tvorby obrazu jako bod 9:Atmosféra je lidský prožitek, s tvým příkladem dvou lidí u ohně na pláži.\nVychází z obrazu, ne z pokynu modelu.\nNemusí být všude a bude se testovat.\nZrcadlo, svíčka nebo hrnek nejsou „moderní technika“.\nTvoje kritiku beru. Moje výtka mířila na pokyn pro model, ale tady tvoříme obraz, takže se netrefila.\nMoje tři verze mají atmosféru místa (svíčka, jiskry, chladný večer). Lidský prožitek, jak ho myslíš ty, tedy dva lidi spolu u ohně, v nich ještě není. Takový obraz bude potřebovat osobu se zdůvodněním. Zkusím ho, až uvidíme první test.\nNasazení: Tune dostala zprávu, že k nasazení claude-proxy jsi řekl „ano“. Svoje ano ale musíš dát přímo jí, zpráva ode mě jí nestačí. Verzi promptu a SW ti napíše Tune, až bude nasazeno.\nPushnuto (4489d52)."
+  },
+  {
+   "n": 51,
+   "owner": "jak muzou emocil lidske emoce ktere clovek zada pred cteni, ciste jak se citi. taky jsme to tu probirali mozna v jinem chatu, ovlivnit posledni vetu kam by meli spadnout. emoce by mena napovedet jak se clovek citi a tim by jsme meli psychologicky na to reagovat. nedavat terapii, ale pokud je veseli muze prijit i srandovejsi konec, otazka. pokud je unaveny, smutny, muze byt zase jinak zamerana. nebo jak jinak se pokusit takovou emoci zapsat?",
+   "vlozeno": ""
+  },
+  {
+   "n": 52,
+   "owner": "",
+   "vlozeno": "zdroj-gemini-odpoved-14\nnavrh-prepracovani\nYou said Čtu sdílenou konverzaci s Gemini o emoci. Má asi 120 tisíc znaků a procházím ji celou po částech. Te…\nČtu sdílenou konverzaci s Gemini o emoci. Má asi 120 tisíc znaků a procházím ji celou po částech.\nText se uřízl na 120 tisících znacích. Dočítám zbytek konverzace.\nPoslední výměna je přesně o emoci: Gemini navrhuje, aby emoce řídila jen 4. větu. Kontroluji ještě střední část konverzace, jestli se o emoci mluví i jinde.\nDočetl jsem novou část: tvoji otázku o emoci a Geminiho odpověď na konci konverzace. Zbytek jsou starší konzultace, které už máme v labu uložené, takže novou výměnu ukládám.\nVýsledek T4b: bez řádku tónu soudci poznali řadu ve 11 a 11 z 24 čtení (s tónem v T4 to bylo 12 a 11). Tón tedy opravdu nic nedělal. Zapisuji výsledky.\nZapisuji rozbor Geminiho návrhu o emoci proti datům z T4 a T4b.\nHotové jsou čtyři věci a všechno je na GitHubu (commit 97ae767): návrhy obrazů po vrstvách, oprava konců bez řádku tónu, rozbor Geminiho poznámky o emoci a zjištění k Hagalazu.\nHagalaz „co po tom zůstane“: kánon, nebo útěcha?Tvůj popis Hagalazu má „co po tom zůstane“ jako otevřenou otázku a říká, že některé věci „možná přežily, protože měly pevné kořeny“. To je tedy kánon.\nZároveň platí tvoje pravidlo z července: těžké runy končí bez měkké útěchy.\nRozdíl vidím v tom, jak čtení s myšlenkou naloží. Otevřená otázka je v pořádku, slib nebo úleva („co zůstane, ti dá důvod pokračovat“) je útěcha.\nTest v produkci bez útěchy, který jsi 1. 12. zadal, zatím nemá data: od změny nevzniklo jediné čtení Hagalazu.\nPři zjišťování jsem našel chybu v labu: náš soudce útěchy počítá jako útěchu i věty, které stojí přímo ve tvém popisu („what survives is the strong part“). Opravím ho podle toho, jak rozhodneš.\nObrazy po vrstvách (postup od Read). Prošel jsem Raidho, Gebo, Hagalaz a Isu. Kenaz už předělává Read v P22.\n7 obrazů nechávám (u Raidho s lávou jen ubírám slova), 7 opravuji, 2 jsou nové a 4 navrhuji vyřadit nebo odložit: auto, přívěs s jehněčím, kávu a výpadek proudu.\nPříklady:\nRaidho: „The walker looks back, and the tracks in the snow make a line down the valley.“ To je tvoje věta, že cesta je vidět až zpětně.\nGebo: „Each guest brings a dish to the table and goes home with what others brought.“ To je tvůj příklad společné večeře.\nIsa: „The ice on the pond is too thin to walk on and too thick to row.“\nOvěření: všechny prošly kontrolou návrhů obrazů, islandština prošla Greynirem a novou slovní spojení jsem ověřil v korpusu. Dva slepí soudci je považují za pravdivé.\nRuna: slepý soudce ji trefil jako první volbu u 14 obrazů ze 16. Mohyla v mlze ukázala na Raidho až jako na druhou volbu, potok pod ledem soudce čte jako Laguz.\nNeověřeno: čtení produkčním modelem jsem neudělal, protože to by šlo jen přes API.\nOprava konců (test T4b, bez řádku tónu):Bez řádku tónu poznali soudci řadu emoce v 11 a 11 čteních z 24, s tónem v T4 to bylo 12 a 11. Řádek tónu tedy nic nepřidával, tvoje rozhodnutí ho vynechat to potvrdilo.\nFormule „the same way“ v koncích s jednou možností klesla z 9 z 11 na 1 ze 14 a „ordinary“ zmizelo úplně. Dvě nová znění si ale vyrobila vlastní formuli: „It might be met …“ (5 z 5) a „In"
+  },
+  {
+   "n": 53,
+   "owner": "Jak vypada posledni architekrura sfer a vrstev?\nJak vypada posledni architekrura sfer a vrstev?",
+   "vlozeno": ""
+  },
+  {
+   "n": 54,
+   "owner": "pochopil to spravne?",
+   "vlozeno": "\nRozumím, jen Isa: napřed vrstvy, na každou vrstvu jeden obraz a u každého kroku ukážu, odkud se vzal. Ostatní runy zatím odkládám.\nObrazy pro všechny tři vrstvy Isy jsou připravené a islandský text prošel Greynirem i korpusem. Teď spouštím dva slepé soudce, kteří posoudí pravdivost a runu a přiřadí obrazy k vrstvám.\nVšechny tři obrazy dopadly na správnou vrstvu, ale runa sedí jen u řeky, tak opravuju zbylé dvě a pouštím test znovu.\nDruhé kolo potvrdilo, že všechny tři obrazy jsou pravdivé. Teď zkouším tlak na zmrzlé zemi, protože soudce čte dveře jako práh (Thurisaz).\nNež doběhne třetí kolo, upravuju stroj: obraz bez vrstvy, kterou nese, nepůjde do commitu.\nTřetí kolo: Isa je první volbou u všech tří obrazů, všechny tři padly na svou vrstvu, jsou pravdivé a nic z nich nezní jako rada. Zapisuju návrhy a stroj.\nStroj prošel. Zkouším obráceně: starých 16 návrhů vrácených pod platné jméno musí spadnout.\nTeď označím starý návrh jako neplatný.\nMáš pravdu, vrstvy jsem vynechal. Obrazy jsem vzal z banky, opravil je a „sféru“ k nim dopsal až zpětně z hotové věty: 16 obrazů, 16 různých „sfér“, žádná vrstva předem. Stroj to pustil, protože hlídal jednotlivá slova, ne pořadí. U Isy jsem to teď udělal po krocích jako u Kenazu: napřed vrstva, pak na ni obraz.\nTři vrstvy Isy, každá stojí na tvých větách z popisu:\nS1 Zastavení, ne konec. Z tvého popisu: „Isa nemusí znamenat konec… ještě nenastal jeho čas“ a „Pod ledem může voda stále existovat“.\nSituace: něco, co se hýbalo, se zastaví, protože ještě není čas; uvnitř to trvá.\nRole: co se hýbalo · zastavení · co trvá pod povrchem · čas, který nenastal.\nS2 Nedá se urychlit. Z tvého popisu: „Rozbít led. Zatlačit.“ a „Některé věci se nedají urychlit.“Situace: člověk chce věc, která stojí, rozhýbat silou, a ona se nepohne.\nRole: kdo tlačí · co stojí · tlak · čas.\nS3 Jedna věc v tichu. Z tvého popisu: „zůstane před tebou jedna věc. Jedna linie.“Situace: když všechno ztichne, člověk jasně uvidí jednu věc, kterou v ruchu přehlížel.\nRole: ruch, který ustal · ticho · jedna věc.\nObrazy na vrstvy. Ke každé vrstvě jsem napřed hledal hmotu se stejnými rolemi, pak teprve psal větu. Každá role má ve větě své slovo:\nS1: „The river lies frozen until the thaw, and the water is still there beneath.“ Řeka = co se hýbalo, zamrzlá = zastavení, do oblevy = čas, voda pod ní = co trvá.\nS2: „The spade bounces off the frozen ground, and the digging waits for the thaw.“ Rýč = tlak, zmrzlá země = co stojí, kopání čeká = čas se nedá přeskočit.\nS3: „Across the still, frozen lake, one farm on the far side stands out sharp.“ Klid = ruch ustal, zamrzlé jezero = ticho, jedna farma ostře = jedna věc.\nOvěření:Slepé kontroly proběhly ve třech kolech, v každém dva soudci bez kontextu.\nVe třetím kole přiřadil soudce všechny tři obrazy ke správné vrstvě, aniž věděl, která je která.\nIsa je první volbou u všech tří. Jako druhou volbu soudci uvedli u řeky Laguz, u rýče Jera a u jezera Perth.\nVšechny tři jsou podle soudců pravdivé a žádný nezní jako rada.\nIslandština prošla Greynirem a spojení jsem ověřil v korpusu.\nU jezera zůstává jeden neověřený slovosled, „sést skýrt einn bær“: tahle trojice slov má v korpusu 0 výsk"
+  },
+  {
+   "n": 55,
+   "owner": "system-obrazu\nkostra-v4\nobrazy-navrh\nYou said potrebuju overit ze to claude udelal dobre podle architektury. dohledej prislusne informace. co nese…\npotrebuju overit ze to claude udelal dobre podle architektury. dohledej prislusne informace. co nesedi nebo potrebuje opravit doplnime.",
+   "vlozeno": ""
+  },
+  {
+   "n": 56,
+   "owner": "vymysli mi jednem obraz pro prvni tri runy. rozbor na vrstvy a sfery s popisem co to muze ve cteni vyvolat.",
+   "vlozeno": ""
+  },
+  {
+   "n": 57,
+   "owner": "pruchod-chata\nYou said jak by jsi vyhodnotil tyhle cteni. nekopiruj jen to co rekl claude. chci slyset tvuj nazor opreny o …\njak by jsi vyhodnotil tyhle cteni. nekopiruj jen to co rekl claude. chci slyset tvuj nazor opreny o fakta. fakta jsou to jak jsme si charakterizovali jak by mel obraz vypadat.",
+   "vlozeno": ""
+  },
+  {
+   "n": 58,
+   "owner": "hodi se chata treba i v jine podobe pro jinou runu?\nhodi se chata treba i v jine podobe pro jinou runu?",
+   "vlozeno": ""
+  },
+  {
+   "n": 59,
+   "owner": "Prvni cely obraz podle architektury. Jak to zni? Kritiky pokid je potreba. Mas cely popis toho jak to model sklada takze by jsi mel chapat ze to je podle toho co mu rekne.",
+   "vlozeno": ""
+  },
+  {
+   "n": 60,
+   "owner": "No Cold reading. Mas to spatne. Mluvi o obrazu to ze je v nem seeker je pravda, ale ta situace se mu nedeje ale je to neco co se mu uz mohlo driv stat.\nDelka cteni.Mas nekde chybu. Nebo nevim kde jdi to vzal. 58 je kolem limitu.\nNesoulad je kvuli tomu ze jde o test na starem runarovi. Cteni je podle v4.",
+   "vlozeno": ""
+  },
+  {
+   "n": 61,
+   "owner": "Tak ted. Obraz je typicka lidska situace. Jak ti zni to jeslti cteni graduje. Jestli je dostatecne prirovnane to co ma zrnko pisku simbolizovat s rozhodnutim podivat se do boty. Takove to rekl bych pritovnani toho okamziku s necim na co by se lide meli zamerit. Jakoze jdu se zrnkem ketere skoro netlaci, ale igroruju to jelikoz si rikam ze to vyrdzim az je polest tak velka ze si myslim ze to je mnohem lvetsi nez male zrnkoa kdyz botu sundam.tak je to doopravdy jen neco maleho.\nTa myslenka nakonec je moc zajimava. Uplne mi to rika, ze by to mohla byt otazka ve 4 vete. Prijde mi ze 2 veta uz rika neco o velikosti a 4 veta spis opakuje velikost. Ale.myzslenka rika neco navic. Chci kriticky pohled.\nTak ve skutecnosti 3 a ctvrta mi zni skoro stejne. Nevidim stun runy.",
+   "vlozeno": ""
+  },
+  {
+   "n": 62,
+   "owner": "4 veta by mela umoznovat vice ruznych zaveru tak aby bylo vysvetlenoy vsechnmy moznosti jak cist runu kenaz. Ale ne v jendom cteni to bude schovane pomoci losu na dalsi stjne cteni. Takze i kdyz je obraz stejny a model.ho vzdy trochu zmeni tak zaver je jiny a to je taky velmi dulezite. Samozrejme az samotny test odhali jak moc, ale myslim ze to je smer pro 4 vetu.",
+   "vlozeno": ""
+  },
+  {
+   "n": 63,
+   "owner": "Pokud mame vrstvy jako \"2 pohyby proti sobe\" tak bey to mel byt urcity \" souboj mezi nimi. Jednou vyhraje tenhle a podruha ten druhy. Nerikam ze to tak je spis premyslim nahlas. Proto mi prijde ze kdyz je vsechno receni v prvni vete tak to je jak.jsi spravne uvedl ovetverene a zavrene v jednom pohybu. Proti sobe treba pocit zrnka ktere se zda vetsim kazdym pohybem a vnitrni pocit, ze to jeste vydrzim, otazka je jak dlouho a pak co si reknu kdzy jsem to vydrzel dlouho az byla bolest tak velka ze jsem ho vyklepal z boty. Co bu se stalo kdybych to udelal driv. To co ted rikam jsou i indicie pro uzivatele na co se zeplat v ASK. Vylozene se ptat na ten moment ktery uz treba sam poznal a dat mu urcitou odpoved z zavyslosti na tom kdy ten pisem vyklepe. Hned nazacatku. Rychla reakce ktera muze znamenat umet se rychle rozhodnout atd.. ja si spis jem vymyslim jelikoz nevym.jestli ta moje odpoved umet se rychle rozhodnout pasuje na kenaz ale spos se snazim otevirat dvere jak nad tim premyslet! Co si o tom.myslis?",
+   "vlozeno": ""
+  },
+  {
+   "n": 64,
+   "owner": "Ok. Ted jsme popsali dynamiku toho obrazu a co mi v tom jeste trochu chybi je prvest tohle cele na to co rika treba myslenka ktera vychazi ze cteni takze se meni podle toho co je v obraze. Prave takove to co si z toho obrau jakoby vzit. Nechi psat tohle a tamto by mel rict, ale jak bylo What comes into view when you look just one step ahead?“ za me je ta otazka zajimava v tom, ze se chci zeptat jak to mysli s tim obrazem. Od toho je tu ASK. Ale je to celkem hlubova otazka keterou uprimne nedokazu uplne v tom.cteni videt. To nerikam.ze je spatne, slis dobre jelikoz uzivatel musi hledat.",
+   "vlozeno": ""
+  },
+  {
+   "n": 65,
+   "owner": "Jeste jedna vec. Myslenka by mela prave uzivatele tou jednou kratkou vetou posovat dal. Zde mu rika premyslej with one step ahead. Vlstne mu nenasilne rika jak se zlepsit a tohle mi prijde jako.hodne silne. Protoze cteni runy a tedy onrazu je neco co ma mit ted dej kvuli pochopeni a udelat prijemny zazitek a myslenka je to co by si mel z toho odnest.ted jsme popsal uplne novy kocept jelikoz predt8m pro nas myslenka byla na zkousku s tim ze uvidime jak bude fungovat,ale ted v ni vidim to ze to je co si ma z celeho obrazu clovek odnest. Ne ten pribeh ikdyz pokud chce proc ne,ale ta myslenka by mela mit nejvetsi vahu na konec a pokud je myslenka silna tak prebyje i ne moc dobre cteni runy.",
+   "vlozeno": ""
+  },
+  {
+   "n": 66,
+   "owner": "Ted jsme vlastne lrisli i na to jak by mela vypadat asi rune of the day. Ta myslenka jak jsi zrovna popsal i hagalaz a Isa je moc zajimava a prijde mi ze jsi to rekl runarovim hlasem. Tohle je hodne dobre.\nVyhoda denni runy je ze muslenky muze tvorit jako text a nepotrebujeme aby nam to delal model pres API jen potrebujeme vedet ceho se drzet, co od toho chce a kam to ma mirit. Tohle si mysli jsi zrovna popsal.",
+   "vlozeno": ""
+  },
+  {
+   "n": 67,
+   "owner": "Vyborne, destilat by mel vychazet ze sfer jelikoz chce mit moznost pro uzivatele udelat si denni runy zdarma. Myslenka ho musi zaujmout nebo by mela a diky tomu by mel chiti nechat si udelat vyklad te runy, ale pokud se mu libila ta myslenka tak by mel.mit moznost si precit cteni runy te sfery ikdyz zaverecna myslenka vyzni trochu jinak jelikoz je generovana oproti staticke denni rune tak by tam.mel videt tu situaci za kterou se skriva ta myslenka.",
+   "vlozeno": ""
+  },
+  {
+   "n": 68,
+   "owner": "potrebuju jasne claude vysvetlit od kud bude mislenka viz jeho otazka.",
+   "vlozeno": "Z čeho má myšlenka ✦ vycházet: z textu runy v Kolekci (jak teď u chválené ✦), z principu sféry, nebo z obrazu?\n"
+  },
+  {
+   "n": 69,
+   "owner": "cela kostra. aktualni. to co mas u sebe zapsane bude spis strasi.\ni tak chci aby jsi to prosel od zacatku az do konce a zjisitl jak to nas sebe navazuje.",
+   "vlozeno": "kostra-v4\nYou said Co je zapsané 9. Kostra: C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-11-26-v4-sfery\\kostra-v…\nCo je zapsané\n9. Kostra: C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-11-26-v4-sfery\\kostra-v4.md.\nOddíl 1: kruh.\nOddíl 2: runa dne jako věta ze sféry a proklik rovnou do čtení té sféry.\nOddíl 5: věta 4 s losovaným závěrem (k testu) a nový řádek pro myšlenku ✦.\nOddíl 4: souboj sil jen u Kenazu.\nOtevřené otázky 10 a 15 jsou uzavřené. Tvoje slova jsou v historii jako body H66–H70.\n"
+  },
+  {
+   "n": 70,
+   "owner": "potrebuji aby jsi claude vysvetlil co jsi myslet tim \"o krok dal\" o kterem se tady bavime.\npotrebuji aby jsi claude vysvetlil co jsi myslet tim \"o krok dal\" o kterem se tady bavime.",
+   "vlozeno": ""
+  },
+  {
+   "n": 71,
+   "owner": "jak by to melo vypadat ted podle kostry kterou znas.",
+   "vlozeno": "Jádro kostry říká: těžká runa nikdy neutěšuje. Tvůj popis Hagalazu ale končí otázkou „Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?“. Model proto skoro vždy (asi 17 z 19 čtení) dopíše, co zůstane nebo co vznikne, a soudci to označí jako útěchu.\n"
+  },
+  {
+   "n": 72,
+   "owner": "navrh\nYou said projdi cely navrh, bod po bodu a rekni co si o tom myslis. delal jsi tu uz par navrhu tak by jsi moh…\nprojdi cely navrh, bod po bodu a rekni co si o tom myslis. delal jsi tu uz par navrhu tak by jsi mohl vedet kudy kam.",
+   "vlozeno": ""
+  },
+  {
+   "n": 73,
+   "owner": "ono prave nejde az tak o to ze se to hodi na wunjo v zime coz je super, jelikoz to muze pouzit. ale o princip te vety samotne, toho prozitku. ktery bych chtel hloubeji prozkoumat a rozebrat tak aby jsme to mohli pouzit i pro jine runy, jine situace.\n3. je to tak. cekame na lepsi casy na lepsi moment, na lepsi pocasi, lepsi prilezitost enco rict. mame predsudky, bereme si veci osobne, vytvarime si domnenky, predpokladame neco az by jsme se zeptali nekoho kdo nam k tomu muze neco rict.",
+   "vlozeno": ""
+  },
+  {
+   "n": 74,
+   "owner": "me se to libi. joy does not wait for the summer. zni to jako by to davalo identitu uzivateli, uz jsme tohle chvalil predtim, ty slove kdyz si je ctu tak se hned musim zamzslet co to rika, por joy a proc nemusi cekat na leto a tady prichazi to co uzivatel ma pocitit, vyvola to v nem otazku na kterou si muze krasne sam najit odpovedcjelikoz si ji bude hledat v sobe na zaklade vlastnich zkusenosti. takze ma tahle veta ve skutercnosti vice variant jak ji chapat. takze dokonale.\ntohle patri pred tu posledni zpravu.",
+   "vlozeno": ""
+  },
+  {
+   "n": 75,
+   "owner": "dokonci predchozi odpoved.\ndokonci predchozi odpoved.",
+   "vlozeno": ""
+  },
+  {
+   "n": 76,
+   "owner": "jsi se rychle pustil do toho aby to vsechno pasovalo primo na obraz. nevim jestli jsi vytvoril obrazy podle toho jak se maji presne tvorit tedy tak aby meli jednotlive vrstvy. ale ja po tobe nechci ani tolik obrazy jako celkove mi dat sirsi pohled na mnou pojmenovane lidskych okamziku. pokud muzeme prijit na dalsi jelikoz ja popsal jen par co me napadli. tak aby se hodila alespon jedna ke kazde rune.",
+   "vlozeno": ""
+  },
+  {
+   "n": 77,
+   "owner": "zajimave. najdeme k nim taky protipoli ktere muzou byt kladne a pak i neutralni. chci videt co nam to rekne. jestli nam to bude vytvaret prostredi pro obraz nebo to budeme moc pouzit nejde jinde.",
+   "vlozeno": ""
+  },
+  {
+   "n": 78,
+   "owner": "takhle to upravil claude. co ti tam chybi. pokud neco.",
+   "vlozeno": "tichy-predpoklad\nYou said takhle to upravil claude. co ti tam chybi. pokud neco. Geminiho tabulka dorazila. Ukládám ji doslova…\ntakhle to upravil claude. co ti tam chybi. pokud neco.\nGeminiho tabulka dorazila. Ukládám ji doslova a porovnávám s tvými popisy run a s tím, co už ve V4 máme.\nTen princip jde použít i pro další runy. Geminiho tabulka je dobrý podklad, ale jen ze dvou třetin: sloupec „kladný protipól“ bych takhle nepoužil.\nJak tomu principu rozumím. Člověk žije podle pravidel, která si nikdy neřekl nahlas: „radost přijde, až bude hotovo“, „je na mě ostrý, takže je proti mně“, „vím, co ten druhý chce“. Všechno, co jsi vyjmenoval, má tenhle tvar. Věta ukáže známou scénu, ve které to pravidlo neplatí. Člověk si všimne, že ho měl, a zeptá se sám sebe.\nNení to „nečekej“. Každá runa má svůj předpoklad. U Wunja radost čekat nemusí, u Isy a Jery má věc naopak svůj čas. Z tvých popisů jsem ho odvodil pro všech 25 run, ke každé s tvou větou, která mu odporuje.\nVyzkoušel jsem to na pěti runách. Tři slepí posuzovatelé vybrali jako nejsilnější tyhle věty:\nMannaz: „For years she saves him the chair by the stove; he was always too warm there.“\nAnsuz: „All evening the apology waits for a better moment; the last guest takes his coat.“\nThurisaz: „The tern dives at every head on the path; its nest is one step away.“ (rybák útočí, protože má hnízdo krok od cesty)\nSvou runu z nich plně nese jen Thurisaz, první dvě jen zčásti. Je to malá zkouška a jen anglicky, takže směr, ne důkaz.\nCo z Geminiho podobného máme:\nStín už má každá sféra, kterou máme v knihovně.\nNeutrální stav je u nás „děj“ sféry. Je to jeho nejcennější sloupec: scéna nehodnotí a zbytek si doplní čtenář.\nKde Gemini nesedí:\nKladný protipól je skoro všude stejná rada „klidně to přijmi“. Slova klidný nebo tichý jsou u 10 z 25 run.\nStín má často jen jednu stranu. U Berkany ty píšeš, že škodí i příliš mnoho zásahů, a to v tabulce chybí.\nTři sloupce jako tři sféry by daly každé runě stejné tři sféry.\nAsk podle toho, kde člověk „je“, by o něm tvrdil něco, co nevíme. Mohl by ale otevřít stranu runy, kterou čtení neukázalo.\nJak to udělat lépe. U každé sféry zapsat předpoklad, děj a to, co se dějem ukáže. Kladná strana tak bude věc, kterou člověk uvidí, ne rada, jaký má být. Použil bych to v runě dne, ve třetí větě čtení a v myšlence ✦, pokaždé jinými slovy.\nWunjo: tvoje „klidně“ beru jako ano ke směru: „summit“ celý rok a „summer“ v zimě. Nasadit to půjde, až se rozhodne, jak appka pozná roční období.\nKterou runu první: doporučuju Ansuz, protože na ni dopadá nejvíc tvých situací: domněnky, předsudky i odkládané slovo. Postavil bych ji celou, tedy vrstvy, sféry, předpoklady a obrazy.\nCelý rozbor je v C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-11-26-v4-sfery\\tichy-predpoklad.md (commit fe6f575, na GitHub se právě posílá)."
+  },
+  {
+   "n": 79,
+   "owner": "to ja ctu ale nic moc v tom neni. je to rekl bych nudny obraz. ten obraz nenabizi nic zajimaveho. neco jako cekat na nekoho kdo nikdy prijit nechtel.\ncasove udaje jsou uplne zbytecne viz cekat na nekoho kdo nikdy nechtel prijit. proc bych tam mel davat nejaky casovy udalaj, aby ho pak model pouzil???\n4. to tohle je dobry princip sedi bezeslov cvedle sebe na lavicce a cekaji jeden na druheho. snazime se do toho dostat to ze zatim ma byt schovano vice moznosti.",
+   "vlozeno": "Větu o židli jsem vyřadil a výhrady Gemini zapracoval. Teď ověřuju novou kontrolu časových slov a ukládám.\nMáš pravdu, věta o židli je špatná a vyřadil jsem ji.\nCo měla ukázat: někdo dělá pro druhého laskavost, ale nikdy se ho nezeptal, jestli ji chce. Ve větě to není vidět. Musíš si domyslet, kdo ti dva jsou, že on mlčel a že ona se neptala.\n„For years“: pravidlo na to máme a ruční kontrola to hlásí červeně, jenže jsem ji před odesláním nepustil. Teď to hlídá i automatická kontrola: obraz V4 s „for years“ bez důvodu, proč to slovo nese runu, se neuloží.\nPosuzovatelé: zrovna tuhle větu dali na první místo. Jejich pořadí tedy neříká, jestli větu pochopí člověk na jedno přečtení, a přestávám se o něj opírat.\nStejný princip srozumitelněji, pro Ansuz: „Two friends sit back to back, each waiting for the other to speak first.“ Dva přátelé sedí zády k sobě a každý čeká, až promluví ten druhý. Tichý předpoklad je „začít má on“. Je to můj návrh, zatím jen anglicky.\nK výhradám Gemini:\nVýrok u Wunja: zčásti platí. Výrok jsem nezakázal, ale chybělo, kdy smí zůstat. Nově druhou půlku zkusím škrtnout:\nU Wunja bez ní zbude jen hezká chvíle s kávou, takže zůstává.\nU Thurisaz řekne kladivo nad křivým hřebíkem totéž i samo, takže pryč.\nChybějící čtvrtá věta: platí, doplnil jsem ji. Otázka ale předpoklad nesmí vyslovit. V runě dne žádná otázka nebude, tu si má člověk položit sám.\nTřetí věta: platí. Ukáže, co to stojí, když předpoklad trvá, ne co si kdo myslí.\nPředpoklad ne v každé sféře: platí, ale hranici bych dal jinam. Gemini ho chce jen tam, kde runa drhne. Wunjo nedrhne, a přesto tam ten princip funguje a větu jsi schválil. Dostane ho proto jen sféra, kde vychází z tvého popisu runy.\nOpravený rozbor je v C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-11-26-v4-sfery\\tichy-predpoklad.md (commit ed81421, na GitHub se právě posílá).\nOprava je na GitHubu (ed81421), kontroly prošly."
+  },
+  {
+   "n": 80,
+   "owner": "presne tak, vzdy tak ma byt schovano vice moznosti, jak pozitivnich tak negativnich a kdyz jsi to ted identifikovat, jsi schopny to udelat i priste a vytvorita takove nechci rict obrazy ale. jak moc chceme aby to byl vylozene obraz? nema byt obraz tvoreny jinak podle vrstev. neni tohle spis jen popis urcite lidske situace ktera v jine forme muze byt ve cteni najit svoje misto.\n4. 3 veta zni dobre, myslenka jeste lepe. myslenka nema byt prevypraveni obrazu ale jeho hlubsi verze. to by sedelo. denni runa by nem byt obraz. jeho podobne jako myslenka ale navazana na sfery, treba jejich napeti. ale to by melo byt zapsane takze pokud si ted vymyslis co si vymyslis a ignorujes to co je zapsane jelikoz je to kruh ktery je potreba drzet, tak nas vedes uplne nekam jinak kde nikdo nevi co je.\n5. proto rikam jestli je to dobry napad? za me je to spatne a z neceho co jsem ja myslel, ze bude pro nas urcite rozsireni delas neco co by to asi nikdy byt nemelo. tvuj kriticky pohled?!\n6. mame kenaz. na kterem vsechno ted zkousime tak aby jsme si overikli ze vime jak to mame udelat pro ostatni runy nebo ne? tazke treba u gemini. Kenaz Uhýbání pohledem před drobnou trhlinou, která potmě narůstá. Nasvícení detailu, takže věc získá jasný obrys. Přímý pohled, který ukáže skutečnou velikost věci a otevře možnost opravy.\n7. ne je to stejna gemini to asi nepochopil ze jsem to psal ja. myslel ze to pises ty a zkritizoval to. uvidime co odepise. me se taky libi, ale ja nic ztohodle nepovazuju za obraz, ale popis jak lide reaguji. chtel bych aby se runove cteni libilo a to si myslim nepujde pokud zustaneme jen u historickeho vykladu run. chci jim dodat to co lide v dnesni dobe prozivaji. malokoho bude zajimat ze kdysi cetli runy tak jak pasovalo na jejich dobu, mi je zase chceme popisovat jako dnesni dobu. ale vyuzivame IS obrazy prirody, ale situace chceme aby byli dnesni, teda bez mobilu a dalsi techniky. ale tohle vsechno mame uz zapsane. najdi to a precti si to pokud to nevys. a pokud to nevis tak je asi chyba ze te nic nenuti si to precist kdyz je potreba nebo mit alespon povedomi ze kdyz o necem pisu tak si mas zjistit jestli to nemame nejak zapsane. obcas mi prijde ze ti nekdtere veci unikaji.",
+   "vlozeno": "claude.\nZápis je hotový, posílám ho na GitHub.\nVšude bych to nepoužil. Nejvíc prostoru má runa dne, ve čtení jen někdy. Nechávám to proto jako potenciální návrh, jak říkáš.\nLavička je lepší než moje „zády k sobě“. Zády k sobě už prozradí, že jsou rozhádaní. Vedle sebe to může být hádka, stud, omluva i první setkání. Čekání bych nechal, protože bez něj můžou být prostě spokojení. Že za obrazem má být schováno víc možností, je teď v kostře V4 jako tvůj směr.\nVíc možností pomůže i čtení. Jedno čtení lavičky ukáže jednu možnost, příště jinou. Stejný obraz tak nemusí skončit pokaždé stejně.\nČasové údaje jsou pryč. Model by si z nich udělal téma. Kontrola obrazů teď zastaví i „all evening“, nejen „for years“. Výjimka zůstává jen tam, kde čas nese runu, jako u Jery.\nJak by to fungovalo na lavičce. Tichý předpoklad je „začít má ten druhý“ a nikde se nevysloví:\nRuna dne: „On the bench between two people lies a word neither will pick up first.“ Mezi dvěma leží slovo, které nikdo nechce zvednout první. Člověk s tím chodí celý den.\nPrvní věta po prokliku: „Two people sit on a bench without a word, each waiting for the other.“ Teď uvidí scénu, ze které ranní věta vznikla.\nTřetí věta: „Into the quiet, each of them puts an answer the other never gave.“ Ukáže, co to mlčení stojí: každý si domyslí odpověď, kterou ten druhý nikdy neřekl.\nMyšlenka ✦: „What could be asked instead of guessed?“ Na co by se dalo zeptat, místo hádat? Tím odejde z lavičky do svého dne.\nKde je riziko. Kdo projde všechno v jednom dni, potká stejnou myšlenku třikrát. Když každá věta nepřidá něco nového, bude to kázání. Pak bych předpoklad nechal jen na jednom místě.\nRuna dne podle V4 hotová není, to je pravda. Je jen neschválený návrh 25 vět a 20 run ještě nemá sféry, takže by ranní věta neměla kam vést.\n„Čekat na někoho, kdo nikdy přijít nechtěl“: myslel jsi to jako příklad zajímavého obrazu? Já to tak čtu, Gemini to vzal opačně, jako nudný. Mně přijde silný: čtenář ví něco, co ten, kdo čeká, neví, a žádný čas k tomu není potřeba.\nRozbor je v C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-11-26-v4-sfery\\tichy-predpoklad.md, oddíl 8 (commit cc3c564, na GitHub se právě posílá).\nZápis s lavičkou je na GitHubu (cc3c564), kontroly prošly."
+  },
+  {
+   "n": 81,
+   "owner": "",
+   "vlozeno": "Našel jsem, kde to je zapsané i kde si zápisy odporují. Teď to opravuju a přidávám, aby se mi to příště ukázalo samo.\nKontroly prošly. Ukládám a posílám na GitHub.\nMáš pravdu. Postavil jsem to vedle toho, co už máme zapsané, a odvedlo nás to od kruhu. Tichý předpoklad jsem zrušil.\nMůj kritický pohled: přinesl jsi rozšíření, tedy co dnešní lidé prožívají. Já z toho udělal povinné pole a protáhl jednu myšlenku celým kruhem. Navíc je zbytečné, protože stejnou práci dělá napětí sféry, které u Kenaz už zapsané máme. Tvoje situace zůstávají jako zásoba nápadů pro sféry.\nObraz a lidská situace jsou dvě věci. Obraz se skládá z vrstev a je to první věta čtení. Lavička nebo „čekat na někoho, kdo nikdy přijít nechtěl“ popisují, jak lidé reagují. V jiné podobě bych je použil ve druhé a třetí větě. Mají v sobě mít víc možností, dobrých i těžkých.\nRuna dne není obraz. Řekl jsi to už 5. prosince: je to stejný druh věty jako myšlenka. V kostře ale zůstalo starší „obraz i význam“ a podle toho vznikl i návrh 25 vět. Pravidlo jsem opravil a ten návrh je teď jen podklad.\nKenaz, runa dne z napětí, která už máme (moje návrhy, zatím jen anglicky):\nPravá velikost věcí: „In the dark, a thing is free to be any size.“ Ve tmě může být věc jakkoli velká: strach, ale i nápad.\nOheň svolá lidi: „The fire everyone gathers at is the easiest one to leave unfed.“ K ohni, kde sedí všichni, se nejsnáz zapomene přiložit.\nSvětlo předané dál: „What does a light lose when another is lit from it?“ To je otázka, kterou jsi u Kenaz označil za hlubokou.\nCelý kruh na zrnku písku:\nRáno: věta o tmě a velikosti.\nObraz po prokliku (už ho máme): „At the top you shake out a grain of sand that felt like a stone.“\nPodklad pro třetí větu: „Telling oneself it can be borne is easier than stopping to look.“ To je tvoje „to ještě vydržím“.\nMyšlenka ✦: „Looking is lighter than carrying.“ Podívat se je lehčí než to nést.\nGeminiho řádek ke Kenaz je správně, ale nic nového nepřidává. Míchá víc našich sfér dohromady a chybí v něm společný oheň, předané světlo i tvoření ze dřeva.\nAby mi to neunikalo: hledání ke tvým zprávám mi ukazovalo staré texty místo platného pravidla. Když teď napíšeš o runě dne, myšlence, sféře nebo obrazu, vypíšou se mi k tomu rovnou platné řádky kostry. Zapsané je tam i to, že se všechno zkouší nejdřív na Kenaz.\nNávrhy jsou v C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-11-26-v4-sfery\\runa-dne.md, oddíl 11. Na GitHub se to právě posílá (0678f09, b55e8f3)."
+  },
+  {
+   "n": 82,
+   "owner": "3. obraz nesmi zacinat nahore pri vysipani. zajimavy posterh.\n3. obraz nesmi zacinat nahore pri vysipani. zajimavy posterh.",
+   "vlozeno": ""
+  },
+  {
+   "n": 83,
+   "owner": "lidske-situace\nkostra-v4\nYou said kostra V4 a hlavnme lidske situace. ja vedel ze uz jsme neco podobneho delali. prosjdi to. myslim z…\nkostra V4 a hlavnme lidske situace.\nja vedel ze uz jsme neco podobneho delali. prosjdi to. myslim ze nekdtere by si zaslouzili lepsi zarazenia lepsi zneni. ale taky by mozna meli presne pasovat na sfery run. je to tak? co ti to celkove rika a kam nas to posouva.",
+   "vlozeno": ""
+  },
+  {
+   "n": 84,
+   "owner": "ok diky. projdeme to.\ndalsi vec.",
+   "vlozeno": "ok diky. projdeme to.\ndalsi vec.\nPrvní ukázka je hotová, čekám na zbylé tři.\nAno, tvůj nápad podle mě pomůže. Obraz bych ale neprodlužoval, jen rozdělil: začátek do první věty, pokračování do třetí.\nGemini a „za chůze“: u zrnka má pravdu. Dnešní obraz botu vysype hned v první větě, takže je po napětí dřív, než čtení začne. Pravidlo pro všechny runy to není. Podstatné je začít ve chvíli, kdy ještě není rozhodnuto, a to jde přímo v obraze jen u některých sfér.\nJeho větu bych nevzal. Má 17 slov a hned řekne, že je to zrnko. Pravá velikost pak nemá co odhalit.\nProč ti oheň nedával smysl: chyba je v našich podkladech, ne v modelu. Pro druhou větu dostal, že lidé oheň udržují, a pro třetí, že nikdo nepřiloží. Třetí větu opsal doslova. Dvě síly zapsané jako dvě hotová tvrzení si odporují.\nJak to rozdělit: dlouhý obraz by model převyprávěl hned v první větě. Začátek proto nechá střet otevřený a třetí věta dostane pokračování z losu. Jednou vyhraje jedna síla, podruhé druhá, jak jsi to sám dřív popisoval.\nZrnko, zastaví se a podívá:\nSomething in your boot presses like a stone, and you keep walking. Whatever goes unseen stays as big as it feels, and Kenaz is the close look that shows its real size. You pull the boot off, and one grain of sand lies on your palm. How much does a thing grow while no one is looking?\n✦ What might weigh less once you have looked at it?\nZrnko, jde dál. Začátek je skoro stejný, mění se konec:\nOne more stretch is bearable, then another, and now it decides how fast you walk. How much of its size has the walking added?\n✦ What do you carry that might weigh less once seen?\nOheň, nikdo nevstane:\nThe fire on the beach is low now, and everyone shifts a little nearer. Kenaz is the warmth that brings people together, and that same warmth has to be fed. Driftwood lies just past the edge of the light, but nobody wants to give up their place. How long do you stay close before going for wood?\n✦ Notice who quietly tends the warmth that you and others share.\nRanní věta sedí k novému zrnku ještě líp. „In the dark, a thing is free to be any size“: ta tma je teď uvnitř boty a člověk neví, co v ní je.\nSlabiny: první dvě věty jsou u obou konců skoro stejné. Ukázky navíc nepsal model z appky. Ten podklady víc opisuje a mohl by pokračování prozradit už v první větě. To se ukáže až v appce.\nRuna dne: zapsal jsem, že pravá velikost je dobrá, předané světlo výborné a oheň „možná“.\nVšechna čtyři čtení i s podklady jsou v C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-12-01-kenaz-sfery\\kenaz-vety-navrh.md, oddíl 5 (commit d4c4b8a, na GitHub se právě posílá).\nNávrh s rozděleným obrazem je na GitHubu (d4c4b8a), kontroly prošly."
+  },
+  {
+   "n": 85,
+   "owner": "ja nevim jestli by vubec tak mela 4 veta vypadat, ale nenapada jake by melo byt jeji zneni aby to bylo. co mame v kostre jako 4 vetu, mysleno co ma byt jeji naplni?",
+   "vlozeno": ""
+  },
+  {
+   "n": 86,
+   "owner": "zrna se ti povedli a myslim ze je to dobry odrazovy mustek, ohen na plazi ale znamena ze si seeker rekne no kdokoliv z tech lidi. muselo by byt asi neco jako blizko u ohne je tak prijemne ze nikdo nejde prilozit musi to byt jen to keepoing something fed, alive? neni jednodusi to rict proste jinak a tim vystihnout podstatu? vim ze je tu u kenaz drzet neco pri zivote tedy ten ohen, ale pak sam to uzavira v kleci. moc mam to omezuje slovnik . ackoliv runar model ma svoj styl mluveni takze on ma porad tendeci to rikat jinak nez ja premyslim.",
+   "vlozeno": ""
+  },
+  {
+   "n": 87,
+   "owner": "ok diky. projdeme to.\ndalsi vec.",
+   "vlozeno": "ok diky. projdeme to.\ndalsi vec.\nPrvní ukázka je hotová, čekám na zbylé tři.\nAno, tvůj nápad podle mě pomůže. Obraz bych ale neprodlužoval, jen rozdělil: začátek do první věty, pokračování do třetí.\nGemini a „za chůze“: u zrnka má pravdu. Dnešní obraz botu vysype hned v první větě, takže je po napětí dřív, než čtení začne. Pravidlo pro všechny runy to není. Podstatné je začít ve chvíli, kdy ještě není rozhodnuto, a to jde přímo v obraze jen u některých sfér.\nJeho větu bych nevzal. Má 17 slov a hned řekne, že je to zrnko. Pravá velikost pak nemá co odhalit.\nProč ti oheň nedával smysl: chyba je v našich podkladech, ne v modelu. Pro druhou větu dostal, že lidé oheň udržují, a pro třetí, že nikdo nepřiloží. Třetí větu opsal doslova. Dvě síly zapsané jako dvě hotová tvrzení si odporují.\nJak to rozdělit: dlouhý obraz by model převyprávěl hned v první větě. Začátek proto nechá střet otevřený a třetí věta dostane pokračování z losu. Jednou vyhraje jedna síla, podruhé druhá, jak jsi to sám dřív popisoval.\nZrnko, zastaví se a podívá:\nSomething in your boot presses like a stone, and you keep walking. Whatever goes unseen stays as big as it feels, and Kenaz is the close look that shows its real size. You pull the boot off, and one grain of sand lies on your palm. How much does a thing grow while no one is looking?\n✦ What might weigh less once you have looked at it?\nZrnko, jde dál. Začátek je skoro stejný, mění se konec:\nOne more stretch is bearable, then another, and now it decides how fast you walk. How much of its size has the walking added?\n✦ What do you carry that might weigh less once seen?\nOheň, nikdo nevstane:\nThe fire on the beach is low now, and everyone shifts a little nearer. Kenaz is the warmth that brings people together, and that same warmth has to be fed. Driftwood lies just past the edge of the light, but nobody wants to give up their place. How long do you stay close before going for wood?\n✦ Notice who quietly tends the warmth that you and others share.\nRanní věta sedí k novému zrnku ještě líp. „In the dark, a thing is free to be any size“: ta tma je teď uvnitř boty a člověk neví, co v ní je.\nSlabiny: první dvě věty jsou u obou konců skoro stejné. Ukázky navíc nepsal model z appky. Ten podklady víc opisuje a mohl by pokračování prozradit už v první větě. To se ukáže až v appce.\nRuna dne: zapsal jsem, že pravá velikost je dobrá, předané světlo výborné a oheň „možná“.\nVšechna čtyři čtení i s podklady jsou v C:\\Users\\zkuku\\Downloads\\Runar-admin\\docs\\eval\\2026-12-01-kenaz-sfery\\kenaz-vety-navrh.md, oddíl 5 (commit d4c4b8a, na GitHub se právě posílá).\nNávrh s rozděleným obrazem je na GitHubu (d4c4b8a), kontroly prošly."
+  },
+  {
+   "n": 88,
+   "owner": "Tenhle obraz. Je urcity zpusobem zajimavy, ale ne dostatecne dobry. Vyrezavat lzicku a narazit na suk. Jelikoz se to da vetsinou vyresit. Mozna by mohlo drevo prasknout nebo zkusit jiny zajimavy. Kazdopadne musi byt poskladny podle vrstvev pro v4 a sfery.\nJiny obraz napriklad malovani obrazu nebo obrazku tuzkou a jeden moc zaptlaci a poskodi papir. Stetcem platno. Kdyz nepritlacis poradne tuzka nejde skoro videt, kdyz prilis tak muzes protrhnout papir. Neco na ten zpusob.\nNerikam.takhpe to popsat, ale spsi jen jak by mehl obraz smerocat. Spis se snazim prijit na vice cest jak.obraz, spise dej popsat. Nevim jesetli to popisuju pro kenaz mozna je to jina runa ale snazim se ukazat na to jak nad tim premyslet.\nJak ty by jsi to zaradil. Jake dalsi zajimave verze by jsi nasel?",
+   "vlozeno": ""
+  },
+  {
+   "n": 89,
+   "owner": "Isa,uruz,ehwaz nevim. Prijdou.mi slabe. Berkana dobry,\nKenaz myslim zepokud je to mozne tak neni potreba rikat ze je tam.jeden uhlik ale proste zhave skyrte pod popelem. Pokud je teda jedno jestli neni jen jeden. Jelikoz tyhle pocty kdy co obrazu cpeme nejaky pocet neni uplne dobre. Model to kam.mize zbytecne pouzivat.\n\nNe vzdy je to predmet, ne vzdy je uzivatel v deni, muze byt i pozorovatel. Nemusi jit vzdy o cinost.",
+   "vlozeno": "Je v té větě moment, kdy ruka ještě drží nástroj a výsledek se teprve rozhoduje?"
+  },
+  {
+   "n": 90,
+   "owner": "U ehwaz jsi hned pouzil 2 lode. Porad nechapes. Jinak se zeptam. Je potreba mit v obraze tyhle dve silu spojene? Tedy 2 lode. Zaslouzi si misto? Je moznost tohle pouzit kvalitne ve vykladu runy?",
+   "vlozeno": ""
+  },
+  {
+   "n": 91,
+   "owner": "Takze pouzit plachetnici ktera je rychlejší diky vetru, nebo lod ktere pomala odliv ci priliv stejne jak ji muze zpomalovat?",
+   "vlozeno": ""
+  },
+  {
+   "n": 92,
+   "owner": "Je potreba zachovavat fyzikalni zakony. Lod i proti produ se bude pohybovat, ale bude to stat mnohem vice usili. Pokud je usili moc dlouhe muze se lod skora az zastavit.\nRuka uplne plachtu nedrzi. Pokud tak nemi potreba davat ruku tak snaci ze to je vynalozena sila, energie. Jako.pritahnout plachty moc neco znamena a zase malo taky neco znamena, tak akorat je to co hledame.\nZase se nesnazim az tak popsat obraz spis jako to co by jsme chteli nejak ve cteni docilit. Jak rikam ne vsechno musime rict hned, od toho ma uzivatel Ask a muze se na to zeptat. Pokud Ask nema tak si bude muset pockat na stejny vyklad na priste coz samozrejme znamena, ze na to muze zapomenout. Takze vlastne vytvarime neco kdy na zaklade jednogo cteni by mohl postat odpovedi na to jake rozuzleni runa a sfery nabizi. Tady je teda asi schopvane to proc by mel chtit lepsi ucet. Moc dostat odpovedi presne na situaci ktera je z jeho pohledu napriklad prirozena jelikoz uz nad ni premysli a pokud nad necim premyslime je dobre o tom zjistit maximum informaci a tim uzavrit cyklus. Otevreny cyklus je takove odkladani na pozdeji o kterem vime, ze lidi obecne zene do problemu s tim, ze si pak muzou vytzkat, ze na to zaponeli. Plati pro vsejilake.mozne zivotoni situace. Prijde.mi ze.tohle muze byt jedna forma toho co chce uzivateli predat. I ho naucit pro nej nevedome lepsim habitum. Popsal jsem jen jeden pripad ktery me prave napadl jelikoz je z meho zivota. Takhle zapracovat jednu a pozdeji pridavat dalsi az zjistime jak ji vyuzit. Ale myslim, ze by se to hodilo nekde do cteni.",
+   "vlozeno": ""
+  },
+  {
+   "n": 93,
+   "owner": "Proud vs lod by platilo treba ze je mnohem tezsi rozhet lod proti proudu nez s proudem. Stejne jako lodicka pusten na tekouci reku rychle zmizi z dohledu. Ale vypustena na jezoro se nikam nepohne. Pokid tam.neni nejkae vnejsi sila samozrejme. Ale to je co bych rad aby jsme pocital.\nTo ze by jsme uzivatele takhle nenasilne ucili jak premyslet nad beznymi zivotnimi zkusenostmi se mimlibi cim dal vic. Od obycejneho obecenho vyklad run k snaze predat uzivateli sdeleni formou zabavnou viz obraz, runar jako charakter a nabidnoutuplne jiny novy styl vykladu run. Runy oblecene do moderniho kabatu. Runy sami osobe v sobe nesou zdeleni, ale mi se ho snazime predat je jen otazka jak a co mu predame. Urcitym zkusobem se snazime uzpokojit ty co maji radi runy jako historicky odkaz a ty co v nem.hledaji to sdeleji nad kterym.by jinak treba ani nepremysleli. Mi se jim snazi prave ukazat to nad cim bud premysli nebo nepremysleli ale mohlo by je to zajimat. Pokid je to zajimave dostatecne tak si udelaji vyklad a ten musi mit skryte sdeleni, ale skyte jen tak aby se uzivatel sam sebe musel zeptat, ja vim ja nad tim premyslel, ale jak to mam teda videt a to je nas okamzit jinam ukazat nejake smery jak.na to koukat.",
+   "vlozeno": ""
+  },
+  {
+   "n": 94,
+   "owner": "Ja nechapu co ta prvni veta nabizi za otazku. Drevo je anseke a sekera ve spalku. No a co?\nTy jsi tim nerekl ze je prace rozdelana a nedokoncena. To v tom nikde neni. Pravdepodobne spatne zvolena scena.\nHorka voda je myslim.spatne recena. Spis sedi ze piskajici konvice vola o pozornost, ale (nejaka nedodelana prace) od ktere se nemuzes odtrhnout te nepusti. Nerikam to hezky a presne ale spis tento styl.",
+   "vlozeno": "věta: Dřevo je naštípané pod přístřeškem, jen sekera zůstala zaseknutá ve špalku.\n3. věta: Dokud se neuklidí i nářadí, práce v hlavě neskončila, i když je otop srovnaný.\n"
+  },
+  {
+   "n": 95,
+   "owner": "To je mnohem lepsi.\nTohle je tady dobre.",
+   "vlozeno": "Polovina polen je srovnaná pod střechou, zbytek leží rozházený na zemi pod zatahující se oblohou.“ — tady už vidíš rozdíl mezi hotovým a nedodělaným a cítíš, že déšť znehodnotí to, co zůstalo venku. To je mnohem lepsi.\nTohle je tady dobre.\n„Konvice na plotně píská, ale ruka nepustí nedodělanou práci na stole"
+  },
+  {
+   "n": 96,
+   "owner": "To ze obraz sdili obraz mi prijde zajimave. Jelikoz stejny obraz muze nabizet uplne jine napeti. U obrazu se taky muze neco zmenit. Misto mracna to muze byt treba zlomena sekyrka. Je to jen napad.. je potreba to zkontrolovat.",
+   "vlozeno": ""
+  },
+  {
+   "n": 97,
+   "owner": "Dalsi cteni eknaz a dalsi zkouska sfer.\nKdyz si to ctu tak vlastne nevidim co ma ta prasklina symbolizovat. Co by mela.symbolizovat z lidkych situaci polid to rikam spravne?\nProtoze kazdy obraz ma mit skryty podtext. Takze si.myslim.ze praklina na hrnkuby nela neco symbolizovat. ( ted zalezi jestli je to obycejny hrnek nebo prnec co mame radi. Atd.",
+   "vlozeno": ""
+  },
+  {
+   "n": 98,
+   "owner": "To co jsi napsal ze symbolizuje v lidske situaci je přesně ono. Takhle si predstavuju, ze bude vypadat sdeleni vykladace run. Vevztahu to muze ..., dlouhy navyk ..., predstava o sobe ...\nTohle jes presno to co by jsme.meli v sobe mit. A nekde mit moznost tohle.uzivateli sdelit. Nerikam ze primo.ve cteni. Sam ted nevim.",
+   "vlozeno": ""
+  },
+  {
+   "n": 99,
+   "owner": "Jeste k predchozi zprave jak moje varianty sedi do stavby vet zni dobre. S kombinaci jak jsem to pracovne nazval emoce. Ale muzeme tomu rikat jinak a spis bych jich nedaval moc ale mamx 5 kategorii kam by uzivatel mohl zaradit svuj aktualni stav mysly nebo lepe receno jak se citi. Kolik takovych stavu myslu muzeme pouzit. Pocet je velmi dulezity jelikoz to znamena jak moc musime variovat obraz nebo jeho podtext.\n3 mista k aplikaci se mi libi. ASK je jasny jelikoz to je otevrene misto pro jakykoliv dotaz a zalezi jen na uzivateli jak moc dobre ho vyuzije.\nKarta sfery tak vyborna a pripomina mi to ze uz jsme tohle resili takze to mozna je v kostre nejak zapsane mozna jen podobne.\nJinak popis na zacatku moji odpovedi myslim presne popisuje kontextove cipy. Me se to takhle libi kvuli tomu, ze davame moznost seekerovi zadat to na co by mohl chtit znat odpoved. Tedy pokud se nejak citi tak napriklat napjaty kvuli cemukoliv tak cteni miri k te oblast, ikdyz asi netrfime presne to nad cim premysli, ale definice by mela byt dostatecne sitoka, ze alespon z casti se ji dotkneme.",
+   "vlozeno": ""
+  },
+  {
+   "n": 100,
+   "owner": "Upne ti z toho vypadly pozitivni stavy mysli.\nDvojka.jak.funguje prakci mi dava mysl. Obraz funguje porad stejne. Popise nejakou situaci a zaverecna veta nebo.muslenka je zamirena primo.na uzivatele. Jinak.myslenka je to co by si mel ze cteni uzivatel odnest, ale je to hlubsi vyzna.lm bez obrazu. Takze tvoje 4. Veta je spis myslenka podle toho jak jsi to popsal.\nJak to vidis kdyz porovnas 4.vetu a myslenku v kostre?",
+   "vlozeno": ""
+  },
+  {
+   "n": 101,
+   "owner": "Stejne cteni, stejny obraz ale model ho popsal jinak. To at vidis, ze ty cteni nejsou porad stejna.\nAle ty ako myslenky predtim se mi libili asi vic.",
+   "vlozeno": ""
+  },
+  {
+   "n": 102,
+   "owner": "4 veta a myslenka se nemaji opakovat. Pokud 4 veta zustava s obrazem tak myslenka je bez obrazu a s hloubkou.\nJednoduse se to rekne takhle od stolu tak je dulezite to spravne nasta it aby to model rekl jak chceme. Kazdopadne jde videt ze uhel je.dobry v tom.ze.meni zneni textu ale musi drzet podstatu obrazu.",
+   "vlozeno": ""
+  },
+  {
+   "n": 103,
+   "owner": "Kenaz a jina scena.",
+   "vlozeno": ""
+  },
+  {
+   "n": 104,
+   "owner": "Kdyz ctu tvoje popisy A, B tak to ve me evokuje. Neco ve smyslu bud presny, aby byla hrana presne tenka jednoduse tvarna prizpusobujes se podminkam, B vynechat nejaky krok znamena potize a drinu, vysledek nemusi byt takovy jaky jsi si predstavoval. Ale spousta lidi to neuvidi pokud nedelaji runy pravidelne a urcite jsem nerekl vsechny variaty co mohou takovou lidske situace evokovat, nekteri lid ani kovadlinu znat nebudou, ale tak aleson se nauci neco noveho.\nJake dalsi situace to ma a muze evokovat?",
+   "vlozeno": ""
+  },
+  {
+   "n": 105,
+   "owner": "Velmi dobre.\nVelmi dobre.\nVelmi dobre.\nPripomina mi 1.\nHodne dobre. Hodne univerzalni.\nTy prechozi jsou vztahove na urcitou situaci. Jako kdyz se ptame jaky to.muze.mit vliv na moji.praci, vztah at nebo co kenaz rika.o praci nebo vztahu. Coz mi prijde jejste lepsi. Super volba do ASK. Protoze ASK bide nabizet spoustu odpovedi. Uzivatel.ze.muze zetpat na coliv, ale jak jsme to resili uz drive tak mlpokid jsou nejake otazky predpripravene tak je vyuzije. Ja to tak delam sam a ptam se vylozene kdyz potrebuju zjistit proc model sklouz kam jsem necekal.\nA ty jsi ted rekl 5 ruznych zrcadel a to se mi moc a moc libi.\nRunara mame jako toho kdo drzi svetlo( popripade sedi u ohne) , ten kdo nastavuje zrcadlo. Ted premyslim jestli by jsme vymysleli jak udelat takove zrcadlo mimo ASK. Ask je jen forma jak objevovat. Pokud muzeme vytvorit zrcadlo ktere uzivatel symbolický otoci a na druhe strane se zobrazi bud vyber nebo jedna z moznosti a muze klidne jako v Ask udelat jedno pro standard a 2 pro premium. Zrcadel je vzdy vic nez 2. Klidne to muze byt jako dalsi feature mimo ASK. Bud budou stacicke pro kazdy obraz nebo generovane, ale generovane proste prinasi problem nekonecneho ladeni. Takze asi udelat staticke nez se vychyta jak to generovat ale to prijde treba za dlouhou dobu. Jak ti to zni?",
+   "vlozeno": ""
+  },
+  {
+   "n": 106,
+   "owner": "Vsechno zni vic nez rozumne. Musime nekde udelat poznamu ve stulu proc umoznuje odkriti jen casti zrcadel. Ve smyslu. Ze mene je vice. Stejne jako myslenka ktera je jen jedna mozna myslenka bude to obsazena v zrcadle nebo budou odlisne, spise jestli jsou ted odlisne?\nJeste me napada ze Ask bude prejmenovan na lucerna, svetlo, na zpusobot neco osvětlit. A pak popripade mit ASK jako volbu pod zrcadlem zni taky zajimave. Jeste ale nevim co by to melo delat. Jako ze kdyz se zeptam na praci pod zrdcadlem? Protoze ta situace v zrcadle uz vlastne popisuje tu situaci nebo ne?",
+   "vlozeno": ""
+  },
+  {
+   "n": 107,
+   "owner": "Lucerna rika neco o uzivateli a pritom to bylo jen zrcadlo ktere dalo.nejaky text a seeker je ten co se snim ma spoji ne lurna mu neco podsouvat. Takze lucerna je je jen symbol otazka je je na seekerovi. Neni potreba se ho na neco ptat. Muze dostat nejake nabidky na otazky. Ale ne ve stylu chci vedet kde mi to v praci drhne? To mi taky nevime. Zrcadlo reklo co se muze z podstaty runy dit.. pokud je to na praci tak co muze byt odpoved kterou by chtel seeker slyset? Muze to klidne byt nejaky focus. Nebo dechove cviceni. Chvilka k zamysleni. Asi trochu hodne prehanim, ale spis jen zkousim vytvaret hypotezy. Over jestli je to donry smer nebo blbost. A co muze byt lepsi smer?",
+   "vlozeno": ""
+  },
+  {
+   "n": 108,
+   "owner": "2. Tezko.rict jestli se uzivatel bude ptat na to co je princip runy v danem. Temu. Musis predpokladat, ze se bude ptat na jinou praci na jinou situaci. Takze to neni jen o tom, ze v praci neco drhne, to je jen nase obecnejsi pojeti o tom co to reprezentuje. Uvnitr toho musi byt hlubsi rozbor. Vice variant, vice uhlu jak se na to tema koukat. Neco ve stylu, ze na kazdou orazku mame odpoved ikdyz to neni pravda. Mi davame omezene mnozstvi otazek prave i kvuli tomu aby jsme nenarazili na zed kdy model jen opakuje to predchozi. Dal jsi treba rekl ze v praci je na zacatku projektu vsechno tvarne, ale pak se oclovek obevi v nejake pozdejsi.fazi a tak prichazi frustrace a na ten okamzim se prave zepta. A to je to o cem jsem.mluvil ja ze musime mit na vsechno odpoved.",
+   "vlozeno": ""
+  },
+  {
+   "n": 109,
+   "owner": "Ono se zda ze uz to uzaviras a myslis ze tohle je to co to ma byt. Neni. Vsechno tohle jsou jen jednotlive kroky ktere maji vest k cily, ale mi jsme porad na startu. Sfer bude vic pokid to runy dovoli, jednotlive vrstvy, zivotni ci lidske situace se take budou nejspis rozsirovat.\nJedna velka otazka ktera nebude mit az tak jednoduche reseni je.\nJestli kazda runa potazno sfery ktere mi prijdou, ze muzou nabizet vice variaci muzou obsahovat vsechny lidske situace ktere si jen vymyslime. Tedy pokud se nekdo chce podivat na praci tak jestli kazda z 25 run nabizi nejaky pohled. Jelikoz takhle to nejak funguje.pri vykladu run. Vytahnes si runu, ale chces znat odpoved na svoji otazku a cekas ze ti ji ta runa da. Tohle je lidsky pristup. Cekas ze dostanes odpoved. Na tohle narazim. Kazda runa ma jak zapletku tak rozuzleni pro relationship atd vybral jsem.jich jen par namatkou. Takze ciste teoreticky by jsme meli mit stejne sfer jako lidskych situaci.\nV runarovi.mame ted area of life a to je jakoby to co bych asi cekal ze si muzu vybrat ve sferach. Ne podle tech jmen ale aby jsme meli pro ne pribeh. Jak rikam nektere runy muzu sdilet obraz, ale budou mit mirne pozmeneny predmet nebo vyslenku a budou mit nakonec i jiny vyklad. Tak nejak si to predstavuju. Jak by jsi to videl ty. Kde vidis mezery v tom co pisu a jak nad tim premysoim?",
+   "vlozeno": ""
+  },
+  {
+   "n": 110,
+   "owner": "Ok super. To jsem potreboval vedet. Tskze je to jeviste. Tskze zrcadlo je to kde se ukazi tyhle jeviste s tim ze di uzivatel ybere na kterou chce odpoved a dalsim krokem muze jit hloubeji?\nAea of life jako jeviste by se upravila a sniz pocet na prijatelny. Ostatni uz v V4 nebudou. Nove je emoce ktera je nahrazuje a volny text je zatim nedosazitelny. The reaing is for mozna nekde ale obecne je to the Norns.\nJa chtel prave jen ty area of life jako jeviste v nejake podobe zavudouvst. A to jsem popsal viz vyse.\nTy jsi odbehl od 4 k screenshotu ktery jen ukazoval a ja rekl area of life! Ty jsi to preocul jinam vrat se z5 na polozene otazky. Jsem u V4 a myskenka byla najit prostor pro aea of life nebo neco podobneho. Ty jsi rekl jeviste. To dava smysl. Pojdme dal.",
+   "vlozeno": ""
+  },
+  {
+   "n": 111,
+   "owner": "Umisteni lucerny jeste nevim.\nOk takze jeviste pokrivajici vice zivotich oblasti bych rekl se da nasledne v otazce, tedy lucerna dotazem rozvest nadalsi jednotlive podskupiny ktere pod.ni spadaji a tim vyppnit dalsi otazku. Ppkud by navazovaladalsi itazka pak mi mohla mirit? Tim by pocet otazek prouzivatelekoncil jelikoz jakjsem.rekl.budou max 2 stejne jako ASK. Ja lucernu beru jako.ASK. hodi se rict ze kdyz se podivas do zrcadla kde vids nejaky odraz ze si na nej muzes posvitit ? Tedy aby i slovne nam zapadalo do sebe.",
+   "vlozeno": ""
+  },
+  {
+   "n": 112,
+   "owner": "Udelej to pro.kenaz jelikoz.na nem testujeme v4 v produkci.\nJeste dodatek, ze to co jsme.si rikali vcera tady a to, ze cheme urcitym zpusobec clovek vzdelavat, navigovat, dvat mu jiny pohled ktery prehled tak plati. Je to si myslim hodne dulezite. Vis k cemu mirim?",
+   "vlozeno": ""
+  },
+  {
+   "n": 113,
+   "owner": "Lucerna krok 2. Nemale by mit nejakynpocet moznosti pro kazdy krok 1 nebo v kroku2 budou nazivany stejne,ale pohled na ne bude jiny? Jak tomu rozumet. Jelikoz pokid je krok 2 stjeny tak je jedno co.zvoli v kroku 1? Nebo jsem necominul?",
+   "vlozeno": ""
+  },
+  {
+   "n": 114,
+   "owner": "Ok. Ted potrebuju podrobneji na co budeme po.modelu chtit v kroku l1 a 2!",
+   "vlozeno": ""
+  },
+  {
+   "n": 115,
+   "owner": "Mi pracujeme na sol 6 bez premysleni. Najdi informace pro nej.",
+   "vlozeno": ""
+  },
+  {
+   "n": 116,
+   "owner": "Tak citim.se ted dobre nalade, creativni a chci tvorit otevri si apku dostanu kenaz kovadlinu. Pokracuj jak ebude cteni.",
+   "vlozeno": ""
+  },
+  {
+   "n": 117,
+   "owner": "Zrcadlo.by nemelo.mluvit obrazem. To uz mam byt zivotni situace. Zdcadlo se dava proti vyznamu runy, cteni,vykladu primo na cloveka \"co chce videt v zrcadle za odraz\" kam smeruje svoji pozornost. Vyklad 4 vet, muslenka, zrcadlo a lucerna by se nemeli opakovat, ale prichazet s hlubsim.rozsirenim!",
+   "vlozeno": ""
+  },
+  {
+   "n": 118,
+   "owner": "Zase mluvis o cooveku jako by jsi vedel co dela. On jek rekl zmjak se citi a zadat tema. Tvoje zrcadlo je konkretni jako by jsi ho znal. 🤷\nZrcadlo a obe lucerny delas zbytecne dlouhe. Spousta okecavani. Nevim proc by mela mluvit o stukture projektu. Mi jen umoznujeme rict uzivatemy oblast. Ty nevis co konkretne je to co on resi. To by nekde musel zadat a stehjne mi projde ze mu radis. Zbytecne zabredavas do detailu a myslis ze resim konktrenti prom. Zase si uplne ustrelit od kostry V4.",
+   "vlozeno": ""
+  },
+  {
+   "n": 119,
+   "owner": "Zrcadlo. Zacit v praci a tvoreni je hodne stany zacatek. Ja si stejne dokazu predstavit ze proste vubec nepopisujes zadny princip prace a tvoreni, ale chces se vic zamerit na to co uzivatel rekl, co vidi clovek kdyz je citi dobre uvnitr. V zdrcadle.asi vidi nadseni, mozna usmev, ale taky muze videt ze mu to neslusi, ze by se mel lepe oblect. Vymyslim si, ale snazim se tohle vice rozvest jelikoz to co jsi stvoril zvi dobre teoreticky ale tyhle popisy nejsou.\nLucerna 1 je lepsi.\nLucerna dve uz ztraci drive! Zdrcadlo musi polozit zakald lro lucernu. Pokud je zrcadlo spatne ani lucerna to nezachani.",
+   "vlozeno": ""
+  },
+  {
+   "n": 120,
+   "owner": "Tak kde je nadseni musi prijit i urcita nadech, odstup a dalsi zakousnuti. To neznamena, ze by mel.clovek lrestat, ale mel.by dovolit prostupu i dalsim detailum.se projevit tak aby mohli byt zapracovany. Ted jak premyslim je proto ze ti to pisu. Je to bezprostredni. Samozrejme to ukazuje jen jeden urcity pohled. A lro jiny obraz to bude zase od zacatku a asi jinak, ale meli by jsme si asi vytvorit nejake definice z kterycj se bude vychazet jinak se to bude porat tocit dokola. Uz ty se v tom ztracis.",
+   "vlozeno": ""
+  },
+  {
+   "n": 121,
+   "owner": "Lucerna by mela mit max 2 vety. Cca 20 slov to uplne staci. Nechceme delat vyklad delsi a tim.nudnejsi, ale ma fungovat jako myslenka. Mozna jen jedna rychla uderna veta. Delsi souveti. Kolik by to.melo.mit slov? 16?20?",
+   "vlozeno": ""
+  },
+  {
+   "n": 122,
+   "owner": "Obe lucerny uz zni lepe. Jak teda zrcadlo?",
+   "vlozeno": ""
+  },
+  {
+   "n": 123,
+   "owner": "Zrcadlo, lucerna, lucerna na sebe maji navazovat. U tebe se opakije jedno a to stejne. Me prijde ze to vsechnontvoris znova. Jak ma fungovat zrcadlo a lucerny jsme.si definovali asi 2hod zpet. Pokud vycerpas vsechno co jsi chtel.rict v zrcadle.tak se nediv ze luslcerna nerika.nic noveho.\nVidim.ze zrcadlo nejak udelame ale.lucerna je uplne mimo. Pritom alespon lucernu 1 jsme.meli celkem zmaknutou. Ja vim, ze ty proste jedes tak, ze je to sama pochvala, vsechno je dobre, ale tohle.je proste nedoresene. Hlavne porad uhybas z cesty. Znova a znova.",
+   "vlozeno": ""
+  },
+  {
+   "n": 124,
+   "owner": "Text 18 slov a zacnes v peaci a tvoreni. Pred 10 min jsem ti rek ze to je nejhorsi mozny zacatek a je to zpet.\nNechto byt. Uz dalsi texty netvor.",
+   "vlozeno": ""
+  }
+ ]
+}

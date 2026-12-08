@@ -11,7 +11,9 @@ schválil princip a situace se značkou „owner“.
 - **Musí stát na ownerově popisu runy.** U každé je věta, o kterou se opírá (doslova).
 - **Má dvě strany, dobrou i těžkou** (H75). U Kenazu jsou zapsané; u dalších run se doplní, až se budou dělat jejich sféry.
 - **Patří pod jednu sféru**, kde určí, na jaký lidský detail míří věty 2 a 3. Stejnou situaci smí mít i jiná runa, když se na ni dívá jinak.
-- Je to zadání pro nás, ne text pro model.
+- **Kam jde:** do Zrcadla ([../zrcadlo-lucerna.md](../zrcadlo-lucerna.md), H101), kde ji člověk uvidí přepsanou do dvou krátkých vět. Pětici ke kovadlině (S2) owner pochválil 2026-12-08: nedořečený rozhovor · čerstvý nápad · nový návyk · malá oprava včas
+  (*„připomíná mi 1“*) · změna po silném zážitku (*„hodně univerzální“*).
+- Není to text pro model.
 
 ## 2. Kenaz — ke každé sféře aspoň jedna (tady se zkouší, H80)
 | sféra | situace | těžká strana | dobrá strana | odkud |

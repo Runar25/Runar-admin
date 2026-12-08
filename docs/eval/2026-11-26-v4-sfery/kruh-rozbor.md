@@ -250,3 +250,26 @@ Lab 2026-12-07 sepsal sedm výhrad. Owner je prošel; zůstalo tohle:
 3. **Poznámka u čtení.** Runa dne má v deníku pole, kam si člověk napíše, co v něm zůstalo. Čtení ho nemá. Návrh labu, čeká na ownera.
 4. **Obě cesty bez známky.** Obraz ukáže dvě možnosti, každá něco dá a něco vezme. Slova jako „škodí“ do popisu nepatří: tvrdila by, která cesta je špatná.
 Ostatní výhrady pryč: byly to zkratky labu, kterým nebylo rozumět, nebo opakovaly, co už v kostře je (definice runy pod čtením H58, těžké runy 4J5).
+
+## 18. Kontrola celého kruhu (2026-12-08, na ownerovu žádost, H110)
+**Co se kontrolovalo:** všech 99 bodů historie proti původním zprávám (čtyři čerstvé posudky, citace ověřené strojem) a každý řádek kostry, jestli navazuje na sousední.
+**Výsledek zápisů:** originál má každý bod a žádný není celý vymyšlený. Asi dvacet řádků kostry ale říkalo víc, než owner řekl, něco jiného, nebo starší verzi; opraveno týž den. Nejčastější chyba: z „zkusíme“, „asi“ nebo z výtky k jedné větě se stalo pravidlo.
+
+**Jak na sebe části navazují:**
+| část | úkol | z čeho vzniká | čím mluví | co předá dál | v appce |
+|---|---|---|---|---|---|
+| runa dne | zaujmout a vydržet v hlavě | napětí sféry | jedna věta, bez scény | sféru | starší texty; V4 ne, proklik ne |
+| volba sféry | vybrat si, odkud se dívat | sféry runy | jméno sféry | sféru | jen výběr pro admina, jinak los |
+| čtení | ukázat situaci a vtáhnout | vrstvy → děj sféry → obraz | obraz (věta 1 a 3), lidský princip (2), otázka (4) | napětí, které zůstalo otevřené | Kenaz, jen anglicky |
+| myšlenka ✦ | to, co si odnese | princip sféry | jedna věta bez obrazu | jiný pohled | Kenaz ano |
+| Zrcadlo | ukázat, kde se to děje v životě | archetyp situace té sféry | lidská situace, dvě cesty | důvod se zeptat | ne |
+| Lucerna (Ask) | odpovědět na jeho otázku | otázka člověka + čtení | Rúnarova odpověď | co čtení neukázalo | Ask ano, nápověda stará |
+| deník a týden | přivést ho zpátky | uložené věty a poznámky | jeho vlastní slova | chuť na další runu dne | deník runy dne ano, týden ne |
+
+**Kde se kruh dnes trhá** (od nejdůležitějšího):
+1. **Z runy dne nevede cesta do čtení.** Bez ní je kruh jen na papíře. Owner chce runu dne V4 u Kenazu nasadit (H114).
+2. **Návrat v kostře chyběl úplně**, i když ho owner ke Gemini popsal. Doplněno (H106).
+3. **Rúnar si nepamatuje, co už řekl** (BACKLOG „PŘED SPUŠTĚNÍM“). Se Zrcadlem to bude ještě důležitější: části mají jít hlouběji, ne opakovat.
+4. **Věta 4 a ✦ se můžou krýt.** Jestli věta 4 zůstane u obrazu, jsou od sebe bezpečně; dnes mluví obě o člověku (otevřené 47).
+5. **Ask hodně opakuje čtení** (otevřené 40). Zrcadlo mu dá nový začátek, ale nabídnuté otázky se musí zkusit.
+**Co drží:** sféra opravdu spojuje všechno; runa dne a ✦ jsou stejný druh věty; archetypy situací mají konečně místo.

@@ -48,7 +48,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD23** detail navíc, který nenese význam a mate (opotřebovaná stěna poháru, šev mezi taškami, kořeny, okraj nádoby) ← pokyn obrazu „down to one detail the sentence does not name“ přikazuje detail, který obraz nemá; zesílí ho úhel mířící na chybějící část (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 8 (posl. 2026-12-01)
 - **VD24** úhel míří na část, kterou obraz nemá (seeker „where it is happening“ u obrazu, kde se nic neděje) ← úhel se losuje bez ohledu na obraz (pokus P21) (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: kombinace · hlášení 3 (posl. 2026-12-02)
 - **VD25** nesrozumitelné slovo nebo metafora („thaw“, „ice holds the house“, „making a racket“, „voice“ místo „message“) ← vlastní výraz modelu; v Asku ho model přizná nebo nevysvětlí (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: model · hlášení 6 (posl. 2026-10-27)
-- **VD26** slabý, rozporný nebo nesrozumitelný obraz v bance (číslo nebo doba v obrazu, postava, o které není jasné, že je čtenář) ← obraz v bance napsaný bez kostry (kdo je čtenář, místo, stav, prvek nesoucí význam) (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 9 (posl. 2026-12-07)
+- **VD26** slabý, rozporný nebo nesrozumitelný obraz v bance (číslo nebo doba v obrazu, postava, o které není jasné, že je čtenář) ← obraz v bance napsaný bez kostry (kdo je čtenář, místo, stav, prvek nesoucí význam) (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 10 (posl. 2026-12-08)
 - **VD27** tentýž obraz znovu (rebarbora dvakrát po sobě, mince u Tiwaz opakovaně) ← los obrazu bez paměti posledních obrazů (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: los · hlášení 3 (posl. 2026-09-23)
 
 Pokusy na této části: P01 (přijato) · P02 (poučení) · P03 (odloženo) · P05 (čeká na ownera) · P12 (čeká na ownera) · P13 (odloženo) · P14 (čeká na ownera) · P18 (v produkci) · P21 (čeká na ownera) · P22 (připraveno)
@@ -170,13 +170,13 @@ Pokusy na této části: P07 (v produkci)
 
 ## Registr vad (hlášení → vada: docs/kostra/hlaseni.json; `node scripts/verify_kostra.js --vady`)
 
-Hlášení celkem 364: k vadě čtení 95, mimo čtení 269 (UI 79, chvála 74, islandština 25, chyba appky 22, texty appky 19, jiné 13, runa dne 12, návrh 4, hlas 4, spready 3, model 3, výklady 3, popis runy 2, dotaz 2, nejasné 1, krize 1, pokyn ownera, ne vada čtení 1, pochvala, bez vady 1).
+Hlášení celkem 367: k vadě čtení 96, mimo čtení 271 (UI 80, chvála 74, islandština 25, chyba appky 22, texty appky 19, jiné 13, runa dne 13, návrh 4, hlas 4, spready 3, model 3, výklady 3, popis runy 2, dotaz 2, nejasné 1, krize 1, pokyn ownera, ne vada čtení 1, pochvala, bez vady 1).
 
 | vada | část | vzniká | stav | hlášení | poslední | po opravě |
 |---|---|---|---|---|---|---|
 | VD30 oblast se s obrazem tluče, stojí doslova jako štítek, promítne se jen  | K3 | kombinace | otevřené | 16 | 2026-11-19 | — |
 | VD29 z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo  | K2 | pokyn | otevřené | 14 | 2026-12-04 | — |
-| VD26 slabý, rozporný nebo nesrozumitelný obraz v bance | K1 | banka | otevřené | 9 | 2026-12-07 | — |
+| VD26 slabý, rozporný nebo nesrozumitelný obraz v bance | K1 | banka | otevřené | 10 | 2026-12-08 | — |
 | VD23 detail navíc, který nenese význam a mate | K1 | pokyn | otevřené | 8 | 2026-12-01 | — |
 | VD31 věta bez vlastní funkce: opakuje předchozí, vata, osobní propojení jen | K3 | model | otevřené | 7 | 2026-12-04 | — |
 | VD33 myšlenka ✦ nevychází z runy ani čtení | K5 | model | otevřené | 7 | 2026-12-07 | — |

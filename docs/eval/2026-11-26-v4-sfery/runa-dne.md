@@ -68,7 +68,7 @@ ji půjde, až se rozhodne, jak appka pozná období (H38). Víc než ta věta o
 [tichy-predpoklad.md](../../archive/v4/tichy-predpoklad.md).
 
 ## 11. Runa dne z napětí sféry — Kenaz (lab, 2026-12-06; EN, návrh)
-**Owner k větám (2026-12-06):** B *„zní dobře“* · H *„výborné“* · G napřed *„nevím, možná“*, s opraveným čtením ohně (kenaz-vety-navrh oddíl 5) *„dobrý“*. Celý kruh
+**Owner k větám (2026-12-06):** B *„zní dobře“* · H *„výborné“* · G napřed *„nevím, možná“*, s podmínkou *„pokud to bude tak, jak jsi to opravil, tak dobrý“* (kenaz-vety-navrh oddíl 5). Celý kruh
 na zrnku: *„zatím asi to nejlepší, co jsi dnes ukázal. myslím, že to vystihuje podstatu. ale je to jen jedna runa“*.
 
 Owner: runa dne je *„podobná jako myšlenka, ale navázaná na sféry, třeba jejich napětí“* (H77). Napětí sfér Kenazu jsou zapsaná a běží v testu

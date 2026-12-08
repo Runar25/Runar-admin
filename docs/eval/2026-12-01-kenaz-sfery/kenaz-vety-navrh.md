@@ -101,8 +101,8 @@ spojené: ne stejnou scénou, ale tím, že obraz je případ té věty.
 Owner: *„vím, že je tu u Kenaz držet něco při životě, tedy ten oheň, ale pak nás to uzavírá v kleci. moc nám to omezuje slovník“* · *„jen vytáhnu jednu věc, a to je klec, která nás
 drží a nepustí ven“* (konverzace s Gemini: [doslova](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-klec-slovniku-2026-12-06.md)).
 
-**Kde klec je:** v našich podkladech. U ohně měly zdroj věty 2, napětí i zdroj ✦ slova *warmth, feeding, wood* — model je jen vyslovil. Tak vznikla otázka, na kterou jde odpovědět
-„no někdo z nich“ (ownerova výtka).
+**Kde klec je:** v našich podkladech. U ohně měly zdroj věty 2, napětí i zdroj ✦ slova *warmth, feeding, wood* — model je jen vyslovil. (Ownerova výtka
+„no kdokoliv z těch lidí“ mířila na otázku, kterou napsal Gemini, ne na naše čtení; opraveno 2026-12-08.)
 **Jak ven:** hmota obrazu je jen ve větě 1 a v pokračování (věta 3). Věta 2, napětí a ✦ dostanou lidskou situaci (u ohně ownerovo *„blízko u ohně je tak příjemně, že nikdo nejde
 přiložit“*).
 **Proč ne zákaz slov, jak navrhuje Gemini:** pojmenované zakázané slovo je samo vstup, který se vrací (RUNAR_DESIGN „Slova, která dáváme modelu“ body 12 a 13, slova.json S12). Slovo, které

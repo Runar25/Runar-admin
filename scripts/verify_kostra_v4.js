@@ -12,8 +12,8 @@
 //   - řádek oddílů 1–7 bez 🔶/❓ (= platí) cituje aspoň jedno H typu rozhodnutí/směr a žádné H typu otázka/pochybnost/přemýšlení/
 //     příklad/hodnocení;
 //   - přebité H (pole prekonano) smí stát jen na řádku, který cituje i to, co ho přebilo;
-//   - od H91: bod typu rozhodnutí/pokyn/směr, který cituje ownerovu OTÁZKU, potřebuje pole otazka (na co se ptal a co dostal za odpověď) — 2026-12-07 lab
-//     opsal otázku „no a co?“ k jedné větě jako zkoušku všech obrazů;
+//   - ORIGINÁL (2026-12-08): bod od H100 má doslovnou citaci a pole puvod, které zapíše scripts/utils/citace_ownera.py (kde to owner řekl, jestli to nebyla
+//     otázka, pochybnost nebo text Gemini); příznak u pravidla chce pole otazka; citace změněná po ověření = jiný otisk = FAIL;
 //   - KASKÁDA (owner 2026-12-03, H61: „historie roste a pozdější session ji číst nebude“): kostra je jediná verze, kterou se čte, proto
 //     musí být úplná — platný bod historie (rozhodnutí/směr) bez pole prekonano ani jednorazove, který kostra necituje = FAIL; a oddíly
 //     1–7 mají strop MAX_RADKU řádků, aby kostra nepřerostla v to, co se zase nečte (detail patří do dokumentu části);
@@ -42,12 +42,13 @@ function hVHistorii(hist) {
   return new Set((blok.match(/^(\d+)\. /gm) || []).map((x) => 'H' + parseInt(x, 10)));
 }
 
-const OTAZKY_OD = 91;   // starší body posouzené ručně
+const CITACE_OD = 100;   // body 1–99 prošly ruční kontrolou 2026-12-08 (kruh-rozbor.md oddíl 18); část z nich jsou parafráze bez citace
 function textBodu(hist, h) {
-  const i = hist.indexOf('## 2.'), j = hist.indexOf('## 3.', i), blok = i >= 0 ? hist.slice(i, j > i ? j : undefined) : '';
-  const m = blok.replace(/\r/g, '').split(/\n(?=\d+\. )/).find((x) => x.startsWith(h.slice(1) + '. '));
-  return m || '';
+  const t = hist.replace(/\r/g, ''), i = t.indexOf('## 2.'), j = t.indexOf('\n## 3.', i), blok = i >= 0 ? t.slice(i, j > i ? j : undefined) : '';
+  const m = blok.split(/\n(?=\d+\. )/).find((x) => x.startsWith(h.slice(1) + '. '));
+  return m ? m.split('\n\n')[0].trim() : '';
 }
+const otisk = (t) => require('crypto').createHash('sha1').update(t.replace(/\s+/g, ' ').trim(), 'utf8').digest('hex').slice(0, 12);   // totéž počítá citace_ownera.py
 
 function zkontroluj(kostra, hist, rej) {
   const v = [];
@@ -61,9 +62,13 @@ function zkontroluj(kostra, hist, rej) {
     if (!TYPY.includes(z.typ)) v.push(R + ': ' + h + ' typ „' + z.typ + '“ — má být ' + TYPY.join(' | '));
     if (!String(z.overeno || '').trim()) v.push(R + ': ' + h + ' bez pole overeno — proti čemu byl zkontrolován?');
     for (const p of z.prekonano || []) if (p !== 'D' && !zdroje[p]) v.push(R + ': ' + h + ' přebito ' + p + ', ale ' + p + ' v rejstříku není');
-    // 2026-12-08 (owner: „byla to prostě moje otázka, na kterou jsem chtěl dostat odpověď“): otázka v citaci bodu, který má platit jako pravidlo, musí být vysvětlená
-    if (parseInt(h.slice(1), 10) >= OTAZKY_OD && PLATNE_TYPY.includes(z.typ) && /\*„[^“]*\?[^“]*“\*/.test(textBodu(hist, h)) && !String(z.otazka || '').trim())
-      v.push(R + ': ' + h + ' je „' + z.typ + '“, ale cituje ownerovu otázku — otázka není pravidlo. Dej ji do vlastního bodu typu otázka, nebo do pole otazka napiš, na co se ptal a jakou odpověď dostal');
+    // 2026-12-08 (owner: „jsi věci špatně přečetl a zapsal … udělat takový systém, že se to dít nebude“): bod s citací má dohledaný originál (puvod)
+    const tb = textBodu(hist, h), maCitaci = /\*„[^“]+“\*/.test(tb.replace(/\s+/g, ' ')), cislo = parseInt(h.slice(1), 10);
+    if (cislo >= CITACE_OD && !maCitaci) v.push(R + ': ' + h + ' nemá doslovnou citaci ownera — bez ní nejde ověřit, že to řekl');
+    if (z.puvod && z.puvod.otisk !== otisk(tb)) v.push(R + ': ' + h + ' se od ověření změnil — pusť python -X utf8 scripts/utils/citace_ownera.py --zapis');
+    if (cislo >= CITACE_OD && maCitaci && !z.puvod) v.push(R + ': ' + h + ' nemá dohledaný originál — pusť python -X utf8 scripts/utils/citace_ownera.py --zapis');
+    if (z.puvod && (z.puvod.priznaky || []).length && PLATNE_TYPY.includes(z.typ) && !String(z.otazka || '').trim())
+      v.push(R + ': ' + h + ' je „' + z.typ + '“, ale v originále je ' + z.puvod.priznaky.join(', ') + ' — přečti celou zprávu (citace_ownera.py --ukaz ' + h + '), oprav typ, nebo do pole otazka napiš, proč to přesto platí');
     if ('jednorazove' in z && !String(z.jednorazove || '').trim()) v.push(R + ': ' + h + ' jednorazove bez popisu — co se tím udělalo?');
   }
   const i1 = kostra.indexOf('## 1.'), i8 = kostra.indexOf('## 8.');
@@ -157,9 +162,15 @@ function test() {
   utok('historie bez oddílu 2', dobra, '# h\n', rej);
   { const r = R(); r.zdroje.H5 = { typ: 'směr', overeno: 'x' }; utok('platný bod historie, který kostra necituje', dobra, hist.replace('4. d\n', '4. d\n5. e\n'), r); }
   { const r = R(); r.zdroje.H5 = { typ: 'směr', overeno: 'x', jednorazove: '' }; utok('jednorázový bez popisu', dobra.replace('(H1)', '(H1, H5)'), hist.replace('4. d\n', '4. d\n5. e\n'), r); }
-  { const r = R(); r.zdroje.H95 = { typ: 'směr', overeno: 'x' }; const k95 = dobra.replace('(H1)', '(H1, H95)');
-    utok('ownerova otázka jako pravidlo', k95, hist.replace('4. d\n', '4. d\n95. **X**: *„dřevo a sekera. no a co?“*\n'), r);
-    if (ZK(k95, hist.replace('4. d\n', '4. d\n95. **X**: *„počty do obrazu necpat“*\n'), r).length) sel.push('pokyn bez otázky neprošel'); }
+  { const h1 = hist.replace('4. d\n', '4. d\n100. **X**: *„počty do obrazu necpat“*\n'), k1 = dobra.replace('(H1)', '(H1, H100)'), ot = otisk(textBodu(h1, 'H100'));
+    const s = (puvod, dal) => { const r = R(); r.zdroje.H100 = Object.assign({ typ: 'směr', overeno: 'x' }, puvod ? { puvod } : {}, dal || {}); return r; };
+    utok('nový bod bez dohledaného originálu', k1, h1, s(null));
+    utok('ownerova otázka jako pravidlo', k1, h1, s({ otisk: ot, priznaky: ['otázka'] }));
+    utok('slova Gemini jako ownerovo pravidlo', k1, h1, s({ otisk: ot, priznaky: ['cizí'] }));
+    utok('citace změněná po ověření', k1, h1.replace('necpat', 'cpát vždycky'), s({ otisk: ot, priznaky: [] }));
+    utok('nový bod bez citace', k1, h1.replace('*„počty do obrazu necpat“*', 'počty ne'), s(null));
+    if (ZK(k1, h1, s({ otisk: ot, priznaky: [] })).length) sel.push('ověřený pokyn neprošel: ' + ZK(k1, h1, s({ otisk: ot, priznaky: [] })).join(' · '));
+    if (ZK(k1, h1, s({ otisk: ot, priznaky: ['otázka'] }, { otazka: 'řečnická' })).length) sel.push('vysvětlená otázka neprošla'); }
   utok('kostra přerostla strop', dobra.replace('- platí (H1)\n', '- platí (H1)\n' + '- řádek\n'.repeat(130)), hist, rej);
   utok('dlouhá ownerova citace místo popisu', dobra.replace('- platí (H1)', '- platí (H1): owner „tohle je jako kostra, která nás má provázet celým systémem, já chtěl robustní návrh“'), hist, rej);
   // mapa: nový dokument, rozhovor a lab bez zařazení, mrtvý odkaz, chybějící oddíl — musí padnout; data testů a lab bez V4 projdou

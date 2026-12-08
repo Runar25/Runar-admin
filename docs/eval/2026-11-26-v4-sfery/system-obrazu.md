@@ -194,8 +194,8 @@ nezměřeno. **Ve tvorbě:** každý obraz má pole `model_odhad` — co k němu
 3. **Nemusí to být předmět ani činnost.** Čtenář může být pozorovatel.
 **Oprava 2026-12-08:** do té doby tu stálo sedm „zkoušek od ownera“. První, „No a co?“, byla ownerova otázka k jedné větě (sekera ve špalku). Gemini na ni odpověděl, že ve větě není žádný střet ani ztráta, a navrhl místo
 ní dřevo pod zatahující se oblohou; zkoušku z té otázky udělal až Gemini a lab ji opsal jako ownerovo pravidlo. Pryč. Že obraz začíná ve chvíli, kdy ještě není rozhodnuto, říká kostra oddíl 5 (H87) a nic dalšího k tomu není potřeba.
-**Společný obraz víc run:** owner to dovolil 2026-12-04, když je děj jiný ([kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) oddíl 3b), a 2026-12-07 přidal výměnu jednoho prvku: dřevo a mračno → Ingwaz
-(dokončit), dřevo a zlomená sekera → Nauthiz (chybí nástroj). Je to táž metoda jako zárodek s proměnnou (bota + kámen, písek, tříska). Nápad ke kontrole: výměna mění síly, tedy i runu, takže
+**Společný obraz víc run:** owner to dovolil 2026-12-04, když je děj jiný ([kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) oddíl 3b), a 2026-12-07 nadhodil výměnu jednoho prvku (místo mračna zlomená sekera, *„je to jen nápad“*); k runám je přiřadil Gemini:
+dřevo a mračno → Ingwaz (dokončit), zlomená sekera → Nauthiz (chybí nástroj). Je to táž metoda jako zárodek s proměnnou (bota + kámen, písek, tříska). Nápad ke kontrole: výměna mění síly, tedy i runu, takže
 každá varianta projde celým postupem. Potká-li člověk týž začátek u jiné runy, je to v pořádku, i záměr: věty 2–4 ho vedou jinam, takže vidí týž děj z jiné strany (H96).
 
 ## 10. Sváteční obrazy (2026-12-07 a 08, kostra H98)

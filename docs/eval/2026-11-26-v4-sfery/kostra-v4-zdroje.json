@@ -7,7 +7,7 @@
   },
   "H2": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu; „jeden obraz na runu“ zpřesnilo H51 (1–3 na sféru) — platí rozmanitost"
+   "overeno": "platí rozmanitost; „úplně nové“ změnily H24 a H49"
   },
   "H3": {
    "typ": "rozhodnutí",
@@ -30,7 +30,7 @@
   },
   "H7": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu; třetí osoba souhlasí s H27"
+   "overeno": "třetí osoba „začneme“; „obraz i význam“ přebilo H77"
   },
   "H8": {
    "typ": "rozhodnutí",
@@ -66,7 +66,15 @@
   },
   "H16": {
    "typ": "rozhodnutí",
-   "overeno": "rozhodnuto testovat tři cesty, pořadí otevřené (oddíl 8)"
+   "overeno": "rozhodnuto testovat tři cesty, pořadí otevřené (oddíl 8)",
+   "puvod": {
+    "otisk": "fcfff74ece61",
+    "kde": [
+     "2026-11-27 17:57 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H17": {
    "typ": "směr",
@@ -78,7 +86,15 @@
   },
   "H19": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "3265303a6396",
+    "kde": [
+     "2026-11-27 18:24 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H20": {
    "typ": "směr",
@@ -86,15 +102,22 @@
   },
   "H21": {
    "typ": "směr",
-   "overeno": "jádro 4J1–4J10 bez rozporu; souhlasí s měřením S08/S12 (slovo ze zadání se vysloví)"
+   "overeno": "jádro 4J1–4J10 bez rozporu; souhlasí s měřením S08/S12 (slovo ze zadání se vysloví)",
+   "puvod": {
+    "otisk": "d2ab2b451efe",
+    "kde": [
+     "Gemini výměna 52"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "cizí"
+    ]
+   },
+   "otazka": "krátká citace je z labu v3 (před 2026-11-26, mimo prohledávané období); humor podle nálady owner znovu řekl ve výměně 51"
   },
   "H22": {
    "typ": "směr",
-   "overeno": "místo emoce upřesnilo H47 a H57",
-   "prekonano": [
-    "H47",
-    "H57"
-   ]
+   "overeno": "H47 ani H57 emoci po čtení nezrušily; owner se klonil k obojímu a rozhodnout má test (kontrola 2026-12-08)"
   },
   "H23": {
    "typ": "rozhodnutí",
@@ -102,10 +125,7 @@
   },
   "H24": {
    "typ": "směr",
-   "overeno": "obrazy v2 nahrazuje systém (H49, H56)",
-   "prekonano": [
-    "H49"
-   ]
+   "overeno": "H49 mluví o opravování, ne o vyřazení všech obrazů v2 (kontrola 2026-12-08)"
   },
   "H25": {
    "typ": "směr",
@@ -117,26 +137,60 @@
   },
   "H27": {
    "typ": "směr",
-   "overeno": "zkouší se (test), jádro 4J1–4J10 bez rozporu; owner „zkusíme bez you a uvidíme“ = směr k testu, ne rozhodnutí (do 2026-12-05 tu stálo „rozhodnutí“ — našel audit zákazů Runar-read)"
+   "overeno": "zkouší se (test), jádro 4J1–4J10 bez rozporu; owner „zkusíme bez you a uvidíme“ = směr k testu, ne rozhodnutí (do 2026-12-05 tu stálo „rozhodnutí“ — našel audit zákazů Runar-read)",
+   "puvod": {
+    "otisk": "f6e2d18a6e0f",
+    "kde": [
+     "2026-11-28 13:49 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H28": {
    "typ": "směr",
-   "overeno": "dramaturgii vět upřesnilo H57",
+   "overeno": "jádro (víc pokračování jednoho obrazu) žije v H69 a H87",
    "prekonano": [
-    "H57"
-   ]
+    "H87"
+   ],
+   "puvod": {
+    "otisk": "bc7cc51462e6",
+    "kde": [
+     "2026-11-28 13:49 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H29": {
-   "typ": "rozhodnutí",
-   "overeno": "owner „ok“ ke zkoušce; jádro 4J1–4J10 bez rozporu"
+   "typ": "směr",
+   "overeno": "owner „ok“ jen ke zkoušce bez úhlu; novější H105 říká, že úhel je dobrý, když drží podstatu"
   },
   "H30": {
    "typ": "přemýšlení",
-   "overeno": "owner: „stojí za hlubší prozkoumání“ — ne rozhodnutí; věta 2 rozhodlo H57/H58"
+   "overeno": "owner: „stojí za hlubší prozkoumání“ — ne rozhodnutí; věta 2 rozhodlo H57/H58",
+   "puvod": {
+    "otisk": "610692668449",
+    "kde": [
+     "2026-11-28 13:49 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H31": {
    "typ": "přemýšlení",
-   "overeno": "owner: „to se asi bude celé měnit“ — odhad"
+   "overeno": "owner: „to se asi bude celé měnit“ — odhad",
+   "puvod": {
+    "otisk": "2aee75c2a071",
+    "kde": [
+     "2026-11-28 14:02 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H32": {
    "typ": "rozhodnutí",
@@ -144,16 +198,40 @@
   },
   "H33": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "43f04fc6cce5",
+    "kde": [
+     "2026-11-28 14:02 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H34": {
    "typ": "rozhodnutí",
    "overeno": "souhlas s testem, ne s obsahem vět; jádro 4J1–4J10 bez rozporu",
-   "jednorazove": "souhlas spustit test (návrhy vět, tón) — test proběhl (T3, T4)"
+   "jednorazove": "souhlas spustit test (návrhy vět, tón) — test proběhl (T3, T4)",
+   "puvod": {
+    "otisk": "51d9c809f6c5",
+    "kde": [
+     "2026-11-28 14:02 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.8,
+    "priznaky": []
+   }
   },
   "H35": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "a2b310793d6d",
+    "kde": [
+     "2026-11-28 15:21 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.86,
+    "priznaky": []
+   }
   },
   "H36": {
    "typ": "rozhodnutí",
@@ -166,30 +244,86 @@
   },
   "H38": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "0346f3e5bd19",
+    "kde": [
+     "2026-11-28 16:23 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H39": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "95a2a712e880",
+    "kde": [
+     "2026-11-28 16:23 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H40": {
    "typ": "hodnocení",
-   "overeno": "hodnocení konkrétních obrazů — údaj u zdroje (knihovna), ne pravidlo"
+   "overeno": "hodnocení konkrétních obrazů — údaj u zdroje (knihovna), ne pravidlo",
+   "puvod": {
+    "otisk": "06403c5283b1",
+    "kde": [
+     "2026-11-27 06:36 session 1eb06694",
+     "2026-11-28 16:23 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.6,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   },
   "H41": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "3f80454e6ed9",
+    "kde": [
+     "2026-12-01 20:00 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.79,
+    "priznaky": []
+   }
   },
   "H42": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu; rozšířeno o jednotky (H56)"
+   "overeno": "jádro 4J1–4J10 bez rozporu; rozšířeno o jednotky (H56)",
+   "otazka": "pravidlo je druhá věta („nemůžeme si vymyslet něco, co člověk zná“); „asi“ patří jen k mlze a anglická citace je čtení, na které reagoval",
+   "puvod": {
+    "otisk": "cef816d9f688",
+    "kde": [
+     "2026-12-01 20:00 session 1eb06694",
+     "2026-12-06 12:42 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.51,
+    "priznaky": [
+     "nejistota",
+     "nenalezeno"
+    ]
+   }
   },
   "H43": {
    "typ": "rozhodnutí",
    "overeno": "souhlas s testem T3 (los věty 3); dramaturgii věty 3 určilo H57",
    "prekonano": [
     "H57"
-   ]
+   ],
+   "puvod": {
+    "otisk": "e610fe75cc8a",
+    "kde": [
+     "2026-12-01 20:39 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H44": {
    "typ": "rozhodnutí",
@@ -208,11 +342,27 @@
   },
   "H46": {
    "typ": "rozhodnutí",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "621a4ef48067",
+    "kde": [
+     "2026-12-01 20:56 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H47": {
    "typ": "rozhodnutí",
-   "overeno": "souhlas s T4: tón 0 účinku (měřeno); jádro 4J1–4J10 bez rozporu"
+   "overeno": "souhlas s T4: tón 0 účinku (měřeno); jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "558ec037936d",
+    "kde": [
+     "2026-12-02 22:21 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H48": {
    "typ": "rozhodnutí",
@@ -220,54 +370,165 @@
   },
   "H49": {
    "typ": "směr",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "642cd6878fd5",
+    "kde": [
+     "2026-12-02 22:21 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H50": {
    "typ": "rozhodnutí",
    "overeno": "pojmy opravilo H56/H57 (vrstva ≠ sféra) — pořadí platí, výklad pojmu ne",
    "prekonano": [
     "H56"
-   ]
+   ],
+   "puvod": {
+    "otisk": "87ceb780cc48",
+    "kde": [
+     "2026-12-03 06:39 session 1eb06694",
+     "2026-12-03 06:45 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.89,
+    "priznaky": []
+   }
   },
   "H51": {
    "typ": "směr",
-   "overeno": "jádro 4J1–4J10 bez rozporu; příklady jevišť = měřítko (H58)"
+   "overeno": "jádro 4J1–4J10 bez rozporu; příklady jevišť = měřítko (H58)",
+   "puvod": {
+    "otisk": "aab1a9aa022e",
+    "kde": [
+     "2026-12-03 18:10 session 19d97179"
+    ],
+    "nejnizsi_shoda": 0.84,
+    "priznaky": []
+   }
   },
   "H52": {
    "typ": "přemýšlení",
-   "overeno": "owner se ptal („jak by to mohlo fungovat? je to dobrý nápad?“, „nevím, jestli je to dobrá cesta“); cesta (b) porušuje 4J2 a 4J7 → rozhodlo H57"
+   "overeno": "owner se ptal („jak by to mohlo fungovat? je to dobrý nápad?“, „nevím, jestli je to dobrá cesta“); cesta (b) porušuje 4J2 a 4J7 → rozhodlo H57",
+   "puvod": {
+    "otisk": "9f12b1334a05",
+    "kde": [
+     "2026-12-03 18:10 session 19d97179"
+    ],
+    "nejnizsi_shoda": 0.86,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H53": {
    "typ": "pochybnost",
-   "overeno": "owner: „nevím, co má dělat“ — ne směr; věty určilo H57"
+   "overeno": "owner: „nevím, co má dělat“ — ne směr; věty určilo H57",
+   "puvod": {
+    "otisk": "b3729bd88544",
+    "kde": [
+     "2026-12-03 18:10 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H54": {
    "typ": "směr",
-   "overeno": "jádro 4J1–4J10 bez rozporu; doloženo rešerší proc-se-clovek-pozna.md"
+   "overeno": "jádro 4J1–4J10 bez rozporu; doloženo rešerší proc-se-clovek-pozna.md",
+   "puvod": {
+    "otisk": "8232e8c28a1e",
+    "kde": [
+     "2026-12-03 18:32 session 19d97179"
+    ],
+    "nejnizsi_shoda": 0.9,
+    "priznaky": []
+   }
   },
   "H55": {
    "typ": "směr",
-   "overeno": "jádro 4J1–4J10 bez rozporu"
+   "overeno": "jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "639bc8808cc9",
+    "kde": [
+     "2026-12-03 18:41 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.96,
+    "priznaky": []
+   }
   },
   "H56": {
    "typ": "směr",
-   "overeno": "jádro 4J1–4J10 bez rozporu; „najdi systém“ → system-obrazu.md"
+   "overeno": "jádro 4J1–4J10 bez rozporu; „najdi systém“ → system-obrazu.md",
+   "otazka": "řečnická otázka k odbyté kostře; pravidlo je „najdi systém, jak to dělat“ a fakta v metrech",
+   "puvod": {
+    "otisk": "5fb7665f10fb",
+    "kde": [
+     "2026-12-03 18:59 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.93,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   },
   "H57": {
    "typ": "rozhodnutí",
-   "overeno": "Gemini oprava ověřena bod po bodu proti jádru (4J2, 4J7, 4J8) a D 2026-12-02 (5); jediná chyba Gemini: H-S2 17 slov (limit 16)"
+   "overeno": "Gemini oprava ověřena bod po bodu proti jádru (4J2, 4J7, 4J8) a D 2026-12-02 (5); jediná chyba Gemini: H-S2 17 slov (limit 16)",
+   "otazka": "„nevím“ jsou slova, která owner sám cituje jako věc, která se zapsat neměla; pravidlo je „Gemini verze je poslední správná“",
+   "puvod": {
+    "otisk": "66b63d501d5e",
+    "kde": [
+     "2026-12-03 18:10 session 19d97179",
+     "2026-12-03 19:44 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.93,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H58": {
    "typ": "rozhodnutí",
-   "overeno": "definice runy jako věta pod čtením souhlasí s 4J8 a s ownerovým 2026-12-02 18:04 („chci ji vidět i mimo naše 4 věty a mimo Ask“); „ověřit vše, i ode mě“ = CLAUDE.md §24"
+   "overeno": "definice runy jako věta pod čtením souhlasí s 4J8 a s ownerovým 2026-12-02 18:04 („chci ji vidět i mimo naše 4 věty a mimo Ask“); „ověřit vše, i ode mě“ = CLAUDE.md §24",
+   "otazka": "řečnická výtka; pravidlem jsou věty o definici pod čtením a o ověřování všeho",
+   "puvod": {
+    "otisk": "0f341d8843a7",
+    "kde": [
+     "2026-12-03 20:01 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.98,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   },
   "H59": {
    "typ": "směr",
-   "overeno": "owner potvrdil formulaci labu; souhlasí s H54, s rešerší proc-se-clovek-pozna.md (krásné místo je kulisa) a s RUNAR_DESIGN „Co má čtení v člověku vyvolat“ bod 2 (sušenka = čin s cenou); upřesňuje H58 (vzory prostředí nejsou hotové obrazy); obdoba D 2026-10-21 (5) Vegvísir „místo je jen prostředí“"
+   "overeno": "owner potvrdil formulaci labu; souhlasí s H54, s rešerší proc-se-clovek-pozna.md (krásné místo je kulisa) a s RUNAR_DESIGN „Co má čtení v člověku vyvolat“ bod 2 (sušenka = čin s cenou); upřesňuje H58 (vzory prostředí nejsou hotové obrazy); obdoba D 2026-10-21 (5) Vegvísir „místo je jen prostředí“ · 2026-12-04 owner výklad sušenky opravil (H109)",
+   "puvod": {
+    "otisk": "0a6fee49ecd6",
+    "kde": [
+     "2026-12-03 20:46 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H60": {
    "typ": "směr",
-   "overeno": "souhlasí s pamětí ownerovo-slovo-neni-spec (verdikt zapsat srozumitelně, ne jeho slova; 2026-10-27) a s H58 (ověřit vše); platí pro kostru, system-obrazu.md a postup-obraz oddíl 5"
+   "overeno": "souhlasí s pamětí ownerovo-slovo-neni-spec (verdikt zapsat srozumitelně, ne jeho slova; 2026-10-27) a s H58 (ověřit vše); platí pro kostru, system-obrazu.md a postup-obraz oddíl 5",
+   "puvod": {
+    "otisk": "4636cae38b47",
+    "kde": [
+     "2026-12-03 21:01 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.93,
+    "priznaky": []
+   }
   },
   "H61": {
    "typ": "rozhodnutí",
@@ -287,143 +548,670 @@
   },
   "H65": {
    "typ": "rozhodnutí",
-   "overeno": "citace v přepisu 19d97179 (owner, 2026-12-04); „vede do Asku“ pochází z metodiky Gemini 2026-12-02 (konzultace/2026-12-02-gemini-metodika-vrstev.md), ne od ownera; Ask v produkci beze změny; jádro bez rozporu"
+   "overeno": "citace v přepisu 19d97179 (owner, 2026-12-04); „vede do Asku“ pochází z metodiky Gemini 2026-12-02 (konzultace/2026-12-02-gemini-metodika-vrstev.md), ne od ownera; Ask v produkci beze změny; jádro bez rozporu",
+   "puvod": {
+    "otisk": "5284234c63de",
+    "kde": [
+     "2026-12-04 18:47 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H66": {
    "typ": "rozhodnutí",
-   "overeno": "ownerovy zprávy v jeho sdílené konverzaci s Gemini (doslova v konzultace/zdroj-gemini-kruh-2026-12-05.md) + odpověď 15 v session 1eb06694; proti jádru 4J3: ownerův vzor ✦ je otázka, ne pokyn, a RUNAR_DESIGN „Myšlenka ✦ smí oslovit člověka“ dovoluje otázku nebo tiché pozvání, ne radu; produkce: ✦ jen single (D 2026-12-03 (2)), zdroj dnes Kolekce nebo SFERY_RUN.mysl (v2/runar-character.js _thoughtLine) — nikdy obraz; přebíjí ownerovo 2026-12-02 „myšlenka ✦ … tu vůbec neřešíme“ (kostra oddíl 8, otevřená otázka 10)"
+   "overeno": "ownerovy zprávy v jeho sdílené konverzaci s Gemini (doslova v konzultace/zdroj-gemini-kruh-2026-12-05.md) + odpověď 15 v session 1eb06694; proti jádru 4J3: ownerův vzor ✦ je otázka, ne pokyn, a RUNAR_DESIGN „Myšlenka ✦ smí oslovit člověka“ dovoluje otázku nebo tiché pozvání, ne radu; produkce: ✦ jen single (D 2026-12-03 (2)), zdroj dnes Kolekce nebo SFERY_RUN.mysl (v2/runar-character.js _thoughtLine) — nikdy obraz; přebíjí ownerovo 2026-12-02 „myšlenka ✦ … tu vůbec neřešíme“ (kostra oddíl 8, otevřená otázka 10) · „stopa hmoty“ v ✦ je věta Gemini a ruší ji H104",
+   "puvod": {
+    "otisk": "9164934114b7",
+    "kde": [
+     "2026-12-02 17:40 session 19d97179",
+     "2026-12-05 20:31 session 1eb06694",
+     "Gemini výměna 65"
+    ],
+    "nejnizsi_shoda": 0.93,
+    "priznaky": []
+   }
   },
   "H67": {
    "typ": "rozhodnutí",
-   "overeno": "sedí s H7 (kratší věta, obraz i význam, bez modelu) a D 2026-11-17 (1) (knihovna bez API); rozhoduje otevřenou otázku 15 a „neodsouhlaseno“ v D 2026-11-26 (sféry jako zdroj runy dne)"
+   "overeno": "sedí s H7 (kratší věta, obraz i význam, bez modelu) a D 2026-11-17 (1) (knihovna bez API); rozhoduje otevřenou otázku 15 a „neodsouhlaseno“ v D 2026-11-26 (sféry jako zdroj runy dne)",
+   "puvod": {
+    "otisk": "7e8d50ba4c17",
+    "kde": [
+     "Gemini výměna 66",
+     "Gemini výměna 67"
+    ],
+    "nejnizsi_shoda": 0.95,
+    "priznaky": []
+   }
   },
   "H68": {
    "typ": "rozhodnutí",
-   "overeno": "rozšiřuje H13 (sféru volí člověk nebo Rúnar) o třetí cestu; výjimka z H10/H12 „příště jiná“ jen pro vstup z runy dne — owner výslovně „znova ta sféra“"
+   "overeno": "rozšiřuje H13 (sféru volí člověk nebo Rúnar) o třetí cestu; výjimka z H10/H12 „příště jiná“ jen pro vstup z runy dne — owner výslovně „znova ta sféra“",
+   "puvod": {
+    "otisk": "ee90b462a75c",
+    "kde": [
+     "2026-12-05 20:31 session 1eb06694",
+     "Gemini výměna 67"
+    ],
+    "nejnizsi_shoda": 0.78,
+    "priznaky": []
+   }
   },
   "H69": {
    "typ": "směr",
-   "overeno": "sedí s 4J10 (nikdy všechno naráz) a s větou 4 v oddílu 5 (🔶); owner sám odkazuje na test"
+   "overeno": "sedí s 4J10 (nikdy všechno naráz) a s větou 4 v oddílu 5 (🔶); owner sám odkazuje na test",
+   "puvod": {
+    "otisk": "4020353f924c",
+    "kde": [
+     "Gemini výměna 62"
+    ],
+    "nejnizsi_shoda": 0.88,
+    "priznaky": []
+   }
   },
   "H71": {
    "typ": "směr",
-   "overeno": "slepý soudce + lab 2026-12-05 na 12 zapsaných sférách (Hagalaz, Isa, Raidho, Gebo) a Kenazu B: souboj přímo v obraze jen u 3 ze 13 (Isa S2, Raidho S1, Kenaz zrnko); stín (tah proti) má každá sféra. Směr platí jako hypotéza ověřovaná po sférách — stroj verify_obrazy_navrh.js nepustí sféru bez zápisu souboje (kruh-rozbor.md oddíl 14)"
+   "overeno": "slepý soudce + lab 2026-12-05 na 12 zapsaných sférách (Hagalaz, Isa, Raidho, Gebo) a Kenazu B: souboj přímo v obraze jen u 3 ze 13 (Isa S2, Raidho S1, Kenaz zrnko); stín (tah proti) má každá sféra. Směr platí jako hypotéza ověřovaná po sférách — stroj verify_obrazy_navrh.js nepustí sféru bez zápisu souboje (kruh-rozbor.md oddíl 14)",
+   "puvod": {
+    "otisk": "661708725856",
+    "kde": [
+     "2026-12-05 21:46 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.87,
+    "priznaky": []
+   }
   },
   "H72": {
    "typ": "směr",
-   "overeno": "upřesňuje H69; dnes má sféra právě jedno napětí pro větu 4 (kenaz-vety-navrh.md), tedy základ splněn u Kenazu A–H"
+   "overeno": "upřesňuje H69; dnes má sféra právě jedno napětí pro větu 4 (kenaz-vety-navrh.md), tedy základ splněn u Kenazu A–H",
+   "puvod": {
+    "otisk": "a7c28058997c",
+    "kde": [
+     "2026-12-05 21:46 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H73": {
    "typ": "směr",
-   "overeno": "sedí s kostrou oddíl 6 (emoce jen ve větě 4 nebo mimo čtení) a rozšiřuje ji o ✦; pořadí testů: napřed bez emocí"
+   "overeno": "sedí s kostrou oddíl 6 (emoce jen ve větě 4 nebo mimo čtení) a rozšiřuje ji o ✦; pořadí testů: napřed bez emocí",
+   "puvod": {
+    "otisk": "60faacfc93c0",
+    "kde": [
+     "2026-12-05 21:46 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H74": {
    "typ": "rozhodnutí",
-   "overeno": "data najdi_cteni.js: produkce 5/277 EN, v5.x 0; owner figuru používá v hero_quote a v textu Kenazu v Kolekci; zákaz „nikdy“ pochází od Gemini (odpověď 3), ne od ownera; jádro 4J5 dál platí (popření jako útěcha u těžké runy)"
+   "overeno": "data najdi_cteni.js: produkce 5/277 EN, v5.x 0; owner figuru používá v hero_quote a v textu Kenazu v Kolekci; zákaz „nikdy“ pochází od Gemini (odpověď 3), ne od ownera; jádro 4J5 dál platí (popření jako útěcha u těžké runy)",
+   "otazka": "otázka se týká počítání četnosti, ne povolené figury; jedna krátká citace je zkrácená",
+   "puvod": {
+    "otisk": "e35a9707043d",
+    "kde": [
+     "2026-11-26 21:51 session 1eb06694",
+     "2026-12-05 21:46 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.64,
+    "priznaky": [
+     "nenalezeno",
+     "otázka"
+    ]
+   }
   },
   "H75": {
    "typ": "směr",
-   "overeno": "sedí s H69 a H72 (různé závěry téže sféry), 4J10 (nikdy všechno naráz) a s pochvalou Wunja („více variant, jak ji chápat“, knihovna/pochvalene-obrazy.json); měřeno ne"
+   "overeno": "sedí s H69 a H72 (různé závěry téže sféry), 4J10 (nikdy všechno naráz) a s pochvalou Wunja („více variant, jak ji chápat“, knihovna/pochvalene-obrazy.json); měřeno ne",
+   "puvod": {
+    "otisk": "91620565abb4",
+    "kde": [
+     "2026-12-06 20:48 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.98,
+    "priznaky": []
+   }
   },
   "H76": {
    "typ": "rozhodnutí",
-   "overeno": "sedí s RUNAR_DESIGN „Délka a tvar obrazu“ 3 a D 2026-10-09 (1) (model z podoby „for a long time“ udělal „you have pursued for years“); výjimka, kterou owner 2026-12-06 nechal: Jera „back in June“ (slovo nese runu); stroj verify_obrazy_navrh.js (cas_nese)"
+   "overeno": "sedí s RUNAR_DESIGN „Délka a tvar obrazu“ 3 a D 2026-10-09 (1) (model z podoby „for a long time“ udělal „you have pursued for years“); výjimka, kterou owner 2026-12-06 nechal: Jera „back in June“ (slovo nese runu); stroj verify_obrazy_navrh.js (cas_nese)",
+   "puvod": {
+    "otisk": "a3eca78d4c5f",
+    "kde": [
+     "2026-12-06 20:25 session 1eb06694",
+     "2026-12-06 20:48 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H77": {
    "typ": "rozhodnutí",
-   "overeno": "shoda s O8 a O9 (konzultace/zdroj-gemini-kruh-2026-12-05.md: runa dne = stejný druh věty jako ✦) a s ownerovými vzory 2026-11-21 (docs/archive/v4/runa-dne-oddily-2-9.md oddíl 6 bod 3 — žádný není scéna); přebíjí „obraz i význam v jedné větě“ z H7 a D 2026-11-26 (7), zbytek H7 platí; D 2026-12-06 (8)"
+   "overeno": "shoda s O8 a O9 (konzultace/zdroj-gemini-kruh-2026-12-05.md: runa dne = stejný druh věty jako ✦) a s ownerovými vzory 2026-11-21 (docs/archive/v4/runa-dne-oddily-2-9.md oddíl 6 bod 3 — žádný není scéna); přebíjí „obraz i význam v jedné větě“ z H7 a D 2026-11-26 (7), zbytek H7 platí; D 2026-12-06 (8)",
+   "puvod": {
+    "otisk": "4b598b0a90ab",
+    "kde": [
+     "2026-12-06 21:17 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.95,
+    "priznaky": []
+   }
   },
   "H78": {
    "typ": "směr",
-   "overeno": "sedí s H66 a řádkem ✦ (neshrnuje obraz); owner zatím soudil jednu větu"
+   "overeno": "sedí s H66 a řádkem ✦ (neshrnuje obraz); owner zatím soudil jednu větu",
+   "puvod": {
+    "otisk": "95a3b92a0041",
+    "kde": [
+     "2026-12-06 21:17 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H79": {
    "typ": "směr",
-   "overeno": "sedí se systémem obrazu (obraz = vrstvy + děj sféry), s D 2026-12-02 (5) a postup-obraz.md 2.4 a 5.8 (dnešní situace bez techniky); místo ve větách 2 a 3 je návrh labu, owner řekl jen „v jiné formě ve čtení“"
+   "overeno": "sedí se systémem obrazu (obraz = vrstvy + děj sféry), s D 2026-12-02 (5) a postup-obraz.md 2.4 a 5.8 (dnešní situace bez techniky); místo ve větách 2 a 3 je návrh labu, owner řekl jen „v jiné formě ve čtení“",
+   "otazka": "„spíš“ a „není tohle“ je zdvořilá námitka; potvrdil ji slovy „já nic z tohohle nepovažuju za obraz“",
+   "puvod": {
+    "otisk": "8e91a7f22e60",
+    "kde": [
+     "2026-12-06 21:17 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.95,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H80": {
    "typ": "směr",
-   "overeno": "Kenaz A, B, D, E, G, H má v produkci zdroje vět i napětí (v2/runar-character.js SFERY_VETY, test D 2026-12-04 (3)); ostatní runy ne"
+   "overeno": "Kenaz A, B, D, E, G, H má v produkci zdroje vět i napětí (v2/runar-character.js SFERY_VETY, test D 2026-12-04 (3)); ostatní runy ne",
+   "otazka": "řečeno jako otázka, potvrzeno H113 („na něm testujeme V4 v produkci“)",
+   "puvod": {
+    "otisk": "61a4b52a5c0f",
+    "kde": [
+     "2026-12-06 21:17 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.9,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   },
   "H81": {
    "typ": "hodnocení",
-   "overeno": "lab souhlasí: předpoklad je jen jedna strana napětí, které sféry Kenazu už mají; návrh stažen (docs/archive/v4/tichy-predpoklad.md)"
+   "overeno": "lab souhlasí: předpoklad je jen jedna strana napětí, které sféry Kenazu už mají; návrh stažen (docs/archive/v4/tichy-predpoklad.md)",
+   "puvod": {
+    "otisk": "4077b99fc55b",
+    "kde": [
+     "2026-12-06 21:17 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.97,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H82": {
    "typ": "směr",
-   "overeno": "dřívější soupisy nalezené: krok44-zdroj-gpt.md oddíl 3 (24 run po 6, 2026-11-03), katalog Gemini 2026-12-02, Gebo krok30; kostra na ně do 2026-12-06 neodkazovala; sedí s H79"
+   "overeno": "dřívější soupisy nalezené: krok44-zdroj-gpt.md oddíl 3 (24 run po 6, 2026-11-03), katalog Gemini 2026-12-02, Gebo krok30; kostra na ně do 2026-12-06 neodkazovala; sedí s H79",
+   "puvod": {
+    "otisk": "d65824ee373b",
+    "kde": [
+     "2026-12-06 21:25 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.83,
+    "priznaky": []
+   }
   },
   "H83": {
    "typ": "pokyn",
-   "overeno": "změřeno 2026-12-06: z 80 dokumentů V4 a Kenazu 38 nešlo z kostry dohledat ani přes jeden další dokument (i kenaz-rozbor.md); nosič: oddíl 11 + scripts/verify_kostra_v4.js"
+   "overeno": "změřeno 2026-12-06: z 80 dokumentů V4 a Kenazu 38 nešlo z kostry dohledat ani přes jeden další dokument (i kenaz-rozbor.md); nosič: oddíl 11 + scripts/verify_kostra_v4.js",
+   "puvod": {
+    "otisk": "e1da5b1a9238",
+    "kde": [
+     "2026-12-06 21:25 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.93,
+    "priznaky": []
+   }
   },
   "H84": {
    "typ": "hodnocení",
-   "overeno": "věty v runa-dne.md oddíl 11; H byla pochválená už 2026-12-04 jako otázka (kenaz-skladacka.md 3b)"
+   "overeno": "věty v runa-dne.md oddíl 11; H byla pochválená už 2026-12-04 jako otázka (kenaz-skladacka.md 3b)",
+   "puvod": {
+    "otisk": "18a7352ca4d0",
+    "kde": [
+     "2026-12-06 21:47 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.77,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H85": {
    "typ": "přemýšlení",
-   "overeno": "vyzkoušeno 4 čteními bez API (kenaz-vety-navrh.md oddíl 5): začátek do věty 1, pokračování do věty 3; sol netestován; do kostry až po ownerově slovu"
+   "overeno": "vyzkoušeno 4 čteními bez API (kenaz-vety-navrh.md oddíl 5): začátek do věty 1, pokračování do věty 3; sol netestován; do kostry až po ownerově slovu",
+   "puvod": {
+    "otisk": "b59b8261f862",
+    "kde": [
+     "2026-12-06 21:47 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.97,
+    "priznaky": []
+   }
   },
   "H86": {
    "typ": "pokyn",
-   "overeno": "doklad téhož dne: runa-dne.md dál vedla jen Land a Craft, ač je od D 2026-12-02 (5) pět domén, a pravidlo „obraz i význam“; ze 144 situací GPT prošla proti popisům run menšina. Nosič: kostra oddíl 11 (📦), docs/archive/v4/, verify_kostra_v4.js"
+   "overeno": "doklad téhož dne: runa-dne.md dál vedla jen Land a Craft, ač je od D 2026-12-02 (5) pět domén, a pravidlo „obraz i význam“; ze 144 situací GPT prošla proti popisům run menšina. Nosič: kostra oddíl 11 (📦), docs/archive/v4/, verify_kostra_v4.js",
+   "puvod": {
+    "otisk": "dbc032048741",
+    "kde": [
+     "2026-12-06 22:02 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.98,
+    "priznaky": []
+   }
   },
   "H87": {
    "typ": "směr",
-   "overeno": "4 ukázková čtení bez API (kenaz-vety-navrh.md oddíl 5); sedí s H71 (otevřený střet jen u části sfér — proto „kde to sféra unese“), H69 (různé závěry) a T2 (vlastní vstup věty 3); sol netestován"
+   "overeno": "4 ukázková čtení bez API (kenaz-vety-navrh.md oddíl 5); sedí s H71 (otevřený střet jen u části sfér — proto „kde to sféra unese“), H69 (různé závěry) a T2 (vlastní vstup věty 3); sol netestován",
+   "puvod": {
+    "otisk": "a96c01a78fa6",
+    "kde": [
+     "2026-12-06 22:02 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H88": {
    "typ": "pokyn",
-   "overeno": "vzor s důvodem každé věty v kenaz-vety-navrh.md oddíl 6; pět domén podle D 2026-12-02 (5) vypsané v kostře oddíl 4"
+   "overeno": "vzor s důvodem každé věty v kenaz-vety-navrh.md oddíl 6; pět domén podle D 2026-12-02 (5) vypsané v kostře oddíl 4",
+   "puvod": {
+    "otisk": "f2045926f9b2",
+    "kde": [
+     "2026-12-06 22:02 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.94,
+    "priznaky": []
+   }
   },
   "H89": {
    "typ": "směr",
-   "overeno": "u ohně nesly tři ze tří zdrojů mimo obraz slova ohně (kenaz-vety-navrh.md oddíl 5); sedí s RUNAR_DESIGN „Slova, která dáváme modelu“ 1, 12, 13 a slova.json S12 — proto odebrat vstup, ne zakázat slova; nosič verify_image_pin.js"
+   "overeno": "owner pojmenoval problém (slovník ohně omezuje) a žádal pohled labu; rozdělení po větách navrhl lab a owner ho nepotvrdil (kontrola 2026-12-08)",
+   "puvod": {
+    "otisk": "e662d48d7635",
+    "kde": [
+     "2026-12-06 22:22 session 1eb06694",
+     "Gemini výměna 86"
+    ],
+    "nejnizsi_shoda": 0.91,
+    "priznaky": []
+   }
   },
   "H90": {
-   "typ": "směr",
-   "overeno": "sedí s řádkem věty 4 (napětí mezi silami) a pamětí co-dela-cteni-silnym bod 2 (skutečná volba); napětí zvlášť ke každému pokračování, test v appce v5.45"
+   "typ": "pochybnost",
+   "overeno": "owner „nevím, jestli by vůbec tak měla vypadat“ a výtka k jedné otázce Gemini o ohni; „místo zlomu“ je věta Gemini. Do 2026-12-08 vedeno jako směr",
+   "puvod": {
+    "otisk": "bcd44eb3a6cd",
+    "kde": [
+     "2026-12-06 22:22 session 1eb06694",
+     "Gemini výměna 85",
+     "Gemini výměna 86"
+    ],
+    "nejnizsi_shoda": 0.75,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   },
   "H91": {
    "typ": "směr",
-   "overeno": "sedí s kánonem zrcadlo, ne orákulum, s H66 (nenásilně říká, jak se zlepšit) a 4J3, pokud se návyk nevysloví; riziko ponaučení hlídá system-obrazu.md oddíl 9 bod 7; výhradu labu k Asku a tarifu owner odmítl (H95)"
+   "overeno": "sedí s kánonem zrcadlo, ne orákulum, s H66 (nenásilně říká, jak se zlepšit) a 4J3, pokud se návyk nevysloví; riziko ponaučení hlídá system-obrazu.md oddíl 9 bod 7; výhradu labu k Asku a tarifu owner odmítl (H95)",
+   "otazka": "„asi“ patří jen k tarifu; směr potvrdil výměnou 112 („to je si myslím hodně důležité“)",
+   "puvod": {
+    "otisk": "b7ab9702caff",
+    "kde": [
+     "Gemini výměna 92",
+     "Gemini výměna 93"
+    ],
+    "nejnizsi_shoda": 0.91,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H92": {
    "typ": "směr",
-   "overeno": "sedí s H42, H63 (fakta), H76 (doba jako téma), VD26 (číslo v obrazu). 2026-12-08 vyčištěno: ownerovy otázky „no a co“ a „zaslouží si místo“ patřily k jednotlivým větám Gemini, zkoušku z nich udělal Gemini"
+   "overeno": "sedí s H42, H63 (fakta), H76 (doba jako téma), VD26 (číslo v obrazu). 2026-12-08 vyčištěno: ownerovy otázky „no a co“ a „zaslouží si místo“ patřily k jednotlivým větám Gemini, zkoušku z nich udělal Gemini",
+   "puvod": {
+    "otisk": "0e7587eed9ff",
+    "kde": [
+     "Gemini výměna 89",
+     "Gemini výměna 92"
+    ],
+    "nejnizsi_shoda": 0.9,
+    "priznaky": []
+   }
   },
   "H93": {
    "typ": "pokyn",
-   "overeno": "příčina: pokyn THOUGHT_LINE „turn it toward the seeker“; opraveno v5.46 jen u plánu vět Kenazu, ostatní runy mají dál produkční znění (RUNAR_DESIGN „Myšlenka smí oslovit člověka“ 2026-09-30 — otázka smí dál)"
+   "overeno": "příčina: pokyn THOUGHT_LINE „turn it toward the seeker“; opraveno v5.46 jen u plánu vět Kenazu, ostatní runy mají dál produkční znění (RUNAR_DESIGN „Myšlenka smí oslovit člověka“ 2026-09-30 — otázka smí dál)",
+   "puvod": {
+    "otisk": "1ae59fcc3dca",
+    "kde": [
+     "hlášení z appky"
+    ],
+    "nejnizsi_shoda": 0.42,
+    "priznaky": []
+   }
   },
   "H94": {
    "typ": "otázka",
-   "overeno": "_seasonBucket: cold = říjen–únor; svátky a runy v RUNAR_MYTOLOGIE.md; H38 (roční období stranou) platí, dokud owner nerozhodne"
+   "overeno": "_seasonBucket: cold = říjen–únor; svátky a runy v RUNAR_MYTOLOGIE.md; H38 (roční období stranou) platí, dokud owner nerozhodne",
+   "puvod": {
+    "otisk": "288efb83e90b",
+    "kde": [
+     "Gemini výměna 96",
+     "hlášení z appky"
+    ],
+    "nejnizsi_shoda": 0.46,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H70": {
    "typ": "přemýšlení",
-   "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den"
+   "overeno": "O5 owner sám nazval přemýšlením nahlas; odpověď 14 „určitě by to MOHL být směr pro tento obraz … mně jde o to, jestli z toho textu chápeš princip“ je otázka na porozumění, ne pokyn zapsat. Lab ho 2026-12-05 zapsal do kostry jako směr — chyba, owner: „zapsal moje poznámky jako pravidlo“; z kostry vyndáno týž den",
+   "puvod": {
+    "otisk": "0c24609c1b8d",
+    "kde": [
+     "2026-12-05 20:31 session 1eb06694",
+     "2026-12-05 21:18 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.94,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   },
   "H95": {
    "typ": "směr",
-   "overeno": "sedí s H10 (počet Asků podle tarifu) a H51 (napřed málo silných obrazů na sféru); Ask se nemění (H99); „možná 2–3 sféry“ je možnost, ne závazek"
+   "overeno": "sedí s H10 (počet Asků podle tarifu) a H51 (napřed málo silných obrazů na sféru); Ask se nemění (H99); „možná 2–3 sféry“ je možnost, ne závazek",
+   "puvod": {
+    "otisk": "07cfbda2f2b4",
+    "kde": [
+     "2026-12-07 22:20 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.98,
+    "priznaky": []
+   }
   },
   "H96": {
    "typ": "směr",
-   "overeno": "sedí s H87 (význam nesou věty 2–4) a H2, protože text čtení je jiný; každá varianta dál prochází postupem obrazu"
+   "overeno": "sedí s H87 (význam nesou věty 2–4) a H2, protože text čtení je jiný; každá varianta dál prochází postupem obrazu",
+   "puvod": {
+    "otisk": "897bff99634c",
+    "kde": [
+     "2026-12-07 22:20 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.97,
+    "priznaky": []
+   }
   },
   "H97": {
    "typ": "pokyn",
-   "overeno": "kód: S1–S3 od 2026-12-01, písmena od 2026-12-04 jako pracovní štítky; D, E a F opakovala S1–S3. Sjednoceno v5.47, nosič verify_image_motifs.js (štítek jen S1–S9)"
+   "overeno": "kód: S1–S3 od 2026-12-01, písmena od 2026-12-04 jako pracovní štítky; D, E a F opakovala S1–S3. Sjednoceno v5.47, nosič verify_image_motifs.js (štítek jen S1–S9)",
+   "otazka": "„asi“ patří k důvodu dvojího značení, ne k pokynu přidat obrazy",
+   "puvod": {
+    "otisk": "c1b4887137c5",
+    "kde": [
+     "2026-12-07 22:20 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.79,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   },
   "H98": {
    "typ": "rozhodnutí",
-   "overeno": "do v5.46 směl Štědrý den padnout říjen–únor; okno a roční strop v5.47, nosič verify_image_pin.js oddíl 8"
+   "overeno": "do v5.46 směl Štědrý den padnout říjen–únor; okno a roční strop v5.47, nosič verify_image_pin.js oddíl 8",
+   "puvod": {
+    "otisk": "641f3cbe0945",
+    "kde": [
+     "2026-12-07 22:20 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H99": {
    "typ": "pokyn",
-   "overeno": "odpověď Gemini dohledaná v konzultace/zdroj-gemini-otevreny-cyklus-2026-12-07.md; značení S podle ownerova zadání 2026-12-01 („stačí jen ty S1, 2, 3“); výběr v appce v5.49"
+   "overeno": "odpověď Gemini dohledaná v konzultace/zdroj-gemini-otevreny-cyklus-2026-12-07.md; značení S podle ownerova zadání 2026-12-01 („stačí jen ty S1, 2, 3“); výběr v appce v5.49",
+   "otazka": "otázka „nebo ne?“ se ptá na to, co platilo; zbytek jsou odpovědi po bodech",
+   "puvod": {
+    "otisk": "007e3328422c",
+    "kde": [
+     "2026-12-08 20:06 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.78,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
+  },
+  "H100": {
+   "typ": "směr",
+   "overeno": "sedí s H55, H111 a s vrstvami obrazu; místo „někde“ dostalo tvar v H101",
+   "puvod": {
+    "otisk": "2d52c68f4c28",
+    "kde": [
+     "Gemini výměna 97",
+     "Gemini výměna 98",
+     "Gemini výměna 99"
+    ],
+    "nejnizsi_shoda": 0.83,
+    "priznaky": [
+     "nejistota"
+    ]
+   },
+   "otazka": "„možná“ v téže větě patří k tomu, jestli už to máme zapsané, ne ke kartě sféry"
+  },
+  "H101": {
+   "typ": "směr",
+   "overeno": "sedí s 4J2, 4J3, 4J10 a H79 (situace není obraz); vzor = výměna 104, pozdější texty Gemini owner odmítl (118, 119, 124)",
+   "puvod": {
+    "otisk": "62e062dbf4b9",
+    "kde": [
+     "Gemini výměna 105",
+     "Gemini výměna 117",
+     "Gemini výměna 119"
+    ],
+    "nejnizsi_shoda": 0.77,
+    "priznaky": []
+   }
+  },
+  "H102": {
+   "typ": "směr",
+   "overeno": "nejnovější slovo; dvoukroková Lucerna od Gemini nepřevzata; sedí s H99 a H10",
+   "puvod": {
+    "otisk": "292cdd59685e",
+    "kde": [
+     "2026-12-08 20:24 session 1eb06694",
+     "Gemini výměna 107",
+     "Gemini výměna 111"
+    ],
+    "nejnizsi_shoda": 0.98,
+    "priznaky": []
+   }
+  },
+  "H103": {
+   "typ": "směr",
+   "overeno": "upřesňuje H5 a H15 (devět voleb v emoce.md byl náčrt); pořadí z H73 platí dál: napřed čtení bez emocí",
+   "puvod": {
+    "otisk": "7ba1593279c5",
+    "kde": [
+     "Gemini výměna 100",
+     "Gemini výměna 110",
+     "Gemini výměna 99"
+    ],
+    "nejnizsi_shoda": 0.91,
+    "priznaky": []
+   }
+  },
+  "H104": {
+   "typ": "pokyn",
+   "overeno": "ruší „stopu hmoty“ u ✦ (věta Gemini u H66) a 4J4 pro ✦; produkce Kenazu slova obrazu do ✦ nedává od v5.45",
+   "puvod": {
+    "otisk": "6c6ca6140888",
+    "kde": [
+     "2026-12-06 13:20 session 19d97179",
+     "Gemini výměna 100",
+     "Gemini výměna 102"
+    ],
+    "nejnizsi_shoda": 0.94,
+    "priznaky": []
+   }
+  },
+  "H105": {
+   "typ": "směr",
+   "overeno": "novější než H29 (souhlas se zkouškou bez úhlu); VD24 ukazuje úhel, který na obraz nesedne",
+   "puvod": {
+    "otisk": "efb3ad81140b",
+    "kde": [
+     "2026-12-02 18:04 session 19d97179",
+     "Gemini výměna 102"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H106": {
+   "typ": "směr",
+   "overeno": "chybělo v kostře úplně; odporuje staršímu „zdarma“ z 2026-11-19 → otevřené 50",
+   "puvod": {
+    "otisk": "7ace3f3f1128",
+    "kde": [
+     "Gemini výměna 24",
+     "Gemini výměna 26"
+    ],
+    "nejnizsi_shoda": 0.85,
+    "priznaky": []
+   }
+  },
+  "H107": {
+   "typ": "směr",
+   "overeno": "sedí s H12 a H13 (sféra je směr runy); seznam pěti od Gemini nepotvrzen → otevřené 14",
+   "puvod": {
+    "otisk": "a68132175fed",
+    "kde": [
+     "Gemini výměna 110"
+    ],
+    "nejnizsi_shoda": 0.83,
+    "priznaky": [
+     "otázka"
+    ]
+   },
+   "otazka": "zeptal se, jestli to chápe správně, a v téže zprávě potvrdil: „ty jsi řekl jeviště. to dává smysl. pojďme dál“"
+  },
+  "H108": {
+   "typ": "směr",
+   "overeno": "do 2026-12-08 stálo v kostře pod H56 s dodatkem labu „ne ozdoba“",
+   "puvod": {
+    "otisk": "aa5d7337b735",
+    "kde": [
+     "2026-12-02 17:40 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H109": {
+   "typ": "pokyn",
+   "overeno": "upřesňuje H59, který nesl výklad labu před opravou („malý čin, který něco stojí“)",
+   "puvod": {
+    "otisk": "43572dc47f51",
+    "kde": [
+     "2026-12-04 18:07 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H110": {
+   "typ": "pokyn",
+   "overeno": "nosič: scripts/utils/citace_ownera.py a verify_kostra_v4.js; kontrola všech 99 bodů 2026-12-08",
+   "puvod": {
+    "otisk": "fdfdce0808e1",
+    "kde": [
+     "2026-12-03 20:42 session 1eb06694",
+     "2026-12-08 20:24 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.88,
+    "priznaky": []
+   }
+  },
+  "H111": {
+   "typ": "směr",
+   "overeno": "do 2026-12-08 kostra říkala „každé slovo musí nést sílu“",
+   "puvod": {
+    "otisk": "cef02cefb3a7",
+    "kde": [
+     "2026-12-02 21:49 session 19d97179",
+     "2026-12-04 18:16 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H112": {
+   "typ": "směr",
+   "overeno": "zmírňuje H38 („teď stranou“)",
+   "puvod": {
+    "otisk": "ec499baa0147",
+    "kde": [
+     "2026-12-04 20:34 session 19d97179",
+     "2026-12-06 20:08 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.95,
+    "priznaky": []
+   }
+  },
+  "H113": {
+   "typ": "rozhodnutí",
+   "overeno": "upřesňuje H33 a H35 (první testy tady)",
+   "puvod": {
+    "otisk": "a367ef6fba8c",
+    "kde": [
+     "2026-12-01 21:22 session 19d97179",
+     "Gemini výměna 112"
+    ],
+    "nejnizsi_shoda": 0.9,
+    "priznaky": []
+   }
+  },
+  "H114": {
+   "typ": "pokyn",
+   "overeno": "věty pro tři sféry jsou v runa-dne.md oddíl 11; chybí čtyři sféry, islandština a proklik do čtení (BACKLOG)",
+   "puvod": {
+    "otisk": "a31969e6a15e",
+    "kde": [
+     "hlášení z appky"
+    ],
+    "nejnizsi_shoda": 0.33,
+    "priznaky": []
+   }
   }
  }
 }

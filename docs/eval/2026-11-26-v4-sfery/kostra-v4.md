@@ -15,33 +15,35 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
 - **Napřed porozumět, pak zapsat** (H58, H60): nová ownerova věta se nejdřív ověří (proti jádru, novějším bodům a měření), lab ji řekne vlastními
   slovy a teprve pak přepíše řádek tady; doslovné znění jde do historie. Citace ownera v řádku nestačí — když lab neumí říct, co věta znamená
   a proč platí, nezapisuje ji.
+- **Nový ownerův výrok:** (1) `python -X utf8 scripts/utils/citace_ownera.py --ukaz "<text>"` a přečíst celou zprávu i to, na co odpovídal; (2) do historie doslova; (3) `--zapis` zjistí, kde to řekl, jestli to nebyla otázka, pochybnost nebo text Gemini;
+  (4) novější výrok o téže věci přepíše řádek. Co není jasné, se napřed zeptat (H110).
 - Do kostry jde jen rozhodnutí a směr. Otázka, pochybnost a přemýšlení nahlas zůstávají v historii.
 - Hlídá `node scripts/verify_kostra_v4.js` (pre-commit): každý platný bod historie je v kostře zapracovaný (nebo označený jako přebitý či
   jednorázový); platný řádek nestojí na otázce, pochybnosti ani přebitém bodu; žádná dlouhá ownerova citace místo popisu; oddíly 1–7 mají
   strop délky — co se nevejde, patří do dokumentu části.
 
 ## 1. Cíl
-- V4 je **nový způsob výkladu**, ne další verze promptu v2; postava Rúnara zůstává (H1, H11). Lab staví z kusů v2 jen to, co obstojí; nic se
-  nepřebírá jen proto, že to ve v2 je.
-- Člověk začne **runou dne** — jednou větou, která v něm něco nechá, takže chce runu ten den rozebrat v **single** čtení; osobní rovina přijde
-  v Asku. Cílem je, aby se člověk vracel, protože si z appky něco odnese (H11).
-- **Kruh** (H66–H68; rozbor [kruh-rozbor.md](kruh-rozbor.md)): runa dne (destilát jedné sféry, zdarma, bez modelu) → proklik → single
-  **téže sféry**, kde člověk vidí situaci, ze které ranní věta vzešla → **myšlenka ✦** = to, co si odnese → Ask. Spojuje je **princip
-  sféry**: z něj je ranní věta napsaná dopředu i ✦ na konci čtení, která proto vyzní trochu jinak.
-- **Co chceme předat** (H91): nenásilně ukázat, jak se dá dívat na běžné životní zkušenosti — runy v dnešním kabátě. Sdělení je skryté jen tolik, aby se člověk sám zeptal „a jak to mám vidět já?“. Obraz je cesta, jak čtení udělat poutavým a dostat do něj **islandskou přírodu** — ne ozdoba (H56; rozbor P3 v system-obrazu.md).
-- **Všechno se zkouší napřed na Kenazu**; teprve když tam kruh drží, dělají se další runy (H80). Lab zkouší všechno tady, bez volání API; do kódu jde V4 až po schválení jako druhá cesta vedle v2 (H33, H35, H41).
+- V4 je **nový způsob výkladu**, ne další verze promptu v2. Rúnar zůstává; jestli se promění, se uvidí (H1, H11). Z v2 se bere jen to, co obstojí.
+- **Kruh** (H66–H68, H101, H102, H106; kontrola návaznosti [kruh-rozbor.md](kruh-rozbor.md) oddíl 18): **runa dne** zaujme → proklik → **single čtení téže sféry** ukáže situaci, ze které ranní věta vzešla → **myšlenka ✦** je to, co si
+  člověk odnese → **Zrcadlo** ukáže, kde se to děje v životě → **Lucerna** (Ask) odpoví na jeho otázku → **deník a týden** ho přivedou zpátky k další runě dne. Všechno spojuje **sféra**.
+- **Každá část přidá něco nového a jde hlouběji**, žádná neopakuje předchozí (H101). Cílem je, aby se člověk vracel, protože si z appky něco odnese (H11).
+- **Co chceme předat** (H91): runy v dnešním kabátě, které člověka nenásilně vedou k tomu, aby se na běžnou životní zkušenost podíval i jinak. Když se sám zeptá, jak to má vidět, je to chvíle **ukázat mu směry**, kterými se dá dívat. První téma je otevřený cyklus, tedy
+  věc odložená na později; další přibudou. Jestli to funguje, teprve zjišťujeme (H99). Obraz je jen forma, jak čtení udělat zajímavějším a dostat do něj islandskou přírodu (H108).
+- **Zkouší se na Kenazu** (H80). Návrhy a první testy dělá lab tady bez volání API (H35, H41); Kenaz zkouší owner přímo v appce (H113); celé V4 půjde ven až po jeho schválení (H33).
 - **Fakta musí sedět s tím, co člověk zná** — nepravdivý detail (mohyla, kterou za jasna vidíš jinak) čtení shodí; jednotky metrické (H42, H56). Pravda tu znamená jen zkušenost člověka (fyzika, příroda, běžný
   život): obrazy jsou mýtické, islandská příroda je jejich zdroj, ne místo, které obraz tvrdí — předpisy, povolení ani vlastnictví se neřeší (H63).
 
 ## 2. Tok pro člověka
 | část | co platí a proč | stav |
 |---|---|---|
-| runa dne | **destilát jedné sféry, ne obraz** — stejný druh věty jako myšlenka ✦: postřeh nebo otázka z **napětí sféry**, za kterou si člověk najde víc možností, dobrých i těžkých. Z hmoty v ní zůstane jen stopa; situaci ukáže až čtení (H66, H67, H77). 10–16 slov, třetí osoba, z knihovny bez modelu, člověku se neopakuje — psaná dopředu, aby ji šlo ověřit a islandsky napsat (H7, H67); nese, ze které sféry je, a vede do single téže sféry (H11, H68) | ✅ směr; tři věty pro Kenaz owner pochválil ([runa-dne.md](runa-dne.md) oddíl 11) |
-| single | emoce (volitelná) → tah → volba **sféry** (nebo nechá Rúnara) → obraz sféry → čtení → ✦ → Ask → uložit. Sféru volí člověk, obraz pod ní Rúnar (H13). **Z runy dne** se volba přeskočí: otevře se hned čtení její sféry, i když ji člověk už četl (H68) | 🔶 tok; sféra ≠ obraz ✅; vstup z runy dne ✅ |
+| runa dne | **destilát jedné sféry, ne obraz** — stejný druh věty jako myšlenka ✦: postřeh nebo otázka z **napětí sféry**, za kterou si člověk najde víc možností, dobrých i těžkých; situaci ukáže až čtení (H66, H67, H77). Úkol: zaujmout, zůstat v hlavě přes den a vzbudit chuť na čtení (H11). 10–16 slov, pro začátek třetí osoba, z knihovny bez volání modelu, a proto zdarma; člověku se neopakuje (H7, H67); vede do single téže sféry (H68) | ✅ směr; Kenaz: dvě věty owner pochválil, třetí (oheň) s opraveným čtením ([runa-dne.md](runa-dne.md) oddíl 11); v appce běží starší texty, Kenaz se má nasadit (H114) |
+| single | emoce (volitelná) → tah → volba **sféry**, nebo žádné, nebo nechá Rúnara → obraz sféry → čtení → ✦ → Zrcadlo, Lucerna → uložit. Sféru volí člověk, obraz pod ní Rúnar (H13). **Z runy dne** se volba přeskočí: otevře se hned čtení její sféry, i když ji člověk už četl (H68). Jiné vstupy než emoce před čtením nebudou (H103); výběr „co hledáš“ měl jít do Asku (H19), jestli ještě bude, je otevřené (48) | 🔶 tok; sféra ≠ obraz ✅; vstup z runy dne ✅ |
 | volba sféry | jedna sféra na čtení, příště jiná; jméno sféry má zaujmout, aby člověk chtěl zkusit i další; u runy je vidět, co už otevřel (H10, H12); podobu jména ve výběru rozhodne test T8 (H37) | ✅ směr |
-| Ask | Standard 1, Premium 2 Asky na čtení (H10); otázka „co hledáš“ patří do Asku, ne do čtení (H19); otázky k sebepoznání se zkusí třemi cestami a vybere se podle testu (H16). Ask zůstává, jak je: člověk se zeptá a Rúnar odpoví (H95, H99) | ✅ |
-| spready | až bude hotové single (H6, H26) | ✅ odloženo |
-| Kolekce run | sféry jako hlubší vrstva u runy — napřed ukázka, pak rozhodnutí (H9) | ✅ směr |
+| Zrcadlo | po čtení ho člověk symbolicky otočí a vybere si **část života**; uvidí **lidskou situaci**, ve které se princip sféry děje. Bez obrazu, bez rady a bez tvrzení, co člověk dělá; krátké, nevyčerpá všechno a položí základ pro otázku (H101, H107). Standard jedno, Premium dvě; je napsané, proč ne všechna: méně je více. Napřed psaná dopředu, bez modelu. Vzor, ukázka, co je jen od Gemini: [zrcadlo-lucerna.md](zrcadlo-lucerna.md) | ✅ směr; nic není v appce |
+| Lucerna (Ask) | **dnešní Ask v novém kabátu**: člověk se zeptá, Rúnar odpoví; nová je nápověda otázek (H102, H99). Otázka je na člověku, nabídka nesmí předpokládat potíž. Standard 1, Premium 2 (H10). Čtení neříká všechno: na zbytek se člověk zeptá, a kdo Ask nemá, počká na další čtení (H95). Otázky k sebepoznání se zkusí třemi cestami (H16) | ✅ směr; místo na obrazovce otevřené (48) |
+| návrat | člověk vidí **celý týden** a runu každého dne; k runě dne si píše poznámku a z odpovědi v Asku si jedním ťuknutím uloží větu. Souhrn týdne má být placený a člověk na něj má být zvědavý (H106) | ✅ směr; deník runy dne v appce je, týden ne; placený × zdarma potvrdit (50) |
+| spready | zatím běží na v2; V4 pro ně, až bude hotové single (H6, H26) | ✅ odloženo |
+| Kolekce run | karta sféry jako hlubší vrstva u runy; napřed ukázka, pak rozhodnutí (H9, H100) | ✅ směr |
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -49,40 +51,37 @@ zdrojů** jsou jen původ — co přesně owner řekl a kdy; číst se nemusí. 
 | 4J1 | zrcadlo, ne orákulum: nic nepředpovídá |
 | 4J2 | žádné tvrzení o člověku (co cítí, ví, prožívá); výrok o tom, co dělá runa (*„the runes remind…“*), tvrzení o člověku není a smí (D 2026-12-05 (10) T2) |
 | 4J3 | žádný pokyn, co má člověk v životě udělat; podmíněné pozorování (*„když X, stane se Y“*) a pozvání podívat se smí (T5) |
-| 4J4 | každý text nese hmotný obraz runy — i odpověď v Asku |
+| 4J4 | čtení stojí na hmotném obrazu runy. **Runa dne, ✦ a Zrcadlo obraz nemají** (H77, H104, H101); u odpovědi v Asku to rozhodnuté není (42) |
 | 4J5 | těžká runa (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) bez útěchy — zjemnění, slibu, falešné naděje; co zůstane a „není to konec“ z ownerova popisu runy smí (T3). Zkouška: dává věta ztrátě smysl nebo slibuje lepší konec? Ano → útěcha |
 | 4J6 | Rúnarův hlas: věcný, klidný, bez klišé |
 | 4J7 | islandština psaná islandsky a ověřená nástroji (Greynir, korpus) |
-| 4J8 | definice runy chybou není — kde a jak ji použít, se určí u každého místa čtení zvlášť (T4, směr). Dnes: věta 2 obraz překládá na lidský princip, slovníková definice stojí pod čtením (oddíl 5) |
+| 4J8 | definice runy chybou není — kde a jak ji použít, se určí u každého místa čtení zvlášť (T4, směr). Dnes: věta 2 obraz překládá na lidský princip, slovníková definice má mít místo mimo čtyři věty (oddíl 5), zatím není udělaná |
 | 4J9 | žádný terapeutický slovník |
 | 4J10 | nikdy všechno naráz: co člověk neotevřel, zůstává vidět jako možnost |
 | 4J11 | **pointa ano, verdikt o životě ne** (T9, D 2026-12-05 (12)): pointa sváže, co se v obraze stalo viditelným; verdikt rozhodne, co v životě čtenáře je, bude nebo co musí udělat. Zkouška: dá se věta říct, aniž víme cokoli o čtenářově životě? Ano → pointa |
-Zábrany modelu z v2 zůstávají (NO COLD READING, slova se známým účinkem S01–S15 v `docs/kostra/KOSTRA.md`), protože hlídají totéž jádro (H18).
+Z v2 zůstává zákaz tvrdit něco o čtenáři (NO COLD READING). Ostatní zákazy a podezřelá slova (S01–S15 v `docs/kostra/KOSTRA.md`) platí, dokud je neprověříme (42); vada se řeší napřed vstupem, ne zákazem (H18, H74).
 Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech textech a popření, které utěšuje těžkou runu (H74, 4J5).
 
 ## 4. Obsah runy: vrstvy, sféry, obrazy — celý systém v [system-obrazu.md](system-obrazu.md)
-- **Jak tomu lab rozumí** (H50, H56, H57): runa má několik **sil** (vrstev) — každá znamená něco v lidském životě a dá se ukázat víc fyzickými
-  podobami. **Sféra** je jeden děj mezi těmi silami (u Hagalazu: síla zvenčí během chvíle změní, na co se člověk spoléhal) — proto má runa víc
-  sfér a každá ukazuje jinou stránku. **Obraz** postaví ten děj na místo, které člověk zná, a každé slovo v něm nese některou sílu. Pořadí je
-  sféra → co v ní má nastat → slova pro síly → obraz; jde to i obráceně, ale na konci musí jít ke každému slovu říct, kterou sílu nese. Obraz
-  tak ukazuje děj mezi silami, ne jen stav (H55).
+- **Jak tomu lab rozumí** (H56, H57): runa má několik **sil** (vrstev) — každá znamená něco v lidském životě a dá se ukázat víc fyzickými podobami. **Sféra** je jeden děj mezi těmi silami (u Hagalazu: síla zvenčí během chvíle změní, na co
+  se člověk spoléhal) — proto má runa víc sfér a každá ukazuje jinou stránku. **Obraz** postaví ten děj na místo, které člověk zná, a má mít dynamiku mezi silami; nemusí to být činnost, čtenář může být pozorovatel (H55, H92).
+- **Podtext** (H100, H111): co je v obraze, má něco představovat z lidské situace (prasklina v oblíbeném hrnku není závada na nádobí). Každé slovo umíme vysvětlit a má si místo zasloužit, ne však za každou cenu (atmosféra smí); ověří se testem.
   Data: [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json), [knihovna/obrazy-navrh.json](knihovna/obrazy-navrh.json); hlídá
   `scripts/verify_obrazy_navrh.js`.
 - **Zdroj významu runy:** ownerovy popisy run (`RUNAR_POPISY_RUN.md`) jsou výchozí zdroj, ne jediný — síly a sféry z nich berou citace,
   ale lidských situací je víc a další zdroje (klíčová slova v2, mytologie, cesty run, moderní významy) se proti nim ověří (H61).
 - **Sféry:** runa jich má tolik, kolik jí význam dovolí (H3); sféra je směr, kterým se na runu dá podívat, a má člověka zaujmout (H12);
   záměna s jinou runou není vada, protože člověk ví, jakou runu táhl (H32, D 2026-11-28 (1)); Kenaz bez sféry nemoci (H8).
-- **Dva druhy ownerových vzorů** (H58, H59): **vzor citu** (kluk posune poslední sušenku sestře — malý čin, který něco stojí; člověk tu
-  chvíli zná ze svého života a něco v něm pohne) říká, jakou váhu má obraz mít; **vzory prostředí** (chůze po pláži, výšlap, cesta lesem,
-  oheň v krbu) jsou místa, která zná skoro každý a ve kterých se člověk snadno cítí být — samy o runě nic neříkají. Obraz pro sféru vznikne,
-  až se do takového prostředí dostanou síly runy a mezi nimi se odehraje děj sféry s citovou vahou jako u sušenky. Pochválené obrazy:
-  [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json). **Lidská situace (archetyp situace) není obraz** (H75, H79, H82; katalog [knihovna/lidske-situace.md](knihovna/lidske-situace.md)): jak lidé reagují (dva mlčky na lavičce, každý čeká na druhého) se neskládá z vrstev a větu 1 nenahradí; v jiné podobě může najít místo ve čtení (🔶 věty 2 a 3, přes `situace` sféry). Má v sobě víc možností, dobrých i těžkých. Runy popisujeme dnešním životem: příroda islandská, situace dnešní, bez techniky (D 2026-12-02 (5)).
+- **Dva druhy ownerových vzorů** (H58, H59): **vzor citu** — malé dítě dá poslední sušenku, kterou má samo rádo; je to gesto, chce se podělit (H109). Je to měřítko, ne podmínka každého obrazu ani předloha ke kopírování. **Vzory prostředí** (chůze po
+  pláži, výšlap, cesta lesem, oheň v krbu) jsou místa, která zná skoro každý; samy o runě nic neříkají. Pochválené obrazy: [knihovna/pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json).
+- **Lidská situace (archetyp situace) není obraz** (H75, H79, H82; katalog [knihovna/lidske-situace.md](knihovna/lidske-situace.md)): jak lidé reagují se neskládá z vrstev a větu 1 nenahradí. Její místo je **Zrcadlo** (H101), dál Ask a karta sféry (H100); ve větách 2 a 3 jen
+  jako podklad (návrh labu). Má v sobě víc možností, dobrých i těžkých. Runy popisujeme dnešním životem: příroda islandská, situace dnešní, bez techniky (D 2026-12-02 (5)).
 - **Obraz** je jednotka knihovny pod sférou: Rúnar vybírá ten, který člověk ještě nečetl, model ho jen upraví (H17); když člověk přečte všechny
-  obrazy sféry, jede se znovu od začátku (H62). Týž začátek obrazu smí mít i jiná runa: věty 2–4 pak ukážou týž děj odjinud (H96). Začít se dá se 2–3 sférami a přidávat (H95). Obrazy knihovny se skoro všechny předělají podle systému (H49).
-- **Obraz:** nový, a sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
+  obrazy sféry, jede se znovu od začátku (H62). Týž začátek obrazu smí mít i jiná runa: věty 2–4 pak ukážou týž děj odjinud (H96). Začít se dá se 2–3 sférami a přidávat (H95). Dobré starší obrazy zůstanou, většina se opraví podle systému, další vzniknou nově (H24, H49).
+- **Obraz:** sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože
   ověřit (i islandsky) jde jen hotový text (H14, H23); člověk se v něm má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější
-  obrazy na sféru jako základ (H51); hmota z **pěti domén** — Land (krajina), Craft (řemeslo), Hearth (dům a oheň), Wayfaring (cesta), Body (tělo) — ne jen Land a Craft; moderní technika zatím ne (D 2026-12-02 (5)); roční období stranou (H38), **svátek** smí: jen týden před ním a po něm a každému nejvýš jednou za rok (H98); žádný údaj, jak dlouho to trvá — model ho vezme jako téma (H76);
-  počet jen tehdy, když nese runu, a fyzika musí sedět (H92, [system-obrazu.md](system-obrazu.md) oddíl 9); **nejvýš 16 slov**, kolem 10 orientačně — delší je příběh, který model převypráví; kratší projde, když splní kritéria tvorby (D 2026-12-05 (12), (13)).
+  obrazy se sférami jako základ (H51; „na sféru“ je výklad labu); hmota z **pěti domén** — Land (krajina), Craft (řemeslo), Hearth (dům a oheň), Wayfaring (cesta), Body (tělo) — ne jen Land a Craft; moderní technika zatím ne (D 2026-12-02 (5)); roční období zatím neřešíme plošně, kde ho runa potřebuje (Isa, zimní věta Wunja), smí být (H38, H112); **svátek** smí: jen týden před ním a po něm a každému nejvýš jednou za rok (H98); žádný údaj, jak dlouho to trvá — model ho vezme jako téma (H76);
+  počtu se vyhnout, když není potřeba, a fyzika musí sedět (H92, [system-obrazu.md](system-obrazu.md) oddíl 9); **nejvýš 16 slov**, kolem 10 orientačně — delší je příběh, který model převypráví; kratší projde, když splní kritéria tvorby (D 2026-12-05 (12), (13)).
 - **Co model s obrazem udělá:** obraz vždy dá do věty 1, často doslova, a přidá 5–7 vlastních slov (okolí, detail, co chce úhel); když
   obraz nemá, na co úhel nebo věta 3 ukáže, model to vymyslí. Proto se u každého obrazu napřed zapíše odhad (system-obrazu.md oddíl 8, H64).
 - **Souboj sil — hypotéza, ověřuje se u každé sféry** (H71): sféra = dvě síly táhnou proti sobě. Co to znamená pro čtení: když obraz
@@ -90,7 +89,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
   v kruhu (zrnko: *size → small → large*). **Ověřeno 2026-12-05** na 13 sférách: tah proti (stín) má každá, přímo v obraze jde souboj
   ukázat jen u 3; u 4 jedna síla vyhraje vždy, protože to je runa, u 6 je sféra stav nebo odhalení a tah žije až ve větě 3 (rozbor
   [kruh-rozbor.md](kruh-rozbor.md) oddíl 14). Každá sféra nese zápis `souboj` v `knihovna/sfery-vrstvy.json`; nová bez něj neprojde strojem.
-- **Známky u zdroje:** každý obraz má známku přímo v datech, jen owner dává A — aby se hodnocení neztratilo v chatu (H39;
+- **Známky u zdroje:** každý vstup, nejen obraz, má známku přímo v datech, aby se hodnocení neztratilo v chatu (H39); známku A dává jen owner (pravidlo labu;
   [knihovna/README.md](knihovna/README.md)).
 
 | runa | vrstvy a sféry | obrazy | stav |
@@ -105,14 +104,14 @@ Owner 2026-12-03 přijal opravu od Gemini jako platnou (H57); dramaturgie pochá
 Obraz dodáváme my, věty 2–4 píše model ze vstupů (H14, H23).
 | věta | co dělá | stav |
 |---|---|---|
-| 1 vstupní brána | hotový obraz z knihovny se všemi silami sféry; model ho smí jen upravit; úhel otevření se zkusí bez něj (H29). Kde to sféra unese, začne obraz **ve chvíli, kdy ještě není rozhodnuto**, a pokračování dostane až věta 3 (H87) | ✅ |
+| 1 vstupní brána | hotový obraz z knihovny se všemi silami sféry; model ho smí jen upravit. Kde to sféra unese, začne obraz **ve chvíli, kdy ještě není rozhodnuto**, a pokračování dostane až věta 3 (H87). **Úhel** smí měnit, odkud se na obraz díváme, ale musí držet jeho podstatu (H105); zkoušelo se i bez něj (H29), Kenaz s plánem vět ho dnes nemá | ✅; úhel 🔶 zkouší se |
 | 2 vnitřní kompas | přeloží síly z věty 1 na obecný lidský princip, ve třetí osobě — čtenář pochopí, na co se v obrazu dívá, bez slovníkové definice runy (H57) | ✅ směr; test zatím ne |
-| definice runy | slovníková definice runy jako samostatná věta pod čtením, podobně jako myšlenka ✦ — owner ji chce mít, ale mimo čtyři věty (H58) | ✅ směr; podoba a místo v UI zatím ne |
-| 3 třecí bod | zapojí další sílu obrazu (vedlejší účinek, přílišná síla, špatná chvíle) a ukáže, kde v lidském jednání vzniká chyba nebo slepé místo; kulisy věty 1 neopakuje. U obrazu s otevřeným začátkem dostane **pokračování z losu**: jednou vyhraje jedna síla, podruhé druhá, a je vidět, **co to někoho stojí** (kdo jde pro dřevo, přijde o své místo u ohně) (H87). Žádné pokračování není to správné: každé něco dá a něco vezme (🔶 lab). Vzor všech vět a proč: [kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 6 (H88) | 🔶 ukázky owner pochválil; Kenaz B a G k testu v appce od v5.45 |
-| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami — ptá se na **místo zlomu**, ne znovu na to, co řekla věta 2, a nejde odbýt „no někdo z nich“ (H90); jen tady smí působit emoce (oddíl 6). **Hypotéza k testu (H69):** stejný obraz má příště skončit jiným závěrem, aby se napříč čteními ukázaly různé způsoby, jak runu číst (4J10). V systému to znamená ke každé sféře **sadu napětí** pro větu 4 a los jednoho na čtení. Základ je aspoň jedno napětí na sféru (Kenaz A–H ho má), pak se přidávají další (H72). Kolik se závěry opravdu liší, ukáže test. Ask zůstává produkční; „vede do Asku“ je verze Gemini k testu (H65) | 🔶 neověřeno — ukáže test |
-| myšlenka ✦ | věta pod čtením, kterou si člověk odnese; owner jí dává největší váhu (H66). **Co to znamená v systému:** každá sféra dostane zapsaný **princip** — jak se na věc dívat o krok dál, než ukazuje děj obrazu (u zrnka v botě: dívat se o krok dopředu, ne jen na bolest pod patou). Z principu se dopředu píše runa dne a model z něj skládá ✦; ✦ proto nesmí shrnout obraz ani zopakovat větu 4 — je to jeho **hlubší verze**, ne převyprávění (H78); přidá směr, který v obraze není. Tvar: otázka nebo postřeh do 12 slov, bez příkazu (4J3); **nekončí obrácením na čtenáře** („…including you“) — závěr si udělá sám (H93). Zdroj je princip sféry, ne Kolekce. Dnes model bere zdroj ✦ z odstavce runy v Kolekci nebo z myšlenky sféry, z obrazu nikdy (`_thoughtLine`) | ✅ směr; principy sfér zapsané nejsou, test ne |
-| každá věta | **Klec slovníku** (H89): věci z obrazu (oheň, dřevo, bota) patří jen do vět 1 a 3; zdroj věty 2, napětí a ✦ mluví o člověku. Model vysloví slova, která dostane, a pak se runa točí v jednom slovníku — slova mu proto nedáváme, místo abychom je zakazovali. každá věta dostane vlastní vstup, který ji mírně pozmění — aby dvě čtení téže runy nezněla stejně (H20) | ✅ směr |
-| osoba | čtení ve třetí osobě bez „you“, aby neříkalo nic o čtenáři (H27); „you“ jako pozorovatel se zkusí až po T4 (H46) | ✅ zkouší se |
+| definice runy | samostatná věta mimo čtyři věty, první varianta je pod čtením jako ✦, a patří i do Asku (H58); kde a jak ji nakonec použít, owner neví (4J8) | ✅ že má být; místo otevřené |
+| 3 třecí bod | zapojí další sílu obrazu (vedlejší účinek, přílišná síla, špatná chvíle) a ukáže, kde v lidském jednání vzniká chyba nebo slepé místo; kulisy věty 1 neopakuje. U obrazu s otevřeným začátkem dostane **pokračování z losu**: jednou vyhraje jedna síla, podruhé druhá (H87). Cena může být vidět (kdo jde pro dřevo, přijde o místo u ohně), podmínkou není: smí to být i něco, co nic nestojí a ostatním udělá radost. Žádné pokračování není to správné (🔶 lab). Vzor všech vět a proč: [kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 6 (H88) | 🔶 ukázky owner pochválil; Kenaz B a G k testu v appce od v5.45 |
+| 4 závěrečný hrot | otevřená, neosobní otázka postavená na napětí mezi silami (H57). Nesmí opakovat ✦ (H104). Že se má ptát na místo zlomu, je návrh Gemini; owner neví, jak přesně má znít (H90). **Jestli má zůstat u obrazu, nebo mluvit o člověku, je otevřené (47)**; jen tady smí působit emoce (oddíl 6). **Hypotéza k testu (H69):** stejný obraz má příště skončit jiným závěrem, aby se napříč čteními ukázaly různé způsoby, jak runu číst (4J10). V systému to znamená ke každé sféře **sadu napětí** pro větu 4 a los jednoho na čtení. Základ je aspoň jedno napětí na sféru (Kenaz A–H ho má), pak se přidávají další (H72). Kolik se závěry opravdu liší, ukáže test. Že věta 4 vede do Asku, je verze Gemini k testu (H65) | 🔶 neověřeno — ukáže test |
+| myšlenka ✦ | věta pod čtením, kterou si člověk odnese; owner jí dává největší váhu (H66). **Co to znamená v systému:** každá sféra dostane zapsaný **princip** — jak se na věc dívat o krok dál, než ukazuje děj obrazu (u zrnka v botě: dívat se o krok dopředu, ne jen na bolest pod patou). Z principu se dopředu píše runa dne a model z něj skládá ✦; ✦ proto nesmí shrnout obraz ani zopakovat větu 4 — je to jeho **hlubší význam bez obrazu** (H78, H104), žádné věci ze scény; přidá směr, který v obraze není. Tvar: otázka nebo postřeh do 12 slov, bez příkazu (4J3); bez přilepeného dovětku na čtenáře („…including you“), závěr si udělá sám (H93). Zdroj je princip sféry, ne Kolekce. Dnes model bere zdroj ✦ z odstavce runy v Kolekci nebo z myšlenky sféry, z obrazu nikdy (`_thoughtLine`) | ✅ směr; principy sfér zapsané nejsou, test ne |
+| každá věta | **Klec slovníku** (H89): u Kenazu se všechno točilo kolem slov ohně a to nás omezuje; jde to říct i jinak. Jak z ní ven, navrhl lab a owner to nepotvrdil: věci z obrazu jen do vět 1 a 3, ostatní zdroje mluví o člověku; slova modelu nedáváme, místo abychom je zakazovali. Každá věta dostane vlastní vstup, který ji mírně pozmění, aby dvě čtení téže runy nezněla stejně (H20) | problém ✅, řešení 🔶 běží u Kenazu |
+| osoba | **není rozhodnutá**: zkusí se bez „you“ (H27) a s „you“ jako pozorovatelem (H46); owner neví, co se bude víc líbit. Roli čtenáře (v ději, pozorovatel, jen čtenář) určuje obraz. Čtení Kenazu v appce dnes „you“ mají | 🔶 zkouší se (24) |
 Testy T2–T4b měřily starší podobu vět; jejich data platí jako údaj o modelu, ne jako rozhodnutí o dramaturgii. Z v2 víme, že model bere
 vstup doslova — obraz v knihovně musí být napsaný tak, jak má zaznít, a slovo emoce mu nedáváme, jinak ho vysloví (S08, S12; H21).
 
@@ -121,11 +120,11 @@ vstup doslova — obraz v knihovně musí být napsaný tak, jak má zaznít, a 
   něco o člověku (4J2, 4J7). Emoce smí působit jen ve **větě 4** (tvar konce, směr pohledu) nebo v **jedné větě mimo čtení**, když ji člověk
   zvolí (H57). Owner schválil vzor takové věty: obraz z obrazu runy (mokré dřevo místo suchého polena — potřebuje čas, než začne hřát),
   podaný jako možnost „někdy…“, bez tvrzení o čtenáři ([../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md](../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md)).
-- Emoce je vstup, který člověk může zvolit před tahem (H5); jak ji použít, se staví proti tomu, co z v2 víme o modelu a co v2 s emocí
+- Emoce je **jediný vstup před čtením** a nahradí dnešní výběr hledání a času (H103, H5); owner se klonil i k emoci po čtení, rozhodne test (H22); jak ji použít, se staví proti tomu, co z v2 víme o modelu a co v2 s emocí
   dělala, ne od nuly (H25).
 - **Emoce a konec čtení — později** (H73): emoce může tvarovat větu 4 nebo myšlenku ✦ (která stránka sféry, jak ostrý konec). Zkusí se až
   potom, co bude hotové a změřené čtení bez emocí.
-- Modelu se emoce nepojmenuje (H21); řádek tónu v zadání nic nezměnil, proto pryč (H47, měřeno v T4); seznam emocí je zatím náčrt (H15).
+- Modelu se emoce nepojmenuje (H21); řádek tónu v zadání nic nezměnil, proto pryč (H47, měřeno v T4); **nejvýš pět stavů, i dobré** (H103, H15); jména schválená nejsou.
 
 ## 7. Měření a testy
 | test | otázka | výsledek |
@@ -146,21 +145,23 @@ Když owner odpoví, lab odpověď ověří, řekne vlastními slovy, přepíše
 od 2026-12-05 to hlavní, co si člověk odnese — oddíl 5, H66), 15 (runa dne = destilát sféry — oddíl 2, H67). Uzavřeno 2026-12-07: 44 (sváteční obrazy — ano, oddíl 4, H98). Uzavřeno 2026-12-06: 43 (tichý předpoklad jako pole sféry — nezavádí se, práci dělá napětí sféry; rozbor je v archivu).
 | # | otevřené | odkud |
 |---|---|---|
-| 2 | patří „Lonely“ mezi emoce? | lab 2026-11-27 |
-| 3 | seznam emocí — schválit, změnit? | H15 |
+| 2, 3 | **jména stavů mysli** — nejvýš pět, i dobré (H103); návrh Gemini Tah, Klid, Napětí, Mlha, Tíha owner nepotvrdil | [zrcadlo-lucerna.md](zrcadlo-lucerna.md) oddíl 3 |
 | 4, 5 | třídění podkladů V4 do `docs/v4/` a šablona pro vstupy zvenku | konzultace/sfery-2026-11-27-rozbor.md |
 | 8 | obecná osoba (*someone who…*) proti postavě ve větě 3 | pokracovani-obrazu.md |
 | 11, 12 | čas („pro kdy“) a jméno člověka ve V4 | v2-v4-rozbor.md |
 | 13 | co smí model změnit v hotovém islandském obraze a jak se to ověří | oddíl 5 |
-| 14 | oblast života ve V4 — čipy v Asku? | H19 |
+| 14 | **části života v Zrcadle** — míň než dnešních osm (H107); návrh pěti od Gemini owner nepotvrdil | [zrcadlo-lucerna.md](zrcadlo-lucerna.md) oddíl 3 |
 | 15b | kdo navrhne sféry 25 run? | historie 4R8 |
 | 16 | otázky k sebepoznání — pořadí testů tří cest | H16 |
 | 17 | volné čtení bez sféry | plan-testu.md T7 |
-| 24 | „you“ jako pozorovatel — po T4 | H46 |
+| 24 | osoba čtení: bez „you“, nebo s „you“ jako pozorovatelem; T4 už proběhl, srovnání chybí | H27, H46 |
 | 28 | slepé řazení T4 ownerem (list k dispozici) | t4/slepe-razeni.md |
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | oddíl 4 |
 | 40 | **Ask ve V4:** co dát modelu, aby přidal, co čtení neřeklo — dnes 32 ze 46 vět odpovědi opakuje čtení (měření CODE-tune, jeden soudce, n 12); v produkci se nemění. Nápad k testu: Ask sáhne po tom, co čtení neukázalo — druhé pokračování obrazu nebo druhá strana lidské situace (Gemini 2026-12-06, lab) | D 2026-12-05 (7), BACKLOG 9ae64c17 |
-| 45 | **Poznámka u čtení:** má mít čtení v deníku stejné pole jako runa dne (co v člověku zůstalo)? | [kruh-rozbor.md](kruh-rozbor.md) oddíl 17 |
+| 45 | **Poznámka u čtení:** má mít čtení v deníku stejné pole jako runa dne? Uložit jednu větu z odpovědi v Asku owner chválil (H106), poznámku u čtení zatím neřešil | [kruh-rozbor.md](kruh-rozbor.md) oddíl 17 |
+| 47 | **Věta 4: u obrazu, nebo o člověku?** Owner 2026-12-08: pokud věta 4 zůstává u obrazu, je ✦ bez něj. Dnes větě 4 u Kenazu slova obrazu nedáváme | H104, H89 |
+| 48 | **Lucerna:** kde na obrazovce bude (i pod Zrcadlem?) a jak dlouhá má být odpověď — owner u dvoukrokové verze řekl dvě věty a kolem 20 slov, dnešní Ask smí 90; a jestli v ní zůstane „co hledáš“ | H102, H19 |
+| 50 | **Souhrn týdne:** 2026-11-19 zdarma, později ke Gemini placený — platí novější? | H106, BACKLOG „Souhrn týdne“ |
 | 41 | **Měřítka 4M1–4M6 dnes nespouští žádný stroj** — jen tabulka v historii (4M7 má od 2026-12-06 bránu v `verify_obrazy_navrh.js`). Podle D 2026-12-05 (9) buď brána, nebo pryč: 4M5 opisování mezi variantami a 4M6 islandština jako brána při commitu knihovny, soudci 4M1–4M4 při změně varianty | CODE-tune 2026-12-05, D 2026-12-05 (9) |
 | 42 | **Audit zákazů** (Runar-read): owner rozhodl T2, T3, T5, T9 (jádro 4J2, 4J3, 4J5, 4J11) a T4 jako směr (4J8); zbývá: 4J4, 4J9 a 4M stojí na Gemini, neměřeno; „oblíbená slova do obrazu nepsat“ (system-obrazu 8.4) neměřené; jádro a měřítka nemají v rejstříku typ a původ; T11 — projít všechny slovní zákazy, jestli vadu neřeší vstup | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
 
@@ -182,7 +183,9 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 
 | část | kde | co v tom je | stav |
 |---|---|---|---|
-| kruh | [kruh-rozbor.md](kruh-rozbor.md) | ownerovy zprávy O1–O9 proti kostře, souboj sil, „o krok dál“ | ✅ |
+| kruh | [kruh-rozbor.md](kruh-rozbor.md) | ownerovy zprávy O1–O9 proti kostře, souboj sil, „o krok dál“, **kontrola celého kruhu (oddíl 18)** | ✅ |
+| Zrcadlo a Lucerna | [zrcadlo-lucerna.md](zrcadlo-lucerna.md) | úkol, vzor, co řekl owner a co jen Gemini, ukázka na S2 | ✅ směr |
+| deník a týden | [souhrn týdne](../2026-11-19-souhrn-tydne/README.md) · BACKLOG „Deník runy dne“, „Souhrn týdne“ | první ukázky souhrnu, co z deníku už běží | 📦 |
 | Kenaz rozebraný | [kenaz-rozbor.md](../2026-12-01-kenaz-sfery/kenaz-rozbor.md) · [kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) · [kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) · [kenaz-obrazy-ze-skladacky.md](../2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md) | jádra, vrstvy, stíny a metoda · sféry a otázky · **zdroje vět, napětí každé sféry, vzor co od které věty chceme** · obrazy | ✅ zkušební runa |
 | Kenaz v produkci | [README.md](../2026-12-01-kenaz-sfery/README.md) · [obrazy-navrh.json](../2026-12-01-kenaz-sfery/obrazy-navrh.json) · [sfery-data.json](../2026-12-01-kenaz-sfery/sfery-data.json) | test P22, obrazy a řízení sfér S1–S3 | ✅ |
 | runa dne | [runa-dne.md](runa-dne.md) (oddíl 11 = platný směr) | věty z napětí sféry pro Kenaz; starší návrhy | ✅ |
@@ -204,7 +207,7 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 | výklady | [výklady a ✦](../2026-12-06-vyklady-myslenka/README.md) | závěry a ✦ výkladů ve v2 | 📦 až po single |
 | rozhovory s Gemini a GPT | [konzultace/README.md](konzultace/README.md) | rejstřík: téma a kde je zpracované | ✅ |
 | zrušené a překonané | `docs/archive/v4/` | tichý předpoklad · runa dne oddíly 2–9 · 25 vět runy dne · text pro GPT a Gemini z 2026-11-27 | ❌ nebrat |
-| původ pravidel | [kostra-v4-historie.md](kostra-v4-historie.md) · [kostra-v4-zdroje.json](kostra-v4-zdroje.json) · [README.md](README.md) | ownerova slova doslova, typ a ověření · vstup do složky | ✅ |
+| původ pravidel | [kostra-v4-historie.md](kostra-v4-historie.md) · [kostra-v4-zdroje.json](kostra-v4-zdroje.json) · [owner-slova-gemini.json](konzultace/owner-slova-gemini.json) · [README.md](README.md) | ownerova slova doslova, typ a ověření · vstup do složky | ✅ |
 
 **❓ Nezařazené — projít, až se dělá ta část** (nic se nemaže):
 | co | proč visí | kdy projít |
