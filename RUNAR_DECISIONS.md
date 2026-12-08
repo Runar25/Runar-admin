@@ -14708,3 +14708,12 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Staženo:** návrh labu nechat větu 4 u obrazu — vycházel z vět Gemini, které byly samy chybné.
 - **Nosič:** žádný — Zrcadlo ani Lucerna v kódu nejsou; až se budou stavět, kontrola zadání ověří, že pod Zrcadlem model nedostane text čtení ani obraz
 - Affected doc(s): kostra V4 (H119), `zrcadlo-lucerna.md`, `kruh-rozbor.md` oddíl 18, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (6) — Kenaz má tři sféry se srozumitelnými jmény; další se přidávají postupně
+
+- **Rozhodl:** owner 2026-12-08 (rozhodnutí): *„8? to je trochu hodně. jak to má pak uživatel poznat, na co kliknout“*, *„teď je méně více. pak můžeme postupně přidávat nebo obměňovat“*, ke třem sférám *„1. souhlas“*, ke jménům
+  *„srozumitelná. pořád se to testuje“*.
+- **Proč:** osm vzniklo sečtením dvou sad (1. a 4. 12.) bez výběru; původní návrh s Gemini měl tři. Rozbor: `docs/eval/2026-12-08-sfery-kontrola/README.md`.
+- **Co:** What the Light Shows · Taking Shape · Keeping the Flame. Ostatní dosavadní sféry jsou napětí a obrazy pod nimi, žádný pochválený obraz se neruší. Mění 2026-12-07 (2) v počtu sfér. V appce zatím štítky S1–S7.
+- **Nosič:** scripts/verify_kostra_v4.js (H120 zapracovaný v kostře)
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md` — v témže commitu.
