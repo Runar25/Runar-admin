@@ -21,7 +21,8 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 | 107 | Dechové cvičení, chvilka k zamyšlení — *„přeháním … zkouším vytvářet hypotézy“* | nápad |
 | 112 | Platí, že chceme člověka nenásilně navést k pohledu, který přehlédl | potvrzení H91 |
 | 121 | Lucerna nejvýš 2 věty, kolem 20 slov, má fungovat jako myšlenka | směr, řečeno k dvoukrokové verzi od Gemini |
-| **2026-12-08 21:49** (session) | **Pět částí života i pět nálad ok. Lucerna zatím stejná jako Ask, přístupná i ze Zrcadla;** dál se řeší, až bude hotové to předtím. Jméno jeviště se mu líbí | **platí, je nejnovější** |
+| **2026-12-08 večer** (session, H119) | **Ask se bude jmenovat Lucerna. Pod Zrcadlem žádný obraz. Na co se dá zeptat, nabízíme my.** Myšlenka se podle nálady nemění | **platí, je nejnovější** |
+| 2026-12-08 21:49 (session) | **Pět částí života i pět nálad ok. Lucerna zatím stejná jako Ask, přístupná i ze Zrcadla;** dál se řeší, až bude hotové to předtím. Jméno jeviště se mu líbí | rozhodnutí |
 | 2026-12-08 20:24 (session) | **Lucerna zatím zůstane Ask v novém kabátu, jen s novou nápovědou otázek.** Jestli dostane nějakou formu i v Zrcadle, neví | směr, upřesněno ve 21:49 |
 
 ## 2. Co z toho plyne
@@ -32,7 +33,7 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 4. Píše se dopředu ke **sféře**, takže platí pro všechny její obrazy; k jednomu obrazu jen tam, kde má vlastní podtext (hrnek).
 5. **Je to místo, které archetypům situací chybělo.** Kostra o nich od 2026-12-06 říká, že nejsou obraz a že místo najdou (H79, H82). Zásoba je [knihovna/lidske-situace.md](knihovna/lidske-situace.md), jen není rozdělená podle částí života.
 
-**Lucerna** = dnešní Ask. Člověk se zeptá, Rúnar odpoví; počet podle tarifu. Mění se jméno, vzhled a nabídka otázek. Nabídka se ptá na runu a na život obecně (*co Kenaz říká o práci, o vztahu*, owner ve výměně 105
+**Lucerna** = přejmenovaný Ask. Člověk se zeptá, Rúnar odpoví; počet podle tarifu. Otevře se ze čtení i ze Zrcadla; **pod Zrcadlem odpovídá bez obrazu**. Na co se dá zeptat, nabízíme my (H119). Nabídka se ptá na runu a na život obecně (*co Kenaz říká o práci, o vztahu*, owner ve výměně 105
 *„super volba do Asku“*), nikdy nepředpokládá potíž. Část otázek má vycházet z právě přečteného čtení, z místa, kde se dvě cesty rozešly
 (owner ve výměnách 4 a 63: čtení samo dává náměty, na co se ptát).
 
@@ -44,7 +45,7 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 | 98 | příklady ze života do Asku, na kartu sféry a do výběru po čtení | **bereme** | ownerovi se všechna tři místa líbila |
 | 99 | nálada nemění obraz, jen natočí větu 4 | **bereme** | v kostře už to tak bylo (oddíl 6) |
 | 100 | pět nálad včetně dobrých | **bereme** s obyčejnými jmény: nadšení, klid, napětí, nejistota, únava | owner 2026-12-08 ok |
-| 101 | myšlenka se bude měnit podle nálady | zatím ne | napřed čtení bez nálad (H73); pak zkusit |
+| 101 | myšlenka se bude měnit podle nálady | **ne** | owner 2026-12-08: myšlenka bez nálady |
 | 102 | dát modelu seznam zakázaných slov, aby v myšlence nebyl obraz | **jinak**: ta slova mu vůbec nedáme | máme změřeno, že slovo ze zákazu model vysloví |
 | 102 | úhel smí změnit jen to, odkud se díváme | **bereme** | shodné s ownerem (H105) |
 | 103 | rozdělit kovadlinu: začátek otevřený, pak se tvar povede, nebo se buší do studeného | **dobrý nápad, neudělaný** | obraz owner chválil (2677104d); druhé pokračování v jeho znění ale trestá, napsat podle návodu znovu |
@@ -56,10 +57,10 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 | 107 | pod Zrcadlem ještě jedna otázka na cestu bez psaní | **ne** | to už dělá myšlenka; dvě takové věty by se tloukly |
 | 108 | ke každé situaci skrytě víc pohledů (začátek, později, moc, změna), aby měl Ask z čeho odpovídat | **dobrý nápad na později** | řeší, že Ask hodně opakuje čtení; patří k Lucerně |
 | 109 | oblast života není sféra | **bereme** | owner „to dává smysl“ |
-| 109 | stejná scéna u dvou run je riziko | **ne** | owner rozhodl opačně (H96) |
+| 109 | stejná scéna u dvou run je riziko | **ne, zkusí se** | owner: dokud to nezkusíme, riziko v tom nevidí (H96) |
 | 110 | pět jevišť: vztahy a blízkost, práce a tvoření, směr a rozhodnutí, vnitřní postoj a návyky, tělo a energie | **bereme** | owner 2026-12-08 ok; z dnešních osmi oblastí chybí jen The Unseen |
 | 111 | Lucerna ve dvou krocích s podskupinami | **ne** | owner: Lucerna zůstává Ask |
-| 112 | hotové texty pro Kenaz, pět jevišť a u každého další volby | **texty ne**, náměty ano | mluví o kovu a ohni, což owner hned potom odmítl (117) |
+| 112 | hotové texty pro Kenaz, pět jevišť a u každého další volby | **texty ne, náměty ano** | vztahy a práce mluví o chladnutí a úderech, což owner odmítl (117); směr, návyky a tělo jsou skoro bez metafor a použily se v ukázce (oddíl 5) |
 | 113 | v druhém kroku jiné otázky podle prvního | **ne** | patří k dvoukrokové Lucerně |
 | 114 | zadání pro model pro oba kroky, nízká teplota | **ne** | patří k dvoukrokové Lucerně |
 | 115 | údaje o modelu sol 6 | nic se nemění | lab je neověřoval, nepotřebujeme je |
@@ -83,16 +84,18 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 | archetypy situací | obsah Zrcadla | dosud jen podklad pro nás, člověk je neviděl |
 Samotné Zrcadlo, tedy otočit a vybrat část života, jsme nikdy nestavěli.
 
-## 5. Ukázka na sféře S2 (návrh labu; owner neschválil, jen anglicky, model ji nepsal)
-Obraz S2.1 v appce: *On the anvil, the glowing iron gives way under the hammer.* Každý řádek přidá něco, co v předchozích není:
-| část | text | co je v ní nové |
+## 5. Ukázka: Kenaz, sféra Tvoření (návrh labu 2026-12-08, owner neschválil; model ji nepsal)
+**O čem sféra je:** něco dostává tvar a je chvíle, kdy jde měnit snadno. Myšlenka: *The easiest moment to change something rarely looks important.* — Chvíle, kdy jde věc změnit nejsnáz, málokdy vypadá důležitě.
+Pod každým jevištěm je text Zrcadla a otázky, které člověku nabídneme v Lucerně. Nikde není kov, oheň ani světlo.
+| jeviště | Zrcadlo | otázky pro Lucernu |
 |---|---|---|
-| runa dne | *Whatever is being made also remembers how it was made.* — Co vzniká, si pamatuje i to, jak to vznikalo. | zvědavost; dobré i těžké čtení (péče, spěch) |
-| čtení | železo povolí, dokud je žhavé | proč zrovna teď |
-| ✦ | *The easiest moment to change something rarely looks important.* — Chvíle, kdy jde věc změnit nejsnáz, málokdy vypadá důležitě. | jiný pohled, bez železa |
-| Zrcadlo: lidé kolem mě | *Two people have left something unsaid. Today it is still a conversation; later it may be a silence they are both used to.* — Dva lidé mají mezi sebou něco nedořečeného. Dnes je to ještě rozhovor, později možná ticho, na které si oba zvykli. | kde se to v životě děje |
-| Zrcadlo: práce a tvoření | *A new idea is easy to bend. A finished plan looks better, and no one asks any more whether it is the right one.* — Nový nápad jde snadno ohnout. Hotový plán vypadá líp a nikdo se už neptá, jestli je správný. | totéž odjinud |
-| Lucerna, nabídnutá otázka | *Can something be opened again once it has gone quiet?* — Dá se znovu otevřít, co už utichlo? | druhá strana runy: vychladlé železo se dá vrátit do ohně. To předtím nezaznělo |
-Nabídnuté otázky se před nasazením musí zkusit: otázka na „význam pro mě“ dávala vyhýbavé odpovědi, otázka na chvíli nebo na to, co je těžké, ne (RUNAR_DESIGN „Slova, která dáváme modelu“ bod 5).
+| vztahy | *Two people have left something unsaid. Today it is still a conversation; later it may be a silence they are both used to.* — Dva lidé mají mezi sebou něco nedořečeného. Dnes je to ještě rozhovor, později možná ticho, na které si oba zvykli. | *Can something be opened again once it has gone quiet?* — Dá se znovu otevřít, co už utichlo? · *What if only one of the two wants to talk?* — Co když chce mluvit jen jeden z nich? · *What does Kenaz say about words that come late?* — Co říká Kenaz o slovech, která přijdou pozdě? |
+| práce a tvoření | *A new idea is easy to change. A finished plan looks better, and no one asks any more whether it is the right one.* — Nový nápad jde snadno změnit. Hotový plán vypadá líp a nikdo se už neptá, jestli je správný. | *Can something be changed once it is under way?* — Dá se změnit, co už je rozjeté? · *How can someone tell that a thing is finished?* — Podle čeho se pozná, že je věc hotová? · *What if it turns out differently from what was imagined?* — Co když to dopadne jinak, než jak si to kdo představoval? |
+| směr a rozhodnutí | *Until a decision is made, everything is still possible. The longer it waits, the more of it is decided by others.* — Dokud není rozhodnuto, je možné všechno. Čím déle se čeká, tím víc rozhodují ostatní. | *When is it better to wait?* — Kdy je lepší počkat? · *How much is enough to know before deciding?* — Kolik stačí vědět, než se člověk rozhodne? · *What does Kenaz say about changing one's mind?* — Co říká Kenaz o změně názoru? |
+| já a moje návyky | *A new habit is chosen again every day. An old one no longer asks; it simply happens.* — Nový zvyk si člověk každý den znovu vybírá. Starý už se neptá, prostě se stane. | *Why is willpower not enough against an old habit?* — Proč na starý zvyk nestačí pevná vůle? · *What helps a new habit last?* — Co pomáhá novému zvyku vydržet? · *Can an old habit be changed only a little?* — Dá se starý zvyk změnit jen trochu? |
+| tělo a energie | *Tiredness speaks quietly at first, and a little rest is enough. When no one hears it, it asks for more.* — Únava se napřed ozve potichu a stačí jí málo odpočinku. Když ji nikdo neslyší, řekne si o víc. | *Why is tiredness so easy to miss?* — Proč se únava tak snadno přehlédne? · *What changes when rest comes early?* — Co se změní, když odpočinek přijde včas? · *What does Kenaz say about coming back after a pause?* — Co říká Kenaz o návratu po pauze? |
 
-**Kolik je to psaní:** Kenaz má 7 sfér s obrazy. Při pěti částech života je to 35 krátkých textů jen pro něj a v každém jazyce zvlášť. Proto napřed jedna sféra.
+**Odpověď Lucerny na „Dá se znovu otevřít, co už utichlo?“** (bez obrazu): *Dá, ale začíná se jinde než tenkrát. Po delším tichu už nejde jen o tu původní věc, ale i o to, že se o ní nemluvilo. Někdy je snazší začít tím tichem než tím, co mu předcházelo.*
+**Co to znamená pro zadání:** dnešní Ask posílá modelu celý text čtení i s obrazem. Pod Zrcadlem ho dostat nesmí, jinak obraz vysloví. Dostane runu, princip sféry, jeviště, text Zrcadla a otázku.
+**Před nasazením vyzkoušet:** jak na nabídnuté otázky odpovídá model. Otázka na „význam pro mě“ dávala vyhýbavé odpovědi (RUNAR_DESIGN „Slova, která dáváme modelu“ bod 5); tvar „Co říká Kenaz o …“ zkoušený není.
+**Odkud náměty:** směr a návyky vycházejí z textů Gemini (výměny 110 a 112), přepsané bez metafor.

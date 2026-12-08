@@ -636,7 +636,7 @@
   },
   "H73": {
    "typ": "směr",
-   "overeno": "sedí s kostrou oddíl 6 (emoce jen ve větě 4 nebo mimo čtení) a rozšiřuje ji o ✦; pořadí testů: napřed bez emocí",
+   "overeno": "sedí s kostrou oddíl 6 (emoce jen ve větě 4 nebo mimo čtení) a rozšiřuje ji o ✦; pořadí testů: napřed bez emocí · 2026-12-08: myšlenka se podle nálady nemění (H119)",
    "puvod": {
     "otisk": "60faacfc93c0",
     "kde": [
@@ -1263,6 +1263,18 @@
      "2026-12-08 21:49 session 1eb06694"
     ],
     "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H119": {
+   "typ": "rozhodnutí",
+   "overeno": "upřesňuje H102 a H118; ukázka labu z 2026-12-08 měla v odpovědi Lucerny vychladlé železo; myšlenka bez nálady ruší druhou půlku H73",
+   "puvod": {
+    "otisk": "11076ad964f0",
+    "kde": [
+     "2026-12-08 22:15 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 0.89,
     "priznaky": []
    }
   }

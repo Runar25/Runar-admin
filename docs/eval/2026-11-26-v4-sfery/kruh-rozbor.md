@@ -263,13 +263,13 @@ Ostatní výhrady pryč: byly to zkratky labu, kterým nebylo rozumět, nebo opa
 | čtení | ukázat situaci a vtáhnout | vrstvy → děj sféry → obraz | obraz (věta 1 a 3), lidský princip (2), otázka (4) | napětí, které zůstalo otevřené | Kenaz, jen anglicky |
 | myšlenka ✦ | to, co si odnese | princip sféry | jedna věta bez obrazu | jiný pohled | Kenaz ano |
 | Zrcadlo | ukázat, kde se to děje v životě | archetyp situace té sféry | lidská situace, dvě cesty | důvod se zeptat | ne |
-| Lucerna (Ask) | odpovědět na jeho otázku | otázka člověka + čtení | Rúnarova odpověď | co čtení neukázalo | Ask ano, nápověda stará |
+| Lucerna (Ask) | odpovědět na otázku, kterou nabízíme my, nebo na jeho vlastní | pod čtením čtení, pod Zrcadlem jeviště a text Zrcadla bez obrazu | Rúnarova odpověď | co předtím nezaznělo | jako Ask pod čtením; jméno, otázky a Zrcadlo ne |
 | deník a týden | přivést ho zpátky | uložené věty a poznámky | jeho vlastní slova | chuť na další runu dne | deník runy dne ano, týden ne |
 
 **Kde se kruh dnes trhá** (od nejdůležitějšího):
 1. **Z runy dne nevede cesta do čtení.** Bez ní je kruh jen na papíře. Owner chce runu dne V4 u Kenazu nasadit (H114).
 2. **Návrat v kostře chyběl úplně**, i když ho owner ke Gemini popsal. Doplněno (H106).
 3. ~~Rúnar si nepamatuje, co už řekl~~ — nebyla to pravda, viz oddíl 17 bod 2.
-4. **Věta 4 a ✦ se můžou krýt.** Jestli věta 4 zůstane u obrazu, jsou od sebe bezpečně; dnes mluví obě o člověku (otevřené 47).
+4. **Věta 4 a ✦ se nesmí krýt** (H104). Jak toho dosáhnout, ukáže čtení v appce; dřívější návrh labu nechat větu 4 u obrazu vycházel z chyb Gemini a neplatí.
 5. **Ask hodně opakuje čtení** (otevřené 40). Zrcadlo mu dá nový začátek, ale nabídnuté otázky se musí zkusit.
 **Co drží:** sféra opravdu spojuje všechno; runa dne a ✦ jsou stejný druh věty; archetypy situací mají konečně místo.
