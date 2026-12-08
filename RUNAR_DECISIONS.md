@@ -14690,4 +14690,5 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   stojí. Svíčka: druhá cesta už neobviňuje. Runa dne S4 ze sféry, ne z pískání. Položka „PŘED SPUŠTĚNÍM: Rúnar si nepamatuje“ zrušená.
 - **Ověřeno (bez API):** posudek jednoho podagenta, kontroly zadání, Greynir a korpus. Přepsaná tužka a pokračování znovu posouzené nejsou; čtení od modelu zatím žádné.
 - **Nosič:** scripts/verify_obrazy_navrh.js (obraz v appce = obraz v knihovně)
+- **Nasazeno 2026-12-08** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v138 = v5.50, SW v956; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): kostra V4 (H115, H116), `kruh-rozbor.md` oddíly 17 a 18, `kenaz-vety-navrh.md` oddíl 10, `zrcadlo-lucerna.md`, knihovna, RUNAR_BACKLOG.md — týž den.
