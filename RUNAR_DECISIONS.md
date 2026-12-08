@@ -14667,4 +14667,5 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Co:** tři sváteční obrazy (Jera jen po slunovratu, protože říká, že nejdelší noc je pryč). Výběr obrazu a složení čtení: sféra se jménem a počtem, obrazy S4.1, S4.2. Zkouška „no a co?“ zrušená, Ask beze změny.
 - **Ověřeno (bez API):** kontroly s podstrčeným datem 18. a 24. 12.; dvě z nich by v těch dnech zastavily push všem, opraveno. Islandské věty Greynir a korpus. Čtení od modelu zatím žádné.
 - **Nosič:** scripts/verify_image_pin.js (oddíl 8), scripts/verify_kostra_v4.js (otázka jako pravidlo)
+- **Nasazeno 2026-12-08** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v137 = v5.49, SW v955; `nasazene_vs_repo.py claude-proxy` = HEAD.
 - Affected doc(s): kostra V4 (H92, H99), `system-obrazu.md` oddíly 9 a 10, `kruh-rozbor.md` oddíl 17, `kenaz-vety-navrh.md` oddíl 10, RUNAR_BACKLOG.md — týž den.
