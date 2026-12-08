@@ -640,10 +640,6 @@ Netlify: netlify.com/pricing. Supabase: supabase.com/pricing · /docs/guides/pla
 /docs/guides/platform/custom-domains · /docs/guides/api/api-keys · /docs/reference/cli/supabase-functions-download. Hetzner:
 hetzner.com/cloud/cost-optimized. PostgreSQL: postgresql.org/docs/current/app-pgdump.html.
 
-### PŘED SPUŠTĚNÍM: Rúnar si nepamatuje, jaké sdělení už člověk dostal (2026-12-08)
-Owner 2026-12-08: *„někde zapiš, že se to musí dodělat, než to půjde ven“*. Dnes se u člověka střídají obrazy a konce (`prompt_state`), ale nikde není, co mu čtení řeklo (např. „i později je rozhodnutí“). Může proto
-dostat totéž dvakrát po sobě, nebo se k tomu už nikdy nevrátit v jiné podobě. Základ: `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 17.
-
 ### PŘED SPUŠTĚNÍM: prompt je veřejný a repem to nespravíš (2026-08-16)
 → **Úkol žije v F3 a F4** („Plán infrastruktury před spuštěním“, krok 1); tady zůstává důvod a kontext *(úklid 2026-10-31)*.
 KUKY: *„public repo. jako že se k nim může kdokoliv z venku dostat? i k promptu? nemělo by to
@@ -1203,6 +1199,11 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   (36 volání přes sol) owner 2026-11-04 odmítl (*„2. ne“*) — položka zůstává otevřená, jiný postup napřed s ownerem.
   *2026-11-16:* táž půlvěta odebraná u tipu „Where does this get hard?“ — scéna 5/12 → 0/12, pojistka 7 → 10/12; owner *„obraz lepší“*,
   půlvěta zůstává (DECISIONS 2026-11-16 (3), `docs/eval/2026-11-16-ask-tezkost/`).
+
+### V4 — co si owner nechal na později (2026-12-08, CODE-read)
+- [ ] **Statický text o runě z dnešních textů runy dne** (owner *„statické, to je něco jiného. tam přemýšlím, že přesuneme to, co máme teď pro denní runu … ať na to nezapomenu“*). Runa dne se předělá podle V4 (jedna věta ze sféry);
+  dnešní delší texty (`supabase/functions/_shared/runa_dne_knihovna.mjs`) nemazat, přesunout jako statický text k runě. Ve čtení definice ani historický výklad nebude (kostra V4 H116).
+- [ ] **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
 
 ### Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 2026-12-08, CODE-read)
 - [ ] **Runa dne V4 pro Kenaz do appky** (9f99c6c9 owner *„už bychom měli taky nasadit“*). Je: tři věty, které owner viděl, návrhy pro S2 a S4. Chybí: S1, S3, islandština všech, proklik z runy dne do čtení téže sféry. Bez prokliku

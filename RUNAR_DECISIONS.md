@@ -14680,3 +14680,14 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Ověřeno:** čtyři nezávislé posudky bez API, 28 jejich citací znovu dohledaných strojem. V appce se nic nezměnilo.
 - **Nosič:** scripts/utils/citace_ownera.py, scripts/verify_kostra_v4.js
 - Affected doc(s): kostra V4, `kruh-rozbor.md` oddíl 18, `zrcadlo-lucerna.md`, `knihovna/lidske-situace.md`, `system-obrazu.md`, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (3) — Obraz V4 do appky jen přes návod; konvice, tužka a druhá svíčka přepracované (v5.50); Rúnar si pamatuje, co řekl
+
+- **Rozhodl:** owner 2026-12-08 (pokyn) otázkami, na které lab neměl dobrou odpověď: *„děláš návrhy těch obrazů podle našeho návodu?“*, *„to, že se voda vypaří … dává to něco navíc tomu čtení?“*, *„od kdy má být denní runa dělaná na
+  obraze?“*; a opravou *„Rúnar si pamatuje, co člověku řekl … zjisti si to“*.
+- **Proč:** osm obrazů šlo od 2026-12-06 rovnou do kódu. Kontrola návodu viděla jen knihovnu, ne appku. Tvrzení „Rúnar si nepamatuje“ lab nikdy neověřil; text i původ každého čtení je v deníku a server podle něj střídá obrazy a pokračování.
+- **Co:** síly a sféry Kenazu podle ownerova popisu v knihovně, všech osm obrazů s významem slov a posudkem. Konvice: práce, která nepustí (smysl, který owner pochválil u Gemini); vyvařená voda pryč. Tužka: tenký papír, obě cesty něco
+  stojí. Svíčka: druhá cesta už neobviňuje. Runa dne S4 ze sféry, ne z pískání. Položka „PŘED SPUŠTĚNÍM: Rúnar si nepamatuje“ zrušená.
+- **Ověřeno (bez API):** posudek jednoho podagenta, kontroly zadání, Greynir a korpus. Přepsaná tužka a pokračování znovu posouzené nejsou; čtení od modelu zatím žádné.
+- **Nosič:** scripts/verify_obrazy_navrh.js (obraz v appce = obraz v knihovně)
+- Affected doc(s): kostra V4 (H115, H116), `kruh-rozbor.md` oddíly 17 a 18, `kenaz-vety-navrh.md` oddíl 10, `zrcadlo-lucerna.md`, knihovna, RUNAR_BACKLOG.md — týž den.
