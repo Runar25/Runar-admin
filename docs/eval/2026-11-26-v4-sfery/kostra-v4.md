@@ -181,6 +181,7 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 |---|---|---|---|
 | kruh | [kruh-rozbor.md](kruh-rozbor.md) | ownerovy zprávy O1–O9 proti kostře, souboj sil, „o krok dál“, **kontrola celého kruhu (oddíl 18)** | ✅ |
 | Zrcadlo a Lucerna | [zrcadlo-lucerna.md](zrcadlo-lucerna.md) | úkol, vzor, co řekl owner a co jen Gemini, ukázka na S2 | ✅ směr |
+| co z výkladu chceme dostat | [zrcadleni-psychologie.md](zrcadleni-psychologie.md) | psychologie zrcadlení (Gemini 2026-12-09): roviny odrazu, tři vrstvy hloubky, hranice proti manipulaci; názor ke každému návrhu | ❓ čeká na odpovědi ownera (oddíl 5 dokumentu) |
 | deník a týden | [souhrn týdne](../2026-11-19-souhrn-tydne/README.md) · BACKLOG „Deník runy dne“, „Souhrn týdne“ | první ukázky souhrnu, co z deníku už běží | 📦 |
 | Kenaz rozebraný | [kenaz-rozbor.md](../2026-12-01-kenaz-sfery/kenaz-rozbor.md) · [kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) · [kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) · [kenaz-obrazy-ze-skladacky.md](../2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md) | jádra, vrstvy, stíny a metoda · sféry a otázky · **zdroje vět, napětí každé sféry, vzor co od které věty chceme** · obrazy | ✅ zkušební runa |
 | Kenaz v produkci | [README.md](../2026-12-01-kenaz-sfery/README.md) · [obrazy-navrh.json](../2026-12-01-kenaz-sfery/obrazy-navrh.json) · [sfery-data.json](../2026-12-01-kenaz-sfery/sfery-data.json) | test P22, obrazy a řízení sfér S1–S3 | ✅ |

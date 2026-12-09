@@ -41,6 +41,7 @@
 | [zdroj-gemini-klec-slovniku-2026-12-06.md](zdroj-gemini-klec-slovniku-2026-12-06.md) | rozdělený obraz, náplň věty 4, **klec slovníku** | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 7, kostra H89, H90 |
 | [zdroj-gemini-otevreny-cyklus-2026-12-07.md](zdroj-gemini-otevreny-cyklus-2026-12-07.md) | moc × málo, počty, fyzika, **otevřený cyklus, nenásilné učení**, sdílený obraz | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 8, [system-obrazu](../system-obrazu.md) oddíl 9, kostra H91–H94 |
 | [zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](zdroj-gemini-zrcadlo-lucerna-2026-12-08.md) | podtext hrnku, stavy mysli, věta 4 × ✦, **Zrcadlo a Lucerna** | [zrcadlo-lucerna](../zrcadlo-lucerna.md), kostra H100–H107 |
+| [zdroj-gemini-psychologie-zrcadleni-2026-12-09.md](zdroj-gemini-psychologie-zrcadleni-2026-12-09.md) | **psychologie runového zrcadlení**: roviny, tři vrstvy hloubky, co z výkladu chceme dostat (vlastní konverzace, výměny 0–7) | [zrcadleni-psychologie](../zrcadleni-psychologie.md); kostra čeká na odpovědi ownera |
 
 **Ownerova slova ke Gemini zvlášť** (výměny 0–124, bez odpovědí Gemini): [owner-slova-gemini.json](owner-slova-gemini.json) — čte je kontrola citací.
 
