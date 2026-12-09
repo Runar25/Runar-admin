@@ -19,7 +19,8 @@ Budeš to předávat Code V4“*).
 6. **Dva druhy denní věty** (owner 2026-12-09 večer): jedna popisuje **význam runy samé** (jako pochodeň), jiná denní runa **míří na sféru**. Každý den jedna věta, druhy se
    střídají. Věta o runě vede do čtení, kde si sféru vybere člověk sám; věta o sféře vede rovnou do čtení té sféry (owner potvrdil 2026-12-09, „1. ano“).
 7. **Délka:** smí být delší, kolem 20 slov jako vzor s pochodní (owner *„ano, takhle je delší“*). **Počet:** 3–5 vět (owner *„3–5 může být ten počet“*).
-8. **Znak runy** (pochodeň, oheň, světlo u Kenazu) ve větě smí: je to význam runy, ne scéna z obrazu sféry. Návrh labu ho zakázat byl bez důvodu, stažen.
+8. **Znak runy** (pochodeň, oheň, světlo u Kenazu) ve větě smí: je to význam runy, ne scéna z obrazu sféry. Návrh labu ho zakázat byl bez důvodu, stažen. **Smí neznamená všude**
+   (owner 2026-12-09 *„to, že všechno bude světlo, nic neřeší“*): nanejvýš jedna věta ze skupiny, ostatní říkají, co symbol znamená v životě (klec slovníku, kostra H89).
 
 ### Pravidla od Gemini a GPT — z čeho owner vybírá
 Stav: **sedí** = shodné s bodem 1–6 nebo kostrou · **konflikt** = rozhodne owner · **přebité** = novější ownerovo slovo platí jinak.

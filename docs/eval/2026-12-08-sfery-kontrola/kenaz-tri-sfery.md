@@ -34,7 +34,7 @@ Denní věta se píše z napětí, ne z obrazu, a proklik otevře obraz téhož 
   (poučka bez příjemné strany) a S2b je přepsaná z delší verze. Přepsané S2b a S3b znovu posouzené nejsou.
 - **Hranice:** jen anglicky (owner: zkouší se EN), islandsky se napíše zvlášť po výběru. n = 1 posuzovatel.
 
-## 2b. Denní věty podle pravidel z 2026-12-09 (návrh, owner nevybral)
+## 2b. Denní věty podle pravidel z 2026-12-09 (přebito oddílem 2c: světlo všude)
 Pravidla: `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0. Dva druhy, každý den jedna věta. Bez scény z obrazu sféry; znak runy (pochodeň, oheň, světlo) smí. Neosobní aforismus ve třetí
 osobě, nejvýš kolem 20 slov, 3–5 vět na druh. Figura „X does not Y, only Z“ jen jednou (pochodeň).
 
@@ -62,6 +62,50 @@ osobě, nejvýš kolem 20 slov, 3–5 vět na druh. Figura „X does not Y, only
 
 **Hlídané:** žádná věta není rada ani „notice“; ✦ sfér (oddíl 2) žádná neopakuje; dvě věty začínají *Some things* (S1, S3), nesmí padnout po sobě. Nové věty (tři o runě, Most discoveries, An idea is free) nikdo
 neposuzoval; islandsky až po výběru.
+
+## 2c. Co znamená světlo u Kenazu — a sada bez klece slova (2026-12-09)
+Owner k oddílu 2b: *„světlo si použil všude. to není moc diverzita … to, že všechno bude světlo, nic neřeší. klasika jít z extrému do extrému“*. V 2b nesly slovo světlo, tma, oheň nebo
+plamen čtyři ze čtyř vět o runě. Čtenář si musí pokaždé sám přeložit, co světlo znamená, runa ukáže jen jednu tvář a po týdnu je věta předvídatelná. Je to klec slovníku (kostra H89)
+podruhé, tentokrát v runě dne.
+
+**Co světlo u Kenazu znamená v životě** (z ownerova popisu runy, s jeho slovy):
+| znamená | ownerův popis | v životě |
+|---|---|---|
+| pochopení | „okamžik, kdy se něco spojí a najednou to začne dávat smysl“ | aha, souvislost, konečně rozumím |
+| odhalení | „něco, co tam bylo celou dobu“; „co bychom raději neviděli“ | návyk, vada, pravda o někom blízkém |
+| nevratnost poznání | „už ji nemůžeš vidět tak jako předtím“ | co jednou víš, nejde nevědět |
+| pozornost | „jen malý prostor před tebou“; „čemu věnuješ pozornost, může růst“ | kam se dívám, to roste; na všechno naráz nestačím |
+| tvar a jméno | „otázka, která konečně dostane správný tvar“; „nejasné dostane obrys“ | pojmenovat, co dosud nemělo slova |
+| nápad a tvoření | „tvořivý oheň“; „nápad může být plamenem“ | inspirace, rozdělaná věc, práce rukama |
+| péče | „oheň potřebuje potravu … bez péče zase zhasne“ | vztah, zvyk, zájem, který se musí živit |
+| to, co už je | „Možná už nějaké máš.“ | dovednost, člověk, nápad po ruce |
+| předat dál | (sféra Keeping the Flame; *kenna* = učit) | naučit druhého, podělit se o to, co umím |
+
+**Pravidlo:** slovo z obrazu runy (světlo, tma, oheň, pochodeň) smí, ale nanejvýš v jedné větě z každé skupiny. Ostatní věty říkají přímo, co symbol znamená v životě.
+
+**O runě samé**
+| věta | česky | význam |
+|---|---|---|
+| *A torch does not illuminate the entire path to the horizon, only the single step that lies directly ahead.* (19) | Pochodeň neosvítí celou cestu k obzoru, jen jeden krok těsně před sebou. | pozornost (jediná se symbolem) |
+| *Once something is understood, there is no going back to not knowing it.* (13) | Co jednou pochopíš, už nejde nevědět. | nevratnost poznání |
+| *Some answers arrive only after the question has been asked the right way.* (13) | Některé odpovědi přijdou, až když je otázka položená správně. | tvar a jméno |
+| *Often the skill that is missing turns out to have been there all along, unused.* (15) | Dovednost, která chybí, se často ukáže jako ta, co tu byla celou dobu, jen nepoužitá. | to, co už je |
+
+**O sféře**
+| sféra | věta | česky | význam |
+|---|---|---|---|
+| What the Light Shows | *In the dark, a thing is free to be any size.* (11) | Ve tmě může být věc jakkoli velká. | odhalení; owner pochválil, jediná se symbolem |
+| | *Some things were easier to live with before anyone looked closely.* (11) | S něčím se žilo snáz, dokud se na to nikdo nepodíval zblízka. | odhalení, nevratnost |
+| | *The things that are hardest to notice are usually the ones that never move.* (14) | Nejhůř se všimne toho, co se nikdy nehne. | odhalení: návyk, co je pořád |
+| Taking Shape | *An idea is free until the hands begin; from then on, the material has a say.* (16) | Nápad je volný, dokud nezačnou ruce; od té chvíle má slovo i materiál. | tvoření |
+| | *To become one thing, it had to stop being all the others.* (12) | Aby se stalo jedním, muselo přestat být vším ostatním. | tvar |
+| | *How little does it take to change something that is still soft?* (12) | Jak málo stačí, aby se změnilo něco, co je ještě měkké? | tvoření, včas |
+| Keeping the Flame | *Some things last only because someone keeps coming back to them.* (11) | Něco trvá jen proto, že se k tomu někdo pořád vrací. | péče |
+| | *The fire everyone gathers around is the easiest one to forget to feed.* (13) | Do ohně, kolem kterého sedí všichni, se nejsnáz zapomene přiložit. | péče o společné; owner pochválil, jediná se symbolem |
+| | *What still asks for attention, and what has already stopped asking?* (11) | Co si o pozornost ještě říká a co už přestalo? | pozornost |
+| | *What does someone lose by teaching another what they know?* (10) | O co člověk přijde, když druhého naučí, co umí? | předat dál; varianta bez symbolu k pochválené *What does a light lose…* |
+
+Nikdo je zatím neposuzoval; islandsky až po výběru. Oddíl 2b je tím přebitý.
 
 ## 3. Zrcadlo, jeviště, Lucerna — kontrola proti ownerovým slovům
 **Sedí:** Zrcadlo bez obrazu, pět jevišť, jedno nebo dvě podle tarifu, Lucerna = Ask, pod Zrcadlem bez obrazu, otázky nabízíme my (výměny 105–121, H118, H119).
