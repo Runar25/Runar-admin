@@ -52,7 +52,7 @@ Rozhovor jde ve třech krocích:
 | 1 | tři zkoušky textu: odmítnutí, konkrétní obraz, končí pojmenováním | **bereme** první a třetí | druhou máme jinak: Zrcadlo je lidská situace, ne obraz (H101) |
 | 2 | po výběru tři kroky: stopa v minulosti, co teď brání, nejmenší krok | **bereme jako nabídku otázek v Lucerně** | stopu owner pochválil; „co brání“ a „malý krok“ jen jako otázka, ne pokyn |
 | 2 | konec vždy jednou otázkou k pozorování v běžném dni | **bereme** | sedí na myšlenku a na Lucernu, ne na Zrcadlo |
-| 3 | třetí vrstva: brzda (nádech), kořen, přivítání, oslabení | **brzdu a přivítání ano; kořen jen na přání a opatrně** | je to ownerova zkušenost. Hledání první vzpomínky ale může u někoho otevřít vážnou bolest a appka u toho není jako člověk; otázka 3 |
+| 3 | třetí vrstva: brzda (nádech), kořen, přivítání, oslabení | **brzdu a přivítání ano; kořen jen na přání a opatrně** | je to ownerova zkušenost. Lab nejdřív tvrdil bez zdroje, že hledání první vzpomínky může otevřít vážnou bolest; doložené to je jen zčásti, viz oddíl 7.2 |
 | 3 | hloubka volitelná, člověk jde jen tak hluboko, jak chce | **bereme** | sedí na *„to, co tam najde, je na něm“* |
 | 4 | mapa 4 roviny × 3 vrstvy s otázkami | **náměty ano, znění ne** | otázky předpokládají potíž (*„Co tě teď nutí stále dokola tlačit …“*) a kořen předpokládá zranění (*„kdy … narazilo na trest, výsměch“*); to Gemini sám ve výměně 1 zakázal |
 | 4 | Zrcadlo drží světlo na cestě dovnitř | **bereme** | ownerova věta o světle v RUNAR_DESIGN.md |
@@ -63,9 +63,62 @@ Rozhovor jde ve třech krocích:
 | 6 | otázka, která člověka zařadí do obrany (*„tlačíš silou (M1), nebo jsi ztuhl (M3)?“*) | **ne v tomhle znění** | nabízí jen dvě potíže; u Taking Shape je to ale přesně napětí sféry, takže jako dvě cesty v Zrcadle ano |
 | 7 | rozřazení 25 run do rodin a k nim dvě roviny | **ne teď** | mezi výměnou 5 a 7 Gemini bez vysvětlení přesunul Eihwaz z „neznáma“ do „zastavení“ a přidal Ehwaz; Kenaz má roviny jen pro jednu ze tří sfér; runa se v appce jmenuje Blank, ne Wyrd |
 
+## 4a. Jeviště a roviny vedle sebe
+Jeviště říká, **kde** v životě se to děje (kostra H118). Rovina říká, **kterým směrem se člověk dívá** (Gemini 2026-12-09).
+| jeviště (kde) | | rovina (kam se dívám) |
+|---|---|---|
+| vztahy a blízkost | | tření v realitě: co v situaci brzdí zvenku |
+| práce a tvoření | | vlastní reakce: jak na to sám obvykle odpovídám |
+| směr a rozhodnutí | | slepá skvrna: co přehlížím |
+| já a moje návyky | | skrytý zdroj: co mám a nepoužívám |
+| tělo a energie | | *(potvrzení: co už vím a jde dobře; Gemini ve výměně 0, pak vypadlo)* |
+
+**Kde se protínají:**
+1. **Jsou to dvě osy, ne dvě sady téhož.** Každou rovinu jde přiložit na každé jeviště (slepá skvrna ve vztazích, slepá skvrna v těle).
+2. **Jeden překryv:** jeviště „já a moje návyky“ a rovina „vlastní reakce“ jsou skoro totéž. Obojí je o naučeném vzorci.
+3. **Roviny už v návrhu Lucerny jsou.** Gemini 2026-12-08 (výměna 111) dal druhému kroku Lucerny tři úhly: *kde je prostor pro pohyb · co stojí zbytečnou sílu · co zůstává mimo zorné pole*. To jsou skrytý zdroj, tření v realitě a slepá skvrna, jen jinými slovy. Dva rozhovory došly ze dvou stran k témuž: **jeviště patří Zrcadlu, roviny Lucerně.**
+
 ## 5. Co musí rozhodnout owner
 1. Ve výměně 1 jsi žádal několik **životních situací**, ze kterých si člověk vybere. Gemini z toho udělal čtyři **psychologické roviny**. Myslel jsi tím jeviště (vztahy, práce a tvoření, směr a rozhodnutí, já a návyky, tělo a energie), nebo chceš roviny navíc?
 2. Návrh labu: člověk si vybírá jen jeviště. Roviny použijeme my při psaní, aby každé jeviště ukázalo sféru jinou stranou, a v Lucerně z nich budou nabízené otázky. Platí to?
 3. Třetí vrstva (nádech, cesta ke kořeni, přivítat a oslabit) je tvoje vlastní zkušenost. Má ji Lucerna nabízet každému, nebo jen tomu, kdo sám chce jít hlouběji, a hledání první vzpomínky vynechat?
 4. Má se mezi roviny vrátit **potvrzení**, tedy odraz pro člověka, kterému se daří a runa mu jen pojmenuje, co už ví?
 5. Říkat tomu **odraz**, nebo **rovina**?
+
+## 6. Odpovědi ownera 2026-12-09 (večer, k bodům 1–11 zprávy labu)
+| k čemu | owner doslova (bez překlepů) | co z toho plyne |
+|---|---|---|
+| cíl výkladu | *„to jsem rád, že se toho držíme a plán je pořád stejný“* | směr z oddílu 1 platí |
+| Lucerna | *„Lucernu bych popsal i jako mindfulness“* · *„to, co jsi o Lucerně napsal, není to, co má dělat; to vzniklo z konverzace mezi mnou a Gemini, to je to, co by měla Lucerna dělat v tuto chvíli“* | shrnutí v [zrcadlo-lucerna.md](zrcadlo-lucerna.md) oddíl 2a |
+| výměny 6 a 7 | *„co to je za … výměny 6 a 7“* | vysvětleno lidsky; v oddílech výš stačí „nabídka Gemini“ |
+| roviny × jeviště | *„vypiš, jaké máme jeviště a tyhle psychologické roviny. Chci je vidět vedle sebe. Protínají se v něčem?“* | oddíl 4a |
+| potvrzení, potíž | *„odpovíme si jednoduše tím, že najdeme … co lidé očekávají od runového čtení … hlubokou analýzu“* | rešerše, oddíl 7 |
+| otázky předpokládají potíž | *„ano, tohle není dobré“* | platí oddíl 4, výměna 4 |
+| kořen a trauma | *„s jakou jistotou to máš, že to může u někoho vyvolat trauma? … jak to máš odzdrojované?“* | lab to tvrdil bez zdroje; rešerše, oddíl 7 |
+| M1–M6 a všechno z Gemini | *„všechno, co jsem s Gemini udělal, je dobrá znalost pro nás: jak tvořit appku, na co koukat a čemu se vyhnout“* | rozhovory jsou znalost pro tvorbu, ne texty pro člověka |
+| rodiny run | *„ukázal směr. Je na nás, abychom ho rozšířili, nebo třeba i opustili“* | rodiny nejsou rozhodnutí, jen směr k ověření |
+| tření = napětí Taking Shape | *„to je dobré. Něco z toho je lepší, něco horší“* · *„Lucerna by mohla být taková mindfulness“* | |
+| zpětné ohýbání | *„ok“* | patří k pravidlům Lucerny |
+
+## 7. Rešerše 2026-12-09 (tři čtenáři zdrojů, web; plné zprávy v přepisu session 1eb06694)
+Síla: silné = velké studie nebo souhrny · střední = menší studie · slabé = jednotlivé případy. Reddit a Google Play nešly otevřít.
+
+### 7.1 Co lidé od čtení čekají
+1. **Většina chodí pro zábavu a vodítko, ne pro předpověď.** Pew 2024, 9 593 dospělých v USA: 30 % používá astrologii, tarot nebo věštce; z nich asi dvě třetiny hlavně pro zábavu, třetina pro vhled; při velkém rozhodnutí se na to spoléhá 6 % všech dospělých, hodně 1 % (silné). https://www.pewresearch.org/religion/2025/05/21/3-in-10-americans-consult-astrology-tarot-cards-or-fortune-tellers/
+2. **Druhý hlavní důvod je úleva od nejistoty.** Korea 2026, 1 200 lidí: zmírnit úzkost 54 %, najít směr 34 %, zvědavost 32 %; 73 % bere výsledek „jen jako vodítko“ (střední). Stres zvyšuje sklon k věštbě (Keinan 1994, 2002; střední). Úkon nazvaný rituálem tlumí úzkost víc než tentýž úkon bez jména (Brooks 2016; střední).
+3. **Ceněné:** pohled zvenku, slepé místo, výklad, který nutí přemýšlet, i když nesouhlasí; klid, ne přesná odpověď (tři studie věštění s umělou inteligencí 2026, CHI a CSCW; střední). Pocit přesnosti a užitku jdou spolu (korelace 0,73) a nezávisí na víře v nadpřirozeno (Brooks 2025, 67 lidí; slabé až střední).
+4. **Zklamání:** okamžitá odpověď, která přeskočí vlastní intuici; podlézavost (*„navržená říkat mi přesně, co chci slyšet“*); příliš vysvětlený výklad, který zabije tajemství; šablonovitost (tytéž studie). V recenzích aplikací: obecné texty stejné pro všechny, strašení kvůli penězům (The Pattern, Co-Star), ale i prázdné „jen pozitivní“ (2–4 zdroje každé; střední).
+5. **Potvrzení i tření.** Příznivý text se přijímá snáz, což je ale palivo Barnumova efektu (Dickson a Kelly 1985, Glick 1989; silné). Lidé chtějí slyšet, co sedí na jejich obraz sebe: nepříznivé hodnocení si vybralo 82 % lidí v depresi a 25 % lidí s vysokým sebevědomím (Swann; silné). Čistě pozitivní text tedy člověku v těžké chvíli zní falešně, čistě problémový mu potvrdí špatný obraz o sobě. Kdo si nejdřív připomene, co je pro něj dobré, snáz přijme i nepříjemné (Epton 2015, 144 experimentů; silné až střední). Otázky jen na problém sníží špatné pocity, ale nepřidají vhled; otázky na to, co by šlo jinak, přidají vhled i sebedůvěru (Grant a O'Connor 2010; střední).
+6. **Runy zvlášť:** historicky los o rozhodnutí (Tacitus, Germania 10); dnešní věštění z run a prázdná runa jsou z let 1970–1982 (Blum). Studii klientů runového čtení nenašel nikdo. V recenzích runových aplikací chválí lidé hlavně význam run v různých souvislostech a denní runu.
+7. **Vážné otázky:** lidští věštci otázku na úspěch operace dítěte odmítnou, umělá inteligence odpoví (CSCW 2026; střední).
+
+**Co z toho plyne (úsudek labu):** tři roviny ze čtyř míří na potíž a to výzkum nepodporuje. Zrcadlo i Lucerna mají ukázat, co v situaci drží, i kde drhne, v tomhle pořadí; otázky v Lucerně spíš „co by bylo jinak“ než „co je špatně“; „potvrzení“ patří zpátky.
+
+### 7.2 Cesta ke kořeni a riziko (k ownerově otázce „s jakou jistotou?“)
+1. **Lab to napsal bez zdroje.** Směr se ukázal zhruba správný, míra a okruh lidí chyběly.
+2. **Nepříjemné zážitky při meditaci jsou časté, trvalá škoda vzácná:** souhrn 83 studií, 8,3 % (Farias 2020; střední); populační vzorek USA 32 % nějaký nepříjemný zážitek, 1,2 % omezení na měsíc a déle (Goldberg 2022; střední); v randomizovaných studiích meditace přes aplikaci 0,6–1,1 % vážnější potíže, podobně jako v kontrolní skupině (2026; střední).
+3. **Mezi nejčastějšími nepříjemnými zážitky je znovuprožití traumatu a hlavní rizikový faktor je nepřízeň v dětství** (Goldberg 2022; střední).
+4. **Běžná vzpomínka × cesta ke kořeni:** liší se stupněm, ne druhem. Cesta ke kořeni je záměrná, trvá déle a míří k nejranější vzpomínce, tedy často do dětství. Ptát se na těžké zážitky obvykle neškodí, lidé po traumatu ale prožívají víc tísně (Jaffe 2015, 70 vzorků, 74 tisíc lidí; silné). Povinné vyprávění traumatu bez volby může škodit (Cochrane, debriefing; střední). Studii samotné výzvy „vrať se k první vzpomínce“ v aplikaci nenašel nikdo.
+5. **Víc ohrožení:** lidé s traumatem z dětství nebo posttraumatickou poruchou, se sklonem k disociaci, po psychóze, v čerstvé tísni; po čerstvé ztrátě blízkého psaní o ní nepomohlo (Stroebe 2002).
+6. **Nádech a pauza před reakcí:** nízké riziko (souhrn studií dechových cvičení 2023; střední).
+7. **Jak to dělají jiní:** pozvání místo příkazu, kdykoli přestat (Treleaven, trauma-citlivá mindfulness); Headspace a Calm odkazují při traumatu na odborníka; svépomocná příručka Světové zdravotnické organizace staví na ukotvení v přítomnosti, ne na hledání ve vzpomínkách.

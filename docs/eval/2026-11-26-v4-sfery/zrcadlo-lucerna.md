@@ -37,6 +37,18 @@ Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultac
 *„super volba do Asku“*), nikdy nepředpokládá potíž. Část otázek má vycházet z právě přečteného čtení, z místa, kde se dvě cesty rozešly
 (owner ve výměnách 4 a 63: čtení samo dává náměty, na co se ptát).
 
+### 2a. Co má Lucerna dělat podle rozhovoru s Gemini (shrnutí výměn 106–123)
+Owner 2026-12-09: *„to vzniklo z konverzace mezi mnou a Gemini, to je to, co by měla Lucerna dělat v tuto chvíli … udělej summary toho, co napsal Gemini o Lucerně.“* Věta „Lucerna = přejmenovaný Ask“ výš je jen jméno a mechanika; **náplň je tahle.**
+1. **Symbol** (106, 107): Rúnar drží lucernu, ale neví, na co se člověk dívá. Kam světlo namíří, volí člověk. Zrcadlo ukáže obrys, Lucerna posvítí do koutu, který Zrcadlo jen naznačilo (111: *„Kam v něm chceš posvítit lucernou?“*).
+2. **Nic nepředpokládá** (107, owner opravil Gemini): nabízené otázky se ptají na to, jak se princip sféry děje v té části života, ne kde člověku něco drhne. Špatně *„Na čem v práci teď zbytečně tlačíš?“*, dobře *„Jak v práci poznám chvíli, kdy je věc ještě tvárná?“*. Vlastní otázka zůstává.
+3. **Má odpověď na každou fázi** (108, ownerův požadavek): člověk se zeptá na jinou situaci, než Zrcadlo ukázalo (třeba je v rozjeté věci, ne na začátku). Proto má každé Zrcadlo pro Lucernu v pozadí víc úhlů a fází (začátek, pozdní ztuhlost, přetížení, změna směru), aby model neopakoval čtení ani Zrcadlo.
+4. **Dva kroky jako Ask** (111, 113): nejvýš dvě otázky. První zúží jeviště na konkrétní kout (u vztahů partnerství, rodina, přátelé, spolupráce). Druhá zvolí úhel: kde je prostor pro pohyb · co stojí zbytečnou sílu · co zůstává mimo zorné pole. Pak se lucerna zhasne.
+5. **Učí dívat se jinak** (112, ownerův požadavek *„vzdělávat, navigovat, dát mu jiný pohled, který přehlédl“*): druhý krok předá jeden způsob uvažování, který člověk v běžném shonu nevidí, bez kázání a rozkazů, a skončí jednou otázkou na cestu.
+6. **Každá vrstva nese něco nového** (117, 120, 123): čtení mluví obrazem, ✦ zákonitostí, Zrcadlo lidskou situací, Lucerna 1 tím, co se v té fázi děje, Lucerna 2 novým pohledem. Zrcadlo nesmí vyčerpat to, co má říct Lucerna.
+7. **Krátce** (121, owner): nejvýš dvě věty, kolem 20 slov, *„má fungovat jako myšlenka“*.
+8. **Nádech a odstup** (107, 120): owner navrhl *„dechové cvičení, chvilka k zamyšlení“*; Gemini dech odmítl jako cizí postavě a nechal jen „chvilku k zamyšlení“. Owner pak sám: *„kde je nadšení, musí přijít i určitý nádech, odstup a další zakousnutí“*. Owner 2026-12-09 k tomu: *„Lucerna by mohla být taková mindfulness“*; rozhovor z 2026-12-09 ([zrcadleni-psychologie.md](zrcadleni-psychologie.md)) dává obsah: nádech před reakcí, přivítat a prohlédnout, co vyskočí.
+Co z toho owner výslovně odmítl: Lucerna se ptá na jeho případ (107), dlouhé texty a rady (118), opakování Zrcadla (123). Co ještě rozhodnuté není: jestli dva kroky s nabídkou koutů a úhlů, nebo jen nabídka otázek jako dnes v Asku (H119).
+
 ## 3. Všechny návrhy Gemini z výměn 97–124 a co s nimi
 Úplný seznam, žádná výměna nechybí (hlídá `scripts/verify_kostra_v4.js`). Owner 2026-12-08: *„co ještě jsi nepřevzal, mě o tom neinformoval?“*
 | výměna | návrh Gemini | co s ním | proč |
