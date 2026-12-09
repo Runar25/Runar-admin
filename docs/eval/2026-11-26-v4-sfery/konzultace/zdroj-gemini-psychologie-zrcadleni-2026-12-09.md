@@ -279,9 +279,9 @@ Aby se ti nerozpadla struktura pod rukama, všech 25 run se dá rozdělit do 5 f
 |---|---|---|---|
 | 1. Zastavení a odpor | Isa, Nauthiz, Hagalaz, Thurisaz | Tření v realitě + Vlastní reakce | Boj proti realitě, zamrznutí nebo impulzivní protiútok pod tlakem. |
 | 2. Tah a průlom | Uruz, Raidho, Tiwaz, Sowilo | Skrytý zdroj + Tření v realitě | Přetížení silou, slepé tlačení na výkon nebo naopak zablokovaná vlastní síla. |
-| 3. Vztah a výměna | Gebo, Wunjo, Ansuz, Mannaz, Othala | Slepá skvrna + Vlastní reakce | Přizpůsobování se okolí, nevyslovená očekávání, strach ze ztráty nebo odmítnutí. |
-| 4. Proměna a zrání | Jera, Berkano, Ingwaz, Dagaz, Fehu | Skrytý zdroj + Slepá skvrna | Netrpělivost, lpění na starém stavu nebo přehlížení přirozeného cyklu. |
-| 5. Neznámo a intuice | Perthro, Laguz, Eihwaz, Algiz, Wyrd | Slepá skvrna + Skrytý zdroj | Potřeba mít vše pod kontrolou, strach z nejistoty a neviditelného terénu. |
+| 3. Vztah a výměna | Gebo, Wunjo, Ansuz, Mannaz, Othala | Slepá skvrna + Vlastní reakce | Přizpůsobování se okolí, nevyslovená očekávání, strach ze ztráty nebo odmítnutí. | <!-- check-docs:ok 2026-12-09 doslovná citace Gemini, jména run v jeho znění -->
+| 4. Proměna a zrání | Jera, Berkano, Ingwaz, Dagaz, Fehu | Skrytý zdroj + Slepá skvrna | Netrpělivost, lpění na starém stavu nebo přehlížení přirozeného cyklu. | <!-- check-docs:ok 2026-12-09 doslovná citace Gemini, jména run v jeho znění -->
+| 5. Neznámo a intuice | Perthro, Laguz, Eihwaz, Algiz, Wyrd | Slepá skvrna + Skrytý zdroj | Potřeba mít vše pod kontrolou, strach z nejistoty a neviditelného terénu. | <!-- check-docs:ok 2026-12-09 doslovná citace Gemini, jména run v jeho znění -->
 
 **3. Jak zkrotit nárůst vrstev (Modulární matice)**
 
@@ -431,7 +431,7 @@ U každé runy je určen 1. dominantní odraz (hlavní těžiště runy) a 2. do
 | Wunjo | Slepá skvrna | Skrytý zdroj | Soulad se sebou a okolím; rozdíl mezi skutečnou spokojeností a přizpůsobením se. |
 | Ehwaz | Tření v realitě | Slepá skvrna | Důvěra, spolupráce a sladění tempa s partnerem či nástrojem. |
 | Mannaz | Vlastní reakce | Slepá skvrna | Vlastní postoj uprostřed skupiny; jak člověk vnímá sám sebe očima druhých. |
-| Othala | Vlastní reakce | Tření v realitě | Naučené rodinné vzorce, dědictví, pevné hranice a potřeba bezpečného zázemí. |
+| Othala | Vlastní reakce | Tření v realitě | Naučené rodinné vzorce, dědictví, pevné hranice a potřeba bezpečného zázemí. | <!-- check-docs:ok 2026-12-09 doslovná citace Gemini, jména run v jeho znění -->
 
 **4. Rodina: Proměna, cyklus a zrání (5 run)** — Runy sledující procesy v čase, hospodaření se zdroji a přechod z jedné fáze do druhé.
 
@@ -439,7 +439,7 @@ U každé runy je určen 1. dominantní odraz (hlavní těžiště runy) a 2. do
 |---|---|---|---|
 | Fehu | Skrytý zdroj | Slepá skvrna | Energie, čas a zdroje v oběhu; co tazatel drží v rukou a kde mu energie uniká. |
 | Jera | Tření v realitě | Skrytý zdroj | Zákonitost času a sklizně; nelze urychlit zrání, ale lze sklidit to, co už bylo zaseto. |
-| Berkano | Skrytý zdroj | Vlastní reakce | Péče, trpělivost a prostor pro růst nového záměru bez předčasného tlaku. |
+| Berkano | Skrytý zdroj | Vlastní reakce | Péče, trpělivost a prostor pro růst nového záměru bez předčasného tlaku. | <!-- check-docs:ok 2026-12-09 doslovná citace Gemini, jména run v jeho znění -->
 | Ingwaz | Skrytý zdroj | Tření v realitě | Uzavření se do sebe a akumulace síly před tím, než přijde viditelný krok ven. |
 | Dagaz | Slepá skvrna | Skrytý zdroj | Zlomový bod a změna úhlu pohledu, kdy se dosavadní rozpor přestane zdát jako problém. |
 
@@ -447,7 +447,7 @@ U každé runy je určen 1. dominantní odraz (hlavní těžiště runy) a 2. do
 
 | Runa | 1. dominantní odraz | 2. dominantní odraz | Na co v situaci míří |
 |---|---|---|---|
-| Perthro | Slepá skvrna | Vlastní reakce | Skryté proměnné situace a reakce na věci, které nelze předem spočítat. |
+| Perthro | Slepá skvrna | Vlastní reakce | Skryté proměnné situace a reakce na věci, které nelze předem spočítat. | <!-- check-docs:ok 2026-12-09 doslovná citace Gemini, jména run v jeho znění -->
 | Algiz | Vlastní reakce | Skrytý zdroj | Přirozený ochranný instinkt, včasné zachycení varovného signálu a držení hranic. |
 | Laguz | Vlastní reakce | Skrytý zdroj | Podvědomé proudy, emoce a schopnost nechat věci plynout bez křečovité kontroly. |
 | Wyrd | Slepá skvrna | Vlastní reakce | Prázdný prostor bez záruky; odhaluje, jak tazatel reaguje na úplnou nejistotu. |
