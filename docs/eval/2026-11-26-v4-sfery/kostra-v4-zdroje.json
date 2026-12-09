@@ -1289,6 +1289,21 @@
     "nejnizsi_shoda": 0.95,
     "priznaky": []
    }
+  },
+  "H121": {
+   "typ": "rozhodnutí",
+   "overeno": "sedí s H77 (runa dne není obraz, z napětí sféry) a H66 (✦ je to, co si člověk odnese); upřesňuje: dotýká se tématu sféry, ne obrazu; styl neosobního aforismu; role proti ✦. Otevřené: jedna nebo dvě věty (runa + sféra), znak runy ve větě, délka vzoru 19 slov proti 10–16 (H67) — runa-dne.md oddíl 0",
+   "puvod": {
+    "otisk": "d4281ffa11bd",
+    "kde": [
+     "2026-12-09 19:46 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 0.98,
+    "priznaky": [
+     "nejistota"
+    ]
+   },
+   "otazka": "„možná“ stojí jen u nadpisu kapitoly („tady bych možná opravil“) — je to ownerova oprava dřívějšího zápisu (kapitola z 2026-11-27), v kostře proto jen jako přirovnání; bez obrazu, téma sféry a role proti ✦ řekl bez výhrady. Nejisté části (dvě věty, znak runy) jsou v runa-dne.md oddíl 0 vedené jako otevřené"
   }
  }
 }

@@ -9,6 +9,36 @@ návrhy vět od Gemini a jejich kontrola.
 Rozhovor ownera s Gemini o runě dne přeposílá CODE-tune (owner 2026-11-26: *„zatím ti sem budu vkládat, co řešíme kolem denní runy s Gemini.
 Budeš to předávat Code V4“*).
 
+## 0. Co je runa dne — platí od 2026-12-09 (owner, kostra H121)
+1. **Statický text bez obrazu.** Popisuje, co vyjadřuje runa nebo její sféra, a dotýká se **tématu sféry, ne obrazu ve sféře**.
+2. **Jako nadpis kapitoly**, který sedí přesně na to, nad čím člověk zrovna přemýšlí.
+3. **Úkol:** zaujmout, nepustit a ideálně přivést ke čtení téže runy.
+4. **Proti myšlence ✦:** stejná síla, opačná strana. Runa dne táhne do čtení; ✦ je výtažek toho, co čtení řeklo, krátká úderná věta k zapamatování.
+5. **Styl:** neosobní aforismus ve třetí osobě, „jako vytesaný nápis na kameni“ (Gemini). Vzor: *„A torch does not illuminate the entire path to the horizon, only the single step
+   that lies directly ahead.“* a tři pochválené věty Kenazu (oddíl 11). Kde se pochválená věta hodí víc pro ✦, smí jít tam.
+6. **Z čeho:** owner vidí jednu větu z významu runy samotné (jako pochodeň) a druhou, obecnou, ale výraznou, ze sféry. Jestli jsou to dvě věty na jednu kartu, nebo dva druhy
+   vět v knihovně, owner zatím neřekl.
+
+### Pravidla od Gemini a GPT — z čeho owner vybírá
+Stav: **sedí** = shodné s bodem 1–6 nebo kostrou · **konflikt** = rozhodne owner · **přebité** = novější ownerovo slovo platí jinak.
+| pravidlo | odkud | stav |
+|---|---|---|
+| jedna věta, karta = jméno, znak runy a věta, žádné vysvětlení | Gemini [architektura](konzultace/zdroj-gemini-runa-dne-architektura.md) 1, 3.1; GPT [návrh](konzultace/zdroj-gpt-navrh-denni-runy-2026-11-25.md) 4, 6 | **konflikt** s bodem 6, jestli nejsou dvě věty |
+| obstojí sama, i pro člověka, který runy nezná; ne hádanka, ne definice | Gemini architektura 1; GPT 2.3 | sedí |
+| třetí osoba, bez „you“ | Gemini architektura 3.2; owner 2026-11-26 „začneme 3. osobou“ | sedí |
+| žádná rada, pokyn ani předpověď; žádné „Today, notice…“ | Gemini architektura 3.3; GPT 2.1, 4 | sedí (jádro 4J1, 4J3) |
+| žádné „because“, druhá půlka nesmí vysvětlovat první; kontrast místo vysvětlení | Gemini architektura 3.5, hodnocení 25 vět; GPT 5 | sedí |
+| pestrá stavba vět, ne pořád „X does not Y; it only Z“ | Gemini architektura 3.6 | sedí s výhradou: figura smí, nejvýš jednou na runu (H74). Vzor s pochodní je právě tahle figura |
+| nezaměnitelný otisk runy, nesmí jít splést s jinou | Gemini architektura 3.4; GPT 6 | **konflikt**: záměna není vada (D 2026-11-28 (1)); GPT sám v 2.3 test rozpoznatelnosti odmítl |
+| hmotný obraz runy ve větě, sféra × Land/Craft | Gemini architektura 2, 4 | **přebité** bodem 1 (bez obrazu, 2026-12-06 a 2026-12-09); znak runy samé (pochodeň u Kenazu) bod 1 nezakazuje — **potvrdit** |
+| víc vět na runu, aby se neomrzela; při opakování jiný úhel | Gemini (kenaz-oblasti); GPT 6, 7 | sedí; počet: 2–3 na sféru (Gemini 2026-12-05) proti 5–7 na oblast (GPT) — **konflikt** |
+| vnitřní napětí jako dva póly téže síly, ne dobro a zlo | Gemini (kenaz-oblasti); GPT 3 | sedí (napětí sféry) |
+| konkrétní lidská zkušenost, něco i trochu nepohodlného | GPT 2.2, 2.4 | **konflikt** s bodem 1: situace patří do čtení a Zrcadla, ne do runy dne |
+| čtyři vrstvy (kotva, jádro, napětí, bod pozornosti) jsou nástroje autora, ne části textu | Gemini (kenaz-oblasti); GPT 3 | sedí |
+| délka 10–16 slov | kostra H67 (owner 2026-12-05) | **konflikt**: vzor s pochodní má 19 slov, GPT chce „trochu delší větu“ |
+| věta se čte za pět vteřin, konkrétní, ale otevřená pro vlastní projekci | Gemini velký rozhovor výměna 22 | sedí |
+| islandsky psát islandsky, ne překládat | Gemini architektura 5.4 | sedí (§2, 4J7) |
+
 ## 1. Rozhodnutí ownera
 - **2026-11-26:** *„vidím to tak, že Land a Craft by pro nás měly být směry, kudy se vydat“* (⚠️ přebito 2026-12-02: domén je **pět** — Land, Craft, Hearth, Wayfaring, Body; D 2026-12-02 (5)) → režimy obrazu **Land** (islandská příroda) a
   **Craft** (práce rukou); **Current** (město, technologie) zatím ne. Varianty runy dne = sféra × režim (otázka CODE-tune 16, owner potvrdil

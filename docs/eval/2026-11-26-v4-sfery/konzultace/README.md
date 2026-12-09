@@ -9,7 +9,8 @@
 | [pro-gemini-1.md](pro-gemini-1.md) | náš podklad pro Gemini | odpověď 1 |
 | [zdroj-gemini-odpoved-1.md](zdroj-gemini-odpoved-1.md) | odpověď na podklad | [odpoved-1-rozbor](odpoved-1-rozbor.md) |
 | [zdroj-gemini-odpoved-2.md](zdroj-gemini-odpoved-2.md) | věty runy dne Kenaz, reakce na rozbor 1 | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`) |
-| [zdroj-gemini-runa-dne-architektura.md](zdroj-gemini-runa-dne-architektura.md) | pravidla runy dne podle Gemini | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`) |
+| [zdroj-gemini-runa-dne-architektura.md](zdroj-gemini-runa-dne-architektura.md) | pravidla runy dne podle Gemini | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`); pravidla v [runa-dne](../runa-dne.md) oddíl 0 |
+| [zdroj-gpt-navrh-denni-runy-2026-11-25.md](zdroj-gpt-navrh-denni-runy-2026-11-25.md) | GPT: denní runa jedna věta, kritika „notice“, sedm významů Kenazu | [runa-dne](../runa-dne.md) oddíl 0 |
 | [zdroj-gemini-kenaz-oblasti.txt](zdroj-gemini-kenaz-oblasti.txt) | předchůdce rozhovoru o sférách (i PDF) | [sfery-2026-11-27-rozbor](sfery-2026-11-27-rozbor.md) |
 | [zdroj-gemini-gpt-sfery.txt](zdroj-gemini-gpt-sfery.txt) | co je sféra: owner × Gemini × GPT (i PDF) | [sfery-2026-11-27-rozbor](sfery-2026-11-27-rozbor.md) |
 | [zdroj-gemini-odpoved-3.md](zdroj-gemini-odpoved-3.md) | na kostru | [odpoved-3-rozbor](odpoved-3-rozbor.md) |
