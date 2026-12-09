@@ -45,7 +45,7 @@ nabídnout myšlenku či nový pohled · žádné předpovědi ani rady · runu 
 
 ## 7. Ownerovy poslední zprávy a odpovědi
 - Owner: *„Nebude to dělat v jednom textu. Máme buď runu, kde to může být popsané, a proto to člověk může otevřít, jakmile bude chtít, nebo nemusí.“* → GPT: denní runa
-  = název, symbol a *„jedna zajímavá, trochu delší věta“*; studijní materiál v Rune Collection. *„denní runa nesmí být závislá na tom, jestli člověk zná její význam“*.
+  = název, symbol a *„jedna zajímavá, trochu delší věta“*; studijní materiál v Rune Collection. *„denní runa nesmí být závislá na tom, jestli člověk zná její význam“*. <!-- doc-values:ok 2026-12-09: citace GPT: Kolekce run, ne tier -->
 - Owner: *„Jde mi o to, abys přicházel s vylepšeními v oblasti denní runy. Nechci odcházet od tématu.“* → GPT: vlastní vrstva „Rune of the Day“ u runy (moderní významy,
   lidské situace); i v jedné oblasti víc situací, aby se denní runa neopakovala; napřed jedna runa pořádně (Kenaz, 5–7 vět na oblast). *„Denní runa nemá člověku říkat, co
   runa znamená. Má mu nabídnout možnost, jak se její síla může projevit v jeho dnešním životě.“*
