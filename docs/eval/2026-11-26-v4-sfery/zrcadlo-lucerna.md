@@ -49,6 +49,19 @@ Owner 2026-12-09: *„to vzniklo z konverzace mezi mnou a Gemini, to je to, co b
 8. **Nádech a odstup** (107, 120): owner navrhl *„dechové cvičení, chvilka k zamyšlení“*; Gemini dech odmítl jako cizí postavě a nechal jen „chvilku k zamyšlení“. Owner pak sám: *„kde je nadšení, musí přijít i určitý nádech, odstup a další zakousnutí“*. Owner 2026-12-09 k tomu: *„Lucerna by mohla být taková mindfulness“*; rozhovor z 2026-12-09 ([zrcadleni-psychologie.md](zrcadleni-psychologie.md)) dává obsah: nádech před reakcí, přivítat a prohlédnout, co vyskočí.
 Co z toho owner výslovně odmítl: Lucerna se ptá na jeho případ (107), dlouhé texty a rady (118), opakování Zrcadla (123). Co ještě rozhodnuté není: jestli dva kroky s nabídkou koutů a úhlů, nebo jen nabídka otázek jako dnes v Asku (H119).
 
+### 2b. Jak lab chápe Lucernu (2026-12-09, k potvrzení ownerem; do kostry až po jeho ano)
+Owner 2026-12-09: *„Lucerna by měla být to, co jsem probral s Gemini … tak by to mělo být zapsané. Napiš, jak to chápeš!“* Vzorem je poslední Lucerna, kterou owner pochválil (výměny 121–122, *„obě lucerny už znějí lépe“*).
+1. **Co to je:** světlo, které drží Rúnar; kam ho namířit, volí člověk. Otevře se pod čtením i pod Zrcadlem.
+2. **Dvě otázky, žádná víc.** Obě nabízíme my a člověk smí napsat i vlastní.
+   - První zúží jeviště na kout (u práce třeba „začátek něčeho nového“ nebo „věc, která už běží“). Rúnar odpoví, co se v tom koutu obvykle děje.
+   - Druhá zvolí úhel: kde je prostor pro pohyb · co stojí zbytečnou sílu · co zůstává mimo zorné pole. Rúnar dá pohled, který člověk v běžném shonu přehlédne, a skončí jednou otázkou na cestu. Lucerna zhasne.
+3. **Krátce jako myšlenka:** jedna nebo dvě věty, kolem 20 slov.
+4. **Mindfulness ve větě, ne jako cvičení:** pauza, nádech, odstup jsou součástí popsané situace (*„Odstup v práci neznamená ztrátu tempa, ale prostor pro úpravu směru.“*), nikdy pokyn „nadechni se“.
+5. **Každý krok přinese něco nového:** neopakuje čtení, myšlenku ani Zrcadlo. Pod Zrcadlem bez obrazu.
+6. **Nic netvrdí o člověku:** neví, co dělá ani co cítí; nic o dětství; nehledá první vzpomínku; nekáže, nerozkazuje.
+7. **V pozadí má zásobu:** ke každému jevišti víc koutů a fází, aby měla odpověď i na situaci, kterou Zrcadlo neukázalo.
+Nejasné: H10 říká Standard jedna otázka, Premium dvě; Lucerna z rozhovoru má dva kroky pro každého.
+
 ## 3. Všechny návrhy Gemini z výměn 97–124 a co s nimi
 Úplný seznam, žádná výměna nechybí (hlídá `scripts/verify_kostra_v4.js`). Owner 2026-12-08: *„co ještě jsi nepřevzal, mě o tom neinformoval?“*
 | výměna | návrh Gemini | co s ním | proč |

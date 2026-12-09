@@ -122,3 +122,45 @@ Síla: silné = velké studie nebo souhrny · střední = menší studie · slab
 5. **Víc ohrožení:** lidé s traumatem z dětství nebo posttraumatickou poruchou, se sklonem k disociaci, po psychóze, v čerstvé tísni; po čerstvé ztrátě blízkého psaní o ní nepomohlo (Stroebe 2002).
 6. **Nádech a pauza před reakcí:** nízké riziko (souhrn studií dechových cvičení 2023; střední).
 7. **Jak to dělají jiní:** pozvání místo příkazu, kdykoli přestat (Treleaven, trauma-citlivá mindfulness); Headspace a Calm odkazují při traumatu na odborníka; svépomocná příručka Světové zdravotnické organizace staví na ukotvení v přítomnosti, ne na hledání ve vzpomínkách.
+
+## 8. Co z návrhů Gemini použít teď, co později a co ne (owner 2026-12-09 večer)
+Owner: *„ty to máš celé přečíst … potřeba je tam něco dobré, co teď můžeme použít, nebo něco, co můžeme použít později“* · jeviště *„zní tak, že si člověk může hned představit, co pod ním je a kam by měl jít jeho zájem“*, roviny se tím nezahazují.
+| návrh (výměna) | kdy | k čemu |
+|---|---|---|
+| čtyři roviny (1) | **teď** | úhly druhé otázky Lucerny; Gemini je tam dal už 2026-12-08 ve výměně 111 jinými slovy |
+| brzda: nádech, odstup (3) | **teď** | mindfulness v Lucerně, přirozeně ve větě, aby si toho člověk ani nevšiml (owner bod 8; vzor výměna 122 z 2026-12-08: *„Odstup v práci neznamená ztrátu tempa, ale prostor pro úpravu směru.“*) |
+| přivítat a prohlédnout bez boje (3) | **teď** | tón Lucerny: reakci popsat jako něco, na co se dá podívat, ne co se musí porazit |
+| stopa v minulosti (2) | **teď, hlídat** | nabízená otázka „kdy už jsem něco podobného zažil“; míří do nedávné zkušenosti, ne k prvopočátku (pravidla níž) |
+| co ano a co ne, zpětné ohýbání (1) | **teď** | pravidla Lucerny |
+| zkouška odmítnutí a „končí pojmenováním“ (1) | **teď** | kontrola každého textu Zrcadla a Lucerny |
+| hloubkoměr: jde jen tak hluboko, jak chce (4) | **teď** | Standard a Premium, nic se nevnucuje |
+| šest obran M1–M6 (6) | **později** | kontrolní seznam pro psaní „dvou cest“ v Zrcadle (tlačit silou × ztuhnout = napětí Taking Shape) |
+| hlavní roviny runy (5, 7) | **později** | přiřadit sféře, ne runě, až budou sféry dalších run |
+| pět rodin run (5, 7) | **později** | směr k ověření; owner: *„je na nás, abychom ho rozšířili, nebo třeba i opustili“* |
+| sedm podob odrazu, potvrzení (0) | **později** | zásoba úhlů Lucerny; potvrzení podle rešerše 7.1 spíš teď |
+| cesta ke kořeni, první vzpomínka (3, 4, 6) | **ne** | owner: *„to je na delší práci s uživatelem, což během našeho krátkého čtení neděláme“* |
+| špatně položená otázka (0) | **ne** | verdikt o člověku |
+| štítky M1–M6 člověku (6) | **ne** | tvrzení o člověku |
+
+**Pravidla od ownera 2026-12-09 (večer):**
+1. Mindfulness je v Lucerně skrytě ve větě, ne jako cvičení: *„přirozeně ve větě popsat a použít mindfulness tak, aby o tom uživatel ani nevěděl“*.
+2. Nic o dětství: *„pozor na to, abychom někomu netvrdili nic o dětství“*; lab to při psaní kontroluje.
+3. Hledání ve vzpomínkách: *„budeme to používat, jen mi dávej varování, pokud to bude mířit tím směrem, a já řeknu, jestli dobře, nebo ne“*.
+4. Žádná zkratka na začátek: *„nevím, jestli budeme dělat takovouhle zkratku a říkat člověku, že má jít hned na začátek“*.
+
+## 9. Rúnar proti tomu, co lidé chtějí (hluboká analýza 2026-12-09, tři čtenáři: produkční data, plány V4, kód appky)
+**Hranice dat:** produkční čtení jsou skoro celá ownerovo testování (sol, 169 čtení, 3 účty, 160 z jednoho), 9 verzí promptu ve vzorku 30; čísla říkají, co appka dělá, ne jak na ni reagují cizí lidé. Sol od 2026-10-15 jediný model v produkci.
+| co lidé chtějí / co jim vadí | v2 dnes (doklad) | V4 plán | verdikt |
+|---|---|---|---|
+| vodítko, úleva, rituál | čtení krátké (medián 61 slov), předpověď 0/30; Ask úlevu spíš odmítne | kruh runa dne → čtení → Zrcadlo → Lucerna; proklik z runy dne zatím chybí; nálada zatím nic nemění | částečně |
+| pohled zvenku, slepé místo | čtení v5.40+ nese mechanismus v 10 ze 13; **Ask převypráví čtení** (asi 80 % vět; owner si stěžoval ve 3 z 30 otázek: *„You just repeated what is the reading saying“*) | věta 3, ✦ o krok dál, Lucerna „učí dívat se jinak“ | čtení částečně, **Ask nesedí** |
+| okamžitá odpověď přes intuici | rada 0/30, tělo končí otázkou 16/30, ✦ otázka 26/30 | Zrcadlo nic nevyčerpá, Lucerna končí otázkou | sedí; pozor na řetěz samých otázek |
+| podlézavost, jen pozitivní | lichotka 0/30, čistě pozitivní 1/30 | pravidla proti zrcadlení a zpětnému ohýbání | sedí; pravidlo proti zrcadlení Asku (`v2/runar-character.js:2426`) přenést do Lucerny výslovně |
+| příliš vysvětlené | slovníková věta „X stands for …“ 30/30 (záměr od v5.01); **pojistka v Asku 66 %** (99/151); Ask kolem 90 slov; runa dne medián 74 slov | runa dne ~20 slov, bez definice runy ve čtení, Zrcadlo ~20 slov, Lucerna ~20 slov, méně je více | **V4 jde správně, silně**; vrstev ale přibývá |
+| šablona, opakování | stejná kostra 4 vět ve všech 30; začátky „At the / You stand / You see“ 44/143; dvě čtení Kenazu skoro shodná; Ask začíná slovy tipu | sféry, obraz, který člověk nečetl, klec slovníku; Zrcadlo a runa dne ale psané dopředu = stejné pro všechny | **nesedí v2, V4 částečně** |
+| strašení, obviňování | strašení 0/30; výčitka 4/30, jen v v5.40+ (*„What you put up with can end up in charge.“*) | těžká runa smí říct, co zůstane | sedí; čím ostřejší úhel, tím blíž výčitce |
+| napřed co drží, pak co drhne | obojí 20/30, jen těžkost 8/30, pořadí nedodržené; dnešní runa dne míří jen na potíž („co ti chybí, co přehlížíš, čeho je moc“) | dvě cesty bez známky; pořadí nerozhodnuté | částečně |
+| dvojí možnost o čtenáři („may be X, or Y“) | 9/30; tvar Barnumova efektu, který rešerše povoluje jen v obraze (`proc-se-clovek-pozna.md` ř. 24) | Zrcadlo ve „dvou cestách“ o lidech obecně | v2 nesedí; ve V4 hlídat |
+| význam runy v různých souvislostech (recenze) | **nikde**: Kolekce, web i popup mají jeden obecný výklad; ani jedna z 25 run nemá lásku, práci, zdraví | oblast před čtením zmizí; Zrcadlo s pěti jevišti je nejblíž, ale jen pro sféru a až po čtení | **neděláme** |
+| denní runa (recenze) | hotová (75 textů EN, IS, upozornění, deník), ale **otevřená jen testerům** (`v2/runar-config.js:154`) | krátký aforismus, který vede do čtení | částečně |
+| přirozená angličtina (recenze, jen úryvek) | angličtinu nikdo na přirozenost neměřil; islandština má nástroje a čísla | — | nevíme |
