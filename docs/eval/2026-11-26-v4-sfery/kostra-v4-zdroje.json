@@ -1292,11 +1292,12 @@
   },
   "H121": {
    "typ": "rozhodnutí",
-   "overeno": "sedí s H77 (runa dne není obraz, z napětí sféry) a H66 (✦ je to, co si člověk odnese); upřesňuje: dotýká se tématu sféry, ne obrazu; styl neosobního aforismu; role proti ✦. Otevřené: jedna nebo dvě věty (runa + sféra), znak runy ve větě, délka vzoru 19 slov proti 10–16 (H67) — runa-dne.md oddíl 0",
+   "overeno": "sedí s H77 (runa dne není obraz, z napětí sféry) a H66 (✦ je to, co si člověk odnese); upřesňuje: dotýká se tématu sféry, ne obrazu; styl neosobního aforismu; role proti ✦. Otevřené: jedna nebo dvě věty (runa + sféra), znak runy ve větě, délka vzoru 19 slov proti 10–16 (H67) — runa-dne.md oddíl 0; večer: delší věta smí (vzor s pochodní 19 slov, mění 10–16 z H67), 3–5 vět, dva druhy denní věty (z runy a ze sféry) — výklad labu v runa-dne.md oddíl 0 bod 6",
    "puvod": {
-    "otisk": "d4281ffa11bd",
+    "otisk": "bdb5a088c765",
     "kde": [
-     "2026-12-09 19:46 session 12b7cce8"
+     "2026-12-09 19:46 session 12b7cce8",
+     "2026-12-09 20:23 session 12b7cce8"
     ],
     "nejnizsi_shoda": 0.98,
     "priznaky": [
