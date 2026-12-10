@@ -188,7 +188,7 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 | deník a týden | [souhrn týdne](../2026-11-19-souhrn-tydne/README.md) · BACKLOG „Deník runy dne“, „Souhrn týdne“ | první ukázky souhrnu, co z deníku už běží | 📦 |
 | Kenaz rozebraný | [kenaz-rozbor.md](../2026-12-01-kenaz-sfery/kenaz-rozbor.md) · [kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) · [kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) · [kenaz-obrazy-ze-skladacky.md](../2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md) | jádra, vrstvy, stíny a metoda · sféry a otázky · **zdroje vět, napětí každé sféry, vzor co od které věty chceme** · obrazy | ✅ zkušební runa |
 | Kenaz v produkci | [README.md](../2026-12-01-kenaz-sfery/README.md) · [obrazy-navrh.json](../2026-12-01-kenaz-sfery/obrazy-navrh.json) · [sfery-data.json](../2026-12-01-kenaz-sfery/sfery-data.json) | test P22, obrazy a řízení sfér S1–S3 | ✅ |
-| runa dne | [runa-dne.md](runa-dne.md) (oddíl 11 = platný směr) | věty z napětí sféry pro Kenaz; starší návrhy | ✅ |
+| runa dne | [runa-dne.md](runa-dne.md) (oddíl 0 = co platí) | pravidla se zdrojem a stavem; věty z napětí sféry pro Kenaz; starší návrhy | ✅ |
 | runa dne, starší lab | [lab 2026-11-14](../2026-11-14-runa-dne/README.md) | knihovna, která dnes běží v appce | 📦 |
 | lidské situace | [knihovna/lidske-situace.md](knihovna/lidske-situace.md) | **archetypy situací** s oporou v popisech run; Kenaz má jednu ke každé sféře | ✅ protříděno 2026-12-06 |
 | proč se člověk pozná | [proc-se-clovek-pozna.md](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md) · [zasady-pusobeni.md](zasady-pusobeni.md) | pět znaků obrazu, výzkum · jak má Rúnar působit | 📦 |

@@ -21,6 +21,13 @@ Budeš to předávat Code V4“*).
 7. **Délka:** smí být delší, kolem 20 slov jako vzor s pochodní (owner *„ano, takhle je delší“*). **Počet:** 3–5 vět (owner *„3–5 může být ten počet“*).
 8. **Znak runy** (pochodeň, oheň, světlo u Kenazu) ve větě smí: je to význam runy, ne scéna z obrazu sféry. Návrh labu ho zakázat byl bez důvodu, stažen. **Smí neznamená všude**
    (owner 2026-12-09 *„to, že všechno bude světlo, nic neřeší“*): nanejvýš jedna věta ze skupiny, ostatní říkají, co symbol znamená v životě (klec slovníku, kostra H89).
+9. **Člověk se v ní musí poznat** (owner 2026-12-10, [Sféry runového výkladu](konzultace/zdroj-gemini-sfery-vykladu-2026-12-10.md) výměna 23, kostra H125). Vzor: *„Generosity stops being a gift the moment it starts costing the ground
+   you stand on.“* — owner *„to je ono. Krátké, úderné a spousta lidí se v tom pozná a hned si řeknou, to jsem já. Co mám dělat?“*. Věta řekne pravdu o světě a místo, kde se zlomí; o čtenáři nic
+   netvrdí a odpověď nedá. **Žádná slova ze jména sféry**, aby se vrstvy neopakovaly (výměna 22).
+10. **Denní runa je pozvánka do čtení, ne jeho náhrada** (výměna 11). Co si člověk odnese na zbytek dne, dává až ✦ a Zrcadlo. Variant je potřeba víc, runa může padnout i třikrát za týden.
+11. **Nedořešené:** Gemini z vzoru udělal šablonu *[hodnota] přestává být [přínosem] ve chvíli, kdy …* a owner ji pochválil (výměna 24); stejná stavba pořád dokola se ale omrzí (H74). Návrh labu V4: tři věty
+   na sféru, každá jiným tvarem, aspoň jedna končí na silné straně ([retezec-gemini.md](retezec-gemini.md) oddíl 3 bod 4). Ukázky jsou všechny ze sféry; jestli dál platí i věta o runě samé (bod 6), tam
+   owner nezrušil, ve výměně 11 naopak chtěl víc variant *„podle mechaniky runy samotné“*.
 
 ### Pravidla od Gemini a GPT — z čeho owner vybírá
 Stav: **sedí** = shodné s bodem 1–6 nebo kostrou · **konflikt** = rozhodne owner · **přebité** = novější ownerovo slovo platí jinak.
@@ -36,7 +43,7 @@ Stav: **sedí** = shodné s bodem 1–6 nebo kostrou · **konflikt** = rozhodne 
 | hmotný obraz runy ve větě, sféra × Land/Craft | Gemini architektura 2, 4 | scéna ze sféry **přebitá** bodem 1; znak runy samé smí (bod 8) |
 | víc vět na runu, aby se neomrzela; při opakování jiný úhel | Gemini (kenaz-oblasti); GPT 6, 7 | sedí; počet 3–5 (bod 7) |
 | vnitřní napětí jako dva póly téže síly, ne dobro a zlo | Gemini (kenaz-oblasti); GPT 3 | sedí (napětí sféry) |
-| konkrétní lidská zkušenost, něco i trochu nepohodlného | GPT 2.2, 2.4 | **přebité**: životní situace patří Zrcadlu (owner s labem V4 2026-12-09, [zrcadleni-psychologie.md](zrcadleni-psychologie.md)); runa dne ji nepopisuje |
+| konkrétní lidská zkušenost, něco i trochu nepohodlného | GPT 2.2, 2.4 | **zčásti sedí**: člověk se ve větě musí poznat (bod 9), situaci ale věta nepopisuje, ta patří Zrcadlu ([retezec-gemini.md](retezec-gemini.md)) |
 | čtyři vrstvy (kotva, jádro, napětí, bod pozornosti) jsou nástroje autora, ne části textu | Gemini (kenaz-oblasti); GPT 3 | sedí |
 | délka 10–16 slov | kostra H67 (owner 2026-12-05) | **přebité**: smí být delší, kolem 20 (bod 7) |
 | věta se čte za pět vteřin, konkrétní, ale otevřená pro vlastní projekci | Gemini velký rozhovor výměna 22 | sedí |

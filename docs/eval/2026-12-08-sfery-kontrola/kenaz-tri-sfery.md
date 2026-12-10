@@ -107,6 +107,9 @@ podruhé, tentokrát v runě dne.
 
 Nikdo je zatím neposuzoval; islandsky až po výběru. Oddíl 2b je tím přebitý.
 
+**2026-12-10:** sada vznikla před ownerovým *„v denní runě se člověk musí poznat“* (`docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0 bod 9). Až se k ní owner vrátí, napřed každou větu zkusit proti bodům 9 a 10;
+hned vidět: *„… from then on, the material has a say“* a *„To become one thing …“* jsou spíš postřeh než věta, ve které by se člověk poznal.
+
 ## 3. Zrcadlo, jeviště, Lucerna — kontrola proti ownerovým slovům
 **Sedí:** Zrcadlo bez obrazu, pět jevišť, jedno nebo dvě podle tarifu, Lucerna = Ask, pod Zrcadlem bez obrazu, otázky nabízíme my (výměny 105–121, H118, H119).
 
