@@ -14726,3 +14726,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   Otevřené: jedna nebo dvě věty (runa + sféra), znak runy (pochodeň) ve větě, délka (vzor 19 slov, kostra 10–16), počet vět na sféru.
 - **Nosič:** scripts/verify_kostra_v4.js (H121 v kostře, rozhovor s řádkem v rejstříku)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `runa-dne.md` — v témže commitu.
+
+## 2026-12-10 (1) — Řetěz V4 od runy dne po Lucernu 2: Zrcadlo je jedno a obecné, jeviště až v Lucerně 1, Lucerna 2 je mindfulness
+
+- **Rozhodl:** owner 2026-12-10 (rozhodnutí): *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*; (pokyn) *„budou tam asi i chyby, tak pokud je najdeš, navrhni řešení“*.
+  K částem v rozhovorech s Gemini: *„Zrcadlo jako univerzální průsečík je myslím přesně to, co potřebujeme“*, *„v denní runě se člověk musí poznat“*, k mapě sfér (směr) *„dobrý základ pro další práci“*.
+- **Co:** kostra H122–H125. Zrcadlo jedno na sféru bez oblasti života (mění 2026-12-08 (4) v tom, kde se jeviště vybírá); Lucerna má dva kroky, první s připravenými volbami a s celým obrazem bez oblasti, druhý mindfulness skrytě ve větě.
+  Jména sfér 2–4 slova a pod nimi věta, která ukáže obě strany. Rozbor, chyby, opravy a ukázka Gebo: `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`. Oba rozhovory uložené doslova.
+- **Otevřené:** tarify vrstev (owner: rychlý náčrt); zůstane-li čtení celé v obraze a kdo ho píše; opravy labu k textům Gemini. V appce se nic nezměnilo.
+- **Nosič:** scripts/verify_kostra_v4.js (H122–H125 v kostře, každá výměna rozhovoru s řádkem, co s ní)
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md`, `zrcadlo-lucerna.md`, `zrcadleni-psychologie.md` — týž den.
