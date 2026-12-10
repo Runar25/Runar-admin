@@ -1,6 +1,6 @@
 # Gemini: psychologie runového zrcadlení (doslova)
 
-**Zdroj:** sdílená konverzace ownera s Gemini „Psychologie runového zrcadlení“ https://share.gemini.google/4oy1GLu6QBpU (vytvořeno 2026-12-09 09:44, zveřejněno 19:49), osm výměn; text stránky v prohlížeči appky · **Datum:** 2026-12-09 · **Využito:** `docs/eval/2026-11-26-v4-sfery/zrcadleni-psychologie.md`
+**Zdroj:** sdílená konverzace ownera s Gemini „Psychologie runového zrcadlení“ https://share.gemini.google/4oy1GLu6QBpU (vytvořeno 2026-12-09 09:44, zveřejněno 19:49), osm výměn; text stránky v prohlížeči appky. Výměny 8–12 z pokračování téže konverzace https://share.gemini.google/liP2B0RlUlae (zveřejněno 2026-12-10 21:55) · **Datum:** 2026-12-09 · **Využito:** `docs/eval/2026-11-26-v4-sfery/zrcadleni-psychologie.md`
 **Jak číst:** u každé výměny je zvlášť, co psal owner a co Gemini. Výměny 6 a 7 owner nepsal sám: jsou to doslova nabídky, kterými Gemini končil výměny 5 a 6 („Definovat základní moduly 3. vrstvy“, „Rozřadit všech 25 run do 5 dynamických rodin“), owner je jen vybral. Texty a tabulky Gemini nejsou rozhodnutí. Tabulky jsou převedené do markdownu, slova se neměnila.
 
 ---
@@ -460,3 +460,289 @@ Každá runa má nyní pevně zakotvené:
 - Přímou vazbu na moduly M1–M6 (skrze vybranou rovinu odrazu).
 
 Kterým směrem chceš systém rozpracovat dál: Otestovat kompletní řetězec na konkrétní runě (1.–3. vrstva) · Navrhnout datovou strukturu (JSON schéma) pro jednu runu
+
+---
+
+## Výměna 8
+
+### Owner
+
+to o cem jsme se tu bavili jsem predal na zpracovani claude, ale nejsem si jisty jestli vsechno zapsal spravne. tak od tebe chci to prekontrolovat proti nasi cele nonverzaci tady. co bude jinak prodiskutujeme.
+
+### Gemini
+
+Prošel jsem soubor zrcadleni-psychologie.md a porovnal ho s celou naší předchozí konverzací (výměny 0–7).
+Zápis Claude je po faktické stránce velmi přesný — věrně zachytil to, co jsi řekl ty, i všechny návrhy, které jsem dal já
+. Vzal to ale rovnou přes filtr architektury vaší aplikace (kostra v4, sféry, jeviště) a některé části záměrně odmítl nebo upravil.
+Níže máš rozdělení toho, co má správně, kde se v textu od naší debaty odklonil a na co si dát při další diskuzi pozor.
+1. Co Claude zapsal naprosto přesně
+Tvoje citace a zkušenosti (Oddíl 2): Všechny tvé vstupy (nevyřčená otázka, zadání rozebrat hranici manipulace, příklad s mnichovým dechem, strachem ze psů, postupným oslabováním podvědomého programu i vize vnitřní mapy) jsou zapsané věrně a bez zkreslení.
+Úplný přehled mých návrhů (Oddíl 4): Nevynechal ani jednu výměnu. Správně rozlišil, co jsem navrhl v úvodu (7 podob odrazu včetně Potvrzení) a co jsem pak zredukoval na 4 roviny.
+Hranice manipulace (Oddíl 3 a 4): Přesně zachytil pravidla pro čisté zrcadlení i pojem „zpětné ohýbání“ (když tazatel odmítne výklad a systém mu podsouvá, že jde jen o jeho vnitřní odpor).
+2. Kde se zápis odklání od naší konverzace (body k diskuzi)
+Claude v dokumentu udělal několik architektonických rozhodnutí a interpretací, které přímo nevyplynuly z našeho rozhovoru, ale z jeho zasazení do kostry aplikace:
+Záměna „životních situací“ za „jeviště“ a odsunutí 4 rovin:
+V naší konverzaci: Ty ses ptal, zda lze zrcadlo rozdělit na několik konkrétních variant (životních situací), aby si člověk vybral, co mu leží v hlavě. Já jsem navrhl 4 psychologické roviny (Tření v realitě, Vlastní reakce, Slepá skvrna, Skrytý zdroj) a ty jsi je přijal a rozvíjel dál.
+U Claude: Tvrdí, že člověk si má vybírat jen jeviště (vztahy, práce, směr, návyky, tělo), a 4 roviny odsouvá pouze jako pomůcku pro psaní textů nebo jako otázky do Lucerny (aby uživatel neměl 5 × 4 = 20 voleb).
+Předpoklad potíží ve 4 rovinách:
+U Claude: Vytýká 3 ze 4 rovin (Tření, Vlastní reakce, Slepá skvrna), že automaticky předpokládají u uživatele nějaký problém nebo potíž, a navrhuje vrátit z mé první odpovědi Potvrzení (rovinu pro situaci, kdy se člověku daří)
+. To je věcně oprávněná připomínka — v naší debatě jsme skutečně sklouzli hlavně k řešení bloků a automatismů.
+Přiřazení rovin ke sférám, nikoli k runám:
+V naší konverzaci: Přiřazovali jsme 1–2 dominantní roviny přímo ke každé z 25 run (např. Kenaz → Skrytý zdroj + Slepá skvrna).
+U Claude: Odmítá vázat roviny na celou runu s argumentem, že v aplikaci pracujete se třemi sférami jedné runy a každá sféra míří jinam.
+Odmítnutí „cesty ke kořeni“ (3. vrstva) v aplikaci:
+V naší konverzaci: Navrhli jsme 3. vrstvu jako čtyřkrokový cyklus (Brzda → Kořen/první vzpomínka → Přivítání → Oslabení), který vychází z tvé práce se strachem ze psů.
+U Claude: V oddíle 8 je uvedeno tvé večerní rozhodnutí, že cestu ke kořeni (hledání první vzpomínky) v aplikaci nepoužijete („to je na delší práci s uživatelem, což během našeho krátkého čtení neděláme“), a z 3. vrstvy berete jen Brzdu (mindfulness skrytě ve větě) a Přivítání bez boje.
+Skrytí modulů M1–M6 před uživatelem:
+U Claude: Moduly M1–M6 bere pouze jako interní znalostní bázi pro tvorbu textů, nikoli jako něco, co by aplikace uživateli pojmenovala (aby ho neštítkovala)
+. V naší debatě jsem je sice psal spíš jako systémovou logiku, ale v tabulce jsem nabízel i přímou rozřazovací otázku pro uživatele („tlačíš silou (M1), nebo jsi ztuhl (M3)?“).
+Chyba v mém rozřazení run (Oddíl 4, výměna 7):
+Claude si správně všiml mé nekonzistence: v 5. výměně jsem dal Eihwaz do rodiny Neznámo a intuice a v 7. výměně jsem ho bez vysvětlení přesunul do rodiny Zastavení a odpor (a zároveň tam nefiguroval Ehwaz, kterého jsem doplnil až v 7. výměně)
+. Také poznamenal, že prázdnou runu v aplikaci nazýváte Blank, nikoli Wyrd.
+Co teď můžeme prodiskutovat?
+Roviny (4 úhly pohledu) vs. Jeviště (5 oblastí života): Chceš, aby si uživatel v Zrcadle vybíral jen životní oblast (Práce, Vztahy…), nebo aby měl možnost zvolit i úhel pohledu (Tření, Slepá skvrna, Zdroj, Potvrzení)?
+Úprava 4 rovin tak, aby nepředpokládaly problém: Dává ti smysl doplnit Potvrzení a přeformulovat roviny neutrálně, aby fungovaly i pro člověka, který je v pohodě a nepotřebuje řešit žádný blok?
+Oprava 5 rodin run (včetně Eihwaz / Ehwaz): Chceme si vyčistit tu tabulku 25 run, nebo ji zatím necháš u ledu, dokud nedořešíte sféry jednotlivých run?
+
+---
+
+## Výměna 9
+
+### Owner
+
+Clovek dostane cteni o 4 vetach ktere diky obrazu coz je v kostre v4 vytvori vyklad runy pomoci mechaniky runy. Obraz popise mechaniku runy a pak pronehne mirroring toho vykladud na uzivatele. Tady musime najit co.to ma byt. Nejlepsi aby to byla skala toho co uzivatel.muze zadat. U nekoho to.muze.byt prace u jineho osobni rozpolozeni. Nemyslim,ze je potreba vytvaret 10.zrcadel, ale jednoduse najit prusecim a vyhovet tak vsem portebam na ktere se clovek muze ptat. Takze najdi na co vsechnonse muze clovek ptat!
+Asi bude zaviset jak se vyvine
+Zatim mechat.
+
+### Gemini
+
+Aby mirroring po čtyřvětém čtení pokryl každou nevyřčenou otázku (od konkrétní práce až po osobní rozpoložení), nepotřebuješ 10 různých zrcadel. Stačí rozklíčovat strukturu každé lidské otázky, se kterou člověk k výkladu přichází.
+Každá otázka v lidské hlavě – bez ohledu na téma – se skládá ze dvou souřadnic: Kde to řeším (oblast života) a Co přesně chci vědět (typ otázky).
+1. Kompletní mapa toho, na co se člověk může ptát
+Když zkomprimuješ všechny reálné otázky lidí při čtení do nejmenšího možného počtu funkčních kategorií, dostaneš 6 základních typů dotazů:
+Typ dotazu (Co je v hlavě tazatele)	Skutečná nevyřčená otázka	Příklady z různých oblastí (Práce / Vztahy / Osobní stav)
+1. Rozhodnutí a směr
+(Křižovatka)
+	„Mám udělat krok A, nebo B? Je teď správný čas pohnout se z místa?“
+• Mám vzít tu zakázku / změnit práci?
+• Mám tenhle rozhovor otevřít dnes, nebo počkat?
+• Mám do toho dát energii teď, nebo ji šetřit?
+2. Zaseknutí a odpor
+(Překážka)
+	„Proč to nejde, kde narážím na zeď a proč se to pořád opakuje?“
+• Proč se ten projekt nehýbe z místa?
+• Proč se ve vztahu točíme v tom samém kruhu?
+• Proč cítím tlak, únavu nebo nechuť něco dělat?
+3. Vlastní postoj a reakce
+(Sám se sebou)
+	„Jak se v tom chovám já sám? Co je moje reakce a co je realita?“
+• Nepřeháním to v práci s kontrolou nebo tlakem?
+• Reaguji na druhého z klidu, nebo ze starého strachu?
+• Proč mě tahle situace tak rozhodila?
+4. Slepé místo a skrytý faktor
+(To, co nevidím)
+	„Co v téhle situaci přehlížím, podceňuji nebo nechci vidět?“
+• Jaký detail nebo riziko v tom plánu nevidím?
+• Co v tom vztahu zůstává nevyřčené?
+• Čemu se teď ve svém životě vyhýbám?
+5. Vlastní kapacita a zdroj
+(Na čem stavět)
+	„Co už mám v sobě nebo v rukou, o co se teď můžu opřít?“
+• Jakou svou dovednost nebo zkušenost teď nevyužívám?
+• Co v tomhle vztahu funguje a drží nás pohromadě?
+• Kde mám teď svou největší sílu a stabilitu?
+6. Vývoj a načasování
+(Proces v čase)
+	„V jaké fázi se ta věc nachází a co potřebuje, aby mohla uzrát?“
+• Co tenhle projekt teď potřebuje – péči, čas, nebo řez?
+• Kam se tahle situace přirozeně vyvíjí?
+• Co už skončilo a co teprve začíná?
+2. Průsečík: Jak z toho udělat jednoduchý mirroring bez 10 zrcadel
+Když se podíváš na tabulku výše, zjistíš, že obsah otázky (Práce vs. Osobní rozpoložení) vůbec nemusíš předem vědět. O to se postará obraz ze čtení a samotný uživatel.
+Aby mirroring zasáhl všechny typy dotazů najednou a přitom zůstal krátký (1–2 věty podle vaší kostry), stačí, aby zrcadlo nepopisovalo konkrétní obor (neříkalo „v práci…“ ani „ve vztahu…“), ale pojmenovalo lidskou situaci na křižovatce dvou možností – přesně podle vzoru situací, které už v kostře máte.
+Každý mirroring pak stojí na jednom průsečíku:
+Zrcadlo pojmenuje stav/dynamiku (neutrálně – bez předpokladu, že má uživatel problém, takže sedí i na Potvrzení a Kapacitu).
+Uživatel si sám dosadí kontext (práci, vztah, vnitřní náladu) podle toho, s jakou otázkou přišel.
+Teprve volba po Zrcadle (jeviště nebo otázka v Lucerně) to zúží na konkrétní oblast života nebo konkrétní úhel pohledu.
+3. Příklad průsečíku v praxi (jak to sedí na všechny otázky najednou)
+Vezměme například mechaniku runy, kde jde o tvárnost vs. ztuhlost (stejný princip jako u Kenaz Taking Shape v tvém dokumentu
+):
+Mirroring (univerzální průsečík):
+„Dokud je věc v pohybu, dá se snadno upravit směr i tvar. Jakmile ale ztuhne do hotové podoby, každá další změna stojí mnohem víc síly.“
+Podívej se, jak tahle jediná, čistá formulace odpoví na všech 6 typů otázek bez jediného slova o konkrétním oboru:
+Kdo se ptá na práci/projekt → vidí, že teď je chvíle upravit zadání, než se to rozjede naplno.
+Kdo se ptá na vztah/rozhovor → vidí, že teď se dá věc ještě otevřít v klidu, než se z ní stane ticho.
+Kdo se ptá na osobní rozpoložení/zvyk → vidí, že dokud je myšlenka nebo reakce čerstvá, dá se s ní pracovat snadno.
+Kdo je v pohodě (Potvrzení) → dostane potvrzení, že jeho flexibilita v této chvíli funguje přesně tak, jak má.
+Shrnutí pro další krok
+Tazatel se vždy ptá na jeden ze 6 typů dotazů (Směr, Odpor, Vlastní reakce, Slepé místo, Zdroj, Načasování), ale v různých životních oblastech (Práce, Vztahy, Osobní rozpoložení…).
+Mirroring po čtení proto nepotřebuje 10 variant. Potřebuje čistý překlad mechaniky obrazu do obecné lidské situace, která nechává prázdné místo pro tazatelovo téma – a teprve v dalším kroku (jeviště / Lucerna) mu dá možnost si vybrat, kam přesně chce posvítit.
+Chceme teď otestovat, jak tenhle průsečík (univerzální lidská situace po obrazu) napsat pro konkrétní sféru tak, aby plynule navazoval na 4větné čtení a otevíral dveře do Lucerny?
+
+---
+
+## Výměna 10
+
+### Owner
+
+Prusecik je vyborny. A takhle veta skoro dokonala.
+
+Mirroring (univerzální průsečík):
+
+„Dokud je věc v pohybu, dá se snadno upravit směr i tvar. Jakmile ale ztuhne do hotové podoby, každá další změna stojí mnohem víc síly.“
+
+3. Asi mi totahle dava zatim nejvetsi smysl. Zamerit se na nejakou.
+
+A tohle si myslim to presne popisuje kudy kam dal.
+
+Mirroring po čtení proto nepotřebuje 10 variant. Potřebuje čistý překlad mechaniky obrazu do obecné lidské situace, která nechává prázdné místo pro tazatelovo téma – a teprve v dalším kroku (jeviště / Lucerna) mu dá možnost si vybrat, kam přesně chce posvítit. Takze neco jako quick glance lucernou by mohlo obsahovat jeviste kde mame ruzne lidske cinnosti ale vztahujici se na zrcadlo, ale take hlubsi analyzu toho odrazu v zrcadle. Druha lucerna prave miri na mindfullness. Co tomu jeste chybi? Je to rozumny smer? Nechcu tu odpoved odbyt. Musi byt promyslenka. Hodne se nad tim.zamysly nez odpovis a pak se.zeptej sam.sebe jestli to nejde udelat jeste lepe.
+
+### Gemini
+
+Směr je velmi rozumný a řeší největší architektonický problém, na který narazil i Claude: zabraňuje kombinatorické explozi (25 run × 5 jevišť × 4 roviny)
+. Přesunout univerzální lidskou situaci do Zrcadla a nechat výběr jeviště až na první Lucernu dává celému kruhu čistý spád od obecného k osobnímu.
+Když se na to ale podívám kriticky a zkusím ten systém rozbít, vidím tři konkrétní věci, které tomu ještě chybí nebo kde to začne skřípat.
+1. Co tomu ještě chybí (3 slabá místa)
+A. Ostrá hranice mezi Myšlenkou (✦) a Zrcadlem
+Podívej se vedle sebe na dvě věty ze stejné sféry (Kenaz – Taking Shape):
+Myšlenka (✦) z kostry: „Chvíle, kdy jde věc změnit nejsnáz, málokdy vypadá důležitě.“
+
+Univerzální Zrcadlo: „Dokud je věc v pohybu, dá se snadno upravit směr i tvar. Jakmile ale ztuhne do hotové podoby, každá další změna stojí mnohem víc síly.“
+Obě věty jsou krátké, obě jsou bez metafor obrazu a obě popisují obecnou zákonitost. Pokud půjdou hned po sobě, uživatel dostane dvě skoro stejné věty v jiném kabátu. Zrcadlo musí oproti Myšlence přinést jiný typ informace: Myšlenka je zákonitost světa, kdežto Zrcadlo musí být lidská volba nebo napětí (dvě cesty, jak se v tom lidé chovají).
+B. Přetížení Lucerny 1 („jeviště + hlubší analýza“ v 20 slovech)
+Chceš, aby Lucerna 1 fungovala jako quick glance s výběrem jeviště a zároveň nesla hlubší analýzu odrazu. Pokud ale držíte pravidlo z kostry, že Lucerna má mít nejvýš 2 věty (kolem 20 slov)
+, obojí se tam nevejde. Jakmile začneš v Lucerně 1 analyzovat, sklouzneš k dlouhému vysvětlování, které v recenzích lidi odrazuje
+. Lucerna 1 potřebuje jediný úkol: překlopit univerzální Zrcadlo do konkrétního jeviště (práce, vztahy, tělo…).
+C. Mindfulness v Lucerně 2 nesmí mířit jen na „uklidnění problému“
+Pokud Lucerna 2 míří na mindfulness (odstup, pauza, přivítání bez boje)
+, je snadné ji napsat pro člověka ve stresu. Co ale člověk, kterému se zrovna daří a přišel s nadšením? Pro něj mindfulness neznamená „zastav se, ať neublížíš“, ale „všimni si, co teď funguje, dřív než to přejedeš dalším tempem“. Bez tohoto ukotvení bude Lucerna 2 pro polovinu uživatelů znít jako zbytečné brzdění.
+2. Jde to udělat ještě lépe?
+Ano. Pokud chceš, aby každá vrstva přinesla něco nového a nic se neopakovalo
+, zkus zúžit roli jednotlivých kroků tak, aby každý krok dělal přesně jednu věc:
+Čtení (4 věty – Obraz): Ukáže mechaniku runy skrze fyzický obraz.
+Zrcadlo (Univerzální průsečík): Přeloží mechaniku obrazu do obecného lidského napětí. Vždy ukazuje obě strany – nejdřív co drží (příležitost), pak kde to drhne (cena). Tím vyhoví člověku v pohodě i člověku v potížích.
+Poznámka k Myšlence (✦): Tady stojí za zvážení, jestli při takhle silném Zrcadle vůbec potřebuješ samostatnou Myšlenku, nebo jestli se z nich nestane jeden krok.
+Lucerna 1 (Ukotvení v jevišti – „Kam svítíš?“): Uživatel vybere jedno z 5 jevišť (nebo napíše vlastní otázku). Lucerna 1 nedělá psychologickou analýzu — jen ukáže konkrétní projev toho Zrcadla v dané části života (např. „V rozjeté práci už málokdo zpochybní zadání, i když cítí, že nesedí.“).
+Lucerna 2 (Mindfulness a změna postoje – „Jak v tom stát?“): Tady nepřidáváš další fakta ani analýzu. Dáš jeden posun v postoji (odstup, pauza, přijetí bez boje — skrytě ve větě, nikdy jako rozkaz „nadechni se“)
+ a skončíš jednou tichou otázkou do běžného dne.
+Rychlý test celého řetězce (Kenaz – Taking Shape, jeviště Práce)
+Zrcadlo (průsečík): „Dokud je věc v pohybu, dá se snadno upravit směr i tvar. Jakmile ztuhne do hotové podoby, každá další změna stojí mnohem víc síly.“
+Lucerna 1 (Práce): „Nový nápad snese škrty bez odporu. Hotový plán ale budí dojem, že už je pozdě ptát se, jestli míří správně.“
+Lucerna 2 (Mindfulness): „Zastavit se uprostřed rozjeté práce neznamená ztrátu tempa, ale prostor vidět detail, který bys v běhu přehlédl. Kterou jednu věc dnes ještě můžeš upravit bez velkého tlaku?“
+Takhle se ti ani jedna vrstva neopakuje, každá má do 25 slov, neštítkuje uživatele a přitom ho plynule provede od symbolu až k vědomému postoji v jeho reálném dni.
+Jak ti vedle sebe zní tohle rozdělení – a dává ti v něm ještě smysl držet samostatnou Myšlenku (✦) mezi Čtením a Zrcadlem?
+
+---
+
+## Výměna 11
+
+### Owner
+
+A. Bohuzel jsem si vsimnul ze se nam.myslenka obcas sléva s dalsimi vrstvami. Funkce myslenky je udelat zaverecnou tecku za ctenim v obraze a dat uzivateli zaver nad kterym muze premyslet.
+
+Mam ruzne ucty a ne vsechny budou mit pristup ke vsemu. Mozna rune seeker ucet by mohl mit myslenku jelikoz nebude mit asi zrcadlo. Standard.by nemusel.mit myslenku ktera by se slila se zrcadlem, a premium mam i lucerny. Tohle je jen rychly nacrt v tuhle chvily. Az jakmile to uvidim s textem tam muzu navrhnout jak to bude. Je potreba to nacitit.
+
+B. Jak bude dlouha uvidime z toho jestli bude o cem mluvit. Ale nemyslím si, ze dlouhe cteni je necim prospesne.
+
+Lucerna 1 potřebuje jediný úkol: překlopit univerzální Zrcadlo do konkrétního jeviště (práce, vztahy, tělo…). Souhlasim.
+
+C. Souhlas. S tom.pripade mame dve roviny a potrebuje vedet kdy a jak je odlisit. Mel jsem.jeste dalsi vtup uzivatele emoce. Ktera jeste niebi noc nikde nasmerovana. Nebo muzeme u lucerny dve zadat jakou verzi by chtel videt, ale to mi prijde jako krok navic. Spis by se mi libilo.mu proste ukazat oba smery a sikovne je smisit ve dvou vetach. Asi bych to nechtel stavet jako pro a proti, spis 1 az 2 vety 25 slov kde oba smery splinou v jednu myslenku kterou si clovek odnese a muze nad ni premyslet.
+
+2. Jde to udslat lepe.
+
+Souhlasim.s tvym popisem. Dava to smysl.
+
+Zrcadlo jako univerzalni prusecik je myslim presne to co potrebujeme. Jelikoz obraz popisuje vyznam, sily uvnitr runy, zrcadlo tomu doda to co by mel clovek vudet v odraze obrazu. Proto jak rikas by davalo smysl udelat myslenku jako kratke quick glance at the mirror jen pro ucty bez plneho zrcadla. A pro ty co maji zrcadlo proste jedou s pohledem do zrcadla.
+
+3.lucerna 1. Vlastni otazka je sice hodne lakava, ale pak je teba modelu jasne rict co ma.byt vystupem a to je slozitejsi takze jako prvni chceme mit prepripravene otazky. Je to cisci a uzivatel.muze jen kliknout misto vypisovani coz se spis vetsine libit nebude jelikoz je to nuti k zamysleni co napsat. Polud vidi okno kde je to co chcou videt bez psani spis zvoli to. To je muj pohled muzes to zjistit a uvest me b omyl.
+
+Ji ak soihlas s tim co by spis lucerna1 mela delat.
+
+Lucerna2 s tim souhlasim.
+
+### Gemini
+
+1. Kliknutí vs. vlastní otázka v Lucerně 1 (ověření předpokladu)
+Nevyvedu tě z omylu — tvůj odhad přesně odpovídá tomu, jak lidé v aplikacích fungují. V UX designu jde o základní princip rozpoznání místo vybavování (recognition over recall):
+Syndrom prázdné stránky: Prázdné textové pole nutí uživatele zastavit se, přeložit mlhavý pocit v hlavě do konkrétní věty a ještě odhadnout, na co se vlastně „správně“ zeptat. Většina lidí v tu chvíli aplikaci raději zavře.
+Nízké tření: Když uživatel vidí jasné volby (jeviště nebo předpřipravené otázky), mozek okamžitě vyhodnotí „tohle je moje téma“ a klikne.
+Kontrola nad výstupem: U předpřipravených voleb přesně víš, jaký kontext posíláš dál, takže výstup zůstane krátký, přesný a nebude jen převypravovat čtení.
+Začít výhradně s předpřipravenými volbami je čistší pro uživatele i pro technickou spolehlivost. Volný text dává smysl až časem jako vedlejší tlačítko pro menšinu, která chce psát vlastní dotaz.
+2. Tarify a oddělení Myšlenky od Zrcadla
+Rozdělení podle účtů elegantně vyřeší problém se sléváním vrstev:
+Rune Seeker: Čtení (4 věty) → Myšlenka (krátká tečka / letmý náhled do zrcadla).
+Standard: Čtení (4 věty) → Zrcadlo (univerzální průsečík, nahrazuje Myšlenku, takže se nic neopakuje).
+Premium: Čtení (4 věty) → Zrcadlo → Lucerna 1 (překlopení do jeviště) → Lucerna 2 (mindfulness).
+Každý vyšší stupeň přidává jasnou hloubku bez toho, aby musel číst dvakrát totéž v jiných slovech.
+3. Lucerna 2: Spojení obou směrů vs. vstup Emoce
+Spojit oba směry (klid/nadšení i napětí/nejistotu) do 1–2 vět kolem 25 slov jde velmi dobře, aniž by to znělo jako „pro a proti“. Trik je v tom, že věta nehodnotí emoci, ale popisuje samotný pohyb pozornosti, který funguje v obou stavech stejně.
+Příklad pro Kenaz – Taking Shape (jeviště Práce):
+„Krátké zastavení uprostřed rozjeté věci nebrzdí nadšení ani neprohlubuje pochybnost — jen dá prostor všimnout si detailu, který v tempu mizí.“ (21 slov)
+Člověk v nadšení v tom čte „neztratím drive, jen si pohlídám směr“, člověk ve stresu „nemusím panikařit, stačí poodstoupit“.
+Co se týče vstupu Emoce (pět nálad: nadšení, klid, napětí, nejistota, únava), v kostře zatím jen natáčí 4. větu čtení
+. Pokud bys ji chtěl využít víc, může na pozadí tiše vybrat tón Lucerny 2 bez kroku navíc. Pro první verzi je ale jedna společná, chytře napsaná věta mnohem čistší a snazší na údržbu.
+Chceš si tuhle kompletní sestavu rovnou nacítit na jedné sféře (Kenaz – Taking Shape) — tedy napsat vedle sebe ostrý text pro Seeker (Myšlenka), Standard (Zrcadlo) a Premium (Lucerna 1 + Lucerna 2)?
+
+---
+
+## Výměna 12
+
+### Owner
+
+Nemusim panikarit by melo byt neco ve stuly ikdyz muzu citit velky tlak tak pauze muze... treba. Na to nemusim ulpne presne popsat.
+
+Potreboval bych to cele ulozit jako.navrh do souboru at to muze predat dale jako celek a ne jen konverzaci v chatu.
+
+### Gemini
+
+Připravím ucelený návrh architektury Zrcadla a Lucerny do jednoho přehledného dokumentu, abys ho mohl rovnou předat dál ke zpracování.
+Soubor navrh-zrcadlo-lucerna-v4.md je připravený k předání dál. Zahrnul jsem do něj i tu jemnější formulaci pro Lucernu 2 s tlakem a pauzou. Chceš v něm ještě něco upravit, nebo ho takhle vezmeš?
+Návrh architektury Zrcadla a Lucerny
+Návrh architektury: Zrcadlo a Lucerna (Kostra V4)
+Tento dokument shrnuje ucelený návrh fungování vrstev po 4větném čtení runy. Cílem výkladu je nastavit tazateli čisté zrcadlo a ukázat cestu do jeho nitra — bez věštění, bez rad a bez manipulace.
+1. Přehled vrstev a vazba na účty
+Aby se jednotlivé vrstvy neslévaly a každá přinášela novou hodnotu, má každý krok přesně jeden úkol. Zároveň se tím čistě oddělí úrovně účtů (předběžný návrh k nacítění na ostrých textech):
+Účet	Průchod výkladem	Co uživatel dostane navíc
+Rune Seeker	Čtení (4 věty) → Myšlenka	Krátká tečka za obrazem; letmý náhled do zrcadla (quick glance) k zamyšlení.
+Standard	Čtení (4 věty) → Zrcadlo	Univerzální průsečík (nahrazuje Myšlenku, aby se dvě obecné věty neopakovaly).
+Premium	Čtení (4 věty) → Zrcadlo → Lucerna 1 → Lucerna 2	Překlopení Zrcadla do konkrétního jeviště + mindfulness posun v postoji.
+2. Detailní role jednotlivých vrstev
+Čtení (4 věty – Obraz)
+Popisuje mechaniku a síly uvnitř runy skrze konkrétní fyzický obraz.
+Zrcadlo (Univerzální průsečík)
+Úkol: Přeložit mechaniku obrazu do obecné lidské situace bez metafor a bez určení konkrétního oboru (neříká „v práci…“ ani „ve vztahu…“).
+Proč stačí jedno Zrcadlo: Nechává prázdné místo pro tazatelovo vlastní téma. Ukazuje obě strany (co drží / příležitost i kde to drhne / cena), takže funguje pro člověka v pohodě i pod tlakem.
+Pokrytí všech nevyřčených otázek: Každý dotaz, se kterým člověk přichází, spadá do jednoho ze 6 typů:
+Rozhodnutí a směr (křižovatka)
+Zaseknutí a odpor (překážka)
+Vlastní postoj a reakce (sám se sebou)
+Slepé místo a skrytý faktor (to, co přehlížím)
+Vlastní kapacita a zdroj (na čem stavět / potvrzení)
+Vývoj a načasování (proces v čase)
+Lucerna 1 (Jeviště – „Kam svítíš?“)
+Úkol: Překlopit univerzální Zrcadlo do konkrétní oblasti života (jeviště: vztahy a blízkost, práce a tvoření, směr a rozhodnutí, já a moje návyky, tělo a energie).
+Rozhraní (kliknutí místo psaní): V první verzi funguje výhradně na předpřipravených volbách (princip recognition over recall). Uživatel neřeší syndrom prázdné stránky, pouze klikne na téma, které mu leží v hlavě. Pro systém to zároveň zajišťuje plnou kontrolu nad kvalitou a délkou výstupu.
+Rozsah: Stručný, konkrétní projev daného Zrcadla v vybrané oblasti — bez dlouhého vysvětlování a bez opakování čtení.
+Lucerna 2 (Mindfulness – „Jak v tom stát?“)
+Úkol: Dát jeden tichý posun v postoji (odstup, pauza, přivítání reakce bez boje) a zakončit jej jedinou otázkou k pozorování v běžném dni.
+Forma: 1–2 věty (cca 20–25 slov). Mindfulness je skryté přirozeně ve větě, nikdy jako přímý pokyn („nadechni se“).
+Spojení obou směrů bez kroku navíc: Text se nestaví jako „pro a proti“, ale popisuje samotný pohyb pozornosti tak, aby fungoval pro člověka v nadšení i pro člověka pod tlakem (např. i když člověk cítí velký tlak, krátká pauza může…, stejně jako v rozjetém tempu umožní pohlídat směr).
+Vstup Emoce: Pro první verzi stačí jedna společná, chytře napsaná věta. Vstup Emoce může v budoucnu tiše doladit tón na pozadí bez přidávání další volby pro uživatele.
+3. Pravidla čistého zrcadlení (Co ANO a co NE)
+Každý text Zrcadla i Lucerny musí projít těmito mantinely:
+Mechanika místo osudu: Popisuje dynamiku situace, nikdy nepředpovídá budoucnost a nedává rady.
+Test odmítnutí: Uživatel musí mít prostor říct „tohle není můj případ“.
+Žádné zpětné ohýbání: Pokud uživateli text nesedí, systém mu nikdy nepodsouvá, že jde o jeho vnitřní odpor.
+Žádné štítkování ani terapie: Interní znalost podvědomých obran (M1–M6) slouží pouze autorům při psaní textů, nikdy se neukazuje uživateli. Systém neotvírá dětství ani nehledá první traumatickou vzpomínku.
+4. Praktická ukázka celého řetězce
+Runa / Sféra: Kenaz – Taking Shape (princip: tvárnost vs. ztuhlost)
+Zrcadlo (Univerzální průsečík):
+„Dokud je věc v pohybu, dá se snadno upravit směr i tvar. Jakmile ale ztuhne do hotové podoby, každá další změna stojí mnohem víc síly.“
+Lucerna 1 (Jeviště: Práce a tvoření):
+„Nový nápad snese škrty bez odporu. Hotový plán ale budí dojem, že už je pozdě ptát se, jestli míří správně.“
+Lucerna 2 (Mindfulness – spojení obou směrů):
+„I pod velkým tlakem nebo v plném tempu může krátké zastavení ukázat detail, který v běhu mizí. Kterou jednu věc dnes ještě můžeš upravit bez zbytečné síly?“
+5. Otevřené body pro další fázi
+Rozdělení účtů: Definitivně doladit po otestování ostrých textů (zda Standard přeskočí Myšlenku a půjde rovnou na Zrcadlo).
+Délka Lucerny 1: Ověřit na reálných textech, zda limit kolem 20–25 slov stačí pro všechna jeviště.
+Rozšíření na 25 run a rodiny run: Nechat zatím u ledu, dokud se celý řetězec neověří na jednotlivých sférách Kenazu.

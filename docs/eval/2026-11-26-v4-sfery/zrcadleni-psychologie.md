@@ -39,7 +39,7 @@ Rozhovor jde ve třech krocích:
 6. **Tři ze čtyř rovin předpokládají potíž** (překážka, autopilot, přehlédnutá cena). Kostra říká, že otázky nepředpokládají potíž a že nálady jsou i dobré (H118, H119). Gemini ve výměně 0 měl ještě rovinu **potvrzení** (člověk ví, co má udělat, a runa to jen pojmenuje), ve výměně 1 ji bez vysvětlení vypustil.
 7. **Kenaz má v tabulce Gemini dvě roviny na celou runu** (skrytý zdroj, slepá skvrna). My ale pracujeme se sférou a podle labu míří každá sféra Kenazu jinam: What the Light Shows na slepou skvrnu, Taking Shape na tření v realitě, Keeping the Flame na vlastní reakci (komu dám péči). Roviny se tedy musí přiřadit sféře, ne runě.
 
-## 4. Všechny návrhy Gemini z výměn 0–7 a co s nimi
+## 4. Všechny návrhy Gemini z výměn 0–12 a co s nimi
 Úplný seznam, žádná výměna nechybí (hlídá `scripts/verify_kostra_v4.js`). Názor labu, rozhoduje owner.
 | výměna | návrh Gemini | co s ním | proč |
 |---|---|---|---|
@@ -62,6 +62,11 @@ Rozhovor jde ve třech krocích:
 | 6 | šest obran M1–M6 (tlak, protiútok, zamrznutí, únik, přizpůsobení, uzamčení síly) | **jako znalost pro nás ano, člověku ne** | když appka člověku řekne, že má „obranu M5“, je to tvrzení o něm a štítek z poradny |
 | 6 | otázka, která člověka zařadí do obrany (*„tlačíš silou (M1), nebo jsi ztuhl (M3)?“*) | **ne v tomhle znění** | nabízí jen dvě potíže; u Taking Shape je to ale přesně napětí sféry, takže jako dvě cesty v Zrcadle ano |
 | 7 | rozřazení 25 run do rodin a k nim dvě roviny | **ne teď** | mezi výměnou 5 a 7 Gemini bez vysvětlení přesunul Eihwaz z „neznáma“ do „zastavení“ a přidal Ehwaz; Kenaz má roviny jen pro jednu ze tří sfér; runa se v appce jmenuje Blank, ne Wyrd |
+| 8 | kontrola našeho zápisu | sedí, dvě věci upřesnil | jeviště a roviny jsou v rozboru výklad labu, ne ownerovo slovo; potvrzení uznal jako oprávněné |
+| 9 | šest typů otázek, se kterými člověk přichází; jedno obecné Zrcadlo místo deseti | **bereme** | owner *„průsečík je výborný“*; typy jako náš kontrolní seznam při psaní |
+| 10 | Zrcadlo o krok dál než ✦; Lucerna 1 jen jeviště; Lucerna 2 i pro toho, komu se daří | **bereme** | owner ve výměně 11 souhlasí se všemi třemi |
+| 11 | jen klikací volby; tarify podle vrstev; oba směry v jedné větě | **bereme**, tarify otevřené | owner: *„tohle je jen rychlý náčrt“*; návrh labu v [retezec-gemini.md](retezec-gemini.md) oddíl 4 |
+| 12 | návrh architektury jako dokument | **základ platné verze** | dál ho rozvedla konverzace o sférách, [retezec-gemini.md](retezec-gemini.md) |
 
 ## 4a. Jeviště a roviny vedle sebe
 Jeviště říká, **kde** v životě se to děje (kostra H118). Rovina říká, **kterým směrem se člověk dívá** (Gemini 2026-12-09).
@@ -76,7 +81,7 @@ Jeviště říká, **kde** v životě se to děje (kostra H118). Rovina říká,
 **Kde se protínají:**
 1. **Jsou to dvě osy, ne dvě sady téhož.** Každou rovinu jde přiložit na každé jeviště (slepá skvrna ve vztazích, slepá skvrna v těle).
 2. **Jeden překryv:** jeviště „já a moje návyky“ a rovina „vlastní reakce“ jsou skoro totéž. Obojí je o naučeném vzorci.
-3. **Roviny už v návrhu Lucerny jsou.** Gemini 2026-12-08 (výměna 111) dal druhému kroku Lucerny tři úhly: *kde je prostor pro pohyb · co stojí zbytečnou sílu · co zůstává mimo zorné pole*. To jsou skrytý zdroj, tření v realitě a slepá skvrna, jen jinými slovy. Dva rozhovory došly ze dvou stran k témuž: **jeviště patří Zrcadlu, roviny Lucerně.**
+3. **Roviny už v návrhu Lucerny jsou.** Gemini 2026-12-08 (výměna 111) dal druhému kroku Lucerny tři úhly: *kde je prostor pro pohyb · co stojí zbytečnou sílu · co zůstává mimo zorné pole*. To jsou skrytý zdroj, tření v realitě a slepá skvrna, jen jinými slovy. ⚠️ **Přebito 2026-12-10:** závěr labu „jeviště patří Zrcadlu, roviny Lucerně“ neplatí. Jeviště se vybírá až v Lucerně 1, Zrcadlo je jedno a obecné, roviny jsou náš nástroj při psaní ([retezec-gemini.md](retezec-gemini.md)).
 
 ## 5. Co musí rozhodnout owner
 1. Ve výměně 1 jsi žádal několik **životních situací**, ze kterých si člověk vybere. Gemini z toho udělal čtyři **psychologické roviny**. Myslel jsi tím jeviště (vztahy, práce a tvoření, směr a rozhodnutí, já a návyky, tělo a energie), nebo chceš roviny navíc?

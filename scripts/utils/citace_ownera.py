@@ -143,7 +143,7 @@ def nacti():
                 zpravy.append({'kde': d['timestamp'][:16].replace('T', ' ') + ' session ' + os.path.basename(f)[:8], 'vlastni': vl, 'cizi': cizi, 'pred': posledni})
     if os.path.exists(GEMINI):
         for x in json.load(open(GEMINI, encoding='utf8'))['vymeny']:
-            zpravy.append({'kde': 'Gemini výměna %d' % x['n'], 'vlastni': x['owner'], 'cizi': x.get('vlozeno', ''), 'pred': ''})
+            zpravy.append({'kde': x.get('kde') or 'Gemini výměna %d' % x['n'], 'vlastni': x['owner'], 'cizi': x.get('vlozeno', ''), 'pred': ''})
     return priprav(zpravy)
 
 

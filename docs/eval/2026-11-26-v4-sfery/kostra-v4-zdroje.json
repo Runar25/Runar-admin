@@ -1305,6 +1305,64 @@
     ]
    },
    "otazka": "„možná“ stojí jen u nadpisu kapitoly („tady bych možná opravil“) — je to ownerova oprava dřívějšího zápisu (kapitola z 2026-11-27), v kostře proto jen jako přirovnání; bez obrazu, téma sféry a role proti ✦ řekl bez výhrady. Nejisté části (dvě věty, znak runy) jsou v runa-dne.md oddíl 0 vedené jako otevřené"
+  },
+  "H122": {
+   "typ": "rozhodnutí",
+   "overeno": "mění H101, H107 a H118 v tom, kde se vybírá jeviště (dřív v Zrcadle, teď v Lucerně 1), a počet Zrcadel podle tarifu; bez obrazu a bez rady platí dál; chyby v ukázkách Gemini a opravy: retezec-gemini.md oddíl 3",
+   "puvod": {
+    "otisk": "49fd3acb5667",
+    "kde": [
+     "2026-12-10 21:56 session 1eb06694",
+     "Gemini „Psychologie runového zrcadlení“ výměna 10",
+     "Gemini „Psychologie runového zrcadlení“ výměna 11"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H123": {
+   "typ": "směr",
+   "overeno": "upřesňuje H102 a H119 (Lucerna = Ask, otázky nabízíme my, bez obrazu); vlastní otázka v první verzi není; pět jevišť z H118 zůstává, přibyl celý obraz; tarify nerozhodnuté (otevřené 51)",
+   "puvod": {
+    "otisk": "0fe7dbe44b3b",
+    "kde": [
+     "Gemini „Psychologie runového zrcadlení“ výměna 11",
+     "Gemini „Sféry runového výkladu“ výměna 17",
+     "Gemini „Sféry runového výkladu“ výměna 20"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H124": {
+   "typ": "směr",
+   "overeno": "sedí s H120 (jména Kenazu beze změny) a H12; 68 sfér spočítáno strojem; překryvy jmen a významů proti našim popisům: retezec-gemini.md oddíl 5",
+   "puvod": {
+    "otisk": "72d3c55739da",
+    "kde": [
+     "Gemini „Sféry runového výkladu“ výměna 13",
+     "Gemini „Sféry runového výkladu“ výměna 14",
+     "Gemini „Sféry runového výkladu“ výměna 16"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   },
+   "otazka": "nejistota („zhruba asi“) je o tom, co člověk od popisu čeká, ne o pravidle; návrh s jménem a popisem pak přijal: „Navrh vypada solidne a beru ho“ (výměna 17)"
+  },
+  "H125": {
+   "typ": "směr",
+   "overeno": "sedí s H121 (bez obrazu, aforismus, táhne do čtení) a H66; nově: člověk se v ní má poznat, aniž o něm něco tvrdí (4J2). Jedna šablona na všechny věty odporuje H74",
+   "puvod": {
+    "otisk": "c964da9c91e6",
+    "kde": [
+     "Gemini „Sféry runového výkladu“ výměna 11",
+     "Gemini „Sféry runového výkladu“ výměna 23"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

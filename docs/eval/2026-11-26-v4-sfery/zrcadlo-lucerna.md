@@ -1,5 +1,7 @@
 # Zrcadlo a Lucerna — co po myšlence (2026-12-08)
 
+⚠️ **Stavbu od 2026-12-10 vlastní [retezec-gemini.md](retezec-gemini.md)**: Zrcadlo je jedno a obecné, jeviště se vybírá v Lucerně 1, Lucerna 2 je mindfulness. Oddíly 2, 2a, 2b a 5 níž jsou starší krok; platí z nich jen to, co stojí i tam.
+
 **Vlastní jen:** co jsou Zrcadlo a Lucerna, jaký mají úkol, co z toho řekl owner a co jen Gemini, co už máme podobného, a ukázku celého řetězu na jedné sféře. Místo obou v kruhu: [kostra-v4.md](kostra-v4.md) oddíl 2.
 Zdroj doslova: [konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](konzultace/zdroj-gemini-zrcadlo-lucerna-2026-12-08.md) (výměny 97–124). Nic z toho zatím není v appce.
 
