@@ -1,28 +1,28 @@
 # Jak model pracuje se vstupy (GENEROVANÉ `node scripts/kostra_vstupy.js --zapis`, needitovat)
 
-Čtení jedné runy ze solu, EN: **69**. Slovo = kmen plnovýznamového slova. „Převzal“ = aspoň jedno slovo vstupu ve větě; „doslova“ = úsek ≥ 3 slov. Shoda neříká příčinu (§25); vstupy podle dnešních builderů. Kostra: `docs/kostra/KOSTRA.md` (vstupy V1–V12).
+Čtení jedné runy ze solu, EN: **84**. Slovo = kmen plnovýznamového slova. „Převzal“ = aspoň jedno slovo vstupu ve větě; „doslova“ = úsek ≥ 3 slov. Shoda neříká příčinu (§25); vstupy podle dnešních builderů. Kostra: `docs/kostra/KOSTRA.md` (vstupy V1–V12).
 
 ## 1. Každý vstup: jak často ho model převezme a do které věty
 
 | vstup | čtení s ním | převzal | věta 1 | věta 2 | věta 3 | věta 4+ | doslova ≥ 3 slova |
 |---|---|---|---|---|---|---|---|
-| obraz | 69 | 100 % | 100 % | 45 % | 38 % | 25 % | 65 % |
-| slovo významu | 69 | 78 % | 7 % | 38 % | 35 % | 13 % | 1 % |
-| úhel | 69 | 70 % | 49 % | 19 % | 16 % | 19 % | 14 % |
+| obraz | 84 | 100 % | 100 % | 44 % | 43 % | 26 % | 70 % |
+| slovo významu | 84 | 82 % | 10 % | 44 % | 33 % | 14 % | 1 % |
+| úhel | 73 | 67 % | 47 % | 19 % | 15 % | 18 % | 14 % |
 | podoba oblasti | 24 | 96 % | 17 % | 13 % | 38 % | 79 % | 17 % |
-| tvar konce | 69 | 94 % | 38 % | 25 % | 41 % | 75 % | 23 % |
-| otázka runy | 52 | 94 % | 19 % | 33 % | 35 % | 83 % | 23 % |
-| klíčová slova runy | 69 | 83 % | 20 % | 43 % | 45 % | 22 % | 0 % |
+| tvar konce | 73 | 95 % | 40 % | 27 % | 38 % | 77 % | 25 % |
+| otázka runy | 67 | 88 % | 18 % | 34 % | 30 % | 75 % | 19 % |
+| klíčová slova runy | 84 | 75 % | 19 % | 38 % | 42 % | 19 % | 0 % |
 
 ## 2. Co si model v obraze (věta 1) přidal sám — podle úhlu otevření
 
 Slova věty 1, která nestojí v žádném vstupu čtení. Opakuje-li se slovo u téhož úhlu, je to zvyk úhlu (u úhlu [3] tak vznikl pant).
 
 - **úhel [0]** (9 čtení) — „Open with one quick glance at the whole image, then let everything fal…“ · průměr vlastních slov ve větě 1: 6.7 · opakují se: see 7, only 5, moment 3, while 2, faint 2, place 2, reaches 2, eye 2, yet 2, hearth 2
-- **úhel [1]** (9 čtení) — „Open on the smallest detail in the image, the part someone would walk …“ · průměr vlastních slov ve větě 1: 7.4 · opakují se: thin 3, beneath 3, where 3, beside 2, rests 2, dark 2, remains 2, while 2
-- **úhel [2]** (18 čtení) — „Open with the motion already underway in the image. If nothing moves, …“ · průměr vlastních slov ve větě 1: 6.6 · opakují se: against 3, runs 3, ground 3, branches 3, beneath 3, hand 2, wall 2, white 2, thread 2, down 2, wind 2, torn 2, past 2, while 2, stones 2
+- **úhel [1]** (10 čtení) — „Open on the smallest detail in the image, the part someone would walk …“ · průměr vlastních slov ve větě 1: 7.4 · opakují se: thin 3, beneath 3, where 3, beside 2, rests 2, dark 2, remains 2, while 2, rim 2, catches 2
+- **úhel [2]** (19 čtení) — „Open with the motion already underway in the image. If nothing moves, …“ · průměr vlastních slov ve větě 1: 6.5 · opakují se: against 3, runs 3, ground 3, branches 3, beneath 3, red 3, edge 3, hand 2, wall 2, white 2, thread 2, down 2, wind 2, torn 2, past 2
 - **úhel [3]** (7 čtení) — „Open with the one thing in the image that stays fixed while the rest g…“ · průměr vlastních slov ve větě 1: 5.4 · opakují se: hand 2, fence 2, post 2, loose 2, against 2
-- **úhel [4]** (11 čtení) — „Open with the part of the image that is out of sight — under it, behin…“ · průměr vlastních slov ve větě 1: 7.2 · opakují se: beneath 7, cannot 5, see 4, beyond 3, grass 2, far 2, frost 2, still 2, stays 2
+- **úhel [4]** (13 čtení) — „Open with the part of the image that is out of sight — under it, behin…“ · průměr vlastních slov ve větě 1: 6.8 · opakují se: beneath 9, cannot 5, see 4, beyond 3, still 3, roots 2, holds 2, grass 2, far 2, frost 2, stays 2, shadow 2
 - **úhel [5]** (7 čtení) — „Open at the edge of the image, where one thing turns into another.…“ · průměr vlastních slov ve větě 1: 6.4 · opakují se: reaches 2, still 2
 - **úhel [6]** (8 čtení) — „Open by setting the seeker inside the image, at the spot where it is h…“ · průměr vlastních slov ve větě 1: 5.9 · opakují se: stand 5, beside 3, wet 2, worn 2, rests 2
 

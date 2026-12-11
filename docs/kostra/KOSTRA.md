@@ -77,7 +77,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD08** slovo významu jako štítek („Disruption can…“) ← zdroj = jen slovo (pokus P06) · poučení · vzniká: pokyn
 - **VD12** slovo z hlavičky doslova ve čtení („the thing whose meaning waits sealed“) ← sol bere vstup doslova (hlavička „focus on: …“) (RUNAR_DESIGN.md „Slova, která dáváme modelu“) · poučení · vzniká: pokyn · hlášení 1 (posl. 2026-12-02)
 - **VD28** obraz v bance posouvá význam runy jinam (čepel u Kenaz, chléb jako sdílení u Fehu) ← obraz napsaný mimo známý smysl runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 2 (posl. 2026-09-22)
-- **VD29** z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo slovníková, neplyne z obrazu ← věta esence („what the rune does“) a slovo významu bez vazby na to, co obraz ukazuje (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 14 (posl. 2026-12-04)
+- **VD29** z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo slovníková, neplyne z obrazu ← věta esence („what the rune does“) a slovo významu bez vazby na to, co obraz ukazuje (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 16 (posl. 2026-12-09)
 
 Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P06 (čeká na ownera) · P11 (přijato) · P14 (čeká na ownera) · P15 (čeká na ownera) · P20 (čeká na ownera) · P22 (připraveno)
 
@@ -170,12 +170,12 @@ Pokusy na této části: P07 (v produkci)
 
 ## Registr vad (hlášení → vada: docs/kostra/hlaseni.json; `node scripts/verify_kostra.js --vady`)
 
-Hlášení celkem 367: k vadě čtení 96, mimo čtení 271 (UI 80, chvála 74, islandština 25, chyba appky 22, texty appky 19, jiné 13, runa dne 13, návrh 4, hlas 4, spready 3, model 3, výklady 3, popis runy 2, dotaz 2, nejasné 1, krize 1, pokyn ownera, ne vada čtení 1, pochvala, bez vady 1).
+Hlášení celkem 374: k vadě čtení 98, mimo čtení 276 (UI 80, chvála 76, islandština 25, chyba appky 22, texty appky 19, jiné 13, runa dne 13, návrh 4, hlas 4, výklady 4, spready 3, model 3, popis runy 2, dotaz 2, upozornění 2, nejasné 1, krize 1, pokyn ownera, ne vada čtení 1, pochvala, bez vady 1).
 
 | vada | část | vzniká | stav | hlášení | poslední | po opravě |
 |---|---|---|---|---|---|---|
+| VD29 z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo  | K2 | pokyn | otevřené | 16 | 2026-12-09 | — |
 | VD30 oblast se s obrazem tluče, stojí doslova jako štítek, promítne se jen  | K3 | kombinace | otevřené | 16 | 2026-11-19 | — |
-| VD29 z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo  | K2 | pokyn | otevřené | 14 | 2026-12-04 | — |
 | VD26 slabý, rozporný nebo nesrozumitelný obraz v bance | K1 | banka | otevřené | 10 | 2026-12-08 | — |
 | VD23 detail navíc, který nenese význam a mate | K1 | pokyn | otevřené | 8 | 2026-12-01 | — |
 | VD31 věta bez vlastní funkce: opakuje předchozí, vata, osobní propojení jen | K3 | model | otevřené | 7 | 2026-12-04 | — |

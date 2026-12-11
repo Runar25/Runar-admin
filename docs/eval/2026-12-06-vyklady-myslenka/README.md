@@ -229,3 +229,36 @@ Kolo 2, los (střed Laguz · za Gebo · nad Berkana · pod Uruz · před Wunjo):
 
 **Na co se dívat v appce:** jestli model neopisuje zdroj významu doslova (pak by táž runa na témž místě zněla pokaždé stejně) · jestli se nevrací kostra z kola 1 · jestli poslední věta říká víc než jednotlivé runy ·
 jestli text bez obrazu není suchý.
+
+## 9. Gemini ke Kompasu a první Kompas v5.48 v appce (2026-12-11) — rozbor, čeká na ownera
+**Zadání ownera:** *„zkusil jsem ho, je to změna, ale není to ono. dám ti, co navrhuje gemini, projdi to a dej mi svůj názor … má hlavu a patu, ale asi to není dokonalé“*.
+Rozhovor: https://share.gemini.google/NIvyoRTbbAFL (tři výměny). Čtení, o kterém mluví: 78925c99 (Kenaz · Jera · Ehwaz · Algiz · Tiwaz, bez oblasti i bez otázky).
+
+**Nález, který Gemini jen nakousl:** čtení nemělo o čem být. Oblast má 7 z 36 Kompasů v databázi, otázku 1 z 36; pole s otázkou vidí jen admin (DECISIONS 2026-10-16 (5)). Zadání pak říká
+„what one matter is made of“, ale žádnou věc nejmenuje, a model píše „one nearby matter“. Oddíl 7 bod 1: kříž odpovídá vždy na jednu otázku nebo téma.
+
+| návrh Gemini | názor | proč |
+|---|---|---|
+| čtení se točí kolem otázky nebo oblasti | **brát**, hlavní věc | nález výš; jako volba z nabídky, pole s otázkou zůstává adminům |
+| pryč věty o mechanice („measured against that clarity“) | **brát** | model opsal naši větu „Everything else is measured against it“ |
+| 3–4 krátké odstavce | **brát** | „One paragraph“ jsme chtěli sami; appka má text po runách, odstavce umí udělat bez modelu |
+| tři kroky: ohnisko · tření · kam to míří a co to stojí | **brát** | oblouk místo pěti položek; opora a překážka v jednom kroku proti sobě |
+| jména run z textu pryč, část se rozsvítí po klepnutí na runu | **brát napůl** | rozsvícení appka už má (`data-seg`); úplně beze jmen by text mohl patřit kterékoli runě → jméno jen u středu |
+| runy v hlavičce jako kříž | **brát** | při tahu kříž je, nad textem jen řada, v jiném pořadí, než jde text |
+| druhá osoba | **ne** | vede k tvrzením o člověku; owner to odmítl (*„čtení by nemělo říkat nic o čtenáři“*) |
+| ukázka Gemini | **jen jako tvar** | kromě „Careful boundaries brought you here“ tvrdí o člověku další věci: „giving you ground to stand on“, „shared responsibility that was never fully handed over“, „Earlier effort is slowly paying off“ |
+| 250–400 slov | **ne** | v druhé výměně sám zkracuje asi na 100 |
+| místa vlevo / vpravo / dole podle Gemini | **ne** | opora nahoře, překážka dole je ownerovo rozhodnutí 2026-12-07 |
+
+**Návrh labu** (týchž pět run, oblast práce; napsal CODE-read, ne model z appky):
+> At the heart of this work is Kenaz: one thing, close at hand, seen clearly.
+>
+> Seeing like that takes distance first. What is kept at arm's length long enough shows its real shape, and what was sown earlier comes up without being pushed.
+>
+> Against that stands a task given to two and let go of by neither. Time brings the harvest, but it does not say whose it is.
+>
+> From here it leans toward one direction, and that has a price. Seeing who carries what costs nothing. Saying it aloud does.
+>
+> ✦ What stays unsaid because everyone already sees it?
+
+**Slabiny návrhu:** jeden ruční text, ne model; bez vybrané oblasti bude text dál obecný, proto by oblast u Kompasu měla být potřeba.

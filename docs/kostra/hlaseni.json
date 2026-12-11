@@ -2413,6 +2413,52 @@
    "vady": [
     "VD26"
    ]
+  },
+  {
+   "id": "9e5fa064",
+   "datum": "2026-12-06",
+   "verze": "v946",
+   "mimo": "výklady"
+  },
+  {
+   "id": "45318a78",
+   "datum": "2026-12-08",
+   "verze": "v953",
+   "mimo": "upozornění"
+  },
+  {
+   "id": "b3f922c0",
+   "datum": "2026-12-08",
+   "verze": "v953",
+   "mimo": "upozornění"
+  },
+  {
+   "id": "188461b1",
+   "datum": "2026-12-09",
+   "verze": "v956",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "9151a615",
+   "datum": "2026-12-09",
+   "verze": "v956",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "bcb8d32d",
+   "datum": "2026-12-11",
+   "verze": "v956",
+   "mimo": "chvála"
+  },
+  {
+   "id": "ac850176",
+   "datum": "2026-12-11",
+   "verze": "v956",
+   "mimo": "chvála"
   }
  ]
 }
