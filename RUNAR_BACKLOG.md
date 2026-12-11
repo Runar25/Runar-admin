@@ -1205,6 +1205,11 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   dnešní delší texty (`supabase/functions/_shared/runa_dne_knihovna.mjs`) nemazat, přesunout jako statický text k runě. Ve čtení definice ani historický výklad nebude (kostra V4 H116).
 - [ ] **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
 
+### Hlášení z appky 2026-12-11 (načtena 2026-12-11, CODE-read)
+- [ ] **Konvice: druhá věta o jedné věci naráz nesedí** (188461b1 owner *„proč být takhle konkrétní. Někdo jich může dělat víc zaráz, proč prostě neříká, co je podstatné“*; čtení cb343ebb, totéž b25dbbbf). Session Rúnar V4.
+- [ ] **Písek v botě neodpovídá tomu, co owner řešil s Gemini** (9151a615 owner *„najít přesně moji konverzaci s Gemini na tento obraz a předložit mi ji, projedeme ji znovu celou“*; čtení 5ada5951). Session Rúnar V4.
+- [ ] **Ranní upozornění nepřišlo, po admin testu ano** (45318a78, b3f922c0, 2026-12-08): totéž co 5b0c7375 níž. CODE-tune.
+
 ### Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 2026-12-08, CODE-read)
 - [ ] **Runa dne V4 pro Kenaz do appky** (9f99c6c9 owner *„už bychom měli taky nasadit“*). Owner 2026-12-08 21:49 ji napřed řeší s CODE-tune; lab V4 na ni do té doby nesahá. **Odloženo 2026-12-10** (owner *„necháváme to tady být“*). Je: 14 anglických vět, o runě samé
   a pro tři sféry, owner z nich nevybral (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md` oddíl 2c); pravidla `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0. Až se k tomu owner
