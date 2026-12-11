@@ -14736,3 +14736,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Otevřené:** tarify vrstev (owner: rychlý náčrt); zůstane-li čtení celé v obraze a kdo ho píše; opravy labu k textům Gemini. V appce se nic nezměnilo.
 - **Nosič:** scripts/verify_kostra_v4.js (H122–H125 v kostře, každá výměna rozhovoru s řádkem, co s ní)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md`, `zrcadlo-lucerna.md`, `zrcadleni-psychologie.md` — týž den.
+
+## 2026-12-11 (1) — V4: kdo kterou vrstvu dostane; čtení celé v obraze s runou uvnitř děje a otázkou na konci; opěrný bod; vzorce jen pro nás
+
+- **Rozhodl:** owner 2026-12-11 (rozhodnutí) k otázkám labu *„1. ano 2. ano 3. ano“*; k Lucerně 1 (pokyn) *„budeme porovnávat jeho variantu a tvoji novou, než to rozhřešíme“*. V rozhovoru s Gemini (rozhodnutí): otázka *„musí být vždy přítomna ve čtení,
+  jelikož je to základ pro všechny“*; termoska, spacák, teplá bunda *„jsou v pořádku“*; ke vzorcům v pozadí *„souhlasím, použijeme“*. (Směr) opěrný bod *„mi přijde důležité“*; břemeno si *„identifikovat musí on sám a sundat ho musí taky on sám“*.
+- **Co:** kostra H126–H131. Rune Seeker čtení a ✦, Standard čtení, Zrcadlo a Lucerna 1, Premium navíc Lucerna 2 (od Standardu Zrcadlo ✦ nahrazuje). Věta 2 pojmenuje runu uvnitř děje, na lidi ji překládá až Zrcadlo (mění H57). Věty 2–4 píše model.
+  Rozbor, chyby, opravy a celý řetěz na Kenazu: `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md` oddíly 8–13.
+- **Zjištěno:** větve, které Gemini navrhuje jako „posun“, jsou v kódu od 2026-12-06 (`SFERY_VETY.pokr`). Pokyn pro větu 2 v appce říká opak nového rozhodnutí. V appce se nic nezměnilo.
+- **Nosič:** scripts/verify_kostra_v4.js (H126–H131 v kostře, výměny 25–31 s řádkem, co s nimi)
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md` — týž den.
