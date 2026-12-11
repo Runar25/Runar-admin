@@ -177,7 +177,7 @@ Owner: *„každý člověk si nese nějaké břemeno. Identifikovat ho musí on
 | runa dne | Co si ještě říká o pozornost a co už přestalo? | *What still asks for attention, and what has already stopped asking?* | dvě ticha |
 | popis sféry | Pozornost drží věci při životě a není jí nekonečně. | *Attention keeps a thing going, and there is only so much of it.* | obě strany |
 | V1 | Konvice hvízdá a rozdělaná práce ještě drží ruce. | *The kettle whistles, and the unfinished work still holds the hands.* | scéna |
-| V2 | V tom rozdělení je Kenaz: pozornost se opře o jednu věc a zbytek se hlásí o slovo. | *Kenaz is in that divide: attention rests on one thing, and the rest keeps calling.* | runa v ději |
+| V2 | Kenaz je tam, kam pozornost zrovna míří, a všechno mimo se dál hlásí o slovo. | *Kenaz is where attention is turned just now, and everything outside it keeps calling.* | runa v ději |
 | V3 a V4, větev A | Ruce pracují dál a hvízdání si najde cestu do každého pohybu. Když ruce zůstanou u práce, kolik toho hvízdání v nich zůstane? | *The hands keep working, and the whistle gets into every movement. When the hands stay with the work, how much of the whistle stays in them?* | zůstat |
 | V3 a V4, větev B | Konvice sjede z plotny a nit práce se hledá těžko. Když konvice ztichne, kde zůstala ta nit? | *The kettle comes off the heat, and the thread is hard to find again. Once the kettle is quiet, where did the thread stay?* | odejít |
 | ✦ (Rune Seeker) | Co počká na později, stejně zabírá místo ve dni. | *What waits until later still takes a place in your day.* (z produkce, owner „ano“) | později má cenu |
@@ -187,6 +187,9 @@ Owner: *„každý člověk si nese nějaké břemeno. Identifikovat ho musí on
 
 Lucerna 2 od Gemini k porovnání: *„Všimnout si rozdělené pozornosti neznamená hned všechno odložit, ale na chvíli ji přiznat. Která jedna odložená věc dnes potichu bere nejvíc ticha?“*
 Zrcadlo lab zkusil proti ostatním obrazům sféry: polena a oheň na pláži sedí, předané světlo (Vánoce) ne. To je otevřené (kostra 54).
+
+**V2 nesmí tvrdit, že jde jen jedna věc naráz:** owner v hlášení 188461b1 (2026-12-09, první čtení konvice, *„you can attend to one thing at a time“*): *„někdo jich může dělat víc zaráz, proč prostě neříká, co je podstatné“*. Znění od Gemini *„pozornost se opírá o jedinou věc“*
+říká totéž, proto ho lab nepřevzal. Stejnou chybu má zdroj věty v appce (`z2`: *„Attention reaches one thing at a time…“*); opravit spolu s pokynem pro větu 2.
 
 **Gebo, dvě větve:** Na začátku stoupání si dva lidé podávají jednu termosku čaje a oba z ní berou stejně. V tom sdílení je Gebo: co zahřeje jednoho, drží v tempu i druhého. **A:** Pod hřebenem už jeden jen nalévá a sám se nenapije. Když termoska zní dutě, kdo ještě nalévá? **B:** Pod
 hřebenem si vymění rukavice i termosku a jdou dál. Kolik váží termoska, která šla celou cestu z ruky do ruky?
