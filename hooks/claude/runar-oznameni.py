@@ -162,7 +162,8 @@ KOSTRA_POJMY = [
     (r'myslenk|✦', ['| myšlenka ✦ |']),
     (r'\bsfer|napeti', ['- **Jak tomu lab rozumí**', '- **Sféry:**', '| volba sféry |', '| 4 závěrečný hrot |']),
     (r'\bobraz(y|u|e|em|ech|um)?\b|lidsk\w* situac|vrstv', ['- **Dva druhy ownerových vzorů**', '- **Obraz:**']),
-    (r'\b3\.? vet|treti vet|vet\w* 3', ['| 3 třecí bod |']),
+    (r'\b2\.? ?vet|druh\w* vet|vet\w* 2', ['| 2 runa v ději |']),   # 2026-12-11: věta 2 a 3 v kostře přejmenované (H127)
+    (r'\b3\.? ?vet|treti vet|vet\w* 3|posun', ['| 3 posun |']),
     (r'\b4\.? vet|ctvrt\w* vet|vet\w* 4', ['| 4 závěrečný hrot |']),
     (r'zrcadl', ['| Zrcadlo |']),
     (r'lucern|\bask\w*', ['| Lucerna (Ask) |']),
