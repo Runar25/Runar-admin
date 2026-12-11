@@ -298,6 +298,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 129. **Vzorce jsou pro nás, ne pro člověka** (Gemini „Sféry runového výkladu“ výměny 29, 30): *„Vzorce jsi pojmenoval vyborne a jak pristupovat“* · *„tim uz jsme.spis pordna a tam jit nechceme“* · k tomu, že zůstanou v pozadí, *„Souhlasim. Pouzijeme“*.
 130. **Dnešní obyčejné věci do obrazu smí** (Gemini „Sféry runového výkladu“ výměna 27): *„Chceme spis vyuzit unikatni prirody islandu a vyvarovat se vecem jako je auto, telefon, traktor, zbijecka“* · *„Slovo jako termoska, spacak, tepla bunda jsou v poradku“*.
 131. **Obraz se mírně změní a je z toho jiné čtení** (Gemini „Sféry runového výkladu“ výměny 30, 31): k větvím místo „buď, anebo“ *„To vypada dobre“* · *„obraz se mirne zmeni a je z toho jine cteni“* · *„samozrejme se to musi otestovat a overit“*.
+132. **Každou větu po sobě přečíst, z obrazu nesmí vzniknout nesmysl** (2026-12-11 večer, k ukázce labu): *„hvizdani v rukou je samozrejme totalni nesmysl“* · *„jak to ze si to po sobe nekontrolujes jak vyresit to aby jsi z obrazu nedelal nesmysly“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

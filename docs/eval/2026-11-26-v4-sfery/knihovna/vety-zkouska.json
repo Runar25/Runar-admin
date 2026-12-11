@@ -1,0 +1,155 @@
+{
+ "_co": "Slepé čtení věty 3 (posun děje) ve znění, které je v appce (SFERY_VETY ve v2/runar-character.js). Pravidlo a důvod: docs/postup-obraz.md oddíl 3 bod 8. otisk = obraz + věta 3; po každé změně znovu přečíst. navrh = znění, které prošlo 2. nebo 3. kolem. Hlídá scripts/verify_obrazy_navrh.js.",
+ "vety": {
+  "Kenaz|pisek|0": {
+   "otisk": "590e6aa22598",
+   "veta": "Carried along, the small thing grows until it sets the pace of the whole climb.",
+   "kamera": "nic; zrnko v botě vidět není",
+   "verdikt": "vyhodit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "písek neroste a tempo neurčuje; metafora místo děje",
+   "navrh": "The stride gets shorter, and that foot comes down flat and careful.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|konvice|0": {
+   "otisk": "fee913a0e45c",
+   "veta": "The hands keep working, and the whistle gets into every movement.",
+   "kamera": "pracující ruce a pískání",
+   "verdikt": "opravit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "zvuk nemůže vejít do pohybu",
+   "navrh": "The pen moves faster, and the letters begin to lean.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|konvice|1": {
+   "otisk": "aef4b26f8042",
+   "veta": "The kettle comes off the heat, and the thread is hard to find again.",
+   "kamera": "konvice zvednutá z plotny",
+   "verdikt": "opravit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "„thread“ je rčení, plete se se skutečnou nití",
+   "navrh": "The chair is pushed back, the whistle dies, and half a sentence stays on the page.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|bota|0": {
+   "otisk": "c569379d3f0d",
+   "veta": "It can be borne a little further, and then a little further, and by now it sets the pace.",
+   "kamera": "nanejvýš člověk, který jde dál",
+   "verdikt": "vyhodit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "úvaha místo děje",
+   "navrh": "Your steps get slower, and that foot comes down only on its outer edge.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|bota|1": {
+   "otisk": "68efeb46046b",
+   "veta": "The boot comes off, and on the palm lies one grain of sand.",
+   "kamera": "zutá bota a zrnko písku na dlani",
+   "verdikt": "projde",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11"
+  },
+  "Kenaz|vrchol|0": {
+   "otisk": "509a136f32dd",
+   "veta": "Knowing it changes how the way already walked looks, not the steps that were taken.",
+   "kamera": "nic",
+   "verdikt": "vyhodit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "celá věta je výklad; vědomost nemění, jak cesta vypadá",
+   "navrh": "Your finger traces the short path down the slope and stops where the two ways part.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|lzice|0": {
+   "otisk": "ee40eceaa76d",
+   "veta": "Forcing the plan straight through the knot would split the wood.",
+   "kamera": "nic, jen podmínka",
+   "verdikt": "vyhodit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "dřevem se tlačí nůž, ne plán; poučka",
+   "navrh": "The knife turns at the knot, and a curved shaving drops to the floor.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|tuzka|0": {
+   "otisk": "cb75b868ce4e",
+   "veta": "The hand presses harder; the line stands out, and the paper gives under the point.",
+   "kamera": "ruka přitlačí, čára ztmavne, papír se pod hrotem protrhne",
+   "verdikt": "projde",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11"
+  },
+  "Kenaz|tuzka|1": {
+   "otisk": "f899bf3326e0",
+   "veta": "The hand stays light; the paper holds, and the line has to be looked for.",
+   "kamera": "ruka, která netlačí, a sotva viditelná čára",
+   "verdikt": "opravit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "nic se nestane",
+   "navrh": "You tilt the sheet toward the window, and the line shows as a thin grey shine.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|ohen|0": {
+   "otisk": "c6dee55ad20e",
+   "veta": "The driftwood lies just beyond the light, and no one wants to lose their place.",
+   "kamera": "dřevo na okraji světla a lidé, kteří sedí",
+   "verdikt": "opravit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "pohnutka místo chování",
+   "navrh": "They look at the driftwood at the edge of the light, and nobody gets up.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|ohen|1": {
+   "otisk": "e59266d3aee7",
+   "veta": "Someone gets up, walks into the dark, and comes back with an armful of driftwood.",
+   "kamera": "někdo vstane, odejde do tmy a vrátí se s náručí dřeva",
+   "verdikt": "projde",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11"
+  },
+  "Kenaz|ohen|2": {
+   "otisk": "e5b37ea73b94",
+   "veta": "Whoever sits nearest the wood reaches back without getting up, and the fire catches again.",
+   "kamera": "někdo vsedě sáhne za sebe a oheň se rozhoří",
+   "verdikt": "opravit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "chybí přiložení",
+   "navrh": "Someone reaches back for a piece of driftwood and lays it on, and slowly the flames rise again.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|svicka|0": {
+   "otisk": "4659ba88a86a",
+   "veta": "Holding on to one's light for fear of losing it leaves the other in the dark.",
+   "kamera": "nic",
+   "verdikt": "vyhodit",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11",
+   "nalez": "ponaučení; navíc proti ději, svíčka už je zapálená",
+   "navrh": "Both flames shake, then stand still, and her face is lit again.",
+   "ceka": "nové znění čeká na ownera (retezec-gemini.md oddíl 14)"
+  },
+  "Kenaz|plamen|0": {
+   "otisk": "cb97aeb24739",
+   "veta": "She tips her candle to yours, and for a moment your flame shakes too.",
+   "kamera": "nakloní zhaslou svíčku k tvé a tvůj plamen se zachvěje",
+   "verdikt": "projde",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11"
+  },
+  "Kenaz|plamen|1": {
+   "otisk": "67e6b3a1c92e",
+   "veta": "You cup a hand around yours until the draught has passed.",
+   "kamera": "ruka zacloní plamen, po chvíli se plamen ustálí",
+   "verdikt": "projde",
+   "ctenar": "slepý podagent, 1. kolo",
+   "datum": "2026-12-11"
+  }
+ }
+}

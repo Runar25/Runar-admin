@@ -243,6 +243,13 @@ function test() {
     if (vAppce([rk({ 12: undefined })], {}, []).length) sel.push('falešně červená: obraz v2 bez plánu vět');
     for (const [jm, r, sv, k] of [['obraz v appce bez návodu', rk(), {}, []], ['jiná islandština v appce', rk({ 2: 'annað' }), {}, kn], ['jiná sféra v appce', rk({ 11: 'S2' }), {}, kn],
       ['sváteční obraz bez návodu', rk({ 1: 'jol', 12: undefined }), { jol: {} }, []]]) { pocet++; if (!vAppce([r], sv, k).length) sel.push(jm); } }
+  { const t = [{ id: 'K|x|0', v1: 'A b.', v3: 'The hand stops.' }], ok = { otisk: otiskVety('A b.', 'The hand stops.'), kamera: 'ruka', ctenar: 'p', datum: '2026-12-11', verdikt: 'projde' };
+    const zv = (zm) => zkouskaVet(t, { vety: { 'K|x|0': Object.assign({}, ok, zm) } });
+    if (zv({}).v.length || zv({}).pozor.length) sel.push('přečtená věta neprošla');
+    if (zv({ verdikt: 'opravit', ceka: 'owner' }).v.length || zv({ verdikt: 'opravit', ceka: 'owner' }).pozor.length !== 1) sel.push('známá vada s důvodem má být POZOR');
+    for (const [jm, vys] of [['věta bez slepého čtení', zkouskaVet(t, { vety: {} }).v], ['chybí celý záznam', zkouskaVet(t, null).v], ['změněné slovo po čtení', zkouskaVet([{ ...t[0], v3: 'The hand sings.' }], { vety: { 'K|x|0': ok } }).v],
+      ['změněný obraz po čtení', zkouskaVet([{ ...t[0], v1: 'A c.' }], { vety: { 'K|x|0': ok } }).v], ['neprošla a nikdo neřekl proč zůstává', zv({ verdikt: 'vyhodit' }).v], ['záznam bez kamery', zv({ kamera: '' }).v]]) {
+      pocet++; if (!vys.length) sel.push(jm); } }
   if (sel.length) { console.log('FAIL scripts/verify_obrazy_navrh.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_obrazy_navrh --test: ' + pocet + ' útoků chyceno, 2 správné případy prošly');
 }
@@ -290,7 +297,34 @@ function radkyAppky() {
   const vm = require('vm'), S = { console, window: {}, document: { getElementById: () => null }, localStorage: { getItem: () => null, setItem() {} } };
   vm.createContext(S);
   for (const f of ['runar-config.js', 'runar-runes.js', 'runar-character.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'v2', f), 'utf8'), S);
-  return { radky: vm.runInContext('RUNE_IMAGES.filter(function (r) { return !_imgVypnuto(r); })', S), svatky: vm.runInContext('IMG_SVATKY', S) };
+  return { radky: vm.runInContext('RUNE_IMAGES.filter(function (r) { return !_imgVypnuto(r); })', S), svatky: vm.runInContext('IMG_SVATKY', S), plany: vm.runInContext('SFERY_VETY', S) };
+}
+
+// ── Věta 3 (posun děje) musí projít slepým čtením ve znění, které je v appce (2026-12-11, owner: „hvízdání v rukou je samozřejmě totální nesmysl. Jak to, že si to po
+// sobě nekontroluješ?“). Příčina: posudek obrazu četl jen větu 1; pokračování konvice se po posudku změnilo a nové znění už nikdo nečetl, stálo v appce od
+// 2026-12-08 a zvuk „vešel do pohybu“. Nesmysl nechytil ani lab, ani Gemini — četli, co se změnilo, ne co věta říká. Stroj fyziku nepozná; pozná, že ji nikdo
+// nečetl: otisk = obraz + věta 3. Záznam píše slepý podagent, který nezná autora ani záměr (docs/postup-obraz.md oddíl 3 bod 8). Verdikt jiný než „projde“
+// smí stát jen s polem ceka (proč je věta ještě v appce) — vypíše se jako POZOR, commit nezastaví.
+const ZKOUSKA = 'docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json';
+const otiskVety = (v1, v3) => require('crypto').createHash('sha1').update(norm(v1) + '|' + norm(v3)).digest('hex').slice(0, 12);
+function vetyDeje(radky, plany) {
+  const ven = [];
+  for (const [runa, obr] of Object.entries(plany || {})) for (const [klic, x] of Object.entries(obr)) {
+    const r = radky.find((q) => q[0] === runa && q[12] === klic);
+    if (r) (x.pokr || [x]).forEach((k, i) => ven.push({ id: runa + '|' + klic + '|' + i, v1: r[3], v3: k.z3 }));
+  }
+  return ven;
+}
+function zkouskaVet(vety, zaznam) {
+  const v = [], pozor = [], z = (zaznam && zaznam.vety) || {};
+  for (const t of vety) {
+    const q = z[t.id], kde = 'v2/runar-character.js: věta 3 „' + t.v3 + '“ (' + t.id + ') ';
+    if (!q) v.push(kde + 'nemá slepé čtení — ' + ZKOUSKA);
+    else if (q.otisk !== otiskVety(t.v1, t.v3)) v.push(kde + 'se od slepého čtení změnila — nech ji přečíst znovu a zapiš otisk ' + otiskVety(t.v1, t.v3));
+    else if (!q.kamera || !q.ctenar || !/^20\d\d-\d\d-\d\d$/.test(q.datum || '')) v.push(kde + 'má záznam bez toho, co natočí kamera, kdo četl nebo kdy');
+    else if (q.verdikt !== 'projde') (q.ceka ? pozor : v).push(kde + 'neprošla: ' + (q.nalez || '?') + (q.ceka ? ' — čeká: ' + q.ceka : ''));
+  }
+  return { v, pozor };
 }
 
 if (process.argv[2] === '--test') test();
@@ -314,6 +348,9 @@ else if (require.main === module) {
   try {
     const a = radkyAppky(), kn = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/eval/2026-11-26-v4-sfery/knihovna/obrazy-navrh.json'), 'utf8')).obrazy || [];
     vady.push(...vAppce(a.radky, a.svatky, kn));
+    let zk = null; try { zk = JSON.parse(fs.readFileSync(path.join(ROOT, ZKOUSKA), 'utf8')); } catch (e) { vady.push(ZKOUSKA + ': nejde načíst — ' + e.message); }
+    const vz = zkouskaVet(vetyDeje(a.radky, a.plany), zk);
+    vady.push(...vz.v); for (const t of vz.pozor) console.log('POZOR  ' + t);
   } catch (e) { vady.push('v2/runar-character.js: obrazy appky nejdou porovnat s knihovnou V4 — ' + e.message); }
   if (vady.length) { for (const v of vady) console.log('FAIL  ' + v); process.exit(1); }
   console.log('OK  návrhy obrazů: ' + soubory.length + ' souborů — sféra = děj mezi vrstvami, každé slovo nese vrstvu nebo jeviště, metrické jednotky, nejvýš ' + MAX + ' slov');

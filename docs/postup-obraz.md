@@ -53,6 +53,12 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
 6. **Zkouška čtením:** jedno čtení produkčním modelem s tím obrazem (volání API jen s ownerovým ano, §30) — owner 2026-11-04:
    „pokud to nebude dobré, tak nejsou dobré ani obrazy“.
 7. **Stránka runy** (jde do zadání jako „focus on“) se zapíše až podle toho, co obraz dělá.
+8. **Slepé čtení každé věty, ne jen obrazu** (2026-12-11, owner: „hvízdání v rukou je samozřejmě totální nesmysl. Jak to, že si to po sobě nekontroluješ?“). Platí pro všechny čtyři věty čtení, Zrcadlo i
+   Lucernu, pro texty labu i převzaté od Gemini nebo GPT, a pro každou ukázku, která jde ownerovi. Čte nový podagent bez souborů, který neví, kdo text psal ani co se změnilo. Dvě zkoušky:
+   **kamera** (děj): co natočí kamera a mikrofon · je něco tam, kde být nemůže (zvuk v rukou) · dá se na otázku odpovědět z té scény;
+   **protipříklad** (věta o lidech): platí to i pro toho, kdo pečuje o umírajícího nebo přišel o práci · koho to uhodí · není to skrytá rada.
+   Po každé změně slova znovu — proto autor nekontroluje sám sebe: hledá, co změnil, ne co věta říká. Čtenáři se v drobnostech rozcházejí; rozhoduje nesmysl, nepravda a zranění, ne styl.
+   Věty děje v appce hlídá stroj (`scripts/verify_obrazy_navrh.js`, záznam s otiskem znění v `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json`).
 
 ## 4. Kdo rozhoduje
 Že je runa v obraze poznat, neznamená, že je obraz dobrý — o tom rozhoduje owner. Co z oddílu 3 doloženo není, se ownerovi ukáže

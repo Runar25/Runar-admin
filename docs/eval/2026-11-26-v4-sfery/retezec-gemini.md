@@ -172,6 +172,7 @@ Owner: *„každý člověk si nese nějaké břemeno. Identifikovat ho musí on
 8. *„Nulové halucinace“* a *„100% neprůstřelná“* nikdo neměřil. Owner sám: *„takže to bude o zkoušení“*.
 
 ## 12. Celý řetěz na Kenazu — jak mu lab rozumí (Keeping the Flame, obraz konvice; návrh, model ho nepsal)
+⛔ **Texty v tomhle oddílu nahradil oddíl 14** (hvízdání v rukou, konvice, která sjede, nepravdivá Lucerna 1, Lucerna 2 jako rada). Platí jen rozdělení rolí mezi vrstvami.
 | vrstva | česky | anglicky | co nového |
 |---|---|---|---|
 | runa dne | Co si ještě říká o pozornost a co už přestalo? | *What still asks for attention, and what has already stopped asking?* | dvě ticha |
@@ -200,3 +201,41 @@ hřebenem si vymění rukavice i termosku a jdou dál. Kolik váží termoska, k
 3. Potom jeden obraz od každého druhu: čin (konvice), odhalení (hrnek, potřebuje plán vět), krajina (Kenaz žádnou nemá).
 4. Tři otázky ke každému čtení: sedí fyzika · zůstalo v obraze · řekla V3 něco nového? A čtvrtá od labu: **neříká V2 „you“?**
 5. Zrcadlo a Lucerna se nezkouší modelem, dokud jsou psané dopředu: čte je owner vedle sebe.
+
+## 14. Nesmysl „hvízdání v rukou“ a co z něj plyne (2026-12-11 večer)
+Owner: *„hvízdání v rukou je samozřejmě totální nesmysl. Jak to, že si to po sobě nekontroluješ? Jak vyřešit to, abys z obrazu nedělal nesmysly?“* Přiložil kritiku od Gemini.
+1. **Příčina:** návod i stroj kontrolovaly jen větu 1. Pokračování konvice lab 2026-12-08 změnil po posudku (*„the whistle gets into every movement“*) a nové znění už nikdo nečetl; od té doby je v appce. Gemini z něj vzal otázku a lab ji od Gemini opsal.
+   Oba jsme hlídali, co se změnilo, ne co věta říká.
+2. **Oprava:** slepé čtení každé věty ([docs/postup-obraz.md](../../postup-obraz.md) oddíl 3 bod 8) a stroj, který větu děje bez záznamu nebo se změněným slovem nepustí ([knihovna/vety-zkouska.json](knihovna/vety-zkouska.json)). Stroj fyziku nepozná; pozná, že větu nikdo nečetl.
+3. **Nález:** z 15 vět děje v appce prošlo prvním kolem **5**. U deseti zbylých je navržené nové znění, které prošlo druhým nebo třetím kolem. Čtenáři byli tři kola po jednom až třech, pokaždé jiní; ve stylu se rozcházejí, v nesmyslech ne.
+
+### Kritika od Gemini bod po bodu
+| výtka | názor labu | proč |
+|---|---|---|
+| tři nové varianty čtvrté věty, *„fyzika teď sedí u všech tří“* | **ne** | *„pohyb na stole plní místnost“* a *„klid v dalším tahu“* jsou nesmysly stejného druhu (čtenář je vyhodil); třetí má dobrý význam, ale *„v ní“* ukazuje na konvici |
+| moje Lucerna 2 je rada z time-managementu | **ano** | dva řádky studie převlečené za otázku; čtenář: *„uklidni se, naplánuj si to“* |
+| denní runa je prázdná otázka | **ano** | starší návrh, vznikl před H125 |
+| moje Lucerna 1 neplatí a opisuje konvici | **ano** | skončené věci se v hlavě vracejí roky; truchlící by četl diagnózu |
+| konvice a oheň na pláži jsou dva principy, obrazy nepatří do jedné sféry | **napůl** | společné mají: něco potřebuje ruku a přijde někdo, nebo ne. Nepatří tam **předané světlo** (dát a neztratit), to potvrdili oba čtenáři nezávisle |
+| kdo sféru nevybere, přijde o Zrcadlo; ať ji vybere Rúnar | **ano** | nic nestojí a otevřené 55 tím zmizí; rozhodne owner |
+| věta 2 v kostře pořád překládá na lidi | **už neplatí** | kostra opravená 2026-12-11 (H127), Gemini měl starší soubor; v pokynu appky to platí |
+| *„konvice sjede z plotny“*, *„nit práce“*, *„jedna ruka zůstala studená“* | **ano** | první dvě psal lab |
+| závěr: technické poznámky labu brát, texty ne | **jinak** | neprošly texty labu ani Gemini; nikdo nemá kontrolovat sám sebe |
+
+Čtenář neprošel ani věty, které owner chválil: ✦ *„Co počká na později, stejně zabírá místo ve dni“* (kdo odložil a má klid, to nepozná) a *„Velkorysost přestává být darem…“* (kdo pečuje o umírajícího, dává i půdu pod nohama a dar to je). Lab je nemění, rozhodne owner.
+
+### Nové znění (prošlo slepým čtením; nahrazuje oddíl 12 a Gebo tamtéž)
+| vrstva | česky | anglicky |
+|---|---|---|
+| popis sféry Keeping the Flame | Některé věci si o péči řeknou. Jiné ji potřebují mlčky. | *Some things ask for care. Others need it and stay quiet.* |
+| čtení, cesta A | Konvice hvízdá, ale stránka na stole je popsaná jen z půlky. Kenaz teď svítí na tu stránku a konvice zůstala za zády. Pero zrychluje a písmena se začínají naklánět. Kolik z toho spěchu bude na stránce vidět ještě zítra? | *The kettle whistles, but the page on the table is only half written. Kenaz is shining on that page now, and the kettle is somewhere behind it. The pen moves faster, and the letters begin to lean. How much of that hurry will still show on the page tomorrow?* |
+| čtení, cesta B | … Židle se odsune, konvice ztichne a na stránce zůstane půlka věty. Bude po návratu ještě jasné, jak měla skončit? | *… The chair is pushed back, the whistle dies, and half a sentence stays on the page. Will it still be clear, coming back, how it was meant to end?* |
+| Zrcadlo | Něco někdo zachytí včas a ani o tom nemluví. Jiné věci ještě čekají. | *Some things are caught in time, and whoever did it never mentions it. Others are still waiting.* |
+| Lucerna 1, práce | V práci bývá tichá péče vidět, až když ji jednou nikdo neudělá. | *At work, quiet care is often noticed only on the day nobody does it.* |
+| Lucerna 2 | Mezi jednou věcí a druhou bývá krátká chvíle, kdy ruce nedrží nic. Co je v ní slyšet? | *Between one thing and the next there is often a short moment when the hands hold nothing. What can be heard in it?* |
+| Gebo, čtení | Na začátku stoupání si dva lidé podávají termosku čaje a oba z ní pijí stejně. Gebo tu jde z ruky do ruky: kdo se napil, podá termosku zpátky. Pod hřebenem už jeden z nich jen podává a sám se nenapije. Všiml si ten druhý, že už pije sám? | |
+| Gebo, Zrcadlo | Jeden dá a je mu lehčeji. Druhý dá totéž a zbude mu méně. Zvenku to často vypadá stejně. | |
+
+**Slabé zůstává:** popis sféry a Zrcadlo mají stejnou stavbu (některé, jiné) a mlčení je v řetězu třikrát; Zrcadlo sedí na poleno, na konvici a oheň jen druhou větou. Anglická znění Zrcadla a Lucerny slepě čtená nebyla.
+První věta konvice je jiná než schválený obraz v appce (*„the unfinished work will not let go“*): dva čtenáři nevěděli, o jakou práci jde, a Gemini navrhl totéž.
+**Lucerna 2 a břemeno:** otázka se neptá na to, co tíží; vrátí člověka na chvíli do místa, kde je. Odpověď na oddíl 10 bod 4 lépe než směr za otázkou, ten lab stahuje.

@@ -1441,6 +1441,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H132": {
+   "typ": "pokyn",
+   "overeno": "sedí s H42, H56 (fakta musí sedět se zkušeností); příčina dohledaná v obrazy-navrh.json (pokračování změněné po posudku); řešení: docs/postup-obraz.md oddíl 3 bod 8 a verify_obrazy_navrh.js",
+   "otazka": "ptá se, jak to vyřešit; pokyn je v tom, že to po sobě kontrolovat mám",
+   "puvod": {
+    "otisk": "7afb5710b965",
+    "kde": [
+     "2026-12-11 17:55 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }
