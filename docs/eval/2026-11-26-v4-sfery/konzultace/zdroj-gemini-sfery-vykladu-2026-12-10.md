@@ -1,6 +1,6 @@
 # Gemini: sféry runového výkladu, od denní runy po Lucernu 2 (doslova)
 
-**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
+**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
 **Jak číst:** owner 2026-12-10: *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*. Dřívější výměny proto přebíjí pozdější. Vynechané jsou jen čipy s odkazy na soubory (jména souborů a „+ 1“); tabulky jsou text stránky, slova se neměnila.
 
 ---
@@ -1180,3 +1180,459 @@ To je dokonale! Uplne presne! 💪
 
 Skvělé, teď máš v rukou čistý, pevný a odladěný rámec, kde do sebe všechno zapadá bez jediného opakování.
 Když budeš chtít kdykoliv navázat a začít podle této šablony rozepisovat první ostrou runu (třeba Gebo, Nauthiz nebo Kenaz) do kompletní datové sady (Denní runy + Sféry + 4 kamery Obrazů + Zrcadlo + 6 variant Lucerny 1 + Lucerna 2), stačí říct kterou.
+
+---
+
+## Výměna 25
+
+### Owner
+
+jak se nam to pohnulo.
+
+### Gemini
+
+Do kostra-v4.md se už propsaly hlavní závěry z celého našeho rozhovoru (v kostře vedené jako retezec-gemini.md z 2026-12-10 a body H121–H125):
+Co už je v kostře zakotvené a schválené (✅)
+Runa dne: Destilát sféry bez obrazu a bez oslovování uživatele (~20 slov, neosobní aforismus ve 3. osobě), kde se člověk pozná a která vede přímo do čtení téže sféry (přeskakuje výběr sféry).
+Volba sféry: Přitažlivý název (2–4 slova, živý stav/děj v přirozené angličtině) + 1 věta popisující obě strany sféry (bez obrazů a bez oblasti života). Interní osa napětí zůstává jen jako podklad pro autory. Mapa 68 sfér pro 25 run je zapsaná jako základ.
+Zrcadlo: Univerzální obecná lidská situace ke sféře (~20 slov, 2 cesty – kde drží i kde drhne), bez obrazu, bez rady a bez oblasti života.
+Lucerna 1 a 2 (místo Asku): Dva kroky po Zrcadle. V Lucerně 1 výběr z 5 jevišť nebo celého obrazu bez oblasti (ukáže rozlišovací bod a končí tečkou); v Lucerně 2 mindfulness skrytě ve větě + jedna otázka na cestu.
+Na čem to teď visí (hlavní otevřené kroky)
+Oprava a revize 68 sfér (15b): Projít navrženou mapu 68 sfér proti popisům run a opravit zbývající překryvy (např. Fehu vs. Nauthiz, Isa vs. Laguz, Algiz vs. Othala, Jera vs. Berkano). <!-- check-docs:ok 2026-12-11 doslovná citace Gemini, jména run v jeho znění -->
+Nasazení a test zkušební runy Kenaz: Runa dne pro Kenaz a nové texty vět (B a G) čekají na nasazení a otestování přímo v appce.
+Vyjasnění hranice mezi větami 2–4 čtení a Zrcadlem (52): Rozhodnout, zda čtení zůstane celé v obraze (když překlad na lidi převzalo Zrcadlo) a co v něm píše knihovna vs. model.
+
+---
+
+## Výměna 26
+
+### Owner
+
+kde claude nasel par chyb.
+
+*(následuje vložená zpráva CODE-read z 2026-12-10 večer o chybách a opravách; celá je v přepisu session, obsah v [retezec-gemini.md](../retezec-gemini.md) oddíl 3–5)*
+
+### Gemini
+
+Claude pojmenoval přesně ty slepé skvrny, do kterých jsem v předchozích ukázkách spadl. Jeho připomínky v bodech 9–14 a 22 míří na skutečné strukturální vady, které by ti při rozšíření na 25 run znehodnotily celý koncept.
+1. Kde má Claude úplnou pravdu (co jsem reálně pokazil)
+Bod 9 (Opakování myšlenky místo slov): Hlídal jsem jen to, abych neopakoval slovo čutora nebo otevřená ruka, ale v Denní runě, Zrcadle, Lucerně 1 i Lucerně 2 jsem pořád dokola říkal jednu jedinou myšlenku: „dávej z přebytku, ne ze dna“. Tím pádem vrstvy nešly do hloubky, jen přežvykovaly totéž jinými slovy.
+Body 10 a 11 (Skrytá výčitka a předpoklad potíže): V Lucerně 1 („…častěji z vlastní neochoty podívat se, kolik ještě zbývá“) i v Lucerně 2 („…kolik už bereš z vlastního dna?“) jsem porušil základní pravidlo celého systému. Člověku v těžké situaci (např. péče o nemocného) text dal facku a člověku v pohodě vůbec neseděl.
+Bod 12 (Jediná šablona Denní runy): Vzorec „X přestává být Y ve chvíli, kdy…“ byl úderný napoprvé, ale použít ho na všech 204 ranních karet by z aplikace udělalo průhledný generátor jedné věty.
+Body 13 a 14 (Ztráta rovnocennosti pólů a absence jména runy): V Zrcadle u Gebo jsem z dávání udělal varování před vyčerpáním, místo abych nechal obě cesty rovnocenné jako v předchozím Zrcadle u Kenaz. A ve Čtení jsem zapomněl přímo uvnitř děje pojmenovat samotnou runu („V tom putování je Gebo…“), takže by šlo o hezkou scénku bez kotvy v runě.
+Bod 22 (Překryvy v mapě 68 sfér): Under the Surface (Berkano), Beneath the Surface (Laguz) a What Lies Beneath (Perthro) jsou pro uživatele tři názvy téhož, a u Gebo chyběla sféra pro přijímání (což je polovina významu Gebo). <!-- check-docs:ok 2026-12-11 doslovná citace Gemini, jména run v jeho znění -->
+2. Jedna výhrada k Claudově ukázce (na co si dát pozor)
+Claudova přepsaná ukázka (body 15–20) je o třídu čistší a drží všechna pravidla kánonu. Jako editor vidím jen jednu drobnou nesrovnalost proti vlastním pravidlům kostry:
+Termoska ve Čtení (bod 17): V kostře (kostra-v4.md, oddíl 4) platí pravidlo „příroda islandská, situace dnešní, bez techniky“
+. Termoska je moderní výrobek – bezpečnější je zůstat u obyčejné lahve, hrnku nebo čutory, aby to neporušilo pravidlo světa Rúnaru.
+3. Co z toho plyne pro další postup (Odpovědi na jeho otázky 1–4)
+Jeho 4 otázky na konci jsou přesně ta rozhodnutí, která teď potřebuje uzavřít, aby mohl upravit kostra-v4.md a začít testovat:
+Tarify (Otázka 1): Jeho návrh dává obchodně i uživatelsky největší smysl – Standard dostane Čtení + Zrcadlo + Lucernu 1 (nepřijde o interakci po čtení), Premium přidá Lucernu 2 (hlubší odstup a závěrečnou otázku).
+Čtení celé v obraze (Otázka 2): Ano. Jakmile překlad na lidskou situaci převzalo Zrcadlo, nemá smysl, aby 2. věta čtení vysvětlovala princip na lidech
+. Čtení má zůstat čistě v obraze s jednou větou, která runu pojmenuje uvnitř děje (jako v bodě 17).
+Knihovna vs. Model ve Čtení (Otázka 3): Model (s pevně daným obrazem a strukturou z knihovny) je nutný, jinak se texty při opakovaném vytažení stejné sféry budou doslovně opakovat.
+Oprava Lucerny 1 (Otázka 4): Jednoznačně ano – Lucerna 1 má ukazovat podle čeho se v dané oblasti situace pozná, ne kde udělal člověk chybu.
+
+---
+
+## Výměna 27
+
+### Owner
+
+3. Vyjasnění hranice mezi větami 2–4 čtení a Zrcadlem (52): Rozhodnout, zda čtení zůstane celé v obraze (když překlad na lidi převzalo Zrcadlo) a co v něm píše knihovna vs. model.
+
+Tohle si tady budeme chtit ujasnit.
+
+V kostre je zapsane jak by mela veta 2-4 vypadat. Popis to a udelame stejne jako pro denni runu. Zkusime 5 ruznych formatu pak jejich kombinace a budeme hledat nejlepsi reseni.
+
+2. Vyhrada k termosce. Je to obycejny predmet. To je v poradku. Nejekde historicky island. Chceme spis vyuzit unikatni prirody islandu a vyvarovat se vecem jako je auto, telefon, traktor, zbijecka. Slovo jako termoska, spacak, tepla bunda jsou v poradku. Rozumime si co myslim?
+
+3. Zde je na kazdou otazku odpoved ano.
+
+Jeste k bodu zrcadlo, ze nikdo je od sebe nerozezna, prave to ze si sebou neseme nejake tezke bremeno malo kdy davame nahlas nebo vyzualne najevo. Tahneme.ho za sebou jako.tezkou kouli. Jeste si rikam jestli by jsme treba nemeli vytvorit jednoduchou kaskadu s tim.jak se vyhnout aby jsme cloveka dostali do tisniveho stavu. Zvolit metodu kdyz se kazdemu tezsi intomace jako by mohla byt tahle davkovala postupne. Cteni si zapamatuje co v kaskade nabidla a priste muze jit o krok niz. Tohpe asi bude podbne jlnejkaym spychoterapiim ci dalsim humanitnim.vedam.ze? Podivej se na to dohloubky a najdi reseni a jestli je to spravny smer kam se koukat. Kritizuj a premyslej jestli to jde jeste lepe.
+
+### Gemini
+
+Rozumíme si naprosto přesně: termoska, spacák nebo teplá bunda jsou běžné, nadčasové součásti pobytu v islandské přírodě, zatímco těžká technika a digitální svět (auto, telefon, sbíječka) do obrazů nepatří.
+Teď se pojďme podívat na dva hlavní úkoly:
+Jak poskládat věty 2–4 ve Čtení (když překlad do života převzalo Zrcadlo a víme, že model má psát variace z knihovny).
+Hloubkový rozbor postupného dávkování těžších informací (kaskáda), abychom člověka nedostali do tísnivého stavu.
+Část 1: Jak má vypadat Čtení (věty 1–4) ve V4
+V kostra-v4.md (oddíl 5) byla dosud tato dramaturgie:
+Věta 1: Hotový obraz z knihovny (otevřený začátek, kde ještě není rozhodnuto).
+Věta 2: „Vnitřní kompas“ – přeložila síly z věty 1 na obecný lidský princip (bez definice runy).
+Věta 3: „Třecí bod“ – zapojila další sílu obrazu (vedlejší účinek, zlom) a ukázala, kde vzniká slepé místo (u otevřených obrazů pokračování z losu).
+Věta 4: „Závěrečný hrot“ – otevřená, neosobní otázka postavená na napětí mezi silami.
+Co se změnilo teď: Překlad na lidskou situaci převzalo Zrcadlo a závěrečnou otázku převzala Lucerna 2. Pokud by věta 2 ve Čtení dál mluvila o lidech a věta 4 končila otázkou, bude se Čtení tlouct se Zrcadlem i s Lucernou.
+Celé Čtení (věty 1–4) proto musí zůstat stoprocentně uvnitř fyzického děje obrazu (s jednou větou, která uvnitř tohoto děje pojmenuje samotnou runu, jak ukázal Claude u termosky). Knihovna dodá kostru obrazu a proměnné (směr pokračování), model z nich napíše živý text, aby dvě čtení stejného obrazu nezněla stejně.
+5 formátů (dramaturgií) pro stavbu 4 vět v obraze (Ukázka na Gebo — termoska na hřebeni)
+Formát 4 vět	Jak se děj v obraze vyvíjí (Věta 1 → 2 → 3 → 4)	Ukázka v praxi (Gebo — The Open Hand)
+F1. Otevřený děj → Pojmenování runy → Zlom → Fyzický důsledek (Claudův vzor)
+1. Nastaví scénu.
+2. Pojmenuje runu uvnitř pohybu.
+3. Ukáže posun v čase/zátěži.
+4. Zastaví obraz na konkrétním detailu (bez otázky).
+	Na začátku cesty se dva lidé dělí o kávu z jedné termosky a víčko putuje z ruky do ruky. V tom putování je Gebo: každý drží věc jen tak dlouho, než ji podá dál. Na hřebeni už jeden nalévá jen tomu druhému. Vypadá to stejně jako dole, jen termoska zní dutě.
+F2. Dvě síly v obraze → Pojmenování runy → Cena → Tichý závěr
+1. Ukáže zdroj a spotřebu.
+2. Ukáže, kde v té rovnováze stojí runa.
+3. Ukáže, co se stane, když jedna strana neustoupí.
+4. Nechá doznít stav krajiny/předmětu.
+	Teplá káva z jedné termosky drží oba poutníky v tempu, dokud se víčko vrací tam i zpět. Právě v této rovnováze působí Gebo. Když jeden přestane dolévat sobě, aby zbylo pro druhého, stoupání se prodlouží. Nahoře v sedle pak hřeje už jen jedna ruka.
+F3. Pozorovatel → Detail pohybu → Změna podmínek → Pojmenování runy v tichu
+1. Záběr na místo a pohyb.
+2. Detail toho, jak věc slouží.
+3. Změna vnějšího prostředí (vítr, stoupání).
+4. Runa se ukáže jako zákon toho, co v té změně obstálo.
+	U paty svahu stačí jedna termoska na to, aby oba měli horké dlaně. Víčko se točí mezi dvěma páry rukavic bez jediného slova. Pod hřebenem zesílí vítr a jeden začne nalévat dřív, než si druhý řekne. Gebo zůstává v kruhu jen dotud, dokud má z čeho brát.
+F4. Mikro-detail → Oddálení kamery → Tření → Otevřený konec (bez vyčerpání)
+1. Začne detailem předmětu.
+2. Ukáže, komu a jak slouží.
+3. Přidá zátěž.
+4. Skončí uprostřed pohybu (čtenář neví, jak to dopadne – los pokračování).
+	Kovové víčko termosky je ještě teplé, když přechází z jedné rukavice do druhé. Na začátku výstupu se o obsah dělí oba stejným dílem. V polovině svahu je nádoba o polovinu lehčí, ale ruka ji podává dál se stejnou samozřejmostí. V tom tichém podání bez kontroly dna se právě láme Gebo.
+F5. Kontrast dvou postav / prvků → Pojmenování runy → Zrcadlový pohyb
+1. Ukáže první pohyb (dávání).
+2. Ukáže druhý pohyb (přijímání).
+3. Spojí je jménem runy.
+4. Ukáže, co se stane, když jeden z těch pohybů zmizí.
+	Jeden nalévá horkou kávu do víčka, druhý ji v mrazu přijímá oběma rukama. Gebo žije v tom krátkém okamžiku, kdy se oba dotýkají stejné nádoby. Když se jeden otočí k odchodu dřív, než víčko vrátí, kruh se přetrhne. Zůstane jen otevřená dlaň do prázdna.
+Kritika těchto 5 formátů a nejlepší řešení pro Čtení
+Co nefunguje: Formát F5 už příliš připomíná psychologické podobenství o vztahu („otočí se k odchodu“) – tím by kradl práci Lucerně 1 (Vztahy). Formát F2 příliš vysvětluje („stoupání se prodlouží“).
+Co je nejlepší (Vítězná kombinace: F1 + F4 s losem pokračování z kostra-v4.md):
+Věta 1 (Vstupní brána — z knihovny): Nastaví fyzickou scénu v pohybu, kde ještě není rozhodnuto.
+Věta 2 (Kotva runy — model podle kostry): Pojmenuje runu přímo uvnitř fyzického děje („V tom putování / v té rovnováze je Gebo…“), bez slovníkové definice a bez mluvení o lidské psychice.
+Věta 3 (Zlom / Třecí bod — z losu knihovny): Model zapojí pokračování z losu (jednou vyhraje rovnováha, podruhé přetížení – např. jednou termoska stačí až na vrchol, podruhé zní dutě).
+Věta 4 (Fyzický detail — bez otázky): Žádná otázka (otázku má Lucerna 2). Věta 4 zastaví kameru na hmatatelném detailu předmětu nebo krajiny („…jen termoska zní dutě“).
+Dělba práce (Knihovna vs. Model): Knihovna drží 1) obraz (Věta 1), 2) 2–3 možná pokračování zlomu (Věta 3) a 3) fyzický detail pro konec (Věta 4). Model dostane jen tato surová fakta a má za úkol spojit je do 4 přirozených vět a vložit větu 2 s pojmenováním runy. Díky tomu nikdy neuteče do psychologie (protože mu ji do vstupu nedáš) a text se přesto pokaždé mírně promění.
+Část 2: Hloubkový rozbor — Postupné dávkování těžších informací (Kaskáda)
+Ptáš se na velmi důležitou věc: „Měli bychom vytvořit jednoduchou kaskádu, jak se vyhnout tomu, abychom člověka dostali do tísnivého stavu? Dávkovat těžší informace postupně – čtení si zapamatuje, co nabídlo, a příště může jít o krok níž. Podobá se to psychoterapii nebo humanitním vědám?“
+1. Odkud tento princip pochází (Psychologie a humanitní vědy)
+Ano, v psychologii a pedagogice jde o dobře popsané principy:
+Titrace (Titration — Peter Levine, Somatic Experiencing): V práci s traumatem a stresem znamená titrace dávkování náročného prožitku po malých kapkách místo zaplavení najednou. Nervový systém dokáže zpracovat jen takovou dávku napětí, při které nezamrzne nebo neuteče.
+Lešení / Zóna nejbližšího vývoje (Scaffolding — Lev Vygotskij): Člověk dokáže bezpečně nahlédnout o krok hlouběji jen tehdy, když stojí na pevném základu z předchozího kroku.
+Okno tolerance (Window of Tolerance — Dan Siegel): Každý člověk má pásmo, ve kterém dokáže přemýšlet a cítit. Když mu aplikace naservíruje příliš tvrdou konfrontaci hned napoprvé, vyhodí ho z okna tolerance (buď se uzavře a appku smaže, nebo se propadne do úzkosti).
+2. Kritický pohled: Je kaskáda „příště o krok níž“ v Rúnaru správný směr?
+Tady je nutné rozlišit dva různé druhy kaskády:
+Kaskáda BĚHEM JEDNOHO ČTENÍ (Vertikální — už ji máme!):
+Denní runa (lehký signál) → Obraz (bezpečný odstup přes přírodu) → Zrcadlo (obecná lidská situace) → Lucerna 1 (konkrétní oblast, jen na kliknutí) → Lucerna 2 (mindfulness odstup).
+Toto je dokonalá titrace v rámci jedné návštěvy. Uživatel si sám reguluje hloubku tím, jak daleko klikne. Když je mu těžko, skončí u obrazu nebo Zrcadla a dál nejde.
+Kaskáda NAPŘÍČ ČASEM („Aplikace si pamatuje, co řekla, a příště přitvrdí“ — RIZIKO):
+Tady bych byl velmi opatrný. Představa, že systém sleduje historii uživatele a při třetím vytažení Nauthiz mu automaticky naservíruje „těžší, hlubší dávku“, má tři zásadní problémy:
+Člověk není v lineárním kurzu: Dnes může být silný a unese hluboký ponor. Za týden se mu stane něco těžkého v rodině, otevře Rúnar pro klid – a aplikace na něj vytáhne „úroveň 3 (těžká dávka)“, protože si pamatuje minulý týden. Tím ho do tísně dostaneš přesně ve chvíli, kdy to nejméně potřebuje.
+Ztráta archetypální čistoty runy: Runa není terapeut, který vede kartu pacienta. Runa ukazuje princip situace.
+Technická a autorská složitost: Musel bys každou sféru psát ve 3 úrovních tvrdosti (
+68
+×
+3
+=
+204
+68×3=204 úrovní), což by obrovsky nafouklo databázi.
+3. Jak to udělat ještě lépe: Dávkování řízené uživatelem, ne pamětí stroje
+Místo aby o hloubce rozhodovala paměť aplikace („minule jsi měl lehkou verzi, dnes dostaneš těžkou“), nechej dávkování v rukou samotného uživatele ve dvou bodech:
+Vstupní emoce (Už je v Kostře V4 — oddíl 6):
+Před čtením uživatel volitelně zvolí jednu z 5 nálad (nadšení · klid · napětí · nejistota · únava).
+Pokud zvolí únava nebo napětí, systém v Lucerně 2 (a případně v losu pokračování věty 3) sáhne po variantě, která drží oporu a zpomalení, ne ostrý řez.
+Pokud zvolí klid nebo nadšení, systém může nabídnout ostřejší pohled na slepé místo.
+Tím dávkuješ intenzitu podle toho, jak je na tom člověk TEĎ, ne podle toho, co klikl před týdnem.
+Tři stupně v rámci jednoho čtení (Horizontální volba v Lucerně):
+Už teď máš v Lucerně přirozenou brzdu:
+Krok 1 (Zrcadlo): Jen ukáže dvě cesty („Jeden dává a je mu lehčeji, druhý dá totéž a zbude mu méně“). Žádný tlak.
+Krok 2 (Lucerna 1 — až po kliknutí): Ukáže, podle čeho se situace pozná.
+Krok 3 (Lucerna 2 — až po dalším kliknutí): Nabídne vnitřní postoj.
+Protože každý krok vyžaduje vědomé kliknutí, uživatel si sám dávkuje informaci přesně po kapkách (titrace). Jakmile ucítí, že má dost, prostě neklikne dál.
+Shrnutí k tvé otázce:
+Princip postupného dávkování (titrace) je pro Rúnar naprosto správný směr, ale nemá být řízený historií (že příště appka přitvrdí). Má být řízený aktuálním rozpoložením (emoce na vstupu) a dobrovolným proklikem přes vrstvy (Zrcadlo → Lucerna 1 → Lucerna 2), přičemž každá vrstva vždy začíná tím, co v situaci drží a funguje (jak potvrdila i rešerše Epton 2015 v zrcadleni-psychologie.md – člověk snáz přijme náročnější pohled, když nejdřív slyší, o co se může opřít).
+
+---
+
+## Výměna 28
+
+### Owner
+
+Člověk snáz přijme náročnější pohled, když nejdřív slyší, o co se může opřít).
+
+Tohle mi prijde dulezite. Definuj co pro nas ve cteni znamena, kdy nabizime nebo jsk by jsme meli nabizet operny bod?
+
+Ted me jeste nspadls jedna vec a to vzorce. Vetsinou se lide zameruji na ty negativni, ale nektere negativni muzou byt prilis destruktivni pro uzivatele je znicit, mozna by melo jit o pochopeni tak aby mu to nenicilo rodinu pokud tam ten vzorec zacal.
+
+Dej dalsich treba 5 ne uplne prikladu sle hypotez kde jake muzou vzniknout od kladnych po zaporne, potrebujem umet urcit co model rika a jak k tomu pristoupit. Hypoteza asi neni to spravne slovo spis variant, prozitku. Nechci to asi limitovat na pet spis jen kratky popis ktere muzou nastat a jak s nema muzeme pracovat?
+
+Cteni.
+
+Lucerna nemohla prevzit zaverecnou otazku. Tak musi byt vzdy pritomna ve cteni jelikoz je to zaklad pro vsechny a lucerna2 je jen pro premiun. Lucerna 2 ma jiny hlubsi mindfulness konec. Takze mozna druha veta muze byt ta definice toho co je v obraze runa nebo ktere sily prezentuje, jak si ve vteni stoji ci znazornuje atd. Vlastne podobne to mame ve ctenich ted.
+
+Kenaz, tohle je prvni verze V4. Bez vsech uprav na kterych ted pracujeme.
+
+Nerimak, ze je to ten nejlepsi pohled. Jak to udelat jeste lepe? Ono se to nezda ale kdyz mame 4 vety tak je tezke pro ne vytvorit prostedi v kterem.se maji pohybovat a pritomporad nabizet graduaci. Nerikam ze.2 veta musi byt pojmenovani runy, ale bylo by lepsi s tim trcho pocitat jelikoz mozna nekteri lide by ji tam radi vydeli kdyz uz je to o runach. Ale.nevim jak.moc je to duelzite. Zjistit to!
+
+A jak vudim tak dal jsi tam tu runu zasadil. 2. Věta 2 (Kotva runy — model podle kostry): Pojmenuje runu přímo uvnitř fyzického děje („V tom putování / v té rovnováze je Gebo…“), bez slovníkové definice a bez mluvení o lidské psychice.
+
+4 veta by klidne mohla byt jak navrhujes pokud to zapada, ale to co ma runove cteni mit musi byt pritomno . Muze to byt klidne myslenka, ale ta je taky jen lehci verze zrcadla kterou dostanou az vyssi ucty standard a premium.
+
+Jinak si myslim, ze to popisujes dobre.
+
+U obrazu gebo jen nevim proc misto termosky putuje víčko? Z ni to jako by to byla ta dulezitejsi vec nez termoska s tekutinou! Co to ma znazornovat? Dava to smysl?
+
+Udelej korekce. Projdi to znova a porovnej s informacema z chatu at ti neco neunikne nebo nedelas zbytecne chyby zeptej se sam.sebe jestli to nejde jeste lepe a znova zkontroluj s inromacemi v cachatu at mas jistotu ze si to navrhl.spravne.
+
+### Gemini
+
+Tady jsou přesné definice, opravy mých předchozích chyb a křížová kontrola proti tvému screenshotu z aplikace i proti kostra-v4.md.
+1. Co pro nás znamená „opěrný bod“ (a jak ho nabízet)
+V kontextu Rúnaru opěrný bod není útěcha ani pochvala. Podle zásad jádra (4J2 žádné tvrzení o člověku a 4J5 těžká runa bez falešné naděje) nesmíme říkat „jsi silný“ ani „všechno zlé je k něčemu dobré“.
+Definice opěrného bodu v Rúnaru:
+Je to věcné pojmenování funkční síly, legitimního účelu nebo pevné země, která v situaci existuje ještě dřív, než se ukáže tření. Člověk nejdřív slyší, proč daný princip nebo reakce dává smysl a kde drží, a teprve potom, kde začíná drhnout.
+Jak vypadá opěrný bod v praxi:
+U běžné / lehké runy (např. Gebo, Kenaz): Ukáže nejprve světlou funkčnost principu („Otevřenost a sdílení dávají pohybu lehkost…“ → až pak „…dokud se nezačne brát ze dna“).
+U těžké runy (např. Hagalaz, Nauthiz, Isa): Žádná útěcha, ale fakt, co v realitě obstojí nebo k čemu ta síla slouží („Pauza chrání sílu, dokud je terén nejasný…“ nebo „Po bouři zůstane stát to, co mělo pevný základ“).
+Kde v řetězci opěrný bod stojí (pořadí):
+V Zrcadle: Vždy v první větě (1. cesta = kde princip drží/funguje → 2. cesta = kde drhne nebo se láme).
+V Lucerně 2 (Mindfulness): V první části věty uzná, že reakce není chyba, ale přirozený pohyb („Zastavit se neznamená ztratit tempo…“), a až pak otevře prostor pro odstup.
+2. Spektrum vzorců (od kladných po záporné) a jak s nimi pracovat
+Máš velmi silný postřeh: snažit se vzorec „zničit“ nebo ho označit za škodlivý může člověku ublížit – zvlášť když ten vzorec vznikl jako loajalita nebo ochrana v rodině. Rúnar vzorce nerozbíjí, ale osvětluje jejich původní funkci a aktuální cenu.
+Tady je spektrum 7 typů vzorců/prožitků, na které může uživatel při čtení narazit, a jasný klíč, jak k nim má model přistoupit:
+Typ vzorce / prožitku	Co se v člověku reálně děje	Jak k tomu přistoupit (co model smí a nesmí)
+1. Funkční opora (kladný)	Zdravý návyk nebo silná stránka, která člověku dlouhodobě slouží.	Pojmenovat a nechat stát (rovina Potvrzení). Nevymýšlet problém tam, kde není.
+2. Přetížená silná stránka (kladný → tření)	Dobrá vlastnost (pečlivost, velkorysost, výdrž) použitá ve špatné míře nebo chvíli.	Uznat hodnotu + ukázat hranici. Neodsuzovat vlastnost samotnou, jen ukázat bod, kdy se mění v zátěž.
+3. Zastaralá ochrana (kdysi užitečný, dnes těsný)	Vzorec, který v minulosti (např. v rodině) skutečně chránil, ale dnes už podmínky pominuly.	Úcta k původní funkci, bez bourání. Ukázat, že tehdy to dávalo smysl, ale dnes se změnilo počasí. Žádné „zbav se toho“ a žádné hrabání se v dětství.
+4. Loajalita a dědictví (vztahový / rodinný)	Člověk nese břemeno nebo pravidlo z úcty k blízkým; jeho zničení by vnímal jako zradu.	Oddělit osobu od nákladu. Umožnit pochopení, že lze mít někoho rád nebo ctít kořeny, aniž by člověk musel opakovat stejný pohyb.
+5. Tichý autopilot (setrvačnost)	Zvyk, který běží bez vědomého rozhodnutí; není bolestivý, jen bere prostor novému.	Jen rozsvítit světlo. Pouhé všimnutí si bez hodnocení stačí k tomu, aby se automatismus zpomalil.
+6. Vyhýbání / zamrznutí (ochranná brzda)	Strach z chyby nebo zahlcení, které zastavilo pohyb.	Netlačit do akce. Popsat zastavení jako signál přetížení, ne jako lenost nebo selhání.
+7. Otevřená rána / akutní tíseň (záporný, křehký)	Čerstvá bolest, vyčerpání nebo krize.	Maximální střízlivost a prostor. Žádné ostré řezy, žádná terapie; jen klidné pojmenování situace a možnost skončit u obrazu bez klikání hlouběji.
+Klíčové pravidlo pro model: Model nikdy nehádá, který z těchto 7 vzorců uživatel právě žije (4J2). Používá tuhle mapu jako mantinel tónu: každý text musí být napsaný tak, aby neponížil člověka v bodě 3, 4 nebo 7 a zároveň nenudil člověka v bodě 1.
+3. Korekce Čtení (4 věty) podle screenshotu Kenaz a tarifů
+Tady jsi mě správně chytil za slovo a opravil zásadní architektonickou chybu z mé minulé odpovědi:
+Moje chyba: Tvrdil jsem, že věta 4 ve Čtení nemá mít otázku, protože ji převzala Lucerna 2.
+Realita tarifů: Rune Seeker dostává jen Čtení (4 věty) + Myšlenku (✦)
+. Standard dostává Čtení + Zrcadlo + Lucernu 1. Lucerna 2 je až v Premium.
+Důsledek: Čtení musí být plnohodnotné a uzavřené samo o sobě pro všechny uživatele – závěrečná otázka ve větě 4 proto musí zůstat ve Čtení!
+Rozbor screenshotu Kenaz (první verze V4)
+Podívej se, jak výborně už tvoje současná verze na screenshotu funguje a kde se dá jen přesně doladit:
+„The kettle whistles while the unfinished work still holds your hands.“ → Čistý, okamžitě hmatatelný obraz.
+„Kenaz names how your attention can rest on only one thing, while what waits beyond it keeps calling.“ → Pojmenuje runu, ale slovy „your attention“ už trochu vstupuje do hlavy čtenáře a do lidské psychiky (kterou nově dělá Zrcadlo).
+„Your hands keep working, and the whistle finds its way into each movement.“ → Výborná gradace přímo uvnitř obrazu.
+„When you stay with the work, how much of the whistle stays with you?“ → Skvělá otázka! Zůstává totiž uvnitř obrazu (práce + hvízdání konvice), takže nekrade práci Lucerně 2 (která se ptá na postoj v reálném dni bez obrazu).
+Myšlenka (✦): „What waits until later still takes a place in your day.“ → Přesný, silný princip bez obrazu.
+Jak důležité je jméno runy ve větě 2?
+Velmi důležité. Bez zmínky jména runy přímo v textu čtení by uživatel dostal jen „hezkou čtyřvětou povídku“, kterou by šlo nalepit pod jakoukoliv jinou kartu. Jméno runy ve větě 2 vytváří mentální most („Aha, tohle je ta mechanika Kenaz / Gebo“), aniž by sklouzlo do encyklopedické definice („Kenaz stands for fire…“).
+Opravená a finální dělba práce (Čtení vs. Myšlenka vs. Zrcadlo vs. Lucerna 2)
+Vrstva	Pro koho	Přesný úkol a jazyk
+Ukázka na Kenaz (podle screenshotu
+)
+Čtení — Věta 1	Všichni
+Nastaví fyzický obraz v pohybu (z knihovny).
+	Konvice hvízdá, zatímco rozdělaná práce ještě drží ruce.
+Čtení — Věta 2	Všichni	Pojmenuje runu uvnitř děje obrazu (bez definice a bez psychologie – zůstane u směru/síly v dané scéně).	V tomhle rozdělení je Kenaz: světlo míří jen tam, kam hledí oči, zatímco všechno kolem se hlásí o slovo.
+Čtení — Věta 3	Všichni
+Gradace / třecí bod přímo v obraze (pokračování z losu).
+	Ruce pracují dál, ale hvízdání si najde cestu do každého pohybu.
+Čtení — Věta 4	Všichni	Otevřená otázka uvnitř obrazu (ne o životě, ale o tom ději v obraze).	Když ruce zůstanou u práce, kolik toho hvízdání v nich zůstane?
+Myšlenka (✦)	Rune Seeker
+Krátký princip bez obrazu (do 12 slov).
+	To, co počká na později, stejně zabírá místo ve dni.
+Zrcadlo	Standard + Premium
+Obecná lidská situace ve dvou cestách (opěrný bod → tření), bez obrazu.
+	Soustředit se na jednu věc dává práci hloubku. Když ale vedle čeká něco nedořešeného, bere si to část klidu, i když se na to člověk nedívá.
+Lucerna 1	Standard + Premium
+Jeviště (nebo Celý obraz): podle čeho se v praxi pozná, na které straně věc je (končí tečkou).
+	(Práce a tvoření / Celý obraz — bez výčitky).
+Lucerna 2	Premium
+Mindfulness postoj (odstup bez obrazu) + otázka do reálného dne.
+	Všimnout si rozdělené pozornosti neznamená hned všechno odložit, ale na chvíli ji přiznat. Která jedna odložená věc dnes potichu bere nejvíc ticha?
+Vidíš ten čistý rozdíl mezi otázkou ve větě 4 a otázkou v Lucerně 2?
+Věta 4 se ptá uvnitř obrazu (kolik toho hvízdání zůstane v rukou?).
+Lucerna 2 se ptá v reálném dni bez obrazu (která odložená věc dnes bere nejvíc ticha?).
+Díky tomu má každý tarif plnohodnotný zážitek a Premium nemá pocit, že čte stejnou otázku dvakrát.
+4. Korekce obrazu Gebo: Proč tam bylo víčko termosky?
+Máš pravdu – v té větě to nedávalo dobrý smysl.
+Co autor (Claude) zamýšlel: U termosky v horách slouží víčko jako sdílený hrnek, ze kterého pijí oba.
+Proč to selhalo: Věta „víčko putuje od jednoho ke druhému. V tom putování je Gebo“ zbytečně strhla pozornost na kus plastu/kovu místo na samotný nápoj a teplo. Navíc když jeden drží termosku a nalévá druhému, není to rovnocenná výměna, ale asymetrické obsluhování.
+Opravený obraz Gebo (fyzikálně čistý, bez matoucího víčka):
+„Na začátku stoupání si dva lidé podávají jednu termosku s horkým čajem a oba z ní berou stejně. V tom sdílení z jedné nádoby je Gebo: co zahřeje jednoho, drží v tempu i druhého. Pod hřebenem už jeden jen nalévá a sám se nenapije. Nahoře v sedle termoska zní dutě a jedna ruka zůstala studená.“
+
+Tady putuje samotná termoska (obsah a teplo), fyzika sedí a žádný předmět neodvádí pozornost od podstaty.
+5. Závěrečná křížová kontrola a sebekritika (Jde to ještě lépe?)
+Prošel jsem všechno, co jsme v tomto chatu i v kostra-v4.md nastavili
+. Tady je kontrola shody a jedno poslední místo, které stojí za pozornost:
+Shoda s kostra-v4.md:
+Denní runa = aforismus bez obrazu a bez slov sféry, 3 různé tvary na sféru, aspoň jeden na silné straně → Sedí.
+Sféra = přitažlivý název (styl A) + 1 věta ukazující obě strany bez obrazu a jeviště → Sedí.
+Čtení = 4 věty v obraze, věta 2 pojmenuje runu uvnitř děje, věta 4 končí otázkou uvnitř obrazu → Opraveno, sedí pro všechny tarify.
+Zrcadlo = 1 obecné na sféru, 2 cesty (opěrný bod první → tření druhé), bez obrazu a bez jeviště → Sedí.
+Lucerna 1 (Standard + Premium) = 5 jevišť + The Whole Picture (podle čeho se věc pozná, bez výčitky, končí tečkou) → Sedí.
+Lucerna 2 (Premium) = mindfulness skrytě ve větě + 1 otázka do reálného dne bez obrazu → Sedí.
+Poslední sebekritika — Jde to ještě lépe?
+Pozor na osobu ve Čtení (screenshot Kenaz vs. kostra-v4.md otevřený bod 24): Na screenshotu Kenaz je Čtení psané ve 2. osobě („your hands“, „when you stay“)
+, zatímco u Gebo jsme psali ve 3. osobě („dva lidé si podávají…“). Obojí funguje, ale ve větě 2 u 2. osoby je vysoké riziko porušení 4J2, protože model snadno napíše „Kenaz ukazuje, jak tvoje pozornost…“ (mluví o uživateli).
+Doporučení: Pokud v obraze necháš 2. osobu („you“) jako pozorovatele/aktéra scény (jako na screenshotu Kenaz), věta 2 s pojmenováním runy by přesto měla mluvit neosobně o samotném ději („Kenaz names how attention can rest on only one thing…“ místo „your attention“). Tím si udržíš vtahující atmosféru 2. osoby, aniž bys jedinkrát tvrdil něco o psychice uživatele.
+
+---
+
+## Výměna 29
+
+### Owner
+
+Ty vzorce byli drive asi potreba a sehrali svoji roli ikdyz si o nich ted clovek muze myselt, ze mu skodi. Dulazita je definice, urcit je. A polozit si vnitrni otazku jestli ten vzorec jeste potrebovat, ale to je prave to ze tim uz jsme.spis pordna a tam jit nechceme. Ale treba muzeme rict ze to co si mysli, ze je spatne bylo jeho soucasti zivota a identifikace je velmi dulezity dalsi krok. Pokud clovek najde nas nabizeny smer uhlu pohledu bez toho ze mu radime jen ho mozna smerujeme, ukazujeme svetlem kam se muze podivat a pokud ho to zajima vice tak uz vi kam.se.divat, na jake tema na internetu nebo v pordne dostane to co potrebuje.
+
+Vzorce jsi pojmenoval vyborne a jak pristupovat. Libi se mi to. Trochu mi to pripomina nase emoce. Ja jen ze jak tyhle vzorce napojime na system?
+
+1veta dobra. Evokuje jen to co je podstatne. Konvice piska, nedodelana prace drzi tvoji ruku. Vysi nad tim co udelam. Kazdy clovek si muze.po precteni prvni vety rict co by udelal.
+
+2.vete super. Nechava vyset to co udelat a pojmenuje kenaz.
+
+3.veta whistle finding its way. Tady ma byt teda zlom, treni ze jo. Kde ja teda kdyz si vhlave vybiram.co bych udelal.kdybych slysel piskat konvici. Mozna dve nabidky by se hodiny. Pujdes vypnout konvici a za mozna ztratis nezapsana slova nebo pokracujes v praci a spiskanim v usich. To me jen napadlo. Jak by to zpadalo.fo opbrazu tak jak ma presne byt. Da se to udelaj jinak a.lepe?
+
+4.veta ale kokam ze asi druhou cast co jsem napsal pro vetu tri je tady. Jak to vidis?
+
+Myslenka. Ano. Ma.sve pokracovani v zrcadle?
+
+Ktera odlozena vec bere nejvic ticha/klidu. To je presny. Prave kvuli tomu se muzeme.stresovat.
+
+4. Korekce. Muze.to byt klidne jen termoska caje, lahev s vodou. Takze predavame.vodu nebo caj. Jednou se pojmenuje nadoba s obsahem a pak.uz muze jen obsah ale to jdu zbytecne do detalu.
+
+Tvoje oprava se povedla.
+
+Doporuceni. Na.to.mame.cold reading aby to nerikal.
+
+### Gemini
+
+1. Jak napojit vzorce na systém (bez sklouznutí do poradny)
+Tyto vzorce nepatří do rozhraní pro uživatele – nesmí z nich být další menu ani štítky. Do systému se napojí na dvou místech v pozadí:
+Interní kontrolní seznam pro psaní (Zrcadlo a Lucerna 1/2): Stejně jako u obran M1–M6 slouží autorům a modelu jako mantinel tónu
+. Zajišťuje, že text nikdy neřekne „zbav se toho“, ale ukáže původní funkci (např. „některé zvyky dříve chránily, dnes už jen ubírají místo“). Člověk pak sám ví, na jaké téma se případně podívat dál (kniha, internet, odborník), aniž by Rúnar dělal poradnu.
+Měkké směrování přes vstupní emoci: Pět nálad před čtením (nadšení, klid, napětí, nejistota, únava) už samo o sobě filtruje, zda je člověk spíš v opoře, nebo v akutní tísni, a podle toho může systém v budoucnu volit jemnější nebo ostřejší variantu konce.
+2. Věta 3 a Věta 4 u Kenazu (Dvě nabídky vs. Los pokračování)
+Tvůj nápad s dvěma možnostmi (vypnout konvici a ztratit slova vs. pracovat dál s pískáním v uších) je přesně to napětí, které ten obraz potřebuje. Ale nedávej obě možnosti do jednoho čtení ve větě 3.
+Kdyby věta 3 řekla „buď půjdeš vypnout konvici, nebo budeš pracovat dál“, změní se živý obraz v hypotetické „buď–anebo“ a ztratí tah. Místo toho přesně na tohle už máš v kostra-v4.md mechanismus pokračování z losu:
+Věta 1 (stejná): Konvice píská, zatímco rozdělaná práce ještě drží ruce.
+Věta 2 (stejná): V tom rozdělení je Kenaz: pozornost se opírá o jedinou věc, zatímco zbytek kolem se hlásí o slovo.
+Věta 3 + 4 (Los A — zůstane u práce):
+Věta 3: Ruce pracují dál a pískání si najde cestu do každého pohybu.
+Věta 4: Když ruce zůstanou u práce, kolik toho pískání v nich zůstane?
+Věta 3 + 4 (Los B — jde vypnout konvici):
+Věta 3: Ruka se natáhne po konvici a nedopsaná věta se v tichu rozplyne.
+Věta 4: Když konvice ztichne, co zůstane z toho, co bylo těsně před dokončením?
+Proč je tohle lepší: Věta 3 zůstane čistým, ostrým zlomem a věta 4 se ptá přímo na důsledek toho jednoho pohybu. A když si uživatel příště vytáhne stejný obraz, los mu ukáže druhou stranu téže situace.
+3. Má Myšlenka (✦) pokračování v Zrcadle?
+Podle tvého návrhu architektury V4 Zrcadlo Myšlenku nenavazuje, ale nahrazuje ji (u účtů Standard a Premium), aby se dvě obecné věty bez obrazu neopakovaly pod sebou:
+Rune Seeker: dostane Čtení (4 věty) → Myšlenku (✦) (krátká 12slovná tečka k zamyšlení).
+Standard / Premium: dostane Čtení (4 věty) → Zrcadlo (univerzální průsečík se dvěma cestami, ~20 slov, který přebírá roli Myšlenky a rovnou otevírá dveře pro Lucernu 1).
+Pokud by uživatel viděl pod Čtením nejdřív Myšlenku („To, co počká na později, stejně zabírá místo ve dni“) a hned pod ní Zrcadlo o tomtéž, jedna z těch vrstev by byla navíc. Náhrada Myšlenky Zrcadlem drží celý řetězec čistý a bez opakování.
+
+---
+
+## Výměna 30
+
+### Owner
+
+Souhlasim. Pouzijeme.
+To vypada dobre. Chtel.bych tohle jeste vice rozvest jelikoz to navizi pres to co jsme chtel uz drive. Tedy ze obraz se mirne zmeni a je z toho jine cteni. U starsi berze jsme to resili uhlem pohledu ktery se losoval. A to jak, kde stoji pozorovatel, nebbo jak se.ma model.koukat na obraz a co z neho ma vytahnout. Takze pokud si urcime ze reprezenta ruka je stava ustredni postavou napriklad obrazu 3 tak pouze instrukci modelu muzeme rict jak.ma.tu ruku popsat k poloze, mechanice, cinnosti dalsich objektu, myslenky atd. Takze kdyz kazda veta ma svuj urcimujici, cinnost, predmet, atd tak muzeme celke variabilne pracovat s tim co bude bmvystup modelu.
+
+Pouzivame sol 6 bez premysleni. Pro nej je kepsi kdyz dostane do ruky tuzku a predmet podle ktereho ma malovat a to pak namaluje, pokud je mu po popsano jen abstraktne tak si vymysli skoro cololiv. Zjisti maxim o tom jak k tomu pristupovat. Dej vetsi nalezy dohromady, mozna zkusit najit prusecik, jadro a na nej nabalujici se ramena. Zkritizuj to a zetej se sam sebe jestli to nejde jeste lepe.
+
+### Gemini
+
+Model bez přemýšlení (bez skrytého reasoning kroku) neumí v hlavě dopředu naplánovat čtyřvětý oblouk z abstraktních instrukcí. Jakmile mu dáš zadání typu „podívej se na obraz z úhlu netrpělivosti“, sáhne po nejpravděpodobnějším klišé nebo si začne vymýšlet děj, který rozbije fyziku scény.
+Aby takový model podával stabilní, kvalitní výstup, nesmí vymýšlet obsah, ale skládat z konkrétních fyzických dílků – přesně jak říkáš: dát mu do ruky tužku a přesný předmět, podle kterého maluje.
+1. Princip pro lehký model: „Jádro + Nabalující se ramena“
+Místo jednoho volného promptu rozdělíš vstup pro model na neměnné Jádro (drží identitu obrazu a runy) a modulární Ramena (určují, jak se obraz tentokrát pohne a na co zaostří kamera). Každá věta má přesně jeden konkrétní předmět nebo akci:
+Část modelu	Co dostane model do ruky (konkrétní „předmět“)	Co s tím model udělá („tužka“)
+JÁDRO (Pevné)
+• Věta 1 (Scéna): Konvice píská, rozdělaná práce drží ruce.
+• Věta 2 (Kotva runy): Kenaz = pozornost leží na jednom bodě, zatímco okolí volá.
+	Udrží přesnou fyziku scény a pojmenuje runu uvnitř děje bez psychologie a definic.
+RAMENO 1: Směr zlomu (Věta 3)
+Konkrétní fyzický pohyb, který se stane:
+• Los A: Ruce zůstanou u práce.
+• Los B: Ruka sáhne po konvici.
+	Napíše 3. větu jako jasný zlom bez „buď–anebo“.
+RAMENO 2: Předmět kamery (Věta 3)
+Jeden hmatatelný detail, přes který se ten zlom ukáže:
+• zvuk (pískání) / ruce (rytmus) / nástroj (nedopsaná věta)
+	Nemusí hádat, co popsat – popíše přesně vztah mezi pohybem a tímto jedním detailem.
+RAMENO 3: Cíl otázky (Věta 4)
+Konkrétní fyzický důsledek, na který míří závěrečná otázka:
+• kolik zvuku zůstane v pohybu / co zůstane z nedokončené věty v tichu
+	Položí 4. větu přímo uvnitř obrazu, neuteče do obecného poučování o životě.
+Ukázka, co udělá záměna ramen na stejném Jádru (Kenaz — konvice)
+Kombinace 1 (Los A + kamera: zvuk):
+Věta 3: Ruce pracují dál a pískání si najde cestu do každého pohybu.
+Věta 4: Když ruce zůstanou u práce, kolik toho pískání v nich zůstane?
+Kombinace 2 (Los B + kamera: nedopsaná věta):
+Věta 3: Ruka se natáhne po konvici a rozdělaný tah na stole se v náhlém tichu zastaví.
+Věta 4: Když konvice ztichne, co zůstane z toho, co bylo těsně před dokončením?
+2. Kritika tohoto systému (Kde se to může rozbít)
+Když se na systém „Jádro + 3 nezávislá ramena“ podívám přísně inženýrsky, má tři vážné slabiny:
+Rozbitá fyzika při náhodném míchání (Kombinační past):
+Pokud budeš losovat Směr zlomu a Předmět kamery nezávisle, dřív nebo později ti padne nesmyslná dvojice (např. ruka jde vypnout konvici + pískání vstupuje do rytmu práce). Model bez přemýšlení nepozná logický rozpor – poslušně ty dva nesmysly slepí a rozbije pravidlo fyzické pravdivosti z kostra-v4.md.
+„Frankenstein“ styl (Mechanické slepování):
+Když modelu nadiktuješ příliš mnoho oddělených šuplíků (předmět pro větu 1, předmět pro větu 2, detail pro větu 3, cíl pro větu 4), ztratí věty přirozený dech. Výstup pak zní jako vygenerovaný z tabulky, ne jako klidný hlas Rúnaru.
+Autorská údržba:
+Udržovat a testovat desítky kombinací pro 200+ obrazů (aby každá kombinace dávala fyzikální smysl) by tě zahltilo ještě dřív, než doděláš první Aett.
+3. Jde to ještě lépe? (Řešení: „Spárované větve + 1 bezpečná čočka“)
+Místo losování ze tří nezávislých kol spáruj fyziku dohromady a nech volnou jen jednu lehkou proměnnou, která nikdy nemůže rozbít děj:
+Jádro (1× na obraz):
+Věta 1 (hotový, ověřený začátek do 16 slov
+) + Princip Věty 2 (co v tom ději dělá runa).
+Spárované větve (2–3× na obraz — pevné dvojice Věta 3 + Věta 4):
+Každá větev je předem ověřený fyzický děj (Los A: zůstane u práce → důsledek v pohybu; Los B: vypne konvici → důsledek v tichu).
+Fyzika je tím 100% neprůstřelná – model nemůže dostat protichůdnou kombinaci.
+Jedna bezpečná čočka (Volitelný modifikátor „tužky“):
+Pokud chceš, aby i stejná větev zněla příště mírně jinak, přidáš k ní jen smyslové ohnisko platné pro celý obraz (např. zaostři na dotek a ruce vs. zaostři na zvuk a ticho).
+Tím dáš lehkému modelu přesný, hmatatelný předmět k vykreslení, ale nikdy mu nedovolíš změnit kostru děje.
+Co tím získáš pro sol 6 bez přemýšlení:
+Nulové halucinace: Model nedostává abstraktní zadání, ale hotovou fyzickou větev.
+Skutečná variabilita: Jeden obraz má díky 2–3 větvím pokaždé jiný konec (přesně jak chce kostra-v4.md pro gradaci a losování pokračování
+), aniž bys musel psát stovky nových scén.
+Snadné testování: Ověřuješ jen 2–3 konkrétní větve na obraz, ne desítky náhodných permutací.
+
+---
+
+## Výměna 31
+
+### Owner
+
+Zji to zajimave samozrejme se to musi otestovat a overit jelikoz uz se to dokyka toho jak ma.model fungovat a ja se.obavam, ze to oresne nevis, takze to bude o zkouseni.
+
+Jeste se zamysly nad tim jak to bude vypada s ruznymi obrazy ktere navizi ruzny dej kde hlavni roli muze hrat myslenka a ne cin. A obecne tak aby to pasovalo ne jen na piskajici konvici. Ja po tobe nechci aby jsi to vyresil protoze to nezvladnes, ale mit po ruce nejky quide kde muzeme.klidne.ozkouset vice reseni s tim ze jedno bude fungovat nebo jak jsme delali predtim jejich kombinace.
+
+Zkritizuj to! Pujde to jeste lepe?
+
+### Gemini
+
+Tady je praktický testovací průvodce pro sol 6 (bez přemýšlení), který pokrývá nejen akční scény (pískající konvice), ale i obrazy, kde se nic neděje fyzicky a hlavní roli hraje stav, pozorování nebo myšlenka.
+1. Tři typy obrazů (proč na všechno nefunguje „Los A vs. Los B“)
+Už vaše měření na 13 sférách v kostra-v4.md ukázalo, že přímý fyzický souboj jde ukázat jen u menšiny sfér – u většiny jde o stav, odhalení nebo pozorovatele
+. Proto jeden vzorec (udělá A vs. udělá B) nemůže sedět na všechno:
+Typ obrazu	Co se děje ve větě 1	Proč selže akční los	Co v něm může vytvořit gradaci (věta 3)
+1. Akce / Volba (pískající konvice, termoska)	Člověk je uprostřed činnosti a přichází druhý impuls.	Tady akční los funguje nejlépe.	Fyzický pohyb: jedna ze dvou konkrétních reakcí (zůstane vs. přeruší).
+2. Stav / Krajina (zamrzlé jezero, mlha na svahu)	Pozorovatel jen stojí a dívá se. Žádná akce.	Nemáš co dělat „A vs. B“, aniž bys do scény násilně přidal děj.	Posun v detailu nebo čase: co se ukáže, když se díváš o vteřinu déle (prasklina pod ledem, ticho, chlad v nohou).
+3. Myšlenka / Odhalení (prasklina na oblíbeném hrnku, tíha batohu)	Vnější svět se nemění, mění se jen to, že si něčeho všimneš.	Fyzicky se nic nepohne; zlom je v tom, jak věc najednou působí.	Proměna téhož předmětu: předmět je pořád stejný, ale po všimnutí už nejde „odvidět“ (hrnek dál drží čaj, ale oko se vrací k prasklině).
+2. Čtyři varianty vstupu pro testování sol 6
+Pro otestování, co lehký model zvládne bez halucinací, zkus pustit stejné 3 obrazy (1 Akce, 1 Stav, 1 Myšlenka) přes tyto 4 způsoby zadání (a pak případně jejich kombinace):
+Test A — Pevná spárovaná větev (Knihovna dodá děj, model jen píše):
+Vstup: Věta 1 + kotva runy + hotový popis zlomu pro větu 3 + směr otázky pro větu 4.
+Co testuješ: Jestli model udrží fyziku a přirozený tón, když nemusí nic vymýšlet.
+Test B — Posun kamery / Zaostření (pro Stav a Krajinu):
+Vstup: Věta 1 + instrukce pro větu 3: „Nepřidávej pohyb. Přesuň pohled na jeden konkrétní detail: [např. chlad od země / ticho kolem].“
+Co testuješ: Jestli model dokáže gradovat scénu bez akce a nezačne si vymýšlet postavy.
+Test C — „Nejde to odvidět“ (pro Myšlenku a Odhalení):
+Vstup: Věta 1 (všimnutí si) + instrukce pro větu 3: „Předmět zůstává stejný a dál slouží, ale detail z věty 1 mění, jak se na něj díváš.“
+Co testuješ: Jestli model udrží myšlenku uvnitř obrazu a nesklouzne do psychologie („cítíš smutek“, porušení 4J2).
+Test D — Kombinace (Pevná větev + 1 smyslová čočka):
+Vstup: Stejné jako Test A, ale přidáš jeden smysl (zvuk / váha / teplota).
+Co testuješ: Jestli ti jedna lehká proměnná dá variabilitu bez rozbití fyziky.
+3. Jak test vyhodnotit (3 tvrdá kritéria)
+U každého výstupu z sol 6 stačí zkontrolovat tři binární otázky (Ano/Ne):
+Sedí fyzika? (Nevymyslel si model nesmysl nebo rozpor s větou 1?)
+Zůstal v obraze? (Neutekl ve větě 2–4 do hlavy uživatele a do emocí?)
+Posunulo se to? (Říká věta 3 něco nového oproti větě 1, nebo jen opakuje totéž jinými slovy?)
+4. Kritika tohoto průvodce: Jde to ještě lépe?
+Ano. Tenhle návrh má jednu zbytečnou komplikaci: kdybys v produkci rozlišoval 3 typy obrazů a pro každý měl jiný prompt (Test A, B, C), zkomplikuješ si kód i knihovnu.
+Jak to zjednodušit na jeden univerzální mechanismus:
+Model sol 6 vůbec nepotřebuje vědět, jestli je obraz Akce, Stav nebo Myšlenka. V datech knihovny stačí mít pro každý obraz jedno jediné pole posun (2–3 varianty), které říká, co se stane ve větě 3:
+U Akce je v poli posun napsáno: „ruka sáhne po konvici“ (nebo „ruce pracují dál“).
+U Stavu je v poli posun napsáno: „pod ledem se ukáže tmavý proud“ (nebo „chlad začne pronikat podrážkou“).
+U Myšlenky je v poli posun napsáno: „hrnek dál drží horký čaj, ale oko se vrací k prasklině“.
+Výsledek: Jeden jediný prompt pro všechny typy obrazů. Rozdíl mezi akcí, stavem a myšlenkou řešíš ty při psaní krátkého pole posun v knihovně, ne model při generování. Pro sol 6 bez přemýšlení je to nejstabilnější cesta.

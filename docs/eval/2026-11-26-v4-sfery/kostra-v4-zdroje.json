@@ -1363,6 +1363,84 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H126": {
+   "typ": "rozhodnutí",
+   "overeno": "uzavírá otevřené 51; sedí na dnešní počet otázek (TIERS: Standard 1, Premium 2; H10); Standard a Premium tím přijdou o ✦, které dnes mají, místo něj je Zrcadlo",
+   "puvod": {
+    "otisk": "6ca7c8c09676",
+    "kde": [
+     "Gemini „Sféry runového výkladu“ výměna 27"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H127": {
+   "typ": "rozhodnutí",
+   "overeno": "uzavírá otevřené 52; mění větu 2 z H57 (překlad na lidi dělá Zrcadlo); sedí s H14, H23 (obraz náš, věty model) a H116 (bez definice)",
+   "otazka": "„možná“ stojí u toho, jestli jméno runy lidem chybí; samotnou větu s runou uvnitř děje potvrdil 2026-12-11 „2. ano“",
+   "puvod": {
+    "otisk": "55b3f8087a9f",
+    "kde": [
+     "Gemini „Sféry runového výkladu“ výměna 28"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
+  },
+  "H128": {
+   "typ": "směr",
+   "overeno": "sedí s 4J2 (o čtenáři nic), 4J5 (opěrný bod není útěcha) a rešerší v zrcadleni-psychologie.md 7.1 bod 5; že lidé těžké věci skrývají, potvrzuje Jordan a kol. 2011 (retezec-gemini.md oddíl 10)",
+   "otazka": "ptá se, jestli je úvaha správná; lab odpověděl ano s opravou (pevný konec musí mít každá vrstva, ne jen Lucerna 2) — do kostry jen to, co řekl sám",
+   "puvod": {
+    "otisk": "59cbaebb97e6",
+    "kde": [
+     "2026-12-11 17:10 session 1eb06694",
+     "Gemini „Sféry runového výkladu“ výměna 28"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H129": {
+   "typ": "rozhodnutí",
+   "overeno": "sedí s 4J9 (žádný terapeutický slovník) a s dřívějším závěrem nechat obrany M1–M6 jen nám (zrcadleni-psychologie.md oddíl 8)",
+   "puvod": {
+    "otisk": "4f95ca14559f",
+    "kde": [
+     "Gemini „Sféry runového výkladu“ výměna 29"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H130": {
+   "typ": "rozhodnutí",
+   "overeno": "upřesňuje D 2026-12-02 (5) „bez techniky“",
+   "puvod": {
+    "otisk": "a30ff52922e4",
+    "kde": [
+     "Gemini „Sféry runového výkladu“ výměna 27"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H131": {
+   "typ": "směr",
+   "overeno": "v kódu už jako SFERY_VETY.pokr (H87); Gemini navrhl totéž jménem posun; test na obrazech bez děje chybí",
+   "puvod": {
+    "otisk": "27397f6a9adc",
+    "kde": [
+     "Gemini „Sféry runového výkladu“ výměna 30",
+     "Gemini „Sféry runového výkladu“ výměna 31"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -42,7 +42,7 @@
 | [zdroj-gemini-otevreny-cyklus-2026-12-07.md](zdroj-gemini-otevreny-cyklus-2026-12-07.md) | moc × málo, počty, fyzika, **otevřený cyklus, nenásilné učení**, sdílený obraz | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 8, [system-obrazu](../system-obrazu.md) oddíl 9, kostra H91–H94 |
 | [zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](zdroj-gemini-zrcadlo-lucerna-2026-12-08.md) | podtext hrnku, stavy mysli, věta 4 × ✦, **Zrcadlo a Lucerna** | [zrcadlo-lucerna](../zrcadlo-lucerna.md), kostra H100–H107 |
 | [zdroj-gemini-psychologie-zrcadleni-2026-12-09.md](zdroj-gemini-psychologie-zrcadleni-2026-12-09.md) | **psychologie runového zrcadlení**: roviny, tři vrstvy hloubky, co z výkladu chceme dostat (vlastní konverzace, výměny 0–7; 8–12 z 10. 12.: jedno obecné Zrcadlo, Lucerna 1 a 2) | [zrcadleni-psychologie](../zrcadleni-psychologie.md); výměny 8–12 v [retezec-gemini](../retezec-gemini.md), kostra H122, H123 |
-| [zdroj-gemini-sfery-vykladu-2026-12-10.md](zdroj-gemini-sfery-vykladu-2026-12-10.md) | **celý řetěz od runy dne po Lucernu 2**, jména sfér, mapa 68 sfér pro 25 run, kamery obrazu, ukázka Gebo | [retezec-gemini](../retezec-gemini.md), kostra H122–H125 |
+| [zdroj-gemini-sfery-vykladu-2026-12-10.md](zdroj-gemini-sfery-vykladu-2026-12-10.md) | **celý řetěz od runy dne po Lucernu 2**, jména sfér, mapa 68 sfér pro 25 run, kamery obrazu, ukázka Gebo; 25–31 z 11. 12.: čtyři věty čtení, opěrný bod, vzorce, posun | [retezec-gemini](../retezec-gemini.md), kostra H122–H131 |
 
 **Ownerova slova ke Gemini zvlášť** (výměny 0–124 a obě konverzace z 9.–10. 12., bez odpovědí Gemini): [owner-slova-gemini.json](owner-slova-gemini.json) — čte je kontrola citací.
 
