@@ -262,3 +262,43 @@ Rozhovor: https://share.gemini.google/NIvyoRTbbAFL (tři výměny). Čtení, o k
 > ✦ What stays unsaid because everyone already sees it?
 
 **Slabiny návrhu:** jeden ruční text, ne model; bez vybrané oblasti bude text dál obecný, proto by oblast u Kompasu měla být potřeba.
+
+## 10. Druhý rozhovor s Gemini: Kompas ze sfér, Zrcadlo a Lucerna ve výkladech, víc druhů pětirunového výkladu (2026-12-12) — rozbor, čeká na ownera
+**Zadání ownera:** *„něco úplně nesedí, ale hodně z toho dává víc než smysl … všechna data sám pořádně prověř … jde to udělat ještě lépe? položil jsem několik otázek, na které taky hledej odpověď“*.
+Rozhovor: https://share.gemini.google/bbnDu4iAjWWw (navazuje na oddíl 9; ownerův obrázek z tarotové knížky *Your existing relationship* lab nevidí).
+
+**Ověřeno proti datům:**
+| tvrzení Gemini | jak to je |
+|---|---|
+| kostra: Zrcadlo psané dopředu bez modelu; Standard Zrcadlo a Lucerna 1, Premium Lucerna 2 | **sedí** (kostra V4 oddíl 2, H126) |
+| jeviště bylo dřív v Zrcadle, pak se přesunulo do Lucerny 1 | **sedí** (DECISIONS 2026-12-08 (4) → 2026-12-10 (1); owner tehdy k Zrcadlu bez oblasti *„přesně to, co potřebujeme“*) |
+| Kenaz má sféry What the Light Shows · Taking Shape · Keeping the Flame | **sedí** (H120) |
+| výklad má stát na sféře středové runy | **dnes nejde:** se jmény má sféry jen Kenaz; v knihovně jsou rozpracované Hagalaz, Isa, Raidho, Gebo, u Jery a Othily po jedné, ostatních 18 run nemá nic; mapa 68 sfér je návrh. U run se 2–3 sférami navíc není řečeno, která platí |
+| čtení výkladu má stát na hmotném obrazu (4J4) | **odporuje ownerovi:** Kompas v obraze owner 2026-12-07 odmítl (*„jsou to jeden obraz za druhým“*), Kompas podle významu schválil. 4J4 je pravidlo pro single V4 |
+| Lucerna 1 by bez jeviště ztratila funkci, proto je jeviště až v ní | **slabý důvod:** Lucerna 1 má plánovaných 408 textů (68 sfér × 6 voleb), Zrcadlo s jevištěm by mělo stejně; psaní nepřibude |
+| „Lupa“ před tahem (kde to drhne, co rozhoduje …) | volba **Seeking** v appce už je (General Guidance · Clarity · Confirmation · Insight into Challenge · Reflection) |
+| v ukázce labu se Jera rozpadla do dvou odstavců | **sedí:** „what was sown earlier“ i „Time brings the harvest“ jsou Jera; klepnutí by rozsvítilo špatný kus |
+| „a task given to two“ zúží zrcadlo | **sedí napůl:** věta přišla z našich dat (`KRIZ_VYZNAM` Ehwaz: *„a task handed over but never let go of“*) — zúžení je ve zdroji |
+| Gemini o oblasti života | **protiřečí si:** napřed „sféra stačí, oblast není potřeba“, nakonec „Zrcadlo rovnou na téma“ |
+
+**Varianty, jak dát Kompasu střed:**
+| | co rozhodne o středu | posudek |
+|---|---|---|
+| A | sféra středové runy (Gemini) | sedí s V4, ale sféry chybí 24 runám; čeká na všech 68 |
+| B | čočka před tahem (Gemini) | v appce už je jako Seeking; mění tón, ne co místa znamenají |
+| C | **s čím člověk přichází** (owner, tarotová knížka): volba určí, co znamená pět míst | **nejlepší teď:** jeden tvar kříže, víc výkladů; data, ne nový kód (§18) |
+| D | vlastní otázka, model z ní pozná druh | později; pole s otázkou je jen pro adminy a chce souhlas |
+
+**Návrh labu = C + volitelná oblast.** Tvar kříže zůstává (střed · nad · pod · za · před), mění se jen jména míst. U každého místa je napsané, jestli bere ze zdroje (`KRIZ_VYZNAM`) stranu „co runa přináší“, nebo „jak umí stát v cestě“ (†):
+| s čím přichází | střed | nad | pod | za | před |
+|---|---|---|---|---|---|
+| Kde stojím (dnešní Kompas) | jádro věci | co pomáhá | co stojí v cestě † | co sem vedlo | kam to míří |
+| Rozhoduju se | o co se rozhoduje | co nese jedna cesta | co nese druhá cesta | podle čeho se měří | co stojí obě † |
+| Něco vázne | kde se to zamyká † | kde je skulina | co zůstává přehlédnuté † | co brzdí zevnitř věci † | co brzdí zvenčí † |
+| Mezi dvěma | co je spojuje | kde to nese | kde to povoluje † | jedna strana | druhá strana |
+| Něco tvořím | co vzniká | co to živí | co to může vyčerpat † | s čím se začíná | odpor materiálu † |
+Jména míst nesmějí tvrdit nic o člověku (Gemini „co odmítáš vidět“ je cold reading) a musejí být v pořádku i doslova ve výstupu (RUNAR_DESIGN „Slova“ bod 3). Ve stromě zůstává každá volba Kompasem.
+
+**Zrcadlo a Lucerna ve výkladech:** Kompas podle významu už mluví o lidech, ne v obraze. Zrcadlo by tedy řeklo podruhé totéž (kostra H101: žádná vrstva neopakuje předchozí). Návrh: výklad = čtení → Lucerna 1 (jeviště, pokud ho člověk nevybral před tahem, jinak podle čeho se to pozná) → Lucerna 2 (odstup a otázka). Pět run dá kombinací víc, než se dá napsat dopředu, takže obě Lucerny ve výkladu píše model.
+
+**Jde to ještě lépe:** volba „s čím přicházíš“ by mohla měnit i tvar na obrazovce (Rozcestí jako dvě větve). Je to ale nová kresba i místo ve stromě; napřed stačí jména míst. Nejlevnější zkouška: týchž pět run, tři volby, texty píšou podagenti (bez API), owner je přečte vedle sebe.
