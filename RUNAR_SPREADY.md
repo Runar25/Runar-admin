@@ -31,6 +31,15 @@ formule „co se stalo viditelným…", liší se jen strukturální část (poh
 středu · celý oblouk · celý obraz naráz); single drží otázkový los (v4.11). Zda se čtyři
 pocity skutečně dělí, se zatím neměří (měřicí skript oblouku nikdo nepouštěl, smazán 2026-12-05; výklady čekají na V4). → RUNAR_DECISIONS.md 2026-08-23.
 
+<!-- definice:myslenka-ve-vykladech -->
+**Myšlenka ✦ ve výkladech (stav produkce):** ✦ stojí pod **každým** čtením, single i všemi čtyřmi výklady, pro každý tarif
+s `TIERS.*.reading_thought` (`v2/runar-config.js`). Ve výkladech nese pointu celého čtení bez obrazu a bez jména runy
+(`THOUGHT_LINE_VYKLAD`), Kříž v EN otázku o krok dál (`THOUGHT_LINE_KRIZ_EN`); ze které runy, určuje `_THOUGHT_SOURCE`
+(`v2/runar-character.js`). Platí od DECISIONS 2026-12-06 (6); záznam 2026-12-03 (2) (krátce pryč) je tím změněný.
+Ve V4 má ✦ u single jen Rune Seeker a od Standardu ji nahrazuje Zrcadlo; výklady přejdou na V4 až po single
+(`docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 2 a 5).
+<!-- /definice -->
+
 ### Vztahy mezi taženými runami (KUKY 2026-08-24, syntéza owner+GPT+měření)
 - **Vztah = charakter setkání v obraze** — soulad · tření · mlčení jsou NÁLEZY čtení,
   **nikdy morální známka cesty**. „Harmonické runy = správná cesta, trnité = špatná" dělá

@@ -503,6 +503,10 @@ PRIPADY = [
  ('nesmi', 'verify_definice.js', 'RUNAR_POPISY_RUN.md', 'append', '', '\nRúnar nedělá tradiční výklad run.\n'),
  # 2026-12-13 (CODE-read): omezení volného čtení vydávané za omezení tarifu (owner: „s kreditem ma vsechny oblasti“)
  ('chyti', 'verify_definice.js', 'RUNAR_SPREADY.md', 'append', '', '\nRune Seeker má na výběr jen 3 z 8 oblastí.\n'),
+ # 2026-12-13 (CODE-read): ✦ ve výkladech vydávaná za odebranou podle starého záznamu (owner: „myslanka je ve vsech ctenich uz dlouho“)
+ ('chyti', 'verify_definice.js', 'RUNAR_DESIGN.md', 'append', '', '\nMyšlenka ✦ je od 3. 12. ze všech výkladů pryč.\n'),
+ # tatáž kontrola ve zprávě ownerovi (Stop-hook, pravidlo 11) — vypnutá musí padnout
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', 'if rx.search(radek) and not NEG.search(radek)', 'if False and rx.search(radek)'),
 ]
 
 
