@@ -10,7 +10,7 @@
 | jméno | **Ask se přejmenuje na Lucernu** (H102, H119) a má **dva kroky po Zrcadle** (H123) | ✅ |
 | Lucerna 1 | člověk klikne na jeviště (vztahy · práce a tvoření · směr a rozhodnutí · já a moje návyky · tělo a energie, H118) nebo na celý obraz bez oblasti a uvidí, podle čeho se tam pozná, na které straně věc je; končí tečkou (H123) | ✅ směr |
 | Lucerna 1 — volby | v první verzi jen připravené volby, vlastní otázka později (H123) | ✅ směr |
-| Lucerna 2 | mindfulness skrytě ve větě — odstup, který sedí nadšenému i člověku pod tlakem — a jedna otázka na cestu (H123) | ✅ směr |
+| Lucerna 2 | mindfulness skrytě ve větě — odstup, který sedí nadšenému i člověku pod tlakem — a jedna otázka na cestu (H123). Smí oslovit čtenáře „you“ (H136); slepě přečtené znění: *Most days have short pauses between one thing and the next. What can you hear right now?* ([../retezec-gemini.md](../retezec-gemini.md) oddíl 16) | ✅ směr |
 | tvar | obě 1–2 věty do 25 slov, bez obrazu, nepředpokládají potíž (H123, H119) | ✅ |
 | vzorce | psychologické vzorce jsou jen naše kontrola tónu, člověk je nevidí a poradna z toho nebude (H129) | ✅ |
 | neříct všechno | čtení neříká všechno (H95) | ✅ |

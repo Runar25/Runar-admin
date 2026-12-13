@@ -36,6 +36,6 @@ Tenhle doc vlastní **postup** (jak agenta postavit, vyzkoušet a zlepšovat). H
 ## 6. Které agenty máme
 | agent | co soudí | pokyn | zkouška |
 |---|---|---|---|
-| slepý čtenář A | čtyři věty čtení V4, jestli k nim patří ✦ | [slepy-ctenar.md](slepy-ctenar.md) část A | neplatí, čeká na čtení V4 z appky s hlášením |
+| slepý čtenář A | čtyři věty čtení V4, jestli k nim patří ✦ | [slepy-ctenar.md](slepy-ctenar.md) část A | 6 čtení, 5 podle známého verdiktu; šestý nesouhlas oprávněný |
 | slepý čtenář B | runa dne, obsah ✦, Zrcadlo, Lucerna 1 a 2 | [slepy-ctenar.md](slepy-ctenar.md) část B | 4 věty, po úpravě E8 všechny správně |
 | slepá kontrola obrazu | kdo v obraze koná a co se stane (runu nevidí) | [postup-obraz.md](postup-obraz.md) oddíl 3 bod 4 | bez zkušební sady |

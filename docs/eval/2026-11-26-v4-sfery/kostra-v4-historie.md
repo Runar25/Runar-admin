@@ -302,6 +302,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 133. **Výklady: napřed čtení, pak vstupy** (2026-12-13, k návrhu voleb před tahem): *„napred potrebujeme zjistit, ze nam bude fungovat cteni tak jak chceme pak do nej muzeme zacit pridavat dalsi vstupy a popripade upravit kde je bude kdo vkladat.“*
 134. **Zrcadlo výkladu: zkusí se obě verze** (2026-12-13, na otázku, zda proti generovanému Zrcadlu postavit i Zrcadlo středové runy z knihovny): *„ano. zkusime obe verze.“*
 135. **Jména druhů výkladu a míst anglicky a islandsky od začátku** (2026-12-13, k bodu labu o jménech druhů): *„tohla ma byt podle EN od zacatku ne podle cestiny“*.
+136. **Lucerna 2 smí oslovit čtenáře „you“** (2026-12-13, na otázku labu „Smí Lucerna 2 oslovit čtenáře „you“?“ k anglickému znění *What can you hear right now?*): *„ano you muze“*.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

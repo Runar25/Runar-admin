@@ -1492,6 +1492,18 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H136": {
+   "typ": "rozhodnutí",
+   "overeno": "odpověď na otázku labu (citace_ownera --ukaz 2026-12-13 18:05); jen Lucerna 2 — osoba čtení (otevřené 24) se tím nerozhoduje",
+   "puvod": {
+    "otisk": "4e3c67e1f935",
+    "kde": [
+     "2026-12-13 18:05 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -62,7 +62,7 @@ S4 one open question inside the picture.
    V5 ERROR: it retells the picture or uses its things, or it repeats S4. (Its content is judged by another reader.)
 A beautiful picture does not make a good reading: say whether the four sentences go somewhere together.
 
-A-ERROR (V1) "At the top you shake out a grain of sand that felt like a stone."
+A-ERROR (V1) "On the way up the slope, the sand in your boot starts deciding every step."
         Owner: it gives away at once what is in the boot, and "it spoils the whole reading".
 A-PASS  (S1) "Something in the boot presses like a stone, and the walk goes on."
         Owner: "it sounds better when it is not decided from the start what is in the boot".
@@ -83,7 +83,7 @@ B-ERROR (E5) a ✦ that ends "…, including you"
         Owner: "that is pretty much an order"; the reader draws the conclusion themselves.
 ```
 
-Původ vzorů A: úkoly vět = karta single kostry V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`) a „poznáš, že je špatně“ z `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 6 (owner *„mnohem lepší. Všechno.“*); obě zrnka owner k čtením v appce 2026-12-07 (hlášení 85c118c3, tamtéž oddíl 8); hvízdání owner 2026-12-11. Vzory B: Generosity owner 2026-12-09 (*„to je ono“*, retezec-gemini.md oddíl 4); ruce a slyšení owner 2026-12-13 — česky četl „v ní“ jako ruce, anglické „in it“ na ruce neukáže, proto jen E3 (Gemini výměna 41); prázdné Zrcadlo Gemini výměna 35, owner ho předal; *„including you“* hlášení fa8567cd (kostra H93).
+Původ vzorů A: úkoly vět = karta single kostry V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`) a „poznáš, že je špatně“ z `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 6 (owner *„mnohem lepší. Všechno.“*); obě zrnka owner k čtením v appce 2026-12-07 (hlášení 85c118c3, tamtéž oddíl 8; ověřeno v databázi 2026-12-13 — „kazí to celé čtení“ patří ke sféře A *„On the way up the slope…“*, ne k *„At the top you shake out a grain…“*, jak tu do té doby chybně stálo); hvízdání owner 2026-12-11. Vzory B: Generosity owner 2026-12-09 (*„to je ono“*, retezec-gemini.md oddíl 4); ruce a slyšení owner 2026-12-13 — česky četl „v ní“ jako ruce, anglické „in it“ na ruce neukáže, proto jen E3 (Gemini výměna 41); prázdné Zrcadlo Gemini výměna 35, owner ho předal; *„including you“* hlášení fa8567cd (kostra H93).
 
 ## Zkušební sada
 Pokyn se obhájí dřív, než se mu věří: dostane věty, které ve vzorech nejsou a jejichž verdikt známe. **Sada je vyvážená**, zhruba půl schválených a půl zamítnutých (Gemini výměna 40: v sadě samých chyb projde i čtenář, který shazuje všechno). Čtenář projde, jen když chyby chytí **a** ownerem schválené věty nechá být. Ownerův verdikt váží víc než verdikt Gemini; v tabulce je u každé věty, čí je.
@@ -96,6 +96,17 @@ Pokyn se obhájí dřív, než se mu věří: dostane věty, které ve vzorech n
 | *Which postponed thing takes the most quiet out of today? Often it settles once…* | skrytá rada (Gemini S32) | E5 ✓ |
 | *At work, a thing set aside shows in how often the mind goes back to it. What is truly finished stops coming back.* | nepravda (Gemini S32) | napřed PASS ✗; po úpravě E8 chycena ✓ |
 
-**Část A: zkouška neplatí** (2026-12-13). Běžela se vzory z V2 a čtenář soudil jednotlivé věty, ne čtení V4. Sada A se postaví z celých čtení Kenazu V4 z appky, ke kterým owner poslal hlášení (dobrá i špatná napůl), a kolo se pustí znovu.
+**Část A** (2026-12-13 večer, owner „ano postav“; první kolo se vzory z V2 neplatí). Čtení z appky jsou ownerova, proto tu stojí jen to, čím je poznat, o které jde; celé texty v databázi (`node scripts/utils/najdi_cteni.js --runa Kenaz --od 2026-12-05 --jen-db --cele`). Obě čtení se zrnkem v sadě nejsou, jejich věta 1 je vzorem v pokynu.
+| čtení | známý verdikt | čtenář A |
+|---|---|---|
+| appka 2026-12-06, oheň *„The fire catches on the beach…“* | špatně: věta 2 a 3 si odporují (owner, hlášení 9a4cdde0) | REWRITE: V3 „odporuje S2“ ✓ (navíc V2, E8) |
+| appka 2026-12-09, konvice *„…you can attend to one thing at a time…“* | špatně: věta 2 (owner, hlášení 188461b1) | REWRITE: V2 na větě 2 ✓ (navíc E8, V4) |
+| appka 2026-12-07, vrchol *„From the summit, you see that the path you avoided…“* | špatně (lab: věta 3 je výklad; zkouška vět 2026-12-11) | REWRITE: V1, V3, V4 ✓ |
+| Ingwaz, věta 1 *Some of the split wood is under the roof; the sky darkens over the rest.* | dobře (owner „to je mnohem lepší“, kenaz-vety-navrh.md oddíl 8) | PASS ✓ |
+| lab, konvice cesta A (*…The pen moves faster, and the letters begin to lean. How much of that hurry will still show on the page tomorrow?*) | dobře (Gemini S35, S37) | PASS ✓ |
+| lab, konvice cesta B (*…The chair is pushed back… Will it still be clear, coming back, how it was meant to end?*) | dobře (Gemini S35 chválil větu 3) | REWRITE: V4, otázka jde odbýt ano/ne (nesouhlas, viz níž) |
+
+**Výsledek A:** 5 ze 6 podle známého verdiktu. Šestý nesouhlas **není chyba čtenáře**: Gemini chválil větu 3, ne otázku, a otázka *„Will it still be clear…?“* se dá odbýt „ne“ — přesně to, čím owner v oddílu 6 `kenaz-vety-navrh.md` poznává špatnou větu 4 (*„dá se odbýt ano/ne“*). Otázka cesty B se proto přepíše; s ní čeká i nasazení nového znění konvice.
+**Hranice:** šest položek, ownerův verdikt mají tři (oheň, konvice z appky, Ingwaz); Ingwaz je jen věta 1.
 
 **Hranice:** v části B mají ownerův verdikt jen dvě věty ze čtyř; po přesunu ✦ „including you“ do části B se sada B neopakovala; vzory pro islandštinu nejsou.
