@@ -154,6 +154,19 @@
       "cesty": ["is-corr-qa.py", "show_corrections.py"],
       "pravidla": ["§2"],
       "hlavicky": ["is-corr-qa.py"]
+    },
+    {
+      "oblast": "soudci a slepí čtenáři",
+      "_proc": "Owner 2026-12-13: „bude potřeba vymyslet pravidla pro tvorbu podobných agentů tak, aby každá session šla a věděla, co má dělat, věděla, jaká pravidla jsou, a hledat zlepšení“ → „ano, zapiš“. Pravidla byla v pěti pamětech a pokyn čtenáře se psal každé kolo znovu. Při spuštění podagenta, který soudí text, se ukáže celý postup a definice čtení V4.",
+      "cesty": ["docs/postup-agenti.md", "docs/slepy-ctenar.md"],
+      "obsah": "\\[\\[nastroj:Agent\\]\\][\\s\\S]*([Ss]oudc|[Jj]udge|[Bb]lind reader|[Ss]lep[ýy] [čc]ten|[Ss]lep[ýy] soud)",
+      "docs": [
+        {"soubor": "docs/postup-agenti.md", "nadpis": "1. Než agenta postavíš"},
+        {"soubor": "docs/postup-agenti.md", "nadpis": "3. Vzory v pokynu"},
+        {"soubor": "docs/postup-agenti.md", "nadpis": "4. Zkouška, než se agentovi věří"},
+        {"soubor": "docs/postup-agenti.md", "nadpis": "5. Zlepšování"},
+        {"soubor": "docs/eval/2026-11-26-v4-sfery/kostra-v4.md", "nadpis": "5. Single čtení (věty) — dramaturgie čtyř vět"}
+      ]
     }
   ]
 }

@@ -14755,3 +14755,12 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Hranice:** kontrola chytí jen známé věty (`nesmi`); jinými slovy napsaná jiná definice projde, proto spoušť v uz_vime. Laby, archiv a zdroje se nekontrolují.
 - **Nosič:** scripts/verify_definice.js (smoke ㊞, útoky v scripts/protipriklady.py) · scripts/utils/uz_vime.js (platná definice, ⛔)
 - Affected doc(s): `RUNAR_DESIGN.md` „Jaké čtení Rúnar dělá“, `memory/vyznamy-run-historie-jen-zdroj.md` — týž den.
+
+## 2026-12-13 (2) — Agenti, kteří posuzují text: jeden postup, pevný pokyn se vzory od ownera, zkouška na vyvážené sadě; hook ho ukáže při spuštění
+
+- **Rozhodl:** owner 2026-12-13 (rozhodnutí) *„bude potřeba vymyslet pravidla pro tvorbu podobných agentů tak, aby každá session šla a věděla, co má dělat, věděla, jaká pravidla jsou, a hledat zlepšení!“*; k návrhu labu po kontrole Gemini (výměny 40 a 41) *„ano, zapiš“*.
+- **Co:** postup v `docs/postup-agenti.md`: agent měří proti platné definici (čtení V4 = kostra oddíl 5), vidí jen to, co uživatel, má jeden úkol; vzory jen ownerovy z téže verze a vrstvy, nejvýš pět v části; před použitím vyvážená zkušební sada (půl schválených, půl zamítnutých); pokyn se mění až při opakované chybě a mění se definice, ne přidaná otázka. Pokyn slepého čtenáře `docs/slepy-ctenar.md` (A čtení, B věty o lidech).
+- **Zjištěno:** pokyn čtenáře se psal každé kolo znovu a otázky se k němu lepily; vzor dobré věty V4 byl kluk se sušenkou z V2 (vzor citu, kostra H59, H109) — owner: *„tohle je krok zpět“*. Pravidla pro soudce ležela v pěti pamětech.
+- **Hranice:** zkouška části A neplatí (čeká na čtení V4 z appky s hlášením); v části B mají ownerův verdikt dvě věty ze čtyř. Hook pozná soudce jen podle slov v zadání (soudce, judge, blind reader, slepý čtenář).
+- **Nosič:** scripts/utils/pravidla_pri_dotyku.py (oblast „soudci a slepí čtenáři“ při spuštění podagenta, samotest 76 a 77) · scripts/utils/pravidla_mapa.json · scripts/verify_obrazy_navrh.js (otisk pokynu u vět z appky od 2026-12-14)
+- Affected doc(s): `docs/postup-agenti.md`, `docs/slepy-ctenar.md`, `docs/postup-obraz.md` oddíl 3 bod 8, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5 — týž den.
