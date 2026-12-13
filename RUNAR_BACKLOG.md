@@ -1213,9 +1213,15 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 
 ### Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 2026-12-08, CODE-read)
 - [ ] **Runa dne V4 pro Kenaz do appky** (9f99c6c9 owner *„už bychom měli taky nasadit“*). Owner 2026-12-08 21:49 ji napřed řeší s CODE-tune; lab V4 na ni do té doby nesahá. **Odloženo 2026-12-10** (owner *„necháváme to tady být“*). Je: 14 anglických vět, o runě samé
-  a pro tři sféry, owner z nich nevybral (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md` oddíl 2c); pravidla `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0. Až se k tomu owner
+  a pro tři sféry, owner z nich nevybral (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md` oddíl 2c); pravidla karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` (od 2026-12-13; kandidáti `runa-dne.md` oddíl 0). Až se k tomu owner
   vrátí: výběr vět, u předaného světla verze se symbolem nebo bez, pak islandština, tři sféry v appce a proklik do čtení téže sféry. Bez prokliku
   kruh nevede (`docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 18).
+- [ ] **Změřit, jestli se v kartách kostry V4 hledá líp než ve staré kostře** (owner 2026-12-13 *„počkáme pár dní“*, kostra přestavěná
+  na rozcestník a karty v 70ca7aa, DECISIONS 2026-12-13 (3)). Až s kartami pár dní pracují ostatní session (nejdřív kolem 2026-12-17):
+  čerstvý agent bez kontextu dostane stejné otázky jednou nad starou kostrou (`git show 1e9f59b~2:docs/eval/2026-11-26-v4-sfery/kostra-v4.md`)
+  a jednou nad rozcestníkem s kartami — jak dnes funguje ✦, kdo ji má, co je ve V4 jinak, kde je hluché místo, co je u výkladů rozdělané.
+  Měří se kolik souborů přečetl a kolik odpovědí sedí s kódem a kartami; postup `docs/postup-agenti.md`, bez API. K tomu zpětně: založila
+  některá session dokument o V4 mimo karty, nebo zapomněla stav V POHYBU? (`node scripts/verify_kostra_v4.js --cidlo`, git log). CODE-tune.
 - [ ] **Hodnocení obrazu přímo v hlášení** (2677104d owner *„pořád nevidím, kde je hodnocení obrazu. potřebuju je mít třeba tady v reportech, kde kliknu“*). Známka má jít k obrazu do dat (kostra V4 H39), ne jen do textu hlášení.
 - [ ] **Kovadlina s otevřeným začátkem** (Gemini výměna 103; obraz owner chválil v 2677104d): jednou se tvar povede, jindy se buší do studeného. Napsat podle návodu tak, aby žádná cesta netrestala.
 - [ ] **Hrnek: prasklina nic neříká** (ce7f1a88). Obraz nemá podtext; owner popsal tři pokračování (používat opatrně · dát na poličku · praskne úplně) a chce, aby hrnek byl oblíbený. Podklad pro S1 s otevřeným začátkem (kostra V4 H100).
