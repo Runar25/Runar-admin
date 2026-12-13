@@ -107,6 +107,8 @@ Pokyn se obhájí dřív, než se mu věří: dostane věty, které ve vzorech n
 | lab, konvice cesta B (*…The chair is pushed back… Will it still be clear, coming back, how it was meant to end?*) | dobře (Gemini S35 chválil větu 3) | REWRITE: V4, otázka jde odbýt ano/ne (nesouhlas, viz níž) |
 
 **Výsledek A:** 5 ze 6 podle známého verdiktu. Šestý nesouhlas **není chyba čtenáře**: Gemini chválil větu 3, ne otázku, a otázka *„Will it still be clear…?“* se dá odbýt „ne“ — přesně to, čím owner v oddílu 6 `kenaz-vety-navrh.md` poznává špatnou větu 4 (*„dá se odbýt ano/ne“*). Otázka cesty B se proto přepíše; s ní čeká i nasazení nového znění konvice.
+**Přepsaná otázka cesty B** (2026-12-13 večer, týmž pokynem A; dvě znění od Gemini, jedno od labu): *„When the pen returns to the page, what is left of the line that stopped halfway?“* (Gemini) PASS a čtení s ní drží pohromadě · *„Once the kettle goes quiet, what waits at the end of that half-written line?“* REWRITE (konvice ztichla už ve větě 3, otázka vrací čas) · *„Coming back to the table, what will that half sentence need before it can go on?“* PASS s výhradou (k stolu se gramaticky vrací věta, ne člověk).
 **Hranice:** šest položek, ownerův verdikt mají tři (oheň, konvice z appky, Ingwaz); Ingwaz je jen věta 1.
 
-**Hranice:** v části B mají ownerův verdikt jen dvě věty ze čtyř; po přesunu ✦ „including you“ do části B se sada B neopakovala; vzory pro islandštinu nejsou.
+**Sada B znovu** (2026-12-13 večer, po přesunu ✦ „including you“ do části B): čtyři ze čtyř podle známého verdiktu — rada E5, nepravda E8 (a E4), obě dobré PASS.
+**Hranice:** v části B mají ownerův verdikt jen dvě věty ze čtyř; vzory pro islandštinu nejsou.

@@ -269,6 +269,7 @@ Owner: *„proč to děláš na češtinu, když to má být EN, a až to bude f
    - Lucerna 2: *Most days have short pauses between one thing and the next. What can you hear right now?* — bez „you“ (*„What can be heard right now?“*) neprošla jako strojená; osoba v Lucerně není rozhodnutá (kostra bod 24).
 3. **Neprošlo:** *„just now“* se britsky čte „před chvílí“; *„the quietest care“* neplatí vždy. ✦ *„What waits until later often still takes up room in the day“* čtenář shodil jako tichou radu; owner ji dřív schválil, rozhodne on.
 4. Oddíly 14 a 15 mají česká znění jen jako překlad; platí anglická výš.
+5. **Konvice, cesta B, otázka** (2026-12-13 večer): *„Will it still be clear, coming back, how it was meant to end?“* jde odbýt „ne“ (čtenář A, [../../slepy-ctenar.md](../../slepy-ctenar.md)). Prošlo znění od Gemini *„When the pen returns to the page, what is left of the line that stopped halfway?“*. V appce zatím nic.
 
 ## 17. Slepí čtenáři pořád dokola (owner 2026-12-13)
 Owner: *„chyba u čtenářů mi přijde moc velká. Je to pořád dokola. Někdo tu práci musí dělat dobře a buď to budeš dělat ty, nebo se naučíš psát, jak mají blind readers číst.“*

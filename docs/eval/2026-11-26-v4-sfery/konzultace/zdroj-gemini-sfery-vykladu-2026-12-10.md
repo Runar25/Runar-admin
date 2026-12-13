@@ -1908,3 +1908,27 @@ Drobná překlepová chyba: V úvodu „Jak se používá“ je přehozené čí
 Zastaralá formulace testu v oddílu 5: V úvodu oddílu 5 pořád stojí „u vět o lidech, jestli platí i pro toho, komu je těžko“. To je ta stará, příliš přísná formulace, která shazovala aforismy. Přepište ji tak, aby seděla se slepy-ctenar.md (E6): „jestli nezní jako výčitka nebo obvinění tomu, komu je těžko“.
 Zbytek starého názvu u věty 4: V tabulce u věty 4 zůstala věta „Že věta 4 vede do Asku, je verze Gemini k testu (H65)“ — Ask už je Lucerna a mezi větou 4 a Lucernou dnes stojí Zrcadlo.
 Jinak oba soubory drží pohromadě bez zásadních logických děr — po opravě toho anglického příkladu v slepy-ctenar.md a zopakování zkoušky Části A na celých čteních Kenazu V4 máte připravený funkční nástroj.
+
+---
+
+## Vloženo ownerem 2026-12-13 večer (odpověď Gemini bez odkazu na sdílení)
+
+### Owner
+
+(bez vlastních slov; vložil jen text Gemini)
+
+### Gemini
+
+`slepy-ctenar.md` je teď čistý a připravený k ostrému provozu. Všechny předchozí vady jsou opravené (strop 5 vzorů, vyvážená zkušební sada, čistý řez mezi A a B, opravený příklad s rukama jen na `E3` i přesun „including you“ do části B).
+
+Nejdůležitější výsledek je, že Čtenář A už reálně funguje: u konvice (cesta B) chytil skutečnou chybu (`V4` — otázku na ano/ne), kterou jsme předtím oba přehlédli.
+
+Návrh opravy otázky pro konvici (cesta B, věta 4)
+Místo „Will it still be clear, coming back, how it was meant to end?“ (dá se odbýt „ne“):
+
+* „When the pen returns to the page, what is left of the line that stopped halfway?“
+* „Once the kettle goes quiet, what waits at the end of that half-written line?“
+
+Obě jsou otevřené, zůstávají uvnitř obrazu a nedají se odbýt jedním slovem.
+
+Jediná drobnost k dotažení: jak sám Claude v závěru poznamenal, po přesunu „including you“ do části B zbývá jednou zopakovat zkušební sadu B, aby byla jistota, že nová definice `E5` nic nerozhodila. Pak už můžete přestat ladit čtenáře a začít ho používat na ostré texty.
