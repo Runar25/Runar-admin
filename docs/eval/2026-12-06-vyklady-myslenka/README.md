@@ -613,3 +613,61 @@ Návrat ✦ zapsaný byl (DECISIONS, oddíl 4, komentář v kódu), jen ne tam, 
 textu a nic dalšího nepotřebuje. Chybí druhá půlka: při tahu jsou místa jen čísla ①②③ a jméno místa je nanejvýš v popisku po najetí myší, který
 telefon neukáže. U Rozcestí by člověk neviděl, která runa je která cesta. Lepší je přidat krátké jméno místa pod runu (z `positions` v `SPREAD_CONFIG`, jeden zdroj). Ve V4 se jméno
 místa napíše anglicky a islandsky.
+
+## 17. Zkouška 1: Kompas, Most a Rozcestí na týchž runách (2026-12-13)
+
+**Záměr:** rozhodne, jestli tři druhy výkladu na týchž runách řeknou něco jiného a drží pravidla kostry (oddíl 3). Když slepý čtenář odnese
+ze všech tří totéž, jsou druhy jen jiné nálepky. **Pořadí podle H133:** samo čtení, bez oblasti, otázky a ✦.
+**Jak:** Kompas = produkční zadání EN doslova (`buildKrizPrompt`, v5.50). Most a Rozcestí = totéž zadání, jiné úvodní věty, místa, pořadí čtení
+a závěr; jména míst rovnou anglicky (H135). Významy run z `KRIZ_VYZNAM`. Sady: A = runy čtení 78925c99, B = runy čtení d655f577.
+Texty psali tři podagenti místo modelu (**nejsou z produkčního modelu**, bez API). Četl je jeden slepý čtenář bez označení druhu a bez zadání.
+Zadání a skripty jsou mimo repo (scratchpad session).
+
+**T1 — Most B** (runes drawn: Ehwaz, Algiz, Eihwaz, Berkana, Nauthiz)
+> Berkana brings a small thing that grows once it has room. Nauthiz meets it with want, the kind that sorts what is needed from what is merely wished for. Ehwaz holds the two together, moving well only while each keeps answering the other. That asks growth to leave room for need, and need to leave room for growth. Algiz lets the bond carry a careful guard, letting in what feeds it and keeping out the rest. Eihwaz chafes where force meets something that can only be gone around. Wherever the guard grows stiff, it turns into that same fight. Two stay joined by answering each other, never by pushing at the narrow place.
+
+**T2 — Kompas A** (runes drawn: Kenaz, Jera, Ehwaz, Algiz, Tiwaz)
+> Kenaz sits at the heart of this, one thing seen clearly and close at hand. Algiz led here, a guard sorting what to let in, and that wide watch has narrowed into one clear sight. Jera helps from above, because time keeps working on what was already sown. Ehwaz blocks it from below, two pulls going different ways, or a task handed on but still held. Slow growth cannot settle a split grip, so the help waits on the hold. Tiwaz points ahead as things stand, toward one way chosen with its cost paid. Clear sight stays clear only when something else is released.
+
+**T3 — Rozcestí B** (runes drawn: Ehwaz, Algiz, Eihwaz, Berkana, Nauthiz)
+> Eihwaz stands at the root here, holding steady while the old has stopped serving and the new has no shape yet. The ways are weighed by Ehwaz, by whether two still answer each other as they move. One way gives Berkana room, and something small begins to grow in that steadiness. Down the other, Nauthiz thins it to what is needed, and the merely wanted falls away. Above both, Algiz keeps watch over what comes in and what stays out. That watch does not shift with the way taken. At any parting of ways, the new takes its shape less from the way itself than from what is let through the gate.
+
+**T4 — Kompas B** (runes drawn: Ehwaz, Algiz, Eihwaz, Berkana, Nauthiz)
+> At the heart lies Ehwaz, two moving well together only while each one answers the other. Berkana came first, something small that grew while it had room, and now that room is shared with a second. Algiz helps by keeping watch over what is let in and what is kept out. Against it Eihwaz pushes hard at something that will only yield to a way around. Guarding holds steady, though it cannot turn force into a detour. As things stand, this heads toward Nauthiz, a lack that sorts the needed from the merely wanted. Two keep moving together only as long as neither pushes.
+
+**T5 — Rozcestí A** (runes drawn: Kenaz, Jera, Ehwaz, Algiz, Tiwaz)
+> It starts with Ehwaz, with two who move well only while each answers the other. Kenaz brings that pair one thing seen clearly, close at hand, and the ways are weighed by it. Algiz takes that clear sight and stands guard with it, letting some things in and keeping others out. Tiwaz turns the same sight toward one direction instead, and accepts what that direction costs. Jera works beneath both, letting time ripen what was sown before. Neither way hurries it, and neither way stops it. Where two ways part, the parting is new, but what grows on either side was planted before it.
+
+**T6 — Most A** (runes drawn: Kenaz, Jera, Ehwaz, Algiz, Tiwaz)
+> Algiz brings a careful watch that decides what may come in and what stays out. Tiwaz answers that watch with one way already chosen, its cost accepted. Kenaz joins them by clear sight of one near thing, and it asks both to look close rather than far. Jera lets the join carry slow ripening, time working on what was sown. Ehwaz wears at it where the two pull apart, or where a task is handed over and still gripped. Slow ripening can outlast that strain, though not while both keep pulling. What lies between two lasts only as long as each sees the near thing clearly and leaves it time.
+
+**Co slepý čtenář našel:**
+| text | druh | o čem to je (jeho slovy, do 12 slov) | poznal druh | poslední věta přidá něco nového |
+|---|---|---|---|---|
+| T2 | Kompas A | jasno je, ale držení blokuje pomoc času | ano (a) | ano, ale vágně („something else“) |
+| T5 | Rozcestí A | obě cesty rostou z toho, co bylo zaseto dřív | ano (c) | ano, tence |
+| T6 | Most A | opatrnost a závazek drží s jasem a trpělivostí | ano (b) | ne, je to pokyn |
+| T4 | Kompas B | sdílená věc míří k nedostatku; netlačit | napůl (a→b) | ne |
+| T1 | Most B | pouto drží odpovídáním, ne silou | ano (b) | slabě |
+| T3 | Rozcestí B | ať vedeš kudykoli, tvar dá to, co pustíš dovnitř | ano (c) | **ano, nejlepší ze šesti** |
+
+**Nálezy:**
+1. **Rozcestí se od Kompasu liší, Most skoro ne.** Na sadě B říkají Kompas a Most totéž (T4 ≈ T1, i poslední věta). Na sadě A se Kompas a Most
+   hodně překrývají, Rozcestí říká něco jiného. Rozcestí dalo jediný závěr, který čtenář ocenil.
+2. **Hlavní vada je ve zdroji, ne v druhu.** Každá runa zní ve všech šesti textech skoro stejně, protože `KRIZ_VYZNAM` dává na místo jednu
+   pevnou větu („Algiz = letting in / keeping out“). Čtenář: *„by the third text these read like dictionary lines with a position label in front“*.
+   Druh mění jen spojovací věty. Totéž riziko lab zapsal 2026-12-07 (oddíl 8, „jestli model neopisuje zdroj významu doslova“).
+3. **Ehwaz má ve zdroji dvě různé věci spojené „or“** (*„two pulling different ways, or a task handed over but never let go of“*). Čtenář ji
+   ve dvou textech nepochopil. Je to vada dat, opravitelná hned.
+4. **Závěry sklouzávají k pokynu:** *„only as long as neither pushes“*, *„only when something else is released“*. Jádro 4J3 (žádný pokyn)
+   se tvarem „X drží, jen když Y“ obchází.
+5. **Tvrzení o čtenáři:** T4 si vymyslelo minulou událost (*„now that room is shared with a second“*), T3 čtenář vzal Eihwaz ze zdroje jako
+   popis svého života.
+
+**Hranice:** jeden text na druh a sadu (n = 6), jeden slepý čtenář, autoři nejsou produkční model. Že čtenář poznal druh 6× z 6, měřák
+neobhajuje: poslední věty nesou slova ze zadání (*„where two ways part“*, *„what lies between two“*), druh se dá poznat z ozvěny
+zadání, ne z obsahu. Proto se počítá jen nález 1 (co čtenář odnesl), ne poznání druhu.
+
+**Co z toho plyne pro další krok (návrh labu):** dřív než se přidá cokoli dalšího, opravit zdroj: každá runa víc než jednu větu na místo
+(aby dvě čtení téže runy nezněla stejně, kostra H20) a Ehwaz bez „or“. Pak zopakovat Kompas a Most na sadě B, kde vyšly stejně: když
+se ani pak neliší, Most jako samostatný druh nemá smysl.
