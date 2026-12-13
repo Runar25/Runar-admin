@@ -22,7 +22,7 @@ Běží v2: místa, závěry a ✦ pod každým výkladem. Vlastní `RUNAR_SPREA
 |---|---|---|
 | — | **zkouška 1 hotová** (n = 6, texty podagentů, jeden slepý čtenář): Rozcestí řekne na týchž runách něco jiného, Most skoro totéž co Kompas. Hlavní vada je ve zdroji: `KRIZ_VYZNAM` dává runě na místo jednu pevnou větu, takže runa zní ve všech textech stejně a druh mění jen spojovací věty. Závěry sklouzávají k radě („only as long as neither pushes“) | [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) oddíl 17 |
 | — | zkoušky 2–4 (Zrcadlo výkladu; 249 skutečných otázek; Rozcestí s jevištěm) | lab výkladů oddíl 0 C |
-| 63 | Ehwaz má v `KRIZ_VYZNAM` dva významy spojené „or“; čtenář ho ve dvou textech nepochopil. Platí i pro Kompas v appce: opravit hned (nová verze promptu)? | lab výkladů oddíl 17 nález 3 |
+| — | 63 vyřízeno 2026-12-13: Ehwaz na místě překážky má jeden význam z popisu runy, v appce od v5.51 (D 2026-12-13 (4)) | lab výkladů oddíl 17 nález 3 |
 | 64 | napřed rozšířit zdroj na víc vět pro runu a místo a zopakovat Kompas × Most na runách, kde vyšly stejně, ještě před zkouškou Zrcadla? | lab výkladů oddíl 17 |
 
 ## Podklady

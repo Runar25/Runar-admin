@@ -135,7 +135,8 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.47 (2026-12-07): Kenaz — konvice, tužka, druhá svíčka, třetí konec ohně; sféry jedna řada S1–S7; sváteční obrazy jen kolem svátku a jednou za rok
 // v5.48 (2026-12-07): Kompas EN — význam na místě, dvě osy a jedno sdělení místo příběhu v obraze; místa nad/pod = opora a překážka (EN + IS)
 // v5.49 (2026-12-08): sváteční obrazy pro Jeru (po slunovratu), Gebo a Othilu (Vánoce)
-const RUNAR_PROMPT_VERSION = 'v5.50-kettle-thread';   // 2026-12-08: Kenaz konvice, tužka a druhá svíčka podle návodu — práce, která nepustí; bez vyvařené vody; žádné pokračování netrestá
+// v5.50 (2026-12-08): Kenaz konvice, tužka a druhá svíčka podle návodu — práce, která nepustí; bez vyvařené vody; žádné pokračování netrestá
+const RUNAR_PROMPT_VERSION = 'v5.51-ehwaz-one';   // 2026-12-13: Kompas EN — Ehwaz na místě překážky jen jeden význam (z popisu runy)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -6598,7 +6599,10 @@ var KRIZ_VYZNAM = {
   Sowilo: ['clarity in which things show as they are', 'certainty so bright that it stops seeing anyone else'],
   Tiwaz: ['one direction chosen, and its price accepted', 'keeping every possibility open and taking none'],
   Berkana: ['something small that grows when it is given room', 'care that meddles so much that nothing can grow on its own'],
-  Ehwaz: ['two who move well only while each answers the other', 'two pulling different ways, or a task handed over but never let go of'],
+  // 2026-12-13 (zkouška 1, lab výkladů oddíl 17): druhá polovina „or a task handed over but never let go of“ nebyla z ownerova popisu ani
+  // z lidských situací (připsal CODE-read 2026-12-07) a slepý čtenář ji ve dvou textech ze tří nepochopil. Teď jen popis Ehwaz A:
+  // „Když jeden táhne jinam než druhý, pohyb se rozpadá.“
+  Ehwaz: ['two who move well only while each answers the other', 'two pulling different ways, until the movement falls apart'],
   Mannaz: ['seeing oneself through other people', 'fitting in with everyone until one’s own wish is lost'],
   Laguz: ['a feeling that knows before there are words for it', 'taking every feeling for the truth'],
   Ingwaz: ['something complete that needs nothing more added', 'beginning something new so as not to close the old'],

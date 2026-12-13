@@ -2769,7 +2769,10 @@ var KRIZ_VYZNAM = {
   Sowilo: ['clarity in which things show as they are', 'certainty so bright that it stops seeing anyone else'],
   Tiwaz: ['one direction chosen, and its price accepted', 'keeping every possibility open and taking none'],
   Berkana: ['something small that grows when it is given room', 'care that meddles so much that nothing can grow on its own'],
-  Ehwaz: ['two who move well only while each answers the other', 'two pulling different ways, or a task handed over but never let go of'],
+  // 2026-12-13 (zkouška 1, lab výkladů oddíl 17): druhá polovina „or a task handed over but never let go of“ nebyla z ownerova popisu ani
+  // z lidských situací (připsal CODE-read 2026-12-07) a slepý čtenář ji ve dvou textech ze tří nepochopil. Teď jen popis Ehwaz A:
+  // „Když jeden táhne jinam než druhý, pohyb se rozpadá.“
+  Ehwaz: ['two who move well only while each answers the other', 'two pulling different ways, until the movement falls apart'],
   Mannaz: ['seeing oneself through other people', 'fitting in with everyone until one’s own wish is lost'],
   Laguz: ['a feeling that knows before there are words for it', 'taking every feeling for the truth'],
   Ingwaz: ['something complete that needs nothing more added', 'beginning something new so as not to close the old'],
