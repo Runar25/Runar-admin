@@ -119,14 +119,14 @@
     },
     {
       "oblast": "tvorba obrazů",
-      "_proc": "KUKY 2026-11-14: „proč je teda tvoříme špatně? jak je máme tvořit lépe?“ — obrazy vznikaly z věty popisu a kontrola „která runa“ je pouštěla (Isa: padající sníh jako nehybnost). Pravidla ležela na pěti místech; při prvním dotyku nástrojů brány nebo postupu se vypíše pořadí kroků a zkoušek. 2026-12-03 (owner, kostra V4 H64): při dotyku obrazů V4 se ukáže i to, co s obrazem udělá model — „to, co asi udělá, je hodně důležité“.",
-      "cesty": ["docs/eval/2026-09-26-obrazy/**", "docs/postup-obraz.md", "docs/eval/2026-12-01-kenaz-sfery/**", "scripts/verify_obrazy_navrh.js", "docs/eval/2026-11-26-v4-sfery/knihovna/**", "docs/eval/2026-11-26-v4-sfery/system-obrazu.md", "docs/eval/2026-11-26-v4-sfery/pruchod-chata.md"],
+      "_proc": "KUKY 2026-11-14: „proč je teda tvoříme špatně? jak je máme tvořit lépe?“ — obrazy vznikaly z věty popisu a kontrola „která runa“ je pouštěla (Isa: padající sníh jako nehybnost). Pravidla ležela na pěti místech; při prvním dotyku nástrojů brány nebo postupu se vypíše pořadí kroků a zkoušek. 2026-12-03 (owner, kostra V4 H64): při dotyku obrazů V4 se ukáže i to, co s obrazem udělá model — „to, co asi udělá, je hodně důležité“. 2026-12-13 (owner: „proč si myslíš, že jsou dobré, když jsme je tvořili pro V2 … tohle je krok zpět“): pevný pokyn slepého čtenáře dostal vzor V2 (sušenka = vzor citu, ne podoba věty) → při dotyku pokynu se ukáže, co má která věta V4 dělat.",
+      "cesty": ["docs/eval/2026-09-26-obrazy/**", "docs/postup-obraz.md", "docs/eval/2026-12-01-kenaz-sfery/**", "scripts/verify_obrazy_navrh.js", "docs/eval/2026-11-26-v4-sfery/knihovna/**", "docs/eval/2026-11-26-v4-sfery/system-obrazu.md", "docs/eval/2026-11-26-v4-sfery/pruchod-chata.md", "docs/slepy-ctenar.md"],
       "pravidla": ["§23", "§24"],
       "docs": [
         {"soubor": "docs/postup-obraz.md", "nadpis": "1. Než obraz napíšu"},
         {"soubor": "docs/postup-obraz.md", "nadpis": "2. Když obraz píšu"},
         {"soubor": "docs/postup-obraz.md", "nadpis": "3. Zkoušky, než obraz uvidí owner"},
-        {"soubor": "docs/eval/2026-11-26-v4-sfery/system-obrazu.md", "nadpis": "8. Co s obrazem udělá model (změřeno ve v2 — platí bez ohledu na verzi zadání)"}
+        {"soubor": "docs/eval/2026-11-26-v4-sfery/system-obrazu.md", "nadpis": "8. Co s obrazem udělá model (změřeno ve v2 — platí bez ohledu na verzi zadání)"}, {"soubor": "docs/eval/2026-11-26-v4-sfery/kostra-v4.md", "nadpis": "5. Single čtení (věty) — dramaturgie čtyř vět"}
       ],
       "hlavicky": ["docs/eval/2026-09-26-obrazy/kontrola_tvaru.py"]
     },
