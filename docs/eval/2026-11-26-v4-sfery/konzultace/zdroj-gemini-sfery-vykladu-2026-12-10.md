@@ -1,6 +1,6 @@
 # Gemini: sféry runového výkladu, od denní runy po Lucernu 2 (doslova)
 
-**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11); výměny 32–35 z https://share.gemini.google/Nv7NjvCeFBZi (2026-12-13 14:26); 36–39 z https://share.gemini.google/h3fBvObYleVD (2026-12-13 odpoledne) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
+**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11); výměny 32–35 z https://share.gemini.google/Nv7NjvCeFBZi (2026-12-13 14:26); 36–39 z https://share.gemini.google/h3fBvObYleVD (2026-12-13 odpoledne); 40–41 z https://share.gemini.google/qcwuJmy8KAuI (2026-12-13 večer) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
 **Jak číst:** owner 2026-12-10: *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*. Dřívější výměny proto přebíjí pozdější. Vynechané jsou jen čipy s odkazy na soubory (jména souborů a „+ 1“); tabulky jsou text stránky, slova se neměnila.
 
 ---
@@ -1856,3 +1856,55 @@ Slepý čtenář nemá mít právo větu rovnou vyhodit kvůli svému pocitu:
 CHYBA (automaticky přepsat): Fyzikální nesmysl, nejasné zájmeno, přímá rada/příkaz, výčitka, prázdná vata.
 POZNÁMKA (nerozhoduje čtenář, jde k tobě): Okrajový protipříklad, stylistický dojem.
 Tímhle přestaneš lepit další a další pravidla do jednoho dlouhého textu, čtenář přestane ničit silné věty a zároveň si udrží ostrost tam, kde má (fyzika a výčitky).
+
+---
+
+## Výměna 40
+
+### Owner
+
+muzes mi potvrdit nebo vyvratit ze to claude chape dobre? potrebuje neco nejakou upravu? kritika, kde to udelat jeste lepe?
+
+*(owner vložil celou zprávu CODE-read o vzorech V4 a návrh pravidel pro agenty)*
+
+### Gemini
+
+Potvrzuji: Claude to tentokrát pochopil velmi dobře. Jeho shrnutí čtení V4 (body 7–11) přesně sedí s kostrou a pravidla pro agenty (body 15–20, 23) jsou inženýrsky čistá — zvlášť vyhození starých vzorů z V2, zneplatnění výsledku 7 z 8 a zavedení oddělené zkoušky před nasazením (bod 19).
+V jeho návrhu jsou ale tři konkrétní místa, která potřebují úpravu, jinak se vám za měsíc vrátí stejný problém s přetíženým a paranoidním čtenářem:
+1. Bod 21: „Každá chyba se zapíše jako nový vzor“ (Riziko přehlceného promptu)
+Problém: Přestal sice přilepovat nové otázky, ale místo toho chce do pokynu přilepovat každý nový nalezený případ jako vzor. Po deseti kolech bude mít agent v promptu 25 příkladů, ztratí ostrost a začne se chytat konkrétních slov místo principu.
+Úprava: V samotném pokynu agenta nastavit tvrdý strop (max. 4–6 nejvýraznějších vzorů). Každá další nově nalezená chyba se má přidat do testovací sady (bod 19), ne do promptu. Do promptu se nový vzor dostane jen tehdy, když nahradí slabší.
+2. Bod 12: Přetěžování Čtenáře A (všechno v jednom)
+Problém: Píše, že Čtenář A teď posuzuje celé čtení podle úkolu každé věty (a v bodě 11 k tomu řadí i ✦). Pokud jeden agent hlídá kameru, fyziku, zájmena, návaznost 4 vět a ještě hloubku ✦ (která obraz nemá), zase z něj vzniká jeden přehlcený soudce.
+Úprava: Držet čistý řez:
+Čtenář A = výhradně 4 věty čtení (kamera, fyzika, zájmena, role vět 1–4).
+Čtenář B = ✦, Denní runa, Zrcadlo, Lucerna (tón, hranice, žádný rozkaz ani výčitka, jestli věta vůbec něco říká).
+3. Bod 19: Chybí pravidlo vyváženosti zkoušky
+Problém: Píše, že agent dostane věty s tvým známým verdiktem, ale nehlídá poměr. Pokud v testovací sadě převáží špatné věty, zkouškou projde i paranoidní agent, který pro jistotu shazuje všechno.
+Úprava: Testovací sada musí být vždy vyvážená (cca půl na půl schválené vs. zamítnuté texty). Agent projde jen tehdy, když zachytí chyby a zároveň neshodí tvoje schválené věty.
+Jde to ještě lépe? (K bodu 22)
+V bodě 22 zmiňuje „nejvýš 3 až 5 agentů“. Lepší než pouštět víc paralelních agentů na jeden text je držet přesně 2 jednoúčelové agenty (A + B) a jejich pokyn měnit jen tehdy, když se objeví opakující se chyba na více textech, ne po každém ojedinělém uklouznutí. Jinak budete víc ladit soudce než psát runy.
+
+---
+
+## Výměna 41
+
+### Owner
+
+jeste dodatky.
+
+*(owner vložil soubory kostra-v4.md a slepy-ctenar.md)*
+
+### Gemini
+
+Oba dokumenty jsou ve velmi dobrém stavu a je vidět, že systém si sedá. Při přímém porovnání slepy-ctenar.md a kostra-v4_2.md ale vyskočilo několik konkrétních drobností, které stojí za dotažení:
+1. slepy-ctenar.md — co funguje a co upravit
+Co se povedlo: Definice E5, E6 a E8 (výslovné odlišení běžného postřehu od rady a výjimky od výčitky) jsou přesně to, co dřív chybělo. Stejně tak jasné oddělení ERROR vs. NOTE.
+Rozpor u příkladu s rukama v části B (B-ERROR): Jako anglický vzor chyby je tam věta „…a short moment when the hands hold nothing. What can be heard in it?“ s vysvětlením, že se otázka čte jako o rukou. V angličtině ale jednotné „in it“ nemůže gramaticky ukazovat na množné „hands“ (na rozdíl od češtiny). Anglického čtenáře to zmate. Jako důvod chyby tam nechte čistě E3 (míchání smyslů: ruce → sluch), ne chybné zájmeno.
+Překryv u ✦ (Část A vs. Část B): ✦ se kontroluje v Části A (V5) i v Části B, přičemž pravidlo E5 (skrytá rada) má v závorce (part B). Pokud Čtenář A posuzuje i ✦, měl by u ní hlídat jen vazbu na čtení (neopakuje obraz ani S4), a obsahovou kontrolu ✦ nechat Čtenáři B.
+Strop pro vzory (pravidlo 4): Pravidlo říká, že se pokyn mění jen se vzorem od tebe, ale chybí tam tvrdý strop (např. max. 4–6 vzorů v každé části), aby prompt časem nenakynul.
+Drobná překlepová chyba: V úvodu „Jak se používá“ je přehozené číslování bodů (1, 2, 3, 4, 6, 5).
+2. kostra-v4_2.md — dva starší zbytky k srovnání
+Zastaralá formulace testu v oddílu 5: V úvodu oddílu 5 pořád stojí „u vět o lidech, jestli platí i pro toho, komu je těžko“. To je ta stará, příliš přísná formulace, která shazovala aforismy. Přepište ji tak, aby seděla se slepy-ctenar.md (E6): „jestli nezní jako výčitka nebo obvinění tomu, komu je těžko“.
+Zbytek starého názvu u věty 4: V tabulce u věty 4 zůstala věta „Že věta 4 vede do Asku, je verze Gemini k testu (H65)“ — Ask už je Lucerna a mezi větou 4 a Lucernou dnes stojí Zrcadlo.
+Jinak oba soubory drží pohromadě bez zásadních logických děr — po opravě toho anglického příkladu v slepy-ctenar.md a zopakování zkoušky Části A na celých čteních Kenazu V4 máte připravený funkční nástroj.

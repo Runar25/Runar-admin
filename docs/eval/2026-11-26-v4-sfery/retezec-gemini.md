@@ -93,7 +93,7 @@ Jména run v appce: Perth, Othila, Berkana, Blank. Každá runa se napřed porov
 3. Měnit **tvar věty a kameru**, podstatu nechat.
 4. Po návrhu ho zkusit rozbít. Gemini to dělá pokaždé, jen kontroluje slova, a ne myšlenky.
 
-## 7. Všechny návrhy Gemini z výměn S0–S39 a co s nimi
+## 7. Všechny návrhy Gemini z výměn S0–S41 a co s nimi
 | výměna | návrh | co s ním | proč |
 |---|---|---|---|
 | 0 | sféra jako mechanismus se světlem a stínem, ne téma | **bereme** | sedí s H12 |
@@ -136,6 +136,8 @@ Jména run v appce: Perth, Othila, Berkana, Blank. Každá runa se napřed porov
 | 37 | Lucerna 2 nechat s „you“; ✦ nechat, nanejvýš „your“ → „the“ | „you“ **čeká na ownera** (kostra bod 24); ✦ **ano**, ale „takes a place“ je kalk | oddíl 17 |
 | 38 | postup-obraz: pořadí IS × EN, termoska, délka | **ano** všechny tři | oddíl 17 |
 | 39 | čtenáři: dva jednoúčelové, jiný test umírajícího, 4 vzory, CHYBA × POZNÁMKA | **ano, jinak**: obě části mají jádro se zájmeny a smysly | oddíl 17 |
+| 40 | návrh pravidel pro agenty sedí; strop vzorů v pokynu, čtenář A bez obsahu ✦, vyvážená zkušební sada, dva čtenáři a pokyn měnit až při opakované chybě | **ano** všechno | [../../slepy-ctenar.md](../../slepy-ctenar.md) |
+| 41 | „in it“ anglicky na ruce neukáže; ✦ ve dvou částech; strop vzorů; číslování; kostra: starý test „platí i pro toho, komu je těžko“ a „věta 4 vede do Asku“ | **ano** všechno | slepy-ctenar.md, kostra oddíl 5 |
 
 ## 8. Co owner rozhodl 2026-12-11
 1. Tarify: Rune Seeker čtení a ✦ · Standard čtení, Zrcadlo a Lucerna 1 · Premium navíc Lucerna 2. **Ano.**

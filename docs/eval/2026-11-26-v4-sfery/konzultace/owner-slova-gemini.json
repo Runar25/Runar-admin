@@ -934,6 +934,18 @@
    "kde": "Gemini „Sféry runového výkladu“ výměna 39",
    "owner": "tohle je pro me jedno z nejslabsich mist. jeho slepi ctenari nejsou dobre nastaveni a porad se musi opravovat a porad maji spoustu chyb. jak to napravit?",
    "vlozeno": "odpověď Gemini k otázce 9 (✦ nechat)"
+  },
+  {
+   "n": 40,
+   "kde": "Gemini „Sféry runového výkladu“ výměna 40",
+   "owner": "muzes mi potvrdit nebo vyvratit ze to claude chape dobre? potrebuje neco nejakou upravu? kritika, kde to udelat jeste lepe?",
+   "vlozeno": "celou zprávu CODE-read o vzorech V4 a návrh pravidel pro agenty"
+  },
+  {
+   "n": 41,
+   "kde": "Gemini „Sféry runového výkladu“ výměna 41",
+   "owner": "jeste dodatky.",
+   "vlozeno": "soubory kostra-v4.md a slepy-ctenar.md"
   }
  ]
 }
