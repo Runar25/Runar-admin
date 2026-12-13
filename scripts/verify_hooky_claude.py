@@ -155,6 +155,14 @@ def over(d):
         r = zprava('1. Závěr Podkovy je v produkci, prompt v5.43.')
         ok('kontrola zpráv pustí vlastní výsledek', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
 
+        # pravidlo 11 (CODE-read 2026-12-13): věta proti platné definici (pojmy.json) — obě doslova odešly ownerovi a byly špatně
+        r = zprava('1. Co má Rune Seeker dostat po výkladu, když je myšlenka ✦ od 3. 12. ze všech výkladů pryč?')
+        ok('kontrola zpráv zastaví větu proti definici (✦ ve výkladech)', 'DEFINICE' in r.stdout, r.stdout[:150] + r.stderr[-150:])
+        r = zprava('1. Rune Seeker má na výběr jen 3 z 8 oblastí.')
+        ok('kontrola zpráv zastaví větu proti definici (Rune Seeker)', 'DEFINICE' in r.stdout, r.stdout[:150])
+        r = zprava('1. Myšlenka ✦ není ze všech výkladů pryč, stojí pod každým výkladem.')
+        ok('kontrola zpráv pustí větu, která definici popírá', 'DEFINICE' not in r.stdout, r.stdout[:150])
+
         # spouště pravidel z paměti (CODE-tune 2026-12-03): zpráva od jiné session přidá paměti se spoust_zprava, ownerovo „3. ano“ ne
         r = py(d, 'runar-oznameni.py', {'session_id': SID + 'sp', 'prompt': '<cross-session-message from="x">psáno proti commitu abc</cross-session-message>'})
         ok('spoušť zprávy: zpráva jiné session přidá paměť verify-agent-claims-about-code', 'paměť verify-agent-claims-about-code' in r.stdout, r.stdout[:150])

@@ -212,6 +212,36 @@ def main():
         vady.append('CIZÍ PRÁCE: zpráva ownerovi zmiňuje „' + cizi_zminka.group(0) + '“ — co udělala jiná session, ownerovi nepiš (ona '
                     'mu napíše sama); piš jen svůj výsledek. Předávka jiné session patří do send_message, ne do zprávy ownerovi '
                     '(owner 2026-12-06: „proč mi píšeš, co někdo někde udělal … chaos“).')
+    # 11) DEFINICE (2026-12-13, CODE-read): ownerovi odešlo „Rune Seeker má 3 z 8 oblastí“ a „✦ je od 3. 12. ze všech výkladů pryč“ — obojí
+    #     odporovalo platnému stavu (kód, novější DECISIONS). Owner: „všechny tyhle špatné informace mají být eliminovány“ · „myšlenka je ve
+    #     všech čteních už dlouho“. verify_definice.js hlídá kánon, ale chyba žila ve ZPRÁVĚ (§19.3: kontrola na ploše, kde bug žije).
+    #     Proto tytéž vzory `nesmi` ze scripts/utils/pojmy.json běží i tady; řádek, který větu popírá, projde (jako ve verify_definice).
+    # Kořen: RUNAR_ROOT (zkouška v kopii) → repo nad hooks/claude → pevná cesta. Data nejdou přečíst = viditelná vada, ne tiché zelené (§19.2).
+    koreny = [os.environ.get('RUNAR_ROOT') or '', os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+              'C:/Users/zkuku/Downloads/Runar-admin']
+    definice = None
+    for kor in koreny:
+        try:
+            with open(os.path.join(kor, 'scripts', 'utils', 'pojmy.json'), encoding='utf-8') as f:
+                definice = json.load(f).get('definice') or []
+            break
+        except Exception:
+            continue
+    if not definice:
+        vady.append('DEFINICE: scripts/utils/pojmy.json nejde přečíst nebo nemá definice — kontrola rozporů ve zprávě neběží. Oprav data.')
+        definice = []
+    NEG = re.compile(r'(^|[^\w])(ne|není|nejsou|nebude|nebudou|nikdy|bez|žádn\w*|not|never|no|isn\'t)([^\w]|$)', re.I)
+    for dfn in definice:
+        for vz in dfn.get('nesmi') or []:
+            try:
+                rx = re.compile(vz.replace('\\p{L}', '[^\\W\\d_]'), re.I)
+            except re.error:
+                continue
+            for radek in bez_citaci.split('\n'):
+                if rx.search(radek) and not NEG.search(radek) and 'definice:' not in radek:
+                    vady.append('DEFINICE: „' + radek.strip()[:90] + '“ odporuje platné definici „' + str(dfn.get('nazev')) + '“ (vlastní ji '
+                                + str(dfn.get('vlastnik')) + ', blok <!-- definice:' + str(dfn.get('id')) + ' -->). Přečti ji a větu oprav.')
+                    break
     if len(zprava) < 400:
         if vady:
             print(json.dumps({'decision': 'block', 'reason': DOPLNEK + ' · '.join(vady)}, ensure_ascii=False))

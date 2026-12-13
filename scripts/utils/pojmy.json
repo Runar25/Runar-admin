@@ -185,6 +185,26 @@
     "rune\\s*seeker\\p{L}*[^.\\n]{0,40}(jen|pouze|only)\\s+(část|some|a few)\\s+(oblast|jevišť|area)"
    ],
    "proc": "owner 2026-12-13: „takhle to neni. to je co ma rune seeker bez kreditu. s kreditem ma vsechny oblasti.“ — CODE-read četl `TIER_LIMITS.rune_seeker.free_reading_areas` jako omezení celého tarifu"
+  },
+  {
+   "id": "myslenka-ve-vykladech",
+   "nazev": "Myšlenka ✦ ve výkladech (stav produkce)",
+   "vlastnik": "RUNAR_SPREADY.md",
+   "spoust": [
+    "myšlenka",
+    "myslenka",
+    "✦",
+    "thought",
+    "výklad",
+    "vyklad",
+    "spread",
+    "hugsun"
+   ],
+   "nesmi": [
+    "(✦|myšlenk\\p{L}*|thought)[^\\n]{0,50}(ze všech|z|from all|from)\\s+(výklad|spread|vyklad)\\p{L}*[^\\n]{0,20}(pryč|odebran|odstraněn|removed|gone)",
+    "(výklad|spread|vyklad)\\p{L}*[^\\n]{0,30}(nemaj\\p{L}*|bez|without|no)\\s+(myšlenk\\p{L}*|✦|thought)"
+   ],
+   "proc": "owner 2026-12-13: „myslanka je ve vsech ctenich uz dlouho“ — CODE-read ve zprávě ownerovi napsal, že je ✦ od 2026-12-03 ze všech výkladů pryč; platí 2026-12-06 (6) a kód (`_THOUGHT_SOURCE`, `THOUGHT_LINE_VYKLAD`)"
   }
  ]
 }

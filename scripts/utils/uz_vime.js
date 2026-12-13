@@ -106,17 +106,27 @@ let celkem = 0;
 const DATUM = /(\d{4}-\d{2}-\d{2})/;
 const PRIORITA = (jm) => /^RUNAR_DECISIONS|^RUNAR_BACKLOG|^CLAUDE|^memory|^tvoje/.test(jm) ? 0 : /^RUNAR_/.test(jm) ? 1 : /^laby/.test(jm) ? 2 : /^zdroje/.test(jm) ? 3 : 4;
 // Zrušené záznamy DECISIONS: datum (N) → čím zrušeno
-const zruseno = {};
+const zruseno = {}, zmeneno = {};
 try {
   const r = fs.readFileSync(path.join(REPO, 'RUNAR_DECISIONS.md'), 'utf8').split(/\r?\n/);
   let hl = null, hd = '', telo = 0;
   for (const l of r) {
     const m = /^## (\d{4}-\d{2}-\d{2}) \((\d+)\)/.exec(l);
     if (m) { hl = m[1] + ' (' + m[2] + ')'; hd = m[1]; telo = 0; }
-    if (!hl || ++telo > 8) continue;   // jen nadpis a první řádky záznamu — tam stojí, co ruší
+    if (!hl || ++telo > 12) continue;   // jen nadpis a první řádky záznamu — tam stojí, co ruší nebo mění
     for (const x of l.matchAll(/\((\d+)\)(?:\s+z\s+(\d{4}-\d{2}-\d{2}))?\s+neplat|(?:ruší|opravuje|nahrazuje)\s+(?:záznam\s+)?\((\d+)\)(?:\s+z\s+(\d{4}-\d{2}-\d{2}))?/gi)) {
       const cil = (x[2] || x[4] || hd) + ' (' + (x[1] || x[3]) + ')';
       if (cil !== hl) zruseno[cil] = hl;
+    }
+    // 2026-12-13 (CODE-read): tvar „Mění 2026-12-03 (2)“ / „ruší 2026-11-26 (8)“ (datum PŘED číslem) výš nechytal. 2026-12-03 (2)
+    // „✦ ze všech výkladů pryč“ proto vypadal platně, i když ho 2026-12-06 (6) změnil — Runar-read na něm postavil návrh pro ownera
+    // (owner 2026-12-13: „myšlenka je ve všech čteních už dlouho“). Mění = část platí dál, proto jiná značka než ZRUŠENO.
+    for (const x of l.matchAll(/(mění|ruší|nahrazuje|opravuje|přebíjí)\s+(?:záznam\s+)?((?:\d{4}-\d{2}-\d{2}\s+\(\d+\)(?:\s*(?:,|a|i)\s*)?)+)/gi)) {
+      for (const c of x[2].matchAll(/(\d{4}-\d{2}-\d{2})\s+\((\d+)\)/g)) {
+        const cil = c[1] + ' (' + c[2] + ')';
+        if (cil === hl || zruseno[cil]) continue;
+        if (/^mění$/i.test(x[1])) zmeneno[cil] = hl; else zruseno[cil] = hl;
+      }
     }
   }
 } catch (e) {}
@@ -137,7 +147,8 @@ for (const [jm, hity, podleCesty] of souhrn) {
   });
   skupiny.push([jm, [...g.values()], hity.length]);
 }
-function zaruseno(zaz) { return zaz && zruseno[zaz] ? '⚠ ZRUŠENO → ' + zruseno[zaz] + ' ' : ''; }
+function zaruseno(zaz) { return zaz && zruseno[zaz] ? '⚠ ZRUŠENO → ' + zruseno[zaz] + ' '
+  : zaz && zmeneno[zaz] ? '⚠ ZMĚNĚNO → ' + zmeneno[zaz] + ' (platí novější) ' : ''; }
 const radkaSkupiny = (s) => ' ' + s.stav + ' ' + s.zrus + s.nej.kde + (s.h ? '  [' + s.h.slice(0, 100) + ']' : '') + (s.n > 1 ? '  (+' + (s.n - 1) + ' ř.)' : '')
   + '\n      ' + s.nej.radek.slice(0, 160);
 const poradi = (a, b) => (b.nej.skore || 0) - (a.nej.skore || 0) || (b.datum || '').localeCompare(a.datum || '') || PRIORITA(a.jm) - PRIORITA(b.jm) || b.pozice - a.pozice;
