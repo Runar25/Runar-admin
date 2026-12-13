@@ -213,6 +213,7 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 | testy | [plan-testu.md](plan-testu.md) · oddíl 7 · [test-zameny/](test-zameny/README.md) | pořadí a co který rozhodne | ✅ |
 | v2 × V4 | [v4-v2-mapa.md](v4-v2-mapa.md) · [v2-v4-rozbor.md](v2-v4-rozbor.md) | co už máme ve v2 pod jiným jménem | 📦 pro přechod do kódu |
 | výklady | [lab výkladů](../2026-12-06-vyklady-myslenka/README.md) | oddíl 0: pořadí zkoušek; oddíly 1–16 historie (závěry a ✦ ve v2, druhy výkladu, návrh G — ⛔ proti H103) | ✅ oddíl 0, 📦 zbytek |
+| stavba kostry (návrh) | [kostra-stavba-navrh.md](kostra-stavba-navrh.md) | proč dokumenty o V4 vznikají mimo kostru, varianty, doporučení; nic nemění | 🔶 čeká na ownera |
 | rozhovory s Gemini a GPT | [konzultace/README.md](konzultace/README.md) | rejstřík: téma a kde je zpracované | ✅ |
 | zrušené a překonané | `docs/archive/v4/` | tichý předpoklad · runa dne oddíly 2–9 · 25 vět runy dne · text pro GPT a Gemini z 2026-11-27 | ❌ nebrat |
 | původ pravidel | [kostra-v4-historie.md](kostra-v4-historie.md) · [kostra-v4-zdroje.json](kostra-v4-zdroje.json) · [owner-slova-gemini.json](konzultace/owner-slova-gemini.json) · [README.md](README.md) | ownerova slova doslova, typ a ověření · vstup do složky | ✅ |
