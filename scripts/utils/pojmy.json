@@ -164,6 +164,27 @@
     "(traditional|historical|authentic)\\s+(rune\\s+)?(reading|meaning|interpretation)"
    ],
    "proc": "owner 2026-12-13 bod 8: „už dávno neděláme to, co je tradice … doopravdu neděláme tradiční ani historické výklady“"
+  },
+  {
+   "id": "rune-seeker-kredit",
+   "nazev": "Rune Seeker bez kreditu a s kreditem",
+   "vlastnik": "RUNAR_PRICING.md",
+   "spoust": [
+    "rune seeker",
+    "rune_seeker",
+    "kredit",
+    "credit",
+    "volné čtení",
+    "volne cteni",
+    "free reading",
+    "zdarma",
+    "tarif"
+   ],
+   "nesmi": [
+    "rune\\s*seeker\\p{L}*[^.\\n]{0,60}\\b3\\s*(z|of|out of|ze)\\s*8",
+    "rune\\s*seeker\\p{L}*[^.\\n]{0,40}(jen|pouze|only)\\s+(část|some|a few)\\s+(oblast|jevišť|area)"
+   ],
+   "proc": "owner 2026-12-13: „takhle to neni. to je co ma rune seeker bez kreditu. s kreditem ma vsechny oblasti.“ — CODE-read četl `TIER_LIMITS.rune_seeker.free_reading_areas` jako omezení celého tarifu"
   }
  ]
 }
