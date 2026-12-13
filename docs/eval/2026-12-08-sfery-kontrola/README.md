@@ -3,6 +3,7 @@
 **Otázka:** Co mají být sféry podle ownera a rozhovorů s Gemini a GPT, proč jich má Kenaz osm a jak z toho ven?
 **Výsledek:** Původní návrh měl u Kenazu tři sféry se jmény. Osm vzniklo sečtením dvou sad (1. 12. a 4. 12.). Návrh: zpět na tři, ostatní jako napětí a obrazy pod nimi.
 **Stav:** owner 2026-12-08 tři sféry a srozumitelná jména potvrdil (kostra H120). Pokračuje [kenaz-tri-sfery.md](kenaz-tri-sfery.md). Appka se nezměnila.
+**Stav labu:** uzavřeno 2026-12-13 — co platí, je v kartě [síly, sféry a obrazy](../2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md); runa dne pro Kenaz je odložená (karta runa dne).
 
 **Vlastní jen:** porovnání rozhovorů se stavem 2026-12-08 a návrh sloučení. Platná pravidla: `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`.
 

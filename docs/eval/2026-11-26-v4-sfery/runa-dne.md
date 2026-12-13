@@ -9,7 +9,7 @@ návrhy vět od Gemini a jejich kontrola.
 Rozhovor ownera s Gemini o runě dne přeposílá CODE-tune (owner 2026-11-26: *„zatím ti sem budu vkládat, co řešíme kolem denní runy s Gemini.
 Budeš to předávat Code V4“*).
 
-## 0. Co je runa dne — platí od 2026-12-09 (owner, kostra H121)
+## 0. Pravidla runy dne se zdrojem a stavem (podklad — co platí, je v kartě [runa dne](kostra-v4/runa-dne.md); owner 2026-12-09, H121)
 1. **Statický text bez obrazu.** Popisuje, co vyjadřuje runa nebo její sféra, a dotýká se **tématu sféry, ne obrazu ve sféře**.
 2. **Jako nadpis kapitoly**, který sedí přesně na to, nad čím člověk zrovna přemýšlí.
 3. **Úkol:** zaujmout, nepustit a ideálně přivést ke čtení téže runy.

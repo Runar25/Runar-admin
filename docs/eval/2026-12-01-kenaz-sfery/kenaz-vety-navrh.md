@@ -1,7 +1,7 @@
 # Kenaz — co říkáme modelu u každé věty (návrh k testu, CODE-read 2026-12-04)
 
 **Vlastní jen:** návrh zadání vět 1–4 pro obrazy Kenazu ze skládačky (sféry A, B, D, E, G, H) a zdroje pro věty 2–4 u každé sféry.
-Dnešní zadání vět vlastní `v2/runar-character.js`; dramaturgii čtyř vět V4 `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5.
+Dnešní zadání vět vlastní `v2/runar-character.js`; dramaturgii čtyř vět V4 karta single `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`.
 
 **Proč (owner 2026-12-04):** *„obraz je 1 věta. další věty zůstávají stejné. půjde to nějak předělat pro Kenaz? tak to můžu vyzkoušet. ale
 potřebuju vědět, co má říkat každá věta zvlášť. teda ne tak moc věta jako co říkáme modelu, že má dělat.“*

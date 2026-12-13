@@ -3,7 +3,7 @@
 **Vlastní jen:** návrh myšlenky ✦ pro výklady (Norny, Kříž, Podkova, Yggdrasil), opravu závěru Yggdrasilu a návrhy dynamiky výkladů.
 Závěry výkladů vlastní `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md`. Myšlenku ✦ u single vlastní `v2/runar-character.js`.
 Co dnes výklady mají, vlastní kód a definice v `RUNAR_SPREADY.md` (blok `myslenka-ve-vykladech`): ✦ stojí pod každým výkladem
-od 2026-12-06 (6); záznam 2026-12-03 (2) je tím změněný. Co platí, stojí v kostře V4 (oddíl 2, „spready (výklady)“); lab je pořadí zkoušek (oddíl 0) a historie.
+od 2026-12-06 (6); záznam 2026-12-03 (2) je tím změněný. Co platí, stojí v kartě výkladů kostry V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`); lab je pořadí zkoušek (oddíl 0) a historie.
 
 **Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
 **Stav (nejnovější je oddíl 8 — Kompas EN podle významu, v5.48 na zkoušku):** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (6)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.

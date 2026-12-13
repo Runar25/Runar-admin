@@ -5,7 +5,7 @@ Tenhle doc vlastní **postup** (jak agenta postavit, vyzkoušet a zlepšovat). H
 
 ## 1. Než agenta postavíš
 1. **Existuje už pokyn?** Hledej v tabulce v oddílu 6. Je-li tam, vezmi ho **celý a beze změny**; nový nepiš.
-2. **Proti čemu měří:** proti tomu, jak je věc **definovaná teď**, ne proti starým vzorům. Čtení V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5 (co dělá která věta). Kdo neumí tu definici citovat, agenta nestaví.
+2. **Proti čemu měří:** proti tomu, jak je věc **definovaná teď**, ne proti starým vzorům. Čtení V4: karta single `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` (co dělá která věta). Kdo neumí tu definici citovat, agenta nestaví.
 3. **Tři věty předem:** co má posudek rozhodnout · co udělám, když vyjde tak, a co když onak · proč právě tolik vět a agentů (paměť cheapest-deciding-measurement-first).
 4. **Kolik:** dva jednoúčelové čtenáře (A a B), nanejvýš 3–5 agentů na úkol; víc jen s ownerovým ano po odhadu tokenů.
 

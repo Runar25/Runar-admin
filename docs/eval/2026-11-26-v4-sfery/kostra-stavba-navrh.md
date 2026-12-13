@@ -1,7 +1,9 @@
 # Kostra V4: jak zajistit, aby všechno k V4 skončilo v ní (návrh, CODE-tune 2026-12-13)
 
-**Vlastní jen:** rozbor, proč vznikají dokumenty o V4 mimo kostru, varianty řešení a doporučení. **Nic nemění.** Kostra platí, jak je,
-dokud owner nerozhodne (owner 2026-12-13: *„ostatní session teď z kostry pracují, tak jde o návrh“*).
+**Vlastní jen:** rozbor, proč vznikají dokumenty o V4 mimo kostru, varianty řešení a doporučení.
+**Provedeno 2026-12-13 (verze 3, oddíl 11)** — owner: *„sessions teď na ničem nepracují. aktualizuj kostru.“* Kostra je rozcestník
+[kostra-v4.md](kostra-v4.md) a karty v [kostra-v4/](kostra-v4/); DECISIONS 2026-12-13 (3). Pilot s měřením vedle staré kostry se nedělal,
+owner chtěl kostru předělat rovnou; měření čerstvým agentem zůstává jako zkouška, jestli se v kartách hledá líp.
 
 ## 1. Co se stalo (změřeno na repu 2026-12-13)
 

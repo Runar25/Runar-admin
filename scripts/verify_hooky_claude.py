@@ -177,18 +177,21 @@ def over(d):
             x = py(d, 'runar-oznameni.py', {'session_id': SID + 'kv', 'prompt': text}, env=kenv).stdout
             return json.loads(x)['hookSpecificOutput']['additionalContext'] if x.strip() else ''
         r = kos('denni runa by nemel byt obraz, spis jako myslenka, navazana na sfery')
-        ok('kostra V4: zpráva bez diakritiky o runě dne ukáže její řádek, ✦ i kruh', '| runa dne |' in r and '| myšlenka ✦ |' in r and '- **Kruh**' in r, r[:200])
-        ok('kostra V4: každý hledaný řádek v kostře je', 'v kostře není' not in kos('denni runa, myslenka, sfera, obraz, 3. veta, 4. veta, situace, kenaz, kostra, zrcadlo, lucerna, denik, emoce') , 'oprav KOSTRA_POJMY')
+        ok('kostra V4: zpráva bez diakritiky o runě dne ukáže její kartu, kartu ✦ i kruh', 'kostra-v4/runa-dne.md' in r and 'kostra-v4/myslenka.md' in r and '- **Kruh**' in r and '**Stav:**' in r, r[:200])
+        ok('kostra V4: každá hledaná karta existuje', 'neexistuje' not in kos('denni runa, myslenka, sfera, obraz, 3. veta, 4. veta, situace, kenaz, kostra, zrcadlo, lucerna, denik, emoce, vyklad, slepy ctenar') and 'v rozcestníku kostry není' not in kos('kostra'), 'oprav KOSTRA_POJMY')
         r = kos('zrcadlo je dalsi velmi zajimava feature a lucerna zatim zustane')
-        ok('kostra V4: zpráva o Zrcadle a Lucerně ukáže jejich řádky i pokyn přečíst originál', '| Zrcadlo |' in r and '| Lucerna (Ask) |' in r and 'citace_ownera.py --ukaz' in r, r[:200])
+        ok('kostra V4: zpráva o Zrcadle a Lucerně ukáže jejich karty i pokyn přečíst originál', 'kostra-v4/zrcadlo.md' in r and 'kostra-v4/lucerna.md' in r and 'citace_ownera.py --ukaz' in r, r[:200])
         ok('kostra V4: „3. ano“ nic nepřidá', 'KOSTRA V4' not in kos('3. ano'), '')
         ok('kostra V4: obrazovka není obraz', 'KOSTRA V4' not in kos('1. obrazovka v menu je moc velka'), '')
         ok('kostra V4: jiná lane ji bez slova o V4 nedostane', 'KOSTRA V4' not in kos('denni runa a myslenka', 'CODE-tune'), '')
         # 2026-12-08, kniha selhání 2026-12-08-210043: doslova ownerova otázka, na kterou hook mlčel
         r = kos('mame vymyselno jak bude vypadat denni runa pro V4?', 'CODE-tune')
-        ok('kostra V4: jiná lane ji dostane, když owner jmenuje V4', '| runa dne |' in r, r[:200])
+        ok('kostra V4: jiná lane ji dostane, když owner jmenuje V4', 'kostra-v4/runa-dne.md' in r, r[:200])
+        # 2026-12-13: výklady chyběly — owner o nich mluvil s CODE-read dva dny a kostra se nepřipomněla (kostra-stavba-navrh.md oddíl 1)
+        r = kos('kompas a druhy vykladu podle toho s cim clovek prichazi')
+        ok('kostra V4: zpráva o výkladech ukáže kartu výkladů a její stav', 'kostra-v4/vyklady.md' in r and 'V POHYBU' in r, r[:200])
         r = kos('takze si musime definovat co je to sfera', 'CODE-tune')
-        ok('kostra V4: ke sféře i řádek, co sféra je', '- **Jak tomu lab rozumí**' in r and '| volba sféry |' in r and 'v kostře není' not in r, r[:200])
+        ok('kostra V4: ke sféře karta sfér i single (volba sféry)', 'kostra-v4/sfery-a-obrazy.md' in r and 'kostra-v4/single.md' in r and 'neexistuje' not in r, r[:200])
         shutil.rmtree(tmpk, ignore_errors=True)
 
         p = prepis('1. Hotovo.'); soubory.append(p)

@@ -157,22 +157,33 @@ def spouste_zpravy(hook):
 # sféru, V4 nebo kostru (CODE-tune 2026-12-08, kniha selhání 2026-12-08-210043: owner se ptal na runu dne V4 session CODE-tune, hook mlčel a odpověď
 # zaměnila sféru za její obraz). Obraz, Ask a deník samy o sobě u ostatních lane znamenají dnešní appku, ne V4.
 KOSTRA = 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md'
+KARTY = 'docs/eval/2026-11-26-v4-sfery/kostra-v4/'
+# 2026-12-13 (CODE-tune): kostra je rozcestník + karty pojmů. Hook k pojmu vypíše STAV a „co to je“ jeho karty a pošle ji přečíst celou —
+# karta je úplná (v appce dnes, platí ve V4, hluchá místa). Výklady tu do 2026-12-13 chyběly: owner o nich mluvil s CODE-read dva dny
+# a nic nepřipomnělo, že patří do kostry (kostra-stavba-navrh.md oddíl 1).
 KOSTRA_POJMY = [
-    (r'denn\w* run|run\w* dne|rune of the day', ['| runa dne |']),
-    (r'myslenk|✦', ['| myšlenka ✦ |']),
-    (r'\bsfer|napeti', ['- **Jak tomu lab rozumí**', '- **Sféry:**', '| volba sféry |', '| 4 závěrečný hrot |']),
-    (r'\bobraz(y|u|e|em|ech|um)?\b|lidsk\w* situac|vrstv', ['- **Dva druhy ownerových vzorů**', '- **Obraz:**']),
-    (r'\b2\.? ?vet|druh\w* vet|vet\w* 2', ['| 2 runa v ději |']),   # 2026-12-11: věta 2 a 3 v kostře přejmenované (H127)
-    (r'\b3\.? ?vet|treti vet|vet\w* 3|posun', ['| 3 posun |']),
-    (r'\b4\.? vet|ctvrt\w* vet|vet\w* 4', ['| 4 závěrečný hrot |']),
-    (r'zrcadl', ['| Zrcadlo |']),
-    (r'lucern|\bask\w*', ['| Lucerna (Ask) |']),
-    (r'denik|souhrn|tyden|tydne', ['| návrat |']),
-    (r'emoc|nalad|stav\w* mysl', ['- Emoce je **jediný vstup']),
-    (r'situac|rchetyp', ['- **Lidská situace (archetyp']),
-    (r'\bkenaz', ['| Kenaz rozebraný |']),
-    (r'kostr|nezarazen', ['## 11. Mapa']),
+    (r'denn\w* run|run\w* dne|rune of the day', ['runa-dne.md']),
+    (r'myslenk|✦', ['myslenka.md']),
+    (r'\bsfer|napeti', ['sfery-a-obrazy.md', 'single.md']),
+    (r'\bobraz(y|u|e|em|ech|um)?\b|lidsk\w* situac|vrstv|rchetyp|\bkenaz', ['sfery-a-obrazy.md']),
+    (r'\b[1-4]\.? ?vet|druh\w* vet|treti vet|ctvrt\w* vet|vet\w* [1-4]|posun|\bsingl', ['single.md']),
+    (r'zrcadl', ['zrcadlo.md']),
+    (r'lucern|\bask\w*', ['lucerna.md']),
+    (r'denik|souhrn|tyden|tydne', ['navrat.md']),
+    (r'emoc|nalad|stav\w* mysl', ['emoce.md']),
+    (r'vyklad|spread|kompas|\bnorn|\bkriz|podkov|yggdrasil', ['vyklady.md']),
+    (r'slep\w* ctena|meritk|soudc', ['mereni.md']),
 ]
+
+
+def _karta(soubor):
+    t = (cti(os.path.join(REPO, KARTY + soubor)) or '').replace('\r', '')
+    if not t:
+        return '⚠️ karta ' + KARTY + soubor + ' neexistuje — oprav KOSTRA_POJMY v hooks/claude/runar-oznameni.py'
+    radky = t.split('\n')
+    nadpis = radky[0].lstrip('# ').strip()
+    vyber = [r for r in radky if r.startswith('**Stav:**') or r.startswith('**Co to je:**')]
+    return '▸ ' + nadpis + ' — přečti celou: ' + KARTY + soubor + '\n  ' + '\n  '.join(vyber)
 
 
 def kostra_v4(hook):
@@ -185,26 +196,35 @@ def kostra_v4(hook):
     if lane != 'CODE-read' and not _re.search(r'\bsfer|\bv4\b|\bkostr', ploche):
         return ''
     chci = []
-    for vzor, zac in KOSTRA_POJMY:
+    for vzor, karty in KOSTRA_POJMY:
         if _re.search(vzor, ploche):
-            chci += [z for z in zac if z not in chci]
-    if not chci:
-        return ''
+            chci += [k for k in karty if k not in chci]
     radky = (cti(os.path.join(REPO, KOSTRA)) or '').replace('\r', '').split('\n')
+    if not chci and not _re.search(r'kostr|nezarazen|na stole', ploche):
+        return ''
     out = []
-    for z in ['- **Kruh**', '- **Zkouší se na Kenazu**'] + chci:
+    for z in ['- **Kruh**', '- **Zkouší se na Kenazu**']:
         i = next((k for k, r in enumerate(radky) if r.startswith(z)), None)
         if i is None:
-            out.append('⚠️ řádek „' + z + '“ v kostře není — oprav KOSTRA_POJMY v hooks/claude/runar-oznameni.py')
+            out.append('⚠️ řádek „' + z + '“ v rozcestníku kostry není — oprav hooks/claude/runar-oznameni.py')
             continue
         blok = [radky[i]]
-        while radky[i].startswith('- ') and i + len(blok) < len(radky) and radky[i + len(blok)].startswith('  '):
+        while i + len(blok) < len(radky) and radky[i + len(blok)].startswith('  '):
             blok.append(radky[i + len(blok)])
-        b = ' '.join(x.strip() for x in blok)
-        out.append(b if len(b) <= 1100 else b[:1080] + ' …')
-    return ('KOSTRA V4 K TOMU, O ČEM OWNER PÍŠE (' + KOSTRA + ', živé řádky) — odpověz a navrhuj podle nich; když jim ownerova zpráva odporuje, '
-            'řekni to a oprav řádek, nestav vedle něj nové. Než z jeho zprávy cokoli zapíšeš: python -X utf8 scripts/utils/citace_ownera.py --ukaz "<jeho slova>" '
-            '(celá zpráva, na co odpovídal, jestli to nebyla otázka nebo text Gemini); co není jasné, se napřed zeptej:\n' + '\n'.join(out))
+        out.append(' '.join(x.strip() for x in blok))
+    out += [_karta(k) for k in chci]
+    stul = [r for r in radky if r.startswith('| ') and not r.startswith('| co |') and not r.startswith('| — |')]
+    i = next((k for k, r in enumerate(radky) if r.startswith('## Na stole')), None)
+    if i is not None:
+        j = next((k for k in range(i + 1, len(radky)) if radky[k].startswith('## ')), len(radky))
+        stul = [r for r in radky[i:j] if r.startswith('| ') and not r.startswith('| co |') and not r.startswith('| — |')]
+        if stul:
+            out.append('NA STOLE (rozcestník): ' + ' · '.join(stul))
+    return ('KOSTRA V4 K TOMU, O ČEM OWNER PÍŠE (rozcestník ' + KOSTRA + ' + karty ' + KARTY + ') — odpověz a navrhuj podle karty; '
+            'když jí ownerova zpráva odporuje, řekni to a oprav řádek KARTY, nestav vedle ní nic nového. Pracuješ-li na pojmu, dej kartě '
+            '**Stav:** V POHYBU → odkaz na lab; nový pojem bez karty = řádek „Na stole“. Než z ownerovy zprávy cokoli zapíšeš: '
+            'python -X utf8 scripts/utils/citace_ownera.py --ukaz "<jeho slova>" (celá zpráva, na co odpovídal, jestli to nebyla otázka nebo '
+            'text Gemini); co není jasné, se napřed zeptej:\n' + '\n'.join(out))
 
 
 def main():

@@ -247,6 +247,18 @@ def blok_fakta():
     return t
 
 
+def blok_kostra_v4():
+    # 2026-12-13 (owner: „každá session bude vždy vědět, že pokud něco děláme k V4, tak to má být zapsané do kostry“): kde se ve V4 právě
+    # pracuje a co čidlo vidí (scripts/verify_kostra_v4.js --cidlo). Bez toho se o výkladech dva dny nikdo nedozvěděl (kostra-stavba-navrh.md).
+    r = subprocess.run(['node', os.path.join(REPO, 'scripts', 'verify_kostra_v4.js'), '--cidlo'], cwd=REPO, capture_output=True, text=True,
+                       encoding='utf-8', timeout=8)
+    radky = [orez(x, 260) for x in (r.stdout or '').strip().split('\n') if x.strip()]
+    if not radky:
+        return ''
+    return ('KOSTRA V4 — rozcestník docs/eval/2026-11-26-v4-sfery/kostra-v4.md, karty v kostra-v4/. Pracuješ na V4? Karta pojmu V POHYBU → tvůj lab; '
+            'nový pojem = řádek Na stole:\n' + '\n'.join('  ' + x for x in radky[:8]))
+
+
 def sestav():
     p = bezpecne(precti_prepis) or {'owner': [], 'ja': None, 'lane': None, 'cesta': None}
     lane = p.get('lane') or lane_z_cache()
@@ -263,7 +275,7 @@ def sestav():
     casti = [hlava]
     if ZDROJ in ('compact', 'resume'):
         casti += [bezpecne(lambda: blok_owner(p['owner'])), bezpecne(lambda: blok_ja(p['ja']))]
-    casti += [bezpecne(lambda: blok_lane(lane)), blok_pravidla(lane), bezpecne(blok_fakta)]
+    casti += [bezpecne(lambda: blok_lane(lane)), blok_pravidla(lane), bezpecne(blok_kostra_v4), bezpecne(blok_fakta)]
     text = '\n\n'.join(c for c in casti if c)
     if len(text) > STROP:                      # posledni pojistka: radsi urizni konec (fakta) nez nechat Claude Code schovat vse do souboru
         text = text[:STROP - 40] + '\n…(karta zkracena na strop)'
