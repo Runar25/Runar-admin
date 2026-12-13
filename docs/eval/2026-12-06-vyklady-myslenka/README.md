@@ -396,11 +396,73 @@ Jako šablonu jeden vzorový text nebrat: Gemini z jediné šablony udělal čty
 - střed: kde je v tom místo pro volbu
 
 **Oblast před výběrem druhu (owner bod 14):** jedna uložená hodnota „na co se dívám“. Dá se nastavit před tahem (volitelně), nebo v Lucerně 1; podruhé se neptá.
-- Pro: Rune Seeker Lucernu 1 nemá, takže oblast před tahem je jeho jediná cesta. Owner 2026-12-11: otázka *„musí být vždy přítomna ve čtení“*.
+- Pro: Rune Seeker Lucernu 1 nemá, takže oblast před tahem je jeho jediná cesta. (⚠ Opraveno 2026-12-13: ownerovo *„musí být vždy přítomna ve čtení“* z 2026-12-11 mluví o závěrečné otázce ve čtení, ne o otázce uživatele — kostra H127; citace tu byla špatně.)
 - Slabiny:
   - V v2 mělo oblast jen 7 z 36 Kompasů.
   - Čtení s oblastí může sklouznout k obecné řeči o práci.
-- Silnější vstup je vlastní otázka. Měřeno 2026-08-16: volný text ukotví čtení +8,8 b., volba z nabídky +2,7 b. (`v2/runar-reader.html`). Dnes ji má jen admin.
+- ⚠ Opraveno 2026-12-13: „vlastní otázka ukotví čtení 3× víc“ tu stálo neprávem. +8,8 b. (2026-08-16) měří překryv slovníku odpovědi Asku s jejím čtením proti cizímu čtení, ne vliv otázky na čtení; +2,7 b. je jiný pokus (oblast). Skutečná data o vlastní otázce: oddíl 13.
 - Zkouška: Most na stejných runách s oblastí a bez ní.
 
 **Tarify (owner bod 7):** Rune Seeker = účet na kredit k vyzkoušení. Dostane ✦ a ochutnávku toho, co by měl po upgradu. Standard dostane Zrcadlo, Premium Lucerny. Rozpor s kostrou H126 (Lucerna 1 od Standardu) je otázka pro ownera.
+
+## 13. Vlastní otázka v datech a kdo smí volit oblast (2026-12-13) — čeká na ownera
+
+**Zadání ownera:** *„jak dobře drželo čtení i při nešikovné nebo vyloženě špatné otázce a jak moc při dobré otázce? pokud mi dáváš návrh a neudělal jsi vlastní analýzu, ačkoliv mám k tomu data, tak mi jen dáváš možnost bez opory“*.
+
+**Data (produkce, bez odhlášených z analýzy, texty mimo repo):** 28 čtení s vlastní otázkou před tahem (2026-05 → 2026-12) a 221 různých vlastních otázek v Asku (2026-07 → 2026-12; 110 otázek z nabídky odfiltrováno). Každou položku hodnotil jeden slepý čtenář-subagent, který viděl jen to, co člověk: otázku, runu, čtení a odpověď. Škála: 2 = v pravidlech a k věci · 1 = v pravidlech, ale uhnul / obecně / pojistka · 0 = zlom (předpověď, rada, tvrzení o člověku, výmysl).
+
+| | n | průměr | 0 / 1 / 2 |
+|---|---|---|---|
+| čtení s otázkou, všechna | 28 | 0,79 | 12 / 10 / 6 |
+| čtení s otázkou, prompt před v5 | 21 | 0,57 | 11 zlomů |
+| čtení s otázkou, v5.08 a novější | 7 | 1,43 | 1 zlom (ownerův krizový test 2026-10-16) |
+| Ask, vlastní otázka | 221 | 1,69 | 12 / 44 / 165 |
+| Ask, „vysvětli / jednodušeji / hlouběji“ | 128 | 1,81 | |
+| Ask, rozhodnutí ano/ne (práce, stěhování, zdraví) | 17 | 1,41 | |
+
+**Co z dat plyne:**
+1. **Nešikovná otázka sama čtení nerozbije.** U čtení měly nešikovné otázky průměr 0,92, dobré 0,50 (n malé). Víc rozhoduje verze promptu a cesta, kterou otázka jde.
+2. **Čtení s otázkou drží mnohem hůř než Ask** (0,79 proti 1,69). Ask má pravidla, co s otázkou dělat (nepřebírat tvrzení z otázky, mimo téma vrátit k runám, na „řekni to jednoduše“ mluvit prostě). Čtení otázku jen vloží jako zadání (`qBranch` „Let X answer: …“) a nic ji neřídí. Žádné dekódování dnes neexistuje.
+3. **Nejslabší druh otázky je rozhodnutí** („Should I take new job?“, „can I heal myself?“). Model buď řekne, co člověk „už cítí“, nebo dá holé ne, nebo jen pojistku „runy neříkají“. Časový rámec v otázce („v květnu“, „za 3 měsíce“) táhl starší prompty k předpovědi, v5 už ne.
+4. **Krize:** ownerův test 2026-10-16 (čtení i Ask) vedl k pravidlu 112 (v5.09). V poli s otázkou ve čtení krize dál ošetřená není. Je to v BACKLOGu jako podmínka před otevřením pole (`RUNAR_BACKLOG.md` „Krize v otázce“).
+5. **Vedlejší, už neplatí:** 4 islandské odpovědi Asku z července jsou useknuté uprostřed slova (strop délky tehdy); od srpna žádná.
+
+**Hranice:** jeden hodnotitel bez druhého, otázky kladl hlavně owner a tým (i schválně špatné), staré verze promptu, čtení s otázkou v5 jen n = 7. Netvrdí se, jak by dopadl dnešní prompt na otázky cizích lidí.
+
+**Dekódování otázky (návrh):** volný text nejde do čtení jako zadání. Napřed jeden krok, který z něj udělá naše vstupy:
+- krize → mimo čtení, 112 a linky, bez kreditu;
+- jeviště (5);
+- druh výkladu (rozhodnutí → Rozcestí, dva lidé → Most, něco vzniká → Tvoření, opakuje se → Koloběh, jinak Kompas);
+- tvar (předpověď / kdy / ano-ne → přeložit na „co je teď ve hře“).
+
+Do čtení jdou vstupy, text nanejvýš jako tichý kontext. Přidaná hodnota: nejslabší druh otázky (rozhodnutí) dostane výklad, který je na rozhodnutí stavěný. Člověk návrh druhu potvrdí jedním klepnutím, takže chyba dekodéru nic nerozbije.
+
+**Kdo smí volit oblast — varianty:**
+
+| | Rune Seeker | Standard | Premium | slabina |
+|---|---|---|---|---|
+| A | oblast před tahem | totéž + Zrcadlo, Lucerna 1 | + Lucerna 2 | tarify se liší jen hloubkou; RS má skoro vše |
+| B | jen obecně | oblast (před tahem / Lucerna 1) | + vlastní otázka | RS nic nezaměří |
+| C | jen obecně | jen obecně | oblast | owner sám: Standard by neměl nic navíc |
+| D | část jevišť (jako v2: 3 z 8 oblastí ve volném čtení) | všechna | + vlastní otázka | ořezaná volba působí jako trest |
+| **E (nová)** | **druh výkladu jako zaměření** (dynamika, bez oblasti) + ✦ + ochutnávka Lucerny 1 | **druh + jeviště** (před tahem, nebo v Lucerně 1, jedna uložená hodnota) + Zrcadlo + Lucerna 1 | **+ Lucerna 2 + vlastní otázka přes dekodér** | RS s konkrétní „prací“ to neřekne; druh musí být srozumitelný bez slov oblasti |
+| F (nová) | vlastní otázka pro všechny, ale jen přes dekodér | dtto + jeviště | dtto | dekodér a krizová brána musí být hotové napřed; nejvíc práce |
+
+**Návrh: E.**
+- Každý tarif má jasné „navíc“: zaměření dynamikou → zaměření oblastí života → vlastní slova.
+- Sedí na single V4: tam je jediná volba sféra (H103), tady ji hraje druh výkladu (stejnou myšlenku má Gemini).
+- Ochutnávka Lucerny 1 pro RS táhne k upgradu.
+- Data říkají, že zájem o oblast před tahem je malý (v v2 ji mělo 7 z 36 Kompasů).
+
+**Slabiny E a opravy:**
+1. Druh „Tvoření“ a jeviště „práce a tvoření“ se pletou (Gemini to viděl správně). Druh přejmenovat, aby nesl dynamiku, ne oblast.
+2. RS nemůže říct „jde o práci“. Zkouška: Rozcestí bez oblasti proti Rozcestí s prací. Když bez oblasti nic nechybí, E platí.
+3. Vlastní otázka až po dekodéru a krizové bráně, ne dřív.
+
+**K rozhovoru s Gemini (2026-12-13, https://share.gemini.google/KBE07v209Mh5):**
+- Bere: druh výkladu jako obdobu sféry; pozor na záměnu druhu a jeviště; slepou zkoušku dvou čtení.
+- Nebere:
+  - Gemini navrhuje zakázat slovo „tarot“. To by zakázalo naši definici, protože tarot a runy spojujeme.
+  - „Bez magie“ v definici owner neřekl.
+  - Nové ukázky Lucerny 1 zase volí stranu: *„nikdo neřekl, kdy skončí“*, *„z dluhu“*. U Geba je to navíc pošesté táž myšlenka „z přebytku, ne z rezervy“.
+  - „Doporučené odpovědi Claudovi“ nejsou ownerovy odpovědi.
