@@ -8,6 +8,7 @@ Proč dosud selhávali (Gemini „Sféry runového výkladu“ výměna 39, ově
 2. **Pisatel (lab) si před odesláním položí tytéž otázky sám** (owner: *„nauč se psát, jak mají blind readers číst“*). Čtenář je kontrola, ne korektor.
 3. Verdikt dělá jen **ERROR** (přepsat). **NOTE** čtenář nerozhoduje: jde ownerovi, jen když se týká věty, kterou owner uvidí.
 4. Pokyn se mění jen tady, a jen se vzorem, který posoudil owner (věta + jeho slova). Žádné přilepování otázek v jednom kole.
+6. **Vzor jen z téže verze a téže vrstvy, s ownerovým důvodem.** Čtení V4 se měří tím, jak V4 definuje každou větu (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5), ne pochvalou z V2. Do 2026-12-13 tu stál jako vzor dobré věty kluk se sušenkou; to je **vzor citu** (jakou váhu má obraz mít), ne podoba věty V4 (kostra H59, H109; owner 2026-12-13: *„popisuje chování dítěte. Tohle je krok zpět, a ne dopředu“*).
 5. Píše se a čte anglicky; česky je jen překlad pro ownera (owner 2026-12-13, `docs/postup-obraz.md` oddíl 3 bod 8). Islandština až potom, stejným pokynem po přeložení vzorů rodilým zdrojem.
 
 ---
@@ -27,7 +28,6 @@ E2 A pronoun or word that a fast reader will likely attach to the wrong thing. N
    roughly one reader in four or more would take the wrong one; rarer readings are a NOTE.
 E3 Two senses or kinds of thing mixed in one picture (what the hands hold → what can be heard).
 E4 It reads like a translation, not like English a native speaker would write. Name the word.
-E5 (part A) A question that cannot be answered from the scene itself.
 E5 (part B) It tells or nudges the person what to do: an instruction, or advice dressed as a fact
    ("it helps to…", "it settles once you…"). A plain observation about how things are is NOT advice.
 E6 It would sound like a reproach, blame or mockery to someone in a hard situation. A line that merely has
@@ -45,12 +45,29 @@ moment · ERRORS (code, the exact words, why) · NOTES · verdict PASS (no ERROR
 Examples, judged by the owner (learn the line between them; do not copy their wording):
 ```
 
-**Část A — scéna (čtyři věty čtení), vzory k vložení pod pokyn:**
+**Část A — celé čtení V4 (čtyři věty a ✦, je-li), vkládá se pod pokyn i se vzory:**
 ```
-A-PASS  "A boy slides his last biscuit across the kitchen table to his sister, and no one asked."
-        Owner: a very good image, it touches many people. One scene, one act, nothing that cannot be filmed.
-A-ERROR "When the hands stay with the work, how much of the whistle stays in them?"
-        Owner: "total nonsense". E1: a whistle cannot stay in hands.
+PART A — a whole reading. Judge each sentence by its job, and the four together:
+S1 the picture: a moment that is not yet decided.
+   V1 ERROR: it is already resolved, or it gives away what the reading should reveal later.
+S2 names the rune inside the action of S1 and says what it does there, impersonally.
+   V2 ERROR: it talks about the reader or about people in general, or gives a dictionary definition of the rune.
+S3 stays in the same scene: something happens next, or one more detail shows.
+   V3 ERROR: it leaves the scene (a reflection, a lesson), repeats the things of S1, or contradicts S2.
+S4 one open question inside the picture.
+   V4 ERROR: it can be answered yes or no, it is a lesson, it asks what the reader feels, or the scene cannot answer it.
+✦  the deeper meaning without the picture: none of the scene's things, an observation or a question, no command.
+   V5 ERROR: it retells the picture, repeats S4, or is turned on the reader ("…, including you").
+A beautiful picture does not make a good reading: say whether the four sentences go somewhere together.
+
+A-ERROR (V1) "At the top you shake out a grain of sand that felt like a stone."
+        Owner: it gives away at once what is in the boot, and "it spoils the whole reading".
+A-PASS  (S1) "Something in the boot presses like a stone, and the walk goes on."
+        Owner: "it sounds better when it is not decided from the start what is in the boot".
+A-ERROR (E1) "When the hands stay with the work, how much of the whistle stays in them?"
+        Owner: "total nonsense": a whistle cannot stay in hands.
+A-ERROR (V5) a ✦ that ends "…, including you"
+        Owner: "that is pretty much an order"; the reader draws the conclusion themselves.
 ```
 
 **Část B — věty o lidech (runa dne, ✦, Zrcadlo, Lucerna 1 a 2), vzory k vložení pod pokyn:**
@@ -64,7 +81,7 @@ B-ERROR "Some things are caught in time, and whoever did it never mentions it. O
         Review the owner passed on: so careful it says nothing. E7.
 ```
 
-Původ vzorů: obrázek se sušenkou `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` (Gebo 2026-10-24); věta o hvízdání owner 2026-12-11; Generosity owner 2026-12-09 (*„to je ono“*, retezec-gemini.md oddíl 4); ruce a slyšení owner 2026-12-13; prázdné Zrcadlo Gemini výměna 35, owner ho předal. Vzory jsou anglicky, owner viděl část z nich česky.
+Původ vzorů A: úkoly vět = kostra V4 oddíl 5 a „poznáš, že je špatně“ z `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 6 (owner *„mnohem lepší. Všechno.“*); obě zrnka owner k čtením v appce 2026-12-07 (hlášení 85c118c3, tamtéž oddíl 8); *„including you“* hlášení fa8567cd (kostra H93). Vzory B: věta o hvízdání owner 2026-12-11; Generosity owner 2026-12-09 (*„to je ono“*, retezec-gemini.md oddíl 4); ruce a slyšení owner 2026-12-13; prázdné Zrcadlo Gemini výměna 35, owner ho předal. Vzory jsou anglicky, owner viděl část z nich česky.
 
 ## Zkouška pokynu (2026-12-13)
 Pokyn se obhájí dřív, než se mu věří: dostane věty, které ve vzorech nejsou a o kterých víme, jak dopadly. Dva čtenáři, osm vět.
@@ -80,5 +97,6 @@ Pokyn se obhájí dřív, než se mu věří: dostane věty, které ve vzorech n
 | B *What waits until later still takes a place in your day.* | owner ano | obsah PASS ✓, „takes a place“ E4 (kalk — oprávněné) |
 | B *…What is truly finished stops coming back.* | nepravda (Gemini S32) | PASS ✗ |
 
+⚠️ **Část A této zkoušky neplatí** (2026-12-13): vzory byly z V2 a čtenář soudil jednotlivé věty, ne čtení V4. Zopakuje se na celých čteních Kenazu V4 z appky, ke kterým owner poslal hlášení.
 **Výsledek:** 7 z 8 (nit je sporná i u nás). Chybu u nepravdy lab opravil **definicí E8** (holé tvrzení o mysli, které zkušenost mnoha lidí vyvrací), ne další otázkou; nové kolo se stejným pokynem ji chytilo a *„What waits until later still takes up room in the day“* i Lucernu 1 pustilo.
 **Hranice:** osm vět, z toho jen dvě s ownerovým verdiktem; ostatní soudil Gemini. Vzory pro islandštinu nejsou.

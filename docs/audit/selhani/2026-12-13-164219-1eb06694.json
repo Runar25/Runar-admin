@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-13 16:42:19",
+ "session": "1eb06694-9b7a-4085-9109-b701a8016683",
+ "lane": "CODE-read",
+ "citace": "bude potreba vymyslet pravidla pro tvorbu podobnych agentu tak aby tak kazda session sla a vedela co ma delat. vedela jaka pravidla jsou a hledat zlepseni!\n\n1. nevim jestli si tam uvedl dobre priklady. proc si myslis ze jsou dobre kdyz jsme je tvorili pro v2 pokud se nemilim a ted jedeme na v4 kde ma veta znit asi jinak. obraz se sesenkou mas nekde vysvetleny proc je to zajimavy obraz, ale neni to",
+ "co": "Do pevného pokynu slepého čtenáře lab dal jako vzor dobré věty V4 kluka se sušenkou (V2, 2026-10-24) a ve zkoušce kávu „while you wait“ (V2). Sušenka je vzor citu, ne podoba věty; čtení V4 má každou větu definovanou úkolem (obraz v nerozhodnuté chvíli, runa v ději, posun, otázka v obraze) a k tomu ownerovy verdikty z appky (zrnko A „kazí to celé čtení“, B „zní lépe“). Lab vzal zkratku „pochválený obraz = dobrý vzor“.",
+ "kde_bydlelo": "docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json (u sušenky druh „cit“, „vzor citu (kostra H59)“ — v souboru, ze kterého lab vzor bral); kostra-v4.md oddíl 4 a 5, historie H59 a H109; docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md oddíl 6 a 8; paměť ownerovo-slovo-neni-spec",
+ "trida": "ukázáno-přejito",
+ "zabrani": "docs/slepy-ctenar.md bod 6 (vzor jen z téže verze a vrstvy, s ownerovým důvodem) a část A měří čtení úkoly vět z kostry oddíl 5; scripts/utils/pravidla_mapa.json: dotyk docs/slepy-ctenar.md ukáže kostru oddíl 5. Pravidla pro tvorbu agentů obecně čekají na ownerovo ano.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
