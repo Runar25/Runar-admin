@@ -253,3 +253,13 @@ Owner: *„co má jít slyšet v rukách? pořád ten stejný problém. nechápu
 4. **Lucerna 1, práce:** *„V práci i při tvoření je tichá péče ta, kterou nikdo nemá na seznamu, a přesto ji někdo dělá.“* prošla.
 5. **Aforismy:** Gemini má pravdu, že aforismus nemusí platit ve všech výjimkách. Shazuje se jen to, co **zraní nebo obviní** (*„Velkorysost přestává být darem…“* pečujícímu bere smysl), ne co má výjimku (✦ *„Co počká na později, často stejně zabírá místo ve dni“* prošla).
 6. **Hranice metody:** čtenáři se rozcházejí a ten, kdo dostane pokyn „hledej druhé čtení“, najde i čtení, které nikdo neudělá. Rozhoduje nesmysl, nepravda a zranění; pochybné případy rozhodne owner.
+
+## 16. Anglicky, ne česky (owner 2026-12-13)
+Owner: *„proč to děláš na češtinu, když to má být EN, a až to bude fungovat na EN, tak IS? Všechna pravidla atd. mají být na EN.“* Ukázky Zrcadla a Lucerny lab od Gemini konverzace psal česky a slepě četl jen češtinu; anglicky byl jen překlad (oddíl 14: *„Anglická znění Zrcadla a Lucerny slepě čtená nebyla“*). Pravidlo: [docs/postup-obraz.md](../../postup-obraz.md) oddíl 3 bod 8.
+1. **Česká zkouška za anglickou neplatí.** Anglický čtenář shodil tři ze čtyř vět, které česky prošly: Lucernu 1 (název oblasti vlepený do věty, *„nobody has on a list“* zní jako překlad), Lucernu 2 (*„when nothing is being done“* soudí nečinnost, trpný rod) a ✦ (míří na nedodělané).
+2. **Prošlo anglicky** (dvě kola slepého čtení; přirozenost angličtiny je dojem čtenáře, zdrojem podle `RUNAR_DESIGN.md` „Slova, která dáváme modelu“ bod 9 neověřená):
+   - popis sféry: *Some things ask for care. Others need it and stay quiet.*
+   - Lucerna 1, práce a tvoření: *In work and in making things, some of the care that matters most is on nobody's list. Someone does it anyway.*
+   - Lucerna 2: *Most days have short pauses between one thing and the next. What can you hear right now?* — bez „you“ (*„What can be heard right now?“*) neprošla jako strojená; osoba v Lucerně není rozhodnutá (kostra bod 24).
+3. **Neprošlo:** *„just now“* se britsky čte „před chvílí“; *„the quietest care“* neplatí vždy. ✦ *„What waits until later often still takes up room in the day“* čtenář shodil jako tichou radu; owner ji dřív schválil, rozhodne on.
+4. Oddíly 14 a 15 mají česká znění jen jako překlad; platí anglická výš.

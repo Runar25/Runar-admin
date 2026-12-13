@@ -60,6 +60,7 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
    **druhé čtení** (2026-12-13, owner k *„…kdy ruce nedrží nic. Co je v ní slyšet?“*: *„co má jít slyšet v rukách? pořád ten stejný problém“*): ke každému zájmenu, na co ukazuje, a jestli se při rychlém čtení
    nevztáhne k bližšímu slovu (čtenář četl „ní“ jako chvíli, owner jako ruce — platí, jak to přečte owner) · nemíchá věta dva smysly (ruce a sluch) · **říká něco?** Opatrná věta, která nikoho nezraní, ale nic neřekne, je taky vada (Gemini ke Zrcadlu *„něco někdo zachytí včas“*).
    Když vada čtenáři proklouzne, rozšíří se pokyn o to, na co se nezeptal: věta s rukama prošla, protože druhé čtení v pokynu nebylo.
+   **Píše se a čte anglicky** (owner 2026-12-13: *„proč to děláš na češtinu, když to má být EN, a až to bude fungovat na EN, tak IS? Všechna pravidla atd. mají být na EN“*). Text se napíše anglicky a čtenář posuzuje anglické znění, které uvidí uživatel; česky je jen překlad pro ownera. Zkouška české věty za anglickou neplatí: dvojznačnosti se mezi jazyky liší (české „v ní“ se dá číst jako „v rukou“, anglické „in it“ k rukám nevede). Islandština až potom, psaná islandsky od začátku (bod 5).
    Po každé změně slova znovu — proto autor nekontroluje sám sebe: hledá, co změnil, ne co věta říká. Čtenáři se v drobnostech rozcházejí; rozhoduje nesmysl, nepravda a zranění, ne styl.
    Věty děje v appce hlídá stroj (`scripts/verify_obrazy_navrh.js`, záznam s otiskem znění v `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json`).
 
