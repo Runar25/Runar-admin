@@ -2,10 +2,43 @@
 
 **Vlastní jen:** návrh myšlenky ✦ pro výklady (Norny, Kříž, Podkova, Yggdrasil), opravu závěru Yggdrasilu a návrhy dynamiky výkladů.
 Závěry výkladů vlastní `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md`. Myšlenku ✦ u single vlastní `v2/runar-character.js`.
-Odchod ✦ z výkladů je zapsaný v RUNAR_DECISIONS.md 2026-12-03 (2).
+Co dnes výklady mají, vlastní kód a definice v `RUNAR_SPREADY.md` (blok `myslenka-ve-vykladech`): ✦ stojí pod každým výkladem
+od 2026-12-06 (6); záznam 2026-12-03 (2) je tím změněný. **Čti napřed oddíl 0**, oddíly 1–16 jsou historie: odkud to přišlo a proč.
 
 **Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
 **Stav (nejnovější je oddíl 8 — Kompas EN podle významu, v5.48 na zkoušku):** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (6)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.
+
+## 0. Co platí teď u výkladů (čti jako první; zdroj u každého řádku; pod tím je jen historie)
+
+**A. Produkce (v2) — zdroj kód.**
+| co | platí | zdroj |
+|---|---|---|
+| výklady | Norny, Kříž (EN Compass), Podkova, Yggdrasil; místa a záměr | `RUNAR_SPREADY.md`; ceny `SPREAD_COSTS` |
+| kdo | přihlášený s kreditem nebo předplatitel; návštěvník ne; volné čtení zdarma je jen single | `RUNAR_PRICING.md` blok `rune-seeker-kredit` |
+| text | jeden plynoucí text, po částech k runám; klepnutí na runu zvýrazní zlatě její část | `_renderSegments`, `.seg-active` (`v2/runar-reading.js`, `runar-reader.css`) |
+| místa na obrazovce | při tahu jen čísla ①②③; jméno místa je jen v popisku po najetí myší (Kříž, Podkova, Yggdrasil), u Norn ani to; na telefonu se neukáže | `v2/runar-reader.html` sloty (`title`) |
+| závěr | každý výklad má vlastní závěr | `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` |
+| ✦ | pod každým výkladem pro tarify s `reading_thought` | `RUNAR_SPREADY.md` blok `myslenka-ve-vykladech` |
+| Kříž EN | čte se podle významu run na místech a končí jedním sdělením celku (zkouška v appce) | DECISIONS 2026-12-07 (3), oddíl 8 |
+
+**B. V4 pro výklady — zdroj kostra V4** (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md`).
+| co | platí | zdroj |
+|---|---|---|
+| kdy | výklady běží na v2; V4 pro ně přijde, až bude hotové single | kostra oddíl 2 „spready“ (✅, H6, H26); owner 2026-12-13 bod 12: *„napred potrebujeme zjistit, ze nam bude fungovat cteni tak jak chceme pak do nej muzeme zacit pridavat dalsi vstupy“* |
+| jádro | 4J1–4J11 platí pro všechno ve V4, tedy i pro výklady | kostra oddíl 3 |
+| vstupy před čtením | jen emoce (volitelná); jiné ne. Jeviště se vybírá až v Lucerně 1 | kostra oddíl 2 „single“ (H103), „Zrcadlo“, „Lucerna“ |
+| po čtení | Rune Seeker ✦ · Standard Zrcadlo a Lucerna 1 (Zrcadlo nahrazuje ✦) · Premium navíc Lucerna 2 | kostra oddíl 2 (H126), oddíl 5 „myšlenka ✦“ |
+| Lucerna 1 | v první verzi jen připravené volby, vlastní otázka později | kostra oddíl 2 „Lucerna“ |
+| Zrcadlo | kostra: psané dopředu bez modelu, ke sféře. U výkladů se zkusí obě verze, generované i z knihovny | kostra oddíl 2; owner 2026-12-13 bod 9: *„ano. zkusime obe verze.“* |
+| jeviště | pět jevišť V4 | kostra oddíl 2 „Lucerna“ (H118); owner 2026-12-13 bod 13 |
+| jména | druhy výkladu a místa se tvoří anglicky a islandsky, každé ve svém jazyce; čeština je jen pracovní popisek | owner 2026-12-13 bod 14; CLAUDE.md §2 |
+| druhy výkladu | podle toho, co runy na místech znamenají (Kompas, Most, Rozcestí, Tvoření, Koloběh jsou pracovní popisky) | oddíl 12, owner „podle významu“ |
+
+**C. Co se dělá teď (pořadí podle bodu 12: napřed čtení, vstupy potom).** Zkoušky schválil owner (2026-12-13 bod 15: *„ok. 1-5 ok“*).
+1. Kompas, Most, Rozcestí na stejných pěti runách, bez dalších vstupů: funguje samo čtení?
+2. Zrcadlo výkladu generované proti Zrcadlu středové runy z knihovny.
+3. Data z 249 skutečných otázek: co v nich lidé píší, kolik krizí a předpovědí, kam by šly zařadit. Jen rozbor dat, nic se nestaví.
+4. Až čtení funguje: Rozcestí s jevištěm a náhled přepnutí druhu (zkoušky 2 a 5 z oddílu 15).
 
 ## Odkud to jde
 - Owner 2026-12-06 nad prvními čteními s novými závěry (Kříž efdab89b, Yggdrasil f805890a, Norny 71742903): *„čtení zní dobře. hezký příběh
@@ -469,6 +502,8 @@ Do čtení jdou vstupy, text nanejvýš jako tichý kontext. Přidaná hodnota: 
 
 ## 14. Oprava variant tarifů a Gemini o tichém přepnutí (2026-12-13) — čeká na ownera
 
+⛔ Neplatí, nahradil oddíl 0 a 16 (2026-12-13): návrh G dává vstupy před tah proti kostře V4 a oddíl 15 stál na starém záznamu o ✦.
+
 **Oprava od ownera:** varianta D v oddílu 13 stála na špatně přečtené v2. Omezení na 3 z 8 oblastí platí jen pro volné čtení bez kreditu;
 Rune Seeker s kreditem má všechny oblasti (`buildPills`, `v2/runar-app.js`: limit jen při `_volneCteniDalsi()`).
 
@@ -510,6 +545,8 @@ Rune Seeker s kreditem má všechny oblasti (`buildPills`, `v2/runar-app.js`: li
 - Gemini nově navrhuje přejmenovat „Tvoření“ na „Tvarování“ nebo „Vznik“. ⛔ Opraveno 2026-12-13 (owner: jména podle EN od začátku, ne podle češtiny): jména druhů a míst se tvoří anglicky a islandsky, každé ve svém jazyce (§2), čeština je jen popisek pro nás. Viz oddíl 15.
 
 ## 15. Celý návrh výkladů krok po kroku: slabiny a nejlepší řešení (2026-12-13) — čeká na ownera
+
+⛔ Neplatí, nahradil oddíl 0 a 16 (2026-12-13): návrh G dává vstupy před tah proti kostře V4 a oddíl 15 stál na starém záznamu o ✦.
 
 **Zadání ownera:** *„cele to poraden zkontroluj a projdi krok po kroku. podivej se na to ze vsech uhlu a najdi nejvetsi slabiny, najdi nejlepsi reseni.“*
 Další rozhovor s Gemini (https://share.gemini.google/UZfuJY7izQpw) k návrhu G jen přitakává. Nové v něm je jedno: ochutnávka Lucerny 1
@@ -563,3 +600,38 @@ s generovanými. Dekodér se před stavbou změří na skutečných otázkách. 
 1. Co dostane Rune Seeker po výkladu, když je ✦ od 2026-12-03 ze všech výkladů pryč?
 2. Smí zkouška 3 postavit proti generovanému Zrcadlu i Zrcadlo středové runy z knihovny?
 3. Má se „volné čtení“ ve V4 přejmenovat na „čtení bez sféry“?
+
+## 16. Kontrola znovu, data z kostry (2026-12-13)
+
+**Zadání ownera:** *„jelikoz jsi udelal tuhle chybu tak jedeme celou kontrlu znova. data se berou z kostry.“*
+
+**Proč se chyba stala.** Hlavička tohoto labu do dneška říkala, že ✦ z výkladů odešla (2026-12-03 (2)). Neopravil jsem ji, když jsem
+✦ 2026-12-06 sám vrátil (oddíl 4, DECISIONS 2026-12-06 (6), v5.44). Psal jsem z hlavičky a ze starého záznamu, ne z kódu a z kostry.
+`uz_vime.js` starý záznam neoznačil, protože tvar „Mění 2026-12-03 (2)“ nechytal. Kostra V4 o výkladech říká jen „běží na v2“
+a kostra v2 (`docs/kostra/`) popisuje jen single, takže stav výkladů nestál na žádném místě, kde se hledá napřed.
+Návrat ✦ zapsaný byl (DECISIONS, oddíl 4, komentář v kódu), jen ne tam, kde se čte stav.
+
+**Co to teď hlídá:**
+- stav ✦ ve výkladech je jedna definice v `RUNAR_SPREADY.md`; `uz_vime.js` ji vytiskne jako první;
+- `uz_vime.js` u starého záznamu píše „⚠ ZMĚNĚNO → novější“;
+- `verify_definice.js` zastaví větu „✦ je ze všech výkladů pryč“ v kánonu;
+- Stop-hook pravidlo 11 zastaví tutéž větu ve zprávě ownerovi; útoky v `protipriklady.py` a 3 případy ve `verify_hooky_claude.py`;
+- tenhle lab má nahoře oddíl 0 se zdrojem u každého řádku.
+
+**Hranice:** kontrola chytí jen známé tvary věty. Věta „výklady jsou bez ✦“ projde, protože „bez“ bere jako popření.
+
+**Kontrola návrhu proti kostře:**
+| návrh (oddíl 14–15) | kostra | výsledek |
+|---|---|---|
+| G: druh, jeviště a vlastní otázka před tahem | před čtením jen emoce (H103); jeviště až v Lucerně 1; výklady na V4 až po single | ⛔ proti kostře; vstupy až po zkoušce čtení (bod 12) |
+| Rune Seeker po výkladu nic, ✦ pryč | ✦ ve výkladech je (kód); ve V4 má Rune Seeker ✦ (H126) | ⛔ chyba; Rune Seeker dostane ✦ |
+| náhled Lucerny 1 pro Rune Seekera (Gemini) | Lucerna 1 od Standardu (H126); náhled kostra nezná | nebrat, rozhodnutí to není |
+| vlastní otázka v Premium | Lucerna 1: vlastní otázka později | později; teď jen rozbor dat (zkouška 3 v oddílu 0) |
+| Zrcadlo generované | kostra: psané dopředu; owner u výkladů: obě verze | zkouška 2 v oddílu 0 |
+| cesty Rozcestí pojmenované člověkem | další vstup před tahem (H103, bod 12) | ⛔; místo toho jméno místa viditelné u runy |
+| „volné čtení“ ve V4 | kostra oddíl 8 bod 17 a 55: čtení, kde si člověk nevybere žádnou sféru (směr) | jen naše pracovní označení; ve zprávách ho nepoužívám |
+
+**Bod 11 (zlaté zvýraznění):** je to správná cesta pro otázku „který text patří ke které runě“: klepnutí na runu rozsvítí její část
+textu a nic dalšího nepotřebuje. Chybí druhá půlka: při tahu jsou místa jen čísla ①②③ a jméno místa je nanejvýš v popisku po najetí myší, který
+telefon neukáže. U Rozcestí by člověk neviděl, která runa je která cesta. Lepší je přidat krátké jméno místa pod runu (z `positions` v `SPREAD_CONFIG`, jeden zdroj). Ve V4 se jméno
+místa napíše anglicky a islandsky.
