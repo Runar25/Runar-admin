@@ -37,7 +37,7 @@ s `TIERS.*.reading_thought` (`v2/runar-config.js`). Ve výkladech nese pointu ce
 (`THOUGHT_LINE_VYKLAD`), Kříž v EN otázku o krok dál (`THOUGHT_LINE_KRIZ_EN`); ze které runy, určuje `_THOUGHT_SOURCE`
 (`v2/runar-character.js`). Platí od DECISIONS 2026-12-06 (6); záznam 2026-12-03 (2) (krátce pryč) je tím změněný.
 Ve V4 má ✦ u single jen Rune Seeker a od Standardu ji nahrazuje Zrcadlo; výklady přejdou na V4 až po single
-(`docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 2 a 5).
+(karty kostry V4 `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`).
 <!-- /definice -->
 
 ### Vztahy mezi taženými runami (KUKY 2026-08-24, syntéza owner+GPT+měření)

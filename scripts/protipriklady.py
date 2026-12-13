@@ -284,6 +284,10 @@ PRIPADY = [
  # kostra čtení (CODE-read 2026-11-23, owner „jakmile sáhneš na kostru, musíš to zjistit“): pokus s neznámým stavem · přehled upravený ručně → musí spadnout
  ('chyti', 'verify_kostra.js', 'docs/kostra/pokusy.json', 'replace', '"stav": "poučení"', '"stav": "hotovo"'),
  ('chyti', 'verify_kostra.js', 'docs/kostra/KOSTRA.md', 'append', '', '\nručně připsaný řádek\n'),
+ # kostra V4 (CODE-tune 2026-12-13, rozcestník + karty): karta s neznámým stavem · hodnota v configu, kterou ukazuje karta ✦, změněná bez
+ # obnovení karty (--kod) → musí spadnout; zastaralý blok se hlásí i na configu, takže zastaví commit, který hodnotu mění
+ ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md', 'replace', '**Stav:** STABILNÍ — směr platí;', '**Stav:** HOTOVO — směr platí;'),
+ ('chyti', 'verify_kostra_v4.js', 'v2/runar-config.js', 'replace', 'asks_per_reading: 2,', 'asks_per_reading: 3,'),
  ('chyti', 'verify_ask_hints.js', 'v2/runar-reading.js', 'replace', "  else if (_ko === 2) out.push(t('ask_h_why_question'));", "  else if (_ko === 9) out.push(t('ask_h_why_question'));"),
  ('chyti', 'verify_ask_hints.js', 'v2/runar-reading.js', 'replace', 'var many = dr.length > 1, life = u.lifeRune;', 'var many = true, life = u.lifeRune;'),
  ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', "document.getElementById('cd-shape').textContent    = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';", "document.getElementById('cd-shape').textContent    = '';"),
