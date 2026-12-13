@@ -89,7 +89,7 @@ dokud owner nerozhodne (owner 2026-12-13: *„ostatní session teď z kostry pra
    - „platí“ smí stát jen v kostře a v dokumentech, na které kostra deleguje;
    - staré dokumenty se označí, až na ně někdo sáhne.
 4. **D v klidu.** Rozdělení kostry nejvíc zrychlí hledání, ale je to i největší zásah. Až ho owner schválí a z kostry zrovna nikdo nepracuje:
-   jedním skriptem a jedním commitem, se všemi odkazy.
+   jedním skriptem a jedním commitem, se všemi odkazy. **Řezat podle pojmů, ne podle částí toku → oddíl 9.**
 
 ## 6. Jde to ještě lépe? (útok na vlastní doporučení)
 
@@ -132,3 +132,50 @@ dokud owner nerozhodne (owner 2026-12-13: *„ostatní session teď z kostry pra
 3. **Krok 3 (po ownerově ano a v klidu):** rozdělení kostry jedním skriptem a jedním commitem.
    - Napřed oznámit ostatním session.
    - Podle `git log` ověřit, že nikdo nemá v kostře rozdělanou práci.
+
+## 9. Doplněk 2026-12-13 večer: karta pojmu (podklady od Runar-read, ověřené)
+
+**Ownerova otázka** (2026-12-13, session Runar-read, ověřeno v přepisu):
+- *„je srozumitelné, že je tolik bodů? H1… je to dobře navržený systém?“*
+- *„všichni si mají být vědomi a mají vědět, co je aktuální návrh … jaký účet ji používá, kdo ji vidí, co po ní následuje.
+  pokud si vyhledáš myšlenku, měl bys hned vidět, jak aktuálně funguje a kde je hluché místo“*
+
+**Doklad, že řez podle částí toku nestačí** (Runar-read 2026-12-13):
+1. Session napsala ownerovi, že ✦ je od 3. 12. ze všech výkladů pryč. Byla přitom vrácená (DECISIONS 2026-12-06 (6), `_THOUGHT_SOURCE` v kódu).
+2. Omezení volného čtení přečetla jako omezení celého tarifu Rune Seeker.
+3. Příčina u obou: otázka „jak dnes funguje X“ jde napříč. Odpověď je rozdělená mezi produkci v2, návrh V4, tarify, to, co následuje, a deník. Hledá se v pěti místech a žádné z nich není „ta karta“.
+
+**Ověřeno v kódu 2026-12-13:**
+- `TIERS.*.reading_thought` je true u rune_seeker, standard a premium, u free_trial false.
+- Komentáře u free_trial, standard a premium (`v2/runar-config.js` ř. 246, 279, 296) dál citují „Standard a Premium“ z 2026-09-30, i když od 2026-10-29 má ✦ i Rune Seeker (ř. 262). Bylo to zastaralé, CODE-tune to opravil týž den.
+
+**Návrh: kostra V4 = rozcestník + karty pojmů.** Varianta D se nedělí podle částí toku (runa dne, single…), ale **podle pojmů**:
+myšlenka ✦, Zrcadlo, Lucerna 1, Lucerna 2, runa dne, sféra, obraz, výklady, deník, emoce…
+
+Každá karta má stálá pole:
+
+| pole | co v něm je | odkud |
+|---|---|---|
+| co to je | jedna definice | karta (jediné místo, jako dnešní `pojmy.json` → `definice`) |
+| produkce dnes | kdo ji má podle tarifu, kde ji vidí, co je před ní a po ní | **z kódu, ne opsané** (níž) |
+| V4 návrh | co platí, každé pravidlo s důvodem slovy | karta |
+| hluchá místa | co chybí, co se nezkoušelo, otevřené otázky | karta (oddíl 8 se rozpustí do karet) |
+| původ | H a D až na konci řádku | historie, DECISIONS |
+
+**Jde to ještě lépe?**
+1. **Pole „produkce dnes“ nesmí být opis kódu.** Opis kódu je druhá pravda, která zastará, stejně jako zastaraly ty komentáře (CLAUDE.md §20.1).
+   - Karta nese jen jména v kódu (`TIERS.*.reading_thought`, `_THOUGHT_SOURCE`, `asks_per_reading`).
+   - Kontrola ověří, že ta jména v kódu existují.
+   - `uz_vime.js` při hledání pojmu vytiskne kartu a k ní **živé hodnoty z kódu** (které tarify, kolik Asků).
+   - Odpověď „jak to dnes funguje“ tak nemůže zastarat.
+2. **H-čísla jsou dobrá pro stroj, špatná pro čtení.**
+   - Jako stálé ID původu je potřeba nechat: hlídá je `citace_ownera.py` a `verify_kostra_v4.js` a přečíslování by rozbilo všechny odkazy.
+   - Do čtení ale nepatří: řádek říká důvod slovy, H stojí až na konci.
+   - Historii přibude rejstřík podle pojmů, takže „všechno, co owner řekl o ✦“ je jeden odkaz, ne 135 bodů.
+3. **Karta je zároveň adresa zápisu.** Kotva „ownerova citace nese H“ (oddíl 6) se rozšíří: H patří ke kartě. Stop-hook podle činu (B) pak pozná i kartu, kterou má session upravit.
+4. **Riziko:** pojem patří do dvou karet (✦ ve výkladech: karta ✦, nebo karta výklady?).
+   - Pravidlo: pravidlo bydlí v kartě pojmu, o kterém mluví. Druhá karta na ně jen odkáže.
+   - Kontrola: stejné H ve dvou kartách jako pravidlo = FAIL.
+
+**Dopad na postup (oddíl 8):** krok 1 beze změny. Krok 3 = karty pojmů místo souborů částí. Napřed jedna karta jako vzor, **myšlenka ✦**
+(Runar-read ji má rozepsanou a ověřenou), owner ji posoudí a teprve potom ostatní.
