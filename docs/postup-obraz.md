@@ -56,7 +56,10 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
 8. **Slepé čtení každé věty, ne jen obrazu** (2026-12-11, owner: „hvízdání v rukou je samozřejmě totální nesmysl. Jak to, že si to po sobě nekontroluješ?“). Platí pro všechny čtyři věty čtení, Zrcadlo i
    Lucernu, pro texty labu i převzaté od Gemini nebo GPT, a pro každou ukázku, která jde ownerovi. Čte nový podagent bez souborů, který neví, kdo text psal ani co se změnilo. Dvě zkoušky:
    **kamera** (děj): co natočí kamera a mikrofon · je něco tam, kde být nemůže (zvuk v rukou) · dá se na otázku odpovědět z té scény;
-   **protipříklad** (věta o lidech): platí to i pro toho, kdo pečuje o umírajícího nebo přišel o práci · koho to uhodí · není to skrytá rada.
+   **protipříklad** (věta o lidech): platí to i pro toho, kdo pečuje o umírajícího nebo přišel o práci · koho to uhodí · není to skrytá rada;
+   **druhé čtení** (2026-12-13, owner k *„…kdy ruce nedrží nic. Co je v ní slyšet?“*: *„co má jít slyšet v rukách? pořád ten stejný problém“*): ke každému zájmenu, na co ukazuje, a jestli se při rychlém čtení
+   nevztáhne k bližšímu slovu (čtenář četl „ní“ jako chvíli, owner jako ruce — platí, jak to přečte owner) · nemíchá věta dva smysly (ruce a sluch) · **říká něco?** Opatrná věta, která nikoho nezraní, ale nic neřekne, je taky vada (Gemini ke Zrcadlu *„něco někdo zachytí včas“*).
+   Když vada čtenáři proklouzne, rozšíří se pokyn o to, na co se nezeptal: věta s rukama prošla, protože druhé čtení v pokynu nebylo.
    Po každé změně slova znovu — proto autor nekontroluje sám sebe: hledá, co změnil, ne co věta říká. Čtenáři se v drobnostech rozcházejí; rozhoduje nesmysl, nepravda a zranění, ne styl.
    Věty děje v appce hlídá stroj (`scripts/verify_obrazy_navrh.js`, záznam s otiskem znění v `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json`).
 

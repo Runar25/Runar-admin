@@ -1,6 +1,6 @@
 # Gemini: sféry runového výkladu, od denní runy po Lucernu 2 (doslova)
 
-**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
+**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11); výměny 32–35 z https://share.gemini.google/Nv7NjvCeFBZi (2026-12-13 14:26) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
 **Jak číst:** owner 2026-12-10: *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*. Dřívější výměny proto přebíjí pozdější. Vynechané jsou jen čipy s odkazy na soubory (jména souborů a „+ 1“); tabulky jsou text stránky, slova se neměnila.
 
 ---
@@ -1636,3 +1636,121 @@ U Akce je v poli posun napsáno: „ruka sáhne po konvici“ (nebo „ruce prac
 U Stavu je v poli posun napsáno: „pod ledem se ukáže tmavý proud“ (nebo „chlad začne pronikat podrážkou“).
 U Myšlenky je v poli posun napsáno: „hrnek dál drží horký čaj, ale oko se vrací k prasklině“.
 Výsledek: Jeden jediný prompt pro všechny typy obrazů. Rozdíl mezi akcí, stavem a myšlenkou řešíš ty při psaní krátkého pole posun v knihovně, ne model při generování. Pro sol 6 bez přemýšlení je to nejstabilnější cesta.
+
+---
+
+## Výměna 32
+
+### Owner
+
+vidim ta chyby. identifikuj a celkove me dej svuj pohled na to co claude vymysle.
+
+*(nad tím owner vložil celou zprávu CODE-read; její obsah je v [retezec-gemini.md](../retezec-gemini.md))*
+
+### Gemini
+
+Claude udělal kus poctivé práce v tom, jak to srovnal s kódem a výzkumem, ale v samotných textech a v pojetí Lucerny 2 udělal čtyři jasné chyby, které jdou proti vašim vlastním pravidlům v kostra-v4.md.
+1. Chyby, které Claude udělal
+Lucerna 2 (body 3 a 11) — Productivity hack místo mindfulness
+Jeho varianta: „Která odložená věc dnes bere nejvíc klidu? Často ztichne, už když dostane svůj čas, ne až když je hotová.“
+Proč je to špatně:
+Porušuje stavbu: Dal vysvětlující větu až za otázku, čímž otázku zabil a udělal z ní úvod k radě.
+Není to mindfulness, ale time-management: Vzal psychologickou studii o plánování a vyrobil z ní skrytou radu typu „naplánuj si to a budeš mít klid“. To je přesně ta „poradna“, které se vyhýbáš (4J3).
+Chce člověka „utišit“ (bod 2): Utišovat uživatele na konci je krok k útěše (4J5)
+. Pevný konec v Rúnaru neznamená „uklidnit radou“, ale „nechat stát s odstupem“.
+Denní runa (bod 4) — Prázdná otázka místo háčku
+Jeho varianta: „Co si ještě říká o pozornost a co už přestalo?“
+Proč je to špatně: Je to přesně ten typ čisté otázky, který zní ráno jako test, a navíc je tak obecná, že si u ní nikdo neřekne „to jsem přesně já“.
+Lucerna 1 (bod 10) — Nepravda + stejná chyba, kterou vytkl mně
+Jeho varianta: „V práci se odložená věc pozná podle toho, že se k ní hlava vrací, i když ruce dělají něco jiného. Co opravdu skončilo, se už nevrací.“
+Proč je to špatně:
+Fakticky to nesedí: Lidé se v hlavě běžně vrací i k věcem, které dávno skončily (chyba na poradě, starý projekt). Tohle tvrzení v reálném životě neplatí.
+Opisuje konvici: V bodě 17 mi právem vytkl, že jsem Zrcadlo napsal na konvici místo na celou sféru – a o 7 řádků výš v Lucerně 1 udělal přesně totéž (ruce dělají něco jiného, hlava se vrací).
+Skrytý problém, který odhalil bod 22 (Špatně zařazené obrazy)
+Claude přiznává, že ani moje, ani jeho Zrcadlo pro Keeping the Flame nesedí na všechny obrazy v té sféře (konvice vs. oheň na pláži vs. předané světlo).
+Kde je skutečná chyba: Ne v Zrcadle, ale v tom, že pod jednou sférou jsou namíchané dvě různé mechaniky (odložená věc / otevřený cyklus u konvice vs. péče o živou věc u ohně). Pokud jedno Zrcadlo nesedí na všechny obrazy sféry, ty obrazy nepatří do stejné sféry.
+2. Kde má Claude pravdu (co bych od něj vzal)
+Nálada jen zjemňuje, nikdy nepřitvrzuje (bod 19): Správný postřeh – moje poznámka o „ostřejším pohledu pro klidné“ byla chyba.
+Každá konečná vrstva musí stát sama o sobě (bod 2): Protože Rune Seeker končí u ✦ a Standard u Lucerny 1, žádná z těchto vrstev nesmí člověka nechat viset v rozbitém stavu (jen to nesmí řešit „utišující radou“, ale věcným rámem).
+Předem napsaná Lucerna (Otázka 3): Pro začátek je to nejbezpečnější cesta – udržíš tón a máš jistotu, že model nikoho nezraní.
+Oprava 2. věty v appce (Otázka 1): Pokud 8 z 11 čtení Kenazu mluví přímo o čtenáři, opravit pokyn v appce dává naprostý smysl.
+Celkový pohled
+Claude výborně hlídá technickou konzistenci, kód, hrany tarifů a data (body 12–16, 23–30). Jakmile ale začne sám psát texty a psychologii (body 3, 4, 10, 11), má tendenci sklouzávat k „hodnému poradci“, který chce uživatele na konci uklidnit praktickým tipem ze studie. Jeho technické a systémové poznámky ber, ale jeho návrhy znění textů (hlavně Lucernu 2) bych nebral.
+
+---
+
+## Výměna 33
+
+### Owner
+
+6. hvizdani v rukou je samozrejme totalni nesmysl. muzes vysvetlit proc ti to neprijde divne? jak to udelat lepe?
+
+### Gemini
+
+Je to nesmysl a moje chyba. Vzniklo to mechanickou náhradou 2. osoby: na tvém screenshotu stálo „When you stay with the work, how much of the whistle stays with you?“
+. Když jsem to přepisoval do 3. osoby bez „ty“, slepě jsem vyměnil „you“ za „ruce“ – a vyrobil fyzikální nesmysl (zvuk nemůže zůstat v rukou). Claude tu moji větu převzal a já ji při kritice jeho textu přehlédl, protože jsem hlídal jen jeho nové změny.
+Jak to udělat fyzikálně správně (věta 4 v obraze)
+Zvuk je v prostoru nebo v uších, zatímco v rukou je tah, rytmus nebo spěch. Věta 4 musí spojit to, co k sobě reálně patří:
+Přes rytmus pohybu: „Když ruce zůstanou u práce, kolik klidu zůstane v dalším tahu?“
+Přes prostor (zvuk vs. ticho): „Když ruce zůstanou u práce, co vlastně plní místnost víc – pohyb na stole, nebo pískání z plotny?“
+Přes samotnou práci: „Když se práce dokončí za pískání konvice, co z toho spěchu v ní zůstane vidět?“
+Fyzika teď sedí u všech tří variant – žádný zvuk v rukou, pořád zůstáváme uvnitř obrazu a nikoho neoslovujeme.
+
+---
+
+## Výměna 34
+
+### Owner
+
+jsou nejake dalsi nesmysly a chyby nekde jinde?
+
+### Gemini
+
+Ano, při podrobném průchodu zůstaly další konkrétní nesmysly a rozpory v textech i v zadání:
+1. Fyzikální a jazykové nesmysly v textech
+„Konvice sjede z plotny“ (Claude, bod 7): Zní to, jako by konvice sama uklouzla a spadla, ne že ji někdo odstavil. Navíc „nit práce“ je abstraktní klišé, které v konkrétním fyzickém obraze nemá co dělat (lepší je konkrétní nedopsaná věta, rozdělaný kus dřeva apod.).
+„Hvízdání si najde cestu do každého pohybu“ (původní Kenaz i Claude, bod 6): Stejný problém jako u věty 4 – zvuk nevstupuje do pohybu, do pohybu vstupuje spěch nebo trhnutí.
+„Jedna ruka zůstala studená“ (moje oprava Gebo): Matoucí formulace – čtenář neví, jestli jde o jednu ruku z páru, nebo o jednoho ze dvou poutníků. Správně má být „jeden z nich šel dál se studenýma rukama“.
+2. Logické rozpory v systému
+Sféra Keeping the Flame je rozdělená na dvě neslučitelné věci: Konvice řeší odloženou věc / rozdělenou pozornost, zatímco oheň na pláži řeší péči o něco živého. Proto na ně nesedí jedno společné Zrcadlo (bod 22). Dokud pod jednou sférou budou dva různé principy, Zrcadlo se k nim nikdy netrefí.
+Slepá ulička „čtení bez sféry“ (bod 23): V kostra-v4.md má uživatel možnost nevybrat žádnou sféru, jenže Zrcadlo i Lucerna jsou navázané na sféru
+. Platící uživatel (Standard/Premium), který sféru přeskočí, by tak přišel o funkce, za které si platí. Pokud sféru nevybere sám, musí ji na pozadí tiše vybrat Rúnar.
+Věta 2 v kostra-v4.md (oddíl 5) pořád koliduje se Zrcadlem: V kostře stále stojí, že věta 2 překládá obraz na lidský princip
+, i když tuto roli už převzalo Zrcadlo. Dokud se tenhle řádek v kostře i v promptu appky nepřepíše na „pojmenuje runu uvnitř děje obrazu“, bude model dál lézt Zrcadlu do zelí.
+
+---
+
+## Výměna 35
+
+### Owner
+
+co si o tom navrhu myslis?
+
+moje oprava.
+
+Mezi jednou věcí a druhou bývá krátká chvíle, kdy ruce nedrží nic. Co je v ní slyšet? co ma jit slyset v ruckach? porad ten stejnej problem. nechaputo. ruka nemluvi.
+
+*(nad tím owner vložil celou zprávu CODE-read; její obsah je v [retezec-gemini.md](../retezec-gemini.md))*
+
+### Gemini
+
+1. K tvé opravě (Lucerna 2 — bod 14)
+Gramaticky to Claude myslel jako „v ní = v té chvíli“ (ne v rukou), ale máš pravdu, že je to napsané špatně. Když tě to při čtení zarazí a v hlavě se ti spojí „ruce“ a „slyšet“, věta selhala. Navíc do Lucerny 2 vůbec nepatří fyzické rekvizity (ruce), ty patří jen do Čtení.
+Čistá oprava bez rukou:
+„Mezi jednou věcí a druhou bývá krátká mezera, kdy se nic nemusí. Co se v tom tichu ozve jako první?“
+2. Co se Claudovi opravdu povedlo (vety-zkouska.json)
+Ten nápad se slepým čtením na kameru je zatím nejlepší věc, kterou pro kvalitu textů zavedl. Těch 10 opravených vět v vety-zkouska.json je o třídu výš než původní verze – zmizely abstrakce a zůstala čistá fyzika:
+Konvice: „The pen moves faster, and the letters begin to lean.“ a „The chair is pushed back, the whistle dies, and half a sentence stays on the page.“ — přesně vidíš záběr kamery.
+Písek / bota / lžíce: „The stride gets shorter, and that foot comes down flat and careful.“ / „The knife turns at the knot, and a curved shaving drops to the floor.“ — nulové poučování, čistý děj.
+Oheň: „They look at the driftwood at the edge of the light, and nobody gets up.“ — chování místo hádání pohnutek.
+Stejně dobře dopadlo i Gebo (bod 15) a Lucerna 1, práce (bod 13) („V práci bývá tichá péče vidět, až když ji jednou nikdo neudělá.“ — krátké, pravdivé, bez výčitky).
+3. Kde to Claude přestřelil (body 12, 17 a 18)
+Test „platí to i pro člověka, který pečuje o umírajícího?“ je výborný filtr proti výčitkám a obviňování. Jakmile ho ale použiješ jako matematický filtr na aforismy (Denní runa / Myšlenka), zabiješ veškerou sílu textu:
+Body 17 a 18: Aforismus není zákon fyziky, který musí platit ve 100 % extrémních situací. Když vyhodíš „Velkorysost přestává být darem…“ kvůli hospicové péči a „Co počká na později, stejně zabírá místo ve dni“ kvůli tomu, že někdo věc odložil s klidem, dostaneš místo silných vět vyprázdněnou vatu.
+Důkaz je přímo v jeho Zrcadle (bod 12): „Něco někdo zachytí včas a ani o tom nemluví. Jiné věci ještě čekají.“ — Tohle sice nikoho nezraní, ale vůbec nic to neříká. Je to tak opatrné, až je to prázdné.
+4. Krátké odpovědi na jeho 5 otázek
+Nasadit 10 vět + opravu 2. věty: Ano. Nové znění v vety-zkouska.json je výrazně lepší a čistě fyzické.
+Změnit 1. větu u konvice na popsanou stránku: Ano. Konkrétní stránka na stole dává jasný obraz a navazuje na pero i půlku věty.
+Předané světlo jako vlastní sféra: Ano. Vyčistí to Keeping the Flame, aby na ni sedělo jedno Zrcadlo.
+Výběr sféry Rúnarem, když ji uživatel přeskočí: Ano. Jinak platící uživatel přijde o Zrcadlo a Lucernu.
+Věty 17 a 18: Nechat (případně u 18 jen jemně změkčit na „často zabírá místo ve dni“). Nevyhazovat silné věty jen proto, že existuje extrémní výjimka – na extrémy máš kontrolu tónu proti výčitkám, ne cenzuru každého aforismu.

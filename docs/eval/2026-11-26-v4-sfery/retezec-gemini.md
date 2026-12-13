@@ -2,7 +2,7 @@
 
 **Vlastní jen:** celý řetěz vrstev tak, jak ho owner s Gemini dotáhl 9.–10. 12., co v něm řekl owner, chyby, které v něm lab našel, návrh oprav a ukázku na Gebo. Platný stav jednou větou je v [kostra-v4.md](kostra-v4.md) oddíl 2.
 Owner 2026-12-10: *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe … budou tam asi i chyby, tak pokud je najdeš, navrhni řešení a pak se sám sebe zeptej, jestli to nejde ještě lépe“*.
-Zdroje doslova: [Sféry runového výkladu](konzultace/zdroj-gemini-sfery-vykladu-2026-12-10.md) (S0–S31) · [Psychologie runového zrcadlení](konzultace/zdroj-gemini-psychologie-zrcadleni-2026-12-09.md) (P0–P12).
+Zdroje doslova: [Sféry runového výkladu](konzultace/zdroj-gemini-sfery-vykladu-2026-12-10.md) (S0–S35) · [Psychologie runového zrcadlení](konzultace/zdroj-gemini-psychologie-zrcadleni-2026-12-09.md) (P0–P12).
 
 ## 1. Řetěz, jak platí
 | vrstva | co dělá | co v ní nesmí být | owner |
@@ -93,7 +93,7 @@ Jména run v appce: Perth, Othila, Berkana, Blank. Každá runa se napřed porov
 3. Měnit **tvar věty a kameru**, podstatu nechat.
 4. Po návrhu ho zkusit rozbít. Gemini to dělá pokaždé, jen kontroluje slova, a ne myšlenky.
 
-## 7. Všechny návrhy Gemini z výměn S0–S31 a co s nimi
+## 7. Všechny návrhy Gemini z výměn S0–S35 a co s nimi
 | výměna | návrh | co s ním | proč |
 |---|---|---|---|
 | 0 | sféra jako mechanismus se světlem a stínem, ne téma | **bereme** | sedí s H12 |
@@ -128,6 +128,10 @@ Jména run v appce: Perth, Othila, Berkana, Blank. Každá runa se napřed porov
 | 29 | vzorce jen v pozadí; dvě větve místo „buď, anebo“; Zrcadlo nahrazuje ✦ | **bereme** | owner S30 *„souhlasím, použijeme“* |
 | 30 | jádro, spárované větve a smyslová čočka | větve **máme v kódu**, čočku **ne** | oddíl 9 a 11 bod 7 |
 | 31 | tři druhy obrazů, čtyři zkoušky, nakonec jedno pole „posun“ | **bereme** | oddíl 13 |
+| 32 | posudek práce labu z 2026-12-11 | **ano** u Lucerny 2, Lucerny 1 a runy dne; **ne** u konvice a ohně jako dvou principů | oddíl 14 |
+| 33 | tři nové čtvrté věty ke konvici | **ne** | dvě jsou nesmysl stejného druhu (oddíl 14) |
+| 34 | další nesmysly v textech labu i Gemini | **ano** | oddíl 14 |
+| 35 | Lucerna 2 bez rukou; Zrcadlo labu je prázdné; aforismy nesoudit podle výjimek | Lucernu **jinak**, Zrcadlo **ano**, aforismy **napůl** | oddíl 15 |
 
 ## 8. Co owner rozhodl 2026-12-11
 1. Tarify: Rune Seeker čtení a ✦ · Standard čtení, Zrcadlo a Lucerna 1 · Premium navíc Lucerna 2. **Ano.**
@@ -239,3 +243,13 @@ Owner: *„hvízdání v rukou je samozřejmě totální nesmysl. Jak to, že si
 **Slabé zůstává:** popis sféry a Zrcadlo mají stejnou stavbu (některé, jiné) a mlčení je v řetězu třikrát; Zrcadlo sedí na poleno, na konvici a oheň jen druhou větou. Anglická znění Zrcadla a Lucerny slepě čtená nebyla.
 První věta konvice je jiná než schválený obraz v appce (*„the unfinished work will not let go“*): dva čtenáři nevěděli, o jakou práci jde, a Gemini navrhl totéž.
 **Lucerna 2 a břemeno:** otázka se neptá na to, co tíží; vrátí člověka na chvíli do místa, kde je. Odpověď na oddíl 10 bod 4 lépe než směr za otázkou, ten lab stahuje.
+
+## 15. „Co je v ní slyšet?“ — tentýž nesmysl podruhé (2026-12-13)
+Owner: *„co má jít slyšet v rukách? pořád ten stejný problém. nechápu to. ruka nemluví“*.
+1. **Proč prošla:** lab myslel „slyšet v té chvíli“, ale zájmeno stojí hned za rukama a čte se „v rukou“; věta navíc míchá hmat a sluch. Čtenář ji pustil, protože se pokyn neptal na **druhé čtení**. Doplněno: [docs/postup-obraz.md](../../postup-obraz.md) oddíl 3 bod 8.
+2. **Lucerna 2, nové znění** (prošla čtenářem s novým pokynem): *„Mezi dvěma činnostmi bývá krátká chvíle, kdy člověk nic nedělá. Co je v té chvíli kolem slyšet?“* Ptá se na to, co je teď, ne na to, co člověk nestihl.
+   Neprošly: *„…Co se v té chvíli připomene jako první?“* (vede k nedodělkům) a návrh Gemini *„…krátká mezera, kdy se nic nemusí. Co se v tom tichu ozve jako první?“* (mezera, čas a ticho naráz; *„nic se nemusí“* neplatí pro pečujícího).
+3. **Zrcadlo Keeping the Flame je otevřené.** Gemini má pravdu, že *„Něco někdo zachytí včas…“* nic neříká. Náhrady neprošly: *„Kdo se stará o tiché věci, bývá vidět nejmíň“* jeden čtenář pustil, druhý ne (potvrzuje pocit „nikdo mě nevidí“).
+4. **Lucerna 1, práce:** *„V práci i při tvoření je tichá péče ta, kterou nikdo nemá na seznamu, a přesto ji někdo dělá.“* prošla.
+5. **Aforismy:** Gemini má pravdu, že aforismus nemusí platit ve všech výjimkách. Shazuje se jen to, co **zraní nebo obviní** (*„Velkorysost přestává být darem…“* pečujícímu bere smysl), ne co má výjimku (✦ *„Co počká na později, často stejně zabírá místo ve dni“* prošla).
+6. **Hranice metody:** čtenáři se rozcházejí a ten, kdo dostane pokyn „hledej druhé čtení“, najde i čtení, které nikdo neudělá. Rozhoduje nesmysl, nepravda a zranění; pochybné případy rozhodne owner.
