@@ -230,3 +230,34 @@ Celé znění Gemini doslova: [konzultace/zdroj-gemini-kritika-stavby-kostry-202
 3. Pilot karty ✦ se stavem a rozcestník Kruh + Jádro.
 4. Měření proti dnešní kostře.
 5. Hlídání stavu `V POHYBU` zapnout s první kartou. Je levné a bez něj se opakuje dnešek.
+
+## 11. Druhá odpověď Gemini (na verzi 2) — verze 3
+
+Doslova je ve stejném zdroji, oddíl „Druhá odpověď“. Owner ji vložil bez vlastních slov. Ano, která v ní stojí, jsou **Gemini, ne ownerova**.
+
+**Beru, s úpravou:**
+1. **Nový pojem bez karty.**
+   - Gemini má pravdu: kontrola by nutila zakládat kartu dřív, než se ví, jestli pojem přežije.
+   - Místo nového souboru „na stole“ to bude **oddíl „Na stole“ v rozcestníku**, nanejvýš 10 řádků: co se řeší a v kterém labu. Jedno místo, kam se dívá každý, a žádný další soubor.
+   - Lab, který nepatří k žádné kartě, musí mít řádek tam.
+2. **Blok z kódu přímo v kartě, čitelný bez skriptu.**
+   - Pre-commit podobný balík už dělá: `prompt_skladani.mjs` přegeneruje z indexu a přidá do téhož commitu.
+   - Karta tedy dostane blok mezi značkami a pre-commit ho přepíše, když commit mění kód, na který karta odkazuje.
+   - Tím odpadá i moje „živé hodnoty jen v `uz_vime`“.
+   - **Hranice:** blok umí jen hodnoty, které jdou z kódu vyčíst (tarify, počty, přepínače). Jak se věc chová, do bloku nepatří; to zůstává napsané slovy v kartě.
+3. **`git log` jako čidlo, ne jako stav.**
+   - Ze `git log` se pozná, který lab se za posledních 14 dní hýbal. Na tom stojí obě kontroly z oddílu 10:
+     - lab se hýbe a jeho karta není `V POHYBU` (ani řádek „Na stole“) → připomínka;
+     - karta je `V POHYBU`, ale lab je 14 dní tichý → „visí“.
+   - Stav ale dál nastavuje session, protože stroj nepozná, kdy je práce hotová. To Gemini přiznává taky.
+
+**Verze 3, celé dohromady:**
+- **Rozcestník:** Kruh, Jádro, Na stole, tabulka karet se stavem.
+- **Karty pojmů:** stav, co to je, blok z kódu, co platí ve V4, hluchá místa, původ na konci.
+- **Laby** jsou pracovní a neplatné. Patří ke kartě, nebo mají řádek „Na stole“.
+- **Stroj hlídá:**
+  - lab, který se hýbe, je vidět na kartě nebo na stole;
+  - karta je `STABILNÍ` jen s ownerovými slovy v historii;
+  - blok z kódu se přepisuje sám;
+  - kontrola mapy běží přes celé `docs/`.
+- **Pilot:** rozcestník a karta ✦, vedle dnešní kostry. Měření čerstvým agentem podle `docs/postup-agenti.md` (pevný pokyn, otázky se známou správnou odpovědí z kódu a kostry, výsledek kolik z kolika a kolik souborů agent přečetl).
