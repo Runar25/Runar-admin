@@ -371,3 +371,36 @@ Změny proti Gemini: Rozcestí „společná cena“ → „co zůstane, ať ved
 2. Je generované Zrcadlo jen pro výklady, nebo i pro jednu runu (kostra má Zrcadlo psané dopředu)?
 3. Koloběh místo Kruh?
 4. Spustit zkoušku 1?
+
+## 12. Ownerovy odpovědi k oddílu 11 a co z nich plyne (2026-12-13) — čeká na ownera
+
+**Opravy mých chyb:**
+- Ukázku Lucerny 1 u Kenazu („odložená věc … hlava se vrací“) jsem ownerovi poslal z oddílu, který lab 2026-12-11 vyřadil (⛔, [retezec-gemini.md](../2026-11-26-v4-sfery/retezec-gemini.md) oddíl 12 → 14). Platná je *„V práci bývá tichá péče vidět, až když ji jednou nikdo neudělá.“* Nástroj teď ⛔ ukazuje (DECISIONS 2026-12-13 (1)).
+- „THIS READING IS FOR“ je v v2 čas (Right now · Decision ahead · Understanding the past, `INTENTIONS` ve `v2/runar-runes.js`), ne „pro koho“. Řady před čtením jsem popsal z v2 a pletl je do návrhu V4. Ve V4 má single: emoce (volitelná) → tah → sféra (kostra, řádek single). Pro výklady vstup ve V4 navržený není.
+- Strom do návrhů výkladů nepatří (owner bod 12). Podnět je v BACKLOGu pro CODE-tree.
+
+**Víc výkladů jedné věty (owner bod 5):** kánon to už říká. Zrcadlo nechá prázdné místo a ukáže obě strany; člověk se v tom najde sám (kostra H128). Lucerna 1 řekne, podle čeho se pozná, na které straně věc je, a nepředpokládá potíž. Runa dne u Wunja: *„více variant, jak ji chápat … core Rúnara“*. Různá čtení se střídají napříč čteními (H69, 4J10). Obě ukázky (Kenaz i Gebo) přesto vybírají jednu stranu. Návrh: **zkouška dvou čtení**. Slepý čtenář dostane jen větu a napíše dvě různá pravdivá čtení, v jednom je to dobrá zpráva, ve druhém těžká. Když vyjde jen jedno, věta rozhodla za člověka a přepíše se. Návrh věty (lab, model ji nepsal, slepě nečtená): *„V práci se pozornost k odložené věci vrací sama. Někdy proto, že ještě zraje, jindy proto, že se do ní nechce. Rozdíl pozná jen ten, kdo ji odložil.“*
+
+**Proti čemu texty porovnávat (owner bod 10):**
+1. Pravidla kostry V4 jako brána: co je poruší, nepostupuje.
+2. Účel: slepý čtenář napíše, co si odnáší (do 12 slov). U stejných run musí různé druhy výkladu dát různé odnosy. U Zrcadla a Lucerny se k tomu dělá zkouška dvou čtení.
+3. Vybírá owner. Vítězné texty jdou do kostry jako příklady.
+
+Jako šablonu jeden vzorový text nebrat: Gemini z jediné šablony udělal čtyři runy dne stejného tvaru (retezec oddíl 3 bod 4).
+
+**Kruh (owner bod 9):** jméno „Koloběh“ (Kruh je v kostře celý řetěz, Rytmus je u Raidho sféra). Místa, která nepředpokládají problém (opakování může být dobré: zvyk, rituál):
+- nahoře: jak se to ukazuje
+- vpravo: co to rozbíhá
+- dole: co to nese
+- vlevo: co to dává
+- střed: kde je v tom místo pro volbu
+
+**Oblast před výběrem druhu (owner bod 14):** jedna uložená hodnota „na co se dívám“. Dá se nastavit před tahem (volitelně), nebo v Lucerně 1; podruhé se neptá.
+- Pro: Rune Seeker Lucernu 1 nemá, takže oblast před tahem je jeho jediná cesta. Owner 2026-12-11: otázka *„musí být vždy přítomna ve čtení“*.
+- Slabiny:
+  - V v2 mělo oblast jen 7 z 36 Kompasů.
+  - Čtení s oblastí může sklouznout k obecné řeči o práci.
+- Silnější vstup je vlastní otázka. Měřeno 2026-08-16: volný text ukotví čtení +8,8 b., volba z nabídky +2,7 b. (`v2/runar-reader.html`). Dnes ji má jen admin.
+- Zkouška: Most na stejných runách s oblastí a bez ní.
+
+**Tarify (owner bod 7):** Rune Seeker = účet na kredit k vyzkoušení. Dostane ✦ a ochutnávku toho, co by měl po upgradu. Standard dostane Zrcadlo, Premium Lucerny. Rozpor s kostrou H126 (Lucerna 1 od Standardu) je otázka pro ownera.
