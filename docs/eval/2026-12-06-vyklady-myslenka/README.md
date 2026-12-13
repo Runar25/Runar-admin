@@ -263,7 +263,7 @@ Rozhovor: https://share.gemini.google/NIvyoRTbbAFL (tři výměny). Čtení, o k
 
 **Slabiny návrhu:** jeden ruční text, ne model; bez vybrané oblasti bude text dál obecný, proto by oblast u Kompasu měla být potřeba.
 
-## 10. Druhý rozhovor s Gemini: Kompas ze sfér, Zrcadlo a Lucerna ve výkladech, víc druhů pětirunového výkladu (2026-12-12) — rozbor, čeká na ownera
+## 10. Druhý rozhovor s Gemini: Kompas ze sfér, Zrcadlo a Lucerna ve výkladech, víc druhů pětirunového výkladu (2026-12-12) — rozbor; odpovědi ownera v oddílu 11
 **Zadání ownera:** *„něco úplně nesedí, ale hodně z toho dává víc než smysl … všechna data sám pořádně prověř … jde to udělat ještě lépe? položil jsem několik otázek, na které taky hledej odpověď“*.
 Rozhovor: https://share.gemini.google/bbnDu4iAjWWw (navazuje na oddíl 9; ownerův obrázek z tarotové knížky *Your existing relationship* lab nevidí).
 
@@ -302,3 +302,72 @@ Jména míst nesmějí tvrdit nic o člověku (Gemini „co odmítáš vidět“
 **Zrcadlo a Lucerna ve výkladech:** Kompas podle významu už mluví o lidech, ne v obraze. Zrcadlo by tedy řeklo podruhé totéž (kostra H101: žádná vrstva neopakuje předchozí). Návrh: výklad = čtení → Lucerna 1 (jeviště, pokud ho člověk nevybral před tahem, jinak podle čeho se to pozná) → Lucerna 2 (odstup a otázka). Pět run dá kombinací víc, než se dá napsat dopředu, takže obě Lucerny ve výkladu píše model.
 
 **Jde to ještě lépe:** volba „s čím přicházíš“ by mohla měnit i tvar na obrazovce (Rozcestí jako dvě větve). Je to ale nová kresba i místo ve stromě; napřed stačí jména míst. Nejlevnější zkouška: týchž pět run, tři volby, texty píšou podagenti (bez API), owner je přečte vedle sebe.
+
+## 11. Třetí rozhovor s Gemini: druhy výkladu podle toho, s čím člověk přichází, jeviště až v Lucerně 1 (2026-12-13) — rozbor, čeká na ownera
+
+Rozhovor: https://share.gemini.google/7c3nyJM2usGU. Je to pokračování téhož vlákna a nové jsou výměny od chvíle, kdy owner vložil závěr oddílu 10.
+Ownerova slova jsou tu oddělená od Gemini. Pasáž Gemini „co odpovědět Claudovi“ není ownerova odpověď.
+
+**Co owner řekl (doslova):**
+- sféry: *„sfery nejsou dodelane ale to asi neznamena ze se ptes … najdi reseni“*
+- Zrcadlo ve výkladech: *„claude ma mozna pravdu ze to nepotrebuje, ale az tak jisty si tim nejsem. je potreba to napred vyzkouset“*; *„myslenka je to co prichzi pred zrcadlem pro rune seeker a zrcadlo delsi vyklad toho“*
+- druhy: *„nechat uzivatele vybrat sread podle toho co je mu nejbliz … konkretni jako jak je to v praci muze vyt az to jeviste v lucerne1“*
+- popisy: *„stojim na rozcesti staci. neni potreba rikat ze vaham“*
+- jeviště: *„kazdy sread by mel … v jevisti pasovat na jakoukoliv otazku“*; *„to ukaze az tesovani … vice verzi na otestovani“*
+- námitky Gemini: riziko škatulkování a složitost kresby jsou *„pseudo problem“*
+
+**Otázky z oddílu 10 jsou tím zodpovězené:**
+1. Ano, ale jako druhy výkladu s vlastním rozložením, ne jen jiné názvy míst.
+2. Ano, zkoušet.
+3. Zrcadlo se nevyškrtne, napřed se vyzkouší.
+4. Oblast se před výkladem nevybírá, jeviště přijde až v Lucerně 1. Tím odpadá i zdvojení s „Crossroads & Decisions“.
+
+**Kde jsem se v oddílu 10 mýlil:**
+- Že Zrcadlo by řeklo totéž, jsem tvrdil bez zkoušky (§24). Rozhodne zkouška.
+- Nehotové sféry jsou stav, ne důvod. Střed bere dvě strany runy z `KRIZ_VYZNAM`, které má všech 25 run. Kde runa sféru má (Kenaz), zkusí se střed se sférou i bez ní (obrácená páka), a to až po zkoušce druhů.
+- Že stačí jedno rozložení: druh výkladu má mít svou tvář. Ověřeno ale na tabulce Gemini: Most, Tvoření i Kruh jsou dál kříž (střed a čtyři místa kolem) a liší se pořadím čtení a významem míst. Jiný tvar má jen Rozcestí (V). Na obrazovce to znamená jen jiné souřadnice u Rozcestí.
+
+**Kde se plete Gemini (ověřeno proti datům a kódu):**
+1. **Ukázky Lucerny 1 si vymyslel**, sám píše, že texty nemá. Všechny čtyři navíc předpokládají potíž: *„nedotažená místa, která nikdo nechce převzít“*, *„cenu, kterou zatím nikdo nechce zaplatit“*, *„signál přijde až ve chvíli vyčerpání“*. Kostra říká, že Lucerna potíž *„nepředpokládá“*, a lab tuhle vadu u Gemini našel už 2026-12-10 ([retezec-gemini.md](../2026-11-26-v4-sfery/retezec-gemini.md) oddíl 3 bod 2, „Lucerna 1 potichu obviňuje“). Hotové texty Lucerny 1 jsou tamtéž (Gebo · vztahy, Kenaz · práce).
+2. **Pravidlo „výklad nesmí říct partner, práce, peníze, tělo, mluví jen o dvou stranách, spojení, váze, tahu a tření“** vrací výklad k mechanice sil. Owner takový výklad odmítl: *„dlouhý a nic nerekne“*. Výklad má dál říkat, co runy na svých místech znamenají pro lidi (oddíl 8). Nejmenuje jen oblast člověka.
+3. **✦ proti Zrcadlu není volba mezi verzemi, ale tarif** (kostra H126: Rune Seeker ✦, od Standardu Zrcadlo). Zkouška se tedy ptá, jestli Zrcadlo po výkladu přidá něco, co ve výkladu není. Měří se zkouškou jedné myšlenky: co nového říká každá vrstva, nejvýš šesti slovy (retezec-gemini.md oddíl 3 bod 1).
+4. **Tradice bez zdroje:** *„jeden z nejstarších 5-prvkových spreadů v tarotu i runové tradici“*, *„Raidho-Eihwaz dynamika“*, čtyři živly. Živly nejsou severské. Druhy jsou náš návrh, ne tradice, a do lore ani do textu pro člověka nepatří (§23).
+5. **Kruh:** *„Co to chrání“* a *„skrytý zisk“* tvrdí o člověku skrytý motiv. To je diagnóza (4J2, H129: poradna z toho nebude). Jméno „Kruh“ navíc v kostře už nese celý řetěz od runy dne po Lucernu.
+6. **Zahlcení volbami** Gemini nejdřív správně viděl a pak ho odbyl. Před každým čtením dnes stojí tři volitelné řady (`v2/runar-reader.html`): Area of life (8), What are you seeking (5) a This reading is for. Druh výkladu by byl čtvrtá.
+
+**Co rozhovor nevidí, fakta z kódu:**
+- **Strom** bere jméno výkladu (`v2/runar-tree.js`, `spread: name`) a u výkladů oblast `aol` pro umístění větve. Samostatný nový výklad je práce pro strom. Když se oblast vybírá až po čtení, strom ji dostane, jen pokud se volba jeviště v Lucerně 1 uloží do `aol`.
+- **Appka má 8 oblastí** (`AREAS`), V4 pět jevišť (DECISIONS 2026-12-08 (4)). Zatím to není sjednocené.
+
+**Návrh:**
+1. **Druhy jako varianty Kříže**, tedy data v `RP_KRIZ` (jména míst, pořadí čtení, kterou stranu `KRIZ_VYZNAM` místo bere) a jedna cesta kódu (§18). Stejná cena, stejná větev ve stromě, pět stejných míst; Rozcestí má jen jiné souřadnice.
+2. **Před tahem** stojí řada druhů místo řady Area of life. Kompas je předvybraný, takže kdo nevolí, nemusí nic klikat. U každého druhu je jedna neutrální věta a malý nákres pěti míst s čísly.
+3. **Po výkladu** přijde ✦ nebo Zrcadlo podle tarifu, pak Lucerna 1 (jeviště, které se uloží do `aol`) a Lucerna 2.
+4. **Jména míst** musí být v pořádku i doslova ve výstupu (RUNAR_DESIGN „Slova“ bod 3), nic netvrdí o člověku a nepředpokládají potíž:
+
+| druh | věta pro člověka | tvar | střed | nahoře | dole | vlevo | vpravo | pořadí čtení |
+|---|---|---|---|---|---|---|---|---|
+| Kompas | kde věc stojí a kam se hýbe | kříž | jádro věci | co pomáhá | co stojí v cestě | co sem vedlo | kam to míří | za → střed → před, opora proti překážce (jako dnes) |
+| Most | co je mezi dvěma | kříž | co je spojuje | co to unese | kde to drhne | jedna strana | druhá strana | strany → most → unese / drhne |
+| Rozcestí | dvě cesty | V | měřítko | co zůstane, ať vede kterákoli | výchozí bod | první cesta | druhá cesta | výchozí bod → měřítko → cesty → nahoře |
+| Tvoření | jak něco vzniká | kříž | tvar | co vydrží | základ | co to žene | odpor materiálu | základ → boky → tvar → co vydrží |
+| Koloběh | co se opakuje | kříž | kde se to může otočit | jak se to ukazuje | jak se na to odpovídá | co to spouští | co to drží v chodu | po obvodu → střed |
+
+Změny proti Gemini: Rozcestí „společná cena“ → „co zůstane, ať vede kterákoli“ (cena předpokládá ztrátu); Kruh → Koloběh a „skrytý zisk / co to chrání“ → „co to drží v chodu“. Jména v IS a EN se napíšou až po zkoušce.
+
+**Jde to ještě lépe:**
+- Runy se po tahu můžou otáčet v pořadí čtení daného druhu (u Mostu napřed oba břehy, pak most). Člověk tak vidí, jak výklad čte, a nemusí se to vysvětlovat.
+- Nové druhy pouštět po jednom a sledovat, který si lidé volí (nové pole druhu, §13 všemi cestami).
+- **Zkoušky po jedné**, ať v tom není guláš:
+  1. stejných pět run (78925c99: Kenaz · Jera · Ehwaz · Algiz · Tiwaz) v Kompasu, Mostu a Rozcestí;
+  2. u nejlepšího z nich ✦ proti Zrcadlu;
+  3. Lucerna 1 ve dvou jevištích (vztahy, práce);
+  4. střed Kenaz se sférou a bez ní.
+
+  Texty píšou podagenti bez API (owner 2026-12-05) a nesou označení „není z produkčního modelu“. Napřed je slepě přečte subagent, pak owner.
+
+**Otevřené:**
+1. Nahradí druh výkladu řadu Area of life?
+2. Je generované Zrcadlo jen pro výklady, nebo i pro jednu runu (kostra má Zrcadlo psané dopředu)?
+3. Koloběh místo Kruh?
+4. Spustit zkoušku 1?
