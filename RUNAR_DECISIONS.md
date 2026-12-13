@@ -14786,3 +14786,4 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   (`docs/eval/2026-12-06-vyklady-myslenka/konzultace/2026-12-13-gemini-zkouska1.md`).
 - **Nosič:** komentář u `KRIZ_VYZNAM` Ehwaz (`v2/runar-character.js`) — žádná kontrola: že je zdroj z ownerova popisu, stroj neověří, hlídá to slepé čtení zkoušek.
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` (otevřené 63 vyřízeno) — v témže commitu.
+- **Nasazeno 2026-12-13** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v140 = v5.51, SW v958; `nasazene_vs_repo.py claude-proxy` = HEAD.
