@@ -179,3 +179,54 @@ Každá karta má stálá pole:
 
 **Dopad na postup (oddíl 8):** krok 1 beze změny. Krok 3 = karty pojmů místo souborů částí. Napřed jedna karta jako vzor, **myšlenka ✦**
 (Runar-read ji má rozepsanou a ověřenou), owner ji posoudí a teprve potom ostatní.
+
+## 10. Kritika od Gemini (2026-12-13 večer) a co z ní plyne — verze 2 návrhu
+
+Celé znění Gemini doslova: [konzultace/zdroj-gemini-kritika-stavby-kostry-2026-12-13.md](konzultace/zdroj-gemini-kritika-stavby-kostry-2026-12-13.md). Je to názor modelu, ne rozhodnutí ownera.
+
+**Kde má Gemini pravdu a beru to:**
+1. **Karta se stavem** `STABILNÍ` / `V POHYBU → lab X` / `ODLOŽENO`.
+   - Řeší přesně to, co se stalo u výkladů: ostatní session by dva dny viděly, že se výklady hýbou a že se o kartu nemají opírat.
+   - Řeší to líp než můj zápis do historie v každém tahu.
+   - Dokud se karta hýbe, zůstává na ní poslední platné znění a jedna věta, co se mění.
+2. **Rozcestník = Kruh + Jádro**, ne holý seznam odkazů. Otázku „co se děje od rána do večera“ nesmí karty rozbít.
+3. **Žádný FAIL za stejné pravidlo ve dvou kartách.** Určí se hlavní karta a jinde stojí krátký odkaz.
+4. **Citace s H v labech vypadávají.** Lab nese jen hlavičku „PRACOVNÍ LAB — neplatí, dokud není v kartě kostry“. Odpovídá to rešerši
+   (Rust RFC, oddíl 3 bod 3): podklad musí být vidět jako neplatný.
+5. **Připomínka při zápisu (G) jen upozorňuje, neblokuje.** Kontrola mapy přes celé `docs/` zůstává; Gemini s ní souhlasí.
+6. **Stroj hlídá tvar, ne smysl.** Pravda, proto méně kontrol, ne víc.
+
+**Kde Gemini nemá pravdu:**
+1. **Inbox „jednou za čas uklidit“ u nás nefunguje.**
+   - Doklad: `docs/inbox/` žil od 2026-07-30 do 2026-11-28 a na úklid čekal čtyři měsíce. Pak se zrušil (memory `working-style.md`).
+   - Výklady dnes selhaly přesně na „uklidí se později“.
+   - Pravidlo, které hlídá jen paměť session, se tu porušuje (CLAUDE.md §30). Úplně bez stroje to nepůjde.
+2. **„Nehlídej nic“ vrací dnešní stav.** Lab výkladů měl dva dny všechno, co Gemini chce, a stejně o tom ostatní session nevěděly.
+
+**Syntéza — co bude stroj hlídat (dvě věci, levné):**
+1. **Pracuje se v labu V4 → karta, ke které lab patří, musí být `V POHYBU → ten lab`.**
+   - Nastaví se jednou, pak každý další tah v labu projde bez čehokoli. Žádná omluvenka v každém tahu, žádný zápis do historie za pochodu.
+   - Tím odpadá inbox: ukazatel z karty do labu *je* ten inbox.
+2. **Karta smí přejít na `STABILNÍ` jen s ownerovými slovy v historii.** To dnešní pravidlo kostry už dělá: platný řádek cituje rozhodnutí nebo směr.
+   - Do historie se tedy píše jednou, když se ustálí, ne v každém tahu.
+   - Gemini to nazývá „až se prach usadí“; tady to dostane jasný okamžik.
+
+**Proti visení:** karta, která je `V POHYBU` déle než dva týdny, se ukáže v kartě session a v `uz_vime`. Lab se tak nestane tichou druhou pravdou.
+
+**Jde to ještě lépe? Ověřit, ne hádat.** Postup:
+- Napřed pilot: rozcestník (Kruh + Jádro) a jedna karta ✦.
+- Pak stejné otázky čerstvému agentovi bez historie, jednou nad dnešní kostrou a jednou nad pilotem:
+  - „jak dnes funguje ✦“;
+  - „kdo ji má“;
+  - „co je ve V4 jinak“;
+  - „kde je hluché místo“.
+- Měří se, kolik souborů agent musel přečíst a kolik odpovědí je správně proti kódu.
+- Bez API, subagentem.
+- Teprve když pilot vyhraje, dělají se další karty.
+
+**Postup verze 2:**
+1. Kontrola mapy přes celé `docs/`.
+2. Připomínka při zápisu jen jako upozornění.
+3. Pilot karty ✦ se stavem a rozcestník Kruh + Jádro.
+4. Měření proti dnešní kostře.
+5. Hlídání stavu `V POHYBU` zapnout s první kartou. Je levné a bez něj se opakuje dnešek.
