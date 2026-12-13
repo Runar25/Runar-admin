@@ -14781,5 +14781,8 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   popisu runy ani v lidských situacích — připsal ji CODE-read 2026-12-07, ačkoli komentář u dat tvrdí, že zdroj je ownerův popis.
 - **Co:** Ehwaz na místě překážky = *„two pulling different ways, until the movement falls apart“* (popis Ehwaz A: *„Když jeden táhne jinam než druhý,
   pohyb se rozpadá.“*). Prompt `v5.51-ehwaz-one`. IS Kompas `KRIZ_VYZNAM` nepoužívá; golden vzorky beze změny (Ehwaz v nich není).
-- **Rozhodl:** CODE-read jako opravu vlastní vady v datech (§20); owner k tomu dostal rozbor Gemini, který opravu doporučuje (ownerovo slovo to není).
+- **Rozhodl:** CODE-read jako opravu vlastní vady v datech (§20) podle obecného ownerova pokynu téhož dne *„vsechny tyhle spatne informace maji
+  byt eliminovany“* (řečeno ke špatným informacím o Rune Seekerovi, o Ehwazu owner nic neřekl); rozbor Gemini, který opravu doporučuje, je jen podklad
+  (`docs/eval/2026-12-06-vyklady-myslenka/konzultace/2026-12-13-gemini-zkouska1.md`).
+- **Nosič:** komentář u `KRIZ_VYZNAM` Ehwaz (`v2/runar-character.js`) — žádná kontrola: že je zdroj z ownerova popisu, stroj neověří, hlídá to slepé čtení zkoušek.
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` (otevřené 63 vyřízeno) — v témže commitu.
