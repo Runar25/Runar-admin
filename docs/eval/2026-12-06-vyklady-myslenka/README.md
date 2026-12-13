@@ -444,7 +444,7 @@ Do čtení jdou vstupy, text nanejvýš jako tichý kontext. Přidaná hodnota: 
 | A | oblast před tahem | totéž + Zrcadlo, Lucerna 1 | + Lucerna 2 | tarify se liší jen hloubkou; RS má skoro vše |
 | B | jen obecně | oblast (před tahem / Lucerna 1) | + vlastní otázka | RS nic nezaměří |
 | C | jen obecně | jen obecně | oblast | owner sám: Standard by neměl nic navíc |
-| D | část jevišť (jako v2: 3 z 8 oblastí ve volném čtení) | všechna | + vlastní otázka | ořezaná volba působí jako trest |
+| ~~D~~ | ~~část jevišť (jako v2: 3 z 8 oblastí ve volném čtení)~~ | | | ⛔ vyřazeno 2026-12-13: špatně přečtená v2. 3 z 8 oblastí má jen volné čtení bez kreditu (`_volneCteniDalsi()` v `buildPills`, `v2/runar-app.js`); owner: *„s kreditem ma vsechny oblasti“*. Viz oddíl 14. |
 | **E (nová)** | **druh výkladu jako zaměření** (dynamika, bez oblasti) + ✦ + ochutnávka Lucerny 1 | **druh + jeviště** (před tahem, nebo v Lucerně 1, jedna uložená hodnota) + Zrcadlo + Lucerna 1 | **+ Lucerna 2 + vlastní otázka přes dekodér** | RS s konkrétní „prací“ to neřekne; druh musí být srozumitelný bez slov oblasti |
 | F (nová) | vlastní otázka pro všechny, ale jen přes dekodér | dtto + jeviště | dtto | dekodér a krizová brána musí být hotové napřed; nejvíc práce |
 
@@ -466,3 +466,45 @@ Do čtení jdou vstupy, text nanejvýš jako tichý kontext. Přidaná hodnota: 
   - „Bez magie“ v definici owner neřekl.
   - Nové ukázky Lucerny 1 zase volí stranu: *„nikdo neřekl, kdy skončí“*, *„z dluhu“*. U Geba je to navíc pošesté táž myšlenka „z přebytku, ne z rezervy“.
   - „Doporučené odpovědi Claudovi“ nejsou ownerovy odpovědi.
+
+## 14. Oprava variant tarifů a Gemini o tichém přepnutí (2026-12-13) — čeká na ownera
+
+**Oprava od ownera:** varianta D v oddílu 13 stála na špatně přečtené v2. Omezení na 3 z 8 oblastí platí jen pro volné čtení bez kreditu;
+Rune Seeker s kreditem má všechny oblasti (`buildPills`, `v2/runar-app.js`: limit jen při `_volneCteniDalsi()`).
+
+**Co z opravy plyne pro E (nová slabina, v oddílu 13 chyběla):**
+- V dnešní v2 má každé placené čtení (kredit, kterýkoli tarif) všechny vstupy před tahem. Tarify se liší jen tím, co přijde po čtení
+  (Ask jen Premium) a kolik čtení je v ceně.
+- Kostra H126 dělá ve V4 totéž: tarify dělí vrstvy **po** čtení (✦ / Zrcadlo + Lucerna 1 / Lucerna 2).
+- RUNAR_DESIGN „Tier identita“: Standard a Premium nejsou vyšší hodnost, jen víc čtení v ceně a bohatší obsah.
+- E by jako první zamkla **vstup před tahem** za tarif a Rune Seekerovi s kreditem by vzala oblast, kterou má dnes.
+
+**Nová kombinace G (A + vlastní otázka jen Premium):**
+
+| | vstup před tahem | po čtení |
+|---|---|---|
+| volné čtení bez kreditu | Kompas (případně jeden další druh), omezená jeviště jako dnes | ✦ |
+| Rune Seeker s kreditem | druh výkladu + jeviště (volitelně) | ✦ + ochutnávka Lucerny 1 |
+| Standard | totéž | Zrcadlo + Lucerna 1 (jeviště zvolené před tahem se znovu neptá) |
+| Premium | totéž + vlastní otázka přes dekodér | + Lucerna 2 |
+
+- Standard má víc než Rune Seeker tam, kde to owner sám jmenoval (7. bod 2026-12-13: „kdo ma standar dostav zrcadlo, ktere by melo byt ze sve podstaty hlubsi“).
+- Nic se nebere tomu, kdo platí kredit. Ořezaná volba zůstává jen jako ochutnávka zdarma.
+- Slabina: Standard nemá před tahem nic navíc proti Rune Seekerovi. Přidaná hodnota Standardu stojí na tom, že Zrcadlo a Lucerna 1 jsou opravdu hlubší. Ověří to plánovaná zkouška „Zrcadlo přidá něco, co ve výkladu není“.
+- Zkouška Rozcestí bez oblasti × s prací rozhoduje i tady: když oblast výklad výrazně zpřesní, zamknout ji by znamenalo horší čtení za kredit.
+
+**Návrh: G místo E.** E zůstává jen pro případ, že owner chce, aby se tarify lišily i vstupem.
+
+**Rozhovor s Gemini (2026-12-13, https://share.gemini.google/qZkxtAzc3Jyw), nová část:**
+- Owner s Gemini: vlastní dekódovanou otázku má jen Premium, otázka stojí **na začátku**, ne za Lucernou 2. Souhlas, dekodér musí běžet před tahem, jinak nemůže zvolit druh.
+- Gemini navrhuje místo potvrzení klepnutím **tiché přepnutí**: po dopsání otázky se na téže obrazovce samo přepne tlačítko druhu
+  (Kompas → Rozcestí) a jeviště, ruční volba má vždy přednost, při krizi se místo přepnutí ukáže karta s pomocí. Owner: „tohle by bylo uplne nejlepsi“.
+- Beru: žádný krok navíc, ruční volba má přednost, krize = karta s pomocí bez kreditu.
+- Opravuju:
+  1. „100% jistota, že dekodér nerozbije výklad“ neplatí. Tiché přepnutí člověk nemusí vůbec zaznamenat, a pak pojistka nefunguje.
+     Oprava bez kroku navíc: přepnuté tlačítko viditelně označit a pod ním jeden krátký řádek, proč (např. „Rozcestí, protože se ptáš na volbu“).
+  2. Dekódovat po každé pauze v psaní (500–700 ms) znamená posílat rozepsanou otázku na server, dřív než ji člověk odeslal. Dekódovat jednou,
+     při opuštění pole; text se z dekodéru neukládá.
+  3. Krizi musí znovu zkontrolovat i server při samotném čtení. Kontrolu jen v prohlížeči jde obejít (§13 všechny cesty).
+  4. Dekodér je volání modelu navíc → přepočet ceny Premium čtení (`RUNAR_PRICING.md`) před spuštěním.
+- Gemini nově navrhuje přejmenovat „Tvoření“ na „Tvarování“ nebo „Vznik“. Jméno se vybere až se jmény v IS a EN (§2), ne jen česky.
