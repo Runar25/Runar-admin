@@ -93,7 +93,7 @@ Jména run v appce: Perth, Othila, Berkana, Blank. Každá runa se napřed porov
 3. Měnit **tvar věty a kameru**, podstatu nechat.
 4. Po návrhu ho zkusit rozbít. Gemini to dělá pokaždé, jen kontroluje slova, a ne myšlenky.
 
-## 7. Všechny návrhy Gemini z výměn S0–S35 a co s nimi
+## 7. Všechny návrhy Gemini z výměn S0–S39 a co s nimi
 | výměna | návrh | co s ním | proč |
 |---|---|---|---|
 | 0 | sféra jako mechanismus se světlem a stínem, ne téma | **bereme** | sedí s H12 |
@@ -132,6 +132,10 @@ Jména run v appce: Perth, Othila, Berkana, Blank. Každá runa se napřed porov
 | 33 | tři nové čtvrté věty ke konvici | **ne** | dvě jsou nesmysl stejného druhu (oddíl 14) |
 | 34 | další nesmysly v textech labu i Gemini | **ano** | oddíl 14 |
 | 35 | Lucerna 2 bez rukou; Zrcadlo labu je prázdné; aforismy nesoudit podle výjimek | Lucernu **jinak**, Zrcadlo **ano**, aforismy **napůl** | oddíl 15 |
+| 36 | výklady: G ano, viditelné přepnutí, ochutnávka Lucerny 1 jen náhled | patří práci výkladů | [../2026-12-06-vyklady-myslenka/README.md](../2026-12-06-vyklady-myslenka/README.md) |
+| 37 | Lucerna 2 nechat s „you“; ✦ nechat, nanejvýš „your“ → „the“ | „you“ **čeká na ownera** (kostra bod 24); ✦ **ano**, ale „takes a place“ je kalk | oddíl 17 |
+| 38 | postup-obraz: pořadí IS × EN, termoska, délka | **ano** všechny tři | oddíl 17 |
+| 39 | čtenáři: dva jednoúčelové, jiný test umírajícího, 4 vzory, CHYBA × POZNÁMKA | **ano, jinak**: obě části mají jádro se zájmeny a smysly | oddíl 17 |
 
 ## 8. Co owner rozhodl 2026-12-11
 1. Tarify: Rune Seeker čtení a ✦ · Standard čtení, Zrcadlo a Lucerna 1 · Premium navíc Lucerna 2. **Ano.**
@@ -263,3 +267,11 @@ Owner: *„proč to děláš na češtinu, když to má být EN, a až to bude f
    - Lucerna 2: *Most days have short pauses between one thing and the next. What can you hear right now?* — bez „you“ (*„What can be heard right now?“*) neprošla jako strojená; osoba v Lucerně není rozhodnutá (kostra bod 24).
 3. **Neprošlo:** *„just now“* se britsky čte „před chvílí“; *„the quietest care“* neplatí vždy. ✦ *„What waits until later often still takes up room in the day“* čtenář shodil jako tichou radu; owner ji dřív schválil, rozhodne on.
 4. Oddíly 14 a 15 mají česká znění jen jako překlad; platí anglická výš.
+
+## 17. Slepí čtenáři pořád dokola (owner 2026-12-13)
+Owner: *„chyba u čtenářů mi přijde moc velká. Je to pořád dokola. Někdo tu práci musí dělat dobře a buď to budeš dělat ty, nebo se naučíš psát, jak mají blind readers číst.“*
+1. **Proč:** pokyn pro čtenáře lab psal každé kolo znovu a po chybě k němu přilepil otázku; čtenář neměl vzor ownerových verdiktů, takže shodil věty, které owner schválil, a nesmysl pustil. Gemini (S39) to popsal přesně.
+2. **Co z Gemini lab nevzal:** dělení na čtenáře „kamera“ a „tón“ bez společného jádra. Chyba *„…hands hold nothing. What can be heard in it?“* byla v Lucerně, tedy u čtenáře „tón“, který by se na zájmena ani smysly neptal. Obě části proto mají společné jádro.
+3. **Nově:** pevný pokyn se vzory od ownera [docs/slepy-ctenar.md](../../slepy-ctenar.md); kopíruje se celý, verdikt dělá jen ERROR, okrajové věci jsou NOTE pro ownera. Pisatel si tytéž otázky klade sám. Stroj od 2026-12-14 nepustí záznam čtení věty z appky bez otisku pokynu.
+4. **Zkouška pokynu** na osmi větách, které ve vzorech nejsou: výsledek v [docs/slepy-ctenar.md](../../slepy-ctenar.md) oddíl „Zkouška pokynu“.
+5. **✦:** čtenář s pevným pokynem obsah *„What waits until later still takes a place in your day“* pustil (dřív ho shodil jako radu); shodil jen *„takes a place“* jako kalk z češtiny. Anglicky se říká *„takes up room“*; *„What waits until later still takes up room in the day.“* prošla.

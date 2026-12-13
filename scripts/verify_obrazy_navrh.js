@@ -246,9 +246,12 @@ function test() {
   { const t = [{ id: 'K|x|0', v1: 'A b.', v3: 'The hand stops.' }], ok = { otisk: otiskVety('A b.', 'The hand stops.'), kamera: 'ruka', ctenar: 'p', datum: '2026-12-11', verdikt: 'projde' };
     const zv = (zm) => zkouskaVet(t, { vety: { 'K|x|0': Object.assign({}, ok, zm) } });
     if (zv({}).v.length || zv({}).pozor.length) sel.push('přečtená věta neprošla');
+    if (zkouskaVet(t, { vety: { 'K|x|0': Object.assign({}, ok, { datum: '2026-12-15', pokyn: 'abc' }) } }, 'abc').v.length) sel.push('věta čtená pevným pokynem neprošla');
     if (zv({ verdikt: 'opravit', ceka: 'owner' }).v.length || zv({ verdikt: 'opravit', ceka: 'owner' }).pozor.length !== 1) sel.push('známá vada s důvodem má být POZOR');
     for (const [jm, vys] of [['věta bez slepého čtení', zkouskaVet(t, { vety: {} }).v], ['chybí celý záznam', zkouskaVet(t, null).v], ['změněné slovo po čtení', zkouskaVet([{ ...t[0], v3: 'The hand sings.' }], { vety: { 'K|x|0': ok } }).v],
-      ['změněný obraz po čtení', zkouskaVet([{ ...t[0], v1: 'A c.' }], { vety: { 'K|x|0': ok } }).v], ['neprošla a nikdo neřekl proč zůstává', zv({ verdikt: 'vyhodit' }).v], ['záznam bez kamery', zv({ kamera: '' }).v]]) {
+      ['změněný obraz po čtení', zkouskaVet([{ ...t[0], v1: 'A c.' }], { vety: { 'K|x|0': ok } }).v], ['neprošla a nikdo neřekl proč zůstává', zv({ verdikt: 'vyhodit' }).v], ['záznam bez kamery', zv({ kamera: '' }).v],
+      ['čtená po 2026-12-14 bez pevného pokynu', zv({ datum: '2026-12-14' }).v], ['čtená starým pokynem', zkouskaVet(t, { vety: { 'K|x|0': Object.assign({}, ok, { datum: '2026-12-15', pokyn: 'stary' }) } }, 'novy').v],
+      ['pokyn smazaný', zkouskaVet(t, { vety: { 'K|x|0': Object.assign({}, ok, { datum: '2026-12-15', pokyn: '' }) } }, '').v]]) {
       pocet++; if (!vys.length) sel.push(jm); } }
   if (sel.length) { console.log('FAIL scripts/verify_obrazy_navrh.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_obrazy_navrh --test: ' + pocet + ' útoků chyceno, 2 správné případy prošly');
@@ -307,6 +310,14 @@ function radkyAppky() {
 // smí stát jen s polem ceka (proč je věta ještě v appce) — vypíše se jako POZOR, commit nezastaví.
 const ZKOUSKA = 'docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json';
 const otiskVety = (v1, v3) => require('crypto').createHash('sha1').update(norm(v1) + '|' + norm(v3)).digest('hex').slice(0, 12);
+// Owner 2026-12-13: „chyba u čtenářů mi přijde moc velká. Je to pořád dokola.“ Pokyn se psal pokaždé znovu → od 2026-12-14 se čte jen
+// pevným pokynem (všechny bloky ``` v docs/slepy-ctenar.md); záznam nese jeho otisk. Změna pokynu = věty se čtou znovu (nový metr).
+const POKYN = 'docs/slepy-ctenar.md', POKYN_OD = '2026-12-14';
+function otiskPokynu(text) {
+  if (text == null) { try { text = fs.readFileSync(path.join(ROOT, POKYN), 'utf8'); } catch (e) { text = ''; } }
+  const b = text.split('```').filter((_, i) => i % 2 === 1).join('\n');
+  return b.trim() ? require('crypto').createHash('sha1').update(norm(b)).digest('hex').slice(0, 12) : '';
+}
 function vetyDeje(radky, plany) {
   const ven = [];
   for (const [runa, obr] of Object.entries(plany || {})) for (const [klic, x] of Object.entries(obr)) {
@@ -315,13 +326,15 @@ function vetyDeje(radky, plany) {
   }
   return ven;
 }
-function zkouskaVet(vety, zaznam) {
+function zkouskaVet(vety, zaznam, pokyn) {
   const v = [], pozor = [], z = (zaznam && zaznam.vety) || {};
+  if (pokyn === undefined) pokyn = otiskPokynu();
   for (const t of vety) {
     const q = z[t.id], kde = 'v2/runar-character.js: věta 3 „' + t.v3 + '“ (' + t.id + ') ';
     if (!q) v.push(kde + 'nemá slepé čtení — ' + ZKOUSKA);
     else if (q.otisk !== otiskVety(t.v1, t.v3)) v.push(kde + 'se od slepého čtení změnila — nech ji přečíst znovu a zapiš otisk ' + otiskVety(t.v1, t.v3));
     else if (!q.kamera || !q.ctenar || !/^20\d\d-\d\d-\d\d$/.test(q.datum || '')) v.push(kde + 'má záznam bez toho, co natočí kamera, kdo četl nebo kdy');
+    else if (q.datum >= POKYN_OD && (!pokyn || q.pokyn !== pokyn)) v.push(kde + 'je čtená jinak než pevným pokynem ' + POKYN + (pokyn ? ' (pole pokyn má být ' + pokyn + ')' : ' — pokyn chybí'));
     else if (q.verdikt !== 'projde') (q.ceka ? pozor : v).push(kde + 'neprošla: ' + (q.nalez || '?') + (q.ceka ? ' — čeká: ' + q.ceka : ''));
   }
   return { v, pozor };

@@ -19,7 +19,7 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
    nesou oba břehy“ — owner: „moc dobrý, pokud se hodí na runu“).
 
 ## 2. Když obraz píšu
-1. Jedna scéna, jeden děj, přítomnost; kolem 12 slov (`RUNAR_DESIGN.md` „Délka a tvar obrazu“).
+1. Jedna scéna, jeden děj, přítomnost; délka podle `RUNAR_DESIGN.md` „Délka a tvar obrazu“ (pro V4 bod 5.2 níž).
 2. **Ten, kdo v obraze koná, dělá to, co runa znamená.** U Isy je tím dějem zastavení; u run o dvou stranách (Gebo, Ehwaz) konají obě.
 3. Druhá půlka věty smí ukázat, co v záběru není („…a nikdo ho nežádal“).
 4. Dnešní doba a věrohodnost: nic, co si dnešní člověk neumí představit (owner o krávě prodané na podzim: „skoro žádný člověk si
@@ -49,20 +49,16 @@ nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z
    stane; ta věta se porovná s 1.2. (b) Jiný soudce vybírá runu z 25 jednovětých mechanismů — ne z popisů, ze kterých obraz vznikl
    (nástroj `docs/eval/2026-09-26-obrazy/brana_build.py` + `brana_vyhodnot.py`). Od 2026-12-03 rozhoduje (a) a posouzení podle bodu 5.11;
    (b) se zapíše jen jako údaj — záměna s jinou runou není vada (DECISIONS 2026-11-28 (1)) a jako brána táhla obrazy k symbolu runy.
-5. **Islandsky:** psáno islandsky od začátku a ověřeno nástroji (`CLAUDE.md` §2).
+5. **Islandsky:** až když obraz a věty projdou anglicky (bod 8); psáno islandsky od začátku a ověřeno nástroji (`CLAUDE.md` §2).
 6. **Zkouška čtením:** jedno čtení produkčním modelem s tím obrazem (volání API jen s ownerovým ano, §30) — owner 2026-11-04:
    „pokud to nebude dobré, tak nejsou dobré ani obrazy“.
 7. **Stránka runy** (jde do zadání jako „focus on“) se zapíše až podle toho, co obraz dělá.
-8. **Slepé čtení každé věty, ne jen obrazu** (2026-12-11, owner: „hvízdání v rukou je samozřejmě totální nesmysl. Jak to, že si to po sobě nekontroluješ?“). Platí pro všechny čtyři věty čtení, Zrcadlo i
-   Lucernu, pro texty labu i převzaté od Gemini nebo GPT, a pro každou ukázku, která jde ownerovi. Čte nový podagent bez souborů, který neví, kdo text psal ani co se změnilo. Dvě zkoušky:
-   **kamera** (děj): co natočí kamera a mikrofon · je něco tam, kde být nemůže (zvuk v rukou) · dá se na otázku odpovědět z té scény;
-   **protipříklad** (věta o lidech): platí to i pro toho, kdo pečuje o umírajícího nebo přišel o práci · koho to uhodí · není to skrytá rada;
-   **druhé čtení** (2026-12-13, owner k *„…kdy ruce nedrží nic. Co je v ní slyšet?“*: *„co má jít slyšet v rukách? pořád ten stejný problém“*): ke každému zájmenu, na co ukazuje, a jestli se při rychlém čtení
-   nevztáhne k bližšímu slovu (čtenář četl „ní“ jako chvíli, owner jako ruce — platí, jak to přečte owner) · nemíchá věta dva smysly (ruce a sluch) · **říká něco?** Opatrná věta, která nikoho nezraní, ale nic neřekne, je taky vada (Gemini ke Zrcadlu *„něco někdo zachytí včas“*).
-   Když vada čtenáři proklouzne, rozšíří se pokyn o to, na co se nezeptal: věta s rukama prošla, protože druhé čtení v pokynu nebylo.
-   **Píše se a čte anglicky** (owner 2026-12-13: *„proč to děláš na češtinu, když to má být EN, a až to bude fungovat na EN, tak IS? Všechna pravidla atd. mají být na EN“*). Text se napíše anglicky a čtenář posuzuje anglické znění, které uvidí uživatel; česky je jen překlad pro ownera. Zkouška české věty za anglickou neplatí: dvojznačnosti se mezi jazyky liší (české „v ní“ se dá číst jako „v rukou“, anglické „in it“ k rukám nevede). Islandština až potom, psaná islandsky od začátku (bod 5).
-   Po každé změně slova znovu — proto autor nekontroluje sám sebe: hledá, co změnil, ne co věta říká. Čtenáři se v drobnostech rozcházejí; rozhoduje nesmysl, nepravda a zranění, ne styl.
-   Věty děje v appce hlídá stroj (`scripts/verify_obrazy_navrh.js`, záznam s otiskem znění v `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json`).
+8. **Slepé čtení každé věty, ne jen obrazu** (2026-12-11, owner: „hvízdání v rukou je samozřejmě totální nesmysl. Jak to, že si to po sobě nekontroluješ?“). Platí pro všechny čtyři věty čtení, runu dne, ✦, Zrcadlo i
+   Lucernu, pro texty labu i převzaté od Gemini nebo GPT, a pro každou ukázku, která jde ownerovi. **Pevný pokyn, vzory od ownera a kdy je chyba a kdy jen poznámka: [slepy-ctenar.md](slepy-ctenar.md)** —
+   kopíruje se celý, v jednom kole se nemění (do 2026-12-13 se psal pokaždé znovu a přilepovaly se k němu otázky; owner: *„je to pořád dokola“*).
+   **Píše se a čte anglicky** (owner 2026-12-13: *„proč to děláš na češtinu, když to má být EN, a až to bude fungovat na EN, tak IS?“*); česky jen překlad pro ownera. Islandština až po anglické zkoušce (bod 5).
+   Pisatel si tytéž otázky položí sám, než větu pošle (owner: *„nauč se psát, jak mají blind readers číst“*). Po každé změně slova znovu.
+   Věty děje v appce hlídá stroj (`scripts/verify_obrazy_navrh.js`: záznam s otiskem znění v `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json`; od 2026-12-14 i s otiskem pokynu).
 
 ## 4. Kdo rozhoduje
 Že je runa v obraze poznat, neznamená, že je obraz dobrý — o tom rozhoduje owner. Co z oddílu 3 doloženo není, se ownerovi ukáže
@@ -92,7 +88,7 @@ každé s tím, co znamená a proč platí. Nové pravidlo z tvorby přibude sem
    (Do 2026-12-03 tu stál starší postup přes „role“ — nahradil ho systém se silami runy.)
 8. **Pět domén, moderní technika zatím ne:** hmota obrazu z Land · Craft · Hearth · Wayfaring · Body (tělo postavy, ne čtenáře). Telefon,
    auto, kancelář, plast, výpadek proudu zatím ne — owner je vyřadil a vrátí později (DECISIONS 2026-12-02 (5)). Dnešní doba (bod 2.4)
-   znamená situaci, kterou člověk zná, ne moderní kulisu; věci známé odjakživa (zrcadlo, svíčka, hrnek) moderní technika nejsou.
+   znamená situaci, kterou člověk zná, ne moderní kulisu; věci známé odjakživa (zrcadlo, svíčka, hrnek) moderní technika nejsou. Termoska, spacák, teplá bunda *„jsou v pořádku“* (owner, DECISIONS 2026-12-11 (1)).
 9. **Atmosféra je to, co člověk ve scéně prožívá** (dva lidé u ohně na pláži), ne náladové přídavné jméno. Musí vyjít z obrazu samotného, ne
    z pokynu modelu, a atmosférické slovo nese sílu jako každé jiné (bod 1). Nemusí být v každém obrazu; zkouší se (Kenaz P22: obyčejný ×
    atmosférický obraz vedle sebe). Podnět: `docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-atmosfera.md`.

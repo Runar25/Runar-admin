@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-13 16:28:51",
+ "session": "1eb06694-9b7a-4085-9109-b701a8016683",
+ "lane": "CODE-read",
+ "citace": "precti si to rika gemini. chuba u ctenaru mi prijde moc velka. je to porad dokola. nekdo tu praci musi delat dobre a bud to budes delat ty nebo se naucis psat jak maji blind readers cist. \nhttps://share.gemini.google/h3fBvObYleVD",
+ "co": "Slepý čtenář se psal v každém kole znovu a po každé chybě se k pokynu přilepila otázka; neměl vzory ownerových verdiktů, takže shodil věty, které owner schválil (Generosity, What waits until later), a nesmysl s rukama pustil. Lab bral nález čtenáře jako verdikt.",
+ "kde_bydlelo": "paměť soudce-vidi-jen-co-uzivatel („nález soudce je podnět k ověření, ne vada“; hook ji ukázal tuto session); docs/postup-obraz.md oddíl 3 bod 8 pokyn jen popisoval, pevný nebyl",
+ "trida": "ukázáno-přejito",
+ "zabrani": "docs/slepy-ctenar.md: pevný pokyn se vzory ownera, ověřený na osmi známých větách; scripts/verify_obrazy_navrh.js: záznam slepého čtení věty z appky od 2026-12-14 bez otisku pevného pokynu neprojde (3 útoky v --test).",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

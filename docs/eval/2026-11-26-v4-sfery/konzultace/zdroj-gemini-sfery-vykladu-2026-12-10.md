@@ -1,6 +1,6 @@
 # Gemini: sféry runového výkladu, od denní runy po Lucernu 2 (doslova)
 
-**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11); výměny 32–35 z https://share.gemini.google/Nv7NjvCeFBZi (2026-12-13 14:26) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
+**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11); výměny 32–35 z https://share.gemini.google/Nv7NjvCeFBZi (2026-12-13 14:26); 36–39 z https://share.gemini.google/h3fBvObYleVD (2026-12-13 odpoledne) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
 **Jak číst:** owner 2026-12-10: *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*. Dřívější výměny proto přebíjí pozdější. Vynechané jsou jen čipy s odkazy na soubory (jména souborů a „+ 1“); tabulky jsou text stránky, slova se neměnila.
 
 ---
@@ -1754,3 +1754,105 @@ Změnit 1. větu u konvice na popsanou stránku: Ano. Konkrétní stránka na st
 Předané světlo jako vlastní sféra: Ano. Vyčistí to Keeping the Flame, aby na ni sedělo jedno Zrcadlo.
 Výběr sféry Rúnarem, když ji uživatel přeskočí: Ano. Jinak platící uživatel přijde o Zrcadlo a Lucernu.
 Věty 17 a 18: Nechat (případně u 18 jen jemně změkčit na „často zabírá místo ve dni“). Nevyhazovat silné věty jen proto, že existuje extrémní výjimka – na extrémy máš kontrolu tónu proti výčitkám, ne cenzuru každého aforismu.
+
+---
+
+## Výměna 36
+
+### Owner
+
+(bez vlastních slov)
+
+*(owner vložil celou zprávu CODE-read o výkladech (varianta G, vlastní otázka))*
+
+### Gemini
+
+Claude má v celém tomhle rozboru pravdu – jak produktově, tak technicky.
+1. K otázce 1: Návrh G (Tarify) — Ano, je to správný směr
+Neodebíráš nic platícím: Zamknout volby před tahem pro Rune Seekera za kredit by působilo jako zhoršení stávající aplikace. Oddělit tarify až hloubkou po čtení (✦ → Zrcadlo + Lucerna 1 → Lucerna 2) plus vlastní otázkou v Premium je čisté a drží to RUNAR_DESIGN.
+Dobré UX v bodě 5: Že se Lucerna 1 znovu neptá na oblast, pokud si ji člověk zvolil už před tahem, odstraňuje zbytečné opakování.
+Jediný háček ke hlídání: U Rune Seekera (bod 4) si dej pozor na „ochutnávku Lucerny 1“. Musí to být jen vizuální náhled nebo omezená ukázka, jinak si Standard zbytečně oslabí hlavní důvod, proč na něj přejít.
+2. K otázce 2: Přepnutí u vlastní otázky — Ano, viditelně + 1 řádek „proč“
+Úplně tiché přepnutí je UX chyba: model se občas splete a uživatel si nevšimne, že dostal jiný typ výkladu.
+Viditelné zvýraznění přepnutého tlačítka + jeden krátký řádek („Rozcestí, protože se ptáš na volbu“) dává uživateli kontrolu a možnost to ručně přepnout zpět, aniž bys přidával potvrzovací krok navíc.
+3. Technické body (11–13) — Všechny ber
+Překlad až při odchodu z pole / odeslání (bod 11): Posílat rozepsaný text při každé pauze v psaní by bylo špatně jak z pohledu soukromí, tak zbytečných volání API.
+Krizová brána na serveru (bod 12): Nutnost, kontrola jen v prohlížeči se nedá brát jako zabezpečení.
+Přepočet ceny Premium (bod 13): Správná připomínka před spuštěním.
+Obě jeho otázky můžeš odkývat: 1. Ano (G), 2. Ano (viditelné přepnutí s krátkým důvodem).
+
+---
+
+## Výměna 37
+
+### Owner
+
+(bez vlastních slov)
+
+*(owner vložil celou zprávu CODE-read „proč česky, když EN“)*
+
+### Gemini
+
+Nové pravidlo (psát a slepě testovat rovnou angličtinu) je přesně to, co ten proces potřeboval.
+Hodnocení nových anglických znění (bod 3)
+Popis sféry: „Some things ask for care. Others need it and stay quiet.“ — Čisté, přirozené, přesně drží obě strany.
+Lucerna 1: „In work and in making things, some of the care that matters most is on nobody's list. Someone does it anyway.“ — Funguje dobře, bez výčitky a bez překladového krkolomu.
+Lucerna 2: „Most days have short pauses between one thing and the next. What can you hear right now?“ — Konečně čisté mindfulness, zmizely ruce i skrytý time-management.
+K „you“ v Lucerně 2 (bod 4)
+Nechat „you“. V angličtině zní trpný rod (What can be heard?) strojeně a chladně. Otázka „What can you hear right now?“ o uživateli nic netvrdí (neporušuje 4J2), jen ho zve k vnímání přítomného okamžiku.
+Odpověď na otázku 9 (Myšlenka ✦)
+Nechat. Věta „What waits until later still takes a place in your day.“ není skrytá rada, ale přesný postřeh — slepý čtenář tady zase zbytečně přitvrdil. Pokud chceš jen zarovnat 3. osobu bez oslovení, stačí vyměnit your za the („What waits until later still takes a place in the day.“), jinak ji nepřepisuj.
+
+---
+
+## Výměna 38
+
+### Owner
+
+(nahrál soubor postup-obraz.md)
+
+### Gemini
+
+postup-obraz.md teď tvoří ucelený a praktický manuál pro tvorbu i kontrolu textů. Nově zapsaný oddíl 3, bod 8 (slepé čtení každé věty v angličtině, kontrola kamery, protipříkladu, zájmen a toho, zda věta vůbec něco říká) přesně řeší chyby, na které jsme naráželi v předchozích kolech.
+Při rychlé kontrole celého dokumentu ale vyčnívají tři drobné nesrovnalosti, které stojí za srovnání:
+Pořadí jazyků (bod 3.5 vs. bod 3.8): Bod 3.5 řadí islandštinu před zkoušku čtením (3.6) i před slepé anglické čtení (3.8), přestože bod 3.8 správně říká, že se nejdřív píše a testuje angličtina a islandština přijde až potom. Vyplatí se body 3.5 a 3.8 prohodit, aby pořadí kroků odpovídalo realitě.
+Hranice „moderní techniky“ (bod 5.8): Dokument výslovně zakazuje plast a moderní kulisy, ale z dřívějška platí, že běžné věci do přírody jako termoska, spacák nebo bunda jsou v pořádku. Hodí se k bodu 5.8 dopsat jednu upřesňující závorku, aby slepý čtenář zbytečně nevyhazoval termosku.
+Mírný rozpor v cílové délce (bod 2.1 vs. bod 5.2): Oddíl 2.1 uvádí kolem 12 slov, zatímco oddíl 5.2 uvádí nejvýš 16 slov, kolem 10 orientačně. Nejde o velký problém, ale sjednocení na jedno číslo odstraní zbytečné dohady při kontrole.
+Chceš tento postup teď rovnou použít jako ostrý checklist pro sepsání první kompletní runy (třeba Gebo nebo Nauthiz), nebo v něm chceš ještě něco upravit?
+
+---
+
+## Výměna 39
+
+### Owner
+
+tohle je pro me jedno z nejslabsich mist. jeho slepi ctenari nejsou dobre nastaveni a porad se musi opravovat a porad maji spoustu chyb. jak to napravit?
+
+*(owner vložil odpověď Gemini k otázce 9 (✦ nechat))*
+
+### Gemini
+
+Slepí čtenáři selhávají ze tří konkrétních důvodů: mají přehlcený prompt (po každé chybě se k nim jen přilepí další pravidlo
+), nemají kalibrační příklady (neví, co přesně ty považuješ za dobré) a používají stejný metr na fyzický obraz i na aforismus. Výsledkem je paranoidní soudce, který na jedné straně pustí nesmysl a na druhé straně shodí silnou větu jako „skrytou radu“.
+Tady jsou 4 konkrétní úpravy, které to opraví:
+1. Rozdělit jednoho čtenáře na dva malé, jednoúčelové
+Čím víc věcí po modelu chceš v jednom promptu, tím hůř je hlídá. Místo jednoho dlouhého pokynu v bodě 3.8
+ udělej dva krátké:
+Čtenář A — Kamera (jen pro 4 věty Čtení): Hlídá výhradně fyziku a jazyk. Tři otázky: Co přesně natočí kamera a mikrofon? Není něco na místě, kde fyzicky být nemůže? Na jaké podstatné jméno ukazuje každé zájmeno? Nic o psychologii ani o lidech.
+Čtenář B — Hranice a váha (jen pro Denní runu, ✦, Zrcadlo, Lucernu): Hlídá výhradně tón a obsah. Tři otázky: Obsahuje věta příkaz nebo radu, co má člověk dělat? Obviňuje člověka? Říká něco konkrétního, nebo je to jen prázdná vata?
+2. Opravit „test umírajícího“ (dnes ničí aforismy)
+Současná otázka „platí to i pro toho, kdo pečuje o umírajícího?“
+ je položená špatně – nutí model hledat matematickou platnost ve 100 % extrémů. Žádný dobrý aforismus takovým testem neprojde.
+Nové znění otázky: „Zněla by tahle věta jako výčitka, obvinění nebo výsměch někomu, kdo je v těžké životní situaci?“
+Rozdíl: Věta „Únava vzniká z vlastní neochoty…“ neprojde (je to výčitka). Věta „What waits until later still takes a place in the day“ projde (nikoho neobviňuje, je to čistý postřeh).
+3. Přidat 4 kalibrační příklady (Few-Shot kotvy)
+Model bez příkladů si vlastní přísnost vymýšlí pokaždé jinak. Do promptu Čtenáře B natvrdo přidej 2 schválené a 2 zamítnuté věty:
+PROJDE (není rada): „What waits until later still takes a place in the day.“ → Postřeh o realitě, ne pokyn.
+PROJDE (není výčitka): „Generosity stops being a gift the moment it starts costing the ground you stand on.“ → Princip, ne hodnocení čtenáře.
+NEPROJDE (výčitka): „Exhaustion rarely comes from others—mostly from your own unwillingness to look.“ → Obviňuje.
+NEPROJDE (vata): „Some things are caught in time, others still wait.“ → Nikoho nezraní, ale nic neřekne.
+4. Zavést dva stupně verdiktu: CHYBA vs. POZNÁMKA
+Slepý čtenář nemá mít právo větu rovnou vyhodit kvůli svému pocitu:
+CHYBA (automaticky přepsat): Fyzikální nesmysl, nejasné zájmeno, přímá rada/příkaz, výčitka, prázdná vata.
+POZNÁMKA (nerozhoduje čtenář, jde k tobě): Okrajový protipříklad, stylistický dojem.
+Tímhle přestaneš lepit další a další pravidla do jednoho dlouhého textu, čtenář přestane ničit silné věty a zároveň si udrží ostrost tam, kde má (fyzika a výčitky).
