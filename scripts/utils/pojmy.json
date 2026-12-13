@@ -1,30 +1,169 @@
 {
  "poznamka": "Synonyma pro hledání (scripts/utils/uz_vime.js): skupina = jeden pojem v různých jazycích a podobách (česky, anglicky, islandsky, jméno v kódu). Najde-li se v dotazu kterýkoli člen skupiny, hledá se celá skupina a počítá se jako JEDEN pojem. Owner píše česky bez diakritiky, docy česky, kód anglicky, appka islandsky — bez skupin „day rune“ našlo 1 nález a „runa dne“ 61 (2026-12-01). Nový pojem, který se píše víc způsoby = nová skupina sem. Členy kratší než 5 znaků nepiš (trefí se kdekoli).",
  "skupiny": [
-  ["runa dne", "rune of the day", "day rune", "rún dagsins", "rune_day", "runa_dne", "RuneOfDay"],
-  ["životní runa", "life rune", "lífsrún", "liferune", "life_rune"],
-  ["výklad", "spread", "lögn"],
-  ["čtení", "reading", "lestur"],
-  ["Kolekce", "Collection", "Safn rúna", "safn"],
-  ["deník", "journal", "dagbók"],
-  ["Rúnakort", "Rune Card", "runakort"],
-  ["hlas", "voice", "ElevenLabs", "rödd"],
-  ["obraz", "image", "RUNE_IMAGES", "mynd"],
-  ["strom", "Yggdrasil tree", "tree of life", "Strom života", "lífstré"],
-  ["sféra", "sphere", "sféry", "spheres"],
-  ["návštěvník", "visitor"],
-  ["tester", "testeři", "allowed_emails"],
-  ["hlášení", "bug_reports", "report", "nahlásit"],
-  ["záloha", "backup", "zaloha_db"],
-  ["kostra", "skeleton", "kostra-v4"],
-  ["nápověda", "help", "runar-help"],
-  ["soukromí", "privacy", "GDPR"],
-  ["ceník", "pricing", "kredit", "credit", "inneign"],
-  ["Gemini", "Google Gemini"],
-  ["GPT", "ChatGPT", "OpenAI"],
-  ["Cowork", "COWORK", "handoff"],
-  ["Norny", "Norns", "Nornir"],
-  ["Podkova", "Horseshoe", "Skeifa"],
-  ["Kříž", "Cross", "Áttaviti"]
+  [
+   "runa dne",
+   "rune of the day",
+   "day rune",
+   "rún dagsins",
+   "rune_day",
+   "runa_dne",
+   "RuneOfDay"
+  ],
+  [
+   "životní runa",
+   "life rune",
+   "lífsrún",
+   "liferune",
+   "life_rune"
+  ],
+  [
+   "výklad",
+   "spread",
+   "lögn"
+  ],
+  [
+   "čtení",
+   "reading",
+   "lestur"
+  ],
+  [
+   "Kolekce",
+   "Collection",
+   "Safn rúna",
+   "safn"
+  ],
+  [
+   "deník",
+   "journal",
+   "dagbók"
+  ],
+  [
+   "Rúnakort",
+   "Rune Card",
+   "runakort"
+  ],
+  [
+   "hlas",
+   "voice",
+   "ElevenLabs",
+   "rödd"
+  ],
+  [
+   "obraz",
+   "image",
+   "RUNE_IMAGES",
+   "mynd"
+  ],
+  [
+   "strom",
+   "Yggdrasil tree",
+   "tree of life",
+   "Strom života",
+   "lífstré"
+  ],
+  [
+   "sféra",
+   "sphere",
+   "sféry",
+   "spheres"
+  ],
+  [
+   "návštěvník",
+   "visitor"
+  ],
+  [
+   "tester",
+   "testeři",
+   "allowed_emails"
+  ],
+  [
+   "hlášení",
+   "bug_reports",
+   "report",
+   "nahlásit"
+  ],
+  [
+   "záloha",
+   "backup",
+   "zaloha_db"
+  ],
+  [
+   "kostra",
+   "skeleton",
+   "kostra-v4"
+  ],
+  [
+   "nápověda",
+   "help",
+   "runar-help"
+  ],
+  [
+   "soukromí",
+   "privacy",
+   "GDPR"
+  ],
+  [
+   "ceník",
+   "pricing",
+   "kredit",
+   "credit",
+   "inneign"
+  ],
+  [
+   "Gemini",
+   "Google Gemini"
+  ],
+  [
+   "GPT",
+   "ChatGPT",
+   "OpenAI"
+  ],
+  [
+   "Cowork",
+   "COWORK",
+   "handoff"
+  ],
+  [
+   "Norny",
+   "Norns",
+   "Nornir"
+  ],
+  [
+   "Podkova",
+   "Horseshoe",
+   "Skeifa"
+  ],
+  [
+   "Kříž",
+   "Cross",
+   "Áttaviti"
+  ]
+ ],
+ "definice_poznamka": "Jedna definice na pojem (scripts/verify_definice.js, CODE-read 2026-12-13): pojem má JEDNO místo (vlastnik, blok <!-- definice:ID -->); uz_vime.js při shodě se `spoust` vytiskne platnou definici jako první; `nesmi` = známé věty, které pojem definují jinak (kontrola je v kánonu, paměti, kódu a na webu zastaví). Nový pojem, který se v docích rozešel = nový záznam sem + blok u vlastníka.",
+ "definice": [
+  {
+   "id": "druh-cteni",
+   "nazev": "Jaké čtení Rúnar dělá",
+   "vlastnik": "RUNAR_DESIGN.md",
+   "spoust": [
+    "tradice",
+    "tradiční",
+    "tradicni",
+    "historick",
+    "tarot",
+    "mindfulness",
+    "druh čtení",
+    "jaké čtení",
+    "traditional",
+    "historical"
+   ],
+   "nesmi": [
+    "tradi\\p{L}*\\s+(runov\\p{L}+\\s+)?(výklad|čtení|význam)",
+    "historick\\p{L}*\\s+(výklad|význam|čtení)",
+    "(traditional|historical|authentic)\\s+(rune\\s+)?(reading|meaning|interpretation)"
+   ],
+   "proc": "owner 2026-12-13 bod 8: „už dávno neděláme to, co je tradice … doopravdu neděláme tradiční ani historické výklady“"
+  }
  ]
 }

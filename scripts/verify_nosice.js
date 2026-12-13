@@ -53,7 +53,7 @@ const MAPA = {
            castecne: '„skoro stejná funkce“ (bod 2) a golden-verify refaktoru (bod 3) jsou úsudek' },
   '§19': { drzi: [{ smoke: 'golden_contracts.js' }, { smoke: 'protipriklady.py' }],
            castecne: 'seed-and-assert u NOVÉ hranice nikdo nevynutí' },
-  '§20': { drzi: [{ smoke: 'verify_new_duplicates.js' }, { smoke: 'verify_doc_values.js' }, { smoke: 'check-docs.py' },
+  '§20': { drzi: [{ smoke: 'verify_new_duplicates.js' }, { smoke: 'verify_doc_values.js' }, { smoke: 'check-docs.py' }, { smoke: 'verify_definice.js' },
                   { hook: PDD, co: 'nový text porovná s kánonem; zápis do docs až po uz_vime.js' }] },
   '§21': { nevynutitelne: 'kritický pohled na ownerův nápad je úsudek; stroj ho nepozná ani nevynutí' },
   '§22': { slouceno: '§20' },

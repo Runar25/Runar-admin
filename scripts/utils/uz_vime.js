@@ -53,10 +53,13 @@ const stav = (t) => /✅|\[x\]|HOTOVO|opraveno|ZAVŘENO|NASAZENO/i.test(t) ? '�
 
 function hledej(soubor, nadpis) {
   let s; try { s = fs.readFileSync(path.join(REPO, soubor), 'utf8'); } catch (e) { return []; }
-  const r = s.split(/\r?\n/), out = []; let h = '';
+  // ⛔ (CODE-read 2026-12-13): sekce, která nese „⛔ … nahradil“ (nadpis nebo řádek pod ním), už neplatí. Bez toho Claude týž den
+  // poslal ownerovi jako hotovou Lucernu 1 text z oddílu, který lab 2026-12-11 sám vyřadil (retezec-gemini.md oddíl 12 → 14).
+  const r = s.split(/\r?\n/), out = []; let h = '', nepl = false;
   for (let i = 0; i < r.length; i++) {
-    if (nadpis.test(r[i])) h = r[i].replace(/^#+\s*/, '').slice(0, 110);
-    if (RE.test(r[i])) out.push({ kde: soubor + ':' + (i + 1), h, stav: stav(r[i] + ' ' + (r[i - 1] || '')), radek: r[i].trim().slice(0, 170), skore: skore(r[i] + ' ' + h) });
+    if (nadpis.test(r[i])) { h = r[i].replace(/^#+\s*/, '').slice(0, 110); nepl = /⛔/.test(r[i]); }
+    else if (/^\s*(\*\*)?⛔/.test(r[i])) nepl = true;
+    if (RE.test(r[i])) out.push({ kde: soubor + ':' + (i + 1), h, stav: nepl ? '⛔ NEPLATÍ' : stav(r[i] + ' ' + (r[i - 1] || '')), radek: r[i].trim().slice(0, 170), skore: skore(r[i] + ' ' + h) });
   }
   return out;
 }
@@ -148,6 +151,17 @@ const ownerSk = owner.map((x, i) => ({ jm: 'tvoje slova', soubor: 'přepis ' + x
     + (x.delka > 2000 ? ' (dlouhá, ' + x.delka + ' znaků — celá: najdi_v_konverzacich.js)' : ''), radek: '…' + x.ukazka + '…' } }));
 const vse = [].concat(...skupiny.map((s) => s[1]), ownerSk).sort(poradi);
 const TOP = STRUCNE ? 8 : MAX;
+// Platná definice nahoře (CODE-read 2026-12-13, scripts/verify_definice.js): pojem s jediným místem definice se vytiskne celý dřív než
+// nálezy — ať session nepostaví návrh na jiném znění z laby nebo z paměti (owner: „pokaždé použiješ jinou definici“).
+try {
+  const DEF = JSON.parse(fs.readFileSync(path.join(__dirname, 'pojmy.json'), 'utf8')).definice || [];
+  const q = pojmy.map(norm0).join(' ');
+  for (const d of DEF) if ((d.spoust || []).some((x) => q.includes(norm0(x)))) {
+    const t = fs.readFileSync(path.join(REPO, d.vlastnik), 'utf8');
+    const m = new RegExp('<!-- definice:' + d.id + '\\b[^>]*-->([\\s\\S]*?)<!-- /definice -->').exec(t);
+    if (m) console.log('## PLATNÁ DEFINICE — ' + d.nazev + ' (jediné místo: ' + d.vlastnik + '; jinak to nepiš, odkaž sem)\n' + m[1].trim() + '\n');
+  }
+} catch (e) {}
 if (ROZSIRENO.length) console.log('(hledáno i jako: ' + ROZSIRENO.join(' · ') + ' — synonyma ze scripts/utils/pojmy.json)');
 if (vse.length) {
   console.log('\n## NEJLEPŠÍ NÁLEZY napříč vším (' + vse.length + ' míst; víc pojmů → novější → kánon před laby) — čti jen tu sekci (soubor:řádek)');
