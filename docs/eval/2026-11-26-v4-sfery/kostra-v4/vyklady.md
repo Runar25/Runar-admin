@@ -23,7 +23,8 @@ Běží v2: místa, závěry a ✦ pod každým výkladem. Vlastní `RUNAR_SPREA
 | — | **zkouška 1 hotová** (n = 6, texty podagentů, jeden slepý čtenář): Rozcestí řekne na týchž runách něco jiného, Most skoro totéž co Kompas. Hlavní vada je ve zdroji: `KRIZ_VYZNAM` dává runě na místo jednu pevnou větu, takže runa zní ve všech textech stejně a druh mění jen spojovací věty. Závěry sklouzávají k radě („only as long as neither pushes“) | [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) oddíl 17 |
 | — | zkoušky 2–4 (Zrcadlo výkladu; 249 skutečných otázek; Rozcestí s jevištěm) | lab výkladů oddíl 0 C |
 | — | 63 vyřízeno 2026-12-13: Ehwaz na místě překážky má jeden význam z popisu runy, v appce od v5.51 (D 2026-12-13 (4)) | lab výkladů oddíl 17 nález 3 |
-| 64 | napřed rozšířit zdroj na víc vět pro runu a místo a zopakovat Kompas × Most na runách, kde vyšly stejně, ještě před zkouškou Zrcadla? | lab výkladů oddíl 17 |
+| — | **zkouška 1b hotová** (n = 4): širší zdroj (3 věty na stranu) ubral slovníkový tón; Most se oddělil v 1 ze 2 párů a bez toho, čí jsou strany, mate. Kompas „za“ a „před“ čtenář čte jako tvrzení o svém životě a předpověď (i v appce). Závěr s „what it costs“ vyrobil šablonu „X costs Y“ | lab výkladů oddíl 18 |
+| 64 | Most odložit, dokud čtení nemá vstup „kdo jsou dvě strany“ (H133), a dál zkoušet jen Kompas a Rozcestí? | lab výkladů oddíl 18 |
 
 ## Podklady
-[lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) (oddíl 0 pořadí zkoušek; oddíly 1–16 historie, 17 zkouška 1, návrh G ⛔ proti H103) · [závěry spreadů](../../2026-12-05-zakazy-audit/zavery-spreadu.md)
+[lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) (oddíl 0 pořadí zkoušek; oddíly 1–16 historie, 17–18 zkoušky 1 a 1b, návrh G ⛔ proti H103) · [závěry spreadů](../../2026-12-05-zakazy-audit/zavery-spreadu.md)

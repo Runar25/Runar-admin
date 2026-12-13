@@ -671,3 +671,42 @@ zadání, ne z obsahu. Proto se počítá jen nález 1 (co čtenář odnesl), ne
 **Co z toho plyne pro další krok (návrh labu):** dřív než se přidá cokoli dalšího, opravit zdroj: každá runa víc než jednu větu na místo
 (aby dvě čtení téže runy nezněla stejně, kostra H20) a Ehwaz bez „or“. Pak zopakovat Kompas a Most na sadě B, kde vyšly stejně: když
 se ani pak neliší, Most jako samostatný druh nemá smysl.
+
+## 18. Zkouška 1b: Kompas × Most se širším zdrojem (2026-12-13)
+
+**Podklad:** rozbor Gemini ke zkoušce 1 (doslova v [konzultace/2026-12-13-gemini-zkouska1.md](konzultace/2026-12-13-gemini-zkouska1.md); ownerovo slovo
+to není). Beru: oprava Ehwazu (hotovo, v5.51, D 2026-12-13 (4)), širší zdroj před Zrcadlem, strany Mostu jako dva póly, „za“ = síla, ne událost.
+Neberu jeho výčet zakázaných obratů („only as long as / only when / never by“): slovo z pokynu model vysloví (RUNAR_DESIGN „Slova“ bod 3)
+a vada se řeší vstupem, ne zákazem (kostra H18, H74). Místo toho kladný pokyn pro závěr.
+
+**Jak:** runy sady B (střed Ehwaz · nahoře Algiz · dole Eihwaz · vlevo Berkana · vpravo Nauthiz). Zdroj **tři věty na stranu** (první = `KRIZ_VYZNAM`,
+další dvě z ownerových popisů run), dva losy X a Y; **oba druhy dostaly týž los**, takže rozdíl dělá jen druh. Oběma stejné úpravy: „za“ je síla, ne událost;
+závěr *„names what the five hold in tension, or what it costs; it does not set a rule for how things last“*; Most napřed strany jako dva póly. Texty
+psali dva podagenti (**ne produkční model**, bez API), četl jeden slepý čtenář bez označení druhu.
+
+**U1 — Most, los Y**
+> Berkana is a beginning that is real without needing to impress. Nauthiz is a limit, and it sharpens what plenty had blurred. Ehwaz carries the way between them, and the way grows lighter once neither side carries it alone. Algiz lets that bond notice something before it has words, and listen. Eihwaz rubs against that listening, hurrying a change that only grows slowly. The small beginning and the sharp limit both lose their edge when pushed. What is shared grows lighter, but never faster.
+
+**U2 — Kompas, los X**
+> Ehwaz sits at the heart of this, movement that comes from trust between two. Neither side pulls, and still it moves. Berkana set it going, a growth allowed before anyone knew its shape. What was an open beginning has become a shared pace. Algiz helps with a boundary that stays open, firm in shape without closing. Against it Eihwaz wants the branch before the root has taken, and that haste pulls where trust should carry. As things stand, Nauthiz waits ahead like a closed door, showing what truly matters. What two build in trust costs the patience of not knowing where it goes.
+
+**U3 — Most, los X**
+> Berkana lets something grow before anyone knows what it will become. Nauthiz, on its own, is a closed door, and only what truly matters stays standing behind it. Between them Ehwaz moves on trust, with neither side pulling, so each has to let the other keep its own pace. Algiz lets that bond stay open to the world and still hold its shape. Eihwaz rubs where the wish to see the branch comes before the root has taken hold. There the open growth and the closed door start to pull apart. Trust between two costs a patience that neither would choose alone.
+
+**U4 — Kompas, los Y**
+> Ehwaz stands at the heart of this, a way that grows lighter once no one carries it alone. Berkana set it moving, a beginning too small to impress and real all the same. What began quietly is now held by more than one. Algiz helps by sensing something before it has words, and listening. Eihwaz works against that, hurrying a change that only grows slowly, so the listening is cut short. As things stand, Nauthiz lies ahead, a limit that makes plain what plenty had blurred. Sharing the weight costs the speed of carrying it alone.
+
+**Výsledek:**
+1. **Širší zdroj pomohl:** slovníkových vět ubylo a čtenář chce dva texty číst znovu (Kompas X, Kompas Y). Totéž zadání s jednou větou na runu
+   dalo v zkoušce 1 „slovníkové řádky se jménem místa před nimi“.
+2. **Most se od Kompasu oddělil jen v jednom páru ze dvou** (los X: časová osa proti stavu napětí; los Y: obojí „sdílené je lehčí, ale pomalejší“).
+3. **Most bez toho, čí jsou strany, nedrží:** „between them“ čtenář četl jednou jako dvě runy, podruhé jako dva lidi, a byl zmatený. Kdo jsou
+   dvě strany, ví jen člověk. Most tedy potřebuje vstup před tahem, a ten podle H133 přijde až po ověření samotného čtení.
+4. **Můj závěr vyrobil novou šablonu:** všechny čtyři končí „X costs Y“, protože pokyn říká *„what it costs“*. Ozvěna slova ze zadání (RUNAR_DESIGN „Slova“ bod 3).
+5. **Kompas a osa času:** části „co sem vedlo“ a „kam to míří“ dělají text živým, ale v obou Kompasech čtenář četl tvrzení o svém životě
+   (*„What was an open beginning has become a shared pace“*) a předpověď (*„Nauthiz waits ahead like a closed door“*). Platí i pro Kompas v appce.
+
+**Hranice:** 4 texty, jeden čtenář, autoři nejsou produkční model; zdroj rozšířený jen pro 5 run.
+
+**Co z toho plyne (návrh labu):** Most zatím odložit, dokud čtení nemá vstup „kdo jsou dvě strany“ (H133). Dál Kompas a Rozcestí. Před
+zkouškou Zrcadla ještě vyřešit u Kompasu tvrzení o životě v „za“ a předpověď v „před“ a závěr bez slova, které se ozve.
