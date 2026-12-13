@@ -20,3 +20,4 @@ přijde něco nečekaného · Fehu = hojnost.
 nikdy jako mez. Nové významy jsou 📜 kánon, který schvaluje owner. **Kánon děláme my, takže se smí změnit vždy, když se ukáže,
 že to zlepší čtení** (owner 2026-11-03: „kánon je pro nás něco, co se může vždy změnit“) — „stojí to v kánonu“ není argument proti změně. Nejsou to fakta, takže je §23 nezakazuje,
 jen je nepodávej jako doložené. Souvisí: CLAUDE.md §23, CLAUDE.md §21.
+Celá definice, jaké čtení Rúnar dělá (runy jako zdroj sil, tvar od tarotu, dnešní život, mindfulness): `RUNAR_DESIGN.md` „Jaké čtení Rúnar dělá“ — jediné místo, tady se neopakuje.

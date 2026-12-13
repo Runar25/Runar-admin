@@ -495,6 +495,12 @@ PRIPADY = [
  ('chyti', 'verify_ulozeni.js', 'docs/eval/2099-12-30-protipriklad/poznamky.md', 'create', '', '# lab bez README\n'),
  ('chyti', 'verify_ulozeni.js', '.gitignore', 'regex', r'(?m)^soukrome/\r?\n', ''),   # regex: v čisté kopii má .gitignore konce řádků CRLF
  ('nesmi', 'verify_ulozeni.js', 'docs/zdroje/2099-12-30-gemini-protipriklad.md', 'create', '', '# x\nZdroj: Gemini\nDatum: 2099-12-30\nVyužito: zatím nic\n'),
+ # ㊞ jedna definice na pojem (CODE-read 2026-12-13): jiná definice v kánonu, smazaný blok, druhý blok; popření projít musí
+ ('chyti', 'verify_definice.js', 'RUNAR_POPISY_RUN.md', 'append', '', '\nRúnar dělá tradiční výklad run.\n'),
+ ('chyti', 'verify_definice.js', 'RUNAR_DESIGN.md', 'replace', '<!-- /defin' + 'ice -->', ''),
+ ('chyti', 'verify_definice.js', 'memory/working-style.md', 'append', '', '\n<!-- defin' + 'ice:druh-cteni -->\n'),
+ ('obchazka', 'verify_definice.js', 'web/site/index.html', 'append', '', '\n<p>An authentic rune reading.</p>\n'),
+ ('nesmi', 'verify_definice.js', 'RUNAR_POPISY_RUN.md', 'append', '', '\nRúnar nedělá tradiční výklad run.\n'),
 ]
 
 

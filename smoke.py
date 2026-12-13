@@ -1552,6 +1552,15 @@ for _arg in ([], ['--test']):
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[0] if radky else 'kontrola tabulek v zasadach probehla').strip(), r.returncode == 0, '\n'.join(radky[1:]) if r.returncode != 0 else '')
 
+# 2026-12-13 (CODE-read, owner bod 8: „v jiném je to zapsané zase jinak a pokaždé použiješ jinou definici … udělej na to kontrolu“):
+# pojem má JEDNU definici (blok u vlastníka, scripts/utils/pojmy.json → definice) a jiná definice v kánonu, paměti, kódu ani na webu nestojí.
+print('\n' + chr(0x329E) + ' JEDNA DEFINICE NA POJEM (verify_definice.js)')
+for _arg in ([], ['--test']):
+    r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_definice.js')] + _arg,
+                       capture_output=True, text=True, encoding='utf-8')
+    radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+    check((radky[-1] if radky else 'kontrola definic probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
 # ── Výsledek ─────────────────────────────────────────────────
 print()
 print('══════════════════════════════════════════')

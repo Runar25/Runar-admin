@@ -14746,3 +14746,12 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Zjištěno:** větve, které Gemini navrhuje jako „posun“, jsou v kódu od 2026-12-06 (`SFERY_VETY.pokr`). Pokyn pro větu 2 v appce říká opak nového rozhodnutí. V appce se nic nezměnilo.
 - **Nosič:** scripts/verify_kostra_v4.js (H126–H131 v kostře, výměny 25–31 s řádkem, co s nimi)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md` — týž den.
+
+## 2026-12-13 (1) — Jedna definice na pojem: „Jaké čtení Rúnar dělá“ na jednom místě a kontrola rozporů; neplatné oddíly labů se poznají
+
+- **Rozhodl:** owner 2026-12-13 (rozhodnutí) *„už dávno neděláme to, co je tradice … doopravdu neděláme tradiční ani historické výklady. je potřeba tohle opravit … napsat to tak, aby tomu každý rozuměl“*; (pokyn) *„jelikož tohle sám dodržovat nebude, udělej na to kontrolu. to jak ji navrhneš, nechávám na tobě … platí to i pro ostatní konflikty“*.
+- **Co:** definice bydlí v `RUNAR_DESIGN.md` „Jaké čtení Rúnar dělá“ (runy jako zdroj sil, od tarotu tvar, dnešní život, mindfulness; žádný tradiční ani historický výklad). Pojem s jedinou definicí se zapisuje do `scripts/utils/pojmy.json` → `definice` (vlastník, spoušť, věty, které ho definují jinak). `uz_vime.js` při shodě vytiskne platnou definici jako první a u oddílů labů se značkou ⛔ píše „⛔ NEPLATÍ“.
+- **Zjištěno:** hledání v celém repu nenašlo kánon, který by tvrdil tradiční výklad; definice ale nestála nikde celá (paměť, kostra V4, DECISIONS, postup obrazu). Týž den Claude ownerovi poslal jako hotovou Lucernu 1 text z oddílu labu, který byl od 2026-12-11 vyřazený (⛔) — uz_vime to dřív neukazoval. Útok na novou kontrolu našel tiché zelené při prázdných datech; opraveno.
+- **Hranice:** kontrola chytí jen známé věty (`nesmi`); jinými slovy napsaná jiná definice projde, proto spoušť v uz_vime. Laby, archiv a zdroje se nekontrolují.
+- **Nosič:** scripts/verify_definice.js (smoke ㊞, útoky v scripts/protipriklady.py) · scripts/utils/uz_vime.js (platná definice, ⛔)
+- Affected doc(s): `RUNAR_DESIGN.md` „Jaké čtení Rúnar dělá“, `memory/vyznamy-run-historie-jen-zdroj.md` — týž den.
