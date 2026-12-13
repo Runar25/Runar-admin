@@ -501,6 +501,8 @@ PRIPADY = [
  ('chyti', 'verify_definice.js', 'memory/working-style.md', 'append', '', '\n<!-- defin' + 'ice:druh-cteni -->\n'),
  ('obchazka', 'verify_definice.js', 'web/site/index.html', 'append', '', '\n<p>An authentic rune reading.</p>\n'),
  ('nesmi', 'verify_definice.js', 'RUNAR_POPISY_RUN.md', 'append', '', '\nRúnar nedělá tradiční výklad run.\n'),
+ # 2026-12-13 (CODE-read): omezení volného čtení vydávané za omezení tarifu (owner: „s kreditem ma vsechny oblasti“)
+ ('chyti', 'verify_definice.js', 'RUNAR_SPREADY.md', 'append', '', '\nRune Seeker má na výběr jen 3 z 8 oblastí.\n'),
 ]
 
 

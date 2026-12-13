@@ -143,6 +143,16 @@ opus-4-8 in 1889 / out 96 · sonnet-5 in 1889 / out **560** (thinking blow-up, ~
 - Hlas: k volnému čtení a ke čtením z karty (`TIER_FEATURES`, DECISIONS 2026-10-10 (42))
 - Purpose: entry point, credit buyer, gift card recipient
 
+<!-- definice:rune-seeker-kredit -->
+**Rune Seeker bez kreditu a s kreditem (jediná definice; kontrola `scripts/verify_definice.js`):**
+- **Bez kreditu** má jen **jedno volné čtení** po registraci: jen single a zúžené volby před tahem (prvních N oblastí a hledání,
+  `TIER_LIMITS.rune_seeker.free_reading_*`, `_volneCteniDalsi` v `v2/runar-app.js`). Hlas k němu jednou.
+- **S kreditem** má všechny výklady a **všechny volby před tahem**, stejně jako předplatitel. Co dostane navíc k čtení (hlas, Ask,
+  deník), určuje tarif (`TIER_FEATURES`); kolik čtení má v ceně, určují kredity.
+- **„Volné čtení“ = jen tohle jedno čtení zdarma.** Omezení volného čtení není omezení tarifu Rune Seeker. Nepřihlášený návštěvník
+  čtení nemá (Visitor výš).
+<!-- /definice -->
+
 ### Standard (~$28/month)
 - monthly reading-unit limit: `TIERS.standard.monthly_readings` (`v2/runar-config.js`)
 - All spreads including Yggdrasil, any time (winter solstice = more strength in the tree — intention, not built yet; `RUNAR_TREE.md`)
