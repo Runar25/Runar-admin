@@ -531,7 +531,9 @@ def rozhodni(vstup):
     mapa = json.loads(cti(MAPA))
     mapa['oblasti'] = mapa['oblasti'] + spouste_pameti()   # spouště z hlaviček pamětí (2026-12-03)
     hit = oblasti_pro(cesty, volny, mapa, obsah)
-    if dalsi_nastroj(tool): hit = [o for o in hit if o['oblast'].startswith('paměť ')]
+    # Podagent a web dostanou jen spouště z pamětí; z mapy jen oblast, jejíž „obsah“ výslovně míří na nástroj (2026-12-13, owner:
+    # „pravidla pro tvorbu podobných agentů tak, aby každá session šla a věděla, co má dělat“ → oblast „soudci a slepí čtenáři“).
+    if dalsi_nastroj(tool): hit = [o for o in hit if o['oblast'].startswith('paměť ') or '[[nastroj:' in o.get('obsah', '').replace(chr(92), '')]
     if not hit: return None
     p, s = nacti_stav(vstup.get('session_id') or 'nosid')
     projdi_prepis(vstup.get('transcript_path'), s)
@@ -745,6 +747,10 @@ def samotest():
         V('WebFetch', sid='p73', url='https://example.com', prompt='co tam je')))
     chk('74. podagent mapu pravidel nedostane (brána uz_vime, docs)', (lambda d: not d or 'pravidla a docs' not in d)(
         V('Agent', sid='p74', prompt='zapiš do RUNAR_DECISIONS.md', description='x')))
+    chk('76. podagent slepý čtenář → ukáže postup pro agenty (oblast mapy se spouští [[nastroj:Agent]])', (lambda d: d and 'soudci a slepí čtenáři' in d)(
+        V('Agent', sid='p76', prompt='You are a blind reader. Judge these lines.', description='x')))
+    chk('77. obyčejný podagent postup pro agenty nedostane', (lambda d: not d or 'soudci a slepí čtenáři' not in d)(
+        V('Agent', sid='p77', prompt='Shrň soubor README.', description='x')))
     chk('28. grep OK|FAIL && commit → past', V('Bash', sid='p3', command='node x.js | grep -E "^(OK|FAIL)" && git commit -m x') is not None)
     chk('30. holý cat > /dev/null → past', V('Bash', sid='p5', command='X=1; cat > /dev/null; echo a') is not None)
     chk('31. cat se souborem a cat <<EOF projdou', V('Bash', sid='p6', command='cat soubor.txt | head') is None and V('Bash', sid='p7', command='cat <<EOF' + chr(10) + 'ahoj' + chr(10) + 'EOF') is None)
