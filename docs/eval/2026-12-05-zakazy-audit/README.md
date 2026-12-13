@@ -1,5 +1,7 @@
 # Audit zákazů: co brání Rúnarovi mluvit lépe a kde si pravidla odporují (CODE-read 2026-12-05)
 
+**Stav labu:** uzavřeno 2026-12-13 — co owner rozhodl, je v jádru kostry V4 (4J2, 4J3, 4J5, 4J8, 4J11); co zbývá rozhodnout, je otevřené 42 v rozcestníku `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`. Závěry výkladů (`zavery-spreadu.md`) vede karta výklady.
+
 **Otázka:** které zákazy v promptu, kostrách, postupech a kontrolách omezují, jak Rúnar mluví — odkud jsou, na čem stojí a kde odporují
 textu, který owner schválil?
 **Výsledek:** 16 témat rozporů (oddíl 2). Nejtěžší: figura „X does not Y; it Z“ je schválená a zároveň hlášená jako vada; hero citát

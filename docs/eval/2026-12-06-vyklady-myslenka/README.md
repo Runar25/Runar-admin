@@ -10,7 +10,7 @@ od 2026-12-06 (6); záznam 2026-12-03 (2) je tím změněný. Co platí, stojí 
 
 ## 0. Co platí teď u výkladů — NE TADY
 
-**Co platí, nestojí v labu.** V4 pro výklady: kostra V4 oddíl 2, řádek „spready (výklady)“ (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md`). Co mají výklady dnes v produkci: `RUNAR_SPREADY.md` a kód (✦: blok `myslenka-ve-vykladech`; kdo na co dosáhne: `RUNAR_PRICING.md` blok `rune-seeker-kredit`). Tady je jen pořadí zkoušek; oddíly 1–16 jsou historie.
+**Co platí, nestojí v labu.** V4 pro výklady: karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` (tam patří i výsledky zkoušek). Co mají výklady dnes v produkci: `RUNAR_SPREADY.md` a kód (✦: blok `myslenka-ve-vykladech`; kdo na co dosáhne: `RUNAR_PRICING.md` blok `rune-seeker-kredit`). Tady je jen pořadí zkoušek; oddíly 1–16 jsou historie, 17 zkouška 1 (výsledek je v kartě).
 
 **C. Co se dělá teď (pořadí podle bodu 12: napřed čtení, vstupy potom).** Zkoušky schválil owner (2026-12-13 bod 15: *„ok. 1-5 ok“*).
 1. Kompas, Most, Rozcestí na stejných pěti runách, bez dalších vstupů: funguje samo čtení?

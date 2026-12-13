@@ -20,7 +20,10 @@ Běží v2: místa, závěry a ✦ pod každým výkladem. Vlastní `RUNAR_SPREA
 ## Hluchá místa a otevřené
 | # | otevřené | odkud |
 |---|---|---|
-| — | zkoušky 1–4 (Kompas, Most, Rozcestí na týchž runách; Zrcadlo výkladu; 249 skutečných otázek; Rozcestí s jevištěm) | [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) oddíl 0 C |
+| — | **zkouška 1 hotová** (n = 6, texty podagentů, jeden slepý čtenář): Rozcestí řekne na týchž runách něco jiného, Most skoro totéž co Kompas. Hlavní vada je ve zdroji: `KRIZ_VYZNAM` dává runě na místo jednu pevnou větu, takže runa zní ve všech textech stejně a druh mění jen spojovací věty. Závěry sklouzávají k radě („only as long as neither pushes“) | [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) oddíl 17 |
+| — | zkoušky 2–4 (Zrcadlo výkladu; 249 skutečných otázek; Rozcestí s jevištěm) | lab výkladů oddíl 0 C |
+| 63 | Ehwaz má v `KRIZ_VYZNAM` dva významy spojené „or“; čtenář ho ve dvou textech nepochopil. Platí i pro Kompas v appce: opravit hned (nová verze promptu)? | lab výkladů oddíl 17 nález 3 |
+| 64 | napřed rozšířit zdroj na víc vět pro runu a místo a zopakovat Kompas × Most na runách, kde vyšly stejně, ještě před zkouškou Zrcadla? | lab výkladů oddíl 17 |
 
 ## Podklady
-[lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) (oddíl 0 pořadí zkoušek; oddíly 1–17 historie, návrh G ⛔ proti H103) · [závěry spreadů](../../2026-12-05-zakazy-audit/zavery-spreadu.md)
+[lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) (oddíl 0 pořadí zkoušek; oddíly 1–16 historie, 17 zkouška 1, návrh G ⛔ proti H103) · [závěry spreadů](../../2026-12-05-zakazy-audit/zavery-spreadu.md)
