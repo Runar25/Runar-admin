@@ -1,5 +1,7 @@
 # Kenaz se sférami ve v2 — testovací základ (P22)
 
+**Stav labu:** uzavřeno 2026-12-13 — co platí o větách čtení, je v kartě [single](../2026-11-26-v4-sfery/kostra-v4/single.md) (vzor vět `kenaz-vety-navrh.md` oddíl 6 zůstává podkladem), o sférách a obrazech v kartě [síly, sféry a obrazy](../2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md). Věty Kenazu V4 v appce se dál čtou slepě přes `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json` (karta single je V POHYBU).
+
 *CODE-read 2026-12-01. Owner: „pracovní předělání v2 se sférami nemůže být dobrý základ na testování?“ · „udělej mi to na Kenaz a já ho budu
 testovat na produkci … dopiš, co chybí. Alespoň si zjistíš, jak psát obrazy pro sféry“ · „místo zápalka svíčka“ · „ne každý obraz musí mít
 přesah do ostatních sfér“. Vlastní: sféry Kenaz pro v2, tabulku obraz × sféra a nové obrazy. Postup psaní obrazů: `docs/postup-obraz.md`.*
