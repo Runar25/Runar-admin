@@ -1456,6 +1456,42 @@
      "otázka"
     ]
    }
+  },
+  "H133": {
+   "typ": "směr",
+   "overeno": "sedí s H6, H26 (výklady až po single) a H103 (před čtením jen emoce); návrh G labu výkladů (vstupy před tahem) tím padá",
+   "puvod": {
+    "otisk": "9f80479e7f15",
+    "kde": [
+     "2026-12-13 16:22 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H134": {
+   "typ": "rozhodnutí",
+   "overeno": "Zrcadlo v kostře psané dopředu ke sféře (H122); u výkladů se zkusí i generované — rozhodne zkouška, kostra se mění až po ní",
+   "puvod": {
+    "otisk": "a220d535201f",
+    "kde": [
+     "2026-12-13 16:22 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H135": {
+   "typ": "pokyn",
+   "overeno": "sedí s CLAUDE.md §2 (IS primární, myslet islandsky); čeština zůstává pracovní popisek labu",
+   "puvod": {
+    "otisk": "35d120d9e80c",
+    "kde": [
+     "2026-12-13 14:33 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

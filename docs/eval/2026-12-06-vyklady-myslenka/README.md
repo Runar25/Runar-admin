@@ -3,36 +3,14 @@
 **Vlastní jen:** návrh myšlenky ✦ pro výklady (Norny, Kříž, Podkova, Yggdrasil), opravu závěru Yggdrasilu a návrhy dynamiky výkladů.
 Závěry výkladů vlastní `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md`. Myšlenku ✦ u single vlastní `v2/runar-character.js`.
 Co dnes výklady mají, vlastní kód a definice v `RUNAR_SPREADY.md` (blok `myslenka-ve-vykladech`): ✦ stojí pod každým výkladem
-od 2026-12-06 (6); záznam 2026-12-03 (2) je tím změněný. **Čti napřed oddíl 0**, oddíly 1–16 jsou historie: odkud to přišlo a proč.
+od 2026-12-06 (6); záznam 2026-12-03 (2) je tím změněný. Co platí, stojí v kostře V4 (oddíl 2, „spready (výklady)“); lab je pořadí zkoušek (oddíl 0) a historie.
 
 **Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
 **Stav (nejnovější je oddíl 8 — Kompas EN podle významu, v5.48 na zkoušku):** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (6)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.
 
-## 0. Co platí teď u výkladů (čti jako první; zdroj u každého řádku; pod tím je jen historie)
+## 0. Co platí teď u výkladů — NE TADY
 
-**A. Produkce (v2) — zdroj kód.**
-| co | platí | zdroj |
-|---|---|---|
-| výklady | Norny, Kříž (EN Compass), Podkova, Yggdrasil; místa a záměr | `RUNAR_SPREADY.md`; ceny `SPREAD_COSTS` |
-| kdo | přihlášený s kreditem nebo předplatitel; návštěvník ne; volné čtení zdarma je jen single | `RUNAR_PRICING.md` blok `rune-seeker-kredit` |
-| text | jeden plynoucí text, po částech k runám; klepnutí na runu zvýrazní zlatě její část | `_renderSegments`, `.seg-active` (`v2/runar-reading.js`, `runar-reader.css`) |
-| místa na obrazovce | při tahu jen čísla ①②③; jméno místa je jen v popisku po najetí myší (Kříž, Podkova, Yggdrasil), u Norn ani to; na telefonu se neukáže | `v2/runar-reader.html` sloty (`title`) |
-| závěr | každý výklad má vlastní závěr | `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` |
-| ✦ | pod každým výkladem pro tarify s `reading_thought` | `RUNAR_SPREADY.md` blok `myslenka-ve-vykladech` |
-| Kříž EN | čte se podle významu run na místech a končí jedním sdělením celku (zkouška v appce) | DECISIONS 2026-12-07 (3), oddíl 8 |
-
-**B. V4 pro výklady — zdroj kostra V4** (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md`).
-| co | platí | zdroj |
-|---|---|---|
-| kdy | výklady běží na v2; V4 pro ně přijde, až bude hotové single | kostra oddíl 2 „spready“ (✅, H6, H26); owner 2026-12-13 bod 12: *„napred potrebujeme zjistit, ze nam bude fungovat cteni tak jak chceme pak do nej muzeme zacit pridavat dalsi vstupy“* |
-| jádro | 4J1–4J11 platí pro všechno ve V4, tedy i pro výklady | kostra oddíl 3 |
-| vstupy před čtením | jen emoce (volitelná); jiné ne. Jeviště se vybírá až v Lucerně 1 | kostra oddíl 2 „single“ (H103), „Zrcadlo“, „Lucerna“ |
-| po čtení | Rune Seeker ✦ · Standard Zrcadlo a Lucerna 1 (Zrcadlo nahrazuje ✦) · Premium navíc Lucerna 2 | kostra oddíl 2 (H126), oddíl 5 „myšlenka ✦“ |
-| Lucerna 1 | v první verzi jen připravené volby, vlastní otázka později | kostra oddíl 2 „Lucerna“ |
-| Zrcadlo | kostra: psané dopředu bez modelu, ke sféře. U výkladů se zkusí obě verze, generované i z knihovny | kostra oddíl 2; owner 2026-12-13 bod 9: *„ano. zkusime obe verze.“* |
-| jeviště | pět jevišť V4 | kostra oddíl 2 „Lucerna“ (H118); owner 2026-12-13 bod 13 |
-| jména | druhy výkladu a místa se tvoří anglicky a islandsky, každé ve svém jazyce; čeština je jen pracovní popisek | owner 2026-12-13 bod 14; CLAUDE.md §2 |
-| druhy výkladu | podle toho, co runy na místech znamenají (Kompas, Most, Rozcestí, Tvoření, Koloběh jsou pracovní popisky) | oddíl 12, owner „podle významu“ |
+**Co platí, nestojí v labu.** V4 pro výklady: kostra V4 oddíl 2, řádek „spready (výklady)“ (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md`). Co mají výklady dnes v produkci: `RUNAR_SPREADY.md` a kód (✦: blok `myslenka-ve-vykladech`; kdo na co dosáhne: `RUNAR_PRICING.md` blok `rune-seeker-kredit`). Tady je jen pořadí zkoušek; oddíly 1–16 jsou historie.
 
 **C. Co se dělá teď (pořadí podle bodu 12: napřed čtení, vstupy potom).** Zkoušky schválil owner (2026-12-13 bod 15: *„ok. 1-5 ok“*).
 1. Kompas, Most, Rozcestí na stejných pěti runách, bez dalších vstupů: funguje samo čtení?
