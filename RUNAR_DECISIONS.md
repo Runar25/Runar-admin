@@ -14773,3 +14773,13 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Hranice:** stroj nepozná, že je pravidlo v kartě zapsané špatně — jen že stojí na ownerově rozhodnutí; čidlo (lab se hýbe a není na kartě ani na stole) nepozná, kdy práce skončila, proto jen upozorní; H na konec řádku mají jen nově psané řádky, přenesené ne.
 - **Nosič:** scripts/verify_kostra_v4.js (pre-commit; 45 útoků `--test`; `--kod` obnoví blok, `--cidlo` pro kartu session) · hooks/claude/runar-oznameni.py (k pojmu ve zprávě karta se stavem, nově i výklady) · hooks/claude/runar-context.py (karta session: karty V POHYBU, Na stole, POZOR) · scripts/verify_hooky_claude.py · scripts/utils/pravidla_mapa.json (dramaturgie vět = karta single)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` a `kostra-v4/`, `memory/v4-otevrene-otazky-8a.md`, `RUNAR_SPREADY.md` — týž den.
+
+## 2026-12-13 (4) — Kompas EN: Ehwaz na místě překážky jen jeden význam, z ownerova popisu runy (v5.51)
+
+- **Zjištěno:** zkouška 1 výkladů (lab výkladů oddíl 17, texty podagentů, jeden slepý čtenář): Ehwaz měl v `KRIZ_VYZNAM` dva významy spojené „or“
+  (*„two pulling different ways, or a task handed over but never let go of“*); čtenář ho ve dvou textech nepochopil. Druhá polovina nestojí v ownerově
+  popisu runy ani v lidských situacích — připsal ji CODE-read 2026-12-07, ačkoli komentář u dat tvrdí, že zdroj je ownerův popis.
+- **Co:** Ehwaz na místě překážky = *„two pulling different ways, until the movement falls apart“* (popis Ehwaz A: *„Když jeden táhne jinam než druhý,
+  pohyb se rozpadá.“*). Prompt `v5.51-ehwaz-one`. IS Kompas `KRIZ_VYZNAM` nepoužívá; golden vzorky beze změny (Ehwaz v nich není).
+- **Rozhodl:** CODE-read jako opravu vlastní vady v datech (§20); owner k tomu dostal rozbor Gemini, který opravu doporučuje (ownerovo slovo to není).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` (otevřené 63 vyřízeno) — v témže commitu.
