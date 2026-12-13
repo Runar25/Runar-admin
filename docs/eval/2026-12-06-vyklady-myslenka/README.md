@@ -353,7 +353,7 @@ Ownerova slova jsou tu oddělená od Gemini. Pasáž Gemini „co odpovědět Cl
 | Tvoření | jak něco vzniká | kříž | tvar | co vydrží | základ | co to žene | odpor materiálu | základ → boky → tvar → co vydrží |
 | Koloběh | co se opakuje | kříž | kde se to může otočit | jak se to ukazuje | jak se na to odpovídá | co to spouští | co to drží v chodu | po obvodu → střed |
 
-Změny proti Gemini: Rozcestí „společná cena“ → „co zůstane, ať vede kterákoli“ (cena předpokládá ztrátu); Kruh → Koloběh a „skrytý zisk / co to chrání“ → „co to drží v chodu“. Jména v IS a EN se napíšou až po zkoušce.
+Změny proti Gemini: Rozcestí „společná cena“ → „co zůstane, ať vede kterákoli“ (cena předpokládá ztrátu); Kruh → Koloběh a „skrytý zisk / co to chrání“ → „co to drží v chodu“. ~~Jména v IS a EN se napíšou až po zkoušce.~~ ⛔ Opraveno 2026-12-13: jména se tvoří anglicky a islandsky od začátku (oddíl 15); česká jména v tabulce jsou jen pracovní popisky.
 
 **Jde to ještě lépe:**
 - Runy se po tahu můžou otáčet v pořadí čtení daného druhu (u Mostu napřed oba břehy, pak most). Člověk tak vidí, jak výklad čte, a nemusí se to vysvětlovat.
@@ -483,7 +483,7 @@ Rune Seeker s kreditem má všechny oblasti (`buildPills`, `v2/runar-app.js`: li
 
 | | vstup před tahem | po čtení |
 |---|---|---|
-| volné čtení bez kreditu | Kompas (případně jeden další druh), omezená jeviště jako dnes | ✦ |
+| ~~volné čtení bez kreditu~~ | ⛔ opraveno 2026-12-13 (oddíl 15): volné čtení je jen single, výklad v něm není (definice `rune-seeker-kredit`, RUNAR_PRICING.md) | |
 | Rune Seeker s kreditem | druh výkladu + jeviště (volitelně) | ✦ + ochutnávka Lucerny 1 |
 | Standard | totéž | Zrcadlo + Lucerna 1 (jeviště zvolené před tahem se znovu neptá) |
 | Premium | totéž + vlastní otázka přes dekodér | + Lucerna 2 |
@@ -507,4 +507,59 @@ Rune Seeker s kreditem má všechny oblasti (`buildPills`, `v2/runar-app.js`: li
      při opuštění pole; text se z dekodéru neukládá.
   3. Krizi musí znovu zkontrolovat i server při samotném čtení. Kontrolu jen v prohlížeči jde obejít (§13 všechny cesty).
   4. Dekodér je volání modelu navíc → přepočet ceny Premium čtení (`RUNAR_PRICING.md`) před spuštěním.
-- Gemini nově navrhuje přejmenovat „Tvoření“ na „Tvarování“ nebo „Vznik“. Jméno se vybere až se jmény v IS a EN (§2), ne jen česky.
+- Gemini nově navrhuje přejmenovat „Tvoření“ na „Tvarování“ nebo „Vznik“. ⛔ Opraveno 2026-12-13 (owner: jména podle EN od začátku, ne podle češtiny): jména druhů a míst se tvoří anglicky a islandsky, každé ve svém jazyce (§2), čeština je jen popisek pro nás. Viz oddíl 15.
+
+## 15. Celý návrh výkladů krok po kroku: slabiny a nejlepší řešení (2026-12-13) — čeká na ownera
+
+**Zadání ownera:** *„cele to poraden zkontroluj a projdi krok po kroku. podivej se na to ze vsech uhlu a najdi nejvetsi slabiny, najdi nejlepsi reseni.“*
+Další rozhovor s Gemini (https://share.gemini.google/UZfuJY7izQpw) k návrhu G jen přitakává. Nové v něm je jedno: ochutnávka Lucerny 1
+pro Rune Seekera má být jen náhled, jinak oslabí důvod přejít na Standard. To beru.
+
+**Jak se stala chyba s Rune Seekerem a co ji teď hlídá:** kód to říkal správně (komentář u `free_reading_areas`: „Volné čtení má zúžené
+volby“), jenže klíč stojí pod `TIER_LIMITS.rune_seeker` a já ho četl jako omezení celého tarifu. Do té doby to nebylo nikde zapsané
+jako jedna definice. Teď je: blok `rune-seeker-kredit` v RUNAR_PRICING.md. `uz_vime.js` ho vytiskne jako první u slov Rune Seeker, kredit,
+volné čtení, zdarma a tarif. `verify_definice.js` zastaví větu typu „Rune Seeker má jen 3 z 8 oblastí“ (útok v `protipriklady.py`).
+Z definice plyne ještě jedna moje chyba v oddílu 14: volné čtení je jen single, takže u výkladů žádné „čtení zdarma“ není (opraveno).
+- **Hranice:** kontrola chytí jen známé tvary věty. Labů (`docs/eval`) se netýká.
+- **Zbývá:** ve V4 se slovem „volné čtení“ myslí čtení bez zvolené sféry (kostra ř. „17 volné čtení bez sféry“, plan-testu T7, v4-v2-mapa),
+  v appce jedno čtení zdarma. Jedno slovo pro dvě věci. Přejmenovat ve V4 na „čtení bez sféry“, nebo ho vymezit, je otázka pro ownera,
+  protože ve V4 ho tak používá i on.
+
+**Řetěz krok po kroku (G):**
+
+| krok | co | největší slabina | řešení |
+|---|---|---|---|
+| 0 | kdo přichází | — | výklad čte jen přihlášený s kreditem nebo předplatitel; volné čtení je single (definice) |
+| 1 | emoce | u výkladů nerozhodnutá; single V4 ji má volitelně (H103) | zatím ne; nejdřív se ověří na single |
+| 2 | vlastní otázka (Premium) | dekodér nikdo nezměřil; krize; IS; cena; přepnutí člověk přehlédne | změřit dekodér na našich skutečných otázkách (zkouška 4), krize i na serveru, přepnutí otestovat (zkouška 5, owner: „musí se otestovat“) |
+| 3 | druh výkladu | jména vznikla česky; většina lidí nevolí nic (oblast v v2 si zvolilo 7 z 36 Kompasů) | jména anglicky a islandsky, každé ve svém jazyce, se slepou zkouškou „co čekáš, že ti tenhle výklad řekne“; Kompas předvybraný |
+| 4 | jeviště (volitelné) | ve V4 jich je 5, appka má 8 oblastí; nevíme, jestli výklad zpřesní | platí 5 jevišť V4; zkouška 2 |
+| 5 | tah a otáčení run v pořadí čtení | — | (owner 16: zkusit) |
+| 6 | výklad (jediný text od modelu) | Rozcestí bez otázky: člověk neví, která runa je která cesta | zkouška 2 i s variantou, kde si člověk cesty před tahem pojmenuje dvěma slovy |
+| 7 | po výkladu pro Rune Seekera ✦ | **DECISIONS 2026-12-03 (2): ✦ je ze všech výkladů pryč**, důvod owner neuvedl; vrátit ji jde jen s pojmenovanou vadou (§21). Bez ✦ dostane Rune Seeker po výkladu nic | otázka pro ownera |
+| 8 | Zrcadlo (Standard) | kostra: Zrcadlo je psané dopředu, bez modelu, ke sféře. Pro pět run to dopředu napsat nejde; owner 2026-12-12: *„generovane bude i zrcadlo“*. Generované = další volání, islandština bez ověření a model musí udržet prázdné místo i opěrný bod | zkouška 3: generované proti Zrcadlu středové runy z knihovny (ověřené, zdarma) |
+| 9 | Lucerna 1 | stejné jako u Zrcadla; ochutnávka pro Rune Seekera jen náhled | jeviště z kroku 4 se znovu neptá; text stejně jako Zrcadlo podle zkoušky 3 |
+| 10 | Lucerna 2 (Premium) | stejné | stejné |
+| 11 | uložení | — | jako dnes; čtení pro někoho jiného se neukládá |
+
+**Napříč:**
+- **Moc voleb před tahem:** Premium by měl otázku, druh a jeviště, k tomu možná emoci. Single V4 má jednu volbu. Řešení: pole otázky
+  nahoře, druh a jeviště jako dvě krátké řady s předvolbou, emoce u výkladů zatím ne.
+- **Jazyk:** jména druhů, míst a řádek „proč“ u přepnutí vznikají anglicky a islandsky, každé ve svém jazyce. IS je primární (§2),
+  čeština jen pracovní popisek. Tabulka druhů v oddílu 11 je proto jen pracovní.
+- **Cena:** generované Zrcadlo i dekodér jsou volání navíc. Knihovna podle středové runy je zdarma.
+
+**Nejlepší řešení teď:** G + výklad je jediný text od modelu. Vrstvy po něm se napřed zkusí z knihovny podle středové runy a porovnají
+s generovanými. Dekodér se před stavbou změří na skutečných otázkách. Jména se tvoří anglicky a islandsky.
+
+**Zkoušky, od nejlevnější rozhodující (bez API, texty píšou podagenti a nesou označení „není z produkčního modelu“):**
+1. Kompas, Most, Rozcestí na stejných pěti runách (schváleno, owner 17).
+2. Rozcestí bez jeviště, s jevištěm práce a s cestami pojmenovanými člověkem.
+3. Zrcadlo výkladu generované proti Zrcadlu středové runy z knihovny; slepě, zkouška dvou čtení a „co nového přidá“.
+4. Dekodér na 249 skutečných otázkách (28 ze čtení, 221 z Asku; texty mimo repo): kolik správně zařadí druh a jeviště, kolik chytí krizi, kolik předpovědí přeloží.
+5. Přepnutí druhu v náhledu obrazovky: tiché, označené s řádkem proč, potvrzení klepnutím. Vyzkouší owner.
+
+**Otevřené:**
+1. Co dostane Rune Seeker po výkladu, když je ✦ od 2026-12-03 ze všech výkladů pryč?
+2. Smí zkouška 3 postavit proti generovanému Zrcadlu i Zrcadlo středové runy z knihovny?
+3. Má se „volné čtení“ ve V4 přejmenovat na „čtení bez sféry“?
