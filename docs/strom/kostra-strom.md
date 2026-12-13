@@ -72,12 +72,13 @@ zbyly jen barvy a tvary run, tedy náhoda z tahu. To odporuje oddílu 1.
 4. **Dnes** názvy polí do kreslení prosakují (tabulka oblastí v `runar-branch.js`, převod seekingu v `runar-tree.js`). Krok k téhle stavbě
    je vytáhnout je do jedné tabulky; kresba ownerova stromu se tím nesmí změnit ani o bod.
 5. **Čím osy krmit ve V4** rozhodne owner, až bude V4 stát (oddíl 7). Kandidáti z kostry V4: sféra, jeviště z Lucerny 1, nálada, hloubka,
-   kam člověk došel, poznámka v deníku.
+   kam člověk došel, poznámka v deníku. Co každý z nich je, vlastní karty kostry V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4/`):
+   jeviště → `lucerna.md` · sféra → `sfery-a-obrazy.md` a `single.md` · nálada → `emoce.md`. Tady se neopisují.
 
 ## 7. Otevřené
 | # | otázka | proč |
 |---|---|---|
-| 1 | Co ve V4 krmí **stranu**? Kandidát: jeviště z Lucerny 1 (vztahy · práce a tvoření · směr a rozhodnutí · já a moje návyky · tělo a energie) | jeviště zná jen Standard a výš; strom by pak ukazoval tarif |
+| 1 | Co ve V4 krmí **stranu**? Kandidát: jeviště z Lucerny 1 (výčet vlastní karta `kostra-v4/lucerna.md`) | jeviště zná jen Standard a výš; strom by pak ukazoval tarif |
 | 2 | Co ve V4 krmí **výšku**? Čas (minulost · teď · budoucnost) V4 jako vstup nemá | bez výšky rozhoduje jen pořadí vzniku |
 | 3 | Co ve V4 krmí **zakončení** větvičky, nebo zmizí? | seeking ve V4 není |
 | 4 | Kam patří **sféra**? Je to hlavní volba člověka ve V4, ve stromě zatím místo nemá | oddíl 1: strom stojí na volbách |
