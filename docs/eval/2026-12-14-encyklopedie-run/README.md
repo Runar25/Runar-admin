@@ -1,0 +1,191 @@
+# Encyklopedie run — rozbor návrhu, slepá místa, tři jiná řešení a doporučení (CODE-read, 2026-12-14)
+
+**Stav labu:** otevřeno — rozbor a návrh, nic se nestaví, dokud owner neodpoví na otázky v oddílu 11. Bez API.
+**Zdroj:** tři rozhovory ownera s Gemini, přečtené celé (2026-12-14): rejstřík a kam myšlenka došla v
+[../2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md).
+**Na kostře:** řádek „Na stole“ v [../2026-11-26-v4-sfery/kostra-v4.md](../2026-11-26-v4-sfery/kostra-v4.md); karta vznikne, až owner rozhodne, kde
+encyklopedie bydlí (otázka 1). Do historie kostry (H) se jeho slova zapíšou s rozhodnutím, ne dřív.
+
+**Zadání ownera (2026-12-14, doslova):** *„kazda runa bude popsana od A do Z. a bude to navrzeno tak aby to vyhovovalo jak cteni tak staticke
+cteni, osobni vyklad jeden an jednoho.“* — *„je to vlastne doplneni V4 takze na to neporovnavas s V4 ale klades si otazku, jak celou strukturu
+navrhnou, aby pasovala do systemu.“* — *„osobni vyklad jedna na jedna bude vyuzivat zatim jen admin … to ted resit nebudeme, ale musi se stim
+pocitat.“* — *„kdy tvorime novou runu do encyklopedije je potreba hlidat ze kazda navrhovana veta jako vzorova je skontorlovana s tim co se v rune
+uz pise. ze obrazy nepopisuji porad to stejne.“*
+
+Ownerova slova ke Gemini, ze kterých to vyrostlo: *„sami sebe limitujeme jelikoz potrebujem neco co bych nazval encyklopedii runy a run“* ·
+*„zatim.pracovat s minimem tak aby jsme udelali kompletni cteni od zivotni runy, pres denni runu az po lucernu 2“* · *„Encyklopedije bude pozdeji
+nejspis pouzita pro rucni vykladani run s klientem jeden na jednoho“* · *„Cele by to melo byt napsane anglicky.“*
+
+## 1. Kam myšlenka došla (návrh Gemini, zkráceně)
+1. Každá runa = jeden soubor ve třech zónách. **Zóna A** (zákulisí): kořeny a fakta, hmotná paleta, tělo a psychologie, otázky pro výklad 1:1,
+   typované vazby na runy (prev, next, friction, scale, balance), hranice tónu. Terapeutický slovník tu smí, do appky ani do promptu nejde nikdy.
+2. **Zóna B** (jeviště): sféry, runa dne ve třech typech, čtení se dvěma větvemi, ✦, Zrcadlo, Lucerna 1 (6 tlačítek), Lucerna 2 — v EN, psané předem,
+   pro slepého čtenáře A a B. Varianty (víc ✦, víc Zrcadel, tři Lucerny 2) se jen pojmenují, zatím se nepíšou.
+3. **Zóna C**: životní runa jako šest týdnů složených z A a B (obrys → tělo → paradox → cena a stín → sousední runy → ticho a deník).
+4. Hlavička YAML (id, weight light/neutral/heavy, status DRAFT / BLIND_TESTED / APPROVED), sféry S1–S3 = osy tabulky v zóně A, stroj hlídá,
+   že kód sahá jen do zóny B. Vzor: Kenaz, pak Hagalaz jako těžká runa.
+
+## 2. Co už máme — encyklopedie je z velké části napsaná, jen rozházená
+Návrh Gemini o ničem z toho neví a staví vedle. To je největší slepé místo: druhý zdroj pravdy vedle prvního je přesně ten „bordel“, který owner
+nechce, a kostra to zakazuje (nový pojem nestaví vedle karty nic nového).
+
+| část encyklopedie | kde to už je | kolik run |
+|---|---|---|
+| páteř významu (ownerův hlas) | `RUNAR_POPISY_RUN.md` — statický popis, Tiwaz a Ehwaz ve dvou zněních | 25 |
+| síly runy s citací z popisu, jejich fyzické podoby | `knihovna/sfery-vrstvy.json` → `vrstvy` | 7 (Kenaz, Hagalaz, Isa, Raidho, Gebo; Jera a Othila částečně) |
+| sféry = děj mezi silami, lidská situace, stín, souboj | týž soubor → `sfery` | 7 |
+| obrazy se známkami, co owner pochválil a odmítl | `knihovna/obrazy*.json`, `pochvalene-obrazy.json`, `stare/` | Kenaz, Hagalaz |
+| lidské situace (archetypy pro Zrcadlo) | `knihovna/lidske-situace.md` | Kenaz |
+| napětí runy jednou větou, 77 obrazů | `2026-11-09-v2-vyklad-z-v3/napeti/` | 25 |
+| dnešní významy a stíny, cesty run | `2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md`, `2026-11-23-kostra-cteni/cesty-25-run-v2.md` | 25 |
+| mapa 68 sfér od Gemini (k projití, otázka 15b) | `retezec-gemini.md` oddíl 5 | 25 |
+| mytologie, roční doby, svátky | `RUNAR_MYTOLOGIE.md` | 25 |
+| data runy (aett, pořadí, klíčová slova, element, svět) | `v2/runar-runes.js` (`RUNES`) | 25 |
+| obrazy v2 do promptu | `RUNE_IMAGES` v `v2/runar-character.js` | 25 |
+| životní runa (půlměsíc narození, výklad ve třech částech) | DECISIONS 2026-09-27 (5), `RUNAR_DESIGN.md` „Life Rune výklad“ | 24 (Blank nikdy) |
+| statické čtení s hlasem v Kolekci, veřejné stránky run | `runar_static_audio`, DECISIONS 2026-11-02 (7) | 25 |
+
+Závěr: encyklopedie nemá být nový text, ale **jeden domov**, do kterého se tohle sestěhuje, doplní a odkud se všechno čte. Tím se zároveň vyřeší
+otevřené body kostry 4 a 5 (třídění podkladů V4).
+
+## 3. Slepá místa návrhu Gemini
+1. **Druhý zdroj pravdy** (oddíl 2). Zóna A Kenazu je napsaná znovu a chudší než to, co v `sfery-vrstvy.json` už je s citacemi z ownerova popisu.
+2. **Model runy se vrací o krok zpět.** U nás má runa **síly** a sféra je **děj mezi nimi** (H56, H57, souboj H71). Gemini dělá ze sféry osu
+   „světlá strana × stín × cena“ a dává jim pevně 1:1 tři osy = tři sféry. To je dvojice dobro–zlo z v2 a ztrácí se děj, ze kterého stojí obraz.
+   Navíc to natvrdo fixuje počet sfér na tři, kdežto karta říká „tolik, kolik význam dovolí, začít málem“ (H3, H95).
+3. **Ownerův význam se ztrácí.** V Kenazu od Gemini chybí to nejsilnější z ownerova popisu: *„světlo, které ukáže něco, co bychom raději neviděli“*
+   a *„už ji nemůžeš vidět tak jako předtím“* (u nás sféra Odhalení). Encyklopedie psaná modelem bez páteře se od ownera vzdaluje.
+4. **Fakta bez zdroje, místy chybná.** Historie u nás není argument pro ani proti (RUNAR_DESIGN „Jaké čtení Rúnar dělá“), ale nový význam
+   nevydáváme za doložený (CLAUDE.md §23) — a u stolu s klientem padne „báseň říká…“ doslova. Příklady (moje znalost textů, v pramenech před
+   zápisem do kmene ověřit):
+   - „Old English and Norwegian rune poems associate Tiwaz with a guiding star“ — hvězdu má staroanglická báseň; norská říká, že Týr je jednoruký.
+   - Zeigarnikové efekt jako mechanismus celé životní runy — jako jev paměti je sporný; nevím, jestli obstojí, nestavěl bych na něm.
+   - „Peripheral vision signals the nervous system to exit threat mode“ — populární tvrzení, pevný důkaz neznám.
+   - Vazby friction, scale a balance (Kenaz + Jera jako vyvážení) smí být, ale jsou náš výklad; tradiční je jen pořadí ve futharku a aett.
+   Každé tvrzení proto potřebuje značku původu: **pramen** (báseň, etymologie) · **moderní tradice** · **náš výklad** · **owner**.
+5. **Opakování je zabudované do stavby** — oddíl 4. Všechny vrstvy sféry se píšou z jednoho řádku tabulky (světlo, stín, cena = tři myšlenky)
+   a vrstev je kolem sedmnácti. Opakovat se musí.
+6. **Jádro V4 porušené i v „čisté“ zóně B:** *„Notice when the eyes narrow…“* a *„Notice when the body is still braced…“* jsou pokyny (4J3);
+   *„The body keeps track of unfinished strain…“* je plošné tvrzení o těle a mysli (E8); runa dne a čtení sdílejí slova (*„the noise stops“*), což
+   kruh zakazuje (H101); ✦ Kenazu stojí na figuře „X does not Y; it only Z“, kterou kostra připouští, jen když se nestaví ve všech textech.
+7. **Těžká runa může zranit.** Hagalaz ✦ *„…it only shows what could not take the weight“* a Lucerna 1 *„…shows where the weight was actually resting“*
+   řeknou člověku, kterému po náhlé ztrátě něco prasklo (vztah, zdraví), že to bylo slabé. To je výčitka (E6), ne „co zůstane“ z ownerova popisu (4J5, T3).
+8. **Životní runa jako nálepka.** Šest týdnů „tvá runa je Hagalaz“ a sestup do jejího stínu je tvrzení o člověku (4J2), jen rozložené v čase.
+   Všech šest těžkých run je i v kalendáři životních run (6 z 24 půlměsíců), takže těžkou životní runu má zhruba každý čtvrtý uživatel. Gemini
+   v prvním rozhovoru navrhuje „Lidé nesoucí tento otisk často vnímají…“ — to je řeč horoskopu.
+9. **Háčky na příště** stojí na udržení pozornosti, ne na tom, co si člověk odnese. Kostra chce návrat, protože si něco odnese (H11), a ukázat
+   směr bez úzkosti (H128); věty typu „To brnění má ale svou stinnou tvář…“ jsou cliffhanger, ne pozvání.
+10. **Návaznost na to, co už v appce je:** životní runa má dnes jedno vygenerované čtení (datum, runa, tvar, mýtus, dar, stín). Šest týdnů na něj
+    nenavazuje a stín by řekly podruhé. Statické čtení s hlasem v Kolekci a veřejné stránky run Gemini vůbec nezná, a právě statické čtení owner zmínil.
+11. **Jen dvě publika, potřebujeme tři.** Zákulisí pro autory (zdroje, pracovní poznámky), **vykladač 1:1** (čitelná příručka, otázky, slovník smí)
+    a **jeviště** (Rúnarův hlas). Gemini slévá vykladače do zákulisí, takže by admin u stolu s klientem četl pracovní poznámky.
+12. **Objem.** Řez jedné sféry podle Gemini = 19 textů. Tři sféry × 25 run = 1 425 textů v EN, s islandštinou 2 850. Životní runa: 24 run × 6 týdnů
+    × 4 části = 576, s islandštinou 1 152. Dohromady skoro 4 000 textů a každý má projít slepým čtením. Bez pořadí a bez stroje na opakování to
+    nejde ohlídat.
+
+## 4. Opakování — zkouška na textech Gemini (to, co owner viděl)
+Každý text jsem zařadil k myšlence (motivu), kterou nese. Kenaz = sféra Keeping the Flame, 16 textů; Hagalaz = sféra What Remains Standing, 16 textů.
+**Hranice:** zařazení k motivům dělal já, ne slepý čtenář; n = 32 textů ze dvou sfér.
+
+**Kenaz — 16 textů, 5 myšlenek:**
+| motiv | texty | kolikrát |
+|---|---|---|
+| tichá péče, kterou nikdo nevidí | sféra „Others need it and stay quiet“ · runa dne „long before anyone notices the work“ · Zrcadlo „without making noise“ · L1 práce „on nobody's list“ · L1 vztahy „rarely announces itself“ | 5 |
+| odložené nezmizí, jen jde z očí | runa dne „still takes up room“ · čtení (napůl psaná stránka) · ✦ „only moves it out of sight“ · L1 tělo „unfinished strain“ | 4 |
+| okraj světla, co je mimo kruh | L1 celek „outside its circle“ · Lucerna 2 „outside the edge of that light“ · týden 1 „Light always has an edge“ · týden 2 „at the edge of the room“ | 4 |
+| bez péče to nepraskne, vychladne | runa dne „it simply cools“ · Zrcadlo „goes quiet on its own“ · L1 návyky „left alone for weeks“ | 3 |
+| co volá hlasitěji | Zrcadlo „calls louder“ · L1 směr „the loudest one“ (to je naše sféra S4 Co volá o pozornost, ne S3) | 2 |
+
+**Hagalaz — 16 textů, jedna myšlenka v jedenácti z nich:** „co vydrželo × co prasklo“ nese sféra, runa dne 1 (skoro doslova jako sféra), runa dne 3,
+věta 4 v obou větvích, ✦, L1 práce, L1 vztahy, L1 návyky, Lucerna 2 a týden 4. Dál „hluk ustane“ (runa dne 2 a věta 4 B), „plán padl“ (Zrcadlo,
+L1 směr, sféra S1), „přišlo bez ptaní“ (L1 celek, sféra S2), „tělo zůstane ztuhlé“ (L1 tělo, týden 2).
+
+**Co chytí stroj** (prostý překryv slov po odstranění spojek, 32 textů): ze skutečných opakování našel 4 — Lucerna 2 × týden 2 Kenazu, sféra ×
+runa dne 1 Hagalazu, L1 tělo × týden 2 Hagalazu, runa dne 2 × věta 4 B. **Ostatní minul**, protože tutéž myšlenku nesou jiná slova („cools“ ×
+„goes quiet“ × „left alone for weeks“). Zároveň hlásí šum („thing“, „attention“). Slova tedy stačí jen jako první síto; myšlenku musí nést
+značka a hlídat čtenář.
+
+**Proč to vzniká:** Gemini píše každou vrstvu ze stejného řádku tabulky. Oprava není „pozor na opakování“, ale **každá vrstva bere z jiného pole
+encyklopedie** (oddíl 6) a každý text nese značku motivu (oddíl 9).
+
+## 5. Tři jiná řešení, Gemini a kombinace
+| | řešení | jak vypadá | silné | slabé |
+|---|---|---|---|---|
+| G | **Zóny A/B/C** (Gemini) | soubor na runu: zákulisí, jeviště, životní runa | jasná hranice zákulisí × appka; jeden řez napřed | druhý zdroj pravdy, osa místo sil, opakování, dvě publika místo tří |
+| 1 | **Datový kmen** | runa = strukturovaná data: síly s citací, sféry jako děj, stíny, paleta po pěti doménách, motivy, vazby se značkou původu, fakta se zdrojem. Texty pro appku, vykladače i statické čtení jsou **pohledy** z dat | stroj ohlídá pokrytí, opakování, původ i hranici zón; navazuje na `sfery-vrstvy.json` | suché, chybí souvislý text pro 1:1 a pro ownera; data se špatně čtou |
+| 2 | **Popis jako páteř, dossier na runu** | ownerův statický popis se rozroste do dlouhého textu po kapitolách (A–Z) a texty appky odkazují na odstavce | čitelné, drží ownerův hlas, hned použitelné u stolu s klientem | stroj v próze opakování ani původ nehlídá; za půl roku se rozjede |
+| 3 | **Sféra jako jednotka, encyklopedie roste zdola** | žádná velká encyklopedie napřed; každá sféra je karta se vším (děj, síly, stín, motivy, texty celého kruhu), runa má jen tenkou hlavičku (fakta, vazby) | sedí na dnešní karty V4 a na postup přes Kenaz; nic se nepíše měsíce napřed | celek runy (životní runa, 1:1) je rozdrobený; vazby mezi runami a překryvy sfér (Kenaz S3 × S7, otázka 54) nemají domov |
+
+**Kombinace, kterou doporučuji — „kmen a pohledy“ (1 + 2 + 3, s hranicí zón od Gemini):**
+1. **Jeden domov na runu**, např. `docs/runy/kenaz/`:
+   - *kmen.json* — data (řešení 1): převezme `sfery-vrstvy.json` (síly s citací, sféry s dějem, situací, stínem a souboji), přidá fakta se
+     značkou původu, paletu po pěti doménách se zakázanými klišé, **rejstřík motivů**, vazby (pořadí ve futharku jako pramen, ostatní jako náš
+     výklad), u těžké runy co nesmí zaznít (4J5). Nic se nekopíruje — starý soubor se sem přestěhuje.
+   - *encyklopedie.md* — souvislý text A–Z v EN pro vykladače 1:1 a pro ownera (řešení 2). Kostru generuje stroj z kmene, prózu píšeme. Každý
+     odstavec nese značku síly nebo sféry. Terapeutický slovník smí, pracovní poznámky ne.
+   - *jeviste.json* — jen texty, které jdou ven: runa dne, věty čtení, ✦, Zrcadlo, Lucerna 1 a 2, statické čtení, týdny životní runy. Každý text
+     má sféru, motiv, pole kmene, ze kterého vzešel, stav (návrh / slepě přečteno / schváleno ownerem) a otisk pokynu slepého čtenáře.
+   - Ownerův popis zůstává v `RUNAR_POPISY_RUN.md` jako páteř; kmen na něj odkazuje citací, nepřepisuje ho.
+2. **Roste po sférách** (řešení 3): Kenaz celý svisle (už se zkouší v appce), druhá Hagalaz jako těžká runa (sféry už jsou), pak runy v pořadí,
+   jak je owner chce mít v appce. Nikdy 25 run naráz.
+3. **Stroj** (rozšíření `verify_kostra_v4.js` nebo nový *verify_runy.js*): kód appky a promptu čte jen *jeviste.json*; každý text má motiv a zdroj;
+   v jednom kruhu sféry se motiv neopakuje; pokrytí (sféra bez Zrcadla nebo bez Lucerny je vidět); fakta bez značky původu neprojdou.
+
+**Postavit úplně nový systém? Ne.** V4 je forma (kruh, jádro, kdo co dostane) a ta se na Kenazu ověřuje. Encyklopedie mění zdroj, ne formu:
+karta „síly, sféry a obrazy“ se z ní stane přímo a ostatní karty z ní čtou. Nový systém by zahodil kruh, jádro a slepého čtenáře, které teprve
+začaly fungovat.
+
+## 6. Jak spolupracuje s V4 — co bere která vrstva (a z jiného pole, aby se neopakovala)
+| vrstva V4 | bere z kmene | nesmí brát |
+|---|---|---|
+| runa dne | souboj sféry jako otázku, ne odpověď | pointu čtení |
+| čtení (4 věty) | obraz z palety (doména, předmět) + děj mezi silami | slova runy dne |
+| ✦ | pointu větve, která padla (co se v obraze ukázalo) | myšlenku runy dne jinými slovy |
+| Zrcadlo | lidskou situaci sféry: opěrný bod → tření | obraz, větu z čtení |
+| Lucerna 1 | **jinou sílu runy pro každé jeviště** (tělo, vztahy, práce…), ne tutéž větu sféry šestkrát | motiv Zrcadla |
+| Lucerna 2 | odstup přes smysl, tělo nebo čas | motiv Lucerny 1 téhož jeviště |
+| statické čtení, Kolekce | celou runu přes všechny síly (z popisu) | konkrétní sféru (ta patří čtení) |
+| životní runa, týdny | každý týden jiná síla nebo sféra, navazuje na dnešní výklad životní runy | motiv, který člověk už v single čtení dostal (paměť motivů, oddíl 8) |
+| výklady (spready) | vazby runy na runy | vazbu z našeho výkladu vydávanou za pramen |
+
+## 7. Výklad 1:1 — co s tím teď nemusíme dělat, ale musí na to být místo
+1. **Pohled vykladače** = *encyklopedie.md* a jedna obrazovka v adminu na runu: rychlá mapa sil a sfér, otázky do rozhovoru po sférách, co u
+   téhle runy neříkat (4J5), vazba na runu vedle při tahu víc kamenů.
+2. Otázky pro 1:1 od Gemini jsou dobrý základ, ale podsouvají („What in your life are you still tending out of habit…“). U stolu je kontroluje
+   člověk, v appce by neprošly. Proto patří jen do pohledu vykladače.
+3. **Poznámky ze sezení s klientem nikdy do repa** (stejně jako čtení z appky): soukromě v databázi, jen pro admina.
+4. Struktura musí unést, že výklad 1:1 jednou dostane i jiný vykladač než owner — proto značky původu a hranice zón už teď.
+
+## 8. Co dalšího by systém obohatilo
+1. **Paměť motivů u člověka.** Dnes Rúnar hlídá, který obraz člověk četl (H17). S rejstříkem motivů může hlídat i myšlenku — kdo dostal „okraj
+   světla“ v Lucerně, nedostane ho v týdnu životní runy ani u jiné runy hned znovu.
+2. **Cesta runou pro každého, nejen pro vlastní životní runu.** Šest týdnů napsaných pro Hagalaz by jinak četl jen ten, kdo má Hagalaz v kalendáři
+   (1 z 24). Jako „projít runu“ z Kolekce to využije každý a stejná práce se vrátí 24×.
+3. **Runové básně** (staroanglická, norská, islandská) v originále s naším překladem jako pramen v kmeni: zdroj pro obrazy (hagall =
+   „kaldakorn“, nejstudenější zrno) a jistota pro vykladače, že cituje správně.
+4. **Roční doba a islandský kalendář** z `RUNAR_MYTOLOGIE.md` jako pole kmene (kdy runa sedí, Þorri, svátky podle H98).
+5. **Statické čtení a veřejné stránky run** z jeviště — jeden zdroj pro appku, web i hlas, žádné rozcházení.
+6. **Deník jednou větou** (od Gemini, „tichý deník“) napojit na kartu návrat: šest vlastních vět člověka na konci cesty runou.
+7. **Vazby pro výklady** odvodit ze sil (Kenaz světlo × Isa chlad), ne psát ručně 276 dvojic; ručně jen tam, kde to výklad potřebuje.
+
+## 9. Hlídání opakování při tvorbě runy — postup pro každou novou větu a obraz
+1. Autor napřed zapíše **motiv** (jednou větou, co text říká) a **pole kmene**, ze kterého bere (oddíl 6). Bez toho text nevznikne.
+2. **Stroj**: zkontroluje, že motiv v kruhu sféry ještě není, a vypíše tři nejbližší existující texty runy podle překryvu slov (první síto;
+   oddíl 4 ukázal, že samo nestačí).
+3. **Slepý čtenář opakování** (nový agent podle `docs/postup-agenti.md`, pevný pokyn): dostane novou větu a všechny texty runy po vrstvách a
+   odpoví jen „říká totéž jako X / nové“. Zkušební sada je oddíl 4, až k ní owner dá verdikt.
+4. **Obrazy**: každý obraz má v kmeni doménu, předmět a děj (sloveso). Stejný předmět nebo stejný děj ve dvou obrazech jedné sféry stroj zastaví;
+   v celé runě ukáže. Tak se nestane, že všechny obrazy Kenazu jsou svíčka a krb.
+5. Teprve pak slepý čtenář A nebo B (jak dnes) a owner.
+
+## 10. Kde je prostor ke zlepšení i na našem dnešním stavu
+1. `sfery-vrstvy.json` nemá u sil značku původu kromě citace a nemá motivy — kmen je to první, co se doplní.
+2. Kenaz má v appce štítky S1–S7, ale ve V4 jen tři sféry: kmen to srovná a S4–S7 přesune pod sféry jako napětí (rozhodnuto H120).
+3. Otázka 54 (předané světlo jako vlastní sféra) a 15b (mapa 68 sfér) se v kmeni řeší přirozeně: sféra = děj mezi silami s citací, ne seznam.
+4. Myšlenka ✦ a Lucerna 2 psané předem místo modelem (Gemini) — ✦ už dnes jde z kódu; Lucerna 2 až po zkoušce.
+
+## 11. Otázky na ownera
+1. Má encyklopedie být jeden domov run, do kterého se přestěhuje, co už máme (sféry a síly, obrazy, napětí, mytologie), místo nového souboru vedle?
+2. Má být celá v angličtině včetně části pro výklad 1:1, a tvé popisy run zůstat česky jako páteř, na kterou se odkazuje?
+3. Smí šestitýdenní cesta být otevřená pro jakoukoli runu z Kolekce, ne jen pro vlastní životní runu?
+4. Začneme Kenazem celým svisle a druhá bude Hagalaz kvůli těžké runě?

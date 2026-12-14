@@ -1,0 +1,34 @@
+# Gemini — encyklopedie run, životní runa jako cesta, Kenaz a Hagalaz v zónách A/B/C (3 rozhovory, sdíleno 2026-12-14)
+
+**Co to je:** rejstřík tří rozhovorů ownera s Gemini, ze kterých vyrostla encyklopedie run. Odkazy jsou ownerovy sdílené rozhovory; přečtené
+celé 2026-12-14 (CODE-read). Text tu není doslova (dohromady přes 300 tisíc znaků, z toho 200 tisíc je starší rozhovor o sférách, už zpracovaný
+v [zdroj-gemini-sfery-vykladu-2026-12-10.md](zdroj-gemini-sfery-vykladu-2026-12-10.md)); doslova jsou ownerova slova a texty, které rozbor
+posuzuje. **Podklad, ne platný stav.** Rozbor: [../../2026-12-14-encyklopedie-run/README.md](../../2026-12-14-encyklopedie-run/README.md).
+
+| # | odkaz | založeno | o čem | kam myšlenka došla |
+|---|---|---|---|---|
+| 1 | https://share.gemini.google/rQNHyHW0pgn6 („Perspectives on Tiwaz“) | 2026-12-13 | Tiwaz z pěti pohledů (mýtus, psychologie, právo, tělo, Polárka), psychologie, konflikty, mindfulness, stín, otázky ke stínu, dialog Alex a Sam, Sowilo → Tiwaz → Berkano | owner: *„Krome toho predchoziho prihebu o alex a sam bych chtel vymuslet jak by vypadalo cteni zivotni runy … Nechci aby to bulo tvrzeni o cliveku a rady co ma delat … postupne davkovat a uzavirat kazdou cast mindfulness“* → Gemini: šest týdnů, šest vrstev, každý týden obraz, háček, zrcadlo, tělesná kotva |
+| 2 | https://share.gemini.google/uHvSUAAT4j2p („Sféry runového výkladu“) | 2026-12-09 | pokračování rozhovoru o sférách; nová je jen část od zprávy *„V runarovi uz mame i zivitni run…“* | owner: *„kazda runa bude do hloubky, ze vsech moznych uhlu rozebrana … sami sebe limitujeme jelikoz potrebujem neco co bych nazval encyklopedii runy a run“*; Gemini: kmenová karta runy, přísná hranice zákulisí × jeviště; owner: *„mozna bych ji uz psal tak aby byla prijatelna pro Rúnara … a nebo to mit striktne oddelene“* → Gemini: zóna A a zóna B v jednom souboru; owner: *„Kazdy bod zona B bych chtel aby jsi prosel … Proc mit jen jednu?“* → varianty jen pojmenovat; owner: *„zat9m.neni potreba tvori mnohem vic variant … Encyklopedije bude pozdeji nejspis pouzita pro rucni vykladani run s klientem jeden na jednoho“*; první řez Kenazu |
+| 3 | https://share.gemini.google/MSpb6FRevLc0 („Výklad denní runy“) | 2026-12-13 | runa dne podle kostry, pak celá vertikála | owner: *„Rozhodli jsme se udelat celou vertikalu … Základ tvori encyklopedie run … To bude nakonec slozit jako predloha ho vykladace run 1 na 1. Ale bude to tvorit i zaklad naseho V4 … Chci ted udelat kenaz ktera vude vzorova struktura“*; Gemini: šest oprav (✦ = runa dne, Lucerna 2 bez sféry, těžké runy, hmotná paleta, typované vazby, ID a stavy); owner: *„Cele vy to melo byt napsane anglicky.“* → Kenaz celý v EN se zónami A, B, C; owner: *„Udelje tuhle sablonu pro treba hagalaz.“* → Hagalaz |
+
+## Texty, které rozbor posuzuje (poslední verze z rozhovoru 3, doslova)
+
+**Kenaz, zóna B, sféra S3 Keeping the Flame:**
+- Sféra: *Some things ask for care. Others need it and stay quiet.*
+- Runa dne: *Attention keeps a thing alive long before anyone notices the work.* · *What gets no care rarely breaks all at once; it simply cools.* · *What waits until later still takes up room in the day.*
+- Čtení: *The kettle whistles, yet the page on the table is only half written.* · *Kenaz lights that page, while the kettle stays behind.* · A: *The pen moves faster, and the letters begin to lean.* / *How much of that hurry will still show on the page tomorrow?* · B: *The chair is pushed back, the whistle dies, and half a sentence stays on the page.* / *When the pen returns to the page, what is left of the line that stopped halfway?*
+- ✦: *Leaving a thing unfinished does not pause it; it only moves it out of sight.*
+- Zrcadlo: *Steady attention holds a thing together without making noise. Left unattended for too long, it either calls louder or goes quiet on its own.*
+- Lucerna 1: Work & Making *In work and in making things, some of the care that matters most is on nobody's list. Someone does it anyway.* · Relationships *In relationships, what stays warm rarely announces itself; it shows in small, repeated turns toward the other person.* · Direction & Decisions *When several things ask for attention at once, the loudest one is not always the one that matters most.* · Self & Habits *A habit kept alive takes little force; one left alone for weeks asks for twice the weight to start again.* · Body & Energy *The body keeps track of unfinished strain long after the desk is cleared.* · The Whole Picture *Attention is finite, and everything outside its circle keeps changing on its own.*
+- Lucerna 2: *Focus narrows a room to one bright point. What is sitting just outside the edge of that light right now?*
+- Životní runa: týden 1 háček *Světlo má vždycky okraj, za kterým začíná tma.* (v EN verzi *Light always has an edge where darkness begins.*) · týden 2 *Notice when the eyes narrow to a single point—what is sitting at the edge of the room?*
+
+**Hagalaz, zóna B, sféra S3 What Remains Standing:**
+- Sféra: *When the impact passes, the line between what held and what broke is plain.*
+- Runa dne: *An impact leaves a clear line between what held and what did not.* · *After a sudden break, the noise stops before the ground is clear.* · *Looking only at what broke hides what is still standing.*
+- Čtení: *Hail rattles on the tin roof, and a single pane in the shed window gives way.* · *Hagalaz strikes the glass, leaving the frame bare to the cold.* · A: *Glass crunches underfoot, and the wind blows straight across the bench.* / *What on that bench was too heavy for the wind to move?* · B: *The rattling slows, the hail turns to slush, and the broken pane stays open.* / *Once the noise stops, what is the first thing still standing inside?*
+- ✦: *A sudden break does not choose its target; it only shows what could not take the weight.*
+- Zrcadlo: *A sudden break strips away the version of the day that was planned. What is left is smaller, colder, and immediately real.*
+- Lucerna 1: Work *When a plan breaks mid-way, the work that was already solid does not vanish with the schedule.* · Relationships *A sudden shift tests a bond faster than years of routine; it shows where the weight was actually resting.* · Direction *Losing a planned route removes the illusion of one straight line, leaving only the ground directly ahead.* · Self & Habits *Routines built only for steady days stop holding the moment the conditions shift.* · Body *Bracing against a hit takes force; staying braced after the hit has passed takes even more.* · Whole *Disruption arrives without asking, and it leaves without explaining why.*
+- Lucerna 2: *When something breaks, the eye goes straight to the damage. What is sitting right next to it, untouched?*
+- Životní runa: týden 2 *Notice when the body is still braced for a hit that has already ended.* · týden 4 *Staring only at the wreckage vs. seeing what actually held.*

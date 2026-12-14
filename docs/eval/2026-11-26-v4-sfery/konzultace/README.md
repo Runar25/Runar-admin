@@ -57,3 +57,4 @@
 | [2026-12-02-gemini-pet-domen.md](../../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-pet-domen.md) | pět domén | D 2026-12-02 (5), `docs/postup-obraz.md` oddíl 5 bod 8 |
 | [2026-12-02-gemini-atmosfera.md](../../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-atmosfera.md) | atmosféra obrazu | `docs/postup-obraz.md` oddíl 5 bod 9 |
 | [2026-12-03-gemini-emoce-mimo-cteni.md](../../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md) | emoce mimo čtení, mokré dřevo | kostra oddíl 6 |
+| [zdroj-gemini-encyklopedie-2026-12-14.md](zdroj-gemini-encyklopedie-2026-12-14.md) | encyklopedie run, životní runa jako šest týdnů, Kenaz a Hagalaz v zónách A/B/C (3 rozhovory) | [encyklopedie run](../../2026-12-14-encyklopedie-run/README.md) |

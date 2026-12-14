@@ -82,7 +82,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
 Co se právě řeší a ještě nemá kartu (nejvýš 10 řádků; když pojem přežije, dostane kartu, když ne, řádek zmizí).
 | co | kde | kdo |
 |---|---|---|
-| — | — | — |
+| **encyklopedie run** — každá runa od A do Z jako zdroj pro čtení, statické čtení, životní runu a výklad 1:1; rozbor návrhu Gemini, tři řešení, hlídání opakování; čeká na ownera (otázky 1–4 labu) | [lab encyklopedie](../2026-12-14-encyklopedie-run/README.md) | CODE-read |
 
 ## Otevřené napříč
 Otevřené otázky bydlí v kartách (oddíl „Hluchá místa a otevřené“) pod svými čísly; tady jen ty, které k žádné kartě nepatří. Uzavřená čísla
@@ -128,6 +128,7 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 | slepý čtenář a agenti-soudci | `docs/slepy-ctenar.md` · `docs/postup-agenti.md` | pevný pokyn a vzory pro slepé čtení vět V4 · jak agenta-soudce postavit a vyzkoušet (CODE-read) | ✅ |
 | strom života ve V4 | `docs/strom/kostra-strom.md` | kostra stromu (CODE-tree): co ze stromu přežije přechod na V4, čím krmit osy | 🔶 návrh CODE-tree |
 | stavba kostry | [kostra-stavba-navrh.md](kostra-stavba-navrh.md) | proč je kostra rozcestník a karty, rešerše, kritika Gemini, varianty | ✅ provedeno 2026-12-13 |
+| encyklopedie run | [lab encyklopedie](../2026-12-14-encyklopedie-run/README.md) | návrh Gemini (zóny A/B/C), co už máme, slepá místa, opakování v textech Gemini, tři řešení a doporučení „kmen a pohledy“ | 🔶 čeká na ownera |
 | rozhovory s Gemini a GPT | [konzultace/README.md](konzultace/README.md) | rejstřík: téma a kde je zpracované | ✅ |
 | zrušené a překonané | `docs/archive/v4/` | tichý předpoklad · runa dne oddíly 2–9 · 25 vět runy dne · text pro GPT a Gemini z 2026-11-27 | ❌ nebrat |
 | původ pravidel | [kostra-v4-historie.md](kostra-v4-historie.md) · [kostra-v4-zdroje.json](kostra-v4-zdroje.json) · [owner-slova-gemini.json](konzultace/owner-slova-gemini.json) · [README.md](README.md) | ownerova slova doslova, typ a ověření · vstup do složky | ✅ |
