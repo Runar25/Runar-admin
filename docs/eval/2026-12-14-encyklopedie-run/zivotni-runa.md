@@ -19,6 +19,9 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 
 | 11 Šířka Tiwazu: hodnocení Gemini, ověření pramenů, kontrast se sousedy | 🔶 prameny ověřené (odkud, je u každého řádku); texty owner neviděl |
 
+| 12 Jak docílit šířky: mapa dveří, osy, heslo Tiwazu | 🔶 postup a mapa hotové, owner neviděl |
+
+**Heslo Tiwazu (encyklopedie, zdroj pravdy o runě):** [docs/runy/tiwaz.md](../../runy/tiwaz.md).
 **Jak texty vznikají (aby to zopakovala kterákoli session):** [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md).
 
 ## 1. Zadání ownera (doslova)
@@ -373,4 +376,47 @@ Děj z Gylfaginning 34; výklad v posledním odstavci je náš (⁺) a je těž�
 4. **Vazby s typem a stejná pozice v jiném rodu** (Fehu – Hagalaz – Tiwaz jsou první runy tří rodů): ano jako náš výklad.
 5. **Jedna nadčasová otázka celé runy:** ano; každý ownerův popis ji už má na konci.
 6. **Běžné omyly o runě** (Tiwaz = jen boj, Hagalaz = trest): ano — jsou to hotové „obraty“ pro stránky.
+
+## 12. Jak docílit šířky — u Tiwazu a u každé další runy
+**Ownerova věta (jediná jeho v tomhle kole; zbytek rozhovoru je Gemini):** *„2. takze potrebujeme sirku, jak ji docilit? tohle bude
+problem u kazde runy. proto tohle delame dokonale, aby to mela pak kazda dalsi runa jednodusi, protoze uz vime co hledame a tvorime.“* (H145)
+**Owner chce, abych** našel způsob, jak u runy dostat víc různých pohledů, a udělal ho na Tiwazu tak, aby šel zopakovat u každé runy.
+Zdroj kola: https://share.gemini.google/cXCHqxSTTRo6. Geminiho odpovědi na mé tři otázky (heslo ano, zástava ano, sousedé jako stránka)
+jsou jeho doporučení, **ne ownerova rozhodnutí**.
+
+### 12.1 Návrh Gemini a co na něm měním
+Gemini: každá stránka bere z jiné části encyklopedie — portrét z popisu → zlom z mýtu → druhý obraz z kořenů → druhá strana →
+sousedé → otázka. **Příčinu trefil** (všechno šlo z jednoho zdroje). Dvě výhrady:
+1. **Šest pevných přihrádek je zase šablona** pro všech 24 run, a stejnou stavbu owner nechce (H137). Mýtus má navíc málokterá runa
+   a islandskou a norskou sloku jen šestnáct.
+2. **Jiný zdroj nezaručí jiný pohled.** Mýtus o Týrovi je jiný zdroj než ownerův popis, a přesto stránka „cena“ stojí na téže ose
+   jako portrét. Šířku nedělá přihrádka, ale **osa**.
+
+### 12.2 Postup: napřed mapa dveří, potom stránky
+Celý postup: [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md) oddíl 1. Ve zkratce: (1) pojmenovat osu ownerova popisu
+jednou větou; (2) projít devět míst (popis, tři básně, mýtus v původním textu, jméno v řeči, naše starší podklady, kód, sousedé, čas
+v roce, znak) a zapsat, co doslova říkají; (3) každému nálezu dát osu, značku původu a ověření; (4) **dvě stránky nesmí stát na téže
+ose**. Devět míst je seznam, **kde hledat**, ne kolik stránek napsat — těch má runa tolik, kolik má os.
+
+### 12.3 Co to dalo u Tiwazu
+Mapa je v hesle: [docs/runy/tiwaz.md](../../runy/tiwaz.md) oddíl 3. Jedenáct os; ownerův popis nese jednu (A směr a cena), na ní
+stojí portrét, „cena“ i tři z odmítnutých stránek. Dalších deset je mimo popis, z toho pět doložených pramenem:
+ručení (Edda) · znamení, které nezklame (staroanglická báseň) · co zbylo po vlkovi (islandská báseň) · jméno v řeči (*týhraustr*,
+*týspakr*, Edda) · sněm (oltář). Z našich starších podkladů: pravda proti vlastní straně · širší stín (fanatismus, ztuhlost, zneužití
+autority) · sousedé · první z rodu · běžný omyl (runa vítězství).
+**Co mapa odkryla navíc:** dva rozpory v našich vlastních docs (Tiwaz v ročních dobách × kalendář životní runy; *warrior spirit*
+v kódu × ownerovo *„neříká: vyhraj“*) — zapsané v hesle, neřešené.
+
+**Ukázka stránky z osy C „znamení“** (pracovní angličtina, neověřená korpusem; první odstavec je ze staroanglické básně, ⁺ je můj výklad):
+> An old English verse about this rune never mentions an arrow or a wolf. It calls Tiwaz a sign: one that keeps faith, is always on
+> its course above the mists of night, and never fails.
+>
+> That is a different Tiwaz from the one who pays.⁺ This one does not fight and gives nothing up. It keeps to its course night after
+> night, and whoever travels under it can tell by it where they are.⁺
+
+### 12.4 Co s tím, co už je napsané (návrh)
+Stránky „jedna strana“, „natažený šíp“ a „klid“ stojí na ose A jako portrét a „cena“; podle pravidla šířky z nich má zůstat nejvýš
+to, co se vejde do jedné stránky, nebo nic. Kandidáti na stránky z různých os: cena (A) · zástava (B) · znamení (C) · sousedé (I) ·
+druhá strana širší (H) · pravda proti vlastní straně (F) · konec s otázkou runy. „Cena“ a „zástava“ jsou obě o ruce — buď jedna
+nahradí druhou, nebo se oddělí (cena = věděl předem; zástava = ručil za cizí slib).
 

@@ -7,18 +7,37 @@ session. Co o životní runě platí, vlastní karta `docs/eval/2026-11-26-v4-sf
 vytvoril a kazda session by mela byt schopna udelat stejnou praci jako ty. to plati vsude a pro vsechny.“ Postup je zapsaný podle toho,
 jak ty dva texty vznikly; kroky 5–7 (gradace, most, islandština) jsou zatím návrh — pozná se podle 🔶.*
 
-## 1. Než začnu psát
-1. Přečíst **celý ownerův popis runy** v `RUNAR_POPISY_RUN.md` (u Tiwazu a Ehwazu obě znění). Je to jediný zdroj obsahu, dokud heslo runy
-   v encyklopedii nemá schválené další položky.
-2. Vypsat si **stránky runy**: každou samostatnou myšlenku popisu jednou větou (u Tiwazu: šíp a směr · cena · nejde stát na všech
-   stranách · natažený šíp · boj jen pro výhru · klid · otázka runy). Stránky se nevymýšlejí podle šablony; runa jich má tolik, kolik
-   jich má popis.
-3. Přečíst kartu životní runy a jádro kostry (`kostra-v4.md`, 4J2, 4J3, 4J5, 4J9) a zákaz z 2026-09-27: text je o runě, ne o povaze
+## 1. Než začnu psát: mapa dveří (šířka runy) 🔶
+Owner 2026-12-14: *„potrebujeme sirku, jak ji docilit? tohle bude problem u kazde runy. proto tohle delame dokonale, aby to mela pak kazda
+dalsi runa jednodusi, protoze uz vime co hledame a tvorime.“* První pokus (stránky Tiwazu 3–6) bral jen ownerův popis a čtyři stránky
+skončily na jedné ose — owner: *„neni to ono“*. Proto se napřed hledá, teprve pak píše. Vzor: `docs/runy/tiwaz.md`, oddíl 3.
+1. **Osa popisu.** Přečíst celý ownerův popis runy v `RUNAR_POPISY_RUN.md` a napsat jeho hlavní osu **jednou větou**. Všechno, co ji
+   jen rozvádí, je táž osa.
+2. **Projít devět míst a z každého zapsat, co doslova říká** (ne co si o runě pamatuji):
+   | # | kde hledat | co odtud bývá |
+   |---|---|---|
+   | 1 | ownerův popis | páteř, druhá strana, otázka runy |
+   | 2 | tři runové básně (islandská, norská, staroanglická; mladší futhark má jen 16 run) | obraz, který popis nemá |
+   | 3 | mýtus **v původním textu**, má-li ho runa (Edda na heimskringla.no) | detail, který převyprávění ztrácí |
+   | 4 | jméno runy a slova, která z něj žijí | jak runa zní v řeči |
+   | 5 | naše starší podklady: napětí runy, cesty run, moderní významy, sféry | lidské situace, širší stín |
+   | 6 | kód `RUNES` (klíčová slova, rod, islandské jméno) | běžný omyl, rozpor s popisem |
+   | 7 | sousedé v řadě a místo v rodu | čím runa je proti runě před a po |
+   | 8 | čas v roce (`LIFE_RUNE_STARTS`, `RUNAR_MYTOLOGIE.md`) | co se v jejím období děje |
+   | 9 | znak | jen jako náš výklad |
+3. **Každý nález dostane osu, značku původu a ověření** (👤 owner · 📜 pramen doslova · 🔧 náš výklad · ⚠ neověřeno; odkud a kdy).
+   Tvrzení z paměti nebo od Gemini se napřed ověří v textu pramene: u Tiwazu se tak dvě ze tří Geminiho tvrzení ukázala jinak
+   (zástava nebyla za dodržené slovo; ve staroanglické básni není hvězda, jen znamení).
+4. **Pravidlo šířky: dvě stránky nesmí stát na téže ose.** Stránka se píše jen pro osu, která ještě stránku nemá; víc myšlenek jedné
+   osy se vejde do jedné stránky nebo do portrétu.
+5. Mapa se zapíše do hesla runy (`docs/runy/<runa>.md`) **dřív**, než vznikne první text. Rozpory, které odkryje, se zapíšou tamtéž.
+6. Přečíst kartu životní runy a jádro kostry (`kostra-v4.md`, 4J2, 4J3, 4J5, 4J9) a zákaz z 2026-09-27: text je o runě, ne o povaze
    člověka (`RUNAR_DECISIONS.md` 2026-09-27 (7)).
 
 ## 2. Portrét (první text)
 1. **Podmětem je runa.** Popisuje se jako postava: co je, co potřebuje, čeho se vzdává, kam zajde, když jde příliš daleko, co v ní zůstává.
-2. **Je to celek ve zkratce:** každá stránka z kroku 1.2 dostane v portrétu jednu až dvě věty, žádná se nevyčerpá. Každá taková věta jsou
+2. **Je to celek ve zkratce:** každá myšlenka hlavní osy dostane v portrétu jednu až dvě věty, žádná se nevyčerpá. (Portrét Tiwazu
+   stojí jen na ose popisu; jestli má nést i ostatní osy z mapy, není rozhodnuté.) Každá taková věta jsou
    dveře pro pozdější stránku.
 3. **Obsah jen z popisu.** Věty se krátí a řadí, nepřidává se nový význam. Mýtus smí, pokud je v popisu (Týr u Tiwazu).
 4. **Zakázaná slova a stavby:** „typ“, „lidé s touto runou“, „otisk“, „kde jiní…“, „ty jsi“, pokyn, co má člověk dělat, slovník terapie.

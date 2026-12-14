@@ -333,6 +333,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      večer, po zkoušce 1b, místo odpovědi na otázky o Mostu a opravě Kompasu): *„i ted naposledy definovali, ze ma kompas vypadat? prijde mi
      to jako vyklad kazde runy zvlast! prijde mi ze to na sebe nejak hezky nenavazuje a je to slovnikovy vyklad bez archetypu.“* ·
      *„kazdopadne ted vytvarime encyklopedii run podle ktere se ted bude stavet. podivej se na to. zatim to stavime pro jednu runu.“*
+145. **Životní runa potřebuje šířku; na první runě se to dělá důkladně, aby to každá další měla jednodušší** (2026-12-14 večer, k bodu 2
+     mé zprávy — stránky Tiwazu ždímají jednu osu): *„takze potrebujeme sirku, jak ji docilit? tohle bude problem u kazde runy. proto tohle
+     delame dokonale, aby to mela pak kazda dalsi runa jednodusi, protoze uz vime co hledame a tvorime.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

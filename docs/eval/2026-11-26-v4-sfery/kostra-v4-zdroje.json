@@ -1611,6 +1611,19 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H145": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (2026-12-14 večer); „2.“ odpovídá na bod 2 mé zprávy (stránky ždímají jednu osu); zbytek sdíleného rozhovoru je text Gemini, ne ownerovo rozhodnutí",
+   "otazka": "„jak ji docilit?“ je otázka na mě; směrem je druhá a třetí věta, řečené bez výhrady: šířka je potřeba u každé runy a první runa se dělá důkladně jako vzor",
+   "puvod": {
+    "otisk": "bfa34b5fa66a",
+    "kde": [
+     "2026-12-14 22:07 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
