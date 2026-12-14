@@ -358,6 +358,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      znamená, a v chatu k jeho popisu): *„jak by jsi popsal vyznam teto vety. nechci aby byla jen zapsana ma svuj vyznma v tom, ze to ze se clovek pozna ve cteni nebo zivotni rune
      neni spatne. jestejne jako se v nejakem prirovnani poznat nemusi. neco sedet bude a neco ne.“* · *„gemini to hezky popsal. to presne sedi.
      over si to! ne proti kostre, ale ze to plati.“*
+152. **Životní runa: šest stránek Tiwazu schváleno, „cena“ do zásoby, zkusit druhou runu bez mýtu** (2026-12-14 noc, odpovědi na tři otázky:
+     schvalujete znění šesti stránek · má „cena“ zůstat v zásobě pro výklad 1:1 · islandština Tiwazu, nebo druhá runa bez mýtu):
+     *„1. ano. 2. zasoba. 3. zkus druhou runu bez mytu“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

@@ -1705,6 +1705,18 @@
      "nenalezeno"
     ]
    }
+  },
+  "H152": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena (2026-12-14 noc); čísla odpovídají třem otázkám z mé zprávy o vyčištěné encyklopedii; kterou runu bez mýtu vzít, owner neřekl — Isu zvolil lab",
+   "puvod": {
+    "otisk": "3241f4e75b8e",
+    "kde": [
+     "2026-12-14 23:14 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

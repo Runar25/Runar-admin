@@ -33,7 +33,7 @@ Owner to upřesnil: že se člověk v textu pozná, není špatně; stejně tak 
 |---|---|---|
 | 1 | co runa je | šíp: směr, který něco stojí |
 | 2 | za co se dá zaměnit a čím se od toho liší | pevnost není tvrdost |
-| 3 | jak vypadá, když nejedná | tichá hranice |
+| 3 | jak vypadá, když nejedná (🔶 u runy, která nejedná nikdy: co dělá, když se nic neděje) | tichá hranice |
 | 4 | čeho se vzdává | poslední slovo, výhra, potlesk |
 | 5 | kam zajde, když je jí moc | ztuhlost, účetní kniha, případ proti někomu, zamčené dveře |
 | 6 | co se stane, když chybí nebo se zasekne | šíp, který nevyletí |
@@ -88,6 +88,9 @@ Owner: *„vsechno se zapisuje do encyklopedie a to je nas zdroj pravdy“* · *
    před zápisem ověří v textu pramene (u Tiwazu se tak dvě ze tří ukázala jinak). Stránky životní runy se ze zákulisí nepíšou.
 5. Co heslo odkryje za rozpory v našich docs, zapíše se do něj a neřeší se potichu.
 
-## 10. Co vyzkoušené není
-Postup vznikl na jedné runě. Jestli osm otázek dá dost různých odpovědí u runy bez mýtu, nikdo nezkusil; slepý čtenář pro tuhle
-vrstvu neexistuje (`docs/postup-agenti.md` ho dovolí postavit až z ownerových verdiktů).
+## 10. Na čem je postup vyzkoušený
+1. **Tiwaz** (runa s mýtem): portrét a šest stránek, znění schválil owner. Vzor: `docs/runy/tiwaz.md`.
+2. **Isa** (těžká runa bez mýtu): osm otázek dalo sedm textů, každý na jiné odpovědi; owner je neviděl. Co zkouška ukázala,
+   je v `docs/runy/isa.md` oddíl 7: otázka 3 nesedí runě, která nejedná nikdy, a kde owner nepřinesl delší rozbor, je v textech
+   hodně vět nad jeho popis.
+3. Slepý čtenář pro tuhle vrstvu neexistuje (`docs/postup-agenti.md` ho dovolí postavit až z ownerových verdiktů).

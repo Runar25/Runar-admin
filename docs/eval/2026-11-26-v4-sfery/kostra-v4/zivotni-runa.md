@@ -1,6 +1,6 @@
 # Karta V4: životní runa
 
-**Stav:** V POHYBU → [heslo Tiwazu](../../../runy/tiwaz.md) (Rúnar V4: první runa jako vzor — portrét schválen, šest stránek z významu runy je návrh; dál islandština a slepý čtenář).
+**Stav:** V POHYBU → [heslo Isy](../../../runy/isa.md) (Rúnar V4: Tiwaz má portrét a šest stránek schválených v pracovní angličtině; Isa je zkouška postupu na runě bez mýtu, čeká na ownera).
 **Co to je:** runa půlměsíce roku, ve kterém se člověk narodil (24 půlměsíců, Blank nikdy). Spočítá se z data narození, je pevná a nemění se.
 V appce má vlastní záložku (Life Rune / Lífsrúnin) a je vstupem do stromu života.
 **Před ní:** datum narození při založení stromu · **po ní:** strom života ([kostra stromu](../../../strom/kostra-strom.md), CODE-tree); kruh V4 ji dnes nezná.
@@ -21,6 +21,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | konec | otázka runy stojí jen na konci (H143); bez času, protože čtení životní runy je trvalé (D 2026-09-27 (8)) | ✅ |
 | nové věty | text smí obsahovat věty, které v ownerově popisu runy nejsou — tvoříme i nové (H143) | ✅ |
 | encyklopedie | všechno je z encyklopedie a schválený příklad se do ní zapisuje, aby vznikl vzor od životní runy po Lucernu (H141). V hesle je jen platné; první návrh musí být čistý (H150) | ✅ |
+| další runy | po Tiwazu se postup zkouší na runě bez mýtu (H152); zvolena Isa | ✅ pokyn |
 | postup | co se schválí, musí umět stejně udělat kterákoli session: [docs/postup-zivotni-runa.md](../../../postup-zivotni-runa.md) (H142) | ✅ pokyn |
 | stav návrhů | dokud owner neschválí návrh, je všechno jen možná — i historie runy v textech (H140) | ✅ pokyn |
 | jazyk | texty v EN i IS, IS psaná islandsky (4J7); owner pracuje v angličtině, proto vzniká první | ✅ jádro |
@@ -28,7 +29,8 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 ## Runy
 | runa | co je hotové | stav |
 |---|---|---|
-| Tiwaz | [heslo](../../../runy/tiwaz.md): portrét · šest stránek z významu runy (páteř ne brnění, co pouští, tichá čára, šíp, který nevyletí, příliš daleko, mezi sluncem a břízou s otázkou runy) | portrét ✅; k sadě stránek owner *„spravna cesta“* (H150), jednotlivé texty 🔶; pracovní angličtina, islandsky nic, slepý čtenář nečetl |
+| Tiwaz | [heslo](../../../runy/tiwaz.md): portrét a šest stránek z významu runy (páteř ne brnění, co pouští, tichá čára, šíp, který nevyletí, příliš daleko, mezi sluncem a břízou s otázkou runy) | ✅ znění schválil owner (H152); pracovní angličtina, islandsky nic, slepý čtenář nečetl |
+| Isa | [heslo](../../../runy/isa.md): portrét a šest stránek podle téhož postupu, bez mýtu (zastavené není skončené, jedna věc, nedá se urychlit, bez ledu, led až ke dnu, mezi nouzí a úrodou s otázkou runy) | 🔶 owner neviděl; zkouška ukázala, že osm otázek stačí, otázka 3 chce obecnější znění |
 
 ## Hluchá místa a otevřené
 | # | otevřené | odkud |
@@ -38,7 +40,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | 67 | **ví o ní kruh?** Ve v2 do čtení nezasahuje a Ask ji zná jen na dotaz (D 2026-09-25 (7)); jestli ji zná Lucerna, nikdo nerozhodl | stará kostra 4.5 a 4.8 (git `2c1438e~1`), [v4-v2-mapa.md](../v4-v2-mapa.md) ř. 17 |
 | 68 | **těžká životní runa:** těžké runy mají v kalendáři 6 z 24 půlměsíců. Text nesmí působit jako nálepka ani útěcha (4J5); Tiwaz je těžká runa a je vzor, jak to zní | jádro 4J5 |
 | 69 | **rozbor jména** (samostatná volba zdarma, D 2026-09-11 (7)) — patří ve V4 k životní runě, nebo zůstane, jak je | RUNAR_DESIGN „Life Rune výklad“ |
-| 78 | **text „cena“** (Týr a vlk podrobně) owner schválil, ale ruka má zaznít jen jednou: zůstane mimo životní runu jako zásoba pro výklad 1:1? | heslo Tiwazu oddíl 5 |
+| 78 | vyřízeno 2026-12-14: text „cena“ zůstává v zásobě hesla Tiwazu pro výklad 1:1, v životní runě není (H152) | heslo Tiwazu oddíl 5 |
 | 79 | **kde bydlí hesla:** `docs/runy/` zvolil lab; owner neschvaloval | — |
 
 ## V appce dnes

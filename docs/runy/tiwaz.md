@@ -7,7 +7,7 @@ Co platí o životní runě obecně: karta `docs/eval/2026-11-26-v4-sfery/kostra
 `docs/postup-zivotni-runa.md`. Zamítnuté pokusy a rozbory tu nejsou — jsou v pracovním listu
 `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
 *Changelog: 2026-12-14 založeno (Rúnar V4); týž den vyčištěno — pryč jsou stránky psané z pramenů a jejich stavy, texty životní runy
-přesunuty sem z pracovního listu.*
+přesunuty sem z pracovního listu; šest stránek a zařazení „ceny“ owner schválil.*
 
 **Stav:** ✅ owner schválil · 🔶 návrh, owner neviděl nebo nerozhodl · — zásoba.
 **Původ:** 👤 ownerův popis nebo jeho věta · 📜 pramen doslova · 🔧 náš výklad nebo starší podklad · ⚠ neověřeno.
@@ -36,7 +36,8 @@ Owner 2026-12-14: šířka má jít z významu runy; příběh o vlkovi zazní j
 `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md`, rozhovor 1); bere se z něj myšlenka, ne slovník.
 
 ## 4. Texty životní runy (pracovní angličtina — korpusem neověřená; islandsky zatím není; slepý čtenář nečetl)
-Pořadí je návrh: dvě stránky o pevnosti bez boje (páteř, tichá čára) nestojí vedle sebe; otázka runy uzavírá poslední stránku.
+Znění všech šesti stránek owner schválil 2026-12-14 (*„1. ano“*). Pořadí: dvě stránky o pevnosti bez boje (páteř, tichá čára)
+nestojí vedle sebe; otázka runy uzavírá poslední stránku.
 
 ### 4.1 Portrét ✅ (owner: *„R zni dobre“*) — jediný text, který nese Týra
 > Tiwaz is an arrow. It stands straight and points one way — not because no other roads exist, but because a moment comes when it is no
@@ -53,7 +54,7 @@ Pořadí je návrh: dvě stránky o pevnosti bez boje (páteř, tichá čára) n
 >
 > There is a calm in Tiwaz — not of knowing how things will end, but of knowing why to go on.
 
-### 4.2 Páteř, ne brnění 🔶 (otázka 2)
+### 4.2 Páteř, ne brnění ✅ (otázka 2)
 > Tiwaz is firm, and firmness is easily mistaken for hardness.
 >
 > Hardness is armor. It is worn on the outside, and it is there because something might get in. Tiwaz is closer to a spine: it holds
@@ -61,7 +62,7 @@ Pořadí je návrh: dvě stránky o pevnosti bez boje (páteř, tichá čára) n
 >
 > That is why Tiwaz can be gentle. It takes courage to soften, and only what stands on its own axis can afford to.
 
-### 4.3 Co pouští 🔶 (otázka 4)
+### 4.3 Co pouští ✅ (otázka 4)
 > Tiwaz gives things up, and not only great ones.
 >
 > It can let the last word go. It can lose an argument when winning would cost what the argument was about. It does not wait for
@@ -69,13 +70,13 @@ Pořadí je návrh: dvě stránky o pevnosti bez boje (páteř, tichá čára) n
 >
 > What it keeps is the direction.
 
-### 4.4 Tichá čára 🔶 (otázka 3)
+### 4.4 Tichá čára ✅ (otázka 3)
 > A line that has to be shouted is not yet a line.
 >
 > Tiwaz draws its boundary quietly. Its no carries no hatred, and its yes gives nothing of itself away. It can strike and does not —
 > and that is what leaves room beside it.
 
-### 4.5 Šíp, který nevyletí 🔶 (otázka 6)
+### 4.5 Šíp, který nevyletí ✅ (otázka 6)
 > There is a way for Tiwaz to fail that looks like care.
 >
 > The arrow is drawn, and the weighing begins: is the direction right, is it fair, is it worth the price. The weighing does not end.
@@ -83,7 +84,7 @@ Pořadí je návrh: dvě stránky o pevnosti bez boje (páteř, tichá čára) n
 >
 > An arrow can stay drawn a long time. It cannot stay drawn for ever and still be an arrow.
 
-### 4.6 Příliš daleko 🔶 (otázka 5)
+### 4.6 Příliš daleko ✅ (otázka 5)
 > Each strength of Tiwaz has a way of going too far.
 >
 > Holding the line can outlast the reason for it. Then it is only stiffness.
@@ -94,7 +95,7 @@ Pořadí je návrh: dvě stránky o pevnosti bez boje (páteř, tichá čára) n
 >
 > And calm can be a locked door.
 
-### 4.7 Mezi sluncem a břízou 🔶 (otázka 7) a otázka runy (otázka 8; jen tady)
+### 4.7 Mezi sluncem a břízou ✅ (otázka 7) a otázka runy (otázka 8; jen tady)
 > Before Tiwaz stands the sun. It lights the road and chooses nothing. After Tiwaz stands the birch, the first green branch, which
 > grows whatever it is given and cannot be aimed.
 >
@@ -106,7 +107,7 @@ Pořadí je návrh: dvě stránky o pevnosti bez boje (páteř, tichá čára) n
 ## 5. Zásoba mimo životní runu
 | co | k čemu | stav |
 |---|---|---|
-| text „cena“ (Týr a vlk podrobně: cena byla známá předem) — znění v pracovním listu, oddíl 9.3 | výklad 1:1; v životní runě ne, ruka zazní jen v portrétu | ✅ jako text (owner: *„za me dobry“*); zařazení 🔶 |
+| text „cena“ (Týr a vlk podrobně: cena byla známá předem) — znění v pracovním listu, oddíl 9.3 | výklad 1:1; v životní runě ne, ruka zazní jen v portrétu | ✅ text (owner: *„za me dobry“*) i zařazení do zásoby (*„2. zasoba“*) |
 | situace mezi lidmi: nevrátit výčitku a zůstat · pustit poslední slovo · přiznat chybu bez výmluv · zůstat věcný pod cizím křikem · pustit kontrolu nad každým detailem (🔧 rozbor) | Lucerna 1 — jeviště vztahy a práce | — |
 | obrazy „podepsat stížnost, se kterou ostatní souhlasili jen na chodbě“, „říct rozhodčímu, že míč byl venku“ (🔧 `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`) | čtení a Lucerna | — |
 

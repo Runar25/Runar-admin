@@ -24,6 +24,7 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 12–14 Šířka z pramenů (mapa dveří, stránky všech os, přepis bez pramenů) | pokus hledat šířku v básních a Eddě | ❌ *„je to jen wikipedia“* (H147), *„porad pise o ruce, vlkovi“* (H149) |
 | 15 Šířka z významu runy | osm pohledů z druhého rozboru, nové stránky | ✅ *„spravna cesta“* (H150) — texty jsou v hesle |
 | 16 „Najít se, nebo ne“ | co věta znamená a ověření ve výzkumu | ✅ věta (H150, H151); ověření: platí zčásti, důsledky pro texty 🔶 |
+| — Isa | zkouška postupu na runě bez mýtu (owner: *„zkus druhou runu bez mytu“*, H152) | 🔶 celé v hesle [docs/runy/isa.md](../../runy/isa.md), oddíly 4 a 7 |
 
 ## 1. Zadání ownera (doslova)
 1. Ke Gemini (rozhovor „Sféry runového výkladu“, 2026-12-14): *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco
