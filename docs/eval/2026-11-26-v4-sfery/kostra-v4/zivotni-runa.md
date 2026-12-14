@@ -12,7 +12,7 @@ aktivní až v Asku); při přestavbě 2026-12-03 vypadl a od té doby žila ži
 | co | pravidlo a proč | stav |
 |---|---|---|
 | obsah | člověk se má o své runě dozvědět co nejvíc, po dávkách; smí v tom být i historie runy, protože ho runa definuje (H137) | ✅ směr |
-| gradace | jde od vnějšího k hlubšímu, jako kruh od runy dne po Lucernu (H137) | ✅ směr |
+| gradace | graduje stejně, jako graduje celé single čtení od runy dne až po Lucernu: každá další dávka přidá víc než ta předchozí (H137) | ✅ směr |
 | jiná stavba | **nesmí být postavená stejně** jako single čtení ani jako to, co už v appce je — ne obraz a sféry znovu, ne dnešní jedno vygenerované čtení (H137) | ✅ směr |
 | délka | kratší nebo delší, hlavně zajímavá (H137) | ✅ směr |
 | o člověku | musí říct něco zajímavého o člověku (H138) a přitom o něm nic netvrdit (4J2). Lab navrhuje: jeho čas v roce, jeho sousedé v řadě run, jeho vlastní volby na cestě | 🔶 lab 13.5; owner první verzi odmítl |
