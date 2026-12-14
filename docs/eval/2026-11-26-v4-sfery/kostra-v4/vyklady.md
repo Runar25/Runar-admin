@@ -26,8 +26,8 @@ Běží v2: místa, závěry a ✦ pod každým výkladem. Vlastní `RUNAR_SPREA
 | — | **zkouška 1b hotová** (n = 4): širší zdroj (3 věty na stranu) ubral slovníkový tón; Most se oddělil v 1 ze 2 párů a bez toho, čí jsou strany, mate. Kompas „za“ a „před“ čtenář čte jako tvrzení o svém životě a předpověď (i v appce). Závěr s „what it costs“ vyrobil šablonu „X costs Y“ | lab výkladů oddíl 18 |
 | 64 | Most odložit, dokud čtení nemá vstup „kdo jsou dvě strany“ (H133), a dál zkoušet jen Kompas a Rozcestí? | lab výkladů oddíl 18 |
 | — | **owner 2026-12-14 (H144):** Kompas v appce (v5.48) i ze zkoušek 1 a 1b zní jako výklad každé runy zvlášť, slovníkově, bez archetypu. Příčina je v definici D 2026-12-07 (3): runy se jmenují a jdou po místech, každá se svým významem. Širší zdroj (1b) mění slova, ne stavbu | lab výkladů oddíl 19 |
-| 75 | Má Kompas stát na portrétu středové runy z encyklopedie (jedna postava, ostatní čtyři runy do ní vstupují jako to, co ji živí, drží, brzdí a kam se kloní, bez jmen míst a bez minulosti a předpovědi)? Mění to D 2026-12-07 (3) | lab výkladů oddíl 19 |
-| 76 | Zkouška bez API: Tiwaz uprostřed (jediná runa se schváleným portrétem, H141), tytéž čtyři runy kolem, dnešní Kompas × archetyp, slepý čtenář a ty vedle sebe? | lab výkladů oddíl 19 |
+| 75 | ~~portrét středové runy jako zdroj~~ — stažena týž večer: owner Tiwaz dal jako ukázku **stylu**, ne obsahu (selhání 2026-12-14-220500) | lab výkladů oddíl 19 |
+| 76 | Zkouška bez API: Kompas jako jedna souvislá úvaha ve stylu portrétu Tiwazu (středová runa dá princip, ostatní do něj vstupují, místa a definice se nejmenují, bez minulosti a předpovědi) × dnešní Kompas, na runách ze zkoušky 1b; slepý čtenář a ty vedle sebe? Mění to D 2026-12-07 (3) | lab výkladů oddíl 19 |
 
 ## Podklady
 [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) (oddíl 0 pořadí zkoušek; oddíly 1–16 historie, 17–18 zkoušky 1 a 1b, návrh G ⛔ proti H103) · [závěry spreadů](../../2026-12-05-zakazy-audit/zavery-spreadu.md)

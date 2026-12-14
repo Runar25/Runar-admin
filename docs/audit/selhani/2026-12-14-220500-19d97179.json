@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-14 22:05:00",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "lane": "CODE-read",
+ "citace": "evidentne je to spatne. rikam ti ze se mi to nelibi. me porijde ze vubec nevis co delas! … ja jsme jasne rekl ze ten tiwaz je ukazka stylu!!!!!! ty ani nectes co pisu.. je to jasne napsane v konverzaci s gemini a gemini to pochopil.",
+ "co": "Owner poslal rozhovor s Gemini, ve kterém Gemini napsal: „dam ti priklad jak jsme ted udelali cast zivotni runy. jde mi o styl ne o tom co je presne napsane pod tiwaz.“ Lab tu větu přečetl (je v uloženém textu), a přesto hodnotil obsah Tiwazu: ukázce Gemini vytkl, že „nemá postavu (šíp a Týra)“, a navrhl Kompas stavět na portrétu středové runy z encyklopedie. Druhá vada: owner řekl, že se mu Kompas nelíbí, a lab odpověděl rozborem a novými otázkami místo lepšího čtení. Příčina: ownerova slova uvnitř rozhovoru s Gemini lab četl jako „materiál Gemini“, ne jako zadání pro sebe; rozbor psal proti vlastní historii labu (D 2026-12-07 (3), encyklopedie), ne proti tomu, co owner právě napsal.",
+ "kde_bydlelo": "docs/eval/2026-12-06-vyklady-myslenka/konzultace/2026-12-14-gemini-kompas-archetyp.md (ownerova věta „jde mi o styl…“ doslova); paměť verify-agent-claims-about-code a pravidlo „ownerova slova v rozhovoru s Gemini jsou ownerova“",
+ "trida": "ukázáno-přejito",
+ "zabrani": "Oprava labu oddíl 19 a karty výkladů (otázky 75 a 76 přepsané). Postup: u každého vloženého rozhovoru napřed vypsat ownerovy věty z něj doslova a jednou větou „owner chce…“; každý bod rozboru se proti té větě zkontroluje. Strojová kontrola zatím není — na ownerovo rozhodnutí.",
+ "_co": "Založeno ručně (CODE-read) ze zprávy ownera 2026-12-14. Třídy: nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné."
+}
