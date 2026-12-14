@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-14 22:35:00",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "lane": "CODE-read",
+ "citace": "porad spatny. kazda veta popisuje vyznam runy bez toho aby zapadalo a tvorila pribeh. nechto uz byt . tocis se v kruhu. mas nekde nastavene co mas delat. je to spatne ale porad se toho drzis. nacti si jak vypada encyklopedie runy!",
+ "co": "Tři kola ukázek Kompasu (oddíly 18, 20, 21) stála na téže kostře: každé místo = jedna runa = jedna věta jejího významu (KRIZ_VYZNAM a D 2026-12-07 (3): co runa přináší · jak stojí v cestě, po místech za / nad / pod / před). Měnil jsem jen obal (širší zdroj, obrazy, „jedna věc“), kostru ne. Encyklopedii run, kterou owner označil jako to, podle čeho se bude stavět, jsem nečetl (docs/runy/tiwaz.md, docs/postup-zivotni-runa.md): runa je v ní postava s osami (mýtus, básně, jméno, sousedé), texty mají příběh a každý obrací ten předchozí.",
+ "kde_bydlelo": "docs/runy/tiwaz.md (heslo, mapa os), docs/postup-zivotni-runa.md (portrét = runa jako postava; stránka obrací předchozí); ownerova zpráva 2026-12-14 21:21 „ted vytvarime encyklopedii run podle ktere se ted bude stavet. podivej se na to“",
+ "trida": "ukázáno-přejito",
+ "zabrani": "Kompas se zastavuje (owner „nech to už být“), karta výkladů to nese; ukázky se nepíšou, dokud nebude jasné, jak Kompas bere z hesla runy. Krok 0 paměti protokol-externi-dokumenty (zadání napřed) by tohle chytil, kdyby se četla i ownerova věta o encyklopedii z 21:21, ne jen poslední zpráva.",
+ "_co": "Založeno ručně (CODE-read) ze zprávy ownera 2026-12-14. Třídy: nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné."
+}

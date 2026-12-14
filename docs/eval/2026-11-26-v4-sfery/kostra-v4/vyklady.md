@@ -29,7 +29,9 @@ Běží v2: místa, závěry a ✦ pod každým výkladem. Vlastní `RUNAR_SPREA
 | 75 | ~~portrét středové runy jako zdroj~~ — stažena týž večer: owner Tiwaz dal jako ukázku **stylu**, ne obsahu (selhání 2026-12-14-220500) | lab výkladů oddíl 19 |
 | 76 | Zkouška bez API: Kompas jako jedna souvislá úvaha ve stylu portrétu Tiwazu (středová runa dá princip, ostatní do něj vstupují, místa a definice se nejmenují, bez minulosti a předpovědi) × dnešní Kompas, na runách ze zkoušky 1b; slepý čtenář a ty vedle sebe? Mění to D 2026-12-07 (3) | lab výkladů oddíl 19 |
 | 77 | ~~ukázky A, B~~ — stažena: pět obrazů za sebou, owner *„It grows from something small … se objevilo odnikud“* | lab výkladů oddíl 20 |
-| 78 | Kompas podle postupu „jedna věc od začátku do konce“ (oddíl 21, pětice 1 a 2) — je to směr? Pak podle něj zadání pro model | lab výkladů oddíl 21 |
+| 78 | ~~postup „jedna věc“~~ — stažena: owner *„porad spatny. kazda veta popisuje vyznam runy bez toho aby zapadalo a tvorila pribeh. nechto uz byt“* | lab výkladů oddíl 21 |
+| — | **Kompas stojí** (owner 2026-12-14 *„nechto uz byt“*): ukázky 18, 20, 21 stály na kostře „místo = runa = věta jejího významu“ (D 2026-12-07 (3)); dál až podle encyklopedie run ([heslo Tiwaz](../../../runy/tiwaz.md), [postup](../../../postup-zivotni-runa.md)) — runa jako postava s osami, text s příběhem | selhání 2026-12-14-223500 |
+| 79 | Má Kompas počkat, až encyklopedie bude mít hesla run, a psát se pak z nich (runy jako postavy, které se v kříži potkávají), ne z významů na místech? | owner 2026-12-14 |
 
 ## Podklady
 [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) (oddíl 0 pořadí zkoušek; oddíly 1–16 historie, 17–18 zkoušky 1 a 1b, návrh G ⛔ proti H103) · [závěry spreadů](../../2026-12-05-zakazy-audit/zavery-spreadu.md)
