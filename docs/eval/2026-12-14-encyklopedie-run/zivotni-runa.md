@@ -547,3 +547,13 @@ to byl pořád týž Tiwaz jako v portrétu, bez řečí o tom, odkud to je.
 **Sněm** — nepřepsáno a navrhuji ho mezi stránky nedávat: bez zmínky o oltáři a badatelích by z něj zbylo tvrzení, které pramen přímo
 nedává (že Tiwaz patří ke sněmu). Zůstává v hesle jako osa G.
 
+### 14.1 Gemini k témuž (https://share.gemini.google/HTrYsVHvnywj; četl oddíl 13, ne tenhle přepis)
+Ownerova věta v rozhovoru je táž jako H147; nové rozhodnutí v něm není. Gemini: *„Claude zaměnil zákulisí za jeviště“* — souhlasím,
+přepis výš to opravuje a pravidlo je v postupu (3.6, 3.7). Jeho verze „znamení“: *„Tiwaz is not only a hand and a price. It is also a
+fixed sign above the mists of night…“* — úvodní věta dobře váže na portrét; slovo *fixed* ale v básni není (znamení je „stále na
+cestě“), nepřebírám ho.
+**Jeho výběr stránek (doporučení, ne rozhodnutí):** vzít portrét, cenu nebo zástavu (jednu), znamení, jméno v řeči, sousedy, příliš
+daleko, konec; nechat jen v hesle sněm, co zbylo po vlkovi, první z osmi, vítězství, proti vlastní straně. Můj pohled: sedí —
+„co zbylo po vlkovi“ je třetí stránka o ruce, „vítězství“ říká podruhé to, co má portrét (*winning alone does not say the road made
+sense*), „proti vlastní straně“ stylem trčí. Výběr je na ownerovi.
+
