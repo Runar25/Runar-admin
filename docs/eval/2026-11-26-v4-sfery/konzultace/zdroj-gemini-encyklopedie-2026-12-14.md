@@ -11,6 +11,16 @@ posuzuje. **Podklad, ne platný stav.** Rozbor: [../../2026-12-14-encyklopedie-r
 | 2 | https://share.gemini.google/uHvSUAAT4j2p („Sféry runového výkladu“) | 2026-12-09 | pokračování rozhovoru o sférách; nová je jen část od zprávy *„V runarovi uz mame i zivitni run…“* | owner: *„kazda runa bude do hloubky, ze vsech moznych uhlu rozebrana … sami sebe limitujeme jelikoz potrebujem neco co bych nazval encyklopedii runy a run“*; Gemini: kmenová karta runy, přísná hranice zákulisí × jeviště; owner: *„mozna bych ji uz psal tak aby byla prijatelna pro Rúnara … a nebo to mit striktne oddelene“* → Gemini: zóna A a zóna B v jednom souboru; owner: *„Kazdy bod zona B bych chtel aby jsi prosel … Proc mit jen jednu?“* → varianty jen pojmenovat; owner: *„zat9m.neni potreba tvori mnohem vic variant … Encyklopedije bude pozdeji nejspis pouzita pro rucni vykladani run s klientem jeden na jednoho“*; první řez Kenazu |
 | 3 | https://share.gemini.google/MSpb6FRevLc0 („Výklad denní runy“) | 2026-12-13 | runa dne podle kostry, pak celá vertikála | owner: *„Rozhodli jsme se udelat celou vertikalu … Základ tvori encyklopedie run … To bude nakonec slozit jako predloha ho vykladace run 1 na 1. Ale bude to tvorit i zaklad naseho V4 … Chci ted udelat kenaz ktera vude vzorova struktura“*; Gemini: šest oprav (✦ = runa dne, Lucerna 2 bez sféry, těžké runy, hmotná paleta, typované vazby, ID a stavy); owner: *„Cele vy to melo byt napsane anglicky.“* → Kenaz celý v EN se zónami A, B, C; owner: *„Udelje tuhle sablonu pro treba hagalaz.“* → Hagalaz |
 
+## Ownerova slova k šestitýdenní cestě (rozhovor 2), doslova a v pořadí
+1. Owner vloží návrh šesti týdnů a napíše: *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco vic nez runa, ale pak jsem
+   si vsimnul,ze z ni muzu udelat taky pribeh. Dam ti navrh jak.by to mohlo vypadat … Jak by se to dalo udelat? Udelej navrh.“*
+2. Gemini návrh kritizuje (terapeutický slovník, pokyny, nálepky) a navrhne kmenovou kartu runy.
+3. Owner: *„Rozumim a mas ve vetsine pravdu. Tahle cast se mi.“* — věta je useknutá, za ní znovu vložený celý text šesti týdnů. Gemini: věta se
+   usekla a vložil se znovu původní text.
+4. Owner: *„Tahle csst se mi libi. Ale poslal jsem jiny text tady co jsem.chtel poslat.“* a vloží texty o Tiwazu (popis a psychologické pohledy).
+**Čtení:** „tahle část se mi líbí“ patří k textu, o kterém owner sám říká, že ho vložil omylem; **není to schválení šesti týdnů.** Platí, kam
+myšlenka došla: owner chce tři jiné varianty (2026-12-14, chat s CODE-read).
+
 ## Texty, které rozbor posuzuje (poslední verze z rozhovoru 3, doslova)
 
 **Kenaz, zóna B, sféra S3 Keeping the Flame:**
