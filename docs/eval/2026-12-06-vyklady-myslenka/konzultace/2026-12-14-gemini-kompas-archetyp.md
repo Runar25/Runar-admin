@@ -2,7 +2,7 @@
 
 **Zdroj:** https://share.gemini.google/Mopv9FV91Q9l — owner poslal odkaz CODE-read 2026-12-14 večer se slovy *„gemini ti na to dal odpoved“*.
 Rozhovor je týž jako v oddílech 9–11 labu; tady jsou jen dvě poslední výměny (k mé zprávě o zkoušce 1b a ownerovo *„udelej to jako archetyp“*).
-Ownerova slova v rozhovoru jsou psaná Gemini, ne mně. „Doporučené odpovědi na Claudeovy otázky“ jsou Gemini, ne ownerovo rozhodnutí.
+Ownerova slova v rozhovoru jsou zadání i pro CODE-read (do 2026-12-14 tu stálo „jsou psaná Gemini, ne mně“ — proto lab přejel *„jde mi o styl“*; selhání 2026-12-14-220500). „Doporučené odpovědi na Claudeovy otázky“ jsou Gemini, ne ownerovo rozhodnutí.
 **Datum:** snímek publikován 2026-12-14 21:19.
 **Využito:** lab výkladů oddíl 19 — co z toho lab bere a co ne.
 

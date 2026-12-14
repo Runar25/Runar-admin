@@ -28,6 +28,7 @@ Běží v2: místa, závěry a ✦ pod každým výkladem. Vlastní `RUNAR_SPREA
 | — | **owner 2026-12-14 (H144):** Kompas v appce (v5.48) i ze zkoušek 1 a 1b zní jako výklad každé runy zvlášť, slovníkově, bez archetypu. Příčina je v definici D 2026-12-07 (3): runy se jmenují a jdou po místech, každá se svým významem. Širší zdroj (1b) mění slova, ne stavbu | lab výkladů oddíl 19 |
 | 75 | ~~portrét středové runy jako zdroj~~ — stažena týž večer: owner Tiwaz dal jako ukázku **stylu**, ne obsahu (selhání 2026-12-14-220500) | lab výkladů oddíl 19 |
 | 76 | Zkouška bez API: Kompas jako jedna souvislá úvaha ve stylu portrétu Tiwazu (středová runa dá princip, ostatní do něj vstupují, místa a definice se nejmenují, bez minulosti a předpovědi) × dnešní Kompas, na runách ze zkoušky 1b; slepý čtenář a ty vedle sebe? Mění to D 2026-12-07 (3) | lab výkladů oddíl 19 |
+| 77 | Kompas jako jedno čtení: dvě ruční ukázky (A, B) vedle dnešního na runách ze zkoušky 1b — je to směr, který chceš, a který z nich? | lab výkladů oddíl 20 |
 
 ## Podklady
 [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) (oddíl 0 pořadí zkoušek; oddíly 1–16 historie, 17–18 zkoušky 1 a 1b, návrh G ⛔ proti H103) · [závěry spreadů](../../2026-12-05-zakazy-audit/zavery-spreadu.md)

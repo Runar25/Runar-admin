@@ -741,3 +741,41 @@ pořadí míst. Zkoušky 1 a 1b měnily jen zdroj (slova), ne stavbu. Slepý čt
 kam se kloní; místa a definice se v textu nejmenují; bez minulosti podané jako fakt a bez předpovědi. Nahrazuje opravu „za“ a „před“ z oddílu 18.
 **Zkouška (otázka 76), bez API:** tytéž runy jako v 1b; A = dnešní Kompas (produkční zadání), B = nové zadání; dva texty každá od podagentů;
 slepý čtenář dostane otázku „čte se to jako jedno čtení, nebo jako pět run?“; pak owner čte vedle sebe.
+
+## 20. Kompas jako jedno čtení — nová ukázka vedle dnešního (2026-12-14) — čeká na ownera
+**Zadání ownera:** *„problem je v tom, ze jsi neprisel s nicim co bych povazoval za dobre. doted jsi bral nejake stare informace.“*
+**Co po mně chce:** Kompas napsaný jako jedno čtení ve stylu portrétu Tiwazu (styl, ne obsah), na týchž pěti runách vedle dnešního.
+Runy jako ve zkoušce 1b, los X: střed Ehwaz · za Berkana · nad Algiz · pod Eihwaz · před Nauthiz. Zdroj: ownerovy popisy těch pěti run
+(`RUNAR_POPISY_RUN.md`), nic z labu. Texty psal CODE-read, ne model z appky.
+
+**Dnes (zkouška 1b, Kompas X, stavba z D 2026-12-07 (3)):**
+> Ehwaz sits at the heart of this, movement that comes from trust between two. Neither side pulls, and still it moves. Berkana set it going, a growth allowed before anyone knew its shape. What was an open beginning has become a shared pace. Algiz helps with a boundary that stays open, firm in shape without closing. Against it Eihwaz wants the branch before the root has taken, and that haste pulls where trust should carry. As things stand, Nauthiz waits ahead like a closed door, showing what truly matters. What two build in trust costs the patience of not knowing where it goes.
+
+**Nový A:**
+> Ehwaz is a horse and its rider. Neither pulls the other. Each step answers the one before it, and while the rhythm holds, the road grows lighter.
+>
+> A movement like that cannot be ordered into being. It grows the way Berkana grows: small at first, needing room more than strength, real long before it is large.
+>
+> Algiz keeps it whole. Like antlers, it branches out into the open and still has a clear shape; not everything around has to be let in.
+>
+> The strain sits beneath, in Eihwaz. Something is changing under the stride, slowly and out of sight, and a pace that wants to go on cannot hurry a root.
+>
+> All of it leans toward Nauthiz, where need separates from wish. Moving together does not mean having everything. It means carrying what is truly needed, and letting the rest fall away.
+
+**Nový B:**
+> Ehwaz is a movement that belongs to two. The horse feels the rider, the rider feels the horse, and the road is carried by neither alone.
+>
+> It grows from something small. Berkana does not ask what the growing thing will become; it gives it room and lets it keep its own pace.
+>
+> Algiz stands over it like antlers: raised, listening, open to the world, yet with a clear edge.
+>
+> But movement is not all that is happening. Beneath it Eihwaz holds still — the slow change of a root that does not yet know its branch. The stride wants the road; the root wants time.
+>
+> Nauthiz is where it leans: the place where lack makes plain what was needed and what was only wished for.
+>
+> Movement between two is not lighter because nothing is missing. It is lighter because what is missing is carried together.
+
+**Co je jinak:** středová runa otevře jedním živým obrazem (kůň a jezdec) a celé čtení je o něm; ostatní čtyři runy do toho pohybu vstupují
+(z čeho roste, co ho drží, co pod ním brzdí, kam se kloní), ne jako pět výkladů za sebou; žádné „za / před“ jako minulost a předpověď,
+o čtenáři nic netvrdí, neradí; konec je myšlenka celku, ne „X costs Y“.
+**Hranice:** ruční texty, jeden autor; jestli je tak napíše model z appky, ukáže až nové zadání (napřed podagenti, pak owner); IS zatím ne.
