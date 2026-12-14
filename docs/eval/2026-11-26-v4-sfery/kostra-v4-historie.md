@@ -312,6 +312,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 139. **Životní runa: Sestup do runy není návrh; dál se řeší s Gemini** (2026-12-14 19:45, odpověď na zprávu, že na stole je „Sestup do runy“
      z labu encyklopedie; s odkazem na rozhovor s Gemini): *„vsak to nic nerika. neni to ani navrh.“* · *„s gemini tady budeme resit zivotni
      ruynu s tebou. projdi jeho navrh.“*
+140. **Životní runa: bez schváleného návrhu je všechno jen možná** (2026-12-14 večer, k bodům 7 a 8 rozboru návrhu Gemini — historie
+     v životní runě a „není o člověku“; s odkazem na druhé kolo s Gemini): *„ja nevim jak to bude s historii vypadat. pokud nemam navrh
+     ktery schvalim vsechno je jen mozna.“* · *„nektere veci nesedi a je potreba upravit nebo najit reseni jak to udelat zajimave!“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

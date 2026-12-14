@@ -10,8 +10,10 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 2 Co už padlo | ✅ |
 | 3 Návrh Gemini — co přesně je | ✅ přečteno celé 2026-12-14 |
 | 4 Rozbor návrhu Gemini | 🔶 můj rozbor, owner neviděl |
-| 5 Co musí další návrh splnit | 🔶 |
+| 5 Co musí další návrh splnit | 🔶 moje zkouška; owner: bez schváleného návrhu je všechno jen možná (H140) |
 | 6 Otevřené | ❓ |
+| 7 Druhé kolo Gemini: ztotožnění a „jazyk archetypu“ | 🔶 owner: *„gemini to celkem trefil“*; můj rozbor owner neviděl |
+| 8 Ukázka: portrét Tiwazu ve dvou podobách | 🔶 pracovní angličtina, neověřená; islandsky zatím není |
 
 ## 1. Zadání ownera (doslova)
 1. Ke Gemini (rozhovor „Sféry runového výkladu“, 2026-12-14): *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco
@@ -87,7 +89,8 @@ nálepky → Zrcadlo týdne → odstup (věta a otázka jako Lucerna 2) → há�
 
 ## 5. Co musí další návrh splnit (zkouška, kterou projde nebo ne)
 1. Každá dávka říká o runě něco, co člověk **nedostane v žádném single čtení** té runy (zkouška: položit vedle sebe texty čtení a dávku).
-2. Je v ní historie runy (mýtus, báseň, slovo) jako obsah, ne jako ozdoba.
+2. ~~Je v ní historie runy jako obsah.~~ Owner 2026-12-14: *„ja nevim jak to bude s historii vypadat. pokud nemam navrh ktery schvalim
+   vsechno je jen mozna.“* (H140) — historie je možnost, ne podmínka; ukáže se až na textu.
 3. Obě strany runy, stejnou vahou; u těžké runy bez útěchy a bez výčitky.
 4. Odpovídá na *„přináší to něco zajímavého o člověku?“* a přitom o něm nic netvrdí.
 5. Dávky jdou za sebou tak, že každá přidá víc než ta před ní, a žádná nemá stavbu čtení (obraz → Zrcadlo → otázka).
@@ -98,3 +101,85 @@ nálepky → Zrcadlo týdne → odstup (věta a otázka jako Lucerna 2) → há�
 2. Co s dnešním vygenerovaným čtením životní runy (karta, otázka 66).
 3. Tvrzení Gemini k ověření v edici, než půjde do textu: že staroanglická **a norská** báseň spojují Tiwaz s hvězdou (podle mé znalosti jen
    staroanglická; norská mluví o jednorukém bohu) — neověřeno v prameni.
+4. **Kde vede čára mezi portrétem runy a nálepkou povahy** (oddíl 7.2) — rozhodnutí ownera, ukázka v oddílu 8.
+5. Tvrzení Gemini, že takhle o životní runě v runách nikdo nemluví — neověřeno (konkurenci jsem neprocházel), jako argument ho nepoužívat.
+
+## 7. Druhé kolo Gemini (2026-12-14 večer): ztotožnění a „jazyk archetypu“
+Zdroj: rozhovor 3 znovu sdílený (https://share.gemini.google/yWruSYdqaPdj), nový konec. Owner dal Gemini můj rozbor (oddíl 4) a napsal:
+*„jsou tam i hypotezy. hledame nejlepsi reseni pro to jak by melo vypadat cteni zivotni runy. jako neco s cim se clovek stotozni jako je
+napriklad znameni v astrologii.“* Po odpovědi: *„jazyk archtypu. zajimave a me se libi. je to bezna komunikace v runach nebo je to neco naseho
+originalniho?“* V chatu: *„myslim ze gemini to celkem trefil. projdi to. analyzuj jeho navrhy. jak nam to zapada? tvorime neco noveho.“*
+
+### 7.1 Co Gemini navrhl
+1. **Rozpor pojmenoval přesně:** člověk se má s runou ztotožnit jako se znamením, a V4 přitom o člověku nesmí nic tvrdit (4J2).
+2. **Jazyk archetypu:** podmětem není člověk, ale „otisk“ runy popsaný jako dlouhodobý způsob bytí. Jeho vzor: *„Otisk Kenazu nebere svět
+   z nadhledu, ale zblízka — přes detail, řemeslo a přesnost. Kde jiní vidí hotovou věc, tahle stopa vidí spáru, která ještě nesedí. Její
+   síla je v tom, že dokáže věci dotáhnout do tvaru. Její daň je v tom, že když světlo míří jen na jeden bod, všechno okolo chladne.“*
+3. **Nová část encyklopedie „F2 Archetyp (otisk v životě)“:** přirozený pohyb (*„jak tenhle typ přirozeně čte a řeší svět“*), slepé místo,
+   a u těžké runy „životní síla“ (Hagalaz jako *„otisk někoho, kdo se nenechá ukolébat falešným klidem“*).
+4. **Portrét hned na začátku** (2–3 odstavce), teprve potom vrstvy (mýtus, dar, stín, sousední runy).
+5. **Tempo:** 6–8 dávek, otevírá je návrat, nejvýš jedna denně. **Zkušební runa:** Tiwaz. **Další krok:** první dávka jako hotový text.
+
+### 7.2 Jak to zapadá do toho, co už máme
+**Zapadá:**
+1. **Ztotožnění není nový směr, owner ho řekl už dvakrát.** 2026-09-27: čtení životní runy *„je to podobný výklad jako v horoskopu
+   znamení“* (`RUNAR_DECISIONS.md` 2026-09-27 (8)); 2026-11-17: *životní runa = povaha člověka* (`RUNAR_BACKLOG.md`, „Osobní runa dne se
+   životní runou“). Hlavička v appce už dnes říká *„You carry life rune …“*.
+2. **Portrét na začátku** odpovídá tomu, proč padly všechny čtyři moje a předchozí návrhy (oddíl 2): neříkaly, co runa je.
+3. **Část encyklopedie o dlouhodobé povaze runy** řeší hlavní vadu šesti týdnů (oddíl 4, bod 1): životní runa dostane vlastní zdroj a
+   nemusí opisovat single čtení. Sféry jsou jednotlivé situace; povaha je to, co mají společné.
+4. **Tempo po návratech** a **Tiwaz** (těžká runa, v ownerově popisu má Týra, cenu i druhou stranu) sedí.
+
+**Naráží — a je potřeba to rozhodnout, ne přejít:**
+1. **Vrací větu, kterou jsme 2026-09-27 z promptu vyndali.** Tehdy šlo pryč *„the gift — what comes naturally to someone born under this
+   rune“* jako „nálepka povahy, tvrzení o člověku“ a přibylo *„The text is about the rune, not about the person's character, and never tells
+   them what they are like“* (`RP_LIFE`, `v2/runar-character.js`; D 2026-09-27 (7)). Geminiho „jak tenhle typ přirozeně čte a řeší svět“
+   je tatáž věc jinými slovy.
+2. **Změna podmětu sama nestačí.** Kánon říká, že studené čtení se nepozná podle slova „ty“: děj bez vlastníka padne na čtenáře
+   (`RUNAR_DESIGN.md` „Cold reading“). Když appka řekne „tvoje runa je Kenaz“ a pod tím „tahle stopa vidí spáru, kde jiní vidí hotovou
+   věc“, čtenář je ta stopa. Zkouška jádra 4J2 (*může člověk odpovědět „to o mně není pravda“?*) vyjde ano.
+3. **Cíl „sakra, přesně takhle funguju“ je přesně účinek horoskopu.** `RUNAR_DESIGN.md` ho popisuje (Barnum) a říká dvě věci: je to
+   poctivý základ, když jsme zrcadlo, a „působí to přesně“ se nedá použít jako měřítko, protože to splní i obecný text.
+4. **Těžká runa jako ctnost je útěcha.** „Otisk někoho, kdo se nenechá ukolébat falešným klidem a hned vidí, co je pevné“ dává krupobití
+   smysl a čtenáři lichotí (4J5: *dává věta ztrátě smysl?* → ano). Ownerův popis Hagalazu říká jen *„není trest. Je to síla, kterou člověk
+   nemůže řídit.“*
+
+### 7.3 Návrh, jak z toho ven (vrátit očištěné, `CLAUDE.md` §21)
+Čára nevede mezi „ty“ a „otisk“, ale mezi **povahou runy** a **typem člověka**:
+1. **Portrét runy jako postavy:** podmětem je runa sama (jak jedná, co potřebuje, čeho se vzdává, kam zajde, když jde příliš daleko). To
+   jádro dovoluje výslovně (4J2: výrok o tom, co dělá runa, tvrzení o člověku není).
+2. **Žádný „typ“, „lidé s touto runou“, „kde jiní…“** — tahle slova dělají z runy druh člověka.
+3. **Ztotožnění dělá člověk, ne text.** Vztah říká hlavička (*„You carry…“*): runu nese, není jí. Kde se v portrétu pozná a kde ne, je
+   jeho; návrh Gemini pro to má tichý deník.
+4. **Zkouška věty:** dá se říct o runě, i kdyby ji nikdo jako životní neměl? Ano → portrét runy. Ne → nálepka.
+5. **Těžká runa:** portrét říká, co runa je, včetně toho, co po ní zůstane, pokud to říká ownerův popis; ctnost z ní nedělá.
+Jestli portrét runy stačí k tomu, aby se člověk ztotožnil, **nevím** — změřit to pocitem přesnosti nejde (bod 3 výš). Rozhodne owner
+na textu (oddíl 8). Dá se změřit jen rozlišitelnost: jestli slepý čtenář od sebe pozná portréty dvou run.
+
+## 8. Ukázka: portrét Tiwazu, týž obsah ve dvou podobách
+Pracovní angličtina (owner pracuje v EN, IS je jazyk výsledku a napíše se islandsky, až bude podoba schválená). Znění neověřeno korpusem.
+Obsah je celý z ownerova popisu Tiwazu (`RUNAR_POPISY_RUN.md`, znění A a B); nic jsem nepřidal.
+
+**G — jazyk archetypu podle Gemini (otisk jako typ):**
+> The imprint of Tiwaz does not keep every door open. Where others wait to see how things turn out, this imprint has already chosen a
+> direction and accepts what it costs. Its strength is that it knows what it stands for and holds the line when the road gets hard. Its
+> blind spot is the fight itself: once the bow is drawn, it can start fighting only to win.
+
+**R — portrét runy (runa jako postava):**
+> Tiwaz is an arrow. It stands straight and points one way — not because no other roads exist, but because a moment comes when it is no
+> longer possible to stand on every side at once.
+>
+> An arrow's strength does not come from having many directions. It needs an axis, it needs tension, and it has to be let go. Choosing
+> one direction leaves another behind, and Tiwaz gives something up for the sake of what matters more.
+>
+> This is where Týr stands. The wolf would not trust a promise, so Týr put his hand in its mouth — and when the chain held, he lost it.
+> Tiwaz is not the story of someone who wins without consequence.
+>
+> It does not have to mean a fight. An arrow can stay drawn a long time before it flies. And it warns against another kind of strength:
+> fighting only to win. Winning alone does not say the road made sense.
+>
+> There is a calm in Tiwaz — not of knowing how things will end, but of knowing why to go on.
+
+**Rozdíl:** G popisuje druh člověka (*„where others wait“*) a čtenář je do něj zařazen. R popisuje runu; mýtus je v něm jako obsah, druhá
+strana (*boj jen pro výhru*) i klid jsou z ownerova popisu. R je delší a pomalejší; jestli se v něm člověk pozná tak silně jako v G, je
+otevřené.

@@ -1542,6 +1542,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H140": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-14); čísla 7 a 8 odpovídají bodům mé zprávy (historie v ní není · není o člověku); pokyn k postupu: nic z rozboru není podmínka, dokud owner neschválí návrh",
+   "otazka": "nejistota („nevim“) se týká jen toho, jak bude vypadat historie; pokyn sám („pokud nemam navrh ktery schvalim vsechno je jen mozna“) je řečený bez výhrady",
+   "puvod": {
+    "otisk": "6d632d4a6708",
+    "kde": [
+     "2026-12-14 20:06 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }

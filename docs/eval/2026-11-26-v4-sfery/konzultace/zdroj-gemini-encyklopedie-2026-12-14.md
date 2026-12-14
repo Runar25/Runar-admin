@@ -44,6 +44,10 @@ Proti postupu v `system-obrazu.md` zatím neporovnáno.
 
 Rozbor návrhu životní runy (šest týdnů) z obou rozhovorů: [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md).
 
+**Druhé kolo téhož večera** (https://share.gemini.google/yWruSYdqaPdj, rozhovor 3 s dalším koncem): owner dal Gemini rozbor Rúnar V4 a
+zadal ztotožnění „jako znamení v astrologii“; Gemini navrhl „jazyk archetypu“, část encyklopedie F2 Archetyp, portrét na začátku, 6–8 dávek
+po návratech a Tiwaz. Ownerova slova doslova a rozbor: [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 7.
+
 ## Texty, které rozbor posuzuje (poslední verze z rozhovoru 3, doslova)
 
 **Kenaz, zóna B, sféra S3 Keeping the Flame:**
