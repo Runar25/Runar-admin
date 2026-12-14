@@ -1,6 +1,6 @@
 # Karta V4: životní runa
 
-**Stav:** V POHYBU → [heslo Isy](../../../runy/isa.md) (Rúnar V4: Tiwaz má portrét a šest stránek schválených v pracovní angličtině; Isa je zkouška postupu na runě bez mýtu, čeká na ownera).
+**Stav:** V POHYBU → [heslo Isy](../../../runy/isa.md) (Rúnar V4: věty Tiwazu a Isy jsou schválené definice; hledá se čtecí podoba — jak má životní runa mluvit, aby se dobře četla a poslouchala).
 **Co to je:** runa půlměsíce roku, ve kterém se člověk narodil (24 půlměsíců, Blank nikdy). Spočítá se z data narození, je pevná a nemění se.
 V appce má vlastní záložku (Life Rune / Lífsrúnin) a je vstupem do stromu života.
 **Před ní:** datum narození při založení stromu · **po ní:** strom života ([kostra stromu](../../../strom/kostra-strom.md), CODE-tree); kruh V4 ji dnes nezná.
@@ -18,10 +18,12 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | šířka | runa potřebuje víc různých pohledů; je to potřeba u každé runy, proto se první (Tiwaz) dělá důkladně jako vzor (H145). Dvě stránky nesmí stát na téže ose (H146). Šířka jde **z významu runy**, ne z dalších pramenů; příběh z mýtu zazní jednou (H149) | ✅ směr; osm otázek na význam 🔶 [postup](../../../postup-zivotni-runa.md) oddíl 3 |
 | pramen v textu | stránka mluví o runě samé a je to pořád táž runa; o básních a starých textech nemluví — to je „jen wikipedia“ (H147). Původ stojí v hesle runy | ✅ směr |
 | napětí | graduje stejně, jako graduje celé single čtení od runy dne až po Lucernu (H137); člověk má chtít vidět, co přijde příště, až do konce: každá další část přinese něco nového, jiný pohled (H142) | ✅ směr |
-| konec | otázka runy stojí jen na konci (H143); bez času, protože čtení životní runy je trvalé (D 2026-09-27 (8)) | ✅ |
+| konec | stránky nemají vlastní zakončení (H154); otázka runy stojí jen na konci (H143); bez času, protože čtení životní runy je trvalé (D 2026-09-27 (8)) | ✅ |
 | nové věty | text smí obsahovat věty, které v ownerově popisu runy nejsou — tvoříme i nové (H143) | ✅ |
 | encyklopedie | všechno je z encyklopedie a schválený příklad se do ní zapisuje, aby vznikl vzor od životní runy po Lucernu (H141). V hesle je jen platné; první návrh musí být čistý (H150) | ✅ |
 | další runy | po Tiwazu se postup zkouší na runě bez mýtu (H152); zvolena Isa | ✅ pokyn |
+| definice a čtení | věty hesla jsou definice, ze kterých se čerpá; čtení životní runy z nich musí znít lépe, když se čte nebo poslouchá — plynule, a je to hlavně o tom, jak má mluvit (H154) | ✅ směr; kdo mluví a čtecí podoba 🔶 [heslo Isy](../../../runy/isa.md) oddíl 4b |
+| rámec | životní runa není úkol, který je potřeba splnit, ale krajina, ve které člověk bydlí, někdy ve světlé a někdy ve stinné podobě — použijeme (H154) | ✅; místo a znění 🔶 |
 | postup | co se schválí, musí umět stejně udělat kterákoli session: [docs/postup-zivotni-runa.md](../../../postup-zivotni-runa.md) (H142) | ✅ pokyn |
 | stav návrhů | dokud owner neschválí návrh, je všechno jen možná — i historie runy v textech (H140) | ✅ pokyn |
 | jazyk | texty v EN i IS, IS psaná islandsky (4J7); owner pracuje v angličtině, proto vzniká první | ✅ jádro |
@@ -29,8 +31,8 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 ## Runy
 | runa | co je hotové | stav |
 |---|---|---|
-| Tiwaz | [heslo](../../../runy/tiwaz.md): portrét a šest stránek z významu runy (páteř ne brnění, co pouští, tichá čára, šíp, který nevyletí, příliš daleko, mezi sluncem a břízou s otázkou runy) | ✅ znění schválil owner (H152); pracovní angličtina, islandsky nic, slepý čtenář nečetl |
-| Isa | [heslo](../../../runy/isa.md): portrét a šest stránek podle téhož postupu, bez mýtu (zastavené není skončené, jedna věc, nedá se urychlit, bez ledu, led až ke dnu, mezi nouzí a úrodou s otázkou runy) | 🔶 owner neviděl; zkouška ukázala, že osm otázek stačí, otázka 3 chce obecnější znění |
+| Tiwaz | [heslo](../../../runy/tiwaz.md): portrét a devět stránek z významu runy (šest z první sady a vlastní díl, o co se ostatní opírají, rovná čára) | ✅ znění schválil owner jako definice (H152, H154); čtecí podoba čeká na volbu hlasu; pracovní angličtina, islandsky nic |
+| Isa | [heslo](../../../runy/isa.md): portrét a šest stránek bez mýtu; portrét ve dvou čtecích variantách; stránka „led, který unese“ ze tří otázek navíc | věty ✅ jako definice (H154); čtecí podoba a nová stránka 🔶 |
 
 ## Hluchá místa a otevřené
 | # | otevřené | odkud |
@@ -42,7 +44,8 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | 69 | **rozbor jména** (samostatná volba zdarma, D 2026-09-11 (7)) — patří ve V4 k životní runě, nebo zůstane, jak je | RUNAR_DESIGN „Life Rune výklad“ |
 | 78 | vyřízeno 2026-12-14: text „cena“ zůstává v zásobě hesla Tiwazu pro výklad 1:1, v životní runě není (H152) | heslo Tiwazu oddíl 5 |
 | 79 | **kde bydlí hesla:** `docs/runy/` zvolil lab; owner neschvaloval | — |
-| 80 | **zakončení stránek:** v původním zadání (ke Gemini 2026-12-13) owner chtěl uzavírat každou část mindfulness; dnes má jen poslední stránka otázku runy. Má mít každá stránka tiché zakončení ve stylu Lucerny 2, nebo zůstat bez něj? | [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 17.3 |
+| 80 | vyřízeno 2026-12-14: stránky jsou bez zakončení (H154) | — |
+| 81 | **kdo v životní runě mluví:** Rúnar v první osobě („viděl jsem…“), nebo plynulé vyprávění bez „já“? Od toho se odvine čtecí podoba všech textů | heslo Isy oddíl 4b |
 
 ## V appce dnes
 - Výpočet z data narození (`calcLifeRune`, `v2/runar-runes.js`): runový půlměsíc s pevnými daty (D 2026-09-27 (5)). Návštěvník vidí jen výpočet.

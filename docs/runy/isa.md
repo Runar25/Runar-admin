@@ -31,7 +31,8 @@ přijít změna podmínek.“*
 | 7 | čím je mezi sousedy | mezi nouzí, která tlačí, a rokem, který pracuje: tady se netlačí a nic neroste, jen se drží | 👤 popisy Nauthiz a Jery · 🔧 `cesty-25-run-v2.md` |
 | 8 | otázka runy | co stojí — a co by bylo vidět, kdyby se to nechalo být | 👤 popis (bez slova „právě“, čtení životní runy je trvalé) |
 
-## 4. Texty životní runy 🔶 (pracovní angličtina — korpusem neověřená; islandsky není; slepý čtenář nečetl; owner neviděl)
+## 4. Texty životní runy 🔶 (pracovní angličtina — korpusem neověřená; islandsky není; slepý čtenář nečetl)
+Owner je viděl 2026-12-14: věty se mu líbí **jako definice**, portrét jako čtení neplyne. Čtecí podoba: oddíl 4b.
 Věty s ⁺ nejsou z ownerova popisu, z přineseného rozboru ani z našich starších podkladů; jsou můj výklad nebo spojka. Pořadí je návrh.
 
 ### 4.1 Portrét (celý z ownerova popisu)
@@ -94,6 +95,59 @@ Věty s ⁺ nejsou z ownerova popisu, z přineseného rozboru ani z našich star
 > ice. It only keeps.⁺
 >
 > What in your life stands still — and what might you see if, this time, you let it be?
+
+## 4b. Čtecí podoba portrétu 🔶 — dvě varianty hlasu (owner neviděl)
+Owner 2026-12-14 ke Gemini o portrétu výš: *„vety libi jako definice z kterych cerpame pro jine texty, ale jako cteni zivotni runy to neni
+moc plynule … je to spis o zvoleni jak ma mluvit. ted ani nevim jeslti to rika jako runar nebo ne.“* V chatu: *„v zivotni rune to musi
+snit lepe kdyz se to cte nebo posloucha.“* Přepis Gemini (tři odstavce) podle ownera *„taky uplne nesedi“*.
+Obsah je týž jako v portrétu 4.1; mění se jen, jak se to říká. Pracovní angličtina, korpusem neověřená.
+
+**Varianta 1 — Rúnar vypráví** (první osoba, jak ji má `RUNAR_DESIGN.md`, „Hlas a styl“: *„Viděl jsem…“*)
+> Isa is ice.
+>
+> I have watched a stream go quiet in a single night. The evening before it was still talking over the stones; by morning it had
+> stiffened, and there was nowhere left for it to hurry to. That is Isa: a movement that was under way, and then is not.
+>
+> It need not be an end. More often it is only that the time has not come, and until it does, nothing goes further. The hands want to
+> do something about that — break the surface, push, get things running again. And the ice takes no notice. Some things will not be
+> hurried.
+>
+> Underneath, the water may still be there, moving where no one can see it.
+>
+> And when the pushing stops, the quiet turns out not to be empty. Everything else has gone still, and one thing is left standing in
+> it — one line, one moment — plain to see.
+
+**Varianta 2 — plynulé vyprávění bez „já“** (jako ownerovy popisy run)
+> Isa is ice.
+>
+> Water stiffens. A movement that was under way a moment ago comes to a stop, and all at once there is nowhere to hurry to. It need
+> not be an end — only that the time has not come, and until it does, nothing goes further.
+>
+> That is hard to leave alone. Something wants to break the surface, to push, to set things running again, and the ice takes no
+> notice. Some things will not be hurried. Underneath, the water may still be moving where no one can see.
+>
+> And when the pushing stops, the quiet turns out not to be empty. Everything else has gone still, and one thing is left standing in
+> it: one line, one moment, plain to see.
+
+**Co jsem změnil proti definicím:** věta navazuje na větu (konec jedné otvírá další) · ubylo vět stavěných „není to X, je to Y“ · je
+vidět děj v čase (večer, ráno) · odstavec se dá říct jedním dechem. Jestli to zní jako Rúnar, rozhodne owner.
+
+## 4c. Tři otázky navíc, zkoušené na Ise (owner: *„ano zkus na ise“*)
+| otázka (vznikla u Tiwazu) | odpověď Isy | výsledek |
+|---|---|---|
+| co se stane, když se o ni ostatní opřou | led unese: kde voda zastavila cestu, je v zimě přechod — ale jen po svém, moc brzy ani moc pozdě ne | ✅ dává nový pohled → stránka níž |
+| v čem je její přesnost | jedna věc, jedna linie; mráz kreslí ostré hrany | ❌ totéž co stránka „jedna věc“ |
+| co dělá s vlastní chybou | drží ji tak, jak byla — led nic neopravuje ani neskrývá | ❌ vynucené; popis ani podklady o tom nic nemají |
+**Závěr:** z tří otázek se přenesla jedna. Jsou to otázky Tiwazu, ne obecné; do společných osmi nepatří. Užitečné je to, co je za
+nimi: u každé runy se zeptat, **co unese**.
+
+### 4c.1 Led, který unese 🔶 (psáno rovnou pro čtení; 🔧 můj výklad, v popisu není)
+> There is a side of Isa that is easy to miss, because it asks for nothing.
+>
+> Where the water stopped, there is now a way across. What could not be crossed in autumn can be walked on in the deep of winter, and
+> people have always used it so. Stillness, held long enough, will carry weight.
+>
+> But it carries on its own terms. Too early it gives way, and too late as well; and it never says which day is the last.
 
 ## 5. Zásoba mimo životní runu
 | co | k čemu | stav |

@@ -36,7 +36,9 @@ Owner 2026-12-14: šířka má jít z významu runy; příběh o vlkovi zazní j
 `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md`, rozhovor 1); bere se z něj myšlenka, ne slovník.
 
 ## 4. Texty životní runy (pracovní angličtina — korpusem neověřená; islandsky zatím není; slepý čtenář nečetl)
-Znění všech šesti stránek owner schválil 2026-12-14 (*„1. ano“*). Pořadí: dvě stránky o pevnosti bez boje (páteř, tichá čára)
+Znění všech šesti stránek owner schválil 2026-12-14 (*„1. ano“*). ⚠️ Týž večer k textům řekl: *„kazda veta zvlast je vyborna definice,
+ale v zivotni rune to musi snit lepe kdyz se to cte nebo posloucha.“* Texty níž jsou tedy **schválené definice** (z nich se čerpá);
+**čtecí podoba** životní runy z nich teprve vznikne, až owner vybere hlas (ukázka na Ise: `docs/runy/isa.md` oddíl 4b). Pořadí: dvě stránky o pevnosti bez boje (páteř, tichá čára)
 nestojí vedle sebe; otázka runy uzavírá poslední stránku.
 
 ### 4.1 Portrét ✅ (owner: *„R zni dobre“*) — jediný text, který nese Týra
@@ -104,8 +106,8 @@ nestojí vedle sebe; otázka runy uzavírá poslední stránku.
 >
 > What is important enough to you that it is worth carrying the price it brings?
 
-## 4a. Návrhy dalších stránek 🔶 (z původního rozboru Tiwazu; owner neviděl)
-Tři pohledy, které rozbor má a schválená sada ne. Každý se váže k ownerovu popisu (odpovědnost, přijmout důsledek, osa a napětí šípu).
+## 4a. Další tři stránky ✅ (z původního rozboru Tiwazu; owner 2026-12-14: *„vsechny tri“*)
+Tři pohledy, které rozbor má a první sada ne. Každý se váže k ownerovu popisu (odpovědnost, přijmout důsledek, osa a napětí šípu).
 Pracovní angličtina, korpusem neověřená.
 
 ### 4a.1 Vlastní díl (odpovědnost: „tohle bylo moje“)
@@ -139,6 +141,7 @@ Pracovní angličtina, korpusem neověřená.
 | otázky do rozhovoru 1:1 (🔧 rozbor; v appce by byly podsouvání, u stolu je hlídá člověk): „Kdyby se o té oběti nikdo nedozvěděl, zvolil bych ji stejně?“ · „Chci teď věci porozumět, nebo dokázat, že mám pravdu?“ · „Čemu bych se musel postavit, kdyby měl druhý aspoň z desetiny pravdu?“ | výklad 1:1 | — |
 | odstup pro Lucernu 2 (🔧 rozbor, přeloženo bez pokynu): pevný postoj zůstává v ramenou dlouho potom, co chvíle pominula · pohled upřený na jeden bod proti celé místnosti | Lucerna 2 | — |
 | stín navíc: spravedlnost bez milosti — vede se záznam o každém porušení (🔧 rozbor) | Lucerna, výklad 1:1 | — |
+| vazby pro výklady — jak je staví Gemini (🔧; owner: hodí se pro spready, držet stejný nebo podobný styl): Sowilo → Tiwaz *„od vhledu k odpovědnosti“* — slunce cestu osvítí, Tiwaz po ní vykročí; Tiwaz → Berkana *„od pevné osy k bezpečnému prostoru“* — bez Tiwazu se péče rozdá bez hranic, Tiwaz bez Berkany ztuhne v chladnou přísnost. Recept: `docs/postup-zivotni-runa.md` oddíl 11 | výklady | — |
 | širší řada Algiz → Sowilo → Tiwaz → Berkana: ochrana → jasnost → závazný směr → růst; Tiwaz jako práh mezi druhou a třetí osmicí (🔧 výklad Gemini, ne tradice) | výklady | — |
 
 ## 6. Zákulisí: prameny (ověřeno 2026-12-14; do textů pro člověka se pramen nikdy nejmenuje)

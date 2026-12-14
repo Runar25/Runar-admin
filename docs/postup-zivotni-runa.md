@@ -50,6 +50,18 @@ Owner to upřesnil: že se člověk v textu pozná, není špatně; stejně tak 
    musi byt prepsany tak aby to nebyla uz zadna ruka“*).
 4. Délka podle Tiwazu: pět krátkých odstavců, kolem 170 slov. Pracovní jazyk je angličtina.
 
+## 4a. Dvě podoby téhož: definice a čtení ✅ směr · 🔶 jak
+Owner 2026-12-14: *„kazda veta zvlast je vyborna definice, ale v zivotni rune to musi snit lepe kdyz se to cte nebo posloucha“* ·
+ke Gemini: *„vety libi jako definice z kterych cerpame pro jine texty, ale jako cteni zivotni runy to neni moc plynule … je to spis
+o zvoleni jak ma mluvit.“*
+1. **Definice** (heslo, oddíl 4): přesné věty o runě; z nich se čerpá pro všechny vrstvy. Smí být hutné.
+2. **Čtení** (heslo, oddíl 4b): tentýž obsah napsaný tak, aby se dobře četl a poslouchal. Obsah se nemění, mění se řeč.
+3. 🔶 Co dělá text příjemným na poslech (vyzkoušeno jen na portrétu Isy, owner neviděl): věta navazuje na větu · nejvýš jedna věta
+   stavěná „není to X, je to Y“ na odstavec · děj v čase nebo na místě, ne jen tvrzení · odstavec na jeden dech · přečíst nahlas,
+   než to uvidí owner.
+4. 🔶 **Kdo mluví**, není rozhodnuté: Rúnar v první osobě (`RUNAR_DESIGN.md`, „Hlas a styl“), nebo vyprávění bez „já“. Ukázka obou:
+   `docs/runy/isa.md` oddíl 4b.
+
 ## 5. Stránka (každý další text)
 1. ✅ **Mluví o runě samé a je to pořád táž runa** (owner: *„ma to byt porad stejna runa“*): nový pohled se váže k portrétu, nestojí
    vedle něj jako zajímavost.
@@ -70,6 +82,10 @@ Owner to upřesnil: že se člověk v textu pozná, není špatně; stejně tak 
 3. ✅ **Otázka runy stojí jen na konci** (owner: *„jen na konci“*), z ownerova popisu, bez času (čtení životní runy je trvalé,
    `RUNAR_DECISIONS.md` 2026-09-27 (8)). 🔶 Uzavírá poslední stránku, nemá vlastní.
 
+4. ✅ **Stránky nemají vlastní zakončení** (owner 2026-12-14: *„bez nej“* — žádný postřeh ve stylu Lucerny 2 za každou stránkou).
+5. ✅ **Společný rámec každé životní runy** (owner: *„me se taky libi. pouzijeme“*): životní runa není úkol, který je potřeba splnit,
+   ale krajina, ve které člověk bydlí — někdy v její světlé, někdy v její stinné podobě. 🔶 Kde přesně zazní a v jakém znění, určeno není.
+
 ## 7. Než text uvidí owner
 1. Přečíst po sobě každou větu zvlášť: dává smysl sama? Netvrdí něco o čtenáři? Není to pokyn? Neutěšuje?
 2. Položit stránky vedle sebe a vedle portrétu: opakuje se myšlenka nebo motiv (u Tiwazu ruka)? Pryč.
@@ -89,8 +105,22 @@ Owner: *„vsechno se zapisuje do encyklopedie a to je nas zdroj pravdy“* · *
 5. Co heslo odkryje za rozpory v našich docs, zapíše se do něj a neřeší se potichu.
 
 ## 10. Na čem je postup vyzkoušený
-1. **Tiwaz** (runa s mýtem): portrét a šest stránek, znění schválil owner. Vzor: `docs/runy/tiwaz.md`.
-2. **Isa** (těžká runa bez mýtu): osm otázek dalo sedm textů, každý na jiné odpovědi; owner je neviděl. Co zkouška ukázala,
-   je v `docs/runy/isa.md` oddíl 7: otázka 3 nesedí runě, která nejedná nikdy, a kde owner nepřinesl delší rozbor, je v textech
-   hodně vět nad jeho popis.
-3. Slepý čtenář pro tuhle vrstvu neexistuje (`docs/postup-agenti.md` ho dovolí postavit až z ownerových verdiktů).
+1. **Tiwaz** (runa s mýtem): portrét a devět stránek, znění schválil owner jako definice. Vzor: `docs/runy/tiwaz.md`.
+2. **Isa** (těžká runa bez mýtu): osm otázek dalo sedm textů, každý na jiné odpovědi. Owner: věty dobré jako definice, portrét
+   jako čtení neplyne → oddíl 4a. Co zkouška ukázala: `docs/runy/isa.md` oddíl 7.
+3. **Tři otázky navíc** (co dělá s vlastní chybou · co se stane, když se o ni ostatní opřou · v čem je její přesnost) vznikly
+   u Tiwazu; na Ise se přenesla jedna (`docs/runy/isa.md` oddíl 4c). Do společných osmi nepatří; u každé runy stojí za to zeptat
+   se, **co unese**.
+4. Slepý čtenář pro tuhle vrstvu neexistuje (`docs/postup-agenti.md` ho dovolí postavit až z ownerových verdiktů).
+
+## 11. Vazby mezi runami pro výklady 🔶 (recept vyčtený z toho, jak je staví Gemini)
+Owner 2026-12-14: interakce mezi runami se budou hodit pro spready; *„je dobre vedet jak je gemini vytvoril at mame stejny ci
+podobny styl.“* Do hesla runy patří do zásoby; jsou to naše výklady, ne tradice.
+1. **Runa před:** jedním slovem, co dává, a jednou větou, proč to samo nestačí (*jasnost sama nic nezmění*).
+2. **Co s tím udělá naše runa:** jedno sloveso a obraz obou run naráz (*slunce cestu osvítí, Tiwaz po ní vykročí*).
+3. **Posun pojmenovat „od … k …“** (*od vhledu k odpovědnosti · od pevné osy k bezpečnému prostoru*).
+4. **Závislost oběma směry:** čím se runa stane bez sousedky (*Tiwaz bez Berkany ztuhne v chladnou přísnost; péče bez Tiwazu se
+   rozdá bez hranic*). Soused tedy brání runě spadnout do vlastního stínu.
+5. **Jiné druhy vazby** (u Kenazu a Hagalazu): tření (opačná síla), měřítko (týž princip jinak velký), vyvážení (runa, která
+   brání přepálení). Vždy jedna věta.
+6. Širší řada čtyř run jako vývoj (*Algiz → Sowilo → Tiwaz → Berkana*) je už hodně volný výklad; brát opatrně.

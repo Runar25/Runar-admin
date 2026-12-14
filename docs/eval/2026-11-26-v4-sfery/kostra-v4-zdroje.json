@@ -1731,6 +1731,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H154": {
+   "typ": "rozhodnutí",
+   "overeno": "chat 2026-12-14 noc čten celý: čísla 1–3 odpovídají mým třem otázkám, 7 a 4 bodům téže zprávy (rámec „krajina“, širší řada run); rozhovor s Gemini čten celý, ownerova věta o Ise je v owner-slova-gemini.json n zr11. Odpovědi Gemini v témže rozhovoru (vzít jen dvě stránky, tři otázky nezkoušet) owner nepřevzal",
+   "otazka": "rozhodnutí jsou body 1, 2, 3 a 7; věty o definici a čtení jsou směr — jak má čtení znít a kdo v něm mluví, owner neurčil („ted ani nevim jeslti to rika jako runar nebo ne“), proto otázka 81",
+   "puvod": {
+    "otisk": "e914086d0b56",
+    "kde": [
+     "2026-12-14 23:35 session 5a1dff14",
+     "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -366,6 +366,12 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      samotneho nitra runy jako by jso sel do nitra cloveka a nastavoval mu zrcadlo. Nechci aby to bulo tvrzeni o cliveku a rady co ma delat“* ·
      *„Kazda cas musi v cloveku vyvolat ,ze se chce priste dozvedet vic a nema za ukol presne vsechno popsat to je na uzivateli aby to obevil.“* ·
      *„je v ni jeste neco zajimaveho co v encyklopedii. neni? neco co by nam ji rozsirilo presne tak jako jsme udelali ted. neco asi s upravami.“*
+154. **Životní runa: věty jsou definice, čtení musí znít lépe; tři stránky Tiwazu ano, bez zakončení, rámec „krajina“ použijeme** (2026-12-14 noc;
+     odpovědi na otázky ke třem novým stránkám Tiwazu, k zakončení stránek a ke třem otázkám navíc; ke Gemini o portrétu Isy):
+     *„1. vsechny tri. 2. bez nej. 3. ano zkus na ise 7. me se taky libi. pouzijeme.“* · *„tyhle interakce mezi runama se nam budou hodit pro
+     sready. je dobre vedet jak je gemini vytvoril at mame stejny ci podobny styl.“* · *„kazda veta zvlast je vyborna definice, ale v zivotni
+     rune to musi snit lepe kdyz se to cte nebo posloucha.“* · *„u ISA se mi vety libi jako definice z kterych cerpame pro jine texty, ale jako
+     cteni zivotni runy to neni moc plynule. mluvim o portretu. takze je to spis o zvoleni jak ma mluvit.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
