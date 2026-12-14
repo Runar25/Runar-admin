@@ -1,64 +1,130 @@
-# Heslo runy: Tiwaz ᛏ (encyklopedie run — rozpracované, první heslo)
+# Heslo runy: Tiwaz ᛏ (encyklopedie run — první heslo, návrh)
 
-**Tenhle soubor vlastní jen:** všechno, co o Tiwazu víme a z čeho se pro něj smí čerpat — s původem u každé položky. Owner 2026-12-14:
-*„vsechno se zapisuje do encyklopedie a to je nas zdroj pravdy. mame vsechno na jednom miste a pak z toho muzeme cerpat.“*
-Co platí o životní runě: karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`. Jak se heslo a texty tvoří:
-`docs/postup-zivotni-runa.md`. Rozbor a historie práce: `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
-*Changelog: 2026-12-14 založeno (Rúnar V4). Umístění `docs/runy/` a tvar hesla jsou pracovní; owner je neschvaloval.*
+**Tenhle soubor vlastní jen:** všechno platné, co o Tiwazu víme a z čeho se pro něj smí čerpat. Owner 2026-12-14: *„vsechno se zapisuje
+do encyklopedie a to je nas zdroj pravdy. mame vsechno na jednom miste a pak z toho muzeme cerpat.“* · *„nechceme tam mit to co neni
+platne. prvni navrh musi byt cisty.“*
+Co platí o životní runě obecně: karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`. Jak heslo a texty vznikají:
+`docs/postup-zivotni-runa.md`. Zamítnuté pokusy a rozbory tu nejsou — jsou v pracovním listu
+`docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
+*Changelog: 2026-12-14 založeno (Rúnar V4); týž den vyčištěno — pryč jsou stránky psané z pramenů a jejich stavy, texty životní runy
+přesunuty sem z pracovního listu.*
 
-**Značky původu:** 👤 ownerův popis · 📜 pramen (co v něm doslova stojí) · 🔧 náš výklad nebo náš starší podklad · ⚠ neověřeno.
-**Stav položky:** ✅ owner schválil · 🔶 návrh · — jen zapsáno (zásoba).
+**Stav:** ✅ owner schválil · 🔶 návrh, owner neviděl nebo nerozhodl · — zásoba.
+**Původ:** 👤 ownerův popis nebo jeho věta · 📜 pramen doslova · 🔧 náš výklad nebo starší podklad · ⚠ neověřeno.
 
 ## 1. Identita (z kódu, neopisuje se)
-`v2/runar-runes.js`: 17. runa, první runa třetího rodu (`aett: 'tyr'`; jméno rodu je novodobé, osa J); období životní runy 27. 2. – 13. 3.
-(`LIFE_RUNE_STARTS`; moderní rozdělení roku). Před ní Sowilo, po ní Berkana.
+`v2/runar-runes.js`: 17. runa, první runa třetí osmice; období životní runy 27. 2. – 13. 3. (`LIFE_RUNE_STARTS`, moderní rozdělení
+roku). Před ní Sowilo, po ní Berkana.
 
 ## 2. Páteř
-👤 `RUNAR_POPISY_RUN.md`, Tiwaz, znění A a B. **Hlavní osa popisu jednou větou:** směr, který něco stojí.
+👤 `RUNAR_POPISY_RUN.md`, Tiwaz, znění A a B. **Hlavní osa popisu:** směr, který něco stojí.
+👤 Ownerova věta z rozboru runy: *„It take courage to soften.“*
 
-## 3. Mapa dveří — osy runy a odkud jsou
-Osa = samostatný pohled na runu. Dvě stránky nesmí stát na téže ose (pravidlo šířky, postup oddíl 1).
-
-| osa | co říká | odkud | ověřeno | použito |
-|---|---|---|---|---|
-| **A směr a cena** | jeden směr, který něco stojí; nejde stát na všech stranách; natažený šíp; klid toho, kdo ví proč | 👤 popis A, B · 🔧 `cesty-25-run-v2.md` (tři cesty), napětí runy | — | portrét ✅ · „cena“ ✅ |
-| **B ručení** | Týr dává ruku do zástavy za slib, který bohové nedodrží; nikdo jiný ruku nenabídl; „smáli se všichni kromě Týra“ | 📜 Gylfaginning 34: *„at veði, at þetta sé falslaust gert“* · *„vildi engi sína hönd fram selja, fyrr en Týr“* · *„Þá hlógu allir nema Týr. Hann lét hönd sína.“* | heimskringla.no, staroseverský text, 2026-12-14 | „zástava“ 🔶 |
-| **C znamení, které nezklame** | znamení, které drží věrnost, je stále na cestě nad nočními mlhami a nikdy nezklame | 📜 staroanglická báseň: *„Tir biþ tacna sum, healdeð trywa wel wiþ æþelingas; a biþ on færylde ofer nihta genipu, næfre swiceþ.“* Slovo hvězda v básni není; Polárka je 🔧 výklad | en.wikipedia „Tiwaz (rune)“ (cituje edici; edice ⚠ v ruce nebyla) | „znamení“ 🔶 |
-| **D co zbylo po vlkovi** | runa pojmenovaná tím, co jí chybí: jednoruký bůh, „co zbylo po vlkovi“, vládce chrámů | 📜 islandská báseň: *„Týr er einhendr áss ok ulfs leifar ok hofa hilmir“* · norská: *„Týr er æinendr ása; opt værðr smiðr blása“* (druhý verš o kováři: smysl ⚠ nejasný) | en.wikipedia „Rune poem“, „Tiwaz (rune)“ | — |
-| **E jméno v řeči** | podle Týra se říká nejodvážnějšímu (*týhraustr*: kdo předčí ostatní a *„ekki sést fyrir“* — překlad Faulkese na Wikipedii „does not hesitate“) a nejmoudřejšímu (*týspakr*); Edda zároveň: *„ekki kallaðr sættir manna“* (nenazývá se usmiřovatelem lidí) | 📜 Gylfaginning 25 | heimskringla.no, 2026-12-14 | — |
-| **F pravda proti vlastní straně** | poctivost, která stojí vlastní stranu; podepsat se, když ostatní jen souhlasili na chodbě | 🔧 napětí runy (`docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`, tři obrazy se značkou ✅ tamtéž) · 🔧 moderní významy „spravedlnost a zásady“ | náš podklad; kdo dal ✅, ⚠ nedohledáno | — |
-| **G sněm a právo** | oltář fríských vojáků u Hadriánova valu, 3. století: *Deo Marti Thincso…* (Mars sněmu) | 📜 nápis; že jde o Týra, je 🔧 výklad badatelů | en.wikipedia „Týr“; nápis RIB ⚠ přímo neověřen | — |
-| **H druhá strana, širší** | fanatismus, ztuhlost, přílišná oběť, zneužití autority; v popisu jen „boj jen pro výhru“ | 👤 popis B · 🔧 `moderni-vyznamy-25-zdroj.md` | náš podklad | „druhá síla“ 🔶 (jen boj pro výhru) |
-| **I mezi sousedy** | slunce ukáže všechno a nevybere nic; bříza roste z toho, co dostane; Tiwaz jediný zavírá dveře | 👤 popisy Sowilo a Berkany · 🔧 kontrast | — | „sousedé“ 🔶 |
-| **J první z osmi** | Tiwaz otevírá třetí osmici run. Že rod nese Týrovo jméno (kód `aett: 'tyr'`), je novodobé: skupinám se *ætt* říká v moderní době a původní jména nejsou známa | kód · en.wikipedia „Elder Futhark“, 2026-12-14 | ověřeno, že jméno rodu **není** z pramene | „první z osmi“ 🔶 |
-| **K vítězství** | prameny Týrovi vítězství dávají: *„hann ræðr mjök sigri í orrostum“* (má velké slovo v tom, kdo zvítězí v bitvě) · *„Sigrúnar skaltu kunna, ef þú vilt sigr hafa, ok rísta á hjalti hjörs … ok nefna tysvar Tý“* (kdo chce zvítězit, ať ryje vítězné runy na jílec meče a dvakrát jmenuje Týra). Ownerovo *„Neříká: vyhraj“* je tedy 🔧 náš výklad proti důrazu pramene, ne oprava omylu | 📜 Gylfaginning 25 · Sigrdrífumál 6 · 👤 popis A | heimskringla.no, původní text, 2026-12-14 | „runa vítězství?“ 🔶 |
-
-### 3a. Osy z významu (z nich se píšou stránky životní runy; osy B–K výš zůstávají jako zákulisí a pro výklad 1:1)
-Owner 2026-12-14: šířka má jít z významu runy, ne z dalších pramenů; ruka a vlk jen jednou. Zdroj: 👤 ownerova věta *„It take courage
-to soften“* a 🔧 druhý rozbor Tiwazu od Gemini (rejstřík: `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md`,
-rozhovor 1); slovník terapie nepřebrán.
-| osa | co říká | stránka |
-|---|---|---|
-| **L pevnost není tvrdost** | ztvrdnout je obrana, povolit chce sílu; hranici drží páteř, ne brnění; síla, která může udeřit a neudeří | „páteř, ne brnění“ 🔶 |
-| **M tichá hranice** | pevná hranice nekřičí; ne bez nenávisti, ano bez ztráty sebe | „tichá čára“ 🔶 |
-| **N co pouští** | poslední slovo, výhru v hádce, potlesk; drží si směr | „co pouští“ 🔶 |
-| **O zaseknutý Tiwaz** | nekonečné vážení, jestli je volba správná; nic se nevzdá, protože se nic nevybere | „šíp, který nevyletí“ 🔶 |
-| **H příliš daleko** (zpřesněno) | ztuhlost · oběť s účetní knihou · pravda jako případ proti někomu · klid jako zamčené dveře | „příliš daleko“ 🔶 |
-| **I mezi sousedy** (doplněno) | vykročí na cestu, kterou slunce osvítilo; drží místo, kde může bříza růst | „mezi sluncem a břízou“ 🔶 |
-**Pro Lucernu 1 (ne pro životní runu):** situace z rozboru — nevrátit výčitku a zůstat v místnosti · pustit poslední slovo ·
-přiznat chybu bez výmluv · zůstat věcný pod cizím křikem · pustit kontrolu nad každým detailem.
-
-**Rozpory, které mapa odkryla (neřešeno):** (1) `RUNAR_MYTOLOGIE.md` řadí Tiwaz k bílým nocím (květen–červen), kalendář životní
-runy ho má 27. 2. – 13. 3.; (2) klíčová slova v kódu (*warrior spirit*) proti ownerovu popisu (*neříká: vyhraj*).
-
-## 4. Texty (pracovní angličtina; islandsky zatím nic)
-Znění bydlí v pracovním listu, dokud nejsou schválená celá: `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
-| text | osa | stav | kde |
+## 3. Význam runy v osmi otázkách (z něj se píšou stránky životní runy)
+Owner 2026-12-14: šířka má jít z významu runy; příběh o vlkovi zazní jednou. K nové sadě stránek: *„spravna cesta“*.
+| # | otázka | odpověď Tiwazu | původ |
 |---|---|---|---|
-| portrét (R) | A | ✅ *„R zni dobre“* | list oddíl 8 |
-| cena | A | ✅ *„za me dobry“* | list oddíl 9.3 |
-| jedna strana · natažený šíp · druhá síla · klid | A, A, H, A | ❌ *„neni to ono“* — čtyři stránky na jedné ose | list oddíl 10.4 |
-| sousedé | I | 🔶 | list oddíl 11.3 |
-| zástava | B | 🔶 | list oddíl 11.4 |
-| znamení · co zbylo po vlkovi · jméno v řeči · proti vlastní straně · sněm · první z osmi · runa vítězství? (i přepis bez pramenů) | C, D, E, F, G, J, K | ❌ *„porad pise o ruce, vlkovi … tohle neni ta sirka“* | list oddíly 13, 14 |
-| páteř, ne brnění · tichá čára · co pouští · šíp, který nevyletí · příliš daleko · mezi sluncem a břízou · konec s otázkou | L, M, N, O, H, I, otázka runy | 🔶 owner neviděl | list oddíl 15.3 |
+| 1 | co runa je | šíp: jeden směr, který něco stojí; Týr a ruka | 👤 popis |
+| 2 | za co se dá zaměnit | pevnost není tvrdost — hranici drží páteř, ne brnění; může udeřit a neudeří | 👤 věta · 🔧 rozbor |
+| 3 | jak vypadá, když nejedná | tichá hranice: ne bez nenávisti, ano bez ztráty sebe | 🔧 rozbor |
+| 4 | čeho se vzdává | poslední slovo, výhra v hádce, potlesk; drží si směr | 👤 popis (oběť pro důležitější) · 🔧 rozbor |
+| 5 | kam zajde, když je jí moc | ztuhlost · oběť s účetní knihou · pravda jako případ proti někomu · klid jako zamčené dveře | 👤 popis (boj jen pro výhru) · 🔧 rozbor, `moderni-vyznamy-25-zdroj.md` |
+| 6 | když chybí nebo se zasekne | nekonečné vážení, jestli je volba správná; nic se nevzdá, protože se nic nevybere | 🔧 rozbor |
+| 7 | čím je mezi sousedy | vykročí na cestu, kterou slunce osvítilo; drží místo, kde může bříza růst | 👤 popisy Sowilo a Berkany · 🔧 rozbor |
+| 8 | otázka runy | co je natolik důležité, že stojí za to nést cenu | 👤 popis A |
+„Rozbor“ = starší rozbor Tiwazu od Gemini, který owner přinesl (rejstřík
+`docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md`, rozhovor 1); bere se z něj myšlenka, ne slovník.
+
+## 4. Texty životní runy (pracovní angličtina — korpusem neověřená; islandsky zatím není; slepý čtenář nečetl)
+Pořadí je návrh: dvě stránky o pevnosti bez boje (páteř, tichá čára) nestojí vedle sebe; otázka runy uzavírá poslední stránku.
+
+### 4.1 Portrét ✅ (owner: *„R zni dobre“*) — jediný text, který nese Týra
+> Tiwaz is an arrow. It stands straight and points one way — not because no other roads exist, but because a moment comes when it is no
+> longer possible to stand on every side at once.
+>
+> An arrow's strength does not come from having many directions. It needs an axis, it needs tension, and it has to be let go. Choosing
+> one direction leaves another behind, and Tiwaz gives something up for the sake of what matters more.
+>
+> This is where Týr stands. The wolf would not trust a promise, so Týr put his hand in its mouth — and when the chain held, he lost it.
+> Tiwaz is not the story of someone who wins without consequence.
+>
+> It does not have to mean a fight. An arrow can stay drawn a long time before it flies. And it warns against another kind of strength:
+> fighting only to win. Winning alone does not say the road made sense.
+>
+> There is a calm in Tiwaz — not of knowing how things will end, but of knowing why to go on.
+
+### 4.2 Páteř, ne brnění 🔶 (otázka 2)
+> Tiwaz is firm, and firmness is easily mistaken for hardness.
+>
+> Hardness is armor. It is worn on the outside, and it is there because something might get in. Tiwaz is closer to a spine: it holds
+> from within, and so the front can stay open.
+>
+> That is why Tiwaz can be gentle. It takes courage to soften, and only what stands on its own axis can afford to.
+
+### 4.3 Co pouští 🔶 (otázka 4)
+> Tiwaz gives things up, and not only great ones.
+>
+> It can let the last word go. It can lose an argument when winning would cost what the argument was about. It does not wait for
+> applause before it moves, and it does not stop when the applause does.
+>
+> What it keeps is the direction.
+
+### 4.4 Tichá čára 🔶 (otázka 3)
+> A line that has to be shouted is not yet a line.
+>
+> Tiwaz draws its boundary quietly. Its no carries no hatred, and its yes gives nothing of itself away. It can strike and does not —
+> and that is what leaves room beside it.
+
+### 4.5 Šíp, který nevyletí 🔶 (otázka 6)
+> There is a way for Tiwaz to fail that looks like care.
+>
+> The arrow is drawn, and the weighing begins: is the direction right, is it fair, is it worth the price. The weighing does not end.
+> Nothing is given up, because nothing is chosen.
+>
+> An arrow can stay drawn a long time. It cannot stay drawn for ever and still be an arrow.
+
+### 4.6 Příliš daleko 🔶 (otázka 5)
+> Each strength of Tiwaz has a way of going too far.
+>
+> Holding the line can outlast the reason for it. Then it is only stiffness.
+>
+> Giving something up can become a habit that keeps a ledger.
+>
+> Being right can turn into a case built against someone.
+>
+> And calm can be a locked door.
+
+### 4.7 Mezi sluncem a břízou 🔶 (otázka 7) a otázka runy (otázka 8; jen tady)
+> Before Tiwaz stands the sun. It lights the road and chooses nothing. After Tiwaz stands the birch, the first green branch, which
+> grows whatever it is given and cannot be aimed.
+>
+> Tiwaz is the narrow place between them: it steps onto the road the light has shown. And it holds the ground where something small
+> can grow. Without that, it stiffens into a line and nothing else.
+>
+> What is important enough to you that it is worth carrying the price it brings?
+
+## 5. Zásoba mimo životní runu
+| co | k čemu | stav |
+|---|---|---|
+| text „cena“ (Týr a vlk podrobně: cena byla známá předem) — znění v pracovním listu, oddíl 9.3 | výklad 1:1; v životní runě ne, ruka zazní jen v portrétu | ✅ jako text (owner: *„za me dobry“*); zařazení 🔶 |
+| situace mezi lidmi: nevrátit výčitku a zůstat · pustit poslední slovo · přiznat chybu bez výmluv · zůstat věcný pod cizím křikem · pustit kontrolu nad každým detailem (🔧 rozbor) | Lucerna 1 — jeviště vztahy a práce | — |
+| obrazy „podepsat stížnost, se kterou ostatní souhlasili jen na chodbě“, „říct rozhodčímu, že míč byl venku“ (🔧 `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`) | čtení a Lucerna | — |
+
+## 6. Zákulisí: prameny (ověřeno 2026-12-14; do textů pro člověka se pramen nikdy nejmenuje)
+Slouží výkladu 1:1 a tomu, abychom nový význam nevydávali za doložený. Stránky životní runy se z toho nepíšou.
+| co pramen říká | kde | ověřeno |
+|---|---|---|
+| ruka jako zástava (*veð*), že se vlk váže bez lsti; nikdo jiný ruku nenabídl; bohové slovo nedodrželi; *„Þá hlógu allir nema Týr. Hann lét hönd sína.“* | 📜 Gylfaginning 34 | heimskringla.no, původní text |
+| podle Týra se říkalo nejodvážnějšímu (*týhraustr*) a nejmoudřejšímu (*týspakr*); *„ekki kallaðr sættir manna“* (nenazývá se usmiřovatelem lidí); *„hann ræðr mjök sigri í orrostum“* (má velké slovo v tom, kdo zvítězí) | 📜 Gylfaginning 25 | heimskringla.no, původní text |
+| kdo chce zvítězit, ryje vítězné runy na jílec meče a dvakrát jmenuje Týra | 📜 Sigrdrífumál 6 | heimskringla.no, původní text |
+| *„Tir biþ tacna sum, healdeð trywa wel wiþ æþelingas; a biþ on færylde ofer nihta genipu, næfre swiceþ“* — znamení, které drží věrnost, je stále na cestě nad nočními mlhami a nezklame. Slovo hvězda v básni není; Polárka je 🔧 výklad | 📜 staroanglická báseň | en.wikipedia „Tiwaz (rune)“; edice ⚠ v ruce nebyla |
+| *„Týr er einhendr áss ok ulfs leifar ok hofa hilmir“* (jednoruký bůh, co zbylo po vlkovi, vládce chrámů) · *„Týr er æinendr ása; opt værðr smiðr blása“* (druhý verš: smysl ⚠ nejasný) | 📜 islandská a norská báseň | en.wikipedia „Rune poem“, „Tiwaz (rune)“ |
+| oltář fríských vojáků u Hadriánova valu, 3. století: *Deo Marti Thincso…*; že jde o Týra, je 🔧 výklad badatelů | 📜 nápis | en.wikipedia „Týr“; nápis ⚠ přímo neověřen |
+| jméno třetího rodu po Týrovi je novodobé; původní jména osmic nejsou známa | — | en.wikipedia „Elder Futhark“ |
+**Co z toho plyne pro naše texty:** ownerovo *„Neříká: vyhraj“* je 🔧 náš výklad proti důrazu pramenů (ty Týrovi vítězství dávají),
+ne oprava omylu.
+
+## 7. Rozpory v našich docs, které heslo odkrylo (neřešeno)
+1. `RUNAR_MYTOLOGIE.md` řadí Tiwaz k bílým nocím (květen–červen); kalendář životní runy ho má 27. 2. – 13. 3.
+2. Kód `RUNES` má u Tiwazu klíčové slovo *the warrior spirit*, islandské jméno *Hermannsandinn* a `aett: 'tyr'`; ownerův popis říká
+   *„Neříká: vyhraj“* a jméno rodu je novodobé.

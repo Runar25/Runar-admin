@@ -1,7 +1,7 @@
 # Encyklopedie run — celý návrh: co v ní je, jak se tvoří, kdo z ní čerpá (CODE-read, 2026-12-14)
 
 **Co to je:** jeden ucelený návrh. Rozbor, ze kterého vyrostl (návrh Gemini, slepá místa, zkoušky), je v [README.md](README.md); tady je jen to,
-co z něj platí jako návrh. **Stav:** návrh, čeká na ownera. Nic se nestaví ani nestěhuje, dokud ho owner neschválí.
+co z něj platí jako návrh. **Stav:** 📦 překonáno 2026-12-14. Owner k „Sestupu do runy“ (oddíl 6): *„vsak to nic nerika. neni to ani navrh.“* Tvar hesla dnes určuje první hotové heslo `docs/runy/tiwaz.md` a postup `docs/postup-zivotni-runa.md`; odsud se nic nepřebírá bez nového ověření.
 
 **Zadání ownera (2026-12-14):** každá runa popsaná od A do Z; z encyklopedie se čerpá pro čtení, statické čtení, životní runu a výklad 1:1;
 EN a IS (islandština primární); u každé věty víme proč, k čemu a kam — co to neví, je jen věta; nic se nikam nedává násilím; texty mají tok;

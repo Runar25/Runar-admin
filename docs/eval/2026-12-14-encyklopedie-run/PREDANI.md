@@ -1,5 +1,7 @@
 # Předání: encyklopedie run (CODE-read končí, 2026-12-14)
 
+*📦 Převzato téhož dne (Rúnar V4). Otevřené body níž jsou vyřízené nebo překonané; platný stav: `docs/runy/tiwaz.md`, `docs/postup-zivotni-runa.md` a karta životní runy.*
+
 **Proč předání:** owner 2026-12-14: *„cely je rozhazeny? pritom ty jsi ten co resi V4 a kostru ktera je organizovana, ale novou vec proste chaos?
 za me jsi nebyl schopny urdzet co je tvoje hlavni prace. koncis a tvoji praci prebira nekdo jiny.“* Chyba: návrh encyklopedie vznikal ve
 čtyřech dávkách (README oddíly 5, 9, 12, 13) místo jednoho dokumentu se strukturou, jakou má kostra (rozcestník + karta + stav). Celý návrh

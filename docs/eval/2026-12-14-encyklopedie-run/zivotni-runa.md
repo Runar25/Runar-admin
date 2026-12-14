@@ -1,31 +1,28 @@
 # Životní runa ve V4 — pracovní list (Rúnar V4, od 2026-12-14)
 
-**Tenhle soubor vlastní jen:** práci na životní runě — co owner zadal, co už padlo, rozbor návrhu Gemini a co je na řadě. **Platný stav
-je v kartě** [životní runa](../2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md); sem patří rozbor a ukázky, do karty rozhodnutí.
+**Tenhle soubor vlastní jen:** historii práce na životní runě — ownerova slova v pořadí, rozbory návrhů Gemini, zamítnuté pokusy a
+proč padly. **Není to platný stav.** Platí:
+- co o životní runě platí → karta [životní runa](../2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md);
+- runa, její význam a texty → heslo [docs/runy/tiwaz.md](../../runy/tiwaz.md);
+- jak se to dělá → [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md).
 Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini tady budeme resit zivotni ruynu s tebou“*). Bez API.
 
-| část | stav |
-|---|---|
-| 1 Zadání ownera | ✅ doslova, se zdrojem |
-| 2 Co už padlo | ✅ |
-| 3 Návrh Gemini — co přesně je | ✅ přečteno celé 2026-12-14 |
-| 4 Rozbor návrhu Gemini | 🔶 můj rozbor, owner neviděl |
-| 5 Co musí další návrh splnit | 🔶 moje zkouška; owner: bez schváleného návrhu je všechno jen možná (H140) |
-| 6 Otevřené | ❓ |
-| 7 Druhé kolo Gemini: ztotožnění a „jazyk archetypu“ | 🔶 owner: *„gemini to celkem trefil“*; můj rozbor owner neviděl |
-| 8 Ukázka: portrét Tiwazu ve dvou podobách | ✅ owner: *„R zni dobre“* (H141); pracovní angličtina, islandsky až po oddílu 9 |
-| 9 Objevování životní runy: pokračování po portrétu | ✅ owner k portrétu a stránce „cena“: *„me se to moc libi. to se fakt povedlo“*, délka dobrá (H142) |
-| 10 Napětí až do konce: gradace, most k člověku, stránky 3–6 | ❌ stránky 3–6: owner *„neni to ono. gemini to popisuje“* (H143); hodnocení Gemini jsem nečetl (odkaz je snímek z 20:34) — nepřepisovat, dokud ho nemám a neověřím. ✅ věty navíc smí, otázka runy jen na konci |
+**Kam se došlo (2026-12-14):** životní runa je portrét runy a stránky, které berou šířku z jejího významu (osm otázek); owner:
+*„spravna cesta“*. Příběh o vlkovi zazní jednou, pramen se v textu nejmenuje, otázka runy je jen na konci.
 
-| 11 Šířka Tiwazu: hodnocení Gemini, ověření pramenů, kontrast se sousedy | 🔶 prameny ověřené (odkud, je u každého řádku); texty owner neviděl |
-
-| 12 Jak docílit šířky: mapa dveří, osy, heslo Tiwazu | ✅ owner: *„ano osy“* (H146) |
-| 13 Všechny stránky Tiwazu, jedna pro každou osu | ❌ owner: moc ze široka, mluví o básních — *„je to jen wikipedia“* (H147); platí přepis v oddílu 14 |
-| 14 Přepis: stránka mluví o runě, pramen v textu nezazní | ❌ owner ke Gemini: pořád ruka a vlk, *„tohle neni ta sirka“* — překonáno oddílem 15 |
-| 15 Šířka z významu runy: pohledy z druhého rozboru Tiwazu, nové stránky | 🔶 owner neviděl |
-
-**Heslo Tiwazu (encyklopedie, zdroj pravdy o runě):** [docs/runy/tiwaz.md](../../runy/tiwaz.md).
-**Jak texty vznikají (aby to zopakovala kterákoli session):** [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md).
+| oddíl | co v něm je | stav |
+|---|---|---|
+| 1 Zadání ownera | jeho slova o životní runě, doslova | ✅ platí |
+| 2 Co už padlo | Kámen, Rok s runou, Stopy, Sestup do runy | ❌ zamítnuto |
+| 3–5 Návrh Gemini (šest týdnů) a jeho rozbor | tvar sestupu, proč náplň nejde převzít | historie |
+| 6 Otevřené | starší otázky | historie; platné otázky jsou v kartě |
+| 7 Ztotožnění a „jazyk archetypu“ | čára mezi povahou runy a typem člověka | ✅ zákaz z 2026-09-27 zůstává, portrét runy ano (H141) |
+| 8 Portrét Tiwazu ve dvou podobách | G (typ člověka) × R (portrét runy) | ✅ R — znění je v hesle |
+| 9 Objevování životní runy, stránka „cena“ | portrét má pokračování | ✅ směr (H141, H142); „cena“ je schválený text, v životní runě už ne (ruka jen jednou) |
+| 10 Stránky 3–6 z ownerova popisu | čtyři stránky na jedné ose | ❌ *„neni to ono“* (H143) |
+| 11 Ověření pramenů, kontrast se sousedy | co prameny o Týrovi doslova říkají | ✅ ověření — přeneseno do hesla jako zákulisí; texty ❌ |
+| 12–14 Šířka z pramenů (mapa dveří, stránky všech os, přepis bez pramenů) | pokus hledat šířku v básních a Eddě | ❌ *„je to jen wikipedia“* (H147), *„porad pise o ruce, vlkovi“* (H149) |
+| 15 Šířka z významu runy | osm pohledů z druhého rozboru, nové stránky | ✅ *„spravna cesta“* (H150) — texty jsou v hesle |
 
 ## 1. Zadání ownera (doslova)
 1. Ke Gemini (rozhovor „Sféry runového výkladu“, 2026-12-14): *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco

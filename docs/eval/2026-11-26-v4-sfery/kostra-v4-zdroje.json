@@ -1675,6 +1675,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H150": {
+   "typ": "směr",
+   "overeno": "obě zprávy čteny celé: chat 2026-12-14 večer (k šesti stránkám Tiwazu z významu runy) a ownerova věta ke Gemini v rozhovoru „Výklad denní runy“ (owner-slova-gemini.json, n zr8), na kterou Gemini odpovídal lidskými vzorci z rozboru Tiwazu",
+   "otazka": "„spravna cesta“ schvaluje směr (šířka z významu runy), ne znění jednotlivých stránek — ty zůstávají návrhem; věta o tom, že se člověk má najít, je řečená bez výhrady („ale tak to ma byt“)",
+   "puvod": {
+    "otisk": "33ef6dc2d608",
+    "kde": [
+     "2026-12-14 23:00 session 5a1dff14",
+     "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

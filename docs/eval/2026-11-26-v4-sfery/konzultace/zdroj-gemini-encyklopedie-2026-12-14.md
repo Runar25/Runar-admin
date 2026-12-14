@@ -48,6 +48,18 @@ Rozbor návrhu životní runy (šest týdnů) z obou rozhovorů: [pracovní list
 zadal ztotožnění „jako znamení v astrologii“; Gemini navrhl „jazyk archetypu“, část encyklopedie F2 Archetyp, portrét na začátku, 6–8 dávek
 po návratech a Tiwaz. Ownerova slova doslova a rozbor: [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 7.
 
+**Další kola téhož večera** (rozhovor 3 „Výklad denní runy“, pokaždé sdílený znovu s delším koncem; ownerova slova doslova jsou
+v `owner-slova-gemini.json`, n zr1–zr9, a v pracovním listu životní runy):
+| odkaz | o čem | kde zpracováno |
+|---|---|---|
+| https://share.gemini.google/WAxxdIQua5YI | slabina portrétu: chybí most k člověku | list oddíl 10.1 |
+| https://share.gemini.google/Mn9wlpNeyeZC | hodnocení stránek 3–6, čtyři další úhly Tiwazu, šest mezer návrhu encyklopedie | list oddíl 11 |
+| https://share.gemini.google/cXCHqxSTTRo6 | šířka: každá stránka z jiné části encyklopedie | list oddíl 12 |
+| https://share.gemini.google/HTrYsVHvnywj | „zákulisí × jeviště“: pramen do textu nepatří | list oddíl 14.1 |
+| https://share.gemini.google/ESHuc9dxPAuk | owner: pořád ruka a vlk; šířka z významu runy | list oddíl 15 |
+| https://share.gemini.google/9yWmQdvLQKKe | rozhovor 1 („Perspectives on Tiwaz“) sdílený znovu — zdroj stránek z významu | list oddíl 15.1, heslo `docs/runy/tiwaz.md` oddíl 3 |
+| https://share.gemini.google/6ZV5ARMwVoCC | owner: *„je to zivotni runa … se v ni ma clovek najit nebo ne“*; Gemini k nové sadě stránek (pořadí, otázka pod poslední stránku) | karta životní runy (H150), heslo oddíl 4 |
+
 ## Texty, které rozbor posuzuje (poslední verze z rozhovoru 3, doslova)
 
 **Kenaz, zóna B, sféra S3 Keeping the Flame:**

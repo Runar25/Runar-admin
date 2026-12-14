@@ -1,5 +1,5 @@
 {
- "_co": "Ownerova vlastní slova ke Gemini z jeho sdílené konverzace (výměny 0–124, 2026-11-26 až 2026-12-08). owner = psal owner, vlozeno = vložil text od Claude/GPT/Gemini. Čte scripts/utils/citace_ownera.py. Odpovědi Gemini tu nejsou. Od 2026-12-10 i konverzace „Psychologie runového zrcadlení“ a „Sféry runového výkladu“ (pole kde).",
+ "_co": "Ownerova vlastní slova ke Gemini z jeho sdílené konverzace (výměny 0–124, 2026-11-26 až 2026-12-08). owner = psal owner, vlozeno = vložil text od Claude/GPT/Gemini. Čte scripts/utils/citace_ownera.py. Odpovědi Gemini tu nejsou. Od 2026-12-10 i konverzace „Psychologie runového zrcadlení“ a „Sféry runového výkladu“ (pole kde). Od 2026-12-14 i ownerova slova o životní runě z konverzace „Výklad denní runy“ (n zr1–zr9, Rúnar V4).",
  "zdroj": "https://share.gemini.google/Pum2K2L0zbxH",
  "vymeny": [
   {
@@ -946,6 +946,56 @@
    "kde": "Gemini „Sféry runového výkladu“ výměna 41",
    "owner": "jeste dodatky.",
    "vlozeno": "soubory kostra-v4.md a slepy-ctenar.md"
+  },
+  {
+   "n": "zr1",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "jsou tam i hypotezy. hledame nejlepsi reseni pro to jak by melo vypadat cteni zivotni runy. jako neco s cim se clovek stotozni jako je napriklad znameni v astrologii.",
+   "vlozeno": "rozbor Rúnar V4 (návrh Gemini na šest týdnů)"
+  },
+  {
+   "n": "zr2",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "jazyk archtypu. zajimave a me se libi. je to bezna komunikace v runach nebo je to neco naseho originalniho?"
+  },
+  {
+   "n": "zr3",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "souhlasim s tou slabinou."
+  },
+  {
+   "n": "zr4",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "je otazka na konci jedina co popisuje to co tiwaz predstavuje? je mi jasne ze popisujeme ukousnutou ruku a celkove je to dobre. me jde o to co z toho jsme schopni vymackat?",
+   "vlozeno": "stránky Tiwazu 3–6 od Rúnar V4"
+  },
+  {
+   "n": "zr5",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "ten kontrast se sousedy tak chybi. pro zajimavost bych to chtel videt. nechame to udelat claude.\n\nproverit ty prvni tri uhly! tohle je presne co chci. hledat nam dalsi moznosti a otevirat dvere. vsechno se zapisuje do encyklopedie a to je nas zdroj pravdy. mame vsechno na jednom miste a pak z toho muzeme cerpat. co dalsiho najdes v encyklopedii co by si zaslouzilo druhy pohled a rozsireni? je potreba to overit, nehadej!"
+  },
+  {
+   "n": "zr6",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "porad pise o ruce, vlkovi, to uz pribeh samotny o vlkovy byl dobry, ale tohle neni ta sirka. ma otevirat dvere ma vytvaret napady, ale ty musi byt prepsany tak aby to nebyla uz zadna ruka. tyhle dalsi basne atd nam to delaji jen tezsi. potrebujeme sirku udelat jinak, kazda runa ma vyznam a to je zatim to nejlepsi. ale z toho bych chtel dostat tu sirku.",
+   "vlozeno": "přepsané stránky Tiwazu od Rúnar V4"
+  },
+  {
+   "n": "zr7",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "tohle je jina gemini. resili jsm eprave tiwaz.",
+   "vlozeno": "PDF „Perspectives on Tiwaz“"
+  },
+  {
+   "n": "zr8",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "opakuji. je to zivotni runa. at chci nebo ne tak se v ni ma clovek najit nebo ne, ale tak to ma byt."
+  },
+  {
+   "n": "zr9",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "je tohle ono?",
+   "vlozeno": "stránky Tiwazu z významu runy od Rúnar V4"
   }
  ]
 }

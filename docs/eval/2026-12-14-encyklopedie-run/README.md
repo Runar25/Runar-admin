@@ -1,6 +1,6 @@
 # Encyklopedie run — rozbor návrhu, slepá místa, tři jiná řešení a doporučení (CODE-read, 2026-12-14)
 
-**Stav labu:** otevřeno. **Předání: [PREDANI.md](PREDANI.md).** **Celý návrh na jednom místě: [navrh-encyklopedie.md](navrh-encyklopedie.md)** (nahrazuje návrhové části oddílů 5, 9, 12 a 13; tenhle soubor je rozbor a historie). Zkouška básní: [runove-basne-is.md](runove-basne-is.md). Bez API.
+**Stav labu:** 📦 podklad z 2026-12-14 — **neplatí** tam, kde se liší od hesla `docs/runy/tiwaz.md` a postupu `docs/postup-zivotni-runa.md` (ty vznikly týž večer s ownerem a nahradily návrh hesla A–N, „Sestup do runy“ i tři varianty cesty). Jak se k nim došlo: [zivotni-runa.md](zivotni-runa.md). **Předání: [PREDANI.md](PREDANI.md).** **Celý návrh na jednom místě: [navrh-encyklopedie.md](navrh-encyklopedie.md)** (nahrazuje návrhové části oddílů 5, 9, 12 a 13; tenhle soubor je rozbor a historie). Zkouška básní: [runove-basne-is.md](runove-basne-is.md). Bez API.
 **Zdroj:** tři rozhovory ownera s Gemini, přečtené celé (2026-12-14): rejstřík a kam myšlenka došla v
 [../2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md).
 **Na kostře:** řádek „Na stole“ v [../2026-11-26-v4-sfery/kostra-v4.md](../2026-11-26-v4-sfery/kostra-v4.md); karta vznikne, až owner rozhodne, kde

@@ -351,6 +351,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      co vidim jako problem.“* · *„je to jeden pohled. dam ti jeste jiny rozbor tiwaz. zkus z toho vytahnout neco zajimaveho.“* Výhrada
      sama je řečená ke Gemini (doslova v pracovním listu životní runy, oddíl 15): pořád ruka a vlk, další básně to dělají těžší, šířka má
      jít z významu runy.
+150. **Životní runa: stránky z významu runy jsou správná cesta; člověk se v ní má najít, nebo ne; v encyklopedii jen platné** (2026-12-14 večer, k šesti stránkám Tiwazu psaným z významu runy; ke Gemini v rozhovoru „Výklad denní runy“ o tom, k čemu životní runa je):
+     *„spravna cesta. jeste to zkoutroluj ze to sedi v encyklopedii a ze je vse na spravnem miste. opravit chyby . nechceme tam mit to co neni
+     platne. prvni navrh musi byt cisty.“* · *„opakuji. je to zivotni runa. at chci nebo ne tak se v ni ma clovek najit nebo ne, ale tak to ma byt.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

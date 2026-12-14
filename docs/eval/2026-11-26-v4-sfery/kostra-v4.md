@@ -13,7 +13,7 @@ místa; (3) laby a podklady jsou **pracovní a neplatné**, dokud jejich výsled
 | pracuju na pojmu, který má kartu | kartě nastavím **Stav: V POHYBU → odkaz na lab**; po skončení zpět na STABILNÍ nebo ODLOŽENO |
 | nový nápad nebo pojem bez karty | jeden řádek do oddílu **Na stole** níž (co a v kterém labu); kartu založ, až pojem přežije |
 | ownerova slova o V4 | doslova do historie (`citace_ownera.py --ukaz`, pak `--zapis`), vlastními slovy do karty; **karta smí být STABILNÍ, jen když její platné řádky stojí na ownerově rozhodnutí nebo směru v historii** |
-| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **74**); co nepatří k žádné kartě, do „Otevřené napříč“ |
+| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **79**; 75–77 má lab výkladů); co nepatří k žádné kartě, do „Otevřené napříč“ |
 | rozbor, varianty, ukázky, měření | lab nebo podklad (řádek v Mapě níž); ownera cituj s číslem H, je-li v historii |
 | rozhovor s Gemini a GPT | `konzultace/` a řádek v [konzultace/README.md](konzultace/README.md) |
 | rozhodnutí, které mění produkci | `RUNAR_DECISIONS.md` a odkaz z karty |
@@ -98,7 +98,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
 Co se právě řeší a ještě nemá kartu (nejvýš 10 řádků; když pojem přežije, dostane kartu, když ne, řádek zmizí).
 | co | kde | kdo |
 |---|---|---|
-| **encyklopedie run** — každá runa od A do Z jako zdroj pro čtení, statické čtení, životní runu a výklad 1:1; rozbor návrhu Gemini, tři řešení, hlídání opakování; čeká na ownera (otázky 1–4 labu) | [celý návrh](../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) · [předání](../2026-12-14-encyklopedie-run/PREDANI.md) | Rúnar V4 (CODE-read, převzato 2026-12-14) |
+| **encyklopedie run** — heslo každé runy jako zdroj pravdy pro životní runu, čtení, Lucernu a výklad 1:1; první heslo je Tiwaz (význam v osmi otázkách, texty životní runy, zákulisí s prameny). Heslo se plní ze schválených textů, runa po runě | první heslo `docs/runy/tiwaz.md` · postup `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
 
 ## Otevřené napříč
 Otevřené otázky bydlí v kartách (oddíl „Hluchá místa a otevřené“) pod svými čísly; tady jen ty, které k žádné kartě nepatří. Uzavřená čísla
@@ -147,7 +147,7 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 | slepý čtenář a agenti-soudci | `docs/slepy-ctenar.md` · `docs/postup-agenti.md` | pevný pokyn a vzory pro slepé čtení vět V4 · jak agenta-soudce postavit a vyzkoušet (CODE-read) | ✅ |
 | strom života ve V4 | `docs/strom/kostra-strom.md` | kostra stromu (CODE-tree): co ze stromu přežije přechod na V4, čím krmit osy | 🔶 návrh CODE-tree |
 | stavba kostry | [kostra-stavba-navrh.md](kostra-stavba-navrh.md) | proč je kostra rozcestník a karty, rešerše, kritika Gemini, varianty | ✅ provedeno 2026-12-13 |
-| encyklopedie run | [lab encyklopedie](../2026-12-14-encyklopedie-run/README.md) · [celý návrh](../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) · [předání](../2026-12-14-encyklopedie-run/PREDANI.md) · [runové básně IS](../2026-12-14-encyklopedie-run/runove-basne-is.md) · [pracovní list životní runy](../2026-12-14-encyklopedie-run/zivotni-runa.md) · první heslo `docs/runy/tiwaz.md` · postup `docs/postup-zivotni-runa.md` | návrh Gemini (zóny A/B/C), co už máme, slepá místa, opakování v textech Gemini, tři řešení, kmen a pohledy, tři životní runy (Kámen, Rok s runou, Stopy), runové básně v IS | 🔶 čeká na ownera |
+| encyklopedie run | první heslo `docs/runy/tiwaz.md` · postup `docs/postup-zivotni-runa.md` · [pracovní list životní runy](../2026-12-14-encyklopedie-run/zivotni-runa.md) (historie práce, zamítnuté pokusy) · [lab encyklopedie](../2026-12-14-encyklopedie-run/README.md) · [starší návrh](../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) · [předání](../2026-12-14-encyklopedie-run/PREDANI.md) · [runové básně IS](../2026-12-14-encyklopedie-run/runove-basne-is.md) | heslo: co o runě platí · postup: jak heslo a texty vznikají · list: jak se k tomu došlo · lab, starší návrh, předání a básně: podklady z 2026-12-14, které heslo a postup nahradily (návrh hesla A–N, „Sestup do runy“, tři varianty cesty) | ✅ heslo a postup · 📦 ostatní |
 | rozhovory s Gemini a GPT | [konzultace/README.md](konzultace/README.md) | rejstřík: téma a kde je zpracované | ✅ |
 | zrušené a překonané | `docs/archive/v4/` | tichý předpoklad · runa dne oddíly 2–9 · 25 vět runy dne · text pro GPT a Gemini z 2026-11-27 | ❌ nebrat |
 | původ pravidel | [kostra-v4-historie.md](kostra-v4-historie.md) · [kostra-v4-zdroje.json](kostra-v4-zdroje.json) · [owner-slova-gemini.json](konzultace/owner-slova-gemini.json) · [README.md](README.md) | ownerova slova doslova, typ a ověření · vstup do složky | ✅ |
