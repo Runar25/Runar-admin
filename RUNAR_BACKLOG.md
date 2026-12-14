@@ -872,6 +872,10 @@ Procházka je tím úplná.
 - [ ] **Režim „pro někoho jiného" testovat smí** — je to záměr, ne chyba.
 
 ## Zjištěno při auditu — nespěchá, ale ať se neztratí
+- [ ] **`citace_ownera.py --zapis` zhoršuje už ověřený původ starších bodů kostry V4** (CODE-read 2026-12-14). Při zápisu H144 přepsal
+  i `puvod` dřívějších bodů (např. H16, H17: shoda 1.0 a session 1eb06694 → „nenalezeno“ 0.54 / „Gemini výměna 80“ 0.33). Přepis jsem vrátil
+  a nechal jen H144. Nabízí se, že nástroj už nevidí starší přepisy konverzací (úklid přepisů?) — neověřeno. Oprava: `--zapis` nesmí
+  přepsat původ s vyšší shodou nižší; nový útok do `scripts/protipriklady.py`. Vlastník nástroje: kdo ho napsal (`git log` souboru).
 - [x] ✅ *(opraveno 2026-12-05 afa03d8 + 8732fba · ověřeno 2026-12-05: nebyla to náhoda — „+“ u jména účtu v panelu měl u přihlášeného 1,18× textu a kontrola ho viděla jen před schováním; teď .97em = 1,35× a ㉼ ho měří v každém běhu — před opravou 2× FAIL, po ní OK)* **Kontrola „základ produkce“ jednou spadla naprázdno** (CODE-read 2026-11-14 večer, pre-push nad commitem 0b3dda9, který měnil jen
   dokumenty labu). `verify_zaklad_produkce.js` (smoke ㉼) ohlásil 2 vady: „+“ u `#sp-curr-toggle` je 1,18× textu místo 1,35× (po načtení
   a po návratu z liferune). Hned poté prošla sama (`node scripts/verify_zaklad_produkce.js`) i celý smoke při druhém pushi téhož
