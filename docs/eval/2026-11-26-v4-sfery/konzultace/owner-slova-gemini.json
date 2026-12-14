@@ -1,5 +1,5 @@
 {
- "_co": "Ownerova vlastní slova ke Gemini z jeho sdílené konverzace (výměny 0–124, 2026-11-26 až 2026-12-08). owner = psal owner, vlozeno = vložil text od Claude/GPT/Gemini. Čte scripts/utils/citace_ownera.py. Odpovědi Gemini tu nejsou. Od 2026-12-10 i konverzace „Psychologie runového zrcadlení“ a „Sféry runového výkladu“ (pole kde). Od 2026-12-14 i ownerova slova o životní runě z konverzace „Výklad denní runy“ (n zr1–zr10, Rúnar V4).",
+ "_co": "Ownerova vlastní slova ke Gemini z jeho sdílené konverzace (výměny 0–124, 2026-11-26 až 2026-12-08). owner = psal owner, vlozeno = vložil text od Claude/GPT/Gemini. Čte scripts/utils/citace_ownera.py. Odpovědi Gemini tu nejsou. Od 2026-12-10 i konverzace „Psychologie runového zrcadlení“ a „Sféry runového výkladu“ (pole kde). Od 2026-12-14 i ownerova slova o životní runě z konverzace „Výklad denní runy“ (n zr1–zr10, Rúnar V4). Od 2026-12-14 i zadání životní runy z konverzace „Perspectives on Tiwaz“ (n pt1, pt2).",
  "zdroj": "https://share.gemini.google/Pum2K2L0zbxH",
  "vymeny": [
   {
@@ -1002,6 +1002,16 @@
    "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
    "owner": "jak by jsi popsal vyznam teto vety. nechci aby byla jen zapsana ma svuj vyznma v tom, ze to ze se clovek pozna ve cteni nebo zivotni rune neni spatne. jestejne jako se v nejakem prirovnani poznat nemusi. neco sedet bude a neco ne.",
    "vlozeno": "věta ze zprávy Rúnar V4 „v životní runě se člověk má najít, nebo ne“"
+  },
+  {
+   "n": "pt1",
+   "kde": "Gemini „Perspectives on Tiwaz“ 2026-12-13",
+   "owner": "Tiwaz. It take courage to soften.\n\nJak dale.by jsi popsal tiwaz. Dej mi alespon 5 ruznych pohledu na tiwaz discribing tiwaz. Napis angoicky"
+  },
+  {
+   "n": "pt2",
+   "kde": "Gemini „Perspectives on Tiwaz“ 2026-12-13",
+   "owner": "Krome toho predchoziho prihebu o alex a sam bych chtel vymuslet jak by vypadalo cteni zivotni runy. Hodne se mi liby jak jsi sel hloubeji a hloubeji do samotneho nitra runy jako by jso sel do nitra cloveka a nastavoval mu zrcadlo. Nechci aby to bulo tvrzeni o cliveku a rady co ma delat, ale celkove tam vidim nekolik vrstev na zaklade ktwrych by se clovek pistipne dozvidal vice a vice o sobe. Jelikoz rict mu vsechno naraz muze byt pro nekoho hodne. Chtel bych mu to postupne davkovat a uzavirat kazdou cast mindfulness ucebim, ale.aby treba kazdy tyden prohluboval to co se.o.sobe vramci sve runy muze dozvedet. I ta.cast jak mo.muze.ovlivbovat runy pred a po je hodne zajimave.\n\nNavrhni mi jak by takova konstrukce mela vypadat a co by mohla nabizet.\n\nZacne obecnym popisem to co runa znamena nebo jak.by se clovek vranci te runy identifikoval. Jak ho popisuje. Kazda cas musi v cloveku vyvolat ,ze se chce priste dozvedet vic a nema za ukol presne vsechno popsat to je na uzivateli aby to obevil."
   }
  ]
 }

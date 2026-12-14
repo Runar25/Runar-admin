@@ -13,7 +13,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 |---|---|---|
 | k čemu je | je to životní runa: člověk se v ní má najít, nebo ne — tak to má být (H150). Že se pozná, není špatně, a poznat se nemusí: něco sedět bude a něco ne (H151). Lab ověřil ve výzkumu, že to platí zčásti — lidé přijímají hlavně příznivé; proto v sadě zůstávají i nelichotivé stránky | ✅ směr; důsledky 🔶 pracovní list oddíl 16 |
 | o runě, ne o člověku | text popisuje runu samu jako postavu (jak jedná, čeho se vzdává, kam zajde), ne druh člověka. Zákaz z 2026-09-27 (text o runě, ne o povaze člověka — D 2026-09-27 (7)) zatím zůstává; povaha runy jako archetyp se ownerovi líbí (H141; jádro 4J2) | ✅ směr |
-| objevování | je to objevování životní runy: začíná portrétem a ten má pokračování, aby člověk nahlédl na všechny její stránky (H141). Dozvědět se má co nejvíc a po dávkách (H137) | ✅ směr |
+| objevování | je to objevování životní runy: začíná portrétem a ten má pokračování, aby člověk nahlédl na všechny její stránky (H141). Dozvědět se má co nejvíc a po dávkách (H137); každá část má vyvolat chuť dozvědět se příště víc a nemá všechno popsat — objevit to má člověk sám (H153) | ✅ směr |
 | jiná stavba | nesmí být postavená stejně jako single čtení ani jako dnešní jedno vygenerované čtení (H137) | ✅ směr |
 | šířka | runa potřebuje víc různých pohledů; je to potřeba u každé runy, proto se první (Tiwaz) dělá důkladně jako vzor (H145). Dvě stránky nesmí stát na téže ose (H146). Šířka jde **z významu runy**, ne z dalších pramenů; příběh z mýtu zazní jednou (H149) | ✅ směr; osm otázek na význam 🔶 [postup](../../../postup-zivotni-runa.md) oddíl 3 |
 | pramen v textu | stránka mluví o runě samé a je to pořád táž runa; o básních a starých textech nemluví — to je „jen wikipedia“ (H147). Původ stojí v hesle runy | ✅ směr |
@@ -42,6 +42,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | 69 | **rozbor jména** (samostatná volba zdarma, D 2026-09-11 (7)) — patří ve V4 k životní runě, nebo zůstane, jak je | RUNAR_DESIGN „Life Rune výklad“ |
 | 78 | vyřízeno 2026-12-14: text „cena“ zůstává v zásobě hesla Tiwazu pro výklad 1:1, v životní runě není (H152) | heslo Tiwazu oddíl 5 |
 | 79 | **kde bydlí hesla:** `docs/runy/` zvolil lab; owner neschvaloval | — |
+| 80 | **zakončení stránek:** v původním zadání (ke Gemini 2026-12-13) owner chtěl uzavírat každou část mindfulness; dnes má jen poslední stránka otázku runy. Má mít každá stránka tiché zakončení ve stylu Lucerny 2, nebo zůstat bez něj? | [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 17.3 |
 
 ## V appce dnes
 - Výpočet z data narození (`calcLifeRune`, `v2/runar-runes.js`): runový půlměsíc s pevnými daty (D 2026-09-27 (5)). Návštěvník vidí jen výpočet.

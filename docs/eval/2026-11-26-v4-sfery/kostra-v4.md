@@ -13,7 +13,7 @@ místa; (3) laby a podklady jsou **pracovní a neplatné**, dokud jejich výsled
 | pracuju na pojmu, který má kartu | kartě nastavím **Stav: V POHYBU → odkaz na lab**; po skončení zpět na STABILNÍ nebo ODLOŽENO |
 | nový nápad nebo pojem bez karty | jeden řádek do oddílu **Na stole** níž (co a v kterém labu); kartu založ, až pojem přežije |
 | ownerova slova o V4 | doslova do historie (`citace_ownera.py --ukaz`, pak `--zapis`), vlastními slovy do karty; **karta smí být STABILNÍ, jen když její platné řádky stojí na ownerově rozhodnutí nebo směru v historii** |
-| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **79**; 75–77 má lab výkladů); co nepatří k žádné kartě, do „Otevřené napříč“ |
+| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **80**; 75–77 má lab výkladů); co nepatří k žádné kartě, do „Otevřené napříč“ |
 | rozbor, varianty, ukázky, měření | lab nebo podklad (řádek v Mapě níž); ownera cituj s číslem H, je-li v historii |
 | rozhovor s Gemini a GPT | `konzultace/` a řádek v [konzultace/README.md](konzultace/README.md) |
 | rozhodnutí, které mění produkci | `RUNAR_DECISIONS.md` a odkaz z karty |

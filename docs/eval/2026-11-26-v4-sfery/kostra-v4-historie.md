@@ -361,6 +361,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 152. **Životní runa: šest stránek Tiwazu schváleno, „cena“ do zásoby, zkusit druhou runu bez mýtu** (2026-12-14 noc, odpovědi na tři otázky:
      schvalujete znění šesti stránek · má „cena“ zůstat v zásobě pro výklad 1:1 · islandština Tiwazu, nebo druhá runa bez mýtu):
      *„1. ano. 2. zasoba. 3. zkus druhou runu bez mytu“*
+153. **Životní runa: původní zadání z rozboru Tiwazu (vrstvy, zrcadlo, runy před a po, nemá všechno popsat) a pokyn hledat v něm, co encyklopedii rozšíří**
+     (ke Gemini 2026-12-13 v rozhovoru „Perspectives on Tiwaz“; v chatu 2026-12-14 noc): *„Hodne se mi liby jak jsi sel hloubeji a hloubeji do
+     samotneho nitra runy jako by jso sel do nitra cloveka a nastavoval mu zrcadlo. Nechci aby to bulo tvrzeni o cliveku a rady co ma delat“* ·
+     *„Kazda cas musi v cloveku vyvolat ,ze se chce priste dozvedet vic a nema za ukol presne vsechno popsat to je na uzivateli aby to obevil.“* ·
+     *„je v ni jeste neco zajimaveho co v encyklopedii. neni? neco co by nam ji rozsirilo presne tak jako jsme udelali ted. neco asi s upravami.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

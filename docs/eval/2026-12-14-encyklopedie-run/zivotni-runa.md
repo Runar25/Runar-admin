@@ -25,6 +25,7 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 15 Šířka z významu runy | osm pohledů z druhého rozboru, nové stránky | ✅ *„spravna cesta“* (H150) — texty jsou v hesle |
 | 16 „Najít se, nebo ne“ | co věta znamená a ověření ve výzkumu | ✅ věta (H150, H151); ověření: platí zčásti, důsledky pro texty 🔶 |
 | — Isa | zkouška postupu na runě bez mýtu (owner: *„zkus druhou runu bez mytu“*, H152) | 🔶 celé v hesle [docs/runy/isa.md](../../runy/isa.md), oddíly 4 a 7 |
+| 17 Co je v původním rozboru Tiwazu a encyklopedie to neměla | tři návrhy stránek, zásoba, ownerovo původní zadání | 🔶 owner neviděl |
 
 ## 1. Zadání ownera (doslova)
 1. Ke Gemini (rozhovor „Sféry runového výkladu“, 2026-12-14): *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco
@@ -674,3 +675,48 @@ jsem nečetl)
 4. **„Sedí to?“ není měřítko** (už v `RUNAR_DESIGN.md`, „Rúnarův rejstřík“). Co se měřit dá: jestli se stránky jedné runy liší od
    stránek jiné runy. Kdyby se člověk stejně dobře našel v cizí runě, není to vada textu — jen se nesmí tvrdit, že ho runa popisuje.
 5. **Co nevím:** kolik lidí řekne u které stránky „to nejsem já“ — to by ukázali až skuteční čtenáři.
+
+## 17. Co je v původním rozboru Tiwazu a v encyklopedii ještě nebylo
+**Ownerova slova** (chat 2026-12-14 noc, H153): *„tahle konverza co jsi uz predtim cetl je ta z ktere prave vzesla encyklopedie. je v ni
+jeste neco zajimaveho co v encyklopedii. neni? neco co by nam ji rozsirilo presne tak jako jsme udelali ted. neco asi s upravami.“*
+**Owner chce, abych** v rozhovoru „Perspectives on Tiwaz“ (https://share.gemini.google/E3gOS6RqLa3g) našel, co hesla ještě nemají, a
+upravil to do naší podoby. Přečteno celé znovu proti heslu Tiwazu.
+
+### 17.1 Co heslo už má
+Odvaha změknout, tichá hranice, síla, která neudeří, vlastní střelka místo potlesku, poslední slovo, stíny (účetní kniha, případ proti
+někomu, zamčené dveře), zaseknutí, sousedé, situace z partnerství a práce (zásoba pro Lucernu 1).
+
+### 17.2 Co heslo nemělo — a kam to jde
+| # | nález | kam | proč |
+|---|---|---|---|
+| 1 | **odpovědnost: „tohle bylo moje“** bez výmluv a bez ponížení (rozbor: přiznání chyby; „od verdiktu k vlastnímu dílu“) | návrh stránky 4a.1 | ownerův popis má odpovědnost a přijetí důsledku, žádná stránka je nenesla |
+| 2 | **opora, ze které se stane břemeno, o které nikdo nežádal** | návrh stránky 4a.2 | jiný pohled než účetní kniha: ne co runa dává, ale co se o ni opře |
+| 3 | **přesnost z uvolnění:** síla jde po jedné ose, když ji nic netáhne stranou | návrh stránky 4a.3 | váže se k šípu (osa, napětí) a je opakem ztuhlosti |
+| 4 | otázky pro rozhovor 1:1 | zásoba hesla | encyklopedie má sloužit i výkladu 1:1; v appce by byly podsouvání |
+| 5 | odstup pro Lucernu 2 (ramena, pohled na jeden bod) | zásoba hesla | cvičení z rozboru přeložená bez pokynu |
+| 6 | stín „spravedlnost bez milosti“ | zásoba hesla | blízko „případu proti někomu“, samostatnou stránku nedá |
+| 7 | širší řada Algiz → Sowilo → Tiwaz → Berkana | zásoba hesla (výklady) | výklad Gemini, ne tradice |
+
+### 17.3 Co je v rozhovoru obecného pro každou životní runu (ownerovo původní zadání, 2026-12-13)
+Doslova: *„Hodne se mi liby jak jsi sel hloubeji a hloubeji do samotneho nitra runy jako by jso sel do nitra cloveka a nastavoval mu
+zrcadlo. Nechci aby to bulo tvrzeni o cliveku a rady co ma delat, ale celkove tam vidim nekolik vrstev na zaklade ktwrych by se clovek
+pistipne dozvidal vice a vice o sobe. … Chtel bych mu to postupne davkovat a uzavirat kazdou cast mindfulness ucebim … I ta.cast jak
+mo.muze.ovlivbovat runy pred a po je hodne zajimave.“* · *„Zacne obecnym popisem to co runa znamena nebo jak.by se clovek vranci te runy
+identifikoval. Jak ho popisuje. Kazda cas musi v cloveku vyvolat ,ze se chce priste dozvedet vic a nema za ukol presne vsechno popsat
+to je na uzivateli aby to obevil.“*
+| z toho | stav dnes |
+|---|---|
+| vrstvy, po dávkách, hlouběji a hlouběji | máme: portrét a stránky |
+| začít popisem, co runa znamená | máme: portrét |
+| runy před a po | máme: stránka sousedů |
+| bez tvrzení o člověku a bez rad | máme: postup oddíl 5 |
+| část nemá všechno popsat, objevit to má člověk | máme jako pravidlo portrétu („nic nedořekne“); u stránek výslovně ne |
+| **uzavírat každou část mindfulness** | ❓ nemáme: později owner řekl jen, že otázka runy je na konci. Jestli má mít každá stránka tiché zakončení jako Lucerna 2, je otevřené (karta, otázka 80) |
+Z odpovědi Gemini stojí za převzetí ještě dvě věci jako možnost: věta o tom, že životní runa *není úkol, který je potřeba splnit, ale
+krajina, ve které člověk bydlí — někdy v její světlé, někdy v její stinné podobě* (hodí se jako společný rámec každé životní runy),
+a „navazující prozkoumávání“ run před a po, když člověk svou runu dočte.
+
+### 17.4 Co z toho plyne pro osm otázek (návrh)
+Tři nové pohledy Tiwazu osm otázek nenašlo. Dají se z nich udělat otázky, které má smysl zkusit i u jiných run: **co dělá s vlastní
+chybou** · **co se stane, když se o ni ostatní opřou** · **v čem je její přesnost**. Jestli dávají odpověď i mimo Tiwaz, nevím —
+nezkoušeno.

@@ -104,12 +104,42 @@ nestojí vedle sebe; otázka runy uzavírá poslední stránku.
 >
 > What is important enough to you that it is worth carrying the price it brings?
 
+## 4a. Návrhy dalších stránek 🔶 (z původního rozboru Tiwazu; owner neviděl)
+Tři pohledy, které rozbor má a schválená sada ne. Každý se váže k ownerovu popisu (odpovědnost, přijmout důsledek, osa a napětí šípu).
+Pracovní angličtina, korpusem neověřená.
+
+### 4a.1 Vlastní díl (odpovědnost: „tohle bylo moje“)
+> When something has gone wrong, Tiwaz does not look for where else the fault might sit.
+>
+> It says: this was mine. No reasons are attached, and no show is made of it either — it does not bow lower than the mistake requires.
+>
+> That is the other use of its straight line. It does not only point at where to go. It points back, just as plainly, at what it did.
+
+### 4a.2 O co se ostatní opírají (opora, ze které se stane břemeno)
+> What holds firm gets leaned on. It is not asked; it happens to whatever does not move.
+>
+> Tiwaz can carry that. But there is a point where holding others up becomes a load no one asked it to take — picked up because it
+> could be, kept because putting it down would look like failing.
+>
+> A direction is something chosen. A weight taken on only because one is able to bear it is not the same thing.
+
+### 4a.3 Rovná čára (přesnost není ztuhlost)
+> An arrow does not fly straight because it is stiff.
+>
+> It flies straight because nothing in it pulls to the side. Whatever tension is not needed for the flight only bends it.
+>
+> So the precision of Tiwaz is not effort added. It is everything unnecessary let go, until the force runs along one line.
+
 ## 5. Zásoba mimo životní runu
 | co | k čemu | stav |
 |---|---|---|
 | text „cena“ (Týr a vlk podrobně: cena byla známá předem) — znění v pracovním listu, oddíl 9.3 | výklad 1:1; v životní runě ne, ruka zazní jen v portrétu | ✅ text (owner: *„za me dobry“*) i zařazení do zásoby (*„2. zasoba“*) |
 | situace mezi lidmi: nevrátit výčitku a zůstat · pustit poslední slovo · přiznat chybu bez výmluv · zůstat věcný pod cizím křikem · pustit kontrolu nad každým detailem (🔧 rozbor) | Lucerna 1 — jeviště vztahy a práce | — |
 | obrazy „podepsat stížnost, se kterou ostatní souhlasili jen na chodbě“, „říct rozhodčímu, že míč byl venku“ (🔧 `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`) | čtení a Lucerna | — |
+| otázky do rozhovoru 1:1 (🔧 rozbor; v appce by byly podsouvání, u stolu je hlídá člověk): „Kdyby se o té oběti nikdo nedozvěděl, zvolil bych ji stejně?“ · „Chci teď věci porozumět, nebo dokázat, že mám pravdu?“ · „Čemu bych se musel postavit, kdyby měl druhý aspoň z desetiny pravdu?“ | výklad 1:1 | — |
+| odstup pro Lucernu 2 (🔧 rozbor, přeloženo bez pokynu): pevný postoj zůstává v ramenou dlouho potom, co chvíle pominula · pohled upřený na jeden bod proti celé místnosti | Lucerna 2 | — |
+| stín navíc: spravedlnost bez milosti — vede se záznam o každém porušení (🔧 rozbor) | Lucerna, výklad 1:1 | — |
+| širší řada Algiz → Sowilo → Tiwaz → Berkana: ochrana → jasnost → závazný směr → růst; Tiwaz jako práh mezi druhou a třetí osmicí (🔧 výklad Gemini, ne tradice) | výklady | — |
 
 ## 6. Zákulisí: prameny (ověřeno 2026-12-14; do textů pro člověka se pramen nikdy nejmenuje)
 Slouží výkladu 1:1 a tomu, abychom nový význam nevydávali za doložený. Stránky životní runy se z toho nepíšou.

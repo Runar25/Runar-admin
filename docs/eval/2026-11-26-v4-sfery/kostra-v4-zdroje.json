@@ -1717,6 +1717,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H153": {
+   "typ": "směr",
+   "overeno": "rozhovor „Perspectives on Tiwaz“ přečten celý (2026-12-14, podruhé); ownerovo zadání životní runy je jeho poslední zpráva v něm (owner-slova-gemini.json n pt2); chat 2026-12-14 noc čten celý",
+   "otazka": "třetí citace je otázka a pokyn pro mě (splněno v pracovním listu životní runy, oddíl 17); směrem jsou první dvě věty zadání. Část zadání „uzavirat kazdou cast mindfulness ucebim“ do karty jako pravidlo nejde — pozdější rozhodnutí mluví jen o otázce na konci, proto je to otevřená otázka 80",
+   "puvod": {
+    "otisk": "12ee6fc64b59",
+    "kde": [
+     "2026-12-14 23:18 session 5a1dff14",
+     "Gemini „Perspectives on Tiwaz“ 2026-12-13"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
