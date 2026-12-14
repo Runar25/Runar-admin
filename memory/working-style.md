@@ -62,6 +62,9 @@ Zastaví-li nasazení hlídač nástroje (auto mode), **není to otázka na owne
 3. Ty doplníš / upřesníš / zamítneš
 4. Teprve pak implementace — jeden krok najednou
 5. Po implementaci: zápis k vlastníkovi (CLAUDE.md §16, §20)
+6. **Schválený výstup = zapsaný postup** (owner 2026-12-14: *„kazda session by mela byt schopna udelat stejnou praci jako ty. to plati
+   vsude a pro vsechny.“*): když owner schválí text, obraz nebo jiný výstup, zapiš v témže tahu, jak vznikl (zdroj, kroky, zkoušky, co se
+   nesmí), do `docs/postup-<věc>.md` nebo do existujícího postupu a odkaž ho z místa, kam session při té práci přijde. DECISIONS 2026-12-14 (2).
 
 ### Konkrétní prompty = méně oprav
 - Vždy uvádět: soubor, funkce, řádek (kde to sáhne)

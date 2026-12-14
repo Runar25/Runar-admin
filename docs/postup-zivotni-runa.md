@@ -1,0 +1,60 @@
+# Postup: texty životní runy (portrét runy a její stránky)
+
+**Tenhle soubor vlastní jen:** jak se píše portrét runy a jeho pokračování pro životní runu tak, aby stejnou práci udělala kterákoli
+session. Co o životní runě platí, vlastní karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`; ukázky a rozbor pracovní list
+`docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
+*Changelog: 2026-12-14 založeno (Rúnar V4). Owner po schválení portrétu Tiwazu a stránky „cena“: „co schaliveme tak ty vis jak si to
+vytvoril a kazda session by mela byt schopna udelat stejnou praci jako ty. to plati vsude a pro vsechny.“ Postup je zapsaný podle toho,
+jak ty dva texty vznikly; kroky 5–7 (gradace, most, islandština) jsou zatím návrh — pozná se podle 🔶.*
+
+## 1. Než začnu psát
+1. Přečíst **celý ownerův popis runy** v `RUNAR_POPISY_RUN.md` (u Tiwazu a Ehwazu obě znění). Je to jediný zdroj obsahu, dokud heslo runy
+   v encyklopedii nemá schválené další položky.
+2. Vypsat si **stránky runy**: každou samostatnou myšlenku popisu jednou větou (u Tiwazu: šíp a směr · cena · nejde stát na všech
+   stranách · natažený šíp · boj jen pro výhru · klid · otázka runy). Stránky se nevymýšlejí podle šablony; runa jich má tolik, kolik
+   jich má popis.
+3. Přečíst kartu životní runy a jádro kostry (`kostra-v4.md`, 4J2, 4J3, 4J5, 4J9) a zákaz z 2026-09-27: text je o runě, ne o povaze
+   člověka (`RUNAR_DECISIONS.md` 2026-09-27 (7)).
+
+## 2. Portrét (první text)
+1. **Podmětem je runa.** Popisuje se jako postava: co je, co potřebuje, čeho se vzdává, kam zajde, když jde příliš daleko, co v ní zůstává.
+2. **Je to celek ve zkratce:** každá stránka z kroku 1.2 dostane v portrétu jednu až dvě věty, žádná se nevyčerpá. Každá taková věta jsou
+   dveře pro pozdější stránku.
+3. **Obsah jen z popisu.** Věty se krátí a řadí, nepřidává se nový význam. Mýtus smí, pokud je v popisu (Týr u Tiwazu).
+4. **Zakázaná slova a stavby:** „typ“, „lidé s touto runou“, „otisk“, „kde jiní…“, „ty jsi“, pokyn, co má člověk dělat, slovník terapie.
+5. **Zkouška každé věty:** dá se říct o runě, i kdyby ji nikdo jako životní neměl? Ne → věta je nálepka a jde pryč.
+6. **Těžká runa** (seznam v jádru 4J5): cena a ztráta se říkají rovně, bez zjemnění a bez ctnosti, kterou by runa člověku dávala.
+7. Délka podle Tiwazu: pět krátkých odstavců, kolem 170 slov. Pracovní jazyk je angličtina (owner v ní pracuje).
+
+## 3. Stránka (každý další text)
+1. Otevírá **jedny dveře** z portrétu a říká o té stránce to, co se do portrétu nevešlo.
+2. Musí přinést **nový pohled, ne delší verzi téže věty**. U stránky „cena“ to je *cena byla známá předem* — portrét řekl jen, že Týr
+   o ruku přišel. Když stránka nový pohled nemá, popis na ni nestačí a stránka se nepíše (napřed musí přibýt obsah do encyklopedie).
+3. **Žádná věta portrétu se neopakuje doslova.** Po napsání položit stránku vedle portrétu a vedle předchozích stránek a opakování škrtnout.
+4. Délka podle „ceny“: čtyři krátké odstavce, kolem 80 slov.
+5. Co je v textu navíc proti popisu (spojovací věta, shrnutí), se u textu **označí**, aby owner viděl, co není jeho.
+
+## 4. Před tím, než text uvidí owner
+1. Přečíst po sobě každou větu zvlášť: dává smysl sama? Netvrdí něco o čtenáři? Není to pokyn? Neutěšuje?
+2. Porovnat s popisem: ke každé větě umět ukázat místo v popisu, ze kterého je.
+3. U zprávy ownerovi říct, co je ověřené a co ne (angličtina korpusem, islandština, slepý čtenář).
+
+## 5. Gradace mezi texty 🔶 (návrh, owner neschválil)
+Owner: každá další část má gradovat a přinést něco nového, jiný pohled; napětí má vydržet až do konce.
+1. **Pořadí jde od toho, co je na runě vidět, k tomu, co je na ní nejtěžší, a končí tím, co zůstává.**
+2. **Každá stránka mění, jak se čte ta před ní** (po „ceně“ se věta o Týrovi z portrétu čte jinak).
+3. **Konec stránky ukazuje na stranu runy, která ještě nezazněla** — tím, co v obsahu opravdu zůstalo otevřené, ne slibem „příště se dozvíš“.
+4. **Poslední stránka nic nového neotevírá**; nese otázku runy z ownerova popisu.
+
+## 6. Most k člověku 🔶 (slabina, kterou našel Gemini, owner s ní souhlasí)
+Portrét sám je text o runě; aby to byla *jeho* runa, potřebuje místo, kde si ji člověk přiloží k sobě. Otázka smí (otázka není tvrzení),
+musí být bez času (*ne „co se teď ve tvém životě…“* — čtení životní runy je trvalé, `RUNAR_DECISIONS.md` 2026-09-27 (8)). První volba je
+**otázka runy z ownerova popisu**. Jestli most patří za každou stránku, nebo jen na konec, není rozhodnuté.
+
+## 7. Islandština 🔶
+Až po schválené anglické podobě. Píše se islandsky znovu podle obsahu, ne překladem věty po větě, a ověřuje se nástroji v pořadí
+z `CLAUDE.md` §2.
+
+## 8. Po schválení
+Schválený text se zapíše do hesla runy v encyklopedii a každá jeho myšlenka dostane značku, odkud je a kam smí. Do té doby je všechno
+jen možná.
