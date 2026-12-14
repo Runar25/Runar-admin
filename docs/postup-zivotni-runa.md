@@ -7,7 +7,7 @@ session. Co o životní runě platí, vlastní karta `docs/eval/2026-11-26-v4-sf
 vytvoril a kazda session by mela byt schopna udelat stejnou praci jako ty. to plati vsude a pro vsechny.“ Postup je zapsaný podle toho,
 jak ty dva texty vznikly; kroky 5–7 (gradace, most, islandština) jsou zatím návrh — pozná se podle 🔶.*
 
-## 1. Než začnu psát: mapa dveří (šířka runy) 🔶
+## 1. Než začnu psát: mapa dveří (šířka runy) — osy schválil owner 2026-12-14 (*„ano osy“*)
 Owner 2026-12-14: *„potrebujeme sirku, jak ji docilit? tohle bude problem u kazde runy. proto tohle delame dokonale, aby to mela pak kazda
 dalsi runa jednodusi, protoze uz vime co hledame a tvorime.“* První pokus (stránky Tiwazu 3–6) bral jen ownerův popis a čtyři stránky
 skončily na jedné ose — owner: *„neni to ono“*. Proto se napřed hledá, teprve pak píše. Vzor: `docs/runy/tiwaz.md`, oddíl 3.

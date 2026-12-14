@@ -10,7 +10,7 @@ Co platí o životní runě: karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivo
 **Stav položky:** ✅ owner schválil · 🔶 návrh · — jen zapsáno (zásoba).
 
 ## 1. Identita (z kódu, neopisuje se)
-`v2/runar-runes.js`: 17. runa, první runa třetího rodu (`aett: 'tyr'` — rod nese Týrovo jméno); období životní runy 27. 2. – 13. 3.
+`v2/runar-runes.js`: 17. runa, první runa třetího rodu (`aett: 'tyr'`; jméno rodu je novodobé, osa J); období životní runy 27. 2. – 13. 3.
 (`LIFE_RUNE_STARTS`; moderní rozdělení roku). Před ní Sowilo, po ní Berkana.
 
 ## 2. Páteř
@@ -30,8 +30,8 @@ Osa = samostatný pohled na runu. Dvě stránky nesmí stát na téže ose (prav
 | **G sněm a právo** | oltář fríských vojáků u Hadriánova valu, 3. století: *Deo Marti Thincso…* (Mars sněmu) | 📜 nápis; že jde o Týra, je 🔧 výklad badatelů | en.wikipedia „Týr“; nápis RIB ⚠ přímo neověřen | — |
 | **H druhá strana, širší** | fanatismus, ztuhlost, přílišná oběť, zneužití autority; v popisu jen „boj jen pro výhru“ | 👤 popis B · 🔧 `moderni-vyznamy-25-zdroj.md` | náš podklad | „druhá síla“ 🔶 (jen boj pro výhru) |
 | **I mezi sousedy** | slunce ukáže všechno a nevybere nic; bříza roste z toho, co dostane; Tiwaz jediný zavírá dveře | 👤 popisy Sowilo a Berkany · 🔧 kontrast | — | „sousedé“ 🔶 |
-| **J první z rodu** | Tiwaz otevírá třetí rod a dává mu jméno | kód (`aett: 'tyr'`); tradiční pojmenování rodů ⚠ v prameni neověřeno | — | — |
-| **K běžný omyl** | „runa vítězství a války“ — popis říká opak: *„Neříká: vyhraj.“* V našem kódu je přitom klíčové slovo *the warrior spirit* a islandské jméno *Hermannsandinn* | 👤 popis A · kód `RUNES` | — | — |
+| **J první z osmi** | Tiwaz otevírá třetí osmici run. Že rod nese Týrovo jméno (kód `aett: 'tyr'`), je novodobé: skupinám se *ætt* říká v moderní době a původní jména nejsou známa | kód · en.wikipedia „Elder Futhark“, 2026-12-14 | ověřeno, že jméno rodu **není** z pramene | „první z osmi“ 🔶 |
+| **K vítězství** | prameny Týrovi vítězství dávají: *„hann ræðr mjök sigri í orrostum“* (má velké slovo v tom, kdo zvítězí v bitvě) · *„Sigrúnar skaltu kunna, ef þú vilt sigr hafa, ok rísta á hjalti hjörs … ok nefna tysvar Tý“* (kdo chce zvítězit, ať ryje vítězné runy na jílec meče a dvakrát jmenuje Týra). Ownerovo *„Neříká: vyhraj“* je tedy 🔧 náš výklad proti důrazu pramene, ne oprava omylu | 📜 Gylfaginning 25 · Sigrdrífumál 6 · 👤 popis A | heimskringla.no, původní text, 2026-12-14 | „runa vítězství?“ 🔶 |
 
 **Rozpory, které mapa odkryla (neřešeno):** (1) `RUNAR_MYTOLOGIE.md` řadí Tiwaz k bílým nocím (květen–červen), kalendář životní
 runy ho má 27. 2. – 13. 3.; (2) klíčová slova v kódu (*warrior spirit*) proti ownerovu popisu (*neříká: vyhraj*).
@@ -45,4 +45,4 @@ Znění bydlí v pracovním listu, dokud nejsou schválená celá: `docs/eval/20
 | jedna strana · natažený šíp · druhá síla · klid | A, A, H, A | ❌ *„neni to ono“* — čtyři stránky na jedné ose | list oddíl 10.4 |
 | sousedé | I | 🔶 | list oddíl 11.3 |
 | zástava | B | 🔶 | list oddíl 11.4 |
-| znamení | C | 🔶 | list oddíl 12.3 |
+| znamení · co zbylo po vlkovi · jméno v řeči · proti vlastní straně · sněm · příliš daleko · první z osmi · runa vítězství? · konec s otázkou | C, D, E, F, G, H, J, K, otázka runy | 🔶 owner 2026-12-14 *„napis vsechny stranky“*; neviděl | list oddíl 13 |

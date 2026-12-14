@@ -336,6 +336,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 145. **Životní runa potřebuje šířku; na první runě se to dělá důkladně, aby to každá další měla jednodušší** (2026-12-14 večer, k bodu 2
      mé zprávy — stránky Tiwazu ždímají jednu osu): *„takze potrebujeme sirku, jak ji docilit? tohle bude problem u kazde runy. proto tohle
      delame dokonale, aby to mela pak kazda dalsi runa jednodusi, protoze uz vime co hledame a tvorime.“*
+146. **Životní runa: šířka se měří osami; napsat stránky pro všechny osy Tiwazu** (2026-12-14 večer, odpovědi na otázky 1 a 2: měřit
+     šířku osami místo pevných přihrádek · které osy mají být stránkami): *„1. ano osy. 2. napis vsechny stranky“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

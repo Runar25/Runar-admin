@@ -1624,6 +1624,18 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H146": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena (2026-12-14 večer); čísla odpovídají mým otázkám 1 a 2; otázky 3 (cena × zástava) a 4 (složka docs/runy) owner nezodpověděl — vložený text Gemini k nim je podklad, ne rozhodnutí",
+   "puvod": {
+    "otisk": "3ed7933c3af3",
+    "kde": [
+     "2026-12-14 22:20 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

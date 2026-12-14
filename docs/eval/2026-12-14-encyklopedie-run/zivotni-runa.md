@@ -19,7 +19,8 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 
 | 11 Šířka Tiwazu: hodnocení Gemini, ověření pramenů, kontrast se sousedy | 🔶 prameny ověřené (odkud, je u každého řádku); texty owner neviděl |
 
-| 12 Jak docílit šířky: mapa dveří, osy, heslo Tiwazu | 🔶 postup a mapa hotové, owner neviděl |
+| 12 Jak docílit šířky: mapa dveří, osy, heslo Tiwazu | ✅ owner: *„ano osy“* (H146) |
+| 13 Všechny stránky Tiwazu, jedna pro každou osu | 🔶 napsáno na ownerovo *„napis vsechny stranky“*; owner neviděl |
 
 **Heslo Tiwazu (encyklopedie, zdroj pravdy o runě):** [docs/runy/tiwaz.md](../../runy/tiwaz.md).
 **Jak texty vznikají (aby to zopakovala kterákoli session):** [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md).
@@ -419,4 +420,92 @@ Stránky „jedna strana“, „natažený šíp“ a „klid“ stojí na ose A
 to, co se vejde do jedné stránky, nebo nic. Kandidáti na stránky z různých os: cena (A) · zástava (B) · znamení (C) · sousedé (I) ·
 druhá strana širší (H) · pravda proti vlastní straně (F) · konec s otázkou runy. „Cena“ a „zástava“ jsou obě o ruce — buď jedna
 nahradí druhou, nebo se oddělí (cena = věděl předem; zástava = ručil za cizí slib).
+
+## 13. Všechny stránky Tiwazu — jedna pro každou osu
+Owner 2026-12-14 (H146): *„1. ano osy. 2. napis vsechny stranky“*. **Owner chce, abych** napsal stránku pro každou osu z mapy v hesle
+Tiwazu. Vložené hodnocení Gemini (osy jsou lepší než jeho přihrádky; začátek „znamení“ zní učebnicově; z „ceny“ a „zástavy“ nechat
+v životní runě jednu; po Tiwazu zkusit runu bez mýtu) je podklad, ne rozhodnutí.
+Pracovní angličtina, korpusem neověřená; islandsky nic. ⁺ = věta, která není z ownerova popisu ani z pramene (můj výklad nebo spojka).
+Stránky mají záměrně různou stavbu. Pořadí níž je pořadí os v hesle, ne pořadí pro čtenáře.
+
+**A — portrét** ✅ oddíl 8 · **A — cena** ✅ oddíl 9.3 · **B — zástava** oddíl 11.4 · **I — sousedé** oddíl 11.3
+
+**C — znamení** (staroanglická báseň; začátek přepsán, původní zněl podle Gemini učebnicově — souhlasím)
+> One old verse about Tiwaz has no arrow in it and no wolf. It calls the rune a sign: one that keeps faith, is always on its course
+> above the mists of night, and never fails.
+>
+> That is a different Tiwaz from the one who pays.⁺ This one does not fight and gives nothing up. It keeps to its course night after
+> night, and whoever travels under it can tell by it where they are.⁺
+
+**D — co zbylo po vlkovi** (islandská a norská báseň)
+> Most runes are named for a thing: wealth, ice, a good year. This one is named for a god, and the old verses name the god by what he
+> lacks.⁺ One-handed, says the Norwegian verse. One-handed, says the Icelandic, and adds: what the wolf left.
+>
+> Neither verse explains the hand or praises it. The Icelandic one counts what remains and, in the same breath, calls him prince of
+> temples.
+
+**E — jméno v řeči** (Gylfaginning 25)
+> Týr left a mark in the language. The Edda records two words: a man who goes further than the rest and does not hold back was called
+> týhraustr, Týr-brave; the wisest was called týspakr, Týr-wise.
+>
+> The same passage adds what the words leave out: he is not called a peacemaker among men.
+>
+> So the name measures courage and sense together, and withholds a third thing.⁺ Tiwaz does not settle matters between people. It
+> shows one of them having decided.⁺
+
+**F — proti vlastní straně** (naše starší podklady: napětí runy)
+> There is a quieter cost than the hand.⁺ Tiwaz is in the name signed under a complaint that everyone else only agreed with in the
+> corridor. It is in telling the referee the ball was out, when the point then goes to the other team.
+>
+> Nothing is bitten off. Only the ease of standing with one's own side is gone, and it does not always come back.⁺
+
+**G — sněm** (oltář z Housesteads; nejslabší pramen — že jde o Týra, je výklad badatelů)
+> In the third century, Frisian soldiers serving on Hadrian's Wall raised an altar. Its Latin dedicates it to Mars of the Thing —
+> the assembly where a people met and made its law.
+>
+> Scholars take that Mars to be Týr. If they are right, the god who lost a hand over a broken promise is also the one soldiers
+> named beside the place where promises were meant to hold.⁺
+
+**H — příliš daleko** (ownerův popis: boj jen pro výhru; naše podklady: ztuhlost, přílišná oběť, zneužití autority)
+> Each strength of Tiwaz has a way of going too far.⁺
+>
+> Holding the line can outlast the reason for it. Then it is only stiffness.
+>
+> Giving something up can become a habit, and the giving begins to count what it is owed.⁺
+>
+> Standing for what is right can turn into standing over others.
+>
+> And the fight can go on for its own sake. Winning by itself does not say the road made sense.
+
+**J — první z osmi** (pořadí run; že rod nese Týrovo jméno, je novodobé — původní jména rodů nejsou známa)
+> The twenty-four runes are kept in three groups of eight. Tiwaz opens the third.
+>
+> The first group begins with wealth, the second with hail. The third begins with a direction.⁺
+
+**K — runa vítězství?** (Gylfaginning 25, Sigrdrífumál 6 × ownerův popis)
+> The old texts do give Týr victory. The Edda says he has much say in who wins a battle. An old poem tells whoever wants victory to
+> cut runes on the sword-hilt and name Týr twice.
+>
+> But the one story told about him is not a victory. It is the hand.⁺
+>
+> Whatever Tiwaz has to do with winning passes through that story.⁺ It does not say: win. It asks what one stands behind.
+
+**konec — otázka runy** (ownerův popis, znění A; jen tady stojí otázka)
+> Every side of Tiwaz comes back to one question. It is there before the hand, and it does not go away once the choice is made.⁺
+>
+> What is important enough to you that it is worth carrying the price it brings?
+
+### 13.1 Co ověření změnilo proti mapě
+1. **Osa K není „běžný omyl“.** Prameny Týrovi vítězství dávají: *„hann ræðr mjök sigri í orrostum“* (Gylfaginning 25) a *„Sigrúnar
+   skaltu kunna, ef þú vilt sigr hafa … ok nefna tysvar Tý“* (Sigrdrífumál 6; obojí heimskringla.no, původní text). Ownerovo *„neříká:
+   vyhraj“* je náš výklad proti důrazu pramene, ne oprava omylu. Stránka to tak říká.
+2. **Osa J:** že třetí rod nese Týrovo jméno, v prameni není — anglická Wikipedie („Elder Futhark“): skupinám se *ætt* říká v moderní
+   době a jak se jmenovaly původně, není známo. Stránka proto říká jen, že Tiwaz třetí osmici otevírá.
+
+### 13.2 Co o stránkách nevím
+1. Jestli unesou vedle sebe „cena“, „zástava“ a „co zbylo po vlkovi“ — všechny tři jsou o ruce, i když každá z jiné osy.
+2. „Sněm“ stojí na nepřímém prameni a zní nejvíc jako výklad z dějepisu.
+3. „Proti vlastní straně“ jako jediná mluví dnešními obrazy (chodba, rozhodčí); mezi starými texty může trčet, nebo právě osvěžit.
+4. Pořadí pro čtenáře a kolik stránek životní runa unese — nenavrhuji, dokud owner neřekne, které stránky bere.
+5. Slepý čtenář nic z toho nečetl; pokyn pro něj na tuhle vrstvu neexistuje.
 
