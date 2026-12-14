@@ -309,6 +309,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      cele single steni od denni runy az to lucernu. nema byt udelana stejne!!! pozor na to. nechci to stejne co uz mame.“*
 138. **Životní runa musí říct něco zajímavého o člověku** (2026-12-14 18:33, k prvním třem variantám labu Kámen, Rok s runou, Stopy):
      *„prinasi to neco zajimaveho o cloveku? o jeho zivotni rune?“* · *„napsdal jsi to tak ze me to nezaujalo. zkus to znova a mnohem lepe!“*
+139. **Životní runa: Sestup do runy není návrh; dál se řeší s Gemini** (2026-12-14 19:45, odpověď na zprávu, že na stole je „Sestup do runy“
+     z labu encyklopedie; s odkazem na rozhovor s Gemini): *„vsak to nic nerika. neni to ani navrh.“* · *„s gemini tady budeme resit zivotni
+     ruynu s tebou. projdi jeho navrh.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

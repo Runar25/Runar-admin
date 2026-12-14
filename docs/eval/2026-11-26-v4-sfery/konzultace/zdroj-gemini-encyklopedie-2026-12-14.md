@@ -21,6 +21,29 @@ posuzuje. **Podklad, ne platný stav.** Rozbor: [../../2026-12-14-encyklopedie-r
 **Čtení:** „tahle část se mi líbí“ patří k textu, o kterém owner sám říká, že ho vložil omylem; **není to schválení šesti týdnů.** Platí, kam
 myšlenka došla: owner chce tři jiné varianty (2026-12-14, chat s CODE-read).
 
+## Doplněk 2026-12-14 večer (Rúnar V4): rozhovory sdílené znovu a nový konec rozhovoru 3
+Owner poslal dva nové odkazy; oba přečtené celé. https://share.gemini.google/MJUqc3oiqQfm je rozhovor 2 („Sféry runového výkladu“) beze změny —
+končí stejnou výměnou *„Ok. Udelej mi kenaz. Ten uz zkoušíme.“* https://share.gemini.google/Jrdw5T9seDYz je rozhovor 3 („Výklad denní runy“)
+s **novým koncem**: owner dal Gemini soubor `navrh-encyklopedie.md` (*„jak claude vyresil encyklopedii. jaky je tvuj pohled, analyzuj, udelej
+kritiku. najdi slaba mista, jde to udelat jeste lepe?“*).
+
+**Kritika Gemini (zkráceně, jeho čísla):** (1) „kruh je strom“ nafoukne objem: 75 sfér → 150 Zrcadel a 450 Luceren 2, s IS a třemi variantami
+tisíce textů; navrhuje jednu Lucernu 2 a jedno Zrcadlo na sféru; (2) krok Kořeny (básně, rodilý mluvčí) stojí před sférami a obrazy, ačkoli
+do čtení nejde — navrhuje dvě koleje (appka × hloubka pro 1:1 a web); (3) „IS primární“ × „EN napřed“ si odporuje; (4) owner schvaluje v 6 z 9
+kroků u každé runy — oddělit vzorový režim (první runy) od sériového; (5) vazby mezi runami potřebují typ (prev, next, friction, scale,
+balance), ne jen značku původu; k tomu určit datový formát hesla.
+
+**Ownerova odpověď, doslova:** *„en je napred p[rotoze ja praccuji en ale is je primarni.“* · *„4. musime prijit na to jak ma agent tvorit
+obrazy. pokud uvidim , ze mu to jde muzu kroky vyradit.“*
+
+**Gemini na to:** EN je pracovní a schvalovací jazyk, IS jazyk výsledku, psaný znovu podle osnovy, ne překladem; rodilý mluvčí i pro texty
+jeviště. Obrazy: tvrdý vstup (rozpor sféry, doména, která v sadě chybí, 1–2 slova runy, zakázané děje) → **Architekt** napíše suchý fyzický
+scénář o třech řádcích (místo a předmět, fyzické napětí, dvě reakce pro větve) → **Textař** ho přepíše do čtyř vět → soudce sady a slepý
+čtenář → owner; každé ownerovo „ne“ s důvodem se stane vzorem; po 2–3 runách bez strukturálních oprav se ruční schvalování návrhů vypíná.
+Proti postupu v `system-obrazu.md` zatím neporovnáno.
+
+Rozbor návrhu životní runy (šest týdnů) z obou rozhovorů: [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md).
+
 ## Texty, které rozbor posuzuje (poslední verze z rozhovoru 3, doslova)
 
 **Kenaz, zóna B, sféra S3 Keeping the Flame:**

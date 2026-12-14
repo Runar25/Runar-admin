@@ -1530,6 +1530,18 @@
      "otázka"
     ]
    }
+  },
+  "H139": {
+   "typ": "hodnocení",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-14 19:45); „1.“ čtu jako odpověď na bod 1 mé zprávy (Sestup do runy na stole) — owner to může opravit; druhá věta je pokyn k postupu (rozbor návrhu Gemini), ne pravidlo V4",
+   "puvod": {
+    "otisk": "2f627f34f16b",
+    "kde": [
+     "2026-12-14 19:45 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
