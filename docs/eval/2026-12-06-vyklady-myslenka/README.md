@@ -710,3 +710,33 @@ psali dva podagenti (**ne produkční model**, bez API), četl jeden slepý čte
 
 **Co z toho plyne (návrh labu):** Most zatím odložit, dokud čtení nemá vstup „kdo jsou dvě strany“ (H133). Dál Kompas a Rozcestí. Před
 zkouškou Zrcadla ještě vyřešit u Kompasu tvrzení o životě v „za“ a předpověď v „před“ a závěr bez slova, které se ozve.
+
+## 19. Owner: Kompas zní jako výklad každé runy zvlášť; Gemini navrhuje archetyp; encyklopedie run (2026-12-14) — čeká na ownera
+**Zadání ownera (H144):** *„i ted naposledy definovali, ze ma kompas vypadat? prijde mi to jako vyklad kazde runy zvlast! prijde mi ze to na sebe
+nejak hezky nenavazuje a je to slovnikovy vyklad bez archetypu.“* · *„kazdopadne ted vytvarime encyklopedii run podle ktere se ted bude stavet.“*
+Gemini: [konzultace/2026-12-14-gemini-kompas-archetyp.md](konzultace/2026-12-14-gemini-kompas-archetyp.md) (owner mu napsal *„udelej to jako archetyp“*
+a dal mu jako vzor portrét Tiwazu z [životní runy](../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 8).
+
+**Naposledy definováno:** D 2026-12-07 (3), v appce od v5.48 — runy se jmenují, každá se svým významem pro své místo (`KRIZ_VYZNAM`), pořadí
+střed → za → opora proti překážce → před, závěr jednou větou. **Tahle definice sama vyrábí pět kartiček:** model dostane pět oddělených zdrojů a
+pořadí míst. Zkoušky 1 a 1b měnily jen zdroj (slova), ne stavbu. Slepý čtenář v 1b hlásil „méně slovníkové“; owner čte totéž co dřív, takže
+čtenář měřil slova, ne to, jestli text drží jako jeden celek — tuhle otázku dostal špatně položenou (§25 B).
+
+| návrh Gemini | názor | proč |
+|---|---|---|
+| středová runa je svět čtení, ostatní čtyři jsou podmínky uvnitř něj | **brát** | je to „jedno čtení“; jedna postava, ne pět obrazů, takže se nevrací „jeden obraz za druhým“, který owner 7. 12. odmítl |
+| bez jmen míst a bez slovníkových definic | **brát** | jména míst a definice dělají kartičky |
+| rozsvícení části u runy funguje i bez jména runy v textu | **sedí** | model vrací text po runách jako JSON (`_parseSegments`, `v2/runar-character.js`); appka jméno v textu nepotřebuje |
+| jeho ukázka | **jen směr** | obsah je věta po větě text ze zkoušky 1b (*„branch before the root“*, *„what is merely wished for“*); *„Everything here began with room to grow“* dál tvrdí minulost a *„Ahead stands the weight of necessity“* předpovídá, tedy vada z 1b zůstala; nemá postavu (portrét Tiwazu má šíp a Týra) |
+| pokyn „calm, philosophical, archetypal reflection“ | **ne v tomhle znění** | slovo z pokynu model vysloví (`RUNAR_DESIGN.md` „Slova“ bod 3); tón má přijít ze vstupu (portrét runy), ne z nálepky |
+| „doporučené odpovědi“ na otázky 64 a opravu Kompasu | Gemini, ne owner | — |
+
+**Co znamená encyklopedie pro Kompas:** portrét Tiwazu (owner *„R zni dobre“*, H141) je to, čemu owner říká archetyp: runa jako postava s jedním
+obrazem (šíp), napětím, cenou, druhou stranou a klidem. Návrh encyklopedie (oddíl 7) dává výkladům jen „vazby runa–runa“; archetypový Kompas by
+bral **portrét středové runy** a **síly** ostatních čtyř. Doplní se do návrhu encyklopedie, až owner odpoví na otázku 75.
+
+**Návrh labu:** Kompas = portrét středové runy (jedna postava) a čtyři runy jako to, co ji živí, co ji drží, co ji brzdí a kam se kloní. Místa
+zůstanou v kódu (rozsvícení, slot), v textu se nejmenují; bez minulosti a bez předpovědi. Nahrazuje opravu „za“ a „před“ z oddílu 18.
+**Zkouška (otázka 76), bez API:** Tiwaz uprostřed, kolem tytéž čtyři runy jako v 1b (Berkana, Algiz, Eihwaz, Nauthiz); A = dnešní Kompas
+(produkční zadání), B = archetyp; dva texty každá od podagentů; slepý čtenář dostane otázku „čte se to jako jedno čtení, nebo jako pět run?“; pak owner.
+**Hranice:** portrét má zatím jen Tiwaz (a ten je v pracovní angličtině); do appky by archetypový Kompas šel až s portréty všech 25 run z encyklopedie.

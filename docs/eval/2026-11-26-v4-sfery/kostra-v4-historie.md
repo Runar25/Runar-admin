@@ -329,6 +329,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      stránkám 3–6: drží napětí · smí zůstat věty, které nejsou z ownerova popisu · kde má stát most k člověku): *„1. neni to ono. gemini to
      popisuje.. 2. ano muzou zustat.my tvorime a tvorime i nove. 3. jen na konci.“* · k hodnocení Gemini: *„prvne overit az pak popripade
      zapracovat.“*
+144. **Výklady: Kompas zní jako výklad každé runy zvlášť, slovníkově, bez archetypu; stavět se bude podle encyklopedie run** (2026-12-14
+     večer, po zkoušce 1b, místo odpovědi na otázky o Mostu a opravě Kompasu): *„i ted naposledy definovali, ze ma kompas vypadat? prijde mi
+     to jako vyklad kazde runy zvlast! prijde mi ze to na sebe nejak hezky nenavazuje a je to slovnikovy vyklad bez archetypu.“* ·
+     *„kazdopadne ted vytvarime encyklopedii run podle ktere se ted bude stavet. podivej se na to. zatim to stavime pro jednu runu.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

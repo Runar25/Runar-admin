@@ -1598,6 +1598,19 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H144": {
+   "typ": "hodnocení",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-14); odpovídal místo na mé dvě otázky (Most, oprava Kompasu); „i ted naposledy definovali…?“ je otázka — odpověď: D 2026-12-07 (3); odkaz na Gemini (owner mu psal „udelej to jako archetyp“) je text Gemini, uložený v labu výkladů konzultace/2026-12-14-gemini-kompas-archetyp.md",
+   "otazka": "verdikt nad Kompasem v5.48 a zkouškami 1 a 1b; „archetyp“ je směr, ne zadání tvaru — tvar čeká na zkoušku a ownera (otázky 75, 76)",
+   "puvod": {
+    "otisk": "dc2e13929d17",
+    "kde": [
+     "2026-12-14 21:21 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
