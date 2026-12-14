@@ -6,7 +6,7 @@ Co dnes výklady mají, vlastní kód a definice v `RUNAR_SPREADY.md` (blok `mys
 od 2026-12-06 (6); záznam 2026-12-03 (2) je tím změněný. Co platí, stojí v kartě výkladů kostry V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`); lab je pořadí zkoušek (oddíl 0) a historie.
 
 **Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
-**Stav (nejnovější je oddíl 8 — Kompas EN podle významu, v5.48 na zkoušku):** owner 2026-12-06 vybral: ✦ bez obrazu, význam sdělení (ne V1–V3 doslova) a oprava závěru Yggdrasilu → v5.44 (DECISIONS 2026-12-06 (6)); dynamika D1, D3, D4 po jedné, D2 (úhel) ne.
+**Stav (2026-12-14):** Kompas stojí (owner *„nechto uz byt“*); shrnutí, co ze zkoušek platí, je oddíl 22. Co platí u výkladů, vlastní karta výkladů. Oddíly 1–21 jsou historie; neplatné mají ⛔.
 
 ## 0. Co platí teď u výkladů — NE TADY
 
@@ -711,7 +711,7 @@ psali dva podagenti (**ne produkční model**, bez API), četl jeden slepý čte
 **Co z toho plyne (návrh labu):** Most zatím odložit, dokud čtení nemá vstup „kdo jsou dvě strany“ (H133). Dál Kompas a Rozcestí. Před
 zkouškou Zrcadla ještě vyřešit u Kompasu tvrzení o životě v „za“ a předpověď v „před“ a závěr bez slova, které se ozve.
 
-## 19. Owner: Kompas zní jako výklad každé runy zvlášť; Gemini navrhuje archetyp; encyklopedie run (2026-12-14) — čeká na ownera
+## 19. ⛔ Owner: Kompas zní jako výklad každé runy zvlášť; Gemini navrhuje archetyp; encyklopedie run (2026-12-14) — neplatné, shrnutí oddíl 22
 ⚠️ **Opraveno týž večer:** první verze oddílu četla portrét Tiwazu jako obsah (postava, šíp, Týr) a navrhla Kompas stavět na portrétu
 středové runy. Owner v rozhovoru s Gemini napsal *„jde mi o styl ne o tom co je presne napsane pod tiwaz“*; Tiwaz je **ukázka stylu**.
 Záznam selhání `docs/audit/selhani/2026-12-14-220500-19d97179.json`. Níž opravená verze.
@@ -742,7 +742,7 @@ kam se kloní; místa a definice se v textu nejmenují; bez minulosti podané ja
 **Zkouška (otázka 76), bez API:** tytéž runy jako v 1b; A = dnešní Kompas (produkční zadání), B = nové zadání; dva texty každá od podagentů;
 slepý čtenář dostane otázku „čte se to jako jedno čtení, nebo jako pět run?“; pak owner čte vedle sebe.
 
-## 20. Kompas jako jedno čtení — nová ukázka vedle dnešního (2026-12-14) — čeká na ownera
+## 20. ⛔ Kompas jako jedno čtení — nová ukázka vedle dnešního (2026-12-14) — owner zamítl, shrnutí oddíl 22
 **Zadání ownera:** *„problem je v tom, ze jsi neprisel s nicim co bych povazoval za dobre. doted jsi bral nejake stare informace.“*
 **Co po mně chce:** Kompas napsaný jako jedno čtení ve stylu portrétu Tiwazu (styl, ne obsah), na týchž pěti runách vedle dnešního.
 Runy jako ve zkoušce 1b, los X: střed Ehwaz · za Berkana · nad Algiz · pod Eihwaz · před Nauthiz. Zdroj: ownerovy popisy těch pěti run
@@ -780,7 +780,7 @@ Runy jako ve zkoušce 1b, los X: střed Ehwaz · za Berkana · nad Algiz · pod 
 o čtenáři nic netvrdí, neradí; konec je myšlenka celku, ne „X costs Y“.
 **Hranice:** ruční texty, jeden autor; jestli je tak napíše model z appky, ukáže až nové zadání (napřed podagenti, pak owner); IS zatím ne.
 
-## 21. Kompas: jedna věc od začátku do konce — postup psaní a dvě pětice (2026-12-14) — čeká na ownera
+## 21. ⛔ Kompas: jedna věc od začátku do konce — postup psaní a dvě pětice (2026-12-14) — owner zamítl, shrnutí oddíl 22
 **Ownerova slova:** *„tobe to prijde dobre? takze jsme porad u toho ze nevis co mas psat. jen naslepo zkousis. takze uplne jinak.“* · v rozhovoru
 s Gemini: *„It grows from something small. to se objevilo odnikud … cekam ze zbytek bude podobne spatny pokud nejakj nahodou to k sobe nepasuje?“*
 · Gemini *„je to smer … spis ti ukazuje jak mas mluvit“* ([konzultace](konzultace/2026-12-14-gemini-kompas-jeden-princip.md)).
@@ -827,3 +827,20 @@ gives that feeling space … Uruz crowds it … If nothing changes, this leans t
 **Kontrola bodu 5 (jména pryč):** obě pětice se čtou jako jeden text; podmět všech odstavců je táž věc (tempo dvou · vědění před slovy).
 **Hranice:** dva ruční texty jednoho autora; jestli postup unese i těžké kombinace (např. Hagalaz uprostřed, dvě těžké runy), zatím nevím;
 model z appky podle něj ještě nepsal; IS zatím ne.
+
+## 22. Kompas — shrnutí oddílů 17–21 a co platí dál (2026-12-14)
+**Proč stojí:** owner 2026-12-14 *„porad spatny. kazda veta popisuje vyznam runy bez toho aby zapadalo a tvorila pribeh. nechto uz byt“*.
+Všechny ukázky (17, 18, 20, 21) i Kompas v appce (v5.48) mají tutéž kostru: **místo = runa = věta jejího významu** (`KRIZ_VYZNAM`,
+D 2026-12-07 (3)). Zkoušky měnily jen obal — širší zdroj (18), obrazy (20), „jedna věc“ (21) — a kostru ne. Záznamy selhání
+`docs/audit/selhani/2026-12-14-220500-19d97179.json` (Tiwaz čten jako obsah místo stylu) a `…-223500-…` (kostra se neměnila, encyklopedie nepřečtená).
+
+**Co owner ze všeho vybral (H148):** *„to jak s polu runy reaguji. mi prijde jako hodne zajimave. neco co do sreadu vnasi neco navic.“*
+Jak výklady z encyklopedie run budou vypadat, není jasné; heslo Tiwazu je **předloha, jak se runa popisuje**, ne obsah výkladu (*„nebude to tyr a vlk“*).
+
+**Co ze zkoušek platí dál (nezávisle na kostře):**
+1. Most bez toho, čí jsou dvě strany, mate (18; otázka 64).
+2. Místa „za“ a „před“ čte člověk jako tvrzení o svém životě a předpověď (18) — platí pro každý tvar, který místa časově pojmenuje.
+3. Slovo ze zadání se vrátí ve všech textech („what it costs“ → „X costs Y“, 18; `RUNAR_DESIGN.md` „Slova“ bod 3).
+4. Appka rozsvítí část textu u runy i bez jména runy v textu (model vrací text po runách, `_parseSegments`; 19).
+
+**Co neplatí:** ukázky A, B (20) a postup „jedna věc“ (21) — owner zamítl; návrh stavět Kompas na portrétu středové runy (19) — stažen.

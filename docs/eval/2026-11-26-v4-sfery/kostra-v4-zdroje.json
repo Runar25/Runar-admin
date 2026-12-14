@@ -1649,6 +1649,19 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H148": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-14, shoda 1.0); odpovídá na mou otázku, jestli má Kompas počkat na hesla encyklopedie a psát se z nich („runy jako postavy, které se v kříži potkávají“) — owner vybral z toho to, že runy na sebe reagují; jak budou výklady z encyklopedie vypadat, výslovně nechává otevřené",
+   "otazka": "„nebude to tyr a vlk“ = obsah hesla Tiwazu (mýtus) do výkladu nejde; heslo je předloha, jak se runa popisuje",
+   "puvod": {
+    "otisk": "d00bcd952031",
+    "kde": [
+     "2026-12-14 22:35 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

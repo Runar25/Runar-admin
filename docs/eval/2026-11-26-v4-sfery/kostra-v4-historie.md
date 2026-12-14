@@ -343,6 +343,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      to neni dulezite. ma to byt porad stejna runa. to co je v basni muze runu popisovat v jinem uhlu ale kdy to zacnme rikat neco
      o ruznych basni je to jen wikipedia.“*
 
+148. **Výklady: runy, které na sebe reagují, přinášejí do výkladu něco navíc; Tiwaz je předloha popisu runy, ne obsah výkladu** (2026-12-14
+     večer, po zastavení Kompasu a otázce, jestli má počkat na hesla encyklopedie): *„ok. udelej si poradek. tec to byl velky chaos! to jak s polu
+     runy reaguji. mi prijde jako hodne zajimave. neco co do sreadu vnasi neco navic. to jak budou presne vypada sready z encyklopedie neni jasne.
+     nebude to tyr a vlk. to slozi jako predloha toho co popisuje runu tiwaz.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
