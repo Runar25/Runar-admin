@@ -36,5 +36,5 @@ aktivní až v Asku); při přestavbě 2026-12-03 vypadl a od té doby žila ži
 
 ## Podklady
 [lab encyklopedie run](../../2026-12-14-encyklopedie-run/README.md) (oddíly 6, 12.4, 13.5, 13.6) · [runové básně IS](../../2026-12-14-encyklopedie-run/runove-basne-is.md) ·
-[rozhovory s Gemini](../konzultace/zdroj-gemini-encyklopedie-2026-12-14.md) (šestitýdenní cesta, kterou owner nechtěl) ·
+[rozhovory s Gemini](../konzultace/zdroj-gemini-encyklopedie-2026-12-14.md) (šestitýdenní cesta od Gemini, výchozí návrh; owner k ní chtěl tři jiné varianty) ·
 [Ask a životní runa ve v2](../../2026-10-06-ask-zivotni-runa/README.md) (seznam klíčů navíc nic nepřidal)
