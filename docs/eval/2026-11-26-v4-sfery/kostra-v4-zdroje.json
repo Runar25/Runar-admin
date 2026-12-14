@@ -1557,6 +1557,21 @@
      "nejistota"
     ]
    }
+  },
+  "H141": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-14); bod 1 odpovídá na otázku „G, R, nebo R s něčím z G“, bod 2 na otázku, jestli platí zákaz z 2026-09-27",
+   "otazka": "„R zni dobre“ a „az udelas schaleny priklad tak zapisujeme“ jsou řečené bez výhrady; otázka o pokračování je zadání, co má další návrh ukázat, ne pravidlo; „asi zustane zakaz“ je s výhradou — v kartě proto jen jako směr, zákaz v produkci beze změny platí",
+   "puvod": {
+    "otisk": "b4dc8f1ad4b8",
+    "kde": [
+     "2026-12-14 20:24 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

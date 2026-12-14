@@ -13,7 +13,8 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 5 Co musí další návrh splnit | 🔶 moje zkouška; owner: bez schváleného návrhu je všechno jen možná (H140) |
 | 6 Otevřené | ❓ |
 | 7 Druhé kolo Gemini: ztotožnění a „jazyk archetypu“ | 🔶 owner: *„gemini to celkem trefil“*; můj rozbor owner neviděl |
-| 8 Ukázka: portrét Tiwazu ve dvou podobách | 🔶 pracovní angličtina, neověřená; islandsky zatím není |
+| 8 Ukázka: portrét Tiwazu ve dvou podobách | ✅ owner: *„R zni dobre“* (H141); pracovní angličtina, islandsky až po oddílu 9 |
+| 9 Objevování životní runy: pokračování po portrétu | 🔶 návrh stránek a druhý text; owner neviděl |
 
 ## 1. Zadání ownera (doslova)
 1. Ke Gemini (rozhovor „Sféry runového výkladu“, 2026-12-14): *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco
@@ -183,3 +184,53 @@ Obsah je celý z ownerova popisu Tiwazu (`RUNAR_POPISY_RUN.md`, znění A a B); 
 **Rozdíl:** G popisuje druh člověka (*„where others wait“*) a čtenář je do něj zařazen. R popisuje runu; mýtus je v něm jako obsah, druhá
 strana (*boj jen pro výhru*) i klid jsou z ownerova popisu. R je delší a pomalejší; jestli se v něm člověk pozná tak silně jako v G, je
 otevřené.
+
+## 9. Objevování životní runy: pokračování po portrétu
+Owner 2026-12-14 (H141): *„R zni dobre. moje otazka je. bude zivotni runa jako objevovani zivotni runy. muze byt to tomhle textu pokracovani?
+tak aby clovek nahled na vsechny stranky zivotni runy? jinak vsechno by melo byt z encyklopedie takze az udelas schaleny priklad tak
+zapisujeme. at mame proformu a vime jak ma vypadat vsech od zivotni runy az po lucernu.“* · *„asi zustane zakaz. me se libi povaha jako
+archetyp. nebo se to s necim bije?“*
+
+### 9.1 Bije se „povaha jako archetyp“ s něčím?
+Ne, pokud je to **povaha runy**. Zákaz z 2026-09-27 i jádro 4J2 zakazují říkat člověku, jaký je; o tom, jaká je runa a co dělá, mluvit
+smí. Kánon s tím jazykem počítá (`RUNAR_DESIGN.md`, „Rúnarův rejstřík“: *rituál + náhodný nový úhel + archetypální jazyk*). Bije se jen
+podoba, kde archetyp znamená **druh člověka** („tenhle typ“, „lidé s touto runou“, „kde jiní…“). Slovo „archetyp“ je naše pracovní jméno
+části encyklopedie; do textu pro uživatele nepatří (4J9).
+
+### 9.2 Jak by objevování vypadalo
+Portrét (R) je **celek ve zkratce**: každá jeho věta je dveře. Pokračování otevírá vždy jedny a řekne o té stránce runy víc, než se do
+portrétu vešlo. Stránky proto nevymýšlím podle šablony; jsou to ty, které runa v popisu a v encyklopedii opravdu má. U Tiwazu (z ownerova
+popisu, znění A a B):
+
+| # | stránka | která věta portrétu ji otevírá | z čeho je | stav |
+|---|---|---|---|---|
+| 1 | **portrét** | — | popis celý, ve zkratce | ✅ R |
+| 2 | **cena** (Týr a vlk) | *„…when the chain held, he lost it“* | popis: Fenrir, pojistka, ruka | 🔶 text níž |
+| 3 | **postoj** (nejde stát na všech stranách) | *„…no longer possible to stand on every side at once“* | popis: zaujmout postoj, jedna věc má větší váhu | možná |
+| 4 | **natažený šíp** (síla, která ještě nejedná) | *„An arrow can stay drawn a long time…“* | popis: drží směr, udržuje napětí, čeká | možná |
+| 5 | **druhá strana** (boj jen pro výhru) | *„…fighting only to win“* | popis: vítězství samo neříká, že cesta měla smysl | možná |
+| 6 | **klid** (ví, proč pokračuje) | *„There is a calm in Tiwaz…“* | popis, znění A | možná |
+| 7 | **znak, jméno a staré texty** | *„Tiwaz is an arrow“* | encyklopedie Kořeny — zatím prázdné, fakta neověřená | možná (H140: jak bude vypadat historie, nevíme) |
+| 8 | **mezi runami a v roce** | — | Sowilo před, Berkana po; období 27. 2. – 13. 3. (`LIFE_RUNE_STARTS`) | možná |
+
+Tím se liší od šesti týdnů Gemini i od Sestupu do runy: žádná stránka není sféra ani text ze single čtení, kroky nemají společnou
+šablonu a jejich počet určuje runa, ne tabulka. Pořadí a tempo (krok za návrat) jsou otevřené.
+**Hranice:** popis dává látku na stránky 2–6 jen na krátký text (dvě až pět vět na stránku). Delší stránky potřebují nový obsah
+v encyklopedii a ten se musí napřed napsat a schválit.
+
+### 9.3 Druhý text: stránka „cena“ (pracovní angličtina, neověřená korpusem)
+Obsah z ownerova popisu, znění B; přidáno není nic. Runa je těžká: bez útěchy, cena se nezjemňuje (4J5).
+> The gods needed the wolf bound. Fenrir did not trust their promises; he wanted a pledge. Týr put his hand in the wolf's mouth.
+>
+> The chain held. The hand was gone.
+>
+> This is the part of Tiwaz that is easy to pass over: the price was known beforehand. Tiwaz is not the courage of someone who hopes to
+> get away with it. It is a direction chosen with the cost in plain sight.
+>
+> That is why Tiwaz is not a comfortable rune. It does not ask what can be won. It asks what is worth the hand.
+
+### 9.4 Encyklopedie se plní ze schválených textů (pro forma)
+Postup podle ownera: napřed schválený příklad, potom zápis. Co schválený text použil, dostane v hesle runy místo a značku (odkud je,
+kam smí); šablona hesla tak vzniká z toho, co se osvědčilo, ne napřed. Po životní runě stejným způsobem runa dne, čtení, ✦, Zrcadlo a
+Lucerna 1 a 2 téže runy — vznikne jeden úplný vzor od životní runy po Lucernu. Zápis portrétu R do hesla Tiwazu čeká na oddíl 9 a IS.
+

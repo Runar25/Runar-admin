@@ -18,7 +18,10 @@ aktivní až v Asku); při přestavbě 2026-12-03 vypadl a od té doby žila ži
 | o člověku | musí říct něco zajímavého o člověku (H138) a přitom o něm nic netvrdit (4J2). Lab navrhuje: jeho čas v roce, jeho sousedé v řadě run, jeho vlastní volby na cestě | 🔶 lab 13.5; owner první verzi odmítl |
 | osoba | runa je runa jeho období roku, ne „ty jsi Hagalaz“ (4J2) | 🔶 lab 12.4 |
 | stav návrhů | dokud owner neschválí návrh, je všechno jen možná, i historie; co nesedí, se má upravit nebo vyřešit tak, aby to bylo zajímavé (H140) | ✅ pokyn |
-| ztotožnění | člověk se s ní má ztotožnit jako se znamením v astrologii; ownerovi se líbí „jazyk archetypu“ od Gemini. Naráží na zákaz z 2026-09-27 (text o runě, ne o povaze člověka — D 2026-09-27 (7)); lab navrhuje portrét runy jako postavy, ne typ člověka | 🔶 pracovní list oddíly 7 a 8; čeká na ownera |
+| portrét runy | začíná portrétem, který popisuje runu samu jako postavu (jak jedná, čeho se vzdává, kam zajde), ne druh člověka; ukázka Tiwaz podle ownera zní dobře. Zákaz z 2026-09-27 (text o runě, ne o povaze člověka — D 2026-09-27 (7)) zatím zůstává; povaha runy jako archetyp se ownerovi líbí (H141) | ✅ směr |
+| objevování | má to být objevování životní runy: portrét má pokračování, aby člověk nahlédl na všechny její stránky (H141) | ✅ směr; návrh stránek 🔶 pracovní list oddíl 9 |
+| z encyklopedie | všechno je z encyklopedie; do hesla runy se zapisuje až schválený příklad, aby vznikl vzor od životní runy po Lucernu (H141) | ✅ směr |
+| ztotožnění | člověk se s ní má ztotožnit jako se znamením v astrologii (owner ke Gemini 2026-12-14); jestli k tomu portrét runy stačí, se ukáže na textech | 🔶 pracovní list oddíl 7 |
 | jazyk | texty v EN i IS jako všechno ostatní, IS psaná islandsky (4J7) | ✅ jádro |
 
 ## Hluchá místa a otevřené

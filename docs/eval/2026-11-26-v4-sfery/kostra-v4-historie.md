@@ -315,6 +315,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 140. **Životní runa: bez schváleného návrhu je všechno jen možná** (2026-12-14 večer, k bodům 7 a 8 rozboru návrhu Gemini — historie
      v životní runě a „není o člověku“; s odkazem na druhé kolo s Gemini): *„ja nevim jak to bude s historii vypadat. pokud nemam navrh
      ktery schvalim vsechno je jen mozna.“* · *„nektere veci nesedi a je potreba upravit nebo najit reseni jak to udelat zajimave!“*
+141. **Životní runa: portrét runy zní dobře; objevování životní runy; encyklopedie se plní ze schváleného příkladu** (2026-12-14 večer,
+     odpověď na otázky k portrétu Tiwazu ve dvou podobách — G jako typ člověka, R jako portrét runy — a k zákazu z 2026-09-27):
+     *„R zni dobre. moje otazka je. bude zivotni runa jako objevovani zivotni runy. muze byt to tomhle textu pokracovani? tak aby clovek
+     nahled na vsechny stranky zivotni runy?“* · *„vsechno by melo byt z encyklopedie takze az udelas schaleny priklad tak zapisujeme. at mame
+     proformu a vime jak ma vypadat vsech od zivotni runy az po lucernu.“* · *„asi zustane zakaz. me se libi povaha jako archetyp.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
