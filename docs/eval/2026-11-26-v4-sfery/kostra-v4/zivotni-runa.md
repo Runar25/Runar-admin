@@ -1,0 +1,40 @@
+# Karta V4: životní runa
+
+**Stav:** V POHYBU → [lab encyklopedie run](../../2026-12-14-encyklopedie-run/README.md) (CODE-read: varianty cesty v oddílech 12.4 a 13.5 — Kámen, Rok s runou, Stopy; owner zatím nevybral).
+**Co to je:** runa půlměsíce roku, ve kterém se člověk narodil (24 půlměsíců, Blank nikdy). Spočítá se z data narození, je pevná a nemění se.
+V appce má vlastní záložku (Life Rune / Lífsrúnin) a je vstupem do stromu života.
+**Před ní:** datum narození při založení stromu · **po ní:** strom života ([kostra stromu](../../../strom/kostra-strom.md), CODE-tree); kruh V4 ji dnes nezná.
+
+Karta vznikla 2026-12-14 (owner: v kostře chyběla). Do 2026-12-03 měla stará kostra oddíl 4.8 s návrhem labu (životní runa v záhlaví čtení, v obrazu ne,
+aktivní až v Asku); při přestavbě 2026-12-03 vypadl a od té doby žila životní runa jen v labu encyklopedie.
+
+## Platí ve V4
+| co | pravidlo a proč | stav |
+|---|---|---|
+| obsah | člověk se má o své runě dozvědět co nejvíc, po dávkách; smí v tom být i historie runy, protože ho runa definuje (H137) | ✅ směr |
+| gradace | jde od vnějšího k hlubšímu, jako kruh od runy dne po Lucernu (H137) | ✅ směr |
+| jiná stavba | **nesmí být postavená stejně** jako single čtení ani jako to, co už v appce je — ne obraz a sféry znovu, ne dnešní jedno vygenerované čtení (H137) | ✅ směr |
+| délka | kratší nebo delší, hlavně zajímavá (H137) | ✅ směr |
+| o člověku | musí říct něco zajímavého o člověku (H138) a přitom o něm nic netvrdit (4J2). Lab navrhuje: jeho čas v roce, jeho sousedé v řadě run, jeho vlastní volby na cestě | 🔶 lab 13.5; owner první verzi odmítl |
+| osoba | runa je runa jeho období roku, ne „ty jsi Hagalaz“ (4J2) | 🔶 lab 12.4 |
+| jazyk | texty v EN i IS jako všechno ostatní, IS psaná islandsky (4J7) | ✅ jádro |
+
+## Hluchá místa a otevřené
+| # | otevřené | odkud |
+|---|---|---|
+| 65 | **jaká cesta:** Kámen, Rok s runou, Stopy, nebo jejich spojení — owner je napřed chtěl napsat lépe (H138) | [lab encyklopedie](../../2026-12-14-encyklopedie-run/README.md) 12.9 otázka 2, 13.5 |
+| 66 | **co s dnešním vygenerovaným čtením** životní runy: cesta ho nahradí (doporučení labu), nebo z něj vyjde | lab encyklopedie 13.5 |
+| 67 | **ví o ní kruh?** Ve v2 do čtení nezasahuje a Ask ji zná jen na dotaz (D 2026-09-25 (7)). Stará kostra navrhovala čip „životní runa“ v Asku 🔶; jestli ji zná Lucerna, nikdo nerozhodl | stará kostra 4.5 a 4.8 (git `2c1438e~1`), [v4-v2-mapa.md](../v4-v2-mapa.md) ř. 17 |
+| 68 | **těžká životní runa:** Hagalaz, Nauthiz, Isa a další těžké runy mají v kalendáři 6 z 24 půlměsíců, takže je má zhruba každý čtvrtý. Cesta nesmí působit jako nálepka ani útěcha (4J5) | lab encyklopedie oddíl 3 |
+| 69 | **rozbor jména** (samostatná volba zdarma, D 2026-09-11 (7)) — patří ve V4 k životní runě, nebo zůstane, jak je | RUNAR_DESIGN „Life Rune výklad“ |
+
+## V appce dnes
+- Výpočet z data narození (`calcLifeRune`, `v2/runar-runes.js`): runový půlměsíc s pevnými daty (D 2026-09-27 (5)). Návštěvník vidí jen výpočet.
+- Text se vygeneruje jednou a zůstane navždy stejný (`buildLifeRunePrompt`, `v2/runar-character.js`): datum a islandský měsíc, pak runa
+  (tvar, mytologie, dar, stín). Bez hlasu, zdarma, vstup do stromu (`RUNAR_PRICING.md`, `RUNAR_DESIGN.md` „Life Rune výklad“).
+- Do čtení nezasahuje; Ask ji zná jen na dotaz (`_askLifeContext`, D 2026-09-25 (7)).
+
+## Podklady
+[lab encyklopedie run](../../2026-12-14-encyklopedie-run/README.md) (oddíly 6, 12.4, 13.5, 13.6) · [runové básně IS](../../2026-12-14-encyklopedie-run/runove-basne-is.md) ·
+[rozhovory s Gemini](../konzultace/zdroj-gemini-encyklopedie-2026-12-14.md) (šestitýdenní cesta, kterou owner nechtěl) ·
+[Ask a životní runa ve v2](../../2026-10-06-ask-zivotni-runa/README.md) (seznam klíčů navíc nic nepřidal)

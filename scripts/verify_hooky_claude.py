@@ -187,6 +187,9 @@ def over(d):
         # 2026-12-08, kniha selhání 2026-12-08-210043: doslova ownerova otázka, na kterou hook mlčel
         r = kos('mame vymyselno jak bude vypadat denni runa pro V4?', 'CODE-tune')
         ok('kostra V4: jiná lane ji dostane, když owner jmenuje V4', 'kostra-v4/runa-dne.md' in r, r[:200])
+        # 2026-12-14: životní runa v kostře chyběla (vypadla 2026-12-03) — owner: „v kostře nám chybí životní runa!“
+        r = kos('v kostre nam chybi zivotni runa')
+        ok('kostra V4: zpráva o životní runě ukáže její kartu', 'kostra-v4/zivotni-runa.md' in r and 'neexistuje' not in r, r[:200])
         # 2026-12-13: výklady chyběly — owner o nich mluvil s CODE-read dva dny a kostra se nepřipomněla (kostra-stavba-navrh.md oddíl 1)
         r = kos('kompas a druhy vykladu podle toho s cim clovek prichazi')
         ok('kostra V4: zpráva o výkladech ukáže kartu výkladů a její stav', 'kostra-v4/vyklady.md' in r and 'V POHYBU' in r, r[:200])

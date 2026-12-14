@@ -13,7 +13,7 @@ místa; (3) laby a podklady jsou **pracovní a neplatné**, dokud jejich výsled
 | pracuju na pojmu, který má kartu | kartě nastavím **Stav: V POHYBU → odkaz na lab**; po skončení zpět na STABILNÍ nebo ODLOŽENO |
 | nový nápad nebo pojem bez karty | jeden řádek do oddílu **Na stole** níž (co a v kterém labu); kartu založ, až pojem přežije |
 | ownerova slova o V4 | doslova do historie (`citace_ownera.py --ukaz`, pak `--zapis`), vlastními slovy do karty; **karta smí být STABILNÍ, jen když její platné řádky stojí na ownerově rozhodnutí nebo směru v historii** |
-| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **62**); co nepatří k žádné kartě, do „Otevřené napříč“ |
+| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **74**); co nepatří k žádné kartě, do „Otevřené napříč“ |
 | rozbor, varianty, ukázky, měření | lab nebo podklad (řádek v Mapě níž); ownera cituj s číslem H, je-li v historii |
 | rozhovor s Gemini a GPT | `konzultace/` a řádek v [konzultace/README.md](konzultace/README.md) |
 | rozhodnutí, které mění produkci | `RUNAR_DECISIONS.md` a odkaz z karty |
@@ -51,7 +51,23 @@ do kterého se za 14 dní commitovalo, a přitom není ani na kartě, ani na sto
 | [síly, sféry a obrazy](kostra-v4/sfery-a-obrazy.md) | obsah runy, sféry, obraz, runy v práci | STABILNÍ |
 | [emoce](kostra-v4/emoce.md) | nálada před čtením | ODLOŽENO |
 | [měření a testy](kostra-v4/mereni.md) | testy, měřítka, slepé čtení | STABILNÍ |
+| [životní runa](kostra-v4/zivotni-runa.md) | runa půlměsíce narození, cesta, která o ní člověku postupně řekne co nejvíc | V POHYBU |
 Stav v tabulce je opis z karty; platí ten v kartě (stroj hlídá, že se shodují).
+
+## Celý Rúnar
+Každá část appky a kde o ní V4 rozhoduje. Kostra do 2026-12-14 vznikala z pojmů labu, ne z appky, a životní runa v ní chyběla.
+Stroj hlídá, že tu je každá záložka appky (`atab_*` v `v2/runar-translations.js`) a že každý řádek míří na kartu, nebo nese ❓ s číslem otázky.
+| část appky | kde ve V4 |
+|---|---|
+| RUNE OF THE DAY — text runy, poznámka, deník runy dne, upozornění | [runa dne](kostra-v4/runa-dne.md) · [návrat](kostra-v4/navrat.md) |
+| RUNE READING — single, výklady, Ask, ✦ | [single](kostra-v4/single.md) · [výklady](kostra-v4/vyklady.md) · [✦](kostra-v4/myslenka.md) · [Zrcadlo](kostra-v4/zrcadlo.md) · [Lucerna](kostra-v4/lucerna.md) · [emoce](kostra-v4/emoce.md) |
+| RUNE READING — Blank, čtení pro druhého (FOR SOMEONE) | [single](kostra-v4/single.md) ❓ 70, 71 |
+| RUNE READING — hlas čtení (svíčka) | ❓ 72 |
+| LIFE RUNE — životní runa, rozbor jména | [životní runa](kostra-v4/zivotni-runa.md) (rozbor jména ❓ 69) |
+| RUNES COLLECTION — popisy run, stránka runy | [sféry a obrazy](kostra-v4/sfery-a-obrazy.md), řádek Kolekce run; encyklopedie run je Na stole |
+| TREE OF LIFE — strom, zakládací Norny | kostra stromu (CODE-tree, Mapa níž); co ze stromu ve V4 zůstane, owner nerozhodl ❓ 74 · Norny v [výkladech](kostra-v4/vyklady.md) |
+| JOURNAL — uložená čtení | [návrat](kostra-v4/navrat.md) |
+| návštěvník bez účtu | ❓ 73 |
 
 ## Jádro (platí pro všechno ve V4)
 | id | zásada |
@@ -91,6 +107,9 @@ a proč: git historie kostry do 2026-12-13 (oddíl 8).
 |---|---|---|
 | 4, 5 | třídění podkladů V4 do `docs/v4/` a šablona pro vstupy zvenku (částečně vyřešilo rozdělení na karty 2026-12-13) | konzultace/sfery-2026-11-27-rozbor.md |
 | 42 | **audit zákazů** (Runar-read): owner rozhodl T2, T3, T5, T9 (jádro 4J2, 4J3, 4J5, 4J11) a T4 jako směr (4J8); zbývá: 4J4, 4J9 a 4M stojí na Gemini, neměřeno; T11 — projít všechny slovní zákazy, jestli vadu neřeší vstup | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
+| 72 | **hlas:** ve v2 Rúnar čtení čte nahlas (ElevenLabs, svíčka); ✦ do hlasu nejde, životní runa je bez hlasu. Které části kruhu V4 se čtou nahlas (čtení, Zrcadlo, Lucerna, runa dne) a co to udělá s cenou (délka = znaky = cena hlasu, CLAUDE.md „Čtení“) | `RUNAR_PRICING.md`, `v2/runar-svicka.js` |
+| 73 | **návštěvník bez účtu:** ve v2 vidí Kolekci a výpočet životní runy, čtení po tahu zastaví výzva k registraci; co z kruhu V4 uvidí (runa dne?), nikdo neřekl | CLAUDE.md „Gating“, karta [✦](kostra-v4/myslenka.md) |
+| 74 | **strom života:** dnes roste z oblasti, času a hledání, které V4 nemá; owner čeká, že se celý změní (jen odhad, H31). Kostra stromu (CODE-tree) má kandidáty, čím ho krmit | `docs/strom/kostra-strom.md` |
 
 ## Mapa — kde co je (jediné místo)
 Platí, co říkají rozcestník a karty. Mapa říká, **kde leží podrobnosti a podklady**, aby šly najít a použít, až budou potřeba (H83). Nový dokument labu bez řádku

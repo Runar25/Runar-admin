@@ -1504,6 +1504,32 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H137": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-14 18:09, bod 4); otázka „máš lepší nápad“ necitovaná — citace je jen zadání, jaká má být; jádro 4J2 hlídá, že runa o člověku nic netvrdí",
+   "puvod": {
+    "otisk": "2dc71d60b9b7",
+    "kde": [
+     "2026-12-14 18:09 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H138": {
+   "typ": "hodnocení",
+   "overeno": "k první verzi tří variant labu encyklopedie (oddíl 12.4), zpráva 2026-12-14 18:33 bod 4; měřítko pro další návrh, ne pravidlo",
+   "puvod": {
+    "otisk": "e2ef736494c6",
+    "kde": [
+     "2026-12-14 18:33 session 1eb06694"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

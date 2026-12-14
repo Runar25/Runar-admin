@@ -303,6 +303,12 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 134. **Zrcadlo výkladu: zkusí se obě verze** (2026-12-13, na otázku, zda proti generovanému Zrcadlu postavit i Zrcadlo středové runy z knihovny): *„ano. zkusime obe verze.“*
 135. **Jména druhů výkladu a míst anglicky a islandsky od začátku** (2026-12-13, k bodu labu o jménech druhů): *„tohla ma byt podle EN od zacatku ne podle cestiny“*.
 136. **Lucerna 2 smí oslovit čtenáře „you“** (2026-12-13, na otázku labu „Smí Lucerna 2 oslovit čtenáře „you“?“ k anglickému znění *What can you hear right now?*): *„ano you muze“*.
+137. **Životní runa: dávkovat, co znamená, gradovat jako kruh, ale postavená jinak** (2026-12-14 18:09, k šestitýdenní cestě od Gemini v labu
+     encyklopedie; owner chtěl tři jiné varianty): *„maji rekl bych uzivateli davkovat to co znamena jeho zivotni runa a mel by se o ni dozvedet
+     maximum. to klidne muze byt i historie runy, jelikoz je to neco co ho definuje. muze byt kratsi delsi, ale zajimava, ma gradovat stejne jako
+     cele single steni od denni runy az to lucernu. nema byt udelana stejne!!! pozor na to. nechci to stejne co uz mame.“*
+138. **Životní runa musí říct něco zajímavého o člověku** (2026-12-14 18:33, k prvním třem variantám labu Kámen, Rok s runou, Stopy):
+     *„prinasi to neco zajimaveho o cloveku? o jeho zivotni rune?“* · *„napsdal jsi to tak ze me to nezaujalo. zkus to znova a mnohem lepe!“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

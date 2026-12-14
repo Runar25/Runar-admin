@@ -173,6 +173,8 @@ KOSTRA_POJMY = [
     (r'emoc|nalad|stav\w* mysl', ['emoce.md']),
     (r'vyklad|spread|kompas|\bnorn|\bkriz|podkov|yggdrasil', ['vyklady.md']),
     (r'slep\w* ctena|meritk|soudc', ['mereni.md']),
+    # 2026-12-14 (owner „v kostře nám chybí životní runa!“): karta vznikla až teď; rozbor jména je u ní jako otevřená otázka
+    (r'zivotn\w* run|life ?rune|lifsrun|rozbor\w* jmen', ['zivotni-runa.md']),
 ]
 
 

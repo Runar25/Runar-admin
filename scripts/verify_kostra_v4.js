@@ -33,6 +33,10 @@
 //     každý .md/.json labu V4 a Kenazu má odkaz v „## Mapa“ (karty v kostra-v4/ ne — ty vede tabulka Karty), každý rozhovor řádek
 //     v konzultace/README.md, lab od 2026-11-26, který mluví o V4, je v mapě a žádný odkaz mapy nemíří do prázdna. Mimo mapu: data testů
 //     (t0–t4b, test-zameny), stare/, skripty/. Rozcestník ani karty neodkazují do archivu (H86).
+//   - CELÝ RÚNAR (2026-12-14, owner „v kostře nám chybí životní runa! projdi celého Rúnara a zjisti, co ještě chybí“): kostra vznikala
+//     z pojmů labu, ne z appky — životní runa z ní vypadla při přestavbě 2026-12-03 a nikdo si toho nevšiml. Oddíl „## Celý Rúnar“ musí
+//     jmenovat každou záložku appky (`atab_*` v anglickém UI_TEXT, `v2/runar-translations.js` — nová záložka bez řádku = FAIL) a každý
+//     jeho řádek míří na kartu, nebo nese „❓ <čísla>“ otázek, které v kartě nebo v „Otevřené napříč“ opravdu jsou.
 //   - ČIDLO (--cidlo, karta session; nezastaví): lab V4, do kterého se za 14 dní commitovalo, a přitom není v řádku Stav žádné karty ani
 //     Na stole → POZOR; karta V POHYBU, jejíž cíl 14 dní stojí → POZOR „visí“. Hranice: lab s „**Stav labu:** uzavřeno“ v README se
 //     neohlásí; stroj nepozná, jestli práce skončila — stav nastavuje session.
@@ -177,6 +181,41 @@ function zkontrolujKostru(soubory, hist, rej, je) {
         if (pk.length && (nast.length ? !nast.some((p) => cit.includes(p)) : !/\bD\b/.test(radek))) v.push(kde + '  ' + h + ' je přebité (' + pk.join(', ') + ') — cituj to, co platí teď');
       }
     });
+  }
+  return v;
+}
+
+// ---------- celý Rúnar: každá záložka appky má v kostře místo ----------
+const PREKLADY = 'v2/runar-translations.js';
+// záložky appky z kódu: první výskyt klíče atab_* = anglický blok UI_TEXT; null = soubor nejde přečíst (§19.2 — žádné tiché zelené)
+function zalozkyZKodu(text) {
+  if (text == null) return null;
+  const z = {};
+  for (const m of text.matchAll(/^\s*atab_(\w+):\s*'([^']+)'/gm)) if (!(m[1] in z)) z[m[1]] = m[2];
+  return z;
+}
+function zkontrolujCelyRunar(soubory, zalozky) {
+  const v = [], roz = soubory[K] || '', o = oddil(roz, 'Celý Rúnar');
+  if (o == null) return [K + ': chybí oddíl „## Celý Rúnar“ — každá část appky a kde o ní V4 rozhoduje (owner 2026-12-14: v kostře chyběla životní runa)'];
+  if (zalozky == null) return [PREKLADY + ': nejde přečíst — nelze ověřit, že kostra zná každou záložku appky'];
+  if (!Object.keys(zalozky).length) return [PREKLADY + ': žádný klíč atab_* — nelze ověřit, že kostra zná každou záložku appky (změnil se tvar UI_TEXT?)'];
+  const radky = o.split('\n').filter((r) => /^\|/.test(r) && !/^\|\s*-/.test(r) && !/^\|\s*část appky\s*\|/.test(r));
+  for (const [k, lbl] of Object.entries(zalozky))
+    if (!radky.some((r) => r.startsWith('| ' + lbl))) {
+      v.push(K + ': záložka appky „' + lbl + '“ (atab_' + k + ') nemá v „## Celý Rúnar“ řádek — napiš, kde o ní V4 rozhoduje (karta, nebo ❓ s číslem otázky)');
+      // i na zdroji: pre-commit zastaví commit souboru, jehož cesta stojí na začátku řádku FAIL — nová záložka neprojde bez řádku v kostře
+      v.push(PREKLADY + ': záložka atab_' + k + ' („' + lbl + '“) chybí v kostře V4 (' + K + ', oddíl „Celý Rúnar“)');
+    }
+  // otevřené otázky: řádky tabulek v „Hluchá místa a otevřené“ karet a v „Otevřené napříč“ rozcestníku
+  const otevrene = [oddil(roz, 'Otevřené napříč') || ''];
+  for (const c of Object.keys(soubory)) if (c !== K) otevrene.push(oddil(soubory[c], 'Hluchá místa a otevřené') || '');
+  const cisla = new Set();
+  for (const t of otevrene) for (const r of t.split('\n')) { const m = r.match(/^\|([^|]+)\|/); if (m) for (const c of m[1].match(/\d+/g) || []) cisla.add(c); }
+  for (const r of radky) {
+    const kde = K + '  „' + r.slice(0, 50) + '…“';
+    const q = r.match(/❓\s*([\d,\s]+)/);
+    if (!/\]\(kostra-v4\/[^)]+\.md\)/.test(r) && !q) v.push(kde + '  řádek Celého Rúnara bez karty i bez ❓ otázky — kde o té části V4 rozhoduje?');
+    if (q) for (const c of q[1].match(/\d+/g) || []) if (!cisla.has(c)) v.push(kde + '  ❓ ' + c + ' není v žádné kartě („Hluchá místa a otevřené“) ani v „Otevřené napříč“');
   }
   return v;
 }
@@ -379,6 +418,22 @@ function test() {
     n++; if (!cidlo({ [K]: roz }, sv, pos(ted - 86400), ted).length) sel.push('čidlo: lab v pohybu bez karty');
     n++; if (!cidlo(sx, sv, pos(ted - 30 * 86400), ted).some((x) => /nehýbe/.test(x))) sel.push('čidlo: karta V POHYBU nad mrtvým labem');
     if (cidlo({ [K]: roz }, { laby: [{ readme: sv.laby[0].readme, v4: true, uzavreno: true }] }, pos(ted - 86400), ted).length) sel.push('čidlo: uzavřený lab ohlášený'); }
+  { // celý Rúnar
+    const zal = { reading: 'RUNE READING', liferune: 'LIFE RUNE' };
+    const cr0 = '## Celý Rúnar\n| část appky | kde ve V4 |\n|---|---|\n| RUNE READING — single | [a](kostra-v4/a' + X + ') |\n| LIFE RUNE — runa | ❓ 1 |\n';
+    const C = (zm) => { const s = S((x) => { x[K] = x[K].replace('## Na stole', cr0 + '## Na stole'); }); if (zm) zm(s); return s; };
+    if (zkontrolujCelyRunar(C(), zal).length) sel.push('správný Celý Rúnar neprošel: ' + zkontrolujCelyRunar(C(), zal).join(' · '));
+    const u = (jm, s, z) => { n++; if (!zkontrolujCelyRunar(s, z === undefined ? zal : z).length) sel.push(jm); };
+    u('záložka appky bez řádku v Celém Rúnaru (tak chyběla životní runa)', C((s) => { s[K] = s[K].replace('| LIFE RUNE — runa | ❓ 1 |\n', ''); }));
+    u('nová záložka v kódu, kostra ji nezná', C(), Object.assign({ tree: 'TREE OF LIFE' }, zal));
+    u('řádek bez karty i bez otázky', C((s) => { s[K] = s[K].replace('| ❓ 1 |', '| zatím nic |'); }));
+    u('❓ s číslem, které nikde není', C((s) => { s[K] = s[K].replace('| ❓ 1 |', '| ❓ 99 |'); }));
+    u('chybí oddíl Celý Rúnar', S());
+    u('překlady nejdou přečíst', C(), null);
+    u('v překladech žádná záložka', C(), {});
+    n++; const zk = zalozkyZKodu("  atab_tree: 'TREE OF LIFE',\n  atab_tree: 'TRÉ LÍFSINS',\n");
+    if (!zk || zk.tree !== 'TREE OF LIFE') sel.push('záložky z kódu: první výskyt (EN) nevyhrál');
+  }
   if (sel.length) { console.log('FAIL scripts/verify_kostra_v4.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_kostra_v4 --test: ' + n + ' útoků chyceno, správná kostra prošla');
 }
@@ -421,7 +476,8 @@ else if (arg === '--kod') {
   if (!v.length) v.push(...zkontrolujHistorii(hist, rej), ...zkontrolujKostru(s, hist, rej, (p) => fs.existsSync(path.join(ROOT, p))));
   v.push(...zkontrolujKod(s, ROOT, false).v);
   if (s[K]) v.push(...zkontrolujMapu(s[K], cti(DIR + 'konzultace/README.md'), svetZDisku()));
+  if (s[K]) v.push(...zkontrolujCelyRunar(s, zalozkyZKodu(cti(PREKLADY))));
   for (const f of svetZDisku().soubory) if (/\/konzultace\/.*\.md$/.test(f)) v.push(...zkontrolujRozhovor(f, cti(f) || '', (p) => cti(p) || ''));
   if (v.length) { for (const x of v) console.log('FAIL  ' + x); process.exit(1); }
-  console.log('OK  kostra V4: rozcestník a ' + (Object.keys(s).length - 1) + ' karet — každý platný bod historie zapracovaný, pod stropy délky, platné řádky jen na ověřeném rozhodnutí nebo směru, stavy karet, bloky z kódu sedí, každý dokument v Mapě');
+  console.log('OK  kostra V4: rozcestník a ' + (Object.keys(s).length - 1) + ' karet — každý platný bod historie zapracovaný, pod stropy délky, platné řádky jen na ověřeném rozhodnutí nebo směru, stavy karet, bloky z kódu sedí, každý dokument v Mapě, každá záložka appky v Celém Rúnaru');
 }
