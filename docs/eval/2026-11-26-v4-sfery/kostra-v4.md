@@ -98,7 +98,7 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
 Co se právě řeší a ještě nemá kartu (nejvýš 10 řádků; když pojem přežije, dostane kartu, když ne, řádek zmizí).
 | co | kde | kdo |
 |---|---|---|
-| **encyklopedie run** — každá runa od A do Z jako zdroj pro čtení, statické čtení, životní runu a výklad 1:1; rozbor návrhu Gemini, tři řešení, hlídání opakování; čeká na ownera (otázky 1–4 labu) | [celý návrh](../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) · [předání](../2026-12-14-encyklopedie-run/PREDANI.md) | CODE-read předal (2026-12-14) — převezme nová session |
+| **encyklopedie run** — každá runa od A do Z jako zdroj pro čtení, statické čtení, životní runu a výklad 1:1; rozbor návrhu Gemini, tři řešení, hlídání opakování; čeká na ownera (otázky 1–4 labu) | [celý návrh](../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) · [předání](../2026-12-14-encyklopedie-run/PREDANI.md) | Rúnar V4 (CODE-read, převzato 2026-12-14) |
 
 ## Otevřené napříč
 Otevřené otázky bydlí v kartách (oddíl „Hluchá místa a otevřené“) pod svými čísly; tady jen ty, které k žádné kartě nepatří. Uzavřená čísla

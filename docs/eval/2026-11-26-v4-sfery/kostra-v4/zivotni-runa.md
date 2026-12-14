@@ -1,6 +1,6 @@
 # Karta V4: životní runa
 
-**Stav:** V POHYBU → [lab encyklopedie run](../../2026-12-14-encyklopedie-run/README.md) (CODE-read: varianty cesty v oddílech 12.4 a 13.5 — Kámen, Rok s runou, Stopy; owner zatím nevybral).
+**Stav:** V POHYBU → [lab encyklopedie run](../../2026-12-14-encyklopedie-run/README.md) (Rúnar V4: owner 2026-12-14 19:09 odmítl všechny tři varianty labu — Kámen, Rok s runou, Stopy; poslední návrh „Sestup do runy“ v [navrh-encyklopedie.md](../../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) oddíl 6 ještě neviděl).
 **Co to je:** runa půlměsíce roku, ve kterém se člověk narodil (24 půlměsíců, Blank nikdy). Spočítá se z data narození, je pevná a nemění se.
 V appce má vlastní záložku (Life Rune / Lífsrúnin) a je vstupem do stromu života.
 **Před ní:** datum narození při založení stromu · **po ní:** strom života ([kostra stromu](../../../strom/kostra-strom.md), CODE-tree); kruh V4 ji dnes nezná.
@@ -22,7 +22,7 @@ aktivní až v Asku); při přestavbě 2026-12-03 vypadl a od té doby žila ži
 ## Hluchá místa a otevřené
 | # | otevřené | odkud |
 |---|---|---|
-| 65 | **jaká cesta:** Kámen, Rok s runou, Stopy, nebo jejich spojení — owner je napřed chtěl napsat lépe (H138) | [lab encyklopedie](../../2026-12-14-encyklopedie-run/README.md) 12.9 otázka 2, 13.5 |
+| 65 | **jaká cesta:** Kámen, Rok s runou ani Stopy to nejsou — owner je chtěl napsat lépe (H138) a 2026-12-14 19:09 odmítl všechny tři (*„ani jeden tebou nabizena variatna neni pro me prijatelna“*; celá zpráva v přepisu teď nejde přečíst, proto zatím bez bodu H). Na stole je „Sestup do runy“, osm kroků, owner ho neviděl | [celý návrh](../../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) oddíl 6; starší varianty [lab encyklopedie](../../2026-12-14-encyklopedie-run/README.md) 12.4, 13.5 |
 | 66 | **co s dnešním vygenerovaným čtením** životní runy: cesta ho nahradí (doporučení labu), nebo z něj vyjde | lab encyklopedie 13.5 |
 | 67 | **ví o ní kruh?** Ve v2 do čtení nezasahuje a Ask ji zná jen na dotaz (D 2026-09-25 (7)). Stará kostra navrhovala čip „životní runa“ v Asku 🔶; jestli ji zná Lucerna, nikdo nerozhodl | stará kostra 4.5 a 4.8 (git `2c1438e~1`), [v4-v2-mapa.md](../v4-v2-mapa.md) ř. 17 |
 | 68 | **těžká životní runa:** Hagalaz, Nauthiz, Isa a další těžké runy mají v kalendáři 6 z 24 půlměsíců, takže je má zhruba každý čtvrtý. Cesta nesmí působit jako nálepka ani útěcha (4J5) | lab encyklopedie oddíl 3 |
