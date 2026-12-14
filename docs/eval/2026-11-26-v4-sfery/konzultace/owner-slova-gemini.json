@@ -1,5 +1,5 @@
 {
- "_co": "Ownerova vlastní slova ke Gemini z jeho sdílené konverzace (výměny 0–124, 2026-11-26 až 2026-12-08). owner = psal owner, vlozeno = vložil text od Claude/GPT/Gemini. Čte scripts/utils/citace_ownera.py. Odpovědi Gemini tu nejsou. Od 2026-12-10 i konverzace „Psychologie runového zrcadlení“ a „Sféry runového výkladu“ (pole kde). Od 2026-12-14 i ownerova slova o životní runě z konverzace „Výklad denní runy“ (n zr1–zr9, Rúnar V4).",
+ "_co": "Ownerova vlastní slova ke Gemini z jeho sdílené konverzace (výměny 0–124, 2026-11-26 až 2026-12-08). owner = psal owner, vlozeno = vložil text od Claude/GPT/Gemini. Čte scripts/utils/citace_ownera.py. Odpovědi Gemini tu nejsou. Od 2026-12-10 i konverzace „Psychologie runového zrcadlení“ a „Sféry runového výkladu“ (pole kde). Od 2026-12-14 i ownerova slova o životní runě z konverzace „Výklad denní runy“ (n zr1–zr10, Rúnar V4).",
  "zdroj": "https://share.gemini.google/Pum2K2L0zbxH",
  "vymeny": [
   {
@@ -996,6 +996,12 @@
    "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
    "owner": "je tohle ono?",
    "vlozeno": "stránky Tiwazu z významu runy od Rúnar V4"
+  },
+  {
+   "n": "zr10",
+   "kde": "Gemini „Výklad denní runy“ 2026-12-14 (životní runa)",
+   "owner": "jak by jsi popsal vyznam teto vety. nechci aby byla jen zapsana ma svuj vyznma v tom, ze to ze se clovek pozna ve cteni nebo zivotni rune neni spatne. jestejne jako se v nejakem prirovnani poznat nemusi. neco sedet bude a neco ne.",
+   "vlozeno": "věta ze zprávy Rúnar V4 „v životní runě se člověk má najít, nebo ne“"
   }
  ]
 }

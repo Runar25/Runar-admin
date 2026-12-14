@@ -11,7 +11,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 ## Platí ve V4
 | co | pravidlo a proč | stav |
 |---|---|---|
-| k čemu je | je to životní runa: člověk se v ní má najít, nebo ne — tak to má být (H150) | ✅ směr |
+| k čemu je | je to životní runa: člověk se v ní má najít, nebo ne — tak to má být (H150). Že se pozná, není špatně, a poznat se nemusí: něco sedět bude a něco ne (H151). Lab ověřil ve výzkumu, že to platí zčásti — lidé přijímají hlavně příznivé; proto v sadě zůstávají i nelichotivé stránky | ✅ směr; důsledky 🔶 pracovní list oddíl 16 |
 | o runě, ne o člověku | text popisuje runu samu jako postavu (jak jedná, čeho se vzdává, kam zajde), ne druh člověka. Zákaz z 2026-09-27 (text o runě, ne o povaze člověka — D 2026-09-27 (7)) zatím zůstává; povaha runy jako archetyp se ownerovi líbí (H141; jádro 4J2) | ✅ směr |
 | objevování | je to objevování životní runy: začíná portrétem a ten má pokračování, aby člověk nahlédl na všechny její stránky (H141). Dozvědět se má co nejvíc a po dávkách (H137) | ✅ směr |
 | jiná stavba | nesmí být postavená stejně jako single čtení ani jako dnešní jedno vygenerované čtení (H137) | ✅ směr |

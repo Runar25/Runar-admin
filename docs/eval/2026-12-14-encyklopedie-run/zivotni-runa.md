@@ -23,6 +23,7 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 11 Ověření pramenů, kontrast se sousedy | co prameny o Týrovi doslova říkají | ✅ ověření — přeneseno do hesla jako zákulisí; texty ❌ |
 | 12–14 Šířka z pramenů (mapa dveří, stránky všech os, přepis bez pramenů) | pokus hledat šířku v básních a Eddě | ❌ *„je to jen wikipedia“* (H147), *„porad pise o ruce, vlkovi“* (H149) |
 | 15 Šířka z významu runy | osm pohledů z druhého rozboru, nové stránky | ✅ *„spravna cesta“* (H150) — texty jsou v hesle |
+| 16 „Najít se, nebo ne“ | co věta znamená a ověření ve výzkumu | ✅ věta (H150, H151); ověření: platí zčásti, důsledky pro texty 🔶 |
 
 ## 1. Zadání ownera (doslova)
 1. Ke Gemini (rozhovor „Sféry runového výkladu“, 2026-12-14): *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco
@@ -646,3 +647,29 @@ Portrét ✅ (oddíl 8) zůstává první a jako jediný nese Týra. Všechno n�
 2. Jestli konec unese samotnou otázku bez úvodní věty.
 3. Slepý čtenář nečetl; angličtina neověřená; islandsky nic.
 
+## 16. „Najít se, nebo ne“ — co ta věta znamená a jestli to platí
+**Ownerova slova.** Ke Gemini (https://share.gemini.google/Bu8qZVpywVCY): *„jak by jsi popsal vyznam teto vety. nechci aby byla jen
+zapsana ma svuj vyznma v tom, ze to ze se clovek pozna ve cteni nebo zivotni rune neni spatne. jestejne jako se v nejakem prirovnani
+poznat nemusi. neco sedet bude a neco ne.“* V chatu (H151): *„gemini to hezky popsal. to presne sedi. over si to! ne proti kostre, ale
+ze to plati.“*
+**Owner chce, abych** ověřil, jestli Geminiho popis platí ve skutečnosti, ne jestli sedí s kostrou.
+**Popis Gemini (tři tvrzení):** (1) poznat se není chyba — bez přesných vzorců, ve kterých se dá najít, čtení ztrácí smysl; (2) nepoznat
+se je stejně platný výsledek — rozdíl „tohle je moje, tohle ne“ ukazuje člověku vlastní obrys; (3) text má být ostrý, ne mlhavý —
+horoskop je psaný tak obecně, aby seděl na každého, Rúnar tak konkrétně, aby se člověk mohl poznat i vymezit; co sedí, rozhoduje on.
+
+### 16.1 Ověření (2026-12-14; zdroj: anglická Wikipedie „Barnum effect“ a „Astrology and science“, které shrnují studie — studie samy
+jsem nečetl)
+| tvrzení | co říká výzkum | verdikt |
+|---|---|---|
+| 1 poznat se není chyba | lidé se v popisu, o kterém věří, že je jejich, poznávají běžně; u znamení je doložené, že ten, kdo své znamení zná, popisuje sám sebe jeho vlastnostmi (self-attribution), a kdo astrologii nezná, to nedělá | ✅ platí jako fakt: poznání nastane. Jestli je to „chyba“, je hodnota, ne fakt — u nás to řeší rámec zrcadla |
+| 2 nepoznat se je stejně platné a ukáže vlastní obrys | přijetí není souměrné: lidé přijímají hlavně příznivé rysy a popis, který má být „jen pro ně“ (u nás runa z data narození), přijímají snáz bez ohledu na obsah | 🔶 platí jako postoj (obojí je v pořádku). Neplatí jako tvrzení, že rozdíl ukáže pravdivý obrys: „nesedí“ řekne člověk hlavně u nelichotivého |
+| 3 ostrý text, ne mlhavý, odliší Rúnara od horoskopu | efekt se spolehlivě objevuje u vágních výroků, do kterých si člověk dosadí vlastní význam — konkrétnost tedy nesouhlas umožňuje. Popisy znamení jsou ale konkrétní, a lidé se s nimi ztotožní stejně; blind testy astrologie vyšly na úrovni náhody | 🔶 napůl: ostrost ubírá „sedí na každého“, ale hranici proti horoskopu sama nedělá. Tu dělá, že netvrdíme, že runa člověka zná |
+
+### 16.2 Co z toho plyne pro texty (návrh)
+1. **Věta platí, jak ji owner řekl:** něco sedět bude a něco ne, a obojí je v pořádku. Text se o shodu nesnaží.
+2. **Nelichotivé stránky musí zůstat** (u Tiwazu „šíp, který nevyletí“ a „příliš daleko“). Sada jen z příjemných stránek by seděla
+   každému — to je přesně mechanika horoskopu.
+3. **Žádné dvojhlavé věty** („někdy takový, jindy opačný“) — to je klasický tvar výroku, který sedí na každého.
+4. **„Sedí to?“ není měřítko** (už v `RUNAR_DESIGN.md`, „Rúnarův rejstřík“). Co se měřit dá: jestli se stránky jedné runy liší od
+   stránek jiné runy. Kdyby se člověk stejně dobře našel v cizí runě, není to vada textu — jen se nesmí tvrdit, že ho runa popisuje.
+5. **Co nevím:** kolik lidí řekne u které stránky „to nejsem já“ — to by ukázali až skuteční čtenáři.

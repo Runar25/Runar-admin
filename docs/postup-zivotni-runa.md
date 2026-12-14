@@ -13,6 +13,12 @@ udelat stejnou praci jako ty. to plati vsude a pro vsechny.“* Týž den přeps
 Owner: *„je to zivotni runa. at chci nebo ne tak se v ni ma clovek najit nebo ne, ale tak to ma byt.“* Texty proto popisují runu tak,
 aby si ji člověk mohl přiložit k sobě — a přitom mu neříkají, jaký je (jádro 4J2; zákaz z 2026-09-27, text je o runě, ne o povaze
 člověka).
+Owner to upřesnil: že se člověk v textu pozná, není špatně; stejně tak se poznat nemusí — *„neco sedet bude a neco ne“*. Z toho pro psaní:
+1. Text se o shodu nesnaží; píše runu ostře, ne tak, aby seděla každému.
+2. 🔶 **Nelichotivé stránky zůstávají** (kam runa zajde, kde se zasekne). Lidé přijímají hlavně příznivé rysy; sada jen z příjemných
+   stránek by seděla každému, a to je mechanika horoskopu (ověření: pracovní list životní runy, oddíl 16).
+3. 🔶 **Žádné dvojhlavé věty** („někdy takový, jindy opačný“).
+4. „Sedí to?“ není měřítko kvality (`RUNAR_DESIGN.md`, „Rúnarův rejstřík“).
 
 ## 2. Než začnu
 1. Přečíst celý ownerův popis runy v `RUNAR_POPISY_RUN.md` (u Tiwazu a Ehwazu obě znění) a napsat jeho hlavní osu jednou větou.

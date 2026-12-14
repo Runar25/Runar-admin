@@ -1689,6 +1689,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H151": {
+   "typ": "směr",
+   "overeno": "obě věty čteny v celé zprávě (chat 2026-12-14 večer; Gemini „Výklad denní runy“, owner-slova-gemini.json n zr10); „to presne sedi“ se týká Geminiho popisu ve třech bodech — ten je podklad, ověřený proti výzkumu v pracovním listu životní runy, oddíl 16 (platí zčásti)",
+   "otazka": "směrem je ownerova vlastní věta ke Gemini (poznat se není špatně, nepoznat se taky ne); pochvala Geminiho popisu je hodnocení a pokyn „over si to“ je úkol pro mě, splněný v oddílu 16",
+   "puvod": {
+    "otisk": "d114aca90c97",
+    "kde": [
+     "2026-12-14 23:07 session 5a1dff14",
+     "Gemini „Sféry runového výkladu“ výměna 26"
+    ],
+    "nejnizsi_shoda": 0.69,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }

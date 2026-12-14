@@ -354,6 +354,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 150. **Životní runa: stránky z významu runy jsou správná cesta; člověk se v ní má najít, nebo ne; v encyklopedii jen platné** (2026-12-14 večer, k šesti stránkám Tiwazu psaným z významu runy; ke Gemini v rozhovoru „Výklad denní runy“ o tom, k čemu životní runa je):
      *„spravna cesta. jeste to zkoutroluj ze to sedi v encyklopedii a ze je vse na spravnem miste. opravit chyby . nechceme tam mit to co neni
      platne. prvni navrh musi byt cisty.“* · *„opakuji. je to zivotni runa. at chci nebo ne tak se v ni ma clovek najit nebo ne, ale tak to ma byt.“*
+151. **„Najít se, nebo ne“: poznat se není špatně a poznat se člověk nemusí; něco sedět bude a něco ne** (2026-12-14 večer; ke Gemini, co ta věta
+     znamená, a v chatu k jeho popisu): *„jak by jsi popsal vyznam teto vety. nechci aby byla jen zapsana ma svuj vyznma v tom, ze to ze se clovek pozna ve cteni nebo zivotni rune
+     neni spatne. jestejne jako se v nejakem prirovnani poznat nemusi. neco sedet bude a neco ne.“* · *„gemini to hezky popsal. to presne sedi.
+     over si to! ne proti kostre, ale ze to plati.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
