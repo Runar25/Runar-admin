@@ -20,9 +20,10 @@ aktivní až v Asku); při přestavbě 2026-12-03 vypadl a od té doby žila ži
 | stav návrhů | dokud owner neschválí návrh, je všechno jen možná, i historie; co nesedí, se má upravit nebo vyřešit tak, aby to bylo zajímavé (H140) | ✅ pokyn |
 | portrét runy | začíná portrétem, který popisuje runu samu jako postavu (jak jedná, čeho se vzdává, kam zajde), ne druh člověka; ukázka Tiwaz podle ownera zní dobře. Zákaz z 2026-09-27 (text o runě, ne o povaze člověka — D 2026-09-27 (7)) zatím zůstává; povaha runy jako archetyp se ownerovi líbí (H141) | ✅ směr |
 | objevování | má to být objevování životní runy: portrét má pokračování, aby člověk nahlédl na všechny její stránky (H141) | ✅ směr; návrh stránek 🔶 pracovní list oddíl 9 |
-| napětí | člověk má chtít vidět, co přijde příště, a to napětí má vydržet až do konce: každá další část graduje a přinese něco nového, jiný pohled; délka portrétu a stránky „cena“ je dobrá (H142) | ✅ směr; stránky 3–6 🔶 pracovní list oddíl 10 |
+| napětí | člověk má chtít vidět, co přijde příště, a to napětí má vydržet až do konce: každá další část graduje a přinese něco nového, jiný pohled; délka portrétu a stránky „cena“ je dobrá (H142) | ✅ směr; stránky Tiwazu 3–6 podle ownera nejsou ono (H143), přepis čeká na hodnocení Gemini — pracovní list oddíl 10 |
 | postup | co se schválí, musí umět stejně udělat kterákoli session — jak texty vznikají, vlastní [docs/postup-zivotni-runa.md](../../../postup-zivotni-runa.md) (H142) | ✅ pokyn |
-| most k člověku | portrét je text o runě; potřebuje místo, kde si ji člověk přiloží k sobě (slabina od Gemini, owner s ní souhlasí). Návrh labu: otázka runy z ownerova popisu na konci poslední stránky, bez času (D 2026-09-27 (8)) | 🔶 pracovní list 10.1 |
+| most k člověku | portrét je text o runě; místo, kde si ji člověk přiloží k sobě, je otázka runy **jen na konci** poslední stránky (H143); bez času, protože čtení životní runy je trvalé (D 2026-09-27 (8)) | ✅ |
+| nové věty | text smí obsahovat věty, které v ownerově popisu runy nejsou — tvoříme i nové (H143); v návrhu se označují, aby je owner viděl | ✅ |
 | z encyklopedie | všechno je z encyklopedie; do hesla runy se zapisuje až schválený příklad, aby vznikl vzor od životní runy po Lucernu (H141) | ✅ směr |
 | ztotožnění | člověk se s ní má ztotožnit jako se znamením v astrologii (owner ke Gemini 2026-12-14); jestli k tomu portrét runy stačí, se ukáže na textech | 🔶 pracovní list oddíl 7 |
 | jazyk | texty v EN i IS jako všechno ostatní, IS psaná islandsky (4J7) | ✅ jádro |

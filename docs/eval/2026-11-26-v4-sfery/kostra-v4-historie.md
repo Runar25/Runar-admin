@@ -325,6 +325,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      si to vytvoril a kazda session by mela byt schopna udelat stejnou praci jako ty. to plati vsude a pro vsechny.“* · *„delka je dobra a
      prijde mi ze te to tak zajimave, ze clovek bude chtit videt co prijde priste. tohle napeti musime drzet az do konce.“* · *„kazda dalsi cast
      ma gradovat a ma prines neco noveho, jiny pohled.“*
+143. **Životní runa: stránky Tiwazu 3–6 nejsou ono; nové věty smí; otázka runy jen na konci** (2026-12-14 večer, odpovědi na tři otázky ke
+     stránkám 3–6: drží napětí · smí zůstat věty, které nejsou z ownerova popisu · kde má stát most k člověku): *„1. neni to ono. gemini to
+     popisuje.. 2. ano muzou zustat.my tvorime a tvorime i nove. 3. jen na konci.“* · k hodnocení Gemini: *„prvne overit az pak popripade
+     zapracovat.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

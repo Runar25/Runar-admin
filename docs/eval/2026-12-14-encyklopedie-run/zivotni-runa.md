@@ -15,7 +15,9 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 7 Druhé kolo Gemini: ztotožnění a „jazyk archetypu“ | 🔶 owner: *„gemini to celkem trefil“*; můj rozbor owner neviděl |
 | 8 Ukázka: portrét Tiwazu ve dvou podobách | ✅ owner: *„R zni dobre“* (H141); pracovní angličtina, islandsky až po oddílu 9 |
 | 9 Objevování životní runy: pokračování po portrétu | ✅ owner k portrétu a stránce „cena“: *„me se to moc libi. to se fakt povedlo“*, délka dobrá (H142) |
-| 10 Napětí až do konce: gradace, most k člověku, stránky 3–6 | 🔶 texty v pracovní angličtině; owner neviděl, slepý čtenář nečetl |
+| 10 Napětí až do konce: gradace, most k člověku, stránky 3–6 | ❌ stránky 3–6: owner *„neni to ono. gemini to popisuje“* (H143); hodnocení Gemini jsem nečetl (odkaz je snímek z 20:34) — nepřepisovat, dokud ho nemám a neověřím. ✅ věty navíc smí, otázka runy jen na konci |
+
+| 11 Šířka Tiwazu: hodnocení Gemini, ověření pramenů, kontrast se sousedy | 🔶 prameny ověřené (odkud, je u každého řádku); texty owner neviděl |
 
 **Jak texty vznikají (aby to zopakovala kterákoli session):** [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md).
 
@@ -307,4 +309,68 @@ Obsah z ownerova popisu Tiwazu. **Co jsem přidal já, je označené ⁺** (spoj
 **Co o těch textech nevím:** jestli stránka 6 nezní jako opakování posledního odstavce portrétu (oba jsou o klidu; doslova se
 neopakují, myšlenka je táž) · jestli čtyři věty s ⁺ obstojí · jestli pořadí opravdu graduje — to má říct owner a slepý čtenář,
 který přečte všech šest po sobě.
+
+## 11. Šířka Tiwazu: hodnocení Gemini, ověření pramenů, kontrast se sousedy
+Owner 2026-12-14 (H143): *„1. neni to ono. gemini to popisuje.. 2. ano muzou zustat.my tvorime a tvorime i nove. 3. jen na konci.“* ·
+*„prvne overit az pak popripade zapracovat.“* Ke Gemini (https://share.gemini.google/Mn9wlpNeyeZC): *„je otazka na konci jedina co
+popisuje to co tiwaz predstavuje? je mi jasne ze popisujeme ukousnutou ruku a celkove je to dobre. me jde o to co z toho jsme schopni
+vymackat?“* · *„ten kontrast se sousedy tak chybi. pro zajimavost bych to chtel videt. nechame to udelat claude.“* · *„proverit ty prvni
+tri uhly! tohle je presne co chci. hledat nam dalsi moznosti a otevirat dvere. vsechno se zapisuje do encyklopedie a to je nas zdroj
+pravdy. mame vsechno na jednom miste a pak z toho muzeme cerpat. … je potreba to overit, nehadej!“*
+
+### 11.1 Co Gemini na stránkách 3–6 popisuje
+1. Stránky 3–5 podle něj drží (4 a 5 má za výborné, věty s ⁺ by nechal). **Stránka 6 padá:** opakuje konec portrétu a její první věta
+   je výčet jako ze slajdu. To jsem tušil sám (oddíl 10.4) a souhlasím.
+2. **Hlavní vada je jinde:** stránky 2–5 ždímají jednu osu (šíp → volba → cena → zdrženlivost → prázdný boj). Souhlasím — je to
+   důsledek toho, že jsem bral jen ownerův popis, a ten tuhle osu má jednu (oddíl 9.2, „Hranice“). Tiwaz podle Gemini unese čtyři další
+   úhly: smlouva a slovo · pevný bod v mlze (hvězda) · osa proti ztuhlosti · kontrast se sousedy.
+
+### 11.2 Ověření tří úhlů v pramenech (2026-12-14)
+Odkud: Gylfaginning staroseversky na heimskringla.no (primární text, kapitoly 25 a 34) · sloky básní z anglické Wikipedie, stránka
+„Tiwaz (rune)“ a „Rune poem“ (cituje edice; edici samu jsem v ruce neměl) · oltář z anglické Wikipedie, stránka „Týr“ (nápis RIB jsem
+přímo neověřil).
+
+| tvrzení Gemini | co stojí v prameni | verdikt |
+|---|---|---|
+| Týr vkládá ruku jako *veð* (zástavu) | *„…þá leggi einn hverr yðarr hönd sína í munn mér at veði, at þetta sé falslaust gert“* (vlk: ať jeden z vás vloží ruku do mé tlamy do zástavy, že se to děje bez lsti) · *„vildi engi sína hönd fram selja, fyrr en Týr lét fram hönd sína hægri“* (nikdo nechtěl ruku nabídnout, až Týr) | ✅ sedí |
+| ruka byla *„zástava za dodrženou dohodu“*, téma „držet slovo“ | bohové slovo **nedodrželi** — vlka nepustili, proto o ruku přišel: *„þá er æsir vildu eigi leysa hann, þá beit hann höndina af“* · *„Þá hlógu allir nema Týr. Hann lét hönd sína.“* (smáli se všichni kromě Týra; přišel o ruku) | ❌ obráceně: Týr ručí za slib, který nebyl míněn poctivě |
+| Týr jako bůh sněmu a práva | Edda o něm říká *„ekki kallaðr sættir manna“* (nenazývá se usmiřovatelem lidí). Sněm stojí na oltáři z Housesteads u Hadriánova valu (3. století, fríští vojáci): *Deo Marti Thincso…* — že jde o Týra, je výklad badatelů, ne nápis sám | 🔶 doložené jen nepřímo |
+| staroanglická báseň: Tiwaz je hvězda | *„Tir biþ tacna sum, healdeð trywa wel wiþ æþelingas; a biþ on færylde ofer nihta genipu, næfre swiceþ“* — *tacna sum* je „jakési znamení“; drží věrnost, je stále na cestě nad nočními mlhami, nikdy nezklame. **Slovo hvězda v básni není**; Polárka je výklad (Wikipedie ho má bez zdroje) | 🔶 znamení ano, hvězda je výklad |
+| hvězdu má jen staroanglická báseň | norská: *„Týr er æinendr ása; opt værðr smiðr blása“* (jednoruký bůh; kovář musí často dmýchat) · islandská: *„Týr er einhendr áss ok ulfs leifar ok hofa hilmir“* (jednoruký bůh, co zbylo po vlkovi, vládce chrámů) | ✅ sedí (má první domněnka z oddílu 6 bod 3 potvrzena) |
+| osa proti ztuhlosti z tvaru ᛏ | v básních ani v Eddě nic | náš výklad, ne pramen |
+
+**Co z ověření plyne pro texty:** (1) úhel „slovo a smlouva“ v podobě od Gemini nejde použít — pramen říká opak a je silnější: ručit
+vlastní rukou za cizí slib a jediný se nesmát. (2) „Znamení, které nezklame, nad nočními mlhami“ je doložený obraz; slovo hvězda do
+textu jen jako náš výklad. (3) Stránka „cena“ (*the price was known beforehand*) v prameni drží: ruku nikdo nechtěl nabídnout.
+
+### 11.3 Kontrast se sousedy: Sowilo → Tiwaz → Berkana (pracovní angličtina, neověřená korpusem)
+Z ownerových popisů Sowilo a Berkany; kontrast (⁺) je můj. V kalendáři: Sowilo 13.–26. 2., Tiwaz 27. 2.–13. 3., Berkana 14.–29. 3.
+> Before Tiwaz stands Sowilo, the sun. It does not say where to go. It lights the road, and suddenly it is plain where one stands.
+>
+> After Tiwaz stands Berkana, the first green branch after winter. Nothing about it can be forced. What grows there needs room and time,
+> and may become something no one planned.
+>
+> Tiwaz is the narrow place between them.⁺ The sun shows everything and chooses nothing. The birch grows whatever it is given.⁺ Tiwaz is
+> the one of the three that closes a door: of all the light has shown, it takes a single direction, pays for it, and hands it on to
+> something that will grow at its own pace and can no longer be aimed.⁺
+
+### 11.4 Kandidát na novou stránku z ověřeného pramene: „zástava“ (jen ukázka, co ověření otevřelo)
+Děj z Gylfaginning 34; výklad v posledním odstavci je náš (⁺) a je těžší než ownerův popis — rozhodnutí je na ownerovi.
+> The wolf's condition was exact: one of the gods was to lay a hand in his mouth as a pledge that the binding was done without deceit.
+> Each of them looked at the others. No one offered a hand until Týr did.
+>
+> When the band held, the gods laughed — all but Týr. He lost his hand.
+>
+> Tiwaz is not the keeping of a clean promise.⁺ It is the one who stands surety when the promise is not clean, and pays what the pledge
+> costs.⁺
+
+### 11.5 Šest mezer v návrhu encyklopedie podle Gemini — můj pohled
+1. **Místo pro portrét a stránky runy** (mezi F a G): ano, bez něj se to rozpadne.
+2. **Kořeny rozdělené podle pramene** (islandská / norská / staroanglická báseň / Edda / nápis): ano — dnešní ověření ukázalo proč
+   (hvězda, smlouva). Jestli smí „fyzická podstata slova“ (veð) do čtení, je proti H116 a rozhoduje owner.
+3. **Čas: moderní kalendář × stará fakta:** ano; náš text o původu už moderní rozdělení roku přiznává (D 2026-09-27 (7)). Jeho „20.
+   století“ jsem neověřil.
+4. **Vazby s typem a stejná pozice v jiném rodu** (Fehu – Hagalaz – Tiwaz jsou první runy tří rodů): ano jako náš výklad.
+5. **Jedna nadčasová otázka celé runy:** ano; každý ownerův popis ji už má na konci.
+6. **Běžné omyly o runě** (Tiwaz = jen boj, Hagalaz = trest): ano — jsou to hotové „obraty“ pro stránky.
 

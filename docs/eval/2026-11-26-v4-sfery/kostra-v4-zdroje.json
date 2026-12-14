@@ -1585,6 +1585,19 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H143": {
+   "typ": "rozhodnutí",
+   "overeno": "obě zprávy čteny celé (2026-12-14 večer); čísla 1–3 odpovídají mým třem otázkám ke stránkám 3–6; co přesně Gemini na stránkách popisuje, jsem nečetl — sdílený odkaz je snímek z 20:34, starší než stránky",
+   "puvod": {
+    "otisk": "6186cdb901c7",
+    "kde": [
+     "2026-12-14 21:15 session 5a1dff14",
+     "2026-12-14 21:16 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -39,17 +39,19 @@ jak ty dva texty vznikly; kroky 5–7 (gradace, most, islandština) jsou zatím 
 2. Porovnat s popisem: ke každé větě umět ukázat místo v popisu, ze kterého je.
 3. U zprávy ownerovi říct, co je ověřené a co ne (angličtina korpusem, islandština, slepý čtenář).
 
-## 5. Gradace mezi texty 🔶 (návrh, owner neschválil)
+## 5. Gradace mezi texty 🔶 (návrh; první pokus podle něj neprošel)
+⚠️ Stránky Tiwazu 3–6 napsané podle těchto čtyř bodů owner 2026-12-14 odmítl (*„neni to ono“*). Body proto nejsou ověřený postup; co
+na nich chybí, se doplní, až bude známé a ověřené hodnocení (pracovní list životní runy, oddíl 10).
 Owner: každá další část má gradovat a přinést něco nového, jiný pohled; napětí má vydržet až do konce.
 1. **Pořadí jde od toho, co je na runě vidět, k tomu, co je na ní nejtěžší, a končí tím, co zůstává.**
 2. **Každá stránka mění, jak se čte ta před ní** (po „ceně“ se věta o Týrovi z portrétu čte jinak).
 3. **Konec stránky ukazuje na stranu runy, která ještě nezazněla** — tím, co v obsahu opravdu zůstalo otevřené, ne slibem „příště se dozvíš“.
 4. **Poslední stránka nic nového neotevírá**; nese otázku runy z ownerova popisu.
 
-## 6. Most k člověku 🔶 (slabina, kterou našel Gemini, owner s ní souhlasí)
-Portrét sám je text o runě; aby to byla *jeho* runa, potřebuje místo, kde si ji člověk přiloží k sobě. Otázka smí (otázka není tvrzení),
-musí být bez času (*ne „co se teď ve tvém životě…“* — čtení životní runy je trvalé, `RUNAR_DECISIONS.md` 2026-09-27 (8)). První volba je
-**otázka runy z ownerova popisu**. Jestli most patří za každou stránku, nebo jen na konec, není rozhodnuté.
+## 6. Most k člověku (owner 2026-12-14: *„jen na konci“*)
+Portrét sám je text o runě; aby to byla *jeho* runa, potřebuje místo, kde si ji člověk přiloží k sobě. Je to **otázka runy z ownerova
+popisu, jen na konci poslední stránky**. Otázka není tvrzení; musí být bez času (*ne „co se teď ve tvém životě…“* — čtení životní runy
+je trvalé, `RUNAR_DECISIONS.md` 2026-09-27 (8)).
 
 ## 7. Islandština 🔶
 Až po schválené anglické podobě. Píše se islandsky znovu podle obsahu, ne překladem věty po větě, a ověřuje se nástroji v pořadí
