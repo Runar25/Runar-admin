@@ -1,6 +1,6 @@
 # Encyklopedie run — rozbor návrhu, slepá místa, tři jiná řešení a doporučení (CODE-read, 2026-12-14)
 
-**Stav labu:** otevřeno — rozbor a návrh, nic se nestaví, dokud owner neodpoví na otázky v oddílu 12.9 (oddíl 11 je zčásti zodpovězený). Bez API.
+**Stav labu:** otevřeno — rozbor a návrh; platí oddíly 12 a 13 (13 opravuje 12.1 a 12.3). Zkouška básní: [runove-basne-is.md](runove-basne-is.md). Bez API.
 **Zdroj:** tři rozhovory ownera s Gemini, přečtené celé (2026-12-14): rejstřík a kam myšlenka došla v
 [../2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md).
 **Na kostře:** řádek „Na stole“ v [../2026-11-26-v4-sfery/kostra-v4.md](../2026-11-26-v4-sfery/kostra-v4.md); karta vznikne, až owner rozhodne, kde
@@ -208,7 +208,7 @@ Otázka 1 (jeden domov run) zůstává otevřená: owner chce napřed vidět, ja
    je vede jako ownerovy texty. Jestli větu napsal owner sám, nebo ji vrátil model a owner ji přijal, z přepisu nepoznám.
 2. **Funkci už plní:** z ní stojí sféra S1 Odhalení (`sfery-vrstvy.json`, citace) a pravidlo věty 3 v kartě single: *„u odhalení se věc nezmění,
    ale už nejde nevidět“*. Bez ní by Kenaz byl jen příjemné poznání.
-3. **Pravidlo pro encyklopedii (owner):** každá položka nese definici — **proč** to tam je, **k čemu** to slouží, **kam** to smí jít (a kam ne)
+3. ⚠️ *Opraveno v 13.1 — encyklopedie má i volné věty bez definice.* **Pravidlo pro encyklopedii (owner):** každá položka nese definici — **proč** to tam je, **k čemu** to slouží, **kam** to smí jít (a kam ne)
    a **odkud** to je. Položka bez definice je „jen věta“ a nikam nejde. Pro tuto větu: proč — Kenaz není jen příjemné poznání; k čemu — dává
    sféře Odhalení napětí (vidět se nedá vzít zpátky); kam — sféra S1, věta 3 čtení, výklad 1:1; doslova do čtení ne (4J8); odkud — popis 2026-09-22.
 
@@ -314,3 +314,104 @@ narozenin. C až bude paměť motivů. Dnešní vygenerované čtení životní 
 1. Je popis v 12.3 jasný — mám encyklopedii postavit takhle jako jeden domov run?
 2. Kterou životní runu z 12.4 chceš: A, B, C, nebo jejich kombinaci?
 3. Mám udělat kmen Kenazu jako první ukázku (položky s definicí, slova, EN a IS), než se cokoli přestěhuje?
+
+## 13. Druhá ownerova odpověď (2026-12-14) — opravy a lepší verze
+Doslova: *„pozor u te encyklopedied. overil jsi ze to encyklopedie muze splnovat? co dostane znacku kam ma jit je definovane, co nema je jen veta,
+kterou muze pouzit a tim definovat ci zmenit.“* · k flow *„ok. jde to udelat jeste lepe?“* · *„kmen. takze to zni jako muj bod 2 nebo se pleru?“* ·
+k životní runě *„prinasi to neco zajimaveho o cloveku? … napsdal jsi to tak ze me to nezaujalo. zkus to znova a mnohem lepe!“* · k cestě pro každou
+runu *„v cem je to dobre? jak to bude casovane? to davame zadarmo kazdou runu?“* · k obrazům *„je muj navrh nejlepsi nebo to jde jeste lepe?“* ·
+k básním *„muze to zkusit. IS verzy.“* → [runove-basne-is.md](runove-basne-is.md).
+
+### 13.1 Oprava: encyklopedie má dva druhy obsahu (12.1 bod 3 a 12.3 byly špatně)
+Napsal jsem „každá položka nese definici, bez ní nikam nejde“. Neověřil jsem, jestli to encyklopedie může splnit — a nemůže: popis runy od A do Z
+obsahuje mnohem víc, než kolik má zrovna kam jít. Správně (owner):
+1. **definovaná položka** — má značku proč, k čemu, kam smí; jen ta jde do appky, na web, do hlasu;
+2. **volná věta** — patří k runě, zatím nemá určené místo. Je to zásoba. Kdo ji použije, **tím ji definuje** (doplní proč, k čemu, kam), nebo ji
+   změní. Volná věta se nemaže a do appky sama nejde.
+Stroj hlídá jen to, že ven odchází definovaná položka; volných vět může být kolik chce.
+
+### 13.2 Kmen = ownerův bod 2
+Ano. Kmen je jen jméno pro to, co owner popsal: položky, u kterých víme proč, k čemu a kam (a volné věty vedle nich). Nové jsou jen dvě věci:
+appka čte jen definované položky a příručka pro 1:1 se z kmene generuje. Celé je v **islandštině a angličtině** (owner už řekl; otázka byla zbytečná).
+
+### 13.3 Flow — jde to líp
+Pole „přebírá / přidává“ u každého textu (12.2) hlídá tok mezi dvěma texty. Líp:
+1. **Napřed osnova sféry, pak texty.** Ke každé sféře owner jednou schválí její oblouk v šesti krocích (otázka → děj → co se ukázalo → lidé →
+   tvoje oblast → odstup). Texty se píšou proti oblouku. Tok tak vlastní sféra, ne každá věta zvlášť, a owner schvaluje jednu osnovu místo
+   desítek spojů.
+2. **Kruh není jedna cesta, ale strom.** Čtení má dvě větve, Lucerna 1 šest jevišť, tarif rozhoduje mezi ✦ a Zrcadlem — ze sféry je tak přes
+   dvacet různých cest. Tok musí držet na každé. Proto: **co přijde po čtení, navazuje na větev, která padla** (Zrcadlo pro větev A a pro větev B),
+   a **Lucerna 2 navazuje na jeviště, které si člověk vybral** (tělo, vztahy, směr — to navrhl i Gemini). Čtenář toku pak čte náhodně vybrané
+   celé cesty, ne jednu.
+
+### 13.4 Obrazy — ownerův návrh a co ho posílí
+Ownerův postup (tři návrhy, slepý čtenář vybere, owner ano/ne, slova runy a odškrtávání schválených) je dobrý základ. Líp dopadne s pěti doplňky:
+1. **Napřed semínka, pak obrazy.** Šest krátkých zárodků (kulisa + děj, 4–6 slov) z různých domén; teprve tři **nejvzdálenější** se dopíšou. Brání
+   to tomu, aby tři návrhy byly tři verze krup.
+2. **Odškrtává se kombinace a druh děje, ne slovo.** Slovo „kroupy“ může zůstat volné, ale „počasí udeří a něco zničí“ má Hagalaz už 9× (zkouška
+   v 12.5) — druh děje se zablokuje dřív než slovo.
+3. **Soudce vybírá na pozadí celé sady.** Dostane tři návrhy **i všechny schválené obrazy runy** a vybere ten, který sadu nejvíc obohatí. Že sadu
+   posoudit umí, ukázala zkouška 12.5.
+4. **Obraz musí unést obě větve.** Dobrý obraz začíná ve chvíli, kdy ještě není rozhodnuto (karta single, věta 1), takže z něj musí jít obě
+   pokračování věty 3. Návrh, ze kterého jde jen jedno, padá.
+5. **Ownerovo ne s důvodem se zapíše.** Důvody se stanou vzory pro soudce (podle `docs/postup-agenti.md` jen ownerovy verdikty) — soudce se tak
+   učí ownerův vkus, ne Geminiho.
+
+### 13.5 Životní runa — znovu a lépe (ukázka na Ise)
+**Co může životní runa říct o člověku, aniž by o něm něco tvrdila (4J2)?** Tři věci, které jsou pravdivé: (1) **jeho čas** — v jakém období roku
+se narodil a co se tehdy děje v přírodě; (2) **jeho sousedé** — runy lidí narozených těsně před ním a po něm a runa na opačné straně roku;
+(3) **jeho vlastní volby** — co si cestou vybere, to mu Rúnar na konci ukáže jako zrcadlo. Runa nic nehádá; člověk se pozná v tom, co sám zvolil.
+Životní runa je dnes zdarma a je to vstup do stromu života (`RUNAR_PRICING.md`) — cesta má strom krmit, ne stát vedle něj.
+
+Ukázka je Isa (narození 28. 11. – 12. 12.). Fakta o roce a o Islandu jsou z paměti, ověří se před zápisem; báseň je ověřená
+([runove-basne-is.md](runove-basne-is.md)).
+
+**A — Kámen, který se otevírá** (7 kroků, jeden za každý návrat, nejvýš jeden denně; zhruba dva týdny)
+1. **Čára.** Isa je jediný svislý tah — ten, ze kterého se staví většina ostatních run. Kdo nese Isu, nese základní čáru abecedy.
+   Volba na konec: *Co v jedné čáře vidíš napřed — hranici, osu, nebo zastavení?*
+2. **Jméno.** *īsaz* → staroseversky *íss* → islandsky *ís*. A ze stejného slova je **Ísland**: Isa je runa, jejíž jméno nese celá země.
+3. **Báseň.** *Íss er árbörkr / ok unnar þak / ok feigra manna fár.* Odkrývá se po jednom opisu: kůra řek → střecha vlny → nebezpečí pro ty,
+   kdo jsou odsouzení. Sloka sama jde od klidu k vážnosti. Volba: *který z těch tří obrazů je ti nejblíž?*
+4. **Rod.** Isa stojí v druhém rodu mezi Nauthiz (nouze) a Jerou (rok, sklizeň): před ledem je nouze, po něm se rok obrací. Člověk se tu dozví,
+   kdo stojí vedle něj.
+5. **Síly.** Tři sféry Isy jako krátké scény (Zastavení, ne konec · Nedá se urychlit · Jedna věc v tichu). U každé jedno ťuknutí: *znám /
+   neznám / někdy*.
+6. **Tvůj čas.** Nejtemnější týdny islandského roku: v Reykjavíku je světlo jen pár hodin kolem poledne. Staroislandský měsíc ýlir. A den, kdy
+   období Isy končí, slézá z hor první vánoční skřítek (Stekkjastaur). Tenhle krok patří jen vlastní životní runě.
+7. **Zrcadlo z tvých voleb.** Rúnar složí, co člověk cestou vybral: *ze tří pohledů na čáru jsi viděl zastavení; z básně ti je nejblíž střecha
+   vlny; sílu „Nedá se urychlit“ znáš, „Jednu věc v tichu“ ne.* K tomu jedna věta runy a místo na jednu vlastní větu. Tohle je to „zajímavé
+   o člověku“ — z jeho rukou, ne z hádání.
+Graduje od věci k člověku: čára → slovo → hlas předků → rodina run → dnešní síly → tvůj čas → tvé zrcadlo.
+
+**B — Rok s runou** (6 setkání za rok, každý rok znovu)
+Životní runa je jeden půlměsíc z 24; zbylých 23 roků obejde kolem ní. Na šesti místech přijde setkání, vždy v den, kdy začíná období té runy:
+1. **Hagalaz (28. 10.)** — začíná rod, do kterého Isa patří.
+2. **Nauthiz (13. 11.)** — soused před: nouze, která ledu předchází.
+3. **Isa (28. 11.)** — tvoje období, celý portrét.
+4. **Jera (13. 12.)** — soused po, v jeho období je slunovrat: od tvého období se světlo obrací.
+5. **Sowilo (13. 2.)** — islandská báseň říká o slunci *ísa aldrtregi*, „zhouba ledu“: setkání tvé runy s její protivou.
+6. **Othila (29. 5.)** — opačná strana roku, světlé noci: druhá strana tvé runy.
+Každé setkání: co se právě teď děje venku, co ty dvě runy dělají spolu (z kmene a z básní), jedna otázka na jedno ťuknutí nebo větu. **Za rok
+uvidí svou loňskou odpověď vedle letošní** — to je druhé zrcadlo, které o člověku něco říká a nic netvrdí.
+
+**C — Stopy** (bez pevného tempa)
+Síly životní runy jsou malá mapa. Když si člověk Isu vytáhne, nebo když v Lucerně posvítí na téma, které patří k síle Isy, kus mapy se rozsvítí
+a k němu přibude odstavec. Na konci ukáže, **kde v jeho čteních se runa objevovala** (*třikrát v práci, jednou ve vztazích*) — zase jen jeho data.
+Když se týden nic nestane, rozsvítí se jedna síla sama. Potřebuje paměť motivů (8.1), proto až později.
+
+| | délka | o runě | o člověku | práce |
+|---|---|---|---|---|
+| A Kámen | 7 kroků, ~2 týdny | nejvíc: znak, jméno, báseň, rod, síly, čas | zrcadlo z jeho voleb | 7 textů × 24 run, v EN a IS |
+| B Rok s runou | 6 setkání za rok | runa mezi ostatními | jeho rok, loni × letos | 6 setkání × 24 run |
+| C Stopy | otevřené | síly | kde se runa ukazuje v jeho čteních | paměť motivů v kódu |
+
+**Doporučení:** A hned po založení stromu (zdarma, jako dnes), B jako tichá vrstva roku, C až s pamětí motivů. Dnešní vygenerované čtení životní
+runy by A nahradila: je hlubší, ověřená a nepíše ji model.
+
+### 13.6 Cesta pro každou runu — k čemu, jak časovaná, za kolik
+1. **K čemu:** tatáž práce (cesta A bez kroku „tvůj čas“) se vrátí každému, ne jen čtyřiadvacetině uživatelů; Kolekce přestane být jen
+   seznam run; kdo runu zná, čte její čtení s větším porozuměním; a je to důvod se vrátit, který nestojí na háčku.
+2. **Časování:** krok se otevře návratem (čtení, runa dne), nejvýš jeden krok denně; najednou běží jedna cesta; po dokončení Rúnar nabídne runu,
+   kterou si člověk táhl nejčastěji.
+3. **Za kolik (rozhodne owner):** texty jsou napsané předem, žádné volání modelu, takže jeden uživatel nestojí nic navíc. Návrh: vlastní životní
+   runa celá zdarma (jako dnes); u ostatních run kroky 1–2 zdarma, celá cesta od Standardu.
