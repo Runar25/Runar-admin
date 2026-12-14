@@ -320,6 +320,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      *„R zni dobre. moje otazka je. bude zivotni runa jako objevovani zivotni runy. muze byt to tomhle textu pokracovani? tak aby clovek
      nahled na vsechny stranky zivotni runy?“* · *„vsechno by melo byt z encyklopedie takze az udelas schaleny priklad tak zapisujeme. at mame
      proformu a vime jak ma vypadat vsech od zivotni runy az po lucernu.“* · *„asi zustane zakaz. me se libi povaha jako archetyp.“*
+142. **Životní runa: portrét a stránka „cena“ se povedly; napětí držet až do konce; schválená práce má být opakovatelná pro každou session**
+     (2026-12-14 večer, k portrétu Tiwazu a jeho pokračování „cena“): *„me se to moc libi. to se fakt povedlo.“* · *„co schaliveme tak ty vis jak
+     si to vytvoril a kazda session by mela byt schopna udelat stejnou praci jako ty. to plati vsude a pro vsechny.“* · *„delka je dobra a
+     prijde mi ze te to tak zajimave, ze clovek bude chtit videt co prijde priste. tohle napeti musime drzet az do konce.“* · *„kazda dalsi cast
+     ma gradovat a ma prines neco noveho, jiny pohled.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

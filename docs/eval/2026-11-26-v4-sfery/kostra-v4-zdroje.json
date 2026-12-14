@@ -1572,6 +1572,19 @@
      "otázka"
     ]
    }
+  },
+  "H142": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-14); „2. za me dobry“ odpovídá na otázku, jestli je stránka „cena“ správné pokračování; otázka „vis jak takove napeti vytvorit?“ necitovaná — je to zadání pro mě, ne pravidlo",
+   "otazka": "pochvala je hodnocení dvou konkrétních textů; pravidlem jsou jen dvě věty řečené bez výhrady: schválená práce musí jít zopakovat každou session, a každá další část graduje a přinese nový pohled",
+   "puvod": {
+    "otisk": "dc9d0cfebde5",
+    "kde": [
+     "2026-12-14 20:44 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

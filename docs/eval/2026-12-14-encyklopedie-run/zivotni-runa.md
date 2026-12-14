@@ -14,7 +14,10 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 6 Otevřené | ❓ |
 | 7 Druhé kolo Gemini: ztotožnění a „jazyk archetypu“ | 🔶 owner: *„gemini to celkem trefil“*; můj rozbor owner neviděl |
 | 8 Ukázka: portrét Tiwazu ve dvou podobách | ✅ owner: *„R zni dobre“* (H141); pracovní angličtina, islandsky až po oddílu 9 |
-| 9 Objevování životní runy: pokračování po portrétu | 🔶 návrh stránek a druhý text; owner neviděl |
+| 9 Objevování životní runy: pokračování po portrétu | ✅ owner k portrétu a stránce „cena“: *„me se to moc libi. to se fakt povedlo“*, délka dobrá (H142) |
+| 10 Napětí až do konce: gradace, most k člověku, stránky 3–6 | 🔶 texty v pracovní angličtině; owner neviděl, slepý čtenář nečetl |
+
+**Jak texty vznikají (aby to zopakovala kterákoli session):** [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md).
 
 ## 1. Zadání ownera (doslova)
 1. Ke Gemini (rozhovor „Sféry runového výkladu“, 2026-12-14): *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco
@@ -233,4 +236,75 @@ Obsah z ownerova popisu, znění B; přidáno není nic. Runa je těžká: bez �
 Postup podle ownera: napřed schválený příklad, potom zápis. Co schválený text použil, dostane v hesle runy místo a značku (odkud je,
 kam smí); šablona hesla tak vzniká z toho, co se osvědčilo, ne napřed. Po životní runě stejným způsobem runa dne, čtení, ✦, Zrcadlo a
 Lucerna 1 a 2 téže runy — vznikne jeden úplný vzor od životní runy po Lucernu. Zápis portrétu R do hesla Tiwazu čeká na oddíl 9 a IS.
+
+## 10. Napětí až do konce: gradace, most k člověku, stránky 3–6
+Owner 2026-12-14 (H142): *„me se to moc libi. to se fakt povedlo.“* · *„co schaliveme tak ty vis jak si to vytvoril a kazda session by mela
+byt schopna udelat stejnou praci jako ty. to plati vsude a pro vsechny.“* · *„delka je dobra a prijde mi ze te to tak zajimave, ze clovek
+bude chtit videt co prijde priste. tohle napeti musime drzet az do konce. vis jak takove napeti vytvorit? ja jsem ho uz zminoval vicekrat
+jelikoz to chceme pouzit ve vsech ctenich. kazda dalsi cast ma gradovat a ma prines neco noveho, jiny pohled.“*
+
+### 10.1 Slabina, kterou našel Gemini (owner: *„souhlasim s tou slabinou“*)
+Zdroj: https://share.gemini.google/WAxxdIQua5YI (rozhovor 3, další konec). Gemini uznal kritiku jazyka archetypu, R má za lepší a
+zákaz z 2026-09-27 by nechal. Slabina R: *„Text je zatím čistá esej … potřebuje na konci tichý most k nositeli — třeba jednu přesnou
+otázku do Tichého deníku.“* Navrhl tři otázky a pravidlo, že každá dávka končí jednou otevřenou otázkou.
+**Můj pohled:** most ano, pravidlo „každá dávka končí otázkou“ ne — byla by to stejná stavba šestkrát a owner stejnou stavbu nechce
+(H137). Otázka navíc musí být bez času: čtení životní runy je trvalé a otázka na dnešní život stárne (D 2026-09-27 (8)). Ownerův popis
+má na konci **otázku runy**; tu dávám na konec poslední stránky. Stránka „cena“ má most už v sobě (*„It asks what is worth the hand“*).
+
+### 10.2 Jak napětí vzniká (co fungovalo mezi portrétem a „cenou“, a jak to držet dál)
+Tohle je můj výklad toho, proč první dva texty fungují; ověřené to není, ukáže se na stránkách 3–6.
+1. **Portrét řekne všechno, ale nic nedořekne.** Každá jeho věta je zkratka; člověk cítí, že za ní něco je.
+2. **Stránka neprodlužuje, ale obrací.** „Cena“ nepřidala víc o Týrovi, přidala *cena byla známá předem* — a věta z portrétu se od té
+   chvíle čte jinak. Stránka, která jen rozvádí, napětí zabije.
+3. **Pořadí jde k těžšímu.** Od toho, co je na runě vidět a co se dá obdivovat, k tomu, co stojí, co nechává za sebou, co zadržuje a
+   v co se může zvrtnout; končí tím, co zůstane.
+4. **Konec ukazuje na stranu, která ještě nezazněla** — tím, co v obsahu zůstalo otevřené, ne slibem „příště“. Totéž chce kruh čtení
+   (kostra: každá část přidá něco nového a jde hlouběji, žádná neopakuje předchozí).
+5. **Nic se neopakuje doslova**, ani mezi portrétem a stránkou.
+Postup pro každou session: [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md) oddíl 5.
+
+### 10.3 Pořadí stránek Tiwazu a co která obrací
+| # | stránka | nový pohled proti předchozímu |
+|---|---|---|
+| 1 | portrét | celek ve zkratce |
+| 2 | cena | cena byla známá předem |
+| 3 | jedna strana | cena není jen ruka: se směrem odchází všechno ostatní |
+| 4 | natažený šíp | nic z toho nemusí být čin; síla Tiwazu je i v tom, že ještě nejedná |
+| 5 | druhá síla | totéž odhodlání bez důvodu: boj jen pro výhru |
+| 6 | klid | co zůstane, když konec není vidět; otázka runy |
+
+### 10.4 Texty stránek 3–6 (pracovní angličtina, neověřená korpusem; slepý čtenář nečetl)
+Obsah z ownerova popisu Tiwazu. **Co jsem přidal já, je označené ⁺** (spojovací nebo shrnující věta, která v popisu není).
+
+**3 — jedna strana**
+> Before any price is paid, there is the moment when standing on every side at once is over.⁺ Other possibilities stay open. But one
+> thing has begun to weigh more than the rest.
+>
+> Taking it is not a gain added to the others. Whatever direction the arrow takes, something else is left behind. Tiwaz is not a force
+> that wants to have everything. It is the one that can let something go for the sake of what matters more.
+
+**4 — natažený šíp**
+> Between the choice and the price there can be a long stretch where nothing happens.⁺ The arrow is on the string. The direction is
+> held, the tension is kept, and Tiwaz waits for the moment when it is clear where the force should really go.
+>
+> Sometimes that is its greatest strength: it has not acted yet.
+
+**5 — druhá síla**
+> Tiwaz carries a warning about a strength that looks like its own: fighting only in order to win.
+>
+> The line is held just as firmly. Only the reason is gone.⁺
+>
+> Winning by itself does not say the road made sense. Tiwaz does not need victory at any price. It needs a direction that means
+> something.
+
+**6 — klid**
+> Tiwaz has an axis, a price, something left behind, a long wait, and a warning. What it has never had is a promise about the ending.⁺
+>
+> Its calm does not come from one. It can be enough to know what one stands for while the end of the road is still out of sight.
+>
+> What is important enough to you that it is worth carrying the price it brings?
+
+**Co o těch textech nevím:** jestli stránka 6 nezní jako opakování posledního odstavce portrétu (oba jsou o klidu; doslova se
+neopakují, myšlenka je táž) · jestli čtyři věty s ⁺ obstojí · jestli pořadí opravdu graduje — to má říct owner a slepý čtenář,
+který přečte všech šest po sobě.
 
