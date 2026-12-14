@@ -14787,3 +14787,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** komentář u `KRIZ_VYZNAM` Ehwaz (`v2/runar-character.js`) — žádná kontrola: že je zdroj z ownerova popisu, stroj neověří, hlídá to slepé čtení zkoušek.
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` (otevřené 63 vyřízeno) — v témže commitu.
 - **Nasazeno 2026-12-13** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v140 = v5.51, SW v958; `nasazene_vs_repo.py claude-proxy` = HEAD.
+
+## 2026-12-14 (1) — Kostra V4 zná celého Rúnara: karta životní runy a oddíl „Celý Rúnar“, kde má místo každá záložka appky
+
+- **Rozhodl:** owner 2026-12-14 (pokyn) *„v kostre nam cybi zivotni runa!. projdi celeho runara a zjisti co jeste chybi!“*
+- **Zjištěno:** životní runa vypadla z kostry při přestavbě 2026-12-03 (oddíl 4.8 staré kostry, `2c1438e`) a pak žila jen v labu encyklopedie run;
+  ownerova slova o ní (2026-12-14) nebyla v historii. Stejně vypadl Blank (oddíl 4.7). Kostra vznikala z pojmů labu, ne z appky: z šesti záložek appky
+  neměly kartu dvě (Life Rune, Tree of Life), Kolekce jen řádek v kartě sfér; o hlasu, čtení pro druhého a návštěvníkovi ve V4 nestálo nic.
+- **Co:** karta `kostra-v4/zivotni-runa.md` (V POHYBU → lab encyklopedie, CODE-read) s H137 a H138; oddíl „Celý Rúnar“ v rozcestníku: každá záložka
+  a funkce čtení míří na kartu, nebo nese otevřenou otázku (nové 65–74: cesta životní runy, staré čtení životní runy, Lucerna a životní runa, těžká
+  životní runa, rozbor jména, Blank, čtení pro druhého, hlas, návštěvník, strom).
+- **Hranice:** stroj bere ze zdroje jen záložky (`atab_*`); funkci uvnitř záložky (hlas, Blank, čtení pro druhého) do tabulky zapsal člověk a novou
+  takovou funkci stroj nepozná. Co o těch částech V4 platí, se nerozhodlo — jsou to otázky, ne pravidla.
+- **Nosič:** scripts/verify_kostra_v4.js (pre-commit; záložka bez řádku zastaví commit kostry i překladů; 8 útoků `--test`, 2 v protipriklady.py) ·
+  hooks/claude/runar-oznameni.py (zpráva o životní runě nebo rozboru jména ukáže kartu).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4/zivotni-runa.md`, `kostra-v4/single.md`, `kostra-v4-historie.md` — týž den.

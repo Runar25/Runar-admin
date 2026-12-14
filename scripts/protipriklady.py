@@ -288,6 +288,10 @@ PRIPADY = [
  # obnovení karty (--kod) → musí spadnout; zastaralý blok se hlásí i na configu, takže zastaví commit, který hodnotu mění
  ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md', 'replace', '**Stav:** STABILNÍ — směr platí;', '**Stav:** HOTOVO — směr platí;'),
  ('chyti', 'verify_kostra_v4.js', 'v2/runar-config.js', 'replace', 'asks_per_reading: 2,', 'asks_per_reading: 3,'),
+ # kostra V4 „Celý Rúnar“ (CODE-tune 2026-12-14, owner „v kostře nám chybí životní runa!“): nová záložka v překladech bez řádku v kostře
+ # zastaví i commit překladů; smazaný řádek záložky v kostře spadne taky
+ ('chyti', 'verify_kostra_v4.js', 'v2/runar-translations.js', 'replace', "    atab_tree:            'TREE OF LIFE',", "    atab_tree:            'TREE OF LIFE'," + chr(10) + "    atab_zkouska:         'RUNE TRIAL',"),
+ ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md', 'replace', '| LIFE RUNE — životní runa, rozbor jména |', '| (záložka bez jména) |'),
  ('chyti', 'verify_ask_hints.js', 'v2/runar-reading.js', 'replace', "  else if (_ko === 2) out.push(t('ask_h_why_question'));", "  else if (_ko === 9) out.push(t('ask_h_why_question'));"),
  ('chyti', 'verify_ask_hints.js', 'v2/runar-reading.js', 'replace', 'var many = dr.length > 1, life = u.lifeRune;', 'var many = true, life = u.lifeRune;'),
  ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', "document.getElementById('cd-shape').textContent    = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';", "document.getElementById('cd-shape').textContent    = '';"),
