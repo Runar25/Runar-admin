@@ -338,6 +338,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      delame dokonale, aby to mela pak kazda dalsi runa jednodusi, protoze uz vime co hledame a tvorime.“*
 146. **Životní runa: šířka se měří osami; napsat stránky pro všechny osy Tiwazu** (2026-12-14 večer, odpovědi na otázky 1 a 2: měřit
      šířku osami místo pevných přihrádek · které osy mají být stránkami): *„1. ano osy. 2. napis vsechny stranky“*
+147. **Životní runa: stránka mluví o runě, ne o básních; pořád táž runa** (2026-12-14 večer, ke stránkám Tiwazu pro všechny osy, které
+     vyprávěly o pramenech): *„jenze tvoje priklady to berou hodne ze siroka. me asi nejde o to ze ma byt zmineno ze to je z nejake basne.
+     to neni dulezite. ma to byt porad stejna runa. to co je v basni muze runu popisovat v jinem uhlu ale kdy to zacnme rikat neco
+     o ruznych basni je to jen wikipedia.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

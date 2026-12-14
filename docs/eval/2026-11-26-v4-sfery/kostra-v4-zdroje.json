@@ -1636,6 +1636,19 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H147": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (2026-12-14 večer); reaguje na devět stránek Tiwazu, z nichž pět vyprávělo o prameni",
+   "otazka": "„asi“ stojí u toho, o co mu jde, ne u směru: že má jít o tutéž runu a že řeči o básních jsou „jen wikipedia“, říká bez výhrady",
+   "puvod": {
+    "otisk": "4448d7469354",
+    "kde": [
+     "2026-12-14 22:28 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

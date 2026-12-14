@@ -52,6 +52,13 @@ skončily na jedné ose — owner: *„neni to ono“*. Proto se napřed hledá,
 3. **Žádná věta portrétu se neopakuje doslova.** Po napsání položit stránku vedle portrétu a vedle předchozích stránek a opakování škrtnout.
 4. Délka podle „ceny“: čtyři krátké odstavce, kolem 80 slov.
 5. Co je v textu navíc proti popisu (spojovací věta, shrnutí), se u textu **označí**, aby owner viděl, co není jeho.
+6. **Pramen v textu nezazní** (owner 2026-12-14: *„kdy to zacnme rikat neco o ruznych basni je to jen wikipedia“*). Z básně nebo
+   starého textu se bere jen to, co runu ukazuje z jiného úhlu, a řekne se to jako věc o runě samé. Zakázané obraty: „jedna stará
+   báseň“, „Edda říká“, „badatelé soudí“, letopočty, jména rukopisů. Odkud věc je, stojí v hesle runy, ne ve stránce.
+   Mýtus vyprávěný jako děj (Týr a vlk) smí; výklad o tom, kde je zapsaný, ne.
+7. **Je to pořád táž runa** (owner: *„ma to byt porad stejna runa“*). Každá stránka musí být poznat jako tentýž Tiwaz z portrétu —
+   nový úhel se k němu váže (šíp, směr, cena), nestojí vedle něj jako samostatná zajímavost. Co se k portrétu přivázat nedá bez
+   tvrzení, které pramen nedává, se jako stránka nepíše a zůstane v hesle (u Tiwazu „sněm“).
 
 ## 4. Před tím, než text uvidí owner
 1. Přečíst po sobě každou větu zvlášť: dává smysl sama? Netvrdí něco o čtenáři? Není to pokyn? Neutěšuje?

@@ -20,7 +20,8 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 11 Šířka Tiwazu: hodnocení Gemini, ověření pramenů, kontrast se sousedy | 🔶 prameny ověřené (odkud, je u každého řádku); texty owner neviděl |
 
 | 12 Jak docílit šířky: mapa dveří, osy, heslo Tiwazu | ✅ owner: *„ano osy“* (H146) |
-| 13 Všechny stránky Tiwazu, jedna pro každou osu | 🔶 napsáno na ownerovo *„napis vsechny stranky“*; owner neviděl |
+| 13 Všechny stránky Tiwazu, jedna pro každou osu | ❌ owner: moc ze široka, mluví o básních — *„je to jen wikipedia“* (H147); platí přepis v oddílu 14 |
+| 14 Přepis: stránka mluví o runě, pramen v textu nezazní | 🔶 owner neviděl |
 
 **Heslo Tiwazu (encyklopedie, zdroj pravdy o runě):** [docs/runy/tiwaz.md](../../runy/tiwaz.md).
 **Jak texty vznikají (aby to zopakovala kterákoli session):** [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md).
@@ -508,4 +509,41 @@ Stránky mají záměrně různou stavbu. Pořadí níž je pořadí os v hesle,
 3. „Proti vlastní straně“ jako jediná mluví dnešními obrazy (chodba, rozhodčí); mezi starými texty může trčet, nebo právě osvěžit.
 4. Pořadí pro čtenáře a kolik stránek životní runa unese — nenavrhuji, dokud owner neřekne, které stránky bere.
 5. Slepý čtenář nic z toho nečetl; pokyn pro něj na tuhle vrstvu neexistuje.
+
+## 14. Přepis: stránka mluví o runě, pramen v textu nezazní
+Owner 2026-12-14 (H147) ke stránkám z oddílu 13: *„jenze tvoje priklady to berou hodne ze siroka. me asi nejde o to ze ma byt zmineno ze
+to je z nejake basne. to neni dulezite. ma to byt porad stejna runa. to co je v basni muze runu popisovat v jinem uhlu ale kdy to zacnme
+rikat neco o ruznych basni je to jen wikipedia.“*
+**Owner chce, abych** z básní a starých textů vzal jen to, co runu ukazuje z jiného úhlu, a řekl to jako věc o runě samé — tak, aby
+to byl pořád týž Tiwaz jako v portrétu, bez řečí o tom, odkud to je.
+**Vada oddílu 13:** stránky „znamení“, „co zbylo po vlkovi“, „jméno v řeči“, „sněm“ a „runa vítězství?“ vyprávěly o pramenech
+(*one old verse*, *the Edda records*, *scholars take*). Původ patří do hesla runy, ne do textu pro člověka.
+
+**Znamení** (obsah: staroanglická báseň)
+> Tiwaz is also a sign, and a sign does not fight.⁺ It keeps faith. It holds its course above the mists of night and does not fail.
+>
+> An arrow in flight is over in a moment. This is the same direction held so long that others can travel by it.⁺
+
+**Co zbylo po vlkovi** (obsah: islandská a norská báseň)
+> Tiwaz is known by what it lacks. One-handed. What the wolf left.
+>
+> Nothing in the rune hides the missing hand or makes it noble.⁺ It is counted, and that is all — and the one who lacks it is still
+> the one the others look to.⁺
+
+**Dvě míry** (obsah: Edda, slova *týhraustr* a *týspakr*)
+> Two things were once measured by Tiwaz: courage and good sense. Whoever went further than the rest and did not hold back was
+> Týr-brave. The wisest was Týr-wise.
+>
+> Peace was never measured by it. Tiwaz does not settle things between people. It is what one of them looks like after deciding.⁺
+
+**Vítězství** (obsah: Edda, Sigrdrífumál, ownerův popis)
+> Tiwaz is the rune cut on the sword-hilt by those who want to win, and it does have a say in who wins.
+>
+> But the one story it carries is not a victory. It is the hand.⁺
+>
+> So whatever Tiwaz gives to winning passes through that.⁺ It does not say: win. It asks what one stands behind.
+
+**První z osmi** — beze změny (o pramenech nemluvila). **Proti vlastní straně**, **příliš daleko**, **konec** — beze změny.
+**Sněm** — nepřepsáno a navrhuji ho mezi stránky nedávat: bez zmínky o oltáři a badatelích by z něj zbylo tvrzení, které pramen přímo
+nedává (že Tiwaz patří ke sněmu). Zůstává v hesle jako osa G.
 
