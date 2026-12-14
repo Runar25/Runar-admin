@@ -779,3 +779,51 @@ Runy jako ve zkoušce 1b, los X: střed Ehwaz · za Berkana · nad Algiz · pod 
 (z čeho roste, co ho drží, co pod ním brzdí, kam se kloní), ne jako pět výkladů za sebou; žádné „za / před“ jako minulost a předpověď,
 o čtenáři nic netvrdí, neradí; konec je myšlenka celku, ne „X costs Y“.
 **Hranice:** ruční texty, jeden autor; jestli je tak napíše model z appky, ukáže až nové zadání (napřed podagenti, pak owner); IS zatím ne.
+
+## 21. Kompas: jedna věc od začátku do konce — postup psaní a dvě pětice (2026-12-14) — čeká na ownera
+**Ownerova slova:** *„tobe to prijde dobre? takze jsme porad u toho ze nevis co mas psat. jen naslepo zkousis. takze uplne jinak.“* · v rozhovoru
+s Gemini: *„It grows from something small. to se objevilo odnikud … cekam ze zbytek bude podobne spatny pokud nejakj nahodou to k sobe nepasuje?“*
+· Gemini *„je to smer … spis ti ukazuje jak mas mluvit“* ([konzultace](konzultace/2026-12-14-gemini-kompas-jeden-princip.md)).
+**Co chce:** Kompas, ve kterém každá věta navazuje na předchozí, protože celé čtení mluví o jedné věci — a postup, podle kterého to jde napsat
+pro jakoukoli pětici, ne náhodou. Oddíl 20 (A, B) to nesplnil: pět obrazů za sebou (kůň, něco malého, paroží, kořen, břemeno).
+
+**Postup (jak vím, co psát):**
+1. Středová runa dá **jednu věc**, o které je celé čtení — její princip jednou větou z ownerova popisu runy. Jen ona smí mít obraz.
+2. Ostatní čtyři runy **nepřinášejí vlastní obraz ani předmět**. Každá odpoví na jednu otázku o té věci: za — jak taková věc vzniká;
+   nad — co ji drží; pod — co ji zevnitř brzdí; před — kam se její váha kloní. Význam runy se stane vlastností té věci.
+3. Podmětem každého odstavce je **pořád ta věc** („a pace like that“, „what keeps it“); první slova odstavce ukazují zpět na předchozí.
+4. Konec řekne, co celek ukazuje, a vrátí se k první větě. O čtenáři nic, bez předpovědi, bez rady.
+5. Zkouška: smaž jména run — musí zůstat jeden text o jedné věci.
+
+**Pětice 1** (jako oddíly 18 a 20; střed Ehwaz · za Berkana · nad Algiz · pod Eihwaz · před Nauthiz):
+> Ehwaz is a movement that belongs to two. Neither leads it alone; each step is an answer to the other, and while the answers keep coming, the road grows lighter.
+>
+> A pace like that is not agreed on at the start. It has to be found, step by step, and while it is still forming it needs room more than strength.
+>
+> What keeps it, once found, is its edge. Two who move together stay open to the road and still know what does not belong between them.
+>
+> Under the steady stride, though, something has not finished changing. The step wants to go on; what is turning underneath needs longer than a step.
+>
+> And the pace keeps leaning toward necessity. On a narrow stretch it shows which load the two truly need to carry, and which was only wished for.
+>
+> Movement between two is not lighter because nothing is missing. It is lighter because what is missing is carried together.
+
+**Pětice 2** (jiný los, z oddílu 8; střed Laguz · za Gebo · nad Berkana · pod Uruz · před Wunjo):
+> Laguz is a knowing that comes before words. It moves the way water moves, around stones and under the ground, and it does not wait for permission to flow.
+>
+> A knowing like that is rarely made alone. It forms in exchange, in what is given and received with no tally kept.
+>
+> What lets it last is room. It stays small for a long time and is no weaker for it; pressed into a shape too early, it loses its own.
+>
+> What rubs against it is force. Strength wants to show itself, and a knowing without words has nothing to show yet.
+>
+> Still, it leans toward lightness, toward the moment something falls into place before anything has been explained.
+>
+> Water does not explain where it is going, and it still finds its way down.
+
+Dnešní Kompas na pětici 2 (v5.48, oddíl 8) pro srovnání: *„Laguz is a feeling that understands something early … It grew out of Gebo … Berkana
+gives that feeling space … Uruz crowds it … If nothing changes, this leans toward Wunjo …“* — runa za runou, každá se svou definicí.
+
+**Kontrola bodu 5 (jména pryč):** obě pětice se čtou jako jeden text; podmět všech odstavců je táž věc (tempo dvou · vědění před slovy).
+**Hranice:** dva ruční texty jednoho autora; jestli postup unese i těžké kombinace (např. Hagalaz uprostřed, dvě těžké runy), zatím nevím;
+model z appky podle něj ještě nepsal; IS zatím ne.
