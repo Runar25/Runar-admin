@@ -1662,6 +1662,19 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H149": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (2026-12-14 večer); oba odkazované rozhovory přečteny celé; výhrada (ruka a vlk, básně to dělají těžší, šířka z významu runy) je ownerova věta ke Gemini, opsaná doslova v pracovním listu životní runy, oddíl 15 — do owner-slova-gemini.json zatím nepřidána",
+   "otazka": "„je to jeden pohled“ říká, že odpověď Gemini není rozhodnutí; směrem je pokyn vytáhnout z druhého rozboru Tiwazu to zajímavé a ownerova výhrada ke Gemini",
+   "puvod": {
+    "otisk": "86e337c6ead9",
+    "kde": [
+     "2026-12-14 22:45 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

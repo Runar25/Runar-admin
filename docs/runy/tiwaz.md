@@ -33,6 +33,21 @@ Osa = samostatný pohled na runu. Dvě stránky nesmí stát na téže ose (prav
 | **J první z osmi** | Tiwaz otevírá třetí osmici run. Že rod nese Týrovo jméno (kód `aett: 'tyr'`), je novodobé: skupinám se *ætt* říká v moderní době a původní jména nejsou známa | kód · en.wikipedia „Elder Futhark“, 2026-12-14 | ověřeno, že jméno rodu **není** z pramene | „první z osmi“ 🔶 |
 | **K vítězství** | prameny Týrovi vítězství dávají: *„hann ræðr mjök sigri í orrostum“* (má velké slovo v tom, kdo zvítězí v bitvě) · *„Sigrúnar skaltu kunna, ef þú vilt sigr hafa, ok rísta á hjalti hjörs … ok nefna tysvar Tý“* (kdo chce zvítězit, ať ryje vítězné runy na jílec meče a dvakrát jmenuje Týra). Ownerovo *„Neříká: vyhraj“* je tedy 🔧 náš výklad proti důrazu pramene, ne oprava omylu | 📜 Gylfaginning 25 · Sigrdrífumál 6 · 👤 popis A | heimskringla.no, původní text, 2026-12-14 | „runa vítězství?“ 🔶 |
 
+### 3a. Osy z významu (z nich se píšou stránky životní runy; osy B–K výš zůstávají jako zákulisí a pro výklad 1:1)
+Owner 2026-12-14: šířka má jít z významu runy, ne z dalších pramenů; ruka a vlk jen jednou. Zdroj: 👤 ownerova věta *„It take courage
+to soften“* a 🔧 druhý rozbor Tiwazu od Gemini (rejstřík: `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md`,
+rozhovor 1); slovník terapie nepřebrán.
+| osa | co říká | stránka |
+|---|---|---|
+| **L pevnost není tvrdost** | ztvrdnout je obrana, povolit chce sílu; hranici drží páteř, ne brnění; síla, která může udeřit a neudeří | „páteř, ne brnění“ 🔶 |
+| **M tichá hranice** | pevná hranice nekřičí; ne bez nenávisti, ano bez ztráty sebe | „tichá čára“ 🔶 |
+| **N co pouští** | poslední slovo, výhru v hádce, potlesk; drží si směr | „co pouští“ 🔶 |
+| **O zaseknutý Tiwaz** | nekonečné vážení, jestli je volba správná; nic se nevzdá, protože se nic nevybere | „šíp, který nevyletí“ 🔶 |
+| **H příliš daleko** (zpřesněno) | ztuhlost · oběť s účetní knihou · pravda jako případ proti někomu · klid jako zamčené dveře | „příliš daleko“ 🔶 |
+| **I mezi sousedy** (doplněno) | vykročí na cestu, kterou slunce osvítilo; drží místo, kde může bříza růst | „mezi sluncem a břízou“ 🔶 |
+**Pro Lucernu 1 (ne pro životní runu):** situace z rozboru — nevrátit výčitku a zůstat v místnosti · pustit poslední slovo ·
+přiznat chybu bez výmluv · zůstat věcný pod cizím křikem · pustit kontrolu nad každým detailem.
+
 **Rozpory, které mapa odkryla (neřešeno):** (1) `RUNAR_MYTOLOGIE.md` řadí Tiwaz k bílým nocím (květen–červen), kalendář životní
 runy ho má 27. 2. – 13. 3.; (2) klíčová slova v kódu (*warrior spirit*) proti ownerovu popisu (*neříká: vyhraj*).
 
@@ -45,4 +60,5 @@ Znění bydlí v pracovním listu, dokud nejsou schválená celá: `docs/eval/20
 | jedna strana · natažený šíp · druhá síla · klid | A, A, H, A | ❌ *„neni to ono“* — čtyři stránky na jedné ose | list oddíl 10.4 |
 | sousedé | I | 🔶 | list oddíl 11.3 |
 | zástava | B | 🔶 | list oddíl 11.4 |
-| znamení · co zbylo po vlkovi · jméno v řeči · proti vlastní straně · sněm · příliš daleko · první z osmi · runa vítězství? · konec s otázkou | C, D, E, F, G, H, J, K, otázka runy | 🔶 owner 2026-12-14 *„napis vsechny stranky“*; neviděl | list oddíl 13 |
+| znamení · co zbylo po vlkovi · jméno v řeči · proti vlastní straně · sněm · první z osmi · runa vítězství? (i přepis bez pramenů) | C, D, E, F, G, J, K | ❌ *„porad pise o ruce, vlkovi … tohle neni ta sirka“* | list oddíly 13, 14 |
+| páteř, ne brnění · tichá čára · co pouští · šíp, který nevyletí · příliš daleko · mezi sluncem a břízou · konec s otázkou | L, M, N, O, H, I, otázka runy | 🔶 owner neviděl | list oddíl 15.3 |

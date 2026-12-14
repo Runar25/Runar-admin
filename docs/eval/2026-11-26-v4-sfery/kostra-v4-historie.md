@@ -342,11 +342,15 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      vyprávěly o pramenech): *„jenze tvoje priklady to berou hodne ze siroka. me asi nejde o to ze ma byt zmineno ze to je z nejake basne.
      to neni dulezite. ma to byt porad stejna runa. to co je v basni muze runu popisovat v jinem uhlu ale kdy to zacnme rikat neco
      o ruznych basni je to jen wikipedia.“*
-
 148. **Výklady: runy, které na sebe reagují, přinášejí do výkladu něco navíc; Tiwaz je předloha popisu runy, ne obsah výkladu** (2026-12-14
      večer, po zastavení Kompasu a otázce, jestli má počkat na hesla encyklopedie): *„ok. udelej si poradek. tec to byl velky chaos! to jak s polu
      runy reaguji. mi prijde jako hodne zajimave. neco co do sreadu vnasi neco navic. to jak budou presne vypada sready z encyklopedie neni jasne.
      nebude to tyr a vlk. to slozi jako predloha toho co popisuje runu tiwaz.“*
+149. **Životní runa: šířka z významu runy, ne z dalších pramenů; vytáhnout zajímavé z druhého rozboru Tiwazu** (2026-12-14 večer, s odkazy
+     na dva rozhovory s Gemini — v prvním ownerova výhrada k přepsaným stránkám, druhý je starší rozbor Tiwazu): *„napsal jsem to gemini.
+     co vidim jako problem.“* · *„je to jeden pohled. dam ti jeste jiny rozbor tiwaz. zkus z toho vytahnout neco zajimaveho.“* Výhrada
+     sama je řečená ke Gemini (doslova v pracovním listu životní runy, oddíl 15): pořád ruka a vlk, další básně to dělají těžší, šířka má
+     jít z významu runy.
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

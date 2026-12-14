@@ -21,7 +21,8 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 
 | 12 Jak docílit šířky: mapa dveří, osy, heslo Tiwazu | ✅ owner: *„ano osy“* (H146) |
 | 13 Všechny stránky Tiwazu, jedna pro každou osu | ❌ owner: moc ze široka, mluví o básních — *„je to jen wikipedia“* (H147); platí přepis v oddílu 14 |
-| 14 Přepis: stránka mluví o runě, pramen v textu nezazní | 🔶 owner neviděl |
+| 14 Přepis: stránka mluví o runě, pramen v textu nezazní | ❌ owner ke Gemini: pořád ruka a vlk, *„tohle neni ta sirka“* — překonáno oddílem 15 |
+| 15 Šířka z významu runy: pohledy z druhého rozboru Tiwazu, nové stránky | 🔶 owner neviděl |
 
 **Heslo Tiwazu (encyklopedie, zdroj pravdy o runě):** [docs/runy/tiwaz.md](../../runy/tiwaz.md).
 **Jak texty vznikají (aby to zopakovala kterákoli session):** [docs/postup-zivotni-runa.md](../../postup-zivotni-runa.md).
@@ -556,4 +557,95 @@ cestě“), nepřebírám ho.
 daleko, konec; nechat jen v hesle sněm, co zbylo po vlkovi, první z osmi, vítězství, proti vlastní straně. Můj pohled: sedí —
 „co zbylo po vlkovi“ je třetí stránka o ruce, „vítězství“ říká podruhé to, co má portrét (*winning alone does not say the road made
 sense*), „proti vlastní straně“ stylem trčí. Výběr je na ownerovi.
+
+## 15. Šířka z významu runy, ne z pramenů
+**Ownerova slova.** Ke Gemini (https://share.gemini.google/ESHuc9dxPAuk), k přepisu z oddílu 14: *„porad pise o ruce, vlkovi, to uz
+pribeh samotny o vlkovy byl dobry, ale tohle neni ta sirka. ma otevirat dvere ma vytvaret napady, ale ty musi byt prepsany tak aby to
+nebyla uz zadna ruka. tyhle dalsi basne atd nam to delaji jen tezsi. potrebujeme sirku udelat jinak, kazda runa ma vyznam a to je zatim
+to nejlepsi. ale z toho bych chtel dostat tu sirku.“* V chatu (H149): *„je to jeden pohled. dam ti jeste jiny rozbor tiwaz. zkus z toho
+vytahnout neco zajimaveho.“* Druhý rozbor: https://share.gemini.google/9yWmQdvLQKKe („Perspectives on Tiwaz“), začíná ownerovou větou
+*„Tiwaz. It take courage to soften.“*
+**Owner chce, abych** šířku bral z významu runy a z druhého rozboru Tiwazu vytáhl pohledy, které stojí za stránku — bez ruky, vlka
+a básní; příběh o vlkovi zazní jednou.
+**Co tím padá:** oddíly 11–14 hledaly šířku v dalších pramenech. Prameny zůstávají v hesle jako zákulisí; stránky z nich psané
+(zástava, co zbylo po vlkovi, dvě míry, vítězství, znamení) jsou překonané.
+
+### 15.1 Co je v druhém rozboru zajímavého (jen význam; slovník terapie nepřebírám — 4J9)
+| # | pohled | jádro vlastními slovy | proč stojí za stránku |
+|---|---|---|---|
+| 1 | **odvaha změknout** (ownerova věta) | ztvrdnout je obrana, která přijde sama; povolit vyžaduje sílu. Hranici drží páteř, ne brnění na hrudi | úplně jiná osa než směr a cena: pevnost × tvrdost |
+| 2 | **tichá hranice** | slabá hranice potřebuje křik a zdi; pevná je klidná. Jasné ne bez nenávisti, jasné ano bez ztráty sebe | Tiwaz mezi lidmi, bez boje |
+| 3 | **co pouští** | poslední slovo; výhru v hádce, když by stála to, oč v ní šlo; potlesk | „cena“ v malém a bez ruky |
+| 4 | **síla, která se nepoužije** | ví, že může ublížit, a neútočí — tím dělá místo jemnosti | patří k 1; samostatně ne |
+| 5 | **vlastní střelka** | jedná podle svého, ne ze strachu z odmítnutí ani pro potlesk | blízko 3; spojeno |
+| 6 | **stíny** | účetní kniha obětí · pravda jako zbraň („stavím případ, ne řešení“) · klid, který je zamčené dveře · tunel | „příliš daleko“ přesněji |
+| 7 | **zaseknutý Tiwaz** | nekonečné vážení, jestli je volba správná a spravedlivá; cena se nezaplatí, protože se nevybere | strana „když chybí“, kterou ownerův popis nemá |
+| 8 | **sousedé** | slunce cestu osvítí, Tiwaz na ni vykročí; drží místo, kde může bříza růst; bez ní ztuhne v chladnou přísnost | doplňuje stránku sousedů |
+Situace z partnerství a práce (přiznání chyby, klid pod cizím křikem, poslední slovo) jsou látka pro **Lucernu 1** (jeviště vztahy,
+práce), ne pro životní runu — zapsáno v hesle.
+
+### 15.2 Jak z významu dostat šířku u každé runy (oprava postupu, návrh)
+Význam runy se nevypisuje, **ptáme se ho**. Otázky, které u Tiwazu daly různé stránky: (1) co runa je; (2) za co se dá zaměnit a čím
+se od toho liší; (3) jak vypadá, když nejedná; (4) čeho se vzdává; (5) kam zajde, když je jí moc; (6) co se stane, když chybí nebo se
+zasekne; (7) čím je mezi sousedy; (8) otázka runy. Není to pevné pořadí ani počet stránek: otázka, na kterou runa nemá vlastní
+odpověď, stránku nedostane. Mýtus, má-li ho runa, zazní **jednou**, v portrétu.
+
+### 15.3 Stránky Tiwazu z významu (pracovní angličtina, neověřená korpusem; bez ruky, vlka a básní)
+Portrét ✅ (oddíl 8) zůstává první a jako jediný nese Týra. Všechno níž je nad ownerův popis (zdroj: druhý rozbor a ownerova věta).
+
+**Páteř, ne brnění** (otázka 2)
+> Tiwaz is firm, and firmness is easily mistaken for hardness.
+>
+> Hardness is armor. It is worn on the outside, and it is there because something might get in. Tiwaz is closer to a spine: it holds
+> from within, and so the front can stay open.
+>
+> That is why Tiwaz can be gentle. It takes courage to soften, and only what stands on its own axis can afford to.
+
+**Tichá čára** (otázka 3)
+> A line that has to be shouted is not yet a line.
+>
+> Tiwaz draws its boundary quietly. Its no carries no hatred, and its yes gives nothing of itself away. It can strike and does not —
+> and that is what leaves room beside it.
+
+**Co pouští** (otázka 4)
+> Tiwaz gives things up, and not only great ones.
+>
+> It can let the last word go. It can lose an argument when winning would cost what the argument was about. It does not wait for
+> applause before it moves, and it does not stop when the applause does.
+>
+> What it keeps is the direction.
+
+**Šíp, který nevyletí** (otázka 6)
+> There is a way for Tiwaz to fail that looks like care.
+>
+> The arrow is drawn, and the weighing begins: is the direction right, is it fair, is it worth the price. The weighing does not end.
+> Nothing is given up, because nothing is chosen.
+>
+> An arrow can stay drawn a long time. It cannot stay drawn for ever and still be an arrow.
+
+**Příliš daleko** (otázka 5; přepsáno)
+> Each strength of Tiwaz has a way of going too far.
+>
+> Holding the line can outlast the reason for it. Then it is only stiffness.
+>
+> Giving something up can become a habit that keeps a ledger.
+>
+> Being right can turn into a case built against someone.
+>
+> And calm can be a locked door.
+
+**Mezi sluncem a břízou** (otázka 7; přepsáno)
+> Before Tiwaz stands the sun. It lights the road and chooses nothing. After Tiwaz stands the birch, the first green branch, which
+> grows whatever it is given and cannot be aimed.
+>
+> Tiwaz is the narrow place between them: it steps onto the road the light has shown. And it holds the ground where something small
+> can grow. Without that, it stiffens into a line and nothing else.
+
+**Konec** (otázka 8; otázka runy z ownerova popisu)
+> What is important enough to you that it is worth carrying the price it brings?
+
+### 15.4 Co o tom nevím
+1. Jestli „páteř, ne brnění“ a „tichá čára“ nejsou jedna stránka (obě o pevnosti bez boje).
+2. Jestli konec unese samotnou otázku bez úvodní věty.
+3. Slepý čtenář nečetl; angličtina neověřená; islandsky nic.
 

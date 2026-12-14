@@ -11,6 +11,9 @@ jak ty dva texty vznikly; kroky 5–7 (gradace, most, islandština) jsou zatím 
 Owner 2026-12-14: *„potrebujeme sirku, jak ji docilit? tohle bude problem u kazde runy. proto tohle delame dokonale, aby to mela pak kazda
 dalsi runa jednodusi, protoze uz vime co hledame a tvorime.“* První pokus (stránky Tiwazu 3–6) bral jen ownerův popis a čtyři stránky
 skončily na jedné ose — owner: *„neni to ono“*. Proto se napřed hledá, teprve pak píše. Vzor: `docs/runy/tiwaz.md`, oddíl 3.
+⚠️ **Oprava téhož večera:** stránky psané z dalších pramenů owner odmítl (*„porad pise o ruce, vlkovi … tyhle dalsi basne atd nam to
+delaji jen tezsi. potrebujeme sirku udelat jinak, kazda runa ma vyznam … z toho bych chtel dostat tu sirku“*). Devět míst níž proto
+slouží **heslu runy** (zákulisí: odkud co je, co je ověřené). **Stránky pro člověka berou šířku z významu runy** — oddíl 1a.
 1. **Osa popisu.** Přečíst celý ownerův popis runy v `RUNAR_POPISY_RUN.md` a napsat jeho hlavní osu **jednou větou**. Všechno, co ji
    jen rozvádí, je táž osa.
 2. **Projít devět míst a z každého zapsat, co doslova říká** (ne co si o runě pamatuji):
@@ -33,6 +36,23 @@ skončily na jedné ose — owner: *„neni to ono“*. Proto se napřed hledá,
 5. Mapa se zapíše do hesla runy (`docs/runy/<runa>.md`) **dřív**, než vznikne první text. Rozpory, které odkryje, se zapíšou tamtéž.
 6. Přečíst kartu životní runy a jádro kostry (`kostra-v4.md`, 4J2, 4J3, 4J5, 4J9) a zákaz z 2026-09-27: text je o runě, ne o povaze
    člověka (`RUNAR_DECISIONS.md` 2026-09-27 (7)).
+
+## 1a. Šířka stránek: ptát se významu runy 🔶 (návrh podle Tiwazu; owner stránky neviděl)
+Význam runy se nevypisuje, klade se mu osm otázek. Stránku dostane jen otázka, na kterou má runa **vlastní** odpověď; pořadí ani
+počet nejsou pevné.
+| # | otázka | u Tiwazu |
+|---|---|---|
+| 1 | co runa je | portrét |
+| 2 | za co se dá zaměnit a čím se od toho liší | pevnost není tvrdost: páteř, ne brnění |
+| 3 | jak vypadá, když nejedná | tichá čára |
+| 4 | čeho se vzdává | poslední slovo, výhra, potlesk |
+| 5 | kam zajde, když je jí moc | účetní kniha, případ proti někomu, zamčené dveře |
+| 6 | co se stane, když chybí nebo se zasekne | šíp, který nevyletí |
+| 7 | čím je mezi sousedy | mezi sluncem a břízou |
+| 8 | otázka runy | z ownerova popisu, jen na konci |
+Pravidla k tomu: **mýtus zazní jednou, v portrétu** (u Tiwazu ruka a vlk už na žádné další stránce) · odpovědi se hledají v ownerově
+popisu a v rozborech runy, které owner přinesl; co je nad popis, se označí · slovník terapie a rady se nepřebírají (jádro 4J9, 4J3) —
+z rozboru se bere myšlenka, ne jeho řeč · situace z partnerství a práce patří Lucerně 1, ne životní runě.
 
 ## 2. Portrét (první text)
 1. **Podmětem je runa.** Popisuje se jako postava: co je, co potřebuje, čeho se vzdává, kam zajde, když jde příliš daleko, co v ní zůstává.
