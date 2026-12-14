@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-14 19:30:00",
+ "session": "1eb06694-9b7a-4085-9109-b701a8016683",
+ "lane": "CODE-read",
+ "citace": "cely je rozhazeny? pritom ty jsi ten co resi V4 a kostru ktera je organizovana, ale novou vec proste chaos?\nza me jsi nebyl schopny urdzet co je tvoje hlavni prace.\nkoncis a tvoji praci prebira nekdo jiny. vsechno uloz a jdes pryc.",
+ "co": "Návrh encyklopedie run lab psal ve čtyřech dávkách jako oddíly rozboru (README 5, 9, 12, 13), každá opravovala předchozí, a celý návrh na jednom místě vznikl až na ownerovu otázku. Kostra V4 přitom ukazuje, jak se nová věc staví: jeden dokument se strukturou, stavem a místem pro každou část. K tomu: pravidlo „každá položka má definici“ lab neověřil proti tomu, co encyklopedie může splnit; tři varianty životní runy byly popsané krátce a bez příkladu, owner je nepochopil a odmítl; citaci ownera („Tahle csst se mi libi“) lab použil bez kontextu.",
+ "kde_bydlelo": "docs/eval/2026-11-26-v4-sfery/kostra-v4.md (Jak číst, Kam co zapsat: nový pojem = řádek Na stole, karta až přežije) a docs/eval/2026-11-26-v4-sfery/kostra-stavba-navrh.md (proč rozcestník a karty); paměť always-show-reading-samples (ukázat na příkladu)",
+ "trida": "ukázáno-přejito",
+ "zabrani": "docs/eval/2026-12-14-encyklopedie-run/PREDANI.md oddíl „Na co si dát pozor“ pro session, která práci převezme; celý návrh je v navrh-encyklopedie.md a README odkazuje jen na něj. Kontrola, která by to chytila (lab s víc návrhovými oddíly bez jednoho souhrnného dokumentu), neexistuje — na ownerovo rozhodnutí.",
+ "_co": "Založeno ručně (CODE-read) ze zprávy ownera 2026-12-14. Třídy: nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné."
+}
