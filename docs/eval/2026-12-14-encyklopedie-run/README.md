@@ -1,6 +1,6 @@
 # Encyklopedie run — rozbor návrhu, slepá místa, tři jiná řešení a doporučení (CODE-read, 2026-12-14)
 
-**Stav labu:** otevřeno — rozbor a návrh, nic se nestaví, dokud owner neodpoví na otázky v oddílu 11. Bez API.
+**Stav labu:** otevřeno — rozbor a návrh, nic se nestaví, dokud owner neodpoví na otázky v oddílu 12.9 (oddíl 11 je zčásti zodpovězený). Bez API.
 **Zdroj:** tři rozhovory ownera s Gemini, přečtené celé (2026-12-14): rejstřík a kam myšlenka došla v
 [../2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-encyklopedie-2026-12-14.md).
 **Na kostře:** řádek „Na stole“ v [../2026-11-26-v4-sfery/kostra-v4.md](../2026-11-26-v4-sfery/kostra-v4.md); karta vznikne, až owner rozhodne, kde
@@ -153,7 +153,7 @@ začaly fungovat.
    téhle runy neříkat (4J5), vazba na runu vedle při tahu víc kamenů.
 2. Otázky pro 1:1 od Gemini jsou dobrý základ, ale podsouvají („What in your life are you still tending out of habit…“). U stolu je kontroluje
    člověk, v appce by neprošly. Proto patří jen do pohledu vykladače.
-3. **Poznámky ze sezení s klientem nikdy do repa** (stejně jako čtení z appky): soukromě v databázi, jen pro admina.
+3. ~~Poznámky ze sezení s klientem do databáze~~ — opraveno v 12.6: poznámky si dělá ten, kdo výklad dostává; vykladač si zapisuje, jak by věc řekl příště.
 4. Struktura musí unést, že výklad 1:1 jednou dostane i jiný vykladač než owner — proto značky původu a hranice zón už teď.
 
 ## 8. Co dalšího by systém obohatilo
@@ -186,6 +186,131 @@ začaly fungovat.
 
 ## 11. Otázky na ownera
 1. Má encyklopedie být jeden domov run, do kterého se přestěhuje, co už máme (sféry a síly, obrazy, napětí, mytologie), místo nového souboru vedle?
-2. Má být celá v angličtině včetně části pro výklad 1:1, a tvé popisy run zůstat česky jako páteř, na kterou se odkazuje?
+2. ~~Má být celá v angličtině…?~~ — owner: EN a IS, islandština primární (12.6).
 3. Smí šestitýdenní cesta být otevřená pro jakoukoli runu z Kolekce, ne jen pro vlastní životní runu?
 4. Začneme Kenazem celým svisle a druhá bude Hagalaz kvůli těžké runě?
+
+## 12. Ownerova odpověď (2026-12-14) a co z ní plyne
+Owner odpovídal na body zprávy (číslo = bod zprávy). Doslova: *„nic nikam nedavame nasilim, ale premyslime nad tim jako to plni funkci nebo jestli
+to plni to co by melo. tazke jako vzdy musi byt popsano proc a za jakym ucelem je to receno a kam to ma jit pokud nekam. ptati pro vsechno bez
+definice. jen veta bez definice neni to co mi delame.“* · *„bude to potreba predelat aby to melo flow. jedno vede k druheme, prirozene.“* ·
+*„mas lepsi napad na zivotni runu? navrhni 3 jine varianty … ma gradovat stejne jako cele single steni od denni runy az to lucernu. nema byt udelana
+stejne!!!“* · *„1:1 bude i IS. to je nas primarni jazyk.“* · *„vzdy se vymysli alespo tri navrhy a vybere se znej ten nejlepsi, jelikoz mi prijde ze
+ten prvni je vzdy ten co se nejvice podoba vyznamu runy“* · *„je potreba vymyslet system jak urcit ktera slova jsou pro runu stezejni … z databaze
+odskrtavaji jelikoz je na ne udelany a hlavne schvaleny obraz“* · *„poznamky si ma delat ten kdo dostane vyklad, a vykladac si dela poznamky pro to
+jak by neco rekl jinak priste.“* · k otázkám: *„runove basne v originale? rekni vic., jeden zdroj ano.“* · *„en a IS jelikoz je to zdroj z ktereho
+budeme cerpat.“* · *„jak by jsi tohle navrhoval?“* (cesta pro jakoukoli runu) · *„ano.“* (Kenaz, pak Hagalaz).
+Otázka 1 (jeden domov run) zůstává otevřená: owner chce napřed vidět, jak by to fungovalo (oddíl 12.3).
+
+### 12.1 Věta o světle — odkud je a jakou má definici
+1. *„A někdy jako světlo, které ukáže něco, co bychom raději neviděli.“* stojí v popisu Kenazu, který owner vložil 2026-09-22 do session 12b7cce8
+   spolu se všemi popisy; popisy vznikly jeho zadáním *„Udělej mi čtení runy X. Jako bys mi říkal, co znamená.“* Hlavička `RUNAR_POPISY_RUN.md`
+   je vede jako ownerovy texty. Jestli větu napsal owner sám, nebo ji vrátil model a owner ji přijal, z přepisu nepoznám.
+2. **Funkci už plní:** z ní stojí sféra S1 Odhalení (`sfery-vrstvy.json`, citace) a pravidlo věty 3 v kartě single: *„u odhalení se věc nezmění,
+   ale už nejde nevidět“*. Bez ní by Kenaz byl jen příjemné poznání.
+3. **Pravidlo pro encyklopedii (owner):** každá položka nese definici — **proč** to tam je, **k čemu** to slouží, **kam** to smí jít (a kam ne)
+   a **odkud** to je. Položka bez definice je „jen věta“ a nikam nejde. Pro tuto větu: proč — Kenaz není jen příjemné poznání; k čemu — dává
+   sféře Odhalení napětí (vidět se nedá vzít zpátky); kam — sféra S1, věta 3 čtení, výklad 1:1; doslova do čtení ne (4J8); odkud — popis 2026-09-22.
+
+### 12.2 Flow — jedno vede k druhému
+Tabulka v oddílu 6 říkala jen, co která vrstva **nesmí** brát. To brání opakování, ale nedělá tok. Každá položka jeviště proto dostane dvě pole:
+**přebírá** (čím navazuje na konec předchozí vrstvy) a **přidává** (co nového jde dál). Kenaz S3, jen jako popis toku (ne věty pro appku):
+1. runa dne otevře otázku sféry (komu patří péče, kterou nikdo nevidí) → 2. čtení ji ukáže v ději (konvice × napůl psaná stránka) → 3. ✦
+   pojmenuje, co se ve větvi, která padla, ukázalo → 4. Zrcadlo to přenese z obrazu na lidi obecně → 5. Lucerna 1 do části života, kterou si
+   člověk vybral, přes **jinou sílu** runy → 6. Lucerna 2 ustoupí od myšlenky ke smyslům a k dnešnímu dni.
+Kontrola toku: slepý čtenář přečte celý kruh **v pořadí** a u každého kroku odpoví: navazuje na předchozí? přidává? — to dnešní čtenáři A a B
+nedělají, protože soudí věty jednotlivě.
+
+### 12.3 Jak by „kmen a pohledy“ fungoval — na příkladu
+**Co je kde.** Každá runa má složku. V ní jsou tři věci, ale **píše se jen do dvou**:
+1. **kmen** — všechno, co o runě víme, po položkách. Každá položka má definici (12.1). Příklad položky (Kenaz, síla V1):
+   - text: *„Neosvítí celý svět. Jen malý prostor před tebou“* (popis) + EN a IS znění
+   - proč: světlo Kenazu je malé, pozornost je omezená · k čemu: z ní stojí sféry S1, S3, S4 · kam: věta 2 a 3 čtení jako děj, Lucerna 1
+     (práce, směr), výklad 1:1, statické čtení; doslova do runy dne ne · odkud: popis 2026-09-22; staroanglická báseň (cen = pochodeň)
+   - slova: stěžejní / nosná / kulisy (12.5) · použito v: seznam schválených textů a obrazů (odškrtává stroj)
+2. **jeviště** — každý text, který jde ven (appka, web, hlas), jako záznam: EN a IS znění, ze které položky kmene bere, motiv, přebírá,
+   přidává, stav (návrh → slepě přečteno → schváleno ownerem). Appka čte **jen** tohle.
+3. **příručka** (výklad 1:1) se **nepíše ručně**: stroj ji z kmene vygeneruje jako čitelný text v IS a EN (síly, sféry, báseň, otázky, co neříkat).
+   Proto se nemůže rozejít s tím, co jde do appky.
+
+**Co se děje v praxi:**
+1. **Píšu novou Lucernu 1 pro Kenaz, jeviště Práce:** v kmeni vyberu sílu, kterou předchozí vrstvy kruhu nepoužily → napíšu 3 varianty →
+   stroj ukáže, jestli motiv v kruhu už není, a tři nejpodobnější existující texty → slepý čtenář vybere nejlepší → owner ano/ne → schválený
+   text se zapíše do jeviště a položka v kmeni ho má v „použito v“.
+2. **Uživatel otevře Lucernu:** appka vezme text z jeviště. Nic jiného nevidí.
+3. **Owner u stolu s klientem otevře Kenaz:** vidí příručku v islandštině — síly, sféry, báseň v originále, otázky do rozhovoru, co u téhle
+   runy neříkat. Napadne ho, jak něco říct líp → zapíše to k položce kmene jako návrh (12.6).
+4. **Někdo se zeptá „proč tahle věta v appce je?“:** záznam v jevišti ukáže položku kmene a její definici.
+**Co se přestěhuje:** síly a sféry ze `sfery-vrstvy.json`, obrazy z knihovny, lidské situace, napětí — do kmene, beze změny obsahu; staré
+soubory pak jen odkazují. Nic se nepíše dvakrát.
+
+### 12.4 Životní runa — tři jiné varianty (ne kruh single, ne šest týdnů od Gemini, ne dnešní jedno čtení)
+Ve všech třech je runa **runa tvého období roku**, ne „ty jsi Hagalaz“ (4J2). Gradace jde zvenku dovnitř, jako single od runy dne k Lucerně.
+
+**A — Kámen (od znaku k tobě), 7 kroků, krok za návrat:**
+1. **znak** — jak se runa ryje a proč má jen rovné čáry (dřevo, vlákno), kde ten tvar člověk potká v přírodě;
+2. **jméno** — co slovo znamenalo ve staré řeči a co z něj žije v dnešní islandštině;
+3. **báseň** — sloka runové básně v originále a v našem překladu (12.7), islandská první;
+4. **místo v řadě** — rod (aett), runa před a po, co ji obklopuje;
+5. **síly** — jak runu čteme dnes, ze kmene; nejméně čekaná síla až na konec;
+6. **tvůj čas** — tvůj půlměsíc: co se v ty dny děje v islandské přírodě, starý název měsíce, svátky;
+7. **pečeť** — jedna věta, která runu shrne, a místo pro jednu vlastní větu člověka.
+Krátká (7 textů na runu, 168 v EN pro 24 run), nese historii, kterou owner chce, a je úplně jiná než kruh: žádný obraz, žádná sféra.
+
+**B — Rok s runou (kalendář):** životní runa je půlměsíc roku, takže cestou je sám rok. Na šesti místech roku přijde **setkání**: runa
+období potká tvoji runu — sousední období, začátek tvého rodu, runa na opačné straně roku (půl roku od narození, druhá strana runy) a nakonec
+tvoje vlastní období kolem narozenin s celým portrétem. Tempo dává skutečný rok za oknem; každý rok se může vrátit s jinými setkáními.
+Stojí na vazbách runa–runa z kmene.
+
+**C — Stopy (z vlastních čtení):** síly životní runy jsou malá mapa. Když člověk ve svých čteních potká téma, které patří k síle jeho runy,
+nebo si runu vytáhne, ta část mapy se rozsvítí a Rúnar k ní přidá jeden odstavec. Když svítí celá, otevře se celý portrét i historie.
+Každý ji odkrývá v jiném pořadí; když se týden nic nestane, rozsvítí se jedna síla sama. Potřebuje paměť motivů (oddíl 8.1).
+
+**Doporučení:** A jako základ — je hotová v rozumném čase, nese nejvíc o runě a nejméně se podobá ostatnímu. B později jako roční rituál kolem
+narozenin. C až bude paměť motivů. Dnešní vygenerované čtení životní runy by se stalo vstupem do kroku 1, nebo by ho A nahradila.
+
+### 12.5 Obrazy: tři návrhy, slova runy a odškrtávání
+1. **Vždy aspoň tři návrhy**, slepý čtenář vybere nejlepší, owner ano/ne (owner). První nápad bývá doslovný význam runy (Hagalaz → kroupy).
+   Pravidlo: **nejvýš jeden ze tří** smí stát na stěžejním slově runy.
+2. **Slova runy** v kmeni, ve třech vrstvách: **stěžejní** (ze jména, básně a popisu — Hagalaz: kroupy, ledové zrno, z nebe, náhle) · **nosná**
+   (nesou mechaniku bez doslovnosti — Hagalaz: zvenku a během chvíle se změní, na co se člověk spoléhal: vlna dál než ostatní, sesuv, průvan
+   zabouchne dveře) · **kulisy** po pěti doménách (Land, Craft, Hearth, Wayfaring, Body).
+3. **Obraz je kombinace**, ne slovo: kulisa × předmět × děj. Stroj zapisuje, které kombinace mají **schválený** obraz (odškrtnuto), a k novému
+   obrazu nabídne ty, které ještě nemají žádný. Starý obraz z V4 smí dát kulisu, děj se přepracuje na sféru.
+4. **Pozná slepý soudce, že jde o tentýž příběh? Vyzkoušeno 2026-12-14** (jeden agent, tři sady, pevné zadání: u každého obrazu děj a co ho
+   způsobuje, seskupit stejné příběhy, verdikt sady):
+   - sada 1 = všech 12 obrazů Hagalazu, které máme (8 z banky v2, 3 z V4, 1 od Gemini): **MONOTONE** — „v 9 z 12 udeří počasí a něco zničí,
+     kroupy samy třikrát“. Sedí s ownerovým „všechno byla bouřka“ — a týká se i naší banky, ne jen Gemini.
+   - sada 2 = 5 obrazů Kenazu z V4: **VARIED**, každý příběh jiný.
+   - sada 3 = 8 obrazů Kenazu z banky v2: **PARTLY MONOTONE** — „lampa nebo sirka ve tmě něco ukáže“ 3–4×, světlo ve tmě je kulisa 6 z 8.
+   Hranice: jedno spuštění, n = 3 sady; ownerův verdikt má jen sada 1. **Závěr:** soudit jednu větu na opakování nestačí (oddíl 4), soudit
+   **celou sadu** soudce umí. Proto se každý nový obraz posoudí spolu s celou sadou runy, ne sám.
+
+### 12.6 Výklad 1:1 (oprava oddílu 7)
+1. Příručka je **v islandštině i angličtině**; islandština je primární a píše se a ověřuje islandsky (4J7), ne překladem.
+2. Poznámky si dělá **ten, kdo výklad dostává**. Vykladač si zapisuje, **jak by něco řekl příště jinak** — to není údaj o klientovi, ale návrh
+   k položce kmene. Tak se příručka zlepšuje z praxe.
+
+### 12.7 Runové básně v originále
+1. Jsou tři: **staroanglická** (29 run, rukopis shořel 1731, známe ji z tisku z roku 1705), **norská** (16 run mladšího futharku, 13. stol.) a
+   **islandská** (16 run, rukopisy z 15. stol., každá sloka tři opisy runy a latinský překlad jména). Údaje z paměti — před zápisem ověřit v edici.
+2. Mladší futhark má jen 16 run, takže islandská a norská báseň **nemají** Gebo, Wunjo, Perth, Ehwaz, Ingwaz, Dagaz ani Othilu (ty má jen staroanglická); Eihwaz a Algiz
+   splývají v runě ýr (tis). Pro islandské čtenáře je to silné: u 15–16 run je sloka v jejich staré řeči — u Hagalazu *„Hagall er kaldakorn“*
+   (nejstudenější zrno), u Kenazu *kaun* = vřed, bolák.
+3. **K čemu:** v kmeni jako pramen (odkud se bere význam a slova pro obrazy), v příručce 1:1, v životní runě (varianta A, krok 3), na webu.
+   **Ne do čtení** — čtení nedělá historický výklad (`RUNAR_DESIGN.md` „Jaké čtení Rúnar dělá“). Básně jsou staré, volně užitelné; překlady
+   píšeme vlastní, islandsky i anglicky.
+4. Báseň runu **nesvazuje**: Kenaz má v islandské básni vřed, a přesto ve V4 sféru nemoci nemá (H8). Kmen to zapíše jako definici: proč tam
+   báseň je a kam smí.
+
+### 12.8 Cesta pro jakoukoli runu (otázka 11 — jak bych to navrhl)
+1. V Kolekci u každé runy tlačítko **„Projít runu“** — tatáž cesta jako životní runa (varianta A), jen bez kroku 6 „tvůj čas“, ten patří
+   jen vlastní životní runě.
+2. Najednou běží **jedna** cesta, aby se z toho nestalo čtení na jeden zátah; krok se otevře návratem, ne časovačem.
+3. Kolik kroků dostane který tarif, rozhodne owner.
+4. Tatáž práce (7 textů na runu) se tak vrátí každému uživateli, ne jen každému čtyřiadvacátému.
+
+### 12.9 Otázky na ownera
+1. Je popis v 12.3 jasný — mám encyklopedii postavit takhle jako jeden domov run?
+2. Kterou životní runu z 12.4 chceš: A, B, C, nebo jejich kombinaci?
+3. Mám udělat kmen Kenazu jako první ukázku (položky s definicí, slova, EN a IS), než se cokoli přestěhuje?
