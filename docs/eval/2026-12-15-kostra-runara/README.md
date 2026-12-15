@@ -188,6 +188,15 @@ se štítky (runa, místo, druh, stav), hook ukáže jen relevantní položky, S
    rozdělit k tématům. **K9/údržba:** `scripts/utils/udrzba.py` vypíše položky „v zásobě“ starší než 30 dní bez použití (rozhodne owner).
    Řádek „data bydlí“ na kartě říká i počet položek v zásobě.
 
+**Od CODE-read, 2026-12-15 večer, psáno proti 0c6f924 — výklady** (ověřeno: lab výkladů oddíl 28 existuje; `RUNAR_SPREADY.md` ř. 54 „žádná
+statická mapa vztahů 25×25“, ř. 87 Kříž „Jak se čte“).
+6. **K5, téma výklady:** podklad pro kartu výkladů v EN a IS je lab výkladů oddíl 28 (A platí 16 řádků s původem · B otevřené 6 · C rozpory 4).
+   Do karty chybí z A řádky 5, 6, 7, 8, 14, 15 (čtení = příběh, ne věty s významem run · napětí, dynamika, cena · jádro platí i pro výklady ·
+   Rúnar nemluví sám za sebe · vztah run není morální známka · slepý čtenář). **`RUNAR_SPREADY.md` upraví noční běh** (CODE-read ho záměrně
+   nechal): Kříž „Jak se čte“ popisuje v2 (v5.48), pro V4 neplatí (H144, H160) → oddíl „Platí v appce dnes“ × „Platí ve V4“; „žádná mapa 25×25“
+   změnil H155 (vazby runa na runu se doplňují do hesel) → opravit; rozpor 4J4 (čtení na hmotném obrazu) × Kompas v obrazech odmítnutý 7. 12.
+   → ❓ do závěrečné zprávy (má střed výkladu obraz?), nerozhodovat. Obsah karty výkladů dál rozhoduje CODE-read; po převodu mu poslat, co se změnilo.
+
 ## 8. Pravidla pro texty (rozbor `docs/audit/2026-12-15-pravidla-pro-texty/README.md`, CODE-read; ověřeno CODE-tune 2026-12-15 20:30–21:00)
 Owner: *„ja chci aby jsi identifikoval vsechna problemova mista a navrhl napravu, pak se zamyslel jestli to jde jeste lepe a poslal to code tune
 at se na to podiva a cele to znova prekontoluje!“* — text životní runy Isy měl „Two sisters … nine years ago“, zakázané nejméně 4×.
