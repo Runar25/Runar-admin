@@ -1032,3 +1032,45 @@ Rozhovor: https://share.gemini.google/MetAVp0x9GIz (kolo 1 odpovědi, kolo 2 seb
 3. Co dělá Lucerna 1, když otázka přišla před čtením.
 4. Jestli tak umí psát model v appce, ne jen já ručně.
 5. Odkud brát význam run pro zkoušky, dokud heslo mají jen Isa a Tiwaz (rozhodnutí ownera).
+
+## 30. Postupné testování; vím · očekávám · tuším · nevím; Gemini k souborům (2026-12-15) — čeká na ownera
+**Owner (H165):** *„hlavne zapis ze se jedna o postupne testovani!!“* a návrh pravidla *„urcit si co vime, co ocekavame, co tusime, a co nevime“*.
+Odpovědi na otázky 11–15 owner sám nedal; poslal odpovědi Gemini (https://share.gemini.google/KzGvRInRuf2L) — beru je jako hypotézy pro etapy,
+ne jako rozhodnutí (karta výkladů, řádek *staged testing*).
+
+**Pravidlo vím / očekávám / tuším / nevím — kritika a lepší tvar:**
+1. Smysl dává: je to předpověď zapsaná před zkouškou. Po zkoušce se porovná, co vyšlo; tím se pozná, jestli autor ví, co dělá, a co je potřeba
+   testovat (všechno „nevím“). Totéž platí pro model: kdo umí odhadnout, co model napíše, rozumí zadání. Labu to není cizí — `docs/eval/2026-11-26-v4-sfery/t3/README.md`
+   má „předpověď zapsanou před během“, obraz má pole `model_odhad`; chybí to jako pravidlo a chybí porovnání po zkoušce.
+2. **Slabina 1 — slova bez obsahu:** „tuším“ a „očekávám“ splývají. Lepší: každá položka nese **důvod**: *vím* = doloženo (odkaz na měření
+   nebo ownerovo slovo) · *očekávám* = plyne z něčeho, co vím (napsat z čeho) · *tuším* = dojem, důvod neumím říct · *nevím* = nemám podklad.
+3. **Slabina 2 — nekontrolovatelná předpověď:** „čtení bude lepší“ se nedá porovnat. Lepší: předpověď jako jev, který jde spočítat nebo
+   vidět (*„slepý čtenář najde v 0 ze 4 textů tvrzení o čtenáři“*, *„věta s nárazem bude nejkratší“*).
+4. **Slabina 3 — chybí zpětná vazba:** bez zápisu „sedělo / nesedělo“ se nikdo nezlepšuje. Lepší: po zkoušce ke každé předpovědi ✔ / ✘ a u ✘ proč;
+   „vím“, které nesedělo, je vada znalosti — dohledat, odkud se vzala. Časem je vidět, jak často autor trefí „očekávám“.
+5. **Kam to patří:** do záznamu pokusu (`docs/kostra/pokusy.json` má pole `hypoteza` a `vysledek`) — rozšířit, ne zakládat nové místo; a do
+   každé zkoušky v labu jako první blok. Nosič: kontrola, že pokus bez předpovědi nebo bez porovnání neprojde (stroj, §30).
+6. Pro model později: před voláním API předpověď, co model udělá (jako `model_odhad` u obrazu), po volání porovnání — nejlevnější způsob, jak
+   poznat, jestli zadání říká to, co si myslíme.
+
+**Zkouška 3 run — první s tímhle pravidlem (plán, ještě se nedělá).** Postup: každou větu čte slepý čtenář podle `docs/slepy-ctenar.md`
+(pokyn celý a beze změny), soudce staví `docs/postup-agenti.md`; napětí, dynamika a cena podle paměti `co-dela-cteni-silnym` 6–8.
+| | předpověď | důvod |
+|---|---|---|
+| vím | na dvou runách drží příběh bez obrazu | oddíl 26, owner *„mnohem lepší“* |
+| očekávám | třetí runa bez daného pořadí udělá dvě samostatné reakce vedle sebe | Gemini (pořadí působení) a oddíly 20–21 (pět run = pět kartiček) |
+| očekávám | u těžké runy uprostřed sklouzne poslední věta k útěše | Nauthiz + Berkana v oddílu 24 |
+| tuším | trojice bez obrazu bude znít abstraktněji než dvojice | — |
+| nevím | jestli tak napíše model v appce, ne jen já | nikdy nezkoušeno |
+
+**Gemini k poslaným souborům** (https://share.gemini.google/37ELZ738RVpX) — ověřeno v souborech:
+| tvrzení | jak to je | kam |
+|---|---|---|
+| data jedné runy v pěti souborech → sloučit do jedné karty | ✅ (statický popis, moderní významy, napětí, cesty v1, v2) | už rozhodnuto jinak: jedno místo je **heslo runy** (D 2026-12-15 (4)), ne nový JSON |
+| cesty v1 do archivu | ✅ v2 ji nahrazuje | přestavba (archiv) |
+| moderní významy: zbytky z kopírování | ✅ 4 výskyty `[image]` / `utm_` / „Runecasting“; jména Perthro, Othala jsou doslovná citace GPT (značeno) | přestavba (EN, jen stín jako zdroj) |
+| napětí run: 7 obrazů neprošlo, 2 nevěrohodné | ✅ (soubor oddíl 4); „4 s posunutým významem“ jsem neověřil | encyklopedie (obrazy runy) |
+| soudci = běhy téhož modelu proti týmž mechanismům | ✅ soubor to sám píše jako hranici | postup agentů (soudce jiného druhu) |
+| obrazy míchají fyzický děj a scénu ve 2. osobě → štítek | sedí | encyklopedie (obrazy, pole druh) |
+| Jera, cesta 3 „not digging up the seed“ = semeno (plete s Ingwaz, Berkanou) | ✅ | heslo Jery |
+| „Čím je to jen tahle runa“ dát modelu jako zákaz slov sousedů | ✘ — co v zadání stojí, model vysloví (`RUNAR_DESIGN.md` „Slova“ body 3 a 13); hranice patří autorovi a slepému čtenáři, ne do zadání | — |

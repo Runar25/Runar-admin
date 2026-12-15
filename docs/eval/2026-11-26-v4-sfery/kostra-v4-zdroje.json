@@ -1885,6 +1885,19 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H165": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-15, shoda 1.0); odpovědi na otázky 11–15 owner sám nedal — poslal odpovědi Gemini („gemini ti odpovida“); bereme je jako hypotézy pro postupné testování, ne jako rozhodnutí",
+   "otazka": "„dava ti to smysl? pomuze to necemu? … jde to udelat jinak a lepe?“ — otázky k návrhu pravidla; tvar pravidla navržen v labu výkladů oddíl 30",
+   "puvod": {
+    "otisk": "8a55a262ebc7",
+    "kde": [
+     "2026-12-15 22:24 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

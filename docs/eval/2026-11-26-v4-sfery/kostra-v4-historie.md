@@ -421,6 +421,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      *„samozrejme bude potreba pridat znacky jak jsi ho udelal tak aby se to dalo replikovat na jinou runu.“* · *„mluvili jsme tady o feature kde by se za nejakym
      vyzname objevilo jeho dalsi moznosti nebo popis.“* · *„otevreny vejir! to je ono.“*
 
+165. **Výklady se ověřují postupně; před zkouškou zapsat, co vím, co očekávám, co tuším a co nevím** (2026-12-15, k oddílu 29 a odpovědím
+     Gemini na otázky 11–15): *„hlavne zapis ze se jedna o postupne testovani!!“* · *„tohle by se melo stat pravidle. urcit si co vime, co ocekavame,
+     co tusime, a co nevime … cim mene je otazek nevim a cim vice je otaze tusim nebo vim. pak to znamena ze vis co delas. a co bude delat model.
+     zatim testujeme tady, ale to pak bude platit i pro to co bude posilat model jako odpoved.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
