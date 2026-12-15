@@ -103,6 +103,18 @@ jeden řádek karty (méně povinností, ne víc). Kontrola je jen pojistka. **S
   encyklopedie), u hesel není co doplnit. **Výjimka:** `tiwaz.md` je ještě z části česky a ve staré stavbě (oddíly „Identita, Páteř…“), `tiwaz.is.md`
   má nadpisy nové stavby podle Isy; převod čeká, až owner schválí stavbu Isy. Kontrola „nadpisy EN = IS“ a „obsah česky“ dostane u Tiwazu
   výjimku s důvodem a datem (§28), jinak by zastavila commity všem; výjimka padne s převodem.
+  **Upřesnění 2026-12-15 večer (DECISIONS 2026-12-15 (4), owner: *„vše, co je česky a je to považováno za zdroj, bude EN a IS, česká verze
+  bude jen původ“*):** česká verze **není „zdroj k převodu“, je jen původ** — zdrojem pravdy se stane EN (+ IS) verze, česká se nečte jako
+  zdroj, jen jako doklad, odkud věc přišla. Text runy v Kolekci = oddíl hesla runy **„Collection text“** (EN, IS po schválení EN), žádný
+  samostatný soubor profilů run; `RUNAR_POPISY_RUN.md` už nese „Stav: jen původ“. **Karta popisů run (K5)** musí říct napojení: appka dál
+  ukazuje `UI_TEXT.coll_rune` (EN/IS), dokud runa nemá heslo s Collection text.
+  **Další české zdroje obsahu** (podnět CODE-read, ověřeno CODE-tune 2026-12-15 — všechny mají české znaky): `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`
+  (obrazy napětí, cituje heslo Isy §6 a Tiwazu) · `docs/eval/2026-11-23-kostra-cteni/cesty-25-run.md` + `.json` a `cesty-25-run-v2.md` + `.json`
+  (cesty run, heslo Tiwazu osa A) · `docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md` (moderní významy, Tiwaz osa H) ·
+  `docs/eval/2026-12-14-encyklopedie-run/runove-basne-is.md` (vysvětlivky k runovým básním) · `docs/zasobnik.md` (část jsou texty pro Rúnara —
+  oddělit texty od poznámek) · `RUNAR_SPREADY.md` (rozdělit: pravidlo pro session zůstává česky, význam míst výkladů, ze kterého čerpá
+  model, je obsah). Laby výkladů oddíly 23–27 nejsou zdroj: co owner schválí, jde do hesel EN, ne odsud. U každého: EN verze v novém místě
+  (heslo runy, je-li to o runě; jinak složka obsahu přidaná do `OBSAH`), odkazy hesel přepojit na EN verzi, českou označit „jen původ“.
 - **K6 DECISIONS:** měsíce před aktuálním → `docs/rozhodnuti/RRRR-MM.md` (čísla záznamů beze změny); `RUNAR_DECISIONS.md` = aktuální měsíc +  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
   hlavička. Jeden pomocník (`scripts/utils/rozhodnuti.js` + `.py`), který vrátí všechny záznamy; přepnout na něj všech 28 nástrojů (grep  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
   `RUNAR_DECISIONS`), smoke ⑮ a hooky. Nový záznam ≤ 10 řádků (Rozhodnutí · Proč · Mění kartu) jen pro technická a architektonická
