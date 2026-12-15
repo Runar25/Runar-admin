@@ -415,3 +415,55 @@ runy by A nahradila: je hlubší, ověřená a nepíše ji model.
    kterou si člověk táhl nejčastěji.
 3. **Za kolik (rozhodne owner):** texty jsou napsané předem, žádné volání modelu, takže jeden uživatel nestojí nic navíc. Návrh: vlastní životní
    runa celá zdarma (jako dnes); u ostatních run kroky 1–2 zdarma, celá cesta od Standardu.
+
+## 14. Statický popis run: návrh Gemini × můj návrh (CODE-read, 2026-12-15) — čeká na ownera
+**Zadání ownera:** *„gemini a jeho navrh na vylepseni popisu. musi byt v EN a IS., napred delame en az bude bude hotovy tak udelame IS! … precti si co
+navrhuje. udelej ty sam svuj navrh a porovnej je. zapracujeme to co bude nejsilnejsi.“* Rozhovor: https://share.gemini.google/vx29m74rd7oS (owner se
+ptal: dává popis smysl, jaký je to popis, je dobrý materiál pro kostru V4 a encyklopedii, co udělat lépe; pak *„udelej svuj navrh v EN … tak, ze z toho
+muze cerpat kostra v4 a encyklopedie“*).
+**O čem je řeč:** `RUNAR_POPISY_RUN.md` — 25 textů, ke každé runě jeden, česky, vznikly 2026-09-22 ze zadání *„Udělej mi čtení runy X. Jako bys mi
+říkal, co znamená.“*; v appce je jejich anglická a islandská podoba pod runou v Kolekci (`UI_TEXT.coll_rune`), čerpá z nich ✦ a teď encyklopedie.
+
+**Kritika Gemini — ověřeno v souboru:**
+| tvrzení | jak to je |
+|---|---|
+| Uruz a Eihwaz říkají skoro stejnou větu (*staré už nestačí, nové ještě nemá tvar*) | ✅ ř. 71 a 383 |
+| Jera × Ingwaz (semeno, které zraje skrytě) a Kenaz × Sowilo (světlo, po kterém už nejde nevidět) se slévají | ✅ obsahově; mezi runami chybí hranice |
+| šablona *„Není to X. Je to spíš Y“* a odstavce začínající *„Možná…“* | ✅ „není to“ 5×, řádků začínajících „Možná“ 26 |
+| překlepy: Thurisaz *„neříká odej“*, Fehu *„Může to být peníze“* | ✅ ř. 91 a 39 |
+| u Blank první osoba (*„Proto bych ji nečetl…“*) | ✅ ř. 898 — proti D 2026-12-15 (1) (Rúnar nemluví sám za sebe) |
+| Tiwaz a Ehwaz mají dvě znění | ✅ záměr ownera 2026-09-23 (*„obě“*), ne chyba |
+| Perth / Othila proti běžnějšímu Perthro / Othala | jména v kódu jsou Perth a Othila — v našich datech se nebijí; jiné jméno by byla změna, ne oprava |
+| Blank je moderní (Ralph Blum, 80. léta) | ⚠ neověřeno pramenem (§23); patří do zákulisí hesla, ne do textu pro člověka |
+
+**Návrh Gemini:** nový samostatný soubor profilů run (EN); ke každé runě „V4 Engine Data“ (anchor image, core axis, everyday mirrors, shadow,
+boundary *not this*, mirror questions) + „Encyclopedia Copy“ (90–130 slov). Ukázky Jera, Ingwaz, Blank.
+
+**Můj návrh:** žádný nový soubor. Heslo runy v encyklopedii (`docs/runy/<runa>.md`, vzor Isa) už má skoro všechna pole Gemini — mít je
+podruhé jinde je přesně ten chaos, který teď uklízíme. Statický popis se stane **jedním oddílem hesla: „Collection text“ (EN, pak IS)** —
+text, který stojí v Kolekci pod runou. Píše se ze schválených definic hesla, ne znovu od nuly. `RUNAR_POPISY_RUN.md` zůstane jako záznam
+původu; do appky ani do promptu z něj nic nového nepůjde, až bude mít runa heslo.
+| pole Gemini | kde to v hesle už je (Isa) | co z Gemini vzít |
+|---|---|---|
+| core axis | 2 Meaning without images, 8 Approved definitions | — |
+| everyday mirrors | 5 Life situations | — |
+| shadow | 4 Too much, and missing | — |
+| boundary (not this) | 3 „beside the runes it is mistaken for“ | **ano** — dvojice Jera/Ingwaz, Kenaz/Sowilo, Uruz/Eihwaz do hesel těch run |
+| anchor image | 6 Images (záměrně až za významem, H158) | ne jako první pole: obraz napřed je proti H158 |
+| mirror questions 2–3 | 8.8 jedna otázka runy ✅ | víc znění na los — jen bez „right now“ a bez tvrzení o čtenáři |
+| encyclopedia copy | chybí | **ano, to je ten „Collection text“** |
+**Kde Gemini nesedí:** jeho texty tvrdí věci o čtenáři (*„You do the work on Tuesday and expect proof by Friday“*, *„What has already finished
+ripening inside you“* — 4J2); obraz dává před význam (H158); zakládá třetí místo pro tytéž údaje.
+**Jazyková kontrola** (z kritiky Gemini, platí pro každý Collection text): bez „It is not X, it is Y“, bez odstavců na „Perhaps“, žádná první osoba.
+
+**Ukázka — Isa, Collection text (EN), složený ze schválených definic hesla Isy (oddíl 8 ✅); věta o nutkání tlačit je z M3 (🔶, owner ji neviděl):**
+> Isa is the moment a movement stops. Nothing is lost and nothing is settled; the thing stays exactly as it was when it stopped.
+>
+> That is what makes Isa hard. Pushing changes nothing, or breaks what it meant to free, and the urge to push grows anyway. Isa gives up the one thing that usually works: trying harder.
+>
+> Stopped is not finished. Not everything that has stopped is dead, and not everything that waits will start again by itself. When everything around has gone still, one thing is left in view.
+>
+> What in your life stands still — and what might you see if, this time, you let it be?
+
+**Hranice:** jedna ukázka, jeden autor; islandsky až po schválení EN. Opravy překlepů a první osoby v `RUNAR_POPISY_RUN.md` jsou obsah, který
+dnes nikde nebydlí jinde — opravím je, až owner řekne, jestli ten soubor ještě žije, nebo už jen dosvědčuje původ.

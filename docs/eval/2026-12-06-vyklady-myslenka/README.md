@@ -952,3 +952,18 @@ small“, ale *začátek, který potřebuje víc prostoru než síly* (význam r
 > **Berkana nese, Hagalaz působí:** A beginning needs room more than strength. This one has just been given its room: no shape yet, no name. Then the blow comes from outside, uninvited and too early. Now one thing is at stake that nobody could have known before: was it small because it was weak, or only because it was new?
 
 **Hranice:** jeden ruční text; význam Berkany zatím z jejího statického popisu (`RUNAR_POPISY_RUN.md`), ne z hesla.
+
+## 27. Proč „a beginning“ zní líp než „something“; znaky silného čtení podle Gemini (2026-12-15)
+**Owner:** k oddílu 26 *„je to mnohem lepsi“*; *„berkana jako zacatek je uz lepsi … pod zacatkem uz si clovek dosadi neco sveho … ja nepotrebuju aby jsi tam
+psal moji definici. ja potrebuju aby jsi tomu sam rozumnel proc to tak zni lepe!“* · mantinel z encyklopedie je *„pro tebe … abys vedel presne co to
+znamena a nemusel sis vymyslet“*.
+**Proč to zní líp (moje porozumění):** „something“ nepojmenuje žádný druh věci, takže čtenář nemá co dosadit a text ho minul. „A beginning“
+pojmenuje **druh** věci, který má každý život, ale neřekne **který** — čtenář do něj hned vloží svůj vlastní začátek. Přesnost tedy patří
+k významu (o jaký druh síly jde), otevřenost k případu (čeho se to v jeho životě týká). Mlhavé slovo nic neotevírá; otevírá přesné slovo
+bez určeného místa.
+**Gemini, sedm znaků silného čtení** ([rozhovor](https://share.gemini.google/T5yMeo3PFNqv); owner se ho ptal *„co dal?“*): přesná sázka ·
+napětí · dynamika · cena · kontrast · otevřená hrana · slovesa místo vaty. Shoda s tím, co už platí: přesná sázka (H160), napětí a dynamika
+(paměť `co-dela-cteni-silnym` body 6–7), otevřená hrana (jádro 4J11, bez útěchy 4J5), slovesa (oddíl 23, čin runy). Nové: **cena** (každý
+střet něco stojí) a **kontrast**; kontrast je podle mě část napětí (dvě síly proti sobě), cena je samostatná. Čeká na ownera.
+**Zkrácení podle Gemini** (pointa je ostřejší bez *„that nobody could have known before“*):
+> A beginning needs room more than strength. This one has just been given its room: no shape yet, no name. Then the blow comes from outside, uninvited and too early. Now one thing is at stake: was it small because it was weak, or only because it was new?

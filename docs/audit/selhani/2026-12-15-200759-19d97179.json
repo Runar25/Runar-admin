@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-15 20:07:59",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "lane": "CODE-read",
+ "citace": "1. to nema co delat se ctenarem ale s tebou. aby ty jsi vedel presne co to zname a nemusel jsi si vymislet!!\n2. ano. to je napeti a dynamika. ja to zmiju porad ale ty to ignorujes? jak je to mozne. nevis jak se ma tvorit cteni a pritom jsme to zapisovali, ale tohle je porad dokola.. udelame pravidla a vyseres se na to. cely den tu pak neco resime a ja musim znova okapovat to co uz bylo receno. tah",
+ "co": "Owner opakovaně říká, že čtení musí mít napětí a dynamiku (2026-12-01 ke Kenazu „chybí tomu dynamika, napětí … má to gradovat“, 2026-12-14 H142 napětí až do konce), a já jsem dvojice výkladů psal bez nich a ptal se ho, co napětí a dynamika jsou. Napětí bylo zapsané jen v labech a v kartě životní runy; obecné znaky silného čtení (paměť co-dela-cteni-silnym) ho nemají a ukazují se jen při práci na v2/runar-character.js, ne při psaní ukázek výkladů v labu.",
+ "kde_bydlelo": "docs/eval/2026-12-01-kenaz-sfery/README.md oddíl 3 (gradace) · docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md oddíl 10.2 (jak napětí vzniká) · karta kostra-v4/zivotni-runa.md řádek „napětí“ (H142) · paměť co-dela-cteni-silnym (bez napětí, spoušť jen runar-character.js)",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "Napětí a dynamika jsou v paměti co-dela-cteni-silnym jako body 6 a 7 (owner 2026-12-15 „ano. to je napeti a dynamika“) a paměť má spoušť i na lab výkladů, hesla encyklopedie a slova napětí / dynamika / ukázka ve zprávě ownera — hook ji ukáže, kdykoli se píše čtení. Systémovou část (proč se pravidla zapsaná v labech neukazují) má noční přestavba kostry (CODE-tune), předáno.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

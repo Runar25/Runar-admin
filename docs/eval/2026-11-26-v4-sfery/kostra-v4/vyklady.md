@@ -14,7 +14,7 @@
 | jména | jména druhů výkladu a míst anglicky a islandsky od začátku (H135) | ✅ |
 | runy spolu | to, jak spolu runy ve výkladu reagují, je to, co do výkladu vnáší něco navíc (H148) | ✅ směr |
 | střed výkladu | **Výklad má jeden střed: sílu středové runy.** Čtení jí začíná a končí a je celé o ní. Ostatní runy nepřinášejí vlastní téma ani vlastní obraz; každá s tou silou něco udělá (podrží ji, zatíží, zastaví, ohne, dá jí směr) a tím ji tvaruje (H160) | ✅ směr |
-| přesnost | co runa znamená, je dané v encyklopedii (heslo runy), ne ponechané na čtenáři; otevřené zůstává jen to, čeho se to v jeho životě týká. Nejasná slova („something“) místo přesného významu jsou vada (H160) | ✅ směr |
+| přesnost | co runa znamená, je dané v encyklopedii (heslo runy) **pro toho, kdo čtení píše** (session, model), aby si význam nevymýšlel; čtenáři se význam nedefinuje, otevřené pro něj zůstává, čeho se to v jeho životě týká. Nejasná slova („something“) místo přesného významu jsou vada (H160) | ✅ směr |
 | vazby run | vazby runa na runu pojmenovat a doplňovat, aby se výklad skládal; nezamykat čtenáře do škatulky; vyřčená × nevyřčená otázka; víc variant stavby (H155) | ✅ směr |
 | encyklopedie | heslo runy (Tiwaz) je předloha, jak se runa popisuje — ne obsah výkladu („nebude to Týr a vlk“); jak výklady z encyklopedie budou vypadat, není jasné (H148) | ✅ |
 
