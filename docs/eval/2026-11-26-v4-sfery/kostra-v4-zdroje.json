@@ -1898,6 +1898,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H166": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; tři „ano“ odpovídají na mé tři otázky po rozboru Tiwazu",
+   "otazka": "„da se to udelat jinak a lepe?“ je otázka na způsob; že se nápady nemají ztrácet a mají být u tématu, je jeho pokyn",
+   "puvod": {
+    "otisk": "c79d0706f230",
+    "kde": [
+     "2026-12-01 20:54 session 19d97179",
+     "2026-12-15 22:34 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

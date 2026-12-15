@@ -50,5 +50,12 @@
 | 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | tato karta |
 | 54 | **předané světlo nepatří do Keeping the Flame:** ostatní obrazy spojuje „něco potřebuje ruku, přijde někdo?“, tohle je dát a neztratit. Návrh: vlastní sféra | [../retezec-gemini.md](../retezec-gemini.md) oddíl 14 |
 
+### Nápady, které čekají
+| č. | nápad | odkud | jak ho vyzkoušet |
+|---|---|---|---|
+| N3 | **přírodní, nebo víc moderní obrazy podle vkusu člověka** | owner ke Gemini, `owner-slova-gemini.json` | až bude technika povolená (dnes ne, 4J14) |
+| N4 | **náměty s atmosférou:** polární záře, dívání do ohně, malování krajiny nebo portrétu, odraz v zrcadle | tamtéž | na sféry, které nemají obraz |
+| N5 | **loď, vítr a proud:** moc a málo napnuté plachty, proti proudu a s proudem | tamtéž | obraz pro Raidho nebo Ehwaz podle systému |
+
 ## Podklady
 [../system-obrazu.md](../system-obrazu.md) (celý systém) · `docs/postup-obraz.md` (pravidla věty) · [../knihovna/sfery-vrstvy.json](../knihovna/sfery-vrstvy.json) · [../knihovna/obrazy-navrh.json](../knihovna/obrazy-navrh.json) (hlídá `scripts/verify_obrazy_navrh.js`)

@@ -16,7 +16,8 @@ místa; (3) laby a podklady jsou **pracovní a neplatné**, dokud jejich výsled
 | otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **86**; 75–77 má lab výkladů); co nepatří k žádné kartě, do „Otevřené napříč“ |
 | rozbor, varianty, ukázky, měření | lab nebo podklad (řádek v Mapě níž); ownera cituj s číslem H, je-li v historii |
 | rozhovor s Gemini a GPT | `konzultace/` a řádek v [konzultace/README.md](konzultace/README.md) |
-| dobrá věc, která se sem nehodí, ale jinam by mohla | `docs/zasobnik.md` (jeden řádek; kdo ji použije, napíše kam) |
+| **nápad, který stojí za vyzkoušení** (H166) | do karty, kam by patřil, oddíl „Nápady, které čekají“: další číslo **N** (poslední použité: **8**), odkud je a jak ho vyzkoušet. Hodí-li se na víc míst, bydlí na jednom a ostatní jsou v řádku. Po zkoušce řádek zmizí: platí → pravidlo karty, neplatí → lab s důvodem |
+| dobrá věc, která nemá žádné téma | `docs/zasobnik.md` (jeden řádek; kdo ji použije, napíše kam) |
 | rozhodnutí, které mění produkci | `RUNAR_DECISIONS.md` a odkaz z karty |
 
 **Jak psát řádek karty:** co platí a proč, vlastními slovy; ✅ rozhodl owner · 🔶 návrh labu · ❓ otevřené. Zdroj **na konci** v závorce: **H<n>** = bod

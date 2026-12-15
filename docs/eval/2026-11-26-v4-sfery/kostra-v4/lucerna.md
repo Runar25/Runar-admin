@@ -27,6 +27,12 @@
 | 57 | **čím vrstva končí:** kdo skončí u ✦ nebo Lucerny 1, konec Lucerny 2 neuvidí; návrh: otázka, která se neptá na to, co tíží | H128, [../retezec-gemini.md](../retezec-gemini.md) oddíly 10 a 14 |
 | 60 | zkoušky pro Zrcadlo a Lucernu nejsou | karta [zrcadlo.md](zrcadlo.md) |
 
+### Nápady, které čekají
+| č. | nápad | odkud | jak ho vyzkoušet |
+|---|---|---|---|
+| N1 | **nádech:** Lucerna jednou nabídne dech nebo soustředění, jen jako obraz, ne pokyn | owner ke Gemini, `owner-slova-gemini.json` (*„nejaky focus. Nebo dechove cvice…“*) | 3 texty Lucerny 2 a slepý čtenář na pokyn (E5) |
+| N2 | **co přesně tě zajímá:** u oblasti práce a tvoření si člověk upřesní obor (malíř, hledá inspiraci) | tamtéž | porovnat odpověď s upřesněním a bez něj |
+
 ## V appce dnes
 Ask: počet na čtení podle tarifu — blok z kódu v kartě [myslenka.md](myslenka.md).
 

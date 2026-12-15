@@ -426,6 +426,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      co tusime, a co nevime … cim mene je otazek nevim a cim vice je otaze tusim nebo vim. pak to znamena ze vis co delas. a co bude delat model.
      zatim testujeme tady, ale to pak bude platit i pro to co bude posilat model jako odpoved.“*
 
+166. **Nápady mají čekat přímo u tématu, kam patří, a někdo je musí z rozhovorů vytáhnout; vějíř = klepnutí na slovo; Isa o šesti částech a oprava Tiwazu ano**
+     (2026-12-15 večer, odpovědi na tři otázky: napsat celou Isu podle značek · opravit slabá místa Tiwazu · je klepnutí na slovo to, co si představoval):
+     *„1. ano 2. ano 3. ano“* · *„mit jeste nekde misto kde se budou presne tam kam to patri vkladat tuhle podobne napady“* · *„nechci aby se dobre napady ztraceli!“* ·
+     *„pokud je nikdo z vas neidentifikuje a nezapise tak ja na to zapomenu“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

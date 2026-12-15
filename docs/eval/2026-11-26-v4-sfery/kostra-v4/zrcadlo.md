@@ -20,5 +20,10 @@
 |---|---|---|
 | 60 | **zkoušky pro Zrcadlo a Lucernu** nejsou; islandština nového řetězu taky ne | [../retezec-gemini.md](../retezec-gemini.md) oddíl 13 |
 
+### Nápady, které čekají
+| č. | nápad | odkud | jak ho vyzkoušet |
+|---|---|---|---|
+| N7 | **plynulé vyprávění** jako hlas Zrcadla | `docs/zasobnik.md` č. 1; do životní runy ne (H156) | jedno Zrcadlo oběma hlasy vedle sebe |
+
 ## Podklady
 [../retezec-gemini.md](../retezec-gemini.md) (celý řetěz, chyby, ukázka) · [../zrcadlo-lucerna.md](../zrcadlo-lucerna.md) (📦 starší krok) · [../zrcadleni-psychologie.md](../zrcadleni-psychologie.md) (📦 rešerše)

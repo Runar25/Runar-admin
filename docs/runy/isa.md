@@ -72,12 +72,12 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | a stopped fall as a wall of ice · bubbles in a row under ice | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
 
 ## 7. Texts of the life rune 🔶 (new, 2026-12-15)
-Working English, not checked against a corpus; no Icelandic yet. No blind reader has read 7.1. Third person throughout: Rúnar describes,
+Working English, not checked against a corpus; no Icelandic yet. Two blind readers (part B) have read it; the last small
+changes made from the second one (end of 7.1 and 7.6) have not been read again. Third person throughout: Rúnar describes,
 he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 
-### 7.1 Portrait — the rune itself
-The owner, 2026-12-15: taken as a start, still being tuned.
-> Isa is a single line. Nothing branches from it, and nothing leads away.
+### 7.1 Portrait
+> Isa is a single line. Nothing branches from it, and nothing leads away. Not every stillness is Isa.
 >
 > What was moving a moment ago stands where it stood, the step half taken, the sentence half said. Nothing has been lost, and nothing has
 > been settled.
@@ -85,9 +85,51 @@ The owner, 2026-12-15: taken as a start, still being tuned.
 > That is why Isa is hard to stand beside. Something broken can be mended. Something finished can be left behind. What has only stopped
 > allows neither, and strength finds nothing to take hold of. Ice does not move because someone leans on it.
 >
-> And when nothing moves, nothing can hide behind the movement. One thing is left standing, in plain sight.
+> When nothing moves, nothing can hide behind the movement. One thing is left standing, in plain sight.
 
-Further parts are open. Four texts were turned down on 2026-12-15 and are kept only in the working list, section 18.7.
+### 7.2 The axe
+> A boat lies frozen in at the shore. The hull is whole, the oars are inside, and the ice has closed around it. Someone comes down with an
+> axe.
+>
+> The ice gives. So does the hull.
+>
+> This is the part of Isa that is easy to miss: until the axe, the boat was whole. It was held, and it was whole.
+>
+> Isa takes nothing. It only holds. What broke, broke under the axe.
+
+### 7.3 The last wave
+> Before the ice, the water was still moving at the edge of the stones. Each wave reached a little less far than the one before.
+>
+> Then one of them was the last, and no one could have said which.
+>
+> Isa comes like that. There is no blow, and no door closes. That something has stopped is noticed only afterwards.
+
+### 7.4 The path to the shore
+> Between the last wave and the axe, someone walks down to see whether the ice has let go, and walks back up. Nothing has changed. A
+> little later, the same steps again.
+>
+> By now there is a path in the snow.
+>
+> That path is Isa too. Everything has stopped except the one who is waiting.
+
+### 7.5 The double
+> There is a stillness that is easily taken for Isa. Another boat lies on the same shore, with open water in front of it.
+>
+> Not yet, someone says, and walks past. It has been said so often that nobody looks at the water any more.
+>
+> Nothing is holding this boat.
+
+### 7.6 What is left
+> An axe, a last wave, a path in the snow, and a stillness that only looked the same. Isa says nothing about when it will let go.
+>
+> The axe lies in the snow, and the walking has stopped. Someone stands on the shore and looks at the boat: the split boards, and the oars
+> still lying inside.
+>
+> Until now, they had only been looking at the ice.
+
+Built by the markers in `docs/postup-zivotni-runa.md`, section 4c; model: the six-part reading of Tiwaz. The break (7.2) comes from the
+description of the rune (*to break the ice, to push*), not from a myth. The portrait is the one the owner took as a start; one sentence is new
+(*Not every stillness is Isa*), the door to 7.5. Texts turned down earlier: working list, section 18.7.
 
 ## 8. Approved definitions ✅ (the owner, 2026-12-14: good as definitions, not as a reading)
 Source sentences for every layer. They are not read out as the life rune.

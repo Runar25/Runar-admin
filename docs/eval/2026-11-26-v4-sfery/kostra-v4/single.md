@@ -50,5 +50,10 @@ Dramaturgii přijal owner 2026-12-03 jako opravu od Gemini (H57); pochází z me
 | 70 | **Blank ve V4:** v tahu je (25 run), ale karta o něm nic neříká. Stará kostra 4.7 navrhovala čtení bez sfér, tři obrazy (nepopsaný kámen, ticho před prvním úderem, sníh bez stopy) a jen čipy v Asku 🔶; vypadlo 2026-12-03 | stará kostra 4.7 (git `2c1438e~1`), 17 výš |
 | 71 | **čtení pro druhého** (volba FOR SOMEONE, do deníku se neukládá): jak zní čtení V4, Zrcadlo a Lucerna, když čtenář není ten, kdo se ptá | `v2/runar-reading.js` (`_readingMode`) |
 
+### Nápady, které čekají
+| č. | nápad | odkud | jak ho vyzkoušet |
+|---|---|---|---|
+| N6 | **scéna s volbou:** člověk vybere, co v obraze udělá, a čtení jde dál podle toho | owner ke Gemini, `owner-slova-gemini.json` (*„miskoro.pripomina nejakoi hru“*) | jedna scéna Kenazu se dvěma pokračováními |
+
 ## Podklady
 [../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) (zdroje vět, vzor co od které věty chceme) · [../pokracovani-obrazu.md](../pokracovani-obrazu.md) · [../retezec-gemini.md](../retezec-gemini.md)

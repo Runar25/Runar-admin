@@ -1,6 +1,6 @@
 # Karta V4: životní runa
 
-**Stav:** V POHYBU → [heslo Isy](../../../runy/isa.md) (Rúnar V4: nová stavba hesla s významem bez obrazů; portrét je přijatý jako začátek, dva příběhy podle „ceny“ Tiwazu owner odmítl, vzorem je šestidílné čtení Tiwazu).
+**Stav:** V POHYBU → [heslo Isy](../../../runy/isa.md) (Rúnar V4: nová stavba hesla s významem bez obrazů; portrét je přijatý jako začátek, celé čtení Isy a opravený Tiwaz o šesti částech čekají na ownera).
 **Co to je:** runa půlměsíce roku, ve kterém se člověk narodil (24 půlměsíců, Blank nikdy). Spočítá se z data narození, je pevná a nemění se.
 V appce má vlastní záložku (Life Rune / Lífsrúnin) a je vstupem do stromu života.
 **Před ní:** datum narození při založení stromu · **po ní:** strom života ([kostra stromu](../../../strom/kostra-strom.md), CODE-tree); kruh V4 ji dnes nezná.
@@ -39,7 +39,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | runa | co je hotové | stav |
 |---|---|---|
 | Tiwaz | [heslo](../../../runy/tiwaz.md): portrét a devět stránek z významu runy; portrét a „cena“ jsou základ životní runy (H157) | ✅ znění schválil owner jako definice (H152, H154); převod do EN stavby až po schválení Isy |
-| Isa | [heslo](../../../runy/isa.md): anglicky v nové stavbě; nový portrét bez ledu jako hlavního obrazu; starší věty jako definice. Příběh owner odmítl (H161), „chvíle“ s výpadkem proudu vyřazena pro 4J14. Příběhy stuha a první řeky owner odmítl (H163) | definice ✅ (H154); portrét přijatý jako začátek (H162); stavba 🔶. Stránku „led, který unese“ owner odmítl (H156) |
+| Isa | [heslo](../../../runy/isa.md): anglicky v nové stavbě; nový portrét bez ledu jako hlavního obrazu; starší věty jako definice. Příběh owner odmítl (H161), „chvíle“ s výpadkem proudu vyřazena pro 4J14. Příběhy stuha a první řeky owner odmítl (H163). Celé čtení o šesti částech podle značek (H166) | definice ✅ (H154); portrét přijatý jako začátek (H162); stavba 🔶. Stránku „led, který unese“ owner odmítl (H156) |
 
 ## Hluchá místa a otevřené
 | # | otevřené | odkud |
@@ -49,12 +49,14 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | 67 | **ví o ní kruh?** Ve v2 do čtení nezasahuje a Ask ji zná jen na dotaz (D 2026-09-25 (7)); jestli ji zná Lucerna, nikdo nerozhodl | stará kostra 4.5 a 4.8 (git `2c1438e~1`), [v4-v2-mapa.md](../v4-v2-mapa.md) ř. 17 |
 | 68 | **těžká životní runa:** těžké runy mají v kalendáři 6 z 24 půlměsíců. Text nesmí působit jako nálepka ani útěcha (4J5); Tiwaz je těžká runa a je vzor, jak to zní | jádro 4J5 |
 | 69 | **rozbor jména** (samostatná volba zdarma, D 2026-09-11 (7)) — patří ve V4 k životní runě, nebo zůstane, jak je | RUNAR_DESIGN „Life Rune výklad“ |
-| 78 | „cena“ šla 2026-12-14 do zásoby pro výklad 1:1 (H152); 2026-12-15 ji owner jmenuje spolu s portrétem jako dobrý základ životní runy (H157) → vrací se jako druhá část | heslo Tiwazu oddíl 5 |
 | 79 | **kde bydlí hesla:** `docs/runy/` zvolil lab; owner neschvaloval | — |
-| 80 | vyřízeno 2026-12-14: stránky jsou bez zakončení (H154) | — |
-| 81 | vyřízeno 2026-12-15: třetí osoba, Rúnar popisuje (H156, H157) | — |
 | 82 | **má být v životní runě otázka?** Owner: *„těžko říct“*. Lab navrhuje nepovinně: poslední věta smí zůstat otevřená i bez otazníku | pracovní list oddíl 18.1 |
 | 83 | **definice životní runy** místo zamítnuté „krajiny“: runa, v jejímž čase se člověk narodil; text je o ní, ne o něm | pracovní list oddíl 18.3 |
+
+### Nápady, které čekají
+| č. | nápad | odkud | jak ho vyzkoušet |
+|---|---|---|---|
+| N8 | **otevřený vějíř:** klepnutí na slovo ukáže 2–3 místa v životě s týmž významem; sedí i k heslům run a výkladům (H164, H166) | pracovní list oddíl 20 | jedno slovo v části 1 Tiwazu, tři žebra, ukázka v prohlížeči |
 
 ## V appce dnes
 - Výpočet z data narození (`calcLifeRune`, `v2/runar-runes.js`): runový půlměsíc s pevnými daty (D 2026-09-27 (5)). Návštěvník vidí jen výpočet.

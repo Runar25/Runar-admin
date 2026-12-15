@@ -132,6 +132,63 @@ Pracovní angličtina, korpusem neověřená.
 >
 > So the precision of Tiwaz is not effort added. It is everything unnecessary let go, until the force runs along one line.
 
+## 4b. Six-part reading, corrected 🔶 (2026-12-15)
+The owner called the original the best so far and agreed to mend its weak points; original: working list, sections 8, 9.3 and 10.4; what was weak: 19.3.
+Parts 1 and 2 are only touched (the outcome is no longer given away, *binding* instead of *chain*); 3, 4 and 5 are new; 6 is shortened.
+
+### 4b.1 Portrait
+> Tiwaz is an arrow. It stands straight and points one way. Other roads exist, but a moment comes when it is no longer possible to stand
+> on every side at once.
+>
+> An arrow has one direction, and that is its strength. It needs an axis, it needs tension, and it has to be let go. Whatever it points
+> at, the rest is left behind.
+>
+> This is where Týr stands, with his hand in the wolf's mouth.
+>
+> It does not have to mean a fight. An arrow can stay drawn a long time before it flies. And some things fly just as straight without
+> being Tiwaz.
+>
+> There is a calm in Tiwaz: not of knowing how things will end, but of knowing why to go on.
+
+### 4b.2 The price
+> The gods needed the wolf bound. Fenrir did not trust their promises; he wanted a pledge. Týr put his hand in the wolf's mouth.
+>
+> The binding held. The hand was gone.
+>
+> This is the part of Tiwaz that is easy to pass over: the price was known beforehand. Tiwaz is not the courage of someone who hopes to
+> get away with it. It is a direction chosen with the cost in plain sight.
+>
+> That is why Tiwaz is not a comfortable rune. It does not ask what can be won. It asks what is worth the hand.
+
+### 4b.3 The word
+> Before any price is paid, there is a table, and two people arguing across it. Both of them turn to a third person.
+>
+> As long as that person says nothing, each of the two still has a friend there. One word, and that is over.
+>
+> Tiwaz is that word. Nothing has been paid yet, and something has already been left behind.
+
+### 4b.4 The drawn arrow
+> Between the word and the price there can be a long stretch where nothing happens. The arrow is on the string.
+>
+> From outside, it looks like doubt. But the string is tight, and the arm has begun to shake.
+>
+> Letting it fly now would be easier. Tiwaz knows the direction. It is waiting for the moment.
+
+### 4b.5 The double
+> There is a strength that is easily taken for Tiwaz. It stands as straight, and it holds as hard.
+>
+> Asked what the fight is about, it can only say who is winning.
+>
+> The line is held just as firmly. Only the reason is gone.
+
+### 4b.6 The calm
+> Tiwaz has an axis, a price, a word that cannot be taken back, a long wait, and a strength that only looked the same. What it has never
+> had is a promise about the ending.
+>
+> Its calm comes from somewhere else. The end of the road is out of sight, but the reason for setting out is not.
+>
+> What is worth that price to you?
+
 ## 5. Zásoba mimo životní runu
 | co | k čemu | stav |
 |---|---|---|

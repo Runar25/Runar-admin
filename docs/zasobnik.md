@@ -13,6 +13,7 @@ a pokud tomu najdou vyuziti tak to pouziji. nejde jen o to jak treba ted runar m
 4. **Co sem nepatří:** co owner odmítl celé (to je v labu), úkoly (`RUNAR_BACKLOG.md`) a látka k jedné runě (heslo v `docs/runy/`).
 
 ## Věci
+Nápad, který má téma, bydlí v jeho kartě, oddíl „Nápady, které čekají“ (H166): č. 1 = N7 (Zrcadlo), č. 2 = N8 (životní runa).
 | # | co | kam to nešlo a proč | kam by mohlo | celé znění | použito |
 |---|---|---|---|---|---|
 | 1 | **hlas „plynulé vyprávění“** — třetí osoba, věta navazuje na větu, děj v čase, odstavec na jeden dech | životní runa; owner 2026-12-15: *„hlas 2 je lepsi. pro zivotni runu to urcite nepouzijem ale treba nekde jo“* | statická runa v Kolekci, Zrcadlo, web | `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md` oddíl 18.4 | — |
