@@ -19,7 +19,9 @@ Dokument zvenku (patch, design doc, vložený text, rozbor GPT / Gemini):
 0a. **Ownerův rozhovor s Gemini = otázky i pro mě** (owner 2026-12-15: *„delas navrhy na moje otazky v konverzaci s gemini a kontolujes co napsal jestli je
    tam neco zajimaveho pro nas … a to se opakuje“*): ke každé ownerově otázce napřed vlastní návrh, pak kontrola odpovědi Gemini (platí · neplatí · doložené
    čím), pak co si z toho bereme a kam (encyklopedie, kostra, zásobník). Vzor: `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md` oddíl 18.
-0b. Dobrá věc, která se sem nehodí, jde do `docs/zasobnik.md`; nezahazuje se.
+0b. **Sklizeň nápadů z každého rozhovoru, i když se na ni owner neptá** (owner 2026-12-15: *„pokud je nikdo z vas neidentifikuje a nezapise tak ja
+   na to zapomenu“*): vypsat všechno, co by stálo za vyzkoušení (i z jeho polovičních vět), ověřit grepem, že to ještě nikde není, a zapsat do karty
+   tématu, oddíl „Nápady, které čekají“ (číslo N, odkud, jak vyzkoušet). Ve zprávě ownerovi: kolik jich bylo a kam šly. Bez tématu → `docs/zasobnik.md`.
 1. Přečíst celý. 2. Audit: co už je v kódu, co je jen návrh, co je nové rozhodnutí (tvrzení ověřit — [[verify-agent-claims-about-code]]).
 3. Text, ze kterého se rozhoduje, uložit doslova do `docs/eval/<lab>/konzultace/` nebo `docs/zdroje/` (hlavička Zdroj / Datum / Využito; soukromý do `soukrome/`).
 4. Zapsat ke správnému vlastníkovi: rozhodnutí → DECISIONS · pravidlo → CLAUDE.md · strom → RUNAR_TREE · úkoly → BACKLOG.
