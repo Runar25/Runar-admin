@@ -380,6 +380,18 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      *„rychla , tvrda runa prinese kratke "uderny" pohledn nantu zmenu kterou udela“* · *„zbytecne samo zamika do skatulky misto aby stale
      zustalo vice otevrene dalsim moznostem. Porad zalezi na cloveku co si sam vybere.“* · *„vyrcena otazka uzivatele. Nevyrcena je ta kdy si
      necha udslat nejaky obecny vyklad“* · *„Prakticky nam to umoznuje mit vice variant vykladu.“*
+156. **Životní runa: Rúnar nemluví sám za sebe, rámec „krajina“ nesedí, učebnicová Isa nestačí; co se nehodí sem, může jinam** (2026-12-15; odpovědi na
+     tři otázky: který hlas, kterou runu přepsat, kde má zaznít rámec „krajina“): *„nejedna se o zadnou fyzickou krajinu. je to jen metafora, ale
+     stejne v ni nebydli. takze za me je to cele spatne. tahle definice vubec nesedi.“* · *„hlas 1 velmi spatne. runar tohle nedela. nemluvi sam za sebe.“* ·
+     *„hlas 2 je lepsi. pro zivotni runu to urcite nepouzijem ale treba nekde jo.“* · *„rikam, ze nechci ucebnicove cteni run a co dostanu typicka ISA
+     kterou dela kazdy protoze to je zaklad.“*
+157. **Životní runa: pevný bod drží text, portrét a „cena“ jsou základ, víc částí z různých úhlů, třetí osoba** (2026-12-15, ke Gemini): *„Jakmile ma cteni
+     pevny bod kolem ketereho se muze pohybovat vznika dobre cteni.“* · *„Runar nikdy nebude mluvit v prvni osobe me ctenari. On popisuje.“* ·
+     *„Zivotni runa muze obsahovat zivotni situace.“* · *„A portret, cena je dobry zaklad tady u tiwaz.“* · *„Tady tvorime zivotni runu ktera mam mit svuj styl.“*
+158. **Encyklopedie: význam bez obrazu, ze životních situací; každé slovo ukotvit; jen EN a IS** (2026-12-15, ke Gemini): *„Popisovat ted nece jen na
+     zaklade seti do zeme neni nejlepsi. To je jen jeden pohled ostatni musi vychazet ze zivotnich situaci jinak nenabizime nic noveho.“* · *„Ale ja
+     tam spis v ise se vsechno zastavi, v jera se.vsechno.meni jen to nejde videt!“* · *„slova jako vaha, rteplota maji vice vyznamu a je vzdy potreba je
+     jasne ukotvyt“* · *„Encyklopedie je striktne v EN a IS.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

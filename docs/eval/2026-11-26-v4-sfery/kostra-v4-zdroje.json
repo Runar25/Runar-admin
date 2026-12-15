@@ -1765,6 +1765,43 @@
      "nenalezeno"
     ]
    }
+  },
+  "H156": {
+   "typ": "rozhodnutí",
+   "overeno": "chat 2026-12-15 čten celý proti mým třem otázkám. Přebíjí část H154 (rámec „krajina“ přijatý den předtím); ostatní z H154 platí. Sedí s definicí Rúnara z 2026-10-26 (ukazuje, neučí; o první osobě v ní nic není)",
+   "puvod": {
+    "otisk": "28c08b4264f5",
+    "kde": [
+     "2026-12-15 17:27 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H157": {
+   "typ": "směr",
+   "overeno": "rozhovor s Gemini čten celý (výměny 30–32), owner-slova-gemini.json zr12–zr14. Vrací „cenu“ ze zásoby (H152) mezi základ životní runy",
+   "otazka": "v téže zprávě owner hledá a váhá (kolik částí, jak o runě mluvit); pravidlem jsou jen citované věty, kde neváhá",
+   "puvod": {
+    "otisk": "7c5394cb1884",
+    "kde": [
+     "Gemini „Výklad denní runy“ 2026-12-15 (životní runa, encyklopedie)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H158": {
+   "typ": "směr",
+   "overeno": "rozhovor s Gemini čten celý (výměny 33–40), owner-slova-gemini.json zr15–zr22. Nesrovnalost s popisem Isy (pod ledem pohyb není vidět) vyřešena v hesle Isy oddíl 3",
+   "puvod": {
+    "otisk": "6dd05df363db",
+    "kde": [
+     "Gemini „Výklad denní runy“ 2026-12-15 (životní runa, encyklopedie)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -26,7 +26,8 @@ Pracuje se ve třech: owner, Gemini, Rúnar V4 (owner 2026-12-14: *„s gemini t
 | 16 „Najít se, nebo ne“ | co věta znamená a ověření ve výzkumu | ✅ věta (H150, H151); ověření: platí zčásti, důsledky pro texty 🔶 |
 | — Isa | zkouška postupu na runě bez mýtu (owner: *„zkus druhou runu bez mytu“*, H152) | 🔶 celé v hesle [docs/runy/isa.md](../../runy/isa.md), oddíly 4 a 7 |
 | 17 Co je v původním rozboru Tiwazu a encyklopedie to neměla | tři návrhy stránek, zásoba, ownerovo původní zadání | 🔶 owner neviděl |
-| — definice × čtení | owner: věty jsou výborné definice, čtení životní runy musí znít lépe (H154) | 🔶 ukázka dvou hlasů: [docs/runy/isa.md](../../runy/isa.md) oddíl 4b; pravidla: postup oddíl 4a |
+| — definice × čtení | owner: věty jsou výborné definice, čtení životní runy musí znít lépe (H154) | ✅ směr; dva zkušené hlasy padly → oddíl 18.4 |
+| 18 Rozhovor s Gemini 2026-12-15 | ownerovy otázky, moje odpovědi a kontrola Gemini; proč texty Tiwazu znějí; návrh definice; odmítnuté a odložené texty; skryté pojmy; stavba hesla | 🔶 návrhy čekají na ownera |
 
 ## 1. Zadání ownera (doslova)
 1. Ke Gemini (rozhovor „Sféry runového výkladu“, 2026-12-14): *„V runarovi uz mame i zivitni run, ale ve v4 jsem s ni nepocital, ze bude neco
@@ -721,3 +722,95 @@ a „navazující prozkoumávání“ run před a po, když člověk svou runu d
 Tři nové pohledy Tiwazu osm otázek nenašlo. Dají se z nich udělat otázky, které má smysl zkusit i u jiných run: **co dělá s vlastní
 chybou** · **co se stane, když se o ni ostatní opřou** · **v čem je její přesnost**. Jestli dávají odpověď i mimo Tiwaz, nevím —
 nezkoušeno.
+
+## 18. Rozhovor s Gemini 2026-12-15: ownerovy otázky, moje odpovědi, kontrola Gemini
+Zdroj: sdílený rozhovor „Výklad denní runy“ (stav 2026-12-15), výměny 28–40; ownerova slova doslova v `owner-slova-gemini.json` zr12–zr22.
+**Owner chce, abych** na jeho otázky v rozhovoru sám navrhl odpověď, zkontroloval, co napsal Gemini, a vybral, co je zajímavé pro
+encyklopedii, kostru a zbytek.
+
+### 18.1 Otázka po otázce
+| # | ownerova otázka | můj návrh | Gemini | co si bereme |
+|---|---|---|---|---|
+| 1 | proč portrét a „cena“ zní dobře, čeho se držet | oddíl 18.2: pevný bod **a** obrat, který od té věci nikdo nečeká | pevná scéna, krátký střih, význam jako obrat, návrat k obrazu; stránku nikdy nezačínat definicí | pevný bod a obrat. Zákaz začínat definicí ne: *„Tiwaz is an arrow“* je definice a owner ji má za nejlepší |
+| 2 | je dobrý nápad rozdělit životní runu na víc částí | ano, když první část dá celek a každá je uzavřená sama | totéž, bez dokladu | ano. Doklad, který jsem našel: lidé mají sklon vracet se k přerušené věci, ale lépe si ji nepamatují (metaanalýza Ghibellini a Meier 2025, čteno jen shrnutí). O návratech do appky nic doloženého nemám |
+| 3 | co je životní runa, kdo je ústřední postava | oddíl 18.3 | „mapa síly“, „krajina, do které se člověk vrací“ | ústřední postava je runa ✅ shoda; krajina ❌ owner zamítl |
+| 4 | čím má začít | tím, co runa je, ukázaným na jedné věci; mýtus až jako část | totéž | ✅ shoda |
+| 5 | seznam všeho, co runa je | stavba hesla, oddíl 18.6 | deset, potom patnáct šuplíků | obsah ano, sloučený; patnáct se překrývá |
+| 6 | je v životní runě otázka | ne povinně; věta, která zůstane otevřená, udělá totéž (*„It asks what is worth the hand“*) | nemusí být | otevřené, karta ot. 82 |
+| 7 | skryté pojmy pod slovem | ano, jako nápad; ukázky 18.5 | „hlubinné uzly“, dvě až tři podoby | zapsáno v `docs/zasobnik.md` |
+| 8 | jak z tempa runy udělat něco použitelného pro text a hlas | štítek tempa a jen to, co hlas opravdu umí (18.4b) | stabilita, pauzy čárkami, důraz podle runy | štítek ano; návod pro hlas z větší části neplatí |
+| 9 | význam bez setí a ledu | ano, nejdůležitější věc rozhovoru | „čistá mechanika“ oddělená od obrazů | ✅ přebíráme; první heslo tak napsané je Isa |
+| 10 | Isa × Jera | „V Jeře čas pracuje. Přes Isu jen přechází.“ | přebírá ownerovu větu | ownerova věta je zdroj |
+| 11 | slova jako váha a teplota ukotvit | ke každému slovu: co znamená tady, kde se použije, s čím se nesmí splést | totéž, tři řádky | ✅ přebíráme |
+| 12 | co z kostry patří do encyklopedie | identita, těžká runa, pojistky, odkaz na sféry (ne kopie), původ a stav | téměř totéž; sám říká, že rozcestník neměl | ✅; navíc sféry mají vlastní soubor a do hesla se neopisují |
+
+### 18.2 Proč to zní dobře
+1. **Pevný bod nestačí.** Obrácená zkouška: portrét Isy měl taky jediný pevný bod (led), a přesto owner řekl „typická Isa, kterou dělá každý“.
+2. **Co má Tiwaz navíc, je obrat.** Šíp: každý čeká rychlost a cíl, text řekne, že vybrat jeden směr znamená nechat ostatní být. Ruka: každý
+   čeká odvahu, text řekne, že cena byla známá předem. Led v Ise udělal jen to, co od ledu čeká každý: zastavil se a nejde urychlit.
+3. **Pravidlo k vyzkoušení 🔶:** jedna věc, kterou si každý představí, a o ní jedna věta, kterou by o ní sám neřekl. Když ta věta chybí, je to učebnice.
+4. **Hranice:** dva dobré texty a dva špatné, všechno jedna runa proti jedné; posoudil jen owner.
+
+### 18.3 Návrh definice životní runy 🔶
+> Životní runa je runa, v jejímž čase se člověk narodil. Text je o ní, ne o něm: ukazuje ji po částech, pokaždé z jiné strany. Co z ní zná
+> ze sebe, pozná sám — a něco nepozná.
+1. **Ústřední postava** je runa. Člověk v textu není; jsou v něm lidé obecně.
+2. **Dynamika:** první část dá celou runu; další ji otočí. Tři způsoby, jak o ní mluvit: **portrét** (runa sama) · **příběh** (stalo se to
+   někomu) · **chvíle** (obyčejný den). Ukázka všech tří: `docs/runy/isa.md` oddíl 7.
+3. **Počet částí** určí runa, ne šablona.
+
+### 18.4 Co owner 2026-12-15 odmítl nebo odložil
+1. ❌ **Hlas 1, Rúnar v první osobě** — *„velmi spatne. runar tohle nedela. nemluvi sam za sebe.“* Vzal jsem ho z řádku „Viděl jsem…“
+   v `RUNAR_DESIGN.md`; ten řádek je opravený.
+2. ❌ **Rámec „krajina, ve které člověk bydlí“** — *„nejedna se o zadnou fyzickou krajinu. je to jen metafora, ale stejne v ni nebydli …
+   tahle definice vubec nesedi.“* Den předtím ho owner přijal slovy „me se taky libi“; platí novější.
+3. ❌ **Stránka „Led, který unese“** — *„je to toceni se v kruhu … typicka ISA kterou dela kazdy protoze to je zaklad.“* Gemini ji chválil.
+   Znění: *There is a side of Isa that is easy to miss, because it asks for nothing. / Where the water stopped, there is now a way across …
+   Stillness, held long enough, will carry weight. / But it carries on its own terms …*
+4. 📦 **Hlas 2, plynulé vyprávění** — *„je lepsi. pro zivotni runu to urcite nepouzijem ale treba nekde jo“* → `docs/zasobnik.md`. Celé znění:
+> Isa is ice.
+>
+> Water stiffens. A movement that was under way a moment ago comes to a stop, and all at once there is nowhere to hurry to. It need
+> not be an end — only that the time has not come, and until it does, nothing goes further.
+>
+> That is hard to leave alone. Something wants to break the surface, to push, to set things running again, and the ice takes no
+> notice. Some things will not be hurried. Underneath, the water may still be moving where no one can see.
+>
+> And when the pushing stops, the quiet turns out not to be empty. Everything else has gone still, and one thing is left standing in
+> it: one line, one moment, plain to see.
+
+### 18.4b Kontrola: co Gemini říká o hlasu ElevenLabs
+| tvrzení | co máme změřené | platí? |
+|---|---|---|
+| stabilita řídí, jak hlas skáče, různá podle runy | dnes jedna hodnota pro všechno; mezi variantami bylo nad šumem jen výška a tempo (`RUNAR_EVAL_LOG.md` 2026-10-28 (1), jedno čtení na jazyk) | nedoloženo |
+| delší pauzy čárkami a kratšími odstavci | dlouhou pauzu udělá značka `[long pause]` (1,50 s), tečky jen 0,90 s | ne |
+| text napsaný v rytmu runy přečte hlas správně skoro sám | nezkoušeno | nevíme |
+**Použitelná cesta 🔶:** heslo nese tempo a dvě až tři povolené značky z `supabase/functions/_shared/voice_direction.ts`; model výkladu, který je
+dnes vkládá podle textu, by vybíral jen z nich. Rozhodne poslech, ne tabulka. Stojí to volání API, proto až na ownerovo ano.
+
+### 18.5 Skryté pojmy — dvě ukázky 🔶 (pracovní angličtina)
+**under someone else's wing** (ownerův příklad)
+> There are two ways to stand under someone else's wing. A thing is taken out of another's hands without asking, because that is quicker, or
+> kinder. Or a thing is left lying until someone else picks it up, and nobody says so aloud. From outside they look the same.
+
+**whose turn it was** (z příběhu Isy)
+> A thing between two people can stand still for different reasons. Each is waiting for the other to go first. Or one of them let it go long
+> ago and has never said so. Or both have forgotten what it was about, and only the silence is still being kept.
+Hranice: o lidech obecně, ne o čtenáři (4J2); žádná rada (4J3); v jednom textu nanejvýš jeden, ať text není plný odkazů.
+
+### 18.6 Stavba hesla: co z patnácti šuplíků zůstalo 🔶
+| v hesle | co z Gemini slučuje |
+|---|---|
+| význam bez obrazů | podstata, síly a mechanika |
+| co slova znamenají a s čím se nesmí splést | paradoxy a záměny, ukotvení slov, odlišení od run |
+| příliš a chybí, první reakce | stíny, syrová × usazená |
+| životní situace | životní situace |
+| obrazy | tvar a obrazy, smyslový otisk |
+| texty podle vrstvy | otázky, životní runa |
+| vedle jiných run | reakce a vazby |
+| tempo a hlas | rytmus a rychlost |
+| pojistky | pojistky konkrétní runy |
+| zákulisí | kořeny a mýtus, čas |
+**„Usazená podoba“ vypuštěna:** u těžké runy by z ní byla ctnost nebo útěcha (4J5); varoval i Gemini. Zůstala jen první reakce.
+**Past, kterou Gemini neviděl:** ownerův popis Isy říká, že pod ledem může být voda dál a její pohyb jen není vidět. To je skoro věta o Jeře.
+V hesle je proto Isa „co tam bylo, tam pořád je“, ne „tajně se to děje“.

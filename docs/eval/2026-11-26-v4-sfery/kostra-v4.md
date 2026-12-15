@@ -13,9 +13,10 @@ místa; (3) laby a podklady jsou **pracovní a neplatné**, dokud jejich výsled
 | pracuju na pojmu, který má kartu | kartě nastavím **Stav: V POHYBU → odkaz na lab**; po skončení zpět na STABILNÍ nebo ODLOŽENO |
 | nový nápad nebo pojem bez karty | jeden řádek do oddílu **Na stole** níž (co a v kterém labu); kartu založ, až pojem přežije |
 | ownerova slova o V4 | doslova do historie (`citace_ownera.py --ukaz`, pak `--zapis`), vlastními slovy do karty; **karta smí být STABILNÍ, jen když její platné řádky stojí na ownerově rozhodnutí nebo směru v historii** |
-| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **81**; 75–77 má lab výkladů); co nepatří k žádné kartě, do „Otevřené napříč“ |
+| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **84**; 75–77 má lab výkladů); co nepatří k žádné kartě, do „Otevřené napříč“ |
 | rozbor, varianty, ukázky, měření | lab nebo podklad (řádek v Mapě níž); ownera cituj s číslem H, je-li v historii |
 | rozhovor s Gemini a GPT | `konzultace/` a řádek v [konzultace/README.md](konzultace/README.md) |
+| dobrá věc, která se sem nehodí, ale jinam by mohla | `docs/zasobnik.md` (jeden řádek; kdo ji použije, napíše kam) |
 | rozhodnutí, které mění produkci | `RUNAR_DECISIONS.md` a odkaz z karty |
 
 **Jak psát řádek karty:** co platí a proč, vlastními slovy; ✅ rozhodl owner · 🔶 návrh labu · ❓ otevřené. Zdroj **na konci** v závorce: **H<n>** = bod
@@ -98,7 +99,8 @@ Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech
 Co se právě řeší a ještě nemá kartu (nejvýš 10 řádků; když pojem přežije, dostane kartu, když ne, řádek zmizí).
 | co | kde | kdo |
 |---|---|---|
-| **encyklopedie run** — heslo každé runy jako zdroj pravdy pro životní runu, čtení, Lucernu a výklad 1:1; první heslo je Tiwaz, druhé Isa (význam v osmi otázkách, texty životní runy, zákulisí s prameny). Heslo se plní ze schválených textů, runa po runě | hesla `docs/runy/tiwaz.md`, `docs/runy/isa.md` · postup `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
+| **encyklopedie run** — heslo každé runy jako zdroj pravdy pro životní runu, čtení, Lucernu, výklady a výklad 1:1, jen EN a IS; první heslo je Tiwaz, druhé Isa (první v nové stavbě: význam bez obrazů, ukotvená slova, životní situace, obrazy zvlášť, tempo, pojistky). Runa po runě | hesla `docs/runy/tiwaz.md`, `docs/runy/isa.md` · postup `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
+| **skryté pojmy** — slovo v textu, pod kterým je krátká předem napsaná definice ve 2–3 podobách, bez volání modelu; ownerův nápad, zatím jen zapsaný | `docs/zasobnik.md` č. 2 | Rúnar V4 (CODE-read) |
 
 ## Otevřené napříč
 Otevřené otázky bydlí v kartách (oddíl „Hluchá místa a otevřené“) pod svými čísly; tady jen ty, které k žádné kartě nepatří. Uzavřená čísla
@@ -110,6 +112,7 @@ a proč: git historie kostry do 2026-12-13 (oddíl 8).
 | 72 | **hlas:** ve v2 Rúnar čtení čte nahlas (ElevenLabs, svíčka); ✦ do hlasu nejde, životní runa je bez hlasu. Které části kruhu V4 se čtou nahlas (čtení, Zrcadlo, Lucerna, runa dne) a co to udělá s cenou (délka = znaky = cena hlasu, CLAUDE.md „Čtení“) | `RUNAR_PRICING.md`, `v2/runar-svicka.js` |
 | 73 | **návštěvník bez účtu:** ve v2 vidí Kolekci a výpočet životní runy, čtení po tahu zastaví výzva k registraci; co z kruhu V4 uvidí (runa dne?), nikdo neřekl | CLAUDE.md „Gating“, karta [✦](kostra-v4/myslenka.md) |
 | 74 | **strom života:** dnes roste z oblasti, času a hledání, které V4 nemá; owner čeká, že se celý změní (jen odhad, H31). Kostra stromu (CODE-tree) má kandidáty, čím ho krmit | `docs/strom/kostra-strom.md` |
+| 84 | **Rúnar v první osobě v dnešní appce:** ve čteních nikdy nemluví za sebe (H156), ale uvítací věty a okno „Where to start“ jsou v první osobě (*„I speak in images…“*) — platí to i tam? | `v2/runar-translations.js` (`hero_phrases`, `wts_l1`) |
 
 ## Mapa — kde co je (jediné místo)
 Platí, co říkají rozcestník a karty. Mapa říká, **kde leží podrobnosti a podklady**, aby šly najít a použít, až budou potřeba (H83). Nový dokument labu bez řádku

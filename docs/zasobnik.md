@@ -1,0 +1,19 @@
+# Zásobník — dobré věci, které zatím nemají místo
+
+**Tenhle soubor vlastní jen:** věc (hlas, text, obraz, nápad, postup, cokoli), která se nehodila tam, kam vznikla, ale je dobrá a může
+sedět jinde. Owner 2026-12-15: *„nevim jak resite to co se pro nejakou cast nehodi, ale mozna bude pro jinou tak aby session o tom vedeli
+a pokud tomu najdou vyuziti tak to pouziji. nejde jen o to jak treba ted runar mluvi. muze jit o jakoukoliv vec.“*
+*Changelog: 2026-12-15 založeno (Rúnar V4).*
+
+## Jak se s tím pracuje
+1. **Kdo sem píše:** každá session, když owner něco odmítne pro dané místo, ale řekne, že by se to hodilo jinam (nebo to zjevně platí).
+   Jeden řádek: co to je, kam to nešlo a proč, kam by mohlo, kde je celé znění.
+2. **Kdo odsud bere:** každá session, než začne psát nový text nebo vymýšlet nový tvar. Najde ho i `node scripts/utils/uz_vime.js <pojmy>`.
+3. **Kdo věc použije,** napíše do sloupce „použito“ kam a kdy; řádek zůstane. Použití musí projít pravidly nového místa a ownerem.
+4. **Co sem nepatří:** co owner odmítl celé (to je v labu), úkoly (`RUNAR_BACKLOG.md`) a látka k jedné runě (heslo v `docs/runy/`).
+
+## Věci
+| # | co | kam to nešlo a proč | kam by mohlo | celé znění | použito |
+|---|---|---|---|---|---|
+| 1 | **hlas „plynulé vyprávění“** — třetí osoba, věta navazuje na větu, děj v čase, odstavec na jeden dech | životní runa; owner 2026-12-15: *„hlas 2 je lepsi. pro zivotni runu to urcite nepouzijem ale treba nekde jo“* | statická runa v Kolekci, Zrcadlo, web | `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md` oddíl 18.4 | — |
+| 2 | **skryté pojmy** — označené slovo v textu, pod kterým je krátká předem napsaná definice ve 2–3 podobách, bez volání modelu | ownerův nápad 2026-12-15, *„trochu mimo zivotni runu … chci to jen mit zapsane jako myslenku“* | životní runa, Zrcadlo, výklady | tamtéž, oddíl 18.5 (dvě ukázky) | — |

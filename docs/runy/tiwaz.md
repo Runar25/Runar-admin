@@ -38,7 +38,7 @@ Owner 2026-12-14: šířka má jít z významu runy; příběh o vlkovi zazní j
 ## 4. Texty životní runy (pracovní angličtina — korpusem neověřená; islandsky zatím není; slepý čtenář nečetl)
 Znění všech šesti stránek owner schválil 2026-12-14 (*„1. ano“*). ⚠️ Týž večer k textům řekl: *„kazda veta zvlast je vyborna definice,
 ale v zivotni rune to musi snit lepe kdyz se to cte nebo posloucha.“* Texty níž jsou tedy **schválené definice** (z nich se čerpá);
-**čtecí podoba** životní runy z nich teprve vznikne, až owner vybere hlas (ukázka na Ise: `docs/runy/isa.md` oddíl 4b). Pořadí: dvě stránky o pevnosti bez boje (páteř, tichá čára)
+**čtecí podoba** životní runy z nich teprve vznikne ve třetí osobě (owner 2026-12-15: *„A portret, cena je dobry zaklad tady u tiwaz“*). Heslo je zatím česky; do EN stavby (vzor `docs/runy/isa.md`) se převede, až ji owner schválí. Pořadí: dvě stránky o pevnosti bez boje (páteř, tichá čára)
 nestojí vedle sebe; otázka runy uzavírá poslední stránku.
 
 ### 4.1 Portrét ✅ (owner: *„R zni dobre“*) — jediný text, který nese Týra
@@ -135,7 +135,7 @@ Pracovní angličtina, korpusem neověřená.
 ## 5. Zásoba mimo životní runu
 | co | k čemu | stav |
 |---|---|---|
-| text „cena“ (Týr a vlk podrobně: cena byla známá předem) — znění v pracovním listu, oddíl 9.3 | výklad 1:1; v životní runě ne, ruka zazní jen v portrétu | ✅ text (owner: *„za me dobry“*) i zařazení do zásoby (*„2. zasoba“*) |
+| text „cena“ (Týr a vlk podrobně: cena byla známá předem) — znění v pracovním listu, oddíl 9.3 | **druhá část životní runy** (owner 2026-12-15 ji jmenuje s portrétem jako základ) a výklad 1:1; jinde už vlk ani ruka nezazní | ✅ text (owner: *„za me dobry“*) i zařazení do zásoby (*„2. zasoba“*) |
 | situace mezi lidmi: nevrátit výčitku a zůstat · pustit poslední slovo · přiznat chybu bez výmluv · zůstat věcný pod cizím křikem · pustit kontrolu nad každým detailem (🔧 rozbor) | Lucerna 1 — jeviště vztahy a práce | — |
 | obrazy „podepsat stížnost, se kterou ostatní souhlasili jen na chodbě“, „říct rozhodčímu, že míč byl venku“ (🔧 `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`) | čtení a Lucerna | — |
 | otázky do rozhovoru 1:1 (🔧 rozbor; v appce by byly podsouvání, u stolu je hlídá člověk): „Kdyby se o té oběti nikdo nedozvěděl, zvolil bych ji stejně?“ · „Chci teď věci porozumět, nebo dokázat, že mám pravdu?“ · „Čemu bych se musel postavit, kdyby měl druhý aspoň z desetiny pravdu?“ | výklad 1:1 | — |
