@@ -151,3 +151,12 @@ karty nebo startu, ne agenta.
    a odkaz); hook, který kartu ukazuje, ukáže i kam psát.
 3. **Lab výkladů se opravuje sám** (oddíly 17–25, 19–21 ⛔, shrnutí v 22). → **K9:** lab výkladů zkrátit na jedno platné shrnutí + odkaz na
    historii, platné jen v kartě. Obsah výkladů rozhoduje dál CODE-read: po změně karty výkladů mu poslat zprávu, co se změnilo.
+
+**Od CODE-read, 2026-12-15 večer, psáno proti 6a6478b** — ověřeno: kniha selhání `docs/audit/selhani/2026-12-15-200759-19d97179.json`
+(třída „zapsáno, neukázáno“), paměť `co-dela-cteni-silnym.md` body 6–7 (commit 140ea6e). Owner: *„zjisti, jak to, že to pořád musím říkat“*.
+4. **Znaky silného čtení žily na čtyřech místech** (lab Kenazu 2026-12-01, pracovní list životní runy §10.2, karta životní runy H142, paměť)
+   a žádné se neukázalo při psaní ukázek výkladů. → **K3:** „co dělá čtení silným“ je jedna definice na kartě „Rúnar“ (+ `scripts/utils/pojmy.json`,
+   `verify_definice.js`), schválené jsou zatím jen napětí a dynamika (sedm znaků od Gemini = návrh, ne pravidlo). → **K10:** hook ji ukáže
+   při psaní JAKÉHOKOLI textu čtení (single, výklady, životní runa, runa dne, Lucerna) — podle druhu práce, ne podle jedné cesty; to je
+   týž kořen jako doklad v oddílu 1 (pravidla se ukazují podle cesty, ne podle práce). Otázka pro K11: proč „zapsáno“ ≠ „ukázáno“ — každé
+   pravidlo pro psaní textu musí mít místo, kde ho session při psaní uvidí; zkouška: napsat text čtení a ověřit, že hook definici ukázal.
