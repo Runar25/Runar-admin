@@ -83,7 +83,7 @@ o zvoleni jak ma mluvit.“*
 
 ## 4b. Druhá část: příběh podle „ceny“ Tiwazu ✅ vzor · 🔶 recept
 Owner 2026-12-15: *„ta verze tiwaz s vlkem a tyrem. ona znela dobre. zkus to udelat podobne pro ISA.“* (H162). Recept je vyčtený z jednoho
-schváleného textu; jestli platí, ukáže Isa.
+schváleného textu a **sám nestačí**: dva příběhy Isy podle něj owner odmítl (*„ani jedna“*, H163; pracovní list oddíl 18.7).
 1. **Příběh, ve kterém je něco v sázce,** z mýtu, ne vymyšlený o lidech (4J13). Vybírá se podle významu: příběh **je** jedním z principů hesla
    (oddíl 2), neilustruje jméno runy. U Isy ne „někde je led“, ale „čím víc tahá, tím pevněji drží“.
 2. **Ověřit v původním textu** a do zákulisí hesla napsat, kde to stojí a že spojení s runou je naše. V textu se pramen nejmenuje.

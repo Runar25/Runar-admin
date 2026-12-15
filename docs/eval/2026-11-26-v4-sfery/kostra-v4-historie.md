@@ -413,6 +413,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      bere portrét „Isa is a single line…“): *„bereme ji jako zacatek. porad se snazime odladit to aby jsi vedel jak je psat.“* ·
      *„ta verze tiwaz s vlkem a tyrem. ona znela dobre. zkus to udelat podobne pro ISA.“*
 
+163. **Životní runa: příběhy Isy „stuha“ a „první řeky“ ne; napřed najít čtení Tiwazu s Týrem a vlkem o šesti částech** (2026-12-15 večer, na otázku,
+     která verze je blíž): *„ani jedna.“* · *„najdi mi napred cteni tiwaz s tyr a vlkem! ma mysli 6 casti.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

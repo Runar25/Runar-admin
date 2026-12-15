@@ -5,8 +5,7 @@
 texts are not here; they are in the working list `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`, section 18.
 *Changelog: 2026-12-14 created (Rúnar V4). 2026-12-15 rewritten in English, because the owner wants entries strictly in EN and IS; new
 form: meaning without images first, images apart; life situations, word boundaries, tempo and guardrails added. The Icelandic version
-comes once the English content is approved, and is written anew, not translated. Later that day the story and the power cut were taken out (rules 4J12–4J14)
-and two stories from the myths written in their place, after "the price" of Tiwaz.*
+comes once the English content is approved, and is written anew, not translated. Later that day the story and the power cut were taken out (rules 4J12–4J14).*
 
 **State:** ✅ approved by the owner · 🔶 proposal, the owner has not seen it · — in store.
 **Origin:** 👤 the owner's description of the rune · 🔧 our reading or older material · 💬 idea from the owner's talk with Gemini · ⚠ not verified.
@@ -73,8 +72,7 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | a stopped fall as a wall of ice · bubbles in a row under ice | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
 
 ## 7. Texts of the life rune 🔶 (new, 2026-12-15)
-Working English, not checked against a corpus; no Icelandic yet. A blind reader (part B, one reader) passed 7.2 and 7.3 before
-two small word changes made from its notes; it has not read 7.1. Third person throughout: Rúnar describes,
+Working English, not checked against a corpus; no Icelandic yet. No blind reader has read 7.1. Third person throughout: Rúnar describes,
 he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 
 ### 7.1 Portrait — the rune itself
@@ -89,26 +87,7 @@ The owner, 2026-12-15: taken as a start, still being tuned.
 >
 > And when nothing moves, nothing can hide behind the movement. One thing is left standing, in plain sight.
 
-### 7.2 The ribbon — a story 🔶
-Built like "the price" of Tiwaz, which the owner named as the model (2026-12-15). Carries M2 and M3.
-> The wolf Fenrir had broken every chain the gods could make. Then they brought him a ribbon, smooth and soft as silk.
->
-> He pulled. The harder he pulled, the tighter it held.
->
-> There was nothing wrong with the wolf's strength. It had been enough for every chain, and now it was the very thing that drew the
-> ribbon tight. And when he lay still, the ribbon did not let go either.
->
-> That is the hard part of Isa. It does not ask how strong anyone is. It asks what is left once the pulling stops.
-
-### 7.3 The first rivers — a story 🔶
-The other candidate for the same place; only one of the two will stay. Carries M1. "Too far from the source" is a new meaning, ours.
-> The first rivers ran out into emptiness, farther and farther from their source. On the way, the water began to harden.
->
-> Then the rivers were ice. They stopped, and ran no more.
->
-> Nothing had stood in their way. There was no wall and no dam. They had only come too far from where they began.
->
-> That is what Isa knows about standing still. It does not ask what is blocking the way. It asks how far back the source is.
+Further parts are open. Four texts were turned down on 2026-12-15 and are kept only in the working list, section 18.7.
 
 ## 8. Approved definitions ✅ (the owner, 2026-12-14: good as definitions, not as a reading)
 Source sentences for every layer. They are not read out as the life rune.
@@ -132,7 +111,6 @@ Source sentences for every layer. They are not read out as the life rune.
 | Nauthiz → Isa | the pressure meets something that does not answer, and runs out | before |
 | Isa → Jera | what stood still begins to count: time gets something to work on | after |
 | Isa + Raidho | a road, and no going; the stop shows how much was only motion | friction |
-| Isa + Tiwaz | the same wolf from two sides: Tiwaz is the hand given for the binding, Isa is the ribbon | one story, two runes |
 | Isa + Kenaz | both show one thing: Kenaz by light, Isa because the rest has stopped | same effect, other way |
 
 ## 10. Tempo and voice 🔶
@@ -149,7 +127,4 @@ technology (core 4J12–4J14).
 Three spheres and six forces: `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json` (waiting for the owner, question 37). Rune poem
 in Icelandic with notes: `docs/eval/2026-12-14-encyklopedie-run/runove-basne-is.md` (for live 1:1 readings; never named in a text for the
 reader).
-**Stories (checked in the original, heimskringla.no, 2026-12-15).** Gylfaginning 34: the wolf broke two fetters; the third was *"sléttr ok blautr sem
-silkiræma"*, and *"því harðara er hann brauzt um, því skarpara var bandit"*. Gylfaginning 5: the rivers Élivágar came so far from their springs
-that they hardened into ice, and *"sá íss gaf staðar ok rann eigi"*. **No source ties either story to the rune Isa; the link is ours.** In 7.3 the
-source says it was the venom in the rivers that hardened; the text says water. Other sources for Isa have not been checked.
+Other sources for Isa have not been checked.

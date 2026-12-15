@@ -1,6 +1,6 @@
 # Karta V4: životní runa
 
-**Stav:** V POHYBU → [heslo Isy](../../../runy/isa.md) (Rúnar V4: nová stavba hesla s významem bez obrazů; portrét je přijatý jako začátek, dva příběhy podle „ceny“ Tiwazu čekají na ownera).
+**Stav:** V POHYBU → [heslo Isy](../../../runy/isa.md) (Rúnar V4: nová stavba hesla s významem bez obrazů; portrét je přijatý jako začátek, dva příběhy podle „ceny“ Tiwazu owner odmítl, vzorem je šestidílné čtení Tiwazu).
 **Co to je:** runa půlměsíce roku, ve kterém se člověk narodil (24 půlměsíců, Blank nikdy). Spočítá se z data narození, je pevná a nemění se.
 V appce má vlastní záložku (Life Rune / Lífsrúnin) a je vstupem do stromu života.
 **Před ní:** datum narození při založení stromu · **po ní:** strom života ([kostra stromu](../../../strom/kostra-strom.md), CODE-tree); kruh V4 ji dnes nezná.
@@ -26,7 +26,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | kdo mluví | Rúnar popisuje ve třetí osobě a nikdy nemluví sám za sebe (H156, H157). Ústřední postavou je runa 🔶 | ✅ |
 | co text drží | jeden pevný bod, kolem kterého se text pohybuje, ale netočí se kolem něj celou dobu; portrét a „cena“ jsou dobrý základ, který se jen upravuje, další část jde z jiného úhlu (H157) | ✅ směr; obrat navíc 🔶 [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 18.2 |
 | společné zákazy | text drží celé jádro, hlavně 4J12–4J14: žádný časový údaj, žádná vymyšlená historie lidí, žádná technika; příběh o dvou sestrách „před devíti lety“ owner odmítl (H161) | ✅ |
-| druhá část | příběh z mýtu podle „ceny“ Tiwazu: scéna, dopad, co se v příběhu přehlíží, návrat ke konkrétní věci; týž tvar se zkouší na Ise (H162) | ✅ pokyn; recept 🔶 [postup](../../../postup-zivotni-runa.md) oddíl 4b |
+| druhá část | příběh z mýtu podle „ceny“ Tiwazu: scéna, dopad, co se v příběhu přehlíží, návrat ke konkrétní věci; dva pokusy na Ise podle něj owner odmítl (H162, H163) | ✅ pokyn; recept 🔶 [postup](../../../postup-zivotni-runa.md) oddíl 4b |
 | ne učebnice | učebnicový výklad runy, který by napsal každý, nestačí (H156); text smí obsahovat životní situace a má vlastní styl, jiný než runa dne a čtení (H157) | ✅ směr |
 | význam a obraz | v hesle se definice píše bez obrazu a vychází ze životních situací; obraz (šíp, led, setí) přijde až při psaní textu. Každé slovo je ukotvené: co znamená tady, proč a kde se použije (H158) | ✅ směr; stavba hesla 🔶 |
 | jazyk hesla | encyklopedie je jen v EN a IS (H158); pořadí obou souborů: `CLAUDE.md` §31 | ✅ pokyn |
@@ -38,7 +38,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | runa | co je hotové | stav |
 |---|---|---|
 | Tiwaz | [heslo](../../../runy/tiwaz.md): portrét a devět stránek z významu runy; portrét a „cena“ jsou základ životní runy (H157) | ✅ znění schválil owner jako definice (H152, H154); převod do EN stavby až po schválení Isy |
-| Isa | [heslo](../../../runy/isa.md): anglicky v nové stavbě; nový portrét bez ledu jako hlavního obrazu; starší věty jako definice. Příběh owner odmítl (H161), „chvíle“ s výpadkem proudu vyřazena pro 4J14. Nové příběhy: stuha a první řeky | definice ✅ (H154); portrét přijatý jako začátek (H162); stavba a příběhy 🔶. Stránku „led, který unese“ owner odmítl (H156) |
+| Isa | [heslo](../../../runy/isa.md): anglicky v nové stavbě; nový portrét bez ledu jako hlavního obrazu; starší věty jako definice. Příběh owner odmítl (H161), „chvíle“ s výpadkem proudu vyřazena pro 4J14. Příběhy stuha a první řeky owner odmítl (H163) | definice ✅ (H154); portrét přijatý jako začátek (H162); stavba 🔶. Stránku „led, který unese“ owner odmítl (H156) |
 
 ## Hluchá místa a otevřené
 | # | otevřené | odkud |

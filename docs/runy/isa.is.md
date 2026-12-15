@@ -29,12 +29,6 @@ and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are
 ### 7.1 Portrait — the rune itself
 — waits for the approved English.
 
-### 7.2 The ribbon — a story
-— waits for the approved English.
-
-### 7.3 The first rivers — a story
-— waits for the approved English.
-
 ## 8. Approved definitions (the owner, 2026-12-14: good as definitions, not as a reading)
 — waits for the approved English.
 

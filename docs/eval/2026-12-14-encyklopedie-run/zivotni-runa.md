@@ -839,3 +839,28 @@ V hesle je proto Isa „co tam bylo, tam pořád je“, ne „tajně se to děje
 > That second press belongs to Isa as much as the silence does. The hand knows it will not help. Doing nothing is simply harder.
 >
 > Then the hand drops, and for a while nobody speaks. From the next room comes the ticking of a clock that has hung there for years.
+
+3. ❌ **Stuha** a 4. ❌ **První řeky**, dva příběhy podle „ceny“ Tiwazu — owner na otázku, která je blíž: *„ani jedna.“* (H163). Důvod neřekl.
+   Napřed chce vidět čtení Tiwazu s Týrem a vlkem o šesti částech: oddíly 8 (R), 9.3 a 10.4.
+
+> The wolf Fenrir had broken every chain the gods could make. Then they brought him a ribbon, smooth and soft as silk.
+>
+> He pulled. The harder he pulled, the tighter it held.
+>
+> There was nothing wrong with the wolf's strength. It had been enough for every chain, and now it was the very thing that drew the
+> ribbon tight. And when he lay still, the ribbon did not let go either.
+>
+> That is the hard part of Isa. It does not ask how strong anyone is. It asks what is left once the pulling stops.
+
+> The first rivers ran out into emptiness, farther and farther from their source. On the way, the water began to harden.
+>
+> Then the rivers were ice. They stopped, and ran no more.
+>
+> Nothing had stood in their way. There was no wall and no dam. They had only come too far from where they began.
+>
+> That is what Isa knows about standing still. It does not ask what is blocking the way. It asks how far back the source is.
+
+   Prameny: Stories (checked in the original, heimskringla.no, 2026-12-15). Gylfaginning 34: the wolf broke two fetters; the third was *"sléttr ok blautr sem
+silkiræma"*, and *"því harðara er hann brauzt um, því skarpara var bandit"*. Gylfaginning 5: the rivers Élivágar came so far from their springs
+that they hardened into ice, and *"sá íss gaf staðar ok rann eigi"*. No source ties either story to the rune Isa; the link is ours. In 7.3 the
+source says it was the venom in the rivers that hardened; the text says water.

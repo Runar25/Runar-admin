@@ -1859,6 +1859,18 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H163": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; odpovídá na otázku „která verze je blíž: A (stuha), nebo B (řeky)“, důvod neuvedl",
+   "puvod": {
+    "otisk": "a045c5703b30",
+    "kde": [
+     "2026-12-15 21:41 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
