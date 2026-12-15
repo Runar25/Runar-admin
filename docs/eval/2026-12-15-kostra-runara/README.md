@@ -15,6 +15,10 @@ Owner odpověděl na návrh v chatu: *„1. ano 2. ano 3. navrhni nejlepší ře
 - *„naplánuj to na 23:55 dnes. a udělej je všechny postupně bez mého potvrzení … až to bude hotové, tak to znova překontroluj a hledej slabiny
   a navrhni řešení. po cestě určitě narazíš na něco, co by si zasloužilo taky přeorganizovat!“* → všechny kroky K0–K11 bez ptaní; co by
   potřebovalo ownera, se nerozhoduje odhadem, ale zapíše jako otázka do závěrečné zprávy (K11) a práce jde dál.
+- *„encyklopedie je výhradně v EN a IS. koukám, že některé další soubory, z kterých čerpá kostra nebo encyklopedie, jsou česky … to je špatně.
+  vše musí být v EN a IS po tom, co je schválena EN. oba soubory jsou založené ve stejnou dobu, jen do IS se doplňuje potom, co je schváleno EN.“*
+  → **Rozumíme:** obsah (co Rúnar říká a z čeho to vzniká) se píše rovnou EN; soubor IS vzniká týž den a islandský text se do něj napíše po
+  schválení EN. Česky obsah nevzniká; česky zůstávají pravidla, karty, laby a postupy. DECISIONS 2026-12-15 (3), CLAUDE.md §31 → krok **K5a**.
 - *„1. ano“* = kostra celého Rúnara, DECISIONS do archivu po měsících, postup po tématech. *„2. ano“* = jedna session pro celou přestavbu,
   session témat jen kontrolují své karty.
 
@@ -88,6 +92,13 @@ jeden řádek karty (méně povinností, ne víc). Kontrola je jen pojistka. **S
   zelená, commit. Karty V4 přesunout do `kostra/` jako oddíl „Platí ve V4“ — v JEDNOM commitu i s nástroji, které cesty čtou
   (`hooks/claude/runar-oznameni.py`, `runar-context.py`, `verify_kostra_v4.js`, `scripts/utils/pravidla_mapa.json`…), a session V4 pak dát
   vědět (`list_sessions` → `send_message`). Do textu labu jiné session nesahat, jen do odkazů.
+- **K5a Obsah v EN a IS** (DECISIONS 2026-12-15 (3)): soupis všech zdrojů obsahu psaných česky, ze kterých čerpá kostra nebo encyklopedie
+  (`RUNAR_POPISY_RUN.md`, `RUNAR_MYTOLOGIE.md`, `docs/eval/2026-11-26-v4-sfery/knihovna/` — sféry a vrstvy, lidské situace, obrazy —, citace
+  ownerových popisů v heslech `docs/runy/`…; soupis změřit, ne odhadnout). Pro každý: EN verze psaná anglicky (ne doslovný překlad), stav 🔶
+  „čeká na schválení EN“, a vedle ní soubor IS s týmiž nadpisy a poznámkou „doplní se po schválení EN“. Pojmenování: `<jméno>.md` = EN,
+  `<jméno>.is.md` = IS. Česká verze zůstává jen jako zdroj k převodu, dokud owner EN neschválí, pak do `docs/archive/`. Hesla run jsou doména
+  encyklopedie: u `docs/runy/` jen doplnit chybějící `*.is.md` a dát vědět session encyklopedie; texty hesel nepřepisovat. Kontrola (K1):
+  soubor obsahu bez dvojice EN + IS, nebo nový obsah česky = FAIL. Islandštinu nepsat v noci odhadem — IS soubory zůstanou kostrou (§2).
 - **K6 DECISIONS:** měsíce před aktuálním → `docs/rozhodnuti/RRRR-MM.md` (čísla záznamů beze změny); `RUNAR_DECISIONS.md` = aktuální měsíc +  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
   hlavička. Jeden pomocník (`scripts/utils/rozhodnuti.js` + `.py`), který vrátí všechny záznamy; přepnout na něj všech 28 nástrojů (grep  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
   `RUNAR_DECISIONS`), smoke ⑮ a hooky. Nový záznam ≤ 10 řádků (Rozhodnutí · Proč · Mění kartu) jen pro technická a architektonická
@@ -121,7 +132,7 @@ karty nebo startu, ne agenta.
 - Zasekne-li se krok, zapsat proč do průběhu a pokračovat dalším. Po compactu: přečíst tento oddíl a `git log --author=CODE-tune`.
 
 **Průběh** (krok · commit · poznámka):
-- [ ] K0 · [ ] K1 · [ ] K2 · [ ] K3 · [ ] K4 · [ ] K5 · [ ] K6 · [ ] K7 · [ ] K8 · [ ] K9 · [ ] K10 · [ ] K11
+- [ ] K0 · [ ] K1 · [ ] K2 · [ ] K3 · [ ] K4 · [ ] K5 · [ ] K5a · [ ] K6 · [ ] K7 · [ ] K8 · [ ] K9 · [ ] K10 · [ ] K11
 
 ## 7. Podněty od jiných session
 **Od CODE-read (Runar-read), 2026-12-15, psáno proti 11647f9** — tvrzení ověřena na HEAD (CODE-tune):
