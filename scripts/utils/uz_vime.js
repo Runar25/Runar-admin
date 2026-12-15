@@ -91,6 +91,8 @@ souhrn.push(['memory/', mem]);
 // ── Vrstvy mimo kánon (2026-11-28, hlavička) ──
 const TEXT = /\.(md|txt)$/i;
 const vrstva = (jm, soubory) => souhrn.push([jm, [].concat(...soubory.map((f) => hledej(f, /^#{1,4} /))), true]);
+// 2026-12-15 (Rúnar V4): hesla run, postupy a zásobník nikdo neprohledával — session je přes uz_vime nenašla.
+vrstva('hesla run, postupy a zásobník (docs/runy, docs/*.md)', pod('docs/runy', TEXT).concat(fs.readdirSync(path.join(REPO, 'docs')).filter((x) => /\.md$/.test(x)).sort().map((x) => 'docs/' + x)));
 vrstva('laby (docs/eval) — výzkum, ne kánon', pod('docs/eval', TEXT).filter((f) => !/\/konzultace\//.test(f)));
 vrstva('zdroje — GPT, Gemini, Cowork, vložené texty (doslova; rozhodnutí je v kánonu)',
   pod('docs/zdroje', TEXT).concat(pod('docs/eval', TEXT).filter((f) => /\/konzultace\//.test(f)), pod('docs/inbox', TEXT), pod('soukrome', TEXT), pod('Claude outputs', TEXT)));

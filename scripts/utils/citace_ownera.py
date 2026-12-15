@@ -159,6 +159,15 @@ def puvod(text, zpravy):
     return {'otisk': otisk(text), 'kde': sorted({x['kde'] for x in r if x['kde']}), 'nejnizsi_shoda': min(x['shoda'] for x in r), 'priznaky': pr}, r
 
 
+def nezhorsi(stary, novy):
+    """Týž text bodu (týž otisk) smí dostat jen LEPŠÍ nález: starší přepisy session časem zmizí a nový běh pak najde horší shodu jinde,
+    ztratí příznak „cizí“, nebo nenajde nic. Do 2026-12-15 to --zapis přepisoval a ~40 bodů kostry spadlo (2026-12-14, Rúnar V4).
+    Změněný text bodu má jiný otisk a hledá se znovu."""
+    if stary and stary.get('otisk') == novy['otisk'] and novy['nejnizsi_shoda'] <= stary.get('nejnizsi_shoda', 0):
+        return stary
+    return novy
+
+
 def test():
     z = priprav([{'kde': 'A', 'vlastni': 'Ja nechapu co ta prvni veta nabizi. Drevo je nasekane a sekera ve spalku. No a co se tam deje dal?', 'cizi': 'Test projde, kdyz obraz drzi napeti v prvni vterine.'},
                  {'kde': 'B', 'vlastni': 'pocty do obrazu necpat, model je zbytecne pouzije. nevim jestli je tohle dobry smer pro vsechny runy.', 'cizi': ''}])
@@ -169,9 +178,12 @@ def test():
     b = body('## 2. X\n1. **a** *„jedna dvě tři čtyři“*\n    dál\n\nJiný odstavec\n2. b\n\n## 3. Y')
     if list(b) != ['H1', 'H2'] or 'Jiný' in b['H1']:
         sel.append('dělení bodů')
+    st = {'otisk': 'a', 'nejnizsi_shoda': 1.0, 'priznaky': ['cizí']}; ho = {'otisk': 'a', 'nejnizsi_shoda': 0.75, 'priznaky': []}
+    if nezhorsi(st, ho) is not st or nezhorsi(ho, st) is not st or nezhorsi(dict(st, otisk='b'), ho) is not ho or nezhorsi(None, ho) is not ho:
+        sel.append('nalezený původ přepsán')
     if sel:
         print('FAIL  citace_ownera --test: ' + ' · '.join(sel)); sys.exit(1)
-    print('OK    citace_ownera --test: %d případů' % (len(P) + 1))
+    print('OK    citace_ownera --test: %d případů' % (len(P) + 2))
 
 
 def main():
@@ -199,8 +211,8 @@ def main():
         x = puvod(B[h], zpravy); z = d['zdroje'].get(h)
         if not x or z is None:
             continue
-        z['puvod'] = x[0]
-        if x[0]['priznaky'] and z['typ'] in RULE and not str(z.get('otazka', '')).strip():
+        z['puvod'] = nezhorsi(z.get('puvod'), x[0])
+        if z['puvod'] is x[0] and x[0]['priznaky'] and z['typ'] in RULE and not str(z.get('otazka', '')).strip():
             vad += 1
             print(h, z['typ'], x[0]['priznaky'])
             for r in x[1]:
