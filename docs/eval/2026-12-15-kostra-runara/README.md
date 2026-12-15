@@ -38,6 +38,10 @@ Owner odpověděl na návrh v chatu: *„1. ano 2. ano 3. navrhni nejlepší ře
   produktové jádro nemělo místo při startu; laby se nezavírají.
 
 ## 2. Cílová stavba
+**Jazyk (owner 2026-12-15, DECISIONS 2026-12-15 (5)):** *„en a IS budou všechny texty, ze kterých se čerpá!“* → karty kostry, karta „Rúnar“,
+rozcestník, `pravidla-textu.json` i „jak tomu rozumíme“ v rejstříku se píšou **anglicky** a ke každému souboru vzniká naráz soubor IS  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+(`<jméno>.is.md`, islandský text po schválení EN). Česky zůstávají jen kroky postupu, laby, DECISIONS a ownerova doslovná věta v rejstříku
+(doklad, původ). `kostra/` se přidá do `OBSAH` v `scripts/verify_jazyk_ui.js` hned v K2 — commit české karty neprojde.
 **Tři druhy textu, každý jednu podobu:**
 1. **Karta tématu** = co platí teď. Jen platné, žádná historie (nic přeškrtnutého, žádné „dřív tu stálo“, žádné datované příběhy). Přepisuje se
    na místě. Strop 150 řádků; víc → podkarta (jako heslo runy v `docs/runy/`).
@@ -53,7 +57,7 @@ až V4 vyjde, oddíl appky zmizí. Fakta kódu (ceny, tiery, délky, záložky) 
 - Váhy: 🔒 **pevné** (porušení = vada) · ✅ **rozhodnutí** · ➜ **směr** (jak se rozhodovat, ne znění) · 💡 **příklad** (ukazuje, neomezuje) ·
   ❓ **otevřené** (číslo otázky). 🔶 návrh labu smí být jen v labu, ne v kartě.
 - Zdroj: `H<n>` (rejstřík) · `D <datum> (<n>)` (DECISIONS) · `kód: soubor:funkce`. Řádek bez zdroje do karty nejde.
-- Definice je vlastní věta, ne ownerova citace. Citace jen v rejstříku.
+- Definice je vlastní věta v EN, ne ownerova citace. Citace (česky, doklad) jen v rejstříku.
 - Každá karta má řádek **„data bydlí“**: kam se píšou data k tématu (heslo runy, config, lab jen zkouška) — podnět oddíl 7 bod 2.
 
 **Start session:** rozcestník + karta „Rúnar“ se načtou importem v repo CLAUDE.md (kořenový CLAUDE.md se po compactu vkládá znovu — docs
