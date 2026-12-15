@@ -215,6 +215,10 @@ PRIPADY = [
  ('chyti', 'verify_jazyk_ui.js', 'v2/runar-translations.js', 'replace', "'Read with Opus 5 (test)'", "'Čtení s Opusem 5 (zkouška)'"),
  # ㉹ čte i web/ (CODE-web 2026-10-19; BACKLOG čekal, až bude ve web/ první soubor v gitu): čeština ve věte, kterou vidí návštěvník webu
  ('chyti', 'verify_jazyk_ui.js', 'web/site/index.html', 'replace', "'That email address does not look right.'", "'Tahle e-mailová adresa nevypadá správně.'"),
+# 2026-12-15 (CODE-tune, DECISIONS 2026-12-15 (3)): obsah jen v EN a IS — čeština v hesle, nadpis navíc v IS kostře; islandština projde
+('chyti', 'verify_jazyk_ui.js', 'docs/runy/isa.md', 'append', '', '\nRuna se zastaví a čeká.\n'),
+('chyti', 'verify_jazyk_ui.js', 'docs/runy/isa.is.md', 'append', '', '\n## 99. Extra\n'),
+('nesmi', 'verify_jazyk_ui.js', 'docs/runy/isa.is.md', 'append', '', '\nÞað stöðvast og bíður.\n'),
  ('chyti', 'verify_edge_imports.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'regex', r'npm:@supabase/supabase-js@[0-9.]+', 'npm:@supabase/supabase-js@2'),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-help.html', 'replace', '</body>', '<p>ᚠ</p></body>'),
  # 2026-11-02: značka ᚱ je kresba (runar-znacka.js) — písmem ani HTML entitou (tak se schovávala v čekání) už neprojde

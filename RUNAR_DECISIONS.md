@@ -14858,5 +14858,7 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Hranice:** české zdroje obsahu, které už existují (`RUNAR_POPISY_RUN.md`, `RUNAR_MYTOLOGIE.md`, knihovna kostry V4…), se převedou
   v nočním běhu (plán `docs/eval/2026-12-15-kostra-runara/README.md`, krok K5a) jako EN návrh ke schválení; do schválení zůstává čeština
   jako zdroj k převodu. Jestli pravidlo platí i pro samotné karty kostry, owner neřekl — bereme, že ne (karty jsou pravidla pro session).
-- **Nosič:** CLAUDE.md §31 · plán noční přestavby K5a a K1 (kontrola dvojice EN + IS u obsahu).
+- **Nosič:** `scripts/verify_jazyk_ui.js` sekce OBSAH (pre-commit + smoke ㉹; owner: *„za chvilku to bude každé session u prdele … jak to vynutíš?“*):
+  ve složkách obsahu (dnes `docs/runy/`) má každý `<x>.md` dvojici `<x>.is.md` se stejným počtem nadpisů a v žádném není čeština;
+  3 útoky v `scripts/protipriklady.py`, výjimka Tiwaz s důvodem. Neumí: česky psaný obsah uvnitř labu. Další složky přidá noční přestavba (K5a).
 - Affected doc(s): `CLAUDE.md`, `docs/eval/2026-12-15-kostra-runara/README.md` — týž den.
