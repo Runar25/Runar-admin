@@ -149,7 +149,7 @@ Pravidlo porušené podruhé → nepiš ho jen do paměti, přidej mechanismus (
 ### §31 — Jazyk komunikace: veřejně i pro adminy jen IS a EN, česky jen owner ↔ Claude (platí pro VŠECHNY session)
 - **IS + EN:** co uvidí uživatel, tester nebo model — appka, nápověda, soukromí, e-maily, odpovědi testerům.
 - **EN:** co je pro adminy — shrine, štítky schránky runar@, logy edge funkcí, štítek verze promptu (`RUNAR_PROMPT_VERSION`).
-- **Česky jen owner ↔ Claude:** chat, docs, komentáře v kódu, commity, paměť, výstup `scripts/`, laby. **Obsah jen EN a IS, nikdy česky** (hesla `docs/runy/`, popisy run, mytologie, sféry, obrazy, situace): soubor EN a IS naráz, IS po schválení EN.
+- **Česky jen owner ↔ Claude:** chat, laby, postup práce, komentáře v kódu, commity, paměť, výstup `scripts/`. **Vše, z čeho se čerpá text, jen EN a IS, nikdy česky** (hesla run, karty kostry a jejich definice, pravidla pro texty, popisy, mytologie, sféry, obrazy): soubor EN a IS naráz, IS po schválení EN.
 - Hlídá smoke ㉹ (`scripts/verify_jazyk_ui.js`); minutou češtinu oprav a slovo přidej do `CZ_SLOVA`. Gmail → memory `schranka-runar-gmail`.
 ### §32 — Základ produkce se nesmí odebrat (platí pro VŠECHNY session)
 **Základ** = Rúnarova fotka, záložky, všech pět výkladů, 25 run v tahu i v Safn rúna; seznam vlastní `scripts/verify_zaklad_produkce.js` (smoke ㉼,

@@ -14877,3 +14877,16 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   kostry, krok K5/K5a (`docs/eval/2026-12-15-kostra-runara/README.md`; CODE-tune dostal zprávu).
 - Affected doc(s): `memory/co-dela-cteni-silnym.md`, `RUNAR_POPISY_RUN.md`, `docs/eval/2026-12-14-encyklopedie-run/README.md` — týž den.
 
+## 2026-12-15 (5) — V EN a IS je všechno, z čeho se čerpá text: i karty kostry, jejich definice a pravidla pro texty (oprava hranice (3))
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí), na otázku CODE-tune, jestli karty kostry zůstanou česky: *„en a IS budou všechny texty, ze kterých se
+  čerpá! jak chceš jinak vyřešit, že se nepřekládá z češtiny do EN nebo dokonce IS?? rozumíme si?“*
+- **Jak tomu rozumíme:** cokoli, z čeho session nebo model píše text pro uživatele — karty kostry (řádky s definicemi), karta „Rúnar“, pravidla pro
+  texty (`kostra/pravidla-textu.json`), hesla run, popisy, mytologie, sféry, obrazy, situace — je v EN a k němu IS (soubor naráz, islandský text po
+  schválení EN). Česky zůstává jen pracovní řeč, ze které se text nepíše: chat owner ↔ Claude, laby, kroky postupu, commity, DECISIONS, komentáře
+  v kódu, paměť, CLAUDE.md. Ownerova věta v rejstříku zůstává doslova česky jako doklad (původ); „jak tomu rozumíme“ k ní je EN.
+- **Mění:** hranici v 2026-12-15 (3) („karty kostry bereme, že ne“) — neplatí; karty kostry jsou EN a IS.
+- **Nosič:** CLAUDE.md §31 · `scripts/verify_jazyk_ui.js` sekce OBSAH (noční přestavba přidá do `OBSAH` složku `kostra/`) · plán
+  `docs/eval/2026-12-15-kostra-runara/README.md` oddíl 2 a K2–K5a.
+- Affected doc(s): `CLAUDE.md`, `docs/eval/2026-12-15-kostra-runara/README.md` — týž den.
+
