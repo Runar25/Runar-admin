@@ -332,7 +332,9 @@ PRIPADY = [
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-api-guard.py', 'replace', "if prikaz.count('RUNAR_API_ANO=') > 1:", "if False:"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-api-guard.py', 'replace', "    for w in slova:", "    for w in []:"),
  # 2026-11-25 (CODE-read): kniha selhání — stížnost bez záznamu a nevyplněný záznam, který konec tahu pustí, musí shodit kontrolu
- ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-stiznost.py', 'replace', "    if txt.lstrip().startswith('<') or not STIZNOST.search(bezd(txt)):", "    if True:"),
+ # 2026-12-15 (CODE-tune, P11): podmínka se změnila na vlastni_slova() z hooks/claude/_zprava.py — útok míří na novou podobu
+('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-stiznost.py', 'replace', "    if not txt or not STIZNOST.search(bezd(txt)):", "    if True:"),
+('chyti', 'verify_hooky_claude.py', 'hooks/claude/_zprava.py', 'replace', "    if not t or t.startswith('<'):", "    if not t or t.lstrip().startswith(('<', 'tohle')):"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-stiznost.py', 'replace', "    if chybi:", "    if False:"),
  # 2026-11-26 (CODE-read, owner „ostatní session o tom vždy také musí vědět“): oznámení změn systému — opakované i vlastní musí mlčet
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'regex', r"    zapis\(videno_p, head\)\r?\n(    if not radky:)", r"\g<1>"),
