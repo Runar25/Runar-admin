@@ -28,7 +28,8 @@ Běží v2: místa, závěry a ✦ pod každým výkladem. Vlastní `RUNAR_SPREA
 | — | **Kompas stojí** (owner 2026-12-14 *„nechto uz byt“*). Ukázky v labu (oddíly 17–21) i Kompas v appce (v5.48) stojí na kostře „místo = runa = věta jejího významu“ (D 2026-12-07 (3)), proto zní jako výklad každé runy zvlášť (H144) a příběh nevzniká. Co ze zkoušek platí dál a co ne: lab oddíl 22 | [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) oddíl 22 |
 | 80 | ✔ owner 2026-12-15 *„13. ano“* → pět run a tři dvojice: lab výkladů oddíl 24 | lab výkladů oddíl 24 |
 | 81 | ~~dvojice oddílu 24~~ — owner: totéž nepochopení jako oddíl 21 (věty definují runu); přepsáno v oddílu 25 | lab výkladů oddíl 25 |
-| 85 | Dvojice v oddílu 25 (děj místo definice) — je to příběh, jak ho myslíš? | lab výkladů oddíl 25 |
+| 85 | ✔ dvojice přepsaná v oddílu 26 (napětí, dynamika, přesný význam místo „something“) — owner 2026-12-15 *„je to mnohem lepsi“* | lab výkladů oddíly 26–27 |
+| 86 | Další krok je pět run v jednom textu (střed + čtyři runy, které ho tvarují; napětí, dynamika, cena). Významy run ale smí přijít jen z hesla v encyklopedii, a to mají jen Isa a Tiwaz; statický popis je jen původ (D 2026-12-15 (4)). Psát výklad jen s Isou a Tiwazem, počkat na další hesla, nebo smí lab do té doby brát význam ze statického popisu? | owner 2026-12-15 |
 | — | vazby run bydlí v hesle runy (encyklopedie, oddíl „Beside other runes“) a recept v `docs/postup-zivotni-runa.md` oddíl 11; lab je jen zkouška | owner 2026-12-15 (H159) |
 | — | jak budou výklady brát z encyklopedie run a jak v nich runy na sebe reagují — není jasné (H148); heslo zatím jen [Tiwaz](../../../runy/tiwaz.md) | owner 2026-12-14 |
 | — | zkoušky 2–4 (Zrcadlo výkladu; 249 skutečných otázek; Rozcestí s jevištěm) čekají, až bude jasné, jak výklad vypadá | lab výkladů oddíl 0 C |
