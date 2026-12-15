@@ -393,6 +393,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      tam spis v ise se vsechno zastavi, v jera se.vsechno.meni jen to nejde videt!“* · *„slova jako vaha, rteplota maji vice vyznamu a je vzdy potreba je
      jasne ukotvyt“* · *„Encyklopedie je striktne v EN a IS.“*
 
+159. **Výklady: otázka před čtením je logická; texty run mají mít jméno, ne „moje / tvoje popisy“; organizace potřebuje údržbu** (2026-12-15,
+     odpovědi na mou zprávu o oddílu 24): *„to ze by mohla byt otazka pred cteni je logicke. mas na to jiny pohled?“* · *„ja zadne popisy nedelam.
+     pokud referujes k necemu jako moje popisy tak nevim o cem mluvis. takze ty popisy maji mit nejake jmeno, ale ne moje nebo tovje popisy.“* ·
+     *„vidim ze mame hrozny bordel v organicazi. a chtelo by to poradnou udrzbu tak aby jsi vedel kde co je, co ma byt kde zapsane“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

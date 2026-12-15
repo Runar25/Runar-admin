@@ -916,3 +916,24 @@ až do Lucerny 1 (H126); owner 2026-12-15 otevírá u výkladů vyřčenou otáz
 (3) otázku runy výklad zostří, ale neodpoví — beru.
 **Hranice:** tři ruční dvojice, jeden autor; heslo má zatím jen Isa (a Tiwaz); Nauthiz je těžká runa — věta „it has only stopped being the
 only thing in view“ je na hraně útěchy (4J5), ať ji owner posoudí.
+
+## 25. Dvojice znovu: děj místo definice (2026-12-15) — čeká na ownera
+**Owner k oddílu 24:** *„napis mi znova ty ukazky. prijde mi to jako stejne nepochopeni jako pri 2“* (bod 2 = oddíl 21, *„kazda veta popisuje vyznam
+runy bez toho aby zapadalo a tvorila pribeh“*). Gemini oddíl 24 naopak chválí ([rozhovor](https://share.gemini.google/CB0cnEd1jz9t)); platí ownerovo slovo.
+**Jak tomu rozumím:** věta, která říká, co runa je nebo dělá (*„Berkana lets something grow before anyone knows what it will become“*), je
+**definice** — stejná vada jako v oddílu 21, jen v první větě. Příběh = **něco se stane**: stav → zásah → následek, každá věta vychází
+z předchozí a význam runy se neříká, ale děje. (Totéž rozlišení dělá encyklopedie: věty hesla jsou definice, čtení z nich musí znít jinak, H154.)
+Jména run v textu nejsou; která část patří které runě, appka pozná ze segmentů.
+
+> **Berkana nese, Hagalaz působí:** Something has only just started. It is small, and nobody can yet say what it will become. Then something hits it from outside, uninvited, and takes the time it was counting on. In a few moments it shows whether small meant weak, or only new.
+
+> **Nauthiz nese, Berkana působí:** Something is missing, and the lack keeps pressing until it is clear what was needed and what was only wished for. In the middle of that pressure something small begins. It is not an answer, and it cannot carry anything yet. The lack has not gone; now there is also something that needs care.
+
+> **Isa nese, Ehwaz působí:** Everything has stopped and stays exactly as it was. A step goes out toward it, the kind that moves only when it is answered. Nothing answers. The step does not break; it stays held out, and now it is the one thing left in view.
+
+Nauthiz: věta o útěše z oddílu 24 pryč (4J5; upozornil i Gemini) — nedostatek nezmizel, přibyla nová váha.
+**Kde ty údaje bydlí:** vazby run patří do hesla runy (encyklopedie, oddíl „Beside other runes (for spreads)“, vzor `docs/runy/isa.md` 9) a
+recept vazeb do `docs/postup-zivotni-runa.md` oddíl 11. Oddíly 23–25 jsou zkouška; schválená dvojice se zapíše tam, ne sem.
+**Jméno textů run:** texty run v Kolekci se jmenují **statický popis run** (owner 2026-09-23, hlavička `RUNAR_POPISY_RUN.md`); „ownerův
+popis“ v oddílech 23 a 24 je špatné jméno (owner 2026-12-15: *„ja zadne popisy nedelam“*).
+**Hranice:** tři ruční texty, jeden autor.
