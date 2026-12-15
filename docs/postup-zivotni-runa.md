@@ -60,7 +60,7 @@ situaci jinak nenabizime nic noveho“*.
 ## 4. Portrét (první text) ✅ podle Tiwazu
 1. **Podmětem je runa.** Popisuje se jako postava: co je, co potřebuje, čeho se vzdává, kam zajde, co v ní zůstává.
 2. **Celek ve zkratce:** každá myšlenka ownerova popisu dostane jednu až dvě věty, žádná se nevyčerpá.
-3. **Obsah z ownerova popisu.** Mýtus smí, pokud v popisu je — zazní v portrétu a nejvýš v jedné další části, která z něj stojí celá (u Tiwazu „cena“, owner 2026-12-15), jinde ne ( *„ty
+3. **Obsah z ownerova popisu.** Mýtus smí, i když v popisu není (u Isy ho owner chtěl, H162; pak platí oddíl 4b) — zazní v portrétu a nejvýš v jedné další části, která z něj stojí celá (u Tiwazu „cena“, owner 2026-12-15), jinde ne ( *„ty
    musi byt prepsany tak aby to nebyla uz zadna ruka“*).
 4. Délka podle Tiwazu: pět krátkých odstavců, kolem 170 slov. Pracovní jazyk je angličtina.
 5. ✅ **Pevný bod** (owner: *„jakmile ma cteni pevny bod kolem ketereho se muze pohybovat vznika dobre cteni“*): jedna věc, kterou si každý představí.
@@ -79,7 +79,18 @@ o zvoleni jak ma mluvit.“*
 4. ✅ **Kdo mluví:** Rúnar popisuje ve třetí osobě, nikdy nemluví sám za sebe (owner 2026-12-15: *„Runar nikdy nebude mluvit v prvni osobe me
    ctenari. On popisuje.“*, H156, H157). Plynulé vyprávění zkoušené na Ise do životní runy nejde; čeká v `docs/zasobnik.md`.
 5. 🔶 **Tři způsoby, jak o runě mluvit,** střídají se po částech: portrét (runa sama) · příběh · chvíle (obyčejný den).
-   ❌ Příběh s historií konkrétních lidí ne (owner 2026-12-15: *„pribeh je spatny. dve sestry? proc?“*, H161). Jak má druhá část vypadat, je otevřené.
+   ❌ Příběh s historií konkrétních lidí ne (owner 2026-12-15: *„pribeh je spatny. dve sestry? proc?“*, H161). Příběh z mýtu ano: oddíl 4b.
+
+## 4b. Druhá část: příběh podle „ceny“ Tiwazu ✅ vzor · 🔶 recept
+Owner 2026-12-15: *„ta verze tiwaz s vlkem a tyrem. ona znela dobre. zkus to udelat podobne pro ISA.“* (H162). Recept je vyčtený z jednoho
+schváleného textu; jestli platí, ukáže Isa.
+1. **Příběh, ve kterém je něco v sázce,** z mýtu, ne vymyšlený o lidech (4J13). Vybírá se podle významu: příběh **je** jedním z principů hesla
+   (oddíl 2), neilustruje jméno runy. U Isy ne „někde je led“, ale „čím víc tahá, tím pevněji drží“.
+2. **Ověřit v původním textu** a do zákulisí hesla napsat, kde to stojí a že spojení s runou je naše. V textu se pramen nejmenuje.
+3. **Scéna** ve dvou třech větách · **dopad** ve dvou krátkých (*The chain held. The hand was gone.*).
+4. **Co se v příběhu přehlíží** (cena byla známá předem · síla vlkovi nechyběla, sama stuhu utahovala). Bez téhle věty je to převyprávění.
+5. **Konec se vrátí k věci ze scény** (ruka, tahání, pramen) a zůstane otevřený; u těžké runy bez útěchy. Kolem 90 slov.
+6. ⚠ Závěr „neptá se na X, ptá se na Y“ je dobrý jednou. Napříč runami se musí střídat, jinak vznikne šablona (poznámka slepého čtenáře).
 
 ## 5. Stránka (každý další text)
 0. 🔶 **Učebnicová stránka nestačí** (owner k Ise: *„typicka ISA kterou dela kazdy“*): když by ji napsal kdokoli, kdo zná slovníkový význam, pryč.

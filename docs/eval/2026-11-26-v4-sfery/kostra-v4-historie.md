@@ -409,6 +409,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      o dvou sestrách v životní runě Isy): *„pribeh je spatny. dve sestry? proc? 9 roku proc? tohle bylo uz davno receno ze nikdy!“* ·
      *„pravidla jako zadny casovy udaleje v v obraze a vykladech“* · *„ja chci aby jsi identifikoval vsechna problemova mista a navrhl napravu“*.
 
+162. **Životní runa: portrét Isy je začátek, způsob psaní se pořád ladí; druhá část Isy podle „ceny“ Tiwazu** (2026-12-15 večer, na otázku, jestli
+     bere portrét „Isa is a single line…“): *„bereme ji jako zacatek. porad se snazime odladit to aby jsi vedel jak je psat.“* ·
+     *„ta verze tiwaz s vlkem a tyrem. ona znela dobre. zkus to udelat podobne pro ISA.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
