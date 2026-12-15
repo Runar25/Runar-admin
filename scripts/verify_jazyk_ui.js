@@ -16,6 +16,7 @@
 // KDE (jen soubory v gitu — co v gitu není, není v produkci): hodnoty UI_TEXT · stránky v2/*.html (text, atributy, inline
 //   skripty) · stránky web/**/*.html (od 2026-10-12) · JS, které ty stránky načítají, a v2/*.js · edge funkce supabase/functions/**/*.ts · šablony e-mailů
 //   supabase/templates/*.html.
+//   + OBSAH (od 2026-12-15): složky obsahu (OBSAH níž, dnes hesla run docs/runy/) — dvojice EN + IS, stejné nadpisy, bez češtiny.
 // VÝJIMKY: v runar-names.js hodnoty klíčů `name:` (jméno člověka, třeba Zdeněk — data, ne řeč) a `note:` (interní poznámka,
 //   nezobrazuje se, do promptu nejde) · přesné hodnoty ve VYJIMKY_HODNOTY, každá s důvodem a datem; výjimka, jejíž hodnota už
 //   v kódu není, shodí kontrolu, ať se smaže. Komentáře v kódu, docs, commity, paměť, skripty v scripts/ a laby (tree-lab-*)
@@ -60,6 +61,68 @@ const VYJIMKY_SOUBORY = {
     + '(lab smí česky, §31). Text pro lidi strom v aplikaci nekreslí; kdyby začal (na plátno), patří do UI_TEXT.',
 };
 const mrtveSoubory = (vGitu) => Object.keys(VYJIMKY_SOUBORY).filter((p) => vGitu.indexOf(p) < 0);
+
+// OBSAH — co Rúnar říká a z čeho kostra a encyklopedie čerpají (od 2026-12-15). Owner: „encyklopedie je výhradně v EN a IS … vše musí
+// být v EN a IS po tom, co je schválena EN. oba soubory jsou založené ve stejnou dobu, jen do IS se doplňuje potom, co je schváleno EN“
+// (DECISIONS 2026-12-15 (3), CLAUDE.md §31) a k pravidlu v CLAUDE.md: „za chvilku to bude každé session u prdele. nebude to číst. jak to
+// vynutíš?“ → hlídá stroj při commitu (pre-commit přes rychle_kontroly.py, smoke ㉹), ne věta v pravidlech.
+// Ve složkách OBSAH: každý soubor EN má dvojici IS (stejné jméno s příponou .is.md) a naopak · stejný počet nadpisů „## “ · v žádném  // doc-links:ok 2026-12-15 záměrně: popis vzoru jmen, ne soubor
+// není čeština (táž síta jako u UI, po řádcích). Noční přestavba (plán docs/eval/2026-12-15-kostra-runara, K5a) sem přidá složky obsahu,
+// které převede z češtiny.
+// NETVRDÍ: že česky psaný obsah nevznikne v labu (docs/eval je pracovní řeč, §31 — stroj nepozná, co z labu je obsah); že IS text je
+// islandsky dobře (na to §2); že EN a IS říkají totéž; češtinu bez háčků a bez slova ze seznamu (jako u UI).
+const OBSAH = ['docs/runy/'];
+// Výjimky — klíč je EN soubor dvojice, s datem a důvodem (§28); výjimka, jejíž dvojice už vadu nemá, shodí kontrolu, ať se smaže.
+const VYJIMKY_OBSAH = {
+  'docs/runy/tiwaz.md': '2026-12-15 (CODE-tune, podle session encyklopedie): heslo je z části česky a ve staré stavbě (8 nadpisů), '
+    + 'tiwaz.is.md už má nadpisy nové stavby podle Isy; převod čeká, až owner schválí stavbu Isy. Padne s převodem.',
+};
+function obsahVady(soubory, cti) {
+  const vady = [], potkane = new Set();
+  const md = soubory.filter((p) => OBSAH.some((d) => p.startsWith(d)) && p.endsWith('.md'));
+  const nadpisy = (s) => s.split('\n').filter((r) => /^## /.test(r)).length;
+  for (const p of md) {
+    const jeIs = p.endsWith('.is.md');
+    const par = jeIs ? p.replace(/\.is\.md$/, '.md') : p.replace(/\.md$/, '.is.md');
+    const en = jeIs ? par : p;
+    if (md.indexOf(par) < 0) { vady.push(p + '  chybí dvojice ' + par + ' (soubor EN a IS vznikají naráz)'); continue; }
+    const s = cti(p), spatne = [];
+    const radky = s.split('\n');
+    for (let i = 0; i < radky.length; i++) {
+      // kód a cesty v `…` a cíle odkazů ](…) nejsou řeč — „docs/runy/isa.md“ by jinak padlo na slově „runy“ (při zavedení 2026-12-15)
+      const u = cesky(radky[i].replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, ']'));
+      if (u) { spatne.push(p + ':' + (i + 1) + '  čeština „' + u + '“'); break; }
+    }
+    if (!jeIs) {
+      const a = nadpisy(s), b = nadpisy(cti(par));
+      if (a !== b) spatne.push(p + '  nadpisů „## “ EN ' + a + ' ≠ IS ' + b + ' (' + par + ' je kostra EN se stejnými nadpisy)');
+    }
+    if (Object.prototype.hasOwnProperty.call(VYJIMKY_OBSAH, en)) { if (spatne.length) potkane.add(en); continue; }
+    vady.push(...spatne);
+  }
+  return { vady: vady, mrtve: Object.keys(VYJIMKY_OBSAH).filter((p) => !potkane.has(p)) };
+}
+// Samotest obsahu (životní cyklus dvojice): chybí IS · chybí EN · čeština v IS · nadpisy nesedí · čistá dvojice projde · výjimka s vadou
+// žije · výjimka bez vady je mrtvá.
+function testObsahu() {
+  const F = {
+    'docs/runy/a.md': '# A\n## 1. Meaning\nIt stops.\n## 2. Images\nIce.', 'docs/runy/a.is.md': '# A\n## 1. Merking\nÞað stöðvast.\n## 2. Myndir\n',  // doc-links:ok 2026-12-15 záměrně: vymyšlené soubory samotestu obsahu
+    'docs/runy/b.md': '# B\n## 1. Meaning\n', 'docs/runy/c.is.md': '# C\n## 1. Merking\n',  // doc-links:ok 2026-12-15 záměrně: vymyšlené soubory samotestu obsahu
+    'docs/runy/d.md': '# D\n## 1. Meaning\n', 'docs/runy/d.is.md': '# D\n## 1. Merking\nRuna se zastaví a čeká, `docs/runy/x.md`.\n',  // doc-links:ok 2026-12-15 záměrně: vymyšlené soubory samotestu obsahu
+    'docs/runy/f.md': '# F\nSee `docs/runy/f.is.md` and [isa](../runy/isa.md).\n', 'docs/runy/f.is.md': '# F\n',  // doc-links:ok 2026-12-15 záměrně: vymyšlené soubory samotestu obsahu
+    'docs/runy/e.md': '# E\n## 1. Meaning\n## 2. Images\n', 'docs/runy/e.is.md': '# E\n## 1. Merking\n',  // doc-links:ok 2026-12-15 záměrně: vymyšlené soubory samotestu obsahu
+  };
+  const r = obsahVady(Object.keys(F), (p) => F[p]);
+  const ma = (s) => r.vady.some((v) => v.indexOf(s) === 0);
+  const zivaVyj = obsahVady(['docs/runy/tiwaz.md', 'docs/runy/tiwaz.is.md'], (p) => (p.endsWith('.is.md') ? '## a\n## b\n' : 'Runa je řez.\n## a\n'));
+  const mrtvaVyj = obsahVady(['docs/runy/tiwaz.md', 'docs/runy/tiwaz.is.md'], () => '## a\n');
+  return [
+    !ma('docs/runy/a.'), ma('docs/runy/b.md  chybí dvojice'), ma('docs/runy/c.is.md  chybí dvojice'),
+    ma('docs/runy/d.is.md:3  čeština'), ma('docs/runy/e.md  nadpisů'), !ma('docs/runy/f.'),
+    zivaVyj.vady.length === 0 && zivaVyj.mrtve.indexOf('docs/runy/tiwaz.md') < 0,
+    mrtvaVyj.mrtve.indexOf('docs/runy/tiwaz.md') >= 0,
+  ];
+}
 
 // Vrátí kousek textu kolem první češtiny, nebo '' když žádnou nenajde.
 function cesky(t) {
@@ -171,6 +234,7 @@ if (process.argv.includes('--test')) {
     ["You've got a pro plan on the way", 'Þú ert á réttri leið og hún er þín', 'Refresh', 'All runes (last 100)'].every((x) => !cesky(x)),
     mrtveVyjimky(new Set(Object.keys(VYJIMKY_HODNOTY))).length === 0 && mrtveVyjimky(new Set()).length === Object.keys(VYJIMKY_HODNOTY).length,
     mrtveSoubory(Object.keys(VYJIMKY_SOUBORY)).length === 0 && mrtveSoubory([]).length === Object.keys(VYJIMKY_SOUBORY).length,
+    ...testObsahu(),
   ];
   const ok = t.every(Boolean);
   console.log(ok ? 'OK    samotest: čeština s háčky i bez chycena; komentář, regex, CSS třída, islandština, angličtina a výjimky ne'
@@ -220,13 +284,20 @@ for (const p of git.filter((x) => /^supabase\/templates\/[^/]+\.html$/.test(x)))
   htmlText(fs.readFileSync(ROOT + p, 'utf8')).forEach((t) => zkus(t, p));
 }
 
+// 5) obsah (definice a důvod u OBSAH výš)
+const obsah = obsahVady(git, (p) => fs.readFileSync(ROOT + p, 'utf8'));
 const mrtve = mrtveVyjimky(potkane).concat(mrtveSoubory(git).map((p) => 'soubor ' + p));
-if (nalezy.length || mrtve.length) {
+if (nalezy.length || mrtve.length || obsah.vady.length || obsah.mrtve.length) {
   if (nalezy.length) {
     console.log('FAIL  čeština v textu pro uživatele, admina nebo model (' + nalezy.length + '×) — veřejně i pro adminy jen IS a EN (CLAUDE.md §31):');
     nalezy.slice(0, 80).forEach((x) => console.log('        ' + x));
   }
   if (mrtve.length) console.log('FAIL  mrtvá výjimka (hodnota už v kódu není) — smaž ji z VYJIMKY_HODNOTY: ' + mrtve.join(', '));
+  if (obsah.vady.length) {
+    console.log('FAIL  obsah jen v EN a IS (' + obsah.vady.length + '×) — dvojice <x>.md + <x>.is.md se stejnými nadpisy, bez češtiny (CLAUDE.md §31):');
+    obsah.vady.slice(0, 40).forEach((x) => console.log('        ' + x));
+  }
+  if (obsah.mrtve.length) console.log('FAIL  mrtvá výjimka obsahu (dvojice už vadu nemá) — smaž ji z VYJIMKY_OBSAH: ' + obsah.mrtve.join(', '));
   process.exit(1);
 }
-console.log('OK    jazyk komunikace: v UI_TEXT, stránkách v2/ a web/, jejich JS, edge funkcích ani e-mailech není čeština (jen IS a EN)');
+console.log('OK    jazyk komunikace: v UI_TEXT, stránkách v2/ a web/, jejich JS, edge funkcích ani e-mailech není čeština (jen IS a EN); obsah (' + OBSAH.join(', ') + ') má každý soubor v EN i IS se stejnými nadpisy a bez češtiny');

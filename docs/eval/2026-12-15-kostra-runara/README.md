@@ -97,8 +97,8 @@ jeden řádek karty (méně povinností, ne víc). Kontrola je jen pojistka. **S
   ownerových popisů v heslech `docs/runy/`…; soupis změřit, ne odhadnout). Pro každý: EN verze psaná anglicky (ne doslovný překlad), stav 🔶
   „čeká na schválení EN“, a vedle ní soubor IS s týmiž nadpisy a poznámkou „doplní se po schválení EN“. Pojmenování: `<jméno>.md` = EN,
   `<jméno>.is.md` = IS. Česká verze zůstává jen jako zdroj k převodu, dokud owner EN neschválí, pak do `docs/archive/`. Hesla run jsou doména
-  encyklopedie: u `docs/runy/` jen doplnit chybějící `*.is.md` a dát vědět session encyklopedie; texty hesel nepřepisovat. Kontrola (K1):
-  soubor obsahu bez dvojice EN + IS, nebo nový obsah česky = FAIL. Islandštinu nepsat v noci odhadem — IS soubory zůstanou kostrou (§2).
+  encyklopedie: u `docs/runy/` jen doplnit chybějící `*.is.md` a dát vědět session encyklopedie; texty hesel nepřepisovat. **Kontrola už stojí**
+  (`scripts/verify_jazyk_ui.js`, sekce OBSAH, 2026-12-15): každou převedenou složku obsahu přidej do `OBSAH` — pak dvojici, nadpisy a češtinu hlídá commit. Islandštinu nepsat v noci odhadem — IS soubory zůstanou kostrou (§2).
   **Stav `docs/runy/` k 2026-12-15 20:30 (ověřeno na HEAD):** dvojice `isa.md` + `isa.is.md` a `tiwaz.md` + `tiwaz.is.md` už existují (session
   encyklopedie), u hesel není co doplnit. **Výjimka:** `tiwaz.md` je ještě z části česky a ve staré stavbě (oddíly „Identita, Páteř…“), `tiwaz.is.md`
   má nadpisy nové stavby podle Isy; převod čeká, až owner schválí stavbu Isy. Kontrola „nadpisy EN = IS“ a „obsah česky“ dostane u Tiwazu
