@@ -205,4 +205,11 @@ popisy dokladů v rozboru; v noci je K2 a K10 přeměří (P3: kolik platných b
 **Zkouška výsledku (K11, rozbor 4.4):** čerstvý subagent napíše texty životní runy pro Nauthiz jen z toho, co mu systém ukáže; spočítají se
 porušení pravidel z `pravidla-textu.json`. **Před přestavbou:** běh 2026-12-15 večer, výsledek níž. **Po přestavbě:** totéž zadání, totéž  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
 počítání. **Obrácená páka:** vyndat jedno pravidlo z dat → jeho porušení se musí vrátit; jinak data nic nedrží.
+**Výsledek PŘED (2026-12-15 ~21:10, n = 1, text [zkouska-pred-nauthiz.md](zkouska-pred-nauthiz.md)):** 0 porušení — žádný časový údaj,
+rodina, technika, první osoba ani tvrzení o čtenáři; „Some things cannot be hurried“ není výpůjčka z Isy, stojí v popisu Nauthizu („Něco nejde
+urychlit“). Agent pravidla našel, protože postup životní runy ho od dnešního večera posílá do jádra kostry V4 (4J12–4J14 doplnila session V4
+po stížnosti). **Hranice a co z toho plyne:** zkouška u životní runy už nerozliší před × po (strop 0); po přestavbě (K11) se proto zkouší
+**i druh textu, jehož karta pravidla dnes nemá** (Zrcadlo nebo výklad — P1), a obrácenou pákou (vyndat 4J12 z dat → musí se vrátit).
+Agent sám pustil slepého čtenáře (část B): první kolo 4 chyby na stránkách 2–3, po přepisu čisto. Stránky měly 110–140 slov, protože to
+chtělo moje zadání; postup chce 60–90.
 
