@@ -100,6 +100,7 @@ Co se právě řeší a ještě nemá kartu (nejvýš 10 řádků; když pojem p
 | co | kde | kdo |
 |---|---|---|
 | **encyklopedie run** — heslo každé runy jako zdroj pravdy pro životní runu, čtení, Lucernu, výklady a výklad 1:1, jen EN a IS; první heslo je Tiwaz, druhé Isa (první v nové stavbě: význam bez obrazů, ukotvená slova, životní situace, obrazy zvlášť, tempo, pojistky). Runa po runě | hesla `docs/runy/tiwaz.md`, `docs/runy/isa.md` · postup `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
+| **kostra celého Rúnara** — přestavba dokumentace na rozcestník a karty témat (i mimo V4); karty V4 se do ní vlijí jako oddíl „Platí ve V4“. Noční běh 2026-12-15 23:55 | [plán](../2026-12-15-kostra-runara/README.md) | CODE-tune |
 | **skryté pojmy** — slovo v textu, pod kterým je krátká předem napsaná definice ve 2–3 podobách, bez volání modelu; ownerův nápad, zatím jen zapsaný | `docs/zasobnik.md` č. 2 | Rúnar V4 (CODE-read) |
 
 ## Otevřené napříč
@@ -122,6 +123,7 @@ tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověře
 
 | část | kde | co v tom je | stav |
 |---|---|---|---|
+| přestavba na kostru celého Rúnara | [plán](../2026-12-15-kostra-runara/README.md) | proč (měření), cílová stavba, kroky K0–K11 nočního běhu 2026-12-15 | ✅ |
 | kruh | [kruh-rozbor.md](kruh-rozbor.md) | ownerovy zprávy O1–O9 proti kostře, souboj sil, „o krok dál“, **kontrola celého kruhu (oddíl 18)** | ✅ |
 | **celý řetěz od runy dne po Lucernu 2** | [retezec-gemini.md](retezec-gemini.md) | řetěz z 2026-12-10 a 11 (co platí, je v kartách), chyby a opravy, ukázky Gebo a Kenaz, opěrný bod, vzorce, posun, mapa 68 sfér | ✅ |
 | Zrcadlo a Lucerna | [zrcadlo-lucerna.md](zrcadlo-lucerna.md) | úkol, vzor, co řekl owner a co jen Gemini, ukázka na S2 | 📦 starší krok, platí jen co je v řetězu |

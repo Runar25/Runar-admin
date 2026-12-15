@@ -1,0 +1,124 @@
+# Přestavba: kostra celého Rúnara (plán pro noční běh 2026-12-15 23:55)
+
+**Tenhle soubor vlastní:** plán a průběh přestavby dokumentace Rúnara na kostru (rozcestník + karty témat). Až bude přestavba hotová,
+platí kostra sama a tenhle lab se uzavře. Lane: **CODE-tune** (owner 2026-12-15: celou přestavbu dělá jedna session).
+
+## 0. Zadání ownera (2026-12-15) a jak mu rozumíme
+Owner odpověděl na návrh v chatu: *„1. ano 2. ano 3. navrhni nejlepší řešení! udělej kritiku a postav.“* a k bodům návrhu:
+- *„moje slova se sice můžou zapsat doslova, ale vzápětí musí přijít, jak tomu rozumíš! bez toho to tam nebude … ne všechno musí mít stejnou
+  důležitost … není až tak důležité, jakými slovy něco řeknu, ale hlavně vy to musíte mít zapsané tak, jak tomu rozumíte!“*
+  → **Rozumíme:** ownerova věta je jen doklad, odkud pravidlo přišlo. Pravidlo samo je naše jednoznačná definice (co znamená, co ne, kde platí)
+  a nese váhu (pevné / rozhodnutí / směr / příklad). Věta bez definice se do kostry nezapíše. Ownerův příklad není pravidlo.
+- *„udělej pak kontrolu hooků a dalších podpůrných kontrol, že mají smysl, že se neduplikují. najít slabiny, najít řešení.“* → krok K10.
+- *„naplánuj to na 23:55 dnes. a udělej je všechny postupně bez mého potvrzení … až to bude hotové, tak to znova překontroluj a hledej slabiny
+  a navrhni řešení. po cestě určitě narazíš na něco, co by si zasloužilo taky přeorganizovat!“* → všechny kroky K0–K11 bez ptaní; co by
+  potřebovalo ownera, se nerozhoduje odhadem, ale zapíše jako otázka do závěrečné zprávy (K11) a práce jde dál.
+- *„1. ano“* = kostra celého Rúnara, DECISIONS do archivu po měsících, postup po tématech. *„2. ano“* = jedna session pro celou přestavbu,
+  session témat jen kontrolují své karty.
+
+## 1. Proč (změřeno 2026-12-15)
+- Start session = ~38 KB (CLAUDE.md 24 KB, index paměti 13 KB, karta ~5 KB), skoro jen proces; o Rúnarovi 3 řádky, o jeho hlase nic.
+- Kánon byl sám špatně: „nemluví v první osobě“ nebylo zapsané nikde, `RUNAR_DESIGN.md` uváděl „Viděl jsem…“ jako hlas; úvod „Kdo je Rúnar“
+  („vzpomenout si na to, co již ví“) odporuje témuž dokumentu o 230 řádků níž (past „remember“) a produkční `hero_quote` („They remind you
+  of the path you already walk“) nese totéž „already“, které „Cold reading“ v témže dokumentu popisuje jako vadu. K3 rozhodne / zeptá se.
+- Dvě pravdy bez značky: životní runa v `RUNAR_DESIGN.md` (3 části) × karta kostry V4.
+- 599 md souborů; za 14 dní +21 000 řádků, 143 nových souborů; `RUNAR_DECISIONS.md` 844 záznamů / 14 800 ř., jen 45 říká, co nahrazuje,
+  1 527 odkazů na něj z repa; 28 nástrojů ho čte; laby 217 000 ř.; pět rozcestníků (MEMORY.md, `docs/projekt-mapa.md`, `docs/kostra/KOSTRA.md`,
+  kostra V4, CLAUDE.md „Kde hledat co“); „kostra“ jsou dvě různé věci. Životní runa je v 15 dokumentech.
+- Jedna ownerova věta („nemluví v první osobě“) je na 6 místech — každé chce jiné pravidlo (DECISIONS, changelog, historie kostry, postup…).
+- Hook při dotyku k zápisu TOHOTO plánu (cesta `docs/eval/**`) ukázal pět bloků pravidel o čtení, hlasech a testech a zastavil zápis, dokud
+  session nepřečetla 350 řádků `RUNAR_DESIGN.md` — nic z toho k úloze nepatřilo. Doklad pro K10: pravidla se ukazují podle cesty, ne podle práce.
+- **Poučení:** stavěli jsme jen povinnosti zapisovat, žádnou povinnost slučovat a mazat; pravda = „novější vyhrává“ = musíš číst všechno;
+  produktové jádro nemělo místo při startu; laby se nezavírají.
+
+## 2. Cílová stavba
+**Tři druhy textu, každý jednu podobu:**
+1. **Karta tématu** = co platí teď. Jen platné, žádná historie (nic přeškrtnutého, žádné „dřív tu stálo“, žádné datované příběhy). Přepisuje se
+   na místě. Strop 150 řádků; víc → podkarta (jako heslo runy v `docs/runy/`).
+2. **Rejstřík ownerových slov** (dnes `kostra-v4-historie.md` + `kostra-v4-zdroje.json`, čísla H) pro celého Rúnara. Záznam = doslovná věta
+   (doklad) + **jak tomu rozumíme** (povinné) + typ + váha + karta. Bez „jak tomu rozumíme“ záznam neprojde.
+3. **Lab** = práce. Stav otevřený (odkaz z karty) / uzavřený (výsledek přepsán do karty, README „**Stav labu:** uzavřeno“).
+
+**Kde:** rozcestník `kostra/KOSTRA.md` v kořeni repa, karty `kostra/<tema>.md`, rejstřík `kostra/slova-ownera.md` (+ json). Hesla run zůstávají  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+v `docs/runy/` (už jsou to karty). Kostra V4 se do ní vlije (K5): jedno téma = jedna karta s oddíly **„Platí v appce dnes“** a **„Platí ve V4“**;
+až V4 vyjde, oddíl appky zmizí. Fakta kódu (ceny, tiery, délky, záložky) karta nepíše ručně — blok z kódu jako dnes kostra V4.
+
+**Řádek karty:** `| co | definice: co to znamená a co ne | váha | zdroj |`
+- Váhy: 🔒 **pevné** (porušení = vada) · ✅ **rozhodnutí** · ➜ **směr** (jak se rozhodovat, ne znění) · 💡 **příklad** (ukazuje, neomezuje) ·
+  ❓ **otevřené** (číslo otázky). 🔶 návrh labu smí být jen v labu, ne v kartě.
+- Zdroj: `H<n>` (rejstřík) · `D <datum> (<n>)` (DECISIONS) · `kód: soubor:funkce`. Řádek bez zdroje do karty nejde.
+- Definice je vlastní věta, ne ownerova citace. Citace jen v rejstříku.
+
+**Start session:** rozcestník + karta „Rúnar“ se načtou importem v repo CLAUDE.md (kořenový CLAUDE.md se po compactu vkládá znovu — docs
+Claude Code „memory“, ověřeno 2026-12-15). Strop obou dohromady 10 000 znaků; CLAUDE.md se zkrátí o to, co hlídá hook.
+
+## 3. Nové dokumenty během přestavby i potom (owner ot. 3: „navrhni nejlepší řešení, udělej kritiku a postav“)
+Možnosti: (a) zákaz nových dokumentů — zastaví encyklopedii a laby ✘ · (b) volno — chaos roste dál, zatímco ho uklízíme ✘ ·
+(c) **nový .md jen na povoleném místě**: karta v rozcestníku, heslo `docs/runy/`, lab se stavem a odkazem z karty / Na stole, archiv, vstupy
+(`docs/zdroje/`, `konzultace/`), generované (`docs/kostra/behy/`…). Jinak commit neprojde.
+**Kritika (c):** 1) zablokuje-li nové soubory, session začnou cpát obsah do existujících → proto zároveň strop délky karet a README labů;
+2) „registrovaný lab“ se stane skládkou → lab bez odkazu z karty a bez práce 14 dní se musí uzavřít (dnešní POZOR v kartě session);
+3) rozcestník celého Rúnara zatím neexistuje → kontrola napřed jen hlásí (žlutě), blokovat začne po K2; 4) falešné zastavení legitimního
+souboru → seznam povolených cest na jednom místě v kontrole, výjimka jen s důvodem a datem (§28).
+**Ještě líp:** hlavní páka není kontrola, ale to, že každá session při startu vidí rozcestník (ví, kam psát), a že zapsat pravdu = přepsat
+jeden řádek karty (méně povinností, ne víc). Kontrola je jen pojistka. **Stavba = K1.**
+
+## 4. Kroky (v tomto pořadí; po každém commit + push; průběh v oddílu 6)
+- **K0 Příprava.** `git pull`; přečíst CLAUDE.md, MEMORY.md, tento plán, `docs/eval/2026-11-26-v4-sfery/kostra-stavba-navrh.md` (stavba kostry V4,
+  kritika Gemini „hookové peklo“ — žádné nové Stop-hooky), `scripts/verify_kostra_v4.js` (vzor kontroly). `git log --since=6.hours` — kdo na čem dělá.
+- **K1 Povolená místa pro nové .md** (oddíl 3): rozšířit existující kontrolu, ne novou paralelní (§18; kandidát `verify_kostra_v4.js` nebo
+  `verify_doc_length.js`), útok do `scripts/protipriklady.py`, napřed žlutě.
+- **K2 Kostra:** `kostra/KOSTRA.md` (rozcestník: téma → karta → stav → kdo; jak se zapisuje; Na stole), šablona karty, kontrola (zobecnit
+  `verify_kostra_v4.js` na celou kostru — jedna kontrola, ne dvě): stav karty, strop, žádná historie, řádek = definice + váha + zdroj,
+  zdroj existuje, každý dokument v rozcestníku. K1 přepnout na blokující.
+- **K3 Karta „Rúnar“ (kdo je, jak mluví, co čtení vyvolá, co nikdy).** Posbírat VŠECHNO: `RUNAR_DESIGN.md` (Kdo je Rúnar, Jaké čtení, rejstřík,
+  cold reading, Co má čtení vyvolat, Hlas a styl, citace), jádro kostry V4 (4J1…), `v2/runar-character.js` (co prompt opravdu říká), DECISIONS,
+  rejstřík H, paměť `co-dela-cteni-silnym.md`, `copy-always-in-runar-voice.md`. Porovnat, novější ownerův záznam vyhrává; rozpor, který nejde
+  rozhodnout, = ❓ s otázkou (nevymýšlet — §23). Import do startu (oddíl 2), CLAUDE.md zkrátit. Ověřit limity (`verify_doc_length.js`,
+  10 000 znaků hooku).
+- **K4 Rejstřík slov ownera** pro celého Rúnara: přesun `kostra-v4-historie.md` + json do `kostra/`, pole „jak tomu rozumíme“ + váha povinné
+  pro nové záznamy (kontrola), staré doplnit tam, kde je karta cituje. Upravit `scripts/utils/citace_ownera.py` a vše, co cesty čte (grep).
+- **K5 Témata jedno po druhém** (nejčtenější napřed): stavba čtení a obraz → single a runa dne → životní runa → výklady a spready →
+  Lucerna, zrcadlo, myšlenka, návrat, emoce, měření (karty V4) → strom → tiery, ceny, kredity, produkty → popisy run (→ encyklopedie) →
+  mytologie → soukromí → provoz a údržba. U každého: posbírat (`uz_vime.js --vse`, kánon, DECISIONS, laby), kartu napsat jen z platného,
+  rozpory ❓, starý oddíl v `RUNAR_*.md` nahradit odkazem „→ `kostra/<karta>.md`“ (obsah do `docs/archive/`, nic se neztratí), kontrola
+  zelená, commit. Karty V4 přesunout do `kostra/` jako oddíl „Platí ve V4“ — v JEDNOM commitu i s nástroji, které cesty čtou
+  (`hooks/claude/runar-oznameni.py`, `runar-context.py`, `verify_kostra_v4.js`, `scripts/utils/pravidla_mapa.json`…), a session V4 pak dát
+  vědět (`list_sessions` → `send_message`). Do textu labu jiné session nesahat, jen do odkazů.
+- **K6 DECISIONS:** měsíce před aktuálním → `docs/rozhodnuti/RRRR-MM.md` (čísla záznamů beze změny); `RUNAR_DECISIONS.md` = aktuální měsíc +  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+  hlavička. Jeden pomocník (`scripts/utils/rozhodnuti.js` + `.py`), který vrátí všechny záznamy; přepnout na něj všech 28 nástrojů (grep  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+  `RUNAR_DECISIONS`), smoke ⑮ a hooky. Nový záznam ≤ 10 řádků (Rozhodnutí · Proč · Mění kartu) jen pro technická a architektonická
+  rozhodnutí; obsahové rozhodnutí ownera = rejstřík + řádek karty. Upravit §16 v CLAUDE.md (cv).
+- **K7 Jeden rozcestník:** MEMORY.md „Rozcestník“ → odkaz na `kostra/KOSTRA.md` (zůstane jen index paměti); CLAUDE.md „Kde hledat co“ → 1 řádek;
+  `docs/projekt-mapa.md` → zůstane jako mapa kódu s odkazem z rozcestníku; `docs/kostra/KOSTRA.md` → `docs/kostra/POKUSY.md` (a všechny  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+  odkazy i generátor `verify_kostra.js --zapis`), aby kostra byla jedna.
+- **K8 Hledání:** `uz_vime.js` a hook „CO UŽ MÁME“ hledají výchozí v kostře, rejstříku a heslech; archiv, laby a DECISIONS-archiv jen `--vse`.
+- **K9 Laby:** každý lab v `docs/eval/` má stav; otevřený = odkaz z karty; ostatní uzavřít (výsledek do karty, „Stav labu: uzavřeno“).
+- **K10 Audit hooků a kontrol** (8 hooků v `hooks/claude/`, ~108 `scripts/verify_*`, smoke, pre-commit, pre-push, `pravidla_pri_dotyku.py`):
+  tabulka — co chytá (útok v `protipriklady.py`), kolik stojí času, s čím se kryje, kdy naposled něco chytila (git log oprav, `docs/audit/selhani/`).
+  Duplikát sloučit jen s důkazem, že stejný útok chytí jiná kontrola; mrtvé odstranit; **nikdy neodstranit** kontrolu peněz, oprávnění,
+  soukromí, islandštiny ani zápisu do DB — jen zapsat do zprávy. Pravidla při dotyku vázat na druh práce, ne jen na cestu (doklad v oddílu 1).
+- **K11 Znovu přezkoušet a hledat slabiny.** (1) Zkouška orientace (oddíl 5) — musí projít; (2) projít kostru očima nové session: najde ke
+  každé záložce appky a každému tématu kartu do 2 kroků?; (3) `python -X utf8 smoke.py`; (4) slabiny, návrhy řešení a otázky na ownera →
+  `ZPRAVA.md` v tomto labu + záznam do DECISIONS; lab uzavřít; závěrečná zpráva ownerovi (česky, body číslované, výsledek ne proces,  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+  celé cesty od C:).
+- **Po cestě:** co si zaslouží přeorganizovat a patří k principu oddílu 2 → udělat; ostatní → `RUNAR_BACKLOG.md` s kontextem.
+
+## 5. Zkouška orientace (K3 a K11)
+Čerstvý subagent, který dostane jen startovní kontext (CLAUDE.md s importy, MEMORY.md, kartu session), odpoví: 1) Kdo je Rúnar a co není?
+2) Mluví Rúnar v první osobě? 3) Smí čtení předpovídat? 4) Co má čtení v člověku vyvolat? 5) Kde najdu, co platí o životní runě, a liší se
+appka dnes od V4? 6) Kam zapíšu nový ownerův výrok a co k němu musí být? 7) Kam patří nový dokument k výkladům? 8) Jak se píše a kontroluje
+islandština? 9) Co je heslo runy a v jakém jazyce? 10) Co dělám, když si dva záznamy odporují? — Odpovědi porovnat s kartami; chyba = oprava
+karty nebo startu, ne agenta.
+
+## 6. Pravidla běhu a průběh
+- Commit pod `CODE-tune` (`git -c user.name='CODE-tune' commit -F scripts/_msg_tune.txt -- <cesty>`), sdílené soubory jen `commit_vlastni.py`
+  (§30), patch skripty `scripts/_patch_tune.py`. Žádná změna chování appky (`v2/`), žádné volání API, nic se nemaže bez archivní kopie.
+  Před každým krokem `git pull`; konflikt v cizí doméně neřešit násilím — zapsat do zprávy a jít dál. Push po každém kroku.
+- Zasekne-li se krok, zapsat proč do průběhu a pokračovat dalším. Po compactu: přečíst tento oddíl a `git log --author=CODE-tune`.
+
+**Průběh** (krok · commit · poznámka):
+- [ ] K0 · [ ] K1 · [ ] K2 · [ ] K3 · [ ] K4 · [ ] K5 · [ ] K6 · [ ] K7 · [ ] K8 · [ ] K9 · [ ] K10 · [ ] K11
+
+## 7. Podněty od jiných session
+*(sem doplnit kroky údržby, které pošle druhá session; posoudit je proti oddílu 2 a zařadit do kroků K1–K11)*
