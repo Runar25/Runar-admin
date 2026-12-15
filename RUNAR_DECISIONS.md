@@ -14831,3 +14831,17 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** `RUNAR_DESIGN.md` „Hlas a styl“ (ukáže hook při psaní textu pro model) · CLAUDE.md §31 (výjimka jazyka) · `scripts/utils/uz_vime.js`
   (zásobník, hesla a postupy v hledání) · `memory/protokol-externi-dokumenty.md` body 0a a 0b. Stroj, který by první osobu v textu poznal, není.
 - Affected doc(s): `RUNAR_DESIGN.md`, `CLAUDE.md`, `docs/postup-zivotni-runa.md`, `docs/zasobnik.md`, `docs/runy/isa.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` — týž den.
+
+## 2026-12-15 (2) — Kostra celého Rúnara: rozcestník a karty témat jen s platným, rejstřík ownerových slov s naším výkladem, DECISIONS do archivu po měsících
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí), na návrh CODE-tune po stížnosti *„code V4 vůbec nevěděl, jaká je definice Rúnara, jak mluví … je
+  něco s naší architekturou špatně“*: *„1. ano 2. ano 3. navrhni nejlepší řešení! udělej kritiku a postav.“* · *„naplánuj to na 23:55 dnes. a udělej je
+  všechny postupně bez mého potvrzení“* · *„moje slova se sice můžou zapsat doslova, ale vzápětí musí přijít, jak tomu rozumíš!“*
+- **Co:** dokumentace se přestaví na kostru: rozcestník `kostra/KOSTRA.md` + karta na téma (jen platné, řádek = naše definice + váha + zdroj,
+  appka dnes a V4 na jedné kartě), rejstřík ownerových slov s povinným „jak tomu rozumíme“, laby se stavem; karta „Rúnar“ a rozcestník se
+  načtou každé session při startu; DECISIONS se rozdělí do archivu po měsících; nový .md jen na povoleném místě; audit hooků a kontrol.
+  Dělá jedna session (CODE-tune) v nočním běhu podle plánu `docs/eval/2026-12-15-kostra-runara/README.md`.
+- **Hranice:** změřeno jen tolik, kolik je v plánu oddíl 1; že nová stavba orientaci zlepší, ověří zkouška orientace (plán oddíl 5) po běhu.
+- **Nosič:** plán `docs/eval/2026-12-15-kostra-runara/README.md` (kroky K0–K11) · paměť `ownerovo-slovo-neni-spec.md` (ownerova věta = doklad,
+  pravidlo = naše definice + váha) · naplánovaná úloha 23:55. Kontroly vzniknou v krocích K1, K2, K4.
+- Affected doc(s): `docs/eval/2026-12-15-kostra-runara/README.md`, `memory/ownerovo-slovo-neni-spec.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
