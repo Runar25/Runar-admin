@@ -1745,6 +1745,26 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H155": {
+   "typ": "směr",
+   "overeno": "ownerova slova z rozhovoru s Gemini (snímek 2026-12-15 17:29), doslova v labu výkladů konzultace/2026-12-15-gemini-vazby-run.md; v přepisech session nejsou, proto puvod „Gemini“; otázky („Dava tohle smysl?“, „Jde to lepe?“) nejsou rozhodnutí",
+   "otazka": "„tvrdá runa = krátký úderný pohled“ je ownerův návrh ke zkoušce („Muzeme to zkusit“), ne schválený tvar",
+   "puvod": {
+    "otisk": "982bafa20844",
+    "kde": [
+     "2026-11-26 20:53 session 12b7cce8",
+     "2026-11-27 16:20 session 19d97179",
+     "2026-12-02 19:12 session 19d97179",
+     "2026-12-13 18:06 session 19d97179",
+     "2026-12-15 17:29 session 19d97179",
+     "Gemini „Sféry runového výkladu“ výměna 26"
+    ],
+    "nejnizsi_shoda": 0.36,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }

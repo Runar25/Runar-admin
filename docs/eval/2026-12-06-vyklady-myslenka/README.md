@@ -6,7 +6,7 @@ Co dnes výklady mají, vlastní kód a definice v `RUNAR_SPREADY.md` (blok `mys
 od 2026-12-06 (6); záznam 2026-12-03 (2) je tím změněný. Co platí, stojí v kartě výkladů kostry V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`); lab je pořadí zkoušek (oddíl 0) a historie.
 
 **Otázka:** jak má výklad skončit myšlenkou ✦, kterou si člověk odnese, a co do výkladu vnese dynamiku, jakou má single?
-**Stav (2026-12-14):** Kompas stojí (owner *„nechto uz byt“*); shrnutí, co ze zkoušek platí, je oddíl 22. Co platí u výkladů, vlastní karta výkladů. Oddíly 1–21 jsou historie; neplatné mají ⛔.
+**Stav (2026-12-15):** Kompas stojí (owner *„nechto uz byt“*); shrnutí, co ze zkoušek platí, je oddíl 22; jak spolu runy jednají, oddíl 23. Co platí u výkladů, vlastní karta výkladů. Oddíly 1–21 jsou historie; neplatné mají ⛔.
 
 ## 0. Co platí teď u výkladů — NE TADY
 
@@ -844,3 +844,43 @@ Jak výklady z encyklopedie run budou vypadat, není jasné; heslo Tiwazu je **p
 4. Appka rozsvítí část textu u runy i bez jména runy v textu (model vrací text po runách, `_parseSegments`; 19).
 
 **Co neplatí:** ukázky A, B (20) a postup „jedna věc“ (21) — owner zamítl; návrh stavět Kompas na portrétu středové runy (19) — stažen.
+
+## 23. Jak spolu runy ve výkladu jednají — moje odpovědi na tytéž otázky, průsečíky s Gemini, lepší řešení (2026-12-15) — čeká na ownera
+**Zadání ownera:** *„ja se ho ptam on odpovida. ty odpovidas ted stejne a hledame pruseciky a jeste lepsi reseni. to se opakuje.“*
+Otázky a výtah Gemini: [konzultace/2026-12-15-gemini-vazby-run.md](konzultace/2026-12-15-gemini-vazby-run.md). Co už máme a z čeho stavím:
+ownerův směr H148 (jak spolu runy reagují) · recept vazeb v `docs/postup-zivotni-runa.md` oddíl 11 (owner: *„hodí se pro spready“*) · části
+hesla runy F (dar a druhá strana) a I (vazby) v [návrhu encyklopedie](../2026-12-14-encyklopedie-run/navrh-encyklopedie.md).
+
+**Moje odpovědi:**
+1. **Jak runy na sebe působí.** Každá runa podle ownerova popisu něco **dělá** (Isa zastaví, Hagalaz přijde zvenčí a změní, co vypadalo pevně,
+   Berkana nechá růst) a každá má **dar a druhou stranu** (Ehwaz: pohyb, který nese odpověď druhé strany · když jedna táhne jinam, pohyb se
+   rozpadá). Vazba = **co soused udělá s darem runy: podrží ho, nebo ji strčí k její druhé straně.** To je obsah, ne tón, a stojí na tom, co
+   heslo runy má (F), i na receptu oddílu 11 bod 4 (*soused brání runě spadnout do vlastního stínu*) — totéž, co Gemini jmenuje syrová × usazená podoba.
+2. **Kdo nese tíhu.** Tíhu nese runa, **na kterou se působí**; ukazuje změnu. Runa, která působí, smí přinést jen svůj čin (sloveso), ne
+   vlastní obraz. Kdo je „silnější“, se nedá říct o runě samé, jen o dvojici: silnější je ta, jejíž čin zasáhne to, co druhá potřebuje.
+3. **Hlas a teplota.** Souhlas s ownerem, že stavba věty sama je málo. Rychlost činu runy (náraz · tah · klid · cyklus) se má projevit
+   v obsahu: rychlá runa = krátký úderný pohled na změnu, pomalá = změna v čase. ⚠ Zařazení run se musí vzít z ownerových popisů, ne
+   z dojmu: Gemini dává Isu mezi ostré a zároveň jako vzor klidu; ownerův popis má Isu jako ticho a zastavení, tedy klid.
+4. **Co je středobodem.** Gemini A–D (pohyb, otevřené napětí, nádoba, práh) beru a přidávám **E — otázku runy:** všech 24 ownerových
+   popisů run končí otázkou (spočítáno 2026-12-15). U **nevyřčené** otázky je středem otázka středové runy a ostatní runy ji zostřují,
+   odpovídat na ni nemusí. U **vyřčené** otázky (situace, jeviště) je středem ta situace a všech pět run jsou síly v ní.
+5. **Nezamykat do „dvou lidí“.** Souhlas: „dvě strany“ místo „dva lidé“; jeden otevřený záběr na začátku. ⚠ Když ho dostane každé čtení,
+   stane se z něj šablona („whether … or …“, slovo ze zadání se vrací — `RUNAR_DESIGN.md` „Slova“ bod 3). Proto jen u run, které samy mluví
+   o dvou (Ehwaz, Gebo, Wunjo…) — jako značka v hesle runy.
+6. **Doplňovat vazby runa na runu.** Obojí: pravidlo z bodu 1 dá vazbu pro každou dvojici hned, a vazba, kterou owner schválí, se zapíše do
+   hesla runy (část I) — tak se vazby hromadí z hotové práce, jako se plní heslo (encyklopedie oddíl 9.4), a 625 dvojic se nepíše dopředu.
+7. **2 až 9 run.** Táž vazba platí pro každou dvojici; velký výklad se dělí na skupiny, které spolu mluví (Yggdrasil po patrech) — souhlas s Gemini.
+8. **Víc variant stavby a jejich střídání.** Dává smysl; jádro zadání jedno, mění se jen středobod (A–E); každá varianta se napřed zkusí sama.
+
+**Ukázka bodu 1** (střed Ehwaz, ruční; netvrdí nic o „dvou lidech“):
+> Ehwaz moves only while each step is answered. Isa stops the answer. Nothing breaks, but the pace has nothing to step into — and in the stillness it shows how much of the movement was carried by the other side.
+
+> Hagalaz hits the rhythm from outside, without warning. The step that was answered a moment ago lands on shifting ground. What was truly shared keeps its pace; what only ran side by side falls out of step.
+
+**Průsečíky s Gemini:** nepsat dvojice dopředu · jedna runa nese, ostatní na ni působí · tvrdá runa = krátký úder a jeho následek ·
+„dvě strany“ místo „dvou lidí“ · vyřčená × nevyřčená otázka mění střed · velké výklady po skupinách · víc variant stavby nad jedním jádrem.
+**Kde Gemini nesedí:** oddíl 21 nazývá „ověřeným modelem“ — owner ho zamítl; štítky temperamentu dávají tón, ne obsah; „vazba na střed“
+z `KRIZ_VYZNAM` je právě kostra „místo = runa = věta významu“, kterou owner odmítl (oddíl 22); Isa ve dvou protichůdných skupinách.
+**Lepší řešení (spojení):** heslo každé runy nese čin (sloveso a rychlost), dar, druhou stranu a otázku; výklad = středobod (otázka runy,
+nebo situace vyřčené otázky) + runy, které na něj působí podle bodu 1; schválené dvojice se ukládají do hesla.
+**Hranice:** dvě ruční ukázky, jeden autor; pravidlo bodu 1 je ověřené jen na Ehwazu; model podle něj nepsal.

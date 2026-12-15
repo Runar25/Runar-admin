@@ -373,6 +373,14 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      rune to musi snit lepe kdyz se to cte nebo posloucha.“* · *„u ISA se mi vety libi jako definice z kterych cerpame pro jine texty, ale jako
      cteni zivotni runy to neni moc plynule. mluvim o portretu. takze je to spis o zvoleni jak ma mluvit.“*
 
+155. **Výklady: vazby runa na runu pojmenovat a doplňovat, aby se výklad skládal; tvrdá runa přinese krátký úderný pohled na změnu;
+     nezamykat čtenáře do škatulky; vyřčená a nevyřčená otázka; víc variant stavby** (2026-12-15, v rozhovoru s Gemini, který owner poslal
+     CODE-read se slovy *„ty odpovidas ted stejne a hledame pruseciky“*): *„Kazda runa ma nejkaou interanci s vedlejsi runou. A proto by asi bylo
+     fajn si to presne pojmenovat a doplnovat tyhle vazby runy na runu“* · *„Samotna stavba vety je malo. Toho si clovek ani nevsimne.“* ·
+     *„rychla , tvrda runa prinese kratke "uderny" pohledn nantu zmenu kterou udela“* · *„zbytecne samo zamika do skatulky misto aby stale
+     zustalo vice otevrene dalsim moznostem. Porad zalezi na cloveku co si sam vybere.“* · *„vyrcena otazka uzivatele. Nevyrcena je ta kdy si
+     necha udslat nejaky obecny vyklad“* · *„Prakticky nam to umoznuje mit vice variant vykladu.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
