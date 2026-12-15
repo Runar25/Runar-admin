@@ -113,8 +113,8 @@ jeden řádek karty (méně povinností, ne víc). Kontrola je jen pojistka. **S
   samostatný soubor profilů run; `RUNAR_POPISY_RUN.md` už nese „Stav: jen původ“. **Karta popisů run (K5)** musí říct napojení: appka dál
   ukazuje `UI_TEXT.coll_rune` (EN/IS), dokud runa nemá heslo s Collection text.
   **Další české zdroje obsahu** (podnět CODE-read, ověřeno CODE-tune 2026-12-15 — všechny mají české znaky): `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`
-  (obrazy napětí, cituje heslo Isy §6 a Tiwazu) · `docs/eval/2026-11-23-kostra-cteni/cesty-25-run.md` + `.json` a `cesty-25-run-v2.md` + `.json`
-  (cesty run, heslo Tiwazu osa A) · `docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md` (moderní významy, Tiwaz osa H) ·
+  (obrazy napětí, cituje heslo Isy §6 a Tiwazu) · `docs/eval/2026-11-23-kostra-cteni/cesty-25-run-v2.md` + `.json`
+  (cesty run, heslo Tiwazu osa A; v1 `cesty-25-run.*` jen do archivu — v2 ji nahrazuje) · `docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md` (moderní významy, Tiwaz osa H) ·
   `docs/eval/2026-12-14-encyklopedie-run/runove-basne-is.md` (vysvětlivky k runovým básním) · `docs/zasobnik.md` (část jsou texty pro Rúnara —
   oddělit texty od poznámek) · `RUNAR_SPREADY.md` (rozdělit: pravidlo pro session zůstává česky, význam míst výkladů, ze kterého čerpá
   model, je obsah). Laby výkladů oddíly 23–27 nejsou zdroj: co owner schválí, jde do hesel EN, ne odsud. U každého: EN verze v novém místě
@@ -243,4 +243,26 @@ po stížnosti). **Hranice a co z toho plyne:** zkouška u životní runy už ne
 **i druh textu, jehož karta pravidla dnes nemá** (Zrcadlo nebo výklad — P1), a obrácenou pákou (vyndat 4J12 z dat → musí se vrátit).
 Agent sám pustil slepého čtenáře (část B): první kolo 4 chyby na stránkách 2–3, po přepisu čisto. Stránky měly 110–140 slov, protože to
 chtělo moje zadání; postup chce 60–90.
+
+## 9. Jak podněty zapadají do sebe (kontrola CODE-tune 2026-12-15 22:30)
+Owner přes CODE-read: *„ten má všechno zkontrolovat ještě jednou, jelikož má všechno pasovat na nový systém! i ostatní věci, co dostal od jiných
+session, musí zkontrolovat, aby to všechno do sebe pasovalo!“* — každý podnět z oddílů 7 a 8 a z DECISIONS 2026-12-15 (1)–(5) proti stavbě
+z oddílu 2. Kde se dva bijí, platí sloupec „v novém systému“; noční běh se řídí tímhle oddílem, ne starším zněním výš.
+| podnět | v novém systému | stav |
+|---|---|---|
+| 7.1 jedno téma pod čtyřmi jmény (popisy run) | **otázka na jméno odpadá**: D (4) rozhodla — text pod runou v Kolekci = oddíl hesla „Collection text“ (EN, IS), `RUNAR_POPISY_RUN.md` = jen český původ. Do `scripts/utils/pojmy.json`: „Collection text“ platné, „statický popis run“, „ownerův popis“, „uživatelské popisy run“ zakázané varianty | ✅ sladěno |
+| 7.2 řádek „data bydlí“ | povinný řádek karty (K2); ukáže i počet položek „v zásobě“ (7.5) a kam se píše obsah (heslo runy / složka v `OBSAH`) | ✅ |
+| 7.3 a 7.7 lab výkladů zkrátit | totéž dvakrát — **platí 7.7** (platí → karta, historie → archiv; oddíly 22, 28, 29 zůstanou, dokud je owner nerozhodne) | ✅ sloučeno |
+| 7.4 znaky silného čtení | nejsou zákazy, ale měřítka kvality → na kartě „Rúnar“ blok **„What makes a reading strong“** (EN + IS, D (5)); schválené jen napětí, dynamika, cena a body 1–5 paměti; sedm znaků Gemini = 🔶 jen v labu. Paměť `co-dela-cteni-silnym.md` pak jen odkáže na kartu (jinak dvě místa, §20) | ✅ sladěno |
+| 7.5 zásobník | položky k tématu (heslo runy „in store“, karta „v zásobě“); `docs/zasobnik.md` jen pro věci bez tématu. **Položky, které jsou texty, jsou obsah → EN (+ IS)** podle D (5); dnešní dvě položky převést | ✅ sladěno |
+| 7.6 výklady: soupis oddíl 28 | karta výkladů EN + IS ze soupisu; `RUNAR_SPREADY.md` rozdělit na pravidla pro session (česky) a význam míst (obsah → EN + IS) | ✅ |
+| 8 pravidla pro texty jako data | `kostra/pravidla-textu.json` je **EN** (D (5)); jádro 4J1–4J14 se tam přestěhuje se „platí pro“; 4J4 bez výkladů (7.7) | ✅ |  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+| 4J12–4J14 (čas, rodina, technika — doplněno dnes) | záznamy v `pravidla-textu.json`, platí pro všechny texty; vzory `CAS` a `MODERNI` z `verify_obrazy_navrh.js` se přestěhují do dat (jedno místo) | ✅ |  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+| H165: před zkouškou vím · očekávám · tuším · nevím, po ní ✔/✘ | **ne nové pravidlo vedle starého**: paměť `cheapest-deciding-measurement-first` už chce „záměr · předpoklad“ → rozšířit o čtyři kategorie a ✔/✘ po zkoušce. Stroj: `docs/kostra/pokusy.json` pole `hypoteza` a `vysledek` už má → hlídač API (`hooks/claude/runar-api-guard.py`) nepustí pokus s prázdnou `hypoteza`, `verify_kostra.js` shodí uzavřený pokus bez `vysledek` s ✔/✘. Zkoušky bez API (subagenti) stroj nevidí → první blok zkoušky v labu; hranice se zapíše | ✅ sladěno, stavba K10 |
+| H165: výklady se testují postupně (2 → 3 → 5 run → model) | řádek „staged testing“ v kartě výkladů (CODE-read, EN); Gemini 11–15 = hypotézy pro etapy | ✅ |
+| Gemini k souborům (CODE-read ověřil) | `cesty-25-run` v1 → archiv, převádí se jen v2 (K5a upraveno) · `moderni-vyznamy-25-zdroj.md`: 4 zbytky z kopírování (ověřeno: 4×) se nepřevádějí · `napeti/README.md`: obrazy, které neprošly, do hesel nepatří · Jera v2, cesta 3 se semenem (plete se s Ingwaz a Berkanou) → ❓ do závěrečné zprávy · návrh Gemini „zakázat modelu slova sousední runy“ ✘ (RUNAR_DESIGN „Slova“ body 3 a 13: co v zadání stojí, model vysloví) · „karta dat na runu“ = heslo runy, nic nového | ✅ |
+| D (3) „karty kostry česky“ | přebila D (5): karty, definice, pravidla pro texty a „jak tomu rozumíme“ v rejstříku jsou EN + IS | ✅ |
+| D (5) × paměť a CLAUDE.md | paměť, CLAUDE.md a DECISIONS jsou pracovní řeč (česky). Co z nich slouží k psaní textu (7.4, hlas Rúnara), se přestěhuje na kartu „Rúnar“ a paměť jen odkáže | ✅ pravidlo pro K3 |
+**Zbývající rozpory → otázky do závěrečné zprávy (nerozhoduje se v noci):** má střed výkladu obraz (4J4 × Kompas, lab výkladů 29) · Jera cesta 3 ·
+úvod „Kdo je Rúnar“ („vzpomenout si, co již ví“) a produkční `hero_quote` („remind … already“) × past „remember“ v témže dokumentu.
 
