@@ -14845,3 +14845,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
 - **Nosič:** plán `docs/eval/2026-12-15-kostra-runara/README.md` (kroky K0–K11) · paměť `ownerovo-slovo-neni-spec.md` (ownerova věta = doklad,
   pravidlo = naše definice + váha) · naplánovaná úloha 23:55. Kontroly vzniknou v krocích K1, K2, K4.
 - Affected doc(s): `docs/eval/2026-12-15-kostra-runara/README.md`, `memory/ownerovo-slovo-neni-spec.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
+
+## 2026-12-15 (3) — Obsah Rúnara jen v EN a IS: soubor EN a IS vznikají naráz, IS se doplní po schválení EN; české zdroje obsahu se převedou
+
+- **Rozhodl:** owner 2026-12-15 (pokyn): *„encyklopedie je výhradně v EN a IS. koukám, že některé další soubory, z kterých čerpá kostra nebo
+  encyklopedie, jsou česky. to známe, že se musí překládat do EN. to je špatně. vše musí být v EN a IS po tom, co je schválena EN. oba soubory
+  jsou založené ve stejnou dobu, jen do IS se doplňuje potom, co je schváleno EN.“*
+- **Jak tomu rozumíme:** obsah = co Rúnar říká nebo z čeho to vzniká (hesla run, popisy run, mytologie, sféry a vrstvy, obrazy, lidské situace).
+  Ten se píše rovnou anglicky; ke každému souboru EN vznikne týž den soubor IS (kostra s nadpisy), islandský text se do něj napíše islandsky
+  (§2), až owner schválí EN. Česky obsah nevzniká. Česky zůstává práce session: pravidla, karty kostry, laby, postupy, DECISIONS (§31).
+  Ruší „ownerův popis zůstává česky jako originál“ (`docs/eval/2026-12-14-encyklopedie-run/navrh-encyklopedie.md` oddíl 2).
+- **Hranice:** české zdroje obsahu, které už existují (`RUNAR_POPISY_RUN.md`, `RUNAR_MYTOLOGIE.md`, knihovna kostry V4…), se převedou
+  v nočním běhu (plán `docs/eval/2026-12-15-kostra-runara/README.md`, krok K5a) jako EN návrh ke schválení; do schválení zůstává čeština
+  jako zdroj k převodu. Jestli pravidlo platí i pro samotné karty kostry, owner neřekl — bereme, že ne (karty jsou pravidla pro session).
+- **Nosič:** CLAUDE.md §31 · plán noční přestavby K5a a K1 (kontrola dvojice EN + IS u obsahu).
+- Affected doc(s): `CLAUDE.md`, `docs/eval/2026-12-15-kostra-runara/README.md` — týž den.
