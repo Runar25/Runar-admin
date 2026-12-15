@@ -18,13 +18,14 @@ obrazy ze tří návrhů, slova runy se odškrtávají; každá nová věta se k
    hesla, ze které vzešel — na otázku „proč tahle věta v appce je?“ se vždy najde odpověď.
 
 ## 2. Heslo runy — co v něm je (od A do Z)
-Celé heslo je v **islandštině a angličtině**. Ownerův popis zůstává česky jako originál; jeho EN a IS podobu schvaluje owner. Islandština se
+Celé heslo je v **islandštině a angličtině**. Obsah vzniká rovnou anglicky, česká verze nevzniká (ani u ownerova popisu;
+`RUNAR_DECISIONS.md` 2026-12-15 (3)). Islandština se
 píše islandsky a ověřuje nástroji (`CLAUDE.md` „Kontrola IS“), ne překladem.
 
 | část | co obsahuje | odkud se vezme | kdo z ní čerpá |
 |---|---|---|---|
 | **A Identita** | jméno (pragermánsky, staroseversky, islandsky dnes), znak, pořadí, rod, půlměsíc v roce, těžká × lehká runa | `v2/runar-runes.js` | všechno |
-| **B Páteř** | ownerův statický popis doslova + EN a IS | `RUNAR_POPISY_RUN.md` | všechno; z něj se cituje |
+| **B Páteř** | ownerův statický popis v EN a IS | `RUNAR_POPISY_RUN.md` | všechno; z něj se cituje |
 | **C Kořeny** | slovo a jeho cesta (*īsaz* → *íss* → *ís*), runové básně (originál, vysvětlivky, náš překlad), mýtus, co se o runě ví | edice básní, `RUNAR_MYTOLOGIE.md` | 1:1, životní runa, web; do čtení ne |
 | **D Síly** | síly runy, každá s citací z popisu, lidským významem a fyzickými podobami | `sfery-vrstvy.json` → `vrstvy` | sféry, obrazy, Lucerna |
 | **E Sféry** | děj mezi silami, lidská situace, stín, souboj, jméno; **osnova oblouku** (6 kroků, oddíl 4) | `sfery-vrstvy.json` → `sfery` | kruh V4 |

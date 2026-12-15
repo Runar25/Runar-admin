@@ -6,7 +6,8 @@ session. Co o životní runě platí, vlastní karta `docs/eval/2026-11-26-v4-sf
 *Changelog: 2026-12-14 založeno (Rúnar V4) po ownerově *„co schaliveme tak ty vis jak si to vytvoril a kazda session by mela byt schopna
 udelat stejnou praci jako ty. to plati vsude a pro vsechny.“* Týž den přepsáno načisto: pryč je hledání šířky v dalších pramenech
 (owner: *„tyhle dalsi basne atd nam to delaji jen tezsi“*), šířka jde z významu runy (owner k nové sadě stránek: *„spravna cesta“*).
-2026-12-15: první osoba a rámec „krajina“ pryč, význam bez obrazů před obrazy, pevný bod a obrat, heslo jen EN a IS (owner, H156–H158).*
+2026-12-15: první osoba a rámec „krajina“ pryč, význam bez obrazů před obrazy, pevný bod a obrat, heslo jen EN a IS (owner, H156–H158); soubor EN a IS se zakládají
+naráz (owner, DECISIONS 2026-12-15 (3)).*
 
 **Stav kroku:** ✅ stojí na ownerově slově · 🔶 návrh (vyzkoušeno jen na Tiwazu, owner výsledek neviděl nebo nerozhodl).
 
@@ -27,7 +28,8 @@ Owner to upřesnil: že se člověk v textu pozná, není špatně; stejně tak 
    ne řeč: slovník terapie, cvičení a rady se nepřebírají (4J9, 4J3).
 3. Přečíst kartu životní runy a jádro kostry (`kostra-v4.md`, 4J2, 4J3, 4J5, 4J9).
 4. Podívat se do `docs/zasobnik.md`, jestli tam nečeká něco, co se hodí.
-5. Založit heslo `docs/runy/<runa>.md` ve stavbě hesla Isy (oddíl 9), **anglicky**; islandsky se píše znovu, až je obsah schválený.
+5. Založit heslo `docs/runy/<runa>.md` ve stavbě hesla Isy (oddíl 9), **anglicky**, a v témže commitu prázdný
+   `docs/runy/<runa>.is.md` se stejnými nadpisy (vzor `docs/runy/isa.is.md`); islandský text se do něj píše, až owner schválí anglický.
 
 ## 2a. Napřed význam bez obrazů ✅ směr
 Owner 2026-12-15: *„zrani je az to co je soucasti obrazu pokid to budeme chit pouzit ale.ne definice“* · *„ostatni musi vychazet ze zivotnich
@@ -115,7 +117,8 @@ z `CLAUDE.md` §2.
 
 ## 9. Heslo runy: co do něj patří a co ne ✅
 Owner: *„vsechno se zapisuje do encyklopedie a to je nas zdroj pravdy“* · *„nechceme tam mit to co neni platne. prvni navrh musi byt cisty.“*
-0. ✅ **Heslo je jen anglicky a islandsky** (owner 2026-12-15: *„Encyklopedie je striktne v EN a IS“*; `RUNAR_DECISIONS.md` 2026-12-15 (1)). Tiwaz je zatím česky a převede se,
+0. ✅ **Heslo je jen anglicky a islandsky** (owner 2026-12-15: *„Encyklopedie je striktne v EN a IS“*; `RUNAR_DECISIONS.md` 2026-12-15 (1) a (3)):
+   dva soubory založené naráz, `<runa>.md` a `<runa>.is.md`; česky obsah nevzniká. Tiwaz je zatím česky a převede se,
    až owner schválí stavbu.
 1. V hesle je jen platné. 🔶 Stavba podle Isy: identita · význam bez obrazů · co slova znamenají a čím se runa liší od podobných · příliš a chybí ·
    životní situace · obrazy · texty podle vrstvy · schválené definice · vedle jiných run · tempo a hlas · pojistky · zákulisí, rozpory.

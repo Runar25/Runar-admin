@@ -27,7 +27,7 @@ pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivo
 | co text drží | jeden pevný bod, kolem kterého se text pohybuje, ale netočí se kolem něj celou dobu; portrét a „cena“ jsou dobrý základ, který se jen upravuje, další část jde z jiného úhlu (H157) | ✅ směr; obrat navíc 🔶 [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 18.2 |
 | ne učebnice | učebnicový výklad runy, který by napsal každý, nestačí (H156); text smí obsahovat životní situace a má vlastní styl, jiný než runa dne a čtení (H157) | ✅ směr |
 | význam a obraz | v hesle se definice píše bez obrazu a vychází ze životních situací; obraz (šíp, led, setí) přijde až při psaní textu. Každé slovo je ukotvené: co znamená tady, proč a kde se použije (H158) | ✅ směr; stavba hesla 🔶 |
-| jazyk hesla | encyklopedie je jen v EN a IS (H158) | ✅ pokyn |
+| jazyk hesla | encyklopedie je jen v EN a IS (H158); pořadí obou souborů: `CLAUDE.md` §31 | ✅ pokyn |
 | postup | co se schválí, musí umět stejně udělat kterákoli session: [docs/postup-zivotni-runa.md](../../../postup-zivotni-runa.md) (H142) | ✅ pokyn |
 | stav návrhů | dokud owner neschválí návrh, je všechno jen možná — i historie runy v textech (H140) | ✅ pokyn |
 | jazyk | texty v EN i IS, IS psaná islandsky (4J7); owner pracuje v angličtině, proto vzniká první | ✅ jádro |
