@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-15 20:15:00",
+ "session": "5a1dff14-3727-4204-96f4-c058d310e6cc",
+ "lane": "CODE-read",
+ "citace": "pribeh je spatny. dve sestry? proc? 9 roku proc? tohle bylo uz davno receno ze nikdy! jak to ze to nevis? … takze ty to nectes? zakaldni veci ktere nam ukazuji smer kam jit a kam ne a ty to ignorujes?",
+ "co": "Text životní runy Isy měl časový údaj a vymyšlenou rodinnou historii, které owner zakázal nejméně čtyřikrát; třetí text měl výpadek proudu, zakázaný v DECISIONS 2026-12-02 (5).",
+ "kde_bydlelo": "kostra-v4/sfery-a-obrazy.md (H76, konec řádku „čas a svátky“) · docs/eval/2026-10-23-v3-charakter/zadani-v3.md body 17, 18 · docs/postup-obraz.md 5.8",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "Jádro 4J12–4J14 platí pro každý text a postup životní runy ho povinně čte; strojová kontrola textů, hook podle druhu práce a zkouška čerstvým subagentem jsou návrh v docs/audit/2026-12-15-pravidla-pro-texty/README.md, předáno CODE-tune.",
+ "_co": "Zapsáno ručně: hook runar-stiznost.py zprávu přeskočil, protože začínala vloženým textem (rozbor P11)."
+}

@@ -7,7 +7,7 @@ session. Co o životní runě platí, vlastní karta `docs/eval/2026-11-26-v4-sf
 udelat stejnou praci jako ty. to plati vsude a pro vsechny.“* Týž den přepsáno načisto: pryč je hledání šířky v dalších pramenech
 (owner: *„tyhle dalsi basne atd nam to delaji jen tezsi“*), šířka jde z významu runy (owner k nové sadě stránek: *„spravna cesta“*).
 2026-12-15: první osoba a rámec „krajina“ pryč, význam bez obrazů před obrazy, pevný bod a obrat, heslo jen EN a IS (owner, H156–H158); soubor EN a IS se zakládají
-naráz (owner, DECISIONS 2026-12-15 (3)).*
+naráz (owner, DECISIONS 2026-12-15 (3)); celé jádro povinné a slepý čtenář před ownerem (H161).*
 
 **Stav kroku:** ✅ stojí na ownerově slově · 🔶 návrh (vyzkoušeno jen na Tiwazu, owner výsledek neviděl nebo nerozhodl).
 
@@ -26,7 +26,8 @@ Owner to upřesnil: že se člověk v textu pozná, není špatně; stejně tak 
 1. Přečíst celý ownerův popis runy v `RUNAR_POPISY_RUN.md` (u Tiwazu a Ehwazu obě znění) a napsat jeho hlavní osu jednou větou.
 2. Přečíst rozbory runy, které owner přinesl (rejstřík `docs/eval/2026-11-26-v4-sfery/konzultace/README.md`). Bere se z nich myšlenka,
    ne řeč: slovník terapie, cvičení a rady se nepřebírají (4J9, 4J3).
-3. Přečíst kartu životní runy a jádro kostry (`kostra-v4.md`, 4J2, 4J3, 4J5, 4J9).
+3. Přečíst kartu životní runy a **celé** jádro kostry (`kostra-v4.md`, 4J1–4J14). Pro životní runu platí všechno, i co zaznělo
+   u obrazů: žádný časový údaj (4J12), žádná vymyšlená historie lidí (4J13), žádná technika (4J14).
 4. Podívat se do `docs/zasobnik.md`, jestli tam nečeká něco, co se hodí.
 5. Založit heslo `docs/runy/<runa>.md` ve stavbě hesla Isy (oddíl 9), **anglicky**, a v témže commitu prázdný
    `docs/runy/<runa>.is.md` se stejnými nadpisy (vzor `docs/runy/isa.is.md`); islandský text se do něj píše, až owner schválí anglický.
@@ -77,8 +78,8 @@ o zvoleni jak ma mluvit.“*
    než to uvidí owner.
 4. ✅ **Kdo mluví:** Rúnar popisuje ve třetí osobě, nikdy nemluví sám za sebe (owner 2026-12-15: *„Runar nikdy nebude mluvit v prvni osobe me
    ctenari. On popisuje.“*, H156, H157). Plynulé vyprávění zkoušené na Ise do životní runy nejde; čeká v `docs/zasobnik.md`.
-5. 🔶 **Tři způsoby, jak o runě mluvit,** střídají se po částech: portrét (runa sama) · příběh (stalo se to někomu) · chvíle (obyčejný den).
-   Ukázka: `docs/runy/isa.md` oddíl 7.
+5. 🔶 **Tři způsoby, jak o runě mluvit,** střídají se po částech: portrét (runa sama) · příběh · chvíle (obyčejný den).
+   ❌ Příběh s historií konkrétních lidí ne (owner 2026-12-15: *„pribeh je spatny. dve sestry? proc?“*, H161). Jak má druhá část vypadat, je otevřené.
 
 ## 5. Stránka (každý další text)
 0. 🔶 **Učebnicová stránka nestačí** (owner k Ise: *„typicka ISA kterou dela kazdy“*): když by ji napsal kdokoli, kdo zná slovníkový význam, pryč.
@@ -107,6 +108,8 @@ o zvoleni jak ma mluvit.“*
 6. ❓ Jestli otázka runy v životní runě vůbec má být, owner neví (*„Tezko.rict“*, karta ot. 82).
 
 ## 7. Než text uvidí owner
+0. Projít jádro 4J1–4J14 bod po bodu a pustit slepého čtenáře, část B (`docs/slepy-ctenar.md`); žádá to `docs/postup-obraz.md` 3.8 pro každou ukázku.
+   Pochvala od Gemini není doklad, naše zákazy nezná (příběh o sestrách chválil).
 1. Přečíst po sobě každou větu zvlášť: dává smysl sama? Netvrdí něco o čtenáři? Není to pokyn? Neutěšuje?
 2. Položit stránky vedle sebe a vedle portrétu: opakuje se myšlenka nebo motiv (u Tiwazu ruka)? Pryč.
 3. Ownerovi ukázat **hotové texty**, ne tabulku kroků, a říct, co je ověřené a co ne (angličtina korpusem, islandština, slepý čtenář).
@@ -131,10 +134,10 @@ Owner: *„vsechno se zapisuje do encyklopedie a to je nas zdroj pravdy“* · *
 ## 10. Na čem je postup vyzkoušený
 1. **Tiwaz** (runa s mýtem): portrét a devět stránek, znění schválil owner jako definice. Vzor: `docs/runy/tiwaz.md`.
 2. **Isa** (těžká runa bez mýtu): osm otázek dalo sedm textů, každý na jiné odpovědi. Owner: věty dobré jako definice, portrét
-   jako čtení neplyne → oddíl 4a. Učebnicový obraz (led) owner odmítl → oddíl 2a a 4 bod 6; nová stavba hesla a tři nové texty na ownera čekají.
+   jako čtení neplyne → oddíl 4a. Učebnicový obraz (led) owner odmítl → oddíl 2a a 4 bod 6; nová stavba hesla a portrét na ownera čekají, příběh odmítl.
 3. **Tři otázky navíc** (co dělá s vlastní chybou · co se stane, když se o ni ostatní opřou · v čem je její přesnost) vznikly
    u Tiwazu; na Ise se přenesla jedna a stránku z ní owner odmítl. Do společných osmi nepatří.
-4. Slepý čtenář pro tuhle vrstvu neexistuje (`docs/postup-agenti.md` ho dovolí postavit až z ownerových verdiktů).
+4. Slepý čtenář: platí část B (věty o lidech). Vlastní vzory z životní runy zatím nemá (`docs/postup-agenti.md`: staví se z ownerových verdiktů).
 
 ## 11. Vazby mezi runami pro výklady 🔶 (recept vyčtený z toho, jak je staví Gemini)
 Owner 2026-12-14: interakce mezi runami se budou hodit pro spready; *„je dobre vedet jak je gemini vytvoril at mame stejny ci

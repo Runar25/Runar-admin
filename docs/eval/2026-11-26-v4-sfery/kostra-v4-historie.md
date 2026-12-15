@@ -405,6 +405,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      "sila" je to kde to zacina a konci. ostatni runy ji tvaruji“* · *„nechci aby jsi to zapisova jak jsme to rekl,a le aby to bylo tak jak se
      kazdy pochopi.“*
 
+161. **Žádný časový údaj a žádná vymyšlená historie lidí v žádném textu; pravidla se mají dostat k tomu, kdo píše** (2026-12-15 večer, k příběhu
+     o dvou sestrách v životní runě Isy): *„pribeh je spatny. dve sestry? proc? 9 roku proc? tohle bylo uz davno receno ze nikdy!“* ·
+     *„pravidla jako zadny casovy udaleje v v obraze a vykladech“* · *„ja chci aby jsi identifikoval vsechna problemova mista a navrhl napravu“*.
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

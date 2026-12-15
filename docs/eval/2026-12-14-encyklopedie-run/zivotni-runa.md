@@ -814,3 +814,28 @@ Hranice: o lidech obecně, ne o čtenáři (4J2); žádná rada (4J3); v jednom 
 **„Usazená podoba“ vypuštěna:** u těžké runy by z ní byla ctnost nebo útěcha (4J5); varoval i Gemini. Zůstala jen první reakce.
 **Past, kterou Gemini neviděl:** ownerův popis Isy říká, že pod ledem může být voda dál a její pohyb jen není vidět. To je skoro věta o Jeře.
 V hesle je proto Isa „co tam bylo, tam pořád je“, ne „tajně se to děje“.
+
+### 18.7 Dva texty Isy, které z hesla odešly (2026-12-15)
+1. ❌ **Příběh o dvou sestrách** — owner: *„pribeh je spatny. dve sestry? proc? 9 roku proc? tohle bylo uz davno receno ze nikdy!“* (H161; jádro 4J12, 4J13).
+   Gemini ho chválil. Proč se pravidlo k psaní nedostalo: `docs/audit/2026-12-15-pravidla-pro-texty/README.md`.
+
+> Two sisters stopped speaking in the middle of an argument. That was nine years ago.
+>
+> Since then one of them has moved house twice, and the other has gone grey. The argument has not aged a day. It stands at the same
+> sentence, and both of them could still say whose turn it was.
+>
+> People say that time heals. But time needs something that moves. Over a thing that has stopped, it only passes.
+>
+> Isa is not the anger, and it is not the end between them. It is the sentence, still open, where it was left.
+
+2. ❌ **Druhé zmáčknutí vypínače** — vyřadil lab sám: výpadek proudu a technika zatím ne (4J14) a „for years“ (4J12). Owner se k němu nevyjádřil.
+   Myšlenka (druhé, silnější zabrání, o kterém ruka ví, že nepomůže) zůstává v hesle jako první reakce runy.
+
+> The power goes out in the middle of supper. The fridge shudders and falls silent, and only now does anyone notice that it had been
+> humming all along.
+>
+> Someone presses the switch. Nothing. Someone presses it again, a little harder.
+>
+> That second press belongs to Isa as much as the silence does. The hand knows it will not help. Doing nothing is simply harder.
+>
+> Then the hand drops, and for a while nobody speaks. From the next room comes the ticking of a clock that has hung there for years.

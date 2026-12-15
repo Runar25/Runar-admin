@@ -1834,6 +1834,19 @@
      "otázka"
     ]
    }
+  },
+  "H161": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; odpovídá na tři texty Isy. Dřívější výroky k témuž (2026-10-30, 11-02, 11-04, 12-06) dohledány v přepisech: docs/audit/2026-12-15-pravidla-pro-texty/README.md oddíl 1. Výjimka z H76 (slovo času, které nese runu) platí dál",
+   "otazka": "„dve sestry? proc?“ je výtka, ne otázka — hned za ní stojí „receno ze nikdy“",
+   "puvod": {
+    "otisk": "d7f638ec3c05",
+    "kde": [
+     "2026-12-15 20:15 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

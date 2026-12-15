@@ -84,6 +84,9 @@ Stroj hlídá, že tu je každá záložka appky (`atab_*` v `v2/runar-translati
 | 4J9 | žádný terapeutický slovník |
 | 4J10 | nikdy všechno naráz: co člověk neotevřel, zůstává vidět jako možnost |
 | 4J11 | **pointa ano, verdikt o životě ne** (T9, D 2026-12-05 (12)): pointa sváže, co se v obraze stalo viditelným; verdikt rozhodne, co v životě čtenáře je, bude nebo co musí udělat. Zkouška: dá se věta říct, aniž víme cokoli o čtenářově životě? Ano → pointa |
+| 4J12 | **žádný údaj, kdy se něco stalo nebo jak dlouho to trvá** (roky, měsíce, „loni“, „včera“), v žádném textu, nejen v obraze. Smí otevřené *„for a while“* a slovo času, které nese samu runu (Jera). Proč: model z něj udělá tvrzení o čtenářově minulosti a čtenář, u kterého to je jinak, z textu vypadne (H76, H161) |
+| 4J13 | **žádná vymyšlená historie lidí**, hlavně rodinná (sestry, které spolu nemluví; kdo zemřel). Drobný čin v přítomnosti smí (kluk dá sestře sušenku, H109), jinak neurčitě: „někdo“, „dva lidé“ (H161) |
+| 4J14 | **moderní technika zatím ne**, v žádném textu; situace jsou přitom dnešní (H79, H130, D 2026-12-02 (5)) |
 Z v2 zůstává zákaz tvrdit něco o čtenáři (NO COLD READING). Ostatní zákazy a podezřelá slova (S01–S15 v `docs/kostra/KOSTRA.md`) platí, dokud je neprověříme (42); vada se řeší napřed vstupem, ne zákazem (H18, H74).
 Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech textech a popření, které utěšuje těžkou runu (H74, 4J5).
 

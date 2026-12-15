@@ -5,7 +5,7 @@
 texts are not here; they are in the working list `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`, section 18.
 *Changelog: 2026-12-14 created (Rúnar V4). 2026-12-15 rewritten in English, because the owner wants entries strictly in EN and IS; new
 form: meaning without images first, images apart; life situations, word boundaries, tempo and guardrails added. The Icelandic version
-comes once the English content is approved, and is written anew, not translated.*
+comes once the English content is approved, and is written anew, not translated. Later that day the story and the power cut were taken out (rules 4J12–4J14).*
 
 **State:** ✅ approved by the owner · 🔶 proposal, the owner has not seen it · — in store.
 **Origin:** 👤 the owner's description of the rune · 🔧 our reading or older material · 💬 idea from the owner's talk with Gemini · ⚠ not verified.
@@ -56,10 +56,10 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | first reaction | the second, harder push at what has already not moved | 👤 the need to push · 💬 |
 
 ## 5. Life situations 🔧 🔶 (about people in general, never about the reader)
-1. Two people stopped talking in the middle of an argument. Years later each of them could still say the last sentence.
-2. The power goes out, and someone presses the switch a second time, harder.
+1. Two people stopped talking in the middle of an argument. Each of them could still say the last sentence.
+2. A door is stuck, and someone pulls a second time, harder, though it did not give the first time.
 3. A letter has been written and lies on the shelf by the door. It is not sent and not torn up.
-4. A room is kept exactly as it was on the day someone moved out.
+4. A room is kept exactly as it was when someone moved out.
 5. Everything needed has been handed in. The answer lies with someone else, and calling again changes nothing.
 6. A house is half painted. It has been that way so long that visitors take it for the plan.
 
@@ -69,12 +69,11 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | one upright line (the shape of the rune) | M1, M4 | nothing branches off it |
 | ice on moving water | M1, M2 | the textbook image. One sentence at most; a text built on it says what every Isa says |
 | a sentence broken off | M1 | strongest for things between people |
-| a power cut | M2, M3, M4 | a home, an ordinary evening; no light as the hero, that is Kenaz |
-| a stopped fall as a wall of ice · bubbles in a row under ice · cars standing on a mountain road | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
+| a stopped fall as a wall of ice · bubbles in a row under ice | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
 
 ## 7. Texts of the life rune 🔶 (new, 2026-12-15)
 Working English, not checked against a corpus; no Icelandic yet; no blind reader has read them. Third person throughout: Rúnar describes,
-he never speaks of himself. Three parts, each closed in itself, each from another side.
+he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 
 ### 7.1 Portrait — the rune itself
 > Isa is a single line. Nothing branches from it, and nothing leads away.
@@ -87,25 +86,8 @@ he never speaks of himself. Three parts, each closed in itself, each from anothe
 >
 > And when nothing moves, nothing can hide behind the movement. One thing is left standing, in plain sight.
 
-### 7.2 The sentence — a story
-> Two sisters stopped speaking in the middle of an argument. That was nine years ago.
->
-> Since then one of them has moved house twice, and the other has gone grey. The argument has not aged a day. It stands at the same
-> sentence, and both of them could still say whose turn it was.
->
-> People say that time heals. But time needs something that moves. Over a thing that has stopped, it only passes.
->
-> Isa is not the anger, and it is not the end between them. It is the sentence, still open, where it was left.
-
-### 7.3 The second press — an ordinary evening
-> The power goes out in the middle of supper. The fridge shudders and falls silent, and only now does anyone notice that it had been
-> humming all along.
->
-> Someone presses the switch. Nothing. Someone presses it again, a little harder.
->
-> That second press belongs to Isa as much as the silence does. The hand knows it will not help. Doing nothing is simply harder.
->
-> Then the hand drops, and for a while nobody speaks. From the next room comes the ticking of a clock that has hung there for years.
+The second and third parts are open. A story about two people and a scene with a power cut were taken out on 2026-12-15: they broke rules
+4J12–4J14 of the core (no dates or lengths of time, no invented family history, no modern technology).
 
 ## 8. Approved definitions ✅ (the owner, 2026-12-14: good as definitions, not as a reading)
 Source sentences for every layer. They are not read out as the life rune.
@@ -138,7 +120,8 @@ first. For the voice only what the recipe can do (`supabase/functions/_shared/vo
 
 ## 11. Guardrails
 Never: it will thaw · be patient · rest, you need it · use this time · a calm before · the gift of stillness. Never a pure winter landscape
-as the whole text. Nothing about the reader's own standstill.
+as the whole text. Nothing about the reader's own standstill. No dates and no lengths of time, no family history, no modern
+technology (core 4J12–4J14).
 
 ## 12. Backstage
 Three spheres and six forces: `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json` (waiting for the owner, question 37). Rune poem
