@@ -2,6 +2,8 @@
 
 **Tenhle soubor vlastní:** plán a průběh přestavby dokumentace Rúnara na kostru (rozcestník + karty témat). Až bude přestavba hotová,
 platí kostra sama a tenhle lab se uzavře. Lane: **CODE-tune** (owner 2026-12-15: celou přestavbu dělá jedna session).
+**Otázka:** jak přestavět dokumentaci, aby každá session od startu věděla, kdo je Rúnar, co platí a kam co zapsat — a aby chaos znovu nevznikl?
+**Stav labu:** otevřený — noční běh 2026-12-15 23:55.
 
 ## 0. Zadání ownera (2026-12-15) a jak mu rozumíme
 Owner odpověděl na návrh v chatu: *„1. ano 2. ano 3. navrhni nejlepší řešení! udělej kritiku a postav.“* a k bodům návrhu:
