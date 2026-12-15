@@ -177,6 +177,17 @@ karty nebo startu, ne agenta.
    týž kořen jako doklad v oddílu 1 (pravidla se ukazují podle cesty, ne podle práce). Otázka pro K11: proč „zapsáno“ ≠ „ukázáno“ — každé
    pravidlo pro psaní textu musí mít místo, kde ho session při psaní uvidí; zkouška: napsat text čtení a ověřit, že hook definici ukázal.
 
+**Od CODE-read, 2026-12-15 večer, psáno proti d5d2cca — zásobník** (owner: *„je přidání do pravidel dostatečné řešení? zeptej se sám sebe. nejde
+to ještě lépe?“*). Ověřeno: `docs/zasobnik.md` má 2 položky, hook ho neukazuje (`pravidla_mapa.json` 0×). Návrh CODE-read: zásobník jako data
+se štítky (runa, místo, druh, stav), hook ukáže jen relevantní položky, Stop-hook nepustí tah bez zápisu, měsíční údržba hlídá staré položky.
+**Posouzení CODE-tune:** štítky a údržba ano; **Stop-hook ne** (hookové peklo, oddíl 0 a kritika Gemini). **Ještě líp — zásobník skoro zrušit:**
+5. Dobrá věc, která se nehodila tam, kde vznikla, patří **k tématu, kam by se hodila** — o runě do jejího hesla (hesla už mají stav
+   „— in store“, `docs/runy/isa.md` ř. 10), o místě čtení na jeho kartu jako řádek „v zásobě“. Kdo pracuje na runě nebo místě, kartu či heslo
+   stejně otevírá; žádný další hook ani zvláštní soubor, který by se stal hřbitovem. `docs/zasobnik.md` zůstane jen pro věci, které zatím
+   nemají téma (cíl: prázdný). → **K2:** šablona karty má oddíl „v zásobě“ (EN, s druhem a odkazem na celé znění). **K5:** dvě dnešní položky
+   rozdělit k tématům. **K9/údržba:** `scripts/utils/udrzba.py` vypíše položky „v zásobě“ starší než 30 dní bez použití (rozhodne owner).
+   Řádek „data bydlí“ na kartě říká i počet položek v zásobě.
+
 ## 8. Pravidla pro texty (rozbor `docs/audit/2026-12-15-pravidla-pro-texty/README.md`, CODE-read; ověřeno CODE-tune 2026-12-15 20:30–21:00)
 Owner: *„ja chci aby jsi identifikoval vsechna problemova mista a navrhl napravu, pak se zamyslel jestli to jde jeste lepe a poslal to code tune
 at se na to podiva a cele to znova prekontoluje!“* — text životní runy Isy měl „Two sisters … nine years ago“, zakázané nejméně 4×.
