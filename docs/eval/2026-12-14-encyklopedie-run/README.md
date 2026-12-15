@@ -416,7 +416,9 @@ runy by A nahradila: je hlubší, ověřená a nepíše ji model.
 3. **Za kolik (rozhodne owner):** texty jsou napsané předem, žádné volání modelu, takže jeden uživatel nestojí nic navíc. Návrh: vlastní životní
    runa celá zdarma (jako dnes); u ostatních run kroky 1–2 zdarma, celá cesta od Standardu.
 
-## 14. Statický popis run: návrh Gemini × můj návrh (CODE-read, 2026-12-15) — čeká na ownera
+## 14. Statický popis run: návrh Gemini × můj návrh (CODE-read, 2026-12-15) — rozhodnuto, D 2026-12-15 (4)
+**Owner 2026-12-15:** *„9. ano musi zapadat do kostry a encyklopedie!! code tune o tom musi vedet. 10. jen původ. vsechno co je cesky a je to povazovano
+za zdroj bude EN a IS, ceska verze bude jen puvod.“* → Collection text je oddíl hesla runy (ne nový soubor); `RUNAR_POPISY_RUN.md` je jen původ.
 **Zadání ownera:** *„gemini a jeho navrh na vylepseni popisu. musi byt v EN a IS., napred delame en az bude bude hotovy tak udelame IS! … precti si co
 navrhuje. udelej ty sam svuj navrh a porovnej je. zapracujeme to co bude nejsilnejsi.“* Rozhovor: https://share.gemini.google/vx29m74rd7oS (owner se
 ptal: dává popis smysl, jaký je to popis, je dobrý materiál pro kostru V4 a encyklopedii, co udělat lépe; pak *„udelej svuj navrh v EN … tak, ze z toho

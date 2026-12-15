@@ -20,5 +20,7 @@ Znaky silného čtení, které owner opakovaně potvrdil (celkový záměr vlast
    jít oběma směry — nerozpustí ho vysvětlením ani útěchou. Co je v sázce, se říká přesně (význam runy), ne „something“.
 7. **Dynamika:** na konci je situace jiná než na začátku; každá věta ji posune o krok a rychlost runy je slyšet (náraz = krátká věta).
    Body 6 a 7 owner 2026-12-15: *„ano. to je napeti a dynamika. ja to zmiju porad“* (dřív 2026-12-01 ke Kenazu a H142); ukázka: lab výkladů oddíl 26.
+8. **Cena:** každý střet něco stojí nebo něco vytlačí; čtení, ve kterém nic nestojí, nemá váhu (owner 2026-12-15 *„8. ano“* na otázku, jestli je cena znak
+   silného čtení; znak navrhl Gemini). Kontrast nepočítáme zvlášť — je součást napětí (bod 6).
 Vrstvy kvality: obraz → runa → otázka (význam dokončí člověk).
 Doklady (citace, dvojice, hranice): docs/archive/pamet-doklady/co-dela-cteni-silnym.md

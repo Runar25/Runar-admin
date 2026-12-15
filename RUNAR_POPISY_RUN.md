@@ -4,6 +4,10 @@
 # = `v2/runar-runes.js` · mytologie = `RUNAR_MYTOLOGIE.md` · kánon hlasu = `RUNAR_DESIGN.md` · obrazy do promptu
 # = `RUNE_IMAGES` v `v2/runar-character.js` · rozhodnutí = `RUNAR_DECISIONS.md`.
 
+**Stav (owner 2026-12-15, D 2026-12-15 (4)): JEN PŮVOD.** Zdrojem pravdy o runě je heslo v encyklopedii (`docs/runy/<runa>.md`, EN a IS);
+text pod runou v Kolekci bude oddíl hesla „Collection text“. Sem se nepíše a nic nového se odsud nebere — soubor jen dosvědčuje, odkud texty
+pocházejí. Dokud runa heslo nemá, appka dál ukazuje dnešní `UI_TEXT.coll_rune`.
+
 **Pojmy (KUKY 2026-09-23):** tomuhle se říká **statický popis run** — dlouhý text o tom, co runa
 nese. **Statické čtení** je něco jiného: krátký text **s hlasem** v záložce Kolekce
 (`runar_static_audio`). Když owner řekne „statický popis", myslí tenhle doc.

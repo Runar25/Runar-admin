@@ -14862,3 +14862,18 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   ve složkách obsahu (dnes `docs/runy/`) má každý `<x>.md` dvojici `<x>.is.md` se stejným počtem nadpisů a v žádném není čeština;
   3 útoky v `scripts/protipriklady.py`, výjimka Tiwaz s důvodem. Neumí: česky psaný obsah uvnitř labu. Další složky přidá noční přestavba (K5a).
 - Affected doc(s): `CLAUDE.md`, `docs/eval/2026-12-15-kostra-runara/README.md` — týž den.
+
+## 2026-12-15 (4) — Text runy v Kolekci bude oddíl hesla „Collection text“; statický popis run je jen původ; cena je znak silného čtení
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí), odpovědi na tři otázky CODE-read: k ceně *„8. ano“*; ke „Collection text“ jako oddílu hesla místo
+  nového souboru profilů run *„9. ano musi zapadat do kostry a encyklopedie!! code tune o tom musi vedet.“*; k `RUNAR_POPISY_RUN.md` *„10. jen původ.
+  vsechno co je cesky a je to povazovano za zdroj bude EN a IS, ceska verze bude jen puvod. najdi dalsi a predej code tune“*.
+- **Proč:** Gemini navrhl nový soubor profilů run (pole jádro, situace, stín, hranice, otázky, text pro encyklopedii); heslo runy ta pole už má
+  (vzor `docs/runy/isa.md`), třetí místo pro tytéž údaje by byl další chaos. Rozbor: `docs/eval/2026-12-14-encyklopedie-run/README.md` oddíl 14.
+- **Co:** (1) text pod runou v Kolekci se bude psát jako oddíl hesla runy „Collection text“ (EN, IS po schválení EN), ze schválených definic hesla;
+  (2) `RUNAR_POPISY_RUN.md` dosvědčuje jen původ, nepíše se do něj a nic nového se z něj nebere; doplňuje (3): česká verze zdroje není
+  „zdroj k převodu“, ale původ; (3) cena (každý střet něco stojí) je znak silného čtení vedle napětí a dynamiky. V appce se zatím nic nemění.
+- **Nosič:** paměť `co-dela-cteni-silnym` bod 8 (spoušť při psaní čtení) · hlavička `RUNAR_POPISY_RUN.md` „Stav: jen původ“ · noční přestavba
+  kostry, krok K5/K5a (`docs/eval/2026-12-15-kostra-runara/README.md`; CODE-tune dostal zprávu).
+- Affected doc(s): `memory/co-dela-cteni-silnym.md`, `RUNAR_POPISY_RUN.md`, `docs/eval/2026-12-14-encyklopedie-run/README.md` — týž den.
+
