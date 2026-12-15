@@ -1068,7 +1068,7 @@ ne jako rozhodnutí (karta výkladů, řádek *staged testing*).
 |---|---|---|
 | data jedné runy v pěti souborech → sloučit do jedné karty | ✅ (statický popis, moderní významy, napětí, cesty v1, v2) | už rozhodnuto jinak: jedno místo je **heslo runy** (D 2026-12-15 (4)), ne nový JSON |
 | cesty v1 do archivu | ✅ v2 ji nahrazuje | přestavba (archiv) |
-| moderní významy: zbytky z kopírování | ✅ 4 výskyty `[image]` / `utm_` / „Runecasting“; jména Perthro, Othala jsou doslovná citace GPT (značeno) | přestavba (EN, jen stín jako zdroj) |
+| moderní významy: zbytky z kopírování | ✅ 4 výskyty `[image]` / `utm_` / „Runecasting“; jména Perthro, Othala jsou doslovná citace GPT (značeno) | přestavba (EN, jen stín jako zdroj) | <!-- check-docs:ok 2026-12-15 cituje soubor moderních významů (jména podle GPT) -->
 | napětí run: 7 obrazů neprošlo, 2 nevěrohodné | ✅ (soubor oddíl 4); „4 s posunutým významem“ jsem neověřil | encyklopedie (obrazy runy) |
 | soudci = běhy téhož modelu proti týmž mechanismům | ✅ soubor to sám píše jako hranici | postup agentů (soudce jiného druhu) |
 | obrazy míchají fyzický děj a scénu ve 2. osobě → štítek | sedí | encyklopedie (obrazy, pole druh) |
