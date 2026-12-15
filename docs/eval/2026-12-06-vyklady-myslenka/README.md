@@ -967,3 +967,45 @@ napětí · dynamika · cena · kontrast · otevřená hrana · slovesa místo v
 střet něco stojí) a **kontrast**; kontrast je podle mě část napětí (dvě síly proti sobě), cena je samostatná. Čeká na ownera.
 **Zkrácení podle Gemini** (pointa je ostřejší bez *„that nobody could have known before“*):
 > A beginning needs room more than strength. This one has just been given its room: no shape yet, no name. Then the blow comes from outside, uninvited and too early. Now one thing is at stake: was it small because it was weak, or only because it was new?
+
+## 28. Podle čeho se teď staví výklady — soupis (2026-12-15)
+**Owner:** *„potrebuju aby jsi nasel vsechno podle ceho se ted maji stacet spready?“* Soupis ze všech míst, kde to bydlí; platné řádky patří
+do karty výkladů (EN a IS podle D 2026-12-15 (5) — převod karet dělá noční přestavba kostry, soupis jí předán).
+
+**A. Platí**
+| # | pravidlo | odkud |
+|---|---|---|
+| 1 | napřed ověřit samo čtení výkladu, pak vstupy a kdo je kde zadá | H133 |
+| 2 | **jeden střed:** síla středové runy; čtení jí začíná a končí, ostatní runy ji tvarují (podrží, zatíží, zastaví, ohnou, dají směr), nepřinášejí vlastní téma ani obraz | H160 |
+| 3 | jak spolu runy reagují, je to, co výklad přináší navíc; vazby runa na runu se pojmenovávají a doplňují, aby se výklad skládal; bydlí v hesle runy | H148, H155, H159 |
+| 4 | význam runy přesně z encyklopedie — pro toho, kdo píše, aby si nevymýšlel; čtenáři se nedefinuje; heslo je předloha popisu runy, ne obsah výkladu | H148, H160 |
+| 5 | čtení je příběh (něco se stane), ne věty s významem run | owner k oddílům 21 a 25 (H144) |
+| 6 | znaky silného čtení: napětí, dynamika, cena; přesné slovo, ne „something“ | paměť `co-dela-cteni-silnym` 6–8, D 2026-12-15 (4) |
+| 7 | jádro 4J1–4J14: zrcadlo ne orákulum · žádné tvrzení o člověku · žádný pokyn · těžká runa bez útěchy · hlas · IS islandsky · žádný terapeutický slovník · pointa ano, verdikt ne · žádné časové údaje · žádná vymyšlená historie lidí · moderní technika ne | `kostra-v4.md` Jádro |
+| 8 | Rúnar nemluví sám za sebe, popisuje | D 2026-12-15 (1) |
+| 9 | otázka (situace, jeviště) může přijít před čtením; vyřčená × nevyřčená otázka | H155, H159 |
+| 10 | po čtení podle tarifu ✦, nebo Zrcadlo a Lucerny; pět jevišť | H126, H118 |
+| 11 | Zrcadlo výkladu zkusit generované i psané dopředu ke středové runě | H134 |
+| 12 | ✦ ve výkladech v produkci: pod každým výkladem, pointa celku bez obrazu | definice v `RUNAR_SPREADY.md` |
+| 13 | jména druhů výkladu a míst EN a IS od začátku; všechno, z čeho se čerpá text, EN a IS | H135, D 2026-12-15 (3), (5) |
+| 14 | vztah run je charakter setkání, nikdy morální známka cesty; do zadání modelu ani „najdi vztah“, ani „smíš nechat být“ | `RUNAR_SPREADY.md` „Vztahy mezi taženými runami“ (2026-08-24) |
+| 15 | každou větu přečte slepý čtenář dřív, než ji uvidí owner | H132, `docs/slepy-ctenar.md` |
+| 16 | ze zkoušek: Most bez toho, čí jsou strany, mate; „za / před“ se čte jako tvrzení o životě a předpověď; slovo ze zadání se vrací doslova | oddíl 22 |
+
+**B. Otevřené**
+| # | otázka | kde |
+|---|---|---|
+| 17 | odkud brát význam run, dokud heslo mají jen Isa a Tiwaz | karta 86 |
+| 18 | Most odložit, dokud není vstup „kdo jsou dvě strany“? | karta 64 |
+| 19 | jak výklady berou z encyklopedie (jak přesně, není jasné) | H148 |
+| 20 | co u výkladu dělá Lucerna 1, když otázka přijde před čtením | karta, jádro a tok |
+| 21 | co je středem: Gemini A–D + otázka runy (E); owner *„vsechny postupy se mi libi“*, vybráno nic | oddíl 23, H155 |
+| 22 | pocity konce výkladů (Norny „vidím vývoj“, Kříž „rozumím situaci“, Podkova „vidím, kam to jde“, Yggdrasil „vidím celý obraz“) — záměr z 2026-08-23, nikdy neměřený; platí pro V4? | `RUNAR_SPREADY.md` |
+
+**C. Rozpory (zapsané místo platí v rozporu s novějším)**
+| # | kde | co | novější |
+|---|---|---|---|
+| 23 | `RUNAR_SPREADY.md` Kříž „Jak se čte“ | „výklad říká, co runy na svých místech znamenají“ — tak běží v2 v appce (v5.48) | H144, H160: pro V4 neplatí |
+| 24 | `RUNAR_SPREADY.md` „Vztahy…“ | „žádná statická mapa vztahů 25×25“ | H155: vazby runa na runu se pojmenovávají a doplňují (z hotové práce, ne dopředu všech 625) |
+| 25 | jádro 4J4 | „čtení stojí na hmotném obrazu runy“ | výklady: Kompas v obrazech owner odmítl (7. 12.), střed bez vlastního obrazu ostatních run (H160); zda má střed obraz, neřečeno |
+| 26 | karta výkladů | česky | D 2026-12-15 (5): karty EN a IS |
