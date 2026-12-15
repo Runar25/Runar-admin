@@ -1074,3 +1074,40 @@ ne jako rozhodnutí (karta výkladů, řádek *staged testing*).
 | obrazy míchají fyzický děj a scénu ve 2. osobě → štítek | sedí | encyklopedie (obrazy, pole druh) |
 | Jera, cesta 3 „not digging up the seed“ = semeno (plete s Ingwaz, Berkanou) | ✅ | heslo Jery |
 | „Čím je to jen tahle runa“ dát modelu jako zákaz slov sousedů | ✘ — co v zadání stojí, model vysloví (`RUNAR_DESIGN.md` „Slova“ body 3 a 13); hranice patří autorovi a slepému čtenáři, ne do zadání | — |
+
+## 31. Zkouška tří run — výsledek a porovnání s předpověďmi (2026-12-15) — čeká na ownera
+**Owner:** *„7. ano, udělej zkoušku tří run“*. Plán a předpovědi: oddíl 30. Texty psal CODE-read ručně; významy: Isa a Tiwaz z hesel, Jera,
+Berkana, Hagalaz, Algiz ze statického popisu run jako dočasný vstup labu (hypotéza 14 z oddílu 29, do appky nejde). Slepý čtenář: pokyn
+`docs/slepy-ctenar.md` celý a beze změny, vzory části B (text výkladu nemá stavbu čtyř vět single, proto ne část A).
+
+**Trojice:**
+- **T1** (těžký střed): Isa nese · Jera drží · Tiwaz narazí. První verze měla pořadí nese → narazí → drží.
+- **T2**: Berkana nese · Hagalaz narazí · Algiz drží (pořadí nese → narazí → drží).
+- **T3**: tytéž runy jako T2, pořadí nese → drží → narazí.
+
+> **T3** — A beginning needs room more than strength. This one has its room, and an edge around it that stays open: alert, letting the world in, knowing what does not belong. Then the blow comes from outside, uninvited and too early, and an open edge is not a wall. Now one thing is at stake: was it small because it was weak, or only because it was new?
+
+> **T1, třetí verze** — Something has stopped and stays exactly as it was. Nothing is lost and nothing is settled, and there is nothing to push against. Time keeps it now. Not time that heals: time that adds up, season after season, and cannot be hurried or undone. Then a choice cuts across it: one direction, taken on purpose. A choice can't move what has stopped. It moves only the one who makes it, and everything else is left behind. Once the choice is made, what is the stillness still keeping?
+
+**Slepý čtenář:**
+| text | k přepsání | jako celek |
+|---|---|---|
+| T1 verze 1 (nese → narazí → drží) | 5 z 10 vět: *„pushing finds nothing to take hold of“* (E4), *„Against what has stopped“* (E4), dvojí „it“, *„time that counts“* (E2 — „záleží“, ne „počítá se“) | prostřední část „vedle sebe“ |
+| T1 verze 2 (nese → drží → narazí) | 1 z 8: *„that is what it costs“* — není jasné, co je ta cena (E2) | „většinou jeden děj“ |
+| T1 verze 3 | 2 z 8: *„everything else is left behind“* jako obecná věta o volbě je nepravda a člověku, který pečuje nebo truchlí, zní jako výčitka (E8, E6); *„adds up“* („dává smysl“) teď E2, ve verzi 2 jen poznámka | „jeden děj“, slabé místo věta o ceně |
+| T2 (nese → narazí → drží) | 1 ze 7: *„What holds it“* — „it“ jde i na úder (E2) | „po úderu jen popis okraje, úder nemá následek — vedle sebe“ |
+| T3 (nese → drží → narazí) | **0 ze 4** | **„jeden děj, nejsoudržnější ze tří“** |
+
+**Předpovědi z oddílu 30 proti výsledku:**
+| | předpověď | výsledek |
+|---|---|---|
+| vím | na dvou runách drží příběh bez obrazu | ✔ T3 drží i na třech |
+| očekávám | třetí runa bez daného pořadí udělá dvě reakce vedle sebe | ✔ zčásti a přesněji: **rozhoduje pořadí** — když runa, která drží, přijde **po** úderu, je to vedle sebe (T2, T1 v1); když přijde **před** úderem, úder je vyvrcholení a otázka jeho následek (T3, T1 v2) |
+| očekávám | u těžké runy poslední věta sklouzne k útěše | ✘ útěcha nepřišla; slabé místo je **věta o ceně** (Tiwaz): dvakrát po sobě chybná, jednou nejasná, jednou nepravdivá |
+| tuším | trojice bez obrazu zní abstraktněji | ✔ u T1 v1: abstraktní slova (*count*, *take hold*) daly pět chyb jazyka; T3 abstraktní není |
+| nevím | jestli tak napíše model | beze změny — nezkoušeno |
+
+**Nález:** v trojici nese střed, runa, která drží, přichází **před** úderem a úder je poslední děj; otázka pak stojí na jeho následku.
+Cena se nedá říct obecnou větou o volbě („everything else is left behind“ je nepravda); musí být cenou **tohoto** děje.
+**Hranice:** tři trojice, jeden autor, jeden druh čtenáře (téhož modelu); tentýž čtenář dal *„adds up“* jednou poznámku a jednou chybu —
+mezi běhy kolísá (§25 B), proto se dál opravuje jen to, co je jasné. T1 je otevřená: věta o ceně čeká na ownera, ne na další kolo čtenáře.
