@@ -884,3 +884,35 @@ z `KRIZ_VYZNAM` je právě kostra „místo = runa = věta významu“, kterou o
 **Lepší řešení (spojení):** heslo každé runy nese čin (sloveso a rychlost), dar, druhou stranu a otázku; výklad = středobod (otázka runy,
 nebo situace vyřčené otázky) + runy, které na něj působí podle bodu 1; schválené dvojice se ukládají do hesla.
 **Hranice:** dvě ruční ukázky, jeden autor; pravidlo bodu 1 je ověřené jen na Ehwazu; model podle něj nepsal.
+
+## 24. Vazby run na pěti runách a třech dvojicích (2026-12-15) — čeká na ownera
+**Zadání ownera:** *„13. ano“* (vypsat z jeho popisů run čin, dar, druhou stranu a otázku pro pět run a ukázat vazbu na třech dvojicích).
+**„Ownerův popis“** = text, který owner napsal ke každé runě (`RUNAR_POPISY_RUN.md`; začíná např. *„Isa je ticho.“*); v appce jsou to odstavce
+pod runou v Kolekci i s otázkou na konci (`UI_TEXT.coll_rune`). Isa má navíc heslo v encyklopedii (`docs/runy/isa.md`), odtud otázka ✅.
+**Oprava oddílu 23 bod 10:** owner „vazbu na střed“ jménem nezamítl. Zamítl texty, kde každá věta popisuje význam runy (H144, oddíl 21);
+že je příčinou tahle kostra, je můj závěr (oddíl 22).
+
+| runa | čin (co dělá) | dar | druhá strana | otázka runy |
+|---|---|---|---|---|
+| Ehwaz | pohyb, ve kterém jeden krok odpovídá druhému | cesta se stane lehčí; nemusí se všechno dělat sám | když jeden táhne jinam, pohyb se rozpadá | *Kde se právě snažíš tlačit na pohyb — místo abys nejdřív našel společný rytmus?* |
+| Isa | zastaví; co se hýbalo, zůstane, jak bylo | zůstane jedna věc, jedna linie | potřeba rozbít led, zatlačit; nechat být i to, co změnu potřebuje | *What in your life stands still — and what might you see if, this time, you let it be?* (heslo ✅) |
+| Hagalaz | přijde zvenčí, nezavolaná, a během okamžiků změní, co vypadalo pevně | ukáže, co mělo skutečně pevné kořeny | síla, kterou nejde řídit; plán se rozpadne | *Co v mém životě právě padá — a co po tom zůstane, když bouře přejde?* |
+| Berkana | nechá růst; dá prostor | co je malé, nemusí být slabé | nedá se vynutit; příliš zásahů škodí jako žádná péče | *Co se v tobě nebo kolem tebe právě rodí — a jaký prostor tomu můžeš dát?* |
+| Nauthiz | tlak nedostatku, který odděluje potřebu od touhy | zaostří, co je opravdu důležité | tlačit proti nemožnému — tlak se obrátí dovnitř | *Co ti teď chybí tak silně, že už nemůžeš předstírat, že to nepotřebuješ?* |
+
+**Tři dvojice** (první runa nese, druhá na ni působí svým činem; ruční texty):
+> **Berkana + Hagalaz:** Berkana lets something grow before anyone knows what it will become. Hagalaz comes down on it uninvited. What is young does not get the time it was counting on, and in a few moments it shows whether small also meant weak, or only new.
+
+> **Nauthiz + Berkana:** Nauthiz presses until it is clear what is truly needed. Berkana gives the need somewhere to begin — small, and not yet enough. The lack is still there; it has only stopped being the only thing in view.
+
+> **Isa + Ehwaz:** Isa has stopped, and stays as it was. Ehwaz comes up against it as a step waiting to be answered. Nothing answers. The movement does not break; it has nowhere to land, and the one thing left in view is the step still held out.
+
+Isa + Ehwaz je opak dvojice Ehwaz + Isa z oddílu 23: když nese Ehwaz, ukáže se, kolik pohybu nesla druhá strana; když nese Isa, zůstane
+v ní jediná věc — krok, na který nikdo neodpověděl. Kdo nese, mění, co se ukáže.
+
+**Tři věci od Gemini** ([konzultace](konzultace/2026-12-15-gemini-k-oddilu-23.md)): (1) jeviště bez vlastní otázky — kostra dnes dává jeviště
+až do Lucerny 1 (H126); owner 2026-12-15 otevírá u výkladů vyřčenou otázku (situace, jeviště, H155) — jak se to srovná, je otevřené;
+(2) pět run nesmí být čtyři nárazy za sebou — správně, jen jedna runa přinese hlavní střet, ostatní rámují; to je další krok po dvojicích;
+(3) otázku runy výklad zostří, ale neodpoví — beru.
+**Hranice:** tři ruční dvojice, jeden autor; heslo má zatím jen Isa (a Tiwaz); Nauthiz je těžká runa — věta „it has only stopped being the
+only thing in view“ je na hraně útěchy (4J5), ať ji owner posoudí.

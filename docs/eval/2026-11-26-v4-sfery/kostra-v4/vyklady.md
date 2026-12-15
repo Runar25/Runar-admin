@@ -9,7 +9,7 @@
 |---|---|---|
 | kdy | V4 pro výklady, až bude hotové single (H6, H26) | ✅ odloženo |
 | pořadí | i pak napřed ověřit samo čtení výkladu, teprve potom vstupy a kdo je kde zadá (H133) | ✅ |
-| jádro a tok | platí jádro a tok single: před čtením jen emoce, jeviště až v Lucerně 1, po čtení podle tarifu ✦, nebo Zrcadlo a Lucerny (H126); pět jevišť (H118) | ✅ |
+| jádro a tok | platí jádro a tok single: před čtením jen emoce, jeviště až v Lucerně 1, po čtení podle tarifu ✦, nebo Zrcadlo a Lucerny (H126); pět jevišť (H118); ⚠ u výkladů owner 2026-12-15 otevírá i vyřčenou otázku (situace, jeviště) před čtením (H155) — jak se to srovná s Lucernou 1, otevřené | ✅ |
 | Zrcadlo výkladu | zkusí se generované i psané dopředu ke středové runě (H134) | ✅ směr |
 | jména | jména druhů výkladu a míst anglicky a islandsky od začátku (H135) | ✅ |
 | runy spolu | to, jak spolu runy ve výkladu reagují, je to, co do výkladu vnáší něco navíc (H148) | ✅ směr |
@@ -24,7 +24,8 @@ Běží v2: místa, závěry a ✦ pod každým výkladem. Vlastní `RUNAR_SPREA
 | # | otevřené | odkud |
 |---|---|---|
 | — | **Kompas stojí** (owner 2026-12-14 *„nechto uz byt“*). Ukázky v labu (oddíly 17–21) i Kompas v appce (v5.48) stojí na kostře „místo = runa = věta jejího významu“ (D 2026-12-07 (3)), proto zní jako výklad každé runy zvlášť (H144) a příběh nevzniká. Co ze zkoušek platí dál a co ne: lab oddíl 22 | [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) oddíl 22 |
-| 80 | Vazba = co soused udělá s darem runy: podrží ho, nebo ji strčí k její druhé straně; středobod = otázka runy (nevyřčená) nebo situace (vyřčená) — vypsat to z popisů pro pět run a ukázat na třech dvojicích? | lab výkladů oddíl 23 |
+| 80 | ✔ owner 2026-12-15 *„13. ano“* → pět run a tři dvojice: lab výkladů oddíl 24 | lab výkladů oddíl 24 |
+| 81 | Sedí vazby na třech dvojicích (oddíl 24)? Pak další krok: pět run v jednom textu, kde hlavní střet přinese jen jedna runa | lab výkladů oddíl 24 |
 | — | jak budou výklady brát z encyklopedie run a jak v nich runy na sebe reagují — není jasné (H148); heslo zatím jen [Tiwaz](../../../runy/tiwaz.md) | owner 2026-12-14 |
 | — | zkoušky 2–4 (Zrcadlo výkladu; 249 skutečných otázek; Rozcestí s jevištěm) čekají, až bude jasné, jak výklad vypadá | lab výkladů oddíl 0 C |
 | 64 | Most odložit, dokud čtení nemá vstup „kdo jsou dvě strany“ (H133), a dál zkoušet jen Kompas a Rozcestí? | lab výkladů oddíl 18 |
