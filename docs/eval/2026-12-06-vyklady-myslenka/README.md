@@ -1009,3 +1009,26 @@ do karty výkladů (EN a IS podle D 2026-12-15 (5) — převod karet dělá noč
 | 24 | `RUNAR_SPREADY.md` „Vztahy…“ | „žádná statická mapa vztahů 25×25“ | H155: vazby runa na runu se pojmenovávají a doplňují (z hotové práce, ne dopředu všech 625) |
 | 25 | jádro 4J4 | „čtení stojí na hmotném obrazu runy“ | výklady: Kompas v obrazech owner odmítl (7. 12.), střed bez vlastního obrazu ostatních run (H160); zda má střed obraz, neřečeno |
 | 26 | karta výkladů | česky | D 2026-12-15 (5): karty EN a IS |
+
+## 29. Odpovědi na otevřené body oddílu 28 — můj návrh, Gemini ve dvou kolech, co zbývá (2026-12-15) — čeká na ownera
+**Owner:** k Gemini *„potrebuju najit odpovedi pro runara!“*, pak *„podrob to kritice. na co nemas odpoved tak rekni nevim. jde to udelat jeste lepe?“*;
+mně *„projdi to navrhni svoje reseni, jde to jeste lepe? co ti zbiva jako nevyresene? … system musi byt zase prehledny. hlavne pro V4!!!“*.
+Rozhovor: https://share.gemini.google/MetAVp0x9GIz (kolo 1 odpovědi, kolo 2 sebekritika).
+
+| # | otázka | Gemini kolo 1 | Gemini kolo 2 (sebekritika) | můj návrh |
+|---|---|---|---|---|
+| 24 | střed: obraz, nebo význam? | význam, nanejvýš jedno přirovnání v první větě | žádné polovičaté „trocha obrazu“ — čistá souhra sil | **význam bez obrazu**, jako dvojice z oddílu 26 (owner *„mnohem lepší“*); přesné slovo (*a beginning*) je kotva místo obrazu. Pro výklady je to **výjimka z jádra 4J4** — rozhoduje owner |
+| 18 | co je středem | podle situace: bez otázky otázka runy, s otázkou situace | **vždy síla středové runy; vyřčená otázka jen určí prostředí** | **beru kolo 2** — sedí na H160 (síla středové runy čtení začíná a končí). Můj oddíl 23 bod 4 („s otázkou je středem situace“) tím padá |
+| 14 | odkud významy run | statický popis run | „nevím, jestli extrakt stačí“ | statický popis je od D 2026-12-15 (4) jen původ — Gemini to nevěděl. Návrh: **jen pro zkoušky v labu** smí být statický popis dočasný vstup (označený, do appky nikdy); co se osvědčí, jde do hesla runy EN. Jinak čekat na hesla. Rozhoduje owner |
+| 16 | co z hesla do zadání | extrakt: čin · dar · druhá strana · otázka (jen střed) | „nevím, jestli stačí pro abstraktní runy“ | souhlas s extraktem; **nevím**, jestli stačí — ukáže zkouška |
+| 17 | Lucerna 1 po otázce před čtením | neptá se znovu, nabídne měřítko dvou stran | **nevím**, hrozí opakování | **nevím**; ukáže až celý řetězec výklad → Zrcadlo → Lucerna |
+| 15 | Most | odložit do vstupů | odložit | odložit (karta 64) |
+| 19 | srpnové pocity konce | vyřadit (4J2) | vyřadit | pocity se do zadání nikdy nepsaly (byl to záměr, ne text), takže 4J2 neporušují; pro V4 je ale konec daný 4J11 (pointa, ne verdikt) — **tabulku vést jako historii** |
+| — | jde to lépe | — | **začít třemi runami** (nosič + co ho drží + co do něj narazí), pak pět | **beru**: nejlevnější zkouška, jestli příběh bez obrazu drží; dvě trojice, jedna s těžkou runou; slepý čtenář s napětím, dynamikou a cenou |
+
+**Co zbývá nevyřešené (nevím):**
+1. Jestli příběh bez obrazu unese pět run — na dvou runách drží (oddíl 26), na třech ani pěti nikdo nezkoušel.
+2. Jestli extrakt z hesla (čin, dar, druhá strana) stačí u run jako Perth, Ansuz, Dagaz.
+3. Co dělá Lucerna 1, když otázka přišla před čtením.
+4. Jestli tak umí psát model v appce, ne jen já ručně.
+5. Odkud brát význam run pro zkoušky, dokud heslo mají jen Isa a Tiwaz (rozhodnutí ownera).
