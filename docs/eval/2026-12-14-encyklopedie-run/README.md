@@ -433,7 +433,7 @@ muze cerpat kostra v4 a encyklopedie“*).
 | překlepy: Thurisaz *„neříká odej“*, Fehu *„Může to být peníze“* | ✅ ř. 91 a 39 |
 | u Blank první osoba (*„Proto bych ji nečetl…“*) | ✅ ř. 898 — proti D 2026-12-15 (1) (Rúnar nemluví sám za sebe) |
 | Tiwaz a Ehwaz mají dvě znění | ✅ záměr ownera 2026-09-23 (*„obě“*), ne chyba |
-| Perth / Othila proti běžnějšímu Perthro / Othala | jména v kódu jsou Perth a Othila — v našich datech se nebijí; jiné jméno by byla změna, ne oprava |
+| Perth / Othila proti běžnějšímu Perthro / Othala | jména v kódu jsou Perth a Othila — v našich datech se nebijí; jiné jméno by byla změna, ne oprava | <!-- check-docs:ok cituje Gemini, jméno v kódu je Perth -->
 | Blank je moderní (Ralph Blum, 80. léta) | ⚠ neověřeno pramenem (§23); patří do zákulisí hesla, ne do textu pro člověka |
 
 **Návrh Gemini:** nový samostatný soubor profilů run (EN); ke každé runě „V4 Engine Data“ (anchor image, core axis, everyday mirrors, shadow,
