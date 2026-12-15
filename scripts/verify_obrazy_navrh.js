@@ -40,11 +40,13 @@ const MAX = 16;
 const OSOBA = /\b(he|she|his|her|him|they|them|their|someone|somebody|stranger|neighbours?|woman|man|boy|girl|child|children|kids?|friend|people|person|everyone|smith|farmer|mother|father)\b/i;
 const SEEKER = ['v ději', 'pozorovatel', 'jen čtenář'];
 const DOMENY = ['Land', 'Craft', 'Hearth', 'Wayfaring', 'Body'];
-const MODERNI = /\b(phone|phones|screen|laptop|computer|email|message|car|cars|bus|train|engine|motor|office|plastic|power cut|switch(es|ed)? on|light switch|bulb|socket|traffic|elevator|lift|napkin)\b/i;
+// 2026-12-15 (CODE-tune, rozbor docs/audit/2026-12-15-pravidla-pro-texty P7): pouštělo „the power goes out“, „the switch“, „the fridge“ (0 ze 3).
+const MODERNI = /\b(phone|phones|screen|laptop|computer|email|message|car|cars|bus|train|engine|motor|office|plastic|power cut|power (goes|went|is) (out|off)|switch(es|ed)? (on|off)|(the|a) switch|light switch|bulb|socket|traffic|elevator|lift|napkin|fridge|freezer|refrigerator|microwave|tv|television|wi-?fi|internet|app)\b/i;
 const IMPERIAL = /\b(miles?|feet|foot|yards?|inch(es)?|pounds?|fahrenheit|acres?)\b/i;
 // Časové slovo, které runu nenese (RUNAR_DESIGN „Délka a tvar obrazu“ 3; owner 2026-12-06: „žádné for years, tohle už jsem vysvětloval“).
 // Do 2026-12-06 to hlídal jen docs/eval/2026-09-26-obrazy/kontrola_tvaru.py, který se musí pustit ručně. Výjimka = cas_nese (proč slovo nese runu).
-const CAS = /\b(yesterday|tomorrow|last (week|month|year|summer|winter|spring|autumn)|(\d+|many|some) (days|weeks|months|years) ago|for (days|weeks|months|years|decades|ages|hours)|all (day|night|morning|evening|week|year|winter|summer)|a year ago|in (may|june|july|august|september|october|november|december|january|february|march|april))\b/i;
+// 2026-12-15 (P7): pouštělo „nine years ago“, „years later“, „since then“ (chytilo 1 ze 4) — počet slovem a „later/before/since“ přidány.
+const CAS = /\b(yesterday|tomorrow|since then|last (week|month|year|summer|winter|spring|autumn)|(\d+|many|some|a few|few|several|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty) (days|weeks|months|years|decades) (ago|later|before|earlier)|(days|weeks|months|years|decades) (ago|later|before|earlier)|for (days|weeks|months|years|decades|ages|hours)|all (day|night|morning|evening|week|year|winter|summer)|a year ago|in (may|june|july|august|september|october|november|december|january|february|march|april))\b/i;
 const SYMBOL = { Hagalaz: /\bhail/i, Isa: /\b(ice|icy|frozen|frost)/i, Raidho: /\b(road|path|trail|track)s?\b/i, Kenaz: /\b(fire|flame|torch|lamp|candle)/i };
 const FUNKCNI = new Set(('a an the and or but so of in on at to from by with for as into onto over under than then that this these those it its is are was were be been ' +
   'has have had do does did not no only just still each one every all any some while when where until because if there here up out off back down away again ' +
@@ -204,6 +206,11 @@ function test() {
   utok('bez škrtací zkoušky', (o) => { o.skrtaci = ''; });
   utok('bez domény', (o) => { delete o.domena; });
   utok('moderní věc', (o) => { o.en = 'On the beach one wave takes the phone.'; o.slova.phone = 'V2 — x'; });
+  // 2026-12-15 (P7): díry, kterými prošel text životní runy Isy
+  utok('počet let slovem', (o) => { o.en = 'Nine years ago one wave took the blanket on the beach.'; o.slova.nine = 'V1 — x'; });
+  utok('years later', (o) => { o.en = 'Years later one wave takes the blanket on the beach.'; o.slova.later = 'V1 — x'; });
+  utok('lednice', (o) => { o.en = 'On the beach one wave takes the fridge.'; o.slova.fridge = 'V2 — x'; });
+  utok('výpadek proudu', (o) => { o.en = 'The power goes out and one wave takes the blanket.'; o.slova.power = 'V2 — x'; });
   utok('míle', (o) => { o.en = 'A mile up the beach one wave takes the blanket.'; o.slova.mile = 'J — x'; });
   utok('bez posouzení', (o) => { o.posouzeni = ''; });
   utok('bez odhadu, co udělá model', (o) => { delete o.model_odhad; });

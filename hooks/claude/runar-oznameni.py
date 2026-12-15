@@ -96,8 +96,9 @@ def oznameni(hook):
 # (vzácná slova ≥ 5 písmen bez běžných, jedna funkce pro oba hooky), uz_vime --strucne = 8 nejlepších míst napříč kánonem, laby, zdroji
 # a jeho dřívějšími slovy. Krátké zprávy („ano“, „pokračuj“, „7. ano“) se nehledají. Selže-li cokoli, zpráva projde bez toho (hook nesmí zdržet).
 def souvislosti(hook):
-    prompt = str(hook.get('prompt') or '')
-    if not prompt.strip() or prompt.lstrip().startswith('<'):
+    from _zprava import vlastni_slova
+    prompt = vlastni_slova(hook.get('prompt'))  # P11 (docs/audit/2026-12-15-pravidla-pro-texty): dřív startswith('<') přeskočil i ownerovu zprávu začínající vloženým textem
+    if not prompt:
         return ''
     try:
         sys.path.insert(0, os.path.join(REPO, 'scripts', 'utils'))

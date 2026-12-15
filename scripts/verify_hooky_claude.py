@@ -246,6 +246,12 @@ def over(d):
         ok('kniha selhání: otázka „co máš v paměti“ není stížnost', not glob.glob(os.path.join(tmp2, '*.json')) and not r.stdout.strip(), r.stdout[:120])
         r = py(d, 'runar-stiznost.py', {'prompt': '1. nedodrzis co mas v pamtei. neplati jen rpo tuhle udalost ale pro vsechno!', 'session_id': 'z' + SID}, env=env2)
         ok('kniha selhání: „nedodržíš, co máš v paměti“ je stížnost', len(glob.glob(os.path.join(tmp2, '*.json'))) == 1 and 'KNIHA SELHÁNÍ' in r.stdout, r.stdout[:120])
+        # 2026-12-15 (CODE-tune, P11): stížnost za vloženým textem se zapíše; stížnost jen uvnitř vloženého textu ne; systémová vložka ne
+        r = py(d, 'runar-stiznost.py', {'prompt': '<pasted_content id="1">Gemini: dobrý text.</pasted_content>\ntohle uz jsme delali, mas to zapsane', 'session_id': 'p' + SID}, env=env2)
+        ok('kniha selhání: stížnost za vloženým textem se zapíše', len(glob.glob(os.path.join(tmp2, '*.json'))) == 2 and 'KNIHA SELHÁNÍ' in r.stdout, r.stdout[:120])
+        r = py(d, 'runar-stiznost.py', {'prompt': '<pasted_content id="2">mas to zapsane, porad dokola</pasted_content>\nod gemini', 'session_id': 'v' + SID}, env=env2)
+        r2 = py(d, 'runar-stiznost.py', {'prompt': '<system-reminder>mas to zapsane</system-reminder>', 'session_id': 's' + SID}, env=env2)
+        ok('kniha selhání: stížnost jen ve vloženém textu nebo systémové vložce se nezapíše', len(glob.glob(os.path.join(tmp2, '*.json'))) == 2 and not r.stdout.strip() and not r2.stdout.strip(), r.stdout[:120])
         shutil.rmtree(tmp2, ignore_errors=True)
         stp = subprocess.run([sys.executable, '-X', 'utf8', d + '/runar-stiznost.py', 'stop'], input=json.dumps({'session_id': SID}), capture_output=True,
                              text=True, encoding='utf-8', env=senv, timeout=60)

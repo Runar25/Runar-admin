@@ -71,8 +71,9 @@ def _text(content):
 
 
 def _je_sum(txt):
-    z = txt.lstrip()
-    return z.startswith('This session is being continued') or z.startswith('Analysis:') or z.startswith('<') or z.startswith('Stop hook feedback')
+    from _zprava import vlastni_slova
+    z = txt.lstrip()  # P11 (docs/audit/2026-12-15-pravidla-pro-texty): dřív startswith('<') přeskočil i ownerovu zprávu začínající vloženým textem
+    return z.startswith('This session is being continued') or z.startswith('Analysis:') or not vlastni_slova(z) or z.startswith('Stop hook feedback')
 
 
 _LANE_RE = re.compile(r"user\.name=\\?['\"]?(CODE-(?:tune|read|tree|web|dverg))|commit_vlastni\.py\s+(?:uprav|commit|pridej)\s+(CODE-(?:tune|read|tree|web|dverg))")

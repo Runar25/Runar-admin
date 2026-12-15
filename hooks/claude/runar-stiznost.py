@@ -36,8 +36,9 @@ def lane(sid):
 
 
 def prompt(d):
-    txt = str(d.get('prompt') or '')
-    if txt.lstrip().startswith('<') or not STIZNOST.search(bezd(txt)):
+    from _zprava import vlastni_slova
+    txt = vlastni_slova(d.get('prompt'))  # P11 (docs/audit/2026-12-15-pravidla-pro-texty): dřív startswith('<') přeskočil i ownerovu zprávu začínající vloženým textem
+    if not txt or not STIZNOST.search(bezd(txt)):
         return
     sid = str(d.get('session_id') or 'nosid').replace('/', '_').replace('\\', '_')
     ted = datetime.datetime.now()
