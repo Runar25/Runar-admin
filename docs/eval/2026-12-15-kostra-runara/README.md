@@ -50,6 +50,7 @@ až V4 vyjde, oddíl appky zmizí. Fakta kódu (ceny, tiery, délky, záložky) 
   ❓ **otevřené** (číslo otázky). 🔶 návrh labu smí být jen v labu, ne v kartě.
 - Zdroj: `H<n>` (rejstřík) · `D <datum> (<n>)` (DECISIONS) · `kód: soubor:funkce`. Řádek bez zdroje do karty nejde.
 - Definice je vlastní věta, ne ownerova citace. Citace jen v rejstříku.
+- Každá karta má řádek **„data bydlí“**: kam se píšou data k tématu (heslo runy, config, lab jen zkouška) — podnět oddíl 7 bod 2.
 
 **Start session:** rozcestník + karta „Rúnar“ se načtou importem v repo CLAUDE.md (kořenový CLAUDE.md se po compactu vkládá znovu — docs
 Claude Code „memory“, ověřeno 2026-12-15). Strop obou dohromady 10 000 znaků; CLAUDE.md se zkrátí o to, co hlídá hook.
@@ -123,4 +124,15 @@ karty nebo startu, ne agenta.
 - [ ] K0 · [ ] K1 · [ ] K2 · [ ] K3 · [ ] K4 · [ ] K5 · [ ] K6 · [ ] K7 · [ ] K8 · [ ] K9 · [ ] K10 · [ ] K11
 
 ## 7. Podněty od jiných session
-*(sem doplnit kroky údržby, které pošle druhá session; posoudit je proti oddílu 2 a zařadit do kroků K1–K11)*
+**Od CODE-read (Runar-read), 2026-12-15, psáno proti 11647f9** — tvrzení ověřena na HEAD (CODE-tune):
+1. **Jedna věc pod víc jmény.** Texty run v `RUNAR_POPISY_RUN.md`: hlavička říká „Uživatelské popisy run“, owner je 2026-09-23 nazval „statický
+   popis run“, encyklopedie a postup píšou „owner's description / ownerův popis“ (`docs/runy/isa.md` 3×, `tiwaz.md` 2×, `docs/postup-zivotni-runa.md` 2×).
+   Owner 2026-12-15 (H159): žádné jeho popisy to nejsou a „statický popis run“ mu nic neříká. → **K5, téma popisy run:** karta řekne, co ten
+   soubor je, kde ho uživatel vidí a k čemu dnes slouží (Kolekce, zdroj ✦, zdroj hesel encyklopedie); jméno vybrat tak, aby řeklo co a kde,
+   zapsat do rejstříku pojmů (`scripts/utils/pojmy.json` + `scripts/verify_definice.js` hlídají zakázané varianty) a v aktivních dokumentech
+   sjednotit. Jméno je obsah → v závěrečné zprávě jako ❓ s návrhem, ne rozhodnuté.
+2. **Data na dvou místech** (vazby run pro výklady v labu výkladů oddíly 23–25 i v hesle runy §9 a v postupu §11). Příčina: karta říká pravidla,
+   ne kde bydlí data. → **K2, šablona karty:** povinný řádek **„data bydlí“** (co se kam píše: např. vazby a význam run → heslo runy, lab jen zkouška
+   a odkaz); hook, který kartu ukazuje, ukáže i kam psát.
+3. **Lab výkladů se opravuje sám** (oddíly 17–25, 19–21 ⛔, shrnutí v 22). → **K9:** lab výkladů zkrátit na jedno platné shrnutí + odkaz na
+   historii, platné jen v kartě. Obsah výkladů rozhoduje dál CODE-read: po změně karty výkladů mu poslat zprávu, co se změnilo.
