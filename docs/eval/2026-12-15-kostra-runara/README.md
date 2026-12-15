@@ -99,6 +99,10 @@ jeden řádek karty (méně povinností, ne víc). Kontrola je jen pojistka. **S
   `<jméno>.is.md` = IS. Česká verze zůstává jen jako zdroj k převodu, dokud owner EN neschválí, pak do `docs/archive/`. Hesla run jsou doména
   encyklopedie: u `docs/runy/` jen doplnit chybějící `*.is.md` a dát vědět session encyklopedie; texty hesel nepřepisovat. Kontrola (K1):
   soubor obsahu bez dvojice EN + IS, nebo nový obsah česky = FAIL. Islandštinu nepsat v noci odhadem — IS soubory zůstanou kostrou (§2).
+  **Stav `docs/runy/` k 2026-12-15 20:30 (ověřeno na HEAD):** dvojice `isa.md` + `isa.is.md` a `tiwaz.md` + `tiwaz.is.md` už existují (session
+  encyklopedie), u hesel není co doplnit. **Výjimka:** `tiwaz.md` je ještě z části česky a ve staré stavbě (oddíly „Identita, Páteř…“), `tiwaz.is.md`
+  má nadpisy nové stavby podle Isy; převod čeká, až owner schválí stavbu Isy. Kontrola „nadpisy EN = IS“ a „obsah česky“ dostane u Tiwazu
+  výjimku s důvodem a datem (§28), jinak by zastavila commity všem; výjimka padne s převodem.
 - **K6 DECISIONS:** měsíce před aktuálním → `docs/rozhodnuti/RRRR-MM.md` (čísla záznamů beze změny); `RUNAR_DECISIONS.md` = aktuální měsíc +  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
   hlavička. Jeden pomocník (`scripts/utils/rozhodnuti.js` + `.py`), který vrátí všechny záznamy; přepnout na něj všech 28 nástrojů (grep  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
   `RUNAR_DECISIONS`), smoke ⑮ a hooky. Nový záznam ≤ 10 řádků (Rozhodnutí · Proč · Mění kartu) jen pro technická a architektonická
