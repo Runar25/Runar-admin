@@ -104,7 +104,7 @@ Co se právě řeší a ještě nemá kartu (nejvýš 10 řádků; když pojem p
 |---|---|---|
 | **encyklopedie run** — heslo každé runy jako zdroj pravdy pro životní runu, čtení, Lucernu, výklady a výklad 1:1, jen EN a IS; první heslo je Tiwaz, druhé Isa (první v nové stavbě: význam bez obrazů, ukotvená slova, životní situace, obrazy zvlášť, tempo, pojistky). Runa po runě | hesla `docs/runy/tiwaz.md`, `docs/runy/isa.md` · postup `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
 | **kostra celého Rúnara** — přestavba dokumentace na rozcestník a karty témat (i mimo V4); karty V4 se do ní vlijí jako oddíl „Platí ve V4“. Noční běh 2026-12-15 23:55 | [plán](../2026-12-15-kostra-runara/README.md) | CODE-tune |
-| **skryté pojmy** — slovo v textu, pod kterým je krátká předem napsaná definice ve 2–3 podobách, bez volání modelu; ownerův nápad, zatím jen zapsaný | `docs/zasobnik.md` č. 2 | Rúnar V4 (CODE-read) |
+| **otevřený vějíř** (dřív „skryté pojmy“) — slovo v textu, které po klepnutí ukáže 2–3 místa v životě, kde platí týž význam; předem napsané, bez volání modelu. Ownerův nápad (H164), hledá se, kde ho použít | [pracovní list](../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 20 · `docs/zasobnik.md` č. 2 | Rúnar V4 (CODE-read) |
 
 ## Otevřené napříč
 Otevřené otázky bydlí v kartách (oddíl „Hluchá místa a otevřené“) pod svými čísly; tady jen ty, které k žádné kartě nepatří. Uzavřená čísla

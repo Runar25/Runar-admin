@@ -416,6 +416,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 163. **Životní runa: příběhy Isy „stuha“ a „první řeky“ ne; napřed najít čtení Tiwazu s Týrem a vlkem o šesti částech** (2026-12-15 večer, na otázku,
      která verze je blíž): *„ani jedna.“* · *„najdi mi napred cteni tiwaz s tyr a vlkem! ma mysli 6 casti.“*
 
+164. **Životní runa: šestidílné čtení Tiwazu je vzor, rozebrat a označit, jak je udělané; otevřený vějíř** (2026-12-15 večer, na otázku, jestli je to to čtení,
+     které myslel; o vějíři ke Gemini v rozhovoru „Výklad pětirunového kříže“): *„ale to cteni do sebe zapada. hlavne je to porad to nejlepsi s cim jsi prisel.“* ·
+     *„samozrejme bude potreba pridat znacky jak jsi ho udelal tak aby se to dalo replikovat na jinou runu.“* · *„mluvili jsme tady o feature kde by se za nejakym
+     vyzname objevilo jeho dalsi moznosti nebo popis.“* · *„otevreny vejir! to je ono.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

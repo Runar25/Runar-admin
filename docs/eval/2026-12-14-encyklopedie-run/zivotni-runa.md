@@ -864,3 +864,83 @@ V hesle je proto Isa „co tam bylo, tam pořád je“, ne „tajně se to děje
 silkiræma"*, and *"því harðara er hann brauzt um, því skarpara var bandit"*. Gylfaginning 5: the rivers Élivágar came so far from their springs
 that they hardened into ice, and *"sá íss gaf staðar ok rann eigi"*. No source ties either story to the rune Isa; the link is ours. In 7.3 the
 source says it was the venom in the rivers that hardened; the text says water.
+
+## 19. Rozbor šestidílného čtení Tiwazu: co je silné, co slabé a jak je udělané (2026-12-15)
+Owner (H164): *„ale to cteni do sebe zapada. hlavne je to porad to nejlepsi s cim jsi prisel. zkus ho analyzovat a rozebrat do podrobna“* · *„bude
+potreba pridat znacky jak jsi ho udelal tak aby se to dalo replikovat na jinou runu.“* Texty: 1 = oddíl 8 (R), 2 = 9.3, 3–6 = 10.4. K částem 3–6
+řekl 2026-12-14 *„neni to ono“*; platí novější: celek se mu líbí.
+
+### 19.1 Změřeno
+| část | slov | vět | vět se záporem | vlk / ruka | doslova z portrétu |
+|---|---|---|---|---|---|
+| 1 portrét | 176 | 13 | 7 | 1 / 1 | — |
+| 2 cena | 97 | 11 | 4 | 2 / 4 | jen vložení ruky |
+| 3 jedna strana | 79 | 7 | 2 | 0 | *on every side at once* · *for the sake of what matters more* |
+| 4 natažený šíp | 56 | 4 | 2 | 0 | nic |
+| 5 druhá síla | 55 | 6 | 3 | 0 | *does not say the road made sense* |
+| 6 klid | 69 | 5 | 2 | 0 | skoro nic |
+1. **Vlk je jen v částech 1 a 2.** Výtka „točí se kolem vlka a ruky“ (Gemini ji 2026-12-15 opakuje) patří stránkám z pramenů, oddíl 13.
+2. **Zápor má 20 ze 46 vět.** Portrét Isy 5 z 11.
+3. **Kostra i většina vět je ve statickém popisu Tiwazu, znění B** (`RUNAR_POPISY_RUN.md`): osa, napětí, vypuštění, vlk, natažený šíp, boj jen pro
+   výhru, otázka. Moje je rozdělení do částí, zkrácení na dopad (*The chain held. The hand was gone.*), *easy to pass over*, návrat k ruce a součet v části 6.
+
+### 19.2 Silné stránky
+1. **Jedna věc s více vlastnostmi.** Šíp má osu, napětí a vypuštění; každá vlastnost je kus významu. Proto unese celé čtení.
+2. **Portrét má dveře.** Každý jeho odstavec otevírá jednu část: strany → 3 · cena a vlk → 2 · natažený šíp a boj pro výhru → 4 a 5 · klid → 6.
+3. **Část 2 je osa času a ostatní stojí kolem ní:** 3 *before any price is paid* · 4 *between the choice and the price* · 6 po všem. Proto to do sebe zapadá,
+   i když vlk už nezazní.
+4. **Tvrdý dopad** ve dvou krátkých větách.
+5. **Součet.** Část 6 začíná výčtem *an axis, a price, something left behind, a long wait, and a warning*: pět slov, pět předchozích částí.
+6. **Dvojník.** Část 5 ukáže sílu, která vypadá stejně. *The line is held just as firmly. Only the reason is gone.* je nejlepší věta mimo cenu.
+
+### 19.3 Slabé stránky
+1. **Jedna figura pořád dokola:** „ne X, ale Y“. U jedné runy projde, u čtyřiadvaceti to bude šablona.
+2. **Vlk se vypráví dvakrát** a portrét prozradí konec (*he lost it*). Část 2 tím přijde o napětí. Oprava: portrét skončí u ruky v tlamě, dopad až v části 2.
+3. **Části 3 a 5 opakují portrét** místo aby ho obrátily.
+4. **Scénu má jen část 2.** Části 3–6 mluví pojmy (*direction, strength, force*); *a direction that means something* neříká nic a *one thing* neříká co.
+5. **Řetěz je nepřesný:** v Gylfaginning 34 vlk řetězy přetrhl a držela stuha. Slovo je z popisu; *the binding held* by sedělo.
+6. **Poslední otázka je kostrbatá** (*worth carrying the price it brings*), je to přeložená čeština.
+7. **Žádná životní situace,** přitom smí (H157).
+
+### 19.4 Značky — z čeho se to skládá
+| značka | co dělá | u Tiwazu |
+|---|---|---|
+| BOD | jedna věc, kterou si každý představí, aspoň se třemi vlastnostmi; každá je kus významu | šíp: osa, napětí, vypuštění |
+| DVEŘE | věta portrétu, která něco nakousne a nechá být; jedna na část | *An arrow can stay drawn a long time* |
+| ZLOM | děj, po kterém už nejde vrátit zpátky; scéna ve 2–3 větách | ruka v tlamě |
+| DOPAD | dvě krátké věty | *The chain held. The hand was gone.* |
+| PŘEHLÉDNUTÉ | co na tom ději člověk mine | cena byla známá předem |
+| NÁVRAT | konec se vrátí k věci ze scény | *what is worth the hand* |
+| PŘED · MEZI · PO | další části mají místo v čase vůči zlomu, zlom sám neopakují | části 3, 4, 6 |
+| DVOJNÍK | síla, která vypadá stejně, a čím se pozná | boj jen pro výhru |
+| SOUČET | začátek poslední části jmenuje, co každá část přinesla | *an axis, a price…* |
+| OTÁZKA | nepovinná, jestli tam má být, je otevřené (82) | z popisu |
+
+### 19.5 Obrácená zkouška
+1. **Proč stuha a řeky nevyšly** (domněnka, owner důvod neřekl): vzal jsem z „ceny“ povrch (mýtus, dopad, závěr „neptá se“). Scéna stála sama: portrét Isy k ní
+   nemá dveře a žádná další část kolem ní nestojí.
+2. **Dá se to přenést na Isu?** BOD: jedna čára (nic neodbočuje, drží stav, síla se nemá čeho chytit). ZLOM z popisu Isy (*„Rozbít led. Zatlačit.“*): loď zamrzlá
+   u břehu a někdo vezme sekeru na led; *The ice gave. So did the hull.* PŘEHLÉDNUTÉ: do té chvíle nebylo nic ztracené. PŘED: poslední pohyb · MEZI: chuť něco udělat ·
+   DVOJNÍK: ticho, které je jen odmítání · PO: jedna věc, která zůstala vidět. 🔶 jen mapa, text není.
+3. **Hranice:** jeden text, jedna runa, jeden čtenář. Znění B mají jen Tiwaz a Ehwaz; u ostatních run je popis kratší a ZLOM v něm může chybět.
+
+## 20. Otevřený vějíř (2026-12-15)
+Zdroj: https://share.gemini.google/bScWBduTJ2V3 (rozhovor „Výklad pětirunového kříže“, dvě poslední výměny). Owner: *„mluvili jsme tady o feature kde by se za
+nejakym vyzname objevilo jeho dalsi moznosti nebo popis“* · *„otevreny vejir! to je ono. chtel bych to vice rozebrat, kde by to mohlo najit svoje uplatneni?“*
+**Můj obraz:** vějíř má **čep** a **žebra**. Čep je jeden přesný význam a nehýbe se. Žebra jsou dvě až tři různá místa v životě, kde se tentýž význam ukáže.
+Zavřený je jedna ostrá věta; otevře ho člověk. Vějíř bez čepu je horoskop.
+| místo | Gemini | já | proč |
+|---|---|---|---|
+| klepnutí na slovo | třetí podoba z tří | ✅ **hlavní podoba** | na tohle se owner ptal; text zůstane ostrý. Jsou to „skryté pojmy“ ze zásobníku č. 2 |
+| heslo runy | blok „kde všude se to ozývá“ | ✅ už je | oddíl 5 hesla (životní situace) = zásoba žeber; doplnit, ke kterému významu patří |
+| životní runa | neuvádí | ✅ **sedí nejvíc** | portrét je zavřený vějíř, části jsou žebra, BOD je čep (19.4) |
+| výklad se vztahovou runou | věta „ať už X, nebo Y“ | 🔶 jen tam a jednou | lab výkladů oddíl 23; domlouvá se tam |
+| Lucerna 1 | „někdy proto, že … jindy proto, že …“ | ✅ jako pojistka | dvě příčiny, žádná není soud |
+| Zrcadlo | dvě roviny ve větě | ❌ ve větě, smí na klepnutí | Zrcadlo je jedno a obecné (H122) |
+| runa dne | nechat otevřené, jestli úleva, nebo odpor | ❌ | má být krátká a úderná (H125); „ať X, nebo Y“ ji otupí |
+**Kde s Gemini nesouhlasím:** říká, že vějíř je nástroj proti cold readingu. Věta „někdy tak, jindy opačně“ je ale jeho známý trik, sedne každému; náš postup ji
+v životní runě zakazuje (oddíl 1 bod 3). Vějíř je poctivý, jen když žebra ukazují **tentýž** význam na jiném místě, ne jeho opak.
+**Pravidla 🔶:** 2–3 žebra · o lidech obecně, nikdy „ty“ · žádný čas, rodinná historie ani technika (4J12–4J14) · žebra mají stejnou váhu · u těžké runy bez útěchy ·
+předem napsané, bez volání modelu · hlas je nečte · v jednom textu jeden vějíř.
+**Ukázka (Tiwaz, pracovní angličtina, neověřená):** *Tiwaz **gives something up** for the sake of what matters more.* → *The last word is left to someone else, because
+winning it was never the point.* · *A piece of work goes out under one name, and so do its mistakes.* · *A good offer is turned down, because taking it would mean standing on two sides.*

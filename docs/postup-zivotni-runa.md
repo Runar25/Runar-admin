@@ -92,6 +92,15 @@ schváleného textu a **sám nestačí**: dva příběhy Isy podle něj owner od
 5. **Konec se vrátí k věci ze scény** (ruka, tahání, pramen) a zůstane otevřený; u těžké runy bez útěchy. Kolem 90 slov.
 6. ⚠ Závěr „neptá se na X, ptá se na Y“ je dobrý jednou. Napříč runami se musí střídat, jinak vznikne šablona (poznámka slepého čtenáře).
 
+## 4c. Stavba celého čtení podle šestidílného Tiwazu ✅ vzor · 🔶 značky
+Owner 2026-12-15: *„to cteni do sebe zapada. hlavne je to porad to nejlepsi“* (H164). Celý rozbor, značky a slabiny: pracovní list oddíl 19.
+1. **BOD:** věc aspoň se třemi vlastnostmi; každá vlastnost je kus významu. Bez tří vlastností celé čtení neunese.
+2. **ZLOM** se hledá dřív než text: děj, který nejde vzít zpátky, z popisu runy. Když ho popis nemá, řekne se to ownerovi, nevymýšlí se potichu.
+3. **Portrét má na každou další část jedny DVEŘE** a konec zlomu neprozradí.
+4. **Části kolem zlomu:** před · zlom (scéna, DOPAD, PŘEHLÉDNUTÉ, NÁVRAT) · mezi · DVOJNÍK · po. Zlom se vypráví jen jednou.
+5. **SOUČET** na začátku poslední části jmenuje, co každá část přinesla.
+6. **Kontrola:** zápor nejvýš ve čtvrtině vět 🔶 (Tiwaz 20 ze 46 je moc) · žádná část neopakuje portrét doslova · každá část má něco, co je vidět.
+
 ## 5. Stránka (každý další text)
 0. 🔶 **Učebnicová stránka nestačí** (owner k Ise: *„typicka ISA kterou dela kazdy“*): když by ji napsal kdokoli, kdo zná slovníkový význam, pryč.
 1. ✅ **Mluví o runě samé a je to pořád táž runa** (owner: *„ma to byt porad stejna runa“*): nový pohled se váže k portrétu, nestojí

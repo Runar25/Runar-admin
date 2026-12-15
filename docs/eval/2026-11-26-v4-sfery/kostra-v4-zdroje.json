@@ -1871,6 +1871,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H164": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena; rozhovor s Gemini otevřen a konec (dvě výměny o vějíři) přečten celý. Mění H143 v tom, že části 3–6 patří do celku, který se mu líbí",
+   "otazka": "o vějíři se ownerova věta ptá („neco na ten zpusob?“); směr je až jeho odpověď „to je ono“. Kde vějíř použít, je otevřené",
+   "puvod": {
+    "otisk": "89e0066d3a76",
+    "kde": [
+     "2026-12-15 21:58 session 5a1dff14",
+     "Gemini „Výklad pětirunového kříže“ 2026-12-15 (otevřený vějíř)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
