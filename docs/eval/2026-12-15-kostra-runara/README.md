@@ -172,3 +172,37 @@ karty nebo startu, ne agenta.
    při psaní JAKÉHOKOLI textu čtení (single, výklady, životní runa, runa dne, Lucerna) — podle druhu práce, ne podle jedné cesty; to je
    týž kořen jako doklad v oddílu 1 (pravidla se ukazují podle cesty, ne podle práce). Otázka pro K11: proč „zapsáno“ ≠ „ukázáno“ — každé
    pravidlo pro psaní textu musí mít místo, kde ho session při psaní uvidí; zkouška: napsat text čtení a ověřit, že hook definici ukázal.
+
+## 8. Pravidla pro texty (rozbor `docs/audit/2026-12-15-pravidla-pro-texty/README.md`, CODE-read; ověřeno CODE-tune 2026-12-15 20:30–21:00)
+Owner: *„ja chci aby jsi identifikoval vsechna problemova mista a navrhl napravu, pak se zamyslel jestli to jde jeste lepe a poslal to code tune
+at se na to podiva a cele to znova prekontoluje!“* — text životní runy Isy měl „Two sisters … nine years ago“, zakázané nejméně 4×.
+**Ověřeno na HEAD:** P2 (pravidlo je půlvětou řádku „čas a svátky“ v kartě obrazů) · P5 (žádný dokument V4 neodkazuje na `zadani-v3.md`) ·
+P6 (`pravidla_mapa.json` nemá `docs/runy/`, postup životní runy ani zásobník) · P7 (CAS a MODERNI propustily všech 6 příkladů) · P8 (slepý čtenář
+nemá druh chyby pro čas, rodinu ani techniku) · P10 (dotaz „životní runa příběh situace“ pravidlo nenajde) · P11 (tři hooky přeskočily zprávu
+začínající vloženým textem) · P13 (18 záznamů selhání: 8 „zapsáno, neukázáno“, 6 „ukázáno, přejito“). P1, P3, P4, P9, P12, P14, P15 jsou
+popisy dokladů v rozboru; v noci je K2 a K10 přeměří (P3: kolik platných bodů stojí jen v jedné kartě; P15: délka výpisu hooku).
+**Opraveno hned (CODE-tune, commit 4a0ab2c):** P7 — regex CAS a MODERNI + 4 útoky; P11 — jedno místo `hooks/claude/_zprava.py`, 2 případy testu.
+**Co rozbor nenašel (doplňuje CODE-tune):**
+1. Hook při dotyku dnes večer 5× ukázal pravidla podle cesty, ne podle práce; zápis tohoto oddílu vyvolal stěnu ~15 000 znaků (JS ve v2,
+   prompt a hlas, slepí čtenáři, islandština) — P15 naživo (obrazy k jazykovému pravidlu, e-maily ke kontrole jazyka, web ke
+   kontrole jazyka, čtení k plánu architektury) — tentýž kořen jako P6 a P15, jen z druhé strany: kde pravidlo chybí, jinde přebývá.
+2. Jádro kostry V4 (4J…) se při startu session nenačítá; hook karty ukáže jen karty V POHYBU. Pravidla pro všechny texty tedy session vidí,
+   jen když kartu sama otevře.
+3. Odmítnuté věty nemají jedno místo: žijí v historii H, labech a pracovních listech. Bez nich nejde postavit zkušební sadu (rozbor 4.1).
+4. Pravidla pro texty v promptu v2 (`v2/runar-character.js`) časový údaj nezakazují — v2 se neopravuje (paměť `v4-vady-v2-predat-tune`), ale
+   převod V4 do produkce musí pravidla z dat nést do promptu; patří to do karty „Rúnar“ jako řádek „data bydlí“.
+**Rozhodnutí k návrhu rozboru (oddíl 3 bod 3 — pravidla jako data):** ✅ ano, zjednodušeně:
+- jeden datový soubor `kostra/pravidla-textu.json` (záznam: id · pravidlo EN · **jak tomu rozumíme** · váha · **platí pro** (výchozí: všechny  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+  texty) · zdroj H/D · co smí · vzory pro stroj · odmítnuté věty);
+- pravidla pro **všechny texty** se vypíšou jako blok „Co nesmí žádný text“ na kartě „Rúnar“ (K3) — ta je v kontextu každé session od startu,
+  takže **pro ně není potřeba hook ani matice „zapracováno v každé vrstvě“**; pravidla jen pro jednu vrstvu jdou na její kartu (kontrola: id
+  s „platí pro X“ stojí v kartě X);
+- `CAS` a `MODERNI` se přestěhují do dat (jedno místo, §18); kontrola je pustí na složky obsahu (`OBSAH` v `verify_jazyk_ui.js`) i na
+  `obrazy-navrh.json`; každá odmítnutá věta musí padnout na vzoru, nebo mít druh chyby pro slepého čtenáře;
+- slepý čtenář dostane druhy chyb z týchž dat (verze pokynu se mění jen celá, jak chce `docs/slepy-ctenar.md`);
+- **nový hook ne** — 6 ze 17 selhání bylo „ukázáno, přejito“; víc ukazování nepomůže. Místo toho K10 hooky zkrátí a výsledek měří zkouška níž.
+- 57 bodů labu V3 (P5) projde K5 ručně: platí dál · překonáno (čím) · jen V3 — stroj to neudělá.
+**Zkouška výsledku (K11, rozbor 4.4):** čerstvý subagent napíše texty životní runy pro Nauthiz jen z toho, co mu systém ukáže; spočítají se
+porušení pravidel z `pravidla-textu.json`. **Před přestavbou:** běh 2026-12-15 večer, výsledek níž. **Po přestavbě:** totéž zadání, totéž  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+počítání. **Obrácená páka:** vyndat jedno pravidlo z dat → jeho porušení se musí vrátit; jinak data nic nedrží.
+
