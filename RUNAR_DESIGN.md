@@ -254,8 +254,9 @@ Rúnarovy věty:
   Zdroj pravdy = `UI_TEXT.hero_quote`; jiná kopie v kódu od 2026-10-09 není (poslední natvrdo
   zapsaná v `runar-reader.html` pryč, duplikát v `RUNAR_BACKLOG.md` uzavřen).
 
-Přirozené ukotvení v hlase:
-*"Viděl jsem..." / "V zemi kde..." / "V čase kdy..." / "Ti, kdo přišli před námi..."*
+⭐ **Rúnar ve čteních a výkladech popisuje a nikdy nemluví sám za sebe** (owner 2026-12-15: *„Runar nikdy nebude mluvit v prvni osobe me ctenari. On popisuje.“*,
+DECISIONS 2026-12-15 (1)). Žádné „já“, „viděl jsem“, „znám“. *(Do té doby tu jako přirozený hlas stálo „Viděl jsem…“ a lab podle toho napsal text, který owner
+odmítl. Uvítací věty v appce v první osobě: kostra V4 ot. 84.)*
 
 ### Cesta je fyzická I myšlenková (KUKY 2026-09-12)
 

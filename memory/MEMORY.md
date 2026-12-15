@@ -42,6 +42,7 @@ Druh: 🔒 externě ukotveno (etymologie, IS gramatika) · 📜 vytvořený kán
 | GDPR, privacy | `RUNAR_PRIVACY.md` | 🔒 |
 | Cokoli: co už víme, co owner řekl, laby, zdroje GPT/Gemini/Cowork | `node scripts/utils/uz_vime.js <pojmy>` (vše naráz; celé zprávy `najdi_v_konverzacich.js`) | stav |
 | Kam uložit vstup zvenku, náhled, lab, soukromé | `memory/working-style.md` „Kde ukládat soubory“ · `docs/zdroje/README.md` | 🏛 |
+| Dobrá věc, která se někam nehodila a čeká na místo (hlas, text, nápad) | `docs/zasobnik.md` | stav |
 | Pravidla pro soubor (hook při dotyku) | `scripts/utils/pravidla_mapa.json` | 🏛 |
 | Prófsteinn — test čtení při stížnosti | `scripts/profsteinn.js` | 🔄 |
 | SW verze / commit / co je nasazené | `v2/sw.js` a `git log` — nikdy ne v docu | stav |

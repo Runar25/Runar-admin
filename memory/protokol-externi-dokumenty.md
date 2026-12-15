@@ -16,6 +16,10 @@ Dokument zvenku (patch, design doc, vložený text, rozbor GPT / Gemini):
    - „nelíbí se mi to“ = **nová ukázka v žádaném směru**, ne rozbor proč a nové otázky.
    Totéž dělá řemeslo: analytik požadavek napřed parafrázuje a potvrdí, pak analyzuje (requirements elicitation, active listening);
    copywriter na připomínky odpoví přepracovaným textem, nesporné body nerozebírá.
+0a. **Ownerův rozhovor s Gemini = otázky i pro mě** (owner 2026-12-15: *„delas navrhy na moje otazky v konverzaci s gemini a kontolujes co napsal jestli je
+   tam neco zajimaveho pro nas … a to se opakuje“*): ke každé ownerově otázce napřed vlastní návrh, pak kontrola odpovědi Gemini (platí · neplatí · doložené
+   čím), pak co si z toho bereme a kam (encyklopedie, kostra, zásobník). Vzor: `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md` oddíl 18.
+0b. Dobrá věc, která se sem nehodí, jde do `docs/zasobnik.md`; nezahazuje se.
 1. Přečíst celý. 2. Audit: co už je v kódu, co je jen návrh, co je nové rozhodnutí (tvrzení ověřit — [[verify-agent-claims-about-code]]).
 3. Text, ze kterého se rozhoduje, uložit doslova do `docs/eval/<lab>/konzultace/` nebo `docs/zdroje/` (hlavička Zdroj / Datum / Využito; soukromý do `soukrome/`).
 4. Zapsat ke správnému vlastníkovi: rozhodnutí → DECISIONS · pravidlo → CLAUDE.md · strom → RUNAR_TREE · úkoly → BACKLOG.

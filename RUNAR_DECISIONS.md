@@ -14816,3 +14816,16 @@ Drží v každém kole zvlášť (cesty 3/3/3 → 1/0/1). Ostatní oblasti beze 
   `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`, řádek „postup“ (kartu při zprávě o životní runě ukáže hook). Stroj, který by
   poznal schválený výstup bez postupu, není.
 - Affected doc(s): `memory/working-style.md`, `docs/postup-zivotni-runa.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` — týž den.
+
+## 2026-12-15 (1) — Rúnar nikdy nemluví v první osobě, popisuje; encyklopedie run jen v EN a IS; zásobník pro dobré věci bez místa
+
+- **Rozhodl:** owner 2026-12-15, v chatu a ke Gemini: *„hlas 1 velmi spatne. runar tohle nedela. nemluvi sam za sebe.“* · *„Runar nikdy nebude mluvit
+  v prvni osobe me ctenari. On popisuje.“* · *„Encyklopedie je striktne v EN a IS. Tedy primarni jazyky kde muze byt vsechno do podrobna vysvetleno bez
+  dalsich prekladu.“* · *„nevim jak resite to co se pro nejakou cast nehodi, ale mozna bude pro jinou tak aby session o tom vedeli“*.
+- **Co:** (1) texty čtení, životní runy a výkladů jsou ve třetí osobě; řádek „Viděl jsem…“ v `RUNAR_DESIGN.md` „Hlas a styl“ nahrazen. (2) Hesla `docs/runy/`
+  se píšou anglicky a islandsky, výjimka z CLAUDE.md §31 (docs česky); první převedená je Isa, Tiwaz po schválení stavby. (3) `docs/zasobnik.md`: věc, která
+  se nehodila tam, kam vznikla, ale je dobrá, má jeden řádek; kdo ji použije, zapíše kam. `uz_vime.js` ho prohledává spolu s hesly run a postupy — do
+  dneška je neprohledával.
+- **Hranice:** produkční prompt první osobu nevyžaduje (v `runar-character.js` nenalezena); uvítací věty a okno „Where to start“ v první osobě jsou, owner o nich
+  nerozhodl (kostra V4 ot. 84).
+- Affected doc(s): `RUNAR_DESIGN.md`, `CLAUDE.md`, `docs/postup-zivotni-runa.md`, `docs/zasobnik.md`, `docs/runy/isa.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` — týž den.
