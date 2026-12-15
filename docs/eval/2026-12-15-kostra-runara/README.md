@@ -197,6 +197,13 @@ statická mapa vztahů 25×25“, ř. 87 Kříž „Jak se čte“).
    změnil H155 (vazby runa na runu se doplňují do hesel) → opravit; rozpor 4J4 (čtení na hmotném obrazu) × Kompas v obrazech odmítnutý 7. 12.
    → ❓ do závěrečné zprávy (má střed výkladu obraz?), nerozhodovat. Obsah karty výkladů dál rozhoduje CODE-read; po převodu mu poslat, co se změnilo.
 
+**Od CODE-read, 2026-12-15 pozdě večer, psáno proti ac010a9 — chaos ve výkladech** (owner: *„chaos se musí řešit a předává se code tune!! systém
+musí být zase přehledný. hlavně pro V4!!!“*; ověřeno: lab výkladů má 1 034 řádků a 29 oddílů).
+7. **K9, lab výkladů:** platné je jen v kartě a v oddílech 22, 28 a 29; oddíly 1–21 a 23–27 jsou historie. Lab zkrátit na README „platí → karta
+   výkladů“ + „historie → odkazy“, historii do `docs/archive/` (nic se nemaže). Obsah karty výkladů a odpovědi na oddíl 29 dodá CODE-read;
+   noční běh dělá jen šablonu (EN + IS), převod a zkrácení. **K3/K2:** jádro 4J4 („čtení stojí na hmotném obrazu“) je psané pro single —
+   v `pravidla-textu.json` dostane pole „platí pro“ (single, runa dne, Lucerna…), výklady ve výchozím stavu ne, dokud owner nerozhodne oddíl 29.  <!-- doc-links:ok 2026-12-15 záměrně: plán, soubor vznikne v nočním běhu -->
+
 ## 8. Pravidla pro texty (rozbor `docs/audit/2026-12-15-pravidla-pro-texty/README.md`, CODE-read; ověřeno CODE-tune 2026-12-15 20:30–21:00)
 Owner: *„ja chci aby jsi identifikoval vsechna problemova mista a navrhl napravu, pak se zamyslel jestli to jde jeste lepe a poslal to code tune
 at se na to podiva a cele to znova prekontoluje!“* — text životní runy Isy měl „Two sisters … nine years ago“, zakázané nejméně 4×.
