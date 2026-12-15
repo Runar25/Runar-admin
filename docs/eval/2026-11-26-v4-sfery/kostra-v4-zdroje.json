@@ -1817,6 +1817,23 @@
      "nejistota"
     ]
    }
+  },
+  "H160": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz 2026-12-15); body 1, 2 a 4 odpovídají na mou zprávu o oddílu 25 (1 = jak rozumím „příběhu“, 2 = nové dvojice, 4 = otázka před čtením); owner výslovně chce pravidlo zapsat srozumitelně, ne jeho slovy",
+   "otazka": "„jak je mysleno something?“ a „jak by jsi popsal co je napeti a dynamika?“ jsou otázky, ne pravidla",
+   "puvod": {
+    "otisk": "33a4b118ac03",
+    "kde": [
+     "2026-12-15 19:18 session 19d97179",
+     "2026-12-15 19:28 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }

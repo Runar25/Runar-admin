@@ -398,6 +398,13 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      pokud referujes k necemu jako moje popisy tak nevim o cem mluvis. takze ty popisy maji mit nejake jmeno, ale ne moje nebo tovje popisy.“* ·
      *„vidim ze mame hrozny bordel v organicazi. a chtelo by to poradnou udrzbu tak aby jsi vedel kde co je, co ma byt kde zapsane“*
 
+160. **Výklady: jeden střed, kolem kterého se čtení točí — síla středové runy čtení začíná i končí, ostatní runy ji tvarují; jasný mantinel
+     z encyklopedie místo nejasných slov** (2026-12-15, odpovědi na oddíl 25): *„nez davat kazdemu aby se rozhodl jak to bude vnimat jasny mantnel.
+     proto delame encyklopedii run kde ma byt presne dane jak budeme chapat vsechny tyhle detaily“* · *„jak je mysleno something? … ja z toho
+     necitm napeti a dynamiku“* · *„u spredu mi prijde ze je potreba mit nejaky bod kolme ktereho se to "toci" … a "stredova" runa kde jen jeji
+     "sila" je to kde to zacina a konci. ostatni runy ji tvaruji“* · *„nechci aby jsi to zapisova jak jsme to rekl,a le aby to bylo tak jak se
+     kazdy pochopi.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

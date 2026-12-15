@@ -937,3 +937,18 @@ recept vazeb do `docs/postup-zivotni-runa.md` oddíl 11. Oddíly 23–25 jsou zk
 **Jméno textů run:** texty run v Kolekci se jmenují **statický popis run** (owner 2026-09-23, hlavička `RUNAR_POPISY_RUN.md`); „ownerův
 popis“ v oddílech 23 a 24 je špatné jméno (owner 2026-12-15: *„ja zadne popisy nedelam“*).
 **Hranice:** tři ruční texty, jeden autor.
+
+## 26. Napětí a dynamika; přesně místo „something“ (2026-12-15) — čeká na ownera
+**Owner (H160):** *„jak je mysleno something? … ja z toho necitm napeti a dynamiku. jak by jsi popsal co je napeti a dynamika?“* a mantinel
+z encyklopedie místo toho, aby si každý vykládal po svém.
+**Napětí:** v textu je něco v sázce a není rozhodnuté, jak to dopadne; dvě síly táhnou proti sobě a text drží čtenáře v bodě, kdy to může jít
+oběma směry. Oddíl 25 napětí rozpustil hned ve třetí větě (*„it shows whether …“*) a „something“ neřeklo, co je v sázce.
+**Dynamika:** na konci je situace jiná než na začátku; každá věta ji posune o krok (stav → zásah → nová situace) a rychlost runy je slyšet
+(náraz = krátká věta). Jak napětí drží v delším textu, popisuje pracovní list životní runy oddíl 10.2 (portrét nedořekne, stránka obrací, konec
+ukazuje na stranu, která ještě nezazněla).
+**„Something“:** otevřenost nemá dělat mlhavé slovo, ale přesný význam bez určení, kde v životě se to děje. Berkana tedy není „something
+small“, ale *začátek, který potřebuje víc prostoru než síly* (význam runy; heslo Berkany zatím není).
+
+> **Berkana nese, Hagalaz působí:** A beginning needs room more than strength. This one has just been given its room: no shape yet, no name. Then the blow comes from outside, uninvited and too early. Now one thing is at stake that nobody could have known before: was it small because it was weak, or only because it was new?
+
+**Hranice:** jeden ruční text; význam Berkany zatím z jejího statického popisu (`RUNAR_POPISY_RUN.md`), ne z hesla.
