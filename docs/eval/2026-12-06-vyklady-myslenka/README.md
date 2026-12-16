@@ -1243,3 +1243,26 @@ v zadání žádný příklad slova nebude.
 **Co dál:** (1) bez příkladu slova; (2) cena u Isy s Tiwazem: zadání musí říct, co je u **těchto** sil v sázce (směr se pohne, zastavená věc ne), ne
 obecně „volba zavře ostatní cesty“; (3) K1 (otázka) dopadla jako „What does … reveal“ — obě strany neudržela, to je jeden běh.
 **Hranice:** 6 textů, jeden model; slepý čtenář je nečetl.
+
+## 35. Kritika druhého kola (P24) — silná a slabá místa (2026-12-16)
+**Owner:** *„kritika. slaba silna mista!“*
+**Pořadí:** A3 > A2 > B1 > A1 > B2 > B3.
+
+**Silné:**
+1. A3 je jediné celé čtení: přesné slovo (*a beginning*), úder něco bere (*„the promise that openness will keep it safe“*), konec bez útěchy
+   a bez poučky (*„It can be real without being secure.“*). Napětí i cena jsou tam.
+2. Konce se dvěma stranami drží napětí: A2 *„may be smaller now, and it may be more sound“*, B1 *„may have gained a clear purpose, or may have lost…“*.
+3. Čtenář z textu zmizel 6/6; obraz ani útěcha nejsou; pořadí drží.
+
+**Slabé:**
+4. **Isa jako smlouva:** B1–B3 mluví jazykem smlouvy (*terms, commitment, options*) — suché, slovníkové, bez napětí. Příčina: můj příklad
+   *agreement* v zadání (oddíl 34).
+5. **Opsaný vstup:** *„neither broken nor settled“* (B2, B3) je skoro doslova věta, kterou model dostal (*„nothing is lost and nothing is settled“*).
+6. **Šablona slovesa:** *„strips away / strips it of“* ve 4 ze 6 textů — úder má pokaždé stejné sloveso.
+7. **Úder bez rytmu:** věta úderu je stejně dlouhá jako ostatní (B2 je nejdelší); dynamika ani rychlost runy není slyšet (paměť `co-dela-cteni-silnym` bod 7).
+8. **Síla, která drží, jen opakuje svou definici** (*„Its terms stay open… its limits are clear“*) — nic nepřipraví na úder; u Jery zbylo *„earlier terms“*.
+9. **Cena u Isy obecná** 3/3 (*„everything else is excluded“*).
+10. A1: *„may be a strength or a weakness“* je prázdná dvojice a otázka *„What does the demand reveal…“* obě strany nedrží. B3: *„It now names one commitment“* — sloveso *names*, které hlídač slov zná jako šablonu modelu.
+
+**Co by to opravilo (návrh pro třetí kolo):** bez příkladu slova; význam run v zadání psaný tak, aby nevadil doslova; věta úderu krátká;
+síla, která drží, má udělat něco, na co pak úder dopadne; cena u těžkého středu = co je v sázce právě u těchto sil.
