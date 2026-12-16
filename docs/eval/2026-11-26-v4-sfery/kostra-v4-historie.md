@@ -461,6 +461,17 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      „Anatomie životní runy“): *„sekera je pribeh o lodce a nekom kdo ji prisel vysekat. co to ma spolecneho s zivotni runou?“* · *„neni to ono. hodne opakovani.“* ·
      *„zkusime jiny pohled.“* · *„nemela by o me nic tvrdit, ale mel bych se dozvedet co runa reprezentuje a melo by to byt receno takovou formou aby se v tom clovek hledal.“*
 
+174. **Heslo Isy, oddíl „Meaning without images“ (M1–M5) schválený**
+     (2026-12-16, odpověď na otázku 1 „Schvaluješ řádky M1–M5?“): *„1. ok schvaleno.“*
+
+175. **Každý návrh a zkouška nese štítek: co se testuje, odkud se bralo a podle čeho; když agent neví, odkud brát, je to díra kostry**
+     (2026-12-16, k měření tří agentů): *„to ze to sam vezme mi nevadi, ale to ze nevi odkud to brat je problem. jeden zdroj pravdy.“* ·
+     *„ale agent nenapsal teda kde to vzal a co stim dela je to tak? nema to stitek. treba testujeme znemu. testujeme spread atd..“*
+
+176. **Chleba v troubě u Jery nevadí; Kenaz V4 je předloha, podle které se budou dělat ostatní runy**
+     (2026-12-16, odpověď na otázku 2 o obrazu chleba v bance): *„hele me chleba v troube nevadi. ale nemam kontext.“* ·
+     *„prave proto delame kenaz ktery ma byt predloha pro to jak se a podle ceho budou delat ostatni runy, kenaz v4.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

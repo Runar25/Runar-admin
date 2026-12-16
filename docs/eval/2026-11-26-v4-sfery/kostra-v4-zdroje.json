@@ -2017,6 +2017,52 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H174": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; odpovídá na mou otázku 1 s tabulkou M1–M5 z docs/runy/isa.md oddíl 2",
+   "vyklad": "The five principles of Isa in \"Meaning without images\" (M1 it stops and stays as it was; M2 effort finds nothing to hold; M3 the urge to act grows anyway; M4 one thing is left in view; M5 it asks: change it, or leave it?) are approved as written in English. They are a valid source for every text about Isa. Other sections of the entry are not approved by this.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "881535d9737d",
+    "kde": [
+     "2026-12-16 22:27 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H175": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; reaguje na měření tří agentů (lab 2026-12-16-zdroje-podle-prace)",
+   "vyklad": "A writer taking material on their own is acceptable; not knowing where to take it from is the defect, because the skeleton must name one source for every kind of content, including what to do while an entry is missing. Every draft or test carries a label: what is being tested (a change, a spread, a new text), what it follows (v2, V4, mixed) and where each part came from. An unlabelled draft is not shown to the owner.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "c7c489651819",
+    "kde": [
+     "2026-12-16 22:27 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   },
+   "otazka": "„je to tak?“ se ptá, jestli agenti štítek neměli (měli ho jen proto, že jsem o něj požádal); požadavek štítku a jednoho zdroje je v témže tahu bez otazníku („jeden zdroj pravdy“)"
+  },
+  "H176": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena; odpovídá na mou otázku 2 o chlebu u Jery; navazuje na H80 (zkouší se na Kenazu)",
+   "otazka": "owner sám říká, že nemá kontext — chleba je proto „nevadí“, ne schválení obrazu; jádro bodu je Kenaz jako předloha",
+   "vyklad": "The bread in the oven for Jera is not a defect to remove now (the owner lacks context, so it is not an approval either). The point that matters: Kenaz in V4 is the pattern for how and from what every other rune will be made, so Kenaz must show for every piece where it was drawn from, how it was made and in what state it is, in a form another rune can reuse.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "97f3050e0a8e",
+    "kde": [
+     "2026-12-16 22:27 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

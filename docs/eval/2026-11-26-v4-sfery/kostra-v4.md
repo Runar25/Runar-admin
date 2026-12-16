@@ -3,7 +3,7 @@
 **Owns only:** what is valid in the V4 system **now**, and where. This file carries the goal, the circle and the core (valid for everything); each concept has its own **card**
 in the folder [kostra-v4/](kostra-v4/). The owner's words verbatim live only in [`kostra-v4-historie.md`](kostra-v4-historie.md). Why it is built like this:
 [`kostra-stavba-navrh.md`](kostra-stavba-navrh.md) (until 2026-12-13 the skeleton was one file of 37 thousand characters, and the spreads lived only in the lab for two days).
-The map and the cards are written in English, each with an Icelandic twin file, like everything texts are drawn from (H169); Czech stays only in the register of the owner's words ([`kostra-v4-historie.md`](kostra-v4-historie.md)). What is true is pointed to from one place, `kostra/KOSTRA.md`; whoever drafts a text draws only from the sources it names and says whether the draft follows V4, today's app (v2) or both (H172).
+The map and the cards are written in English, each with an Icelandic twin file, like everything texts are drawn from (H169); Czech stays only in the register of the owner's words ([`kostra-v4-historie.md`](kostra-v4-historie.md)). What is true is pointed to from one place, `kostra/KOSTRA.md`; whoever drafts a text draws only from the sources it names and says whether the draft follows V4, today's app (v2) or both (H172). Every draft or test is labelled with what it tests, what it follows and where each part came from; a writer who cannot tell where to take something from has found a hole in the skeleton, not a licence (H175).
 
 **How to read:** (1) this map; (2) the card of the concept you work on — it is complete: what it is, what is in the app today, what is valid in V4, the gaps;
 (3) labs and source material are **working and not valid** until their result is in the card; (4) the register and the index of sources are only origin.
@@ -39,7 +39,7 @@ with commits in the last 14 days that is neither on a card nor on the table · a
 - **Each part adds something new and goes deeper**, none repeats the previous one (H101), not even in other words. People carry heavy things inside and they cannot be seen on them: each must find them and take them off alone; we only shine a light and show a direction, without anxiety (H128). The goal is that people come back because they take something away from the app (H11).
 - **What we want to pass on** (H91): runes in today's clothes, which gently lead a person to look at ordinary life experience differently too. When the person asks how they should see it, that is the moment **to show them directions**. The first theme is an open cycle, that is
   a thing put off for later; more will follow. Whether it works, we are only finding out (H99). The image is only a form for making the reading more interesting and bringing Icelandic nature into it (H108).
-- **Tested on Kenaz** (H80). Proposals and first tests are done by the lab without API calls (H35, H41); the owner tries Kenaz directly in the app (H113); all of V4 goes out only after his approval (H33).
+- **Tested on Kenaz** (H80). Kenaz is the pattern for how and from what every other rune is made, so each Kenaz piece must show its source, how it was made and its state (H176). Proposals and first tests are done by the lab without API calls (H35, H41); the owner tries Kenaz directly in the app (H113); all of V4 goes out only after his approval (H33).
 
 ## Cards
 | card | about | state |
@@ -105,7 +105,7 @@ The figure „X does not Y; it only Z“ is allowed: only the same structure rep
 What is being worked on now and has no card yet (at most 10 rows; if the concept survives, it gets a card; if not, the row disappears).
 | what | where | who |
 |---|---|---|
-| **rune encyclopedia** — the entry of each rune as the source of truth for the life rune, the reading, the Lantern, spreads and the 1:1 reading, only EN and IS; the first entry is Tiwaz, the second Isa (the first in the new structure: meaning without images, anchored words, life situations, images separately, tempo, safeguards). Rune by rune | entries `docs/runy/tiwaz.md`, `docs/runy/isa.md` · procedure `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
+| **rune encyclopedia** — the entry of each rune as the source of truth for the life rune, the reading, the Lantern, spreads and the 1:1 reading, only EN and IS; the first entry is Tiwaz, the second Isa (the first in the new structure: meaning without images, anchored words, life situations, images separately, tempo, safeguards). Rune by rune; Isa "Meaning without images" approved (H174) | entries `docs/runy/tiwaz.md`, `docs/runy/isa.md` · procedure `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
 | **whole-Rúnar skeleton** — rebuild done 2026-12-16; what it left open is in section 3 of [the report](../2026-12-15-kostra-runara/ZPRAVA.md) | [report](../2026-12-15-kostra-runara/ZPRAVA.md) · [plan](../2026-12-15-kostra-runara/README.md) | CODE-tune |
 | **open fan** (formerly hidden concepts) — a word in the text that, when tapped, shows 2–3 places in life where the same meaning holds; written in advance, without a model call. The owner's idea (H164); we are looking for where to use it | [working sheet](../2026-12-14-encyklopedie-run/zivotni-runa.md) section 20 · `docs/zasobnik.md` no. 2 | Rúnar V4 (CODE-read) |
 

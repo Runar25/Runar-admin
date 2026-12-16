@@ -15,7 +15,7 @@ comes once the English content is approved, and is written anew, not translated.
 of the year). Before it Nauthiz, after it Jera. **Heavy rune** (core 4J5): no comfort, no promise. *It need not mean an end* comes from the
 owner's description and may be said.
 
-## 2. Meaning without images 🔶
+## 2. Meaning without images ✅ (owner 2026-12-16, H174)
 What happens in a life when Isa is there. No ice, no water, no winter: those are images (section 6).
 | # | principle | in a life | origin |
 |---|---|---|---|
