@@ -560,7 +560,10 @@ def rozhodni(vstup):
             # 0 změněno. Položky BACKLOGu jsou stav úkolu, ne pravidlo ani rozhodnutí; síla shody (3–6 slov) ani záznam téhož dne užitečné
             # od planých neoddělily, proto se jinak nic nemění. Co je nového, dál určuje celý kánon (novy_text výš).
             # Přeměřit: python -X utf8 scripts/utils/sum_hooku.py <od-data>.
-            hh = bez_kotev(novy_text_hity(nt, [r for r in radky if r[0] != 'RUNAR_BACKLOG.md']), KOD_SKRIPTU or volny)
+            # 2026-12-16 (CODE-tune, K10 přestavby): ani DECISIONS — je to log „proč“, ne pravda (ta je v kartách kostry); podobný starší záznam
+            # neznamená, že nový text píšu podruhé. Měřeno sum_hooku.py od 2026-12-01: „podobná místa“ 78 zarážek, 43 (55 %) zopakováno beze
+            # změny; v přestavbě 2026-12-16 ukazovala skoro vždy související záznamy DECISIONS. Přeměřit: python -X utf8 scripts/utils/sum_hooku.py 2026-12-17
+            hh = bez_kotev(novy_text_hity(nt, [r for r in radky if r[0] not in ('RUNAR_BACKLOG.md', 'RUNAR_DECISIONS.md')]), KOD_SKRIPTU or volny)
             if hh:
                 s['novy_ukazan'] = (s['novy_ukazan'] + [klic_nt])[-50:]
                 zpravy.append('⛔ TEXT, KTERÝ ZAPISUJEŠ, MÁ PODOBNÁ MÍSTA V KÁNONU — napřed ověř, že nepíšeš podruhé, a co tam stojí, ať nepíšeš proti tomu (§20).\n'
@@ -723,7 +726,8 @@ def samotest():
     p2({'type': 'user', 'message': {'content': 'jinak 30 dní na smazání je dobré, třeba bude chtít uživatel svůj účet obnovit? jak se postupuje v takových případech?'}}); p2(UZ)
     chk('23. shoda jen ve 2 obecných slovech z dlouhé zprávy = šum, nezastaví', Wz('k1', 'memory/x.md', lambda t, sid, **k: V2(t, sid, **k)) is None)
     # 35–38: nový text zapisovaný skriptem (2026-10-11: DECISIONS (44) zapsán s úzkým hledáním, opraven až (45))
-    io.open(kd + '/RUNAR_DECISIONS.md', 'w', encoding='utf-8').write(
+    # 2026-12-16: podobné místo se hledá v kánonu bez DECISIONS (log „proč“) — testovací řádek proto stojí v RUNAR_DESIGN.md
+    io.open(kd + '/RUNAR_DESIGN.md', 'w', encoding='utf-8').write(
         '- **Ověřeno:** útok obrácenou pákou — chyba podstrčená do čisté kopie (mrtvý klíč UI_TEXT) smoke shodí, sdílený strom ne.\n')
     def skript(sid, obsah):
         sk = os.path.join(STAV, 'Temp', 'claude', 'nt_' + sid + '.py')
@@ -733,15 +737,19 @@ def samotest():
             '## (44) Kontroly pod útokem: chyba podstrčená do čisté kopie repa musí kontrolu shodit, smoke ji pouští sám při změně kontroly.' + chr(10) +
             '"""' + chr(10) + 'cv.zapis("RUNAR_DECISIONS.md", s, "CODE-read", R)' + chr(10))
     d = skript('n1', novy)
-    chk('35. nový text podobný řádku v kánonu → ukáže to místo', d and 'PODOBNÁ MÍSTA' in d and 'RUNAR_DECISIONS.md:1' in d)
+    chk('35. nový text podobný řádku v kánonu → ukáže to místo', d and 'PODOBNÁ MÍSTA' in d and 'RUNAR_DESIGN.md:1' in d)
     chk('36. týž skript podruhé projde', skript('n1', novy) is None)
     # 66: tentýž text, ale podobné místo stojí jen v BACKLOGu → nezastaví (2026-12-03, šum: 10 z 11 takových zarážek beze změny)
-    _JMENA = ['RUNAR_DECISIONS.md', 'RUNAR_BACKLOG.md']
+    _JMENA = ['RUNAR_DESIGN.md', 'RUNAR_BACKLOG.md']   # 2026-12-16: kánonový řádek testu stojí v DESIGN (DECISIONS se neprohledává)
     def _prepis(cesta, text): io.open(cesta, 'w', encoding='utf-8').write(text)   # jen dočasná kopie kánonu testu (kd)
     _fd, _fb = os.path.join(kd, _JMENA[0]), os.path.join(kd, _JMENA[1])
     _dec, _bl = io.open(_fd, encoding='utf-8').read(), io.open(_fb, encoding='utf-8').read()
     _prepis(_fb, _bl + _dec); _prepis(_fd, '- jiný záznam\n')
     chk('66. podobné místo jen v BACKLOGu → nezastaví', skript('n66', novy.replace('(44)', '(66)')) is None)   # jiný obsah: hook ukazuje jednou na obsah
+    # 2026-12-16 (K10): podobné místo jen v DECISIONS (log „proč“) → nezastaví
+    _prepis(os.path.join(kd, 'RUNAR_' + 'DECISIONS.md'), _dec); _prepis(_fd, '- jiný záznam\n')
+    chk('66b. podobné místo jen v DECISIONS → nezastaví', skript('n66b', novy.replace('(44)', '(67)')) is None)
+    _prepis(os.path.join(kd, 'RUNAR_' + 'DECISIONS.md'), '- jiný záznam\n')
     _prepis(_fb, _bl); _prepis(_fd, _dec)
     kotva = ('a = "- **Ověřeno:** útok obrácenou pákou — chyba podstrčená do čisté kopie (mrtvý klíč UI_TEXT) smoke shodí, sdílený strom ne.' +
              chr(92) + 'n"' + chr(10) + 's = cv.cti("RUNAR_DECISIONS.md", R)' + chr(10) + 'cv.zapis("RUNAR_DECISIONS.md", s.replace(a, a + "x"), "CODE-read", R)' + chr(10))
