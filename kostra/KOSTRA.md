@@ -32,7 +32,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | thought ✦ · Mirror · Lantern (Ask) · return (journal, week) · emotions | cards `myslenka.md` · `zrcadlo.md` · `lucerna.md` · `navrat.md` · `emoce.md` in `docs/eval/2026-11-26-v4-sfery/kostra-v4/` | see each card | CODE-read (V4) |
 | spreads | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` · app today: `RUNAR_SPREADY.md` | MOVING | Runar-read |
 | spheres and images | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · how to write an image: `docs/postup-obraz.md` | STABLE | CODE-read (V4) |
-| life rune | `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · procedure: `docs/postup-zivotni-runa.md` | MOVING | Rúnar V4 |
+| life rune | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · procedure: `docs/postup-zivotni-runa.md` · app today: `buildLifeRunePrompt` in `v2/runar-character.js`, one generated text, kept forever (`RUNAR_DESIGN.md` `Life Rune`) | MOVING | Rúnar V4 |
 | measuring, tests, blind readers | `docs/eval/2026-11-26-v4-sfery/kostra-v4/mereni.md` · experiments: `docs/kostra/` · `docs/postup-agenti.md` · `docs/slepy-ctenar.md` | STABLE | all |
 | tree of life | `RUNAR_TREE.md` | STABLE | CODE-tree |
 | tiers, credits, prices | numbers only in `v2/runar-config.js` · business: `RUNAR_PRICING.md` | STABLE | CODE-tune |
