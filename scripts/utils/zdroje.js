@@ -251,7 +251,14 @@ function test() {
 
 // ---------- CLI ----------
 if (require.main === module) {
-  const a = process.argv.slice(2), opt = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
+  // 2026-12-16 (nález CODE-read, §19.2 tichá zelená): rozcestník psal --rune, nástroj četl jen --runa — „--rune Isa“ dal balíček bez runy
+  // a „nothing missing“, exit 0. Přepínače mají anglické jméno (jako rozcestník) i české; neznámý přepínač = chyba, ne tiché pominutí.
+  const PREP = { '--rune': '--runa', '--runes': '--runa', '--part': '--cast', '--purpose': '--ucel', '--relation': '--vztah', '--n': '--verze', '--new': '--nove', '--check': '--over', '--list': '--seznam' };
+  const ZNAME = new Set(['--runa', '--cast', '--ucel', '--vztah', '--verze', '--nove', '--over', '--seznam', '--test']);
+  const a = process.argv.slice(2).map((x) => PREP[x] || x);
+  const nezname = a.filter((x) => /^--/.test(x) && !ZNAME.has(x));
+  if (nezname.length) { console.log('CHYBA: neznámý přepínač ' + nezname.join(', ') + ' — známé: ' + [...ZNAME].join(' ') + ' (a anglicky ' + Object.keys(PREP).join(' ') + ')'); process.exit(1); }
+  const opt = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   if (a[0] === '--test') test();
   else if (a[0] === '--seznam') { const t = tabulka(cti('kostra/KOSTRA.md') || '') || []; t.forEach((x) => console.log(x.druh + ' ' + x.verze + (x.odlozeno ? ' (odloženo)' : ''))); }
   else if (a[0] === '--nove') {

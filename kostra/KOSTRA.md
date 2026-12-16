@@ -49,7 +49,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 
 ## Sources by kind of work
 **The only place that says where a writer may look** (H172, H175, H179). Whoever drafts a text (session, agent, Gemini, GPT) takes it from the
-package `node scripts/utils/zdroje.js <kind> <version> --rune <Rune>`, never from labs, origins, talks with Gemini or memory. The package holds
+package `node scripts/utils/zdroje.js "<kind>" <version> --rune <Rune,…> --part <part> --purpose "<what is tested>"`, never from labs, origins, talks with Gemini or memory. The package holds
 only approved rows; proposals are listed as not a source. If something is missing, the package says MISSING APPROVED SOURCE and the writer
 stops. Every draft starts with the package header (purpose, v2 or V4, rune, fingerprint).
 | kind | version | sources | rune meaning |
@@ -66,7 +66,7 @@ stops. Every draft starts with the package header (purpose, v2 or V4, rune, fing
 | rune entry | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/postup-zivotni-runa.md` · `RUNAR_POPISY_RUN.md` (origin, only for writing the entry) | entry |
 | rune of the day | V4 | postponed: no package until its card is MOVING again | — |
 
-**Label of a draft** (H175, H180) — built by the package script (`--cast`, `--verze`, `--vztah`), never invented:
+**Label of a draft** (H175, H180) — built by the package script (`--part`, `--relation`, `--n`), never invented:
 `Label: <kind> · <rune> · <part> · v<N> (<new | tunes vN | replaces vN>) · <V4 | v2> · <proposal | approved Hnnn | rejected Hnnn> · package <fingerprint>`.
 *Part* is the word the card or the entry uses (portrait, whole reading, sphere S1, centre); *N* counts earlier tries of the same kind and part
 in the entry's "Already thought and tried". The label stands at the top of the draft and above every sample in a message to the owner. When
