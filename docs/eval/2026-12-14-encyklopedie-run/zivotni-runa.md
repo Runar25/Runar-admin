@@ -1030,3 +1030,34 @@ From outside, no one can tell what has stopped for good and what has stopped for
 > still lying inside.
 >
 > Until now, they had only been looking at the ice.
+
+## 22. Isa potřetí: proč nesedí ani krátký text (2026-12-16 noc)
+Owner (H177): *„tvoje verze s obrazy neni dobra. jednoiu tam fdas mistnost, pak ruky chcu neco delat.“* · *„klasicky z extremu do extremu.“* · *„problem je ve stavbe vety ne to
+ze reknu ze se nejake slovo moc opakuje.“* · *„zadny agent nevi kam se ma koukat. kde ma hleda a kde ma zapisovat data. ty jsou nakonec vsude a nikde!“*
+### 22.1 Kritika Gemini ověřená na textu
+| co říká | sedí? |
+|---|---|
+| počítám slova místo stavby myšlenky, a tím skáču z extrému do extrému | ✅ závěr z čísel byl „pryč s příběhem“, náhrada byly čtyři výjevy bez spojení |
+| věty mají tutéž kolébku A + B | ✅ pět z devíti vět stojí na *…, and …* |
+| *ruce chtějí*, *někdo chodí* drží čtenáře zvenčí | ✅ |
+| 120 kontrol nic neříká o textu; opravené znění nikdo nečetl | ✅ kontroly hlídají zákazy, ne stavbu |
+| silné: kotva v týdnech narození a závěrečný paradox | beru; owner je nehodnotil |
+### 22.2 Co z toho plyne pro psaní
+1. **Zkouška přeházením:** když jde věty nebo odstavce přehodit a nic se nestane, není to myšlenka, ale seznam. Minulý text šel přeházet, portrét Tiwazu ne.
+2. **Každá věta vyplývá z předchozí** (*proto, protože, a když*), a vychází z jedné věci, kterou runa má sama: u Tiwazu šíp, u Isy holý tah.
+3. **Slovo se opakovat smí.** Vada je stejná stavba věty. Počty slov k hodnocení textu nepoužívat.
+4. **Výtka neznamená zákaz.** *Moc lodi* neznamená žádný obraz, ale obraz, který patří runě.
+### 22.3 „Nový nápad“, který nový nebyl
+Myšlenku o řece pod ledem jsem zapsal jako nový nápad N9 od Gemini. Stojí v samotném popisu Isy, varuje před ní heslo, které jsem psal, a hrubé hledání našlo podobné věty ve 119 souborech.
+Pravidlo „napřed ověř, že to nikde není“ jsem si den předtím zapsal sám a nepustil jsem ho. Náprava: heslo runy má oddíl 13, jediné místo pro všechno, co o runě padlo; N9 zrušen.
+### 22.4 Odmítnutý krátký text
+> Isa belongs to the weeks when the light in the north hardly comes, and the year itself seems to stand still.
+>
+> It is what stops, and stays exactly as it was. The sentence that was broken off. The room where nobody moves the chair.
+>
+> It is not a rune for a single day. It comes back, and each time it is something else that stops.
+>
+> The hands want something to do, and there is nothing to do. So someone goes to check, and comes back, and goes to check again, until
+> their steps have worn a path in the snow.
+>
+> What stopped has not changed. Isa keeps it whole, and keeps it from going on. It never does the one without the other.

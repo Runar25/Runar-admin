@@ -67,13 +67,12 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | image | carries | note |
 |---|---|---|
 | one upright line (the shape of the rune) | M1, M4 | nothing branches off it |
-| ice on moving water | M1, M2 | the textbook image. One sentence at most; a text built on it says what every Isa says |
+| ice on moving water | M1, M2 | see section 13, row 1; the textbook image. One sentence at most; a text built on it says what every Isa says |
 | a sentence broken off | M1 | strongest for things between people |
 | a stopped fall as a wall of ice · bubbles in a row under ice | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
 
 ## 7. Texts of the life rune 🔶 (new, 2026-12-15)
-Working English, not checked against a corpus; no Icelandic yet. One blind reader (part B) read 7.2; its third and fourth
-paragraphs were changed after that and have not been read again. Third person throughout: Rúnar describes,
+Working English, not checked against a corpus; no Icelandic yet. A blind reader (part B) read 7.2 without an error; one word changed after that at its suggestion (*Many* for *Most*). Third person throughout: Rúnar describes,
 he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 
 ### 7.1 Portrait
@@ -87,21 +86,21 @@ he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 >
 > When nothing moves, nothing can hide behind the movement. One thing is left standing, in plain sight.
 
-### 7.2 From the weeks of birth 🔶 (V4; sketch, another view)
-One short text instead of six parts. Isa is the subject throughout; things from life pass by in half a sentence and none of them stays. It begins with
-the half-month, because no earlier text said why this is a rune of birth. Drawn from sections 1 and 2 of this entry (M1, M2, M3).
-> Isa belongs to the weeks when the light in the north hardly comes, and the year itself seems to stand still.
+### 7.2 The stroke with nothing added 🔶 (V4; proposal 2026-12-16)
+One thought from beginning to end: the shape of the rune → why things stay → why it is a rune of birth → what can be seen. No scenes. From sections 1, 2 (M1, M2, M4)
+and the shape of the rune; the thought that other runes are built on this stroke is older (section 13, row 2).
+> Many runes are one upright stroke with something added to it: a branch, an arm, a tip that gives it somewhere to go. Isa is the stroke with
+> nothing added.
 >
-> It is what stops, and stays exactly as it was. The sentence that was broken off. The room where nobody moves the chair.
+> That is why things stay where they are when Isa comes. Whatever was under way has lost its next step and nothing else, so it stands there just
+> as it was, neither gone nor settled. Pushing at it changes nothing, because a push needs somewhere to go, and that is exactly what was never
+> added.
 >
-> It is not a rune for a single day. It comes back, and each time it is something else that stops.
+> Isa belongs to the weeks when the light in the north hardly comes and the year itself seems to stand still. That is why it is the life rune of
+> whoever was born in them.
 >
-> The hands want something to do, and there is nothing to do. So someone goes to check, and comes back, and goes to check again, until
-> their steps have worn a path in the snow.
->
-> What stopped has not changed. Isa keeps it whole, and keeps it from going on. It never does the one without the other.
-
-The six-part reading about a boat in the ice was turned down on 2026-12-16 (the boat took over the rune); texts and analysis: working list, section 21.
+> But a stroke with nothing added has nothing to hide behind either. Once everything around has gone still, the thing that stopped can be seen
+> for what it is. Isa keeps it whole, and keeps it from going on, and never does the one without the other.
 
 ## 8. Approved definitions ✅ (the owner, 2026-12-14: good as definitions, not as a reading)
 Source sentences for every layer. They are not read out as the life rune.
@@ -142,3 +141,21 @@ Three spheres and six forces: `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrst
 in Icelandic with notes: `docs/eval/2026-12-14-encyklopedie-run/runove-basne-is.md` (for live 1:1 readings; never named in a text for the
 reader).
 Other sources for Isa have not been checked.
+
+## 13. Already thought and tried — look here before proposing anything for Isa
+One place for every thought, image and text about Isa that came up anywhere, with what became of it. A thought that is in this table is not new; a new one is
+written here, not into a lab or a card. Before 2026-12-16 these lay in labs, the image bank and conversations.
+| # | thought or text | what became of it | where the detail is |
+|---|---|---|---|
+| 1 | under the ice the water may still be there, its movement cannot be seen (description of the rune); variant: from outside nobody can tell whether a river runs or there is nothing (Gemini 2026-12-14) | **known from the start, never new.** As an image it pulls towards Laguz (blind judges) and Jera (section 3). Here it means only: what was there is still there. The owner on the stream under the ice: not sure, it would have to prove itself in a good reading | section 3 · `docs/eval/2026-11-26-v4-sfery/knihovna/obrazy.json` (isa-v2-04) |
+| 2 | Isa is the single stroke many other runes are built on | proposed 2026-12-14 as a step in a set of variants the owner did not find interesting; the thought itself was not judged. Used in 7.2 | `docs/eval/2026-12-14-encyklopedie-run/README.md`, section 14 |
+| 3 | two sisters, nine years | ❌ owner: time and an invented family history | working list 18.7 |
+| 4 | the second, harder press during a power failure | ❌ technology; the thought stays as the first reaction (section 4) | working list 18.7 |
+| 5 | the wolf and the ribbon · the first rivers turning to ice | ❌ owner: neither | working list 18.7 |
+| 6 | the boat frozen in and the axe, six parts | ❌ owner: a story about a boat, what has it to do with a life rune. A boat frozen in at the harbour was already in the image bank | working list 21 |
+| 7 | short text of four small scenes: winter light, the chair, the hands, the path in the snow | ❌ owner: the images do not hold together, a room and then hands | working list 22 |
+| 8 | ice that can carry weight ("there is now a way across") | ❌ owner: the typical Isa everybody writes | working list 18.4 |
+| 9 | a child watching a fish under the ice · the spade on frozen ground · the unanswered letter in a snowed-in house | ❌ owner: bad images | `docs/eval/2026-11-26-v4-sfery/knihovna/stare/` |
+| 10 | a waterfall become a wall of ice · bubbles stopped under clear ice · a drop frozen at the tip of an icicle | 👍 owner: good; for single readings | `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` |
+| 11 | a clock on the wall that stopped and no one wound it | 👍 owner: quite liked, kept for now | same file |
+| 12 | Isa keeps a thing whole and keeps it from going on, never the one without the other | proposal of 2026-12-16; Gemini praised it, the owner has not judged it | 7.2 |

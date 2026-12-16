@@ -2063,6 +2063,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H177": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena; odpovídá na rozbor Isa × Gemini; vložený rozbor Gemini je podklad, ověřený v pracovním listu oddíl 22",
+   "vyklad": "Data about one thing must live in one place that everyone reads before proposing and writes to afterwards; for a rune it is its entry. In a text the fault is the sentence structure and scenes that do not hold together, not a word that repeats. A criticism of one thing does not forbid it: correcting one extreme must not produce the opposite one.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "a9cba5719332",
+    "kde": [
+     "2026-12-16 22:38 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

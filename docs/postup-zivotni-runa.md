@@ -98,6 +98,9 @@ Owner 2026-12-15: the reading fits together; above all it is still the best (H16
 0. **Who is the main character?** Asked before anything else: the rune, or a thing or person from the scene? In the six-part Isa a boat took over and the
    owner rejected it (H173). A thing passes through one part only; a story is used only when it is the rune's own (Týr for Tiwaz). Without one, the rune itself is the
    subject and small things from life pass by in half a sentence. The text also says why this is a rune of **birth**.
+0a. **Read section 13 of the entry first** ("Already thought and tried"). What stands there is not new; every new thought, image or rejected text is written there and nowhere else.
+0b. **Each sentence follows from the one before.** Test: shuffle the sentences; if nothing breaks, it is a list, not a thought. A word may repeat; the same sentence shape may not (H177).
+0c. **A criticism is not a ban.** "Too much boat" does not mean no image; it means an image that belongs to the rune. Word counts do not judge a text.
 1. **POINT:** a thing with at least three properties; each property is a piece of the meaning. Without three properties it will not carry the whole reading.
 2. **The BREAK** is looked for before the text: an action that cannot be taken back, from the rune's description. If the description does not have one, the owner is told; nothing is invented quietly.
 3. **The portrait has one DOOR for each further part** and does not give away the end of the break.
@@ -148,7 +151,7 @@ Owner: everything is written into the encyclopedia and that is our source of tru
    two files founded together, `<runa>.md` and `<runa>.is.md`; no Czech content is made. Tiwaz and Isa are both in
    this form (H169).
 1. Only what is valid is in the entry. 🔶 Structure after Isa: identity · meaning without images · what the words mean and how the rune differs from similar ones · too much and missing ·
-   life situations · images · texts by layer · approved definitions · beside other runes · tempo and voice · guardrails · backstage, contradictions.
+   life situations · images · texts by layer · approved definitions · beside other runes · tempo and voice · guardrails · backstage, contradictions · already thought and tried (H177).
 2. **A rejected text does not belong in the entry** — it stays in the lab's work sheet. When a text falls, it is deleted from the entry in the same commit.
 3. Every item has an origin (owner · source · our interpretation · unverified) and a state (approved · proposal · store).
 4. **Backstage (sources)** is for 1:1 interpretation and for honesty: we do not pass off a new meaning as attested. Claims from memory or from Gemini are

@@ -17,7 +17,7 @@ The map and the cards are written in English, each with an Icelandic twin file, 
 | a question for the owner | the card, section „Gaps and open“, next free number (last used: **86**; 75–77 belong to the spreads lab); what belongs to no card goes to „Open across cards“ |
 | analysis, variants, samples, measurements | a lab or source material (a row in the Map section below); quote the owner with the H number if it is in the register |
 | conversations with Gemini and GPT | `konzultace/` and a row in [`konzultace/README.md`](konzultace/README.md) |
-| **an idea worth trying** (H166) | into the card where it would belong, section „Waiting ideas“: next number **N** (last used: **9**), where it comes from and how to try it. If it fits several places, it lives in one and the others are named in its row. After the trial the row disappears: valid → a rule of the card, not valid → the lab with the reason |
+| **an idea worth trying** (H166) | into the card where it would belong, section „Waiting ideas“: next number **N** (last used: **9**, withdrawn), where it comes from and how to try it. **A thought about a rune goes only into section 13 of its entry** („Already thought and tried“), which is also read before proposing (H177). If it fits several places, it lives in one and the others are named in its row. After the trial the row disappears: valid → a rule of the card, not valid → the lab with the reason |
 | a good thing that has no topic | `docs/zasobnik.md` (one row; whoever uses it writes where) |
 | a decision that changes production | `RUNAR_DECISIONS.md` and a link from the card |
 

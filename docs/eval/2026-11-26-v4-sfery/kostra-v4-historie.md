@@ -472,6 +472,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-16, odpověď na otázku 2 o obrazu chleba v bance): *„hele me chleba v troube nevadi. ale nemam kontext.“* ·
      *„prave proto delame kenaz ktery ma byt predloha pro to jak se a podle ceho budou delat ostatni runy, kenaz v4.“*
 
+177. **Nikdo neví, kde hledat a kam zapisovat; text runy: vadí stavba věty, ne opakované slovo; výtka není zákaz** (2026-12-16 noc, k myšlence o řece pod ledem
+     zapsané jako nový nápad a ke krátkému textu Isy): *„tohle je veta co se v nasem systemu opakuje dokola“* · *„zadny agent nevi kam se ma koukat. kde ma hleda a kde
+     ma zapisovat data. ty jsou nakonec vsude a nikde!“* · *„klasicky z extremu do extremu.“* · *„problem je ve stavbe vety ne to ze reknu ze se nejake slovo moc opakuje.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

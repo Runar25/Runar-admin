@@ -29,7 +29,7 @@ and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are
 ### 7.1 Portrait
 — waits for the approved English.
 
-### 7.2 From the weeks of birth
+### 7.2 The stroke with nothing added
 — waits for the approved English.
 
 ## 8. Approved definitions (the owner, 2026-12-14: good as definitions, not as a reading)
@@ -46,3 +46,6 @@ and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are
 
 ## 12. Backstage
 — waits for the approved English.
+
+## 13. Already thought and tried — look here before proposing anything for Isa
+— kept only in the English file.
