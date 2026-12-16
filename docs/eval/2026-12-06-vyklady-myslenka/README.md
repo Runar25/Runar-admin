@@ -1111,3 +1111,55 @@ Berkana, Hagalaz, Algiz ze statického popisu run jako dočasný vstup labu (hyp
 Cena se nedá říct obecnou větou o volbě („everything else is left behind“ je nepravda); musí být cenou **tohoto** děje.
 **Hranice:** tři trojice, jeden autor, jeden druh čtenáře (téhož modelu); tentýž čtenář dal *„adds up“* jednou poznámku a jednou chybu —
 mezi běhy kolísá (§25 B), proto se dál opravuje jen to, co je jasné. T1 je otevřená: věta o ceně čeká na ownera, ne na další kolo čtenáře.
+
+## 32. Výklad tří run od modelu (gpt-6-sol), pokus P23 (2026-12-16) — čeká na ownera
+**Owner:** *„navrhni jak ma vypadat tohle cteni a zavolame API. at vidim jak to zni od modelu. to nas posune dal.“*
+Model z appky (`gpt-6-sol`), system = produkční `buildSysPrompt(null,'en')`, zadání níž; 2 trojice × 3 běhy = 6 volání. Jména run v zadání
+nejsou (hlídač slov: pojmenovat a zakázat vyslovit nejde, `RUNAR_DESIGN.md` „Slova“ bod 13). Skript a surové výstupy zůstaly v pracovní složce session (mimo repo); texty i zadání jsou celé tady.
+
+**Zadání A** (Berkana nese · Algiz drží · Hagalaz narazí):
+```
+THREE FORCES OF THIS READING
+Carrier (the centre of the reading): a beginning that needs room more than strength; it is real long before it is large, and it cannot be forced.
+Holding force: an edge that stays open: alert, letting the world in, and still knowing what does not belong.
+Striking force: something comes from outside, uninvited, and in a few moments changes what looked firm; afterwards it shows what had real roots.
+
+Write one short reading, four to six sentences, under 90 words, in which these three forces meet as one event:
+- Begin with the carrier: say plainly what it is, in a few exact words.
+- Then the holding force shapes it.
+- Then the striking force arrives and changes it. This is the turn of the reading: show what the strike takes away, closes off or lays bare in this event, not as a rule about life.
+- End with one open question that stands on that change and cannot be answered with yes or no.
+No image, no scene, no landscape, no people with a past. Nothing about the reader, no advice, no dates or durations.
+Return only the reading text.
+```
+Zadání B (Isa nese · Jera drží · Tiwaz narazí) je stejné, liší se tři řádky sil a věta *„The carrier is a heavy rune: no comfort and no promise of a better end.“*
+
+**Texty modelu:**
+> **A1** — A new agreement takes shape. You leave room for it to grow, while keeping its terms open to scrutiny. An unexpected objection strips away the part that rests on assumption. What remains has a firmer claim, but a narrower one. What can you still agree to?
+
+> **A2** — You have a new beginning, small but real. Your open boundary gives it room without admitting everything. Then an uninvited demand arrives, and the certainty around it falls away. What remains has roots, though it is still small. What becomes possible now that certainty is gone?
+
+> **A3** — A beginning takes shape, and it needs room more than force. You keep its edge open to what belongs, while you notice what does not. An uninvited change takes away the certainty that held it in place. What remains of this beginning has roots, but less shelter. What can you now see at its open edge?
+
+> **B1** — Your decision is stalled. What you set in motion still has its effect, but nothing settles by force. You choose one direction, and the other possibilities close before you know what this one holds. What remains unresolved when you can no longer keep every choice open?
+
+> **B2** — Your decision is stalled. Nothing is lost or settled, and pressing it changes nothing. What you have already set in motion continues to shape what remains possible, though you cannot hurry its result. Then you choose one direction, and that choice closes every other way forward. What remains unresolved when you can no longer keep those ways open?
+
+> **B3** — Your decision is stalled. Nothing is lost, but nothing is settled, and pressure changes neither fact. What you set in motion continues to shape what is possible. You choose one direction, and the others close; the delay no longer hides what that choice costs. What remains unresolved when those other choices are gone?
+
+**Předpovědi (zapsané v P23 před během) proti výsledku:**
+| | předpověď | výsledek |
+|---|---|---|
+| vím | model drží délku a stavbu | ✔ 6/6: střed → co drží → úder → otázka |
+| očekávám | první věty opíšou vložený význam skoro doslova | ✔ zčásti (A3 *„needs room more than force“*, B2 *„Nothing is lost or settled, and pressing it changes nothing“*) |
+| očekávám | otázky začnou stejně | ✔ 6/6 *„What …“*, z toho 5/6 *„What remains …“* nebo *„What can …“*; B 3/3 *„What remains unresolved …“* |
+| očekávám | vklouzne obraz nebo „still / beneath“ | ✘ obraz 0/6 |
+| tuším | těžký střed sklouzne k útěše | ✘ 0/3 útěcha |
+| nevím | jestli model udrží pořadí jako jeden děj | ✔ pořadí drží 6/6 |
+
+**Vada, kterou jsem nepředpověděl — hlavní nález:** model udělal z čtenáře podmět a dosadil mu situaci: *„Your decision is stalled“* (B 3/3),
+*„You have a new beginning“*, *„You leave room for it“*, *„You choose one direction“*, a vymyslel, o co jde (*„a new agreement“*, *„an unexpected objection“*,
+*„an uninvited demand“*). To je tvrzení o člověku (jádro 4J2) v 6 ze 6, přestože zadání říká *„Nothing about the reader“*. Ruční trojice tuhle vadu
+neměly, protože podmětem byla síla sama (*„A beginning needs room…“*, *„Something has stopped…“*).
+**Co z toho plyne (k ověření):** zákaz nestačí; zadání musí říct **kladně, co je podmětem** — síla středu a to, co se s ní děje, ve třetí osobě.
+**Hranice:** 6 textů, jeden model, jedno znění zadání; slepý čtenář je nečetl — vada podmětu je vidět bez něj.

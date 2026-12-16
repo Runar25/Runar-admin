@@ -427,6 +427,26 @@
    ],
    "datum": "2026-12-01",
    "zdroje": []
+  },
+  {
+   "id": "P23",
+   "nazev": "Výklad tří run od modelu: nese · drží · narazí, bez obrazu (gpt-6-sol)",
+   "sloty": [
+    "K2",
+    "K3",
+    "K4"
+   ],
+   "hypoteza": "vím: model drží délku a strukturu · očekávám: první věta opíše vložený význam středu skoro doslova; konce otázek začnou stejně (What …) · očekávám: aspoň v 1 ze 6 vklouzne obraz nebo „still / beneath“ · tuším: u těžkého středu (Isa) sklouzne konec k útěše v ≥ 1 ze 3 · nevím: jestli pořadí drží → narazí model sám udrží jako jeden děj",
+   "stav": "čeká na ownera",
+   "slozka": "docs/eval/2026-12-06-vyklady-myslenka",
+   "prompt": "lab (nové zadání výkladu, system = produkční buildSysPrompt EN)",
+   "n": "2 trojice × 3 běhy = 6 volání",
+   "vysledek": "pořadí nese → drží → úder → otázka model drží 6/6, obraz 0/6, útěcha 0/3; ale čtenář je podmětem a dostane vymyšlenou situaci 6/6 („Your decision is stalled“) — 4J2; otázky 6/6 „What …“. Lab výkladů oddíl 32",
+   "owner": "2026-12-16 „navrhni jak ma vypadat tohle cteni a zavolame API. at vidim jak to zni od modelu“",
+   "dalsi": "zadání kladně: podmětem je síla středu, třetí osoba; znovu 6 volání po ownerově ano",
+   "souvisi": [],
+   "datum": "2026-12-16",
+   "zdroje": []
   }
  ],
  "_zdroje": "Pole zdroje (od 2026-11-25): cesty k souborům, ze kterých pokus bere obsah vstupu (významy, popisy, obrazy). Stav zdroje vlastní kostra.json „zdroje_stav“. Povinné pro pokusy vzniklé od 2026-11-25; prázdný seznam = pokus nebere obsah z žádného zdroje mimo produkci."
