@@ -834,6 +834,11 @@ output = (r.stdout + r.stderr).strip()
 radky = [l for l in output.split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola cisel probehla'
 check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
+# 2026-12-16 (CODE-tune): RUNAR_DECISIONS.md drží 7 dní, starší záznamy přesouvá scripts/utils/rozhodnuti.py do archivu.
+# Samotest: přesun a zpětné spojení dají původní pořadí i obsah; druhé spuštění nic nemění.
+r = _beh([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'utils', 'rozhodnuti.py'), '--test'],
+         capture_output=True, text=True, encoding='utf-8')
+check((r.stdout.strip().split('\n') or ['archivace rozhodnutí'])[-1].strip(), r.returncode == 0, r.stderr[-300:] if r.returncode else '')
 
 # Seznam adminů je natvrdo v configu klienta i v každé admin edge funkci (ty config načíst nemůžou).
 # 2026-09-23 přibyla sedmá kopie (gpt-review, zrušen 2026-10-09) — shodu dřív nehlídalo nic.

@@ -1,0 +1,875 @@
+# RUNAR_DECISIONS — archiv 2026-12
+# Záznamy přesunuté z RUNAR_DECISIONS.md (scripts/utils/rozhodnuti.py). Neměnit — oprava = nový záznam v RUNAR_DECISIONS.md.
+# Co platí dnes, říká kostra (kostra/KOSTRA.md); tady je jen doklad, proč.
+
+## 2026-12-01 (1) — Hledání samo ke každé zprávě ownera; synonyma, nejlepší nálezy nahoře, zrušená rozhodnutí označená; přepisy po kusech
+
+- **Rozhodl:** owner 2026-12-01 *„jde to udělat ještě lépe?“* k systému z 2026-11-28 (5); podobu vybral CODE-tune (owner 2026-11-28: „najdi nejlepší řešení“).
+- **Proč (změřeno na skutečných dotazech):** (1) „runa dne V4“ = 332 řádků v 17 sekcích, týž záznam 4× — session to nečte; (2) „day rune“ 1 nález,
+  „runa dne“ 61, „rún dagsins“ 3 — jeden pojem, tři jazyky; (3) DECISIONS 2026-11-26 (8) vypadal platně, ač ho (9) zrušil; (4) uz_vime vynucoval
+  Stop hook jen před návrhem — na ownerovu otázku mohla session odpovědět z hlavy; (5) `soukrome/` a „Claude outputs/“ bez zálohy;
+  (6) přepisy nad ~512 MB (strop řetězce v Node) se v hledání i v rejstříku tiše přeskočily — největší session (758 MB) nešla prohledat.
+- **Co:** `uz_vime.js` — nahoře NEJLEPŠÍ NÁLEZY napříč vším, seskupené po záznamu (místo + počet řádků), pod tím vrstvy po 3 místech (`--vse` =
+  vše po řádcích, `--strucne` = 8 míst); synonyma `scripts/utils/pojmy.json` (skupina = jeden pojem, skóre počítá pojmy, ne slova); záznam DECISIONS,
+  který pozdější ruší („(N) neplatí“, „ruší (N)“, „opravuje (N) z DATUM“), nese ⚠ ZRUŠENO → kým. Hook `hooks/claude/runar-oznameni.py`
+  (UserPromptSubmit) ke každé zprávě ownera s aspoň 3 vzácnými slovy pustí `uz_vime --strucne` a 8 míst dá session do kontextu (~1 s).
+  Přepisy se čtou po kusech 32 MB (`najdi_v_konverzacich.radkySouboru`) — rejstřík 4 535 → 6 631 zpráv. Noční `zaloha_konverzaci.js` balí i
+  `soukrome/` a „Claude outputs/“ (šifrovaně, nový archiv jen při změně).
+- **Mez:** hledání je slovní, ne významové — co je řečeno úplně jinými slovy a není ve skupině synonym, nenajde (vektorové hledání by chtělo
+  model a posílání textu ven; zatím ne). Obsah souborů, které owner jen připojí (@soubor mimo repo), v rejstříku není — jen jeho zpráva s cestou.
+- Affected doc(s): memory/working-style.md.
+
+## 2026-12-01 (2) — Registr vad: každé hlášení se zařadí jednou (vada VDxx nebo „mimo“), přehled ukáže, co se vrátilo po opravě
+
+- **Proč:** owner 2026-12-01 *„tohle čtení hlášení děláme pořád dokola místo toho, aby to bylo jednou provždy hotové, tak aby se z toho dalo číst …
+  co navrhuješ?“* → *„1. ano 2. ano 3. dělej to ty“*. Do té doby se u hlášení ukládal jen stav a poznámka (stará zavřena „hromadně: staré,
+  zpracované v konverzacích“), takže každé načtení třídilo všechno znovu (kniha selhání 2026-12-01-203359).
+- **Co:** vady v `docs/kostra/kostra.json` mají stálé id **VDxx** (V už značí vstup), `kde` vznikají (banka · los · pokyn · kombinace · model · ask)
+  a u vyřešených `od` (datum opravy). Přibylo 16 vad z rozboru 350 hlášení (VD23–VD38). Vazba hlášení → vada bydlí JEN v
+  `docs/kostra/hlaseni.json` (id8, datum, verze; bez textů). `nacti_cteni.js --hotovo/--backlog` bez `--vada` neprojde a hlášení zapíše.
+  `verify_kostra.js`: hlášení s neznámou vadou nebo nezařazené = FAIL; hlášení k vyřešené vadě po datu opravy = POZOR „vrátilo se“; `--vady` = přehled.
+  Označování hlášení v DB dělá od teď i CODE-read (owner „3. dělej to ty“).
+- **Ověřeno:** `verify_kostra.js --test` 24 útoků (7 nových); registr sám ukázal VD04 šeď (5 hlášení po opravě) a VD15 tvrzení o čtenáři (3 po opravě).
+  Slepé ověření obecného soudce na 69 nahlášených + 69 nenahlášených čteních: správný druh u 6 z 19 ownerových vad, plané u 10 z 23 chválených
+  → obecný soudce jako automatická kontrola nestačí (`docs/eval/2026-12-01-rozbor-hlaseni/README.md`).
+- Affected doc(s): `CLAUDE.md` §29, `docs/kostra/KOSTRA.md` (generováno), `docs/eval/2026-12-01-rozbor-hlaseni/README.md` — v témže commitu.
+
+## 2026-12-01 (3) — P22: obrazy Kenaz se sférami v produkci, sféra viditelná pro admina (v5.25-kenaz-sfery)
+
+- **Rozhodl:** owner 2026-12-01 *„udělej mi to na Kenaz a já ho budu testovat na produkci“* a *„musím ale vědět, co testuju. U obrazu ať je
+  napsané zkráceně na začátku, že je to sféra … to stejné platí v reportu“*; obsah (obrazy, slova sfér, IS ověřená) dodal CODE-read
+  (`docs/eval/2026-12-01-kenaz-sfery/README.md`, pokus P22), zapsal CODE-tune.
+- **Co:** RUNE_IMAGES Kenaz — zápalka → svíčka; pochodeň, prasklina v hrnku, svíčka, prázdná židle = S1 „what the light shows“; výheň + skica
+  + hlína = S2 „creative power“; popel přes uhlíky, táborák, nápad na ubrousku = S3 „fire that needs feeding“. 12. sloupec banky = štítek
+  sféry (prompt ho nečte); admin ho vidí ve volbě obrazu („S1 · …“) a v READING COMPOSITION („sphere: S1 (…)“). Uhlíky, lampa nad hoblicí
+  a hobliny beze změny (owner „nech je tam“). Platí pro každého, kdo vytáhne Kenaz, ne jen pro admina.
+- **Výjimka z kontroly ㉤ (aspekt = klíč runy):** slova sfér v `k` Kenazu nejsou — záměrně, to je předmět testu. Výjimka jen pro řádky se
+  štítkem sféry, vypisuje se žlutě. Po vyhodnocení P22 se slova sfér buď stanou klíčem runy, nebo štítek i výjimka odejdou.
+- **Golden:** 8 ze 40 vzorků (výklady) mají jiný obraz — banka Kenaz má víc řádků, sáček obrazů se posunul; jiný rozdíl není
+  (`golden_dump.js` proti baseline, jen řádek IMAGE/MYND). Baseline obnovena. Stav P22 vede CODE-read v kostře pokusů; popis sloupců
+  banky stojí u RUNE_IMAGES v kódu (§20).
+- Affected doc(s): scripts/golden/golden_baseline.json.
+
+## 2026-12-01 (4) — Hagalaz bez útěchy: do zadání jen první půlka otázky runy (test v produkci, v5.26-hagalaz-no-comfort)
+
+- **Rozhodl:** owner 2026-12-01 na otázku „je u Hagalazu ‚co zůstane‘ kánon, nebo útěcha?“: *„otestujem bez útěchy“*; podobu vybral CODE-tune.
+- **Proč:** produkce sol (v4.89–v5.20) — konec Hagalazu nabídne nadějnou stranu v ~17 z 19 čtení, u každého tvaru konce (jedna možnost 2/2,
+  dvě 8/9, otázka 4/4, napětí 3/4) a u každého významu (disruption 8, clearing 6, transformation 4). Společné má 15 z 19 otázku runy v zadání
+  *„… — and what will remain when the storm has passed?“* (z Kolekce, `coll_rune`), kterou konec převypráví (*„…or it may still be holding“*);
+  těžký konec „without comfort“ to nepřebil. Předávka V4 (útěchu dělá tvar se dvěma možnostmi) se na solu nepotvrdila.
+- **Co:** `RUNE_Q_JEN_PRVNI = ['Hagalaz']` (runar-utils.js) — do zadání jde jen *„what is falling in your life now?“* / *„Hvað er að falla í lífi
+  þínu núna?“*. Text v Kolekci zůstává celý. Jen single bez vlastní otázky a s koncem, který otázku runy dostává (ne konec-otázka).
+- **Hranice:** n = 19, útěchu jsem počítal sám (ne slepý soudce). Konec-otázka (4/4 útěcha) otázku runy nedostává — tam tahle změna nic
+  nezmění; zůstane-li útěcha i jinde, další na řadě je význam (`clearing`, `transformation`) a obraz stromu s hlubokými kořeny.
+- **Vyhodnocení:** owner testuje v produkci; drží-li čtení bez útěchy, zůstane, jinak se vrátí a hledá se dál.
+- **Nasazeno 2026-12-01** (owner *„10. ano“*): `claude-proxy` v114 (P22, Kenaz se sférami) a v115 (tahle změna);
+  `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): RUNAR_BACKLOG.md.
+
+## 2026-12-02 (1) — Pravdivé obrazy: Berkana, Eihwaz a Kenaz (hlína) opraveny (v5.27-true-images)
+
+- **Rozhodl:** owner 2026-12-02 *„13. ano“* (opravit dva nepravdivé obrazy) a *„14. změň“* (obraz Kenaz s hlínou před testem P22).
+- **Proč:** kontrola pravdivosti celé banky (`docs/eval/2026-12-02-pravdivost-obrazu/README.md`): ovce na Islandu rodí v květnu, ne
+  v zimě; dřevnatý jeřáb se poryvem nepoloží a nenarovná; suchá hlína praská a teplo rukou ji vysouší víc.
+- **Co:** Berkana *„In the darkest of winter the ewes carry their lambs inside the warm sheep-house“* (význam nurturing, motiv lamb drží) ·
+  Eihwaz *„The young birch by the farmhouse bends low in the gust and rights itself…“* (resilience) · Kenaz S2 *„He works the clay with
+  wet hands until it stops cracking and holds its shape“*. IS Greynir OK, vazby v korpusu (README labu). Identita obrazu (sáček, volba
+  admina) se mění s IS textem — starý pin na tyto tři obrazy přestane platit.
+- **Nasazeno 2026-12-02:** `claude-proxy` v116; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- **Návrhy k 21 pochybným** čekají na ownerův výběr (README labu).
+- Affected doc(s): RUNAR_BACKLOG.md.
+
+## 2026-12-02 (2) — Po pathspec commitu už nezůstane v indexu starý balík promptu (post-commit + ㉞)
+
+- **Rozhodl:** owner 2026-12-02 *„Do this task here: Fix stale bundle left in git index after commit“*; provedl CODE-tune.
+- **Proč:** 3× za 2026-12-01/02 (po 8a6f87a, 4f8658b, da69230) `git status` ukázal `MM supabase/functions/_shared/prompt_skladani.mjs`:
+  HEAD i strom nesly nový balík, hlavní index starý (staged diff vracel změnu). Holý commit kterékoli session by na server poslal
+  starý prompt; smoke by to chytil až při pushi. Příčina: pre-commit od 2026-10-21 balík přegeneruje a git-adduje, ale při
+  `git commit -- <cesty>` dostane přidaný soubor jen dočasný index commitu, ne hlavní — táž mina jako sw.js 2026-08-02. post-commit
+  srovnával jen `sw.js` a `runar-verze.js` (podle čísla verze) a ㉞ hlídal jen ty dva. Nebyla to vada `commit_vlastni`.
+- **Co:** `hooks/post-commit.py` srovná index i u balíku, podle OBSAHU: index ≠ HEAD a strom = HEAD → `git restore --staged`
+  (cizí rozdělanou práci, kde strom ≠ HEAD, nechá). `scripts/verify_shared_tree.js` (㉞) tentýž stav hlásí jako minu; útok
+  v `protipriklady.py` (starší balík do indexu).
+- **Ověřeno:** dočasný klon s nainstalovanými hooky — pathspec commit zdroje promptu: balík v commitu, index čistý, ㉞ OK; cizí staged
+  práce v balíku zůstane staged. Obrácená páka: se starým post-commit týž commit nechá `MM` a nová ㉞ spadne. Útoky na ㉞ 3/3.
+- Affected doc(s): hooks/install-hooks.py.
+
+## 2026-12-02 (3) — Hagalaz: myšlenka ✦ už neroste z útěchy v Kolekci (v5.28-hagalaz-thought)
+
+- **Rozhodl:** owner 2026-12-02 *„8. neni problem utechy nekde jinde nez v obraze?“* (k testu *„otestujem bez utechy“*, 2026-12-01 (4));
+  podobu vybral CODE-tune.
+- **Proč:** je. Řádek ✦ (každý přihlášený tarif s `reading_thought`, admin taky) dostával u Hagalazu jako zdroj 3. odstavec Kolekce —
+  *„It is not punishment, and it does not say everything must fall. Some things remain because their roots go deep.“* To je útěcha
+  sama. Sol v4.89–v5.20 (produkce): ✦ 18/18 o tom, co zůstane nebo drží; v těle čtení ozvěny téhož odstavce (*„without calling it
+  punishment“*, *„not a verdict against you“*, *„without erasing everything“* ×2, *„not the loss of everything“*). v5.26 ubrala jen
+  druhou půlku otázky runy; tenhle druhý zdroj v zadání zůstal. Táž ✦ na totéž téma už v auditu `RUNAR_EVAL_LOG.md` 2026-10-07 (1)
+  (typ 2: Hagalaz 20/23); jeho typ 9 (*not a verdict / not a punishment*, vše Hagalaz), připsaný zákazům verdiktu, má doslovný zdroj tady. Obraz stromu s kořeny je v losu 9 z 80 zadání (seed), ✦ ve všech.
+- **Co:** `THOUGHT_ODSTAVEC` (runar-character.js) bez Hagalazu → ✦ z 1. odstavce (*„hail that falls without warning… changes what looked
+  solid“*). Text v Kolekci zůstává celý. Ve hře zůstávají významy `clearing` (22/80 zadání) a `transformation` (7/80) a obraz stromu.
+- **Hranice:** n = 18 čtení s ✦, útěchu jsem počítal sám; ozvěna v těle čtení je souběh, ne dokázaná příčina (bez obrácené páky).
+- **Vyhodnocení:** spolu s v5.26 v ownerově testu v produkci. Neudrží-li čtení bez útěchy, vrátit `Hagalaz: 2`.
+- Affected doc(s): RUNAR_BACKLOG.md.
+
+## 2026-12-02 (4) — Obrazy pravdivě a srozumitelně: 18 pochybných řádků banky + 2 EN (v5.29-clear-images)
+
+- **Rozhodl:** owner 2026-12-02 *„15. ano“* (navrhni opravy) a na otázku, které návrhy zapsat: *„7. udelej to tak aby jste to vsichni
+  pochopili“*; provedl CODE-tune.
+- **Jak jsem to pochopil:** zapsat všechny a měřítkem je, že obraz pochopí každý čtenář (model, soudce, člověk) napoprvé správně. Zkouška:
+  slepý čtenář (čerstvý subagent, jen 21 obrazů IS + EN, bez mých důvodů) u každého řekne, co se děje, co je nepravda, co je nejasné
+  a jestli IS = EN.
+- **Výsledek slepého čtení:** nepravdivé 0/21; špatně pochopitelné nebo IS ≠ EN 7: rostlina „flat to the glass“, „scree“ ≠ *skriða*
+  a kořeny bez vlastníka, *lágnætti* ≠ „bright small hours“, kámen u rokle (jak trhá rukáv), *„carry their lambs“* (čte se jako jehňata
+  v zimě — i v produkci od v5.27), *„it drops“* u břízy (čte se jako bříza — taky v5.27), neohrabaná IS u stromu (*átti*, *enn*). Vše
+  přepsáno. IS: Greynir 7/7 čisté; obrat bez dokladu v korpusu (*um bjarta sumarnóttina* 0×) nahrazen *í bjartri sumarnóttinni* (43×).
+- **Co:** 20 řádků `RUNE_IMAGES` (runar-character.js); seznam starých a nových znění je v labu `docs/eval/2026-12-02-pravdivost-obrazu/README.md`.
+  Golden 2/40 vzorků, jen řádek obrazu (baseline obnovena). Nechány: 2 Fehu a 74 Fehu (nález slabý).
+- **Hranice:** jeden slepý čtenář (Claude, islandština „dobrá, ne rodilá“, jak sám uvedl); jen znalost modelu. Téměř dvojice
+  (Hagalaz élið × kroupy, dva Thurisaz s růží) nechány — jiná sezóna, nic nepravdivého.
+- Affected doc(s): RUNAR_BACKLOG.md, docs/eval/2026-12-02-pravdivost-obrazu/README.md.
+
+## 2026-12-02 (5) — Obrazy z pěti domén (Land, Craft, Hearth, Wayfaring, Body); moderní obrazy zatím vyřazené
+
+- **Rozhodl:** owner 2026-12-02 k návrhu Gemini (`docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-pet-domen.md`):
+  *„1. všech pět 2. moderní asi zatím vyřadíme a budeme doplňovat až později 3. ano předej“* (V4).
+- **Co:** nové obrazy (sféry v2, P22, a dál) berou hmotu z pěti domén: Land (krajina, živly, zvířata) · Craft (nástroje, dílna, kov, dřevo,
+  vlna, kámen) · Hearth (dům, oheň, jídlo, nádoby, dveře) · Wayfaring (cesta, loď, lano, brod, náklad) · Body (dech, ruka, zrak, chůze, únava
+  — tělo postavy ve scéně, nikdy tvrzení o čtenáři, J2). Moderní technika (telefon, auto, kancelář, plast, výpadek proudu…) zatím ne.
+  Rozšiřuje 2026-11-26 (6) (V4: Land a Craft, Current zatím ne) — předáno V4. Mění postup obrazu 2.4 („dnešní doba“) pro nové obrazy:
+  scéna, kterou člověk zná, ale bez moderní techniky.
+- **Vynucuje:** `scripts/verify_obrazy_navrh.js` (pole domena povinné, moderní slova = FAIL; 10 útoků).
+- Affected doc(s): `docs/postup-obraz.md` oddíl 5 bod 8 — v témže commitu.
+
+## 2026-12-02 (6) — P22: Kenaz v produkci jen na třech obrazech sfér, ostatních 12 vypnuto, ne smazáno (v5.30-kenaz-three-spheres)
+
+- **Rozhodl:** owner 2026-12-02 (session CODE-read) *„1. pak bude potřeba vypnout ostatní obrazy. nechci je úplně odstranit, něco půjde
+  přepracovat.“*; obrazy navrhl CODE-read (`docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json`, prošly `verify_obrazy_navrh.js`) a předal
+  CODE-tune k zapsání; provedl CODE-tune.
+- **Co:** v bance S1 *„Under the lamp, a hairline crack shows in the cup.“* (přepis téže scény na místě — id obrazu se nemění), nově
+  S2 *„On the anvil, the glowing iron gives way under the hammer.“* a S3 *„Putting a log onto the embers brings the flames back to life.“*
+  (IS v návrhu ověřena Greynirem a korpusem). Nový datový seznam `IMG_VYPNUTE` (runar-character.js, id obrazů): vypnutý obraz nenabídne
+  los, výběr obrazu u admina ani dřívější volba admina; v bance zůstává kvůli párování starých čtení v shrine, sféře v reportu a
+  přepracování. Vrátit = smazat id ze seznamu. Vypnuto 12 obrazů Kenazu (i sféry z v5.25).
+- **Ověřeno:** ㉲ nově hlídá, že vypnutý obraz nepadne (EN, IS, s oblastí i bez); obrácená páka bez filtru 3/3 FAIL. Islandský případ ㉲
+  přesunut z dílny Kenazu na prodej u Fehu (dílna je vypnutá, test by jinak padal nebo prošel naprázdno). Golden 8/40, jen řádek obrazu.
+- **Hranice:** Kenaz má teď tři obrazy, všechny `any` — po sobě se střídají jen tři scény (sáček obrazů hlídá, aby nepadl tentýž dvakrát
+  za sebou). Platí do vyhodnocení testu; pak se rozhodne, co z vypnutých přepracovat.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`), zpráva předána.
+
+## 2026-12-02 (7) — P22: ke třem obrazům sfér Kenazu tři atmosférické varianty vedle nich (v5.31-kenaz-atmosphere)
+
+- **Rozhodl:** owner 2026-12-02 (session CODE-read) *„1. vedle nich“* — atmosférické varianty přidat vedle dnešních tří, ať jde srovnat
+  obyčejný × atmosférický obraz; návrh CODE-read (`docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json`, id s příponou `-atm`); zapsal CODE-tune.
+- **Co:** S1 *„By candlelight, a hairline crack shows in the cup.“* · S2 *„On the anvil, sparks fly as the glowing iron gives way under the
+  hammer.“* · S3 *„On a cold evening, putting a log onto the embers brings the flames back to life.“* (IS v návrhu; Greynir u mě čisté).
+  Id se s žádným obrazem Kenazu (ani vypnutým) nekříží — hlídá to patch. `IMG_VYPNUTE` beze změny; Kenaz losuje ze šesti, dva na sféru
+  (ověřeno `_runeImageCandidates`). Golden 8/40, jen řádek obrazu.
+- **Hranice:** který obraz padl (obyčejný × atmosférický), ukáže admin ve volbě obrazu a v READING COMPOSITION podle textu; zvláštní
+  štítek varianty nemá. Rozšiřuje 2026-12-02 (6).
+- **Nasazeno 2026-12-02** (owner *„3. ano“*): `claude-proxy` v117 = v5.28 (3), v5.29 (4), v5.30 (6) a v5.31 (tenhle záznam) naráz;
+  `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
+
+## 2026-12-02 (8) — P22: sféra obrazu Kenazu řídí i úhel, konec a ✦ (jen single, v5.32-kenaz-sphere-steers)
+
+- **Rozhodl:** owner 2026-12-02 (session CODE-read) k návrhu „jak sféru dostat do čtení, stačí jen pro Kenaz“: *„1. ano 2. všechny tři“*;
+  data navrhl CODE-read (`docs/eval/2026-12-01-kenaz-sfery/sfery-data.json`), zapsal CODE-tune.
+- **Proč:** sféra řídila jen obraz a „focus on“. Ownerova čtení 2026-12-02: S2 *„dull patch“* a S3 *„grey ash“* z úhlu [1] „smallest
+  detail“; ✦ u S2 i S3 o světle na další krok, protože zdroj ✦ byl Kolekce Kenaz[0] = S1.
+- **Co:** data `SFERY_RUN` (runar-character.js; produkční kopie dat z labu — prompt lab nečte). Padne-li u single obraz se sférou
+  (12. sloupec): úhel jen z indexů sféry (S1 0·1·4, S2 0·2·5, S3 6·2·5), za slosovaný tvar konce věta sféry (*„The ending stays with …“*),
+  ✦ ze zdroje sféry (S2, S3; S1 zůstává Kolekce[0]). Obraz bez sféry a spready beze změny. Vidět: `prompt_draws` (`sfera`, `sfera_runa`,
+  `sfera_mysl`, úhel jako dosud) a READING COMPOSITION („sphere steering: …“).
+- **Ověřeno:** ㉶ oddíl 6 — všech 6 obrazů Kenazu zvolených jako admin, 144 zadání EN+IS produkční cestou (builder → `_promptKonec` →
+  `_promptDraws`): úhel vždy ze sady a každá sféra prošla všechny své úhly, věta konce 144/144, ✦ správný zdroj, Fehu a Kenaz v Nornách bez
+  sféry. Mutace (úhel bez sféry · konec bez věty · ✦ jen z Kolekce · sféra i ve spreadu) 4/4 chyceny. IS vět konce: Greynir čisté. Golden
+  40/40 beze změny (golden Kenaz single nemá).
+- **Hranice:** registr pravidel ㉜ věty sféry nevidí (skenuje bez zvoleného obrazu Kenazu) — prověřeno ručně vedle `_noColdRead` a zákazu
+  rady: věta konce říká, u čeho konec zůstane, nic o člověku. Riziko k měření (CODE-read po ownerových čteních): věta konce jako formule
+  (RUNAR_DESIGN „Slova…“ bod 12) a doslova u solu (bod 1); úhlů je na sféru jen tři.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (`docs/eval/2026-12-01-kenaz-sfery/README.md`).
+
+## 2026-12-03 (1) — claude-proxy nasazuje CODE-tune sám po ověření, bez ptaní (trvalé zmocnění ownera); nasazeno v118 (v5.32)
+
+- **Rozhodl:** owner 2026-12-02 (session CODE-read) *„řekni mu, ať to dělá automaticky. tohle je otravný.“* a v session CODE-tune
+  2026-12-03 na otázku „Platí trvalý souhlas, že `claude-proxy` po ověření nasazuju vždy sám?“: *„3. platí“*.
+- **Co:** ověřenou a pushnutou změnu `claude-proxy` CODE-tune nasadí hned, ověří `nasazene_vs_repo.py` a ownerovi napíše verzi promptu
+  a SW. Postup a hranice → memory `nasazuj-claude-proxy-sam`. Ptaní posledních dvou týdnů způsobila kontrola automatického režimu
+  (nasazení bez ownerova ano v konverzaci zastavila); povolení v `~/.claude/settings.json` (`Bash(supabase functions deploy *)`) existuje.
+- **Nasazeno 2026-12-03:** `claude-proxy` v118 = v5.32-kenaz-sphere-steers (2026-12-02 (8)); `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): memory/nasazuj-claude-proxy-sam.md, memory/MEMORY.md.
+
+## 2026-12-03 (2) — Myšlenka ✦ jen u single, ze všech spreadů pryč (v5.33-thought-single-only)
+
+- **Rozhodl:** owner, hlášení z appky 1df15b4c (2026-12-03, účet Kuky): *„Měli by jsme odstranit myšlenku že všech spreadu.“*; předal
+  CODE-read, provedl CODE-tune. Mění 2026-09-30 (✦ u Kříže a Norn) a 2026-10-03 (KUKY *„myšlenku ✦ i pro Podkovu a Yggdrasil“*).
+- **Co:** `_THOUGHT_SOURCE = { SINGLE: 0 }` (runar-character.js) — Kříž, Norny, Podkova ani Yggdrasil ✦ nedostanou, ani Premium. Single beze
+  změny (i sféry Kenazu, 2026-12-02 (8)). Parser a kresba ✦ ve spreadu zůstávají kvůli starým záznamům v deníku.
+- **Ověřeno:** ㉱ `verify_thought.js` hlídá, že žádný spread ✦ nemá (EN+IS); obrácená páka (Kříž zpět do mapy) → FAIL v obou jazycích.
+  Golden 40/40 beze změny. Důvod, proč ✦ ve spreadu vadila, owner neuvedl — návrat jen s ním (§21).
+- **Nasazeno 2026-12-03** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v119 = v5.33; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): žádný — doc o spreadech myšlenku ✦ nezmiňuje (ověřeno grepem).
+
+## 2026-12-03 (3) — P22: ke Kenazu dva obrazy „místo s událostí“ vedle dnešních (v5.34-kenaz-events)
+
+- **Rozhodl:** owner 2026-12-03 (session CODE-read) *„1. ano“* na srovnání „jen místo“ × „místo s událostí“; návrh CODE-read
+  (`docs/eval/2026-12-01-kenaz-sfery/obrazy-navrh.json`, `K-S1-host-ud`, `K-S3-mokre-ud`; brána run Kenaz 3/3 a 2/3); zapsal CODE-tune.
+- **Co:** S1 *„Setting out the best cup for a guest, you see the crack by candlelight.“* · S3 *„The log you add is still wet, and the fire
+  hisses and smokes before it catches.“* Nic nevypnuto — Kenaz losuje z osmi (3× S1, 2× S2, 3× S3). Sféra řídí úhel, konec a ✦ i u nich
+  (2026-12-02 (8)); ve volbě obrazu u admina je pozná text. Id se s žádným obrazem Kenazu nekříží (assert v patchi). IS Greynir čisté,
+  golden 8/40 jen řádek obrazu.
+- **Otevřené po testu (CODE-read):** oba obrazy mají seekera v ději; sada úhlů S1 [0,1,4] úhel [6] „seeker inside“ nemá — sady se nemění.
+- **Nasazeno 2026-12-03** (zmocnění 2026-12-03 (1)): `claude-proxy` v120 = v5.34; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read (README labu Kenaz se sférami).
+
+## 2026-12-03 (4) — P22: Kenaz S2 dostal obraz „místo s událostí“ vedle dnešních (v5.35-kenaz-s2-event)
+
+- **Rozhodl:** owner 2026-12-03 (session CODE-read) *„1. ano“* na hledání obrazu s událostí i pro S2; návrh CODE-read (`K-S2-cara-ud`,
+  brána run Kenaz 2/3, 1× Ansuz); zapsal CODE-tune. Doplňuje 2026-12-03 (3).
+- **Co:** S2 *„The line you keep drawing wrong comes right at last, late at night by the lamp.“* (IS Greynir čisté). Nic nevypnuto —
+  Kenaz losuje z devíti, ke každé sféře tři (místo · atmosféra · událost). Sféra řídí úhel, konec a ✦ (2026-12-02 (8)). Golden 8/40,
+  jen řádek obrazu.
+- **Kód je v commitu a465748**, který nese omylem zprávu „[docsync] DECISIONS 2026-12-03 (3): nasazeno claude-proxy v120“
+  (zůstala ve slotu zprávy po zablokovaném pokusu; obsah = obraz S2, verze, golden). Pushnuto — historie sdílené větve se nepřepisuje.
+- **Nasazeno 2026-12-03** (zmocnění 2026-12-03 (1)): `claude-proxy` v121 = v5.35; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): žádný — stav testu P22 vede lab CODE-read.
+
+## 2026-12-03 (5) — Pořádek pravidel změřen; úklid kořene a ztišení šumu hooků (první krok)
+
+- **Rozhodl:** owner 2026-12-03 *„jak dobře jsou všechna pravidla, paměť a další pomocné soubory organizované? čekám tam chaos.“* →
+  *„13. ano 14. ano“* (13 = připravit plán sloučení pravidel do jednoho domova spolu se spoušťmi pravidel z paměti; 14 = začít ztišením
+  šumu a úklidem). Provedl CODE-tune.
+- **Změřeno:** tvar v pořádku — 391 živých docs bez mrtvého odkazu, z 322 ownerových citací v kánonu jen 1 na dvou místech, index paměti
+  62/62, kontroly zelené. Nepořádek je v množství a rozptylu: pravidla bydlí nejméně na sedmi místech (CLAUDE.md 196 ř., working-style 180,
+  52 feedback pamětí 1 696, pravidla-duvody 421, postup obrazu 93, KOSTRA 383, RUNAR_DESIGN „Slova“), 30 z 52 pamětí bez nosiče, `docs`
+  1 773 souborů / 98 labů, DECISIONS 791 záznamů (48 za 7 dní).
+- **Šum hooků** (`scripts/utils/sum_hooku.py`, všechny přepisy od 2026-11-01): „podobná místa v kánonu“ 116 zarážek, po 60 zápis zopakován
+  beze změny, 27 vedlo ke změně; síla shody (3–6 slov) ani záznam téhož dne užitečné od planých neoddělily; zásahy jen do BACKLOGu 11 —
+  10 beze změny, 0 změněno. Pasti v příkazech (44), hlídač API (5) a „napřed si přečti“ (22, z toho 14 přečetl a pokračoval) zabírají.
+- **Co:** (a) „podobná místa“ už neukazují BACKLOG (`pravidla_pri_dotyku.py`, samotest 67, případ 66 obrácenou pákou FAIL); zbytek kontroly
+  zůstává — nemám rozlišovač, který by plané oddělil. (b) Úklid kořene: pryč stará kopie `golden_dump.js` (nic ji nevolá, 70ae232).
+  `is-grammar-qa.py` smazán a hned vrácen — je to náhrobek s odkazem na §2 a míří na něj paměť i podklady Dverg Tarotu (smoke: odkaz do prázdna). Nechány: `scripts/paka.js` (funguje, jen o něm nikdo neví), `scripts/utils/vypadky_sim.js` (nástroj
+  z DECISIONS 2026-10-22 (9)), `_savepng.js` / `_savestate.js` (nástroje CODE-tree). 37 nepropojených dokumentů leží v labech — historie, beze změny.
+- **Dál:** plán „jeden domov pro pravidla“ (bod 13) se spoušťmi pravidel z paměti — napřed ownerovi.
+- Affected doc(s): žádný — stav vlastní kód a nástroj `sum_hooku.py`.
+
+## 2026-12-03 (6) — Pravidla v paměti se k session skoro nedostanou; krok 0 plánu ukázal, že paměť je jen čtvrtina problému
+
+- **Rozhodl:** owner 2026-12-03 *„11. ano 12. všude“* (11 = začít měřením a inventurou plánu `docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md`;
+  12 = zarážka na ownerovy citace platí všude, i v DECISIONS) a otázka *„52 pravidel v paměti… tohle je vyřešené? proč mají pravidla 52
+  a jsou k něčemu. čte je někdo? jak to udělat ještě lépe.“* Měřil CODE-tune.
+- **Dosah** (`scripts/utils/pamet_ctenost.py`, přepisy 24 session od 2026-11-01): z 52 feedback pamětí (1 696 ř.) se do žádné session
+  nedostalo 34; session samy otevřely soubor paměti 4× za měsíc; hook vypsal 18 z nich celkem 104×. Inventura s návrhem po pravidlech:
+  `INVENTURA.md` vedle plánu (stroj 15 · spoušť 31 · vždy 1 · pryč/jinam 5) — návrh, schvaluje owner. Doklad z téhož dne:
+  `bash-no-cd-prefix` porušen v desítkách příkazů této session, nic nezastavilo.
+- **Krok 0 (zpětně, 121 stížností: audit 2026-11-25 + kniha selhání):** pravidlo bydlelo v paměti 33× (27 %; z toho 18 v paměti dnes
+  sloučené), v CLAUDE.md / docs / DECISIONS 34× (24 „zapsáno-neukázáno“), jen v kódu 13×, nikde nebo nejasně 41×. Z 55 případů
+  „zapsáno-neukázáno“ by spouště jen pro paměť pokryly nejvýš 14 (25 %) — pod prahem plánu (50 %), plán se proto vrací ownerovi rozšířený:
+  stejnou cestu (nosič, nebo pryč) musí projít i pravidla schovaná v DECISIONS a docs.
+- **Hranice:** třídy a „kde bydlelo“ jsou z auditu (ruční zařazení), dosah měří jen Read a výpis hooku (ne Grep ani čtení skriptem).
+- Affected doc(s): docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md.
+
+## 2026-12-03 (7) — Pravidla z paměti převzal stroj (první část inventury); DECISIONS od 2026-12-04 s řádkem Nosič a typem ownerovy věty
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„12. ano 13. ano 14. proveď podle návrhu“* — 12 = začít pravidly, která převezme stroj; 13 = povinný
+  řádek „co pravidlo drží“ v DECISIONS; 14 = provést inventuru (`docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md`) podle návrhu.
+  Dřív týž den (pokyn) *„12. všude“* — zarážka na ownerovy citace všude. Provedl CODE-tune.
+- **Co (hotovo):**
+  1. ⑮ `verify_decisions_followthrough.js`: záznam od 2026-12-04 musí mít `- **Nosič:**` (soubor nebo § musí existovat, jinak „žádný — proč“)
+     a v `- **Rozhodl:**` typ ownerovy věty (rozhodnutí · pokyn · směr · otázka · pochybnost · příklad · hodnocení · stížnost · přemýšlení);
+     citace, které jsou samé otázky, nesmí stát jako rozhodnutí. Samotest `--test-nosic` 11 stavů, 2 útoky v protipříkladech.
+  2. Stroj místo paměti: past `cd <repo> && …` (pravidla_pri_dotyku.py, případy 67–70) · Stop hook: celá cesta k souboru, SQL odkazem
+     „jako minule“, extrémní výsledek (0/N, N/N, 100 %) bez protipříkladu (verify_hooky_claude 42/42, obrácená páka 3 FAIL) · post-commit
+     připomene nasazení claude-proxy · hláška hlídače API vysvětlí planý poplach.
+  3. Hook `commit-msg` (hooks/commit-msg.py, instaluje install-hooks.py): zpráva nesmí být kopií posledních 30 commitů. Týž den 2× odešel
+     commit se zprávou minulého — a465748 (obraz S2) a f932b91 (bod 2 výš) — když hook zablokoval příkaz se zápisem zprávy.
+  4. Pryč tři paměti, které celé drží stroj: `api-guard-py-false-positive`, `ceske-nazvy-spreadu-v-kodu`, `read-the-check-before-push`.
+     Oprava návrhu inventury: dvě pravidla „jen pro Cowork“ zůstávají v paměti — Cowork čte tutéž paměť (junction) a jeho skill Code neupravuje.
+- **Dál (rozpracované):** spouště pro pravidla v situaci (31) a zkrácení textů na pravidlo + jak, historie do `docs/pravidla-duvody.md`;
+  zbylé „stroj“ paměti zkrátit na odkaz na nosič; zarážka na ownerovy citace i mimo DECISIONS (paměť, kostry, docs).
+- **Nosič:** scripts/verify_decisions_followthrough.js, scripts/utils/pravidla_pri_dotyku.py, hooks/claude/runar-zprava-check.py, hooks/commit-msg.py
+- Affected doc(s): memory/MEMORY.md, docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md.
+
+## 2026-12-03 (8) — Pravidla v paměti mají spoušť nebo nosiče; registr nosičů nepustí paměť bez nich
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„14. proveď podle návrhu“* (inventura `docs/audit/2026-12-03-pravidla-jeden-domov/INVENTURA.md`);
+  navazuje na (7). Provedl CODE-tune.
+- **Co:**
+  1. Spoušť v hlavičce paměti — jediné místo, kde bydlí: `spoust_soubor: glob, …` a `spoust_obsah: <regex>` čte `pravidla_pri_dotyku.py`
+     (pravidlo ukáže při dotyku / zápisu, jednou za session a znovu po compactu), `spoust_zprava: <regex>` čte `runar-oznameni.py` (pravidlo
+     přidá ke zprávě ownera nebo jiné session, neblokuje). Pravidla, která drží hook nebo kontrola, mají `nosic:` (soubor / §); pravidla
+     jen pro Cowork `nosic: nevynutitelné v Code — …` (Cowork čte tutéž paměť, hooky nemá).
+  2. 38 pamětí dostalo spoušť nebo nosiče (zbylé jsou v mapě pravidel). `verify_nosice.js` hlídá všech 49 feedback pamětí: bez nosiče FAIL
+     (samotest `--test-pamet` 12 stavů, útok v protipříkladech).
+- **Ověřeno:** živě — zápis do `docs/zdroje` ukázal dvě paměti se spouští soubor, příkaz s pokusem paměť o nejlevnějším měření, zpráva jiné
+  session paměti o ověřování předávek; ownerovo „3. ano“ nic. Spouště zabraly i na práci téže session (zápis paměti, `git push`).
+  Testy hooků 44/44, protipříklady 4/4. Neplatný regex (`(?i)` uprostřed) by hook tiše přeskočil — test platnosti regexů ho chytil.
+- **Hranice a co zbývá:** PreToolUse hook běží jen u Edit/Write/Bash — spoušť „volám podagenta / čtu web“ by chtěla změnu nastavení Claude
+  Code (ownerovo rozhodnutí, nedělal jsem). Texty pamětí se zatím nezkrátily (průměr 32 ř.; cíl pravidlo + jak, historie do
+  `docs/pravidla-duvody.md`). Seznamy `pamet` v mapě pravidel zůstávají vedle spouští — převést je do hlaviček je další krok (nosič nahrazuje,
+  nepřidává). Zarážka na ownerovy citace mimo DECISIONS je zatím připomínka (spoušť `ownerovo-slovo-neni-spec` na `memory/*.md`, kostry), ne zastavení.
+  Účinnost se změří `pamet_ctenost.py` a knihou selhání za dva týdny.
+- **Nosič:** scripts/verify_nosice.js, scripts/utils/pravidla_pri_dotyku.py, hooks/claude/runar-oznameni.py
+- Affected doc(s): žádný další — inventura (7) už nese stav.
+
+## 2026-12-03 (9) — Hook při dotyku dostává i podagenta a web (matcher PreToolUse v nastavení Claude Code)
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„12. připrav“* a pak (pokyn) *„tenhle soubor nemůžu upravovat… proč to neuděláš sám?“*; změnil CODE-tune.
+- **Co:** v uživatelském nastavení Claude Code (`settings.json` v ~/.claude, mimo repo; doc-links:ok 2026-12-03) matcher druhého PreToolUse hooku
+  (`scripts/utils/pravidla_pri_dotyku.py`) rozšířen o `Agent|Task|WebFetch|WebSearch|mcp__Claude_Browser__navigate|mcp__Claude_Browser__preview_start`.
+  Hook u nich bere jen spouště z pamětí (značka `[[nastroj:Agent]]` / `[[nastroj:web]]`, bf18e35), mapu pravidel ne. Nic se neoslabuje —
+  přidávají se nástroje, u kterých se pravidla ukážou. Platí v nově spuštěných session.
+- **Ověřeno:** nastavení je platný JSON; samotest hooku 75 (případy 71–74, obrácená páka 3 FAIL).
+- **Nosič:** scripts/utils/pravidla_pri_dotyku.py
+- Affected doc(s): žádný — nastavení je mimo repo, zapsáno tady.
+
+## 2026-12-03 (10) — Pravidla v paměti zkrácená na pravidlo + jak; doklady a historie doslova v archivu
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„pokračuj se zkrácením textů pamětí“* (plán `docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md`,
+  krok 3); provedl CODE-tune.
+- **Co:** 29 feedback pamětí delších než 12 řádků zkráceno na pravidlo a „jak“ (nejvýš ~10 řádků) s odkazem na
+  `docs/archive/pamet-doklady/<jméno>.md`, kde je původní text DOSLOVA (důvody, ownerovy citace, doklady). Hlavičky se spouštěmi beze změny.
+  Feedback paměti: 1 696 → 850 řádků celkem, tělo průměrně 7 řádků, nejdelší 13. Hook je tak ukazuje celé, ne „začátek — přečti si zbytek“.
+- **Hranice:** obsah pravidel jsem zhušťoval sám — co zůstalo jen v archivu, je historie, ne pravidlo. Odstavec V4 v `ownerovo-slovo-neni-spec`
+  (2af1554, týž den) zkrácen s `RUNAR_CIZI_OK`, V4 o tom ví. Pravidla pro Cowork zkrácena taky — Cowork má celé znění v archivu.
+  Ověřeno: memory index, nosiče, doc odkazy, mapa pravidel, jedno místo kontroly IS — zelené.
+- **Nosič:** scripts/verify_nosice.js, scripts/utils/pravidla_pri_dotyku.py
+- **Kde co bydlí:** pravidlo = paměť; doklady k paměti = archiv (v rozcestníku MEMORY.md vedle `docs/pravidla-duvody.md`, který je zamrzlý
+  záznam ke CLAUDE.md a nové důvody nebere).
+- Affected doc(s): memory/MEMORY.md.
+
+## 2026-12-03 (11) — Spoušť pravidla z paměti bydlí jen v jeho hlavičce; mapa pravidel seznamy pamětí nenese
+
+- **Rozhodl:** owner 2026-12-03 (pokyn) *„pokračuj s převodem mapy do hlaviček pamětí“* (plán `docs/audit/2026-12-03-pravidla-jeden-domov/PLAN.md`:
+  nosič nahrazuje, nepřidává); provedl CODE-tune. Uzavírá bod „seznamy pamet v mapě zůstávají vedle spouští“ z 2026-12-03 (8).
+- **Co:** 11 oblastí `scripts/utils/pravidla_mapa.json` předalo 17 pamětem své cesty (`spoust_soubor`), oblast „text pro model“ i vzor obsahu
+  (`spoust_obsah`); klíč `pamet` z mapy pryč. Mapa dál nese § CLAUDE.md, sekce docs, hlavičky kontrol a bránu uz_vime; pravidla z paměti
+  ukazuje hook podle jejich hlaviček (jednou za session a po compactu).
+- **Ověřeno:** živě 6/6 — dotyk configu, promptu, stromu, labu, kontrol a skript pokusu ukázaly tytéž paměti jako dřív mapa (sdílený soubor
+  nástrojem Edit hook zastaví dřív, jako předtím). Samotest hooku 75, nosiče 49/49, útok „klíč pamet zpět v mapě“ registr shodí (protipříklady 5/5).
+- **Kolize při převodu:** pathspec commit 53c927c vzal i necommitnuté přídavky V4 v mapě (oblast „tvorba obrazů“) s přeformátováním celého
+  souboru, které rozbilo dva útoky v protipříkladech. 13fbdec vrátil kompaktní formát (obsah beze změny, přídavky V4 v něm), V4 o tom ví.
+  Proto je od 8a0296d mapa v `_SDILENE` (`hooks/pre-commit.py`): zápis jen přes `commit_vlastni`, Edit ji zastaví.
+- **Nosič:** scripts/verify_nosice.js, hooks/pre-commit.py
+- Affected doc(s): žádný — mapa a paměti jsou samy změnou.
+
+## 2026-12-04 (1) — Čtení se sférou bez otázky runy z Kolekce v konci (v5.36); rozklad čtení ca12831e po větách
+
+- **Rozhodl:** owner 2026-12-04 (stížnost) *„závěrečná je úplně špatně. Jako z předtím“* + (pokyn) *„Chci to rozložit na prvočinitele,
+  jak přesně každá věta vznikla“* — hlášení 4f2fb126 ke čtení ca12831e (Kenaz, obraz mokrého polena, sféra S3). Opravu a její tvar
+  rozhodl CODE-tune; o větě 2 a 3 (*„druhá věta pro sféry má mít jiný charakter. 3 věta je taková obyčejná“*) rozhodne owner.
+- **Co:** do konce čtení šla i u obrazu se sférou otázka runy z Kolekce; u Kenazu je to obsah sféry S1 („what do you see more clearly“)
+  a sol z ní poskládal začátek poslední věty i u S3. Od v5.36 konec čtení se sférou řídí jen věta sféry (`_konecSferou` v
+  `v2/runar-character.js`), otázka runy zůstává jen čtením bez sféry. Pořadí losů beze změny.
+- **Ověřeno:** rekonstrukce zadání serverovým balíkem v5.35 (seed se stejnými losy jako `prompt_draws` v DB) ukázala otázku S1 v konci;
+  v5.36 ji nemá. ㉶ oddíl 6: 0 z 216 zadání se sférou nese otázku runy, s vrácenou chybou 146 z 216 (obrácená páka).
+- **Rozklad po větách:** `docs/eval/2026-12-04-rozklad-ca12831e/README.md` — věta 1 obraz + úhel, věta 2 essence line + focus doslova
+  (o sféře neví), věta 3 pravidlo „second picture… one step on“ + délka, věta 4 tvar konce + otázka S1 + věta S3, ✦ myšlenka S3.
+  Nález (rozbor zadání, n = 1, neměřeno): důvod „proč to stojí za to“ jde jen do ✦, věta 2 ho dostat nesmí.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 6, smoke ㉶)
+- Affected doc(s): nový rozklad v docs/eval (tento commit); kód je změnou sám.
+
+## 2026-12-04 (2) — Kenaz: 7 obrazů ze „skládačky“ V4 k testu v produkci; sféry, které SFERY_RUN nezná, jedou bez řízení (v5.37)
+
+- **Rozhodl:** owner 2026-12-04 20:23 (rozhodnutí) *„1. ano“* na otázku CODE-read *„Mám těch pět silných obrazů a dva opravené (lžíci a
+  svíčku) pustit přes soudce, který zná Kenaz, a pak je předat Tune k testu v produkci?“* (přepis session CODE-read, ověřeno
+  `najdi_v_konverzacich.js`). Zapojení do kódu rozhodl CODE-tune podle předání CODE-read (proti 70fe238).
+- **Co:** 7 řádků Kenazu v `RUNE_IMAGES` vedle dnešních, nic se nevypíná; data a slova významu z
+  `docs/eval/2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md` oddíl „K testu v produkci“. Nové sféry A, B, D, E, G, H mají ve 12. sloupci
+  pracovní štítek, který `SFERY_RUN` nezná → `_sfera` vrátí nic a obraz jede jako obraz bez sféry (úhel, konec i ✦ jako dřív); štítek vidí
+  admin ve volbě obrazu a v READING COMPOSITION. Sféra F (oheň potřebuje potravu) má stejné slovo významu jako dnešní S3, proto štítek S3
+  a řízení S3 — ať se testuje stejně jako ostatní obrazy S3.
+- **Ověřeno:** id (runa + 24 znaků IS) bez kolize s 21 řádky Kenazu; IS sedm vět Greynir čisté. ㉶: 6 obrazů × EN/IS = 48 zadání bez věty
+  a ✦ sféry, se slovem významu z řádku a se štítkem nalezeným dotazem READING COMPOSITION; mutace „neznámý štítek → řízení S1“ kontrolu
+  shodí (protipříklad). Kontroly ㉟ a aspekt↔klíč pouštějí štítek A–Z vedle S1–S9.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 6), scripts/protipriklady.py
+- Affected doc(s): žádný — data obrazů vlastní lab CODE-read, kód je změnou sám.
+
+## 2026-12-04 (3) — Kenaz sféry A–H: věty 1–4 ze zdrojů sféry, jen angličtina, test v produkci (v5.39)
+
+- **Rozhodl:** owner 2026-12-04 20:56 (rozhodnutí) *„1. zkusime to. 2. ano“* na otázky CODE-read *„Dává ti smysl, co by model dostal u
+  jednotlivých vět?“* a *„Mám to předat Tune k nasazení na test, jen v angličtině?“* (přepis session CODE-read, ověřeno
+  `najdi_v_konverzacich.js`). Zapojení do kódu podle předání CODE-read (proti 9d31ed4); co neřekla, rozhodl CODE-tune (níž).
+- **Co:** u obrazu Kenazu se štítkem A, B, D, E, G nebo H a jen v EN: bez úhlu; za obrazem *„Open with this picture in your own words, adding
+  nothing that is not in it.“* místo věty o vlastním vidění; věta 2 ze ZDROJE 2 sféry místo rámce esence (jméno runy v ní); nová věta 3 ze
+  ZDROJE 3 (kus SENTENCE-3, kostra K2); konec otázkou z NAPĚTÍ sféry místo losovaného tvaru konce i otázky runy. Z pravidel obrazu pro tyto
+  obrazy ven věta *„A second picture … one step on“* (oddělit šla). Zůstává NO COLD READING, jméno pozdě, délka, focus, ✦ z Kolekce.
+  Data jedna tabulka `SFERY_VETY` + `SFERY_VETY_POKYN`, jedna cesta `_vetyPlan` (`v2/runar-character.js`); zdroje doslova z
+  `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 3. prompt_draws nese `vety`, READING COMPOSITION řádek „sentence plan: sphere X“.
+  IS čtení téhož obrazu beze změny. Rozhodl CODE-tune: zdroj končí tečkou, tak za uvozovkami už druhá ne (tvar jako zdroj ✦).
+- **Ověřeno:** zadání produkční cestou (serverový balík) pro 6 obrazů × 6 EN: každý pokyn plánu doslova 1×, bez úhlu, rámce esence,
+  losovaného konce, otázky runy a věty o druhém obrazu, ✦ z Kolekce, draws nese vety i celý obraz; IS téhož obrazu, obraz S3 a Fehu bez plánu
+  (㉶ oddíl 7). Obrácená páka: plán vždy null · plán i pro IS · úhel u plánu ponechán → každá FAIL. Registr ㉜ dostal pooly věty konce sfér
+  (SFERY_RUN — do dneška slepé místo) a plánu vět: 25 nových řádků prošlo vedle zákazů, zaregistrováno (402). Islandsky zatím nic (§2: zdroje
+  se napíšou islandsky po testu).
+- **Nosič:** scripts/verify_image_pin.js (oddíl 7), scripts/verify_prompt_rules_registry.js
+- Affected doc(s): kostra (kus SENTENCE-3, commit 06beae7); návrh vlastní lab CODE-read, kód je změnou sám.
+
+## 2026-12-05 (1) — BACKLOG: u každé položky datum opravy a datum kontroly; hotové hlášení neuzavře otevřenou položku
+
+- **Rozhodl:** owner 2026-12-05 (pokyn) k bodu 8 přehledu BACKLOGu: *„myslím, že jsme to už opravili. zkontroluj to. přijde mi, že
+  backlog není aktualizovaný. pokud někdo něco opraví i bez toho, aby se díval, jestli je to v backlogu, tak pak to tam zůstane ležet. má
+  se vždy zapsat třeba čas, kdy se provedla kontrola a kdy oprava.“*
+- **Proč:** kontrola téhož dne našla dvě položky opravené 2026-11-01 a měsíc vedené jako otevřené (statické čtení Dagazu, Ask pro Rune
+  Seekera — závoj z 2026-11-01 (11)); 2026-12-04 už dvě další (rozbor dvou jmen, upozornění pro Android). Oprava žila v DECISIONS nebo
+  v DB, položka v BACKLOGu nikoho nezastavila.
+- **Co:** (1) odškrtnutá položka nese *„opraveno RRRR-MM-DD <commit/zdroj> · ověřeno RRRR-MM-DD <jak>“* (u otevřené, kterou někdo prošel,
+  *„kontrola RRRR-MM-DD: <stav>“*); nově odškrtnutý řádek bez obou dat zastaví commit. (2) `nacti_cteni.js --hotovo <id>` hlášení neuzavře,
+  dokud v BACKLOGu visí otevřená položka s jeho id; výjimka `--backlog-ok "<proč>"`. Hranice: oprava bez hlášení a bez pohledu do BACKLOGu
+  stroj nechytí — chytí ji až měsíční údržba nebo čtení BACKLOGu; staré odškrtnuté řádky bez dat zůstávají.
+- **Nosič:** scripts/verify_backlog_data.js (rychlé kontroly při commitu), scripts/nacti_cteni.js (--hotovo)
+- Affected doc(s): RUNAR_BACKLOG.md (12 položek dnes zapsaných novým tvarem, v témže commitu).
+
+## 2026-12-05 (2) — Odpovědi na přehled BACKLOGu: Fehu, READING COMPOSITION, upozornění, kniha kreditů, ㉼ (v5.40)
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) k bodům přehledu z 2026-12-04: *„2. ano problém“* · *„3. kráva na prodej pryč, mléko po okraj
+  může být klidně mléko, ale ve sklenici, voda ve sklenici“* · *„4. dodělej“* · *„6. opravit“ · „7. opravit“* · *„1. neřešíme, není v produkci“*.
+- **Co:** (3) Fehu: vědro mléka → *„You fill the glass with milk right up to the brim.“* / *„Þú fyllir glasið af mjólk alveg upp að barmi.“*
+  (z ownerových možností mléko × voda vybral CODE-tune mléko, voda ve sklenici pod kohoutkem už dvakrát vyšla k jiné runě), kráva prodaná na
+  podzim pryč bez náhrady; v5.40. (4) READING COMPOSITION: řádek vstupů (oblast, hledání, záměr, otázka, pro koho, životní runa) a kam los
+  poslal jméno (`draws.jmeno`, server). (2) `rune-day-push` posílá Urgency high (normal Android ve spánku drží). (6) `credit_ledger.actor`
+  = role z JWT, bez JWT session_user (`sql/2026-12-05_credit_ledger_actor.sql`, puštěno CODE-tune po „opravit“). (7) „+“ u jména účtu
+  v panelu .97em = 1,35× textu (bylo 1,18×; ㉼ ho viděla jen náhodou).
+- **Ověřeno:** Fehu — golden jen řádky obrazu, Greynir bez nálezu, korpus „fyllir glasið af“ 6×; composition — 120 zadání serverovou cestou
+  (EN, IS, se jménem i bez) `draws.jmeno` = věta v zadání; kniha — v transakci s rollbackem service_role / authenticated / postgres, v DB
+  0 DEFINER funkcí s current_user, počet záznamů po zkoušce beze změny; ㉼ — před opravou CSS 2× FAIL, po ní OK. Upozornění: neověřeno
+  (doručení na telefon odsud neměřím) — rozhodne další ráno na ownerově Androidu se zavřenou appkou.
+- **Nosič:** scripts/verify_zaklad_produkce.js (㉼), scripts/verify_write_surface.js (⑩ DEFINER × current_user)
+- Affected doc(s): RUNAR_BACKLOG.md (položky Fehu, composition, upozornění, kniha, ㉼ — v témže commitu).
+
+## 2026-12-05 (3) — READING COMPOSITION: celé zadání doslova, seřazené podle věty, kterou řádek řídí
+
+- **Rozhodl:** owner 2026-12-05 09:39 (pokyn) v session CODE-read: *„v reportech potřebuju vidět, co přesně jde do čtení, tak abych mohl vidět,
+  proč to asi zní tak, jak to zní“* (ověřeno `najdi_v_konverzacich.js`); návrh rozdělení po větách předala CODE-read, zapojil CODE-tune.
+- **Co:** pod štítky složení oddíl *„WHAT THE MODEL WAS TOLD — word for word, by the sentence each line steers“*: runa a focus · věta 1
+  (úhel, obraz) · věta 2 (esence / zdroj sféry) · věta 3 (zdroj sféry / oblast) · věta 4 (konec: tvar z losu, věta sféry, napětí) · jméno ·
+  ✦ · zbytek zadání v pořadí. Řádky se berou ze serverového zadání (`prompt_admin`), neskládají se z dat; každý řádek právě jednou.
+  Neodešle-li server zadání, výpis to napíše („browser prompt — the server draws its own“). Kód `_zadaniPoVetach` (`v2/runar-reading.js`)
+  odešel v commitu 1f6da61 spolu s opravou DECISIONS (1) — commit_vlastni vzal obě změny souboru naráz.
+- **Ověřeno:** 25 zadání serverovou cestou — Fehu bez sféry 6 × EN/IS, Kenaz se sférou S1–S3 × EN/IS, plán vět A, B, D, E, G, Norny
+  EN/IS: každý řádek zadání ve výpisu právě 1×, obraz ve větě 1, u plánu zdroj ve větě 2 a napětí ve větě 4, u sféry její věta konce ve
+  větě 4. Test zároveň odhalil, že připíchnutí vypnutého obrazu (pochodeň, výheň, skica) tiše padne na jiný obraz — kontrola sféry to chytila.
+  Hranice: spready věty 1–4 nemají, u nich stojí skoro vše ve „zbytku“.
+- **Nosič:** žádný — je to výpis pro admina, ne pravidlo; jednorázové ověření výš (test mimo repo, scratchpad session).
+- Affected doc(s): žádný — výpis vlastní kód.
+
+## 2026-12-05 (4) — V4: kruh runa dne → single téže sféry → myšlenka ✦; ✦ je to, co si člověk odnese
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) — sdílená konverzace s Gemini (doslova `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-kruh-2026-12-05.md`):
+  *„myšlenka … by měla mít největší váhu na konec, a pokud je myšlenka silná, tak přebije i ne moc dobré čtení runy“* · *„destilát by měl
+  vycházet ze sfér, jelikož chci mít možnost pro uživatele udělat si denní runy zdarma“*; odpovědi labu v session CODE-read: délka runy dne
+  *„10-16“*, ✦ *„má to být spojka u denní runy přes sféry k single čtení“*, po prokliku *„znova ta sféra a hned čtení té sféry“*.
+- **Co (lab V4, kód beze změny):** runa dne = destilát jedné sféry (10–16 slov, bez modelu) → proklik otevře hned single téže sféry →
+  myšlenka ✦ z principu sféry jako to hlavní, co si člověk odnese → Ask. Mění 2026-11-26 „neodsouhlaseno: sféry V4 jako jediný zdroj významů
+  runy dne“ a ownerovo 2026-12-02 „myšlenka ✦ … tu vůbec neřešíme“. Věta 4 s losovaným závěrem a souboj sil ve větě 1 (jen Kenaz) jsou směr k testu.
+- **Ověřeno:** proti jádru V4 (4J3 bez rady — ownerův vzor ✦ je otázka; 4J10 nikdy všechno naráz) a proti produkci: ✦ jen u single
+  (2026-12-03 (2)), zdroj ✦ dnes Kolekce nebo `SFERY_RUN.mysl`, nikdy obraz (`_thoughtLine`). Gemini „každá runa má 3 sféry“ neplatí (kostra H3).
+- **Nosič:** `scripts/verify_kostra_v4.js` (kostra H66–H70 zapracované).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` (oddíly 1, 2, 4, 5, 8), `kostra-v4-historie.md`, `kostra-v4-zdroje.json`,
+  `runa-dne.md`, nový `kruh-rozbor.md`.
+
+## 2026-12-05 (5) — Oprava (4): souboj sil ve větě 1 není směr; věta 4 a myšlenka ✦ v kostře přepsané na to, co znamenají
+
+- **Rozhodl:** owner 2026-12-05 (stížnost) v session CODE-read: *„ty jsi tam zase zapsal moje poznámky jako pravidlo bez toho, aby to bylo
+  jasně řečeno, co to znamená!!!“*
+- **Co:** záznam (4) psal „věta 4 s losovaným závěrem a souboj sil ve větě 1 (jen Kenaz) jsou směr k testu“. Souboj sil owner nazval
+  přemýšlením nahlas a ptal se, jestli lab rozumí principu — z kostry vyndán (H70 = přemýšlení). Věta 4 zůstává hypotézou k testu, přepsaná
+  na význam (sada napětí na sféru, los jednoho na čtení). Řádek ✦ přepsán z ownerových slov na to, co znamená v systému (princip sféry jako
+  zdroj runy dne i ✦; ✦ přidá směr, který v obraze není). Kruh, runa dne a proklik (owner „13. ano“) beze změny.
+- **Ověřeno:** `node scripts/verify_kostra_v4.js` OK. Proč to stroj nechytil: typ ownerovy věty zapisuje lab sám (kostra-v4-zdroje.json)
+  a stroj mu věří — rozbor `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 11.
+- **Nosič:** `scripts/verify_kostra_v4.js` (H70 typ přemýšlení → nesmí stát v platném řádku).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `kostra-v4-zdroje.json`, `kruh-rozbor.md`.
+
+## 2026-12-05 (6) — Runa dne zdarma napořád a ve stejném jazyce jako appka; obrazy banky v2 se už neopravují; edge funkce nasazuje Code sám
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) na otázky CODE-tune: *„1. ano“* (ostatní edge funkce po ověření a pushi nasazovat sám) ·
+  k třetímu odmítnutému obrazu Fehu *„3. to už je jedno. jedeme a doděláváme V4 a to je teď priorita. až bude V4 v produkci, tak nebude
+  potřeba řešit opravy.“* · k runě dne po přepnutí jazyka *„4. platí pro všechno stejné pravidlo. není nic jako tohle z toho vynecháme
+  a bude to v jiném jazyce než zbytek!“* · *„6. bude pořád zdarma.“*
+- **Co:** (1) zmocnění k nasazení platí pro všechny edge funkce (memory `nasazuj-claude-proxy-sam`). (3) Obrazy banky v2 (`RUNE_IMAGES`)
+  se dál neopravují — priorita je V4; obraz lodi u Fehu zůstává. (4) Nic v appce není v jiném jazyce než zbytek: runa dne uložená v jiném
+  jazyce se po přepnutí jazyka (i při načtení dne) ukáže jako TÁŽ runa z knihovny v jazyce appky a řádek dne se přepíše (`claude-proxy`
+  větev rune_day, `_rodJazyk` v `v2/runar-runa-dne.js`); bez modelu. (6) Runa dne je zdarma napořád — žádná zkušební doba; komu se otevře,
+  řídí dál `RUNE_OF_DAY.open_to` (dnes testeři).
+- **Ověřeno:** knihovna má všech 25 run v EN i ve třech islandských rodech (281 schválených textů) — překlad dne vždy bez modelu;
+  kontroly claude-proxy (mapa ochran, nic před přihlášením, zápisy do DB, importy) OK. Doručení po přepnutí jazyka ověří první přepnutí
+  na zařízení (Deno lokálně není).
+- **Nosič:** scripts/i18n-diff.js (statické texty v jednom jazyce); text runy dne drží kód claude-proxy a v2/runar-runa-dne.js, kontrola na něj zatím není.
+- Affected doc(s): RUNAR_BACKLOG.md (runa dne zdarma, 12967a15, Fehu — v témže commitu), memory/nasazuj-claude-proxy-sam.md.
+
+## 2026-12-05 (7) — Ikona appky je modrá runa ᚱ v kameni; převyprávění v Asku se řeší až v Asku V4
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) na otázky CODE-tune *„Mám teď upravit, co Ask dostává, aby vysvětloval a nepřevyprávěl, nebo to
+  necháme pro Ask ve V4?“* a *„Mám modrou runu převést na ikonu appky a nasadit ji?“*: *„1. až ve V4. 2. ano“*.
+- **Co:** (1) `RP_ASK` v produkci se kvůli převyprávění nemění; měření 2026-12-05 (32/46 vět opakuje čtení, BACKLOG 9ae64c17) jde jako podklad
+  do Asku V4 (předáno CODE-read). (2) `v2/icons` z `v2/assets/runar-icon-blue-rune.jpg` skriptem `scripts/ikona_appky_modra.py` (výřez a
+  maskovatelná verze z `web_test_ikon.py` — táž, kterou owner 2026-11-03 viděl na telefonu); manifest nese „any“ a „maskable“ zvlášť
+  (do té doby obě velikosti jen „maskable“, tedy bez celé verze pro iPhone a prohlížeč). Mění 2026-11-02 (10) „kdy do appky, čeká na ownera“.
+- **Hranice:** iPhone si ikonu uloží při přidání na plochu a už ji nemění — kdo appku má na ploše, uvidí novou až po odebrání a novém
+  přidání; Android ji obnoví sám, nepravidelně (dny). Ikonu nejde měnit z appky — webová appka bere ikonu z manifestu, alternativní
+  ikony umí jen nativní appky.
+- **Nosič:** scripts/verify_sw_shell.js (ikony v precache)
+- Affected doc(s): RUNAR_BACKLOG.md (Ikona appky, Ask 9ae64c17 — v témže commitu), v2/assets/README.md.
+
+## 2026-12-05 (8) — V4: souboj sil je směr ověřovaný u každé sféry; figura „X does not Y; it only Z“ povolená
+
+- **Rozhodl:** owner 2026-12-05 večer (směr + pokyn) v session CODE-read: *„pokud jsme se s Gemini dohodli na tom, že by to měl být souboj
+  sil, tak to tak je. ty máš snad ověřit, jestli to tak je ve skutečnosti!!! každá runa je jiná … pokud to nemůžeš hned ověřit, tak uděláš
+  maximum pro to, abychom to zapsali tak, že se na to nezapomene“*; (rozhodnutí) k figuře popření *„takže to povolujeme“*.
+- **Co:** opravuje (5) — souboj sil je směr (kostra H71), ne jen přemýšlení. Ověřen na 13 sférách: tah proti (stín) má každá, přímo v obraze
+  jde souboj ukázat jen u 3 (Isa S2, Raidho S1, Kenaz zrnko), u 4 jedna síla vyhraje vždy, u 6 je sféra stav nebo odhalení; sporné 4 se
+  vyzkouší. Každá sféra v `knihovna/sfery-vrstvy.json` nese zápis `souboj` (A/B/C + proč). Věta 4: základ aspoň jedno napětí na sféru (H72).
+  Emoce u věty 4 a ✦ až po čtení bez emocí (H73). Figura „X does not Y; it only Z“ není zakázaná, vadí opakování a útěcha (H74); audit všech
+  zákazů dostala Runar-read, místa, kde se počítá a nikdo to nečte, Runar-tune.
+- **Ověřeno:** slepý soudce + lab (shoda 9/13), `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 14; figura: `najdi_cteni.js` — produkce
+  5/277 EN, v5.x 0 (oddíl 12). Hranice: jeden soudce, třídění popisů sfér, ne čtení.
+- **Nosič:** `scripts/verify_obrazy_navrh.js` (sféra bez `souboj` neprojde; útoky „sféra bez ověřeného souboje“, „souboj bez důvodu“) +
+  `scripts/verify_kostra_v4.js` (H71–H74).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `kostra-v4-zdroje.json`, `kruh-rozbor.md`,
+  `system-obrazu.md`, `knihovna/sfery-vrstvy.json`.
+
+## 2026-12-05 (9) — Počítání, které nikoho nezastaví: buď brána, nebo pryč; monitor ozvěn vypnutý do V4
+
+- **Rozhodl:** owner 2026-12-05 (pokyn) v session V4 *„můžeme počítat četnost, ale k čemu nám to bude, pokud to bude jen někde ležet jako
+  počítání, na které si nikdo nevzpomene? kolik takových míst … máme? ať to najde code tune“*; na přehled CODE-tune a otázky „Mám to takhle
+  předělat …?“ a „Má ti monitor ozvěn hlásit opisování obrazu …, nebo ho do spuštění V4 vypnout?“: *„1. ano, ale nevím, k čemu pomůže, že to
+  dostanu do denního hlášení. jestli je to problém, tak se má řešit. 2. vypnout do spuštění V4“*.
+- **Co:** varování nejde do e-mailu ani do souboru — zastaví práci, dokud se problém nevyřeší, nebo zmizí. (1) Inbox ㉓: soubor po lhůtě
+  bez otevřené položky BACKLOGu, která ho drží, zastaví push (dřív jen ⚠; dva handoffy 46 dní). (2) Doc hodnoty ⑰: opis kapacity 50/75
+  = FAIL (dřív ℹ; PRICING odkazuje na config, číslo z měření stromu nese `doc-values:ok`). (3) Druhá kopie tvrzení ㉘: i starší opakování
+  = FAIL (dvě dnešní byly popisky, ne fakta — odtučněny). (4) Aspekt↔klíč: „zkontroluj okem“ → seznam ověřených párů, nový neověřený =
+  FAIL; Uruz EN 3 × IS 2 je vědomé rozhodnutí 2026-10-20 (5), ne dluh. (5) Plýtvání: každé varování je závazek, který drží Stop-hook,
+  dokud session nenapíše, co udělala (`nacti_cteni.js --plytvani-vyreseno`); varování o starém snímku kreditů hlasu bylo planý poplach
+  (snímek vzniká s hlasem, nejvýš 1× za 24 h) — teď jen, když hlas běžel déle po snímku a nový nevznikl. (6) Monitor ozvěn se při
+  načítání hlášení nepouští (`MONITOR_OZVEN` v `scripts/nacti_cteni.js`) — zapnout, až poběží V4; od 2026-11-03 čtyřikrát „Upozornit
+  ownera“ bez následku. (7) Smazány skripty, které nikdo nepouštěl: `measure_sameness.js`, `oblouk.py` (RUNAR_SPREADY a komentář v kódu
+  opraveny). Měřítka V4 4M1–4M7 nespouští žádný stroj — návrh prahů předán V4 (kostra-v4.md oddíl 8, otevřené 41).
+- **Hranice:** vědomé výjimky s koncem zůstávají jako výpis: 25 obrazů se sférou do vyhodnocení P22, dluh délky docs (má lhůtu 30 dní,
+  pak zastaví). Pravidelné souhrny (ops-watch e-mail) se neměnily.
+- **Nosič:** scripts/verify_inbox_freshness.js, scripts/verify_doc_values.js, scripts/verify_new_duplicates.js, scripts/verify_image_aspect_key.js, scripts/nacti_cteni.js
+- Affected doc(s): RUNAR_SPREADY.md (oblouk), RUNAR_PRICING.md (kapacity odkazem), RUNAR_TREE.md, RUNAR_EVAL_LOG.md (odtučněné popisky) — v témže commitu.
+
+## 2026-12-05 (10) — Audit zákazů: ownerovy odpovědi (co se uvolňuje, co zůstává, co se ještě projde)
+
+- **Rozhodl:** owner 2026-12-05 v session CODE-read na body auditu `docs/eval/2026-12-05-zakazy-audit/README.md` (typy vět u každého bodu):
+  - (rozhodnutí) T2 already/remind: *„ano, o runách povolit“* — výroky o tom, co runy dělají („runy připomínají“), smí; zákaz zůstává
+    jen pro tvrzení o tom, co člověk cítí, ví nebo prožívá.
+  - (rozhodnutí) T3 těžké runy: *„ano“* — útěcha (zjemnění, slib, falešná naděje) zakázaná × „co zůstane, není to konec“ z popisu runy povolené.
+  - (směr) T4 definice runy: *„definice runy z podstaty není chyba, ale záleží na tom, kde a jak ji použijeme“* — žádné plošné povolení
+    ani zákaz; místo a podoba se určí u každého místa čtení zvlášť.
+  - (rozhodnutí) T5 rada: *„ano“* — pokyn, co v životě udělat, zakázaný × podmíněné pozorování („když X, stane se Y“) a pozvání podívat se povolené.
+  - (pokyn) T7 spready: *„spready mají mít závěr takový, jaký patří spreadům … Norns mají mít Norns závěr, Kříž, Horseshoe, Yggdrasil také.
+    všechny mají mít svůj osobitý závěr, který je pro ně typický.“* — ne „otázka na konci“ obecně. Stav: designový záměr (RUNAR_SPREADY.md
+    „Co má uživatel cítit na konci“) každému spreadu konec dává, ale Kříž, Horseshoe a Yggdrasil sdílí formuli „what has become visible…“
+    a liší se jen předmětem; Norny mají vlastní (Skuld, dvě možnosti). Moje opora „otázka = znak silného čtení“ byla ownerova chvála
+    otázky ve Vegvísíru 2026-08-26 („Do you kneel at the quiet rim…“), ne u spreadů — přenos byl chybný.
+  - (rozhodnutí) T9 pointa: *„ano“* — zakázat verdikt o životě, ne pointu.
+  - (pokyn) T11 slova hlídače: *„myslím, že ten zákaz je úplně mimo. pravděpodobně pochází z doby, kdy jsme nevěděli, že změnou vstupu
+    vyřešíme problém s nechtěným slovem. tohle bych ještě prošel pořádně, protože podobných věcí může být víc. zákaz není řešení, pokud
+    nechceme vyloženě, aby o nějaké věci Rúnar nemluvil nebo o ní mluvil jinak.“* → projít všechny slovní zákazy (slova.json, seznamy
+    v promptu, kontroly) a u každého zjistit, jestli vadu neřeší vstup.
+  - (rozhodnutí) dobře podložená pravidla: *„slova, která vyloženě svádí překládat obraz jinak, než je žádoucí, což asi může být may be,
+    tak nechat zákaz“* — zákazy, které drží tvar konce („may be“) a brání opisování vstupu, zůstávají.
+- **Hotové dřív:** figura „X does not Y; it only Z“ povolená (2026-12-05 (8)).
+- **Nosič:** žádný — rozhodnutí o obsahu; převede lab V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md`), v2 se nemění (2026-12-05 (11), (12)); revize slovních zákazů v `docs/eval/2026-12-05-zakazy-audit/README.md`.
+- Affected doc(s): `docs/eval/2026-12-05-zakazy-audit/README.md` oddíl 5 — v témže commitu.
+
+## 2026-12-05 (11) — Audit zákazů jen do V4; produkční zadání v2 se nemění
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) *„jen do V4“* — odpověď na otázku CODE-tune, zda změny z (10) promítnout do produkčního
+  zadání v2 (každou s malým ověřením a nasazením), nebo jen do V4.
+- **Co:** rozhodnutí z 2026-12-05 (10) (útěcha × co zůstane, rada × pozorování, verdikt × pointa, výroky o runách, vlastní závěr každého
+  výkladu) se do `v2/runar-character.js` ani `v2/runar-utils.js` nepromítají; nesou se do V4 (lab CODE-read). Upřesňuje (10) „Nosič:
+  produkční znění mění CODE-tune“ — neplatí. Navazuje na 2026-12-05 (6) (v2 se do spuštění V4 neopravuje).
+- **Nosič:** žádný — rozhodnutí o rozsahu, nic se nemění v kódu.
+- Affected doc(s): žádný.
+
+## 2026-12-05 (12) — Audit zákazů platí pro V4, ne pro v2; obraz 10–16 slov; co je „verdikt o životě“ a co „pointa“
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) k tomu, zda rozhodnutí z auditu promítnout do v2 teď, nebo jen do V4 (otázka CODE-tune přes CODE-read):
+  *„1. už řešíme jen V4, všechny informace se staví podklad pro V4, kde má být všechno organizované a navazovat na sebe, každá informace má
+  na sebe navazovat. všechno musí být dohledatelné. 2. žádné API.“* · (rozhodnutí) k délce obrazu *„5. 10-16“* · (pokyn) k pointě *„chci
+  příklad … abys ty sám vůbec věděl, až to někdy budeš číst, co to znamená.“*
+- **Co:** (1) rozhodnutí 2026-12-05 (10) se do produkční v2 nepřenášejí; jsou podklad pro V4 (kostra V4 je převezme a naváže). Žádné API.
+  (2) Obraz má **10–16 slov** — sjednocuje tři hranice (kontrola návrhů ≤ 16, kontrola tvaru > 20, RUNAR_DESIGN „kolem 12“).
+  (3) **Pointa × verdikt o životě:**
+  - **Pointa (smí):** poslední věta, která sváže, co obraz ukázal — mluví o obraze a o tom, co se v něm stalo viditelným. Příklad: *„Only
+    the knot stayed in the wood, and the spoon had to go around it.“* · u Kříže *„Gathered round the centre, the five forces show one
+    thing: the fire holds only while someone keeps feeding it.“*
+  - **Verdikt o životě (nesmí):** věta, která rozhodne, co v životě člověka JE, BUDE nebo co MUSÍ udělat. Příklad: *„So it is time to stop
+    waiting for others.“* · *„This is why your plans keep failing.“* · *„Your relationship has run its course.“*
+  - Zkouška: dá se ta věta říct, aniž víme cokoli o životě čtenáře? Ano → pointa. Ne → verdikt.
+- **Nosič:** `RUNAR_DESIGN.md` „Délka a tvar obrazu“ bod 5 (10–16); `docs/eval/2026-09-26-obrazy/kontrola_tvaru.py` DELKA_MAX 16; dolní mez
+  10 v `scripts/verify_obrazy_navrh.js` předána session V4 (soubor drží V4); kostra V4 převezme audit (předáno).
+- Affected doc(s): `RUNAR_DESIGN.md` (bod 5), `docs/eval/2026-12-05-zakazy-audit/README.md` oddíl 6 — v témže commitu.
+
+## 2026-12-05 (13) — Oprava (12): 10 slov není dolní mez obrazu; spready jedou na v2, závěry spreadů k návrhu
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) *„spodní hranice není, že to musí být minimálně 10, může to být klidně míň. ale musí to splňovat
+  kritéria pro tvorbu obrazu.“* · (rozhodnutí) *„spready zatím zní celkem dobře na v2, takže dokud je nevyladíme pro V4, budeme používat
+  v2 pro spready“* · (pokyn) *„závěry ze spreadů ano … takže to potřebuju vidět jinak.“*
+- **Co:** obraz nejvýš 16 slov; 10 je orientační, ne mez — rozhoduje, jestli obraz splní kritéria tvorby (postup-obraz oddíl 5, systém V4).
+  Dolní mez se do kontrol nepřidává (zrušeno, co šlo session V4). Spready zůstávají na v2; závěry Kříže, Horseshoe a Yggdrasilu dostanou
+  návrh osobitého závěru (Norny už ho mají) — `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md`, čeká na ownerovo ano ke znění.
+- **Nosič:** `RUNAR_DESIGN.md` „Délka a tvar obrazu“ bod 5 (opraveno); `scripts/verify_obrazy_navrh.js` jen horní mez 16.
+- Affected doc(s): `RUNAR_DESIGN.md` (bod 5), `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` — v témže commitu.
+
+## 2026-12-05 (14) — Kříž má vlastní závěr: co střed drží pohromadě (v5.41)
+
+- **Rozhodl:** owner 2026-12-05 23:32 (rozhodnutí) *„1. ano, napřed kříž“* v session CODE-read k návrhu závěrů Kříže, Podkovy a Yggdrasilu
+  (`docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` oddíl 4; ověřeno `najdi_v_konverzacich.js`). Navazuje na (13): spready jedou na v2.
+- **Co:** `landing` Kříže (`v2/runar-character.js`, EN i IS) místo sdíleného „what has become visible …“: *„End on what the centre holds
+  together: the one thing the four around it all press on … and no verdict on the seeker's life.“* / *„Endaðu á því sem miðjan heldur saman …
+  Ekki heldur dómur um líf leitandans.“* — záměr Kříže integration (RUNAR_SPREADY „Co má uživatel cítit na konci“). Podkova a Yggdrasil
+  beze změny (další na řadě). Islandské uvozovky „…“ (dřív zavírací ").
+- **Ověřeno (bez API, owner 2026-12-05 „žádné API“):** zadání serverovou cestou EN + IS: nový závěr 1×, starý 0×, Podkova svůj 1× / nový 0×;
+  golden jen 4 vzorky Kříže, jen řádek závěru; registr pravidel 402 OK. IS: Greynir bez nálezu kromě šumu „Endaðu“ (W001) a uvozovek
+  (opraveno); „þrýsta á“ 9888×, „allar fjórar“ 640×, „dómur um“ 1231×. Jak model závěr napíše, změřeno není (API ne) — ukáže čtení.
+- **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
+- Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
+
+## 2026-12-05 (15) — Upozornění na runu dne i pro iPhone a iPad (appka z plochy)
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) *„6. ok. udělej. řeknu jí to.“* na nabídku CODE-tune zapnout upozornění pro iPhone (zkouší Sigrún).
+- **Co:** `_rodPushUmi` (`v2/runar-runa-dne.js`) pouští Apple, když appka běží z plochy (standalone); v kartě Safari web push neexistuje
+  (PushManager chybí) a přepínač se dál neukáže. Server Apple službu bere od 2026-11-18 (CHECK v `push_subscriptions`, `SLUZBY`), podpis
+  VAPID nese `sub`, který Apple vyžaduje. Mění 2026-11-18 (1) „iPhone později“.
+- **Ověřeno:** `verify_web_push.js` OK (podpis, brána služeb = SQL, výběr adresátů). Doručení na iPhonu neověřeno — zkouší Sigrún
+  (iOS 16.4+, appka přidaná na plochu, v menu NOTIFICATIONS zapnout). Push bez obsahu u Applu odsud ověřit nejde.
+- **Nosič:** scripts/verify_web_push.js
+- Affected doc(s): RUNAR_BACKLOG.md (5b0c7375 — iPhone) — v témže commitu.
+
+## 2026-12-06 (1) — Pre-push nesmí viset: strop smoke 20 min, hlášení „nevisí“, úklid osiřelého smoke, útoky se ukládají průběžně
+
+- **Rozhodl:** owner 2026-12-05 (pokyn) *„jak to, že se to stalo! už nechci, aby se to opakovalo! vyřeš to“* — po pushi, na který
+  session čekaly přes 30 min.
+- **Proč (doloženo výpisem procesů 2026-12-05 23:43):** smoke 362176 a jeho `protipriklady.py` běžely dál, ač jejich pre-push 355408 byl
+  mrtvý. Protipříklady po změně v2 souborů pouštěly znovu ~15 útoků na ㊔ telefon (každý ~1 min). Smoke drží jejich výstup
+  v capture_output, takže 15+ min nepřišel ani řádek a push vypadal zaseknutý. Zabitý hook nezabije své děti: osiřelý smoke dál
+  vytěžoval procesor. Test proti staré verzi hooku: smoke, který visí, držel push 303 s (bez stropu). Smoke, který skončil, ale rouru
+  držel jeho vnuk, držel push 304 s. Osiřelý smoke přežil.
+- **Co:** `hooks/pre-push.py`:
+  1. strop smoke `RUNAR_PREPUSH_LIMIT_S` (1200 s), potom taskkill celého stromu, puštění zámku a hlášení proč;
+  2. bez výstupu 60 s hook vypíše „smoke běží N min — nevisí“;
+  3. zámek nese pid smoke a kdo ho přebírá po mrtvém hooku, zabije osiřelý smoke (jen proces se `smoke.py` v `runar-prepush-*`);
+  4. výstup se čte, dokud smoke běží, ne dokud se zavře roura;
+  5. kontroly nad sdíleným stromem mají limit 3 min.
+
+  Zámek se přebírá po stropu + 5 min (dřív 30 min — mění to 2026-11-14 (3), zbytek zámku platí). `scripts/protipriklady.py` ukládá cache po každém úspěšném útoku (dřív jen na
+  konci), takže přerušený běh nepřijde o hotovou práci.
+- **Nosič:** `scripts/utils/test_prepush.py` — 10/10, z toho 3 nové případy (strop, roura, sirotek) a jeden obranný (cizí proces se
+  zrecyklovaným pid se nezabije). Proti staré verzi hooku spadnou všechny 3 nové případy (7/10).
+- Affected doc(s): žádný — popis a důvod bydlí v hlavičce `hooks/pre-push.py` (vlastník chování), test v `scripts/utils/test_prepush.py`.
+
+## 2026-12-06 (2) — Yggdrasil má vlastní závěr: co ukáže jen celek (v5.42)
+
+- **Rozhodl:** owner 2026-12-05 (rozhodnutí) *„1. ano, napřed kříž“* (23:32) k tabulce závěrů Kříže, Podkovy a Yggdrasilu a (pokyn)
+  *„vyřeš to, pak yggdrasil“* (23:41), obojí v session CODE-read (ověřeno `najdi_v_konverzacich.js`). Znění
+  `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` oddíl 5. Navazuje na 2026-12-05 (14) (Kříž).
+- **Co:** `landing` Yggdrasilu (`v2/runar-character.js`, EN i IS) místo sdíleného „what has become visible … Set the changed image down
+  beside what the seeker asked about“: *„End on the one thing that only the whole picture shows: something none of the nine runes showed
+  on its own …“* / *„Endaðu á því eina sem kemur í ljós þegar myndin sést í heild. Engin rúnanna níu sýndi það ein og sér …“* — záměr
+  Yggdrasilu revelation (RUNAR_SPREADY). Podkova zatím beze změny.
+- **Ověřeno (bez API, owner „žádné API“):** zadání serverovou cestou EN + IS: nový závěr 1×, starý 0×, Kříž a Podkova svůj 1×; golden jen
+  4 vzorky Yggdrasilu; registr pravidel 402 OK. IS: Greynir bez nálezu kromě šumu „Endaðu“ (W001); „kemur í ljós“ 39759×, „ein og sér“
+  9938×, „sést í heild“ 6×; „engin rúnanna“ 0× jen pro vzácné slovo (týž tvar „engin þeirra“ 2314×). Jak model závěr napíše, neměřeno.
+- **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
+- Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
+
+## 2026-12-06 (3) — Podkova má vlastní závěr: kam se celý oblouk naklání (v5.43)
+
+- **Rozhodl:** owner 2026-12-06 10:52 (rozhodnutí) *„1. ano“* na otázku CODE-read, zda se pustit do závěru Podkovy (ověřeno
+  `najdi_v_konverzacich.js`); znění ze schválené tabulky, `docs/eval/2026-12-05-zakazy-audit/zavery-spreadu.md` oddíl 6. Navazuje na
+  2026-12-05 (14) (Kříž) a 2026-12-06 (2) (Yggdrasil) — všechny čtyři výklady teď mají svůj závěr.
+- **Co:** `landing` Podkovy (`v2/runar-character.js`, EN i IS) místo „what has become visible about where the whole movement is tending“:
+  *„End on the way the whole arc leans, not the last rune alone: a movement still under way in the image, not a place it must arrive …“* /
+  *„Endaðu á því hvert þetta stefnir, öll leiðin en ekki aðeins síðasta rúnin. Það er hreyfing sem er enn í gangi í myndinni, ekki áfangastaður …“*
+  — záměr Podkovy direction (RUNAR_SPREADY).
+- **Ověřeno (bez API):** zadání serverovou cestou EN + IS: nový závěr 1×, starý 0×, Kříž a Yggdrasil svůj; golden jen 4 vzorky Podkovy;
+  registr pravidel 402 OK. IS: Greynir bez nálezu kromě šumu „Endaðu“ (W001); „hvert þetta stefnir“ 108×, „enn í gangi“ 4119×,
+  „ekki áfangastaður“ 83×, „öll leiðin“ 66×. Jak model závěr napíše, neměřeno.
+- **Nosič:** scripts/golden/golden_baseline.json (golden ⑥), scripts/verify_prompt_rules_registry.js
+- Affected doc(s): žádný — znění bydlí v kódu; návrh vlastní lab CODE-read.
+
+## 2026-12-06 (4) — Práce podle témat: jedna session = jedno téma od návrhu po nasazení; ownerovi jen vlastní výsledek
+
+- **Rozhodl:** owner 2026-12-06 (rozhodnutí) *„1. může být“* na návrh CODE-tune k jeho stížnosti *„práce má být jasně rozdělená … jedna session
+  pracuje na jedné věci, tu dodělá a druhá to nemá komentovat … jedna dělá spready, jedna dělá obrazy. kontrolu EN může udělat každá session.
+  vy si tady přehazujete něco, co může ta session udělat sama … tohle se musí okamžitě změnit“* (kniha selhání 2026-12-06-110630).
+- **Co:** lanes v CLAUDE.md podle témat místo „read měří, tune převádí do kódu“: CODE-tune = appka a provoz (+ single v2 do V4); Runar-read
+  = výklady včetně kódu a nasazení; Rúnar V4 = obrazy a V4 včetně převodu do produkce. Každá si sama ověří IS i EN a nasadí. Ownerovi jen
+  vlastní výsledek — Stop-hook CIZÍ PRÁCE (`hooks/claude/runar-zprava-check.py`, pravidlo 10). Při vadě zprávy hook chce jen doplněk, ne
+  celou zprávu znovu (owner 11:11 *„proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!“*). `runar-character.js`
+  do `_SDILENE` nejde: hook pravidel při dotyku by u něj zastavil zápis dřív, než ukáže pravidla zadání (samotest 9–11, 50).
+- **Nosič:** hooks/claude/runar-zprava-check.py (pravidla 10 a DOPLNĚK), scripts/verify_hooky_claude.py
+- Affected doc(s): CLAUDE.md (lanes) — v témže commitu.
+
+## 2026-12-06 (5) — Kód karty z menu do nabídky pod jménem: pod jménem osobní věci, v menu obecné
+
+- **Rozhodl:** CODE-tune na ownerovu otázku 2026-12-06 *„můžeme přesunout kód karty pod jméno uživatele, kde jsou spíš jeho personální věci, a menu držet
+  to, co je spíš obecné?“* (směr: osobní pod jménem, obecné v menu) — po opravě prázdného pruhu pod MENU (060af42, b102b07). Mění 2026-10-27 (5), kde kód karty zůstal v menu.
+- **Co:** položka „ENTER … CODE“ / „SLÁÐU INN KÓÐANN Á …“ (`redeem_card_code`) je v nabídce pod jménem mezi zůstatkem a UPGRADE YOUR
+  JOURNEY, vzhled jako SIGN OUT (bez ikony — nabídka pod jménem ikony nemá); vidí ji jako dřív jen ten, kdo kartu může uplatnit (ne
+  standard a premium). V menu sekce s kódem karty není. Nápověda (EN i IS) vede „ťukni na své jméno nahoře“ místo „otevři menu → + karta“
+  (položku „+ {card}“ appka neukazuje od 2026-10-28).
+- **Ověřeno (náhled 412 px):** Rune Seeker vidí položku pod jménem (EN i IS), premium ne; klepnutí zavře nabídku a otevře pole pro kód;
+  v menu položka ani prázdná sekce není. IS nápovědy: Greynir bez nálezu, „ýtt á nafnið“ 12×, „nafnið þitt efst“ 11×; statické HTML
+  a slovník nápovědy shodné (verify_page_copies).
+- **Nosič:** žádný — umístění položky drží markup `v2/runar-reader.html` a `updateDropdown` v `v2/runar-app.js`, nic se neopakuje.
+- Affected doc(s): žádný (menu a nabídku vlastní kód; nápověda `v2/runar-help.html` v témže commitu).
+
+## 2026-12-06 (6) — Výklady: myšlenka ✦ zpět jako pointa celého čtení bez obrazu; závěr Yggdrasilu ustoupí od deváté runy (v5.44)
+
+- **Rozhodl:** owner 2026-12-06 nad prvními čteními s novými závěry (hlášení 6e86f8a6, 9761c318, b3611915) a na otázky CODE-read:
+  (rozhodnutí) *„cítím, že to tam patří … myšlenka jako nosič toho, co si má seeker odnést, speciálně z dlouhého příběhu, mi přijde ještě
+  víc důležitá“* · (pokyn) *„myšlenka musí mít například význam té runy čtený z obrazu … měla by říct, co si má uživatel odnést z toho
+  čtení … musí to hodně vystupovat a zapůsobit na seekera“* · (pokyn) *„v myšlence nemá být obraz vůbec přítomný, má to být význam toho
+  sdělení“* · (rozhodnutí) *„nechal bych konec, jak je, zatím kromě Yggdrasilu“*. Mění 2026-12-03 (2): ✦ už ne jen u single.
+- **Co:** `_THOUGHT_SOURCE` zase s výklady (Kříž střed, Norny Skuld, Podkova runa 7, Yggdrasil runa 4 — volba z 2026-09-30 (12) a 2026-10-03 (7)) a vlastní znění
+  `THOUGHT_LINE_VYKLAD`: jedna věta, nejvýš `THOUGHT_MAX_SLOV` slov, pointa celého čtení, která nese klíčovou runu; bez obrazu, scény
+  a věcí z čtení, bez jména runy, ne otázka, bez rady, tvrzení o člověku a útěchy. Bez odstavce z Kolekce (single ho dál má). Tarif
+  jako u single (`reading_thought`). Závěr Yggdrasilu: poslední věta leží podle formátu JSON v textu deváté runy a čtení f805890a
+  skončilo jejím obrazem → doplněno, že věta přijde za částí deváté runy a ustoupí k celku (EN + IS). Podkova beze změny.
+- **Ověřeno (bez API, owner 2026-12-05 „žádné API“):** IS Greynir 0 nálezů, korpus u kódu; ㉱ `verify_thought.js` hlídá ✦ výkladů
+  (zdrojová pozice, věta bez obrazu, žádný odstavec Kolekce) — obrácená páka ve 2 útocích chycena (`protipriklady.py`). Golden: jen
+  4 vzorky Yggdrasilu. Jak ✦ zní, ukážou až čtení v appce.
+- **Nosič:** `scripts/verify_thought.js` (㉱) + útoky v `scripts/protipriklady.py`; ㉶ `verify_image_pin.js` hlídá dál, že sféra výklad neřídí (119152a).
+- **Nasazeno 2026-12-06** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v132 = v5.44, SW v945; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): `docs/eval/2026-12-06-vyklady-myslenka/README.md` (lab výkladů, oddíl 4) — commit 380079c.
+
+## 2026-12-06 (7) — DELETE ACCOUNT v patě menu červeně a dál od PRIVACY POLICY
+
+- **Rozhodl:** owner 2026-12-06 (rozhodnutí) *„1. ano“* na návrh CODE-tune k jeho úvaze *„přemýšlím, jestli by delete the account nemělo být jiné
+  barvy, třeba červená … je kousek od privacy policy, tak aby to náhodou člověk nezmáčkl“*.
+- **Co:** barva `--danger` (jako potvrzení v okně smazání), mezi položkami paty větší mezera; velikost a místo dole v menu beze změny
+  (pod jménem by stálo hned u SIGN OUT). Potvrzovací okno a třicetidenní lhůta: 2026-11-23 (6).
+  Nález při ověření: menu vyšší než obrazovka se neposouvalo a pata zůstala pod okrajem → menu se posouvá.
+- **Nosič:** žádný — vzhled jedné položky drží `v2/runar-reader.css` (`#sp-pata`).
+- Affected doc(s): žádný (vzhled vlastní CSS).
+
+## 2026-12-06 (8) — V4: runa dne není obraz, ale věta jako myšlenka ✦ z napětí sféry; zkouší se na Kenazu
+
+- **Rozhodl:** owner 2026-12-06 (rozhodnutí) *„denní runa by neměla být obraz. je to podobné jako myšlenka, ale navázané na sféry, třeba jejich napětí …
+  je to kruh, který je potřeba držet“* · (směr) *„myšlenka nemá být převyprávění obrazu, ale jeho hlubší verze“* · (směr) *„máme Kenaz, na
+  kterém všechno teď zkoušíme“*.
+- **Co:** mění 2026-11-26 (7) („obraz i význam v jedné větě“) — neplatí; délka 10–16 slov, třetí osoba, knihovna bez modelu a vazba na sféru
+  (2026-12-05 (4)) platí dál. Lidská situace (jak lidé reagují) není obraz a větu 1 nenahradí. Návrh 25 vět z 2026-12-05 je psaný podle
+  starého pravidla, zůstává jen jako podklad. Pole „tichý předpoklad“ se nezavádí: jeho práci dělá napětí sféry.
+- **Nosič:** kostra V4 oddíly 1, 2, 4 a 5 (H77–H80); k ownerově zprávě o runě dne, ✦, sféře nebo obrazu vypíše `hooks/claude/runar-oznameni.py`
+  živé řádky kostry (testy `scripts/verify_hooky_claude.py`).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 11 — týž den.
+
+## 2026-12-06 (9) — Kenaz B a G: obraz s otevřeným začátkem, pokračování ve větě 3, ✦ ze sféry — jen angličtina, test v produkci (v5.45)
+
+- **Rozhodl:** owner 2026-12-06 (rozhodnutí) *„ok. zkusíme v appce.“* na otázku, zda nasadit zrnko a oheň v nové podobě; k ukázkám *„mnohem lepší. všechno.“*
+- **Proč:** dosavadní obrazy B a G střet zavřely v 1. větě a u G si zdroje vět 2 a 3 odporovaly (hlášení 9a4cdde0 *„to nedává smysl“*). Slova ohně ve všech zdrojích
+  držela čtení v jednom slovníku (owner *„klec, která nás drží“*).
+- **Co:** mění 2026-12-04 (3) pro sféry B a G. Nový obraz končí nerozhodnutý; `SFERY_VETY.pokr` = dvě pokračování, každé se svým napětím, střídají se ze sáčku; pokračování jde
+  jen do věty 3. Zdroj věty 2, napětí a ✦ (`mysl`, místo Kolekce) mluví o člověku bez věcí z obrazu. Dva staré obrazy v `IMG_VYPNUTE`. `prompt_draws` nese `vety_pokr`
+  a `vety_mysl`, READING COMPOSITION je ukáže. Islandsky jen nový obraz s běžným čtením; plán vět dál jen EN. Sféry A, D, E, H beze změny.
+- **Ověřeno (bez API):** server skládá totéž co appka (40/40 golden beze změny) · 12 zadání: vždy jedno pokračování, střídá se, ✦ ze sféry · IS Greynir bez nálezu. Co s tím
+  udělá sol, ukážou až čtení v appce.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 7) + tři útoky v scripts/protipriklady.py
+- **Nasazeno 2026-12-06** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v133 = v5.45, SW v948; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 7, kostra V4 (H89, H90) — týž den.
+
+## 2026-12-07 (1) — Kenaz A–H: myšlenka ✦ ze sféry u všech a bez obracení na čtenáře; pokyn věty 2 bez slov, která model opisoval (v5.46)
+
+- **Rozhodl:** owner 2026-12-07 (pokyn) hlášeními z appky: fa8567cd *„nevím, jestli je správně takhle na závěr věty říct including you. to je celkem rozkaz“*, 6fdc986d *„koukám, že
+  myšlenka je pořád nějak zaseklá“*. Provedl lab V4 v mezích testu 2026-12-06 (9).
+- **Proč:** všechny tři vady dělalo naše zadání. ✦ u A, D, E, H brala zdroj z Kolekce a pokaždé mluvila o světle a kroku před sebou; *„turn it toward the seeker“* přilepilo k postřehu
+  *„including you“*; *„say in plain words what the picture holds“* dalo ve čtyřech ze šesti čtení *„Kenaz holds this (plain fact)“*.
+- **Co:** `SFERY_VETY.mysl` u všech šesti sfér; ✦ plánu vět má vlastní znění `THOUGHT_LINE_PLAN` (otázka nebo postřeh, a tím končí); nový pokyn věty 2. Jen EN a jen plán vět Kenazu — ostatní
+  runy, výklady a islandština beze změny.
+- **Ověřeno (bez API):** každé zadání plánu má zdroj ✦ sféry a nové znění, staré slovní obraty v něm nejsou; dvě ukázky s konečným zněním bez obracení na čtenáře. Sol ukážou čtení v appce.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 7)
+- **Nasazeno 2026-12-07** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v134 = v5.46, SW v950; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 8, kostra V4 (H91–H94) — týž den.
+
+## 2026-12-07 (2) — Kenaz: konvice, tužka a druhá svíčka vedle starších obrazů, sféry v jedné řadě S1–S8, sváteční obrazy jen kolem svátku (v5.47)
+
+- **Rozhodl:** owner 2026-12-07 (pokyn): *„žádný místo. písek v botě chci. prostě ho přidej“*, *„není důvod odstraňovat lžíci. prostě přidej tužku“*, *„máš S1, 2, 3 a pak A–F … to je asi nějaká chyba“*; ke svátkům
+  (týden před a po, každému nejvýš jednou za rok, začít Vánocemi a slunovratem) *„15. ok.“* Druhou svíčku a třetí konec ohně přidal lab v mezích testu 2026-12-06 (9).
+- **Proč:** nový obraz starý nevytlačuje, sada se rozšiřuje. Písmena byla pracovní a tři z nich opakovala S1–S3. Štědrý den směl padnout od října do února.
+- **Co:** štítek sféry je jen S1–S9; plán vět se drží obrazu (13. sloupec `RUNE_IMAGES`), protože sféra má víc obrazů. `IMG_SVATKY`: slunovrat 14.–28. 12., Vánoce 17.–31. 12.; v okně má sváteční obraz u své runy přednost,
+  rok se pamatuje na serveru. Plán vět dál jen EN; islandsky nově řídí sféra S1 a S2 i vrchol, lžíci a tužku.
+- **Ověřeno (bez API):** `verify_image_pin.js` včetně podstrčených dat a útoků; 400 zadání Kenazu přes serverový balík: nové obrazy padají stejně často jako ostatní, svíčky 7. 12. ani jednou. Islandské věty prošly Greynirem.
+  Texty od solu ukážou čtení v appce.
+- **Nosič:** scripts/verify_image_pin.js (oddíly 6–8), scripts/verify_image_motifs.js (štítek)
+- **Nasazeno 2026-12-07** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v135 = v5.47, SW v952; z čisté kopie odeslaného commitu 9745d65, stažený kód = ten commit.
+- Affected doc(s): `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 9, `kenaz-skladacka.md` oddíl 3, kostra V4 (H95–H98), `system-obrazu.md` oddíly 9 a 10, `kruh-rozbor.md` oddíl 17 — týž den.
+
+## 2026-12-07 (3) — Kompas podle významu: co runy na svých místech říkají a jedno sdělení celku, ne příběh v obraze; nad = opora, pod = překážka (v5.48)
+
+- **Rozhodl:** owner 2026-12-07 k Kompasu s dějem v obraze: (pokyn) *„je to to stejné v bledě modrém. čtu nějaký příběh, ale jsou to jeden obraz za druhým. jen obrazy … zjisti mi, jak má
+  cross výklad run vypadat. jak se má dělat. co má říct!“* · k ukázce podle rešerše (směr) *„je to lepší než náš příběh, který je dlouhý a nic neřekne“* · ke změně míst nad a pod na to,
+  co pomáhá a co stojí v cestě (rozhodnutí) *„ano“*.
+- **Proč:** zadání Kříže zakazovalo to, čím kříž je — jmenovat runy a místa, říct, co znamenají, porovnat osy a uzavřít sdělením. Rešerše osmi popisů a dvou celých ukázek:
+  `docs/eval/2026-12-06-vyklady-myslenka/README.md` oddíl 7; zkouška oddíl 8.
+- **Co:** EN Kompas bez obrazu, klíčových slov a „one continuous weave“; za runu jde zdroj významu pro její místo (`KRIZ_VYZNAM`, 25 run: co přináší · jak umí stát v cestě), runy se
+  jmenují, konec = jedna věta, kterou žádná runa sama neříká, ✦ = otevřená otázka. Místa nad a pod v EN i IS (zadání, appka, Ask). Islandský styl se nemění, dokud owner EN neschválí.
+  Pro Kříž EN mění 2026-08-23 („zatím nejmenuj“, v4.9), 2026-12-05 (14) (závěr slovy obrazu) a 2026-12-06 (6) (✦ jako pointa). Norny, Podkova a Yggdrasil beze změny.
+- **Ověřeno (bez API):** 5 zkušebních textů od podagentů, ne od produkčního modelu; golden jen 4 vzorky Kříže; IS Greynir 0 nálezů, „stendur í vegi“ 1368× v korpusu.
+- **Nosič:** `scripts/verify_contract_wiring.js`, `scripts/verify_prompt_levers.js`, `scripts/verify_thought.js` + útoky v `scripts/protipriklady.py`.
+- **Nasazeno 2026-12-07** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v136 = v5.48, SW v953; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): `RUNAR_SPREADY.md` (Kříž: místa a jak se čte) — v témže commitu; lab oddíl 8 — commit bf24127.
+
+## 2026-12-08 (1) — Sváteční obrazy pro Jeru, Gebo a Othilu; výběr obrazu ukazuje sféry jménem a počtem; ownerova otázka není pravidlo (v5.49)
+
+- **Rozhodl:** owner 2026-12-08 (pokyn): k návrhům obrazů *„zkus to“*; ke značení *„S1 mělo třeba 2 obrazy pro jednu sféru, tím jsme snad věděli, kolik máme sfér“*; k „no a co?“ *„byla to prostě moje otázka“*; k paměti na
+  sdělení *„zapiš, že se to musí dodělat, než to půjde ven“*.
+- **Proč:** v seznamu se S1 opakovalo u několika obrazů beze jména, takže z něj nešlo poznat, kolik je sfér. Otázku k jedné větě lab zapsal jako zkoušku všech obrazů.
+- **Co:** tři sváteční obrazy (Jera jen po slunovratu, protože říká, že nejdelší noc je pryč). Výběr obrazu a složení čtení: sféra se jménem a počtem, obrazy S4.1, S4.2. Zkouška „no a co?“ zrušená, Ask beze změny.
+- **Ověřeno (bez API):** kontroly s podstrčeným datem 18. a 24. 12.; dvě z nich by v těch dnech zastavily push všem, opraveno. Islandské věty Greynir a korpus. Čtení od modelu zatím žádné.
+- **Nosič:** scripts/verify_image_pin.js (oddíl 8), scripts/verify_kostra_v4.js (otázka jako pravidlo)
+- **Nasazeno 2026-12-08** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v137 = v5.49, SW v955; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): kostra V4 (H92, H99), `system-obrazu.md` oddíly 9 a 10, `kruh-rozbor.md` oddíl 17, `kenaz-vety-navrh.md` oddíl 10, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (2) — Kostra V4 zkontrolovaná proti původním zprávám; do kruhu přibyly Zrcadlo, Lucerna a návrat; zápis bez dohledaného originálu neprojde
+
+- **Rozhodl:** owner 2026-12-08 (pokyn): *„máš projet celou kostru a udělat kompletní prověření, že na sebe všechno navazuje a kruh se uzavírá“*, *„máš si v tom udělat takový systém, že se to dít nebude“*; (směr) *„Lucerna zatím
+  zůstane ASK v novém kabátu, jen bude mít novou nápovědu otázek“*.
+- **Proč:** lab podruhé za týden zapsal ownerovu otázku jako pravidlo. Rejstřík přitom u bodů ověřoval jen, že neodporují jádru, nikdy proti tomu, co owner opravdu napsal.
+- **Co:** 99 bodů proti originálům: žádný není celý vymyšlený, asi dvacet řádků kostry říkalo víc, něco jiného nebo starší verzi a je opravených. Nové body H100–H114. Zrcadlo = lidská situace sféry v jedné části života, bez obrazu;
+  Lucerna = Ask. Z návrhů Gemini nepřevzata dvoukroková Lucerna, jména emocí ani seznam částí života.
+- **Ověřeno:** čtyři nezávislé posudky bez API, 28 jejich citací znovu dohledaných strojem. V appce se nic nezměnilo.
+- **Nosič:** scripts/utils/citace_ownera.py, scripts/verify_kostra_v4.js
+- Affected doc(s): kostra V4, `kruh-rozbor.md` oddíl 18, `zrcadlo-lucerna.md`, `knihovna/lidske-situace.md`, `system-obrazu.md`, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (3) — Obraz V4 do appky jen přes návod; konvice, tužka a druhá svíčka přepracované (v5.50); Rúnar si pamatuje, co řekl
+
+- **Rozhodl:** owner 2026-12-08 (pokyn) otázkami, na které lab neměl dobrou odpověď: *„děláš návrhy těch obrazů podle našeho návodu?“*, *„to, že se voda vypaří … dává to něco navíc tomu čtení?“*, *„od kdy má být denní runa dělaná na
+  obraze?“*; a opravou *„Rúnar si pamatuje, co člověku řekl … zjisti si to“*.
+- **Proč:** osm obrazů šlo od 2026-12-06 rovnou do kódu. Kontrola návodu viděla jen knihovnu, ne appku. Tvrzení „Rúnar si nepamatuje“ lab nikdy neověřil; text i původ každého čtení je v deníku a server podle něj střídá obrazy a pokračování.
+- **Co:** síly a sféry Kenazu podle ownerova popisu v knihovně, všech osm obrazů s významem slov a posudkem. Konvice: práce, která nepustí (smysl, který owner pochválil u Gemini); vyvařená voda pryč. Tužka: tenký papír, obě cesty něco
+  stojí. Svíčka: druhá cesta už neobviňuje. Runa dne S4 ze sféry, ne z pískání. Položka „PŘED SPUŠTĚNÍM: Rúnar si nepamatuje“ zrušená.
+- **Ověřeno (bez API):** posudek jednoho podagenta, kontroly zadání, Greynir a korpus. Přepsaná tužka a pokračování znovu posouzené nejsou; čtení od modelu zatím žádné.
+- **Nosič:** scripts/verify_obrazy_navrh.js (obraz v appce = obraz v knihovně)
+- **Nasazeno 2026-12-08** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v138 = v5.50, SW v956; `nasazene_vs_repo.py claude-proxy` = HEAD.
+- Affected doc(s): kostra V4 (H115, H116), `kruh-rozbor.md` oddíly 17 a 18, `kenaz-vety-navrh.md` oddíl 10, `zrcadlo-lucerna.md`, knihovna, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (4) — Zrcadlo má pět jevišť, před čtením pět nálad; Lucerna zatím stejná jako Ask a přístupná i ze Zrcadla
+
+- **Rozhodl:** owner 2026-12-08 (rozhodnutí): *„pět částí života v Zrcadle ok. pět nálad ok. Lucerna bude teda, jak jsem říkal, zatím to stejné jako ASK. bude přístupné i pro Zrcadlo a dál to budeme řešit, až bude vyřešeno to předtím“*.
+- **Co:** jeviště: vztahy · práce a tvoření · směr a rozhodnutí · já a moje návyky · tělo a energie. Nálady: nadšení · klid · napětí · nejistota · únava. V appce zatím nic. Runu dne řeší owner napřed s CODE-tune.
+- **Proč i kontrola:** z rozhovoru s Gemini lab ohlásil jen tři návrhy z 28 výměn. Nově má každá výměna řádek, co s ní a proč.
+- **Nosič:** scripts/verify_kostra_v4.js (rozhovor bez názoru ke každé výměně neprojde)
+- Affected doc(s): kostra V4 (H117, H118), `zrcadlo-lucerna.md` oddíl 3, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (5) — Ask se přejmenuje na Lucernu; pod Zrcadlem odpovídá bez obrazu a otázky nabízíme my; myšlenka se podle nálady nemění
+
+- **Rozhodl:** owner 2026-12-08 (rozhodnutí): *„ASK se bude jmenovat Lucerna“*, *„v lucerně pod zrcadlem žádný obraz používat nebude! to, na co se může uživatel zeptat, je to, co mu máme my nabídnout“*, *„myšlenka bez nálady“*.
+- **Co:** ukázka labu pro Kenaz Tvoření: pět Zrcadel a ke každému tři otázky. Dnešní Ask posílá modelu text čtení i s obrazem; pod Zrcadlem ho nedostane. Souhrn týdne je v BACKLOGu. V appce se nic nezměnilo.
+- **Staženo:** návrh labu nechat větu 4 u obrazu — vycházel z vět Gemini, které byly samy chybné.
+- **Nosič:** žádný — Zrcadlo ani Lucerna v kódu nejsou; až se budou stavět, kontrola zadání ověří, že pod Zrcadlem model nedostane text čtení ani obraz
+- Affected doc(s): kostra V4 (H119), `zrcadlo-lucerna.md`, `kruh-rozbor.md` oddíl 18, RUNAR_BACKLOG.md — týž den.
+
+## 2026-12-08 (6) — Kenaz má tři sféry se srozumitelnými jmény; další se přidávají postupně
+
+- **Rozhodl:** owner 2026-12-08 (rozhodnutí): *„8? to je trochu hodně. jak to má pak uživatel poznat, na co kliknout“*, *„teď je méně více. pak můžeme postupně přidávat nebo obměňovat“*, ke třem sférám *„1. souhlas“*, ke jménům
+  *„srozumitelná. pořád se to testuje“*.
+- **Proč:** osm vzniklo sečtením dvou sad (1. a 4. 12.) bez výběru; původní návrh s Gemini měl tři. Rozbor: `docs/eval/2026-12-08-sfery-kontrola/README.md`.
+- **Co:** What the Light Shows · Taking Shape · Keeping the Flame. Ostatní dosavadní sféry jsou napětí a obrazy pod nimi, žádný pochválený obraz se neruší. Mění 2026-12-07 (2) v počtu sfér. V appce zatím štítky S1–S7.
+- **Nosič:** scripts/verify_kostra_v4.js (H120 zapracovaný v kostře)
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md` — v témže commitu.
+
