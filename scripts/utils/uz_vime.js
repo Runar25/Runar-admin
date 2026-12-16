@@ -65,6 +65,9 @@ function hledej(soubor, nadpis) {
 }
 const souhrn = [];
 souhrn.push(['RUNAR_DECISIONS.md', hledej('RUNAR_DECISIONS.md', /^## \d{4}-\d{2}-\d{2}/)]);
+// Archiv rozhodnutí (2026-12-16, scripts/utils/rozhodnuti.py) — bez něj by „DECISIONS 2026-10-21 (4)“ po přesunu nikdo nenašel.
+for (const f of require('./rozhodnuti').soubory(REPO).filter((x) => x !== 'RUNAR_DECISIONS.md'))
+  souhrn.push([f, hledej(f, /^## \d{4}-\d{2}-\d{2}/)]);
 souhrn.push(['RUNAR_BACKLOG.md', hledej('RUNAR_BACKLOG.md', /^#{2,3} /)]);
 // Archiv hotových a zamítnutých položek BACKLOGu (2026-10-12, scripts/utils/backlog_uklid.py): bez něj by po přesunu „už je hotové“ nikdo
 // nenašel. Pokračovací řádky položek značku nemají — v archivu je všechno uzavřené, takže bez ✖ se hlásí jako ✅.
@@ -110,7 +113,8 @@ const PRIORITA = (jm) => /^RUNAR_DECISIONS|^RUNAR_BACKLOG|^CLAUDE|^memory|^tvoje
 // Zrušené záznamy DECISIONS: datum (N) → čím zrušeno
 const zruseno = {}, zmeneno = {};
 try {
-  const r = fs.readFileSync(path.join(REPO, 'RUNAR_DECISIONS.md'), 'utf8').split(/\r?\n/);
+  // 2026-12-16: celá historie (archiv docs/archive/RUNAR_DECISIONS-*.md + hlavní soubor) — jen hlavní soubor drží týden
+  const r = require('./rozhodnuti').textVse(REPO).split(/\r?\n/);
   let hl = null, hd = '', telo = 0;
   for (const l of r) {
     const m = /^## (\d{4}-\d{2}-\d{2}) \((\d+)\)/.exec(l);

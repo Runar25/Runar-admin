@@ -49,7 +49,8 @@ function kontrolaClaude() {
 // zkratit jednostranne: DESIGN/PRICING ceka na ownera, EVAL_LOG na CODE-read, BACKLOG na
 // uzavirani polozek). Ownerovi ohlaseno v konverzaci CODE-tune 2026-09-20.
 const VYJIMKY = {
-  'RUNAR_DECISIONS.md': { typ: 'trvala', duvod: 'Append-only log rozhodnutí (§16). Rozdělením by se rozbilo pravidlo „při sporu vyhrává nejnovější datovaný záznam" — hledá se v jednom souboru.' },
+  // RUNAR_DECISIONS.md: výjimka „trvalá“ zrušena 2026-12-16 (owner „decision přece nemůže mít 15 000!!“) — soubor drží 7 dní,
+  // starší záznamy přesouvá scripts/utils/rozhodnuti.py --archivuj do docs/archive/RUNAR_DECISIONS-RRRR-MM.md; přeteče-li strop, pusť ho.  // doc-links:ok 2026-12-16 záměrně: vzor jména archivu, ne soubor
   'RUNAR_DESIGN.md': { typ: 'dluh', datum: '2026-11-19', duvod: 'Hlas, stavba čtení a obraz, strom. Zkracováno přesunem celých témat do vlastních doců: spready a mytologie 2026-10-24 (owner „7. ano“), Vegvísir 2026-11-19 do RUNAR_VEGVISIR.md (1012 → 902; owner „udělej, co je potřeba“). Obnoveno 2026-11-19 se zkrácením — další obnova jen se zkrácením.' },
   'RUNAR_BACKLOG.md': { typ: 'dluh', datum: '2026-11-19', duvod: 'Roste s otevřenými úkoly. Zkrátí se uzavíráním položek, ne rozdělením. Obnoveno 2026-11-19 po vypršení se zkrácením (backlog_uklid.py, 1341 → 1143 řádků) — položka BACKLOGu „Délka živých doců“, další obnova bez zkrácení ne.' },
   'RUNAR_PRICING.md': { typ: 'dluh', datum: '2026-11-19', duvod: 'Business model. Fyzické produkty odešly 2026-11-19 do RUNAR_PRODUKTY.md (575 → 458; owner „najdi nejlepší řešení“). Obnoveno 2026-11-19 se zkrácením — další obnova jen se zkrácením.' },

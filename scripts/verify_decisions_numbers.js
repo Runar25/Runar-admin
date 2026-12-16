@@ -30,8 +30,8 @@ for (const [txt, cekam, co] of T) {
   if (n !== cekam) { console.log('CHYBA NÁSTROJE: samotest „' + co + '" našel ' + n + ', čekal ' + cekam); process.exit(1); }
 }
 
-const soubor = path.join(__dirname, '..', 'RUNAR_DECISIONS.md');
-const text = fs.readFileSync(soubor, 'utf8');
+// 2026-12-16: celá historie (archiv + hlavní soubor) — číslo musí být jednoznačné i proti archivu
+const text = require('./utils/rozhodnuti').textVse(path.join(__dirname, '..'));
 const pocet = (text.match(/^## \d{4}-\d{2}-\d{2} \(\d+\)/gm) || []).length;
 if (pocet === 0) { console.log('CHYBA NÁSTROJE: v RUNAR_DECISIONS.md nenalezena ani jedna číslovaná hlavička'); process.exit(1); }
 const dup = duplicity(text);

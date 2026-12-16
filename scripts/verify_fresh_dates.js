@@ -85,10 +85,12 @@ for (const jm of nove) {
 if (diff.trim()) {
   const nadpisy = (txt) => txt.split('\n').map((l) => NADPIS.exec(l)).filter(Boolean).map((m) => m[1]);
   const cesta = path.join(ROOT, DEC);
-  const vHead = git('show ' + BASE + ':"' + DEC + '"');
+  // 2026-12-16: archiv + hlavní soubor v obou revizích (rozhodnuti.py přesouvá staré záznamy do docs/archive, pořadí drží)
+  const ROZ = require('./utils/rozhodnuti');
+  const vHead = ROZ.textVRevizi(ROOT, BASE);
   if (vHead && fs.existsSync(cesta)) {
     const pred = nadpisy(vHead);
-    const ted = nadpisy(fs.readFileSync(cesta, 'utf8'));
+    const ted = nadpisy(ROZ.textVse(ROOT));
     const kolize = pred.findIndex((d, i) => ted[i] !== d);
     if (kolize >= 0) {
       nalezy.push(DEC + ': nový záznam nepřibyl na KONEC — na pozici ' + (kolize + 1)
