@@ -25,6 +25,7 @@ STAV = os.environ.get('PRAVIDLA_STATE_DIR', os.path.join(os.path.expanduser('~')
 MAPA = os.environ.get('PRAVIDLA_MAPA', R + '/scripts/utils/pravidla_mapa.json')
 KANON = os.environ.get('PRAVIDLA_KANON', R)   # kde se hledá, jestli ownerův pokyn už stojí (CLAUDE.md, RUNAR_*.md, memory/)
 LIMIT = 4000
+STROP_VYPISU = 6000   # 2026-12-16: celý výpis jednoho zásahu; nad něj jen nadpisy a odkaz (P15)
 PISE = {'Edit', 'Write', 'NotebookEdit', 'MultiEdit'}
 SHELL = {'Bash', 'PowerShell'}
 # 2026-12-03 (CODE-tune, owner „12. připrav“): podagent a web — hook je dostane, až je owner přidá do matcheru v ~/.claude/settings.json.
@@ -575,8 +576,17 @@ def rozhodni(vstup):
                           'Jedno místo pro jednu informaci (CLAUDE.md §20). (Od 2026-10-11 nestačí běh kdykoli dřív v session.)')
         if jm not in s['shown']:
             kusy, cist = [], []
+            # 2026-12-16 (CODE-tune, K10 přestavby; rozbor docs/audit/2026-12-15-pravidla-pro-texty P15): týž kus (§20, paměť…) se dřív
+            # ukázal v každé oblasti znovu a jeden zápis vypsal přes 15 000 znaků — stěna, kterou se session naučí přecházet.
+            # Teď: kus, který tahle session už viděla, jen nadpisem; nad strop jednoho výpisu (STROP_VYPISU) jen nadpis + kde ho číst.
             for nad, t, soubor, a, b in polozky(o):
-                if len(t) > LIMIT and soubor:
+                if nad in s.setdefault('kusy', []):
+                    kusy.append('── ' + nad + ' (už ukázáno v téhle session)')
+                    continue
+                s['kusy'] = (s['kusy'] + [nad])[-300:]
+                if sum(len(z) for z in zpravy) + sum(len(k) for k in kusy) > STROP_VYPISU:
+                    kusy.append('── ' + nad + ' (výpis je dlouhý — přečti ' + (soubor + ' ř. ' + str(a) + '–' + str(b) if soubor else 'zdroj v mapě pravidel') + ')')
+                elif len(t) > LIMIT and soubor:
                     kusy.append('── ' + nad + ' (dlouhé — začátek; CELÉ si přečti: Read ' + soubor + ' ř. ' + str(a) + '–' + str(b) + ')\n' + t[:1500] + '\n…')
                     cist.append(soubor)
                 else:
@@ -638,6 +648,21 @@ def samotest():
                 if len(_t) > LIMIT and _soubor:
                     prepis(tu('Read', file_path=R + '/' + _soubor))
     chk('2. druhý dotyk projde', V('Edit', file_path=js) is None)
+    # 2026-12-16 (K10, P15): týž kus pravidel ve druhé oblasti už jen nadpisem — najdi dvě oblasti mapy se společným kusem a souborovou cestou
+    _ob = [o for o in json.loads(cti(MAPA))['oblasti'] if o.get('cesty') and not any(ch in o['cesty'][0] for ch in '*?[') and not sdileny(o['cesty'][0])]
+    _par = None
+    for _i, _o1 in enumerate(_ob):
+        _n1 = set(x[0] for x in polozky(_o1))
+        for _o2 in _ob[_i + 1:]:
+            if _n1 & set(x[0] for x in polozky(_o2)) and os.path.exists(R + '/' + _o1['cesty'][0]) and os.path.exists(R + '/' + _o2['cesty'][0]):
+                _par = (_o1, _o2); break
+        if _par: break
+    if _par:
+        V('Edit', 'sdup', file_path=R + '/' + _par[0]['cesty'][0])
+        _d2 = V('Edit', 'sdup', file_path=R + '/' + _par[1]['cesty'][0]) or ''
+        chk('2b. kus, který session už viděla v jiné oblasti, se ukáže jen nadpisem', '(už ukázáno v téhle session)' in _d2)
+    else:
+        chk('2b. (žádné dvě oblasti se společným kusem a pevnou cestou — dedup nelze ověřit na mapě; FAIL, ať se test přepíše)', False)
     chk('3. soubor mimo mapu projde', V('Edit', file_path=R + '/docs/x.txt') is None)
     chk('4. jiná session dostane pravidla znovu', V('Edit', sid='s2', file_path=js) is not None)
     prepis({'type': 'system', 'subtype': 'compact_boundary'})
