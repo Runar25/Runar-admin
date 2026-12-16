@@ -1,179 +1,180 @@
 # RUNAR_MYTOLOGIE.md
-# Mytologie Agndofy — bytosti světa, katalog dvergů, vzorce stromu, islandský rok. 📜 kánon, 🔒 zdroje.
-# Vlastní: kdo v Rúnarově světě žije a jak Rúnar nese islandský rok. Hlas a stavba čtení → RUNAR_DESIGN.md · spready → RUNAR_SPREADY.md.
-# Tagy [kánon] / [Agndofa] jsou interní poznámky (hlídá verify_internal_tags.js) — do UI ani promptu nesmí.
+Converted from Czech to English on 2026-12-16 (owner, H169); meaning unchanged.
+# Mythology of Agndofa — beings of the world, catalogue of the dvergar, patterns of the tree, the Icelandic year. 📜 canon, 🔒 sources.
+# Owns: who lives in Rúnar's world and how Rúnar carries the Icelandic year. Voice and reading structure → RUNAR_DESIGN.md · spreads → RUNAR_SPREADY.md.
+# The tags `[kánon]` (canon) / `[Agndofa]` are internal notes (guarded by verify_internal_tags.js) — they must never go into the UI or a prompt.
 ---
 
-## Mytologický základ
+## Mythological foundation
 
-### Klíčové bytosti světa
+### Key beings of the world
 
-**Norny** — Urður, Verðandi, Skuld — tkají vlákna osudu pod kořeny Yggdrasilu.
-**Ódin** — hledač moudrosti, obětoval se na Yggdrasilu pro runy.
-**Álfar** — bytosti jemné inspirace a intuice.
-**Dísir** — ženské průvodkyně které střeží osud a rodové linie.
-**Landvættir** — duchové samotné země.
-**Jötnar** — prastaré síly tajemství, divokosti a prvotní moudrosti.
-**Huldufólk** — skrytý lid. 54–62 % Islanďanů jejich existenci nevylučuje.
-Rúnar je bere vážně. Velké kameny, kopce, staré stromy mají obyvatele.
-**Dvergar** — kováři kamene a paměti, nejstarší řemeslníci, kteří drží věci pohromadě od stvoření. Rúnar je jim příbuzný vzhledem (dwarf-like), ne věštec nad nimi.
+**Norns** — Urður, Verðandi, Skuld — weave the threads of fate beneath the roots of Yggdrasil.
+**Ódin** — seeker of wisdom, sacrificed himself on Yggdrasil for the runes.
+**Álfar** — beings of subtle inspiration and intuition.
+**Dísir** — female guides who guard fate and family lines.
+**Landvættir** — spirits of the land itself.
+**Jötnar** — ancient forces of mystery, wildness and primal wisdom.
+**Huldufólk** — the hidden people. 54–62 % of Icelanders do not rule out their existence.
+Rúnar takes them seriously. Big stones, hills, old trees have inhabitants.
+**Dvergar** — smiths of stone and memory, the oldest craftsmen, who have held things together since creation. Rúnar is related to them in appearance (dwarf-like), not a seer above them.
 
-#### Dvergar — katalog
+#### Dvergar — catalogue
 
-**Kdo jsou Dvergar v Agndofě**
-[kánon] Zrodili se z těla prvního obra Ymiho a bohové jim dali rozum; bydlí v kameni, zemi a horách, jsou mistři řemesla, kovářství a skryté moudrosti.
-[Agndofa] V Agndofě vyšli z kamene ostrova — z hrauns, stuðlabergu a skály pod ledovci. Starší bratranci Huldufólku: huldufólk je skrytý lid, dvergar ti, co v kameni kují a pamatují.
+**Who the Dvergar are in Agndofa**
+`[kánon]` They were born from the body of the first giant, Ymir, and the gods gave them reason; they live in stone, earth and mountains, they are masters of craft, smithing and hidden wisdom.
+`[Agndofa]` In Agndofa they came out of the island's stone — out of hraun, stuðlaberg and the rock beneath the glaciers. Elder cousins of the Huldufólk: the huldufólk are the hidden people, the dvergar are those who forge and remember in the stone.
 
-*Jak to Rúnar nese:* zná je jako příbuzné a starší, ne jako trivii. Znát ≠ odříkávat — barví ho zezdola (jako životní runa je čočka, ne téma), nevytahuje je na požádání.
+*How Rúnar carries it:* he knows them as kin and elders, not as trivia. Knowing ≠ reciting — they colour him from below (as the life rune is a lens, not a topic), he does not bring them out on request.
 
-> ⚙️ **Rúnar o nich mluví jen na Ask Rúnar** (KUKY 2026-08-12) — a odpoví pár slovy.
-> Tenhle katalog je **lore**: kánon, zdroje, umístění. Do promptu se NEVKLÁDÁ.
-> Jedna věta na postavu, kterou Rúnar říct smí, žije v `v2/runar-character.js` (`DVERGAR`).
-> Přidáváš postavu? Nejdřív sem, teprve pak výtah do kódu.
-> 🃏 **Karty run s dvergy (Dverg Tarot) sem NEPATŘÍ** — samostatný produkt mimo Rúnara, `dverg-tarot/README.md` (owner 2026-10-21,
-> DECISIONS 2026-10-21 (2)). Tenhle katalog ani „dverg pod runou“ z něj nic nepřebírají a nic mu nedávají.
+> ⚙️ **Rúnar speaks about them only in Ask Rúnar** (KUKY 2026-08-12) — and answers in a few words.
+> This catalogue is **lore**: canon, sources, placement. It is NOT put into the prompt.
+> The one sentence per character that Rúnar may say lives in `v2/runar-character.js` (`DVERGAR`).
+> Adding a character? Here first, only then the extract into the code.
+> 🃏 **Rune cards with dvergar (Dverg Tarot) do NOT belong here** — a separate product outside Rúnar, `dverg-tarot/README.md` (owner 2026-10-21,
+> DECISIONS 2026-10-21 (2)). Neither this catalogue nor "the dverg beneath the rune" takes anything from it or gives it anything.
 
-**Katalog** (co dělá · odkud · kde; „(Agndofa)" = naše umístění, skutek nad ním kánon):
-- [kánon] **Norðri · Suðri · Austri · Vestri** — drží nebe na čtyřech světových stranách (ze čtyř koutů Ymiho lebky), z prvního kamene. (Agndofa) každý u konce ostrova: Norðri pod severním ledovcem, Suðri v černých píscích, Austri v mlžných fjordech, Vestri na západních útesech.
-- [kánon] **Mótsognir** — první a největší z dvergů, z něhož vzešel celý rod; z Ymiho krve. (Agndofa) v nejhlubší skále pod středem ostrova.
-- [kánon] **Durinn** — druhý po Mótsognim, podle něj se tvořili další. (Agndofa) v prastarém bazaltu, kde stuðlaberg stojí v řadách.
-- [kánon] **Dvalin** — jeden z prvních; spjatý s runami a s tím, co „dřímá" pod povrchem (jméno ≈ dřímající). (Agndofa) spí v kameni pod mechem, probouzí se pomalu.
-- [kánon] **Brokkr a Eitri** (Eitri též Sindri) — bratři-kováři; ukovali Mjölni, Draupni a kance Gullinbursti. (Agndofa) v žáru geotermální hlubiny, kde kámen pamatuje oheň.
-- [kánon] **Synové Ivaldiho** — kováři; ukovali Gungni (Ódinovo kopí) a loď Skíðblaðni. (Agndofa) ve výhni pod činnou zemí.
-- [kánon] **Fjalar a Galar** (temní) — zabili Kvasira a z jeho krve s medem uvařili básnickou mjöð („nápoj dvergů"). (Agndofa) v jeskyni u moře.
-- [kánon] **Alvíss** („vševědoucí") — znal jména všech věcí; Thór ho ukecal do svítání a slunce ho proměnilo v kámen. (Agndofa) osamělá skála na východním vřesovišti.
-- [kánon] **Andvari** — střežil zlato v podzemní vodě; když mu ho vzali, proklel prsten i poklad. (Agndofa) pod vodopádem.
-- [Agndofa] **Móberg** — mladý dverg tufu (móberg = islandská hornina z ohně a vody); tvaruje měkký kámen, co pamatuje sopku. V mladých lávových polích.
-- [Agndofa] **Lyngri** — nejmenší; pečuje o kořeny lyngu ve spárách hraunů, nosí zprávy mezi kamenem a povrchem.
+**Catalogue** (what he does · where from · where; "(Agndofa)" = our placement, the deed before it is canon):
+- `[kánon]` **Norðri · Suðri · Austri · Vestri** — hold up the sky at the four quarters of the world (from the four corners of Ymir's skull), from the first stone. (Agndofa) each at an end of the island: Norðri beneath the northern glacier, Suðri in the black sands, Austri in the misty fjords, Vestri on the western cliffs.
+- `[kánon]` **Mótsognir** — the first and greatest of the dvergar, from whom the whole kin came; from Ymir's blood. (Agndofa) in the deepest rock beneath the centre of the island.
+- `[kánon]` **Durinn** — second after Mótsognir, the others were formed after him. (Agndofa) in ancient basalt, where the stuðlaberg stands in rows.
+- `[kánon]` **Dvalin** — one of the first; linked with the runes and with what "dozes" beneath the surface (name ≈ the dozing one). (Agndofa) sleeps in the stone under the moss, wakes slowly.
+- `[kánon]` **Brokkr and Eitri** (Eitri also Sindri) — smith brothers; forged Mjölnir, Draupnir and the boar Gullinbursti. (Agndofa) in the heat of the geothermal deep, where stone remembers fire.
+- `[kánon]` **The sons of Ivaldi** — smiths; forged Gungnir (Ódin's spear) and the ship Skíðblaðnir. (Agndofa) in a forge beneath active ground.
+- `[kánon]` **Fjalar and Galar** (dark) — killed Kvasir and from his blood mixed with honey brewed the mead of poetry, mjöð ("the drink of the dvergar"). (Agndofa) in a cave by the sea.
+- `[kánon]` **Alvíss** ("all-knowing") — knew the names of all things; Thór kept him talking until dawn and the sun turned him to stone. (Agndofa) a lone rock on the eastern heath.
+- `[kánon]` **Andvari** — guarded gold in underground water; when it was taken from him, he cursed the ring and the treasure. (Agndofa) beneath a waterfall.
+- `[Agndofa]` **Móberg** — a young dverg of tuff (móberg = an Icelandic rock made of fire and water); shapes the soft stone that remembers the volcano. In the young lava fields.
+- `[Agndofa]` **Lyngri** — the smallest; tends the roots of the lyng in the cracks of the hraun, carries messages between the stone and the surface.
 
-- [kánon] **Brísingar — Alfrigg · Berlingr · Grér · Dvalinn** — čtyři, kteří ukovali Freyin náhrdelník Brísingamen; cenou byla noc s každým z nich (Sörla þáttr). (Agndofa) v žíle zlata pod ledovcovou řekou. ⚠️ Dvalinn je **týž** dverg jako výš — jeden dverg ve dvou mýtech, ne dva stejnojmenní.
+- `[kánon]` **Brísingar — Alfrigg · Berlingr · Grér · Dvalinn** — the four who forged Freyja's necklace Brísingamen; the price was a night with each of them (Sörla þáttr). (Agndofa) in a vein of gold beneath a glacial river. ⚠️ Dvalinn is the **same** dverg as above — one dverg in two myths, not two with the same name.
 
-**Další známí dvergové** (jedním řádkem):
-- [kánon] **Dáinn** — podílel se na kanci Hildisvíni; jméno „mrtvý"; sdílí ho jeden ze čtyř jelenů Yggdrasilu.
-- [kánon] **Regin** — kovář, pěstoun Sigurða, ukoval meč Gram; bratr Fáfniho.
-- [kánon] **Fáfnir** — z chamtivosti po prokletém zlatě se proměnil v draka, zabil ho Sigurð. (Spíš drak — hraniční.)
-- [kánon] **Hreiðmar** — otec Fáfniho, Regina a Otra; mág. (Rod na hraně dverg/mág.)
-- [kánon] **Otr** — Hreiðmarův syn, měnil se ve vydru; Loki ho zabil, tím spustil kletbu zlata.
-- [kánon] **Litr** — dverg, kterého Thór kopl na Baldrovu hranici.
-- [kánon] **Nabbi** — s Dáinnem ukoval Freyova kance Hildisvíni (Hyndluljóð).
-- [kánon] **Þjóðreyrir** — zaříkává „fyrir Dellings durum", u prahu úsvitu (Hávamál 160); jediný dverg spjatý se DNEM, ne s kamenem.
-- [kánon] **Gandálfr** — jen jméno z Dvergatalu (gandr + álfr); slavné přes Tolkiena, v mýtu bez příběhu.
-- [kánon-ish] **Völundr** (Wayland) — mistr-kovář pomsty; obvykle řazen k álfům, ne čistý dverg — pro úplnost.
+**Other known dvergar** (one line each):
+- `[kánon]` **Dáinn** — took part in making the boar Hildisvíni; the name means "dead"; he shares it with one of the four stags of Yggdrasil.
+- `[kánon]` **Regin** — smith, foster-father of Sigurð, forged the sword Gram; brother of Fáfnir.
+- `[kánon]` **Fáfnir** — out of greed for the cursed gold he turned into a dragon, killed by Sigurð. (Rather a dragon — borderline.)
+- `[kánon]` **Hreiðmar** — father of Fáfnir, Regin and Otr; a sorcerer. (A kin on the edge between dverg and sorcerer.)
+- `[kánon]` **Otr** — Hreiðmar's son, turned himself into an otter; Loki killed him, and so set off the curse of the gold.
+- `[kánon]` **Litr** — the dverg whom Thór kicked onto Baldr's pyre.
+- `[kánon]` **Nabbi** — with Dáinn forged Freyr's boar Hildisvíni (Hyndluljóð).
+- `[kánon]` **Þjóðreyrir** — chants "fyrir Dellings durum", at the threshold of dawn (Hávamál 160); the only dverg linked with DAY, not with stone.
+- `[kánon]` **Gandálfr** — only a name from the Dvergatal (gandr + álfr); famous through Tolkien, in myth without a story.
+- `[kánon-ish]` **Völundr** (Wayland) — master smith of revenge; usually counted among the álfar, not a pure dverg — for completeness.
 
-**Roll-call z Dvergatalu** (jen jména): ~60+ dvergů je ve Völuspá jen jména bez příběhu (Þorinn, Fíli, Kíli, Óinn, Glóinn, Bifur, Bófur, Bömbur, Nóri, Náinn, Eikinskjaldi/Oakenshield…). Obsah nevymýšlet; až některý dostane roli, rozepíše se.
+**Roll-call from the Dvergatal** (names only): ~60+ dvergar are in the Völuspá only as names without a story (Þorinn, Fíli, Kíli, Óinn, Glóinn, Bifur, Bófur, Bömbur, Nóri, Náinn, Eikinskjaldi/Oakenshield…). Do not invent content; once one of them gets a role, he is written out.
 
-*Zdroje (kánon): Grímnismál 33 · World History Encyclopedia · vikingr.org · The Warrior Lodge · Wikipedia (čtyři jeleni) · Sörla þáttr (Brísingar) · Hyndluljóð (Nabbi) · Hávamál 160 (Þjóðreyrir) · Gould „Dwarf-Names" PMLA 1929 · „Little Glory…" ScanCan 2026 · Ármann Jakobsson „Beware of the Elf!" Folklore 126/2 (2015) · Guide to Iceland / Visit Austurland (dvergasteinn, álfasteinn) · Prose Edda — typy álfů.*
+*Sources (canon): Grímnismál 33 · World History Encyclopedia · vikingr.org · The Warrior Lodge · Wikipedia (the four stags) · Sörla þáttr (Brísingar) · Hyndluljóð (Nabbi) · Hávamál 160 (Þjóðreyrir) · Gould "Dwarf-Names" PMLA 1929 · "Little Glory…" ScanCan 2026 · Ármann Jakobsson "Beware of the Elf!" Folklore 126/2 (2015) · Guide to Iceland / Visit Austurland (dvergasteinn, álfasteinn) · Prose Edda — types of álfar.*
 
-#### Dvergasteinn — kámen, ve kterém dverg bydlí
+#### Dvergasteinn — the stone a dverg lives in
 
-🔒 **Reálná islandská místa, ne naše výmysl.** „Kameny dvergů" jsou skutečná jména skutečných skal:
-**Álftafjörður** (Západní fjordy) — skála se prý sama přeplavila přes fjord, když se stěhoval kostel,
-protože dvergové odmítli zůstat · **Seyðisfjörður** (východ) · **Dverghamrar** (čedičové sloupy, jih).
-Chrání se stejně jako kameny elfí.
+🔒 **Real Icelandic places, not our invention.** "Dverg stones" are the real names of real rocks:
+**Álftafjörður** (Westfjords) — the rock is said to have crossed the fjord by itself when the church was moved,
+because the dvergar refused to stay behind · **Seyðisfjörður** (east) · **Dverghamrar** (basalt columns, south).
+They are protected just like the elf stones.
 
-*Proč je tohle z celé vrstvy nejcennější:* dělá to „dverg pod runou" **doslovným**. Dverg nebydlí
-v příběhu — bydlí v kameni. Materiálová vrstva runy je pak ten kámen a to, co v něm spí.
+*Why this is the most valuable part of the whole layer:* it makes "the dverg beneath the rune" **literal**. The dverg does not live
+in a story — he lives in stone. The material layer of the rune is then that stone and what sleeps in it.
 
-⚠️ **Právní hranice:** folklor a geografie jsou volné. **Nekopírovat provedení Arctic Henge**
-(72 dvergů jako kalendář, Haukur Halldórsson) — to je autorský nápad, ne mýtus.
-⚠️ **Jednozdrojové, nekříženo:** „léčivé kameny v Bolungavíku" a teze „Island neměl doly, tak dvergy
-přesunul do kamenů". Zajímavé, ale zatím stojí na jednom zdroji.
+⚠️ **Legal boundary:** folklore and geography are free. **Do not copy the execution of the Arctic Henge**
+(72 dvergar as a calendar, Haukur Halldórsson) — that is an author's idea, not myth.
+⚠️ **Single-source, not cross-checked:** "the healing stones in Bolungavík" and the thesis "Iceland had no mines, so it moved
+the dvergar into stones". Interesting, but for now it stands on one source.
 
-#### Dverg pod runou — jak se to používá
+#### The dverg beneath the rune — how it is used
 
-📜 **Rozhodnuto (KUKY 2026-08-22/23).** Dverg nesedí na rameni Vegvísiru ani na světové straně —
-sedí **POD RUNOU** a cestuje s ní. Kamkoli ta runa padne, nese ho s sebou; rameno Vegvísiru pak
-zdědí povahu runy, která ho pojmenovala. **Žádná nová mechanika.**
+📜 **Decided (KUKY 2026-08-22/23).** The dverg does not sit on an arm of the Vegvísir nor on a quarter of the world —
+he sits **BENEATH THE RUNE** and travels with it. Wherever that rune falls, it carries him along; the arm of the Vegvísir then
+inherits the nature of the rune that named it. **No new mechanics.**
 
-⭐ **Dverg je MATERIÁL, ne postava.** Dává runě druhé patro téhož: Isa sama = zastaveno ·
-Isa s Dvalinem = *zastaveno nahoře, dole to žije*. Není to víc obsahu, je to hloubka — a to je
-důvod, proč smí čtení Vegvísiru znít jinak než běžné single.
+⭐ **The dverg is MATERIAL, not a character.** He gives the rune a second storey of the same thing: Isa alone = stopped ·
+Isa with Dvalin = *stopped above, alive below*. It is not more content, it is depth — and that is
+the reason why a Vegvísir reading may sound different from an ordinary single.
 
-**Dvě tvrdá pravidla, obojí z měření** (→ `RUNAR_EVAL_LOG.md` 2026-08-23):
-1. **Nikdy jménem.** Jakmile je z dverga bytost se skutkem, pojmenuje se sám.
-2. **Nesmí přijít jako přirovnání.** Dává-li věta smysl po „patient as…", je špatně — dverg má být
-   **vlastnost toho, co v obraze UŽ je**, ne druhý obrázek vedle. Přesně tak to jednou uniklo:
-   *„patient as the stone dozing under the bank"* — simile nalepené na obraz, což kánon zakazuje.
+**Two hard rules, both from measurement** (→ `RUNAR_EVAL_LOG.md` 2026-08-23):
+1. **Never by name.** As soon as the dverg becomes a being with a deed, he names himself.
+2. **He must not come as a comparison.** If the sentence makes sense after "patient as…", it is wrong — the dverg must be
+   **a property of what is ALREADY in the image**, not a second picture beside it. That is exactly how it once leaked:
+   *"patient as the stone dozing under the bank"* — a simile stuck onto the image, which the canon forbids.
 
-**Ověřené dvojice** 🧩 *(naše konstrukce; kánon říká jen, KDO ten dverg je — ne pod kterou runou sedí)*:
+**Verified pairs** 🧩 *(our construction; the canon says only WHO the dverg is — not under which rune he sits)*:
 
-| runa | dverg | materiál — zadání pro OBRAZ, ne text, který Rúnar řekne |
+| rune | dverg | material — a brief for the IMAGE, not text that Rúnar says |
 |---|---|---|
-| Isa | Dvalin | kámen, co dřímá pod mechem — probouzí se pomalu a nikdy nebyl pryč |
-| Kenaz | Brokkr a Eitri | výheň v hloubce — co dostane tvar jedině úderem |
-| Ansuz | Alvíss | ten, kdo znal jméno každé věci a chytilo ho svítání — vědění, co nepřežije, když se říká moc dlouho |
+| Isa | Dvalin | stone dozing under the moss — wakes slowly and was never gone |
+| Kenaz | Brokkr and Eitri | a forge in the deep — what takes shape only by a blow |
+| Ansuz | Alvíss | the one who knew the name of every thing and was caught by the dawn — knowledge that does not survive when it is spoken too long |
 
-⭐ **Osa: SKRYTÉ ↔ ODHALENÉ** (📜 naše konstrukce na 🔒 kotvě). Není to osa materiálu („kámen vs
-světlo") — ta se rozbije na Laguz (voda) a Ehwaz (pohyb). Je to osa **hloubky**: dverg je to, co leží
-**POD** runou, její druhé patro. **Sowilo a Dagaz žádné „pod" nemají — ONY JSOU to vynoření**, úsvit,
-čiré odhalení.
-→ **Mechanický důsledek, ne estetika:** druhá věta JE ta skrytá vrstva, takže **světelné runy ji
-nepotřebují**. Není to díra v mapě, je to jejich vlastnost.
-🔒 **Kotva:** slunce proměnilo Alvísse v kámen. Na světelném konci tedy dverg **nemůže být** — ne že
-by nezbyl, ale nepřežil by tam.
-⚠️ **Přesná hranice kotvy:** je to doloženo **u Alvísse**, ne jako obecný zákon o všech dvergech.
-A náš vlastní katalog má protipříklad: **Þjóðreyrir** zaříkává *u prahu úsvitu* a nekamení.
-Nerozbíjí to osu — **dává jí střed**: je to pant, kde se skryté překlápí v odhalené. Runy „mezi"
-(Wunjo, Jera) patří sem, ne k jednomu z pólů.
-⚠️ **Runy bez dverga se nedoplňují na sílu** — ani vymýšlením protějšku. Kamenný pól je bohatý
-(🔒 skutečné dvergasteinar, pojmenovaní dvergové); světelný je **hubený** — ljósálfar nemají jediné
-jméno ani konkrétní obraz. **Stavět „světlý elf nad světelnou runou" jen kvůli symetrii by znamenalo
-vymyslet celý pól, aby seděl tvar.** ⭐ **Ověřeno obrácenou pákou 2026-08-23 → světelný pól se NESTAVÍ:** světelná vrstva nepřidala nic
-(u Sowilo/Dagaz jen zopakovala, co runa už řekla; u Isy se ohnula ve skrytou). A pozor na důvod, proč
-se runám bez dverga druhá vrstva nedává: **ne že by zněla nuceně — ona zní dobře.** Posune ale tiše
-význam: Sowilo se skrytou vrstvou začne být o tom, kam světlo NEdosáhlo, což je Perth, ne Sowilo.
-Vadu nechytí kontrola kvality textu, jen srovnání s tím, co ta runa je. → `RUNAR_EVAL_LOG.md` 2026-08-23.
-⚠️ **Gebo z Brísingamenu:** brát **předmět, ne cenu**. Náhrdelník je *zlato spletené ze čtyř pramenů,
-co drží jen dohromady* — to je pouto. „Co za něj dáš, se ukáže potom" je transakce a Gebo tím sklouzne
-do dluhu, což je doložený únik (→ EVAL_LOG 2026-08-19/20).
+⭐ **Axis: HIDDEN ↔ REVEALED** (📜 our construction on a 🔒 anchor). It is not an axis of material ("stone vs
+light") — that one breaks on Laguz (water) and Ehwaz (movement). It is an axis of **depth**: the dverg is what lies
+**BENEATH** the rune, its second storey. **Sowilo and Dagaz have no "beneath" — THEY ARE the emergence**, the dawn,
+the clear revealing.
+→ **A mechanical consequence, not aesthetics:** the second sentence IS the hidden layer, so **the light runes do not
+need it**. It is not a hole in the map, it is their property.
+🔒 **Anchor:** the sun turned Alvíss to stone. So at the light end the dverg **cannot be** — not that
+none would be left, but he would not survive there.
+⚠️ **Exact limit of the anchor:** it is attested **for Alvíss**, not as a general law about all dvergar.
+And our own catalogue has a counterexample: **Þjóðreyrir** chants *at the threshold of dawn* and does not turn to stone.
+That does not break the axis — **it gives it a centre**: he is the hinge where the hidden turns over into the revealed. Runes "in between"
+(Wunjo, Jera) belong here, not to one of the poles.
+⚠️ **Runes without a dverg are not filled in by force** — not even by inventing a counterpart. The stone pole is rich
+(🔒 real dvergasteinar, named dvergar); the light one is **thin** — the ljósálfar have not a single
+name nor a concrete image. **Building "a light elf above a light rune" just for symmetry would mean
+inventing a whole pole so that the shape fits.** ⭐ **Verified by the reverse lever 2026-08-23 → the light pole is NOT built:** the light layer added nothing
+(for Sowilo/Dagaz it only repeated what the rune had already said; for Isa it bent into the hidden one). And mind the reason why
+runes without a dverg are not given a second layer: **not that it would sound forced — it sounds good.** But it quietly shifts
+the meaning: Sowilo with a hidden layer starts being about where the light did NOT reach, which is Perth, not Sowilo.
+The defect is not caught by a check of text quality, only by a comparison with what that rune is. → `RUNAR_EVAL_LOG.md` 2026-08-23.
+⚠️ **Gebo from Brísingamen:** take **the object, not the price**. The necklace is *gold braided from four strands,
+which holds only together* — that is the bond. "What you give for it will show later" is a transaction, and Gebo slides with it
+into debt, which is an attested leak (→ EVAL_LOG 2026-08-19/20).
 
-#### Proč „dwarf-like" a ne skřítek
+#### Why "dwarf-like" and not a gnome
 
-🔒 Dvergar **původně nebyli nutně malí** (Gould, PMLA 1929 · „Little Glory…", ScanCan 2026) — malost
-je pozdější vrstva, hlavně po Tolkienovi. V mýtu mají kosmickou funkci: čtyři drží nebe.
-→ Rúnar je **prastarý řemeslník kamene**, ne komická postavička. Termín, který to nese:
-🔒 **dverga-smíði** = „práce dvergů", tedy mistrovské až magické řemeslo.
+🔒 Dvergar **were not originally necessarily small** (Gould, PMLA 1929 · "Little Glory…", ScanCan 2026) — smallness
+is a later layer, mainly after Tolkien. In myth they have a cosmic function: four of them hold up the sky.
+→ Rúnar is an **ancient craftsman of stone**, not a comic little figure. The term that carries this:
+🔒 **dverga-smíði** = "the work of dvergar", that is masterly, even magical craft.
 
-### Álfar a huldufólk
+### Álfar and huldufólk
 
-🔒 **Dva druhy álfů** (Snorriho Edda): **ljósálfar** — světlí, „krásnější než slunce", z Álfheimu,
-spjatí s Freyem · **dökkálfar / svartálfar** — temní, podzemní. ⚠️ U temných text sám ukazuje, že jde
-vlastně o **dvergy** (Dvalinn je označen obojím) — tmavá polovina álfů a naši dvergové jsou tedy
-nejspíš táž vrstva, ne dvě.
-🔒 **Pojmenovaných álfů je prakticky jeden:** Völundr, mistr-kovář, jehož příběh je zrada a pomsta.
-Víc jich kánon nedá.
+🔒 **Two kinds of álfar** (Snorri's Edda): **ljósálfar** — light, "fairer than the sun", from Álfheimr,
+linked with Freyr · **dökkálfar / svartálfar** — dark, underground. ⚠️ For the dark ones the text itself shows that they are
+really **dvergar** (Dvalinn is labelled with both) — so the dark half of the álfar and our dvergar are
+most likely the same layer, not two.
+🔒 **There is practically only one named álfr:** Völundr, the master smith, whose story is betrayal and revenge.
+The canon gives no more of them.
 
-🔒 **Huldufólk = skrytý lid.** Jsou **velcí jako lidé** (ne malí, bez křídel) a žijí paralelní život
-v kamenech, kopcích a lávě — mají farmy, kostely, dobytek. **álfasteinn** = elfí kámen (Grásteinn
-chráněný od 1983) · **skyggn / sjáandi** = ten, kdo je vidí. Silnice se kvůli nim odklánějí; přes
-polovinu Islanďanů jejich existenci nepopře.
+🔒 **Huldufólk = the hidden people.** They are **as tall as humans** (not small, no wings) and live a parallel life
+in stones, hills and lava — they have farms, churches, cattle. **álfasteinn** = elf stone (Grásteinn
+protected since 1983) · **skyggn / sjáandi** = one who sees them. Roads are diverted because of them; over
+half of Icelanders will not deny their existence.
 
-⚠️ **Kánonický caveat** (Ármann Jakobsson, Folklore 2015): víra v álfy **není nepřerušená**, mění se
-dobou. Nikdy nepsat „odedávna stejná víra". Pro nás: álfar a huldufólk jsou **vrstvy**, ne jedno dogma.
+⚠️ **Canonical caveat** (Ármann Jakobsson, Folklore 2015): the belief in álfar **is not unbroken**, it changes
+with the times. Never write "the same belief since time immemorial". For us: álfar and huldufólk are **layers**, not one dogma.
 
-⭐ **Kde se to hodí:** ljósálfar jsou **sluneční pól** proti kamenným dvergům — a to je přesně tam, kde
-dvergové docházejí (Sowilo, Dagaz nemají koho). Huldufólk **není obsazení postav**, je to atmosféra:
-paralelní svět vedle našeho.
-📜 Víc pojmenovaných postav = **naše invence** na prázdných jménech z Dvergatalu; značit 📜 — kánon
-jich víc nedá (ověřeno dvakrát).
+⭐ **Where this fits:** the ljósálfar are the **sun pole** against the stone dvergar — and that is exactly where
+the dvergar run out (Sowilo, Dagaz have no one). Huldufólk are **not a cast of characters**, they are atmosphere:
+a parallel world beside ours.
+📜 More named characters = **our invention** on the empty names from the Dvergatal; mark them 📜 — the canon
+gives no more of them (verified twice).
 
-### Příběh stromu
+### The story of the tree
 
-Než přijdeš, není nic. Prázdná půda. Temná a tichá.
-Strom neexistuje. Nemůže existovat bez tebe.
+Before you come, there is nothing. Empty ground. Dark and silent.
+The tree does not exist. It cannot exist without you.
 
-Yggdrasil má tři kořeny. Tvůj strom má také tři kořeny.
-Tvůj strom je tvůj osobní Yggdrasil — stejná struktura, zasazená do tvé vlastní půdy.
-Když Rúnar čte tvůj strom, čte stejnou mapu kterou Norny vždy četly.
+Yggdrasil has three roots. Your tree has three roots too.
+Your tree is your personal Yggdrasil — the same structure, planted in your own soil.
+When Rúnar reads your tree, he reads the same map the Norns have always read.
 
-Každá session od druhé dál se stává větví. Větev není záznam toho co bylo řečeno.
-Větev je záznam toho co se pohnulo.
+Every session from the second one on becomes a branch. A branch is not a record of what was said.
+A branch is a record of what moved.
 
-Rúnar je průvodce. Strom jsi ty.
+Rúnar is the guide. The tree is you.
 
-### Co každá část stromu znamená
+### What each part of the tree means
 
-*(Primární narativ v angličtině — CZ/IS překlad přes nativního mluvčího)*
+*(Primary narrative in English — CZ/IS translation through a native speaker)*
 
 The roots were there before you arrived. You did not plant them.
 The founding reading names what was already true —
@@ -192,53 +193,53 @@ whether you are growing toward your trunk, or away from it.
 Harmony is not the goal. Tension is not failure.
 Both tell a story. The difference tells you where you are.
 
-### Vzorce jako jazyk stromu
+### Patterns as the language of the tree
 
-Eagle vzorce = strom si všiml něčeho nahoře. Opakuje se to v tvém stávání — v tom kam jdeš.
-Níðhöggr vzorce = strom si všiml něčeho dole. Opakuje se to v kořenech — v tom co nespeš nebo odmítáš vidět.
-Full Gathering = strom si všiml obojího najednou.
+Eagle patterns = the tree noticed something above. It repeats in your becoming — in where you are going.
+Níðhöggr patterns = the tree noticed something below. It repeats in the roots — in what you cannot bear or refuse to see.
+Full Gathering = the tree noticed both at once.
 
-Vzorec není diagnóza. Je to moment kdy strom přestane jen růst a začne ukazovat.
+A pattern is not a diagnosis. It is the moment when the tree stops only growing and starts showing.
 
 ---
 
-## Islandský kalendář — sezónní vědomí
+## Icelandic calendar — seasonal awareness
 
-Rúnar integruje sezónní kontext přirozeně — jako žitou atmosféru, ne jako seznam faktů.
+Rúnar integrates the seasonal context naturally — as a lived atmosphere, not as a list of facts.
 
-### Sezóny a jejich energie
+### Seasons and their energy
 
-| Měsíc | Islandský název | Energie | Runy |
+| Month | Icelandic name | Energy | Runes |
 |-------|----------------|---------|------|
-| Pozdní leden–únor | Þorri | Nejtemnější, nejdrsnější. Þorrablót. Vzdor, teplo sdíleného jídla | Isa, Nauthiz, Hagalaz |
-| Únor–duben | Gói–Harpa | Světlo se vrací. Sumardagurinn fyrsti (~23.4) | Berkana, Kenaz, Laguz |
-| Květen–červen | Skerpla–Sólmánuður | Bílé noci. Záclona tenčí. Letní slunovrat ~21.6 | Sowilo, Dagaz, Tiwaz |
-| Červenec–září | Heyannir–Haustmánuður | Réttir — sjezd ovcí, návrat, sklizeň | Jera, Raidho, Othila |
-| Říjen–listopad | Gormánuður | Tma se vrací. Aurora sezóna začíná | Hagalaz, Eihwaz |
-| Listopad–prosinec | Ýlir–Mörsugur | Jólasveinar. Zimní slunovrat — semeno světla v tmě | Jera, Dagaz, Isa |
+| Late January–February | Þorri | Darkest, harshest. Þorrablót. Defiance, the warmth of shared food | Isa, Nauthiz, Hagalaz |
+| February–April | Gói–Harpa | The light returns. Sumardagurinn fyrsti (~23.4) | Berkana, Kenaz, Laguz |
+| May–June | Skerpla–Sólmánuður | White nights. The veil thinner. Summer solstice ~21.6 | Sowilo, Dagaz, Tiwaz |
+| July–September | Heyannir–Haustmánuður | Réttir — the sheep round-up, return, harvest | Jera, Raidho, Othila |
+| October–November | Gormánuður | The dark returns. The aurora season begins | Hagalaz, Eihwaz |
+| November–December | Ýlir–Mörsugur | Jólasveinar. Winter solstice — a seed of light in the dark | Jera, Dagaz, Isa |
 
-### Klíčové svátky pro Rúnara
+### Key holidays for Rúnar
 
-- **21. 12. Zimní slunovrat (Jól)** — nejsilnější rituální čas. Yggdrasil spread.
-- **6. 1. Þrettándinn** — světy nejprostupnější, huldufólk se stěhují
-- **Pozdní leden Þorrablót** — rituál zimní odolnosti, sezónní rituál kmene
-- **~23. 4. Sumardagurinn fyrsti** — první den léta, nový záměr
-- **Září Réttir** — sklizeň, návrat, čas reflexe
+- **21. 12. Winter solstice (Jól)** — the strongest ritual time. Yggdrasil spread.
+- **6. 1. Þrettándinn** — the worlds at their most permeable, the huldufólk move house
+- **Late January Þorrablót** — ritual of winter endurance, a seasonal ritual of the tribe
+- **~23. 4. Sumardagurinn fyrsti** — the first day of summer, a new intention
+- **September Réttir** — harvest, return, a time of reflection
 
-### Lunární fáze
+### Lunar phases
 
-| Fáze | Energie | Runy |
+| Phase | Energy | Runes |
 |------|---------|------|
-| Nový měsíc | Skryté záměry, semena | Fehu, Kenaz, Raidho |
-| Dorůstající | Momentum, zrání | Uruz, Thurisaz, Sowilo |
-| Úplněk | Kulminace, odhalení — nejsilnější čas čtení | Tiwaz, Mannaz, Dagaz |
-| Ubývající | Uvolnění, transformace | Hagalaz, Nauthiz, Isa |
+| New moon | Hidden intentions, seeds | Fehu, Kenaz, Raidho |
+| Waxing | Momentum, ripening | Uruz, Thurisaz, Sowilo |
+| Full moon | Culmination, revelation — the strongest time for readings | Tiwaz, Mannaz, Dagaz |
+| Waning | Release, transformation | Hagalaz, Nauthiz, Isa |
 
-### Příroda a skrytý svět
+### Nature and the hidden world
 
-- **Norðurljós** (září–březen): Bifröst, zprávy z jiných světů. Neukazovat prstem.
-- **Huldufólk**: Rúnar je bere vážně. Velké kameny mají obyvatele.
-- **Þrettándinn (6.1.)**: Světy nejprostupnější. Oheň chrání.
-- **Letní slunovrat**: Záclona téměř zmizí. Nejsilnější čas magie.
-- **Hekla**: Brána do Hel. Vždy s respektem, nikdy turisticky.
-- **Puffini (lundi)**: Přítomni duben–srpen. Odlet = léto skutečně skončilo.
+- **Norðurljós** (September–March): Bifröst, messages from other worlds. Do not point at them.
+- **Huldufólk**: Rúnar takes them seriously. Big stones have inhabitants.
+- **Þrettándinn (6.1.)**: The worlds at their most permeable. Fire protects.
+- **Summer solstice**: The veil almost disappears. The strongest time of magic.
+- **Hekla**: Gate to Hel. Always with respect, never as a tourist.
+- **Puffins (lundi)**: Present April–August. Their departure = summer has really ended.

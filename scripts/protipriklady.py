@@ -224,6 +224,11 @@ PRIPADY = [
 ('chyti', 'verify_pravidla_textu.js', 'kostra/pravidla-textu.json', 'replace', '"For years the house stood empty."', '"For a decade the house stood empty."'),
 ('nesmi', 'verify_pravidla_textu.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test\nThe ice holds, and nothing moves under it.\n'),
 ('chyti', 'verify_jazyk_ui.js', 'kostra/runar.md', 'append', '', '\nRúnar mluví klidně a vždy ve třetí osobě.\n'),
+# 2026-12-16 (owner H169 „všechno, z čeho se čerpá“): karty V4, mytologie a postupy psaní jsou obsah — čeština i chybějící IS dvojče zastaví commit
+('chyti', 'verify_jazyk_ui.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md', 'append', '', '\nZrcadlo má dvě až tři věty.\n'),
+('chyti', 'verify_jazyk_ui.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md', 'append', '', '\n## Nový oddíl\n'),
+('chyti', 'verify_jazyk_ui.js', 'RUNAR_MYTOLOGIE.md', 'append', '', '\nÓdin visel na stromě devět nocí.\n'),
+('chyti', 'verify_jazyk_ui.js', 'docs/postup-obraz.md', 'append', '', '\nObraz musí být snadno představitelný.\n'),
  ('chyti', 'verify_edge_imports.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'regex', r'npm:@supabase/supabase-js@[0-9.]+', 'npm:@supabase/supabase-js@2'),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-help.html', 'replace', '</body>', '<p>ᚠ</p></body>'),
  # 2026-11-02: značka ᚱ je kresba (runar-znacka.js) — písmem ani HTML entitou (tak se schovávala v čekání) už neprojde
@@ -295,12 +300,14 @@ PRIPADY = [
  ('chyti', 'verify_kostra.js', 'docs/kostra/KOSTRA.md', 'append', '', '\nručně připsaný řádek\n'),
  # kostra V4 (CODE-tune 2026-12-13, rozcestník + karty): karta s neznámým stavem · hodnota v configu, kterou ukazuje karta ✦, změněná bez
  # obnovení karty (--kod) → musí spadnout; zastaralý blok se hlásí i na configu, takže zastaví commit, který hodnotu mění
- ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md', 'replace', '**Stav:** STABILNÍ — směr platí;', '**Stav:** HOTOVO — směr platí;'),
+ ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md', 'replace', '**State:** STABLE — the direction holds;', '**State:** DONE — the direction holds;'),
+ # 2026-12-16 (H169): karty V4 jsou EN; starý český štítek stavu stroj nesmí vzít
+ ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md', 'replace', '**State:** STABLE — the direction holds;', '**Stav:** ' + 'STABILNÍ — the direction holds;'),
  ('chyti', 'verify_kostra_v4.js', 'v2/runar-config.js', 'replace', 'asks_per_reading: 2,', 'asks_per_reading: 3,'),
  # kostra V4 „Celý Rúnar“ (CODE-tune 2026-12-14, owner „v kostře nám chybí životní runa!“): nová záložka v překladech bez řádku v kostře
  # zastaví i commit překladů; smazaný řádek záložky v kostře spadne taky
  ('chyti', 'verify_kostra_v4.js', 'v2/runar-translations.js', 'replace', "    atab_tree:            'TREE OF LIFE',", "    atab_tree:            'TREE OF LIFE'," + chr(10) + "    atab_zkouska:         'RUNE TRIAL',"),
- ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md', 'replace', '| LIFE RUNE — životní runa, rozbor jména |', '| (záložka bez jména) |'),
+ ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md', 'replace', '| LIFE RUNE — life rune, name analysis |', '| (tab without a name) |'),
  ('chyti', 'verify_ask_hints.js', 'v2/runar-reading.js', 'replace', "  else if (_ko === 2) out.push(t('ask_h_why_question'));", "  else if (_ko === 9) out.push(t('ask_h_why_question'));"),
  ('chyti', 'verify_ask_hints.js', 'v2/runar-reading.js', 'replace', 'var many = dr.length > 1, life = u.lifeRune;', 'var many = true, life = u.lifeRune;'),
  ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', "document.getElementById('cd-shape').textContent    = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';", "document.getElementById('cd-shape').textContent    = '';"),

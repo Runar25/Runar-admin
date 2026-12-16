@@ -89,7 +89,7 @@ dovnitř"). Copy z toho vzniká hlasem Rúnara přes Cowork.
   Zbývá SELEKTOR (fallback bez domova + afinita přes měřené aspekty = odparkovaný T3) —
   rozhodnutí owner.
 - **Designová kontrola (NE instrukce do promptu):** každé rameno dělá jeden z pohybů
-  slovníku vztahů (→ „Vztahy mezi taženými runami", `RUNAR_SPREADY.md`; trojici naváže·změní·otevře
+  slovníku vztahů (→ „Relations between drawn runes", `RUNAR_SPREADY.md`; trojici naváže·změní·otevře
   slovník rozšířil 2026-08-24). Osm navázání = nudná kontinuita; osm převracení = chaos. Slouží
   k posouzení oblouku. ⚠️ Do promptu to nepatří: jeden vzor v promptu = model ho opíše.
 

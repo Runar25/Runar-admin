@@ -123,7 +123,7 @@ porušení pravidel, stavba). Viz `CLAUDE.md` §24 a §27.
 3. **Jak se to pozná na čtení** — znaky, které owner u konkrétních čtení potvrdil (definiční věta, ze které *„si člověk hned něco vezme“* · otázka,
    nad kterou *„musí přemýšlet“* · obraz nese podstatu runy · druhá půlka věty ukáže, co v obraze není): doklady a hranice vlastní
    memory `co-dela-cteni-silnym`.
-4. **Rámec:** zrcadlo, ne orákulum (sekce výš) — zážitek vzniká v člověku, Rúnar ho nevyhlašuje. Konce výkladů → „Co má uživatel cítit na konci“.
+4. **Rámec:** zrcadlo, ne orákulum (sekce výš) — zážitek vzniká v člověku, Rúnar ho nevyhlašuje. Konce výkladů → `RUNAR_SPREADY.md` „What the user should feel at the end“.
 ⚠️ **Záměr, ne slovník promptu:** slova zážitků se do instrukcí nepíšou (model by je předváděl — táž zásada jako u pocitů výkladů). Jak toho
 dosáhnout, zkouší lab v3 (`docs/eval/2026-10-23-v3-charakter/`); ten je výzkum, ne kánon — kánon je tahle sekce.
 

@@ -123,10 +123,10 @@
       "cesty": ["docs/eval/2026-09-26-obrazy/**", "docs/postup-obraz.md", "docs/eval/2026-12-01-kenaz-sfery/**", "scripts/verify_obrazy_navrh.js", "docs/eval/2026-11-26-v4-sfery/knihovna/**", "docs/eval/2026-11-26-v4-sfery/system-obrazu.md", "docs/eval/2026-11-26-v4-sfery/pruchod-chata.md", "docs/slepy-ctenar.md"],
       "pravidla": ["§23", "§24"],
       "docs": [
-        {"soubor": "docs/postup-obraz.md", "nadpis": "1. Než obraz napíšu"},
-        {"soubor": "docs/postup-obraz.md", "nadpis": "2. Když obraz píšu"},
-        {"soubor": "docs/postup-obraz.md", "nadpis": "3. Zkoušky, než obraz uvidí owner"},
-        {"soubor": "docs/eval/2026-11-26-v4-sfery/system-obrazu.md", "nadpis": "8. Co s obrazem udělá model (změřeno ve v2 — platí bez ohledu na verzi zadání)"}, {"soubor": "docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md", "nadpis": "Platí ve V4 — čtyři věty"}
+        {"soubor": "docs/postup-obraz.md", "nadpis": "1. Before I write the image"},
+        {"soubor": "docs/postup-obraz.md", "nadpis": "2. While I write the image"},
+        {"soubor": "docs/postup-obraz.md", "nadpis": "3. Tests before the owner sees the image"},
+        {"soubor": "docs/eval/2026-11-26-v4-sfery/system-obrazu.md", "nadpis": "8. Co s obrazem udělá model (změřeno ve v2 — platí bez ohledu na verzi zadání)"}, {"soubor": "docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md", "nadpis": "Valid in V4 — four sentences"}
       ],
       "hlavicky": ["docs/eval/2026-09-26-obrazy/kontrola_tvaru.py"]
     },
@@ -165,7 +165,7 @@
         {"soubor": "docs/postup-agenti.md", "nadpis": "3. Vzory v pokynu"},
         {"soubor": "docs/postup-agenti.md", "nadpis": "4. Zkouška, než se agentovi věří"},
         {"soubor": "docs/postup-agenti.md", "nadpis": "5. Zlepšování"},
-        {"soubor": "docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md", "nadpis": "Platí ve V4 — čtyři věty"}
+        {"soubor": "docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md", "nadpis": "Valid in V4 — four sentences"}
       ]
     }
   ]
