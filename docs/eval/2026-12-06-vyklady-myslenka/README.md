@@ -1163,3 +1163,33 @@ Zadání B (Isa nese · Jera drží · Tiwaz narazí) je stejné, liší se tři
 neměly, protože podmětem byla síla sama (*„A beginning needs room…“*, *„Something has stopped…“*).
 **Co z toho plyne (k ověření):** zákaz nestačí; zadání musí říct **kladně, co je podmětem** — síla středu a to, co se s ní děje, ve třetí osobě.
 **Hranice:** 6 textů, jeden model, jedno znění zadání; slepý čtenář je nečetl — vada podmětu je vidět bez něj.
+
+## 33. P23 podruhé: co owner řekl, konec výkladu losem jako ve v2 (2026-12-16) — čeká na ownera
+**Owner k oddílu 32:** *„„a new agreement“ a „an uninvited demand“ jsou tyhle dve spatne. zrovna ten agreement se mi celkem libi. je trochu tajemny.“* ·
+k šabloně otázek *„bude potreba postavit neco podbneho co mame pro v2 spready. ale adoptovane na V4. ja teda nevim co jsi api poslal.“*
++ rozbor Gemini (vložený text, ne ownerova slova).
+
+**Jak tomu rozumím:** přesné, ale tajemné slovo pro situaci (*a new agreement*) vadou není — funguje jako *a beginning*: pojmenuje druh věci,
+ne čtenářův případ. Vadou je **čtenář jako podmět a tvrzení o něm** (*„Your decision is stalled“*, *„You choose one direction“*, *„You have a new
+beginning“*). Gemini navrhuje zakázat i konkrétní situace (*decision, agreement*) — to by šlo proti ownerovu slovu, neberu.
+
+**Co ve v2 dělá pestré konce:** single má **los tvaru konce** (`ENDING_OPEN` v `v2/runar-utils.js`: 5 tvarů — jedna věc, která může platit ·
+dvě věci · otázka · dvě věci naráz proti sobě · návrat k otázce tazatele; u těžké runy tytéž tvary bez útěchy, `ENDING_HEAVY`). Výklady ve v2 mají
+**jeden pevný konec na druh výkladu** (`landing` v packu: Norny dvě možnosti, Kříž jedna pravda, kterou žádná runa neřekne sama, Podkova
+kam se oblouk kloní, Yggdrasil co ukáže jen celý strom). Proto se konce ve v2 neopakují v jednom tvaru.
+
+**Návrh pro V4 výklady — los tvaru konce, navázaný na úder:**
+| # | tvar konce | z čeho |
+|---|---|---|
+| K1 | otázka v bodě zlomu, která drží obě strany (*„was it small because it was weak, or only because it was new?“*) | ruční T3, owner *„mnohem lepší“* |
+| K2 | jedna věta, která drží dvě věci, jež úder mohl udělat — obě mohou platit, neřešeno | `ENDING_OPEN` [3] |
+| K3 | jedna věta, kterou tři síly říkají dohromady a žádná sama | v2 Kříž `landing` |
+| K4 | jedna věta, co úder odkryl, řečená rovně | `ENDING_HEAVY` [0] |
+U těžkého středu nebo úderu se losuje jen z tvarů bez útěchy (všechny čtyři tak umí znít). Jiný tvar = jiný začátek; „What …“ se nezakazuje
+(co zadání pojmenuje a zakáže, model vysloví — `RUNAR_DESIGN.md` „Slova“ bod 13).
+
+**Další úpravy zadání (z oddílu 32 a Gemini, ověřené proti textům):**
+1. Podmět: síla středu a to, co se s ní děje, ve třetí osobě; čtenář v textu není (kladně, ne zákazem slov). Přesné tajemné slovo pro situaci smí.
+2. Cena ze srážky **těchto** sil (B1–B3 napsaly obecnou pravdu *„closes every other way forward“*) — Gemini má pravdu.
+3. Otázka nesmí sklouznout ke koučování (A2 *„What becomes possible now…“*, A3 *„What can you now see…“* míří k nové příležitosti) — Gemini má
+   pravdu, já jsem to v oddílu 32 nepostřehl; řeší to tvar K1 (obě strany) a tvary bez otázky.
