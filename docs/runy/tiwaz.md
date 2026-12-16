@@ -245,3 +245,19 @@ texts are not written from them.
 1. `RUNAR_MYTOLOGIE.md` places Tiwaz in the white nights (May–June); the life rune calendar has it at 27 February – 13 March.
 2. `RUNES` in the code gives Tiwaz the keyword *the warrior spirit*, the Icelandic name *Hermannsandinn* and `aett: 'tyr'`; the description says the opposite
    of *win*, and the name of the eight is modern.
+
+## 13. Already thought and tried — look here before proposing anything for Tiwaz
+One place for every thought, image and text about Tiwaz that came up anywhere, with what became of it; rules as in the Isa entry, section 13. Gathered on 2026-12-16 from
+the V4 library, the image bank, the life rune lab and the tension lab; other labs have not been gone through.
+| # | thought or text | what became of it | where the detail is |
+|---|---|---|---|
+| 1 | *Tiwaz is the choosing to finish one thing well and leave the rest unmade.* | 👍👍 owner: sounds excellent, exactly what he would like to see; a person takes something from it at once. Not used in any life rune text yet | `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` |
+| 2 | the portrait and the price (Týr, the wolf, the hand) | 👍👍 owner: it really worked; the best so far as a whole of six parts | section 7; original in the working list 8, 9.3, 10.4 |
+| 3 | parts 3–6 of the first version (one side, the drawn arrow, the second force, calm) | ❌ 2026-12-14 not it, then 👍 2026-12-15 as part of the whole; weak points mended in section 7 | working list 10.4, 19 |
+| 4 | sides written from old poems and inscriptions (the sign that never fails, what the wolf left, the name in speech, the assembly) | ❌ owner: that is just Wikipedia; sources never sound in the text | working list 13, 14 |
+| 5 | further sides where the hand and the wolf come back | ❌ owner: still the hand and the wolf; breadth comes from the meaning of the rune | working list 15 |
+| 6 | spine not armor · what it lets go · the quiet line · the arrow that does not fly · too far · between the sun and the birch · its own share · what others lean on · the straight line | ✅ owner, as definitions | section 8 |
+| 7 | signing a complaint the others only agreed with in the corridor · telling the referee the ball was out · two invitations for the same evening, one answered | praised by GPT in the tension lab, the owner has not judged them | section 6 |
+| 8 | in production today (v2 bank): the wrong change returned · the pole star · standing by one's word at the cost of sleep · the drawn bow that waits · one sheep still missing in the storm · the left track at the fork · standing up for the one who is not in the room | in use; no verdict found for single images | `v2/runar-character.js` (`RUNE_IMAGES`) |
+| 9 | two people arguing across a table, both turn to a third, one word | proposal in section 7.3, the owner has not judged it | 7.3 |
+| 10 | Tiwaz is the same stroke as Isa, only with a tip that gives it a direction | new 2026-12-16 from the Isa text, not used | `docs/runy/isa.md` 7.2 |
