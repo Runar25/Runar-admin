@@ -38,7 +38,7 @@ attempts and their reasons: [work sheet](../../2026-12-14-encyklopedie-run/zivot
 ## Runes
 | rune | what is done | state |
 |---|---|---|
-| Tiwaz | [entry](../../../runy/tiwaz.md): a portrait and nine sides from the rune's meaning; the portrait and the "cost" are the base of the life rune (H157) | ✅ the owner approved the wording as definitions (H152, H154); conversion to the EN structure only after Isa is approved |
+| Tiwaz | [entry](../../../runy/tiwaz.md): in English in the same structure as Isa (H169); the six-part reading with its weak points mended (H166), older portrait and sides kept as definitions; the portrait and the "cost" are the base of the life rune (H157) | ✅ the owner approved the wording as definitions (H152, H154); the corrected six parts and the new structure 🔶 |
 | Isa | [entry](../../../runy/isa.md): in English in the new structure; a new portrait without ice as the main image; older sentences as definitions. The owner rejected the story (H161), the "moment" with a power cut removed for 4J14. The owner rejected the stories of the ribbon and of the first rivers (H163). The whole six-part reading by the marks (H166) | definitions ✅ (H154); portrait accepted as a beginning (H162); structure 🔶. The owner rejected the side "ice that holds" (H156) |
 
 ## Gaps and open

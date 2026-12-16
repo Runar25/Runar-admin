@@ -79,10 +79,9 @@ const OBSAH = ['docs/runy/', 'kostra/', 'docs/eval/2026-11-26-v4-sfery/kostra-v4
   'RUNAR_MYTOLOGIE.', 'RUNAR_SPREADY.', 'docs/postup-obraz.', 'docs/postup-zivotni-runa.'];
 // Výjimky — klíč je EN soubor dvojice, s datem a důvodem (§28); výjimka, jejíž dvojice už vadu nemá, shodí kontrolu, ať se smaže.
 const VYJIMKY_OBSAH = {
-  'docs/runy/tiwaz.md': '2026-12-15 (CODE-tune, podle session encyklopedie): heslo je z části česky a ve staré stavbě (8 nadpisů), '
-    + 'tiwaz.is.md už má nadpisy nové stavby podle Isy; převod čeká, až owner schválí stavbu Isy. Padne s převodem.',
 };
-function obsahVady(soubory, cti) {
+function obsahVady(soubory, cti, vyjimky) {
+  const VYJ = vyjimky || VYJIMKY_OBSAH;  // parametr jen pro samotest — výjimka pro Tiwaz padla s převodem (2026-12-16)
   const vady = [], potkane = new Set();
   const md = soubory.filter((p) => OBSAH.some((d) => p.startsWith(d)) && p.endsWith('.md'));
   const nadpisy = (s) => s.split('\n').filter((r) => /^## /.test(r)).length;
@@ -102,10 +101,10 @@ function obsahVady(soubory, cti) {
       const a = nadpisy(s), b = nadpisy(cti(par));
       if (a !== b) spatne.push(p + '  nadpisů „## “ EN ' + a + ' ≠ IS ' + b + ' (' + par + ' je kostra EN se stejnými nadpisy)');
     }
-    if (Object.prototype.hasOwnProperty.call(VYJIMKY_OBSAH, en)) { if (spatne.length) potkane.add(en); continue; }
+    if (Object.prototype.hasOwnProperty.call(VYJ, en)) { if (spatne.length) potkane.add(en); continue; }
     vady.push(...spatne);
   }
-  return { vady: vady, mrtve: Object.keys(VYJIMKY_OBSAH).filter((p) => !potkane.has(p)) };
+  return { vady: vady, mrtve: Object.keys(VYJ).filter((p) => !potkane.has(p)) };
 }
 // Samotest obsahu (životní cyklus dvojice): chybí IS · chybí EN · čeština v IS · nadpisy nesedí · čistá dvojice projde · výjimka s vadou
 // žije · výjimka bez vady je mrtvá.
@@ -119,13 +118,13 @@ function testObsahu() {
   };
   const r = obsahVady(Object.keys(F), (p) => F[p]);
   const ma = (s) => r.vady.some((v) => v.indexOf(s) === 0);
-  const zivaVyj = obsahVady(['docs/runy/tiwaz.md', 'docs/runy/tiwaz.is.md'], (p) => (p.endsWith('.is.md') ? '## a\n## b\n' : 'Runa je řez.\n## a\n'));
-  const mrtvaVyj = obsahVady(['docs/runy/tiwaz.md', 'docs/runy/tiwaz.is.md'], () => '## a\n');
+  const zivaVyj = obsahVady(['docs/runy/v.md', 'docs/runy/v.is.md'], (p) => (p.endsWith('.is.md') ? '## a\n## b\n' : 'Runa je řez.\n## a\n'), { 'docs/runy/v.md': 'samotest' });  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
+  const mrtvaVyj = obsahVady(['docs/runy/v.md', 'docs/runy/v.is.md'], () => '## a\n', { 'docs/runy/v.md': 'samotest' });  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
   return [
     !ma('docs/runy/a.'), ma('docs/runy/b.md  chybí dvojice'), ma('docs/runy/c.is.md  chybí dvojice'),
     ma('docs/runy/d.is.md:3  čeština'), ma('docs/runy/e.md  nadpisů'), !ma('docs/runy/f.'),
-    zivaVyj.vady.length === 0 && zivaVyj.mrtve.indexOf('docs/runy/tiwaz.md') < 0,
-    mrtvaVyj.mrtve.indexOf('docs/runy/tiwaz.md') >= 0,
+    zivaVyj.vady.length === 0 && zivaVyj.mrtve.indexOf('docs/runy/v.md') < 0,
+    mrtvaVyj.mrtve.indexOf('docs/runy/v.md') >= 0,
   ];
 }
 

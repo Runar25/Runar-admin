@@ -142,8 +142,8 @@ from `CLAUDE.md` §2.
 ## 9. The rune entry: what belongs in it and what does not ✅
 Owner: everything is written into the encyclopedia and that is our source of truth · we do not want in it what is not valid; the first proposal must be clean.
 0. ✅ **The entry is only in English and Icelandic** (owner 2026-12-15: the encyclopedia is strictly in EN and IS; `RUNAR_DECISIONS.md` 2026-12-15 (1) and (3)):
-   two files founded together, `<runa>.md` and `<runa>.is.md`; no Czech content is made. Tiwaz is still in Czech and will be converted
-   once the owner approves the structure.
+   two files founded together, `<runa>.md` and `<runa>.is.md`; no Czech content is made. Tiwaz and Isa are both in
+   this form (H169).
 1. Only what is valid is in the entry. 🔶 Structure after Isa: identity · meaning without images · what the words mean and how the rune differs from similar ones · too much and missing ·
    life situations · images · texts by layer · approved definitions · beside other runes · tempo and voice · guardrails · backstage, contradictions.
 2. **A rejected text does not belong in the entry** — it stays in the lab's work sheet. When a text falls, it is deleted from the entry in the same commit.
