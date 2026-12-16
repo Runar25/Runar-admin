@@ -9,6 +9,11 @@
 //   (C) soukrome/ a „Claude outputs/“ jsou v .gitignore — bez toho by se soukromý podklad dostal do veřejného repa;
 //   (D) docs/inbox/ nemá nové soubory s datem od 2026-11-29 — vstup má vlastní místo (inbox je jen pro podklady Dverg Tarotu, rune-cards).
 // Starší soubory jsou mimo (vznikly před pravidlem; zpětně se nevymáhá — stejně jako ⑮).
+//   (E) od 2026-12-16 (přestavba na kostru, plán docs/eval/2026-12-15-kostra-runara oddíl 3; owner „code read teď vytvořil spready mimo kostru
+//       jakoby nic … každá session bude vždy vědět, kam zapisovat“): NOVÝ .md smí vzniknout jen na povoleném místě — karta v kostra/ (a je
+//       jmenovaná v rozcestníku kostra/KOSTRA.md), heslo runy docs/runy/, lab docs/eval/<datum-jméno>/, postup docs/postup-*.md, archiv,
+//       zdroje, audit, monitor, náhledy, pokusy docs/kostra/, paměť, kód. Nový kořenový RUNAR_*.md nebo jiný dokument mimo seznam = FAIL:
+//       nové téma je karta v kostře nebo řádek „On the table“, ne další dokument vedle.
 //   node scripts/verify_ulozeni.js        · --test = kontrola sama sebe na dočasné složce
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -35,7 +40,34 @@ function over(R) {
   let gi = ''; try { gi = fs.readFileSync(path.join(R, '.gitignore'), 'utf8'); } catch (_) {}
   for (const d of ['soukrome/', 'Claude outputs/']) if (!gi.split(/\r?\n/).some((l) => l.trim() === d)) vady.push('.gitignore: chybí „' + d + '“ — soukromý podklad by šel do veřejného repa');
   for (const x of ls('docs/inbox')) if (datum(x.name) >= '2026-11-29') vady.push('docs/inbox/' + x.name + ': nový vstup do inboxu — patří do docs/zdroje/, konzultace labu, soukrome/ nebo docs/nahledy/');
+  return vady.concat(misto(R, noveMd(R)));
+}
+
+// (E) povolená místa pro NOVÝ .md (od 2026-12-16)
+const POVOLENO = [/^kostra\/[^/]+\.md$/, /^docs\/runy\/[^/]+\.md$/, /^docs\/eval\/\d{4}-\d{2}-\d{2}-[^/]+\//, /^docs\/postup-[^/]+\.md$/,
+  /^docs\/(archive|zdroje|audit|monitor|nahledy|kostra|strom|udrzba|findings|vegvisir|inbox)\//, /^memory\//, /^(v2|web|supabase|sql|scripts|hooks|dverg-tarot|tree-lab[^/]*)\//,
+  /(^|\/)README\.md$/];
+function misto(R, nove) {
+  const vady = [];
+  let rozc = ''; try { rozc = fs.readFileSync(path.join(R, 'kostra/KOSTRA.md'), 'utf8'); } catch (_) {}
+  for (const f of nove) {
+    if (!POVOLENO.some((re) => re.test(f))) { vady.push(f + ': nový dokument mimo povolená místa — nové téma = karta v kostra/ (řádek v kostra/KOSTRA.md) nebo řádek „On the table“, práce = lab docs/eval/<datum-jméno>/'); continue; }
+    if (/^kostra\/[^/]+\.md$/.test(f) && !/\.is\.md$/.test(f) && f !== 'kostra/KOSTRA.md' && rozc.indexOf(f) < 0) vady.push(f + ': karta, kterou rozcestník kostra/KOSTRA.md nejmenuje — přidej řádek do „Topics“');
+  }
   return vady;
+}
+// Nové .md: přidané od 2026-12-16 (git) + přidané a dosud necommitnuté (index). Bez gitu (dočasná kopie testu) nic.
+function noveMd(R) {
+  const cp = require('child_process');
+  const g = (a) => { try { return cp.execSync('git ' + a, { cwd: R, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); } catch (_) { return ''; } };
+  const s = new Set();
+  g('log --diff-filter=A --since=2026-12-16T00:00 --name-only --format=').split('\n').concat(g('diff --cached --name-only --diff-filter=A').split('\n'))
+    .map((x) => x.trim()).filter((x) => /\.md$/.test(x) && fs.existsSync(path.join(R, x))).forEach((x) => s.add(x));
+  // necommitnuté a nepřidané: jen starší než 2 h (mladší = rozdělaná práce, stejná zvyklost jako kontroly souborů mimo git, smoke ㊵)
+  const hranice = Date.now() - 2 * 3600 * 1000;
+  g('ls-files --others --exclude-standard').split('\n').map((x) => x.trim())
+    .filter((x) => /\.md$/.test(x) && fs.existsSync(path.join(R, x)) && fs.statSync(path.join(R, x)).mtimeMs < hranice).forEach((x) => s.add(x));
+  return [...s];
 }
 
 function samotest() {
@@ -62,6 +94,11 @@ function samotest() {
   mk('.gitignore', 'soukrome/\nClaude outputs/\n');
   mk('docs/inbox/2026-12-03-novy.md', 'x');
   chk('6. nový soubor v inboxu spadne', over(t).some((v) => /docs\/inbox\/2026-12-03/.test(v)));
+  mk('kostra/KOSTRA.md', '| x | `kostra/runar.md` |');
+  chk('7. nový kořenový RUNAR_*.md spadne', misto(t, ['RUNAR_NOVY.md']).length === 1);
+  chk('8. karta jmenovaná v rozcestníku, heslo runy, lab, postup a archiv projdou', misto(t, ['kostra/runar.md', 'kostra/runar.is.md', 'docs/runy/isa.md', 'docs/eval/2026-12-16-x/a.md', 'docs/postup-y.md', 'docs/archive/z.md']).length === 0);
+  chk('9. karta, kterou rozcestník nejmenuje, spadne', misto(t, ['kostra/nova.md']).length === 1);
+  chk('10. dokument v nové složce docs/ spadne', misto(t, ['docs/spready/plan.md']).length === 1);
   fs.rmSync(t, { recursive: true, force: true });
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   return ok.every(([, v]) => v) ? 0 : 1;
@@ -71,4 +108,4 @@ if (process.argv.includes('--test')) process.exit(samotest());
 const vady = over(R0);
 for (const v of vady) console.log('FAIL  ' + v);
 if (vady.length) { console.log('FAIL  ukládání dokumentů: ' + vady.length + ' vad (kam co patří: memory/working-style.md „Kde ukládat soubory“)'); process.exit(1); }
-console.log('OK    ukládání dokumentů: zdroje s hlavičkou, laby s README, soukromé mimo git, inbox bez nových vstupů');
+console.log('OK    ukládání dokumentů: zdroje s hlavičkou, laby s README, soukromé mimo git, inbox bez nových vstupů, nové dokumenty jen na povolených místech');
