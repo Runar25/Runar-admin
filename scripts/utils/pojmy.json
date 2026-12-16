@@ -138,6 +138,68 @@
    "Kříž",
    "Cross",
    "Áttaviti"
+  ],
+  [
+   "první osoba",
+   "první osobě",
+   "first person",
+   "speaks about himself",
+   "fyrsta persóna"
+  ],
+  [
+   "tvrzení o člověku",
+   "claim about the person",
+   "cold reading",
+   "studené čtení"
+  ],
+  [
+   "časový údaj",
+   "date and duration",
+   "no date",
+   "how long ago",
+   "před lety"
+  ],
+  [
+   "moderní technika",
+   "technology",
+   "modern technology"
+  ],
+  [
+   "útěcha",
+   "comfort",
+   "heavy rune",
+   "těžká runa"
+  ],
+  [
+   "verdikt",
+   "verdict",
+   "pointa",
+   "instruction about life",
+   "rada"
+  ],
+  [
+   "napětí",
+   "tension"
+  ],
+  [
+   "dynamika",
+   "dynamics"
+  ],
+  [
+   "cena",
+   "cost"
+  ],
+  [
+   "vymyšlená historie",
+   "invented life history",
+   "rodinná historie",
+   "family history"
+  ],
+  [
+   "nápady, které čekají",
+   "waiting ideas",
+   "zásobník",
+   "in store"
   ]
  ],
  "definice_poznamka": "Jedna definice na pojem (scripts/verify_definice.js, CODE-read 2026-12-13): pojem má JEDNO místo (vlastnik, blok <!-- definice:ID -->); uz_vime.js při shodě se `spoust` vytiskne platnou definici jako první; `nesmi` = známé věty, které pojem definují jinak (kontrola je v kánonu, paměti, kódu a na webu zastaví). Nový pojem, který se v docích rozešel = nový záznam sem + blok u vlastníka.",

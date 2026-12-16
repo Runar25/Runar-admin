@@ -94,6 +94,11 @@ souhrn.push(['memory/', mem]);
 // ── Vrstvy mimo kánon (2026-11-28, hlavička) ──
 const TEXT = /\.(md|txt)$/i;
 const vrstva = (jm, soubory) => souhrn.push([jm, [].concat(...soubory.map((f) => hledej(f, /^#{1,4} /))), true]);
+// 2026-12-16 (CODE-tune, přestavba K8): karty kostry (co platí) jako první vrstva; ve výpisu stojí nad nejlepšími nálezy, protože
+// hledání dřív vracelo tisíce míst a nahoře staré laby (owner 2026-12-15: „sessions tvoří víc a víc obsahu … co má být nejdůležitější,
+// má být vždy dostupné a hlavně aktuální“).
+const KOSTRA_VRSTVA = 'kostra — co platí (karty, kostra/)';
+vrstva(KOSTRA_VRSTVA, pod('kostra', TEXT));
 // 2026-12-15 (Rúnar V4): hesla run, postupy a zásobník nikdo neprohledával — session je přes uz_vime nenašla.
 vrstva('hesla run, postupy a zásobník (docs/runy, docs/*.md)', pod('docs/runy', TEXT).concat(fs.readdirSync(path.join(REPO, 'docs')).filter((x) => /\.md$/.test(x)).sort().map((x) => 'docs/' + x)));
 vrstva('laby (docs/eval) — výzkum, ne kánon', pod('docs/eval', TEXT).filter((f) => !/\/konzultace\//.test(f)));
@@ -180,6 +185,11 @@ try {
   }
 } catch (e) {}
 if (ROZSIRENO.length) console.log('(hledáno i jako: ' + ROZSIRENO.join(' · ') + ' — synonyma ze scripts/utils/pojmy.json)');
+const kostraSk = (skupiny.find((s) => s[0] === KOSTRA_VRSTVA) || [null, []])[1].slice().sort(poradi);
+if (kostraSk.length) {
+  console.log('\n## CO PLATÍ — karty kostry (' + kostraSk.length + ' míst; tohle je pravda, nálezy níž jsou podklad)');
+  for (const s of kostraSk.slice(0, STRUCNE ? 4 : 8)) console.log(radkaSkupiny(s));
+}
 if (vse.length) {
   console.log('\n## NEJLEPŠÍ NÁLEZY napříč vším (' + vse.length + ' míst; víc pojmů → novější → kánon před laby) — čti jen tu sekci (soubor:řádek)');
   for (const s of vse.slice(0, TOP)) console.log(radkaSkupiny(s));
