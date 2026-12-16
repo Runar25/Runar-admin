@@ -50,6 +50,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 ## On the table
 | what | where | who |
 |---|---|---|
+| sources by kind of work: whoever drafts a text takes only approved rows named for that work and says v2, V4 or mixed (H172) | `docs/eval/2026-12-16-zdroje-podle-prace/README.md` | CODE-tune |
 | open fan (a word that opens 2–3 places in life where the same meaning holds) | `docs/zasobnik.md` | Rúnar V4 |
 
 ## When two records disagree

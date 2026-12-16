@@ -128,6 +128,7 @@ here does not pass a commit. State: ✅ in use · 📦 **older, unchecked source
 
 | part | where | what is in it | state |
 |---|---|---|---|
+| sources by kind of work | [lab](../2026-12-16-zdroje-podle-prace/README.md) | where writers really draw from (measured on three fresh agents) and the source package built from it (H172) | ✅ |
 | rebuild into the whole-Rúnar skeleton | [plan](../2026-12-15-kostra-runara/README.md) | why (measurement), target structure, steps K0–K11 of the night run 2026-12-15 | ✅ |
 | circle | [`kruh-rozbor.md`](kruh-rozbor.md) | the owner's messages O1–O9 against the skeleton, clash of forces, one step further, **check of the whole circle (section 18)** | ✅ |
 | **the whole chain from the rune of the day to Lantern 2** | [`retezec-gemini.md`](retezec-gemini.md) | the chain from 2026-12-10 and 11 (what is valid is in the cards), errors and fixes, samples Gebo and Kenaz, anchor point, patterns, shift, map of 68 spheres | ✅ |
