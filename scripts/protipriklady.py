@@ -514,9 +514,14 @@ PRIPADY = [
  ('chyti', 'verify_ulozeni.js', 'docs/eval/2099-12-30-protipriklad/poznamky.md', 'create', '', '# lab bez README\n'),
  ('chyti', 'verify_ulozeni.js', '.gitignore', 'regex', r'(?m)^soukrome/\r?\n', ''),   # regex: v čisté kopii má .gitignore konce řádků CRLF
  ('nesmi', 'verify_ulozeni.js', 'docs/zdroje/2099-12-30-gemini-protipriklad.md', 'create', '', '# x\nZdroj: Gemini\nDatum: 2099-12-30\nVyužito: zatím nic\n'),
+# 2026-12-16 (CODE-tune): nový dokument mimo povolená místa (kořenový RUNAR_*.md, nová složka v docs/); karta v rozcestníku projde
+('chyti', 'verify_ulozeni.js', 'RUNAR_PROTIPRIKLAD_NOVY.md', 'create', '', '# nové téma vedle kostry\n'),
+('chyti', 'verify_ulozeni.js', 'docs/spready-protipriklad/plan.md', 'create', '', '# plán mimo kostru\n'),
+('nesmi', 'verify_ulozeni.js', 'docs/runy/protipriklad.md', 'create', '', '# Rune entry\n'),
  # ㊞ jedna definice na pojem (CODE-read 2026-12-13): jiná definice v kánonu, smazaný blok, druhý blok; popření projít musí
  ('chyti', 'verify_definice.js', 'RUNAR_POPISY_RUN.md', 'append', '', '\nRúnar dělá tradiční výklad run.\n'),
- ('chyti', 'verify_definice.js', 'RUNAR_DESIGN.md', 'replace', '<!-- /defin' + 'ice -->', ''),
+ # 2026-12-16 (CODE-tune): vlastník definice druh-cteni je karta kostra/runar.md (přestavba) — útok na smazaný blok míří tam
+ ('chyti', 'verify_definice.js', 'kostra/runar.md', 'replace', '<!-- /defin' + 'ice -->', ''),
  ('chyti', 'verify_definice.js', 'memory/working-style.md', 'append', '', '\n<!-- defin' + 'ice:druh-cteni -->\n'),
  ('obchazka', 'verify_definice.js', 'web/site/index.html', 'append', '', '\n<p>An authentic rune reading.</p>\n'),
  ('nesmi', 'verify_definice.js', 'RUNAR_POPISY_RUN.md', 'append', '', '\nRúnar nedělá tradiční výklad run.\n'),
