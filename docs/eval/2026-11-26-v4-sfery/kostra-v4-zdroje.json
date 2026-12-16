@@ -1912,6 +1912,63 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H167": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (citace_ownera --ukaz, 2026-12-16 20:19); odpovídá na mou otázku 6; myšlenka do 12 slov v kartě myslenka.md už odpovídá",
+   "vyklad": "The thought ✦ stays one short sentence. The Mirror is longer than the thought: 2–3 sentences, replacing the card's earlier 1–2 sentences of about 20 words. The number is a starting point to be checked on real samples (\"we will see how it looks\"), not a fixed limit; what the Mirror may not do (no image, no advice, no claim about the person) is unchanged.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "76aa7c08a50b",
+    "kde": [
+     "2026-12-16 20:19 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H168": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena; odpovídá na mou otázku 3 (jádro 4J4 × Kompas v obrazech odmítnutý 2026-12-07, lab výkladů oddíl 29 bod 24); neodporuje H160 (střed bez vlastního obrazu ostatních run)",
+   "otazka": "owner si není jistý („spíš ne, pokud se nemýlím“) — proto směr, ne rozhodnutí; opírá se o v3, kde to tak dlouho fungovalo",
+   "vyklad": "In spreads the centre rune carries its meaning, not a physical scene: no image in the centre and none in the other places. This is an exception from core 4J4 (a reading stands on a physical image), which keeps holding for the single reading. Direction, because the owner is not certain; a test on real spreads may reopen it.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "1dea883bcdd4",
+    "kde": [
+     "2026-12-16 20:19 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H169": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; první citace odpovídá na otázku 4 (mytologie), druhá na mou opravu bodu 6 (karty V4 česky); navazuje na D 2026-12-15 (3) a (5)",
+   "vyklad": "Everything a text is drawn from is written in EN with an IS file founded beside it, now, not when it is next used: the V4 cards and their map, the mythology and the procedures for writing texts. The sessions that keep those files do not block it; CODE-tune converts what is idle, tells them, and they keep writing in EN. Czech stays only in the register of the owner's words (evidence) and in work notes.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "3458591aca85",
+    "kde": [
+     "2026-12-16 20:19 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H170": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; odpovídá na mou otázku 1 (❓84); neodporuje H156 a D 2026-12-15 (1) — ty platí pro čtení a obsah, ne pro uvítání",
+   "vyklad": "The welcome lines and the \"Where to start\" window in today's app (v2) keep speaking in first person for now. Readings and every content text stay in third person. \"For now\" means until the owner reopens it; it says nothing about V4.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "a508846726d7",
+    "kde": [
+     "2026-12-16 20:19 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

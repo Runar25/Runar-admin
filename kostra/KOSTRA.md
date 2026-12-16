@@ -27,7 +27,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | Rúnar: who he is, voice, what a reading must do | `kostra/runar.md` | STABLE (EN) | CODE-tune |
 | rules for every text (time, invented lives, technology…) | `kostra/pravidla-textu.json` | STABLE (EN) | CODE-tune |
 | rune entries (encyclopedia: meaning, life rune texts, Collection text) | `docs/runy/<rune>.md` + `.is.md` | MOVING | Rúnar V4 |
-| single reading | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · app today: `RUNAR_DESIGN.md` | MOVING (card in Czech, converts) | CODE-read (V4) |
+| single reading | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · app today: `RUNAR_DESIGN.md` | MOVING | CODE-read (V4) |
 | rune of the day | `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | POSTPONED | CODE-read (V4) |
 | thought ✦ · Mirror · Lantern (Ask) · return (journal, week) · emotions | cards `myslenka.md` · `zrcadlo.md` · `lucerna.md` · `navrat.md` · `emoce.md` in `docs/eval/2026-11-26-v4-sfery/kostra-v4/` | see each card | CODE-read (V4) |
 | spreads | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` · app today: `RUNAR_SPREADY.md` | MOVING | Runar-read |
@@ -38,7 +38,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | tiers, credits, prices | numbers only in `v2/runar-config.js` · business: `RUNAR_PRICING.md` | STABLE | CODE-tune |
 | products (Rúnakort card, bundles) | `RUNAR_PRODUKTY.md` | STABLE | CODE-tune, CODE-web |
 | web therunekeeper.com | `web/` · numbers over time: `docs/monitor/site-a-web.md` | STABLE | CODE-web |
-| mythology, Icelandic calendar | `RUNAR_MYTOLOGIE.md` | STABLE (Czech, converts to EN + IS) | owner |
+| mythology, Icelandic calendar | `RUNAR_MYTOLOGIE.md` | STABLE (EN since 2026-12-16; IS after the owner approves EN) | owner |
 | rune descriptions in Czech | `RUNAR_POPISY_RUN.md` = origin only; the text under a rune in the Collection becomes the entry section "Collection text" | ORIGIN | Rúnar V4 |
 | privacy, GDPR | `RUNAR_PRIVACY.md` | STABLE | CODE-tune |
 | Vegvísir | `RUNAR_VEGVISIR.md` | POSTPONED | owner |
@@ -49,7 +49,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 ## On the table
 | what | where | who |
 |---|---|---|
-| what the rebuild left open: V4 cards to EN, cards for reading structure and image, mythology in EN | `docs/eval/2026-12-15-kostra-runara/ZPRAVA.md` section 3 | CODE-tune |
+| what the rebuild left open: cards for reading structure and image (today in Czech `RUNAR_DESIGN.md`), spreads of today's app (`RUNAR_SPREADY.md`) in EN | `docs/eval/2026-12-15-kostra-runara/ZPRAVA.md` section 3 | CODE-tune |
 | open fan (a word that opens 2–3 places in life where the same meaning holds) | `docs/zasobnik.md` | Rúnar V4 |
 
 ## When two records disagree

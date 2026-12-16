@@ -1,101 +1,102 @@
-# Postup: jak vzniká obraz do banky (jedno místo, kde stojí pořadí kroků)
+# Procedure: how an image for the bank is made (the one place where the order of steps stands)
+Converted from Czech to English on 2026-12-16 (owner, H169); meaning unchanged.
 
-Vlastní: **pořadí kroků a zkoušek** při psaní nebo přepisu obrazu pro `RUNE_IMAGES`. Pravidla sama vlastní `RUNAR_DESIGN.md`
-(„Obraz — dvě síta“, „Typ obrazu“, „Délka a tvar obrazu“, „Obraz od modelu“) — tady se neopisují, jen se na ně ve správný okamžik ukáže.
-*Changelog: 2026-11-14 založeno (CODE-read). Owner: „proč je teda tvoříme špatně? jak je máme tvořit lépe?“, „jde to udělat ještě
-lépe?“, k jednomu souboru s postupem a strojovou kontrolou „15. ok“. Důvod: pravidla ležela na pěti místech a při psaní obrazu je
-nikdo neměl před sebou; rozbor příčin → `docs/eval/2026-11-09-v2-vyklad-z-v3/audit-deje/pruchod-code-read.md` oddíl 4 a 7.*
+Owns: **the order of steps and tests** when writing or rewriting an image for `RUNE_IMAGES`. The rules themselves are owned by `RUNAR_DESIGN.md`
+(`Obraz — dvě síta`, `Typ obrazu`, `Délka a tvar obrazu`, `Obraz od modelu`) — they are not copied here, only pointed to at the right moment.
+*Changelog: 2026-11-14 founded (CODE-read). The owner asked why we were making them badly and how we should make them better, whether it could
+be done even better, and approved (point 15) one file with the procedure and a machine check. Reason: the rules lay in five places and nobody
+had them in front of them when writing an image; analysis of causes → `docs/eval/2026-11-09-v2-vyklad-z-v3/audit-deje/pruchod-code-read.md` sections 4 and 7.*
 
-## 1. Než obraz napíšu
-1. **Co už owner o obrazech té runy řekl** — `node scripts/utils/uz_vime.js <runa> obraz` a
-   `docs/eval/2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md` oddíl 1 (co chválil, co odmítl a proč); **všechny pochválené obrazy na jednom
-   místě:** `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` (od 2026-12-03, s druhem a ověřenou citací). Pochválený obraz se
-   nepřepisuje, odmítnutý se nevrací.
-2. **Mechanismus runy jednou větou se slovesem:** co se v té stránce runy stane a mezi kým. Výchozím zdrojem je ownerův popis runy
-   (`RUNAR_POPISY_RUN.md` — výchozí, ne jediný; kostra V4 H61); obraz ale není přepis jedné jeho věty do krajiny.
-3. **Podoba podle významu runy** (owner 2026-11-14: „záleží podle významu runy. ne vždy to snad musí být věc?“): koná člověk, zvíře,
-   věc nebo živel — ten, na kom je mechanismus z bodu 2 vidět. `RUNAR_DESIGN.md` „Typ obrazu“ říká, která podoba sedí které stránce.
-   Dvě podoby, které owner chválí: situace, kterou zažil skoro každý · fyzický zákon, který JE tím významem („most stojí, jen když ho
-   nesou oba břehy“ — owner: „moc dobrý, pokud se hodí na runu“).
+## 1. Before I write the image
+1. **What the owner has already said about images of that rune** — `node scripts/utils/uz_vime.js <runa> obraz` and
+   `docs/eval/2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md` section 1 (what he praised, what he rejected and why); **all praised images in one
+   place:** `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` (since 2026-12-03, with kind and verified quotation). A praised image is
+   not rewritten, a rejected one does not come back.
+2. **The rune's mechanism in one sentence with a verb:** what happens in that side of the rune and between whom. The default source is the owner's rune
+   description (`RUNAR_POPISY_RUN.md` — default, not the only one; V4 kostra H61); but the image is not a transcription of one of his sentences into a landscape.
+3. **Form according to the rune's meaning** (owner 2026-11-14: it depends on the meaning of the rune; surely it does not always have to be a thing): the actor is
+   a person, an animal, a thing or an element — the one on whom the mechanism from point 2 is visible. `RUNAR_DESIGN.md` `Typ obrazu` says which form fits which side.
+   Two forms the owner praises: a situation almost everyone has lived through · a physical law that IS the meaning ("a bridge stands only while both
+   banks carry it" — the owner: very good, if it fits the rune).
 
-## 2. Když obraz píšu
-1. Jedna scéna, jeden děj, přítomnost; délka podle `RUNAR_DESIGN.md` „Délka a tvar obrazu“ (pro V4 bod 5.2 níž).
-2. **Ten, kdo v obraze koná, dělá to, co runa znamená.** U Isy je tím dějem zastavení; u run o dvou stranách (Gebo, Ehwaz) konají obě.
-3. Druhá půlka věty smí ukázat, co v záběru není („…a nikdo ho nežádal“).
-4. Dnešní doba a věrohodnost: nic, co si dnešní člověk neumí představit (owner o krávě prodané na podzim: „skoro žádný člověk si
-   takovou věc nedokáže představit … a hlavně to vůbec není zajímavý obraz“).
-   **Podstata (owner 2026-11-15): vadí ČINNOST, ne věc.** „Kráva je přece v pořádku. Ale proč ji dáváš do obrazu, že ji někdo
-   prodává na trhu?“ — ptej se, jestli čtenář tu situaci zná ze svého běžného života, ne jestli je slovo moderní. Runu obraz nést
-   může a čtenáři přitom nic neříká; to je vada, i když projde slepou kontrolou runy.
-   **Opakovaně odmítnutý vzor: „půjčím sousedovi a po čase se něco vrátí“** (owner 2026-11-15: „tyhle obrazy kritizuju pořád, ale
-   jelikož sedí na runu, tak se stále objevují“). Místo něj situace, která se v běžném životě opravdu děje — jeho příklad: na
-   společnou večeři přinesu talíř něčeho a odcházím s něčím jiným; překvapení smí zůstat.
-5. **Osoba si místo v obraze musí zasloužit** (`RUNAR_DECISIONS.md` 2026-11-14 (6)); žádné tvrzení o čtenářově minulosti ani rodině.
-6. Dvě síta (`RUNAR_DESIGN.md` „Obraz — dvě síta“).
-7. **Obraz říká Rúnar** (owner 2026-11-16: „všechny věty by měly být jak od Rúnara“). Klidně, bez pojmenování emoce a bez
-   tvrzení, jaký čtenář je — k větě „You have typed the angry reply…“: „jak moc je potřeba být přímý a přirovnávat to k tomu, když je
-   člověk angry? nejde to říct jinak a přitom zachovat dramatičnost a význam?“ Napětí nese děj (odpověď napsaná jedním dechem, palec
-   nad odesláním), ne přídavné jméno. Hlas: `RUNAR_DESIGN.md` „Hlas a styl“.
-8. **Při krácení se škrtá vysvětlování, ne příčina ani důsledek** (rozbor GPT 2026-11-16, kolo 2: Jera bez „after months of practice“
-   šla k Laguz; výtah bez „budova běží dál“ ztratil Isu). Délka kolem 12 slov není cíl sama o sobě; ownerem chválené obrazy mají 11–16.
+## 2. While I write the image
+1. One scene, one action, present tense; length per `RUNAR_DESIGN.md` `Délka a tvar obrazu` (for V4 point 5.2 below).
+2. **Whoever acts in the image does what the rune means.** For Isa the action is the stopping; for runes with two sides (Gebo, Ehwaz) both act.
+3. The second half of the sentence may show what is not in the frame ("…and nobody asked him to").
+4. Present day and plausibility: nothing a person today cannot picture (the owner on a cow sold in autumn: almost nobody can
+   picture such a thing … and above all it is not an interesting image at all).
+   **The essence (owner 2026-11-15): the ACTIVITY is the problem, not the thing.** The cow is fine, he said, but why put into the image someone
+   selling it at the market? — ask whether the reader knows that situation from their ordinary life, not whether the word is modern. An image can carry
+   the rune and still tell the reader nothing; that is a defect, even if it passes the blind rune check.
+   **Repeatedly rejected pattern: "I lend to a neighbour and after a while something comes back"** (owner 2026-11-15: he criticises these images all the
+   time, but because they fit the rune they keep appearing). Instead, a situation that really happens in ordinary life — his example: I bring
+   a plate of something to a shared dinner and leave with something else; the surprise may stay.
+5. **A person has to earn their place in the image** (`RUNAR_DECISIONS.md` 2026-11-14 (6)); no claim about the reader's past or family.
+6. Two sieves (`RUNAR_DESIGN.md` `Obraz — dvě síta`).
+7. **The image is spoken by Rúnar** (owner 2026-11-16: all sentences should sound as if they came from Rúnar). Calmly, without naming the emotion and without
+   claiming what the reader is like — on the sentence "You have typed the angry reply…" the owner asked how necessary it is to be so direct and compare it to a
+   person being angry, and whether it could not be said differently while keeping the drama and the meaning. The tension is carried by the action (a reply written in one breath, a thumb
+   over send), not by an adjective. Voice: `RUNAR_DESIGN.md` `Hlas a styl`.
+8. **When shortening, cut the explaining, not the cause or the consequence** (GPT analysis 2026-11-16, round 2: Jera without "after months of practice"
+   went to Laguz; the lift without "the building keeps running" lost Isa). Around 12 words is not a goal in itself; the images the owner praised have 11–16.
 
-## 3. Zkoušky, než obraz uvidí owner
-1. **Stroj:** `python -X utf8 docs/eval/2026-09-26-obrazy/kontrola_tvaru.py <soubor>` — červená se přepíše; žluté body stroj neposoudí
-   a zodpoví je ten, kdo obraz psal, písemně.
-2. **Škrtací zkouška:** vyškrtnout přívlastky a okolnosti. Co zbude (kdo + sloveso), musí být mechanismus z 1.2.
-   Vzor vady: „The windless snowfall … covers everything“ → „sníh zakrývá všechno“ není nehybnost.
-3. **Zkouška opakem:** dá-li se runové slovo vyměnit za opačné a děj se nezmění, runu nese to slovo, ne děj.
-4. **Slepá kontrola ve dvou krocích** (soudci tady, bez volání API; ⚠️ krok (b) od 2026-12-03 jen jako údaj, ne brána — bod 5.11): (a) soudce vidí jen obraz, žádné runy, a napíše, kdo koná a co se
-   stane; ta věta se porovná s 1.2. (b) Jiný soudce vybírá runu z 25 jednovětých mechanismů — ne z popisů, ze kterých obraz vznikl
-   (nástroj `docs/eval/2026-09-26-obrazy/brana_build.py` + `brana_vyhodnot.py`). Od 2026-12-03 rozhoduje (a) a posouzení podle bodu 5.11;
-   (b) se zapíše jen jako údaj — záměna s jinou runou není vada (DECISIONS 2026-11-28 (1)) a jako brána táhla obrazy k symbolu runy.
-5. **Islandsky:** až když obraz a věty projdou anglicky (bod 8); psáno islandsky od začátku a ověřeno nástroji (`CLAUDE.md` §2).
-6. **Zkouška čtením:** jedno čtení produkčním modelem s tím obrazem (volání API jen s ownerovým ano, §30) — owner 2026-11-04:
-   „pokud to nebude dobré, tak nejsou dobré ani obrazy“.
-7. **Stránka runy** (jde do zadání jako „focus on“) se zapíše až podle toho, co obraz dělá.
-8. **Slepé čtení každé věty, ne jen obrazu** (2026-12-11, owner: „hvízdání v rukou je samozřejmě totální nesmysl. Jak to, že si to po sobě nekontroluješ?“). Platí pro všechny čtyři věty čtení, runu dne, ✦, Zrcadlo i
-   Lucernu, pro texty labu i převzaté od Gemini nebo GPT, a pro každou ukázku, která jde ownerovi. **Pevný pokyn, vzory od ownera a kdy je chyba a kdy jen poznámka: [slepy-ctenar.md](slepy-ctenar.md)** —
-   kopíruje se celý, v jednom kole se nemění (do 2026-12-13 se psal pokaždé znovu a přilepovaly se k němu otázky; owner: *„je to pořád dokola“*).
-   **Píše se a čte anglicky** (owner 2026-12-13: *„proč to děláš na češtinu, když to má být EN, a až to bude fungovat na EN, tak IS?“*); česky jen překlad pro ownera. Islandština až po anglické zkoušce (bod 5).
-   Pisatel si tytéž otázky položí sám, než větu pošle (owner: *„nauč se psát, jak mají blind readers číst“*). Po každé změně slova znovu.
-   Věty děje v appce hlídá stroj (`scripts/verify_obrazy_navrh.js`: záznam s otiskem znění v `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json`; od 2026-12-14 i s otiskem pokynu).
+## 3. Tests before the owner sees the image
+1. **Machine:** `python -X utf8 docs/eval/2026-09-26-obrazy/kontrola_tvaru.py <soubor>` — red is rewritten; the yellow points the machine cannot judge
+   and the one who wrote the image answers them, in writing.
+2. **Cutting test:** strike out attributes and circumstances. What remains (who + verb) must be the mechanism from 1.2.
+   Defect pattern: "The windless snowfall … covers everything" → "snow covers everything" is not stillness.
+3. **Opposite test:** if the rune word can be swapped for its opposite and the action does not change, the rune is carried by that word, not by the action.
+4. **Blind check in two steps** (judges here, without API calls; ⚠️ step (b) since 2026-12-03 only as a data point, not a gate — point 5.11): (a) the judge sees only the image, no runes, and writes who acts and what
+   happens; that sentence is compared with 1.2. (b) Another judge picks the rune from 25 one-sentence mechanisms — not from the descriptions the image came from
+   (tool `docs/eval/2026-09-26-obrazy/brana_build.py` + `brana_vyhodnot.py`). Since 2026-12-03 (a) and the assessment under point 5.11 decide;
+   (b) is recorded only as a data point — confusion with another rune is not a defect (DECISIONS 2026-11-28 (1)) and as a gate it pulled images toward the rune's symbol.
+5. **In Icelandic:** only once the image and the sentences pass in English (point 8); written in Icelandic from the start and verified with the tools (`CLAUDE.md` §2).
+6. **Reading test:** one reading by the production model with that image (API call only with the owner's yes, §30) — owner 2026-11-04:
+   if that is not good, the images are not good either.
+7. **The side of the rune** (goes into the prompt as "focus on") is written down only according to what the image does.
+8. **Blind reading of every sentence, not only of the image** (2026-12-11, the owner: whistling in the hands is of course total nonsense — how come you do not check it yourself?). Applies to all four sentences of a reading, rune of the day, ✦, Mirror and
+   Lantern, to lab texts and to texts taken over from Gemini or GPT, and to every sample that goes to the owner. **Fixed instruction, the owner's patterns, and when it is an error and when only a note: [slepy-ctenar.md](slepy-ctenar.md)** —
+   copied whole, not changed within one round (until 2026-12-13 it was written anew every time and questions kept sticking to it; the owner said it keeps going round in circles).
+   **Written and read in English** (owner 2026-12-13: why do it in Czech when it is meant to be EN, and IS only once it works in EN?); Czech only as a translation for the owner. Icelandic only after the English test (point 5).
+   The writer asks themselves the same questions before sending the sentence (owner: learn to write the way blind readers are meant to read). Again after every change of a word.
+   Action sentences in the app are guarded by the machine (`scripts/verify_obrazy_navrh.js`: a record with a fingerprint of the wording in `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json`; since 2026-12-14 also with a fingerprint of the instruction).
 
-## 4. Kdo rozhoduje
-Že je runa v obraze poznat, neznamená, že je obraz dobrý — o tom rozhoduje owner. Co z oddílu 3 doloženo není, se ownerovi ukáže
-jako nedoložené, ne jako hotové.
+## 4. Who decides
+That the rune can be recognised in the image does not mean the image is good — that is the owner's decision. Whatever from section 3 is not evidenced is shown to the owner
+as unevidenced, not as done.
 
-## 5. Obraz z funkčních vrstev (V4, od 2026-12-02)
-Jak obraz vzniká (síly runy → sféra → slova → jeviště → obraz), pojmy a návod krok za krokem bydlí jen v
-[`docs/eval/2026-11-26-v4-sfery/system-obrazu.md`](eval/2026-11-26-v4-sfery/system-obrazu.md). Tady jsou pravidla pro samotnou větu obrazu —
-každé s tím, co znamená a proč platí. Nové pravidlo z tvorby přibude sem a do stroje (bod 6). Ownerova slova doslova: kostra V4, historie.
-1. **Každé slovo nese význam.** Prvek scény je síla runy (vrstva) s významem v lidském životě; slovo, které nenese žádnou sílu ani místo děje,
-   je omáčka a jde pryč. Proč: model dostane obraz, ve kterém nic není navíc, a nemá co rozvádět do šířky (owner 2026-12-02). Úhel pohledu
-   (zblízka, z dálky) do obrazu nepatří — ten dodá úhel ve čtení.
-2. **Délka: nejvýš 16 slov, kolem 10 orientačně** (owner 2026-12-05, DECISIONS 2026-12-05 (12) a oprava (13): *„spodní hranice není … může
-   to být klidně míň. ale musí to splňovat kritéria pro tvorbu obrazu“*). Proč: nad 16 je to příběh, který model převypráví a čtenář
-   nepobere naráz; krátký obraz projde, když nese děj sféry a ostatní kritéria tohoto oddílu (`RUNAR_DESIGN.md` „Délka a tvar obrazu“).
-3. **Scénu si člověk představí hned, bez vysvětlování.** Je to podmínka pro každý obraz, ne ozdoba — co si čtenář nepředstaví, to ho nezasáhne
+## 5. Image from functional layers (V4, since 2026-12-02)
+How an image is made (forces of the rune → sphere → words → stage → image), the concepts and the step-by-step guide live only in
+[`docs/eval/2026-11-26-v4-sfery/system-obrazu.md`](eval/2026-11-26-v4-sfery/system-obrazu.md). Here are the rules for the image sentence itself —
+each with what it means and why it holds. A new rule from the making is added here and to the machine (point 6). The owner's words verbatim: V4 kostra, register.
+1. **Every word carries meaning.** An element of the scene is a force of the rune (layer) with a meaning in human life; a word that carries no force and no place of action
+   is filler and goes. Why: the model gets an image in which nothing is extra, and has nothing to spread out in width (owner 2026-12-02). The point of view
+   (close up, from afar) does not belong in the image — the angle in the reading supplies it.
+2. **Length: at most 16 words, around 10 as a guide** (owner 2026-12-05, DECISIONS 2026-12-05 (12) and correction (13): there is no lower limit … it can
+   well be fewer, but it must meet the criteria for making an image). Why: above 16 it is a story the model retells and the reader
+   cannot take in at once; a short image passes when it carries the sphere's action and the other criteria of this section (`RUNAR_DESIGN.md` `Délka a tvar obrazu`).
+3. **A person pictures the scene at once, without explanation.** It is a condition for every image, not decoration — what the reader cannot picture does not touch them
    (owner 2026-12-02).
-4. **Jeden obraz nese jednu sféru.** Má-li runa víc stránek, vznikne víc obrazů; jeden přecpaný obraz se čte jako seznam (owner 2026-12-02).
-5. **Seeker (kdo v obraze stojí za čtenáře):** v ději, pozorovatel, nebo jen čtenář — vždy člověk. Proč: úhel jednou udělal ze čtenáře psa —
-   u každého obrazu se proto určí, jestli v něm čtenář může být, nebo se jen dívá (owner 2026-12-02).
-6. **Vynucuje stroj:** návrh obrazu žije v `docs/eval/**/obrazy-navrh.json` a `scripts/verify_obrazy_navrh.js` ho bez splněných pravidel
-   nepustí do commitu (výčet v system-obrazu.md oddíl 4).
-7. **Lidský význam:** síly a sféry runy se berou z ownerova popisu runy (citace); cesty runy (`docs/eval/2026-11-23-kostra-cteni/cesty-25-run.md`),
-   moderní významy (`docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md`) a katalog situací od Gemini
-   (`docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md`) jsou nápady, které se proti popisu ověří. Lidských
-   situací je mnohem víc než ve zdrojích — zdroje jsou výchozí bod, ne seznam (owner 2026-12-02). Popis je výchozí zdroj, ne jediný (kostra V4 H61).
-   (Do 2026-12-03 tu stál starší postup přes „role“ — nahradil ho systém se silami runy.)
-8. **Pět domén, moderní technika zatím ne:** hmota obrazu z Land · Craft · Hearth · Wayfaring · Body (tělo postavy, ne čtenáře). Telefon,
-   auto, kancelář, plast, výpadek proudu zatím ne — owner je vyřadil a vrátí později (DECISIONS 2026-12-02 (5)). Dnešní doba (bod 2.4)
-   znamená situaci, kterou člověk zná, ne moderní kulisu; věci známé odjakživa (zrcadlo, svíčka, hrnek) moderní technika nejsou. Termoska, spacák, teplá bunda *„jsou v pořádku“* (owner, DECISIONS 2026-12-11 (1)).
-9. **Atmosféra je to, co člověk ve scéně prožívá** (dva lidé u ohně na pláži), ne náladové přídavné jméno. Musí vyjít z obrazu samotného, ne
-   z pokynu modelu, a atmosférické slovo nese sílu jako každé jiné (bod 1). Nemusí být v každém obrazu; zkouší se (Kenaz P22: obyčejný ×
-   atmosférický obraz vedle sebe). Podnět: `docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-atmosfera.md`.
-10. **Napřed síly a sféra, pak obraz** (owner 2026-12-03). Obraz se skládá na sféru, která už je zapsaná; vznikne-li obraz dřív, zpětně se mu
-   přiřadí síly a sféra a co žádnou nenese, jde pryč. Proč: 2026-12-02 vzniklo 16 obrazů opravou banky a „sféra“ se k nim dopsala z hotové věty
-   — každá jiná, žádný systém. Do večera 2026-12-03 tu navíc stála záměna pojmů (vrstva = sféra), rozbor P1 v system-obrazu.md. Starý obraz
-   banky se nepřepisuje — buď síly a sféru nese, jak je, nebo vznikne nový.
-11. **Soudce runu zná, nehádá ji** (DECISIONS 2026-11-28 (1)). Hádání runy z 25 jednořádků táhlo obrazy k symbolu (Hagalaz 3/3 kroupy). Bránou
-   je posouzení: nese sféru, nese význam podle popisu runy, je věrohodný podle zkušenosti člověka (ne předpisů — kostra V4 H63), jak obstojí proti ownerovým pochváleným i odmítnutým
-   obrazům (`docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json`, `knihovna/stare/`).
+4. **One image carries one sphere.** If the rune has more sides, more images are made; one overstuffed image reads like a list (owner 2026-12-02).
+5. **Seeker (who stands in the image for the reader):** in the action, an observer, or only the reader — always a human. Why: the angle once turned the reader into a dog —
+   so for each image it is decided whether the reader can be in it or only watches (owner 2026-12-02).
+6. **Enforced by the machine:** an image proposal lives in `docs/eval/**/obrazy-navrh.json` and `scripts/verify_obrazy_navrh.js` does not let it into a commit
+   without the rules met (list in `system-obrazu.md` section 4).
+7. **Human meaning:** forces and spheres of the rune are taken from the owner's rune description (quotation); the paths of the rune (`docs/eval/2026-11-23-kostra-cteni/cesty-25-run.md`),
+   modern meanings (`docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md`) and the catalogue of situations from Gemini
+   (`docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-katalog-situaci.md`) are ideas that are checked against the description. There are many more
+   human situations than in the sources — the sources are a starting point, not a list (owner 2026-12-02). The description is the default source, not the only one (V4 kostra H61).
+   (Until 2026-12-03 an older procedure via "roles" stood here — it was replaced by the system with the rune's forces.)
+8. **Five domains, no modern technology for now:** the matter of the image from Land · Craft · Hearth · Wayfaring · Body (the character's body, not the reader's). Phone,
+   car, office, plastic, power cut not for now — the owner excluded them and will bring them back later (DECISIONS 2026-12-02 (5)). Present day (point 2.4)
+   means a situation a person knows, not a modern backdrop; things known since always (mirror, candle, mug) are not modern technology. A thermos, a sleeping bag, a warm jacket are fine (owner, DECISIONS 2026-12-11 (1)).
+9. **Atmosphere is what a person lives through in the scene** (two people by a fire on the beach), not a mood adjective. It must come from the image itself, not
+   from an instruction to the model, and an atmospheric word carries a force like any other (point 1). It need not be in every image; it is tested (Kenaz P22: ordinary ×
+   atmospheric image side by side). Origin: `docs/eval/2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-atmosfera.md`.
+10. **Forces and sphere first, then the image** (owner 2026-12-03). The image is built on a sphere that is already written down; if an image comes first, forces and
+   sphere are assigned to it afterwards and whatever carries none goes. Why: on 2026-12-02, 16 images were made by repairing the bank and the "sphere" was written onto them from the finished sentence
+   — each one different, no system. Until the evening of 2026-12-03 there was also a mix-up of terms here (layer = sphere), analysis P1 in `system-obrazu.md`. An old image
+   in the bank is not rewritten — either it carries forces and sphere as it is, or a new one is made.
+11. **The judge knows the rune, does not guess it** (DECISIONS 2026-11-28 (1)). Guessing the rune from 25 one-liners pulled images toward the symbol (Hagalaz 3/3 hail). The gate
+   is the assessment: it carries the sphere, carries the meaning according to the rune description, is plausible by human experience (not by rules — V4 kostra H63), how it holds up against the owner's praised and rejected
+   images (`docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json`, `knihovna/stare/`).

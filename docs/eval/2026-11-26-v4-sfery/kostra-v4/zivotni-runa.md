@@ -1,69 +1,69 @@
-# Karta V4: životní runa
+# V4 card: life rune
 
-**Stav:** V POHYBU → [heslo Isy](../../../runy/isa.md) (Rúnar V4: nová stavba hesla s významem bez obrazů; portrét je přijatý jako začátek, celé čtení Isy a opravený Tiwaz o šesti částech čekají na ownera).
-**Co to je:** runa půlměsíce roku, ve kterém se člověk narodil (24 půlměsíců, Blank nikdy). Spočítá se z data narození, je pevná a nemění se.
-V appce má vlastní záložku (Life Rune / Lífsrúnin) a je vstupem do stromu života.
-**Před ní:** datum narození při založení stromu · **po ní:** strom života ([kostra stromu](../../../strom/kostra-strom.md), CODE-tree); kruh V4 ji dnes nezná.
+**State:** MOVING → [Isa's entry](../../../runy/isa.md) (Rúnar V4: a new structure of the entry with meaning without images; the portrait is accepted as a beginning, the whole reading of Isa and the corrected six-part Tiwaz wait for the owner).
+**What it is:** the rune of the half-month of the year in which the person was born (24 half-months, never Blank). It is calculated from the date of birth, is fixed and does not change.
+In the app it has its own tab (Life Rune / Lífsrúnin) and is the way into the tree of life.
+**Before it:** the date of birth when the tree is founded · **after it:** the tree of life ([tree skeleton](../../../strom/kostra-strom.md), CODE-tree); the V4 circle does not know it today.
 
-Karta vznikla 2026-12-14 (owner: v kostře chyběla); týž den přepsána načisto podle toho, kam práce s ownerem a Gemini došla. Zamítnuté
-pokusy a jejich důvody: [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md).
+The card was made on 2026-12-14 (owner: it was missing from the skeleton); the same day it was rewritten cleanly to where the work with the owner and Gemini had got. Rejected
+attempts and their reasons: [work sheet](../../2026-12-14-encyklopedie-run/zivotni-runa.md).
 
-## Platí ve V4
-| co | pravidlo a proč | stav |
+## Valid in V4
+| what | rule and why | state |
 |---|---|---|
-| k čemu je | je to životní runa: člověk se v ní má najít, nebo ne — tak to má být (H150). Že se pozná, není špatně, a poznat se nemusí: něco sedět bude a něco ne (H151). Lab ověřil ve výzkumu, že to platí zčásti — lidé přijímají hlavně příznivé; proto v sadě zůstávají i nelichotivé stránky | ✅ směr; důsledky 🔶 pracovní list oddíl 16 |
-| o runě, ne o člověku | text popisuje runu samu jako postavu (jak jedná, čeho se vzdává, kam zajde), ne druh člověka. Zákaz z 2026-09-27 (text o runě, ne o povaze člověka — D 2026-09-27 (7)) zatím zůstává; povaha runy jako archetyp se ownerovi líbí (H141; jádro 4J2) | ✅ směr |
-| objevování | je to objevování životní runy: začíná portrétem a ten má pokračování, aby člověk nahlédl na všechny její stránky (H141). Dozvědět se má co nejvíc a po dávkách (H137); každá část má vyvolat chuť dozvědět se příště víc a nemá všechno popsat — objevit to má člověk sám (H153) | ✅ směr |
-| jiná stavba | nesmí být postavená stejně jako single čtení ani jako dnešní jedno vygenerované čtení (H137) | ✅ směr |
-| šířka | runa potřebuje víc různých pohledů; je to potřeba u každé runy, proto se první (Tiwaz) dělá důkladně jako vzor (H145). Dvě stránky nesmí stát na téže ose (H146). Šířka jde **z významu runy**, ne z dalších pramenů; příběh z mýtu zazní jednou (H149) | ✅ směr; osm otázek na význam 🔶 [postup](../../../postup-zivotni-runa.md) oddíl 3 |
-| pramen v textu | stránka mluví o runě samé a je to pořád táž runa; o básních a starých textech nemluví — to je „jen wikipedia“ (H147). Původ stojí v hesle runy | ✅ směr |
-| napětí | graduje stejně, jako graduje celé single čtení od runy dne až po Lucernu (H137); člověk má chtít vidět, co přijde příště, až do konce: každá další část přinese něco nového, jiný pohled (H142) | ✅ směr |
-| konec | stránky nemají vlastní zakončení (H154); otázka runy stojí jen na konci (H143), jestli tam má být vůbec, je otevřené (82); bez času, protože čtení životní runy je trvalé (D 2026-09-27 (8)) | ✅ |
-| nové věty | text smí obsahovat věty, které v ownerově popisu runy nejsou — tvoříme i nové (H143) | ✅ |
-| encyklopedie | všechno je z encyklopedie a schválený příklad se do ní zapisuje, aby vznikl vzor od životní runy po Lucernu (H141). V hesle je jen platné; první návrh musí být čistý (H150) | ✅ |
-| další runy | po Tiwazu se postup zkouší na runě bez mýtu (H152); zvolena Isa | ✅ pokyn |
-| definice a čtení | věty hesla jsou definice, ze kterých se čerpá; čtení životní runy z nich musí znít lépe, když se čte nebo poslouchá (H154) | ✅ směr |
-| kdo mluví | Rúnar popisuje ve třetí osobě a nikdy nemluví sám za sebe (H156, H157). Ústřední postavou je runa 🔶 | ✅ |
-| co text drží | jeden pevný bod, kolem kterého se text pohybuje, ale netočí se kolem něj celou dobu; portrét a „cena“ jsou dobrý základ, který se jen upravuje, další část jde z jiného úhlu (H157) | ✅ směr; obrat navíc 🔶 [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 18.2 |
-| společné zákazy | text drží celé jádro, hlavně 4J12–4J14: žádný časový údaj, žádná vymyšlená historie lidí, žádná technika; příběh o dvou sestrách „před devíti lety“ owner odmítl (H161) | ✅ |
-| druhá část | příběh z mýtu podle „ceny“ Tiwazu: scéna, dopad, co se v příběhu přehlíží, návrat ke konkrétní věci; dva pokusy na Ise podle něj owner odmítl (H162, H163) | ✅ pokyn; recept 🔶 [postup](../../../postup-zivotni-runa.md) oddíl 4b |
-| celé čtení | vzorem je šestidílné čtení Tiwazu: portrét, cena, jedna strana, natažený šíp, druhá síla, klid; zapadá do sebe a je zatím nejlepší (H164). Jak je udělané: [postup](../../../postup-zivotni-runa.md) oddíl 4c | ✅ vzor; značky 🔶 |
-| ne učebnice | učebnicový výklad runy, který by napsal každý, nestačí (H156); text smí obsahovat životní situace a má vlastní styl, jiný než runa dne a čtení (H157) | ✅ směr |
-| význam a obraz | v hesle se definice píše bez obrazu a vychází ze životních situací; obraz (šíp, led, setí) přijde až při psaní textu. Každé slovo je ukotvené: co znamená tady, proč a kde se použije (H158) | ✅ směr; stavba hesla 🔶 |
-| jazyk hesla | encyklopedie je jen v EN a IS (H158); pořadí obou souborů: `CLAUDE.md` §31 | ✅ pokyn |
-| postup | co se schválí, musí umět stejně udělat kterákoli session: [docs/postup-zivotni-runa.md](../../../postup-zivotni-runa.md) (H142) | ✅ pokyn |
-| stav návrhů | dokud owner neschválí návrh, je všechno jen možná — i historie runy v textech (H140) | ✅ pokyn |
-| jazyk | texty v EN i IS, IS psaná islandsky (4J7); owner pracuje v angličtině, proto vzniká první | ✅ jádro |
+| what it is for | it is a life rune: the person should find themselves in it, or not — that is how it should be (H150). Recognising oneself is not wrong, and one need not: something will fit and something will not (H151). The lab found in research that this holds only in part — people accept mainly the favourable; so the unflattering sides stay in the set too | ✅ direction; consequences 🔶 work sheet section 16 |
+| about the rune, not the person | the text describes the rune itself as a character (how it acts, what it gives up, how far it goes), not a kind of person. The ban from 2026-09-27 (text about the rune, not about a person's nature — D 2026-09-27 (7)) stays for now; the owner likes the nature of the rune as an archetype (H141; core 4J2) | ✅ direction |
+| discovery | it is a discovery of the life rune: it begins with a portrait, and that has a continuation, so the person can glimpse all its sides (H141). They should learn as much as possible, in doses (H137); each part should make them want to learn more next time and should not describe everything — the person is to discover it themselves (H153) | ✅ direction |
+| a different structure | it must not be built the same way as the single reading, nor as today's one generated reading (H137) | ✅ direction |
+| breadth | a rune needs several different views; every rune needs this, so the first one (Tiwaz) is made thoroughly as a model (H145). Two sides must not stand on the same axis (H146). Breadth comes **from the rune's meaning**, not from other sources; a story from myth is heard once (H149) | ✅ direction; eight questions on the meaning 🔶 [procedure](../../../postup-zivotni-runa.md) section 3 |
+| source in the text | a side speaks about the rune itself, and it is still the same rune; it does not talk about poems and old texts — that is just Wikipedia (H147). The origin stands in the rune entry | ✅ direction |
+| tension | it builds the same way the whole single reading builds, from the rune of the day to the Lantern (H137); the person should want to see what comes next, right to the end: each further part brings something new, a different view (H142) | ✅ direction |
+| ending | the sides have no ending of their own (H154); the rune's question stands only at the end (H143), whether it should be there at all is open (82); timeless, because the life rune reading is permanent (D 2026-09-27 (8)) | ✅ |
+| new sentences | the text may contain sentences that are not in the owner's rune description — we create new ones too (H143) | ✅ |
+| encyclopedia | everything comes from the encyclopedia, and an approved example is written into it, so that a model arises from the life rune to the Lantern (H141). The entry holds only what is valid; the first proposal must be clean (H150) | ✅ |
+| further runes | after Tiwaz the procedure is tried on a rune without a myth (H152); Isa chosen | ✅ instruction |
+| definitions and reading | the sentences of the entry are definitions to draw from; the life rune reading made from them must sound better when read or listened to (H154) | ✅ direction |
+| who speaks | Rúnar describes in the third person and never speaks for himself (H156, H157). The central character is the rune 🔶 | ✅ |
+| what holds the text | one fixed point the text moves around, without circling it the whole time; the portrait and the "cost" are a good base that is only adjusted, the next part comes from another angle (H157) | ✅ direction; an extra turn 🔶 [work sheet](../../2026-12-14-encyklopedie-run/zivotni-runa.md) section 18.2 |
+| shared bans | the text keeps the whole core, mainly 4J12–4J14: no statement of time, no invented history of people, no technology; the owner rejected a story about two sisters "nine years ago" (H161) | ✅ |
+| second part | a story from myth following Tiwaz's "cost": scene, impact, what is overlooked in the story, return to a concrete thing; the owner rejected two attempts on Isa built this way (H162, H163) | ✅ instruction; recipe 🔶 [procedure](../../../postup-zivotni-runa.md) section 4b |
+| whole reading | the model is the six-part reading of Tiwaz: portrait, cost, one side, the drawn arrow, the second force, calm; it fits together and is the best so far (H164). How it is made: [procedure](../../../postup-zivotni-runa.md) section 4c | ✅ model; marks 🔶 |
+| not a textbook | a textbook explanation of the rune that anyone would write is not enough (H156); the text may contain life situations and has a style of its own, different from the rune of the day and the reading (H157) | ✅ direction |
+| meaning and image | in the entry the definition is written without an image and comes from life situations; the image (arrow, ice, sowing) comes only when the text is written. Every word is anchored: what it means here, why and where it is used (H158) | ✅ direction; structure of the entry 🔶 |
+| language of the entry | the encyclopedia is only in EN and IS (H158); the order of the two files: `CLAUDE.md` §31 | ✅ instruction |
+| procedure | what is approved must be repeatable the same way by any session: [docs/postup-zivotni-runa.md](../../../postup-zivotni-runa.md) (H142) | ✅ instruction |
+| state of proposals | until the owner approves a proposal, everything is only a maybe — even the history of the rune in the texts (H140) | ✅ instruction |
+| language | texts in EN and IS, the IS written in Icelandic (4J7); the owner works in English, so it is made first | ✅ core |
 
-## Runy
-| runa | co je hotové | stav |
+## Runes
+| rune | what is done | state |
 |---|---|---|
-| Tiwaz | [heslo](../../../runy/tiwaz.md): portrét a devět stránek z významu runy; portrét a „cena“ jsou základ životní runy (H157) | ✅ znění schválil owner jako definice (H152, H154); převod do EN stavby až po schválení Isy |
-| Isa | [heslo](../../../runy/isa.md): anglicky v nové stavbě; nový portrét bez ledu jako hlavního obrazu; starší věty jako definice. Příběh owner odmítl (H161), „chvíle“ s výpadkem proudu vyřazena pro 4J14. Příběhy stuha a první řeky owner odmítl (H163). Celé čtení o šesti částech podle značek (H166) | definice ✅ (H154); portrét přijatý jako začátek (H162); stavba 🔶. Stránku „led, který unese“ owner odmítl (H156) |
+| Tiwaz | [entry](../../../runy/tiwaz.md): a portrait and nine sides from the rune's meaning; the portrait and the "cost" are the base of the life rune (H157) | ✅ the owner approved the wording as definitions (H152, H154); conversion to the EN structure only after Isa is approved |
+| Isa | [entry](../../../runy/isa.md): in English in the new structure; a new portrait without ice as the main image; older sentences as definitions. The owner rejected the story (H161), the "moment" with a power cut removed for 4J14. The owner rejected the stories of the ribbon and of the first rivers (H163). The whole six-part reading by the marks (H166) | definitions ✅ (H154); portrait accepted as a beginning (H162); structure 🔶. The owner rejected the side "ice that holds" (H156) |
 
-## Hluchá místa a otevřené
-| # | otevřené | odkud |
+## Gaps and open
+| # | open | from |
 |---|---|---|
-| 65 | **cesta:** směr je portrét a stránky z významu runy. Otevřené zůstává pořadí stránek, tempo (krok za návrat?) a kolik stránek životní runa unese. Dřívější návrhy padly: tři varianty labu, „Sestup do runy“ (H138, H139) a šest týdnů od Gemini | heslo Tiwazu oddíl 4; pracovní list oddíly 2–5 |
-| 66 | **co s dnešním vygenerovaným čtením** životní runy: nová podoba ho nahradí, nebo z něj vyjde | `v2/runar-character.js` (`RP_LIFE`) |
-| 67 | **ví o ní kruh?** Ve v2 do čtení nezasahuje a Ask ji zná jen na dotaz (D 2026-09-25 (7)); jestli ji zná Lucerna, nikdo nerozhodl | stará kostra 4.5 a 4.8 (git `2c1438e~1`), [v4-v2-mapa.md](../v4-v2-mapa.md) ř. 17 |
-| 68 | **těžká životní runa:** těžké runy mají v kalendáři 6 z 24 půlměsíců. Text nesmí působit jako nálepka ani útěcha (4J5); Tiwaz je těžká runa a je vzor, jak to zní | jádro 4J5 |
-| 69 | **rozbor jména** (samostatná volba zdarma, D 2026-09-11 (7)) — patří ve V4 k životní runě, nebo zůstane, jak je | RUNAR_DESIGN „Life Rune výklad“ |
-| 79 | **kde bydlí hesla:** `docs/runy/` zvolil lab; owner neschvaloval | — |
-| 82 | **má být v životní runě otázka?** Owner: *„těžko říct“*. Lab navrhuje nepovinně: poslední věta smí zůstat otevřená i bez otazníku | pracovní list oddíl 18.1 |
-| 83 | **definice životní runy** místo zamítnuté „krajiny“: runa, v jejímž čase se člověk narodil; text je o ní, ne o něm | pracovní list oddíl 18.3 |
+| 65 | **path:** the direction is a portrait and sides from the rune's meaning. Still open: the order of the sides, the pace (one step per return?) and how many sides a life rune can carry. Earlier proposals fell: three lab variants, "Descent into the rune" (H138, H139) and six weeks from Gemini | Tiwaz entry section 4; work sheet sections 2–5 |
+| 66 | **what to do with today's generated reading** of the life rune: the new form replaces it, or grows out of it | `v2/runar-character.js` (`RP_LIFE`) |
+| 67 | **does the circle know it?** In v2 it does not enter the reading and Ask knows it only when asked (D 2026-09-25 (7)); whether the Lantern knows it, nobody has decided | old skeleton 4.5 and 4.8 (git `2c1438e~1`), [v4-v2-mapa.md](../v4-v2-mapa.md) line 17 |
+| 68 | **heavy life rune:** heavy runes hold 6 of the 24 half-months in the calendar. The text must not feel like a label or like comfort (4J5); Tiwaz is a heavy rune and is the model of how it sounds | core 4J5 |
+| 69 | **name analysis** (a separate free option, D 2026-09-11 (7)) — does it belong to the life rune in V4, or stay as it is | `RUNAR_DESIGN.md` `Life Rune výklad` |
+| 79 | **where the entries live:** `docs/runy/` was chosen by the lab; the owner did not approve it | — |
+| 82 | **should the life rune have a question?** Owner: hard to say. The lab proposes it as optional: the last sentence may stay open even without a question mark | work sheet section 18.1 |
+| 83 | **definition of the life rune** instead of the rejected "landscape": the rune in whose time the person was born; the text is about it, not about them | work sheet section 18.3 |
 
-### Nápady, které čekají
-| č. | nápad | odkud | jak ho vyzkoušet |
+### Waiting ideas
+| no. | idea | from | how to test it |
 |---|---|---|---|
-| N8 | **otevřený vějíř:** klepnutí na slovo ukáže 2–3 místa v životě s týmž významem; sedí i k heslům run a výkladům (H164, H166) | pracovní list oddíl 20 | jedno slovo v části 1 Tiwazu, tři žebra, ukázka v prohlížeči |
+| N8 | **open fan:** a tap on a word shows 2–3 places in life with the same meaning; it fits the rune entries and spreads too (H164, H166) | work sheet section 20 | one word in part 1 of Tiwaz, three ribs, a sample in the browser |
 
-## V appce dnes
-- Výpočet z data narození (`calcLifeRune`, `v2/runar-runes.js`): runový půlměsíc s pevnými daty (D 2026-09-27 (5)). Návštěvník vidí jen výpočet.
-- Text se vygeneruje jednou a zůstane navždy stejný (`buildLifeRunePrompt`, `v2/runar-character.js`): datum a islandský měsíc, pak runa
-  (tvar, mytologie, dar, stín). Bez hlasu, zdarma, vstup do stromu (`RUNAR_PRICING.md`, `RUNAR_DESIGN.md` „Life Rune výklad“).
-- Do čtení nezasahuje; Ask ji zná jen na dotaz (`_askLifeContext`, D 2026-09-25 (7)).
+## In the app today
+- Calculation from the date of birth (`calcLifeRune`, `v2/runar-runes.js`): a runic half-month with fixed dates (D 2026-09-27 (5)). A visitor sees only the calculation.
+- The text is generated once and stays the same forever (`buildLifeRunePrompt`, `v2/runar-character.js`): the date and the Icelandic month, then the rune
+  (shape, mythology, gift, shadow). No voice, free, the way into the tree (`RUNAR_PRICING.md`, `RUNAR_DESIGN.md` `Life Rune výklad`).
+- It does not enter the reading; Ask knows it only when asked (`_askLifeContext`, D 2026-09-25 (7)).
 
-## Podklady
-[heslo Tiwazu](../../../runy/tiwaz.md) · [postup](../../../postup-zivotni-runa.md) · [pracovní list](../../2026-12-14-encyklopedie-run/zivotni-runa.md) (historie práce a zamítnuté pokusy) ·
-[rozhovory s Gemini](../konzultace/zdroj-gemini-encyklopedie-2026-12-14.md) · [Ask a životní runa ve v2](../../2026-10-06-ask-zivotni-runa/README.md)
+## Sources
+[Tiwaz entry](../../../runy/tiwaz.md) · [procedure](../../../postup-zivotni-runa.md) · [work sheet](../../2026-12-14-encyklopedie-run/zivotni-runa.md) (history of the work and rejected attempts) ·
+[conversations with Gemini](../konzultace/zdroj-gemini-encyklopedie-2026-12-14.md) · [Ask and the life rune in v2](../../2026-10-06-ask-zivotni-runa/README.md)

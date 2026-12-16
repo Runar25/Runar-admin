@@ -72,7 +72,11 @@ const mrtveSoubory = (vGitu) => Object.keys(VYJIMKY_SOUBORY).filter((p) => vGitu
 // NETVRDÍ: že česky psaný obsah nevznikne v labu (docs/eval je pracovní řeč, §31 — stroj nepozná, co z labu je obsah); že IS text je
 // islandsky dobře (na to §2); že EN a IS říkají totéž; češtinu bez háčků a bez slova ze seznamu (jako u UI).
 // 2026-12-16: + kostra/ — karty, rozcestník a pravidla pro texty jsou EN + IS (D 2026-12-15 (5); owner „en a IS budou všechny texty, ze kterých se čerpá!“)
-const OBSAH = ['docs/runy/', 'kostra/'];
+// 2026-12-16: + karty a rozcestník kostry V4, mytologie a postupy psaní textů (owner H169: „všechno, z čeho se čerpá“, hned, ne až
+// při příštím přepisu; karty V4 do té doby zůstávaly česky). Prefix s tečkou bere <x>.md i <x>.is.md, ne kostra-v4-historie.md  // doc-links:ok 2026-12-16 záměrně: popis vzoru jmen, ne soubor
+// (rejstřík ownerových slov je doklad a zůstává česky).
+const OBSAH = ['docs/runy/', 'kostra/', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/', 'docs/eval/2026-11-26-v4-sfery/kostra-v4.',
+  'RUNAR_MYTOLOGIE.', 'RUNAR_SPREADY.', 'docs/postup-obraz.', 'docs/postup-zivotni-runa.'];
 // Výjimky — klíč je EN soubor dvojice, s datem a důvodem (§28); výjimka, jejíž dvojice už vadu nemá, shodí kontrolu, ať se smaže.
 const VYJIMKY_OBSAH = {
   'docs/runy/tiwaz.md': '2026-12-15 (CODE-tune, podle session encyklopedie): heslo je z části česky a ve staré stavbě (8 nadpisů), '

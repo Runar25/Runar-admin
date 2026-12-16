@@ -1,41 +1,41 @@
-# Karta V4: myšlenka ✦
+# Card V4: thought ✦
 
-**Stav:** STABILNÍ — směr platí; principy sfér zapsané nejsou a test není.
-**Co to je:** jedna věta pod čtením, kterou si člověk odnese (H66). Hlubší význam čtení bez obrazu.
-**Před ní:** single čtení ([single.md](single.md)) · **po ní:** v appce dnes Ask a deník; ve V4 u Rune Seeker zatím nic dalšího (otevřené 62) · **protějšek:** runa dne ([runa-dne.md](runa-dne.md)).
+**State:** STABLE — the direction holds; the principles of the spheres are not written and there is no test.
+**What it is:** one sentence under the reading that the person takes away (H66). The deeper meaning of the reading without the image.
+**Before it:** single reading ([single.md](single.md)) · **after it:** in the app today Ask and the journal; in V4 nothing more for Rune Seeker yet (open 62) · **counterpart:** rune of the day ([runa-dne.md](runa-dne.md)).
 
-## V appce dnes (z kódu — píše stroj, ručně needitovat)
+## In the app today (from the code — written by a machine, do not edit by hand)
 <!-- kod:myslenka -->
-| tarif | ✦ pod čtením (`TIERS.*.reading_thought`) | Asků po čtení (`asks_per_reading`) |
+| tier | ✦ under the reading (`TIERS.*.reading_thought`) | Asks after a reading (`asks_per_reading`) |
 |---|---|---|
-| Visitor (`free_trial`) | ne | 0 |
-| Rune Seeker (`rune_seeker`) | ano | 0 |
-| Rune Walker (`standard`) | ano | 1 |
-| Rune Wanderer (`premium`) | ano | 2 |
+| Visitor (`free_trial`) | no | 0 |
+| Rune Seeker (`rune_seeker`) | yes | 0 |
+| Rune Walker (`standard`) | yes | 1 |
+| Rune Wanderer (`premium`) | yes | 2 |
 
-Zdrojová runa ✦ ve výkladech (`_THOUGHT_SOURCE`, pořadí runy ve výkladu od 0): SINGLE 0 · KRIZ 0 · NORNS 2 · HORSESHOE 6 · YGGDRASIL 3. Zadání ✦ výkladu: `THOUGHT_LINE_VYKLAD` · Kříž anglicky: `THOUGHT_LINE_KRIZ_EN`.
+Source rune of ✦ in spreads (`_THOUGHT_SOURCE`, position of the rune in the spread from 0): SINGLE 0 · KRIZ 0 · NORNS 2 · HORSESHOE 6 · YGGDRASIL 3. Prompt for ✦ in spreads: `THOUGHT_LINE_VYKLAD` · Cross in English: `THOUGHT_LINE_KRIZ_EN`.
 <!-- /kod -->
-Slovy (ověřeno v kódu 2026-12-13): u single bere model zdroj ✦ z myšlenky sféry, jinak z odstavce runy v Kolekci, z obrazu nikdy (`_thoughtLine`);
-u výkladů je ✦ pointa celku bez obrazu a bez jména runy. Uživatel ji vidí jako zlatý řádek pod čtením i v deníku; do hlasu nejde (smoke ㉱).
-Co ✦ ve výkladech dnes je, definuje `RUNAR_SPREADY.md` (blok `myslenka-ve-vykladech`).
+In words (checked in the code 2026-12-13): for a single reading the model takes the source of ✦ from the thought of the sphere, otherwise from the rune's paragraph in the Collection, never from the image (`_thoughtLine`);
+for spreads ✦ is the point of the whole, without the image and without the rune's name. The user sees it as a gold line under the reading and in the journal; it does not go into the voice (smoke ㉱).
+What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-ve-vykladech`).
 
-## Platí ve V4
-| co | pravidlo a proč | stav |
+## Valid in V4
+| what | rule and why | state |
 |---|---|---|
-| kdo ji má | **Rune Seeker; od Standardu ji nahrazuje Zrcadlo**, aby pod sebou nestály dvě obecné věty (H126) | ✅ |
-| zdroj | každá sféra dostane zapsaný **princip** — jak se na věc dívat o krok dál, než ukazuje děj obrazu (u zrnka v botě: dívat se o krok dopředu, ne jen na bolest pod patou). Z principu se dopředu píše runa dne a model z něj skládá ✦. Zdroj je princip sféry, ne Kolekce (H66) | ✅ směr |
-| obsah | nesmí shrnout obraz ani zopakovat větu 4 — je to **hlubší význam bez obrazu**, žádné věci ze scény; přidá směr, který v obraze není (H78, H104) | ✅ |
-| tvar | otázka nebo postřeh do 12 slov, bez příkazu (4J3); bez přilepeného dovětku na čtenáře („…including you“), závěr si udělá sám (H93) | ✅ |
-| nálada | ✦ se podle nálady nemění (H119) | ✅ |
-| výklady | V4 pro výklady až po single; platí tam totéž rozdělení podle tarifu (H126, karta [vyklady.md](vyklady.md)) | ✅ odloženo |
+| who has it | **Rune Seeker; from Standard up the Mirror replaces it**, so that two general sentences do not stand one under the other (H126) | ✅ |
+| source | each sphere gets a written **principle** — how to look at the matter one step further than the action of the image shows (with the grain in the shoe: look one step ahead, not only at the pain under the heel). The rune of the day is written in advance from the principle and the model composes ✦ from it. The source is the principle of the sphere, not the Collection (H66) | ✅ direction |
+| content | must not sum up the image or repeat sentence 4 — it is **the deeper meaning without the image**, no things from the scene; it adds a direction that is not in the image (H78, H104) | ✅ |
+| shape | a question or observation of up to 12 words, without a command (4J3); without a tag stuck on for the reader ("…including you"), the reader draws the conclusion alone (H93); the thought stays one short sentence (H167) | ✅ |
+| mood | ✦ does not change with the mood (H119) | ✅ |
+| spreads | V4 for spreads only after single; the same split by tier holds there (H126, card [vyklady.md](vyklady.md)) | ✅ postponed |
 
-## Hluchá místa a otevřené
-| # | otevřené | odkud |
+## Gaps and open
+| # | open | from |
 |---|---|---|
-| — | **principy sfér nejsou zapsané** a test ✦ z principu není | tato karta |
-| — | vada VD33 otevřená: ✦ nevychází z runy ani čtení (7 hlášení) | `docs/kostra/kostra.json`, `node scripts/verify_kostra.js --vady` |
-| 62 | **co Rune Seeker dostane po ✦ ve V4** — Lucerna 1 je až od Standardu | Runar-read 2026-12-13 |
-| 58 | co se uloží do deníku (✦ ano, Zrcadlo a Lucerna nikde) | karta [navrat.md](navrat.md) |
+| — | **the principles of the spheres are not written** and there is no test of ✦ from a principle | this card |
+| — | defect VD33 open: ✦ does not come from the rune or the reading (7 reports) | `docs/kostra/kostra.json`, `node scripts/verify_kostra.js --vady` |
+| 62 | **what Rune Seeker gets after ✦ in V4** — Lantern 1 starts only from Standard | Runar-read 2026-12-13 |
+| 58 | what is saved to the journal (✦ yes, the Mirror and the Lantern nowhere) | card [navrat.md](navrat.md) |
 
-## Podklady
-[../kruh-rozbor.md](../kruh-rozbor.md) oddíly 10 a 15 (zdroj ✦, „o krok dál“) · [lab výkladů](../../2026-12-06-vyklady-myslenka/README.md) (✦ ve výkladech v2)
+## Sources
+[`../kruh-rozbor.md`](../kruh-rozbor.md) sections 10 and 15 (source of ✦, one step further) · [spreads lab](../../2026-12-06-vyklady-myslenka/README.md) (✦ in v2 spreads)

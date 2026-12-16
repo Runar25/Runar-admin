@@ -1,29 +1,29 @@
-# Karta V4: měření a testy
+# V4 card: measuring and tests
 
-**Stav:** STABILNÍ — testy T0–T4b hotové; další podle [../plan-testu.md](../plan-testu.md).
-**Co to je:** jak se V4 ověřuje: testy, měřítka čtení a obrazu, slepé čtení. Návrhy a první testy dělá lab bez volání API (H35, H41).
-**Postup pro agenty, kteří posuzují text:** `docs/postup-agenti.md`; slepý čtenář vět: `docs/slepy-ctenar.md`.
+**State:** STABLE — tests T0–T4b done; the next ones by [`../plan-testu.md`](../plan-testu.md).
+**What it is:** how V4 is checked: tests, measures of the reading and of the image, blind reading. The lab makes proposals and first tests without calling the API (H35, H41).
+**Procedure for agents who judge a text:** `docs/postup-agenti.md`; blind reader of sentences: `docs/slepy-ctenar.md`.
 
-## Testy
-| test | otázka | výsledek |
+## Tests
+| test | question | result |
 |---|---|---|
-| [T0](../t0/README.md) | zadání V4, třídění obrazů v2, kalibrace soudce | hotovo 2026-11-28 |
-| [T1](../t1/README.md) | drží zadání hotový obraz, zůstane 3. osoba? | 2026-11-28 |
-| [T2](../t2/README.md) | víc pokračování jednoho obrazu (věta 3) | 2026-12-01 |
-| [T3](../t3/README.md) | jak má znít věta 2 (tehdy definice; dnes runa v ději — H57, H58) | 2026-12-01 |
-| [T4](../t4/README.md), [T4b](../t4b/README.md) | emoce jako tón → tón 0 účinku; konce s formulí | 2026-12-01/02 |
-| T5 | islandsky | čeká na opravu konců (H48) |
+| [T0](../t0/README.md) | V4 prompt, sorting of the v2 images, calibration of the judge | done 2026-11-28 |
+| [T1](../t1/README.md) | does the prompt hold a finished image, does it stay in third person? | 2026-11-28 |
+| [T2](../t2/README.md) | several continuations of one image (sentence 3) | 2026-12-01 |
+| [T3](../t3/README.md) | how sentence 2 should sound (then a definition; today the rune in the event — H57, H58) | 2026-12-01 |
+| [T4](../t4/README.md), [T4b](../t4b/README.md) | emotion as tone → tone has 0 effect; endings with a formula | 2026-12-01/02 |
+| T5 | in Icelandic | waits for the endings to be fixed (H48) |
 
-## Měřítka
-Měřítka čtení 4M1–4M7: [../kostra-v4-historie.md](../kostra-v4-historie.md) oddíl 7 (4M1: soudce runu zná, záměna není vada). Měřítka obrazu:
-[../system-obrazu.md](../system-obrazu.md) oddíl 3 bod 5 — hádání runy z 25 jednořádků už není brána, protože táhlo obrazy k symbolu runy.
+## Measures
+Reading measures 4M1–4M7: [`../kostra-v4-historie.md`](../kostra-v4-historie.md) section 7 (4M1: the judge knows the rune, confusion is not a defect). Image measures:
+[`../system-obrazu.md`](../system-obrazu.md) section 3 point 5 — guessing the rune from 25 one-liners is no longer a gate, because it pulled the images towards the rune's symbol.
 
-## Hluchá místa a otevřené
-| # | otevřené | odkud |
+## Gaps and open
+| # | open | from |
 |---|---|---|
-| 28 | slepé řazení T4 ownerem (list k dispozici) | [../t4/slepe-razeni.md](../t4/slepe-razeni.md) |
-| 41 | **měřítka 4M1–4M6 dnes nespouští žádný stroj** — jen tabulka v historii (4M7 má bránu v `verify_obrazy_navrh.js`). Buď brána, nebo pryč: 4M5 a 4M6 jako brána při commitu knihovny, soudci 4M1–4M4 při změně varianty | CODE-tune 2026-12-05, D 2026-12-05 (9) |
-| 60 | zkoušky pro Zrcadlo a Lucernu nejsou | karta [zrcadlo.md](zrcadlo.md) |
+| 28 | blind ranking of T4 by the owner (sheet available) | [`../t4/slepe-razeni.md`](../t4/slepe-razeni.md) |
+| 41 | **no machine runs the measures 4M1–4M6 today** — only a table in the history (4M7 has a gate in `verify_obrazy_navrh.js`). Either a gate or gone: 4M5 and 4M6 as a gate at a library commit, judges for 4M1–4M4 when a variant changes | CODE-tune 2026-12-05, D 2026-12-05 (9) |
+| 60 | there are no trials for the Mirror and the Lantern | card [zrcadlo.md](zrcadlo.md) |
 
-## Podklady
-[../plan-testu.md](../plan-testu.md) (pořadí testů a co který rozhodne) · [../test-zameny/README.md](../test-zameny/README.md)
+## Sources
+[`../plan-testu.md`](../plan-testu.md) (the order of tests and what each one decides) · [`../test-zameny/README.md`](../test-zameny/README.md)

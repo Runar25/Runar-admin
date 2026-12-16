@@ -1,22 +1,22 @@
-# Karta V4: návrat (deník a týden)
+# Card V4: return (journal and week)
 
-**Stav:** ODLOŽENO — přehled týdne a souhrn jsou v BACKLOGu a teď se neřeší (H106).
-**Co to je:** co člověka přivede zpátky k další runě dne: poznámka k runě dne, deník, přehled týdne.
-**Před ním:** Lucerna nebo ✦ ([lucerna.md](lucerna.md), [myslenka.md](myslenka.md)) · **po něm:** další runa dne ([runa-dne.md](runa-dne.md)).
+**State:** POSTPONED — the week overview and the summary are in the BACKLOG and are not being dealt with now (H106).
+**What it is:** what brings the person back to the next rune of the day: a note on the rune of the day, the journal, the week overview.
+**Before it:** Lantern or ✦ ([lucerna.md](lucerna.md), [myslenka.md](myslenka.md)) · **after it:** the next rune of the day ([runa-dne.md](runa-dne.md)).
 
-## Platí ve V4
-| co | pravidlo a proč | stav |
+## Valid in V4
+| what | rule and why | state |
 |---|---|---|
-| poznámka | k runě dne si člověk píše poznámku (H106) | ✅ |
-| týden | přehled týdne a souhrn jsou v BACKLOGu („Deník runy dne“, „Souhrn týdne“) a teď se neřeší (H106) | ✅ odloženo |
+| note | the person writes a note on the rune of the day (H106) | ✅ |
+| week | the week overview and the summary are in the BACKLOG (`Deník runy dne`, `Souhrn týdne`) and are not being dealt with now (H106) | ✅ postponed |
 
-## Hluchá místa a otevřené
-| # | otevřené | odkud |
+## Gaps and open
+| # | open | from |
 |---|---|---|
-| 58 | **co se uloží do deníku:** dnes čtení a ✦; Zrcadlo a Lucerna nikde popsané nejsou | tato karta |
+| 58 | **what is saved to the journal:** today the reading and ✦; the Mirror and the Lantern are not described anywhere | this card |
 
-## V appce dnes
-Deník runy dne v appce je; ukládá čtení a ✦.
+## In the app today
+The app has a rune-of-the-day journal; it saves the reading and ✦.
 
-## Podklady
-[souhrn týdne](../../2026-11-19-souhrn-tydne/README.md) (📦 první ukázky)
+## Sources
+[week summary](../../2026-11-19-souhrn-tydne/README.md) (📦 first samples)

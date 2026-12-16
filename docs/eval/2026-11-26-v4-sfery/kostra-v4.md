@@ -1,168 +1,169 @@
-# Kostra Rúnar V4 — rozcestník (přestavěno 2026-12-13 na rozcestník a karty pojmů)
+# Rúnar V4 skeleton — the map (rebuilt 2026-12-13 into a map and concept cards)
 
-**Vlastní jen:** co v systému V4 platí **teď** a kde. Tenhle soubor nese cíl, kruh a jádro (platí pro všechno); každý pojem má svou **kartu**
-ve složce [kostra-v4/](kostra-v4/). Ownerova slova doslova bydlí jen v [kostra-v4-historie.md](kostra-v4-historie.md). Proč takhle:
-[kostra-stavba-navrh.md](kostra-stavba-navrh.md) (do 2026-12-13 byla kostra jeden soubor o 37 tisících znaků a výklady dva dny žily jen v labu).
+**Owns only:** what is valid in the V4 system **now**, and where. This file carries the goal, the circle and the core (valid for everything); each concept has its own **card**
+in the folder [kostra-v4/](kostra-v4/). The owner's words verbatim live only in [`kostra-v4-historie.md`](kostra-v4-historie.md). Why it is built like this:
+[`kostra-stavba-navrh.md`](kostra-stavba-navrh.md) (until 2026-12-13 the skeleton was one file of 37 thousand characters, and the spreads lived only in the lab for two days).
+The map and the cards are written in English, each with an Icelandic twin file, like everything texts are drawn from (H169); Czech stays only in the register of the owner's words ([`kostra-v4-historie.md`](kostra-v4-historie.md)).
 
-**Jak číst:** (1) tenhle rozcestník; (2) karta pojmu, na kterém pracuješ — je úplná: co to je, co je v appce dnes, co platí ve V4, hluchá
-místa; (3) laby a podklady jsou **pracovní a neplatné**, dokud jejich výsledek není v kartě; (4) historie a rejstřík zdrojů jsou jen původ.
+**How to read:** (1) this map; (2) the card of the concept you work on — it is complete: what it is, what is in the app today, what is valid in V4, the gaps;
+(3) labs and source material are **working and not valid** until their result is in the card; (4) the register and the index of sources are only origin.
 
-**Kam co zapsat:**
-| mám | zapíšu do |
+**Where to write what:**
+| I have | I write it to |
 |---|---|
-| pracuju na pojmu, který má kartu | kartě nastavím **Stav: V POHYBU → odkaz na lab**; po skončení zpět na STABILNÍ nebo ODLOŽENO |
-| nový nápad nebo pojem bez karty | jeden řádek do oddílu **Na stole** níž (co a v kterém labu); kartu založ, až pojem přežije |
-| ownerova slova o V4 | doslova do historie (`citace_ownera.py --ukaz`, pak `--zapis`), vlastními slovy do karty; **karta smí být STABILNÍ, jen když její platné řádky stojí na ownerově rozhodnutí nebo směru v historii** |
-| otázka na ownera | karta, oddíl „Hluchá místa a otevřené“, další volné číslo (poslední použité: **86**; 75–77 má lab výkladů); co nepatří k žádné kartě, do „Otevřené napříč“ |
-| rozbor, varianty, ukázky, měření | lab nebo podklad (řádek v Mapě níž); ownera cituj s číslem H, je-li v historii |
-| rozhovor s Gemini a GPT | `konzultace/` a řádek v [konzultace/README.md](konzultace/README.md) |
-| **nápad, který stojí za vyzkoušení** (H166) | do karty, kam by patřil, oddíl „Nápady, které čekají“: další číslo **N** (poslední použité: **8**), odkud je a jak ho vyzkoušet. Hodí-li se na víc míst, bydlí na jednom a ostatní jsou v řádku. Po zkoušce řádek zmizí: platí → pravidlo karty, neplatí → lab s důvodem |
-| dobrá věc, která nemá žádné téma | `docs/zasobnik.md` (jeden řádek; kdo ji použije, napíše kam) |
-| rozhodnutí, které mění produkci | `RUNAR_DECISIONS.md` a odkaz z karty |
+| I am working on a concept that has a card | set the card to **State: MOVING → link to the lab**; when done, back to STABLE or POSTPONED |
+| a new idea or a concept without a card | one row in the **On the table** section below (what and in which lab); found the card once the concept survives |
+| the owner's words about V4 | verbatim into the register (`citace_ownera.py --ukaz`, then `--zapis`), in our own words into the card; **a card may be STABLE only when its valid rows stand on an owner's decision or direction in the register** |
+| a question for the owner | the card, section „Gaps and open“, next free number (last used: **86**; 75–77 belong to the spreads lab); what belongs to no card goes to „Open across cards“ |
+| analysis, variants, samples, measurements | a lab or source material (a row in the Map section below); quote the owner with the H number if it is in the register |
+| conversations with Gemini and GPT | `konzultace/` and a row in [`konzultace/README.md`](konzultace/README.md) |
+| **an idea worth trying** (H166) | into the card where it would belong, section „Waiting ideas“: next number **N** (last used: **8**), where it comes from and how to try it. If it fits several places, it lives in one and the others are named in its row. After the trial the row disappears: valid → a rule of the card, not valid → the lab with the reason |
+| a good thing that has no topic | `docs/zasobnik.md` (one row; whoever uses it writes where) |
+| a decision that changes production | `RUNAR_DECISIONS.md` and a link from the card |
 
-**Jak psát řádek karty:** co platí a proč, vlastními slovy; ✅ rozhodl owner · 🔶 návrh labu · ❓ otevřené. Zdroj **na konci** v závorce: **H<n>** = bod
-historie (typ a ověření v [kostra-v4-zdroje.json](kostra-v4-zdroje.json)) · **D** = `RUNAR_DECISIONS.md`. Napřed porozumět, pak zapsat (H58, H60);
-do karty jde jen rozhodnutí a směr, otázka a přemýšlení nahlas zůstávají v historii. Ownerovy rozhovory s Gemini se čtou celé a platí, **kam
-myšlenka došla** (H115, H117). Co není jasné, se napřed zeptat (H110).
+**How to write a card row:** what is valid and why, in our own words; ✅ decided by the owner · 🔶 lab proposal · ❓ open. Source **at the end** in brackets: **H<n>** = point
+of the register (type and verification in [`kostra-v4-zdroje.json`](kostra-v4-zdroje.json)) · **D** = `RUNAR_DECISIONS.md`. Understand first, then write (H58, H60);
+only decisions and directions go into a card, questions and thinking aloud stay in the register. The owner's conversations with Gemini are read whole, and what is valid is **where
+the thought arrived** (H115, H117). What is unclear, ask first (H110).
 
-**Co hlídá stroj** (`node scripts/verify_kostra_v4.js`, při každém commitu): každý platný bod historie je v rozcestníku nebo kartě; platný řádek
-nestojí na otázce, pochybnosti ani přebitém bodu; každá karta má stav a V POHYBU míří na existující soubor; blok „V appce dnes“ sedí s kódem
-(jinak zastaví commit kódu — obnoví `node scripts/verify_kostra_v4.js --kod`); každý dokument labu je v Mapě. **POZOR** (nezastaví): lab V4,
-do kterého se za 14 dní commitovalo, a přitom není ani na kartě, ani na stole · karta V POHYBU, jejíž lab 14 dní stojí.
+**What the machine guards** (`node scripts/verify_kostra_v4.js`, on every commit): every valid point of the register is in the map or a card; a valid row
+does not stand on a question, a doubt or an overridden point; every card has a state, and MOVING points at an existing file; the block „In the app today“ matches the code
+(otherwise it stops a code commit — restore with `node scripts/verify_kostra_v4.js --kod`); every lab document is in the Map section. **WARNING** (does not stop): a V4 lab
+with commits in the last 14 days that is neither on a card nor on the table · a MOVING card whose lab has stood still for 14 days.
 
-## Cíl a kruh
-- V4 je **nový způsob výkladu**, ne další verze promptu v2. Rúnar zůstává; jestli se promění, se uvidí (H1, H11). Z v2 se bere jen to, co obstojí.
-- **Kruh** (H66–H68, H101, H102, H106; kontrola návaznosti [kruh-rozbor.md](kruh-rozbor.md) oddíl 18): **runa dne** zaujme → proklik → **single čtení téže sféry** ukáže situaci, ze které ranní věta vzešla → podle tarifu (H126) **myšlenka ✦**, nebo
-  **Zrcadlo**, které děj přeloží na obecnou lidskou situaci → **Lucerna 1** posvítí do části života, kterou si vybere, **Lucerna 2** nabídne odstup (H122, H123) → **deník a týden** ho přivedou zpátky k další runě dne. Všechno spojuje **sféra**.
-- **Kdo co dostane** (H126): Rune Seeker čtení a ✦ · Standard čtení, Zrcadlo a Lucerna 1 · Premium navíc Lucerna 2.
-- **Každá část přidá něco nového a jde hlouběji**, žádná neopakuje předchozí (H101), ani jinými slovy. Těžké věci si lidé nesou uvnitř a nejsou na nich vidět: najít a sundat si je musí každý sám, my jen posvítíme a ukážeme směr, bez úzkosti (H128). Cílem je, aby se člověk vracel, protože si z appky něco odnese (H11).
-- **Co chceme předat** (H91): runy v dnešním kabátě, které člověka nenásilně vedou k tomu, aby se na běžnou životní zkušenost podíval i jinak. Když se sám zeptá, jak to má vidět, je to chvíle **ukázat mu směry**. První téma je otevřený cyklus, tedy
-  věc odložená na později; další přibudou. Jestli to funguje, teprve zjišťujeme (H99). Obraz je jen forma, jak čtení udělat zajímavějším a dostat do něj islandskou přírodu (H108).
-- **Zkouší se na Kenazu** (H80). Návrhy a první testy dělá lab bez volání API (H35, H41); Kenaz zkouší owner přímo v appce (H113); celé V4 půjde ven až po jeho schválení (H33).
+## Goal and circle
+- V4 is **a new way of reading**, not another version of the v2 prompt. Rúnar stays; whether he changes, we will see (H1, H11). From v2 we take only what holds up.
+- **Circle** (H66–H68, H101, H102, H106; continuity check [`kruh-rozbor.md`](kruh-rozbor.md) section 18): the **rune of the day** catches attention → click → a **single reading of the same sphere** shows the situation the morning line came from → depending on the tier (H126) the **thought ✦**, or
+  the **Mirror**, which translates the story into a general human situation → **Lantern 1** shines into the part of life the person chooses, **Lantern 2** offers distance (H122, H123) → **journal and week** bring the person back to the next rune of the day. Everything is joined by the **sphere**.
+- **Who gets what** (H126): Rune Seeker the reading and ✦ · Standard the reading, the Mirror and Lantern 1 · Premium also Lantern 2.
+- **Each part adds something new and goes deeper**, none repeats the previous one (H101), not even in other words. People carry heavy things inside and they cannot be seen on them: each must find them and take them off alone; we only shine a light and show a direction, without anxiety (H128). The goal is that people come back because they take something away from the app (H11).
+- **What we want to pass on** (H91): runes in today's clothes, which gently lead a person to look at ordinary life experience differently too. When the person asks how they should see it, that is the moment **to show them directions**. The first theme is an open cycle, that is
+  a thing put off for later; more will follow. Whether it works, we are only finding out (H99). The image is only a form for making the reading more interesting and bringing Icelandic nature into it (H108).
+- **Tested on Kenaz** (H80). Proposals and first tests are done by the lab without API calls (H35, H41); the owner tries Kenaz directly in the app (H113); all of V4 goes out only after his approval (H33).
 
-## Karty
-| karta | o čem | stav |
+## Cards
+| card | about | state |
 |---|---|---|
-| [runa dne](kostra-v4/runa-dne.md) | ranní text u runy, který zve do čtení | ODLOŽENO |
-| [single čtení](kostra-v4/single.md) | tok, volba sféry, čtyři věty v obraze, osoba | V POHYBU |
-| [myšlenka ✦](kostra-v4/myslenka.md) | věta pod čtením (Rune Seeker); v appce dnes z kódu | STABILNÍ |
-| [Zrcadlo](kostra-v4/zrcadlo.md) | obecná lidská situace ke sféře (od Standardu) | STABILNÍ |
-| [Lucerna](kostra-v4/lucerna.md) | dnešní Ask: Lucerna 1 jeviště, Lucerna 2 odstup | V POHYBU |
-| [návrat](kostra-v4/navrat.md) | deník, poznámka k runě dne, týden | ODLOŽENO |
-| [výklady](kostra-v4/vyklady.md) | spready ve V4 | V POHYBU |
-| [síly, sféry a obrazy](kostra-v4/sfery-a-obrazy.md) | obsah runy, sféry, obraz, runy v práci | STABILNÍ |
-| [emoce](kostra-v4/emoce.md) | nálada před čtením | ODLOŽENO |
-| [měření a testy](kostra-v4/mereni.md) | testy, měřítka, slepé čtení | STABILNÍ |
-| [životní runa](kostra-v4/zivotni-runa.md) | runa půlměsíce narození, cesta, která o ní člověku postupně řekne co nejvíc | V POHYBU |
-Stav v tabulce je opis z karty; platí ten v kartě (stroj hlídá, že se shodují).
+| [rune of the day](kostra-v4/runa-dne.md) | the morning text by the rune that invites into a reading | POSTPONED |
+| [single reading](kostra-v4/single.md) | flow, choice of sphere, four sentences in the image, person | MOVING |
+| [thought ✦](kostra-v4/myslenka.md) | a sentence below the reading (Rune Seeker); in the app today from code | STABLE |
+| [Mirror](kostra-v4/zrcadlo.md) | a general human situation for the sphere (from Standard) | STABLE |
+| [Lantern](kostra-v4/lucerna.md) | today's Ask: Lantern 1 the stage, Lantern 2 distance | MOVING |
+| [return](kostra-v4/navrat.md) | journal, note on the rune of the day, week | POSTPONED |
+| [spreads](kostra-v4/vyklady.md) | spreads in V4 | MOVING |
+| [forces, spheres and images](kostra-v4/sfery-a-obrazy.md) | content of a rune, spheres, image, runes at work | STABLE |
+| [emotions](kostra-v4/emoce.md) | mood before the reading | POSTPONED |
+| [measuring and tests](kostra-v4/mereni.md) | tests, yardsticks, blind reading | STABLE |
+| [life rune](kostra-v4/zivotni-runa.md) | the rune of the half-month of birth, a path that gradually tells the person as much as possible about it | MOVING |
+The state in the table copies the card; the one in the card is valid (the machine checks that they match).
 
-## Celý Rúnar
-Každá část appky a kde o ní V4 rozhoduje. Kostra do 2026-12-14 vznikala z pojmů labu, ne z appky, a životní runa v ní chyběla.
-Stroj hlídá, že tu je každá záložka appky (`atab_*` v `v2/runar-translations.js`) a že každý řádek míří na kartu, nebo nese ❓ s číslem otázky.
-| část appky | kde ve V4 |
+## All of Rúnar
+Every part of the app and where V4 decides about it. Until 2026-12-14 the skeleton grew from lab concepts, not from the app, and the life rune was missing from it.
+The machine checks that every app tab is here (`atab_*` in `v2/runar-translations.js`) and that every row points at a card or carries ❓ with a question number.
+| part of the app | where in V4 |
 |---|---|
-| RUNE OF THE DAY — text runy, poznámka, deník runy dne, upozornění | [runa dne](kostra-v4/runa-dne.md) · [návrat](kostra-v4/navrat.md) |
-| RUNE READING — single, výklady, Ask, ✦ | [single](kostra-v4/single.md) · [výklady](kostra-v4/vyklady.md) · [✦](kostra-v4/myslenka.md) · [Zrcadlo](kostra-v4/zrcadlo.md) · [Lucerna](kostra-v4/lucerna.md) · [emoce](kostra-v4/emoce.md) |
-| RUNE READING — Blank, čtení pro druhého (FOR SOMEONE) | [single](kostra-v4/single.md) ❓ 70, 71 |
-| RUNE READING — hlas čtení (svíčka) | ❓ 72 |
-| LIFE RUNE — životní runa, rozbor jména | [životní runa](kostra-v4/zivotni-runa.md) (rozbor jména ❓ 69) |
-| RUNES COLLECTION — popisy run, stránka runy | [sféry a obrazy](kostra-v4/sfery-a-obrazy.md), řádek Kolekce run; encyklopedie run je Na stole |
-| TREE OF LIFE — strom, zakládací Norny | kostra stromu (CODE-tree, Mapa níž); co ze stromu ve V4 zůstane, owner nerozhodl ❓ 74 · Norny v [výkladech](kostra-v4/vyklady.md) |
-| JOURNAL — uložená čtení | [návrat](kostra-v4/navrat.md) |
-| návštěvník bez účtu | ❓ 73 |
+| RUNE OF THE DAY — rune text, note, rune-of-the-day journal, notifications | [rune of the day](kostra-v4/runa-dne.md) · [return](kostra-v4/navrat.md) |
+| RUNE READING — single, spreads, Ask, ✦ | [single](kostra-v4/single.md) · [spreads](kostra-v4/vyklady.md) · [✦](kostra-v4/myslenka.md) · [Mirror](kostra-v4/zrcadlo.md) · [Lantern](kostra-v4/lucerna.md) · [emotions](kostra-v4/emoce.md) |
+| RUNE READING — Blank, reading for another person (FOR SOMEONE) | [single](kostra-v4/single.md) ❓ 70, 71 |
+| RUNE READING — voice of the reading (candle) | ❓ 72 |
+| LIFE RUNE — life rune, name analysis | [life rune](kostra-v4/zivotni-runa.md) (name analysis ❓ 69) |
+| RUNES COLLECTION — rune descriptions, rune page | [spheres and images](kostra-v4/sfery-a-obrazy.md), the row on the Runes Collection; the rune encyclopedia is On the table |
+| TREE OF LIFE — tree, founding Norns | tree skeleton (CODE-tree, Map section below); what stays of the tree in V4 the owner has not decided ❓ 74 · Norns in [spreads](kostra-v4/vyklady.md) |
+| JOURNAL — saved readings | [return](kostra-v4/navrat.md) |
+| visitor without an account | ❓ 73 |
 
-## Jádro (platí pro všechno ve V4)
-| id | zásada |
+## Core (valid for all of V4)
+| id | principle |
 |---|---|
-| 4J1 | zrcadlo, ne orákulum: nic nepředpovídá |
-| 4J2 | žádné tvrzení o člověku (co cítí, ví, prožívá); výrok o tom, co dělá runa (*„the runes remind…“*), tvrzení o člověku není a smí (D 2026-12-05 (10) T2) |
-| 4J3 | žádný pokyn, co má člověk v životě udělat; podmíněné pozorování (*„když X, stane se Y“*) a pozvání podívat se smí (T5) |
-| 4J4 | čtení stojí na hmotném obrazu runy. **Runa dne, ✦, Zrcadlo ani Lucerna obraz nemají** (H77, H104, H101, H119) |
-| 4J5 | těžká runa (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) bez útěchy — zjemnění, slibu, falešné naděje; co zůstane a „není to konec“ z ownerova popisu runy smí (T3). Zkouška: dává věta ztrátě smysl nebo slibuje lepší konec? Ano → útěcha |
-| 4J6 | Rúnarův hlas: věcný, klidný, bez klišé |
-| 4J7 | islandština psaná islandsky a ověřená nástroji (Greynir, korpus) |
-| 4J8 | definice runy chybou není — kde a jak ji použít, se určí u každého místa čtení zvlášť (T4, směr). Dnes: věta 2 runu pojmenuje uvnitř děje, definice ve čtení není (H116, H127) |
-| 4J9 | žádný terapeutický slovník |
-| 4J10 | nikdy všechno naráz: co člověk neotevřel, zůstává vidět jako možnost |
-| 4J11 | **pointa ano, verdikt o životě ne** (T9, D 2026-12-05 (12)): pointa sváže, co se v obraze stalo viditelným; verdikt rozhodne, co v životě čtenáře je, bude nebo co musí udělat. Zkouška: dá se věta říct, aniž víme cokoli o čtenářově životě? Ano → pointa |
-| 4J12 | **žádný údaj, kdy se něco stalo nebo jak dlouho to trvá** (roky, měsíce, „loni“, „včera“), v žádném textu, nejen v obraze. Smí otevřené *„for a while“* a slovo času, které nese samu runu (Jera). Proč: model z něj udělá tvrzení o čtenářově minulosti a čtenář, u kterého to je jinak, z textu vypadne (H76, H161) |
-| 4J13 | **žádná vymyšlená historie lidí**, hlavně rodinná (sestry, které spolu nemluví; kdo zemřel). Drobný čin v přítomnosti smí (kluk dá sestře sušenku, H109), jinak neurčitě: „někdo“, „dva lidé“ (H161) |
-| 4J14 | **moderní technika zatím ne**, v žádném textu; situace jsou přitom dnešní (H79, H130, D 2026-12-02 (5)) |
-Z v2 zůstává zákaz tvrdit něco o čtenáři (NO COLD READING). Ostatní zákazy a podezřelá slova (S01–S15 v `docs/kostra/KOSTRA.md`) platí, dokud je neprověříme (42); vada se řeší napřed vstupem, ne zákazem (H18, H74).
-Figura „X does not Y; it only Z“ smí: vadí jen opakovaná stavba ve všech textech a popření, které utěšuje těžkou runu (H74, 4J5).
+| 4J1 | mirror, not oracle: predicts nothing |
+| 4J2 | no claim about the person (what they feel, know, live through); a statement about what the rune does (*„the runes remind…“*) is not a claim about the person and is allowed (D 2026-12-05 (10) T2) |
+| 4J3 | no instruction on what the person should do in life; a conditional observation (when X, then Y happens) and an invitation to look are allowed (T5) |
+| 4J4 | a reading stands on a material image of the rune. **Rune of the day, ✦, Mirror and Lantern have no image** (H77, H104, H101, H119). In spreads the centre carries meaning, not an image: an exception from 4J4 for spreads, as a direction; the owner is not certain (H168) |
+| 4J5 | a heavy rune (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) without comfort — no softening, promise or false hope; what remains, and that it is not an end where the owner's rune description says so, is allowed (T3). Test: does the sentence give the loss a meaning or promise a better end? Yes → comfort |
+| 4J6 | Rúnar's voice: factual, calm, without clichés |
+| 4J7 | Icelandic written in Icelandic and verified with tools (Greynir, corpus) |
+| 4J8 | a rune definition is not a defect — where and how to use it is decided for each place of the reading separately (T4, direction). Today: sentence 2 names the rune inside the story; there is no definition in the reading (H116, H127) |
+| 4J9 | no therapy vocabulary |
+| 4J10 | never everything at once: what the person did not open stays visible as a possibility |
+| 4J11 | **a point yes, a verdict about life no** (T9, D 2026-12-05 (12)): a point ties together what became visible in the image; a verdict decides what is, will be or must be done in the reader's life. Test: can the sentence be said without knowing anything about the reader's life? Yes → point |
+| 4J12 | **no statement of when something happened or how long it lasts** (years, months, last year, yesterday), in no text, not only in the image. An open *„for a while“* is allowed, and a word of time that carries the rune itself (Jera). Why: the model turns it into a claim about the reader's past, and a reader for whom it is different falls out of the text (H76, H161) |
+| 4J13 | **no invented history of people**, especially family history (sisters who do not speak to each other; who died). A small act in the present is allowed (a boy gives his sister a biscuit, H109), otherwise vaguely: someone, two people (H161) |
+| 4J14 | **no modern technology for now**, in any text; the situations are nevertheless of today (H79, H130, D 2026-12-02 (5)) |
+From v2 stays the ban on claiming anything about the reader (NO COLD READING). The other bans and suspicious words (S01–S15 in `docs/kostra/KOSTRA.md`) are valid until we check them (42); a defect is solved first by the input, not by a ban (H18, H74).
+Welcome lines and the "Where to start" window in today's app stay in first person for now; readings and all content texts never speak in first person (H156, H170).
+The figure „X does not Y; it only Z“ is allowed: only the same structure repeated in all texts is a problem, and a denial that comforts a heavy rune (H74, 4J5).
 
-## Jak se pracuje
-- Bez API; soudci = subagenti bez kontextu podle `docs/postup-agenti.md` (paměť naklady-testovani). Před návrhem `node scripts/utils/uz_vime.js`;
-  ownerova slova se čtou celá v přepisu (`node scripts/utils/najdi_v_konverzacich.js`), ne ve shrnutí jiné session.
-- Obraz: [system-obrazu.md](system-obrazu.md) (postup) + [docs/postup-obraz.md](../../postup-obraz.md) (pravidla věty); stroj `scripts/verify_obrazy_navrh.js`.
-- Vady v2 nalezené v labu se v2 neopravují (paměť v4-vady-v2-predat-tune).
-- **Kostra v2** (`docs/kostra/`) je napojená na produkční kód; V4 v kódu není, proto zůstávají oddělené. Až V4 půjde do produkce, stane se z ní nová verze kostry.
-  Kostra stromu (`docs/strom/kostra-strom.md`, CODE-tree) je třetí, samostatná; na V4 navazuje jen odkazem v Mapě.
+## How we work
+- No API; judges = subagents without context, following `docs/postup-agenti.md` (memory `naklady-testovani`). Before a proposal `node scripts/utils/uz_vime.js`;
+  the owner's words are read whole in the transcript (`node scripts/utils/najdi_v_konverzacich.js`), not in another session's summary.
+- Image: [`system-obrazu.md`](system-obrazu.md) (procedure) + [`docs/postup-obraz.md`](../../postup-obraz.md) (sentence rules); machine `scripts/verify_obrazy_navrh.js`.
+- v2 defects found in the lab are not fixed in v2 (memory `v4-vady-v2-predat-tune`).
+- **The v2 skeleton** (`docs/kostra/`) is connected to production code; V4 is not in the code, so they stay separate. When V4 goes to production, it becomes the new version of the skeleton.
+  The tree skeleton (`docs/strom/kostra-strom.md`, CODE-tree) is a third, separate one; it connects to V4 only by a link in the Map section.
 
-## Na stole
-Co se právě řeší a ještě nemá kartu (nejvýš 10 řádků; když pojem přežije, dostane kartu, když ne, řádek zmizí).
-| co | kde | kdo |
+## On the table
+What is being worked on now and has no card yet (at most 10 rows; if the concept survives, it gets a card; if not, the row disappears).
+| what | where | who |
 |---|---|---|
-| **encyklopedie run** — heslo každé runy jako zdroj pravdy pro životní runu, čtení, Lucernu, výklady a výklad 1:1, jen EN a IS; první heslo je Tiwaz, druhé Isa (první v nové stavbě: význam bez obrazů, ukotvená slova, životní situace, obrazy zvlášť, tempo, pojistky). Runa po runě | hesla `docs/runy/tiwaz.md`, `docs/runy/isa.md` · postup `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
-| **kostra celého Rúnara** — přestavba dokumentace na rozcestník a karty témat (i mimo V4); karty V4 se do ní vlijí jako oddíl „Platí ve V4“. Noční běh 2026-12-15 23:55 | [plán](../2026-12-15-kostra-runara/README.md) | CODE-tune |
-| **otevřený vějíř** (dřív „skryté pojmy“) — slovo v textu, které po klepnutí ukáže 2–3 místa v životě, kde platí týž význam; předem napsané, bez volání modelu. Ownerův nápad (H164), hledá se, kde ho použít | [pracovní list](../2026-12-14-encyklopedie-run/zivotni-runa.md) oddíl 20 · `docs/zasobnik.md` č. 2 | Rúnar V4 (CODE-read) |
+| **rune encyclopedia** — the entry of each rune as the source of truth for the life rune, the reading, the Lantern, spreads and the 1:1 reading, only EN and IS; the first entry is Tiwaz, the second Isa (the first in the new structure: meaning without images, anchored words, life situations, images separately, tempo, safeguards). Rune by rune | entries `docs/runy/tiwaz.md`, `docs/runy/isa.md` · procedure `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
+| **whole-Rúnar skeleton** — rebuild done 2026-12-16; what it left open is in section 3 of [the report](../2026-12-15-kostra-runara/ZPRAVA.md) | [report](../2026-12-15-kostra-runara/ZPRAVA.md) · [plan](../2026-12-15-kostra-runara/README.md) | CODE-tune |
+| **open fan** (formerly hidden concepts) — a word in the text that, when tapped, shows 2–3 places in life where the same meaning holds; written in advance, without a model call. The owner's idea (H164); we are looking for where to use it | [working sheet](../2026-12-14-encyklopedie-run/zivotni-runa.md) section 20 · `docs/zasobnik.md` no. 2 | Rúnar V4 (CODE-read) |
 
-## Otevřené napříč
-Otevřené otázky bydlí v kartách (oddíl „Hluchá místa a otevřené“) pod svými čísly; tady jen ty, které k žádné kartě nepatří. Uzavřená čísla
-a proč: git historie kostry do 2026-12-13 (oddíl 8).
-| # | otevřené | odkud |
+## Open across cards
+Open questions live in the cards (section „Gaps and open“) under their numbers; here only those that belong to no card. Closed numbers
+and why: git history of the skeleton until 2026-12-13 (section 8).
+| # | open | from |
 |---|---|---|
-| 4, 5 | třídění podkladů V4 do `docs/v4/` a šablona pro vstupy zvenku (částečně vyřešilo rozdělení na karty 2026-12-13) | konzultace/sfery-2026-11-27-rozbor.md |
-| 42 | **audit zákazů** (Runar-read): owner rozhodl T2, T3, T5, T9 (jádro 4J2, 4J3, 4J5, 4J11) a T4 jako směr (4J8); zbývá: 4J4, 4J9 a 4M stojí na Gemini, neměřeno; T11 — projít všechny slovní zákazy, jestli vadu neřeší vstup | [../2026-12-05-zakazy-audit/README.md](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
-| 72 | **hlas:** ve v2 Rúnar čtení čte nahlas (ElevenLabs, svíčka); ✦ do hlasu nejde, životní runa je bez hlasu. Které části kruhu V4 se čtou nahlas (čtení, Zrcadlo, Lucerna, runa dne) a co to udělá s cenou (délka = znaky = cena hlasu, CLAUDE.md „Čtení“) | `RUNAR_PRICING.md`, `v2/runar-svicka.js` |
-| 73 | **návštěvník bez účtu:** ve v2 vidí Kolekci a výpočet životní runy, čtení po tahu zastaví výzva k registraci; co z kruhu V4 uvidí (runa dne?), nikdo neřekl | CLAUDE.md „Gating“, karta [✦](kostra-v4/myslenka.md) |
-| 74 | **strom života:** dnes roste z oblasti, času a hledání, které V4 nemá; owner čeká, že se celý změní (jen odhad, H31). Kostra stromu (CODE-tree) má kandidáty, čím ho krmit | `docs/strom/kostra-strom.md` |
-| 84 | **Rúnar v první osobě v dnešní appce:** ve čteních nikdy nemluví za sebe (H156), ale uvítací věty a okno „Where to start“ jsou v první osobě (*„I speak in images…“*) — platí to i tam? | `v2/runar-translations.js` (`hero_phrases`, `wts_l1`) |
+| 4, 5 | sorting V4 source material into `docs/v4/` and a template for outside inputs (partly solved by the split into cards 2026-12-13) | `konzultace/sfery-2026-11-27-rozbor.md` |
+| 42 | **audit of bans** (Runar-read): the owner decided T2, T3, T5, T9 (core 4J2, 4J3, 4J5, 4J11) and T4 as a direction (4J8); remaining: 4J4, 4J9 and 4M stand on Gemini, not measured; T11 — go through all word bans and check whether the input solves the defect | [audit of bans](../2026-12-05-zakazy-audit/README.md), D 2026-12-05 (10) |
+| 72 | **voice:** in v2 Rúnar reads the reading aloud (ElevenLabs, candle); ✦ does not go into voice, the life rune has no voice. Which parts of the V4 circle are read aloud (reading, Mirror, Lantern, rune of the day) and what it does to the price (length = characters = voice price, CLAUDE.md `Čtení`) | `RUNAR_PRICING.md`, `v2/runar-svicka.js` |
+| 73 | **visitor without an account:** in v2 they see the Collection and the life rune calculation, and a reading after the draw is stopped by a call to register; what of the V4 circle they will see (rune of the day?), nobody has said | CLAUDE.md `Gating`, card [✦](kostra-v4/myslenka.md) |
+| 74 | **tree of life:** today it grows from area, time and seeking, which V4 does not have; the owner expects it to change completely (only an estimate, H31). The tree skeleton (CODE-tree) has candidates for what to feed it with | `docs/strom/kostra-strom.md` |
 
-## Mapa — kde co je (jediné místo)
-Platí, co říkají rozcestník a karty. Mapa říká, **kde leží podrobnosti a podklady**, aby šly najít a použít, až budou potřeba (H83). Nový dokument labu bez řádku
-tady neprojde commitem. Stav: ✅ používá se · 📦 **starší a neprověřený podklad** · ❓ nezařazené.
-**Jak s 📦** (H86): nic z něj nebrat naslepo. Každý kus napřed ověřit proti kartě a popisu runy; co projde, přepsat do karty; starý dokument pak hned do
-`docs/archive/v4/`, aby se nepletl do cesty. Rozcestník ani karty na archiv neodkazují (hlídá stroj).
+## Map — where things are (the only place)
+What the map and the cards say is valid. The Map says **where details and source material lie**, so they can be found and used when needed (H83). A new lab document without a row
+here does not pass a commit. State: ✅ in use · 📦 **older, unchecked source material** · ❓ unsorted.
+**How to handle 📦** (H86): take nothing from it blindly. Check each piece first against the card and the rune description; what passes, rewrite into the card; then move the old document straight to
+`docs/archive/v4/`, so it does not get in the way. Neither the map nor the cards link to the archive (the machine checks).
 
-| část | kde | co v tom je | stav |
+| part | where | what is in it | state |
 |---|---|---|---|
-| přestavba na kostru celého Rúnara | [plán](../2026-12-15-kostra-runara/README.md) | proč (měření), cílová stavba, kroky K0–K11 nočního běhu 2026-12-15 | ✅ |
-| kruh | [kruh-rozbor.md](kruh-rozbor.md) | ownerovy zprávy O1–O9 proti kostře, souboj sil, „o krok dál“, **kontrola celého kruhu (oddíl 18)** | ✅ |
-| **celý řetěz od runy dne po Lucernu 2** | [retezec-gemini.md](retezec-gemini.md) | řetěz z 2026-12-10 a 11 (co platí, je v kartách), chyby a opravy, ukázky Gebo a Kenaz, opěrný bod, vzorce, posun, mapa 68 sfér | ✅ |
-| Zrcadlo a Lucerna | [zrcadlo-lucerna.md](zrcadlo-lucerna.md) | úkol, vzor, co řekl owner a co jen Gemini, ukázka na S2 | 📦 starší krok, platí jen co je v řetězu |
-| co z výkladu chceme dostat | [zrcadleni-psychologie.md](zrcadleni-psychologie.md) | psychologie zrcadlení (Gemini 2026-12-09): roviny odrazu, tři vrstvy hloubky, hranice proti manipulaci; názor ke každému návrhu | 📦 rešerše v oddílu 7 a 9 platí, zbytek nahradil řetěz |
-| deník a týden | [souhrn týdne](../2026-11-19-souhrn-tydne/README.md) · BACKLOG „Deník runy dne“, „Souhrn týdne“ | první ukázky souhrnu, co z deníku už běží | 📦 |
-| Kenaz rozebraný | [kenaz-rozbor.md](../2026-12-01-kenaz-sfery/kenaz-rozbor.md) · [kenaz-skladacka.md](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) · [kenaz-vety-navrh.md](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) · [kenaz-obrazy-ze-skladacky.md](../2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md) | jádra, vrstvy, stíny a metoda · sféry a otázky · **zdroje vět, napětí každé sféry, vzor co od které věty chceme** · obrazy | ✅ zkušební runa |
-| Kenaz v produkci | [README.md](../2026-12-01-kenaz-sfery/README.md) · [obrazy-navrh.json](../2026-12-01-kenaz-sfery/obrazy-navrh.json) · [sfery-data.json](../2026-12-01-kenaz-sfery/sfery-data.json) | test P22, obrazy a řízení sfér S1–S3 | ✅ |
-| runa dne | [runa-dne.md](runa-dne.md) (oddíl 0 = pravidla k výběru se zdrojem) | podklad ke kartě [runa dne](kostra-v4/runa-dne.md); věty z napětí sféry pro Kenaz; starší návrhy | ✅ podklad |
-| runa dne, starší lab | [lab 2026-11-14](../2026-11-14-runa-dne/README.md) | knihovna, která dnes běží v appce | 📦 |
-| lidské situace | [knihovna/lidske-situace.md](knihovna/lidske-situace.md) | **archetypy situací** s oporou v popisech run; Kenaz má jednu ke každé sféře | ✅ protříděno 2026-12-06 |
-| proč se člověk pozná | [proc-se-clovek-pozna.md](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md) · [zasady-pusobeni.md](zasady-pusobeni.md) | pět znaků obrazu, výzkum · jak má Rúnar působit | 📦 |
-| napětí 25 run | [napeti/README.md](../2026-11-09-v2-vyklad-z-v3/napeti/README.md) · [obrazy-77-pro-gpt.md](../2026-11-09-v2-vyklad-z-v3/napeti/obrazy-77-pro-gpt.md) | mechanismus a **napětí každé runy jednou větou**, 77 obrazů | 📦 pro sféry dalších run |
-| významy run | [moderni-vyznamy-25-zdroj.md](../2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md) · [zdroj-gpt-2026-11-02-az-04.md](../2026-10-23-v3-charakter/zdroj-gpt-2026-11-02-az-04.md) · [cesty-25-run-v2.md](../2026-11-23-kostra-cteni/cesty-25-run-v2.md) · [inventura-aspekty-sfery.md](inventura-aspekty-sfery.md) | dnešní významy a stíny · výklady s otázkou · cesty · stránky run v bance v2 | 📦 |
-| kontrola sfér | [2026-12-08-sfery-kontrola](../2026-12-08-sfery-kontrola/README.md) | sféry proti původním rozhovorům: počet, jména, kdo vybírá; proč osm a jak ke třem · [kenaz-tri-sfery.md](../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md): napětí, runa dne, nálezy k Zrcadlu | ✅ sféry, 🔶 znění |
-| sféry a vrstvy | [knihovna/sfery-vrstvy.json](knihovna/sfery-vrstvy.json) | Hagalaz, Isa, Raidho, Gebo, **Kenaz** (6 sil, 7 sfér), Jera a Othila (jedna sféra) | 🔶 |
-| obraz | [system-obrazu.md](system-obrazu.md) · `docs/postup-obraz.md` · [pruchod-chata.md](pruchod-chata.md) | jak vzniká · pravidla věty · jeden obraz celou cestou | ✅ |
-| obrazy a známky | [knihovna/README.md](knihovna/README.md) · [obrazy-navrh.json](knihovna/obrazy-navrh.json) · [obrazy.json](knihovna/obrazy.json) · [pochvalene-obrazy.json](knihovna/pochvalene-obrazy.json) · [prehled.md](knihovna/prehled.md) · [navrh-prepracovani.md](knihovna/navrh-prepracovani.md) · [vety-zkouska.json](knihovna/vety-zkouska.json) (slepé čtení vět děje v appce) | návrhy, banka se známkami, co owner pochválil; odmítnuté ve `stare/` | ✅ |
-| co owner na obrazech chválí | [krok43-obrazy-dnesni-doba.md](../2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md) · [rozbor-pochvalenych-cteni.md](../2026-11-09-v2-vyklad-z-v3/napeti/rozbor-pochvalenych-cteni.md) · [cil-a-vzory.md](../2026-10-23-v3-charakter/cil-a-vzory.md) · [pravdivost obrazů](../2026-12-02-pravdivost-obrazu/README.md) | dnešní doba, pochválená čtení, vzorové věty, co v bance není pravda | 📦 |
-| věty 2–4 | [pokracovani-obrazu.md](pokracovani-obrazu.md) | jeden obraz, víc pokračování | 📦 k testu |
-| emoce | [emoce.md](emoce.md) · [emoce-ve-cteni-resers.md](emoce-ve-cteni-resers.md) | sada emocí, kam ve výkladu dosedají | 📦 až po čtení bez emocí |
-| jak se chová model | [pro-gpt-gemini.md](../2026-11-27-jak-model-pracuje/pro-gpt-gemini.md) ([README](../2026-11-27-jak-model-pracuje/README.md)) · [co-pridava-model.md](co-pridava-model.md) · [rozklad čtení](../2026-12-04-rozklad-ca12831e/README.md) · [rozbor hlášení](../2026-12-01-rozbor-hlaseni/README.md) | co dělá se vstupem, co přidává sám, druhy vad | ✅ |
-| zákazy | [audit zákazů](../2026-12-05-zakazy-audit/README.md) | co Rúnarovi brání mluvit líp | ✅ otevřené 42 |
-| testy | [plan-testu.md](plan-testu.md) · oddíl 7 · [test-zameny/](test-zameny/README.md) | pořadí a co který rozhodne | ✅ |
-| v2 × V4 | [v4-v2-mapa.md](v4-v2-mapa.md) · [v2-v4-rozbor.md](v2-v4-rozbor.md) | co už máme ve v2 pod jiným jménem | 📦 pro přechod do kódu |
-| výklady | [lab výkladů](../2026-12-06-vyklady-myslenka/README.md) | oddíl 0: pořadí zkoušek; oddíly 1–16 historie (závěry a ✦ ve v2, druhy výkladu, návrh G — ⛔ proti H103) | ✅ oddíl 0, 📦 zbytek |
-| slepý čtenář a agenti-soudci | `docs/slepy-ctenar.md` · `docs/postup-agenti.md` | pevný pokyn a vzory pro slepé čtení vět V4 · jak agenta-soudce postavit a vyzkoušet (CODE-read) | ✅ |
-| strom života ve V4 | `docs/strom/kostra-strom.md` | kostra stromu (CODE-tree): co ze stromu přežije přechod na V4, čím krmit osy | 🔶 návrh CODE-tree |
-| stavba kostry | [kostra-stavba-navrh.md](kostra-stavba-navrh.md) | proč je kostra rozcestník a karty, rešerše, kritika Gemini, varianty | ✅ provedeno 2026-12-13 |
-| encyklopedie run | hesla `docs/runy/tiwaz.md` a `docs/runy/isa.md` · postup `docs/postup-zivotni-runa.md` · [pracovní list životní runy](../2026-12-14-encyklopedie-run/zivotni-runa.md) (historie práce, zamítnuté pokusy) · [lab encyklopedie](../2026-12-14-encyklopedie-run/README.md) · [starší návrh](../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) · [předání](../2026-12-14-encyklopedie-run/PREDANI.md) · [runové básně IS](../2026-12-14-encyklopedie-run/runove-basne-is.md) | heslo: co o runě platí · postup: jak heslo a texty vznikají · list: jak se k tomu došlo · lab, starší návrh, předání a básně: podklady z 2026-12-14, které heslo a postup nahradily (návrh hesla A–N, „Sestup do runy“, tři varianty cesty) | ✅ heslo a postup · 📦 ostatní |
-| rozhovory s Gemini a GPT | [konzultace/README.md](konzultace/README.md) | rejstřík: téma a kde je zpracované | ✅ |
-| zrušené a překonané | `docs/archive/v4/` | tichý předpoklad · runa dne oddíly 2–9 · 25 vět runy dne · text pro GPT a Gemini z 2026-11-27 | ❌ nebrat |
-| původ pravidel | [kostra-v4-historie.md](kostra-v4-historie.md) · [kostra-v4-zdroje.json](kostra-v4-zdroje.json) · [owner-slova-gemini.json](konzultace/owner-slova-gemini.json) · [README.md](README.md) | ownerova slova doslova, typ a ověření · vstup do složky | ✅ |
+| rebuild into the whole-Rúnar skeleton | [plan](../2026-12-15-kostra-runara/README.md) | why (measurement), target structure, steps K0–K11 of the night run 2026-12-15 | ✅ |
+| circle | [`kruh-rozbor.md`](kruh-rozbor.md) | the owner's messages O1–O9 against the skeleton, clash of forces, one step further, **check of the whole circle (section 18)** | ✅ |
+| **the whole chain from the rune of the day to Lantern 2** | [`retezec-gemini.md`](retezec-gemini.md) | the chain from 2026-12-10 and 11 (what is valid is in the cards), errors and fixes, samples Gebo and Kenaz, anchor point, patterns, shift, map of 68 spheres | ✅ |
+| Mirror and Lantern | [`zrcadlo-lucerna.md`](zrcadlo-lucerna.md) | task, pattern, what the owner said and what only Gemini said, sample on S2 | 📦 an older step, only what is in the chain is valid |
+| what we want from a reading | [`zrcadleni-psychologie.md`](zrcadleni-psychologie.md) | psychology of mirroring (Gemini 2026-12-09): planes of reflection, three layers of depth, limits against manipulation; an opinion on each proposal | 📦 the research in sections 7 and 9 is valid, the rest was replaced by the chain |
+| journal and week | [week summary](../2026-11-19-souhrn-tydne/README.md) · BACKLOG `Deník runy dne`, `Souhrn týdne` | first samples of the summary, what of the journal already runs | 📦 |
+| Kenaz analysed | [`kenaz-rozbor.md`](../2026-12-01-kenaz-sfery/kenaz-rozbor.md) · [`kenaz-skladacka.md`](../2026-12-01-kenaz-sfery/kenaz-skladacka.md) · [`kenaz-vety-navrh.md`](../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) · [`kenaz-obrazy-ze-skladacky.md`](../2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md) | cores, layers, shadows and method · spheres and questions · **sources of sentences, the tension of each sphere, a pattern of what we want from each sentence** · images | ✅ test rune |
+| Kenaz in production | [`README.md`](../2026-12-01-kenaz-sfery/README.md) · [`obrazy-navrh.json`](../2026-12-01-kenaz-sfery/obrazy-navrh.json) · [`sfery-data.json`](../2026-12-01-kenaz-sfery/sfery-data.json) | test P22, images and steering of spheres S1–S3 | ✅ |
+| rune of the day | [`runa-dne.md`](runa-dne.md) (section 0 = rules for selection, with a source) | source material for the card [rune of the day](kostra-v4/runa-dne.md); sentences from the tension of a sphere for Kenaz; older proposals | ✅ source material |
+| rune of the day, older lab | [lab 2026-11-14](../2026-11-14-runa-dne/README.md) | the library that runs in the app today | 📦 |
+| human situations | [`knihovna/lidske-situace.md`](knihovna/lidske-situace.md) | **archetypes of situations** backed by the rune descriptions; Kenaz has one for each sphere | ✅ sorted 2026-12-06 |
+| why a person recognises themselves | [`proc-se-clovek-pozna.md`](../2026-12-01-kenaz-sfery/proc-se-clovek-pozna.md) · [`zasady-pusobeni.md`](zasady-pusobeni.md) | five marks of an image, research · how Rúnar should come across | 📦 |
+| tension of 25 runes | [`napeti/README.md`](../2026-11-09-v2-vyklad-z-v3/napeti/README.md) · [`obrazy-77-pro-gpt.md`](../2026-11-09-v2-vyklad-z-v3/napeti/obrazy-77-pro-gpt.md) | mechanism and **the tension of each rune in one sentence**, 77 images | 📦 for the spheres of other runes |
+| rune meanings | [`moderni-vyznamy-25-zdroj.md`](../2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md) · [`zdroj-gpt-2026-11-02-az-04.md`](../2026-10-23-v3-charakter/zdroj-gpt-2026-11-02-az-04.md) · [`cesty-25-run-v2.md`](../2026-11-23-kostra-cteni/cesty-25-run-v2.md) · [`inventura-aspekty-sfery.md`](inventura-aspekty-sfery.md) | today's meanings and shadows · readings with a question · paths · rune pages in the v2 bank | 📦 |
+| sphere check | [`2026-12-08-sfery-kontrola`](../2026-12-08-sfery-kontrola/README.md) | spheres against the original conversations: count, names, who chooses; why eight and how to get to three · [`kenaz-tri-sfery.md`](../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md): tension, rune of the day, findings for the Mirror | ✅ spheres, 🔶 wording |
+| spheres and layers | [`knihovna/sfery-vrstvy.json`](knihovna/sfery-vrstvy.json) | Hagalaz, Isa, Raidho, Gebo, **Kenaz** (6 forces, 7 spheres), Jera and Othila (one sphere) | 🔶 |
+| image | [`system-obrazu.md`](system-obrazu.md) · `docs/postup-obraz.md` · [`pruchod-chata.md`](pruchod-chata.md) | how it is made · sentence rules · one image all the way | ✅ |
+| images and grades | [`knihovna/README.md`](knihovna/README.md) · [`obrazy-navrh.json`](knihovna/obrazy-navrh.json) · [`obrazy.json`](knihovna/obrazy.json) · [`pochvalene-obrazy.json`](knihovna/pochvalene-obrazy.json) · [`prehled.md`](knihovna/prehled.md) · [`navrh-prepracovani.md`](knihovna/navrh-prepracovani.md) · [`vety-zkouska.json`](knihovna/vety-zkouska.json) (blind reading of the story sentences in the app) | proposals, a bank with grades, what the owner praised; the rejected ones in `stare/` | ✅ |
+| what the owner praises in images | [`krok43-obrazy-dnesni-doba.md`](../2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md) · [`rozbor-pochvalenych-cteni.md`](../2026-11-09-v2-vyklad-z-v3/napeti/rozbor-pochvalenych-cteni.md) · [`cil-a-vzory.md`](../2026-10-23-v3-charakter/cil-a-vzory.md) · [truthfulness of images](../2026-12-02-pravdivost-obrazu/README.md) | the present day, praised readings, model sentences, what in the bank is not true | 📦 |
+| sentences 2–4 | [`pokracovani-obrazu.md`](pokracovani-obrazu.md) | one image, several continuations | 📦 for testing |
+| emotions | [`emoce.md`](emoce.md) · [`emoce-ve-cteni-resers.md`](emoce-ve-cteni-resers.md) | a set of emotions, where they land in a reading | 📦 only after the reading without emotions |
+| how the model behaves | [`pro-gpt-gemini.md`](../2026-11-27-jak-model-pracuje/pro-gpt-gemini.md) ([README](../2026-11-27-jak-model-pracuje/README.md)) · [`co-pridava-model.md`](co-pridava-model.md) · [reading breakdown](../2026-12-04-rozklad-ca12831e/README.md) · [analysis of reports](../2026-12-01-rozbor-hlaseni/README.md) | what it does with the input, what it adds by itself, kinds of defects | ✅ |
+| bans | [audit of bans](../2026-12-05-zakazy-audit/README.md) | what keeps Rúnar from speaking better | ✅ open 42 |
+| tests | [`plan-testu.md`](plan-testu.md) · section 7 · [`test-zameny/`](test-zameny/README.md) | order, and what each one decides | ✅ |
+| v2 × V4 | [`v4-v2-mapa.md`](v4-v2-mapa.md) · [`v2-v4-rozbor.md`](v2-v4-rozbor.md) | what we already have in v2 under another name | 📦 for the move into code |
+| spreads | [spreads lab](../2026-12-06-vyklady-myslenka/README.md) | section 0: order of the trials; sections 1–16 history (conclusions and ✦ in v2, kinds of spread, proposal G — ⛔ against H103) | ✅ section 0, 📦 the rest |
+| blind reader and judge agents | `docs/slepy-ctenar.md` · `docs/postup-agenti.md` | a fixed instruction and patterns for blind reading of V4 sentences · how to build and test a judge agent (CODE-read) | ✅ |
+| tree of life in V4 | `docs/strom/kostra-strom.md` | tree skeleton (CODE-tree): what of the tree survives the move to V4, what to feed the axes with | 🔶 CODE-tree proposal |
+| skeleton structure | [`kostra-stavba-navrh.md`](kostra-stavba-navrh.md) | why the skeleton is a map and cards, research, Gemini's critique, variants | ✅ done 2026-12-13 |
+| rune encyclopedia | entries `docs/runy/tiwaz.md` and `docs/runy/isa.md` · procedure `docs/postup-zivotni-runa.md` · [life rune working sheet](../2026-12-14-encyklopedie-run/zivotni-runa.md) (history of the work, rejected attempts) · [encyclopedia lab](../2026-12-14-encyklopedie-run/README.md) · [older proposal](../2026-12-14-encyklopedie-run/navrh-encyklopedie.md) · [handover](../2026-12-14-encyklopedie-run/PREDANI.md) · [IS rune poems](../2026-12-14-encyklopedie-run/runove-basne-is.md) | entry: what is valid about the rune · procedure: how the entry and the texts are made · sheet: how we got there · lab, older proposal, handover and poems: material from 2026-12-14 that the entry and the procedure replaced (entry proposal A–N, the Descent into the rune, three variants of the path) | ✅ entry and procedure · 📦 the rest |
+| conversations with Gemini and GPT | [`konzultace/README.md`](konzultace/README.md) | index: topic and where it is worked out | ✅ |
+| cancelled and superseded | `docs/archive/v4/` | silent assumption · rune of the day sections 2–9 · 25 rune-of-the-day sentences · text for GPT and Gemini from 2026-11-27 | ❌ do not take |
+| origin of rules | [`kostra-v4-historie.md`](kostra-v4-historie.md) · [`kostra-v4-zdroje.json`](kostra-v4-zdroje.json) · [`owner-slova-gemini.json`](konzultace/owner-slova-gemini.json) · [`README.md`](README.md) | the owner's words verbatim, type and verification · entry into the folder | ✅ |
 
-**❓ Nezařazené — projít, až se dělá ta část** (nic se nemaže):
-| co | proč visí | kdy projít |
+**❓ Unsorted — go through when that part is worked on** (nothing is deleted):
+| what | why it hangs | when to go through |
 |---|---|---|
-| kroky 1–47 labu V3 ([v3-k-ledu.md](../2026-10-23-v3-charakter/v3-k-ledu.md)) | pro V4 je vytažené jen to, co je v mapě výš; druhá strana runy (kroky 39–41) a poloha čtenáře (krok 44) patří k větám 2–4 | před testem vět 2–4 |
-| lab v2 z V3 ([README](../2026-11-09-v2-vyklad-z-v3/README.md)), výměna prostředí v obraze ([obrazy-jadro-a-prostredi.md](../2026-11-09-v2-vyklad-z-v3/obrazy-jadro-a-prostredi.md)) | jádro obrazu zůstane, mění se místo; owner 2026-12-07 přidal výměnu jednoho prvku (system-obrazu.md oddíl 9) | až budou obrazy Kenazu schválené |
+| steps 1–47 of the V3 lab ([`v3-k-ledu.md`](../2026-10-23-v3-charakter/v3-k-ledu.md)) | for V4 only what is in the Map above was extracted; the other side of the rune (steps 39–41) and the reader's position (step 44) belong to sentences 2–4 | before the test of sentences 2–4 |
+| the v2-from-V3 lab ([README](../2026-11-09-v2-vyklad-z-v3/README.md)), swapping the setting in the image ([`obrazy-jadro-a-prostredi.md`](../2026-11-09-v2-vyklad-z-v3/obrazy-jadro-a-prostredi.md)) | the core of the image stays, the place changes; on 2026-12-07 the owner added swapping one element (`system-obrazu.md` section 9) | when Kenaz's images are approved |

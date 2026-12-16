@@ -1,172 +1,173 @@
-# Postup: heslo runy a texty životní runy (portrét a stránky)
+# Procedure: rune entry and life-rune texts (portrait and pages)
+Converted from Czech to English on 2026-12-16 (owner, H169); meaning unchanged.
 
-**Tenhle soubor vlastní jen:** jak se pro runu tvoří heslo encyklopedie a texty životní runy tak, aby stejnou práci udělala kterákoli
-session. Co o životní runě platí, vlastní karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`; vzor hesla je
-`docs/runy/tiwaz.md`; zamítnuté pokusy a rozbory pracovní list `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
-*Changelog: 2026-12-14 založeno (Rúnar V4) po ownerově *„co schaliveme tak ty vis jak si to vytvoril a kazda session by mela byt schopna
-udelat stejnou praci jako ty. to plati vsude a pro vsechny.“* Týž den přepsáno načisto: pryč je hledání šířky v dalších pramenech
-(owner: *„tyhle dalsi basne atd nam to delaji jen tezsi“*), šířka jde z významu runy (owner k nové sadě stránek: *„spravna cesta“*).
-2026-12-15: první osoba a rámec „krajina“ pryč, význam bez obrazů před obrazy, pevný bod a obrat, heslo jen EN a IS (owner, H156–H158); soubor EN a IS se zakládají
-naráz (owner, DECISIONS 2026-12-15 (3)); celé jádro povinné a slepý čtenář před ownerem (H161).*
+**This file alone owns:** how an encyclopedia entry and the life-rune texts are made for a rune, so that any session does the same
+work. What holds about the life rune is owned by the card `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`; the model entry is
+`docs/runy/tiwaz.md`; rejected attempts and analyses are in the work sheet `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
+*Changelog: 2026-12-14 founded (Rúnar V4) after the owner said that whatever we approve, you know how you made it, and every session should be able
+to do the same work as you; this holds everywhere and for everyone. Rewritten clean the same day: gone is the search for breadth in further sources
+(owner: these further poems and so on only make it harder for us), breadth comes from the rune's meaning (owner on the new set of pages: the right way).
+2026-12-15: first person and the "landscape" frame gone, meaning without images before images, fixed point and turn, entry only in EN and IS (owner, H156–H158); the EN and IS files are founded
+together (owner, DECISIONS 2026-12-15 (3)); the whole core mandatory and the blind reader before the owner (H161).*
 
-**Stav kroku:** ✅ stojí na ownerově slově · 🔶 návrh (vyzkoušeno jen na Tiwazu, owner výsledek neviděl nebo nerozhodl).
+**Step state:** ✅ stands on the owner's word · 🔶 proposal (tried only on Tiwaz, the owner has not seen the result or has not decided).
 
-## 1. K čemu to je ✅
-Owner: *„je to zivotni runa. at chci nebo ne tak se v ni ma clovek najit nebo ne, ale tak to ma byt.“* Texty proto popisují runu tak,
-aby si ji člověk mohl přiložit k sobě — a přitom mu neříkají, jaký je (jádro 4J2; zákaz z 2026-09-27, text je o runě, ne o povaze
-člověka).
-Owner to upřesnil: že se člověk v textu pozná, není špatně; stejně tak se poznat nemusí — *„neco sedet bude a neco ne“*. Z toho pro psaní:
-1. Text se o shodu nesnaží; píše runu ostře, ne tak, aby seděla každému.
-2. 🔶 **Nelichotivé stránky zůstávají** (kam runa zajde, kde se zasekne). Lidé přijímají hlavně příznivé rysy; sada jen z příjemných
-   stránek by seděla každému, a to je mechanika horoskopu (ověření: pracovní list životní runy, oddíl 16).
-3. 🔶 **Žádné dvojhlavé věty** („někdy takový, jindy opačný“).
-4. „Sedí to?“ není měřítko kvality (`RUNAR_DESIGN.md`, „Rúnarův rejstřík“).
+## 1. What it is for ✅
+Owner: it is the life rune; whether one wants it or not, a person is meant to find themselves in it or not, and that is how it should be. The texts therefore describe the rune
+so that a person can hold it up to themselves — and at the same time they do not tell them what they are like (core 4J2; ban from 2026-09-27, the text is about the rune, not about the person's
+nature).
+The owner specified: that a person recognises themselves in the text is not wrong; equally, they need not recognise themselves — some things will fit and some will not. From this, for writing:
+1. The text does not try for a match; it writes the rune sharply, not so that it fits everyone.
+2. 🔶 **Unflattering sides stay** (where the rune goes too far, where it gets stuck). People mainly accept favourable traits; a set made only of pleasant
+   sides would fit everyone, and that is the mechanics of a horoscope (verification: the life-rune work sheet, section 16).
+3. 🔶 **No two-headed sentences** ("sometimes like this, sometimes the opposite").
+4. "Does it fit?" is not a measure of quality (`RUNAR_DESIGN.md`, `Rúnarův rejstřík`).
 
-## 2. Než začnu
-1. Přečíst celý ownerův popis runy v `RUNAR_POPISY_RUN.md` (u Tiwazu a Ehwazu obě znění) a napsat jeho hlavní osu jednou větou.
-2. Přečíst rozbory runy, které owner přinesl (rejstřík `docs/eval/2026-11-26-v4-sfery/konzultace/README.md`). Bere se z nich myšlenka,
-   ne řeč: slovník terapie, cvičení a rady se nepřebírají (4J9, 4J3).
-3. Přečíst kartu životní runy a **celé** jádro kostry (`kostra-v4.md`, 4J1–4J14). Pro životní runu platí všechno, i co zaznělo
-   u obrazů: žádný časový údaj (4J12), žádná vymyšlená historie lidí (4J13), žádná technika (4J14).
-4. Podívat se do `docs/zasobnik.md`, jestli tam nečeká něco, co se hodí.
-5. Založit heslo `docs/runy/<runa>.md` ve stavbě hesla Isy (oddíl 9), **anglicky**, a v témže commitu prázdný
-   `docs/runy/<runa>.is.md` se stejnými nadpisy (vzor `docs/runy/isa.is.md`); islandský text se do něj píše, až owner schválí anglický.
+## 2. Before I start
+1. Read the owner's whole rune description in `RUNAR_POPISY_RUN.md` (for Tiwaz and Ehwaz both versions) and write its main axis in one sentence.
+2. Read the analyses of the rune that the owner brought (index `docs/eval/2026-11-26-v4-sfery/konzultace/README.md`). The thought is taken from them,
+   not the language: therapy vocabulary, exercises and advice are not taken over (4J9, 4J3).
+3. Read the life-rune card and the **whole** core of the kostra (`kostra-v4.md`, 4J1–4J14). Everything applies to the life rune, including what was said
+   about images: no time reference (4J12), no invented history of people (4J13), no technology (4J14).
+4. Look into `docs/zasobnik.md` to see whether something that fits is waiting there.
+5. Found the entry `docs/runy/<runa>.md` in the structure of the Isa entry (section 9), **in English**, and in the same commit an empty
+   `docs/runy/<runa>.is.md` with the same headings (model `docs/runy/isa.is.md`); the Icelandic text is written into it once the owner approves the English.
 
-## 2a. Napřed význam bez obrazů ✅ směr
-Owner 2026-12-15: *„zrani je az to co je soucasti obrazu pokid to budeme chit pouzit ale.ne definice“* · *„ostatni musi vychazet ze zivotnich
-situaci jinak nenabizime nic noveho“*.
-1. **Význam** říká, co se v životě děje, bez šípu, ledu i setí. Zkouška: dá se ta věta říct o hádce, práci nebo domě, aniž by zazněl obraz runy?
-2. **Obraz** přijde až při psaní textu. Runa jich má víc a žádný z nich není její definice.
-3. **Slovo nikdy nestojí samo** (*„je vzdy potreba je jasne ukotvyt“*): co znamená tady · kde se použije · s čím se nesmí splést.
-4. **Sdílené slovo** (čekání, růst, ticho) se vymezí proti runám, které ho mají taky, jednou větou (Isa × Jera: *„v ise se vsechno zastavi, v jera
-   se.vsechno.meni jen to nejde videt!“*).
+## 2a. Meaning without images first ✅ direction
+Owner 2026-12-15: ripening is only what is part of the image, if we want to use it, but not the definition · the rest must come from life
+situations, otherwise we offer nothing new.
+1. **Meaning** says what happens in life, without the arrow, the ice or the sowing. Test: can that sentence be said about a quarrel, work or a house without the rune's image being heard?
+2. **The image** comes only when the text is written. A rune has several and none of them is its definition.
+3. **A word never stands alone** (owner: they always need to be clearly anchored): what it means here · where it is used · what it must not be confused with.
+4. **A shared word** (waiting, growth, silence) is set apart, in one sentence, from the runes that have it too (Isa × Jera, the owner: in Isa everything stops,
+   in Jera everything changes, only it cannot be seen).
 
-## 3. Šířka: osm otázek na význam runy ✅ směr · 🔶 otázky
-Šířka nejde z dalších pramenů, ale z významu runy. Významu se klade osm otázek; odpovědi se zapíšou do hesla (oddíl 3 hesla).
-| # | otázka | u Tiwazu |
+## 3. Breadth: eight questions to the rune's meaning ✅ direction · 🔶 questions
+Breadth does not come from further sources but from the rune's meaning. Eight questions are put to the meaning; the answers are written into the entry (section 3 of the entry).
+| # | question | for Tiwaz |
 |---|---|---|
-| 1 | co runa je | šíp: směr, který něco stojí |
-| 2 | za co se dá zaměnit a čím se od toho liší | pevnost není tvrdost |
-| 3 | jak vypadá, když nejedná (🔶 u runy, která nejedná nikdy: co dělá, když se nic neděje) | tichá hranice |
-| 4 | čeho se vzdává | poslední slovo, výhra, potlesk |
-| 5 | kam zajde, když je jí moc | ztuhlost, účetní kniha, případ proti někomu, zamčené dveře |
-| 6 | co se stane, když chybí nebo se zasekne | šíp, který nevyletí |
-| 7 | čím je mezi sousedy | mezi sluncem a břízou |
-| 8 | otázka runy | z ownerova popisu |
-1. **Stránku dostane jen otázka, na kterou má runa vlastní odpověď.** Počet ani pořadí stránek nejsou pevné.
-2. **Dvě stránky nesmí říkat totéž** (owner: *„ano osy“*): každá stojí na jiné odpovědi.
-3. Odpověď, která je nad ownerův popis, se v hesle označí původem.
+| 1 | what the rune is | arrow: a direction that costs something |
+| 2 | what it can be mistaken for and how it differs from that | firmness is not hardness |
+| 3 | what it looks like when it does not act (🔶 for a rune that never acts: what it does when nothing is happening) | a quiet boundary |
+| 4 | what it gives up | the last word, the win, the applause |
+| 5 | where it goes when there is too much of it | rigidity, a ledger, a case against someone, a locked door |
+| 6 | what happens when it is missing or gets stuck | an arrow that does not fly |
+| 7 | what it is among its neighbours | between the sun and the birch |
+| 8 | the rune's question | from the owner's description |
+1. **Only a question to which the rune has its own answer gets a page.** Neither the number nor the order of pages is fixed.
+2. **Two pages must not say the same thing** (owner: yes, axes): each stands on a different answer.
+3. An answer that goes beyond the owner's description is marked with its origin in the entry.
 
-## 4. Portrét (první text) ✅ podle Tiwazu
-1. **Podmětem je runa.** Popisuje se jako postava: co je, co potřebuje, čeho se vzdává, kam zajde, co v ní zůstává.
-2. **Celek ve zkratce:** každá myšlenka ownerova popisu dostane jednu až dvě věty, žádná se nevyčerpá.
-3. **Obsah z ownerova popisu.** Mýtus smí, i když v popisu není (u Isy ho owner chtěl, H162; pak platí oddíl 4b) — zazní v portrétu a nejvýš v jedné další části, která z něj stojí celá (u Tiwazu „cena“, owner 2026-12-15), jinde ne ( *„ty
-   musi byt prepsany tak aby to nebyla uz zadna ruka“*).
-4. Délka podle Tiwazu: pět krátkých odstavců, kolem 170 slov. Pracovní jazyk je angličtina.
-5. ✅ **Pevný bod** (owner: *„jakmile ma cteni pevny bod kolem ketereho se muze pohybovat vznika dobre cteni“*): jedna věc, kterou si každý představí.
-6. 🔶 **Obrat:** o té věci jedna věta, kterou by o ní čtenář sám neřekl (šíp: vybrat jeden směr znamená nechat ostatní být). Bez ní je to učebnice —
-   Isa pevný bod měla a owner ji přesto odmítl jako „typickou“. Rozbor: pracovní list oddíl 18.2.
+## 4. Portrait (the first text) ✅ according to Tiwaz
+1. **The subject is the rune.** It is described like a character: what it is, what it needs, what it gives up, where it goes too far, what remains in it.
+2. **The whole in brief:** each thought of the owner's description gets one or two sentences, none is exhausted.
+3. **Content from the owner's description.** Myth is allowed even if it is not in the description (for Isa the owner wanted it, H162; then section 4b applies) — it is heard in the portrait and in at most one other part that stands wholly on it (for Tiwaz "the price", owner 2026-12-15), nowhere else (the owner: they
+   must be rewritten so that it is no longer a hand at all).
+4. Length according to Tiwaz: five short paragraphs, around 170 words. The working language is English.
+5. ✅ **Fixed point** (owner: as soon as a reading has a fixed point it can move around, a good reading arises): one thing everyone can picture.
+6. 🔶 **Turn:** one sentence about that thing that the reader would not say about it themselves (arrow: choosing one direction means letting the others be). Without it, it is a textbook —
+   Isa had a fixed point and the owner still rejected it as typical. Analysis: work sheet section 18.2.
 
-## 4a. Dvě podoby téhož: definice a čtení ✅ směr · 🔶 jak
-Owner 2026-12-14: *„kazda veta zvlast je vyborna definice, ale v zivotni rune to musi snit lepe kdyz se to cte nebo posloucha“* ·
-ke Gemini: *„vety libi jako definice z kterych cerpame pro jine texty, ale jako cteni zivotni runy to neni moc plynule … je to spis
-o zvoleni jak ma mluvit.“*
-1. **Definice** (heslo, schválené definice): přesné věty o runě; z nich se čerpá pro všechny vrstvy. Smí být hutné.
-2. **Čtení** (heslo, texty životní runy): tentýž obsah napsaný tak, aby se dobře četl a poslouchal. Obsah se nemění, mění se řeč.
-3. 🔶 Co dělá text příjemným na poslech (vyzkoušeno jen na portrétu Isy, owner neviděl): věta navazuje na větu · nejvýš jedna věta
-   stavěná „není to X, je to Y“ na odstavec · děj v čase nebo na místě, ne jen tvrzení · odstavec na jeden dech · přečíst nahlas,
-   než to uvidí owner.
-4. ✅ **Kdo mluví:** Rúnar popisuje ve třetí osobě, nikdy nemluví sám za sebe (owner 2026-12-15: *„Runar nikdy nebude mluvit v prvni osobe me
-   ctenari. On popisuje.“*, H156, H157). Plynulé vyprávění zkoušené na Ise do životní runy nejde; čeká v `docs/zasobnik.md`.
-5. 🔶 **Tři způsoby, jak o runě mluvit,** střídají se po částech: portrét (runa sama) · příběh · chvíle (obyčejný den).
-   ❌ Příběh s historií konkrétních lidí ne (owner 2026-12-15: *„pribeh je spatny. dve sestry? proc?“*, H161). Příběh z mýtu ano: oddíl 4b.
+## 4a. Two forms of the same: definition and reading ✅ direction · 🔶 how
+Owner 2026-12-14: each sentence on its own is an excellent definition, but in the life rune it must flow better when it is read or listened to ·
+to Gemini: he likes the sentences as definitions we draw from for other texts, but as a life-rune reading it is not very fluent … it is rather
+about choosing how it should speak.
+1. **Definition** (entry, approved definitions): precise sentences about the rune; all layers draw from them. They may be dense.
+2. **Reading** (entry, life-rune texts): the same content written so that it reads and listens well. The content does not change, the speech does.
+3. 🔶 What makes a text pleasant to listen to (tried only on the portrait of Isa, the owner has not seen it): sentence follows on from sentence · at most one sentence
+   built "it is not X, it is Y" per paragraph · action in time or in a place, not only assertion · a paragraph in one breath · read aloud
+   before the owner sees it.
+4. ✅ **Who speaks:** Rúnar describes in the third person, never speaks for himself (owner 2026-12-15: Rúnar will never speak in the first person to the
+   reader; he describes, H156, H157). The flowing narration tried on Isa does not go into the life rune; it waits in `docs/zasobnik.md`.
+5. 🔶 **Three ways of speaking about the rune,** alternating by part: portrait (the rune itself) · story · moment (an ordinary day).
+   ❌ No story with the history of specific people (owner 2026-12-15: the story is bad — two sisters? why?, H161). A story from myth, yes: section 4b.
 
-## 4b. Druhá část: příběh podle „ceny“ Tiwazu ✅ vzor · 🔶 recept
-Owner 2026-12-15: *„ta verze tiwaz s vlkem a tyrem. ona znela dobre. zkus to udelat podobne pro ISA.“* (H162). Recept je vyčtený z jednoho
-schváleného textu a **sám nestačí**: dva příběhy Isy podle něj owner odmítl (*„ani jedna“*, H163; pracovní list oddíl 18.7).
-1. **Příběh, ve kterém je něco v sázce,** z mýtu, ne vymyšlený o lidech (4J13). Vybírá se podle významu: příběh **je** jedním z principů hesla
-   (oddíl 2), neilustruje jméno runy. U Isy ne „někde je led“, ale „čím víc tahá, tím pevněji drží“.
-2. **Ověřit v původním textu** a do zákulisí hesla napsat, kde to stojí a že spojení s runou je naše. V textu se pramen nejmenuje.
-3. **Scéna** ve dvou třech větách · **dopad** ve dvou krátkých (*The chain held. The hand was gone.*).
-4. **Co se v příběhu přehlíží** (cena byla známá předem · síla vlkovi nechyběla, sama stuhu utahovala). Bez téhle věty je to převyprávění.
-5. **Konec se vrátí k věci ze scény** (ruka, tahání, pramen) a zůstane otevřený; u těžké runy bez útěchy. Kolem 90 slov.
-6. ⚠ Závěr „neptá se na X, ptá se na Y“ je dobrý jednou. Napříč runami se musí střídat, jinak vznikne šablona (poznámka slepého čtenáře).
+## 4b. Second part: a story following Tiwaz's "price" ✅ model · 🔶 recipe
+Owner 2026-12-15: the Tiwaz version with the wolf and Týr sounded good; try to do something similar for ISA (H162). The recipe is read off one
+approved text and **is not enough on its own**: the owner rejected two Isa stories made by it (neither of them, H163; work sheet section 18.7).
+1. **A story in which something is at stake,** from myth, not invented about people (4J13). It is chosen by meaning: the story **is** one of the principles of the entry
+   (section 2), it does not illustrate the rune's name. For Isa not "somewhere there is ice", but "the harder it pulls, the tighter it holds".
+2. **Verify in the original text** and write into the backstage of the entry where it stands and that the link to the rune is ours. In the text the source is not named.
+3. **Scene** in two or three sentences · **impact** in two short ones (*The chain held. The hand was gone.*).
+4. **What is overlooked in the story** (the price was known in advance · the wolf did not lack strength, the strength itself tightened the ribbon). Without this sentence it is a retelling.
+5. **The end returns to a thing from the scene** (hand, pulling, spring) and stays open; for a heavy rune without comfort. Around 90 words.
+6. ⚠ The ending "it does not ask about X, it asks about Y" is good once. Across runes it must vary, otherwise a template arises (blind reader's note).
 
-## 4c. Stavba celého čtení podle šestidílného Tiwazu ✅ vzor · 🔶 značky
-Owner 2026-12-15: *„to cteni do sebe zapada. hlavne je to porad to nejlepsi“* (H164). Celý rozbor, značky a slabiny: pracovní list oddíl 19.
-1. **BOD:** věc aspoň se třemi vlastnostmi; každá vlastnost je kus významu. Bez tří vlastností celé čtení neunese.
-2. **ZLOM** se hledá dřív než text: děj, který nejde vzít zpátky, z popisu runy. Když ho popis nemá, řekne se to ownerovi, nevymýšlí se potichu.
-3. **Portrét má na každou další část jedny DVEŘE** a konec zlomu neprozradí.
-4. **Části kolem zlomu:** před · zlom (scéna, DOPAD, PŘEHLÉDNUTÉ, NÁVRAT) · mezi · DVOJNÍK · po. Zlom se vypráví jen jednou.
-5. **SOUČET** na začátku poslední části jmenuje, co každá část přinesla.
-6. **Kontrola:** zápor nejvýš ve čtvrtině vět 🔶 (Tiwaz 20 ze 46 je moc) · žádná část neopakuje portrét doslova · každá část má něco, co je vidět.
+## 4c. Structure of the whole reading after the six-part Tiwaz ✅ model · 🔶 marks
+Owner 2026-12-15: the reading fits together; above all it is still the best (H164). The whole analysis, marks and weaknesses: work sheet section 19.
+1. **POINT:** a thing with at least three properties; each property is a piece of the meaning. Without three properties it will not carry the whole reading.
+2. **The BREAK** is looked for before the text: an action that cannot be taken back, from the rune's description. If the description does not have one, the owner is told; nothing is invented quietly.
+3. **The portrait has one DOOR for each further part** and does not give away the end of the break.
+4. **Parts around the break:** before · break (scene, IMPACT, OVERLOOKED, RETURN) · between · DOUBLE · after. The break is told only once.
+5. **The SUM** at the start of the last part names what each part brought.
+6. **Check:** negation in at most a quarter of the sentences 🔶 (Tiwaz 20 of 46 is too much) · no part repeats the portrait verbatim · every part has something that can be seen.
 
-## 5. Stránka (každý další text)
-0. 🔶 **Učebnicová stránka nestačí** (owner k Ise: *„typicka ISA kterou dela kazdy“*): když by ji napsal kdokoli, kdo zná slovníkový význam, pryč.
-1. ✅ **Mluví o runě samé a je to pořád táž runa** (owner: *„ma to byt porad stejna runa“*): nový pohled se váže k portrétu, nestojí
-   vedle něj jako zajímavost.
-2. ✅ **Pramen v textu nezazní** (owner: *„kdy to zacnme rikat neco o ruznych basni je to jen wikipedia“*). Žádné „stará báseň“, „Edda
-   říká“, „badatelé soudí“, letopočty.
-3. ✅ **Zakázané stavby:** „typ“, „lidé s touto runou“, „otisk“, „kde jiní…“, „ty jsi“; pokyn, co má člověk dělat; slovník terapie.
-4. ✅ **Zkouška věty:** dá se říct o runě, i kdyby ji nikdo jako životní neměl? Ne → nálepka, pryč.
-5. ✅ **Těžká runa** (seznam v jádru 4J5): bez útěchy a bez ctnosti, kterou by runa člověku dávala.
-6. ✅ **Nové věty smí** (owner: *„my tvorime a tvorime i nove“*); v návrhu pro ownera se označí, co není z jeho popisu.
-7. ✅ **Délka** podle schválených textů: tři až čtyři krátké odstavce, kolem 60–90 slov.
-8. 🔶 **Obrací, neprodlužuje:** stránka přidá pohled, po kterém se portrét čte jinak; žádná věta portrétu se neopakuje doslova.
-9. 🔶 **Stránky mají různou stavbu** (výčet, obraz, protiklad); dvě podobné nestojí vedle sebe.
+## 5. Page (every further text)
+0. 🔶 **A textbook page is not enough** (owner on Isa: the typical ISA everyone does): if anyone who knows the dictionary meaning could write it, it goes.
+1. ✅ **It speaks about the rune itself and it is still the same rune** (owner: it should still be the same rune): the new view is tied to the portrait, it does not stand
+   beside it as a curiosity.
+2. ✅ **The source is not heard in the text** (owner: as soon as we start saying something about various poems, it is just Wikipedia). No "an old poem", "the Edda
+   says", "scholars think", dates.
+3. ✅ **Forbidden constructions:** "type", "people with this rune", "imprint", "where others…", "you are"; an instruction what a person should do; therapy vocabulary.
+4. ✅ **Sentence test:** can it be said about the rune even if nobody had it as a life rune? No → a label, it goes.
+5. ✅ **Heavy rune** (list in core 4J5): without comfort and without a virtue the rune would give the person.
+6. ✅ **New sentences are allowed** (owner: we create, and we create new things too); in the proposal for the owner, what is not from his description is marked.
+7. ✅ **Length** according to the approved texts: three to four short paragraphs, around 60–90 words.
+8. 🔶 **Turns, does not lengthen:** a page adds a view after which the portrait reads differently; no sentence of the portrait is repeated verbatim.
+9. 🔶 **Pages have different structures** (list, image, contrast); two similar ones do not stand next to each other.
 
-## 6. Napětí a konec
-1. ✅ Owner: každá další část má gradovat a přinést něco nového, jiný pohled; člověk má chtít vidět, co přijde příště, až do konce.
-2. 🔶 Pořadí jde od toho, co je na runě vidět, k tomu, co je na ní nejtěžší, a končí tím, kam runa vede. Jak to u Tiwazu vychází, je
-   v hesle (oddíl 4); ověřené to není.
-3. ✅ **Otázka runy stojí jen na konci** (owner: *„jen na konci“*), z ownerova popisu, bez času (čtení životní runy je trvalé,
-   `RUNAR_DECISIONS.md` 2026-09-27 (8)). 🔶 Uzavírá poslední stránku, nemá vlastní.
+## 6. Tension and ending
+1. ✅ Owner: each further part should build up and bring something new, a different view; a person should want to see what comes next, until the end.
+2. 🔶 The order goes from what can be seen on the rune, to what is hardest about it, and ends with where the rune leads. How this comes out for Tiwaz is
+   in the entry (section 4); it is not verified.
+3. ✅ **The rune's question stands only at the end** (owner: only at the end), from the owner's description, without time (the life-rune reading is permanent,
+   `RUNAR_DECISIONS.md` 2026-09-27 (8)). 🔶 It closes the last page, it does not have its own.
 
-4. ✅ **Stránky nemají vlastní zakončení** (owner 2026-12-14: *„bez nej“* — žádný postřeh ve stylu Lucerny 2 za každou stránkou).
-5. ❌ Společný rámec „krajina, ve které člověk bydlí“ neplatí (owner 2026-12-15: *„tahle definice vubec nesedi“*). Návrh definice životní runy:
-   pracovní list oddíl 18.3.
-6. ❓ Jestli otázka runy v životní runě vůbec má být, owner neví (*„Tezko.rict“*, karta ot. 82).
+4. ✅ **Pages have no ending of their own** (owner 2026-12-14: without it — no observation in the style of Lantern 2 after every page).
+5. ❌ The shared frame "the landscape a person lives in" does not hold (owner 2026-12-15: this definition does not fit at all). Proposed definition of the life rune:
+   work sheet section 18.3.
+6. ❓ Whether the rune's question should be in the life rune at all, the owner does not know (hard to say, card q. 82).
 
-## 7. Než text uvidí owner
-0. Projít jádro 4J1–4J14 bod po bodu a pustit slepého čtenáře, část B (`docs/slepy-ctenar.md`); žádá to `docs/postup-obraz.md` 3.8 pro každou ukázku.
-   Pochvala od Gemini není doklad, naše zákazy nezná (příběh o sestrách chválil).
-1. Přečíst po sobě každou větu zvlášť: dává smysl sama? Netvrdí něco o čtenáři? Není to pokyn? Neutěšuje?
-2. Položit stránky vedle sebe a vedle portrétu: opakuje se myšlenka nebo motiv (u Tiwazu ruka)? Pryč.
-3. Ownerovi ukázat **hotové texty**, ne tabulku kroků, a říct, co je ověřené a co ne (angličtina korpusem, islandština, slepý čtenář).
+## 7. Before the owner sees the text
+0. Go through the core 4J1–4J14 point by point and run the blind reader, part B (`docs/slepy-ctenar.md`); `docs/postup-obraz.md` 3.8 requires this for every sample.
+   Praise from Gemini is not evidence, it does not know our bans (it praised the story about the sisters).
+1. Read each sentence on its own: does it make sense alone? Does it claim something about the reader? Is it an instruction? Does it comfort?
+2. Lay the pages side by side and beside the portrait: is a thought or a motif repeated (for Tiwaz the hand)? It goes.
+3. Show the owner **finished texts**, not a table of steps, and say what is verified and what is not (English by corpus, Icelandic, blind reader).
 
-## 8. Islandština 🔶
-Až po schválené anglické podobě. Píše se islandsky znovu podle obsahu, ne překladem věty po větě, a ověřuje se nástroji v pořadí
-z `CLAUDE.md` §2.
+## 8. Icelandic 🔶
+Only after the approved English form. It is written in Icelandic anew from the content, not by translating sentence by sentence, and checked with the tools in the order
+from `CLAUDE.md` §2.
 
-## 9. Heslo runy: co do něj patří a co ne ✅
-Owner: *„vsechno se zapisuje do encyklopedie a to je nas zdroj pravdy“* · *„nechceme tam mit to co neni platne. prvni navrh musi byt cisty.“*
-0. ✅ **Heslo je jen anglicky a islandsky** (owner 2026-12-15: *„Encyklopedie je striktne v EN a IS“*; `RUNAR_DECISIONS.md` 2026-12-15 (1) a (3)):
-   dva soubory založené naráz, `<runa>.md` a `<runa>.is.md`; česky obsah nevzniká. Tiwaz je zatím česky a převede se,
-   až owner schválí stavbu.
-1. V hesle je jen platné. 🔶 Stavba podle Isy: identita · význam bez obrazů · co slova znamenají a čím se runa liší od podobných · příliš a chybí ·
-   životní situace · obrazy · texty podle vrstvy · schválené definice · vedle jiných run · tempo a hlas · pojistky · zákulisí, rozpory.
-2. **Zamítnutý text do hesla nepatří** — zůstává v pracovním listu labu. Když text padne, z hesla se vymaže v témže commitu.
-3. Každá položka má původ (owner · pramen · náš výklad · neověřeno) a stav (schváleno · návrh · zásoba).
-4. **Zákulisí (prameny)** je pro výklad 1:1 a pro poctivost: nový význam nevydáváme za doložený. Tvrzení z paměti nebo od Gemini se
-   před zápisem ověří v textu pramene (u Tiwazu se tak dvě ze tří ukázala jinak). Stránky životní runy se ze zákulisí nepíšou.
-5. Co heslo odkryje za rozpory v našich docs, zapíše se do něj a neřeší se potichu.
+## 9. The rune entry: what belongs in it and what does not ✅
+Owner: everything is written into the encyclopedia and that is our source of truth · we do not want in it what is not valid; the first proposal must be clean.
+0. ✅ **The entry is only in English and Icelandic** (owner 2026-12-15: the encyclopedia is strictly in EN and IS; `RUNAR_DECISIONS.md` 2026-12-15 (1) and (3)):
+   two files founded together, `<runa>.md` and `<runa>.is.md`; no Czech content is made. Tiwaz is still in Czech and will be converted
+   once the owner approves the structure.
+1. Only what is valid is in the entry. 🔶 Structure after Isa: identity · meaning without images · what the words mean and how the rune differs from similar ones · too much and missing ·
+   life situations · images · texts by layer · approved definitions · beside other runes · tempo and voice · guardrails · backstage, contradictions.
+2. **A rejected text does not belong in the entry** — it stays in the lab's work sheet. When a text falls, it is deleted from the entry in the same commit.
+3. Every item has an origin (owner · source · our interpretation · unverified) and a state (approved · proposal · store).
+4. **Backstage (sources)** is for 1:1 interpretation and for honesty: we do not pass off a new meaning as attested. Claims from memory or from Gemini are
+   verified in the source text before they are written down (for Tiwaz two of three turned out differently). Life-rune pages are not written from the backstage.
+5. Whatever contradictions in our docs the entry uncovers are written into it and not resolved quietly.
 
-## 10. Na čem je postup vyzkoušený
-1. **Tiwaz** (runa s mýtem): portrét a devět stránek, znění schválil owner jako definice. Vzor: `docs/runy/tiwaz.md`.
-2. **Isa** (těžká runa bez mýtu): osm otázek dalo sedm textů, každý na jiné odpovědi. Owner: věty dobré jako definice, portrét
-   jako čtení neplyne → oddíl 4a. Učebnicový obraz (led) owner odmítl → oddíl 2a a 4 bod 6; nová stavba hesla a portrét na ownera čekají, příběh odmítl.
-3. **Tři otázky navíc** (co dělá s vlastní chybou · co se stane, když se o ni ostatní opřou · v čem je její přesnost) vznikly
-   u Tiwazu; na Ise se přenesla jedna a stránku z ní owner odmítl. Do společných osmi nepatří.
-4. Slepý čtenář: platí část B (věty o lidech). Vlastní vzory z životní runy zatím nemá (`docs/postup-agenti.md`: staví se z ownerových verdiktů).
+## 10. What the procedure has been tried on
+1. **Tiwaz** (a rune with a myth): portrait and nine pages, the owner approved the wording as definitions. Model: `docs/runy/tiwaz.md`.
+2. **Isa** (a heavy rune without a myth): eight questions gave seven texts, each on a different answer. Owner: the sentences are good as definitions, the portrait
+   does not flow as a reading → section 4a. The textbook image (ice) the owner rejected → section 2a and 4 point 6; the new entry structure and portrait wait for the owner, the story he rejected.
+3. **Three extra questions** (what it does with its own mistake · what happens when others lean on it · what its precision lies in) arose
+   for Tiwaz; one carried over to Isa and the owner rejected the page made from it. They do not belong among the shared eight.
+4. Blind reader: part B applies (sentences about people). It has no patterns of its own from the life rune yet (`docs/postup-agenti.md`: built from the owner's verdicts).
 
-## 11. Vazby mezi runami pro výklady 🔶 (recept vyčtený z toho, jak je staví Gemini)
-Owner 2026-12-14: interakce mezi runami se budou hodit pro spready; *„je dobre vedet jak je gemini vytvoril at mame stejny ci
-podobny styl.“* Do hesla runy patří do zásoby; jsou to naše výklady, ne tradice.
-1. **Runa před:** jedním slovem, co dává, a jednou větou, proč to samo nestačí (*jasnost sama nic nezmění*).
-2. **Co s tím udělá naše runa:** jedno sloveso a obraz obou run naráz (*slunce cestu osvítí, Tiwaz po ní vykročí*).
-3. **Posun pojmenovat „od … k …“** (*od vhledu k odpovědnosti · od pevné osy k bezpečnému prostoru*).
-4. **Závislost oběma směry:** čím se runa stane bez sousedky (*Tiwaz bez Berkany ztuhne v chladnou přísnost; péče bez Tiwazu se
-   rozdá bez hranic*). Soused tedy brání runě spadnout do vlastního stínu.
-5. **Jiné druhy vazby** (u Kenazu a Hagalazu): tření (opačná síla), měřítko (týž princip jinak velký), vyvážení (runa, která
-   brání přepálení). Vždy jedna věta.
-6. Širší řada čtyř run jako vývoj (*Algiz → Sowilo → Tiwaz → Berkana*) je už hodně volný výklad; brát opatrně.
+## 11. Links between runes for spreads 🔶 (recipe read off how Gemini builds them)
+Owner 2026-12-14: interactions between runes will be useful for spreads; it is good to know how Gemini created them, so that we have the same or
+a similar style. In the rune entry they belong to the store; they are our interpretations, not tradition.
+1. **The rune before:** in one word what it gives, and in one sentence why that alone is not enough (*clarity alone changes nothing*).
+2. **What our rune does with it:** one verb and an image of both runes at once (*the sun lights the path, Tiwaz steps out on it*).
+3. **Name the shift "from … to …"** (*from insight to responsibility · from a firm axis to a safe space*).
+4. **Dependence in both directions:** what the rune becomes without its neighbour (*Tiwaz without Berkana stiffens into cold severity; care without Tiwaz
+   gives itself away without limits*). So the neighbour keeps the rune from falling into its own shadow.
+5. **Other kinds of link** (for Kenaz and Hagalaz): friction (opposite force), scale (the same principle at a different size), balancing (a rune that
+   prevents overheating). Always one sentence.
+6. A wider row of four runes as a development (*Algiz → Sowilo → Tiwaz → Berkana*) is already a very loose interpretation; take it with care.

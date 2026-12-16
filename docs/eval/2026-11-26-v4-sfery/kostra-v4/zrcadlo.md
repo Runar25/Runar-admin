@@ -1,29 +1,29 @@
-# Karta V4: Zrcadlo
+# Card V4: Mirror
 
-**Stav:** STABILNÍ — směr i podoba platí; v appce nic není.
-**Co to je:** po čtení ho člověk symbolicky otočí a uvidí **jednu obecnou lidskou situaci ke sféře** (H122).
-**Před ním:** single čtení ([single.md](single.md)) · **po něm:** Lucerna 1 a 2 ([lucerna.md](lucerna.md)) · **kdo ho má:** od Standardu místo ✦ ([myslenka.md](myslenka.md), H126).
+**State:** STABLE — the direction and the form hold; nothing is in the app.
+**What it is:** after the reading the person symbolically turns it over and sees **one general human situation for the sphere** (H122).
+**Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, instead of ✦ ([myslenka.md](myslenka.md), H126).
 
-## Platí ve V4
-| co | pravidlo a proč | stav |
+## Valid in V4
+| what | rule and why | state |
 |---|---|---|
-| obsah | děj z obrazu přeložený na to, co se lidem děje, s prázdným místem, kam si každý dosadí svoje téma (H122) | ✅ |
-| dvě strany | **napřed opěrný bod**, tedy k čemu ta síla slouží nebo co drží, pak kde drhne. Není to útěcha ani pochvala (H128) | ✅ |
-| bez oblasti | **oblast života neříká**, jeviště se vybírá až v Lucerně 1 (H122; mění H101, H107 a H118: dřív se vybíralo tady a počet byl podle tarifu) | ✅ |
-| tvar | bez obrazu, bez rady a bez tvrzení, co člověk dělá; 1–2 věty, kolem 20 slov; nevyčerpá všechno a položí základ pro Lucernu (H122) | ✅ |
-| kdo píše | psané dopředu, bez modelu (H122) | ✅ |
-| lidská situace | její místo je Zrcadlo (H101); katalog [../knihovna/lidske-situace.md](../knihovna/lidske-situace.md) | ✅ |
-| ve výkladech | Zrcadlo výkladu se zkusí generované i psané dopředu ke středové runě (H134, karta [vyklady.md](vyklady.md)) | ✅ směr |
+| content | the action of the image translated into what happens to people, with an empty place where everyone puts in their own theme (H122) | ✅ |
+| two sides | **first a point of support**, that is, what the force serves or what it holds, then where it chafes. It is neither comfort nor praise (H128) | ✅ |
+| no area | **it does not name an area of life**; the stage is chosen only in Lantern 1 (H122; changes H101, H107 and H118: it used to be chosen here and the number depended on the tier) | ✅ |
+| shape | without the image, without advice and without a claim about what the person does; longer than the thought: 2–3 sentences, a starting length to be checked on samples, not a fixed limit; it does not exhaust everything and lays the ground for the Lantern (H122, H167) | ✅ |
+| who writes | written in advance, without a model (H122) | ✅ |
+| human situation | its place is the Mirror (H101); catalogue [`../knihovna/lidske-situace.md`](../knihovna/lidske-situace.md) | ✅ |
+| in spreads | the Mirror of a spread will be tried both generated and written in advance for the central rune (H134, card [vyklady.md](vyklady.md)) | ✅ direction |
 
-## Hluchá místa a otevřené
-| # | otevřené | odkud |
+## Gaps and open
+| # | open | from |
 |---|---|---|
-| 60 | **zkoušky pro Zrcadlo a Lucernu** nejsou; islandština nového řetězu taky ne | [../retezec-gemini.md](../retezec-gemini.md) oddíl 13 |
+| 60 | **there are no trials for the Mirror and the Lantern**; nor for the Icelandic of the new chain | [`../retezec-gemini.md`](../retezec-gemini.md) section 13 |
 
-### Nápady, které čekají
-| č. | nápad | odkud | jak ho vyzkoušet |
+### Waiting ideas
+| no. | idea | from | how to try it |
 |---|---|---|---|
-| N7 | **plynulé vyprávění** jako hlas Zrcadla | `docs/zasobnik.md` č. 1; do životní runy ne (H156) | jedno Zrcadlo oběma hlasy vedle sebe |
+| N7 | **flowing narration** as the voice of the Mirror | `docs/zasobnik.md` no. 1; not into the life rune (H156) | one Mirror in both voices side by side |
 
-## Podklady
-[../retezec-gemini.md](../retezec-gemini.md) (celý řetěz, chyby, ukázka) · [../zrcadlo-lucerna.md](../zrcadlo-lucerna.md) (📦 starší krok) · [../zrcadleni-psychologie.md](../zrcadleni-psychologie.md) (📦 rešerše)
+## Sources
+[`../retezec-gemini.md`](../retezec-gemini.md) (the whole chain, errors, a sample) · [`../zrcadlo-lucerna.md`](../zrcadlo-lucerna.md) (📦 older step) · [`../zrcadleni-psychologie.md`](../zrcadleni-psychologie.md) (📦 research)

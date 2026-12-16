@@ -256,8 +256,8 @@ def blok_kostra_v4():
     radky = [orez(x, 260) for x in (r.stdout or '').strip().split('\n') if x.strip()]
     if not radky:
         return ''
-    return ('KOSTRA V4 — rozcestník docs/eval/2026-11-26-v4-sfery/kostra-v4.md, karty v kostra-v4/. Pracuješ na V4? Karta pojmu V POHYBU → tvůj lab; '
-            'nový pojem = řádek Na stole:\n' + '\n'.join('  ' + x for x in radky[:8]))
+    return ('KOSTRA V4 — rozcestník docs/eval/2026-11-26-v4-sfery/kostra-v4.md, karty v kostra-v4/. Pracuješ na V4? Karta pojmu MOVING → tvůj lab (karty jsou EN, H169); '
+            'nový pojem = řádek On the table:\n' + '\n'.join('  ' + x for x in radky[:8]))
 
 
 def sestav():

@@ -13,7 +13,7 @@
 //   - každý bod oddílu 2 historie (H<n>) má v kostra-v4-zdroje.json TYP a OVĚŘENO (proti čemu zkontrolován) — nový ownerův výrok neprojde
 //     do historie, dokud se neurčí, čím je, a neověří;
 //   - každé H citované v rozcestníku nebo kartě existuje v historii i v rejstříku;
-//   - PLATNÝ ŘÁDEK (rozcestník před „## Na stole“, karta mimo „## Hluchá místa a otevřené“) bez 🔶/❓ cituje aspoň jedno H typu
+//   - PLATNÝ ŘÁDEK (rozcestník před „## On the table“, karta mimo „## Gaps and open“) bez 🔶/❓ cituje aspoň jedno H typu
 //     rozhodnutí/směr a žádné H typu otázka/pochybnost/přemýšlení/příklad/hodnocení;
 //   - přebité H (pole prekonano) smí stát jen na řádku, který cituje i to, co ho přebilo;
 //   - ORIGINÁL (2026-12-08): bod od H100 má doslovnou citaci a pole puvod, které zapíše scripts/utils/citace_ownera.py (kde to owner řekl, jestli to nebyla
@@ -24,21 +24,21 @@
 //     (do 2026-12-13 se strop měřil jen v řádcích a obcházel se řádky o 1 300 znacích);
 //   - v platných řádcích žádná citace v uvozovkách „…“ delší než 10 slov — ownerova slova bydlí v historii (owner 2026-12-03: „pokud tam jsou
 //     moje slova čistě zapsaná bez pořádného popisu, je to pravděpodobně špatně“);
-//   - KARTY: každá má řádek **Stav:** STABILNÍ | V POHYBU | ODLOŽENO; V POHYBU míří odkazem na existující soubor (lab, kde se pracuje);
-//     každá je v tabulce „## Karty“ rozcestníku se stejným stavem; karta, na kterou rozcestník odkazuje, existuje;
+//   - KARTY: každá má řádek **State:** STABLE | MOVING | POSTPONED; MOVING míří odkazem na existující soubor (lab, kde se pracuje);
+//     každá je v tabulce „## Cards“ rozcestníku se stejným stavem; karta, na kterou rozcestník odkazuje, existuje;
 //   - BLOK Z KÓDU: <!-- kod:ID --> … <!-- /kod --> v kartě musí sedět s tím, co z kódu vyčte KOD[ID]; zastaralý blok se hlásí na KARTĚ
 //     i na ZDROJOVÉM SOUBORU kódu, takže zastaví commit, který hodnotu v kódu mění (obnova: --kod). Pre-commit nic sám nepřepisuje:
 //     ve sdíleném stromě by do cizího commitu přibalil necommitnutou práci jiné session na kartě;
 //   - MAPA (owner 2026-12-06, H83: „v kostře má být všechno … pokud je něco nezařazeného, musíme to zařadit tak, abychom to mohli vidět“):
-//     každý .md/.json labu V4 a Kenazu má odkaz v „## Mapa“ (karty v kostra-v4/ ne — ty vede tabulka Karty), každý rozhovor řádek
+//     každý .md/.json labu V4 a Kenazu má odkaz v „## Map“ (karty v kostra-v4/ ne — ty vede tabulka Karty), každý rozhovor řádek
 //     v konzultace/README.md, lab od 2026-11-26, který mluví o V4, je v mapě a žádný odkaz mapy nemíří do prázdna. Mimo mapu: data testů
 //     (t0–t4b, test-zameny), stare/, skripty/. Rozcestník ani karty neodkazují do archivu (H86).
 //   - CELÝ RÚNAR (2026-12-14, owner „v kostře nám chybí životní runa! projdi celého Rúnara a zjisti, co ještě chybí“): kostra vznikala
-//     z pojmů labu, ne z appky — životní runa z ní vypadla při přestavbě 2026-12-03 a nikdo si toho nevšiml. Oddíl „## Celý Rúnar“ musí
+//     z pojmů labu, ne z appky — životní runa z ní vypadla při přestavbě 2026-12-03 a nikdo si toho nevšiml. Oddíl „## All of Rúnar“ musí
 //     jmenovat každou záložku appky (`atab_*` v anglickém UI_TEXT, `v2/runar-translations.js` — nová záložka bez řádku = FAIL) a každý
-//     jeho řádek míří na kartu, nebo nese „❓ <čísla>“ otázek, které v kartě nebo v „Otevřené napříč“ opravdu jsou.
+//     jeho řádek míří na kartu, nebo nese „❓ <čísla>“ otázek, které v kartě nebo v „Open across cards“ opravdu jsou.
 //   - ČIDLO (--cidlo, karta session; nezastaví): lab V4, do kterého se za 14 dní commitovalo, a přitom není v řádku Stav žádné karty ani
-//     Na stole → POZOR; karta V POHYBU, jejíž cíl 14 dní stojí → POZOR „visí“. Hranice: lab s „**Stav labu:** uzavřeno“ v README se
+//     Na stole → POZOR; karta MOVING, jejíž cíl 14 dní stojí → POZOR „visí“. Hranice: lab s „**Stav labu:** uzavřeno“ v README se
 //     neohlásí; stroj nepozná, jestli práce skončila — stav nastavuje session.
 // Životní cyklus: rozcestník, karty nebo historie chybí → FAIL s důvodem; řádek bez H se nehlídá (jádro, odkazy na D a soubory);
 // nové H v historii bez záznamu = FAIL.
@@ -54,7 +54,8 @@ const K = DIR + 'kostra-v4.md', KARTY = DIR + 'kostra-v4/';
 const PLATNE_TYPY = ['rozhodnutí', 'pokyn', 'směr'];
 const MAX_CITACE = 10;
 const MAX_ROZCESTNIK = 90, MAX_KARTA = 70, MAX_ZNAKU = 700;
-const STAVY = ['STABILNÍ', 'V POHYBU', 'ODLOŽENO'];
+// 2026-12-16 (CODE-tune, owner H169 „všechno, z čeho se čerpá“ do EN a IS): karty a rozcestník jsou anglicky, nadpisy a stavy taky
+const STAVY = ['STABLE', 'MOVING', 'POSTPONED'];
 const TYPY = ['rozhodnutí', 'pokyn', 'směr', 'otázka', 'pochybnost', 'přemýšlení', 'příklad', 'hodnocení'];
 
 function hVHistorii(hist) {
@@ -112,16 +113,16 @@ const oddil = (text, nadpis) => {   // text oddílu „## <nadpis>…“ až po 
   return text.slice(i, j < 0 ? undefined : j);
 };
 const bezKodu = (t) => t.replace(/<!-- kod:[\w-]+ -->[\s\S]*?<!-- \/kod -->/g, '');
-// platná část: rozcestník od prvního „## “ po „## Na stole“; karta celá kromě „## Hluchá místa a otevřené“ a bloku z kódu
+// platná část: rozcestník od prvního „## “ po „## On the table“; karta celá kromě „## Gaps and open“ a bloku z kódu
 function platnaCast(cesta, text) {
   if (cesta === K) {
-    const a = text.search(/^## /m), b = text.search(/^## Na stole/m);
+    const a = text.search(/^## /m), b = text.search(/^## On the table/m);
     return a < 0 || b < 0 ? '' : text.slice(a, b);
   }
-  const hl = oddil(text, 'Hluchá místa a otevřené');
+  const hl = oddil(text, 'Gaps and open');
   return bezKodu(hl ? text.replace(hl, '') : text);
 }
-const stavKarty = (text) => { const m = text.match(/^\*\*Stav:\*\* (STABILNÍ|V POHYBU|ODLOŽENO)(?=\s|$)(.*)$/m); return m ? { stav: m[1], zbytek: m[2] } : null; };
+const stavKarty = (text) => { const m = text.match(/^\*\*State:\*\* (STABLE|MOVING|POSTPONED)(?=\s|$)(.*)$/m); return m ? { stav: m[1], zbytek: m[2] } : null; };
 
 // soubory = { cesta: text } — rozcestník (K) a karty (KARTY*.md); je(cesta) = existuje
 function zkontrolujKostru(soubory, hist, rej, je) {
@@ -130,11 +131,11 @@ function zkontrolujKostru(soubory, hist, rej, je) {
   const vHist = hVHistorii(hist);
   const roz = soubory[K];
   if (roz == null) return [K + ': chybí rozcestník kostry V4'];
-  for (const n of ['Na stole', 'Karty', 'Mapa']) if (oddil(roz, n) == null) v.push(K + ': chybí oddíl „## ' + n + '“');
+  for (const n of ['On the table', 'Cards', 'Map']) if (oddil(roz, n) == null) v.push(K + ': chybí oddíl „## ' + n + '“');
   const karty = Object.keys(soubory).filter((c) => c !== K);
   if (!karty.length) v.push(KARTY + ': žádná karta — kostra je rozcestník a karty pojmů (2026-12-13)');
   // tabulka Karty v rozcestníku ↔ karty na disku
-  const tab = oddil(roz, 'Karty') || '', vTabulce = {};
+  const tab = oddil(roz, 'Cards') || '', vTabulce = {};
   for (const r of tab.split('\n')) {
     const m = r.match(/^\|\s*\[[^\]]+\]\((kostra-v4\/[^)]+)\)[^|]*\|[^|]*\|\s*([^|]+?)\s*\|/);
     if (m) vTabulce[DIR + m[1]] = m[2];
@@ -142,13 +143,13 @@ function zkontrolujKostru(soubory, hist, rej, je) {
   for (const c of Object.keys(vTabulce)) if (!soubory[c] && !je(c)) v.push(K + ': tabulka Karty odkazuje na ' + c + ', která neexistuje');
   for (const c of karty) {
     const st = stavKarty(soubory[c]);
-    if (!st) { v.push(c + ': karta bez řádku „**Stav:** STABILNÍ | V POHYBU | ODLOŽENO“'); continue; }
-    if (st.stav === 'V POHYBU') {
+    if (!st) { v.push(c + ': karta bez řádku „**State:** STABLE | MOVING | POSTPONED“'); continue; }
+    if (st.stav === 'MOVING') {
       const cile = odkazy(st.zbytek, path.posix.dirname(c) + '/');
-      if (!cile.size) v.push(c + ': V POHYBU bez odkazu na lab, kde se pracuje');
-      for (const o of cile) if (!je(o)) v.push(c + ': V POHYBU míří na ' + o + ', který neexistuje');
+      if (!cile.size) v.push(c + ': MOVING bez odkazu na lab, kde se pracuje');
+      for (const o of cile) if (!je(o)) v.push(c + ': MOVING míří na ' + o + ', který neexistuje');
     }
-    if (!(c in vTabulce)) v.push(c + ': karta není v tabulce „## Karty“ rozcestníku');
+    if (!(c in vTabulce)) v.push(c + ': karta není v tabulce „## Cards“ rozcestníku');
     else if (vTabulce[c] !== st.stav) v.push(K + ': tabulka Karty má u ' + path.posix.basename(c) + ' stav „' + vTabulce[c] + '“, karta „' + st.stav + '“');
     const n = soubory[c].split('\n').length;
     if (n > MAX_KARTA) v.push(c + ': karta má ' + n + ' řádků (strop ' + MAX_KARTA + ') — detail patří do podkladu, karta nese, co platí a proč');
@@ -204,27 +205,27 @@ function zalozkyZKodu(text) {
   return z;
 }
 function zkontrolujCelyRunar(soubory, zalozky) {
-  const v = [], roz = soubory[K] || '', o = oddil(roz, 'Celý Rúnar');
-  if (o == null) return [K + ': chybí oddíl „## Celý Rúnar“ — každá část appky a kde o ní V4 rozhoduje (owner 2026-12-14: v kostře chyběla životní runa)'];
+  const v = [], roz = soubory[K] || '', o = oddil(roz, 'All of Rúnar');
+  if (o == null) return [K + ': chybí oddíl „## All of Rúnar“ — každá část appky a kde o ní V4 rozhoduje (owner 2026-12-14: v kostře chyběla životní runa)'];
   if (zalozky == null) return [PREKLADY + ': nejde přečíst — nelze ověřit, že kostra zná každou záložku appky'];
   if (!Object.keys(zalozky).length) return [PREKLADY + ': žádný klíč atab_* — nelze ověřit, že kostra zná každou záložku appky (změnil se tvar UI_TEXT?)'];
-  const radky = o.split('\n').filter((r) => /^\|/.test(r) && !/^\|\s*-/.test(r) && !/^\|\s*část appky\s*\|/.test(r));
+  const radky = o.split('\n').filter((r) => /^\|/.test(r) && !/^\|\s*-/.test(r) && !/^\|\s*part of the app\s*\|/.test(r));
   for (const [k, lbl] of Object.entries(zalozky))
     if (!radky.some((r) => r.startsWith('| ' + lbl))) {
-      v.push(K + ': záložka appky „' + lbl + '“ (atab_' + k + ') nemá v „## Celý Rúnar“ řádek — napiš, kde o ní V4 rozhoduje (karta, nebo ❓ s číslem otázky)');
+      v.push(K + ': záložka appky „' + lbl + '“ (atab_' + k + ') nemá v „## All of Rúnar“ řádek — napiš, kde o ní V4 rozhoduje (karta, nebo ❓ s číslem otázky)');
       // i na zdroji: pre-commit zastaví commit souboru, jehož cesta stojí na začátku řádku FAIL — nová záložka neprojde bez řádku v kostře
-      v.push(PREKLADY + ': záložka atab_' + k + ' („' + lbl + '“) chybí v kostře V4 (' + K + ', oddíl „Celý Rúnar“)');
+      v.push(PREKLADY + ': záložka atab_' + k + ' („' + lbl + '“) chybí v kostře V4 (' + K + ', oddíl „All of Rúnar“)');
     }
-  // otevřené otázky: řádky tabulek v „Hluchá místa a otevřené“ karet a v „Otevřené napříč“ rozcestníku
-  const otevrene = [oddil(roz, 'Otevřené napříč') || ''];
-  for (const c of Object.keys(soubory)) if (c !== K) otevrene.push(oddil(soubory[c], 'Hluchá místa a otevřené') || '');
+  // otevřené otázky: řádky tabulek v „Gaps and open“ karet a v „Open across cards“ rozcestníku
+  const otevrene = [oddil(roz, 'Open across cards') || ''];
+  for (const c of Object.keys(soubory)) if (c !== K) otevrene.push(oddil(soubory[c], 'Gaps and open') || '');
   const cisla = new Set();
   for (const t of otevrene) for (const r of t.split('\n')) { const m = r.match(/^\|([^|]+)\|/); if (m) for (const c of m[1].match(/\d+/g) || []) cisla.add(c); }
   for (const r of radky) {
     const kde = K + '  „' + r.slice(0, 50) + '…“';
     const q = r.match(/❓\s*([\d,\s]+)/);
     if (!/\]\(kostra-v4\/[^)]+\.md\)/.test(r) && !q) v.push(kde + '  řádek Celého Rúnara bez karty i bez ❓ otázky — kde o té části V4 rozhoduje?');
-    if (q) for (const c of q[1].match(/\d+/g) || []) if (!cisla.has(c)) v.push(kde + '  ❓ ' + c + ' není v žádné kartě („Hluchá místa a otevřené“) ani v „Otevřené napříč“');
+    if (q) for (const c of q[1].match(/\d+/g) || []) if (!cisla.has(c)) v.push(kde + '  ❓ ' + c + ' není v žádné kartě („Gaps and open“) ani v „Open across cards“');
   }
   return v;
 }
@@ -237,17 +238,17 @@ function odkazy(text, dir) {
 }
 // svet = { soubory: [cesty labu V4 a Kenazu], laby: [{ readme, v4, uzavreno }], je: (cesta) => existuje }
 function zkontrolujMapu(roz, konz, svet) {
-  const v = [], m = oddil(roz, 'Mapa');
-  if (m == null) return [K + ': chybí oddíl „## Mapa“ (H83) — bez něj nejde nic dohledat'];
+  const v = [], m = oddil(roz, 'Map');
+  if (m == null) return [K + ': chybí oddíl „## Map“ (H83) — bez něj nejde nic dohledat'];
   const mapa = odkazy(m, DIR), rozh = odkazy(konz || '', DIR + 'konzultace/');
   for (const o of mapa) if (!svet.je(o)) v.push(K + ': Mapa odkazuje na ' + o + ', který neexistuje');
   for (const f of svet.soubory) {
-    if (f === K || f.startsWith(KARTY) || /\/(t\d\w*|test-zameny|stare|skripty)\//.test(f)) continue;
+    if (f === K || f.startsWith(KARTY) || /\.is\.md$/.test(f) || /\/(t\d\w*|test-zameny|stare|skripty)\//.test(f)) continue;
     if (/\/konzultace\//.test(f)) {
       if (/\.(md|txt)$/.test(f) && !/\/README\.md$/.test(f) && !rozh.has(f)) v.push(f + ': rozhovor bez řádku v ' + DIR + 'konzultace/README.md (téma a kde je zpracovaný)');
-    } else if (/\.(md|json)$/.test(f) && !mapa.has(f)) v.push(f + ': není v Mapě kostry V4 — přidej řádek ke své části, nebo do „Nezařazené“ s tím, kdy to projít');
+    } else if (/\.(md|json)$/.test(f) && !mapa.has(f)) v.push(f + ': není v Map kostry V4 — přidej řádek ke své části, nebo do „Nezařazené“ s tím, kdy to projít');
   }
-  for (const l of svet.laby) if (l.v4 && ![...mapa].some((x) => x.startsWith(path.posix.dirname(l.readme)))) v.push(l.readme + ': lab mluví o V4, ale není v Mapě kostry V4');
+  for (const l of svet.laby) if (l.v4 && ![...mapa].some((x) => x.startsWith(path.posix.dirname(l.readme)))) v.push(l.readme + ': lab mluví o V4, ale není v Map kostry V4');
   return v;
 }
 // Každá výměna uloženého rozhovoru má řádek, co s ní (2026-12-08, owner: „co ještě jsi nepřevzal, mě o tom neinformoval?“): lab z 28 výměn ohlásil jen tři
@@ -282,12 +283,12 @@ const KOD = {
     zdroje: ['v2/runar-config.js', 'v2/runar-character.js'],
     text(root) {
       const T = nactiKonfig(root), ch = fs.readFileSync(path.join(root, 'v2/runar-character.js'), 'utf8');
-      const r = ['| tarif | ✦ pod čtením (`TIERS.*.reading_thought`) | Asků po čtení (`asks_per_reading`) |', '|---|---|---|'];
-      for (const k of ['free_trial', 'rune_seeker', 'standard', 'premium']) if (T[k]) r.push('| ' + T[k].label + ' (`' + k + '`) | ' + (T[k].reading_thought ? 'ano' : 'ne') + ' | ' + T[k].asks_per_reading + ' |');
+      const r = ['| tier | ✦ under the reading (`TIERS.*.reading_thought`) | Asks after a reading (`asks_per_reading`) |', '|---|---|---|'];
+      for (const k of ['free_trial', 'rune_seeker', 'standard', 'premium']) if (T[k]) r.push('| ' + T[k].label + ' (`' + k + '`) | ' + (T[k].reading_thought ? 'yes' : 'no') + ' | ' + T[k].asks_per_reading + ' |');
       const m = ch.match(/var _THOUGHT_SOURCE = \{([^}]*)\}/);
-      const zdroj = m ? m[1].split(',').map((x) => x.trim().replace(/:\s*/, ' ')).filter(Boolean).join(' · ') : '(nenalezeno — _THOUGHT_SOURCE v runar-character.js chybí)';
-      const ma = (j) => (new RegExp('(var|function) ' + j + '\\b').test(ch) ? '`' + j + '`' : '(chybí ' + j + ')');
-      return r.join('\n') + '\n\nZdrojová runa ✦ ve výkladech (`_THOUGHT_SOURCE`, pořadí runy ve výkladu od 0): ' + zdroj + '. Zadání ✦ výkladu: ' + ma('THOUGHT_LINE_VYKLAD') + ' · Kříž anglicky: ' + ma('THOUGHT_LINE_KRIZ_EN') + '.';
+      const zdroj = m ? m[1].split(',').map((x) => x.trim().replace(/:\s*/, ' ')).filter(Boolean).join(' · ') : '(not found — _THOUGHT_SOURCE missing in runar-character.js)';
+      const ma = (j) => (new RegExp('(var|function) ' + j + '\\b').test(ch) ? '`' + j + '`' : '(missing ' + j + ')');
+      return r.join('\n') + '\n\nSource rune of ✦ in spreads (`_THOUGHT_SOURCE`, position of the rune in the spread from 0): ' + zdroj + '. Prompt for ✦ in spreads: ' + ma('THOUGHT_LINE_VYKLAD') + ' · Cross in English: ' + ma('THOUGHT_LINE_KRIZ_EN') + '.';
     },
   },
 };
@@ -315,7 +316,7 @@ function zkontrolujKod(soubory, root, opravit) {
 // ---------- čidlo: kde se pracuje (nezastaví) ----------
 function cidlo(soubory, svet, posledni, ted) {
   const v = [], DEN = 86400, OKNO = 14 * DEN;
-  const roz = soubory[K] || '', stul = oddil(roz, 'Na stole') || '';
+  const roz = soubory[K] || '', stul = oddil(roz, 'On the table') || '';
   const cileStavu = new Set();
   for (const c of Object.keys(soubory)) {
     if (c === K) continue;
@@ -323,9 +324,9 @@ function cidlo(soubory, svet, posledni, ted) {
     if (!st) continue;
     const cile = [...odkazy(st.zbytek, path.posix.dirname(c) + '/')];
     cile.forEach((x) => cileStavu.add(x));
-    if (st.stav === 'V POHYBU' && cile.length) {
+    if (st.stav === 'MOVING' && cile.length) {
       const t = Math.max(...cile.map((x) => posledni(x) || 0));
-      if (ted - t > OKNO) v.push('POZOR ' + c + ': V POHYBU, ale ' + cile.join(', ') + ' se ' + Math.floor((ted - t) / DEN) + ' dní nehýbe — práce skončila (STABILNÍ / ODLOŽENO), nebo visí?');
+      if (ted - t > OKNO) v.push('POZOR ' + c + ': MOVING, ale ' + cile.join(', ') + ' se ' + Math.floor((ted - t) / DEN) + ' dní nehýbe — práce skončila (STABLE / POSTPONED), nebo visí?');
     }
   }
   const naStole = odkazy(stul, DIR);
@@ -336,7 +337,7 @@ function cidlo(soubory, svet, posledni, ted) {
     const t = posledni(d) || 0;
     if (ted - t > OKNO) continue;
     const vidim = [...cileStavu, ...naStole].some((x) => x === d || x.startsWith(d + '/'));
-    if (!vidim) v.push('POZOR ' + d + ': za 14 dní se tu pracovalo (naposledy před ' + Math.floor((ted - t) / DEN) + ' dny), ale žádná karta ho nemá jako V POHYBU a není Na stole — přidej ho, nebo do README napiš „**Stav labu:** uzavřeno“');
+    if (!vidim) v.push('POZOR ' + d + ': za 14 dní se tu pracovalo (naposledy před ' + Math.floor((ted - t) / DEN) + ' dny), ale žádná karta ho nemá jako MOVING a není On the table — přidej ho, nebo do README napiš „**Stav labu:** uzavřeno“');
   }
   return v;
 }
@@ -349,9 +350,9 @@ function test() {
   const R = () => JSON.parse(JSON.stringify(rej));
   const X = '.m' + 'd';   // smyšlené názvy v ukázkách — kontrola odkazů v kódu je nemá brát jako skutečné dokumenty
   const KA = KARTY + 'a' + X, KB = KARTY + 'b' + X;
-  const roz0 = '# k\n## Cíl\n- platí (H1)\n## Karty\n| [a](kostra-v4/a' + X + ') | x | STABILNÍ |\n| [b](kostra-v4/b' + X + ') | y | V POHYBU |\n## Na stole\n| — |\n## Mapa\n| x |\n';
-  const ka0 = '# a\n**Stav:** STABILNÍ — x\n## Platí ve V4\n- věta 3 🔶 neověřeno (H2)\n- dřív H3, teď H4\n## Hluchá místa a otevřené\n| 1 | otázka (H2) |\n';
-  const kb0 = '# b\n**Stav:** V POHYBU → [lab](../../lab/README' + X + ')\n## Platí ve V4\n- nic\n';
+  const roz0 = '# k\n## Cíl\n- platí (H1)\n## Cards\n| [a](kostra-v4/a' + X + ') | x | STABLE |\n| [b](kostra-v4/b' + X + ') | y | MOVING |\n## On the table\n| — |\n## Map\n| x |\n';
+  const ka0 = '# a\n**State:** STABLE — x\n## Platí ve V4\n- věta 3 🔶 neověřeno (H2)\n- dřív H3, teď H4\n## Gaps and open\n| 1 | otázka (H2) |\n';
+  const kb0 = '# b\n**State:** MOVING → [lab](../../lab/README' + X + ')\n## Platí ve V4\n- nic\n';
   const S = (zm) => { const s = { [K]: roz0, [KA]: ka0, [KB]: kb0 }; if (zm) zm(s); return s; };
   const ZK = (s, h, r, je) => zkontrolujHistorii(h || hist, r || rej).concat(zkontrolujKostru(s, h || hist, r || rej, je || (() => true)));
   if (ZK(S()).length) sel.push('správná kostra neprošla: ' + ZK(S()).join(' · '));
@@ -390,14 +391,14 @@ function test() {
   utok('karta přerostla strop', S((s) => { s[KA] = s[KA] + '- řádek\n'.repeat(MAX_KARTA + 5); }));
   utok('řádek přes 1 300 znaků (dřívější obcházení stropu)', S((s) => { s[K] = s[K].replace('- platí (H1)', '- platí ' + 'slovo '.repeat(220) + '(H1)'); }));
   utok('dlouhá ownerova citace místo popisu', S((s) => { s[K] = s[K].replace('- platí (H1)', '- platí (H1): owner „tohle je jako kostra, která nás má provázet celým systémem, já chtěl robustní návrh“'); }));
-  utok('karta bez stavu', S((s) => { s[KA] = s[KA].replace('**Stav:** STABILNÍ — x\n', ''); }));
-  utok('neznámý stav', S((s) => { s[KA] = s[KA].replace('STABILNÍ — x', 'HOTOVO — x'); }));
-  utok('V POHYBU bez odkazu na lab', S((s) => { s[KB] = s[KB].replace(/→ \[lab\]\([^)]*\)/, '→ v labu'); }));
-  utok('V POHYBU míří do prázdna', S(), null, null, (p) => !/lab\/README/.test(p));
-  utok('karta mimo tabulku rozcestníku', S((s) => { s[KARTY + 'c' + X] = '# c\n**Stav:** STABILNÍ\n'; }));
-  utok('stav v tabulce se rozešel s kartou', S((s) => { s[K] = s[K].replace('| y | V POHYBU |', '| y | STABILNÍ |'); }));
-  utok('tabulka odkazuje na kartu, která není', S((s) => { s[K] = s[K].replace('## Na stole', '| [z](kostra-v4/z' + X + ') | z | STABILNÍ |\n## Na stole'); }), null, null, (p) => !/\/z\.md$/.test(p));
-  utok('rozcestník bez Na stole', S((s) => { s[K] = s[K].replace('## Na stole\n', ''); }));
+  utok('karta bez stavu', S((s) => { s[KA] = s[KA].replace('**State:** STABLE — x\n', ''); }));
+  utok('neznámý stav', S((s) => { s[KA] = s[KA].replace('STABLE — x', 'HOTOVO — x'); }));
+  utok('MOVING bez odkazu na lab', S((s) => { s[KB] = s[KB].replace(/→ \[lab\]\([^)]*\)/, '→ v labu'); }));
+  utok('MOVING míří do prázdna', S(), null, null, (p) => !/lab\/README/.test(p));
+  utok('karta mimo tabulku rozcestníku', S((s) => { s[KARTY + 'c' + X] = '# c\n**State:** STABLE\n'; }));
+  utok('stav v tabulce se rozešel s kartou', S((s) => { s[K] = s[K].replace('| y | MOVING |', '| y | STABLE |'); }));
+  utok('tabulka odkazuje na kartu, která není', S((s) => { s[K] = s[K].replace('## On the table', '| [z](kostra-v4/z' + X + ') | z | STABLE |\n## On the table'); }), null, null, (p) => !/\/z\.md$/.test(p));
+  utok('rozcestník bez Na stole', S((s) => { s[K] = s[K].replace('## On the table\n', ''); }));
   utok('žádná karta', { [K]: roz0 });
   utok('platná část karty stojí na archivu', S((s) => { s[KA] = s[KA].replace('- nic', '- nic').replace('## Platí ve V4\n', '## Platí ve V4\n- viz [x](../../../archive/v4/x' + X + ')\n'); }));
   // bloky z kódu
@@ -410,7 +411,7 @@ function test() {
     n++; if (zkontrolujKod({ [KA]: ok[KA].replace('\nA\n', '\nB\n') }, ROOT, true).nove[KA] !== ok[KA]) sel.push('--kod blok neobnoví');
     delete KOD.__test; }
   // mapa: nový dokument, rozhovor a lab bez zařazení, mrtvý odkaz — musí padnout; data testů, karty a lab bez V4 projdou
-  const mk = '# k\n## Mapa\n| a | [x](a' + X + ') · [k](../2026-12-01-kenaz-sfery/r' + X + ') · [l](../2026-12-09-lab/README' + X + ') · [z](konzultace/README' + X + ') |\n', kz = '| [g](g' + X + ') |';
+  const mk = '# k\n## Map\n| a | [x](a' + X + ') · [k](../2026-12-01-kenaz-sfery/r' + X + ') · [l](../2026-12-09-lab/README' + X + ') · [z](konzultace/README' + X + ') |\n', kz = '| [g](g' + X + ') |';
   const SV = (zm) => { const s = { soubory: [K, DIR + 'a' + X, KA, KENAZ + 'r' + X, DIR + 'konzultace/README' + X, DIR + 'konzultace/g' + X, DIR + 't1/cteni.json', DIR + 'knihovna/stare/b.json'],
     laby: [{ readme: 'docs/eval/2026-12-09-lab/README' + X, v4: true }, { readme: 'docs/eval/2026-12-09-ui/README' + X, v4: false }], je: () => true }; if (zm) zm(s); return s; };
   if (zkontrolujMapu(mk, kz, SV()).length) sel.push('správná mapa neprošla: ' + zkontrolujMapu(mk, kz, SV()).join(' · '));
@@ -426,25 +427,25 @@ function test() {
     if (zkontrolujRozhovor('r', rz, () => tb).length || zkontrolujRozhovor('r', 'starší rozhovor', () => '').length) sel.push('zpracovaný rozhovor neprošel');
     n++; if (!zkontrolujRozhovor('r', rz, () => tb.replace('| 8 | b |\n', '')).length) sel.push('výměna bez názoru');
     n++; if (!zkontrolujRozhovor('r', rz, () => '| 7 | a |\n| 8 | b |\n').length) sel.push('rozhovor bez tabulky návrhů'); }
-  // čidlo: lab v pohybu bez karty, karta V POHYBU nad mrtvým labem — musí ohlásit; lab na kartě, uzavřený a starý ne
+  // čidlo: lab v pohybu bez karty, karta MOVING nad mrtvým labem — musí ohlásit; lab na kartě, uzavřený a starý ne
   { const ted = 100 * 86400, sv = { laby: [{ readme: 'docs/eval/2026-12-20-x/README' + X, v4: true }] };
-    const roz = roz0, kb = KARTY + 'b' + X, sx = { [K]: roz, [kb]: '# b\n**Stav:** V POHYBU → [lab](../../2026-12-20-x/README' + X + ')\n' };
+    const roz = roz0, kb = KARTY + 'b' + X, sx = { [K]: roz, [kb]: '# b\n**State:** MOVING → [lab](../../2026-12-20-x/README' + X + ')\n' };
     const pos = (t) => () => t;
-    if (cidlo(sx, sv, pos(ted - 86400), ted).length) sel.push('čidlo: lab na kartě V POHYBU ohlášený');
+    if (cidlo(sx, sv, pos(ted - 86400), ted).length) sel.push('čidlo: lab na kartě MOVING ohlášený');
     n++; if (!cidlo({ [K]: roz }, sv, pos(ted - 86400), ted).length) sel.push('čidlo: lab v pohybu bez karty');
-    n++; if (!cidlo(sx, sv, pos(ted - 30 * 86400), ted).some((x) => /nehýbe/.test(x))) sel.push('čidlo: karta V POHYBU nad mrtvým labem');
+    n++; if (!cidlo(sx, sv, pos(ted - 30 * 86400), ted).some((x) => /nehýbe/.test(x))) sel.push('čidlo: karta MOVING nad mrtvým labem');
     if (cidlo({ [K]: roz }, { laby: [{ readme: sv.laby[0].readme, v4: true, uzavreno: true }] }, pos(ted - 86400), ted).length) sel.push('čidlo: uzavřený lab ohlášený'); }
   { // celý Rúnar
     const zal = { reading: 'RUNE READING', liferune: 'LIFE RUNE' };
-    const cr0 = '## Celý Rúnar\n| část appky | kde ve V4 |\n|---|---|\n| RUNE READING — single | [a](kostra-v4/a' + X + ') |\n| LIFE RUNE — runa | ❓ 1 |\n';
-    const C = (zm) => { const s = S((x) => { x[K] = x[K].replace('## Na stole', cr0 + '## Na stole'); }); if (zm) zm(s); return s; };
+    const cr0 = '## All of Rúnar\n| part of the app | where in V4 |\n|---|---|\n| RUNE READING — single | [a](kostra-v4/a' + X + ') |\n| LIFE RUNE — runa | ❓ 1 |\n';
+    const C = (zm) => { const s = S((x) => { x[K] = x[K].replace('## On the table', cr0 + '## On the table'); }); if (zm) zm(s); return s; };
     if (zkontrolujCelyRunar(C(), zal).length) sel.push('správný Celý Rúnar neprošel: ' + zkontrolujCelyRunar(C(), zal).join(' · '));
     const u = (jm, s, z) => { n++; if (!zkontrolujCelyRunar(s, z === undefined ? zal : z).length) sel.push(jm); };
-    u('záložka appky bez řádku v Celém Rúnaru (tak chyběla životní runa)', C((s) => { s[K] = s[K].replace('| LIFE RUNE — runa | ❓ 1 |\n', ''); }));
+    u('záložka appky bez řádku v All of Rúnar (tak chyběla životní runa)', C((s) => { s[K] = s[K].replace('| LIFE RUNE — runa | ❓ 1 |\n', ''); }));
     u('nová záložka v kódu, kostra ji nezná', C(), Object.assign({ tree: 'TREE OF LIFE' }, zal));
     u('řádek bez karty i bez otázky', C((s) => { s[K] = s[K].replace('| ❓ 1 |', '| zatím nic |'); }));
     u('❓ s číslem, které nikde není', C((s) => { s[K] = s[K].replace('| ❓ 1 |', '| ❓ 99 |'); }));
-    u('chybí oddíl Celý Rúnar', S());
+    u('chybí oddíl All of Rúnar', S());
     u('překlady nejdou přečíst', C(), null);
     u('v překladech žádná záložka', C(), {});
     n++; const zk = zalozkyZKodu("  atab_tree: 'TREE OF LIFE',\n  atab_tree: 'TRÉ LÍFSINS',\n");
@@ -459,7 +460,7 @@ function nactiKostru() {
   const s = {};
   const roz = cti(K);
   if (roz !== null) s[K] = roz;
-  try { for (const f of fs.readdirSync(path.join(ROOT, KARTY))) if (/\.md$/.test(f)) s[KARTY + f] = cti(KARTY + f); } catch (e) {}
+  try { for (const f of fs.readdirSync(path.join(ROOT, KARTY))) if (/\.md$/.test(f) && !/\.is\.md$/.test(f)) s[KARTY + f] = cti(KARTY + f); } catch (e) {}
   return s;
 }
 function posledniCommit(p) {
@@ -476,9 +477,9 @@ else if (arg === '--kod') {
   process.exit(v.length ? 1 : 0);
 } else if (arg === '--cidlo') {
   const s = nactiKostru(), radky = [];
-  for (const c of Object.keys(s)) if (c !== K) { const st = stavKarty(s[c]); if (st && st.stav === 'V POHYBU') radky.push('V POHYBU  ' + path.posix.basename(c) + st.zbytek); }
-  const stul = (oddil(s[K] || '', 'Na stole') || '').split('\n').filter((r) => /^\| [^-—|]/.test(r) && !/^\| co \|/.test(r));
-  for (const r of stul) radky.push('NA STOLE  ' + r);
+  for (const c of Object.keys(s)) if (c !== K) { const st = stavKarty(s[c]); if (st && st.stav === 'MOVING') radky.push('MOVING  ' + path.posix.basename(c) + st.zbytek); }
+  const stul = (oddil(s[K] || '', 'On the table') || '').split('\n').filter((r) => /^\| [^-—|]/.test(r) && !/^\| what \|/.test(r));
+  for (const r of stul) radky.push('ON THE TABLE  ' + r);
   radky.push(...cidlo(s, svetZDisku(), posledniCommit, Math.floor(Date.now() / 1000)));
   console.log(radky.join('\n'));
 } else {
@@ -495,5 +496,5 @@ else if (arg === '--kod') {
   if (s[K]) v.push(...zkontrolujCelyRunar(s, zalozkyZKodu(cti(PREKLADY))));
   for (const f of svetZDisku().soubory) if (/\/konzultace\/.*\.md$/.test(f)) v.push(...zkontrolujRozhovor(f, cti(f) || '', (p) => cti(p) || ''));
   if (v.length) { for (const x of v) console.log('FAIL  ' + x); process.exit(1); }
-  console.log('OK  kostra V4: rozcestník a ' + (Object.keys(s).length - 1) + ' karet — každý platný bod historie zapracovaný, pod stropy délky, platné řádky jen na ověřeném rozhodnutí nebo směru, stavy karet, bloky z kódu sedí, každý dokument v Mapě, každá záložka appky v Celém Rúnaru');
+  console.log('OK  kostra V4: rozcestník a ' + (Object.keys(s).length - 1) + ' karet — každý platný bod historie zapracovaný, pod stropy délky, platné řádky jen na ověřeném rozhodnutí nebo směru, stavy karet, bloky z kódu sedí, každý dokument v Map, každá záložka appky v All of Rúnar');
 }

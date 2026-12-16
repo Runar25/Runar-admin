@@ -185,7 +185,7 @@ def _karta(soubor):
         return '⚠️ karta ' + KARTY + soubor + ' neexistuje — oprav KOSTRA_POJMY v hooks/claude/runar-oznameni.py'
     radky = t.split('\n')
     nadpis = radky[0].lstrip('# ').strip()
-    vyber = [r for r in radky if r.startswith('**Stav:**') or r.startswith('**Co to je:**')]
+    vyber = [r for r in radky if r.startswith('**State:**') or r.startswith('**What it is:**')]
     return '▸ ' + nadpis + ' — přečti celou: ' + KARTY + soubor + '\n  ' + '\n  '.join(vyber)
 
 
@@ -206,7 +206,7 @@ def kostra_v4(hook):
     if not chci and not _re.search(r'kostr|nezarazen|na stole', ploche):
         return ''
     out = []
-    for z in ['- **Kruh**', '- **Zkouší se na Kenazu**']:
+    for z in ['- **Circle**', '- **Tested on Kenaz**']:   # 2026-12-16: rozcestník je EN (H169)
         i = next((k for k, r in enumerate(radky) if r.startswith(z)), None)
         if i is None:
             out.append('⚠️ řádek „' + z + '“ v rozcestníku kostry není — oprav hooks/claude/runar-oznameni.py')
@@ -216,16 +216,16 @@ def kostra_v4(hook):
             blok.append(radky[i + len(blok)])
         out.append(' '.join(x.strip() for x in blok))
     out += [_karta(k) for k in chci]
-    stul = [r for r in radky if r.startswith('| ') and not r.startswith('| co |') and not r.startswith('| — |')]
-    i = next((k for k, r in enumerate(radky) if r.startswith('## Na stole')), None)
+    stul = [r for r in radky if r.startswith('| ') and not r.startswith('| what |') and not r.startswith('| — |')]
+    i = next((k for k, r in enumerate(radky) if r.startswith('## On the table')), None)
     if i is not None:
         j = next((k for k in range(i + 1, len(radky)) if radky[k].startswith('## ')), len(radky))
-        stul = [r for r in radky[i:j] if r.startswith('| ') and not r.startswith('| co |') and not r.startswith('| — |')]
+        stul = [r for r in radky[i:j] if r.startswith('| ') and not r.startswith('| what |') and not r.startswith('| — |')]
         if stul:
             out.append('NA STOLE (rozcestník): ' + ' · '.join(stul))
     return ('KOSTRA V4 K TOMU, O ČEM OWNER PÍŠE (rozcestník ' + KOSTRA + ' + karty ' + KARTY + ') — odpověz a navrhuj podle karty; '
             'když jí ownerova zpráva odporuje, řekni to a oprav řádek KARTY, nestav vedle ní nic nového. Pracuješ-li na pojmu, dej kartě '
-            '**Stav:** V POHYBU → odkaz na lab; nový pojem bez karty = řádek „Na stole“. Než z ownerovy zprávy cokoli zapíšeš: '
+            '**State:** MOVING → odkaz na lab; nový pojem bez karty = řádek „On the table“. Než z ownerovy zprávy cokoli zapíšeš: '
             'python -X utf8 scripts/utils/citace_ownera.py --ukaz "<jeho slova>" (celá zpráva, na co odpovídal, jestli to nebyla otázka nebo '
             'text Gemini); co není jasné, se napřed zeptej:\n' + '\n'.join(out))
 

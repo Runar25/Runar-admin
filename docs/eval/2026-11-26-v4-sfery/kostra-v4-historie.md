@@ -431,6 +431,22 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      *„1. ano 2. ano 3. ano“* · *„mit jeste nekde misto kde se budou presne tam kam to patri vkladat tuhle podobne napady“* · *„nechci aby se dobre napady ztraceli!“* ·
      *„pokud je nikdo z vas neidentifikuje a nezapise tak ja na to zapomenu“*
 
+167. **Myšlenka ✦ je krátká, jedna věta; Zrcadlo je delší, 2–3 věty, délka se ověří na ukázkách**
+     (2026-12-16, odpověď na otázku 6 „Karta Zrcadla chce 1–2 věty, ty jsi 13. 12. řekl delší rozvedení. Platí delší?“):
+     *„myslenak je kratka 1 veta. zrcadlo musi byt delsi. 2-3 vety uvidime jak to bude vypadat.“*
+
+168. **Střed výkladu bez obrazu — spíš ne, jako ve v3**
+     (2026-12-16, odpověď na otázku 3 „Má mít střed výkladu obraz?“; owner se napřed zeptal, k čemu otázka je):
+     *„jestli spready tak spis ne. pokud se nemilim. tka v3 tak fungovala dlouho.“*
+
+169. **Všechno, z čeho se čerpá, do EN a IS hned — i mytologie; karty V4 vyřešit a domluvit se se session**
+     (2026-12-16, odpovědi na otázku 4 „Mám převést celou mytologii do EN hned, nebo až se z ní bude psát?“ a na opravu bodu 6
+     „karty V4 zůstávají česky, protože se na nich právě pracuje“): *„vsechno z ceho se cerpa.“* · *„tak to vyres! reknio jim to. se nejak domluvte.“*
+
+170. **Uvítací věty a „Where to start“ v první osobě zatím zůstávají**
+     (2026-12-16, odpověď na otázku 1 „Uvítací věty a okno Where to start mluví v první osobě, čtení nikdy. Nechat je, nebo přepsat?“):
+     *„1. zatim nechame.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

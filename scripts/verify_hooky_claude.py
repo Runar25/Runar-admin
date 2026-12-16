@@ -177,7 +177,7 @@ def over(d):
             x = py(d, 'runar-oznameni.py', {'session_id': SID + 'kv', 'prompt': text}, env=kenv).stdout
             return json.loads(x)['hookSpecificOutput']['additionalContext'] if x.strip() else ''
         r = kos('denni runa by nemel byt obraz, spis jako myslenka, navazana na sfery')
-        ok('kostra V4: zpráva bez diakritiky o runě dne ukáže její kartu, kartu ✦ i kruh', 'kostra-v4/runa-dne.md' in r and 'kostra-v4/myslenka.md' in r and '- **Kruh**' in r and '**Stav:**' in r, r[:200])
+        ok('kostra V4: zpráva bez diakritiky o runě dne ukáže její kartu, kartu ✦ i kruh', 'kostra-v4/runa-dne.md' in r and 'kostra-v4/myslenka.md' in r and '- **Circle**' in r and '**State:**' in r, r[:200])
         ok('kostra V4: každá hledaná karta existuje', 'neexistuje' not in kos('denni runa, myslenka, sfera, obraz, 3. veta, 4. veta, situace, kenaz, kostra, zrcadlo, lucerna, denik, emoce, vyklad, slepy ctenar') and 'v rozcestníku kostry není' not in kos('kostra'), 'oprav KOSTRA_POJMY')
         r = kos('zrcadlo je dalsi velmi zajimava feature a lucerna zatim zustane')
         ok('kostra V4: zpráva o Zrcadle a Lucerně ukáže jejich karty i pokyn přečíst originál', 'kostra-v4/zrcadlo.md' in r and 'kostra-v4/lucerna.md' in r and 'citace_ownera.py --ukaz' in r, r[:200])
@@ -192,7 +192,7 @@ def over(d):
         ok('kostra V4: zpráva o životní runě ukáže její kartu', 'kostra-v4/zivotni-runa.md' in r and 'neexistuje' not in r, r[:200])
         # 2026-12-13: výklady chyběly — owner o nich mluvil s CODE-read dva dny a kostra se nepřipomněla (kostra-stavba-navrh.md oddíl 1)
         r = kos('kompas a druhy vykladu podle toho s cim clovek prichazi')
-        ok('kostra V4: zpráva o výkladech ukáže kartu výkladů a její stav', 'kostra-v4/vyklady.md' in r and 'V POHYBU' in r, r[:200])
+        ok('kostra V4: zpráva o výkladech ukáže kartu výkladů a její stav', 'kostra-v4/vyklady.md' in r and 'MOVING' in r, r[:200])
         r = kos('takze si musime definovat co je to sfera', 'CODE-tune')
         ok('kostra V4: ke sféře karta sfér i single (volba sféry)', 'kostra-v4/sfery-a-obrazy.md' in r and 'kostra-v4/single.md' in r and 'neexistuje' not in r, r[:200])
         shutil.rmtree(tmpk, ignore_errors=True)

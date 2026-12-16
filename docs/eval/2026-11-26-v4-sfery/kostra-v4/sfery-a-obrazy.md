@@ -1,61 +1,61 @@
-# Karta V4: síly, sféry a obrazy (obsah runy)
+# V4 card: forces, spheres and images (the content of a rune)
 
-**Stav:** STABILNÍ — systém platí; Kenaz má 3 sféry, sféry dalších run čekají na ownera (37). Postup tvorby obrazu: [../system-obrazu.md](../system-obrazu.md).
-**Co to je:** z čeho čtení stojí. Runa má **síly**, **sféra** je jeden děj mezi nimi, **obraz** ten děj postaví na místo, které člověk zná.
-**Kde se používá:** volba sféry a věta 1 ([single.md](single.md)); sféra spojuje celý kruh (runa dne, ✦, Zrcadlo, Lucerna).
+**State:** STABLE — the system holds; Kenaz has 3 spheres, the spheres of the other runes wait for the owner (37). How an image is made: [`../system-obrazu.md`](../system-obrazu.md).
+**What it is:** what a reading stands on. A rune has **forces**, a **sphere** is one event between them, an **image** sets that event in a place the person knows.
+**Where it is used:** the choice of sphere and sentence 1 ([single.md](single.md)); the sphere ties the whole circle together (rune of the day, ✦, Mirror, Lantern).
 
-## Platí ve V4 — síly a sféry
-| co | pravidlo a proč | stav |
+## Valid in V4 — forces and spheres
+| what | rule and why | state |
 |---|---|---|
-| jak tomu lab rozumí | runa má několik **sil** (vrstev) — každá znamená něco v lidském životě a dá se ukázat víc fyzickými podobami (H56, H57) | ✅ |
-| sféra | jeden děj mezi silami (u Hagalazu: síla zvenčí během chvíle změní, na co se člověk spoléhal) — proto má runa víc sfér a každá ukazuje jinou stránku (H56, H57) | ✅ |
-| počet sfér | runa jich má tolik, kolik jí význam dovolí (H3), ale začíná se málem, aby člověk poznal, na co kliknout, a přidává se postupně; začít se dá se 2–3 sférami (H95) | ✅ |
-| jméno sféry | srozumitelné i bez znalosti run (H120); sféra je směr, kterým se na runu dá podívat, a má člověka zaujmout (H12) | ✅ |
-| záměna run | záměna s jinou runou není vada, protože člověk ví, jakou runu táhl (H32, D 2026-11-28 (1)); Kenaz bez sféry nemoci (H8) | ✅ |
-| zdroj významu | ownerovy popisy run (`RUNAR_POPISY_RUN.md`) jsou výchozí zdroj, ne jediný — síly a sféry z nich berou citace; další zdroje (klíčová slova v2, mytologie, cesty run, moderní významy) se proti nim ověří (H61) | ✅ |
-| souboj sil | **hypotéza, ověřuje se u každé sféry** (H71): sféra = dvě síly táhnou proti sobě. Ověřeno 2026-12-05 na 13 sférách: tah proti má každá, přímo v obraze jde souboj ukázat jen u 3 ([../kruh-rozbor.md](../kruh-rozbor.md) oddíl 14). Každá sféra nese zápis `souboj` v `knihovna/sfery-vrstvy.json` | ✅ zápis; 🔶 hypotéza |
-| Kolekce run | karta sféry jako hlubší vrstva u runy; napřed ukázka, pak rozhodnutí (H9, H100) | ✅ směr |
+| how the lab understands it | a rune has several **forces** (layers) — each means something in human life and can be shown in several physical forms (H56, H57) | ✅ |
+| sphere | one event between the forces (for Hagalaz: a force from outside changes within a moment what the person relied on) — so a rune has several spheres and each shows a different side (H56, H57) | ✅ |
+| number of spheres | a rune has as many as its meaning allows (H3), but it starts with few, so that the person knows what to click, and more are added step by step; one can start with 2–3 spheres (H95) | ✅ |
+| name of a sphere | understandable even without knowing the runes (H120); a sphere is a direction from which the rune can be looked at, and it should catch the person's interest (H12) | ✅ |
+| rune confusion | confusion with another rune is not a defect, because the person knows which rune they drew (H32, D 2026-11-28 (1)); Kenaz without a sphere of illness (H8) | ✅ |
+| source of meaning | the owner's rune descriptions (`RUNAR_POPISY_RUN.md`) are the starting source, not the only one — forces and spheres take quotations from them; other sources (v2 keywords, mythology, rune paths, modern meanings) are checked against them (H61) | ✅ |
+| clash of forces | **a hypothesis, tested for each sphere** (H71): sphere = two forces pulling against each other. Tested 2026-12-05 on 13 spheres: each has a counter-pull, but the clash can be shown directly in the image for only 3 ([`../kruh-rozbor.md`](../kruh-rozbor.md) section 14). Each sphere carries the entry `souboj` in `knihovna/sfery-vrstvy.json` | ✅ entry; 🔶 hypothesis |
+| Rune Collection | the sphere card as a deeper layer of a rune; first a sample, then a decision (H9, H100) | ✅ direction |
 
-## Platí ve V4 — obraz
-| co | pravidlo a proč | stav |
+## Valid in V4 — image
+| what | rule and why | state |
 |---|---|---|
-| obraz | postaví děj sféry na místo, které člověk zná, a má mít dynamiku mezi silami; nemusí to být činnost, čtenář může být pozorovatel (H55, H92) | ✅ |
-| podtext | co je v obraze, má něco představovat z lidské situace (prasklina v oblíbeném hrnku není závada na nádobí). Každé slovo umíme vysvětlit a má si místo zasloužit, ne však za každou cenu (atmosféra smí); ověří se testem (H100, H111) | ✅ |
-| knihovna | obraz je jednotka knihovny pod sférou: Rúnar vybírá ten, který člověk ještě nečetl, model ho jen upraví (H17); po přečtení všech obrazů sféry se jede znovu od začátku (H62) | ✅ |
-| týž začátek | týž začátek obrazu smí mít i jiná runa: věty 2–4 pak ukážou týž děj odjinud (H96). Dobré starší obrazy zůstanou, většina se opraví podle systému, další vzniknou nově (H24, H49) | ✅ |
-| rozmanitost | sada obrazů runy rozmanitá — stejné čtení dvakrát odradí (H2); dodáváme ho my a model ho jen upravuje, protože ověřit (i islandsky) jde jen hotový text (H14, H23) | ✅ |
-| poznat se | člověk se v obraze má poznat, pohlednice nestačí (H51, H54); napřed 1–3 nejsilnější obrazy se sférami jako základ (H51; „na sféru“ je výklad labu) | ✅ |
-| hmota | z **pěti domén** — Land, Craft, Hearth, Wayfaring, Body — ne jen Land a Craft; moderní technika zatím ne (D 2026-12-02 (5)); termoska, spacák nebo teplá bunda smí, auto, telefon, traktor ne (H130) | ✅ |
-| čas a svátky | roční období zatím neřešíme plošně, kde ho runa potřebuje (Isa, zimní věta Wunja), smí být (H38, H112); **svátek** smí jen týden před ním a po něm a každému nejvýš jednou za rok (H98); žádný údaj, jak dlouho to trvá (H76) | ✅ |
-| počty a fyzika | počtu se vyhnout, když není potřeba, a fyzika musí sedět (H92, [../system-obrazu.md](../system-obrazu.md) oddíl 9) | ✅ |
-| délka | **nejvýš 16 slov**, kolem 10 orientačně — delší je příběh, který model převypráví (D 2026-12-05 (12), (13)) | ✅ |
-| co s ním udělá model | obraz vždy dá do věty 1, často doslova, a přidá 5–7 vlastních slov; když obraz nemá, na co úhel nebo věta 3 ukáže, model to vymyslí. Proto se u každého obrazu napřed zapíše odhad (system-obrazu.md oddíl 8, H64) | ✅ |
-| vzory | **vzor citu** — malé dítě dá poslední sušenku, kterou má samo rádo; měřítko, ne předloha (H58, H59, H109). **Vzory prostředí** (pláž, výšlap, les, krb) jsou místa, která zná skoro každý; samy o runě nic neříkají. Pochválené: [../knihovna/pochvalene-obrazy.json](../knihovna/pochvalene-obrazy.json) | ✅ |
-| lidská situace | archetyp situace **není obraz** (H75, H79, H82): neskládá se z vrstev a větu 1 nenahradí. Její místo je Zrcadlo (H101), dál Lucerna a karta sféry (H100); ve větách 2 a 3 jen jako podklad (návrh labu) | ✅ |
-| známky | každý vstup, nejen obraz, má známku přímo v datech (H39); známku A dává jen owner ([../knihovna/README.md](../knihovna/README.md)) | ✅ |
-| fakta | musí sedět s tím, co člověk zná; jednotky metrické (H42, H56). Pravda = zkušenost člověka (fyzika, příroda, běžný život); islandská příroda je zdroj, ne místo, které obraz tvrdí (H63) | ✅ |
+| image | sets the event of the sphere in a place the person knows, and should have dynamics between the forces; it need not be an activity, the reader can be an observer (H55, H92) | ✅ |
+| subtext | what is in the image should stand for something in a human situation (a crack in a favourite mug is not a fault in the dishes). We can explain every word and each must earn its place, though not at any price (atmosphere is allowed); checked by a test (H100, H111) | ✅ |
+| library | an image is a unit of the library under a sphere: Rúnar picks one the person has not read yet, the model only adjusts it (H17); once all images of a sphere have been read, it starts again from the beginning (H62) | ✅ |
+| same beginning | another rune may have the same beginning of an image: sentences 2–4 then show the same event from elsewhere (H96). Good older images stay, most are fixed by the system, more are made new (H24, H49) | ✅ |
+| variety | the set of images of a rune is varied — the same reading twice puts people off (H2); we supply the image and the model only adjusts it, because only a finished text can be checked (Icelandic too) (H14, H23) | ✅ |
+| recognising oneself | the person should recognise themselves in the image, a postcard is not enough (H51, H54); first the 1–3 strongest images with spheres as a base (H51; "per sphere" is the lab's reading) | ✅ |
+| matter | from **five domains** — Land, Craft, Hearth, Wayfaring, Body — not only Land and Craft; no modern technology for now (D 2026-12-02 (5)); a thermos, a sleeping bag or a warm jacket are allowed, a car, a phone, a tractor are not (H130) | ✅ |
+| time and holidays | seasons are not handled across the board for now; where a rune needs one (Isa, the winter sentence of Wunjo) it is allowed (H38, H112); a **holiday** only in the week before and after it, and for each person at most once a year (H98); no statement of how long something lasts (H76) | ✅ |
+| numbers and physics | avoid a number when it is not needed, and the physics must be right (H92, [`../system-obrazu.md`](../system-obrazu.md) section 9) | ✅ |
+| length | **at most 16 words**, around 10 as a guide — anything longer is a story the model retells (D 2026-12-05 (12), (13)) | ✅ |
+| what the model does with it | the model always puts the image into sentence 1, often word for word, and adds 5–7 words of its own; when the image has nothing for the angle or sentence 3 to point at, the model invents it. So for each image an estimate is written down first (`system-obrazu.md` section 8, H64) | ✅ |
+| models | **model of feeling** — a small child gives away the last biscuit, one they like themselves; a measure, not a template (H58, H59, H109). **Models of setting** (beach, hike, forest, fireplace) are places nearly everyone knows; by themselves they say nothing about the rune. Praised: [`../knihovna/pochvalene-obrazy.json`](../knihovna/pochvalene-obrazy.json) | ✅ |
+| human situation | the archetype of a situation **is not an image** (H75, H79, H82): it is not built from layers and does not replace sentence 1. Its place is the Mirror (H101), then the Lantern and the sphere card (H100); in sentences 2 and 3 only as a basis (lab proposal) | ✅ |
+| grades | every input, not only an image, has a grade right in the data (H39); grade A is given only by the owner ([`../knihovna/README.md`](../knihovna/README.md)) | ✅ |
+| facts | must match what the person knows; metric units (H42, H56). Truth = the person's experience (physics, nature, everyday life); Icelandic nature is a source, not a place the image claims to be (H63) | ✅ |
 
-## Runy
-| runa | vrstvy a sféry | obrazy | stav |
+## Runes
+| rune | layers and spheres | images | state |
 |---|---|---|---|
-| Kenaz | **3 sféry** (H120): What the Light Shows · Taking Shape · Keeping the Flame. Dřívější S4–S7 jsou napětí a obrazy pod nimi: [kenaz-tri-sfery.md](../../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | obrazy zůstávají, nový se přidává vedle starého (H97, D 2026-12-07 (2)); **v appce a v knihovně jsou zatím štítky S1–S7** | ✅ sféry; znění napětí čeká na ownera |
-| Hagalaz | 6 vrstev, 3 sféry | 3 — ukázka systému (vlna na pláži, pobřeží po bouři, sesuv na výstupu) | 🔶 čeká na ownera |
-| Isa, Raidho, Gebo | vrstvy a sféry | žádné — 12 obrazů owner odmítl 2026-12-03 (`knihovna/stare/`) | 🔶 |
+| Kenaz | **3 spheres** (H120): What the Light Shows · Taking Shape · Keeping the Flame. The earlier S4–S7 are tensions and the images under them: [kenaz-tri-sfery.md](../../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | images stay, a new one is added beside the old one (H97, D 2026-12-07 (2)); **the app and the library still carry the labels S1–S7** | ✅ spheres; the wording of the tensions waits for the owner |
+| Hagalaz | 6 layers, 3 spheres | 3 — a sample of the system (a wave on the beach, the coast after a storm, a landslide on a climb) | 🔶 waits for the owner |
+| Isa, Raidho, Gebo | layers and spheres | none — the owner rejected 12 images on 2026-12-03 (`knihovna/stare/`) | 🔶 |
 
-## Hluchá místa a otevřené
-| # | otevřené | odkud |
+## Gaps and open
+| # | open | from |
 |---|---|---|
-| 13 | co smí model změnit v hotovém islandském obraze a jak se to ověří | karta [single.md](single.md) |
-| 15b | sféry 25 run: mapu od Gemini (68) projít podle popisů run a opravit překryvy | H124, [../retezec-gemini.md](../retezec-gemini.md) oddíl 5 |
-| 37 | **sféry a vrstvy Isa, Raidho, Gebo, Hagalaz** — schválit; pak obrazy podle systému | tato karta |
-| 54 | **předané světlo nepatří do Keeping the Flame:** ostatní obrazy spojuje „něco potřebuje ruku, přijde někdo?“, tohle je dát a neztratit. Návrh: vlastní sféra | [../retezec-gemini.md](../retezec-gemini.md) oddíl 14 |
+| 13 | what the model may change in a finished Icelandic image and how that is checked | card [single.md](single.md) |
+| 15b | spheres of 25 runes: go through the map from Gemini (68) against the rune descriptions and fix overlaps | H124, [`../retezec-gemini.md`](../retezec-gemini.md) section 5 |
+| 37 | **spheres and layers of Isa, Raidho, Gebo, Hagalaz** — to approve; then images by the system | this card |
+| 54 | **the passed-on light does not belong in Keeping the Flame:** the other images are joined by "something needs a hand, will someone come?", this one is about giving and not losing. Proposal: a sphere of its own | [`../retezec-gemini.md`](../retezec-gemini.md) section 14 |
 
-### Nápady, které čekají
-| č. | nápad | odkud | jak ho vyzkoušet |
+### Waiting ideas
+| no. | idea | from | how to test it |
 |---|---|---|---|
-| N3 | **přírodní, nebo víc moderní obrazy podle vkusu člověka** | owner ke Gemini, `owner-slova-gemini.json` | až bude technika povolená (dnes ne, 4J14) |
-| N4 | **náměty s atmosférou:** polární záře, dívání do ohně, malování krajiny nebo portrétu, odraz v zrcadle | tamtéž | na sféry, které nemají obraz |
-| N5 | **loď, vítr a proud:** moc a málo napnuté plachty, proti proudu a s proudem | tamtéž | obraz pro Raidho nebo Ehwaz podle systému |
+| N3 | **natural, or more modern images by the person's taste** | the owner to Gemini, `owner-slova-gemini.json` | once technology is allowed (not today, 4J14) |
+| N4 | **themes with atmosphere:** northern lights, gazing into a fire, painting a landscape or a portrait, a reflection in a mirror | same place | for spheres that have no image |
+| N5 | **a boat, wind and current:** sails too taut and too slack, against the current and with it | same place | an image for Raidho or Ehwaz by the system |
 
-## Podklady
-[../system-obrazu.md](../system-obrazu.md) (celý systém) · `docs/postup-obraz.md` (pravidla věty) · [../knihovna/sfery-vrstvy.json](../knihovna/sfery-vrstvy.json) · [../knihovna/obrazy-navrh.json](../knihovna/obrazy-navrh.json) (hlídá `scripts/verify_obrazy_navrh.js`)
+## Sources
+[`../system-obrazu.md`](../system-obrazu.md) (the whole system) · `docs/postup-obraz.md` (rules of the sentence) · [`../knihovna/sfery-vrstvy.json`](../knihovna/sfery-vrstvy.json) · [`../knihovna/obrazy-navrh.json`](../knihovna/obrazy-navrh.json) (guarded by `scripts/verify_obrazy_navrh.js`)

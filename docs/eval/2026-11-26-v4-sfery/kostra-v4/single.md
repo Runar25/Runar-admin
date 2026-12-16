@@ -1,59 +1,59 @@
-# Karta V4: single čtení (tok a čtyři věty)
+# Card V4: single reading (flow and four sentences)
 
-**Stav:** V POHYBU → [slepý čtenář vět](../../../slepy-ctenar.md) a [zkouška vět děje](../knihovna/vety-zkouska.json) (CODE-read: věty děje se čtou slepě, nové znění čeká na ownera).
-**Co to je:** jedno čtení jedné runy v jedné sféře: čtyři věty v obraze. Pro část lidí tady výklad skoro končí, proto musí být úplné samo.
-**Před ním:** runa dne ([runa-dne.md](runa-dne.md)) nebo vlastní tah · **po něm:** podle tarifu ✦ ([myslenka.md](myslenka.md)), nebo Zrcadlo ([zrcadlo.md](zrcadlo.md)) a Lucerny ([lucerna.md](lucerna.md)).
+**State:** MOVING → [blind reader of sentences](../../../slepy-ctenar.md) and [trial of action sentences](../knihovna/vety-zkouska.json) (CODE-read: the action sentences are read blind, the new wording waits for the owner).
+**What it is:** one reading of one rune in one sphere: four sentences in an image. For some people the reading almost ends here, so it must be complete on its own.
+**Before it:** rune of the day ([runa-dne.md](runa-dne.md)) or one's own draw · **after it:** by tier ✦ ([myslenka.md](myslenka.md)), or the Mirror ([zrcadlo.md](zrcadlo.md)) and the Lanterns ([lucerna.md](lucerna.md)).
 
-## Platí ve V4 — tok
-| co | pravidlo a proč | stav |
+## Valid in V4 — flow
+| what | rule and why | state |
 |---|---|---|
-| tok | emoce (volitelná) → tah → volba **sféry**, nebo žádné, nebo nechá Rúnara → obraz sféry → čtení → Rune Seeker ✦ · Standard Zrcadlo a Lucerna 1 · Premium navíc Lucerna 2 (H126) → uložit | 🔶 tok |
-| sféra ≠ obraz | sféru volí člověk, obraz pod ní Rúnar (H13) | ✅ |
-| z runy dne | volba se přeskočí: otevře se hned čtení její sféry, i když ji člověk už četl (H68) | ✅ |
-| vstupy | jiné vstupy než emoce před čtením nebudou (H103); výběr „co hledáš“ měl jít do Asku (H19), jestli ještě bude, je otevřené (48, karta Lucerna) | ✅ |
-| volba sféry | jedna sféra na čtení, příště jiná; u runy je vidět, co už otevřel (H10, H12) | ✅ směr |
-| jméno sféry | má člověka přitáhnout: 2–4 slova, živý stav nebo děj, přirozená angličtina; **pod ním jedna věta, která ukáže obě strany sféry**, bez věcí z obrazu a bez oblasti života. Osa dvou sil zůstává jen nám (H124). Podobu jména rozhodne test T8 (H37) | ✅ směr |
-| počet sfér | runa má tolik sfér, kolik jich nese, většinou tři; mapa 68 sfér je základ, opravy: [../retezec-gemini.md](../retezec-gemini.md) oddíl 5 (H124) | ✅ směr |
+| flow | emotion (optional) → draw → choice of **sphere**, or none, or leave it to Rúnar → image of the sphere → reading → Rune Seeker ✦ · Standard Mirror and Lantern 1 · Premium also Lantern 2 (H126) → save | 🔶 flow |
+| sphere ≠ image | the person chooses the sphere, Rúnar the image under it (H13) | ✅ |
+| from the rune of the day | the choice is skipped: the reading of its sphere opens at once, even if the person has read it already (H68) | ✅ |
+| inputs | there will be no inputs before the reading other than emotion (H103); the "what you seek" choice was to go into Ask (H19), whether it will still exist is open (48, Lantern card) | ✅ |
+| choice of sphere | one sphere per reading, another next time; the rune shows what the person has already opened (H10, H12) | ✅ direction |
+| name of the sphere | should draw the person in: 2–4 words, a living state or action, natural English; **under it one sentence that shows both sides of the sphere**, without things from the image and without an area of life. The axis of two forces stays only with us (H124). Test T8 decides the form of the name (H37) | ✅ direction |
+| number of spheres | a rune has as many spheres as it carries, usually three; the map of 68 spheres is the base, corrections: [`../retezec-gemini.md`](../retezec-gemini.md) section 5 (H124) | ✅ direction |
 
-## Platí ve V4 — čtyři věty
-Dramaturgii přijal owner 2026-12-03 jako opravu od Gemini (H57); pochází z metodiky z 2026-12-02
-([../../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-metodika-vrstev.md](../../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-metodika-vrstev.md)).
+## Valid in V4 — four sentences
+The owner accepted the dramaturgy on 2026-12-03 as a correction from Gemini (H57); it comes from the methodology of 2026-12-02
+([`../../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-metodika-vrstev.md`](../../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-metodika-vrstev.md)).
 
-| věta | co dělá | stav |
+| sentence | what it does | state |
 |---|---|---|
-| celé čtení | obraz dodáváme my, věty 2–4 píše model ze vstupů (H14, H23, H127). **Celé čtení zůstává v obraze**, na lidi ho překládá až Zrcadlo (H127) | ✅ |
-| slepý čtenář | **každou větu před ownerem i před appkou přečte slepý čtenář** (H132): co natočí kamera, není-li něco tam, kde být nemůže, a u vět o lidech, jestli nezní jako výčitka tomu, komu je těžko; věta s výjimkou vadou není. Pokyn: [../../../slepy-ctenar.md](../../../slepy-ctenar.md) | ✅ |
-| 1 vstupní brána | hotový obraz z knihovny se všemi silami sféry; model ho smí jen upravit. Kde to sféra unese, začne obraz **ve chvíli, kdy ještě není rozhodnuto**, a pokračování dostane až věta 3 (H87) | ✅ |
-| 1 — úhel | smí měnit, odkud se na obraz díváme, ale musí držet jeho podstatu (H105); zkoušelo se i bez něj (H29), Kenaz s plánem vět ho dnes nemá | 🔶 zkouší se |
-| 2 runa v ději | pojmenuje runu **uvnitř děje z věty 1** a řekne, co v něm dělá, neosobně a bez slovníkové definice (H127; mění H57, kde tahle věta překládala obraz na lidský princip). Vzor: *„Kenaz teď svítí na tu stránku…“* | ✅ |
-| význam runy staticky | **ve čtení definice ani historický výklad runy nebude** (H116). Statický text o runě patří mimo čtení; kandidát jsou dnešní texty runy dne, až je nahradí V4 (BACKLOG) | ✅ směr; místo neurčené |
-| 3 posun | zapojí další sílu obrazu a **zůstane v ději**; kulisy věty 1 neopakuje. Dostane **pokračování z losu**: jednou vyhraje jedna síla, podruhé druhá (H87), takže týž obraz dá příště jiné čtení (H131) | 🔶 ukázky owner pochválil |
-| 3 — jak | u činu se něco stane, u krajiny se ukáže další detail, u odhalení se věc nezmění, ale už nejde nevidět. Cena může být vidět, podmínkou není. Žádné pokračování není to správné. Vzor: [kenaz-vety-navrh.md](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 6 (H88) | 🔶 lab; Kenaz B a G k testu v appce od v5.45 |
-| 4 závěrečný hrot | otevřená, neosobní otázka **uvnitř obrazu** (H57, H127), patří k větvi z věty 3. Ve čtení je vždy, i když má Lucerna 2 vlastní; ta se ptá na skutečný den. Nesmí opakovat ✦ (H104). Jen tady smí působit emoce ([emoce.md](emoce.md)) | 🔶 |
-| 4 — zlom | že se má ptát na místo zlomu, je návrh Gemini; owner neví, jak přesně má znít (H90) | 🔶 |
-| 4 — sada napětí | **hypotéza k testu (H69):** stejný obraz má příště skončit jiným závěrem (4J10). Ke každé sféře **sada napětí** pro větu 4 a los jednoho na čtení; základ aspoň jedno napětí na sféru (Kenaz A–H ho má), pak další (H72) | 🔶 neověřeno — ukáže test |
-| 4 → dál | že věta 4 vede do Lucerny (dřív Ask), je verze Gemini k testu (H65); dnes mezi nimi stojí ✦, nebo Zrcadlo (H126) | 🔶 |
-| klec slovníku | **problém** (H89): u Kenazu se všechno točilo kolem slov ohně a to nás omezuje; jde to říct i jinak | ✅ problém |
-| klec — řešení | návrh labu, owner nepotvrdil: věci z obrazu jen do vět 1 a 3, ostatní zdroje mluví o člověku; slova modelu nedáváme, místo abychom je zakazovali. Každá věta dostane vlastní vstup, aby dvě čtení téže runy nezněla stejně (H20) | 🔶 běží u Kenazu |
-| osoba | **není rozhodnutá**: zkusí se bez „you“ (H27) a s „you“ jako pozorovatelem (H46); roli čtenáře určuje obraz. Čtení Kenazu v appce dnes „you“ mají | 🔶 zkouší se (24) |
-| vstup doslova | z v2 víme, že model bere vstup doslova — obraz v knihovně musí být napsaný tak, jak má zaznít, a slovo emoce mu nedáváme, jinak ho vysloví (S08, S12; H21). Testy T2–T4b měřily starší podobu vět: platí jako údaj o modelu, ne jako rozhodnutí o dramaturgii | ✅ |
+| whole reading | we supply the image, the model writes sentences 2–4 from the inputs (H14, H23, H127). **The whole reading stays in the image**; only the Mirror translates it to people (H127) | ✅ |
+| blind reader | **a blind reader reads every sentence before the owner and before the app** (H132): what a camera would film, whether something is where it cannot be, and for sentences about people, whether it sounds like a reproach to someone who is struggling; a sentence with an exception is not a defect. Instruction: [`../../../slepy-ctenar.md`](../../../slepy-ctenar.md) | ✅ |
+| 1 entry gate | a finished image from the library with all the forces of the sphere; the model may only adjust it. Where the sphere can carry it, the image starts **at the moment when nothing is decided yet**, and only sentence 3 gets the continuation (H87) | ✅ |
+| 1 — angle | may change where we look at the image from, but must keep its substance (H105); it was also tried without it (H29), Kenaz with the sentence plan does not have it today | 🔶 being tried |
+| 2 rune in the action | names the rune **inside the action of sentence 1** and says what it does in it, impersonally and without a dictionary definition (H127; changes H57, where this sentence translated the image into a human principle). Example: *Kenaz is shining on that page now…* | ✅ |
+| meaning of the rune, static | **there will be no definition or historical interpretation of the rune in the reading** (H116). A static text about the rune belongs outside the reading; candidates are today's rune-of-the-day texts once V4 replaces them (BACKLOG) | ✅ direction; place not set |
+| 3 shift | brings in another force of the image and **stays in the action**; does not repeat the scenery of sentence 1. It gets **a continuation drawn by lot**: once one force wins, next time the other (H87), so the same image gives a different reading next time (H131) | 🔶 the owner praised the samples |
+| 3 — how | with an act something happens, with a landscape another detail shows, with a revelation the thing does not change but can no longer be unseen. A cost may be visible, it is not a condition. No continuation is the right one. Model: [kenaz-vety-navrh.md](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) section 6 (H88) | 🔶 lab; Kenaz B and G for testing in the app since v5.45 |
+| 4 closing point | an open, impersonal question **inside the image** (H57, H127), belonging to the branch from sentence 3. It is always in the reading, even when Lantern 2 has its own; that one asks about the real day. It must not repeat ✦ (H104). Only here may emotion act ([emoce.md](emoce.md)) | 🔶 |
+| 4 — turning point | that it should ask about the turning point is Gemini's proposal; the owner does not know how exactly it should sound (H90) | 🔶 |
+| 4 — set of tensions | **hypothesis to test (H69):** the same image should end with a different conclusion next time (4J10). For each sphere a **set of tensions** for sentence 4 and one drawn by lot per reading; the base is at least one tension per sphere (Kenaz A–H has it), then more (H72) | 🔶 unverified — the test will show |
+| 4 → onward | that sentence 4 leads into the Lantern (formerly Ask) is Gemini's version to test (H65); today ✦ or the Mirror stands between them (H126) | 🔶 |
+| vocabulary cage | **problem** (H89): with Kenaz everything revolved around words of fire and that limits us; it can be said otherwise too | ✅ problem |
+| cage — solution | lab proposal, not confirmed by the owner: things from the image only in sentences 1 and 3, the other sources speak about the person; rather than forbidding words, we do not give them to the model at all. Each sentence gets its own input so that two readings of the same rune do not sound the same (H20) | 🔶 running for Kenaz |
+| person | **not decided**: it will be tried without "you" (H27) and with "you" as an observer (H46); the image sets the reader's role. Kenaz readings in the app today have "you" | 🔶 being tried (24) |
+| input taken literally | from v2 we know the model takes input literally — the image in the library must be written as it is to sound, and we do not give it the word of the emotion, or it will say it (S08, S12; H21). Tests T2–T4b measured an older form of the sentences: they count as data about the model, not as a decision on the dramaturgy | ✅ |
 
-## Hluchá místa a otevřené
-| # | otevřené | odkud |
+## Gaps and open
+| # | open | from |
 |---|---|---|
-| 8 | obecná osoba (*someone who…*) proti postavě ve větě 3 | [../pokracovani-obrazu.md](../pokracovani-obrazu.md) |
-| 11, 12 | čas („pro kdy“) a jméno člověka ve V4 | [../v2-v4-rozbor.md](../v2-v4-rozbor.md) |
-| 17, 55 | **čtení bez sféry** (tok ho dovoluje): Zrcadlo i Lucerna se píšou ke sféře. Návrh Gemini, lab souhlasí: když člověk sféru nevybere, vybere ji Rúnar | [../plan-testu.md](../plan-testu.md) T7, [../retezec-gemini.md](../retezec-gemini.md) oddíl 14 |
-| 24 | osoba čtení: bez „you“, nebo s „you“ jako pozorovatelem; T4 už proběhl, srovnání chybí | H27, H46 |
-| 61 | **deset vět děje v appce neprošlo slepým čtením**; nové znění čeká na ownera | [../knihovna/vety-zkouska.json](../knihovna/vety-zkouska.json), [../retezec-gemini.md](../retezec-gemini.md) oddíl 14 |
-| — | v appce je u věty 2 ještě starý pokyn „jedna věta o lidech“ a čtení v ní říkají „you“ | `v2/runar-character.js` |
-| 70 | **Blank ve V4:** v tahu je (25 run), ale karta o něm nic neříká. Stará kostra 4.7 navrhovala čtení bez sfér, tři obrazy (nepopsaný kámen, ticho před prvním úderem, sníh bez stopy) a jen čipy v Asku 🔶; vypadlo 2026-12-03 | stará kostra 4.7 (git `2c1438e~1`), 17 výš |
-| 71 | **čtení pro druhého** (volba FOR SOMEONE, do deníku se neukládá): jak zní čtení V4, Zrcadlo a Lucerna, když čtenář není ten, kdo se ptá | `v2/runar-reading.js` (`_readingMode`) |
+| 8 | a general person (*someone who…*) versus a character in sentence 3 | [`../pokracovani-obrazu.md`](../pokracovani-obrazu.md) |
+| 11, 12 | time ("for when") and the person's name in V4 | [`../v2-v4-rozbor.md`](../v2-v4-rozbor.md) |
+| 17, 55 | **reading without a sphere** (the flow allows it): the Mirror and the Lantern are both written to a sphere. Gemini's proposal, the lab agrees: when the person does not choose a sphere, Rúnar chooses it | [`../plan-testu.md`](../plan-testu.md) T7, [`../retezec-gemini.md`](../retezec-gemini.md) section 14 |
+| 24 | person of the reading: without "you", or with "you" as an observer; T4 has run, the comparison is missing | H27, H46 |
+| 61 | **ten action sentences in the app did not pass the blind reading**; the new wording waits for the owner | [`../knihovna/vety-zkouska.json`](../knihovna/vety-zkouska.json), [`../retezec-gemini.md`](../retezec-gemini.md) section 14 |
+| — | the app still has the old instruction "one sentence about people" for sentence 2, and its readings say "you" | `v2/runar-character.js` |
+| 70 | **Blank in V4:** it is in the draw (25 runes), but the card says nothing about it. The old skeleton 4.7 proposed a reading without spheres, three images (an unwritten stone, the silence before the first stroke, snow without a track) and only chips in Ask 🔶; dropped on 2026-12-03 | old skeleton 4.7 (git `2c1438e~1`), 17 above |
+| 71 | **reading for someone else** (FOR SOMEONE choice, not saved to the journal): how a V4 reading, the Mirror and the Lantern sound when the reader is not the one asking | `v2/runar-reading.js` (`_readingMode`) |
 
-### Nápady, které čekají
-| č. | nápad | odkud | jak ho vyzkoušet |
+### Waiting ideas
+| no. | idea | from | how to try it |
 |---|---|---|---|
-| N6 | **scéna s volbou:** člověk vybere, co v obraze udělá, a čtení jde dál podle toho | owner ke Gemini, `owner-slova-gemini.json` (*„miskoro.pripomina nejakoi hru“*) | jedna scéna Kenazu se dvěma pokračováními |
+| N6 | **scene with a choice:** the person chooses what to do in the image and the reading continues accordingly | owner to Gemini, `owner-slova-gemini.json` (the owner said it almost resembles a game) | one Kenaz scene with two continuations |
 
-## Podklady
-[../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) (zdroje vět, vzor co od které věty chceme) · [../pokracovani-obrazu.md](../pokracovani-obrazu.md) · [../retezec-gemini.md](../retezec-gemini.md)
+## Sources
+[`../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md`](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) (sources of the sentences, a model of what we want from each sentence) · [`../pokracovani-obrazu.md`](../pokracovani-obrazu.md) · [`../retezec-gemini.md`](../retezec-gemini.md)
