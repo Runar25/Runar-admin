@@ -1,4 +1,5 @@
 # Ověření mostu (v4.37) — 29 čtení produkčním modelem, 2026-09-20
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-20). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Zadání a prahy stanoveny PŘEDEM (owner: „spusť to ověření"). Generováno `claude-opus-4-8`
 produkčními buildery; souzeno slepě (soudci viděli holé texty pod kódy, klíč zvlášť).

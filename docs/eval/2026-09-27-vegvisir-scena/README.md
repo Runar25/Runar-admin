@@ -1,4 +1,5 @@
 # Vegvísir — test scény ramene (2026-09-27, CODE-read)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-27). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Výsledek a hranice vlastní `RUNAR_EVAL_LOG.md` 2026-09-27 (1). Tady jen soubory.
 

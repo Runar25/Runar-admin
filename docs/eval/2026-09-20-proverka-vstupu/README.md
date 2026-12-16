@@ -1,4 +1,5 @@
 # Prověrka vstupů promptu + handoffu (2026-09-20)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-11-25). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Owner: *„ještě jednou prověř, že CODE-read nezapomněl na nějaké vstupy, jelikož už jeden zapomněl
 a to byl úhel."* Čtyři agenti proti kódu, každý s vlastním zadáním; `proverka.json` = plný výstup.

@@ -1,4 +1,5 @@
 # Kostra čtení (single) — návrh k potvrzení (CODE-read, 2026-11-23)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-11-24). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Owner 2026-11-23: *„těch verzí, jak má vypadat čtení, bylo určitě víc, a proto potřebujeme udělat základní kostru, na kterou můžeme nabalovat …
 pokud se někde objeví konflikt, musí se vyřešit … od začátku promptu až po samotný konec. nic nevynechej.“*

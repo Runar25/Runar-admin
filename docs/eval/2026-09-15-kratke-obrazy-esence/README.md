@@ -1,4 +1,5 @@
 # Krátké obrazy a esenční řádek — PLNÉ PROMPTY testů 2026-09-12 až 15
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-16). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Proč:** owner chce ke každému testovacímu čtení vidět instrukce, které do něj vstoupily (2026-09-14), a
 HANDOFF58 žádá plný materiál u každého testu. Texty čtení jsou v `RUNAR_EVAL_LOG.md` (tabulky u dat níž);

@@ -1,4 +1,5 @@
 # Konce čtení: nové tvary obraz · napětí · návrat k otázce — pilot 2026-09-26
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-11-25). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Zadání: KUKY 2026-09-26 „začneme konci čtení“ (BACKLOG „Konce čtení: víc tvarů (typy 6/7/9)“; typy z tarotové typologie,
 kterou owner vložil 2026-09-25 — 1–4 verdikt/rada/varování/predikce jsou proti kánonu). Rozhodnutí zatím žádné — tohle jsou data.

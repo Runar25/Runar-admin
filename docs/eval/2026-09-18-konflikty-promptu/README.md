@@ -1,4 +1,5 @@
 # Rozpory v promptu čtení — vstup a surové nálezy (2026-09-18)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-18). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 `docs/eval/2026-09-18-konflikty-promptu/vstup.md` = přesně to, co dostává model u produkčního Single EN (dvě varianty user message, všechny losované pooly)
 a u Asku, postaveno produkčními buildery skriptem `docs/eval/2026-09-18-konflikty-promptu/konflikty_vstup.js`. `docs/eval/2026-09-18-konflikty-promptu/nalezy-a-overeni.json` = 75 tvrzení tří

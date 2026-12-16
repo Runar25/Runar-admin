@@ -1,4 +1,5 @@
 # Obraz si dokresluje předměty — úhel [3] a pravidlo THE IMAGE (CODE-tune, 2026-11-19)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-11-19). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Podnět:** hlášení 852ccc73 (+ fe581227, f05b7671) nad čtením `49697887` (Dagaz, v5.23, sol):
 *„You open the byre door, and its hinges hold while morning light reaches every stall at once. You can see the worn edge of the manger…“*.

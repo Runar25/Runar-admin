@@ -1,4 +1,5 @@
 # Podoby oblastí — návrh a pilot 2026-09-24
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-24). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 KUKY bod 5 („připrav"): slova z oblasti se opakují (Career „work" 8/8, Love „between" 8/8 — `scripts/utils/oblasti_slova.js`).
 Návrh: každá oblast 3–5 **podob**, v produkci by se losovala jedna na čtení. Podoba [0] = dnešní znění.

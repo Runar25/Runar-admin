@@ -1,4 +1,5 @@
 # Audit promptu, který vyrábí čtení (CODE-tune, od 2026-10-07)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-10-07). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Owner 2026-10-07: *„pusť se do auditu promptu. Asi si napřed najdi, co to znamená audit, proč se dělá a jak se má dělat, kde se
 začíná, co je výsledkem. Podotýkám, že náš model vytváří čtení."* Tenhle soubor vlastní **metodu a vstupní data** auditu.

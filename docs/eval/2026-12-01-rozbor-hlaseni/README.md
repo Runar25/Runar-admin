@@ -1,4 +1,5 @@
 # Rozbor hlášení 2026-12-01: druhy vad, registr a slepé ověření soudců
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-12-01). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 *CODE-read, owner 2026-12-01: „každá věta se rozloží na to, co do ní přesně šlo… vytvořit systém, ve kterém se to bude odhalovat“; „žádné volání
 API“; k hlášením: „aby to bylo jednou provždy hotové, tak aby se z toho dalo číst“. Vlastní tenhle lab: postup a výsledek ověření. Registr vad

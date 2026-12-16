@@ -1,4 +1,5 @@
 # Slova oblasti, mapa vět, esenční rámec [1], Ask u Kenaz — 2026-09-26 (CODE-read)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-26). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Handoff CODE-tune (psáno proti `f679170`). Nálezy a čísla vlastní `RUNAR_EVAL_LOG.md` 2026-09-26 (1); tady jen soubory.
 

@@ -1,4 +1,5 @@
 # Dva podezřelí (Raidho „plain choice", Ask „možnosti") + odkud voda — CODE-read 2026-09-19
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-19). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Nález a čísla vlastní `C:\Users\zkuku\Downloads\Runar-admin\RUNAR_EVAL_LOG.md` (záznam 2026-09-19 (3)). Tady jsou jen podklady.
 

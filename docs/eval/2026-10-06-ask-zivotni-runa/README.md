@@ -1,4 +1,5 @@
 # Ask k životní runě + cena čtení s automatickým Askem na oblast (sol, API) — 2026-10-06, CODE-tune
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-10-06). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Zadání (KUKY 2026-10-06):** *„u 4. jak víš, že to bude fungovat, pokud mu dáš celý seznam významů run? Pro tohle API použij…
 Chce to zkusit víc variant a udělat taky Ask na životní runu…“* a *„jaká tak bude cena… chci to přesně… Ask nikdy není součást hlasu.“*

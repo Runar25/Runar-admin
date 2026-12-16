@@ -1,4 +1,5 @@
 # Otázky z nabídky Asku — rozbor ownerových čtení a pokusy se slovy (sol, API) — 2026-10-06, CODE-tune
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-10-09). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Zadání (KUKY 2026-10-06):** *„projdi ostatní otázky v ASK, jestli jsou správně formulované. Najdi si je v mých čteních.
 Je potřeba nad tím přemýšlet, hledat cesty, zkoušet různá slova… pokud použije přesně to sloveso nebo podnět skoro pořád,

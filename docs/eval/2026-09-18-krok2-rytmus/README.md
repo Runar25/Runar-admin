@@ -1,4 +1,5 @@
 # Raidho po KROKU 2 (v4.27-presuny) + rytmus — CODE-read 2026-09-18
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-18). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Nález a čísla vlastní `C:\Users\zkuku\Downloads\Runar-admin\RUNAR_EVAL_LOG.md` (záznam 2026-09-18 „KROK 2 a rytmus").
 Tady jsou jen podklady.

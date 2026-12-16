@@ -1,4 +1,5 @@
 # Ask „Where does this get hard?“ — mluví přes obraz? (sol, API) — 2026-11-16, CODE-tune
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-11-25). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Podnět:** hlášení 037966b4 (čtení Algiz `04242…`, 10. 11.): na tip *„Where does this get hard?“* přišla odpověď přes obraz
 (*„from the sound alone“*), owner pak napsal *„Tell me the hard part without the image!“*. Owner 2026-11-16: *„5. zkus“*, *„ano, pusť ten pokus“*.

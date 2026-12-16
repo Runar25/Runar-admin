@@ -1,4 +1,5 @@
 # Životní runa — průzkum metod (2026-09-27)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-27). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Stav:** ROZHODNUTO 2026-09-27 — runové půlměsíce s pevnými daty (DECISIONS 2026-09-27 (5)); tenhle soubor je podklad. Live je varianta C (DECISIONS 2026-09-27 (2)); owner: *„tak asi změna…
 napřed mi řekni, co si o tom myslíš“* nad handoffem „Rúnar Life Rune — provenance“ (runový sluneční kalendář). Výzkum: 1 agent

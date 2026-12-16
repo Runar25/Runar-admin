@@ -1,4 +1,5 @@
 # Raidho po KROKU 1 úklidu promptu (v4.26-uklid) — CODE-read 2026-09-18
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-18). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Nález a čísla vlastní `C:\Users\zkuku\Downloads\Runar-admin\RUNAR_EVAL_LOG.md` (záznam 2026-09-18 „Po úklidu KROK 1").
 Tady jsou jen podklady.

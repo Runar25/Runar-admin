@@ -1,4 +1,5 @@
 # Otázka na oblast v Asku z pěti různých pohledů (CODE-tune, 2026-10-07) — LAB, do produkce nic
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-10-07). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Owner 2026-10-07: *„zkus to. Jen anglicky a zkus víc variant otázky, ale takové varianty, které tu otázku berou z úplně rozdílných pohledů.“*
 a *„teď to dělat nebudeme… budeme dělat čtení a zjišťovat“* (žádná změna v produkci). Výsledek vlastní `RUNAR_EVAL_LOG.md` 2026-10-07 (2).

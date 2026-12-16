@@ -1,4 +1,5 @@
 # Otázka runy jako skrytý podklad poslední věty — pilot 2026-09-24
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-11-25). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Rozhodnutí a důvod → `RUNAR_DECISIONS.md` 2026-09-24 (16). Tady jen data, aby šel pokus zopakovat.
 

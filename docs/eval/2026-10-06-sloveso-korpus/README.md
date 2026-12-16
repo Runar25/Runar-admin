@@ -1,4 +1,5 @@
 # Sloveso definiční věty podle anglických textů o runách (sol) — 2026-10-06, CODE-tune
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-10-06). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Zadání (KUKY 2026-10-06, k v4.99):** *„fehu exposes wealth? … co na to říká angličtina? … je to správná kombinace slov pro
 pojmenování runy? … něco si myslet nebo vymyslet je hodně slabý! Pokud to nevíš, tak si to zjisti!“*

@@ -1,4 +1,5 @@
 # Dávka sol vs opus-5 (2026-09-20, owner: „udělej větší dávku sol vs opus-5")
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-20). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 `pary.json` — 12 párů (single/norns × EN/IS × 3), **tentýž prompt oběma modelům**
 (produkční buildery v4.31-podminka, seedovaný proud, shoda tahů ověřena 12/12).

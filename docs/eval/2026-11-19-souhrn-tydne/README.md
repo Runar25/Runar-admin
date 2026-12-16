@@ -1,4 +1,5 @@
 # Souhrn týdne z run dne — ukázky bez modelu (CODE-tune, 2026-11-19)
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-11-19). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 Owner 2026-11-19 k plánu: *„1. kalendářní týden 2. dejme 5, ať se uživatel musí vracet … 3. později 4. ano 5. ano“* —
 tedy týden po–ne, souhrn až od 5 dnů s tahem, poznámky z deníku zatím ne, zdarma, napřed ukázky psané ručně (žádné API).

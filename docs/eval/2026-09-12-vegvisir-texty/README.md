@@ -1,4 +1,5 @@
 # Vegvísir — plné texty testů z 2026-09-12
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-09-15). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Proč tu jsou:** `RUNAR_EVAL_LOG.md` nese k těmto testům jen verdikty a úryvky; plné texty ležely jen ve
 scratchpadu session CODE-read. HANDOFF58 (Cowork, 2026-09-15) žádá u každého testu plný text, aby ho owner

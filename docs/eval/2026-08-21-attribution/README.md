@@ -1,4 +1,5 @@
 # Přisouzení vlastností jednotlivým pákám promptu — 2026-08-21
+**Stav labu:** uzavřeno 2026-12-16 (přestavba kostry: bez práce od 2026-08-21). Co z něj platí, je v kartách `kostra/` a `docs/eval/2026-11-26-v4-sfery/kostra-v4/`; tenhle lab je historie a podklad.
 
 **Co tenhle adresář vlastní:** 320 syntetických čtení vygenerovaných produkčním promptem,
 kde se vždy vnutila **jedna páka** a zbytek zadání zůstal zamčený — plus verdikt dvou soudců
