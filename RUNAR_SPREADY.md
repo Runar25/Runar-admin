@@ -53,6 +53,8 @@ Ve V4 má ✦ u single jen Rune Seeker a od Standardu ji nahrazuje Zrcadlo; výk
   emergentní a soudí se těmito čočkami. Rozšiřuje trojici „naváže·změní·otevře" (Vegvísir).
 - **Žádná statická mapa vztahů 25×25** — vztah žije v konkrétních tažených obrazech, ne
   v páru run (per-pár se neměří, n=1 na dvojici; T2-038 = chyba výběru, ne obsahu).
+  ⚠️ **Pro V4 změněno (kostra V4 H155, 2026-12-15):** vazby runa na runu se pojmenovávají a doplňují do hesla každé runy
+  (`docs/runy/<runa>.md`, oddíl pro výklady), aby se výklad skládal. Tenhle bod popisuje appku dnes (v2).
 
 ### Single (1 runa)
 Jedna runa, žádné pozice. Přímé čtení energie daného momentu.
@@ -84,7 +86,8 @@ Strom: větev → kmen. Zakládací rituál.
 4  za tebou   — co přichází z minulosti
 5  před tebou — kam situace směřuje
 ```
-**Jak se čte** (owner 2026-12-07, změna míst nad a pod a směr výkladu): střed je jádro věci · za → střed → před = co se změnilo a kam to jde, když se nic
+**Jak se čte — appka dnes (v2, v5.48); pro V4 neplatí** (výklady V4 stavějí na středu a na hesle runy, kostra V4 H144, H160; karta
+`docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`). **Jak se čte** (owner 2026-12-07, změna míst nad a pod a směr výkladu): střed je jádro věci · za → střed → před = co se změnilo a kam to jde, když se nic
 nezmění · opora proti překážce · nakonec jedno sdělení, které žádná runa sama neříká. Na místě překážky ukáže i dobrá runa svou druhou stranu. Výklad říká, co runy
 na svých místech znamenají, ne příběh v obrazech; proč a odkud → `docs/eval/2026-12-06-vyklady-myslenka/README.md` oddíl 7. Islandsky zatím postaru.
 IS pozice: zdroj pravdy `RP_KRIZ.is.positions` (`v2/runar-character.js`), doc je NEOPISUJE (§20).
