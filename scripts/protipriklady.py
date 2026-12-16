@@ -229,6 +229,10 @@ PRIPADY = [
 ('chyti', 'verify_jazyk_ui.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md', 'append', '', '\n## Nový oddíl\n'),
 ('chyti', 'verify_jazyk_ui.js', 'RUNAR_MYTOLOGIE.md', 'append', '', '\nÓdin visel na stromě devět nocí.\n'),
 ('chyti', 'verify_jazyk_ui.js', 'docs/postup-obraz.md', 'append', '', '\nObraz musí být snadno představitelný.\n'),
+# 2026-12-16 (owner H172, H175): balíček zdrojů — zdroj, který neexistuje, a ✅ v hesle runy bez ownerova slova
+('chyti', 'verify_zdroje.js', 'kostra/KOSTRA.md', 'replace', '| mirror | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md` |', '| mirror | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo-ne' + 'ni.md` |'),
+('chyti', 'verify_zdroje.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test ✅ (approved)\nx\n'),
+('nesmi', 'verify_zdroje.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test ✅ (owner 2026-12-16, H174)\nx\n'),
  ('chyti', 'verify_edge_imports.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'regex', r'npm:@supabase/supabase-js@[0-9.]+', 'npm:@supabase/supabase-js@2'),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-help.html', 'replace', '</body>', '<p>ᚠ</p></body>'),
  # 2026-11-02: značka ᚱ je kresba (runar-znacka.js) — písmem ani HTML entitou (tak se schovávala v čekání) už neprojde

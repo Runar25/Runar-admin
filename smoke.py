@@ -1138,6 +1138,14 @@ r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_pravidla_textu.js'), '-
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'pravidla pro texty').strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
 
+# 2026-12-16 (CODE-tune, owner H172: „chci, aby bylo jen jedno místo, které ukazuje na to, co je pravda … nechci, aby čerpal z dokumentů,
+# co pro to nejsou určené“): balíček zdrojů (scripts/utils/zdroje.js) z tabulky v kostra/KOSTRA.md — zdroje existují, ✅ v heslech nese ownera.
+print('\n BALÍČEK ZDROJŮ (verify_zdroje.js)')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_zdroje.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_zdroje.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'balíček zdrojů').strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
+
 # ㉺ Odkazy z kódu na dokumenty (CODE-read 2026-10-10, kontrola architektury — owner „jak jsi našel README… pozor na to“):
 # ⑯ hlídá odkazy jen v dokumentech; hlavička runar-reporter.js odkazovala na spec, který nikdy neexistoval, a nic to nechytilo.
 print('\n' + chr(0x327A) + ' ODKAZY Z KÓDU NA DOKUMENTY (verify_code_doc_refs.js)')
