@@ -1,0 +1,22 @@
+{
+ "cas": "2026-12-16 21:30:07",
+ "pokus": "P23",
+ "volani": 6,
+ "zamer": "rozhodne, jestli model napíše výklad tří run bez obrazu jako jeden děj; když ano, ukážu texty ownerovi a jdu na pět run, jinak upravím zadání podle vad",
+ "co_vola": "trojice_api.js",
+ "lane": "CODE-tune",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "head": "f3f1c13",
+ "prompt": "v5.51-ehwaz-one",
+ "prikaz": "RUNAR_API_ANO=6 RUNAR_API_ZAMER=\"rozhodne, jestli model napíše výklad tří run bez obrazu jako jeden děj; když ano, ukážu texty ownerovi a jdu na pět run, jinak upravím zadání podle vad\" RUNAR_POKUS=P23 node \"C:/Users/zkuku/AppData/Local/Temp/claude/f94609be55b8f08e/19d97179-39e7-4098-bebb-c437e7df8e6e/scratchpad/trojice_api.js\"",
+ "skripty": [
+  {
+   "cesta": "C:/Users/zkuku/AppData/Local/Temp/claude/f94609be55b8f08e/19d97179-39e7-4098-bebb-c437e7df8e6e/scratchpad/trojice_api.js",
+   "sha1": "612d22ac0f7f"
+  }
+ ],
+ "ulohy": {},
+ "slova_ok": "",
+ "zdroj_ok": "",
+ "_co": "Zapsal hlídač API (hooks/claude/runar-api-guard.py) při puštění volání. Výsledky leží tam, kam je skript uložil (úlohy / složka pokusu)."
+}
