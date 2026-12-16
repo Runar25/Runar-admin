@@ -51,6 +51,8 @@ function misto(R, nove) {
   const vady = [];
   let rozc = ''; try { rozc = fs.readFileSync(path.join(R, 'kostra/KOSTRA.md'), 'utf8'); } catch (_) {}
   for (const f of nove) {
+    // 2026-12-16 (owner H169): islandské dvojče <x>.is.md existujícího EN dokumentu <x>.md není nové téma  // doc-links:ok 2026-12-16 záměrně: popis vzoru jmen, ne soubor
+    if (/\.is\.md$/.test(f) && fs.existsSync(path.join(R, f.replace(/\.is\.md$/, '.md')))) continue;
     if (!POVOLENO.some((re) => re.test(f))) { vady.push(f + ': nový dokument mimo povolená místa — nové téma = karta v kostra/ (řádek v kostra/KOSTRA.md) nebo řádek „On the table“, práce = lab docs/eval/<datum-jméno>/'); continue; }
     if (/^kostra\/[^/]+\.md$/.test(f) && !/\.is\.md$/.test(f) && f !== 'kostra/KOSTRA.md' && rozc.indexOf(f) < 0) vady.push(f + ': karta, kterou rozcestník kostra/KOSTRA.md nejmenuje — přidej řádek do „Topics“');
   }
@@ -99,6 +101,8 @@ function samotest() {
   chk('8. karta jmenovaná v rozcestníku, heslo runy, lab, postup a archiv projdou', misto(t, ['kostra/runar.md', 'kostra/runar.is.md', 'docs/runy/isa.md', 'docs/eval/2026-12-16-x/a.md', 'docs/postup-y.md', 'docs/archive/z.md']).length === 0);
   chk('9. karta, kterou rozcestník nejmenuje, spadne', misto(t, ['kostra/nova.md']).length === 1);
   chk('10. dokument v nové složce docs/ spadne', misto(t, ['docs/spready/plan.md']).length === 1);
+  mk('RUNAR_X.md', '# x');
+  chk('11. IS dvojče existujícího kořenového docu projde, osamělé IS spadne', misto(t, ['RUNAR_X.is.md']).length === 0 && misto(t, ['RUNAR_Y.is.md']).length === 1);
   fs.rmSync(t, { recursive: true, force: true });
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   return ok.every(([, v]) => v) ? 0 : 1;
