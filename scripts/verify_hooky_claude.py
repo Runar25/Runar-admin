@@ -122,6 +122,14 @@ def over(d):
         ok('kontrola zpráv pustí položenou otázku', 'SCHOVANÁ OTÁZKA' not in r.stdout, r.stdout[:150])
         r = zprava('4. Otázka: mám to zapsat jako pravidlo?\n5. Ještě otevřené: tvé odpovědi čekají i dvě otázky k islandštině.')
         ok('kontrola zpráv zastaví schovanou otázku i vedle jiné položené', 'SCHOVANÁ OTÁZKA' in r.stdout, r.stdout[:150])
+        # pravidlo 12 (CODE-tune 2026-12-16, owner H172/H175): ukázka textu bez řádku „Podle:“
+        uk = '1. Zrcadlo Isy:\n   > Not everything that has stopped has ended. Some things only stop, and stay as they were at that moment: nothing lost.\n'
+        r = zprava(uk)
+        ok('kontrola zpráv zastaví ukázku textu bez „Podle:“', 'UKÁZKA BEZ' in r.stdout, r.stdout[:150] + r.stderr[-150:])
+        r = zprava(uk + '2. Podle: V4 (karta Zrcadla, heslo Isy).\n')
+        ok('kontrola zpráv pustí ukázku s „Podle:“', 'UKÁZKA BEZ' not in r.stdout, r.stdout[:150])
+        r = zprava('1. Owner napsal „ok schváleno“ a věta „They show where to look.“ je nasazená.\n')
+        ok('kontrola zpráv: krátká citace není ukázka', 'UKÁZKA BEZ' not in r.stdout, r.stdout[:150])
         r = zprava('1. Otázka runy z Kolekce opsaná ve 2 ze 4 čtení, vstup se vrací v poslední větě.')
         ok('kontrola zpráv pustí „otázku runy“ z obsahu čtení', 'SCHOVANÁ OTÁZKA' not in r.stdout, r.stdout[:150])
         # pravidlo 7 (CODE-read 2026-11-28): doslova věta, kterou owner vrátil — šla ověřit kódem a dotazem do DB

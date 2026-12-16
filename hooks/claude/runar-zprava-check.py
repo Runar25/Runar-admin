@@ -212,6 +212,18 @@ def main():
         vady.append('CIZÍ PRÁCE: zpráva ownerovi zmiňuje „' + cizi_zminka.group(0) + '“ — co udělala jiná session, ownerovi nepiš (ona '
                     'mu napíše sama); piš jen svůj výsledek. Předávka jiné session patří do send_message, ne do zprávy ownerovi '
                     '(owner 2026-12-06: „proč mi píšeš, co někdo někde udělal … chaos“).')
+    # 12) UKÁZKA BEZ „PODLE“ (2026-12-16, owner H172: „ano i v2, ale musí to být označené a mně to musí být řečeno — dělám podle v2, nebo V4,
+    #     nebo jsem vzal něco z v2 a tady to z V4“; H175: „nemá to štítek“). Zpráva, která ownerovi ukazuje text (čtení, Zrcadlo, výklad, obraz
+    #     — anglická ukázka v citaci „> …“ nebo v uvozovkách o 15+ slovech), projde jen s řádkem „Podle: V4 / v2 / smíšené (co odkud)“.
+    #     Hranice: stroj pozná anglickou ukázku podle délky a běžných slov, ne podle smyslu; krátké citace (≤ 14 slov) nehlídá.
+    def je_ukazka(s):
+        slova = re.findall(r"[A-Za-z']+", s)
+        bezna = sum(1 for w in slova if w.lower() in ('the', 'a', 'an', 'and', 'of', 'is', 'it', 'in', 'to', 'that', 'what', 'not'))
+        return len(slova) >= 15 and bezna >= 3
+    ukazky = [m.group(1) for m in re.finditer(r'^\s*>\s?(.+)$', bez_bloku, re.M)] + re.findall(r'[„"]([^“"]{60,})[“"]', bez_bloku)
+    if any(je_ukazka(u) for u in ukazky) and not re.search(r'(?im)^\W*(\d+[.)]\s*)?\**podle\**\s*:', zprava):
+        vady.append('UKÁZKA BEZ „PODLE“: zpráva ukazuje text čtení nebo jeho část, ale nemá řádek „Podle: V4 / v2 / smíšené (co odkud)“ — owner se '
+                    'to má vždycky dozvědět (H172, H175). Doplň ten jeden řádek, celou zprávu neposílej znovu.')
     # 11) DEFINICE (2026-12-13, CODE-read): ownerovi odešlo „Rune Seeker má 3 z 8 oblastí“ a „✦ je od 3. 12. ze všech výkladů pryč“ — obojí
     #     odporovalo platnému stavu (kód, novější DECISIONS). Owner: „všechny tyhle špatné informace mají být eliminovány“ · „myšlenka je ve
     #     všech čteních už dlouho“. verify_definice.js hlídá kánon, ale chyba žila ve ZPRÁVĚ (§19.3: kontrola na ploše, kde bug žije).

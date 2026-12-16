@@ -10,6 +10,8 @@ and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are
 
 ## Topics
 
+## Sources by kind of work
+
 ## On the table
 
 ## When two records disagree

@@ -47,6 +47,29 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | open tasks | `RUNAR_BACKLOG.md` | — | all |
 | why something is the way it is | `RUNAR_DECISIONS.md` (7 days) + `docs/archive/RUNAR_DECISIONS-*.md` | log | all |
 
+## Sources by kind of work
+**The only place that says where a writer may look** (H172, H175, H179). Whoever drafts a text (session, agent, Gemini, GPT) takes it from the
+package `node scripts/utils/zdroje.js <kind> <version> --rune <Rune>`, never from labs, origins, talks with Gemini or memory. The package holds
+only approved rows; proposals are listed as not a source. If something is missing, the package says MISSING APPROVED SOURCE and the writer
+stops. Every draft starts with the package header (purpose, v2 or V4, rune, fingerprint).
+| kind | version | sources | rune meaning |
+|---|---|---|---|
+| single | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · `docs/postup-obraz.md` | entry + spheres |
+| single | v2 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `kostra/cteni-v2.md` · `kostra/slova-pro-model.md` · `v2/runar-character.js` (production prompt) | collection |
+| mirror | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md` | entry + spheres |
+| lantern | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/lucerna.md` | entry + spheres |
+| thought | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` | entry + spheres |
+| spread | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` | entry |
+| spread | v2 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `RUNAR_SPREADY.md` · `kostra/cteni-v2.md` · `v2/runar-character.js` (production prompt) | collection |
+| life rune | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · `docs/postup-zivotni-runa.md` | entry |
+| image | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/postup-obraz.md` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` | entry + spheres |
+| rune entry | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/postup-zivotni-runa.md` · `RUNAR_POPISY_RUN.md` (origin, only for writing the entry) | entry |
+| rune of the day | V4 | postponed: no package until its card is MOVING again | — |
+
+**Rune meaning:** *entry* = `docs/runy/<rune>.md`; its approved sections are the source, and its section "Already thought and tried" is read
+before anything is proposed (H178). A rune without an entry yet: its Collection text in today's app stands in, marked **interim** in the draft
+(H179). *spheres* = the entry also needs an approved section with the rune's spheres; without it the package reports MISSING (one Mirror, image and reading per sphere). *collection* = the Collection text is the source (today's app). Nothing else stands in for a missing entry.
+
 ## On the table
 | what | where | who |
 |---|---|---|

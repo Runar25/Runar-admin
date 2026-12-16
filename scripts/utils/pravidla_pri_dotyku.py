@@ -480,9 +480,35 @@ def is_escape(inp):
     return sorted(set(m.group(0) for m in IS_ESCAPE.finditer(novy) if m.group(0) not in stary))
 
 
+# 2026-12-16 (owner H172, H175: „nechci, aby mi někdo psal … a čerpal z dokumentů, co pro to nejsou určené“ · „agent nenapsal, kde to vzal a co
+# s tím dělá … nemá to štítek“). Měření tří čerstvých agentů (docs/eval/2026-12-16-zdroje-podle-prace): bez balíčku všichni otevřeli laby a dva
+# na nich postavili obsah. Podagent, jehož zadání chce napsat text (čtení, Zrcadlo, Lucernu, výklad, životní runu, obraz, heslo), proto vyrazí
+# jen s balíčkem z scripts/utils/zdroje.js (hlavička „<!-- balicek:“ v zadání). Pokaždé, ne jednou za session — je to pevné pravidlo, ne připomínka.
+# Výjimky: soudce a slepý čtenář (dostávají jen to, co vidí uživatel), převod a překlad hotového textu, a vědomá zkouška bez balíčku
+# („BEZ_BALICKU: <proč>“ v zadání — např. měření, jak se pisatelé chovají bez něj).
+PISE_TEXT = re.compile(r'\b(napis|napiste|navrhni|navrh\w*|vytvor|sloz|write|draft|compose|propose|create)\b')
+DRUH_TEXTU = re.compile(r'\b(cten\w*|reading|zrcadl\w*|mirror|lucern\w*|lantern|vyklad\w*|spread|kompas|compass|zivotni run\w*|life rune|myslenk\w*|'
+                        r'thought|obraz\w*|image|hesl[oa]|entry|runa dne|rune of the day)\b')
+NE_PISATEL = re.compile(r'\b(slep\w*|blind|soudc\w*|soud\w*|judge|ohodnot\w*|posud\w*|preved\w*|preloz\w*|translate|convert)\b')
+def agent_bez_balicku(inp):
+    zad = str(inp.get('prompt') or '') + ' ' + str(inp.get('description') or '')
+    if '<!-- balicek:' in zad or 'BEZ_BALICKU:' in zad:
+        return None
+    t = bezd(zad)
+    if not (PISE_TEXT.search(t) and DRUH_TEXTU.search(t)) or NE_PISATEL.search(t):
+        return None
+    return ('⛔ Podagent má psát text, ale v zadání nemá balíček zdrojů (owner H172, H175). Bez něj pisatelé čerpají z labů a starých\n'
+            'původů (měření 2026-12-16: 3 ze 3 otevřeli laby). Vygeneruj balíček a vlož ho CELÝ do zadání:\n'
+            '  node scripts/utils/zdroje.js <druh> <V4|v2> --runa <Runa,…> --ucel "<co se testuje>"     (druhy: --seznam)\n'
+            'Hlášení MISSING APPROVED SOURCE = díra: text nepiš, řekni ownerovi, co chybí. Vědomá zkouška bez balíčku: „BEZ_BALICKU: <proč>“ v zadání.\n\n'
+            '(Hook pravidla_pri_dotyku.py — zdroje podle druhu práce)')
+
 def rozhodni(vstup):
     tool = vstup.get('tool_name', '')
     inp = vstup.get('tool_input') or {}
+    if tool in ('Agent', 'Task'):
+        bb = agent_bez_balicku(inp)
+        if bb: return bb
     if tool in PISE:
         nv = neviditelne(inp)
         if nv:
@@ -782,6 +808,12 @@ def samotest():
         V('Agent', sid='p74', prompt='zapiš do RUNAR_DECISIONS.md', description='x')))
     chk('76. podagent slepý čtenář → ukáže postup pro agenty (oblast mapy se spouští [[nastroj:Agent]])', (lambda d: d and 'soudci a slepí čtenáři' in d)(
         V('Agent', sid='p76', prompt='You are a blind reader. Judge these lines.', description='x')))
+    chk('80. podagent, který má napsat čtení, bez balíčku nevyrazí', (lambda d: d and 'balíček zdrojů' in d)(V('Agent', sid='p80', prompt='Napiš Zrcadlo pro runu Isa, hotový text.', description='x')))
+    bez = lambda d: not (d or '').startswith('⛔ Podagent má psát')
+    chk('81. s balíčkem vyrazí; slepý čtenář, převod do EN a vědomá zkouška bez balíčku taky', bez(V('Agent', sid='p81', prompt='<!-- balicek: kind=mirror version=V4 runes=Isa fingerprint=abc -->\nNapiš Zrcadlo.', description='x'))
+        and bez(V('Agent', sid='p82', prompt='You are a blind reader. Judge this reading.', description='x')) and bez(V('Agent', sid='p83', prompt='Převeď kartu do angličtiny, karta Zrcadla.', description='x'))
+        and bez(V('Agent', sid='p84', prompt='BEZ_BALICKU: měření. Navrhni čtení výkladu Kompas.', description='x')))
+    chk('82. podagent na jinou práci (shrnutí souboru) se nezastaví', not (V('Agent', sid='p85', prompt='Shrň soubor README a najdi chyby v kódu.', description='x') or '').startswith('⛔ Podagent má psát'))
     chk('77. obyčejný podagent postup pro agenty nedostane', (lambda d: not d or 'soudci a slepí čtenáři' not in d)(
         V('Agent', sid='p77', prompt='Shrň soubor README.', description='x')))
     chk('28. grep OK|FAIL && commit → past', V('Bash', sid='p3', command='node x.js | grep -E "^(OK|FAIL)" && git commit -m x') is not None)

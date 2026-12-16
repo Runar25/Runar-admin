@@ -476,6 +476,17 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      zapsané jako nový nápad a ke krátkému textu Isy): *„tohle je veta co se v nasem systemu opakuje dokola“* · *„zadny agent nevi kam se ma koukat. kde ma hleda a kde
      ma zapisovat data. ty jsou nakonec vsude a nikde!“* · *„klasicky z extremu do extremu.“* · *„problem je ve stavbe vety ne to ze reknu ze se nejake slovo moc opakuje.“*
 
+178. **Oddíl „už zkoušeno“ u runy nese všechno od založení přes zkoušky po schválené nebo vyřazené; Kenaz napřed celý jako předloha — informace se má proměnit v práci, ne jen přečíst**
+     (2026-12-16 noc, k balíčku zdrojů): *„ma tam byt vsechno od zalozeni, testu az po schalene nebo ryrazene. s tim ze pokud se nejaky podobny napad v moji hlave objevi tak vi ze se to testovalo.“* ·
+     *„a pritom jsem to rikal, kenaz se tvori jako prvni cely aby pak vznikli dalsi. tomu komu jsem to rekl nevedel co s tou informaci udelat. proste ji jen precetl a konec.“*
+
+179. **Kenaz bude první úplné heslo se štítky a jedním skladem obrazů; do té doby smí pisatel brát význam runy bez hesla z textu runy v Kolekci (dočasně); napřed dořešit chaos se zdroji, pak Kenaz**
+     (2026-12-16 noc, odpovědi na mé dvě otázky): *„3. ok. az doresime tenhle chaos tak jdeme na kenaz.“* · *„1. ano udelje. 2. ano.“*
+
+180. **Životní runa Isa nemluví o jiných runách; jméno návrhu musí říct, k čemu patří; štítky řeší CODE-tune** (2026-12-16 noc, k textu o tahu bez ničeho): *„zivotni runa ISA
+     mluvi o runach?????????“* · *„nevim proc si to takhle nazval protoze tim padem nevim k cemu to patri.“* · *„delame stitky s code tune. takze mu predas na co jsi prisel
+     on najde reseni a informuje te o tom jak to delas spravne!“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

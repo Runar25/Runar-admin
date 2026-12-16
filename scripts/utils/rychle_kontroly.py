@@ -44,7 +44,10 @@ KONTROLY = ['verify_is_kontrola_jedno_misto.js', 'verify_doc_links.js', 'verify_
             # 2026-12-16 (CODE-tune): pravidla pro texty jako data (kostra/pravidla-textu.json) — vada v datech nebo heslo runy s porušením
             'verify_pravidla_textu.js',
             # 2026-12-16: nový dokument jen na povoleném místě (kostra, heslo runy, lab, postup…) — jinak zastaví commit toho souboru
-            'verify_ulozeni.js']
+            'verify_ulozeni.js',
+            # 2026-12-16 (owner H172, H175): balíček zdrojů — tabulka v rozcestníku na neexistující zdroj, ✅ v hesle runy bez ownerova slova
+            # nebo commitovaný návrh, jehož hlavička nesedí s balíčkem, zastaví commit
+            'verify_zdroje.js']
 # 2026-11-24 (CODE-read): „json“ před „js“ a konec slova za příponou — dřív se z „docs/kostra/pokusy.json“ spárovalo „pokusy.js“ a vada
 # ve staged .json souboru commit nezastavila (chytil útok verify_kostra.js v verify_rychle_kontroly.py).
 CESTA = re.compile(r'((?:[A-Za-z]:[\\/])?(?:[\w.@-]+[\\/])*[\w.@-]+\.(?:json|js|py|md|html|css|ts|sql|sh|toml|txt|ps1)(?![\w]))(?::\d+)?')

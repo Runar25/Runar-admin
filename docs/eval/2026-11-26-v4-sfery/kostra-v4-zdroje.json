@@ -2077,6 +2077,52 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H178": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena (2026-12-16 noc); navazuje na H176 (Kenaz předloha) a H177 (nikdo neví, kde hledat)",
+   "vyklad": "Each rune keeps one record of everything that ever happened to an idea, image or text about it: where it was born, how it was tested, and whether it was approved or rejected, with a pointer to the detail. Whoever has an idea about the rune checks it there first, so a tested idea is recognised before anyone repeats it. An owner statement that changes how work is done (for example \"Kenaz is built first and whole, as the pattern for the others\") must become a step or a check, not just a sentence someone read.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "222803cc7b24",
+    "kde": [
+     "2026-12-16 22:45 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H179": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; „1. ano 2. ano“ odpovídá na mé otázky: Kenaz jako první úplné heslo · dočasný zdroj z textu runy v Kolekci",
+   "vyklad": "Order of work: first the source package that tells every writer where to look and where to write (the \"chaos\"), then Kenaz as the first complete rune entry with tags and one store of images. Until a rune has its entry, a writer may take its meaning from the rune's Collection text in today's app, marked as interim in the draft; nothing else stands in for a missing entry.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "4eb7ef3131c6",
+    "kde": [
+     "2026-12-16 22:45 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H180": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; odpovídá na text Isy 7.2 z 2026-12-16 a na zprávu o oddílu 13",
+   "otazka": "„zivotni runa ISA mluvi o runach?“ je výtka, ne otázka na odpověď ano/ne",
+   "vyklad": "A life rune text speaks about its own rune from the first sentence; it does not explain it through other runes. A proposal carries a name that says what it belongs to (layer, rune, part, version), never an invented title. The form of labels is decided by CODE-tune, who tells the others how to use them.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "959b8e6b42f6",
+    "kde": [
+     "2026-12-16 22:51 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }
