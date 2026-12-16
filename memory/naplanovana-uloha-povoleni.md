@@ -3,6 +3,8 @@ name: naplanovana-uloha-povoleni
 description: "Naplánovaná úloha založená ze session se nespustí v režimu Auto — zastaví se u prvního povolení a nikdo ho v noci nedá; dlouhou práci pusť v běžící session, nebo úlohu napřed vyzkoušej s ownerem"
 metadata:
   type: feedback
+spoust_zprava: (?i)napl[aá]nuj|naplánova|v noci|ve \d+:\d+|scheduled|údržb|udrzb
+spoust_obsah: create_scheduled_task|run_scheduled_task
 ---
 
 Úloha z `create_scheduled_task` běží v režimu, který je výchozí v nastavení Claude Code, ne v režimu session, která ji založila — nástroj to
