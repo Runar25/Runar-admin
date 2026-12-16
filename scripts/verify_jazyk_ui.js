@@ -71,7 +71,8 @@ const mrtveSoubory = (vGitu) => Object.keys(VYJIMKY_SOUBORY).filter((p) => vGitu
 // které převede z češtiny.
 // NETVRDÍ: že česky psaný obsah nevznikne v labu (docs/eval je pracovní řeč, §31 — stroj nepozná, co z labu je obsah); že IS text je
 // islandsky dobře (na to §2); že EN a IS říkají totéž; češtinu bez háčků a bez slova ze seznamu (jako u UI).
-const OBSAH = ['docs/runy/'];
+// 2026-12-16: + kostra/ — karty, rozcestník a pravidla pro texty jsou EN + IS (D 2026-12-15 (5); owner „en a IS budou všechny texty, ze kterých se čerpá!“)
+const OBSAH = ['docs/runy/', 'kostra/'];
 // Výjimky — klíč je EN soubor dvojice, s datem a důvodem (§28); výjimka, jejíž dvojice už vadu nemá, shodí kontrolu, ať se smaže.
 const VYJIMKY_OBSAH = {
   'docs/runy/tiwaz.md': '2026-12-15 (CODE-tune, podle session encyklopedie): heslo je z části česky a ve staré stavbě (8 nadpisů), '

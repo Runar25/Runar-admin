@@ -144,8 +144,8 @@
  "definice": [
   {
    "id": "druh-cteni",
-   "nazev": "Jaké čtení Rúnar dělá",
-   "vlastnik": "RUNAR_DESIGN.md",
+   "nazev": "What reading Rúnar gives",
+   "vlastnik": "kostra/runar.md",
    "spoust": [
     "tradice",
     "tradiční",

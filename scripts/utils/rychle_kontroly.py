@@ -40,7 +40,9 @@ KONTROLY = ['verify_is_kontrola_jedno_misto.js', 'verify_doc_links.js', 'verify_
             'verify_kostra_v4.js',
             # 2026-12-05 (CODE-tune, owner „má se vždy zapsat čas, kdy se provedla kontrola a kdy oprava“): nově odškrtnutá položka BACKLOGu
             # bez data opravy a kontroly zastaví commit
-            'verify_backlog_data.js']
+            'verify_backlog_data.js',
+            # 2026-12-16 (CODE-tune): pravidla pro texty jako data (kostra/pravidla-textu.json) — vada v datech nebo heslo runy s porušením
+            'verify_pravidla_textu.js']
 # 2026-11-24 (CODE-read): „json“ před „js“ a konec slova za příponou — dřív se z „docs/kostra/pokusy.json“ spárovalo „pokusy.js“ a vada
 # ve staged .json souboru commit nezastavila (chytil útok verify_kostra.js v verify_rychle_kontroly.py).
 CESTA = re.compile(r'((?:[A-Za-z]:[\\/])?(?:[\w.@-]+[\\/])*[\w.@-]+\.(?:json|js|py|md|html|css|ts|sql|sh|toml|txt|ps1)(?![\w]))(?::\d+)?')
