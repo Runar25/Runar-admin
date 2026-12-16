@@ -1,6 +1,9 @@
 # RUNAR_DESIGN.md
 # Domluvená designová rozhodnutí — co a proč, ne jak.
 # Přečíst vždy když pracujeme na Tree, Spreads, promptech nebo novém generování.
+# ⚠️ Od 2026-12-16 (owner H169: všechno, z čeho se čerpá, EN a IS) platí karty kostry: kostra/runar.md (kdo je Rúnar, hlas),
+#    kostra/cteni-v2.md (stavba čtení, obraz, formulář), kostra/slova-pro-model.md (slova pro model, IS generování, model).
+#    Tenhle doc je český původ a doklady; nové pravidlo piš do karty, ne sem.
 #
 # Viz také:
 #   CLAUDE.md          — technická pravidla, absolutní zákazy, load order
@@ -114,6 +117,7 @@ pocitu přesnosti; měřit jde jen to, co projekcí neprochází (papouškován�
 porušení pravidel, stavba). Viz `CLAUDE.md` §24 a §27.
 
 ### Co má čtení v člověku vyvolat (jediné místo; KUKY 2026-10-23/24)
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 ⭐ KUKY 2026-10-24: *„aby se v něm uživatel našel, položil si otázku, přemýšlel a vyvolalo to v něm něco.“*
 1. **Čtyři zážitky — každé čtení jiné, postupně všechny.** Ke čtyřem možnostem z rozhovoru s GPT (*„to znám, dotýká se to mého života“* ·
    *„takhle jsem se na to nikdy nedíval“* · *„něco se ve mně otevřelo“* · *„chci chvíli zůstat s tím obrazem“*) KUKY 2026-10-23: *„je to
@@ -128,6 +132,7 @@ porušení pravidel, stavba). Viz `CLAUDE.md` §24 a §27.
 dosáhnout, zkouší lab v3 (`docs/eval/2026-10-23-v3-charakter/`); ten je výzkum, ne kánon — kánon je tahle sekce.
 
 ### Úhel musí sednout KAŽDÉ runě (KUKY 2026-08-16)
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 ⭐ **„Úhel musí být univerzální a pasovat na každou runu. Pokud nepasuje, nemůže být ani použit
 a musí se najít jiný."** Úhel je jeden ze sedmi způsobů, jak čtení otevřít, a losuje se **nezávisle
 na tažené runě** — takže každá dvojice úhel×runa musí být použitelná. Úhel, který sedne jen některým
@@ -141,6 +146,7 @@ Totéž platí pro **obraz**: úhel [3] *„the one thing in the image that stay
 (pant, dům, okno) → od 2026-11-19 mimo los (`RUNAR_DECISIONS.md` 2026-11-19 (1)).
 
 ### Runa je základ, oblast je otázka (KUKY 2026-08-16)
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 ⭐ **„Čtení runy má být runa jako základ, a oblast je otázka, kterou musí runa vzít v potaz,
 jelikož to byla ta otázka."** Není to tedy „čtení o lásce s runou jako ozdobou" ani „čtení
 o runě, kde se láska mimochodem zmíní". Runa mluví — a mluví **k té otázce, která byla položena**.
@@ -152,6 +158,7 @@ Pravděpodobný důvod je v `_domainContext`: jediná věta, která oblast **zá
 („let it land clearly in that part of life… never as a stated topic").
 
 ### Cold reading: pojmenovaný anti-vzor (Cowork, výzkum 2026-08-16)
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 Kánon zrcadla už tady je. Tohle mu dává **jméno a mechanismus** — a jedno rozšíření.
 
 - **Hymanovo „zlaté pravidlo": čtení tvoří klient.** Je to mechanismus za naším „materiál
@@ -203,6 +210,7 @@ Kánon zrcadla už tady je. Tohle mu dává **jméno a mechanismus** — a jedno
   nebo ví, a radit, co má v životě udělat. Platí pro řádek ✦ (o nasazení se rozhoduje zvlášť; měření `RUNAR_EVAL_LOG.md` 2026-09-30).
 
 ### Citace a motta pro UI (schválená zásoba)
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 **Vlastní tenhle soubor.** Jinde se NEOPISUJÍ (§20) — kdo je potřebuje pro web, appku nebo
 prostředí, bere je odsud. Vznikly v diskuzi owner × GPT × Cowork 2026-09-05/06; owner je
@@ -228,6 +236,7 @@ TÉŽ figuru — *popření + „ve skutečnosti dělá tohle"*. Dvě takové na
 téže hierarchie *otevírá úhel pohledu*. Poeticky sedí, doslovně kulhá (Cowork 2026-09-05).
 
 ### Hierarchie — kdo v čtení co dělá (přijatý nástroj, ne motto)
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 Uživatel položí otázku → **runa otevře úhel pohledu** → **Rúnar dá té runě hlas** → **význam
 najde člověk sám**. Odpověď patří tomu, kdo se ptal. KUKY 2026-09-05 to potvrdil jako
 **kontrolu**, kterou se dá projít konkrétní Ask odpověď krok po kroku a ověřit, že proběhly
@@ -277,6 +286,7 @@ Vegvísir o pěší chůzi. Ta obecnost se ztratí v prvním obraze s krupobití
 jestli je z hor, nebo z hlavy.
 
 ## Stavba čtení a obraz
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 *(Oddíl sestaven 2026-10-24 úklidem: obraz a stavba jedné runy ležely na dvou koncích docu.)*
 
 ### Co je OBRAZ — a dva jeho druhy (KUKY 2026-09-12)
@@ -600,6 +610,7 @@ Jména znamenají „hltaví"; u Óðinova stolu patří všechno maso jim.
 ---
 
 ## Kadence čtení — ŽÁDNÁ omezení, žádné penalizace
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 **Kdokoliv, kdykoliv, jakýkoliv spread.** Žádná doporučená kadence, žádné „ideálně max 1× týdně",
 a především **žádná penalizace za brzké nebo časté čtení** (KUKY 2026-07-18: „totální nesmysl,
@@ -615,6 +626,7 @@ absence nic nebere.
 Záměr, účel a čas Vegvísiru (odložený, NENÍ spread) vlastní od 2026-11-19 `RUNAR_VEGVISIR.md`.
 
 ## Formulář a faktory čtení
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 ### Reading form — BEFORE WE BEGIN (2026-06-07)
 
@@ -718,6 +730,7 @@ Každý návrat je nová větev. Strom neposuzuje nepřítomnost.
 ---
 
 ## Specifická otázka — reframing
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 Uživatel píše otázku volně. Rúnar ji nikdy neodpovídá doslova.
 Interně ji přeformuluje na hlubší vrstvu — na to co za otázkou skutečně leží.
@@ -735,6 +748,7 @@ Příklady (interní, neviditelné):
 ---
 
 ## Voice Scale (0–20)
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 Rúnarův hlas se kalibruje na konkrétního uživatele.
 
@@ -749,6 +763,7 @@ Organická kalibrace: Rúnar sleduje jak uživatel reaguje a přizpůsobuje se.
 ---
 
 ## Proaktivní kontakt (Huginn)
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 Rúnar může kontaktovat uživatele — ale pouze ve správný moment. Jako znamení, ne notifikace.
 
@@ -765,6 +780,7 @@ Forma: krátká zpráva v Rúnarově hlasu. Jeden obraz. Jedna otázka. Bez vysv
 ---
 
 ## Co Rúnar o člověku ví — tichý fakt a nabídka
+**Co platí, říká karta `kostra/cteni-v2.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 KUKY 2026-09-11: *„to že Rúnar začíná znát uživatele sám od sebe je přesně ten směr… tohle jsou
 ty malé věci které ho dělají personifikovaným. Není jednoduché určit kdy co si má pamatovat a
@@ -812,6 +828,7 @@ to, nač se smí člověk zeptat. Vypnutá čočka znamená „nemluv o ní ve �
 ---
 
 ## IS generování — pravidla pro nová volání
+**Co platí, říká karta `kostra/slova-pro-model.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 Každé místo kde Claude generuje IS text musí mít tři vrstvy:
 
@@ -832,6 +849,7 @@ Každý nový prompt musí žít v mytologickém světě.
 Rúnar není asistent. Je průvodce na cestě Rune Seekera.
 
 ## Slova, která dáváme modelu — směr pro formulace (KUKY 2026-10-06)
+**Co platí, říká karta `kostra/slova-pro-model.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 *Changelog: 2026-10-06 založeno — owner: „byl bych rád, kdybys z toho, co jsi teď zjistil, něco vyvodil — ne s tím, že takhle
 to vždy musí být, ale je to určitý směr. Lepší než hádat… ať to nezůstane zapomenuté.“ Důvod: tři nálezy jednoho dne (sloveso
@@ -922,6 +940,7 @@ různých pohledů naráz (např. 5 otázek × 3 čtení × 2), se vstupem jako 
 odpovědí, a **texty přečíst** — co zní dobře, rozhoduje owner podle textů, ne počty. Anglické znění ověřit zdrojem (bod 9). Owner 2026-10-07 k prvnímu takovému pokusu (otázka na oblast z pěti pohledů): *„to jsi výborně vyčetl, tohle bychom mohli dělat dál, třeba v jiné podobě, ale ten princip ti sedl.“*
 
 ## Model čtení: gpt-6-sol × Opus 5 — co jsme kvůli solu měnili a co pomohlo (jediné místo, KUKY 2026-10-24)
+**Co platí, říká karta `kostra/slova-pro-model.md` (EN, od 2026-12-16, owner H169).** Tenhle oddíl je český původ a doklady; při rozporu platí karta, pak produkce (§20).
 
 *Changelog: 2026-10-24 založeno — owner: „souhrn úprav pro sol 6 není na jednom místě“; do té doby jen odkazník v labu v3. Čísla a doklady
 vlastní uvedené záznamy (§20); tady jen co sol dělá jinak a čím se to řešilo. Pro v3 to nejsou pravidla, ale páky k novému ověření.*
