@@ -1130,6 +1130,14 @@ radky = [l for l in output.split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola jazyka komunikace probehla'
 check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 
+# 2026-12-16 (CODE-tune): pravidla pro každý text Rúnara jako data (kostra/pravidla-textu.json) — owner 2026-12-15 po textu Isy
+# „Two sisters … nine years ago“: „tohle bylo už dávno řečeno, že nikdy!“. Data + zkušební sada odmítnutých vět + hesla run.
+print('\n PRAVIDLA PRO TEXTY (verify_pravidla_textu.js)')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_pravidla_textu.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_pravidla_textu.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'pravidla pro texty').strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
+
 # ㉺ Odkazy z kódu na dokumenty (CODE-read 2026-10-10, kontrola architektury — owner „jak jsi našel README… pozor na to“):
 # ⑯ hlídá odkazy jen v dokumentech; hlavička runar-reporter.js odkazovala na spec, který nikdy neexistoval, a nic to nechytilo.
 print('\n' + chr(0x327A) + ' ODKAZY Z KÓDU NA DOKUMENTY (verify_code_doc_refs.js)')

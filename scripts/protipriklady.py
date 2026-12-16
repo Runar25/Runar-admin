@@ -219,6 +219,11 @@ PRIPADY = [
 ('chyti', 'verify_jazyk_ui.js', 'docs/runy/isa.md', 'append', '', '\nRuna se zastaví a čeká.\n'),
 ('chyti', 'verify_jazyk_ui.js', 'docs/runy/isa.is.md', 'append', '', '\n## 99. Extra\n'),
 ('nesmi', 'verify_jazyk_ui.js', 'docs/runy/isa.is.md', 'append', '', '\nÞað stöðvast og bíður.\n'),
+# 2026-12-16 (CODE-tune): pravidla pro texty — časový údaj v hesle runy, odmítnutá věta, kterou vzor nechytí; čistá věta projde
+('chyti', 'verify_pravidla_textu.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test\nTwo sisters stopped speaking. That was nine years ago.\n'),
+('chyti', 'verify_pravidla_textu.js', 'kostra/pravidla-textu.json', 'replace', '"For years the house stood empty."', '"For a decade the house stood empty."'),
+('nesmi', 'verify_pravidla_textu.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test\nThe ice holds, and nothing moves under it.\n'),
+('chyti', 'verify_jazyk_ui.js', 'kostra/runar.md', 'append', '', '\nRúnar mluví klidně a vždy ve třetí osobě.\n'),
  ('chyti', 'verify_edge_imports.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'regex', r'npm:@supabase/supabase-js@[0-9.]+', 'npm:@supabase/supabase-js@2'),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-help.html', 'replace', '</body>', '<p>ᚠ</p></body>'),
  # 2026-11-02: značka ᚱ je kresba (runar-znacka.js) — písmem ani HTML entitou (tak se schovávala v čekání) už neprojde

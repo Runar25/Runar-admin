@@ -8,6 +8,7 @@
 ## Co je Rúnar
 AI průvodce runami pro Agndofa (Island). Produkce: runar25.github.io/Runar-admin/v2/ · lokálně `C:\Users\zkuku\Downloads\Runar-admin\v2\`.
 Stack: HTML + CSS + vanilla JS · Supabase (`runar-config.js` SB_URL) · čtení přes edge funkci `claude-proxy` (model = `SOL_MODEL`, záloha `MODELS` tam) · ElevenLabs · IS primární + EN.
+**Kdo je Rúnar, jak mluví a kde co platí — načte se každé session:** @kostra/runar.md · @kostra/KOSTRA.md
 
 ## Soubory a jejich zodpovědnost
 Tabulka souborů appky (co který `v2/runar-*` vlastní, kdo ho načítá) a pořadí načtení → `docs/projekt-mapa.md` „Soubory a jejich zodpovědnost“.
@@ -95,8 +96,8 @@ Každá změna docs = malý commit + push IHNED, prefix `[docsync]`.
 2. **Bydlí v jiném docu → odkaz, ne převyprávění.**
 3. **Nebydlí nikde → urči vlastníka a napiš to TAM.**
 4. **Stav („hotovo/TODO/nasazeno“, SW verze, hash) vlastní kód a `git log`**; `RUNAR_DECISIONS.md` vlastní rozhodnutí, ne stav.
-Nový doc musí umět říct, **co vlastní on a žádný jiný** — „shrnutí všeho“ nevzniká. **Při sporu vyhrává PRODUKCE**, pak nejnovější datovaný
-záznam v `RUNAR_DECISIONS.md`; na rozhodnutou věc se ownera neptej — dohledej ji.
+Nový doc musí umět říct, **co vlastní on a žádný jiný** — „shrnutí všeho“ nevzniká. **Při sporu vyhrává PRODUKCE**, pak karta kostry, pak nejnovější
+datovaný záznam (`RUNAR_DECISIONS.md` + archiv); na rozhodnutou věc se ownera neptej — dohledej ji.
 **Najdeš duplikát nebo chybu, i mimo zadání → hned oprav, nebo zapiš do `RUNAR_BACKLOG.md`** (s kontextem); nikdy tiše přejít.
 ### §21 — Ownerův nápad = směr k dopracování, ne hotové zadání (platí pro VŠECHNY session)
 Nejdřív **kritický pohled + proveditelnost** (kde to drhne, riziko, „střecha před základy“), návrh korekce, teprve pak konat. Rozhodnutí = směr,
@@ -171,8 +172,7 @@ Zapisovatelnou plochu vlastní `sql/2026-07-16_user_profiles_column_grants.sql` 
 v `scripts/verify_write_surface.js`) píše VÝHRADNĚ server přes service_role.
 
 ## Kde hledat co
-Vlastník = `memory/MEMORY.md`, „Rozcestník“. **Čísla jen v configu / builderech; 1 téma = 1 doc; délka doku ~200 řádků (250 OK)**;
-CLAUDE.md nejvýš 200 řádků + strop v bajtech (`verify_doc_length.js`) a test „způsobí jeho chybění chybu? ne → pryč“.
+Rozcestník = `kostra/KOSTRA.md` (načtený výš). **Čísla jen v configu / builderech; 1 téma = 1 karta**; CLAUDE.md nejvýš 200 řádků + strop v bajtech (`verify_doc_length.js`).
 ## N paralelních session — kdo o čem mluví
 Víc session naráz: **CODE** tune · read · tree · web a k nim **Cowork** (read-only, do repa jen přes svého CODE). Důvody → `docs/pravidla-duvody.md`.
 ⭐ **Každá session commituje pod svým jménem:** `git -c user.name='CODE-tune' commit -F <msg> -- <cesty>` (per-commit, ne `git config`; smoke ㉛).

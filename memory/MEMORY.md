@@ -8,15 +8,17 @@ Přidáváš sem fakt? Nepřidávej — patří k vlastníkovi; sem nanejvýš j
 
 ## Session Start Protocol
 1. Tento soubor · 2. [working-style.md](working-style.md) (Explore→Plan→Implement) · 3. `CLAUDE.md` (pravidla §1+) ·
-4. `RUNAR_DECISIONS.md` — při sporu vyhrává novější záznam; celý se nečte, hledá se `node scripts/utils/uz_vime.js <pojmy>` ·
-5. doc podle úkolu (rozcestník) + cílový soubor. Pak: „Mám kontext — jsem připraven."
+4. **co platí:** rozcestník `kostra/KOSTRA.md` a karta `kostra/runar.md` (načtou se samy z CLAUDE.md) → karta tématu ·
+5. **proč:** `RUNAR_DECISIONS.md` (7 dní) a archiv — celé se nečtou, hledá se `node scripts/utils/uz_vime.js <pojmy>`. Pak: „Mám kontext — jsem připraven."
 🔔 Změny systému od jiných session: Code je ukáže hook při každé zprávě ownera. **Cowork** (hooky nemá) při startu: `git log --since=3.days --format="%h %an %s" -- CLAUDE.md hooks memory RUNAR_DECISIONS.md`.
 ⚠️ Nová funkce nebo změna chování → napřed ownerem schválený plán; rozpory, duplikáty a vlastní kontroly oprav bez ptaní (working-style).
 ⭐ Rozejdou-li se zdroje nebo jde-li o rozhodnutou věc → CLAUDE.md §20 (vyhrává produkce; dohledat, neptat se).
 
 ---
 
-## Rozcestník — kde co bydlí (jediné místo)
+## Pracovní rozcestník — kód, pravidla, nástroje
+**Témata (co platí o Rúnarovi, čtení, výkladech, stromu, cenách…) → `kostra/KOSTRA.md`** — jediný rozcestník obsahu (2026-12-16, přestavba).
+Tady jen to, co potřebuješ k práci: kde bydlí kód a pravidla, kde hledat a kam ukládat.
 Druh: 🔒 externě ukotveno (etymologie, IS gramatika) · 📜 vytvořený kánon (Rúnar, mytologie, hlas) · 🔄 interně rozhodnuto (tiery, ceny) · 🏛 architektonické (pravidla, lanes).
 
 | Co hledáš | Vlastník | Druh |
@@ -27,28 +29,19 @@ Druh: 🔒 externě ukotveno (etymologie, IS gramatika) · 📜 vytvořený kán
 | Model čtení (`SOL_MODEL`) + záloha (`MODELS`) | `supabase/functions/claude-proxy/index.ts` | 🔄 |
 | Pravidla §1+, lanes, commit prefixy | `CLAUDE.md` | 🏛 |
 | Proč pravidlo zní, jak zní (důvody, doklady, historie) · podrobnosti stavu systémů | `docs/pravidla-duvody.md` (CLAUDE.md) · `docs/archive/pamet-doklady/<jméno>.md` (paměť) · `docs/projekt-mapa.md` (na požádání) | 🏛 |
-| Proč je něco tak (datovaná rozhodnutí) | `RUNAR_DECISIONS.md` | log |
-| Business, kredity | `RUNAR_PRICING.md` | 🔄 |
-| Fyzické produkty, Rúnakort jako karta, balíčky | `RUNAR_PRODUKTY.md` | 🔄 |
-| Design: hlas Rúnara, stavba čtení, obraz | `RUNAR_DESIGN.md` | 📜 |
-| Vegvísir (odložený, není spread) | `RUNAR_VEGVISIR.md` | 📜 |
-| Spready — pozice, místo ve stromě, přístup | `RUNAR_SPREADY.md` | 📜 |
-| Mytologie — bytosti, katalog dvergů, islandský kalendář | `RUNAR_MYTOLOGIE.md` | 📜 · 🔒 |
-| Popisy run pro člověka | `RUNAR_POPISY_RUN.md` | 📜 |
-| Strom života | `RUNAR_TREE.md` | 📜 |
-| Sítě a web — čísla v čase (monitoring, CODE-web) | `docs/monitor/site-a-web.md` | stav |
+| Proč je něco tak (datovaná rozhodnutí) | `RUNAR_DECISIONS.md` (7 dní) + `docs/archive/RUNAR_DECISIONS-*.md` | log |
 | Otevřené úkoly | `RUNAR_BACKLOG.md` | stav |
 | Měsíční údržba — postup (oblasti, otázky, pořadí) | `RUNAR_UDRZBA.md` · `scripts/utils/udrzba.py` | 🏛 |
-| GDPR, privacy | `RUNAR_PRIVACY.md` | 🔒 |
 | Cokoli: co už víme, co owner řekl, laby, zdroje GPT/Gemini/Cowork | `node scripts/utils/uz_vime.js <pojmy>` (vše naráz; celé zprávy `najdi_v_konverzacich.js`) | stav |
 | Kam uložit vstup zvenku, náhled, lab, soukromé | `memory/working-style.md` „Kde ukládat soubory“ · `docs/zdroje/README.md` | 🏛 |
-| Dobrá věc, která se někam nehodila a čeká na místo (hlas, text, nápad) | `docs/zasobnik.md` | stav |
+| Dobrá věc, která se teď nehodí (nápad, text) | karta jejího tématu, oddíl „Waiting ideas“; bez tématu `docs/zasobnik.md` | stav |
 | Pravidla pro soubor (hook při dotyku) | `scripts/utils/pravidla_mapa.json` | 🏛 |
 | Prófsteinn — test čtení při stížnosti | `scripts/profsteinn.js` | 🔄 |
 | SW verze / commit / co je nasazené | `v2/sw.js` a `git log` — nikdy ne v docu | stav |
 | Dverg Tarot (karty s dvergy) — samostatný produkt mimo Rúnara | `dverg-tarot/README.md` | — |
 
-Vrstvy pravdy: kanonická = root `RUNAR_*.md`, `memory/*.md`, `CLAUDE.md` · historie = `memory/snapshots/`, `docs/archive/`, DECISIONS · intake (NENÍ pravda) = `docs/inbox/`.
+Vrstvy pravdy: co platí = karty kostry (`kostra/`), kód, `CLAUDE.md`, `memory/*.md` · podrobnosti a doklady = root `RUNAR_*.md` · historie =
+`memory/snapshots/`, `docs/archive/`, DECISIONS · intake (NENÍ pravda) = `docs/inbox/`.
 
 ---
 
