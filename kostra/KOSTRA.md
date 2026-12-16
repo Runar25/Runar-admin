@@ -27,7 +27,8 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | Rúnar: who he is, voice, what a reading must do | `kostra/runar.md` | STABLE (EN) | CODE-tune |
 | rules for every text (time, invented lives, technology…) | `kostra/pravidla-textu.json` | STABLE (EN) | CODE-tune |
 | rune entries (encyclopedia: meaning, life rune texts, Collection text) | `docs/runy/<rune>.md` + `.is.md` | MOVING | Rúnar V4 |
-| single reading | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · app today: `RUNAR_DESIGN.md` | MOVING | CODE-read (V4) |
+| single reading | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · app today: `kostra/cteni-v2.md` (structure, image, form; origin `RUNAR_DESIGN.md`) | MOVING | CODE-read (V4) |
+| words we give the model, Icelandic generation, reading model | `kostra/slova-pro-model.md` (origin `RUNAR_DESIGN.md`) | STABLE | CODE-tune |
 | rune of the day | `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | POSTPONED | CODE-read (V4) |
 | thought ✦ · Mirror · Lantern (Ask) · return (journal, week) · emotions | cards `myslenka.md` · `zrcadlo.md` · `lucerna.md` · `navrat.md` · `emoce.md` in `docs/eval/2026-11-26-v4-sfery/kostra-v4/` | see each card | CODE-read (V4) |
 | spreads | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` · app today: `RUNAR_SPREADY.md` | MOVING | Runar-read |
@@ -49,7 +50,6 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 ## On the table
 | what | where | who |
 |---|---|---|
-| what the rebuild left open: cards for reading structure and image (today in Czech `RUNAR_DESIGN.md`), spreads of today's app (`RUNAR_SPREADY.md`) in EN | `docs/eval/2026-12-15-kostra-runara/ZPRAVA.md` section 3 | CODE-tune |
 | open fan (a word that opens 2–3 places in life where the same meaning holds) | `docs/zasobnik.md` | Rúnar V4 |
 
 ## When two records disagree
