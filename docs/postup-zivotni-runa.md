@@ -95,6 +95,9 @@ approved text and **is not enough on its own**: the owner rejected two Isa stori
 
 ## 4c. Structure of the whole reading after the six-part Tiwaz ✅ model · 🔶 marks
 Owner 2026-12-15: the reading fits together; above all it is still the best (H164). The whole analysis, marks and weaknesses: work sheet section 19.
+0. **Who is the main character?** Asked before anything else: the rune, or a thing or person from the scene? In the six-part Isa a boat took over and the
+   owner rejected it (H173). A thing passes through one part only; a story is used only when it is the rune's own (Týr for Tiwaz). Without one, the rune itself is the
+   subject and small things from life pass by in half a sentence. The text also says why this is a rune of **birth**.
 1. **POINT:** a thing with at least three properties; each property is a piece of the meaning. Without three properties it will not carry the whole reading.
 2. **The BREAK** is looked for before the text: an action that cannot be taken back, from the rune's description. If the description does not have one, the owner is told; nothing is invented quietly.
 3. **The portrait has one DOOR for each further part** and does not give away the end of the break.

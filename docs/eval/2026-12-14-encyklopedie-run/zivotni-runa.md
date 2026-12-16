@@ -944,3 +944,89 @@ v životní runě zakazuje (oddíl 1 bod 3). Vějíř je poctivý, jen když že
 předem napsané, bez volání modelu · hlas je nečte · v jednom textu jeden vějíř.
 **Ukázka (Tiwaz, pracovní angličtina, neověřená):** *Tiwaz **gives something up** for the sake of what matters more.* → *The last word is left to someone else, because
 winning it was never the point.* · *A piece of work goes out under one name, and so do its mistakes.* · *A good offer is turned down, because taking it would mean standing on two sides.*
+
+## 21. Isa: moje šestidílné čtení proti Gemini (2026-12-16)
+**Podle:** V4 (karta životní runy, heslo Isy, postup 4c). Gemini kostru neznal, jeho text je z 2026-12-14.
+Owner (H173): *„sekera je pribeh o lodce a nekom kdo ji prisel vysekat. co to ma spolecneho s zivotni runou?“* · *„neni to ono. hodne opakovani. nevim jestli je chyba
+prave v tom ze jsme moc dlouzi. zkusime jiny pohled.“* Zdroj Gemini: https://share.gemini.google/EiXQSzP2QFy6 (rozhovor „Anatomie životní runy“, přečten celý). Ownerovo
+zadání v něm je nejpřesnější popis úkolu, který máme: *„nemela by o me nic tvrdit, ale mel bych se dozvedet co runa reprezentuje a melo by to byt receno takovou formou
+aby se v tom clovek hledal.“*
+
+### 21.1 Změřeno
+| | moje Isa (6 částí) | Tiwaz (6 částí) | Gemini Isa | nový pokus |
+|---|---|---|---|---|
+| slov | 409 | 448 | 153 (přeloženo) | 123 |
+| vět o scéně (věci, lidé) | 43 % | 20 % | 8 % | — |
+| vět, kde je runa jménem | 20 % | 22 % | 50 % i s odkazy (*it*, *this force*) | — |
+| co se vrací | loď v částech 2, 5, 6 · led v 5 ze 6 · sekera v 2, 4, 6 · *nothing* 11× | vlk v 1 a 2 | klid × ustrnutí ve 3 z 5 částí | — |
+Čtenář bez znalosti run (jeden, anglicky, Gemini v mém překladu; startovní kontext projektu měl načtený) dostal tři texty bez jmen autorů: moje šestidílné, Gemini a
+krátký pokus R. Hlavní postava: u mě *„loď, ke konci ten někdo na břehu“*, u Gemini *„abstraktní síla“*, u R *„Isa sama“*. Pořadí dal moje · R · Gemini; ownerův verdikt váží víc.
+**Žádný ze tří textů neříká, proč je to runa narození.**
+
+### 21.2 Moje čtení
+- **Silné:** jedna skutečně nová myšlenka (*až do sekery byla loď celá*) · *By now there is a path in the snow* (čtenář se v ní našel, zapamatoval si ji) · obrat na konci ·
+  nikoho neutěšuje ani nehodnotí přímo.
+- **Slabé:** loď přebila runu · scéna se neopustila (přesně to, co owner vytkl vlkovi; značka ZLOM to má zakázat a já ji porušil) · skoky v čase matou · text se sám
+  vysvětluje (*This is the part…*, výčet v části 6) · skryté poučení *nesekej*.
+- **Příčina:** potřetí jsem místo významu runy hledal příběh (sestry · stuha a řeky · loď). U Tiwazu příběh funguje, protože ruka je přímo jeho mýtus a zazní jednou.
+  Isa takový příběh nemá a vymyšlený ji zakryje. Značky z 19.4 popsaly stavbu, ne podmínku, že příběh musí patřit runě.
+
+### 21.3 Čtení Gemini
+- **Silné:** mluví o runě od první věty · krátké · obě strany vedle sebe, tam se člověk hledá · tření se světem, které tlačí na rychlost · **nejlepší myšlenka:** pod ledem může
+  téct řeka, nebo tam není nic, a zvenčí to nikdo nepozná. Řeší i naši past s Jerou (heslo Isy oddíl 3).
+- **Slabé:** učebnicová Isa (led, řeka, klid × ustrnutí), kterou owner odmítl (H156) · *Led nic neničí* není pravda, led trhá skálu (H42) · útěcha a ctnost u těžké runy
+  (*chladná hlava, opora, aby se věci nerozpadly*, 4J5) · jedna dvojice řečená třikrát, text se nikam neposune · otázka předpokládá, že *tě* ticho drží pohromadě (4J2) ·
+  obecné obraty (*energie se stáhne, hluk a chaos*) · začíná rámcem „krajina“, který owner zamítl (H156).
+
+### 21.4 Co z porovnání vychází
+1. **Já mám obraz bez runy, Gemini runu bez obrazu.** Chybí prostředek: podmětem je runa a drobnosti ze života jí jen projdou, žádná nezůstane.
+2. **Délka není příčina, ale zvětšila ji.** Opakuje se i Gemini na 150 slovech. Opakování vzniká, když text drží jednu věc nebo jednu dvojici místo runy.
+3. **Kratší obrat je silnější:** *drží to celé a drží to, aby to nešlo dál; nikdy jedno bez druhého.* Gemini má „buď klid, nebo ustrnutí“; tady jsou to dvě strany téhož.
+4. **Narození:** text má říct, že runa patří k týdnům, kdy se člověk narodil, a že se vrací. Bez toho je to jen popis runy.
+
+### 21.5 Jiný pohled — jeden krátký text 🔶
+V hesle Isy 7.2. Slepý čtenář (část B) v první verzi našel dvě vady: *comes back over something else* a *until there is a path* (četlo se jako „dokud nenajde cestu“); obě opravené,
+opravené znění už nečetl. Pokus R, ze kterého vzešel (prošel bez chyby): *Isa is the moment a thing stops, and stays exactly as it was. It is in the sentence that was broken off and
+not picked up again. It is in the room where nobody moves the chair. It is in the answer that does not come, however often the question is asked. / Pushing harder does not help … /
+From outside, no one can tell what has stopped for good and what has stopped for now. Isa looks the same either way. / It keeps things whole. It keeps them from going on …*
+
+### 21.6 Odmítnuté části 2–6 (z hesla Isy)
+#### 2 The axe
+> A boat lies frozen in at the shore. The hull is whole, the oars are inside, and the ice has closed around it. Someone comes down with an
+> axe.
+>
+> The ice gives. So does the hull.
+>
+> This is the part of Isa that is easy to miss: until the axe, the boat was whole. It was held, and it was whole.
+>
+> Isa takes nothing. It only holds. What broke, broke under the axe.
+
+#### 3 The last wave
+> Before the ice, the water was still moving at the edge of the stones. Each wave reached a little less far than the one before.
+>
+> Then one of them was the last, and no one could have said which.
+>
+> Isa comes like that. There is no blow, and no door closes. That something has stopped is noticed only afterwards.
+
+#### 4 The path to the shore
+> Between the last wave and the axe, someone walks down to see whether the ice has let go, and walks back up. Nothing has changed. A
+> little later, the same steps again.
+>
+> By now there is a path in the snow.
+>
+> That path is Isa too. Everything has stopped except the one who is waiting.
+
+#### 5 The double
+> There is a stillness that is easily taken for Isa. Another boat lies on the same shore, with open water in front of it.
+>
+> Not yet, someone says, and walks past. It has been said so often that nobody looks at the water any more.
+>
+> Nothing is holding this boat.
+
+#### 6 What is left
+> An axe, a last wave, a path in the snow, and a stillness that only looked the same. Isa says nothing about when it will let go.
+>
+> The axe lies in the snow, and the walking has stopped. Someone stands on the shore and looks at the boat: the split boards, and the oars
+> still lying inside.
+>
+> Until now, they had only been looking at the ice.

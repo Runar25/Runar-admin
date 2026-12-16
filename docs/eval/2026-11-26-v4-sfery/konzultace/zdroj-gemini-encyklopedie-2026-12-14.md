@@ -58,6 +58,7 @@ v `owner-slova-gemini.json`, n zr1–zr9, a v pracovním listu životní runy):
 | https://share.gemini.google/HTrYsVHvnywj | „zákulisí × jeviště“: pramen do textu nepatří | list oddíl 14.1 |
 | https://share.gemini.google/ESHuc9dxPAuk | owner: pořád ruka a vlk; šířka z významu runy | list oddíl 15 |
 | https://share.gemini.google/9yWmQdvLQKKe | rozhovor 1 („Perspectives on Tiwaz“) sdílený znovu — zdroj stránek z významu | list oddíl 15.1, heslo `docs/runy/tiwaz.md` oddíl 3 |
+| https://share.gemini.google/EiXQSzP2QFy6 | „Anatomie životní runy“: Isa v pěti vrstvách, dva tóny; nápady: N9 | list oddíl 21 |
 | https://share.gemini.google/bScWBduTJ2V3 | otevřený vějíř, kde ho použít (rozhovor „Výklad pětirunového kříže“) | list oddíl 20 |
 | https://share.gemini.google/6ZV5ARMwVoCC | owner: *„je to zivotni runa … se v ni ma clovek najit nebo ne“*; Gemini k nové sadě stránek (pořadí, otázka pod poslední stránku) | karta životní runy (H150), heslo oddíl 4 |
 

@@ -72,8 +72,8 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | a stopped fall as a wall of ice · bubbles in a row under ice | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
 
 ## 7. Texts of the life rune 🔶 (new, 2026-12-15)
-Working English, not checked against a corpus; no Icelandic yet. Two blind readers (part B) have read it; the last small
-changes made from the second one (end of 7.1 and 7.6) have not been read again. Third person throughout: Rúnar describes,
+Working English, not checked against a corpus; no Icelandic yet. One blind reader (part B) read 7.2; its third and fourth
+paragraphs were changed after that and have not been read again. Third person throughout: Rúnar describes,
 he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 
 ### 7.1 Portrait
@@ -87,49 +87,21 @@ he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 >
 > When nothing moves, nothing can hide behind the movement. One thing is left standing, in plain sight.
 
-### 7.2 The axe
-> A boat lies frozen in at the shore. The hull is whole, the oars are inside, and the ice has closed around it. Someone comes down with an
-> axe.
+### 7.2 From the weeks of birth 🔶 (V4; sketch, another view)
+One short text instead of six parts. Isa is the subject throughout; things from life pass by in half a sentence and none of them stays. It begins with
+the half-month, because no earlier text said why this is a rune of birth. Drawn from sections 1 and 2 of this entry (M1, M2, M3).
+> Isa belongs to the weeks when the light in the north hardly comes, and the year itself seems to stand still.
 >
-> The ice gives. So does the hull.
+> It is what stops, and stays exactly as it was. The sentence that was broken off. The room where nobody moves the chair.
 >
-> This is the part of Isa that is easy to miss: until the axe, the boat was whole. It was held, and it was whole.
+> It is not a rune for a single day. It comes back, and each time it is something else that stops.
 >
-> Isa takes nothing. It only holds. What broke, broke under the axe.
+> The hands want something to do, and there is nothing to do. So someone goes to check, and comes back, and goes to check again, until
+> their steps have worn a path in the snow.
+>
+> What stopped has not changed. Isa keeps it whole, and keeps it from going on. It never does the one without the other.
 
-### 7.3 The last wave
-> Before the ice, the water was still moving at the edge of the stones. Each wave reached a little less far than the one before.
->
-> Then one of them was the last, and no one could have said which.
->
-> Isa comes like that. There is no blow, and no door closes. That something has stopped is noticed only afterwards.
-
-### 7.4 The path to the shore
-> Between the last wave and the axe, someone walks down to see whether the ice has let go, and walks back up. Nothing has changed. A
-> little later, the same steps again.
->
-> By now there is a path in the snow.
->
-> That path is Isa too. Everything has stopped except the one who is waiting.
-
-### 7.5 The double
-> There is a stillness that is easily taken for Isa. Another boat lies on the same shore, with open water in front of it.
->
-> Not yet, someone says, and walks past. It has been said so often that nobody looks at the water any more.
->
-> Nothing is holding this boat.
-
-### 7.6 What is left
-> An axe, a last wave, a path in the snow, and a stillness that only looked the same. Isa says nothing about when it will let go.
->
-> The axe lies in the snow, and the walking has stopped. Someone stands on the shore and looks at the boat: the split boards, and the oars
-> still lying inside.
->
-> Until now, they had only been looking at the ice.
-
-Built by the markers in `docs/postup-zivotni-runa.md`, section 4c; model: the six-part reading of Tiwaz. The break (7.2) comes from the
-description of the rune (*to break the ice, to push*), not from a myth. The portrait is the one the owner took as a start; one sentence is new
-(*Not every stillness is Isa*), the door to 7.5. Texts turned down earlier: working list, section 18.7.
+The six-part reading about a boat in the ice was turned down on 2026-12-16 (the boat took over the rune); texts and analysis: working list, section 21.
 
 ## 8. Approved definitions ✅ (the owner, 2026-12-14: good as definitions, not as a reading)
 Source sentences for every layer. They are not read out as the life rune.

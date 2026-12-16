@@ -457,6 +457,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      *„nechci aby mi nekdo psal kdyz dostane za ukol udelat nejaky navrh na cteni a on cerpal z dokumentu co proto nejsou urcene.“* ·
      *„ano i v2 ale musi to byt oznaceno a me to musi byt receno. delam podle v2 nebo v4 nebo vzal jsem necoz v2 a tady to z v4“*
 
+173. **Životní runa: šestidílná Isa o lodi není ono; moc opakování; zkusit jiný pohled** (2026-12-16 večer, k šesti částem Isy; ke Gemini 2026-12-14 v rozhovoru
+     „Anatomie životní runy“): *„sekera je pribeh o lodce a nekom kdo ji prisel vysekat. co to ma spolecneho s zivotni runou?“* · *„neni to ono. hodne opakovani.“* ·
+     *„zkusime jiny pohled.“* · *„nemela by o me nic tvrdit, ale mel bych se dozvedet co runa reprezentuje a melo by to byt receno takovou formou aby se v tom clovek hledal.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

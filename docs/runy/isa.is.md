@@ -29,19 +29,7 @@ and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are
 ### 7.1 Portrait
 — waits for the approved English.
 
-### 7.2 The axe
-— waits for the approved English.
-
-### 7.3 The last wave
-— waits for the approved English.
-
-### 7.4 The path to the shore
-— waits for the approved English.
-
-### 7.5 The double
-— waits for the approved English.
-
-### 7.6 What is left
+### 7.2 From the weeks of birth
 — waits for the approved English.
 
 ## 8. Approved definitions (the owner, 2026-12-14: good as definitions, not as a reading)

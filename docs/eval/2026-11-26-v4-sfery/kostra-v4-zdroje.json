@@ -2001,6 +2001,22 @@
     ]
    },
    "otazka": "„asi“ stojí ve vedlejší větě o kartách run („karty každé runy pak asi nejsou nějaká další“) — tu zapisujeme jen jako náš výklad (karta runy = heslo); požadavek jednoho místa a určených zdrojů je bez nejistoty a owner ho potvrdil „1. ano 2. ano“"
+  },
+  "H173": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena; odpovídá na otázku, co v Ise sedí a co ne; rozhovor s Gemini přečten celý",
+   "otazka": "„co to ma spolecneho s zivotni runou?“ je výtka, odpověď dává sám („neni to ono“); jestli je chyba v délce, neví",
+   "vyklad": "A life rune text must be about the rune, not about an invented scene: the six-part Isa failed because a boat and a person with an axe became its subject, and because it kept repeating itself. Whether length is the cause he does not know. What the text must do: claim nothing about the person, tell what the rune stands for, in a form in which the person looks for themselves.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "fc86d4ee36da",
+    "kde": [
+     "2026-12-16 22:17 session 5a1dff14",
+     "Gemini „Anatomie životní runy“ 2026-12-14 (Isa)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
