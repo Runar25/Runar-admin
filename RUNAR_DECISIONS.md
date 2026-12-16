@@ -246,4 +246,5 @@
   něco o člověku (❓R1, karta `kostra/runar.md` — uzavřeno). Karta „Rúnar“: výjimka z třetí osoby pro texty, které Rúnara představují, s podmínkou
   téhož příběhu (H171). H172 zapsané v rejstříku a v rozcestníku V4; mechanismus „zdroje podle úkolu“ čeká na ownerovo ano k plánu.
 - **Hranice:** návod „How a reading works“ zůstává, jak je — popisuje dnešní appku (v2); Zrcadlo a Lucerna v něm budou, až V4 přejde do appky.
+- **Nosič:** `UI_TEXT.hero_quote` (`v2/runar-translations.js`, jediné místo věty) · `scripts/verify_kostra_v4.js` (H171, H172 musí stát v kartě) · H172 mechanismus čeká na plán.
 - Affected doc(s): `kostra/runar.md`, `kostra/cteni-v2.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
