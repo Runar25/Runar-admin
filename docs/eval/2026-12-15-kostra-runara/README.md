@@ -3,7 +3,7 @@
 **Tenhle soubor vlastní:** plán a průběh přestavby dokumentace Rúnara na kostru (rozcestník + karty témat). Až bude přestavba hotová,
 platí kostra sama a tenhle lab se uzavře. Lane: **CODE-tune** (owner 2026-12-15: celou přestavbu dělá jedna session).
 **Otázka:** jak přestavět dokumentaci, aby každá session od startu věděla, kdo je Rúnar, co platí a kam co zapsat — a aby chaos znovu nevznikl?
-**Stav labu:** otevřený — noční běh 2026-12-15 23:55.
+**Stav labu:** uzavřeno 2026-12-16 — výsledek, zkoušky a co zbývá: [ZPRAVA.md](ZPRAVA.md). Co platí, je v `kostra/`.
 
 ## 0. Zadání ownera (2026-12-15) a jak mu rozumíme
 Owner odpověděl na návrh v chatu: *„1. ano 2. ano 3. navrhni nejlepší řešení! udělej kritiku a postav.“* a k bodům návrhu:
@@ -155,6 +155,7 @@ karty nebo startu, ne agenta.
 - [ ] K0 · [ ] K1 · [ ] K2 · [ ] K3 · [ ] K4 · [ ] K5 · [ ] K5a · [ ] K6 · [ ] K7 · [ ] K8 · [ ] K9 · [ ] K10 · [ ] K11
 - Noční běh 2026-12-15 23:55 nedoběhl: čekal na povolení `git pull` a v 00:44 se zastavil bez commitu (paměť `naplanovana-uloha-povoleni`).
   Přestavba běží od 2026-12-16 v session CODE-tune (12b7cce8), bez dotazů.
+- [x] K1 · [x] K2 · [x] K3 · [x] K4 (výklad a váha; přesun rejstříku ne) · [~] K5 (karta Rúnar; karty V4 převedou jejich session) · [x] K5a · [x] K7 · [x] K8 · [x] K9 · [x] K10 · [x] K11 — podrobnosti ZPRAVA.md oddíly 1–3
 - [x] K0 · [x] K6 DECISIONS (63f6c35, 66abdc8): 14 892 → 189 řádků, archiv `docs/archive/RUNAR_DECISIONS-RRRR-MM.md` (vzor archivu měření, ne  <!-- doc-links:ok 2026-12-16 záměrně: vzor jména -->
   `docs/rozhodnuti/` z plánu — §18), okno 7 dní, `scripts/utils/rozhodnuti.py` a `.js`.  <!-- doc-links:ok 2026-12-16 záměrně: vzor jména -->
 
