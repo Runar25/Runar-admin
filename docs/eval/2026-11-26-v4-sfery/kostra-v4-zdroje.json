@@ -1969,6 +1969,38 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H171": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena (2026-12-16 21:1x); odpovídá na mou otázku 2 o návodu v první osobě; navazuje na H170 a kruh (Zrcadlo, Lucerna 1 a 2 = dnešní Ask, H122, H123)",
+   "vyklad": "An app text that introduces Rúnar (the \"How a reading works\" guide, welcome lines) may speak in first person when it speaks as Rúnar. What it tells must be the same story the app actually lives: Rúnar helps the person see themselves as in a mirror (the Mirror) and carries the light (Lantern 1 and 2, today's Ask in new clothes). The guide may not promise or name anything the cards of the skeleton call differently; when V4 reaches the app, the guide is rewritten to tell the circle.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "3516b85e718d",
+    "kde": [
+     "2026-12-16 21:08 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H172": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena (dvě zprávy 2026-12-16 večer); „ano“ na mé čtyři body porozumění; owner chytil jiné session, že berou informace odkudkoli",
+   "vyklad": "There is exactly one place that points to what is true: the map kostra/KOSTRA.md, with the cards of the skeleton (how Rúnar speaks and reads) and the rune entries of the encyclopedia (what runes mean). A rune card is its entry; nothing third. Whoever is asked to draft a reading or any text draws only from the sources the map names for that kind of work; labs, Czech origins, talks with Gemini and old drafts are not sources. Both today's app (v2) and V4 may be a basis, but every draft says which one it follows — v2, V4, or mixed and what came from where — and the owner is told so.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "ad5d7caaf96e",
+    "kde": [
+     "2026-12-16 21:08 session 12b7cce8",
+     "2026-12-16 21:20 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   },
+   "otazka": "„asi“ stojí ve vedlejší větě o kartách run („karty každé runy pak asi nejsou nějaká další“) — tu zapisujeme jen jako náš výklad (karta runy = heslo); požadavek jednoho místa a určených zdrojů je bez nejistoty a owner ho potvrdil „1. ano 2. ano“"
   }
  }
 }

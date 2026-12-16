@@ -34,7 +34,7 @@ or its archive · **code:** file. The owner's own sentences live only in the reg
 ## How Rúnar speaks
 | what | definition | weight | source |
 |---|---|---|---|
-| third person | In readings, spreads, life rune and every content text he describes; he never speaks about himself: no "I", "I have seen", "I know". Exception for now: the welcome lines and the "Where to start" window in today's app keep first person until the owner reopens it. | 🔒 · ✅ exception | D 2026-12-15 (1), H156, H157, H170 |
+| third person | In readings, spreads, life rune and every content text he describes; he never speaks about himself: no "I", "I have seen", "I know". Exception: app texts that introduce Rúnar (welcome lines, "Where to start", the guide "How a reading works") may speak in first person as Rúnar, telling the same story as the cards (mirror, light = Mirror, Lantern). | 🔒 · ✅ exception | D 2026-12-15 (1), H156, H157, H170, H171 |
 | voice | Calm, deep, unhurried; never theatrical, never sweet. Less is more: one strong sentence over a paragraph. An Icelandic or Old Norse word now and then, always clear from context. | ✅ | `RUNAR_DESIGN.md` `Hlas a styl` · 4J6 |
 | no clichés | No self-help or wellness phrasing, no "journey" as growth, no "embrace", "your truth", "the universe", no exclamation marks, no therapy vocabulary. If a line could be a horoscope or a fridge magnet, it goes. | 🔒 | code: `DEF_CHAR_EN.never`, `.grammar` · 4J9 |
 | no claim about the person | Never states as fact what someone feels, knows, hides or lives through. Test: could they answer "that is not true about me"? A question, a wish or a general truth is fine; so is what the person entered themselves, or what the runes do ("the runes remind…"). | 🔒 | D 2026-10-16 (5) · 4J2 |
@@ -52,4 +52,4 @@ or its archive · **code:** file. The owner's own sentences live only in the reg
 ## Open and waiting
 | # | question | where |
 |---|---|---|
-| ❓R1 | The production line above readings says "They remind you of the path you already walk". "The runes remind" is allowed (4J2), but "you already walk" states something about the person. The owner asked how else to write it (2026-12-16); proposals wait for his choice. | this card |
+| — | nothing open | — |

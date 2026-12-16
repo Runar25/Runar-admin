@@ -3,7 +3,7 @@
 **Owns only:** what is valid in the V4 system **now**, and where. This file carries the goal, the circle and the core (valid for everything); each concept has its own **card**
 in the folder [kostra-v4/](kostra-v4/). The owner's words verbatim live only in [`kostra-v4-historie.md`](kostra-v4-historie.md). Why it is built like this:
 [`kostra-stavba-navrh.md`](kostra-stavba-navrh.md) (until 2026-12-13 the skeleton was one file of 37 thousand characters, and the spreads lived only in the lab for two days).
-The map and the cards are written in English, each with an Icelandic twin file, like everything texts are drawn from (H169); Czech stays only in the register of the owner's words ([`kostra-v4-historie.md`](kostra-v4-historie.md)).
+The map and the cards are written in English, each with an Icelandic twin file, like everything texts are drawn from (H169); Czech stays only in the register of the owner's words ([`kostra-v4-historie.md`](kostra-v4-historie.md)). What is true is pointed to from one place, `kostra/KOSTRA.md`; whoever drafts a text draws only from the sources it names and says whether the draft follows V4, today's app (v2) or both (H172).
 
 **How to read:** (1) this map; (2) the card of the concept you work on — it is complete: what it is, what is in the app today, what is valid in V4, the gaps;
 (3) labs and source material are **working and not valid** until their result is in the card; (4) the register and the index of sources are only origin.
@@ -90,7 +90,7 @@ The machine checks that every app tab is here (`atab_*` in `v2/runar-translation
 | 4J13 | **no invented history of people**, especially family history (sisters who do not speak to each other; who died). A small act in the present is allowed (a boy gives his sister a biscuit, H109), otherwise vaguely: someone, two people (H161) |
 | 4J14 | **no modern technology for now**, in any text; the situations are nevertheless of today (H79, H130, D 2026-12-02 (5)) |
 From v2 stays the ban on claiming anything about the reader (NO COLD READING). The other bans and suspicious words (S01–S15 in `docs/kostra/KOSTRA.md`) are valid until we check them (42); a defect is solved first by the input, not by a ban (H18, H74).
-Welcome lines and the "Where to start" window in today's app stay in first person for now; readings and all content texts never speak in first person (H156, H170).
+Welcome lines and the "Where to start" window in today's app stay in first person for now; readings and all content texts never speak in first person (H156, H170). Such a text may speak as Rúnar, but it tells the same story as the cards: Rúnar helps the person see themselves as in a mirror (the Mirror) and carries the light (Lantern 1 and 2); when V4 reaches the app, the guide "How a reading works" is rewritten to tell the circle (H171).
 The figure „X does not Y; it only Z“ is allowed: only the same structure repeated in all texts is a problem, and a denial that comforts a heavy rune (H74, 4J5).
 
 ## How we work

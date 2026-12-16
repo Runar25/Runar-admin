@@ -447,6 +447,16 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-16, odpověď na otázku 1 „Uvítací věty a okno Where to start mluví v první osobě, čtení nikdy. Nechat je, nebo přepsat?“):
      *„1. zatim nechame.“*
 
+171. **Návod smí mluvit v první osobě, když mluví jako Rúnar; celý příběh appky musí zapadat do sebe — zrcadlo a světlo = Zrcadlo a Lucerna**
+     (2026-12-16, odpověď na otázku, jestli návod „How a reading works“ v první osobě zůstane jako uvítání):
+     *„pokud to mluvi jako runar tak jo. ale cely pribeh musi zapadat do sebe. runar is helping you to mirror yourself in the mirror. runar carrys the light.“* ·
+     *„to se da popsat jako ta nase lucerna1,2 coz je prevleceny ASK runar.“*
+
+172. **Jedno místo, které ukazuje, co je pravda; kdo píše návrh, čerpá jen z určených zdrojů a řekne, jestli dělá podle v2, nebo V4**
+     (2026-12-16): *„chci aby bylo jen jedno misto ktere ukazuje na to co je pravda. to co runy znamenaji to jak je ctene atd. mame kostru a encyklopedii.“* ·
+     *„nechci aby mi nekdo psal kdyz dostane za ukol udelat nejaky navrh na cteni a on cerpal z dokumentu co proto nejsou urcene.“* ·
+     *„ano i v2 ale musi to byt oznaceno a me to musi byt receno. delam podle v2 nebo v4 nebo vzal jsem necoz v2 a tady to z v4“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
