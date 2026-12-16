@@ -14,7 +14,7 @@
 | rune confusion | confusion with another rune is not a defect, because the person knows which rune they drew (H32, D 2026-11-28 (1)); Kenaz without a sphere of illness (H8) | ✅ |
 | source of meaning | the owner's rune descriptions (`RUNAR_POPISY_RUN.md`) are the starting source, not the only one — forces and spheres take quotations from them; other sources (v2 keywords, mythology, rune paths, modern meanings) are checked against them (H61) | ✅ |
 | clash of forces | **a hypothesis, tested for each sphere** (H71): sphere = two forces pulling against each other. Tested 2026-12-05 on 13 spheres: each has a counter-pull, but the clash can be shown directly in the image for only 3 ([`../kruh-rozbor.md`](../kruh-rozbor.md) section 14). Each sphere carries the entry `souboj` in `knihovna/sfery-vrstvy.json` | ✅ entry; 🔶 hypothesis |
-| Rune Collection | the sphere card as a deeper layer of a rune; first a sample, then a decision (H9, H100) | ✅ direction |
+| Runes Collection | the sphere card as a deeper layer of a rune; first a sample, then a decision (H9, H100) | ✅ direction |
 
 ## Valid in V4 — image
 | what | rule and why | state |
