@@ -1193,3 +1193,53 @@ U těžkého středu nebo úderu se losuje jen z tvarů bez útěchy (všechny �
 2. Cena ze srážky **těchto** sil (B1–B3 napsaly obecnou pravdu *„closes every other way forward“*) — Gemini má pravdu.
 3. Otázka nesmí sklouznout ke koučování (A2 *„What becomes possible now…“*, A3 *„What can you now see…“* míří k nové příležitosti) — Gemini má
    pravdu, já jsem to v oddílu 32 nepostřehl; řeší to tvar K1 (obě strany) a tvary bez otázky.
+
+## 34. Výklad tří run od modelu, druhé kolo, pokus P24 (2026-12-16) — čeká na ownera
+**Owner:** *„6. ano, pusť to“*. Zadání P23 + podmět ve třetí osobě, cena ze srážky, los tvaru konce (A: K1 K2 K3, B: K2 K3 K4). Hlídač slov
+vrátil dvě znění konce (*holds*, *names* — slova se známým účinkem), přepsáno před během.
+
+**Zadání A, běh 1 (K1):**
+```
+THREE FORCES OF THIS READING
+Carrier (the centre of the reading): a beginning that needs room more than strength; it is real long before it is large, and it cannot be forced.
+Holding force: an edge that stays open: alert, letting the world in, and still knowing what does not belong.
+Striking force: something comes from outside, uninvited, and in a few moments changes what looked firm; afterwards it shows what had real roots.
+
+Write one short reading, four to six sentences, under 90 words, in which these three forces meet as one event.
+Every sentence is about the carrier and what happens to it, in the third person. An exact word for the situation may name what kind of thing it is (a beginning, an agreement) without saying whose it is.
+- Begin with the carrier: say plainly what it is, in a few exact words.
+- Then the holding force shapes it.
+- Then the striking force arrives. This is the turn: say what the strike takes from the carrier or lays bare in this event, something only this meeting of forces could take, not a rule about life.
+- End on one question at the point of the turn that keeps both sides open, so that either could be true; it cannot be answered with yes or no.
+No image, no scene, no landscape, no people with a past. No advice, no dates or durations.
+Return only the reading text.
+```
+
+**Texty modelu:**
+> **A1 (K1)** — A new agreement needs room before it can hold weight. Its terms stay open to what is offered, while its limits remain clear. An unexpected demand strips away the certainty that made the agreement seem settled. The agreement remains possible, but its open terms may be a strength or a weakness. What does the demand reveal about the agreement’s limits?
+
+> **A2 (K2)** — A new agreement is taking shape. Its terms stay open to change, but its limits are clear. An uninvited demand tests those limits and strips away a promise the agreement cannot hold. The agreement may be smaller now, and it may be more sound.
+
+> **A3 (K3)** — A beginning takes shape before it has much weight. It stays open to what arrives, but its edge holds against what does not belong. An uninvited change strips away the promise that openness will keep it safe. What remains is small, but it has roots of its own. It can be real without being secure.
+
+> **B1 (K2)** — The agreement has stopped short of a decision. Earlier terms still shape it, though they settle nothing yet. A choice for one term over the others strips it of the room to remain open to all of them. The agreement may have gained a clear purpose, or it may have lost the terms that kept it possible.
+
+> **B2 (K3)** — The agreement stands unchanged, neither broken nor settled. Its terms keep bearing the weight of what set it in motion, and pressure cannot make them yield. A single direction is chosen, and the agreement loses every other way it might have been kept. It remains in place, but its unresolved terms now have only one possible meaning.
+
+> **B3 (K4)** — The agreement is stalled, neither broken nor settled. Its terms remain unchanged while earlier decisions work through them. A deliberate choice of one direction cuts away the other options. The agreement loses the room to mean two things. It now names one commitment, and everything else is excluded.
+
+**Předpovědi (P24) proti výsledku:**
+| | předpověď | výsledek |
+|---|---|---|
+| vím | pořadí a délka drží | ✔ 6/6 |
+| očekávám | „you / your“ klesne na ≤ 1/6 | ✔ 0/6 — čtenář z textu zmizel |
+| očekávám | konce se liší tvarem i začátkem | ✔ otázka jen v A1, ostatní věty: dvě možnosti (A2, B1), co platí spolu (A3, B2), co úder odkryl (B3) |
+| tuším | cena u Isy zůstane obecná aspoň 1/3 | ✔ 3/3 — *„loses every other way“*, *„cuts away the other options“*, *„everything else is excluded“* |
+| nevím | jestli K3 sklouzne k poučce | ne: A3 *„It can be real without being secure“*, B2 bez poučky |
+
+**Nová vada, kterou jsem způsobil já:** v zadání stál příklad *„(a beginning, an agreement)“* a model ho vzal jako téma: *agreement* je v 5 ze 6
+textů, i u Isy (*„The agreement has stopped short of a decision“*). Příklad v zadání se opisuje (`RUNAR_DESIGN.md` „Slova“ bod 10) — v dalším kole
+v zadání žádný příklad slova nebude.
+**Co dál:** (1) bez příkladu slova; (2) cena u Isy s Tiwazem: zadání musí říct, co je u **těchto** sil v sázce (směr se pohne, zastavená věc ne), ne
+obecně „volba zavře ostatní cesty“; (3) K1 (otázka) dopadla jako „What does … reveal“ — obě strany neudržela, to je jeden běh.
+**Hranice:** 6 textů, jeden model; slepý čtenář je nečetl.

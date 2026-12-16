@@ -447,6 +447,28 @@
    "souvisi": [],
    "datum": "2026-12-16",
    "zdroje": []
+  },
+  {
+   "id": "P24",
+   "nazev": "Výklad tří run od modelu, druhé kolo: podmět = síla středu, cena ze srážky, los tvaru konce (gpt-6-sol)",
+   "sloty": [
+    "K2",
+    "K3",
+    "K4"
+   ],
+   "hypoteza": "vím: pořadí a délku model drží (P23 6/6) · očekávám: „you / your“ klesne z 6/6 na ≤ 1/6, protože podmět je řečen kladně · očekávám: konce se liší tvarem i začátkem (3 různé tvary na trojici) · tuším: cena bude u Isy pořád obecná aspoň 1/3 · nevím: jestli tvar K3 (co tři síly říkají spolu) sklouzne k poučce",
+   "stav": "čeká na ownera",
+   "slozka": "docs/eval/2026-12-06-vyklady-myslenka",
+   "prompt": "lab (zadání P23 + podmět ve 3. osobě, cena ze srážky, los konce K1–K4)",
+   "n": "2 trojice × 3 běhy = 6 volání (A: K1 K2 K3, B: K2 K3 K4)",
+   "vysledek": "you/your 0/6 (P23 6/6); konce různé tvarem 6/6; cena u Isy obecná 3/3; příklad „agreement“ ze zadání opsán 5/6. Lab výkladů oddíl 34",
+   "owner": "2026-12-16 „6. ano, pusť to“",
+   "dalsi": "zadání bez příkladu slova; cena u těžkého středu jako to, co je v sázce u těchto sil",
+   "souvisi": [
+    "P23"
+   ],
+   "datum": "2026-12-16",
+   "zdroje": []
   }
  ],
  "_zdroje": "Pole zdroje (od 2026-11-25): cesty k souborům, ze kterých pokus bere obsah vstupu (významy, popisy, obrazy). Stav zdroje vlastní kostra.json „zdroje_stav“. Povinné pro pokusy vzniklé od 2026-11-25; prázdný seznam = pokus nebere obsah z žádného zdroje mimo produkci."

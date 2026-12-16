@@ -1,0 +1,22 @@
+{
+ "cas": "2026-12-16 22:05:36",
+ "pokus": "P24",
+ "volani": 6,
+ "zamer": "rozhodne, jestli kladně řečený podmět ve třetí osobě a los tvaru konce odstraní ze čtení tvrzení o čtenáři a šablonu otázek; když ano, ukážu texty a jdu na pět run, jinak hledám, co v zadání táhne k you",
+ "co_vola": "trojice_api2.js",
+ "lane": "CODE-read",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "head": "562740a",
+ "prompt": "v5.51-ehwaz-one",
+ "prikaz": "RUNAR_API_ANO=6 RUNAR_API_ZAMER=\"rozhodne, jestli kladně řečený podmět ve třetí osobě a los tvaru konce odstraní ze čtení tvrzení o čtenáři a šablonu otázek; když ano, ukážu texty a jdu na pět run, jinak hledám, co v zadání táhne k you\" RUNAR_POKUS=P24 node \"C:/Users/zkuku/AppData/Local/Temp/claude/f94609be55b8f08e/19d97179-39e7-4098-bebb-c437e7df8e6e/scratchpad/trojice_api2.js\"",
+ "skripty": [
+  {
+   "cesta": "C:/Users/zkuku/AppData/Local/Temp/claude/f94609be55b8f08e/19d97179-39e7-4098-bebb-c437e7df8e6e/scratchpad/trojice_api2.js",
+   "sha1": "f9da395993b9"
+  }
+ ],
+ "ulohy": {},
+ "slova_ok": "",
+ "zdroj_ok": "",
+ "_co": "Zapsal hlídač API (hooks/claude/runar-api-guard.py) při puštění volání. Výsledky leží tam, kam je skript uložil (úlohy / složka pokusu)."
+}
