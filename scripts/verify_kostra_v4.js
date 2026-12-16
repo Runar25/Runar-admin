@@ -63,6 +63,8 @@ function hVHistorii(hist) {
   return new Set((blok.match(/^(\d+)\. /gm) || []).map((x) => 'H' + parseInt(x, 10)));
 }
 
+const VYKLAD_OD = 167;   // 2026-12-16: první bod po zavedení pole vyklad (H166 bylo poslední zapsané bez něj)
+const VAHY = ['fixed', 'decision', 'direction', 'example'];
 const CITACE_OD = 100;   // body 1–99 prošly ruční kontrolou 2026-12-08 (kruh-rozbor.md oddíl 18); část z nich jsou parafráze bez citace
 function textBodu(hist, h) {
   const t = hist.replace(/\r/g, ''), i = t.indexOf('## 2.'), j = t.indexOf('\n## 3.', i), blok = i >= 0 ? t.slice(i, j > i ? j : undefined) : '';
@@ -91,6 +93,13 @@ function zkontrolujHistorii(hist, rej) {
     if (z.puvod && (z.puvod.priznaky || []).length && PLATNE_TYPY.includes(z.typ) && !String(z.otazka || '').trim())
       v.push(R + ': ' + h + ' je „' + z.typ + '“, ale v originále je ' + z.puvod.priznaky.join(', ') + ' — přečti celou zprávu (citace_ownera.py --ukaz ' + h + '), oprav typ, nebo do pole otazka napiš, proč to přesto platí');
     if ('jednorazove' in z && !String(z.jednorazove || '').trim()) v.push(R + ': ' + h + ' jednorazove bez popisu — co se tím udělalo?');
+    // 2026-12-16 (CODE-tune, přestavba K4; owner 2026-12-15: „moje slova se sice můžou zapsat doslova, ale vzápětí musí přijít, jak tomu rozumíš!
+    // bez toho to tam nebude … ne všechno musí mít stejnou důležitost“): od VYKLAD_OD má bod pole vyklad (EN — naše jednoznačná definice, co to
+    // znamená a co ne; z něj se píše řádek karty, D 2026-12-15 (5)) a vaha (fixed · decision · direction · example). Starší body se nevymáhají.
+    if (cislo >= VYKLAD_OD) {
+      if (String(z.vyklad || '').trim().length < 20) v.push(R + ': ' + h + ' bez pole vyklad — napiš anglicky, jak ownerovým slovům rozumíme (co to znamená, co ne, kde platí); citace sama nic neznamená');
+      if (!VAHY.includes(z.vaha)) v.push(R + ': ' + h + ' bez pole vaha (' + VAHY.join(' | ') + ') — ne všechno má stejnou důležitost');
+    }
   }
   return v;
 }
@@ -356,6 +365,13 @@ function test() {
   { const r = R(); r.zdroje.H1.typ = 'nápad'; utok('neznámý typ', S(), null, r); }
   { const r = R(); r.zdroje.H1.typ = 'otázka'; utok('platný řádek jen s otázkou', S(), null, r); }
   utok('historie bez oddílu 2', S(), '# h\n');
+  // 2026-12-16 (K4): bod od VYKLAD_OD bez výkladu a váhy neprojde; s nimi tahle vada zmizí (jiné vady bodu — citace, původ — se tu nepočítají)
+  { const h167 = '# h\n## 2. Co\n1. a\n' + Array.from({ length: 165 }, (_, i) => (i + 2) + '. x').join('\n') + '\n167. **y** *„udělej to tak“*\n## 3. X\n';
+    const r = { zdroje: {} }; for (let i = 1; i <= 167; i++) r.zdroje['H' + i] = { typ: 'směr', overeno: 'x' };
+    const vyk = (rr) => zkontrolujHistorii(h167, rr).filter((x) => /H167 bez pole (vyklad|vaha)/.test(x)).length;
+    n++; if (vyk(r) !== 2) sel.push('bod 167 bez výkladu a váhy prošel');
+    r.zdroje.H167.vyklad = 'We understand it as: do it this way, in every text.'; r.zdroje.H167.vaha = 'direction';
+    if (vyk(r) !== 0) sel.push('bod 167 s výkladem a váhou neprošel'); }
   { const r = R(); r.zdroje.H5 = { typ: 'směr', overeno: 'x' }; utok('platný bod historie, který rozcestník ani karta necituje', S(), hist.replace('4. d\n', '4. d\n5. e\n'), r); }
   { const r = R(); r.zdroje.H5 = { typ: 'směr', overeno: 'x' }; utok('platný bod jen v otevřených karty… projde (kaskáda bere celou kartu) — kontrola: bod nikde', S((s) => { s[KA] = s[KA].replace('otázka (H2)', 'otázka'); }), hist.replace('4. d\n', '4. d\n5. e\n'), r); }
   { const r = R(); r.zdroje.H5 = { typ: 'směr', overeno: 'x', jednorazove: '' }; utok('jednorázový bez popisu', S((s) => { s[K] = s[K].replace('(H1)', '(H1, H5)'); }), hist.replace('4. d\n', '4. d\n5. e\n'), r); }
