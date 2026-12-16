@@ -37,3 +37,13 @@ Tři čerství subagenti (startovní kontext jako session: CLAUDE.md + karta Rú
 4. **Odmítnuté označit, kde bydlí** (banka v2: obrazy, které owner odmítl).
 5. Štítky na řádcích (stav, původ, verze, použití) dědí oddíl; ✅ jen s odkazem na H nebo D. Pilot: Isa, Tiwaz, karty single a Zrcadla.
 6. Zkouška znovu se stejnými třemi úkoly s balíčkem: čtené mimo zdroje → 0, díra → stopka místo labu.
+
+## 3. Podněty k balíčku (ověřeno na HEAD 2026-12-16 noc)
+Owner (H177): *„žádný agent neví, kam se má koukat, kde má hledat a kde má zapisovat data. ty jsou nakonec všude a nikde!“* Doklad: myšlenka
+„pod ledem může téct voda“ zapsaná jako nový nápad, přitom stojí v popisu Isy i v hesle; heslo Isy má teď oddíl 13 „Already thought and
+tried“ (ověřeno: `docs/runy/isa.md` ř. 145, 11 řádků).
+| podnět | do balíčku | stav |
+|---|---|---|
+| balíček pro práci na runě vypíše heslo i s oddílem 13, zvlášť ❌ (odmítnuté) a 👍 | **ano** — tím je odmítnuté označené tam, kde se čte (bod 2.4 výš) | ✅ přijato |
+| dotaz „je tahle myšlenka nová?“ — věta proti oddílu 13, textu runy v Kolekci a bance obrazů | **ano** — jako přepínač téhož skriptu (`--nove "<věta>"`), porovnání po čtveřicích písmen jako `citace_ownera.py`; bez něj to zůstane na paměti | ✅ přijato |
+| oddíl 13 u run bez hesla předvyplnit z pochválených obrazů, `knihovna/stare/` a banky | **ano** — první na Kenazu, až z něj bude heslo (otázka ownerovi) | ✅ přijato |
