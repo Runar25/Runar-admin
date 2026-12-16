@@ -136,17 +136,21 @@ Other sources for Isa have not been checked.
 ## 13. Already thought and tried — look here before proposing anything for Isa
 One place for every thought, image and text about Isa that came up anywhere, with what became of it. A thought that is in this table is not new; a new one is
 written here, not into a lab or a card. Before 2026-12-16 these lay in labs, the image bank and conversations.
-| # | thought or text | what became of it | where the detail is |
-|---|---|---|---|
-| 1 | under the ice the water may still be there, its movement cannot be seen (description of the rune); variant: from outside nobody can tell whether a river runs or there is nothing (Gemini 2026-12-14) | **known from the start, never new.** As an image it pulls towards Laguz (blind judges) and Jera (section 3). Here it means only: what was there is still there. The owner on the stream under the ice: not sure, it would have to prove itself in a good reading | section 3 · `docs/eval/2026-11-26-v4-sfery/knihovna/obrazy.json` (isa-v2-04) |
-| 2 | Isa is the single stroke many other runes are built on | ❌ as the opening of a text: *Many runes are one upright stroke…* Owner: why does the life rune Isa talk about many runes | `docs/eval/2026-12-14-encyklopedie-run/README.md`, section 14 |
-| 3 | two sisters, nine years | ❌ owner: time and an invented family history | working list 18.7 |
-| 4 | the second, harder press during a power failure | ❌ technology; the thought stays as the first reaction (section 4) | working list 18.7 |
-| 5 | the wolf and the ribbon · the first rivers turning to ice | ❌ owner: neither | working list 18.7 |
-| 6 | the boat frozen in and the axe, six parts | ❌ owner: a story about a boat, what has it to do with a life rune. A boat frozen in at the harbour was already in the image bank | working list 21 |
-| 7 | short text of four small scenes: winter light, the chair, the hands, the path in the snow | ❌ owner: the images do not hold together, a room and then hands | working list 22 |
-| 8 | ice that can carry weight ("there is now a way across") | ❌ owner: the typical Isa everybody writes | working list 18.4 |
-| 9 | a child watching a fish under the ice · the spade on frozen ground · the unanswered letter in a snowed-in house | ❌ owner: bad images | `docs/eval/2026-11-26-v4-sfery/knihovna/stare/` |
-| 10 | a waterfall become a wall of ice · bubbles stopped under clear ice · a drop frozen at the tip of an icicle | 👍 owner: good; for single readings | `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` |
-| 11 | a clock on the wall that stopped and no one wound it | 👍 owner: quite liked, kept for now | same file |
-| 12 | Isa keeps a thing whole and keeps it from going on, never the one without the other | proposal of 2026-12-16; Gemini praised it, the owner has not judged it | 7.1, end |
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 1 | life rune · Isa · portrait · v1 (new) · V4 — *Isa is a single line…* | 2026-12-15 | ✅ H162: the owner takes it as a start, still being tuned | section 7.1 without its changes; working list 18 |
+| 2 | life rune · Isa · portrait · v2 (tunes v1) · V4 — adds *Not every stillness is Isa* | 2026-12-15 | ❌ H173, together with the six parts about the boat | working list 21 |
+| 3 | life rune · Isa · portrait · v3 (tunes v1) · V4 — weeks of birth, the helper, the end | 2026-12-16 | 🔶 open | 7.1 |
+| 4 | life rune · Isa · second part · v1 (new) · V4 — two sisters, nine years | 2026-12-15 | ❌ H161: time and an invented family history | working list 18.7 |
+| 5 | life rune · Isa · second part · v2 (replaces v1) · V4 — the wolf and the ribbon | 2026-12-15 | ❌ H163 | working list 18.7 |
+| 6 | life rune · Isa · second part · v3 (replaces v1) · V4 — the first rivers turning to ice | 2026-12-15 | ❌ H163 | working list 18.7 |
+| 7 | life rune · Isa · moment · v1 (new) · V4 — the second, harder press during a power failure | 2026-12-15 | ❌ by the lab: technology (T11); the thought stays as the first reaction, section 4 | working list 18.7 |
+| 8 | life rune · Isa · whole reading · v1 (new) · V4 — six parts around a boat frozen in and an axe | 2026-12-15 | ❌ H173: a story about a boat, what has it to do with a life rune. The boat in the ice was already in the image bank | working list 21 |
+| 9 | life rune · Isa · whole reading · v2 (replaces v1) · V4 — four small scenes: winter light, the chair, the hands, the path in the snow | 2026-12-16 | ❌ H177: the images do not hold together, a room and then hands | working list 22 |
+| 10 | life rune · Isa · whole reading · v3 (replaces v2) · V4 — the stroke with nothing added, *Many runes are one upright stroke…* | 2026-12-16 | ❌ H180: why does the life rune Isa talk about runes | working list 23 |
+| 11 | life rune · Isa · side from the meaning · v1 (new) · V4 — ice that can carry weight, *there is now a way across* | 2026-12-14 | ❌ H156: the typical Isa everybody writes | working list 18.4 |
+| 12 | single · Isa · image · V4 — a child watching a fish under the ice · the spade on frozen ground · the unanswered letter in a snowed-in house | 2026-12-03 | ❌ H56: bad images | `docs/eval/2026-11-26-v4-sfery/knihovna/stare/` |
+| 13 | single · Isa · image · v2 — a waterfall become a wall of ice · bubbles stopped under clear ice · a drop frozen at the tip of an icicle | 2026-11 | 👍 owner: good | `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` |
+| 14 | single · Isa · image · v2 — a clock on the wall that stopped and no one wound it | in the v2 bank | 👍 H40: quite liked, kept for now | same file |
+| 15 | thought — under the ice the water may still be there, its movement cannot be seen; variant: from outside nobody can tell whether a river runs or there is nothing (Gemini 2026-12-14) | in the description of the rune | 🔶 **known from the start, never new.** As an image it pulls towards Laguz (blind judges) and Jera (section 3); here it means only: what was there is still there. On the stream under the ice (H40): not sure, it would have to prove itself in a good reading | section 3 · `docs/eval/2026-11-26-v4-sfery/knihovna/obrazy.json` (isa-v2-04) |
+| 16 | thought — Isa keeps a thing whole and keeps it from going on, never the one without the other | 2026-12-16 | 🔶 open; Gemini praised it, the owner has not judged it | 7.1, end |
