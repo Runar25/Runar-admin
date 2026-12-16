@@ -234,3 +234,16 @@
 - **Nosič:** `scripts/verify_jazyk_ui.js` (OBSAH + kostra V4, mytologie, výklady v2, postupy) · `scripts/verify_kostra_v4.js` (EN štítky) · hooky `runar-oznameni.py`,
   `runar-context.py` (testy `verify_hooky_claude.py`).
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra/runar.md`, `kostra/KOSTRA.md`, `RUNAR_MYTOLOGIE.md` — týž den.
+
+---
+
+## 2026-12-16 (5) — Věta nad čtením: „They show where to look.“; návod smí mluvit jako Rúnar, ale vypráví tentýž kruh; jedno místo pro pravdu
+
+- **Rozhodl:** owner 2026-12-16 (rozhodnutí): *„1. a jen nejlepsi.“* · *„3. tak jak je“* (věta a beze změny) · k návodu *„pokud to mluvi jako runar tak jo.
+  ale cely pribeh musi zapadat do sebe“* (H171) · *„chci aby bylo jen jedno misto ktere ukazuje na to co je pravda“* (H172, potvrzeno „1. ano 2. ano“).
+- **Co:** `UI_TEXT.hero_quote` EN „The runes do not predict your fate. They show where to look.“, IS „Rúnirnar spá ekki fyrir um örlög þín. Þær sýna hvert
+  á að líta.“ (Greynir čisté; korpus „sýna hvert“ 344, „hvert á að“ 1 603). Stará druhá věta „They remind you of the path you already walk“ tvrdila
+  něco o člověku (❓R1, karta `kostra/runar.md` — uzavřeno). Karta „Rúnar“: výjimka z třetí osoby pro texty, které Rúnara představují, s podmínkou
+  téhož příběhu (H171). H172 zapsané v rejstříku a v rozcestníku V4; mechanismus „zdroje podle úkolu“ čeká na ownerovo ano k plánu.
+- **Hranice:** návod „How a reading works“ zůstává, jak je — popisuje dnešní appku (v2); Zrcadlo a Lucerna v něm budou, až V4 přejde do appky.
+- Affected doc(s): `kostra/runar.md`, `kostra/cteni-v2.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
