@@ -1,6 +1,6 @@
 # V4 card: life rune
 
-**State:** MOVING → [Isa's entry](../../../runy/isa.md) (Rúnar V4: a new structure of the entry with meaning without images; the six-part Isa about a boat was rejected; so was a short text of four small scenes; a text built as one thought from the shape of the rune and the corrected Tiwaz wait for the owner).
+**State:** MOVING → [Isa's entry](../../../runy/isa.md) (Rúnar V4: a new structure of the entry with meaning without images; the six-part Isa about a boat was rejected; so were a text of small scenes and one about the stroke; version 3 of the accepted portrait and the corrected Tiwaz wait for the owner).
 **What it is:** the rune of the half-month of the year in which the person was born (24 half-months, never Blank). It is calculated from the date of birth, is fixed and does not change.
 In the app it has its own tab (Life Rune / Lífsrúnin) and is the way into the tree of life.
 **Before it:** the date of birth when the tree is founded · **after it:** the tree of life ([tree skeleton](../../../strom/kostra-strom.md), CODE-tree); the V4 circle does not know it today.
@@ -39,7 +39,7 @@ attempts and their reasons: [work sheet](../../2026-12-14-encyklopedie-run/zivot
 | rune | what is done | state |
 |---|---|---|
 | Tiwaz | [entry](../../../runy/tiwaz.md): in English in the same structure as Isa (H169); the six-part reading with its weak points mended (H166), older portrait and sides kept as definitions; the portrait and the "cost" are the base of the life rune (H157) | ✅ the owner approved the wording as definitions (H152, H154); the corrected six parts and the new structure 🔶 |
-| Isa | [entry](../../../runy/isa.md): in English in the new structure; a new portrait without ice as the main image; older sentences as definitions. The owner rejected the story (H161), the "moment" with a power cut removed for 4J14. The owner rejected the stories of the ribbon and of the first rivers (H163). The six-part reading by the marks (H173) and a short text of scenes (H177) fell too; now one thought from the shape of the rune | definitions ✅ (H154); portrait accepted as a beginning (H162); structure 🔶. The owner rejected the side "ice that holds" (H156) |
+| Isa | [entry](../../../runy/isa.md): in English in the new structure; a new portrait without ice as the main image; older sentences as definitions. The owner rejected the story (H161), the "moment" with a power cut removed for 4J14. The owner rejected the stories of the ribbon and of the first rivers (H163). The six-part reading by the marks (H173) and a short text of scenes (H177) and a text about the stroke (H180) fell too; now the accepted portrait is tuned, version 3 | definitions ✅ (H154); portrait accepted as a beginning (H162); structure 🔶. The owner rejected the side "ice that holds" (H156) |
 
 ## Gaps and open
 | # | open | from |

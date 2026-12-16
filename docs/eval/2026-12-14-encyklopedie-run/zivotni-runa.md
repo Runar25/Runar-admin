@@ -1061,3 +1061,45 @@ Pravidlo „napřed ověř, že to nikde není“ jsem si den předtím zapsal s
 > their steps have worn a path in the snow.
 >
 > What stopped has not changed. Isa keeps it whole, and keeps it from going on. It never does the one without the other.
+
+## 23. Životní runa · Isa · text „tah bez ničeho“: tvrdá kritika a návrat k portrétu (2026-12-16 noc)
+Owner (H180): *„proc ISA mluvi o many runes?????? zivotni runa ISA mluvi o runach?????????“* · *„ISA jako jedna myslenka. nevim proc si to takhle nazval protoze tim padem nevim k cemu
+to patri.“* · *„chci aby jsi dal tvrdou kritiku to co jsi ted splodil!!!“* Gemini: https://share.gemini.google/rM2nrQeqYply (výměny 4–8, přečteno celé).
+### 23.1 Kritika
+1. **Začíná jinými runami.** Isa přijde až druhou větou. Člověk si otevřel svou runu a dostal úvod do písma, tedy zase „wikipedii“ (H147).
+2. **Isa je popsaná tím, co jí chybí.** Větev, rameno, špička patří jiným runám.
+3. **Vysvětlení je slovní hříčka.** Že věci stojí, *protože* kresba nemá špičku, není pravda o životě, jen o čarách. *That is why* to vydává za důvod.
+4. **Není v něm člověk.** Chuť něco udělat (M3) zmizela. Z extrému „samé výjevy“ do extrému „žádný život“, a to ve zprávě, kde píšu, že výtka není zákaz.
+5. **Vlastní zkouška přeházením neprošla:** třetí odstavec o týdnech narození se dá přesunout kamkoli. Ohlásil jsem, že přeházet nejde, a nezkusil to.
+6. **Zní jako důkaz, ne jako Rúnar:** *that is why, because, so, but* v každém odstavci.
+7. **Zahodil přijatý portrét.** Owner 15. 12. řekl, že ho bere jako začátek a že se ladí. Čtyřikrát jsem místo ladění napsal něco nového.
+8. **Jméno nic neříkalo;** „myšlenka“ je navíc ✦ pod čtením.
+9. **Slepý čtenář** hlásí chyby, ne jestli text patří k životní runě. „Prošlo bez chyby“ jsem podal jako doporučení.
+### 23.2 Gemini: co platí a co ne
+| co říká | můj závěr |
+|---|---|
+| Isu pořád vysvětluji oklikou přes něco jiného (loď, židle, jiné runy) | ✅ nejpřesnější věta celé kritiky |
+| třetí odstavec je šev | ✅ ověřeno přeházením |
+| konec řetězí spojky, poslední věta má stát sama | ✅ |
+| napřed „zásadní posun“, „naprosto“, a *many runes* vytkne až po ownerovi | ❌ pochvala od něj není doklad; stejně chválil sestry |
+| z tvaru se „přirozeně odvíjí celý mechanismus“ | ❌ z kresby nevyplývá, proč se v životě něco zastaví |
+| oprava *Isa is one upright stroke, with nothing added – no branch, no arm, no tip* | 🔶 začíná Isou, ale pořád ji popisuje cizími díly |
+| jeden text = jeden fyzický prostor | ❌ jako pravidlo: portrét Tiwazu má šíp i ruku ve vlčí tlamě a ownerovi se líbí. Platí, že obraz má patřit runě |
+| dvě věty po sobě nesmí mít stejnou stavbu | ❌ jako pravidlo: *It needs an axis, it needs tension* je v Tiwazu silné; vadí, když je stejná celá řada |
+| cesta ve sněhu zůstala, protože ji owner pochválil | ❌ pochválil ji slepý čtenář, ne owner |
+### 23.3 Řešení
+**Ladit přijatý text, nepsat nový.** Portrét verze 3 (heslo Isy 7.1) mění ve verzi 1 tři místa. Nový text jen tehdy, když owner přijatý zavrhne.
+První verze konce (*the one thing that stopped is in plain sight*) padla u čtenáře: když stojí všechno kolem, zastavená věc nevynikne.
+### 23.4 Odmítnutý text
+> Many runes are one upright stroke with something added to it: a branch, an arm, a tip that gives it somewhere to go. Isa is the stroke with
+> nothing added.
+>
+> That is why things stay where they are when Isa comes. Whatever was under way has lost its next step and nothing else, so it stands there just
+> as it was, neither gone nor settled. Pushing at it changes nothing, because a push needs somewhere to go, and that is exactly what was never
+> added.
+>
+> Isa belongs to the weeks when the light in the north hardly comes and the year itself seems to stand still. That is why it is the life rune of
+> whoever was born in them.
+>
+> But a stroke with nothing added has nothing to hide behind either. Once everything around has gone still, the thing that stopped can be seen
+> for what it is. Isa keeps it whole, and keeps it from going on, and never does the one without the other.

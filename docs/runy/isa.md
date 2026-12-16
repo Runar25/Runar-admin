@@ -72,35 +72,26 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | a stopped fall as a wall of ice · bubbles in a row under ice | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
 
 ## 7. Texts of the life rune 🔶 (new, 2026-12-15)
-Working English, not checked against a corpus; no Icelandic yet. A blind reader (part B) read 7.2 without an error; one word changed after that at its suggestion (*Many* for *Most*). Third person throughout: Rúnar describes,
+Working English, not checked against a corpus; no Icelandic yet. Two blind readers (part B) read 7.1; after the second one a single
+word was moved (*keeps whole what has stopped*), as it advised. Third person throughout: Rúnar describes,
 he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 
 ### 7.1 Portrait
-> Isa is a single line. Nothing branches from it, and nothing leads away. Not every stillness is Isa.
+**Label:** life rune · Isa · portrait (part 1) · version 3, tunes version 1 which the owner took as a start (H162) · V4 · proposal · from sections 1 and 2 (M1–M4).
+**Changed against version 1:** the weeks of birth added to the first paragraph · *whoever reaches out to help* instead of *strength* and the sentence about ice · the end.
+> Isa is a single line. Nothing branches from it, and nothing leads away. It belongs to the weeks when the light in the north hardly comes and the
+> year itself seems to stand still.
 >
 > What was moving a moment ago stands where it stood, the step half taken, the sentence half said. Nothing has been lost, and nothing has
 > been settled.
 >
 > That is why Isa is hard to stand beside. Something broken can be mended. Something finished can be left behind. What has only stopped
-> allows neither, and strength finds nothing to take hold of. Ice does not move because someone leans on it.
+> allows neither, and whoever reaches out to help finds nothing to take hold of.
 >
-> When nothing moves, nothing can hide behind the movement. One thing is left standing, in plain sight.
+> And when nothing moves, nothing can hide behind the movement. Isa keeps whole what has stopped, and keeps it from going on. Never the one
+> without the other.
 
-### 7.2 The stroke with nothing added 🔶 (V4; proposal 2026-12-16)
-One thought from beginning to end: the shape of the rune → why things stay → why it is a rune of birth → what can be seen. No scenes. From sections 1, 2 (M1, M2, M4)
-and the shape of the rune; the thought that other runes are built on this stroke is older (section 13, row 2).
-> Many runes are one upright stroke with something added to it: a branch, an arm, a tip that gives it somewhere to go. Isa is the stroke with
-> nothing added.
->
-> That is why things stay where they are when Isa comes. Whatever was under way has lost its next step and nothing else, so it stands there just
-> as it was, neither gone nor settled. Pushing at it changes nothing, because a push needs somewhere to go, and that is exactly what was never
-> added.
->
-> Isa belongs to the weeks when the light in the north hardly comes and the year itself seems to stand still. That is why it is the life rune of
-> whoever was born in them.
->
-> But a stroke with nothing added has nothing to hide behind either. Once everything around has gone still, the thing that stopped can be seen
-> for what it is. Isa keeps it whole, and keeps it from going on, and never does the one without the other.
+Other parts are open. Every other life rune text for Isa so far was turned down: section 13.
 
 ## 8. Approved definitions ✅ (the owner, 2026-12-14: good as definitions, not as a reading)
 Source sentences for every layer. They are not read out as the life rune.
@@ -148,7 +139,7 @@ written here, not into a lab or a card. Before 2026-12-16 these lay in labs, the
 | # | thought or text | what became of it | where the detail is |
 |---|---|---|---|
 | 1 | under the ice the water may still be there, its movement cannot be seen (description of the rune); variant: from outside nobody can tell whether a river runs or there is nothing (Gemini 2026-12-14) | **known from the start, never new.** As an image it pulls towards Laguz (blind judges) and Jera (section 3). Here it means only: what was there is still there. The owner on the stream under the ice: not sure, it would have to prove itself in a good reading | section 3 · `docs/eval/2026-11-26-v4-sfery/knihovna/obrazy.json` (isa-v2-04) |
-| 2 | Isa is the single stroke many other runes are built on | proposed 2026-12-14 as a step in a set of variants the owner did not find interesting; the thought itself was not judged. Used in 7.2 | `docs/eval/2026-12-14-encyklopedie-run/README.md`, section 14 |
+| 2 | Isa is the single stroke many other runes are built on | ❌ as the opening of a text: *Many runes are one upright stroke…* Owner: why does the life rune Isa talk about many runes | `docs/eval/2026-12-14-encyklopedie-run/README.md`, section 14 |
 | 3 | two sisters, nine years | ❌ owner: time and an invented family history | working list 18.7 |
 | 4 | the second, harder press during a power failure | ❌ technology; the thought stays as the first reaction (section 4) | working list 18.7 |
 | 5 | the wolf and the ribbon · the first rivers turning to ice | ❌ owner: neither | working list 18.7 |
@@ -158,4 +149,4 @@ written here, not into a lab or a card. Before 2026-12-16 these lay in labs, the
 | 9 | a child watching a fish under the ice · the spade on frozen ground · the unanswered letter in a snowed-in house | ❌ owner: bad images | `docs/eval/2026-11-26-v4-sfery/knihovna/stare/` |
 | 10 | a waterfall become a wall of ice · bubbles stopped under clear ice · a drop frozen at the tip of an icicle | 👍 owner: good; for single readings | `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` |
 | 11 | a clock on the wall that stopped and no one wound it | 👍 owner: quite liked, kept for now | same file |
-| 12 | Isa keeps a thing whole and keeps it from going on, never the one without the other | proposal of 2026-12-16; Gemini praised it, the owner has not judged it | 7.2 |
+| 12 | Isa keeps a thing whole and keeps it from going on, never the one without the other | proposal of 2026-12-16; Gemini praised it, the owner has not judged it | 7.1, end |

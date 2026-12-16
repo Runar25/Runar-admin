@@ -99,6 +99,9 @@ Owner 2026-12-15: the reading fits together; above all it is still the best (H16
    owner rejected it (H173). A thing passes through one part only; a story is used only when it is the rune's own (Týr for Tiwaz). Without one, the rune itself is the
    subject and small things from life pass by in half a sentence. The text also says why this is a rune of **birth**.
 0a. **Read section 13 of the entry first** ("Already thought and tried"). What stands there is not new; every new thought, image or rejected text is written there and nowhere else.
+0aa. **Tune the accepted text, do not write a new one.** When the owner takes a text as a start, the next version changes named places in it and says which. A new text
+   only after he drops the accepted one (H180). The first sentence is about this rune and nothing else: no other runes, no sentence about what it lacks.
+   A blind reader finds errors; "no errors" is not "good".
 0b. **Each sentence follows from the one before.** Test: shuffle the sentences; if nothing breaks, it is a list, not a thought. A word may repeat; the same sentence shape may not (H177).
 0c. **A criticism is not a ban.** "Too much boat" does not mean no image; it means an image that belongs to the rune. Word counts do not judge a text.
 1. **POINT:** a thing with at least three properties; each property is a piece of the meaning. Without three properties it will not carry the whole reading.
