@@ -1,4 +1,5 @@
 # Runové básně v originále — zkouška islandské verze (Kenaz, Hagalaz, Isa) — CODE-read 2026-12-14
+**Stav (2026-12-16, DECISIONS 2026-12-15 (4) a (5)): jen český původ.** Zdrojem pravdy o runě je její heslo `docs/runy/<runa>.md` (EN + IS); co odsud platí, se přepíše tam, až se runa zpracuje — z tohohle souboru se texty nepíšou ani nepřekládají.
 
 **K čemu:** owner 2026-12-14 *„runove basne v originale? rekni vic.“* a *„muze to zkusit. IS verzy.“* Ukázka, jak by sloka básně stála v encyklopedii:
 originál, vysvětlení těžkých slov islandsky (Icelander starou řeč přečte, potřebuje jen klíč k několika slovům), náš anglický překlad a definice

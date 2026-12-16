@@ -1,4 +1,5 @@
 # Cesty pro 25 run — v2
+**Stav (2026-12-16, DECISIONS 2026-12-15 (4) a (5)): jen český původ.** Zdrojem pravdy o runě je její heslo `docs/runy/<runa>.md` (EN + IS); co odsud platí, se přepíše tam, až se runa zpracuje — z tohohle souboru se texty nepíšou ani nepřekládají.
 
 Druhá verze k `cesty-25-run.json` (v1). Data: `cesty-25-run-v2.json`. CODE-read agent 2026-11-24, owner ji ještě neviděl.
 

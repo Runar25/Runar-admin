@@ -1,4 +1,5 @@
 # Moderní významy 25 run — zdroj od ownera (rozhovor s GPT, vloženo 2026-11-02)
+**Stav (2026-12-16, DECISIONS 2026-12-15 (4) a (5)): jen český původ.** Zdrojem pravdy o runě je její heslo `docs/runy/<runa>.md` (EN + IS); co odsud platí, se přepíše tam, až se runa zpracuje — z tohohle souboru se texty nepíšou ani nepřekládají.
 
 Intake, ne kánon. Owner tyto významy chce pro V3 (*„hledám jiné významy pro runy … tohle je náš úkol“*, 2026-11-02;
 *„proč používáš významy run, které nechci“*, 2026-11-04). Uloženo CODE-read 2026-11-04, protože zůstalo jen v konverzaci.

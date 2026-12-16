@@ -1,4 +1,5 @@
 # Cesty pro větu 3 (DOPAD) — návrh pro všech 25 run
+**Stav (2026-12-16): překonáno — platí `cesty-25-run-v2.md`; tenhle soubor je jen archiv a český původ.**
 
 **Stav:** návrh CODE-read agenta 2026-11-24, owner ho ještě neviděl. Data: `cesty-25-run.json` (tahle tabulka je z něj vygenerovaná).
 **Zdroj:** jen ownerovy popisy v `RUNAR_POPISY_RUN.md`; každá citace ve sloupci „zdroj“ je doslovná (ověřeno skriptem proti sekci runy). Mimo popis nic.

@@ -1,4 +1,5 @@
 {
+ "_stav": "2026-12-16: jen český původ — pravda je v hesle runy docs/runy/<runa>.md (EN + IS), DECISIONS 2026-12-15 (4) a (5)",
  "_co": "Druhá verze cest (v2, CODE-read agent 2026-11-24) k v1 v cesty-25-run.json; owner ji ještě neviděl. Oprava v1: žádná cesta nezní jako rada nebo krok k udělání (cesta říká, CO je a co stojí — rozhoduje čtenář); sousední runy se nepřekrývají (Uruz/Eihwaz, Kenaz/Sowilo/Dagaz, Jera/Berkana/Ingwaz/Perth); každá cesta se vejde do jedné věty krátkého čtení (konkrétní, max ~12 slov, bez větného rámce). typ: volba = runa otevírá skutečnou volbu směru · postoj = runa se člověku děje, cesty jsou způsoby, jak se s ní setkat · žádné = popis poctivou cestu nedává. t = znění pro model (zdroj, ne text k opsání), z = doslovná citace z popisu runy (ověřeno skriptem jako přesný podřetězec její sekce). proc_lepsi = co je lepší než v1 · rozliseni = proč to nesedí na nejbližší sousední runu · misto_ve_cteni = kde ve 4 větách cesta bydlí.",
  "Fehu": {
   "typ": "volba",

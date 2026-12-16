@@ -1,4 +1,5 @@
 {
+ "_stav": "2026-12-16: překonáno — platí cesty-25-run-v2.json; jen archiv",
  "_co": "Návrh cest pro větu 3 (DOPAD) u všech 25 run, odvozený jen z ownerových popisů v RUNAR_POPISY_RUN.md — CODE-read agent 2026-11-24, owner ho ještě neviděl. typ: volba = runa otevírá skutečnou volbu směru · postoj = runa se člověku děje a cesty jsou způsoby, jak se s ní setkat · žádné = popis poctivé cesty nedává. t = znění pro model (zdroj, ne text k opsání), z = doslovná citace z popisu runy.",
  "Fehu": {
   "typ": "volba",

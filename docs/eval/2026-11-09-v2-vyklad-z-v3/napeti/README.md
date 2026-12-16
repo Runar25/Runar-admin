@@ -1,4 +1,5 @@
 # Napětí runy a obrazy z něj — všech 25 run (CODE-read, 2026-11-14)
+**Stav (2026-12-16, DECISIONS 2026-12-15 (4) a (5)): jen český původ.** Zdrojem pravdy o runě je její heslo `docs/runy/<runa>.md` (EN + IS); co odsud platí, se přepíše tam, až se runa zpracuje — z tohohle souboru se texty nepíšou ani nepřekládají.
 
 Lab, ne kánon. Nic z toho není v bance; islandsky nic napsáno není; o kvalitě rozhoduje owner.
 
