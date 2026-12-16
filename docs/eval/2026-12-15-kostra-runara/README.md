@@ -153,6 +153,10 @@ karty nebo startu, ne agenta.
 
 **Průběh** (krok · commit · poznámka):
 - [ ] K0 · [ ] K1 · [ ] K2 · [ ] K3 · [ ] K4 · [ ] K5 · [ ] K5a · [ ] K6 · [ ] K7 · [ ] K8 · [ ] K9 · [ ] K10 · [ ] K11
+- Noční běh 2026-12-15 23:55 nedoběhl: čekal na povolení `git pull` a v 00:44 se zastavil bez commitu (paměť `naplanovana-uloha-povoleni`).
+  Přestavba běží od 2026-12-16 v session CODE-tune (12b7cce8), bez dotazů.
+- [x] K0 · [x] K6 DECISIONS (63f6c35, 66abdc8): 14 892 → 189 řádků, archiv `docs/archive/RUNAR_DECISIONS-RRRR-MM.md` (vzor archivu měření, ne  <!-- doc-links:ok 2026-12-16 záměrně: vzor jména -->
+  `docs/rozhodnuti/` z plánu — §18), okno 7 dní, `scripts/utils/rozhodnuti.py` a `.js`.  <!-- doc-links:ok 2026-12-16 záměrně: vzor jména -->
 
 ## 7. Podněty od jiných session
 **Od CODE-read (Runar-read), 2026-12-15, psáno proti 11647f9** — tvrzení ověřena na HEAD (CODE-tune):
