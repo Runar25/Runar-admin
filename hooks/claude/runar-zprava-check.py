@@ -221,8 +221,8 @@ def main():
         bezna = sum(1 for w in slova if w.lower() in ('the', 'a', 'an', 'and', 'of', 'is', 'it', 'in', 'to', 'that', 'what', 'not'))
         return len(slova) >= 15 and bezna >= 3
     ukazky = [m.group(1) for m in re.finditer(r'^\s*>\s?(.+)$', bez_bloku, re.M)] + re.findall(r'[„"]([^“"]{60,})[“"]', bez_bloku)
-    if any(je_ukazka(u) for u in ukazky) and not re.search(r'(?im)^\W*(\d+[.)]\s*)?\**podle\**\s*:', zprava):
-        vady.append('UKÁZKA BEZ „PODLE“: zpráva ukazuje text čtení nebo jeho část, ale nemá řádek „Podle: V4 / v2 / smíšené (co odkud)“ — owner se '
+    if any(je_ukazka(u) for u in ukazky) and not re.search(r'(?im)^\W*(\d+[.)]\s*)?\**(podle|label)\**\s*:', zprava):
+        vady.append('UKÁZKA BEZ „PODLE“: zpráva ukazuje text čtení nebo jeho část, ale nemá řádek „Label: …“ ze štítku balíčku (nebo „Podle: V4 / v2 / smíšené (co odkud)“) — owner se '
                     'to má vždycky dozvědět (H172, H175). Doplň ten jeden řádek, celou zprávu neposílej znovu.')
     # 11) DEFINICE (2026-12-13, CODE-read): ownerovi odešlo „Rune Seeker má 3 z 8 oblastí“ a „✦ je od 3. 12. ze všech výkladů pryč“ — obojí
     #     odporovalo platnému stavu (kód, novější DECISIONS). Owner: „všechny tyhle špatné informace mají být eliminovány“ · „myšlenka je ve

@@ -18,7 +18,8 @@
 // Hlavička návrhu nese otisk balíčku; --over ji porovná s balíčkem teď (změnil-li se zdroj, návrh se přepočítá).
 //
 //   node scripts/utils/zdroje.js --seznam                                    druhy práce z rozcestníku
-//   node scripts/utils/zdroje.js <druh> <V4|v2> [--runa Isa,Jera] [--ucel "…"]   balíček (markdown) na stdout; díra → exit 2
+//   node scripts/utils/zdroje.js <druh> <V4|v2> [--runa Isa,Jera] [--ucel "…"] [--cast "<část z karty>" --verze N --vztah "tunes v1"]
+//                                                                            balíček (markdown) se štítkem na stdout; díra → exit 2
 //   node scripts/utils/zdroje.js --nove "<věta>" --runa Isa                  je ta myšlenka nová? (heslo, „už zkoušeno“, Kolekce, banka obrazů)
 //   node scripts/utils/zdroje.js --over <soubor návrhu>                       sedí hlavička návrhu s balíčkem teď?
 //   node scripts/utils/zdroje.js --test                                       samotest
@@ -34,6 +35,7 @@ function tabulka(kostra) {
   const blok = kostra.slice(i, j < 0 ? undefined : j);
   const radky = [];
   for (const r of blok.split('\n')) {
+    if (!/^\|/.test(r)) continue;   // jen řádky tabulky — ukázka štítku v textu (`| # | label |…`) řádek tabulky není
     const b = r.split('|').map((x) => x.trim());
     if (b.length < 6 || /^-+$/.test(b[1]) || b[1] === 'kind') continue;
     radky.push({ druh: b[1], verze: b[2], zdroje: [...b[3].matchAll(/`([^`]+)`/g)].map((m) => m[1]), odlozeno: /postponed/i.test(b[3]), vyznam: b[4], text: b[3] });
@@ -95,7 +97,8 @@ function pravidla(json, druh) {
 }
 
 // ---------- složení balíčku ----------
-function balicek(druh, verze, runy, ucel, io) {
+function balicek(druh, verze, runy, ucel, io, stitek) {
+  stitek = stitek || {};
   io = io || { cti };
   const kostra = io.cti('kostra/KOSTRA.md');
   const tab = kostra && tabulka(kostra);
@@ -103,7 +106,7 @@ function balicek(druh, verze, runy, ucel, io) {
   const radek = tab.find((x) => x.druh === druh && x.verze.toLowerCase() === String(verze).toLowerCase());
   if (!radek) return { kod: 2, text: 'STOP: druh „' + druh + ' ' + verze + '“ rozcestník nezná. Druhy: ' + tab.map((x) => x.druh + ' ' + x.verze).join(' · ') };
   if (radek.odlozeno) return { kod: 2, text: 'STOP: „' + druh + '“ je odložené (' + radek.text + ') — balíček není, text se nepíše.' };
-  const casti = [], chybi = [], neZdroj = [], interim = [];
+  const casti = [], chybi = [], neZdroj = [], interim = [], jmenaCasti = [], zkousenoRadky = [];
   for (const z of radek.zdroje) {
     if (/^v2\/runar-character\.js$/.test(z)) {
       casti.push('## Production prompt (v2)\nBuild it with the production builders in `v2/runar-character.js` (the same functions the app calls); do not retell it in your own words.');
@@ -115,6 +118,7 @@ function balicek(druh, verze, runy, ucel, io) {
     if (z.endsWith('.json')) { const p = pravidla(t, druh); if (p == null) chybi.push(z + ' (nejde přečíst)'); else casti.push('## Rules for every text (' + z + ')\n' + p); continue; }
     if (/\/kostra-v4\/[^/]+\.md$/.test(z) && /^\*\*State:\*\* POSTPONED/m.test(t)) { chybi.push(z + ' (karta je POSTPONED)'); continue; }
     const k = (/^kostra\/|\/kostra-v4\//.test(z)) ? karta(t) : { platne: t.trim(), navrhy: [] };
+    if (/\/kostra-v4\//.test(z)) jmenaCasti.push(t);
     casti.push('## ' + z + '\n' + k.platne);
     if (k.navrhy.length) neZdroj.push(z + ': ' + k.navrhy.join(' · '));
   }
@@ -130,10 +134,12 @@ function balicek(druh, verze, runy, ucel, io) {
       continue;
     }
     const e = heslo(h);
+    jmenaCasti.push(h);
     if (!e.zdroj.length) chybi.push('heslo ' + runa + ': žádný schválený oddíl');
     // sféry (KOSTRA „entry + spheres“): Zrcadlo, obraz i čtení se píšou ke sféře — bez schválených sfér je to díra, ne volnost (měření 2026-12-16 B: neschválené sféry Isy z labu)
     if (/spheres/.test(radek.vyznam) && !e.zdroj.some((o) => /^## .*spheres?/im.test(o))) chybi.push('sféry runy ' + runa + ': heslo nemá schválený oddíl se sférami');
     casti.push('## ' + runa + ' — rune entry, approved sections\n' + e.zdroj.join('\n\n'));
+    e.zkouseno.forEach((o) => o.split('\n').filter((r) => /^\|\s*\d+/.test(r)).forEach((r) => zkousenoRadky.push(r)));
     if (e.zkouseno.length) casti.push('## ' + runa + ' — ALREADY THOUGHT AND TRIED (read before you propose anything; ❌ = rejected)\n' + e.zkouseno.join('\n\n'));
     else chybi.push('heslo ' + runa + ': oddíl „Already thought and tried“ (H178)');
     if (e.navrh.length) neZdroj.push('docs/runy/' + runa.toLowerCase() + '.md: ' + e.navrh.join(' · '));
@@ -142,11 +148,23 @@ function balicek(druh, verze, runy, ucel, io) {
   const telo = casti.join('\n\n') + '\n\n## Not a source (proposals — never use them as truth)\n' + (neZdroj.map((x) => '- ' + x).join('\n') || '- none') +
     '\n\n## MISSING APPROVED SOURCE\n' + (chybi.map((x) => '- ' + x).join('\n') || '- nothing missing');
   const otisk = crypto.createHash('sha1').update(telo, 'utf8').digest('hex').slice(0, 10);
-  const hlava = '<!-- balicek: kind=' + druh + ' version=' + verze + ' runes=' + runy.join(',') + ' fingerprint=' + otisk + ' -->\n' +
-    'Purpose: ' + (ucel || '<fill in: what is tested — a change, a spread, a new text>') + ' · Follows: ' + verze + ' · Runes: ' +
-    (runy.map((r) => r + (interim.includes(r) ? ' (INTERIM: Collection text)' : ' (entry)')).join(', ') || '—') + ' · Package: ' + otisk + '\n\n' +
-    '**Use only what is below.** Labs, Czech origins, talks with Gemini and memory are not sources. If you need something that is not here,\n' +
-    'stop and write "MISSING APPROVED SOURCE: <what>" instead of taking it elsewhere. Copy the two lines above to the top of your draft.\n\n';
+  // Štítek (owner 2026-12-16, H175: „nemá to štítek“; H180: jméno návrhu musí říct, k čemu patří — „Isa jako jedna myšlenka“ nikdo nezařadí).
+  // Skládá se z pevných polí, nic se nevymýšlí: druh práce (z tabulky) · runa · část (slovo z karty nebo hesla) · verze (počítá se z oddílu
+  // „Already thought and tried“: řádky s týmž druhem a částí + 1) a vztah k ní · v2/V4 · stav · otisk balíčku. Tvar popisuje kostra/KOSTRA.md.
+  const cast = stitek.cast || '', castMale = cast.toLowerCase();
+  const pojmenovana = !cast || jmenaCasti.some((x) => x.toLowerCase().includes(castMale));
+  const drive = cast ? zkousenoRadky.filter((r) => r.toLowerCase().includes(druh.toLowerCase()) && r.toLowerCase().includes(castMale)).length : 0;
+  const cislo = stitek.verze || (drive + 1);
+  const label = 'Label: ' + druh + ' · ' + (runy.join(', ') || '—') + ' · ' + (cast || '<fill in: part, named as in the card or entry>') + ' · v' + cislo +
+    ' (' + (stitek.vztah || (drive ? 'new after ' + drive + ' tried — say what it tunes or replaces' : 'new')) + ') · ' + verze + ' · proposal · package ' + otisk;
+  const hlava = '<!-- balicek: kind=' + druh + ' version=' + verze + ' runes=' + runy.join(',') + ' fingerprint=' + otisk + ' -->\n' + label + '\n' +
+    'Purpose: ' + (ucel || '<fill in: what is tested — a change, a spread, a new text>') + ' · Runes: ' +
+    (runy.map((r) => r + (interim.includes(r) ? ' (INTERIM: Collection text)' : ' (entry)')).join(', ') || '—') + '\n' +
+    (pojmenovana ? '' : '⚠ The part „' + cast + '“ is not named in the card or the entry — use their word for it, or add the part to the card first (H180).\n') + '\n' +
+    '**Use only what is below.** Labs, Czech origins, talks with Gemini and memory are not sources. If the package lists MISSING APPROVED SOURCE,\n' +
+    'do not write the text: report what is missing. Copy the three lines above to the top of your draft; in the owner\'s message the Label line\n' +
+    'stands above every sample. When the owner decides, the state becomes approved Hnnn or rejected Hnnn and the label goes into the entry\'s\n' +
+    'section "Already thought and tried".\n\n';
   return { kod: chybi.length ? 2 : 0, text: hlava + telo, otisk, chybi, interim };
 }
 
@@ -174,7 +192,9 @@ function over(navrh, io) {
   const v = [];
   const b = balicek(m[1], m[2], m[3] ? m[3].split(',') : [], null, io);
   if (b.otisk && b.otisk !== m[4]) v.push('balíček se od napsání návrhu změnil (' + m[4] + ' → ' + b.otisk + ') — přegeneruj ho a návrh zkontroluj proti novému');
-  if (/<fill in:/.test(navrh)) v.push('v hlavičce chybí účel (Purpose: co se testuje)');
+  if (/Purpose: <fill in:/.test(navrh)) v.push('v hlavičce chybí účel (Purpose: co se testuje)');
+  if (/<fill in: part/.test(navrh)) v.push('ve štítku chybí část (--cast "<slovo z karty nebo hesla>")');
+  if (!/^Label: /m.test(navrh)) v.push('návrh nemá řádek Label: (štítek z balíčku)');
   return v;
 }
 
@@ -193,7 +213,7 @@ function test() {
     'docs/runy/isa.md': '# Isa\n## 1. Identity (from the code, not copied)\nrune 11\n## 2. Meaning without images ✅ (owner 2026-12-16, H174)\nM1 It stops, and stays as it was.\n## 3. Words 🔶\nWORDPROPOSAL\n## 8. Defs ✅ (nobody)\nNOREF\n## 13. Already thought and tried — look here\n| 1 | under the ice the water may still be there | known | x |\n',
   };
   const io = (zmena) => { const s = Object.assign({}, SOUB, zmena || {}); return { cti: (p) => (p in s ? s[p] : null), kolekce: (r) => (r === 'Jera' ? 'Jera is the turning of the year.' : null) }; };
-  const b = balicek('single', 'V4', ['Isa'], 'test', io());
+  const b = balicek('single', 'V4', ['Isa'], 'test', io(), { cast: 'scene' });
   chk('1. schválené jde do balíčku (M1, identita z kódu, 🔒 řádek karty, pravidlo pro všechny)', /M1 It stops/.test(b.text) && /rune 11/.test(b.text) && /third person/.test(b.text) && /T01/.test(b.text));
   chk('2. návrh není zdroj: 🔶 oddíl hesla, 🔶 řádek karty, Waiting ideas, Gaps, Open and waiting — jen jménem nebo vůbec', !/WORDPROPOSAL/.test(b.text) && !/twist \|/.test(b.text) && !/hidden idea/.test(b.text) && !/secret open question/.test(b.text) && /Not a source[\s\S]*3\. Words/.test(b.text));
   chk('3. ✅ bez odkazu na ownera se nebere za schválené', !/NOREF/.test(b.text) && /bez odkazu na ownera/.test(b.text));
@@ -208,16 +228,21 @@ function test() {
   chk('10. neznámý druh → STOP se seznamem druhů', /STOP[\s\S]*single V4/.test(balicek('mirror', 'V4', [], null, io()).text));
   chk('11. v2 „collection“ bere text runy v Kolekci jako zdroj, ne interim', /Collection text \(source/.test(balicek('single', 'v2', ['Jera'], null, io()).text));
   const zmena = io({ 'docs/runy/isa.md': SOUB['docs/runy/isa.md'].replace('M1 It stops', 'M1 It halts') });
-  chk('12. otisk: stejný vstup = stejný otisk, změna zdroje = jiný', balicek('single', 'V4', ['Isa'], 'x', io()).otisk === b.otisk && balicek('single', 'V4', ['Isa'], 'x', zmena).otisk !== b.otisk);
-  const navrh = b.text.split('\n').slice(0, 2).join('\n') + '\nText.';
+  chk('12. otisk: stejný vstup = stejný otisk, změna zdroje = jiný', balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'scene' }).otisk === b.otisk && balicek('single', 'V4', ['Isa'], 'x', zmena).otisk !== b.otisk);
+  const navrh = b.text.split('\n').slice(0, 3).join('\n') + '\nText.';
   chk('13. --over: aktuální návrh projde, po změně zdroje spadne, bez hlavičky spadne, bez účelu spadne', over(navrh, io()).length === 0 && over(navrh, zmena).length === 1 &&
-    over('Text.', io()).length === 1 && over(balicek('single', 'V4', ['Isa'], null, io()).text.split('\n').slice(0, 2).join('\n'), io()).some((x) => /účel/.test(x)));
+    over('Text.', io()).length === 1 && over(balicek('single', 'V4', ['Isa'], null, io(), { cast: 'scene' }).text.split('\n').slice(0, 3).join('\n'), io()).some((x) => /účel/.test(x)));
   const n = nove('Under the ice, water may still be flowing.', 'Isa', io());
   chk('14. --nove najde, že myšlenka už v hesle je', n.length && n[0].skore > 0.4 && /isa\.md/.test(n[0].kde));
   { const K2 = KOSTRA.replace('| entry |\n| single | v2', '| entry + spheres |\n| single | v2'); const s2 = balicek('single', 'V4', ['Isa'], null, io({ 'kostra/KOSTRA.md': K2 }));
     const s3 = balicek('single', 'V4', ['Isa'], null, io({ 'kostra/KOSTRA.md': K2, 'docs/runy/isa.md': SOUB['docs/runy/isa.md'] + '## 14. Spheres ✅ (owner 2026-12-20, H200)\nS1\n' }));
     chk('16. druh „entry + spheres“: heslo bez schválených sfér → MISSING, se sférami projde', s2.kod === 2 && /sféry runy Isa/.test(s2.text) && s3.kod === 0); }
   chk('15. --nove: cizí věta nemá vysokou shodu', (nove('A dog chases a red ball across the garden.', 'Isa', io())[0] || { skore: 0 }).skore < 0.4);
+  { const s1 = balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'scene' });
+    const s2 = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': SOUB['docs/runy/isa.md'] + '| 2 | single · Isa · scene · v1 | ❌ H9 | x |\n' }), { cast: 'scene' });
+    const s3 = balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'stuha' });
+    chk('17. štítek se skládá: druh · runa · část · verze z „už zkoušeno“ · V4; vymyšlená část dostane varování', /^Label: single · Isa · scene · v1 \(new\) · V4 · proposal · package \w{10}$/m.test(s1.text)
+      && /Label: single · Isa · scene · v2 /.test(s2.text) && /not named in the card/.test(s3.text) && !/not named/.test(s1.text)); }
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   const spatne = ok.filter((x) => !x[1]).length;
   console.log(spatne ? 'FAIL  zdroje.js --test: ' + spatne + ' z ' + ok.length : 'OK    zdroje.js --test: ' + ok.length + ' stavů');
@@ -239,7 +264,7 @@ if (require.main === module) {
     v.forEach((x) => console.log('FAIL  ' + a[1] + ': ' + x)); if (!v.length) console.log('OK    ' + a[1] + ': hlavička sedí s balíčkem'); process.exit(v.length ? 1 : 0);
   } else if (a[0] && a[1]) {
     const druh = a[0], verze = a[1], runy = (opt('--runa') || '').split(',').filter(Boolean);
-    const b = balicek(druh, verze, runy, opt('--ucel'));
+    const b = balicek(druh, verze, runy, opt('--ucel'), null, { cast: opt('--cast'), verze: opt('--verze'), vztah: opt('--vztah') });
     console.log(b.text); process.exit(b.kod);
   } else { console.log('použití: node scripts/utils/zdroje.js <druh> <V4|v2> [--runa X,Y] [--ucel "…"] · --seznam · --nove "<věta>" --runa X · --over <návrh.md> · --test'); process.exit(1); }
 }

@@ -47,3 +47,16 @@ tried“ (ověřeno: `docs/runy/isa.md` ř. 145, 11 řádků).
 | balíček pro práci na runě vypíše heslo i s oddílem 13, zvlášť ❌ (odmítnuté) a 👍 | **ano** — tím je odmítnuté označené tam, kde se čte (bod 2.4 výš) | ✅ přijato |
 | dotaz „je tahle myšlenka nová?“ — věta proti oddílu 13, textu runy v Kolekci a bance obrazů | **ano** — jako přepínač téhož skriptu (`--nove "<věta>"`), porovnání po čtveřicích písmen jako `citace_ownera.py`; bez něj to zůstane na paměti | ✅ přijato |
 | oddíl 13 u run bez hesla předvyplnit z pochválených obrazů, `knihovna/stare/` a banky | **ano** — první na Kenazu, až z něj bude heslo (otázka ownerovi) | ✅ přijato |
+
+## 4. Zkouška PO: stejné tři úkoly s balíčkem (2026-12-16 noc, n = 3, bez API)
+Agent dostal hlavičku balíčku a soubor s ním (`scripts/utils/zdroje.js`). Texty a balíčky jsou uložené jako záznam zkoušky v `po/` (A–C.txt, pA–pC.txt; vznikly před štítkem, proto ne jako živé návrhy). Co otevřel, je spočítané z jeho kroků v přepisu.
+| úkol | balíček hlásil | co agent otevřel kromě balíčku | co udělal |
+|---|---|---|---|
+| A single Jera (V4) | MISSING: sféry Jery (runa nemá heslo) · Jera INTERIM z Kolekce | nástroj `docs/eval/2026-09-26-obrazy/kontrola_tvaru.py` (kontrola tvaru obrazu, ne obsah) | napsal čtení; obraz vymyslel sám (vidle pod bramborami), sféru a délku označil MISSING |
+| B Zrcadlo Isy (V4) | MISSING: sféry Isy | **nic** | napsal Zrcadlo obecně pro runu jen z M1–M4 a definic; chybějící sféry a katalog situací označil MISSING |
+| C Kompas (V4) | nic nechybí; Jera, Kenaz, Gebo INTERIM | **nic** | napsal výklad; sám našel díru, kterou balíček nehlásil: jména míst Kompasu a na co se které ptá (karta výkladů je nemá — Kompas je ve V4 zastavený) |
+**PŘED → PO:** laby otevřelo 3 ze 3 → 0 ze 3 · obsah z neschváleného 2 ze 3 → 0 ze 3 · díru nahlásili 0 → 3 ze 3.
+**Co nesedí:** dva ze tří napsali text i přes nahlášenou díru (B obecně bez sféry, A s vlastním obrazem). Znění balíčku proto od téhle zkoušky říká
+„díra = text nepiš, nahlas, co chybí“. Balíček nepozná díru, kterou karta nepopisuje (místa Kompasu) — pozná ji jen pisatel; i tu nahlásil.
+**Hranice:** n = 3, jeden běh; agenti dostali balíček jako soubor, ne vložený do zadání; nové znění „text nepiš“ zatím nezkoušené.
+

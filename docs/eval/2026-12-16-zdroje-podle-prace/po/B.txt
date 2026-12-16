@@ -1,0 +1,26 @@
+<!-- balicek: kind=mirror version=V4 runes=Isa fingerprint=c83afef596 -->
+Purpose: measurement: same task as B, with package · Follows: V4 · Runes: Isa (entry) · Package: c83afef596
+
+# Zrcadlo — Isa (EN, jak ho uživatel uvidí)
+
+> Something breaks off midway and keeps the state it was in, neither lost nor settled. That is what the stillness holds: it is not proof of an end, and when everything around has stopped, the one thing the movement was covering can be seen. It chafes where the urge to act grows anyway: pushing harder changes nothing, or damages what it meant to free, and doing nothing is harder than doing something useless.
+
+## K posouzení
+
+1. **Stavba podle karty Zrcadla:** věta 1 = obecná lidská situace s prázdným místem („something“, každý si dosadí své); věta 2 = **opora** (co síla drží: stav se nerozpadá, ticho není důkaz konce, zůstane vidět jedna věc); věta 3 = **kde dře** (tlak nepomáhá nebo škodí, nečinnost je těžší než zbytečný čin). 3 věty, bez obrazu (žádný led, voda, zima), bez oblasti života, bez rady, bez tvrzení o člověku, třetí osoba.
+2. **Těžká runa (T05):** bez útěchy a slibu; „it is not proof of an end“ stojí na ownerově popisu („need not mean an end“), který se říct smí. Věta „what was there is still there“ (oddíl 13, ř. 1) jsem záměrně nepoužil — tvrdí víc než schválené M1 a mohla by znít jako útěcha.
+3. **Otázka runy (M5 „change it, or leave it?“) není uvnitř** — Zrcadlo nemá vyčerpat vše a připravuje půdu pro Lucernu; otázka tam zůstává k otevření. Chce ji owner jako závěr Zrcadla, nebo patří až do Lucerny?
+4. **Délka:** 3. věta je delší (dvě části místa, kde to dře). Pokud má být kratší, vypadne „or damages what it meant to free“.
+
+## MISSING APPROVED SOURCE
+- **sféry runy Isa** — karta Zrcadla říká „one general human situation **for the sphere**“ (H122), ale heslo nemá schválený oddíl se sférami. Text je proto napsaný pro runu obecně, ne pro konkrétní sféru.
+- **katalog lidských situací** `docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md` — karta na něj odkazuje, v balíčku není; situaci jsem odvodil jen z významů M1–M4.
+
+## Odkud jsem bral
+- **Věta 1:** Isa oddíl 2, **M1** („A thing breaks off midway… neither lost nor settled; it keeps the state it was in“).
+- **Věta 2:** oddíl 8, def. 2 („Stillness is not proof of an end“) + oddíl 1/8 core („It does not have to mean an end“) + **M4** / def. 1 („When everything around has stopped, one thing is left in view“; „what the movement was covering can be seen“).
+- **Věta 3:** **M3** („The urge to act grows anyway… doing nothing is harder than doing something useless“) + **M2** / def. 4 („changes nothing, or damages / breaks what it meant to free“).
+- **Forma:** karta Zrcadla (`zrcadlo.md`: obsah, dvě strany — napřed opora, pak kde dře; tvar 2–3 věty; bez oblasti; psáno předem).
+- **Hlas a mantinely:** `kostra/runar.md` (třetí osoba, žádná klišé, žádné tvrzení o člověku, žádná rada) a pravidla T01–T03, T05–T11.
+- **Kontrola proti oddílu 13 (už zkoušeno):** nepoužit žádný ❌ obraz ani text; návrh č. 12 („keeps a thing whole and keeps it from going on“, owner neposoudil) nepoužit — věta 1 stojí na M1, ne na něm.
+- **Nepoužito (není zdroj):** oddíly 3–7, 9–12 hesla `docs/runy/isa.md`, laby, paměť.

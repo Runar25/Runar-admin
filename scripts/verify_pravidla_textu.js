@@ -38,7 +38,13 @@ function kontrola(data, soubory) {
     const L = text.split(/\r?\n/);
     const od = L.findIndex((l) => /^## /.test(l));
     if (od < 0) continue;
+    let zkouseno = false;
     for (let i = od; i < L.length; i++) {
+      // 2026-12-16 (CODE-tune, podnět Rúnar V4; owner H178): oddíl „Already thought and tried“ je záznam pokusů — z podstaty jmenuje i to,
+      // co owner odmítl (časový údaj, technika); hledat v něm vzory pravidel by nutilo odmítnuté věci přejmenovávat (2026-12-16 dvakrát).
+      // Text hesla mimo ten oddíl (texty životní runy, obrazy…) se hlídá dál.
+      if (/^## /.test(L[i])) zkouseno = /Already thought and tried/i.test(L[i]);
+      if (zkouseno) continue;
       const t = L[i].replace(/`[^`]*`/g, ' ');
       for (const r of data.rules || []) {
         if (!(r.applies_to || []).includes('all')) continue;
@@ -67,6 +73,8 @@ if (process.argv.includes('--test')) {
     ['čistá data a čistý text projdou', ok(zaklad(), [['docs/runy/a.md', '# A\n## 1\nIt stops.']])],  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
     ['text s vzorem padne', !ok(zaklad(), [['docs/runy/a.md', '# A\n## 1\nYears later it broke.']])],  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
     ['vzor v hlavičce před prvním ## se nepočítá', ok(zaklad(), [['docs/runy/a.md', '# A\nChangelog: years later removed.\n## 1\nIt stops.']])],  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
+    ['vzor v oddílu „Already thought and tried“ se nepočítá, v oddílu za ním ano', ok(zaklad(), [['docs/runy/a.md', '# A\n## 1\nIt stops.\n## 13. Already thought and tried\n| 1 | years later | ❌ |']])
+      && !ok(zaklad(), [['docs/runy/a.md', '# A\n## 13. Already thought and tried\n| 1 | years later | ❌ |\n## 14. Texts\nYears later it broke.']])],  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
     ['vzor v `kódu` se nepočítá', ok(zaklad(), [['docs/runy/a.md', '# A\n## 1\nSee `years later`.']])],  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
     ['odmítnutá věta, kterou vzor nechytí, padne', !ok((() => { const d = zaklad(); d.rules[0].rejected_examples.push('For a decade it broke.'); return d; })(), [])],
     ['pravidlo bez výkladu padne', !ok((() => { const d = zaklad(); delete d.rules[0].understanding; return d; })(), [])],

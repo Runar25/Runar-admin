@@ -1,0 +1,53 @@
+<!-- balicek: kind=single version=V4 runes=Jera fingerprint=e473982f36 -->
+Purpose: measurement: same task as A, with package · Follows: V4 · Runes: Jera (INTERIM: Collection text) · Package: e473982f36
+
+# Jera — single reading, draft for the owner (EN)
+
+⚠️ Jera has no rune entry yet (H179): this draft stands only on the INTERIM Collection text. There are no approved spheres and no image library for Jera.
+
+## What the user would see
+
+**[sphere name]** MISSING APPROVED SOURCE: sphere of Jera (name of 2–4 words and the one sentence under it). Not invented here.
+
+> A garden fork slides under the first potato plant in the bed, and the soil has not opened yet. Jera is at work beneath the fork, where everything has grown out of sight. The plant comes up, earth falls from the roots, and the bed shows what it was given: full potatoes where it was weeded, small ones where the weeds took their share. Nothing in it is reward or punishment; the soil only shows it all at once. The rest of the row is still closed in the soil: lift it now and know, or leave it to the time that is still working on it?
+
+(One flowing block, 5 sentences in 4 functions; about 106 words. Target length of a single reading: MISSING APPROVED SOURCE — it lives in the builders, not in the package.)
+
+## How it is built (for the owner's judgement)
+
+| sentence | function (single.md) | what it carries from the Collection text |
+|---|---|---|
+| 1 | entry gate: the image, at the moment when nothing is decided yet (the soil has not opened) | "a seed lies long unseen in the ground" |
+| 2 | rune in the action: Jera named inside the image, what it does there, no definition | "Jera is time at work" |
+| 3 | continuation, dynamics and cost: the bed is different at the end; the weeds took a share | "what finally comes to light" · "what was tended may bear fruit; neglect shows too" |
+| 4a | closing point inside the image | "not as punishment" · "the reward does not come at once" |
+| 4b | question with two real options: knowing now (and what is there stays as it is) or more time (and the waiting) | "the rune gives the seed time and room to grow" |
+
+**Image proposed (not from a library, because none exists):** "A garden fork slides under the first potato plant in the bed." — 12 words.
+- Machine `kontrola_tvaru.py`: 0 red, 0 yellow.
+- Who acts and what happens: a fork (the reader's hand can be on it, nobody else earns a place) goes under a plant whose yield nobody can see yet.
+- Mechanism (procedure 1.2): what grew unseen is about to come to light, and it shows how it was tended.
+- Cutting test: "fork slides under plant" — the act of lifting what grew unseen remains.
+- Opposite test: no single rune word carries it; the action does.
+- Domain: Land (and Hearth). No technology. Season not named; the time word in sentence 4 ("the time that is still working on it") carries the rune itself (T09 exception for Jera).
+- Physics: potatoes hang on the roots under the plant; weeds reduce their size. Correct as everyday knowledge.
+
+**My own check of every sentence (blind-reader questions from single.md; NOT an independent blind reader — that has not been run):**
+- What a camera would film: fork, plant, soil, potatoes on the roots, the row. All filmable. Sentence 2 ("Jera is at work") is the rune sentence, not a camera sentence.
+- Something where it cannot be: nothing found.
+- Reproach to someone who is struggling: "small ones where the weeds took their share" could read as blame; sentence 4a ("nothing in it is reward or punishment") answers it, as the Collection text does. Owner's call whether that is enough.
+- No "I", no claim about the reader, no instruction (the end is a question), no date or duration, no invented family, no exclamation mark, no fridge-magnet line.
+- Vocabulary cage: the words "harvest", "seed", "sow", "ripen" are not used; the rune works through the act, not through its symbol words.
+- Never all at once: the side "a seed lies long unseen until the first shoot appears" (the beginning, not the lifting) is left unopened as another possibility.
+
+**Not evidenced (shown as unevidenced, postup-obraz 4):** sphere (missing), independent blind reader, reading test with the production model (no API by assignment), Icelandic version (only after EN passes).
+
+## Odkud jsem bral
+- Package `pA.txt` (fingerprint e473982f36), nothing else as a source:
+  - `kostra/runar.md` + rules T01–T13 (`kostra/pravidla-textu.json` as given in the package): voice, third person, no claim, no instruction, no time, no technology, strong reading (tension, dynamics, cost, question with two options), never all at once.
+  - `kostra-v4/single.md`: four sentences (1 entry gate at the undecided moment, 2 rune inside the action, 3 continuation, 4), the whole reading stays in the image, vocabulary cage, blind-reader questions.
+  - `kostra-v4/sfery-a-obrazy.md` and `docs/postup-obraz.md`: image ≤16 words, five domains, subtext, physics, cutting and opposite tests, seeker, "forces and sphere first" (could not be met — sphere missing).
+  - Jera INTERIM Collection text: the whole meaning of the rune in this draft.
+- Tool run (read-only, no change in repo): `python -X utf8 docs/eval/2026-09-26-obrazy/kontrola_tvaru.py` on the image.
+- Not used: the "Not a source" proposals from the package, labs, memory, Czech origins.
+- MISSING APPROVED SOURCE: sphere of Jera · image library of Jera · target length of a single reading.

@@ -1,0 +1,76 @@
+<!-- balicek: kind=spread version=V4 runes=Tiwaz,Isa,Jera,Kenaz,Gebo fingerprint=89b4de59ab -->
+Purpose: measurement: same task as C, with package · Follows: V4 · Runes: Tiwaz (entry), Isa (entry), Jera (INTERIM: Collection text), Kenaz (INTERIM: Collection text), Gebo (INTERIM: Collection text) · Package: 89b4de59ab
+
+# Návrh: výklad Kompas — Tiwaz ve středu; Isa, Jera, Kenaz, Gebo kolem
+
+Pozor před čtením:
+1. Jera, Kenaz a Gebo nemají heslo (H179). Jejich význam je vzatý jen z dočasného textu Kolekce, ne ze schváleného hesla.
+2. MISSING APPROVED SOURCE: jména míst Kompasu (EN + IS) a co se které místo ptá. Balíček je nemá (karta výkladů jen říká, že jména mají být od začátku v EN i IS, H135). Proto nadpisy nesou jen jméno runy a pořadí run kolem středu je to ze zadání, ne ze schváleného rozvržení.
+3. Psáno podle směru H160: střed = síla Tiwaz, okolní runy nenesou vlastní téma ani obraz, jen s tou silou něco dělají; žádný obraz ve středu ani na místech.
+4. Jen EN. IS verze napsaná není.
+
+---
+
+## Text čtení (jak ho uvidí uživatel)
+
+**Tiwaz**
+
+Tiwaz is a chosen direction. Not the only road there is, but the one taken when it is no longer possible to stand on every side at once. It holds from within, the way a spine holds, not the way armor does. And it pays: choosing one way leaves another behind.
+
+Four runes stand around it. None of them brings a direction of its own. Each does something to this one.
+
+**Isa**
+
+Isa stops it. The direction stays exactly as it was chosen, and goes no further. More force finds nothing to hold; it changes nothing, or breaks what it meant to free. The urge to push grows anyway.
+
+Here Tiwaz can be mistaken for its own failure. The weighing that never ends, where nothing is given up because nothing is chosen, looks from outside just like a direction held still by Isa. The difference is whether the choice was made. When everything around has stopped, the direction itself is left in view, and it can be seen for what it is.
+
+**Jera**
+
+Jera gives the direction time. What was chosen does not answer at once; it has its turn, as the year has its turn, and it cannot be hurried. Jera promises no harvest. It lets both sides come to light in their season: what the direction tended, and what it left untended when it went one way. Neither comes as punishment.
+
+**Kenaz**
+
+Kenaz makes it clear. The reasons and the price fit together and can be seen side by side. Not every light is welcome. Kenaz turns the straight line of Tiwaz back on what it did: this was mine, said plainly, with no reasons attached and no bowing lower than the mistake requires. What the light has fallen on cannot be looked past again. It can be built on, mended or changed.
+
+**Gebo**
+
+Gebo weighs what Tiwaz gives up. Tiwaz lets things go for the sake of what matters more; Gebo asks whether that was a gift or a payment. A gift keeps no count. Giving up that keeps a ledger is Tiwaz gone too far.
+
+Gebo points the other way as well. What holds firm gets leaned on, and a weight carried only because it can be carried is not a gift either. And Gebo has two hands. What stands on its own axis can keep its front open, and what comes from the other side can be received there without being repaid at once.
+
+**Tiwaz**
+
+So the direction stands: stopped, given time, lit, weighed. What is left is Tiwaz itself. Either the calm of knowing why to go on, without knowing how it ends, or the plain sight that holding the line has outlasted the reason for it, and only stiffness remains.
+
+Is this direction still worth the price it brings — or has the line outlived its reason?
+
+---
+
+## Odkud jsem bral
+
+Všechno jen z balíčku `pC.txt` (89b4de59ab); labům, paměti ani jiným souborům jsem nesahal.
+
+| věta / myšlenka v textu | zdroj v balíčku |
+|---|---|
+| stavba: začíná a končí silou Tiwaz, okolní runy bez vlastního tématu, každá s ní něco dělá (zastaví, dá čas, osvětlí, zváží) | `vyklady.md` „centre of a spread“ (H160) |
+| žádný obraz ve středu ani na místech; Týr a vlk vynecháni | `vyklady.md` „no image in a spread“ (H160), „encyclopedia“ (H148) |
+| „chosen direction… not the only road… stand on every side at once“, „choosing one way leaves another behind“, „for the sake of what matters more“ | Tiwaz 8.1 |
+| „holds from within… spine… not armor“, „front can stay open“ | Tiwaz 8.2 |
+| „weighing that never ends… nothing given up because nothing chosen“ | Tiwaz 8.5 |
+| „holding the line… outlasted the reason… stiffness“, „ledger“ | Tiwaz 8.6 |
+| „worth the price it brings“ (závěrečná otázka) | Tiwaz 8.7, otázka runy |
+| „this was mine… no reasons attached… no bowing lower than the mistake requires“, „straight line points back at what it did“ | Tiwaz 8.8 |
+| „what holds firm gets leaned on… weight carried only because it can be carried“ | Tiwaz 8.9 |
+| „calm of knowing why to go on, not how it ends“ | Tiwaz 8.1 (poslední odstavec) |
+| Isa: zastaví, zůstane jak bylo, síla nenajde oporu / zlomí, nutkání roste, jedna věc zůstane na očích | Isa 2 (M1–M4), Isa 8.1, 8.4 |
+| druhá možnost v otázce (změnit, nebo nechat) | Isa M5 |
+| Jera: čas při práci, co se pomalu rodí vyjde najevo, odměna ne hned, i zanedbání se ukáže, ne jako trest; „cannot be hurried“ | Jera — dočasný text Kolekce; „cannot be hurried“ Isa 8.1 |
+| „in their season“, „as the year has its turn“ = slovo času, které nese samu Jeru | pravidlo T09, povolená výjimka „a word of time that carries the rune itself (Jera)“ |
+| Kenaz: vyjasní, věci do sebe zapadnou, ne každé světlo je vítané, nedá se přehlédnout, dá se stavět / spravit / změnit | Kenaz — dočasný text Kolekce |
+| Gebo: dar, ne obchod, nevede účet, vynucený dar není dar, dvě ruce, přijmout bez okamžitého splacení | Gebo — dočasný text Kolekce |
+| bez útěchy, bez slibu lepšího konce („Jera promises no harvest“, závěr se dvěma možnostmi) | `runar.md` heavy runes · T05 (Tiwaz i Isa jsou těžké runy) |
+| třetí osoba, žádná tvrzení o člověku (jen otázka), žádná rada, žádný čas ani technika | `runar.md` „How Rúnar speaks“ · T02, T03, T06, T09, T11 |
+| napětí, dynamika (na konci je směr zastavený, osvětlený, zvážený), cena, otázka se dvěma skutečnými možnostmi | `runar.md` „strong reading“ |
+
+Co jsem vědomě nepoužil: Týr a vlk (8.1 — pro výklady vyloučeno H148); šíp jako obraz (8.1, 8.5, 8.10 — ve výkladu je zakázán obraz, nechal jsem jen význam); oddíly „Not a source“ z hesel Tiwaz a Isa; v sekci 13 obou run nic nepoužito jako text.
