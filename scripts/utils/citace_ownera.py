@@ -162,9 +162,14 @@ def puvod(text, zpravy):
 def nezhorsi(stary, novy):
     """Týž text bodu (týž otisk) smí dostat jen LEPŠÍ nález: starší přepisy session časem zmizí a nový běh pak najde horší shodu jinde,
     ztratí příznak „cizí“, nebo nenajde nic. Do 2026-12-15 to --zapis přepisoval a ~40 bodů kostry spadlo (2026-12-14, Rúnar V4).
-    Změněný text bodu má jiný otisk a hledá se znovu."""
-    if stary and stary.get('otisk') == novy['otisk'] and novy['nejnizsi_shoda'] <= stary.get('nejnizsi_shoda', 0):
-        return stary
+    Změněný text bodu má jiný otisk a hledá se znovu.
+    2026-12-17 (CODE-tune): i LEPŠÍ nález nesmí zahodit dřív nalezená místa — H155 dostal shodu 0.37 místo 0.36 a přišel o tři přepisy
+    (dvakrát za den, pokaždé jiná session). Míst je sjednocení starých a nových."""
+    if stary and stary.get('otisk') == novy['otisk']:
+        if novy['nejnizsi_shoda'] <= stary.get('nejnizsi_shoda', 0):
+            return stary
+        if stary.get('kde'):
+            return dict(novy, kde=sorted(set(stary['kde']) | set(novy.get('kde') or [])))
     return novy
 
 
@@ -181,9 +186,12 @@ def test():
     st = {'otisk': 'a', 'nejnizsi_shoda': 1.0, 'priznaky': ['cizí']}; ho = {'otisk': 'a', 'nejnizsi_shoda': 0.75, 'priznaky': []}
     if nezhorsi(st, ho) is not st or nezhorsi(ho, st) is not st or nezhorsi(dict(st, otisk='b'), ho) is not ho or nezhorsi(None, ho) is not ho:
         sel.append('nalezený původ přepsán')
+    lepsi = nezhorsi({'otisk': 'a', 'kde': ['A', 'B'], 'nejnizsi_shoda': 0.36}, {'otisk': 'a', 'kde': ['B', 'C'], 'nejnizsi_shoda': 0.37})
+    if lepsi['kde'] != ['A', 'B', 'C'] or lepsi['nejnizsi_shoda'] != 0.37:
+        sel.append('lepší shoda zahodila dřív nalezená místa')
     if sel:
         print('FAIL  citace_ownera --test: ' + ' · '.join(sel)); sys.exit(1)
-    print('OK    citace_ownera --test: %d případů' % (len(P) + 2))
+    print('OK    citace_ownera --test: %d případů' % (len(P) + 3))
 
 
 def main():
