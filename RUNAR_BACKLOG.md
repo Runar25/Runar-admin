@@ -1213,9 +1213,12 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 ### Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-17, CODE-read V4; hotové: a90168bb)
 - [ ] **Přihlášení kódem: tester se nedostal dovnitř** (8a780beb, 2026-12-17 12:56). Ověřeno v DB: účet ze seznamu testerů si v 12:48:23 vyžádal kód, kód zůstal
   nepoužitý a žádné přihlášení nevzniklo. Poslední úspěšné přihlášení kódem kohokoli je z týdne 2026-11-09, takže nic novějšího nedokládá, že cesta
-  funguje. Doručení vidí jen Brevo (záznamy má owner). Vady v kódu: (1) věta po odeslání neříká podívat se do spamu (`auth_code_sent`); (2) špatný
-  i prošlý kód hlásí totéž (`auth_code_bad`); (3) adresa čekajícího kódu je jen v paměti stránky (`_authCodeEmail`, `v2/runar-auth.js`) — načte-li telefon
-  appku po návratu z pošty znovu, není kam kód opsat (nevyzkoušeno). CODE-tune.
+  funguje. Owner 2026-12-17: e-mail dostala, ale kód neměla kam vložit.
+  **Příčina zopakovaná na živé stránce** (odeslání jen napodobené): po žádosti o kód a novém načtení stránky se okno samo neotevře a po otevření
+  nabízí jen e-mail; adresa čekajícího kódu žije jen v paměti (`_authCodeEmail`, `v2/runar-auth.js`). Zavření a otevření okna bez načtení políčko nechá.
+  Druhá past (z kódu): nová žádost do minuty skončí hláškou `auth_code_wait` a políčko se taky neukáže. **Oprava:** adresu a čas žádosti uložit
+  v zařízení na dobu platnosti kódu, po načtení otevřít okno rovnou u políčka, totéž při `auth_code_wait`; po přihlášení nebo „Use a different email“
+  smazat. K tomu věta o spamu (`auth_code_sent`) a vlastní hláška pro prošlý kód (`auth_code_bad`). CODE-tune.
 - [ ] **Runa dne: konec dnešního textu × V4 ze sféry** (11237845, vzor *„On a day like this, the space between hearing something and deciding what it
   means is worth your attention.“*, Ansuz varianta 3). Rozpor: karta `runa-dne.md` zakazuje „today, notice…“, owner chválí větu s rámem dne. Návrh čeká na
   ownera: táž věta vzniká z napětí sféry, rám dne smí, pokyn ne; runy bez schválených sfér dostanou větu o runě samé. Rúnar V4.
