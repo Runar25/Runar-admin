@@ -27,7 +27,10 @@ function kontrola(data, soubory) {
     if (ids.has(r.id)) vady.push(DATA + '  ' + r.id + ': id dvakrát');
     ids.add(r.id);
     const re = [];
-    for (const p of r.patterns || []) { try { re.push(new RegExp(p, 'i')); } catch (e) { vady.push(DATA + '  ' + r.id + ': vzor se nedá přeložit: ' + p); } }
+    // 2026-12-17 (CODE-tune, heslo Kenazu): JS \b bez Unicode bere islandská písmena (ö, ð, þ) za nepísmeno — „tvö“ padalo na „tv“
+    // (T11). Hranice slova se proto skládá z Unicode tříd a výraz běží s příznakem u.
+    const HRANICE = '(?:(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_])|(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_]))';
+    for (const p of r.patterns || []) { try { re.push(new RegExp(p.split('\\b').join(HRANICE), 'iu')); } catch (e) { vady.push(DATA + '  ' + r.id + ': vzor se nedá přeložit: ' + p); } }
     for (const ex of r.rejected_examples || []) {
       if (!re.length) { jenCtenar.push(r.id); continue; }
       if (!re.some((x) => x.test(ex))) vady.push(DATA + '  ' + r.id + ': odmítnutá věta projde vzorem — „' + ex + '“');
@@ -75,6 +78,8 @@ if (process.argv.includes('--test')) {
     ['vzor v hlavičce před prvním ## se nepočítá', ok(zaklad(), [['docs/runy/a.md', '# A\nChangelog: years later removed.\n## 1\nIt stops.']])],  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
     ['vzor v oddílu „Already thought and tried“ se nepočítá, v oddílu za ním ano', ok(zaklad(), [['docs/runy/a.md', '# A\n## 1\nIt stops.\n## 13. Already thought and tried\n| 1 | years later | ❌ |']])
       && !ok(zaklad(), [['docs/runy/a.md', '# A\n## 13. Already thought and tried\n| 1 | years later | ❌ |\n## 14. Texts\nYears later it broke.']])],  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
+    ['islandské slovo s ö (tvö) neprojde jako anglické „tv“, holé „tv“ ano', (() => { const d = zaklad(); d.rules[0].patterns = ['\\b(tv)\\b']; d.rules[0].rejected_examples = ['The tv is on.'];
+      return ok(d, [['docs/runy/a.md', '# A\n## 1\nLýsir aðeins upp ykkur tvö.']]) && !ok(d, [['docs/runy/a.md', '# A\n## 1\nThe tv is on.']]); })()],  // doc-links:ok 2026-12-17 záměrně: vymyšlený soubor samotestu
     ['vzor v `kódu` se nepočítá', ok(zaklad(), [['docs/runy/a.md', '# A\n## 1\nSee `years later`.']])],  // doc-links:ok 2026-12-16 záměrně: vymyšlený soubor samotestu
     ['odmítnutá věta, kterou vzor nechytí, padne', !ok((() => { const d = zaklad(); d.rules[0].rejected_examples.push('For a decade it broke.'); return d; })(), [])],
     ['pravidlo bez výkladu padne', !ok((() => { const d = zaklad(); delete d.rules[0].understanding; return d; })(), [])],
