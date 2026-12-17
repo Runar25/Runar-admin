@@ -873,3 +873,12 @@
 - **Nosič:** scripts/verify_kostra_v4.js (H120 zapracovaný v kostře)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md` — v témže commitu.
 
+## 2026-12-09 (1) — Runa dne: bez obrazu, téma sféry jako nadpis kapitoly, styl neosobního aforismu; pravidla Gemini a GPT zapsaná k výběru
+
+- **Rozhodl:** owner 2026-12-09 (rozhodnutí) k přehledu, jak se runa dne vyvíjela: *„denní runa by neměla mít žádný obraz, ale popisovat to, co runa nebo pak sféra vyjadřují … ne obrazu ve sféře“*, *„nadpis spot on přesně na téma,
+  nad kterým jsem přemýšlel“*, *„denní runa má zaujmout a nepustit … myšlenka je … výtažek“*; (pokyn) k pravidlům Gemini *„přidat. já z toho budu vyzobávat … je potřeba, aby bylo zaznamenáno, co děláme, proč a odkud to bereme“*.
+- **Co:** kostra H121 a řádek runy dne; `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0 = definice a tabulka pravidel Gemini a GPT se zdrojem a stavem. Rozhovor s GPT z 2026-11-25, který v repu chyběl, uložen jako výtah s citacemi.
+  Otevřené: jedna nebo dvě věty (runa + sféra), znak runy (pochodeň) ve větě, délka (vzor 19 slov, kostra 10–16), počet vět na sféru.
+- **Nosič:** scripts/verify_kostra_v4.js (H121 v kostře, rozhovor s řádkem v rejstříku)
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `runa-dne.md` — v témže commitu.
+
