@@ -540,6 +540,9 @@ PRIPADY = [
  ('chyti', 'verify_definice.js', 'RUNAR_SPREADY.md', 'append', '', '\nRune Seeker má na výběr jen 3 z 8 oblastí.\n'),
  # 2026-12-13 (CODE-read): ✦ ve výkladech vydávaná za odebranou podle starého záznamu (owner: „myslanka je ve vsech ctenich uz dlouho“)
  ('chyti', 'verify_definice.js', 'RUNAR_DESIGN.md', 'append', '', '\nMyšlenka ✦ je od 3. 12. ze všech výkladů pryč.\n'),
+ # 2026-12-17 (CODE-read, H187): kontrola čte i karty V4 a zná definici „Who gets what“ — v rozcestníku V4 zůstalo po opravě H183 „✦ (Rune Seeker)“
+ ('chyti', 'verify_definice.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md', 'append', '', '\nThe thought ✦ is only for Rune Seeker.\n'),
+ ('nesmi', 'verify_definice.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md', 'append', '', '\nThe thought ✦ is not only for Rune Seeker.\n'),
  # tatáž kontrola ve zprávě ownerovi (Stop-hook, pravidlo 11) — vypnutá musí padnout
  # 2026-12-17 (CODE-tune, 8a780beb): přihlášení jinou cestou musí čekající kód smazat — bez toho kontrola padne
  ('chyti', 'verify_prihlaseni_kodem.js', 'v2/runar-auth.js', 'replace', "if (user) { _authCodeEmail = ''; _kodSmaz(); return; }", 'if (user) { return; }'),
