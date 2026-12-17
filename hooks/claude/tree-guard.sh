@@ -91,15 +91,18 @@ if [ "$MODE" = "start" ]; then
 fi
 
 if [ "$MODE" = "stop" ]; then
+  # ── ZPRAVA OWNEROVI (2026-10-07, KUKY: "nikdy nic nechci, aby zaviselo na tve pameti!!"): cislovani bodu a "nez navrhnes,
+  # dohledej, co uz je hotove" (uz_vime.js). Obe pravidla padala "porad dokola" — ted je hlida stroj. Skript: runar-zprava-check.py.
+  # 2026-12-17 (kniha selhání 2026-12-17-223538): kontrola běží PRVNÍ. Celý tree-guard má v ~/.claude/settings.json timeout 10 s;
+  # do té doby před ní běžela záloha (až 8 s) a kontrola četla celý přepis (838 MB = 10,4 s) → Claude Code hook zabil (10,3 s,
+  # hasOutput false) a zpráva ownerovi prošla bez kontroly. Kontrola teď čte jen konec přepisu (0,3 s).
+  ZPRAVA="$(printf '%s' "$IN" | timeout 7 python -X utf8 "$TG_DIR/runar-zprava-check.py" 2>/dev/null)"
+  if [ -n "$ZPRAVA" ]; then printf '%s' "$ZPRAVA"; exit 0; fi
   # ── ZALOHA CTENI (2026-10-07, KUKY: "vsechna cteni, ktera udelame, musime zalohovat, protoze se nam budou hodit"):
   # vystupy pokusu ze scratchpadu VSECH session (+ eval_out/) -> ~/runar-eval/zaloha. Do te doby lezely jen v %TEMP%
   # a pravidlo z 2026-08-16 viselo na pameti session. Tise, jen nove soubory (~0,3 s), NIKDY neblokuje — chyba zalohy
-  # nesmi zastavit session. Skript a duvod: scripts/utils/zaloha_cteni.js.
-  timeout 8 node "$REPO/scripts/utils/zaloha_cteni.js" --tichy >/dev/null 2>&1 || true
-  # ── ZPRAVA OWNEROVI (2026-10-07, KUKY: "nikdy nic nechci, aby zaviselo na tve pameti!!"): cislovani bodu a "nez navrhnes,
-  # dohledej, co uz je hotove" (uz_vime.js). Obe pravidla padala "porad dokola" — ted je hlida stroj. Skript: runar-zprava-check.py.
-  ZPRAVA="$(printf '%s' "$IN" | timeout 8 python -X utf8 "$TG_DIR/runar-zprava-check.py" 2>/dev/null)"
-  if [ -n "$ZPRAVA" ]; then printf '%s' "$ZPRAVA"; exit 0; fi
+  # nesmi zastavit session. Skript a duvod: scripts/utils/zaloha_cteni.js. Po kontrole zpráv a nejvýš 2 s (zbytek limitu 10 s).
+  timeout 2 node "$REPO/scripts/utils/zaloha_cteni.js" --tichy >/dev/null 2>&1 || true
   [ -f "$MARK" ] || exit 0
 
   # ── MEMORY: vznikl v teto session soubor v memory/, ktery neni v gitu?

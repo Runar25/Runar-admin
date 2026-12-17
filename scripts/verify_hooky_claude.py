@@ -171,6 +171,26 @@ def over(d):
         t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in zaz)); t.close(); soubory.append(t.name)
         r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
         ok('kontrola zpráv: zpráva jiné session není ownerova (výjimka CIZÍ PRÁCE se jí nezapne)', 'CIZÍ PRÁCE' in r.stdout, r.stdout[:150])
+        # skutečný tvar ze přepisu: tah začatý zprávou jiné session (bez isMeta a origin) — 2026-12-17
+        zaz[1] = {'type': 'user', 'message': {'role': 'user', 'content': 'Another Claude session sent a message:\n<cross-session-message '
+                                                                         'from="local_x" from-name="Runar-V4">session V4 se ptá</cross-session-message>'}}
+        t = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False, encoding='utf-8')
+        t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in zaz)); t.close(); soubory.append(t.name)
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
+        ok('kontrola zpráv: „Another Claude session sent a message“ není ownerova', 'CIZÍ PRÁCE' in r.stdout, r.stdout[:150])
+        # dlouhý přepis: kontrola nesmí číst celý soubor (838 MB = 10,4 s > timeout 8 s v tree-guard → tiše nic) ani padnout na rozbitém
+        # řádku. Na začátku 60 MB výplně a useknutý řádek; zpráva na konci se musí zastavit do 2 s (celé čtení trvalo ~0,8 s, tail ~0,05 s).
+        import time
+        t = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False, encoding='utf-8')
+        t.write('{"type": "user", "message": {"content": "useknut\n')
+        vypln = json.dumps({'type': 'progress', 'data': 'x' * 1000}) + '\n'
+        t.write(vypln * 60000)
+        t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in [zaz[0], zaz[2]])); t.close(); soubory.append(t.name)
+        t0 = time.time()
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
+        trvalo = time.time() - t0
+        ok('kontrola zpráv čte jen konec dlouhého přepisu (60 MB, rozbitý řádek) a zastaví do 2 s (%.2f s)' % trvalo,
+           'CIZÍ PRÁCE' in r.stdout and trvalo < 2, r.stdout[:150])
 
         # pravidlo 11 (CODE-read 2026-12-13): věta proti platné definici (pojmy.json) — obě doslova odešly ownerovi a byly špatně
         r = zprava('1. Co má Rune Seeker dostat po výkladu, když je myšlenka ✦ od 3. 12. ze všech výkladů pryč?')

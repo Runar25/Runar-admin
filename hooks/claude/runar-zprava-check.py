@@ -44,20 +44,62 @@ def text_bloku(c):
 def je_ownerova(rec):
     if rec.get('type') != 'user' or rec.get('isMeta') or rec.get('isCompactSummary'):
         return False
+    if (rec.get('origin') or {}).get('kind') == 'peer':   # zpráva jiné session (2026-12-17)
+        return False
     c = (rec.get('message') or {}).get('content')
     if isinstance(c, list) and any(isinstance(x, dict) and x.get('type') == 'tool_result' for x in c):
         return False
     t = text_bloku(c).strip()
     if not t:
         return False
-    # <cross-session-message> = zpráva od JINÉ session, ne od ownera (2026-12-17, kniha selhání 2026-12-17-223538): do té doby se brala
-    # za ownerovu; zpráva V4 jmenovala „session V4“, výjimka CIZÍ PRÁCE („owner se na ni ptal“) tím kontrolu vypnula a ownerovi odešlo
-    # „Session V4 se tě ptá, odpověz jí“. Owner: „už jsi přestaň přeposílat zprávy, že nějaká session něco udělala … tohle jsem už říkal“.
-    return not re.match(r'^(<task-notification>|\[SYSTEM|<system-reminder>|This session is being continued|<command-|Caveat:|<cross-session-message)', t)
+    # Zpráva JINÉ session není ownerova (2026-12-17, kniha selhání 2026-12-17-223538). Většina nese isMeta + origin.kind „peer“, ale ta,
+    # kterou session dostane jako začátek tahu, má jen text „Another Claude session sent a message:\n<cross-session-message …>“ (změřeno
+    # v přepisu: 74× peer, 1× bez označení). Ta se brala za ownerovu, jmenovala „Runar-V4“ a výjimka CIZÍ PRÁCE („owner se na ni ptal“)
+    # kontrolu vypnula. Owner: „už přestaň přeposílat zprávy, že nějaká session něco udělala … tohle jsem už říkal“.
+    return not re.match(r'^(<task-notification>|\[SYSTEM|<system-reminder>|This session is being continued|<command-|Caveat:'
+                        r'|<cross-session-message|Another Claude session sent a message)', t)
 
 # 2026-12-06 (owner 11:11 „proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!!!!!!!“): hook běží až PO odeslání;
 # do té doby chtěl „zprávu přepiš“ a session poslala celou zprávu podruhé. Teď chce jen doplněk, který vadu opraví.
 DOPLNEK = 'Owner tvou zprávu UŽ VIDÍ — NEPOSÍLEJ ji znovu celou (owner 2026-12-06: „proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!“). Napiš jen krátký doplněk, který vadu opraví (chybějící otázku s číslem, opravenou větu, celou cestu) — nic dalšího neopakuj. Vada: '
+
+
+# Čte jen KONEC přepisu: po blocích od konce, dokud nenajde poslední ownerovu zprávu (2026-12-17, kniha selhání 2026-12-17-223538).
+# Do té doby se parsoval celý soubor; přepis dlouhé session měl 838 MB a čtení trvalo 10,4 s, tree-guard.sh dává kontrole `timeout 8`
+# → proces zabit, prázdný výstup = „v pořádku“ a VŠECHNY kontroly zpráv v dlouhých session tiše neběžely (§19.2). Řádek, který nejde
+# přečíst (useknutý zápis), se přeskočí — dřív jeden shodil celou kontrolu.
+BLOK = 4 * 1024 * 1024
+
+
+def konec_prepisu(tp):
+    try:
+        f = open(tp, 'rb')
+    except Exception:
+        return None
+    with f:
+        f.seek(0, 2)
+        pos = f.tell()
+        buf = b''
+        zaznamy = []
+        while pos > 0:
+            krok = min(BLOK, pos)
+            pos -= krok
+            f.seek(pos)
+            buf = f.read(krok) + buf
+            casti = buf.split(b'\n')
+            buf = casti[0] if pos > 0 else b''   # první kus může být useknutý řádek → přečte se s dalším blokem
+            nove = []
+            for l in (casti[1:] if pos > 0 else casti):
+                if not l.strip():
+                    continue
+                try:
+                    nove.append(json.loads(l.decode('utf-8', 'replace')))
+                except Exception:
+                    continue
+            zaznamy = nove + zaznamy
+            if any(je_ownerova(r) for r in nove):
+                break
+        return zaznamy
 
 
 def main():
@@ -68,10 +110,8 @@ def main():
     if d.get('stop_hook_active'):
         return
     tp = d.get('transcript_path') or ''
-    try:
-        with open(tp, encoding='utf-8', errors='replace') as f:
-            zaznamy = [json.loads(l) for l in f if l.strip()]
-    except Exception:
+    zaznamy = konec_prepisu(tp)
+    if zaznamy is None:
         return
     # od poslední ownerovy zprávy
     start = 0
@@ -208,7 +248,7 @@ def main():
     # 10) CIZÍ PRÁCE (2026-12-06, owner: „proč mi píšeš, co někdo někde udělal, já na to dostanu novou zprávu, která vytlačuje to, co je
     #     důležité … chaos!!!! u každé session ne jen tady“; kniha selhání 2026-12-06-110630): ownerovi jen vlastní výsledek. Zpráva, která
     #     jmenuje jinou session nebo její práci, neodejde — leda se na ni owner ve své poslední zprávě sám ptal (jmenoval ji).
-    SESSIONY = r'\b(CODE-read|CODE-tune|CODE-tree|CODE-web|Runar-read|Runar-tune|Runar-V4|Rúnar V4|session V4|labu? V4|lab V4|Cowork|jiná session|jiné session|jinou session)\b'
+    SESSIONY = r'\b(CODE-read|CODE-tune|CODE-tree|CODE-web|Runar-read|Runar-tune|Runar-V4|Rúnar V4|session V4|labu? V4|lab V4|Cowork|jiná session|jiné session|jinou session|druhá session|druhé session|druhou session|předávk\w*|předal[ai]? jsem)\b'
     owner_text = text_bloku((zaznamy[start].get('message') or {}).get('content')) if zaznamy else ''
     cizi_zminka = re.search(SESSIONY, bez_bloku, re.I)
     if cizi_zminka and not re.search(SESSIONY, owner_text or '', re.I):
