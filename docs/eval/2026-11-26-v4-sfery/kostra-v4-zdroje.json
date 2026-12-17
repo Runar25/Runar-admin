@@ -2207,6 +2207,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H186": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; navazuje na mou otázku 8 a na T05 (5dbe9fc); „prehanel“ = ownerovy opravy, kde jsem pravidlo rozšířil (soupis v labu 2026-12-17-hranice-pravidel oddíl 3)",
+   "otazka": "otázka 8 (is not failure / not mourning the trail = útěcha?) — owner neodpověděl ano/ne, ptá se, co útěcha je",
+   "vyklad": "Comfort must be defined, tested on the Isa sentence: is it only comfort or does it carry other states, and do all people read it the same way? Every contested line, where we argue whether a sentence is still fine, needs such a definition; rules have been overstretched several times, so the analysis must go deep, for the other rules too.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "743efed939cf",
+    "kde": [
+     "2026-12-17 22:54 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

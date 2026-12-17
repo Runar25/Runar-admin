@@ -129,6 +129,7 @@ here does not pass a commit. State: ✅ in use · 📦 **older, unchecked source
 
 | part | where | what is in it | state |
 |---|---|---|---|
+| where a rule ends (comfort and other contested lines) | [lab](../2026-12-17-hranice-pravidel/README.md) | what comfort is, judged by what a sentence does to the weight of the rune, not by its form; the Isa sentence "is not failure" analysed; where rules were overstretched; a template for every contested rule in kostra/pravidla-textu.json (H186) | ❓ waits for the owner |
 | everything Gemini said about V4 | [summary](../2026-12-17-gemini-v4-souhrn/README.md) · podklad in the same folder | every Gemini conversation on V4 merged: what the circle gains, strong and weak points, one store of his texts without duplicates, 6 questions for the owner | ✅ 2026-12-17 |
 | sources by kind of work | [lab](../2026-12-16-zdroje-podle-prace/README.md) | where writers really draw from (measured on three fresh agents) and the source package built from it (H172) | ✅ |
 | rebuild into the whole-Rúnar skeleton | [plan](../2026-12-15-kostra-runara/README.md) | why (measurement), target structure, steps K0–K11 of the night run 2026-12-15 | ✅ |

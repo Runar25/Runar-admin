@@ -505,6 +505,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 
 185. **Rozlišení „popření jako útěcha“ má mít své místo, aby ho čtenáři i kritika znali hned; runu dne popsat tak, aby ji pisatelé chápali a věděli; zápisy v souladu se systémem proti chaosu**
      (2026-12-17, k mým bodům 7 a 12): *„7. tohle miprijde jako dulezite rozdeleni. tyhle informace by meli mit sve misto tak aby ctenari, nebo tvoje kritika byl spravna a vime to hned. je to jasne bez dalsiho zkoumani je to tak?“* · *„12. jak lepe popsat jak by mela dennir una vypadat. tak aby jste to chapali a hlevne to vedeli!!“* · *„doufam ze vsechno co ted zapisujes je v souladu s tim co delal tune proti chaosu. pokud neco neni v systemu jednoduse rozpoznatelneho tak najit reseni, a udelat to jeste lepe.“*
+186. **Definovat útěchu a všechna sporná místa podle toho, co věta dělá; pravidla přeháníme**
+     (2026-12-17, k mé otázce 8): *„musime si definovat utechu. co pro tebe znamena utecha. rekneme se ti presne na tomhle prikladu stilness in not failure. je to jen utecha nebo to nabiva i jine stavy? chapou to vsichni lide stejne? jako utechu. myslim, ze musime udelat definice pro vsechny konfliktni situace, kdy se preme co to zname a jestli je to jeste v pohode nebo ne. uz nekolik jsem ti opravoval, jelikoz jsi to prehanel. a proto poradna hluboka anazlyza je za potrebi. i pro ostatni veci.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
