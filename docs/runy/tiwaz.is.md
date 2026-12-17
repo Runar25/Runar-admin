@@ -89,5 +89,5 @@ and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are
 ## 12. Backstage
 — waits for the approved English.
 
-## 13. Already thought and tried — look here before proposing anything for Tiwaz
-— kept only in the English file.
+## 13. Already thought and tried
+— kept in `docs/runy/tiwaz.zkouseno.md`, only in English.

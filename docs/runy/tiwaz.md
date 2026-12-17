@@ -2,7 +2,7 @@
 
 **This file alone owns:** everything valid we know about Tiwaz and may draw from. What holds for the life rune in general: card
 `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`. How an entry and its texts are made: `docs/postup-zivotni-runa.md`. Rejected
-texts and analyses are not here; they are in the working list `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
+texts and analyses are not here; they are in the record of tries `docs/runy/tiwaz.zkouseno.md`.
 *Changelog: 2026-12-14 created (Rúnar V4), cleaned the same day. 2026-12-15 six-part reading corrected. 2026-12-16 rewritten in English in the form of
 the Isa entry (the owner, H169: everything a text is drawn from goes to EN and IS now); nothing left out, sections 2–6 and 10–11 rearranged from the
 eight questions and the store.*
@@ -241,23 +241,9 @@ texts are not written from them.
 
 **What follows:** *"it does not say: win"* (description A) is 🔧 our reading against the emphasis of the sources, which do give Týr victory; it is not a correction of an error.
 
-**Contradictions in our documents this entry uncovered (not solved):**
-1. `RUNAR_MYTOLOGIE.md` places Tiwaz in the white nights (May–June); the life rune calendar has it at 27 February – 13 March.
-2. `RUNES` in the code gives Tiwaz the keyword *the warrior spirit*, the Icelandic name *Hermannsandinn* and `aett: 'tyr'`; the description says the opposite
-   of *win*, and the name of the eight is modern.
+Contradictions this entry uncovered: `docs/runy/tiwaz.zkouseno.md`, section "Contradictions and unclear".
 
-## 13. Already thought and tried — look here before proposing anything for Tiwaz
-One place for every thought, image and text about Tiwaz that came up anywhere, with what became of it; rules as in the Isa entry, section 13. Gathered on 2026-12-16 from
-the V4 library, the image bank, the life rune lab and the tension lab; other labs have not been gone through.
-| # | label | first tried | what became of it | where the detail is |
-|---|---|---|---|---|
-| 1 | life rune · Tiwaz · portrait · v1 (new) · V4 | 2026-12-14 | ✅ H142, H157: the owner likes it very much; the base of the life rune | 8.1; working list 8 |
-| 2 | life rune · Tiwaz · cost · v1 (new) · V4 — Týr, the wolf, the hand | 2026-12-14 | ✅ H142, H157: it really worked; the base of the life rune | working list 9.3 |
-| 3 | life rune · Tiwaz · whole reading · v1 (new) · V4 — six parts, from the arrow through the price to the calm | 2026-12-14 | parts 3–6 ❌ H143, then the whole 👍 H164: it fits together, the best so far | working list 8, 9.3, 10.4; analysis 19 |
-| 4 | life rune · Tiwaz · whole reading · v2 (tunes v1) · V4 — weak points mended, part 3 is two people arguing across a table | 2026-12-15 | 🔶 open (the mending itself agreed, H166) | section 7 |
-| 5 | life rune · Tiwaz · side from sources · V4 — old poems and inscriptions: the sign that never fails, what the wolf left, the name in speech, the assembly; further sides where the hand and the wolf come back | 2026-12-14 | ❌ H147: that is just Wikipedia, sources never sound in the text; ❌ H149: breadth comes from the meaning of the rune | working list 13, 14 |
-| 6 | life rune · Tiwaz · side from the meaning · v1 (new) · V4 — spine not armor · what it lets go · the quiet line · the arrow that does not fly · too far · between the sun and the birch · its own share · what others lean on · the straight line | 2026-12-14 | ✅ H152, H154, as definitions | section 8 |
-| 7 | thought — *Tiwaz is the choosing to finish one thing well and leave the rest unmade.* | 2026-08-25 | 👍👍 owner: sounds excellent, exactly what he would like to see; a person takes something from it at once. Not used in any life rune text yet | `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` |
-| 8 | single · Tiwaz · image · v2 — signing a complaint the others only agreed with in the corridor · telling the referee the ball was out · two invitations for the same evening, one answered | 2026-11 | 🔶 open; praised by GPT, the owner has not judged them | section 6 |
-| 9 | single · Tiwaz · image · v2, in production — the wrong change returned · the pole star · standing by one's word at the cost of sleep · the drawn bow that waits · one sheep still missing in the storm · the left track at the fork · standing up for the one who is not in the room | in the v2 bank | in use; no verdict found for single images | `v2/runar-character.js` (`RUNE_IMAGES`) |
-| 10 | thought — Tiwaz is the stroke of Isa with a tip that gives it a direction | 2026-12-16 | ❌ H180 in principle: a rune is not described through other runes | `docs/runy/isa.md` section 13 |
+## 13. Already thought and tried
+Kept in `docs/runy/tiwaz.zkouseno.md`: every thought, image and text about Tiwaz with what became of it (H178). The entry holds only what is valid.
+A writer does not get the record; the finished draft is checked against it (`node scripts/utils/zdroje.js --check <draft>`), and the session
+reads the tries of the same part before the owner sees anything (H182). Something new is written there, not here.

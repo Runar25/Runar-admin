@@ -44,5 +44,5 @@ and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are
 ## 12. Backstage
 — waits for the approved English.
 
-## 13. Already thought and tried — look here before proposing anything for Isa
-— kept only in the English file.
+## 13. Already thought and tried
+— kept in `docs/runy/isa.zkouseno.md`, only in English.

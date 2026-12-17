@@ -2,7 +2,7 @@
 
 **This file alone owns:** everything valid we know about Isa and may draw from. What holds for the life rune in general: card
 `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`. How an entry and its texts are made: `docs/postup-zivotni-runa.md`. Rejected
-texts are not here; they are in the working list `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`, section 18.
+texts are not here; they are in the record of tries `docs/runy/isa.zkouseno.md`.
 *Changelog: 2026-12-14 created (Rúnar V4). 2026-12-15 rewritten in English, because the owner wants entries strictly in EN and IS; new
 form: meaning without images first, images apart; life situations, word boundaries, tempo and guardrails added. The Icelandic version
 comes once the English content is approved, and is written anew, not translated. Later that day the story and the power cut were taken out (rules 4J12–4J14).*
@@ -67,7 +67,7 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | image | carries | note |
 |---|---|---|
 | one upright line (the shape of the rune) | M1, M4 | nothing branches off it |
-| ice on moving water | M1, M2 | see section 13, row 1; the textbook image. One sentence at most; a text built on it says what every Isa says |
+| ice on moving water | M1, M2 | see `docs/runy/isa.zkouseno.md`, row 15; the textbook image. One sentence at most; a text built on it says what every Isa says |
 | a sentence broken off | M1 | strongest for things between people |
 | a stopped fall as a wall of ice · bubbles in a row under ice | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
 
@@ -77,7 +77,7 @@ word was moved (*keeps whole what has stopped*), as it advised. Third person thr
 he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 
 ### 7.1 Portrait
-**Label: life rune · Isa · portrait · v3 (tunes v1) · V4 · proposal · package 20457e7c8f**
+**Label: life rune · Isa · portrait · v3 (tunes v1) · V4 · proposal · package 09a5145b3c**
 From sections 1 and 2 (M1–M4) and the portrait v1 (H162).
 **Changed against version 1:** the weeks of birth added to the first paragraph · *whoever reaches out to help* instead of *strength* and the sentence about ice · the end.
 > Isa is a single line. Nothing branches from it, and nothing leads away. It belongs to the weeks when the light in the north hardly comes and the
@@ -92,7 +92,7 @@ From sections 1 and 2 (M1–M4) and the portrait v1 (H162).
 > And when nothing moves, nothing can hide behind the movement. Isa keeps whole what has stopped, and keeps it from going on. Never the one
 > without the other.
 
-Other parts are open. Every other life rune text for Isa so far was turned down: section 13.
+Other parts are open. Every other life rune text for Isa so far was turned down: `docs/runy/isa.zkouseno.md`.
 
 ## 8. Approved definitions ✅ (the owner, 2026-12-14: good as definitions, not as a reading)
 Source sentences for every layer. They are not read out as the life rune.
@@ -134,24 +134,7 @@ in Icelandic with notes: `docs/eval/2026-12-14-encyklopedie-run/runove-basne-is.
 reader).
 Other sources for Isa have not been checked.
 
-## 13. Already thought and tried — look here before proposing anything for Isa
-One place for every thought, image and text about Isa that came up anywhere, with what became of it. A thought that is in this table is not new; a new one is
-written here, not into a lab or a card. Before 2026-12-16 these lay in labs, the image bank and conversations.
-| # | label | first tried | what became of it | where the detail is |
-|---|---|---|---|---|
-| 1 | life rune · Isa · portrait · v1 (new) · V4 — *Isa is a single line…* | 2026-12-15 | ✅ H162: the owner takes it as a start, still being tuned | section 7.1 without its changes; working list 18 |
-| 2 | life rune · Isa · portrait · v2 (tunes v1) · V4 — adds *Not every stillness is Isa* | 2026-12-15 | ❌ H173, together with the six parts about the boat | working list 21 |
-| 3 | life rune · Isa · portrait · v3 (tunes v1) · V4 — weeks of birth, the helper, the end | 2026-12-16 | 🔶 open | 7.1 |
-| 4 | life rune · Isa · second part · v1 (new) · V4 — two sisters, nine years | 2026-12-15 | ❌ H161: time and an invented family history | working list 18.7 |
-| 5 | life rune · Isa · second part · v2 (replaces v1) · V4 — the wolf and the ribbon | 2026-12-15 | ❌ H163 | working list 18.7 |
-| 6 | life rune · Isa · second part · v3 (replaces v1) · V4 — the first rivers turning to ice | 2026-12-15 | ❌ H163 | working list 18.7 |
-| 7 | life rune · Isa · moment · v1 (new) · V4 — the second, harder press during a power failure | 2026-12-15 | ❌ by the lab: technology (T11); the thought stays as the first reaction, section 4 | working list 18.7 |
-| 8 | life rune · Isa · whole reading · v1 (new) · V4 — six parts around a boat frozen in and an axe | 2026-12-15 | ❌ H173: a story about a boat, what has it to do with a life rune. The boat in the ice was already in the image bank | working list 21 |
-| 9 | life rune · Isa · whole reading · v2 (replaces v1) · V4 — four small scenes: winter light, the chair, the hands, the path in the snow | 2026-12-16 | ❌ H177: the images do not hold together, a room and then hands | working list 22 |
-| 10 | life rune · Isa · whole reading · v3 (replaces v2) · V4 — the stroke with nothing added, *Many runes are one upright stroke…* | 2026-12-16 | ❌ H180: why does the life rune Isa talk about runes | working list 23 |
-| 11 | life rune · Isa · side from the meaning · v1 (new) · V4 — ice that can carry weight, *there is now a way across* | 2026-12-14 | ❌ H156: the typical Isa everybody writes | working list 18.4 |
-| 12 | single · Isa · image · V4 — a child watching a fish under the ice · the spade on frozen ground · the unanswered letter in a snowed-in house | 2026-12-03 | ❌ H56: bad images | `docs/eval/2026-11-26-v4-sfery/knihovna/stare/` |
-| 13 | single · Isa · image · v2 — a waterfall become a wall of ice · bubbles stopped under clear ice · a drop frozen at the tip of an icicle | 2026-11 | 👍 owner: good | `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` |
-| 14 | single · Isa · image · v2 — a clock on the wall that stopped and no one wound it | in the v2 bank | 👍 H40: quite liked, kept for now | same file |
-| 15 | thought — under the ice the water may still be there, its movement cannot be seen; variant: from outside nobody can tell whether a river runs or there is nothing (Gemini 2026-12-14) | in the description of the rune | 🔶 **known from the start, never new.** As an image it pulls towards Laguz (blind judges) and Jera (section 3); here it means only: what was there is still there. On the stream under the ice (H40): not sure, it would have to prove itself in a good reading | section 3 · `docs/eval/2026-11-26-v4-sfery/knihovna/obrazy.json` (isa-v2-04) |
-| 16 | thought — Isa keeps a thing whole and keeps it from going on, never the one without the other | 2026-12-16 | 🔶 open; Gemini praised it, the owner has not judged it | 7.1, end |
+## 13. Already thought and tried
+Kept in `docs/runy/isa.zkouseno.md`: every thought, image and text about Isa with what became of it (H178). The entry holds only what is valid.
+A writer does not get the record; the finished draft is checked against it (`node scripts/utils/zdroje.js --check <draft>`), and the session
+reads the tries of the same part before the owner sees anything (H182). Something new is written there, not here.
