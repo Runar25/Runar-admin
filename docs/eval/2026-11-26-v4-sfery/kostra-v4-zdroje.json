@@ -2123,6 +2123,23 @@
      "otázka"
     ]
    }
+  },
+  "H181": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena; odpovídá na mou otázku 2 (vyřadit z appky dvě věty u konvice); jeho hlášení 188461b1 z 2026-12-09 dohledáno v bug_reports (účet ownera)",
+   "otazka": "„nevim proc by se mi mela nelibit!“ je údiv, ne otázka na rozhodnutí; odpověď: jeho hlášení mířilo na první půlku věty",
+   "vyklad": "Confirms that the kettle continuation \"the whistle gets into every movement\" is nonsense. What the kettle image is about, from his own day: the timer says the food is done, but a thought must be written down first or it may be lost, while the others in the house already urge; two fair calls mix inside a person, and it is mildly unpleasant. He does not remember objecting to \"Attention reaches one thing at a time\"; his report 188461b1 (2026-12-09) objected to the first half as the model said it (\"you can attend to one thing at a time\": too specific, some people do several things at once) and found the second half (\"what remains outside keeps calling\") better.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "5860c1673e14",
+    "kde": [
+     "2026-12-17 18:05 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }

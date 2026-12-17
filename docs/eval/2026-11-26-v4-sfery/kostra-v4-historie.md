@@ -487,6 +487,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      mluvi o runach?????????“* · *„nevim proc si to takhle nazval protoze tim padem nevim k cemu to patri.“* · *„delame stitky s code tune. takze mu predas na co jsi prisel
      on najde reseni a informuje te o tom jak to delas spravne!“*
 
+181. **Hvízdání v rukou je nesmysl; konvice = dvě oprávněná volání, která se v člověku mísí (dopsat myšlenku, než se ztratí × trouba hotová a ostatní urgují); na větu o pozornosti si nevzpomíná**
+     (2026-12-17, k mé otázce, zda vyřadit z appky dvě zamítnuté věty): *„samozrejme ze hvizdani v rukou je nesmysl.“* ·
+     *„ted se mi to zrovna stalo, timer na troube rikal hotovo, ale ja potreboval dopsat myslenku, jinak by se mozna ztratila. takze jsem napred dopsal, ale ostatni v dome uz urgovali a dostava to cloveka do mirne neprijemne situace. v cloveku se misi.“* ·
+     *„o te atention nic nevimm. nevim proc by se mi mela nelibit!“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

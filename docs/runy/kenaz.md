@@ -104,6 +104,8 @@ The two descriptions overlap there. Here it is taken as Kenaz's own (M4: one thi
 7. One thing is still being finished, and another is asking for attention; there is not enough for both. (3.3 · 👤 open cycle)
 8. Everyone likes the place where people gather. Each waits for another to get up and keep it going, and whoever gets up loses their seat. (3.3 · 👤)
 9. Someone keeps what they can do to themselves, for fear of having less of it. (3.3 · 🔧)
+10. The food in the oven is done, but a thought has to be written down first or it may be lost, and the others in the house are already calling.
+    Both calls are fair, and they mix. (3.3 · 👤 H181, the owner's own day)
 Source: `docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md` section 2, rewritten without "he".
 
 ## 7. Images — the one store (used only when a text is written; never a definition)
@@ -256,7 +258,7 @@ verified.
 3. **Sphere names and count:** H120 = three spheres; v2 shows S1–S7 (`SFERY_JMENA`), with S2 named "making something" while `RUNE_IMAGES` and `sfery-data.json` say "creative power" and `KS/README` `Tvoření`; `KN/sfery-vrstvy.json` still has seven spheres.
 4. **Kettle:** `KN/sfery-vrstvy.json` and v2 put it in its own sphere S4; SK/README §6 and H120 put it under Keeping the Flame; Gemini and the lab (retezec §14) say the kettle and the beach fire are two principles.
 5. **Sand (old S4) and boot (old S5)** are the same action in two spheres (SK/README §5.2); under H120 both are in S1.
-6. **Kettle line-2 source** "Attention reaches one thing at a time" stays in v2 although the owner objected (#108).
+6. **Kettle line-2 source** "Attention reaches one thing at a time…" stays in v2. The owner objected to its first half as the model said it and liked the second half (#108); on 2026-12-17 he did not remember it (H181). Tension 3.3c ("attention is enough for one thing") carries the same claim.
 7. **✦ "What waits until later…":** owner "yes" (V29) vs blind reader (advice, calque); two wordings exist (#117).
 8. **Rune of the day G** exists in two wordings (gathers at / leave unfed vs gathers around / forget to feed), only the first one judged (#127).
 9. **Spoon (#65):** owner *this is good* 2026-12-04 vs *not good enough* 2026-12-07 (and *no reason to remove it*).
@@ -308,6 +310,8 @@ Short paths: **KS** = `docs/eval/2026-12-01-kenaz-sfery/` · **V4** = `docs/eval
 | 18 | rune entry · Kenaz · Gemini's zone-B entry, sphere Keeping the Flame: 16 texts (sphere line, 3 rune-of-the-day, reading, ✦, Mirror, six Lantern 1, Lantern 2, two life-rune weeks) | 2026-12-14 | 🔶 no owner verdict; lab: 5 motifs repeat (care nobody sees 5×, postponed only out of sight 4×, edge of the light 4×) | `KO/zdroj-gemini-encyklopedie-2026-12-14.md:68–78` · encyclopedia README §4 |
 | 19 | rune entry · Kenaz · paths for line 3 (make or mend now · keep a small flame fed · work by the light already there) · v1, v2 | 2026-11-24 | 🔶 CODE-read agent; owner never saw them | `docs/eval/2026-11-23-kostra-cteni/cesty-25-run-v2.json` |
 | 20 | rune entry · Kenaz · Ask "forms" (four lines EN + IS: seeing the unclear take shape · finding words for a long question · seeing what one would rather not · tending a new idea) · v1 | 2026-09-24 | 🔶 owner commissioned them (*5. yes*); measured as no help, not in production | `docs/archive/2026-09-24-ask-podoby-run.md`:49–54 |
+| 148 | rune entry · Kenaz · meaning without images · v1 (new) — M1–M7 (section 2), from the owner's description of the rune | 2026-12-17 | 🔶 shown to the owner 2026-12-17, no verdict yet. Gemini (2026-12-17, brought by the owner; not a verdict): M1 ending too comforting, M3 belongs to Ansuz, M6 too general (wants: too much fuel without room smothers as surely as neglect), M7 the same template as Isa M5 → delete. M1 ending, M3, M6 and the M7 question are the owner's own sentences; Isa M5 was approved (H174), not rejected | section 2 · `RUNAR_POPISY_RUN.md` Kenaz |
+| 149 | rune entry · Kenaz · life situation · v1 (new) — the owner's own day: the food is done, a thought must be written down first, the others call; both calls fair, they mix (section 6 item 10) | 2026-12-17 | 🔶 owner's experience told as what the kettle means (H181); not yet judged as a text | section 6 |
 
 ### Image — bank before spheres (v2)
 | # | label | first tried | what became of it | where the detail is |
@@ -412,10 +416,10 @@ Short paths: **KS** = `docs/eval/2026-12-01-kenaz-sfery/` · **V4** = `docs/eval
 | 102 | single · Kenaz · line-2 instruction "say in plain words what the picture holds" · v1 | 2026-12-04 | ❌ gave "Kenaz holds this plain fact" in 4 of 6 readings; replaced (D 2026-12-07 (1)) | `KS/kenaz-vety-navrh.md` §8 |
 | 103 | single · Kenaz · fire continuation III without losing a place ("whoever sits nearest reaches back") · v1 | 2026-12-07 | ✅ owner's idea (report fa8567cd: *something that costs me nothing and makes others glad*); in v2 | `KS/kenaz-vety-navrh.md` §8 |
 | 104 | single · Kenaz · kettle continuation "the kettle boils dry" · v1 | 2026-12-07 | ❌ owner 2026-12-08 *does the water boiling away add anything to the reading?* — no, it punishes one path (D 2026-12-08 (3)) | `KS/kenaz-vety-navrh.md` §10 |
-| 105 | single · Kenaz · kettle continuation A "the whistle gets into every movement" · v1 | 2026-12-08 | ❌ H132 *whistling in the hands is of course total nonsense*; still in v2; blind reader: fix, proposal "The pen moves faster, and the letters begin to lean." waits | `KN/vety-zkouska.json` Kenaz\|konvice\|0 |
+| 105 | single · Kenaz · kettle continuation A "the whistle gets into every movement" · v1 | 2026-12-08 | ❌ H132 *whistling in the hands is of course total nonsense*, confirmed H181 (2026-12-17); still in v2; blind reader: fix, proposal "The pen moves faster, and the letters begin to lean." waits | `KN/vety-zkouska.json` Kenaz\|konvice\|0 |
 | 106 | single · Kenaz · kettle continuation B "the kettle comes off the heat, the thread hard to find" · v1 | 2026-12-07 | 🔶 owner V30 *I agree, we use it* (two branches, Czech, 2026-12-11); blind reader: fix ("thread" idiom); proposal "The chair is pushed back…" waits | `KN/vety-zkouska.json` Kenaz\|konvice\|1 |
 | 107 | single · Kenaz · continuations in v2 read blind: 5 of 15 pass (boot II, pencil I, fire II, candle-flame I and II); 10 have new wording waiting for the owner | 2026-12-11 | 🔶 blind reader, 1st round; waiting for the owner (retezec-gemini §14) | `KN/vety-zkouska.json` |
-| 108 | single · Kenaz · line-2 source for the kettle "Attention reaches one thing at a time" · v1 | 2026-12-08 | ❌ owner report 188461b1 (2026-12-09): *some can do several at once, why does it not just say what matters*; still in v2 | V4/retezec-gemini.md §12 |
+| 108 | single · Kenaz · line-2 source for the kettle "Attention reaches one thing at a time" · v1 | 2026-12-08 | ❌ first half only: owner report 188461b1 (2026-12-09) on the model's *you can attend to one thing at a time*: *too specific, some can do several at once, why does it not just say what matters*; the second half *keeps calling* he found better; his own line then: the attention goes to finishing the idea before it is gone. 2026-12-17 he did not remember it (H181); still in v2 | V4/retezec-gemini.md §12 |
 | 109 | single · Kenaz · first V4 kettle reading (owner's screenshot) · v1 | 2026-12-11 | ✅ owner V29: *sentence 1 good … sentence 2 super … the thought, yes*; line 3 ❌ (#105) | `KO/zdroj-gemini-sfery-vykladu-2026-12-10.md:1412–1488` |
 | 110 | single · Kenaz · whole chain on the kettle, path A (pen) and B (chair), lab + Gemini · v1, v2 | 2026-12-11 | 🔶 v1 replaced by the lab itself (§12 → §14); v2 passed blind reading; question B replaced by Gemini's (blind) | V4/retezec-gemini.md §12, §14–16 |
 | 111 | single · Kenaz · sample readings by subagents (B I/II, G I/II, A II, E I, G II, S4 kettle) | 2026-12-06 | 🔶 samples, not production model; B and G covered by H87 | `KS/kenaz-vety-navrh.md` §5, §7, §8, §10 |

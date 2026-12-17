@@ -38,7 +38,7 @@
 ## Runes
 | rune | layers and spheres | images | state |
 |---|---|---|---|
-| Kenaz | **3 spheres** (H120): What the Light Shows · Taking Shape · Keeping the Flame. The earlier S4–S7 are tensions and the images under them: [kenaz-tri-sfery.md](../../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | images stay, a new one is added beside the old one (H97, D 2026-12-07 (2)); **the app and the library still carry the labels S1–S7** | ✅ spheres; the wording of the tensions waits for the owner |
+| Kenaz | **3 spheres** (H120): What the Light Shows · Taking Shape · Keeping the Flame. The earlier S4–S7 are tensions and the images under them: [kenaz-tri-sfery.md](../../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | images stay, a new one is added beside the old one (H97, D 2026-12-07 (2)); **the app and the library still carry the labels S1–S7**. The kettle (Keeping the Flame) is two fair calls that mix inside a person: a thought to be written down before it is lost, and the others already calling; the whistle never goes into the hands (H181) | ✅ spheres; the wording of the tensions waits for the owner |
 | Hagalaz | 6 layers, 3 spheres | 3 — a sample of the system (a wave on the beach, the coast after a storm, a landslide on a climb) | 🔶 waits for the owner |
 | Isa, Raidho, Gebo | layers and spheres | none — the owner rejected 12 images on 2026-12-03 (`knihovna/stare/`) | 🔶 |
 
