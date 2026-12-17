@@ -33,9 +33,11 @@
     {
       "id": "T05", "core": "4J5", "weight": "fixed", "applies_to": ["all"],
       "rule": "Heavy runes without comfort.",
-      "understanding": "Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz: no softening, no promise, no false hope. Test: does the sentence give the loss a meaning or promise a better end? Then it is comfort.",
-      "allowed": "What remains; 'it is not an end' where the owner's description of the rune says so.",
-      "source": "4J5 · v2/runar-config.js HEAVY_RUNES"
+      "understanding": "Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz: no softening, no promise, no false hope. Test: does the sentence give the loss a meaning or promise a better end? Then it is comfort. A denial is comfort too when it answers a verdict about the person or their state that nobody spoke ('is not failure', 'not weakness') or tells them what not to feel ('not mourning the trail'): the text puts the fear there and then takes it away. With a light rune the same sentence is a hidden claim about what the reader fears (T02).",
+      "allowed": "What remains; 'it is not an end' where the owner's description of the rune says so; a denial of a wrong idea about how the force works ('Light does not smooth the rock; it shows where the ground drops away'): it says what the rune does, not what the person is.",
+      "source": "4J5 · v2/runar-config.js HEAVY_RUNES · docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md section 12 · H185",
+      "patterns": ["\\b(is|was|are) not (a )?(failure|weakness|defeat|laziness)\\b", "\\bnot mourning\\b"],
+      "rejected_examples": ["Stillness on the surface is not failure when the current still moves beneath.", "When the old path is gone, energy goes into finding the next valley, not mourning the trail."]
     },
     {
       "id": "T06", "core": "", "weight": "fixed", "applies_to": ["all"],

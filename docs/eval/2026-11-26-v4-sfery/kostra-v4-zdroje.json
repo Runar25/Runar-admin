@@ -2192,6 +2192,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H185": {
+   "typ": "směr",
+   "overeno": "celá zpráva čtena; 7. a 12. míří na mé body 7 a 12; „je to tak?“ je otázka na mě — odpověď: rozlišení je naše definice (lab kruh-rozbor oddíl 12 došel ke stejnému 2026-12-05), neměřené na čtenářích; dvě věty, které owner dřív pochválil, by podle něj neprošly. Místo: kostra/pravidla-textu.json T05 (jediné místo pravidel textu; karta runar.md ho ukazuje, kontroly čtou vzory, pisatel ho dostane v balíčku).",
+   "otazka": "„je to jasne bez dalsiho zkoumani je to tak?“ — odpovězeno ve zprávě; pochválené věty „not mourning the trail“ a „is not failure“ položeny jako otázka",
+   "vyklad": "A distinction that matters must have one place, so that blind readers and the lab's own critique apply it the same way at once. The rune of the day must be described so that writers understand it and know it. Everything written must fit the system built against chaos; whatever the system cannot recognise easily needs a solution, and a better one.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "4a7faa97a709",
+    "kde": [
+     "2026-12-17 19:15 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

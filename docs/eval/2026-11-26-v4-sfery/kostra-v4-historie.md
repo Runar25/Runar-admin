@@ -503,6 +503,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 184. **Hvízdání z appky pryč; pět posunů (prožitá chvíle · obě strany oprávněné · každá strana tím, o co přijde · nic, co by někdo popřel · dost časté, aby se v tom člověk poznal) platí pro každé napětí a přepíšou se jimi ostatní napětí Kenazu; vějíř: teď jen situace v hesle k významům, klepnutí v appce až po V4; uhlíky S3, hobliny S2, prázdná židle S1, horký pramen, „ruce si pamatují“ a lampa nad ponkem zůstanou mimo**
      (2026-12-17, odpovědi na mé otázky 1–4): *„1. ano 2. ano 3. ano 4. ano“*
 
+185. **Rozlišení „popření jako útěcha“ má mít své místo, aby ho čtenáři i kritika znali hned; runu dne popsat tak, aby ji pisatelé chápali a věděli; zápisy v souladu se systémem proti chaosu**
+     (2026-12-17, k mým bodům 7 a 12): *„7. tohle miprijde jako dulezite rozdeleni. tyhle informace by meli mit sve misto tak aby ctenari, nebo tvoje kritika byl spravna a vime to hned. je to jasne bez dalsiho zkoumani je to tak?“* · *„12. jak lepe popsat jak by mela dennir una vypadat. tak aby jste to chapali a hlevne to vedeli!!“* · *„doufam ze vsechno co ted zapisujes je v souladu s tim co delal tune proti chaosu. pokud neco neni v systemu jednoduse rozpoznatelneho tak najit reseni, a udelat to jeste lepe.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
