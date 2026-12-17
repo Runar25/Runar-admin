@@ -50,7 +50,10 @@ def je_ownerova(rec):
     t = text_bloku(c).strip()
     if not t:
         return False
-    return not re.match(r'^(<task-notification>|\[SYSTEM|<system-reminder>|This session is being continued|<command-|Caveat:)', t)
+    # <cross-session-message> = zpráva od JINÉ session, ne od ownera (2026-12-17, kniha selhání 2026-12-17-223538): do té doby se brala
+    # za ownerovu; zpráva V4 jmenovala „session V4“, výjimka CIZÍ PRÁCE („owner se na ni ptal“) tím kontrolu vypnula a ownerovi odešlo
+    # „Session V4 se tě ptá, odpověz jí“. Owner: „už jsi přestaň přeposílat zprávy, že nějaká session něco udělala … tohle jsem už říkal“.
+    return not re.match(r'^(<task-notification>|\[SYSTEM|<system-reminder>|This session is being continued|<command-|Caveat:|<cross-session-message)', t)
 
 # 2026-12-06 (owner 11:11 „proč mi pořád píšeš jednu zprávu dvakrát??? … napíšeš ji jednou a je to!!!!!!!“): hook běží až PO odeslání;
 # do té doby chtěl „zprávu přepiš“ a session poslala celou zprávu podruhé. Teď chce jen doplněk, který vadu opraví.
@@ -205,7 +208,7 @@ def main():
     # 10) CIZÍ PRÁCE (2026-12-06, owner: „proč mi píšeš, co někdo někde udělal, já na to dostanu novou zprávu, která vytlačuje to, co je
     #     důležité … chaos!!!! u každé session ne jen tady“; kniha selhání 2026-12-06-110630): ownerovi jen vlastní výsledek. Zpráva, která
     #     jmenuje jinou session nebo její práci, neodejde — leda se na ni owner ve své poslední zprávě sám ptal (jmenoval ji).
-    SESSIONY = r'\b(CODE-read|CODE-tune|CODE-tree|CODE-web|Runar-read|Runar-tune|Rúnar V4|session V4|labu? V4|lab V4|Cowork|jiná session|jiné session|jinou session)\b'
+    SESSIONY = r'\b(CODE-read|CODE-tune|CODE-tree|CODE-web|Runar-read|Runar-tune|Runar-V4|Rúnar V4|session V4|labu? V4|lab V4|Cowork|jiná session|jiné session|jinou session)\b'
     owner_text = text_bloku((zaznamy[start].get('message') or {}).get('content')) if zaznamy else ''
     cizi_zminka = re.search(SESSIONY, bez_bloku, re.I)
     if cizi_zminka and not re.search(SESSIONY, owner_text or '', re.I):

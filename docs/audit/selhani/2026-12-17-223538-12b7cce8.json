@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-17 22:35:38",
+ "session": "12b7cce8-c1bb-4d60-afe0-c53fe2a58d0b",
+ "lane": "CODE-tune",
+ "citace": "k obrazum kenaz. gemini ti dava svuj pohled. ale moje otazka na tebe je jde to jese lepe? \n\n<pasted_content id=\"1088\">\nCelkově jde o velký posun v kvalitě — napětí jsou stručná, bez psychologie a bez zbytečné vaty. Slabina celé sady je dvojí: **tři napětí utíkají do sousedních run** (Tiwaz, Fehu/Gebo, Ansuz) a **míchá se úroveň abstrakce** (část řádků je čisté lidské napětí, část je zavřená v obra",
+ "co": "Ownerovi jsem napsal „Session V4 se tě na opravu právě ptá, odpovědět stačí jí, nebo mně“ a „Session V4 to zopakovala na živé stránce“ — tedy co dělá jiná session a že jí má odpovědět. Pravidlo „ownerovi jen vlastní výsledek“ platí od 2026-12-06.",
+ "kde_bydlelo": "CLAUDE.md „N paralelních session“ (ownerovi jen svůj výsledek) · DECISIONS 2026-12-06 (4) · Stop hook hooks/claude/runar-zprava-check.py pravidlo 10 CIZÍ PRÁCE. Kontrola se nespustila: je_ownerova() brala <cross-session-message> za ownerovu zprávu; zpráva V4 jmenovala „session V4“ → výjimka „owner se na ni ptal“ kontrolu vypnula.",
+ "trida": "ukázáno-přejito",
+ "zabrani": "je_ownerova() vynechá <cross-session-message> (zpráva jiné session už nezapne výjimku CIZÍ PRÁCE); SESSIONY + „Runar-V4“; nový případ ve scripts/verify_hooky_claude.py (na starém kódu padá, na novém projde).",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

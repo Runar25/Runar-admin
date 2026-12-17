@@ -162,6 +162,15 @@ def over(d):
         ok('kontrola zpráv pustí zmínku jiné session, když se na ni owner ptal', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
         r = zprava('1. Závěr Podkovy je v produkci, prompt v5.43.')
         ok('kontrola zpráv pustí vlastní výsledek', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
+        # 2026-12-17 (kniha selhání 2026-12-17-223538): zpráva JINÉ session, která jmenuje session V4, není ownerova otázka na ni
+        zaz = [{'type': 'user', 'message': {'role': 'user', 'content': 'oprav přihlášení'}},
+               {'type': 'user', 'message': {'role': 'user', 'content': '<cross-session-message from="x" from-name="Runar-V4">session V4 '
+                                                                       'se ptá ownera</cross-session-message>'}},
+               {'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': '1. Session V4 se tě ptá, odpověz jí.'}]}}]
+        t = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False, encoding='utf-8')
+        t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in zaz)); t.close(); soubory.append(t.name)
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
+        ok('kontrola zpráv: zpráva jiné session není ownerova (výjimka CIZÍ PRÁCE se jí nezapne)', 'CIZÍ PRÁCE' in r.stdout, r.stdout[:150])
 
         # pravidlo 11 (CODE-read 2026-12-13): věta proti platné definici (pojmy.json) — obě doslova odešly ownerovi a byly špatně
         r = zprava('1. Co má Rune Seeker dostat po výkladu, když je myšlenka ✦ od 3. 12. ze všech výkladů pryč?')
