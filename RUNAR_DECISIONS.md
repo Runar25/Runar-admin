@@ -9,15 +9,6 @@
 
 ---
 
-## 2026-12-09 (1) — Runa dne: bez obrazu, téma sféry jako nadpis kapitoly, styl neosobního aforismu; pravidla Gemini a GPT zapsaná k výběru
-
-- **Rozhodl:** owner 2026-12-09 (rozhodnutí) k přehledu, jak se runa dne vyvíjela: *„denní runa by neměla mít žádný obraz, ale popisovat to, co runa nebo pak sféra vyjadřují … ne obrazu ve sféře“*, *„nadpis spot on přesně na téma,
-  nad kterým jsem přemýšlel“*, *„denní runa má zaujmout a nepustit … myšlenka je … výtažek“*; (pokyn) k pravidlům Gemini *„přidat. já z toho budu vyzobávat … je potřeba, aby bylo zaznamenáno, co děláme, proč a odkud to bereme“*.
-- **Co:** kostra H121 a řádek runy dne; `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0 = definice a tabulka pravidel Gemini a GPT se zdrojem a stavem. Rozhovor s GPT z 2026-11-25, který v repu chyběl, uložen jako výtah s citacemi.
-  Otevřené: jedna nebo dvě věty (runa + sféra), znak runy (pochodeň) ve větě, délka (vzor 19 slov, kostra 10–16), počet vět na sféru.
-- **Nosič:** scripts/verify_kostra_v4.js (H121 v kostře, rozhovor s řádkem v rejstříku)
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `runa-dne.md` — v témže commitu.
-
 ## 2026-12-10 (1) — Řetěz V4 od runy dne po Lucernu 2: Zrcadlo je jedno a obecné, jeviště až v Lucerně 1, Lucerna 2 je mindfulness
 
 - **Rozhodl:** owner 2026-12-10 (rozhodnutí): *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*; (pokyn) *„budou tam asi i chyby, tak pokud je najdeš, navrhni řešení“*.
@@ -247,3 +238,10 @@
 - **Co:** heslo `docs/runy/<runa>.md` nese jen platné; „už zkoušeno“ a rozpory v `docs/runy/<runa>.zkouseno.md` (Kenaz první, Isa a Tiwaz zatím oddíl v hesle). `zdroje.js`: balíček místo záznamu jen počet a cestu (Kenaz single 501 → 319 řádků); `--check` zastaví větu blízkou odmítnutému řádku a vypíše řádky téže části pro session. IS hesla stejně silná jako EN (`docs/postup-zivotni-runa.md` oddíl 8). **Hranice:** shoda je po písmenech: přeformulovanou kopii chytí (hvízdání 0,47), tentýž nápad jinými slovy ne (0,18) — ten hlídá session čtením řádků téže části.
 - **Nosič:** `scripts/utils/zdroje.js --test` (18–21) · `scripts/verify_jazyk_ui.js` (záznam bez IS dvojčete, čeština hlídaná).
 - Affected doc(s): `kostra/KOSTRA.md`, `docs/postup-zivotni-runa.md` — týž den.
+
+## 2026-12-17 (2) — Konvice v appce bez hvízdání v rukou; napětí sfér se píšou pěti posuny
+
+- **Rozhodl:** owner 2026-12-17 (rozhodnutí; H184): *„1. ano 2. ano 3. ano 4. ano“* na mé otázky (hvízdání pryč, pět posunů, vějíř jen obsahem, sféry tří obrazů).
+- **Co:** `SFERY_VETY.Kenaz.konvice` má jedno pokračování (produkční `_vetyPlan`, 20 losů: hvízdání 0, dřív 9); záznam slepého čtení překlíčován |1 → |0. Jak se píše napětí: karta `sfery-a-obrazy.md` řádek tension.
+- **Nosič:** `scripts/verify_obrazy_navrh.js` (otisk věty k slepému čtení) · `scripts/verify_kostra_v4.js` (H184 v kartě). **Nasazeno** 2026-12-17: `claude-proxy` v141 = v5.52-kettle-one, SW v960; `nasazene_vs_repo.py` = HEAD.
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
