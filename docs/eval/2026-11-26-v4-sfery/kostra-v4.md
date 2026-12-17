@@ -108,6 +108,7 @@ What is being worked on now and has no card yet (at most 10 rows; if the concept
 | **rune encyclopedia** — the entry of each rune as the source of truth for the life rune, the reading, the Lantern, spreads and the 1:1 reading, only EN and IS; the first entry is Tiwaz, the second Isa (the first in the new structure: meaning without images, anchored words, life situations, images separately, tempo, safeguards). Rune by rune; Isa "Meaning without images" approved (H174); Kenaz founded 2026-12-17 as the complete pattern with the one image store and full history (H176, H179), `docs/runy/kenaz.md` | entries `docs/runy/tiwaz.md`, `docs/runy/isa.md` · procedure `docs/postup-zivotni-runa.md` | Rúnar V4 (CODE-read) |
 | **whole-Rúnar skeleton** — rebuild done 2026-12-16; what it left open is in section 3 of [the report](../2026-12-15-kostra-runara/ZPRAVA.md) | [report](../2026-12-15-kostra-runara/ZPRAVA.md) · [plan](../2026-12-15-kostra-runara/README.md) | CODE-tune |
 | **open fan** (formerly hidden concepts) — a word in the text that, when tapped, shows 2–3 places in life where the same meaning holds; written in advance, without a model call. The owner's idea (H164); we are looking for where to use it | [working sheet](../2026-12-14-encyklopedie-run/zivotni-runa.md) section 20 · `docs/zasobnik.md` no. 2 | Rúnar V4 (CODE-read) |
+| **Gemini × V4 summary** — every Gemini conversation on V4 read and merged into one proposal: what the circle gains, his strong and weak points, one store of his texts without duplicates; waits for the owner | [lab](../2026-12-17-gemini-v4-souhrn/README.md) | CODE-read |
 
 ## Open across cards
 Open questions live in the cards (section „Gaps and open“) under their numbers; here only those that belong to no card. Closed numbers
@@ -128,6 +129,7 @@ here does not pass a commit. State: ✅ in use · 📦 **older, unchecked source
 
 | part | where | what is in it | state |
 |---|---|---|---|
+| everything Gemini said about V4 | [summary](../2026-12-17-gemini-v4-souhrn/README.md) · podklad in the same folder | every Gemini conversation on V4 merged: what the circle gains, strong and weak points, one store of his texts without duplicates, 6 questions for the owner | ✅ 2026-12-17 |
 | sources by kind of work | [lab](../2026-12-16-zdroje-podle-prace/README.md) | where writers really draw from (measured on three fresh agents) and the source package built from it (H172) | ✅ |
 | rebuild into the whole-Rúnar skeleton | [plan](../2026-12-15-kostra-runara/README.md) | why (measurement), target structure, steps K0–K11 of the night run 2026-12-15 | ✅ |
 | circle | [`kruh-rozbor.md`](kruh-rozbor.md) | the owner's messages O1–O9 against the skeleton, clash of forces, one step further, **check of the whole circle (section 18)** | ✅ |
