@@ -2393,6 +2393,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     currentUser = session?.user || null;
 
     updateAuthUI();
+    if (typeof _authKodPoStartu === 'function') _authKodPoStartu(currentUser, event);   // čekající kód z e-mailu (2026-12-17)
     if (currentUser) {
       closeAuthModal();
       if (typeof _kortPredvypln === 'function') _kortPredvypln();   // kód z QR Rúnakortu čekal na přihlášení (2026-10-19)

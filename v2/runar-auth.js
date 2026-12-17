@@ -357,12 +357,13 @@ function openAuthModal() {
   document.getElementById('auth-modal').classList.add('open');
   document.getElementById('auth-modal-body').style.display = 'block';
   setSt('st-auth', '');
-  _authCodeStep(!!_authCodeEmail);   // 2026-10-09: rozdělaný kód zůstává (člověk si šel pro e-mail a vrátil se)
+  _authCodeStep(_kodObnov());   // 2026-10-09: rozdělaný kód zůstává (člověk si šel pro e-mail a vrátil se); od 2026-12-17 i po novém načtení
   // Viditelnost e-mailove casti se nastavuje PRI KAZDEM otevreni (jedno misto), ne jednou pri startu.
   const emailOn = typeof AUTH_EMAIL_ENABLED === 'undefined' || !!AUTH_EMAIL_ENABLED;
   const emailBlock = document.getElementById('auth-email-block');
   if (emailBlock) emailBlock.hidden = !emailOn;
-  if (emailOn) setTimeout(() => document.getElementById('auth-email')?.focus(), DELAY_FOCUS);
+  // V kroku s kódem fokus na kód (dává _authCodeStep); do 2026-12-17 sem šel i tehdy a klávesnice mířila do skrytého pole e-mailu.
+  if (emailOn && !_authCodeEmail) setTimeout(() => document.getElementById('auth-email')?.focus(), DELAY_FOCUS);
 }
 function closeAuthModal() {
   document.getElementById('auth-modal').classList.remove('open');
@@ -467,6 +468,30 @@ async function signInWithGoogle() {
 // signup“). Blok je vidět až s AUTH_EMAIL_ENABLED (runar-config.js) — vestavěný mailer Supabase cizím adresám nedoručí.
 // „closed_test“ = hook uzavřeného testu (sql/2026-10-09_uzavreny_test.sql) odmítl e-mail, který není na seznamu.
 var _authCodeEmail = '';
+// Čekající kód přežije nové načtení (2026-12-17, hlášení 8a780beb; owner „1. ano, oprav to a nasaď“). Tester kód e-mailem dostala, ale
+// po návratu do appky se okno otevřelo na e-mailu: _authCodeEmail žil jen v paměti stránky a telefon ji po přepnutí z pošty načetl znovu
+// (stejně klepnutí na novou verzi). Adresa a čas žádosti teď leží v prohlížeči nejvýš AUTH_CODE_VALID_MIN (runar-config.js), pak zmizí;
+// smaže je přihlášení i „Use a different email“. Zásady: „your sign-in“ v local storage (runar-privacy.html, odd. 6).
+var KOD_KLIC = 'runar_auth_code';
+var _authCodeT = 0;   // kdy kód odešel (ms) — z toho „kód vypršel“
+function _kodPlati(t) { return t > 0 && Date.now() - t < AUTH_CODE_VALID_MIN * 60000; }
+function _kodUloz() { try { localStorage.setItem(KOD_KLIC, JSON.stringify({ e: _authCodeEmail, t: _authCodeT })); } catch (e) {} }
+function _kodSmaz() { _authCodeT = 0; try { localStorage.removeItem(KOD_KLIC); } catch (e) {} }
+function _kodObnov() {   // z prohlížeče do paměti stránky; true = čeká platný kód
+  if (_authCodeEmail) return true;
+  var o = null;
+  try { o = JSON.parse(localStorage.getItem(KOD_KLIC) || 'null'); } catch (e) {}
+  if (o && o.e && _kodPlati(o.t)) { _authCodeEmail = o.e; _authCodeT = o.t; return true; }
+  _kodSmaz();
+  return false;
+}
+// Volá onAuthStateChange (runar-app.js) při každé události: přihlášený (i přes Google) čekající kód zahodí; nepřihlášený s čekajícím
+// kódem dostane po startu stránky rovnou okno s políčkem na kód.
+function _authKodPoStartu(user, event) {
+  if (user) { _authCodeEmail = ''; _kodSmaz(); return; }
+  var emailOn = typeof AUTH_EMAIL_ENABLED === 'undefined' || !!AUTH_EMAIL_ENABLED;
+  if (event === 'INITIAL_SESSION' && emailOn && _kodObnov()) openAuthModal();
+}
 function _authMsg(err) {
   var m = String((err && err.message) || err || '');
   if (/closed_test/i.test(m)) return t('auth_closed_test');
@@ -507,9 +532,15 @@ async function sendLoginCode() {
   // 2026-10-22: výjimka (síť) dřív nechala „Sending…“ navždy a nikde se neukázala
   try { res = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, data: { lang: lang } } }); }
   catch (e) { console.warn('sendLoginCode', e && e.message); setSt('st-auth', t('auth_offline'), 'err'); return; }
-  if (res.error) { setSt('st-auth', _authMsg(res.error), 'err'); return; }
+  // „request this after“ = kód na tuhle adresu odešel před chvílí: do 2026-12-17 tu zůstala jen hláška a políčko na kód se neukázalo.
+  var cekani = res.error && /request this after/i.test(String(res.error.message || ''));
+  if (res.error && !cekani) { setSt('st-auth', _authMsg(res.error), 'err'); return; }
+  var drive = _authCodeT;
   _authCodeEmail = email;
+  _authCodeT = (cekani && drive) ? drive : Date.now();
+  _kodUloz();
   var k = document.getElementById('auth-code'); if (k) k.value = '';
+  if (cekani) { _authCodeStep(true); setSt('st-auth', t('auth_code_wait')); return; }
   setSt('st-auth', '');
   _authCodeStep(true);
 }
@@ -523,16 +554,21 @@ async function verifyLoginCode() {
   try { res = await sb.auth.verifyOtp({ email: _authCodeEmail, token: code, type: 'email' }); }   // 2026-10-22: výpadek sítě jako u sendLoginCode
   catch (e) { console.warn('verifyLoginCode', e && e.message); setSt('st-auth', t('auth_offline'), 'err'); return; }
   if (res.error) {
-    setSt('st-auth', /closed_test/i.test(res.error.message || '') ? t('auth_closed_test') : t('auth_code_bad'), 'err');
+    // Supabase vrací pro špatný i prošlý kód stejnou chybu → „vypršel“ poznáme z času žádosti (2026-12-17).
+    var hl = /closed_test/i.test(res.error.message || '') ? t('auth_closed_test')
+           : (_authCodeT && !_kodPlati(_authCodeT)) ? t('auth_code_expired') : t('auth_code_bad');
+    setSt('st-auth', hl, 'err');
     return;
   }
   _authCodeEmail = '';
+  _kodSmaz();
   setSt('st-auth', '');
   _authCodeStep(false);
   closeAuthModal();   // přihlášení převezme onAuthStateChange (runar-app.js) — SIGNED_IN
 }
 function authCodeBack() {
   _authCodeEmail = '';
+  _kodSmaz();
   setSt('st-auth', '');
   _authCodeStep(false);
 }

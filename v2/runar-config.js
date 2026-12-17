@@ -315,6 +315,9 @@ const ADMIN_EMAILS = ['kukula@agndofa.is', 'info@agndofa.is'];
 // v Brevu, DKIM brevo1/brevo2), šablony „Magic Link“ i „Confirm signup“ s {{ .Token }} = supabase/templates/prihlaseni-kod.html.
 // Kdo smí založit účet, hlídá hook hook_before_user_created (allowed_emails, uzavřený test, DECISIONS 2026-10-09 (6)).
 const AUTH_EMAIL_ENABLED = true;
+// Jak dlouho appka drží čekající kód (e-mail + čas žádosti v prohlížeči) a kdy chybu kódu hlásí jako „vypršel“. Kopíruje Supabase →
+// Authentication → Emails → „Email OTP Expiration“ (výchozí 3600 s); změníš-li ho tam, změň i tady. 2026-12-17, hlášení 8a780beb.
+const AUTH_CODE_VALID_MIN = 60;
 // ─── APP SETTINGS ───────────────────────────────────────
 const APP = {
   default_lang:    'is',   // 2026-10-10 KUKY „nastavit mutaci apky primárně na IS, jako první“ — do té doby 'en'
