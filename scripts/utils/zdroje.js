@@ -13,7 +13,7 @@
 //   kostra/pravidla-textu.json: pravidla, která platí pro tenhle druh práce (applies_to);
 //   heslo runy docs/runy/<runa>.md: oddíl s ✅ a odkazem na ownera (H…, D …, „owner 2026-…“) nebo „from the code“ = zdroj; ostatní
 //     oddíly = návrh, jen jménem;
-//   záznam pokusů docs/runy/<runa>.zkouseno.md (dokud runa nemá, oddíl „Already thought and tried“ v hesle): pisatel ho NEDOSTANE, jen  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
+//   záznam pokusů docs/runy/<runa>.zkouseno.md (jediné místo; oddíl 13 hesla jen odkazuje): pisatel ho NEDOSTANE, jen  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
 //     počet a kde leží. 2026-12-17 (owner H182 „udělej lepší řešení“): do té doby šel do balíčku celý (u Kenazu ~40 % balíčku) a model,
 //     který čte odmítnutá znění, je opakuje. Hotový návrh hlídá --over (věta blízká odmítnutému řádku = FAIL) a session si přečte řádky
 //     téže části dřív, než návrh uvidí owner (--over je vypíše). Díra (runa s heslem bez záznamu) se hlásí dál (H178);
@@ -82,13 +82,13 @@ function heslo(text) {
 }
 
 // ---------- záznam pokusů runy ----------
-// Samostatný soubor docs/runy/<runa>.zkouseno.md (Kenaz od 2026-12-17); jinak oddíl „Already thought and tried“ v hesle (Isa, Tiwaz do přesunu).  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
+// Jen samostatný soubor docs/runy/<runa>.zkouseno.md. Záloha „oddíl v hesle“ zrušena 2026-12-17, když Isa a Tiwaz přešly (V4 76dfbb6):  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
+// druhé místo pro totéž by se rozešlo (§18).  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
 function zaznam(runa, hesloText, io) {
   const kde = 'docs/runy/' + runa.toLowerCase() + '.zkouseno.md';
   const z = io.cti(kde);
-  const text = z != null ? z : (hesloText ? heslo(hesloText).zkouseno.join('\n') : '');
-  const radky = (text || '').split('\n').filter((r) => /^\|\s*\d+\s*\|/.test(r));
-  return { kde: z != null ? kde : 'docs/runy/' + runa.toLowerCase() + '.md', radky, nalezen: z != null || !!(hesloText && heslo(hesloText).zkouseno.length) };
+  const radky = (z || '').split('\n').filter((r) => /^\|\s*\d+\s*\|/.test(r));
+  return { kde, radky, nalezen: z != null };
 }
 
 // ---------- text runy v Kolekci (UI_TEXT.en.coll_rune) ----------
@@ -159,7 +159,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
       ' rejected by the owner) are kept in `' + zz.kde + '`. Do not open it; write only from the sources above. The finished draft is checked against it\n' +
       '(`node scripts/utils/zdroje.js --check <draft>`): a sentence close to a rejected one stops the draft, and the session reads the tries of the same part\n' +
       'before the owner sees anything (H182).');
-    else chybi.push('heslo ' + runa + ': záznam pokusů (docs/runy/' + runa.toLowerCase() + '.zkouseno.md nebo oddíl „Already thought and tried“, H178)');
+    else chybi.push('heslo ' + runa + ': záznam pokusů docs/runy/' + runa.toLowerCase() + '.zkouseno.md (H178)');
     if (e.navrh.length) neZdroj.push('docs/runy/' + runa.toLowerCase() + '.md: ' + e.navrh.join(' · '));
     e.varovani.forEach((v) => neZdroj.push(runa + ': ' + v));
   }
@@ -259,7 +259,8 @@ function test() {
     'kostra/runar.md': '# Rúnar\n## How he speaks\n| what | def | w | s |\n|---|---|---|---|\n| third person | never I | 🔒 | D 2026-12-15 (1) |\n| idea | maybe | 🔶 | lab |\n## Open and waiting\n| ❓1 | secret open question | x |\n',
     'kostra/pravidla-textu.json': JSON.stringify({ rules: [{ id: 'T01', applies_to: ['all'], rule: 'No prediction.', understanding: 'u' }, { id: 'T99', applies_to: ['life rune'], rule: 'Only life rune.', understanding: 'u' }] }),
     'docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md': '# Card V4: single\n**State:** MOVING → [lab](x)\n## Valid in V4\n| s1 | scene | ✅ |\n| s3 | twist | 🔶 lab |\n### Waiting ideas\n| N1 | hidden idea | x | y |\n## Gaps and open\n| 9 | gap | x |\n',
-    'docs/runy/isa.md': '# Isa\n## 1. Identity (from the code, not copied)\nrune 11\n## 2. Meaning without images ✅ (owner 2026-12-16, H174)\nM1 It stops, and stays as it was.\n## 3. Words 🔶\nWORDPROPOSAL\n## 8. Defs ✅ (nobody)\nNOREF\n## 13. Already thought and tried — look here\n| 1 | under the ice the water may still be there | known | x |\n',
+    'docs/runy/isa.md': '# Isa\n## 1. Identity (from the code, not copied)\nrune 11\n## 2. Meaning without images ✅ (owner 2026-12-16, H174)\nM1 It stops, and stays as it was.\n## 3. Words 🔶\nWORDPROPOSAL\n## 8. Defs ✅ (nobody)\nNOREF\n## 13. Already thought and tried\nKept in the record.\n',
+    'docs/runy/isa.zkouseno.md': '# Record\n## Already thought and tried\n| 1 | under the ice the water may still be there | known | x |\n',  // doc-links:ok 2026-12-17 záměrně: soubor samotestu (obsah vymyšlený)
   };
   const io = (zmena) => { const s = Object.assign({}, SOUB, zmena || {}); return { cti: (p) => (p in s ? s[p] : null), kolekce: (r) => (r === 'Jera' ? 'Jera is the turning of the year.' : null) }; };
   const b = balicek('single', 'V4', ['Isa'], 'test', io(), { cast: 'scene' });
@@ -282,13 +283,13 @@ function test() {
   chk('13. --over: aktuální návrh projde, po změně zdroje spadne, bez hlavičky spadne, bez účelu spadne', over(navrh, io()).length === 0 && over(navrh, zmena).length === 1 &&
     over('Text.', io()).length === 1 && over(balicek('single', 'V4', ['Isa'], null, io(), { cast: 'scene' }).text.split('\n').slice(0, 3).join('\n'), io()).some((x) => /účel/.test(x)));
   const n = nove('Under the ice, water may still be flowing.', 'Isa', io());
-  chk('14. --nove najde, že myšlenka už v hesle je', n.length && n[0].skore > 0.4 && /isa\.md/.test(n[0].kde));
+  chk('14. --nove najde, že myšlenka už je (v záznamu pokusů)', n.length && n[0].skore > 0.4 && /isa\.zkouseno\.md/.test(n[0].kde));
   { const K2 = KOSTRA.replace('| entry |\n| single | v2', '| entry + spheres |\n| single | v2'); const s2 = balicek('single', 'V4', ['Isa'], null, io({ 'kostra/KOSTRA.md': K2 }));
     const s3 = balicek('single', 'V4', ['Isa'], null, io({ 'kostra/KOSTRA.md': K2, 'docs/runy/isa.md': SOUB['docs/runy/isa.md'] + '## 14. Spheres ✅ (owner 2026-12-20, H200)\nS1\n' }));
     chk('16. druh „entry + spheres“: heslo bez schválených sfér → MISSING, se sférami projde', s2.kod === 2 && /sféry runy Isa/.test(s2.text) && s3.kod === 0); }
   chk('15. --nove: cizí věta nemá vysokou shodu', (nove('A dog chases a red ball across the garden.', 'Isa', io())[0] || { skore: 0 }).skore < 0.4);
   { const s1 = balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'scene' });
-    const s2 = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': SOUB['docs/runy/isa.md'] + '| 2 | single · Isa · scene · v1 | ❌ H9 | x |\n' }), { cast: 'scene' });
+    const s2 = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.zkouseno.md': SOUB['docs/runy/isa.zkouseno.md'] + '| 2 | single · Isa · scene · v1 | ❌ H9 | x |\n' }), { cast: 'scene' });
     const s3 = balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'stuha' });
     chk('17. štítek se skládá: druh · runa · část · verze z „už zkoušeno“ · V4; vymyšlená část dostane varování', /^Label: single · Isa · scene · v1 \(new\) · V4 · proposal · package \w{10}$/m.test(s1.text)
       && /Label: single · Isa · scene · v2 /.test(s2.text) && /not named in the card/.test(s3.text) && !/not named/.test(s1.text)); }
@@ -296,8 +297,9 @@ function test() {
       'docs/runy/isa.zkouseno.md': '# Record\n## Already thought and tried\n| 1 | single · Isa · scene · v1 — under the ice the water may still be there | ❌ H9 | x |\n| 2 | single · Isa · scene · v2 | 🔶 | x |\n' };
     const s = balicek('single', 'V4', ['Isa'], 'x', io(Z), { cast: 'scene' });
     chk('18. záznam v samostatném souboru: štítek počítá z něj (v3), text pokusů v balíčku není, díra se nehlásí', /Label: single · Isa · scene · v3 /.test(s.text) && !/under the ice/.test(s.text) && /isa\.zkouseno\.md/.test(s.text) && s.kod === 0);
-    const bez = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': Z['docs/runy/isa.md'].replace(/## 13[\s\S]*$/, '') }), { cast: 'scene' });
-    chk('19. heslo bez záznamu pokusů → MISSING (H178)', bez.kod === 2 && /záznam pokusů/.test(bez.text));
+    const bez = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.zkouseno.md': undefined }), { cast: 'scene' });
+    const vHesle = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.zkouseno.md': undefined, 'docs/runy/isa.md': SOUB['docs/runy/isa.md'] + '| 5 | single · Isa · scene · v1 | ❌ H9 | x |\n' }), { cast: 'scene' });
+    chk('19. bez souboru záznamu → MISSING (H178), i když má heslo řádky v oddílu 13 (záloha zrušena)', bez.kod === 2 && /záznam pokusů/.test(bez.text) && vHesle.kod === 2);
     const hl = s.text.split('\n').slice(0, 3).join('\n');
     const spatny = over(hl + '\nUnder the ice the water may still be there, unseen.', io(Z)), dobry = over(hl + '\nA door that nobody opened stands where it always stood.', io(Z));
     chk('21. over() bez io (cesta z příkazové řádky) nespadne', (() => { try { over('Text.'); return true; } catch (e) { return false; } })());

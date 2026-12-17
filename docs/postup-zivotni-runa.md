@@ -98,7 +98,7 @@ Owner 2026-12-15: the reading fits together; above all it is still the best (H16
 0. **Who is the main character?** Asked before anything else: the rune, or a thing or person from the scene? In the six-part Isa a boat took over and the
    owner rejected it (H173). A thing passes through one part only; a story is used only when it is the rune's own (Týr for Tiwaz). Without one, the rune itself is the
    subject and small things from life pass by in half a sentence. The text also says why this is a rune of **birth**.
-0a. **The record of tries** (`docs/runy/<rune>.zkouseno.md`, until then section 13 of the entry) holds every thought, image and text ever tried. The session reads the
+0a. **The record of tries** (`docs/runy/<rune>.zkouseno.md`; section 13 of the entry only points there) holds every thought, image and text ever tried. The session reads the
    rows of the part it works on before the owner sees anything; a writing agent does not get it, its draft is checked against it (`zdroje.js --check`, H182). What
    stands there is not new; every new thought, image or rejected text is written there and nowhere else.
 0aa. **Tune the accepted text, do not write a new one.** When the owner takes a text as a start, the next version changes named places in it and says which. A new text

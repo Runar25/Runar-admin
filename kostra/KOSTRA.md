@@ -73,7 +73,7 @@ in the rune's record of tries. The label stands at the top of the draft and abov
 the owner decides, it becomes a row of the record: `| # | label | first tried | what became of it (✅ Hnnn · ❌ Hnnn · 🔶 open) | where the detail is |`.
 
 **Rune meaning:** *entry* = `docs/runy/<rune>.md`; its approved sections are the source. Everything tried with the rune is kept in its record
-of tries `docs/runy/<rune>.zkouseno.md` (H178; until a rune has the file, section "Already thought and tried" of the entry). The writer does not
+of tries `docs/runy/<rune>.zkouseno.md` (H178; section 13 of the entry only points there). The writer does not
 get the record; the finished draft is checked against it (`zdroje.js --check`), and the session reads the tries of the same part before the owner sees it (H182). A rune without an entry yet: its Collection text in today's app stands in, marked **interim** in the draft
 (H179). *spheres* = the entry also needs an approved section with the rune's spheres; without it the package reports MISSING (one Mirror, image and reading per sphere). *collection* = the Collection text is the source (today's app). Nothing else stands in for a missing entry.
 
