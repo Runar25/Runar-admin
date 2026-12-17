@@ -9,16 +9,6 @@
 
 ---
 
-## 2026-12-10 (1) — Řetěz V4 od runy dne po Lucernu 2: Zrcadlo je jedno a obecné, jeviště až v Lucerně 1, Lucerna 2 je mindfulness
-
-- **Rozhodl:** owner 2026-12-10 (rozhodnutí): *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*; (pokyn) *„budou tam asi i chyby, tak pokud je najdeš, navrhni řešení“*.
-  K částem v rozhovorech s Gemini: *„Zrcadlo jako univerzální průsečík je myslím přesně to, co potřebujeme“*, *„v denní runě se člověk musí poznat“*, k mapě sfér (směr) *„dobrý základ pro další práci“*.
-- **Co:** kostra H122–H125. Zrcadlo jedno na sféru bez oblasti života (mění 2026-12-08 (4) v tom, kde se jeviště vybírá); Lucerna má dva kroky, první s připravenými volbami a s celým obrazem bez oblasti, druhý mindfulness skrytě ve větě.
-  Jména sfér 2–4 slova a pod nimi věta, která ukáže obě strany. Rozbor, chyby, opravy a ukázka Gebo: `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`. Oba rozhovory uložené doslova.
-- **Otevřené:** tarify vrstev (owner: rychlý náčrt); zůstane-li čtení celé v obraze a kdo ho píše; opravy labu k textům Gemini. V appce se nic nezměnilo.
-- **Nosič:** scripts/verify_kostra_v4.js (H122–H125 v kostře, každá výměna rozhovoru s řádkem, co s ní)
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md`, `zrcadlo-lucerna.md`, `zrcadleni-psychologie.md` — týž den.
-
 ## 2026-12-11 (1) — V4: kdo kterou vrstvu dostane; čtení celé v obraze s runou uvnitř děje a otázkou na konci; opěrný bod; vzorce jen pro nás
 
 - **Rozhodl:** owner 2026-12-11 (rozhodnutí) k otázkám labu *„1. ano 2. ano 3. ano“*; k Lucerně 1 (pokyn) *„budeme porovnávat jeho variantu a tvoji novou, než to rozhřešíme“*. V rozhovoru s Gemini (rozhodnutí): otázka *„musí být vždy přítomna ve čtení,
@@ -233,21 +223,18 @@
 - Affected doc(s): `kostra/KOSTRA.md` — týž den.
 
 ## 2026-12-17 (1) — Záznam pokusů runy leží vedle hesla; pisatel ho nedostává, hotový návrh se proti němu kontroluje
-
 - **Rozhodl:** owner 2026-12-17 (rozhodnutí; H182): *„takze protoze jsem nekde rekl ma tam byt vsechno tak to budes delat i kdyz to neni dobre? … udelej lepsi reseni.“* · *„3. ano 4. ano“*. Podnět Gemini (soubor nafouklý, model odmítnutá znění recykluje).
 - **Co:** heslo `docs/runy/<runa>.md` nese jen platné; „už zkoušeno“ a rozpory v `docs/runy/<runa>.zkouseno.md` (Kenaz první, Isa a Tiwaz zatím oddíl v hesle). `zdroje.js`: balíček místo záznamu jen počet a cestu (Kenaz single 501 → 319 řádků); `--check` zastaví větu blízkou odmítnutému řádku a vypíše řádky téže části pro session. IS hesla stejně silná jako EN (`docs/postup-zivotni-runa.md` oddíl 8). **Hranice:** shoda je po písmenech: přeformulovanou kopii chytí (hvízdání 0,47), tentýž nápad jinými slovy ne (0,18) — ten hlídá session čtením řádků téže části.
 - **Nosič:** `scripts/utils/zdroje.js --test` (18–21) · `scripts/verify_jazyk_ui.js` (záznam bez IS dvojčete, čeština hlídaná).
 - Affected doc(s): `kostra/KOSTRA.md`, `docs/postup-zivotni-runa.md` — týž den.
 
 ## 2026-12-17 (2) — Konvice v appce bez hvízdání v rukou; napětí sfér se píšou pěti posuny
-
 - **Rozhodl:** owner 2026-12-17 (rozhodnutí; H184): *„1. ano 2. ano 3. ano 4. ano“* na mé otázky (hvízdání pryč, pět posunů, vějíř jen obsahem, sféry tří obrazů).
 - **Co:** `SFERY_VETY.Kenaz.konvice` má jedno pokračování (produkční `_vetyPlan`, 20 losů: hvízdání 0, dřív 9); záznam slepého čtení překlíčován |1 → |0. Jak se píše napětí: karta `sfery-a-obrazy.md` řádek tension.
 - **Nosič:** `scripts/verify_obrazy_navrh.js` (otisk věty k slepému čtení) · `scripts/verify_kostra_v4.js` (H184 v kartě). **Nasazeno** 2026-12-17: `claude-proxy` v141 = v5.52-kettle-one, SW v960; `nasazene_vs_repo.py` = HEAD.
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
 
 ## 2026-12-17 (3) — Přihlášení kódem: čekající kód přežije nové načtení stránky
-
 - **Rozhodl:** owner 2026-12-17 (rozhodnutí): *„1. ano, oprav to a nasaď“* na plán opravy hlášení 8a780beb (tester kód dostala, neměla kam ho vložit).
 - **Co:** e-mail a čas žádosti v `localStorage` (`runar_auth_code`) nejvýš `AUTH_CODE_VALID_MIN` (`v2/runar-config.js`, kopie „Email OTP Expiration“ v Supabase); po startu okno rovnou u políčka; „request this after“ ukáže políčko; prošlý kód poznán z času (`auth_code_expired`); věta o spamu v `auth_code_sent` EN + IS; smaže přihlášení i „Use a different email“. Commit 54f8ddf.
 - **Nosič:** `scripts/verify_prihlaseni_kodem.js` (smoke, 9 stavů, `--test` 4 útoky) · `scripts/protipriklady.py`.
