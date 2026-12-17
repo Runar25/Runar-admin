@@ -541,6 +541,8 @@ PRIPADY = [
  # 2026-12-13 (CODE-read): ✦ ve výkladech vydávaná za odebranou podle starého záznamu (owner: „myslanka je ve vsech ctenich uz dlouho“)
  ('chyti', 'verify_definice.js', 'RUNAR_DESIGN.md', 'append', '', '\nMyšlenka ✦ je od 3. 12. ze všech výkladů pryč.\n'),
  # tatáž kontrola ve zprávě ownerovi (Stop-hook, pravidlo 11) — vypnutá musí padnout
+ # 2026-12-17 (CODE-tune, 8a780beb): přihlášení jinou cestou musí čekající kód smazat — bez toho kontrola padne
+ ('chyti', 'verify_prihlaseni_kodem.js', 'v2/runar-auth.js', 'replace', "if (user) { _authCodeEmail = ''; _kodSmaz(); return; }", 'if (user) { return; }'),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', 'if rx.search(radek) and not NEG.search(radek)', 'if False and rx.search(radek)'),
 ]
 

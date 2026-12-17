@@ -1582,6 +1582,15 @@ for _arg in ([], ['--test']):
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[-1] if radky else 'kontrola definic probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
+# 2026-12-17 (CODE-tune, hlášení 8a780beb, owner „1. ano, oprav to a nasaď“): čekající kód přežije nové načtení — všechny stavy
+# (odeslání, načtení, špatný a prošlý kód, čekání, zpět, přihlášení, prošlý po startu) produkčními funkcemi z runar-auth.js.
+print('\n' + chr(0x329F) + ' PŘIHLÁŠENÍ KÓDEM (verify_prihlaseni_kodem.js)')
+for _arg in ([], ['--test']):
+    r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_prihlaseni_kodem.js')] + _arg,
+                       capture_output=True, text=True, encoding='utf-8')
+    radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+    check((radky[-1] if radky else 'kontrola prihlaseni kodem probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
 # ── Výsledek ─────────────────────────────────────────────────
 print()
 print('══════════════════════════════════════════')

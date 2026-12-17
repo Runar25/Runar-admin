@@ -179,7 +179,7 @@ není příležitostné a může zahrnovat zvláštní kategorie). Správce: Agn
 tabulka „What is held“ v `v2/runar-privacy.html` (EN i IS) — tady se neopisuje; tady jen účel → základ → příjemci → přenos.
 | účel | údaje (druh) | základ | příjemci (zpracovatelé) | přenos mimo EHP |
 |---|---|---|---|---|
-| účet a přihlášení | e-mail, jméno a fotka z Google (`auth.users`), kód | smlouva | Supabase · Brevo · Google (přihlášení, spíš samostatný správce) | — / DPF |
+| účet a přihlášení | e-mail, jméno a fotka z Google (`auth.users`), kód · e-mail a čas žádosti o kód v prohlížeči zařízení nejvýš po dobu platnosti kódu (`runar_auth_code`, od 2026-12-17; veřejně „your sign-in“ v odd. 6) | smlouva | Supabase · Brevo · Google (přihlášení, spíš samostatný správce) | — / DPF |
 | čtení, deník, Ask | jméno (volitelné), volby, volná otázka (⚠️ může být čl. 9), den + měsíc narození, text čtení | smlouva · otázka jen s výslovným souhlasem (čl. 9 odst. 2 a, od 2026-10-12; do té doby tu stálo „čl. 9 nevyřešen“) | OpenAI · Anthropic (záloha) · Supabase | SCC (OpenAI, Anthropic) |
 | hlas | text čtení, uložené audio | smlouva | ElevenLabs · Supabase | DPF + SCC |
 | kredity a limity | zůstatky, měsíční jednotky, `credit_ledger`, `voice_usage`, `model_usage` · IP adresa krátce při uplatnění kódu karty (`rate_limits`, od 2026-10-13 v zásadách) | smlouva · oprávněný zájem (účetnictví, prevence zneužití) | Supabase | — |

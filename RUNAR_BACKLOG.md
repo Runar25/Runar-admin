@@ -1211,7 +1211,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
 
 ### Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-17, CODE-read V4; hotové: a90168bb)
-- [ ] **Přihlášení kódem: tester se nedostal dovnitř** (8a780beb, 2026-12-17 12:56). Ověřeno v DB: účet ze seznamu testerů si v 12:48:23 vyžádal kód, kód zůstal
+- [x] ✅ *(opraveno 2026-12-17 54f8ddf — e-mail a čas žádosti v zařízení na dobu platnosti kódu, po načtení okno u políčka, políčko i při čekání, „kód vypršel“ z času, věta o spamu EN + IS · ověřeno 2026-12-17: prohlížeč lokálně s podvrženým odesláním (nové načtení → políčko s fokusem, špatný / prošlý kód, zpět, prošlý po startu) a `verify_prihlaseni_kodem.js` 9 stavů)* **Přihlášení kódem: tester se nedostal dovnitř** (8a780beb, 2026-12-17 12:56). Ověřeno v DB: účet ze seznamu testerů si v 12:48:23 vyžádal kód, kód zůstal
   nepoužitý a žádné přihlášení nevzniklo. Poslední úspěšné přihlášení kódem kohokoli je z týdne 2026-11-09, takže nic novějšího nedokládá, že cesta
   funguje. Owner 2026-12-17: e-mail dostala, ale kód neměla kam vložit.
   **Příčina zopakovaná na živé stránce** (odeslání jen napodobené): po žádosti o kód a novém načtení stránky se okno samo neotevře a po otevření

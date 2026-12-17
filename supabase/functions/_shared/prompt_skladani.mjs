@@ -1265,7 +1265,8 @@ const UI_TEXT = {
     auth_email_lbl:       'YOUR EMAIL',
     auth_email_ph:        'your@email.com',   // 2026-10-12: zástupný text pole — do té doby jen natvrdo v HTML, v IS anglicky (CODE-read)
     auth_code_send:       'SEND CODE',
-    auth_code_sent:       'A code is on its way to {email}. Enter it here.',
+    auth_code_sent:       'A code is on its way to {email}. Enter it here. If it does not arrive, check your spam.',   // 2026-12-17: + spam (8a780beb)
+    auth_code_expired:    'That code has expired. Ask for a new one.',   // 2026-12-17: podle času žádosti (Supabase nerozliší)
     auth_code_lbl:        'CODE',
     auth_code_enter:      'ENTER',
     auth_code_back:       'Use a different email',
@@ -1888,7 +1889,9 @@ const UI_TEXT = {
     auth_email_lbl:       'NETFANGIÐ ÞITT',
     auth_email_ph:        'nafn@dæmi.is',   // 2026-10-12: vzor příkladové adresy (jméno@příklad.is); „dæmi“ korpus 388 353
     auth_code_send:       'SENDA KÓÐA',
-    auth_code_sent:       'Kóði var sendur á {email}. Sláðu inn kóðann hér.',
+    // 2026-12-17 Greynir čisté; korpus „skaltu athuga“ 245 · „ruslpóstinn“ 145 · „hann berst ekki“ 24 · „er runninn út“ 688
+    auth_code_sent:       'Kóði var sendur á {email}. Sláðu inn kóðann hér. Ef hann berst ekki skaltu athuga ruslpóstinn.',
+    auth_code_expired:    'Kóðinn er runninn út. Biddu um nýjan.',
     auth_code_lbl:        'KÓÐINN',
     auth_code_enter:      'GANGA INN',
     auth_code_back:       'Nota annað netfang',
