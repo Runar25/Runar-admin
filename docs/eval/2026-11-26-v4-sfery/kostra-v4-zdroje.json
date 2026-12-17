@@ -2222,6 +2222,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H187": {
+   "typ": "otázka",
+   "overeno": "celá zpráva čtena; 8. míří na můj bod 8 ze zprávy o hlášeních (✦ jen pro někoho × pro každého). První dvě věty jsou otázka („nebo je to jinak?“), ne rozhodnutí: H183 („myslenka je pro kazdeho!! vzdy byla“) platí dál, karta myšlenky má otevřený bod 87 (✦ a Zrcadlo pod sebou, zkusit na Kenazu). Druhá polovina je pokyn k příčině: oprava H183 prošla jedním dokumentem a v rozcestníku V4 zůstalo „(Rune Seeker)“, protože kontrola definic karty V4 nečetla.",
+   "otazka": "„nebo je to jinak?“ — nezodpovězeno; odpověď dá až zkouška na Kenazu s oběma pod sebou (karta myslenka.md, otevřený bod 87)",
+   "vyklad": "A question, not a decision: since Standard and Premium have the Mirror, is the thought alone in fact only what Rune Seeker sees, or do the higher accounts see both? Open until both are shown together on Kenaz. The second half is an instruction: correcting one document while another keeps the old sentence fixes nothing; the cause must be removed (one place for who gets what, and a check that reads the V4 cards).",
+   "puvod": {
+    "otisk": "cce31f9f5ec6",
+    "kde": [
+     "2026-12-17 23:00 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   },
+   "vaha": "direction"
   }
  }
 }

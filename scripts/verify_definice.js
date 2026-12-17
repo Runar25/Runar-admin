@@ -12,7 +12,7 @@
 //      značka téhož ID v žádném jiném sledovaném souboru;
 //   2. věta, která pojem definuje jinak (vzory `nesmi`), se v kánonu, paměti, kódu a na webu neobjeví — kromě řádku, který
 //      ji popírá (ne, není, nebude, nikdy, bez, not, never…) nebo odkazuje na definici (definice:ID / název bloku).
-// KDE: kořenové *.md kromě RUNAR_DECISIONS.md a RUNAR_EVAL_LOG.md (append-only historie) · memory/*.md · docs/postup-obraz.md ·
+// KDE: kořenové *.md kromě RUNAR_DECISIONS.md a RUNAR_EVAL_LOG.md (append-only historie) · memory/*.md · docs/postup-obraz.md · karty kostry (kostra/, rozcestník a karty V4) · hesla run docs/runy (bez záznamu pokusů) ·
 //   docs/projekt-mapa.md · v2/*.js a v2/*.html (prompt a text pro uživatele) · web/site/**/*.html.
 // NETVRDÍ: že najde každý rozpor — jinými slovy napsaná jiná definice projde. Proto má každý pojem i SPOUŠŤ: uz_vime.js
 //   (běží před každým návrhem, Stop-hook ho vyžaduje) při shodě vytiskne platnou definici jako první, ať ji session vidí
@@ -35,6 +35,11 @@ function soubory() {
   for (const f of fs.readdirSync(ROOT)) if (/\.md$/.test(f) && !/^RUNAR_(DECISIONS|EVAL_LOG)\.md$/.test(f)) add(f);
   try { for (const f of fs.readdirSync(ROOT + 'memory')) if (/\.md$/.test(f)) add('memory/' + f); } catch (e) {}
   add('docs/postup-obraz.md'); add('docs/projekt-mapa.md');
+  // 2026-12-17 (CODE-read, owner H187: „tohle je komentoani a opravovani niceho. jak to ze se to deje“): karty kostry, rozcestník a karty V4,
+  // hesla run a postupy jsou kánon, ale kontrola je nečetla — v rozcestníku V4 proto po opravě H183 zůstalo „✦ (Rune Seeker)“.
+  add('docs/postup-zivotni-runa.md'); add('docs/eval/2026-11-26-v4-sfery/kostra-v4.md');
+  const slozka = (d, re) => { try { for (const f of fs.readdirSync(ROOT + d)) if (re.test(f)) add(d + '/' + f); } catch (e) {} };
+  slozka('kostra', /\.md$/); slozka('docs/eval/2026-11-26-v4-sfery/kostra-v4', /\.md$/); slozka('docs/runy', /^(?!.*\.zkouseno\.md$).*\.md$/);
   try { for (const f of fs.readdirSync(ROOT + 'v2')) if (/\.(js|html)$/.test(f)) add('v2/' + f); } catch (e) {}
   const web = (d) => { let e; try { e = fs.readdirSync(ROOT + d, { withFileTypes: true }); } catch (_) { return; }
     for (const x of e) { if (x.isDirectory()) web(d + '/' + x.name); else if (/\.html$/.test(x.name)) add(d + '/' + x.name); } };

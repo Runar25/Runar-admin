@@ -267,6 +267,30 @@
     "(výklad|spread|vyklad)\\p{L}*[^\\n]{0,30}(nemaj\\p{L}*|bez|without|no)\\s+(myšlenk\\p{L}*|✦|thought)"
    ],
    "proc": "owner 2026-12-13: „myslanka je ve vsech ctenich uz dlouho“ — CODE-read ve zprávě ownerovi napsal, že je ✦ od 2026-12-03 ze všech výkladů pryč; platí 2026-12-06 (6) a kód (`_THOUGHT_SOURCE`, `THOUGHT_LINE_VYKLAD`)"
+  },
+  {
+   "id": "who-gets-what",
+   "nazev": "Who gets what",
+   "vlastnik": "docs/eval/2026-11-26-v4-sfery/kostra-v4.md",
+   "spoust": [
+    "myšlenka",
+    "myslenka",
+    "✦",
+    "thought",
+    "zrcadlo",
+    "mirror",
+    "lucerna",
+    "lantern",
+    "rune seeker",
+    "standard",
+    "premium"
+   ],
+   "nesmi": [
+    "(✦|thought|myšlenk\\p{L}*)[^\\n]{0,60}(only|just|jen|pouze)\\s+(for\\s+|pro\\s+)?(the\\s+)?Rune\\s*Seeker",
+    "(✦|thought|myšlenk\\p{L}*)[^\\n]{0,90}\\(Rune Seeker\\)",
+    "Rune\\s*Seeker\\p{L}*\\s+(only|jen|pouze)[^\\n]{0,30}(✦|thought|myšlenk\\p{L}*)"
+   ],
+   "proc": "owner 2026-12-17: „myslenka je pro kazdeho!! vzdy byla“ (H183) a téhož dne „tohle je komentoani a opravovani niceho. jak to ze se to deje“ (H187) — H126 zapsalo náčrt jako „✦ jen Rune Seeker“, oprava prošla jedním dokumentem a v rozcestníku V4 zůstalo „(Rune Seeker)“; karty V4 kontrola definic do té doby nečetla"
   }
  ]
 }

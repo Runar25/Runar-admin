@@ -507,6 +507,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-17, k mým bodům 7 a 12): *„7. tohle miprijde jako dulezite rozdeleni. tyhle informace by meli mit sve misto tak aby ctenari, nebo tvoje kritika byl spravna a vime to hned. je to jasne bez dalsiho zkoumani je to tak?“* · *„12. jak lepe popsat jak by mela dennir una vypadat. tak aby jste to chapali a hlevne to vedeli!!“* · *„doufam ze vsechno co ted zapisujes je v souladu s tim co delal tune proti chaosu. pokud neco neni v systemu jednoduse rozpoznatelneho tak najit reseni, a udelat to jeste lepe.“*
 186. **Definovat útěchu a všechna sporná místa podle toho, co věta dělá; pravidla přeháníme**
      (2026-12-17, k mé otázce 8): *„musime si definovat utechu. co pro tebe znamena utecha. rekneme se ti presne na tomhle prikladu stilness in not failure. je to jen utecha nebo to nabiva i jine stavy? chapou to vsichni lide stejne? jako utechu. myslim, ze musime udelat definice pro vsechny konfliktni situace, kdy se preme co to zname a jestli je to jeste v pohode nebo ne. uz nekolik jsem ti opravoval, jelikoz jsi to prehanel. a proto poradna hluboka anazlyza je za potrebi. i pro ostatni veci.“*
+187. **Mají Standard a Premium ✦ i Zrcadlo, nebo Zrcadlo místo ✦? Oprava jednoho dokumentu není řešení: najít, proč se totéž opravuje znovu**
+     (2026-12-17, k mému bodu 8 „jeden dokument ještě tvrdil, že ve V4 je ✦ jen pro Rune Seekera; opraveno“): *„standard a premium maji v zakladu zrcadlo takze technicky ho ma fakt jen rune sekker. nebo je to jinak? tohle je komentoani a opravovani niceho. jak to ze se to deje. najdi reseni a udelje nejlepe jak to jde!“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
