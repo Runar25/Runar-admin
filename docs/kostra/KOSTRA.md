@@ -170,7 +170,7 @@ Pokusy na této části: P07 (v produkci)
 
 ## Registr vad (hlášení → vada: docs/kostra/hlaseni.json; `node scripts/verify_kostra.js --vady`)
 
-Hlášení celkem 374: k vadě čtení 98, mimo čtení 276 (UI 80, chvála 76, islandština 25, chyba appky 22, texty appky 19, jiné 13, runa dne 13, návrh 4, hlas 4, výklady 4, spready 3, model 3, popis runy 2, dotaz 2, upozornění 2, nejasné 1, krize 1, pokyn ownera, ne vada čtení 1, pochvala, bez vady 1).
+Hlášení celkem 379: k vadě čtení 98, mimo čtení 281 (UI 80, chvála 76, islandština 25, chyba appky 22, texty appky 19, runa dne 15, jiné 13, návrh 4, hlas 4, výklady 4, spready 3, model 3, popis runy 2, dotaz 2, upozornění 2, nejasné 1, krize 1, pokyn ownera, ne vada čtení 1, pochvala, bez vady 1, přihlášení 1, UI výkladu 1, nápad k heslu Ansuz 1).
 
 | vada | část | vzniká | stav | hlášení | poslední | po opravě |
 |---|---|---|---|---|---|---|
