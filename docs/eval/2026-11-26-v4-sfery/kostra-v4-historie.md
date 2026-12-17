@@ -500,6 +500,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 183. **✦ je pro každého, vždy byla; runa dne krátká, k zamyšlení na den; co jsme netestovali, neví nikdo — víc variant, testovat, vyřadit; ve výkladu jedna runa nese střet a ostatní rámují, otázka runy se nezodpoví; Lucerna 2 střídá čtyři druhy otázky; Zrcadla runy projdou kontrolou pokrytí**
      (2026-12-17, odpovědi na mé otázky 12–17 k souhrnu Gemini): *„12. dnesni runa dne zni moc dlouze. trochu zni jako neni spatna, ale ma to byt spis neco nad zamysleni pro tento den. ale ja se ted zase jen opakuju.“* · *„13. myslenka je pro kazdeho!! vzdy byla. neco jsi spatne pochopil kdyz rikas ze jesem to rekl. najdi presne co jsem rekl!“* · *„14. zrcadlo jsme jeste nezkouseli takze neni potreba urcovat co je lepsi kdyz to nevim. plati i u ostatnvich casti. pokud jsme to netesovali tak nikdo nevi. takze radsi vice variant, tesovat a vzradit co nesedi.“* · *„15. pokud je to dobry smer tak ano. 16. ano 17. pokud je to dobry napad tak ano.“*
 
+184. **Hvízdání z appky pryč; pět posunů (prožitá chvíle · obě strany oprávněné · každá strana tím, o co přijde · nic, co by někdo popřel · dost časté, aby se v tom člověk poznal) platí pro každé napětí a přepíšou se jimi ostatní napětí Kenazu; vějíř: teď jen situace v hesle k významům, klepnutí v appce až po V4; uhlíky S3, hobliny S2, prázdná židle S1, horký pramen, „ruce si pamatují“ a lampa nad ponkem zůstanou mimo**
+     (2026-12-17, odpovědi na mé otázky 1–4): *„1. ano 2. ano 3. ano 4. ano“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

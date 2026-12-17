@@ -1756,14 +1756,12 @@
    "puvod": {
     "otisk": "982bafa20844",
     "kde": [
-     "2026-11-26 20:53 session 12b7cce8",
-     "2026-11-27 16:20 session 19d97179",
-     "2026-12-02 19:12 session 19d97179",
      "2026-12-13 18:06 session 19d97179",
      "2026-12-15 17:29 session 19d97179",
+     "2026-12-17 18:53 session 19d97179",
      "Gemini „Sféry runového výkladu“ výměna 26"
     ],
-    "nejnizsi_shoda": 0.36,
+    "nejnizsi_shoda": 0.37,
     "priznaky": [
      "nenalezeno"
     ]
@@ -2176,6 +2174,20 @@
     "priznaky": [
      "nejistota"
     ]
+   }
+  },
+  "H184": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; čtyři „ano“ odpovídají na mé čtyři číslované otázky z téže hodiny (hvízdání, pět posunů, vějíř, sféry obrazů)",
+   "vyklad": "Four decisions. (1) The kettle continuation \"the whistle gets into every movement\" is removed from the app now; the continuation \"the kettle comes off the heat\" stays. (2) Every tension is written by five shifts: start from a lived moment, not a principle; both sides are fair and neither is the right way; each side is named by what it would lose; no claim someone could deny about themselves; it happens often enough that a person recognises it. The other tensions of Kenaz are rewritten by them. (3) Open fan: for now only content — every life situation in a rune entry is linked to the meaning (M) it shows; the fan hangs on the meaning of the reading, not on a word in the text, with its ribs drawn from a larger supply; the tap in the app comes only after the V4 single reading works. (4) Kenaz images: embers under the ash to Keeping the Flame, shavings from the blade to Taking Shape, the lamp with the one empty chair to What the Light Shows; the hot spring, \"the hands remember the work\" and the single lamp over the workbench stay outside, because they carry no event of Kenaz.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "0602b60c5f5e",
+    "kde": [
+     "2026-12-17 18:58 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
    }
   }
  }
