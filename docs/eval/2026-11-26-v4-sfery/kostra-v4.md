@@ -33,9 +33,9 @@ with commits in the last 14 days that is neither on a card nor on the table · a
 
 ## Goal and circle
 - V4 is **a new way of reading**, not another version of the v2 prompt. Rúnar stays; whether he changes, we will see (H1, H11). From v2 we take only what holds up.
-- **Circle** (H66–H68, H101, H102, H106; continuity check [`kruh-rozbor.md`](kruh-rozbor.md) section 18): the **rune of the day** catches attention → click → a **single reading of the same sphere** shows the situation the morning line came from → depending on the tier (H126) the **thought ✦**, or
+- **Circle** (H66–H68, H101, H102, H106; continuity check [`kruh-rozbor.md`](kruh-rozbor.md) section 18): the **rune of the day** catches attention → click → a **single reading of the same sphere** shows the situation the morning line came from → the **thought ✦** for everyone (H183), from Standard also
   the **Mirror**, which translates the story into a general human situation → **Lantern 1** shines into the part of life the person chooses, **Lantern 2** offers distance (H122, H123) → **journal and week** bring the person back to the next rune of the day. Everything is joined by the **sphere**.
-- **Who gets what** (H126): Rune Seeker the reading and ✦ · Standard the reading, the Mirror and Lantern 1 · Premium also Lantern 2.
+- **Who gets what** (H126, H183): everyone the reading and ✦ · Standard also the Mirror and Lantern 1 · Premium also Lantern 2.
 - **Each part adds something new and goes deeper**, none repeats the previous one (H101), not even in other words. People carry heavy things inside and they cannot be seen on them: each must find them and take them off alone; we only shine a light and show a direction, without anxiety (H128). The goal is that people come back because they take something away from the app (H11).
 - **What we want to pass on** (H91): runes in today's clothes, which gently lead a person to look at ordinary life experience differently too. When the person asks how they should see it, that is the moment **to show them directions**. The first theme is an open cycle, that is
   a thing put off for later; more will follow. Whether it works, we are only finding out (H99). The image is only a form for making the reading more interesting and bringing Icelandic nature into it (H108).

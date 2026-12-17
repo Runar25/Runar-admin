@@ -7,7 +7,7 @@
 ## Valid in V4 — flow
 | what | rule and why | state |
 |---|---|---|
-| flow | emotion (optional) → draw → choice of **sphere**, or none, or leave it to Rúnar → image of the sphere → reading → Rune Seeker ✦ · Standard Mirror and Lantern 1 · Premium also Lantern 2 (H126) → save | 🔶 flow |
+| flow | emotion (optional) → draw → choice of **sphere**, or none, or leave it to Rúnar → image of the sphere → reading → ✦ for everyone · Standard also the Mirror and Lantern 1 · Premium also Lantern 2 (H126, H183) → save | 🔶 flow |
 | sphere ≠ image | the person chooses the sphere, Rúnar the image under it (H13) | ✅ |
 | from the rune of the day | the choice is skipped: the reading of its sphere opens at once, even if the person has read it already (H68) | ✅ |
 | inputs | there will be no inputs before the reading other than emotion (H103); the "what you seek" choice was to go into Ask (H19), whether it will still exist is open (48, Lantern card) | ✅ |
@@ -32,7 +32,7 @@ The owner accepted the dramaturgy on 2026-12-03 as a correction from Gemini (H57
 | 4 closing point | an open, impersonal question **inside the image** (H57, H127), belonging to the branch from sentence 3. It is always in the reading, even when Lantern 2 has its own; that one asks about the real day. It must not repeat ✦ (H104). Only here may emotion act ([emoce.md](emoce.md)) | 🔶 |
 | 4 — turning point | that it should ask about the turning point is Gemini's proposal; the owner does not know how exactly it should sound (H90) | 🔶 |
 | 4 — set of tensions | **hypothesis to test (H69):** the same image should end with a different conclusion next time (4J10). For each sphere a **set of tensions** for sentence 4 and one drawn by lot per reading; the base is at least one tension per sphere (Kenaz A–H has it), then more (H72) | 🔶 unverified — the test will show |
-| 4 → onward | that sentence 4 leads into the Lantern (formerly Ask) is Gemini's version to test (H65); today ✦ or the Mirror stands between them (H126) | 🔶 |
+| 4 → onward | that sentence 4 leads into the Lantern (formerly Ask) is Gemini's version to test (H65); today ✦ (and from Standard the Mirror) stands between them (H183) | 🔶 |
 | vocabulary cage | **problem** (H89): with Kenaz everything revolved around words of fire and that limits us; it can be said otherwise too | ✅ problem |
 | cage — solution | lab proposal, not confirmed by the owner: things from the image only in sentences 1 and 3, the other sources speak about the person; rather than forbidding words, we do not give them to the model at all. Each sentence gets its own input so that two readings of the same rune do not sound the same (H20) | 🔶 running for Kenaz |
 | person | **not decided**: it will be tried without "you" (H27) and with "you" as an observer (H46); the image sets the reader's role. Kenaz readings in the app today have "you" | 🔶 being tried (24) |

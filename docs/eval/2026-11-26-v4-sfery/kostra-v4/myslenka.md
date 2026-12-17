@@ -22,18 +22,19 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 ## Valid in V4
 | what | rule and why | state |
 |---|---|---|
-| who has it | **Rune Seeker; from Standard up the Mirror replaces it**, so that two general sentences do not stand one under the other (H126) | ✅ |
+| who has it | **everyone who gets a reading** (H183); from Standard up the Mirror comes after it, so the two must not say the same thought (how they differ: open 87) | ✅ |
 | source | each sphere gets a written **principle** — how to look at the matter one step further than the action of the image shows (with the grain in the shoe: look one step ahead, not only at the pain under the heel). The rune of the day is written in advance from the principle and the model composes ✦ from it. The source is the principle of the sphere, not the Collection (H66) | ✅ direction |
 | content | must not sum up the image or repeat sentence 4 — it is **the deeper meaning without the image**, no things from the scene; it adds a direction that is not in the image (H78, H104) | ✅ |
 | shape | a question or observation of up to 12 words, without a command (4J3); without a tag stuck on for the reader ("…including you"), the reader draws the conclusion alone (H93); the thought stays one short sentence (H167) | ✅ |
 | mood | ✦ does not change with the mood (H119) | ✅ |
-| spreads | V4 for spreads only after single; the same split by tier holds there (H126, card [vyklady.md](vyklady.md)) | ✅ postponed |
+| spreads | V4 for spreads only after single; the same layers hold there (H183, card [vyklady.md](vyklady.md)) | ✅ postponed |
 
 ## Gaps and open
 | # | open | from |
 |---|---|---|
 | — | **the principles of the spheres are not written** and there is no test of ✦ from a principle | this card |
 | — | defect VD33 open: ✦ does not come from the rune or the reading (7 reports) | `docs/kostra/kostra.json`, `node scripts/verify_kostra.js --vady` |
+| 87 | **✦ and the Mirror one under the other** (Standard up, H183): ✦ is a principle without people, the Mirror a human situation; to be tried on Kenaz with both shown, so they do not repeat each other | owner 2026-12-17 |
 | 62 | **what Rune Seeker gets after ✦ in V4** — Lantern 1 starts only from Standard | Runar-read 2026-12-13 |
 | 58 | what is saved to the journal (✦ yes, the Mirror and the Lantern nowhere) | card [navrat.md](navrat.md) |
 

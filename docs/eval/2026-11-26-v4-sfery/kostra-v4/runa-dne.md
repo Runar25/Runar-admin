@@ -12,7 +12,7 @@
 | source | an observation or question from the **tension of the sphere**, behind which the person finds more possibilities, good and hard; only the reading shows the situation (H66, H67, H77) | ✅ |
 | task | to catch the person, stay in their head through the day and make them want a reading (H11); the person should recognise themselves in it without it claiming anything about them (H125) | ✅ |
 | two kinds | a sentence about the meaning of the rune itself and a sentence aimed at a sphere (H121); the sphere sentence leads to a single reading of the same sphere (H68), the rune sentence to a single reading with a choice of sphere (H121) | ✅ |
-| length and source of the text | may be longer, around 20 words (H121, changes 10–16 from H67); 3–5 sentences, third person to begin with, from the library without a model call and therefore free; never repeated to the same person (H7, H67) | ✅ |
+| length and source of the text | **short and striking, something to think about for this day** (H125, H183): one sentence, at most around 20 words (H121); the 3–5 is the number of different sentences in the library, not the length of one (H121 point 4); third person, from the library without a model call and therefore free; never repeated to the same person (H7, H67) | ✅ |
 | Kenaz | three praised sentences are the style model ([`../runa-dne.md`](../runa-dne.md) section 11); the owner wanted to deploy V4 for Kenaz (H114), on 2026-12-10 he postponed it | ✅ postponed |
 
 ## Gaps and open

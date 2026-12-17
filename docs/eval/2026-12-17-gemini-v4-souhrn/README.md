@@ -100,7 +100,7 @@ nikdy slovník pro uživatele [RK] AR:610–650. Titrace hloubky **proklikem čl
 
 ---
 
-## 4. Sbírka textů — zachováno, bez duplicit
+## 4. Sbírka textů — zachováno, bez duplicit (SUROVINA, neověřeno: pisatel odsud nebere bez schválení)
 
 Doslova, v původním jazyce. **Síla** = proč stojí za zachování; **oprava** = co by potřeboval, než by šel kamkoli dál. Stav: ✅ owner
 pochválil · — bez verdiktu. Odmítnuté ownerem jsou v oddílu 5, ne tady. Stejné nebo skoro stejné znění = jedna položka se všemi zdroji.
@@ -303,3 +303,32 @@ Sám vyhodnotit umím všechno výš kromě textů, které v repu **nejsou doslo
 Pokud je chceš mít zachované doslova, stačí je sem vložit (nebo dát odkaz, který jde otevřít); předávat mu kvůli tomu celý souhrn není potřeba.
 Kdybys chtěl jeho vlastní syntézu, smysl by měla jen otázka: *„Tady je souhrn (oddíly 1–3). Co z tvých návrhů v něm chybí nebo je
 převyprávěné špatně?“* — jako kontrola, ne jako nový systém.
+
+---
+
+## 8. Owner k otázkám 12–17 a posudek Gemini na tento souhrn (2026-12-17) — H183
+**Owner:** 12 runa dne zní moc dlouze, má být něco k zamyšlení pro tento den · 13 *„myslenka je pro kazdeho!! vzdy byla“* · 14 netestované nikdo
+neví, radši víc variant, testovat a vyřadit (platí pro všechny části) · 15 ano, je-li to dobrý směr · 16 ano · 17 ano, je-li to dobrý nápad.
+
+**Co jsem dohledal a opravil:**
+1. **✦:** tvoje slova byla náčrt (*„Tohle je jen rychly nacrt v tuhle chvily“*, zdroj-gemini-psychologie-zrcadleni ř. 641–643) a věta
+   *„…lehci verze zrcadla kterou dostanou az vyssi ucty standard a premium“* (zdroj-gemini-sfery-vykladu ř. 1371) říká, že vyšší účty dostanou
+   **Zrcadlo**. H126 z toho udělalo „✦ jen Rune Seeker“ a já to v otázce 13 citoval jako tvé slovo. Opraveno: ✦ pro každého, Zrcadlo od Standardu
+   po ní (karty myslenka, zrcadlo, lucerna, single, vyklady, rozcestník; H126 přebito v tom jediném bodě). Kód to tak dělá už dnes.
+2. **Runa dne:** *„3-5 muze byt ten pocet“* (2026-12-09) byl počet návrhů, ne počet vět; karta z toho udělala „3–5 vět“ a „smí být delší“.
+   Tvoje slova k délce jsou v rozhovoru s Gemini: *„Kratke uderne a spousta lidi se v tom pozna“* (H125) a *„ma spis na prvni pohled zaujmout“*.
+   Karta teď: krátká a úderná, k zamyšlení na den, jedna věta, nejvýš kolem 20 slov; 3–5 = počet různých vět v knihovně.
+3. **15:** dobrý směr — pokusy P23/P24 ukázaly přesně to, před čím pojistka chrání (třetí runa jako samostatná reakce). Zapsáno do `vyklady.md` jako ➜.
+4. **16:** zapsáno do `lucerna.md` jako čekající nápad N8.
+5. **17:** jako nová chyba slepého čtenáře **ne** — zpětné ohýbání se děje v odpovědi na člověka, kterému text nesedí; V4 takovou odpověď zatím
+   nemá, čtenář by neměl co chytit, a výčitku už chytá E6. Šest typů otázek jako **kontrola pokrytí sady Zrcadel jedné runy** ano: `zrcadlo.md` N9.
+6. **14:** vzor Zrcadla neurčuju; Z1 i Z2 zůstávají jako varianty k testu.
+
+**Posudek Gemini na souhrn (vložený text) — co beru a co ne:**
+- ✅ **Přeregulování:** sečteno je to přes deset sad a matic na pár vět; souhlasí s H177 a „120 kontrol nic neříká o textu“. Proto jsem z bodů 15–17
+  do karet dal jen dvě pojistky výkladu a dva čekající nápady; zbytek zůstává surovina.
+- ✅ **Oddíl 4 je surovina, ne zdroj** — pisatel ho nedostane (balíček `zdroje.js` laby nenese); doplněno do nadpisu oddílu 4.
+- ✅ UX věci (Explored, Save with a note) nejsou pravidla textu — v kartě nejsou, zůstávají jen v souhrnu.
+- ✖ **„4 světy“** z novějších debat o encyklopedii — v repu ani v našich rozhovorech nic takového není (`uz_vime.js "4 světy"`: jen jeho text).
+- ✖ Jeho odpovědi na otázky 2 a 3 (potvrdit H126; kombinovat Z1 a Z2) — owner rozhodl jinak (13, 14).
+- ➜ Jeho poznámka k těžkým runám v Zrcadle (opora napřed nesmí být útěcha) je správná a už ji říká karta (`zrcadlo.md` ř. 11: „It is neither comfort nor praise“).

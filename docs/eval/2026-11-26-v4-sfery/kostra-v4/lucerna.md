@@ -2,7 +2,7 @@
 
 **State:** MOVING → [`../retezec-gemini.md`](../retezec-gemini.md) (CODE-read 2026-12-13: Lantern 2, exchanges 32–35 with Gemini).
 **What it is:** two steps after the Mirror. Lantern 1 shines into a part of life the person chooses, Lantern 2 offers distance (H123).
-**Before it:** Mirror ([zrcadlo.md](zrcadlo.md)) · **after it:** journal ([navrat.md](navrat.md)) · **who has it:** Lantern 1 from Standard up, Lantern 2 in Premium (H126, formerly H10).
+**Before it:** Mirror ([zrcadlo.md](zrcadlo.md)) · **after it:** journal ([navrat.md](navrat.md)) · **who has it:** Lantern 1 from Standard up, Lantern 2 in Premium (H126; ✦ for everyone, H183).
 
 ## Valid in V4
 | what | rule and why | state |
@@ -31,6 +31,7 @@
 | no. | idea | from | how to try it |
 |---|---|---|---|
 | N1 | **in-breath:** the Lantern once offers breath or focus, only as an image, not an instruction | owner to Gemini, `owner-slova-gemini.json` (the owner suggested some focus, or breathing exercises) | 3 Lantern 2 texts and the blind reader on instruction (E5) |
+| N8 | **four kinds of question in Lantern 2, taken in turn:** noticing a signal · measure · direction · room ("By what will today show the moment when…?" · "How much strength does this really need, against how much it gets?" · "Where would the movement turn if nobody pushed it?" · "What loosens if one thing stays unfinished today?"), so that 68 spheres do not end on one question | Gemini (summary lab 2026-12-17, section 4.6 P6); owner yes (H183) | write Lantern 2 for three spheres of Kenaz, one kind each, and read them side by side |
 | N2 | **what exactly interests you:** in the area of work and creating, the person specifies the field (a painter looking for inspiration) | same place | compare the answer with and without the specification |
 
 ## In the app today

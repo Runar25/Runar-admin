@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-17 18:53:54",
+ "session": "19d97179-39e7-4098-bebb-c437e7df8e6e",
+ "lane": "CODE-read",
+ "citace": "7. to ze to neni faileru orece samo o sobe neni utecha nebo jo? a zalezi na kontextu nebo ne?\n12. dnesni runa dne zni moc dlouze. trochu zni jako neni spatna, ale ma to byt spis neco nad zamysleni pro tento den. ale ja se ted zase jen opakuju. je v gemini textech nebo jsme to rikal tobe a nebavi me to porad dokola opakovat. najdi to!\n13. myslenka je pro kazdeho!! vzdy byla. neco jsi spatne pochopi",
+ "co": "Ownerova slova o ✦ a runě dne jsme zapsali špatně a pak se ho na ně ptal znovu. ✦: náčrt („Tohle je jen rychly nacrt“) a věta, kde „kterou“ znamená Zrcadlo, se v H126 staly rozhodnutím „✦ jen Rune Seeker“; já ho pak citoval, jako by to řekl. Runa dne: „3-5 muze byt ten pocet“ (počet návrhů) se v kartě stal „3–5 vět“, a „krátké úderné“ (H125) ustoupilo „smí být delší“ — proto zní dlouze a owner to opakuje.",
+ "kde_bydlelo": "docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-psychologie-zrcadleni-2026-12-09.md ř. 641–643; zdroj-gemini-sfery-vykladu-2026-12-10.md ř. 1148, 1371; session 12b7cce8 2026-12-09 20:23 bod 4; karty myslenka.md ř. 25, runa-dne.md ř. 15",
+ "trida": "jiné",
+ "zabrani": "Před otázkou na ownerovo slovo spustit citace_ownera.py --ukaz na ten řádek (ukáže „nacrt“, „mozna“ a na co odpovídal) — dnes jsem se ptal z karty, ne ze zdroje. Návrh kontroly: verify_kostra_v4 ať zastaví H typu rozhodnutí, jehož citace je jen „souhlasím / pouzijeme“ k odpovědi Gemini, nebo nese příznak náčrtu (BACKLOG).",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

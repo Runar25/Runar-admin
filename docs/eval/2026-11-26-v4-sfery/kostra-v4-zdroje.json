@@ -1374,7 +1374,10 @@
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []
-   }
+   },
+   "prekonano": [
+    "H183"
+   ]
   },
   "H127": {
    "typ": "rozhodnutí",
@@ -2155,6 +2158,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": [
      "otázka"
+    ]
+   }
+  },
+  "H183": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; 12–17 odpovídají na mé otázky 12–17; 7. je otázka na mě; „pohled na dokument od gemini“ uvádí vložený text Gemini, ten není ownerovo slovo. K 13.: ownerova dřívější slova byla náčrt („Tohle je jen rychly nacrt“, zdroj-gemini-psychologie-zrcadleni P:641–643) a věta S:1371 „lehci verze zrcadla kterou dostanou az vyssi ucty“ — „kterou“ = Zrcadlo; H126 to zapsalo jako ✦ jen pro Rune Seekera. Kód dnes dává ✦ všem tierům kromě návštěvníka (TIERS.*.reading_thought). K 12.: „3-5 muze byt ten pocet“ (2026-12-09) byl počet návrhů, ne vět.",
+   "otazka": "15. a 17. „pokud je to dobrý směr / nápad“ — posoudil jsem sám: 15 ano (pokusy P23/P24), 17 jen kontrola pokrytí Zrcadel, ne nová chyba slepého čtenáře (pravidlo 6 pokynu)",
+   "vyklad": "The thought (✦) is for everyone who gets a reading and always was; from Standard up the Mirror comes after it and must not repeat it. The rune of the day is short and striking, something to think about for this day; today's is too long. Whatever has not been tested, nobody knows which is better: write several variants, test them and drop what does not fit. In a spread one rune brings the clash and the others only frame it, and a question of the rune is never answered in the text. Lantern 2 takes four kinds of question in turn. A rune's Mirrors get a coverage check.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "1294d425b3f8",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
     ]
    }
   }

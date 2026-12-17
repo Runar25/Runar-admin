@@ -2,7 +2,7 @@
 
 **State:** STABLE — the direction and the form hold; nothing is in the app.
 **What it is:** after the reading the person symbolically turns it over and sees **one general human situation for the sphere** (H122).
-**Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, instead of ✦ ([myslenka.md](myslenka.md), H126).
+**Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, after ✦ ([myslenka.md](myslenka.md), H183).
 
 ## Valid in V4
 | what | rule and why | state |
@@ -23,6 +23,7 @@
 ### Waiting ideas
 | no. | idea | from | how to try it |
 |---|---|---|---|
+| N9 | **coverage check of a rune's Mirrors:** does each one still speak to a person who comes with direction · resistance · their own reaction · a blind spot · a resource · timing — and to a person who is doing well? Not every Mirror may end on a problem | Gemini (summary lab 2026-12-17, sections 1 and 4.4); owner yes (H183) | once the Mirrors of Kenaz exist: read the set against the seven questions, before the owner sees it |
 | N7 | **flowing narration** as the voice of the Mirror | `docs/zasobnik.md` no. 1; not into the life rune (H156) | one Mirror in both voices side by side |
 
 ## Sources
