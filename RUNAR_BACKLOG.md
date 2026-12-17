@@ -1210,6 +1210,20 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   dnešní delší texty (`supabase/functions/_shared/runa_dne_knihovna.mjs`) nemazat, přesunout jako statický text k runě. Ve čtení definice ani historický výklad nebude (kostra V4 H116).
 - [ ] **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
 
+### Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-17, CODE-read V4; hotové: a90168bb)
+- [ ] **Přihlášení kódem: tester se nedostal dovnitř** (8a780beb, 2026-12-17 12:56). Ověřeno v DB: účet ze seznamu testerů si v 12:48:23 vyžádal kód, kód zůstal
+  nepoužitý a žádné přihlášení nevzniklo. Poslední úspěšné přihlášení kódem kohokoli je z týdne 2026-11-09, takže nic novějšího nedokládá, že cesta
+  funguje. Doručení vidí jen Brevo (záznamy má owner). Vady v kódu: (1) věta po odeslání neříká podívat se do spamu (`auth_code_sent`); (2) špatný
+  i prošlý kód hlásí totéž (`auth_code_bad`); (3) adresa čekajícího kódu je jen v paměti stránky (`_authCodeEmail`, `v2/runar-auth.js`) — načte-li telefon
+  appku po návratu z pošty znovu, není kam kód opsat (nevyzkoušeno). CODE-tune.
+- [ ] **Runa dne: konec dnešního textu × V4 ze sféry** (11237845, vzor *„On a day like this, the space between hearing something and deciding what it
+  means is worth your attention.“*, Ansuz varianta 3). Rozpor: karta `runa-dne.md` zakazuje „today, notice…“, owner chválí větu s rámem dne. Návrh čeká na
+  ownera: táž věta vzniká z napětí sféry, rám dne smí, pokyn ne; runy bez schválených sfér dostanou větu o runě samé. Rúnar V4.
+- [ ] **Výklad: runy ve tvaru výkladu a zlatý text runy, kterou Rúnar právě čte** (7a9be37d). Dnes: ťuknutí na runu text zlatí (`_renderSegments`), hlas
+  ne; časy hlasu neukládáme (`elevenlabs-proxy` volá `/stream`). Návrh čeká na ownera: tvar výkladu nahoře, při hlasu svítí kámen, jeho místo a jeho text. CODE-tune.
+- [ ] **„Art of communication“ k Ansuz: myšlenka vyslovená, slyšená a pochopená jinak** (f18617ba owner *„Zjisti maximum … Líbí se mi ten název“*). Tři místa, kde se
+  význam změní: v hlavě → ve slově → v hlavě druhého. Rešerše a pak heslo Ansuz (význam bez obrazů, sféra). Rúnar V4.
+
 ### Hlášení z appky 2026-12-11 (načtena 2026-12-11, CODE-read)
 - [ ] **Konvice: druhá věta o jedné věci naráz nesedí** (188461b1 owner *„proč být takhle konkrétní. Někdo jich může dělat víc zaráz, proč prostě neříká, co je podstatné“*; čtení cb343ebb, totéž b25dbbbf). Session Rúnar V4.
 - [ ] **Písek v botě neodpovídá tomu, co owner řešil s Gemini** (9151a615 owner *„najít přesně moji konverzaci s Gemini na tento obraz a předložit mi ji, projedeme ji znovu celou“*; čtení 5ada5951). Session Rúnar V4.
