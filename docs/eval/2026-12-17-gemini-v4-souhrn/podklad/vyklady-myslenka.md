@@ -220,7 +220,7 @@
 2. Sféra = dvě protichůdné síly, název neprozradí obraz; pod ní 3–5 obrazů (S:71–92).
 3. Oba póly osy neutrální (Poddajnost ↔ Pevný tvar místo Tvárnost ↔ Ztuhlost), aby sféra nepředpokládala problém (S:400–407).
 4. Karta sféry: název (styl A, 2–4 slova, živý stav) + podtitul 1 věta oba póly bez obrazu a jeviště; analytická osa jen pro autory (S:553–568, 584–586, 862, 871–873); interní tag „kterou z 6 nevyřčených otázek sféra otevírá“ (S:371–374).
-5. Mapa 68 sfér pro 25 run + sebekritika 4 překryvů (Fehu×Nauthiz, Isa×Laguz, Algiz×Othala, Jera×Berkano) (S:605–728); později přiznal další: Under/Beneath the Surface/What Lies Beneath, Gebo bez přijímání (S:1223).
+5. Mapa 68 sfér pro 25 run + sebekritika 4 překryvů (Fehu×Nauthiz, Isa×Laguz, Algiz×Othala, Jera×Berkano) (S:605–728); později přiznal další: Under/Beneath the Surface/What Lies Beneath, Gebo bez přijímání (S:1223). <!-- check-docs:ok 2026-12-17 citace Gemini, jména run jeho, ne naše -->
 6. Pět „kamer“ obrazu F1 příroda bez člověka, F2 ruce při práci, F3 dvě fáze v čase, F4 makro detail, F5 setkání dvou sil; nejsilnější F3 a F4; pevná čtyřkombinace kamer na sféru; „teritorium živlů“ (oheň = Kenaz) (S:1057–1084).
 7. Pět dramaturgií 4 vět; vítěz F1+F4: věta 1 knihovna, 2 kotva runy uvnitř děje, 3 zlom z losu, 4 fyzický detail (S:1268–1307) — po ownerovi opraveno: věta 4 = otevřená otázka uvnitř obrazu (S:1405–1430, 1443–1446).
 8. Jméno runy ve větě 2 „velmi důležité“ — mentální most, bez definice (S:1418).
