@@ -77,7 +77,8 @@ word was moved (*keeps whole what has stopped*), as it advised. Third person thr
 he never speaks of himself. Every text passes the core rules 4J1–4J14 first.
 
 ### 7.1 Portrait
-**Label:** life rune · Isa · portrait (part 1) · version 3, tunes version 1 which the owner took as a start (H162) · V4 · proposal · from sections 1 and 2 (M1–M4).
+**Label: life rune · Isa · portrait · v3 (tunes v1) · V4 · proposal · package 20457e7c8f**
+From sections 1 and 2 (M1–M4) and the portrait v1 (H162).
 **Changed against version 1:** the weeks of birth added to the first paragraph · *whoever reaches out to help* instead of *strength* and the sentence about ice · the end.
 > Isa is a single line. Nothing branches from it, and nothing leads away. It belongs to the weeks when the light in the north hardly comes and the
 > year itself seems to stand still.
