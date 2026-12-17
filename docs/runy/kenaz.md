@@ -32,7 +32,8 @@ What happens in a life when Kenaz is there. No light, no fire, no torch: those a
 Three spheres; the names are understandable, and the owner said they are still being tested (H120). A sphere is one event between forces.
 No sphere of sickness, sore or fever (H8). v2 and the library still carry the labels S1–S7; the earlier S4–S7 became tensions under
 these three (D 2026-12-08 (6); which tension each became 🔧 by content: S5 → 3.1a, S4 → 3.3c, S6 → 3.3b, S7 → 3.3d).
-Wording of the events, situations, shadows and tensions: 🔶 (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md`, section 1 and 2).
+Wording of the events, situations and shadows: 🔶 (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md`, section 1 and 2). Tensions are written by
+the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): 3.3c approved, the others rewritten by them and waiting; their first wording is in the record (#151).
 
 ### 3.1 What the Light Shows (v2 label S1)
 **Event:** the small reach (V1) falls on what was there all along (V2), and what is seen stays seen (V4). 👤 *light that shows something we
@@ -40,8 +41,8 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 **Shadow:** rather not look; or see nothing but the flaw.
 | tension | one side | other side | state |
 |---|---|---|---|
-| a | nobody has looked | the real size of the thing | 🔶 |
-| b | knowing | not being able to stop seeing | 🔶 |
+| a | going on while it can still be borne | stopping, and seeing how big it really is | 🔶 v2 (H184) |
+| b | saying what was seen | keeping quiet, and seeing it every time | 🔶 v2 (H184) |
 
 ### 3.2 Taking Shape (v2 label S2)
 **Event:** the outline (V3) forms in the material (V5), which has a say of its own. 👤 *the chance to make, mend or change*.
@@ -49,8 +50,8 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 **Shadow:** force the plan through; or never begin.
 | tension | one side | other side | state |
 |---|---|---|---|
-| a | too little | too much | 🔶 |
-| b | all it could have been | the one thing it became | 🔶 |
+| a | one more cut that could make it | one more cut that could spoil it | 🔶 v2 (H184) |
+| b | keeping every way open | choosing one, and losing the rest | 🔶 v2 (H184) |
 
 ### 3.3 Keeping the Flame (v2 label S3)
 **Event:** care (V6) keeps the reach (V1) alive; without care it weakens. 👤 *needs food · without care it goes out again*.
@@ -58,10 +59,10 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 **Shadow:** start ten things and keep none going; or guard one and see nothing else.
 | tension | one side | other side | state |
 |---|---|---|---|
-| a | coming back to it | letting it cool | 🔶 |
-| b | good for everyone | someone has to get up for it | 🔶 |
+| a | the evening it costs to go back to it | the warmth it loses while it waits | 🔶 v2 (H184) |
+| b | keeping one's seat by the fire | getting up so the fire stays | 🔶 v2 (H184) |
 | c | a thought that would be lost | a call that will not wait | ✅ (owner 2026-12-17, H182) |
-| d | passing it on | the fear of having less | 🔶 |
+| d | giving what one knows to another | keeping it, so it stays one's own | 🔶 v2 (H184) |
 
 ## 4. What the words mean here, and what they do not 🔶
 A word never stands in an entry alone (👤 owner 2026-12-15). **The image words of Kenaz (light, fire, torch) carry at most one sentence in
@@ -96,17 +97,18 @@ The two descriptions overlap there. Here it is taken as Kenaz's own (M4: one thi
 | first reaction | to look away, or to say it can still be borne | 👤 "it can still be borne" (owner, rune of the day lab) |
 
 ## 6. Life situations 🔶 (about people in general, never about the reader)
-1. Someone suddenly sees what lay in front of them all along, and would rather not have. (3.1 · 🔧)
-2. Someone notices in a person they know well something that cannot be unseen again. (3.1 · 🔧)
-3. Someone walks on with a stone in the shoe, because it can still be borne, until it steers the whole way. (3.1 · 👤 earlier wording)
-4. It is known what is broken, and the mending still waits. (3.2 · 🔧)
-5. Someone holds to the plan, though the thing in their hands says otherwise. (3.2 · 🔧)
-6. Ten things are begun, and none is kept going. (3.3 · 💬)
-7. One thing is still being finished, and another is asking for attention; there is not enough for both. (3.3 · 👤 open cycle)
-8. Everyone likes the place where people gather. Each waits for another to get up and keep it going, and whoever gets up loses their seat. (3.3 · 👤)
-9. Someone keeps what they can do to themselves, for fear of having less of it. (3.3 · 🔧)
+Each situation names the meaning (M, section 2) it shows: this is the supply of the open fan (H184), several places in life where the same meaning holds.
+1. Someone suddenly sees what lay in front of them all along, and would rather not have. (3.1 · M2, M4 · 🔧)
+2. Someone notices in a person they know well something that cannot be unseen again. (3.1 · M4 · 🔧)
+3. Someone walks on with a stone in the shoe, because it can still be borne, until it steers the whole way. (3.1 · M2 · 👤 earlier wording)
+4. It is known what is broken, and the mending still waits. (3.2 · M5, M7 · 🔧)
+5. Someone holds to the plan, though the thing in their hands says otherwise. (3.2 · M5 · 🔧)
+6. Ten things are begun, and none is kept going. (3.3 · M6 · 💬)
+7. One thing is still being finished, and another is asking for attention; there is not enough for both. (3.3 · M1, M6 · 👤 open cycle)
+8. Everyone likes the place where people gather. Each waits for another to get up and keep it going, and whoever gets up loses their seat. (3.3 · M6 · 👤)
+9. Someone keeps what they can do to themselves, for fear of having less of it. (3.3 · M6 · 🔧)
 10. The food in the oven is done, but a thought has to be written down first or it may be lost, and the others in the house are already calling.
-    Both calls are fair, and they mix. (3.3 · 👤 H181, the owner's own day)
+    Both calls are fair, and they mix. (3.3 · M1, M6 · 👤 H181, the owner's own day)
 Source: `docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md` section 2, rewritten without "he".
 
 ## 7. Images — the one store (used only when a text is written; never a definition)
@@ -123,15 +125,15 @@ Short paths: **RC** = `v2/runar-character.js` (line) · **KS** = `docs/eval/2026
 **KO** = `docs/eval/2026-11-26-v4-sfery/konzultace/` · **NP** = `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/`.
 | id | EN text | IS text | sphere | world | state | origin | used where today | lives in |
 |---|---|---|---|---|---|---|---|---|
-| K01 | The hot spring simmers steady and even out on the moor. | Hverinn sýður jafnt og þétt úti í mónum. | — | nature/physics | 🔶 state unknown, gone by 2026-09-09 (13: #21) | CODE (v2 bank) | nowhere | `docs/eval/2026-08-21-banka/banka.json`:173 |
-| K02 | The hands remember the work though the mind has forgotten it. | Hendurnar muna handtökin þótt hugurinn hafi gleymt þeim. | — | craft/work | 🔶 blind test: says nothing; removed (#22) | CODE (v2 bank) | nowhere | `RUNAR_EVAL_LOG.md:61` · `docs/eval/2026-08-22-obrazy-blind/` |
-| K03 | The embers stay alive under the ash until morning. | Glæðurnar lifa undir öskunni fram á morgun. | S3 🔶 proposed 2026-12-17 (tension 3.3a: kept until someone comes back) | nature/physics | grade X 2026-11-28; owner *leave them there* D 2026-12-01 (3) (#23) | CODE (v2 bank) | v2: off | `RC:411` · `KN/obrazy.json kenaz-v2-02` |
+| K01 | The hot spring simmers steady and even out on the moor. | Hverinn sýður jafnt og þétt úti í mónum. | outside: no event of Kenaz (owner 2026-12-17, H184) | nature/physics | 🔶 state unknown, gone by 2026-09-09 (13: #21) | CODE (v2 bank) | nowhere | `docs/eval/2026-08-21-banka/banka.json`:173 |
+| K02 | The hands remember the work though the mind has forgotten it. | Hendurnar muna handtökin þótt hugurinn hafi gleymt þeim. | outside: no event of Kenaz (owner 2026-12-17, H184) | craft/work | 🔶 blind test: says nothing; removed (#22) | CODE (v2 bank) | nowhere | `RUNAR_EVAL_LOG.md:61` · `docs/eval/2026-08-22-obrazy-blind/` |
+| K03 | The embers stay alive under the ash until morning. | Glæðurnar lifa undir öskunni fram á morgun. | S3 ✅ (owner 2026-12-17, H184) | nature/physics | grade X 2026-11-28; owner *leave them there* D 2026-12-01 (3) (#23) | CODE (v2 bank) | v2: off | `RC:411` · `KN/obrazy.json kenaz-v2-02` |
 | K04 | The forge glows in the dark shed and the iron takes its shape. | Aflinn glóir í dimmri smiðjunni og hamarinn mótar járnið. | S2 (v2 label S2) | craft/work | ✅ owner v2 report *nice image* (undated) · grade B (#24) | CODE (v2 bank) | v2: off | `RC:410` · `KN/obrazy.json kenaz-v2-01` · `KS/README §2 O01` |
-| K06 | A single lamp burns over the workbench. (2026-09-21: "A single lamp over the bench.") | Það logar á einum lampa yfir hefilbekknum. | (none) | craft/work | grade D · 🔶 (#26) | CODE (split of K05) | v2: off | `RC:417` · `KN/obrazy.json kenaz-v2-03` |
-| K07 | The shavings curl away from the blade. | Spænirnir liðast undan egginni. | S2 🔶 proposed 2026-12-17 (M5: the material has a say) | craft/work | grade X · 🔶 (#27) | CODE (split of K05) | v2: off | `RC:418` · `KN/obrazy.json kenaz-v2-04` |
+| K06 | A single lamp burns over the workbench. (2026-09-21: "A single lamp over the bench.") | Það logar á einum lampa yfir hefilbekknum. | outside: no event of Kenaz (owner 2026-12-17, H184) | craft/work | grade D · 🔶 (#26) | CODE (split of K05) | v2: off | `RC:417` · `KN/obrazy.json kenaz-v2-03` |
+| K07 | The shavings curl away from the blade. | Spænirnir liðast undan egginni. | S2 ✅ (owner 2026-12-17, H184) | craft/work | grade X · 🔶 (#27) | CODE (split of K05) | v2: off | `RC:418` · `KN/obrazy.json kenaz-v2-04` |
 | K09 | The torch lights only a few steps of the way ahead. | Kyndillinn lýsir aðeins nokkur skref fram á veginn. | S1 (v2 label S1) | craft/work | ✅ owner 2026-09-23 · grade C (#29) | CODE (v2 bank) | v2: off | `RC:648` · `KN/obrazy.json kenaz-v2-05` · `KS/README O05` |
 | K10 | Under the lamp the hairline crack in the cup shows, though no one saw it from across the room. | Undir lampanum sést hárfín sprunga í bollanum, þótt enginn hafi séð hana frá hinum enda stofunnar. | S1 | everyday/home | grade B · 🔶 banked on delegation (#30) | GPT inspiration, CODE (v2 bank) | V4 library only (v2 row rewritten to K21) | `KN/obrazy.json kenaz-v2-06` · `KS/README O06` |
-| K13 | The lamp over the kitchen table lights every chair, and one of them is empty. | — | S1 🔶 proposed 2026-12-17 (M2: the empty chair was there all along) | everyday/home | 🔶 blind judges: Othila 2/3 (#33) | CODE | nowhere | `RUNAR_EVAL_LOG.md:577–593` |
+| K13 | The lamp over the kitchen table lights every chair, and one of them is empty. | — | S1 ✅ (owner 2026-12-17, H184) | everyday/home | 🔶 blind judges: Othila 2/3 (#33) | CODE | nowhere | `RUNAR_EVAL_LOG.md:577–593` |
 | K16 | The idea comes mid-step, and you stop to catch it before it goes. | — | S3 | everyday/home | 🔶 judges borderline, GPT *promising* (#34) | CODE (napeti rounds) | nowhere | `NP/kolo3/obrazy-77-kolo3.md:45` |
 | K17 | One match in the cave shows the wall an arm's length away and no further. | — | S1 | nature/physics | 🔶 judges ✓, GPT *promising* (#34) | CODE (napeti round 4) | nowhere | `NP/kolo4/obrazy-kolo4.md:49` |
 | K18 | The light finds the dropped key, and beside it a long-lost earring. | — | S1 | everyday/home | 🔶 P02 test, no decision (#35) | CODE | nowhere | `NP/kolo4/zkouska-telefon/README.md` |

@@ -922,9 +922,10 @@ var SFERY_VETY = {
     // 2026-12-08 (owner: „to, že se voda vypaří, má nějakou úlohu v obrazu? … dává to něco navíc tomu čtení?“): nedává, jen trestá jednu z cest → pryč.
     // z2 ze sféry S4 (ownerův popis: světlo jen na malý prostor), ne z hlasitosti konvice; žádná z cest není správná.
     konvice: { z2: 'Attention reaches one thing at a time, and whatever is left outside it goes on calling.',
+         // 2026-12-17 pryč pokračování „The hands keep working, and the whistle gets into every movement.“ (konec: zůstat u jednoho a nikdy
+         // s ním nebýt sám): owner 2026-12-11 *hvízdání v rukou je samozřejmě totální nesmysl* (H132), znovu 2026-12-17 (H181), vyřadit „ano“ (H183).
+         // Zvuk se do rukou nedostane; obraz konvice jsou dvě oprávněná volání (heslo Kenazu 3.3c). Záznam: docs/runy/kenaz.zkouseno.md #105.
          pokr: [
-           { z3: 'The hands keep working, and the whistle gets into every movement.',
-             n: 'staying with one thing, and never being quite alone with it' },
            { z3: 'The kettle comes off the heat, and the thread is hard to find again.',
              n: 'answering what calls, and finding the way back' },
          ],
