@@ -872,7 +872,7 @@ Procházka je tím úplná.
 - [ ] **Režim „pro někoho jiného" testovat smí** — je to záměr, ne chyba.
 
 ## Zjištěno při auditu — nespěchá, ale ať se neztratí
-- [ ] **`citace_ownera.py --zapis` zhoršuje už ověřený původ starších bodů kostry V4** (CODE-read 2026-12-14). Při zápisu H144 přepsal
+- [x] ✅ *(opraveno 2026-12-17 1b001c5 · ověřeno 2026-12-17: samotest `citace_ownera.py --test` případ 8 a běh `--zapis` — H155 drží všech 7 míst. Horší shodu blokoval `nezhorsi` od 2026-12-15; zbývala past, že o setinu lepší shoda zahodila dřív nalezená místa — H155 tak 2× za den přišel o tři přepisy)* **`citace_ownera.py --zapis` zhoršuje už ověřený původ starších bodů kostry V4** (CODE-read 2026-12-14). Při zápisu H144 přepsal
   i `puvod` dřívějších bodů (např. H16, H17: shoda 1.0 a session 1eb06694 → „nenalezeno“ 0.54 / „Gemini výměna 80“ 0.33). Přepis jsem vrátil
   a nechal jen H144. Nabízí se, že nástroj už nevidí starší přepisy konverzací (úklid přepisů?) — neověřeno. Oprava: `--zapis` nesmí
   přepsat původ s vyšší shodou nižší; nový útok do `scripts/protipriklady.py`. Vlastník nástroje: kdo ho napsal (`git log` souboru).
