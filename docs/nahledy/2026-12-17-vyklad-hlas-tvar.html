@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Výklad: tvar, svítící kámen a zlatý text při hlasu — náhled</title>
+<!-- CODE-tune 2026-12-17, hlášení 7a9be37d (owner: „9. potrebuju to videt. nez neco nasadime.“ · „10. videt.“ · „11. … slabe a silne
+     stranky, jde to jeste lepe?“). Ukázka, ne kód appky: barvy, písmo a kameny z v2/ (runar-reader.css tokeny, runar-svgs.js +
+     runeSvg z runar-utils.js), mřížka Podkovy jako .spread7-slots. Text výkladu je ukázkový, ne čtení. Hlas se napodobuje: čas každé
+     části = délka textu / 14 znaků za sekundu (tentýž odhad by dostaly staré nahrávky bez uložených časů). -->
+<link href="../../v2/fonts/fonts.css" rel="stylesheet">
+<script src="../../v2/runar-svgs.js"></script>
+<script src="../../v2/runar-utils.js"></script>
+<style>
+:root{--bg:#0a0c12;--card:#12161f;--gold:#FFBF00;--muted:#8ba5c0;--white:#F2F5F7;--border:#2e4a70;--line:rgba(255,191,0,0.12);}
+*{box-sizing:border-box}
+body{margin:0;background:#05070b;color:var(--white);font-family:'Cormorant Garamond',Georgia,serif;padding:24px 16px 60px;}
+h1{font-family:'Cinzel',serif;font-weight:400;font-size:18px;letter-spacing:3px;color:var(--gold);margin:0 0 8px;}
+.uvod{color:var(--muted);font-size:17px;max-width:72ch;margin:0 0 10px;line-height:1.5}
+.ovl{display:flex;gap:10px;align-items:center;margin:14px 0 22px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;color:var(--muted)}
+.ovl button{background:none;border:1px solid var(--gold);color:var(--gold);font-family:'Cinzel',serif;letter-spacing:2px;font-size:11px;padding:8px 12px;cursor:pointer}
+.ovl button.on{background:var(--gold);color:var(--bg)}
+.radka{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.sl{width:360px}
+.nad{font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;color:var(--white);margin:0 0 4px}
+.pod{font-size:15px;color:var(--muted);margin:0 0 10px;line-height:1.4;min-height:3.8em}
+.tel{background:var(--bg);border:1px solid #1c2638;height:640px;overflow:auto;position:relative;scroll-behavior:smooth}
+.vnitr{padding:18px 18px 30px}
+.lbl{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.18em;color:var(--gold);margin:0 0 12px}
+.txt{font-size:19px;line-height:1.9;font-style:italic;color:var(--white)}
+.seg{transition:color .35s ease}
+.seg.on{color:var(--gold)}
+.hlava{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:0 0 14px}
+.hlava .g{width:30px;height:auto;cursor:pointer;display:inline-flex}
+.hlava .tecka{color:var(--border)}
+.g svg{width:100%;height:auto;display:block;transition:filter .35s ease, transform .35s ease}
+.g.on svg{filter:drop-shadow(0 0 9px rgba(255,191,0,.55));transform:scale(1.08)}
+/* Podkova = mřížka .spread7-slots z runar-reader.css (poloviční sloupce, 4 o čtvrt buňky níž) */
+.tvar{--c:46px;--m:10px;display:grid;grid-template-columns:repeat(8,calc((var(--c) - var(--m)) / 2));grid-auto-rows:var(--c);gap:var(--m);justify-content:center;place-items:center;padding:6px 0 calc(10px + var(--c)/4);transition:all .35s ease}
+.tvar .g{width:var(--c);cursor:pointer;display:flex;justify-content:center}
+.tvar .p1{grid-area:1/2/2/4}.tvar .p2{grid-area:2/1/3/3}.tvar .p3{grid-area:3/2/4/4}.tvar .p4{grid-area:3/4/4/6;transform:translateY(calc(var(--c)/4))}
+.tvar .p5{grid-area:3/6/4/8}.tvar .p6{grid-area:2/7/3/9}.tvar .p7{grid-area:1/6/2/8}
+.misto{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-align:center;min-height:1.4em;margin:2px 0 12px;opacity:.9}
+/* D: tvar se při hlasu zmenší a zůstane nahoře */
+.lepi{position:sticky;top:0;z-index:2;background:linear-gradient(var(--bg) 85%, rgba(10,12,18,0));padding-top:8px}
+.lepi.male .tvar{--c:26px;--m:5px;padding-bottom:calc(4px + var(--c)/4)}
+.lepi.male .misto{margin-bottom:8px}
+/* C: jen právě čtená runa */
+.velka{display:flex;flex-direction:column;align-items:center;margin:4px 0 14px}
+.velka .g{width:86px}
+.velka .poradi{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--muted);margin-top:8px}
+.prehr{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:3}
+.prehr button{background:none;border:1px solid var(--gold);color:var(--gold);width:38px;height:38px;cursor:pointer;font-size:15px}
+.lista{flex:1;height:3px;background:#1c2638;position:relative;cursor:pointer}
+.lista i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:0}
+.cas{font-family:'Cinzel',serif;font-size:11px;color:var(--muted);width:76px;text-align:right}
+.hodnoceni{max-width:1500px;margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:20px}
+.hodnoceni div{border:1px solid #1c2638;padding:14px 16px;font-size:16px;line-height:1.5;color:var(--white)}
+.hodnoceni h2{font-family:'Cinzel',serif;font-weight:400;font-size:13px;letter-spacing:2px;color:var(--gold);margin:0 0 8px}
+.hodnoceni .plus{color:#7ed9b5}.hodnoceni .minus{color:#e0a080}
+</style>
+</head>
+<body>
+<h1>VÝKLAD · TVAR, KÁMEN A ZLATÝ TEXT PŘI HLASU</h1>
+<p class="uvod">Podkova se sedmi runami, čtyři podoby vedle sebe. Klepni na ▶ u kterékoli: hlas se napodobí a zlatí se právě čtená část.
+Klepnutí na kámen posune hlas k té runě. Text je ukázkový, ne čtení.</p>
+<div class="ovl">RYCHLOST HLASU V NÁHLEDU <button data-r="1">1×</button><button data-r="4" class="on">4×</button></div>
+<div class="radka" id="radka"></div>
+
+<div class="hodnoceni">
+  <div><h2>A · JEN ZLATÝ TEXT</h2><span class="plus">+ nejmenší změna: dnešní hlavička s runami, jen se při hlasu zlatí text a svítí runa v hlavičce.</span><br>
+  <span class="minus">− tvar výkladu nevidíš, jen řadu run; „Challenges“ ani jiné místo není nikde napsané.</span></div>
+  <div><h2>B · TVAR NAHOŘE</h2><span class="plus">+ celý výklad v tvaru, jak se kameny vykládaly; svítí kámen i text.</span><br>
+  <span class="minus">− tvar je jen nahoře; jakmile text sjede dolů, tvar zmizí z obrazovky a s ním i svítící kámen.</span></div>
+  <div><h2>C · JEN ČTENÁ RUNA</h2><span class="plus">+ klid: jedna velká runa, její místo a jen její text.</span><br>
+  <span class="minus">− celek se ztratí: nevidíš ostatní runy ani text, který už zazněl; čtení se rozpadne na sedm karet.</span></div>
+  <div><h2>D · SPOJENÍ (BOD 10)</h2><span class="plus">+ tvar zůstane nahoře i při posunu (zmenšený, jakmile hlas běží); svítí kámen, pod ním jeho místo, zlatí se jeho text a stránka text sama posouvá.</span><br>
+  <span class="minus">− zmenšený tvar zabere asi 110 px výšky telefonu; kameny jsou malé (26 px), na klepnutí tak akorát.</span></div>
+</div>
+
+<script>
+var RUNY = ["Fehu", "Isa", "Kenaz", "Hagalaz", "Raidho", "Berkana", "Jera"];
+var MISTA = ["Past", "Present", "Hidden / Near future", "Challenges", "Outside forces", "Inner state", "Outcome"];
+var TEXTY = [
+  "Sample text for the first place. Two or three sentences stand here, about as long as one part of a real reading, so the timing is honest.",
+  "Sample text for the second place. It continues where the first one stopped, and the gold moves here when the voice reaches it.",
+  "Sample text for the third place. A reading part is rarely one line; this one is a little longer so the shape has to wait for the voice before it moves on.",
+  "Sample text for the fourth place, the bottom of the horseshoe. When the voice reads it, this stone glows and the name of the place stands under the shape.",
+  "Sample text for the fifth place. Tap any stone above to jump the voice to its part.",
+  "Sample text for the sixth place. Two sentences, then the voice goes on to the last stone.",
+  "Sample text for the seventh place, the end of the horseshoe. After it the voice stops and the gold fades.",
+];
+var ZNAKU_ZA_S = 14;
+var rychlost = 4;
+var delky = TEXTY.map(function (t) { return t.length / ZNAKU_ZA_S; });
+var celkem = delky.reduce(function (a, b) { return a + b; }, 0);
+var zacatky = []; (function () { var s = 0; delky.forEach(function (d) { zacatky.push(s); s += d; }); })();
+function kamen(r) { return runeSvg(null, { key: r, frame: true }); }
+function mm(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+
+var VARIANTY = [
+  { id: "A", nad: "A · JEN ZLATÝ TEXT", pod: "Dnešní hlavička (řada run), při hlasu se zlatí text a svítí runa v řadě." },
+  { id: "B", nad: "B · TVAR NAHOŘE", pod: "Tvar výkladu nad textem; svítí kámen i text. Tvar odjede s textem." },
+  { id: "C", nad: "C · JEN ČTENÁ RUNA", pod: "Velká runa, její místo a jen její text; ostatní čekají." },
+  { id: "D", nad: "D · SPOJENÍ (BOD 10)", pod: "Tvar zůstane nahoře, při hlasu se zmenší; svítí kámen, pod ním místo, zlatí se text." },
+];
+
+function postav(v) {
+  var sl = document.createElement("div"); sl.className = "sl";
+  sl.innerHTML = '<div class="nad">' + v.nad + '</div><div class="pod">' + v.pod + '</div>';
+  var tel = document.createElement("div"); tel.className = "tel";
+  var h = '<div class="vnitr">';
+  var tvar = '<div class="tvar">' + RUNY.map(function (r, i) { return '<span class="g p' + (i + 1) + '" data-i="' + i + '">' + kamen(r) + '</span>'; }).join("") + '</div>';
+  var text = '<div class="txt">' + TEXTY.map(function (t, i) { return '<span class="seg" data-i="' + i + '">' + t + '</span>'; }).join(" ") + '</div>';
+  if (v.id === "A") {
+    h += '<div class="hlava">' + RUNY.map(function (r, i) { return '<span class="g" data-i="' + i + '">' + kamen(r) + '</span>'; }).join('<span class="tecka">·</span>') + '</div>';
+    h += '<div class="lbl">✦ HORSESHOE</div>' + text;
+  } else if (v.id === "B") {
+    h += tvar + '<div class="misto"></div><div class="lbl">✦ HORSESHOE</div>' + text;
+  } else if (v.id === "C") {
+    h += '<div class="lbl">✦ HORSESHOE</div><div class="velka"><span class="g">' + kamen(RUNY[0]) + '</span><div class="poradi"></div><div class="misto"></div></div>';
+    h += '<div class="txt"><span class="seg on jedna">' + TEXTY[0] + '</span></div>';
+  } else {
+    h += '<div class="lepi">' + tvar + '<div class="misto"></div></div><div class="lbl">✦ HORSESHOE</div>' + text;
+  }
+  h += '</div><div class="prehr"><button>▶</button><div class="lista"><i></i></div><div class="cas">0:00 / ' + mm(celkem) + '</div></div>';
+  tel.innerHTML = h;
+  sl.appendChild(tel);
+  document.getElementById("radka").appendChild(sl);
+  var st = { t: 0, hraje: false, akt: -1, tel: tel, v: v };
+  tel.querySelector(".prehr button").onclick = function () { st.hraje = !st.hraje; this.textContent = st.hraje ? "❚❚" : "▶"; if (st.hraje && st.t >= celkem) st.t = 0; obnov(st); };
+  tel.querySelector(".lista").onclick = function (e) { var r = this.getBoundingClientRect(); st.t = celkem * (e.clientX - r.left) / r.width; obnov(st, true); };
+  tel.querySelectorAll(".g[data-i]").forEach(function (g) { g.onclick = function () { st.t = zacatky[+g.dataset.i] + 0.01; st.hraje = true; tel.querySelector(".prehr button").textContent = "❚❚"; obnov(st, true); }; });
+  return st;
+}
+
+function obnov(st, skok) {
+  var tel = st.tel, v = st.v;
+  var i = -1; for (var k = 0; k < zacatky.length; k++) if (st.t >= zacatky[k]) i = k;
+  if (st.t >= celkem || (st.t === 0 && !st.hraje)) i = -1;
+  var bezi = st.hraje || (st.t > 0 && st.t < celkem);
+  tel.querySelector(".lista i").style.width = (100 * Math.min(st.t, celkem) / celkem) + "%";
+  tel.querySelector(".cas").textContent = mm(st.t) + " / " + mm(celkem);
+  if (v.id === "D") tel.querySelector(".lepi").classList.toggle("male", bezi);
+  if (i === st.akt && !skok) return;
+  st.akt = i;
+  tel.querySelectorAll(".g[data-i]").forEach(function (g) { g.classList.toggle("on", +g.dataset.i === i); });
+  tel.querySelectorAll(".seg[data-i]").forEach(function (s) { s.classList.toggle("on", +s.dataset.i === i); });
+  var m = tel.querySelector(".misto"); if (m) m.textContent = i >= 0 ? (i + 1) + " · " + MISTA[i].toUpperCase() : "";
+  if (v.id === "C") {
+    var j = Math.max(i, 0);
+    tel.querySelector(".velka .g").innerHTML = kamen(RUNY[j]);
+    tel.querySelector(".velka .g").classList.toggle("on", i >= 0);
+    tel.querySelector(".poradi").textContent = (j + 1) + " / " + RUNY.length;
+    if (i < 0) m.textContent = "1 · " + MISTA[0].toUpperCase();
+    tel.querySelector(".jedna").textContent = TEXTY[j];
+    tel.querySelector(".jedna").classList.toggle("on", i >= 0);
+  }
+  if ((v.id === "D" || v.id === "A" || v.id === "B") && i >= 0) {
+    var s = tel.querySelector('.seg[data-i="' + i + '"]');
+    var lepi = tel.querySelector(".lepi");
+    var nahore = v.id === "D" ? (lepi ? lepi.offsetHeight : 0) + 30 : 60;
+    if (v.id !== "B") tel.scrollTop = Math.max(0, s.offsetTop - nahore);
+  }
+}
+
+var stavy = VARIANTY.map(postav);
+stavy.forEach(function (s) { obnov(s, true); });
+var posl = performance.now();
+function krok(ted) {
+  var dt = (ted - posl) / 1000; posl = ted;
+  stavy.forEach(function (s) {
+    if (!s.hraje) return;
+    s.t += dt * rychlost;
+    if (s.t >= celkem) { s.t = celkem; s.hraje = false; s.tel.querySelector(".prehr button").textContent = "▶"; }
+    obnov(s);
+  });
+  requestAnimationFrame(krok);
+}
+requestAnimationFrame(krok);
+document.querySelectorAll(".ovl button").forEach(function (b) { b.onclick = function () {
+  rychlost = +b.dataset.r; document.querySelectorAll(".ovl button").forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+</script>
+</body>
+</html>
