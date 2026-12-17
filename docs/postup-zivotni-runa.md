@@ -98,7 +98,9 @@ Owner 2026-12-15: the reading fits together; above all it is still the best (H16
 0. **Who is the main character?** Asked before anything else: the rune, or a thing or person from the scene? In the six-part Isa a boat took over and the
    owner rejected it (H173). A thing passes through one part only; a story is used only when it is the rune's own (Týr for Tiwaz). Without one, the rune itself is the
    subject and small things from life pass by in half a sentence. The text also says why this is a rune of **birth**.
-0a. **Read section 13 of the entry first** ("Already thought and tried"). What stands there is not new; every new thought, image or rejected text is written there and nowhere else.
+0a. **The record of tries** (`docs/runy/<rune>.zkouseno.md`, until then section 13 of the entry) holds every thought, image and text ever tried. The session reads the
+   rows of the part it works on before the owner sees anything; a writing agent does not get it, its draft is checked against it (`zdroje.js --check`, H182). What
+   stands there is not new; every new thought, image or rejected text is written there and nowhere else.
 0aa. **Tune the accepted text, do not write a new one.** When the owner takes a text as a start, the next version changes named places in it and says which. A new text
    only after he drops the accepted one (H180). The first sentence is about this rune and nothing else: no other runes, no sentence about what it lacks.
    A blind reader finds errors; "no errors" is not "good".
@@ -146,7 +148,8 @@ Owner 2026-12-15: the reading fits together; above all it is still the best (H16
 
 ## 8. Icelandic 🔶
 Only after the approved English form. It is written in Icelandic anew from the content, not by translating sentence by sentence, and checked with the tools in the order
-from `CLAUDE.md` §2.
+from `CLAUDE.md` §2. **The Icelandic keeps the strength of the English** (owner 2026-12-17, H182): neither stronger nor softer. "Presses" must not become
+"hurts", "burns low" must not become "is going out"; when Icelandic has no word of the same strength, the English is rewritten, not the Icelandic pushed.
 
 ## 9. The rune entry: what belongs in it and what does not ✅
 Owner: everything is written into the encyclopedia and that is our source of truth · we do not want in it what is not valid; the first proposal must be clean.
@@ -154,12 +157,13 @@ Owner: everything is written into the encyclopedia and that is our source of tru
    two files founded together, `<runa>.md` and `<runa>.is.md`; no Czech content is made. Tiwaz and Isa are both in
    this form (H169).
 1. Only what is valid is in the entry. 🔶 Structure after Isa: identity · meaning without images · what the words mean and how the rune differs from similar ones · too much and missing ·
-   life situations · images · texts by layer · approved definitions · beside other runes · tempo and voice · guardrails · backstage, contradictions · already thought and tried (H177).
+   life situations · images · texts by layer · approved definitions · beside other runes · tempo and voice · guardrails · backstage (H177). The record of tries and the
+   contradictions found while building it live beside the entry in `<runa>.zkouseno.md` (H182, Kenaz first).
 2. **A rejected text does not belong in the entry** — it stays in the lab's work sheet. When a text falls, it is deleted from the entry in the same commit.
 3. Every item has an origin (owner · source · our interpretation · unverified) and a state (approved · proposal · store).
 4. **Backstage (sources)** is for 1:1 interpretation and for honesty: we do not pass off a new meaning as attested. Claims from memory or from Gemini are
    verified in the source text before they are written down (for Tiwaz two of three turned out differently). Life-rune pages are not written from the backstage.
-5. Whatever contradictions in our docs the entry uncovers are written into it and not resolved quietly.
+5. Whatever contradictions in our docs the entry uncovers are written into its record of tries and not resolved quietly.
 
 ## 10. What the procedure has been tried on
 1. **Tiwaz** (a rune with a myth): portrait and nine pages, the owner approved the wording as definitions. Model: `docs/runy/tiwaz.md`.

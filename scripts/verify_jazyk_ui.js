@@ -80,6 +80,9 @@ const OBSAH = ['docs/runy/', 'kostra/', 'docs/eval/2026-11-26-v4-sfery/kostra-v4
 // Výjimky — klíč je EN soubor dvojice, s datem a důvodem (§28); výjimka, jejíž dvojice už vadu nemá, shodí kontrolu, ať se smaže.
 const VYJIMKY_OBSAH = {
 };
+// Záznam pokusů runy (docs/runy/<runa>.zkouseno.md, od 2026-12-17, owner H182): historie toho, co se zkoušelo, ne zdroj textu — pisatel ho  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
+// nedostává (scripts/utils/zdroje.js). IS dvojče proto nemá; čeština se v něm hlídá jako v obsahu (session ho čte a cituje do EN).
+const ZAZNAM = /\.zkouseno\.md$/;
 function obsahVady(soubory, cti, vyjimky) {
   const VYJ = vyjimky || VYJIMKY_OBSAH;  // parametr jen pro samotest — výjimka pro Tiwaz padla s převodem (2026-12-16)
   const vady = [], potkane = new Set();
@@ -89,6 +92,11 @@ function obsahVady(soubory, cti, vyjimky) {
     const jeIs = p.endsWith('.is.md');
     const par = jeIs ? p.replace(/\.is\.md$/, '.md') : p.replace(/\.md$/, '.is.md');
     const en = jeIs ? par : p;
+    if (ZAZNAM.test(p)) {
+      const rz = cti(p).split('\n');
+      for (let i = 0; i < rz.length; i++) { const u = cesky(rz[i].replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, ']')); if (u) { vady.push(p + ':' + (i + 1) + '  čeština „' + u + '“'); break; } }
+      continue;
+    }
     if (md.indexOf(par) < 0) { vady.push(p + '  chybí dvojice ' + par + ' (soubor EN a IS vznikají naráz)'); continue; }
     const s = cti(p), spatne = [];
     const radky = s.split('\n');
@@ -115,6 +123,7 @@ function testObsahu() {
     'docs/runy/d.md': '# D\n## 1. Meaning\n', 'docs/runy/d.is.md': '# D\n## 1. Merking\nRuna se zastaví a čeká, `docs/runy/x.md`.\n',  // doc-links:ok 2026-12-15 záměrně: vymyšlené soubory samotestu obsahu
     'docs/runy/f.md': '# F\nSee `docs/runy/f.is.md` and [isa](../runy/isa.md).\n', 'docs/runy/f.is.md': '# F\n',  // doc-links:ok 2026-12-15 záměrně: vymyšlené soubory samotestu obsahu
     'docs/runy/e.md': '# E\n## 1. Meaning\n## 2. Images\n', 'docs/runy/e.is.md': '# E\n## 1. Merking\n',  // doc-links:ok 2026-12-15 záměrně: vymyšlené soubory samotestu obsahu
+    'docs/runy/g.zkouseno.md': '# G\n## Already thought and tried\n| 1 | it stops | ❌ |\n', 'docs/runy/h.zkouseno.md': '# H\n## Already thought and tried\n| 1 | runa se zastaví a čeká | ❌ |\n',  // doc-links:ok 2026-12-17 záměrně: vymyšlené soubory samotestu záznamu pokusů
   };
   const r = obsahVady(Object.keys(F), (p) => F[p]);
   const ma = (s) => r.vady.some((v) => v.indexOf(s) === 0);
@@ -123,6 +132,7 @@ function testObsahu() {
   return [
     !ma('docs/runy/a.'), ma('docs/runy/b.md  chybí dvojice'), ma('docs/runy/c.is.md  chybí dvojice'),
     ma('docs/runy/d.is.md:3  čeština'), ma('docs/runy/e.md  nadpisů'), !ma('docs/runy/f.'),
+    !ma('docs/runy/g.'), ma('docs/runy/h.zkouseno.md:3  čeština'),
     zivaVyj.vady.length === 0 && zivaVyj.mrtve.indexOf('docs/runy/v.md') < 0,
     mrtvaVyj.mrtve.indexOf('docs/runy/v.md') >= 0,
   ];

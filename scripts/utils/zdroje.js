@@ -11,8 +11,12 @@
 //   karty (kostra/, kostra-v4/): oddíly bez „Gaps and open“, „Open and waiting“, „Waiting ideas“, „Sources“, „Not on this card“; řádek tabulky
 //     s 🔶, nebo s ❓ bez ✅/🔒/➜ = návrh → jen jako „není zdroj“;
 //   kostra/pravidla-textu.json: pravidla, která platí pro tenhle druh práce (applies_to);
-//   heslo runy docs/runy/<runa>.md: oddíl s ✅ a odkazem na ownera (H…, D …, „owner 2026-…“) nebo „from the code“ = zdroj; oddíl
-//     „Already thought and tried“ zvlášť (čte se PŘED návrhem, H178); ostatní oddíly = návrh, jen jménem;
+//   heslo runy docs/runy/<runa>.md: oddíl s ✅ a odkazem na ownera (H…, D …, „owner 2026-…“) nebo „from the code“ = zdroj; ostatní
+//     oddíly = návrh, jen jménem;
+//   záznam pokusů docs/runy/<runa>.zkouseno.md (dokud runa nemá, oddíl „Already thought and tried“ v hesle): pisatel ho NEDOSTANE, jen  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
+//     počet a kde leží. 2026-12-17 (owner H182 „udělej lepší řešení“): do té doby šel do balíčku celý (u Kenazu ~40 % balíčku) a model,
+//     který čte odmítnutá znění, je opakuje. Hotový návrh hlídá --over (věta blízká odmítnutému řádku = FAIL) a session si přečte řádky
+//     téže části dřív, než návrh uvidí owner (--over je vypíše). Díra (runa s heslem bez záznamu) se hlásí dál (H178);
 //   runa bez hesla: text runy v Kolekci (UI_TEXT.en.coll_rune) jako DOČASNÝ zdroj (H179) — pisatel to v návrhu označí;
 //   „collection“ (v2): text runy v Kolekci je zdroj.
 // Hlavička návrhu nese otisk balíčku; --over ji porovná s balíčkem teď (změnil-li se zdroj, návrh se přepočítá).
@@ -77,6 +81,16 @@ function heslo(text) {
   return { zdroj, navrh, zkouseno, varovani };
 }
 
+// ---------- záznam pokusů runy ----------
+// Samostatný soubor docs/runy/<runa>.zkouseno.md (Kenaz od 2026-12-17); jinak oddíl „Already thought and tried“ v hesle (Isa, Tiwaz do přesunu).  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
+function zaznam(runa, hesloText, io) {
+  const kde = 'docs/runy/' + runa.toLowerCase() + '.zkouseno.md';
+  const z = io.cti(kde);
+  const text = z != null ? z : (hesloText ? heslo(hesloText).zkouseno.join('\n') : '');
+  const radky = (text || '').split('\n').filter((r) => /^\|\s*\d+\s*\|/.test(r));
+  return { kde: z != null ? kde : 'docs/runy/' + runa.toLowerCase() + '.md', radky, nalezen: z != null || !!(hesloText && heslo(hesloText).zkouseno.length) };
+}
+
 // ---------- text runy v Kolekci (UI_TEXT.en.coll_rune) ----------
 function kolekce(runa, prekladyText) {
   const vm = require('vm');
@@ -139,9 +153,13 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     // sféry (KOSTRA „entry + spheres“): Zrcadlo, obraz i čtení se píšou ke sféře — bez schválených sfér je to díra, ne volnost (měření 2026-12-16 B: neschválené sféry Isy z labu)
     if (/spheres/.test(radek.vyznam) && !e.zdroj.some((o) => /^## .*spheres?/im.test(o))) chybi.push('sféry runy ' + runa + ': heslo nemá schválený oddíl se sférami');
     casti.push('## ' + runa + ' — rune entry, approved sections\n' + e.zdroj.join('\n\n'));
-    e.zkouseno.forEach((o) => o.split('\n').filter((r) => /^\|\s*\d+/.test(r)).forEach((r) => zkousenoRadky.push(r)));
-    if (e.zkouseno.length) casti.push('## ' + runa + ' — ALREADY THOUGHT AND TRIED (read before you propose anything; ❌ = rejected)\n' + e.zkouseno.join('\n\n'));
-    else chybi.push('heslo ' + runa + ': oddíl „Already thought and tried“ (H178)');
+    const zz = zaznam(runa, h, io);
+    zz.radky.forEach((r) => zkousenoRadky.push(r));
+    if (zz.nalezen) casti.push('## ' + runa + ' — already thought and tried: not for the writer\n' + zz.radky.length + ' tries (' + zz.radky.filter((r) => /❌/.test(r)).length +
+      ' rejected by the owner) are kept in `' + zz.kde + '`. Do not open it; write only from the sources above. The finished draft is checked against it\n' +
+      '(`node scripts/utils/zdroje.js --check <draft>`): a sentence close to a rejected one stops the draft, and the session reads the tries of the same part\n' +
+      'before the owner sees anything (H182).');
+    else chybi.push('heslo ' + runa + ': záznam pokusů (docs/runy/' + runa.toLowerCase() + '.zkouseno.md nebo oddíl „Already thought and tried“, H178)');
     if (e.navrh.length) neZdroj.push('docs/runy/' + runa.toLowerCase() + '.md: ' + e.navrh.join(' · '));
     e.varovani.forEach((v) => neZdroj.push(runa + ': ' + v));
   }
@@ -163,8 +181,8 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     (pojmenovana ? '' : '⚠ The part „' + cast + '“ is not named in the card or the entry — use their word for it, or add the part to the card first (H180).\n') + '\n' +
     '**Use only what is below.** Labs, Czech origins, talks with Gemini and memory are not sources. If the package lists MISSING APPROVED SOURCE,\n' +
     'do not write the text: report what is missing. Copy the three lines above to the top of your draft; in the owner\'s message the Label line\n' +
-    'stands above every sample. When the owner decides, the state becomes approved Hnnn or rejected Hnnn and the label goes into the entry\'s\n' +
-    'section "Already thought and tried".\n\n';
+    'stands above every sample. When the owner decides, the state becomes approved Hnnn or rejected Hnnn and the label goes into the rune\'s\n' +
+    'record of tries (docs/runy/<rune>.zkouseno.md).\n\n';
   return { kod: chybi.length ? 2 : 0, text: hlava + telo, otisk, chybi, interim };
 }
 
@@ -177,6 +195,8 @@ function nove(veta, runa, io) {
   const kandidati = [];
   const h = io.cti('docs/runy/' + runa.toLowerCase() + '.md');
   if (h) h.split('\n').filter((r) => r.trim().length > 20).forEach((r) => kandidati.push({ kde: 'docs/runy/' + runa.toLowerCase() + '.md', text: r }));
+  const zp = io.cti('docs/runy/' + runa.toLowerCase() + '.zkouseno.md');
+  if (zp) zp.split('\n').filter((r) => r.trim().length > 20).forEach((r) => kandidati.push({ kde: 'docs/runy/' + runa.toLowerCase() + '.zkouseno.md', text: r }));
   const kol = (io.kolekce || kolekce)(runa); if (kol) kol.split('\n').filter(Boolean).forEach((r) => kandidati.push({ kde: 'Collection text ' + runa, text: r }));
   for (const [p, pole] of [['docs/eval/2026-11-26-v4-sfery/knihovna/obrazy.json', 'en'], ['docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json', 'obraz']]) {
     const t = io.cti(p); if (!t) continue;
@@ -187,6 +207,7 @@ function nove(veta, runa, io) {
 
 // ---------- ověření návrhu ----------
 function over(navrh, io) {
+  io = io || { cti };   // z příkazové řádky bez io (2026-12-17: padalo na io.cti, samotest volal vždy s io)
   const m = navrh.match(/<!-- balicek: kind=(.+?) version=(\S+) runes=(\S*) fingerprint=(\w+) -->/);
   if (!m) return ['návrh nemá hlavičku balíčku (<!-- balicek: … -->) — vygeneruj ji: node scripts/utils/zdroje.js <druh> <verze> --runa …'];
   const v = [];
@@ -195,7 +216,35 @@ function over(navrh, io) {
   if (/Purpose: <fill in:/.test(navrh)) v.push('v hlavičce chybí účel (Purpose: co se testuje)');
   if (/<fill in: part/.test(navrh)) v.push('ve štítku chybí část (--cast "<slovo z karty nebo hesla>")');
   if (!/^Label: /m.test(navrh)) v.push('návrh nemá řádek Label: (štítek z balíčku)');
+  for (const runa of (m[3] ? m[3].split(',') : [])) {
+    const odm = zaznam(runa, io.cti('docs/runy/' + runa.toLowerCase() + '.md'), io).radky.filter((r) => /❌/.test(r));
+    for (const veta of vetyNavrhu(navrh)) {
+      const hit = odm.map((r) => ({ r, s: Math.min(shoda(veta, r), shoda(r, veta) * 3) })).sort((a, b) => b.s - a.s)[0];
+      if (hit && hit.s >= 0.4) v.push('věta „' + veta.slice(0, 70) + '“ je blízko odmítnutého (' + hit.r.split('|')[1].trim() + ', shoda ' + hit.s.toFixed(2) + ') — přečti řádek, co owner řekl, a napiš jinak');
+    }
+  }
   return v;
+}
+// věty textu návrhu (bez hlavičky balíčku, štítku, nadpisů a poznámek)
+function vetyNavrhu(navrh) {
+  return navrh.split('\n').filter((r) => r.trim() && !/^(<!--|Label:|Purpose:|⚠|#|\*\*Use only)/.test(r.trim()))
+    .join(' ').split(/(?<=[.?!])\s+/).map((s) => s.trim()).filter((s) => s.length >= 25);
+}
+// řádky záznamu pokusů téže části (session je čte, než návrh uvidí owner)
+function tataCast(navrh, io) {
+  io = io || { cti };
+  const m = navrh.match(/<!-- balicek: kind=(.+?) version=\S+ runes=(\S*) /), l = navrh.match(/^Label: ([^·]+)·[^·]+·([^·]+)·/m);
+  if (!m || !l) return [];
+  const cast = l[2].trim().toLowerCase();
+  if (/<fill in/.test(cast)) return [];
+  const out = [];
+  // 2026-12-17 naostro na Kenazu: „obsahuje druh i část“ bralo „a single ember“ (druh single) a „S1–S3“ (část S3). Teď: část jako celé slovo
+  // jen ve štítku řádku (před „ — “) a bez ohledu na druh — session má vidět všechno, co se u té části zkoušelo (obraz, čtení, ✦).
+  const esc = cast.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(^|[^\\p{L}\\p{N}])' + esc + '($|[^\\p{L}\\p{N}])', 'iu');
+  for (const runa of (m[2] ? m[2].split(',') : [])) zaznam(runa, io.cti('docs/runy/' + runa.toLowerCase() + '.md'), io).radky
+    .filter((r) => re.test(((r.split('|')[2] || '').split(' — ')[0]))).forEach((r) => out.push(r));
+  return out;
 }
 
 // ---------- samotest ----------
@@ -217,7 +266,7 @@ function test() {
   chk('1. schválené jde do balíčku (M1, identita z kódu, 🔒 řádek karty, pravidlo pro všechny)', /M1 It stops/.test(b.text) && /rune 11/.test(b.text) && /third person/.test(b.text) && /T01/.test(b.text));
   chk('2. návrh není zdroj: 🔶 oddíl hesla, 🔶 řádek karty, Waiting ideas, Gaps, Open and waiting — jen jménem nebo vůbec', !/WORDPROPOSAL/.test(b.text) && !/twist \|/.test(b.text) && !/hidden idea/.test(b.text) && !/secret open question/.test(b.text) && /Not a source[\s\S]*3\. Words/.test(b.text));
   chk('3. ✅ bez odkazu na ownera se nebere za schválené', !/NOREF/.test(b.text) && /bez odkazu na ownera/.test(b.text));
-  chk('4. „už zkoušeno“ je v balíčku zvlášť', /ALREADY THOUGHT AND TRIED[\s\S]*under the ice/.test(b.text));
+  chk('4. „už zkoušeno“ pisatel nedostane: jen počet a kde leží (H182)', !/under the ice/.test(b.text) && /1 tries \(0 rejected[\s\S]*not for the writer|not for the writer[\s\S]*1 tries/.test(b.text));
   chk('5. pravidlo jen pro jiný druh práce se nevezme', !/T99/.test(b.text));
   chk('6. kompletní balíček = exit 0', b.kod === 0);
   const j = balicek('single', 'V4', ['Jera'], null, io());
@@ -243,6 +292,16 @@ function test() {
     const s3 = balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'stuha' });
     chk('17. štítek se skládá: druh · runa · část · verze z „už zkoušeno“ · V4; vymyšlená část dostane varování', /^Label: single · Isa · scene · v1 \(new\) · V4 · proposal · package \w{10}$/m.test(s1.text)
       && /Label: single · Isa · scene · v2 /.test(s2.text) && /not named in the card/.test(s3.text) && !/not named/.test(s1.text)); }
+  { const Z = { 'docs/runy/isa.md': SOUB['docs/runy/isa.md'].replace(/## 13\. Already[\s\S]*$/, '## 13. Already thought and tried\nKept in the record.\n'),
+      'docs/runy/isa.zkouseno.md': '# Record\n## Already thought and tried\n| 1 | single · Isa · scene · v1 — under the ice the water may still be there | ❌ H9 | x |\n| 2 | single · Isa · scene · v2 | 🔶 | x |\n' };
+    const s = balicek('single', 'V4', ['Isa'], 'x', io(Z), { cast: 'scene' });
+    chk('18. záznam v samostatném souboru: štítek počítá z něj (v3), text pokusů v balíčku není, díra se nehlásí', /Label: single · Isa · scene · v3 /.test(s.text) && !/under the ice/.test(s.text) && /isa\.zkouseno\.md/.test(s.text) && s.kod === 0);
+    const bez = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': Z['docs/runy/isa.md'].replace(/## 13[\s\S]*$/, '') }), { cast: 'scene' });
+    chk('19. heslo bez záznamu pokusů → MISSING (H178)', bez.kod === 2 && /záznam pokusů/.test(bez.text));
+    const hl = s.text.split('\n').slice(0, 3).join('\n');
+    const spatny = over(hl + '\nUnder the ice the water may still be there, unseen.', io(Z)), dobry = over(hl + '\nA door that nobody opened stands where it always stood.', io(Z));
+    chk('21. over() bez io (cesta z příkazové řádky) nespadne', (() => { try { over('Text.'); return true; } catch (e) { return false; } })());
+    chk('20. --over: věta blízká odmítnutému řádku → FAIL, nová věta projde; řádky téže části se vypíšou', spatny.some((x) => /odmítnutého/.test(x)) && dobry.length === 0 && tataCast(hl, io(Z)).length === 2); }
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   const spatne = ok.filter((x) => !x[1]).length;
   console.log(spatne ? 'FAIL  zdroje.js --test: ' + spatne + ' z ' + ok.length : 'OK    zdroje.js --test: ' + ok.length + ' stavů');
@@ -268,11 +327,14 @@ if (require.main === module) {
     r.forEach((x) => console.log('  ' + x.skore.toFixed(2) + '  ' + x.kde + '  ' + x.text.slice(0, 140)));
   } else if (a[0] === '--over') {
     const t = fs.readFileSync(a[1], 'utf8').replace(/\r/g, ''); const v = over(t);
-    v.forEach((x) => console.log('FAIL  ' + a[1] + ': ' + x)); if (!v.length) console.log('OK    ' + a[1] + ': hlavička sedí s balíčkem'); process.exit(v.length ? 1 : 0);
+    v.forEach((x) => console.log('FAIL  ' + a[1] + ': ' + x)); if (!v.length) console.log('OK    ' + a[1] + ': hlavička sedí s balíčkem, žádná věta neopakuje odmítnuté');
+    const tc = tataCast(t);
+    console.log(tc.length ? '\nZkoušeno u téže části (' + tc.length + ') — přečti, než návrh ukážeš ownerovi:\n' + tc.map((r) => '  ' + r.slice(0, 260)).join('\n') : '\nU téže části se dosud nic nezkoušelo (nebo štítek nemá část).');
+    process.exit(v.length ? 1 : 0);
   } else if (a[0] && a[1]) {
     const druh = a[0], verze = a[1], runy = (opt('--runa') || '').split(',').filter(Boolean);
     const b = balicek(druh, verze, runy, opt('--ucel'), null, { cast: opt('--cast'), verze: opt('--verze'), vztah: opt('--vztah') });
     console.log(b.text); process.exit(b.kod);
   } else { console.log('použití: node scripts/utils/zdroje.js <druh> <V4|v2> [--runa X,Y] [--ucel "…"] · --seznam · --nove "<věta>" --runa X · --over <návrh.md> · --test'); process.exit(1); }
 }
-module.exports = { balicek, nove, over, tabulka };
+module.exports = { balicek, nove, over, tabulka, zaznam, tataCast };

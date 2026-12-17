@@ -33,12 +33,12 @@
 | models | **model of feeling** — a small child gives away the last biscuit, one they like themselves; a measure, not a template (H58, H59, H109). **Models of setting** (beach, hike, forest, fireplace) are places nearly everyone knows; by themselves they say nothing about the rune. Praised: [`../knihovna/pochvalene-obrazy.json`](../knihovna/pochvalene-obrazy.json) | ✅ |
 | human situation | the archetype of a situation **is not an image** (H75, H79, H82): it is not built from layers and does not replace sentence 1. Its place is the Mirror (H101), then the Lantern and the sphere card (H100); in sentences 2 and 3 only as a basis (lab proposal) | ✅ |
 | grades | every input, not only an image, has a grade right in the data (H39); grade A is given only by the owner ([`../knihovna/README.md`](../knihovna/README.md)) | ✅ |
-| facts | must match what the person knows; metric units (H42, H56). Truth = the person's experience (physics, nature, everyday life); Icelandic nature is a source, not a place the image claims to be (H63) | ✅ |
+| facts | must match what the person knows, and happen often enough that a person takes it as their own; what happens very rarely is not recognised (H182); metric units (H42, H56). Truth = the person's experience (physics, nature, everyday life); Icelandic nature is a source, not a place the image claims to be (H63) | ✅ |
 
 ## Runes
 | rune | layers and spheres | images | state |
 |---|---|---|---|
-| Kenaz | **3 spheres** (H120): What the Light Shows · Taking Shape · Keeping the Flame. The earlier S4–S7 are tensions and the images under them: [kenaz-tri-sfery.md](../../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | images stay, a new one is added beside the old one (H97, D 2026-12-07 (2)); **the app and the library still carry the labels S1–S7**. The kettle (Keeping the Flame) is two fair calls that mix inside a person: a thought to be written down before it is lost, and the others already calling; the whistle never goes into the hands (H181) | ✅ spheres; the wording of the tensions waits for the owner |
+| Kenaz | **3 spheres** (H120): What the Light Shows · Taking Shape · Keeping the Flame. The earlier S4–S7 are tensions and the images under them: [kenaz-tri-sfery.md](../../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | images stay, a new one is added beside the old one (H97, D 2026-12-07 (2)); **the app and the library still carry the labels S1–S7**. Kettle: tension 3.3c "a thought that would be lost × a call that will not wait", two fair calls that mix; never the whistle in the hands (H181, H182) | ✅ spheres; the wording of the tensions waits for the owner |
 | Hagalaz | 6 layers, 3 spheres | 3 — a sample of the system (a wave on the beach, the coast after a storm, a landslide on a climb) | 🔶 waits for the owner |
 | Isa, Raidho, Gebo | layers and spheres | none — the owner rejected 12 images on 2026-12-03 (`knihovna/stare/`) | 🔶 |
 

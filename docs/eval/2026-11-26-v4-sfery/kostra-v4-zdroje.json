@@ -2140,6 +2140,23 @@
      "nejistota"
     ]
    }
+  },
+  "H182": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; čísla 1–5 na konci odpovídají na mé otázky 1–5, čísla 4, 6, 7, 9, 10 nahoře na body mé zprávy; bod 6 je jeho věta, ne text Gemini",
+   "otazka": "„takze to budes delat ikdy to neni dobre?“ je výtka (H178 jsem použil mechanicky), ne otázka na ano/ne; „pujdou k nejake sfere priradit?“, „je vejir dobry napad?“ a „daji se pouzit posuny?“ jsou otázky, odpověď ve zprávě",
+   "vyklad": "Approves Kenaz \"Meaning without images\" M1–M6 as written, the M1 ending brought closer to his own words (What is needed may already be within reach), and M7 without the tail \"Kenaz does not answer\". His earlier words are not applied mechanically when the result is not good: \"everything must be there\" (H178) asked that nothing tried is lost, not that the record sits inside the entry; the better solution is to be found. Every sentence of ours is compared with reality: can it happen, and how often; what happens very rarely a person does not take as their own (for that reason the idea that too much fuel smothers the fire is rejected). Tension 3.3c of Kenaz is \"a thought that would be lost × a call that will not wait\". The Icelandic twin keeps the strength of the English. Writers get a short form, and a finished draft is checked automatically against what was tried.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "37425e311e46",
+    "kde": [
+     "2026-12-17 18:29 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

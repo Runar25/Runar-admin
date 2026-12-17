@@ -69,11 +69,12 @@ stops. Every draft starts with the package header (purpose, v2 or V4, rune, fing
 **Label of a draft** (H175, H180) — built by the package script (`--part`, `--relation`, `--n`), never invented:
 `Label: <kind> · <rune> · <part> · v<N> (<new | tunes vN | replaces vN>) · <V4 | v2> · <proposal | approved Hnnn | rejected Hnnn> · package <fingerprint>`.
 *Part* is the word the card or the entry uses (portrait, whole reading, sphere S1, centre); *N* counts earlier tries of the same kind and part
-in the entry's "Already thought and tried". The label stands at the top of the draft and above every sample in a message to the owner. When
-the owner decides, it becomes a row of that section: `| # | label | first tried | what became of it (✅ Hnnn · ❌ Hnnn · 🔶 open) | where the detail is |`.
+in the rune's record of tries. The label stands at the top of the draft and above every sample in a message to the owner. When
+the owner decides, it becomes a row of the record: `| # | label | first tried | what became of it (✅ Hnnn · ❌ Hnnn · 🔶 open) | where the detail is |`.
 
-**Rune meaning:** *entry* = `docs/runy/<rune>.md`; its approved sections are the source, and its section "Already thought and tried" is read
-before anything is proposed (H178). A rune without an entry yet: its Collection text in today's app stands in, marked **interim** in the draft
+**Rune meaning:** *entry* = `docs/runy/<rune>.md`; its approved sections are the source. Everything tried with the rune is kept in its record
+of tries `docs/runy/<rune>.zkouseno.md` (H178; until a rune has the file, section "Already thought and tried" of the entry). The writer does not
+get the record; the finished draft is checked against it (`zdroje.js --check`), and the session reads the tries of the same part before the owner sees it (H182). A rune without an entry yet: its Collection text in today's app stands in, marked **interim** in the draft
 (H179). *spheres* = the entry also needs an approved section with the rune's spheres; without it the package reports MISSING (one Mirror, image and reading per sphere). *collection* = the Collection text is the source (today's app). Nothing else stands in for a missing entry.
 
 ## On the table

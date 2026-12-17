@@ -492,6 +492,11 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      *„ted se mi to zrovna stalo, timer na troube rikal hotovo, ale ja potreboval dopsat myslenku, jinak by se mozna ztratila. takze jsem napred dopsal, ale ostatni v dome uz urgovali a dostava to cloveka do mirne neprijemne situace. v cloveku se misi.“* ·
      *„o te atention nic nevimm. nevim proc by se mi mela nelibit!“*
 
+182. **M1–M7 Kenazu schválené (M1 blíž jeho větě, M7 bez dovětku); jeho dřívější slovo se nepoužije mechanicky, když řešení není dobré — najít lepší; každá naše věta se porovná se skutečností (může se to stát a jak často; vzácné si člověk nepřisvojí); napětí 3.3c = myšlenka, která by se ztratila × volání, které nepočká**
+     (2026-12-17, odpovědi na mé body 4, 6, 10 a otázky 1–5): *„4. pockat. ja rekl ma tam byt vse. nechapu te. takze protoze jsem nekde rekl ma tam byt vsechnotak to budes delat ikdy to neni dobre? co ja vim k cemu jsem rekl ze tam ka byt vsechno. udelej lepsi reseni.“* ·
+     *„6. prilisne prikladani si nikdo nespoji s tim ze by ohen udusil. samozrejme je potreba vsechny nase vety porovnavat s realitou. jestli se to muze stat. pokud je to velmi zridka si to clovek neprisvoji.“* ·
+     *„10. myšlenka, která by se ztratila, proti volání, které nepočká. takhle se mi to libi. dobra definice.“* · *„1 ano … 3. ano 4. ano 5. ano.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
