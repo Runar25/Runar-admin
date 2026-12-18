@@ -32,7 +32,7 @@
 | Fehu | „Kvásek ve sklenici zůstane živý jen tehdy, když z něj pravidelně bereš a znovu přidáváš.“ | dobrý (věta 11) |
 | Uruz | „Rozjet těžký náklad z místa nejde fintou – rozhoduje jen surová síla, která ho utáhne.“ | dobrý (věta 11) |
 | Jera | „Když se učíš hrát na nástroj, prsty po měsících vrátí přesně to, cos poctivě opakoval.“ | dobrý (věta 11) |
-| Othala | „Základy domu nikam neodneseš, ale právě ony určují, jak pevně a vysoko na nich postavíš.“ | dobrá (věta 11) |
+| Othila (Gemini píše Othala) | „Základy domu nikam neodneseš, ale právě ony určují, jak pevně a vysoko na nich postavíš.“ | dobrá (věta 11) |
 | Hagalaz, Nauthiz, Isa, Algiz | prasklá trubka · tři procenta baterie · stojící kolona · horká plotna | „to je dobře“, ale ❌ moderní technika (věta 13) |
 
 Bez ownerova vyjádření (poslední odpověď Gemini): Thurisaz „Když krájíš ostrým nožem a na vteřinu ztratíš pozornost, čepel nerozlišuje mezi chlebem a prstem.“ ·
