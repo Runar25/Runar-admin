@@ -1224,8 +1224,8 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   ownera: táž věta vzniká z napětí sféry, rám dne smí, pokyn ne; runy bez schválených sfér dostanou větu o runě samé. Rúnar V4.
 - [ ] **Výklad: runy ve tvaru výkladu a zlatý text runy, kterou Rúnar právě čte** (7a9be37d). Dnes: ťuknutí na runu text zlatí (`_renderSegments`), hlas
   ne; časy hlasu neukládáme (`elevenlabs-proxy` volá `/stream`). Návrh čeká na ownera: tvar výkladu nahoře, při hlasu svítí kámen, jeho místo a jeho text. CODE-tune.
-- [ ] **„Art of communication“ k Ansuz: myšlenka vyslovená, slyšená a pochopená jinak** (f18617ba owner *„Zjisti maximum … Líbí se mi ten název“*). Tři místa, kde se
-  význam změní: v hlavě → ve slově → v hlavě druhého. Rešerše a pak heslo Ansuz (význam bez obrazů, sféra). Rúnar V4.
+- [ ] **„Art of communication“: pracovní věc, ne obsah runy** (f18617ba; owner 2026-12-18 *„je interni vec, pracovni“*, H189). Cesta myšlenky: co bylo míněno →
+  jak to bylo dáno do slov → jak to posluchač přečetl → co si z toho v hlavě udělal. Zařazení k Ansuz byla domněnka (v hlášení Ansuz není). Čeká na ownerovo potvrzení výkladu. Rúnar V4.
 
 ### Hlášení z appky 2026-12-11 (načtena 2026-12-11, CODE-read)
 - [ ] **Konvice: druhá věta o jedné věci naráz nesedí** (188461b1 owner *„proč být takhle konkrétní. Někdo jich může dělat víc zaráz, proč prostě neříká, co je podstatné“*; čtení cb343ebb, totéž b25dbbbf). Session Rúnar V4.

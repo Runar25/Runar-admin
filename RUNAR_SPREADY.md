@@ -37,7 +37,7 @@ feelings really differ is not measured yet (nobody ran the arc measuring script,
 with `TIERS.*.reading_thought` (`v2/runar-config.js`). In spreads it carries the point of the whole reading, without an image and without the rune's name
 (`THOUGHT_LINE_VYKLAD`); the Cross in EN carries a question one step further (`THOUGHT_LINE_KRIZ_EN`); which rune it comes from is set by `_THOUGHT_SOURCE`
 (`v2/runar-character.js`). Valid since DECISIONS 2026-12-06 (6); the record 2026-12-03 (2) (briefly gone) is changed by it.
-In V4, ✦ is for everyone who gets a reading (H183); on single the Mirror comes after it from Standard up; spreads move to V4 only after single
+In V4 the thought under the reading is for everyone (H183): Rune Seeker reads it as ✦, for Standard and Premium the Mirror stands in its place (H188); spreads move to V4 only after single
 (V4 skeleton cards `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` and `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`).
 <!-- /definice -->
 
