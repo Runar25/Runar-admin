@@ -58,3 +58,4 @@
 | [2026-12-02-gemini-atmosfera.md](../../2026-12-01-kenaz-sfery/konzultace/2026-12-02-gemini-atmosfera.md) | atmosféra obrazu | `docs/postup-obraz.md` oddíl 5 bod 9 |
 | [2026-12-03-gemini-emoce-mimo-cteni.md](../../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md) | emoce mimo čtení, mokré dřevo | kostra oddíl 6 |
 | [zdroj-gemini-encyklopedie-2026-12-14.md](zdroj-gemini-encyklopedie-2026-12-14.md) | encyklopedie run, životní runa jako šest týdnů, Kenaz a Hagalaz v zónách A/B/C (3 rozhovory) | [encyklopedie run](../../2026-12-14-encyklopedie-run/README.md) |
+| [zdroj-gemini-art-of-communication-2026-12-18.md](zdroj-gemini-art-of-communication-2026-12-18.md) | **art of communication u výkladu run**: jak význam runy předat obrazem z dneška (obraz, překlad do životní situace, otázka), reflexivní × sugestivní otázka, pět typů run; ownerovy věty doslova a jeho verdikty k obrazům | hlášení f18617ba, H189; čeká na ownerovo potvrzení výkladu |
