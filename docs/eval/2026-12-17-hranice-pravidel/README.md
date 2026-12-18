@@ -1,6 +1,6 @@
 # Hranice pravidel: co je útěcha a kde v dalších pravidlech přeháníme (CODE-read 2026-12-17)
 
-**Stav labu:** otevřeno — čeká na ownera (oddíl 8); pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
+**Stav labu:** otevřeno — čeká na ownera (oddíl 9, H190); pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
 
 **Otázka:** co přesně je útěcha; je věta *„Stillness on the surface is not failure when the current still moves beneath.“* (Isa) útěcha,
 nebo dělá i něco jiného; čtou ji všichni lidé stejně; a jak definovat ostatní sporná místa, kde pravidlo opakovaně přeháníme.
@@ -120,4 +120,77 @@ Rozbor jedné věty a jedné kontrastní; čtenáři v oddíle 2 jsou můj odhad
 působí, ne jestli je útěcha. Soupis přehnaných míst je z knihy selhání, auditu zákazů a tohoto chatu, ne úplný.
 
 ## 8. Otázky na ownera
-Vedené ve zprávě ownerovi 2026-12-17; odpovědi sem.
+Vedené ve zprávě ownerovi 2026-12-17; odpovědi v oddíle 9.
+
+## 9. Odpovědi ownera 2026-12-18 (H190) a co z nich plyne
+**Bod 5 „ok“:** Hagalaz *„…not mourning the trail“* je útěcha → zapsáno do T05 mezi odmítnuté (H190).
+**Bod 3:** hlavní vada věty Isy není útěcha, ale to, že **definuje runu tím, čím není**. Začít se má vždy tím, čím runa je. Test
+útěchy ji pustil správně, ale nic jiného ji nezastavilo: tuhle vadu jsem neviděl.
+
+### 9.1 Moje práce z 2026-12-17: silné a slabé stránky (bod 6)
+**Silné:**
+1. Příčina přehánění je nalezená správně: vadu jsem poznával podle tvaru a T05 tím odsoudilo i tvůj popis Hagalazu.
+2. Odmítnuté věty zapsané před tvou odpovědí jsem vrátil.
+3. Útěcha podle toho, co věta udělá s vahou runy, rozsoudila obě věty stejně jako ty dnes (Isa ne, Hagalaz ano). Jsou to ale jen 2 věty.
+
+**Slabé:**
+1. **Přehoupl jsem se na druhou stranu.** Protože zápor nebyl útěcha, prohlásil jsem ho za v pořádku a tvoje zápory zapsal do T05 jako
+   povolené. Zápor vadu nese, jen jinou: definuje runu tím, čím není. Tvar nebyl špatný signál, patřil k jinému pravidlu.
+2. Test čtyř otázek jsem zkusil na dvou větách. Jak by dopadl na ostatních větách, které jsi posoudil, nevím: nikde nejsou pohromadě
+   (v `kostra/pravidla-textu.json` je dnes 5 odmítnutých vět celkem; ostatní verdikty leží v záznamech pokusů run, v bance obrazů a v rejstříku).
+3. Tabulka čtenářů (oddíl 2) je můj odhad, ne měření.
+4. Seznam sedmi přehnání (oddíl 3) je z knihy selhání a z chatu, ne úplný soupis.
+5. Návrh „deset šablon, každou ti ukážu“ (oddíl 4) by tě zatížil desetkrát a kruh by běžel dál.
+
+### 9.2 Jde to lépe? (bod 11) — ano
+1. **Spor o runu se řeší v hesle, ne v pravidle.** Většina sporů je o tom, co runa má: řeka pod ledem, Jera v Ise, útěcha u těžké runy.
+   Každé heslo dostane jeden čistý blok v tomhle pořadí: **Je** (zásady kladně) → **Není** (každé „není“ u zásady, kterou hlídá, a s runou,
+   které to patří) → **Jeden silný obraz** (přesně z runy; co nese a co nikdy) → **Další příklady** (každý pro jiný význam).
+   Heslo Isy má dnes totéž rozházené ve třech oddílech (2, 3, 8) a oddíl 8 začíná záporem (*„It does not have to mean an end“*). Proto
+   se kolem toho krouží.
+2. **Pravidla hlídá zkušební sada, ne tvoje paměť.** Všechny věty, které jsi posoudil (✅ i ❌ s H), na jednom místě; test každého
+   pravidla musí pustit všechny schválené a chytit všechny odmítnuté. Co nesedí, najde stroj; tobě jdou jen věty, kde se test a tvůj
+   soud rozejdou. Šablona z oddílu 4 zůstává jako tvar pravidla, ale nepotvrzuješ ji desetkrát.
+3. **Nové pravidlo podle H190 (návrh znění):** *A text says what the rune is. A "not" may stand only after that, as a boundary.* Test
+   podle funkce: škrtni z věty zápor; zůstane, čím runa je? Když ne, věta definuje runu záporem.
+   - Gemini, Isa: škrtnu *is not failure* → zbude *Stillness on the surface … when the current still moves beneath* → co Isa je, neříká → vada.
+   - Tvůj popis Isy: škrtnu *nemusí znamenat konec* → zbude *je to okamžik, kdy něco nemůže pokračovat dál, protože jeho čas ještě
+     nepřišel* → projde.
+
+### 9.3 Návrh: Isa — co je, co není, jeden obraz (EN, 🔶 neschváleno; po ano nahradí v hesle oddíly 2, 3 a 8)
+**What Isa is**
+1. Something stops, and keeps the state it was in at that moment. (M1)
+2. Pushing harder changes nothing, or breaks the thing it meant to free. (M2)
+3. The urge to act grows anyway. (M3)
+4. When everything around has stopped, one thing is left in view. (M4)
+5. It puts a question and does not answer it: change it, or leave it. (M5)
+
+**What Isa is not** (each guards one line above)
+| not | guards | belongs to |
+|---|---|---|
+| an end, a loss | 1 | — |
+| something under way beneath, hidden progress | 1 | Jera |
+| a pause that promises a restart | 1 | — |
+| calm, peace, rest | 1 | — |
+| a lack that presses | 2 | Nauthiz |
+| holding still on purpose, able to let go | 2 | Tiwaz |
+| patience as a virtue, a reward for waiting | 3, 4 | — |
+| something hidden | 4 | Perth |
+
+**One strong image: water held by ice** — three variants to test blind, one stays:
+- A. A waterfall turned into a wall of ice: the fall is still there, in the shape of falling, and nothing falls. (1, 4; owner 👍, `isa.zkouseno.md` 13)
+- B. A lake frozen over: all the water is still there under the ice, and none of it moves. (1; H190)
+- C. Bubbles held in clear ice, in the line they were rising in. (1, 4; owner 👍, row 13)
+
+The image never carries: a river or a current moving beneath (H190), a thaw, a crack that promises spring. A hole cut through the ice
+to the water is what can happen when force comes: the pair **Isa + Uruz** (entry section 9), not Isa alone.
+
+**Other examples, each for another meaning** (drafts to test blind, not approved)
+- 2: a door that stuck, pulled a second time, harder (entry 5.2).
+- 3: the answer lies with someone else, and someone walks to the gate again before it can have come.
+- 4: when the wind drops, one sound is left: the drip from the roof.
+- 5: a letter written and laid on the shelf by the door, neither sent nor torn up (entry 5.3).
+
+### 9.4 Hranice
+Nic z 9.3 není zapsané v hesle; obrazy a příklady jsou návrh bez slepého čtenáře. Zkušební sada zatím neexistuje, počet tvých verdiktů
+v ní neznám. Jak řeku v H190 chápu (pod ledem smí být voda, která stojí, ne řeka, která teče a je slyšet), je otázka na ownera.

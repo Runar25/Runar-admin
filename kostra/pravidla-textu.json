@@ -35,9 +35,9 @@
       "rule": "Heavy runes without comfort.",
       "understanding": "Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz: no softening, no promise, no false hope. Test: does the sentence give the loss a meaning or promise a better end? Then it is comfort. A denial is not comfort by its form: the owner's own descriptions use it ('Hagalaz is not punishment', 'Isa need not mean an end'). Where exactly comfort begins is being defined by its function (docs/eval/2026-12-17-hranice-pravidel/README.md).",
       "allowed": "What remains; 'it is not an end' where the owner's description of the rune says so ('Hagalaz is not punishment', 'Isa need not mean an end'); a denial of a wrong idea about how the force works ('Light does not smooth the rock; it shows where the ground drops away'): it says what the rune does, not what the person is.",
-      "source": "4J5 · v2/runar-config.js HEAVY_RUNES · docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md section 12 · H185 · RUNAR_POPISY_RUN.md Hagalaz, Isa",
+      "source": "4J5 · v2/runar-config.js HEAVY_RUNES · docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md section 12 · H185 · H190 · RUNAR_POPISY_RUN.md Hagalaz, Isa",
       "patterns": [],
-      "rejected_examples": []
+      "rejected_examples": ["When the old path is gone, energy goes into finding the next valley, not mourning the trail. (H190: it skips the loss and says where to put one's strength)"]
     },
     {
       "id": "T06", "core": "", "weight": "fixed", "applies_to": ["all"],

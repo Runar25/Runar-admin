@@ -514,6 +514,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 189. **„Art of communication“ je interní, pracovní věc; owner chce vidět, jak ji chápu, ne zápis**
      (2026-12-18, k hlášení f18617ba, které jsem zařadil k runě Ansuz): *„5. art of comunications je interni vec, pracovni!!!!!!!!!!!!!!!!!! jedna sesion to jasne chape a druhe to musim  vysvetlovat. ja potrebuju videt jak ty to chapes! ne jen neco nekam zapsat!“*
 
+190. **Definovat runu tím, čím není, je to nejhorší; vždy začít tím, čím je. Co runa je a není zapsat jasně a čistě pro Isu i ostatní runy; led jako jeden silný obraz přesně z runy, další příklady pro další významy; Hagalaz „not mourning the trail“ je útěcha**
+     (2026-12-18, k mým bodům 3, 5, 6 a otázce 11 z 2026-12-17): *„3. ano to ze ji definuje tim cim neni je myslim to nejhorsi. od toho by se melo vzdy zacit. takze si budeme muset opravit co ISA je a co neni a asi stejne udelat ostatni runy tak at vecne nebojujeme s tim, ze nekdo pouzije neco co nema. jde to jeste lepe? protoze pro me kdyz je to led s voudou pod ni tak to neco znamena. pokud nic pod ledem nevidim tak nepozuivat reku tu muzeme i slyset. ale musi byt zvoleny mnohel lepsi prikaldy. i diru do ledu muzes vyrezat a tim najit pod ledem vodu treba jezera a chytat ryby, nerikam ze je to ISA rikal co se muze stat. prorazeni ledu trochu mi to pripominka spojeni dvou run. ISA a URUZ? ale led ma byt pouzit jako jeden silny priklad. presne vychzejici z runy a dalsi by meli byt dalsi vyznami. ale to taky rikam neco co jsem uz rikal. proste definice co je a co neni runa by meli byt jasne a ciste zapsane. uz me nebavi kolem toho dokola krouzit!“* · *„5. ok“* · *„6. je potreba to ananlyzovat zodpovedne a upravit nejlepe jak to jen jde. silne a slabe stranky a jde to jeste lepe?“* · *„11. je to nejlepsi reseni nebo to jde jeste lepe?“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|
