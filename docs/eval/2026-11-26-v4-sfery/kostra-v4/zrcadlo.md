@@ -2,7 +2,7 @@
 
 **State:** STABLE — the direction and the form hold; nothing is in the app.
 **What it is:** after the reading the person symbolically turns it over and sees **one general human situation for the sphere** (H122).
-**Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, after ✦ ([myslenka.md](myslenka.md), H183).
+**Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, in place of ✦: it is the thought of the reading turned into a human situation ([Who gets what](../kostra-v4.md), H188).
 
 ## Valid in V4
 | what | rule and why | state |

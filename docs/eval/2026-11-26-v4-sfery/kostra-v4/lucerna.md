@@ -2,7 +2,7 @@
 
 **State:** MOVING → [`../retezec-gemini.md`](../retezec-gemini.md) (CODE-read 2026-12-13: Lantern 2, exchanges 32–35 with Gemini).
 **What it is:** two steps after the Mirror. Lantern 1 shines into a part of life the person chooses, Lantern 2 offers distance (H123).
-**Before it:** Mirror ([zrcadlo.md](zrcadlo.md)) · **after it:** journal ([navrat.md](navrat.md)) · **who has it:** Lantern 1 from Standard up, Lantern 2 in Premium (H126; ✦ for everyone, H183).
+**Before it:** Mirror ([zrcadlo.md](zrcadlo.md)) · **after it:** journal ([navrat.md](navrat.md)) · **who has it:** Lantern 1 from Standard up, Lantern 2 in Premium (H126, H183, H188).
 
 ## Valid in V4
 | what | rule and why | state |

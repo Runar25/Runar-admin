@@ -9,7 +9,7 @@
 |---|---|---|
 | when | V4 for spreads once the single reading is done (H6, H26) | ✅ postponed |
 | order | even then, first test the spread reading itself, only after that the inputs and who enters them where (H133) | ✅ |
-| core and flow | the core and flow of the single reading hold: before the reading only the emotion, the stage only in Lantern 1, after the reading ✦ for everyone, by tier the Mirror and the Lanterns (H126, H183); five stages (H118); in spreads a question (situation, stage) may come **before the reading** — the owner found that logical (H155, H159); what Lantern 1 then does in a spread is open | ✅ |
+| core and flow | the core and flow of the single reading hold: before the reading only the emotion, the stage only in Lantern 1, after the reading ✦ or, from Standard up, the Mirror in its place, and by tier the Lanterns (H126, H183, H188); five stages (H118); in spreads a question (situation, stage) may come **before the reading** — the owner found that logical (H155, H159); what Lantern 1 then does in a spread is open | ✅ |
 | Mirror of a spread | both a generated one and one written in advance for the centre rune will be tried (H134) | ✅ direction |
 | names | the names of the kinds of spread and of the places in English and Icelandic from the start (H135) | ✅ |
 | staged testing | Spreads are tested **step by step**: two runes (done, lab §26), then three (a carrier, one rune that holds it, one that strikes it), then five, then the model in the app. The answers to questions 11–15 (centre without an image, centre always the force of the centre rune, temporary meanings from the static rune description in the lab only, Bridge postponed) are **hypotheses for these stages, not decisions** (H165) | ✅ instruction |

@@ -509,6 +509,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-17, k mé otázce 8): *„musime si definovat utechu. co pro tebe znamena utecha. rekneme se ti presne na tomhle prikladu stilness in not failure. je to jen utecha nebo to nabiva i jine stavy? chapou to vsichni lide stejne? jako utechu. myslim, ze musime udelat definice pro vsechny konfliktni situace, kdy se preme co to zname a jestli je to jeste v pohode nebo ne. uz nekolik jsem ti opravoval, jelikoz jsi to prehanel. a proto poradna hluboka anazlyza je za potrebi. i pro ostatni veci.“*
 187. **Mají Standard a Premium ✦ i Zrcadlo, nebo Zrcadlo místo ✦? Oprava jednoho dokumentu není řešení: najít, proč se totéž opravuje znovu**
      (2026-12-17, k mému bodu 8 „jeden dokument ještě tvrdil, že ve V4 je ✦ jen pro Rune Seekera; opraveno“): *„standard a premium maji v zakladu zrcadlo takze technicky ho ma fakt jen rune sekker. nebo je to jinak? tohle je komentoani a opravovani niceho. jak to ze se to deje. najdi reseni a udelje nejlepe jak to jde!“*
+188. **U Standard a Premium se myšlenka mění v Zrcadlo: Zrcadlo stojí místo ✦, ne pod ní**
+     (2026-12-18, odpověď na otevřenou otázku z H187): *„2. standard a premium nemaji myslenku, protoze ja se u nich nemi na zrcadlo. uz je ti to jasne?“*
+189. **„Art of communication“ je interní, pracovní věc; owner chce vidět, jak ji chápu, ne zápis**
+     (2026-12-18, k hlášení f18617ba, které jsem zařadil k runě Ansuz): *„5. art of comunications je interni vec, pracovni!!!!!!!!!!!!!!!!!! jedna sesion to jasne chape a druhe to musim  vysvetlovat. ja potrebuju videt jak ty to chapes! ne jen neco nekam zapsat!“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

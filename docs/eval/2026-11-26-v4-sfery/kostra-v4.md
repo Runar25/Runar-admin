@@ -33,12 +33,12 @@ with commits in the last 14 days that is neither on a card nor on the table · a
 
 ## Goal and circle
 - V4 is **a new way of reading**, not another version of the v2 prompt. Rúnar stays; whether he changes, we will see (H1, H11). From v2 we take only what holds up.
-- **Circle** (H66–H68, H101, H102, H106; continuity check [`kruh-rozbor.md`](kruh-rozbor.md) section 18): the **rune of the day** catches attention → click → a **single reading of the same sphere** shows the situation the morning line came from → the **thought ✦** for everyone (H183), from Standard also
-  the **Mirror**, which translates the story into a general human situation → **Lantern 1** shines into the part of life the person chooses, **Lantern 2** offers distance (H122, H123) → **journal and week** bring the person back to the next rune of the day. Everything is joined by the **sphere**.
+- **Circle** (H66–H68, H101, H102, H106; continuity check [`kruh-rozbor.md`](kruh-rozbor.md) section 18): the **rune of the day** catches attention → click → a **single reading of the same sphere** shows the situation the morning line came from → under the reading stands the thought of the reading: Rune Seeker reads it as the sentence **✦**, for Standard and Premium it turns into
+  the **Mirror**, which translates the story into a general human situation (H183, H188) → **Lantern 1** shines into the part of life the person chooses, **Lantern 2** offers distance (H122, H123) → **journal and week** bring the person back to the next rune of the day. Everything is joined by the **sphere**.
 <!-- definice:who-gets-what — the only place of this definition; elsewhere only a link here. Checked by scripts/verify_definice.js; uz_vime.js shows it first. -->
-- **Who gets what** (H126, H183): everyone who gets a reading gets ✦ · from Standard up the Mirror and Lantern 1 are added · Premium also Lantern 2.
-  ❓ **Open (the owner asked, H187; card of the thought, no. 87):** whether Standard and Premium see ✦ and the Mirror one under the other, or the Mirror in place of ✦.
-  It is tried on Kenaz with both shown. Until the owner decides, the first sentence holds and nothing is rewritten.
+- **Who gets what** (H126, H183, H188): under every reading stands the thought of the reading, so nobody is left without it. **Rune Seeker** reads it as the
+  sentence ✦. For **Standard and Premium** the thought turns into the **Mirror**: the Mirror stands in place of ✦, they never get both. Lantern 1 from Standard up ·
+  Lantern 2 in Premium. So the Mirror must carry the thought of the reading itself; it is not a second layer added after ✦.
 <!-- /definice -->
 - **Each part adds something new and goes deeper**, none repeats the previous one (H101), not even in other words. People carry heavy things inside and they cannot be seen on them: each must find them and take them off alone; we only shine a light and show a direction, without anxiety (H128). The goal is that people come back because they take something away from the app (H11).
 - **What we want to pass on** (H91): runes in today's clothes, which gently lead a person to look at ordinary life experience differently too. When the person asks how they should see it, that is the moment **to show them directions**. The first theme is an open cycle, that is
@@ -50,7 +50,7 @@ with commits in the last 14 days that is neither on a card nor on the table · a
 |---|---|---|
 | [rune of the day](kostra-v4/runa-dne.md) | the morning text by the rune that invites into a reading | POSTPONED |
 | [single reading](kostra-v4/single.md) | flow, choice of sphere, four sentences in the image, person | MOVING |
-| [thought ✦](kostra-v4/myslenka.md) | a sentence below the reading, for everyone who gets a reading (Who gets what); in the app today from code | STABLE |
+| [thought ✦](kostra-v4/myslenka.md) | the sentence below the reading for Rune Seeker; for Standard and Premium the Mirror stands in its place (Who gets what); in the app today from code | STABLE |
 | [Mirror](kostra-v4/zrcadlo.md) | a general human situation for the sphere (from Standard) | STABLE |
 | [Lantern](kostra-v4/lucerna.md) | today's Ask: Lantern 1 the stage, Lantern 2 distance | MOVING |
 | [return](kostra-v4/navrat.md) | journal, note on the rune of the day, week | POSTPONED |

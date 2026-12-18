@@ -286,11 +286,12 @@
     "premium"
    ],
    "nesmi": [
-    "(✦|thought|myšlenk\\p{L}*)[^\\n]{0,60}(only|just|jen|pouze)\\s+(for\\s+|pro\\s+)?(the\\s+)?Rune\\s*Seeker",
-    "(✦|thought|myšlenk\\p{L}*)[^\\n]{0,90}\\(Rune Seeker\\)",
-    "Rune\\s*Seeker\\p{L}*\\s+(only|jen|pouze)[^\\n]{0,30}(✦|thought|myšlenk\\p{L}*)"
+    "(✦|thought)[^\\n]{0,80}Mirror[^\\n]{0,60}one under the other",
+    "(✦|thought)[^\\n]{0,40}for everyone[^\\n]{0,60}(also|added|after it)[^\\n]{0,30}Mirror",
+    "Mirror[^\\n]{0,30}(comes|stands|is shown)\\s+after\\s+(it|✦|the thought)",
+    "(Standard|Premium)[^\\n]{0,40}(✦ and the Mirror|both ✦|✦ i Zrcadlo|myšlenk\\p{L}* i Zrcadlo)"
    ],
-   "proc": "owner 2026-12-17: „myslenka je pro kazdeho!! vzdy byla“ (H183) a téhož dne „tohle je komentoani a opravovani niceho. jak to ze se to deje“ (H187) — H126 zapsalo náčrt jako „✦ jen Rune Seeker“, oprava prošla jedním dokumentem a v rozcestníku V4 zůstalo „(Rune Seeker)“; karty V4 kontrola definic do té doby nečetla"
+   "proc": "owner 2026-12-18: „standard a premium nemaji myslenku, protoze ja se u nich nemi na zrcadlo“ (H188) — myšlenka čtení je pro každého (H183), Rune Seeker ji čte jako větu ✦, u Standard a Premium se mění v Zrcadlo; nikdo nemá obojí. Dvakrát opraveno špatně: H126 četlo jako „✦ jen Rune Seeker, ostatní nic“, pak 2026-12-17 jako „✦ pro každého a Zrcadlo navíc pod ní“ (H187 byla otázka, kterou jsem nezodpověděl a nechal otevřenou)"
   }
  ]
 }

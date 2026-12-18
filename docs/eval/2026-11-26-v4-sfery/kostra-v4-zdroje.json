@@ -2237,6 +2237,37 @@
     "priznaky": []
    },
    "vaha": "direction"
+  },
+  "H188": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; odpovídá na otázku, kterou H187 nechalo otevřenou („nebo je to jinak?“) a kterou jsem 2026-12-17 zapsal jako „zkusit na Kenazu s oběma pod sebou“. Souhlasí s ownerovými slovy z 2026-12-13 („jinak dostane myslenku … kdo ma standar dostav zrcadlo“). H183 („myslenka je pro kazdeho“) tím neruší: myšlenku má každý, liší se podoba.",
+   "otazka": "",
+   "vyklad": "Decision. Under every reading stands the thought of the reading. Rune Seeker reads it as the sentence ✦. For Standard and Premium the thought turns into the Mirror: the Mirror stands in place of ✦, they do not get both. So nobody is without the thought (H183), and the Mirror itself must carry the thought of the reading. The trial 'both shown one under the other' is cancelled.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "1f1b5465464d",
+    "kde": [
+     "2026-12-18 06:31 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H189": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; hlášení f18617ba přečteno celé z databáze: o runě Ansuz v něm nic není, přiřazení k Ansuz byla moje domněnka. Co přesně má z tématu vzniknout, owner neřekl; chce napřed vidět můj výklad.",
+   "otazka": "jak to chápu — odpověď ve zprávě ownerovi 2026-12-18; čeká na jeho potvrzení",
+   "vyklad": "'Art of communication' is an internal working matter, not content for a rune: the path of a thought from what was meant, to the words it was put into, to how the listener read it, to what the listener made of it in their own head. The owner wants to see how the session understands it before anything is written down or built.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "2f0d1ba1f0f3",
+    "kde": [
+     "hlášení z appky"
+    ],
+    "nejnizsi_shoda": 0.6,
+    "priznaky": []
+   },
+   "jednorazove": "pracovní věc mimo karty V4: můj výklad dostal owner ve zprávě 2026-12-18, položka čeká v RUNAR_BACKLOG.md (hlášení f18617ba)"
   }
  }
 }
