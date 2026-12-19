@@ -1,6 +1,6 @@
 ---
 name: co-dela-cteni-silnym
-description: "Ownerem potvrzené znaky silného čtení — definiční věta runy a otázka, která staví čtenáře před volbu"
+description: "Ownerem potvrzené znaky silného čtení — napětí, dynamika, cena, otázka; definiční věta jen ve v2, ve V4 ne (H198)"
 metadata: 
   node_type: memory
   type: feedback
@@ -11,7 +11,8 @@ spoust_zprava: (?i)napět|napet|dynamik|ukázk|ukazk
 ---
 
 Znaky silného čtení, které owner opakovaně potvrdil (celkový záměr vlastní RUNAR_DESIGN „Co má čtení v člověku vyvolat“):
-1. Definiční věta runy — co runa JE, čistě („Rúnarova knížečka“); ne totéž znění „X is…“ na stejném místě v každém čtení.
+1. ~~Definiční věta runy~~ — platilo ve v2 (2026-08). **Ve V4 definice do čtení nepatří** (owner 2026-12-19, H198; H116): definice runy bydlí v hesle
+   jako zdroj pro pisatele, čtení jen řekne, co runa dělá v obraze (věta 2).
 2. Otázka, která staví před skutečnou volbu: konkrétní situace, dvě reálné možnosti, žádná označená jako správná. Měří se, nepíše se do promptu.
 3. Obraz nese podstatu runy; Ask ji pak pojmenuje a jméno do obrazu zapadne.
 4. Druhá půlka věty ukáže, co v obraze NENÍ (směna, nebo stopa); padá, co zůstane celé uvnitř záběru (owner 5/5, n = 6, jen EN).
