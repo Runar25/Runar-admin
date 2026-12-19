@@ -1,6 +1,6 @@
 # Hranice pravidel: co je útěcha a kde v dalších pravidlech přeháníme (CODE-read 2026-12-17)
 
-**Stav labu:** otevřeno — čeká na ownera (oddíl 11, H196); pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
+**Stav labu:** předáno 2026-12-19 session Rúnar V4 — pravidla pro texty, hesla run a obrazy vede ona (CLAUDE.md, lanes: „obrazy a celé V4“); pokračuje v [`../2026-12-19-jadro-cteni/README.md`](../2026-12-19-jadro-cteni/README.md). Otevřené: zkušební sada a test útěchy (10.4), obrazy Prázdné runy (11.2), Isa 8.2 (11.4). Runar-read sem dál nepíše; pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
 
 **Otázka:** co přesně je útěcha; je věta *„Stillness on the surface is not failure when the current still moves beneath.“* (Isa) útěcha,
 nebo dělá i něco jiného; čtou ji všichni lidé stejně; a jak definovat ostatní sporná místa, kde pravidlo opakovaně přeháníme.
