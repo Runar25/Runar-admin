@@ -176,8 +176,12 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
   const drive = cast ? zkousenoRadky.filter((r) => r.toLowerCase().includes(druh.toLowerCase()) && r.toLowerCase().includes(castMale)).length : 0;
   const cislo = stitek.verze || (drive + 1);
   const label = 'Label: ' + druh + ' · ' + (runy.join(', ') || '—') + ' · ' + (cast || '<fill in: part, named as in the card or entry>') + ' · v' + cislo +
-    ' (' + (stitek.vztah || (drive ? 'new after ' + drive + ' tried — say what it tunes or replaces' : 'new')) + ') · ' + verze + ' · proposal · package ' + otisk;
-  const hlava = '<!-- balicek: kind=' + druh + ' version=' + verze + ' runes=' + runy.join(',') + ' fingerprint=' + otisk + ' -->\n' + label + '\n' +
+    ' (' + (stitek.vztah || (drive ? 'new after ' + drive + ' tried — say what it tunes or replaces' : 'new')) + ') · ' + verze + ' · ' + (chybi.length ? 'BLOCKED' : 'proposal') + ' · package ' + otisk;
+  // 2026-12-19 (Rúnar V4, owner: „nástroj to dokonce hlásil … a já to přešel!!! jak je to možné?“): MISSING stál jen na konci výpisu, za ~290 řádky;
+  // session četla výpis přes head a grep a konec neviděla, návrh obrazů Isy napsala bez schválených sfér. Teď stojí na prvním řádku a štítek
+  // nese BLOCKED místo proposal, takže ho nese i každý zápis návrhu (kontrola verify_zdroje.js ho pak nepustí do commitu).
+  const stop = chybi.length ? '⛔ MISSING APPROVED SOURCE — DO NOT WRITE THIS TEXT. Missing: ' + chybi.join(' · ') + '\n' : '';
+  const hlava = stop + '<!-- balicek: kind=' + druh + ' version=' + verze + ' runes=' + runy.join(',') + ' fingerprint=' + otisk + ' -->\n' + label + '\n' +
     'Purpose: ' + (ucel || '<fill in: what is tested — a change, a spread, a new text>') + ' · Runes: ' +
     (runy.map((r) => r + (interim.includes(r) ? ' (INTERIM: Collection text)' : ' (entry)')).join(', ') || '—') + '\n' +
     (pojmenovana ? '' : '⚠ The part „' + cast + '“ is not named in the card or the entry — use their word for it, or add the part to the card first (H180).\n') + '\n' +
@@ -214,6 +218,8 @@ function over(navrh, io) {
   if (!m) return ['návrh nemá hlavičku balíčku (<!-- balicek: … -->) — vygeneruj ji: node scripts/utils/zdroje.js <druh> <verze> --runa …'];
   const v = [];
   const b = balicek(m[1], m[2], m[3] ? m[3].split(',') : [], null, io);
+  // 2026-12-19 (Rúnar V4): návrh, jehož balíček hlásí chybějící schválený zdroj, nesmí vzniknout — dřív se kontroloval jen otisk a účel.
+  if (b.chybi.length) v.push('balíček hlásí MISSING APPROVED SOURCE (' + b.chybi.join(' · ') + ') — návrh nesmí vzniknout; napřed ať owner schválí, co chybí');
   if (b.otisk && b.otisk !== m[4]) v.push('balíček se od napsání návrhu změnil (' + m[4] + ' → ' + b.otisk + ') — přegeneruj ho a návrh zkontroluj proti novému');
   if (/Purpose: <fill in:/.test(navrh)) v.push('v hlavičce chybí účel (Purpose: co se testuje)');
   if (/<fill in: part/.test(navrh)) v.push('ve štítku chybí část (--cast "<slovo z karty nebo hesla>")');

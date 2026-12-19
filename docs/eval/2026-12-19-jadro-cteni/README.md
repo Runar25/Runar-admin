@@ -113,3 +113,21 @@ Kenaz je vzor, podle kterého vznikají ostatní runy (H80, H176). **Hotový nen
 | islandsky | jen nadpisy | `docs/runy/kenaz.is.md` |
 **Pořadí, ve kterém vzor vznikal, je sám vzor:** heslo → význam bez obrazů → sféry → napětí → obraz začátek + dvě pokračování → zdroj věty 2 a ✦ → čtení v appce
 → ownerův verdikt. U Isy jsem 2026-12-19 skočil z významu rovnou na obrazy a sféry přeskočil (balík zdrojů to hlásil: MISSING APPROVED SOURCE).
+
+## 10. Plán: Kenaz jako hotová vzorová runa (owner 2026-12-19, H198: „samozřejmě“; která sféra první, „je to úplně jedno, navrhni plán“)
+**Krok 0 — brána (hotovo 2026-12-19).** Proč se hláška přešla: balík vypsal MISSING až na konci, za ~290 řádky; četl jsem ho přes `head` a `grep`, které
+konec uřízly a zakryly i chybový kód 2. Oprava: MISSING stojí na prvním řádku balíku, štítek nese BLOCKED místo proposal, a `verify_zdroje.js` při commitu
+přepočítá balík ke každému štítku návrhu v záznamu pokusů a v labech; hlásí-li MISSING, commit neprojde (výjimka jen se značkou „package MISSING“
+a důvodem). Návrhy Isy 19–26 a 29 tu značku nesou (H198).
+**Krok 1 — základ, který potřebují všechny tři sféry (jedna dávka pro ownera):** děj, situace a stín každé sféry (3 × 3 krátké řádky, dnes 🔶) ·
+šest čekajících napětí, u 3.2b a 3.3d s poznámkou o přesahu do Tiwazu a Fehu/Gebo (Gemini 2026-12-19, ověřit proti heslům).
+**Krok 2 — jedna sféra až do konce: Udržování ohně (S3).** Proč ona: jediná má schválené napětí (3.3c) a většinu ownerem chválených obrazů, takže je
+nejkratší cesta k prvnímu celému čtení. Riziko: klec slovníku ohně (H89) → obraz čtení se vybere mimo oheň (konvice, která už v appce je, nebo jiný
+schválený), oheň nanejvýš v jedné větě (heslo oddíl 11). Části podle vzoru (kenaz-vety-navrh oddíl 6, T25), u každé co chceme · proč · jak poznám chybu:
+runa dne → věta 1 (začátek v nerozhodnuté chvíli) → zdroj věty 2 → dvě pokračování věty 3 s cenou → napětí pro větu 4 → ✦ → Zrcadlo → Lucerna 1 a 2.
+Anglicky; kontrola: zkouška skutečnosti (já), nezávislý slepý čtenář s vlastním filtrem, ownerovi po dávkách do 10 řádků.
+**Krok 3 — dvě celá čtení** (pokračování I a II) složená z částí → owner → schválené = **zlatý vzor**; zapíše se do hesla a do záznamu pokusů.
+**Krok 4 — owner ho zkusí v appce** (H113); do produkce jen po jeho ano (H33).
+**Krok 5 — teprve teď řádky jádra:** jen ta pravidla, která se při S3 ukázala potřebná, sloučená, se stropem na druh textu, po dávkách 10–15 s citací (oddíl 8).
+**Krok 6 — S1 a S2** stejně, už podle hotového vzoru · **Krok 7 — islandsky** po schválení EN · **Krok 8 — další runa** (Isa: napřed sféry).
+**Hranice:** plán neodhaduje čas; každý krok končí ownerovým verdiktem, bez něj se nepokračuje.

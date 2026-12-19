@@ -34,8 +34,18 @@ function kontrola(cti, existuje, hesla, staged) {
   }
   for (const s of staged) {
     const t = cti(s);
-    if (!t || !/<!-- balicek:/.test(t)) continue;
-    for (const x of Z.over(t)) v.push(s + ': ' + x);
+    if (!t) continue;
+    if (/<!-- balicek:/.test(t)) for (const x of Z.over(t)) v.push(s + ': ' + x);
+    // (4) 2026-12-19 (Rúnar V4, owner: „nástroj to dokonce hlásil („chybí schválené sféry“) a já to přešel!!! jak je to možné? jak to nejlépe
+    // opravit?“): štítek návrhu v záznamu pokusů nebo v labu (… · V4 · proposal · package <otisk>) se přepočítá; hlásí-li balíček pro ten druh
+    // a runu MISSING, zápis neprojde. Výjimka jen se značkou „package MISSING“ a důvodem v témže řádku (návrh vznikl dřív, owner ho přesto chce vidět).
+    for (const r of t.split('\n')) {
+      const m = r.match(/(?:^|[|*\s])([a-z][a-z ]*?) · ([A-Z][a-z]+)(?:, [A-Z][a-z]+)* · [^|]*?· (V4|v2) · (?:proposal|BLOCKED) · package ([0-9a-f]{10})/);
+      if (!m || /package MISSING/.test(r)) continue;
+      const b = Z.balicek(m[1].trim(), m[3], [m[2]], null, { cti: (x) => cti(x) });
+      if (b.chybi.length) v.push(s + ': návrh „' + m[1].trim() + ' · ' + m[2] + '“ vznikl, ale balíček hlásí MISSING APPROVED SOURCE (' + b.chybi.join(' · ') +
+        ') — napřed ať owner schválí, co chybí; výjimka jen se značkou „package MISSING“ a důvodem v řádku');
+    }
   }
   return v;
 }
@@ -46,7 +56,7 @@ function realne() {
   let hesla = [];
   try { hesla = fs.readdirSync(path.join(ROOT, 'docs/runy')).filter((f) => /\.md$/.test(f) && !/\.is\.md$/.test(f)).map((f) => 'docs/runy/' + f); } catch (e) {}
   let staged = [];
-  try { staged = require('child_process').execSync('git diff --cached --name-only', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter((x) => /^docs\/eval\/.*\.md$/.test(x)); } catch (e) {}
+  try { staged = require('child_process').execSync('git diff --cached --name-only', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter((x) => /^docs\/runy\/.*\.zkouseno\.md$/.test(x) || /^docs\/eval\/.*\.md$/.test(x)); } catch (e) {}
   return { cti, existuje, hesla, staged };
 }
 
@@ -63,6 +73,10 @@ function test() {
   chk('5. neznámý význam runy → FAIL', R({ 'kostra/KOSTRA.md': K.replace('| entry |', '| whatever |') }).some((x) => /neznámý význam/.test(x)));
   chk('6. staged návrh bez účelu (hlavička s <fill in:) → FAIL', R({ [NV]: '<!-- balicek: kind=mirror version=V4 runes= fingerprint=0000000000 -->\nPurpose: <fill in: x>\n' }, [NV]).length >= 1);
   chk('7. nestaged návrh se nehlídá', R({ [NV]: '<!-- balicek: kind=mirror version=V4 runes= fingerprint=0000000000 -->\n' }, []).length === 0);
+  // 2026-12-19: štítek návrhu u runy, jejíž balíček hlásí MISSING (Isa bez hesla v sadě → chybí záznam pokusů i oddíl) → FAIL; se značkou projde
+  const ZK = 'docs/runy/isa.zkouseno' + '.md';
+  chk('8. štítek návrhu s balíčkem MISSING → FAIL', R({ 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package eee87d29e6 — x |\n' }, [ZK]).some((x) => /MISSING/.test(x)));
+  chk('9. týž štítek se značkou „package MISSING“ a důvodem projde', !R({ 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package eee87d29e6 — x | ⚠ package MISSING: written before, H198 |\n' }, [ZK]).some((x) => /MISSING/.test(x)));
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   const r = require('child_process').spawnSync('node', [path.join(__dirname, 'utils', 'zdroje.js'), '--test'], { encoding: 'utf8' });
   const zt = (r.stdout || '').trim().split('\n').pop();

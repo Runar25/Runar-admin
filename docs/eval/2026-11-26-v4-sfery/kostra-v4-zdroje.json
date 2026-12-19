@@ -2400,6 +2400,23 @@
      "otázka"
     ]
    }
+  },
+  "H198": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; body 1–3 odpovídají na mé otázky 1–3 z 2026-12-19 (Kenaz napřed, která sféra první, definiční věta na kartě Rúnar). Hláška nástroje: balíček image V4 Isa hlásil MISSING (sféry) na řádku ~292 výpisu; session ho četla přes head a grep.",
+   "otazka": "otazníky patří k ownerově výtce (jak je možné, že se hláška nástroje přešla) a k jeho otázce, co je ještě špatně na kartě Rúnar; odpovědi 1 a 3 jsou rozhodnutí k mým otázkám",
+   "vyklad": "Decision. Kenaz is finished first as the pattern rune, down to one complete reading the owner approves; only then the core of rules and the other runes are built by it. Which sphere comes first does not matter; the session proposes the best plan. A defining sentence of the rune does not belong in a reading: it is removed from the Rúnar card; the owner asks what else on the card is wrong. That the source tool reported a missing approved source and a text was written anyway must not be possible again; the fix must be the best one.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "6513e84e776d",
+    "kde": [
+     "2026-12-19 23:29 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }
