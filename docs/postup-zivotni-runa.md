@@ -159,6 +159,13 @@ Owner: everything is written into the encyclopedia and that is our source of tru
 1. Only what is valid is in the entry. 🔶 Structure after Isa: identity · meaning without images · what the words mean and how the rune differs from similar ones · too much and missing ·
    life situations · images · texts by layer · approved definitions · beside other runes · tempo and voice · guardrails · backstage (H177). The record of tries and the
    contradictions found while building it live beside the entry in `<runa>.zkouseno.md` (H182, Kenaz first).
+1a. ✅ **What the rune is comes first, always** (H190): every definition starts with what happens; a "not" stands only after it, as a
+   boundary of one line, and says an event, never a thing and never another rune's name (*"something keeps moving on unseen"*, not
+   *"river"* or *"Jera"*). Things are not boxed to runes; how a thing is described decides (H194: under the ice of Isa a lake, not a river).
+1b. ✅ **One strong image** (H190, H194): the rune's own thing doing what the rune does (Isa: a waterfall held as a wall of ice), used
+   once; the other meanings get other examples. Where the rune's keywords name no thing (11 of 25: Uruz, Ansuz, Gebo, Wunjo, Nauthiz,
+   Perth, Algiz, Tiwaz, Mannaz, Othila, the Blank rune) the strong image is found, not given by the name; for the Blank rune it is open.
+   Why and how this was checked: `docs/eval/2026-12-17-hranice-pravidel/README.md` section 10.
 2. **A rejected text does not belong in the entry** — it stays in the lab's work sheet. When a text falls, it is deleted from the entry in the same commit.
 3. Every item has an origin (owner · source · our interpretation · unverified) and a state (approved · proposal · store).
 4. **Backstage (sources)** is for 1:1 interpretation and for honesty: we do not pass off a new meaning as attested. Claims from memory or from Gemini are
