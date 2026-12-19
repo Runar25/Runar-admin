@@ -1222,8 +1222,11 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] **Runa dne: konec dnešního textu × V4 ze sféry** (11237845, vzor *„On a day like this, the space between hearing something and deciding what it
   means is worth your attention.“*, Ansuz varianta 3). Rozpor: karta `runa-dne.md` zakazuje „today, notice…“, owner chválí větu s rámem dne. Návrh čeká na
   ownera: táž věta vzniká z napětí sféry, rám dne smí, pokyn ne; runy bez schválených sfér dostanou větu o runě samé. Rúnar V4.
-- [ ] **Výklad: runy ve tvaru výkladu a zlatý text runy, kterou Rúnar právě čte** (7a9be37d). Dnes: ťuknutí na runu text zlatí (`_renderSegments`), hlas
-  ne; časy hlasu neukládáme (`elevenlabs-proxy` volá `/stream`). Návrh čeká na ownera: tvar výkladu nahoře, při hlasu svítí kámen, jeho místo a jeho text. CODE-tune.
+- [ ] **Výklad: časy hlasu místo odhadu** (7a9be37d). Varianta D je ve v2 na vyzkoušení (DECISIONS 2026-12-19 (1)); kde hlas je, se zatím odhaduje
+  z délky textu. Čeká na ownera: ukládat u nových hlasů začátky částí z `/stream/with-timestamps` (ElevenLabs, čas po znacích; cenu ověří jeden
+  zkušební hlas) a u starých nechat odhad? CODE-tune.
+- [ ] **V4: výklad při hlasu ve variantě C** (owner 2026-12-19 *„C v zaloze, je mozne ze ho pouzijeme pro V4“*): jen čtená runa, velká, s místem a jen
+  svým textem. Náhled `docs/nahledy/2026-12-17-vyklad-hlas-tvar.html`. Rozhodne se při stavbě výkladů V4. Runar-read.
 - [ ] **„Art of communication“: pracovní věc, ne obsah runy** (f18617ba; owner 2026-12-18 *„je interni vec, pracovni“*, H189). Cesta myšlenky: co bylo míněno →
   jak to bylo dáno do slov → jak to posluchač přečetl → co si z toho v hlavě udělal. Zařazení k Ansuz byla domněnka (v hlášení Ansuz není). Čeká na ownerovo potvrzení výkladu. Rúnar V4.
 

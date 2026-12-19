@@ -277,6 +277,96 @@ function _castLineHtml(cast) {
   if (!casti.length) return '';
   return '<span class="rlbl-cast">' + casti.map(escapeHtml).join(' · ') + '</span>';
 }
+// ─── VÝKLAD PŘI HLASU: tvar, svítící kámen a zlatý text (varianta D) ───────────────────────────────────────────────────
+// 2026-12-19, owner: „D bych udelal ted pro V2 na vyzkouseni. a C v zaloze, je mozne ze ho pouzijeme pro V4“ (hlášení 7a9be37d;
+// náhled docs/nahledy/2026-12-17-vyklad-hlas-tvar.html). Do té doby stála nad textem výkladu řada run a hlas o textu nevěděl.
+// Teď: runy v tvaru výkladu (stejné rozmístění jako sloty tahu), za hlasu přilepené pod horní lištou a zmenšené; svítí kámen části,
+// kterou hlas čte, pod tvarem stojí její místo (SPREAD_CONFIG positions) a její text se zlatí. Klepnutí na kámen hlas posune k té runě.
+// Kde hlas v textu je, se ODHADUJE z délky textu (časy hlasu se zatím neukládají — elevenlabs-proxy volá /stream; uložit je umí
+// /stream/with-timestamps, čeká na ownera). Klepnutí na runu bez hlasu dál zlatí text a otevře význam (runar-rune-popup.js).
+var _VT_POZICE = { norns: 'norns', kriz: 'cross', horseshoe: 'horseshoe', yggdrasil: 'yggdrasil' };
+function _vtRezim() {
+  if (!_hdr || _hdr.single) return null;
+  for (var m in _SPREAD_LBL) if (_SPREAD_LBL[m] === _hdr.lblId) return m;
+  return null;
+}
+function _vtHtml(runy) {
+  var m = _vtRezim();
+  if (!m) return runy.join('<span class="rlbl-sep">·</span>');
+  return '<span class="vt vt-' + m + '">' + runy.map(function (g, i) { return '<span class="vt-p vt-p' + (i + 1) + '">' + g + '</span>'; }).join('')
+    + '</span><span class="vt-misto" aria-live="polite"></span>';
+}
+function _vtMisto(i) {
+  var m = _vtRezim(), c = m && typeof SPREAD_CONFIG !== 'undefined' ? SPREAD_CONFIG[_VT_POZICE[m]] : null;
+  var p = c && c.positions ? (c.positions[lang] || c.positions.en || []) : [];
+  return p[i] ? (i + 1) + ' · ' + p[i] : '';
+}
+// začátky částí jako podíl celého mluveného textu (hlas čte innerText výstupu — generateVoice)
+function _vtZacatky() {
+  var out = _hdr && document.getElementById(_hdr.outId);
+  if (!out) return [];
+  var celk = (out.innerText || '').length || 1, segs = out.querySelectorAll('.rseg'), z = [], pred = 0;
+  for (var i = 0; i < segs.length; i++) { z.push(pred / celk); pred += segs[i].textContent.length + 1; }
+  return z;
+}
+var _vtAkt = -1;
+function _vtUkaz(i, posun) {
+  var lbl = _hdr && document.getElementById(_hdr.lblId), out = _hdr && document.getElementById(_hdr.outId);
+  if (!lbl || !out) return;
+  out.querySelectorAll('.rseg.on').forEach(function (s) { if (+s.getAttribute('data-seg') !== i) s.classList.remove('on'); });
+  lbl.querySelectorAll('.rlbl-glyph.seg-active').forEach(function (g) { if (+g.getAttribute('data-seg') !== i) g.classList.remove('seg-active'); });
+  var misto = lbl.querySelector('.vt-misto');
+  if (misto) misto.textContent = i >= 0 ? _vtMisto(i) : '';
+  if (i < 0) return;
+  var s = out.querySelector('.rseg[data-seg="' + i + '"]'), g = lbl.querySelector('.rlbl-glyph[data-seg="' + i + '"]');
+  if (s) s.classList.add('on');
+  if (g) g.classList.add('seg-active');
+  if (posun && s) {
+    var dole = lbl.getBoundingClientRect().bottom + 12, r = s.getBoundingClientRect();
+    if (r.top < dole || r.top > window.innerHeight * 0.62) window.scrollBy({ top: r.top - dole, behavior: 'smooth' });
+  }
+}
+function _vtKrok() {
+  var a = document.getElementById('cap-a');
+  if (!a || !_vtRezim() || !a.duration || !isFinite(a.duration)) return;
+  var lbl = document.getElementById(_hdr.lblId);
+  if (lbl) lbl.classList.add('vt-hraje');
+  if (a.paused) return;
+  var z = _vtZacatky(), f = a.currentTime / a.duration, i = -1;
+  for (var k = 0; k < z.length; k++) if (f >= z[k]) i = k;
+  var zmena = i !== _vtAkt;
+  _vtAkt = i;
+  _vtUkaz(i, zmena);
+}
+function _vtKonec() {
+  _vtAkt = -1;
+  document.querySelectorAll('.vt-lepi.vt-hraje').forEach(function (l) { l.classList.remove('vt-hraje'); });
+  if (_vtRezim()) _vtUkaz(-1, false);
+}
+function _vtNapoj(a) {
+  if (!a || a._vtNapojeno) return;
+  a._vtNapojeno = true;
+  a.addEventListener('timeupdate', _vtKrok);
+  a.addEventListener('play', _vtKrok);
+  a.addEventListener('ended', _vtKonec);
+  a.addEventListener('emptied', _vtKonec);
+}
+// přilepení pod horní lištu (výška lišty jako #hero-down-mimo, _heroDownMimoStav v runar-app.js)
+function _vtLepi(el) {
+  var lista = document.querySelector('.topbar');
+  el.style.top = (lista ? lista.offsetHeight : 0) + 'px';
+}
+document.addEventListener('click', function (e) {
+  var g = e.target && e.target.closest ? e.target.closest('.vt .rlbl-glyph') : null;
+  var a = document.getElementById('cap-a');
+  if (!g || !a || !a.src || !a.duration || !isFinite(a.duration) || (a.paused && !a.currentTime)) return;
+  var z = _vtZacatky(), i = +g.getAttribute('data-seg');
+  if (!(i >= 0 && i < z.length)) return;
+  a.currentTime = z[i] * a.duration + 0.05;
+  if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); }
+  setTimeout(function () { _vtAkt = -1; _vtKrok(); }, 0);   // po zlacení z runar-rune-popup.js vrátit stav hlasu
+});
+
 function _paintReadingHeader() {
   var l1 = document.getElementById('layer1-lbl');
   // Odznak životní runy nese jméno v jazyce UI → po přepnutí jazyka překreslit (dřív zůstalo v tom starém).
@@ -302,7 +392,10 @@ function _paintReadingHeader() {
         ? '<span class="rlbl-s-tvarem">' + runy[0] + '<span class="rlbl-tvar-sl"><span class="rlbl-name">' + rn(_hdr.runes[0]).toUpperCase()
           + '</span><span class="rlbl-tvar">' + escapeHtml(tvar) + '</span></span></span>'
         : runy[0] + '<span class="rlbl-name">' + rn(_hdr.runes[0]).toUpperCase() + '</span>') + _castLineHtml(_hdr.cast)
-    : runy.join('<span class="rlbl-sep">·</span>') + _castLineHtml(_hdr.cast);
+    : _vtHtml(runy) + _castLineHtml(_hdr.cast);
+  el.classList.toggle('vt-lepi', !_hdr.single && !!_vtRezim());   // varianta D (2026-12-19): tvar výkladu přilepený při hlasu
+  el.classList.remove('vt-hraje');
+  if (!_hdr.single) _vtLepi(el);
   el.classList.remove('pulsing');
   if (!_hdr.single && l1) l1.textContent = t('layer1_lbl');
 }
@@ -1441,6 +1534,7 @@ async function generateVoice() {
     const blob = await fetch(data.audio_url).then(r => r.blob());
     const audio = document.getElementById('cap-a');   // přehrávač hlasu = _makeCapPlayer('cap') (runar-app.js)
     audio.src = URL.createObjectURL(blob);
+    _vtNapoj(audio);   // výklad: tvar, svítící kámen a zlatý text jdou s hlasem (2026-12-19)
     svickaHotovo('cap');   // svíčka se dotvoří a jiskra blikne (bez tvoření = jako dřív reset přehrávače)
     // název na zamčené obrazovce = nadpis čtení, který je vidět (jméno runy / výkladu), bez ozdob
     svickaNazev('cap', function () { var l = [].find.call(document.querySelectorAll('#reader-output .layer1-lbl'), function (e) { return e.offsetParent !== null; });

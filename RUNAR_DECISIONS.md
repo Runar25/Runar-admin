@@ -9,16 +9,6 @@
 
 ---
 
-## 2026-12-11 (1) — V4: kdo kterou vrstvu dostane; čtení celé v obraze s runou uvnitř děje a otázkou na konci; opěrný bod; vzorce jen pro nás
-
-- **Rozhodl:** owner 2026-12-11 (rozhodnutí) k otázkám labu *„1. ano 2. ano 3. ano“*; k Lucerně 1 (pokyn) *„budeme porovnávat jeho variantu a tvoji novou, než to rozhřešíme“*. V rozhovoru s Gemini (rozhodnutí): otázka *„musí být vždy přítomna ve čtení,
-  jelikož je to základ pro všechny“*; termoska, spacák, teplá bunda *„jsou v pořádku“*; ke vzorcům v pozadí *„souhlasím, použijeme“*. (Směr) opěrný bod *„mi přijde důležité“*; břemeno si *„identifikovat musí on sám a sundat ho musí taky on sám“*.
-- **Co:** kostra H126–H131. Rune Seeker čtení a ✦, Standard čtení, Zrcadlo a Lucerna 1, Premium navíc Lucerna 2 (od Standardu Zrcadlo ✦ nahrazuje). Věta 2 pojmenuje runu uvnitř děje, na lidi ji překládá až Zrcadlo (mění H57). Věty 2–4 píše model.
-  Rozbor, chyby, opravy a celý řetěz na Kenazu: `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md` oddíly 8–13.
-- **Zjištěno:** větve, které Gemini navrhuje jako „posun“, jsou v kódu od 2026-12-06 (`SFERY_VETY.pokr`). Pokyn pro větu 2 v appce říká opak nového rozhodnutí. V appce se nic nezměnilo.
-- **Nosič:** scripts/verify_kostra_v4.js (H126–H131 v kostře, výměny 25–31 s řádkem, co s nimi)
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md` — týž den.
-
 ## 2026-12-13 (1) — Jedna definice na pojem: „Jaké čtení Rúnar dělá“ na jednom místě a kontrola rozporů; neplatné oddíly labů se poznají
 
 - **Rozhodl:** owner 2026-12-13 (rozhodnutí) *„už dávno neděláme to, co je tradice … doopravdu neděláme tradiční ani historické výklady. je potřeba tohle opravit … napsat to tak, aby tomu každý rozuměl“*; (pokyn) *„jelikož tohle sám dodržovat nebude, udělej na to kontrolu. to jak ji navrhneš, nechávám na tobě … platí to i pro ostatní konflikty“*.
@@ -247,3 +237,9 @@
 - **Ověřeno:** kontrola definic chytí starou větu rozcestníku i „only for Rune Seeker“, čistý stav projde (222 souborů). VD29 na týchž 17 čteních: dřív ano 6, teď ano 1 (předaná svíčka: sdílení bez ztráty nekryje žádný řádek M), dvě těsná „ne“. **Hranice:** soudce je shovívavý (kalibrace 1 z 12) a sedm řádků M mu dává víc míst, kde se chytit; změna ubírá plané nálezy, nové vady nenajde. n = 14 čtení Kenazu, jeden soudce.
 - **Nosič:** `scripts/verify_definice.js` + `scripts/utils/pojmy.json` (`who-gets-what`) · útoky v `scripts/protipriklady.py` (㊞) · `docs/kostra/soudci/VD29.md`.
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — v témže commitu.
+
+## 2026-12-19 (1) — Výklad při hlasu: tvar výkladu nahoře, svítí čtený kámen, pod ním jeho místo, zlatí se jeho text (varianta D)
+- **Rozhodl:** owner 2026-12-19 (rozhodnutí): *„D bych udelal ted pro V2 na vyzkouseni. a C v zaloze, je mozne ze ho pouzijeme pro V4“* po náhledu `docs/nahledy/2026-12-17-vyklad-hlas-tvar.html` (hlášení 7a9be37d).
+- **Co:** u výkladů (Norny, Kříž, Podkova, Yggdrasil) místo řady run tvar výkladu (rozmístění jako sloty tahu); za hlasu se přilepí pod horní lištu a zmenší, svítí kámen čtené části, pod tvarem její místo (`SPREAD_CONFIG` positions), text se zlatí a stránka ho posouvá; klepnutí na kámen posune hlas. Kde hlas je, se odhaduje z délky textu — časy hlasu (`/stream/with-timestamps`) čekají na ownera. Single beze změny.
+- **Nosič:** žádný — vzhled na vyzkoušení, ověřeno v prohlížeči (Podkova s tichou nahrávkou: kámen, místo, zlato, klepnutí, konec; tvary Kříže, Norn a Yggdrasilu); kontrola přijde, až owner variantu potvrdí.
+- Affected doc(s): `RUNAR_BACKLOG.md` (7a9be37d) — týž den.
