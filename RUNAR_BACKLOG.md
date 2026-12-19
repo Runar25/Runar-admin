@@ -1143,8 +1143,8 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   means is worth your attention.“*, Ansuz varianta 3). Rozpor: karta `runa-dne.md` zakazuje „today, notice…“, owner chválí větu s rámem dne. Návrh čeká na
   ownera: táž věta vzniká z napětí sféry, rám dne smí, pokyn ne; runy bez schválených sfér dostanou větu o runě samé. Rúnar V4.
 - [ ] **Výklad: časy hlasu místo odhadu** (7a9be37d). Varianta D je ve v2 na vyzkoušení (DECISIONS 2026-12-19 (1)); kde hlas je, se zatím odhaduje
-  z délky textu. Čeká na ownera: ukládat u nových hlasů začátky částí z `/stream/with-timestamps` (ElevenLabs, čas po znacích; cenu ověří jeden
-  zkušební hlas) a u starých nechat odhad? CODE-tune.
+  z délky textu. Zkušební hlas 2026-12-19 (`docs/eval/2026-12-19-casy-hlasu/`): časy stojí stejně jako dnešní hlas, odhad předbíhá o 0,4–1,0 s.
+  Čeká na ownera: ukládat u nových hlasů začátky částí z `/with-timestamps` a u starých nechat odhad? CODE-tune.
 - [ ] **V4: výklad při hlasu ve variantě C** (owner 2026-12-19 *„C v zaloze, je mozne ze ho pouzijeme pro V4“*): jen čtená runa, velká, s místem a jen
   svým textem. Náhled `docs/nahledy/2026-12-17-vyklad-hlas-tvar.html`. Rozhodne se při stavbě výkladů V4. Runar-read.
 - [ ] **„Art of communication“: pracovní věc, ne obsah runy** (f18617ba; owner 2026-12-18 *„je interni vec, pracovni“*, H189). Cesta myšlenky: co bylo míněno →
