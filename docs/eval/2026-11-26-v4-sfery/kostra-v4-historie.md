@@ -528,6 +528,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 195. **Verdikty k obrazům Isy (dveře, M4) a k tomu, co obrazům chybí: jak věty čtení gradují; jádro pro celou stavbu čtení**
      (2026-12-19, k mé zprávě s body 1–20): *„9. celkem to ukazuje napeti rozebertu vetu, analizuj. proc zni dobre?“* · *„10. a. nerika nic zajimaveho the dancing stops je dobre. ale za tim musi prijit neco vic nez ze dve ruse se drzi. nebo co to ma vyjadrovat?. b nic zajimaveho. tak nic nerika.“* · *„11. jedna velka otazka. tvorime ted obrazy pro ISA. je to tak? jelikoz mi v tom chybi to co jsme vykkoumali s gemini o tvorbe vet. jak maji gradovat.“* · *„2. takhle budeme pokracovat se vsim co je potreba pro stavbu vykladu. chapes co chci? chci kompletni analyzu co ma pod tyhle pravidla byt.“* · *„12. … aby jsme uz konecne meli jadro ktere bude rikat jak to ame delat.“*
 
+196. **Mlha, která stojí, a jedna střecha (nebo vrcholek hory) zní lépe; obraz Prázdné runy najít; „dead“ je příliš expresivní; otázka musí říct, ke kterému bodu patří; kam ve čtení patří „its time has not come“ — analyzovat**
+     (2026-12-19, k mým bodům 2, 3, 5 a otázkám 15, 16 z téhož dne): *„2. Fog lies still over the valley, and only one roof stands out of it.“ ok to zni lepe. muze to byt i vrcholek hory.“* · *„3. prazdna runa. hledej. kdo hleda ten najde!“* · *„5. „Not everything that has stopped is dead or lost“ to dead je az moc expresivni.“* · *„15. pokud mi klades otazku odkazuj na ktere bod se to vztahuje!! ja nevim o kterych ted mluvis a je to pro me hadani!!“* · *„16. nevim jestli to patri do obrazu. spis to parti do jine casti cteni ne? analyzuj!“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

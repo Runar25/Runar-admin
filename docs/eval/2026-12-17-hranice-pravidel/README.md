@@ -1,6 +1,6 @@
 # Hranice pravidel: co je útěcha a kde v dalších pravidlech přeháníme (CODE-read 2026-12-17)
 
-**Stav labu:** otevřeno — čeká na ownera (oddíl 10, H194); pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
+**Stav labu:** otevřeno — čeká na ownera (oddíl 11, H196); pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
 
 **Otázka:** co přesně je útěcha; je věta *„Stillness on the surface is not failure when the current still moves beneath.“* (Isa) útěcha,
 nebo dělá i něco jiného; čtou ji všichni lidé stejně; a jak definovat ostatní sporná místa, kde pravidlo opakovaně přeháníme.
@@ -270,4 +270,63 @@ každý s větami v jiném pořadí, testy A (útěcha, oddíl 1) a B (definice 
 ### 10.5 Hranice
 2 čtenáři, 29 vět, jen EN, jen Isa, Tiwaz a Hagalaz; věty vytržené z odstavce (to zkreslilo test B). Sada je nevyvážená (10.4.5).
 Nic z 10.2 a 10.3 není zkoušené na čtenáři. Do T05 ani do T23 jsem nic nepsal.
+
+## 11. Odpovědi ownera 2026-12-19 (H196): mlha, Prázdná runa, „its time has not come“, „dead“
+### 11.1 Mlha (bod 2)
+Otočená verze *„Fog lies still over the valley, and only one roof stands out of it.“* zní lépe (👍 H196, záznam pokusů Isy ř. 28);
+jedna věc může být i vrcholek hory: *„Fog lies still over the valley, and only a mountain top stands out of it.“* Střecha nese lidský
+život, vrcholek je čistá příroda a na Islandu častý; slabé místo vrcholku: „hora nad mraky“ je pohlednice. Obě varianty jdou do sady M4.
+
+### 11.2 Prázdná runa — obraz hledaný (bod 3)
+**Kde jsem hledal:** tvůj popis (`RUNAR_POPISY_RUN.md` ř. 890–920) · banka v2 (`v2/runar-character.js` ř. 565–567, 616–618) · slepý test
+v2 (komentář ř. 615: nebe bez znamení přiřazeno Prázdné runě 3 ze 3, druhá volba Perth) · knihovna V4 (pochválené: jen obměna slov
+„black water“, ne obraz) · klíčová slova `k` v `v2/runar-runes.js`.
+**Co se s Prázdnou runou děje (tvůj popis):** nemá znak · něco ještě nemá jméno · význam se teprve tvoří · kdo do prázdného místa vloží
+odpověď příliš rychle, zakryje, co se teprve ukazuje · *„Stránka je otevřená. A tentokrát na ní není nic napsáno.“* · některé věci
+nemohou přijít z runy, musí přijít z tvého života.
+**Její vlastní věc:** v klíčových slovech žádnou nemá, ale má vlastní předmět: **prázdné místo, kam by se psalo**. Silný obraz tedy dal
+tvůj popis sám: otevřená stránka, na které nic není.
+
+| | obraz (EN, návrh) | význam | odkud |
+|---|---|---|---|
+| A — jeden silný | *In the mountain hut's guestbook, the next page lies open, and nothing is written on it.* | stránka je otevřená, nic na ní není | banka v2 (kniha hostů) + tvůj popis |
+| B | *Someone looks up to read the weather, and the grey sky gives no sign.* | nehledat význam tam, kde zatím žádný není | banka v2, slepě 3 ze 3 Prázdná runa |
+| C | *On the map, nothing is written beside the valley where its name should be.* | co ještě nemá jméno | banka v2 |
+| D | chybí | odpověď vložená příliš rychle zakryje, co se ukazuje | nenašel jsem nic, co by to ukázalo bez návodu |
+
+- **Silné:** A je tvůj vlastní obraz z popisu; každý ví, jak vypadá prázdná stránka; dělá přesně to, co runa (je otevřená, nic na ní není).
+  B je jediný obraz Prázdné runy, který už prošel slepým přiřazením (3 ze 3).
+- **Slabé:**
+  1. „Prázdná stránka“ je oblíbené klišé seberozvoje („your story is unwritten“, „write your own chapter“). Text ji proto nikdy nesmí vyzvat
+     k psaní (T03, T07); stránka zůstane prázdná.
+  2. U B čtenář přiřadil jako druhou runu Perth: hranice „nic tam není“ × „je to skryté“ je tenká.
+  3. Pro D obraz nemám.
+  4. Obraz, ve kterém věc jen stojí, sklouzne k Ise (`kostra/cteni-v2.md`, Image: *„must act, not stand, or it slides to Isa“*). A i B
+     proto potřebují čin (někdo listuje a dojde ke stránce, někdo vzhlédne), jinak čtenář uslyší Isu.
+  5. Prázdná runa je moderní přídavek k futharku (Gemini: Ralph Blum, 1982; `konzultace/zdroj-gemini-odpoved-1.md` ř. 31, v našich
+     zdrojích neověřeno). Obraz proto nesmí nést mýtus (Ódin, osud), jen prázdné místo.
+- **Jde to lépe:** A, B a C dát slepému čtenáři k přiřazení mezi Prázdnou runu, Perth, Isu a Dagaz (jako u nebe 3 ze 3). Co se splete,
+  vypadne. Pro D hledat dál v tom, co lidé dělají s prázdným místem (zaplní ho dřív, než se podívají).
+
+### 11.3 Kam patří *„its time has not come“* (otázka 16)
+Věta je ve schválených definicích Isy 8.1 (*It does not have to mean an end. It is the moment when something cannot go further, because
+its time has not come.*). Definice jsou zdroj pro všechny vrstvy, **samy se nečtou** (heslo, nadpis oddílu 8).
+| část čtení | patří tam? | proč |
+|---|---|---|
+| obraz (věta 1) | ne | kamera „čas, který nepřišel“ nenatočí; obraz ukazuje děj (T15, T23) |
+| věta 2, runa v ději | ne | runa se tu jmenuje v ději, bez slovníkové definice (karta single, H127) |
+| věty 3 a 4 | ne | 3 zůstává v ději; 4 je otevřená otázka, tahle věta by ji zavřela odpovědí |
+| ✦ / Zrcadlo | ne | samotné „ještě ne“ u těžké runy čtou oba slepí čtenáři jako slib (10.4); bez zbytku popisu ho nic nevyváží |
+| statický text o runě (heslo, portrét životní runy, text v Kolekci) | ano | stojí tam s celým popisem; váhu drží M5 „změnit, nebo nechat“ a M2 |
+
+**Závěr:** patří do hesla jako význam a do statických textů o runě, ne do obrazu ani do vět čtení. Pro test útěchy to znamená: v hesle a
+statickém textu tvůj popis platí (T05 to už povoluje: *„it is not an end where the owner's description says so“*); ve větách čtení se
+samotné „ještě ne“ u těžké runy hlásí žlutě. Na rozhodnutí od tebe to nečeká.
+**Slabé místo:** portrét životní runy si člověk čte o sobě a napořád; i tam by samotné „ještě ne“ mohlo znít jako slib. Proto ani tam
+bez M5 vedle.
+
+### 11.4 Isa 8.2 a „dead“ (bod 5)
+Schválené definice Isy 8.2 *„Not everything that has stopped is dead or lost. · Not everything that waits starts again by itself. ·
+Stillness is not proof of an end.“* jsou tři čisté zápory (10.4); *dead* je podle tebe navíc příliš expresivní. Totéž kladně říká M1:
+*„It stops, and stays as it was … it keeps the state it was in at that moment.“* Návrh: 8.2 z hesla vyřadit, do záznamu pokusů s důvodem.
 

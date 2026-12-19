@@ -2366,6 +2366,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H196": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; body 2, 3, 5 a 15, 16 odpovídají mé zprávě 2026-12-19 (body 1–5, otázky 15–16)",
+   "otazka": "bod 2 (mlha), bod 3 (Prázdná runa bez obrazu), bod 5 (čisté zápory v definicích Isy 8.2), otázky 15 a 16",
+   "vyklad": "The turned fog image sounds better: fog lying still over the valley and one roof standing out of it; the one thing can also be a mountain top. The strong image of the Blank rune has to be searched for, not declared open. In the approved Isa definition 'Not everything that has stopped is dead or lost' the word 'dead' is too expressive. A question to the owner always says which point of the message it belongs to and names what it asks about. Whether 'its time has not come' belongs in the image at all, or in another part of a reading, is for the session to analyse.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "71164ca7e9dc",
+    "kde": [
+     "2026-12-19 23:00 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

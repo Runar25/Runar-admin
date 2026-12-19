@@ -164,7 +164,7 @@ Owner: everything is written into the encyclopedia and that is our source of tru
    *"river"* or *"Jera"*). Things are not boxed to runes; how a thing is described decides (H194: under the ice of Isa a lake, not a river).
 1b. ✅ **One strong image** (H190, H194): the rules are T15 and T22 in `kostra/pravidla-textu.json` (the rune's own thing once, showing what
    happens; Isa: a waterfall held as a wall of ice); the other meanings get other examples. Where the rune's keywords name no thing (11 of 25: Uruz, Ansuz, Gebo, Wunjo, Nauthiz,
-   Perth, Algiz, Tiwaz, Mannaz, Othila, the Blank rune) the strong image is found, not given by the name; for the Blank rune it is open.
+   Perth, Algiz, Tiwaz, Mannaz, Othila, the Blank rune) the strong image is found, not given by the name. The Blank rune, which has no sign: its own thing is an empty place where something would be written (the owner's description, in English: "the page is open, and this time nothing is written on it"); proposal, `docs/eval/2026-12-17-hranice-pravidel/README.md` section 11.
    Why and how this was checked: `docs/eval/2026-12-17-hranice-pravidel/README.md` section 10.
 2. **A rejected text does not belong in the entry** — it stays in the lab's work sheet. When a text falls, it is deleted from the entry in the same commit.
 3. Every item has an origin (owner · source · our interpretation · unverified) and a state (approved · proposal · store).
