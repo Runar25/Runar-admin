@@ -81,7 +81,7 @@ láká. Tvůj kánon ale tytéž tvary používá: *„Hagalaz ale není trest.�
 | 3 | dvě otázky za sebou = vada (VD39) | karta ✦ otázku dovoluje | `docs/audit/selhani/2026-12-02-174013-19d97179.json` |
 | 4 | poučka ve skládačce Kenazu = riziko | „dodává něco do čtení“ (2026-12-04) | `docs/eval/2026-12-05-zakazy-audit/README.md` T10 |
 | 5 | tvoje poznámky zapsané jako pravidla | „zase zapsal moje poznámky jako pravidlo“ | `kruh-rozbor.md` oddíl 11 |
-| 6 | ✦ jen pro vyšší účty (H126) | ✦ pro každého (H183) | `kostra-v4-zdroje.json` H126, H183 |
+| 6 | ✦ jen pro vyšší účty (H126) | ✦ pro každého (H183); u Standard a Premium se mění v Zrcadlo, které stojí místo ní (H188) | `kostra-v4-zdroje.json` H126, H183 |
 | 7 | figura „X does not Y; it Z“ vedená jako tik | schválená, vadí jen opakování | `zakazy-audit` T1 |
 
 Společná příčina: když něco jednou vadí, napíšu to obecně a dám tomu tvar, který stroj pozná. Tím se pravidlo rozšíří na místa, kde
