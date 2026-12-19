@@ -1,5 +1,5 @@
 // Supabase Edge Function: elevenlabs-proxy
-// Real-time TTS — returns base64 audio blob.
+// Real-time TTS — returns base64 audio blob + word start times of the reading (casy, 2026-12-19; _shared/voice_casy.ts).
 // Hlas patří ke čtení (2026-10-11, DECISIONS (61)): reading_id (text z deníku, audio se uloží, další přehrání zdarma) · podpis
 // neuloženého čtení z claude-proxy (_shared/voice_ticket.ts) · admin text (Teach ve shrine). Každé čtení zazní jednou.
 // Rate limit: 5 req/min per logged-in user (anonymous is rejected with 401 — 2026-10-09: „or IP for anonymous“ pryč, neplatilo)
@@ -14,6 +14,7 @@ import { textKHlasu, normalizuj } from "../_shared/voice_ticket.ts";
 import { SERVER_KLIC, overServer } from "../_shared/klic.ts";   // klíč a podpis hlasu z jednoho místa (2026-11-01)
 import { hlasovyText, HLAS_REZIE_MODEL } from "../_shared/voice_direction.ts";   // recept hlasu výkladu (2026-10-29, owner „R3 zní dobře pro výklad“)
 import { ADMIN_EMAILS } from "../_shared/admini.ts";   // seznam adminů na jednom místě (2026-10-22, DECISIONS 2026-10-22 (5))
+import { casySlov, bajtyZBase64 } from "../_shared/voice_casy.ts";   // časy slov hlasu pro výklad (2026-12-19, owner „ano, zapni ukládání časů“)
 
 const EL_API_KEY     = Deno.env.get("ELEVENLABS_API_KEY");
 
@@ -154,12 +155,14 @@ serve(async (req) => {
         ulozit = `${userId}/${r.id}.mp3`;
         lang   = r.lang === "is" ? "is" : "en";
         text   = normalizuj(textKHlasu(r.area === "spread" ? r.deep_text : r.short_text));
-        const { data: uz } = await sb().from("voice_tickets").select("path").eq("id", zamek).maybeSingle();
+        // select("*"), ne seznam sloupců: sloupec casy (sql/2026-12-19_casy_hlasu.sql) nemusí ještě existovat — s jeho jménem by dotaz
+        // bez něj selhal, uz by bylo prázdné a uložený hlas by se přestal pouštět („voice_used“).
+        const { data: uz } = await sb().from("voice_tickets").select("*").eq("id", zamek).maybeSingle();
         if (uz) {
-          // Už jednou zaznělo → pustit uložené (ElevenLabs nic nestojí, nic se nepočítá).
+          // Už jednou zaznělo → pustit uložené (ElevenLabs nic nestojí, nic se nepočítá). Časy slov jdou s ním, jsou-li uložené.
           if (uz.path) {
             const { data: u } = await sb().storage.from(BUCKET).createSignedUrl(uz.path, 3600);
-            if (u?.signedUrl) return json({ audio_url: u.signedUrl, stored: true });
+            if (u?.signedUrl) return json({ audio_url: u.signedUrl, stored: true, casy: Array.isArray(uz.casy) ? uz.casy : undefined });
           }
           return json({ error: "voice_used" }, 409);
         }
@@ -238,8 +241,10 @@ serve(async (req) => {
     // Od kdy hledat položku historie ke smazání (smazHistorii). Rezerva 60 s (do 2026-10-14 jen 5 s) proti rozdílu hodin u ElevenLabs;
     // cizí položku nesmaže — hledá se podle request_id, záložně podle celého textu.
     const odUnix = Math.floor(Date.now() / 1000) - 60;
+    // /with-timestamps (do 2026-12-19 /stream): týž hlas za stejnou cenu, navíc čas každého znaku vstupu → časy slov čtení
+    // (_shared/voice_casy.ts), podle nichž appka u výkladu zlatí právě čtenou část. Lab docs/eval/2026-12-19-casy-hlasu/.
     const elRes = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${EL_VOICE_ID}/stream`,
+      `https://api.elevenlabs.io/v1/text-to-speech/${EL_VOICE_ID}/with-timestamps`,
       {
         method: "POST",
         headers: {
@@ -260,7 +265,14 @@ serve(async (req) => {
       return json({ error: `ElevenLabs ${elRes.status}: ${err}` }, 502);
     }
     const reqId = elRes.headers.get("request-id");   // ke smazání položky z historie (smazHistorii), 2026-10-14
-    const buf = await elRes.arrayBuffer().catch(async (e) => { await pustZamek(); throw e; });
+    const elData: any = await elRes.json().catch(async (e) => { await pustZamek(); throw e; });
+    if (typeof elData?.audio_base64 !== "string" || !elData.audio_base64) {
+      await pustZamek();
+      return json({ error: "ElevenLabs: no audio" }, 502);
+    }
+    // Časy slov čtení; nesedí-li slova hlasu na čtení, null → appka odhaduje z délky textu jako dřív (žádné zlato u špatné runy).
+    const casy = casySlov(text, elData.alignment);
+    if (!casy) console.warn("voice timing: words of the voice do not match the reading — no timings");
 
     // Zapocitat az ted — hlas se opravdu ozval. Server-owned sloupce, klient je psat nesmi.
     // Zapis se vedome NEHLIDA: kdyby selhal, clovek hlas uz dostal a shodit mu odpoved kvuli
@@ -274,18 +286,22 @@ serve(async (req) => {
     await logVoice(sb(), { user_id: userId, source: "dynamic", lang: lang === "is" ? "is" : "en", model: resolvedModel, chars: recText.length });
     await denniSnimek(sb(), kvota);
 
-    // Convert to base64
-    const bytes = new Uint8Array(buf);
-    let bin = "";
-    for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
-    const b64 = btoa(bin);
+    // Zvuk přichází jako base64 (/with-timestamps); bajty potřebuje jen úložiště.
+    const b64: string = elData.audio_base64;
 
     // Hlas uloženého čtení se uloží — v deníku i ve čtení se pak pouští odsud a ElevenLabs už nic nestojí (DECISIONS (61)).
     // Když uložení selže, hlas člověk stejně dostal; zámek zůstane bez cesty (podruhé „voice_used“) — radši než platit znovu.
     if (ulozit && zamek) {
-      const { error: upErr } = await sb().storage.from(BUCKET).upload(ulozit, bytes, { contentType: "audio/mpeg", upsert: true });
+      const { error: upErr } = await sb().storage.from(BUCKET).upload(ulozit, bajtyZBase64(b64), { contentType: "audio/mpeg", upsert: true });
       if (upErr) console.error("voice store failed:", upErr.message);
-      else await sb().from("voice_tickets").update({ path: ulozit }).eq("id", zamek);
+      else {
+        await sb().from("voice_tickets").update({ path: ulozit }).eq("id", zamek);
+        // Časy zvlášť: bez sloupce casy (SQL ještě nespuštěné) selže jen tenhle zápis, cesta k hlasu zůstane a přehrání v deníku jde dál.
+        if (casy) {
+          const { error: cErr } = await sb().from("voice_tickets").update({ casy }).eq("id", zamek);
+          if (cErr) console.warn("voice timings not stored:", cErr.message);
+        }
+      }
     }
 
     // Položka z historie ElevenLabs pryč — na pozadí (EdgeRuntime.waitUntil), čtenář na hlas nečeká.
@@ -293,7 +309,7 @@ serve(async (req) => {
     const er = (globalThis as any).EdgeRuntime;
     if (er?.waitUntil) er.waitUntil(uklid); else await uklid;
 
-    return json({ audio_url: `data:audio/mpeg;base64,${b64}` });
+    return json({ audio_url: `data:audio/mpeg;base64,${b64}`, casy: casy ?? undefined });
 
   } catch (e) {
     return json({ error: (e as Error).message }, 500);

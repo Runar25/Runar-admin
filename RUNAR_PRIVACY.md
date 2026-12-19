@@ -118,9 +118,9 @@ a souhlasí na pravdivém textu. Detail → `RUNAR_DECISIONS.md` 2026-09-11 (8).
 - **Uložený hlas čtení (úložiště `reading-voice`, od 2026-10-11, DECISIONS 2026-10-11 (61))** — když Rúnar uložené čtení přečte
   nahlas, audio (mp3) se uloží k čtení, ať se dá v deníku pustit znovu bez dalšího volání ElevenLabs. Soukromé úložiště, přehrání jen
   přes podepsaný odkaz z `elevenlabs-proxy` (hodina). Čtení pro někoho jiného, které se neukládá, se neukládá ani jako hlas. Záznam
-  „zaznělo“ (`voice_tickets`: id čtení nebo podpisu, `user_id`, čas, cesta k souboru) — žádný text. Retence: po dobu účtu (i u čtení,
+  „zaznělo“ (`voice_tickets`: id čtení nebo podpisu, `user_id`, čas, cesta k souboru, od 2026-12-19 i `casy` = začátky slov hlasu v sekundách) — žádný text. Retence: po dobu účtu (i u čtení,
   která Rune Seeker v deníku už nevidí); `delete-account` maže soubory, `voice_tickets` padají kaskádou. Zásady (EN/IS) to uvádějí
-  v tabulce dat. Migrace: `sql/2026-10-11_hlas_ke_cteni.sql`.
+  v tabulce dat. Migrace: `sql/2026-10-11_hlas_ke_cteni.sql`, `sql/2026-12-19_casy_hlasu.sql`.
 - **Stav skládání promptu (`prompt_state`, od 2026-11-02, DECISIONS 2026-11-02 (9))** — sáček obrazů run, poslední motiv a obraz na
   uživatele: identifikátory obrazů (začátek islandského textu obrazu), **žádný text čtení ani otázky**. Účel: obraz runy se neopakuje,
   dokud nepřijdou na řadu ostatní (plnění smlouvy — čtení). Dosud localStorage prohlížeče. Jen service_role (RLS bez pravidel), maže se

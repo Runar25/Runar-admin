@@ -211,3 +211,10 @@
 - **Co:** u výkladů (Norny, Kříž, Podkova, Yggdrasil) místo řady run tvar výkladu (rozmístění jako sloty tahu); za hlasu se přilepí pod horní lištu a zmenší, svítí kámen čtené části, pod tvarem její místo (`SPREAD_CONFIG` positions), text se zlatí a stránka ho posouvá; klepnutí na kámen posune hlas. Kde hlas je, se odhaduje z délky textu — časy hlasu (`/stream/with-timestamps`) čekají na ownera. Single beze změny.
 - **Nosič:** žádný — vzhled na vyzkoušení, ověřeno v prohlížeči (Podkova s tichou nahrávkou: kámen, místo, zlato, klepnutí, konec; tvary Kříže, Norn a Yggdrasilu); kontrola přijde, až owner variantu potvrdí.
 - Affected doc(s): `RUNAR_BACKLOG.md` (7a9be37d) — týž den.
+
+## 2026-12-19 (3) — Výklad při hlasu jde podle časů slov z ElevenLabs, ne podle odhadu z délky textu
+- **Rozhodl:** owner 2026-12-19 (rozhodnutí): *„ano, zapni ukládání časů“* po zkušebním hlasu (`docs/eval/2026-12-19-casy-hlasu/`: stejná cena, odhad předbíhá o 0,4–1,0 s).
+- **Co:** `elevenlabs-proxy` volá `/with-timestamps` místo `/stream` a z času znaků spočítá začátek každého slova čtení (`_shared/voice_casy.ts`); vrací je jako `casy` u nového hlasu a u uloženého čtení je drží ve `voice_tickets.casy`, aby šly i s přehráním z úložiště. Appka (`_vtZacatky`) bere začátek první věty každé části z časů; nesedí-li slova hlasu na čtení (počet nebo slovo), časy nejsou a jede odhad jako dřív.
+- **Hranice:** starší nahrávky časy nemají (odhad). Bez sloupce `casy` (`sql/2026-12-19_casy_hlasu.sql`) jde nový hlas s časy, jen opakované přehrání uloženého hlasu odhaduje. Vzorek: jedna odpověď EN a jedna IS (3 části, 2 značky režie).
+- **Nosič:** `scripts/verify_casy_hlasu.js` (smoke ㊠): skutečná odpověď ElevenLabs EN+IS (`scripts/golden/casy_hlasu_vzorek.json`), nesoulad → null, `_vtZacatky` z appky s časy i bez nich, cesta kódem v proxy.
+- Affected doc(s): `RUNAR_PRIVACY.md` (Retence + práva: časy u záznamu „zaznělo“), `RUNAR_BACKLOG.md` (7a9be37d) — v tomtéž commitu.

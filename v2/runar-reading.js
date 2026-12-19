@@ -282,8 +282,9 @@ function _castLineHtml(cast) {
 // náhled docs/nahledy/2026-12-17-vyklad-hlas-tvar.html). Do té doby stála nad textem výkladu řada run a hlas o textu nevěděl.
 // Teď: runy v tvaru výkladu (stejné rozmístění jako sloty tahu), za hlasu přilepené pod horní lištou a zmenšené; svítí kámen části,
 // kterou hlas čte, pod tvarem stojí její místo (SPREAD_CONFIG positions) a její text se zlatí. Klepnutí na kámen hlas posune k té runě.
-// Kde hlas v textu je, se ODHADUJE z délky textu (časy hlasu se zatím neukládají — elevenlabs-proxy volá /stream; uložit je umí
-// /stream/with-timestamps, čeká na ownera). Klepnutí na runu bez hlasu dál zlatí text a otevře význam (runar-rune-popup.js).
+// Kde hlas v textu je: od 2026-12-19 (owner „ano, zapni ukládání časů“) podle ČASŮ SLOV, které vrací elevenlabs-proxy (casy,
+// _shared/voice_casy.ts); do té doby ODHAD z délky textu (lab docs/eval/2026-12-19-casy-hlasu/: o 0,4–1,0 s napřed). Odhad zůstává
+// pro hlas bez časů (starší nahrávka, slova hlasu nesedla na čtení). Klepnutí na runu bez hlasu dál zlatí text a otevře význam (runar-rune-popup.js).
 var _VT_POZICE = { norns: 'norns', kriz: 'cross', horseshoe: 'horseshoe', yggdrasil: 'yggdrasil' };
 function _vtRezim() {
   if (!_hdr || _hdr.single) return null;
@@ -301,12 +302,21 @@ function _vtMisto(i) {
   var p = c && c.positions ? (c.positions[lang] || c.positions.en || []) : [];
   return p[i] ? (i + 1) + ' · ' + p[i] : '';
 }
-// začátky částí jako podíl celého mluveného textu (hlas čte innerText výstupu — generateVoice)
+// začátky částí jako podíl délky hlasu. S časy slov (audio._vtCasy z generateVoice): čas prvního slova části — jen když počet slov
+// částí na obrazovce = počet časů (jinak by zlato skočilo ke špatné runě). Bez nich odhad: podíl znaků innerText (hlas ho čte — generateVoice).
+function _vtSlov(t) { return String(t || '').split(/\s+/).filter(Boolean).length; }
 function _vtZacatky() {
   var out = _hdr && document.getElementById(_hdr.outId);
   if (!out) return [];
-  var celk = (out.innerText || '').length || 1, segs = out.querySelectorAll('.rseg'), z = [], pred = 0;
-  for (var i = 0; i < segs.length; i++) { z.push(pred / celk); pred += segs[i].textContent.length + 1; }
+  var segs = out.querySelectorAll('.rseg'), z = [], i;
+  var a = document.getElementById('cap-a'), c = a && a._vtCasy;
+  if (c && c.length && a.duration && isFinite(a.duration)) {
+    var n = 0, poc = [];
+    for (i = 0; i < segs.length; i++) { poc.push(n); n += _vtSlov(segs[i].textContent); }
+    if (n === c.length) return poc.map(function (k) { return Math.min(c[k] / a.duration, 1); });
+  }
+  var celk = (out.innerText || '').length || 1, pred = 0;
+  for (i = 0; i < segs.length; i++) { z.push(pred / celk); pred += segs[i].textContent.length + 1; }
   return z;
 }
 var _vtAkt = -1;
@@ -1534,6 +1544,7 @@ async function generateVoice() {
     if (currentUser && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // 2026-10-11: počítadlo hlasů v menu
     const blob = await fetch(data.audio_url).then(r => r.blob());
     const audio = document.getElementById('cap-a');   // přehrávač hlasu = _makeCapPlayer('cap') (runar-app.js)
+    audio._vtCasy = Array.isArray(data.casy) ? data.casy : null;   // časy slov k TOMUHLE hlasu (2026-12-19); bez nich odhad (_vtZacatky)
     audio.src = URL.createObjectURL(blob);
     _vtNapoj(audio);   // výklad: tvar, svítící kámen a zlatý text jdou s hlasem (2026-12-19)
     svickaHotovo('cap');   // svíčka se dotvoří a jiskra blikne (bez tvoření = jako dřív reset přehrávače)

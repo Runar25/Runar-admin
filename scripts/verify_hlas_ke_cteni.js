@@ -68,7 +68,7 @@ const rekni = (ok, co) => { if (!ok) fail++; console.log((ok ? 'OK    ' : 'FAIL 
   rekni(iZamek !== -1 && iEl !== -1 && iZamek < iEl, 'zámek „jednou“ vzniká PŘED voláním ElevenLabs');
   rekni(/zErr\.code === "23505"\) return json\(\{ error: "voice_used" \}/.test(el), 'druhý pokus o týž hlas → voice_used');
   rekni((el.match(/await pustZamek\(\)/g) || []).length >= 3, 'selhání ElevenLabs zámek uvolní (síť, odpověď, tělo)');
-  rekni(/createSignedUrl\(uz\.path, \d+\)/.test(el) && /upload\(ulozit, bytes/.test(el), 'uložené čtení: hlas se uloží a podruhé pustí z úložiště');
+  rekni(/createSignedUrl\(uz\.path, \d+\)/.test(el) && /upload\(ulozit, (bytes|bajtyZBase64\(b64\))/.test(el), 'uložené čtení: hlas se uloží a podruhé pustí z úložiště');
   rekni(!/^const VOICE_MONTHLY_LIMIT\s*=/m.test(el), 'měsíční strop 5 pro všechny v proxy není (DECISIONS 2026-10-11 (49), (61))');
 
   // (4) claude-proxy + appka

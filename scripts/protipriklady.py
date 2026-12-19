@@ -547,6 +547,8 @@ PRIPADY = [
  # 2026-12-17 (CODE-tune, 8a780beb): přihlášení jinou cestou musí čekající kód smazat — bez toho kontrola padne
  ('chyti', 'verify_prihlaseni_kodem.js', 'v2/runar-auth.js', 'replace', "if (user) { _authCodeEmail = ''; _kodSmaz(); return; }", 'if (user) { return; }'),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', 'if rx.search(radek) and not NEG.search(radek)', 'if False and rx.search(radek)'),
+ # 2026-12-19 (CODE-tune): časy hlasu — appka nesmí vzít časy, když počet slov nesedí na čtení (zlato by skočilo ke špatné runě)
+ ('chyti', 'verify_casy_hlasu.js', 'v2/runar-reading.js', 'replace', 'if (n === c.length) return', 'return'),
 ]
 
 

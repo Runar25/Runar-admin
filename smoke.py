@@ -1591,6 +1591,15 @@ for _arg in ([], ['--test']):
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[-1] if radky else 'kontrola prihlaseni kodem probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
+# 2026-12-19 (CODE-tune, owner „ano, zapni ukládání časů“, hlášení 7a9be37d): výklad zlatí čtenou část podle časů slov hlasu
+# (elevenlabs-proxy /with-timestamps → _shared/voice_casy.ts → _vtZacatky) — skutečná odpověď ElevenLabs EN+IS, nesoulad → odhad.
+print('\n' + chr(0x32A0) + ' ČASY HLASU (verify_casy_hlasu.js)')
+for _arg in ([], ['--test']):
+    r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_casy_hlasu.js')] + _arg,
+                       capture_output=True, text=True, encoding='utf-8')
+    radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+    check((radky[-1] if radky else 'kontrola casu hlasu probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
 # ── Výsledek ─────────────────────────────────────────────────
 print()
 print('══════════════════════════════════════════')
