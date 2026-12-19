@@ -2417,6 +2417,24 @@
      "otázka"
     ]
    }
+  },
+  "H199": {
+   "typ": "hodnocení",
+   "overeno": "celá zpráva čtena (předala ji session Runar-tune doslova); věty ověřeny v supabase/functions/_shared/runa_dne_knihovna.mjs řádek 148. Že definice runy do V4 nepatří, je H116 a H198.",
+   "otazka": "otázka, která věta je blíž runě dne, je ownerova; odpověděla mu session, které psal",
+   "vyklad": "The owner likes sentences 2 and 3 of today's Jera rune of the day (v2) and thinks they may be partly usable for Jera's entry and spheres, which do not exist yet. The first sentence is a definition of the rune and will not be in V4. The sentences are kept as material, to be checked once Jera has spheres.",
+   "vaha": "example",
+   "jednorazove": "materiál pro heslo Jery: docs/zasobnik.md řádek 3; při založení hesla se přesune do záznamu pokusů Jery",
+   "puvod": {
+    "otisk": "7b02b8637c42",
+    "kde": [
+     "2026-12-19 23:46 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }
