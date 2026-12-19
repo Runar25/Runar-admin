@@ -6,6 +6,9 @@ Owns: **the order of steps and tests** when writing or rewriting an image for `R
 *Changelog: 2026-11-14 founded (CODE-read). The owner asked why we were making them badly and how we should make them better, whether it could
 be done even better, and approved (point 15) one file with the procedure and a machine check. Reason: the rules lay in five places and nobody
 had them in front of them when writing an image; analysis of causes → `docs/eval/2026-11-09-v2-vyklad-z-v3/audit-deje/pruchod-code-read.md` sections 4 and 7.*
+*2026-12-19 (Rúnar V4): added the echo question (3.4 c) and the check of the whole bank by groups of neighbouring runes (3.9). Why: the owner's talk with
+Gemini on how the meaning of a rune reaches a person showed that no step here measured what the listener is left with, and that images of close runes were
+never read side by side. Source: `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-art-of-communication-2026-12-18.md`.*
 
 ## 1. Before I write the image
 1. **What the owner has already said about images of that rune** — `node scripts/utils/uz_vime.js <runa> obraz` and
@@ -50,6 +53,9 @@ had them in front of them when writing an image; analysis of causes → `docs/ev
    happens; that sentence is compared with 1.2. (b) Another judge picks the rune from 25 one-sentence mechanisms — not from the descriptions the image came from
    (tool `docs/eval/2026-09-26-obrazy/brana_build.py` + `brana_vyhodnot.py`). Since 2026-12-03 (a) and the assessment under point 5.11 decide;
    (b) is recorded only as a data point — confusion with another rune is not a defect (DECISIONS 2026-11-28 (1)) and as a gate it pulled images toward the rune's symbol.
+   **(c) Echo** (owner 2026-12-19: ok, do it; taken from his talk with Gemini 2026-12-18): the same judge as in (a) also answers *what stays before your eyes* and
+   *which situation from ordinary life it reminds you of*. It is the only step that measures the listener, not the writer: an image that is pictured but reminds
+   of nothing tells the reader nothing (point 2.4). The answer is compared with the meaning the image was written from; it is a data point for the owner, not a gate.
 5. **In Icelandic:** only once the image and the sentences pass in English (point 8); written in Icelandic from the start and verified with the tools (`CLAUDE.md` §2).
 6. **Reading test:** one reading by the production model with that image (API call only with the owner's yes, §30) — owner 2026-11-04:
    if that is not good, the images are not good either.
@@ -60,6 +66,12 @@ had them in front of them when writing an image; analysis of causes → `docs/ev
    **Written and read in English** (owner 2026-12-13: why do it in Czech when it is meant to be EN, and IS only once it works in EN?); Czech only as a translation for the owner. Icelandic only after the English test (point 5).
    The writer asks themselves the same questions before sending the sentence (owner: learn to write the way blind readers are meant to read). Again after every change of a word.
    Action sentences in the app are guarded by the machine (`scripts/verify_obrazy_navrh.js`: a record with a fingerprint of the wording in `docs/eval/2026-11-26-v4-sfery/knihovna/vety-zkouska.json`; since 2026-12-14 also with a fingerprint of the instruction).
+9. **Check of the whole bank, never of one sentence: neighbouring runes must not melt into one** (owner 2026-12-19: ok, do it). Once several runes have images,
+   the images of runes that stand close are read side by side and each must show what sets its rune apart from the others. Working groups for this reading
+   (proposed by Gemini 2026-12-18, not checked against the rune entries; a group is a reading aid, not a meaning of a rune and not a rule for writing):
+   sources and capacity (Fehu, Uruz, Jera, Othila) · pressure, limit and resistance (Thurisaz, Hagalaz, Nauthiz, Isa, Algiz) · movement, axis and change of phase
+   (Raidho, Eihwaz, Ehwaz, Laguz, Dagaz) · awareness, signal and decision (Ansuz, Kenaz, Perth, Tiwaz, Sowilo) · exchange, bonds and ripening (Gebo, Wunjo,
+   Berkana, Mannaz, Ingwaz). A rune's entry wins over the group whenever they disagree.
 
 ## 4. Who decides
 That the rune can be recognised in the image does not mean the image is good — that is the owner's decision. Whatever from section 3 is not evidenced is shown to the owner
