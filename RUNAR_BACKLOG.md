@@ -1142,8 +1142,9 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] **Runa dne: konec dnešního textu × V4 ze sféry** (11237845, vzor *„On a day like this, the space between hearing something and deciding what it
   means is worth your attention.“*, Ansuz varianta 3). Rozpor: karta `runa-dne.md` zakazuje „today, notice…“, owner chválí větu s rámem dne. Návrh čeká na
   ownera: táž věta vzniká z napětí sféry, rám dne smí, pokyn ne; runy bez schválených sfér dostanou větu o runě samé. Rúnar V4.
-- [ ] **Výklad: časy hlasu místo odhadu** (7a9be37d) — 2026-12-19, owner „ano, zapni ukládání časů“: v kódu (DECISIONS 2026-12-19 (3)), nové hlasy
-  podle časů slov z ElevenLabs, starší podle odhadu. Zbývá nasadit elevenlabs-proxy a ověřit naživo. CODE-tune.
+- [x] ✅ *(opraveno 2026-12-19 5260af7 · ověřeno 2026-12-19: `verify_casy_hlasu.js` na skutečné odpovědi ElevenLabs EN+IS a živá stránka v966 s tichou
+  nahrávkou — elevenlabs-proxy v54 volá /with-timestamps a vrací začátky slov čtení, appka podle nich zlatí čtenou část, nesoulad nebo starý hlas → odhad)* **Výklad: časy hlasu místo odhadu** (7a9be37d), owner „ano, zapni ukládání časů“ (DECISIONS 2026-12-19 (3)). Zbývá: sloupec
+  `voice_tickets.casy` (`sql/2026-12-19_casy_hlasu.sql`), bez něj opakované přehrání uloženého hlasu odhaduje. CODE-tune.
 - [ ] **V4: výklad při hlasu ve variantě C** (owner 2026-12-19 *„C v zaloze, je mozne ze ho pouzijeme pro V4“*): jen čtená runa, velká, s místem a jen
   svým textem. Náhled `docs/nahledy/2026-12-17-vyklad-hlas-tvar.html`. Rozhodne se při stavbě výkladů V4. Runar-read.
 - [ ] **„Art of communication“: pracovní věc, ne obsah runy** (f18617ba; owner 2026-12-18 *„je interni vec, pracovni“*, H189). Cesta myšlenky: co bylo míněno →
