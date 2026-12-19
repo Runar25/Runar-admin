@@ -2383,6 +2383,23 @@
      "otázka"
     ]
    }
+  },
+  "H197": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; body 5–10 a 10 jsou body mé zprávy 2026-12-19 (rozbor dveří, slabina 16 slov), 3 je moje otázka o definiční větě. Kenaz jako vzorová runa: H80, H176. Stav Kenazu ověřen v hesle a v appce (lab 2026-12-19-jadro-cteni oddíl 9).",
+   "otazka": "otázka 3 (na jaké pozici je definiční věta a jak se o ní dozví pisatel obrazu) je ownerova otázka, ne rozhodnutí; odpověď ve zprávě 2026-12-19",
+   "vyklad": "Once a pattern is named, every following step is made and judged by it; naming it and then working outside it is the defect. Kenaz is the pattern rune by which the other runes are made (H80, H176); the owner wants a deep analysis of whether Kenaz is finished. Work stops here until that is clear. The owner also asks where a defining sentence would stand in a reading and how someone who builds an image from the core would know about it.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "bc84480530c0",
+    "kde": [
+     "2026-12-19 23:15 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

@@ -78,3 +78,38 @@ hledání a slepý čtenář).
    jen věta; vzor je to, podle čeho se píše (zrnko a oheň u T25).
 2. **Slepý čtenář dostane tytéž řádky** (kontrolní fáze) místo vlastního seznamu chyb E1–E8 a V1–V5: jeden zdroj pro pisatele i pro kontrolu.
 3. **Jedno celé čtení schválené ownerem jako vzor** zatím neexistuje (jen části); bez něj se gradace čtyř vět učí z labu.
+
+## 8. Kritika Gemini 2026-12-19 a co z ní platí (zdroj `../2026-11-26-v4-sfery/konzultace/zdroj-gemini-kritika-jadra-2026-12-19.md`)
+Owner k ní 2026-12-19 (H197): *„v prvnim bode jasne reknes co je vzor. a v dalsich bodech pokracujes jako by nic!“* — vzor jsem jmenoval a dál psal mimo něj.
+| bod Gemini | platí? | čím doloženo / proč ne | mění návrh |
+|---|---|---|---|
+| napřed jedno schválené celé čtení jako vzor, pak řádky | ✅ | vzorová runa je Kenaz (H80, H176); celé schválené čtení Kenazu neexistuje (oddíl 9) | **pořadí se obrací:** 5.7 začne Kenazem, ne řádky |
+| krok 0: proškrtat a sloučit, strop pravidel na druh textu | ✅ | totéž chtěl owner 2026-12-18 („zeštíhlit, nechat jen důležité“) a Gemini 2026-12-18 („psaní oddělit od kontroly“) | 5.1 dostane strop a krok sloučení před zápisem |
+| slepý čtenář nesmí dostat tytéž řádky | ✅ | můj 7.2 by udělal uzavřenou smyčku; pokyn slepého čtenáře má vlastní chyby E1–E8 proto, aby kontroloval dopad, ne pravidla | **7.2 škrtám** |
+| odmítnuté věty ne do vstupu pisatele | ✅ | slova.json S12 a RUNAR_DESIGN „Slova, která dáváme modelu“: pojmenované zakázané se vrací | 7.1: odmítnutá věta jen pro kontrolu a ownera |
+| nerozhodnutý rozpor ≠ „zkouší se“; stav „konflikt“ blokuje | ✅ | můj 5.4 a 5.6 si odporují (pisatel by dostal obě znění) | 5.1 stavy: ✅ · 🔶 · ⚠ konflikt (nejde pisateli) · ⛔ zrušeno |
+| zpětné odkazy jen v živých dokumentech | ✅ | laby jsou historie (KOSTRA „lab“) | 5.5 jen karty, postupy, hesla |
+| `applies_to` bez výkladů a životní runy | ✅ částečně | „průřezová“ pravidla už existují (`all`, T01–T13); výklady a životní runa opravdu chybí | doplnit `spread`, `life rune` |
+| produkce `v2/` mimo rozbor | ✅ | rozbor četl `v2/` jen přes odkazy; Kenaz v appce bere `SFERY_VETY` se starými štítky sfér | 3.10 patří k Kenazu (oddíl 9) |
+| dveře: věta 1 už vypráví pokus i výsledek (T25) | ✅ | „it stays where it was“ je výsledek, který podle vzoru patří do pokračování ve větě 3 | dveře se přepíšou podle vzoru, až bude sféra |
+| „Frost holds“ je personifikace a špatná fyzika | ❌ | mráz ve spáře dveře opravdu drží; „holds“ je obyčejné sloveso, slepý čtenář ho četl bez potíží | — |
+| M4: kulhání, hlas, tanec sám — fyzika nesedí | ✅ | kulhání je vidět v chůzi, ne v klidu; slepý čtenář (stejná rodina modelů) to minul — přesně slabina, kterou Gemini jmenoval 2026-12-18 | řádek 29 v záznamu Isy: ❌ fyzika |
+| schvalovat po dávkách 10–15 řádků s citací | ✅ | — | 5.7 |
+
+## 9. Kenaz jako vzorová runa: co je hotové (2026-12-19, z hesla `docs/runy/kenaz.md` a appky)
+Kenaz je vzor, podle kterého vznikají ostatní runy (H80, H176). **Hotový není.** Hotová je stavba hesla, ne runa se všemi vrstvami.
+| část | stav | kde |
+|---|---|---|
+| význam bez obrazů (M1–M7) | ✅ H182 | heslo oddíl 2 |
+| tři sféry (jména) | ✅ H120, „ještě se zkouší“ | heslo oddíl 3 |
+| děj, situace, stín každé sféry | 🔶 | heslo oddíl 3 |
+| napětí (7) | ✅ jen 3.3c; 6 čeká, Gemini u 3.2b a 3.3d hlásí přesah do Tiwazu a Fehu/Gebo | heslo oddíl 3 |
+| obrazy podle sfér | nevyvážené: S3 (udržování ohně) má většinu ownerem chválených, S1 a S2 skoro žádný; většina řádků nese staré štítky v2 | heslo oddíl 7 |
+| začátek a dvě pokračování (věta 1 a 3) | jen pro staré sféry B a G (zrnko, oheň), v appce | `v2/runar-character.js` `SFERY_VETY`, kenaz-vety-navrh oddíl 5–7 |
+| zdroj věty 2 a ✦ | jen pro B a G, staré štítky | tamtéž |
+| runa dne · Zrcadlo · Lucerna 1 a 2 | nic | — |
+| texty životní runy · schválené definice | nic | heslo oddíl 8 |
+| celé čtení schválené ownerem | nic (konvice V29 jen částečně, věta 3 zamítnutá) | `docs/runy/kenaz.zkouseno.md` |
+| islandsky | jen nadpisy | `docs/runy/kenaz.is.md` |
+**Pořadí, ve kterém vzor vznikal, je sám vzor:** heslo → význam bez obrazů → sféry → napětí → obraz začátek + dvě pokračování → zdroj věty 2 a ✦ → čtení v appce
+→ ownerův verdikt. U Isy jsem 2026-12-19 skočil z významu rovnou na obrazy a sféry přeskočil (balík zdrojů to hlásil: MISSING APPROVED SOURCE).

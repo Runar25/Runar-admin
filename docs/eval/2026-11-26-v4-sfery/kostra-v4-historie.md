@@ -530,6 +530,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 
 196. **Mlha, která stojí, a jedna střecha (nebo vrcholek hory) zní lépe; obraz Prázdné runy najít; „dead“ je příliš expresivní; otázka musí říct, ke kterému bodu patří; kam ve čtení patří „its time has not come“ — analyzovat**
      (2026-12-19, k mým bodům 2, 3, 5 a otázkám 15, 16 z téhož dne): *„2. Fog lies still over the valley, and only one roof stands out of it.“ ok to zni lepe. muze to byt i vrcholek hory.“* · *„3. prazdna runa. hledej. kdo hleda ten najde!“* · *„5. „Not everything that has stopped is dead or lost“ to dead je az moc expresivni.“* · *„15. pokud mi klades otazku odkazuj na ktere bod se to vztahuje!! ja nevim o kterych ted mluvis a je to pro me hadani!!“* · *„16. nevim jestli to patri do obrazu. spis to parti do jine casti cteni ne? analyzuj!“*
+197. **Psát podle vzoru, ne ho jen jmenovat; Kenaz je vzorová runa — je hotový?; definiční věta: kde a jak se o ní dozví ten, kdo tvoří obraz**
+     (2026-12-19, k mé zprávě, kde jsem v bodu 1 jmenoval vzor zrnka a ohně a v bodech 5–10 rozebral dveře mimo něj): *„5-10predelat podle podle vzoru ne? jinak jestli to chapu dobre. kenaz a to si pamatuju jsem rekl ze to bude vzorova runa podle ktere budeme tvorit dalsi runy, je to tak? je kenaz hotovy? hluboka analyza!“* · *„bod 10. je to podle kenaz vzoru nebo ceho?“* · *„v prvnim bode jasne reknes co je vzor. a v dalsich bodech pokracujes jako by nic! tak se tady zastavime..“* · k otázce o definiční větě: *„3. na jake pozici. kdy se o tom dozvi ten co bude tvorit obraz? pokud bude nekdo skaldat obraz z jadra, jak tomu zacnu rikat. tedy podle tech hlavnich pravidel, jak to bude vedet?“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
