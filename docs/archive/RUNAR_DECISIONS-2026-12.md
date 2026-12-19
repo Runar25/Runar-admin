@@ -902,3 +902,44 @@
 - **Nosič:** scripts/verify_kostra_v4.js (H126–H131 v kostře, výměny 25–31 s řádkem, co s nimi)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md` — týž den.
 
+## 2026-12-13 (1) — Jedna definice na pojem: „Jaké čtení Rúnar dělá“ na jednom místě a kontrola rozporů; neplatné oddíly labů se poznají
+
+- **Rozhodl:** owner 2026-12-13 (rozhodnutí) *„už dávno neděláme to, co je tradice … doopravdu neděláme tradiční ani historické výklady. je potřeba tohle opravit … napsat to tak, aby tomu každý rozuměl“*; (pokyn) *„jelikož tohle sám dodržovat nebude, udělej na to kontrolu. to jak ji navrhneš, nechávám na tobě … platí to i pro ostatní konflikty“*.
+- **Co:** definice bydlí v `RUNAR_DESIGN.md` „Jaké čtení Rúnar dělá“ (runy jako zdroj sil, od tarotu tvar, dnešní život, mindfulness; žádný tradiční ani historický výklad). Pojem s jedinou definicí se zapisuje do `scripts/utils/pojmy.json` → `definice` (vlastník, spoušť, věty, které ho definují jinak). `uz_vime.js` při shodě vytiskne platnou definici jako první a u oddílů labů se značkou ⛔ píše „⛔ NEPLATÍ“.
+- **Zjištěno:** hledání v celém repu nenašlo kánon, který by tvrdil tradiční výklad; definice ale nestála nikde celá (paměť, kostra V4, DECISIONS, postup obrazu). Týž den Claude ownerovi poslal jako hotovou Lucernu 1 text z oddílu labu, který byl od 2026-12-11 vyřazený (⛔) — uz_vime to dřív neukazoval. Útok na novou kontrolu našel tiché zelené při prázdných datech; opraveno.
+- **Hranice:** kontrola chytí jen známé věty (`nesmi`); jinými slovy napsaná jiná definice projde, proto spoušť v uz_vime. Laby, archiv a zdroje se nekontrolují.
+- **Nosič:** scripts/verify_definice.js (smoke ㊞, útoky v scripts/protipriklady.py) · scripts/utils/uz_vime.js (platná definice, ⛔)
+- Affected doc(s): `RUNAR_DESIGN.md` „Jaké čtení Rúnar dělá“, `memory/vyznamy-run-historie-jen-zdroj.md` — týž den.
+
+## 2026-12-13 (2) — Agenti, kteří posuzují text: jeden postup, pevný pokyn se vzory od ownera, zkouška na vyvážené sadě; hook ho ukáže při spuštění
+
+- **Rozhodl:** owner 2026-12-13 (rozhodnutí) *„bude potřeba vymyslet pravidla pro tvorbu podobných agentů tak, aby každá session šla a věděla, co má dělat, věděla, jaká pravidla jsou, a hledat zlepšení!“*; k návrhu labu po kontrole Gemini (výměny 40 a 41) *„ano, zapiš“*.
+- **Co:** postup v `docs/postup-agenti.md`: agent měří proti platné definici (čtení V4 = kostra oddíl 5), vidí jen to, co uživatel, má jeden úkol; vzory jen ownerovy z téže verze a vrstvy, nejvýš pět v části; před použitím vyvážená zkušební sada (půl schválených, půl zamítnutých); pokyn se mění až při opakované chybě a mění se definice, ne přidaná otázka. Pokyn slepého čtenáře `docs/slepy-ctenar.md` (A čtení, B věty o lidech).
+- **Zjištěno:** pokyn čtenáře se psal každé kolo znovu a otázky se k němu lepily; vzor dobré věty V4 byl kluk se sušenkou z V2 (vzor citu, kostra H59, H109) — owner: *„tohle je krok zpět“*. Pravidla pro soudce ležela v pěti pamětech.
+- **Hranice:** zkouška části A neplatí (čeká na čtení V4 z appky s hlášením); v části B mají ownerův verdikt dvě věty ze čtyř. Hook pozná soudce jen podle slov v zadání (soudce, judge, blind reader, slepý čtenář).
+- **Nosič:** scripts/utils/pravidla_pri_dotyku.py (oblast „soudci a slepí čtenáři“ při spuštění podagenta, samotest 76 a 77) · scripts/utils/pravidla_mapa.json · scripts/verify_obrazy_navrh.js (otisk pokynu u vět z appky od 2026-12-14)
+- Affected doc(s): `docs/postup-agenti.md`, `docs/slepy-ctenar.md`, `docs/postup-obraz.md` oddíl 3 bod 8, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` oddíl 5 — týž den.
+
+## 2026-12-13 (3) — Kostra V4 je rozcestník a karty pojmů se stavem; stroj hlídá stav, blok z kódu a ukáže, kde se pracuje
+
+- **Rozhodl:** owner 2026-12-13 (pokyn) *„sesions ted na nicem nepracjuji. aktualizuj kostru.“* — nad shrnutím verze 3 návrhu, které vložil od Gemini (`docs/eval/2026-11-26-v4-sfery/kostra-stavba-navrh.md` oddíl 11); zadání téhož dne *„každá session bude vždy vědět, že pokud něco děláme k V4, tak to má být zapsané do kostry … code read teď vytvořil spready mimo kostru“*; (pokyn) *„pak jim řekni, co se udělalo, aby věděli, kde mají navázat, kam zapisovat“*.
+- **Co:** `kostra-v4.md` je rozcestník (cíl a kruh, karty se stavem, jádro, Na stole, otevřené napříč, Mapa); deset karet v `kostra-v4/` (runa dne, single, ✦, Zrcadlo, Lucerna, návrat, výklady, síly sféry a obrazy, emoce, měření). Karta má stav STABILNÍ / V POHYBU → lab / ODLOŽENO, co to je, co je v appce dnes, co platí ve V4 a hluchá místa (otevřené otázky pod svými čísly z dřívějšího oddílu 8). Karta ✦ má blok z kódu (tarify, Asky, zdrojová runa výkladů), který kontrola porovnává s kódem.
+- **Zjištěno:** výklady žily 11.–13. 12. jen v labu a kontrola byla zelená (hlídala jen řádek v mapě); kostra měla 37 tisíc znaků a řádky přes 1 300 znaků, strop v řádcích se tím obcházel. Přenos: všech 117 bodů H, které kostra citovala, je v rozcestníku nebo kartách; nic se nepřepisovalo věcně, dlouhé řádky se jen rozdělily. Inbox s úklidem „jednou za čas“ (návrh Gemini) se nezavádí: `docs/inbox/` čekal na úklid 2026-07-30 až 2026-11-28.
+- **Hranice:** stroj nepozná, že je pravidlo v kartě zapsané špatně — jen že stojí na ownerově rozhodnutí; čidlo (lab se hýbe a není na kartě ani na stole) nepozná, kdy práce skončila, proto jen upozorní; H na konec řádku mají jen nově psané řádky, přenesené ne.
+- **Nosič:** scripts/verify_kostra_v4.js (pre-commit; 45 útoků `--test`; `--kod` obnoví blok, `--cidlo` pro kartu session) · hooks/claude/runar-oznameni.py (k pojmu ve zprávě karta se stavem, nově i výklady) · hooks/claude/runar-context.py (karta session: karty V POHYBU, Na stole, POZOR) · scripts/verify_hooky_claude.py · scripts/utils/pravidla_mapa.json (dramaturgie vět = karta single)
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` a `kostra-v4/`, `memory/v4-otevrene-otazky-8a.md`, `RUNAR_SPREADY.md` — týž den.
+
+## 2026-12-13 (4) — Kompas EN: Ehwaz na místě překážky jen jeden význam, z ownerova popisu runy (v5.51)
+
+- **Zjištěno:** zkouška 1 výkladů (lab výkladů oddíl 17, texty podagentů, jeden slepý čtenář): Ehwaz měl v `KRIZ_VYZNAM` dva významy spojené „or“
+  (*„two pulling different ways, or a task handed over but never let go of“*); čtenář ho ve dvou textech nepochopil. Druhá polovina nestojí v ownerově
+  popisu runy ani v lidských situacích — připsal ji CODE-read 2026-12-07, ačkoli komentář u dat tvrdí, že zdroj je ownerův popis.
+- **Co:** Ehwaz na místě překážky = *„two pulling different ways, until the movement falls apart“* (popis Ehwaz A: *„Když jeden táhne jinam než druhý,
+  pohyb se rozpadá.“*). Prompt `v5.51-ehwaz-one`. IS Kompas `KRIZ_VYZNAM` nepoužívá; golden vzorky beze změny (Ehwaz v nich není).
+- **Rozhodl:** CODE-read jako opravu vlastní vady v datech (§20) podle obecného ownerova pokynu téhož dne *„vsechny tyhle spatne informace maji
+  byt eliminovany“* (řečeno ke špatným informacím o Rune Seekerovi, o Ehwazu owner nic neřekl); rozbor Gemini, který opravu doporučuje, je jen podklad
+  (`docs/eval/2026-12-06-vyklady-myslenka/konzultace/2026-12-13-gemini-zkouska1.md`).
+- **Nosič:** komentář u `KRIZ_VYZNAM` Ehwaz (`v2/runar-character.js`) — žádná kontrola: že je zdroj z ownerova popisu, stroj neověří, hlídá to slepé čtení zkoušek.
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` (otevřené 63 vyřízeno) — v témže commitu.
+- **Nasazeno 2026-12-13** (trvalé zmocnění 2026-12-03 (1)): `claude-proxy` v140 = v5.51, SW v958; `nasazene_vs_repo.py claude-proxy` = HEAD.
+
