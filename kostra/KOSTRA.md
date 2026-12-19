@@ -82,6 +82,7 @@ get the record; the finished draft is checked against it (`zdroje.js --check`), 
 |---|---|---|
 | sources by kind of work: whoever drafts a text takes only approved rows named for that work and says v2, V4 or mixed (H172) | `docs/eval/2026-12-16-zdroje-podle-prace/README.md` | CODE-tune |
 | open fan (a word that opens 2–3 places in life where the same meaning holds) | `docs/zasobnik.md` | Rúnar V4 |
+| system check: what slows sessions down (one session for months, always-loaded text, blocking checks, shared working tree), what the core of a reading must hold, what to change; waits for the owner | `docs/eval/2026-12-19-kontrola-systemu/README.md` | Runar-read → CODE-tune |
 
 ## When two records disagree
 Production wins (the code), then the card here, then the newest dated record. If the card is silent, it is a question for the owner — never a guess.
