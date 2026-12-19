@@ -174,7 +174,7 @@
       "understanding": "Swapping the rune's emblem for a newer object (a thorn for an electric fence) changes nothing: the image must come from what happens (T15), not from the emblem. The textbook image of a rune says what every text about that rune says.",
       "allowed": "The rune's emblem once, in one sentence, when the text does not rest on it.",
       "also_called": ["repainted symbol", "the rune's symbol", "textbook image", "pulled toward the symbol"],
-      "source": "the owner's talk with Gemini 2026-12-18 and owner 2026-12-19 (the electric fence solved nothing) · docs/postup-obraz.md 5.11 (D 2026-11-28 (1), Hagalaz 3/3 hail) · docs/runy/isa.md section 6 (ice on water)"
+      "source": "the owner's talk with Gemini 2026-12-18 and owner 2026-12-19 (the electric fence solved nothing) · docs/postup-obraz.md 5.11 (D 2026-11-28 (1), Hagalaz 3/3 hail) · docs/runy/isa.md section 6 (until H194 ice on moving water stood there as the textbook image; now ice holding water still is the one strong image, used once, as Allowed says) · H194"
     },
     {
       "id": "T23", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write · check",
