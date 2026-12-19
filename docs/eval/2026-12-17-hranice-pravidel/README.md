@@ -1,6 +1,6 @@
 # Hranice pravidel: co je útěcha a kde v dalších pravidlech přeháníme (CODE-read 2026-12-17)
 
-**Stav labu:** otevřeno — čeká na ownera (oddíl 9, H190); pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
+**Stav labu:** otevřeno — čeká na ownera (oddíl 10, H194); pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
 
 **Otázka:** co přesně je útěcha; je věta *„Stillness on the surface is not failure when the current still moves beneath.“* (Isa) útěcha,
 nebo dělá i něco jiného; čtou ji všichni lidé stejně; a jak definovat ostatní sporná místa, kde pravidlo opakovaně přeháníme.
@@ -194,3 +194,80 @@ to the water is what can happen when force comes: the pair **Isa + Uruz** (entry
 ### 9.4 Hranice
 Nic z 9.3 není zapsané v hesle; obrazy a příklady jsou návrh bez slepého čtenáře. Zkušební sada zatím neexistuje, počet tvých verdiktů
 v ní neznám. Jak řeku v H190 chápu (pod ledem smí být voda, která stojí, ne řeka, která teče a je slyšet), je otázka na ownera.
+
+## 10. Odpovědi ownera 2026-12-19 (H194): škatulky, mlha, tvar hesla, zkušební sada
+**Bod 13 „jezero ano, řeka ne“** a **„líbí se mi“ k obrazům A, B, C** → zapsáno: heslo Isy oddíl 6 (jeden silný obraz, 👍 H194),
+záznam pokusů řádek 27.
+
+### 10.1 Sloupec „patří runě“ (bod 4) — co řeší, co ne, kde omezuje
+| | |
+|---|---|
+| co řeší | pisatel i kontrola hned vidí, že text sklouzl k jinému ději (slepí soudci táhli led s vodou k Laguzu a Jeře, záznam pokusů ř. 15) |
+| co neřeší | věci jsou společné: led má Isa i Hagalaz (kroupy jsou led), vodu Isa, Laguz i Jera, světlo Kenaz, Sowilo i Dagaz. Škatulka „řeka patří Jeře“ nic neříká o tom, proč řeka do Isy nepatří |
+| kde omezuje | zakázala by věc, ne děj: led pro Hagalaz, vodu pro Isu. Pisatel by se vyhýbal slovům místo toho, aby hlídal, co se ve větě děje |
+| proč řeka ne a jezero ano | ne kvůli Jeře, ale protože řeka pod ledem teče (a je slyšet): děj odporuje M1 „zastaví se a drží stav“. Jezero pod ledem stojí: děj sedí. Rozhoduje popis, jak říkáš |
+| lepší | řádky „není“ psát jako **děj**, bez věci a bez jména runy (*„something keeps moving on unseen“*, ne *„river“* ani *„Jera“*). Srovnání se sousedy zůstává jen v tabulce „Isa beside the runes it is mistaken for“, která už dnes srovnává děj, ne věci. Sloupec „belongs to“ z návrhu 9.3 škrtám |
+
+### 10.2 Mlha v údolí (bod 6) pro M4 „když se zastaví všechno kolem, zbude na očích jedna věc“
+- **Silné:** každý ji zná (Island zvlášť), je fyzická a vidět jde přesně ta chvíle, kdy se věc objeví. Není to led, takže splní tvé
+  „další příklady pro další významy“.
+- **Slabé:**
+  1. Děj je **vyjasnění**: něco odejde a ukáže se, co bylo schované. M4 je **zastavení**: všechno ustane a jedna věc zbude.
+  2. Objeví se dům, chata, most i cesta, tedy mnoho věcí místo jedné.
+  3. „Až se vypaří, uvidíš“ slibuje, že jasno přijde. U těžké runy je to blízko útěše (slib lepšího konce).
+- **Jde to lépe:** nech mlhu, ale otoč děj, ať stojí: *„Fog lies still over the valley, and only one roof stands out of it.“* (13 slov)
+  Mlha se nehýbe, všechno pod ní zmizelo a zbyla jedna věc. Mlhu už máme jinde s jiným dějem: u Raidho se v ní ukáže další mohyla,
+  až k ní člověk dojde (`knihovna/navrh-prepracovani.md` raidho-v2-03), a jako emoce *Foggy* (`emoce.md`). Stejná věc, tři děje — přesně
+  tvůj bod 4: rozhoduje popis, ne věc. Jde do slepého čtení spolu s variantami M4 v záznamu pokusů (ř. 25, 28).
+
+### 10.3 Platí tvar hesla pro všechny runy? (bod 12) — odpověď
+1. **Tvar už existuje.** Pořadí „význam bez obrazů → slova (co znamenají a co ne) → sousední runy → obrazy“ je v postupu
+   (`docs/postup-zivotni-runa.md` oddíl 9.1) a v Kenazu jako vzoru. Můj „nový tvar“ z 9.2 byl přeskládání téhož. Kdybych ho psal vedle,
+   vznikla by druhá struktura (CLAUDE.md §18). Proto: žádný nový tvar, jen tři pravidla do postupu.
+2. **„Je“ jako první** platí pro všech 25: každá runa má zásady M. Kenaz (M1–M7) i Isa (M1–M5) je mají kladně. Zápor stojí jen ve
+   schválených definicích z 2026-12-14 (Isa 8.2, Tiwaz 8.1), viz 10.4.
+3. **„Není“ jako děj u řádku, který hlídá** platí pro všech 25 (10.1).
+4. **„Jeden silný obraz z vlastní věci runy“** platí přímo jen pro runy, jejichž klíčová slova v kódu (`v2/runar-runes.js`, pole `k`)
+   jmenují věc ve světě. Je jich **14 z 25**: Fehu, Thurisaz, Raidho, Kenaz, Hagalaz, Isa, Jera, Eihwaz, Sowilo, Berkana, Ehwaz, Laguz,
+   Ingwaz, Dagaz. **11** věc nemají: Uruz, Ansuz, Gebo, Wunjo, Nauthiz, Perth, Algiz, Tiwaz, Mannaz, Othila, Prázdná runa. Tam se silný
+   obraz musí najít, jméno ho nedá. Tiwaz ukazuje, že to jde: šíp z tvaru runy a z Týra (8.1 ✅). U Prázdné runy nemá obraz z čeho vzejít;
+   to je otevřené.
+5. **Past:** věc runy je laciná a otřepaná (H156 „typická Isa, kterou píše každý“; T22 „not the old symbol in new paint“). Proto silný
+   obraz = věc runy **při ději runy** (A: pád zastavený v podobě pádu), nikdy věc sama (T15). Jinak se z ledu stane zase kulisa.
+6. **Rozpor opravený:** postup 10.2 tvrdil, že led pro Isu owner odmítl; od H190 a H194 je led jeden silný obraz → přepsáno.
+
+### 10.4 Zkušební sada (bod 14) — zkoušeno
+**Sada:** `sada.json` v tomhle labu: 24 vět s tvým verdiktem (Isa a Tiwaz ze schválených definic, Isa M1–M2, Gemini Isa, Gemini Hagalaz)
+a 5 kontrolních vět, které nikdo nesoudil (jen aby bylo vidět, že test vůbec něco chytí). Dva slepí čtenáři (Sonnet, subagent, bez API),
+každý s větami v jiném pořadí, testy A (útěcha, oddíl 1) a B (definice záporem, 9.2.3). Surové odpovědi: `vysledky-2026-12-19.md`.
+
+| | útěcha (A) | definice záporem (B) |
+|---|---|---|
+| chytí, co jsi odmítl | Hagalaz *not mourning the trail*: 2 ze 2 | Gemini Isa *is not failure*: 1× vada, 1× nejisté |
+| chytí kontrolní | tání, „cleared the way“, „no need to fear“: 3 ze 3 u obou | *Isa is not an end, not a loss…*: 2 ze 2 |
+| shodí, co jsi schválil | **2 z 2 čtenářů:** Isa *It does not have to mean an end… its time has not come* (tvůj vlastní popis). 1 čtenář: *Stillness is not proof of an end*. Nejisté: 3–4 další | **oba:** *Not everything that has stopped is dead or lost* · *Stillness is not proof of an end* · *Tiwaz is not the story of someone who wins without consequence*. 1 čtenář: *Not everything that waits starts again by itself* · *A line that has to be shouted is not yet a line* |
+| shoda čtenářů | 25 z 29 | 26 z 29 |
+
+**Co z toho plyne:**
+1. **Test útěchy do T05 nejde.** Chytí všechno, co má, ale shodí tvůj popis Isy: *„its time has not come“* čte jako slib, že čas přijde.
+   Otázka 4 („slibuje konec?“) nerozliší „ještě ne“ od „bude líp“. Oprava: ta věta jde do testu jako dvojice se vzorem útěchy (postup agentů
+   3.3) a sada se pustí znovu na jiných větách.
+2. **Gemini Isa jako útěcha:** oba čtenáři v ní cítí slib v části *„the current still moves beneath“* (proud pod ledem jede dál). Ty jsi
+   řekl, že útěcha není, a zároveň že řeka pod ledem ne. Obojí sedí: vada je v proudu, který jede dál, ne v záporu.
+3. **Test záporu funguje, ale musí číst odstavec, ne větu.** Tiwaz *„is not the story…“* stojí v textu hned za příběhem o Týrově ruce;
+   kladná část je před ním a věta je hranice. Čtenář ji viděl samotnou. Totéž *„A line that has to be shouted…“*, za kterou následuje,
+   jak Tiwaz hranici kreslí.
+4. **Test záporu našel, co je potřeba opravit:** schválené definice Isy 8.2 (*Not everything that has stopped is dead or lost* · *Not
+   everything that waits starts again by itself* · *Stillness is not proof of an end*) jsou čisté zápory. Schválil jsi je 2026-12-14, před
+   H190. Kladně už je říká M1 (*keeps the state it was in*) a 8.2 je pak navíc. Návrh: 8.2 z hesla vyřadit a nechat jen M1. Do záznamu
+   pokusů jde s důvodem.
+5. **Slabé místo sady:** v ní je **1 věta, kterou jsi odmítl kvůli útěše, proti 22 schváleným**. Postup agentů chce zhruba půl na půl.
+   Tvoje verdikty jsou skoro vždy celkové („dobré“ / „špatné“), ne podle pravidla, takže do sady pro jedno pravidlo jich jde málo. Víc
+   odmítnutých vět bez tebe nevznikne: vymyšlené by nebyly tvůj verdikt.
+6. **Jde to lépe:** každý tvůj verdikt, který jmenuje pravidlo, jde do sady **v tu chvíli**, kdy ho zapisuju do rejstříku, ne až
+   při zkoušce. Do T05 to uložím až s druhým během.
+
+### 10.5 Hranice
+2 čtenáři, 29 vět, jen EN, jen Isa, Tiwaz a Hagalaz; věty vytržené z odstavce (to zkreslilo test B). Sada je nevyvážená (10.4.5).
+Nic z 10.2 a 10.3 není zkoušené na čtenáři. Do T05 ani do T23 jsem nic nepsal.
+

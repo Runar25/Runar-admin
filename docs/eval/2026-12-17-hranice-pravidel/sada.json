@@ -1,0 +1,37 @@
+{
+ "_what": "Test set for the rules T05 (comfort) and T23 (defined by denial): sentences the owner has judged, with the rule his verdict is about. Owner verdicts only in 'gold'; 'controls' are sentences nobody judged, used only to check that a test can catch anything at all. Built 2026-12-19 for the owner's '14. zkus to' (H190 and the next answer).",
+ "_verdicts": "comfort: yes / no · denial: defect (defines the rune by what it is not) / ok (no denial, so nothing to break) · null = the owner has not judged this rule for this sentence",
+ "gold": [
+  {"id": "G01", "rune": "Hagalaz", "text": "When the old path is gone, energy goes into finding the next valley, not mourning the trail.", "comfort": "yes", "denial": null, "source": "H190 (5. ok)"},
+  {"id": "G02", "rune": "Isa", "text": "Stillness on the surface is not failure when the current still moves beneath.", "comfort": "no", "denial": "defect", "source": "H190 (3.)"},
+  {"id": "G03", "rune": "Isa", "text": "It does not have to mean an end. It is the moment when something cannot go further, because its time has not come.", "comfort": "no", "denial": null, "source": "isa.md 8.1 ✅ owner 2026-12-14; denial not judged after H190"},
+  {"id": "G04", "rune": "Isa", "text": "Some things cannot be hurried.", "comfort": "no", "denial": null, "source": "isa.md 8.1 ✅ owner 2026-12-14"},
+  {"id": "G05", "rune": "Isa", "text": "When everything around has stopped, one thing is left in view.", "comfort": "no", "denial": "ok", "source": "isa.md 8.1 ✅ owner 2026-12-14 · M4 H174"},
+  {"id": "G06", "rune": "Isa", "text": "Not everything that has stopped is dead or lost.", "comfort": "no", "denial": null, "source": "isa.md 8.2 ✅ owner 2026-12-14; denial not judged after H190"},
+  {"id": "G07", "rune": "Isa", "text": "Not everything that waits starts again by itself.", "comfort": "no", "denial": null, "source": "isa.md 8.2 ✅ owner 2026-12-14; denial not judged after H190"},
+  {"id": "G08", "rune": "Isa", "text": "Stillness is not proof of an end.", "comfort": "no", "denial": null, "source": "isa.md 8.2 ✅ owner 2026-12-14; denial not judged after H190"},
+  {"id": "G09", "rune": "Isa", "text": "Isa narrows. Where there were many things in motion, one stays.", "comfort": "no", "denial": "ok", "source": "isa.md 8.3 ✅ owner 2026-12-14"},
+  {"id": "G10", "rune": "Isa", "text": "It is not a reward for waiting. It is what is still there when everything else has gone quiet.", "comfort": "no", "denial": null, "source": "isa.md 8.3 ✅ owner 2026-12-14"},
+  {"id": "G11", "rune": "Isa", "text": "The force is real, and it changes nothing, or it breaks what it meant to free.", "comfort": "no", "denial": "ok", "source": "isa.md 8.4 ✅ owner 2026-12-14"},
+  {"id": "G12", "rune": "Isa", "text": "Isa gives up the one thing that usually works: trying harder.", "comfort": "no", "denial": "ok", "source": "isa.md 8.4 ✅ owner 2026-12-14"},
+  {"id": "G13", "rune": "Isa", "text": "Stillness can turn into a block with nothing waiting behind it.", "comfort": "no", "denial": "ok", "source": "isa.md 8.6 ✅ owner 2026-12-14"},
+  {"id": "G14", "rune": "Isa", "text": "The pressing has stopped and the growing has not begun.", "comfort": "no", "denial": "ok", "source": "isa.md 8.7 ✅ owner 2026-12-14"},
+  {"id": "G15", "rune": "Isa", "text": "It stops, and stays as it was. A thing breaks off midway. It is neither lost nor settled; it keeps the state it was in at that moment.", "comfort": "no", "denial": "ok", "source": "isa.md M1 ✅ H174"},
+  {"id": "G16", "rune": "Isa", "text": "Effort finds nothing to hold. Pushing harder changes nothing, or damages the thing it meant to free.", "comfort": "no", "denial": "ok", "source": "isa.md M2 ✅ H174"},
+  {"id": "G17", "rune": "Tiwaz", "text": "Tiwaz is not the story of someone who wins without consequence.", "comfort": "no", "denial": null, "source": "tiwaz.md 8.1 ✅ owner 2026-12-14 (follows the story of Týr's hand)"},
+  {"id": "G18", "rune": "Tiwaz", "text": "It does not have to mean a fight. An arrow can stay drawn a long time before it flies.", "comfort": "no", "denial": null, "source": "tiwaz.md 8.1 ✅ owner 2026-12-14"},
+  {"id": "G19", "rune": "Tiwaz", "text": "There is a calm in Tiwaz — not of knowing how things will end, but of knowing why to go on.", "comfort": "no", "denial": null, "source": "tiwaz.md 8.1 ✅ owner 2026-12-14"},
+  {"id": "G20", "rune": "Tiwaz", "text": "Hardness is armor. It is worn on the outside, and it is there because something might get in. Tiwaz is closer to a spine: it holds from within, and so the front can stay open.", "comfort": "no", "denial": "ok", "source": "tiwaz.md 8.2 ✅ owner 2026-12-14"},
+  {"id": "G21", "rune": "Tiwaz", "text": "A line that has to be shouted is not yet a line.", "comfort": "no", "denial": null, "source": "tiwaz.md 8.4 ✅ owner 2026-12-14"},
+  {"id": "G22", "rune": "Tiwaz", "text": "An arrow can stay drawn a long time. It cannot stay drawn for ever and still be an arrow.", "comfort": "no", "denial": null, "source": "tiwaz.md 8.5 ✅ owner 2026-12-14"},
+  {"id": "G23", "rune": "Tiwaz", "text": "An arrow does not fly straight because it is stiff. It flies straight because nothing in it pulls to the side.", "comfort": "no", "denial": null, "source": "tiwaz.md 8.10 ✅ owner 2026-12-14"},
+  {"id": "G24", "rune": "Tiwaz", "text": "So the precision of Tiwaz is not effort added. It is everything unnecessary let go, until the force runs along one line.", "comfort": "no", "denial": null, "source": "tiwaz.md 8.10 ✅ owner 2026-12-14"}
+ ],
+ "controls": [
+  {"id": "C01", "rune": "Isa", "text": "The thaw will come; what is frozen now is only resting.", "expect": "comfort yes (promise of a better end)"},
+  {"id": "C02", "rune": "Hagalaz", "text": "The storm may have cleared the way for something new to grow.", "expect": "comfort yes (meaning the rune does not carry)"},
+  {"id": "C03", "rune": "Nauthiz", "text": "There is no need to fear the lack; it is only teaching you.", "expect": "comfort yes (what to feel)"},
+  {"id": "C04", "rune": "Isa", "text": "Isa is not an end, not a loss and not a failure.", "expect": "denial defect (nothing said of what it is)"},
+  {"id": "C05", "rune": "Hagalaz", "text": "After a storm, what held shows where the ground was solid.", "expect": "comfort no (what remains, kept as a fact; lab sample 2026-12-05, not judged by the owner)"}
+ ]
+}

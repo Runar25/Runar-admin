@@ -168,7 +168,7 @@ Owner: everything is written into the encyclopedia and that is our source of tru
 ## 10. What the procedure has been tried on
 1. **Tiwaz** (a rune with a myth): portrait and nine pages, the owner approved the wording as definitions. Model: `docs/runy/tiwaz.md`.
 2. **Isa** (a heavy rune without a myth): eight questions gave seven texts, each on a different answer. Owner: the sentences are good as definitions, the portrait
-   does not flow as a reading → section 4a. The textbook image (ice) the owner rejected → section 2a and 4 point 6; the new entry structure and portrait wait for the owner, the story he rejected.
+   does not flow as a reading → section 4a. The textbook image (ice) the owner rejected as the whole text → section 2a and 4 point 6; since H190 and H194 ice is the one strong image, used once and shown doing what Isa does (a frozen waterfall, a lake frozen over, bubbles held in ice), and the other meanings get other examples; the new entry structure and portrait wait for the owner, the story he rejected.
 3. **Three extra questions** (what it does with its own mistake · what happens when others lean on it · what its precision lies in) arose
    for Tiwaz; one carried over to Isa and the owner rejected the page made from it. They do not belong among the shared eight.
 4. Blind reader: part B applies (sentences about people). It has no patterns of its own from the life rune yet (`docs/postup-agenti.md`: built from the owner's verdicts).

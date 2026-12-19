@@ -523,6 +523,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 193. **Oslovení ty se v obraze dá použít; z Gemini si vyzobat to nejlepší, krátký tvar obraz–překlad–otázka není nový prvek**
      (2026-12-18, k mému bodu 12 „jeho věty oslovují ty, u nás třetí osoba“ a k mé otázce, kam krátký tvar patří): *„12. ty se urcite da pouzit. driv jsme ho pouzivali.“* · *„1. nikam nepatri. ty si mas jen vyzobat to nejlepsi co gemini napsal co by se nam mohlo hodit pro runara!“*
 
+194. **Nepřisuzovat věci runám jako škatulky („řeka patří Jeře“); rozhoduje, jak se to popisuje. Jezero pod ledem ano, řeka ne. Obrazy Isy A, B, C (vodopád v ledu, zamrzlé jezero, bubliny v ledu) se líbí. Mlha v údolí jako nápad pro „zbude jedna věc“. Zda tvar hesla platí pro všechny runy, má zjistit session sama; zkušební sadu zkusit**
+     (2026-12-19, k mým bodům 4 a 6 a otázkám 12–14 z 2026-12-18): *„4. je dobry napad prisuzovat reku jen JEra? nerad aby jsme si vytvareli skatulky tohle patri jen tehle rune a tamto zase jine rune. spis jde o to ja se to popisuje ne? takze jeste jednou. poradne zjisti co to resi a neresi. jestli nas ne neomezuje jinde, silne slabe stranky, jde to jeste lkepe?“* · *„6. ted me napadl priklad pro když se zastaví všechno kolem, zbude na očích jedna věc. mhla se vali udolim a nejde nic videt, kdyz se vypari vidis ten dum, chatu, most, cestu, neni to presny navrh spis jen co me napadlo. nevim jak je to dobre. silne a slabe stranky, jde to jeste lepe?“* · *„12. to ja nevim. jak to mam vedet? kdyz se me na to takhle ptas tak to nemas poradne zjistene. bude to platit pro vsechny runy? odpovez si na tuhle otazku! slaba silan mista. jde to jeste lepe?“* · *„13. me to dava smysl je jezero jo, reka ne. ano“* · *„14. zkus to.jde to jeste lepe?identifikuj slaba a silna mista!“* · k obrazům Isy A, B, C (vodopád v ledu, zamrzlé jezero, bubliny v ledu): *„libi se mi.“*
+
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
 |---|---|

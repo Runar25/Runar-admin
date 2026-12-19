@@ -2333,6 +2333,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H194": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; body 4, 6, 12, 13, 14 odpovídají mé zprávě 2026-12-18 (body 1–6, otázky 12–14); „líbí se mi“ stojí pod vloženými variantami A–C",
+   "otazka": "bod 4 (sloupec „patří runě“ u řádků „není“) · bod 6 (blok Isy) · otázky 12, 13, 14",
+   "vyklad": "Things are not assigned to runes like boxes ('a river belongs to Jera'); what decides is how a thing is described: the same water can serve different runes, depending on what happens with it. Under the ice of Isa a lake, not a river. The three Isa images A (a waterfall turned into a wall of ice), B (a lake frozen over), C (bubbles held in clear ice) are liked. Fog lying in a valley, and a house, a bridge or a road seen once it lifts, is an idea for 'one thing is left in view', to be weighed. Whether the entry form holds for every rune is for the session to find out, not a question for the owner. The test set of judged sentences is to be tried. Every proposal comes with its strong and weak points and the question whether it can be done better.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "ea013d7c02d5",
+    "kde": [
+     "2026-12-04 16:33 session 19d97179",
+     "2026-12-19 21:48 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }

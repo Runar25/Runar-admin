@@ -67,7 +67,7 @@ loosely, that is Jera. Here it is taken as **what was there is still there**, no
 | image | carries | note |
 |---|---|---|
 | one upright line (the shape of the rune) | M1, M4 | nothing branches off it |
-| ice on moving water | M1, M2 | see `docs/runy/isa.zkouseno.md`, row 15; the textbook image. One sentence at most; a text built on it says what every Isa says |
+| **ice holding water still: the one strong image** (H190, H194) — A: a waterfall turned into a wall of ice, the fall still there in the shape of falling, and nothing falls · B: a lake frozen over, all the water still under the ice, none of it moving · C: bubbles held in clear ice, in the line they were rising in | M1, M4 | 👍 the owner likes all three (H194; A and C also `isa.zkouseno.md` row 13). Under the ice a lake, never a river or a current moving on (H190, H194): what decides is what happens with the water, not which water it is. One sentence in a text at most |
 | a sentence broken off | M1 | strongest for things between people |
 | a stopped fall as a wall of ice · bubbles in a row under ice | M1, M4 | from `docs/eval/2026-11-09-v2-vyklad-z-v3/napeti/README.md`; for readings |
 
