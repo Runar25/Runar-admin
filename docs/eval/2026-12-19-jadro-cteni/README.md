@@ -96,38 +96,46 @@ Owner k ní 2026-12-19 (H197): *„v prvnim bode jasne reknes co je vzor. a v da
 | M4: kulhání, hlas, tanec sám — fyzika nesedí | ✅ | kulhání je vidět v chůzi, ne v klidu; slepý čtenář (stejná rodina modelů) to minul — přesně slabina, kterou Gemini jmenoval 2026-12-18 | řádek 29 v záznamu Isy: ❌ fyzika |
 | schvalovat po dávkách 10–15 řádků s citací | ✅ | — | 5.7 |
 
-## 9. Kenaz jako vzorová runa: co je hotové (2026-12-19, z hesla `docs/runy/kenaz.md` a appky)
-Kenaz je vzor, podle kterého vznikají ostatní runy (H80, H176). **Hotový není.** Hotová je stavba hesla, ne runa se všemi vrstvami.
-| část | stav | kde |
+## 9. Kenaz jako vzorová runa: co opravdu je (2026-12-19, opraveno týž večer)
+**Oprava první verze tohoto oddílu:** psal jsem „runa dne, Zrcadlo, Lucerna: nic“ a „owner ho zkusí v appce“ podle hesla, které schválené texty nenese.
+Owner 2026-12-19: *„takhle už zkoušíme docela dlouho obrazy kenaz v apce! nejsem si jistý, že víš, co se děje“*. Ověřeno v záznamu pokusů, v appce a v datech:
+1. **V appce běží Kenaz po sférách od 2026-12-04** (v5.39 věty ze zdrojů sféry; v5.45 otevřený začátek a pokračování; dnes v5.52): 9 plánů obrazů
+   (`SFERY_VETY` ve `v2/runar-character.js`: písek, konvice, bota, vrchol, lžíce, tužka, oheň, svíčka, plamen), každý se zdrojem věty 2, pokračováními,
+   napětím a ✦. Čtení Kenazu v produkci od 1. 12.: **23** v osmi verzích promptu (`najdi_cteni.js --runa Kenaz --od 2026-12-01 --jen-db`).
+2. **Schválených kusů je hodně, jen rozsypaných** (záznam pokusů `docs/runy/kenaz.zkouseno.md`, číslo řádku):
+| vrstva | schváleno ownerem | sféra |
 |---|---|---|
-| význam bez obrazů (M1–M7) | ✅ H182 | heslo oddíl 2 |
-| tři sféry (jména) | ✅ H120, „ještě se zkouší“ | heslo oddíl 3 |
-| děj, situace, stín každé sféry | 🔶 | heslo oddíl 3 |
-| napětí (7) | ✅ jen 3.3c; 6 čeká, Gemini u 3.2b a 3.3d hlásí přesah do Tiwazu a Fehu/Gebo | heslo oddíl 3 |
-| obrazy podle sfér | nevyvážené: S3 (udržování ohně) má většinu ownerem chválených, S1 a S2 skoro žádný; většina řádků nese staré štítky v2 | heslo oddíl 7 |
-| začátek a dvě pokračování (věta 1 a 3) | jen pro staré sféry B a G (zrnko, oheň), v appce | `v2/runar-character.js` `SFERY_VETY`, kenaz-vety-navrh oddíl 5–7 |
-| zdroj věty 2 a ✦ | jen pro B a G, staré štítky | tamtéž |
-| runa dne · Zrcadlo · Lucerna 1 a 2 | nic | — |
-| texty životní runy · schválené definice | nic | heslo oddíl 8 |
-| celé čtení schválené ownerem | nic (konvice V29 jen částečně, věta 3 zamítnutá) | `docs/runy/kenaz.zkouseno.md` |
-| islandsky | jen nadpisy | `docs/runy/kenaz.is.md` |
-**Pořadí, ve kterém vzor vznikal, je sám vzor:** heslo → význam bez obrazů → sféry → napětí → obraz začátek + dvě pokračování → zdroj věty 2 a ✦ → čtení v appce
-→ ownerův verdikt. U Isy jsem 2026-12-19 skočil z významu rovnou na obrazy a sféry přeskočil (balík zdrojů to hlásil: MISSING APPROVED SOURCE).
+| čtení | konvice: věta 1 dobrá, věta 2 „super“, ✦ ano (#109, V29); věta 3 ❌ (#105) | udržování |
+| ✦ | *What waits until later still takes up room in the day.* (#117) · myšlenka z Kolekce u S1 (#114) | udržování · světlo |
+| runa dne | pravá velikost ve tmě (#126) · světlo předané dál „excellent“ (#128) · oheň, kde sedí všichni (#127, podmíněně) | světlo · udržování |
+| Zrcadlo | pět zrcadel na kovadlině (#136) · *While a thing is in motion…* „téměř dokonalá“ (#138) | tvarování |
+| Lucerna | L1 *Outside pressure for a quick close…* „přesně, co hledám“ (#141) · L2 *Which postponed thing…* „přesné“ (#142, lab ji pak vyřadil jako radu) | tvarování · udržování |
+| obrazy | ~15 ✅, většina u udržování ohně | — |
+3. **Co opravdu chybí:** žádná sféra nemá všechny vrstvy pohromadě; schválené kusy stojí pod starými sedmi sférami v2 a do hesla (oddíl 8) se nedostaly,
+   takže heslo vypadá prázdné. Celé čtení schválené od začátku do konce neexistuje (konvice: věta 3 ❌). Napětí 6 ze 7 čeká.
+4. **Proč jsem to neviděl:** četl jsem heslo, které podle sebe nese „jen platné“, ale schválené texty vrstev zůstaly v záznamu pokusů. Táž třída jako
+   hláška MISSING: pravda stála jinde, než kam jsem se díval.
 
-## 10. Plán: Kenaz jako hotová vzorová runa (owner 2026-12-19, H198: „samozřejmě“; která sféra první, „je to úplně jedno, navrhni plán“)
-**Krok 0 — brána (hotovo 2026-12-19).** Proč se hláška přešla: balík vypsal MISSING až na konci, za ~290 řádky; četl jsem ho přes `head` a `grep`, které
-konec uřízly a zakryly i chybový kód 2. Oprava: MISSING stojí na prvním řádku balíku, štítek nese BLOCKED místo proposal, a `verify_zdroje.js` při commitu
-přepočítá balík ke každému štítku návrhu v záznamu pokusů a v labech; hlásí-li MISSING, commit neprojde (výjimka jen se značkou „package MISSING“
-a důvodem). Návrhy Isy 19–26 a 29 tu značku nesou (H198).
-**Krok 1 — základ, který potřebují všechny tři sféry (jedna dávka pro ownera):** děj, situace a stín každé sféry (3 × 3 krátké řádky, dnes 🔶) ·
-šest čekajících napětí, u 3.2b a 3.3d s poznámkou o přesahu do Tiwazu a Fehu/Gebo (Gemini 2026-12-19, ověřit proti heslům).
-**Krok 2 — jedna sféra až do konce: Udržování ohně (S3).** Proč ona: jediná má schválené napětí (3.3c) a většinu ownerem chválených obrazů, takže je
-nejkratší cesta k prvnímu celému čtení. Riziko: klec slovníku ohně (H89) → obraz čtení se vybere mimo oheň (konvice, která už v appce je, nebo jiný
-schválený), oheň nanejvýš v jedné větě (heslo oddíl 11). Části podle vzoru (kenaz-vety-navrh oddíl 6, T25), u každé co chceme · proč · jak poznám chybu:
-runa dne → věta 1 (začátek v nerozhodnuté chvíli) → zdroj věty 2 → dvě pokračování věty 3 s cenou → napětí pro větu 4 → ✦ → Zrcadlo → Lucerna 1 a 2.
-Anglicky; kontrola: zkouška skutečnosti (já), nezávislý slepý čtenář s vlastním filtrem, ownerovi po dávkách do 10 řádků.
-**Krok 3 — dvě celá čtení** (pokračování I a II) složená z částí → owner → schválené = **zlatý vzor**; zapíše se do hesla a do záznamu pokusů.
-**Krok 4 — owner ho zkusí v appce** (H113); do produkce jen po jeho ano (H33).
-**Krok 5 — teprve teď řádky jádra:** jen ta pravidla, která se při S3 ukázala potřebná, sloučená, se stropem na druh textu, po dávkách 10–15 s citací (oddíl 8).
-**Krok 6 — S1 a S2** stejně, už podle hotového vzoru · **Krok 7 — islandsky** po schválení EN · **Krok 8 — další runa** (Isa: napřed sféry).
-**Hranice:** plán neodhaduje čas; každý krok končí ownerovým verdiktem, bez něj se nepokračuje.
+## 10. Plán: Kenaz jako hotová vzorová runa — z toho, co už běží (opraveno 2026-12-19)
+**Krok 0 — brána (hotovo):** chybějící zdroj hlásí balík na prvním řádku, štítek BLOCKED, commit návrh nepustí.
+**Krok 1 — srovnat, co máme (bez psaní nového):** všechny ✅ kusy Kenazu ze záznamu pokusů a z appky přenést do hesla (oddíl 8, po vrstvách) a přiřadit
+ke třem platným sférám; u každého odkud a kdy. Výsledek: jedna tabulka sféra × vrstva (runa dne · obraz · věty 1–4 · ✦ · Zrcadlo · Lucerna 1 a 2), kde je vidět,
+co je hotové a co chybí. Ownerovi jen ta tabulka.
+**Krok 2 — sféra, které chybí nejméně, až do konce:** podle tabulky z kroku 1 (dnes to vypadá na udržování ohně s konvicí: chybí věta 3 a Zrcadlo,
+nebo tvarování: chybí čtení). Dopsat jen díry, podle vzoru zrnka a ohně; ownerovi po dávkách.
+**Krok 3 — v appce:** plán té sféry v `SFERY_VETY` doplnit o schválené kusy (nasazení jen po ownerově ano, H33); owner čte v appce, jak to dělá od 4. 12.;
+jeho hlášení se zapisují do záznamu pokusů. Schválené celé čtení = zlatý vzor.
+**Krok 4 — řádky jádra** jen z toho, co zlatý vzor potřeboval · **krok 5** zbylé dvě sféry · **krok 6** islandsky · **krok 7** další runa (Isa napřed sféry).
+**Hranice:** tabulka z kroku 1 je přepis toho, co owner už řekl; nové verdikty z ní nevznikají.
+
+## 11. Uříznutý konec: platí to pro všechny dokumenty? (owner 2026-12-19, H200: „tohle musí být pro všechny dokumenty … zjistit, jak to je!!!!“)
+**Měřeno** (`docs/eval/2026-12-19-jadro-cteni/mereni_rezu.py` přes přepisy šesti posledních session; příkaz, který pouští nástroj repa, a za ním `| head`, `tail`, `cut`, `grep`, `sed -n`):
+| session | spuštění nástroje repa | z toho výstup uříznutý |
+|---|---|---|
+| tahle (Rúnar V4) | 477 | 355 (74 %) |
+| všech šest | 16 562 | 10 146 (61 %) |
+V téhle session: 106× jen konec (`tail`), 55× jen začátek (`head`), ~120× ořezané řádky (`cut`), 14× jen počet (`grep -c`).
+**Co z toho plyne:** problém není délka dokumentu (200 řádků ani jiné číslo), ale to, že session čte z výstupu i z dokumentu jen kus a ze zbytku nic neví:
+(1) výstup nástroje, kde rozhodující věta stojí na konci nebo uprostřed (MISSING na řádku ~292); (2) dokument, který o sobě tvrdí „nesu všechno platné“,
+a přitom schválené texty leží v jiném souboru (heslo Kenazu × záznam pokusů, oddíl 9). Obojí je „pravda stojí jinde, než kam se dívám“.
+**Hranice:** měří se tvar příkazu, ne to, jestli uříznutá část byla důležitá; to ukázaly jen dva doložené případy z tohoto dne.

@@ -2435,6 +2435,23 @@
      "nejistota"
     ]
    }
+  },
+  "H200": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; bod 2 a 2–6 jsou body mé zprávy 2026-12-19 o bráně na chybějící zdroj, „plán Kenaz“ je můj plán v labu jádra oddíl 10. Měření uříznutých výstupů a stav Kenazu v appce: lab 2026-12-19-jadro-cteni oddíly 9 a 11.",
+   "otazka": "otázka, zda je problém všechno nad 200 řádků, je ownerova; odpověď je měření v labu oddíl 11 (nejde o délku, ale o čtení jen části)",
+   "vyklad": "The fix for a missed end of a long output must hold for every document and every tool, not only the source package. The owner wants to know what the real problem is (is it length?) and wants it solved, and asks whether the fix can be made better still. The plan for Kenaz must start from what has been tested in the app for weeks; the session did not know it.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "664045a58b64",
+    "kde": [
+     "2026-12-19 23:50 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }
