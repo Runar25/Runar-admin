@@ -2286,6 +2286,53 @@
      "otázka"
     ]
    }
+  },
+  "H191": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; odpovídá na mé body 7–9 z 2026-12-19. Sám říká, že to není nové: „Jedna definice na pojem“ je rozhodnutá 2026-12-13 (RUNAR_DECISIONS.md 2026-12-13 (1)) a pravidla pro texty mají jedno místo od 2026-12-16; pravidla pro obraz v něm chyběla.",
+   "otazka": "",
+   "vyklad": "Where one thing has several definitions, there must be one place that makes one definition out of them and can still show what it was made from. New material may still be made when it is needed, but what already exists has to be unified first: out of all of it one core that holds. New words for old things will keep appearing, so the place must also know every name a rule has gone by. For images this place is rows T14 and on in kostra/pravidla-textu.json.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "a936319371c9",
+    "kde": [
+     "2026-12-19 21:34 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H192": {
+   "typ": "hodnocení",
+   "overeno": "celá zpráva čtena; verdikty patří k ukázkám z mé zprávy 2026-12-19 (obrazy Isy M1–M5, tři varianty dveří, Uruz).",
+   "otazka": "",
+   "vyklad": "Verdicts on drafts. Gemini's swollen door is needlessly expressive; the door does it because of frost. 'It cannot be done by a trick' (Uruz) is not well said, and drafts are to be shown in English even when Gemini writes Czech. Isa M4 (the stone in the lake) does not sound strong: a stone simply shows; redo. Isa M5: the beginning (grass around the half-open gate) is good, 'your hand rests on the top bar' is neither tense nor interesting. Door: variant a, and the first half of b; 'nothing behind it moves' is odd; c recycles the others.",
+   "vaha": "example",
+   "jednorazove": "verdikty k jednotlivým návrhům: zapsané v záznamu pokusů docs/runy/isa.zkouseno.md (řádky 20, 22, 23); obecné z nich nesou řádky T19 a T23 v kostra/pravidla-textu.json",
+   "puvod": {
+    "otisk": "2d553a986960",
+    "kde": [
+     "2026-12-19 00:43 session 5a1dff14",
+     "2026-12-19 21:34 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H193": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; „ty“ ověřeno v produkci: obrazy Uruz ve v2/runar-character.js začínají „You …“. Třetí osoba (T06) se týká jen toho, že Rúnar nemluví o sobě.",
+   "otazka": "",
+   "vyklad": "The reader can be addressed as 'you' in an image; it was used before and is used in production. Gemini's short form (image, translation into a life situation, question) is not a new element of the app and belongs nowhere: from Gemini only the best pieces that help Rúnar are picked.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "ebf05614644e",
+    "kde": [
+     "2026-12-18 20:13 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

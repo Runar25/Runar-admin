@@ -184,6 +184,22 @@ try {
     if (m) console.log('## PLATNÁ DEFINICE — ' + d.nazev + ' (jediné místo: ' + d.vlastnik + '; jinak to nepiš, odkaž sem)\n' + m[1].trim() + '\n');
   }
 } catch (e) {}
+// Platné pravidlo nahoře (Rúnar V4 2026-12-19). Owner: „pokud máme 4 definice na jednu věc, ale nic, co by je spojilo, tak to není dobré …
+// pořád se budou objevovat nová slova“. Zkouška skutečnosti stála na čtyřech místech pod čtyřmi jmény a session ownerovi napsala,
+// že chybí. Řádek v kostra/pravidla-textu.json nese všechna jména téhož pravidla (also_called); zeptá-li se kdo kterýmkoli z nich,
+// vytiskne se pravidlo i s tím, z čeho vzniklo. Nové slovo pro staré pravidlo = položka do also_called, ne nové pravidlo.
+try {
+  const PT = JSON.parse(fs.readFileSync(path.join(REPO, 'kostra/pravidla-textu.json'), 'utf8')).rules || [];
+  const q = ' ' + pojmy.map(norm0).join(' ') + ' ';
+  let CZJ = {}; try { CZJ = JSON.parse(fs.readFileSync(path.join(__dirname, 'pojmy.json'), 'utf8')).jmena_pravidel || {}; } catch (e) {}
+  for (const r of PT) {
+    const vsech = (r.also_called || []).concat(CZJ[r.id] || []);
+    const jm = [r.rule].concat(vsech).filter((x) => norm0(x).length >= 6 && q.includes(norm0(x)));
+    if (!jm.length || !vsech.length) continue;
+    console.log('## PLATNÉ PRAVIDLO — ' + r.id + ' ' + r.rule + ' (jediné místo: kostra/pravidla-textu.json; není to nové, nepiš ho jinde)\n'
+      + r.understanding + '\n  říká se mu také: ' + vsech.join(' · ') + '\n  z čeho vzniklo: ' + r.source + '\n');
+  }
+} catch (e) {}
 if (ROZSIRENO.length) console.log('(hledáno i jako: ' + ROZSIRENO.join(' · ') + ' — synonyma ze scripts/utils/pojmy.json)');
 const kostraSk = (skupiny.find((s) => s[0] === KOSTRA_VRSTVA) || [null, []])[1].slice().sort(poradi);
 if (kostraSk.length) {

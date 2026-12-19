@@ -103,7 +103,9 @@ function kolekce(runa, prekladyText) {
 }
 
 // ---------- pravidla pro texty ----------
-const DRUH_PRAVIDEL = { single: 'single reading' };
+// 2026-12-19 (Rúnar V4, owner: čtyři definice téže věci a nic, co by je spojilo): pravidla pro obraz jsou řádky T14+ v pravidla-textu.json
+// (applies_to image) — pisatel obrazu je dostane z jednoho místa, ne ze čtyř souborů.
+const DRUH_PRAVIDEL = { single: 'single reading', image: 'image' };
 function pravidla(json, druh) {
   let j; try { j = JSON.parse(json); } catch (e) { return null; }
   const r = (j.rules || []).filter((x) => (x.applies_to || []).some((a) => a === 'all' || a === DRUH_PRAVIDEL[druh]));

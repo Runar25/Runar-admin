@@ -293,5 +293,64 @@
    ],
    "proc": "owner 2026-12-18: „standard a premium nemaji myslenku, protoze ja se u nich nemi na zrcadlo“ (H188) — myšlenka čtení je pro každého (H183), Rune Seeker ji čte jako větu ✦, u Standard a Premium se mění v Zrcadlo; nikdo nemá obojí. Dvakrát opraveno špatně: H126 četlo jako „✦ jen Rune Seeker, ostatní nic“, pak 2026-12-17 jako „✦ pro každého a Zrcadlo navíc pod ní“ (H187 byla otázka, kterou jsem nezodpověděl a nechal otevřenou)"
   }
- ]
+ ],
+ "jmena_pravidel_poznamka": "Česká jména pravidel z kostra/pravidla-textu.json (owner mluví česky, karta smí být jen EN a IS). Klíč = id pravidla. uz_vime.js je spojí s also_called z karty a při shodě vytiskne platné pravidlo. Nové slovo pro staré pravidlo = položka sem nebo do also_called, ne nové pravidlo (H191).",
+ "jmena_pravidel": {
+  "T14": ["stane se to doopravdy", 
+   "zkouška skutečnosti",
+   "porovnat se skutečností",
+   "věrohodnost"
+  ],
+  "T15": ["mechanismus runy", 
+   "děj runy",
+   "runa je to, co se s věcí děje",
+   "skupenství, ne věc"
+  ],
+  "T16": [
+   "činnost, ne věc",
+   "zná z vlastního života",
+   "dnešní doba",
+   "představí si hned"
+  ],
+  "T17": ["ohnisko obrazu", "test opaku", 
+   "škrtací test",
+   "kdo jedná, dělá to, co runa znamená"
+  ],
+  "T18": [
+   "délka obrazu",
+   "jedna scéna, jeden děj",
+   "16 slov"
+  ],
+  "T19": [
+   "zbytečně expresivní",
+   "vata",
+   "každé slovo nese",
+   "přívlastek navíc"
+  ],
+  "T20": [
+   "pět prostředí",
+   "krajina řemeslo domov cesta tělo"
+  ],
+  "T21": [
+   "ty v obraze",
+   "čtenář v obraze",
+   "druhá osoba"
+  ],
+  "T22": [
+   "přebarvený symbol",
+   "přebarvený trn",
+   "učebnicový obraz",
+   "ohradník"
+  ],
+  "T23": [
+   "čím je, ne čím není",
+   "definice záporem",
+   "nejde fintou"
+  ],
+  "T24": [
+   "napřed význam, pak obraz",
+   "síly a sféra napřed",
+   "význam bez obrazů"
+  ]
+ }
 }

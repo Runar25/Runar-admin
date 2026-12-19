@@ -9,6 +9,9 @@ had them in front of them when writing an image; analysis of causes → `docs/ev
 *2026-12-19 (Rúnar V4): added the echo question (3.4 c) and the check of the whole bank by groups of neighbouring runes (3.9). Why: the owner's talk with
 Gemini on how the meaning of a rune reaches a person showed that no step here measured what the listener is left with, and that images of close runes were
 never read side by side. Source: `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-art-of-communication-2026-12-18.md`.*
+*2026-12-19, later (Rúnar V4, H191): **what holds for an image now lives as rows T14 and on in `kostra/pravidla-textu.json`** — one wording per rule, with every
+name it has gone by and every place it came from; the writer gets them from the source package (`scripts/utils/zdroje.js "image"`). This file owns the order
+of steps and the tests. Where a sentence below says the same as a row, the row wins; the sentences below are cut down to pointers once the owner has read the rows.*
 
 ## 1. Before I write the image
 1. **What the owner has already said about images of that rune** — `node scripts/utils/uz_vime.js <runa> obraz` and

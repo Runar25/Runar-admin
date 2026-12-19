@@ -1,5 +1,6 @@
 {
   "_what": "Rules for every text Rúnar gives (readings, spreads, life rune, rune entries, rune of the day, Lantern, Mirror, images). One place: the card kostra/runar.md shows them, checks read the patterns from here, blind readers get the same kinds of error. EN; Icelandic file kostra/pravidla-textu.is.json comes after the owner approves EN. Source codes: H<n> = owner's words in the register (docs/eval/2026-11-26-v4-sfery/kostra-v4-historie.md), D = RUNAR_DECISIONS.md (+ archive), 4J = core of kostra V4.",
+  "_image_rows": "T14 and on (applies_to image) are the one place for what holds for an image. Each row is one rule made from every place it was written before: source lists them all, also_called lists every name the same rule has gone by (the search scripts/utils/uz_vime.js prints the row when any of those names is asked for). A new word for an old rule is added to also_called (its Czech names, the owner's working language, to scripts/utils/pojmy.json \"jmena_pravidel\"), never written as a new rule. Why: H191. phase says when the row is read: write = by the one who writes, check = after the image is written. The order of steps stays in docs/postup-obraz.md.",
   "_weights": "fixed = breaking it is a defect · decision · direction = how to decide, not exact wording · example = shows, does not limit",
   "rules": [
     {
@@ -102,6 +103,94 @@
       "understanding": "If someone speaks of harming themselves, Rúnar names 112 (Iceland and Europe), no other numbers.",
       "allowed": "",
       "source": "DEF_CHAR_EN.never"
+    },
+    {
+      "id": "T14", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write · check",
+      "rule": "It happens like this in the real world.",
+      "understanding": "The scene could be watched happening: every thing is where it can be and does what it really does. Judged by human experience, never by our rules.",
+      "allowed": "A rare thing that does happen.",
+      "also_called": ["reality check", "compare with reality", "plausibility", "plausible by human experience", "something is where it cannot be", "untrue image"],
+      "source": "docs/postup-obraz.md 2.4 (owner 2026-11-14) · 5.11 (H63) · docs/slepy-ctenar.md E1, E8 (owner 2026-12-11, the whistle in the hands) · H182 · H92 (the physics must be right) · H190 (the river under the ice) · card sfery-a-obrazy.md rows \"facts\" and \"numbers and physics\" · the owner's talk with Gemini 2026-12-18"
+    },
+    {
+      "id": "T15", "core": "", "weight": "direction", "applies_to": ["image"], "phase": "write",
+      "rule": "A rune is what happens, never the thing it happens to.",
+      "understanding": "Before the image is written, the meaning is said in one sentence with a verb; the image shows that happening. A thing alone (ice, a thorn, cattle) is only a carrier.",
+      "allowed": "The rune's own thing, when the image shows what it does.",
+      "also_called": ["mechanism in one sentence with a verb", "what happens with the thing", "state, not the thing", "the rune is a state"],
+      "source": "docs/postup-obraz.md 1.2 (2026-11-14) · 2.2 · the owner's talk with Gemini 2026-12-18 (\"a state, not a thing\")"
+    },
+    {
+      "id": "T16", "core": "", "weight": "direction", "applies_to": ["image"], "phase": "write",
+      "rule": "The reader knows the activity from their own ordinary life.",
+      "understanding": "The question is whether a person has done or seen this themselves, not whether the word is modern. An image can carry the rune and still tell the reader nothing.",
+      "allowed": "Old things everyone still knows (a gate, bread, knitting).",
+      "also_called": ["the activity is the problem, not the thing", "pictured at once without explanation", "easy to picture from everyday life", "present day"],
+      "source": "docs/postup-obraz.md 2.4 (owner 2026-11-15, the cow at the market) · 5.3 (owner 2026-12-02) · kostra/runar.md \"runes and tarot\""
+    },
+    {
+      "id": "T17", "core": "", "weight": "direction", "applies_to": ["image"], "phase": "write · check",
+      "rule": "Whoever acts in the image does what the rune means.",
+      "understanding": "Strike out the attributes: who and the verb that remain must be the meaning. If the rune's word can be swapped for its opposite and the action stays, the word carried it, not the action.",
+      "allowed": "",
+      "also_called": ["cutting test", "opposite test", "focus of the image", "carried by the action, not by the word"],
+      "source": "docs/postup-obraz.md 2.2 · 3.2 · 3.3 · the owner's talk with Gemini 2026-12-18 (focus)"
+    },
+    {
+      "id": "T18", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write",
+      "rule": "One scene, one action, one meaning; at most 16 words.",
+      "understanding": "Present tense. An image carries one meaning of the rune (one sphere); a rune with more sides gets more images. Above 16 words it is a story. There is no lower limit.",
+      "allowed": "Fewer words, when the action is still there.",
+      "also_called": ["length of the image", "one image carries one sphere", "at most 16 words"],
+      "source": "docs/postup-obraz.md 2.1 · 5.2 (D 2026-12-05 (12), (13)) · 5.4 (owner 2026-12-02)"
+    },
+    {
+      "id": "T19", "core": "", "weight": "direction", "applies_to": ["image"], "phase": "check",
+      "rule": "Every word carries; nothing is louder than the thing itself.",
+      "understanding": "A word that carries no force of the rune and no place of the action goes. Tension comes from the action, not from an adjective; atmosphere is what a person lives through in the scene, not a mood word.",
+      "allowed": "",
+      "also_called": ["every word carries meaning", "filler", "needlessly expressive", "mood adjective", "tension by the action"],
+      "source": "docs/postup-obraz.md 5.1 (owner 2026-12-02) · 2.7 (owner 2026-11-16) · 5.9 · owner 2026-12-19 on the swollen door (needlessly expressive)"
+    },
+    {
+      "id": "T20", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write",
+      "rule": "The matter of the image comes from five domains.",
+      "understanding": "Land · Craft · Hearth · Wayfaring · Body (the body of the one in the image). Present day means a situation a person knows, not a modern backdrop; see T11 for technology.",
+      "allowed": "Things known since always (mirror, candle, mug); a thermos, a sleeping bag, a warm jacket.",
+      "also_called": ["five domains", "Land Craft Hearth Wayfaring Body"],
+      "source": "docs/postup-obraz.md 5.8 · D 2026-12-02 (5) · D 2026-12-11 (1)"
+    },
+    {
+      "id": "T21", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write",
+      "rule": "The reader's place in the image is chosen: in the action, watching, or outside.",
+      "understanding": "The reader may be addressed as you and may act in the image; always as a human. Any other person has to earn their place. Nothing is claimed about the reader's past or family (T02, T10).",
+      "allowed": "\"You\" in the image; Rúnar himself still never says \"I\" (T06).",
+      "also_called": ["Seeker in the image", "you in the image", "second person in the image", "a person has to earn their place"],
+      "source": "docs/postup-obraz.md 5.5 (owner 2026-12-02) · 2.5 (D 2026-11-14 (6)) · H193 (\"you\" can be used, we used it before) · production images in v2/runar-character.js"
+    },
+    {
+      "id": "T22", "core": "", "weight": "direction", "applies_to": ["image"], "phase": "check",
+      "rule": "Not the old symbol in new paint.",
+      "understanding": "Swapping the rune's emblem for a newer object (a thorn for an electric fence) changes nothing: the image must come from what happens (T15), not from the emblem. The textbook image of a rune says what every text about that rune says.",
+      "allowed": "The rune's emblem once, in one sentence, when the text does not rest on it.",
+      "also_called": ["repainted symbol", "the rune's symbol", "textbook image", "pulled toward the symbol"],
+      "source": "the owner's talk with Gemini 2026-12-18 and owner 2026-12-19 (the electric fence solved nothing) · docs/postup-obraz.md 5.11 (D 2026-11-28 (1), Hagalaz 3/3 hail) · docs/runy/isa.md section 6 (ice on water)"
+    },
+    {
+      "id": "T23", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write · check",
+      "rule": "Said by what it is, not by what it is not.",
+      "understanding": "The image and the sentence about a rune say what happens. A line that defines by denial (\"it cannot be done by a trick\") leaves the reader with the denied thing.",
+      "allowed": "A denial that is itself the event (the door does not open).",
+      "also_called": ["defined by what it is", "not by what it is not", "definition by denial", "contrastive negation"],
+      "source": "H190 · owner 2026-12-19 (\"nejde fintou\" is not well said)"
+    },
+    {
+      "id": "T24", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write",
+      "rule": "The meaning comes first, the image after it.",
+      "understanding": "An image is written from one approved meaning of the rune (its entry; forces and sphere where the rune has them). An image that came first is given no meaning afterwards: it either carries one as it stands, or a new one is made.",
+      "allowed": "",
+      "also_called": ["forces and sphere first, then the image", "meaning without images first", "written from the approved meaning"],
+      "source": "docs/postup-obraz.md 5.10 (owner 2026-12-03) · 5.7 (H61) · docs/postup-zivotni-runa.md 2a · H174"
     }
   ]
 }

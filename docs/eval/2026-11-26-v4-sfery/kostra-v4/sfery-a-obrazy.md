@@ -35,6 +35,7 @@
 | human situation | the archetype of a situation **is not an image** (H75, H79, H82): it is not built from layers and does not replace sentence 1. Its place is the Mirror (H101), then the Lantern and the sphere card (H100); in sentences 2 and 3 only as a basis (lab proposal) | ✅ |
 | grades | every input, not only an image, has a grade right in the data (H39); grade A is given only by the owner ([`../knihovna/README.md`](../knihovna/README.md)) | ✅ |
 | facts | must match what the person knows, and happen often enough that a person takes it as their own; what happens very rarely is not recognised (H182); metric units (H42, H56). Truth = the person's experience (physics, nature, everyday life); Icelandic nature is a source, not a place the image claims to be (H63) | ✅ |
+| one place for the rules of an image | every rule that holds for an image is one row, T14 and on, in `kostra/pravidla-textu.json`: one wording made from every place the rule was written before, with every name it has gone by and every source; a new word for an old rule is added to its names, never written as a new rule (H191). The reader may be addressed as "you" in an image (H193). The order of steps stays in `docs/postup-obraz.md` | ✅ |
 
 ## Runes
 | rune | layers and spheres | images | state |
