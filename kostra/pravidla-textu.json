@@ -191,6 +191,14 @@
       "allowed": "",
       "also_called": ["forces and sphere first, then the image", "meaning without images first", "written from the approved meaning"],
       "source": "docs/postup-obraz.md 5.10 (owner 2026-12-03) · 5.7 (H61) · docs/postup-zivotni-runa.md 2a · H174"
+    },
+    {
+      "id": "T25", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write · check",
+      "rule": "An image for a reading is sentence 1: it starts at the moment when nothing is decided yet.",
+      "understanding": "The image is the first of the four sentences of a reading, not a finished picture. Where the meaning can carry it, it stops before the outcome; what happens next, and what it costs someone, is a separate continuation for sentence 3 (two continuations, one force wins in each). If the image already resolves or gives away what the reading should reveal, the reading has nowhere to go. Each part has its job and its reason: kenaz-vety-navrh.md section 6 (the boot and the fire).",
+      "allowed": "A meaning that is itself a result (a thing that stopped) may show the result, if something is still open for the person in it.",
+      "also_called": ["undecided moment", "open beginning", "image and continuation", "sentence 1 entry gate", "the image must not resolve", "escalation of the sentences", "what each part of the reading does", "the sand in the boot"],
+      "source": "H87 · H88 · docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md sections 5 and 6 (owner 2026-12-06: much better, all of it; we must know how it should look and above all why) · docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md rows \"1 entry gate\", \"3 shift\", \"3 — how\" · docs/slepy-ctenar.md A-ERROR V1 (the sand in the boot gives it away) · owner 2026-12-19 (the images of Isa lacked what we worked out on how the sentences build)"
     }
   ]
 }

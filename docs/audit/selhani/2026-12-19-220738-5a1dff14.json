@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-19 22:07:38",
+ "session": "5a1dff14-3727-4204-96f4-c058d310e6cc",
+ "lane": "CODE-read",
+ "citace": "2. takhle budeme pokracovat se vsim co je potreba pro stavbu vykladu. chapes co chci? chci kompletni analyzu co ma pod tyhle pravidla byt. bude to hodne hledani. najdi silne a slabe straky. navvrhni reseni. pujde to jsete lepe?\n9. celkem to ukazuje napeti rozebertu vetu, analizuj. proc zni dobre?\n10. a. nerika nic zajimaveho the dancing stops je dobre. ale za tim musi prijit neco vic nez ze dve ru",
+ "co": "Obrazy Isy (M1–M5) jsem psal jako hotové obrázky a nepoužil vzor částí čtení: věta 1 = obraz ve chvíli, kdy ještě není rozhodnuto, pokračování s cenou patří do věty 3 (zrnko v botě, oheň na pláži). Nedal jsem ho ani do jedenácti řádků pravidel pro obraz T14–T24, které jsem týž večer prohlásil za jedno místo.",
+ "kde_bydlelo": "docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md oddíl 6 (vzor s důvodem každé části, H87, H88) · docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md řádky „1 entry gate“ a „3 shift“ · docs/slepy-ctenar.md A-ERROR V1",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "Řádek T25 v kostra/pravidla-textu.json (applies_to image): balík zdrojů „image“ ho teď dává pisateli obrazu, a hledání (uz_vime.js) ho vytiskne jako platné pravidlo, zazní-li „gradace“, „zrnko v botě“, „nerozhodnutá chvíle“ nebo jiné jeho jméno. Příčina: balík „image“ nenese kartu single.md, kde to pravidlo stálo, takže pisatel obrazu ho nikdy nedostal.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
