@@ -1811,3 +1811,139 @@ skončit „tohle jméno v severské tradici kořeny nemá" — a ověřit měř
   (`scrollToReading` v `runar-utils.js`: v jiné záložce → `showAppTab('reading')` nahoru). Novější slovo ownera to ruší, jen „to stejné“ nejde
   udělat doslova: v těch záložkách je fotka sbalená, proužek stojí hned pod horní lištou a s obsahem odjede — po sjetí ho nikdo nevidí, nahoře
   už stránka nahoře je.
+
+## Přesunuto 2026-12-19 (32 položek)
+
+### Údržba 2026-11 — co zbylo (CODE-tune 2026-11-23; postup `RUNAR_UDRZBA.md`, zpráva `docs/udrzba/2026-11.md`)
+- [x] ✅ *(owner 2026-11-23 „pusť to SQL“, spuštěno a ověřeno, DECISIONS 2026-11-23 (5))* **SQL pro ownera:** `sql/2026-11-23_udrzba_db.sql` — mazání `client_error` po 90 dnech (slib zásad), politika
+  nehotového audia Kolekce jen adminům, revoke TRUNCATE/TRIGGER/REFERENCES pro anon a authenticated.
+- [x] ✅ *(CODE-tune 2026-11-23, owner „udělej“: `_labelIndex`, `sessionToken`, `setStatusErr` v runar-utils.js, `_natrzenyOkraj`,
+  `escapeHtml`; okraj papíru 10/10 shodný, prompt serveru 40/40 golden)* **Refaktory duplicit v appce (F, bez vady pro uživatele):** hledání štítku v balíčku 4× (`_seekIdx`, `_intentIdx`, `_areaIdx`,
+  `_labelIndex` — ta při chybějícím balíčku dostane `null` a spadla by) · HTML escape mimo `escapeHtml` (`_jesc` v runar-app.js, inline
+  v runar-app.js a runar-journal.js) · `token()` 4× a `setErr` 2× v shrine modulech · natržený okraj papíru 2× (runar-app.js).
+- [x] ✅ *(owner „smaž je“, d8bdb5a)* **Obrázky `v2/email/tester-*.png`** — v repu na ně nic neodkazuje; vedou na ně URL v odeslaných e-mailech testerům? (owner)
+- [x] ✅ *(CODE-tree 2026-11-23: přesunuto, index a RUNAR_TREE.md upraveny, mrtvé odkazy opraveny)* **Paměť stromu** `runar-tree-engine-lab.md`,
+  `runar-tree-living-movement.md` se samy hlásí jako historie → do `memory/snapshots/` (CODE-tree, jeho paměť).
+- ✖ *(owner 2026-11-23 „kontrola asi není potřeba“ — čtení se pořád mění, dělá se s CODE-read; z metodiky vypuštěno.)* **J. Čtení**
+- [x] ✅ *(CODE-tune 2026-11-23, owner „udělej“, DECISIONS 2026-11-23 (6))* **Měkké smazání účtu** (nález D: `RUNAR_PRIVACY.md` „Zálohy“ na tuhle položku odkazoval, ale nebyla nikde) — před spuštěním
+  nahradí ruční obnovu smazaného účtu ze zálohy (kroky 1 a 4 tam); návrh a SQL pro ownera.
+- [x] ✅ *(CODE-tune 2026-11-23, owner „udělej“: data za 90 dní, 144 čtení; vzor ~0.71, 206 ISK, break-even 6,9, mzdové řádky
+  145 / 247 / 350 / 486, tabulka výnosů s fixními $186 místo $230)* **Přepočet `RUNAR_PRICING.md` z dnešních dat** (nález D): `node scripts/utils/pricing_tabulka.js` dnes dává Premium IS nejhorší $2.99
+  (doc $3.26), Standard IS $1.70 ($1.86); „Variable per paying user“ ~0.96 je stará hodnota (z tabulky vzoru vychází ~0.72) a na ní
+  visí 237 ISK a break-even. Přepočítat celý řetěz najednou a ověřit `verify_payback_pricing.js`.
+- [x] ✅ *(CODE-tune 2026-11-28, owner „5. ano“: Drive ukončen přes Quit, celá noční záloha naostro — 1. běh exit 1, Drive se nespustil: launch.bat přes shell s neuvozenou cestou „Program Files“; oprava = GoogleDriveFS.exe z nejnovější verze bez shellu; 2. běh exit 0, H: připojen sám, archiv na Disku stejně velký)* **Neověřené z opravy A:** spuštění Google Drive při odpojeném Disku (`zaloha_db.js` `pripojDrive`).
+
+### Tree — pozastavené signály + vrstva významu (konsolidace 2026-07-30)
+- [x] ✅ *(Android a počítač 2026-11-18, ee9b779; odškrtnuto 2026-12-04 — iPhone a „chodí jen s appkou v pozadí“ zůstávají v položce 5b0c7375 níž)* **Upozornění na runu dne — Android teď, iPhone později** (owner 2026-11-17: *„ok udělej pro android, apple backlog“*). Ranní
+  zpráva „Rúnar má pro tebe runu dne“, klepnutí otevře appku na runě dne; zapíná ji člověk sám, tón Huginna, žádné výčitky. Stavba:
+  povolení a odběr v appce (service worker `push`), tabulka odběrů, ranní odeslání ze serveru (plánovaná edge funkce, záznam v `BEHY`).
+  *(CODE-tune 2026-11-18)* Android a počítač postaveny — DECISIONS 2026-11-18 (1). **Zbývá iPhone:** jen appka přidaná na plochu
+  (iOS 16.4+); přepínač je teď pro iPhone a iPad skrytý (`_rodPushUmi` v `v2/runar-runa-dne.js`), server Apple službu už bere.
+- [x] ✅ *(2026-11-17, 7cd60db: rozhoduje první severské z více jmen — `_nameLookup` v `v2/runar-tree.js`; odškrtnuto 2026-12-04)* **Rozbor jména nezná dvě jména** (hlášení 7ba9af13, Sigrún 2026-11-17: *„Sigrún er norrænt nafn, sigur og rún“*). V profilu
+  `Sigrún Björg`; `_nameLookup` (`v2/runar-tree.js`) hledá celý řetězec → nenajde → hotová věta „Rúnar sér enga norræna rót…“, přestože
+  `Sigrún` v `runar-names.js` je (`norse: true`). Islandská dvě jména jsou běžná. **Čeká na ownera:** rozebrat první severské jméno
+  z dvojice, nebo obě? `Björg` v seznamu není — kořen by musel dodat Cowork se zdrojem (§23).
+- [x] ✅ *(rozhodnuto 2026-12-05 — owner „bude pořád zdarma“, DECISIONS 2026-12-05 (6); opraveno 2026-12-05 = nic se nemění, zdarma je už dnes · ověřeno 2026-12-05: claude-proxy větev rune_day nic neúčtuje)* **Runa dne: komu a jak dlouho zdarma** (hlášení b0f39156, owner 2026-11-17: zdarma týden až 14 dní, týden navíc za přivedeného
+  kamaráda; *„jak to dělají ostatní?“*). Dnes: `RUNE_OF_DAY.open_to: 'testers'`, rozhodnuto „zdarma, jen text, jednou denně, přihlášení“
+  (DECISIONS 2026-11-14 (6)). Návrh a srovnání v konverzaci 2026-11-17; **čeká na ownera.**
+
+### 🟢 Dlouhý ocas (kód, nízká priorita)
+- [x] ✅ *(CODE-tune 2026-11-26)* **Pro CODE-tune** (CODE-read 2026-11-26, úklid pamětí 122c2e1): komentáře `v2/runar-character.js` (~ř. 1851) a `v2/runar-utils.js`
+  (~ř. 876) odkazují na smazanou paměť „prompt-directive-makes-model-copy“ — přepiš na RUNAR_DESIGN.md „Slova, která dáváme modelu“ bod 11.
+  Nové hooky a strop CLAUDE.md 200 řádků: DECISIONS 2026-11-26 (1) a (2) (session Runar-tune nebyla dosažitelná zprávou).
+- [x] ✅ *(opraveno 2026-11-01 — statická čtení Dagazu EN i IS přegenerována (`runar_static_audio` version 2: „The light rarely comes as a blaze. First there is only a faint glow…“) · ověřeno 2026-12-05 v DB: „breakthrough“ ani „umbreytir öllu í einu andartaki“ tam nejsou; položka zůstala otevřená, protože ji oprava neodškrtla)* **Statické čtení Dagaz (Kolekce, s hlasem) odporuje ownerovu popisu run** — EN *„This is not gradual change — this is the breakthrough"*, IS *„umbreytir öllu í einu andartaki"*, kdežto `RUNAR_POPISY_RUN.md` říká, že se nic nestalo jedním velkým pohybem. Nový text runy pod ním (2026-09-24) drží popis, takže si teď na jedné obrazovce odporují. Přegenerovat statické čtení Dagaz (tabulka `runar_static_audio`, EL hlas) — rozhoduje owner. Nalezl kritik textů do Kolekce 2026-09-24. (CODE-tune)
+  - **Owner 2026-09-24:** „nový Dagaz zní dobře, ale statická čtení zatím měnit nebudeme — necháme to na později.“ Schválené znění (ověřené is-grammar-qa + korpusem):
+    EN: *Dagaz lives at the border between night and day. It rarely comes as a blaze. More often the same thing simply turns, and you see it from its other side. Then the world no longer looks quite as it did. Perhaps there is no new door to look for. Perhaps you already stand on its threshold.*
+    IS: *Dagaz býr á mörkunum milli nætur og dags. Hún kemur sjaldnast eins og leiftur. Oftar snýst sami hluturinn einfaldlega við, og þú sérð hann frá hinni hliðinni. Heimurinn lítur þá ekki lengur alveg eins út og áður. Kannski þarf ekki að leita að nýjum dyrum. Kannski stendur þú nú þegar á þröskuldinum.*
+
+### Soukromí — kontrola GDPR 2026-10-12 (CODE-read; nálezy a důvody jen v `docs/archive/2026-10-12-gdpr-kontrola.md`)
+- [x] ✅ *(opraveno 2026-10-12 — kód a SQL ownera · kontrola 2026-12-05: „volná otázka“ = co člověk píše sám, tedy pole THE SITUATION (jen admin) a Ask; souhlas dosud nikdo neviděl — admini a testeři mají výjimku, v DB 0 souhlasů. Naživo ověřit běžným účtem → rozcestník „Musí být hotové PŘED prvním cizím přihlášením“)* **CODE-tune — souhlas u volné otázky a minimální věk** (DECISIONS 2026-10-12 (7), celé zadání tam): „+“ za THE SITUATION s upozorněním; jednorázové políčko souhlasu (+ věk 13+) při prvním psaní do otázky nebo Asku, uložené k účtu (sloupec a grant = SQL ownera, smoke ⑩), odvolání v menu Privacy; zásady EN + IS: věk 13 a souhlas rodiče, popis souhlasu. IS ověřit (§2).
+      ✅ *(CODE-tune 2026-10-12, krok 1: „+“ za THE SITUATION s upozorněním EN + IS; v zásadách věk 13 a souhlas rodiče; ㊽ (G) hlídá,
+      že „+“ nezmizí.)* ✅ *(krok 2 v kódu, CODE-tune 2026-10-12: políčko souhlasu (+ věk 13+) při prvním psaní do otázky nebo Asku, bez něj
+      čtení s otázkou nezačne a Ask neodejde; odvolání v menu Privacy smaže i otázku rozdělaného čtení; testeři výjimka; popis v zásadách;
+      hlídá ㊽ (H).)* ✅ *(SQL puštěno ownerem 2026-10-12, sloupec i grant ověřeny v DB — DECISIONS 2026-10-12 (10).)* **Zbývá:** ~~owner pustí SQL~~ ověřit
+      naživo přihlášeným adminem (zaškrtnout, odvolat) — ověřeno jen proti podvržené databázi. (Do 2026-10-13 tu stálo „do té doby
+      uložení souhlasu selže“ — platilo jen do ownerova SQL 2026-10-12.)
+
+### Zjištěno při auditu — nespěchá, ale ať se neztratí
+- [x] ✅ *(opraveno 2026-12-17 1b001c5 · ověřeno 2026-12-17: samotest `citace_ownera.py --test` případ 8 a běh `--zapis` — H155 drží všech 7 míst. Horší shodu blokoval `nezhorsi` od 2026-12-15; zbývala past, že o setinu lepší shoda zahodila dřív nalezená místa — H155 tak 2× za den přišel o tři přepisy)* **`citace_ownera.py --zapis` zhoršuje už ověřený původ starších bodů kostry V4** (CODE-read 2026-12-14). Při zápisu H144 přepsal
+  i `puvod` dřívějších bodů (např. H16, H17: shoda 1.0 a session 1eb06694 → „nenalezeno“ 0.54 / „Gemini výměna 80“ 0.33). Přepis jsem vrátil
+  a nechal jen H144. Nabízí se, že nástroj už nevidí starší přepisy konverzací (úklid přepisů?) — neověřeno. Oprava: `--zapis` nesmí
+  přepsat původ s vyšší shodou nižší; nový útok do `scripts/protipriklady.py`. Vlastník nástroje: kdo ho napsal (`git log` souboru).
+- [x] ✅ *(opraveno 2026-12-05 afa03d8 + 8732fba · ověřeno 2026-12-05: nebyla to náhoda — „+“ u jména účtu v panelu měl u přihlášeného 1,18× textu a kontrola ho viděla jen před schováním; teď .97em = 1,35× a ㉼ ho měří v každém běhu — před opravou 2× FAIL, po ní OK)* **Kontrola „základ produkce“ jednou spadla naprázdno** (CODE-read 2026-11-14 večer, pre-push nad commitem 0b3dda9, který měnil jen
+  dokumenty labu). `verify_zaklad_produkce.js` (smoke ㉼) ohlásil 2 vady: „+“ u `#sp-curr-toggle` je 1,18× textu místo 1,35× (po načtení
+  a po návratu z liferune). Hned poté prošla sama (`node scripts/verify_zaklad_produkce.js`) i celý smoke při druhém pushi téhož
+  commitu. Příčina neověřena — nabízí se měření velikosti dřív, než se v prohlížeči načte písmo, při zatíženém stroji. Výpis pádu:
+  `.git/runar-prepush-posledni.log` se přepsal druhým během; znění vady je tady. Vlastník kontroly: CODE-tune.
+- [x] ✅ *(opraveno 2026-12-05 7a808f7, v5.40 — owner „kráva na prodej pryč, mléko po okraj může být klidně mléko, ale ve sklenici“: vědro → „You fill the glass with milk right up to the brim.“ / „Þú fyllir glasið af mjólk alveg upp að barmi.“, kráva pryč bez náhrady · ověřeno 2026-12-05: golden jen řádky obrazu, ㉶ obraz × oblast OK, Greynir bez nálezu, korpus „fyllir glasið af“ 6×)* **Fehu: dva obrazy, které owner odmítl, jsou pořád v bance** (CODE-read 2026-11-14; odmítl je už 2026-11-03 jako „19. století“,
+  `docs/eval/2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md` oddíl 1.2). Owner 2026-11-14: *„mléko přes okraj bude lepší jako voda
+  přes okraj. kráva prodaná na podzim není dobrý obraz. skoro žádný člověk si takovou věc nedokáže představit, o co by mělo jít. a hlavně
+  to vůbec není zajímavý obraz.“* Řádky `RUNE_IMAGES`: „The milk spills over the brim of the pail.“ → přepsat na vodu;
+  „The cow is sold in the autumn, and what she fetched carries the household through the winter.“ → pryč a hned nahradit (owner
+  2026-11-14: špatné obrazy se nahrazují). ⚠️ Voda přes okraj už dvakrát vyšla k jiné runě (sklenice pod kohoutkem: „promrhaná
+  hojnost“, Fehu / Laguz; horký pramen: Ingwaz) — nové znění napřed postupem `docs/postup-obraz.md`. Třetí odmítnutý („loď tak plná,
+  že sedí hluboko“ — „nevěrohodné“) owner 2026-11-14 nezmínil; zůstává k dotazu. Kdo obrazy píše (CODE-read / CODE-tune), čeká na ownera.
+- [x] ✅ *(opraveno 2026-12-05 6b0ab52 — `sql/2026-12-05_credit_ledger_actor.sql` puštěno (owner „opravit“), protipříklady f312c32 · ověřeno 2026-12-05: v transakci s rollbackem service_role → service_role, prohlížeč → authenticated, SQL editor → postgres; v DB 0 DEFINER funkcí s current_user; ⑩ to hlídá v sql/)* **`credit_ledger.actor` je vždy `postgres`** (CODE-tune 2026-11-02, DECISIONS 2026-11-02 (6)): trigger `ledger_user_profiles` je
+  `SECURITY DEFINER` (musí být — `credit_ledger` nemá INSERT ani pro service_role) a uvnitř vrací `current_user` vlastníka. 106/106 záznamů
+  `postgres`, takže z knihy pohybů nejde poznat, jestli změnu udělal server, prohlížeč nebo SQL editor. Oprava: role z JWT
+  (`auth.role()` / `request.jwt.claims`) s `session_user` jako zálohou — SQL pro ownera; ověřit na novém záznamu. Pak kontrola ve smoke:
+  žádná DEFINER funkce nerozhoduje podle `current_user`.
+
+### Web therunekeeper.com (CODE-web, od 2026-10-12)
+- [x] ✅ *(opraveno 2026-12-05 — owner „2. ano“, `scripts/ikona_appky_modra.py`, DECISIONS 2026-12-05 (7) · ověřeno 2026-12-05: manifest any + maskable, precache (verify_sw_shell) OK, náhled poslán ownerovi; zkušební web/site/icon-test/ smazat → CODE-web)* **Ikona appky — modrá runa ᚱ v kameni** (owner 2026-11-02, DECISIONS 2026-11-02 (10); originály ve `v2/assets/`). Zbývá: sada
+  ikon pro `v2/icons/` (favicon, apple-touch, manifest 192/512 i maskovatelná) z rastru — runu zmenšit, kámen kolem doplnit zrcadlením
+  textury (jinak ji Android ořízne); generátor `scripts/ikona_appky.py` umí jen vlastní kresbu, rastr doplnit. Kdy, čeká na ownera.
+  2026-11-03: zkušební ikony na plochu telefonu `therunekeeper.com/icon-test/` (DECISIONS 2026-11-03 (1); maskovatelná verze tam už
+  je — postup `scripts/web_test_ikon.py` poslouží i pro `v2/icons/`); ✅ nasazeno 2026-11-03 (owner „6. nasazeno“), ověřeno naostro.
+  Čeká na ownerův výběr z plochy telefonu; pak složku smazat.
+
+### Hlášení z appky 2026-10-19 / 20 (načtena 2026-10-20, CODE-tune; hotové: df67acda, 62283c8c — a56aa46)
+- [x] ✅ *(opraveno 2026-10-20 — DECISIONS 2026-10-20 (1) a (2): IS bez knižního rejstříku, protějšek EN pravidla „natural idiom“, jednodušší islandský závěr Norn · kontrola 2026-12-05: obě hlášení míří na čtení Norn 452a97c5 (19. 10., v5.17), věty 2 („skottið dillaði sér … afturhlutinn tók undir“, 0×) a 6 („kunnugleg nánd sem breytist í hlé“, 0×) — tytéž, které rozebrala oprava; položka zůstala otevřená, protože ji oprava neodškrtla)* **Islandské věty, kterým tester nerozumí (f35d5943 21:05, aa0a852e 00:02 — bez označeného textu):** aa0a852e přišlo ve stejnou minutu
+  jako db5e2b38 k Nornám 452a97c5 — nejspíš věta „Í lífi þínu gæti þetta verið kunnugleg nánd sem breytist í hlé, eða hlé sem gefur henni
+  nýtt rými.“ (neověřeno). CODE-read: projít čtení 452a97c5 islandsky (§2), u f35d5943 kontext chybí.
+  ➕ *CODE-read 2026-11-01:* věta je gramaticky v pořádku (Greynir bez nálezu), ale „kunnugleg nánd“ a „breytist í hlé“ korpus nezná (0×) —
+  model skládá obraty, které Islanďan neříká. Je to výstup modelu, ne zdroj; patří k IS kvalitě čtení (V3 v IS), ne k opravě textu appky.
+
+### Hlášení z appky 2026-10-29 — design (načtena 2026-10-29, CODE-tune; hotové: 17245e7e — DECISIONS 2026-10-29 (1))
+- [x] ✅ *(opraveno 2026-11-01 — DECISIONS 2026-11-01 (11), závoj: po ASK se model nevolá, rozzáří se věta „… opens with {tier}“ a WALK ON AS {TIER} · ověřeno 2026-12-05 v kódu (`_askZavoj`, v2/runar-reading.js); položka zůstala otevřená, protože ji oprava neodškrtla)* **Ask pro Rune Seekera zřetelněji (d8358547, 85aa90bf):** teaser „Your own questions to Rúnar open with Rune Walker.“ vysvětluje, ale
+  owner chce upozornit víc: *„mít možnost vybrat otázku, kliknout na ASK, kde se pak uživateli označí právě řádek your own question … změnit
+  barvu na zlatou a pulsovat, jak to máme už jinde, a změnit barvu zase na tu originální. Otestujeme, jak to bude fungovat a vypadat. Jestli to
+  potenciálně použijeme jako základ pro ostatní podobné funkce.“* → napřed náhled (vzor záře: svíčka `window.rozsvit`, `runar-helper.js`).
+
+### Hlášení z appky 2026-12-07 — Kenaz, test V4 (načtena 2026-12-07, CODE-read)
+- [x] ✅ *(opraveno 2026-12-07 cda0175, v5.47, DECISIONS 2026-12-07 (2) · ověřeno 2026-12-07 kontrolou zadání `verify_image_pin.js`, čtení v appce ještě ne)* **Kenaz A prozradí hned, co je v botě** (85c118c3). Písek zůstal, vedle něj konvice, tužka a svíčka s otevřeným začátkem.
+- [x] ✅ *(opraveno 2026-12-07 cda0175, v5.47, DECISIONS 2026-12-07 (2) · ověřeno 2026-12-07 kontrolou zadání `verify_image_pin.js`, čtení v appce ještě ne)* **Sváteční obrazy** (6fdc986d): jen týden před svátkem a po něm, každému nejvýš jednou za rok.
+- [x] ✅ *(opraveno 2026-12-08 ac5f2fa, v5.49 · ověřeno 2026-12-08 kontrolou zadání s podstrčeným datem, čtení v appce ještě ne)* **Obrazy pro slunovrat a Vánoce u Jery, Geba a Othily** (owner *„zkus to“*).
+
+### Hlášení z appky 2026-11-19 — co v tahu nezůstalo hotové (načtena 2026-11-19, CODE-tune)
+- [x] ✅ *(2026-11-19, v5.24, DECISIONS 2026-11-19 (1))* **Obraz si dokresluje předměty — úhel [3] u obrazu bez pevné věci** (852ccc73 owner *„model zbytečně přidává do obrazu věci, které
+  nejsou podstatné. Přidává pant. Koukám, jestli to není z angle“*; fe581227 a f05b7671 = rozbor od GPT: nevytvářet nové předměty, rozvíjet
+  význam místo kulis). **Změřeno na tom čtení** (49697887, Dagaz, v5.23): los `angle: 3` = *„Open with the one thing in the image that
+  stays fixed while the rest gives way“*; obraz *„You open the byre door, and the morning light floods into the dark stalls all at once“*
+  nic pevného nemá → model si ho vyrobil (*„its hinges hold“*), pak dokreslil *„the worn edge of the manger“*. Návrh: výjimka ve větě úhlu jako
+  u [2] (*„If nothing moves, open with the stillness itself“*) — změna promptu → napřed malý pokus (stejné losy, úhel 3 s výjimkou a bez,
+  obrazy bez pevné věci) a ownerovo ano k API. Kolik čtení s úhlem 3 si věc vymýšlí, změřeno není. Rozbor GPT = podnět, ne verdikt;
+  „nevytvářej předměty“ jako přidaný zákaz hrozí formulí (RUNAR_DESIGN „Slova“ bod 12) — oprava má odebrat příčinu (úhel).
+- [x] ✅ *(2026-11-19, DECISIONS 2026-11-19 (5))* **Přehrávač — vysvětlit v nápovědě, jak funguje** (fa9cb3e2 owner *„asi po kliknutí na helper“*): svíčka = posuvník, ťuknutí na notu,
+  posun po svíčce. Copy EN + IS (§2) hlasem zrcadla nápovědy.
+- [x] ✅ *(2026-11-19, DECISIONS 2026-11-19 (6))* **Menu se skoro nevejde na obrazovku** (065a5205 owner *„bude potřeba upravit, lépe uspořádat, i vizuálně opravit, jak jsou jednotlivé
+  sekce oddělené“*). Návrh uspořádání napřed ownerovi (§32: porovnat celou obrazovku před a po).
+
+### Hlášení z appky 2026-11-18 — runa dne a nápověda formuláře: návrh čeká na ownera (načtena 2026-11-18, CODE-tune)
+- [x] ✅ *(CODE-tune 2026-11-18, DECISIONS 2026-11-18 (3))* **Upozornění do menu (db02d0e0):** *„Nastavení upozornění pro rune of the day … přesunout do menu asi pod nastavení. Nemůže to být
+  na hlavní stránce.“* Návrh: v menu skupina NOTIFICATIONS s přepínačem (vzhled jako přepínače soukromí), pod ním hláška „zablokováno“
+  a admin test; u runy dne nic. Sedí na schválený plán menu 2026-10-28 (b026bd00, „upozornění“).
+- [x] ✅ *(CODE-tune 2026-11-18, DECISIONS 2026-11-18 (4): vlastní záložka, hlas jen admin; nahrávka jednou za text a cena čekají,
+  až se rozhodne, že hlas zůstane)* **Runa dne — podoba (d9df437e):** *„chybí popis rune of the day nad nebo vedle runy · runa o 2/3 stávající · po kliknutí na runu
+  význam · nechat si runu dne přečíst hlasem Rúnara za kredit jako jedno čtení · rozbalování jako How a reading works … uvidím, jak to
+  bude vypadat“*. Návrh: papír (komponenta „How a reading works“) se štítkem RUNE OF THE DAY, kámen menší, ťuknutí na kámen = popup
+  s významem (runar-rune-popup.js). Hlas: texty jsou z knihovny (DECISIONS 2026-11-17 (1)), stejné pro všechny → nahrávka jednou za text
+  a znovu se použije; schválených textů je ~122 000 znaků (en 75 × ~414, is 206 × ~443), celá knihovna naráz by vzala několik cyklů
+  tarifu ElevenLabs — nahrávat až na první žádost. Cena (kredit, nebo zdarma) = rozhodnutí ownera.
+- [x] ✅ *(CODE-tune 2026-11-18, DECISIONS 2026-11-18 (2))* **Nápověda u AREA / SEEKING / INTENTION / THE SITUATION (fe7a3143):** *„po kliku na plus rozbalit stejně jako how a reading works,
+  ať se nemusí posouvat celý text pod ním“*. Návrh: táž komponenta papír — věta se rozvine přes formulář, ťuknutím vedle se stáhne.
+
+### Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-12-01, CODE-read; zařazení v docs/kostra/hlaseni.json, vady v kostře `--vady`)
+- [x] ✅ *(opraveno 2026-12-05 a20785c — řádky „inputs:“ (oblast, hledání, záměr, otázka, pro koho, životní runa) a „name:“ (kam los poslal jméno, draws.jmeno ze serveru) · ověřeno 2026-12-05: 120 zadání serverovou cestou, EN i IS, se jménem i bez)* **519f6d22 — READING COMPOSITION neukazuje všechny vstupy:** chybí, co člověk vyplnil (oblast, seeking, intention) a umístění jména
+  (`_slozeniCteni`, v2/runar-reading.js). Owner 2026-12-01 „ano, předat“ → CODE-tune.
+- [x] ✅ *(opraveno 2026-12-05 — po přepnutí jazyka táž runa z knihovny v jazyce appky (DECISIONS 2026-12-05 (6)) · ověřeno 2026-12-05 ownerem na zařízení („2. ano“) · původně: ověření první přepnutí jazyka u runy dne na zařízení)* *(kontrola 2026-12-05: anglicky byla RUNA DNE — Sigrún 29. 11. 23:12 Algiz `lang: en` (text_id Algiz-1-en), profil i ostatní dny IS; čtení Norn 23:18 bylo islandsky. Runa dne se vytáhne v jazyce appky v okamžiku tahu a ten den už zůstane. Čeká na ownera: má se po přepnutí jazyka ukázat táž runa v novém jazyce?)* **12967a15 — „Texti birtist á ensku en ekki íslensku“ (v906, čtení):** hlášení bez označeného textu; čeká na ownera, který text.

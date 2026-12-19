@@ -122,3 +122,48 @@ Premium = ceremonial mód (Rúnar ví že piješ kakao)
 
 ---
 
+
+---
+
+## PWA vs Native App (z RUNAR_PRICING.md 2026-12-19, doslova)
+
+### Platby v appkách z obchodů — ⚠️ předpoklad z 2026-06-09 pro Island neplatí (CODE-web 2026-10-13, DECISIONS 2026-10-13 (3))
+Neplatí „Island je EEA → Apple musí umožnit external purchase link (DMA), žádný App Store cut“. Ověřeno u Applu:
+platební volby EU platí pro islandský obchod **jen pro hudební streamovací appky**; jinde odkaz ani tlačítko na nákup mimo IAP
+nesmí (výjimka jen obchod USA). DMA navíc v EHP zatím převzaté není. Pravidla 3.1.1: odemknout funkci kódem/QR vlastním
+mechanismem nesmí; 3.1.3(b): co si člověk koupil na webu, smí v appce používat, jen když se to dá koupit i přes IAP.
+→ Rúnakort a předplatné v iOS appce = IAP (provize 15 % v Small Business Programu do 1 M USD), nebo appka bez nákupu.
+Google Play (od 2026-06-30, EHP): poplatek za službu 10 % (i předplatné) + 5 % za Play Billing; při odkazu na web jen 10 % —
+zda program platí i pro Island, Google nevypisuje (neověřeno). Rozhoduje owner.
+**Bez provize (rešerše CODE-web 2026-10-18, owner „nechce se mi jim nic platit“):** Google Play výslovně dovoluje appku
+„consumption-only“ — v appce se nic nekupuje a nic na nákup neodkazuje, uživatel jen používá, co koupil jinde (Play Console Help,
+Understanding Google Play’s Payments policy) → 0 % provize; registrace 25 $ jednou zůstává (od 2026/27 ji Google chce i u APK mimo Play).
+Apple obdobnou výjimku pro Rúnara nemá (3.1.3(f) jen VoIP, cloud, e-mail, hosting; 3.1.3(b) chce IAP) → na iPhonu bez provize
+i bez 99 $/rok jen PWA (Safari → Add to Home Screen; push od iOS 16.4, jen po přidání na plochu).
+Zdroje: developer.apple.com/app-store/review/guidelines (3.1.1, 3.1.3, 4.2) · developer.apple.com/support/communication-and-promotion-of-offers-on-the-app-store-in-the-eu · developer.apple.com/app-store/small-business-program ·
+android-developers.googleblog.com/2026/06/play-expanded-billing.html
+
+### Skutečné náklady nativní appky
+| Položka | Cena | Frekvence |
+|---------|------|-----------|
+| Apple Developer Program | $99/rok | Roční |
+| Google Play Developer | $25 | Jednorázově |
+| Provize obchodu | Apple IAP 15 % (Small Business) · Google 10–15 % | viz sekce výš |
+| Capacitor development | 2–4 týdny práce | Jednorázově |
+| App update maintenance | ~1–2× ročně | iOS/Android OS updates |
+
+### Kdy přejít z PWA na nativní
+Island má ~65–70 % iOS. Remindery (pondělní drip, Yggdrasil okno) jdou emailem — push notifikace nejsou driver.
+
+**Jediný skutečný důvod: App Store discovery.**
+Islanďané hledají appky v App Store. Rúnar tam teď není. To je akviziční problém, ne retenční.
+→ Jít do App Store dřív než později. Nečekat na user count threshold.
+
+### Technická cesta: Capacitor
+Rúnar je HTML + CSS + vanilla JS — Capacitor to zabalí do nativní shell bez přepisování kódu.
+Web verze (PWA) zůstane jako primary — fyzický product funnel (QR → browser) funguje dál.
+Nativní appka = App Store presence + lepší onboarding na iOS.
+
+### Fyzický product funnel a PWA
+QR kód na Rune Card vede přímo do browseru → okamžitý vstup do Rúnaru bez App Store.
+Nativní appka tento funnel nenaruší — web verze zůstává paralelně.
