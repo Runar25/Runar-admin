@@ -25,7 +25,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | topic | valid lives in | state | keeps it |
 |---|---|---|---|
 | Rúnar: who he is, voice, what a reading must do | `kostra/runar.md` | STABLE (EN) | CODE-tune |
-| rules for every text (time, invented lives, technology…) | `kostra/pravidla-textu.json` | STABLE (EN) | CODE-tune |
+| rules for every text (time, invented lives, technology…) | `kostra/pravidla-textu.json` | STABLE (EN) | CODE-tune (file, T01–T13) · Rúnar V4 (rows for image and the V4 reading) |
 | rune entries (encyclopedia: meaning, life rune texts, Collection text) | `docs/runy/<rune>.md` + `.is.md` | MOVING | Rúnar V4 |
 | single reading | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · app today: `kostra/cteni-v2.md` (structure, image, form; origin `RUNAR_DESIGN.md`) | MOVING | CODE-read (V4) |
 | words we give the model, Icelandic generation, reading model | `kostra/slova-pro-model.md` (origin `RUNAR_DESIGN.md`) | STABLE | CODE-tune |
