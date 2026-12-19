@@ -238,6 +238,15 @@
 - **Nosič:** `scripts/verify_definice.js` + `scripts/utils/pojmy.json` (`who-gets-what`) · útoky v `scripts/protipriklady.py` (㊞) · `docs/kostra/soudci/VD29.md`.
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — v témže commitu.
 
+## 2026-12-19 (1) — Pravidla pro obraz mají jedno místo: řádky T14+ v pravidlech pro texty, se všemi jmény a zdroji; hledání je ukáže pod kterýmkoli jménem
+
+- **Rozhodl:** owner 2026-12-19 (rozhodnutí, H191): *„pokud mame 4 definice na jednu vec, ale nic co by je spojilo tak to neni dobre. mam byt jedno misto ktere vezme ty definice a udela z jich jenu a porad dokaze ukazat na to z ceho to vniklo“*; k novým slovům *„jak to vyresit? poradne!“*. Spouštěč: zkouška skutečnosti stála na pěti místech pod čtyřmi jmény a session ownerovi napsala, že chybí.
+- **Co:** nic nového se nestaví, rozšiřuje se „jedna definice na pojem“ (2026-12-13 (1)) a jedno místo pravidel pro texty (2026-12-16): 11 pravidel pro obraz jako řádky T14–T24 v `kostra/pravidla-textu.json` (`applies_to: image`), každý s jedním zněním, výkladem, `also_called` (všechna jména téhož pravidla, česky i anglicky), `source` (všechna místa, ze kterých vznikl) a `phase` (psaní / kontrola). `zdroje.js` je dává pisateli obrazu; `uz_vime.js` vytiskne řádek jako „PLATNÉ PRAVIDLO“, zazní-li kterékoli jeho jméno.
+- **Nové slovo pro starou věc** = položka do `also_called`, ne nové pravidlo.
+- **Hranice:** jméno, které v `also_called` není, projde poprvé bez povšimnutí; síto se zahušťuje. Řádky jsou výklad session, owner je ještě nečetl. `docs/postup-obraz.md` zatím nese i stará znění (při sporu vyhrává řádek); zkrátí se, až owner řádky přečte. Pravidla Zrcadla, Lucerny a otázky v řádcích nejsou.
+- **Nosič:** `kostra/pravidla-textu.json` · `scripts/utils/zdroje.js` (`DRUH_PRAVIDEL`) · `scripts/utils/uz_vime.js` · `scripts/verify_pravidla_textu.js` (tvar řádků).
+- Affected doc(s): `kostra/pravidla-textu.json`, `docs/postup-obraz.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` — commit před tímto záznamem.
+
 ## 2026-12-19 (1) — Výklad při hlasu: tvar výkladu nahoře, svítí čtený kámen, pod ním jeho místo, zlatí se jeho text (varianta D)
 - **Rozhodl:** owner 2026-12-19 (rozhodnutí): *„D bych udelal ted pro V2 na vyzkouseni. a C v zaloze, je mozne ze ho pouzijeme pro V4“* po náhledu `docs/nahledy/2026-12-17-vyklad-hlas-tvar.html` (hlášení 7a9be37d).
 - **Co:** u výkladů (Norny, Kříž, Podkova, Yggdrasil) místo řady run tvar výkladu (rozmístění jako sloty tahu); za hlasu se přilepí pod horní lištu a zmenší, svítí kámen čtené části, pod tvarem její místo (`SPREAD_CONFIG` positions), text se zlatí a stránka ho posouvá; klepnutí na kámen posune hlas. Kde hlas je, se odhaduje z délky textu — časy hlasu (`/stream/with-timestamps`) čekají na ownera. Single beze změny.
