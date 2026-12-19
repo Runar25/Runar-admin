@@ -13,8 +13,9 @@ jejich hlavní tvrzení ověřená v kódu (oddíl 4).
 
 ## 1. Stav systému
 - Smoke: **125 ze 125 kontrol OK.**
-- Visí **33 dní**: hlášení testera k islandské větě o jménu Sigrún (`v2/runar-translations.js` ~ř. 826, *„rúnar sér enga norræna rót í þessu
-  nafni“*; tester: *„sigrún er norrænt nafn sigur og rún“*). Smoke to hlásí jako „nahlášeno a pořád ve zdroji“. Doména CODE-tune.
+- Smoke hlásil 33 dní „nahlášeno a pořád ve zdroji“ u islandské věty o jménu bez severského kořene (hlášení 7ba9af13, Sigrún). Vada v appce
+  nebyla: dvojí jméno opravil 7cd60db 2026-11-17; jen hlášení zůstalo otevřené. Zavřené 2026-12-19 (260ea79), 
+  už nic ve zdroji nehlásí. Poučení: hlášení, které nikdo nezavře, se tváří jako chyba.
 - Varování: popis `hero_quote` na webu se liší od UI_TEXT.is (srovná příští nasazení webu).
 
 ## 2. Co brzdí moji práci (změřeno)
