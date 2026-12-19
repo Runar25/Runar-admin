@@ -356,7 +356,8 @@ function _vtLepi(el) {
   var lista = document.querySelector('.topbar');
   el.style.top = (lista ? lista.offsetHeight : 0) + 'px';
 }
-document.addEventListener('click', function (e) {
+// jen v prohlížeči: kontroly (verify_ask_hints.js aj.) načítají tenhle soubor se zástupným document bez addEventListener
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', function (e) {
   var g = e.target && e.target.closest ? e.target.closest('.vt .rlbl-glyph') : null;
   var a = document.getElementById('cap-a');
   if (!g || !a || !a.src || !a.duration || !isFinite(a.duration) || (a.paused && !a.currentTime)) return;

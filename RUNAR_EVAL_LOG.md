@@ -444,8 +444,8 @@ Odkazy „RUNAR_EVAL_LOG 2026-08-18 … 2026-09-30“ v kódu a docích míří 
 
 ## Měření 2026-10-01 → 2026-10-31 → archiv
 
-Odsunuto 2026-12-19 do `docs/archive/RUNAR_EVAL_LOG-2026-10-01_10-31.md` (odklad délky vypršel). Odkazy „RUNAR_EVAL_LOG 2026-10-…“
-v kódu a docích míří tam; **trvalé závěry drží „Rejstřík pák“ výš.** `uz_vime.js` archiv prohledává.
+Odsunuto 2026-12-19 do `docs/archive/RUNAR_EVAL_LOG-2026-10-01_10-31.md` (odklad délky vypršel), stejně jako období výš;
+odkazy „RUNAR_EVAL_LOG 2026-10-…“ v kódu a docích míří tam.
 
 ---
 
