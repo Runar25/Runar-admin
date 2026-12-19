@@ -2351,6 +2351,21 @@
      "nejistota"
     ]
    }
+  },
+  "H195": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; body 9–11 patří k mým ukázkám obrazů Isy 2026-12-19, body 2 a 12 k návrhu jednoho místa pro pravidla obrazu (H191).",
+   "otazka": "",
+   "vyklad": "The frozen door shows tension; the owner wants to know why it sounds good. For Isa M4 'the dancing stops' is a good start, but what follows must say more than two people holding hands; the chair says nothing. An image is the first sentence of a reading, so it must be written with what we worked out on how the four sentences build (kenaz-vety-navrh.md section 6, now T25). The same one place made for the rules of an image is to be made for everything a reading is built from: a complete analysis of what belongs there, strengths and weaknesses, and one core that says how it is done.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "db0d6d07703d",
+    "kde": [
+     "2026-12-19 22:07 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

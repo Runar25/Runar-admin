@@ -1,0 +1,80 @@
+# Jádro: jak se staví čtení — rozbor, z čeho se dnes čerpá, a návrh jednoho místa
+
+**Stav labu:** otevřeno — čeká na ownera (otázky ve zprávě 2026-12-19). Platné bude jen to, co owner schválí, a to se přesune jako řádky do `kostra/pravidla-textu.json`.
+**Vlastní jen:** rozbor 2026-12-19 (kde je co zapsané, co si odporuje, proč se to děje) a návrh jádra. Pravidla sama tu nejsou: platí řádky T01–T25.
+
+## 0. Zadání (owner 2026-12-19, doslova)
+- *„takhle budeme pokracovat se vsim co je potreba pro stavbu vykladu. chapes co chci? chci kompletni analyzu co ma pod tyhle pravidla byt. bude to hodne hledani. najdi silne a slabe straky. navvrhni reseni. pujde to jsete lepe?“*
+- *„je to porad ladeni z ceho vlastne brat data. porad dokola. ja tohle chci mit uzavrene … klicove veci z ktereych mame cerpat jsou rozhazene, maji jine zneni, byjou se starsi verze s novymi … aby jsme uz konecne meli jadro ktere bude rikat jak to ame delat.“*
+- (H191) *„mam byt jedno misto ktere vezme ty definice a udela z jich jenu a porad dokaze ukazat na to z ceho to vniklo.“*
+
+**Owner chce, abych** pro všechno, z čeho se staví čtení (obraz, čtyři věty, ✦, Zrcadlo, Lucerna, otázka, runa dne), udělal totéž, co 2026-12-19 vzniklo pro obraz: jedno místo, kde každé pravidlo stojí jednou, s tím, z čeho vzniklo; a vyřešil, proč se pořád dokola ladí, odkud brát data.
+
+## 1. Jak se hledalo (hranice)
+Tři čtecí pomocníci, každý jednu oblast (čtyři věty čtení · vrstvy pod čtením · odkud se čerpá a verze), bez placených volání; nálezy, na kterých
+návrh stojí, jsem ověřil sám (balík zdrojů pro single Kenaz hlásí „nothing missing“ a věty 3 a 4 dává jen jako „Not a source“; balík pro obraz Isy hlásí
+MISSING APPROVED SOURCE; postup obrazu se v řádku 1 nazývá jediným místem postupu a v oddílu 5 posílá postup jinam). Ostatní čísla řádků jsou z jejich výpisů.
+Laby a rozhovory s Gemini jsou prohledané přes `docs/` a `memory/`; produkční prompt ve `v2/` jen tam, kde na něj docy ukazují.
+
+## 2. Co se našlo (počty)
+| oblast | pravidel | zapsaných na víc místech | kde si znění odporují | jen v labu nebo u Gemini, do karty nedošlo |
+|---|---|---|---|---|
+| obraz (dnes řádky T14–T25) | 12 | všech 12 (2–6 míst) | 4 vlastníci téhož (postup-obraz, system-obrazu, RUNAR_DESIGN, pravidla-textu) | tři návrhy a výběr (encyklopedie 13.4) |
+| čtyři věty čtení | 12 | 9 | 5 (viz 3.1–3.5) | 9 (stín runy ve větě 3, žádné dvě věty o téže myšlence, těžiště podle povahy runy…) |
+| ✦, Zrcadlo, Lucerna 1 a 2 | 20 | 14 | 8 | 13 |
+| otázka (věta 4 a vrstvy) | 7 | 6 | 3 | 3 (reflexivní × sugestivní, zpětné ohýbání, řetěz otázek) |
+| runa dne · návrat | 10 | 7 | 2 | 3 |
+
+**Kolik čte pisatel dnes:** balík pro jedno čtení = 337 řádků z 6 souborů, které dál ukazují na ~40 dokumentů; pro jeden obraz 293 řádků a ~33 dokumentů.
+Postup obrazu, který je v obou balících, posílá k ~15 dalším souborům, mezi nimi do labů a k českým popisům run, které rozcestník jako zdroj zakazuje.
+
+## 3. Rozpory, kde obě znění dnes platí (k rozhodnutí nebo k označení ⛔)
+1. **Cena ve větě 3:** karta Rúnar a vzor zrnka „každý střet něco stojí“ ✅ × karta single *„A cost may be visible, it is not a condition“*.
+2. **Definiční věta runy:** karta Rúnar „a clean defining sentence“ a paměť „Definiční věta runy“ × karta single „ve čtení nebude definice runy“ (H116).
+3. **Věta 2:** karta single „runa uvnitř děje, neosobně“ (H127) × vzor zrnka a `system-obrazu.md` „co to znamená pro člověka / vnitřní kompas“ (H57, přebito H127, neoznačeno).
+4. **Otázka:** karta Rúnar a paměť „otázka se dvěma skutečnými možnostmi“ (z v2) × karta single „otevřená otázka uvnitř obrazu“; vzor varuje před formulí „between X and Y“.
+5. **„Ty“ ve čtení:** karta single „nerozhodnuto“ × H193 a T21 („ty“ v obraze smí).
+6. **Kdo co dostane:** souhrn Gemini a lab hranic pravidel dál píšou „✦ pro každého, Zrcadlo po ní“ proti H188.
+7. **Zrcadlo:** „nese myšlenku čtení“ (H188) × „jedno na sféru, psané předem“ (karta Zrcadla); ✦ přitom skládá model ke každému čtení. Jak spolu sedí, nikde.
+8. **Runa dne:** karta „3–5 vět, kolem 20 slov“ × lab „smí být delší“; vzorová věta má „you“ proti „bez you“.
+9. **Obraz Kenaz A** („…the sand in your boot starts deciding every step“) je v pokynu slepého čtenáře vzor CHYBY a v appce zůstává, protože ho owner chce nechat.
+10. **Kenaz:** heslo 3 sféry (H120) × knihovna `sfery-vrstvy.json` 7 sfér, neoznačeno.
+
+## 4. Proč se to děje (příčiny, ne příznaky)
+1. **Pravidla se píšou do dokumentů, ne k věci.** Každý dokument (karta, postup, pokyn čtenáři, lab) si zapisuje své znění téhož; když se jedno změní, ostatní zůstanou.
+   Doklad: obraz měl 4 vlastníky, postup obrazu 2, sklad obrazů 3, mapy 2.
+2. **Jediný vstup (balík zdrojů) existuje, ale dokumenty v něm posílají dál.** Postup obrazu je v balíku a ukazuje do labů, takže balík „jen schválené“ v praxi neplatí.
+3. **Balík schová, co se teprve zkouší, a nahlásí zelenou.** Věty 3 a 4 jsou na kartě 🔶, balík je vyřadí jako „Not a source“ a přesto řekne „nothing missing“.
+   Proto pisatel obrazů Isy nedostal vzor „co od které části chceme a proč“ (zrnko, oheň) — přesně to, co owner 2026-12-19 postrádal (kniha selhání 2026-12-19 22:07).
+4. **Staré znění se neoznačí, když přijde nové.** Přebité H57, 7 sfér Kenazu, „definiční věta“ — nic z toho nenese ⛔ ani odkaz na nové.
+5. **Výsledek labu nedojde do karty.** 13 pravidel vrstev a 9 pravidel vět žije jen v labu nebo v rozhovoru s Gemini; laby přitom karty dál citují jako zdroj.
+6. **Totéž má víc jmen** (zkouška skutečnosti = věrohodnost = „něco je tam, kde být nemůže“): hledání podle slov je nespojí. Pro obraz vyřešeno polem `also_called` (H191).
+
+## 5. Návrh: jádro = řádky, karty = stavba, postupy = pořadí, laby = historie
+1. **Každé pravidlo pro jakýkoli text čtení je jeden řádek v `kostra/pravidla-textu.json`** (dnes T01–T25). Pole: znění · náš výklad · váha · `applies_to`
+   (image · sentence 1 · sentence 2 · sentence 3 · sentence 4 · ✦ · Mirror · Lantern 1 · Lantern 2 · question · rune of the day) · `phase` (psaní / kontrola)
+   · `also_called` (všechna jména) · `source` (všechna místa a ownerova H) · **nově `state`** (✅ platí · 🔶 zkouší se, s odkazem na zkoušku) · **nově `replaces`**
+   (stará znění, která řádek nahradil, i s místem).
+2. **Karty přestanou pravidla opisovat.** Karta single řekne jen stavbu (které části čtení má, v jakém pořadí, kdo co dostane) a pod každou částí vypíše řádky pro
+   ni. Ten výpis se **generuje z řádků** (jako dnes bloky `definice`), takže karta a řádek se nemůžou rozejít.
+3. **Postupy (obraz, heslo, životní runa) drží jen pořadí kroků** a u každého kroku odkaz na řádky. Žádný odkaz do labu jako na zdroj.
+4. **Balík zdrojů dá pisateli:** kartu Rúnar · řádky pro ten druh textu (✅ jako pravidlo, 🔶 jako „zkouší se, piš podle toho a řekni to“) · heslo runy · jeden ownerem
+   schválený vzor. **Chybí-li část** (věta 3 nemá žádný řádek ✅ ani 🔶), balík to nahlásí jako MISSING, ne zeleně.
+5. **Každé místo v `source` dostane zpět odkaz „teď řádek Txx“** a stroj to hlídá (místo, ze kterého řádek vznikl, bez odkazu = chyba). Tím jde ukázat oběma
+   směry, z čeho pravidlo vzniklo a kam se staré znění přesunulo (H191).
+6. **Rozpory z oddílu 3 rozhodne owner jednou otázkou na každý;** do té doby řádek nese obě znění jako 🔶 a nic se nehádá.
+7. **Pořadí práce:** napřed čtyři věty čtení (je jich nejméně a owner je řeší teď), pak ✦ a Zrcadlo, pak Lucerna a otázka, nakonec runa dne. Na každé skupině:
+   sesbírat · sloučit do řádků · owner přečte · označit stará místa · karta se generuje.
+
+## 6. Silné a slabé stránky
+**Silné:** nic nového se nevymýšlí, rozšiřuje se, co už stojí a co stroj hlídá (pravidla pro texty, `definice`, balík zdrojů) · nové slovo pro starou věc má kam
+jít a hledání ho přivede k řádku · owner čte jeden seznam krátkých řádků místo deseti souborů · rozpor se ukáže jednou, jako otázka, ne pokaždé jako nová verze.
+**Slabé:** jednorázově velká práce (asi 60 řádků, ~15 dokumentů k označení) · řádky jsou náš výklad ownerových vět, takže je owner musí přečíst, jinak se z nich
+stane nová omáčka · JSON se špatně čte → owner by četl generovanou stránku · stroj pozná chybějící odkaz, ne jinými slovy napsané druhé znění (na to dál
+hledání a slepý čtenář).
+
+## 7. Jde to ještě lépe
+1. **Řádek nese i ownerův vzor:** u pravidla jedna schválená a jedna odmítnutá věta s jeho verdiktem (jako dnes `rejected_examples`). Pravidlo bez vzoru je
+   jen věta; vzor je to, podle čeho se píše (zrnko a oheň u T25).
+2. **Slepý čtenář dostane tytéž řádky** (kontrolní fáze) místo vlastního seznamu chyb E1–E8 a V1–V5: jeden zdroj pro pisatele i pro kontrolu.
+3. **Jedno celé čtení schválené ownerem jako vzor** zatím neexistuje (jen části); bez něj se gradace čtyř vět učí z labu.
