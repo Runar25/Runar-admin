@@ -2686,6 +2686,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H216": {
+   "typ": "rozhodnutí",
+   "overeno": "znění podle předání CODE-read (2026-12-20 23:16); otázka #56 v lucerna.md má dvě půlky — rozhodnutá je jen první (kdo píše); druhá (jedna Lucerna 2 na sféru, nebo na každou volbu) zůstává otevřená.",
+   "otazka": "#56 who writes Lantern 1 and 2: finished texts or the model? And: what can be written in advance is written in advance, the model only once we know how it should sound?",
+   "vyklad": "Decision. Lantern 1 and 2 are written in advance as finished texts; the model comes later, once we know how they should sound. The same holds generally for the start: what can be written in advance is written in advance.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "671fcaad6233",
+    "kde": [
+     "2026-12-20 23:16 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

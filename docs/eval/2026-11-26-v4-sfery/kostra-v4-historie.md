@@ -569,6 +569,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-20 23:02, v session Runar-read, k R-15 a R-16; předal CODE-read): *„R-15 ano, R-16 ano lucerna dve by teoreticky mohla vyuzit to co nejvice ta runa ci napeti, sfery, cokoliv co je rekl bych bohate mohlo nabidnout rpo lucernu2. moment lucerna dva ma byt vice jako mindfullness. ja si mysklim, ze pro zacatek je to dobry napad. timhle vime co se bude dit a model muzeme nechat pracovat az budeme vedet co by mel rikat, tim si pojistime to, ze budeme vedet jak to ma znit!“*
 215. **Lucerna na vrcholu hory není věrohodná, vrchol změnit; forma mokrého polena ke kritice; napětí 3.2b a 3.3d platí; z motivu jeden obraz; pokračování písku I přepsat, napřed hledat podobný obraz; je Lucerna 2 dost mindfulness?**
      (2026-12-20, k mým bodům 1, 4 a otázkám 6, 8, 9): *„vrchol. lantern se da pouzit napriklad nekde blizko chaty, ale ne ze sni nekdo jde na vrchol hor. musi se zmenit. mokre drevo. nevimjestli se mi libi forma jak to rikame. the log you add is still wet. neco jak when you add wet log in the fire. jako ukazka toho co se stane pokud? nevim jestli je to tak muzeme pouzit. kritika! 8.9.ano 4. prepis. ale napred. nemame uz podobny obraz? 6. je lucerna 2 dost mindfulness?“*
+216. **Lucernu 1 a 2 píšeme jako hotové texty, model až později (odpověď na otevřenou #56); co jde, píše se předem**
+     (2026-12-20 23:16, v session Runar-read, k otázce #56 a bodu 3 „co jde, napíšeme předem, model pustíme, až víme, jak to má znít“; předal CODE-read): *„ano, zapiš to jako odpověď na #56 3. ano souhlasim.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
