@@ -199,6 +199,14 @@
       "allowed": "A meaning that is itself a result (a thing that stopped) may show the result, if something is still open for the person in it.",
       "also_called": ["undecided moment", "open beginning", "image and continuation", "sentence 1 entry gate", "the image must not resolve", "escalation of the sentences", "what each part of the reading does", "the sand in the boot"],
       "source": "H87 · H88 · docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md sections 5 and 6 (owner 2026-12-06: much better, all of it; we must know how it should look and above all why) · docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md rows \"1 entry gate\", \"3 shift\", \"3 — how\" · docs/slepy-ctenar.md A-ERROR V1 (the sand in the boot gives it away) · owner 2026-12-19 (the images of Isa lacked what we worked out on how the sentences build)"
+    },
+    {
+      "id": "T26", "core": "4J8", "weight": "decision", "applies_to": ["single reading"], "phase": "write · check",
+      "rule": "No definition of the rune inside a reading.",
+      "understanding": "A reading says only what the rune does in its image (sentence 2 names it inside the action). What the rune means in general, its history or its poems live in the rune entry as a source for the writer, never as a sentence of the reading.",
+      "allowed": "A sentence that names the rune inside the action of the image (sentence 2).",
+      "also_called": ["defining sentence", "definition of the rune in the reading", "dictionary definition", "static meaning of the rune", "historical interpretation in the reading"],
+      "source": "H116 · H198 (owner 2026-12-19: the defining sentence does not belong in a reading) · kostra/runar.md \"strong reading\" · docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md \"meaning of the rune, static\" · docs/slepy-ctenar.md V2 (a dictionary definition of the rune is an error)"
     }
   ]
 }
