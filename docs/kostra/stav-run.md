@@ -1,7 +1,7 @@
 # Stav run (GENEROVANÉ — needitovat; `node scripts/utils/stav_runy.js --zapis`)
 
 Skládá se ze záznamu pokusů každé runy (`záznam pokusů runy (docs/runy, přípona zkouseno)`, sloupec verdiktu), z hesla (sféry a napětí) a z appky (štítky sfér).
-Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá nic schváleného. Ručně se nic nepíše; stav se mění jen tím, co se zapíše do záznamu.
+Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá nic schváleného (runa dne je odložená a hotovou sféru nepodmiňuje). Hotová runa = tři sféry, každá hotová (H212). Ručně se nic nepíše; stav se mění jen tím, co se zapíše do záznamu.
 
 ## Isa
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).
@@ -12,11 +12,11 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #26 · 2026-12-19 · image · Isa · M5 · v2 (tunes v1) · V4 · proposal · package eee87d29e6 — the same beginning *Grass has grown ar
 
 ## Kenaz
-| sféra | napětí | obraz | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
-|---|---|---|---|---|---|---|---|
-| 1 What the Light Shows | ✅ 2 | ✅ 7 · 🔶 10 | ✅ 1 · 🔶 1 | ✅ 1 | — | — | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
-| 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | — · 🔶 1 | — · 🔶 2 | ✅ 2 | ✅ 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
-| 3 Keeping the Flame | ✅ 4 | ✅ 9 · 🔶 7 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 2 | ✅ 1 · 🔶 1 | **všechny vrstvy mají aspoň jedno schválené** |
+| sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
+|---|---|---|---|---|---|---|---|---|
+| 1 What the Light Shows | ✅ 2 | ✅ 7 · 🔶 10 | — | ✅ 1 · 🔶 1 | ✅ 1 | — | — | **čtení** (napřed projít čekající nápady karty: N6, N20, N21) |
+| 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | — | — · 🔶 1 | — · 🔶 2 | ✅ 2 | ✅ 1 | **čtení** (napřed projít čekající nápady karty: N6, N20, N21) |
+| 3 Keeping the Flame | ✅ 4 | ✅ 9 · 🔶 7 | — · 🔶 2 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 2 | ✅ 1 · 🔶 1 | **čtení** (napřed projít čekající nápady karty: N6, N20, N21) |
 **Čeká na ownera** (ukázané, bez verdiktu): nic
 
 ## Tiwaz

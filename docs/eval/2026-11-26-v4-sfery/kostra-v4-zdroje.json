@@ -2624,6 +2624,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H212": {
+   "typ": "rozhodnutí",
+   "overeno": "věta ověřena najdi_v_konverzacich.js (2026-12-20 21:44, přepis 19d97179); čísla bodů podle předání CODE-read. Bod 7 je otázka (jak bez otázky, z čeho má ✦ vycházet, co bude statické) — položena dál jako R-15; bod 9 „nevím“ — R-16.",
+   "otazka": "Four groups of runes by how tension works; the trial order after Kenaz; what a finished rune is; the ✦ that was a question; the question in Lantern 2.",
+   "vyklad": "Decision. Runes fall into four groups by how their tension works: A choice (each side named by what it would lose), B a force from outside (what can be held × what goes), C two sides (between two people, each gives and loses), D time and ripening (haste costs ripeness, waiting costs the moment). The shared base for all: neither side is right and each costs something. After Kenaz: Hagalaz (B), Gebo (C), Jera (D). A finished rune is three spheres, each with one tension and one image and the whole chain. Point 7 is a question, not a decision: how to keep the liked thought without the question form, what ✦ grows from, what is static. Point 9: not decided.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "ada31961d34b",
+    "kde": [
+     "2026-12-20 21:44 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

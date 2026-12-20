@@ -7,8 +7,9 @@
 - Hotovo poznám ze `docs/kostra/stav-run.md` (skládá stroj): u Kenazu žádná sféra nemá „další krok“ a seznam „čeká na ownera“ je prázdný.
 
 ## Další krok
-- Po ownerových verdiktech V-5 až V-8: schválené do appky (obrazy EN + IS, plán vět), heslo, prompt, nasazení; schválené čtení na konvici = vzor, z něj řádky jádra (T27+).
-- Pak všechny runy na základní úrovni po vzoru Kenazu (H208); první Hagalaz a Gebo (R-2).
+- Po verdiktech V-6 až V-9: schválené do appky (EN + IS), heslo, prompt, nasazení; schválené čtení na konvici = vzor, z něj řádky jádra (T27+).
+- Kenaz do hotové runy: v každé sféře jedno čtení, ✦, Zrcadlo a Lucerna (stav run ukazuje, co chybí).
+- Pak Hagalaz (skupina B), Gebo (C), Jera (D) na základní úrovni (H212).
 
 ## Pozor na
 - Balík zdrojů hlásí MISSING i u Isy a Tiwazu (nemají schválené sféry): obrazy ani čtení se pro ně nepíšou, napřed sféry.
@@ -22,6 +23,7 @@
 - **V-9** (2026-12-20, H211, lab jádra §18) Z každého motivu v appce jeden: nechat hrnek K21 a poleno K61, vypnout K22, K23, K58, K59?
 
 ## Zodpovězeno
+- (2026-12-20) Skupiny run A–D, pořadí Hagalaz, Gebo, Jera, hotová runa = 3 sféry × 1 obraz (H212, přes CODE-read).
 - (2026-12-20) V-10: Zrcadlo konvice 3 věty; V-11: ✦ sféry 1 platí; sjednocení ✦ a Zrcadla platí (H211).
 - (2026-12-20) Body 5–16 (přes CODE-read): ✦ výrok, Zrcadlo hlubší myšlenka, otázka jen věta 4, Zrcadlo na 2 i 3 věty, po Kenazu Gebo a Hagalaz (H210).
 - (2026-12-20) V-5: „2. ano kovadlina pryc“ (H209) — K41, K42 vypnuté, v5.54 nasazená; poleno přešlo do V-9.
