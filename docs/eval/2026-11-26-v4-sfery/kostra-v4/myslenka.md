@@ -37,5 +37,11 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 | 62 | **what Rune Seeker gets after ✦ in V4** — Lantern 1 starts only from Standard | Runar-read 2026-12-13 |
 | 58 | what is saved to the journal (✦ yes, the Mirror and the Lantern nowhere) | card [navrat.md](navrat.md) |
 
+### Waiting ideas
+| no. | idea | from | how to try it |
+|---|---|---|---|
+| N14 | **✦ as a stance for the day**, not only a view | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | on Kenaz S3 next to today's ✦, the owner chooses |
+| N15 | **calibration counter-examples for ✦** (summary · advice · cliché · coaching) | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | four rejected examples in the blind reader's trial set |
+
 ## Sources
 [`../kruh-rozbor.md`](../kruh-rozbor.md) sections 10 and 15 (source of ✦, one step further) · [spreads lab](../../2026-12-06-vyklady-myslenka/README.md) (✦ in v2 spreads)

@@ -54,6 +54,8 @@ The owner accepted the dramaturgy on 2026-12-03 as a correction from Gemini (H57
 | no. | idea | from | how to try it |
 |---|---|---|---|
 | N6 | **scene with a choice:** the person chooses what to do in the image and the reading continues accordingly | owner to Gemini, `owner-slova-gemini.json` (the owner said it almost resembles a game) | one Kenaz scene with two continuations |
+| N20 | **the test *so what?*** for sentence 4 and the whole reading | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | blind reader answers it for five app readings |
+| N21 | **how a sentence is built:** a cradle of two halves, the seam between them, the last sentence must stand on its own | Gemini, matches H177 ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §2.14) | read the four sentences of one reading for seams |
 
 ## Sources
 [`../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md`](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) (sources of the sentences, a model of what we want from each sentence) · [`../pokracovani-obrazu.md`](../pokracovani-obrazu.md) · [`../retezec-gemini.md`](../retezec-gemini.md)

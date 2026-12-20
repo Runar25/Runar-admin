@@ -2497,6 +2497,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H204": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena (předala ji session Runar-tune doslova; citace ověřena); týká se labu docs/eval/2026-12-17-gemini-v4-souhrn/README.md: jeho otázky oddílu 6 owner zodpověděl už 17. 12. (H183), lab přesto dál hlásil „čeká na ownera“ a silná místa zůstala jen v něm.",
+   "otazka": "otázky v citaci jsou výtka (jak to, že to není zapsané tak, aby to všichni viděli), ne dotaz na rozhodnutí",
+   "vyklad": "The strong points and definitions gathered from Gemini are important for the whole build and must not stay in a lab where nobody sees them. Find out exactly where each belongs and write it there, so that every session sees it: into the card of its topic, as a valid row once the owner approves it, until then in the card's section of waiting ideas.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "07f197d32988",
+    "kde": [
+     "2026-12-20 00:48 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

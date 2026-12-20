@@ -2,7 +2,7 @@
 
 **Otázka:** co ze všeho, co Gemini ke V4 řekl, kostru doplní, co je slabé a které jeho texty stojí za zachování?
 **Výsledek:** oddíly 1–4 níž; 16 silných míst, 8 vzorců slabin, sbírka textů bez duplicit; 6 otázek pro ownera.
-**Stav labu:** otevřený — čeká na ownera (otázky v oddílu 6). Odkaz z rozcestníku `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, „On the table“.
+**Stav labu:** uzavřený 2026-12-20 (H204): otázky oddílu 6 owner zodpověděl 17. 12. (H183, oddíl 8); silná místa a doplňky z oddílu 1, které v kartách ještě nebyly, stojí v kartách jako čekající nápady N10–N29 (mereni, runa-dne, myslenka, sfery-a-obrazy, single, zrcadlo, lucerna, navrat, zivotni-runa); typované vazby výkladů předány session výkladů. Oddíl 4 zůstává surovina, ne zdroj.
 
 **Zadání (owner 2026-12-17, doslova):** *„projdi vsechny dokumenty od gemini, chci vsechno co se tykalo kostry V4. zivotni runa, denni runa,
 vyklady, myslenka, zrcadlo, lucerna 1,2. vsechno co rekl tak projet udelat z toho jeden kompletni navrh. zjistit slaba a silna mista. pokud

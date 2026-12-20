@@ -25,5 +25,10 @@ Reading measures 4M1–4M7: [`../kostra-v4-historie.md`](../kostra-v4-historie.m
 | 41 | **no machine runs the measures 4M1–4M6 today** — only a table in the history (4M7 has a gate in `verify_obrazy_navrh.js`). Either a gate or gone: 4M5 and 4M6 as a gate at a library commit, judges for 4M1–4M4 when a variant changes | CODE-tune 2026-12-05, D 2026-12-05 (9) |
 | 60 | there are no trials for the Mirror and the Lantern | card [zrcadlo.md](zrcadlo.md) |
 
+### Waiting ideas
+| no. | idea | from | how to try it |
+|---|---|---|---|
+| N10 | **every link of the circle has its own job and language** — check: do two links say the same thought in other words? | Gemini; owner *if you use everything up in the Mirror, the Lantern says nothing new* ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §2.1) | read the whole circle of one sphere side by side and mark a thought said twice |
+
 ## Sources
 [`../plan-testu.md`](../plan-testu.md) (the order of tests and what each one decides) · [`../test-zameny/README.md`](../test-zameny/README.md)

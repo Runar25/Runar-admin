@@ -33,6 +33,10 @@
 | N1 | **in-breath:** the Lantern once offers breath or focus, only as an image, not an instruction | owner to Gemini, `owner-slova-gemini.json` (the owner suggested some focus, or breathing exercises) | 3 Lantern 2 texts and the blind reader on instruction (E5) |
 | N8 | **four kinds of question in Lantern 2, taken in turn:** noticing a signal · measure · direction · room ("By what will today show the moment when…?" · "How much strength does this really need, against how much it gets?" · "Where would the movement turn if nobody pushed it?" · "What loosens if one thing stays unfinished today?"), so that 68 spheres do not end on one question | Gemini (summary lab 2026-12-17, section 4.6 P6); owner yes (H183) | write Lantern 2 for three spheres of Kenaz, one kind each, and read them side by side |
 | N2 | **what exactly interests you:** in the area of work and creating, the person specifies the field (a painter looking for inspiration) | same place | compare the answer with and without the specification |
+| N24 | **phase matrix as a hidden test of Lantern 1:** does the text fit both the beginning and the late, set stage? | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | read one Lantern 1 against both stages |
+| N25 | **a conditional sentence** (*When …, X happens*) as the form of Lantern 1 | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | two Lanterns 1 of one sphere, one conditional |
+| N26 | **Lantern 2 describes where attention moves, not an emotion**, so it fits the enthusiastic and the pressured alike | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | blind reader reads it as both people |
+| N27 | **two pillars of Lantern 2, only for the writer:** the brake (a pause between stimulus and reaction) and welcoming without a fight | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | check three Lanterns 2 against both |
 
 ## In the app today
 Ask: number per reading by tier — the block from the code in the card [myslenka.md](myslenka.md).

@@ -25,6 +25,8 @@
 |---|---|---|---|
 | N9 | **coverage check of a rune's Mirrors:** does each one still speak to a person who comes with direction · resistance · their own reaction · a blind spot · a resource · timing — and to a person who is doing well? Not every Mirror may end on a problem | Gemini (summary lab 2026-12-17, sections 1 and 4.4); owner yes (H183) | once the Mirrors of Kenaz exist: read the set against the seven questions, before the owner sees it |
 | N7 | **flowing narration** as the voice of the Mirror | `docs/zasobnik.md` no. 1; not into the life rune (H156) | one Mirror in both voices side by side |
+| N22 | **definition of support:** a matter-of-fact naming of a working force, a legitimate purpose or firm ground that exists before the friction shows | Gemini; owner on *support first* *this seems important to me* (H128) ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §2.2) | write the support of one Kenaz Mirror by it and compare with today's |
+| N23 | **seven forms of mirroring**, among them *confirming a process already under way* and *a question put the wrong way*, so that a rune's Mirrors do not all end on a problem | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | sort the Kenaz Mirrors by form and see which forms are missing |
 
 ## Sources
 [`../retezec-gemini.md`](../retezec-gemini.md) (the whole chain, errors, a sample) · [`../zrcadlo-lucerna.md`](../zrcadlo-lucerna.md) (📦 older step) · [`../zrcadleni-psychologie.md`](../zrcadleni-psychologie.md) (📦 research)

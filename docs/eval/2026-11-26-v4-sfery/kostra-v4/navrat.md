@@ -15,6 +15,11 @@
 |---|---|---|
 | 58 | **what is saved to the journal:** today the reading and ✦; the Mirror and the Lantern are not described anywhere | this card |
 
+### Waiting ideas
+| no. | idea | from | how to try it |
+|---|---|---|---|
+| N28 | **a note when saving** (*Save with a note*): the next draw of the same rune shows what the person dealt with then | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | a sketch of the screen for the owner |
+
 ## In the app today
 The app has a rune-of-the-day journal; it saves the reading and ✦.
 

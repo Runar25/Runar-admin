@@ -544,6 +544,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-20, k rozboru dvou vět runy dne Jera v session Runar-tune): *„2. Na to může odpovědět „to o mně není pravda“ a toho se máme vyvarovat. to by ve skutecnosti nemelo vadit. clovek sam rozhodne jestli to sedi nebo ne! mi nabizime moznosti a on se rozhoduje. nekde jsme to uz rozebirali. bylo to celkem definovane. myslim konverzace s gemini.“* · *„3.ok to je dobre vedet. chce to zapsat ze je to potencial a muzes takhle rozebrat vsechny obrazy denni runy co jsme delali, jestli tam je tohle taky schovane. stop chaosu. vsechno musi byt zapsane tak ze ho ostatni session automaticky najdou kdy se jen dotknout JERA!“* · *„5. az se bude stavet jera. ted se snazime jen hledat podklady at mame mene prazce pozdeji.“*
 203. **Postavit jedno místo pravdy o runě se stavem skládaným strojem; ukázat dávku Kenazu, na které Kenaz stojí**
      (2026-12-20, k mým otázkám 1 a 2 o řešení z labu jádra oddíl 13.4 a o dávce napětí a pokračování): *„ano postav to a ukaz mi tu davku kenaz“*
+204. **Silná místa a definice ze souhrnu Gemini nesmí zůstat v labu; zapsat je tak, aby je viděli všichni**
+     (2026-12-20 00:48, v session Runar-tune, k labu souhrnu Gemini × V4, který od 17. 12. čekal na ownera): *„1. jak to ze jsi to nevedel? jak to ze to neni zapsane tak bay to vsichni videli? tohle jsou extremne dulezite informace pro celou stavbu a jsou proste v prdeli. ja travim hodiny najit tyhle definice, zbiram material a ty ho pak ignorujes. ostatni session pracuji na vylepseni systemu. predej jim to. najdi kdo! hooky nefunguji. zjisti poradne kam to mas zapsat. jak to ma presne byt!!!!!“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

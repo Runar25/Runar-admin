@@ -56,6 +56,7 @@ attempts and their reasons: [work sheet](../../2026-12-14-encyklopedie-run/zivot
 | no. | idea | from | how to test it |
 |---|---|---|---|
 | N8 | **open fan:** a tap on a word shows 2–3 places in life with the same meaning; it fits the rune entries and spreads too (H164, H166) | work sheet section 20 | one word in part 1 of Tiwaz, three ribs, a sample in the browser |
+| N29 | **a quiet journal** (the person recognises themselves, the text does not do it for them), **the rune before and after** (a layer the single reading lacks) and an **anchor in the weeks of birth** | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §2.13) | one life rune page with the rune before and after |
 
 ## In the app today
 - Calculation from the date of birth (`calcLifeRune`, `v2/runar-runes.js`): a runic half-month with fixed dates (D 2026-09-27 (5)). A visitor sees only the calculation.

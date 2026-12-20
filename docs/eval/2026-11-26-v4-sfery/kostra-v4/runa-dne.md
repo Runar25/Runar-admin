@@ -25,6 +25,13 @@
 | — | the Gemini and GPT rules for selection and their conflicts (a template from one sentence would grow stale over time) | [`../runa-dne.md`](../runa-dne.md) section 0 |
 | — | the 14 sentences for Kenaz were written before the rule "the person recognises themselves in it" and need to be gone through again | [`../runa-dne.md`](../runa-dne.md) sections 2b, 2c |
 
+### Waiting ideas
+| no. | idea | from | how to try it |
+|---|---|---|---|
+| N11 | **rotating formats:** contrast · a signal without a command · an aphorism (not an unfinished scene) | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | three sentences for one sphere in three formats; the owner chooses |
+| N12 | **no word shared with the sphere name or the image** | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | a machine check of shared content words |
+| N13 | **every sentence has a point of friction**, otherwise it reads like a toxically positive diary | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | blind reader: what pulls against what in this sentence? |
+
 ## In the app today
 Older rune-of-the-day texts run (`supabase/functions/_shared/runa_dne_knihovna.mjs`), not V4. The app has a rune-of-the-day journal ([navrat.md](navrat.md)).
 
