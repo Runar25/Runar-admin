@@ -2482,6 +2482,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H203": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; odpovídá na mé otázky 1 a 2 z 2026-12-20 (řešení 13.4: záznam pokusů jako jediné místo, stav a seznam „čeká na ownera“ skládané strojem, kontroly při uložení, zrušit dvě ukazovací opatření; dávka Kenazu #107 a #151).",
+   "otazka": "",
+   "vyklad": "Decision. Build the one place of truth about a rune: its record of tries; from it the machine builds the state of the rune (phase, next step, what waits for the owner) and the approved texts in the entry; checks stop what is out of step when it is saved. Show the owner the batch of Kenaz items he was asked about and never answered (tensions and continuations of sentence 3).",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "36ca8bb41885",
+    "kde": [
+     "2026-12-20 00:42 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
