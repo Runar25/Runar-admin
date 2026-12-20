@@ -193,6 +193,9 @@ def blok_lane(lane):
                 os.path.join(REPO, 'docs', 'kostra', 'pokusy.json'), encoding='utf-8'))['pokusy'] if x.get('stav') == 'čeká na ownera']) or []
             if p:
                 radky.append('  pokusy cekajici na ownera (docs/kostra/pokusy.json): ' + '; '.join(p))
+        s = bezpecne(lambda: blok_stav(lane))
+        if s:
+            radky.insert(0, s)
         hlava = 'MOJE LANE: ' + lane + ' — commituj jen pod timhle jmenem, sahej jen do sve domeny (CLAUDE.md „N paralelních session“).'
     else:
         hlava = ('MOJE LANE: NEZNAMA — urci ji z toho, co owner chce (tune · read · v4 · tree · web); prvni commit `git -c user.name=\'CODE-…\'` '
@@ -201,6 +204,24 @@ def blok_lane(lane):
         if c:
             radky.append('  posledni commity vsech lane:\n' + '\n'.join('    ' + orez(l, 140) for l in c))
     return hlava + ('\n' + '\n'.join(radky) if radky else '')
+
+
+def blok_stav(lane, strop=900):
+    # Soubor stavu lane (CODE-read 2026-12-20, DECISIONS 2026-12-20 (5)): další krok a otázky ownerovi s trvalým číslem — první, co session
+    # po startu a compactu uvidí. Chybí-li, karta řekne, jak ho založit; je-li starší než poslední commit lane, řekne, ať ho přepíše.
+    p = os.path.join(REPO, 'docs', 'stav', lane + '.md')
+    if not os.path.exists(p):
+        return '  STAV LANE chybi: python -X utf8 scripts/utils/lane.py --novy ' + lane + ' (cil, dalsi krok, otazky ownerovi s cislem)'
+    t = io.open(p, encoding='utf-8').read()
+    def oddil(n):
+        m = re.search(r'^## ' + n + r'.*?$(.*?)(?=^## |\Z)', t, re.M | re.S)
+        return re.sub(r'<!--.*?-->', '', m.group(1), flags=re.S).strip() if m else ''
+    d = re.search(r'\*\*Aktualizováno:\*\*\s*(\S+)', t)
+    out = '  STAV LANE (docs/stav/' + lane + '.md, ' + (d.group(1) if d else '?') + '; prepis ho, kdyz se zmeni dalsi krok nebo otazky):'
+    out += '\n    dalsi krok: ' + ' '.join(oddil('Další krok').split())
+    o = oddil('Otázky ownerovi')
+    out += '\n    otazky ownerovi (cisluj dal od posledniho, ve zprave pis cislo): ' + (' '.join(o.split()) if o else '—')
+    return orez(out, strop)
 
 
 def ukoly_lane(lane):

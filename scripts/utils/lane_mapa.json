@@ -1,0 +1,31 @@
+{
+  "_co": "Kdo vlastní který soubor. Jeden řádek = cesta (soubor, nebo složka končící /) a lane, která ji píše. Platí nejdelší shodná cesta. Co tu není, je společné (smoke, kontroly, DECISIONS, BACKLOG, CLAUDE.md po sekcích, paměť, v2/ kromě stromu). Commit jiné lane do vlastněné cesty zastaví pre-commit; vědomá výjimka RUNAR_VLASTNIK_OK=\"<důvod>\" (zapíše se do .git/runar-vlastnik.log) a řekni to vlastníkovi. Nástroj: scripts/utils/lane.py. Proč: kontrola systému 2026-12-19, oddíl 8 (dvě session upravovaly týž soubor), DECISIONS 2026-12-20 (5).",
+  "lanes": ["CODE-tune", "CODE-read", "CODE-v4", "CODE-tree", "CODE-web"],
+  "predpona_otazek": {"CODE-tune": "T", "CODE-read": "R", "CODE-v4": "V", "CODE-tree": "S", "CODE-web": "W"},
+  "vlastnici": [
+    {"cesta": "docs/runy/", "lane": "CODE-v4", "proc": "hesla a záznamy pokusů run (DECISIONS 2026-12-20 (4))"},
+    {"cesta": "docs/eval/2026-11-26-v4-sfery/", "lane": "CODE-v4", "proc": "kostra V4, rejstřík výroků ownera, karty pojmů"},
+    {"cesta": "docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md", "lane": "CODE-read", "proc": "karta výkladů V4"},
+    {"cesta": "docs/eval/2026-12-14-encyklopedie-run/", "lane": "CODE-v4", "proc": "lab hesel run"},
+    {"cesta": "docs/eval/2026-12-17-gemini-v4-souhrn/", "lane": "CODE-v4", "proc": "souhrn Gemini × V4"},
+    {"cesta": "docs/eval/2026-12-17-hranice-pravidel/", "lane": "CODE-v4", "proc": "předáno 2026-12-19"},
+    {"cesta": "docs/eval/2026-12-19-jadro-cteni/", "lane": "CODE-v4", "proc": "jádro čtení"},
+    {"cesta": "docs/postup-zivotni-runa.md", "lane": "CODE-v4", "proc": "postup hesla a životní runy"},
+    {"cesta": "docs/postup-obraz.md", "lane": "CODE-v4", "proc": "jak psát obraz"},
+    {"cesta": "kostra/cteni-v2.md", "lane": "CODE-v4", "proc": "téma single reading (KOSTRA)"},
+    {"cesta": "RUNAR_POPISY_RUN.md", "lane": "CODE-v4", "proc": "původ hesel run"},
+    {"cesta": "RUNAR_SPREADY.md", "lane": "CODE-read", "proc": "výklady v appce"},
+    {"cesta": "docs/eval/2026-12-06-vyklady-myslenka/", "lane": "CODE-read", "proc": "lab výkladů"},
+    {"cesta": "docs/eval/2026-12-19-kontrola-systemu/", "lane": "CODE-read", "proc": "lab kontroly systému"},
+    {"cesta": "hooks/", "lane": "CODE-tune", "proc": "jak session pracují (KOSTRA)"},
+    {"cesta": "scripts/utils/pravidla_pri_dotyku.py", "lane": "CODE-tune", "proc": "hook pravidel při dotyku"},
+    {"cesta": "kostra/runar.md", "lane": "CODE-tune", "proc": "karta Rúnar (KOSTRA)"},
+    {"cesta": "kostra/slova-pro-model.md", "lane": "CODE-tune", "proc": "karta slov pro model (KOSTRA)"},
+    {"cesta": "RUNAR_PRICING.md", "lane": "CODE-tune", "proc": "tiery, ceny"},
+    {"cesta": "RUNAR_PRIVACY.md", "lane": "CODE-tune", "proc": "soukromí"},
+    {"cesta": "RUNAR_UDRZBA.md", "lane": "CODE-tune", "proc": "měsíční údržba"},
+    {"cesta": "RUNAR_TREE.md", "lane": "CODE-tree", "proc": "strom"},
+    {"cesta": "build_tree_production.py", "lane": "CODE-tree", "proc": "generuje runar-tree-prod.js"},
+    {"cesta": "web/", "lane": "CODE-web", "proc": "therunekeeper.com"}
+  ]
+}

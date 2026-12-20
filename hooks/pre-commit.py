@@ -154,22 +154,32 @@ if _cizi:
         print('       Vědomě (opravuješ její řádek)? RUNAR_CIZI_OK="<důvod>" před příkazem commitu, a řekni to té session.')
         sys.exit(1)
 
-# ── Hesla a záznamy run píše jen CODE-v4 (CODE-tune 2026-12-20 na žádost CODE-v4; owner „stop chaosu“, kniha selhání 2026-12-20) ──
-# Proč: do docs/runy/kenaz.zkouseno.md psaly za tři dny tři session (lab jádra čtení oddíl 13); stav runy se pak skládá z nesourodých zápisů
-# a nikdo neví, kdo co rozhodl. Vědomá výjimka (oprava odkazu, hromadná náhrada): RUNAR_RUNY_OK="<důvod>" — jde do .git/runar-runy.log.
-_runy_staged = [f for f in staged if f.startswith('docs/runy/')]
-if _runy_staged and _ja and _ja != 'CODE-v4':
-    _duvod = os.environ.get('RUNAR_RUNY_OK', '').strip()
+# ── Jeden vlastník souboru (CODE-read 2026-12-20, DECISIONS 2026-12-20 (5); kontrola systému oddíl 8, krok 2) ──
+# Kdo co vlastní: scripts/utils/lane_mapa.json (nejdelší shodná cesta vyhrává; co tam není, je společné). Nahrazuje bránu „docs/runy
+# píše jen CODE-v4“ (CODE-tune 2026-12-20, DECISIONS 2026-12-20 (4)) — ta je teď řádkem mapy. Proč: do docs/runy/kenaz.zkouseno.md psaly
+# za tři dny tři session a kostru V4 za týden tři session; owner pak slyšel totéž ze dvou stran. Běží PŘED skladačem stavu run níž,
+# takže hesla, která přeskládá stroj v cizím commitu (změna runar-character.js), bránu nespustí.
+# Vědomá výjimka: RUNAR_VLASTNIK_OK="<důvod>" (RUNAR_RUNY_OK platí dál) → .git/runar-vlastnik.log; řekni to vlastníkovi.
+try:
+    sys.path.insert(0, os.path.join(REPO, 'scripts', 'utils'))
+    import lane as _lane
+    _cz = _lane.cizi(_ja, staged)
+except Exception as _e:
+    print('[hook] kontrola vlastníka souboru selhala (pouštím dál, oprav scripts/utils/lane.py): ' + repr(_e)[:120])
+    _cz = []
+if _cz:
+    _duvod = (os.environ.get('RUNAR_VLASTNIK_OK', '') or os.environ.get('RUNAR_RUNY_OK', '')).strip()
     if not _duvod:
-        print('[hook] docs/runy/ (hesla a záznamy pokusů run) píše jen CODE-v4 — tenhle commit podepisuje ' + _ja + ':')
-        for _f in _runy_staged: print('       · ' + _f)
-        print('       Materiál k runě pošli CODE-v4 zprávou. Vědomá výjimka: RUNAR_RUNY_OK="<důvod>" (a řekni to CODE-v4).')
+        print('[hook] Commit podepisuje ' + _ja + ', ale nese soubory jiné lane (scripts/utils/lane_mapa.json):')
+        for _f, _v in _cz: print('       · ' + _f + '  → vlastní ' + _v)
+        print('       Materiál pošli vlastníkovi zprávou. Vědomá výjimka (oprava odkazu, hromadná náhrada, vlastník souhlasil):')
+        print('       RUNAR_VLASTNIK_OK="<důvod>" před příkazem commitu, a řekni to vlastníkovi.')
         sys.exit(1)
     try:
         _g = subprocess.run(['git', 'rev-parse', '--git-common-dir'], capture_output=True, text=True).stdout.strip()
-        with open(os.path.join(_g, 'runar-runy.log'), 'a', encoding='utf-8') as _lf:
+        with open(os.path.join(_g, 'runar-vlastnik.log'), 'a', encoding='utf-8') as _lf:
             import datetime
-            _lf.write(datetime.datetime.now().isoformat(timespec='seconds') + ' ' + _ja + ' ' + ', '.join(_runy_staged) + ' | ' + _duvod + '\n')
+            _lf.write(datetime.datetime.now().isoformat(timespec='seconds') + ' ' + _ja + ' ' + ', '.join(f + '>' + v for f, v in _cz) + ' | ' + _duvod + '\n')
     except Exception:
         pass
 
