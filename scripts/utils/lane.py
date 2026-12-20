@@ -166,6 +166,11 @@ def kontrola():
                 continue
             lane = f[:-3]
             if lane not in mapa['lanes']:
+                # Strojem skládaný přehled (první řádek „GENEROVANÉ“) není stav session; smí v docs/stav/ ležet
+                # (CODE-tune backlog-prehled.md, 2026-12-20). Ručně psaný soubor bez jména lane dál stojí.
+                with open(os.path.join(STAV, f), encoding='utf-8') as fh:
+                    if 'GENEROVANÉ' in fh.readline():
+                        continue
                 chyby.append('docs/stav/%s: není jméno lane (%s)' % (f, ', '.join(mapa['lanes'])))
                 continue
             c, v = kontrola_stavu(lane, precti_stav(lane), mapa, posledni_commit=posledni_commit(lane))
