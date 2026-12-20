@@ -170,3 +170,46 @@ sloučení. Řešení až na místě: rozdělit soubor podle vlastníka.
 3. session pro jednu runu: jádro (předáno).
 4. Já: výklady, už jen ve své lane.
 
+## 8. Je to nejlepší? Útok na řešení 21 a 22 (owner 2026-12-20: *„najdi nejlepsi reseni!! je tohle nejlepsi reseni nebo to jde jeste lepe?“*)
+### 8.1 Nová měření
+- **Mění zastavení „přečti pravidla a zopakuj“ chování?** Od 1. 11. 98 takových zastavení: **51× jsem pak zopakoval přesně týž krok,
+  14× skoro týž (shoda přes 97 %), 32× jiný, 1× nic.** Dvě třetiny zastavení tedy nic nezměnily a stály jen čas a kontext. Nejvýš třetina
+  něco změnila; jestli kvůli pravidlu, nebo z jiného důvodu, z dat nepoznám (horní mez užitku).
+- **Živý příklad 2026-12-20:** zápis tohoto oddílu zastavila nová kontrola „runa podle jména“, protože text jmenoval runu — přitom jde o
+  kontrolu systému, ne o runu.
+- **Jméno:** CLAUDE.md ř. 186 dává jméno CODE-read **dvěma** session (Runar-read i session pro jednu runu); kontrola jmen
+  (`scripts/verify_commit_identity.js` ř. 30) zná jen čtyři jména. Zmatek v tom, kdo co udělal, nevzniká ze sdílené složky, ale z jednoho
+  jména pro dvě session.
+- **11 souborů, které upravovaly obě session**, jsou soubory, u kterých nebylo jasné, komu patří (rejstřík, karty, heslo runy, pravidla
+  textu). Příčina je vlastnictví, ne sdílená složka.
+- **Vlastní kopie repa (B) má skrytou past:** `C:\Users\zkuku\CLAUDE.md` importuje CLAUDE.md z hlavní složky. Session v kopii
+  `C:\Users\zkuku\Runar-read\` by načetla obojí — pravidla z hlavní složky i ze své kopie, každé v jiném stavu. A sessions v desktopové
+  appce dnes startují v `C:\Users\zkuku`; každou by šlo přesunout jen ručně.
+
+### 8.2 Otázka 21 — lepší řešení: napřed odstranit příčinu, kopie repa až když to nestačí
+| krok | co | cena | čím se změří |
+|---|---|---|---|
+| 1 | **vlastní jméno pro každou session** (nové CODE-v4 pro session jedné runy; řádek v CLAUDE.md + jedno jméno v `verify_commit_identity.js`) | pár řádků | git log ukáže, kdo co udělal; žádná „moje“ cizí práce v kartě session |
+| 2 | **jeden vlastník každého souboru** — mapa „lane → cesty“ na jednom místě (navrženo i v labu jádra, oddíl 13.3 bod 6); commit do cizího souboru projde jen s důvodem v commitu; kontrola při commitu, ne při každém kroku | malá | počet souborů, které upravily dvě session za týden (dnes 11) |
+| 3 | **soubor stavu lane** s otevřenými otázkami s trvalým číslem (R-21) a nová session na každý úkol | malá | ztracené otázky, počet compactů |
+| 4 | **vlastní kopie repa pro lane** — jen když po krocích 1–3 zůstane víc než 0 souborů upravených dvěma session týdně | střední | totéž číslo |
+**Proč je to lepší než návrh z 7.4 (B + D hned):** řeší příčinu (jméno a vlastnictví), ne sdílenou složku; dá se vrátit; nemá past dvojího
+CLAUDE.md; nic se nestěhuje. Kopie repa zůstává jako další stupeň, ne jako první krok.
+**Ještě lépe?** Sdílené soubory, kam se jen přidává (rozhodnutí, rejstřík), po kroku 2 píše jen vlastník — konflikt čísel zmizí sám.
+**Kde to selže:** když vlastník souboru nereaguje a druhá lane čeká. Pojistka: změna s důvodem v commitu projde vždy (CLAUDE.md už dovoluje
+„cizí doména: změna minimální + co a proč“).
+
+### 8.3 Otázka 22 — lepší řešení: postupně a s měřením, ne přestavba najednou
+| krok | co | čím se změří |
+|---|---|---|
+| 1 | hook „pravidla při dotyku“: **už ukázané pravidlo neukazovat, nové ukázat bez zastavení** (stejný text přijde k výsledku nástroje); totéž pro „runa podle jména“. Jedna změna v `scripts/utils/pravidla_pri_dotyku.py` | týden: zastavení % (dnes 6 %), porušení pravidel (smoke, Stop hook, tvoje výtky) — nesmí stoupnout |
+| 2 | blokovat jen: peníze za API, tajné soubory, poškozený JS (§1), sdílený soubor bez vlastníka, push bez kontroly, heredoc se zpětným lomítkem | totéž |
+| 3 | pravidla podle souboru do oficiálních `.claude/rules/` (načtou se samy a po zhuštění znovu při dotyku); postupy do skillů; CLAUDE.md věcně a pod 15 kB; karty kostry ne importem pro všechny | velikost vždy načteného textu (dnes ~55 kB) |
+| 4 | text přidávaný ke každé tvé zprávě (dnes 4–10 kB) zkrátit na 2 kB, víc jen na vyžádání | velikost |
+| 5 | Stop hook „cizí práce“ propustí zprávu, když se owner ptá právě na to, kdo co dělá (dnes 10 z 21 výtek) | počet výtek |
+**Proč je to lepší než návrh z 7.2.2–7.2.3:** první krok je malý, vratný a změřený; teprve když porušení nestoupnou, jdou větší kroky.
+Dvě třetiny zastavení prokazatelně nic nemění, ale třetina možná ano — proto napřed připomenutí se stejným textem bez zastavení, ne zrušení.
+**Ještě lépe?** Pravidlo porušené po kroku 1 dvakrát se vrátí mezi blokující (CLAUDE.md §30).
+**Kde to selže:** připomenutí se v dlouhém výsledku nástroje přehlédne. Proto krok 3: oficiální pravidla podle souboru stojí mimo výsledky
+nástrojů a po zhuštění se načtou znovu.
+
