@@ -208,3 +208,11 @@
 - **Hranice:** věty plánu jen EN; IS čtení plán nemá.
 - **Nosič:** `scripts/verify_obrazy_navrh.js` (věta 3 bez slepého čtení nepustí) · `scripts/verify_prompt_rules_registry.js`.
 - Affected doc(s): `docs/runy/kenaz.md` (oddíl 7) · `docs/runy/kenaz.zkouseno.md` (#164, #166, #168, #172)
+
+## 2026-12-20 (13) — Kenaz: z každého motivu jeden obraz (v5.56); nasazeno
+
+- **Rozhodl:** owner 2026-12-20 (rozhodnutí, H215): *„8.9.ano“* — napětí 3.2b a 3.3d v novém znění a jeden obraz z motivu.
+- **Co:** `IMG_VYPNUTE` + K22 (hrnek u svíčky), K23 (hrnek pro hosta), K58, K59 (poleno, plameny ožijí); hrnek K21 a mokré poleno K61 zůstávají. Varianty vznikly jako srovnání 2.–3. 12. bez konce (lab jádra §18). Prompt `v5.56-kenaz-one-per-motif`, `claude-proxy` nasazen.
+- **Ověřeno:** Kenaz v kódu 33 obrazů, vypnuto 21; kontroly obrazů bez FAIL; golden: 8 spreadů jiný vylosovaný obraz, jiné řádky 0 → zlatá sada přepsaná; server = prohlížeč 40/40.
+- **Nosič:** `scripts/verify_image_pin.js` · `scripts/golden/golden_baseline.json`.
+- Affected doc(s): `docs/runy/kenaz.md` (oddíl 3 a 7) · `docs/runy/kenaz.zkouseno.md` (#75, #169)
