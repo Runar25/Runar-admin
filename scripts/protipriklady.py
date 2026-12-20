@@ -154,7 +154,7 @@ PRIPADY = [
  ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', '\nPravidlo: ' + 'x' * 10000 + '\n'),
  # 2026-12-20 (CODE-tune, DECISIONS 2026-12-20 (8)): rozpočet vždy načteného textu — nabobtnalý index paměti musí padnout, i když CLAUDE.md drží
  ('chyti', 'verify_doc_length.js', 'memory/MEMORY.md', 'append', '', '\n- [x](x.md) — ' + 'y' * 3000 + '\n'),   # 2026-11-26: CLAUDE.md ~23 KB, 6000 už strop nepřelezlo
- ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', ''.join('\nřádek pravidla %d' % i for i in range(25))),   # 2026-11-26: strop 200 řádků
+ ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', ''.join('\nřádek pravidla %d' % i for i in range(100))),   # 2026-11-26: strop 200 řádků; 2026-12-20 25 → 100 (CLAUDE.md má po zkrácení ~104 řádků)
  ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', '\nJak řekl KUKY 2026' + '-01-01: tohle.\n'),
  ('nesmi', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', '\nDůvod → RUNAR_DECISIONS.md 2026-10-21 (4).\n'),
  # kolo 3 / 4c (2026-10-11): jednorázové mutace z hlaviček kontrol převedené na opakované útoky (oprava (45))
