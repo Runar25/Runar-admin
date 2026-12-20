@@ -198,3 +198,28 @@ liší od záznamu, cizí lane v souborech runy. Nic z toho nestojí na tom, že
 (nahradí brána), ruční „stav“ v labech. **Hranice:** obsah (jestli věta sedí) stroj nepozná — to zůstává ownerovi a slepému čtenáři; brány hlídají
 jen pořadí, místo a shodu.
 **Jak to může selhat:** generátor se rozbije a tiše ukazuje starý stav → útok „prázdný záznam musí dát prázdnou tabulku“ a datum generování na stránce.
+
+## 14. Dávka Kenazu A a B: kritika, Gemini, co z toho plyne (2026-12-20, H205)
+Gemini: `https://share.gemini.google/VTzqB4bApUUf` (poslední výměna, ownerova otázka *„jak se ti líbí nebo nelíbí obrazy? slabiny a silné!“*).
+Owner k B (H205): pocit, že věc roste, je skutečnost obrazu (tříska); obrazy s botou jsou podskupina, střídají se, v nabídce jen jeden.
+
+| # | moje kritika | Gemini | ověřeno proti záznamu | návrh |
+|---|---|---|---|---|
+| A1, A2 | drží | ano | — | beze změny |
+| A3 | „touch“ ztrácí nevratnost | nechat „cut“ | souhlas | beze změny |
+| A4 | Tiwaz M1 doslova „zvolit jednu, ztratit ostatní“ | návrh ano | souhlas | *keeping it vague, where it can still be anything × giving it an outline, where it can be worked* |
+| A5 | „evening“ a „warmth“ zbytečné | návrh ano | souhlas | *the time it costs to go back to it × what cools while it waits* |
+| A6 | můj návrh banální | *staying in one's place × stepping up* | „stepping up“ je rčení | *keeping one's place × getting up so it keeps going* |
+| A7 | předávání patří Kenazu (#7 J4, #128) | druhá strana jako vlastnictví = Fehu/Gebo | Gemini má pravdu v tom, co chybí: riziko vyhasnutí (M6) | *keeping what one knows to oneself, where it can fade × passing it on, so it lives on in someone else* |
+| B1 písek | věta 1 prozradí (vzor chyby V1), owner ho chtěl nechat (H97) | NE, duplicita s B3 | duplicita vyřešena H205 (podskupina, střídání); „roste“ platí (H205) | dnešní věta 3 může zůstat; nebo *With every step the small thing feels bigger, and the foot starts to spare itself.* |
+| B2 konvice | čtenář neví, jaká práce (#88) | věta 1 obecná, věta 3 židle a papír | souhlas; #89 *…the page on the table is only half written* prošel slepým čtením | věta 1 → #89, věta 3 → *The chair is pushed back, the whistle dies, and half a sentence stays on the page.* |
+| B3 bota | drží | ANO, sjednotit osobu | souhlas | *The steps get slower, and that foot comes down only on its outer edge.* |
+| B4 vrchol | věta 1 už rozhodla (T25) | prst = mapa, ne vrchol | souhlas s mapou | *Your eyes follow the short path down to where the two ways part.*; věta 1 je otázka obrazu, ne pokračování |
+| B5 lžíce | věta 1 už řekla, že se násada ohne | opakuje větu 1, dřevo se u suku kroutí | souhlas | věta 1 končí *…you hit a knot.*; pokračování I *The knife turns at the knot, and the handle takes a bend no one planned.* II *The knife is pushed straight on, and the wood splits along the grain.* |
+| B6 tužka | drží; cena je ve druhé větvi | ANO | souhlas | beze změny |
+| B7 oheň I | nejsilnější | ANO | souhlas | beze změny |
+| B8 oheň III | dvakrát „and“ | zmizela cena | **Gemini se plete:** pokračování bez ceny je ownerův nápad (#103 *něco, co mě nic nestojí a ostatní potěší*) | *Someone reaches back for a piece of driftwood and lays it on; slowly the flames rise.* |
+| B9 svíčka | věta 1 už zapálila | žádný posun, církevní tón | kostel vybral owner (#84); posun chybí doopravdy | pokračování nepsat znovu: vánoční obraz s otevřeným začátkem už je (#85 plamen, obě pokračování prošla) |
+**Co z toho plyne:** (1) společná vada je **věta 1, která už rozhodla** (B1, B4, B5, B9) — oprava patří obrazu, ne jen pokračování; obraz a jeho dvě
+pokračování se mají opravovat spolu (vzor T25). (2) Gemini dvakrát mluví proti tomu, co owner už schválil (B8, B9), protože záznam pokusů nezná:
+jeho kritika se napřed porovná se záznamem. (3) Slepý čtenář soudí fyziku doslova; pocit je taky skutečnost (H205, T14).

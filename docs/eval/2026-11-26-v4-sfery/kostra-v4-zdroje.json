@@ -2512,6 +2512,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H205": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; odpovídá na mou dávku Kenazu B (B1 písek: slepý čtenář „písek neroste“) a na můj bod 6 (B1 a B3 skoro stejný pohyb). Sedm sfér → tři: H120 a D 2026-12-08 (6) v hesle a záznamu (S4–S7 jsou napětí pod třemi sférami); appka dál nese štítky S1–S7 (SFERY_JMENA).",
+   "otazka": "",
+   "vyklad": "Decision. What a person feels is part of what is real in an image: a grain in a boot does not grow, but the sore spot does, the way a splinter left in hurts a wider area the next day; a blind reader who rejects this as untrue physics is wrong. Images built on the same motif (something in the boot) form a subgroup of images; this holds for future images too, each added with its own wording. Images of a subgroup take turns, and only one of them is offered at a time.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "0c01ae24b377",
+    "kde": [
+     "2026-12-20 12:06 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

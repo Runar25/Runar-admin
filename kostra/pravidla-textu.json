@@ -108,7 +108,7 @@
       "id": "T14", "core": "", "weight": "decision", "applies_to": ["image"], "phase": "write · check",
       "rule": "It happens like this in the real world.",
       "understanding": "The scene could be watched happening: every thing is where it can be and does what it really does. Judged by human experience, never by our rules.",
-      "allowed": "A rare thing that does happen.",
+      "allowed": "A rare thing that does happen. How a thing feels may change while the thing does not: a grain in the boot feels bigger with every step, as a splinter left in hurts a wider area the next day (H205).",
       "also_called": ["reality check", "compare with reality", "plausibility", "plausible by human experience", "something is where it cannot be", "untrue image"],
       "source": "docs/postup-obraz.md 2.4 (owner 2026-11-14) · 5.11 (H63) · docs/slepy-ctenar.md E1, E8 (owner 2026-12-11, the whistle in the hands) · H182 · H92 (the physics must be right) · H190 (the river under the ice) · card sfery-a-obrazy.md rows \"facts\" and \"numbers and physics\" · the owner's talk with Gemini 2026-12-18"
     },
