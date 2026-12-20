@@ -15,7 +15,7 @@
       "rule": "No claim about the person.",
       "understanding": "Never state as fact what someone feels, knows, hides or lives through, or what their situation is. A claim tells the person who they are, so 'that is not true about me' would be a correction. A possibility is not a claim: Rúnar offers it and the person decides whether it fits; being free to say 'that is not my case' without feeling guilty or blind is what keeps the text fair (refusal test). A question, a wish, a possibility, a general truth, what they entered themselves, or what the runes do ('the runes remind…') is not a claim. Vague praise that fits everyone (Barnum) is not a possibility; it is a cliché (T07).",
       "allowed": "Questions; 'may you…'; a possibility the person can take or leave ('you may be short of patience when…'); general truths; the area or question the person chose.",
-      "source": "4J2 · D 2026-10-16 (5) · D 2026-12-05 (10) · owner 2026-12-20 (the person decides whether it fits; we offer possibilities) · refusal test: docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-psychologie-zrcadleni-2026-12-09.md"
+      "source": "4J2 · D 2026-10-16 (5) · D 2026-12-05 (10) · H202, owner 2026-12-20 (the person decides whether it fits; we offer possibilities) · refusal test: docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-psychologie-zrcadleni-2026-12-09.md"
     },
     {
       "id": "T03", "core": "4J3", "weight": "fixed", "applies_to": ["all"],

@@ -2467,6 +2467,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H202": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena (session Runar-tune, 2026-12-20 00:08), odpovídá na její rozbor vět runy dne Jera; „definované s Gemini“ = docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-psychologie-zrcadleni-2026-12-09.md (test odmítnutí). Provedení: T02 a karta Rúnar (38709df), semínka napětí ve všech záznamech run (93d9f72).",
+   "otazka": "",
+   "vyklad": "Decision. A possibility offered to the person is not a claim about them: that someone could answer 'that is not true about me' is not a defect, because the person decides whether it fits; we offer possibilities and the person chooses. What is still a defect is a sentence that tells the person who they are or what they feel. Tensions hidden in rune-of-the-day texts are potential material for a rune's spheres; all of them are to be written so that any session finds them by itself as soon as it touches the rune. Jera itself waits until its entry is built.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "aa50c12d9503",
+    "kde": [
+     "2026-12-20 00:08 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
