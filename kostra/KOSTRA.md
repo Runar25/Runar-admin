@@ -43,7 +43,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | rune descriptions in Czech | `RUNAR_POPISY_RUN.md` = origin only; the text under a rune in the Collection becomes the entry section "Collection text" | ORIGIN | CODE-v4 (Rúnar V4) |
 | privacy, GDPR | `RUNAR_PRIVACY.md` | STABLE | CODE-tune |
 | Vegvísir | `RUNAR_VEGVISIR.md` | POSTPONED | owner |
-| how sessions work: rules, hooks, checks | `CLAUDE.md` · carriers: `node scripts/verify_nosice.js --vypis` · monthly upkeep: `RUNAR_UDRZBA.md` | STABLE | CODE-tune |
+| how sessions work: rules, hooks, checks | `CLAUDE.md` (one sentence per rule; full text `docs/pravidla.md`) · carriers: `node scripts/verify_nosice.js --vypis` · monthly upkeep: `RUNAR_UDRZBA.md` | STABLE | CODE-tune |
 | open tasks | `RUNAR_BACKLOG.md` | — | all |
 | why something is the way it is | `RUNAR_DECISIONS.md` (7 days) + `docs/archive/RUNAR_DECISIONS-*.md` | log | all |
 

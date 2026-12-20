@@ -100,7 +100,7 @@
     {
       "oblast": "SQL a databáze",
       "cesty": ["sql/**"],
-      "docs": [{"soubor": "CLAUDE.md", "nadpis": "DB — user_profiles"}]
+      "docs": [{"soubor": "docs/pravidla.md", "nadpis": "DB — user_profiles"}]
     },
     {
       "oblast": "strom",

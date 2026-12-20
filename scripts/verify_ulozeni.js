@@ -46,7 +46,9 @@ function over(R) {
 // (E) povolená místa pro NOVÝ .md (od 2026-12-16)
 const POVOLENO = [/^kostra\/[^/]+\.md$/, /^docs\/runy\/[^/]+\.md$/, /^docs\/eval\/\d{4}-\d{2}-\d{2}-[^/]+\//, /^docs\/postup-[^/]+\.md$/,
   /^docs\/(archive|zdroje|audit|monitor|nahledy|kostra|strom|udrzba|findings|vegvisir|inbox|stav)\//, /^memory\//, /^(v2|web|supabase|sql|scripts|hooks|dverg-tarot|tree-lab[^/]*)\//,
-  /(^|\/)README\.md$/];
+  /(^|\/)README\.md$/,
+  // 2026-12-20 (CODE-tune, DECISIONS 2026-12-20 (8)): plné znění pravidel §N — CLAUDE.md nese jen jednu větu na pravidlo; česky, není obsah (§31)
+  /^docs\/pravidla\.md$/];
 // docs/stav/<lane>.md = soubor stavu lane (CODE-read 2026-12-20, DECISIONS 2026-12-20 (5)); tvar hlídá verify_lane.py
 function misto(R, nove) {
   const vady = [];

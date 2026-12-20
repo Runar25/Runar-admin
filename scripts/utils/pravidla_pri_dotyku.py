@@ -155,7 +155,9 @@ def sekce(soubor, nadpis):
 
 
 def pravidlo(n):
-    radky = cti(R + '/CLAUDE.md').split('\n')
+    # 2026-12-20 (DECISIONS 2026-12-20 (8)): plné znění § bydlí v docs/pravidla.md, CLAUDE.md nese jednu větu — ukáže se celé odsud
+    zdroj = 'docs/pravidla.md' if os.path.exists(R + '/docs/pravidla.md') else 'CLAUDE.md'
+    radky = cti(R + '/' + zdroj).split('\n')
     for i, l in enumerate(radky):
         if re.match(r'^###\s+' + re.escape(n) + r'\s', l):
             j = i + 1
@@ -276,7 +278,7 @@ def polozky(o):
     out = []
     for n in o.get('pravidla', []):
         t, a, b = pravidlo(n)
-        out.append(('CLAUDE.md ' + n, t or '⚠ ' + n + ' v CLAUDE.md nenalezeno — oprav mapu', 'CLAUDE.md', a, b))
+        out.append(('pravidlo ' + n, t or '⚠ ' + n + ' v docs/pravidla.md nenalezeno — oprav mapu', 'docs/pravidla.md', a, b))
     for d in o.get('docs', []):
         t, a, b = sekce(d['soubor'], d['nadpis'])
         out.append((d['soubor'] + ' „' + d['nadpis'] + '“', t or '⚠ sekce nenalezena — oprav mapu', d['soubor'], a, b))

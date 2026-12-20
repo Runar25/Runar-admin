@@ -16,34 +16,10 @@ Přidáváš sem fakt? Nepřidávej — patří k vlastníkovi; sem nanejvýš j
 
 ---
 
-## Pracovní rozcestník — kód, pravidla, nástroje
-**Témata (co platí o Rúnarovi, čtení, výkladech, stromu, cenách…) → `kostra/KOSTRA.md`** — jediný rozcestník obsahu (2026-12-16, přestavba).
-Tady jen to, co potřebuješ k práci: kde bydlí kód a pravidla, kde hledat a kam ukládat.
-Druh: 🔒 externě ukotveno (etymologie, IS gramatika) · 📜 vytvořený kánon (Rúnar, mytologie, hlas) · 🔄 interně rozhodnuto (tiery, ceny) · 🏛 architektonické (pravidla, lanes).
-
-| Co hledáš | Vlastník | Druh |
-|---|---|---|
-| Tiery, limity · ceny spreadů · VOCAB · SPREAD_CONFIG | `v2/runar-config.js` — **doky to NEOPISUJÍ** | 🔄 |
-| Runy, ætty, AREAS/SEEKS/INTENTIONS | `v2/runar-runes.js` | 🔒 |
-| Prompty, buildery, délky čtení, IS gramatika | `v2/runar-character.js` | 🔒 · 📜 hlas |
-| Model čtení (`SOL_MODEL`) + záloha (`MODELS`) | `supabase/functions/claude-proxy/index.ts` | 🔄 |
-| Pravidla §1+, lanes, commit prefixy | `CLAUDE.md` | 🏛 |
-| Proč pravidlo zní, jak zní (důvody, doklady, historie) · podrobnosti stavu systémů | `docs/pravidla-duvody.md` (CLAUDE.md) · `docs/archive/pamet-doklady/<jméno>.md` (paměť) · `docs/projekt-mapa.md` (na požádání) | 🏛 |
-| Proč je něco tak (datovaná rozhodnutí) | `RUNAR_DECISIONS.md` (7 dní) + `docs/archive/RUNAR_DECISIONS-*.md` | log |
-| Otevřené úkoly | `RUNAR_BACKLOG.md` | stav |
-| Měsíční údržba — postup (oblasti, otázky, pořadí) | `RUNAR_UDRZBA.md` · `scripts/utils/udrzba.py` | 🏛 |
-| Cokoli: co už víme, co owner řekl, laby, zdroje GPT/Gemini/Cowork | `node scripts/utils/uz_vime.js <pojmy>` (vše naráz; celé zprávy `najdi_v_konverzacich.js`) | stav |
-| Kam uložit vstup zvenku, náhled, lab, soukromé | `memory/working-style.md` „Kde ukládat soubory“ · `docs/zdroje/README.md` | 🏛 |
-| Dobrá věc, která se teď nehodí (nápad, text) | karta jejího tématu, oddíl „Waiting ideas“; bez tématu `docs/zasobnik.md` | stav |
-| Pravidla pro soubor (hook při dotyku) | `scripts/utils/pravidla_mapa.json` | 🏛 |
-| Prófsteinn — test čtení při stížnosti | `scripts/profsteinn.js` | 🔄 |
-| SW verze / commit / co je nasazené | `v2/sw.js` a `git log` — nikdy ne v docu | stav |
-| Dverg Tarot (karty s dvergy) — samostatný produkt mimo Rúnara | `dverg-tarot/README.md` | — |
-
-Vrstvy pravdy: co platí = karty kostry (`kostra/`), kód, `CLAUDE.md`, `memory/*.md` · podrobnosti a doklady = root `RUNAR_*.md` · historie =
-`memory/snapshots/`, `docs/archive/`, DECISIONS · intake (NENÍ pravda) = `docs/inbox/`.
-
----
+## Pracovní rozcestník
+Témata → `kostra/KOSTRA.md` · pravidla → `CLAUDE.md` (plné znění `docs/pravidla.md`) · stav mé práce → `docs/stav/<lane>.md` ·
+co už víme → `node scripts/utils/uz_vime.js <pojmy>` · kam ukládat → `memory/working-style.md` „Kde ukládat soubory“.
+Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto · 🏛 architektonické. Pravidla k souboru ukáže hook při dotyku.
 
 ## Index paměti
 - [working-style.md](working-style.md) — workflow, Python skripty, verifikace
@@ -99,13 +75,9 @@ Vrstvy pravdy: co platí = karty kostry (`kostra/`), kód, `CLAUDE.md`, `memory/
 - [windows-ui-v-en.md](windows-ui-v-en.md) — owner má Windows v EN: popisky UI anglicky; náhledy a screenshoty webu a appky v EN verzi
 - Strom (CODE-tree): [runar-trunk-incremental-rule.md](runar-trunk-incremental-rule.md) · [tree-roots-rebuild.md](tree-roots-rebuild.md)
 
-## Index snapshots — dobrovolné; historický záznam ke svému datu, ne popis dneška
-- Starší (2026-05-30 → 2026-09-26): složka `snapshots/`.
-- [snapshots/2026-10-05-vegvisir-odlozen.md](snapshots/2026-10-05-vegvisir-odlozen.md) — Vegvísir odložen
-- [snapshots/2026-10-05-lab-co-uz-vime.md](snapshots/2026-10-05-lab-co-uz-vime.md) — LAB přestavby promptu: co už je změřeno
-- [snapshots/2026-10-05-tree-proporce-strany-spicka.md](snapshots/2026-10-05-tree-proporce-strany-spicka.md) — strom: proporce, strany, špička
-- [snapshots/2026-10-07-tune-audit-zaloha.md](snapshots/2026-10-07-tune-audit-zaloha.md) — §30 hooky, v5.04, lab otázek v Asku
-- [snapshots/runar-tree-engine-lab.md](snapshots/runar-tree-engine-lab.md) · [snapshots/runar-tree-living-movement.md](snapshots/runar-tree-living-movement.md) — strom: lab enginu a živý pohyb (červen–srpen 2026)
+## Index snapshots — historický záznam ke svému datu, ne popis dneška
+- Složka `snapshots/` (2026-05-30 → 2026-10-07: Vegvísir, lab přestavby promptu, strom, audit §30); čti jen při potřebě historie.
+
 - [Bez okna s otázkou](bez-okna-s-otazkou.md) — na konci tahu wrap_up jen s recapem; otázky číslovaně do zprávy (owner 2026-11-27)
 - [Celá cesta k souboru](cela-cesta-k-souboru.md) — soubor ve zprávě ownerovi vždy celou cestou od disku, ne „t0\vyber.md“ (owner 2026-11-28)
 - [Napřed existující postup](napred-existujici-postup.md) — před měřením najdi postup (obrazy: docs/postup-obraz.md 3) a jdi podle něj; vlastní otázka pro soudce četla kánon špatně (2026-11-28)

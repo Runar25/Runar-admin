@@ -37,6 +37,20 @@ function kontrolaClaude() {
     vady.push('FAIL  CLAUDE.md má ' + radku + ' řádků, strop ' + CLAUDE_STROP_RADKY + ' — zkrať: detail k vlastníkovi (docs/projekt-mapa.md, pravidla-duvody.md, paměť), tady pravidlo + odkaz');
   if (buf.length > CLAUDE_STROP_B)
     vady.push('FAIL  CLAUDE.md má ' + buf.length + ' B, strop ' + CLAUDE_STROP_B + ' B — zkrať: důvody a historii do docs/pravidla-duvody.md, stav do docs/projekt-mapa.md');
+  // Rozpočet VŽDY NAČTENÉHO textu (2026-12-20, owner „pust se do toho“ k T-2; DECISIONS 2026-12-20 (8)): CLAUDE.md + jeho importy (@cesta)
+  // + memory/MEMORY.md se načtou každé session a po každém compactu. 2026-12-20 bylo 57 kB (pravidla se v tom ředila — definice od Gemini
+  // zapadla, kniha selhání 2026-12-20-004821); po přesunu plného znění do docs/pravidla.md 41,6 kB. Strop jen klesá: zmenšíš-li, sniž ho.
+  const VZDY_STROP_B = 43000;
+  const importy = (buf.toString('utf8').match(/(?:^|\s)@([\w./-]+\.md)\b/g) || []).map((m) => m.trim().slice(1));
+  let vzdy = buf.length, rozpis = ['CLAUDE.md ' + buf.length];
+  for (const p of importy.concat(['memory/MEMORY.md'])) {
+    const fp = path.join(ROOT, p);
+    if (!fs.existsSync(fp)) { vady.push('FAIL  CLAUDE.md importuje ' + p + ', který neexistuje'); continue; }
+    const n = fs.statSync(fp).size; vzdy += n; rozpis.push(p + ' ' + n);
+  }
+  if (vzdy > VZDY_STROP_B)
+    vady.push('FAIL  CLAUDE.md: vždy načtený text má ' + vzdy + ' B, strop ' + VZDY_STROP_B + ' B (' + rozpis.join(' · ') + ') — plné znění do docs/pravidla.md, '
+              + 'pravidlo k souboru do scripts/utils/pravidla_mapa.json, paměť se spouští místo řádku v indexu');
   buf.toString('utf8').split('\n').forEach((l, i) => {
     for (const [re, co] of CLAUDE_HISTORIE)
       if (re.test(l)) { vady.push('FAIL  CLAUDE.md:' + (i + 1) + ' historie v CLAUDE.md (' + co + ') — patří do RUNAR_DECISIONS.md / docs/pravidla-duvody.md (§28)'); break; }
