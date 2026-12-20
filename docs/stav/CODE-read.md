@@ -29,3 +29,5 @@
   napeti a to jde z nich pekne poznat“*, k Jeře *„ano to dava smysl“*. · **R-13** → *„nevím“*, nahrazena R-16. Předáno CODE-v4.
 - **R-15** ✦ psát předem? · **R-16** otázka #114 do Lucerny 2? → owner 2026-12-20 *„R-15 ano, R-16 ano … lucerna dva ma byt vice
   jako mindfullness“* a *„model muzeme nechat pracovat az budeme vedet co by mel rikat“*. Předáno CODE-v4 (i čtení, že to pro začátek odpovídá na #56).
+- **#56** (lucerna.md, kdo píše Lucernu 1 a 2) → owner 2026-12-20 *„ano, zapiš to jako odpověď na #56 … 3. ano souhlasim“*: zatím hotové
+  texty, model až budeme vědět, jak to má znít. Druhá půlka #56 (Lucerna 2 na sféru, nebo na volbu) otevřená. Předáno CODE-v4.
