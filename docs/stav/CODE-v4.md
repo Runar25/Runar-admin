@@ -17,12 +17,10 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
-- **V-6** (2026-12-20, lab jádra §19–§20, #165, #176) Čtení na konvici s obecnou Lucernou 1 a mindfulness Lucernou 2: schválit jako vzor první vlny?
-- **V-12** (2026-12-20, H215, #174) Vrchol: místo lucerny na vrcholu tvoje pochodeň K09 s pokračováním *…one the dark had hidden*?
-- **V-13** (2026-12-20, H215, #175) Písek, pokračování I: *You stop on the slope and sit down on a stone, the boot half unlaced.*?
-- **V-14** (2026-12-20, H215, lab §20) Mokré poleno nechat jako okamžik (*The log you add is still wet…*), ne jako pravidlo (*When you add…*)?
+- **V-6** (2026-12-20, lab jádra §19–§21, #165, #178) Čtení na konvici s obecnou Lucernou 1 a Lucernou 2 *Urgency and importance often arrive in the same voice…*: schválit jako vzor první vlny?
 
 ## Zodpovězeno
+- (2026-12-20) V-12, V-13, V-14: vrchol na pochodni, písek I, mokré poleno před volbou — v appce v5.57; T27 mindfulness, T28 pohyby (H217).
 - (2026-12-20) V-8, V-9: „8.9.ano“ (H215) — napětí 3.2b, 3.3d platí; K22, K23, K58, K59 vypnuté, v5.56. R-15, R-16 ano (H214).
 - (2026-12-20) V-7: „7. ok“ (H213) — písek, vrchol, mokré poleno, oheň O1 v appce, v5.55. Lucerna 1 obecně, jeviště a emoce až po 25 runách.
 - (2026-12-20) Skupiny run A–D, pořadí Hagalaz, Gebo, Jera, hotová runa = 3 sféry × 1 obraz (H212, přes CODE-read).

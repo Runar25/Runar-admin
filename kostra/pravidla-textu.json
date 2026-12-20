@@ -207,6 +207,22 @@
       "allowed": "A sentence that names the rune inside the action of the image (sentence 2).",
       "also_called": ["defining sentence", "definition of the rune in the reading", "dictionary definition", "static meaning of the rune", "historical interpretation in the reading"],
       "source": "H116 · H198 (owner 2026-12-19: the defining sentence does not belong in a reading) · kostra/runar.md \"strong reading\" · docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md \"meaning of the rune, static\" · docs/slepy-ctenar.md V2 (a dictionary definition of the rune is an error)"
+    },
+    {
+      "id": "T27", "core": "", "weight": "decision", "applies_to": ["lantern"], "phase": "write",
+      "rule": "Lantern 2 is mindfulness: a short pause of noticing, hidden in the sentence.",
+      "understanding": "Two movements: first a plain observation of how the tension of the sphere works on attention (no judging, no claim about the person), then one question for the road that leads only to noticing what is here now; it may reach for the senses. Not an instruction (breathe, pause, be present), not a calculation (cost, priority, what to put off), not a decision, and it favours neither side of the tension. Test: if the line turns into a task, a decision or an order, it is wrong; if it opens a small pause and both sides stay fair, it is right.",
+      "allowed": "Noticing through the senses (what can be heard, what is in front of you) as a question, never as a command.",
+      "also_called": ["mindfulness", "distance", "noticing", "pause between impulse and reaction", "question for the road"],
+      "source": "H217 (owner and Gemini, 2026-12-20, combined) · H123 · H214 · kostra/runar.md \"mindfulness inside\" · card lucerna.md · blind reading: *Urgency and importance often arrive in the same voice. What is pulling at you right now, before anything is done about it?* PASS"
+    },
+    {
+      "id": "T28", "core": "", "weight": "decision", "applies_to": ["lantern", "mirror", "thought"], "phase": "write",
+      "rule": "Measured by movements of the thought and their intonation, not by a count of sentences.",
+      "understanding": "The Mirror has about three movements (support, friction, what follows), the Lantern two. A movement can be a sentence or a clause after a comma, wherever the stress should fall. Each sentence carries its own tension, as a sentence of the reading does, and does not only explain.",
+      "allowed": "Two movements in one sentence joined by a comma; a movement that is a single word if the stress needs it.",
+      "also_called": ["number of sentences", "two or three sentences", "length of the Mirror", "intonation", "rhythm"],
+      "source": "H217 (owner 2026-12-20: sentences may hold commas; it comes from intonation and stress; the Mirror and Lantern sentences should be more interesting) · H211 · H210"
     }
   ]
 }

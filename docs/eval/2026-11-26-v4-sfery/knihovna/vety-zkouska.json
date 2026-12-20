@@ -2,15 +2,13 @@
  "_co": "Slepé čtení věty 3 (posun děje) ve znění, které je v appce (SFERY_VETY ve v2/runar-character.js). Pravidlo a důvod: docs/postup-obraz.md oddíl 3 bod 8. otisk = obraz + věta 3; po každé změně znovu přečíst. navrh = znění, které prošlo 2. nebo 3. kolem. Hlídá scripts/verify_obrazy_navrh.js.",
  "vety": {
   "Kenaz|pisek|0": {
-   "otisk": "f4a6286e0ff1",
-   "veta": "Carried along, the small thing grows until it sets the pace of the whole climb.",
-   "kamera": "chodec stoupá, věc roste a určuje tempo",
-   "verdikt": "opravit",
+   "otisk": "5beccfd94f8c",
+   "veta": "You stop on the slope and sit down on a stone, the boot half unlaced.",
+   "kamera": "chodec se zastaví, sedne na kámen, bota napůl rozšněrovaná",
+   "verdikt": "projde",
    "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
    "datum": "2026-12-20",
-   "pokyn": "8e76069c128f",
-   "nalez": "V1/V3: „sets the pace of the whole climb“ rozhodne celý výstup a jen jinak opakuje větu 1 (čteno dvakrát, i se starou i s novou větou 1)",
-   "ceka": "owner H206 nechal znění pokračování; po přepsání věty 1 (H213) čtenář nález zopakoval — rozhodne owner"
+   "pokyn": "8e76069c128f"
   },
   "Kenaz|konvice|0": {
    "otisk": "88a60612d1fb",
@@ -39,9 +37,9 @@
    "datum": "2026-12-11"
   },
   "Kenaz|vrchol|0": {
-   "otisk": "2e2785a2f6b1",
-   "veta": "At the edge of its light a narrow path drops away, one the dusk had hidden.",
-   "kamera": "kužel lucerny končí u úzké cesty, která padá dolů",
+   "otisk": "05d3b0f7bc96",
+   "veta": "At the edge of its light a narrow path turns off, one the dark had hidden.",
+   "kamera": "na kraji světla pochodně odbočuje úzká cesta",
    "verdikt": "projde",
    "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
    "datum": "2026-12-20",

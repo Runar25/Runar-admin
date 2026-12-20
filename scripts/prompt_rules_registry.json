@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
  "zapsano": "2026-12-20",
- "prompt_version": "v5.55-kenaz-open-images",
+ "prompt_version": "v5.57-kenaz-torch-wet-log",
  "pravidla": [
   {
    "hash": "084253a8b9d6",
@@ -238,7 +238,7 @@
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "b2f1d805285e",
+   "hash": "05af1c28f984",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz pisek.0].v3",
    "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
@@ -310,7 +310,7 @@
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "654466c96dfc",
+   "hash": "aacae3a9ac79",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz vrchol].v3",
    "zacatek": "Then one sentence that stays in the same scene and shows its other sid"

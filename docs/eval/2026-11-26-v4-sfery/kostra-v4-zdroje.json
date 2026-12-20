@@ -2701,6 +2701,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H217": {
+   "typ": "rozhodnutí",
+   "overeno": "obě zprávy čteny celé; „2. ok 3. ok“ = vrchol na pochodni K09 a písek I; „8. ano 9. ano“ = odeslat a dát do appky, zapsat definici a pravidlo o pohybech; věta o mokrém poleni je ownerovo „dobré“. Gemini QRULwDKnl5ho: definici jednou do pravidel, slepému čtenáři pravidla pisatele nedávat; polenu dát napětí.",
+   "otazka": "Define mindfulness; the sentence count of the Mirror and Lantern; the wet log; send the commit and put the torch summit and sand I into the app.",
+   "vyklad": "Decision. Mindfulness in Rúnar is a short pause of noticing what is happening now (in the person, around them, in what pulls), before any judging, fixing or reacting; it is hidden in the sentence, never an instruction, never a calculation or a decision, and it does not favour a side. The Mirror and the Lantern are measured by movements of the thought and their intonation, not by a number of sentences: a movement can be a sentence or a clause after a comma; each sentence should carry its own tension. The wet-log image stops before the choice: 'The fire is getting low, and the only log within reach is still wet.' The torch K09 carries the summit plan, and the new sand continuation I goes into the app.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "4425c4c161da",
+    "kde": [
+     "2026-12-20 23:38 session 5a1dff14",
+     "2026-12-20 23:48 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
