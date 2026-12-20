@@ -355,7 +355,7 @@ atomický upsert, úklid starších než hodina; stejně tak `use_credit` (atomi
 # RUNAR_SEGMENTACE_FaseB_CODE, RUNAR_IS_GRAMMAR_CHECK_CODE.
 
 ### 🔴 Blockery prodeje — OWNER (odloženo, trigger = **6. 9. 2026**, scheduled task `runar-launch-blockers-reminder`)
-- [ ] **Právní/DPO review** (Island/EEA) IS textů + legal-basis modelu. `RUNAR_PRIVACY.md` je pracovní podklad, ne posudek.
+- [ ] **Právní/DPO review** (Island/EEA) IS textů + legal-basis modelu. `RUNAR_PRIVACY.md` je pracovní podklad, ne posudek. **Owner 2026-12-20: *„pravnika asi resit nebudeme“*** — posudek se nezadává; zásady a souhlasy drží `RUNAR_PRIVACY.md` a kontroly (DECISIONS 2026-12-20 (7)).
   + *(CODE-tune 2026-11-02)* `prompt_state` (sáček obrazů na uživatele, F3b): v zásadách (EN/IS) zatím bez vlastního řádku — odvozené
   z čtení, jen identifikátory obrazů; posoudit, jestli ho kryje řádek čtení (RUNAR_PRIVACY.md). Export účtu: přidat po spuštění SQL.
   + *(CODE-tune 2026-11-15)* `rune_day` (text runy dne na den, sql/2026-11-15_rune_day.sql): totéž — řádek v zásadách, export účtu,
@@ -797,7 +797,7 @@ Rozcestník *(úklid 2026-10-31, owner „12. ano“)*: úkoly žijí u svých p
   strop útraty a statické soubory pryč ze Storage („Ponaučení z přetažení Supabase Free“).
 - **Právo a soukromí (owner):** posudek („Blockery prodeje“), otázky pro právníka ke krizi, sekce „Soukromí — kontrola GDPR“,
   upozornění na změnu zásad a export zpráv „Send Rúnar a line“ (obojí v „Revize nápovědy, zásad a textů“).
-- **Platby:** „Před spuštěním plateb“ + Shopify / Rapyd (čeká na volbu ownera).
+- **Platby:** „Před spuštěním plateb“ + Rapyd (owner 2026-12-20: *„pokud to pujde bude rapyd. mensi poplatky.“* — Rúnakort přímo přes Rapyd, ne přes Shopify; DECISIONS 2026-12-20 (7)).
 - **Nakonec:** „Před spuštěním projít, že všechno sedí“ (hlášení 2026-10-28), SEO a web (`og:url`, `JOURNEY_URL` v sekci webu).
 - **Termíny, které nejdou odložit:** odklad přetaženého egressu Supabase Free do 20. 11. („Ponaučení z přetažení“) · délka doců
   („Délka živých doců“, smoke ㉝ zastaví push) · staré klíče Supabase do konce 2026 (krok 9).
@@ -1000,7 +1000,7 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
   **Okno cesty** (owner přes CODE-web 2026-10-21: *„mělo by se nějak odlišit, jestli má uživatel měsíční nebo roční předplatné. asi říct you
   are here na tom místě, kde je, a ne obojí … měl bych teda vidět yearly“*): okno se otevře na kartě období, které člověk platí, a „you are
   here“ stojí jen tam (na druhé kartě ne). Totéž pole z profilu jako menu. Web „you are here“ nemá, dokud nepozná přihlášeného.
-- [ ] **Pro OWNERA — Rapyd** *(owner 2026-10-12: totéž co Shopify — dodělá se, pak JEDEN souhrnný postup)*: smí účet Agndofy prodávat přes Rapyd Hosted Checkout / odkaz k platbě na therunekeeper.com, a jaký tarif
+- [ ] **Pro OWNERA — Rapyd** *(owner 2026-10-12: totéž co Shopify — dodělá se, pak JEDEN souhrnný postup; **2026-12-20 zvolen Rapyd, „pokud to pujde“** — zbývá ověřit, že účet Agndofy smí prodávat digitální zboží přes Rapyd, DECISIONS 2026-12-20 (7))*: smí účet Agndofy prodávat přes Rapyd Hosted Checkout / odkaz k platbě na therunekeeper.com, a jaký tarif
   má Shopify Agndofy (u cizí brány Shopify bere příplatek, Basic 2 %)? Rozhodne, jestli Rúnakort půjde přes Shopify, nebo rovnou Rapyd.
   Fyzické runy jdou přes Shopify vždy. Kupovat jde pět balíčků (`CARD_PACKS`).
   **Ověřeno 2026-11-02 (CODE-web):** Shopify Payments Island nemá (help.shopify.com „Supported countries for Shopify Payments“) → obchod

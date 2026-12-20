@@ -237,3 +237,10 @@
 - **Hranice:** islandská čtení plán vět nemají (jen věta 1 je IS); měření ve čtení z appky zatím žádné.
 - **Nosič:** `scripts/verify_obrazy_navrh.js` (věty 3 se slepým čtením, obraz v appce = knihovna) · `docs/kostra/stav-run.md` (rozpor sfér heslo × appka zmizel).
 - Affected doc(s): `docs/runy/kenaz.md` (oddíl 3 a 7) · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · `docs/eval/2026-11-26-v4-sfery/knihovna/obrazy-navrh.json`
+
+## 2026-12-20 (7) — Platby přes Rapyd, posudek právníka se nezadává
+- **Rozhodl:** owner 2026-12-20 (rozhodnutí) na otázky CODE-tune: *„10. pokud to pujde bude rapyd. mensi poplatky.“* · *„11. pravnika asi resit nebudeme.“*
+- **Co:** Rúnakort se bude prodávat přímo přes Rapyd (Shopify u cizí brány přidává vlastní poplatek 0,2–2 %, BACKLOG „Pro OWNERA — Rapyd“); podmínka „pokud to půjde“ = účet Agndofy smí přes Rapyd prodávat digitální zboží. Právní/DPO posudek se nezadává; soukromí dál vede `RUNAR_PRIVACY.md` a kontroly.
+- **Hranice:** „asi“ u právníka = směr, ne zákaz; změní se novým záznamem. Ceny v `RUNAR_PRICING.md` dál počítají se Shopify ~2,9 % — přepočet až se smlouvou Rapydu.
+- **Nosič:** BACKLOG („Musí být hotové PŘED prvním cizím přihlášením“ → Platby; „Pro OWNERA — Rapyd“; „Právní/DPO review“).
+- Affected doc(s): `RUNAR_BACKLOG.md` — v tomtéž commitu.
