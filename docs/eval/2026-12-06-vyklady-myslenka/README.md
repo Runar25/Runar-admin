@@ -1266,3 +1266,97 @@ obecně „volba zavře ostatní cesty“; (3) K1 (otázka) dopadla jako „What
 
 **Co by to opravilo (návrh pro třetí kolo):** bez příkladu slova; význam run v zadání psaný tak, aby nevadil doslova; věta úderu krátká;
 síla, která drží, má udělat něco, na co pak úder dopadne; cena u těžkého středu = co je v sázce právě u těchto sil.
+
+## 36. Výklady znovu ze všeho, co máme, a podle single V4 (2026-12-20) — čeká na ownera
+**Owner:** *„zkus vzit znova vsechno co mame vymyslene, zapsane a pripravene pro spready. resili jsme kombinace vice run s tim jak bodou znit. vem
+to vsechno. analyzuj podle toho co mame pro single cteni. priprav jak by to melo vypadat a co pro to udelat. pak to zkritizuj. najdi slaba a silna
+mista. zeptej se sam sebe jestli to nejde jeste lepe a udelej.“*
+Prošlo: karta výkladů V4, tento lab (oddíly 22–35), `RUNAR_SPREADY.md` (v2), karta single, karty sfér, ✦, Zrcadla a Lucerny, heslo Kenazu
+(oddíly 2, 3, 9), skupiny run A–D (H212) a rozhodnutí z 2026-12-20 (H208–H215).
+
+### 36.1 Co od 16. 12. přibylo u single a výklady to ještě nevědí
+| single V4 dnes | rozhodnuto | co to dává výkladům |
+|---|---|---|
+| každá sféra má **napětí**: dvě férové strany, každá pojmenovaná tím, o co by přišla | H182, H184, H208 | **co je ve výkladu v sázce** — oddíl 35 bod 9 (cena obecná 3/3) neměl odkud vzít konkrétní cenu |
+| **čtyři skupiny run** podle tvaru napětí: A volba · B síla zvenku · C dvě strany · D čas a zrání | H212 | **jak** runa působí na střed (zvenku, druhou stranou, časem, volbou) |
+| ✦, Zrcadlo a Lucerny **psané předem** ke každému napětí; model až budeme vědět, jak to má znít | H214, H215 (#56) | výklad nemusí mít vlastní ✦ ani Zrcadlo — vezme je od napětí středu |
+| věta 4 = jediná otázka čtení: dvě skutečné odpovědi, váha nebo cena, nikdy anketa „A, nebo B?“ | H208 (R-5), H210 | konec výkladu (oddíl 33, K1–K4) se přimkne k tomu |
+| vstup psaný tak, jak má znít, se smí opsat (obraz z knihovny) | karta single „input taken literally“ | oddíl 35 bod 5 (opsaný vstup) přestane být vadou, když vstupem je schválené znění napětí |
+
+### 36.2 Návrh: výklad = čtení středu, na které působí ostatní runy
+1. **Střed** = středová runa **v jedné své sféře a jednom napětí** (to, co single už má schválené). Výklad začíná napětím a končí na něm (H160:
+   čtení začíná a končí silou středu; teď víme přesně, co ta síla má v sázce).
+2. **Ostatní runy nepřinášejí vlastní téma** (H160) — každá udělá něco s napětím středu: **jednu jeho stranu zdraží, nebo ji vezme z dosahu**.
+   Nikdy napětí nerozhodne (jádro 4J11, pointa ne verdikt). To je ta „reakce run“, kterou owner chtěl (H148) — a teď má obsah.
+3. **Roli dává místo, způsob dává skupina.** Místo ve výkladu říká *co* runa dělá (drží · narazí · rámuje před · rámuje po — typy vazeb N30);
+   skupina runy říká *jak*: B přijde zvenku a náhle, C přinese druhou stranu, která čeká odpověď, D dá nebo vezme čas, A postaví volbu.
+4. **Pořadí z oddílu 31:** nese → drží → narazí; úder je poslední děj, otázka stojí na jeho následku.
+5. **Konec = věta 4 single:** otázka po váze nebo ceně v bodě zlomu, dvě skutečné odpovědi, napětí zůstane otevřené.
+6. **Po čtení jako single:** ✦, nebo od Standardu Zrcadlo napětí středu (H134 varianta „psané předem ke středové runě“), Lucerny 1 a 2.
+7. **Psané předem, co jde (H214):** napětí, ✦, Zrcadlo, Lucerny (už jsou) · **vazba dvojice** do hesla runy, oddíl 9 „Beside other runes“
+   (přibývá z hotové práce, oddíl 23 bod 6). Celý text výkladu předem napsat nejde (25 × 24 × 23 trojic × sféry), proto ručně napsané
+   výklady na runách, které se staví, dají **zvuk**; model dostane hotové kusy až potom.
+
+### 36.3 Jak to zní — tři ruční trojice se středem Kenaz
+Runy, které se teď staví, jsou z každé skupiny jedna: **Kenaz A · Hagalaz B · Gebo C · Jera D** — na nich jde vyzkoušet každý způsob působení.
+Jména run v textu nejsou (appka pozná runu ze segmentů, oddíl 22 bod 4). Podle: V4, heslo Kenazu 3.2a, 3.1b, 3.1a (✅ H206), vazba Kenaz + Jera
+(heslo 9, 🔶); Hagalaz, Jera a Gebo ze statického popisu run jako dočasný vstup labu. Slepý čtenář: pokyn `docs/slepy-ctenar.md` celý,
+vzory části B (jako oddíl 31), tři kola, pokaždé nový čtenář.
+
+> **T4 — Kenaz 3.2a nese · Jera drží · Hagalaz narazí:** A shape is coming out of the material, and it is nearly there. One more cut could make it; one more cut could spoil it. So far it has been given time: worked a little, left to rest, worked again, never hurried. Then something comes from outside, uninvited, and the time is gone in a moment. The shape is the same as before; only the next cut can no longer wait. How much of the shape did the waiting make?
+
+> **T5 — Kenaz 3.1b nese · Jera drží · Gebo narazí** (Gebo na místě úderu: zkouška, že způsob dává skupina, ne místo): Something has been seen, and it cannot be unseen. It can be said aloud, or kept quiet and seen again each time it comes up. Until now it has had time: no hurry, and it became a little clearer as it waited. Then someone gives something, unasked, and a gift waits for an answer. Keeping quiet is still possible; it is just no longer the same silence. How much would keeping quiet cost, now that something has been given?
+
+**T6 — Kenaz 3.1a nese · Jera drží · Hagalaz narazí** (bez slov řemesla, podle 36.5) — **neprošlo**, poslední znění:
+> Something has come into view that was there all along. Life can go on around it while it can still be borne, or stop, and see how big it really is. So far there has been time for both: it could wait, and nothing pressed. Then a blow comes without warning, and the time to choose slowly is gone. Both ways are still open; only now neither can wait. How much of its weight did the waiting carry?
+
+| text | kolo 1 | kolo 2 | kolo 3 | jako celek (čtenář) |
+|---|---|---|---|---|
+| T4 | 1 chyba: *„was the waiting making“* (E4) → opraveno | **0** | — | jeden děj; sázka: dokončit bez pomalého času, který tvar tvořil; konec drží obě cesty |
+| T5 | 2 chyby: *„stood a little clearer“* (E4), *„from the other side“* (E2 — truchlícímu zní jako onen svět) | 2 chyby: *„every time“*, *„the other person“* bez předchůdce (E2) | **0** | jeden děj; *„it is just no longer the same silence“* nejsilnější věta; slabé: proč dar mění mlčení, je jen naznačené |
+| T6 | — | 2 chyby: *„carried on … borne … stopped“* míchá věc, činnost a váhu (E2, E3) | 2 chyby: *„Life … or stop, and see“* (E4/E2), *„did the waiting carry“* čtou lidé napůl opačně (E2) | spíš vedle sebe; sázka nejasná |
+| všechny tři | — | **stejná kostra**: „So far it has had time…“ / „Then something comes from outside, uninvited…“ / „…can no longer wait“ / „How much did the waiting…?“; *„from outside, uninvited“* doslova dvakrát | | |
+
+### 36.4 Kritika
+**Silná místa**
+1. **Cena už není obecná:** v T4 úder bere čas, na kterém stála strana „jeden řez, který to zkazí“; v T5 dar zdraží stranu „mlčet“. Slepý čtenář
+   u T4 i T5 řekl sázku jednou větou; oddíl 35 bod 9 (obecná cena 3/3) tím padá.
+2. **Konec drží obě cesty** u všech tří — úder stranu zdraží, nerozhodne. První znění T4 (*„decides what nobody wanted to decide“*) to porušilo
+   a vypadlo dřív, než šlo ke čtenáři.
+3. **Způsob dává skupina, ne místo — potvrzeno:** Gebo na místě úderu znělo jako dar, který čeká odpověď, ne jako úder.
+4. **Nic nového se nevymýšlí:** napětí, ✦, Zrcadlo i Lucerny jsou schválené u single; výklad přidá jen vazby run, a ty bydlí v hesle. Výklad a single
+   jsou jeden systém.
+5. Sedí na H214: zvuk napřed ručně, model až potom a jen s hotovými kusy.
+
+**Slabá místa**
+6. **Šablona z pevného způsobu runy** (nejvážnější, našel ji čtenář): táž runa na tomtéž místě zní pokaždé stejně — Jera vždy „so far it has had
+   time“, Hagalaz vždy „from outside, uninvited“. Kdo udělá dva výklady, uvidí kostru. To je oddíl 35 bod 6 (*strips away* 4/6) znovu, jen v ruční práci.
+7. **Abstraktní napětí bez obrazu se rozpadá:** T6 bylo moje „zlepšení“ (napětí bez slov řemesla) a neprošlo dvakrát — bez věci, na kterou se dá
+   ukázat, se míchá „co se vidí“, „co se dělá“ a „co se nese“. T4 s polovičním obrazem (tvar, řez, materiál) prošlo hned. Bod 36.5 první odrážka
+   tedy byl **špatně**; doklad je spíš pro obraz než proti němu (H160 owner nebyl jistý).
+8. **Výklady čekají na hotové runy:** střed potřebuje napětí; dnes ho má jen Kenaz (brzy Hagalaz, Gebo, Jera). Výklady rostou jen tak rychle jako runy —
+   v souladu s kartou (V4 výklady až po single).
+9. **Kdo vybere sféru a napětí středu?** U single sféru volí člověk; u výkladu se runy losují. Nerozhodnuto (karta single 17, 55).
+10. **Stejné Zrcadlo dvakrát:** kdo četl single téhož napětí, uvidí po výkladu totéž Zrcadlo.
+11. **Pět a víc run:** návrh platí pro trojici; Kříž a Podkovu nikdo nezkusil (karta „weight of the runes“; „před / po“ se čte jako předpověď, oddíl 22 bod 2).
+
+### 36.5 Jde to líp? — co jsem zkusil a co z toho plyne
+- ~~Napětí bez slov řemesla~~ — vyzkoušeno (T6), horší. **Opak platí:** střed potřebuje věc, na kterou se dá ukázat. Nejlevnější cesta, která nic
+  nového nevymýšlí: **střed výkladu dostane obraz své sféry z knihovny single** (jen jeho první polovinu, moment před rozhodnutím) a ostatní runy
+  na něj působí bez vlastního obrazu. Tím by výklad stál na stejném obraze jako single (jádro 4J4 bez výjimky) — ale je to proti směru H160, proto R-18.
+- **Proti šabloně (bod 6):** způsob runy na místě se píše ve **víc zněních a losuje se**, jako pokračování věty 3 u single (H87, H131); každá vazba
+  v hesle 9 dostane 2–3 znění. U modelu stejně: dostane jedno vylosované znění, ne popis síly.
+- **Vazba dvojice se zapisuje se způsobem i s tím, kterou stranu napětí zdražuje** (dnes má heslo 9 jen popis a typ).
+- **Kdo nese, mění, co se ukáže** (oddíl 24): obrácená trojice s Hagalazem uprostřed, až bude mít Hagalaz napětí.
+
+### 36.6 Co pro to udělat (pořadí)
+1. Owner posoudí T4 a T5 a otázky R-17 až R-19.
+2. Jakmile mají Hagalaz, Gebo a Jera napětí (staví se u single), návrh jejich vazby ke Kenazu do hesla, oddíl 9, ve 2–3 zněních (předá se tomu,
+   kdo heslo vede).
+3. Ručně: trojice se středem Kenaz s B, C, D na místě úderu, jednou bez obrazu a jednou s obrazem středu (R-18), a jedna obrácená (Hagalaz uprostřed);
+   slepý čtenář; owner.
+4. Teprve pak model (API jen s ownerovým ano): dostane napětí, vylosované znění vazeb a pořadí jako hotové kusy, ne význam run k převyprávění (oddíly 32–35).
+5. Pět run (Kříž) a druhy výkladu se jmény míst EN a IS (H135).
+
+**Hranice:** tři ruční trojice, jeden autor, jedna středová runa, Jera ve všech třech na témže místě (proto se šablona ukázala tak rychle);
+význam Jery, Hagalazu a Gebo zatím ze statického popisu run (dočasně, jen v labu); čtenáři téhož modelu, tři kola.
