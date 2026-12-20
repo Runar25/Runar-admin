@@ -552,6 +552,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-20, k mým otázkám V-1, V-2 a 3 po kritice dávky proti Gemini a záznamu, lab jádra oddíl 14): *„1. ano 2. ano 3.ano“*
 207. **Věta 3 vrcholu a ohně III se přepíše; ptá se, jestli oheň III opakuje jinou větu banky**
      (2026-12-20, k mé otázce V-3 o třech nálezech slepého čtenáře): *„4. vrchol predelat, ohen III taky! jako ze je stejna jako jina veta v bance vet?“*
+208. **Otázky R-2 až R-10 ano; obrazy, které odporují pravidlu otevřeného začátku, se přepíšou; napětí zatím 1–2 na sféru, všechny runy a nabalovat postupně**
+     (2026-12-20 20:31, v session Runar-read, k otázkám R-2 až R-10 a bodu 20 přehledu V4; předal CODE-read): *„moje odpovedi. 20. predelat aby to neodporovalo pravidlu. otazky. vse ano. projdi gemini upravy jestli davaji smysl. napeti udelame mit a budeme pridavat jak jak jsme probrali s gemini. nad kazdou otazkou se zamtysli. jestli to nejde jerste lepe!“*
+     V rozhovoru s Gemini (týž den): *„pocet napeti muze dodavat ze? ja jsem tu uz rikal predtim ,ze chci to mit na zacatek jednoduche a funkcni. 3 sceny 1,2 napeti zatim staci. udelat vsechny runy a nabalovat postupne.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

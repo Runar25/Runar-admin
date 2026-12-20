@@ -2559,6 +2559,24 @@
      "otázka"
     ]
    }
+  },
+  "H208": {
+   "typ": "rozhodnutí",
+   "overeno": "věta v chatu ověřena najdi_v_konverzacich.js (2026-12-20 20:31, přepis 19d97179); otázky R-2 až R-10 doslova z git historie docs/stav/CODE-read.md; věta z rozhovoru s Gemini podle předání CODE-read (odkaz share.gemini.google/Rq3KWBIt5r6A). R-10 („má zůstat, nebo vypnout?“) odpověď „ano“ nerozliší; čteno jako bod 20: obraz zůstává, věta se přepíše — řečeno ownerovi.",
+   "otazka": "R-2 five shifts tried on Hagalaz and Gebo · R-3 save mark on Mirror and Lantern · R-4 cost is always in the tension · R-5 question with two real answers · R-6 'you' where the image gives a role · R-7 a Mirror for each tension · R-8 rewrite 3.3d and 3.2b by what each side loses · R-9 one whole Kenaz reading approved at once · R-10 the wet-log sentence.",
+   "vyklad": "Decision. All of R-2 to R-10 yes. Images that break the open-beginning rule (T25) are rewritten so they do not: K26 summit, K27 sand; the wet-log sentence K61 is rewritten, the image stays. Tensions: one or two per sphere to start, more added later as needed; all runes are built at this basic level after the Kenaz pattern, not one rune to perfection. 'Three scenes' is unclear and is asked separately (R-11).",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "bd1d0a7fb6a2",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179",
+     "2026-12-20 20:31 session 19d97179"
+    ],
+    "nejnizsi_shoda": 0.42,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }

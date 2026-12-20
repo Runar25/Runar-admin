@@ -12,6 +12,7 @@
 | no area | **it does not name an area of life**; the stage is chosen only in Lantern 1 (H122; changes H101, H107 and H118: it used to be chosen here and the number depended on the tier) | ✅ |
 | shape | without the image, without advice and without a claim about what the person does; longer than the thought: 2–3 sentences, a starting length to be checked on samples, not a fixed limit; it does not exhaust everything and lays the ground for the Lantern (H122, H167) | ✅ |
 | who writes | written in advance, without a model (H122) | ✅ |
+| one per tension | **a Mirror is written for each tension of the sphere**, not one per sphere, in the full 2–3 sentences; with one or two tensions per sphere to start, that is two to six per rune (H208, R-7) | ✅ |
 | human situation | its place is the Mirror (H101); catalogue [`../knihovna/lidske-situace.md`](../knihovna/lidske-situace.md) | ✅ |
 | in spreads | the Mirror of a spread will be tried both generated and written in advance for the central rune (H134, card [vyklady.md](vyklady.md)) | ✅ direction |
 

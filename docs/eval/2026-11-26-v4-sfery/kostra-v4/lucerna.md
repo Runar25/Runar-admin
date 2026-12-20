@@ -25,7 +25,7 @@
 | 53 | **Lantern 1:** Gemini's style "from outside × from inside" against the lab's correction "what tells you"; each sample gets both, the owner compares | [`../retezec-gemini.md`](../retezec-gemini.md) section 3 point 2 |
 | 56 | **who writes Lantern 1 and 2:** finished texts, or the model; one Lantern 2 per sphere, or one for each choice | [`../retezec-gemini.md`](../retezec-gemini.md) section 3 point 11 |
 | 57 | **how the layer ends:** whoever stops at ✦ or Lantern 1 will not see the end of Lantern 2; proposal: a question that does not ask about what weighs on them | H128, [`../retezec-gemini.md`](../retezec-gemini.md) sections 10 and 14 |
-| 60 | there are no trials for the Mirror and the Lantern | card [zrcadlo.md](zrcadlo.md) |
+| 60 | trials of the Mirror and the Lantern exist only for Kenaz | card [zrcadlo.md](zrcadlo.md) |
 
 ### Waiting ideas
 | no. | idea | from | how to try it |

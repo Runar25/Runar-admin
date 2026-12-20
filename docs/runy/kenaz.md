@@ -34,6 +34,8 @@ No sphere of sickness, sore or fever (H8). v2 and the library still carry the la
 these three (D 2026-12-08 (6); which tension each became 🔧 by content: S5 → 3.1a, S4 → 3.3c, S6 → 3.3b, S7 → 3.3d).
 Wording of the events, situations and shadows: 🔶 (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md`, section 1 and 2). Tensions are written by
 the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): all eight approved (3.3c H182, the others H206); earlier wordings are in the record (#151, #162).
+**First wave (H208):** one or two tensions per sphere go into readings first; the others stay approved and wait. 3.1: a, b · 3.2: a, b · 3.3: c (kettle), b (beach fire); 3.3a and 3.3d wait.
+**3.2b and 3.3d are being rewritten** (H208, R-8): 3.2b names both sides by a gain, 3.3d sets a loss against a gain; the proposal names each side by what it would lose, like 3.3c.
 
 ### 3.1 What the Light Shows (v2 label S1)
 **Event:** the small reach (V1) falls on what was there all along (V2), and what is seen stays seen (V4). 👤 *light that shows something we
@@ -51,7 +53,7 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 | tension | one side | other side | state |
 |---|---|---|---|
 | a | one more cut that could make it | one more cut that could spoil it | ✅ (owner 2026-12-20, H206) |
-| b | keeping it vague, where it can still be anything | giving it an outline, where it can be worked | ✅ (owner 2026-12-20, H206; the earlier wording belonged to Tiwaz) |
+| b | keeping it vague, where it can still be anything | giving it an outline, where it can be worked | ✅ (owner 2026-12-20, H206; the earlier wording belonged to Tiwaz) · 🔶 rewrite proposed (H208): *everything it might still be × the one thing it could become* |
 
 ### 3.3 Keeping the Flame (v2 label S3)
 **Event:** care (V6) keeps the reach (V1) alive; without care it weakens. 👤 *needs food · without care it goes out again*.
@@ -59,10 +61,10 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 **Shadow:** start ten things and keep none going; or guard one and see nothing else.
 | tension | one side | other side | state |
 |---|---|---|---|
-| a | the time it costs to go back to it | what cools while it waits | ✅ (owner 2026-12-20, H206) |
+| a | the time it costs to go back to it | what cools while it waits | ✅ (owner 2026-12-20, H206) · waits (first wave) |
 | b | keeping one's place | getting up so it keeps going | ✅ (owner 2026-12-20, H206) |
 | c | a thought that would be lost | a call that will not wait | ✅ (owner 2026-12-17, H182) |
-| d | keeping what one knows to oneself, where it can fade | passing it on, so it lives on in someone else | ✅ (owner 2026-12-20, H206) |
+| d | keeping what one knows to oneself, where it can fade | passing it on, so it lives on in someone else | ✅ (owner 2026-12-20, H206) · 🔶 rewrite proposed (H208): *keeping what one knows one's own × keeping it alive in someone else* · waits (first wave) |
 
 ## 4. What the words mean here, and what they do not 🔶
 A word never stands in an entry alone (👤 owner 2026-12-15). **The image words of Kenaz (light, fire, torch) carry at most one sentence in
