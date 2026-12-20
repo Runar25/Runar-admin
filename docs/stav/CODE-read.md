@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-20 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-14
+**Poslední číslo otázky:** R-16
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -10,16 +10,15 @@
 
 ## Další krok
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
-- Odpovědi R-11, R-13 a R-14 předat CODE-v4 (vzor Kenazu, „hotová runa“, napětí podle skupin run).
+- Odpovědi R-15 a R-16 předat CODE-v4 (✦ psaná předem, otázka #114 do Lucerny 2).
 
 ## Pozor na
 - Karta výkladů V4 je moje, zbytek `docs/eval/2026-11-26-v4-sfery/` a `docs/runy/` vlastní CODE-v4 (`scripts/utils/lane_mapa.json`).
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- **R-11** (2026-12-20, „3 scény, 1–2 napětí“) Jsou „3 scény“ tři sféry, tři obrazy na sféru, nebo tři obrazy na celou runu?
-- **R-13** (2026-12-20, otázky) Má Lucerna 2 dál končit jednou otázkou na skutečný den (H123), nebo jen větou?
-- **R-14** (2026-12-20, skupiny run) Platí čtyři skupiny podle napětí (volba · síla zvenku · dvě strany · čas a zrání) a zkouška Hagalaz, Gebo, Jera?
+- **R-15** (2026-12-20, k bodu 7) ✦ psát předem ke každému napětí jako krátkou podobu jeho Zrcadla, místo aby ji skládal model?
+- **R-16** (2026-12-20, k bodu 9, místo R-13) Přesunout otázku #114 do Lucerny 2 jako její otázku na cestu (Lucerna 2 otázku drží dál)?
 
 ## Zodpovězeno
 - **R-1** (2026-12-19) třetí kolo výkladu tří run? → owner 2026-12-20 *„proč, dokud není hotový Kenaz?“* — staženo, výklady čekají na single.
@@ -28,3 +27,5 @@
   R-10 („zůstat, nebo vypnout?“) čtu jako bod 20: obraz mokrého polena zůstává, zamítnutá věta se přepíše.
 - **R-12** ✦ výrok? → owner 2026-12-20 *„myslenka ma byt to co si uzivatel ma ze cteni odnest! zrdcadlo je hlubsi myslenka! … otazka ma byt
   4 veta ne?“* a *„16. … je v tom bordel a chci to sjednotit“*. Otázka v ✦ pochází z v2 (D 2026-09-30 (8)) a do karty V4 se opsala bez rozhodnutí. Předáno CODE-v4.
+- **R-11** „3 scény“? → owner 2026-12-20 *„3 sfery, kazda jeden obraz.“* · **R-14** skupiny run? → *„tvoje rozdeleni se mi libi. je to o tom
+  napeti a to jde z nich pekne poznat“*, k Jeře *„ano to dava smysl“*. · **R-13** → *„nevím“*, nahrazena R-16. Předáno CODE-v4.
