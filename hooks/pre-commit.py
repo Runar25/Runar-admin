@@ -187,12 +187,15 @@ if _cz:
 # docs/kostra/stav-run.md (a blok schválených textů v hesle) skládá scripts/utils/stav_runy.js ze záznamů pokusů, hesel a appky. Když commit
 # nese některý vstup, složí se z INDEXU (dočasná kopie, RUNAR_ROOT) — ne z pracovního stromu, ten nese cizí necommitnutou práci — a výsledek
 # jde do téhož commitu jako prompt_skladani.mjs výš. Pracovní soubor se přepíše, jen když v něm nic jiného rozdělaného není.
-_STAV_VSTUPY = ('docs/runy/', 'v2/runar-character.js', 'scripts/utils/stav_runy.js')
+# Vstupy = všechno, co stav_runy.js čte (cti / readdirSync). 2026-12-20: 4f9c844 přidal čtení karet V4 (čekající nápady) a stav-run.md v témže
+# commitu zůstal starý — dočasná kopie karty neměla, skladač je tiše nenašel. Nový vstup skladače → sem a do _STAV_KOPIE.
+_STAV_VSTUPY = ('docs/runy/', 'v2/runar-character.js', 'scripts/utils/stav_runy.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/')
+_STAV_KOPIE = ['docs/runy', 'docs/kostra/stav-run.md', 'v2/runar-character.js', 'scripts/utils', 'docs/eval/2026-11-26-v4-sfery/kostra-v4']
 if any(f.startswith(_STAV_VSTUPY) for f in staged):
     import tempfile, shutil
     _tmp = tempfile.mkdtemp(prefix='runar-stav-')
     try:
-        _ls = subprocess.run(['git', 'ls-files', '--', 'docs/runy', 'docs/kostra/stav-run.md', 'v2/runar-character.js', 'scripts/utils/stav_runy.js'],
+        _ls = subprocess.run(['git', 'ls-files', '--'] + _STAV_KOPIE,
                              cwd=REPO, capture_output=True, text=True, encoding='utf-8').stdout.split('\n')
         _ls = [x for x in _ls if x.strip()]
         subprocess.run(['git', 'checkout-index', '--prefix=' + _tmp.replace(chr(92), '/') + '/', '--'] + _ls, cwd=REPO, check=True)
