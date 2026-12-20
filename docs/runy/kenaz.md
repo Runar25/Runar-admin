@@ -206,6 +206,15 @@ The shape text beside the glyph lives in `UI_TEXT.coll_shape.Kenaz` and is not c
 None yet.
 ### 8.3 Approved definitions
 None yet.
+### 8.4 Approved texts of the layers
+*[generated from the record of tries: approved texts by layer; do not edit]*
+Texts the owner approved, as written in the record of tries (row number in brackets; the verdict and its reason are there).
+- **reading:** *Sometimes what you add now is not a dry log but wet wood…* (#113)
+- **✦:** *What comes into view when you look just one step ahead?* (#114) · *What waits until later still takes a place in your day.* (#117)
+- **rune of the day:** *In the dark, a thing is free to be any size.* (#126) · *The fire everyone gathers at is the easiest one to leave unfed.* (#127) · *What does a light lose when another is lit from it?* (#128)
+- **Mirror:** *While a thing is in motion, direction and shape are easy to change; once it sets, every change costs far more* (#138)
+- **Lantern:** *Outside pressure for a quick close, inside room to keep it open* (#141) · *Which postponed thing takes the most quiet out of today?* (#142)
+*[end of generated]*
 
 ## 9. Beside other runes (for spreads) 🔶
 | pair | what happens | type | origin |

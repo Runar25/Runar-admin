@@ -91,6 +91,34 @@ function stav(runa, io) {
   return { runa, maHeslo: !!heslo, maZaznam: !!zaznam, sf, tab, cekaNaOwnera, app, navic, celkem: rows.length };
 }
 
+// Schválené texty vrstev (✦, runa dne, Zrcadlo, Lucerna, věty čtení) z verdiktů záznamu → blok v hesle mezi značkami. Proč: schválené kusy Kenazu
+// ležely jen v záznamu pokusů a heslo vypadalo prázdné (lab jádra oddíl 9, H200); blok se skládá, takže se se záznamem nerozejde.
+const ZNACKA_OD = '*[generated from the record of tries: approved texts by layer; do not edit]*', ZNACKA_DO = '*[end of generated]*';
+const DRUHY_TEXTU = [['single', 'reading'], ['thought', '✦'], ['rune of the day', 'rune of the day'], ['mirror', 'Mirror'], ['lantern', 'Lantern']];
+function blokSchvalenych(runa, io) {
+  io = io || { cti };
+  const rows = radkyZaznamu(io.cti('docs/runy/' + runa.toLowerCase() + '.zkouseno.md')).filter((r) => r.runa === runa && r.stav === 'ok');
+  const o = [ZNACKA_OD, 'Texts the owner approved, as written in the record of tries (row number in brackets; the verdict and its reason are there).'];
+  for (const [druh, jm] of DRUHY_TEXTU) {
+    const rr = rows.filter((r) => r.druh === druh);
+    if (!rr.length) continue;
+    // jen schválený TEXT (kurzíva ve štítku), ne komentář k verdiktu — heslo je zdroj obsahu, pravidla pro texty v něm hledají vzory
+    const texty = [];
+    for (const r of rr) for (const m of r.label.matchAll(/\*([^*]{8,})\*/g)) texty.push('*' + m[1].trim() + '* (#' + r.n + ')');
+    if (texty.length) o.push('- **' + jm + ':** ' + texty.join(' · '));
+  }
+  if (o.length === 2) o.push('- nothing approved yet');
+  o.push(ZNACKA_DO);
+  return o.join('\n');
+}
+function hesloSBlokem(runa, io) {
+  io = io || { cti };
+  const h = io.cti('docs/runy/' + runa.toLowerCase() + '.md');
+  if (!h || h.indexOf(ZNACKA_OD) < 0) return null;
+  const i = h.indexOf(ZNACKA_OD), j = h.indexOf(ZNACKA_DO, i);
+  return h.slice(0, i) + blokSchvalenych(runa, io) + h.slice(j + ZNACKA_DO.length);
+}
+
 function md(st) {
   const o = [];
   o.push('## ' + st.runa);
@@ -148,12 +176,17 @@ function test() {
 if (require.main === module) {
   const a = process.argv.slice(2);
   if (a.includes('--test')) test();
-  else if (a.includes('--zapis')) { fs.writeFileSync(ROOT + VYSTUP, vystup()); console.log('zapsáno: ' + VYSTUP); }
+  else if (a.includes('--zapis')) {
+    fs.writeFileSync(ROOT + VYSTUP, vystup()); console.log('zapsáno: ' + VYSTUP);
+    for (const r of runy()) { const n = hesloSBlokem(r); if (n !== null && n !== cti('docs/runy/' + r.toLowerCase() + '.md')) { fs.writeFileSync(ROOT + 'docs/runy/' + r.toLowerCase() + '.md', n); console.log('zapsáno: heslo ' + r + ' (schválené texty)'); } }
+  }
   else if (a.includes('--over')) {
+    const zastarale = runy().filter((r) => { const n = hesloSBlokem(r); return n !== null && n !== cti('docs/runy/' + r.toLowerCase() + '.md'); });
+    if (zastarale.length) { console.log('FAIL  stav run: schválené texty v hesle ' + zastarale.join(', ') + ' neodpovídají záznamu pokusů — node scripts/utils/stav_runy.js --zapis'); process.exit(1); }
     const teď = vystup(), soubor = cti(VYSTUP);
     if (soubor === teď) { console.log('OK    stav run: ' + VYSTUP + ' sedí se záznamy pokusů, hesly a appkou'); process.exit(0); }
     console.log('FAIL  stav run: ' + VYSTUP + ' neodpovídá záznamům (něco se zapsalo a stav se nepřesložil) — node scripts/utils/stav_runy.js --zapis'); process.exit(1);
   } else if (a[0]) console.log(md(stav(a[0])));
   else console.log(vystup());
 }
-module.exports = { stav, md, vystup, radkyZaznamu, sferyHesla };
+module.exports = { stav, md, vystup, radkyZaznamu, sferyHesla, blokSchvalenych };
