@@ -1,6 +1,6 @@
 # Kontrola systému: co mě brzdí, co má obsahovat jádro, co změnit (CODE-read, Runar-read, 2026-12-19)
 
-**Stav labu:** otevřeno — čeká na ownera (oddíl 6). Vlastní jen tuhle kontrolu a návrh; pravidla, hooky a CLAUDE.md vlastní CODE-tune,
+**Stav labu:** otevřeno — řešení v oddílu 7 čekají na ownera (otázky ve zprávě 2026-12-20). Vlastní jen tuhle kontrolu a návrh; pravidla, hooky a CLAUDE.md vlastní CODE-tune,
 jádro čtení (`kostra/pravidla-textu.json`, řádky pro čtení) vede session pro jednu runu (`kostra/KOSTRA.md` ř. 28).
 **Otázka:** co v systému brzdí práci session, co má obsahovat jádro čtení a jak toho docílit, co změnit.
 **Výsledek:** smoke 125/125; brzdí hlavně jedna session na měsíce (48 compactů), 55 kB vždy načteného textu, 6 % volání zastavených kontrolou a sdílený pracovní strom; jádro je úplné jen pro obraz a balík zdrojů jinde hlásí tichou zelenou; návrh změn v oddílu 5.
@@ -75,3 +75,98 @@ věděla mezi řádky — stojí to na dobrém souboru „kde jsem“ · změna 
 
 ## 6. Otázky na ownera
 Ve zprávě ownerovi 2026-12-19.
+
+## 7. Řešení (owner 2026-12-20: body 1–3 priorita, jádro → session pro jednu runu, bod 5 a otázka 20 projít do hloubky)
+**Zadání doslova:** *„kazda session je schopna udellat kontolu IS!!! na kazdy bod ktery jsi mi dal mi najdi reseni!! pak se sam sebe zeptej
+jestli to nejde jeste lepe!! body 1,2 a 3 vidim jako absolutni prioritu! … jadro predej Runar čtení, bude se o nej starat! 5. tohle je urcite
+dobry zacatek. kazdy bod projdi a hledej nejlepsi reseni!!! 20. … hledaj na internetu. najdi alesopon 3 reseni analyzuj je, popripade
+pouzij jejich kombinace a najdi nejlepsi reseni. pak se sam sebe zeptej jestli to nejde jeste lepe!!!!!“*
+**Hotovo hned:** jádro předáno session pro jednu runu (zpráva 2026-12-20 s rozborem oddílu 4 a deseti rozpory). IS: každá session kontroluje islandštinu
+sama (CLAUDE.md §2); hlášení se Sigrún jsem neměl posílat dál, ale ověřit sám.
+**Nová měření pro řešení:** z 69 zastavení za týden je **39 (57 %) „přečti pravidla a zopakuj“** (často pravidla už ukázaná), 10 pastí
+v příkazu, 9 „podobná místa v kánonu“, 4 „přečti soubor před agentem“, 5 hlídač API a slov; z 21 výtek Stop hooku 10 „cizí práce“,
+6 „schovaná otázka“, 4 „návrh bez dohledání“. Všechny session běží ze složky `C:\Users\zkuku`, ne z repa; tři kontroly mají cestu k repu
+napevno (`scripts/utils/pravidla_pri_dotyku.py`, `hooks/claude/runar-zprava-check.py`, `hooks/claude/tree-guard.sh`). `.git` má 996 MB.
+Zdroje rešerše: code.claude.com/docs (best-practices, memory, hooks, worktrees, desktop, agent-teams, context-window),
+anthropic.com/engineering (effective-harnesses-for-long-running-agents, effective-context-engineering-for-ai-agents), git-scm.com/docs/git-config;
+praktické zkušenosti mimo Anthropic označené.
+
+### 7.1 Bod 1 — systém hlásí zelenou, kde nemá
+| problém | řešení | jde to lépe? |
+|---|---|---|
+| balík zdrojů hlásí „nic nechybí“ u ✦, Zrcadla a Lucerny | předáno session pro jednu runu s jádrem (MISSING, když část nemá platnou stavbu nebo vzor) | ano: každá kontrola dostane útok „prázdný vstup musí spadnout“ v `scripts/protipriklady.py` (systém to už umí, jen tahle kontrola ho nemá) |
+| hlášení visí 33 dní jako varování, které nikdo nečte | varování má vlastníka (lane) a stáří; po 7 dnech se z něj stane chyba jen pro push té lane | ano: varování jde rovnou do „kde jsem“ dané lane (7.2.1), takže ho session vidí při startu, ne jen ve smoke |
+**Otázka sobě:** nezastaví to práci kvůli starým drobnostem? **Odpověď:** jen push vlastní lane a jen u varování s vlastníkem; ostatní lane běží.
+
+### 7.2 Bod 2 — co brzdí (šest příčin)
+**7.2.1 Jedna session na měsíce (48 compactů).**
+Možnosti: (a) dál jedna session, řízené zhuštění (`/compact` se zadáním) · (b) nová session na každý úkol, stav v souboru · (c) postup
+Anthropicu pro dlouhou práci: soubor postupu + seznam úkolů v JSON + git log, jeden úkol naráz.
+**Volba: (b) + (c).** Každá lane má jeden krátký soubor `docs/lane/<lane>.json` (přepisuje se, nepřidává): cíl, rozdělaná věc, poslední
+commit, další krok, **otevřené otázky ownerovi s trvalým číslem** (např. R-20). Karta po startu ho ukáže. Úkol skončí pushem a session
+končí s ním; nová session začne z toho souboru a z git logu.
+**Jde to lépe?** Ano: soubor má strop (např. 40 řádků), jinak z něj bude další nekonečný dokument (varování z rešerše); otázky v JSON
+odpadnou, jakmile owner odpoví — Stop hook už čísluje otázky, umí je tam i zapsat.
+**Riziko:** nová session neví, co stará věděla mezi řádky. Proto do souboru patří i „pozor na“ (max 5 bodů).
+
+**7.2.2 Vždy načteno ~55 kB.**
+Možnosti: (a) zkrátit CLAUDE.md · (b) pravidla podle cesty (`.claude/rules/` s `paths:` — načtou se, až session sáhne na ty soubory) ·
+(c) postupy do skillů (načtou se, až je úkol potřebuje).
+**Volba: všechny tři.** CLAUDE.md: jen pravidla bez výjimky a lanes (cíl pod 15 kB). Karty `kostra/runar.md` a `kostra/KOSTRA.md` nejsou
+import pro všechny, ale pravidlo podle cesty pro obsahové soubory (texty, karty, hesla). Postupy (kontrola IS §2, hlášení §29, pokus přes
+API §30, obraz, heslo runy) jako skilly.
+**Už jednou nalezeno:** 2026-12-15 lab kostry (`docs/eval/2026-12-15-kostra-runara/README.md` oddíl 8) zapsal, že hook při dotyku ukazuje pravidla podle cesty, ne podle práce, a jeden zápis vyvolal stěnu ~15 000 znaků; řešení nepřišlo.
+**Jde to lépe?** Ano: dnešní hook „pravidla při dotyku“ dělá totéž co (b), jen tak, že zastaví a nechá opakovat. Oficiální pravidla podle
+cesty ho nahradí bez zastavení → zmizí i 57 % zastavení z 7.2.3.
+**Riziko:** pravidlo potřebné všude se přesune do pravidla podle cesty a přestane platit; ověřit příkazem `/context` po změně.
+
+**7.2.3 Kontroly zastavují (6 % kroků).**
+Možnosti: (a) zrušit preference · (b) blokující připomenutí → neblokující (doplní text k výsledku nástroje) · (c) pomalé kontroly na pozadí.
+**Volba: (a) + (b).** Blokovat jen to, co nesmí nastat nikdy: peníze (API), tajné soubory, poškození JS (§1), sdílené soubory bez
+vlastníka, push bez smoke, heredoc se zpětným lomítkem (skutečná chyba). „Přečti a zopakuj“ (39×) → pravidla podle cesty (7.2.2).
+„cd && …“ (past) → povolit příkazy v nastavení, ne zastavovat. „Podobná místa v kánonu“ → neblokující nápověda.
+**Jde to lépe?** Ano: z výtek Stop hooku je 10 z 21 „cizí práce“ — vzniká z toho, že session dělá cizí práci (7.3.2); vyřeší se u kořene.
+**Riziko:** neblokující připomenutí se přehlédne. Pravidlo z §30 platí dál: porušené podruhé → zase blokovat.
+
+**7.2.4 Víc session v jedné pracovní složce, dvě pod stejným jménem** — viz otázka 20 (7.4).
+
+**7.2.5 Moc míst (500 dokumentů, 102 labů).**
+Volba: uzavírat laby (výsledek do karty, lab „uzavřeno“), BACKLOG rozdělit po lane; kontrola vypíše laby bez změny stavu 14 dní.
+**Jde to lépe?** Ano: méně labů vzniká, když session nezakládá lab na cizí téma (7.3.2) — tenhle týden jsem já založil dva laby na téma čtení.
+
+**7.2.6 Moc důrazu (25 výskytů v CLAUDE.md).**
+Volba: přepsat CLAUDE.md věcně, bez ⭐ ⚠️ a VELKÝCH písmen; důvod u pravidla jedním odkazem. Jde spolu se 7.2.2.
+
+### 7.3 Bod 3 — moje slabiny
+| slabina | řešení | jde to lépe? |
+|---|---|---|
+| přeháním pravidla | pravidlo pro obsah nikdy samo neodmítá: jen „podívej se“, rozhoduje vzor od ownera (dvojice prošlo/neprošlo); méně důrazu (7.2.6) | ano: každé pravidlo se zkouší na sadě vět s ownerovým verdiktem (začátek: `docs/eval/2026-12-17-hranice-pravidel/sada.json`, předáno s jádrem) |
+| vyjíždím z tématu | mapa „lane → cesty“ na jednom místě; commit mimo své cesty se zastaví, dokud v něm není důvod (CLAUDE.md už dovoluje „cizí doména: změna minimální + co a proč“) | ano: vlastní kopie repa pro lane (7.4) — cizí soubor má session fyzicky jinde |
+| ztrácím otevřené otázky | otázky s trvalým číslem v souboru lane (7.2.1); tvoje „16. ano“ se přiřadí k té pravé 16 | ano: číslo nese i lane (R-16), takže se otázky dvou session nepletou |
+| ptám se na to, co mám zjistit sám | před otázkou: dohledat (`uz_vime` už hlídá) + napsat, co chybí v kánonu; nejvýš 2 otázky ve zprávě | ano: otázka jen na to, co je opravdu tvoje rozhodnutí (obsah, vkus, priority) — tvar hesla, kontrola IS a podobné si session rozhodne sama |
+| dlouhé zprávy s postupem | výsledek první, postup jen v labu; strop délky zprávy (např. 2 500 znaků) hlídá Stop hook, víc = odkaz na lab | ano: zpráva má pevný tvar — výsledek, max 5 bodů, otázky |
+
+### 7.4 Otázka 20 — víc session na jednom repu (čtyři řešení z rešerše)
+| řešení | výhody | nevýhody | cena |
+|---|---|---|---|
+| **A worktree pro každou session** (přepínač v desktopové appce, `.claude/worktrees/`) | oficiální, sdílí `.git` (1 GB se nekopíruje), vlastní index → žádná cizí staged práce | kontroly se v desktopu načítají z hlavní složky a o worktree vědí jen z `cwd` → tři kontroly s cestou napevno přepsat; vlastní jméno v gitu jen přes `extensions.worktreeConfig` (neověřeno s Claude Code); chybí gitignored soubory (`_patch_*.py`, data) | střední |
+| **B vlastní kopie repa pro lane** (`git clone --local`, např. `C:\Users\zkuku\Runar-read\`) | úplně oddělené, vlastní jméno `git config --local user.name CODE-read`, žádné zámky, místní klon používá pevné odkazy (málo místa) | víc pull/push; kontroly s cestou napevno přepsat na „repo, ve kterém session pracuje“; session musí startovat v té složce | nízká až střední |
+| **C jedna hlavní session + pomocníci v worktree / týmy agentů** | pomocníci si nesahají do souborů | týmy jsou podle Anthropicu pokusné, stojí víc tokenů; nesedí na dlouhé lane, které mluví s tebou | — (nevhodné) |
+| **D hlídač vlastnictví souborů** (mapa lane → cesty, sdílený soubor má jednoho vlastníka) | deterministické, řeší i přepisování v jedné složce | samo o sobě neřeší cizí staged práci ani jméno | nízká |
+**Nejlepší kombinace: B + D + vlastní soubor stavu (7.2.1).** Proč B před A: jméno v gitu a oddělení fungují standardně bez neověřených
+voleb; kontroly stačí upravit jednou (repo podle složky session). D řeší soubory, které chtějí dvě lane (rejstřík výroků, DECISIONS,
+pravidla textu): jeden vlastník, ostatní píšou zprávou — nebo se sdílený soubor rozdělí po lane (např. čísla výroků s předponou lane).
+**Jde to ještě lépe?** Ano, ve třech věcech: (1) karta po startu zkontroluje, že kopie lane není pozadu za GitHubem, a sama stáhne
+změny; (2) sdílené soubory, kam se jen přidává (DECISIONS, rejstřík), dostanou jeden záznam = jeden soubor, pak se při sloučení nepřou;
+(3) paměť (`memory/`) je dnes sdílená přes junction pro všechny — zápis jen přes `commit_vlastni.py` (už je), přepis cizí položky hlídat.
+**Jak to ještě může selhat:** dvě lane potřebují tentýž soubor kódu (`v2/runar-character.js`): oddělené kopie konflikt jen odloží na
+sloučení. Řešení až na místě: rozdělit soubor podle vlastníka.
+
+### 7.5 Pořadí a kdo
+1. Ty: rozhodnout 7.4 (B + D) a 7.2.1–7.2.3 (otázky ve zprávě).
+2. CODE-tune (vlastní pravidla, kontroly a CLAUDE.md): kontroly bez cesty napevno → kopie repa pro lane a jména → mapa lane → cesty →
+   soubor stavu lane → pravidla podle cesty a skilly → zúžit blokování → přepsat CLAUDE.md. Každý krok změřit tím, co je v oddílu 2
+   (velikost načteného textu, % zastavení, compacty).
+3. session pro jednu runu: jádro (předáno).
+4. Já: výklady, už jen ve své lane.
+
