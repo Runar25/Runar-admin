@@ -39,5 +39,11 @@ v2 runs: places, conclusions and ✦ under each spread. Owned by `RUNAR_SPREADY.
 | — | trials 2–4 (Mirror of a spread; 249 real questions; Crossroads with a stage) wait until it is clear what a spread looks like | spreads lab section 0 C |
 | 64 | Postpone Bridge until the reading has the input "who are the two sides" (H133), and keep trying only Compass and Crossroads? | spreads lab section 18 |
 
+### Waiting ideas
+| no. | idea | from | how to try it |
+|---|---|---|---|
+| N30 | **typed links in a spread:** each rune around the centre stands to it in one named kind of link (before · after · friction · scale · balance), so the writer knows what the rune does with the centre force. The kinds already exist for rune entries (`docs/postup-zivotni-runa.md` section 11, point 5); new is using them as the role of a place in a spread | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1, row "výklady", [ZR] E:33) | the three-rune stage: the same runes once with the kind of link given to the writer, once without; blind reader: does the third rune still turn into a strike of its own (spreads lab sections 31–35)? |
+| N31 | **Yggdrasil by levels:** a spread of 7–9 runes read in three layers (roots, trunk, crown), each layer a small text of its own, the whole one flow | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1, [VM] VR:36; spreads lab around line 872 agrees) | after the five-rune stage: one Yggdrasil written in three layers vs one long text; does the reader keep the thread (blind reader) and is each layer about the centre? |
+
 ## Sources
 [spreads lab](../../2026-12-06-vyklady-myslenka/README.md) (section 22 summary of the Compass; sections 1–21 history, invalid ⛔) · [conclusions of the spreads](../../2026-12-05-zakazy-audit/zavery-spreadu.md)
