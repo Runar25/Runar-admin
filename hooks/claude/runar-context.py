@@ -290,6 +290,31 @@ def blok_kostra_v4():
             'nový pojem = řádek On the table:\n' + '\n'.join('  ' + x for x in radky[:8]))
 
 
+# NOVÁ SESSION (2026-12-20, owner k T-4 „cokoliv co vas zrychli“, DECISIONS 2026-12-20 (9)): jedna session běžela měsíce — přepis
+# 838 MB, 6 compactů za týden; hooky nestíhaly číst přepis a po každém compactu se ztrácí detail. Karta proto doporučí novou session,
+# když přepis přeroste NOVA_MB, nebo když je dnes NOVA_COMPACTU. compactů. Stav práce nese docs/stav/<lane>.md, takže nová session naváže.
+NOVA_MB, NOVA_COMPACTU = 300, 3
+def blok_nova_session(cesta, lane):
+    mb = os.path.getsize(cesta) / 1048576 if cesta and os.path.isfile(cesta) else 0
+    n = 0
+    if SID:
+        f = os.path.join(LANE_DIR, SID + '.compacty-' + datetime.date.today().isoformat())
+        try: n = int(io.open(f, encoding='utf-8').read().strip() or 0)
+        except Exception: n = 0
+        if ZDROJ == 'compact':
+            n += 1
+            try:
+                os.makedirs(LANE_DIR, exist_ok=True); io.open(f, 'w', encoding='utf-8').write(str(n))
+            except Exception: pass
+    if mb < NOVA_MB and n < NOVA_COMPACTU:
+        return ''
+    proc = ('přepis má ' + str(int(mb)) + ' MB' if mb >= NOVA_MB else '') + (' · ' if mb >= NOVA_MB and n >= NOVA_COMPACTU else '') \
+        + (str(n) + '. compact dnes' if n >= NOVA_COMPACTU else '')
+    return ('🔁 DOPORUČ OWNEROVI NOVOU SESSION (' + proc + '): dokonči rozdělaný krok, přepiš docs/stav/' + (lane or '<lane>') + '.md (další krok, '
+            'otázky) a napiš mu, ať otevře novou session se zadáním „pokračuj podle docs/stav/' + (lane or '<lane>') + '.md“ — v dlouhém '
+            'přepisu se ztrácí detail a hooky ho čtou pomaleji.')
+
+
 def sestav():
     p = bezpecne(precti_prepis) or {'owner': [], 'ja': None, 'lane': None, 'cesta': None}
     lane = p.get('lane') or lane_z_cache()
@@ -303,7 +328,7 @@ def sestav():
     if ZDROJ in ('compact', 'resume'):
         hlava += ('\n⚠️ PRAVE PROBEHL COMPACT/RESUME: srovnej se s tim, co owner rekl a na co jsem se ptal (nize), DRIV nez cokoli udelas.'
                   + (' Cely prepis: ' + p['cesta'] if p.get('cesta') else ''))
-    casti = [hlava]
+    casti = [hlava, bezpecne(lambda: blok_nova_session(p.get('cesta') or _prepis_cesta(), lane))]
     if ZDROJ in ('compact', 'resume'):
         casti += [bezpecne(lambda: blok_owner(p['owner'])), bezpecne(lambda: blok_ja(p['ja']))]
     casti += [bezpecne(lambda: blok_lane(lane)), blok_pravidla(lane), bezpecne(blok_kostra_v4), bezpecne(blok_fakta)]

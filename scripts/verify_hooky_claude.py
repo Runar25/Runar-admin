@@ -254,6 +254,14 @@ def over(d):
         p = prepis('1. Hotovo.'); soubory.append(p)
         r = py(d, 'runar-context.py', {'session_id': SID, 'transcript_path': p, 'source': 'startup'})
         ok('kontext po startu vrátí pravidla', r.returncode == 0 and len(r.stdout) > 500 and 'RUNAR' in r.stdout, str(len(r.stdout)) + ' zn. ' + r.stderr[-150:])
+        ok('karta: malý přepis novou session nedoporučí', 'DOPORUČ OWNEROVI NOVOU SESSION' not in r.stdout, r.stdout[:150])
+        # 2026-12-20 (DECISIONS 2026-12-20 (9)): třetí compact téhož dne → karta doporučí novou session
+        tmpn = tempfile.mkdtemp(prefix='verify-nova-')
+        nenv = dict(os.environ, RUNAR_LANE_DIR=tmpn)
+        for _ in range(3):
+            r = py(d, 'runar-context.py', {'session_id': SID + 'nova', 'transcript_path': p, 'source': 'compact'}, env=nenv)
+        ok('karta: třetí compact dne doporučí novou session', 'DOPORUČ OWNEROVI NOVOU SESSION' in r.stdout and '3. compact dnes' in r.stdout, r.stdout[:200])
+        shutil.rmtree(tmpn, ignore_errors=True)
 
         # 2026-11-25 (CODE-read, audit docs/audit/2026-11-25-pamet-a-pravidla/): karta po compactu se musí vejít pod strop Claude Code
         # (10 000 znaků, jinak jen náhled 2 000 a soubor, který nikdo nečte), poznat lane z přepisu a nenést cizí snapshoty stromu.

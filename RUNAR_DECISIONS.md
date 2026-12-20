@@ -176,3 +176,10 @@
 - **Hranice:** 15 kB z návrhu nejde bez vyjmutí karty Rúnara a rozcestníku z importu (dohromady 19 kB) — to je samostatné rozhodnutí. Mění-li se pravidlo, mění se obojí (věta v CLAUDE.md, znění v docs/pravidla.md) v jednom commitu; kontrola shody vět a znění zatím není.
 - **Nosič:** `scripts/verify_doc_length.js` (rozpočet) · `scripts/protipriklady.py` (útok na index paměti) · `scripts/utils/pravidla_pri_dotyku.py` (`pravidlo()`).
 - Affected doc(s): `CLAUDE.md`, `docs/pravidla.md`, `memory/MEMORY.md`, `kostra/KOSTRA.md` — v tomtéž commitu.
+
+## 2026-12-20 (9) — Karta session doporučí novou session, když přepis přeroste 300 MB nebo je dnes třetí compact
+- **Rozhodl:** owner 2026-12-20 (pokyn) k T-4 „další práci v nové session?“: *„cokoliv co vas zrychli“* a *„pust se do toho.“*
+- **Co:** `hooks/claude/runar-context.py` (`blok_nova_session`) dá na začátek karty doporučení: dokončit krok, přepsat `docs/stav/<lane>.md` a napsat ownerovi, ať otevře novou session se zadáním „pokračuj podle docs/stav/<lane>.md“. Spouští ho přepis nad 300 MB nebo třetí compact téhož dne (počítadlo v `~/.claude/runar-lane/`).
+- **Hranice:** novou session neotevře stroj, jen owner; prahy jsou odhad z jedné session (838 MB, 6 compactů za týden), přeměřit po měsíci.
+- **Nosič:** `scripts/verify_hooky_claude.py` (malý přepis nedoporučí, třetí compact doporučí).
+- Affected doc(s): žádný — chování popisuje hlavička funkce v hooku.
