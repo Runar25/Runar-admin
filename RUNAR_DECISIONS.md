@@ -225,3 +225,11 @@
 - **Hranice:** jméno se pozná jen anglicky (a v českých pádech), islandské jméno runy ne. Text, který runu nejmenuje (jen její obraz), záznam nespustí.
 - **Nosič:** samotest `pravidla_pri_dotyku.py --test` (66–68) · `scripts/verify_hooky_claude.py` (runa ve zprávě).
 - Affected doc(s): žádný — mechanismus popisuje sám sebe v hlavičkách funkcí; KOSTRA „Rune meaning“ místo záznamu už jmenuje.
+
+## 2026-12-20 (2) — Rúnar V4 dostala vlastní jméno CODE-v4; pravidla při dotyku připomínají, nezastavují
+- **Rozhodl:** owner 2026-12-20 (rozhodnutí) k otázkám 23–24 kontroly systému: *„ok. takze rozdelit code read a code V4. v4 dela vesmes kostru v4, jadro, a vsechno kolem v4 23.-24. udelej to tak aby to fungovalo! najdi reseni sam.“*
+- **Zjištěno:** jméno CODE-read nesly dvě session (Runar-read a Rúnar V4), git ani karta session nepoznaly, kdo co udělal; od 2026-12-17 obě upravily 11 stejných souborů. Od 2026-11-01 98 zastavení „přečti pravidla a zopakuj“ — 65× následoval týž nebo skoro týž krok (`docs/eval/2026-12-19-kontrola-systemu/README.md` oddíl 8).
+- **Co:** (1) lane **CODE-v4** `[v4]` = Rúnar V4 (kostra V4, jádro čtení, hesla run, obrazy, vše kolem V4); CODE-read `[read]` = jen Runar-read (výklady). Jméno znají `verify_commit_identity.js`, `commit_vlastni.py`, karta session (`hooks/claude/runar-context.py`), mapa témat. (2) `pravidla_pri_dotyku.py`: pravidla k oblasti, výzva k dohledání a podobná místa jdou jako připomenutí k výsledku nástroje (krok proběhne); už viděné pravidlo se neukáže; zastaví dál jen škody (pasti v příkazech, sdílený soubor mimo commit_vlastni, §11 escape, neviditelné znaky, podagent bez balíčku).
+- **Měří se týden:** % zastavených kroků (bylo 6 %), porušení pravidel (smoke, výtky Stop hooku, ownerovy výtky). Pravidlo porušené podruhé se vrací mezi zastavující (§30). Další kroky (vlastník souboru, soubor stavu lane, pravidla podle cesty, kratší CLAUDE.md) až po měření.
+- **Nosič:** samotest `pravidla_pri_dotyku.py --test` (86 případů, 2b a 5 upravené) · `verify_commit_identity.js` (smoke ㉛) · `verify_hooky_claude.py`.
+- Affected doc(s): CLAUDE.md („N paralelních session“) · kostra/KOSTRA.md · docs/eval/2026-11-26-v4-sfery/kostra-v4.md
