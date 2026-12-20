@@ -19,6 +19,7 @@
 - **T-1** (2026-12-19, časy hlasu) Spustíš v Supabase → SQL Editor příkaz `alter table public.voice_tickets add column if not exists casy jsonb;` (`sql/2026-12-19_casy_hlasu.sql`), aby měl časy i znovu puštěný uložený hlas? Ověřeno 2026-12-20: sloupec v DB není.
 
 ## Zodpovězeno
+- (2026-12-20) Runar Testing: nechat, jak je — Free projekt se po 7 dnech sám uspí, měsíční zkouška obnovy ho probudí a vyčistí (owner „ok.“; ověřeno: 0 tabulek, 0 účtů).
 - (2026-12-20) T-5: „pust se do toho.“ → body 1–4 udělány v téže session.
 - (2026-12-20) T-2, T-3, T-4: „jde to jeste lepe? pokud nam ted neco zacalo fungovat tak je to asi dobry smer. jinak cokoliv co vas zrychli.“ → cíl body 1–4.
 - (2026-12-20) Platby: „pokud to pujde bude rapyd. mensi poplatky.“ · Právník: „pravnika asi resit nebudeme.“ → DECISIONS 2026-12-20 (7).
