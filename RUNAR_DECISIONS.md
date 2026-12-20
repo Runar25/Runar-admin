@@ -199,3 +199,12 @@
 - **Ověřeno:** obrazy Kenazu v kódu 33, vypnuto 17; `verify_image_pin`, `verify_image_motifs`, `verify_obrazy_navrh` bez FAIL; golden: 8 vzorků spreadů má jiný vylosovaný obraz (sáček se posunul o dva obrazy), text pokynů beze změny → zlatá sada přepsaná; server = prohlížeč 40/40.
 - **Nosič:** `scripts/verify_image_pin.js` (vypnutý obraz se nelosuje) · `scripts/golden/golden_baseline.json`.
 - Affected doc(s): `docs/runy/kenaz.md` (oddíl 7) · `docs/runy/kenaz.zkouseno.md` (#59, #60)
+
+## 2026-12-20 (12) — Kenaz: písek, vrchol a mokré poleno s otevřeným začátkem, nové pokračování vrcholu a ohně III (v5.55); nasazeno
+
+- **Rozhodl:** owner 2026-12-20 (rozhodnutí, H213): *„7. ok“* k otázce, jestli dát do appky písek, mokré poleno, nový vrchol a oheň O1.
+- **Co:** `v2/runar-character.js` `RUNE_IMAGES`: K27 *On the way up the slope, something small starts rubbing inside your boot.*, K26 *At dusk on the summit, your lantern reaches only the first steps down.*, K61 *The log you add is still wet, and the fire starts to hiss.* (IS Greynir OK, korpus u řádku); `SFERY_VETY` vrchol z2 a z3 (*…one the dusk had hidden.*), oheň pokr III (*…for a moment the embers glow red.*). Prompt `v5.55-kenaz-open-images`, `claude-proxy` nasazen.
+- **Ověřeno:** golden 40/40 beze změny; `verify_image_pin`, `verify_image_motifs`, `verify_obrazy_navrh` bez FAIL; sonda produkční cestou: plán vrcholu a ohně dává nové věty; slepé čtení nových vět 3 zapsané (`vety-zkouska.json`; písek I dál neprošel, čeká na ownera).
+- **Hranice:** věty plánu jen EN; IS čtení plán nemá.
+- **Nosič:** `scripts/verify_obrazy_navrh.js` (věta 3 bez slepého čtení nepustí) · `scripts/verify_prompt_rules_registry.js`.
+- Affected doc(s): `docs/runy/kenaz.md` (oddíl 7) · `docs/runy/kenaz.zkouseno.md` (#164, #166, #168, #172)
