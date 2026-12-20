@@ -70,6 +70,23 @@ function sferyAppky(runa, kod) {
   return [...blok.slice(j, k).matchAll(/\bS(\d):/g)].map((x) => +x[1]);
 }
 
+// Čekající nápady karet V4 (Rúnar V4 2026-12-20, owner: „kdo bude řešit ty nápady?“, H204): nápad v kartě, který nikdo nevezme do ruky,
+// zůstane ležet stejně jako v labu. Proto se k dalšímu kroku runy vypíše, které nápady karty té vrstvy čekají — kdo vrstvu staví, je vidí
+// sám a každý použije, nebo zamítne s důvodem (řádek nápadu pak nese ✅ nebo ❌ a z výpisu zmizí).
+const KARTY_VRSTEV = { 'napětí': 'sfery-a-obrazy', 'obraz': 'sfery-a-obrazy', '✦': 'myslenka', 'runa dne': 'runa-dne', 'Zrcadlo': 'zrcadlo', 'Lucerna': 'lucerna' };
+function napadyKarty(karta, io) {
+  const t = io.cti('docs/eval/2026-11-26-v4-sfery/kostra-v4/' + karta + '.md') || '';
+  const i = t.indexOf('### Waiting ideas');
+  if (i < 0) return [];
+  const out = [];
+  for (const r of t.slice(i).split('\n').slice(1)) {
+    if (/^#/.test(r)) break;
+    const m = r.match(/^\| (N\d+) \|/);
+    if (m && !/✅|❌/.test(r)) out.push(m[1]);
+  }
+  return out;
+}
+
 function stav(runa, io) {
   io = io || { cti };
   const heslo = io.cti('docs/runy/' + runa.toLowerCase() + '.md');
@@ -83,7 +100,9 @@ function stav(runa, io) {
       return { ok: rr.filter((r) => r.stav === 'ok').length, ceka: rr.filter((r) => r.stav === 'ceka').length };
     });
     const i = bunky.findIndex((b) => b.ok === 0);
-    return { s, bunky, dalsi: i < 0 ? 'všechny vrstvy mají aspoň jedno schválené' : VRSTVY[i][1] };
+    const dalsi = i < 0 ? 'všechny vrstvy mají aspoň jedno schválené' : VRSTVY[i][1];
+    const napady = i < 0 ? [] : napadyKarty(KARTY_VRSTEV[dalsi], io);
+    return { s, bunky, dalsi, napady };
   });
   const cekaNaOwnera = rows.filter((r) => r.stav === 'ceka' && r.ukazano).sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
   const app = sferyAppky(runa, io.cti('v2/runar-character.js'));
@@ -127,7 +146,7 @@ function md(st) {
   else {
     o.push('| sféra | ' + VRSTVY.map((v) => v[1]).join(' | ') + ' | další krok |');
     o.push('|---|' + VRSTVY.map(() => '---').join('|') + '|---|');
-    for (const t of st.tab) o.push('| ' + t.s.n + ' ' + t.s.jmeno + ' | ' + t.bunky.map((b) => (b.ok ? '✅ ' + b.ok : '—') + (b.ceka ? ' · 🔶 ' + b.ceka : '')).join(' | ') + ' | **' + t.dalsi + '** |');
+    for (const t of st.tab) o.push('| ' + t.s.n + ' ' + t.s.jmeno + ' | ' + t.bunky.map((b) => (b.ok ? '✅ ' + b.ok : '—') + (b.ceka ? ' · 🔶 ' + b.ceka : '')).join(' | ') + ' | **' + t.dalsi + '**' + (t.napady.length ? ' (napřed projít čekající nápady karty: ' + t.napady.join(', ') + ')' : '') + ' |');
   }
   if (st.navic.length) o.push('⚠ Appka nese sféry S' + st.navic.join(', S') + ', které heslo nemá (heslo: ' + st.sf.length + ').');
   o.push('**Čeká na ownera** (ukázané, bez verdiktu): ' + (st.cekaNaOwnera.length ? '' : 'nic'));
@@ -167,6 +186,10 @@ function test() {
   chk('4. heslo bez sfér: žádná tabulka, krok sféry', s4.sf.length === 0 && /sféry/.test(md(s4)));
   const s5 = stav('Kenaz', io(Z([]), H, 'var SFERY_JMENA = {\n  Kenaz: {\n    S1: { en: 1 },\n    S2: { en: 2 },\n  },\n};'));
   chk('5. appka se sférou navíc proti heslu = varování', s5.navic.join() === '2');
+  const K = '### Waiting ideas\n| no. | idea | from | how |\n|---|---|---|---|\n| N1 | a | b | c |\n| N2 | x ✅ used | b | c |\n';
+  const io6 = { cti: (p) => p.endsWith('sfery-a-obrazy.md') ? K : p.endsWith('.zkouseno.md') ? Z([]) : p.endsWith('.md') ? H : '' };
+  const s6 = stav('Kenaz', io6);
+  chk('6. čekající nápad karty stojí u dalšího kroku, vyřízený (✅) ne', s6.tab[0].napady.join() === 'N1' && /N1/.test(md(s6)));
   for (const [j, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + j);
   const zle = ok.filter((x) => !x[1]).length;
   console.log(zle ? 'FAIL  stav_runy --test: ' + zle + ' nesedí' : 'OK    stav_runy --test: ' + ok.length + ' stavů');

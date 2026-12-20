@@ -12,6 +12,7 @@
 ## Pozor na
 - Appka Kenazu jede na sedmi starých sférách (S1–S7 v `SFERY_JMENA`), heslo má tři (H120); přechod = změna produkce, jen s ownerovým ano (H33).
 - Balík zdrojů hlásí MISSING i u Isy a Tiwazu (nemají schválené sféry): obrazy ani čtení se pro ně nepíšou, napřed sféry.
+- Než postavím vrstvu runy, projdu čekající nápady její karty (stav run je u dalšího kroku vypíše sám) a každý použiji, nebo zamítnu s důvodem (řádek dostane ✅ / ❌).
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
