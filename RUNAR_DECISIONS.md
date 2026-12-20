@@ -9,35 +9,6 @@
 
 ---
 
-## 2026-12-14 (1) — Kostra V4 zná celého Rúnara: karta životní runy a oddíl „Celý Rúnar“, kde má místo každá záložka appky
-
-- **Rozhodl:** owner 2026-12-14 (pokyn) *„v kostre nam cybi zivotni runa!. projdi celeho runara a zjisti co jeste chybi!“*
-- **Zjištěno:** životní runa vypadla z kostry při přestavbě 2026-12-03 (oddíl 4.8 staré kostry, `2c1438e`) a pak žila jen v labu encyklopedie run;
-  ownerova slova o ní (2026-12-14) nebyla v historii. Stejně vypadl Blank (oddíl 4.7). Kostra vznikala z pojmů labu, ne z appky: z šesti záložek appky
-  neměly kartu dvě (Life Rune, Tree of Life), Kolekce jen řádek v kartě sfér; o hlasu, čtení pro druhého a návštěvníkovi ve V4 nestálo nic.
-- **Co:** karta `kostra-v4/zivotni-runa.md` (V POHYBU → lab encyklopedie, CODE-read) s H137 a H138; oddíl „Celý Rúnar“ v rozcestníku: každá záložka
-  a funkce čtení míří na kartu, nebo nese otevřenou otázku (nové 65–74: cesta životní runy, staré čtení životní runy, Lucerna a životní runa, těžká
-  životní runa, rozbor jména, Blank, čtení pro druhého, hlas, návštěvník, strom).
-- **Hranice:** stroj bere ze zdroje jen záložky (`atab_*`); funkci uvnitř záložky (hlas, Blank, čtení pro druhého) do tabulky zapsal člověk a novou
-  takovou funkci stroj nepozná. Co o těch částech V4 platí, se nerozhodlo — jsou to otázky, ne pravidla.
-- **Nosič:** scripts/verify_kostra_v4.js (pre-commit; záložka bez řádku zastaví commit kostry i překladů; 8 útoků `--test`, 2 v protipriklady.py) ·
-  hooks/claude/runar-oznameni.py (zpráva o životní runě nebo rozboru jména ukáže kartu).
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4/zivotni-runa.md`, `kostra-v4/single.md`, `kostra-v4-historie.md` — týž den.
-
-## 2026-12-14 (2) — Schválený výstup má zapsaný postup, aby stejnou práci udělala kterákoli session; první je postup textů životní runy
-
-- **Rozhodl:** owner 2026-12-14 (pokyn), po schválení portrétu Tiwazu a stránky „cena“ pro životní runu V4: *„co schaliveme tak ty vis jak si to
-  vytvoril a kazda session by mela byt schopna udelat stejnou praci jako ty. to plati vsude a pro vsechny.“*
-- **Co:** když owner schválí text, obraz nebo jiný výstup, session v témže tahu zapíše, jak vznikl (zdroj, kroky, zkoušky, co se nesmí), do
-  `docs/postup-<věc>.md` nebo do postupu, který už existuje, a odkáže ho z místa, kam session při té práci přijde. První: `docs/postup-zivotni-runa.md`
-  (portrét runy a její stránky; kroky gradace, mostu k člověku a islandštiny jsou v něm označené jako návrh).
-- **Hranice:** postup je zapsaný podle dvou schválených textů jedné runy (Tiwaz, pracovní angličtina); jestli podle něj jiná session napíše
-  stejně dobrý text jiné runy, zatím nikdo nezkusil.
-- **Nosič:** `memory/working-style.md` „Explore → Plan → Implement“ bod 6 (čte se na začátku session) · karta
-  `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`, řádek „postup“ (kartu při zprávě o životní runě ukáže hook). Stroj, který by
-  poznal schválený výstup bez postupu, není.
-- Affected doc(s): `memory/working-style.md`, `docs/postup-zivotni-runa.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` — týž den.
-
 ## 2026-12-15 (1) — Rúnar nikdy nemluví v první osobě, popisuje; encyklopedie run jen v EN a IS; zásobník pro dobré věci bez místa
 
 - **Rozhodl:** owner 2026-12-15 (rozhodnutí: první osoba, jazyk hesel; směr: zásobník), v chatu a ke Gemini: *„hlas 1 velmi spatne. runar tohle nedela. nemluvi sam za sebe.“* · *„Runar nikdy nebude mluvit
