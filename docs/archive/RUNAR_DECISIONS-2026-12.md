@@ -972,3 +972,78 @@
   poznal schválený výstup bez postupu, není.
 - Affected doc(s): `memory/working-style.md`, `docs/postup-zivotni-runa.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` — týž den.
 
+## 2026-12-15 (1) — Rúnar nikdy nemluví v první osobě, popisuje; encyklopedie run jen v EN a IS; zásobník pro dobré věci bez místa
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí: první osoba, jazyk hesel; směr: zásobník), v chatu a ke Gemini: *„hlas 1 velmi spatne. runar tohle nedela. nemluvi sam za sebe.“* · *„Runar nikdy nebude mluvit
+  v prvni osobe me ctenari. On popisuje.“* · *„Encyklopedie je striktne v EN a IS. Tedy primarni jazyky kde muze byt vsechno do podrobna vysvetleno bez
+  dalsich prekladu.“* · *„nevim jak resite to co se pro nejakou cast nehodi, ale mozna bude pro jinou tak aby session o tom vedeli“*.
+- **Co:** (1) texty čtení, životní runy a výkladů jsou ve třetí osobě; řádek „Viděl jsem…“ v `RUNAR_DESIGN.md` „Hlas a styl“ nahrazen. (2) Hesla `docs/runy/`
+  se píšou anglicky a islandsky, výjimka z CLAUDE.md §31 (docs česky); první převedená je Isa, Tiwaz po schválení stavby. (3) `docs/zasobnik.md`: věc, která
+  se nehodila tam, kam vznikla, ale je dobrá, má jeden řádek; kdo ji použije, zapíše kam. `uz_vime.js` ho prohledává spolu s hesly run a postupy — do
+  dneška je neprohledával.
+- **Hranice:** produkční prompt první osobu nevyžaduje (v `runar-character.js` nenalezena); uvítací věty a okno „Where to start“ v první osobě jsou, owner o nich
+  nerozhodl (kostra V4 ot. 84).
+- **Nosič:** `RUNAR_DESIGN.md` „Hlas a styl“ (ukáže hook při psaní textu pro model) · CLAUDE.md §31 (výjimka jazyka) · `scripts/utils/uz_vime.js`
+  (zásobník, hesla a postupy v hledání) · `memory/protokol-externi-dokumenty.md` body 0a a 0b. Stroj, který by první osobu v textu poznal, není.
+- Affected doc(s): `RUNAR_DESIGN.md`, `CLAUDE.md`, `docs/postup-zivotni-runa.md`, `docs/zasobnik.md`, `docs/runy/isa.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` — týž den.
+
+## 2026-12-15 (2) — Kostra celého Rúnara: rozcestník a karty témat jen s platným, rejstřík ownerových slov s naším výkladem, DECISIONS do archivu po měsících
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí), na návrh CODE-tune po stížnosti *„code V4 vůbec nevěděl, jaká je definice Rúnara, jak mluví … je
+  něco s naší architekturou špatně“*: *„1. ano 2. ano 3. navrhni nejlepší řešení! udělej kritiku a postav.“* · *„naplánuj to na 23:55 dnes. a udělej je
+  všechny postupně bez mého potvrzení“* · *„moje slova se sice můžou zapsat doslova, ale vzápětí musí přijít, jak tomu rozumíš!“*
+- **Co:** dokumentace se přestaví na kostru: rozcestník `kostra/KOSTRA.md` + karta na téma (jen platné, řádek = naše definice + váha + zdroj,
+  appka dnes a V4 na jedné kartě), rejstřík ownerových slov s povinným „jak tomu rozumíme“, laby se stavem; karta „Rúnar“ a rozcestník se
+  načtou každé session při startu; DECISIONS se rozdělí do archivu po měsících; nový .md jen na povoleném místě; audit hooků a kontrol.
+  Dělá jedna session (CODE-tune) v nočním běhu podle plánu `docs/eval/2026-12-15-kostra-runara/README.md`.
+- **Hranice:** změřeno jen tolik, kolik je v plánu oddíl 1; že nová stavba orientaci zlepší, ověří zkouška orientace (plán oddíl 5) po běhu.
+- **Nosič:** plán `docs/eval/2026-12-15-kostra-runara/README.md` (kroky K0–K11) · paměť `ownerovo-slovo-neni-spec.md` (ownerova věta = doklad,
+  pravidlo = naše definice + váha) · naplánovaná úloha 23:55. Kontroly vzniknou v krocích K1, K2, K4.
+- Affected doc(s): `docs/eval/2026-12-15-kostra-runara/README.md`, `memory/ownerovo-slovo-neni-spec.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
+
+## 2026-12-15 (3) — Obsah Rúnara jen v EN a IS: soubor EN a IS vznikají naráz, IS se doplní po schválení EN; české zdroje obsahu se převedou
+
+- **Rozhodl:** owner 2026-12-15 (pokyn): *„encyklopedie je výhradně v EN a IS. koukám, že některé další soubory, z kterých čerpá kostra nebo
+  encyklopedie, jsou česky. to známe, že se musí překládat do EN. to je špatně. vše musí být v EN a IS po tom, co je schválena EN. oba soubory
+  jsou založené ve stejnou dobu, jen do IS se doplňuje potom, co je schváleno EN.“*
+- **Jak tomu rozumíme:** obsah = co Rúnar říká nebo z čeho to vzniká (hesla run, popisy run, mytologie, sféry a vrstvy, obrazy, lidské situace).
+  Ten se píše rovnou anglicky; ke každému souboru EN vznikne týž den soubor IS (kostra s nadpisy), islandský text se do něj napíše islandsky
+  (§2), až owner schválí EN. Česky obsah nevzniká. Česky zůstává práce session: pravidla, karty kostry, laby, postupy, DECISIONS (§31).
+  Ruší „ownerův popis zůstává česky jako originál“ (`docs/eval/2026-12-14-encyklopedie-run/navrh-encyklopedie.md` oddíl 2).
+- **Hranice:** české zdroje obsahu, které už existují (`RUNAR_POPISY_RUN.md`, `RUNAR_MYTOLOGIE.md`, knihovna kostry V4…), se převedou
+  v nočním běhu (plán `docs/eval/2026-12-15-kostra-runara/README.md`, krok K5a) jako EN návrh ke schválení; do schválení zůstává čeština
+  jako zdroj k převodu. Jestli pravidlo platí i pro samotné karty kostry, owner neřekl — bereme, že ne (karty jsou pravidla pro session).
+- **Nosič:** `scripts/verify_jazyk_ui.js` sekce OBSAH (pre-commit + smoke ㉹; owner: *„za chvilku to bude každé session u prdele … jak to vynutíš?“*):
+  ve složkách obsahu (dnes `docs/runy/`) má každý `<x>.md` dvojici `<x>.is.md` se stejným počtem nadpisů a v žádném není čeština;
+  3 útoky v `scripts/protipriklady.py`, výjimka Tiwaz s důvodem. Neumí: česky psaný obsah uvnitř labu. Další složky přidá noční přestavba (K5a).
+- Affected doc(s): `CLAUDE.md`, `docs/eval/2026-12-15-kostra-runara/README.md` — týž den.
+
+## 2026-12-15 (4) — Text runy v Kolekci bude oddíl hesla „Collection text“; statický popis run je jen původ; cena je znak silného čtení
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí), odpovědi na tři otázky CODE-read: k ceně *„8. ano“*; ke „Collection text“ jako oddílu hesla místo
+  nového souboru profilů run *„9. ano musi zapadat do kostry a encyklopedie!! code tune o tom musi vedet.“*; k `RUNAR_POPISY_RUN.md` *„10. jen původ.
+  vsechno co je cesky a je to povazovano za zdroj bude EN a IS, ceska verze bude jen puvod. najdi dalsi a predej code tune“*.
+- **Proč:** Gemini navrhl nový soubor profilů run (pole jádro, situace, stín, hranice, otázky, text pro encyklopedii); heslo runy ta pole už má
+  (vzor `docs/runy/isa.md`), třetí místo pro tytéž údaje by byl další chaos. Rozbor: `docs/eval/2026-12-14-encyklopedie-run/README.md` oddíl 14.
+- **Co:** (1) text pod runou v Kolekci se bude psát jako oddíl hesla runy „Collection text“ (EN, IS po schválení EN), ze schválených definic hesla;
+  (2) `RUNAR_POPISY_RUN.md` dosvědčuje jen původ, nepíše se do něj a nic nového se z něj nebere; doplňuje (3): česká verze zdroje není
+  „zdroj k převodu“, ale původ; (3) cena (každý střet něco stojí) je znak silného čtení vedle napětí a dynamiky. V appce se zatím nic nemění.
+- **Nosič:** paměť `co-dela-cteni-silnym` bod 8 (spoušť při psaní čtení) · hlavička `RUNAR_POPISY_RUN.md` „Stav: jen původ“ · noční přestavba
+  kostry, krok K5/K5a (`docs/eval/2026-12-15-kostra-runara/README.md`; CODE-tune dostal zprávu).
+- Affected doc(s): `memory/co-dela-cteni-silnym.md`, `RUNAR_POPISY_RUN.md`, `docs/eval/2026-12-14-encyklopedie-run/README.md` — týž den.
+
+## 2026-12-15 (5) — V EN a IS je všechno, z čeho se čerpá text: i karty kostry, jejich definice a pravidla pro texty (oprava hranice (3))
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí), na otázku CODE-tune, jestli karty kostry zůstanou česky: *„en a IS budou všechny texty, ze kterých se
+  čerpá!“* · *„jak chceš jinak vyřešit, že se nepřekládá z češtiny do EN nebo dokonce IS?? rozumíme si?“* (řečnická otázka k první větě)
+- **Jak tomu rozumíme:** cokoli, z čeho session nebo model píše text pro uživatele — karty kostry (řádky s definicemi), karta „Rúnar“, pravidla pro
+  texty (`kostra/pravidla-textu.json`), hesla run, popisy, mytologie, sféry, obrazy, situace — je v EN a k němu IS (soubor naráz, islandský text po
+  schválení EN). Česky zůstává jen pracovní řeč, ze které se text nepíše: chat owner ↔ Claude, laby, kroky postupu, commity, DECISIONS, komentáře
+  v kódu, paměť, CLAUDE.md. Ownerova věta v rejstříku zůstává doslova česky jako doklad (původ); „jak tomu rozumíme“ k ní je EN.
+- **Mění:** hranici v 2026-12-15 (3) („karty kostry bereme, že ne“) — neplatí; karty kostry jsou EN a IS.
+- **Nosič:** CLAUDE.md §31 · `scripts/verify_jazyk_ui.js` sekce OBSAH (noční přestavba přidá do `OBSAH` složku `kostra/`) · plán
+  `docs/eval/2026-12-15-kostra-runara/README.md` oddíl 2 a K2–K5a.
+- Affected doc(s): `CLAUDE.md`, `docs/eval/2026-12-15-kostra-runara/README.md` — týž den.
+
+---
+
