@@ -11,7 +11,7 @@
 | Lantern 1 | the person clicks a stage (relationships · work and creating · direction and decisions · me and my habits · body and energy, H118) or the whole image without an area, and sees what tells them there which side the matter is on; it ends with a full stop (H123) | ✅ direction |
 | first wave: general | **every rune is first built in the general form**: Lantern 1 for the whole image without an area; the stages (areas of life) come after all 25 runes (H213; the stage form stays valid for later) | ✅ |
 | Lantern 1 — choices | in the first version only prepared choices, one's own question later (H123) | ✅ direction |
-| Lantern 2 | mindfulness hidden in the sentence — a distance that fits both an enthusiastic person and a person under pressure — and one question for the road (H123). It may address the reader as "you" (H136); the blind-read wording: *Most days have short pauses between one thing and the next. What can you hear right now?* ([`../retezec-gemini.md`](../retezec-gemini.md) section 16) | ✅ direction |
+| Lantern 2 | mindfulness hidden in the sentence — a distance that fits both an enthusiastic person and a person under pressure — and one question for the road (H123); **mindfulness, not the richest content of the rune** (H214). For sphere 1 of Kenaz the question for the road is the owner's liked *What comes into view when you look just one step ahead?* (H214). It may address the reader as "you" (H136); the blind-read wording: *Most days have short pauses between one thing and the next. What can you hear right now?* ([`../retezec-gemini.md`](../retezec-gemini.md) section 16) | ✅ direction |
 | shape | both 1–2 sentences of up to 25 words, without the image, not assuming a difficulty (H123, H119) | ✅ |
 | patterns | psychological patterns are only our check of tone, the person does not see them, and it will not become counselling (H129) | ✅ |
 | not saying everything | the reading does not say everything (H95) | ✅ |
@@ -24,7 +24,7 @@
 | 40 | **Ask in V4:** what to give the model so it adds what the reading did not say — today 32 of 46 answer sentences repeat the reading (CODE-tune, one judge, n 12); idea: reach for what the reading did not show | D 2026-12-05 (7), BACKLOG 9ae64c17 |
 | 48 | whether the "what you seek" choice stays in the Lantern; to be solved once what comes before it is done | H19, H118 |
 | 53 | **Lantern 1:** Gemini's style "from outside × from inside" against the lab's correction "what tells you"; each sample gets both, the owner compares | [`../retezec-gemini.md`](../retezec-gemini.md) section 3 point 2 |
-| 56 | **who writes Lantern 1 and 2:** finished texts, or the model; one Lantern 2 per sphere, or one for each choice | [`../retezec-gemini.md`](../retezec-gemini.md) section 3 point 11 |
+| 56 | **who writes Lantern 1 and 2:** finished texts, or the model; one Lantern 2 per sphere, or one for each choice. Direction H214: to begin with, what can be written in advance is written in advance, the model only once we know how it should sound — taken as finished texts for now, to be confirmed | [`../retezec-gemini.md`](../retezec-gemini.md) section 3 point 11 |
 | 57 | **how the layer ends:** whoever stops at ✦ or Lantern 1 will not see the end of Lantern 2; proposal: a question that does not ask about what weighs on them | H128, [`../retezec-gemini.md`](../retezec-gemini.md) sections 10 and 14 |
 | 60 | trials of the Mirror and the Lantern exist only for Kenaz | card [zrcadlo.md](zrcadlo.md) |
 

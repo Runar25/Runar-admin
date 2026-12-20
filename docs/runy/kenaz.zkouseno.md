@@ -217,6 +217,7 @@ Short paths: **KS** = `docs/eval/2026-12-01-kenaz-sfery/` · **V4** = `docs/eval
 | 143 | lantern · Kenaz · S3 · v2 — L2 *…a short moment when the hands hold nothing. What can be heard in it?* | 2026-12-11 | ❌ owner 2026-12-13 *what is to be heard in the hands? … a hand does not speak* | V4/retezec-gemini.md §15 |
 | 144 | lantern · Kenaz · S3 · v3 — EN versions that passed blind reading (*Some things ask for care…*, L1 *…on nobody's list*, L2 *What can you hear right now?*) | 2026-12-13 | 🔶 blind readers; "you" allowed in L2 (H136) | V4/retezec-gemini.md §16 |
 | 171 | mirror · Kenaz · S3 tension 3.3c · v1 (new) · V4 · approved H211 — three sentences *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and some of them cannot wait. A thought set down halfway does not always come back the same.* (the two-sentence version without the middle clause was the other choice) | 2026-12-20 | ✅ H211 *4. zrcadlo konvice 3 vety* (three sentences; Gemini chose the same); blind reader: both PASS | `docs/eval/2026-12-19-jadro-cteni/README.md` §17 |
+| 173 | lantern · Kenaz · S1 Lantern 2 · v1 (moved from ✦ #114) · V4 · approved H214 — question for the road *What comes into view when you look just one step ahead?* | 2026-12-20 | ✅ H214 (R-16: the owner liked it as ✦; ✦ is now a statement, so the question moves to Lantern 2) | `docs/eval/2026-12-19-jadro-cteni/README.md` §17 |
 
 ### Spread and life rune
 | # | label | first tried | what became of it | where the detail is |

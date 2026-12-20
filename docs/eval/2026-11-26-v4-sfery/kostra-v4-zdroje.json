@@ -2656,6 +2656,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H214": {
+   "typ": "rozhodnutí",
+   "overeno": "znění podle předání CODE-read (2026-12-20 23:02); R-15: ✦ psát předem ke každému napětí jako krátkou podobu Zrcadla, ne model · R-16: #114 do Lucerny 2 jako otázka na cestu. Owner se sám opravil: Lucerna 2 je mindfulness, ne bohatství runy. Poslední odstavec = směr pro začátek; odpověď na otevřenou #56 (kdo píše Lucernu) je výklad, potvrzuje se zvlášť.",
+   "otazka": "R-15 ✦ written in advance per tension as the short form of its Mirror? R-16 move the owner's liked question #114 into Lantern 2?",
+   "vyklad": "Decision. The thought ✦ is written in advance for each tension as the short form of its Mirror; the model does not compose it. The question #114 'What comes into view when you look just one step ahead?' becomes the question for the road of Lantern 2 (sphere 1). Lantern 2 stays mindfulness, not the richest content of the rune. Direction: to begin with, what can be written in advance is written in advance, and the model is let to work only once we know how it should sound.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "8accad333efc",
+    "kde": [
+     "2026-12-20 23:02 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
