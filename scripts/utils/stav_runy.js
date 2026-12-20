@@ -1,0 +1,159 @@
+// stav_runy.js — STAV RUNY skládaný strojem z jednoho místa (Rúnar V4, 2026-12-20, owner H201: „kenaz je rozdělaný, a ty nevíš, v jaké je
+// fázi, pokud ti neřeknu … tvoje lepší řešení je jen krátkodobé“ → „ano, postav to“).
+//
+// Proč: stav runy psaný ručně (lab, zpráva, paměť) za pár dní neplatí a session ho nenajde; rozbor 23 opatření od 1. 11. (lab
+// docs/eval/2026-12-19-jadro-cteni/README.md oddíl 13) ukázal, že vydrží jen to, co se skládá strojem a hlídá na souboru. Tenhle skript
+// nic nepíše ručně: čte záznam pokusů záznam pokusů runy (docs/runy, přípona zkouseno) (jediné místo verdiktů), heslo docs/runy/<runa>.md (sféry a napětí)
+// a appku v2/runar-character.js (štítky sfér v SFERY_JMENA) a skládá:
+//   1. tabulku fáze: sféra × vrstva (napětí · obraz · ✦ · runa dne · Zrcadlo · Lucerna) se schváleným / čekajícím počtem a DALŠÍM KROKEM
+//      = první vrstva podle pořadí vzoru, která ještě nemá nic schváleného;
+//   2. seznam „čeká na ownera“: řádky záznamu, které byly ownerovi ukázané a verdikt nemají, seřazené podle stáří;
+//   3. rozpor heslo × appka: sféry, které appka nese a heslo ne.
+// Výstup: docs/kostra/stav-run.md (GENEROVANÉ, needitovat). Kontrola: `--over` (smoke) = soubor sedí s tím, co by skript složil teď;
+// jinak FAIL — stav tedy nemůže tiše zestárnout. `--test` = útoky (prázdný záznam dá prázdnou tabulku, verdikt se počítá ze sloupce
+// verdiktu, ne z popisu, čekající bez data se nezahodí).
+// NETVRDÍ: že je text dobrý (to rozhoduje owner); jen kde co stojí podle záznamu.
+//   node scripts/utils/stav_runy.js [runa]   · --zapis · --over · --test
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..', '..')).replace(/\\/g, '/') + '/';
+const VYSTUP = 'docs/kostra/stav-run.md';
+// Pořadí vzoru Kenazu (lab jádra oddíl 9 a 10; karta single, kenaz-vety-navrh oddíl 6): napřed napětí sféry, pak obraz, pak to, co stojí na čtení.
+const VRSTVY = [
+  ['tension', 'napětí'], ['image', 'obraz'], ['thought', '✦'], ['rune of the day', 'runa dne'], ['mirror', 'Zrcadlo'], ['lantern', 'Lucerna'],
+];
+// „🔶 open“ na začátku verdiktu = ukázané ownerovi, verdikt chybí (tak píšou záznamy Isy a Tiwazu); „seed“ a soudce bez ownera se nepočítají.
+const CEKA = /(waiting for the owner|waits for the owner|shown to the owner|čeká na ownera|ceka na ownera|new wording waiting|^🔶 open)/i;
+
+function cti(p) { try { return fs.readFileSync(ROOT + p, 'utf8').replace(/\r/g, ''); } catch (e) { return null; } }
+
+// Řádky záznamu: | # | label | first tried | what became of it | where |
+function radkyZaznamu(text) {
+  const out = [];
+  for (const r of (text || '').split('\n')) {
+    const b = r.split('|').map((x) => x.trim());
+    if (b.length < 6 || !/^\d+$/.test(b[1])) continue;
+    const label = b[2], verdikt = b[4];
+    const m = label.match(/^([a-z][a-z ]*?) · ([A-Z][a-z]+) · ([^·]*)/);
+    if (!m) continue;
+    const sf = (m[3].match(/\bS([1-9])\b/) || [])[1] || null;
+    // stav jen ze sloupce verdiktu, ne z popisu návrhu
+    const stav = /✅|👍/.test(verdikt) ? 'ok' : /❌/.test(verdikt) ? 'ne' : 'ceka';
+    out.push({ n: +b[1], druh: m[1], runa: m[2], sfera: sf ? +sf : null, label, datum: b[3], verdikt, stav, ukazano: CEKA.test(verdikt) });
+  }
+  return out;
+}
+
+// Sféry z hesla: „### 3.1 Name (v2 label S1)“ a jejich napětí (tabulka se sloupcem state)
+function sferyHesla(text) {
+  const L = (text || '').split('\n'), sf = [];
+  let cur = null;
+  for (const l of L) {
+    const h = l.match(/^### 3\.(\d) (.+?)(?: \(|$)/);
+    if (h) { cur = { n: +h[1], jmeno: h[2].trim(), napeti: [] }; sf.push(cur); continue; }
+    if (/^## /.test(l)) cur = null;
+    if (cur) {
+      const b = l.split('|').map((x) => x.trim());
+      if (b.length >= 6 && /^[a-z]$/.test(b[1])) cur.napeti.push({ id: b[1], stav: /✅/.test(b[4]) ? 'ok' : /❌/.test(b[4]) ? 'ne' : 'ceka' });
+    }
+  }
+  return sf;
+}
+
+function sferyAppky(runa, kod) {
+  const i = (kod || '').indexOf('var SFERY_JMENA = {');
+  if (i < 0) return [];
+  const blok = kod.slice(i, kod.indexOf('\n};', i));
+  const j = blok.indexOf('\n  ' + runa + ': {');
+  if (j < 0) return [];
+  const k = blok.indexOf('\n  }', j);
+  return [...blok.slice(j, k).matchAll(/\bS(\d):/g)].map((x) => +x[1]);
+}
+
+function stav(runa, io) {
+  io = io || { cti };
+  const heslo = io.cti('docs/runy/' + runa.toLowerCase() + '.md');
+  const zaznam = io.cti('docs/runy/' + runa.toLowerCase() + '.zkouseno.md');
+  const rows = radkyZaznamu(zaznam).filter((r) => r.runa === runa);
+  const sf = sferyHesla(heslo);
+  const tab = sf.map((s) => {
+    const bunky = VRSTVY.map(([druh]) => {
+      if (druh === 'tension') return { ok: s.napeti.filter((x) => x.stav === 'ok').length, ceka: s.napeti.filter((x) => x.stav === 'ceka').length };
+      const rr = rows.filter((r) => r.druh === druh && r.sfera === s.n);
+      return { ok: rr.filter((r) => r.stav === 'ok').length, ceka: rr.filter((r) => r.stav === 'ceka').length };
+    });
+    const i = bunky.findIndex((b) => b.ok === 0);
+    return { s, bunky, dalsi: i < 0 ? 'všechny vrstvy mají aspoň jedno schválené' : VRSTVY[i][1] };
+  });
+  const cekaNaOwnera = rows.filter((r) => r.stav === 'ceka' && r.ukazano).sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
+  const app = sferyAppky(runa, io.cti('v2/runar-character.js'));
+  const navic = app.filter((n) => n > sf.length);
+  return { runa, maHeslo: !!heslo, maZaznam: !!zaznam, sf, tab, cekaNaOwnera, app, navic, celkem: rows.length };
+}
+
+function md(st) {
+  const o = [];
+  o.push('## ' + st.runa);
+  if (!st.maHeslo) { o.push('Heslo zatím není' + (st.maZaznam ? '; záznam pokusů má ' + st.celkem + ' řádků.' : '.')); return o.join('\n'); }
+  if (!st.sf.length) o.push('Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).');
+  else {
+    o.push('| sféra | ' + VRSTVY.map((v) => v[1]).join(' | ') + ' | další krok |');
+    o.push('|---|' + VRSTVY.map(() => '---').join('|') + '|---|');
+    for (const t of st.tab) o.push('| ' + t.s.n + ' ' + t.s.jmeno + ' | ' + t.bunky.map((b) => (b.ok ? '✅ ' + b.ok : '—') + (b.ceka ? ' · 🔶 ' + b.ceka : '')).join(' | ') + ' | **' + t.dalsi + '** |');
+  }
+  if (st.navic.length) o.push('⚠ Appka nese sféry S' + st.navic.join(', S') + ', které heslo nemá (heslo: ' + st.sf.length + ').');
+  o.push('**Čeká na ownera** (ukázané, bez verdiktu): ' + (st.cekaNaOwnera.length ? '' : 'nic'));
+  for (const r of st.cekaNaOwnera) o.push('- #' + r.n + ' · ' + r.datum + ' · ' + r.label.slice(0, 110));
+  return o.join('\n');
+}
+
+function runy(io) {
+  io = io || { cti };
+  const sez = new Set();
+  try { for (const f of fs.readdirSync(ROOT + 'docs/runy')) { const m = f.match(/^([a-z]+)\.(zkouseno\.)?md$/); if (m) sez.add(m[1][0].toUpperCase() + m[1].slice(1)); } } catch (e) {}
+  return [...sez].sort();
+}
+
+function vystup(io) {
+  const hlava = '# Stav run (GENEROVANÉ — needitovat; `node scripts/utils/stav_runy.js --zapis`)\n\n' +
+    'Skládá se ze záznamu pokusů každé runy (`záznam pokusů runy (docs/runy, přípona zkouseno)`, sloupec verdiktu), z hesla (sféry a napětí) a z appky (štítky sfér).\n' +
+    'Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá nic schváleného. Ručně se nic nepíše; stav se mění jen tím, co se zapíše do záznamu.\n';
+  const s = runy(io).map((r) => stav(r, io));
+  const s1 = s.filter((x) => x.maHeslo), s2 = s.filter((x) => !x.maHeslo);
+  return hlava + '\n' + s1.map(md).join('\n\n') + '\n\n## Runy bez hesla\n' + s2.map((x) => x.runa + (x.maZaznam ? ' (' + x.celkem + ')' : '')).join(' · ') + '\n';
+}
+
+function test() {
+  const Z = (rows) => '| # | label | first tried | what became of it | where |\n|---|---|---|---|---|\n' + rows.join('\n') + '\n';
+  const H = '## 3. Spheres ✅\n### 3.1 One (v2 label S1)\n| tension | a | b | state |\n|---|---|---|---|\n| a | x | y | ✅ (owner, H1) |\n| b | x | y | 🔶 v2 |\n## 4. Next\n';
+  const io = (z, h, k) => ({ cti: (p) => p.endsWith('.zkouseno.md') ? z : p.endsWith('.md') ? h : p.endsWith('.js') ? (k || '') : null });
+  const ok = [];
+  const chk = (jm, v) => ok.push([jm, !!v]);
+  const prazdny = stav('Kenaz', io(Z([]), H));
+  chk('1. prázdný záznam: žádný obraz, další krok je obraz (ne „hotovo“)', prazdny.tab[0].bunky[1].ok === 0 && prazdny.tab[0].dalsi === 'obraz');
+  const s2 = stav('Kenaz', io(Z(['| 1 | image · Kenaz · S1 · v1 — x ✅ in the label | 2026-12-01 | 🔶 waiting for the owner | w |']), H));
+  chk('2. ✅ v popisu návrhu se nepočítá, verdikt je jen ze sloupce verdiktu', s2.tab[0].bunky[1].ok === 0 && s2.cekaNaOwnera.length === 1);
+  const s3 = stav('Kenaz', io(Z(['| 2 | image · Kenaz · S1 · v2 — y | 2026-12-02 | ✅ owner H5 | w |']), H));
+  chk('3. schválený obraz posune další krok na ✦', s3.tab[0].dalsi === '✦');
+  const s4 = stav('Kenaz', io(Z([]), '# no spheres\n'));
+  chk('4. heslo bez sfér: žádná tabulka, krok sféry', s4.sf.length === 0 && /sféry/.test(md(s4)));
+  const s5 = stav('Kenaz', io(Z([]), H, 'var SFERY_JMENA = {\n  Kenaz: {\n    S1: { en: 1 },\n    S2: { en: 2 },\n  },\n};'));
+  chk('5. appka se sférou navíc proti heslu = varování', s5.navic.join() === '2');
+  for (const [j, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + j);
+  const zle = ok.filter((x) => !x[1]).length;
+  console.log(zle ? 'FAIL  stav_runy --test: ' + zle + ' nesedí' : 'OK    stav_runy --test: ' + ok.length + ' stavů');
+  process.exit(zle ? 1 : 0);
+}
+
+if (require.main === module) {
+  const a = process.argv.slice(2);
+  if (a.includes('--test')) test();
+  else if (a.includes('--zapis')) { fs.writeFileSync(ROOT + VYSTUP, vystup()); console.log('zapsáno: ' + VYSTUP); }
+  else if (a.includes('--over')) {
+    const teď = vystup(), soubor = cti(VYSTUP);
+    if (soubor === teď) { console.log('OK    stav run: ' + VYSTUP + ' sedí se záznamy pokusů, hesly a appkou'); process.exit(0); }
+    console.log('FAIL  stav run: ' + VYSTUP + ' neodpovídá záznamům (něco se zapsalo a stav se nepřesložil) — node scripts/utils/stav_runy.js --zapis'); process.exit(1);
+  } else if (a[0]) console.log(md(stav(a[0])));
+  else console.log(vystup());
+}
+module.exports = { stav, md, vystup, radkyZaznamu, sferyHesla };
