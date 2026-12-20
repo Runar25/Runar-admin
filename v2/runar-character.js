@@ -698,28 +698,33 @@ var RUNE_IMAGES = [
   ['Kenaz', 'any', 'Þegar þú setur fram besta bollann handa gesti sérðu sprungu við kertaljósið.', 'Setting out the best cup for a guest, you see the crack by candlelight.', 'það sem ljósið sýnir', 'what the light shows', 'D', '', '', '', '', 'S1'],
   ['Kenaz', 'any', 'Viðarkubburinn sem þú bætir á eldinn er enn blautur og eldurinn hvæsir og rýkur áður en kviknar í honum.', 'The log you add is still wet, and the fire hisses and smokes before it catches.', 'eldur sem þarf næringu', 'fire that needs feeding', 'D', '', '', '', '', 'S3'],
   ['Kenaz', 'any', 'Línan sem þú dregur alltaf skakkt verður loksins rétt seint um kvöld við lampann.', 'The line you keep drawing wrong comes right at last, late at night by the lamp.', 'skapandi kraftur', 'creative power', 'D', '', '', '', '', 'S2'],   // P22 2026-12-03: S2 s událostí (-ud)
+  // 2026-12-20 (owner H206, „3. ano“): Kenaz má jen tři sféry hesla (H120) — S4 písek a konvice, S5 bota, S6 oheň, S7 svíčky přešly pod S1 a S3
+  // podle záznamu pokusů (docs/runy/kenaz.zkouseno.md); staré sféry jsou napětí pod nimi. Níž historie sedmi štítků:
   // SFÉRY KENAZU = JEDNA ŘADA S1–S7 (2026-12-07, owner: dvojí značení S1–S3 a A–H „je asi nějaká chyba“ — byla: písmena byla pracovní a tři z nich
   // opakovala S1–S3). S1 odhalení (dřív i D) · S2 tvoření (i E) · S3 péče o oheň (i F) · S4 co volá o pozornost (A) · S5 pravá velikost (B) · S6 oheň svolá
   // lidi (G) · S7 předané světlo (H); C „kousek po kousku“ obraz nemá. 13. sloupec = klíč plánu vět (SFERY_VETY), protože sféra má víc obrazů a každý své zdroje.
   // V4 skládačka 2026-12-04 (CODE-read docs/eval/2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md, owner „1. ano“): sféry A–H jsou
   // pracovní štítky nových sfér, které SFERY_RUN nezná → obraz jede bez řízení úhlu, konce a ✦ (jako obraz bez sféry); štítek vidí admin
   // ve volbě obrazu a v READING COMPOSITION. F (oheň potřebuje potravu) = dnešní S3 se stejným slovem významu → pod S3, s řízením.
-  ['Kenaz', 'any', 'Á leiðinni upp hlíðina fer sandur í skónum að ráða hverju skrefi.', 'On the way up the slope, the sand in your boot starts deciding every step.', 'það sem lítill hlutur sýnir', 'what a small thing shows', 'E', '', '', '', '', 'S4', 'pisek'],
+  ['Kenaz', 'any', 'Á leiðinni upp hlíðina fer sandur í skónum að ráða hverju skrefi.', 'On the way up the slope, the sand in your boot starts deciding every step.', 'það sem lítill hlutur sýnir', 'what a small thing shows', 'E', '', '', '', '', 'S1', 'pisek'],
   // 2026-12-08 konvice podle návodu (knihovna K-S4-konvice): vrácený smysl, který owner pochválil (nedodělaná práce tě nepustí), bez „almost done“.
   // 2026-12-07 (owner: písek nechat, konvici a tužku přidat): další obrazy S4 a S2, oba s otevřeným začátkem.
-  ['Kenaz', 'any', 'Flautan á katlinum gellur en þú getur ekki slitið þig frá hálfkláruðu verki.', 'The kettle whistles, but the unfinished work will not let go.', 'það sem kallar á athygli', 'what calls for attention', 'D', '', '', '', '', 'S4', 'konvice'],
-  ['Kenaz', 'any', 'Á toppnum hristirðu úr skónum sandkorn sem virtist vera steinn.', 'At the top you shake out a grain of sand that felt like a stone.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'S5'],
+  // 2026-12-20 (owner H206, dávka B2): věta 1 říká, jaká práce čeká (dva slepí čtenáři nevěděli, #88); pokračování v ní odsune židli od stránky.
+  // IS: hálfklárað doložené v korpusu (er hálfklárað 29, aðeins hálfklárað 7), Greynir OK; hálfskrifað jen 7× a „er hálfskrifað“ 0×.
+  ['Kenaz', 'any', 'Flautan á katlinum gellur en blaðið á borðinu er aðeins hálfklárað.', 'The kettle whistles, but the page on the table is only half written.', 'það sem kallar á athygli', 'what calls for attention', 'D', '', '', '', '', 'S3', 'konvice'],
+  ['Kenaz', 'any', 'Á toppnum hristirðu úr skónum sandkorn sem virtist vera steinn.', 'At the top you shake out a grain of sand that felt like a stone.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'S1'],
   // 2026-12-06 (owner „zkusíme v appce“): B a G s otevřeným začátkem — co se stane dál, dostane až věta 3 (SFERY_VETY.pokr). Předchozí dva obrazy vypnuté (IMG_VYPNUTE).
-  ['Kenaz', 'any', 'Það er eitthvað í skónum sem meiðir eins og steinn, en áfram er gengið.', 'Something in the boot presses like a stone, and the walk goes on.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'S5', 'bota'],
+  ['Kenaz', 'any', 'Það er eitthvað í skónum sem meiðir eins og steinn, en áfram er gengið.', 'Something in the boot presses like a stone, and the walk goes on.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'S1', 'bota'],
   ['Kenaz', 'any', 'Af toppnum sérðu að leiðin sem þú forðaðist var sú stysta allan tímann.', 'From the summit you see the path you avoided was the shortest all along.', 'það sem ekki verður aftur tekið', 'what cannot be taken back', 'E', '', '', '', '', 'S1', 'vrchol'],
-  ['Kenaz', 'any', 'Þegar þú tálgar skeið við eldavélina lendirðu á kvisti og skaftið verður að sveigja fram hjá honum.', 'Carving a spoon by the stove, you hit a knot, and the handle must curve around it.', 'það sem efniviðurinn leyfir', 'what the material allows', 'D', '', '', '', '', 'S2', 'lzice'],
+  // 2026-12-20 (owner H206, dávka B5): věta 1 končí u suku — co se s násadou stane, říkají až dvě pokračování věty 3 (dřív to věta 1 prozradila sama).
+  ['Kenaz', 'any', 'Þegar þú tálgar skeið við eldavélina lendirðu á kvisti.', 'Carving a spoon by the stove, you hit a knot.', 'það sem efniviðurinn leyfir', 'what the material allows', 'D', '', '', '', '', 'S2', 'lzice'],
   ['Kenaz', 'any', 'Blýantsstrikið sést varla og pappírinn er þunnur.', 'The pencil barely leaves a line, and the paper is thin.', 'hversu mikið er nóg', 'how much is enough', 'D', '', '', '', '', 'S2', 'tuzka'],
   ['Kenaz', 'any', 'Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö.', 'On the beach the driftwood runs out, and soon the fire lights only the two of you.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3'],   // skládačka F
-  ['Kenaz', 'any', 'Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast.', 'When the fire on the beach catches, the others come one by one to sit.', 'eldurinn sem safnar fólki saman', 'the fire that gathers people', 'E', '', '', '', '', 'S6'],
-  ['Kenaz', 'any', 'Eldurinn í fjörunni er að slokkna og allir færa sig aðeins nær.', 'The fire on the beach burns low, and everyone moves a little closer.', 'það sem allir njóta góðs af', 'what everyone enjoys', 'E', '', '', '', '', 'S6', 'ohen'],
+  ['Kenaz', 'any', 'Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast.', 'When the fire on the beach catches, the others come one by one to sit.', 'eldurinn sem safnar fólki saman', 'the fire that gathers people', 'E', '', '', '', '', 'S3'],
+  ['Kenaz', 'any', 'Eldurinn í fjörunni er að slokkna og allir færa sig aðeins nær.', 'The fire on the beach burns low, and everyone moves a little closer.', 'það sem allir njóta góðs af', 'what everyone enjoys', 'E', '', '', '', '', 'S3', 'ohen'],
   // 2026-12-07: místo celé zimy jen kolem Vánoc (IMG_SVATKY). Dřív: H jen v zimě (owner 2026-12-04 20:34 „dobrý obraz kolem Vánoc. přes rok by to mělo být něco jiného“); admin volba ho pustí kdykoli.
-  ['Kenaz', 'jol', 'Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu.', 'In church on Christmas Eve, a draught takes her candle, and you relight it from yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S7', 'svicka'],
-  ['Kenaz', 'jol', 'Á aðfangadag í kirkjunni slokknar á kertinu hennar í dragsúgnum en ekki á þínu.', 'On Christmas Eve in church, a draught takes her candle but not yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S7', 'plamen'],
+  ['Kenaz', 'jol', 'Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu.', 'In church on Christmas Eve, a draught takes her candle, and you relight it from yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S3', 'svicka'],
+  ['Kenaz', 'jol', 'Á aðfangadag í kirkjunni slokknar á kertinu hennar í dragsúgnum en ekki á þínu.', 'On Christmas Eve in church, a draught takes her candle but not yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S3', 'plamen'],
   // 2026-12-08 (owner „14. zkus to“): sváteční obrazy dalších run, okno a jednou za rok v IMG_SVATKY. Zdroj = ownerův popis runy (Jera: „dlouho se nic neděje“,
   // Gebo: přijmout a nemuset hned vracet, Othila: co z kořenů nést dál).
   ['Jera', 'solstice', 'Lengsta nóttin er að baki en það birtir ekkert fyrr.', 'The longest night is over, and the morning is no lighter.', 'þolinmæði', 'patience', 'D'],
@@ -847,7 +852,10 @@ var IMG_VYPNUTE = [
   'Kenaz|Hugmyndin sem hún krotað',
   // 2026-12-06: B a G mají obraz s otevřeným začátkem; tyhle střet zavřely hned v 1. větě (hlášení 9a4cdde0)
   'Kenaz|Á toppnum hristirðu úr s',
-  'Kenaz|Þegar eldurinn í fjörunn'
+  'Kenaz|Þegar eldurinn í fjörunn',
+  // 2026-12-20 (owner H206, dávka B9): svíčka zapálí světlo už ve větě 1 a její věta 3 byla ponaučení; vánoční obraz s otevřeným
+  // začátkem je plamen (obě jeho pokračování prošla slepým čtením). Záznam: docs/runy/kenaz.zkouseno.md #84, #161.
+  'Kenaz|Í kirkjunni á aðfangadag'
 ];
 function _imgVypnuto(row) { return IMG_VYPNUTE.indexOf(_imgId(row)) !== -1; }
 
@@ -877,12 +885,9 @@ var SFERY_RUN = {
 var SFERY_JMENA = {
   Kenaz: {
     S1: { en: 'what the light shows', is: 'það sem ljósið sýnir' },
-    S2: { en: 'making something', is: 'að skapa' },
-    S3: { en: 'fire that needs feeding', is: 'eldur sem þarf næringu' },
-    S4: { en: 'what calls for attention', is: 'það sem kallar á athygli' },
-    S5: { en: 'the true size of things', is: 'raunveruleg stærð hlutanna' },
-    S6: { en: 'the fire that gathers people', is: 'eldurinn sem safnar fólki saman' },
-    S7: { en: 'light passed on', is: 'ljós sem gengur áfram' },
+    // 2026-12-20 (H120, H206): jména tří sfér hesla. IS: „taka á sig“ 15934, „á sig mynd“ 2122; „halda loganum“ 29, „loganum lifandi“ 21 (korpus).
+    S2: { en: 'taking shape', is: 'að taka á sig mynd' },
+    S3: { en: 'keeping the flame', is: 'að halda loganum lifandi' },
   },
 };
 function _sferaJmeno(runa, s, lng) { var j = (SFERY_JMENA[runa] || {})[s]; return j ? j[lng === 'is' ? 'is' : 'en'] : ''; }
@@ -915,9 +920,15 @@ var SFERY_VETY_POKYN = {
 // rekvizity obrazu (oheň, dřevo, bota) jsou jen v obraze a v pokračování — sol slova ze zdroje vysloví, proto se neberou zákazem, ale nedají se mu.
 var SFERY_VETY = {
   Kenaz: {
+    // 2026-12-20 (owner H205, H206): pocit, že věc roste, je skutečnost obrazu (tříska), proto první pokračování zůstává; druhé ukáže totéž
+    // tělem. Písek a bota jsou jedna podskupina obrazů, střídají se a v nabídce je vždy jen jeden.
     pisek: { z2: 'Something small that rubs with every step shows where attention is needed; it decides the way until someone looks at it.',
-         z3: 'Carried along, the small thing grows until it sets the pace of the whole climb.',
-         n: 'going on with it, or stopping to look',
+         pokr: [
+           { z3: 'Carried along, the small thing grows until it sets the pace of the whole climb.',
+             n: 'going on with it, or stopping to look' },
+           { z3: 'With every step the small thing feels bigger, and the foot starts to spare itself.',
+             n: 'going on with it, or stopping to look' },
+         ],
          mysl: 'What is only put up with ends up in charge.' },
     // 2026-12-08 (owner: „to, že se voda vypaří, má nějakou úlohu v obrazu? … dává to něco navíc tomu čtení?“): nedává, jen trestá jednu z cest → pryč.
     // z2 ze sféry S4 (ownerův popis: světlo jen na malý prostor), ne z hlasitosti konvice; žádná z cest není správná.
@@ -926,49 +937,57 @@ var SFERY_VETY = {
          // s ním nebýt sám): owner 2026-12-11 *hvízdání v rukou je samozřejmě totální nesmysl* (H132), znovu 2026-12-17 (H181), vyřadit „ano“ (H183).
          // Zvuk se do rukou nedostane; obraz konvice jsou dvě oprávněná volání (heslo Kenazu 3.3c). Záznam: docs/runy/kenaz.zkouseno.md #105.
          pokr: [
-           { z3: 'The kettle comes off the heat, and the thread is hard to find again.',
+           // 2026-12-20 (H206): „thread“ bylo rčení (slepý čtenář); teď židle, utichlá konvice a půl věty na stránce z věty 1.
+           { z3: 'The chair is pushed back, the whistle dies, and half a sentence stays on the page.',
              n: 'answering what calls, and finding the way back' },
          ],
          mysl: 'Later is also a decision.' },
     bota: { z2: 'What no one looks at keeps the size it feels; a closer look gives a thing its own size.',
          pokr: [
-           { z3: 'It can be borne a little further, and then a little further, and by now it sets the pace.',
+           // 2026-12-20 (H206): děj místo úvahy; neosobně jako věta 1.
+           { z3: 'The steps get slower, and that foot comes down only on its outer edge.',
              n: 'the pace someone chose, and the pace set by what was never looked at' },
            { z3: 'The boot comes off, and on the palm lies one grain of sand.',
              n: 'how little a thing is, and how much it weighed' },
          ],
          mysl: 'Looking at a thing can be lighter than carrying it unseen.' },
     vrchol: { z2: 'Seen from above, what was avoided shows plainly, and what is seen cannot be unseen.',
-         z3: 'Knowing it changes how the way already walked looks, not the steps that were taken.',
+         // 2026-12-20 (H206): děj místo výkladu; očima, ne prstem (prst patří k mapě, ne k vrcholu).
+         z3: 'Your eyes follow the short path down to where the two ways part.',
          n: 'what is now seen, and what will be done with it',
          mysl: 'Knowing a thing and doing something about it are two separate steps.' },
     lzice: { z2: 'Making something meets what is already inside the material; the shape comes from the hand and the wood together.',
-         z3: 'Forcing the plan straight through the knot would split the wood.',
-         n: 'the shape that was planned, and the shape the material allows',
+         // 2026-12-20 (H206): poučka pryč; dvě pokračování, v každém vyhraje jedna síla (materiál, nebo plán) a něco to stojí.
+         pokr: [
+           { z3: 'The knife turns at the knot, and the handle takes a bend no one planned.',
+             n: 'the shape that was planned, and the shape the material allows' },
+           { z3: 'The knife is pushed straight on, and the wood splits along the grain.',
+             n: 'forcing the plan through, and what it breaks' },
+         ],
          mysl: 'What gets made and what was planned are rarely the same thing.' },
     tuzka: { z2: 'With too little, nothing shows; with too much, something gives.',
          pokr: [
            { z3: 'The hand presses harder; the line stands out, and the paper gives under the point.',
              n: 'making something show, and what that takes out of it' },
-           { z3: 'The hand stays light; the paper holds, and the line has to be looked for.',
+           // 2026-12-20 (H206): dřív se nic nestalo (slepý čtenář); teď se čára ukáže proti oknu.
+           { z3: 'You tilt the sheet toward the window, and the line shows as a thin grey shine.',
              n: 'keeping something whole, and leaving it hard to see' },
          ],
          mysl: 'Enough is a narrow place between too little and too much.' },
     ohen: { z2: 'The better a place feels, the easier it is to stop giving it attention.',
          pokr: [
-           { z3: 'The driftwood lies just beyond the light, and no one wants to lose their place.',
+           // 2026-12-20 (H206): chování místo pohnutky.
+           { z3: 'They look at the driftwood at the edge of the light, and nobody gets up.',
              n: 'a comfort so good that no one gets up, and what that comfort costs' },
            { z3: 'Someone gets up, walks into the dark, and comes back with an armful of driftwood.',
              n: 'keeping a good place, and being the one who leaves it for the others' },
            // 2026-12-07, owner fa8567cd: bez ztráty místa je z toho něco, co nic nestojí a ostatním udělá radost
-           { z3: 'Whoever sits nearest the wood reaches back without getting up, and the fire catches again.',
+           // 2026-12-20 (H206): přiložení, které ve větě chybělo; bez ceny schválně (ownerův nápad fa8567cd).
+           { z3: 'Someone reaches back for a piece of driftwood and lays it on; slowly the flames rise.',
              n: 'how little it took, and how long everyone waited for it' },
          ],
          mysl: 'What everyone enjoys is easily left to someone else.' },
-    svicka: { z2: 'Light passed from one flame to another does not grow less in the first.',
-         z3: "Holding on to one's light for fear of losing it leaves the other in the dark.",
-         n: 'giving light, and fearing to have less of it',
-         mysl: 'Some things do not run out by being given away.' },
+    // 2026-12-20 (H206): plán svíčky pryč spolu s obrazem (IMG_VYPNUTE); věta 3 byla ponaučení. Vánoce nese plamen.
     plamen: { z2: 'Some things can be shared without anyone ending up with less, and people count them all the same.',
          pokr: [
            { z3: 'She tips her candle to yours, and for a moment your flame shakes too.',

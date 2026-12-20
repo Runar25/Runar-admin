@@ -173,24 +173,25 @@
   },
   {
    "id": "K-S4-konvice",
-   "sfera": "Kenaz S4",
+   "sfera": "Kenaz S3",
    "jeviste": "plotna",
    "domena": "Hearth",
    "seeker": "v ději",
-   "en": "The kettle whistles, but the unfinished work will not let go.",
-   "is": "Flautan á katlinum gellur en þú getur ekki slitið þig frá hálfkláruðu verki.",
-   "is_overeno": "Greynir OK (2026-12-08); korpus „á katlinum“ 58, „flautan gellur“ 49, „slitið þig frá“ 51, „frá hálfkláruðu verki“ 82",
+   "en": "The kettle whistles, but the page on the table is only half written.",
+   "is": "Flautan á katlinum gellur en blaðið á borðinu er aðeins hálfklárað.",
+   "is_overeno": "Greynir OK (2026-12-20); korpus „á katlinum“ 58, „flautan gellur“ 49, „blaðið á borðinu“ 8, „er hálfklárað“ 29, „aðeins hálfklárað“ 7 („hálfskrifað“ jen 7, „er hálfskrifað“ 0)",
    "slova": {
     "kettle": "V2 — věc, která si o pozornost říká",
     "whistles": "V2 — volá zpoza okraje, slyšet je dál",
-    "unfinished work": "V1 — tam, kam pozornost právě míří",
-    "will let go": "V1 — drží se jednoho a nepustí"
+    "page": "V1 — tam, kam pozornost právě míří; myšlenka, která by se ztratila (napětí 3.3c)",
+    "table": "J — jeviště: místo, kde se píše",
+    "half written": "V6 — co bez péče zase vyhasne: rozdělaná myšlenka (napětí 3.3c); ještě se dá dokončit, nebo ztratit"
    },
-   "skrtaci": "konvice píská, práce nepustí — pozornost je u jednoho a druhé volá",
+   "skrtaci": "konvice píská, stránka napůl — pozornost je u jednoho a druhé volá",
    "pravda": "konvice na plotně píská, dokud ji někdo nesundá; nic dalšího věta netvrdí",
-   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Sféru nese přesně a jen ji · střední: konvici člověk hned slyší, jakou práci má v ruce, nevidí · otevřené ano · vyvařená voda (starší znění) nic nepřidává a trestá jednu cestu. Pokračování po posudku doladěné (dodělává, ale pískání mu leze do rukou), aby cena byla podobná jako ztracená nit.",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Sféru nese přesně a jen ji · střední: konvici člověk hned slyší, jakou práci má v ruce, nevidí · otevřené ano · vyvařená voda (starší znění) nic nepřidává a trestá jednu cestu. Pokračování po posudku doladěné (dodělává, ale pískání mu leze do rukou), aby cena byla podobná jako ztracená nit. · 2026-12-20 (owner H206, dávka B2): věta 1 říká, jaká práce čeká — dva slepí čtenáři dřív nevěděli (záznam pokusů #88); toto znění prošlo slepým čtením (#89) a pokračování ve větě 3 na něj navazuje (stránka, půl věty).",
    "model_odhad": "přidá místnost a druh práce (šití, psaní); smí, druh práce nenese význam; nesmí přidat, že se voda vyvařila",
-   "poznamka": "owner 2026-12-07 „tohle je tady dobré“ ke znění, kde ruka nepustí nedodělanou práci; lab ho 2026-12-07 změnil na „the work in hand is almost done“ bez návodu. Vyvařená voda pryč: owner 2026-12-08 „dává to něco navíc tomu čtení?“ — nedává, trestá jednu z cest."
+   "poznamka": "owner 2026-12-07 „tohle je tady dobré“ ke znění, kde ruka nepustí nedodělanou práci; lab ho 2026-12-07 změnil na „the work in hand is almost done“ bez návodu. Vyvařená voda pryč: owner 2026-12-08 „dává to něco navíc tomu čtení?“ — nedává, trestá jednu z cest. · 2026-12-20: sféra S4 → S3 (tři sféry hesla, H120, H206); id záznamu zůstává kvůli odkazům."
   },
   {
    "id": "K-S2-tuzka",
@@ -215,7 +216,7 @@
   },
   {
    "id": "K-S7-plamen",
-   "sfera": "Kenaz S7",
+   "sfera": "Kenaz S3",
    "jeviste": "stedry-vecer",
    "domena": "Hearth",
    "seeker": "v ději",
@@ -234,11 +235,12 @@
    "pravda": "průvan v kostele svíčky zhasíná",
    "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Věta 1 silná, citem nejblíž sušence. Pokračování opravená podle posudku: naklání se zhaslá svíčka k hořící a druhá cesta už neobviňuje.",
    "model_odhad": "přidá lavice, zpěv, tmu; může rovnou dopsat, že jí světlo dáš",
-   "osoba_duvod": "bez druhého člověka není komu světlo předat"
+   "osoba_duvod": "bez druhého člověka není komu světlo předat",
+   "poznamka": "2026-12-20: sféra S7 → S3 (H206); jediný vánoční obraz Kenazu (svíčka vypnutá)."
   },
   {
    "id": "K-S5-bota",
-   "sfera": "Kenaz S5",
+   "sfera": "Kenaz S1",
    "jeviste": "vyslap",
    "domena": "Land",
    "seeker": "v ději",
@@ -256,11 +258,14 @@
    "pravda": "drobnost v botě tlačí víc, než jak je velká",
    "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Střední s dobrým jádrem: nejsnáz poznatelná tělesná zkušenost; „like a stone“ může mást, v botě kamínek bývá. Owner ji pochválil, beze změny.",
    "model_odhad": "přidá kopec nebo stezku; nesmí prozradit, že je to zrnko",
-   "poznamka": "owner 2026-12-06 „mnohem lepší. všechno.“"
+   "poznamka": "owner 2026-12-06 „mnohem lepší. všechno.“ · 2026-12-20: sféra S5 → S1 (H206); podskupina obrazů s botou s pískem, v nabídce vždy jen jeden (H205).",
+   "pokracovani_nese": {
+    "V4": "The boot comes off, and on the palm lies one grain of sand."
+   }
   },
   {
    "id": "K-S6-ohen",
-   "sfera": "Kenaz S6",
+   "sfera": "Kenaz S3",
    "jeviste": "ohen-na-plazi",
    "domena": "Hearth",
    "seeker": "v ději",
@@ -279,7 +284,7 @@
    "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Silný, nejlepší z Kenazu: všichni se přisunou a nikdo nejde pro dřevo, a věta to vůbec neříká.",
    "model_odhad": "přidá noc, moře, vítr",
    "osoba_duvod": "sféra je o tom, že teplo patří všem",
-   "poznamka": "owner 2026-12-06 „mnohem lepší. všechno.“"
+   "poznamka": "owner 2026-12-06 „mnohem lepší. všechno.“ · 2026-12-20: sféra S6 → S3 (H206)."
   },
   {
    "id": "J-S1-noc",

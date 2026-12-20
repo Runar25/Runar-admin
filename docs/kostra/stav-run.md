@@ -17,7 +17,6 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 | 1 What the Light Shows | ✅ 2 | ✅ 7 · 🔶 8 | ✅ 1 · 🔶 1 | ✅ 1 | — | — | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
 | 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 11 | — · 🔶 1 | — · 🔶 3 | ✅ 2 | ✅ 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
 | 3 Keeping the Flame | ✅ 4 | ✅ 9 · 🔶 6 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | — · 🔶 2 | ✅ 1 · 🔶 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
-⚠ Appka nese sféry S4, S5, S6, S7, které heslo nemá (heslo: 3).
 **Čeká na ownera** (ukázané, bez verdiktu): nic
 
 ## Tiwaz

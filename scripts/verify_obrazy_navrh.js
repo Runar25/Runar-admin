@@ -158,6 +158,9 @@ function zkontroluj(soubor, data, sfData, popisText) {
           else if (id !== 'J' && !(runa.vrstvy || {})[id]) v.push(kde + ': slovo „' + k + '“ → ' + id + ', ale ta vrstva u runy ' + m[1] + ' není');
           else nesene.add(id);
         }
+        // 2026-12-20 (CODE-v4, owner H206 a T25): obraz s otevřeným začátkem končí dřív, než se děj rozhodne — vrstvu, kterou nese až pokračování
+        // věty 3, uvede záznam v poli pokracovani_nese ({"V4": "<věta 3, která ji nese>"}); bez věty se nepočítá.
+        for (const [z, veta] of Object.entries(o.pokracovani_nese || {})) if (String(veta || '').trim() && /^V\d+$/.test(z)) nesene.add(z);
         for (const z of sf.vrstvy || []) if (!nesene.has(z)) v.push(kde + ': děj sféry potřebuje vrstvu ' + z + ' — v obraze ji nenese žádné slovo');
       }
     }
