@@ -311,3 +311,13 @@ Owner: *„2. poleno k59 .. projdi obrazy. nevim proc se pri ladeni obrazu vytva
 | architektura | nejdřív zlatý vzor, pak brány | souhlas | brány nestavím, dokud vzor není schválený |
 | V-4 (vrchol V1, oheň O1) | ano | V1 patřilo starému obrazu vrcholu, s novým odpadá; O1 drží | O1 v otázce V-7 |
 **Hranice:** čtenář jeden na kolo; vše jen anglicky; nic z toho v appce.
+
+## 19. Lucerna obecně, obrazy v appce (H213, 2026-12-20)
+Owner: *„lucernaa1 se mi nelibi. je moc konkretni. jde evidentne o email … budeme delat jako prvni vsechny obecne! bez jeviste … az bude vsech 25 run, to stejne plati pro emoci. lucerna 2 spis dobry. 7. ok“*
+Gemini (https://share.gemini.google/NGQD8joFmUjd) radí Lucernu 1 odložit celou a v první vlně nechat jen Lucernu 2. Můj soud: owner chce Lucernu obecnou, ne žádnou; karta Lucerny má Lucernu 1 i bez oblasti (H123), takže píšu obecnou. Gemini má pravdu v tom, že *message* byla technika (T11) a *asking for you* zní cize.
+| vrstva | znění | čtenář |
+|---|---|---|
+| Lucerna 1 obecná (z tří) | *One sign is which of the two keeps coming back to mind after it has been set aside.* | PASS, nejlepší ze tří (jiné dvě: visí „It“) |
+| Lucerna 2 | *Of the things pulling at you today, what would each one cost to put off?* | PASS |
+| písek, pokračování I s novou větou 1 | *Carried along, the small thing grows until it sets the pace of the whole climb.* | REWRITE i podruhé (rozhodne celý výstup) — owner ho nechal (H206), rozhodne on |
+Do appky (H213): písek, vrchol, mokré poleno, oheň O1 — v5.55, nasazeno.

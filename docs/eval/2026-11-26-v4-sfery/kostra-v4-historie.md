@@ -563,6 +563,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-20, k mým bodům 1–3 a otázkám 10, 11; s odkazem na kritiku Gemini): *„2. poleno k59 .. projdi obrazy. nevim proc se pri ladeni obrazu vytvatreli nove. najdi co a jak se testovalo a kdy. 3. 1. myslenka ok. 4. 2. zrcadlo konvice 3 vety. 5. myslenka pro sferu. ok. https://share.gemini.google/5ziSdv2tMtb5 projdi gemini kritku, udelej vlastni kritiku na tvoje napady. co z toho vychazi.“*
 212. **Runy ve čtyřech skupinách podle toho, jak v nich funguje napětí; po Kenazu Hagalaz, Gebo, Jera; hotová runa = tři sféry, každá jeden obraz**
      (2026-12-20 21:44, v session Runar-read, k bodům 2 (skupiny run), 4 (zkouška Hagalaz, Gebo, Jera), 7 (✦ #114 jako výrok), 8 (R-11), 9 (R-13); předal CODE-read): *„2. tvoje rozdeleni se mi libi. je to o tom napeti a to jde z nich pekne poznat. 4. ano to dava smysl. 7. aha. zrovna tahle myslenka se mi libila. je otazka jak to udealme bez te otazky. nebo na zamysleni, jak to muzeme udelat jinak? myslim ze z ceho ma myslenka vychazet? bude staticka? co vsechno bude staticke? 8. 3 sfery, kazda jeden obraz. 9. nevim.“*
+213. **Lucerna 1 příliš konkrétní; napřed všechno obecně, bez jeviště a bez emocí, ty až po všech 25 runách; nové obrazy a pokračování do appky**
+     (2026-12-20, k mým otázkám 6 a 7): *„6. lucernaa1 se mi nelibi. je moc konkretni. jde evidentne o email. mi nevime jakou delaji praci. a halvne budeme delat jako prvni vsechny obecne! bez jeviste. to pridame pozdeji. az bude vsechn 25 run, to stejne plati pro emoci. lucerna 2 spis dobry. 7. ok projdi co navrhuje gemini. https://share.gemini.google/NGQD8joFmUjd“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

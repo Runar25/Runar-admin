@@ -2641,6 +2641,21 @@
      "otázka"
     ]
    }
+  },
+  "H213": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; 6 = otázka 6 (čtení na konvici s Lucernou 1 a 2), 7 = otázka 7 (písek, mokré poleno, vrchol, oheň O1 do appky). Otázky 8 a 9 owner nezodpověděl (odpovědi Gemini nejsou jeho). Gemini (NGQD8joFmUjd) radí Lucernu 1 odložit celou; owner píše „obecně, bez jeviště“ — Lucerna 1 bez oblasti je v kartě (H123).",
+   "otazka": "Approve the kettle reading with Lantern 1 and 2 as the pattern? Put the sand, wet log, summit and fire O1 into the app?",
+   "vyklad": "Decision. Lantern 1 for work was too concrete (clearly an e-mail; we do not know what work the person does). First every rune is built in the general form, without a stage (area of life) and without emotion; stages and emotion are added after all 25 runes. Lantern 2 is rather good. The new images (sand, wet log, summit at dusk) and the continuation of fire O1 go into the app.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "d52e931cfe29",
+    "kde": [
+     "2026-12-20 22:26 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

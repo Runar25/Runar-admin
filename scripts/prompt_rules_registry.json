@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
  "zapsano": "2026-12-20",
- "prompt_version": "v5.53-kenaz-three-spheres",
+ "prompt_version": "v5.55-kenaz-open-images",
  "pravidla": [
   {
    "hash": "084253a8b9d6",
@@ -304,13 +304,13 @@
    "zacatek": "End on one open question that grows out of this tension: \"how little a"
   },
   {
-   "hash": "81fa2439e490",
+   "hash": "ed74c0480cca",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz vrchol].v2",
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "1667be2578c2",
+   "hash": "654466c96dfc",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz vrchol].v3",
    "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
@@ -412,7 +412,7 @@
    "zacatek": "End on one open question that grows out of this tension: \"keeping a go"
   },
   {
-   "hash": "22abb0669318",
+   "hash": "88cced2f7ae7",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz ohen.2].v3",
    "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"

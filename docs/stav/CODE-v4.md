@@ -17,12 +17,12 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
-- **V-6** (2026-12-20, H208, lab jádra §16 a §18, #165) Celé čtení na konvici s Lucernou 1 a 2 v novém znění: schválit jako vzor?
-- **V-7** (2026-12-20, H208, lab jádra §16 a §18, #166, #168, #172) Do appky: písek, mokré poleno, vrchol v novém znění (lucerna za soumraku) a pokračování ohně O1?
-- **V-8** (2026-12-20, heslo oddíl 3, #169) Napětí 3.3d a 3.2b v novém znění (*the shape as it was imagined × the shape the material allows*): platí?
+- **V-6** (2026-12-20, H213, lab jádra §19, #165) Čtení na konvici s obecnou Lucernou 1 bez jeviště a Lucernou 2 *pulling at you*: schválit jako vzor první vlny?
+- **V-8** (2026-12-20, heslo oddíl 3, #169) Napětí 3.3d a 3.2b v novém znění: platí?
 - **V-9** (2026-12-20, H211, lab jádra §18) Z každého motivu v appce jeden: nechat hrnek K21 a poleno K61, vypnout K22, K23, K58, K59?
 
 ## Zodpovězeno
+- (2026-12-20) V-7: „7. ok“ (H213) — písek, vrchol, mokré poleno, oheň O1 v appce, v5.55. Lucerna 1 obecně, jeviště a emoce až po 25 runách.
 - (2026-12-20) Skupiny run A–D, pořadí Hagalaz, Gebo, Jera, hotová runa = 3 sféry × 1 obraz (H212, přes CODE-read).
 - (2026-12-20) V-10: Zrcadlo konvice 3 věty; V-11: ✦ sféry 1 platí; sjednocení ✦ a Zrcadla platí (H211).
 - (2026-12-20) Body 5–16 (přes CODE-read): ✦ výrok, Zrcadlo hlubší myšlenka, otázka jen věta 4, Zrcadlo na 2 i 3 věty, po Kenazu Gebo a Hagalaz (H210).

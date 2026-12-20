@@ -1,6 +1,6 @@
 # V4 card: emotion (mood)
 
-**State:** POSTPONED — it will be tried only once the reading without emotions is done and measured (H73).
+**State:** POSTPONED — it will be tried only once the reading without emotions is done and measured (H73). **First wave without emotion:** emotion is added after all 25 runes are built (H213).
 **What it is:** a mood the person may choose before the reading. The only input before the reading (H103).
 **Where it acts:** only in sentence 4 or in one sentence outside the reading ([single.md](single.md)).
 

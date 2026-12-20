@@ -2,15 +2,15 @@
  "_co": "Slepé čtení věty 3 (posun děje) ve znění, které je v appce (SFERY_VETY ve v2/runar-character.js). Pravidlo a důvod: docs/postup-obraz.md oddíl 3 bod 8. otisk = obraz + věta 3; po každé změně znovu přečíst. navrh = znění, které prošlo 2. nebo 3. kolem. Hlídá scripts/verify_obrazy_navrh.js.",
  "vety": {
   "Kenaz|pisek|0": {
-   "otisk": "590e6aa22598",
+   "otisk": "f4a6286e0ff1",
    "veta": "Carried along, the small thing grows until it sets the pace of the whole climb.",
-   "kamera": "chodidlo, které šlape a zpomaluje; nic dalšího",
+   "kamera": "chodec stoupá, věc roste a určuje tempo",
    "verdikt": "opravit",
    "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
    "datum": "2026-12-20",
    "pokyn": "8e76069c128f",
-   "nalez": "E7: věta 3 jen jinými slovy opakuje větu 1 („rozhoduje o každém kroku“); „carried along“ nejasné. Že písek „roste“, čtenář bere jako přenesený pocit (H205)",
-   "ceka": "owner H206 schválil znění ze sloupce výsledek dřív, než ho čtenář četl; nález čeká na ownerovo rozhodnutí (zpráva 2026-12-20)"
+   "nalez": "V1/V3: „sets the pace of the whole climb“ rozhodne celý výstup a jen jinak opakuje větu 1 (čteno dvakrát, i se starou i s novou větou 1)",
+   "ceka": "owner H206 nechal znění pokračování; po přepsání věty 1 (H213) čtenář nález zopakoval — rozhodne owner"
   },
   "Kenaz|konvice|0": {
    "otisk": "88a60612d1fb",
@@ -39,15 +39,13 @@
    "datum": "2026-12-11"
   },
   "Kenaz|vrchol|0": {
-   "otisk": "c856f8eacd8b",
-   "veta": "Your eyes follow the short path down to where the two ways part.",
-   "kamera": "pohled sleduje cestu z kopce k rozcestí",
-   "verdikt": "opravit",
+   "otisk": "2e2785a2f6b1",
+   "veta": "At the edge of its light a narrow path drops away, one the dusk had hidden.",
+   "kamera": "kužel lucerny končí u úzké cesty, která padá dolů",
+   "verdikt": "projde",
    "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
    "datum": "2026-12-20",
-   "pokyn": "8e76069c128f",
-   "nalez": "V1/E7: věta 1 už rozhodla („byla nejkratší“), věta 3 jen dovede pohled k rozcestí; „two ways“ nejasné, když věta 1 mluví o jedné cestě",
-   "ceka": "owner H206 schválil znění ze sloupce výsledek dřív, než ho čtenář četl; nález čeká na ownerovo rozhodnutí (zpráva 2026-12-20)"
+   "pokyn": "8e76069c128f"
   },
   "Kenaz|lzice|0": {
    "otisk": "1ce806af63ed",
@@ -93,15 +91,13 @@
    "datum": "2026-12-11"
   },
   "Kenaz|ohen|2": {
-   "otisk": "c5adc396795d",
-   "veta": "Someone reaches back for a piece of driftwood and lays it on; slowly the flames rise.",
-   "kamera": "ruka přiloží kus dřeva, plameny se zvednou",
-   "verdikt": "opravit",
+   "otisk": "2619ee33e73f",
+   "veta": "Someone nudges the burnt ends together with a stick, and for a moment the embers glow red.",
+   "kamera": "klacek shrne ohořelé konce, uhlíky na chvíli zčervenají",
+   "verdikt": "projde",
    "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
    "datum": "2026-12-20",
-   "pokyn": "8e76069c128f",
-   "nalez": "V1/E7: scéna je hned vyřešená, věta 4 nemá na co se ptát (bez ceny schválně, ownerův nápad fa8567cd)",
-   "ceka": "owner H206 schválil znění ze sloupce výsledek dřív, než ho čtenář četl; nález čeká na ownerovo rozhodnutí (zpráva 2026-12-20)"
+   "pokyn": "8e76069c128f"
   },
   "Kenaz|plamen|0": {
    "otisk": "cb97aeb24739",
@@ -120,9 +116,9 @@
    "datum": "2026-12-11"
   },
   "Kenaz|pisek|1": {
-   "otisk": "5821fba62c52",
+   "otisk": "2dad2d4bfe6f",
    "veta": "With every step the small thing feels bigger, and the foot starts to spare itself.",
-   "kamera": "bota v kroku, chodidlo dopadá opatrněji, lehké kulhání",
+   "kamera": "krok za krokem věc tlačí víc a noha se začne šetřit",
    "verdikt": "projde",
    "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
    "datum": "2026-12-20",

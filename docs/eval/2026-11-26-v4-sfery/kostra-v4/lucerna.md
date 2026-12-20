@@ -9,6 +9,7 @@
 |---|---|---|
 | name | **Ask is renamed to Lantern** (H102, H119) and has **two steps after the Mirror** (H123) | ✅ |
 | Lantern 1 | the person clicks a stage (relationships · work and creating · direction and decisions · me and my habits · body and energy, H118) or the whole image without an area, and sees what tells them there which side the matter is on; it ends with a full stop (H123) | ✅ direction |
+| first wave: general | **every rune is first built in the general form**: Lantern 1 for the whole image without an area; the stages (areas of life) come after all 25 runes (H213; the stage form stays valid for later) | ✅ |
 | Lantern 1 — choices | in the first version only prepared choices, one's own question later (H123) | ✅ direction |
 | Lantern 2 | mindfulness hidden in the sentence — a distance that fits both an enthusiastic person and a person under pressure — and one question for the road (H123). It may address the reader as "you" (H136); the blind-read wording: *Most days have short pauses between one thing and the next. What can you hear right now?* ([`../retezec-gemini.md`](../retezec-gemini.md) section 16) | ✅ direction |
 | shape | both 1–2 sentences of up to 25 words, without the image, not assuming a difficulty (H123, H119) | ✅ |
