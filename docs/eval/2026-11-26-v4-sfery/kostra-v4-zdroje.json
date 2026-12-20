@@ -2577,6 +2577,23 @@
      "nenalezeno"
     ]
    }
+  },
+  "H209": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; „2.“ odpovídá na V-5 (K41, K42, K59). Kovadliny vypnuté (prompt v5.54). K59 owner nerozhodl, ptá se: K59 je K58 s „On a cold evening“ navíc (D 2026-12-02 (7)).",
+   "otazka": "Which log image is K59, and do we already have a similar image?",
+   "vyklad": "Decision. Both anvil images (K41, K42) leave the app. The log image K59 is not decided yet; the owner asks which one it is and whether a similar image exists.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "0857a8479554",
+    "kde": [
+     "2026-12-20 20:45 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

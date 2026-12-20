@@ -856,7 +856,10 @@ var IMG_VYPNUTE = [
   'Kenaz|Þegar eldurinn í fjörunn',
   // 2026-12-20 (owner H206, dávka B9): svíčka zapálí světlo už ve větě 1 a její věta 3 byla ponaučení; vánoční obraz s otevřeným
   // začátkem je plamen (obě jeho pokračování prošla slepým čtením). Záznam: docs/runy/kenaz.zkouseno.md #84, #161.
-  'Kenaz|Í kirkjunni á aðfangadag'
+  'Kenaz|Í kirkjunni á aðfangadag',
+  // 2026-12-20 (owner V-5 „2. ano kovadlina pryc“): obě kovadliny bez ownerova verdiktu, slepý soudce 1/5 (záznam pokusů #59, #60).
+  'Kenaz|Á steðjanum lætur glóand',
+  'Kenaz|Á steðjanum fljúga neist'
 ];
 function _imgVypnuto(row) { return IMG_VYPNUTE.indexOf(_imgId(row)) !== -1; }
 

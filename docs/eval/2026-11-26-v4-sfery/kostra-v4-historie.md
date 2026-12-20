@@ -555,6 +555,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 208. **Otázky R-2 až R-10 ano; obrazy, které odporují pravidlu otevřeného začátku, se přepíšou; napětí zatím 1–2 na sféru, všechny runy a nabalovat postupně**
      (2026-12-20 20:31, v session Runar-read, k otázkám R-2 až R-10 a bodu 20 přehledu V4; předal CODE-read): *„moje odpovedi. 20. predelat aby to neodporovalo pravidlu. otazky. vse ano. projdi gemini upravy jestli davaji smysl. napeti udelame mit a budeme pridavat jak jak jsme probrali s gemini. nad kazdou otazkou se zamtysli. jestli to nejde jerste lepe!“*
      V rozhovoru s Gemini (týž den): *„pocet napeti muze dodavat ze? ja jsem tu uz rikal predtim ,ze chci to mit na zacatek jednoduche a funkcni. 3 sceny 1,2 napeti zatim staci. udelat vsechny runy a nabalovat postupne.“*
+209. **Obrazy kovadliny z appky pryč; ptá se, které poleno je K59 a jestli už podobný obraz máme**
+     (2026-12-20, k mé otázce V-5 o K41, K42 a K59): *„2. ano kovadlina pryc, polenoi je ktere? mame uz poodobny obraz?“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
