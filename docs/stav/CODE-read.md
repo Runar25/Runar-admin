@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-20 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-9
+**Poslední číslo otázky:** R-10
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -24,6 +24,7 @@
 - **R-7** (2026-12-20, k bodu 17, jádro: Zrcadlo) Zrcadlo psané předem pro každé napětí sféry, ne jedno na sféru?
 - **R-8** (2026-12-20, k bodu 23, Gemini o Kenazu) Napětí 3.3d (a podobně 3.2b) staví ztrátu proti zisku — přepsat obě strany tím, o co přijdou?
 - **R-9** (2026-12-20, k bodu 17 a 24) Postavit jedno celé čtení Kenazu (konvice K72: věty 1–4, ✦, Zrcadlo, Lucerna 1 a 2) a schválit ho naráz jako vzor, z něj pak řádky jádra?
+- **R-10** (2026-12-20, mokré poleno K61) Má v appce zůstat věta, kterou jsi 3. 12. zamítl, nebo ji vypnout?
 
 ## Zodpovězeno
 - **R-1** (2026-12-19) třetí kolo výkladu tří run? → owner 2026-12-20 *„proč, dokud není hotový Kenaz? posune nás to někam?“* — staženo:
