@@ -30,13 +30,13 @@ Postup obrazu, který je v obou balících, posílá k ~15 dalším souborům, m
 
 ## 3. Rozpory, kde obě znění dnes platí (k rozhodnutí nebo k označení ⛔)
 1. **Cena ve větě 3:** karta Rúnar a vzor zrnka „každý střet něco stojí“ ✅ × karta single *„A cost may be visible, it is not a condition“*.
-2. **Definiční věta runy:** karta Rúnar „a clean defining sentence“ a paměť „Definiční věta runy“ × karta single „ve čtení nebude definice runy“ (H116).
+2. **Definiční věta runy:** ~~rozpor~~ rozhodnuto 2026-12-19 (H198): do čtení nepatří; karta Rúnar i paměť opravené.
 3. **Věta 2:** karta single „runa uvnitř děje, neosobně“ (H127) × vzor zrnka a `system-obrazu.md` „co to znamená pro člověka / vnitřní kompas“ (H57, přebito H127, neoznačeno).
 4. **Otázka:** karta Rúnar a paměť „otázka se dvěma skutečnými možnostmi“ (z v2) × karta single „otevřená otázka uvnitř obrazu“; vzor varuje před formulí „between X and Y“.
 5. **„Ty“ ve čtení:** karta single „nerozhodnuto“ × H193 a T21 („ty“ v obraze smí).
 6. **Kdo co dostane:** souhrn Gemini a lab hranic pravidel dál píšou „✦ pro každého, Zrcadlo po ní“ proti H188.
 7. **Zrcadlo:** „nese myšlenku čtení“ (H188) × „jedno na sféru, psané předem“ (karta Zrcadla); ✦ přitom skládá model ke každému čtení. Jak spolu sedí, nikde.
-8. **Runa dne:** karta „3–5 vět, kolem 20 slov“ × lab „smí být delší“; vzorová věta má „you“ proti „bez you“.
+8. **Runa dne:** karta „jedna věta, nejvýš kolem 20 slov; 3–5 = počet různých vět v knihovně“ (H121, H125, H183) × podklad `runa-dne.md` „smí být delší, 3–5 vět“; vzorová věta karty má „you“ proti „bez you“. (Do 2026-12-20 tu chybně stálo, že karta chce 3–5 vět.)
 9. **Obraz Kenaz A** („…the sand in your boot starts deciding every step“) je v pokynu slepého čtenáře vzor CHYBY a v appce zůstává, protože ho owner chce nechat.
 10. **Kenaz:** heslo 3 sféry (H120) × knihovna `sfery-vrstvy.json` 7 sfér, neoznačeno.
 
@@ -139,3 +139,14 @@ V téhle session: 106× jen konec (`tail`), 55× jen začátek (`head`), ~120× 
 (1) výstup nástroje, kde rozhodující věta stojí na konci nebo uprostřed (MISSING na řádku ~292); (2) dokument, který o sobě tvrdí „nesu všechno platné“,
 a přitom schválené texty leží v jiném souboru (heslo Kenazu × záznam pokusů, oddíl 9). Obojí je „pravda stojí jinde, než kam se dívám“.
 **Hranice:** měří se tvar příkazu, ne to, jestli uříznutá část byla důležitá; to ukázaly jen dva doložené případy z tohoto dne.
+
+## 12. Jádro je celé Rúnar V4 (owner 2026-12-20: *„jadro predej Runar V4, bude se o nej starat!“*) a co k němu přibylo
+Předáno z kontroly systému (`docs/eval/2026-12-19-kontrola-systemu/README.md` oddíl 4). Ověřeno na HEAD 2026-12-20:
+1. `applies_to` zná jen tři hodnoty: all ×12, image ×12, single reading ×1 → pro věty 1–4, ✦, Zrcadlo, Lucernu, otázku, runu dne, výklady, životní runu a heslo řádky nejsou.
+2. **Tichá zelená:** balík `thought V4 Kenaz` skončí kódem 0 a „nothing missing“, přestože karta myšlenky říká, že principy sfér nejsou napsané.
+   MISSING se dnes spouští jen při chybějícím souboru, hesle, sférách nebo záznamu pokusů — ne když pro tu část chybí pravidlo nebo vzor.
+3. Heslo se do balíku filtruje po oddílech: 🔶 řádky uvnitř oddílu ✅ projdou (Kenaz oddíl 3: děj, stín a 6 ze 7 napětí jsou 🔶).
+Další rozpory z předávky, k ověření a rozhodnutí: T05 „it is not an end“ × T23 jen pro obraz · T06 „Open: welcome lines“ × rozhodnuto H170, H171 ·
+T04 „open (section 29)“ × výklady bez obrazu (H160) · T25 a postup obrazu ukazují do labu × KOSTRA „nikdy z labů“.
+**Mění plán (oddíl 10):** krok 0 se rozšiřuje — balík hlásí MISSING i tehdy, když pro danou část chybí schválená stavba nebo vzor, a heslo filtruje po
+řádcích, ne po oddílech; teprve pak řádky jádra po částech. Výklady vede Runar-read; jejich řádky přijdou do jádra po domluvě.
