@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
- "zapsano": "2026-12-08",
- "prompt_version": "v5.50-kettle-thread",
+ "zapsano": "2026-12-20",
+ "prompt_version": "v5.53-kenaz-three-spheres",
  "pravidla": [
   {
    "hash": "084253a8b9d6",
@@ -238,16 +238,22 @@
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "0ecaf62b471d",
+   "hash": "b2f1d805285e",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz pisek].v3",
-   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+   "zdroj": "plan_vet[Kenaz pisek.0].v3",
+   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
   },
   {
    "hash": "ad009fc39503",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz pisek].v4",
+   "zdroj": "plan_vet[Kenaz pisek.0].v4",
    "zacatek": "End on one open question that grows out of this tension: \"going on wit"
+  },
+  {
+   "hash": "1809eaaf63a5",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz pisek.1].v3",
+   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
   },
   {
    "hash": "81f714659bcc",
@@ -256,27 +262,15 @@
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "13cb3819bb9a",
+   "hash": "1ee3b2eb721c",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz konvice.0].v3",
    "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
   },
   {
-   "hash": "d54fd6099fe4",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz konvice.0].v4",
-   "zacatek": "End on one open question that grows out of this tension: \"staying with"
-  },
-  {
-   "hash": "d23a675e7345",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz konvice.1].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
    "hash": "cfabd716e525",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz konvice.1].v4",
+   "zdroj": "plan_vet[Kenaz konvice.0].v4",
    "zacatek": "End on one open question that grows out of this tension: \"answering wh"
   },
   {
@@ -286,7 +280,7 @@
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "ca63a3005c33",
+   "hash": "5397fec4a91d",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz bota.0].v3",
    "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
@@ -316,7 +310,7 @@
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "873bc858b2c0",
+   "hash": "1667be2578c2",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz vrchol].v3",
    "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
@@ -328,22 +322,34 @@
    "zacatek": "End on one open question that grows out of this tension: \"what is now "
   },
   {
-   "hash": "530d5b97f83c",
+   "hash": "378bef2e5fc0",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz lzice].v2",
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "36b6245b3485",
+   "hash": "c848ea50280d",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz lzice].v3",
-   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
+   "zdroj": "plan_vet[Kenaz lzice.0].v3",
+   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
   },
   {
    "hash": "905643e22278",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz lzice].v4",
+   "zdroj": "plan_vet[Kenaz lzice.0].v4",
    "zacatek": "End on one open question that grows out of this tension: \"the shape th"
+  },
+  {
+   "hash": "4550f1c50555",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz lzice.1].v3",
+   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
+  },
+  {
+   "hash": "c7ca46ee7560",
+   "lang": "en",
+   "zdroj": "plan_vet[Kenaz lzice.1].v4",
+   "zacatek": "End on one open question that grows out of this tension: \"forcing the "
   },
   {
    "hash": "498d3def287e",
@@ -364,7 +370,7 @@
    "zacatek": "End on one open question that grows out of this tension: \"making somet"
   },
   {
-   "hash": "3bff1de874f1",
+   "hash": "455a1236c70e",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz tuzka.1].v3",
    "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
@@ -382,7 +388,7 @@
    "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
   },
   {
-   "hash": "f8493c527794",
+   "hash": "427f770c7ff9",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz ohen.0].v3",
    "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
@@ -406,7 +412,7 @@
    "zacatek": "End on one open question that grows out of this tension: \"keeping a go"
   },
   {
-   "hash": "5e1e27d19f90",
+   "hash": "22abb0669318",
    "lang": "en",
    "zdroj": "plan_vet[Kenaz ohen.2].v3",
    "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
@@ -416,24 +422,6 @@
    "lang": "en",
    "zdroj": "plan_vet[Kenaz ohen.2].v4",
    "zacatek": "End on one open question that grows out of this tension: \"how little i"
-  },
-  {
-   "hash": "879feb723c71",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz svicka].v2",
-   "zacatek": "Then one sentence about people rather than the picture, with Kenaz nam"
-  },
-  {
-   "hash": "9efaaf809a78",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz svicka].v3",
-   "zacatek": "Then one sentence that stays in the same scene and shows its other sid"
-  },
-  {
-   "hash": "9e6f078212ac",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz svicka].v4",
-   "zacatek": "End on one open question that grows out of this tension: \"giving light"
   },
   {
    "hash": "55be9c3151aa",

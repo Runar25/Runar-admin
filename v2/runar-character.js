@@ -724,7 +724,7 @@ var RUNE_IMAGES = [
   ['Kenaz', 'any', 'Eldurinn í fjörunni er að slokkna og allir færa sig aðeins nær.', 'The fire on the beach burns low, and everyone moves a little closer.', 'það sem allir njóta góðs af', 'what everyone enjoys', 'E', '', '', '', '', 'S3', 'ohen'],
   // 2026-12-07: místo celé zimy jen kolem Vánoc (IMG_SVATKY). Dřív: H jen v zimě (owner 2026-12-04 20:34 „dobrý obraz kolem Vánoc. přes rok by to mělo být něco jiného“); admin volba ho pustí kdykoli.
   // 2026-12-20 (H206): svíčka vypnutá (IMG_VYPNUTE) a bez plánu vět — věta 1 už svíčku znovu zapálí; Vánoce Kenazu nese plamen.
-  ['Kenaz', 'jol', 'Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu.', 'In church on Christmas Eve, a draught takes her candle, and you relight it from yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S3', ''],
+  ['Kenaz', 'jol', 'Í kirkjunni á aðfangadag slokknar á kertinu hennar í dragsúgnum og þú kveikir aftur á því með þínu.', 'In church on Christmas Eve, a draught takes her candle, and you relight it from yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S3'],
   ['Kenaz', 'jol', 'Á aðfangadag í kirkjunni slokknar á kertinu hennar í dragsúgnum en ekki á þínu.', 'On Christmas Eve in church, a draught takes her candle but not yours.', 'ljós sem gengur áfram', 'light passed on', 'D', '', '', '', '', 'S3', 'plamen'],
   // 2026-12-08 (owner „14. zkus to“): sváteční obrazy dalších run, okno a jednou za rok v IMG_SVATKY. Zdroj = ownerův popis runy (Jera: „dlouho se nic neděje“,
   // Gebo: přijmout a nemuset hned vracet, Othila: co z kořenů nést dál).
