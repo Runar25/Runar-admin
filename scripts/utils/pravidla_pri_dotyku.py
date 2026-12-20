@@ -193,8 +193,10 @@ def spouste_pameti():
 
 # Runa podle jména (2026-12-20, owner k větám runy dne Jery: „stop chaosu. vsechno musi byt zapsane tak ze ho ostatni session automaticky
 # najdou kdy se jen dotknout JERA!“). Všechno, co se s runou kdy myslelo a zkoušelo, má jedno místo: záznam pokusů docs/runy/<runa>.zkouseno.md
-# (KOSTRA „Rune meaning“, H178). Dřív ho našel jen ten, kdo o něm věděl. Teď je každý záznam oblast: zapisovaný text nebo příkaz, který
-# jmenuje runu, nebo dotyk jejích souborů, jednou za session (a po compactu) zastaví a ukáže záznam; dlouhý záznam chce napřed Read.
+# (KOSTRA „Rune meaning“, H178). Dřív ho našel jen ten, kdo o něm věděl. Teď má každý záznam dvě oblasti: text nebo příkaz, který runu
+# jmenuje, dostane SOUHRN (stav z docs/kostra/stav-run.md, oddíly záznamu s počty řádků, řádky s ownerovým ✅/👍 a cestu k celému záznamu);
+# zápis do záznamu nebo hesla dostane CELÝ záznam. Souhrn místo celého textu na žádost CODE-v4 2026-12-20 (lab jádra čtení oddíl 13.2:
+# „ukaž celý text a čekej, že ho přečte“ nevydrží). Jednou za session a znovu po compactu, jako ostatní oblasti.
 # Seznam run = soubory záznamů, nic se neopisuje: nový záznam = nová oblast sám.
 # Jméno i v českých pádech (owner píše česky: „s jerou“, „k Jeře“, „Kenazu“): runa na -a mění koncovku (Jera → jer-u/-y/-ou/-e, Jeře);
 # ostatní berou koncovku navíc (Kenaz → kenaz-u/-em/-e). Uvnitř jiného slova nespouští.
@@ -209,6 +211,40 @@ def vzor_runy(jm):
     return r'(?i)(?<![a-zá-ž])' + jm + r'(u|em|e|ě|i|ou|y|ovi)?(?![a-zá-ž])'
 
 
+def souhrn_runy(jm):
+    jm = jm.lower(); Jm = jm.capitalize()
+    zp = 'docs/runy/' + jm + '.zkouseno.md'
+    t = cti(R + '/' + zp).replace('\r', '')
+    out = []
+    st = cti(R + '/docs/kostra/stav-run.md').replace('\r', '')
+    m = re.search(r'^## ' + Jm + r'\n([\s\S]*?)(?=^## |\Z)', st, re.M)
+    if m:
+        out.append('Stav (docs/kostra/stav-run.md, skládá stroj):\n' + m.group(1).strip()[:1200])
+    elif os.path.exists(R + '/docs/runy/' + jm + '.md'):
+        out.append('Stav: v docs/kostra/stav-run.md zatím není (přeskládá ho pre-commit při zápisu do záznamu).')
+    else:
+        out.append('Heslo zatím není; všechno k runě je jen v záznamu pokusů.')
+    oddily, nad, n = [], 'Already thought and tried', 0
+    for l in t.split('\n'):
+        h = re.match(r'^#{2,3} (.+)$', l)
+        if h:
+            if n: oddily.append(nad + ' (' + str(n) + ')')
+            nad, n = h.group(1).strip(), 0
+        elif re.match(r'^\| *\d+ *\|', l):
+            n += 1
+    if n: oddily.append(nad + ' (' + str(n) + ')')
+    if oddily: out.append('Záznam ' + zp + ' — oddíly s počtem řádků: ' + ' · '.join(oddily))
+    dobre = []
+    for l in t.split('\n'):
+        b = [x.strip() for x in l.split('|')]
+        if len(b) >= 6 and re.match(r'^\d+$', b[1]) and re.match(r'^(✅|👍)', b[4]):
+            dobre.append('  #' + b[1] + ' ' + b[2][:170] + ' → ' + b[4][:90])
+    if dobre:
+        out.append('Owner schválil nebo pochválil (' + str(len(dobre)) + '):\n' + '\n'.join(dobre[:10]) + ('\n  …' if len(dobre) > 10 else ''))
+    out.append('Celý záznam: ' + zp + ' — přečti ho, než o runě napíšeš nebo navrhneš něco nového (co v něm je, není nové).')
+    return '\n'.join(out)
+
+
 def oblasti_run():
     out = []
     try: soubory = sorted(os.listdir(R + '/docs/runy'))
@@ -220,8 +256,9 @@ def oblasti_run():
         t = cti(R + '/docs/runy/' + f).replace('\r', '')
         nad = next((l[3:].strip() for l in t.split('\n') if l.startswith('## ') and re.search(r'Already thought and tried', l, re.I)), None)
         if not nad: continue
-        out.append({'oblast': 'runa ' + jm.capitalize(), 'cesty': ['docs/runy/' + jm + '.md', 'docs/runy/' + jm + '.is.md'],
-                    'obsah': vzor_runy(jm),
+        out.append({'oblast': 'runa ' + jm.capitalize(), 'cesty': [], 'obsah': vzor_runy(jm), 'souhrn_runy': jm})
+        out.append({'oblast': 'runa ' + jm.capitalize() + ' — zápis do záznamu nebo hesla',
+                    'cesty': ['docs/runy/' + jm + '.md', 'docs/runy/' + jm + '.is.md', 'docs/runy/' + f],
                     'docs': [{'soubor': 'docs/runy/' + f, 'nadpis': nad}]})
     return out
 
@@ -248,6 +285,8 @@ def polozky(o):
         out.append(('paměť ' + jm, t, p, 1, len(t.split('\n'))))
     for p in o.get('hlavicky', []):
         out.append(('hlavička kontroly ' + p, hlavicka(p), None, 0, 0))
+    if o.get('souhrn_runy'):
+        out.append(('souhrn runy ' + o['souhrn_runy'].capitalize(), souhrn_runy(o['souhrn_runy']), None, 0, 0))
     return out
 
 
@@ -939,7 +978,11 @@ def samotest():
     if _ru:
         _jm = _ru[0]['oblast'].split(' ', 1)[1]
         _d = V('Write', sid='r1', file_path=os.path.join(STAV, 'Temp', 'claude', 'navrh.md'), content='Nová věta pro ' + _jm + ': x.')
-        chk('66. text se jménem runy (' + _jm + ') → ukáže její záznam pokusů', _d and ('runa ' + _jm) in _d and _ru[0]['docs'][0]['soubor'] in _d)
+        _zp = 'docs/runy/' + _jm.lower() + '.zkouseno.md'
+        chk('66. text se jménem runy (' + _jm + ') → souhrn: stav, oddíly a cesta k záznamu, ne celý záznam', _d and ('runa ' + _jm) in _d
+            and 'Celý záznam: ' + _zp in _d and '— zápis do záznamu' not in _d)
+        _d2 = V('Edit', sid='r2', file_path=R + '/' + _zp, new_string='x')
+        chk('66b. zápis do záznamu runy → celý záznam', _d2 and ('runa ' + _jm + ' — zápis do záznamu') in _d2 and _zp + ' „' in _d2)
         chk('67. jméno uvnitř jiného slova runu nespouští', not re.search(_ru[0]['obsah'], 'x' + _jm.lower() + 'x'))
     else:
         chk('66. (žádný záznam pokusů v docs/runy — oblasti run nejde ověřit; FAIL, ať se test přepíše)', False)

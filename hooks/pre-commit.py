@@ -154,6 +154,63 @@ if _cizi:
         print('       Vědomě (opravuješ její řádek)? RUNAR_CIZI_OK="<důvod>" před příkazem commitu, a řekni to té session.')
         sys.exit(1)
 
+# ── Hesla a záznamy run píše jen CODE-v4 (CODE-tune 2026-12-20 na žádost CODE-v4; owner „stop chaosu“, kniha selhání 2026-12-20) ──
+# Proč: do docs/runy/kenaz.zkouseno.md psaly za tři dny tři session (lab jádra čtení oddíl 13); stav runy se pak skládá z nesourodých zápisů
+# a nikdo neví, kdo co rozhodl. Vědomá výjimka (oprava odkazu, hromadná náhrada): RUNAR_RUNY_OK="<důvod>" — jde do .git/runar-runy.log.
+_runy_staged = [f for f in staged if f.startswith('docs/runy/')]
+if _runy_staged and _ja and _ja != 'CODE-v4':
+    _duvod = os.environ.get('RUNAR_RUNY_OK', '').strip()
+    if not _duvod:
+        print('[hook] docs/runy/ (hesla a záznamy pokusů run) píše jen CODE-v4 — tenhle commit podepisuje ' + _ja + ':')
+        for _f in _runy_staged: print('       · ' + _f)
+        print('       Materiál k runě pošli CODE-v4 zprávou. Vědomá výjimka: RUNAR_RUNY_OK="<důvod>" (a řekni to CODE-v4).')
+        sys.exit(1)
+    try:
+        _g = subprocess.run(['git', 'rev-parse', '--git-common-dir'], capture_output=True, text=True).stdout.strip()
+        with open(os.path.join(_g, 'runar-runy.log'), 'a', encoding='utf-8') as _lf:
+            import datetime
+            _lf.write(datetime.datetime.now().isoformat(timespec='seconds') + ' ' + _ja + ' ' + ', '.join(_runy_staged) + ' | ' + _duvod + '\n')
+    except Exception:
+        pass
+
+# ── Stav run se přeskládá v témže commitu (CODE-tune 2026-12-20 na žádost CODE-v4, H201) ──
+# docs/kostra/stav-run.md (a blok schválených textů v hesle) skládá scripts/utils/stav_runy.js ze záznamů pokusů, hesel a appky. Když commit
+# nese některý vstup, složí se z INDEXU (dočasná kopie, RUNAR_ROOT) — ne z pracovního stromu, ten nese cizí necommitnutou práci — a výsledek
+# jde do téhož commitu jako prompt_skladani.mjs výš. Pracovní soubor se přepíše, jen když v něm nic jiného rozdělaného není.
+_STAV_VSTUPY = ('docs/runy/', 'v2/runar-character.js', 'scripts/utils/stav_runy.js')
+if any(f.startswith(_STAV_VSTUPY) for f in staged):
+    import tempfile, shutil
+    _tmp = tempfile.mkdtemp(prefix='runar-stav-')
+    try:
+        _ls = subprocess.run(['git', 'ls-files', '--', 'docs/runy', 'docs/kostra/stav-run.md', 'v2/runar-character.js', 'scripts/utils/stav_runy.js'],
+                             cwd=REPO, capture_output=True, text=True, encoding='utf-8').stdout.split('\n')
+        _ls = [x for x in _ls if x.strip()]
+        subprocess.run(['git', 'checkout-index', '--prefix=' + _tmp.replace(chr(92), '/') + '/', '--'] + _ls, cwd=REPO, check=True)
+        _g = subprocess.run(['node', os.path.join(_tmp, 'scripts', 'utils', 'stav_runy.js'), '--zapis'], cwd=REPO, capture_output=True,
+                            text=True, encoding='utf-8', env=dict(os.environ, RUNAR_ROOT=_tmp))
+        if _g.returncode != 0:
+            print('[hook] stav run: skladač selhal — commit zastaven (' + ((_g.stderr or '') + (_g.stdout or '')).strip()[:300] + ')')
+            sys.exit(1)
+        for _rel in ['docs/kostra/stav-run.md'] + [x for x in _ls if x.startswith('docs/runy/') and x.endswith('.md') and not x.endswith('.zkouseno.md')]:
+            _nove_p = os.path.join(_tmp, _rel)
+            if not os.path.exists(_nove_p): continue
+            _nove = open(_nove_p, encoding='utf-8').read().replace('\r', '')
+            _idx = subprocess.run(['git', 'show', ':' + _rel], cwd=REPO, capture_output=True, text=True, encoding='utf-8').stdout.replace('\r', '')
+            if _nove == _idx: continue
+            _h = subprocess.run(['git', 'hash-object', '-w', '--path=' + _rel, _nove_p], cwd=REPO, capture_output=True, text=True).stdout.strip()
+            subprocess.run(['git', 'update-index', '--add', '--cacheinfo', '100644,' + _h + ',' + _rel], cwd=REPO, check=True)
+            # Commit přes cesty nechá v hlavním indexu starou verzi (git ho po commitu přepíše) — srovná ji post-commit.py (GENEROVANE_OBSAH).
+            _wp = os.path.join(REPO, _rel)
+            try: _wt = open(_wp, encoding='utf-8').read().replace('\r', '')
+            except Exception: _wt = None
+            if _wt is None or _wt == _idx:
+                with open(_wp, 'w', encoding='utf-8', newline='\n') as _f: _f.write(_nove)
+                print('[hook] stav run: ' + _rel + ' přeskládán ze staged záznamů a přidán do commitu')
+            else:
+                print('[hook] stav run: ' + _rel + ' přeskládán do commitu; pracovní soubor nechán (je v něm jiná rozdělaná práce)')
+    finally:
+        shutil.rmtree(_tmp, ignore_errors=True)
+
 # ── IS source-linter gate (§9): block if a staged v2 source file has a bad IS literal ──
 is_src = [f for f in staged if f.startswith('v2/') and f.endswith(('.js', '.html'))]
 if is_src:

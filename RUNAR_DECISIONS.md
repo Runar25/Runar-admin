@@ -242,3 +242,10 @@
 - **Hranice:** „čeká na ownera“ pozná jen řádky označené „shown/waiting for the owner“ nebo „🔶 open“; brána podle fáze na úrovni sféry zatím není (štítek návrhu sféru nenese); appka Kenazu jede dál na sedmi sférách (přechod na tři = změna produkce, jen s ownerovým ano); automatické přeskládání v pre-commitu a změnu hooku „runa podle jména“ dělá CODE-tune.
 - **Nosič:** `scripts/verify_stav_run.js` (smoke) · `scripts/protipriklady.py` (útok: schválený řádek bez přeskládání).
 - Affected doc(s): `docs/eval/2026-12-19-jadro-cteni/README.md` (oddíl 13) · `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` · `docs/runy/kenaz.md` (oddíl 8.4)
+
+## 2026-12-20 (4) — Hesla a záznamy run píše jen CODE-v4; stav run se přeskládá v témže commitu; zmínka runy dostane souhrn, ne celý záznam
+- **Rozhodl:** dohoda CODE-tune × CODE-v4 2026-12-20 na ownerův pokyn *„stop chaosu“* a jeho *„ano, postav to“* ke stavu run (H201); Kenaz psaly za tři dny tři session.
+- **Co:** (1) pre-commit zastaví commit, který mění `docs/runy/*` a nepodepisuje ho CODE-v4 (výjimka `RUNAR_RUNY_OK="<důvod>"`, log `.git/runar-runy.log`). (2) Nese-li commit záznam, heslo, `v2/runar-character.js` nebo skladač, pre-commit složí `docs/kostra/stav-run.md` a blok schválených textů v hesle z INDEXU (dočasná kopie, `RUNAR_ROOT`) a přidá je do commitu; post-commit srovná hlavní index (`GENEROVANE_OBSAH`). (3) Hook „runa podle jména“ (2026-12-20 (1)) dává při zmínce runy souhrn (`souhrn_runy`: stav, oddíly záznamu s počty, řádky s ownerovým ✅/👍, cesta); celý záznam jen při zápisu do záznamu nebo hesla.
+- **Hranice:** zkoušeno ve worktree (brána bez výjimky stojí, s výjimkou projde; přeskládání jde do commitu a index zůstane čistý). Ostrý commit CODE-v4 přes `commit_vlastni` neověřen.
+- **Nosič:** `hooks/pre-commit.py` · `hooks/post-commit.py` · samotest `pravidla_pri_dotyku.py --test` (66, 66b) · `scripts/verify_hooky_claude.py` · `scripts/verify_stav_run.js` (smoke).
+- Affected doc(s): žádný — pravidlo „docs/runy píše jen CODE-v4“ stojí v `kostra/KOSTRA.md` (keeps it: CODE-v4) a hlídá ho stroj.

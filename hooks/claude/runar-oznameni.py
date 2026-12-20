@@ -242,20 +242,20 @@ def runy_ve_zprave(hook):
     try: soubory = sorted(os.listdir(d))
     except Exception: return ''
     sys.path.insert(0, os.path.join(REPO, 'scripts', 'utils'))
-    from pravidla_pri_dotyku import vzor_runy   # jeden vzor jména (i v českých pádech) pro oba hooky
+    from pravidla_pri_dotyku import vzor_runy, souhrn_runy   # jeden vzor jména a jeden souhrn runy pro oba hooky
     out = []
     for f in soubory:
         m = _re.match(r'^([a-z]+)\.zkouseno\.md$', f)
         if not m or not _re.search(vzor_runy(m.group(1)), txt):
             continue
-        t = (cti(os.path.join(d, f)) or '').replace('\r', '')
-        n = sum(1 for l in t.split('\n') if _re.match(r'^\| *\d+ *\|', l))
-        heslo = 'docs/runy/' + m.group(1) + '.md'
-        out.append('▸ ' + m.group(1).capitalize() + ': záznam pokusů docs/runy/' + f + ' (' + str(n) + ' řádků — co se s runou už myslelo a zkoušelo, '
-                   's ownerovým verdiktem) · heslo ' + (heslo if os.path.exists(os.path.join(REPO, heslo)) else 'zatím není'))
+        if len(out) >= 3:   # víc run v jedné zprávě: souhrn jen u prvních tří, ať kontext nezaplaví
+            out.append('▸ ' + m.group(1).capitalize() + ': souhrn vynechán (víc run ve zprávě) — docs/runy/' + f)
+            continue
+        out.append('▸ ' + m.group(1).capitalize() + '\n' + souhrn_runy(m.group(1)))
     if not out:
         return ''
-    return ('RUNA VE ZPRÁVĚ — než o ní odpovíš nebo něco navrhneš, přečti její záznam (nový nápad, který tam je, není nový):\n' + '\n'.join(out))
+    return ('RUNA VE ZPRÁVĚ — stav a co owner už schválil; než o runě odpovíš nebo něco navrhneš, přečti celý záznam (co v něm je, není nové):\n'
+            + '\n\n'.join(out))
 
 
 def main():

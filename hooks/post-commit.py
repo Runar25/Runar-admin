@@ -27,7 +27,10 @@ GENEROVANE = [SW, 'v2/runar-verze.js']
 # promptu — a po pathspec commitu zůstal v hlavním indexu starý (3× za 2026-12-01/02: `MM prompt_skladani.mjs`, staged diff vracel změnu;
 # holý commit by na server poslal starý prompt). Číslo verze nenese → srovnává se OBSAH: index ≠ HEAD a soubor ve stromě = HEAD
 # znamená zastaralý index, ne cizí rozdělanou práci (ta by měla strom jiný než HEAD) — jen pak se index srovná.
-GENEROVANE_OBSAH = ['supabase/functions/_shared/prompt_skladani.mjs']
+GENEROVANE_OBSAH = ['supabase/functions/_shared/prompt_skladani.mjs',
+                    # 2026-12-20 (CODE-tune): stav run a blok schválených textů v hesle — pre-commit je skládá z indexu (stav_runy.js), zkouška
+                    # ve worktree: po pathspec commitu `MM docs/kostra/stav-run.md`. Hesla, která commit změnil, se přidají níž.
+                    'docs/kostra/stav-run.md']
 
 
 def verze(text):
@@ -46,7 +49,8 @@ def blob(args):
     return out.strip() if out else None
 
 
-for soubor in GENEROVANE_OBSAH:
+_v_commitu = (git(['diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD']) or '').split()
+for soubor in GENEROVANE_OBSAH + [z for z in _v_commitu if z.startswith('docs/runy/') and z.endswith('.md') and not z.endswith('.zkouseno.md')]:
     head, index = blob(['rev-parse', 'HEAD:' + soubor]), blob(['rev-parse', ':' + soubor])
     strom = blob(['hash-object', '--', soubor]) if os.path.exists(os.path.join(REPO, soubor)) else None
     if head and index and strom and index != head and strom == head:
