@@ -14,9 +14,9 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 ## Kenaz
 | sféra | napětí | obraz | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|
-| 1 What the Light Shows | — · 🔶 2 | ✅ 7 · 🔶 8 | ✅ 1 · 🔶 1 | ✅ 1 | — | — | **napětí** |
-| 2 Taking Shape | — · 🔶 2 | ✅ 2 · 🔶 11 | — · 🔶 1 | — · 🔶 3 | ✅ 2 | ✅ 1 | **napětí** |
-| 3 Keeping the Flame | ✅ 1 · 🔶 3 | ✅ 9 · 🔶 6 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | — · 🔶 2 | ✅ 1 · 🔶 1 | **Zrcadlo** |
+| 1 What the Light Shows | — · 🔶 2 | ✅ 7 · 🔶 8 | ✅ 1 · 🔶 1 | ✅ 1 | — | — | **napětí** (napřed projít čekající nápady karty: N3, N4, N5, N16, N17, N18, N19) |
+| 2 Taking Shape | — · 🔶 2 | ✅ 2 · 🔶 11 | — · 🔶 1 | — · 🔶 3 | ✅ 2 | ✅ 1 | **napětí** (napřed projít čekající nápady karty: N3, N4, N5, N16, N17, N18, N19) |
+| 3 Keeping the Flame | ✅ 1 · 🔶 3 | ✅ 9 · 🔶 6 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | — · 🔶 2 | ✅ 1 · 🔶 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
 ⚠ Appka nese sféry S4, S5, S6, S7, které heslo nemá (heslo: 3).
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #107 · 2026-12-11 · single · Kenaz · continuations in v2 read blind: 5 of 15 pass (boot II, pencil I, fire II, candle-flame I and 
