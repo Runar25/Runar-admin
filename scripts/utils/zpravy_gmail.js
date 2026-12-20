@@ -82,14 +82,35 @@ function vyhodnot(plan, presunute) {
   return { ok: !selhalo.length && !navic.length, hotovo, selhalo, navic };
 }
 
-// ── DB (supabase CLI jako zaloha_db.js; JSON výstup přepíná AI_AGENT) ──
-function q(sql) {
+// ── DB ──
+// 2026-12-20 (CODE-tune, owner „8. zatim jo“ — provoz schránky): napřed přímo psql s připojením záloh (~/.claude/runar-db-url.txt, pgdump_runar.js).
+// Do té doby jen `supabase db query --linked`: 2026-12-14 visel přes 2 minuty na „Initialising login role…“ a mazání po 6 měsících dva týdny
+// nedoběhlo (ops_events purge gmail_messages ok:false). CLI zůstává jako záloha, když soubor s připojením chybí nebo psql selže.
+// Řádky vrací json_agg nad CTE (jde i s insert/update … returning). Obojí s časovým limitem, ať úloha nevisí.
+const DB_URL_SOUBOR = process.env.RUNAR_DB_URL_FILE || path.join(os.homedir(), '.claude', 'runar-db-url.txt');
+function qPsql(sql) {
+  const pg = require('./pgdump_runar.js');
+  const obal = 'with t as (' + sql + ') select coalesce(json_agg(t), \'[]\'::json) from t';
+  const s = pg.psql(pg.url(DB_URL_SOUBOR), ['-tAc', obal], { timeout: 90 * 1000, env: Object.assign({}, process.env, { PGCLIENTENCODING: 'UTF8' }) }).trim();
+  const rows = JSON.parse(s || '[]');
+  if (!Array.isArray(rows)) throw new Error('psql nevrátil pole');
+  return rows;
+}
+function qCli(sql) {
   const s = execFileSync(SUPABASE, ['db', 'query', '--linked', sql, '--workdir', REPO, '--output-format', 'json'],
-    { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, AI_AGENT: process.env.AI_AGENT || 'runar-zpravy-gmail' } });
+    { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'], timeout: 3 * 60 * 1000,
+      env: { ...process.env, AI_AGENT: process.env.AI_AGENT || 'runar-zpravy-gmail' } });
   if (s.indexOf('{') < 0) throw new Error('supabase nevrátil JSON: ' + s.slice(0, 200));
   const j = JSON.parse(s.slice(s.indexOf('{')));
   if (!Array.isArray(j.rows)) throw new Error('dotaz selhal: ' + s.slice(0, 200));
   return j.rows;
+}
+function q(sql) {
+  if (fs.existsSync(DB_URL_SOUBOR)) {
+    try { return qPsql(sql); }
+    catch (e) { console.error('psql selhal (' + String(e.message || e).split('\n')[0].replace(/postgres(ql)?:\/\/\S+/g, '<url>').slice(0, 120) + ') — zkouším supabase CLI'); }
+  }
+  return qCli(sql);
 }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
