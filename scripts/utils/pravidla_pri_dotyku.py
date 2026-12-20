@@ -200,6 +200,8 @@ def spouste_pameti():
 # ostatní berou koncovku navíc (Kenaz → kenaz-u/-em/-e). Uvnitř jiného slova nespouští.
 def vzor_runy(jm):
     jm = jm.lower()
+    if jm == 'blank':   # „blank“ je i běžné anglické slovo (blank line) — runa jen s velkým B nebo česky
+        return r'(?<![A-Za-zá-ž])Blank(?![a-zá-ž])|(?i:(?<![a-zá-ž])prázdn\w* run)'
     if jm.endswith('a'):
         k = jm[:-1]
         k = k[:-1] + {'r': '[rř]', 'n': '[nň]', 'd': '[dď]', 't': '[tť]'}.get(k[-1], k[-1])
@@ -928,7 +930,8 @@ def samotest():
         chk('66. (žádný záznam pokusů v docs/runy — oblasti run nejde ověřit; FAIL, ať se test přepíše)', False)
     chk('67b. české pády: s jerou, k Jeře, Kenazu, o Ise spouští; „is“, „jer“ a „kenazovitý“ ne',
         all(re.search(vzor_runy(a), b) for a, b in [('Jera', 's jerou'), ('Jera', 'k Jeře'), ('Kenaz', 'Kenazu'), ('Isa', 'o Ise'), ('Jera', 'JERA!')])
-        and not any(re.search(vzor_runy(a), b) for a, b in [('Isa', 'it is so'), ('Jera', 'jer'), ('Kenaz', 'kenazovitý')]))
+        and not any(re.search(vzor_runy(a), b) for a, b in [('Isa', 'it is so'), ('Jera', 'jer'), ('Kenaz', 'kenazovitý'), ('Blank', 'a blank line')])
+        and re.search(vzor_runy('Blank'), 'the Blank rune') is not None)
     chk('68. runa bez záznamu pokusů (Zzz) oblast nemá', not any(o['oblast'] == 'runa Zzz' for o in _ru))
     for jm, v in ok: print(('OK    ' if v else 'FAIL  ') + jm)
     return 0 if all(v for _, v in ok) else 1
