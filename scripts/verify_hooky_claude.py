@@ -234,6 +234,16 @@ def over(d):
         ok('kostra V4: ke sféře karta sfér i single (volba sféry)', 'kostra-v4/sfery-a-obrazy.md' in r and 'kostra-v4/single.md' in r and 'neexistuje' not in r, r[:200])
         shutil.rmtree(tmpk, ignore_errors=True)
 
+        # 2026-12-20 (owner: „vsechno musi byt zapsane tak ze ho ostatni session automaticky najdou kdy se jen dotknout JERA!“): zpráva, která
+        # jmenuje runu se záznamem pokusů, dostane odkaz na záznam — i v českém pádu a bez diakritiky; runa bez záznamu ani slovo „is“ nic nepřidají
+        def runa(text):
+            x = py(d, 'runar-oznameni.py', {'session_id': SID + 'ru', 'prompt': text}).stdout
+            return json.loads(x)['hookSpecificOutput']['additionalContext'] if x.strip() else ''
+        r = runa('co budeme delat s kenazem a o Ise jsme uz mluvili')
+        ok('runa ve zprávě: Kenaz i Isa v pádě ukážou svůj záznam pokusů', 'docs/runy/kenaz.zkouseno.md' in r and 'docs/runy/isa.zkouseno.md' in r, r[:200])
+        r = runa('this is a sentence without any rune name in it at all')
+        ok('runa ve zprávě: věta bez runy (i s „is“) nic nepřidá', 'RUNA VE ZPRÁVĚ' not in r, r[:200])
+
         p = prepis('1. Hotovo.'); soubory.append(p)
         r = py(d, 'runar-context.py', {'session_id': SID, 'transcript_path': p, 'source': 'startup'})
         ok('kontext po startu vrátí pravidla', r.returncode == 0 and len(r.stdout) > 500 and 'RUNAR' in r.stdout, str(len(r.stdout)) + ' zn. ' + r.stderr[-150:])

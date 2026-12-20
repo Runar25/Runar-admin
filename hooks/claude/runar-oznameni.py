@@ -230,6 +230,34 @@ def kostra_v4(hook):
             'text Gemini); co není jasné, se napřed zeptej:\n' + '\n'.join(out))
 
 
+# RUNA VE ZPRÁVĚ (2026-12-20, owner: „vsechno musi byt zapsane tak ze ho ostatni session automaticky najdou kdy se jen dotknout JERA!“).
+# Zpráva (ownerova i od jiné session), která jmenuje runu se záznamem pokusů docs/runy/<runa>.zkouseno.md, dostane odkaz na záznam a heslo
+# s počtem řádků. Při zápisu textu o runě záznam ukáže pravidla_pri_dotyku.py (oblasti_run) — tady jen, ať session ví dřív, než odpoví.
+def runy_ve_zprave(hook):
+    import re as _re
+    txt = str(hook.get('prompt') or '')
+    if not txt.strip():
+        return ''
+    d = os.path.join(REPO, 'docs', 'runy')
+    try: soubory = sorted(os.listdir(d))
+    except Exception: return ''
+    sys.path.insert(0, os.path.join(REPO, 'scripts', 'utils'))
+    from pravidla_pri_dotyku import vzor_runy   # jeden vzor jména (i v českých pádech) pro oba hooky
+    out = []
+    for f in soubory:
+        m = _re.match(r'^([a-z]+)\.zkouseno\.md$', f)
+        if not m or not _re.search(vzor_runy(m.group(1)), txt):
+            continue
+        t = (cti(os.path.join(d, f)) or '').replace('\r', '')
+        n = sum(1 for l in t.split('\n') if _re.match(r'^\| *\d+ *\|', l))
+        heslo = 'docs/runy/' + m.group(1) + '.md'
+        out.append('▸ ' + m.group(1).capitalize() + ': záznam pokusů docs/runy/' + f + ' (' + str(n) + ' řádků — co se s runou už myslelo a zkoušelo, '
+                   's ownerovým verdiktem) · heslo ' + (heslo if os.path.exists(os.path.join(REPO, heslo)) else 'zatím není'))
+    if not out:
+        return ''
+    return ('RUNA VE ZPRÁVĚ — než o ní odpovíš nebo něco navrhneš, přečti její záznam (nový nápad, který tam je, není nový):\n' + '\n'.join(out))
+
+
 def main():
     try:
         raw = sys.stdin.read() if not sys.stdin.isatty() else ''
@@ -249,6 +277,12 @@ def main():
         sp = ''
     if sp:
         t = (t + '\n\n' + sp) if t else sp
+    try:
+        rv = runy_ve_zprave(hook)
+    except Exception:
+        rv = ''
+    if rv:
+        t = (t + '\n\n' + rv) if t else rv
     try:
         kv = kostra_v4(hook)
     except Exception:

@@ -218,3 +218,10 @@
 - **Hranice:** starší nahrávky časy nemají (odhad). Bez sloupce `casy` (`sql/2026-12-19_casy_hlasu.sql`) jde nový hlas s časy, jen opakované přehrání uloženého hlasu odhaduje. Vzorek: jedna odpověď EN a jedna IS (3 části, 2 značky režie).
 - **Nosič:** `scripts/verify_casy_hlasu.js` (smoke ㊠): skutečná odpověď ElevenLabs EN+IS (`scripts/golden/casy_hlasu_vzorek.json`), nesoulad → null, `_vtZacatky` z appky s časy i bez nich, cesta kódem v proxy. **Nasazeno** 2026-12-19: `elevenlabs-proxy` v54 (`nasazene_vs_repo.py` = HEAD, bez přihlášení 401), SW v965; na živé stránce (v966) `_vtZacatky` s časy i bez nich. Sloupec `casy` čeká na SQL.
 - Affected doc(s): `RUNAR_PRIVACY.md` (Retence + práva: časy u záznamu „zaznělo“), `RUNAR_BACKLOG.md` (7a9be37d) — v tomtéž commitu.
+
+## 2026-12-20 (1) — Runa podle jména: kdo ji zmíní nebo o ní píše, dostane sám její záznam pokusů
+- **Rozhodl:** owner 2026-12-20 (pokyn) k větám runy dne Jery: *„stop chaosu. vsechno musi byt zapsane tak ze ho ostatni session automaticky najdou kdy se jen dotknout JERA!“*
+- **Co:** záznam pokusů `docs/runy/<runa>.zkouseno.md` (jediné místo všeho, co se s runou myslelo a zkoušelo, H178) je teď oblast hooku `pravidla_pri_dotyku.py` (`oblasti_run`): zápis nebo příkaz, který runu jmenuje (i v českém pádu: „s jerou“, „k Jeře“), nebo dotyk jejího hesla jednou za session zastaví a ukáže záznam, dlouhý chce napřed Read. Zpráva ownera nebo jiné session, která runu jmenuje, dostane odkaz na záznam (`runy_ve_zprave` v `hooks/claude/runar-oznameni.py`). Seznam run = soubory záznamů; runa bez záznamu nic nespustí, takže materiál k runě bez hesla patří do jejího záznamu, ne do zásobníku.
+- **Hranice:** jméno se pozná jen anglicky (a v českých pádech), islandské jméno runy ne. Text, který runu nejmenuje (jen její obraz), záznam nespustí.
+- **Nosič:** samotest `pravidla_pri_dotyku.py --test` (66–68) · `scripts/verify_hooky_claude.py` (runa ve zprávě).
+- Affected doc(s): žádný — mechanismus popisuje sám sebe v hlavičkách funkcí; KOSTRA „Rune meaning“ místo záznamu už jmenuje.

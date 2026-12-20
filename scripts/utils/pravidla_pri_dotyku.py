@@ -191,6 +191,39 @@ def spouste_pameti():
     return out
 
 
+# Runa podle jména (2026-12-20, owner k větám runy dne Jery: „stop chaosu. vsechno musi byt zapsane tak ze ho ostatni session automaticky
+# najdou kdy se jen dotknout JERA!“). Všechno, co se s runou kdy myslelo a zkoušelo, má jedno místo: záznam pokusů docs/runy/<runa>.zkouseno.md
+# (KOSTRA „Rune meaning“, H178). Dřív ho našel jen ten, kdo o něm věděl. Teď je každý záznam oblast: zapisovaný text nebo příkaz, který
+# jmenuje runu, nebo dotyk jejích souborů, jednou za session (a po compactu) zastaví a ukáže záznam; dlouhý záznam chce napřed Read.
+# Seznam run = soubory záznamů, nic se neopisuje: nový záznam = nová oblast sám.
+# Jméno i v českých pádech (owner píše česky: „s jerou“, „k Jeře“, „Kenazu“): runa na -a mění koncovku (Jera → jer-u/-y/-ou/-e, Jeře);
+# ostatní berou koncovku navíc (Kenaz → kenaz-u/-em/-e). Uvnitř jiného slova nespouští.
+def vzor_runy(jm):
+    jm = jm.lower()
+    if jm.endswith('a'):
+        k = jm[:-1]
+        k = k[:-1] + {'r': '[rř]', 'n': '[nň]', 'd': '[dď]', 't': '[tť]'}.get(k[-1], k[-1])
+        return r'(?i)(?<![a-zá-ž])' + k + r'(a|u|y|ou|e|ě|ami|ách)(?![a-zá-ž])'
+    return r'(?i)(?<![a-zá-ž])' + jm + r'(u|em|e|ě|i|ou|y|ovi)?(?![a-zá-ž])'
+
+
+def oblasti_run():
+    out = []
+    try: soubory = sorted(os.listdir(R + '/docs/runy'))
+    except Exception: return out
+    for f in soubory:
+        m = re.match(r'^([a-z]+)\.zkouseno\.md$', f)
+        if not m: continue
+        jm = m.group(1)
+        t = cti(R + '/docs/runy/' + f).replace('\r', '')
+        nad = next((l[3:].strip() for l in t.split('\n') if l.startswith('## ') and re.search(r'Already thought and tried', l, re.I)), None)
+        if not nad: continue
+        out.append({'oblast': 'runa ' + jm.capitalize(), 'cesty': ['docs/runy/' + jm + '.md', 'docs/runy/' + jm + '.is.md'],
+                    'obsah': vzor_runy(jm),
+                    'docs': [{'soubor': 'docs/runy/' + f, 'nadpis': nad}]})
+    return out
+
+
 def hlavicka(p):
     out = []
     for l in cti(R + '/' + p).split('\n'):
@@ -556,7 +589,7 @@ def rozhodni(vstup):
     else:
         return None
     mapa = json.loads(cti(MAPA))
-    mapa['oblasti'] = mapa['oblasti'] + spouste_pameti()   # spouště z hlaviček pamětí (2026-12-03)
+    mapa['oblasti'] = mapa['oblasti'] + spouste_pameti() + oblasti_run()   # spouště z hlaviček pamětí (2026-12-03), záznamy run (2026-12-20)
     hit = oblasti_pro(cesty, volny, mapa, obsah)
     # Podagent a web dostanou jen spouště z pamětí; z mapy jen oblast, jejíž „obsah“ výslovně míří na nástroj (2026-12-13, owner:
     # „pravidla pro tvorbu podobných agentů tak, aby každá session šla a věděla, co má dělat“ → oblast „soudci a slepí čtenáři“).
@@ -884,6 +917,19 @@ def samotest():
     _h = [(80, 'RUNAR_BACKLOG.md', 12, ['x'], '- [ ] **Neověřené z opravy A:** spuštění Google Drive při odpojeném Disku — naostro neodzkoušeno.')]
     chk('64. řádek, který skript sám přepisuje (kotva), se jako podobné místo neukáže', bez_kotev(_h, "a = '- [ ] **Neověřené z opravy A:** spuštění Google Drive při odpojeném Disku — naostro neodzkoušeno.'") == [])
     chk('65. podobné místo, které skript nenese, se ukáže dál', bez_kotev(_h, "a = 'něco jiného'") == _h)
+    # 66–68 (2026-12-20): runa podle jména → její záznam pokusů (oblasti_run); runa bez záznamu nic nezastaví
+    _ru = oblasti_run()
+    if _ru:
+        _jm = _ru[0]['oblast'].split(' ', 1)[1]
+        _d = V('Write', sid='r1', file_path=os.path.join(STAV, 'Temp', 'claude', 'navrh.md'), content='Nová věta pro ' + _jm + ': x.')
+        chk('66. text se jménem runy (' + _jm + ') → ukáže její záznam pokusů', _d and ('runa ' + _jm) in _d and _ru[0]['docs'][0]['soubor'] in _d)
+        chk('67. jméno uvnitř jiného slova runu nespouští', not re.search(_ru[0]['obsah'], 'x' + _jm.lower() + 'x'))
+    else:
+        chk('66. (žádný záznam pokusů v docs/runy — oblasti run nejde ověřit; FAIL, ať se test přepíše)', False)
+    chk('67b. české pády: s jerou, k Jeře, Kenazu, o Ise spouští; „is“, „jer“ a „kenazovitý“ ne',
+        all(re.search(vzor_runy(a), b) for a, b in [('Jera', 's jerou'), ('Jera', 'k Jeře'), ('Kenaz', 'Kenazu'), ('Isa', 'o Ise'), ('Jera', 'JERA!')])
+        and not any(re.search(vzor_runy(a), b) for a, b in [('Isa', 'it is so'), ('Jera', 'jer'), ('Kenaz', 'kenazovitý')]))
+    chk('68. runa bez záznamu pokusů (Zzz) oblast nemá', not any(o['oblast'] == 'runa Zzz' for o in _ru))
     for jm, v in ok: print(('OK    ' if v else 'FAIL  ') + jm)
     return 0 if all(v for _, v in ok) else 1
 
