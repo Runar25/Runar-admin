@@ -191,3 +191,11 @@
 - **Hranice:** BACKLOG zůstává zdrojem; přehled ho nezkracuje. Vyčistit 85 🟡 položek (uzavřít, přidělit lane, nebo smazat) je další krok; otázky „čeká na ownera“ se zatím do souboru stavu lane nepřenášejí samy.
 - **Nosič:** `scripts/verify_backlog_prehled.js` (smoke ㊢) · `scripts/protipriklady.py` (útok: položka bez přeskládání) · `hooks/pre-commit.py` · `hooks/post-commit.py`.
 - Affected doc(s): `docs/stav/backlog-prehled.md` (nový, generovaný) — v tomtéž commitu.
+
+## 2026-12-20 (11) — Kenaz bez obrazů kovadliny (v5.54); nasazeno
+
+- **Rozhodl:** owner 2026-12-20 (rozhodnutí, H209): *„2. ano kovadlina pryc“* k otázce V-5.
+- **Co:** `v2/runar-character.js` `IMG_VYPNUTE` + K41, K42 (kovadlina; bez ownerova verdiktu, slepý soudce 1/5). Prompt `v5.54-kenaz-no-anvil`, `claude-proxy` nasazen. Poleno K59 čeká (owner se ptá, které to je).
+- **Ověřeno:** obrazy Kenazu v kódu 33, vypnuto 17; `verify_image_pin`, `verify_image_motifs`, `verify_obrazy_navrh` bez FAIL; golden: 8 vzorků spreadů má jiný vylosovaný obraz (sáček se posunul o dva obrazy), text pokynů beze změny → zlatá sada přepsaná; server = prohlížeč 40/40.
+- **Nosič:** `scripts/verify_image_pin.js` (vypnutý obraz se nelosuje) · `scripts/golden/golden_baseline.json`.
+- Affected doc(s): `docs/runy/kenaz.md` (oddíl 7) · `docs/runy/kenaz.zkouseno.md` (#59, #60)
