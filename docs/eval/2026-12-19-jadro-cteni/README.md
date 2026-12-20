@@ -241,3 +241,33 @@ Slepý čtenář: pevný pokyn `docs/slepy-ctenar.md` část A, věta 3 za věto
 
 Napětí věty 4 beze změny: vrchol *what is now seen, and what will be done with it*; oheň III *how little it took, and how long everyone waited for it*.
 **Hranice:** jeden čtenář, šest vět; do appky až po ownerově volbě.
+
+## 16. Odpovědi R-2 až R-10 (H208, 2026-12-20): celé čtení na konvici, obrazy podle T25, napětí
+Owner (předal CODE-read): *„otazky. vse ano“* · *„20. predelat aby to neodporovalo pravidlu“* · *„3 sceny 1,2 napeti zatim staci. udelat vsechny runy a nabalovat postupne“*.
+Slepí čtenáři: pevný pokyn `docs/slepy-ctenar.md`, část A a B zvlášť, sonnet, 2026-12-20; každé přepsané znění čteno znovu.
+
+### Celé čtení (R-9) — Label: single · Kenaz · whole reading · v1 (new) · V4 · proposal · package 5f4e2bf5c9
+| vrstva | znění | čtenář |
+|---|---|---|
+| 1 | *The kettle whistles, but the page on the table is only half written.* (H206) | PASS |
+| 2 | *Kenaz lights only the page now; the kettle stands outside that light.* | PASS (1. kolo *…and the kettle is somewhere behind it*: E2, „it“ = stránka i Kenaz) |
+| 3 | *The chair is pushed back, the whistle dies, and half a sentence stays on the page.* (H206) | PASS |
+| 4 | *When the pen returns to the page, what is left of the line that stopped halfway?* | PASS (už 2026-12-13) |
+| ✦ | *What waits until later still takes up room in the day.* (ownerovo znění, H125; v hesle 8.4 stálo *takes a place in your day*) | PASS (*takes a place*: E4 a E2) |
+| Zrcadlo | *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and some of them cannot wait. A thought set down halfway does not always come back the same.* | PASS |
+| Lucerna 1, práce | *At work it can look like this: from outside, someone needs an answer now; from inside, a thought wants to be finished first.* | PASS (dvě starší znění E2/E4) |
+| Lucerna 2 | *Not everything that calls is asking for the same thing. What is the quietest thing asking for attention today?* | PASS |
+Co je v sázce (čtenář A po přečtení): *whether the half-written thought can be taken up again after the interruption, and what the interruption cost it* — cena je vidět (R-4).
+**Slabé:** ✦ a Zrcadlo se tématem částečně kryjí (čtenář B: odložené věci); ✦ je ownerovo schválené znění, proto zůstává a rozhodne owner.
+
+### Obrazy podle T25 (bod 20)
+| obraz | nové znění | čtenář |
+|---|---|---|
+| K27 písek | *On the way up the slope, something small starts rubbing inside your boot.* | PASS |
+| K26 vrchol | *On the summit the clouds part, and sunlight begins to move across the slope below.* · pokračování *It lights a short, straight path to the top, the one you went around.* | PASS · pokračování PASS s poznámkou (*the one you went around* může znít jako výčitka) |
+| K61 mokré poleno | *The log you add is still wet, and the fire starts to hiss.* | PASS |
+Nový vrchol mění i pokračování: návrhy #163 (V1–V3) patřily starému obrazu. Islandsky až po ownerově schválení anglického znění (§31).
+
+### Napětí (R-8, strop 1–2)
+3.2b *everything it might still be × the one thing it could become* · 3.3d *keeping what one knows one's own × keeping it alive in someone else*. První vlna: 3.1 a, b · 3.2 a, b · 3.3 c, b; 3.3a a 3.3d čekají.
+**Hranice:** jeden čtenář na kolo; ✦, Zrcadlo a Lucerny jen anglicky; do appky nic, dokud owner neschválí.
