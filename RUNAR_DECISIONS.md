@@ -221,7 +221,7 @@
 - **Rozhodl:** owner 2026-12-20 (pokyn) na otázku CODE-tune „kontrolu nasazený prompt = repo pouštět denně?“: *„10 ano“*.
 - **Zjištěno:** 2026-12-20 23:26 stálo v DECISIONS (13) „v5.56 nasazeno“, produkce běžela na verzi z 22:36 (`nasazene_vs_repo.py claude-proxy` → ROZDÍL); týdenní kontrola z noční zálohy by to našla až v pondělí.
 - **Co:** `scripts/utils/zaloha_db.js` pouští `nasazene_vs_repo.py --provoz` každou noc; hlídání běhů (`BEHY` v `supabase/functions/_shared/ops_souhrn.ts`) čeká výsledek do 26 h, ne 8 dní — chybějící běh ohlásí ranní souhrn.
-- **Nosič:** `scripts/verify_ops_souhrn.js` (smoke) · ranní souhrn (`ops-watch`).
+- **Nosič:** `scripts/verify_ops_souhrn.js` (smoke) · ranní souhrn (`ops-watch`). **Nasazeno** 2026-12-20: `ops-watch` v22, `elevenlabs-proxy` (`nasazene_vs_repo.py` = HEAD).
 - Affected doc(s): žádný — kroky popisují hlavičky skriptů.
 
 ## 2026-12-20 (15) — Kenaz: vrchol na pochodni K09, mokré poleno před volbou, nové pokračování písku I (v5.57); nasazeno
