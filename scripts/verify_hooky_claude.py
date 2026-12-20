@@ -167,6 +167,9 @@ def over(d):
         p = prepis('1. Nápady vede session Runar-V4.', owner='5. kdo bude resit ty napady?'); soubory.append(p)
         r = py(d, 'runar-zprava-check.py', {'transcript_path': p, 'session_id': SID})
         ok('kontrola zpráv pustí jméno session na otázku „kdo bude řešit“', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
+        p = prepis('1. CODE-web vede web.', owner='ted me napadlo ze mame i code web. vite o nem?'); soubory.append(p)
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': p, 'session_id': SID})
+        ok('kontrola zpráv pustí jméno lane, na kterou se owner ptá i bez pomlčky („code web“)', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
         r = zprava('1. Závěr Podkovy je v produkci, prompt v5.43.')
         ok('kontrola zpráv pustí vlastní výsledek', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
         # 2026-12-17 (kniha selhání 2026-12-17-223538): zpráva JINÉ session, která jmenuje session V4, není ownerova otázka na ni
