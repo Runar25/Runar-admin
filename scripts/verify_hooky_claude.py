@@ -160,6 +160,10 @@ def over(d):
         p = prepis('1. CODE-read pracuje na obrazech V4.', owner='na čem dělá CODE-read?'); soubory.append(p)
         r = py(d, 'runar-zprava-check.py', {'transcript_path': p, 'session_id': SID})
         ok('kontrola zpráv pustí zmínku jiné session, když se na ni owner ptal', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
+        # 2026-12-20: owner nejmenoval session, ale chtěl věc předat a vědět komu („predej jim to. najdi kdo!“)
+        p = prepis('1. Díru dostala session Runar-read.', owner='ostatni session pracuji na vylepseni systemu. predej jim to. najdi kdo!'); soubory.append(p)
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': p, 'session_id': SID})
+        ok('kontrola zpráv pustí jméno session, když owner chce věc předat („predej … najdi kdo“)', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
         r = zprava('1. Závěr Podkovy je v produkci, prompt v5.43.')
         ok('kontrola zpráv pustí vlastní výsledek', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
         # 2026-12-17 (kniha selhání 2026-12-17-223538): zpráva JINÉ session, která jmenuje session V4, není ownerova otázka na ni

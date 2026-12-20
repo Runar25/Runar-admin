@@ -251,7 +251,10 @@ def main():
     SESSIONY = r'\b(CODE-read|CODE-tune|CODE-tree|CODE-web|Runar-read|Runar-tune|Runar-V4|Rúnar V4|session V4|labu? V4|lab V4|Cowork|jiná session|jiné session|jinou session|druhá session|druhé session|druhou session|předávk\w*|předal[ai]? jsem)\b'
     owner_text = text_bloku((zaznamy[start].get('message') or {}).get('content')) if zaznamy else ''
     cizi_zminka = re.search(SESSIONY, bez_bloku, re.I)
-    if cizi_zminka and not re.search(SESSIONY, owner_text or '', re.I):
+    # 2026-12-20 (owner: „ostatni session pracuji na vylepseni systemu. predej jim to. najdi kdo!“ — výjimka se nezapnula, protože nejmenoval
+    #  žádnou session jménem): owner se ptá, KDO co dělá, nebo chce věc předat → odpověď smí jmenovat, komu šla.
+    OWNER_PTA = r'\b(ostatní|ostatni|jiné|jine|druhé|druhe)\s+session|\bpředej\w*|\bpredej\w*|\bnajdi,?\s+kdo\b|\bkdo\s+(to\s+)?(dělá|dela|má|ma|vede|řeší|resi)\b'
+    if cizi_zminka and not re.search(SESSIONY, owner_text or '', re.I) and not re.search(OWNER_PTA, owner_text or '', re.I):
         vady.append('CIZÍ PRÁCE: zpráva ownerovi zmiňuje „' + cizi_zminka.group(0) + '“ — co udělala jiná session, ownerovi nepiš (ona '
                     'mu napíše sama); piš jen svůj výsledek. Předávka jiné session patří do send_message, ne do zprávy ownerovi '
                     '(owner 2026-12-06: „proč mi píšeš, co někdo někde udělal … chaos“).')
