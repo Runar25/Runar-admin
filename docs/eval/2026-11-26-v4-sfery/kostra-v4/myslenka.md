@@ -1,6 +1,6 @@
 # Card V4: thought ✦
 
-**State:** STABLE — the direction holds; the principles of the spheres are not written and there is no test.
+**State:** STABLE — the direction holds; the principles of the spheres are written only for Kenaz (entry section 2, M1–M7, H182) and there is no test of ✦ from a principle.
 **What it is:** one sentence under the reading that the person takes away (H66). The deeper meaning of the reading without the image.
 **Before it:** single reading ([single.md](single.md)) · **after it:** in the app today Ask and the journal; in V4 nothing more for Rune Seeker yet (open 62) · **counterpart:** rune of the day ([runa-dne.md](runa-dne.md)).
 
@@ -32,7 +32,7 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 ## Gaps and open
 | # | open | from |
 |---|---|---|
-| — | **the principles of the spheres are not written** and there is no test of ✦ from a principle | this card |
+| — | **the principles of the spheres are written only for Kenaz** (`docs/runy/kenaz.md` section 2, H182); other runes have none, and there is no test of ✦ from a principle | this card |
 | — | defect VD33 open: ✦ does not come from the rune or the reading (7 reports) | `docs/kostra/kostra.json`, `node scripts/verify_kostra.js --vady` |
 | 62 | **what Rune Seeker gets after ✦ in V4** — Lantern 1 starts only from Standard | Runar-read 2026-12-13 |
 | 58 | what is saved to the journal (✦ yes, the Mirror and the Lantern nowhere) | card [navrat.md](navrat.md) |

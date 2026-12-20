@@ -18,7 +18,7 @@
 ## Gaps and open
 | # | open | from |
 |---|---|---|
-| 60 | **there are no trials for the Mirror and the Lantern**; nor for the Icelandic of the new chain | [`../retezec-gemini.md`](../retezec-gemini.md) section 13 |
+| 60 | **trials of the Mirror and the Lantern exist only for Kenaz** (`docs/runy/kenaz.zkouseno.md`, Mirror and Lantern; approved texts in the entry section 8.4); none for other runes, nor for the Icelandic of the new chain | [`../retezec-gemini.md`](../retezec-gemini.md) section 13 |
 
 ### Waiting ideas
 | no. | idea | from | how to try it |
