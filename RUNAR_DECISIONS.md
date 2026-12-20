@@ -216,3 +216,10 @@
 - **Ověřeno:** Kenaz v kódu 33 obrazů, vypnuto 21; kontroly obrazů bez FAIL; golden: 8 spreadů jiný vylosovaný obraz, jiné řádky 0 → zlatá sada přepsaná; server = prohlížeč 40/40.
 - **Nosič:** `scripts/verify_image_pin.js` · `scripts/golden/golden_baseline.json`.
 - Affected doc(s): `docs/runy/kenaz.md` (oddíl 3 a 7) · `docs/runy/kenaz.zkouseno.md` (#75, #169)
+
+## 2026-12-20 (14) — Nasazené edge funkce proti repu každou noc, ne jen v pondělí
+- **Rozhodl:** owner 2026-12-20 (pokyn) na otázku CODE-tune „kontrolu nasazený prompt = repo pouštět denně?“: *„10 ano“*.
+- **Zjištěno:** 2026-12-20 23:26 stálo v DECISIONS (13) „v5.56 nasazeno“, produkce běžela na verzi z 22:36 (`nasazene_vs_repo.py claude-proxy` → ROZDÍL); týdenní kontrola z noční zálohy by to našla až v pondělí.
+- **Co:** `scripts/utils/zaloha_db.js` pouští `nasazene_vs_repo.py --provoz` každou noc; hlídání běhů (`BEHY` v `supabase/functions/_shared/ops_souhrn.ts`) čeká výsledek do 26 h, ne 8 dní — chybějící běh ohlásí ranní souhrn.
+- **Nosič:** `scripts/verify_ops_souhrn.js` (smoke) · ranní souhrn (`ops-watch`).
+- Affected doc(s): žádný — kroky popisují hlavičky skriptů.

@@ -300,10 +300,10 @@ function konverzace() {
     return false;
   }
 }
-// Pondělí: nasazené edge funkce proti origin/main (2026-10-22, DECISIONS 2026-10-22 (11) bod 3) — týdenní krok tady, ne nová úloha plánovače.
-// Výsledek zapíše skript sám (ops_events deploy_drift, BEHY); jeho selhání zálohu neshodí.
+// Každou noc: nasazené edge funkce proti origin/main (2026-10-22, DECISIONS 2026-10-22 (11) bod 3 — tehdy jen v pondělí; od 2026-12-20 denně,
+// owner „10 ano“: v5.56 stálo v DECISIONS jako nasazené, produkce běžela na starší verzi a týdenní kontrola by to našla až za 6 dní).
+// Krok tady, ne nová úloha plánovače. Výsledek zapíše skript sám (ops_events deploy_drift, BEHY); jeho selhání zálohu neshodí.
 function nasazeniProtiRepu() {
-  if (new Date().getDay() !== 1 && !process.env.RUNAR_DEPLOY_DRIFT_VZDY) return;
   const py = process.env.RUNAR_PYTHON || 'python';
   const r = require('child_process').spawnSync(py, ['-X', 'utf8', path.join(__dirname, 'nasazene_vs_repo.py'), '--provoz'],
     { encoding: 'utf8', timeout: 15 * 60 * 1000 });

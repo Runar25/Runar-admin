@@ -8,7 +8,7 @@
 # v repu, která nasazená není). Konce řádků se nepočítají. Síť → do smoke nepatří; pouštět po nasazení nebo při kontrole.
 #   python -X utf8 scripts/utils/nasazene_vs_repo.py [funkce …]
 #   python -X utf8 scripts/utils/nasazene_vs_repo.py --provoz   porovná s origin/main (po git fetch) a zapíše ops_events deploy_drift
-# --provoz (2026-10-22, DECISIONS 2026-10-22 (11) bod 3): týdně z noční zálohy (scripts/utils/zaloha_db.js, pondělí), úloha deploy_drift
+# --provoz (2026-10-22, DECISIONS 2026-10-22 (11) bod 3): z noční zálohy (scripts/utils/zaloha_db.js) — do 2026-12-20 jen v pondělí, teď každou noc, úloha deploy_drift
 # v registru BEHY (supabase/functions/_shared/ops_souhrn.ts) — rozdíl nebo neozvání do 8 dní ohlásí hlídání provozu. Proti origin/main,
 # ne HEAD: v produkci má být to, co je pushnuté; lokální HEAD sdíleného stromu může být pozadu i napřed.
 import json, os, subprocess, sys, tempfile, shutil

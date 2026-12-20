@@ -94,7 +94,7 @@ export const BEHY: Record<string, { kratce: string; lhutaH: number; zdroj: strin
   greynir_update: { kratce: "Greynir update", lhutaH: 8 * 24 + 2, zdroj: "is-greynir.py" },
   // 2026-10-22 (DECISIONS 2026-10-22 (11) bod 3): nasazené edge funkce proti origin/main — pondělní krok noční zálohy; rozdíl = ok:false
   // s „Deployed ≠ repo: …“. Týden + 2 h rezerva jako Gmail.
-  deploy_drift: { kratce: "deploy vs repo", lhutaH: 8 * 24 + 2, zdroj: "scripts/utils/nasazene_vs_repo.py" },
+  deploy_drift: { kratce: "deploy vs repo", lhutaH: 26, zdroj: "scripts/utils/nasazene_vs_repo.py" },   // denně od 2026-12-20 (DECISIONS 2026-12-20 (14))
   // 2026-11-23 (owner „metodika … třeba 1 za měsíc“, RUNAR_UDRZBA.md): měsíční údržba — 32 dní bez záznamu = e-mail;
   // neúplná (udrzba.py --neuplna, ok:false) = problém, dokud kolo nedoběhne.
   udrzba: { kratce: "monthly maintenance", lhutaH: 32 * 24, zdroj: "scripts/utils/udrzba.py" },
