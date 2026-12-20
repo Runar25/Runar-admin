@@ -213,3 +213,28 @@ Dvě třetiny zastavení prokazatelně nic nemění, ale třetina možná ano �
 **Kde to selže:** připomenutí se v dlouhém výsledku nástroje přehlédne. Proto krok 3: oficiální pravidla podle souboru stojí mimo výsledky
 nástrojů a po zhuštění se načtou znovu.
 
+## 9. Materiál, který owner nasbíral, žádná session nevidí (případ 2026-12-20)
+**Owner (2026-12-20 00:48, k jiné session, předáno sem):** *„jak to ze to neni zapsane tak bay to vsichni videli? tohle jsou extremne dulezite
+informace pro celou stavbu a jsou proste v prdeli. ja travim hodiny najit tyhle definice, zbiram material a ty ho pak ignorujes … hooky
+nefunguji. zjisti poradne kam to mas zapsat. jak to ma presne byt!!!!!“* — kniha selhání `docs/audit/selhani/2026-12-20-004821-12b7cce8.json`.
+**Co se stalo (ověřeno):** definice z ownerova rozhovoru s Gemini 2026-12-09 (člověk musí moci říct „to není můj případ“, nabídnutá možnost
+není tvrzení) ležela od 2026-12-17 v mém labu souhrnu Gemini jako „čeká na ownera“ a do karty nedošla. Můj podklad navíc tvrdil, že je to
+**„přesně test z `kostra/runar.md`“** (`docs/eval/2026-12-17-gemini-v4-souhrn/podklad/zrcadlo-lucerna.md` ř. 57, commit 9625b39) — karta
+měla test obráceně. Tvrzení o shodě s kánonem jsem neověřil vedle sebe (slabina 7.3, CLAUDE.md §24). Hooky fungovaly: ukázaly kartu, ta byla
+špatně.
+**Příčiny (systém, ne jen já):**
+1. **Lab „čeká na ownera“ je slepá ulička:** session čtou karty, ne laby; co v labu čeká, nikdo neuvidí.
+2. **87 labů zavřeno hromadně 2026-12-16 jednou větou** „co z něj platí, je v kartách“ (c938f54) — neověřeno, že to tak je; tatáž ztráta
+   mohla proběhnout 87×.
+3. **Zdroje z ownerových rozhovorů (`konzultace/zdroj-*`) nemají vazbu na řádky karet;** když je souhrn přečte špatně, nic to nechytí.
+4. **Shoda „X = kánon“ bez citace obou stran** prošla bez kontroly.
+**Řešení (a jde to lépe?):**
+| příčina | řešení | lépe |
+|---|---|---|
+| 1 | otevřená věc pro ownera nežije v labu, ale v souboru stavu lane (krok 3 z 8.2) a v kartě tématu jako řádek „open“; lab nese jen podrobnosti | ano: kontrola spadne, když lab má „čeká na ownera“ a jeho otázka není v souboru stavu lane ani v kartě — stejný mechanismus jako mapa labů čtení |
+| 2 | ověřit 87 zavřených labů: u každého „Výsledek“ dohledat v kartách (`uz_vime`); co se nenajde, vypsat a projít | ano: nejdřív stroj (hledání výsledku v kartách), pak lidsky jen nenalezené; dělá se jednou, výsledek do labu |
+| 3 | každý bod ze zdroje, který owner potvrdil, nese cíl: řádek karty, nebo „zamítnuto H…“, nebo „čeká“; kontrola vypíše body bez cíle | ano: to je totéž, co dělá rejstřík H pro ownerova slova — rozšířit ho i na schválené body ze zdrojů, ne stavět nový seznam |
+| 4 | tvrzení „odpovídá kánonu“ jen s citací obou textů vedle sebe | ano: slepý čtenář ověří shodu dvojice, ne já sám |
+**Kdo:** 1 a 3 patří k souboru stavu lane a k rejstříku (krok 3 plánu; rejstřík vede CODE-v4); 2 udělám v rámci téhle kontroly; obsah
+souhrnu Gemini převzal CODE-v4.
+
