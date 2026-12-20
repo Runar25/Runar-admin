@@ -27,7 +27,7 @@
 const { execSync } = require('child_process');
 
 const ROOT = process.env.RUNAR_ROOT || 'C:/Users/zkuku/Downloads/Runar-admin';
-const LANES = ['CODE-tune', 'CODE-read', 'CODE-tree', 'CODE-web'];   // CODE-web od 2026-10-12: veřejný web (DECISIONS 2026-10-12 (6))
+const LANES = ['CODE-tune', 'CODE-read', 'CODE-v4', 'CODE-tree', 'CODE-web'];   // CODE-v4 od 2026-12-20: Rúnar V4 má vlastní jméno, dřív sdílela CODE-read s Runar-read (DECISIONS 2026-12-20 (2)).   // CODE-web od 2026-10-12: veřejný web (DECISIONS 2026-10-12 (6))
 const GENERIC = 'Runar Admin';
 const KOLIK = 80;
 

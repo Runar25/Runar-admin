@@ -388,7 +388,7 @@ def projdi_prepis(tp, s):
         if not raw: continue
         line = raw.decode('utf-8', 'replace')
         if 'compact_boundary' in line and re.search(r'"subtype"\s*:\s*"compact_boundary"', line):
-            s['uz_vime'] = False; s['uz_vime_at'] = -1; s['shown'] = {}; s['need_read'] = {}; s['reads'] = []; s['kanon_pro'] = None
+            s['uz_vime'] = False; s['uz_vime_at'] = -1; s['shown'] = {}; s['need_read'] = {}; s['reads'] = []; s['kanon_pro'] = None; s['kusy'] = []   # po compactu se pravidla ukážou znovu celá (2026-12-20)
             continue
         if 'queued_command' in line or re.search(r'"type"\s*:\s*"user"', line):
             t = text_ownera(line)
@@ -645,8 +645,7 @@ def rozhodni(vstup):
             # Teď: kus, který tahle session už viděla, jen nadpisem; nad strop jednoho výpisu (STROP_VYPISU) jen nadpis + kde ho číst.
             for nad, t, soubor, a, b in polozky(o):
                 if nad in s.setdefault('kusy', []):
-                    kusy.append('── ' + nad + ' (už ukázáno v téhle session)')
-                    continue
+                    continue   # 2026-12-20 (owner 23.–24. „udelej to tak aby to fungovalo“): už viděné pravidlo se neukáže ani nadpisem
                 s['kusy'] = (s['kusy'] + [nad])[-300:]
                 if sum(len(z) for z in zpravy) + sum(len(k) for k in kusy) > STROP_VYPISU:
                     kusy.append('── ' + nad + ' (výpis je dlouhý — přečti ' + (soubor + ' ř. ' + str(a) + '–' + str(b) if soubor else 'zdroj v mapě pravidel') + ')')
@@ -657,7 +656,8 @@ def rozhodni(vstup):
                     kusy.append('── ' + nad + '\n' + t)
             s['shown'][jm] = True
             if cist: s['need_read'][jm] = sorted(set(cist))
-            zpravy.append('PRAVIDLA PRO OBLAST „' + jm + '“ — přečti je, pak úpravu zopakuj (ukáže se jednou za session a znovu po compactu).\n\n' + '\n\n'.join(kusy))
+            if kusy:
+                zpravy.append('PRAVIDLA PRO OBLAST „' + jm + '“ — platí pro to, co právě děláš (ukáže se jednou za session a znovu po compactu).\n\n' + '\n\n'.join(kusy))
         elif s['need_read'].get(jm):
             chybi = [f for f in s['need_read'][jm] if f not in s['reads']]
             if chybi:
@@ -680,9 +680,24 @@ def main():
         except Exception: pass
         return 0
     if duvod:
-        print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
-                                                  'permissionDecisionReason': duvod}}, ensure_ascii=False))
+        print(json.dumps(vystup(duvod), ensure_ascii=False))
     return 0
+
+
+# 2026-12-20 (owner k otázkám 23–24: „udelej to tak aby to fungovalo! najdi reseni sam“; rozbor docs/eval/2026-12-19-kontrola-systemu/
+# README.md oddíl 8): od 1. 11. 98 zastavení „přečti pravidla a zopakuj“ — 65× jsem pak zopakoval týž nebo skoro týž krok. Zastavení tedy
+# chování neměnilo, jen stálo čas a kontext. Teď: pravidla k oblasti, výzva k dohledání (uz_vime) a podobná místa v kánonu jdou jako
+# PŘIPOMENUTÍ k výsledku nástroje (additionalContext) a krok proběhne. Zastaví dál jen to, co škodí: pasti v příkazech, sdílený soubor mimo
+# commit_vlastni, přímý zápis sdíleného souboru, §11 escape, neviditelné znaky, podagent bez balíčku. Pravidlo porušené podruhé se vrací
+# mezi zastavující (CLAUDE.md §30) — přidáním do JINE_NEZ_PRIPOMENUTI níž nebo vlastní větví v rozhodni().
+PRIPOMENUTI = '(Hook pravidla_pri_dotyku.py · mapa scripts/utils/pravidla_mapa.json)'
+
+
+def vystup(duvod):
+    if duvod.rstrip().endswith(PRIPOMENUTI):
+        return {'hookSpecificOutput': {'hookEventName': 'PreToolUse',
+                                       'additionalContext': 'PŘIPOMENUTÍ (krok proběhl, nic se neopakuje):\n' + duvod}}
+    return {'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny', 'permissionDecisionReason': duvod}}
 
 
 def samotest():
@@ -724,7 +739,7 @@ def samotest():
     if _par:
         V('Edit', 'sdup', file_path=R + '/' + _par[0]['cesty'][0])
         _d2 = V('Edit', 'sdup', file_path=R + '/' + _par[1]['cesty'][0]) or ''
-        chk('2b. kus, který session už viděla v jiné oblasti, se ukáže jen nadpisem', '(už ukázáno v téhle session)' in _d2)
+        chk('2b. kus, který session už viděla v jiné oblasti, se neukáže vůbec', '(už ukázáno v téhle session)' not in (_d2 or ''))
     else:
         chk('2b. (žádné dvě oblasti se společným kusem a pevnou cestou — dedup nelze ověřit na mapě; FAIL, ať se test přepíše)', False)
     chk('3. soubor mimo mapu projde', V('Edit', file_path=R + '/docs/x.txt') is None)

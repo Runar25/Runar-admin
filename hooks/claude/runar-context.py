@@ -76,7 +76,7 @@ def _je_sum(txt):
     return z.startswith('This session is being continued') or z.startswith('Analysis:') or not vlastni_slova(z) or z.startswith('Stop hook feedback')
 
 
-_LANE_RE = re.compile(r"user\.name=\\?['\"]?(CODE-(?:tune|read|tree|web|dverg))|commit_vlastni\.py\s+(?:uprav|commit|pridej)\s+(CODE-(?:tune|read|tree|web|dverg))")
+_LANE_RE = re.compile(r"user\.name=\\?['\"]?(CODE-(?:tune|read|v4|tree|web|dverg))|commit_vlastni\.py\s+(?:uprav|commit|pridej)\s+(CODE-(?:tune|read|v4|tree|web|dverg))")
 
 
 def precti_prepis():
@@ -188,14 +188,14 @@ def blok_lane(lane):
         u = bezpecne(lambda: ukoly_lane(lane)) or []
         if u:
             radky.append('  ukoly pro me v RUNAR_BACKLOG.md (' + str(len(u)) + '): ' + ' | '.join(orez(x, 110) for x in u[:4]))
-        if lane in ('CODE-read', 'CODE-tune'):
+        if lane in ('CODE-read', 'CODE-v4', 'CODE-tune'):
             p = bezpecne(lambda: [x['id'] + ' ' + orez(x.get('nazev', ''), 45) for x in json.load(io.open(
                 os.path.join(REPO, 'docs', 'kostra', 'pokusy.json'), encoding='utf-8'))['pokusy'] if x.get('stav') == 'čeká na ownera']) or []
             if p:
                 radky.append('  pokusy cekajici na ownera (docs/kostra/pokusy.json): ' + '; '.join(p))
         hlava = 'MOJE LANE: ' + lane + ' — commituj jen pod timhle jmenem, sahej jen do sve domeny (CLAUDE.md „N paralelních session“).'
     else:
-        hlava = ('MOJE LANE: NEZNAMA — urci ji z toho, co owner chce (tune · read · tree · web); prvni commit `git -c user.name=\'CODE-…\'` '
+        hlava = ('MOJE LANE: NEZNAMA — urci ji z toho, co owner chce (tune · read · v4 · tree · web); prvni commit `git -c user.name=\'CODE-…\'` '
                  'ji hooku prozradi. Nesahej do cizi domeny.')
         c = [l for l in git('log', '-8', '--no-merges', '--date=short', '--format=%ad %h %s').splitlines() if l.strip()]
         if c:

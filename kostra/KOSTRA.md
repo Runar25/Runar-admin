@@ -25,22 +25,22 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | topic | valid lives in | state | keeps it |
 |---|---|---|---|
 | Rúnar: who he is, voice, what a reading must do | `kostra/runar.md` | STABLE (EN) | CODE-tune |
-| rules for every text (time, invented lives, technology…) | `kostra/pravidla-textu.json` | STABLE (EN) | CODE-tune (file, T01–T13) · Rúnar V4 (rows for image and the V4 reading) |
-| rune entries (encyclopedia: meaning, life rune texts, Collection text) | `docs/runy/<rune>.md` + `.is.md` | MOVING | Rúnar V4 |
-| single reading | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · app today: `kostra/cteni-v2.md` (structure, image, form; origin `RUNAR_DESIGN.md`) | MOVING | CODE-read (V4) |
+| rules for every text (time, invented lives, technology…) | `kostra/pravidla-textu.json` | STABLE (EN) | CODE-tune (file, T01–T13) · CODE-v4 (rows for image and the V4 reading) |
+| rune entries (encyclopedia: meaning, life rune texts, Collection text) | `docs/runy/<rune>.md` + `.is.md` | MOVING | CODE-v4 (Rúnar V4) |
+| single reading | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · app today: `kostra/cteni-v2.md` (structure, image, form; origin `RUNAR_DESIGN.md`) | MOVING | CODE-v4 (Rúnar V4) |
 | words we give the model, Icelandic generation, reading model | `kostra/slova-pro-model.md` (origin `RUNAR_DESIGN.md`) | STABLE | CODE-tune |
-| rune of the day | `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | POSTPONED | CODE-read (V4) |
-| thought ✦ · Mirror · Lantern (Ask) · return (journal, week) · emotions | cards `myslenka.md` · `zrcadlo.md` · `lucerna.md` · `navrat.md` · `emoce.md` in `docs/eval/2026-11-26-v4-sfery/kostra-v4/` | see each card | CODE-read (V4) |
+| rune of the day | `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | POSTPONED | CODE-v4 (Rúnar V4) |
+| thought ✦ · Mirror · Lantern (Ask) · return (journal, week) · emotions | cards `myslenka.md` · `zrcadlo.md` · `lucerna.md` · `navrat.md` · `emoce.md` in `docs/eval/2026-11-26-v4-sfery/kostra-v4/` | see each card | CODE-v4 (Rúnar V4) |
 | spreads | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` · app today: `RUNAR_SPREADY.md` | MOVING | Runar-read |
-| spheres and images | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · how to write an image: `docs/postup-obraz.md` | STABLE | CODE-read (V4) |
-| life rune | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · procedure: `docs/postup-zivotni-runa.md` · app today: `buildLifeRunePrompt` in `v2/runar-character.js`, one generated text, kept forever (`RUNAR_DESIGN.md` `Life Rune`) | MOVING | Rúnar V4 |
+| spheres and images | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · how to write an image: `docs/postup-obraz.md` | STABLE | CODE-v4 (Rúnar V4) |
+| life rune | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · procedure: `docs/postup-zivotni-runa.md` · app today: `buildLifeRunePrompt` in `v2/runar-character.js`, one generated text, kept forever (`RUNAR_DESIGN.md` `Life Rune`) | MOVING | CODE-v4 (Rúnar V4) |
 | measuring, tests, blind readers (note: `docs/kostra/KOSTRA.md` is the generated overview of experiments, not this map) | `docs/eval/2026-11-26-v4-sfery/kostra-v4/mereni.md` · experiments: `docs/kostra/` · `docs/postup-agenti.md` · `docs/slepy-ctenar.md` | STABLE | all |
 | tree of life | `RUNAR_TREE.md` | STABLE | CODE-tree |
 | tiers, credits, prices | numbers only in `v2/runar-config.js` · business: `RUNAR_PRICING.md` | STABLE | CODE-tune |
 | products (Rúnakort card, bundles) | `RUNAR_PRODUKTY.md` | STABLE | CODE-tune, CODE-web |
 | web therunekeeper.com | `web/` · numbers over time: `docs/monitor/site-a-web.md` | STABLE | CODE-web |
 | mythology, Icelandic calendar | `RUNAR_MYTOLOGIE.md` | STABLE (EN since 2026-12-16; IS after the owner approves EN) | owner |
-| rune descriptions in Czech | `RUNAR_POPISY_RUN.md` = origin only; the text under a rune in the Collection becomes the entry section "Collection text" | ORIGIN | Rúnar V4 |
+| rune descriptions in Czech | `RUNAR_POPISY_RUN.md` = origin only; the text under a rune in the Collection becomes the entry section "Collection text" | ORIGIN | CODE-v4 (Rúnar V4) |
 | privacy, GDPR | `RUNAR_PRIVACY.md` | STABLE | CODE-tune |
 | Vegvísir | `RUNAR_VEGVISIR.md` | POSTPONED | owner |
 | how sessions work: rules, hooks, checks | `CLAUDE.md` · carriers: `node scripts/verify_nosice.js --vypis` · monthly upkeep: `RUNAR_UDRZBA.md` | STABLE | CODE-tune |
@@ -81,7 +81,7 @@ get the record; the finished draft is checked against it (`zdroje.js --check`), 
 | what | where | who |
 |---|---|---|
 | sources by kind of work: whoever drafts a text takes only approved rows named for that work and says v2, V4 or mixed (H172) | `docs/eval/2026-12-16-zdroje-podle-prace/README.md` | CODE-tune |
-| open fan (a word that opens 2–3 places in life where the same meaning holds) | `docs/zasobnik.md` | Rúnar V4 |
+| open fan (a word that opens 2–3 places in life where the same meaning holds) | `docs/zasobnik.md` | CODE-v4 (Rúnar V4) |
 | system check: what slows sessions down (one session for months, always-loaded text, blocking checks, shared working tree), what the core of a reading must hold, what to change; waits for the owner | `docs/eval/2026-12-19-kontrola-systemu/README.md` | Runar-read → CODE-tune |
 
 ## When two records disagree
