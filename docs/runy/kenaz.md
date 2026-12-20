@@ -53,7 +53,7 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 | tension | one side | other side | state |
 |---|---|---|---|
 | a | one more cut that could make it | one more cut that could spoil it | ✅ (owner 2026-12-20, H206) |
-| b | keeping it vague, where it can still be anything | giving it an outline, where it can be worked | ✅ (owner 2026-12-20, H206; the earlier wording belonged to Tiwaz) · 🔶 rewrite proposed (H208): *everything it might still be × the one thing it could become* |
+| b | keeping it vague, where it can still be anything | giving it an outline, where it can be worked | ✅ (owner 2026-12-20, H206; the earlier wording belonged to Tiwaz) · 🔶 rewrite proposed (H208, round 2 after Gemini: v4 slid to Tiwaz): *the shape as it was imagined × the shape the material allows* |
 
 ### 3.3 Keeping the Flame (v2 label S3)
 **Event:** care (V6) keeps the reach (V1) alive; without care it weakens. 👤 *needs food · without care it goes out again*.
@@ -205,9 +205,9 @@ None yet.
 *[generated from the record of tries: approved texts by layer; do not edit]*
 Texts the owner approved, as written in the record of tries (row number in brackets; the verdict and its reason are there).
 - **reading:** *Sometimes what you add now is not a dry log but wet wood…* (#113)
-- **✦:** *What comes into view when you look just one step ahead?* (#114) · *What waits until later still takes a place in your day.* (#117)
+- **✦:** *What waits until later still takes a place in your day.* (#117) · *Seeing one step ahead is often enough to take it.* (#170)
 - **rune of the day:** *In the dark, a thing is free to be any size.* (#126) · *The fire everyone gathers at is the easiest one to leave unfed.* (#127) · *What does a light lose when another is lit from it?* (#128)
-- **Mirror:** *While a thing is in motion, direction and shape are easy to change; once it sets, every change costs far more* (#138)
+- **Mirror:** *While a thing is in motion, direction and shape are easy to change; once it sets, every change costs far more* (#138) · *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and some of them cannot wait. A thought set down halfway does not always come back the same.* (#171)
 - **Lantern:** *Outside pressure for a quick close, inside room to keep it open* (#141) · *Which postponed thing takes the most quiet out of today?* (#142)
 *[end of generated]*
 

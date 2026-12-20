@@ -38,7 +38,8 @@ function radkyZaznamu(text) {
     if (!m) continue;
     const sf = (m[3].match(/\bS([1-9])\b/) || [])[1] || null;
     // stav jen ze sloupce verdiktu, ne z popisu návrhu
-    const stav = /✅|👍/.test(verdikt) ? 'ok' : /❌/.test(verdikt) ? 'ne' : 'ceka';
+    // 2026-12-20: řádek nahrazený jiným (verdikt začíná ⇄ #n) není schválený text, i když v historii nese ✅ — jinak by heslo ukazovalo staré znění vedle nového (#114 → #170)
+    const stav = /^\s*⇄/.test(verdikt) ? 'nahrazeno' : /✅|👍/.test(verdikt) ? 'ok' : /❌/.test(verdikt) ? 'ne' : 'ceka';
     out.push({ n: +b[1], druh: m[1], runa: m[2], sfera: sf ? +sf : null, label, datum: b[3], verdikt, stav, ukazano: CEKA.test(verdikt) });
   }
   return out;

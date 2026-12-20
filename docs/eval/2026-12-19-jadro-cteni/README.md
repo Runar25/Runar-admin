@@ -282,3 +282,32 @@ Lucerna 2 má dnes otázku na cestu (H123); jestli zůstane, rozhodne owner (ot�
 | Zrcadlo, 3 věty | *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and some of them cannot wait. A thought set down halfway does not always come back the same.* | PASS; víc unese pro toho, kdo je natažený |
 | ✦ S1 (místo otázky #114) | *Seeing one step ahead is often enough to take it.* | PASS (blízko rčení, prázdné není) |
 **Hranice:** jeden čtenář; jen anglicky.
+
+## 18. Proč v appce stojí tři hrnky a tři polena; kritika Gemini a vlastní (H211, 2026-12-20)
+Owner: *„2. poleno k59 .. projdi obrazy. nevim proc se pri ladeni obrazu vytvatreli nove. najdi co a jak se testovalo a kdy.“*
+
+### Tři vlny srovnání, žádná se neuzavřela
+| kdy | co | proč | výsledek |
+|---|---|---|---|
+| 2026-12-01 (P22) | obrazy sfér: hrnek pod lampou K21, kovadlina K41, poleno K58 | owner *„udělej mi to na Kenaz a já ho budu testovat na produkci“* | pokus P22 v `docs/kostra/pokusy.json` dodnes „připraveno“ |
+| 2026-12-02 (D 2026-12-02 (7)) | **vedle nich** atmosférické varianty: hrnek u svíčky K22, jiskry K42, chladný večer K59 | owner *„1. vedle nich“* — srovnat obyčejný × atmosférický obraz v appce volbou obrazu | srovnání nikdo nevyhodnotil; obě varianty zůstaly zapnuté |
+| 2026-12-03 (D 2026-12-03 (3), (4)) | **vedle nich** místo s událostí: nejlepší hrnek pro hosta K23, čára K47, mokré poleno K61 | owner *„1. ano“* ke srovnání „jen místo × místo s událostí“ | owner týž den *„full of dull padding“*, ale k vypnutí *„1. no. 2. no.“* — zůstaly |
+**Proč to tak dopadlo:** varianta šla do produkce **vedle** původního obrazu jako srovnání, bez data a bez pravidla, která zůstane. Srovnání se nikdy nezavřelo, tak v appce dnes stojí tři hrnky (K21, K22, K23) a tři polena (K58, K59, K61); kovadliny byly dvojice (K41, K42, vypnuté H209). K59 je K58 s *On a cold evening* navíc.
+**Co to opraví natrvalo:** varianta „vedle“ smí do appky jen s řádkem v záznamu pokusů, který říká, co se srovnává a kdy se rozhodne; podskupina se střídá a v nabídce je jen jeden (H205). Návrh: z každého motivu jeden — hrnek K21, poleno K61 v novém znění (#168); K22, K23, K58, K59 vypnout. K58 i K59 ukazují výsledek (plameny ožijí), proti T25.
+
+### Kritika Gemini (https://share.gemini.google/5ziSdv2tMtb5) a moje
+| bod | Gemini | můj soud | co z toho |
+|---|---|---|---|
+| věty 1–3, ✦ konvice | schválit | souhlas | beze změny |
+| věta 4 *When the pen returns…* | drobná výhrada (pero se samo nevrací) | moje přepsání *When someone sits back down…* čtenář shodil (E2: slova, nebo myšlenka); původní dva čtenáři pustili a obě čtení k obrazu sedí | věta 4 zůstává |
+| Zrcadlo | 3 věty | souhlas; owner vybral totéž (H211) | ✅ #171 |
+| Lucerna 1 | opakuje *thought* ze Zrcadla | souhlas | *…a message that needs an answer now, and a draft that is only beginning to make sense.* PASS |
+| Lucerna 2 | *the quietest thing* straní tiché straně | souhlas (čtenář: mírně) | *Of the things asking for you today, what would each one cost to put off?* PASS, nestraní |
+| K27 písek, K61 poleno | schválit | souhlas | čeká na ownera (V-7) |
+| K26 vrchol | Sowilo, ne Kenaz; výčitka ve větě 3 | **plně souhlas, moje chyba**: heslo oddíl 5 hranici Kenaz × Sowilo má a já ho nečetl | nový: *At dusk on the summit, your lantern reaches only the first steps down.* · *At the edge of its light a narrow path drops away, one the dusk had hidden.* PASS; postup obrazu dostal bod 1.2b (sousední runa) |
+| ✦ S1 *Seeing one step ahead…* | útěcha, míjí tvrdost S1 | napůl: „jeden krok dopředu“ je ownerův princip sféry (karta myšlenky), útěchu tam přidalo *often enough to take it*; owner ji ale schválil (H211) | zůstává schválená; zkoušená náhrada bez útěchy *The light shows only what was already there.* je skoro samozřejmost (E7 blízko) — nenavrhuji |
+| 3.3d | schválit | souhlas | čeká (V-8) |
+| 3.2b | sklouzává k Tiwazu (vybrat jednu, ztratit ostatní) | souhlas | *the shape as it was imagined × the shape the material allows* — tutéž otázku už klade lžíce v appce |
+| architektura | nejdřív zlatý vzor, pak brány | souhlas | brány nestavím, dokud vzor není schválený |
+| V-4 (vrchol V1, oheň O1) | ano | V1 patřilo starému obrazu vrcholu, s novým odpadá; O1 drží | O1 v otázce V-7 |
+**Hranice:** čtenář jeden na kolo; vše jen anglicky; nic z toho v appce.

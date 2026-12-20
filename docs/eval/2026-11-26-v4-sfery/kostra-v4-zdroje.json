@@ -2609,6 +2609,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H211": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; 3 = můj bod 1 (sjednocení ✦, Zrcadla a otázky), 4 = otázka 10 (Zrcadlo 2 nebo 3 věty), 5 = otázka 11 (✦ sféry 1). Bod 2 navazuje na můj bod 2 o K59. Kritika Gemini (5ziSdv2tMtb5) přečtena; ✦ sféry 1 Gemini zamítá — owner ji schválil dřív, než se ke kritice vyjádřil; řečeno ve zprávě.",
+   "otazka": "Unify ✦ and the Mirror; the kettle Mirror in two or three sentences; the new ✦ for sphere 1; the log image K59.",
+   "vyklad": "Decision. The unification holds (✦ a statement the person takes away, the Mirror the deeper thought, the one question is sentence 4). The kettle Mirror has three sentences. The ✦ for sphere 1 'Seeing one step ahead is often enough to take it.' is approved. Look through the images and find why new ones were made while images were being tuned, what was tested, how and when.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "7a22c5c144b2",
+    "kde": [
+     "2026-12-20 21:40 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

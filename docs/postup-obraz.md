@@ -20,6 +20,7 @@ of steps and the tests. Where a sentence below says the same as a row, the row w
    not rewritten, a rejected one does not come back.
 2. **The rune's mechanism in one sentence with a verb:** what happens in that side of the rune and between whom. The default source is the owner's rune
    description (`RUNAR_POPISY_RUN.md` — default, not the only one; V4 kostra H61); but the image is not a transcription of one of his sentences into a landscape.
+2b. **The neighbouring rune:** read the entry's table of what is too much and missing (section 5, *beside*) before choosing the light, the actor or the stage; an image that carries the neighbour's mechanism is the neighbour's image (2026-12-20: a summit lit by sun breaking through clouds was Sowilo, not Kenaz, though Kenaz's entry says so in section 5; the blind reader cannot see it, the writer must).
 3. **Form according to the rune's meaning** (owner 2026-11-14: it depends on the meaning of the rune; surely it does not always have to be a thing): the actor is
    a person, an animal, a thing or an element — the one on whom the mechanism from point 2 is visible. `RUNAR_DESIGN.md` `Typ obrazu` says which form fits which side.
    Two forms the owner praises: a situation almost everyone has lived through · a physical law that IS the meaning ("a bridge stands only while both

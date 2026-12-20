@@ -10,7 +10,7 @@
 | content | the action of the image translated into what happens to people, with an empty place where everyone puts in their own theme (H122) | ✅ |
 | two sides | **first a point of support**, that is, what the force serves or what it holds, then where it chafes. It is neither comfort nor praise (H128) | ✅ |
 | no area | **it does not name an area of life**; the stage is chosen only in Lantern 1 (H122; changes H101, H107 and H118: it used to be chosen here and the number depended on the tier) | ✅ |
-| shape | without the image, without advice and without a claim about what the person does; **statements, never a question** (the one question of a reading is sentence 4, H210); longer than the thought: **two or three sentences, both tried on the kettle and the owner picks by sound** (H210); it does not exhaust everything and lays the ground for the Lantern (H122, H167) | ✅ · 🔶 2 or 3 |
+| shape | without the image, without advice and without a claim about what the person does; **statements, never a question** (the one question of a reading is sentence 4, H210); longer than the thought: **three sentences** (owner picked by sound on the kettle, H211; two were tried, H210); it does not exhaust everything and lays the ground for the Lantern (H122, H167) | ✅ |
 | who writes | written in advance, without a model (H122) | ✅ |
 | one per tension | **a Mirror is written for each tension of the sphere**, not one per sphere, in the full 2–3 sentences; with one or two tensions per sphere to start, that is two to six per rune (H208, R-7) | ✅ |
 | human situation | its place is the Mirror (H101); catalogue [`../knihovna/lidske-situace.md`](../knihovna/lidske-situace.md) | ✅ |
