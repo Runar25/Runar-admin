@@ -183,3 +183,11 @@
 - **Hranice:** novou session neotevře stroj, jen owner; prahy jsou odhad z jedné session (838 MB, 6 compactů za týden), přeměřit po měsíci.
 - **Nosič:** `scripts/verify_hooky_claude.py` (malý přepis nedoporučí, třetí compact doporučí).
 - Affected doc(s): žádný — chování popisuje hlavička funkce v hooku.
+
+## 2026-12-20 (10) — Přehled otevřených položek BACKLOGu skládá stroj (lane, kdy naposledy, stáří, čeká na ownera)
+- **Rozhodl:** owner 2026-12-20 (pokyn) k T-3 „BACKLOG nahradit přehledem skládaným strojem“: *„cokoliv co vas zrychli“* · *„pust se do toho.“*
+- **Co:** `scripts/utils/backlog_prehled.js` skládá z `RUNAR_BACKLOG.md` soubor `docs/stav/backlog-prehled.md`: souhrn počtů po lane, oddíl „Čeká na ownera“ a po lane seznam od nejstaršího (lane = první session jmenovaná v položce, datum = nejnovější v položce, 🟡 = bez data nebo přes 30 dní). Přeskládá ho pre-commit z indexu, post-commit srovná index, smoke ㊢ (`scripts/verify_backlog_prehled.js`) hlídá, že sedí.
+- **Zjištěno při prvním složení:** 102 otevřených, z toho 85 🟡 a 50 bez lane — většina BACKLOGu nikomu nepatří a léta se nehýbe.
+- **Hranice:** BACKLOG zůstává zdrojem; přehled ho nezkracuje. Vyčistit 85 🟡 položek (uzavřít, přidělit lane, nebo smazat) je další krok; otázky „čeká na ownera“ se zatím do souboru stavu lane nepřenášejí samy.
+- **Nosič:** `scripts/verify_backlog_prehled.js` (smoke ㊢) · `scripts/protipriklady.py` (útok: položka bez přeskládání) · `hooks/pre-commit.py` · `hooks/post-commit.py`.
+- Affected doc(s): `docs/stav/backlog-prehled.md` (nový, generovaný) — v tomtéž commitu.

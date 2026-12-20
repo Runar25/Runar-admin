@@ -30,7 +30,9 @@ GENEROVANE = [SW, 'v2/runar-verze.js']
 GENEROVANE_OBSAH = ['supabase/functions/_shared/prompt_skladani.mjs',
                     # 2026-12-20 (CODE-tune): stav run a blok schválených textů v hesle — pre-commit je skládá z indexu (stav_runy.js), zkouška
                     # ve worktree: po pathspec commitu `MM docs/kostra/stav-run.md`. Hesla, která commit změnil, se přidají níž.
-                    'docs/kostra/stav-run.md']
+                    'docs/kostra/stav-run.md',
+                    # 2026-12-20 (CODE-tune): přehled BACKLOGu, skládá ho pre-commit z indexu (backlog_prehled.js)
+                    'docs/stav/backlog-prehled.md']
 
 
 def verze(text):

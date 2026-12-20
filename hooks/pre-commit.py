@@ -224,6 +224,37 @@ if any(f.startswith(_STAV_VSTUPY) for f in staged):
     finally:
         shutil.rmtree(_tmp, ignore_errors=True)
 
+# ── Přehled BACKLOGu se přeskládá v témže commitu (CODE-tune 2026-12-20, DECISIONS 2026-12-20 (10)) ──
+# docs/stav/backlog-prehled.md skládá scripts/utils/backlog_prehled.js z RUNAR_BACKLOG.md. Jako stav run výš: z INDEXU (dočasná kopie), výsledek
+# do téhož commitu; post-commit srovná hlavní index (GENEROVANE_OBSAH).
+if any(f in ('RUNAR_BACKLOG.md', 'scripts/utils/backlog_prehled.js') for f in staged):
+    import tempfile, shutil
+    _tmpb = tempfile.mkdtemp(prefix='runar-backlog-')
+    try:
+        _lsb = ['RUNAR_BACKLOG.md', 'scripts/utils/backlog_prehled.js', 'docs/stav/backlog-prehled.md']
+        _lsb = [x for x in _lsb if subprocess.run(['git', 'ls-files', '--error-unmatch', x], cwd=REPO, capture_output=True).returncode == 0]
+        subprocess.run(['git', 'checkout-index', '--prefix=' + _tmpb.replace(chr(92), '/') + '/', '--'] + _lsb, cwd=REPO, check=True)
+        os.makedirs(os.path.join(_tmpb, 'docs', 'stav'), exist_ok=True)
+        _gb = subprocess.run(['node', os.path.join(_tmpb, 'scripts', 'utils', 'backlog_prehled.js'), '--zapis'], cwd=REPO, capture_output=True,
+                             text=True, encoding='utf-8', env=dict(os.environ, RUNAR_ROOT=_tmpb))
+        if _gb.returncode != 0:
+            print('[hook] přehled BACKLOGu: skladač selhal — commit zastaven (' + ((_gb.stderr or '') + (_gb.stdout or '')).strip()[:300] + ')')
+            sys.exit(1)
+        _rel = 'docs/stav/backlog-prehled.md'
+        _nove = open(os.path.join(_tmpb, _rel), encoding='utf-8').read().replace('\r', '')
+        _idx = subprocess.run(['git', 'show', ':' + _rel], cwd=REPO, capture_output=True, text=True, encoding='utf-8').stdout.replace('\r', '')
+        if _nove != _idx:
+            _h = subprocess.run(['git', 'hash-object', '-w', '--path=' + _rel, os.path.join(_tmpb, _rel)], cwd=REPO, capture_output=True, text=True).stdout.strip()
+            subprocess.run(['git', 'update-index', '--add', '--cacheinfo', '100644,' + _h + ',' + _rel], cwd=REPO, check=True)
+            _wp = os.path.join(REPO, _rel)
+            try: _wt = open(_wp, encoding='utf-8').read().replace('\r', '')
+            except Exception: _wt = None
+            if _wt is None or _wt == _idx:
+                with open(_wp, 'w', encoding='utf-8', newline='\n') as _f: _f.write(_nove)
+            print('[hook] přehled BACKLOGu přeskládán ze staged BACKLOGu a přidán do commitu')
+    finally:
+        shutil.rmtree(_tmpb, ignore_errors=True)
+
 # ── IS source-linter gate (§9): block if a staged v2 source file has a bad IS literal ──
 is_src = [f for f in staged if f.startswith('v2/') and f.endswith(('.js', '.html'))]
 if is_src:

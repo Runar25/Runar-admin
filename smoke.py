@@ -1616,6 +1616,13 @@ r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'kontrola lane probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
+# 2026-12-20 (CODE-tune, owner „pust se do toho“ k T-3; DECISIONS 2026-12-20 (10)): přehled otevřených položek BACKLOGu skládaný strojem
+# (scripts/utils/backlog_prehled.js → docs/stav/backlog-prehled.md) musí sedět s BACKLOGem — přeskládá ho pre-commit; samotest rozboru položek.
+print('\n' + chr(0x32A2) + ' PŘEHLED BACKLOGU (verify_backlog_prehled.js)')
+r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_backlog_prehled.js')], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'prehled backlogu probehl').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
 # ── Výsledek ─────────────────────────────────────────────────
 print()
 print('══════════════════════════════════════════')

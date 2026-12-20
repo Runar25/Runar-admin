@@ -558,6 +558,8 @@ PRIPADY = [
  ('chyti', 'verify_lane.py', 'scripts/utils/lane_mapa.json', 'replace', '"cesta": "RUNAR_SPREADY.md"', '"cesta": "RUNAR_SPREADY_X.md"'),
  ('chyti', 'verify_lane.py', 'docs/stav/CODE-read.md', 'replace', '## Pozor na', '## Jiné'),
  ('chyti', 'verify_lane.py', 'docs/stav/CODE-read.md', 'replace', '**Aktualizováno:**', '**Upraveno:**'),
+ # 2026-12-20 (CODE-tune): nová položka v BACKLOGu bez přeskládaného přehledu musí padnout (backlog_prehled.js --over)
+ ('chyti', 'verify_backlog_prehled.js', 'RUNAR_BACKLOG.md', 'append', '', '\n- [ ] **Nová položka bez přehledu** CODE-tune 2026-12-20\n'),
 ]
 
 
