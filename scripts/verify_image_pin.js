@@ -146,6 +146,11 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   //   prompt_draws bez sfera, slovo významu z řádku v zadání — a štítek najde READING COMPOSITION (stejný dotaz jako _slozeniCteni
   //   v runar-reading.js: řádek RUNE_IMAGES podle prvních 40 znaků obrazu z prompt_draws). Mutace 2026-12-04: _sfera s náhradou neznámého štítku za S1 → FAIL
   //   (štítek přidaný do SFERY_RUN je legitimní změna — obraz pak přejde do řízených výš).
+  // 2026-12-20 (H206): Kenaz má v appce jen sféry hesla S1–S3, takže skutečný obraz se štítkem mimo SFERY_RUN už není — test by neměl na čem běžet.
+  //   Proto si jeden podstrčí: kopie obrazu S2 bez plánu se štítkem S9 a vlastním začátkem věty; po testu se z RUNE_IMAGES zase odebere.
+  const vzor = IM.find((r) => r[0] === 'Kenaz' && r[11] === 'S2' && !r[12] && !S._imgVypnuto(r));
+  const podstrceny = vzor && Object.assign(vzor.slice(), { 2: 'Prófunarmynd utan kúlnanna: ' + vzor[2], 3: 'Test image outside the spheres: ' + vzor[3], 11: 'S9', 12: '' });
+  if (podstrceny && !IM.some((r) => r[0] === 'Kenaz' && r[11] && !SF.Kenaz[r[11]] && !S._imgVypnuto(r))) IM.push(podstrceny);
   const volne = IM.filter((r) => r[0] === 'Kenaz' && r[11] && !SF.Kenaz[r[11]] && !S._imgVypnuto(r));
   let vVada = 0, vN = 0;
   for (const row of volne) for (const L of ['en', 'is']) for (let i = 0; i < 4; i++) {
@@ -158,6 +163,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
     const vetaSfery = Object.keys(SF.Kenaz).some((k) => p.indexOf(SF.Kenaz[k].konec[L]) !== -1 || (SF.Kenaz[k].mysl && p.indexOf(SF.Kenaz[k].mysl[L]) !== -1));
     if (d.sfera || d.sfera_mysl || vetaSfery || p.indexOf(L === 'is' ? row[4] : row[5]) === -1 || !sl || sl[11] !== row[11]) vVada++;
   }
+  { const ix = IM.indexOf(podstrceny); if (ix !== -1) IM.splice(ix, 1); }
   rekni(volne.length >= 1 && !vVada, 'sféra bez řízení (štítek mimo SFERY_RUN): ' + volne.length + ' obrazů × EN/IS, ' + vN + ' zadání — bez věty a ✦ sféry, slovo významu v zadání, štítek v READING COMPOSITION');
   // 7) 2026-12-04 (owner 20:56 „1. zkusime to. 2. ano“, DECISIONS 2026-12-04 (3)): obraz s řádkem v SFERY_VETY dostane v EN věty 1–4 ze zdrojů
   //    sféry — každý pokyn plánu doslova jednou, žádný úhel, žádný rámec esence, žádný tvar konce z losu ani otázka runy, bez věty o druhém
@@ -185,7 +191,9 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
       const p = S.buildReadingPrompt(u(''), K, 'en', []) + S._promptKonec('SINGLE', [K], 'en', true);
       const d = S._promptDraws(p, 'en') || {};
       const sedi = varianty.map((v) => v.every((x) => pocet(p, x) === 1));
-      const jina = (z.pokr || []).some((k, j) => !sedi[j] && (p.indexOf(k.z3) !== -1 || p.indexOf(k.n) !== -1));   // druhé pokračování v zadání být nesmí
+      // 2026-12-20 (H205, H206): písek má dvě znění TÉHOŽ napětí (podskupina obrazu, v nabídce vždy jen jedno) — stejné n tu není cizí pokračování.
+      const vybrane = (z.pokr || [])[sedi.indexOf(true)] || {};
+      const jina = (z.pokr || []).some((k, j) => !sedi[j] && (p.indexOf(k.z3) !== -1 || (k.n !== vybrane.n && p.indexOf(k.n) !== -1)));   // druhé pokračování v zadání být nesmí
       if (z.pokr) { pokrN++; padlo.push(d.vety_pokr); if (jina || d.vety_pokr !== sedi.indexOf(true) || (z.mysl && (d.vety_mysl !== 1 || pocet(p, z.mysl) !== 1))) pokrVada++; }
       if (d.vety_mysl !== 1 || /turn it toward the seeker|grown from what/.test(p) || !/and end there\./.test(p)) pokrVada++;   // 2026-12-07 (fa8567cd „including you“)
       const spatne = sedi.filter(Boolean).length !== 1 || /READING ANGLE/.test(p) || /THE ESSENCE LINE/.test(p)
