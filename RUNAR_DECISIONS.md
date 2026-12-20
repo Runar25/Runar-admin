@@ -228,3 +228,12 @@
 - **Hranice:** brána zkoušena ve worktree (CODE-read na `docs/runy/` stojí, s důvodem projde a zapíše se, CODE-v4 projde). Soubor stavu zatím má jen CODE-read; ostatním lane karta a smoke žlutě řeknou, ať ho založí. Zda session stav opravdu přepisují, měří týden 2026-12-27 (lab kontroly systému 8.3).
 - **Nosič:** `hooks/pre-commit.py` · `scripts/utils/lane.py` (`--test`) · `scripts/verify_lane.py` (smoke ㊡) · `hooks/claude/runar-context.py` (`blok_stav`).
 - Affected doc(s): `CLAUDE.md` („N paralelních session“, řádek Git)
+
+## 2026-12-20 (6) — Kenaz v appce na tři sféry hesla; pokračování věty 3 podle dávky B; konvice a lžíce s novou větou 1; svíčka vypnutá (v5.53)
+
+- **Rozhodl:** owner 2026-12-20 (rozhodnutí, H206): *„1. ano 2. ano 3.ano“* k napětím A1–A7, pokračováním B1–B9 podle sloupce výsledek (lab jádra oddíl 14) a k dokončení přechodu appky ze sedmi sfér na tři (H120).
+- **Co:** `v2/runar-character.js`: obrazy Kenazu S4–S7 pod S1 a S3 podle záznamu pokusů; `SFERY_JMENA` jen S1–S3 (taking shape, keeping the flame; IS ověřené korpusem); `SFERY_VETY` nová pokračování (písek a lžíce po dvou, konvice, bota, vrchol, tužka, oheň); konvice věta 1 *…the page on the table is only half written* (IS *…blaðið á borðinu er aðeins hálfklárað*), lžíce věta 1 končí u suku; svíčka vypnutá a bez plánu (Vánoce nese plamen). Prompt `v5.53-kenaz-three-spheres`. Knihovna V4 (`obrazy-navrh.json`) na tři sféry; `verify_obrazy_navrh.js` dovolí, aby vrstvu děje neslo pokračování věty 3 (`pokracovani_nese`, T25).
+- **Ověřeno:** golden 40/40 beze změny (Kenaz s plánem do vzorků nepadá); sonda produkční cestou (`_vetyPlan`, `SFERY_JMENA`, `_imgVypnuto`) 11/11, proti staré verzi spadne; slepé čtení nových vět 3 (pevný pokyn): 7 projde, 3 mají nález (písek I, vrchol, oheň III), zapsané s `ceka` na ownera.
+- **Hranice:** islandská čtení plán vět nemají (jen věta 1 je IS); měření ve čtení z appky zatím žádné.
+- **Nosič:** `scripts/verify_obrazy_navrh.js` (věty 3 se slepým čtením, obraz v appce = knihovna) · `docs/kostra/stav-run.md` (rozpor sfér heslo × appka zmizel).
+- Affected doc(s): `docs/runy/kenaz.md` (oddíl 3 a 7) · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · `docs/eval/2026-11-26-v4-sfery/knihovna/obrazy-navrh.json`
