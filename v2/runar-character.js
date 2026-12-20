@@ -862,7 +862,13 @@ var IMG_VYPNUTE = [
   'Kenaz|Í kirkjunni á aðfangadag',
   // 2026-12-20 (owner V-5 „2. ano kovadlina pryc“): obě kovadliny bez ownerova verdiktu, slepý soudce 1/5 (záznam pokusů #59, #60).
   'Kenaz|Á steðjanum lætur glóand',
-  'Kenaz|Á steðjanum fljúga neist'
+  'Kenaz|Á steðjanum fljúga neist',
+  // 2026-12-20 (owner „9. ano“, H215): z každého motivu jeden — hrnek K21 a poleno K61 zůstávají; K22 (hrnek u svíčky), K23 (hrnek pro hosta),
+  // K58 a K59 (poleno, plameny ožijí) jsou vypnuté. Byly to varianty srovnání 2.–3. 12., které nikdo neuzavřel (lab jádra §18).
+  'Kenaz|Viðarkubbur er lagður á ',
+  'Kenaz|Við kertaljós sést hárfí',
+  'Kenaz|Á köldu kvöldi er viðark',
+  'Kenaz|Þegar þú setur fram best'
 ];
 function _imgVypnuto(row) { return IMG_VYPNUTE.indexOf(_imgId(row)) !== -1; }
 

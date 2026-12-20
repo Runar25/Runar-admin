@@ -321,3 +321,16 @@ Gemini (https://share.gemini.google/NGQD8joFmUjd) radí Lucernu 1 odložit celou
 | Lucerna 2 | *Of the things pulling at you today, what would each one cost to put off?* | PASS |
 | písek, pokračování I s novou větou 1 | *Carried along, the small thing grows until it sets the pace of the whole climb.* | REWRITE i podruhé (rozhodne celý výstup) — owner ho nechal (H206), rozhodne on |
 Do appky (H213): písek, vrchol, mokré poleno, oheň O1 — v5.55, nasazeno.
+
+## 20. Vrchol, mokré poleno, písek I a Lucerna 2 znovu (H215, 2026-12-20)
+Owner: *„lantern se da pouzit napriklad nekde blizko chaty, ale ne ze sni nekdo jde na vrchol hor … mokre drevo … neco jak when you add wet log in the fire … kritika! 8.9.ano 4. prepis. ale napred. nemame uz podobny obraz? 6. je lucerna 2 dost mindfulness?“*
+
+**Vrchol.** Podobný obraz už máme a schválil jsi ho: pochodeň K09 *The torch lights only a few steps of the way ahead.* (malý dosah = Kenaz M1). Návrh: plán vrcholu postavit na K09 místo nového obrazu; pokračování *At the edge of its light a narrow path turns off, one the dark had hidden.* Čtenář: PASS, věrohodné, nerozhodnuté. Do schválení zůstává v appce dnešní znění.
+
+**Mokré poleno — kritika formy.** *The log you add is still wet* je okamžik: ty, teď, poleno je mokré a ještě se neví, jestli chytne (T25). *When you add a wet log to the fire…* je obecné pravidlo („co se stane, když“): věta pak musí doříct následek (zasyčí, kouří, chytne pozdě), tím se uzavře a z obrazu je poučka — patří spíš do runy dne nebo ✦, ne do věty 1. Tvar „fyzikální zákon, který je významem“ (postup obrazu 1.3) funguje u obrazu, kde následek sám je otázkou; u polena je následek známý. **Doporučení:** nechat okamžik; nanejvýš drobně *The log you put on is still wet, and the fire starts to hiss.*
+
+**Písek, pokračování I.** Podobné máme: *the foot starts to spare itself* (písek II) a *that foot comes down only on its outer edge* (bota I) — obě o šetření nohy; *the boot comes off, and on the palm lies one grain of sand* (bota II) odhalí obsah. Nové pokračování proto stojí na druhé straně napětí (zastavit se), ale nic neodhalí: *You stop on the slope and sit down on a stone, the boot half unlaced.* Čtenář: PASS.
+
+**Lucerna 2 — je dost mindfulness?** Ne: *…what would each one cost to put off?* je vážení a plánování (čtenář: úkol navíc pro toho, kdo je pod tlakem). Nová: *Most days have short pauses between one pull and the next. What is right in front of you in one of them?* — čtenář: nejvíc přítomnost ze tří; varianta *Not everything that calls has to be answered at once…* neprošla (E5, svolení odkládat). Stavba je ze schváleného vzoru karty Lucerny (*Most days have short pauses…*).
+
+**Do appky (H215):** napětí 3.2b, 3.3d ✅; vypnuté K22, K23, K58, K59 (v5.56).

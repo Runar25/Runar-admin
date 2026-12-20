@@ -2671,6 +2671,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H215": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; 8 = napětí 3.3d a 3.2b, 9 = jeden obraz z motivu (vypnout K22, K23, K58, K59), 4 = pokračování písku I, 6 = otázka 6 (Lucerna 2). Mokré poleno a Lucerna 2 jsou otázky, ne rozhodnutí.",
+   "otazka": "Summit image with a lantern; the form of the wet-log sentence; tensions 3.2b and 3.3d; one image per motif; the sand continuation I; is Lantern 2 mindful enough?",
+   "vyklad": "Decision. A lantern carried to a mountain summit is not plausible (near a cabin it would be): the summit image must change. Tensions 3.2b and 3.3d in the new wording hold. One image per motif in the app: keep cup K21 and log K61, switch off K22, K23, K58, K59. The sand continuation I is rewritten, after checking whether a similar image already exists. Questions, not decisions: is the form 'The log you add is still wet' right, or 'when you add a wet log…'; is Lantern 2 mindful enough.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "b4ee99e539a3",
+    "kde": [
+     "2026-12-20 23:14 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

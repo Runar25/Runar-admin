@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-20 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-11
+**Poslední číslo otázky:** V-14
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
@@ -17,11 +17,13 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
-- **V-6** (2026-12-20, H213, lab jádra §19, #165) Čtení na konvici s obecnou Lucernou 1 bez jeviště a Lucernou 2 *pulling at you*: schválit jako vzor první vlny?
-- **V-8** (2026-12-20, heslo oddíl 3, #169) Napětí 3.3d a 3.2b v novém znění: platí?
-- **V-9** (2026-12-20, H211, lab jádra §18) Z každého motivu v appce jeden: nechat hrnek K21 a poleno K61, vypnout K22, K23, K58, K59?
+- **V-6** (2026-12-20, lab jádra §19–§20, #165, #176) Čtení na konvici s obecnou Lucernou 1 a mindfulness Lucernou 2: schválit jako vzor první vlny?
+- **V-12** (2026-12-20, H215, #174) Vrchol: místo lucerny na vrcholu tvoje pochodeň K09 s pokračováním *…one the dark had hidden*?
+- **V-13** (2026-12-20, H215, #175) Písek, pokračování I: *You stop on the slope and sit down on a stone, the boot half unlaced.*?
+- **V-14** (2026-12-20, H215, lab §20) Mokré poleno nechat jako okamžik (*The log you add is still wet…*), ne jako pravidlo (*When you add…*)?
 
 ## Zodpovězeno
+- (2026-12-20) V-8, V-9: „8.9.ano“ (H215) — napětí 3.2b, 3.3d platí; K22, K23, K58, K59 vypnuté, v5.56. R-15, R-16 ano (H214).
 - (2026-12-20) V-7: „7. ok“ (H213) — písek, vrchol, mokré poleno, oheň O1 v appce, v5.55. Lucerna 1 obecně, jeviště a emoce až po 25 runách.
 - (2026-12-20) Skupiny run A–D, pořadí Hagalaz, Gebo, Jera, hotová runa = 3 sféry × 1 obraz (H212, přes CODE-read).
 - (2026-12-20) V-10: Zrcadlo konvice 3 věty; V-11: ✦ sféry 1 platí; sjednocení ✦ a Zrcadla platí (H211).
