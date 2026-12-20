@@ -22,6 +22,14 @@ Dokument zvenku (patch, design doc, vložený text, rozbor GPT / Gemini):
 0b. **Sklizeň nápadů z každého rozhovoru, i když se na ni owner neptá** (owner 2026-12-15: *„pokud je nikdo z vas neidentifikuje a nezapise tak ja
    na to zapomenu“*): vypsat všechno, co by stálo za vyzkoušení (i z jeho polovičních vět), ověřit grepem, že to ještě nikde není, a zapsat do karty
    tématu, oddíl „Nápady, které čekají“ (číslo N, odkud, jak vyzkoušet). Ve zprávě ownerovi: kolik jich bylo a kam šly. Bez tématu → `docs/zasobnik.md`.
+0c. **Rozhovor s Gemini zpracuje jedna session, proti kartě, ne proti všemu** (owner 2026-12-20 k otázce „stavět Gemini × můj pohled × lab ×
+   owner?“: *„7. ano“* a *„6. moje znění se může zapsat doslova, ale taky je potřeba to zapsat, jak tomu rozumíš, ať nedochází k šumu!“*):
+   - **ownerovy věty** = zadání: doslova + hned pod ně „jak tomu rozumím“ (definice + váha) — pravidlo i nosič už stojí v [[ownerovo-slovo-neni-spec]];
+     owner to 2026-12-20 zopakoval, takže tu platí bez výjimky i pro rozhovor s Gemini;
+   - **návrh Gemini** se porovná **jen s kartou** (co platí): už tam je → zahodit; odporuje → zahodit s jednou větou proč; nové → čekající nápad
+     v kartě (N, odkud, jak vyzkoušet) podle 0b; lab není strana srovnání, jen dílna;
+   - **můj vlastní návrh** jen k otázkám, které owner v rozhovoru položil (0a);
+   - **kdo:** rozhovor o kostře V4, heslech run a obrazech zpracuje CODE-v4, o výkladech CODE-read, o appce CODE-tune — nikdy dvě session týž rozhovor.
 1. Přečíst celý. 2. Audit: co už je v kódu, co je jen návrh, co je nové rozhodnutí (tvrzení ověřit — [[verify-agent-claims-about-code]]).
 3. Text, ze kterého se rozhoduje, uložit doslova do `docs/eval/<lab>/konzultace/` nebo `docs/zdroje/` (hlavička Zdroj / Datum / Využito; soukromý do `soukrome/`).
 4. Zapsat ke správnému vlastníkovi: rozhodnutí → DECISIONS · pravidlo → CLAUDE.md · strom → RUNAR_TREE · úkoly → BACKLOG.
