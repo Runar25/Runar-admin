@@ -51,6 +51,31 @@ def cizi(ja, soubory, mapa=None):
     return out
 
 
+def cizi_zapisy(lane, dni=3, mapa=None):
+    """Commity jiných lane do cest, které vlastní `lane` (posledních `dni` dní) → [(hash, autor, předmět, [soubory])].
+    Proč (owner 2026-12-20 „líbí se mi přes důvod, jinak bude neustále něco říkat druhé session a ta bude nedostupná nebo zahlcená“):
+    výjimka s důvodem nevyžaduje zprávu — vlastník ji uvidí sám v kartě session, když se k práci vrátí."""
+    mapa = mapa or nacti()
+    cesty = [r['cesta'].rstrip('/') for r in mapa['vlastnici'] if r['lane'] == lane]
+    if not cesty:
+        return []
+    try:
+        out = subprocess.run(['git', 'log', '--since=%d.days' % dni, '--no-merges', '--name-only', '--format=@%h\t%an\t%s', '--'] + cesty,
+                             cwd=REPO, capture_output=True, text=True, encoding='utf-8').stdout
+    except Exception:
+        return []
+    res, cur = [], None
+    for l in out.splitlines():
+        if l.startswith('@'):
+            h, a, s = (l[1:].split('\t') + ['', ''])[:3]
+            cur = (h, a, s, []) if a != lane else None
+            if cur:
+                res.append(cur)
+        elif l.strip() and cur and vlastnik(l.strip(), mapa) == lane:
+            cur[3].append(l.strip())
+    return [r for r in res if r[3]]
+
+
 # ── soubor stavu ──
 VZOR = '''# {lane} — stav
 **Aktualizováno:** {dnes} · **Téma:** <jedna věta: co tahle session vede>

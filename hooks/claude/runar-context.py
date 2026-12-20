@@ -221,6 +221,15 @@ def blok_stav(lane, strop=900):
     out += '\n    dalsi krok: ' + ' '.join(oddil('Další krok').split())
     o = oddil('Otázky ownerovi')
     out += '\n    otazky ownerovi (cisluj dal od posledniho, ve zprave pis cislo): ' + (' '.join(o.split()) if o else '—')
+    try:   # cizí zápisy do mých cest (výjimka RUNAR_VLASTNIK_OK) — vlastník je uvidí tady, bez zprávy mezi session
+        sys.path.insert(0, os.path.join(REPO, 'scripts', 'utils'))
+        import lane as _lane
+        cz = _lane.cizi_zapisy(lane)
+        if cz:
+            out += '\n    CIZI ZAPISY do mych souboru (3 dny; zkontroluj, prevezmi): ' + ' | '.join(
+                h + ' ' + a + ': ' + ', '.join(f.split('/')[-1] for f in fs[:3]) for h, a, s, fs in cz[:4])
+    except Exception:
+        pass
     return orez(out, strop)
 
 
