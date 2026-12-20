@@ -799,8 +799,9 @@ Rozcestník *(úklid 2026-10-31, owner „12. ano“)*: úkoly žijí u svých p
   upozornění na změnu zásad a export zpráv „Send Rúnar a line“ (obojí v „Revize nápovědy, zásad a textů“).
 - **Platby:** „Před spuštěním plateb“ + Rapyd (owner 2026-12-20: *„pokud to pujde bude rapyd. mensi poplatky.“* — Rúnakort přímo přes Rapyd, ne přes Shopify; DECISIONS 2026-12-20 (7)).
 - **Nakonec:** „Před spuštěním projít, že všechno sedí“ (hlášení 2026-10-28), SEO a web (`og:url`, `JOURNEY_URL` v sekci webu).
-- **Termíny, které nejdou odložit:** odklad přetaženého egressu Supabase Free do 20. 11. („Ponaučení z přetažení“) · délka doců
-  („Délka živých doců“, smoke ㉝ zastaví push) · staré klíče Supabase do konce 2026 (krok 9).
+- **Termíny:** délka doců („Délka živých doců“, smoke ㉝ zastaví push) · ~~staré klíče Supabase do konce 2026 (krok 9)~~ hotovo 2026-11-23
+  (DECISIONS 2026-11-23 (1)) · odklad přetaženého egressu Supabase Free do 20. 11. („Ponaučení z přetažení“) **minul; co se pak stalo, nikde
+  nestojí** — ověřit v konzoli Supabase (Usage), zapsat sem *(CODE-tune 2026-12-20: termíny tu stály jako nesplněné, owner „neco v backlogu co si zaslozi pozornost?“)*.
 
 ## Procházka appky jako návštěvník (CODE-read 2026-10-11, produkce v654, EN + IS, desktop i 375 px)
 Prošlo bez vady: úvod, tah runy (výzva k registraci, žádné volání serveru), přepnutí jazyka po tahu (bez okna o kreditu), životní runa
