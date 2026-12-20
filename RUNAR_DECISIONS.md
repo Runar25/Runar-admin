@@ -242,5 +242,5 @@
 - **Rozhodl:** owner 2026-12-20 (rozhodnutí) na otázky CODE-tune: *„10. pokud to pujde bude rapyd. mensi poplatky.“* · *„11. pravnika asi resit nebudeme.“*
 - **Co:** Rúnakort se bude prodávat přímo přes Rapyd (Shopify u cizí brány přidává vlastní poplatek 0,2–2 %, BACKLOG „Pro OWNERA — Rapyd“); podmínka „pokud to půjde“ = účet Agndofy smí přes Rapyd prodávat digitální zboží. Právní/DPO posudek se nezadává; soukromí dál vede `RUNAR_PRIVACY.md` a kontroly.
 - **Hranice:** „asi“ u právníka = směr, ne zákaz; změní se novým záznamem. Ceny v `RUNAR_PRICING.md` dál počítají se Shopify ~2,9 % — přepočet až se smlouvou Rapydu.
-- **Nosič:** BACKLOG („Musí být hotové PŘED prvním cizím přihlášením“ → Platby; „Pro OWNERA — Rapyd“; „Právní/DPO review“).
+- **Nosič:** `RUNAR_BACKLOG.md` („Musí být hotové PŘED prvním cizím přihlášením“ → Platby; „Pro OWNERA — Rapyd“; „Právní/DPO review“).
 - Affected doc(s): `RUNAR_BACKLOG.md` — v tomtéž commitu.
