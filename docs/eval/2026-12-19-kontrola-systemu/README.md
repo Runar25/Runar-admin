@@ -14,7 +14,7 @@ jejich hlavní tvrzení ověřená v kódu (oddíl 4).
 ## 1. Stav systému
 - Smoke: **125 ze 125 kontrol OK.**
 - Smoke hlásil 33 dní „nahlášeno a pořád ve zdroji“ u islandské věty o jménu bez severského kořene (hlášení 7ba9af13, Sigrún). Vada v appce
-  nebyla: dvojí jméno opravil 7cd60db 2026-11-17; jen hlášení zůstalo otevřené. Zavřené 2026-12-19 (260ea79), 
+  nebyla: dvojí jméno opravil 7cd60db 2026-11-17; jen hlášení zůstalo otevřené. Zavřené 2026-12-19 (260ea79), `verify_open_reports.js`
   už nic ve zdroji nehlásí. Poučení: hlášení, které nikdo nezavře, se tváří jako chyba.
 - Varování: popis `hero_quote` na webu se liší od UI_TEXT.is (srovná příští nasazení webu).
 
