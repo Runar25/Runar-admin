@@ -196,8 +196,18 @@ function test() {
   process.exit(zle ? 1 : 0);
 }
 
+// Povinné vstupy skladače (CODE-tune 2026-12-20 po 4f9c844: pre-commit skládal z kopie indexu bez karet V4 a skladač je tiše nenašel —
+// stav v commitu zůstal starý). Chybí-li některý, skladač NIC nesloží a skončí chybou: commit se zastaví a je vidět, který vstup chybí
+// v kopii (_STAV_KOPIE v hooks/pre-commit.py). Nový vstup skladače = řádek sem i tam.
+const POVINNE_VSTUPY = ['v2/runar-character.js', 'docs/runy'].concat([...new Set(Object.values(KARTY_VRSTEV))].map((k) => 'docs/eval/2026-11-26-v4-sfery/kostra-v4/' + k + '.md'));
+function chybejiciVstupy() { return POVINNE_VSTUPY.filter((x) => !fs.existsSync(ROOT + x)); }
+
 if (require.main === module) {
   const a = process.argv.slice(2);
+  if (!a.includes('--test')) {
+    const ch = chybejiciVstupy();
+    if (ch.length) { console.error('CHYBÍ VSTUP: ' + ch.join(', ') + ' (kořen ' + ROOT + ') — stav run se nesloží'); process.exit(2); }
+  }
   if (a.includes('--test')) test();
   else if (a.includes('--zapis')) {
     fs.writeFileSync(ROOT + VYSTUP, vystup()); console.log('zapsáno: ' + VYSTUP);
