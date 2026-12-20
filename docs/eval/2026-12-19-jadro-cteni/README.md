@@ -150,3 +150,51 @@ Další rozpory z předávky, k ověření a rozhodnutí: T05 „it is not an en
 T04 „open (section 29)“ × výklady bez obrazu (H160) · T25 a postup obrazu ukazují do labu × KOSTRA „nikdy z labů“.
 **Mění plán (oddíl 10):** krok 0 se rozšiřuje — balík hlásí MISSING i tehdy, když pro danou část chybí schválená stavba nebo vzor, a heslo filtruje po
 řádcích, ne po oddílech; teprve pak řádky jádra po částech. Výklady vede Runar-read; jejich řádky přijdou do jádra po domluvě.
+
+## 13. Proč řešení vydrží jen krátce, a co místo nich (owner 2026-12-20, H201)
+**Zadání doslova:** *„kenaz je rozdelany, a ty nevim v jake je fazi pokud ti nereknu. pak mi nabidnes reseni ktere pravdepodbne zase selze. jelikoz vzdy nakonec selzou. tvoje lepsi reseni je jen kratkodobe … kazdy bod projdi znova a velmi velmi duladne analyzuj. prescti si co mame udelane … najdi alespon 3 varianty, jejich kombinace a nejlepsi reseni.“*
+**Jak se hledalo:** celý záznam pokusů Kenazu (160 řádků) a jeho heslo; appka (`SFERY_VETY`, `RUNE_IMAGES`, verze promptu) a data (23 čtení Kenazu od 1. 12.);
+kontrola systému `docs/eval/2026-12-19-kontrola-systemu/README.md`; pomocník prošel všech 21 záznamů knihy selhání, DECISIONS od 1. 11. a výpis nosičů (23 opatření, u každého jestli se táž třída vrátila).
+
+### 13.1 Kde Kenaz opravdu je
+| vrstva | stav (záznam pokusů `docs/runy/kenaz.zkouseno.md`, číslo řádku) |
+|---|---|
+| význam bez obrazů | ✅ H182 |
+| tři sféry | ✅ H120 (jména „ještě se zkouší“); **appka dál jede na starých sedmi** (`SFERY_JMENA` S1–S7) |
+| napětí | ✅ 1 ze 7; **6 čeká na ownera od 17. 12.** (#151) |
+| obrazy | ✅ u všech tří sfér (S1 vrchol, bota, písek; S2 lžíce; S3 poleno, oheň, konvice, svíčka); 9 plánů v appce |
+| věty čtení | konvice: věta 1 a 2 ✅, ✦ ✅, věta 3 ❌; **10 nových znění pokračování čeká na ownera od 11. 12.** (#107) |
+| runa dne | ✅ u S1 a S3, u S2 nejasné (#134) |
+| Zrcadlo · Lucerna | ✅ u S2 (Zrcadlo #138, L1 #141); u S3 L2 ✅ (#142, lab ji pak vyřadil); u S1 nic |
+**Fáze:** Kenaz se zkouší v appce po sférách a **stojí na dvou odpovědích ownera, na které se ptal a které se ztratily** (#107, #151), a na tom,
+že appka nemá tři schválené sféry. Na Kenazu pracovaly tři session (H182 a H184 v jiné lane, dnes další dopisuje řádky 154–160).
+
+### 13.2 Proč řešení selhávají (z 23 opatření od 1. 11.)
+Nevydrželo, co **ukazuje text a čeká, že ho session přečte** (karta, oznámení, spouště paměti, hook při dotyku, hledání ke každé zprávě; 57 % zastavení
+je „přečti a zopakuj“), co **vybírá podle cesty nebo slova**, co **hlídá tvar, ne obsah**, co **přidává místa místo slučování**, co **vzniká úzce
+po jedné stížnosti** a co **samo tiše selže** (Stop hook 11 dní neběžel). Třída „zapsáno, neukázáno“ se vrátila 9×, „ukázáno, přejito“ 7×.
+Vydrželo jen, co **deterministicky zastaví konkrétní krok na konkrétním souboru** a hlídá **strojově poznatelnou** vadu (hlídač API, pasti v příkazech,
+povinné `--vada`, čeština v obsahu, kontroly kódu). **Moje návrhy z 19. 12. byly ze špatné třídy:** zákaz řezání výstupu = další zastavení,
+výsledek na prvním řádku = další ukazování, `also_called` + hledání = ukazování podle slova. Ze správné třídy byla jen brána MISSING (návrh s chybějícím zdrojem neprojde commitem).
+
+### 13.3 Body, varianty, nejlepší
+**Pravidlo pro všechna řešení níž:** stav se nepíše ručně, **generuje se z jednoho místa**; to, na čem záleží, hlídá **brána na souboru**, ne čtení;
+každá brána má **útok** (aby nemohla tiše umřít); každé nové opatření **jedno staré nahradí**; po 14 dnech se změří knihou selhání — vrátí-li se třída, opatření pryč.
+
+| bod | varianty | nejlepší (kombinace) | jde to lépe |
+|---|---|---|---|
+| **1 Session neví, v jaké fázi runa je** | a) ručně psaný stav runy / lane · b) **stav generovaný** z dat (záznam pokusů ✅, heslo, `SFERY_VETY`, počet čtení, otevřená hlášení) · c) **brána podle fáze:** návrh pro runu, sféru a vrstvu neprojde commitem, dokud vrstvy před ní ve vzoru nejsou ✅ · d) generovaná stránka stavu pro ownera | **b + c + d.** a) selhává (nikdo ho neudržuje) | tabulka sama říká „další krok“ (první chybějící vrstva podle vzoru) a „čeká na ownera od …“ |
+| **2 Pravda stojí jinde, než se dívám** (uříznutý výpis, jiný soubor) | a) hook zakáže řezání výstupu · b) výsledek na prvním řádku · c) **důsledek přesunout na bránu** (jako MISSING) · d) nástroje vypisují krátce samy | **c (+ d).** a) a b) jsou ukazování a zastavování — třída, která selhává | žádné rozhodnutí nesmí záviset na tom, že session něco přečte |
+| **3 Schválené kusy na dvou místech** (záznam × heslo × appka) | a) ručně kopírovat · b) brána: ✅ v záznamu bez textu v hesle = chyba · c) **oddíl „Texty po vrstvách“ v hesle se generuje** z ✅ řádků záznamu · d) brána: text v appce, který je ✅, se musí shodovat s heslem | **c + d.** Jedno místo (záznam), heslo i appka z něj | appka se tím sama dostane na tři sféry, protože se staví z hesla |
+| **4 Jádro čtení** | a) napsat ~60 pravidel teď · b) napřed zlaté čtení Kenazu, pravidla jen z něj · c) **balík hlásí MISSING**, když část nemá schválený vzor nebo stavbu (tichá zelená) · d) **pisatel píše podle schválených vzorů**, pravidla jen pro kontrolu (strojově poznatelná) | **c + b + d**, strop pravidel na část. a) = další text, který se nečte | zlaté čtení se složí ze ✅ kusů, které už existují (13.1), ne nově |
+| **5 Ownerovy odpovědi se ztrácejí** (Kenaz stojí na #107 a #151) | a) ruční seznam otázek · b) **seznam „čeká na vás“ generovaný** z 🔶 řádků se záznamem „ukázáno ownerovi“ a datem · c) Stop hook ukládá otázky s trvalým číslem · d) nová otázka k runě až po uzavření nejstarší | **b + c.** d) je příliš tvrdé | stránka stavu (bod 1d) je i seznam otázek seřazený podle stáří |
+| **6 Víc session píše do jedné runy** | a) domlouvání zprávami (selhává, viz 13.1) · b) **jeden vlastník souborů runy**, brána na commit podle lane · c) vlastní kopie repa pro každou session | **b + c** (navrženo už v kontrole systému 7.4, owner dal prioritu) | heslo a záznam runy vede jen Rúnar V4; ostatní posílají materiál |
+
+### 13.4 Nejlepší celkem
+**Jedno místo pravdy o runě** = její záznam pokusů (vše, co se zkusilo, s verdiktem). Z něj se **generuje**: oddíl textů v hesle, plány v appce,
+tabulka fáze s dalším krokem a seznam „čeká na ownera“. **Brány** na commitu: návrh mimo fázi, návrh s chybějícím zdrojem, ✅ text, který se v appce
+liší od záznamu, cizí lane v souborech runy. Nic z toho nestojí na tom, že session něco přečte nebo si zapamatuje.
+**Co se tím ruší (každé nové opatření jedno nahradí):** hook „runa ve zprávě ukáže záznam“ (nahradí stránka fáze), `also_called` jako hledání
+(nahradí brána), ruční „stav“ v labech. **Hranice:** obsah (jestli věta sedí) stroj nepozná — to zůstává ownerovi a slepému čtenáři; brány hlídají
+jen pořadí, místo a shodu.
+**Jak to může selhat:** generátor se rozbije a tiše ukazuje starý stav → útok „prázdný záznam musí dát prázdnou tabulku“ a datum generování na stránce.

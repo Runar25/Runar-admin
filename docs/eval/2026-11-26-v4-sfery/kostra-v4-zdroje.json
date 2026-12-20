@@ -2452,6 +2452,21 @@
      "otázka"
     ]
    }
+  },
+  "H201": {
+   "typ": "pokyn",
+   "overeno": "celá zpráva čtena; odpovídá na mé pojistky a plán Kenazu z 2026-12-19 a 20. Rozbor: lab 2026-12-19-jadro-cteni oddíl 13 (stav Kenazu ze záznamu pokusů a appky, 23 opatření od 1. 11. a jestli vydržela).",
+   "otazka": "",
+   "vyklad": "A session does not know which phase a rune in progress is in unless the owner tells it, and the solutions it offers are short-lived: they fail again and the owner has to step in to stop the chaos. Every point is to be analysed again, very thoroughly, after reading what has been done; for each at least three variants, their combinations and the best one, then whether it can be better still.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "91fb6d9fbf72",
+    "kde": [
+     "2026-12-20 00:16 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
