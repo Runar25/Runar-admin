@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-20 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-1
+**Poslední číslo otázky:** R-7
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -16,6 +16,12 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
+- **R-2** (2026-12-20, k bodu 7 přehledu V4) Zkusit pět posunů napětí na těžké runě (Hagalaz) a runě dvou stran (Gebo), než platí pro všechny runy?
+- **R-3** (2026-12-20, k bodu 15) Čtení a ✦ ukládá appka sama dál; u Zrcadla a Lucerny značka „uložit“ s poznámkou?
+- **R-4** (2026-12-20, k bodu 17, jádro: cena) Cena je vždy v napětí sféry; věta 3 ji ukázat smí, nemusí?
+- **R-5** (2026-12-20, k bodu 17, jádro: věta 4) Otevřená otázka uvnitř obrazu, na kterou jdou dvě skutečné odpovědi?
+- **R-6** (2026-12-20, k bodu 17, jádro: „ty“) Čtení smí oslovit „ty“ tam, kde obraz dá čtenáři roli (jako T21 u obrazu)?
+- **R-7** (2026-12-20, k bodu 17, jádro: Zrcadlo) Zrcadlo psané předem pro každé napětí sféry, ne jedno na sféru?
 
 ## Zodpovězeno
 - **R-1** (2026-12-19) třetí kolo výkladu tří run? → owner 2026-12-20 *„proč, dokud není hotový Kenaz? posune nás to někam?“* — staženo:
