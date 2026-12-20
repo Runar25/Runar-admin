@@ -192,6 +192,6 @@ zvládne sama, nepředává; ownerovi jen svůj výsledek (Stop-hook CIZÍ PRÁC
 reading prompty, pricing, translations, reader UI/CSS, auth, life-rune logika. §1 a §13 platí pro všechny. CLAUDE.md: každá session edituje jen svou sekci.
 **Git:** `git pull` PŘED prací; malé commity, push ihned. **Commit ÚZCE** `git commit -F <msg> -- <cesty>` (pathspec NA COMMITU); sdílené docy jen `commit_vlastni.py`
 (§30); holý `git commit` / `git add -A` bere celý index i s cizí staged prací (memory `parallel-code-sessions-collision`). Zámek ŽIVÝ (git běží / < 10 min) → čekat;
-**SIROTEK** → `python -X utf8 scripts/git_zamek.py <lane>` (audit, smoke ㉞); jiný důvod → ohlásit. Git konflikt: neforcuj, vyřeš jen svou doménu. Cizí doména: změna
-minimální + „co a proč“ do svého docu + push. Stav session nepiš do docu (stav = `git log`, `v2/sw.js`); signál hotovo = push; před prací čti `git log` druhé lane.
+**SIROTEK** → `python -X utf8 scripts/git_zamek.py <lane>` (audit, smoke ㉞); jiný důvod → ohlásit. Git konflikt: neforcuj, vyřeš jen svou doménu. Cizí soubor
+(vlastník: `scripts/utils/lane_mapa.json`) zastaví pre-commit → materiál vlastníkovi, výjimka `RUNAR_VLASTNIK_OK`. Stav session jen v `docs/stav/<lane>.md` (další krok, otázky ownerovi s trvalým číslem R-/V-/T-, `scripts/utils/lane.py`); signál hotovo = push; před prací čti `git log` druhé lane.
 Pravidlo, které musí hlídat člověk → udělej z něj kontrolu (§30).

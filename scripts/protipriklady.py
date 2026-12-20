@@ -552,6 +552,10 @@ PRIPADY = [
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', 'if rx.search(radek) and not NEG.search(radek)', 'if False and rx.search(radek)'),
  # 2026-12-19 (CODE-tune): časy hlasu — appka nesmí vzít časy, když počet slov nesedí na čtení (zlato by skočilo ke špatné runě)
  ('chyti', 'verify_casy_hlasu.js', 'v2/runar-reading.js', 'replace', 'if (n === c.length) return', 'return'),
+ # 2026-12-20 (CODE-read): vlastník souboru a stav lane — přejmenovaná cesta v mapě, soubor stavu bez oddílu, stav bez data
+ ('chyti', 'verify_lane.py', 'scripts/utils/lane_mapa.json', 'replace', '"cesta": "RUNAR_SPREADY.md"', '"cesta": "RUNAR_SPREADY_X.md"'),
+ ('chyti', 'verify_lane.py', 'docs/stav/CODE-read.md', 'replace', '## Pozor na', '## Jiné'),
+ ('chyti', 'verify_lane.py', 'docs/stav/CODE-read.md', 'replace', '**Aktualizováno:**', '**Upraveno:**'),
 ]
 
 

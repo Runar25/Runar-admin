@@ -220,3 +220,11 @@
 - **Hranice:** zkoušeno ve worktree (brána bez výjimky stojí, s výjimkou projde; přeskládání jde do commitu a index zůstane čistý). Ostrý commit CODE-v4 přes `commit_vlastni` neověřen.
 - **Nosič:** `hooks/pre-commit.py` · `hooks/post-commit.py` · samotest `pravidla_pri_dotyku.py --test` (66, 66b) · `scripts/verify_hooky_claude.py` · `scripts/verify_stav_run.js` (smoke).
 - Affected doc(s): žádný — pravidlo „docs/runy píše jen CODE-v4“ stojí v `kostra/KOSTRA.md` (keeps it: CODE-v4) a hlídá ho stroj.
+
+## 2026-12-20 (5) — Každý soubor má jednoho vlastníka (mapa, brána v pre-commitu); každá lane má krátký soubor stavu s otázkami ownerovi pod trvalým číslem
+- **Rozhodl:** owner 2026-12-20 ke krokům 2 a 3 plánu z labu kontroly systému (oddíl 8): *„23.-24. udělej to tak aby to fungovalo! najdi řešení sám“* a *„pokračuj s vlastníkem souborů a souborem stavu lane“*.
+- **Co:** (1) `scripts/utils/lane_mapa.json` = kdo vlastní kterou cestu (nejdelší shoda vyhrává, co tam není, je společné). Pre-commit zastaví commit lane, který nese cizí cestu; výjimka `RUNAR_VLASTNIK_OK="<důvod>"` (log `.git/runar-vlastnik.log`). Brána „docs/runy jen CODE-v4“ z (4) je teď řádkem mapy (`RUNAR_RUNY_OK` platí dál). (2) `docs/stav/<lane>.md`: téma, cíl, další krok, pozor na, otázky ownerovi s trvalým číslem (R- read, V- v4, T- tune, S- tree, W- web), strop 4000 B; karta session ho ukáže po startu i compactu. Výjimka z „stav session nepiš do docu“: jen tenhle soubor, přepisuje se.
+- **Proč takhle:** za týden do 2026-12-20 upravovaly tytéž karty kostry V4 tři session a owner slyšel totéž ze dvou stran; otázky číslované znovu v každé zprávě owner nevěděl přiřadit (*„odkazuj, na který bod se to vztahuje“*, H196). Ručně psaný stav se dřív vracel (2026-12-20 (3)) — proto ho hlídá smoke a karta ho ukazuje sama.
+- **Hranice:** brána zkoušena ve worktree (CODE-read na `docs/runy/` stojí, s důvodem projde a zapíše se, CODE-v4 projde). Soubor stavu zatím má jen CODE-read; ostatním lane karta a smoke žlutě řeknou, ať ho založí. Zda session stav opravdu přepisují, měří týden 2026-12-27 (lab kontroly systému 8.3).
+- **Nosič:** `hooks/pre-commit.py` · `scripts/utils/lane.py` (`--test`) · `scripts/verify_lane.py` (smoke ㊡) · `hooks/claude/runar-context.py` (`blok_stav`).
+- Affected doc(s): `CLAUDE.md` („N paralelních session“, řádek Git)

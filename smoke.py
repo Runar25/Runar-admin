@@ -1609,6 +1609,13 @@ for _arg in ([], ['--test']):
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[-1] if radky else 'kontrola casu hlasu probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
+# ㊡ Vlastník souboru a stav lane (CODE-read 2026-12-20, DECISIONS 2026-12-20 (5)): mapa scripts/utils/lane_mapa.json (cesty existují,
+# žádná dvakrát) a soubory docs/stav/<lane>.md (oddíly, strop, trvalá čísla otázek). Chybějící nebo starý stav je jen žlutý.
+print('\n' + chr(0x32A1) + ' VLASTNÍK SOUBORU A STAV LANE (verify_lane.py)')
+r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_lane.py')], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'kontrola lane probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
 # ── Výsledek ─────────────────────────────────────────────────
 print()
 print('══════════════════════════════════════════')
