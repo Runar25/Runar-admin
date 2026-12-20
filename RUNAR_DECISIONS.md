@@ -233,3 +233,12 @@
 - **Měří se týden:** % zastavených kroků (bylo 6 %), porušení pravidel (smoke, výtky Stop hooku, ownerovy výtky). Pravidlo porušené podruhé se vrací mezi zastavující (§30). Další kroky (vlastník souboru, soubor stavu lane, pravidla podle cesty, kratší CLAUDE.md) až po měření.
 - **Nosič:** samotest `pravidla_pri_dotyku.py --test` (86 případů, 2b a 5 upravené) · `verify_commit_identity.js` (smoke ㉛) · `verify_hooky_claude.py`.
 - Affected doc(s): CLAUDE.md („N paralelních session“) · kostra/KOSTRA.md · docs/eval/2026-11-26-v4-sfery/kostra-v4.md
+
+## 2026-12-20 (3) — Stav run skládá stroj ze záznamu pokusů: fáze, další krok, čeká na ownera; schválené texty v hesle
+
+- **Rozhodl:** owner 2026-12-20 (rozhodnutí, H203): *„ano postav to“* k řešení z labu jádra oddíl 13.4 (H201: *„kenaz je rozdělaný, a ty nevíš, v jaké je fázi, pokud ti neřeknu … tvoje lepší řešení je jen krátkodobé“*).
+- **Co:** `scripts/utils/stav_runy.js` skládá `docs/kostra/stav-run.md` (sféra × vrstva se schválenými a čekajícími kusy, další krok podle pořadí vzoru Kenazu, „čeká na ownera“ podle stáří, rozpor sféry heslo × appka) a v hesle Kenazu oddíl 8.4 schválené texty vrstev; ručně se nic nepíše. `scripts/verify_stav_run.js` (smoke, útoky) spadne, když se po zápisu do záznamu stav nepřeskládá.
+- **Proč takhle:** z 23 opatření od 1. 11. vydrželo jen to, co se skládá strojem nebo hlídá na souboru; ukazování textu a ručně psaný stav se vracely (lab jádra oddíl 13.2).
+- **Hranice:** „čeká na ownera“ pozná jen řádky označené „shown/waiting for the owner“ nebo „🔶 open“; brána podle fáze na úrovni sféry zatím není (štítek návrhu sféru nenese); appka Kenazu jede dál na sedmi sférách (přechod na tři = změna produkce, jen s ownerovým ano); automatické přeskládání v pre-commitu a změnu hooku „runa podle jména“ dělá CODE-tune.
+- **Nosič:** `scripts/verify_stav_run.js` (smoke) · `scripts/protipriklady.py` (útok: schválený řádek bez přeskládání).
+- Affected doc(s): `docs/eval/2026-12-19-jadro-cteni/README.md` (oddíl 13) · `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` · `docs/runy/kenaz.md` (oddíl 8.4)
