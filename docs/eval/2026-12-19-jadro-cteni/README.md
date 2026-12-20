@@ -223,3 +223,21 @@ Owner k B (H205): pocit, že věc roste, je skutečnost obrazu (tříska); obraz
 **Co z toho plyne:** (1) společná vada je **věta 1, která už rozhodla** (B1, B4, B5, B9) — oprava patří obrazu, ne jen pokračování; obraz a jeho dvě
 pokračování se mají opravovat spolu (vzor T25). (2) Gemini dvakrát mluví proti tomu, co owner už schválil (B8, B9), protože záznam pokusů nezná:
 jeho kritika se napřed porovná se záznamem. (3) Slepý čtenář soudí fyziku doslova; pocit je taky skutečnost (H205, T14).
+
+## 15. Vrchol a oheň III znovu (H207, 2026-12-20)
+Owner k V-3: *„4. vrchol predelat, ohen III taky! jako ze je stejna jako jina veta v bance vet?“* Písek I zůstává (H206).
+Oheň III v1 (*Someone reaches back for a piece of driftwood and lays it on; slowly the flames rise.*) se kryje s pokračováním II (někdo přinese dřevo)
+a se začátkem obrazu *When the fire on the beach catches, the others come one by one to sit.* — a je hned vyřešený.
+Slepý čtenář: pevný pokyn `docs/slepy-ctenar.md` část A, věta 3 za větou 1, sonnet, 2026-12-20.
+
+| # | věta 3 | čtenář | kamera |
+|---|---|---|---|
+| V1 | *At the fork on the way down, your feet stop between the short path and the one you know.* | PASS | rozcestí, nohy stojí, jedna cesta krátká, druhá známá |
+| V2 | *On the way down, the short path drops steep and loose, while the long one is firm under your feet.* | REWRITE (obhajuje jednu cestu, nic se nestane) | sypký svah vedle pevné cesty |
+| V3 | *You start down, and at the first bend your feet turn onto the long way out of habit.* | REWRITE (volba hotová, „out of habit“ tvrzení) | v zatáčce se boty stočí na delší cestu |
+| O1 | *Someone nudges the burnt ends together with a stick, and for a moment the embers glow red.* | PASS | klacek shrne ohořelé konce, uhlíky na chvíli zčervenají |
+| O2 | *The last piece of driftwood lies within everyone's reach, right beside the fire.* | REWRITE (nic se nestane) | jedno poleno u ohně |
+| O3 | *Someone pushes a half-burnt branch deeper into the embers with a foot, and a small flame comes up.* | PASS (o kus uzavřenější než O1) | noha zasune větev, vyskočí malý plamen |
+
+Napětí věty 4 beze změny: vrchol *what is now seen, and what will be done with it*; oheň III *how little it took, and how long everyone waited for it*.
+**Hranice:** jeden čtenář, šest vět; do appky až po ownerově volbě.

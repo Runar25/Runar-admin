@@ -2542,6 +2542,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H207": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; odpovídá na V-3 (písek I, vrchol, oheň III vrácené slepým čtenářem). Písek I owner nezmínil → zůstává podle H206. Otázka k ohni III: v1 se kryje s pokračováním II (někdo přinese dřevo) a s obrazem K? „When the fire on the beach catches…“ (RUNE_IMAGES).",
+   "otazka": "Asks whether fire continuation III repeats another sentence of the bank.",
+   "vyklad": "Decision. Sentence 3 of the summit and continuation III of the fire are rewritten; the sand continuation I stays as approved in H206.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "8e3204940c05",
+    "kde": [
+     "2026-12-20 18:32 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

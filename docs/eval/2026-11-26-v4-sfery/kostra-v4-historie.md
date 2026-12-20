@@ -550,6 +550,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-20, k dávce Kenazu B, bod B1 písek a můj bod 6 o dvojici B1 a B3): *„B1 - pisek nerosto ale pocit ze se v bote zvetsuje ano. jelikoz bolestive misto se zvetsuje. stejne jako kdyz si clovek zarazi trisku, je mala a neviditelna, ale pokud ji nevytahnu tak me bude bolet vetsi oblast druhy den.“* · *„obrazy kde popisujeme neco v bote muzeme nechat jako podskupinu prave obrazu s necim v bote. plati i pro dalsi obrazy ktere vymyslime a dodame samotne zneni toho obrazu.“* · *„6. sam to tady rikas. klidne at se stridaji. ale vzdy v nabidce jen jeden.“* · *„par dni zpet uz nejaka session zacala tech 7 sfer zmensovat na 3.“*
 206. **Napětí Kenazu A1–A7 a pokračování věty 3 B1–B9 schválená podle sloupce „výsledek“; v appce dokončit přechod ze sedmi sfér na tři**
      (2026-12-20, k mým otázkám V-1, V-2 a 3 po kritice dávky proti Gemini a záznamu, lab jádra oddíl 14): *„1. ano 2. ano 3.ano“*
+207. **Věta 3 vrcholu a ohně III se přepíše; ptá se, jestli oheň III opakuje jinou větu banky**
+     (2026-12-20, k mé otázce V-3 o třech nálezech slepého čtenáře): *„4. vrchol predelat, ohen III taky! jako ze je stejna jako jina veta v bance vet?“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
