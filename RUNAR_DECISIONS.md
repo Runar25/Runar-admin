@@ -223,3 +223,11 @@
 - **Co:** `scripts/utils/zaloha_db.js` pouští `nasazene_vs_repo.py --provoz` každou noc; hlídání běhů (`BEHY` v `supabase/functions/_shared/ops_souhrn.ts`) čeká výsledek do 26 h, ne 8 dní — chybějící běh ohlásí ranní souhrn.
 - **Nosič:** `scripts/verify_ops_souhrn.js` (smoke) · ranní souhrn (`ops-watch`).
 - Affected doc(s): žádný — kroky popisují hlavičky skriptů.
+
+## 2026-12-20 (15) — Kenaz: vrchol na pochodni K09, mokré poleno před volbou, nové pokračování písku I (v5.57); nasazeno
+
+- **Rozhodl:** owner 2026-12-20 (rozhodnutí, H217): *„2. ok 3.ok“* · *„8. ano 9. ano The fire is getting low, and the only log within reach is still wet. tohle je dobre“*.
+- **Co:** `v2/runar-character.js`: plán `vrchol` přesunut na pochodeň K09 (z `IMG_VYPNUTE` ven), lucerna na vrcholu vypnutá; vrchol z3 *…one the dark had hidden*; mokré poleno K61 *The fire is getting low, and the only log within reach is still wet.* (IS *Eldurinn er að dofna og eini viðarkubburinn innan seilingar er enn blautur.*, Greynir OK); písek pokr I *You stop on the slope and sit down on a stone, the boot half unlaced.* Prompt `v5.57-kenaz-torch-wet-log`, `claude-proxy` nasazen. Pravidla pro texty T27 (Lucerna 2 = mindfulness) a T28 (pohyby místo počtu vět).
+- **Ověřeno:** golden 40/40 beze změny; kontroly obrazů bez FAIL; slepé čtení nových vět 3 a obrazu polena PASS (`vety-zkouska.json`).
+- **Nosič:** `scripts/verify_obrazy_navrh.js` · `scripts/verify_pravidla_textu.js`.
+- Affected doc(s): `docs/runy/kenaz.md` (oddíl 7) · `docs/runy/kenaz.zkouseno.md` (#174, #175, #177) · `kostra/pravidla-textu.json`
