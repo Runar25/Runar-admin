@@ -2527,6 +2527,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H206": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva čtena; odpovídá na V-1 (napětí A1–A7 podle sloupce „výsledek“), V-2 (pokračování B1–B9 podle téhož sloupce) a otázku 3 (dokončit v appce přechod ze sedmi sfér na tři). Sloupec „výsledek“ = lab 2026-12-19-jadro-cteni oddíl 14 a zpráva ownerovi 2026-12-20.",
+   "otazka": "",
+   "vyklad": "Decision. The tensions of Kenaz are approved as in the result column: 3.1a, 3.1b, 3.2a unchanged; 3.2b keeping it vague, where it can still be anything × giving it an outline, where it can be worked; 3.3a the time it costs to go back to it × what cools while it waits; 3.3b keeping one's place × getting up so it keeps going; 3.3d keeping what one knows to oneself, where it can fade × passing it on, so it lives on in someone else. The continuations of sentence 3 (and the image changes they need) are approved as in the same column. In the app the seven old spheres of Kenaz become the three of the entry.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "64a1c0b64afe",
+    "kde": [
+     "2026-12-17 18:58 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

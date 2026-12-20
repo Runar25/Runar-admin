@@ -33,7 +33,7 @@ Three spheres; the names are understandable, and the owner said they are still b
 No sphere of sickness, sore or fever (H8). v2 and the library still carry the labels S1–S7; the earlier S4–S7 became tensions under
 these three (D 2026-12-08 (6); which tension each became 🔧 by content: S5 → 3.1a, S4 → 3.3c, S6 → 3.3b, S7 → 3.3d).
 Wording of the events, situations and shadows: 🔶 (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md`, section 1 and 2). Tensions are written by
-the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): 3.3c approved, the others rewritten by them and waiting; their first wording is in the record (#151).
+the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): all eight approved (3.3c H182, the others H206); earlier wordings are in the record (#151, #162).
 
 ### 3.1 What the Light Shows (v2 label S1)
 **Event:** the small reach (V1) falls on what was there all along (V2), and what is seen stays seen (V4). 👤 *light that shows something we
@@ -41,8 +41,8 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 **Shadow:** rather not look; or see nothing but the flaw.
 | tension | one side | other side | state |
 |---|---|---|---|
-| a | going on while it can still be borne | stopping, and seeing how big it really is | 🔶 v2 (H184) |
-| b | saying what was seen | keeping quiet, and seeing it every time | 🔶 v2 (H184) |
+| a | going on while it can still be borne | stopping, and seeing how big it really is | ✅ (owner 2026-12-20, H206) |
+| b | saying what was seen | keeping quiet, and seeing it every time | ✅ (owner 2026-12-20, H206) |
 
 ### 3.2 Taking Shape (v2 label S2)
 **Event:** the outline (V3) forms in the material (V5), which has a say of its own. 👤 *the chance to make, mend or change*.
@@ -50,8 +50,8 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 **Shadow:** force the plan through; or never begin.
 | tension | one side | other side | state |
 |---|---|---|---|
-| a | one more cut that could make it | one more cut that could spoil it | 🔶 v2 (H184) |
-| b | keeping every way open | choosing one, and losing the rest | 🔶 v2 (H184) |
+| a | one more cut that could make it | one more cut that could spoil it | ✅ (owner 2026-12-20, H206) |
+| b | keeping it vague, where it can still be anything | giving it an outline, where it can be worked | ✅ (owner 2026-12-20, H206; the earlier wording belonged to Tiwaz) |
 
 ### 3.3 Keeping the Flame (v2 label S3)
 **Event:** care (V6) keeps the reach (V1) alive; without care it weakens. 👤 *needs food · without care it goes out again*.
@@ -59,10 +59,10 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 **Shadow:** start ten things and keep none going; or guard one and see nothing else.
 | tension | one side | other side | state |
 |---|---|---|---|
-| a | the evening it costs to go back to it | the warmth it loses while it waits | 🔶 v2 (H184) |
-| b | keeping one's seat by the fire | getting up so the fire stays | 🔶 v2 (H184) |
+| a | the time it costs to go back to it | what cools while it waits | ✅ (owner 2026-12-20, H206) |
+| b | keeping one's place | getting up so it keeps going | ✅ (owner 2026-12-20, H206) |
 | c | a thought that would be lost | a call that will not wait | ✅ (owner 2026-12-17, H182) |
-| d | giving what one knows to another | keeping it, so it stays one's own | 🔶 v2 (H184) |
+| d | keeping what one knows to oneself, where it can fade | passing it on, so it lives on in someone else | ✅ (owner 2026-12-20, H206) |
 
 ## 4. What the words mean here, and what they do not 🔶
 A word never stands in an entry alone (👤 owner 2026-12-15). **The image words of Kenaz (light, fire, torch) carry at most one sentence in

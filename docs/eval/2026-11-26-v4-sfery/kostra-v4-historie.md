@@ -548,6 +548,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-20 00:48, v session Runar-tune, k labu souhrnu Gemini × V4, který od 17. 12. čekal na ownera): *„1. jak to ze jsi to nevedel? jak to ze to neni zapsane tak bay to vsichni videli? tohle jsou extremne dulezite informace pro celou stavbu a jsou proste v prdeli. ja travim hodiny najit tyhle definice, zbiram material a ty ho pak ignorujes. ostatni session pracuji na vylepseni systemu. predej jim to. najdi kdo! hooky nefunguji. zjisti poradne kam to mas zapsat. jak to ma presne byt!!!!!“*
 205. **Pocit, že věc roste, je skutečnost obrazu (tříska); obrazy s týmž motivem jsou podskupina, střídají se a v nabídce je vždy jen jeden**
      (2026-12-20, k dávce Kenazu B, bod B1 písek a můj bod 6 o dvojici B1 a B3): *„B1 - pisek nerosto ale pocit ze se v bote zvetsuje ano. jelikoz bolestive misto se zvetsuje. stejne jako kdyz si clovek zarazi trisku, je mala a neviditelna, ale pokud ji nevytahnu tak me bude bolet vetsi oblast druhy den.“* · *„obrazy kde popisujeme neco v bote muzeme nechat jako podskupinu prave obrazu s necim v bote. plati i pro dalsi obrazy ktere vymyslime a dodame samotne zneni toho obrazu.“* · *„6. sam to tady rikas. klidne at se stridaji. ale vzdy v nabidce jen jeden.“* · *„par dni zpet uz nejaka session zacala tech 7 sfer zmensovat na 3.“*
+206. **Napětí Kenazu A1–A7 a pokračování věty 3 B1–B9 schválená podle sloupce „výsledek“; v appce dokončit přechod ze sedmi sfér na tři**
+     (2026-12-20, k mým otázkám V-1, V-2 a 3 po kritice dávky proti Gemini a záznamu, lab jádra oddíl 14): *„1. ano 2. ano 3.ano“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

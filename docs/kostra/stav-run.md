@@ -14,15 +14,11 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 ## Kenaz
 | sféra | napětí | obraz | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|
-| 1 What the Light Shows | — · 🔶 2 | ✅ 7 · 🔶 8 | ✅ 1 · 🔶 1 | ✅ 1 | — | — | **napětí** (napřed projít čekající nápady karty: N3, N4, N5, N16, N17, N18, N19) |
-| 2 Taking Shape | — · 🔶 2 | ✅ 2 · 🔶 11 | — · 🔶 1 | — · 🔶 3 | ✅ 2 | ✅ 1 | **napětí** (napřed projít čekající nápady karty: N3, N4, N5, N16, N17, N18, N19) |
-| 3 Keeping the Flame | ✅ 1 · 🔶 3 | ✅ 9 · 🔶 6 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | — · 🔶 2 | ✅ 1 · 🔶 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
+| 1 What the Light Shows | ✅ 2 | ✅ 7 · 🔶 8 | ✅ 1 · 🔶 1 | ✅ 1 | — | — | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
+| 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 11 | — · 🔶 1 | — · 🔶 3 | ✅ 2 | ✅ 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
+| 3 Keeping the Flame | ✅ 4 | ✅ 9 · 🔶 6 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | — · 🔶 2 | ✅ 1 · 🔶 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
 ⚠ Appka nese sféry S4, S5, S6, S7, které heslo nemá (heslo: 3).
-**Čeká na ownera** (ukázané, bez verdiktu): 
-- #107 · 2026-12-11 · single · Kenaz · continuations in v2 read blind: 5 of 15 pass (boot II, pencil I, fire II, candle-flame I and 
-- #151 · 2026-12-17 · rune entry · Kenaz · tensions 3.1a, 3.1b, 3.2a, 3.2b, 3.3a, 3.3b, 3.3d · v2 (replaces v1) — by the five shifts
-- #161 · 2026-12-20 · single · Kenaz · sentence 3 · v1 (new) · V4 · proposal · package a391e3bc6d — continuations B1–B9 from the bli
-- #162 · 2026-12-20 · rune entry · Kenaz · tensions A1–A7 · v3 (tunes v2) — shown again with Gemini's verdicts and rewrites: A4 *kee
+**Čeká na ownera** (ukázané, bez verdiktu): nic
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).
