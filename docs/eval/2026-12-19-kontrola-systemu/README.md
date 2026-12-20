@@ -210,6 +210,7 @@ CLAUDE.md; nic se nestěhuje. Kopie repa zůstává jako další stupeň, ne jak
 **Proč je to lepší než návrh z 7.2.2–7.2.3:** první krok je malý, vratný a změřený; teprve když porušení nestoupnou, jdou větší kroky.
 Dvě třetiny zastavení prokazatelně nic nemění, ale třetina možná ano — proto napřed připomenutí se stejným textem bez zastavení, ne zrušení.
 **Ještě lépe?** Pravidlo porušené po kroku 1 dvakrát se vrátí mezi blokující (CLAUDE.md §30).
+**Měří se i (CODE-tune 2026-12-20):** když session dostane záznam pokusů runy jen jako připomenutí, odkáže se na něj nebo ho přečte, nebo ho přejde? Měřítko: v přepisech po připomenutí záznamu runy podíl zápisů a zpráv, které zmíní jeho řádek nebo s ním nepočítají a navrhnou, co v něm už je.
 **Kde to selže:** připomenutí se v dlouhém výsledku nástroje přehlédne. Proto krok 3: oficiální pravidla podle souboru stojí mimo výsledky
 nástrojů a po zhuštění se načtou znovu.
 
