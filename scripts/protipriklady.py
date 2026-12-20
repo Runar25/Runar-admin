@@ -233,6 +233,9 @@ PRIPADY = [
 ('chyti', 'verify_zdroje.js', 'kostra/KOSTRA.md', 'replace', '| mirror | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md` |', '| mirror | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo-ne' + 'ni.md` |'),
 ('chyti', 'verify_zdroje.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test ✅ (approved)\nx\n'),
 ('nesmi', 'verify_zdroje.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test ✅ (owner 2026-12-16, H174)\nx\n'),
+# 2026-12-20 (CODE-v4): nový schválený řádek v záznamu pokusů bez přeskládání stavu run musí spadnout; prázdný řádek textu ne.
+('chyti', 'verify_stav_run.js', 'docs/runy/kenaz.zkouseno.md', 'append', '', '| 999 | image · Kenaz · S2 · v99 — attack | 2026-12-20 | ✅ owner H1 | t |\n'),
+('nesmi', 'verify_stav_run.js', 'docs/runy/kenaz.zkouseno.md', 'append', '', '\n'),
  ('chyti', 'verify_edge_imports.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'regex', r'npm:@supabase/supabase-js@[0-9.]+', 'npm:@supabase/supabase-js@2'),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-help.html', 'replace', '</body>', '<p>ᚠ</p></body>'),
  # 2026-11-02: značka ᚱ je kresba (runar-znacka.js) — písmem ani HTML entitou (tak se schovávala v čekání) už neprojde

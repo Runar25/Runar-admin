@@ -1146,6 +1146,15 @@ r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_zdroje.js'), '--test'],
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'balíček zdrojů').strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
 
+# 2026-12-20 (CODE-v4, owner H201: „kenaz je rozdělaný, a ty nevíš, v jaké je fázi, pokud ti neřeknu“): stav run se skládá strojem ze
+# záznamů pokusů, hesel a appky (scripts/utils/stav_runy.js → docs/kostra/stav-run.md); přesložený musí být po každém zápisu, jinak by tiše
+# ukazoval starou fázi a staré otázky na ownera.
+print('\n STAV RUN (verify_stav_run.js)')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_stav_run.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_stav_run.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'stav run').strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
+
 # ㉺ Odkazy z kódu na dokumenty (CODE-read 2026-10-10, kontrola architektury — owner „jak jsi našel README… pozor na to“):
 # ⑯ hlídá odkazy jen v dokumentech; hlavička runar-reporter.js odkazovala na spec, který nikdy neexistoval, a nic to nechytilo.
 print('\n' + chr(0x327A) + ' ODKAZY Z KÓDU NA DOKUMENTY (verify_code_doc_refs.js)')
