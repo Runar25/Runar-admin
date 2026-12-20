@@ -181,6 +181,7 @@ Short paths: **KS** = `docs/eval/2026-12-01-kenaz-sfery/` · **V4** = `docs/eval
 | 117 | thought · Kenaz · S3 · v3 — *What waits until later still takes a place in your day.* | 2026-12-11 | ✅ owner V29 *yes*; blind reader: quiet advice, then "takes a place" a calque → *…takes up room in the day* passed; owner decides | V4/retezec-gemini.md §12, §14, §16–17 |
 | 118 | thought · Kenaz · S1 · v4 — Gemini: *Clear sight begins the moment guessing stops.* · lab *Looking is lighter than carrying.* | 2026-12-05 | 🔶 owner *this is very good* was about Hagalaz and Isa, not Kenaz | `KO/zdroj-gemini-kruh-2026-12-05.md:277–343` |
 | 119 | thought · Kenaz · S3 · v5 — Gemini: *Nothing shared stays warm on its own.* and others | 2026-12-06 | 🔶 no owner verdict | `KO/zdroj-gemini-klec-slovniku-2026-12-06.md:150–184` |
+| 170 | thought · Kenaz · S1 · v2 (replaces v1 #114 *What comes into view when you look just one step ahead?*, a question) · V4 · proposal — *Seeing one step ahead is often enough to take it.* | 2026-12-20 | 🔶 H210 (✦ is a statement, the one question is sentence 4); blind reader PASS (close to a saying, not empty) | `docs/eval/2026-12-19-jadro-cteni/README.md` §17 |
 
 ### Rune of the day
 | # | label | first tried | what became of it | where the detail is |
@@ -214,6 +215,7 @@ Short paths: **KS** = `docs/eval/2026-12-01-kenaz-sfery/` · **V4** = `docs/eval
 | 142 | lantern · Kenaz · S3 · v1 — L2 *Which postponed thing takes the most quiet out of today?* | 2026-12-11 | ✅ owner V29 *that is exact*; lab later dropped it as advice dressed as a question (retezec §14) | `KO/zdroj-gemini-sfery-vykladu-2026-12-10.md:1442–1490` |
 | 143 | lantern · Kenaz · S3 · v2 — L2 *…a short moment when the hands hold nothing. What can be heard in it?* | 2026-12-11 | ❌ owner 2026-12-13 *what is to be heard in the hands? … a hand does not speak* | V4/retezec-gemini.md §15 |
 | 144 | lantern · Kenaz · S3 · v3 — EN versions that passed blind reading (*Some things ask for care…*, L1 *…on nobody's list*, L2 *What can you hear right now?*) | 2026-12-13 | 🔶 blind readers; "you" allowed in L2 (H136) | V4/retezec-gemini.md §16 |
+| 171 | mirror · Kenaz · S3 tension 3.3c · v1 (new) · V4 · proposal — two sentences *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and a thought set down halfway does not always come back the same.* · three sentences: the same with *…press in, and some of them cannot wait. A thought set down halfway…* | 2026-12-20 | 🔶 H210 (try 2 and 3, the owner picks by sound); blind reader: both PASS; aloud the two-sentence one has a cleaner turn, the three-sentence one carries more for someone stretched thin | `docs/eval/2026-12-19-jadro-cteni/README.md` §17 |
 
 ### Spread and life rune
 | # | label | first tried | what became of it | where the detail is |

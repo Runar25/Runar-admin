@@ -2594,6 +2594,21 @@
      "otázka"
     ]
    }
+  },
+  "H210": {
+   "typ": "rozhodnutí",
+   "overeno": "věta v chatu ověřena najdi_v_konverzacich.js (2026-12-20 21:03, přepis 19d97179); čísla bodů podle předání CODE-read: 6 R-3, 7 R-4, 8 R-5, 9 R-6, 10 R-7, 11 R-8 a R-9, 12 a 16 otázky pod čtením, 13 hotová runa. Odkud otázka v ✦: v2 D 2026-09-30 (8) a THOUGHT_LINE, do karty V4 opsáno 22b68f3 (2026-12-05) bez ownerova rozhodnutí pro V4.",
+   "otazka": "Points 5–16 of the overview: Gebo and Hagalaz next; groups of runes by how they work; Mirror in two or three sentences; where a question belongs (✦, Mirror, sentence 4); a finished rune.",
+   "vyklad": "Decision. The thought ✦ is what the person takes away from the reading: a statement, never a question. The Mirror is the deeper thought: a statement, never a question. The one question of a reading is sentence 4. The Mirror is tried in two and in three sentences and the owner picks by sound. After Kenaz come Gebo and Hagalaz. Runes are to be grouped by how they work (the owner remembers 'physical, emotional and one more' from a talk with Gemini; the grouping is proposed separately). A finished rune is three spheres with one tension each and the whole chain; a second tension is optional. One version, not 'maybe this, maybe that'.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "6215f89146df",
+    "kde": [
+     "2026-12-20 21:03 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

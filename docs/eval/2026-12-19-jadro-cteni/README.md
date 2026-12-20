@@ -271,3 +271,14 @@ Nový vrchol mění i pokračování: návrhy #163 (V1–V3) patřily starému o
 ### Napětí (R-8, strop 1–2)
 3.2b *everything it might still be × the one thing it could become* · 3.3d *keeping what one knows one's own × keeping it alive in someone else*. První vlna: 3.1 a, b · 3.2 a, b · 3.3 c, b; 3.3a a 3.3d čekají.
 **Hranice:** jeden čtenář na kolo; ✦, Zrcadlo a Lucerny jen anglicky; do appky nic, dokud owner neschválí.
+
+## 17. ✦, Zrcadlo a otázka sjednocené (H210, 2026-12-20)
+Owner: *„myslenka ma byt to co si uzivatel ma ze cteni odnest! zrdcadlo je hlubsi myslenka! … otazka ma byt 4 veta ne? … nemuze nam to litat mozna takhle mozna tak.“*
+Odkud zmatek: tvar ✦ *„a question or observation“* je z v2 (D 2026-09-30 (8), `THOUGHT_LINE`), do karty V4 opsán 22b68f3 bez rozhodnutí pro V4. Teď jedna verze: ✦ = jeden výrok do 12 slov, Zrcadlo = výroky, otázka jen věta 4 (karty `myslenka.md`, `zrcadlo.md`). Kdo má Zrcadlo, ✦ nevidí (H188), takže se tématem nesrazí.
+Lucerna 2 má dnes otázku na cestu (H123); jestli zůstane, rozhodne owner (otázka položená zvlášť). Runa dne stojí mimo čtení.
+| vrstva | znění | čtenář |
+|---|---|---|
+| Zrcadlo, 2 věty | *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and a thought set down halfway does not always come back the same.* | PASS; nahlas čistší obrat |
+| Zrcadlo, 3 věty | *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and some of them cannot wait. A thought set down halfway does not always come back the same.* | PASS; víc unese pro toho, kdo je natažený |
+| ✦ S1 (místo otázky #114) | *Seeing one step ahead is often enough to take it.* | PASS (blízko rčení, prázdné není) |
+**Hranice:** jeden čtenář; jen anglicky.

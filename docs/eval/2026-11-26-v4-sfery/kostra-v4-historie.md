@@ -557,6 +557,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      V rozhovoru s Gemini (týž den): *„pocet napeti muze dodavat ze? ja jsem tu uz rikal predtim ,ze chci to mit na zacatek jednoduche a funkcni. 3 sceny 1,2 napeti zatim staci. udelat vsechny runy a nabalovat postupne.“*
 209. **Obrazy kovadliny z appky pryč; ptá se, které poleno je K59 a jestli už podobný obraz máme**
      (2026-12-20, k mé otázce V-5 o K41, K42 a K59): *„2. ano kovadlina pryc, polenoi je ktere? mame uz poodobny obraz?“*
+210. **✦ je to, co si člověk ze čtení odnese, Zrcadlo je hlubší myšlenka; otázka je jen věta 4; Zrcadlo zkusit na 2 i na 3 věty; po Kenazu Gebo a Hagalaz; runy rozdělit podle toho, jak fungují**
+     (2026-12-20 21:03, v session Runar-read, k přehledu bodů 5–16; předal CODE-read): *„5. vlastne odpovida na 4. gebo a hagalaz jako dalsi. v nedavne konverzaci s gemini jsme probirali presne to jak rozdelil runy na myslim tri skupiny, druhy run podle toho jak funguji. dohledej to. sam je rozdel. fyzicke citove a jeste jeden druh nebo kolik jich je. 6.ano 7. ano 8. ano 9. ano 10. ano. zrcadlo zkusime na 2 vety a na 3 vety. uvidime ktere zni lepe. 11. ano 12. myslenka ma byt to co si uzivatel ma ze cteni odnest! zrdcadlo je hlubsi myslenka! nevim kde se tam vzalo ze tam ma byt otazka. dohledej vsechno ohledne myslenky a zrcadla . zase se nam tu zapletlo vice informaci do sebe. pravdepodobne vice verzi. otazka ma byt 4 veta ne? 13. ano 16. prisel jsi na to. ale je v tom borcel a chci to sjednotit. nemuze nam to litat mozna takhle mozna tak.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

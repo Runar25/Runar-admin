@@ -25,7 +25,8 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 | who has it | **Rune Seeker** reads the thought of the reading as the sentence ✦; for Standard and Premium the thought turns into the Mirror, which stands in its place — nobody gets both ([Who gets what](../kostra-v4.md), H183, H188) | ✅ |
 | source | each sphere gets a written **principle** — how to look at the matter one step further than the action of the image shows (with the grain in the shoe: look one step ahead, not only at the pain under the heel). The rune of the day is written in advance from the principle and the model composes ✦ from it. The source is the principle of the sphere, not the Collection (H66) | ✅ direction |
 | content | must not sum up the image or repeat sentence 4 — it is **the deeper meaning without the image**, no things from the scene; it adds a direction that is not in the image (H78, H104) | ✅ |
-| shape | a question or observation of up to 12 words, without a command (4J3); without a tag stuck on for the reader ("…including you"), the reader draws the conclusion alone (H93); the thought stays one short sentence (H167) | ✅ |
+| what it is | **what the person takes away from the reading** (H66, H210); the Mirror is the same thought in depth (H210) | ✅ |
+| shape | **one statement of up to 12 words, never a question** and never a command (H210, 4J3); the one question of a reading is sentence 4. Without a tag stuck on for the reader ("…including you"), the reader draws the conclusion alone (H93); one short sentence (H167). The question form came from v2 (D 2026-09-30 (8), `THOUGHT_LINE`) and was copied into this card without a V4 decision | ✅ |
 | mood | ✦ does not change with the mood (H119) | ✅ |
 | spreads | V4 for spreads only after single; the same layers hold there (H183, card [vyklady.md](vyklady.md)) | ✅ postponed |
 
