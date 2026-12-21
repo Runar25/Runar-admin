@@ -4769,11 +4769,13 @@ var SFERY_VETY_POKYN = {
 // oddíly 5–7): řádek s `pokr` má obraz, který končí nerozhodnutý; pokračování (z3) jde jen do věty 3 a se svým napětím (n) se střídá ze sáčku — jednou
 // vyhraje jedna síla, podruhé druhá. `mysl` = zdroj ✦ sféry místo Kolekce. KLEC SLOVNÍKU (owner „klec, která nás drží“): z2, n a mysl mluví o člověku,
 // rekvizity obrazu (oheň, dřevo, bota) jsou jen v obraze a v pokračování — sol slova ze zdroje vysloví, proto se neberou zákazem, ale nedají se mu.
+// 2026-12-21 (owner H220: pokračování jen uvnitř napětí sféry): `napeti` = odkaz na schválené napětí v hesle (docs/runy/kenaz.md oddíl 3);
+// do promptu nejde (`n` zůstává laděné pro čtení, H206), podle něj se vybírá Zrcadlo, ✦ a Lucerna. Vrchol zatím bez odkazu (V-19).
 var SFERY_VETY = {
   Kenaz: {
     // 2026-12-20 (owner H205, H206): pocit, že věc roste, je skutečnost obrazu (tříska), proto první pokračování zůstává; druhé ukáže totéž
     // tělem. Písek a bota jsou jedna podskupina obrazů, střídají se a v nabídce je vždy jen jeden.
-    pisek: { z2: 'Something small that rubs with every step shows where attention is needed; it decides the way until someone looks at it.',
+    pisek: { napeti: '3.1a', z2: 'Something small that rubs with every step shows where attention is needed; it decides the way until someone looks at it.',
          pokr: [
            { z3: 'You stop on the slope and sit down on a stone, the boot half unlaced.',   // 2026-12-20 (owner H217): dřív rozhodlo celý výstup (2× slepý čtenář)
              n: 'going on with it, or stopping to look' },
@@ -4783,7 +4785,7 @@ var SFERY_VETY = {
          mysl: 'What is only put up with ends up in charge.' },
     // 2026-12-08 (owner: „to, že se voda vypaří, má nějakou úlohu v obrazu? … dává to něco navíc tomu čtení?“): nedává, jen trestá jednu z cest → pryč.
     // z2 ze sféry S4 (ownerův popis: světlo jen na malý prostor), ne z hlasitosti konvice; žádná z cest není správná.
-    konvice: { z2: 'Attention reaches one thing at a time, and whatever is left outside it goes on calling.',
+    konvice: { napeti: '3.3c', z2: 'Attention reaches one thing at a time, and whatever is left outside it goes on calling.',
          // 2026-12-17 pryč pokračování „The hands keep working, and the whistle gets into every movement.“ (konec: zůstat u jednoho a nikdy
          // s ním nebýt sám): owner 2026-12-11 *hvízdání v rukou je samozřejmě totální nesmysl* (H132), znovu 2026-12-17 (H181), vyřadit „ano“ (H183).
          // Zvuk se do rukou nedostane; obraz konvice jsou dvě oprávněná volání (heslo Kenazu 3.3c). Záznam: docs/runy/kenaz.zkouseno.md #105.
@@ -4793,7 +4795,7 @@ var SFERY_VETY = {
              n: 'answering what calls, and finding the way back' },
          ],
          mysl: 'Later is also a decision.' },
-    bota: { z2: 'What no one looks at keeps the size it feels; a closer look gives a thing its own size.',
+    bota: { napeti: '3.1a', z2: 'What no one looks at keeps the size it feels; a closer look gives a thing its own size.',
          pokr: [
            // 2026-12-20 (H206): děj místo úvahy; neosobně jako věta 1.
            { z3: 'The steps get slower, and that foot comes down only on its outer edge.',
@@ -4807,7 +4809,7 @@ var SFERY_VETY = {
          z3: 'At the edge of its light a narrow path turns off, one the dark had hidden.',
          n: 'what is now seen, and what will be done with it',
          mysl: 'Knowing a thing and doing something about it are two separate steps.' },
-    lzice: { z2: 'Making something meets what is already inside the material; the shape comes from the hand and the material together.',   // 2026-12-20: „wood“ → „material“ — rekvizita obrazu nesmí do z2 řádku s pokračováním (klec slovníku, verify_image_pin)
+    lzice: { napeti: '3.2b', z2: 'Making something meets what is already inside the material; the shape comes from the hand and the material together.',   // 2026-12-20: „wood“ → „material“ — rekvizita obrazu nesmí do z2 řádku s pokračováním (klec slovníku, verify_image_pin)
          // 2026-12-20 (H206): poučka pryč; dvě pokračování, v každém vyhraje jedna síla (materiál, nebo plán) a něco to stojí.
          pokr: [
            { z3: 'The knife turns at the knot, and the handle takes a bend no one planned.',
@@ -4816,7 +4818,7 @@ var SFERY_VETY = {
              n: 'forcing the plan through, and what it breaks' },
          ],
          mysl: 'What gets made and what was planned are rarely the same thing.' },
-    tuzka: { z2: 'With too little, nothing shows; with too much, something gives.',
+    tuzka: { napeti: '3.2a', z2: 'With too little, nothing shows; with too much, something gives.',
          pokr: [
            { z3: 'The hand presses harder; the line stands out, and the paper gives under the point.',
              n: 'making something show, and what that takes out of it' },
@@ -4825,7 +4827,7 @@ var SFERY_VETY = {
              n: 'keeping something whole, and leaving it hard to see' },
          ],
          mysl: 'Enough is a narrow place between too little and too much.' },
-    ohen: { z2: 'The better a place feels, the easier it is to stop giving it attention.',
+    ohen: { napeti: '3.3b', z2: 'The better a place feels, the easier it is to stop giving it attention.',
          pokr: [
            // 2026-12-20 (H206): chování místo pohnutky.
            { z3: 'They look at the driftwood at the edge of the light, and nobody gets up.',
@@ -4839,7 +4841,7 @@ var SFERY_VETY = {
          ],
          mysl: 'What everyone enjoys is easily left to someone else.' },
     // 2026-12-20 (H206): plán svíčky pryč spolu s obrazem (IMG_VYPNUTE); věta 3 byla ponaučení. Vánoce nese plamen.
-    plamen: { z2: 'Some things can be shared without anyone ending up with less, and people count them all the same.',
+    plamen: { napeti: '3.3d', z2: 'Some things can be shared without anyone ending up with less, and people count them all the same.',
          pokr: [
            { z3: 'She tips her candle to yours, and for a moment your flame shakes too.',
              n: 'giving something, and the moment when it looks like losing it' },
