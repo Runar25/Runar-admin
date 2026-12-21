@@ -250,7 +250,13 @@ def main():
     #     jmenuje jinou session nebo její práci, neodejde — leda se na ni owner ve své poslední zprávě sám ptal (jmenoval ji).
     SESSIONY = r'\b(CODE-read|CODE-tune|CODE-tree|CODE-web|Runar-read|Runar-tune|Runar-V4|Rúnar V4|session V4|labu? V4|lab V4|Cowork|jiná session|jiné session|jinou session|druhá session|druhé session|druhou session|předávk\w*|předal[ai]? jsem)\b'
     owner_text = text_bloku((zaznamy[start].get('message') or {}).get('content')) if zaznamy else ''
-    cizi_zminka = re.search(SESSIONY, bez_bloku, re.I)
+    # 2026-12-21: vlastní lane není cizí práce („…\docs\stav\CODE-tune.md“ ve zprávě CODE-tune). Lane session z karty (~/.claude/runar-lane/<sid>.txt).
+    try:
+        vlastni = open(os.path.join(os.environ.get('RUNAR_LANE_DIR') or os.path.expanduser('~/.claude/runar-lane'), (d.get('session_id') or '') + '.txt'),
+                       encoding='utf-8').read().strip()
+    except Exception:
+        vlastni = ''
+    cizi_zminka = next((m for m in re.finditer(SESSIONY, bez_bloku, re.I) if not vlastni or m.group(0).lower() != vlastni.lower()), None)
     # 2026-12-20 (owner: „ostatni session pracuji na vylepseni systemu. predej jim to. najdi kdo!“ — výjimka se nezapnula, protože nejmenoval
     #  žádnou session jménem): owner se ptá, KDO co dělá, nebo chce věc předat → odpověď smí jmenovat, komu šla.
     OWNER_PTA = r'\bcode[- ]?(web|read|tune|tree|v4)\b|\b(ostatní|ostatni|jiné|jine|druhé|druhe)\s+session|\bpředej\w*|\bpredej\w*|\bnajdi,?\s+kdo\b|\bkdo\s+(to\s+)?(bude\s+|by\s+)?(dělá|dela|dělat|delat|má|ma|vede|vést|vest|řeší|resi|řešit|resit)\b'
