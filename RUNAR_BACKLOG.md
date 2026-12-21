@@ -294,7 +294,7 @@ Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Z
 - [ ] **Osobní runa dne se životní runou** (owner 2026-11-17 „22. není to ono … musíme najít lepší formu, jak říct, co chceme“). Životní runa
   = povaha člověka, runa dne = runa dne; ne dva výklady, ale jak životní runa ovlivňuje runu dne. Lab `docs/eval/2026-11-14-runa-dne/
   lab_zivotni.js` (kolo 2 zbarví celý text; slovo „colour“ z promptu se vrátilo doslova).
-  *(vede CODE-v4 — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-v4)*
+  *(vede CODE-v4, prověřeno 2026-12-21: platí; spouštěč = karta runy dne znovu MOVING; životní runa V4 je MOVING (`kostra-v4/zivotni-runa.md`))*
 - [ ] **Ask pro Rune Seekera, jedno nebo dvě předplatná** (owner 2026-11-17: *„tohle celé musí být lépe promyšlené“*). Podklady 2026-11-17:
   Ask stojí $0,003 EN / $0,006 IS (132 Asků, 128 adminových), marže kreditu −0,2 až −0,5 p. b.; Ask je ale jedna ze tří výhod předplatného.
   Konkurence: 8 z 9 appek jedno předplatné, otázky po kusech Co-Star a Trusted Tarot; ceny kategorie $7–15/měs proti našim ~$28/~$40.
@@ -1201,9 +1201,9 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 ### V4 — co si owner nechal na později (2026-12-08, CODE-read)
 - [ ] **Statický text o runě z dnešních textů runy dne** (owner *„statické, to je něco jiného. tam přemýšlím, že přesuneme to, co máme teď pro denní runu … ať na to nezapomenu“*). Runa dne se předělá podle V4 (jedna věta ze sféry);
   dnešní delší texty (`supabase/functions/_shared/runa_dne_knihovna.mjs`) nemazat, přesunout jako statický text k runě. Ve čtení definice ani historický výklad nebude (kostra V4 H116).
-  *(vede CODE-v4 — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-v4)*
+  *(vede CODE-v4, prověřeno 2026-12-21: platí; spouštěč = karta runy dne znovu MOVING (dnes POSTPONED, KOSTRA))*
 - [ ] **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
-  *(vede CODE-v4 — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-v4)*
+  *(vede CODE-v4, prověřeno 2026-12-21: platí; patří ke kartě návratu `kostra-v4/navrat.md` (deník), spouštěč = V4 do produkce; samo pole v appce pak udělá CODE-tune)*
 
 ### Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-17, CODE-read V4; hotové: a90168bb)
 - [x] ✅ *(opraveno 2026-12-17 54f8ddf — e-mail a čas žádosti v zařízení na dobu platnosti kódu, po načtení okno u políčka, políčko i při čekání, „kód vypršel“ z času, věta o spamu EN + IS · ověřeno 2026-12-17: prohlížeč lokálně s podvrženým odesláním (nové načtení → políčko s fokusem, špatný / prošlý kód, zpět, prošlý po startu) a `verify_prihlaseni_kodem.js` 9 stavů)* **Přihlášení kódem: tester se nedostal dovnitř** (8a780beb, 2026-12-17 12:56). Ověřeno v DB: účet ze seznamu testerů si v 12:48:23 vyžádal kód, kód zůstal
@@ -1217,6 +1217,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] **Runa dne: konec dnešního textu × V4 ze sféry** (11237845, vzor *„On a day like this, the space between hearing something and deciding what it
   means is worth your attention.“*, Ansuz varianta 3). Rozpor: karta `runa-dne.md` zakazuje „today, notice…“, owner chválí větu s rámem dne. Návrh čeká na
   ownera: táž věta vzniká z napětí sféry, rám dne smí, pokyn ne; runy bez schválených sfér dostanou větu o runě samé. Rúnar V4.
+  *(vede CODE-v4, prověřeno 2026-12-21: platí; spouštěč = karta runy dne znovu MOVING)*
 - [x] ✅ *(opraveno 2026-12-19 5260af7 · ověřeno 2026-12-19: `verify_casy_hlasu.js` na skutečné odpovědi ElevenLabs EN+IS a živá stránka v966 s tichou
   nahrávkou — elevenlabs-proxy v54 volá /with-timestamps a vrací začátky slov čtení, appka podle nich zlatí čtenou část, nesoulad nebo starý hlas → odhad)* **Výklad: časy hlasu místo odhadu** (7a9be37d), owner „ano, zapni ukládání časů“ (DECISIONS 2026-12-19 (3)). Zbývá: sloupec
   `voice_tickets.casy` (`sql/2026-12-19_casy_hlasu.sql`), bez něj opakované přehrání uloženého hlasu odhaduje. CODE-tune.
@@ -1226,8 +1227,10 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   jak to bylo dáno do slov → jak to posluchač přečetl → co si z toho v hlavě udělal. Zařazení k Ansuz byla domněnka (v hlášení Ansuz není). Čeká na ownerovo potvrzení výkladu. Rúnar V4.
 
 ### Hlášení z appky 2026-12-11 (načtena 2026-12-11, CODE-read)
-- [ ] **Konvice: druhá věta o jedné věci naráz nesedí** (188461b1 owner *„proč být takhle konkrétní. Někdo jich může dělat víc zaráz, proč prostě neříká, co je podstatné“*; čtení cb343ebb, totéž b25dbbbf). Session Rúnar V4.
-- [ ] **Písek v botě neodpovídá tomu, co owner řešil s Gemini** (9151a615 owner *„najít přesně moji konverzaci s Gemini na tento obraz a předložit mi ji, projedeme ji znovu celou“*; čtení 5ada5951). Session Rúnar V4.
+- ✖ **Konvice: druhá věta o jedné věci naráz nesedí** (188461b1 owner *„proč být takhle konkrétní. Někdo jich může dělat víc zaráz, proč prostě neříká, co je podstatné“*; čtení cb343ebb, totéž b25dbbbf). Session Rúnar V4.
+  *(prověřeno 2026-12-21, CODE-v4: překonáno — 2026-12-11 owner k větě 2 konvice „super“ (záznam Kenazu #109, V29) a celé čtení na konvici je schválený vzor první vlny (H218, #165))*
+- ✖ **Písek v botě neodpovídá tomu, co owner řešil s Gemini** (9151a615 owner *„najít přesně moji konverzaci s Gemini na tento obraz a předložit mi ji, projedeme ji znovu celou“*; čtení 5ada5951). Session Rúnar V4.
+  *(prověřeno 2026-12-21, CODE-v4: překonáno — obraz písku owner prošel znovu v dávce A/B (H205) a schválil nové znění a pokračování I (H213, H217, záznam #166, #175); všechny jeho konverzace s Gemini má rejstřík `docs/eval/2026-11-26-v4-sfery/konzultace/gemini-rejstrik.md`)*
 - [ ] **Ranní upozornění nepřišlo, po admin testu ano** (45318a78, b3f922c0, 2026-12-08): totéž co 5b0c7375 níž. CODE-tune.
 
 ### Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 2026-12-08, CODE-read)
@@ -1242,11 +1245,11 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   Měří se kolik souborů přečetl a kolik odpovědí sedí s kódem a kartami; postup `docs/postup-agenti.md`, bez API. K tomu zpětně: založila
   některá session dokument o V4 mimo karty, nebo zapomněla stav V POHYBU? (`node scripts/verify_kostra_v4.js --cidlo`, git log). CODE-tune.
 - [ ] **Hodnocení obrazu přímo v hlášení** (2677104d owner *„pořád nevidím, kde je hodnocení obrazu. potřebuju je mít třeba tady v reportech, kde kliknu“*). Známka má jít k obrazu do dat (kostra V4 H39), ne jen do textu hlášení.
-  *(vede CODE-v4 — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-v4)*
+  *(vede CODE-v4, prověřeno 2026-12-21: platí napůl — známka obrazu už je v datech (heslo runy, sloupec stavu u každého obrazu, záznam pokusů); chybí ji ukázat v hlášení, kde owner klikne → to je reporter, CODE-tune, až V4 půjde do produkce)*
 - ✖ **Kovadlina s otevřeným začátkem** (Gemini výměna 103; obraz owner chválil v 2677104d): jednou se tvar povede, jindy se buší do studeného. Napsat podle návodu tak, aby žádná cesta netrestala.
   *(úklid 2026-12-21, CODE-tune: obrazy kovadliny z Kenazu owner vyřadil (V-5, H209; DECISIONS 2026-12-20 (11), prompt v5.54))*
 - [ ] **Hrnek: prasklina nic neříká** (ce7f1a88). Obraz nemá podtext; owner popsal tři pokračování (používat opatrně · dát na poličku · praskne úplně) a chce, aby hrnek byl oblíbený. Podklad pro S1 s otevřeným začátkem (kostra V4 H100).
-  *(vede CODE-v4 — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-v4)*
+  *(vede CODE-v4, prověřeno 2026-12-21: platí — K21 v appce pořád „Under the lamp, a hairline crack shows in the cup.“, bez oblíbeného hrnku a pokračování; přijde na řadu se Zrcadlem sféry 1, což je další krok Kenazu podle stavu run)*
 
 ### Hlášení z appky 2026-12-07 — Kenaz, test V4 (načtena 2026-12-07, CODE-read)
 
@@ -1261,6 +1264,6 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] *(kontrola 2026-12-06: ranní běh 09:00:11 UTC na ownerův Android odešel, FCM přijal (last_sent v DB), na telefonu se neukázal ani po otevření appky; admin test se zamčeným telefonem došel se zpožděním několika minut → doručení drží Android (úspora baterie u Chrome), server má Urgency high, víc se na serveru udělat nedá. Další krok na telefonu: Chrome → Baterie → Bez omezení. iPhone (Sigrún) dostal upozornění 2026-12-06.)* - [ ] *(kontrola 2026-12-05: owner „nepřišlo“ — týkalo se ranního běhu 09:00 UTC, ještě před nasazením opravy; první běh s high zítra. iPhone z plochy zapnut 2026-12-05, DECISIONS 2026-12-05 (15), zkouší Sigrún)* - [ ] *(opraveno 2026-12-05 d598824 — rune-day-push posílá Urgency high místo normal (normal Android ve spánku drží, dokud appka nebo Chrome neběží) · ověření: další ranní upozornění na ownerově Androidu se zavřenou appkou; iPhone dál čeká)* **5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí:** owner se ptá, jaké jsou další možnosti, aby chodilo vždy. → CODE-tune (push v PWA).
 - [ ] **fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“:** čeká na ownera, jestli text vypustit.
   *(úklid 2026-12-21: čeká na ownera; s runou dne V4 se dnešní texty přesunou k runě (položka „Statický text o runě…“); vede CODE-tune)*
-- [ ] **8a22120d, 4c83224d, e1d7fd32 — detail navíc a úhel × obraz:** vady VD23 a VD24 v kostře (příčina u VD23 doložena složeným zadáním:
+- ✖ **8a22120d, 4c83224d, e1d7fd32 — detail navíc a úhel × obraz:** vady VD23 a VD24 v kostře (příčina u VD23 doložena složeným zadáním:
   pokyn obrazu „down to one detail the sentence does not name“); úhly podle obrazu a skupin run → pokus P21 a lab V4.
-  *(vede CODE-v4 — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-v4)*
+  *(prověřeno 2026-12-21, CODE-v4: u obrazů se sférou (Kenaz V4) je doplněk „one detail“ vypnutý (`v2/runar-character.js` ř. 918); u ostatních run se v2 neopravuje, nahradí ji V4; úhly × obraz žijí jako pokus P21 v `docs/kostra/pokusy.json`)*
