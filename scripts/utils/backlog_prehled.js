@@ -19,6 +19,17 @@ const STARI = 30;
 const LANES = [[/\bCODE-tune\b|\bRunar-tune\b|\[tune\]/, 'CODE-tune'], [/\bCODE-v4\b|\bRúnar V4\b|\bRunar-V4\b|\[v4\]/, 'CODE-v4'],
   [/\bCODE-read\b|\bRunar-read\b|\[read\]/, 'CODE-read'], [/\bCODE-tree\b|\[tree\]/, 'CODE-tree'], [/\bCODE-web\b|\[web\]/, 'CODE-web'],
   [/\bCowork\b/, 'Cowork']];
+// 2026-12-21 (CODE-tune, úklid BACKLOGu): lane bral první lane z POŘADÍ výš, která se v položce vyskytla — položka stromu s větou „do
+// aplikace přes CODE-tune“ tak spadla pod CODE-tune, předávka „CODE-read lab → CODE-tune“ pod CODE-tune jen náhodou. Teď: výslovné
+// „vede <lane>“ (zapíše ho úklid, když lane přiřadí) vyhrává; jinak lane jmenovaná v textu NEJDŘÍV, jak říká hlavička přehledu.
+const VEDE = /\bvede (CODE-(?:tune|v4|read|tree|web)|Cowork)\b/;
+function laneZ(t) {
+  const v = t.match(VEDE);
+  if (v) return v[1];
+  let lane = '—', kde = Infinity;
+  for (const [re, jm] of LANES) { const m = t.match(re); if (m && m.index < kde) { kde = m.index; lane = jm; } }
+  return lane;
+}
 const OWNER = /čeká na ownera|ceka na ownera|pro ownera|\(owner\)|owner rozhodne|na volbu ownera|\*\*OWNER/i;
 
 function polozky(text) {
@@ -35,7 +46,7 @@ function polozky(text) {
     let nazev = (b ? b[1] : t.replace(/^- \[ \]\s*/, '')).replace(/[`*]/g, '').replace(/\s+/g, ' ').trim();
     if (nazev.length > 110) nazev = nazev.slice(0, 107) + '…';
     const data = (t.match(/20\d\d-\d\d-\d\d/g) || []).sort();
-    const lane = (LANES.find(([re]) => re.test(t)) || [null, '—'])[1];
+    const lane = laneZ(t);
     out.push({ radek: i + 1, oddil, nazev, posledni: data.length ? data[data.length - 1] : null, lane, owner: OWNER.test(t) });
   }
   return out;
@@ -50,7 +61,7 @@ function sloz(text, dnes) {
   p.forEach((x) => { poLane[x.lane] = (poLane[x.lane] || 0) + 1; });
   const zluta = p.filter((x) => stari(x.posledni) === null || stari(x.posledni) > STARI).length;
   const L = ['# Přehled otevřených položek BACKLOGu (GENEROVANÉ — needitovat; `node scripts/utils/backlog_prehled.js --zapis`)', '',
-    'Skládá se z `' + ZDROJ + '` (otevřené `- [ ]`). Lane = první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.',
+    'Skládá se z `' + ZDROJ + '` (otevřené `- [ ]`). Lane = výslovné „vede <lane>“, jinak první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.',
     '🟡 = bez data, nebo starší než ' + STARI + ' dní. Položku měň v BACKLOGu, tenhle soubor se přeskládá sám (pre-commit).', '',
     '**Celkem ' + p.length + ' otevřených** · ' + Object.keys(poLane).sort().map((k) => k + ' ' + poLane[k]).join(' · ') + ' · 🟡 ' + zluta, '',
     '## Čeká na ownera (' + p.filter((x) => x.owner).length + ')', '| lane | naposledy | dní | položka | oddíl | řádek |', '|---|---|---|---|---|---|'];
@@ -79,6 +90,9 @@ if (require.main === module) {
     const s = sloz(t, '2026-12-20');
     chk('4. stará položka 🟡, čerstvá ne', /\| CODE-v4 \| 2026-01-01 \| 353 🟡 \|/.test(s) && /\| CODE-tune \| 2026-12-20 \| 0 \|/.test(s));
     chk('5. souhrn počtů', /\*\*Celkem 3 otevřených\*\*/.test(s));
+    const q = polozky('## C\n- [ ] **Strom** (CODE-tree, 2026-10-09) do aplikace přes CODE-tune\n- [ ] **Předávka** CODE-read → CODE-tune, vede CODE-web\n');
+    chk('6. lane = první jmenovaná v textu, ne první z pořadí', q[0].lane === 'CODE-tree');
+    chk('7. výslovné „vede“ vyhrává', q[1].lane === 'CODE-web');
     ok.forEach(([j, v]) => console.log((v ? 'OK    ' : 'FAIL  ') + j));
     process.exit(ok.every(([, v]) => v) ? 0 : 1);
   }
