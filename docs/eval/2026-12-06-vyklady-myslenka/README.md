@@ -1382,7 +1382,7 @@ Semínka napětí ze staré banky runy dne už lab vytěžil 2026-12-20 (záznam
 | G4 | *„Stitek by byla predem pripravena nabidka a uzivatrl muze kloknout jen na jednu moznost. Super pro premium!“* · *„Jen me napada budeme rikat prace, work? … Jen bych nechtel aby to bylo vylozene vztazeno jen na nucenou praci.“* · *„Do prace nemusime davat vztahy v peaci jelikoz to jsou prave relationships. Takze prace je spis o tom tvori. O kreativite. … Kde to cloveka omezuje nebo otevira pri tvorbe at myslove nebo manualni.“* | štítky oblastí pod Lucernou 1, jen jeden; „Work & Making“, pak „Making / Craft & Making / Creating & Building“ | souhlas. Oblast „práce“ = **tvoření** (rukama i hlavou), lidé v práci patří do vztahů. Jméno EN rozhodne owner; IS napsat islandsky od začátku, ne překladem |
 | G5 | *„Vsechny tyhle skupiny muzou mit svoje podskupiny … Stejne jako kazda runa nebo skupiny run miri na neco jineho … zalezi na tom co z te runy a tedy i sfery vychazi!“* · na kritiku *„V kritice mas pravdu! Souhlasim s navrhem jaknz.toho vzit do dobre.“* | jeden společný slovník ~6 oblastí (Vztahy · Tvoření · Směr a rozhodnutí · Já a zvyky · Tělo a energie · Zázemí a zdroje); každá sféra si vybere 2–3; podskupiny v rozhraní ne | souhlas. Pozor: karta má dnes **pět** jevišť (H118); šestou „Zázemí a zdroje“ přidal Gemini — owner souhlasil s návrhem jako celkem, ne výslovně s ní. Kde to bydlí: oblasti sféry jako pole v hesle runy (sféra → 2–3 oblasti) |
 | G6 | ke staré bance runy dne (snímky z appky): *„Ta uplne prvni je slis jem definice runy jako takove a je zbytecna pro.denni runu. Clovek si ji ma najit ve statickych runach. Denni runa ma mit navaznost na sfery … Mame jich asi 3x25 nebo dokonce vic. Dalo by se to nejak pouzit.“* · Mannaz *„Napriklad 3 veta je jak ze zivota! Uplne miri na samotne nitro mnoha lidi.“* · *„Ano taky si myslim.ze ty vety maji porad velky potencial jen je umet poradne vyuzit.“* | rozebrat banku: věta „too much / too little“ → heslo oddíl 5 · střed → sféra, napětí, Zrcadlo · spodek → Lucerna 2 nebo jednověté V4 runa dne; vyhodit definice, pojistky (*not a claim*, *may not be the part that speaks to you*) a obaly (*you may*, *on a day like this*) | souhlas se směrem. Doplněk: pojistky do textů dostal **prompt v2** (test odmítnutí v zadání) — ve V4 je odstraní psaní předem, ne další zákaz. Stará banka je **původ**, ne zdroj (KOSTRA „Sources by kind of work“): každý kus jde do hesla až s ownerovým ✅, jako semínka napětí (H199) |
-| G7 | *„Takhle si.myslim, ze by nase mimdfulness mela fungovat!“* (k Lucerně 2 Mannazu: *Company quietly changes how a person sees themselves. … what happens if it is only noticed without deciding what it means?*) · *„Ma.to byt mimdfulness tak to muzeme udelat jako zamereni na to co si ma z toho dnes odnest. Tes nebo az se to objevi zni rozumne.“* | Lucerna 2 bez *today*: kotva **„right now“** u vnitřního napětí, **„next time / when …“** u napětí s druhými lidmi | souhlas. Dvě výhrady: (a) *„what happens if it is only noticed“* je na hraně skryté rady (slepý čtenář E5) — ať ji přečte; (b) **„co si z toho odnést“ je definice ✦** (H210). Premium ✦ nemá (má Zrcadlo, H188), takže Lucerna 2 u Premium převezme i „co si odnese“ — to je dobře, jen to má karta říct, jinak se ✦ a Lucerna 2 budou psát jako dvojí totéž |
+| G7 | *„Takhle si.myslim, ze by nase mimdfulness mela fungovat!“* (k Lucerně 2 Mannazu: *Company quietly changes how a person sees themselves. … what happens if it is only noticed without deciding what it means?*) · *„Ma.to byt mimdfulness tak to muzeme udelat jako zamereni na to co si ma z toho dnes odnest. Tes nebo az se to objevi zni rozumne.“* | Lucerna 2 bez *today*: kotva **„right now“** u vnitřního napětí, **„next time / when …“** u napětí s druhými lidmi | souhlas. Dvě výhrady: (a) *„what happens if it is only noticed“* je na hraně skryté rady (slepý čtenář E5) — ať ji přečte; ~~(b) „co si z toho odnést“ je definice ✦ … Lucerna 2 u Premium převezme i „co si odnese“~~ — **překonáno, ❌ owner 2026-12-21** (oddíl 38.1): Lucerna 2 je mindfulness a nic jiného; s ✦ nemá nic společného |
 
 ### 37.3 Co z toho plyne pro výklady (moje doména)
 1. **Výklad = místo, kde člověk přichází se svou situací** (G3). Single zůstane bez vstupů; otázka nebo situace před čtením (H155) se tím stává
@@ -1407,8 +1407,72 @@ Semínka napětí ze staré banky runy dne už lab vytěžil 2026-12-20 (záznam
 - **Jeden zápis oblastí pro single i výklady:** pole „oblasti“ u sféry v hesle runy slouží zároveň štítkům pod Lucernou 1 (single, 2. vlna) i výběru
   sféry ve výkladu (37.3 bod 2) — jedna informace, dvě použití, nic se nepíše dvakrát.
 - **Lucerna 1 a Lucerna 2 dostanou každá jinou práci** a nic neopakuje Zrcadlo: Zrcadlo = proč to dře · Lucerna 1 = podle čeho to člověk pozná ·
-  Lucerna 2 = zastavení teď nebo až to přijde (a u Premium i to, co si odnese).
+  Lucerna 2 = zastavení teď nebo až to přijde. ~~(a u Premium i to, co si odnese)~~ — překonáno, owner 2026-12-21 (oddíl 38.1).
 - **Šev věty 3 vyřešit dřív, než se napíše Hagalaz** — jinak se do 24 run zkopíruje.
 
 **Hranice:** Gemini měl pět souborů, ne karty ani záznam pokusů; čtyři jeho tvrzení jsem ověřil v kódu a kartách, ostatní jsou směr.
 Ownerova slova G1–G7 nejsou v registru; zápis do registru dělá jeho vlastník.
+
+## 38. Ownerovy odpovědi na oddíl 37 a co z nich plyne (2026-12-21)
+**Owner (doslova, k bodům zprávy z oddílu 37):**
+- k Lucerně 2 a ✦ (bod 2): *„tak jinak, at se to nezamota. lucerna 2 je mindfulness a ne jinak! to ze si z toho clovek neco odnese nema nic spolesneho s myslenkou!!!“*
+- k šesté oblasti (bod 2): *„nevim co si pod ni predstavit abych byl uprimny. nabizi neco noveho nebo staci 5?“*
+- k švu věty 3 × Zrcadlo (bod 3): *„muzeme generovat vsechny vety, ale modelu rekne co ma delat. kdyz mu rekneme zachovej 1 vertu jak je asi stim nic neudela. kritika, jde to jeste lepe?“*
+- k oblastem u sféry pro single i výklad (bod 4): *„ok to zni dobre.“*
+- k R-20 (bod 7): *„nevim uplne o co jde? jaky vyklad?“*
+
+### 38.1 Lucerna 2 a ✦ — moje chyba, opravená
+Spojil jsem je přes slovo „odnést“. Platí karty: Lucerna 2 = mindfulness (H214, T27), ✦ = výrok, co si člověk ze čtení odnese (H210).
+„Co si má dnes odnést“ v G7 je zaměření pozornosti, tedy mindfulness, ne ✦. Lucerna 2 u Premium práci ✦ nepřebírá. V 37.2 (G7) a 37.5
+přeškrtnuto jako překonané. Karta Lucerny (`lucerna.md`, řádek Lantern 2) ani registr (H219) tu chybu nemají.
+
+### 38.2 Šestá oblast „Zázemí a zdroje“: co nabízí
+- Gemini ji přidal „pro runy typu Fehu/Othila“ (rozhovor afe6im7CImq0, jeho kritika podskupin oblastí, G5). Myslí **hmotný základ života: peníze, věci, domov,
+  co člověk zdědil**.
+- Pět jevišť karty (H118: vztahy · práce a tvoření · směr a rozhodnutí · já a moje zvyky · tělo a energie) to nemá. Od G4 (práce = tvoření,
+  ne nucená práce, ne vztahy v práci) z práce vypadly i peníze a jistota, které práce dává; dnes nemají kam.
+- Doklad v datech: semínka napětí Fehu *wealth kept safe × wealth put to use* · *caring for what one has × fear of losing it* · *having enough ×
+  feeling that it is enough* a Othaly *carrying the inheritance on × setting part of it down* · *questioning what was handed down × keeping one's
+  sense of home* (`docs/runy/fehu.zkouseno.md`, `docs/runy/othila.zkouseno.md`). Do pěti oblastí se vejdou jen násilím (peníze do zvyků, domov do vztahů).
+- Pro výklady to váží víc než pro single: v single člověk vidí jen 2–3 oblasti své sféry, ve výkladu vybírá z celého slovníku **před**
+  losováním (38.4). Kdo přijde s otázkou o penězích nebo bydlení, v pěti oblastech nemá kam kliknout.
+- Šestá oblast nepřidá nic na obrazovku single: sféra dál ukáže jen své 2–3 (T08).
+- Slabina je jméno: pod „Zázemí a zdroje“ si člověk nic nepředstaví (owner sám). Jméno má říct, co v oblasti je, např. *Domov a to, co mám*
+  (EN návrh *Home and what I have*; IS napsat islandsky od začátku, ne překladem).
+- **Návrh:** šest oblastí. Ověří to heslo Fehu a Othaly: najdou-li jejich sféry místo v pěti oblastech bez násilí, šestá odpadne.
+
+### 38.3 Šev věty 3 × Zrcadlo: kritika ownerova návrhu
+**Co dělá kód dnes** (`v2/runar-character.js`: `SFERY_VETY_POKYN`, `SFERY_VETY`, `_vetyPlan`): model už píše všechny čtyři věty sám a ke
+každé dostává pokyn a zdroj (věta 1 obraz vlastními slovy · věta 2 ze `z2` · věta 3 z losovaného pokračování `z3` · věta 4 otázka z napětí `n`).
+Šev tedy není v tom, kdo věty píše, ale **jaké napětí dostane věta 4**:
+- `n` u pokračování je vlastní text, ne napětí z hesla. Bota (sféra 3.1): pokračování *The steps get slower…* nese *the pace someone chose ×
+  the pace set by what was never looked at*, pokračování *The boot comes off, and on the palm lies one grain of sand.* nese *how little a thing is ×
+  how much it weighed*. Heslo Kenazu má pro 3.1a *going on while it can still be borne × stopping, and seeing how big it really is*. Obě
+  pokračování boty jsou přitom jen dvě strany 3.1a (jít dál × zastavit a podívat se).
+- Písek to už dělá dobře: obě jeho pokračování nesou totéž napětí *going on with it, or stopping to look*.
+- Zrcadlo, ✦ i Lucerna 2 se píšou k napětí z hesla (H208), takže se s větou 4 rozejdou pokaždé, když pokračování nese jiný text napětí.
+
+**Silné na ownerově návrhu:** řešení je v tom, co modelu řekneme, ne v dalších textech. Moje druhá varianta z oddílu 37 (Zrcadlo ke každému
+pokračování) by texty znásobila (3 sféry × 2–3 pokračování × 25 run), stahuji ji.
+
+**Co jde líp:**
+1. **Věta 4 dostane napětí z hesla** (odkazem, např. Kenaz 3.1a), ne vlastní text u pokračování; pokračování nese jen značku, kterou stranu
+   napětí tentokrát ukáže. Věta 4, Zrcadlo, ✦ i Lucerna 2 pak stojí na jednom napětí z jednoho místa (§20) a sedí na každé pokračování.
+   Pole `n` u pokračování zmizí, nový text nepřibude.
+2. **Věta 1 kódem, ne pokynem „zachovej“:** hotovou větu obrazu postaví na začátek appka a model ji dostane jen jako souvislost, píše věty 2–4.
+   Owner má nejspíš pravdu, že model větu nechá (vstup bere doslova, `kostra/slova-pro-model.md` body 1 a 11), ale „nejspíš“ je
+   pravděpodobnost a kód je jistota zadarmo (§30). Islandská věta zůstane přesně taková, jakou ji ověřily nástroje. Cena: stejný obraz
+   začne pokaždé stejně, jako karta tarotu; jiné čtení dá pokračování a věty 2–4. Mění to řádek karty single „1 entry gate“
+   (*the model may only adjust it*).
+3. **Hlídá stroj:** každé pokračování musí ukazovat na schválené napětí v hesle, jinak commit neprojde. Bez toho se šev vrátí s Hagalazem.
+
+**Proti sobě:** napětí v hesle je psané pro pisatele, `n` bylo laděné pro čtení (H206) a co dostane sol, objeví se ve výstupu
+(`slova-pro-model.md` bod 1). Je možné, že věta 4 z napětí hesla zní hůř → měřit na Kenazu, než se to rozhodne.
+**Hranice:** přečtený kód a heslo, nic nevolané modelem. Rozhoduje CODE-v4 s ownerem (jejich V-18).
+
+### 38.4 R-20: co je „výklad“
+Výklad = čtení víc run najednou: Norny (3 runy), Kříž (5), Podkova (7), Yggdrasil (9) (`RUNAR_SPREADY.md`). Single je jedna runa.
+R-20 je totéž co druhá odrážka bodu 4, kterou owner schválil (*„ok to zni dobre“*); R-17 se tím zodpovídá taky. Příklad jen pro představu
+(oblasti sfér Kenazu nejsou rozhodnuté): člověk otevře Norny, klikne „Vztahy“, vylosují se tři runy, prostřední je Kenaz → čte se jeho
+sféra s lidmi (3.3 Keeping the Flame, oheň na pláži), ne sféra tvoření (3.2). Nemá-li oblast žádná sféra středové runy, vybere Rúnar
+(🔶 návrh, owner neviděl). Zapsáno do karty výkladů jako směr.

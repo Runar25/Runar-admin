@@ -1,6 +1,6 @@
 # CODE-read — stav
-**Aktualizováno:** 2026-12-20 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-20
+**Aktualizováno:** 2026-12-21 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
+**Poslední číslo otázky:** R-21
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -9,8 +9,8 @@
   týdenní měření do 2026-12-27; ověření 87 zavřených labů (oddíl 9).
 
 ## Další krok
-- Lab výkladů 37 (rozhovor s Gemini 2026-12-21): ownerova slova G1–G7 předána k zápisu do registru; R-17 má návrh odpovědi (oblast sféry vybere sféru středu).
-- Výklady (lab 36): čeká na R-17 až R-19; pak vazby Hagalazu, Gebo a Jery ke Kenazu ve 2–3 zněních, až budou mít napětí.
+- Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
+- Výklady (lab 36): čeká na R-18, R-19 a R-21; pak vazby Hagalazu, Gebo a Jery ke Kenazu ve 2–3 zněních, až budou mít napětí.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
@@ -18,12 +18,15 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- **R-17** (2026-12-20, lab výkladů 36) Kdo vybere sféru a napětí středové runy výkladu: Rúnar losem, otázka před čtením, nebo člověk po vylosování?
 - **R-18** (2026-12-20, lab výkladů 36) Má střed výkladu stát na obrazu své sféry z knihovny single? Zkusil bych to vedle výkladu bez obrazu.
 - **R-19** (2026-12-20, lab výkladů 36) Zní T4 a T5 tak, jak má výklad V4 znít?
-- **R-20** (2026-12-21, lab výkladů 37) Má výklad začínat volbou oblasti (Vztahy, Tvoření, …), podle které Rúnar vybere sféru středové runy?
+- **R-21** (2026-12-21, lab výkladů 38.2) Šestá oblast pro volbu před výkladem, pojmenovaná podle toho, co v ní je (peníze, věci, domov, dědictví), např. *Domov a to, co mám*?
 
 ## Zodpovězeno
+- **R-17, R-20** (sféra středové runy; výklad začíná volbou oblasti) → owner 2026-12-21 k bodu 4 *„ok to zni dobre“*; k R-20 *„nevim uplne o co jde?
+  jaky vyklad?“* → vysvětleno (lab 38.4: je to totéž co bod 4). Karta výkladů, řádek „sphere of the centre rune“, ➜ směr.
+- Lab 37: *„lucerna 2 je mindfulness a ne jinak! to ze si z toho clovek neco odnese nema nic spolesneho s myslenkou!!!“* → můj výrok „Lucerna 2
+  u Premium převezme práci ✦“ přeškrtnut (lab 38.1). Bod 3 (šev věty 3) → ownerův návrh a moje kritika předány CODE-v4 k V-18.
 - **R-1** (2026-12-19) třetí kolo výkladu tří run? → owner 2026-12-20 *„proč, dokud není hotový Kenaz?“* — staženo, výklady čekají na single.
 - **R-2–R-10** → owner 2026-12-20 *„vše ano“*, k bodu 20 *„předělat aby to neodporovalo pravidlu“*, k napětím *„3 sceny 1,2 napeti zatim staci.
   udelat vsechny runy a nabalovat postupne“* (rozhovor s Gemini). Předáno CODE-v4 i s mým čtením a úpravami Gemini (2026-12-20).
