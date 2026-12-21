@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-21 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-18
+**Poslední číslo otázky:** V-20
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
@@ -18,11 +18,11 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
-- **V-15** (2026-12-21, lab jádra §22) Pevné znění otázky k obrazu: *What can a person picture under „…“ in their own life?* — platí?
-- **V-17** (2026-12-21, H219, lab jádra §22) Lucerna 2 konvice: místo *Urgency and importance…* dát *What hurries and what matters often arrive in the same voice.*?
-- **V-18** (2026-12-21, H219, lab jádra §22) Šev věty 3 × Zrcadlo: pokračování věty 3 jen uvnitř napětí sféry, nebo Zrcadlo psát k pokračování?
+- **V-19** (2026-12-21, lab jádra §23) Vrchol: jeho napětí *what is now seen, and what will be done with it* nesedí na 3.1a ani 3.1b — přidat ho jako 3.1c, nebo pokračování vrcholu přepsat do 3.1b (říct, co bylo vidět, nebo mlčet)?
+- **V-20** (2026-12-21, lab jádra §23) Smím pustit malé měření produkčním modelem: Kenaz, 3 obrazy × 2 varianty (dnes × věta 1 vložená appkou), 12 čtení?
 
 ## Zodpovězeno
+- (2026-12-21) V-15 ano, V-17 = jeho odpověď Gemini (Lucerna 2 „What hurries and what matters…“, #179), V-18 pokračování jen uvnitř napětí sféry (H220).
 - (2026-12-21) V-16 stažena: owner chtěl nálezy napřed prověřit; prověřené, nic nového do karet (rejstřík Gemini, lab jádra §22).
 - (2026-12-21) V-6: „6. ano“ (H218) — čtení na konvici s obecnou Lucernou 1 a Lucernou 2 #178 je vzor první vlny. Bod 10 = předpoklad k definici (karta sfér a obrazů).
 - (2026-12-20) V-12, V-13, V-14: vrchol na pochodni, písek I, mokré poleno před volbou — v appce v5.57; T27 mindfulness, T28 pohyby (H217).

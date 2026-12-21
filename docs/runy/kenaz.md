@@ -208,7 +208,7 @@ Texts the owner approved, as written in the record of tries (row number in brack
 - **✦:** *What waits until later still takes a place in your day.* (#117) · *Seeing one step ahead is often enough to take it.* (#170)
 - **rune of the day:** *In the dark, a thing is free to be any size.* (#126) · *The fire everyone gathers at is the easiest one to leave unfed.* (#127) · *What does a light lose when another is lit from it?* (#128)
 - **Mirror:** *While a thing is in motion, direction and shape are easy to change; once it sets, every change costs far more* (#138) · *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and some of them cannot wait. A thought set down halfway does not always come back the same.* (#171)
-- **Lantern:** *Outside pressure for a quick close, inside room to keep it open* (#141) · *Which postponed thing takes the most quiet out of today?* (#142) · *What comes into view when you look just one step ahead?* (#173) · *Urgency and importance often arrive in the same voice. What is pulling at you right now, before anything is done about it?* (#178)
+- **Lantern:** *Outside pressure for a quick close, inside room to keep it open* (#141) · *Which postponed thing takes the most quiet out of today?* (#142) · *What comes into view when you look just one step ahead?* (#173) · *What hurries and what matters often arrive in the same voice. What is pulling at you right now, before anything is done about it?* (#179)
 *[end of generated]*
 
 ## 9. Beside other runes (for spreads) 🔶

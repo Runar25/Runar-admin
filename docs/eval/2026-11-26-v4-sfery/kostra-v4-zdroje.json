@@ -2761,6 +2761,42 @@
      "otázka"
     ]
    }
+  },
+  "H220": {
+   "typ": "rozhodnutí",
+   "overeno": "„15. ano“ = pevné znění otázky k obrazu (V-15); „17. … jak jsem mu odpoveedl?“ = owner odkazuje na svou odpověď Gemini ve výměně 16 (afe6im7CImq0): k větě Gemini „What hurries and what matters often arrive in the same voice.“ napsal „Tohle urcite zni lepe. Oba priklady jsou dobre jak spis ne a jak spis ano“ — ověřeno v rozhovoru 2026-12-21 (Gemini tam navrhl lidštější znění místo „urgency and importance“); „18. pokracovani jen uvnitr napeti sfery“ = V-18.",
+   "otazka": "15: is the fixed wording of the image question valid? 17: replace 'Urgency and importance…' in the kettle Lantern 2 with 'What hurries and what matters…'? 18: should continuations of sentence 3 stay inside the sphere's tension, or should the Mirror be written for each continuation?",
+   "vyklad": "Decision. (15) The fixed question under an image is: 'What can a person picture under \"<the moving part>\" in their own life?' (16 to 18) The kettle Lantern 2 becomes 'What hurries and what matters often arrive in the same voice. What is pulling at you right now, before anything is done about it?'; the earlier 'Urgency and importance…' stays as the example of how rather not, beside the new one as how rather yes, because seeing the difference matters. (18) A continuation of sentence 3 stays inside the tension of its sphere: it does not open a tension of its own, so the Mirror written for that tension fits every continuation.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "9e81eb2742e8",
+    "kde": [
+     "2026-12-21 22:57 session 5a1dff14",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 16 (2026-12-21)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
+  },
+  "H221": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera CODE-read 2026-12-21 22:51 (session 19d97179), čtena celá přes citace_ownera; odpovídá na body labu výkladů 37: (1) Lucerna 2 jako „co si odnést“ = ✦ — zamítnuto; (2) šestá oblast Gemini — otázka; (3) šev věty 3 × Zrcadlo a věta 1 — směr a otázka po kritice; (4) oblasti sféry v hesle — ano; (7) nejasné, vysvětleno.",
+   "otazka": "CODE-read's points: Lantern 2 as 'what to take away' takes over the thought for Premium; Gemini's sixth area 'Home and resources'; the seam of sentence 3 and the Mirror (the model writes all sentences); areas of a sphere kept in the rune entry, serving both the labels under Lantern 1 and the centre-rune sphere in spreads.",
+   "vyklad": "Decision and direction. Lantern 2 is mindfulness and nothing else; what a person takes away has nothing to do with the thought ✦, so Lantern 2 never takes over the work of ✦. Whether a sixth area adds anything beyond the five is open. The model may write all the sentences; what decides is what it is told to do: an instruction such as 'keep sentence 1 as it is' probably does nothing, so the owner asks for criticism and a better way. The areas of a sphere live in the rune entry and serve both single (labels) and spreads.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "24f72c065db9",
+    "kde": [
+     "2026-12-21 22:51 session 19d97179"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }
