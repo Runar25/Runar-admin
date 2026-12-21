@@ -1439,6 +1439,9 @@ přeškrtnuto jako překonané. Karta Lucerny (`lucerna.md`, řádek Lantern 2) 
 - Šestá oblast nepřidá nic na obrazovku single: sféra dál ukáže jen své 2–3 (T08).
 - Slabina je jméno: pod „Zázemí a zdroje“ si člověk nic nepředstaví (owner sám). Jméno má říct, co v oblasti je, např. *Domov a to, co mám*
   (EN návrh *Home and what I have*; IS napsat islandsky od začátku, ne překladem).
+- Proti (stará session Runar-read): peníze táhnou text k radě (T03); na start by stačilo pět a šestou přidat, až některá sféra nenajde
+  svou oblast. Odpověď: zákaz rady (T03) hlídá text v každé oblasti stejně (vztahy k radě táhnou taky), oblast sama radu nepřináší;
+  rozhoduje výklad, kde člověk vybírá z celého slovníku dřív, než se nějaká sféra ukáže.
 - **Návrh:** šest oblastí. Ověří to heslo Fehu a Othaly: najdou-li jejich sféry místo v pěti oblastech bez násilí, šestá odpadne.
 
 ### 38.3 Šev věty 3 × Zrcadlo: kritika ownerova návrhu
@@ -1456,9 +1459,10 @@ každé dostává pokyn a zdroj (věta 1 obraz vlastními slovy · věta 2 ze `z
 pokračování) by texty znásobila (3 sféry × 2–3 pokračování × 25 run), stahuji ji.
 
 **Co jde líp:**
-1. **Věta 4 dostane napětí z hesla** (odkazem, např. Kenaz 3.1a), ne vlastní text u pokračování; pokračování nese jen značku, kterou stranu
-   napětí tentokrát ukáže. Věta 4, Zrcadlo, ✦ i Lucerna 2 pak stojí na jednom napětí z jednoho místa (§20) a sedí na každé pokračování.
-   Pole `n` u pokračování zmizí, nový text nepřibude.
+1. **Každé pokračování nese odkaz na jedno napětí z hesla** (např. Kenaz 3.1a); jeho `n` zůstane jako užší podoba téhož napětí, laděná pro
+   čtení (H206). Zrcadlo, ✦ i Lucerna 2 se vyberou podle odkazu, takže sedí na každé pokračování a věta 4 se s nimi nerozejde (§20).
+   Nový text nepřibude, laděná znění zůstanou. (Tuhle podobu navrhla stará session Runar-read; je lepší než moje první, ve které věta 4
+   dostávala přímo znění z hesla a `n` mizelo — to by riskovalo horší větu 4, viz „Proti sobě“.) U boty obě `n` sedí pod 3.1a.
 2. **Věta 1 kódem, ne pokynem „zachovej“:** hotovou větu obrazu postaví na začátek appka a model ji dostane jen jako souvislost, píše věty 2–4.
    Owner má nejspíš pravdu, že model větu nechá (vstup bere doslova, `kostra/slova-pro-model.md` body 1 a 11), ale „nejspíš“ je
    pravděpodobnost a kód je jistota zadarmo (§30). Islandská věta zůstane přesně taková, jakou ji ověřily nástroje. Cena: stejný obraz
@@ -1467,7 +1471,10 @@ pokračování) by texty znásobila (3 sféry × 2–3 pokračování × 25 run)
 3. **Hlídá stroj:** každé pokračování musí ukazovat na schválené napětí v hesle, jinak commit neprojde. Bez toho se šev vrátí s Hagalazem.
 
 **Proti sobě:** napětí v hesle je psané pro pisatele, `n` bylo laděné pro čtení (H206) a co dostane sol, objeví se ve výstupu
-(`slova-pro-model.md` bod 1). Je možné, že věta 4 z napětí hesla zní hůř → měřit na Kenazu, než se to rozhodne.
+(`slova-pro-model.md` bod 1); proto bod 1 `n` nechává. Přečetl jsem každé dnešní `n` proti heslu (sféra obrazu podle `RUNE_IMAGES`, 12. sloupec):
+písek a bota → 3.1a · lžíce → 3.2b · tužka → 3.2a · konvice → 3.3c · oheň (všechna tři) → 3.3b · plamen → 3.3d, které v první vlně
+čeká (H208) · **vrchol** *what is now seen, and what will be done with it* nesedí čistě pod 3.1a ani 3.1b: je to znění M7 z hesla (význam,
+ne napětí sféry) — tady se odkaz musí rozhodnout, nejblíž je 3.1b. Čtení jednoho autora, ne slepé.
 **Hranice:** přečtený kód a heslo, nic nevolané modelem. Rozhoduje CODE-v4 s ownerem (jejich V-18).
 
 ### 38.4 R-20: co je „výklad“
