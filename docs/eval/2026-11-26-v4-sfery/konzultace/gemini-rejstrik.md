@@ -1,0 +1,76 @@
+# Rejstřík ownerových konverzací s Gemini — co z nich máme a co zapadlo
+
+**Vlastní jen:** seznam všech odkazů na konverzace s Gemini, které owner poslal v sessions Claude Code, a nálezy, které do 2026-12-21 nebyly
+zapsané v kartách. **Podklad, ne platný stav:** co platí, je v kartách kostry; nález odsud platí, až ho owner schválí a dostane řádek karty.
+**Proč (H218, 2026-12-21):** owner: *„to je presne to co jsem nechtel, aby nas uzitecne veci zapadli a zustali zapomenuty … projdi vsechny
+konvercaze gemini se mnou a hledej vsechno zajimaveho co by se nam mohlo hodit!“* Všech 45 konverzací přečteno 2026-12-21 (Rúnar V4,
+pět čtenářů po devíti). Rozhovory se sem neopisují (owner: celé se neukládají), jen co si z nich bereme.
+**Nový odkaz:** přidat řádek hned při prvním čtení. `python -X utf8 scripts/utils/gemini_rejstrik.py` vypíše ownerovy odkazy z přepisů, které tu chybí.
+
+## Nezapsané nálezy (návrh, kam je dát; čeká na ownera V-16)
+| N | nález | z | stav 2026-12-21 | kam |
+|---|---|---|---|---|
+| N1 | **mokré dřevo jako zásah člověka do obrazu zevnitř**: nedozrálá myšlenka, unáhlený krok, dobrý úmysl, který proces napřed zbrzdí a zadýmí; kdo se cítí uvnitř obrazu, čtení si lépe osvojí (owner) | tu525HtOppu4 (12-03) | ✅ zapsáno 12-21: lab jádra §22, K61 | karta sfér a obrazů, řádek předpokladu |
+| N2 | **tři role v obraze:** místo (obraz) · čin člověka · runa (co střet odhalí); příklady pláž, vír, led, mlha | tu525HtOppu4 | NEZAPSÁNO jako pravidlo | karta sfér a obrazů (spolu s předpokladem H218) |
+| N3 | **fyzika × očištěná mechanika:** fyzika je zákulisí a kontrola, že obraz nelže; mechanika je jedna přenositelná věta pro Zrcadlo a ✦. Owner: *„mechanika je to, co je pro nás nejzajímavější … Rovnováha není trvalý stav“*. Redukci na 1–2 mechaniky na runu owner odmítl | U8dWtM0lzr3U (12-16) | ČÁSTEČNĚ | heslo runy, oddíl významu |
+| N4 | Kenaz **zadušení přebytkem** (víc hmoty, než unese vzduch, děj zastaví) a **nedosušené dřevo** (práce neudělaná na začátku se přesune dopředu a nabere váhu); proměnné Kenazu: poměr paliva a vzduchu, typ paliva, stav materiálu, šířka kužele | U8dWtM0lzr3U | NEZAPSÁNO | heslo Kenazu „in store“ |
+| N5 | **neutrální situační role** (host × hostitel, dva sousedé, kdo věc vyrobil × kdo ji přebírá) místo rodinných rolí | U8dWtM0lzr3U, u0qWtCzHbOe1 | NEZAPSÁNO | `pravidla-textu.json` (vymyšlené životy) |
+| N6 | čtyři kategorie obrazů a matice pokrytí (ne genderové škatulky) | U8dWtM0lzr3U | ČÁSTEČNĚ | karta sfér a obrazů, N17 |
+| N7 | **Lucerna 2 podle toho, co člověk klikl v Lucerně 1:** tělesná (tělo, návyky) · pozorovací (vztahy, práce) · směrová (směr, tichý přesah k sousední runě) | MJUqc3oiqQfm (12-14) | NEZAPSÁNO | karta Lucerny, čekající nápad |
+| N8 | dodávky zóny A: runa dne ve třech typech (světlý princip · bod zlomu · tichý převlek stínu); v DB 4–5 sfér, na obrazovce 3, přednostně nepřečtené | MJUqc3oiqQfm | ČÁSTEČNĚ | karta runy dne (POSTPONED) |
+| N9 | směr runy v Asku: ven (Kenaz) × dovnitř (Isa); BLANK nemá sféry, jeden pevný obraz; poměr 70/15/15 „chladný popis → ostrý řez“ | UQoQsdvvJ4aR, tu525HtOppu4 | NEZAPSÁNO | karta Lucerny / single |
+| N10 | pole **zakázaná útěcha** u těžkých run (co se nesmí slíbit) | Jrdw5T9seDYz | NEZAPSÁNO | heslo těžké runy (Hagalaz jako první) |
+| N11 | **Architekt → Textař:** jeden agent navrhne mechaniku a napětí, druhý píše větu; owner: *„musíme přijít na to, jak má agent tvořit obrazy“*; postup obrazu rozdělit na Psaní a Pitvu; test fyzikální reality | u0qWtCzHbOe1 (12-19) | NEZAPSÁNO | `docs/postup-obraz.md` |
+| N12 | otázka reflexivní × sugestivní: test **nulová premisa + přesný hrot**; škála významů pojmu a odlišení od 2–3 run (owner *„to je lepší“*); trojice význam tady · použití · hranice | u0qWtCzHbOe1 | ČÁSTEČNĚ | `pravidla-textu.json` (otázka), heslo runy |
+| N13 | tiché přepnutí druhu výkladu po dopsání otázky (debounce 500–700 ms, ruční volba má přednost); owner *„tohle by bylo uplne nejlepsi“* | Mopv9FV91Q9l (12-14) | ČÁSTEČNĚ | lab výkladů (pro jeho vlastníka) |
+| N14 | Týr a nápis *Mars Thingsus* z Hadriánova valu — **jen tvrzení Gemini, neověřené** | cXCHqxSTTRo6 | NEZAPSÁNO | heslo Tiwazu až po ověření (§23) |
+| N15 | Lucerna 1: interpretací je víc (owner: *„rozlišovat, nebo si to člověk najde sám?“*); přepínač intenzity / kompas nálady a třítýdenní stínový formát u životní runy; štítek tempa runy | 12-15 a 12-16 | NEZAPSÁNO | karty Lucerny a životní runy, čekající nápady |
+
+## Všechny odkazy (od nejstaršího)
+| poslal | odkaz | co z něj máme |
+|---|---|---|
+| 2026-11-18 | https://share.gemini.google/JEPDXK6hfxRL | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-11-23 | https://share.gemini.google/f9FH3IoiYHXH | přečteno 2026-12-21; nic nezapsaného nenalezeno (do 2026-12-21 bez stopy v repu) |
+| 2026-12-02 | https://share.gemini.google/UQoQsdvvJ4aR | mapovací klíč obrazu; směr runy v Asku ven × dovnitř (N9) |
+| 2026-12-02 | https://share.gemini.google/zwtvJUyOSQDO | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-03 | https://share.gemini.google/tu525HtOppu4 | emoce mimo čtení, **mokré dřevo = zásah člověka do obrazu**; role místo · čin člověka · runa (N1, N2) |
+| 2026-12-11 | https://share.gemini.google/NIvyoRTbbAFL | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-12 | https://share.gemini.google/bbnDu4iAjWWw | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-13 | https://share.gemini.google/KBE07v209Mh5 | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-13 | https://share.gemini.google/qZkxtAzc3Jyw | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-13 | https://share.gemini.google/UZfuJY7izQpw | sféry, obrazy, Zrcadlo, Lucerna 1/2 (zpracováno: `zdroj-gemini-sfery-vykladu-2026-12-10.md`); tatáž konverzace jako MJUq |
+| 2026-12-14 | https://share.gemini.google/MJUqc3oiqQfm | slepý čtenář A/B, encyklopedie ve dvou zónách; dodávky zóny A, Lucerna 2 podle kliknuté Lucerny 1 (N7, N8) |
+| 2026-12-14 | https://share.gemini.google/Jrdw5T9seDYz | vertikála encyklopedie; pole *zakázaná útěcha* u těžkých run (N10) |
+| 2026-12-14 | https://share.gemini.google/yWruSYdqaPdj | jazyk archetypu (zpracováno: `2026-12-14-encyklopedie-run/zivotni-runa.md`) |
+| 2026-12-14 | https://share.gemini.google/WAxxdIQua5YI | portrét Tiwazu, most k člověku (zpracováno: `zivotni-runa.md` 7, 8, 10.1) |
+| 2026-12-14 | https://share.gemini.google/Mopv9FV91Q9l | druhy výkladu, dekódování otázky, tiché přepnutí druhu (N13) |
+| 2026-12-14 | https://share.gemini.google/FCJlCc57fQ1I | Kompas jako jeden princip (zpracováno: lab výkladů, konzultace 2026-12-14) |
+| 2026-12-14 | https://share.gemini.google/cXCHqxSTTRo6 | šířka životní runy; Týr a nápis *Mars Thingsus* (N14, neověřený fakt) |
+| 2026-12-14 | https://share.gemini.google/HTrYsVHvnywj | zákulisí × jeviště, Rúnar necituje prameny (zpracováno) |
+| 2026-12-14 | https://share.gemini.google/ESHuc9dxPAuk | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-14 | https://share.gemini.google/9yWmQdvLQKKe | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-14 | https://share.gemini.google/6ZV5ARMwVoCC | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-14 | https://share.gemini.google/Bu8qZVpywVCY | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-14 | https://share.gemini.google/E3gOS6RqLa3g | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-14 | https://share.gemini.google/FGW0VM963XZm | přečteno 2026-12-21; nic nezapsaného nenalezeno (do 2026-12-21 bez stopy v repu) |
+| 2026-12-15 | https://share.gemini.google/dq3YMd17quPj | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-15 | https://share.gemini.google/tFKl2uB5uV6a | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-15 | https://share.gemini.google/CB0cnEd1jz9t | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-15 | https://share.gemini.google/T5yMeo3PFNqv | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-15 | https://share.gemini.google/vx29m74rd7oS | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-15 | https://share.gemini.google/bScWBduTJ2V3 | otevřený vějíř; owner: *„co si pod nim predstavujes“* — tatáž otázka jako H218 |
+| 2026-12-15 | https://share.gemini.google/MetAVp0x9GIz | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-15 | https://share.gemini.google/37ELZ738RVpX | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-15 | https://share.gemini.google/KzGvRInRuf2L | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-16 | https://share.gemini.google/U8dWtM0lzr3U | fyzika × očištěná mechanika; Kenaz zadušení přebytkem, nedosušené dřevo; neutrální role; kategorie obrazů (N3–N6) |
+| 2026-12-16 | https://share.gemini.google/vgRGP0UBsvV3 | přečteno 2026-12-21; nic nezapsaného nenalezeno (do 2026-12-21 bez stopy v repu) |
+| 2026-12-16 | https://share.gemini.google/EiXQSzP2QFy6 | životní runa Isa; *kde a kdy, ne proč* (částečně) |
+| 2026-12-18 | https://share.gemini.google/0bG0roBMGKRE | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-18 | https://share.gemini.google/4MQI4DiHFmCy | přečteno 2026-12-21; nic nezapsaného nenalezeno (do 2026-12-21 bez stopy v repu) |
+| 2026-12-19 | https://share.gemini.google/u0qWtCzHbOe1 | kritika jádra; Architekt → Textař; otázka s nulovou premisou (N11, N12) |
+| 2026-12-20 | https://share.gemini.google/VTzqB4bApUUf | přečteno 2026-12-21; nic nezapsaného nenalezeno |
+| 2026-12-20 | https://share.gemini.google/Rq3KWBIt5r6A | přečteno 2026-12-21; nic nezapsaného nenalezeno (do 2026-12-21 bez stopy v repu) |
+| 2026-12-20 | https://share.gemini.google/5ziSdv2tMtb5 | kritika obrazů a nápadů (lab jádra §19) |
+| 2026-12-20 | https://share.gemini.google/NGQD8joFmUjd | Lucerna 1 obecná, Lucerna 2 (lab jádra §20) |
+| 2026-12-20 | https://share.gemini.google/k4d1er2bjdGW | mindfulness (zapsáno T27, H217) |
+| 2026-12-20 | https://share.gemini.google/QRULwDKnl5ho | **tři situace pod mokrým polenem**, napětí polena (zapsáno H218, lab jádra §22); totéž zXopB6ga61tA |

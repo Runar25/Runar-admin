@@ -342,3 +342,28 @@ Počet vět: T28 — Zrcadlo asi tři pohyby, Lucerna dva; pohyb = věta nebo č
 Mokré poleno: *The fire is getting low, and the only log within reach is still wet.* — zastaví před volbou (přiložit mokré a riskovat kouř × čekat a riskovat vyhasnutí), napětí 3.3a; čtenář PASS (*running low with only an imperfect resource*). Owner: obraz se „rozvinul skoro sám“, když se ptáme, co reprezentuje — to je echo test postupu obrazu 3.4c; odpověď na „co to reprezentuje“ je obsah Zrcadla.
 Lucerna 2 konvice v4: *Urgency and importance often arrive in the same voice. What is pulling at you right now, before anything is done about it?* PASS (nestraní; *before anything is done about it* slabé postrčení).
 Do appky (H217): vrchol na pochodni K09 s *…one the dark had hidden*, písek I *You stop on the slope…*, mokré poleno — v5.57.
+
+## 22. Co si člověk může představit pod obrazem; znovu objevené staré (H218, 2026-12-21)
+**Výtka (owner, bod 3):** „slepý čtenář nedostane pravidla pisatele“ jsem v §21 podal jako nový poznatek Gemini, ale přijal jsem ho už v §8 (2026-12-19, kritika Gemini, 7.2 škrtnuto). Ani „mokré poleno nemá napětí“ nebylo nové: H208 bod 20 a záznam #77. Příčina: `uz_vime.js` jsem 12-20 pouštěl jen naoko (výstup uříznutý na první řádek, nebo hledání jen úzkých slov a filtrování grepem), takže rozhodnutí z §8 nevyšlo. Oprava: výstup se čte celý; všechny ownerovy konverzace s Gemini mají rejstřík s nálezy a stavem ([`../2026-11-26-v4-sfery/konzultace/gemini-rejstrik.md`](../2026-11-26-v4-sfery/konzultace/gemini-rejstrik.md)), který `uz_vime.js` prohledává; kontrolu, že žádný ownerův odkaz nechybí, dělá `scripts/utils/gemini_rejstrik.py`.
+
+**Co už bylo řečeno a zapadlo (proto definice stojí na tom, ne na novém nápadu):**
+- owner 2026-12-04 ke skládačce Kenazu: *„každé slovo, které používáme, musíme umět vysvětlit … my si položíme takovou otázku a musíme si na ni odpovědět a předvídat, co model řekne“* → tabulka **pevné místo + proměnná → co znamená**, u ohně *„mokré dřevo = snaha, která napřed kouří, protože materiál není připravený“* (`docs/eval/2026-12-01-kenaz-sfery/kenaz-skladacka.md` §2, Z2) a sloupce *má být · může být · co asi řekne model* (§3);
+- Gemini 2026-12-03 (https://share.gemini.google/tu525HtOppu4): mokré dřevo je zásah člověka do obrazu zevnitř; role **místo (obraz) · čin člověka · runa (co střet odhalí)**; mokré dřevo = *nedostatečně vyzrálá myšlenka, unáhlený krok, dobrý úmysl, který proces dočasně zbrzdí a zadýmí*; owner: kdo se cítí uvnitř obrazu, čtení si lépe osvojí;
+- Gemini 2026-12-16 (U8dWtM0lzr3U): Kenaz *zadušení přebytkem* (víc hmoty, než unese vzduch, oheň zastaví) a *nedosušené dřevo* = práce, která se neudělá na začátku, se přesune dopředu a nabere váhu;
+- owner 2026-12-15 k otevřenému vějíři: *„odpovez mi na stejnou otazku co si pod nim predstavujes“* (bScWBduTJ2V3) — stejná otázka jako dnes;
+- Gemini 2026-12-20 (QRULwDKnl5ho): tři situace pod mokrým polenem (níž).
+- postup obrazu 3.4 (c) echo (owner 2026-12-19): soudce odpoví, *which situation from ordinary life it reminds you of* — tatáž otázka zvenku, jen bez pevného znění a bez zapsané odpovědi u obrazu.
+
+**Definice (bod 10, předpoklad, zapsaný jako řádek karty sfér a obrazů):** obraz má pevné místo a jednu **pohyblivou část**, obvykle čin člověka. Pod obrazem stojí odpověď na jednu pevnou otázku: *co si člověk může představit pod* tou částí ve svém životě. Ne *co představuje* (to chce jeden význam a zavře projekci). Odpověď: 2–3 všední situace z různých částí života, kde se děje totéž fyzikálně, co je v sázce, a dvě férové strany volby. Znění otázky je jedno pro všechny obrazy, protože každé slovo mění odpověď modelu (jako u Ask, kde čtení s vlastní otázkou drželo 0,79 proti 1,69 Asku s pravidly, lab výkladů oddíl 13). Pracovní EN znění k potvrzení (V-15): *What can a person picture under „the wet log“ in their own life?* Do textu čtení se nevypisuje.
+
+**Vyplněno pro K61** *The fire is getting low, and the only log within reach is still wet.*
+| pole | obsah |
+|---|---|
+| pevné místo | oheň, který slábne |
+| pohyblivá část | jediné poleno po ruce je mokré (přiložit ho, nebo ne) |
+| v sázce | teplo, které ještě zbývá |
+| co si člověk může představit | (a) polovičatý nebo předčasný krok — nedotažený nápad, vynucená omluva, práce jen aby se něco dělalo — který napřed ubere tomu, co funguje (QRUL; tu525 „unáhlený krok“; Z2 „materiál není připravený“) · (b) krok, který dlouhodobě dává smysl, ale teď bere z posledních rezerv (QRUL) · (c) krok správným směrem, jehož první odezva je odpor, syčení, ochladnutí (QRUL; tu525 „dobrý úmysl, který zbrzdí a zadýmí“) |
+| dvě strany (3.3a) | přiložit jediné, co je po ruce, i když ubere žár × nechat oheň bez paliva, než se najde suché |
+| co asi řekne model (riziko) | útěcha „it will dry and burn“ (rada, slib) nebo tvrzení o čtenáři „you are adding wet wood“ (owner odmítl, EM:14) |
+
+**Zkouška (až po V-15, bez API):** je to echo z postupu obrazu 3.4 (c) (*which situation from ordinary life it reminds you of*, owner 2026-12-19 „ok, do it“), jen zaostřené na pohyblivou část a v pevném znění; nová je jen předem zapsaná odpověď u obrazu. Totéž u K09 pochodně a K72 konvice; slepý čtenář (subagent) dostane jen obraz a otázku, bez našich řádků; shoda jeho situací s našimi = obraz nese napětí, nesoulad = pohlednice nebo jiná runa. Produkční model v další fázi (owner).

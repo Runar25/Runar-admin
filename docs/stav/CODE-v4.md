@@ -1,13 +1,14 @@
 # CODE-v4 — stav
-**Aktualizováno:** 2026-12-20 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-14
+**Aktualizováno:** 2026-12-21 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
+**Poslední číslo otázky:** V-16
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
 - Hotovo poznám ze `docs/kostra/stav-run.md` (skládá stroj): u Kenazu žádná sféra nemá „další krok“ a seznam „čeká na ownera“ je prázdný.
 
 ## Další krok
-- Po verdiktech V-6 až V-9: schválené do appky (EN + IS), heslo, prompt, nasazení; schválené čtení na konvici = vzor, z něj řádky jádra (T27+).
+- Čtení na konvici je schválený vzor (H218): z něj řádky jádra do `pravidla-textu.json`, pak do appky (EN + IS), heslo, prompt, nasazení.
+- Pole „co si člověk může představit pod …“ (předpoklad H218, karta sfér a obrazů): po V-15 vyplnit u tří obrazů Kenazu a změřit slepým čtenářem (lab jádra §22).
 - Kenaz do hotové runy: v každé sféře jedno čtení, ✦, Zrcadlo a Lucerna (stav run ukazuje, co chybí).
 - Pak Hagalaz (skupina B), Gebo (C), Jera (D) na základní úrovni (H212).
 
@@ -17,9 +18,11 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
-- **V-6** (2026-12-20, lab jádra §19–§21, #165, #178) Čtení na konvici s obecnou Lucernou 1 a Lucernou 2 *Urgency and importance often arrive in the same voice…*: schválit jako vzor první vlny?
+- **V-15** (2026-12-21, lab jádra §22) Pevné znění otázky k obrazu: *What can a person picture under „…“ in their own life?* — platí?
+- **V-16** (2026-12-21, rejstřík Gemini) Které nezapsané nálezy z rejstříku vzít do karet hned (návrh v rejstříku, oddíl „Nezapsané“)?
 
 ## Zodpovězeno
+- (2026-12-21) V-6: „6. ano“ (H218) — čtení na konvici s obecnou Lucernou 1 a Lucernou 2 #178 je vzor první vlny. Bod 10 = předpoklad k definici (karta sfér a obrazů).
 - (2026-12-20) V-12, V-13, V-14: vrchol na pochodni, písek I, mokré poleno před volbou — v appce v5.57; T27 mindfulness, T28 pohyby (H217).
 - (2026-12-20) V-8, V-9: „8.9.ano“ (H215) — napětí 3.2b, 3.3d platí; K22, K23, K58, K59 vypnuté, v5.56. R-15, R-16 ano (H214).
 - (2026-12-20) V-7: „7. ok“ (H213) — písek, vrchol, mokré poleno, oheň O1 v appce, v5.55. Lucerna 1 obecně, jeviště a emoce až po 25 runách.

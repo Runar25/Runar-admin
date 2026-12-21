@@ -2717,6 +2717,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H218": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva čtena celá; „6. ano“ = V-6 (čtení na konvici s obecnou Lucernou 1 a Lucernou 2 #178 jako vzor); „10. je to predpoklad“ = pole u obrazu je hypotéza, kterou mám správně definovat; bod 3 = výtka, že slepý čtenář bez pravidel pisatele a napětí polena byly rozhodnuté dřív (lab jádra §8, H208); bod 4 = otázka není „co obraz představuje“, ale „co si člověk může představit pod mokrým dřevem“, každé slovo otázky mění odpověď modelu jako u Ask; zkusit na produkčním modelu v další fázi.",
+   "otazka": "6: approve the kettle reading with the general Lantern 1 and the new Lantern 2 as the pattern of the first wave? 10: should each image have written what it stands for in life, and the Mirror be written from that?",
+   "vyklad": "Decision and direction. (6) The kettle reading with the general Lantern 1 and Lantern 2 'Urgency and importance often arrive in the same voice…' is the pattern for the first wave. (10) An assumption to be defined properly, not a rule yet: the question an image answers is not what it represents, but what a person can picture under its moving part (the wet log): the links a person makes. In the reading the person sits by the fire and decides whether to add the wet log, and that choice stands for the situations Gemini described. The question must be worded as precisely as an Ask, because every word changes what the model answers; it will be tried on the production model in a later phase and must not get lost. (3) Rebuke: what had been settled before was found again as new; useful findings from talks with Gemini must not be forgotten, so all of them are to be gone through.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "b941f19ebe34",
+    "kde": [
+     "2026-12-21 06:50 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
