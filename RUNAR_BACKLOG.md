@@ -401,8 +401,9 @@ atomický upsert, úklid starších než hodina; stejně tak `use_credit` (atomi
   *(úklid 2026-12-21, CODE-tune: platby půjdou přes Rapyd, ne Shopify (DECISIONS 2026-12-20 (7)); spouštěč GDPR přezkumu (objednávka nese e-mail i `user_id`) platí i pro Rapyd — přenesený k bodu „Platby“ v oddílu, co musí být hotové před prvním cizím přihlášením)*
 
 ### 🟠 CODE — odblokované, v pořadí
-- [ ] **Obohatit řádek: pořadí tažených run + char_count** — ALTER už NEPOTŘEBUJE (2026-08-10). Řádek `readings` má sloupec `prompt_draws jsonb`, do kterého se dá přidat cokoli bez migrace; dnes v něm jede úhel, obraz, klíčová slova, tvar konce a umístění jména. Pořadí run je navíc jediné, co ještě chybí — model může sloty přeskládat, takže se musí ukládat strukturovaně.
+- ✖ **Obohatit řádek: pořadí tažených run + char_count** — ALTER už NEPOTŘEBUJE (2026-08-10). Řádek `readings` má sloupec `prompt_draws jsonb`, do kterého se dá přidat cokoli bez migrace; dnes v něm jede úhel, obraz, klíčová slova, tvar konce a umístění jména. Pořadí run je navíc jediné, co ještě chybí — model může sloty přeskládat, takže se musí ukládat strukturovaně.
   *(vede CODE-read — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-read)*
+  *(2026-12-21, CODE-read: zavřeno — obojí už v řádku je: u výkladu `short_text` = `rune_display`, runy v pořadí míst (`v2/runar-reading.js` `_journalS`, `claude-proxy` ř. 395), a `deep_text` = celé čtení, takže počet znaků je jeho délka; druhá kopie by porušila §20. Strukturované pořadí jako pole přijde, až ho budou potřebovat výklady V4.)*
 - ✖ **Readings viewer: flag/annotate** — prohlížeč čtení ve shrine je hotový (`runar-readings-admin.js`, edge fn `list-readings`);
   chybí jen označit / okomentovat čtení — potřebuje review tabulku (owner ALTER). *(Úklid 2026-10-24: „prázdný stub“ už neplatilo.)*
   *(úklid 2026-12-21, CODE-tune: nahrazeno — čtení se označuje hlášením z appky (reportér nese id čtení, ✦ Keep this) a čte se `node scripts/nacti_cteni.js`; review tabulka netřeba)*
@@ -608,6 +609,7 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
   GitHub Pages) · (3) kontrola na GitHubu — *„pokud nepotřebujeme za něj platit, tak nebudeme“*: jen hlášení (Actions při pushi,
   2 000 min zdarma), bez GitHub Pro · (4) druhý Free projekt pro zkoušku obnovy — *„ano“*, zakládá owner.
 - [ ] **CODE-read:** Actions „jen hlášení“ (které kontroly poběží bez tajných hodnot, kolik minut spotřebují) — připravit, spustit s přechodem na soukromé repo. ⏸ *Owner 2026-11-01: na soukromé repo ještě nepřecházíme.*
+  *(2026-12-21, CODE-read: platí; spouštěč je přechod na soukromé repo, který vede CODE-tune (T-6, owner „ano, začneme“). Návrh: patří do toho přechodu, ať ho vede CODE-tune; nevezme-li ho, udělá ho CODE-read, až CODE-tune ohlásí soukromé repo.)*
 
 **Ponaučení z přetažení Supabase Free (2026-10-22, „Cached Egress“ 11,4 / 5 GB, grace do 20. 11.; owner „3. ano, zapiš“)** — platí pro přechod
 na Cloudflare a placenou Supabase:
