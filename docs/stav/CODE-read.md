@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-20 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-19
+**Poslední číslo otázky:** R-20
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -21,6 +21,7 @@
 - **R-17** (2026-12-20, lab výkladů 36) Kdo vybere sféru a napětí středové runy výkladu: Rúnar losem, otázka před čtením, nebo člověk po vylosování?
 - **R-18** (2026-12-20, lab výkladů 36) Má střed výkladu stát na obrazu své sféry z knihovny single? Zkusil bych to vedle výkladu bez obrazu.
 - **R-19** (2026-12-20, lab výkladů 36) Zní T4 a T5 tak, jak má výklad V4 znít?
+- **R-20** (2026-12-21, lab výkladů 37) Má výklad začínat volbou oblasti (Vztahy, Tvoření, …), podle které Rúnar vybere sféru středové runy?
 
 ## Zodpovězeno
 - **R-1** (2026-12-19) třetí kolo výkladu tří run? → owner 2026-12-20 *„proč, dokud není hotový Kenaz?“* — staženo, výklady čekají na single.
