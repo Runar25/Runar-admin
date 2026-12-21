@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-21 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-16
+**Poslední číslo otázky:** V-18
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
@@ -20,6 +20,8 @@
 ## Otázky ownerovi
 - **V-15** (2026-12-21, lab jádra §22) Pevné znění otázky k obrazu: *What can a person picture under „…“ in their own life?* — platí?
 - **V-16** (2026-12-21, rejstřík Gemini) Které nezapsané nálezy z rejstříku vzít do karet hned (návrh v rejstříku, oddíl „Nezapsané“)?
+- **V-17** (2026-12-21, H219, lab jádra §22) Lucerna 2 konvice: místo *Urgency and importance…* dát *What hurries and what matters often arrive in the same voice.*?
+- **V-18** (2026-12-21, H219, lab jádra §22) Šev věty 3 × Zrcadlo: pokračování věty 3 jen uvnitř napětí sféry, nebo Zrcadlo psát k pokračování?
 
 ## Zodpovězeno
 - (2026-12-21) V-6: „6. ano“ (H218) — čtení na konvici s obecnou Lucernou 1 a Lucernou 2 #178 je vzor první vlny. Bod 10 = předpoklad k definici (karta sfér a obrazů).

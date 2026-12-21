@@ -74,3 +74,4 @@ pět čtenářů po devíti). Rozhovory se sem neopisují (owner: celé se neukl
 | 2026-12-20 | https://share.gemini.google/NGQD8joFmUjd | Lucerna 1 obecná, Lucerna 2 (lab jádra §20) |
 | 2026-12-20 | https://share.gemini.google/k4d1er2bjdGW | mindfulness (zapsáno T27, H217) |
 | 2026-12-20 | https://share.gemini.google/QRULwDKnl5ho | **tři situace pod mokrým polenem**, napětí polena (zapsáno H218, lab jádra §22); totéž zXopB6ga61tA |
+| 2026-12-21 | https://share.gemini.google/afe6im7CImq0 | „Kontrola stavby Kenaz“ (poslán CODE-read): ownerova slova od mokrého polena dál = H219; rozbor CODE-read v labu výkladů oddíl 37 |

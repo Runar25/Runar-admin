@@ -2732,6 +2732,35 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H219": {
+   "typ": "směr",
+   "overeno": "ownerovy zprávy Gemini, výměny 13–26 rozhovoru afe6im7CImq0; všech 17 citací CODE-read dohledáno v elementech user-query 2026-12-21 (Rúnar V4). Owner to psal Gemini, ne nám: směr, ne schválení karty.",
+   "otazka": "Owner's own questions to Gemini about the wet-log answers, where the open fan belongs, single versus spreads, labels of areas, and Lantern 2 for the rune of the day.",
+   "vyklad": "Direction. The Mirror speaks generally; a concrete life situation under an image belongs to the Lantern (the open fan, a quiet offer of labels, one click, Premium); of the three wet-log situations, 'a load on the last reserves' fits the Mirror. How the question is asked decides the answer. Single stays a pure daily ritual of personal growth; a question about a concrete life situation belongs to spreads. 'Work' means creating (mental or manual), not forced work and not relationships at work. Areas may have sub-areas and each rune or sphere points to its own (Gemini's critique accepted: one vocabulary of areas, a sphere picks 2-3). The first sentence of the old rune-of-the-day bank is a rune definition and is useless for the daily rune; the other two sentences have potential and should link to the spheres. Lantern 2 as mindfulness may focus on what to take from it today, or 'when it shows up'. The owner asked whether the Lanterns A/B/C only describe the same thing from another angle (open).",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "9cc0a17bc2cb",
+    "kde": [
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 13 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 14 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 15 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 16 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 17 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 18 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 19 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 22 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 23 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 24 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 25 (2026-12-21)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 26 (2026-12-21)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }
