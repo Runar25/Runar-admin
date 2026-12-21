@@ -19,11 +19,11 @@
 
 ## Otázky ownerovi
 - **V-15** (2026-12-21, lab jádra §22) Pevné znění otázky k obrazu: *What can a person picture under „…“ in their own life?* — platí?
-- **V-16** (2026-12-21, rejstřík Gemini) Které nezapsané nálezy z rejstříku vzít do karet hned (návrh v rejstříku, oddíl „Nezapsané“)?
 - **V-17** (2026-12-21, H219, lab jádra §22) Lucerna 2 konvice: místo *Urgency and importance…* dát *What hurries and what matters often arrive in the same voice.*?
 - **V-18** (2026-12-21, H219, lab jádra §22) Šev věty 3 × Zrcadlo: pokračování věty 3 jen uvnitř napětí sféry, nebo Zrcadlo psát k pokračování?
 
 ## Zodpovězeno
+- (2026-12-21) V-16 stažena: owner chtěl nálezy napřed prověřit; prověřené, nic nového do karet (rejstřík Gemini, lab jádra §22).
 - (2026-12-21) V-6: „6. ano“ (H218) — čtení na konvici s obecnou Lucernou 1 a Lucernou 2 #178 je vzor první vlny. Bod 10 = předpoklad k definici (karta sfér a obrazů).
 - (2026-12-20) V-12, V-13, V-14: vrchol na pochodni, písek I, mokré poleno před volbou — v appce v5.57; T27 mindfulness, T28 pohyby (H217).
 - (2026-12-20) V-8, V-9: „8.9.ano“ (H215) — napětí 3.2b, 3.3d platí; K22, K23, K58, K59 vypnuté, v5.56. R-15, R-16 ano (H214).

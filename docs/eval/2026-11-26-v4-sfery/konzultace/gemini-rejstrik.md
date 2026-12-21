@@ -1,30 +1,33 @@
 # Rejstřík ownerových konverzací s Gemini — co z nich máme a co zapadlo
 
-**Vlastní jen:** seznam všech odkazů na konverzace s Gemini, které owner poslal v sessions Claude Code, a nálezy, které do 2026-12-21 nebyly
-zapsané v kartách. **Podklad, ne platný stav:** co platí, je v kartách kostry; nález odsud platí, až ho owner schválí a dostane řádek karty.
+**Vlastní jen:** seznam všech odkazů na konverzace s Gemini, které owner poslal v sessions Claude Code, a co z nich máme. **Podklad, ne platný stav:** co platí, je v kartách kostry; nález odsud platí, až ho owner schválí a dostane řádek karty.
 **Proč (H218, 2026-12-21):** owner: *„to je presne to co jsem nechtel, aby nas uzitecne veci zapadli a zustali zapomenuty … projdi vsechny
 konvercaze gemini se mnou a hledej vsechno zajimaveho co by se nam mohlo hodit!“* Všech 45 konverzací přečteno 2026-12-21 (Rúnar V4,
 pět čtenářů po devíti). Rozhovory se sem neopisují (owner: celé se neukládají), jen co si z nich bereme.
 **Nový odkaz:** přidat řádek hned při prvním čtení. `python -X utf8 scripts/utils/gemini_rejstrik.py` vypíše ownerovy odkazy z přepisů, které tu chybí.
 
-## Nezapsané nálezy (návrh, kam je dát; čeká na ownera V-16)
-| N | nález | z | stav 2026-12-21 | kam |
-|---|---|---|---|---|
-| N1 | **mokré dřevo jako zásah člověka do obrazu zevnitř**: nedozrálá myšlenka, unáhlený krok, dobrý úmysl, který proces napřed zbrzdí a zadýmí; kdo se cítí uvnitř obrazu, čtení si lépe osvojí (owner) | tu525HtOppu4 (12-03) | ✅ zapsáno 12-21: lab jádra §22, K61 | karta sfér a obrazů, řádek předpokladu |
-| N2 | **tři role v obraze:** místo (obraz) · čin člověka · runa (co střet odhalí); příklady pláž, vír, led, mlha | tu525HtOppu4 | NEZAPSÁNO jako pravidlo | karta sfér a obrazů (spolu s předpokladem H218) |
-| N3 | **fyzika × očištěná mechanika:** fyzika je zákulisí a kontrola, že obraz nelže; mechanika je jedna přenositelná věta pro Zrcadlo a ✦. Owner: *„mechanika je to, co je pro nás nejzajímavější … Rovnováha není trvalý stav“*. Redukci na 1–2 mechaniky na runu owner odmítl | U8dWtM0lzr3U (12-16) | ČÁSTEČNĚ | heslo runy, oddíl významu |
-| N4 | Kenaz **zadušení přebytkem** (víc hmoty, než unese vzduch, děj zastaví) a **nedosušené dřevo** (práce neudělaná na začátku se přesune dopředu a nabere váhu); proměnné Kenazu: poměr paliva a vzduchu, typ paliva, stav materiálu, šířka kužele | U8dWtM0lzr3U | NEZAPSÁNO | heslo Kenazu „in store“ |
-| N5 | **neutrální situační role** (host × hostitel, dva sousedé, kdo věc vyrobil × kdo ji přebírá) místo rodinných rolí | U8dWtM0lzr3U, u0qWtCzHbOe1 | NEZAPSÁNO | `pravidla-textu.json` (vymyšlené životy) |
-| N6 | čtyři kategorie obrazů a matice pokrytí (ne genderové škatulky) | U8dWtM0lzr3U | ČÁSTEČNĚ | karta sfér a obrazů, N17 |
-| N7 | **Lucerna 2 podle toho, co člověk klikl v Lucerně 1:** tělesná (tělo, návyky) · pozorovací (vztahy, práce) · směrová (směr, tichý přesah k sousední runě) | MJUqc3oiqQfm (12-14) | NEZAPSÁNO | karta Lucerny, čekající nápad |
-| N8 | dodávky zóny A: runa dne ve třech typech (světlý princip · bod zlomu · tichý převlek stínu); v DB 4–5 sfér, na obrazovce 3, přednostně nepřečtené | MJUqc3oiqQfm | ČÁSTEČNĚ | karta runy dne (POSTPONED) |
-| N9 | směr runy v Asku: ven (Kenaz) × dovnitř (Isa); BLANK nemá sféry, jeden pevný obraz; poměr 70/15/15 „chladný popis → ostrý řez“ | UQoQsdvvJ4aR, tu525HtOppu4 | NEZAPSÁNO | karta Lucerny / single |
-| N10 | pole **zakázaná útěcha** u těžkých run (co se nesmí slíbit) | Jrdw5T9seDYz | NEZAPSÁNO | heslo těžké runy (Hagalaz jako první) |
-| N11 | **Architekt → Textař:** jeden agent navrhne mechaniku a napětí, druhý píše větu; owner: *„musíme přijít na to, jak má agent tvořit obrazy“*; postup obrazu rozdělit na Psaní a Pitvu; test fyzikální reality | u0qWtCzHbOe1 (12-19) | NEZAPSÁNO | `docs/postup-obraz.md` |
-| N12 | otázka reflexivní × sugestivní: test **nulová premisa + přesný hrot**; škála významů pojmu a odlišení od 2–3 run (owner *„to je lepší“*); trojice význam tady · použití · hranice | u0qWtCzHbOe1 | ČÁSTEČNĚ | `pravidla-textu.json` (otázka), heslo runy |
-| N13 | tiché přepnutí druhu výkladu po dopsání otázky (debounce 500–700 ms, ruční volba má přednost); owner *„tohle by bylo uplne nejlepsi“* | Mopv9FV91Q9l (12-14) | ČÁSTEČNĚ | lab výkladů (pro jeho vlastníka) |
-| N14 | Týr a nápis *Mars Thingsus* z Hadriánova valu — **jen tvrzení Gemini, neověřené** | cXCHqxSTTRo6 | NEZAPSÁNO | heslo Tiwazu až po ověření (§23) |
-| N15 | Lucerna 1: interpretací je víc (owner: *„rozlišovat, nebo si to člověk najde sám?“*); přepínač intenzity / kompas nálady a třítýdenní stínový formát u životní runy; štítek tempa runy | 12-15 a 12-16 | NEZAPSÁNO | karty Lucerny a životní runy, čekající nápady |
+## Nálezy prověřené proti repu (2026-12-21)
+Owner 2026-12-21: *„nechceme to brat tak ze to tam bylo receno a zapiseme to bez kontroly! musi to byt vsechno proverene ze to uz neni zapsane v nejake forme, nechceme zadne duplikaty!“*
+První verze této tabulky (týž den) vedla 15 nálezů jako „nezapsané“ jen podle hledání slov rozhovoru; po prověření proti kartám, heslům, záznamu pokusů a labům
+je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do karet z toho nejde nic nového.**
+| N | nález z rozhovoru | z | kde už je, nebo proč ne |
+|---|---|---|---|
+| N1 | mokré dřevo jako zásah člověka do obrazu | tu525HtOppu4 | zapsáno: `../../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md` ř. 10–24 · karta Rúnar „may act in an image“ (H193) · `kostra-v4/emoce.md` ř. 12 · záznam Kenazu #77, #113, #168, #177 · skládačka Z2 |
+| N2 | tři role v obraze (místo · čin · runa) | tu525HtOppu4 | zapsáno jinou formou: H193 · obrazy s prostorem pro zásah (táž konzultace ř. 24) · `../../2026-12-17-gemini-v4-souhrn/podklad/single-sfery-obrazy.md` ř. 51 (situace → role → hmota) |
+| N3 | fyzika × očištěná mechanika | U8dWtM0lzr3U | zapsáno: „čistá mechanika oddělená od obrazů“ ✅ (`../../2026-12-14-encyklopedie-run/zivotni-runa.md` ř. 742) · heslo Kenazu oddíl 2 „meaning without images“ (#148, H182) |
+| N4 | Kenaz zadušení přebytkem | U8dWtM0lzr3U | **❌ owner H182** (záznam Kenazu #148): *nobody links too much fuel with the fire being smothered* |
+| N4b | nedosušené dřevo: práce neudělaná na začátku se přesune dopředu | U8dWtM0lzr3U | zapsáno jako ✦ Kenazu #117 *What waits until later still takes a place in your day.* a ✦ konvice *Later is also a decision.*; spěch × zrání = skupina D (H212) |
+| N5 | neutrální role (host, sousedé) místo rodinných | U8dWtM0lzr3U | zapsáno: karta Rúnar „no invented lives… a small act in the present is fine (someone, two people)“ · `kostra/pravidla-textu.json` |
+| N6 | kategorie obrazů | U8dWtM0lzr3U | zapsáno: karta sfér a obrazů N17 (action · state · revelation) |
+| N7 | Lucerna 2 podle kliknuté Lucerny 1 | MJUqc3oiqQfm | překonáno: H219 (štítek pod Lucernou 1, otevřený vějíř v Lucerně); jiná varianta v souhrnu 12-17 |
+| N8 | runa dne ve třech typech, 4–5 sfér v DB | MJUqc3oiqQfm | souhrn 12-17 „rotace formátů“; runa dne je POSTPONED; H219 k bance runy dne |
+| N9 | Blank bez sfér · 70/15/15 · směr runy v Asku ven/dovnitř | UQoQ, tu525 | Blank: karta single otevřená #70 · 70/15/15: `../../2026-11-23-kostra-cteni/README.md` ř. 96 · směr v Asku je téma v2, do V4 karet nepatří |
+| N10 | zakázaná útěcha u těžkých run | Jrdw5T9seDYz | zapsáno: 4J5 / T05 *no softening, no promise, no false hope* |
+| N11 | Architekt → Textař, Psaní a Pitva | u0qWtCzHbOe1 | zapsáno jako zdroj: `../../2026-12-17-gemini-v4-souhrn/podklad/zivotni-runa-rane.md` ř. 110, 119 (s výhradou: proti `system-obrazu.md` neporovnáno) |
+| N12 | reflexivní × sugestivní otázka; odlišení pojmu od run | u0qWtCzHbOe1 | zapsáno: `zdroj-gemini-art-of-communication-2026-12-18.md` ř. 45 · `docs/postup-zivotni-runa.md` ř. 50 (what it can be mistaken for) |
+| N13 | tiché přepnutí druhu výkladu (500–700 ms) | Mopv9FV91Q9l | zapsáno s kritikou: `../../2026-12-06-vyklady-myslenka/README.md` ř. 513–519 |
+| N14 | Týr a nápis z Hadriánova valu | cXCHqxSTTRo6 | zapsáno opatrně: `../../2026-12-14-encyklopedie-run/zivotni-runa.md` ř. 345 (oltář z Housesteads, výklad badatelů) |
+| N15 | přepínač intenzity, třítýdenní stínový formát, tempo runy | 12-15, 12-16 | tempo životní runy je otevřené v kartě životní runy (#65); přepínač intenzity nikde — malý nápad, ne pro první vlnu |
 
 ## Všechny odkazy (od nejstaršího)
 | poslal | odkaz | co z něj máme |
