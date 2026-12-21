@@ -1360,3 +1360,55 @@ vzory části B (jako oddíl 31), tři kola, pokaždé nový čtenář.
 
 **Hranice:** tři ruční trojice, jeden autor, jedna středová runa, Jera ve všech třech na témže místě (proto se šablona ukázala tak rychle);
 význam Jery, Hagalazu a Gebo zatím ze statického popisu run (dočasně, jen v labu); čtenáři téhož modelu, tři kola.
+
+## 37. Rozhovor s Gemini „Kontrola stavby Kenaz“: co je nové, moje odpovědi na tytéž otázky, co z toho plyne pro výklady (2026-12-21) — čeká na ownera
+**Owner:** *„precti si konverzaci gemini. rozebrali jsme tak hodne veci. projdi jeho odpovedi. porovnej je. odpovez si na stejne otazky, co ti z toho
+vychazi? rekl gemini neco noveho? ja tam osobne vidim velky potencial, ale on nema vsechna nase data. ale jeho napady stoji za to probrat, proverit,
+urcit silne slabe stranky a popripade navrhnout lepsi reseni.“* Rozhovor: https://share.gemini.google/afe6im7CImq0 (založen 2026-12-20, zveřejněn
+2026-12-21, přečten celý, 1 692 řádků). Gemini měl pět souborů (pravidla textů, mapa V4, postup obrazu, heslo Kenazu, stav run), ne karty ani záznam pokusů.
+
+### 37.1 Co z rozhovoru už je zapsané (neopakovat)
+Strop napětí 1–2 na sféru (H208) · skupiny run a pořadí Hagalaz, Gebo, Jera (H212) · otázka jen ve větě 4, ✦ a Zrcadlo výrok (H210) ·
+Zrcadlo konvice na tři věty, kritika vrcholu, Lucerny a 3.2b (H211) · Lucerna 1 obecně, jeviště a emoce až po 25 runách (H213) · Lucerna 2 je
+mindfulness (H214) · definice mindfulness a pohyby místo počtu vět (T27, T28, H217) · mokré poleno před volbou, otázka „co si člověk může představit pod …“ (H218).
+Semínka napětí ze staré banky runy dne už lab vytěžil 2026-12-20 (záznamy pokusů run, oddíl „Tension seeds…“, H199).
+
+### 37.2 Co je nové — ownerova slova v rozhovoru (doslova) a co k nim říkám já
+| # | owner (doslova) | Gemini | moje odpověď na tutéž otázku |
+|---|---|---|---|
+| G1 | *„Pokud to odpovida zrcadlo tak by z toho melo byt vynechana kontretni zivotni situace … Melby popsat zrcadlo jen obecne jelikoz mi prijde, ze jinak vykrada jeviste pro lucernu. … Ale zatez na posledni rezervy bych rekl,ze presne odpovida zrcadlu.“* | Zrcadlo = obecný lidský mechanismus bez oblasti života; otázka „jaký obecný mechanismus obraz ukazuje — bez oblasti a bez převyprávění scény“ | souhlas; karta Zrcadla to má (*no area*, H122). Nové je **znění otázky pro pisatele**, k H218 (otázka musí být položená přesně) |
+| G2 | *„Kazde ukazuje co se v cloveku muze dit v zavyslosti castecne i tam jaky je clovek. Jeden udela tohle, druhy tamto. … Kde by to sedelo v systemu?“* · pak *„Otevreny vehir umistit do lucerny zni rozumne. Svoji obecnosti si tam sve misto zaslouzi.“* | vějíř lidských reakcí (lžíce: přitlačit a riskovat ztrátu × přizpůsobit tvar) → obecná Lucerna 1, nebo otevřený vějíř ve 2. vlně | souhlas s Lucernou. **Ale:** Gemini pak napsal Lucernu 1 A/B/C a owner sám našel, že opakují Zrcadlo (*„jinak popisuji to stejne z jineho uhlu“*). Příčina: A/B/C znovu pojmenovaly obě strany napětí. Karta Lucerny už přitom má jinou práci: *„sees what tells them … which side the matter is on“* — **znamení**, ne znovu strany. Návrh: 1. vlna Lucerna 1 = jedno znamení (jako dosavadní *One sign is which of the two keeps coming back to mind…*), vějíř reakcí až 2. vlna |
+| G3 | *„otazka primo na zivotni situaci by mlbyla spis domena spreadu a single by zustalo jako takove kazdodeni cteni osobniho rozvoje. … snazit ze vmestant prilis hodne ruznych vstupu do single cteni muze byt na skodu.“* · pak *„Prave to rozdeleji. Nam chybi. Single jako cisty kazdodeni ritual je vyborne!“* | single = rychlý každodenní rituál bez vstupů; spready = konkrétní otázky a situace | **nejdůležitější nový směr**, sedí na H103 (před single jen emoce) a H155 (u výkladu otázka před čtením). Důsledky pro výklady: 37.3 |
+| G4 | *„Stitek by byla predem pripravena nabidka a uzivatrl muze kloknout jen na jednu moznost. Super pro premium!“* · *„Jen me napada budeme rikat prace, work? … Jen bych nechtel aby to bylo vylozene vztazeno jen na nucenou praci.“* · *„Do prace nemusime davat vztahy v peaci jelikoz to jsou prave relationships. Takze prace je spis o tom tvori. O kreativite. … Kde to cloveka omezuje nebo otevira pri tvorbe at myslove nebo manualni.“* | štítky oblastí pod Lucernou 1, jen jeden; „Work & Making“, pak „Making / Craft & Making / Creating & Building“ | souhlas. Oblast „práce“ = **tvoření** (rukama i hlavou), lidé v práci patří do vztahů. Jméno EN rozhodne owner; IS napsat islandsky od začátku, ne překladem |
+| G5 | *„Vsechny tyhle skupiny muzou mit svoje podskupiny … Stejne jako kazda runa nebo skupiny run miri na neco jineho … zalezi na tom co z te runy a tedy i sfery vychazi!“* · na kritiku *„V kritice mas pravdu! Souhlasim s navrhem jaknz.toho vzit do dobre.“* | jeden společný slovník ~6 oblastí (Vztahy · Tvoření · Směr a rozhodnutí · Já a zvyky · Tělo a energie · Zázemí a zdroje); každá sféra si vybere 2–3; podskupiny v rozhraní ne | souhlas. Pozor: karta má dnes **pět** jevišť (H118); šestou „Zázemí a zdroje“ přidal Gemini — owner souhlasil s návrhem jako celkem, ne výslovně s ní. Kde to bydlí: oblasti sféry jako pole v hesle runy (sféra → 2–3 oblasti) |
+| G6 | ke staré bance runy dne (snímky z appky): *„Ta uplne prvni je slis jem definice runy jako takove a je zbytecna pro.denni runu. Clovek si ji ma najit ve statickych runach. Denni runa ma mit navaznost na sfery … Mame jich asi 3x25 nebo dokonce vic. Dalo by se to nejak pouzit.“* · Mannaz *„Napriklad 3 veta je jak ze zivota! Uplne miri na samotne nitro mnoha lidi.“* · *„Ano taky si myslim.ze ty vety maji porad velky potencial jen je umet poradne vyuzit.“* | rozebrat banku: věta „too much / too little“ → heslo oddíl 5 · střed → sféra, napětí, Zrcadlo · spodek → Lucerna 2 nebo jednověté V4 runa dne; vyhodit definice, pojistky (*not a claim*, *may not be the part that speaks to you*) a obaly (*you may*, *on a day like this*) | souhlas se směrem. Doplněk: pojistky do textů dostal **prompt v2** (test odmítnutí v zadání) — ve V4 je odstraní psaní předem, ne další zákaz. Stará banka je **původ**, ne zdroj (KOSTRA „Sources by kind of work“): každý kus jde do hesla až s ownerovým ✅, jako semínka napětí (H199) |
+| G7 | *„Takhle si.myslim, ze by nase mimdfulness mela fungovat!“* (k Lucerně 2 Mannazu: *Company quietly changes how a person sees themselves. … what happens if it is only noticed without deciding what it means?*) · *„Ma.to byt mimdfulness tak to muzeme udelat jako zamereni na to co si ma z toho dnes odnest. Tes nebo az se to objevi zni rozumne.“* | Lucerna 2 bez *today*: kotva **„right now“** u vnitřního napětí, **„next time / when …“** u napětí s druhými lidmi | souhlas. Dvě výhrady: (a) *„what happens if it is only noticed“* je na hraně skryté rady (slepý čtenář E5) — ať ji přečte; (b) **„co si z toho odnést“ je definice ✦** (H210). Premium ✦ nemá (má Zrcadlo, H188), takže Lucerna 2 u Premium převezme i „co si odnese“ — to je dobře, jen to má karta říct, jinak se ✦ a Lucerna 2 budou psát jako dvojí totéž |
+
+### 37.3 Co z toho plyne pro výklady (moje doména)
+1. **Výklad = místo, kde člověk přichází se svou situací** (G3). Single zůstane bez vstupů; otázka nebo situace před čtením (H155) se tím stává
+   tím, čím se výklad od single liší. Sedí na oddíl 36: střed výkladu je napětí středové runy, situace člověka určuje prostředí (oddíl 29, Gemini kolo 2).
+2. **Odpověď na R-17 bez modelu:** když sféra nese své 2–3 oblasti (G5), člověk před výkladem klikne oblast (Vztahy · Tvoření · …) a Rúnar
+   vezme tu sféru středové runy, která má tuto oblast. Nemá-li ji žádná sféra, vybere Rúnar. Všechno předem napsané, žádný model.
+3. **Vlastní slova otázky** (ne štítek) až s modelem — jako Lucerna 1 (*„one's own question later“*, H123).
+4. Hranice: pocity konce výkladů z 2026-08 (oddíl 28 bod 22) zůstávají historie; Kříž a Podkova s místy „za / před“ se čtou jako předpověď (oddíl 22).
+
+### 37.4 Kde má Gemini pravdu, kde ne (ověřeno v souborech)
+| tvrzení Gemini | ověření | verdikt |
+|---|---|---|
+| pokračování věty 3 a předem psané Zrcadlo se rozjedou; svázat větve s jedním napětím | `v2/runar-character.js` `SFERY_VETY`: každé pokračování nese **vlastní** napětí pro větu 4 (bota: *the pace someone chose × the pace set by what was never looked at* vs *how little a thing is × how much it weighed*); Zrcadlo se píše k napětí **sféry** (H208) | ✅ **skutečný šev**: dvě vrstvy napětí (sféra × pokračování), Zrcadlo ví jen o jedné. Řešení: buď pokračování obrazu jen v napětí sféry, nebo Zrcadlo ke každému pokračování — rozhodne CODE-v4 s ownerem |
+| Lucerna 1 bez jeviště splývá se Zrcadlem | owner sám (G2) | ✅; řeší karta (znamení), viz G2 |
+| na jedné obrazovce 9–10 myšlenek; rozbalovat postupně (T08) | — | ➜ směr pro rozhraní (appka), ne obsah; patří vlastníkovi appky |
+| mindfulness u těžkých run sklouzne k útěše (T05) | nezkoušeno | ➜ přesně to má ukázat Hagalaz |
+| slepý čtenář z téže rodiny modelů; islandština pozdě | známé (paměť slepého soudce; CLAUDE.md §2) | ✅ známé; islandština se zakládá s EN, ne na konci |
+| Lucerna 2 *„what would each one cost to put off?“* je kalkulace, ne mindfulness | znění v labu jádra oddíl 18 | ✅, owner souhlasil (už v T27) |
+| *„Zázemí a zdroje“* jako šestá oblast | karta: pět jevišť (H118) | 🔶 owner nerozhodl výslovně |
+
+### 37.5 Jde to líp?
+- **Jeden zápis oblastí pro single i výklady:** pole „oblasti“ u sféry v hesle runy slouží zároveň štítkům pod Lucernou 1 (single, 2. vlna) i výběru
+  sféry ve výkladu (37.3 bod 2) — jedna informace, dvě použití, nic se nepíše dvakrát.
+- **Lucerna 1 a Lucerna 2 dostanou každá jinou práci** a nic neopakuje Zrcadlo: Zrcadlo = proč to dře · Lucerna 1 = podle čeho to člověk pozná ·
+  Lucerna 2 = zastavení teď nebo až to přijde (a u Premium i to, co si odnese).
+- **Šev věty 3 vyřešit dřív, než se napíše Hagalaz** — jinak se do 24 run zkopíruje.
+
+**Hranice:** Gemini měl pět souborů, ne karty ani záznam pokusů; čtyři jeho tvrzení jsem ověřil v kódu a kartách, ostatní jsou směr.
+Ownerova slova G1–G7 nejsou v registru; zápis do registru dělá jeho vlastník.

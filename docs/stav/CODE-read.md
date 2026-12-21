@@ -9,6 +9,7 @@
   týdenní měření do 2026-12-27; ověření 87 zavřených labů (oddíl 9).
 
 ## Další krok
+- Lab výkladů 37 (rozhovor s Gemini 2026-12-21): ownerova slova G1–G7 předána k zápisu do registru; R-17 má návrh odpovědi (oblast sféry vybere sféru středu).
 - Výklady (lab 36): čeká na R-17 až R-19; pak vazby Hagalazu, Gebo a Jery ke Kenazu ve 2–3 zněních, až budou mít napětí.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
