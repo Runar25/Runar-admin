@@ -1,11 +1,12 @@
 # CODE-tune — stav
-**Aktualizováno:** 2026-12-20 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
+**Aktualizováno:** 2026-12-21 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
 **Poslední číslo otázky:** T-6
 
 ## Cíl
 - Zrychlení (owner 2026-12-20 „pust se do toho“): body 1–4 hotové — vždy načtený text 57 → 41,6 kB s rozpočtem (DECISIONS (8)), karta doporučí novou session (9), přehled BACKLOGu skládá stroj (10). Dál: BACKLOG vyčistit tak, aby 🟡 v `docs/stav/backlog-prehled.md` klesly z 85 pod 20.
 
 ## Další krok
+- **Přechod na Cloudflare Pages (T-6 „ano, začneme“, owner 2026-12-21):** účet Cloudflare založený ownerem; plugin `cloudflare@cloudflare` (skills + MCP `https://mcp.cloudflare.com/mcp`) nainstalovaný pro uživatele — MCP chce v nové session autorizaci přes `/mcp`; CLI `cf` 1.3.0 nainstalované (npm, Cloudflare), `cf auth login` čekalo na potvrzení v prohlížeči — ověř `cf auth whoami`. Postup a fakta: `RUNAR_BACKLOG.md` „Plán infrastruktury před spuštěním“ (kroky 3–4): Pages projekt pro `v2/` → zkouška na `*.pages.dev` (CSP v `_headers`) → export všech DNS záznamů (pošta Google, Brevo DKIM, SPF, DMARC) → owner přepne nameservery u GoDaddy → `app.therunekeeper.com` → repo soukromé → F4 (skládání promptu pryč ze souborů appky).
 - Provoz webu a schránky runar@ zatím vede CODE-tune (owner 2026-12-20 „8. zatim jo“; vlastní session web nemá): hlídat naplánované úlohy runar-schranka, runar-zpravy-gmail, runar-prehled-site-a-web (`list_task_runs`) a ops_events purge gmail_messages; 2026-12-21 ověřit, že mazání v Gmailu po opravě 66e1558 doběhlo.
 - Prompt na server (krok F4) stojí na infrastruktuře: repo je veřejné a appka běží z GitHub Pages, takže skládání promptu je veřejné, i kdyby ho appka neposílala. Napřed soukromé repo + Cloudflare Pages (kroky 3–4 plánu v BACKLOGu), pak F4.
 - Projít 🟡 položky BACKLOGu po lane: hotové uzavřít (`backlog_uklid.py`), zastaralé smazat s důvodem, ostatním dát lane; cizí lane jen zprávou vlastníkovi.
@@ -19,9 +20,9 @@
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-1** (2026-12-19, časy hlasu) Spustíš v Supabase → SQL Editor příkaz `alter table public.voice_tickets add column if not exists casy jsonb;` (`sql/2026-12-19_casy_hlasu.sql`), aby měl časy i znovu puštěný uložený hlas? Ověřeno 2026-12-20: sloupec v DB není.
-- **T-6** (2026-12-20, prompt na server F4) Pustíme se do přechodu appky z GitHub Pages na Cloudflare Pages a do soukromého repa (kroky 3–4), bez kterých F4 prompt neschová? Potřebuje tvůj účet Cloudflare a přepnutí DNS u GoDaddy.
 
 ## Zodpovězeno
+- (2026-12-21) T-6: „ano, začneme. zalozeno ted.“ + „ano, nainstaluj cf“ → plugin a `cf` nainstalované, přechod pokračuje v nové session CODE-tune.
 - (2026-12-20) Runar Testing: nechat, jak je — Free projekt se po 7 dnech sám uspí, měsíční zkouška obnovy ho probudí a vyčistí (owner „ok.“; ověřeno: 0 tabulek, 0 účtů).
 - (2026-12-20) T-5: „pust se do toho.“ → body 1–4 udělány v téže session.
 - (2026-12-20) T-2, T-3, T-4: „jde to jeste lepe? pokud nam ted neco zacalo fungovat tak je to asi dobry smer. jinak cokoliv co vas zrychli.“ → cíl body 1–4.
