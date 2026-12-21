@@ -25,14 +25,4 @@
 - (2026-12-21) V-15 ano, V-17 = jeho odpověď Gemini (Lucerna 2 „What hurries and what matters…“, #179), V-18 pokračování jen uvnitř napětí sféry (H220).
 - (2026-12-21) V-16 stažena: owner chtěl nálezy napřed prověřit; prověřené, nic nového do karet (rejstřík Gemini, lab jádra §22).
 - (2026-12-21) V-6: „6. ano“ (H218) — čtení na konvici s obecnou Lucernou 1 a Lucernou 2 #178 je vzor první vlny. Bod 10 = předpoklad k definici (karta sfér a obrazů).
-- (2026-12-20) V-12, V-13, V-14: vrchol na pochodni, písek I, mokré poleno před volbou — v appce v5.57; T27 mindfulness, T28 pohyby (H217).
-- (2026-12-20) V-8, V-9: „8.9.ano“ (H215) — napětí 3.2b, 3.3d platí; K22, K23, K58, K59 vypnuté, v5.56. R-15, R-16 ano (H214).
-- (2026-12-20) V-7: „7. ok“ (H213) — písek, vrchol, mokré poleno, oheň O1 v appce, v5.55. Lucerna 1 obecně, jeviště a emoce až po 25 runách.
-- (2026-12-20) Skupiny run A–D, pořadí Hagalaz, Gebo, Jera, hotová runa = 3 sféry × 1 obraz (H212, přes CODE-read).
-- (2026-12-20) V-10: Zrcadlo konvice 3 věty; V-11: ✦ sféry 1 platí; sjednocení ✦ a Zrcadla platí (H211).
-- (2026-12-20) Body 5–16 (přes CODE-read): ✦ výrok, Zrcadlo hlubší myšlenka, otázka jen věta 4, Zrcadlo na 2 i 3 věty, po Kenazu Gebo a Hagalaz (H210).
-- (2026-12-20) V-5: „2. ano kovadlina pryc“ (H209) — K41, K42 vypnuté, v5.54 nasazená; poleno přešlo do V-9.
-- (2026-12-20) R-2 až R-10 (přes CODE-read): „otazky. vse ano“, bod 20 předělat, napětí 1–2 na sféru (H208). V-4 (vrchol V1, oheň O1) přebil nový obraz vrcholu; oheň O1 jde s V-7 dál.
-- (2026-12-20) V-3: „4. vrchol predelat, ohen III taky!“ (H207); písek I zůstává.
-- (2026-12-20) Postavit stav run skládaný strojem a ukázat dávku Kenazu: „ano postav to a ukaz mi tu davku kenaz“ (H203).
-- (2026-12-20) V-1 napětí A1–A7, V-2 pokračování B1–B9 podle sloupce výsledek, přechod appky na tři sféry: „1. ano 2. ano 3.ano“ (H206).
+- (2026-12-20) V-1 až V-14 a R-2 až R-16: registr H206–H217 (docs/eval/2026-11-26-v4-sfery/kostra-v4-historie.md).
