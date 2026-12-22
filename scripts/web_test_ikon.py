@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 # web_test_ikon.py — zkušební „appky“ s kandidáty na ikonu Rúnara: therunekeeper.com/icon-test/<varianta>/ (CODE-web 2026-11-03).
+# ⚠️ Stránky jsou od 2026-12-22 smazané (owner „smaz i zkusebni stranku s ikonami“; ikona vybraná 2026-12-05). Skript zůstává: výřez
+# a maskovatelnou verzi z něj bere scripts/ikona_appky_modra.py. Spuštěním by se stránky vyrobily znovu a příští nasazení by je vystavilo.
 #
 # Proč: owner 2026-11-03 „můžeme ty ikony střídat? každý den jinou? ať vidím, jak na mobilu vypadají?“ — ikonu appky na ploše si
 # iPhone uloží jednou při přidání a už ji nemění, Android ji obnovuje nepravidelně a střídala by se i testerům. Místo toho má každá
