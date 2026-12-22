@@ -236,7 +236,7 @@
 
 ## 2026-12-22 (1) — Appka na Cloudflare půjde přes Workers se soubory, ne přes Pages
 
-- **Rozhodl:** CODE-tune (technická volba uvnitř ownerova „ano, začneme. zalozeno ted.“ z 2026-12-21); firma, cena (zdarma) i cíl z DECISIONS 2026-10-15 (2) beze změny.
+- **Rozhodl:** CODE-tune, technická volba; přechod sám schválil owner 2026-12-21 (rozhodnutí): *„ano, začneme. zalozeno ted.“*; firma, cena (zdarma) i cíl z DECISIONS 2026-10-15 (2) beze změny.
 - **Proč:** (a) Pages přesměruje `runar-reader.html` na `/runar-reader` a vypnout to nejde; service worker bere ze sítě jen adresy s `.html`, takže by lidem držel starou verzi appky. Workers mají `htmlHandling: none`. (b) Cloudflare sám pro nové projekty doporučuje Workers (docs, 2026-12-22). (c) Pages mají 500 sestavení měsíčně, u nahrání přes `cf` se tenhle strop neřeší.
 - **Co:** `hosting/` (nastavení, `_headers` s CSP, `src/index.ts`) + `scripts/appka_nasad.py` (balíček z commitu, ne ze složky: ve `v2/` leží i soubory, které ven nesmějí; neshoda s gitem nasazení zastaví).
 - **Past:** Workers na `Range` vrací celý soubor a Safari pak zvuk nepřehraje (docs „Range requests“) → `v2/audio/` jde přes malou funkci, která posílá kusy (206). Zdarma 100 000 volání denně; ostatní soubory bez stropu.
