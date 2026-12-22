@@ -176,7 +176,8 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
     'klíč plánu vět (13. sloupec) ↔ SFERY_VETY: každý obraz má svůj plán a každý plán právě jeden obraz');
   const pocet = (p, t) => p.split(t).length - 1;
   let pVada = 0, plN = 0, isVada = 0, pokrVada = 0, pokrN = 0;
-  // Klec slovníku (owner 2026-12-06): u řádku s pokračováním nesmí z2, napětí ani zdroj ✦ nést podstatné jméno obrazu nebo pokračování.
+  // Klec slovníku (owner 2026-12-06): u řádku s pokračováním nesmí napětí ani zdroj ✦ nést podstatné jméno obrazu nebo pokračování.
+  // 2026-12-22 (H127, H224): z2 naopak stojí v obraze a jmenuje runu — do té doby tu byla v zákazu a věta 2 utíkala k lidem.
   const REKV = /\b(fire|flame|wood|driftwood|beach|boot|sand|grain|stone|palm|warmth|feed\w*|alive|kettle|whistle|stove|pencil|paper|candle|flame|church)\b/i;
   for (const row of planRady) {
     const z = VP.Kenaz[row[12]];
@@ -184,7 +185,8 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
     const varianty = (z.pokr || [z]).map(plan), padlo = [];
     Object.keys(st).filter((k) => k.indexOf('seasonbag_pokr_') === 0).forEach((k) => delete st[k]);   // sáček načatý oddílem 6 by posunul kola (3 pokračování)
     if (!z.mysl || REKV.test(z.mysl)) { pokrVada++; console.log('  ✦ bez zdroje sféry nebo s rekvizitou: ' + row[12]); }   // 2026-12-07 (hlášení 6fdc986d: ✦ z Kolekce pořád o kroku před sebou)
-    if (z.pokr && [z.z2, z.mysl || ''].concat(z.pokr.map((k) => k.n)).some((t) => REKV.test(t))) { pokrVada++; console.log('  rekvizita obrazu mimo obraz: ' + row[12]); }
+    if (z.pokr && [z.mysl || ''].concat(z.pokr.map((k) => k.n)).some((t) => REKV.test(t))) { pokrVada++; console.log('  rekvizita obrazu mimo obraz: ' + row[12]); }
+    if (!/\bKenaz\b/.test(z.z2)) { pokrVada++; console.log('  věta 2 nejmenuje runu v obraze: ' + row[12]); }
     vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
     for (let i = 0; i < 6; i++) {
       plN++;
@@ -196,7 +198,8 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
       const jina = (z.pokr || []).some((k, j) => !sedi[j] && (p.indexOf(k.z3) !== -1 || (k.n !== vybrane.n && p.indexOf(k.n) !== -1)));   // druhé pokračování v zadání být nesmí
       if (z.pokr) { pokrN++; padlo.push(d.vety_pokr); if (jina || d.vety_pokr !== sedi.indexOf(true) || (z.mysl && (d.vety_mysl !== 1 || pocet(p, z.mysl) !== 1))) pokrVada++; }
       if (d.vety_mysl !== 1 || /turn it toward the seeker|grown from what/.test(p) || !/and end there\./.test(p)) pokrVada++;   // 2026-12-07 (fa8567cd „including you“)
-      const spatne = sedi.filter(Boolean).length !== 1 || /READING ANGLE/.test(p) || /THE ESSENCE LINE/.test(p)
+      // 2026-12-22: nevyplněné {R}/{Z}/{N} v hotovém zadání (pokyn měl {R} dvakrát, replace vymění jen první) — srovnání s plánem to nevidělo
+      const spatne = /\{[A-Z]\}/.test(p) || sedi.filter(Boolean).length !== 1 || /READING ANGLE/.test(p) || /THE ESSENCE LINE/.test(p)
         || KONCE.some((k) => p.indexOf(k) !== -1) || /grow out of the rune's question/.test(p) || /A second picture earns its place/.test(p)
         || (p.indexOf(UI.en.coll_rune.Kenaz[0]) === -1) !== !!z.mysl || d.vety !== row[12] || d.vety_runa !== 'Kenaz' || typeof d.angle === 'number'
         || d.image !== row[3].replace(/\.$/, '');

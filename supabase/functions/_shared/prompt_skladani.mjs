@@ -136,7 +136,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.48 (2026-12-07): Kompas EN — význam na místě, dvě osy a jedno sdělení místo příběhu v obraze; místa nad/pod = opora a překážka (EN + IS)
 // v5.49 (2026-12-08): sváteční obrazy pro Jeru (po slunovratu), Gebo a Othilu (Vánoce)
 // v5.50 (2026-12-08): Kenaz konvice, tužka a druhá svíčka podle návodu — práce, která nepustí; bez vyvařené vody; žádné pokračování netrestá
-const RUNAR_PROMPT_VERSION = 'v5.57-kenaz-torch-wet-log';   // 2026-12-20: vrchol na pochodni K09, mokré poleno před volbou, písek I (owner H217)
+const RUNAR_PROMPT_VERSION = 'v5.58-kenaz-inside-the-scene';   // 2026-12-22: Kenaz věta 2 v obraze, věta 4 bez ankety, vrchol v 3.1b, ✦ konvice schválená (owner H224)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte
@@ -4759,43 +4759,47 @@ var SFERY_VETY_POKYN = {
   en: {
     v1: 'Open with this picture in your own words, adding nothing that is not in it.',
     // 2026-12-07: do v5.45 „say in plain words what the picture holds for a person“ → sol v 6 čteních napsal 4× „Kenaz holds this (plain fact)…“ (slovo z pokynu, S01).
-    v2: 'Then one sentence about people rather than the picture, with {R} named in it. Your source: "{Z}" Let it come from there in your own words.',
+    // 2026-12-22 (owner k otázce 21, H224): věta 2 jmenuje runu UVNITŘ děje obrazu (karta single, H127). Do v5.57 „about people rather than the picture“
+    // → „Kenaz names how you can attend to only one thing at a time“, tedy přesně to, co owner odmítl (hlášení 188461b1).
+    v2: 'Then one sentence that stays in this scene, with {R} named in it by what it does there. Your source: "{Z}" Let it come from there in your own words.',
     v3: 'Then one sentence that stays in the same scene and shows its other side. Your source: "{Z}" No advice.',
     v3p: 'Then one sentence that stays in the same scene and carries it on. Your source: "{Z}" It belongs to this sentence only. No advice.',
-    v4: 'End on one open question that grows out of this tension: "{N}". Not about what the seeker feels or knows, and not a lesson.',
+    // 2026-12-22 (H224): otázka zůstává v obraze a není anketa (karta single, H208). Do v5.57 vyšlo „do you keep walking with it, or stop to look?“.
+    // „what, how or where“ = tvar, na který nejde odpovědět „A“ nebo „ano“; zákaz ankety se do pokynu nepíše (slova-pro-model bod 13).
+    v4: 'End on one open question inside this scene, one that asks what, how or where, and grows out of this tension: "{N}". Not about what the seeker feels or knows, and not a lesson.',
   },
 };
 // OBRAZ NA ČÁSTI (2026-12-06, owner „mnohem lepší. všechno“, „zkusíme v appce“; kostra V4 H87, docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md
 // oddíly 5–7): řádek s `pokr` má obraz, který končí nerozhodnutý; pokračování (z3) jde jen do věty 3 a se svým napětím (n) se střídá ze sáčku — jednou
-// vyhraje jedna síla, podruhé druhá. `mysl` = zdroj ✦ sféry místo Kolekce. KLEC SLOVNÍKU (owner „klec, která nás drží“): z2, n a mysl mluví o člověku,
+// vyhraje jedna síla, podruhé druhá. `mysl` = zdroj ✦ sféry místo Kolekce. KLEC SLOVNÍKU (owner „klec, která nás drží“): n a mysl mluví o člověku (z2 od 2026-12-22 patří do obrazu, H127, H224),
 // rekvizity obrazu (oheň, dřevo, bota) jsou jen v obraze a v pokračování — sol slova ze zdroje vysloví, proto se neberou zákazem, ale nedají se mu.
 // 2026-12-21 (owner H220: pokračování jen uvnitř napětí sféry): `napeti` = odkaz na schválené napětí v hesle (docs/runy/kenaz.md oddíl 3);
-// do promptu nejde (`n` zůstává laděné pro čtení, H206), podle něj se vybírá Zrcadlo, ✦ a Lucerna. Vrchol zatím bez odkazu (V-19).
+// do promptu nejde (`n` zůstává laděné pro čtení, H206), podle něj se vybírá Zrcadlo, ✦ a Lucerna. Vrchol od 2026-12-22 na 3.1b (owner k otázce 19, H224).
 var SFERY_VETY = {
   Kenaz: {
     // 2026-12-20 (owner H205, H206): pocit, že věc roste, je skutečnost obrazu (tříska), proto první pokračování zůstává; druhé ukáže totéž
     // tělem. Písek a bota jsou jedna podskupina obrazů, střídají se a v nabídce je vždy jen jeden.
-    pisek: { napeti: '3.1a', z2: 'Something small that rubs with every step shows where attention is needed; it decides the way until someone looks at it.',
+    pisek: { napeti: '3.1a', z2: 'With each step Kenaz points at the same small spot, and no one has looked there yet.',
          pokr: [
            { z3: 'You stop on the slope and sit down on a stone, the boot half unlaced.',   // 2026-12-20 (owner H217): dřív rozhodlo celý výstup (2× slepý čtenář)
-             n: 'going on with it, or stopping to look' },
+             n: 'going on while it can still be borne, and stopping to see how big it really is' },
            { z3: 'With every step the small thing feels bigger, and the foot starts to spare itself.',
-             n: 'going on with it, or stopping to look' },
+             n: 'going on while it can still be borne, and stopping to see how big it really is' },
          ],
          mysl: 'What is only put up with ends up in charge.' },
     // 2026-12-08 (owner: „to, že se voda vypaří, má nějakou úlohu v obrazu? … dává to něco navíc tomu čtení?“): nedává, jen trestá jednu z cest → pryč.
     // z2 ze sféry S4 (ownerův popis: světlo jen na malý prostor), ne z hlasitosti konvice; žádná z cest není správná.
-    konvice: { napeti: '3.3c', z2: 'Attention reaches one thing at a time, and whatever is left outside it goes on calling.',
+    konvice: { napeti: '3.3c', z2: 'Kenaz lights only the page now; the kettle stands outside that light.',
          // 2026-12-17 pryč pokračování „The hands keep working, and the whistle gets into every movement.“ (konec: zůstat u jednoho a nikdy
          // s ním nebýt sám): owner 2026-12-11 *hvízdání v rukou je samozřejmě totální nesmysl* (H132), znovu 2026-12-17 (H181), vyřadit „ano“ (H183).
          // Zvuk se do rukou nedostane; obraz konvice jsou dvě oprávněná volání (heslo Kenazu 3.3c). Záznam: docs/runy/kenaz.zkouseno.md #105.
          pokr: [
            // 2026-12-20 (H206): „thread“ bylo rčení (slepý čtenář); teď židle, utichlá konvice a půl věty na stránce z věty 1.
            { z3: 'The chair is pushed back, the whistle dies, and half a sentence stays on the page.',
-             n: 'answering what calls, and finding the way back' },
+             n: 'a call that would not wait, and what is left of the thought it cut short' },
          ],
-         mysl: 'Later is also a decision.' },
-    bota: { napeti: '3.1a', z2: 'What no one looks at keeps the size it feels; a closer look gives a thing its own size.',
+         mysl: 'What waits until later still takes up room in the day.' },   // 2026-12-22 (H224): schválená ✦ konvice (#117, #165) místo „Later is also a decision.“
+    bota: { napeti: '3.1a', z2: 'Kenaz keeps pointing at the boot, and no one has looked inside yet.',
          pokr: [
            // 2026-12-20 (H206): děj místo úvahy; neosobně jako věta 1.
            { z3: 'The steps get slower, and that foot comes down only on its outer edge.',
@@ -4804,12 +4808,17 @@ var SFERY_VETY = {
              n: 'how little a thing is, and how much it weighed' },
          ],
          mysl: 'Looking at a thing can be lighter than carrying it unseen.' },
-    vrchol: { z2: 'A small light reaches only a step ahead, and what it shows cannot be unseen.',   // 2026-12-20 (H213): obraz lucerny za soumraku
-         // 2026-12-20 (H217): tma skrývala cestu, pochodeň ji ukáže na kraji svého světla (dřív oči k rozcestí, H206; cesta, kterou jsi obešel = výčitka).
-         z3: 'At the edge of its light a narrow path turns off, one the dark had hidden.',
-         n: 'what is now seen, and what will be done with it',
+    vrchol: { napeti: '3.1b', z2: 'Kenaz is that small circle on the ground, moving on with whoever carries it.',
+         // 2026-12-22 (owner k otázce 19, H224): pokračování uvnitř 3.1b — kdo nese pochodeň, něco uvidí, a řeč za ním jde dál. Dřív „one the dark had
+         // hidden“ s napětím mimo 3.1a i 3.1b (H217); odbočka z něj zůstává v prvním pokračování.
+         pokr: [
+           { z3: 'At the edge of its light a narrow path turns off, and behind the torch no one has slowed down.',
+             n: 'saying what was seen, and keeping quiet about it' },
+           { z3: 'At the edge of its light stands a signpost pointing back, and behind the torch the talking goes on.',
+             n: 'saying what was seen, and keeping quiet about it' },
+         ],
          mysl: 'Knowing a thing and doing something about it are two separate steps.' },
-    lzice: { napeti: '3.2b', z2: 'Making something meets what is already inside the material; the shape comes from the hand and the material together.',   // 2026-12-20: „wood“ → „material“ — rekvizita obrazu nesmí do z2 řádku s pokračováním (klec slovníku, verify_image_pin)
+    lzice: { napeti: '3.2b', z2: 'Kenaz is where the blade meets the knot, and the wood now has its say about the spoon.',   
          // 2026-12-20 (H206): poučka pryč; dvě pokračování, v každém vyhraje jedna síla (materiál, nebo plán) a něco to stojí.
          pokr: [
            { z3: 'The knife turns at the knot, and the handle takes a bend no one planned.',
@@ -4818,7 +4827,7 @@ var SFERY_VETY = {
              n: 'forcing the plan through, and what it breaks' },
          ],
          mysl: 'What gets made and what was planned are rarely the same thing.' },
-    tuzka: { napeti: '3.2a', z2: 'With too little, nothing shows; with too much, something gives.',
+    tuzka: { napeti: '3.2a', z2: 'Kenaz waits in the faint line, where the shape is only just beginning to show.',
          pokr: [
            { z3: 'The hand presses harder; the line stands out, and the paper gives under the point.',
              n: 'making something show, and what that takes out of it' },
@@ -4827,7 +4836,7 @@ var SFERY_VETY = {
              n: 'keeping something whole, and leaving it hard to see' },
          ],
          mysl: 'Enough is a narrow place between too little and too much.' },
-    ohen: { napeti: '3.3b', z2: 'The better a place feels, the easier it is to stop giving it attention.',
+    ohen: { napeti: '3.3b', z2: 'Kenaz is the low flame they all lean toward, and it lives on what someone brings.',
          pokr: [
            // 2026-12-20 (H206): chování místo pohnutky.
            { z3: 'They look at the driftwood at the edge of the light, and nobody gets up.',
@@ -4841,7 +4850,7 @@ var SFERY_VETY = {
          ],
          mysl: 'What everyone enjoys is easily left to someone else.' },
     // 2026-12-20 (H206): plán svíčky pryč spolu s obrazem (IMG_VYPNUTE); věta 3 byla ponaučení. Vánoce nese plamen.
-    plamen: { napeti: '3.3d', z2: 'Some things can be shared without anyone ending up with less, and people count them all the same.',
+    plamen: { napeti: '3.3d', z2: 'Kenaz is down to one flame, and the dark wick is within its reach.',
          pokr: [
            { z3: 'She tips her candle to yours, and for a moment your flame shakes too.',
              n: 'giving something, and the moment when it looks like losing it' },

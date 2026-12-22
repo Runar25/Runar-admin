@@ -14,9 +14,9 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 ## Kenaz
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
-| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 1 | ✅ 1 · 🔶 1 | ✅ 1 | — | ✅ 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
+| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 2 | ✅ 1 · 🔶 1 | ✅ 1 | — | ✅ 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
 | 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | — | — · 🔶 1 | — · 🔶 2 | ✅ 2 | ✅ 1 | **čtení** (napřed projít čekající nápady karty: N6, N20, N21, N30) |
-| 3 Keeping the Flame | ✅ 4 | ✅ 10 · 🔶 5 | ✅ 1 · 🔶 1 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
+| 3 Keeping the Flame | ✅ 5 | ✅ 10 · 🔶 5 | ✅ 1 · 🔶 1 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 **Čeká na ownera** (ukázané, bez verdiktu): nic
 
 ## Tiwaz

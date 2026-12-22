@@ -33,9 +33,8 @@ Three spheres; the names are understandable, and the owner said they are still b
 No sphere of sickness, sore or fever (H8). v2 and the library still carry the labels S1–S7; the earlier S4–S7 became tensions under
 these three (D 2026-12-08 (6); which tension each became 🔧 by content: S5 → 3.1a, S4 → 3.3c, S6 → 3.3b, S7 → 3.3d).
 Wording of the events, situations and shadows: 🔶 (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md`, section 1 and 2). Tensions are written by
-the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): all eight approved (3.3c H182, the others H206); earlier wordings are in the record (#151, #162).
-**First wave (H208):** one or two tensions per sphere go into readings first; the others stay approved and wait. 3.1: a, b · 3.2: a, b · 3.3: c (kettle), b (beach fire); 3.3a and 3.3d wait.
-**3.2b and 3.3d are being rewritten** (H208, R-8): 3.2b names both sides by a gain, 3.3d sets a loss against a gain; the proposal names each side by what it would lose, like 3.3c.
+the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): 3.1a–3.3d approved (3.3c H182, the others H206), 3.3e added (H224); earlier wordings are in the record (#151, #162).
+**First wave (H208):** one or two tensions per sphere go into readings first; the others stay approved and wait. 3.1: a, b · 3.2: a, b · 3.3: c (kettle), b (beach fire); 3.3a, 3.3d and 3.3e wait (the ceiling of one or two per sphere holds for every rune).
 
 ### 3.1 What the Light Shows (v2 label S1)
 **Event:** the small reach (V1) falls on what was there all along (V2), and what is seen stays seen (V4). 👤 *light that shows something we
@@ -53,7 +52,7 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 | tension | one side | other side | state |
 |---|---|---|---|
 | a | one more cut that could make it | one more cut that could spoil it | ✅ (owner 2026-12-20, H206) |
-| b | keeping it vague, where it can still be anything | giving it an outline, where it can be worked | ✅ (owner 2026-12-20, H206; the earlier wording belonged to Tiwaz) · ✅ new wording H215 (*the shape as it was imagined × the shape the material allows*; v4 slid to Tiwaz) |
+| b | the shape as it was imagined | the shape the material allows | ✅ (owner 2026-12-20, H215); earlier wordings in the record (#162, #169) |
 
 ### 3.3 Keeping the Flame (v2 label S3)
 **Event:** care (V6) keeps the reach (V1) alive; without care it weakens. 👤 *needs food · without care it goes out again*.
@@ -64,7 +63,8 @@ would rather not see*. **Situation:** someone sees what was in front of them the
 | a | the time it costs to go back to it | what cools while it waits | ✅ (owner 2026-12-20, H206) · waits (first wave) |
 | b | keeping one's place | getting up so it keeps going | ✅ (owner 2026-12-20, H206) |
 | c | a thought that would be lost | a call that will not wait | ✅ (owner 2026-12-17, H182) |
-| d | keeping what one knows to oneself, where it can fade | passing it on, so it lives on in someone else | ✅ (owner 2026-12-20, H206) · ✅ new wording H215 (*keeping what one knows one's own × keeping it alive in someone else*) · waits (first wave) |
+| d | keeping what one knows one's own | keeping it alive in someone else | ✅ (owner 2026-12-20, H215); earlier wordings in the record (#162, #169) · waits (first wave) |
+| e | what the only help at hand takes before it gives | what runs out while better help is awaited | ✅ to be added (owner 2026-12-22, H224), 🔶 wording by the lab · the wet log K61 · waits (first wave) |
 
 ## 4. What the words mean here, and what they do not 🔶
 A word never stands in an entry alone (👤 owner 2026-12-15). **The image words of Kenaz (light, fire, torch) carry at most one sentence in
@@ -111,6 +111,9 @@ Each situation names the meaning (M, section 2) it shows: this is the supply of 
 9. Someone keeps what they can do to themselves, for fear of having less of it. (3.3 · M6 · 🔧)
 10. The food in the oven is done, but a thought has to be written down first or it may be lost, and the others in the house are already calling.
     Both calls are fair, and they mix. (3.3 · M1, M6 · 👤 H181, the owner's own day)
+11. Someone takes a half-ready step (an unfinished idea, a forced apology, work done just to be doing something), and it first takes from what still works. (3.3e · M6 · Gemini 2026-12-20, taken by the owner H218)
+12. Someone starts what makes sense in the long run, and now it draws on the last reserve. (3.3e · M6 · Gemini 2026-12-20, taken by the owner H218)
+13. Someone takes a step in the right direction, and the first answer is resistance. (3.3e · M6 · Gemini 2026-12-20, taken by the owner H218)
 Source: `docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md` section 2, rewritten without "he".
 
 ## 7. Images — the one store (used only when a text is written; never a definition)
@@ -164,7 +167,7 @@ Short paths: **RC** = `v2/runar-character.js` (line) · **KS** = `docs/eval/2026
 | K58 | Putting a log onto the embers brings the flames back to life. (first form: "A log goes onto the embers, and the flames come back to life.") | Viðarkubbur er lagður á glæðurnar og logarnir lifna við á ný. | S3 (v2 label S3) | everyday/home | ✅ wording from owner 2026-12-02 (#74) | CODE, owner's verb | v2: off (owner 2026-12-20, H215: one image per motif) | `RC:692` · `KS/obrazy-navrh.json K-S3-poleno` |
 | K59 | On a cold evening, putting a log onto the embers brings the flames back to life. | Á köldu kvöldi er viðarkubbur lagður á glæðurnar og logarnir lifna við á ný. | S3 (v2 label S3) | everyday/home | 🔶 (#75) | CODE (atmospheric variant) | v2: off (owner 2026-12-20, H215: one image per motif) | `RC:696` · `KS/obrazy-navrh.json K-S3-vecer-atm` |
 | K60 | Putting a dry log onto fading beach embers brings the flames back to life. | — | S3 | nature/physics | 🔶 (#76) | Gemini | nowhere | `KS/konzultace/2026-12-02-gemini-atmosfera.md:148` |
-| K61 | The fire is getting low, and the only log within reach is still wet. | Eldurinn er að dofna og eini viðarkubburinn innan seilingar er enn blautur. | S3 (v2 label S3) | everyday/home | ✅ wet wood is the owner's image; ❌ owner 2026-12-03 on the sentence, kept (#77) · ✅ H213 new sentence (T25) · ✅ H217 stops before the choice (feed it wet, or wait while it cools; tension 3.3a) | owner image, CODE wording | v2: on | `RC:699` · `KS/obrazy-navrh.json K-S3-mokre-ud` |
+| K61 | The fire is getting low, and the only log within reach is still wet. | Eldurinn er að dofna og eini viðarkubburinn innan seilingar er enn blautur. | S3 (v2 label S3) | everyday/home | ✅ wet wood is the owner's image; ❌ owner 2026-12-03 on the sentence, kept (#77) · ✅ H213 new sentence (T25) · ✅ H217 stops before the choice (feed it wet, or wait while it cools; tension 3.3e since H224, before 3.3a) | owner image, CODE wording | v2: on | `RC:699` · `KS/obrazy-navrh.json K-S3-mokre-ud` |
 | K62 | On the beach the driftwood runs out, and soon the fire lights only the two of you. | Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö. | S3 (v2 S3, old F) | people | ✅ owner 2026-12-04 *also strong* (#78) | CODE (assembly sheet) | v2: on | `RC:717` · `KS/kenaz-obrazy-ze-skladacky.md §6` |
 | K63 | When the fire on the beach catches, the others come one by one to sit. | Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast. | S3 (v2 label S6) | people | ✅ owner 2026-12-04 *also strong*, ⇄ K64 (#79) | CODE (assembly sheet) | v2: off | `RC:718` · `KS/kenaz-obrazy-ze-skladacky.md §7` |
 | K64 | The fire on the beach burns low, and everyone moves a little closer. | Eldurinn í fjörunni er að slokkna og allir færa sig aðeins nær. | S3 (v2 S6, plan `ohen`) | people | ✅ H87 (#80) | CODE | v2: on | `RC:719` · `KN/obrazy-navrh.json K-S6-ohen` |
@@ -204,8 +207,8 @@ None yet.
 ### 8.4 Approved texts of the layers
 *[generated from the record of tries: approved texts by layer; do not edit]*
 Texts the owner approved, as written in the record of tries (row number in brackets; the verdict and its reason are there).
-- **reading:** *Carried along, the small thing grows until it sets the pace of the whole climb.* (#175) · *You stop on the slope and sit down on a stone, the boot half unlaced.* (#175) · *Sometimes what you add now is not a dry log but wet wood…* (#113) · *Someone reaches back for a piece of driftwood and lays it on; slowly the flames rise.* (#164) · *Someone nudges the burnt ends together with a stick, and for a moment the embers glow red.* (#164) · *Someone pushes a half-burnt branch deeper into the embers with a foot, and a small flame comes up.* (#164) · *The last piece of driftwood lies within everyone's reach, right beside the fire.* (#164)
-- **✦:** *What waits until later still takes a place in your day.* (#117) · *Seeing one step ahead is often enough to take it.* (#170)
+- **reading:** *Carried along, the small thing grows until it sets the pace of the whole climb.* (#175) · *You stop on the slope and sit down on a stone, the boot half unlaced.* (#175) · *Sometimes what you add now is not a dry log but wet wood…* (#113) · *Someone reaches back for a piece of driftwood and lays it on; slowly the flames rise.* (#164) · *Someone nudges the burnt ends together with a stick, and for a moment the embers glow red.* (#164) · *Someone pushes a half-burnt branch deeper into the embers with a foot, and a small flame comes up.* (#164) · *The last piece of driftwood lies within everyone's reach, right beside the fire.* (#164) · *With each step Kenaz points at the same small spot, and no one has looked there yet.* (#180) · *Kenaz keeps pointing at the boot, and no one has looked inside yet.* (#180) · *Kenaz is that small circle on the ground, moving on with whoever carries it.* (#180) · *Kenaz is where the blade meets the knot, and the wood now has its say about the spoon.* (#180) · *Kenaz waits in the faint line, where the shape is only just beginning to show.* (#180) · *Kenaz is the low flame they all lean toward, and it lives on what someone brings.* (#180) · *Kenaz is down to one flame, and the dark wick is within its reach.* (#180) · *At the edge of its light a narrow path turns off, one the dark had hidden.* (#181) · *At the edge of its light a narrow path turns off, and behind the torch no one has slowed down.* (#181) · *At the edge of its light stands a signpost pointing back, and behind the torch the talking goes on.* (#181)
+- **✦:** *What waits until later still takes a place in your day.* (#117) · *Seeing one step ahead is often enough to take it.* (#170) · *What waits until later still takes up room in the day.* (#182) · *Later is also a decision.* (#182)
 - **rune of the day:** *In the dark, a thing is free to be any size.* (#126) · *The fire everyone gathers at is the easiest one to leave unfed.* (#127) · *What does a light lose when another is lit from it?* (#128)
 - **Mirror:** *While a thing is in motion, direction and shape are easy to change; once it sets, every change costs far more* (#138) · *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and some of them cannot wait. A thought set down halfway does not always come back the same.* (#171)
 - **Lantern:** *Outside pressure for a quick close, inside room to keep it open* (#141) · *Which postponed thing takes the most quiet out of today?* (#142) · *What comes into view when you look just one step ahead?* (#173) · *What hurries and what matters often arrive in the same voice. What is pulling at you right now, before anything is done about it?* (#179)

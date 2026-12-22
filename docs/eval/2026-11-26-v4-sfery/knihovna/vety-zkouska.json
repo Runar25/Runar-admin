@@ -37,12 +37,12 @@
    "datum": "2026-12-11"
   },
   "Kenaz|vrchol|0": {
-   "otisk": "05d3b0f7bc96",
-   "veta": "At the edge of its light a narrow path turns off, one the dark had hidden.",
-   "kamera": "na kraji světla pochodně odbočuje úzká cesta",
+   "otisk": "46cbdc6f4557",
+   "veta": "At the edge of its light a narrow path turns off, and behind the torch no one has slowed down.",
+   "kamera": "na kraji světla pochodně odbočuje úzká cesta, lidé za pochodní jdou stejně dál",
    "verdikt": "projde",
    "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
-   "datum": "2026-12-20",
+   "datum": "2026-12-22",
    "pokyn": "8e76069c128f"
   },
   "Kenaz|lzice|0": {
@@ -129,6 +129,15 @@
    "verdikt": "projde",
    "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
    "datum": "2026-12-20",
+   "pokyn": "8e76069c128f"
+  },
+  "Kenaz|vrchol|1": {
+   "otisk": "2a6477cd138d",
+   "veta": "At the edge of its light stands a signpost pointing back, and behind the torch the talking goes on.",
+   "kamera": "na kraji světla stojí ukazatel mířící zpátky, řeč za pochodní pokračuje",
+   "verdikt": "projde",
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1)",
+   "datum": "2026-12-22",
    "pokyn": "8e76069c128f"
   }
  }

@@ -2830,6 +2830,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H224": {
+   "typ": "pokyn",
+   "overeno": "zpráva čtena celá. Bod 2 (✦ výrok, nebo i otázka) = pochybnost a otázka na mě, ne rozhodnutí: H210 v bodě tvaru ✦ je tím znovu otevřený. Bod 3 „pojdeme to probrat“ = odhalená verze, rozhovor pokračuje. Bod 4 = potvrzuje heslo runy jako jádro. Vložený text Gemini (odpovědi na otázky 19, 21, 22) owner předal s „pokud ano tak udelej“: provést to, co dává smysl.",
+   "otazka": "19 summit: tension 3.1c or a continuation inside 3.1b? 21 align the app's Kenaz instructions with the V4 cards? 22 wet log: rewrite 3.3a or add 3.3e?",
+   "vyklad": "Instruction, doubt and direction. Done from Gemini's answer because it makes sense: the summit continuation goes into tension 3.1b (no 3.1c in the first wave); sentence 2 stays inside the scene, sentence 4 is no poll, the kettle thought is the approved sentence; the wet log gets a tension of its own, 3.3e, and 3.3a stays. Not done: the shape of the thought. The owner is not sure whether the thought may be only a statement and leans to both being right, so it waits for him. The core (spheres and tensions in the rune entry) is the source; beside each it also keeps what a person can and cannot picture under it, because an image alone does not store that.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "c3f060430c6d",
+    "kde": [
+     "2026-12-22 20:38 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }
