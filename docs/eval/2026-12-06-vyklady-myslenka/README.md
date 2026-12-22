@@ -1509,3 +1509,31 @@ Label: spread · Kenaz, Jera, Hagalaz · trio · v2 (replaces v1) · V4 · propo
 > **T4 bez obrazu:** An idea has found its shape, and it is almost whole. One more change could complete it; one more could spoil it. Until now there was no hurry, and what was unclear in it became clear in its own time. Then a blow comes without warning, and that time is gone. The idea still stands, exactly as far as it had come. What would it lose if it stayed there?
 
 Zdroje: Kenaz 3.2a a M3, M5 (heslo ✅), Jera a Hagalaz z textu Sbírky (dočasné, H179). **Hranice:** jeden ruční text, slepý čtenář ho nečetl.
+
+## 40. Úplně jinak: říct, co runa představuje, a navázat dalšími (2026-12-22) — čeká na ownera
+**Owner 2026-12-22** (k T4 v oddílu 39): *„musime uplne jinak. tvoje priklady jsou nezajimave, je to jen placani. davani slov dohromady nic vic. chybi
+tomu myslenka. pokud si clovek vytahne runy muze byt receno co runa reprezentuje a pak navazat temi dalsimi runami. najdi priklady ktere jsme delali
+s gemini. jsou tam nejake ktere jsem pochvalil?“* → T4 a T5 zamítnuty (R-23).
+
+**Co pochválil** (plná znění: [konzultace](konzultace/2026-12-22-gemini-pochvalene-vyklady.md)): kříž Kenaz · Algiz · Jera · Ehwaz · Tiwaz (*„ma hlavu a patu … dobry
+smer“*, 2026-12-11) · dvojice Ehwaz + Hagalaz (*„zni rozumne“*, 2026-12-15) · vazby run Tiwazu a Kenazu (*„budou hodit pro sready“*, 2026-12-14).
+**Co říkal obecně** (Gemini zr12, 2026-12-15): *„Jakmile ma cteni pevny bod kolem ketereho se muze pohybovat vznika dobre cteni … 5 run popisovane jako svun
+vlastnim obrazem hruza, jakmile jim das jeden obeaz je to mnohem lepsi a jednotlive sily run se tam objevi.“* O den později (H168) k obrazu ve středu
+*spíš ne*, nejistě. V oddílu 39 jsem uvedl jen druhé.
+**Co mají společné:** runa je jmenovaná a hned se řekne, co je · další runa s ní něco udělá, často *„bez X se Y změní v …“* · závěr řekne myšlenku,
+kterou žádná runa neřekne sama. T4 a T5 neměly ani jméno runy, ani myšlenku.
+**Pozor:** Kompasy z oddílů 19–21 runy také jmenovaly a owner je zamítl, protože každá věta vykládala svou runu zvlášť. Rozdíl musí dělat myšlenka a vazba.
+
+Label: spread · Kenaz, Jera, Gebo · trio · v1 (new) · V4 · proposal · package c542f5be73
+Purpose: say what the rune stands for, then follow with the others · Runes: Kenaz (entry), Jera (INTERIM: Collection text), Gebo (INTERIM: Collection text)
+> Kenaz is a small light. It reaches only what is near, and what it shows can be mended, changed or made.
+>
+> But a light can be held too close. Then it scorches the very thing it was meant to show.
+>
+> Jera moves it back. Nothing ripens sooner because someone keeps looking at it; some of the work belongs to time.
+>
+> Then Gebo lets go of it. What was made in that light is whole only when it has been given, and what becomes of it then is no longer up to the one who made it.
+>
+> ✦ Care, too, can stand too close.
+
+Vazby Jery a Gebo ke Kenazu vycházejí od Gemini (bod 3 konzultace), znění je moje. **Hranice:** jeden ruční text, slepý čtenář ho nečetl.
