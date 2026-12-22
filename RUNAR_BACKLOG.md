@@ -558,8 +558,9 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner: „funguje jak na andoid tak apple.“)* zkouška na telefonu, Android i iPhone
    - [ ] přihlášení Googlem na nové adrese: Supabase Auth Redirect URLs (owner; kód z e-mailu to nepotřebuje); `client-error` má povolené původy v `ORIGINS` (doplnit novou adresu)
    - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages)
-   - [ ] s `app.therunekeeper.com`: cesta `/Runar-admin/v2/` pryč ze `sw.js`, `manifest.json`, `runar-auth.js` a z odkazů webu (`APP` a logo v `scripts/web_runy.py`, `web/site/web.js`, `<head>` stránek; mění CODE-web, dát mu vědět); v zásadách
-     (`runar-privacy.html`) GitHub nahradit Cloudflare
+   - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „ano, zapni app.therunekeeper.com“, DECISIONS 2026-12-22 (5))* appka na
+     `app.therunekeeper.com`: 63 z 63 souborů shodných s gitem, zvuk po kusech, v Chromu worker a otevření bez sítě, dnešní adresa beze změny
+   - [ ] `http://app.therunekeeper.com` se nepřesměruje na https → Cloudflare „Always Use HTTPS“ (T-11, čeká na ano)
 5. **DNS** — stav z veřejného DNS 2026-10-15 (CODE-read, nslookup přes 1.1.1.1): nameservery GoDaddy (ns09/ns10.domaincontrol.com) ·
    MX 5× Google (aspmx.l.google.com, alt1–alt4) · TXT `brevo-code:…`, `google-site-verification=…` a SPF
    `v=spf1 include:dc-aa8e722993._spfm.therunekeeper.com ~all` · DKIM Brevo = CNAME `brevo1._domainkey` → `b1.therunekeeper-com.dkim.brevo.com`
@@ -585,7 +586,9 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
 6. **Domény a přihlášení:** vlastní domény v Pages; Supabase Auth Site URL + Redirect URLs; Google OAuth origin a redirect; CORS funkcí.
 7. **Ověřit** hlavičky, přihlášení Googlem i kódem, smoke.
 8. **Stará adresa:** přesměrovat nebo vypnout, smazat DNS záznamy mířící na GitHub (převzetí domény). Nová adresa = nový origin →
-   uživatelé se přihlásí znovu, PWA nainstalovat znovu.
+   uživatelé se přihlásí znovu, PWA nainstalovat znovu. S přepnutím hlavní adresy naráz: web (`APP` a logo v `scripts/web_runy.py`,
+   `web/site/web.js`, `<head>` stránek; mění CODE-web, dát mu vědět) · `ODKAZ` v `_shared/necinne_ucty.ts` · hlídaná adresa v `_shared/ops_souhrn.ts` ·
+   `runar-privacy.html` GitHub → Cloudflare · `noindex` pro `app.` pryč z `hosting/_headers`.
 9. **Klíče Supabase** na nové (fakt 8) — do konce 2026. **Odděleno od kroku 1 (F3/F4)** — owner 2026-11-01 „20. ano“; plán z rešerše
    CODE-tune 2026-11-01 (docs supabase.com/docs/guides/api/api-keys a …/migrating-to-new-api-keys, citace v rešerši):
    - [x] ✅ *(owner 2026-11-01 „supabase hotovo“; cron bez klíče ověřen CODE-tune — 5 úloh, žádná neposílá Bearer ani JWT.)* **0 OWNER:** Settings → API Keys: publishable už existuje (`is-corr-qa.py` ho používá); založit secret jménem `default`. Ověřit v SQL,

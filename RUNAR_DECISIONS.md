@@ -215,3 +215,14 @@
 - **Hranice:** pravidlo „otevřený děj → výrok, uzavřený → otázka“ je návrh labu ke zkoušce; ostatní runy, IS a výklady beze změny.
 - **Nosič:** `scripts/verify_image_pin.js` (tvar ✦ odpovídá pokračování, otázek aspoň čtvrtina).
 - Affected doc(s): karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` · `docs/runy/kenaz.zkouseno.md` (#184) · lab jádra §26
+
+---
+
+## 2026-12-22 (5) — Appka běží i na app.therunekeeper.com, soubory v kořeni; cesty v appce jsou relativní
+
+- **Rozhodl:** owner 2026-12-22 (rozhodnutí): *„ano, zapni app.therunekeeper.com“*; podobu adresy (kořen, ne `/Runar-admin/v2/`) zvolil CODE-tune.
+- **Co:** `sw.js`, `manifest.json` a registrace workeru mají relativní cesty, takže tytéž soubory běží na GitHub Pages i na Cloudflare. `/` a stará cesta přesměrují na reader. Hlavní adresa zůstává GitHub Pages, nová má do přepnutí `noindex`.
+- **Proč:** s pevnou cestou by se na nové adrese worker nenainstaloval; dvě verze souborů pro dvě adresy by se rozešly (§18).
+- **Hranice:** nová adresa = nový původ, přihlášení a nainstalovaná appka se z dnešní nepřenesou. Přihlášení Googlem čeká na Redirect URL v Supabase (owner).
+- **Nosič:** `scripts/verify_sw_shell.js` (pevná cesta = FAIL) + 2 útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `RUNAR_BACKLOG.md` („Plán infrastruktury před spuštěním“, kroky 4 a 8) · `docs/stav/CODE-tune.md`
