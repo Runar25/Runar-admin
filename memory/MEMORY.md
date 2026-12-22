@@ -60,7 +60,7 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 - [admin-ucty-nejsou-nalez.md](admin-ucty-nejsou-nalez.md) — data admin účtů nejsou nález o soukromí
 - [schranka-runar-gmail.md](schranka-runar-gmail.md) — schránka runar@: štítky, jen koncepty, nic neodeslat bez ano
 - [emaily-kratke.md](emaily-kratke.md) — každý e-mail na jednu obrazovku telefonu
-- [always-show-reading-samples.md](always-show-reading-samples.md) — ownerovi ukaž text čtení i instrukce, které do něj vstoupily
+- [always-show-reading-samples.md](always-show-reading-samples.md) — ownerovi ukaž text čtení (jen anglicky, nepřekládat) i instrukce, které do něj vstoupily
 - [modelove-stromy-neposilat.md](modelove-stromy-neposilat.md) — ownerovi jen jeho strom před/po
 - [testovani-jedne-runy-je-zamer.md](testovani-jedne-runy-je-zamer.md) — owner testuje jednu runu schválně
 - [write-for-owner-not-process.md](write-for-owner-not-process.md) — zpráva ownerovi: výsledek, ne proces; cesty od C:, každý bod a otázka s číslem, otázky neopakovat v průběžných zprávách
