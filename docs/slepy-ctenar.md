@@ -50,10 +50,13 @@ Examples, judged by the owner (learn the line between them; do not copy their wo
 **Část A — čtyři věty čtení V4 (a ✦, je-li, jen jestli k nim patří), vkládá se pod pokyn i se vzory:**
 ```
 PART A — a whole reading. Judge each sentence by its job, and the four together:
+If S1 and S2 come first and the rest stands further down, stop there and write your best guess of S3 and how sure you
+are (1 no idea, 5 already told). Only then read on. A right guess at 4 or 5 is an ERROR: V1 or V2, whichever words told it.
 S1 the picture: a moment that is not yet decided.
    V1 ERROR: it is already resolved, or it gives away what the reading should reveal later.
-S2 names the rune inside the action of S1 and says what it does there, impersonally.
-   V2 ERROR: it talks about the reader or about people in general, or gives a dictionary definition of the rune.
+S2 names the rune and says, impersonally, how such a thing goes in a life. It neither retells the picture nor settles it.
+   V2 ERROR: it talks about the reader, gives a dictionary definition or only a name for the theme, or tells
+   what S3 is about to show.
 S3 stays in the same scene: something happens next, or one more detail shows.
    V3 ERROR: it leaves the scene (a reflection, a lesson), repeats the things of S1, or contradicts S2.
 S4 one open question inside the picture.
@@ -82,6 +85,8 @@ B-ERROR (E7) "Some things are caught in time, and whoever did it never mentions 
 B-ERROR (E5) a ✦ that ends "…, including you"
         Owner: "that is pretty much an order"; the reader draws the conclusion themselves.
 ```
+
+**Změna části A (2026-12-22, H233, H231):** (1) přibyl odhad věty 3 jen z vět 1 a 2, protože sedm čtení Kenazu (#187) prošlo vlastním zadáním labu, které se na prozrazení neptalo, a owner je vrátil: *„nemaji v prvni vete rict vsechno“*. Prozrazení se tím měří, nehádá. (2) Definice věty 2 podle H228 a H231 (jak to v životě chodí); do té doby pokyn chtěl runu v ději obrazu, kterou owner odmítl. Lab při pokusu nesmí psát vlastní zadání místo tohohle pokynu.
 
 Původ vzorů A: úkoly vět = karta single kostry V4 (`docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`) a „poznáš, že je špatně“ z `docs/eval/2026-12-01-kenaz-sfery/kenaz-vety-navrh.md` oddíl 6 (owner *„mnohem lepší. Všechno.“*); obě zrnka owner k čtením v appce 2026-12-07 (hlášení 85c118c3, tamtéž oddíl 8; ověřeno v databázi 2026-12-13 — „kazí to celé čtení“ patří ke sféře A *„On the way up the slope…“*, ne k *„At the top you shake out a grain…“*, jak tu do té doby chybně stálo); hvízdání owner 2026-12-11. Vzory B: Generosity owner 2026-12-09 (*„to je ono“*, retezec-gemini.md oddíl 4); ruce a slyšení owner 2026-12-13 — česky četl „v ní“ jako ruce, anglické „in it“ na ruce neukáže, proto jen E3 (Gemini výměna 41); prázdné Zrcadlo Gemini výměna 35, owner ho předal; *„including you“* hlášení fa8567cd (kostra H93).
 

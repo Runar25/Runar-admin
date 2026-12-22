@@ -2976,6 +2976,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H233": {
+   "typ": "pokyn",
+   "overeno": "zpráva čtena celá i se sedmi čteními #187, na která odpovídá; body 4 a 5 = čísla ve zprávě (písek, bota), ne pořadí otázek. Schválil dvě myšlenky, ne celá čtení. Otázka u runy dne je jeho nápad ke zkoušce („mozna“).",
+   "otazka": "V-27: seven rewritten readings of Kenaz (#187); points 4 (sand) and 5 (boot)",
+   "vyklad": "Four things. (1) The thoughts of the sand and of the boot are approved: anyone can put their own trouble into them. (2) A rune of the day may be made from a thought: it must lead into the reading; when the thought is a statement, the morning line may be a question (a trial). (3) Neither sentence 1 nor sentence 2 may tell what the reading is about to show (T25). (4) What was tried must be stored so that its development can be seen and one can go back to where it took a wrong turn.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "f28da14e8816",
+    "kde": [
+     "2026-12-22 23:00 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }

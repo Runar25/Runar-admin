@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-22 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-28
+**Poslední číslo otázky:** V-29
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
@@ -19,7 +19,8 @@
 
 ## Otázky ownerovi
 - **V-26** (2026-12-22, H228, lab §27) Věta 2 zpět k „vysvětlí, co se skrývá v obrazu“ (H53) místo runy uvnitř děje?
-- **V-27** (2026-12-22, #187, lab §28) Dát sedm přepsaných čtení (věta 2 = jak to v životě chodí) do appky na zkoušku?
+- **V-27** (2026-12-22, #190, lab §29) Dát sedm čtení, která nic neprozradí předem, do appky na zkoušku?
+- **V-29** (2026-12-22, H233, #192) Je runa dne jako otázka k myšlence ten správný směr?
 - **V-28** (2026-12-22) Větu 4 u Kenazu napsat předem, nebo ji dál nechat modelu?
 - **V-20** (2026-12-21, upřesněno 2026-12-22) Věta 1: místo „in your own words“ dát pokyn nechat obraz doslova (lab T2: 36/36)?
 

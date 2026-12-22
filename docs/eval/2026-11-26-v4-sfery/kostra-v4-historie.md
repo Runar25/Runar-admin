@@ -603,6 +603,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-22 22:41, k přepsaným čtením #185; a jeho slova Gemini v rozhovoru UpxOcZct1yZ9, výměny 13–31): *„s gemini jsme meli vzorova cteni ktera znela dobre, mozna i ty jsi je delal. to chce pouzit! jako vzor. ale nejde o to co napsal ale o to jak se toi co je napsane prelozi.“* · *„Obraz 1. 1 a 3 odpoved zni dobre.“* · *„Tohle je dulezite mi prijde. Nerikame co se stane jen rikame co muze nastat. Neuzavirame ani jednu moznost.“*
 232. **Výklad s jedním ohněm od začátku do konce je lepší; zkusit jinou sféru Kenazu, bez plamene**
      (2026-12-22 22:46, psáno CODE-read k R-25, trojici Kenaz · Jera · Gebo v2; předáno sem, ověřeno citace_ownera): *„ano, verze s jednim ohnem je lepsi. zkus jinou sferu pro kenaz. bez plamene.“*
+233. **Myšlenky písku a boty jsou výborné; z myšlenky udělat runu dne, která navede na čtení (třeba otázkou); čtení nesmí v první větě říct všechno; z uložených nápadů má být vidět vývoj**
+     (2026-12-22 23:00, k sedmi čtením #187, body 4 písek a 5 bota): *„4. myslenka zni dobre … rekl bych vyborna myslenka. presne ukazuje svoji otevrenot kdy si clovek muze dosadit svuj vlastni zazitek, trapeni, problem.“* · *„5. taky vyborna myslenka. jako by jedno stiplave slovo znelo cely den v usich. jak z myslenky udelat denni runu. jen takovaou aby navedla na cteni. mozna muzeme pouzit otazku u denni runy pokud je myslenka konstatovani?“* · *„u ctenich pouzivas vylozene vzorove obrazy ale nerespektujes to ze nemaji v prvni vete rict vsechno.“* · *„dobre napady maji byt ulozene a znich ma jit videt vyvoj. to nam pomaha se vracet ztep a videm kde jsme treba odbocili sptane.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
