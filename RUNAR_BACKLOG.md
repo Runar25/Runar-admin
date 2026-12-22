@@ -558,7 +558,7 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner: „funguje jak na andoid tak apple.“)* zkouška na telefonu, Android i iPhone
    - [ ] přihlášení Googlem na nové adrese: Supabase Auth Redirect URLs (owner; kód z e-mailu to nepotřebuje); `client-error` má povolené původy v `ORIGINS` (doplnit novou adresu)
    - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages)
-   - [ ] s `app.therunekeeper.com`: cesta `/Runar-admin/v2/` pryč ze `sw.js`, `manifest.json`, `runar-auth.js` a z odkazů webu; v zásadách
+   - [ ] s `app.therunekeeper.com`: cesta `/Runar-admin/v2/` pryč ze `sw.js`, `manifest.json`, `runar-auth.js` a z odkazů webu (`APP` a logo v `scripts/web_runy.py`, `web/site/web.js`, `<head>` stránek; mění CODE-web, dát mu vědět); v zásadách
      (`runar-privacy.html`) GitHub nahradit Cloudflare
 5. **DNS** — stav z veřejného DNS 2026-10-15 (CODE-read, nslookup přes 1.1.1.1): nameservery GoDaddy (ns09/ns10.domaincontrol.com) ·
    MX 5× Google (aspmx.l.google.com, alt1–alt4) · TXT `brevo-code:…`, `google-site-verification=…` a SPF

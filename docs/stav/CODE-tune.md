@@ -7,7 +7,6 @@
 
 ## Další krok
 - **Přechod na Cloudflare (T-6 „ano, začneme“):** `cf` přihlášené (účet kukula@agndofa.is); projekt `hosting/` + `scripts/appka_nasad.py` nahrané na `runar-app.therunekeeper.workers.dev` a ověřené (DECISIONS 2026-12-22 (1): Workers, ne Pages). Telefon OK (owner 2026-12-22, Android i iPhone). Doménu therunekeeper.com řídí od 2026-12-22 Cloudflare (nameservery přepnul owner, záznamy sedí: `node soukrome/dns/porovnej.js`); čeká zkouška pošty a přihlašovacího kódu, pak `app.therunekeeper.com`. Další kroky: `RUNAR_BACKLOG.md` „Plán infrastruktury před spuštěním“ (4–8), pak repo soukromé (s ním BACKLOG „Actions jen hlášení“) a F4. Nameservery, DNS a soukromé repo jen s novým „ano“ ownera. Místní náhled: `preview_start` „cf-appka“.
-- Provoz webu a schránky runar@ zatím vede CODE-tune (owner 2026-12-20 „8. zatim jo“): hlídat úlohy runar-schranka, runar-zpravy-gmail, runar-prehled-site-a-web (`list_task_runs`) a ops_events purge gmail_messages (2026-12-21 ok:true).
 - Po prvním hlasu výkladu zkontrolovat log `elevenlabs-proxy` („voice timing: words … do not match“); do 2026-12-21 žádný nový hlas.
 - Zkouška obnovy: probouzení Runar Testing z úlohy runar-schranka do `obnova_db.js --mesicni` (BACKLOG).
 
