@@ -1496,3 +1496,16 @@ sféra s lidmi (3.3 Keeping the Flame, oheň na pláži), ne sféra tvoření (3
 - **Oprava dat:** *„2. to neni relevantni. to delam ja protoze chci testovat genaral resading bez oblasti.“* Číslo 7 z 36 Kompasů s oblastí jsou jeho
   vlastní testy obecného čtení, ne chování lidí. Závěry „zájem o oblast je malý“ (oddíl 13) a „většina lidí nevolí nic“ (oddíl 15) neplatí.
 - **Tarif:** *„3. je to tak.“* Lucerna 1 je od Standardu; u Rune Seekera volba určí jen sféru středové runy.
+
+## 39. T4 měl obraz, výklad ho mít nemá (2026-12-22) — čeká na ownera
+**Owner 2026-12-22** (k ukázkám T4 a T5 a k R-18): *„ale ty mluvis v obrazech. jak jsme si definovali ze budeme kvuli ve spreadech?“*
+**Co platí** (karta výkladů, řádky *centre of a spread*, *no image in a spread*, *precision*; H160): výklad je o síle středové runy a nemá obraz ani
+uprostřed, ani na ostatních místech. Místo obrazu pojmenuje přesný **druh** věci (*a beginning*), ne scénu a ne *something* (oddíly 26 a 27).
+**Moje vady:** T4 je scéna (materiál, řez), T5 dvakrát říká *something*. Návrh R-18 stál na tom, že text bez obrazu neprojde (T6). To neplatí:
+T3 z oddílu 31 je trojice bez obrazu a prošla s 0 chybami jako „nejsoudržnější ze tří“. T6 padlo na mlhavých slovech, ne na chybějícím obrazu.
+R-18 staženo, R-19 pro T4 a T5 taky.
+
+Label: spread · Kenaz, Jera, Hagalaz · trio · v2 (replaces v1) · V4 · proposal · package be030e55ee
+> **T4 bez obrazu:** An idea has found its shape, and it is almost whole. One more change could complete it; one more could spoil it. Until now there was no hurry, and what was unclear in it became clear in its own time. Then a blow comes without warning, and that time is gone. The idea still stands, exactly as far as it had come. What would it lose if it stayed there?
+
+Zdroje: Kenaz 3.2a a M3, M5 (heslo ✅), Jera a Hagalaz z textu Sbírky (dočasné, H179). **Hranice:** jeden ruční text, slepý čtenář ho nečetl.

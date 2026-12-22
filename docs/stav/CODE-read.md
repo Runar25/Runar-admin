@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-22 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-22
+**Poslední číslo otázky:** R-23
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -10,7 +10,7 @@
 
 ## Další krok
 - Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
-- Výklady (lab 36): čeká na R-18 a R-19; pak vazby Hagalazu, Gebo a Jery ke Kenazu ve 2–3 zněních, až budou mít napětí.
+- Výklady (lab 39): čeká na R-23 (T4 bez obrazu); pak vazby Hagalazu, Gebo a Jery ke Kenazu ve 2–3 zněních, až budou mít napětí.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
@@ -19,10 +19,10 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- **R-18** (2026-12-20, lab výkladů 36) Má střed výkladu stát na obrazu své sféry z knihovny single? Zkusil bych to vedle výkladu bez obrazu.
-- **R-19** (2026-12-20, lab výkladů 36) Zní T4 a T5 tak, jak má výklad V4 znít?
+- **R-23** (2026-12-22, lab výkladů 39) Zní T4 bez obrazu tak, jak jsme výklad domluvili?
 
 ## Zodpovězeno
+- **R-18, R-19** staženo 2026-12-22: owner *„ale ty mluvis v obrazech“*; výklad obraz nemá (H160), T4 a T5 to porušily (lab 39).
 - **R-22** (oblast ve výkladu jednou, před losováním, nepovinně; Lucerna 1 se už neptá) → owner 2026-12-22 *„zni dobre“*. Karta výkladů, lab 38.5. Číslo 7 z 36 Kompasů s oblastí = ownerovy testy, ne zájem lidí.
 - **R-21** (šestá oblast) → owner 2026-12-22: chytlavější jméno a ne totéž na dvou místech. Oblasti (seznam, počet, jména) vlastní CODE-v4
   v `lucerna.md` (H225) a ownerovi je položí ona; volba oblasti před výkladem čeká na single a na ten seznam.
