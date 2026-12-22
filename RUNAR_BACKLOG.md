@@ -556,11 +556,12 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
      `runar-app.therunekeeper.workers.dev/Runar-admin/v2/runar-reader.html`: 63 z 63 souborů shodných s gitem, zvuk 206, databáze,
      v Chromu service worker a otevření bez sítě. (Prohlížeč v Claude service worker nezaregistruje ani na dnešní produkci — není to vada adresy.)
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner: „funguje jak na andoid tak apple.“)* zkouška na telefonu, Android i iPhone
-   - [ ] přihlášení Googlem na nové adrese: Supabase Auth Redirect URLs (owner; kód z e-mailu to nepotřebuje); `client-error` má povolené původy v `ORIGINS` (doplnit novou adresu)
+   - [ ] přihlášení Googlem na nové adrese: Redirect URL `https://app.therunekeeper.com/**` přidaná (owner 2026-12-22, screenshot), `client-error` novou adresu
+     přijímá (nasazeno a ověřeno 2026-12-22); zbývá zkusit přihlášení Googlem i kódem
    - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages)
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „ano, zapni app.therunekeeper.com“, DECISIONS 2026-12-22 (5))* appka na
      `app.therunekeeper.com`: 63 z 63 souborů shodných s gitem, zvuk po kusech, v Chromu worker a otevření bez sítě, dnešní adresa beze změny
-   - [ ] `http://app.therunekeeper.com` se nepřesměruje na https → Cloudflare „Always Use HTTPS“ (T-11, čeká na ano)
+   - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „8. ano“)* „Always Use HTTPS“ na doméně: `http://app.` → 301 na https; web beze změny
 5. **DNS** — stav z veřejného DNS 2026-10-15 (CODE-read, nslookup přes 1.1.1.1): nameservery GoDaddy (ns09/ns10.domaincontrol.com) ·
    MX 5× Google (aspmx.l.google.com, alt1–alt4) · TXT `brevo-code:…`, `google-site-verification=…` a SPF
    `v=spf1 include:dc-aa8e722993._spfm.therunekeeper.com ~all` · DKIM Brevo = CNAME `brevo1._domainkey` → `b1.therunekeeper-com.dkim.brevo.com`
@@ -578,7 +579,7 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    doplněné. Kontrola před přepnutím i po něm: `node soukrome/dns/porovnej.js` (oba nameservery Cloudflare × GoDaddy, 2026-12-22 vše sedí).
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22)* owner přepnul nameservery v GoDaddy na `dorthy.ns.cloudflare.com` a `mcgrory.ns.cloudflare.com`;
      Cloudflare doménu aktivoval 20:24 UTC, registr .com i 8.8.8.8 a 9.9.9.9 vrací nové, web 200. Zpět = ns09/ns10.domaincontrol.com; záznamy u GoDaddy nemazat.
-   - [ ] zkouška pošty po přepnutí: zpráva na runar@ i z ní a přihlašovací kód do appky; pak DNSSEC v Cloudflare
+   - [ ] zkouška pošty po přepnutí: zpráva na runar@ došla (2026-12-22 23:12 UTC); zbývá odpověď z runar@ a přihlašovací kód, pak DNSSEC v Cloudflare
    Postup: export zóny z GoDaddy, nízké TTL den předem, zóna na Cloudflare, porovnat import s exportem i s tímhle výpisem, poštovní
    záznamy „DNS only“, přepnout nameservery, ověřit poštu (e-mail do i z runar@, přihlašovací kód z Brevo), pak zapnout DNSSEC v Cloudflare.
    ✅ *(2026-10-21, owner „dkim hotovo“; CODE-tune ověřil DNS: `google._domainkey` TXT `v=DKIM1; k=rsa`, klíč 2048 bit)* Google Workspace
@@ -868,8 +869,9 @@ Rozcestník *(úklid 2026-10-31, owner „12. ano“)*: úkoly žijí u svých p
   ⚠️ Spouštěč GDPR přezkumu (z uzavřené položky Shopify, úklid 2026-12-21): objednávka u brány nese e-mail i `user_id`, a tím obnoví mapování UUID → osoba; závěr „řádky v `credit_ledger` smí přežít smazání účtu“ (`RUNAR_PRIVACY.md`, 2026-07-19) stojí na tom, že žádné nezbude — přezkoumat před spuštěním plateb.
 - **Nakonec:** „Před spuštěním projít, že všechno sedí“ (hlášení 2026-10-28), SEO a web (`og:url`, `JOURNEY_URL` v sekci webu).
 - **Termíny:** délka doců („Délka živých doců“, smoke ㉝ zastaví push) · ~~staré klíče Supabase do konce 2026 (krok 9)~~ hotovo 2026-11-23
-  (DECISIONS 2026-11-23 (1)) · odklad přetaženého egressu Supabase Free do 20. 11. („Ponaučení z přetažení“) **minul; co se pak stalo, nikde
-  nestojí** — ověřit v konzoli Supabase (Usage), zapsat sem *(CODE-tune 2026-12-20: termíny tu stály jako nesplněné, owner „neco v backlogu co si zaslozi pozornost?“)*.
+  (DECISIONS 2026-11-23 (1)) · odklad přetaženého egressu Supabase Free do 20. 11. („Ponaučení z přetažení“) **minul; Supabase od té doby
+  hlásí „Grace period is over · Your projects will not be able to serve requests when you use up your quota“** (screenshot ownera 2026-12-22): další přetažení
+  = appka přestane odpovídat, ne faktura. Databáze 28 MB a soubory 33 MB jsou pod limitem; spotřebu přenosu ukáže jen konzole → owner: Usage *(CODE-tune 2026-12-20: termíny tu stály jako nesplněné, owner „neco v backlogu co si zaslozi pozornost?“)*.
 
 ## Procházka appky jako návštěvník (CODE-read 2026-10-11, produkce v654, EN + IS, desktop i 375 px)
 Prošlo bez vady: úvod, tah runy (výzva k registraci, žádné volání serveru), přepnutí jazyka po tahu (bez okna o kreditu), životní runa
