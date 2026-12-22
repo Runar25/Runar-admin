@@ -552,8 +552,11 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
 4. **Cloudflare:** *(2026-12-22, vede CODE-tune, DECISIONS 2026-12-22 (1))* místo Pages **Workers se soubory** (projekt `hosting/`,
    nasazení `python -X utf8 scripts/appka_nasad.py --nasadit`). Ověřeno na místním běhu Cloudflare: 63 souborů shodných s gitem, zvuk po
    kusech (206), service worker, písma, databáze, kolekce run, CSP pustí jen nás a Supabase. Zbývá:
-   - [ ] jméno účtu pro adresy `workers.dev` (T-7) → nahrát na zkušební adresu a zopakovat ověření, i zvuk v Safari na telefonu
-   - [ ] přihlášení na zkušební adrese: Supabase Auth Redirect URLs (owner); `client-error` má povolené původy v `ORIGINS` (doplnit novou adresu)
+   - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, CODE-tune; owner „ano, therunekeeper, nahraj to tam.“)* nahráno na
+     `runar-app.therunekeeper.workers.dev/Runar-admin/v2/runar-reader.html`: 63 z 63 souborů shodných s gitem, zvuk 206, databáze,
+     v Chromu service worker a otevření bez sítě. (Prohlížeč v Claude service worker nezaregistruje ani na dnešní produkci — není to vada adresy.)
+   - [ ] owner na telefonu: přihlášení kódem, čtení, zvuk v Safari (zkušební adresa píše do stejné databáze jako ostrá)
+   - [ ] přihlášení Googlem na nové adrese: Supabase Auth Redirect URLs (owner; kód z e-mailu to nepotřebuje); `client-error` má povolené původy v `ORIGINS` (doplnit novou adresu)
    - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages)
    - [ ] s `app.therunekeeper.com`: cesta `/Runar-admin/v2/` pryč ze `sw.js`, `manifest.json`, `runar-auth.js` a z odkazů webu; v zásadách
      (`runar-privacy.html`) GitHub nahradit Cloudflare
