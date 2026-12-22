@@ -1442,7 +1442,12 @@ přeškrtnuto jako překonané. Karta Lucerny (`lucerna.md`, řádek Lantern 2) 
 - Proti (stará session Runar-read): peníze táhnou text k radě (T03); na start by stačilo pět a šestou přidat, až některá sféra nenajde
   svou oblast. Odpověď: zákaz rady (T03) hlídá text v každé oblasti stejně (vztahy k radě táhnou taky), oblast sama radu nepřináší;
   rozhoduje výklad, kde člověk vybírá z celého slovníku dřív, než se nějaká sféra ukáže.
-- **Návrh:** šest oblastí. Ověří to heslo Fehu a Othaly: najdou-li jejich sféry místo v pěti oblastech bez násilí, šestá odpadne.
+- ~~**Návrh:** šest oblastí. Ověří to heslo Fehu a Othaly: najdou-li jejich sféry místo v pěti oblastech bez násilí, šestá odpadne.~~ — předáno, níž.
+- **Oprava 2026-12-22:** přehlédl jsem, že appka už má vlastních **osm** oblastí (`AREAS` v `v2/runar-runes.js`) a mezi nimi *Family & Home /
+  Fjölskylda & Heimili*. Domov tedy jméno má, chybí jen peníze a majetek. Šestá oblast by založila třetí seznam vedle pěti V4 a osmi v appce.
+- **Owner 2026-12-22:** *„nevim jestli  zazemi a zdroje je dobry nazev. asi bude chcit najit chytlavejsi jmeno. nevim jestli chci delat jednu
+  stejnou vec na dvou mistech. s code V4 resime cela cteni konzultuj to s nim at v tom nedelame bordel.“* → seznam oblastí, počet, jména i
+  přiřazení ke sférám vlastní CODE-v4 v `lucerna.md` (H225); výklady ho převezmou, až bude hotový. Šestou oblast neschválil ani nezamítl.
 
 ### 38.3 Šev věty 3 × Zrcadlo: kritika ownerova návrhu
 **Co dělá kód dnes** (`v2/runar-character.js`: `SFERY_VETY_POKYN`, `SFERY_VETY`, `_vetyPlan`): model už píše všechny čtyři věty sám a ke

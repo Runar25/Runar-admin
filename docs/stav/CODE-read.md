@@ -1,5 +1,5 @@
 # CODE-read — stav
-**Aktualizováno:** 2026-12-21 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
+**Aktualizováno:** 2026-12-22 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
 **Poslední číslo otázky:** R-21
 
 ## Cíl
@@ -10,19 +10,21 @@
 
 ## Další krok
 - Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
-- Výklady (lab 36): čeká na R-18, R-19 a R-21; pak vazby Hagalazu, Gebo a Jery ke Kenazu ve 2–3 zněních, až budou mít napětí.
+- Výklady (lab 36): čeká na R-18 a R-19; pak vazby Hagalazu, Gebo a Jery ke Kenazu ve 2–3 zněních, až budou mít napětí.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
+- Kenaz v5.58: vrchol má napětí 3.1b, mokré poleno nové 3.3e (ne 3.3a).
 - Karta výkladů V4 je moje, zbytek `docs/eval/2026-11-26-v4-sfery/` a `docs/runy/` vlastní CODE-v4 (`scripts/utils/lane_mapa.json`).
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
 - **R-18** (2026-12-20, lab výkladů 36) Má střed výkladu stát na obrazu své sféry z knihovny single? Zkusil bych to vedle výkladu bez obrazu.
 - **R-19** (2026-12-20, lab výkladů 36) Zní T4 a T5 tak, jak má výklad V4 znít?
-- **R-21** (2026-12-21, lab výkladů 38.2) Šestá oblast pro volbu před výkladem, pojmenovaná podle toho, co v ní je (peníze, věci, domov, dědictví), např. *Domov a to, co mám*?
 
 ## Zodpovězeno
+- **R-21** (šestá oblast) → owner 2026-12-22: chytlavější jméno a ne totéž na dvou místech. Oblasti (seznam, počet, jména) vlastní CODE-v4
+  v `lucerna.md` (H225) a ownerovi je položí ona; volba oblasti před výkladem čeká na single a na ten seznam.
 - **R-17, R-20** (sféra středové runy; výklad začíná volbou oblasti) → owner 2026-12-21 k bodu 4 *„ok to zni dobre“*; k R-20 *„nevim uplne o co jde?
   jaky vyklad?“* → vysvětleno (lab 38.4: je to totéž co bod 4). Karta výkladů, řádek „sphere of the centre rune“, ➜ směr.
 - Lab 37: *„lucerna 2 je mindfulness a ne jinak! to ze si z toho clovek neco odnese nema nic spolesneho s myslenkou!!!“* → můj výrok „Lucerna 2
