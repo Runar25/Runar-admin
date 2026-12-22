@@ -65,8 +65,68 @@ def webjs_verze():
 def otisk(d):
     # otisk všeho, z čeho stránky vznikají (data appky, nové věty webu, verze web.js) — ne šablony; změnu šablony bez přegenerování
     # chytí kontrola jako FAIL (otisk sedí, obsah ne)
-    s = json.dumps([d, WEB_TXT, webjs_verze()], ensure_ascii=False, sort_keys=True)
+    # Instagram se na stránkách run neobjeví (jen v bloku úvodní stránky, ten má otisk vlastní)
+    s = json.dumps([{k: v for k, v in d.items() if k != 'instagram'}, WEB_TXT, webjs_verze()], ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(s.encode('utf-8')).hexdigest()[:12]
+
+# ── Strukturovaná data (JSON-LD, schema.org) — owner 2026-12-22 „pridej strukturovana data“, DECISIONS téhož dne ──
+# Proč: vyhledávač a AI z nich čtou, že web, profily na sítích a Agndofa patří k sobě a že stránka runy je heslo ze sbírky.
+# Popisy jsou TÝŽ text, který stojí na stránce (pravidlo Googlu: značka nesmí tvrdit, co návštěvník nevidí). Instagram bere
+# z configu appky (RUNAR_INSTAGRAM_URL); TikTok a YouTube tam nejsou, bydlí jen tady. Přesouvá-li se appka, změní se APP výš.
+# Úvodní stránka se píše ručně → generátor do ní jen vkládá blok LD_BLOK (nese otisk svého zdroje jako stránky run). Stane-li se
+# úvodní stránkou /heim/ (BACKLOG „Domovská stránka“), blok tam musí být taky — bez něj spadne kontrola.
+PROFILY = ['https://www.tiktok.com/@runartherunekeeper', 'https://www.youtube.com/@RunartheRuneKeeper']
+ZNACKA = 'Rúnar · The Rune Keeper'
+LD_BLOK = re.compile(r'<script type="application/ld\+json" data-zdroj="([0-9a-f]*)">.*?</script>', re.S)
+
+def ld_skript(uzly, atribut=''):
+    # „<“ jako \u003c, ať text nikdy neukončí <script> dřív
+    s = json.dumps({'@context': 'https://schema.org', '@graph': uzly}, ensure_ascii=False, separators=(',', ':'))
+    return '<script type="application/ld+json"%s>%s</script>' % (atribut, s.replace('<', '\\u003c'))
+
+def ld_uvod(d):
+    zdroj = hashlib.sha256(json.dumps([d['instagram'], PROFILY]).encode('utf-8')).hexdigest()[:12]
+    return ld_skript([
+        {'@type': 'Organization', '@id': WEB + '#runar', 'name': ZNACKA, 'alternateName': 'Rúnar', 'url': WEB,
+         'logo': APP + 'icons/web-app-manifest-512x512.png', 'image': WEB + 'img/og.jpg', 'email': 'runar@therunekeeper.com',
+         'sameAs': [d['instagram']] + PROFILY,
+         'parentOrganization': {'@type': 'Organization', 'name': 'Agndofa ehf.', 'url': 'https://agndofa.is/'}},
+        {'@type': 'WebSite', '@id': WEB + '#web', 'name': ZNACKA, 'alternateName': 'Rúnar', 'url': WEB,
+         'inLanguage': ['is', 'en'], 'publisher': {'@id': WEB + '#runar'}},
+    ], ' data-zdroj="%s"' % zdroj), zdroj
+
+def ld_drobky(url, polozky):
+    return {'@type': 'BreadcrumbList', '@id': url + '#cesta', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(polozky)]}
+
+def ld_runa(d, x, l, url, titul):
+    sbirka = WEB + CESTA[l]
+    heslo = {'@type': 'DefinedTerm', '@id': url + '#runa', 'name': x[l]['jmeno'], 'description': x[l]['text'][0], 'url': url,
+             'inDefinedTermSet': {'@id': sbirka + '#sbirka'}}
+    if x[l]['glosa']:
+        heslo['alternateName'] = x[l]['glosa']
+    return ld_skript([
+        {'@type': 'WebPage', '@id': url, 'url': url, 'name': titul, 'inLanguage': l, 'isPartOf': {'@id': WEB + '#web'},
+         'about': {'@id': url + '#runa'}, 'primaryImageOfPage': WEB + 'img/runir/' + x['slug'] + '.jpg',
+         'breadcrumb': {'@id': url + '#cesta'}},
+        heslo,
+        ld_drobky(url, [('Rúnar', WEB), (d['ui'][l]['atab_collection'].capitalize(), sbirka), (x[l]['jmeno'], url)])])
+
+def ld_sbirka(d, l, url, titul):
+    nazev = d['ui'][l]['atab_collection'].capitalize()
+    return ld_skript([
+        {'@type': 'CollectionPage', '@id': url, 'url': url, 'name': titul, 'inLanguage': l, 'isPartOf': {'@id': WEB + '#web'},
+         'mainEntity': {'@id': url + '#sbirka'}, 'breadcrumb': {'@id': url + '#cesta'}},
+        {'@type': 'DefinedTermSet', '@id': url + '#sbirka', 'name': nazev, 'url': url, 'inLanguage': l, 'hasDefinedTerm': [
+            {'@type': 'DefinedTerm', '@id': url + x['slug'] + '/#runa', 'name': x[l]['jmeno'], 'url': url + x['slug'] + '/'} for x in d['runy']]},
+        ld_drobky(url, [('Rúnar', WEB), (nazev, url)])])
+
+def uvod_s_daty(d):
+    """(cesta, dnešní obsah, obsah s čerstvým blokem, otisk bloku na stránce, otisk zdroje); bez bloku je otisk None."""
+    p = os.path.join(SITE, 'index.html')
+    s = io.open(p, encoding='utf-8').read().replace('\r\n', '\n')
+    m = LD_BLOK.search(s); blok, zdroj = ld_uvod(d)
+    return p, s, LD_BLOK.sub(lambda _: blok, s) if m else s, m.group(1) if m else None, zdroj
 
 def koren(l, runa):
     # relativní cesta ke kořeni webu: runir/x/ → ../../, en/runes/x/ → ../../../, rejstříky o patro míň
@@ -114,7 +174,7 @@ a.coll-cell{text-decoration:none}
 .w-foot a:hover{color:var(--gold)}
 </style>'''
 
-def hlavicka(l, titul, popis, url, alt, obrazek, noindex, zdroj):
+def hlavicka(l, titul, popis, url, alt, obrazek, noindex, zdroj, ld):
     druhy = 'en' if l == 'is' else 'is'
     r = ['<!doctype html>', '<html lang="%s">' % l, '<head>', '<meta charset="utf-8">',
          '<meta name="viewport" content="width=device-width,initial-scale=1">']
@@ -142,7 +202,7 @@ def hlavicka(l, titul, popis, url, alt, obrazek, noindex, zdroj):
           '<link rel="apple-touch-icon" href="%sicons/apple-touch-icon.png">' % APP,
           '<link rel="stylesheet" href="%sfonts/fonts.css">' % APP,
           '<link rel="stylesheet" href="%srunar-reader.css">' % APP,
-          STYL, '</head>', '<body>']
+          ld, STYL, '</head>', '<body>']
     return r
 
 def lista(l, k, href_is, href_en):
@@ -173,7 +233,8 @@ def stranka_runy(d, i, l, noindex, zdroj, verze):
     t = x[l]['text']
     titul = WEB_TXT['titul'][l].replace('{rune}', jmeno(x, l)) + ' · Rúnar'
     href = {l2: k + CESTA[l2] + x['slug'] + '/' for l2 in ('is', 'en')}
-    r = hlavicka(l, titul, t[0], url, alt, WEB + 'img/runir/' + x['slug'] + '.jpg', noindex, zdroj)
+    r = hlavicka(l, titul, t[0], url, alt, WEB + 'img/runir/' + x['slug'] + '.jpg', noindex, zdroj,
+                 ld_runa(d, x, l, url, titul))
     r += lista(l, k, href['is'], href['en'])
     r += ['<main class="w-main">', '  ' + x['kamen'],
           '  <h1 class="w-h1">%s</h1>' % esc(x[l]['jmeno'].upper())]
@@ -234,7 +295,7 @@ def rejstrik(d, l, noindex, zdroj, verze):
     url = WEB + CESTA[l]; druhy = 'en' if l == 'is' else 'is'; alt = WEB + CESTA[druhy]
     titul = ui[l]['atab_collection'].capitalize() + ' · Rúnar'
     href = {l2: k + CESTA[l2] for l2 in ('is', 'en')}
-    r = hlavicka(l, titul, ui[l]['tree_visitor_dob'], url, alt, WEB + 'img/og.jpg', noindex, zdroj)
+    r = hlavicka(l, titul, ui[l]['tree_visitor_dob'], url, alt, WEB + 'img/og.jpg', noindex, zdroj, ld_sbirka(d, l, url, titul))
     r += lista(l, k, href['is'], href['en'])
     r += ['<main class="w-main">',
           '  <h1 class="w-h1">%s</h1>' % esc(ui[l]['atab_collection']),
@@ -349,6 +410,14 @@ def kontrola():
             zastarale.append(rel)
         else:
             fail.append(rel + ' se liší od generátoru (ruční úprava, nebo změna generátoru bez přegenerování)')
+    _, s, novy, na_strance, zdroj_ld = uvod_s_daty(d)
+    if na_strance is None:
+        fail.append('index.html nemá strukturovaná data (<script type="application/ld+json" data-zdroj=""></script> v <head>)')
+    elif s != novy:
+        if na_strance != zdroj_ld:
+            zastarale.append('index.html (strukturovaná data)')
+        else:
+            fail.append('index.html: strukturovaná data se liší od generátoru (ruční úprava)')
     for l in ('is', 'en'):
         slozka = os.path.join(SITE, CESTA[l])
         if os.path.isdir(slozka):
@@ -380,6 +449,12 @@ def main():
     out = vystupy(d, nahled)
     for rel, obsah in out.items():
         zapis(os.path.join(ven, rel), obsah)
+    if not nahled:
+        p, s, novy, na_strance, _ = uvod_s_daty(d)
+        if na_strance is None:
+            sys.exit('FAIL web_runy: index.html nemá blok pro strukturovaná data (data-zdroj)')
+        if s != novy:
+            zapis(p, novy)
     if nahled:
         shutil.copy(os.path.join(SITE, 'web.js'), os.path.join(ven, 'web.js'))   # náhled stojí mimo web/site; stránky čtou web.js z kořene
     print('stránky run: %d souborů → %s' % (len(out), os.path.relpath(ven, ROOT)))

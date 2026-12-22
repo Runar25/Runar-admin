@@ -24,6 +24,9 @@ for (const l of ['is', 'en']) for (const k of KLICE) {
   if (typeof v !== 'string' || !v) { console.error('web_runy_data: UI_TEXT.' + l + '.' + k + ' chybí'); process.exit(1); }
   out.ui[l][k] = v;
 }
+// Instagram do strukturovaných dat úvodní stránky (web_runy.py ld_uvod): adresa bydlí v configu appky, tady se jen přečte
+out.instagram = g('typeof RUNAR_INSTAGRAM_URL === "string" ? RUNAR_INSTAGRAM_URL : ""');
+if (!out.instagram) { console.error('web_runy_data: config nemá RUNAR_INSTAGRAM_URL'); process.exit(1); }
 const n = g('RUNES.length');
 for (let i = 0; i < n; i++) {
   const r = 'RUNES[' + i + ']';
