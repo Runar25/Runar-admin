@@ -243,3 +243,12 @@
 - **Hranice:** ověřeno na místním běhu Cloudflare jako host, ne na veřejné adrese a ne v Safari; přihlášení na nové adrese nezkoušené. Produkce zůstává na GitHub Pages, soubory `v2/` se nezměnily.
 - **Nosič:** `scripts/appka_nasad.py` (shoda s gitem) · `hosting/cloudflare.config.ts`.
 - Affected doc(s): `RUNAR_BACKLOG.md` („Plán infrastruktury před spuštěním“, krok 4), `RUNAR_PRICING.md`, `docs/stav/CODE-tune.md` — týž den.
+
+## 2026-12-22 (2) — Strukturovaná data na webu; provoz webu a schránky runar@ vede zase CODE-web
+
+- **Rozhodl:** owner 2026-12-22 (pokyn) na otázky CODE-web: *„ano, ved web i schranku a pridej strukturovana data“*. Mění 2026-12-20 *„8. zatim jo“* (provoz webu a schránky u CODE-tune).
+- **Co:** JSON-LD (schema.org) vkládá `scripts/web_runy.py`: úvodní stránka = značka Rúnar s profily na sítích a Agndofou, web IS + EN; stránka runy = heslo ze sbírky a cesta Rúnar › Safn rúna › runa; rejstřík = sbírka 25 run.
+- **Proč takhle:** popis v datech je týž text, který stojí na stránce (nic navíc proti tomu, co vidí návštěvník). Instagram se čte z configu appky; TikTok a YouTube v něm nejsou, bydlí v `PROFILY` v generátoru. Úvodní stránka se píše ručně, proto do ní generátor jen vkládá blok.
+- **Hranice:** data nezaručují bohatší výsledek ve vyhledávání, rozhoduje Google.
+- **Nosič:** `scripts/verify_web_runy.py` (smoke; ruční úprava nebo chybějící blok = FAIL, změna v appce jen upozornění) + 3 útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `RUNAR_BACKLOG.md` (Veřejné stránky run, Domovská stránka, Sociální sítě) · `docs/stav/CODE-web.md`

@@ -49,3 +49,15 @@ Registrace: od 2026-10-21 žádné nové oznámení. Web: `/`, `/runir/`, `/en/r
 Search Console: vlastnost ověřená 2026-11-07 (účet runar@); hláška 2026-11-09 o neindexovaných stránkách (Page with redirect, Blocked
 by robots.txt, Not found) se adres ze sitemapy netýká — všech 53 vrací 200 a `robots.txt` povoluje vše (CODE-web 2026-11-19); jde
 o přesměrování (http, www, adresy bez lomítka) a adresy mimo web. Zdroje měření: úloha `runar-prehled-site-a-web` 9., 16. a 23. 11.
+
+## 2026-12-21 · sedm týdnů bez příspěvku
+
+| kanál | sledující | příspěvky | odkaz na web | štítky AI |
+|---|---|---|---|---|
+| Instagram | 14 (sám sleduje 2) | 0 | `therunekeeper.com/?z=ig`, klikací | štítek profilu ve veřejném zobrazení není; v biu ne |
+| TikTok | 1, 0 lajků | 0 | `https://therunekeeper.com/?z=tt` jen jako text v biu | v biu ne; videa nejsou |
+| YouTube | 4 odběratelé | 0 (RSS bez položek) | `https://therunekeeper.com/?z=yt` na konci popisu; sekce Links prázdná | v popisu ne; videa nejsou |
+
+Od 23. 11. přibyl jeden sledující na Instagramu (13 → 14, poprvé změřeno 1. 12.); TikTok a YouTube beze změny. Měření 1. 12., 7. 12.
+a 14. 12. dala totéž. Registrace za poslední týden žádná. Web: `/`, `/runir/`, `/en/runes/` a `/sitemap.xml` vrací 200, sitemapa
+53 adres; Search Console od 9. 11. nic neposlala. Zdroj: běhy úlohy `runar-prehled-site-a-web` 1., 7., 14. a 21. 12.

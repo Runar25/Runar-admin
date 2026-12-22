@@ -958,7 +958,8 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
   *(úklid 2026-12-21 (provoz webu): platí, spouštěč = spuštění; brána Rapyd (DECISIONS 2026-12-20 (7)); vede CODE-web)*
 - [ ] **Domovská stránka webu po spuštění** (owner 2026-10-21 „ano, postav ji“): běží SKRYTÁ na https://therunekeeper.com/heim/ —
   hero appky s portrétem, „Gakktu inn →“ do appky, jak čtení funguje (guide_*), cesta (→ /ferdin/), Rúnakort (→ /ferdin/#kort), patička.
-  **Při spuštění:** /heim/ se stane úvodní stránkou místo „Væntanlegt“ (registrace pak není potřeba), `noindex` pryč.
+  **Při spuštění:** /heim/ se stane úvodní stránkou místo „Væntanlegt“ (registrace pak není potřeba), `noindex` pryč. Blok strukturovaných
+  dat z dnešní úvodní stránky musí přejít s ní (bez něj spadne `verify_web_runy.py`).
   Při spuštění také (DECISIONS 2026-10-27 (10)): na /heim/ doplnit `og:url` = https://therunekeeper.com/ (ostatní značky
   náhledu už tam jsou); `RUNAR_HOME_URL` v configu z /heim/ na kořen (CODE-tune). `robots.txt` a `sitemap.xml` s kořenem
   jsou od 2026-11-02 (DECISIONS 2026-11-02 (5); stránky run v ní od (7)) — při spuštění do sitemapy přidat /ferdin/
@@ -974,6 +975,7 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
      @runartherunekeeper, propojit s Instagramem (ten musí být profesionální účet — ověřit v jeho nastavení). Zakládá owner. Pak adresu
      do configu vedle `RUNAR_INSTAGRAM_URL` (CODE-tune), do patičky webu (CODE-web, `webInstagram()` ve web.js zobecnit na víc sítí)
      a do menu appky; v režimu Play skrytý jako Instagram.
+     YouTube: `https://therunekeeper.com/?z=yt` i do sekce Links v nastavení kanálu — ukáže se klikací i bez videí (návrh 2026-11-23, pro Sigrún).
   2. ✅ *(owner 2026-11-02, screenshoty)* TikTok @runartherunekeeper a YouTube @RunartheRuneKeeper, obojí se jménem z bodu 10 —
      krátké video na výšku (9:16) jde na Reels, TikTok i Shorts.
   3. Odkaz v biu všude jen therunekeeper.com, žádný Linktree (teď registrace, po spuštění domovská stránka — nemusí se měnit).
@@ -1059,7 +1061,7 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
   2026-11-09 o neindexovaných stránkách (redirect, robots, 404) se adres ze sitemapy netýká: všech 53 vrací 200 (CODE-web
   2026-11-19) — není co opravovat, konkrétní adresy jsou jen v účtu Search Console.
   **Dál k viditelnosti:** Bing Webmaster Tools (import ze Search Console), odkaz z agndofa.is na therunekeeper.com, odkazy z profilů
-  na sítích (štítky `?z=`), strukturovaná data (JSON-LD) na landingu a stránkách run.
+  na sítích (štítky `?z=`). ✅ Strukturovaná data (JSON-LD) na landingu a stránkách run *(owner 2026-12-22, DECISIONS 2026-12-22 (2))*.
   *(úklid 2026-12-21 (provoz webu): platí; návrh prostředních odstavců čeká na ownera; vede CODE-web)*
 - [ ] **Předplatné: měsíční / roční a datum obnovy v profilu a v menu** (owner 2026-10-21 nad rozbalovacím menu účtu: *„jména účtů — by mohlo
   jít vidět, jestli je měsíční nebo roční subscription u Walker a Wanderer“* → *„4. ano, zapiš to“*). Dnes to nejde: `user_profiles` má jen
