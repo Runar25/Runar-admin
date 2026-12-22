@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-22 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-21
+**Poslední číslo otázky:** R-22
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -21,6 +21,7 @@
 ## Otázky ownerovi
 - **R-18** (2026-12-20, lab výkladů 36) Má střed výkladu stát na obrazu své sféry z knihovny single? Zkusil bych to vedle výkladu bez obrazu.
 - **R-19** (2026-12-20, lab výkladů 36) Zní T4 a T5 tak, jak má výklad V4 znít?
+- **R-22** (2026-12-22, karta výkladů „core and flow“) Ve výkladu oblast jen jednou, před losováním a nepovinně, a Lucerna 1 pod ním se už na ni neptá?
 
 ## Zodpovězeno
 - **R-21** (šestá oblast) → owner 2026-12-22: chytlavější jméno a ne totéž na dvou místech. Oblasti (seznam, počet, jména) vlastní CODE-v4
