@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
  "zapsano": "2026-12-22",
- "prompt_version": "v5.58-kenaz-inside-the-scene",
+ "prompt_version": "v5.59-kenaz-thought-question",
  "pravidla": [
   {
    "hash": "084253a8b9d6",

@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-22 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-24
+**Poslední číslo otázky:** V-25
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
@@ -18,11 +18,12 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
+- **V-25** (2026-12-22, #180, #181, #183, #184) Nové věty Kenazu ve v5.59: platí jejich znění (věty 2, vrchol, napětí 3.3e, otázky ✦)?
 - **V-20** (2026-12-21, upřesněno 2026-12-22) Věta 1: místo „in your own words“ dát pokyn nechat obraz doslova (lab T2: 36/36)?
-- **V-23** (2026-12-22, H224) ✦ pod čtením: výrok, nebo i otázka? Můj návrh: výrok, otázky mají místo v runě dne, větě 4 a Lucerně 2.
 - **V-24** (2026-12-22, H223, H224) Odhalená verze: klíč a vějíř jen pro pisatele, nebo i pro člověka na klik?
 
 ## Zodpovězeno
+- (2026-12-22) V-23: ✦ zhruba napůl výrok a otázka (H226, lab §26), v5.59.
 - (2026-12-22) V-19 pokračování do 3.1b, V-21 pokyny appky srovnané (kromě tvaru ✦), V-22 napětí 3.3e (H224, lab jádra §25), v5.58.
 - (2026-12-21) V-15 ano, V-17 = jeho odpověď Gemini (Lucerna 2 „What hurries and what matters…“, #179), V-18 pokračování jen uvnitř napětí sféry (H220).
 - (2026-12-21) V-16 stažena: owner chtěl nálezy napřed prověřit; prověřené, nic nového do karet (rejstřík Gemini, lab jádra §22).

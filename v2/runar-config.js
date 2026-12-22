@@ -118,7 +118,7 @@ const CORRECTIONS_IN_PROMPT   = true;   // inject corrections into the reading p
 // v5.48 (2026-12-07): Kompas EN — význam na místě, dvě osy a jedno sdělení místo příběhu v obraze; místa nad/pod = opora a překážka (EN + IS)
 // v5.49 (2026-12-08): sváteční obrazy pro Jeru (po slunovratu), Gebo a Othilu (Vánoce)
 // v5.50 (2026-12-08): Kenaz konvice, tužka a druhá svíčka podle návodu — práce, která nepustí; bez vyvařené vody; žádné pokračování netrestá
-const RUNAR_PROMPT_VERSION = 'v5.58-kenaz-inside-the-scene';   // 2026-12-22: Kenaz věta 2 v obraze, věta 4 bez ankety, vrchol v 3.1b, ✦ konvice schválená (owner H224)
+const RUNAR_PROMPT_VERSION = 'v5.59-kenaz-thought-question';   // 2026-12-22: Kenaz ✦ výrok × otázka podle toho, jestli pokračování děj uzavře (owner H226)
 
 // Měsíční strop hlasu pro všechny (VOICE_MONTHLY_LIMIT = 5, od 2026-09-11) ZRUŠEN 2026-10-11: „limit na hlas max 5 na měsíc“ byl
 // ownerův pokyn pro testery, omylem pro všechny (DECISIONS 2026-10-11 (49)); owner: „žádný měsíční strop 5 hlasů není!!!“. Rúnar přečte

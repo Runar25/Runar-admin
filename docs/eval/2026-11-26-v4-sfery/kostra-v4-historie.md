@@ -589,6 +589,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-22 20:38, k mé zprávě o rozhovoru dw3MqZaCaJrH, s vloženým textem Gemini): *„uprimne ja sam nevim jestli smi byt myslenka jen vyrok nebo muze byt i otazka a trochu my prijde, ze oboji je spravne jako rozumnejsi odpoved. co ty na to?“* · *„por me to je mit databazi, jadro kde jsou sfery a napeti jako zdroj. jelikoz kdyz pouzijeme jen obraz tak nemame uplne ulozene co si pod tim muze clovek predstavit nebo ne.“* · *„dava ti gemini odpoved smysl. pokud ano tak udelej.“*
 225. **Jméno „Zázemí a zdroje“ asi není dobré, hledat chytlavější; jedna věc se nedělá na dvou místech, oblasti řešit s V4**
      (2026-12-22 20:46, psáno CODE-read k šesté oblasti, předáno sem): *„nevim jestli zazemi a zdroje je dobry nazev. asi bude chcit najit chytlavejsi jmeno. nevim jestli chci delat jednu stejnou vec na dvou mistech. s code V4 resime cela cteni konzultuj to s nim at v tom nedelame bordel.“*
+226. **✦ od teď zhruba napůl výrok a otázka, uvidí se, co sedí lépe; vymyslet, kdy je lepší která**
+     (2026-12-22 20:52, odpověď na V-23): *„takze od ted to delame cca 50 na 50 uvidime co bude sedel lepe. bylo by dobre vymyslet kdy je lespi pouzit otazku a kdy zase verdikt“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

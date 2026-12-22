@@ -477,6 +477,7 @@ function _promptDraws(prompt, lang) {
           // 2026-12-06: které pokračování obrazu padlo (SFERY_VETY.pokr) a jestli ✦ jela ze zdroje sféry
           (sv.pokr || []).forEach(function (k, i) { if (p.indexOf(k.z3) !== -1) out.vety_pokr = i; });
           if (sv.mysl && p.indexOf(sv.mysl) !== -1) out.vety_mysl = 1;
+          if (sv.otaz && p.indexOf(sv.otaz) !== -1) { out.vety_mysl = 1; out.vety_otaz = 1; }   // 2026-12-22 (H226): ✦ jako otázka
         });
       });
 

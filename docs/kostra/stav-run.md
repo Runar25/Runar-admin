@@ -14,10 +14,14 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 ## Kenaz
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
-| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 2 | ✅ 1 · 🔶 1 | ✅ 1 | — | ✅ 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
+| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 1 · 🔶 1 | ✅ 1 · 🔶 1 | ✅ 1 | — | ✅ 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
 | 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | — | — · 🔶 1 | — · 🔶 2 | ✅ 2 | ✅ 1 | **čtení** (napřed projít čekající nápady karty: N6, N20, N21, N30) |
-| 3 Keeping the Flame | ✅ 5 | ✅ 10 · 🔶 5 | ✅ 1 · 🔶 1 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
-**Čeká na ownera** (ukázané, bez verdiktu): nic
+| 3 Keeping the Flame | ✅ 4 · 🔶 1 | ✅ 10 · 🔶 5 | ✅ 1 · 🔶 1 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
+**Čeká na ownera** (ukázané, bez verdiktu): 
+- #183 · 2026-12-22 · rune entry · Kenaz · tension 3.3e · v1 (new) · V4 · proposal — *what the only help at hand takes before it giv
+- #180 · 2026-12-22 · single · Kenaz · sentence 2 inside the scene for the eight sentence plans · v1 (replaces the sources about peo
+- #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur
+- #184 · 2026-12-22 · thought · Kenaz · questions for ✦ where the continuation closes the action · v1 (new) · V4 · proposal — boot *
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

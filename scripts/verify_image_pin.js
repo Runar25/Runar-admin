@@ -175,7 +175,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   rekni(IM.every((r) => !r[12] || (VP[r[0]] && VP[r[0]][r[12]])) && Object.keys(VP.Kenaz).every((k) => IM.filter((r) => r[12] === k).length === 1),
     'klíč plánu vět (13. sloupec) ↔ SFERY_VETY: každý obraz má svůj plán a každý plán právě jeden obraz');
   const pocet = (p, t) => p.split(t).length - 1;
-  let pVada = 0, plN = 0, isVada = 0, pokrVada = 0, pokrN = 0;
+  let pVada = 0, plN = 0, isVada = 0, pokrVada = 0, pokrN = 0, otazN = 0;
   // Klec slovníku (owner 2026-12-06): u řádku s pokračováním nesmí napětí ani zdroj ✦ nést podstatné jméno obrazu nebo pokračování.
   // 2026-12-22 (H127, H224): z2 naopak stojí v obraze a jmenuje runu — do té doby tu byla v zákazu a věta 2 utíkala k lidem.
   const REKV = /\b(fire|flame|wood|driftwood|beach|boot|sand|grain|stone|palm|warmth|feed\w*|alive|kettle|whistle|stove|pencil|paper|candle|flame|church)\b/i;
@@ -185,7 +185,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
     const varianty = (z.pokr || [z]).map(plan), padlo = [];
     Object.keys(st).filter((k) => k.indexOf('seasonbag_pokr_') === 0).forEach((k) => delete st[k]);   // sáček načatý oddílem 6 by posunul kola (3 pokračování)
     if (!z.mysl || REKV.test(z.mysl)) { pokrVada++; console.log('  ✦ bez zdroje sféry nebo s rekvizitou: ' + row[12]); }   // 2026-12-07 (hlášení 6fdc986d: ✦ z Kolekce pořád o kroku před sebou)
-    if (z.pokr && [z.mysl || ''].concat(z.pokr.map((k) => k.n)).some((t) => REKV.test(t))) { pokrVada++; console.log('  rekvizita obrazu mimo obraz: ' + row[12]); }
+    if (z.pokr && [z.mysl || '', z.otaz || ''].concat(z.pokr.map((k) => k.n)).some((t) => REKV.test(t))) { pokrVada++; console.log('  rekvizita obrazu mimo obraz: ' + row[12]); }
     if (!/\bKenaz\b/.test(z.z2)) { pokrVada++; console.log('  věta 2 nejmenuje runu v obraze: ' + row[12]); }
     vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
     for (let i = 0; i < 6; i++) {
@@ -196,7 +196,10 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
       // 2026-12-20 (H205, H206): písek má dvě znění TÉHOŽ napětí (podskupina obrazu, v nabídce vždy jen jedno) — stejné n tu není cizí pokračování.
       const vybrane = (z.pokr || [])[sedi.indexOf(true)] || {};
       const jina = (z.pokr || []).some((k, j) => !sedi[j] && (p.indexOf(k.z3) !== -1 || (k.n !== vybrane.n && p.indexOf(k.n) !== -1)));   // druhé pokračování v zadání být nesmí
-      if (z.pokr) { pokrN++; padlo.push(d.vety_pokr); if (jina || d.vety_pokr !== sedi.indexOf(true) || (z.mysl && (d.vety_mysl !== 1 || pocet(p, z.mysl) !== 1))) pokrVada++; }
+      if (z.pokr) { pokrN++; padlo.push(d.vety_pokr); if (jina || d.vety_pokr !== sedi.indexOf(true) || (z.mysl && (d.vety_mysl !== 1 || pocet(p, z.mysl) !== (vybrane.konec ? 0 : 1)))) pokrVada++;
+        // 2026-12-22 (H226): pokračování, které děj uzavře (konec), dává ✦ otázku; otevřené výrok — nikdy obojí, a tvar stojí i v pokynu
+        const o = !!vybrane.konec; if (o) otazN++;
+        if ((o && !z.otaz) || (z.otaz && pocet(p, z.otaz) !== (o ? 1 : 0)) || !!d.vety_otaz !== o || /as one open question, and end there/.test(p) !== o || /as something noticed about how things go, and end there/.test(p) === o) pokrVada++; }
       if (d.vety_mysl !== 1 || /turn it toward the seeker|grown from what/.test(p) || !/and end there\./.test(p)) pokrVada++;   // 2026-12-07 (fa8567cd „including you“)
       // 2026-12-22: nevyplněné {R}/{Z}/{N} v hotovém zadání (pokyn měl {R} dvakrát, replace vymění jen první) — srovnání s plánem to nevidělo
       const spatne = /\{[A-Z]\}/.test(p) || sedi.filter(Boolean).length !== 1 || /READING ANGLE/.test(p) || /THE ESSENCE LINE/.test(p)
@@ -210,7 +213,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
     }
     if (z.pokr) for (let j = 0, k = z.pokr.length; j + k <= padlo.length; j += k) if (new Set(padlo.slice(j, j + k)).size !== k) pokrVada++;   // sáček: v každém kole všechna pokračování
   }
-  rekni(pokrN >= 12 && !pokrVada, 'obraz na části (pokr): ' + pokrN + ' zadání — vždy právě jedno pokračování se svým napětím, střídá se, ✦ ze zdroje sféry, rekvizity obrazu jen v obraze a pokračování (vadných ' + pokrVada + ')');
+  rekni(pokrN >= 12 && otazN * 4 >= pokrN && !pokrVada, 'obraz na části (pokr): ' + pokrN + ' zadání (✦ otázka ' + otazN + ') — vždy právě jedno pokračování se svým napětím, střídá se, ✦ ze zdroje sféry, rekvizity obrazu jen v obraze a pokračování (vadných ' + pokrVada + ')');
   // obraz bez řádku plánu (S3) a jiná runa: žádná věta plánu, úhel z losu
   vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(sfRady.find((r) => r[11] === 'S3')), vyz: '' } }) + ';', S);
   const pS3 = S.buildReadingPrompt(u(''), K, 'en', []) + S._promptKonec('SINGLE', [K], 'en', true);

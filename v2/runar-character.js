@@ -939,6 +939,8 @@ var SFERY_VETY_POKYN = {
 // rekvizity obrazu (oheň, dřevo, bota) jsou jen v obraze a v pokračování — sol slova ze zdroje vysloví, proto se neberou zákazem, ale nedají se mu.
 // 2026-12-21 (owner H220: pokračování jen uvnitř napětí sféry): `napeti` = odkaz na schválené napětí v hesle (docs/runy/kenaz.md oddíl 3);
 // do promptu nejde (`n` zůstává laděné pro čtení, H206), podle něj se vybírá Zrcadlo, ✦ a Lucerna. Vrchol od 2026-12-22 na 3.1b (owner k otázce 19, H224).
+// 2026-12-22 (owner „od ted to delame cca 50 na 50 uvidime co bude sedel lepe“, H226): ✦ výrok, nebo otázka. Pravidlo ke zkoušce: nechá-li pokračování
+// děj otevřený, ✦ je výrok (`mysl`, něco, co se dá držet); uzavře-li ho (`konec: 1`), ✦ je otázka (`otaz`), která ho zase otevře do života.
 var SFERY_VETY = {
   Kenaz: {
     // 2026-12-20 (owner H205, H206): pocit, že věc roste, je skutečnost obrazu (tříska), proto první pokračování zůstává; druhé ukáže totéž
@@ -963,12 +965,12 @@ var SFERY_VETY = {
              n: 'a call that would not wait, and what is left of the thought it cut short' },
          ],
          mysl: 'What waits until later still takes up room in the day.' },   // 2026-12-22 (H224): schválená ✦ konvice (#117, #165) místo „Later is also a decision.“
-    bota: { napeti: '3.1a', z2: 'Kenaz keeps pointing at the boot, and no one has looked inside yet.',
+    bota: { otaz: 'What is lighter once it has been looked at?', napeti: '3.1a', z2: 'Kenaz keeps pointing at the boot, and no one has looked inside yet.',
          pokr: [
            // 2026-12-20 (H206): děj místo úvahy; neosobně jako věta 1.
            { z3: 'The steps get slower, and that foot comes down only on its outer edge.',
              n: 'the pace someone chose, and the pace set by what was never looked at' },
-           { z3: 'The boot comes off, and on the palm lies one grain of sand.',
+           { konec: 1, z3: 'The boot comes off, and on the palm lies one grain of sand.',
              n: 'how little a thing is, and how much it weighed' },
          ],
          mysl: 'Looking at a thing can be lighter than carrying it unseen.' },
@@ -982,43 +984,43 @@ var SFERY_VETY = {
              n: 'saying what was seen, and keeping quiet about it' },
          ],
          mysl: 'Knowing a thing and doing something about it are two separate steps.' },
-    lzice: { napeti: '3.2b', z2: 'Kenaz is where the blade meets the knot, and the wood now has its say about the spoon.',   
+    lzice: { otaz: 'Where does a plan end and the thing itself begin?', napeti: '3.2b', z2: 'Kenaz is where the blade meets the knot, and the wood now has its say about the spoon.',   
          // 2026-12-20 (H206): poučka pryč; dvě pokračování, v každém vyhraje jedna síla (materiál, nebo plán) a něco to stojí.
          pokr: [
-           { z3: 'The knife turns at the knot, and the handle takes a bend no one planned.',
+           { konec: 1, z3: 'The knife turns at the knot, and the handle takes a bend no one planned.',
              n: 'the shape that was planned, and the shape the material allows' },
-           { z3: 'The knife is pushed straight on, and the wood splits along the grain.',
+           { konec: 1, z3: 'The knife is pushed straight on, and the wood splits along the grain.',
              n: 'forcing the plan through, and what it breaks' },
          ],
          mysl: 'What gets made and what was planned are rarely the same thing.' },
-    tuzka: { napeti: '3.2a', z2: 'Kenaz waits in the faint line, where the shape is only just beginning to show.',
+    tuzka: { otaz: 'Where does enough stop and too much begin?', napeti: '3.2a', z2: 'Kenaz waits in the faint line, where the shape is only just beginning to show.',
          pokr: [
-           { z3: 'The hand presses harder; the line stands out, and the paper gives under the point.',
+           { konec: 1, z3: 'The hand presses harder; the line stands out, and the paper gives under the point.',
              n: 'making something show, and what that takes out of it' },
            // 2026-12-20 (H206): dřív se nic nestalo (slepý čtenář); teď se čára ukáže proti oknu.
            { z3: 'You tilt the sheet toward the window, and the line shows as a thin grey shine.',
              n: 'keeping something whole, and leaving it hard to see' },
          ],
          mysl: 'Enough is a narrow place between too little and too much.' },
-    ohen: { napeti: '3.3b', z2: 'Kenaz is the low flame they all lean toward, and it lives on what someone brings.',
+    ohen: { otaz: 'Who notices the thing that everyone leaves to someone else?', napeti: '3.3b', z2: 'Kenaz is the low flame they all lean toward, and it lives on what someone brings.',
          pokr: [
            // 2026-12-20 (H206): chování místo pohnutky.
            { z3: 'They look at the driftwood at the edge of the light, and nobody gets up.',
              n: 'a comfort so good that no one gets up, and what that comfort costs' },
-           { z3: 'Someone gets up, walks into the dark, and comes back with an armful of driftwood.',
+           { konec: 1, z3: 'Someone gets up, walks into the dark, and comes back with an armful of driftwood.',
              n: 'keeping a good place, and being the one who leaves it for the others' },
            // 2026-12-07, owner fa8567cd: bez ztráty místa je z toho něco, co nic nestojí a ostatním udělá radost
            // 2026-12-20 (H206): přiložení, které ve větě chybělo; bez ceny schválně (ownerův nápad fa8567cd).
-           { z3: 'Someone nudges the burnt ends together with a stick, and for a moment the embers glow red.',   // 2026-12-20 (H207, H213): dřív hned vyřešené a dvojník pokračování II
+           { konec: 1, z3: 'Someone nudges the burnt ends together with a stick, and for a moment the embers glow red.',   // 2026-12-20 (H207, H213): dřív hned vyřešené a dvojník pokračování II
              n: 'how little it took, and how long everyone waited for it' },
          ],
          mysl: 'What everyone enjoys is easily left to someone else.' },
     // 2026-12-20 (H206): plán svíčky pryč spolu s obrazem (IMG_VYPNUTE); věta 3 byla ponaučení. Vánoce nese plamen.
-    plamen: { napeti: '3.3d', z2: 'Kenaz is down to one flame, and the dark wick is within its reach.',
+    plamen: { otaz: 'What is there less of after it has been shared?', napeti: '3.3d', z2: 'Kenaz is down to one flame, and the dark wick is within its reach.',
          pokr: [
            { z3: 'She tips her candle to yours, and for a moment your flame shakes too.',
              n: 'giving something, and the moment when it looks like losing it' },
-           { z3: 'You cup a hand around yours until the draught has passed.',
+           { konec: 1, z3: 'You cup a hand around yours until the draught has passed.',
              n: 'keeping what is yours safe, and who goes without' },
          ],
          mysl: 'Fear of having less can outlast having enough.' },
@@ -1031,6 +1033,7 @@ function _vetyPlan(drawn, lang) {
   var T = SFERY_VETY_POKYN.en;
   if (!x) return null;
   var k = x.pokr ? x.pokr[+_seasonBagPick('pokr', p[0] + '_' + p[1], x.pokr.map(function (_, i) { return String(i); }))] : x;
+  _imgKonec = !!k.konec;   // tvar ✦ (H226), čte _vetyMysl
   return { runa: p[0], stitek: p[1], v1: T.v1,
            v2: T.v2.replace('{Z}', x.z2).replace('{R}', p[0]),
            v3: (x.pokr ? T.v3p : T.v3).replace('{Z}', k.z3),
@@ -1040,7 +1043,9 @@ function _vetyPlan(drawn, lang) {
 function _vetyMysl(r, lng) {
   var p = (lng !== 'is' && _imgPlan) ? _imgPlan.split('|') : null;
   var x = p && r && p[0] === r.n && SFERY_VETY[p[0]] && SFERY_VETY[p[0]][p[1]];
-  return (x && x.mysl) ? { plan: true, mysl: { en: x.mysl } } : null;
+  if (!x || !x.mysl) return null;
+  var o = _imgKonec && !!x.otaz;
+  return { plan: true, otazka: o, mysl: { en: o ? x.otaz : x.mysl } };
 }
 // Sféra obrazu, který TOHLE čtení vylosovalo (stash _imgSfera = 'Runa|S2', nastavuje _seasonalImagery) — jen pro tutéž runu.
 function _sfera(drawn) {
@@ -1084,6 +1089,7 @@ function _imgPinRow(drawn) {
 // IS kontrola 2026-09-30 (docs/eval/2026-09-30-postava-is). Příznak nastavuje _seasonalImagery, čtou buildReadingPromptSingle
 // a buildNornsPromptFate; _promptDraws zapisuje, že pokyn v promptu byl. Cross / Horseshoe / Yggdrasil pokyn NEMAJÍ (netestováno).
 var _imgPostava = false;
+var _imgKonec = false;   // uzavřelo vylosované pokračování děj? (SFERY_VETY.pokr.konec) — nastaví _vetyPlan
 var _imgPlan = '';    // 'Runa|bota' — klíč plánu vět vylosovaného obrazu (13. sloupec), čte _vetyPlan a _vetyMysl
 var _imgSfera = '';   // 'Runa|S2' — sféra vylosovaného obrazu (12. sloupec), čte _sfera (P22, SFERY_RUN)
 var IMG_POSTAVA = {
@@ -2194,9 +2200,9 @@ var THOUGHT_LINE = {
 // ✦ plánu vět (SFERY_VETY.mysl, jen EN; 2026-12-07, hlášení fa8567cd a 6fdc986d): bez „turn it toward the seeker“ — z výroku sféry model podle něj udělal
 // „…may need someone to notice it, including you“ a owner to četl jako rozkaz. První půlku pochválil právě proto, že není ukončená a závěr si udělá sám.
 // Bez „grown from what Kenaz is“: ve dvou ze tří ukázek vrátilo do ✦ pochodeň a světlo (klec slovníku, kostra V4 H89); význam runy nese zdroj sféry.
-var THOUGHT_LINE_PLAN = function (zdroj) {
+var THOUGHT_LINE_PLAN = function (zdroj, otazka) {   // 2026-12-22 (H226): tvar neurčuje model („as a question or…“ dalo v obou čteních z 22. 12. výrok)
   return THOUGHT_MARK.en + ', one more line set apart — a single sentence of at most ' + THOUGHT_MAX_SLOV + ' words. Its source: "' + zdroj
-    + '" Say it in your own words, as a question or as something noticed about how things go, and end there. Never advice, never a claim about what the seeker feels or knows.';
+    + '" Say it in your own words, ' + (otazka ? 'as one open question' : 'as something noticed about how things go') + ', and end there. Never advice, never a claim about what the seeker feels or knows.';
 };
 // 2026-10-03 (KUKY „3 ano“): odstavec Kolekce, ze kterého myšlenka roste. Výchozí 1. odstavec ([0]); runy tady berou 3. ([2] =
 // druhá strana runy), protože jejich 1. odstavec je metafora a model ji nesl do otázky — reporty 2026-10-01: Uruz „weight to
@@ -2216,7 +2222,7 @@ function _thoughtLine(lng, rune, sfera) {
   var zdroj = (sfera && sfera.mysl && sfera.mysl[L]) || (odst && odst[THOUGHT_ODSTAVEC[rune.n] || 0]);   // P22: sféra s vlastní myšlenkou
   if (!zdroj) return '';
   var jm = L === 'is' ? rnPrompt(rune, L) : (rune.n === 'Blank' ? 'the Blank rune' : rune.n);
-  return (sfera && sfera.plan && L === 'en') ? THOUGHT_LINE_PLAN(zdroj) : THOUGHT_LINE[L](jm, zdroj);
+  return (sfera && sfera.plan && L === 'en') ? THOUGHT_LINE_PLAN(zdroj, sfera.otazka) : THOUGHT_LINE[L](jm, zdroj);
 }
 // Konec promptu čtení — myšlenka ✦ a připomínka délky (2026-11-02, F3a „prompt na server“, owner „ok, pokračuj s F3a“).
 // Do 2026-11-02 to skládala appka v runar-reading.js (single a _generateSpreadReading), takže server by musel totéž napsat podruhé.
