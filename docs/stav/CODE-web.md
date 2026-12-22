@@ -11,15 +11,17 @@
 - Platby přes Rapyd: až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
 
 ## Pozor na
+- **Čeká, ownerovi nenabízet** (2026-12-22): odkaz z agndofa.is a e-mail o něm pro Sigrún *„pocka“* · sítě a video *„vubec na tom nedelame“* ·
+  spuštění (skryté stránky, nákup) *„zatim cekame na zpusteni. to bude trvat“*.
 - Runa dne na web zatím ne: texty V4 jsou odložené (karta `runa-dne.md`), stavělo by se na textech, které se vymění.
 - Web běží na GitHub Pages z repa therunekeeper-web; nasazuje jen `scripts/web_nasad.py`. DNS a Cloudflare vede CODE-tune.
 - Soubory a logo na webu míří na adresu appky (`APP` ve `scripts/web_runy.py`, `web.js`, `<head>` stránek) — s app.therunekeeper.com změnit všude.
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-1** (2026-12-22, patička webu) Mám do patičky webu přidat vedle Instagramu i odkazy na TikTok a YouTube?
 
 ## Zodpovězeno
+- (2026-12-22) W-1: odkazy na TikTok a YouTube v patičce čekají s celými sítěmi (*„vubec na tom nedelame“*); vrátit se k nim s prvním videem.
 - (2026-12-22) W-3, W-4: prověrka zastavena bezpečnostním filtrem, nedokončená → `docs/eval/2026-12-22-bezpecnost/README.md`; místo ní Security Advisor (0 chyb).
 - (2026-12-22) W-2: „smaz i zkusebni stranku s ikonami“ → smazáno z webu, originály ikon ve `v2/assets/`.
 - (2026-12-22) Vést web i schránku a přidat strukturovaná data: „ano, ved web i schranku a pridej strukturovana data“ → DECISIONS 2026-12-22 (2).
