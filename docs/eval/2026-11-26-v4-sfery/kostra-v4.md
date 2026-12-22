@@ -82,7 +82,7 @@ The machine checks that every app tab is here (`atab_*` in `v2/runar-translation
 | 4J1 | mirror, not oracle: predicts nothing |
 | 4J2 | no claim about the person (what they feel, know, live through); a statement about what the rune does (*„the runes remind…“*) is not a claim about the person and is allowed (D 2026-12-05 (10) T2) |
 | 4J3 | no instruction on what the person should do in life; a conditional observation (when X, then Y happens) and an invitation to look are allowed (T5) |
-| 4J4 | a reading stands on a material image of the rune. **Rune of the day, ✦, Mirror and Lantern have no image** (H77, H104, H101, H119). In spreads the centre carries meaning, not an image: an exception from 4J4 for spreads, as a direction; the owner is not certain (H168) |
+| 4J4 | a reading stands on a material image of the rune. **Rune of the day, ✦, Mirror and Lantern have no image** (H77, H104, H101, H119). A spread may stand on one image that all its runes share; no rune brings its own (H160, H232, direction) |
 | 4J5 | a heavy rune (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) without comfort — no softening, promise or false hope; what remains, and that it is not an end where the owner's rune description says so, is allowed (T3). Test: does the sentence give the loss a meaning or promise a better end? Yes → comfort |
 | 4J6 | Rúnar's voice: factual, calm, without clichés |
 | 4J7 | Icelandic written in Icelandic and verified with tools (Greynir, corpus) |
