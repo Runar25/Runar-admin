@@ -21,9 +21,9 @@
 ## Otázky ownerovi
 - **R-18** (2026-12-20, lab výkladů 36) Má střed výkladu stát na obrazu své sféry z knihovny single? Zkusil bych to vedle výkladu bez obrazu.
 - **R-19** (2026-12-20, lab výkladů 36) Zní T4 a T5 tak, jak má výklad V4 znít?
-- **R-22** (2026-12-22, karta výkladů „core and flow“) Ve výkladu oblast jen jednou, před losováním a nepovinně, a Lucerna 1 pod ním se už na ni neptá?
 
 ## Zodpovězeno
+- **R-22** (oblast ve výkladu jednou, před losováním, nepovinně; Lucerna 1 se už neptá) → owner 2026-12-22 *„zni dobre“*. Karta výkladů, lab 38.5. Číslo 7 z 36 Kompasů s oblastí = ownerovy testy, ne zájem lidí.
 - **R-21** (šestá oblast) → owner 2026-12-22: chytlavější jméno a ne totéž na dvou místech. Oblasti (seznam, počet, jména) vlastní CODE-v4
   v `lucerna.md` (H225) a ownerovi je položí ona; volba oblasti před výkladem čeká na single a na ten seznam.
 - **R-17, R-20** (sféra středové runy; výklad začíná volbou oblasti) → owner 2026-12-21 k bodu 4 *„ok to zni dobre“*; k R-20 *„nevim uplne o co jde?

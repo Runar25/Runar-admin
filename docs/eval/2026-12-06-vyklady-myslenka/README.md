@@ -409,7 +409,7 @@ Jako šablonu jeden vzorový text nebrat: Gemini z jediné šablony udělal čty
 **Oblast před výběrem druhu (owner bod 14):** jedna uložená hodnota „na co se dívám“. Dá se nastavit před tahem (volitelně), nebo v Lucerně 1; podruhé se neptá.
 - Pro: Rune Seeker Lucernu 1 nemá, takže oblast před tahem je jeho jediná cesta. (⚠ Opraveno 2026-12-13: ownerovo *„musí být vždy přítomna ve čtení“* z 2026-12-11 mluví o závěrečné otázce ve čtení, ne o otázce uživatele — kostra H127; citace tu byla špatně.)
 - Slabiny:
-  - V v2 mělo oblast jen 7 z 36 Kompasů.
+  - V v2 mělo oblast jen 7 z 36 Kompasů. ⚠️ 2026-12-22: číslo nic neříká o zájmu lidí, výklady bez oblasti dělal owner schválně jako test (38.5).
   - Čtení s oblastí může sklouznout k obecné řeči o práci.
 - ⚠ Opraveno 2026-12-13: „vlastní otázka ukotví čtení 3× víc“ tu stálo neprávem. +8,8 b. (2026-08-16) měří překryv slovníku odpovědi Asku s jejím čtením proti cizímu čtení, ne vliv otázky na čtení; +2,7 b. je jiný pokus (oblast). Skutečná data o vlastní otázce: oddíl 13.
 - Zkouška: Most na stejných runách s oblastí a bez ní.
@@ -463,7 +463,7 @@ Do čtení jdou vstupy, text nanejvýš jako tichý kontext. Přidaná hodnota: 
 - Každý tarif má jasné „navíc“: zaměření dynamikou → zaměření oblastí života → vlastní slova.
 - Sedí na single V4: tam je jediná volba sféra (H103), tady ji hraje druh výkladu (stejnou myšlenku má Gemini).
 - Ochutnávka Lucerny 1 pro RS táhne k upgradu.
-- Data říkají, že zájem o oblast před tahem je malý (v v2 ji mělo 7 z 36 Kompasů).
+- ~~Data říkají, že zájem o oblast před tahem je malý (v v2 ji mělo 7 z 36 Kompasů).~~ ⚠️ 2026-12-22: číslo nic neříká o zájmu lidí, výklady bez oblasti dělal owner schválně jako test (38.5).
 
 **Slabiny E a opravy:**
 1. Druh „Tvoření“ a jeviště „práce a tvoření“ se pletou (Gemini to viděl správně). Druh přejmenovat, aby nesl dynamiku, ne oblast.
@@ -547,7 +547,7 @@ Z definice plyne ještě jedna moje chyba v oddílu 14: volné čtení je jen si
 | 0 | kdo přichází | — | výklad čte jen přihlášený s kreditem nebo předplatitel; volné čtení je single (definice) |
 | 1 | emoce | u výkladů nerozhodnutá; single V4 ji má volitelně (H103) | zatím ne; nejdřív se ověří na single |
 | 2 | vlastní otázka (Premium) | dekodér nikdo nezměřil; krize; IS; cena; přepnutí člověk přehlédne | změřit dekodér na našich skutečných otázkách (zkouška 4), krize i na serveru, přepnutí otestovat (zkouška 5, owner: „musí se otestovat“) |
-| 3 | druh výkladu | jména vznikla česky; většina lidí nevolí nic (oblast v v2 si zvolilo 7 z 36 Kompasů) | jména anglicky a islandsky, každé ve svém jazyce, se slepou zkouškou „co čekáš, že ti tenhle výklad řekne“; Kompas předvybraný |
+| 3 | druh výkladu | jména vznikla česky; ~~většina lidí nevolí nic (oblast v v2 si zvolilo 7 z 36 Kompasů)~~ (neplatí, 38.5) | jména anglicky a islandsky, každé ve svém jazyce, se slepou zkouškou „co čekáš, že ti tenhle výklad řekne“; Kompas předvybraný |
 | 4 | jeviště (volitelné) | ve V4 jich je 5, appka má 8 oblastí; nevíme, jestli výklad zpřesní | platí 5 jevišť V4; zkouška 2 |
 | 5 | tah a otáčení run v pořadí čtení | — | (owner 16: zkusit) |
 | 6 | výklad (jediný text od modelu) | Rozcestí bez otázky: člověk neví, která runa je která cesta | zkouška 2 i s variantou, kde si člověk cesty před tahem pojmenuje dvěma slovy |
@@ -1488,3 +1488,11 @@ R-20 je totéž co druhá odrážka bodu 4, kterou owner schválil (*„ok to zn
 (oblasti sfér Kenazu nejsou rozhodnuté): člověk otevře Norny, klikne „Vztahy“, vylosují se tři runy, prostřední je Kenaz → čte se jeho
 sféra s lidmi (3.3 Keeping the Flame, oheň na pláži), ne sféra tvoření (3.2). Nemá-li oblast žádná sféra středové runy, vybere Rúnar
 (🔶 návrh, owner neviděl). Zapsáno do karty výkladů jako směr.
+
+### 38.5 R-22: oblast ve výkladu jen jednou (2026-12-22)
+- **Návrh:** single = oblast až v Lucerně 1, po čtení. Výklad = oblast jednou, před losováním a nepovinně; Lucerna 1 se pod ním už neptá a svítí
+  rovnou do vybrané. Kdo volbu přeskočí, nebo když ji žádná sféra runy nenese, vybere sféru Rúnar a čtení netvrdí, že je o té oblasti.
+- **Owner 2026-12-22:** *„tak ja jsi to navrhl zni dobre.“* → karta výkladů, řádky *area of life in a spread* a *sphere of the centre rune*.
+- **Oprava dat:** *„2. to neni relevantni. to delam ja protoze chci testovat genaral resading bez oblasti.“* Číslo 7 z 36 Kompasů s oblastí jsou jeho
+  vlastní testy obecného čtení, ne chování lidí. Závěry „zájem o oblast je malý“ (oddíl 13) a „většina lidí nevolí nic“ (oddíl 15) neplatí.
+- **Tarif:** *„3. je to tak.“* Lucerna 1 je od Standardu; u Rune Seekera volba určí jen sféru středové runy.
