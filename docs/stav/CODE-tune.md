@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-22 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-9
+**Poslední číslo otázky:** T-10
 
 ## Cíl
 - Zrychlení hotové: body 1–4 (DECISIONS 2026-12-20 (8)–(10)) a úklid BACKLOGu 2026-12-21 (🟡 85 → 22, CODE-tune 0; zbytek mají tree, v4, read, Cowork).
@@ -19,6 +19,7 @@
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-1** (2026-12-19, časy hlasu) Spustíš v Supabase → SQL Editor příkaz `alter table public.voice_tickets add column if not exists casy jsonb;` (`sql/2026-12-19_casy_hlasu.sql`), aby měl časy i znovu puštěný uložený hlas? Ověřeno 2026-12-21: sloupec v DB pořád není.
 - **T-8** (2026-12-22, bezpečnost) Chceš heslo k databázi změnit? Vypsalo se do místního přepisu session, v repu není. Před změnou dohledat, kde se používá.
+- **T-10** (2026-12-22, adresa appky) Můžu v Cloudflare zapnout `app.therunekeeper.com` pro appku (nový záznam v DNS; dnešní adresa běží dál)?
 
 ## Zodpovězeno
 - (2026-12-22) T-9: „ano, pridej domenu do cloudflare a nahraj zaznamy“ → hotovo.
