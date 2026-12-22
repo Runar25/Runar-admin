@@ -2847,6 +2847,21 @@
      "nejistota"
     ]
    }
+  },
+  "H225": {
+   "typ": "pokyn",
+   "overeno": "zpráva čtena celá (session 38842d04). Šestou oblast tím neschválil ani nezamítl. „jednu stejnou vec na dvou mistech“ jde číst jako dvě session, nebo jako volbu oblasti v single i ve výkladu; obojí řeší jeden seznam s jedním vlastníkem. Ověřeno: appka má 8 oblastí (AREAS v v2/runar-runes.js), karta Lucerny 5 (H118).",
+   "otazka": "CODE-read asked for the name of the sixth area of life (home and what one has).",
+   "vyklad": "Instruction and doubt. The name 'Home and resources' is probably not good and a catchier one should be found; whether there is a sixth area is still open. The areas of life are one list kept in one place: the Lantern card, by Rúnar V4; spreads take it over and write none of their own.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "f15c374a789f",
+    "kde": [
+     "2026-12-22 20:46 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

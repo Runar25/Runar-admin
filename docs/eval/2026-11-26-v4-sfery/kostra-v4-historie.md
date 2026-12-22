@@ -587,6 +587,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (ownerovy zprávy Gemini, „Kontrola stavby Kenaz“ https://share.gemini.google/dw3MqZaCaJrH, publikováno 2026-12-22; Gemini, ne nám): *„Co chci docilit je abych videl verzi kde je vsechno odhale. Kde je jasne napsane co to muze znamenat v zivote cloveka.“* · *„Mel by zacinat denni runou kdy denni runa ukazuje primo nejakou sferu. Pokid cloveka zaujme mel by chtit si nechat udslat single cteni.“*
 224. **Smí být myšlenka ✦ i otázka? (owner si není jistý, spíš obojí); jádro se sférami a napětím je zdroj a drží i to, co si pod obrazem člověk může představit; odpověď Gemini na otázky 19, 21, 22 provést, dává-li smysl**
      (2026-12-22 20:38, k mé zprávě o rozhovoru dw3MqZaCaJrH, s vloženým textem Gemini): *„uprimne ja sam nevim jestli smi byt myslenka jen vyrok nebo muze byt i otazka a trochu my prijde, ze oboji je spravne jako rozumnejsi odpoved. co ty na to?“* · *„por me to je mit databazi, jadro kde jsou sfery a napeti jako zdroj. jelikoz kdyz pouzijeme jen obraz tak nemame uplne ulozene co si pod tim muze clovek predstavit nebo ne.“* · *„dava ti gemini odpoved smysl. pokud ano tak udelej.“*
+225. **Jméno „Zázemí a zdroje“ asi není dobré, hledat chytlavější; jedna věc se nedělá na dvou místech, oblasti řešit s V4**
+     (2026-12-22 20:46, psáno CODE-read k šesté oblasti, předáno sem): *„nevim jestli zazemi a zdroje je dobry nazev. asi bude chcit najit chytlavejsi jmeno. nevim jestli chci delat jednu stejnou vec na dvou mistech. s code V4 resime cela cteni konzultuj to s nim at v tom nedelame bordel.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

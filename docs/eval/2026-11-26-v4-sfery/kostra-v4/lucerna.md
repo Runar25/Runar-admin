@@ -29,6 +29,7 @@
 | 56 | **one Lantern 2 per sphere, or one for each choice** (who writes it is decided: finished texts, H216) | [`../retezec-gemini.md`](../retezec-gemini.md) section 3 point 11 |
 | 57 | **how the layer ends:** whoever stops at ✦ or Lantern 1 will not see the end of Lantern 2; proposal: a question that does not ask about what weighs on them | H128, [`../retezec-gemini.md`](../retezec-gemini.md) sections 10 and 14 |
 | 60 | trials of the Mirror and the Lantern exist only for Kenaz | card [zrcadlo.md](zrcadlo.md) |
+| — | **one list of areas of life** (H225): this card owns it, spreads take it over. Today there are two: five here (H118) and eight in the app (`AREAS` in `v2/runar-runes.js`; the tree and the Norns read them **by position**, so the order must not move). Open: how many, whether *home and what one has* is a sixth (the app has *Family & Home*, money and belongings are nowhere), and a catchier name than *Home and resources*. Not before the 25 runes are done (H213) | H219, H225, taken over from CODE-read (R-21) |
 
 ### Waiting ideas
 | no. | idea | from | how to try it |
