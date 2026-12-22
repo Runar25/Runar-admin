@@ -601,6 +601,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-22 22:34, psáno CODE-read k R-24; ve zprávě i vložený text Gemini; předáno sem, ověřeno citace_ownera): *„only while it is fed. co si mam pod tim predstavit? co to zname?“* · *„nase ryny maji prichazet ze sfer. neni tohle co potrebujeme? sfery?“* · *„uz to vypada mnohem lepe. myslim, ze je potreba sladit to co jednotlive vyznamy run reprezentuji stejne jako jsem se ptal na feed, ale to nerikam nic noveho! tohle sme resili“* · *„preklad do cestiny zni hrozne pos mi to jebn anglicky. pro vsechny session. psat cteni eng! cestina to zbytecne komplikuje.“*
 231. **Vzorem je způsob, jakým se napsané překládá do života, ne text; neříkáme, co se stane, jen co může nastat**
      (2026-12-22 22:41, k přepsaným čtením #185; a jeho slova Gemini v rozhovoru UpxOcZct1yZ9, výměny 13–31): *„s gemini jsme meli vzorova cteni ktera znela dobre, mozna i ty jsi je delal. to chce pouzit! jako vzor. ale nejde o to co napsal ale o to jak se toi co je napsane prelozi.“* · *„Obraz 1. 1 a 3 odpoved zni dobre.“* · *„Tohle je dulezite mi prijde. Nerikame co se stane jen rikame co muze nastat. Neuzavirame ani jednu moznost.“*
+232. **Výklad s jedním ohněm od začátku do konce je lepší; zkusit jinou sféru Kenazu, bez plamene**
+     (2026-12-22 22:46, psáno CODE-read k R-25, trojici Kenaz · Jera · Gebo v2; předáno sem, ověřeno citace_ownera): *„ano, verze s jednim ohnem je lepsi. zkus jinou sferu pro kenaz. bez plamene.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

@@ -1944,7 +1944,10 @@
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []
-   }
+   },
+   "prekonano": [
+    "H232"
+   ]
   },
   "H169": {
    "typ": "pokyn",
@@ -2957,6 +2960,21 @@
     "priznaky": [
      "nejistota"
     ]
+   }
+  },
+  "H232": {
+   "typ": "směr",
+   "overeno": "zpráva čtena celá i s otázkou R-25 („Je verze s jedním ohněm lepší než ta první?“), session 38842d04. Říká, že v2 je lepší než v1; že výklad smí stát na jednom společném obraze, je náš závěr z toho a z jeho slov Gemini (jeden obraz lepší než pět vlastních). H168 („spíš ne“, nejistě) tím přestává platit.",
+   "otazka": "R-25: is the version with one fire throughout better than the first one?",
+   "vyklad": "Direction, only for spreads. A spread may stand on one image that all its runes share from the first line to the last; no rune brings an image of its own (H160). This takes the place of H168, where he was not certain. The next trial takes Kenaz through another sphere, without the flame.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "f3a7387b6741",
+    "kde": [
+     "2026-12-22 22:46 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
    }
   }
  }
