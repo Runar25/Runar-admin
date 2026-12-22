@@ -13,6 +13,7 @@ import { SERVER_KLIC } from "../_shared/klic.ts";   // serverový klíč Supabas
 
 const ORIGINS = new Set([
   "https://runar25.github.io",
+  "https://app.therunekeeper.com",   // appka na Cloudflare (2026-12-22)
   "https://therunekeeper.com",
   "https://www.therunekeeper.com",
   "http://localhost:7790",

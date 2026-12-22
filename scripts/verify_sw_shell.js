@@ -41,7 +41,7 @@ rekni(!chybi.length, 'každý soubor z runar-reader.html je v precache (' + naci
 const dvakrat = shell.filter((x, i) => shell.indexOf(x) !== i);
 rekni(!dvakrat.length, 'v precache nic dvakrát' + (dvakrat.length ? ' — ' + dvakrat.join(', ') : ''));
 const mrtve = shell.filter((s) => {
-  const rel = s.replace('/Runar-admin/v2/', '');
+  const rel = s.replace(/^\.\//, '');
   try { fs.accessSync(D + rel); return false; } catch (e) { return true; }
 });
 rekni(!mrtve.length, 'každá položka precache existuje na disku — addAll je vše-nebo-nic, mrtvý soubor by instalaci celou shodil'
@@ -49,6 +49,13 @@ rekni(!mrtve.length, 'každá položka precache existuje na disku — addAll je 
 
 rekni(/addAll\(JS_SHELL\.map\(u => new Request\(u, \{ cache: 'reload' \}\)\)\)/.test(sw),
       "instalace jde s {cache:'reload'} — jinak si nový worker uloží staré byty z HTTP cache");
+
+// 2026-12-22 (CODE-tune): appka běží na dvou adresách (GitHub Pages pod /Runar-admin/v2/, Cloudflare v kořeni). Pevná cesta by na druhé
+// z nich shodila celou instalaci workeru (addAll je vše-nebo-nic) nebo otevřela nainstalovanou appku na 404 — a na první by to nikdo nepoznal.
+const pevne = [['sw.js', shell.some((x) => !x.startsWith('./'))],
+  ['manifest.json', (() => { const m = JSON.parse(fs.readFileSync(D + 'manifest.json', 'utf8')); return [m.start_url, m.scope, ...m.icons.map((i) => i.src)].some((x) => !x || /^(\/|https?:)/.test(x)); })()],
+  ['runar-auth.js', !/serviceWorker\.register\('sw\.js', \{ scope: '\.\/' \}\)/.test(fs.readFileSync(D + 'runar-auth.js', 'utf8'))]].filter((x) => x[1]).map((x) => x[0]);
+rekni(!pevne.length, 'cesty appky jsou relativní (sw.js, manifest.json, registrace workeru)' + (pevne.length ? ' — PEVNÁ CESTA: ' + pevne.join(', ') : ''));
 
 console.log('');
 if (fail) { console.log('FAIL — ' + fail + ' kontrol precache neprošlo.'); process.exit(1); }

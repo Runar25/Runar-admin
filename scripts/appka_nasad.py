@@ -3,7 +3,7 @@
 #
 # Proč z gitu a ne ze složky v2/: v pracovním stromě leží i soubory, které ven nesmějí (v2/tree-lab-crown-composer/_moje_cteni.js =
 # ownerova čtení, v2/tree-snapshots/) a rozdělaná práce jiných session. Balíček = přesně to, co je v commitu, jako na GitHub Pages.
-# Cesta /Runar-admin/v2/ zůstává, protože ji mají natvrdo sw.js, manifest.json a runar-auth.js; změní se až s app.therunekeeper.com.
+# Soubory z v2/ jdou do kořene (app.therunekeeper.com/runar-reader.html); appka má cesty relativní, hlídá verify_sw_shell.js (2026-12-22).
 #   python -X utf8 scripts/appka_nasad.py            jen balíček do hosting/public/ (vypíše, co vynechal)
 #   python -X utf8 scripts/appka_nasad.py --nasadit  balíček + cf deploy
 import hashlib, io, os, shutil, subprocess, sys, tarfile
@@ -33,7 +33,7 @@ def main():
             if m.name.startswith(VYNECHAT_SLOZKY) or m.name.endswith(VYNECHAT_PRIPONY):
                 vynechano.append(m.name)
                 continue
-            cil = os.path.join(PUB, 'Runar-admin', *m.name.split('/'))
+            cil = os.path.join(PUB, *m.name.split('/')[1:])
             os.makedirs(os.path.dirname(cil), exist_ok=True)
             data = t.extractfile(m).read()
             if hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest() != otisky.get(m.name):

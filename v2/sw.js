@@ -1,61 +1,62 @@
-// Rúnar Service Worker — v977
+// Rúnar Service Worker — v978
 // HTML: network-first (always fresh). JS/CSS/icons: cache-first (fast, offline ok).
 // External (Supabase, ElevenLabs, fonts): pass-through, never intercepted.
 
 // Text upozornění na runu dne píše appka (runar-runa-dne.js) do vlastní cache — activate ji nesmí smazat s ostatními (2026-11-18).
 const NOTIF = 'runar-notif';
-const CACHE = 'runar-v977';
+const CACHE = 'runar-v978';
+// Cesty relativní k sw.js (2026-12-22): tytéž soubory běží na runar25.github.io/Runar-admin/v2/ i na app.therunekeeper.com.
 const JS_SHELL = [
-  '/Runar-admin/v2/runar-reader.css',
-  '/Runar-admin/v2/runar-utils.js',
+  './runar-reader.css',
+  './runar-utils.js',
   // 2026-10-10: supabase-js u nás (dřív cdn.jsdelivr.net, SW externí nechytal) — bez precache by offline appka nenaběhla.
-  '/Runar-admin/v2/vendor/supabase.min.js',
-  '/Runar-admin/v2/runar-svicka.js',   // 2026-10-29: přehrávač-svíčka (čtení, Kolekce, deník, rituál)
-  '/Runar-admin/v2/runar-journal.js',
-  '/Runar-admin/v2/runar-tree.js',
-  '/Runar-admin/v2/runar-auth.js',
-  '/Runar-admin/v2/runar-reading.js',
-  '/Runar-admin/v2/runar-app.js',
-  '/Runar-admin/v2/runar-config.js',
-  '/Runar-admin/v2/runar-client-errors.js',   // 2026-10-22: chyby appky → client-error
-  '/Runar-admin/v2/runar-runes.js',
-  '/Runar-admin/v2/runar-translations.js',
-  '/Runar-admin/v2/runar-character.js',
-  '/Runar-admin/v2/runar-svgs.js',
+  './vendor/supabase.min.js',
+  './runar-svicka.js',   // 2026-10-29: přehrávač-svíčka (čtení, Kolekce, deník, rituál)
+  './runar-journal.js',
+  './runar-tree.js',
+  './runar-auth.js',
+  './runar-reading.js',
+  './runar-app.js',
+  './runar-config.js',
+  './runar-client-errors.js',   // 2026-10-22: chyby appky → client-error
+  './runar-runes.js',
+  './runar-translations.js',
+  './runar-character.js',
+  './runar-svgs.js',
   // 2026-10-21: karta Rúnakort v okně cesty (kresba + vzhled + dva obrázky vzhledů s postavou)
-  '/Runar-admin/v2/runar-runakort.js',
-  '/Runar-admin/v2/runar-znacka.js',   // 2026-11-02: značka ᚱ kresbou
-  '/Runar-admin/v2/runar-runakort.css',
-  '/Runar-admin/v2/img/runar-bile.jpg',
-  '/Runar-admin/v2/img/runar-zima.jpg',
+  './runar-runakort.js',
+  './runar-znacka.js',   // 2026-11-02: značka ᚱ kresbou
+  './runar-runakort.css',
+  './img/runar-bile.jpg',
+  './img/runar-zima.jpg',
   // 2026-10-22: Rúnarův portrét z repa (dřív Supabase Storage, 2,1 MB při každém čistém načtení — přetažený egress)
-  '/Runar-admin/v2/img/runar-portrait.webp',
+  './img/runar-portrait.webp',
   // 2026-09-14: sedm souboru, ktere reader nacita a tady chybely — nebyly v precache, takze je
   // fetch handler ukladal az za behu PRES HTTP CACHE (stare byty pod novou verzi). Seznam ted
   // hlida kontrola ㉧ (verify_sw_shell.js) proti <script src> v runar-reader.html.
-  '/Runar-admin/v2/runar-names.js',
-  '/Runar-admin/v2/runar-names-registry.js',
+  './runar-names.js',
+  './runar-names-registry.js',
   // engine kresby stromu tu od 2026-10-22 není — načítá ho runar-tree.js jen tomu, kdo strom vidí (DECISIONS 2026-10-22 (12))
-  '/Runar-admin/v2/runar-reporter.js',
+  './runar-reporter.js',
   // 2026-10-11: verze běžícího kódu pro hlášení (píše ji hook) — musí jít z TÉŽE cache jako ostatní JS, jinak by hlásila nasazenou.
-  '/Runar-admin/v2/runar-verze.js',
-  '/Runar-admin/v2/runar-rune-popup.js',
-  '/Runar-admin/v2/runar-helper.js',
-  '/Runar-admin/v2/runar-runa-dne.js',   // 2026-11-15: runa dne
+  './runar-verze.js',
+  './runar-rune-popup.js',
+  './runar-helper.js',
+  './runar-runa-dne.js',   // 2026-11-15: runa dne
   // 2026-10-10: písma u nás (dřív fonts.googleapis.com — externí, SW je nechytal); bez precache by offline padala na systémové písmo.
-  '/Runar-admin/v2/fonts/fonts.css',
-  '/Runar-admin/v2/fonts/cinzel-latin-ext.woff2',
-  '/Runar-admin/v2/fonts/cinzel-latin.woff2',
-  '/Runar-admin/v2/fonts/cormorant-garamond-italic-latin-ext.woff2',
-  '/Runar-admin/v2/fonts/cormorant-garamond-italic-latin.woff2',
-  '/Runar-admin/v2/fonts/cormorant-garamond-latin-ext.woff2',
-  '/Runar-admin/v2/fonts/cormorant-garamond-latin.woff2',
-  '/Runar-admin/v2/manifest.json',
-  '/Runar-admin/v2/icons/apple-touch-icon.png',
-  '/Runar-admin/v2/icons/web-app-manifest-192x192.png',
-  '/Runar-admin/v2/icons/web-app-manifest-512x512.png',
-  '/Runar-admin/v2/icons/web-app-manifest-192x192-maskable.png',
-  '/Runar-admin/v2/icons/web-app-manifest-512x512-maskable.png',
+  './fonts/fonts.css',
+  './fonts/cinzel-latin-ext.woff2',
+  './fonts/cinzel-latin.woff2',
+  './fonts/cormorant-garamond-italic-latin-ext.woff2',
+  './fonts/cormorant-garamond-italic-latin.woff2',
+  './fonts/cormorant-garamond-latin-ext.woff2',
+  './fonts/cormorant-garamond-latin.woff2',
+  './manifest.json',
+  './icons/apple-touch-icon.png',
+  './icons/web-app-manifest-192x192.png',
+  './icons/web-app-manifest-512x512.png',
+  './icons/web-app-manifest-192x192-maskable.png',
+  './icons/web-app-manifest-512x512-maskable.png',
 ];
 
 self.addEventListener('install', e => {

@@ -8,6 +8,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Access-Control-Allow-Origin: *
 
-# Zkušební adresa nepatří do vyhledávačů.
+# Zkušební adresa nepatří do vyhledávačů; app. taky ne, dokud je hlavní adresa na GitHub Pages (BACKLOG „Plán infrastruktury“, krok 8).
 https://:projekt.:ucet.workers.dev/*
+  X-Robots-Tag: noindex
+
+https://app.therunekeeper.com/*
   X-Robots-Tag: noindex

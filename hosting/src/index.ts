@@ -1,5 +1,5 @@
-// Rúnar na Cloudflare: soubory appky posílá Cloudflare sám (zdarma, bez volání téhle funkce); sem jde jen v2/audio/ a adresa,
-// která neexistuje.
+// Rúnar na Cloudflare: soubory appky posílá Cloudflare sám (zdarma, bez volání téhle funkce); sem jde jen audio/ a adresa,
+// která jako soubor neexistuje.
 // Proč (CODE-tune 2026-12-22): Workers na soubor s hlavičkou Range vrátí celý soubor (200), ne kus (206)
 // (developers.cloudflare.com/workers/static-assets/billing-and-limitations, „Range requests“), a Safari pak zvuk nepřehraje —
 // tatáž vada jako u service workeru 2026-10-28 (v2/sw.js, komentář u /audio/). GitHub Pages kusy umí.
@@ -7,8 +7,18 @@ interface Env {
 	ASSETS: { fetch(r: Request): Promise<Response> };
 }
 
+const STARA = "/Runar-admin/v2/";
+
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
+		// Kořen → reader; stará cesta z GitHub Pages → tatáž stránka bez ní (odkazy a zkušební adresa z 2026-12-22). Cesta se nastavuje
+		// na URL téhož serveru, ne skládá jako text: „/Runar-admin/v2//cizi.cz“ by jinak přesměrovala na cizí web.
+		const cil = new URL(request.url);
+		if (cil.pathname === "/" || cil.pathname.startsWith(STARA)) {
+			cil.pathname = "/" + (cil.pathname.slice(STARA.length).replace(/^[/\\]+/, "") || "runar-reader.html");
+			return new Response(null, { status: 302, headers: { Location: cil.href } });
+		}
+
 		const range = request.headers.get("Range");
 		const hlavicky = new Headers(request.headers);
 		hlavicky.delete("Range");

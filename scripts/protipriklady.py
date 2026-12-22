@@ -112,7 +112,10 @@ PRIPADY = [
  ('chyti', 'verify_memory_index.js', 'memory/MEMORY.md', 'append', '', '\n- [neexistuje-xyz.md](neexistuje-xyz.md) — podstrčený odkaz\n'),
  ('chyti', 'verify_decisions_numbers.js', 'RUNAR_DECISIONS.md', 'append', '', '\n## 2026-10-11 (1) — podstrčené zdvojené číslo\n\n- test\n'),
  ('chyti', 'verify_spread_prices.js', 'v2/runar-config.js', 'regex', r'(yggdrasil:\s*\{\s*free:\s*null,\s*credits:\s*)\d+', r'\g<1>97'),
- ('chyti', 'verify_sw_shell.js', 'v2/sw.js', 'regex', r"  '/Runar-admin/v2/runar-helper\.js',\r?\n", ''),
+ ('chyti', 'verify_sw_shell.js', 'v2/sw.js', 'regex', r"  '\./runar-helper\.js',\r?\n", ''),
+ # pevná cesta = na app.therunekeeper.com by se worker nenainstaloval (2026-12-22, CODE-tune)
+ ('chyti', 'verify_sw_shell.js', 'v2/sw.js', 'replace', "  './runar-helper.js',", "  '/Runar-admin/" + "v2/runar-helper.js',"),
+ ('chyti', 'verify_sw_shell.js', 'v2/manifest.json', 'replace', '"scope": "./"', '"scope": "/Runar-admin/' + 'v2/"'),
  ('chyti', 'verify_monthly_limits.js', 'supabase/functions/claude-proxy/index.ts', 'regex', r'(standard\s*:\s*)\d+', r'\g<1>9999'),
  # brzda kreditů ElevenLabs ve smoke ⑨ (2026-10-11, CODE-tune, DECISIONS 2026-10-11 (48))
  ('chyti', 'verify_monthly_limits.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '    if (!brzda.pustit) {', '    if (false) {'),
@@ -279,7 +282,7 @@ PRIPADY = [
  ('chyti', 'verify_verze_hlaseni.js', 'v2/runar-verze.js', 'regex', r"RUNAR_VERZE = 'v\d+'", "RUNAR_VERZE = 'v1'"),
  ('chyti', 'verify_verze_hlaseni.js', 'v2/runar-reporter.js', 'replace', '      app_version: verzeHlaseni(),', "      app_version: VERZE_NASAZENA || 'unknown',"),
  ('chyti', 'verify_verze_hlaseni.js', 'v2/sw.js', 'regex', r"  if \(url\.pathname\.endsWith\('/sw\.js'\)\) return;\r?\n", ''),
- ('chyti', 'verify_verze_hlaseni.js', 'v2/sw.js', 'regex', r"  '/Runar-admin/v2/runar-verze\.js',\r?\n", ''),
+ ('chyti', 'verify_verze_hlaseni.js', 'v2/sw.js', 'regex', r"  '\./runar-verze\.js',\r?\n", ''),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-readings-admin.js', 'replace', "var glyph = _rr ? runeSvg(_rr, { frame: false }) : esc(r.rune_glyph || '◻');", "var glyph = esc(r.rune_glyph || '◻');"),
  ('chyti', 'verify_lang_ternary.js', 'v2/runar-app.js', 'append', '', "\nvar _protiTern = lang === 'is' ? 'halló' : 'hello';\n"),
  # kolo 3 / 4g (2026-10-11): soulad kódu s docy a cesty dat. Texty útoků jsou poskládané z kousků (`'…' + '.md'`), aby tenhle

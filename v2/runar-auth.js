@@ -323,7 +323,8 @@ if ('serviceWorker' in navigator) {
 
   let _swReg = null, _swPosledniKontrola = Date.now();
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/Runar-admin/v2/sw.js', { scope: '/Runar-admin/v2/' })
+    // Relativně (2026-12-22): appka běží na GitHub Pages pod /Runar-admin/v2/ i v kořeni app.therunekeeper.com.
+    navigator.serviceWorker.register('sw.js', { scope: './' })
       .then((reg) => { _swReg = reg; _updateInstallBtn(); })
       .catch(e => console.warn('SW:', e));
   });
