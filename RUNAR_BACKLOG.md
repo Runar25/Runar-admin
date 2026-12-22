@@ -1250,6 +1250,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 ### Hlášení z appky 2026-12-11 (načtena 2026-12-11, CODE-read)
 - ✖ **Konvice: druhá věta o jedné věci naráz nesedí** (188461b1 owner *„proč být takhle konkrétní. Někdo jich může dělat víc zaráz, proč prostě neříká, co je podstatné“*; čtení cb343ebb, totéž b25dbbbf). Session Rúnar V4.
   *(prověřeno 2026-12-21, CODE-v4: překonáno — 2026-12-11 owner k větě 2 konvice „super“ (záznam Kenazu #109, V29) a celé čtení na konvici je schválený vzor první vlny (H218, #165))*
+  *(oprava 2026-12-22, CODE-v4: zavřeno předčasně — zdroj „Attention reaches one thing at a time“ v appce zůstal a věta se vrátila; pryč až ve v5.58, H224)*
 - ✖ **Písek v botě neodpovídá tomu, co owner řešil s Gemini** (9151a615 owner *„najít přesně moji konverzaci s Gemini na tento obraz a předložit mi ji, projedeme ji znovu celou“*; čtení 5ada5951). Session Rúnar V4.
   *(prověřeno 2026-12-21, CODE-v4: překonáno — obraz písku owner prošel znovu v dávce A/B (H205) a schválil nové znění a pokračování I (H213, H217, záznam #166, #175); všechny jeho konverzace s Gemini má rejstřík `docs/eval/2026-11-26-v4-sfery/konzultace/gemini-rejstrik.md`)*
 - [ ] **Ranní upozornění nepřišlo, po admin testu ano** (45318a78, b3f922c0, 2026-12-08): totéž co 5b0c7375 níž. CODE-tune.

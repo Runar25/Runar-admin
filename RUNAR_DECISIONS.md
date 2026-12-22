@@ -194,3 +194,14 @@
 - **Hranice:** data nezaručují bohatší výsledek ve vyhledávání, rozhoduje Google.
 - **Nosič:** `scripts/verify_web_runy.py` (smoke; ruční úprava nebo chybějící blok = FAIL, změna v appce jen upozornění) + 3 útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `RUNAR_BACKLOG.md` (Veřejné stránky run, Domovská stránka, Sociální sítě) · `docs/stav/CODE-web.md`
+
+---
+
+## 2026-12-22 (3) — Kenaz: věta 2 uvnitř obrazu, otázka bez ankety, vrchol v napětí 3.1b, ✦ konvice schválená (v5.58)
+
+- **Rozhodl:** owner 2026-12-22 (pokyn, H224) k odpovědi Gemini na otázky 19, 21, 22: *„dava ti gemini odpoved smysl. pokud ano tak udelej.“*
+- **Co:** `v2/runar-character.js` `SFERY_VETY_POKYN` v2 a v4, osm zdrojů věty 2, dvě pokračování vrcholu, `n` písku a konvice, `mysl` konvice. Jen EN single u obrazů Kenazu s plánem vět; IS a ostatní runy beze změny. Napětí 3.3e přidáno do hesla (do promptu nejde).
+- **Proč:** pokyn „about people rather than the picture“ odporoval kartě V4 (H127) a vracel větu, kterou owner odmítl (188461b1); věta 4 vycházela jako „A, nebo B?“ (H208).
+- **Hranice:** nové znění vět 2 a vrcholu schválil směr, ne slova; ověřeno slepým čtením a zkušebním čtením podagenta, ne produkčním modelem. Tvar ✦ (výrok × otázka) zůstává na ownerovi (V-23).
+- **Nosič:** `scripts/verify_image_pin.js` (věta 2 jmenuje runu, nevyplněné `{R}`) · `scripts/verify_obrazy_navrh.js`.
+- Affected doc(s): `docs/runy/kenaz.md` (oddíly 3, 6, 7) · `docs/runy/kenaz.zkouseno.md` (#180–#183) · karty `single.md`, `myslenka.md` · lab jádra §24, §25
