@@ -459,3 +459,17 @@ Owner k větám v5.59: *„jmenovat runu timto zpusobem nefunguje“*, u lžíce
 | wet log | A new colleague in the busiest week*, a relative who comes to help and has to be shown everything*. Help that takes strength before it gives any. |
 **Věta 2 bez *Kenaz shows*:** šest tvarů v záznamu #195; ve čteních #193 a #194 stojí bez jména runy. Proti: jméno runy ve větě 2 chtěly dřívější záznamy (Gemini S:1418, pokyn slepého čtenáře). Rozhodne owner (V-30), pokyn čtenáře se do té doby nemění.
 **Hranice:** šest běhů, model, n = 1 na větu; svíčka a poleno mají větu 2 čtenou jen s větou 1, ne v celku.
+
+## 31. Los druhé věty a všech jedenáct čtení Kenazu znovu (H235, 2026-12-22)
+**Co se bere z v2:** střídání řešil los rámů (`ESSENCE_FRAMES`) a sáček `_seasonBagPick`, který každou možnost rozdá jednou, než se něco zopakuje. Co se nebere: pokyn se slovesem, model ho opisuje (`kostra/slova-pro-model.md`). Proto hotové věty ke každému obrazu, ne pokyn „napiš tvar d“.
+**Návrh losu:** sáček na runu se čtyřmi místy, jméno na jednom. Ve čtyřech čteních Kenazu po sobě tedy zazní nejvýš jednou; u obrazu, kde věta se jménem neprošla, nezazní vůbec. Není v kódu.
+**V appce:** 12 zapnutých obrazů Kenazu, z toho svíčka jen kolem Vánoc; plán vět má 8. Bez plánu: hrnek (#197), dřevo na pláži (#198), mokré poleno (#196) a čára u lampy K47 (❌ owner 2026-12-03, ve v2 nechaná na jeho slovo).
+**Co našli slepí čtenáři:** jméno runy nevyhrálo u žádného z jedenácti obrazů. Dvojníci: písek a bota (v appce podskupina, nabízí se jeden), oheň a poslední dřevo (táž pláž), tužka a konvice (list papíru). Silné: věty 3, kde se něco stane; slabé: věty 2, ve kterých je dvakrát *something*.
+**Rozpor čtenářů, neřešeno:** ✦ pochodně *Silence does not put a thing back in the dark.* — první čtenář dobrá, druhý výčitka tomu, kdo tají těžkou zprávu. Owner čtení schválil (H234).
+**Where a person may recognise themselves (for us, H234):**
+| reading | in a life |
+|---|---|
+| crack in the cup | One day a person sees how old a parent has become*, or that something they took for sure has a weak place. Nothing has happened yet, and still they behave differently. |
+| last driftwood | The last evening of a holiday*, the last day with people who will go their own ways, the last months with someone*. What had no room before gets said. |
+| kettle | Work interrupted by a child, a phone or a visitor*. The interruption was right, and the thought is still not the same afterwards. |
+**Hranice:** tři čtenáři (model), každý celek četl jeden nebo dva; oprava věty 3 lžíce a poleno čtené jednou.

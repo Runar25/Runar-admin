@@ -14,15 +14,16 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 ## Kenaz
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
-| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 | — | ✅ 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
+| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 1 · 🔶 2 | ✅ 2 · 🔶 1 | ✅ 1 | — | ✅ 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
 | 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | — | — · 🔶 1 | — · 🔶 2 | ✅ 2 | ✅ 1 | **čtení** (napřed projít čekající nápady karty: N6, N20, N21, N30) |
 | 3 Keeping the Flame | ✅ 4 · 🔶 1 | ✅ 10 · 🔶 5 | ✅ 1 · 🔶 2 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #183 · 2026-12-22 · rune entry · Kenaz · tension 3.3e · v1 (new) · V4 · proposal — *what the only help at hand takes before it giv
 - #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur
-- #193 · 2026-12-22 · single · Kenaz · sand, spoon and candle whole · v4 (replaces them in #190) · V4 · proposal — sand *On the way 
-- #194 · 2026-12-22 · single · Kenaz · S3 wet log whole · v2 (replaces the app reading ca12831e of 2026-12-04, *The wet log hisses w
-- #195 · 2026-12-22 · single · Kenaz · sentence 2 without *Kenaz shows*, on the boot · v1 (new) · V4 · proposal — plain *Much effort
+- #196 · 2026-12-22 · single · Kenaz · sand, spoon, candle and wet log whole · v5 (tunes #193, #194) · V4 · proposal — sand: sentenc
+- #197 · 2026-12-22 · single · Kenaz · S1 crack in the cup whole · v1 (new) · V4 · proposal — *Under the lamp, a hairline crack show
+- #198 · 2026-12-22 · single · Kenaz · S3 last driftwood whole · v1 (new; sentence 1 tunes #78) · V4 · proposal — *On the beach, the
+- #200 · 2026-12-22 · thought · Kenaz · other ✦ for pencil and beach fire · v1 · V4 · proposal — pencil *Being clear and pressing ha
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).
