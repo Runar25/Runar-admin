@@ -555,7 +555,7 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, CODE-tune; owner „ano, therunekeeper, nahraj to tam.“)* nahráno na
      `runar-app.therunekeeper.workers.dev/Runar-admin/v2/runar-reader.html`: 63 z 63 souborů shodných s gitem, zvuk 206, databáze,
      v Chromu service worker a otevření bez sítě. (Prohlížeč v Claude service worker nezaregistruje ani na dnešní produkci — není to vada adresy.)
-   - [ ] owner na telefonu: přihlášení kódem, čtení, zvuk v Safari (zkušební adresa píše do stejné databáze jako ostrá)
+   - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner: „funguje jak na andoid tak apple.“)* zkouška na telefonu, Android i iPhone
    - [ ] přihlášení Googlem na nové adrese: Supabase Auth Redirect URLs (owner; kód z e-mailu to nepotřebuje); `client-error` má povolené původy v `ORIGINS` (doplnit novou adresu)
    - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages)
    - [ ] s `app.therunekeeper.com`: cesta `/Runar-admin/v2/` pryč ze `sw.js`, `manifest.json`, `runar-auth.js` a z odkazů webu; v zásadách
@@ -569,6 +569,10 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    ⚠️ **SPF stojí na záznamu, který spravuje GoDaddy** (`dc-aa8e722993._spfm` = `v=spf1 include:_spf.google.com ~all`) → v Cloudflare
    zapsat SPF přímo `v=spf1 include:_spf.google.com ~all`, jinak po odchodu z GoDaddy DNS přestane platit. ✅ Hlášení DMARC *(2026-10-21, owner v GoDaddy;
    ověřeno v DNS)* chodí na `runar@therunekeeper.com` (dřív `dmarc_rua@onsecureserver.net`, služba GoDaddy) — při přesunu přenést tak, jak je.
+   ✅ *(2026-12-22, CODE-tune: přímý dotaz na ns09, 62 jmen × 8 typů)* proti výpisu výš: apex má 4 adresy GitHubu (185.199.108–111.153), `www` je
+   CNAME `runar25.github.io` a navíc existuje TXT `_github-pages-challenge-runar25` (ověření domény na GitHubu, přenést). Soubor k importu:
+   `soukrome/dns/cloudflare-import.txt` (jen na disku; SPF už přímo, bez `_domainconnect` a `_spfm`). Jméno, které nejde uhodnout, zvenku vidět není
+   → rozhoduje export od ownera. Web zůstane na GitHubu, přesune se jen DNS.
    Postup: export zóny z GoDaddy, nízké TTL den předem, zóna na Cloudflare, porovnat import s exportem i s tímhle výpisem, poštovní
    záznamy „DNS only“, přepnout nameservery, ověřit poštu (e-mail do i z runar@, přihlašovací kód z Brevo), pak zapnout DNSSEC v Cloudflare.
    ✅ *(2026-10-21, owner „dkim hotovo“; CODE-tune ověřil DNS: `google._domainkey` TXT `v=DKIM1; k=rsa`, klíč 2048 bit)* Google Workspace
