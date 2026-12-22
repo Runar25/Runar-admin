@@ -51,7 +51,9 @@ def je_ownerova(rec):
         return False
     t = text_bloku(c).strip()
     if not t:
-        return False
+        # Jen obrázek bez textu je taky ownerova zpráva (2026-12-22: tři screenshoty z GoDaddy se nepočítaly, kontrola brala za jeden
+        # tah i starší zprávy a třikrát zastavila session za vadu, která už byla opravená).
+        return isinstance(c, list) and any(isinstance(x, dict) and x.get('type') == 'image' for x in c)
     # Zpráva JINÉ session není ownerova (2026-12-17, kniha selhání 2026-12-17-223538). Většina nese isMeta + origin.kind „peer“, ale ta,
     # kterou session dostane jako začátek tahu, má jen text „Another Claude session sent a message:\n<cross-session-message …>“ (změřeno
     # v přepisu: 74× peer, 1× bez označení). Ta se brala za ownerovu, jmenovala „Runar-V4“ a výjimka CIZÍ PRÁCE („owner se na ni ptal“)

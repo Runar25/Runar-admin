@@ -188,6 +188,21 @@ def over(d):
         t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in zaz)); t.close(); soubory.append(t.name)
         r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
         ok('kontrola zpráv: „Another Claude session sent a message“ není ownerova', 'CIZÍ PRÁCE' in r.stdout, r.stdout[:150])
+        # 2026-12-22: owner poslal jen screenshot bez textu → jeho zpráva se nepočítala a kontrola zastavovala tah za vadu ze STARŠÍ zprávy
+        obr = [{'type': 'user', 'message': {'role': 'user', 'content': 'kde to najdu?'}},
+               {'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': dlouha}]}},
+               {'type': 'user', 'origin': {'kind': 'human'}, 'message': {'role': 'user', 'content': [{'type': 'image', 'source': {}}]}},
+               {'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': 'Klikni na Save.'}]}}]
+        t = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False, encoding='utf-8')
+        t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in obr)); t.close(); soubory.append(t.name)
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
+        ok('kontrola zpráv: zpráva ownera jen s obrázkem začíná nový tah (stará vada se nehlásí znovu)',
+           'ČÍSLOVÁNÍ' not in r.stdout and r.returncode == 0, r.stdout[-150:])
+        obr[3]['message']['content'][0]['text'] = dlouha
+        t = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False, encoding='utf-8')
+        t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in obr)); t.close(); soubory.append(t.name)
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
+        ok('kontrola zpráv: vadnou odpověď na obrázek zastaví dál', 'ČÍSLOVÁNÍ' in r.stdout, r.stdout[:150])
         # dlouhý přepis: kontrola nesmí číst celý soubor (838 MB = 10,4 s > timeout 8 s v tree-guard → tiše nic) ani padnout na rozbitém
         # řádku. Na začátku 60 MB výplně a useknutý řádek; zpráva na konci se musí zastavit do 2 s (celé čtení trvalo ~0,8 s, tail ~0,05 s).
         import time

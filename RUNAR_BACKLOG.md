@@ -575,8 +575,9 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    ✅ *(2026-12-22, owner „ano, pridej domenu do cloudflare a nahraj zaznamy“)* zóna založená (Free), 22 záznamů „DNS only“. Export z GoDaddy
    (27 záznamů) ukázal tři navíc, které zvenku nešlo najít: CNAME `runar`, `r.runar`, `img.runar` → Brevo (odkazy a obrázky v e-mailech);
    doplněné. Kontrola před přepnutím i po něm: `node soukrome/dns/porovnej.js` (oba nameservery Cloudflare × GoDaddy, 2026-12-22 vše sedí).
-   - [ ] owner přepne nameservery v GoDaddy na `dorthy.ns.cloudflare.com` a `mcgrory.ns.cloudflare.com` (zpět = ns09/ns10.domaincontrol.com;
-     záznamy u GoDaddy nemazat) → ověřit web, poštu runar@ tam i zpět a přihlašovací kód, pak DNSSEC v Cloudflare
+   - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22)* owner přepnul nameservery v GoDaddy na `dorthy.ns.cloudflare.com` a `mcgrory.ns.cloudflare.com`;
+     Cloudflare doménu aktivoval 20:24 UTC, registr .com i 8.8.8.8 a 9.9.9.9 vrací nové, web 200. Zpět = ns09/ns10.domaincontrol.com; záznamy u GoDaddy nemazat.
+   - [ ] zkouška pošty po přepnutí: zpráva na runar@ i z ní a přihlašovací kód do appky; pak DNSSEC v Cloudflare
    Postup: export zóny z GoDaddy, nízké TTL den předem, zóna na Cloudflare, porovnat import s exportem i s tímhle výpisem, poštovní
    záznamy „DNS only“, přepnout nameservery, ověřit poštu (e-mail do i z runar@, přihlašovací kód z Brevo), pak zapnout DNSSEC v Cloudflare.
    ✅ *(2026-10-21, owner „dkim hotovo“; CODE-tune ověřil DNS: `google._domainkey` TXT `v=DKIM1; k=rsa`, klíč 2048 bit)* Google Workspace
