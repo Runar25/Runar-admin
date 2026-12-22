@@ -556,9 +556,10 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
      `runar-app.therunekeeper.workers.dev/Runar-admin/v2/runar-reader.html`: 63 z 63 souborů shodných s gitem, zvuk 206, databáze,
      v Chromu service worker a otevření bez sítě. (Prohlížeč v Claude service worker nezaregistruje ani na dnešní produkci — není to vada adresy.)
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner: „funguje jak na andoid tak apple.“)* zkouška na telefonu, Android i iPhone
-   - [ ] přihlášení Googlem na nové adrese: Redirect URL `https://app.therunekeeper.com/**` přidaná (owner 2026-12-22, screenshot), `client-error` novou adresu
-     přijímá (nasazeno a ověřeno 2026-12-22); zbývá zkusit přihlášení Googlem i kódem
-   - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages)
+   - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „prihalseni funguje.“; v DB Google 23:44 UTC i kód 18 s po odeslání)* přihlášení na nové adrese:
+     Redirect URL `https://app.therunekeeper.com/**` v Supabase, `client-error` novou adresu přijímá
+   - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages): GitHub Actions při změně `v2/` nebo `hosting/` spustí `appka_nasad.py --nasadit`
+     s klíčem Cloudflare jen na Workers (T-13). Ne z tohoto počítače: stálo by to na přihlášení `cf`, které se po přechodu ruší
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „ano, zapni app.therunekeeper.com“, DECISIONS 2026-12-22 (5))* appka na
      `app.therunekeeper.com`: 63 z 63 souborů shodných s gitem, zvuk po kusech, v Chromu worker a otevření bez sítě, dnešní adresa beze změny
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „8. ano“)* „Always Use HTTPS“ na doméně: `http://app.` → 301 na https; web beze změny
@@ -579,7 +580,7 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    doplněné. Kontrola před přepnutím i po něm: `node soukrome/dns/porovnej.js` (oba nameservery Cloudflare × GoDaddy, 2026-12-22 vše sedí).
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22)* owner přepnul nameservery v GoDaddy na `dorthy.ns.cloudflare.com` a `mcgrory.ns.cloudflare.com`;
      Cloudflare doménu aktivoval 20:24 UTC, registr .com i 8.8.8.8 a 9.9.9.9 vrací nové, web 200. Zpět = ns09/ns10.domaincontrol.com; záznamy u GoDaddy nemazat.
-   - [ ] zkouška pošty po přepnutí: zpráva na runar@ došla (2026-12-22 23:12 UTC); zbývá odpověď z runar@ a přihlašovací kód, pak DNSSEC v Cloudflare
+   - [ ] zkouška pošty po přepnutí: zpráva na runar@ došla (2026-12-22 23:12 UTC); přihlašovací kód taky (23:43 UTC); zbývá odpověď z runar@, pak DNSSEC v Cloudflare
    Postup: export zóny z GoDaddy, nízké TTL den předem, zóna na Cloudflare, porovnat import s exportem i s tímhle výpisem, poštovní
    záznamy „DNS only“, přepnout nameservery, ověřit poštu (e-mail do i z runar@, přihlašovací kód z Brevo), pak zapnout DNSSEC v Cloudflare.
    ✅ *(2026-10-21, owner „dkim hotovo“; CODE-tune ověřil DNS: `google._domainkey` TXT `v=DKIM1; k=rsa`, klíč 2048 bit)* Google Workspace
