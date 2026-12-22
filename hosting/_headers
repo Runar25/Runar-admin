@@ -1,0 +1,13 @@
+# Hlavičky appky na Cloudflare (CODE-tune 2026-12-22, BACKLOG „Plán infrastruktury před spuštěním“, krok 4).
+# 'unsafe-inline' u skriptů: reader má obsluhu klepnutí přímo v HTML (onclick=…). Adresy = jen naše a Supabase; víc appka nevolá.
+# Access-Control-Allow-Origin: web therunekeeper.com bere z appky písma, styl a config (dnes to GitHub Pages posílá samo).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://pmitxjvkeovijreepror.supabase.co; media-src 'self' data: blob: https://pmitxjvkeovijreepror.supabase.co; font-src 'self'; connect-src 'self' https://pmitxjvkeovijreepror.supabase.co wss://pmitxjvkeovijreepror.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Access-Control-Allow-Origin: *
+
+# Zkušební adresa nepatří do vyhledávačů.
+https://:projekt.:ucet.workers.dev/*
+  X-Robots-Tag: noindex

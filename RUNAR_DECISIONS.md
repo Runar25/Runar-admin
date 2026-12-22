@@ -231,3 +231,15 @@
 - **Ověřeno:** golden 40/40 beze změny; kontroly obrazů bez FAIL; slepé čtení nových vět 3 a obrazu polena PASS (`vety-zkouska.json`).
 - **Nosič:** `scripts/verify_obrazy_navrh.js` · `scripts/verify_pravidla_textu.js`.
 - Affected doc(s): `docs/runy/kenaz.md` (oddíl 7) · `docs/runy/kenaz.zkouseno.md` (#174, #175, #177) · `kostra/pravidla-textu.json`
+
+---
+
+## 2026-12-22 (1) — Appka na Cloudflare půjde přes Workers se soubory, ne přes Pages
+
+- **Rozhodl:** CODE-tune (technická volba uvnitř ownerova „ano, začneme. zalozeno ted.“ z 2026-12-21); firma, cena (zdarma) i cíl z DECISIONS 2026-10-15 (2) beze změny.
+- **Proč:** (a) Pages přesměruje `runar-reader.html` na `/runar-reader` a vypnout to nejde; service worker bere ze sítě jen adresy s `.html`, takže by lidem držel starou verzi appky. Workers mají `htmlHandling: none`. (b) Cloudflare sám pro nové projekty doporučuje Workers (docs, 2026-12-22). (c) Pages mají 500 sestavení měsíčně, u nahrání přes `cf` se tenhle strop neřeší.
+- **Co:** `hosting/` (nastavení, `_headers` s CSP, `src/index.ts`) + `scripts/appka_nasad.py` (balíček z commitu, ne ze složky: ve `v2/` leží i soubory, které ven nesmějí; neshoda s gitem nasazení zastaví).
+- **Past:** Workers na `Range` vrací celý soubor a Safari pak zvuk nepřehraje (docs „Range requests“) → `v2/audio/` jde přes malou funkci, která posílá kusy (206). Zdarma 100 000 volání denně; ostatní soubory bez stropu.
+- **Hranice:** ověřeno na místním běhu Cloudflare jako host, ne na veřejné adrese a ne v Safari; přihlášení na nové adrese nezkoušené. Produkce zůstává na GitHub Pages, soubory `v2/` se nezměnily.
+- **Nosič:** `scripts/appka_nasad.py` (shoda s gitem) · `hosting/cloudflare.config.ts`.
+- Affected doc(s): `RUNAR_BACKLOG.md` („Plán infrastruktury před spuštěním“, krok 4), `RUNAR_PRICING.md`, `docs/stav/CODE-tune.md` — týž den.

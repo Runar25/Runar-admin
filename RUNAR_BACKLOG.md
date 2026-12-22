@@ -549,7 +549,14 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
      pak soukromé repo (krok 3) a nové klíče Supabase (krok 9).
 2. **Supabase Free → Pro**, ověřit, že denní zálohy běží.
 3. **Repo soukromé.** Historie, klony a forky zůstanou — dnešní prompt brát jako vyzrazený (úsudek).
-4. **Cloudflare:** dva Pages projekty z jednoho repa, `_headers`, zkouška na `*.pages.dev`.
+4. **Cloudflare:** *(2026-12-22, vede CODE-tune, DECISIONS 2026-12-22 (1))* místo Pages **Workers se soubory** (projekt `hosting/`,
+   nasazení `python -X utf8 scripts/appka_nasad.py --nasadit`). Ověřeno na místním běhu Cloudflare: 63 souborů shodných s gitem, zvuk po
+   kusech (206), service worker, písma, databáze, kolekce run, CSP pustí jen nás a Supabase. Zbývá:
+   - [ ] jméno účtu pro adresy `workers.dev` (T-7) → nahrát na zkušební adresu a zopakovat ověření, i zvuk v Safari na telefonu
+   - [ ] přihlášení na zkušební adrese: Supabase Auth Redirect URLs (owner); `client-error` má povolené původy v `ORIGINS` (doplnit novou adresu)
+   - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages)
+   - [ ] s `app.therunekeeper.com`: cesta `/Runar-admin/v2/` pryč ze `sw.js`, `manifest.json`, `runar-auth.js` a z odkazů webu; v zásadách
+     (`runar-privacy.html`) GitHub nahradit Cloudflare
 5. **DNS** — stav z veřejného DNS 2026-10-15 (CODE-read, nslookup přes 1.1.1.1): nameservery GoDaddy (ns09/ns10.domaincontrol.com) ·
    MX 5× Google (aspmx.l.google.com, alt1–alt4) · TXT `brevo-code:…`, `google-site-verification=…` a SPF
    `v=spf1 include:dc-aa8e722993._spfm.therunekeeper.com ~all` · DKIM Brevo = CNAME `brevo1._domainkey` → `b1.therunekeeper-com.dkim.brevo.com`

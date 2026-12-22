@@ -352,7 +352,7 @@ Změřená útrata modelů a hlasu = `node scripts/utils/stats.js` (z `readings.
 | Supabase | 0 ✔ | 25 | Free; Pro „až půjdeme ven“ (owner); Hetzner jako alternativa vypadl 2026-10-15 (DECISIONS 2026-10-15 (2)) |
 | Google Workspace (schránka runar@, Drive se zálohami) | 0 ✔ | 0 | ✔ je to Workspace (DNS: MX Google); platí ho Agndofa v rámci agndofa.is (owner 2026-10-12: „je to už v ceně agndofa.is“) — Rúnarovi nic navíc |
 | Brevo (e-mail s kódem) | 0 ✔ | 0 | free tarif (300 e-mailů denně); Resend zamítnut 2026-09-12 |
-| GitHub (repo) · Cloudflare Pages (hosting) | 0 ✔ | 0 | dnes veřejné repo + GitHub Pages; před spuštěním soukromé repo, hosting Cloudflare Pages Free, Actions jen hlášení (zdarma) — BACKLOG „Plán infrastruktury“ (2026-10-15); Slack zrušen 2026-10-14 |
+| GitHub (repo) · Cloudflare (hosting) | 0 ✔ | 0 | dnes veřejné repo + GitHub Pages; před spuštěním soukromé repo, hosting Cloudflare Workers Free (DECISIONS 2026-12-22 (1)), Actions jen hlášení (zdarma) — BACKLOG „Plán infrastruktury“ (2026-10-15); Slack zrušen 2026-10-14 |
 | Shopify (Basic) | 0 ✔ | 0 | platí ho obchod agndofa.is (owner 2026-10-12: „shopify taky obchod agndofa.is“) — Rúnarovi jen poplatky z plateb („Variable“ níž) |
 | Apple Developer ($99/rok) | 0 | 8.25 | až nativní appka |
 | Google Play ($25 jednou) | 0 | 0.70 | až nativní appka, rozpočteno na ~36 měsíců |
