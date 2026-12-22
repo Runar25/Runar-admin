@@ -571,8 +571,12 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    ověřeno v DNS)* chodí na `runar@therunekeeper.com` (dřív `dmarc_rua@onsecureserver.net`, služba GoDaddy) — při přesunu přenést tak, jak je.
    ✅ *(2026-12-22, CODE-tune: přímý dotaz na ns09, 62 jmen × 8 typů)* proti výpisu výš: apex má 4 adresy GitHubu (185.199.108–111.153), `www` je
    CNAME `runar25.github.io` a navíc existuje TXT `_github-pages-challenge-runar25` (ověření domény na GitHubu, přenést). Soubor k importu:
-   `soukrome/dns/cloudflare-import.txt` (jen na disku; SPF už přímo, bez `_domainconnect` a `_spfm`). Jméno, které nejde uhodnout, zvenku vidět není
-   → rozhoduje export od ownera. Web zůstane na GitHubu, přesune se jen DNS.
+   `soukrome/dns/cloudflare-import.txt` (jen na disku; SPF už přímo, bez `_domainconnect` a `_spfm`). Web zůstane na GitHubu, přesune se jen DNS.
+   ✅ *(2026-12-22, owner „ano, pridej domenu do cloudflare a nahraj zaznamy“)* zóna založená (Free), 22 záznamů „DNS only“. Export z GoDaddy
+   (27 záznamů) ukázal tři navíc, které zvenku nešlo najít: CNAME `runar`, `r.runar`, `img.runar` → Brevo (odkazy a obrázky v e-mailech);
+   doplněné. Kontrola před přepnutím i po něm: `node soukrome/dns/porovnej.js` (oba nameservery Cloudflare × GoDaddy, 2026-12-22 vše sedí).
+   - [ ] owner přepne nameservery v GoDaddy na `dorthy.ns.cloudflare.com` a `mcgrory.ns.cloudflare.com` (zpět = ns09/ns10.domaincontrol.com;
+     záznamy u GoDaddy nemazat) → ověřit web, poštu runar@ tam i zpět a přihlašovací kód, pak DNSSEC v Cloudflare
    Postup: export zóny z GoDaddy, nízké TTL den předem, zóna na Cloudflare, porovnat import s exportem i s tímhle výpisem, poštovní
    záznamy „DNS only“, přepnout nameservery, ověřit poštu (e-mail do i z runar@, přihlašovací kód z Brevo), pak zapnout DNSSEC v Cloudflare.
    ✅ *(2026-10-21, owner „dkim hotovo“; CODE-tune ověřil DNS: `google._domainkey` TXT `v=DKIM1; k=rsa`, klíč 2048 bit)* Google Workspace
