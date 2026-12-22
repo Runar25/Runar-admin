@@ -1047,3 +1047,61 @@
 
 ---
 
+## 2026-12-16 (1) — RUNAR_DECISIONS.md drží 7 dní, starší záznamy v archivu po měsících
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí): *„decision přece nemůže mít 15 000!!“* · *„1. ano“* k návrhu přestavby (DECISIONS 2026-12-15 (2)).
+- **Co:** 14 892 řádků → 7 souborů `docs/archive/RUNAR_DECISIONS-RRRR-MM.md` + hlavní soubor se záznamy od 2026-12-09; obsah i pořadí beze změny (ověřeno spojením). Posun okna: `python -X utf8 scripts/utils/rozhodnuti.py --archivuj`. Celou historii čtou nástroje jen přes `scripts/utils/rozhodnuti.js` (uz_vime, čísla záznamů, append-only pořadí); kontrola nosiče a „Affected doc“ běží jen na hlavním souboru — archivované záznamy ji prošly, když vznikly.
+- **Hranice:** odkazy „DECISIONS 2026-10-21 (4)“ najde uz_vime a grep v `docs/archive/`; čtenář, který otevře jen hlavní soubor, starší záznam nevidí.
+- **Nosič:** `scripts/utils/rozhodnuti.py` (samotest ve smoke u ㉩) · `scripts/verify_doc_length.js` (výjimka „trvalá“ zrušena — přeteče-li soubor strop, archivuj).
+- Affected doc(s): `RUNAR_DECISIONS.md`, `docs/eval/2026-12-15-kostra-runara/README.md` — týž den.
+
+---
+
+## 2026-12-16 (2) — Kostra celého Rúnara: rozcestník a karta „Rúnar“ se načtou každé session, pravidla pro texty jsou data
+
+- **Rozhodl:** owner 2026-12-15 (rozhodnutí): *„1. ano 2. ano“* k přestavbě (D 2026-12-15 (2)); stížnost *„code V4 vůbec nevěděl, jaká je definice Rúnara, jak mluví“*.
+- **Co:** `kostra/KOSTRA.md` (jediný rozcestník obsahu, EN) a `kostra/runar.md` (kdo je Rúnar, jak mluví, co čtení musí — EN, definice „druh čtení“ přešla sem z RUNAR_DESIGN.md) importuje CLAUDE.md, takže je session má od startu i po compactu; `kostra/pravidla-textu.json` = 13 pravidel pro každý text s naším výkladem, vzory a odmítnutými větami; IS soubory založené. MEMORY.md už jen pracovní rozcestník; §20: při sporu produkce, pak karta, pak záznam.
+- **Hranice:** karty V4 zůstávají česky v `docs/eval/2026-11-26-v4-sfery/kostra-v4/`, dokud je převedou jejich session (mění se právě teď); rozcestník na ně ukazuje.
+- **Nosič:** CLAUDE.md (import) · `scripts/verify_pravidla_textu.js` (pre-commit, smoke) · `scripts/verify_jazyk_ui.js` OBSAH + `kostra/` · `scripts/verify_definice.js`.
+- Affected doc(s): `CLAUDE.md`, `memory/MEMORY.md`, `RUNAR_DESIGN.md`, `kostra/KOSTRA.md`, `kostra/runar.md`, `docs/eval/2026-12-15-kostra-runara/README.md` — týž den.
+
+---
+
+## 2026-12-16 (3) — Přestavba na kostru celého Rúnara dokončena; zkouška orientace 9/10, karty V4 převedou jejich session
+
+- **Rozhodl:** owner 2026-12-16 (pokyn): *„už to konečně udělej“* · *„chci, aby proběhla celá automaticky, bez mého zásahu“* (noční běh se zastavil na povolení).
+- **Co:** kroky K1–K11 plánu, souhrn a zkoušky v `docs/eval/2026-12-15-kostra-runara/ZPRAVA.md`. Zkouška orientace ze startovního textu: PŘED 3 z 10 bez odpovědi, PO 9 z 10 správně s odkazem na kartu. Texty agentů bez porušení pravidel před (životní runa) i po (Zrcadlo — druh, jehož karta pravidla neměla).
+- **Hranice:** karty V4 a RUNAR_DESIGN (stavba čtení, obraz) zůstávají česky; rejstřík zůstal v labu V4; obrácená páka na textech neproběhla; zkouška orientace byla nad sestaveným startovním textem, ne nad živou novou session.
+- **Nosič:** CLAUDE.md (import karty a rozcestníku) · `scripts/verify_pravidla_textu.js` · `scripts/verify_ulozeni.js` · `scripts/verify_jazyk_ui.js`.
+- Affected doc(s): `docs/eval/2026-12-15-kostra-runara/README.md`, `kostra/KOSTRA.md` — týž den.
+
+---
+
+## 2026-12-16 (4) — Karty a rozcestník kostry V4, mytologie a postupy psaní jsou anglicky (+ prázdné IS); Zrcadlo 2–3 věty, střed výkladu bez obrazu
+
+- **Rozhodl:** owner 2026-12-16 (pokyn a rozhodnutí, rejstřík H167–H170): *„vsechno z ceho se cerpa.“* · *„zrcadlo musi byt delsi. 2-3 vety“* · *„jestli spready tak spis ne“* · *„1. zatim nechame.“*
+- **Co:** `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` a všech 11 karet v `kostra-v4/` přepsané do EN beze změny obsahu, k nim prázdné `.is.md`; `RUNAR_MYTOLOGIE.md`, `RUNAR_SPREADY.md`, `docs/postup-obraz.md`, `docs/postup-zivotni-runa.md` totéž. Stroje čtou anglické štítky karet (`**State:** STABLE | MOVING | POSTPONED`, `## Gaps and open`, `## On the table`, `## Cards`, `## Map`, `## All of Rúnar`). Karta Zrcadla: 2–3 věty, délka se ověří na ukázkách (H167); jádro 4J4 má výjimku pro výklady (H168); ❓84 uzavřena (H170) — karta `kostra/runar.md`.
+- **Hranice:** rejstřík ownerových slov (`kostra-v4-historie.md`) zůstává česky jako doklad; `RUNAR_DESIGN.md` zůstává český původ a doklady; platné z něj přechází do karet `kostra/cteni-v2.md` a `kostra/slova-pro-model.md` (další commit); `RUNAR_POPISY_RUN.md` je jen původ a nahrazují ho hesla run. Překlad dělali agenti; obsah ověřen kontrolou kostry (H-značky, odkazy, stavy), ne čtením každé věty proti originálu.
+- **Nosič:** `scripts/verify_jazyk_ui.js` (OBSAH + kostra V4, mytologie, výklady v2, postupy) · `scripts/verify_kostra_v4.js` (EN štítky) · hooky `runar-oznameni.py`, `runar-context.py` (testy `verify_hooky_claude.py`).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra/runar.md`, `kostra/KOSTRA.md`, `RUNAR_MYTOLOGIE.md` — týž den.
+
+---
+
+## 2026-12-16 (5) — Věta nad čtením: „They show where to look.“; návod smí mluvit jako Rúnar, ale vypráví tentýž kruh; jedno místo pro pravdu
+
+- **Rozhodl:** owner 2026-12-16 (rozhodnutí): *„1. a jen nejlepsi.“* · *„3. tak jak je“* (věta a beze změny) · k návodu *„pokud to mluvi jako runar tak jo. ale cely pribeh musi zapadat do sebe“* (H171) · *„chci aby bylo jen jedno misto ktere ukazuje na to co je pravda“* (H172, potvrzeno „1. ano 2. ano“).
+- **Co:** `UI_TEXT.hero_quote` EN „The runes do not predict your fate. They show where to look.“, IS „Rúnirnar spá ekki fyrir um örlög þín. Þær sýna hvert á að líta.“ (Greynir čisté, korpus „sýna hvert“ 344). Stará věta tvrdila něco o člověku (❓R1 uzavřena). Karta „Rúnar“: výjimka z třetí osoby pro texty, které Rúnara představují, s podmínkou téhož příběhu (H171). H172 v rejstříku a rozcestníku V4; mechanismus čeká na plán.
+- **Hranice:** návod „How a reading works“ zůstává, jak je — popisuje dnešní appku (v2); Zrcadlo a Lucerna v něm budou, až V4 přejde do appky.
+- **Nosič:** `UI_TEXT.hero_quote` (`v2/runar-translations.js`, jediné místo věty) · `scripts/verify_kostra_v4.js` (H171, H172 musí stát v kartě) · H172 mechanismus čeká na plán.
+- Affected doc(s): `kostra/runar.md`, `kostra/cteni-v2.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
+
+---
+
+## 2026-12-16 (6) — Balíček zdrojů: kdo píše text, bere jen schválené z jednoho místa a řekne, jestli podle v2, nebo V4
+
+- **Rozhodl:** owner 2026-12-16 (rozhodnutí; H172, H174–H179): *„chci aby bylo jen jedno misto ktere ukazuje na to co je pravda“* · *„1. ano mer napred“* · *„1. ano udelje. 2. ano.“*
+- **Co:** tabulka „Sources by kind of work“ v `kostra/KOSTRA.md`; `scripts/utils/zdroje.js` skládá jen schválené (návrh jen jménem jako „není zdroj“, díra = MISSING APPROVED SOURCE, runa bez hesla dočasně text z Kolekce, sféry povinné u single, Zrcadla, Lucerny, ✦ a obrazu, „už zkoušeno“ zvlášť, `--nove`, hlavička s otiskem). Podagent bez balíčku nevyrazí; zpráva ownerovi s ukázkou textu chce řádek „Podle:“. Měření před (`docs/eval/2026-12-16-zdroje-podle-prace/`): 3 ze 3 agentů otevřeli laby, 2 na nich postavili obsah.
+- **Hranice:** stroj vidí, co balíček nesl a co hlavička tvrdí, ne co pisatel opravdu četl; zkouška s balíčkem na stejných třech úkolech je další krok.
+- **Nosič:** `scripts/verify_zdroje.js` (commit, smoke) · `scripts/utils/pravidla_pri_dotyku.py` (podagent) · `hooks/claude/runar-zprava-check.py` (pravidlo 12).
+- Affected doc(s): `kostra/KOSTRA.md` — týž den.
+
