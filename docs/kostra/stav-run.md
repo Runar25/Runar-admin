@@ -20,7 +20,7 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #183 · 2026-12-22 · rune entry · Kenaz · tension 3.3e · v1 (new) · V4 · proposal — *what the only help at hand takes before it giv
 - #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur
-- #185 · 2026-12-22 · single · Kenaz · eight whole readings written from what the image stands for · v1 (replaces #180, #184, torch 
+- #187 · 2026-12-22 · single · Kenaz · whole readings, sentence 2 as a mechanism · v2 (replaces #185) · V4 · proposal — sand *Kenaz 
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

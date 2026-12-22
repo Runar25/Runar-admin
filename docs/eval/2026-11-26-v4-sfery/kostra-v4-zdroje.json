@@ -2939,6 +2939,25 @@
      "otázka"
     ]
    }
+  },
+  "H231": {
+   "typ": "pokyn",
+   "overeno": "zpráva čtena celá, rozhovor UpxOcZct1yZ9 přečten celý (44 výměn) 2026-12-22. Vzory = odpovědi na otázku, co si pod obrazem představit: mokré poleno (výměna 12), bota 1 a 3 a lžíce (14, 15), mechanika konvice (30, 31). „1 a 3 zni dobre“ patří k botě.",
+   "otazka": "The eight rewritten Kenaz readings (V-26, V-27).",
+   "vyklad": "Instruction. The samples he praised are to be used as a pattern for the way an image is carried over into a life, not for their wording. That way says how the thing goes in a life (what a person does instead, what shows outside and what happens inside, what each side costs), not what it is called; and it says only what may happen, never what will, so neither side is closed.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "4f8f00718f9c",
+    "kde": [
+     "2026-12-22 22:41 session 5a1dff14",
+     "Gemini „Kontrola stavby Kenaz“ UpxOcZct1yZ9 (publikováno 2026-12-22 22:41)",
+     "Gemini „Kontrola stavby Kenaz“ afe6im7CImq0 výměna 14 (2026-12-21)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }
