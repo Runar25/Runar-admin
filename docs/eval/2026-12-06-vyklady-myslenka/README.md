@@ -1539,3 +1539,40 @@ Jera a Gebo z textu Sbírky (zatím bez hesla). Myšlenka vzniká až ze všech 
 **První znění téhož večera** (světlo držené moc blízko, které popálí) jsem zahodil dřív, než ho owner viděl: *scorches* stálo na výkladu Gemini, ne na
 schváleném hesle. **Rozpor:** H198 říká, že definice runy do čtení nepatří; pro výklady teď platí novější ownerovo slovo.
 **Hranice:** jeden ruční text, slepý čtenář ho nečetl.
+
+## 41. Každá runa přes jednu sféru, jedna věc od začátku do konce (2026-12-22) — čeká na ownera
+**Owner 2026-12-22 22:34** (k ukázce oddílu 40, R-24): *„uz to vypada mnohem lepe. myslim, ze je potreba sladit to co jednotlive vyznamy run reprezentuji stejne jako jsem se ptal
+na feed“* · *„nase ryny maji prichazet ze sfer. neni tohle co potrebujeme? sfery?“* · *„silne slabe stranky. jfde to jreste lepe?“* · *„preklad do cestiny zni hrozne pos mi to jebn anglicky. pro vsechny session.“*
+Jeho čtení ukázky (Kenaz světlo a živení, Jera čas, Gebo otevřené ruce) sedí. Otázka *„co si mam pod tim predstavit?“* k *only while it is fed* je sama nález: bez klíče to nebylo jasné.
+
+**Kritika v1 (oddíl 40).** Silné: runy na sebe navazují, ✦ patří všem třem. Slabé:
+1. **Kenaz vstoupil třemi sférami naráz:** *reaches only a little way* (M1, sféra 1), *made, mended or changed* (M5, sféra 2), *while it is fed* (M6, sféra 3). Gemini napsal,
+   že ukázka stojí na jedné sféře (Keeping the Flame); neplatí to, stojí na ní jen konec.
+2. **Světlo pokaždé znamená něco jiného:** nejdřív pozornost, u Jery vzniklé dílo, u Gebo celá věc, o kterou se pečuje. Navíc zraje jako plod.
+3. *light … fed*: světlo se neživí, živí se plamen (Gemini, platí; slepý čtenář zakopl na témže).
+4. *Kept … goes out* × *Given … may go on burning* nadržuje dávání, a unaveného může vystrašit (slepý čtenář).
+
+**Klíč pro pisatele** (H228, do čtení nejde):
+| thing | what it stands for in a life |
+|---|---|
+| the flame | what lives only from what someone gives it: a friendship, a craft, a business, a place where people meet |
+| feeding it | attention, time and strength, given again and again |
+| Kenaz, sphere 3 Keeping the Flame (✅) | without care it weakens, and the weakening is hard to notice |
+| Jera, tension *the effort already given × the result not yet visible* (H199, liked; no spheres yet) | long care leaves nothing to point at, only that the thing still lasts |
+| Gebo, *a gift between two sides … belongs to both* (Collection text, INTERIM; no spheres yet) | someone else takes part: relief, and the thing is no longer only one's own |
+| ✦ | what a person takes from it: care and ownership are two things |
+
+Label: spread · Kenaz, Jera, Gebo · trio · v2 (tunes v1) · V4 · proposal · package e80ed82d7d
+Purpose: one sphere per rune, one thing throughout · Runes: Kenaz (entry), Jera (INTERIM: Collection text), Gebo (INTERIM: Collection text)
+> Kenaz is a flame, and a flame lasts only while it is fed. Left alone, it dims so slowly that it is hard to say when the dimming began.
+>
+> Jera is the long work of feeding it. Armful after armful burns away, and all there is to show for it is a fire that is still there.
+>
+> Gebo is the wood handed to someone else. They lay it differently, and the fire leans another way. It no longer depends on one person, and it is no longer one person's.
+>
+> ✦ Keeping something alive and keeping it are not the same.
+
+**Slepý čtenář** (jeden podagent sonnet, obě verze bez označení; v2 četl v předchozím znění): v2 nese jasnější myšlenku, *one fire throughout*; ze života ho napadla péče o stárnoucího rodiče a předání spolku.
+Podle něj opraveno: *Jera is all the times it has been fed* (nejslabší věta) · *gone before the next* · *no longer rests on one person* · *long before anyone would say it had gone out*. Opravené znění už nečetl.
+**Rizika v2:** ✦ jen o krok dál než poslední věta · tři odstavce začínají *X is …* (jednou v pořádku, opakovaně šablona) · H228 u single zamítl runu jako věc v obraze; tady runa říká, co představuje (H229).
+**Co chybí:** Jera a Gebo nemají sféry, takže jejich strana je vybraná ručně. Dokud je nemají, výklady ze sfér skládat nejde.

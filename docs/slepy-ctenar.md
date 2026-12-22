@@ -10,7 +10,7 @@ Proč dosud selhávali (Gemini „Sféry runového výkladu“ výměna 39, ově
 4. **Vzor jen z téže verze a téže vrstvy, s ownerovým důvodem.** Čtení V4 se měří tím, jak V4 definuje každou větu (karta single `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`, „Platí ve V4 — čtyři věty“), ne pochvalou z V2. Do 2026-12-13 tu stál jako vzor dobré věty kluk se sušenkou; to je **vzor citu** (jakou váhu má obraz mít), ne podoba věty V4 (kostra H59, H109; owner 2026-12-13: *„popisuje chování dítěte. Tohle je krok zpět, a ne dopředu“*).
 5. **Nejvýš pět vzorů v každé části.** Nový případ od ownera jde do **zkušební sady** níž, ne do pokynu; do pokynu jen tehdy, když nahradí slabší vzor (Gemini výměna 40: jinak pokyn nakyne a čtenář se začne chytat slov místo principu).
 6. **Pokyn se mění jen tady** a jen když zkušební sada ukáže, že čtenář stejný druh chyby míjí opakovaně; po jednom uklouznutí se případ jen přidá do sady. Mění se definice chyby, ne přidaná otázka. Po každé změně se sada pustí znovu.
-7. Píše se a čte anglicky; česky je jen překlad pro ownera (owner 2026-12-13, `docs/postup-obraz.md` oddíl 3 bod 8). Islandština až potom, stejným pokynem po přeložení vzorů rodilým zdrojem.
+7. Píše se a čte anglicky, i ownerovi jen anglicky bez překladu (owner 2026-12-22; dřív překlad, 2026-12-13). Islandština až potom, stejným pokynem po přeložení vzorů rodilým zdrojem.
 
 ---
 

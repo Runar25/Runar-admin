@@ -12,7 +12,7 @@ Tenhle doc vlastní **postup** (jak agenta postavit, vyzkoušet a zlepšovat). H
 ## 2. Co agent dostane
 1. **Jen to, co uvidí uživatel:** hotový text, jméno runy, oblast. Nikdy obraz ze zadání, pokyny modelu ani to, co se změnilo (paměť soudce-vidi-jen-co-uzivatel).
 2. **Jeden úkol:** kdo soudí scénu, nesoudí tón; kdo soudí tón, nesoudí děj. Společné jádro (jazyk, zájmena, smysly) mají všichni.
-3. **Jazyk uživatele:** texty se píšou a soudí anglicky, česky jen překlad pro ownera; islandština až potom (owner 2026-12-13).
+3. **Jazyk uživatele:** texty se píšou, soudí i ownerovi ukazují anglicky, bez českého překladu (owner 2026-12-22); islandština až potom (owner 2026-12-13).
 4. **Dva stupně:** ERROR (přepsat) jen u jasných vad podle definice; okrajové výjimky a styl jsou NOTE a rozhoduje owner. Nález agenta je podnět k ověření, ne pravda.
 
 ## 3. Vzory v pokynu
