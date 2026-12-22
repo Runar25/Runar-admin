@@ -2922,6 +2922,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H230": {
+   "typ": "směr",
+   "overeno": "zpráva čtena celá (session 38842d04). „mnohem lepe“ = směr ukázky v1 je lepší, ne schválení textu. „neni tohle co potrebujeme? sfery?“ je otázka, která míří na směr; „psat cteni eng“ je pokyn pro všechny session.",
+   "otazka": "R-24: a three-rune sample Kenaz, Jera, Gebo that says what the rune stands for and lets the others follow.",
+   "vyklad": "Direction for spreads, and an instruction for every session. The sample is on the right way but not approved. A rune enters a spread through one of its spheres, and what each thing stands for in a life must agree across all the runes; a phrase the reader cannot picture anything under (only while it is fed) is a finding, not a detail. Reading texts are shown to the owner in English only, without a Czech translation.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "b26d0f343853",
+    "kde": [
+     "2026-12-22 22:34 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }
