@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-21 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-20
+**Poslední číslo otázky:** V-22
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
@@ -18,6 +18,8 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
+- **V-21** (2026-12-22, lab jádra §24) Srovnat pokyny appky pro Kenaz s kartami V4 (věta 2 v obraze H127, ✦ jen výrok H210, zdroj ✦ konvice #117, věta 4 bez ankety)?
+- **V-22** (2026-12-22, lab jádra §24) Mokré poleno K61: přepsat 3.3a tak, aby neslo jeho volbu, nebo přidat napětí 3.3e?
 - **V-19** (2026-12-21, lab jádra §23) Vrchol: jeho napětí *what is now seen, and what will be done with it* nesedí na 3.1a ani 3.1b — přidat ho jako 3.1c, nebo pokračování vrcholu přepsat do 3.1b (říct, co bylo vidět, nebo mlčet)?
 - **V-20** (2026-12-21, lab jádra §23) Smím pustit malé měření produkčním modelem: Kenaz, 3 obrazy × 2 varianty (dnes × věta 1 vložená appkou), 12 čtení?
 

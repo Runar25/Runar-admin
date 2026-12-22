@@ -2815,6 +2815,21 @@
      "nenalezeno"
     ]
    }
+  },
+  "H223": {
+   "typ": "směr",
+   "overeno": "ownerovy zprávy Gemini v rozhovoru dw3MqZaCaJrH (5 nových výměn, přečteno celé 2026-12-22, Rúnar V4); vloženo do owner-slova-gemini.json (dw1–dw14). Psal je Gemini, ne nám: směr a pokus, ne schválení karty.",
+   "otazka": "The owner asks Gemini to analyse his own kettle reading from the app, to show a reading where every object is named by what it stands for in life with the open fan, to criticise that, and to build the whole of Kenaz starting from the rune of the day.",
+   "vyklad": "Direction. The owner wants to see, as a trial, a 'revealed' version of a reading: every object named by what it can stand for in a person's life, with the open fan giving the ways to read it. The aim is to see what the image carries, not (yet) to show it to users. The rune of the day should point straight at one sphere, so that a person it catches wants a single reading of that sphere.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "5ec674d67411",
+    "kde": [
+     "Gemini „Kontrola stavby Kenaz“ dw3MqZaCaJrH (publikováno 2026-12-22)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

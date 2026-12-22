@@ -78,3 +78,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-20 | https://share.gemini.google/k4d1er2bjdGW | mindfulness (zapsáno T27, H217) |
 | 2026-12-20 | https://share.gemini.google/QRULwDKnl5ho | **tři situace pod mokrým polenem**, napětí polena (zapsáno H218, lab jádra §22); totéž zXopB6ga61tA |
 | 2026-12-21 | https://share.gemini.google/afe6im7CImq0 | „Kontrola stavby Kenaz“ (poslán CODE-read): ownerova slova od mokrého polena dál = H219; rozbor CODE-read v labu výkladů oddíl 37 |
+| 2026-12-22 | https://share.gemini.google/dw3MqZaCaJrH | „Kontrola stavby Kenaz“ znovu publikovaný (tentýž rozhovor jako afe6im7CImq0, 5 nových výměn): rozbor ownerova čtení z appky (v5.57), odhalená verze konvice s překladovým klíčem a vějířem, celý Kenaz od runy dne; ownerova slova H223; kritika a co bereme: lab jádra §24 |
