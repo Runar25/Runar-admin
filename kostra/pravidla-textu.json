@@ -27,7 +27,7 @@
     {
       "id": "T04", "core": "4J4", "weight": "decision", "applies_to": ["single reading"],
       "rule": "A single reading stands on a physical image of the rune.",
-      "understanding": "Only the single reading. Rune of the day, thought ✦, Mirror and Lantern have no image; whether the centre of a spread has an image is open (lab of spreads, section 29).",
+      "understanding": "Only the single reading. Rune of the day, thought ✦, Mirror and Lantern have no image; a spread may stand on one image shared by all its runes, as a direction (H232).",
       "allowed": "",
       "source": "4J4 · H77 · H101 · H104 · H119"
     },
