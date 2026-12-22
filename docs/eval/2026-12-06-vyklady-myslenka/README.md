@@ -1524,16 +1524,18 @@ vlastnim obrazem hruza, jakmile jim das jeden obeaz je to mnohem lepsi a jednotl
 kterou žádná runa neřekne sama. T4 a T5 neměly ani jméno runy, ani myšlenku.
 **Pozor:** Kompasy z oddílů 19–21 runy také jmenovaly a owner je zamítl, protože každá věta vykládala svou runu zvlášť. Rozdíl musí dělat myšlenka a vazba.
 
-Label: spread · Kenaz, Jera, Gebo · trio · v1 (new) · V4 · proposal · package c542f5be73
+Label: spread · Kenaz, Jera, Gebo · trio · v1 (new) · V4 · proposal · package 911f285150
 Purpose: say what the rune stands for, then follow with the others · Runes: Kenaz (entry), Jera (INTERIM: Collection text), Gebo (INTERIM: Collection text)
-> Kenaz is a small light. It reaches only what is near, and what it shows can be mended, changed or made.
+> Kenaz is a small light. It reaches only a little way, but what it shows can be made, mended or changed. It lasts only while it is fed.
 >
-> But a light can be held too close. Then it scorches the very thing it was meant to show.
+> Jera gives it time. What was begun in that light ripens slowly, and the longer it is tended, the more it seems to belong to the one who tends it.
 >
-> Jera moves it back. Nothing ripens sooner because someone keeps looking at it; some of the work belongs to time.
+> Then Gebo opens the hand. Kept, the light has one person to feed it, and it goes out when they tire. Given, it may go on burning, but in someone else's way.
 >
-> Then Gebo lets go of it. What was made in that light is whole only when it has been given, and what becomes of it then is no longer up to the one who made it.
->
-> ✦ Care, too, can stand too close.
+> ✦ Keeping something alive and keeping it are not the same.
 
-Vazby Jery a Gebo ke Kenazu vycházejí od Gemini (bod 3 konzultace), znění je moje. **Hranice:** jeden ruční text, slepý čtenář ho nečetl.
+**Z čeho je:** Kenaz M1, M5, M6 (heslo, schválené) a napětí 3.3d *keeping what one knows one's own × keeping it alive in someone else* (schválené, H215);
+Jera a Gebo z textu Sbírky (zatím bez hesla). Myšlenka vzniká až ze všech tří run. **Jediný obraz je světlo**; heslo Kenazu ho v oddílu 2 řadí k obrazům.
+**První znění téhož večera** (světlo držené moc blízko, které popálí) jsem zahodil dřív, než ho owner viděl: *scorches* stálo na výkladu Gemini, ne na
+schváleném hesle. **Rozpor:** H198 říká, že definice runy do čtení nepatří; pro výklady teď platí novější ownerovo slovo.
+**Hranice:** jeden ruční text, slepý čtenář ho nečetl.
