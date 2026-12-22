@@ -442,3 +442,20 @@ Owner k větám v5.59: *„jmenovat runu timto zpusobem nefunguje“*, u lžíce
 **Runa dne z ✦:** ráno otázka, večer výrok ze stejného napětí (nápad ownera). Vady návrhů: řekne ✦ předem, nebo je zamotaná. Opačný směr (ráno výrok, ✦ otázka) se jedním návrhem nepovedl.
 **Vývoj obrazů:** nový oddíl v `docs/runy/kenaz.zkouseno.md` „How each image grew“: motiv, cesta po řádcích, kde se odbočilo špatně, co platí teď.
 **Dál visí:** všech sedm vět 2 začíná *Kenaz shows how*, čtenáři to čtou jako vzorec.
+
+## 30. Jedna myšlenka; písek, lžíce, svíčka a mokré poleno; kde se člověk pozná (H234, 2026-12-22)
+**Vada labu:** dvojici *ráno otázka × večer myšlenka* si lab vymyslel; v kartách ani u ownera nikde není. Karta runy dne opravená. Druhá vada: §29 tvrdil, že mokré poleno nemá čtení. Má: čtení z appky 2026-12-04 (rozklad ca12831e) a tři významy od Gemini (§22).
+**Zdroj tří oprav:** skrýt ve větě 1, ukázat ve větě 3 (T25). U svíčky nestačilo měnit slova: zhaslá svíčka vedle hořící sama řekne, že ji někdo zapálí (4–5), proto začíná ve chvíli, kdy se knoty dotknou.
+**Where a person may recognise themselves (for us, H234; the blind readers named the ones marked *):**
+| reading | in a life |
+|---|---|
+| sand | A thing that annoys but can be put up with: a sore tooth*, a small friction with a colleague*. Months go by, and only afterwards does it show how much attention it took. |
+| boot | One remark that is still felt a week later*, or an unpaid bill that keeps someone from opening any post*. Once it is looked at, it is smaller than it felt, and it did hurt. |
+| spoon | A plan that ran well until something turned up that nobody had reckoned with: an illness, a lost job*, a damp wall in the middle of a renovation*. What comes of it is not what was planned, and yet it is something. |
+| pencil | Saying a thing so carefully that nobody hears it, and then so hard that it hurts*. |
+| beach fire | A family or a group of friends where everybody likes to come and one person always arranges it*. Everyone can see it is fading, and each waits for another. |
+| torch | Knowing before the others: that a parent is forgetting things, that the company will let people go*. The person carries it alone and weighs whether to say it. |
+| candle | Teaching someone a craft or a family recipe, handing over work one has built*. It lives on only if it is let go, and it will not be quite the same. |
+| wet log | A new colleague in the busiest week*, a relative who comes to help and has to be shown everything*. Help that takes strength before it gives any. |
+**Věta 2 bez *Kenaz shows*:** šest tvarů v záznamu #195; ve čteních #193 a #194 stojí bez jména runy. Proti: jméno runy ve větě 2 chtěly dřívější záznamy (Gemini S:1418, pokyn slepého čtenáře). Rozhodne owner (V-30), pokyn čtenáře se do té doby nemění.
+**Hranice:** šest běhů, model, n = 1 na větu; svíčka a poleno mají větu 2 čtenou jen s větou 1, ne v celku.
