@@ -525,6 +525,10 @@ PRIPADY = [
  ('chyti', 'verify_web_runy.py', 'web/site/runir/fehu/index.html', 'replace', '<h1 class="w-h1">FEHU</h1>', '<h1 class="w-h1">FEHU!</h1>'),
  ('chyti', 'verify_web_runy.py', 'web/site/sitemap.xml', 'replace', '<loc>https://therunekeeper.com/runir/fehu/</loc>', '<loc>https://therunekeeper.com/runir/fehuX/</loc>'),
  ('nesmi', 'verify_web_runy.py', 'v2/runar-translations.js', 'replace', 'Fehu is value that moves.', 'Fehu is value that flows.'),
+ # strukturovaná data úvodní stránky (CODE-web 2026-12-22): ruční úprava · blok zmizel → FAIL; jiný Instagram v configu → jen ⚠
+ ('chyti', 'verify_web_runy.py', 'web/site/index.html', 'replace', '"name":"Agndofa ehf."', '"name":"Agndofa"'),
+ ('chyti', 'verify_web_runy.py', 'web/site/index.html', 'replace', 'type="application/ld+json"', 'type="text/plain"'),
+ ('nesmi', 'verify_web_runy.py', 'v2/runar-config.js', 'replace', 'instagram.com/runartherunekeeper/', 'instagram.com/runar.keeper/'),
  # ㊝ ukládání dokumentů (CODE-tune 2026-11-28): nový zdroj bez hlavičky · nový lab bez README · soukromá složka vypadla z .gitignore
  ('chyti', 'verify_ulozeni.js', 'docs/zdroje/2099-12-30-gpt-protipriklad.md', 'create', '', '# text od GPT bez hlavičky\n'),
  ('chyti', 'verify_ulozeni.js', 'docs/eval/2099-12-30-protipriklad/poznamky.md', 'create', '', '# lab bez README\n'),
