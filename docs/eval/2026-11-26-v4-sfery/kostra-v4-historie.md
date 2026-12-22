@@ -595,6 +595,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-22 21:16, psáno CODE-read k R-22, předáno sem, ověřeno citace_ownera): *„tak ja jsi to navrhl zni dobre. 2. to neni relevantni. to delam ja protoze chci testovat genaral resading bez oblasti. 3. je to tak.“*
 228. **Runa jmenovaná jako věc v obraze nefunguje; ✦ nesmí jen pojmenovat, co je v obraze, má ukázat hlouběji: co se v životě skrývá za nožem a sukem**
      (2026-12-22 21:40, k novým větám Kenazu v5.59, #180 a #184): *„and no one has looked there yet, ale pritom obraz je inside your boot. to nedava smysl. vubec to neni dobre recene.“* · *„myslenka prebira co je v obraze a jen to naziva veci. spatne. pro je moje otazka na obraz. co v zivotni situacich a napeti predstavuje zezajici nuz a suk? nuz predstavuje plan a suk problem. co se muze v zivotnich sitauci skrivat na sukem? nepredpokladany problem, mozna neco so nas vyvedlo z miry. pod tim slovem na konci nema byt jen vec, ale ma to ukaza hloubeji aby si clovek mohl predstavit i neco vic nez jen ten nuz.“* · *„jmenovat runu timto zpusobem nefunguje.“*
+229. **Výklad úplně jinak: ukázky bez myšlenky jsou skládání slov; smí se říct, co runa představuje, a dalšími runami na to navázat**
+     (2026-12-22 21:58, psáno CODE-read k R-23, ukázce výkladu T4 bez obrazu; předáno sem, ověřeno citace_ownera): *„musime uplne jinak. tvoje priklady jsou nezajimave, je to jen placani. davani slov dohromady nic vic. chybi tomu myslenka. pokud si clovek vytahne runy muze byt receno co runa reprezentuje a pak navazat temi dalsimi runami. najdi priklady ktere jsme delali s gemini. jsou tam nejake ktere jsem pochvalil?“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

@@ -2907,6 +2907,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H229": {
+   "typ": "směr",
+   "overeno": "zpráva čtena celá i s tím, na co odpovídala (session 38842d04): jen ukázka výkladu tří run (T4), ne single. „muze byt receno“ = smí, ne musí. O obrazu ve výkladu neříká nic (H160, H168 zůstávají).",
+   "otazka": "R-23: a sample three-rune spread without an image (T4), shown to the owner.",
+   "vyklad": "Direction, only for spreads. The samples were rejected: words put together with no thought in them. A spread may say what the rune stands for and let the other runes follow on from it, and the whole must carry a thought. For spreads this is newer than H198 (no defining sentence in a reading); nothing changes for the single reading.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "4428fc6c7bf4",
+    "kde": [
+     "2026-12-22 21:58 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
