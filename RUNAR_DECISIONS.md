@@ -205,3 +205,13 @@
 - **Hranice:** nové znění vět 2 a vrcholu schválil směr, ne slova; ověřeno slepým čtením a zkušebním čtením podagenta, ne produkčním modelem. Tvar ✦ (výrok × otázka) zůstává na ownerovi (V-23).
 - **Nosič:** `scripts/verify_image_pin.js` (věta 2 jmenuje runu, nevyplněné `{R}`) · `scripts/verify_obrazy_navrh.js`.
 - Affected doc(s): `docs/runy/kenaz.md` (oddíly 3, 6, 7) · `docs/runy/kenaz.zkouseno.md` (#180–#183) · karty `single.md`, `myslenka.md` · lab jádra §24, §25
+
+---
+
+## 2026-12-22 (4) — Kenaz: ✦ zhruba napůl výrok a otázka, tvar určují data, ne model (v5.59)
+
+- **Rozhodl:** owner 2026-12-22 (rozhodnutí, H226): *„takze od ted to delame cca 50 na 50 uvidime co bude sedel lepe“*. Mění H210 (✦ jen výrok).
+- **Co:** `SFERY_VETY`: `konec: 1` u pokračování, které děj uzavře, `otaz` = otázka pro ✦; `THOUGHT_LINE_PLAN` dostává tvar; `prompt_draws.vety_otaz`. Jen EN single u obrazů Kenazu s plánem vět.
+- **Hranice:** pravidlo „otevřený děj → výrok, uzavřený → otázka“ je návrh labu ke zkoušce; ostatní runy, IS a výklady beze změny.
+- **Nosič:** `scripts/verify_image_pin.js` (tvar ✦ odpovídá pokračování, otázek aspoň čtvrtina).
+- Affected doc(s): karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` · `docs/runy/kenaz.zkouseno.md` (#184) · lab jádra §26
