@@ -593,6 +593,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-22 20:52, odpověď na V-23): *„takze od ted to delame cca 50 na 50 uvidime co bude sedel lepe. bylo by dobre vymyslet kdy je lespi pouzit otazku a kdy zase verdikt“*
 227. **Oblast ve výkladu jednou, před losováním a nepovinně; Lucerna 1 pod výkladem se už neptá; výklady bez oblasti jsou ownerův test**
      (2026-12-22 21:16, psáno CODE-read k R-22, předáno sem, ověřeno citace_ownera): *„tak ja jsi to navrhl zni dobre. 2. to neni relevantni. to delam ja protoze chci testovat genaral resading bez oblasti. 3. je to tak.“*
+228. **Runa jmenovaná jako věc v obraze nefunguje; ✦ nesmí jen pojmenovat, co je v obraze, má ukázat hlouběji: co se v životě skrývá za nožem a sukem**
+     (2026-12-22 21:40, k novým větám Kenazu v5.59, #180 a #184): *„and no one has looked there yet, ale pritom obraz je inside your boot. to nedava smysl. vubec to neni dobre recene.“* · *„myslenka prebira co je v obraze a jen to naziva veci. spatne. pro je moje otazka na obraz. co v zivotni situacich a napeti predstavuje zezajici nuz a suk? nuz predstavuje plan a suk problem. co se muze v zivotnich sitauci skrivat na sukem? nepredpokladany problem, mozna neco so nas vyvedlo z miry. pod tim slovem na konci nema byt jen vec, ale ma to ukaza hloubeji aby si clovek mohl predstavit i neco vic nez jen ten nuz.“* · *„jmenovat runu timto zpusobem nefunguje.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

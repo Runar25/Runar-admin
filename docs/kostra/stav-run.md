@@ -19,9 +19,8 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 | 3 Keeping the Flame | ✅ 4 · 🔶 1 | ✅ 10 · 🔶 5 | ✅ 1 · 🔶 1 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #183 · 2026-12-22 · rune entry · Kenaz · tension 3.3e · v1 (new) · V4 · proposal — *what the only help at hand takes before it giv
-- #180 · 2026-12-22 · single · Kenaz · sentence 2 inside the scene for the eight sentence plans · v1 (replaces the sources about peo
 - #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur
-- #184 · 2026-12-22 · thought · Kenaz · questions for ✦ where the continuation closes the action · v1 (new) · V4 · proposal — boot *
+- #185 · 2026-12-22 · single · Kenaz · eight whole readings written from what the image stands for · v1 (replaces #180, #184, torch 
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

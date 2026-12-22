@@ -2892,6 +2892,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H228": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva čtena celá, i s rozhovorem Gemini lWhB1OmA6EMi, který poslal jako podnět („ma tam spustu chyb“). Zamítá způsob, kterým věta 2 jmenuje runu (#180), a otázku ✦ u lžíce (#184); postup ke ✦ dává na příkladu nože a suku. Jak má věta 2 vypadat, neurčil, chce to napřed dohledat a navrhnout.",
+   "otazka": "Which of the new Kenaz sentences hold and which should be rewritten (V-25)?",
+   "vyklad": "Decision and a way of working. Naming the rune as a thing or an actor inside the scene (Kenaz points at the boot, Kenaz is where the blade meets the knot) does not work. The thought must not take the things of the image over and rename them: first ask what they stand for in a life (the knife is a plan, the knot something no one expected, perhaps something that threw us), then ask what more may hide under that word, and only from there write the thought, so that a person can picture more than the knife.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "a71261e3193d",
+    "kde": [
+     "2026-12-22 21:40 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
