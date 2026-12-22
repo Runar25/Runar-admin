@@ -6,7 +6,7 @@
 # Soubory z v2/ jdou do kořene (app.therunekeeper.com/runar-reader.html); appka má cesty relativní, hlídá verify_sw_shell.js (2026-12-22).
 #   python -X utf8 scripts/appka_nasad.py            jen balíček do hosting/public/ (vypíše, co vynechal)
 #   python -X utf8 scripts/appka_nasad.py --nasadit  balíček + cf deploy
-import hashlib, io, os, shutil, subprocess, sys, tarfile
+import glob, hashlib, io, os, shutil, subprocess, sys, tarfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = os.path.join(ROOT, 'hosting')
@@ -49,7 +49,15 @@ def main():
         cf = shutil.which('cf')
         if not cf:
             sys.exit('appka_nasad: příkaz cf není nainstalovaný (npm install --global cf)')
-        sys.exit(subprocess.run([cf, 'deploy', '--message', 'Runar-admin ' + commit], cwd=HOST).returncode)
+        # Přihlášení `cf` založené z desktopové appky Claude leží v její oddělené AppData; proces spuštěný z Pythonu ho tam nevidí a cf
+        # hlásí „No authentication token found“, i když `cf auth whoami` z Bashe projde (2026-12-22, dvakrát). Cestu mu řekneme.
+        env = dict(os.environ)
+        if not env.get('CLOUDFLARE_API_TOKEN') and not env.get('XDG_CONFIG_HOME'):
+            for d in glob.glob(os.path.join(env.get('LOCALAPPDATA', ''), 'Packages', 'Claude_*', 'LocalCache', 'Roaming', 'xdg.config')):
+                if os.path.isfile(os.path.join(d, 'cloudflare', 'config', 'default.json')):
+                    env['XDG_CONFIG_HOME'] = d
+        sys.stdout.flush()
+        sys.exit(subprocess.run([cf, 'deploy', '--message', 'Runar-admin ' + commit], cwd=HOST, env=env).returncode)
 
 if __name__ == '__main__':
     main()

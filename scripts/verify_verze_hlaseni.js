@@ -35,7 +35,7 @@ const N = +((sw.match(/CACHE\s*=\s*'runar-v(\d+)'/) || [])[1] || NaN);
 const NV = +((vz.match(/RUNAR_VERZE\s*=\s*'v(\d+)'/) || [])[1] || NaN);
 rekni(N > 0 && N === NV, '(A) runar-verze.js nese verzi sw.js (v' + N + ')',
   'sw.js v' + N + ' × runar-verze.js v' + NV + ' — soubor píše hooks/pre-commit.py při bumpu sw.js; ruční změna verze, nebo rozbitý hook?');
-rekni(/'\/Runar-admin\/v2\/runar-verze\.js'/.test(sw), '(A) runar-verze.js je v precache sw.js — jde ze stejné cache jako ostatní JS');
+rekni(/'\.\/runar-verze\.js'/.test(sw), '(A) runar-verze.js je v precache sw.js — jde ze stejné cache jako ostatní JS');
 const iV = html.indexOf('src="runar-verze.js"'), iR = html.indexOf('src="runar-reporter.js"');
 rekni(iV !== -1 && iR !== -1 && iV < iR, '(A) reader načítá runar-verze.js před reportérem');
 if (!(N > 0)) konec();
