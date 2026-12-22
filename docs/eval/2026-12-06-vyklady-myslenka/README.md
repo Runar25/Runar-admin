@@ -1576,3 +1576,37 @@ Purpose: one sphere per rune, one thing throughout · Runes: Kenaz (entry), Jera
 Podle něj opraveno: *Jera is all the times it has been fed* (nejslabší věta) · *gone before the next* · *no longer rests on one person* · *long before anyone would say it had gone out*. Opravené znění už nečetl.
 **Rizika v2:** ✦ jen o krok dál než poslední věta · tři odstavce začínají *X is …* (jednou v pořádku, opakovaně šablona) · H228 u single zamítl runu jako věc v obraze; tady runa říká, co představuje (H229).
 **Co chybí:** Jera a Gebo nemají sféry, takže jejich strana je vybraná ručně. Dokud je nemají, výklady ze sfér skládat nejde.
+
+## 42. Táž trojice přes sféru 1, bez plamene (2026-12-22) — čeká na ownera
+**Owner 2026-12-22 22:46** (R-25): *„ano, verze s jednim ohnem je lepsi. zkus jinou sferu pro kenaz. bez plamene.“* → karta: řádek „no image“ nahrazen řádkem „one shared image“.
+
+**Klíč pro pisatele** (do čtení nejde):
+| thing | what it stands for in a life |
+|---|---|
+| the wall | what people rely on without looking at it: a home, a marriage, health, a business |
+| the crack | a weak spot that was there before anyone saw it (crack = weak spot in a relationship, a habit, a self-image: ✅ H100, Kenaz record #44) |
+| Kenaz, sphere 1 What the Light Shows (✅), M2 and M4 | it is seen, and cannot be unseen |
+| tension 3.1b (✅) | saying what was seen × keeping quiet, and seeing it every time |
+| Jera (Collection text, INTERIM) | what ripened slowly comes to light; neglect shows, not as punishment |
+| Gebo (Collection text, INTERIM) | what goes from one to the other and then belongs to both: here a hard thing to give |
+| ✦ | the silence may protect the other, or the one who keeps it |
+
+Label: spread · Kenaz, Jera, Gebo · trio S1 · v1 (new) · V4 · proposal · package adf222cf90
+Purpose: the same trio through sphere 1 of Kenaz, without a flame · Runes: Kenaz (entry), Jera (INTERIM: Collection text), Gebo (INTERIM: Collection text)
+> Kenaz is light, and here it falls on a crack in the wall. The crack was there all along. Now it is the first thing the eye finds.
+>
+> Jera is slow time. The crack opened a little at a time, on days when the wall looked whole.
+>
+> Gebo is what passes from one person to another. As long as only one person in the house has seen the crack, the other still lives with a whole wall. Showing it may ease the one who found it. It may also mean the wall never looks whole to the other again.
+>
+> ✦ Whose peace does silence keep?
+
+**Druhá možnost pro ✦** (výrok, kdyby otázka zněla jako výčitka): *What is a relief to tell can be heavy to hear.*
+
+**Slepý čtenář** (dva podagenti sonnet, každý jiné znění; vybavila se jim nevyřčená diagnóza, dluh, vychladlé manželství):
+1. První znění: *neither can go back to the other one* se četlo jako rozchod; ✦ *Sparing someone and leaving them out can look the same* zněla jako výčitka tomu, kdo tají nemoc. Obojí pryč.
+2. Druhé znění: *the slow time behind it* vágní, *take the whole wall away* zní jako bourání. Opraveno; tyhle dvě opravené věty už nikdo nečetl.
+3. ✦ podle něj jde dál než poslední odstavec; člověku, který tají nemoc, by i otázka mohla znít jako výčitka. Text se mírně klonil k mlčení, ✦ to vrací.
+
+**H231** (*„Nerikame co se stane jen rikame co muze nastat“*): Gebo proto říká dvakrát *may*. **Rizika:** potřebuje dva lidi v domě, kdo žije sám, si musí dosadit jiné;
+tři odstavce zase začínají *X is …*; přes sféru 1 nese střet Gebo, Jera jen rámuje (H183).
