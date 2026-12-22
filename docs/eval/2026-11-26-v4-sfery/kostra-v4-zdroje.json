@@ -2850,7 +2850,7 @@
   },
   "H225": {
    "typ": "pokyn",
-   "overeno": "zpráva čtena celá (session 38842d04). Šestou oblast tím neschválil ani nezamítl. „jednu stejnou vec na dvou mistech“ jde číst jako dvě session, nebo jako volbu oblasti v single i ve výkladu; obojí řeší jeden seznam s jedním vlastníkem. Ověřeno: appka má 8 oblastí (AREAS v v2/runar-runes.js), karta Lucerny 5 (H118).",
+   "overeno": "zpráva čtena celá (session 38842d04). Šestou oblast tím neschválil ani nezamítl. „jednu stejnou vec na dvou mistech“ jde číst jako dvě session, nebo jako volbu oblasti v single i ve výkladu; obojí řeší jeden seznam s jedním vlastníkem; volba v single i ve výkladu zůstává (H227). Ověřeno: appka má 8 oblastí (AREAS v v2/runar-runes.js), karta Lucerny 5 (H118).",
    "otazka": "CODE-read asked for the name of the sixth area of life (home and what one has).",
    "vyklad": "Instruction and doubt. The name 'Home and resources' is probably not good and a catchier one should be found; whether there is a sixth area is still open. The areas of life are one list kept in one place: the Lantern card, by Rúnar V4; spreads take it over and write none of their own.",
    "vaha": "direction",
@@ -2873,6 +2873,21 @@
     "otisk": "bd346e6c1449",
     "kde": [
      "2026-12-22 20:52 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H227": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva čtena celá i s tím, na co odpovídala (session 38842d04): návrh R-22 „zní dobře“; 7 z 36 Kompasů s oblastí není údaj o lidech, výklady bez oblasti dělá owner sám jako test; Lucerna 1 je až od Standardu.",
+   "otazka": "R-22: in a spread, is the area of life chosen once, before the draw and optionally, so that Lantern 1 shines straight into it?",
+   "vyklad": "Decision. In a spread the person chooses the area of life once, before the draw, and may skip it; Lantern 1 under the spread takes that area over and does not ask again. In a single reading nothing changes: the area comes only in Lantern 1, after the reading. So the area is chosen in both, at a different moment, and H225 does not mean one of the two goes away. Spreads read without an area in the data are the owner's own tests: nothing about people follows from them.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "6d6065667f31",
+    "kde": [
+     "2026-12-22 21:16 session 38842d04"
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []

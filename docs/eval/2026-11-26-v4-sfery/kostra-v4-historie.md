@@ -591,6 +591,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-22 20:46, psáno CODE-read k šesté oblasti, předáno sem): *„nevim jestli zazemi a zdroje je dobry nazev. asi bude chcit najit chytlavejsi jmeno. nevim jestli chci delat jednu stejnou vec na dvou mistech. s code V4 resime cela cteni konzultuj to s nim at v tom nedelame bordel.“*
 226. **✦ od teď zhruba napůl výrok a otázka, uvidí se, co sedí lépe; vymyslet, kdy je lepší která**
      (2026-12-22 20:52, odpověď na V-23): *„takze od ted to delame cca 50 na 50 uvidime co bude sedel lepe. bylo by dobre vymyslet kdy je lespi pouzit otazku a kdy zase verdikt“*
+227. **Oblast ve výkladu jednou, před losováním a nepovinně; Lucerna 1 pod výkladem se už neptá; výklady bez oblasti jsou ownerův test**
+     (2026-12-22 21:16, psáno CODE-read k R-22, předáno sem, ověřeno citace_ownera): *„tak ja jsi to navrhl zni dobre. 2. to neni relevantni. to delam ja protoze chci testovat genaral resading bez oblasti. 3. je to tak.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
