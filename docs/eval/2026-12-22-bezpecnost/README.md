@@ -30,6 +30,10 @@ Prověrka díru najde, nedokáže, že žádná nezbyla. Část webu a registrac
 0 chyb, 6 varování, 13 návrhů. Návrhy „RLS Enabled No Policy“ jsou záměr: tabulky, kam smí jen server. Varování: 4 zavře
 `sql/2026-12-22_security_advisor_varovani.sql` (spouští owner), 2 zůstávají vědomě (důvod v hlavičce skriptu).
 
+✅ Skript spustil owner 2026-12-22 (snímek): cizí registrace vrací `closed_test` 403, `anon` funkci nespustí.
+Využití Supabase 8.–22. 12. (snímek): stahování 0,079 z 5 GB, databáze 0,045 GB, úložiště 0,032 GB; lišta „Grace period is over“ je
+pozůstatek říjnového přetažení.
+
 ## Stav a další krok
 **Nedokončeno.** Vrstvy 5–8 neprošly do závěru: bezpečnostní filtr nástroje vyhodnocení zastavil a session ho neopakuje. Tahle složka
 proto NENÍ potvrzení, že je Rúnar bezpečný. Před spuštěním plateb doporučena nezávislá kontrola člověkem.

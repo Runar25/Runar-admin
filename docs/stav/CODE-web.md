@@ -18,9 +18,8 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **W-1** (2026-12-22, patička webu) Mám do patičky webu přidat vedle Instagramu i odkazy na TikTok a YouTube?
-- **W-3** (2026-12-22, bezpečnost) Mám začít bezpečnostní kontrolou celého Rúnara (jen čtení, 2 nezávislé průchody + ověření nálezů)?
-- **W-4** (2026-12-22, bezpečnost) Pošleš snímek https://github.com/Runar25/Runar-admin/settings/security_analysis, ať vím, co na GitHubu hlídá úniky klíčů?
 
 ## Zodpovězeno
+- (2026-12-22) W-3, W-4: prověrka zastavena bezpečnostním filtrem, nedokončená → `docs/eval/2026-12-22-bezpecnost/README.md`; místo ní Security Advisor (0 chyb).
 - (2026-12-22) W-2: „smaz i zkusebni stranku s ikonami“ → smazáno z webu, originály ikon ve `v2/assets/`.
 - (2026-12-22) Vést web i schránku a přidat strukturovaná data: „ano, ved web i schranku a pridej strukturovana data“ → DECISIONS 2026-12-22 (2).
