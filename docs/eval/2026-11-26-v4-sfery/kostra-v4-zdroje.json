@@ -2797,6 +2797,24 @@
      "otázka"
     ]
    }
+  },
+  "H222": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva čtena celá; „2.“ odpovídá na můj bod o slepém čtenáři u Lucerny 2 konvice (#179: „what hurries“ méně obvyklá angličtina); „19.“ = chce vidět celé znění, ne úryvek — otázka 19 zůstává otevřená.",
+   "otazka": "The blind reader noted that 'what hurries' is less common English; should the kettle Lantern 2 change? And question 19 about the summit tension.",
+   "vyklad": "Decision. 'Same voice' stays. It is the common phrase 'at the same time' turned: the twin the ear expects is 'same time', and 'voice' fits the kettle and lets the person fill in which voice or sound it is. An automatic check (blind reader, judge) must take such a deliberately turned phrase and slightly unusual wording as Rúnar's voice, not as an error; it is noted at most, never failed. Question 19 is not answered: the owner needs the whole wording, not an excerpt.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "4ae880487a2b",
+    "kde": [
+     "2026-12-20 18:38 session 19d97179",
+     "2026-12-22 06:42 session 5a1dff14"
+    ],
+    "nejnizsi_shoda": 0.36,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }

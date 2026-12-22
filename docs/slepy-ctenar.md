@@ -95,6 +95,7 @@ Pokyn se obhájí dřív, než se mu věří: dostane věty, které ve vzorech n
 | *What waits until later still takes up room in the day.* | dobrá (owner „ano“ k obsahu) | PASS ✓ (se zněním „takes a place“ E4 — kalk, oprávněné) |
 | *Which postponed thing takes the most quiet out of today? Often it settles once…* | skrytá rada (Gemini S32) | E5 ✓ |
 | *At work, a thing set aside shows in how often the mind goes back to it. What is truly finished stops coming back.* | nepravda (Gemini S32) | napřed PASS ✗; po úpravě E8 chycena ✓ |
+| *What hurries and what matters often arrive in the same voice. What is pulling at you right now, before anything is done about it?* | dobrá (owner H220, H222: *same voice* je záměrně posunuté *at the same time*, Rúnarův hlas) | PASS ✓, jen NOTE „less common English“ — správně jen poznámka, ne E4 (2026-12-22) |
 
 **Část A** (2026-12-13 večer, owner „ano postav“; první kolo se vzory z V2 neplatí). Čtení z appky jsou ownerova, proto tu stojí jen to, čím je poznat, o které jde; celé texty v databázi (`node scripts/utils/najdi_cteni.js --runa Kenaz --od 2026-12-05 --jen-db --cele`). Obě čtení se zrnkem v sadě nejsou, jejich věta 1 je vzorem v pokynu.
 | čtení | známý verdikt | čtenář A |
