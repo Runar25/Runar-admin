@@ -1610,3 +1610,4 @@ Purpose: the same trio through sphere 1 of Kenaz, without a flame · Runes: Kena
 
 **H231** (*„Nerikame co se stane jen rikame co muze nastat“*): Gebo proto říká dvakrát *may*. **Rizika:** potřebuje dva lidi v domě, kdo žije sám, si musí dosadit jiné;
 tři odstavce zase začínají *X is …*; přes sféru 1 nese střet Gebo, Jera jen rámuje (H183).
+**Shoda ✦:** single pochodeň (Kenaz, totéž napětí 3.1b) má na zkoušku ✦ *Silence does not put a thing back in the dark.*; obě mluví o mlčení a obě čekají na ownera. Projdou-li obě, nesmí je tentýž člověk dostat jako dvě stejné myšlenky.
