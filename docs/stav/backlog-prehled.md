@@ -13,22 +13,22 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 2 | Hluboký rozbor čtení Algiz | Tree — pozastavené signály + vrstva významu (konso | 303 |
 | CODE-tune | 2026-12-20 | 3 | Právní/DPO review | 🔴 Blockery prodeje — OWNER (odloženo, trigger = 6 | 388 |
 | CODE-tune | 2026-12-21 | 2 | Living tree: sundat admin gate | 🟡 OWNER rozhodnutí | 412 |
-| CODE-web | 2026-12-21 | 2 | Zbývá — pro ownera, část pro právníka: | Krize v otázce (sebevražedné myšlenky, lékařská no | 776 |
-| CODE-web | 2026-12-22 | 1 | Veřejné stránky run na webu — sdílení a vyhledávače | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1033 |
-| CODE-web | 2026-12-20 | 3 | Pro OWNERA — Rapyd | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1086 |
-| CODE-tune | 2026-12-21 | 2 | Ownerova diskuse D–H (uvítání Visitora v menu, statický „Rúnar's welcome“, vysvětlení v Journalu, blok jako… | Účty vypadají a ovládají se stejně — HANDOFF66 (ow | 1119 |
-| CODE-tune | 2026-12-21 | 2 | Owner: název · zadní strana (AGNDOFA) · 24 textů (rady proti RUNAR_POPISY_RUN.md) · kde vyhodit dvojí citát… | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1145 |
-| CODE-tune | 2026-12-21 | 2 | The Grid of Fortune | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1151 |
-| CODE-tune | 2026-12-21 | 2 | Viditelné „← zpět“ na kartě tahu a tlačítko zpět telefonu o krok ve čtení | Krok zpět ve čtení (owner 2026-10-31, CODE-tune) | 1213 |
-| CODE-tune | 2026-12-21 | 2 | fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1295 |
+| CODE-web | 2026-12-21 | 2 | Zbývá — pro ownera, část pro právníka: | Krize v otázce (sebevražedné myšlenky, lékařská no | 777 |
+| CODE-web | 2026-12-22 | 1 | Veřejné stránky run na webu — sdílení a vyhledávače | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1034 |
+| CODE-web | 2026-12-20 | 3 | Pro OWNERA — Rapyd | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1087 |
+| CODE-tune | 2026-12-21 | 2 | Ownerova diskuse D–H (uvítání Visitora v menu, statický „Rúnar's welcome“, vysvětlení v Journalu, blok jako… | Účty vypadají a ovládají se stejně — HANDOFF66 (ow | 1120 |
+| CODE-tune | 2026-12-21 | 2 | Owner: název · zadní strana (AGNDOFA) · 24 textů (rady proti RUNAR_POPISY_RUN.md) · kde vyhodit dvojí citát… | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1146 |
+| CODE-tune | 2026-12-21 | 2 | The Grid of Fortune | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1152 |
+| CODE-tune | 2026-12-21 | 2 | Viditelné „← zpět“ na kartě tahu a tlačítko zpět telefonu o krok ve čtení | Krok zpět ve čtení (owner 2026-10-31, CODE-tune) | 1214 |
+| CODE-tune | 2026-12-21 | 2 | fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1296 |
 
 ## CODE-read (4, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
-| CODE-read | 2026-12-05 | 18 | Krize v poli s otázkou (single i spready) 112 nedostane | Krize v otázce (sebevražedné myšlenky, lékařská no | 783 |
-| CODE-read | 2026-12-05 | 18 | Ask na „What is this reading telling me?“ jen převypráví čtení (9ae64c17) | Hlášení z appky 2026-10-30 / 11-03 (načtena 2026-1 | 1219 |
+| CODE-read | 2026-12-05 | 18 | Krize v poli s otázkou (single i spready) 112 nedostane | Krize v otázce (sebevražedné myšlenky, lékařská no | 784 |
+| CODE-read | 2026-12-05 | 18 | Ask na „What is this reading telling me?“ jen převypráví čtení (9ae64c17) | Hlášení z appky 2026-10-30 / 11-03 (načtena 2026-1 | 1220 |
 | CODE-read | 2026-12-13 | 10 | Druhy pětirunového výkladu a strom (CODE-read → CODE-tree, 2026-12-13, owner „klidně svůj návrh předej code… | Tree — pozastavené signály + vrstva významu (konso | 325 |
-| CODE-read | 2026-12-19 | 4 | V4: výklad při hlasu ve variantě C | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1253 |
+| CODE-read | 2026-12-19 | 4 | V4: výklad při hlasu ve variantě C | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1254 |
 
 ## CODE-tree (10, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
@@ -47,11 +47,11 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 ## CODE-tune (37, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
-| CODE-tune | 2026-12-06 | 17 | 5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1294 |
-| CODE-tune | 2026-12-08 | 15 | Ranní upozornění nepřišlo, po admin testu ano | Hlášení z appky 2026-12-11 (načtena 2026-12-11, CO | 1264 |
-| CODE-tune | 2026-12-13 | 10 | Runa dne V4 pro Kenaz do appky | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1267 |
-| CODE-tune | 2026-12-17 | 6 | Změřit, jestli se v kartách kostry V4 hledá líp než ve staré kostře | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1271 |
-| CODE-tune | 2026-12-19 | 4 | Odklady délky v scripts/verify_doc_length.js pro RUNAR_BACKLOG.md, RUNAR_DESIGN.md, RUNAR_EVAL_LOG.md, RUNA… | Délka živých doců (smoke ㉝, obnoveno potřetí 2026- | 1123 |
+| CODE-tune | 2026-12-06 | 17 | 5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1295 |
+| CODE-tune | 2026-12-08 | 15 | Ranní upozornění nepřišlo, po admin testu ano | Hlášení z appky 2026-12-11 (načtena 2026-12-11, CO | 1265 |
+| CODE-tune | 2026-12-13 | 10 | Runa dne V4 pro Kenaz do appky | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1268 |
+| CODE-tune | 2026-12-17 | 6 | Změřit, jestli se v kartách kostry V4 hledá líp než ve staré kostře | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1272 |
+| CODE-tune | 2026-12-19 | 4 | Odklady délky v scripts/verify_doc_length.js pro RUNAR_BACKLOG.md, RUNAR_DESIGN.md, RUNAR_EVAL_LOG.md, RUNA… | Délka živých doců (smoke ㉝, obnoveno potřetí 2026- | 1124 |
 | CODE-tune | 2026-12-21 | 2 | SEASON_POOLS — 133 obrazů v kódu, do čtení se nedostanou | Čtení a islandština — co zbývá (prompt prakticky h | 199 |
 | CODE-tune | 2026-12-21 | 2 | Náklady — zmapovat pořádně | Profil / personalizace | 215 |
 | CODE-tune | 2026-12-21 | 2 | data-i18n atributy (architektura) | i18n / prevence uvízlé angličtiny | 231 |
@@ -65,52 +65,52 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 2 | deno.lock + Dependabot pro edge funkce | C — profi / SRE mezery (OWNER: vysvětlit podrobně  | 368 |
 | CODE-tune | 2026-12-21 | 2 | #2b navazující flagy | C — profi / SRE mezery (OWNER: vysvětlit podrobně  | 373 |
 | CODE-tune | 2026-12-21 | 2 | Proxy defense-in-depth | C — profi / SRE mezery (OWNER: vysvětlit podrobně  | 375 |
-| CODE-tune | 2026-12-21 | 2 | CODE-read: | Plán infrastruktury před spuštěním — ověřeno 2026- | 638 |
-| CODE-tune | 2026-12-21 | 2 | Statické soubory nikdy ze Supabase Storage. | Plán infrastruktury před spuštěním — ověřeno 2026- | 643 |
-| CODE-tune | 2026-12-21 | 2 | Placená Supabase = černá díra se projeví fakturou, ne výpadkem | Plán infrastruktury před spuštěním — ověřeno 2026- | 649 |
-| CODE-tune | 2026-12-21 | 2 | Registr kvót — POSTAVENO 2026-10-22 kromě Brevo | Plán infrastruktury před spuštěním — ověřeno 2026- | 653 |
-| CODE-tune | 2026-12-21 | 2 | Před veřejným spuštěním (owner 2026-10-12 „později“): | Soukromí — kontrola GDPR 2026-10-12 (CODE-read; ná | 858 |
-| CODE-tune | 2026-12-21 | 2 | Tree of Life nemají | Co testerům napsat dopředu (ať to nehlásí jako chy | 901 |
-| CODE-tune | 2026-12-21 | 2 | Režim „pro někoho jiného" testovat smí | Co testerům napsat dopředu (ať to nehlásí jako chy | 904 |
-| CODE-tune | 2026-12-21 | 2 | Předplatné: měsíční / roční a datum obnovy v profilu a v menu | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1075 |
-| CODE-tune | 2026-12-21 | 2 | RUNAR_PRICING.md opisuje ceny ve výpočtech marží | Účty vypadají a ovládají se stejně — HANDOFF66 (ow | 1116 |
-| CODE-tune | 2026-12-21 | 2 | Jednotný vzhled — co ㊋ zatím nehlídá (zbytek po kroku 3, DECISIONS 2026-10-20 (3)): | Hlášení z appky 2026-10-19 / 20 (načtena 2026-10-2 | 1134 |
-| CODE-tune | 2026-12-21 | 2 | Až karty půjdou opakovaně (IS, tiskárna): generátor do repa nad v2/runar-runes.js, v2/runar-svgs.js, v2/fon… | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1147 |
-| CODE-tune | 2026-12-21 | 2 | IP v rate_limits | Revize nápovědy, zásad a textů v appce (owner 2026 | 1165 |
-| CODE-tune | 2026-12-21 | 2 | Okno cesty: co přesně dostaneš, kdy se platí a jak zrušit | Revize nápovědy, zásad a textů v appce (owner 2026 | 1169 |
-| CODE-tune | 2026-12-21 | 2 | CODE-tune — postup vracení: | Před spuštěním plateb: nižší účet a vracení peněz  | 1187 |
-| CODE-tune | 2026-12-21 | 2 | CODE-tune — nižší účet: | Před spuštěním plateb: nižší účet a vracení peněz  | 1190 |
-| CODE-tune | 2026-12-21 | 2 | Lucerna větší někde jinde (owner 2026-10-30): | Hlášení z appky 2026-10-28 — účet a menu: návrh če | 1196 |
-| CODE-tune | 2026-12-21 | 2 | Před spuštěním projít, že všechno sedí (owner 2026-10-28: „bude se to muset projít, že všechno sedí před sp… | Hlášení z appky 2026-10-28 — účet a menu: návrh če | 1200 |
-| CODE-tune | 2026-12-21 | 2 | Menu — co přibude, až bude co ukázat (b026bd00, návrh 2026-10-28 schválen): | Hlášení z appky 2026-10-28 — účet a menu: návrh če | 1206 |
-| CODE-tune | 2026-12-21 | 2 | Hlas runy dne — doplněk k 5006ae34 | Hlášení z appky 2026-11-19 — co v tahu nezůstalo h | 1287 |
+| CODE-tune | 2026-12-21 | 2 | CODE-read: | Plán infrastruktury před spuštěním — ověřeno 2026- | 639 |
+| CODE-tune | 2026-12-21 | 2 | Statické soubory nikdy ze Supabase Storage. | Plán infrastruktury před spuštěním — ověřeno 2026- | 644 |
+| CODE-tune | 2026-12-21 | 2 | Placená Supabase = černá díra se projeví fakturou, ne výpadkem | Plán infrastruktury před spuštěním — ověřeno 2026- | 650 |
+| CODE-tune | 2026-12-21 | 2 | Registr kvót — POSTAVENO 2026-10-22 kromě Brevo | Plán infrastruktury před spuštěním — ověřeno 2026- | 654 |
+| CODE-tune | 2026-12-21 | 2 | Před veřejným spuštěním (owner 2026-10-12 „později“): | Soukromí — kontrola GDPR 2026-10-12 (CODE-read; ná | 859 |
+| CODE-tune | 2026-12-21 | 2 | Tree of Life nemají | Co testerům napsat dopředu (ať to nehlásí jako chy | 902 |
+| CODE-tune | 2026-12-21 | 2 | Režim „pro někoho jiného" testovat smí | Co testerům napsat dopředu (ať to nehlásí jako chy | 905 |
+| CODE-tune | 2026-12-21 | 2 | Předplatné: měsíční / roční a datum obnovy v profilu a v menu | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1076 |
+| CODE-tune | 2026-12-21 | 2 | RUNAR_PRICING.md opisuje ceny ve výpočtech marží | Účty vypadají a ovládají se stejně — HANDOFF66 (ow | 1117 |
+| CODE-tune | 2026-12-21 | 2 | Jednotný vzhled — co ㊋ zatím nehlídá (zbytek po kroku 3, DECISIONS 2026-10-20 (3)): | Hlášení z appky 2026-10-19 / 20 (načtena 2026-10-2 | 1135 |
+| CODE-tune | 2026-12-21 | 2 | Až karty půjdou opakovaně (IS, tiskárna): generátor do repa nad v2/runar-runes.js, v2/runar-svgs.js, v2/fon… | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1148 |
+| CODE-tune | 2026-12-21 | 2 | IP v rate_limits | Revize nápovědy, zásad a textů v appce (owner 2026 | 1166 |
+| CODE-tune | 2026-12-21 | 2 | Okno cesty: co přesně dostaneš, kdy se platí a jak zrušit | Revize nápovědy, zásad a textů v appce (owner 2026 | 1170 |
+| CODE-tune | 2026-12-21 | 2 | CODE-tune — postup vracení: | Před spuštěním plateb: nižší účet a vracení peněz  | 1188 |
+| CODE-tune | 2026-12-21 | 2 | CODE-tune — nižší účet: | Před spuštěním plateb: nižší účet a vracení peněz  | 1191 |
+| CODE-tune | 2026-12-21 | 2 | Lucerna větší někde jinde (owner 2026-10-30): | Hlášení z appky 2026-10-28 — účet a menu: návrh če | 1197 |
+| CODE-tune | 2026-12-21 | 2 | Před spuštěním projít, že všechno sedí (owner 2026-10-28: „bude se to muset projít, že všechno sedí před sp… | Hlášení z appky 2026-10-28 — účet a menu: návrh če | 1201 |
+| CODE-tune | 2026-12-21 | 2 | Menu — co přibude, až bude co ukázat (b026bd00, návrh 2026-10-28 schválen): | Hlášení z appky 2026-10-28 — účet a menu: návrh če | 1207 |
+| CODE-tune | 2026-12-21 | 2 | Hlas runy dne — doplněk k 5006ae34 | Hlášení z appky 2026-11-19 — co v tahu nezůstalo h | 1288 |
 
 ## CODE-v4 (8, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-v4 | 2026-12-01 | 22 | Vady v2 z labu V4 — ověřeno na produkci (předávka Rúnar V4 2026-12-01 proti ef1a11c, owner „musí být nahláš… | Čtení a islandština — co zbývá (prompt prakticky h | 16 |
-| CODE-v4 | 2026-12-18 | 5 | „Art of communication“: pracovní věc, ne obsah runy | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1255 |
+| CODE-v4 | 2026-12-18 | 5 | „Art of communication“: pracovní věc, ne obsah runy | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1256 |
 | CODE-v4 | 2026-12-21 | 2 | Osobní runa dne se životní runou | Tree — pozastavené signály + vrstva významu (konso | 294 |
-| CODE-v4 | 2026-12-21 | 2 | Statický text o runě z dnešních textů runy dne | V4 — co si owner nechal na později (2026-12-08, CO | 1231 |
-| CODE-v4 | 2026-12-21 | 2 | Poznámka u čtení v deníku | V4 — co si owner nechal na později (2026-12-08, CO | 1234 |
-| CODE-v4 | 2026-12-21 | 2 | Runa dne: konec dnešního textu × V4 ze sféry | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1246 |
-| CODE-v4 | 2026-12-21 | 2 | Hodnocení obrazu přímo v hlášení | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1277 |
-| CODE-v4 | 2026-12-21 | 2 | Hrnek: prasklina nic neříká | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1281 |
+| CODE-v4 | 2026-12-21 | 2 | Statický text o runě z dnešních textů runy dne | V4 — co si owner nechal na později (2026-12-08, CO | 1232 |
+| CODE-v4 | 2026-12-21 | 2 | Poznámka u čtení v deníku | V4 — co si owner nechal na později (2026-12-08, CO | 1235 |
+| CODE-v4 | 2026-12-21 | 2 | Runa dne: konec dnešního textu × V4 ze sféry | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1247 |
+| CODE-v4 | 2026-12-21 | 2 | Hodnocení obrazu přímo v hlášení | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1278 |
+| CODE-v4 | 2026-12-21 | 2 | Hrnek: prasklina nic neříká | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1282 |
 
 ## CODE-web (11, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-web | 2026-11-23 | 30 | Heslo záloh v příkazové řádce | C — profi / SRE mezery (OWNER: vysvětlit podrobně  | 363 |
-| CODE-web | 2026-11-23 | 30 | K4/8 souběh — prohozená zpráva commitu | Kolo 4 (od 2026-10-14, CODE-read) — napřed části z | 850 |
+| CODE-web | 2026-11-23 | 30 | K4/8 souběh — prohozená zpráva commitu | Kolo 4 (od 2026-10-14, CODE-read) — napřed části z | 851 |
 | CODE-web | 2026-12-21 | 2 | Video o appce na web a sítě | Tree — pozastavené signály + vrstva významu (konso | 292 |
 | CODE-web | 2026-12-21 | 2 | Před spuštěním: viditelnost + sklad dobrých vět | 🟢 Dlouhý ocas (kód, nízká priorita) | 418 |
-| CODE-web | 2026-12-21 | 2 | Stránka „The journey with Rúnar“ + nákup na webu (owner 2026-10-19, DECISIONS 2026-10-19 (7)): | Web therunekeeper.com (CODE-web, od 2026-10-12) | 961 |
-| CODE-web | 2026-12-21 | 2 | Domovská stránka webu po spuštění | Web therunekeeper.com (CODE-web, od 2026-10-12) | 968 |
-| CODE-web | 2026-12-21 | 2 | Sociální sítě Rúnara | Web therunekeeper.com (CODE-web, od 2026-10-12) | 978 |
-| CODE-web | 2026-12-21 | 2 | Obchody před spuštěním | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1095 |
-| CODE-web | 2026-12-21 | 2 | Rúnakort digitálně | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1104 |
-| CODE-web | 2026-12-21 | 2 | CODE-web — nákup: | Před spuštěním plateb: nižší účet a vracení peněz  | 1175 |
-| CODE-web | 2026-12-21 | 2 | CODE-web — obchodní podmínky (skilmálar) EN + IS: | Před spuštěním plateb: nižší účet a vracení peněz  | 1178 |
+| CODE-web | 2026-12-21 | 2 | Stránka „The journey with Rúnar“ + nákup na webu (owner 2026-10-19, DECISIONS 2026-10-19 (7)): | Web therunekeeper.com (CODE-web, od 2026-10-12) | 962 |
+| CODE-web | 2026-12-21 | 2 | Domovská stránka webu po spuštění | Web therunekeeper.com (CODE-web, od 2026-10-12) | 969 |
+| CODE-web | 2026-12-21 | 2 | Sociální sítě Rúnara | Web therunekeeper.com (CODE-web, od 2026-10-12) | 979 |
+| CODE-web | 2026-12-21 | 2 | Obchody před spuštěním | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1096 |
+| CODE-web | 2026-12-21 | 2 | Rúnakort digitálně | Web therunekeeper.com (CODE-web, od 2026-10-12) | 1105 |
+| CODE-web | 2026-12-21 | 2 | CODE-web — nákup: | Před spuštěním plateb: nižší účet a vracení peněz  | 1176 |
+| CODE-web | 2026-12-21 | 2 | CODE-web — obchodní podmínky (skilmálar) EN + IS: | Před spuštěním plateb: nižší účet a vracení peněz  | 1179 |
 
 ## Cowork (1, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
