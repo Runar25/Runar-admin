@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-23 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-40
+**Poslední číslo otázky:** R-41
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -9,7 +9,7 @@
   týdenní měření do 2026-12-27; ověření 87 zavřených labů (oddíl 9).
 
 ## Další krok
-- Owner psaní výkladů zastavil (lab výkladů 49, inventura). Po ano na R-40: jen #223 (*everything is fine*), mění se jediné místo, na které ukáže, staré znění vedle nového; po „platí“ se zeptat na placené volání, ať totéž napíše model z appky. Žádná nová trojice ani řádek karty předtím.
+- STOP (lab výkladů 50): žádný text výkladu, zkouška ani řádek karty, dokud owner neřekne jinak. Čeká se jen na R-41.
 - Odložené: trojice s Hagalazem (#232, #233), verze pro oblast (#210, #211, owner: znějí dobře). Oddíl „ve výkladu“ v heslech dělá CODE-v4.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
@@ -19,10 +19,10 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- **R-40** (2026-12-23, lab 49) Mám zůstat jen u výkladu *everything is fine*, dokud ho neoznačíš za hotový?
+- **R-41** (2026-12-23, lab 50) Sedí seznam tvých požadavků na výklady, a chybí v něm něco?
 
 ## Zodpovězeno
-- **R-39** staženo (lab 49).
+- **R-39**, **R-40** staženy (lab 49, 50).
 - **R-37** → 2026-12-23 *„popisuje to lidske mysleni. zatim asi nejlepsi co jsme udelali“* = ano ke směru. **R-38** staženo, ukážu rovnou.
 - **R-36** (podstata Kenazu ve v2) → 2026-12-23 ke Gemini *„zatim si mysklim, ze nejlepsi cteni co jsme udelali. jak to udelat jeste lepe?“*, směr přes lidské situace (lab 47).
 - **R-35** (obecný výklad přes světlo a plamen) → 2026-12-23 *„hrozna zktratka! to ma byt definice ne jedno slovo se sfery“* (lab 46). **R-33** (model) staženo, dokud nesedí text.
