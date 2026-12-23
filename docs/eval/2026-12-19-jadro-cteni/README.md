@@ -533,7 +533,7 @@ Vedle nich psaná Zrcadla (#171, #209, #206 a nové verze). Dva slepí čtenář
 
 Nejlepší nástřel A (tužka): *People sometimes feel that what they mean is not getting through, so they say it again with more force.* To je lidská situace přímo z obrazu; naše *One more try* z napětí ji minulo.
 
-**Závěr:** owner má pravdu v tom hlavním, zdrojem má být čtení. Napětí v zadání nepomohlo. Chybí Rúnarův hlas: samotný model píše opatrnou psychologii a u pěti čtení začíná stejně, což je přesně vada z H238.
+**Závěr:** owner má pravdu v tom hlavním, zdrojem má být čtení. Napětí v zadání nepomohlo. ⚠️ Opraveno v §35: hlas nechyběl modelu, zkouška neměla Rúnarovu postavu z promptu. Tehdy: Chybí Rúnarův hlas: samotný model píše opatrnou psychologii a u pěti čtení začíná stejně, což je přesně vada z H238.
 Nová #220 a #221 jsou proto psaná ze čtení, krátkými větami.
 **Další krok (V-35):** model z appky, jedenáct hotových čtení po jednom. Rozhodne: obraz pryč, bez tvrzení o člověku, začátky pokaždé jiné.
 
@@ -542,3 +542,63 @@ Nová #220 a #221 jsou proto psaná ze čtení, krátkými větami.
 Zrcadlo je jedna obecná situace (H122) a pojmenovaný stín zní jako verdikt.
 
 **Meze:** sonnet není model z appky · n = 1 na buňku · otázka A nevyladěná · poslední slova #220 a #221 po čtenáři nikdo nečetl · psaná Zrcadla měla u schválených textů jen porovnání.
+
+## 35. Stín runy, hlas a rozdíl mezi Zrcadlem a Lucernou 1 (H243, 2026-12-23) — čeká na ownera
+**Zadání:** (8) je v Asku Rúnar? · (10) kde ve V4 byl stín a kam patří, vyřeší spor Zrcadlo × Lucerna 1? · (11) vyzkoušet · ke Gemini: kde má stín nejlepší místo, když Zrcadlo zní jako překlad; přehlédli jsme ještě něco?
+Vlastní odpovědi zapsané před otevřením SrAtUd0VzHbm; odpovědi na výměny 58 a 59 zapsané po ownerových otázkách a před odpověďmi Gemini.
+
+**Kde stín byl.** (a) Sféra: owner ke Gemini *„je to co runa znamena a pak jeji stinova strana ne?“* (Sféry runového výkladu, výměna 12). (b) Věta 3: P16 (2026-11-09), P20 a owner 2026-11-24 *„take stin“*,
+rozbor Kenazu 2026-12-04 oddíl 8 C, `kruh-rozbor.md` oddíl 5. (c) Napětí dostalo pěti posuny **dvě oprávněné strany** (H184, H206) a věta 3 se stala posunem s losem. Stín zbyl jen v hesle a jako cena každé strany (H208).
+V jedenácti hotových čteních se přesto děje v pěti (můj rozbor, nikdo jiný ho nečetl): věta 3 u tužky, vrcholu a ohně, věta 2 u písku a boty.
+**Schválená Zrcadla** (#171, #206, #209) a pochválené #138 končí obratem nebo cenou; #221 a #212 ne. Vzorová věta runy dne H125 (*Generosity stops being a gift the moment…*) je taky bod obratu.
+
+**Hlas v Asku** (produkce, EN; počítáno vzorem, půlky dat se shodují):
+| | n | pojistka (*does not say, leaves open, may be…*) | abstraktních slov na 100 | slov na větu |
+|---|---|---|---|---|
+| Opus | 141 | 29 % (25 / 32) | 1,2 (0,9 / 1,5) | 15,8 |
+| sol, dnešní model | 152 | 67 % (69 / 64) | 2,6 (2,8 / 2,4) | 14,3 |
+
+Prompt přitom jednoduchost žádá: *He speaks directly and warmly… Avoid abstract, mystical-sounding lines that say nothing plain*. Meze: otázky a verze promptu se mezi obdobími měnily, rozdíl tedy není čistě modelem.
+
+**Oprava §34:** zkouška tehdy dostala z Rúnara jednu větu. Teď skutečný `buildSysPrompt` a otázka *spoken simply, the way he would say it across a table*; zákaz jmenovat oblast tu chyběl. Šest čtení, sonnet, jeden nástřel.
+| slepý čtenář, porovnání | A bez stínu | B se stínem sféry | psaná rukou |
+|---|---|---|---|
+| říká něco, co čtení neřeklo | 6 z 6 | 6 z 6 | 3 z 6 (prázdné: písek #212, lžíce #221, schválená konvice #171) |
+| mluví prostě, ne jako článek | 5 z 6 | 6 z 6 | 1 z 6 |
+| zní jako verdikt nad lidmi | 0 | 3 z 6 | 0 |
+| lepší z dvojice A × B | 4 | 2 | — |
+
+**Co z toho plyne:** překlad léčí hlavně **jedna konkrétní lidská situace**, stín až potom. Stín vložený do zadání jako řádek vede k soudu nad lidmi (*Some people hold to every part of the plan until the whole house is sour*).
+Funguje, když se stane jako **následek** (*nobody enjoys it*). Rada Gemini poslat modelu řádek stínu tedy neplatí bez výhrady; model z appky se musí zkusit v obou ramenech.
+
+**Návrh rozdělení:** čtení: stín se smí stát, nikdo ho nejmenuje · Zrcadlo: kde se dobrá věc obrátí · Lucerna 1: podle čeho se pozná, na které straně obratu to je · Lucerna 2: mindfulness beze stínu. Dvojice Zrcadlo + Lucerna 1 (tužka, lžíce): čtenář slyšel v Lucerně něco nového v obou.
+Rizika: 25 run podle šablony „dobré, dokud se to nezvrhne“; u těžkých run je druhou stranou světlo, ne stín (`v2-vyklad-z-v3` A4); obrat nesmí děsit.
+
+**Nová znění** (balíček 75d0f7f159):
+> Zrcadlo lžíce (#225): The day is planned to the last hour, and halfway through somebody gets tired. The plan can still be kept, and it is. In the end everything happens just as it was meant to, and nobody enjoys it.
+>
+> Zrcadlo písek (#226): Two people leave one subject alone, because it always ends badly, and their evenings are calm. They both learn the way around it. Only somebody new at the table notices how much is left out.
+>
+> Lucerna 1 tužka (#227): Some words need saying twice, because the first time nobody was listening. Others were heard the first time, and it is the answer that is missing.
+>
+> Lucerna 1 lžíce (#228): A plan helps while it tells people what to do next. When they mostly talk about keeping to it, the plan has become the work.
+
+Slepý čtenář s pevným pokynem: v prvním znění tři chyby (lžíce čas slovesa, písek nejasné *it*, Lucerna tužky prázdná). Po opravě prošla všechna čtyři. Rozdíl Zrcadlo × Lucerna u tužky posuzoval čtenář ještě na jejím prvním znění.
+
+**Gemini, výměny 58 a 59, co platí a co ne:**
+| bod | verdikt |
+|---|---|
+| tužka má obrat, lžíce je překlad s útěchou na konci | platí, potvrdil to slepý čtenář |
+| stín jako tichá cena v Zrcadle, bez nálepky | platí |
+| jeho lžíce *Either the original shape gives way… or the work stops at the flaw* | neplatí: „buď, nebo“, pořád o plánu a díle, chybí následek |
+| do single stín nepatří | neplatí: věta 3 ho už ukazuje, byla jeho prvním místem |
+| míra (co drží sílu v míře) pro Lucernu 1 | platí, totéž co naše „podle čeho se to pozná“ (H123) |
+| tělesná kvalita runy pro Lucernu 2 | nejlepší nová věc → nápad N32 v kartě Lucerny; jeho přiřazení k runám (Isa zadržený dech…) nikdo neověřil |
+| krok × děj × prostor | z velké části máme jako skupiny A–D (H212); pro výklady ať posoudí CODE-read |
+| čočka dne „všimni si“ | neplatí: pokyn, runa dne ho má zakázaný (H121); owner: *„gemini moc nevi co je a dela denni runa“* |
+| rody (ætt) jako teplota výkladu | významy rodů u nás nejsou doložené → nebrat (§23) |
+| pravidlo pro prázdnou runu | platí, známé, karta single č. 70 |
+
+**Přehlédnuté podle mě:** první reakce člověka na sílu runy (heslo oddíl 5, *it can still be borne*) a fáze runy (P15, owner 2026-11-10 *„fáze vypadá dobře“*, čeká). Obojí je zdroj pro situaci v Zrcadle, ne nová vrstva.
+
+**Meze:** sonnet není model z appky · n = 1 na buňku · zadání se proti §34 změnilo ve třech věcech naráz (postava, *across a table*, bez zákazu oblasti), takže se neví, která kolik nese · A i B často pojmenují oblast (*in a family, at work*), což karta Zrcadla nechce.

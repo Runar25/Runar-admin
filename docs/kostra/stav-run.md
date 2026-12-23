@@ -15,14 +15,15 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
 | 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 | ✅ 1 · 🔶 1 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
-| 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | ✅ 1 | ✅ 1 · 🔶 1 | — · 🔶 2 | ✅ 2 · 🔶 2 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
+| 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | ✅ 1 | ✅ 1 · 🔶 1 | — · 🔶 2 | ✅ 2 · 🔶 2 | ✅ 1 · 🔶 2 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 | 3 Keeping the Flame | ✅ 4 · 🔶 1 | ✅ 10 · 🔶 5 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #183 · 2026-12-22 · rune entry · Kenaz · tension 3.3e · v1 (new) · V4 · proposal — *what the only help at hand takes before it giv
 - #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur
-- #212 · 2026-12-23 · mirror · Kenaz · S1 tension 3.1a · v2 (replaces #205) · V4 · proposal · package 00e57b504b — *People can live 
 - #220 · 2026-12-23 · mirror · Kenaz · S2 pencil (3.2a) · v3 (replaces #213, written from the reading) · V4 · proposal · package a14
-- #221 · 2026-12-23 · mirror · Kenaz · S2 spoon (3.2b) · v3 (replaces #214, written from the reading) · V4 · proposal · package a141
+- #225 · 2026-12-23 · mirror · Kenaz · S2 spoon (3.2b) · v4 (replaces #221, one situation and the turn) · V4 · proposal · package 75
+- #226 · 2026-12-23 · mirror · Kenaz · S1 sand (3.1a) · v3 (replaces #212, one situation and the turn) · V4 · proposal · package 75d
+- #227 · 2026-12-23 · lantern · Kenaz · S2 pencil Lantern 1, general form · v1 (new) · V4 · proposal · package 75d0f7f159 — *Some wo
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

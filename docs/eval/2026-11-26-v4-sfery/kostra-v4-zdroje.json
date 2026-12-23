@@ -3145,6 +3145,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H243": {
+   "typ": "směr",
+   "overeno": "celá zpráva 2026-12-23 21:50 session 009e0353 a výměny 58 a 59 rozhovoru SrAtUd0VzHbm čtené přímo ve sdílené stránce. Otazníky, „mam pocit“, „by to mohl resit“ = směr ke zkoušce. Paměť ownera sedí: „sfery … je to co runa znamena a pak jeji stinova strana ne?“ (Gemini Sféry runového výkladu, výměna 12) a 2026-11-24 „moderni vyznamy bych chtel videt ve cteni a take stin“.",
+   "otazka": "Points 8 (the Mirror made from the reading, the voice is missing), 10 (where the shadow is in the single reading) and 11 (the shadow belongs to the Mirror) of my message about H241.",
+   "vyklad": "Direction. The shadow (how the force of the rune turns when there is too much of it or when it never comes) gets a place in the chain; where, a trial shows. It should give the Mirror what the reading has not said and so set it apart from Lantern 1. The voice of Rúnar in Ask is right, but he should speak more simply. His ok to point 11 is an ok to testing the place of the shadow; it is not read as a yes to calls of the app's model. He also says that Gemini does not know what the rune of the day is for.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "f1406d01eaea",
+    "kde": [
+     "2026-12-23 21:50 session 009e0353",
+     "Gemini „Výklady run“ SrAtUd0VzHbm výměna 58 (2026-12-23)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

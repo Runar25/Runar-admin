@@ -9,6 +9,7 @@
 |---|---|---|
 | name | **Ask is renamed to Lantern** (H102, H119) and has **two steps after the Mirror** (H123) | ✅ |
 | Lantern 1 | the person clicks a stage (relationships · work and creating · direction and decisions · me and my habits · body and energy, H118) or the whole image without an area, and sees what tells them there which side the matter is on; it ends with a full stop (H123). Under a spread it does not ask: it takes over the area chosen before the draw ([vyklady.md](vyklady.md), H227) | ✅ direction |
+| Lantern 1 beside the Mirror | the Mirror shows **where the force turns**, Lantern 1 **what tells a person on which side of the turn the matter is** (H123, H243); the two must not say the same. Tried on two pairs, a blind reader heard something new in both ([core lab](../../2026-12-19-jadro-cteni/README.md) §35) | ➜ direction |
 | who writes | **finished texts written in advance**; the model only once we know how a Lantern should sound (H216, H214) | ✅ |
 | first wave: general | **every rune is first built in the general form**: Lantern 1 for the whole image without an area; the stages (areas of life) come after all 25 runes (H213; the stage form stays valid for later) | ✅ |
 | Lantern 1 — choices | in the first version only prepared choices, one's own question later (H123) | ✅ direction |
@@ -35,6 +36,7 @@
 | no. | idea | from | how to try it |
 |---|---|---|---|
 | N1 | **in-breath:** the Lantern once offers breath or focus, only as an image, not an instruction | owner to Gemini, `owner-slova-gemini.json` (the owner suggested some focus, or breathing exercises) | 3 Lantern 2 texts and the blind reader on instruction (E5) |
+| N32 | **bodily quality of the rune** as one line of its entry, so that the 25 Lanterns 2 are not interchangeable: Kenaz = the gaze narrows to one near thing. The owner's liked question *What comes into view when you look just one step ahead?* (H214) already does it | Gemini, SrAtUd0VzHbm exchange 59 ([core lab](../../2026-12-19-jadro-cteni/README.md) §35) | the line for Kenaz, Hagalaz, Gebo; a blind reader matches three Lanterns 2 to three runes. Its limit: mindfulness, not the meaning of the rune (H214) |
 | N8 | **four kinds of question in Lantern 2, taken in turn:** noticing a signal · measure · direction · room ("By what will today show the moment when…?" · "How much strength does this really need, against how much it gets?" · "Where would the movement turn if nobody pushed it?" · "What loosens if one thing stays unfinished today?"), so that 68 spheres do not end on one question | Gemini (summary lab 2026-12-17, section 4.6 P6); owner yes (H183) | write Lantern 2 for three spheres of Kenaz, one kind each, and read them side by side |
 | N2 | **what exactly interests you:** in the area of work and creating, the person specifies the field (a painter looking for inspiration) | same place | compare the answer with and without the specification |
 | N24 | **phase matrix as a hidden test of Lantern 1:** does the text fit both the beginning and the late, set stage? | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | read one Lantern 1 against both stages |
