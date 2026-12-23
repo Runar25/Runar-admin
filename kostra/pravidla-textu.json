@@ -27,9 +27,9 @@
     {
       "id": "T04", "core": "4J4", "weight": "decision", "applies_to": ["single reading"],
       "rule": "A single reading stands on a physical image of the rune.",
-      "understanding": "Only the single reading. Rune of the day, thought ✦, Mirror and Lantern have no image; a spread may stand on one image shared by all its runes, as a direction (H232).",
+      "understanding": "Only the single reading. Rune of the day, thought ✦, Mirror, Lantern and spreads have no image; in a spread a rune may only be what it is itself (light or flame for Kenaz, H236).",
       "allowed": "",
-      "source": "4J4 · H77 · H101 · H104 · H119"
+      "source": "4J4 · H77 · H101 · H104 · H119 · H168 · H236"
     },
     {
       "id": "T05", "core": "4J5", "weight": "fixed", "applies_to": ["all"],
