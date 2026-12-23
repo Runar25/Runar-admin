@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-23 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-37
+**Poslední číslo otázky:** R-38
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -20,6 +20,7 @@
 
 ## Otázky ownerovi
 - **R-37** (2026-12-23, lab 47) Má obecný výklad vycházet z jedné věty nebo chvíle, kterou zná skoro každý, jako „everything is fine“?
+- **R-38** (tamtéž) Ukázat na stejné trojici i možnost, kde další význam zazní až na konci výkladu?
 
 ## Zodpovězeno
 - **R-36** (podstata Kenazu ve v2) → 2026-12-23 ke Gemini *„zatim si mysklim, ze nejlepsi cteni co jsme udelali. jak to udelat jeste lepe?“*, směr přes lidské situace (lab 47).
@@ -32,7 +33,6 @@
   v `lucerna.md` (H225) a ownerovi je položí ona; volba oblasti před výkladem čeká na single a na ten seznam.
 - **R-17, R-20** (sféra středové runy; výklad začíná volbou oblasti) → owner 2026-12-21 k bodu 4 *„ok to zni dobre“*; k R-20 *„nevim uplne o co jde?
   jaky vyklad?“* → vysvětleno (lab 38.4: je to totéž co bod 4). Karta výkladů, řádek „sphere of the centre rune“, ➜ směr.
-- Lab 37: *„lucerna 2 je mindfulness a ne jinak! to ze si z toho clovek neco odnese nema nic spolesneho s myslenkou!!!“* → můj výrok „Lucerna 2
-  u Premium převezme práci ✦“ přeškrtnut (lab 38.1). Bod 3 (šev věty 3) → ownerův návrh a moje kritika předány CODE-v4 k V-18.
+- Lab 37: *„lucerna 2 je mindfulness a ne jinak! to ze si z toho clovek neco odnese nema nic spolesneho s myslenkou!!!“* (lab 38.1). Bod 3 (šev věty 3) → předáno CODE-v4 k V-18.
 - **R-1** staženo (výklady čekají na single, owner 2026-12-20). **R-2–R-16, #56** (2026-12-20) zodpovězené a předané CODE-v4; ownerova
   slova jsou v registru H208–H216 (`kostra-v4-historie.md`). Druhá půlka #56 (Lucerna 2 na sféru, nebo na volbu) otevřená v `lucerna.md`.
