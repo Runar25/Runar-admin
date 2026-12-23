@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-23 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-39
+**Poslední číslo otázky:** V-40
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
@@ -23,6 +23,7 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
+- **V-40** (2026-12-23, lab jádra §39) Mám obnovit starou konverzaci V4 „Runar-V4“ (local_ff510d16-fee2-4468-a800-61dcbf15e1dd, v archivu), ať pokračuje ona, a tuhle ukončit?
 - **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo, nebo na ní něco změnit?
 
 ## Zodpovězeno

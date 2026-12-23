@@ -668,3 +668,9 @@ Nízký překryv tedy sám o sobě není vada: dobrý text může vzniknout i zn
 **Co to neříká:** je to souběh, ne důkaz příčiny. Od podzimu se změnil i model (opus-5 → opus-5-5 koncem září; opus-5-6 od 2026-12-22, první zpráva session V4 na něm 2026-12-23) a práce
 (z appky na texty). Kniha selhání se vede až od 2026-11-25, starší chyby tedy nejdou spočítat. Totéž Zrcadlo k Taking Shape se točilo už 2026-12-08 (#137, pět verzí, *leave it, write no more texts*).
 **Závěr:** žádná nová session, kontrola ani zkouška. Malé kroky: jeden text, jedno místo, staré vedle nového, počkat.
+
+## 39. Kdy se změnilo, kdo píše V4 (owner 2026-12-23) — čeká na ownera (V-40)
+**Časová osa:** 2026-11-26 první konverzace V4 (1eb06694, commituje pod CODE-read) · 2026-12-14 19:22 druhá (5a1dff14) · 2026-12-20 vlastní jméno CODE-v4 a výhradní zápis hesel (DECISIONS 2026-12-20 (2), (4)) · 2026-12-23 00:10 třetí (009e0353). Druhou nahradil owner na doporučení karty session (po 6+ zhuštěních), stará předala stručný stav a skončila; leží v archivu jako „Runar-V4“.
+**Rozdělení práce drží:** od 2026-12-20 do souborů V4 kromě CODE-v4 zapisoval jen CODE-read, a to jen do karty výkladů (jeho téma).
+**Verdikty v záznamu Kenazu** (✅ z rozhodnutých ✅ + ❌, podle data prvního pokusu): první konverzace 43 : 32 (57 %), druhá 26 : 4 (87 %), třetí první den 6 : 5 (55 %). **Meze:** malý vzorek, dnes jiná vrstva (Zrcadlo), a s konverzací se změnil i model (opus-5-5 → opus-5-6). Příčina prokázaná není, časově to sedí.
+**Co předání neneslo:** jak se s ownerem pracovalo (délka zpráv, po kolika textech, co dělat po výtce); neslo jen stav a otázky.
