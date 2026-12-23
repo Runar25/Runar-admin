@@ -1611,3 +1611,46 @@ Purpose: the same trio through sphere 1 of Kenaz, without a flame · Runes: Kena
 **H231** (*„Nerikame co se stane jen rikame co muze nastat“*): Gebo proto říká dvakrát *may*. **Rizika:** potřebuje dva lidi v domě, kdo žije sám, si musí dosadit jiné;
 tři odstavce zase začínají *X is …*; přes sféru 1 nese střet Gebo, Jera jen rámuje (H183).
 **Shoda ✦:** single pochodeň (Kenaz, totéž napětí 3.1b) má na zkoušku ✦ *Silence does not put a thing back in the dark.*; obě mluví o mlčení a obě čekají na ownera. Projdou-li obě, nesmí je tentýž člověk dostat jako dvě stejné myšlenky.
+
+## 43. Sféra se do výkladu překládá, neopisuje; z pozice čtenáře (2026-12-22 a 23) — způsob ✅, v5 čeká na ownera
+**Oddíl 42 neplatí** (prasklina ve zdi), ani řádek karty „one shared image“, který jsem z něj vyvodil. Owner chválil oheň, protože plamen je Kenaz sám.
+
+**Owner, po řadě:**
+1. 2026-12-22: *„ale to nema byt v obrazu!!! proc do toho davas obraz! kenaz mas flame nebo light protoze to je kenaz ale co tak dela dira ve stene?“*
+2. K v2 (*Kenaz is a light with a small reach. What it shows was there all along…*): *„porad spatny! rozeber to na jednotlive casti. ty proste vezmes slovo ze sfery a das ho do cteni! takhle to delame u single cteni?“*
+3. K v3 (*As long as a thing can be managed…*): *„stredobodem je thing. zkus to popisovat s zpozice ctenare.“*
+4. 2026-12-23 k v4 (R-31): *„ano takhle to fungujre.“* · *„pokud berkana napriklad ukazuje na zacatek neceho, na co ukazuje kenaz? pro budou spready dobre s otazkou uzivatele. ale pokud nekdo nezvoli otazku, musime mit vyklad.“*
+
+**Rozbor po částech** (sféra → napětí → jak to v životě chodí → věta):
+| rune | side it enters by | how it goes in a life |
+|---|---|---|
+| Kenaz, What the Light Shows, 3.1a ✅ | going on while it can still be borne × stopping, and seeing how big it really is | the effort goes into managing, and how much it takes is never noticed |
+| Jera (no sphere yet; Collection text) | what grows slowly and unseen | what was meant for now becomes the way of living |
+| Gebo (no sphere yet; Collection text) | a gift between two that nobody names | two people spare each other and neither says so |
+| ✦ | the whole | what one keeps silent about, the other may be carrying too |
+
+**v4 — owner: funguje.** Label: spread · Kenaz, Jera, Gebo · trio S1 · v4 (tunes v3) · V4 · approved way of writing (R-31) · package e130ccabcf
+> When you are good at managing, it is easy to miss how much of the day goes into it. Kenaz is the light that falls there.
+>
+> Jera works slowly. There may never be a morning when you notice that what was only meant for now has become the way you live.
+>
+> Gebo is what people give each other, sometimes without a word. You may be sparing someone, and they may be sparing you.
+>
+> ✦ What has never been said may already be shared.
+
+**Na co runa ukazuje** (návrh, R-32; jedna věta na runu, drží s otázkou i bez ní):
+Berkana na začátek něčeho (owner) · Kenaz na chvíli, kdy se něco vyjasní (popis run: „Okamžik, kdy se něco spojí a najednou to začne dávat smysl“, „světlo, které něco odhalí“) ·
+Jera na to, co roste pomalu · Gebo na to, co si lidé dávají. Tři sféry Kenazu jsou tři stránky té chvíle: vyjasní se to · dá se s tím něco dělat · bez péče to zase zhasne.
+
+**v5, každá runa napřed řekne, na co ukazuje:**
+Label: spread · Kenaz, Jera, Gebo · trio S1 · v5 (tunes v4) · V4 · proposal · package ed270e2ad7
+Purpose: each rune first says what it points to, no question asked · Runes: Kenaz (entry), Jera (INTERIM: Collection text), Gebo (INTERIM: Collection text)
+> Kenaz points to the moment when something becomes clear. You may suddenly see how much of the day goes into simply managing.
+>
+> Jera points to what grows slowly. What was only meant for now may have become the way you live, and no single day stands out as the one when it happened.
+>
+> Gebo points to what people give each other, sometimes without a word. You may be sparing someone, and they may be sparing you.
+>
+> ✦ What has never been said may already be shared.
+
+**Meze:** v4 ani v5 slepý čtenář nečetl · v5 má třikrát *points to* · text předpokládá zátěž (*managing*), bez otázky tak nesedne každému · Gebo počítá s někým blízkým.

@@ -1,6 +1,6 @@
 # CODE-read — stav
-**Aktualizováno:** 2026-12-22 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-27
+**Aktualizováno:** 2026-12-23 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
+**Poslední číslo otázky:** R-32
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -10,7 +10,7 @@
 
 ## Další krok
 - Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
-- Výklady (lab 42): jeden společný obraz, každá runa přes jednu sféru, klíč před psaním; trojice přes sféru 1 čeká na R-26. Pak trojice s těžkou runou. Sféry Jery a Gebo dělá CODE-v4.
+- Výklady (lab 43): bez obrazu; sféra → napětí → jak to v životě chodí → věta; z pozice čtenáře. Po R-32: na co ukazuje každá runa, táž trojice s otázkou a bez ní, pak trojice s těžkou runou. Sféry Jery a Gebo dělá CODE-v4.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
@@ -19,14 +19,13 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- **R-26** (2026-12-22, lab výkladů 42) Funguje Kenaz · Jera · Gebo i přes sféru 1 (prasklina ve zdi)?
-- **R-27** (tamtéž) ✦ otázka *Whose peace does silence keep?*, nebo výrok *What is a relief to tell can be heavy to hear.*?
+- **R-32** (2026-12-23, lab výkladů 43) Ukazuje Kenaz na chvíli, kdy se něco vyjasní?
 
 ## Zodpovězeno
+- **R-31** (pozice čtenáře, v4) → 2026-12-23 *„ano takhle to fungujre“*. R-26 až R-30 tím padly: prasklina i opisování sféry zamítnuté (lab 43).
 - **R-25** (v2 s jedním ohněm) → ano, lepší než v1 (2026-12-22); zkusit jinou sféru bez plamene (lab 42).
 - **R-24** (směr ukázky v1) → 2026-12-22 *„uz to vypada mnohem lepe“*; runy přes sféry, sladit, co věci představují (lab 41).
 - **R-23** (T4 bez obrazu) → zamítnuto 2026-12-22: *„jen placani … chybi tomu myslenka“* (lab 40).
-- **R-18, R-19** staženo 2026-12-22: owner *„ale ty mluvis v obrazech“*; výklad obraz nemá (H160), T4 a T5 to porušily (lab 39).
 - **R-22** (oblast ve výkladu jednou, před losováním, nepovinně; Lucerna 1 se už neptá) → owner 2026-12-22 *„zni dobre“*. Karta výkladů, lab 38.5. Číslo 7 z 36 Kompasů s oblastí = ownerovy testy, ne zájem lidí.
 - **R-21** (šestá oblast) → owner 2026-12-22: chytlavější jméno a ne totéž na dvou místech. Oblasti (seznam, počet, jména) vlastní CODE-v4
   v `lucerna.md` (H225) a ownerovi je položí ona; volba oblasti před výkladem čeká na single a na ten seznam.
