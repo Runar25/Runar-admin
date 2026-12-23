@@ -7,8 +7,9 @@
 - Hotovo poznám ze `docs/kostra/stav-run.md` (skládá stroj): u Kenazu žádná sféra nemá „další krok“ a seznam „čeká na ownera“ je prázdný.
 
 ## Další krok
-- Owner práci na textech zastavil (inventura chyb, lab jádra §37): nejdřív jeho odpověď na V-38, teprve pak V-37 a cokoli dál.
-- Kenaz jede v appce z hotových textů (v5.60, H238), jen EN bez vlastní otázky. Po ano na V-37 Zrcadla schválit v záznamu (#220, #230, #231), pak celá islandština Kenazu. Vzor Zrcadla = tužka #220, bez scény (H219, H244, lab jádra §36). Teprve podle schválených tří napsat otázku pro model z appky a znovu se zeptat na placená volání (V-35 staženo).
+- **Jak pracovat (lab jádra §38):** jeden text na zprávu, změnit jen místo, na které owner ukázal, staré znění vedle nového, pak počkat na něj. Žádné další texty, agenti ani srovnání navíc.
+- Owner práci na textech zastavil. Nejdřív jeho odpověď na V-37 (jen tužka #220); lžíce #230 a písek #231 čekají, až na ně přijde řada, po jednom.
+- Kenaz jede v appce z hotových textů (v5.60, H238), jen EN bez vlastní otázky. Až budou schválená všechna tři Zrcadla (#220, pak #230, pak #231), celá islandština Kenazu. Vzor Zrcadla = tužka #220, bez scény (H219, H244, lab jádra §36). Teprve podle schválených tří napsat otázku pro model z appky a znovu se zeptat na placená volání (V-35 staženo).
 - Potom cesta zpět k modelu: co model potřebuje, aby věty 2–4 psal stejně dobře (karta single, řádek „from fixed texts back to the model“).
 - Kenaz do hotové runy: v každé sféře čtení, ✦, Zrcadlo a Lucerna; Lucerna k Taking Shape je česky z kovadliny (#141).
 - Až bude schválený text výkladu (směr má ano R-37, text zatím ne, čeká na R-40; do té doby oddíl nezakládat; CODE-read; R-33 staženo): do hesel oddíl „ve výkladu“ = jádro runy + jedno sloveso, co udělá s tím, co už tu je (H237, H240, H242, lab výkladů 44–47); začít Kenazem. Gebo: dar, nezamykat do dvou lidí.
@@ -22,11 +23,10 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
-- **V-39** (2026-12-23, owner: „jedna session nad všemi, kontrolovat a zapisovat“) Mám místo stálé dohlížející session zkusit na týden přehled otázek (`lane.py --prehled`) a čerstvého kontrolora textů? Podklad: z 25 selhání 20 „pravidlo bylo, nepoužilo se“, 1 nejasné rozdělení práce; zapisovat má dál jen vlastník.
-- **V-38** (2026-12-23, lab §37) Má kontrola zpráv zastavit nové znění textu, u kterého není vedle vidět to předchozí?
-- **V-37** (2026-12-23, #220, #230, #231, lab §36) Platí tužka jako hotové Zrcadlo a sedí vedle ní nová lžíce a nový písek?
+- **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo, nebo na ní něco změnit?
 
 ## Zodpovězeno
+- (2026-12-23) V-38, V-39: staženo. Owner: *„ani jeden dvuj navrh nechapu … nechce se mi zkouset neco“*; dvě session zůstávají, žádná dohlížející, žádná nová kontrola.
 - (2026-12-23) V-34: tužka zní mnohem lépe, je vzor (H244). V-36: ne, Zrcadlo není scéna (H244). V-35 stahuji, zadání stálo na V-36.
 - (2026-12-23) V-32: #206 a #209 platí, tři přepsat. V-31: čára vypnutá. V-27, V-28 (a tím V-20): zatím hotové texty, cíl model (H238).
 - (2026-12-22) V-30: tvary věty 2 se střídají, jméno runy občas losem (H235). V-29: jedna myšlenka, otázka nebo věta (H234). V-26: věta 2 překládá do života (H231).

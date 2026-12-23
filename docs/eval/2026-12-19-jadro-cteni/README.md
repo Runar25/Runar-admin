@@ -653,3 +653,18 @@ Nízký překryv tedy sám o sobě není vada: dobrý text může vzniknout i zn
 **Slepý čtenář:** všech sedm Zrcadel, která owner vrátil (#205, #207, #208, #213, #214, #225, #226), předtím prošlo bez chyby. Hledá chyby jazyka a smyslu, nepozná, co je lepší.
 **Kniha selhání:** z 23 dřívějších záznamů je 18 třídy „zapsáno, ale neukázáno“ (10) nebo „ukázáno, ale přejito“ (8). Skoro pokaždé přibylo další pravidlo nebo kontrola.
 **Karty:** podle nadpisů registru chybí v kartě Zrcadla 7 rozhodnutí, která o něm mluví, po přečtení nadpisů žádné není pravidlo pro jeho psaní; ✦ 12, Lucerna 4, runa dne 5, výklady 20, čtení 34 nikdo neprošel.
+
+## 38. Proč to dřív šlo a teď ne (owner 2026-12-23) — návrhy V-38 a V-39 staženy
+**Owner:** *„problem je v tom, ze vubec nevis co mas delat. ale tyhle problemy jsme driv nemeli! takze proc ted?“*
+**Měření** (přepisy všech session přes 200 kB, jen hlavní vlákno, bez duplicit; krok = jedno volání nástroje mezi dvěma zprávami ownera):
+| měsíc | zpráv ownera | kroků po zprávě (medián) | zpráv, po kterých šlo přes 50 kroků | zhuštění na 100 zpráv |
+|---|---|---|---|---|
+| 2026-06 | 427 | 4 | 0 % | 4 |
+| 2026-08 | 790 | 5 | 1 % | 2 |
+| 2026-10 | 731 | 18 | 19 % | 8 |
+| 2026-12 | 356 | 19 | 19 % | 15 |
+
+**Co to říká:** mezi dvěma ownerovými zprávami dělá session asi čtyřikrát víc sama a mnohem častěji přitom ztratí detail zhuštěním. Dřív ji řídil po malých krocích.
+**Co to neříká:** je to souběh, ne důkaz příčiny. Od podzimu se změnil i model (opus-5 → opus-5-5 koncem září; opus-5-6 od 2026-12-22, první zpráva session V4 na něm 2026-12-23) a práce
+(z appky na texty). Kniha selhání se vede až od 2026-11-25, starší chyby tedy nejdou spočítat. Totéž Zrcadlo k Taking Shape se točilo už 2026-12-08 (#137, pět verzí, *leave it, write no more texts*).
+**Závěr:** žádná nová session, kontrola ani zkouška. Malé kroky: jeden text, jedno místo, staré vedle nového, počkat.
