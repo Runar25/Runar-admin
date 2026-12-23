@@ -558,8 +558,8 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner: „funguje jak na andoid tak apple.“)* zkouška na telefonu, Android i iPhone
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „prihalseni funguje.“; v DB Google 23:44 UTC i kód 18 s po odeslání)* přihlášení na nové adrese:
      Redirect URL `https://app.therunekeeper.com/**` v Supabase, `client-error` novou adresu přijímá
-   - [ ] nasazovat po každém pushi strojem, ne ručně (dnes to za nás dělá GitHub Pages): GitHub Actions při změně `v2/` nebo `hosting/` spustí `appka_nasad.py --nasadit`
-     s klíčem Cloudflare jen na Workers (T-13). Ne z tohoto počítače: stálo by to na přihlášení `cf`, které se po přechodu ruší
+   - [ ] nasazovat po každém pushi strojem: `.github/workflows/appka-cloudflare.yml` hotový (DECISIONS 2026-12-23 (1)); zbývá klíč `CLOUDFLARE_API_TOKEN`
+     v GitHubu (owner), první ostrý běh, pak v něm změnit varování o chybějícím klíči na chybu a zrušit přístup `cf`
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „ano, zapni app.therunekeeper.com“, DECISIONS 2026-12-22 (5))* appka na
      `app.therunekeeper.com`: 63 z 63 souborů shodných s gitem, zvuk po kusech, v Chromu worker a otevření bez sítě, dnešní adresa beze změny
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „8. ano“)* „Always Use HTTPS“ na doméně: `http://app.` → 301 na https; web beze změny
@@ -580,7 +580,8 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    doplněné. Kontrola před přepnutím i po něm: `node soukrome/dns/porovnej.js` (oba nameservery Cloudflare × GoDaddy, 2026-12-22 vše sedí).
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22)* owner přepnul nameservery v GoDaddy na `dorthy.ns.cloudflare.com` a `mcgrory.ns.cloudflare.com`;
      Cloudflare doménu aktivoval 20:24 UTC, registr .com i 8.8.8.8 a 9.9.9.9 vrací nové, web 200. Zpět = ns09/ns10.domaincontrol.com; záznamy u GoDaddy nemazat.
-   - [ ] zkouška pošty po přepnutí: zpráva na runar@ došla (2026-12-22 23:12 UTC); přihlašovací kód taky (23:43 UTC); zbývá odpověď z runar@, pak DNSSEC v Cloudflare
+   - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-23, owner „email prsel.“)* zkouška pošty po přepnutí: zpráva na runar@, odpověď z ní i přihlašovací kód došly
+   - [ ] DNSSEC: zapnout v Cloudflare a záznam DS vložit u GoDaddy (T-14, čeká na ano)
    Postup: export zóny z GoDaddy, nízké TTL den předem, zóna na Cloudflare, porovnat import s exportem i s tímhle výpisem, poštovní
    záznamy „DNS only“, přepnout nameservery, ověřit poštu (e-mail do i z runar@, přihlašovací kód z Brevo), pak zapnout DNSSEC v Cloudflare.
    ✅ *(2026-10-21, owner „dkim hotovo“; CODE-tune ověřil DNS: `google._domainkey` TXT `v=DKIM1; k=rsa`, klíč 2048 bit)* Google Workspace
@@ -645,10 +646,8 @@ na Cloudflare a placenou Supabase:
   *(úklid 2026-12-21: platí, s přechodem na Cloudflare (T-6); vede CODE-tune)*
 - [ ] **Placená Supabase = černá díra se projeví fakturou, ne výpadkem** → při přechodu nastavit strop útraty a upozornění na rozpočet (owner v konzoli).
   *(úklid 2026-12-21: platí, při přechodu na placený plán; vede CODE-tune)*
-- [ ] **Cloudflare Pages Free: 500 sestavení za měsíc, 1 naráz** (developers.cloudflare.com/pages/platform/limits, čteno 2026-10-22). Máme ~900 commitů
-  za 2 týdny — sestavení z gitu na každý push limit přetáhne. Nasazovat jinak (Direct Upload / jen z vybrané větve / dávkově); jestli se Direct
-  Upload do limitu počítá, stránka neříká — ověřit.
-  *(úklid 2026-12-21: platí, s přechodem na Cloudflare (T-6); vede CODE-tune)*
+- [x] ✅ **Limit 500 sestavení Cloudflare Pages** *(opraveno 2026-12-23 · ověřeno 2026-12-23)*: netýká se nás, Pages nepoužíváme (DECISIONS 2026-12-22 (1))
+  a sestavuje GitHub Actions, jen při změně appky (DECISIONS 2026-12-23 (1)).
 - [ ] **Registr kvót — POSTAVENO 2026-10-22 kromě Brevo** (`KVOTY` v `_shared/ops_souhrn.ts`: databáze a soubory Supabase z `public.ops_kvoty()`,
   `sql/2026-10-22_kvoty.sql` — pouští owner; pondělní připomínka egressu; odpočet starých klíčů Supabase `KLICE_SUPABASE`, po kroku 9 `vymeneno: true`).
   **Zbývá:** Brevo `GET /v3/account` — pole ověřit naživo, pak řádek do `KVOTY`. Původní zadání:
@@ -872,7 +871,8 @@ Rozcestník *(úklid 2026-10-31, owner „12. ano“)*: úkoly žijí u svých p
 - **Termíny:** délka doců („Délka živých doců“, smoke ㉝ zastaví push) · ~~staré klíče Supabase do konce 2026 (krok 9)~~ hotovo 2026-11-23
   (DECISIONS 2026-11-23 (1)) · odklad přetaženého egressu Supabase Free do 20. 11. („Ponaučení z přetažení“) **minul; Supabase od té doby
   hlásí „Grace period is over · Your projects will not be able to serve requests when you use up your quota“** (screenshot ownera 2026-12-22): další přetažení
-  = appka přestane odpovídat, ne faktura. Databáze 28 MB a soubory 33 MB jsou pod limitem; spotřebu přenosu ukáže jen konzole → owner: Usage *(CODE-tune 2026-12-20: termíny tu stály jako nesplněné, owner „neco v backlogu co si zaslozi pozornost?“)*.
+  = appka přestane odpovídat, ne faktura. Databáze 28 MB a soubory 33 MB jsou pod limitem. ✅ Přenos v pořádku (Usage, screenshot ownera 2026-12-23):
+  od 8. 12. 0,079 GB a z mezipaměti 0,003 GB z 5 GB, čísla jen za produkční projekt *(CODE-tune 2026-12-20: termíny tu stály jako nesplněné, owner „neco v backlogu co si zaslozi pozornost?“)*.
 
 ## Procházka appky jako návštěvník (CODE-read 2026-10-11, produkce v654, EN + IS, desktop i 375 px)
 Prošlo bez vady: úvod, tah runy (výzva k registraci, žádné volání serveru), přepnutí jazyka po tahu (bez okna o kreditu), životní runa

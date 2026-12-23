@@ -21,6 +21,8 @@
     {"cesta": "docs/eval/2026-12-06-vyklady-myslenka/", "lane": "CODE-read", "proc": "lab výkladů"},
     {"cesta": "docs/eval/2026-12-19-kontrola-systemu/", "lane": "CODE-read", "proc": "lab kontroly systému"},
     {"cesta": "hooks/", "lane": "CODE-tune", "proc": "jak session pracují (KOSTRA)"},
+    {"cesta": "hosting/", "lane": "CODE-tune", "proc": "appka na Cloudflare"},
+    {"cesta": ".github/", "lane": "CODE-tune", "proc": "nahrávání appky po pushi"},
     {"cesta": "scripts/utils/pravidla_pri_dotyku.py", "lane": "CODE-tune", "proc": "hook pravidel při dotyku"},
     {"cesta": "kostra/runar.md", "lane": "CODE-tune", "proc": "karta Rúnar (KOSTRA)"},
     {"cesta": "kostra/slova-pro-model.md", "lane": "CODE-tune", "proc": "karta slov pro model (KOSTRA)"},

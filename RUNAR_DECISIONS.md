@@ -226,3 +226,14 @@
 - **Hranice:** nová adresa = nový původ, přihlášení a nainstalovaná appka se z dnešní nepřenesou. Přihlášení Googlem čeká na Redirect URL v Supabase (owner).
 - **Nosič:** `scripts/verify_sw_shell.js` (pevná cesta = FAIL) + 2 útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `RUNAR_BACKLOG.md` („Plán infrastruktury před spuštěním“, kroky 4 a 8) · `docs/stav/CODE-tune.md`
+
+---
+
+## 2026-12-23 (1) — Appku na Cloudflare nahrává GitHub Actions po každé změně, ne počítač ownera
+
+- **Rozhodl:** owner 2026-12-23 (rozhodnutí): *„ano, priprav automaticke nahravani na cloudflare“*; podobu zvolil CODE-tune.
+- **Co:** změna `v2/` nebo `hosting/` na `main` → balíček z gitu, zkouška bez nahrání, nahrání, pak porovnání každého souboru na adrese s gitem. Neshoda nebo chyba = červený běh a e-mail od GitHubu.
+- **Proč:** `cf deploy` s kódem 0 neříká, co lidé dostanou (§19); nahrávání z počítače by stálo na širokém přihlášení `cf`, které se po přechodu ruší. Klíč umí jen Workers a dostane ho jediný krok.
+- **Hranice:** dokud klíč `CLOUDFLARE_API_TOKEN` v GitHubu není, běh jen varuje a nenahraje nic; po prvním úspěšném běhu se z varování stane chyba. U soukromého repa se běhy počítají do 2 000 minut měsíčně.
+- **Nosič:** `.github/workflows/appka-cloudflare.yml` · `scripts/appka_nasad.py --over`.
+- Affected doc(s): `RUNAR_BACKLOG.md` („Plán infrastruktury před spuštěním“) · `docs/stav/CODE-tune.md`

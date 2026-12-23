@@ -5,14 +5,43 @@
 # ownerova čtení, v2/tree-snapshots/) a rozdělaná práce jiných session. Balíček = přesně to, co je v commitu, jako na GitHub Pages.
 # Soubory z v2/ jdou do kořene (app.therunekeeper.com/runar-reader.html); appka má cesty relativní, hlídá verify_sw_shell.js (2026-12-22).
 #   python -X utf8 scripts/appka_nasad.py            jen balíček do hosting/public/ (vypíše, co vynechal)
-#   python -X utf8 scripts/appka_nasad.py --nasadit  balíček + cf deploy
-import glob, hashlib, io, os, shutil, subprocess, sys, tarfile
+#   python -X utf8 scripts/appka_nasad.py --nanecisto  balíček + cf deploy --dry-run (nepotřebuje klíč)
+#   python -X utf8 scripts/appka_nasad.py --nasadit    balíček + cf deploy; po každém pushi to dělá .github/workflows/appka-cloudflare.yml
+#   python -X utf8 scripts/appka_nasad.py --over       balíček × to, co podává ADRESA, soubor po souboru (i spolu s --nasadit)
+import concurrent.futures, glob, hashlib, io, os, shutil, subprocess, sys, tarfile, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = os.path.join(ROOT, 'hosting')
 PUB = os.path.join(HOST, 'public')
 VYNECHAT_SLOZKY = ('v2/assets/',)   # designové podklady (20 MB), appka je nečte (v2/assets/README.md)
 VYNECHAT_PRIPONY = ('.md',)
+ADRESA = 'https://app.therunekeeper.com/'
+
+def over(kol=6, pauza=10):
+    """Porovná každý soubor balíčku s adresou. „cf deploy“ s kódem 0 znamená jen přijato, ne že lidé dostanou nové soubory (§19);
+    nová verze se po Cloudflare šíří pár vteřin, proto se neshodné zkoušejí znovu."""
+    zbyva = [os.path.relpath(os.path.join(d, f), PUB).replace(os.sep, '/') for d, _, fs in os.walk(PUB) for f in fs if f != '_headers']
+    celkem = len(zbyva)
+    if not celkem:
+        return ['žádný soubor v balíčku']
+    def jiny(f):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(ADRESA + f, headers={'User-Agent': 'appka-nasad'}), timeout=30) as r:
+                data = r.read()
+        except (urllib.error.URLError, OSError) as e:
+            return '%s (%s)' % (f, getattr(e, 'code', type(e).__name__))
+        with open(os.path.join(PUB, *f.split('/')), 'rb') as g:
+            return None if g.read() == data else f + ' (jiný obsah)'
+    for kolo in range(kol):
+        with concurrent.futures.ThreadPoolExecutor(8) as ex:
+            vady = [(f, v) for f, v in zip(zbyva, ex.map(jiny, zbyva)) if v]
+        if not vady:
+            print('ověřeno: %d z %d souborů na %s shodných s balíčkem' % (celkem, celkem, ADRESA))
+            return []
+        zbyva = [f for f, _ in vady]
+        if kolo < kol - 1:
+            time.sleep(pauza)
+    return [v for _, v in vady]
 
 def main():
     commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
@@ -45,10 +74,12 @@ def main():
         sys.exit('appka_nasad: balíček se neshoduje s gitem, nenasazuji: ' + (', '.join(jine) or 'žádný soubor'))
     shutil.copyfile(os.path.join(HOST, '_headers'), os.path.join(PUB, '_headers'))
     print('balíček z %s: %d souborů v %s; vynecháno %d: %s' % (commit, n, PUB, len(vynechano), ', '.join(vynechano)))
-    if '--nasadit' in sys.argv:
-        cf = shutil.which('cf')
+    nanecisto = '--nanecisto' in sys.argv
+    if nanecisto or '--nasadit' in sys.argv:
+        # napřed cf z projektu (package-lock.json): na GitHubu žádné jiné není a všude tak běží táž verze
+        cf = shutil.which('cf', path=os.path.join(HOST, 'node_modules', '.bin')) or shutil.which('cf')
         if not cf:
-            sys.exit('appka_nasad: příkaz cf není nainstalovaný (npm install --global cf)')
+            sys.exit('appka_nasad: příkaz cf není nainstalovaný (npm ci v hosting/)')
         # Přihlášení `cf` založené z desktopové appky Claude leží v její oddělené AppData; proces spuštěný z Pythonu ho tam nevidí a cf
         # hlásí „No authentication token found“, i když `cf auth whoami` z Bashe projde (2026-12-22, dvakrát). Cestu mu řekneme.
         env = dict(os.environ)
@@ -57,7 +88,13 @@ def main():
                 if os.path.isfile(os.path.join(d, 'cloudflare', 'config', 'default.json')):
                     env['XDG_CONFIG_HOME'] = d
         sys.stdout.flush()
-        sys.exit(subprocess.run([cf, 'deploy', '--message', 'Runar-admin ' + commit], cwd=HOST, env=env).returncode)
+        kod = subprocess.run([cf, 'deploy'] + (['--dry-run'] if nanecisto else ['--message', 'Runar-admin ' + commit]), cwd=HOST, env=env).returncode
+        if kod:
+            sys.exit('appka_nasad: cf deploy skončil s kódem %d' % kod)
+    if '--over' in sys.argv:
+        vady = over()
+        if vady:
+            sys.exit('appka_nasad: %s podává něco jiného než balíček: %s' % (ADRESA, ', '.join(vady)))
 
 if __name__ == '__main__':
     main()
