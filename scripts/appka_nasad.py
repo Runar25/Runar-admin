@@ -17,6 +17,12 @@ VYNECHAT_SLOZKY = ('v2/assets/',)   # designové podklady (20 MB), appka je neč
 VYNECHAT_PRIPONY = ('.md',)
 ADRESA = 'https://app.therunekeeper.com/'
 
+def konec(duvod):
+    # Log běhu na GitHubu vidí jen přihlášený, hlášku „::error::“ každý (první ostrý běh 2026-12-23: appka nahraná, kontrola selhala, důvod nečitelný).
+    if os.environ.get('GITHUB_ACTIONS'):
+        print('::error::' + duvod.replace('\n', ' '))
+    sys.exit('appka_nasad: ' + duvod)
+
 def over(kol=6, pauza=10):
     """Porovná každý soubor balíčku s adresou. „cf deploy“ s kódem 0 znamená jen přijato, ne že lidé dostanou nové soubory (§19);
     nová verze se po Cloudflare šíří pár vteřin, proto se neshodné zkoušejí znovu."""
@@ -29,7 +35,9 @@ def over(kol=6, pauza=10):
             with urllib.request.urlopen(urllib.request.Request(ADRESA + f, headers={'User-Agent': 'appka-nasad'}), timeout=30) as r:
                 data = r.read()
         except (urllib.error.URLError, OSError) as e:
-            return '%s (%s)' % (f, getattr(e, 'code', type(e).__name__))
+            # cf-mitigated = odmítla nás ochrana Cloudflare, ne chybějící soubor
+            stopka = (getattr(e, 'headers', None) or {}).get('cf-mitigated')
+            return '%s (%s%s)' % (f, getattr(e, 'code', type(e).__name__), ', cf-mitigated: ' + stopka if stopka else '')
         with open(os.path.join(PUB, *f.split('/')), 'rb') as g:
             return None if g.read() == data else f + ' (jiný obsah)'
     for kolo in range(kol):
@@ -71,7 +79,7 @@ def main():
                 f.write(data)
             n += 1
     if jine or not n:
-        sys.exit('appka_nasad: balíček se neshoduje s gitem, nenasazuji: ' + (', '.join(jine) or 'žádný soubor'))
+        konec('balíček se neshoduje s gitem, nenasazuji: ' + (', '.join(jine) or 'žádný soubor'))
     shutil.copyfile(os.path.join(HOST, '_headers'), os.path.join(PUB, '_headers'))
     print('balíček z %s: %d souborů v %s; vynecháno %d: %s' % (commit, n, PUB, len(vynechano), ', '.join(vynechano)))
     nanecisto = '--nanecisto' in sys.argv
@@ -79,7 +87,7 @@ def main():
         # napřed cf z projektu (package-lock.json): na GitHubu žádné jiné není a všude tak běží táž verze
         cf = shutil.which('cf', path=os.path.join(HOST, 'node_modules', '.bin')) or shutil.which('cf')
         if not cf:
-            sys.exit('appka_nasad: příkaz cf není nainstalovaný (npm ci v hosting/)')
+            konec('příkaz cf není nainstalovaný (npm ci v hosting/)')
         # Přihlášení `cf` založené z desktopové appky Claude leží v její oddělené AppData; proces spuštěný z Pythonu ho tam nevidí a cf
         # hlásí „No authentication token found“, i když `cf auth whoami` z Bashe projde (2026-12-22, dvakrát). Cestu mu řekneme.
         env = dict(os.environ)
@@ -90,11 +98,11 @@ def main():
         sys.stdout.flush()
         kod = subprocess.run([cf, 'deploy'] + (['--dry-run'] if nanecisto else ['--message', 'Runar-admin ' + commit]), cwd=HOST, env=env).returncode
         if kod:
-            sys.exit('appka_nasad: cf deploy skončil s kódem %d' % kod)
+            konec('cf deploy skončil s kódem %d' % kod)
     if '--over' in sys.argv:
         vady = over()
         if vady:
-            sys.exit('appka_nasad: %s podává něco jiného než balíček: %s' % (ADRESA, ', '.join(vady)))
+            konec('%s podává něco jiného než balíček, %d souborů: %s' % (ADRESA, len(vady), ', '.join(vady[:6])))
 
 if __name__ == '__main__':
     main()
