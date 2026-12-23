@@ -506,3 +506,39 @@ Owner k větám v5.59: *„jmenovat runu timto zpusobem nefunguje“*, u lžíce
 **Hotové texty v appce (v5.60):** `SFERY_VETY.Kenaz` = jedenáct celých čtení i s ✦. Model dostane text a vrátí ho slovo od slova. Platí pro angličtinu bez vlastní otázky; s otázkou a islandsky jede dosavadní cesta. Oblast, hledání, záměr ani jméno text nemění. Věta 2 má sáček čtyř míst, jméno runy je na jednom z nich a jen tam, kde prošlo čtením (bota, vrchol, tužka, oheň, poleno).
 **Slepé čtení osmi celých čtení** (jeden čtenář, pevný pokyn, část A): věty 1 a 3 bez chyby 8/8. Výhrady k větám 2, 4 a ✦, které předchozí čtenáři neměli: ✦ tužky bere *pressing* z obrazu · ✦ dřeva *warmth* se drží ohně · otázka hrnku a lžíce E4 · věta 2 pochodně napovídá větu 3 · ✦ polena převypráví děj · *live on* u svíčky může truchlícímu znít jako smrt. Nic z toho se neměnilo, rozhoduje owner nad celým čtením. Jediná změna textu: otázka hrnku měla *tomorrow* proti pevnému pravidlu T09, teď *next time*; pravidla pro texty nově hlídá i `scripts/verify_image_pin.js` na textech v kódu.
 **Hranice:** doslovnost na produkčním modelu nezměřená (API bez ownerova ano). Doklad je jen z labu T2 (věta 1 doslova 36/36) a ze zkoušky podagentem (sonnet, celé zadání i s pokyny postavy, 4/4 na znak stejné). Pokyn postavy „second person“ jde proti textům bez *you*; podagent dal přednost zadání čtení. Texty se budou opakovat, to je cena mezikroku.
+
+## 34. Zrcadlo z textu čtení (H241, 2026-12-23) — čeká na ownera
+**Zadání:** *by someone* a *many things* v #214 a #213 pryč nebo jinak; ověřit, jestli Zrcadlo může vzniknout z textu čtení dobrou otázkou jako Ask. Vlastní odpovědi zapsané před otevřením rozhovoru s Gemini
+(EqQyeP2WkqFj); ten o těchhle dvou větách nemluví, řeší výklady, stín runy a Lucernu 1.
+
+**Co už umí produkce** (`najdi_cteni.js`, 35 odpovědí Asku na otázky „without the image“ a „plain words“, od 2026-09-24):
+| co | kolik z 35 |
+|---|---|
+| zjevná scéna nebo věc z obrazu | skoro nikde (čtené jen odpovědi, s jejich čteními neporovnané) |
+| začíná jménem runy (*X is the rune of…*) | 34 |
+| oslovuje *you / your* | 33 |
+| tvrdí něco o člověku (*you have, you are…*; počítáno vzorem, jen odhad) | 17 |
+| pojistka (*does not say, leaves open…*) | 24 |
+
+Odložit obraz tedy model nejspíš umí. Ve zkoušce níž se nevrátila žádná věc z obrazu, slepý čtenář našel jen slabé ozvěny (*gone cold*, *good seat*, *the point*). Dnešní otázka ale chce výklad runy, ne lidskou situaci; Zrcadlo potřebuje jinou otázku.
+
+**Zkouška:** pět hotových čtení (konvice, oheň, vrchol, tužka, lžíce), sonnet, jeden nástřel. A = jen čtení a otázka *Leave the picture behind. Where does the same thing happen between people, or inside an ordinary day?* · B = totéž a obě strany napětí.
+Vedle nich psaná Zrcadla (#171, #209, #206 a nové verze). Dva slepí čtenáři: porovnání bez původu, chyby pevným pokynem.
+| | A jen čtení | B čtení + napětí | psaná z napětí |
+|---|---|---|---|
+| patří právě k tomu čtení | 4 z 5 | 0 z 5 | 0 z 5; „could stand behind any text“ u 4 z 5 a u 3.1b „any secret“ |
+| první v pořadí | 2 | 1 | 1 (3.1b *neither can hand it back*); páté vyhrála #220 v prvním znění |
+| bez chyby u pevného pokynu | 2 z 5 | 2 z 5 | schválená v tomhle kole nečtena |
+| zvuk | *People often… may… rarely nothing* | *X keeps… But…* | krátké věty s koncem, nejlíp zapamatovatelné |
+
+Nejlepší nástřel A (tužka): *People sometimes feel that what they mean is not getting through, so they say it again with more force.* To je lidská situace přímo z obrazu; naše *One more try* z napětí ji minulo.
+
+**Závěr:** owner má pravdu v tom hlavním, zdrojem má být čtení. Napětí v zadání nepomohlo. Chybí Rúnarův hlas: samotný model píše opatrnou psychologii a u pěti čtení začíná stejně, což je přesně vada z H238.
+Nová #220 a #221 jsou proto psaná ze čtení, krátkými větami.
+**Další krok (V-35):** model z appky, jedenáct hotových čtení po jednom. Rozhodne: obraz pryč, bez tvrzení o člověku, začátky pokaždé jiné.
+
+**Stín runy u single:** jen v hesle (`docs/runy/kenaz.md` oddíl 3, řádek Shadow u každé sféry, znění 🔶; oddíl 6 too much / missing). Do žádné vrstvy čtení ho nic neposílá. Nejblíž je Zrcadlo: napřed opora, pak kde to dře (H128).
+**Gemini, výměny 56 a 57:** platí: domov stínu je Zrcadlo; hlavní text drží jedno téma; Lucerna 1 od Standardu (H126), Lucerna 2 mindfulness. Neplatí: Zrcadlo jako 2–3 různé polohy a „jasně pojmenuje, kde se to překlápí do stínu“;
+Zrcadlo je jedna obecná situace (H122) a pojmenovaný stín zní jako verdikt.
+
+**Meze:** sonnet není model z appky · n = 1 na buňku · otázka A nevyladěná · poslední slova #220 a #221 po čtenáři nikdo nečetl · psaná Zrcadla měla u schválených textů jen porovnání.

@@ -1,13 +1,13 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-23 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-33
+**Poslední číslo otázky:** V-35
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
 - Hotovo poznám ze `docs/kostra/stav-run.md` (skládá stroj): u Kenazu žádná sféra nemá „další krok“ a seznam „čeká na ownera“ je prázdný.
 
 ## Další krok
-- Kenaz jede v appce z hotových textů (v5.60, H238), jen EN bez vlastní otázky. Po ano na V-33 Zrcadla schválit v záznamu (#212–#214), pak celá islandština Kenazu.
+- Kenaz jede v appce z hotových textů (v5.60, H238), jen EN bez vlastní otázky. Po ano na V-33 a V-34 Zrcadla schválit v záznamu (#212, #220, #221), pak celá islandština Kenazu. Zrcadlo nově z textu čtení (H241, lab jádra §34); po ano na V-35 zkusit model z appky.
 - Potom cesta zpět k modelu: co model potřebuje, aby věty 2–4 psal stejně dobře (karta single, řádek „from fixed texts back to the model“).
 - Kenaz do hotové runy: v každé sféře čtení, ✦, Zrcadlo a Lucerna; Lucerna k Taking Shape je česky z kovadliny (#141).
 - Až bude schválený text výkladu (R-36, CODE-read; R-33 staženo): do hesel oddíl „ve výkladu“ = jádro runy + jedno sloveso, co udělá s tím, co už tu je (H237, H239, H240, lab výkladů 44–46); začít Kenazem. Gebo: dar, nezamykat do dvou lidí.
@@ -19,7 +19,9 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
-- **V-33** (2026-12-23, #212–#214, lab §33) Sedí tři přepsaná Zrcadla Kenazu?
+- **V-33** (2026-12-23, #212, lab §33) Platí třetí Zrcadlo *People can live with a great deal*? K němu owner nic nenapsal; #213 a #214 vrátil (H241).
+- **V-34** (2026-12-23, #220, #221, lab §34) Sedí nová Zrcadla k tužce a ke lžíci?
+- **V-35** (2026-12-23, lab §34) Smím pustit model z appky, jedenáct volání, Zrcadlo z každého hotového čtení Kenazu?
 
 ## Zodpovězeno
 - (2026-12-23) V-32: #206 a #209 platí, tři přepsat. V-31: čára vypnutá. V-27, V-28 (a tím V-20): zatím hotové texty, cíl model (H238).

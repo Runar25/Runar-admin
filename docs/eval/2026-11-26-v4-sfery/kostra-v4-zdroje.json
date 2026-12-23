@@ -3113,6 +3113,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H241": {
+   "typ": "směr",
+   "overeno": "celá zpráva 2026-12-23 18:39 session 009e0353; výměny 56 a 57 rozhovoru EqQyeP2WkqFj čtené přímo ve sdílené stránce. „asi“ a „jaky je tvuj pohled, zkontroluj to“ = směr k ověření, ne rozhodnutí. Mění H122 (Zrcadlo psané dopředu bez modelu) jen jako směr. U výkladů totéž řekl už 2026-12-12 („generovane bude i zrcadlo“, lab výkladů oddíl 0).",
+   "otazka": "V-33: do the three rewritten Mirrors (#212-#214) hold, or should some be written again?",
+   "vyklad": "Direction. The Mirror is made from the text of the reading: the model gets the reading and one well-put question, the way Ask works in the app. Checked in the core lab, section 34. In #214 the words by someone and in #213 the words many things are filler and go. He said nothing about #212. The shadow of a rune may be used in the reading or in a later part; where is open. Lantern 2 stays mindfulness (H217).",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "5725c224bbcd",
+    "kde": [
+     "2026-12-23 18:39 session 009e0353",
+     "Gemini „Výklady run“ EqQyeP2WkqFj výměna 56 (2026-12-23)",
+     "Gemini „Výklady run“ EqQyeP2WkqFj výměna 57 (2026-12-23)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
