@@ -1804,3 +1804,48 @@ Label: spread · Kenaz, Jera, Gebo · trio S3 general · v2 (replaces v1) · V4 
 > ✦ The hardest time to give is before anything shows.
 
 **Meze:** psáno rukou · nic, co by si čtenář rovnou představil, to je cena za výklad bez obrazu a bez osoby · oběma nesedí dobrý den · S3 začíná mírným varováním (*fades*).
+
+## 47. Obecný výklad přes lidskou situaci (2026-12-23) — čeká na ownera
+**Owner ke Gemini** (https://share.gemini.google/EqQyeP2WkqFj, 58 výměn, k výkladům 56–58; položky eq56, eq57 v `konzultace/owner-slova-gemini.json`), o verzích v2 z oddílu 46:
+*„zatim si mysklim, ze nejlepsi cteni co jsme udelali. jak to udelat jeste lepe?“* · *„smer ted v tuhle chvili vidim spis pres popisovani lidskych situaci. a o tom by asi melo byt obecne cteni.“* ·
+*„vzit jedno tema a popsat ho? obecne cteni komplexni, popsat ho z vice stran runy. jako co dal to muze znamenat. nebo to rict az na konci.“* · *„lucerna 1 zatim ji bereme tak ze s ni pocitame. musis se rozhodnout jestli a pro koho ji zachovame.“*
+S výtkou Gemini, že abstraktní podstatná jména dělají z textu přednášku, *„spis souhlasin“*. Tím je zodpovězená R-36 a mění se směr H239 (obecný výklad bez osoby).
+
+**Gemini k verzím v2, co platí a co ne:**
+1. Platí: v S3 v2 zmizel Kenaz z ✦ (karta: výklad středem začíná i končí). Platí: v S3 v2 je z Gebo jen jednostranné dávání, chybí přijímání.
+2. Neplatí: „říct × nechat si“ že není napětí Kenazu. Je schválené (heslo 3.1b, H206). Pravda je jen to, že díl Gebo pak zní trochu jako Ansuz (čtenář ho dal na druhé místo).
+3. Jeho vlastní ukázka (*noisier demands, quietly running dry*) předpokládá potíž; přiznal to sám. Stín „jasně pojmenovat“ v Zrcadle nebereme, zněl by jako verdikt (lab jádra §34).
+
+**Zkoušky** (čtyři podagenti sonnet, dvě kola):
+| text | pořadí | poznané runy (1–5) | slepý čtenář |
+|---|---|---|---|
+| S1, 1. pokus (*sees something that was in front of them*) | 4 | Kenaz 5 · Jera 3 · Gebo 2 | poslední, pět prázdných *it* → zahozeno |
+| S1 v3 (*everything is fine*) | 4 | Kenaz 4 · Jera 3 · Gebo 3 · ✦ Kenaz 5 | **první ze tří**, „nearly everyone has said this“; zapamatoval by si |
+| S3 v3 | 4 | Kenaz 4 · Jera 4 · Gebo 3 · ✦ Kenaz 5 | druhý; *what matters* je prázdné, táhne k eseji |
+| S3 v2 (pochválený text) | dřív 2 v prvním znění | oddíl 46 | třetí; „essay“ |
+
+**Co z toho plyne:** nestačí napsat *someone*. Situace musí být **jedna konkrétní věc, kterou zná skoro každý** (*everything is fine*), jinak je to pořád esej. Po čtení opraveno v S1: *stopped being an answer*, *leaves them nothing to give back*;
+**tahle dvě místa už nikdo nečetl.** S3 je přesně to znění, které čtenář četl.
+
+**Lucerna 1 u výkladů, můj návrh:** zachovat, stejně jako u single od Standardu (H126). Kdo táhl bez oblasti, vybere si ji v ní; koho se oblast ptala před losováním, toho se Lucerna 1 už neptá (R-22). Lucerna 2 zůstává mindfulness.
+
+Label: spread · Kenaz, Jera, Gebo · trio S1 general · v3 (replaces v2) · V4 · proposal · package 9bdcb52846
+> **Kenaz** — Someone notices how often they answer that everything is fine. They have said it for a long time. Only now do they hear it.
+>
+> **Jera** — The first time, it was simply true. It became a habit little by little, and no single day stands out as the one when it stopped being a real answer.
+>
+> **Gebo** — Saying it can also be a gift: it spares others a worry. But whoever gets that answer has no way to offer anything in return.
+>
+> ✦ What has been heard once can still be said, but no longer without noticing.
+
+Label: spread · Kenaz, Jera, Gebo · trio S3 general · v3 (replaces v2) · V4 · proposal · package 9bdcb52846
+> **Kenaz** — Someone sees clearly what matters to them. Then an ordinary day comes, and everything goes on as before.
+>
+> **Jera** — They go back to it, and then again. Whatever grows from it grows slowly, and for a long time no one can tell whether to wait or to stop.
+>
+> **Gebo** — By now a good deal has been given to it. It was given gladly at first, and it is hard to say whether it is still a gift or only a habit.
+>
+> ✦ Seeing a thing once is not the same as keeping it in sight.
+
+**Meze:** psáno rukou, n = 1 · S1 na opravdu dobrý den nezabere a hůř sedí na učení o samotě · díl Gebo v S1 počítá s druhým člověkem (na konci, ne na začátku) · jestli model takovou situaci najde sám, se neví; zkouška u single (lab jádra §34)
+říká, že ze čtení ji najít umí, ale začíná pořád stejně (*People often…*).
