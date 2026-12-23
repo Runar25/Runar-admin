@@ -309,7 +309,8 @@ PRIPADY = [
     # 2026-11-23 (CODE-tune): tabulka s user_id, kterou RUNAR_PRIVACY.md nejmenuje (jako rune_day a push_subscriptions do 2026-11-23).
  ('chyti', 'verify_privacy_tabulky.js', 'RUNAR_PRIVACY.md', 'replace', '`inactive_notices` (poslední aktivita', '`jina_tabulka` (poslední aktivita'),
  # kostra čtení (CODE-read 2026-11-23, owner „jakmile sáhneš na kostru, musíš to zjistit“): pokus s neznámým stavem · přehled upravený ručně → musí spadnout
- ('chyti', 'verify_kostra.js', 'docs/kostra/pokusy.json', 'replace', '"stav": "poučení"', '"stav": "hotovo"'),
+ # první stav v rejstříku, ať je jakýkoli (CODE-read 2026-12-23: přesný text „poučení“ přestal být jediný, když se zavřely P23 a P24, a zastavil push)
+ ('chyti', 'verify_kostra.js', 'docs/kostra/pokusy.json', 'regex', r'"stav": "[^"]*"', '"stav": "hotovo"'),
  ('chyti', 'verify_kostra.js', 'docs/kostra/KOSTRA.md', 'append', '', '\nručně připsaný řádek\n'),
  # kostra V4 (CODE-tune 2026-12-13, rozcestník + karty): karta s neznámým stavem · hodnota v configu, kterou ukazuje karta ✦, změněná bez
  # obnovení karty (--kod) → musí spadnout; zastaralý blok se hlásí i na configu, takže zastaví commit, který hodnotu mění
