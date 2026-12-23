@@ -38,6 +38,8 @@ function kanon() {
       out.push(f);
     }
   }
+  // 2026-12-23: plné znění pravidel se 2026-12-20 přestěhovalo z CLAUDE.md sem; do dneška ho kontrola neviděla (útok v protipriklady.py prošel).
+  if (fs.existsSync(path.join(ROOT, 'docs/pravidla.md'))) out.push('docs/pravidla.md');
   const mem = path.join(ROOT, 'memory');
   if (fs.existsSync(mem)) {
     for (const f of fs.readdirSync(mem)) if (f.endsWith('.md')) out.push('memory/' + f);
