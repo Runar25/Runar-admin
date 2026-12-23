@@ -473,3 +473,24 @@ Owner k větám v5.59: *„jmenovat runu timto zpusobem nefunguje“*, u lžíce
 | last driftwood | The last evening of a holiday*, the last day with people who will go their own ways, the last months with someone*. What had no room before gets said. |
 | kettle | Work interrupted by a child, a phone or a visitor*. The interruption was right, and the thought is still not the same afterwards. |
 **Hranice:** tři čtenáři (model), každý celek četl jeden nebo dva; oprava věty 3 lžíce a poleno čtené jednou.
+
+## 32. Zrcadla Kenazu ke zbylým napětím první vlny (2026-12-23)
+**Co chybělo:** Zrcadlo se píše ke každému napětí (H208). Hotové bylo jen 3.3c (konvice, #171); u Taking Shape stálo #138, česky a psané z kovadliny, která z appky odešla.
+**Texty:** záznam Kenazu #205–#209 (3.1a, 3.1b, 3.2a, 3.2b, 3.3b), balík `ee5313fd37`. Jen EN.
+**Slepé čtení** (část B pevného pokynu, čtyři čtenáři, v každé dávce schválené #171 jako kontrola: 4× PASS): 3.1a a 3.2a prošly hned, 3.1b na druhé znění, 3.2b po *often*, 3.3b po třech přepsáních; jeho poslední znění naslepo nečetl nikdo.
+**Čekající nápady karty:**
+| nápad | výsledek |
+|---|---|
+| N9 pokrytí sady | odpor 3.1a · vlastní reakce 3.1b · načasování 3.2a a 3.3c · směr 3.2b · slepé místo 3.1a a 3.3b · zdroj = první věta každého. Slabé místo: člověk, kterému je dobře. Pět ze šesti končí ztrátou nebo cenou, jen 3.2b ne |
+| N22 definice opory | první věta každého jmenuje sílu, která opravdu funguje, dřív, než se ukáže tření (co člověk snese, ohled, péče, jasná představa, někdo se stará). Drží, píše se podle ní |
+| N23 sedm podob | chybí *potvrzení toho, co už běží* a *špatně položená otázka*. Patří k druhému Zrcadlu téhož napětí, ne do první vlny |
+| N7 plynulé vyprávění | nezkoušeno |
+**Where a person may recognise themselves (for us, H234; the lab's own guess, the readers were not asked):**
+| Mirror | in a life |
+|---|---|
+| 3.1a | A pain or a debt one has learned to live with. It works, so nobody asks how much it takes. |
+| 3.1b | Someone sees that a friend is drinking more, or that a parent is forgetting, and says nothing so as not to hurt them. |
+| 3.2a | A letter, a meal or an apology that was good, until one more sentence was added. |
+| 3.2b | A wedding, a house or a child brought up: it came out differently from the plan, and it is real. |
+| 3.3b | The person who always arranges the family dinner, and spends it in the kitchen. |
+**Hranice:** čtenáři jsou model, n = 1–3 na text.
