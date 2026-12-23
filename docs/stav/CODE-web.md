@@ -12,7 +12,8 @@
 
 ## Pozor na
 - **Čeká, ownerovi nenabízet** (2026-12-22): odkaz z agndofa.is a e-mail o něm pro Sigrún *„pocka“* · sítě a video *„vubec na tom nedelame“* ·
-  spuštění (skryté stránky, nákup) *„zatim cekame na zpusteni. to bude trvat“*.
+  spuštění (skryté stránky, nákup) *„zatim cekame na zpusteni. to bude trvat“* · Bing Webmaster Tools
+  *„udelame pozdeji“* (2026-12-23), pár týdnů před spuštěním.
 - Runa dne na web zatím ne: texty V4 jsou odložené (karta `runa-dne.md`), stavělo by se na textech, které se vymění.
 - Web běží na GitHub Pages z repa therunekeeper-web; nasazuje jen `scripts/web_nasad.py`. DNS a Cloudflare vede CODE-tune.
 - Soubory a logo na webu míří na adresu appky (`APP` ve `scripts/web_runy.py`, `web.js`, `<head>` stránek) — s app.therunekeeper.com změnit všude.
