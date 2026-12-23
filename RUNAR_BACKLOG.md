@@ -593,7 +593,7 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
 7. **Ověřit** hlavičky, přihlášení Googlem i kódem, smoke.
 8. **Stará adresa:** přesměrovat nebo vypnout, smazat DNS záznamy mířící na GitHub (převzetí domény). Nová adresa = nový origin →
    uživatelé se přihlásí znovu, PWA nainstalovat znovu. Appka, server a zásady přepnuté 2026-12-23 (DECISIONS 2026-12-23 (3)). Zbývá:
-   - [ ] web: odkazy, písma, styly a config z nové adresy (`APP` a logo v `scripts/web_runy.py`, `web/site/web.js`, `<head>` stránek) — CODE-web
+   - [x] ✅ *(opraveno 2026-12-23 2dd5ddb · ověřeno 2026-12-23 naživo, CODE-web)* web: odkazy, písma, styly a config z nové adresy (`APP` a logo v `scripts/web_runy.py`, `web/site/web.js`, `<head>` stránek) — CODE-web
    - [ ] OWNER: Supabase → Authentication → URL Configuration → Site URL `https://app.therunekeeper.com`
 9. **Klíče Supabase** na nové (fakt 8) — do konce 2026. **Odděleno od kroku 1 (F3/F4)** — owner 2026-11-01 „20. ano“; plán z rešerše
    CODE-tune 2026-11-01 (docs supabase.com/docs/guides/api/api-keys a …/migrating-to-new-api-keys, citace v rešerši):
