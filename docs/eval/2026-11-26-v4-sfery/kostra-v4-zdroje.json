@@ -3138,12 +3138,15 @@
    "vyklad": "Direction, only for spreads. A general spread describes a human situation: one theme, seen from the several sides of the runes; what else it may mean can come at the end. The versions v2 are the best so far for him, and he wants them better. How many sides fit into the text itself and what goes to the Mirror is open.",
    "vaha": "direction",
    "puvod": {
-    "otisk": "890b290493c1",
+    "otisk": "895a917f9a83",
     "kde": [
+     "2026-12-23 22:01 session 38842d04",
      "Gemini „Výklady run“ EqQyeP2WkqFj výměna 56 (2026-12-23)"
     ],
     "nejnizsi_shoda": 1.0,
-    "priznaky": []
+    "priznaky": [
+     "nejistota"
+    ]
    }
   },
   "H243": {
