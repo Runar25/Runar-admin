@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-23 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-32
+**Poslední číslo otázky:** R-34
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -10,7 +10,7 @@
 
 ## Další krok
 - Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
-- Výklady (lab 43): bez obrazu; sféra → napětí → jak to v životě chodí → věta; z pozice čtenáře. Po R-32: na co ukazuje každá runa, táž trojice s otázkou a bez ní, pak trojice s těžkou runou. Sféry Jery a Gebo dělá CODE-v4.
+- Výklady (lab 44): části na sebe reagují (zkouška zpřeházením), 3. osoba, jméno runy nad částí, sféra jen u středu. Po R-33: zadání pro model, táž trojice ve dvou sférách, 6 volání; pak trojice s těžkou runou a s oblastí. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
@@ -19,9 +19,11 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- **R-32** (2026-12-23, lab výkladů 43) Ukazuje Kenaz na chvíli, kdy se něco vyjasní?
+- **R-33** (2026-12-23, lab výkladů 44) Pustit model na Kenaz · Jera · Gebo ve dvou sférách Kenazu, šest volání?
+- **R-34** (tamtéž) Má Gebo zůstat darem bez počítání, jak je v popisu runy, a ne váhou a dluhem podle Gemini?
 
 ## Zodpovězeno
+- **R-32** (na co ukazuje Kenaz) → 2026-12-23 *„je to dobry zacatek“*; zpřesněno: je najednou vidět, co tu už bylo (lab 44).
 - **R-31** (pozice čtenáře, v4) → 2026-12-23 *„ano takhle to fungujre“*. R-26 až R-30 tím padly: prasklina i opisování sféry zamítnuté (lab 43).
 - **R-25** (v2 s jedním ohněm) → ano, lepší než v1 (2026-12-22); zkusit jinou sféru bez plamene (lab 42).
 - **R-24** (směr ukázky v1) → 2026-12-22 *„uz to vypada mnohem lepe“*; runy přes sféry, sladit, co věci představují (lab 41).

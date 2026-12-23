@@ -1654,3 +1654,66 @@ Purpose: each rune first says what it points to, no question asked · Runes: Ken
 > ✦ What has never been said may already be shared.
 
 **Meze:** v4 ani v5 slepý čtenář nečetl · v5 má třikrát *points to* · text předpokládá zátěž (*managing*), bez otázky tak nesedne každému · Gebo počítá s někým blízkým.
+
+## 44. Gemini k v5 (rozhovor MfdlL4vPhvE7, výměny 46–52), moje odpovědi a dvě nové verze (2026-12-23) — čeká na ownera
+Zdroj: https://share.gemini.google/MfdlL4vPhvE7 (52 výměn; 1–45 rozebrané dřív, nové jsou 46–52). Owner sem: *„je to dobry zacatek. probral jsem to cele s gemini. projdi to.
+odpovez sam na otazky silne slabe stranky, porovnej s gemini. jde to jeste lepe?“*
+
+**Owner ke Gemini, doslova:**
+1. (49) *„jmenovani runy neni chyba. ale zkusime i s nejmenovanim runy … i kdyz vymenit point to tak to porad bude pusobyt stejne casem.“*
+2. (51) *„jera a myslenka zni dobre. souhlas.“* · *„nereaguji. taky mi to prijde. jsou hezky napsane ale … ve spreadech bude asi jmeno runy a pod nim vyklad, dalsi jmeno runy a pokracovani az do konce bez toho aby jmeno runy bylo ve vete.“* ·
+   *„gebo - zamykani obecne do vice osob hned na zacatku muze byt problem.“* · *„sfery by meli prave nabidnout slovnim ktery by mekl ne dodrzovat, ale mel by to byt smer kudy jit“* · *„potrebujeme aby to poskladal model“*
+3. (52) *„vytvoris jadro a sfera ho tvaruje. stoji za to otestovat.“* · *„takze 3 osoba pro obecny vyklad a druha pro urcenou oblast? to zni rozumne.“* · *„gebo -jak to udelat lepe zni dobre.“* · *„5. to necham na claude at to posoudi, jak nam to bude zapadat co do systemu.“*
+
+**Zkouška pořadí** (podagent sonnet, zpřeházené části, jistota 1–5): v5 → jakékoli pořadí, 1 · moje S1 → 2 · ukázka Gemini → 2 (pevná jen první věta) · moje S3 → 4.
+Gemini má pravdu, že runy ve v5 nereagují; jeho vlastní ukázka na tom ale není o moc líp.
+**Slepé čtení** (druhý podagent, tři texty bez autora): zapamatoval by si S3 (*a second pair of hands*); nejvíc jako stroj zněla ukázka Gemini (*the exchange inside that rhythm*, *The clarity itself forces nothing, yet it ends the ease*);
+na dobrý den nesedí (*turns the day into an audit*). S1: *what light?*, tři *it* v jedné větě. S3: *could also stop* může pečujícího vyděsit. Opraveno, **opravená znění už nikdo nečetl**.
+
+**Kde má Gemini pravdu:** reakce run; jméno mimo větu; žádných 625 dvojic; „je najednou vidět, co tu už bylo“ místo „vyjasní se“.
+**Kde ne:**
+1. **Gebo jako váha a dluh** (*weighed, uncounted, balance, debt*): ownerův popis říká *„Gebo proto není obchod. Není v ní účetnictví“*; knihovna má u Gebo výstrahu ze zkoušek T3, T4, T4b, že k obchodu sklouzává.
+   Zamykání do dvou lidí řeší týž popis: *„mezi tebou a někým nebo něčím“*, dává se čas, důvěra, pozornost, práce.
+2. **Jeho ukázka opakuje dvě zamítnuté věci:** podmět *Something* a opsanou definici sféry (*at its real size, Nothing new has arrived*).
+3. **Směrový slovník** (3–5 slov pro model): slova ze zadání model opisuje (*agreement* v 5 ze 6, P24; H89: slova klece se modelu nedávají). Směr má nést napětí a to, jak věc v životě chodí.
+4. **Dvojice Ehwaz · Isa** jako povedené: owner je odmítl (karta, řádek 81). Pochválená je jen Berkana · Hagalaz. A sloh trojic P24 je rod, který 2026-12-22 zamítl (T4, *„jen placani“*); bereme mechaniku, ne jazyk.
+5. „85 % kombinací“ není z ničeho změřené.
+
+**Oprava mého tvrzení:** Jera a Gebo návrhy sfér mají, v `knihovna/sfery-vrstvy.json`: Jera „Obrat, který ještě není vidět“, Gebo „Dát“ a „Přijmout“. Chybí jim hesla a schválení.
+
+**Jak karta runy pro model zapadá do systému** (ownerův bod 5):
+| Gemini | máme | co s tím |
+|---|---|---|
+| ohnisko + citlivé místo | heslo oddíl 3: děj sféry a napětí | nic nového, brát odtud |
+| operační sloveso | recept vazeb `docs/postup-zivotni-runa.md` 11, bod 2; heslo oddíl 9 jen po dvojicích | **chybí: jeden řádek na runu „co dělá s tím, co už tu je“** |
+| směrový slovník | heslo oddíl 4 (význam slov pro pisatele) | modelu nedávat |
+| hranice | heslo oddíl 4 (sousední runy) a 11 | nic nového; modelu kladně, zákazy držel hůř (P23) |
+| výjimky dvojic | heslo oddíl 9 | psát, jen když model selže |
+Balíček `zdroje.js` čte schválené oddíly hesla, takže nový soubor není potřeba: do hesla přibude krátký oddíl „ve výkladu“ (jádro · sloveso). Hesla vlastní CODE-v4.
+
+**Dvě nové verze** — táž trojice, dvě sféry středu, dva různé příběhy (n = 1, psáno rukou):
+| rune | core | verb: what it does to what is there |
+|---|---|---|
+| Kenaz (centre) | what was there all along is suddenly seen | S1: a daily doing comes into view · S3: someone's care is behind it |
+| Jera | what grows slowly | lets it settle until nobody asks about it |
+| Gebo | what is given and received, not counted | shows that something was given in it · passes it on |
+
+Label: spread · Kenaz, Jera, Gebo · trio S1 · v6 (tunes v5) · V4 · proposal · package 27f12192ab
+> **Kenaz** — What someone does every day soon goes unnoticed, until one day it is seen.
+>
+> **Jera** — It may never have been meant to last. It was something for now, and it stayed, until it was simply how things are done.
+>
+> **Gebo** — All that time something was being given with it: time, attention, trust. Something may have come back as well.
+>
+> ✦ Giving can go unnoticed, even by the one who gives.
+
+Label: spread · Kenaz, Jera, Gebo · trio S3 · v3 (tunes v2) · V4 · proposal · package 27f12192ab
+> **Kenaz** — What one person takes care of can seem, to everyone else, to run by itself.
+>
+> **Jera** — The longer it runs, the easier it is to forget that anyone is behind it.
+>
+> **Gebo** — Then the work passes into other hands for a while. It is done a little differently, and it still gets done.
+>
+> ✦ Some care is first seen when it changes hands.
+
+**Meze:** S1 je slabší v návaznosti · S3 mluví o dvou lidech, kdo je sám, tomu tolik nesedne · bez nadpisu by v textu nikdo Kenaz nepoznal · model to ještě nepsal.
