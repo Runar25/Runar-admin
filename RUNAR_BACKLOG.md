@@ -582,8 +582,8 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
      Cloudflare doménu aktivoval 20:24 UTC, registr .com i 8.8.8.8 a 9.9.9.9 vrací nové, web 200. Zpět = ns09/ns10.domaincontrol.com; záznamy u GoDaddy nemazat.
      ⚠️ Je-li u GoDaddy vložený DS: před návratem i před vypnutím DNSSEC v Cloudflare NAPŘED smazat DS a den počkat, jinak web, appka i pošta přestanou lidem fungovat.
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-23, owner „email prsel.“)* zkouška pošty po přepnutí: zpráva na runar@, odpověď z ní i přihlašovací kód došly
-   - [ ] DNSSEC: v Cloudflare zapnutý 2026-12-23 (owner „9. ano“), zóna podepsaná; zbývá záznam DS u GoDaddy (owner; hodnoty: `cf dns dnssec get --zone therunekeeper.com`),
-     pak ověřit, že 1.1.1.1 i 8.8.8.8 vrací AD=true
+   - [x] ✅ *(opraveno 2026-12-23 · ověřeno 2026-12-23, owner „9. ano“, „klíč i GoDaddy hotovo“)* DNSSEC: zóna podepsaná, DS u GoDaddy;
+     Google i Cloudflare DNS vrací AD=true pro web, `app.` i MX
    Postup: export zóny z GoDaddy, nízké TTL den předem, zóna na Cloudflare, porovnat import s exportem i s tímhle výpisem, poštovní
    záznamy „DNS only“, přepnout nameservery, ověřit poštu (e-mail do i z runar@, přihlašovací kód z Brevo), pak zapnout DNSSEC v Cloudflare.
    ✅ *(2026-10-21, owner „dkim hotovo“; CODE-tune ověřil DNS: `google._domainkey` TXT `v=DKIM1; k=rsa`, klíč 2048 bit)* Google Workspace
