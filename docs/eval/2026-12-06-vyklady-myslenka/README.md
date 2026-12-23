@@ -1759,3 +1759,46 @@ Label: spread · Kenaz, Jera, Gebo · trio S3 general · v1 (new) · V4 · propo
 > ✦ A little, given again and again, is not little.
 
 **Meze:** psáno rukou, n = 1 na sféru · S1 je abstraktnější než S3 · u truchlícího váznou obě · jak se obecný text liší od textu pro oblast, posoudil jen jeden čtenář.
+
+## 46. Jméno sféry není podstata runy (2026-12-23) — čeká na ownera
+**Owner sem:** *„1. nemyslim si ze jsem to rekl, spis jsem prijal tvoji definici. 3. ty vychazis z toho, ze clovek si urci sferu a tak pouzijes jmeno ze sfery. to je cele. hrozna zktratka! to ma byt definice ne jedno slovo se sfery.“*
+**Owner ke Gemini** (https://share.gemini.google/SdZZOsUzhhk3, 55 výměn, nové 54 a 55): *„je potreba mit vsechno presne popsane a definovane, aby bylo okamzite jasne co to znamena a nedoslo k zamene.“* ·
+*„bavime se o cele rune ne o jednom slove sterym jsme pojmenovali sferu … je to jmeno. ma byt chtlave a napovedet o jake napeti v vykladu pujde. ale to co je podstata runy se to cteni uplne vyhlo.“*
+**Obě verze z oddílu 45 zamítnuté.** Porušily řádek karty „sphere into a sentence“, který jsem sám zapsal.
+
+**Oprava původu (bod 1):** v oddílech 44 a 45 píšu, že „není v ní účetnictví“ napsal owner. Nenapsal: `RUNAR_POPISY_RUN.md` říká, že popisy vznikly promptem *„Udělej mi čtení runy…“*; owner je přijal.
+Správně: přijatá definice Gebo. Vlastní slova ownera ke Gebo jsou jen: nezamykat do dvou lidí.
+
+**Co co znamená:**
+| pojem | co to je | u Kenazu | co se s tím smí |
+|---|---|---|---|
+| podstata runy | celý význam runy, heslo oddíl 2 | co tu bylo celou dobu, začne dávat smysl; nejde to přestat vědět; bez pozornosti to vybledne | z ní se píše |
+| sféra | jeden děj uvnitř podstaty a jeho napětí, heslo oddíl 3 | S1: říct, co člověk pochopil × nechat si to · S3: co stojí se k tomu vracet × co mezitím vybledne | vybírá, o kterém napětí text je |
+| jméno sféry | chytlavé jméno pro appku | *What the Light Shows*, *Keeping the Flame* | slova ani téma se z něj neberou |
+
+**Gemini 54 a 55:** platí: jméno sféry není vstup pro text; plamen byl motivační citát bez napětí. Sám pak správně zkritizoval, že náhrada abstraktními slovy vede k učebnici a že do měkké trojice se nemá tlačit rána.
+Neplatí: „světlo a plamen nejsou podstata Kenazu, jen jména sfér“ — jsou to i slova runy (heslo oddíl 4), jen nestačí. Nabídka pustit model hned: nejdřív musí sedět text, jinak model dostane špatnou definici.
+
+**Zkouška podstaty** (podagent sonnet, osm významů, devět dílů): v plameni z oddílu 45 u dílu Kenaz **„none“**; v prvním znění z podstaty Kenaz poznán 5 a 4 z 5, Jera 5 a 3, Gebo 4 a 5. Pořadí 3 a 2 z 5 (plamen 4).
+**Dvě slepá čtení:** první znění S1 = „textbook“, opsal jsem definici místo toho, jak věc v životě chodí (H231). Přepsané S1 i S3 jsou podle čtenáře dva různé texty, v obou je něco v sázce;
+S3 je nejživější. Po druhém čtení opraveno: *given away* (znělo jako prozradit), *answers make sense*, nejasné *it* a *them*. **Tyto poslední opravy a pořadí přepsaných znění už nikdo neověřil.**
+
+Label: spread · Kenaz, Jera, Gebo · trio S1 general · v2 (replaces v1) · V4 · proposal · package bdc7233246
+> **Kenaz** — Some answers are not new. They were there all along, and once one of them is understood, there is no way back to not knowing it.
+>
+> **Jera** — An answer like that has usually been growing for a long time, out of everything that was looked after and everything that was put off.
+>
+> **Gebo** — Now it can be kept quiet, or it can be given. What is given cannot be taken back, and there is no knowing what will come of it.
+>
+> ✦ What is known can stay unsaid. It cannot become unknown.
+
+Label: spread · Kenaz, Jera, Gebo · trio S3 general · v2 (replaces v1) · V4 · proposal · package bdc7233246
+> **Kenaz** — Understanding fades when nothing is done with it. What was clear once can slip out of sight again.
+>
+> **Jera** — Keeping it alive is slow work. For a long time there may be no sign that the work is changing anything.
+>
+> **Gebo** — So time and patience are given first, with no promise of anything back. That is what makes them a gift, and what makes it hard to go on.
+>
+> ✦ The hardest time to give is before anything shows.
+
+**Meze:** psáno rukou · nic, co by si čtenář rovnou představil, to je cena za výklad bez obrazu a bez osoby · oběma nesedí dobrý den · S3 začíná mírným varováním (*fades*).

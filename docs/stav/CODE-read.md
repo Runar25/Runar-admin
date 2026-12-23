@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-23 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-35
+**Poslední číslo otázky:** R-36
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -10,7 +10,7 @@
 
 ## Další krok
 - Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
-- Výklady (lab 45): obecný výklad = síla runy bez jména a bez osoby; s oblastí = člověk (trio S1 v6, S3 v3). Po R-35 a R-33 model (6 volání), pak trojice s těžkou runou. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
+- Výklady (lab 46): psát z podstaty runy (heslo oddíl 2), sféra vybírá napětí, jméno sféry není zdroj slov. Bez oblasti bez osoby a bez jména runy, s oblastí člověk. Po R-36: trojice s těžkou runou, pak teprve model. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
@@ -19,11 +19,11 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- **R-33** (2026-12-23, lab výkladů 44, 45) Pustit model na Kenaz · Jera · Gebo ve dvou sférách, šest volání? „Ano“ v rozhovoru psal Gemini, owner ne.
-- **R-35** (2026-12-23, lab 45) Má takhle znít obecný výklad, světlo, čas a dar bez osoby?
+- **R-36** (2026-12-23, lab 46) Je v nových dvou verzích podstata Kenazu?
 
 ## Zodpovězeno
-- **R-34** staženo: owner otázce nerozuměl; Gebo zůstává podle jeho popisu (dar, nepočítá se) a nezamyká se do dvou lidí (lab 45).
+- **R-35** (obecný výklad přes světlo a plamen) → 2026-12-23 *„hrozna zktratka! to ma byt definice ne jedno slovo se sfery“* (lab 46). **R-33** (model) staženo, dokud nesedí text.
+- **R-34** staženo; Gebo podle přijaté definice (dar, nepočítá se; věta není ownerova) a nezamyká se do dvou lidí (lab 45, 46).
 - **R-32** (na co ukazuje Kenaz) → 2026-12-23 *„je to dobry zacatek“*; zpřesněno: je najednou vidět, co tu už bylo (lab 44).
 - **R-31** (pozice čtenáře, v4) → 2026-12-23 *„ano takhle to fungujre“*. R-26 až R-30 tím padly: prasklina i opisování sféry zamítnuté (lab 43).
 - **R-22** (oblast ve výkladu jednou, před losováním, nepovinně; Lucerna 1 se už neptá) → owner 2026-12-22 *„zni dobre“*. Karta výkladů, lab 38.5. Číslo 7 z 36 Kompasů s oblastí = ownerovy testy, ne zájem lidí.
