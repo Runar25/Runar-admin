@@ -59,7 +59,8 @@ PRIPADY = [
     ('verify_nic_pred_prihlasenim.js', 'supabase/functions/delete-account/index.ts', 'replace', '    if (authErr || !user) return json({ error: "Invalid session" }, 401);',
      '    await sb.from("bug_reports").insert({ x: 1 });\n    if (authErr || !user) return json({ error: "Invalid session" }, 401);'),
     # 2026-11-24 (CODE-read): kostra čtení — neznámý stav pokusu zastaví commit rejstříku, cizí commit ne
-    ('verify_kostra.js', 'docs/kostra/pokusy.json', 'replace', '"stav": "pou' + 'čení"', '"stav": "hotovo"'),
+    # první stav v rejstříku, ať je jakýkoli (2026-12-23: přesný text přestal být jediný po zavření P23 a P24)
+    ('verify_kostra.js', 'docs/kostra/pokusy.json', 'regex', r'"stav": "[^"]*"', '"stav": "hotovo"'),
 ]
 sys.path.insert(0, R + '/scripts/utils')
 import rychle_kontroly as rk
