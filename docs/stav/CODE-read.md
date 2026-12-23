@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-23 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-38
+**Poslední číslo otázky:** R-39
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -10,7 +10,7 @@
 
 ## Další krok
 - Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
-- Výklady (lab 47): obecný výklad = jedna lidská situace, kterou zná skoro každý, každá runa její jiná strana; píše se z podstaty runy. **Teď:** trojice s těžkou runou stejným způsobem, dvě podoby (jedno téma × další význam až na konci). Teprve pak model. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
+- Výklady (lab 47, 48): obecný výklad = jedna lidská situace, kterou zná skoro každý, každá runa její jiná strana; píše se z podstaty runy. Těžká runa napsaná. Po R-39: další trojice, která nezačíná větou, kterou lidé říkají (ať to není šablona); pak zeptat se na model. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
@@ -19,7 +19,7 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- Žádná otevřená. Příští číslo R-39.
+- **R-39** (2026-12-23, lab 48) Který konec trojice Kenaz · Jera · Hagalaz je lepší: 1 (*The list was just as long…*), nebo 2 (*…asking is harder*)?
 
 ## Zodpovězeno
 - **R-37** → 2026-12-23 *„popisuje to lidske mysleni. zatim asi nejlepsi co jsme udelali“* = ano ke směru. **R-38** staženo, ukážu rovnou.

@@ -1857,3 +1857,34 @@ Výtka o představě stála doslova u v2 (oddíl 46), u v3 je to výtka o prázd
 
 **Gemini SrAtUd0VzHbm (výměny 59 a 60), co je pro výklady:** druh působení (krok × děj × prostor) máme jako skupiny A–D (H212), zkusí se na trojici s těžkou runou · stín, když jedna runa zatlačí druhou na její druhou stranu, sedí s dílem Gebo v S3 v3 ·
 rody run jako „teplota“ výkladu nebrat, významy rodů nemáme doložené · že používáme šablonu *nese → drží → narazí*, už neplatí od oddílu 44. Zbytek (stín, Zrcadlo, Lucerny, runa dne) řeší CODE-v4, lab jádra §35.
+
+## 48. Trojice s těžkou runou: Kenaz · Jera · Hagalaz (2026-12-23) — čeká na ownera (R-39)
+**Zadání:** owner *„pokračuj tou trojicí s těžkou runou“*. Stejný způsob jako oddíl 47: jedna lidská situace, každá runa její jiná strana. Proti S1 v3 se mění jen třetí runa a napětí Kenazu:
+3.1a (jít dál, dokud se to dá unést × zastavit se a vidět, jak velké to je). Jera a Hagalaz z textu Sbírky, dočasně (H179). Dřívější trojice s Hagalazem T4 a T6 (36.3, 39) owner zamítl jako „placani“; zněly všechny stejně (*from outside, uninvited*).
+
+**Dvě podoby** (H242, víc stran runy × další význam až na konci): text je tentýž, liší se jen ✦. Podoba 1 zůstává u tématu, podoba 2 řekne v ✦ další význam těch slov.
+Zahozeno: další význam jako čtvrtý odstavec (*The same words can also mean something else…*) i jako dvě věty na konci Hagalazu. Dva čtenáři nezávisle: katalog výkladů, závěr se odpojí.
+
+**Tři kola, pět podagentů sonnet:**
+| znění | pořadí | poznané runy (1–5) | slepý čtenář |
+|---|---|---|---|
+| 1 (*usually means one more thing … Then something happens that nobody asked for*) | špatně (Jera první), jistota 3 | Kenaz 4 · Jera 3 · Hagalaz 5 | druhé za *everything is fine*; *something happens* prázdné, ✦ slovní hříčka |
+| 2 (*how long the list … Then bad news comes*) | špatně (Jera první), jistota 4 | Kenaz 4 · Jera žádná · Hagalaz 4 | druhé; *Then bad news comes* zní jako předpověď |
+| 3 (*Sometimes bad news comes*) | nezkoušeno | Kenaz 4 · Jera 3 · Hagalaz 5 · ✦1 Kenaz 3 · ✦2 žádná | děje se to v životě, není to hrozba ani následek; ✦2 si člověk spíš zapamatuje, ✦1 drží textu |
+
+Rána nezní jako trest ani v jednom kole. Po třetím kole opraveno: *whatever went well stayed there* → *whatever they did once became theirs to do* · *and that matters* pryč · *list* → *list of things*. **Tohle znění už nikdo nečetl.**
+
+Label: spread · Kenaz, Jera, Hagalaz · trio S1 general · v3 (replaces v2) · V4 · proposal · package d58bab3c36
+> **Kenaz** — Someone is about to say "I'll manage" once more, and notices how long the list of things behind those words has become.
+>
+> **Jera** — The list grew slowly. Each thing on it was small, and whatever they did once became theirs to do.
+>
+> **Hagalaz** — Sometimes bad news comes in the middle of it, and the whole list has to wait. Some things on it fall apart. Others go on with nobody looking after them.
+>
+> ✦ The list was just as long before anyone looked at it.
+
+Label: spread · Kenaz, Jera, Hagalaz · trio S1 general · v4 (tunes v3) · V4 · proposal · package d58bab3c36
+Stejný text, jiný konec:
+> ✦ Sometimes "I'll manage" only means that asking is harder.
+
+**Meze:** psáno rukou, n = 1 · *everything is fine* zůstává v obou srovnáních první · ✦2 nenese středovou runu (H160) · nezabere na dobrý den a při učení o samotě · oba nejlepší výklady stojí na větě, kterou lidé říkají; **dvakrát totéž je už šablona**, příští situace má začínat jinak než výrokem.
