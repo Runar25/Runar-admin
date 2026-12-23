@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-23 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-38
+**Poslední číslo otázky:** V-39
 
 ## Cíl
 - Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
@@ -22,6 +22,7 @@
 - Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
+- **V-39** (2026-12-23, owner: „jedna session nad všemi, kontrolovat a zapisovat“) Mám místo stálé dohlížející session zkusit na týden přehled otázek (`lane.py --prehled`) a čerstvého kontrolora textů? Podklad: z 25 selhání 20 „pravidlo bylo, nepoužilo se“, 1 nejasné rozdělení práce; zapisovat má dál jen vlastník.
 - **V-38** (2026-12-23, lab §37) Má kontrola zpráv zastavit nové znění textu, u kterého není vedle vidět to předchozí?
 - **V-37** (2026-12-23, #220, #230, #231, lab §36) Platí tužka jako hotové Zrcadlo a sedí vedle ní nová lžíce a nový písek?
 
