@@ -79,7 +79,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD28** obraz v bance posouvá význam runy jinam (čepel u Kenaz, chléb jako sdílení u Fehu) ← obraz napsaný mimo známý smysl runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 2 (posl. 2026-09-22)
 - **VD29** z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo slovníková, neplyne z obrazu ← věta esence („what the rune does“) a slovo významu bez vazby na to, co obraz ukazuje (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 16 (posl. 2026-12-09)
 
-Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P06 (čeká na ownera) · P11 (přijato) · P14 (čeká na ownera) · P15 (čeká na ownera) · P20 (čeká na ownera) · P22 (připraveno) · P23 (čeká na ownera) · P24 (čeká na ownera)
+Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P06 (čeká na ownera) · P11 (přijato) · P14 (čeká na ownera) · P15 (čeká na ownera) · P20 (čeká na ownera) · P22 (připraveno) · P23 (poučení) · P24 (poučení)
 
 ### K3 Dopad (věta 3)
 
@@ -109,7 +109,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD30** oblast se s obrazem tluče, stojí doslova jako štítek, promítne se jen názvem, nebo čtení na oblast neodpoví ← podoba oblasti × obraz se nelosují spolu; znění podoby oblasti se přebírá doslova (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: kombinace · hlášení 16 (posl. 2026-11-19)
 - **VD31** věta bez vlastní funkce: opakuje předchozí, vata, osobní propojení jen přebírá slova oblasti ← role vět 2–4 se v zadání překrývají (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: model · hlášení 7 (posl. 2026-12-04)
 
-Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P08 (nápad) · P09 (připraveno) · P10 (čeká na ownera) · P11 (přijato) · P16 (čeká na ownera) · P19 (čeká na ownera) · P20 (čeká na ownera) · P23 (čeká na ownera) · P24 (čeká na ownera)
+Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P08 (nápad) · P09 (připraveno) · P10 (čeká na ownera) · P11 (přijato) · P16 (čeká na ownera) · P19 (čeká na ownera) · P20 (čeká na ownera) · P23 (poučení) · P24 (poučení)
 
 ### K4 Otevření (věta 4)
 
@@ -136,7 +136,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD18** „Where in your life …“ na začátku každé otázky ← model si šablonu vytvoří sám (pokus P04) · otevřené · vzniká: model · hlášení 1 (posl. 2026-12-03)
 - **VD32** konec nic neříká nebo jen opakuje obraz ← tvar konce bez vazby na význam runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 4 (posl. 2026-12-04)
 
-Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P11 (přijato) · P17 (čeká na ownera) · P23 (čeká na ownera) · P24 (čeká na ownera)
+Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P11 (přijato) · P17 (čeká na ownera) · P23 (poučení) · P24 (poučení)
 
 ### K5 Myšlenka ✦ (věta mimo 4 věty)
 
@@ -317,8 +317,6 @@ Jak s kterým vstupem model pracuje (kolik převezme, do které věty, co si v o
 | P19 | 2026-11-24 | Cesty pro všech 25 run (návrh z ownerových popisů) | K3 | — | v1: volba 10 run, postoj 14, prázdná runa bez cest; v2 (cesty-25-run-v2): bez rad, sousedé se nepřekrývají, cesta ≤ 12 slov, místo: věta 3 u 22 run, Perth a Dagaz věta 4, Gebo obojí; citace 131/131 z RUNAR_POPISY_RUN.md | 2026-11-24 „udělej návrh pro ostatní runy“ | owner posoudí v2; pak čtení s rozcestníkem (Gebo, Raidho, Hagalaz) — cesty podat jako zdroj, ne jako věty (sol opisuje) |
 | P20 | 2026-11-24 | Moderní význam runy v hlavičce + stín jako zdroj pro větu 3 | K2 K3 | 1× (posl. 2026-11-24, část zpětně) | stín ve větě 3 vlastními slovy 3/3 (Fehu „Kept close, that value may have little room to serve anyone“, Gebo „a gift can begin to feel like a debt“); moderní význam zúžil větu 2 parafrází („can pass from hand to hand“); Hagalaz opsal „old order“ a „beyond your control“ ze zadání; ⚠️ moderní význam a stín vzaty z neověřené tabulky GPT (docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md, intake) — výsledek platí jen pro tvar zápisu, ne pro obsah významů | 2026-11-24 „moderní významy bych chtěl vidět ve čtení a také stín“ | napřed ověřit moderní významy 25 run (owner 2026-11-25); srovnání s produkcí až potom |
 | P21 | 2026-11-24 | Los úhlu jen z úhlů, které obraz unese (značky obraz × úhel) | K1 | — | past 7/25 (28 %) × kryto 1/19 (5 %) přidaných věcí; v bance kryto 39 % kombinací, 11 obrazů neunese žádný úhel | 2026-11-24 „7. ano“ (audit) · „některé obrazy potřebují možná i jiný pohled úhlu“ | owner rozhodne o návrhu; pak sol test kryto × past na stejných obrazech (potřebuje nový klíč) |
-| P23 | 2026-12-16 | Výklad tří run od modelu: nese · drží · narazí, bez obrazu (gpt-6-sol) | K2 K3 K4 | 1× (posl. 2026-12-16) | pořadí nese → drží → úder → otázka model drží 6/6, obraz 0/6, útěcha 0/3; ale čtenář je podmětem a dostane vymyšlenou situaci 6/6 („Your decision is stalled“) — 4J2; otázky 6/6 „What …“. Lab výkladů oddíl 32 | 2026-12-16 „navrhni jak ma vypadat tohle cteni a zavolame API. at vidim jak to zni od modelu“ | zadání kladně: podmětem je síla středu, třetí osoba; znovu 6 volání po ownerově ano |
-| P24 | 2026-12-16 | Výklad tří run od modelu, druhé kolo: podmět = síla středu, cena ze srážky, los tvaru konce (gpt-6-sol) | K2 K3 K4 | 1× (posl. 2026-12-16) | you/your 0/6 (P23 6/6); konce různé tvarem 6/6; cena u Isy obecná 3/3; příklad „agreement“ ze zadání opsán 5/6. Lab výkladů oddíl 34 | 2026-12-16 „6. ano, pusť to“ | zadání bez příkladu slova; cena u těžkého středu jako to, co je v sázce u těchto sil |
 
 ## Pokusy: připraveno
 
@@ -348,6 +346,8 @@ Jak s kterým vstupem model pracuje (kolik převezme, do které věty, co si v o
 | id | od | pokus | části | běhy | výsledek | owner | dál |
 |---|---|---|---|---|---|---|---|
 | P02 | 2026-11-17 | Kenaz s telefonem a bez něj | K1 | 2× (posl. 2026-11-17, část zpětně) | bez telefonu model doplní oheň a krb 3/3 — slovo drží scénu v dnešku | 2026-11-17 „zajímavé“ | — |
+| P23 | 2026-12-16 | Výklad tří run od modelu: nese · drží · narazí, bez obrazu (gpt-6-sol) | K2 K3 K4 | 1× (posl. 2026-12-16) | pořadí nese → drží → úder → otázka model drží 6/6, obraz 0/6, útěcha 0/3; ale čtenář je podmětem a dostane vymyšlenou situaci 6/6 („Your decision is stalled“) — 4J2; otázky 6/6 „What …“. Lab výkladů oddíl 32 | 2026-12-16 „navrhni jak ma vypadat tohle cteni a zavolame API. at vidim jak to zni od modelu“ | překonáno laby výkladů 36–47 (2026-12-23), ownera se to už neptá; tehdy: zadání kladně: podmětem je síla středu, třetí osoba; znovu 6 volání po ownerově ano |
+| P24 | 2026-12-16 | Výklad tří run od modelu, druhé kolo: podmět = síla středu, cena ze srážky, los tvaru konce (gpt-6-sol) | K2 K3 K4 | 1× (posl. 2026-12-16) | you/your 0/6 (P23 6/6); konce různé tvarem 6/6; cena u Isy obecná 3/3; příklad „agreement“ ze zadání opsán 5/6. Lab výkladů oddíl 34 | 2026-12-16 „6. ano, pusť to“ | překonáno laby výkladů 36–47 (2026-12-23), ownera se to už neptá; tehdy: zadání bez příkladu slova; cena u těžkého středu jako to, co je v sázce u těchto sil |
 
 ## Pokusy: odloženo
 

@@ -10,7 +10,7 @@
 
 ## Další krok
 - Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
-- Výklady (lab 47): obecný výklad = jedna lidská situace, kterou zná skoro každý, každá runa její jiná strana; píše se z podstaty runy, jméno sféry není zdroj slov. Po R-37: trojice s těžkou runou stejným způsobem, pak teprve model. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
+- Výklady (lab 47): obecný výklad = jedna lidská situace, kterou zná skoro každý, každá runa její jiná strana; píše se z podstaty runy. **Teď:** trojice s těžkou runou stejným způsobem, dvě podoby (jedno téma × další význam až na konci). Teprve pak model. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
@@ -19,13 +19,13 @@
 - Významy run do výkladu jen z balíčku `zdroje.js` (schválené řádky hesel), nikdy z labu.
 
 ## Otázky ownerovi
-- **R-37** (2026-12-23, lab 47) Má obecný výklad vycházet z jedné věty nebo chvíle, kterou zná skoro každý, jako „everything is fine“?
-- **R-38** (tamtéž) Ukázat na stejné trojici i možnost, kde další význam zazní až na konci výkladu?
+- Žádná otevřená. Příští číslo R-39.
 
 ## Zodpovězeno
+- **R-37** → 2026-12-23 *„popisuje to lidske mysleni. zatim asi nejlepsi co jsme udelali“* = ano ke směru. **R-38** staženo, ukážu rovnou.
 - **R-36** (podstata Kenazu ve v2) → 2026-12-23 ke Gemini *„zatim si mysklim, ze nejlepsi cteni co jsme udelali. jak to udelat jeste lepe?“*, směr přes lidské situace (lab 47).
 - **R-35** (obecný výklad přes světlo a plamen) → 2026-12-23 *„hrozna zktratka! to ma byt definice ne jedno slovo se sfery“* (lab 46). **R-33** (model) staženo, dokud nesedí text.
-- **R-34** staženo; Gebo podle přijaté definice (dar, nepočítá se; věta není ownerova) a nezamyká se do dvou lidí (lab 45, 46).
+- **R-34** staženo; Gebo se nezamyká do dvou lidí (lab 45, 46).
 - **R-32** (na co ukazuje Kenaz) → 2026-12-23 *„je to dobry zacatek“*; zpřesněno: je najednou vidět, co tu už bylo (lab 44).
 - **R-31** (pozice čtenáře, v4) → 2026-12-23 *„ano takhle to fungujre“*. R-26 až R-30 tím padly: prasklina i opisování sféry zamítnuté (lab 43).
 - **R-22** (oblast ve výkladu jednou, před losováním, nepovinně; Lucerna 1 se už neptá) → owner 2026-12-22 *„zni dobre“*. Karta výkladů, lab 38.5.

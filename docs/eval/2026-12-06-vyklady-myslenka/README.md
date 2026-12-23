@@ -1849,3 +1849,11 @@ Label: spread · Kenaz, Jera, Gebo · trio S3 general · v3 (replaces v2) · V4 
 
 **Meze:** psáno rukou, n = 1 · S1 na opravdu dobrý den nezabere a hůř sedí na učení o samotě · díl Gebo v S1 počítá s druhým člověkem (na konci, ne na začátku) · jestli model takovou situaci najde sám, se neví; zkouška u single (lab jádra §34)
 říká, že ze čtení ji najít umí, ale začíná pořád stejně (*People often…*).
+
+**Owner 2026-12-23 večer sem, bod 6:** *„ty rikas co by si predstavil ale popisuje to lidske mysleni. zatim asi nejlepsi co jsme udelali.“* Bod 6 je v mé zprávě výčet slabých míst v3.
+Jak tomu rozumím: slabina „není tam nic, co by si člověk představil“ mu nevadí, protože text popisuje, jak lidé přemýšlejí, a to je dobře. Beru to jako **ano ke směru (R-37)**, ne jako schválení obou textů.
+Výtka o představě stála doslova u v2 (oddíl 46), u v3 je to výtka o prázdném *what matters*; které dvojice se týká, není jisté, směr z toho plyne stejný.
+**R-38 staženo:** další význam až na konci ukážu rovnou na příští trojici, ptát se na to netřeba.
+
+**Gemini SrAtUd0VzHbm (výměny 59 a 60), co je pro výklady:** druh působení (krok × děj × prostor) máme jako skupiny A–D (H212), zkusí se na trojici s těžkou runou · stín, když jedna runa zatlačí druhou na její druhou stranu, sedí s dílem Gebo v S3 v3 ·
+rody run jako „teplota“ výkladu nebrat, významy rodů nemáme doložené · že používáme šablonu *nese → drží → narazí*, už neplatí od oddílu 44. Zbytek (stín, Zrcadlo, Lucerny, runa dne) řeší CODE-v4, lab jádra §35.
