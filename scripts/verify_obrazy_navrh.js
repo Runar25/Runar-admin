@@ -334,7 +334,7 @@ function vetyDeje(radky, plany) {
   const ven = [];
   for (const [runa, obr] of Object.entries(plany || {})) for (const [klic, x] of Object.entries(obr)) {
     const r = radky.find((q) => q[0] === runa && q[12] === klic);
-    if (r) (x.pokr || [x]).forEach((k, i) => ven.push({ id: runa + '|' + klic + '|' + i, v1: r[3], v3: k.z3 }));
+    if (r) ven.push({ id: runa + '|' + klic + '|0', v1: r[3], v3: x.v3 });
   }
   return ven;
 }

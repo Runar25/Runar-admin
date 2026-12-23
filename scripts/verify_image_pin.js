@@ -106,15 +106,15 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
 {
   const SF = vm.runInContext('SFERY_RUN', S), K = runa('Kenaz'), UI = vm.runInContext('UI_TEXT', S);
   const ANG = { en: vm.runInContext('READING_ANGLES', S), is: vm.runInContext('READING_ANGLES_IS', S) };
-  const sfRady = IM.filter((r) => r[0] === 'Kenaz' && r[11] && SF.Kenaz[r[11]] && !S._imgVypnuto(r));   // řízené sféry (SFERY_RUN); obraz s plánem vět (13. sloupec) tu jen IS, jeho EN hlídá oddíl 7
+  const sfRady = IM.filter((r) => r[0] === 'Kenaz' && r[11] && SF.Kenaz[r[11]] && !S._imgVypnuto(r));   // řízené sféry (SFERY_RUN); obraz se stálým čtením (13. sloupec) tu v EN s otázkou tazatele, bez otázky ho hlídá oddíl 7
   let uhel = 0, konec = 0, mysl = 0, draws = 0, n = 0, otRuny = 0;
   const uhlyVidene = {};
   for (const row of sfRady) {
     vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
     const sf = SF.Kenaz[row[11]];
-    for (const L of row[12] ? ['is'] : ['en', 'is']) for (let i = 0; i < 12; i++) {
+    for (const L of ['en', 'is']) for (let i = 0; i < 12; i++) {
       n++;
-      const p = S.buildReadingPrompt(u(''), K, L, []) + S._promptKonec('SINGLE', [K], L, true);
+      const p = S.buildReadingPrompt(Object.assign(u(''), { question: row[12] && L === 'en' ? 'What now?' : '' }), K, L, []) + S._promptKonec('SINGLE', [K], L, true);
       const d = S._promptDraws(p, L) || {};
       if (sf.uhly.indexOf(d.angle) === -1) uhel++;
       (uhlyVidene[row[11]] = uhlyVidene[row[11]] || new Set()).add(d.angle);
@@ -126,13 +126,13 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
     }
   }
   const vsechny = Object.keys(uhlyVidene).every((k) => uhlyVidene[k].size === SF.Kenaz[k].uhly.length);
-  rekni(sfRady.length >= 3 && !uhel && vsechny, 'sféra → úhel jen z její sady (' + sfRady.length + ' obrazů, s plánem vět jen IS, ' + n + ' zadání; každá sféra prošla všechny své úhly)');
+  rekni(sfRady.length >= 3 && !uhel && vsechny, 'sféra → úhel jen z její sady (' + sfRady.length + ' obrazů, se stálým čtením v EN s otázkou, ' + n + ' zadání; každá sféra prošla všechny své úhly)');
   rekni(!konec, 'sféra → za tvarem konce věta sféry (' + n + '/' + n + ')');
   rekni(!otRuny, 'sféra → v konci není otázka runy z Kolekce (' + otRuny + ' z ' + n + ')');
   rekni(!mysl, 'sféra → ✦ ze zdroje sféry (S2, S3), S1 z Kolekce[0]');
   rekni(!draws, 'prompt_draws nese sfera, sfera_runa a sfera_mysl');
   // bez sféry beze změny: jiná runa, a Kenaz ve spreadu (sféra řídí jen single)
-  vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(sfRady.find((r) => r[11] === 'S2' && !r[12])), vyz: '' } }) + ';', S);
+  vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(sfRady.find((r) => r[11] === 'S2')), vyz: '' } }) + ';', S);
   const pF = S.buildReadingPrompt(u(''), runa('Fehu'), 'en', []) + S._promptKonec('SINGLE', [runa('Fehu')], 'en', true);
   const dF = S._promptDraws(pF, 'en') || {};
   const pN = S.buildNornsPrompt(u(''), ['Fehu', 'Isa', 'Kenaz'].map(runa), 'en', []) + S._promptKonec('NORNS', ['Fehu', 'Isa', 'Kenaz'].map(runa), 'en', true);
@@ -148,7 +148,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   //   (štítek přidaný do SFERY_RUN je legitimní změna — obraz pak přejde do řízených výš).
   // 2026-12-20 (H206): Kenaz má v appce jen sféry hesla S1–S3, takže skutečný obraz se štítkem mimo SFERY_RUN už není — test by neměl na čem běžet.
   //   Proto si jeden podstrčí: kopie obrazu S2 bez plánu se štítkem S9 a vlastním začátkem věty; po testu se z RUNE_IMAGES zase odebere.
-  const vzor = IM.find((r) => r[0] === 'Kenaz' && r[11] === 'S2' && !r[12] && !S._imgVypnuto(r));
+  const vzor = IM.find((r) => r[0] === 'Kenaz' && r[11] === 'S2' && !S._imgVypnuto(r));
   const podstrceny = vzor && Object.assign(vzor.slice(), { 2: 'Prófunarmynd utan kúlnanna: ' + vzor[2], 3: 'Test image outside the spheres: ' + vzor[3], 11: 'S9', 12: '' });
   if (podstrceny && !IM.some((r) => r[0] === 'Kenaz' && r[11] && !SF.Kenaz[r[11]] && !S._imgVypnuto(r))) IM.push(podstrceny);
   const volne = IM.filter((r) => r[0] === 'Kenaz' && r[11] && !SF.Kenaz[r[11]] && !S._imgVypnuto(r));
@@ -165,62 +165,55 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   }
   { const ix = IM.indexOf(podstrceny); if (ix !== -1) IM.splice(ix, 1); }
   rekni(volne.length >= 1 && !vVada, 'sféra bez řízení (štítek mimo SFERY_RUN): ' + volne.length + ' obrazů × EN/IS, ' + vN + ' zadání — bez věty a ✦ sféry, slovo významu v zadání, štítek v READING COMPOSITION');
-  // 7) 2026-12-04 (owner 20:56 „1. zkusime to. 2. ano“, DECISIONS 2026-12-04 (3)): obraz s řádkem v SFERY_VETY dostane v EN věty 1–4 ze zdrojů
-  //    sféry — každý pokyn plánu doslova jednou, žádný úhel, žádný rámec esence, žádný tvar konce z losu ani otázka runy, bez věty o druhém
-  //    obrazu, ✦ z Kolekce, prompt_draws nese vety a obraz. IS téhož obrazu a obrazy bez řádku plánu beze změny (úhel ano, plán ne).
-  //    Mutace 2026-12-04: _vetyPlan vždy null → FAIL · _vetyPlan i pro IS → FAIL · úhel u plánu ponechán → FAIL.
+  // 7) 2026-12-23 (owner H238 „zatim jdeme staticky, at muzeme dokoncit kenaz“): obraz Kenazu má v EN bez otázky celé čtení napsané předem
+  //    (SFERY_VETY). Hlídá: každý zapnutý obraz Kenazu má své čtení · text a ✦ stojí v zadání doslova a právě jednou · nic, co by modelu řeklo text
+  //    změnit (úhel, pravidla obrazu, délka, oblast, hledání, záměr, jméno) · věta 2 se jménem runy jednou ze čtyř, jen kde je napsaná ·
+  //    prompt_draws nese obraz, klíč a jméno · s otázkou tazatele, islandsky a u jiné runy běžná cesta. Do v5.59 tu byl plán vět ze zdrojů (H226).
+  //    Mutace 2026-12-23 (scripts/protipriklady.py): i pro IS · i s otázkou · jméno pokaždé · ✦ ne ze stálého čtení · rekvizita obrazu v ✦.
   const VP = vm.runInContext('SFERY_VETY', S), VT = vm.runInContext('SFERY_VETY_POKYN', S).en;
-  const KONCE = [].concat(vm.runInContext('ENDING_OPEN', S), vm.runInContext('ENDING_HEAVY', S));
-  const planRady = IM.filter((r) => r[0] === 'Kenaz' && r[12] && VP.Kenaz && VP.Kenaz[r[12]] && !S._imgVypnuto(r));
-  rekni(IM.every((r) => !r[12] || (VP[r[0]] && VP[r[0]][r[12]])) && Object.keys(VP.Kenaz).every((k) => IM.filter((r) => r[12] === k).length === 1),
-    'klíč plánu vět (13. sloupec) ↔ SFERY_VETY: každý obraz má svůj plán a každý plán právě jeden obraz');
+  const zapnute = IM.filter((r) => r[0] === 'Kenaz' && !S._imgVypnuto(r));
+  rekni(IM.every((r) => !r[12] || (VP[r[0]] && VP[r[0]][r[12]])) && Object.keys(VP.Kenaz).every((k) => zapnute.filter((r) => r[12] === k).length === 1) && zapnute.every((r) => r[12]),
+    'stálá čtení ↔ obrazy: každý z ' + zapnute.length + ' zapnutých obrazů Kenazu má právě jedno čtení a naopak');
   const pocet = (p, t) => p.split(t).length - 1;
-  let pVada = 0, plN = 0, isVada = 0, pokrVada = 0, pokrN = 0, otazN = 0;
-  // Klec slovníku (owner 2026-12-06): u řádku s pokračováním nesmí napětí ani zdroj ✦ nést podstatné jméno obrazu nebo pokračování.
-  // 2026-12-22 (H127, H224): z2 naopak stojí v obraze a jmenuje runu — do té doby tu byla v zákazu a věta 2 utíkala k lidem.
-  const REKV = /\b(fire|flame|wood|driftwood|beach|boot|sand|grain|stone|palm|warmth|feed\w*|alive|kettle|whistle|stove|pencil|paper|candle|flame|church)\b/i;
-  for (const row of planRady) {
-    const z = VP.Kenaz[row[12]];
-    const plan = (k) => [VT.v1, VT.v2.replace('{Z}', z.z2).replace('{R}', 'Kenaz'), (z.pokr ? VT.v3p : VT.v3).replace('{Z}', k.z3), VT.v4.replace('{N}', k.n)];
-    const varianty = (z.pokr || [z]).map(plan), padlo = [];
-    Object.keys(st).filter((k) => k.indexOf('seasonbag_pokr_') === 0).forEach((k) => delete st[k]);   // sáček načatý oddílem 6 by posunul kola (3 pokračování)
-    if (!z.mysl || REKV.test(z.mysl)) { pokrVada++; console.log('  ✦ bez zdroje sféry nebo s rekvizitou: ' + row[12]); }   // 2026-12-07 (hlášení 6fdc986d: ✦ z Kolekce pořád o kroku před sebou)
-    if (z.pokr && [z.mysl || '', z.otaz || ''].concat(z.pokr.map((k) => k.n)).some((t) => REKV.test(t))) { pokrVada++; console.log('  rekvizita obrazu mimo obraz: ' + row[12]); }
-    if (!/\bKenaz\b/.test(z.z2)) { pokrVada++; console.log('  věta 2 nejmenuje runu v obraze: ' + row[12]); }
+  // Klec slovníku (owner 2026-12-06): věta 2 ani ✦ nenese věc z obrazu (karta myslenka: význam bez obrazu). „warmth“ v ✦ konce večera je pocit, ne věc.
+  const REKV = /\b(fire|flame|wood|driftwood|beach|boot|sand|grain|stone|palm|kettle|whistle|stove|pencil|paper|candle|church|cup|tea|torch|path|spoon|knife|knot|log)\b/i;
+  const BEZNE = /READING ANGLE|THE ESSENCE LINE|THE IMAGE|^IMAGE — |short sentences|Length, once more|by name once|Kuky|land on |NO COLD READING/m;
+  // 2026-12-23: pravidla pro každý text Rúnara (kostra/pravidla-textu.json, applies_to „all“) — hesla run hlídá verify_pravidla_textu.js, texty v kódu
+  // nehlídal nikdo: otázka hrnku nesla „tomorrow“ (T09) a zastavil ji až opis v hesle.
+  const PRAV = JSON.parse(fs.readFileSync(path.join(D, '../kostra/pravidla-textu.json'), 'utf8')).rules.filter((r) => (r.applies_to || []).includes('all'))
+    .flatMap((r) => (r.patterns || []).map((x) => [r.id, new RegExp(x, 'i')]));
+  const poruseno = (row, z) => [row[3], ...z.v2, z.jmeno, z.v3, z.v4, z.mysl].filter(Boolean).flatMap((t) => PRAV.filter(([, x]) => x.test(t)).map(([i]) => i + ' „' + t + '“'));
+  rekni(PRAV.length > 0 && poruseno([0, 0, 0, 'How will it look tomorrow?'], { v2: [] }).length === 1, 'pravidla pro texty: ' + PRAV.length + ' vzorů, zkušební věta s „tomorrow“ padá');
+  let dataVada = 0, stVada = 0, stN = 0, jmN = 0, otVada = 0, isVada = 0;
+  const vse = { name: 'Kuky', area: 'Inner Growth', seeking: vm.runInContext('SEEKS', S).en[0], intention: vm.runInContext('INTENTIONS', S).en[0], question: '' };
+  const zadani = (kdo, r, L) => S.buildReadingPrompt(kdo, r, L, []) + S._promptKonec('SINGLE', [r], L, true);
+  for (const row of zapnute) {
+    const z = VP.Kenaz[row[12]] || { v2: [] }, por = poruseno(row, z);
+    if (por.length) { dataVada++; console.log('  pravidlo pro texty: ' + row[12] + ' ' + por.join(' · ')); }
+    if (!z.v2.length || z.v2.length > 2 || z.v2.some((t) => /Kenaz/.test(t) || REKV.test(t)) || (z.jmeno && !/^Kenaz /.test(z.jmeno)) || !/\?$/.test(z.v4) || !/\.$/.test(z.v3)
+      || !z.mysl || REKV.test(z.mysl) || z.mysl.split(' ').length > 12) { dataVada++; console.log('  data čtení: ' + row[12]); }
     vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
-    for (let i = 0; i < 6; i++) {
-      plN++;
-      const p = S.buildReadingPrompt(u(''), K, 'en', []) + S._promptKonec('SINGLE', [K], 'en', true);
-      const d = S._promptDraws(p, 'en') || {};
-      const sedi = varianty.map((v) => v.every((x) => pocet(p, x) === 1));
-      // 2026-12-20 (H205, H206): písek má dvě znění TÉHOŽ napětí (podskupina obrazu, v nabídce vždy jen jedno) — stejné n tu není cizí pokračování.
-      const vybrane = (z.pokr || [])[sedi.indexOf(true)] || {};
-      const jina = (z.pokr || []).some((k, j) => !sedi[j] && (p.indexOf(k.z3) !== -1 || (k.n !== vybrane.n && p.indexOf(k.n) !== -1)));   // druhé pokračování v zadání být nesmí
-      if (z.pokr) { pokrN++; padlo.push(d.vety_pokr); if (jina || d.vety_pokr !== sedi.indexOf(true) || (z.mysl && (d.vety_mysl !== 1 || pocet(p, z.mysl) !== (vybrane.konec ? 0 : 1)))) pokrVada++;
-        // 2026-12-22 (H226): pokračování, které děj uzavře (konec), dává ✦ otázku; otevřené výrok — nikdy obojí, a tvar stojí i v pokynu
-        const o = !!vybrane.konec; if (o) otazN++;
-        if ((o && !z.otaz) || (z.otaz && pocet(p, z.otaz) !== (o ? 1 : 0)) || !!d.vety_otaz !== o || /as one open question, and end there/.test(p) !== o || /as something noticed about how things go, and end there/.test(p) === o) pokrVada++; }
-      if (d.vety_mysl !== 1 || /turn it toward the seeker|grown from what/.test(p) || !/and end there\./.test(p)) pokrVada++;   // 2026-12-07 (fa8567cd „including you“)
-      // 2026-12-22: nevyplněné {R}/{Z}/{N} v hotovém zadání (pokyn měl {R} dvakrát, replace vymění jen první) — srovnání s plánem to nevidělo
-      const spatne = /\{[A-Z]\}/.test(p) || sedi.filter(Boolean).length !== 1 || /READING ANGLE/.test(p) || /THE ESSENCE LINE/.test(p)
-        || KONCE.some((k) => p.indexOf(k) !== -1) || /grow out of the rune's question/.test(p) || /A second picture earns its place/.test(p)
-        || (p.indexOf(UI.en.coll_rune.Kenaz[0]) === -1) !== !!z.mysl || d.vety !== row[12] || d.vety_runa !== 'Kenaz' || typeof d.angle === 'number'
-        || d.image !== row[3].replace(/\.$/, '');
-      if (spatne) pVada++;
-      const pi = S.buildReadingPrompt(u(''), K, 'is', []) + S._promptKonec('SINGLE', [K], 'is', true);
-      const di = S._promptDraws(pi, 'is') || {};
-      if (varianty.some((w) => w.some((v) => pi.indexOf(v) !== -1)) || (z.mysl && pi.indexOf(z.mysl) !== -1) || di.vety || typeof di.angle !== 'number') isVada++;
+    Object.keys(st).filter((k) => k.indexOf('seasonbag_veta2_') === 0).forEach((k) => delete st[k]);
+    const v2 = z.v2.concat(z.jmeno || []), padlo = [];
+    for (let i = 0; i < 8; i++) {
+      stN++;
+      const p = zadani(i % 2 ? vse : u(''), K, 'en'), d = S._promptDraws(p, 'en') || {};
+      const kt = v2.findIndex((v) => pocet(p, VT + '\nTEXT — ' + [row[3], v, z.v3, z.v4].join(' ') + '\n') === 1);
+      const jm = kt !== -1 && v2[kt] === z.jmeno; padlo.push(v2[kt]); if (jm) jmN++;
+      if (kt === -1 || BEZNE.test(p) || pocet(p, 'this line word for word: ' + z.mysl) !== 1 || pocet(p, z.mysl) !== 1 || !/JSON array/.test(p)
+        || d.vety !== row[12] || d.vety_runa !== 'Kenaz' || d.vety_jmeno !== (jm ? 1 : 0) || d.vety_mysl !== 1 || d.image !== row[3].replace(/\.$/, '') || d.thought !== 1 || d.kws !== row[5]) stVada++;
+      if (jm && vm.runInContext('_imgHotove', S) === null) stVada++;
+      const po = zadani(Object.assign({}, vse, { question: 'What now?' }), K, 'en');
+      if (po.indexOf(VT) !== -1 || po.indexOf('word for word') !== -1 || !/READING ANGLE/.test(po) || !/Length, once more/.test(po) || po.indexOf('What now?') === -1 || (S._promptDraws(po, 'en') || {}).vety) otVada++;
+      const pi = zadani(u(''), K, 'is');
+      if (pi.indexOf(VT) !== -1 || pi.indexOf(z.v3) !== -1 || (S._promptDraws(pi, 'is') || {}).vety || typeof (S._promptDraws(pi, 'is') || {}).angle !== 'number') isVada++;
     }
-    if (z.pokr) for (let j = 0, k = z.pokr.length; j + k <= padlo.length; j += k) if (new Set(padlo.slice(j, j + k)).size !== k) pokrVada++;   // sáček: v každém kole všechna pokračování
+    for (let j = 0; j < 8; j += 4) { const c = padlo.slice(j, j + 4); if (c.filter((x) => x === z.jmeno).length !== (z.jmeno ? 1 : 0) || z.v2.some((v) => c.indexOf(v) === -1)) stVada++; }
   }
-  rekni(pokrN >= 12 && otazN * 4 >= pokrN && !pokrVada, 'obraz na části (pokr): ' + pokrN + ' zadání (✦ otázka ' + otazN + ') — vždy právě jedno pokračování se svým napětím, střídá se, ✦ ze zdroje sféry, rekvizity obrazu jen v obraze a pokračování (vadných ' + pokrVada + ')');
-  // obraz bez řádku plánu (S3) a jiná runa: žádná věta plánu, úhel z losu
-  vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(sfRady.find((r) => r[11] === 'S3')), vyz: '' } }) + ';', S);
-  const pS3 = S.buildReadingPrompt(u(''), K, 'en', []) + S._promptKonec('SINGLE', [K], 'en', true);
-  const pFe = S.buildReadingPrompt(u(''), runa('Fehu'), 'en', []) + S._promptKonec('SINGLE', [runa('Fehu')], 'en', true);
-  const bezPlanu = [pS3, pFe].every((p) => /READING ANGLE/.test(p) && p.indexOf(VT.v1) === -1 && !/Your source: "/.test(p) && !(S._promptDraws(p, 'en') || {}).vety);
-  rekni(planRady.length >= 6 && !pVada && !isVada && bezPlanu,
-    'plán vět podle sféry: ' + planRady.length + ' obrazů × ' + plN / planRady.length + ' EN zadání — každý pokyn plánu 1×, bez úhlu, esence, losovaného konce, otázky runy a věty o druhém obrazu, ✦ ze sféry, draws vety (vadných ' + pVada + '); IS téhož obrazu beze změny (vadných ' + isVada + '); S3 a Fehu bez plánu');
+  const pFe = zadani(u(''), runa('Fehu'), 'en');
+  rekni(!dataVada, 'stálá čtení: věta 2 a ✦ bez věcí z obrazu, jméno jen ve verzi jmeno, věta 4 je otázka (vadných ' + dataVada + ')');
+  rekni(stN >= 88 && jmN > 0 && !stVada, 'stálé čtení: ' + stN + ' EN zadání — text i ✦ doslova jednou, nic, co by ho měnilo, jméno runy jednou ze čtyř (celkem ' + jmN + '×), draws (vadných ' + stVada + ')');
+  rekni(!otVada && !isVada && pFe.indexOf(VT) === -1 && /READING ANGLE/.test(pFe) && /Length, once more/.test(pFe), 's otázkou tazatele (vadných ' + otVada + '), islandsky (vadných ' + isVada + ') a u Fehu běžná cesta');
   vm.runInContext('IMG_PIN = null;', S);
   // 8) 2026-12-07 sváteční obraz (IMG_SVATKY): mimo okno nikdy · v okně padne hned a do konce roku už ne, ani u dalšího čtení · další rok znovu · ne dřív
   //    a ne později než okno · sáček runy nečerpá. Datum se podstrkuje jako výš (Date).

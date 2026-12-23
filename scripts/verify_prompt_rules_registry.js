@@ -114,23 +114,18 @@ const DATA = /^(PERSON|DRAWN|SEEKER|LIFE|AREA|SEEKING|INTENTION|QUESTION|REALM|E
     if (L !== 'is') (glob('ESSENCE_FRAMES_SOL') || []).forEach((a, i) => pridej(L, 'esence_sol[' + i + ']', a));
     // 2026-09-22: ram Prazdne runy — neni v losu (plyne z runy), fixture ho nikdy nepostavi.
     pridej(L, 'esence[blank]', L === 'is' ? glob('ESSENCE_BLANK_IS') : glob('ESSENCE_BLANK'));
-    // 2026-12-04: věta konce sféry (SFERY_RUN, P22) a plán vět podle sféry (SFERY_VETY, jen EN) — losuje je jen obraz se sférou, fixture
+    // 2026-12-04: věta konce sféry (SFERY_RUN, P22) a stálá čtení (SFERY_VETY, jen EN) — losuje je jen obraz se sférou, fixture
     // (Thurisaz) je nepostaví, takže je registr do dneška neviděl (slepé místo, CODE-read 2026-12-04). Zdroj ✦ sféry (mysl) jde do řádku ✦,
     // který se registruje jen pro Kolekci — zbývá jako známé slepé místo (myšlenka sféry je zdroj, ne pravidlo).
     const SFR = glob('SFERY_RUN') || {};
     Object.keys(SFR).forEach((rn) => Object.keys(SFR[rn]).forEach((sf) => pridej(L, 'sfera_konec[' + rn + ' ' + sf + ']', SFR[rn][sf].konec[L])));
     if (L !== 'is') {
       const VP = glob('SFERY_VETY') || {}, VT = (glob('SFERY_VETY_POKYN') || {}).en;
-      if (!VT) throw new Error('SFERY_VETY_POKYN.en chybí — plán vět by registru unikl');
-      pridej(L, 'plan_vet[v1]', VT.v1);
-      Object.keys(VP).forEach((rn) => Object.keys(VP[rn]).forEach((sf) => {
-        const z = VP[rn][sf], k = rn + ' ' + sf;
-        pridej(L, 'plan_vet[' + k + '].v2', VT.v2.replace('{Z}', z.z2).replace('{R}', rn));
-        (z.pokr || [z]).forEach((x, i) => {   // 2026-12-06: obraz na části — každé pokračování a jeho napětí zvlášť
-          const kk = 'plan_vet[' + k + (z.pokr ? '.' + i : '') + ']';
-          pridej(L, kk + '.v3', (z.pokr ? VT.v3p : VT.v3).replace('{Z}', x.z3));
-          pridej(L, kk + '.v4', VT.v4.replace('{N}', x.n));
-        });
+      if (!VT) throw new Error('SFERY_VETY_POKYN.en chybí — stálá čtení by registru unikla');
+      pridej(L, 'stale_cteni[pokyn]', VT);   // 2026-12-23 (H238): celé čtení napsané předem místo zdrojů pro model
+      Object.keys(VP).forEach((rn) => Object.keys(VP[rn]).forEach((kl) => {
+        const z = VP[rn][kl];
+        pridej(L, 'stale_cteni[' + rn + ' ' + kl + ']', z.v2.concat(z.jmeno || [], z.v3, z.v4, '✦ ' + z.mysl).join(' / '));
       }));
     }
     // 2026-09-30: pokyn k obrazu se zvířetem (IMG_POSTAVA) — jen u 11 obrazů; fixture ho nevylosuje, takže by ho registr nikdy neviděl.

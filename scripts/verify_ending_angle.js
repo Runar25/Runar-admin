@@ -234,15 +234,15 @@ for (const L of ['en', 'is']) {
       const i = n % FACES.length;
       const p = bld({ name: 'Anna', area: AREAS2[L][i], seeking: '', question: '', intention: '' }, RUNES2[n % RUNES2.length], L, []);
       const dr = drw(p, L);
+      // 2026-12-23 (v5.60, H238): stálé čtení (jen EN Kenaz) je hotový text — řádek oblasti ani most v zadání nejsou, záměrně.
+      if (dr && dr.vety && L === 'en') { sPlanem++; continue; }
       const k = dr ? dr.area_face : undefined;
       if (typeof k !== 'number') { bezZapisu++; continue; }
       videno[i].add(k);
-      // 2026-12-04 (v5.39, DECISIONS 2026-12-04 (3)): plán vět podle sféry nahrazuje konec otázkou z napětí sféry — most tam není záměrně.
-      if (dr.vety) { sPlanem++; continue; }
       if (p.indexOf(FACES[i][k][L][1]) === -1) nesoulad++;
     }
     rekni(bezZapisu === 0, L + '  _promptDraws zapíše podobu u každého čtení s oblastí (1200 promptů)');
-    rekni(nesoulad === 0 && sPlanem < 1200 / 4, L + '  řádek oblasti a most mají v jednom čtení TUTÉŽ podobu' + (sPlanem ? ' (' + sPlanem + ' čtení s plánem vět podle sféry bez mostu — záměr)' : ''));
+    rekni(nesoulad === 0 && sPlanem < 1200 / 4, L + '  řádek oblasti a most mají v jednom čtení TUTÉŽ podobu' + (sPlanem ? ' (' + sPlanem + ' stálých čtení bez oblasti a mostu — záměr)' : ''));
     rekni(videno.every((st, i) => st.size === FACES[i].length), L + '  všechny podoby padají (' + videno.map((st) => st.size).join('/') + ')');
     const bez = drw(bld({ name: 'Anna', area: '', seeking: '', question: '', intention: '' }, RUNES2[3], L, []), L);
     rekni(bez && bez.area_face === undefined, L + '  bez oblasti se podoba nezapisuje');

@@ -14,21 +14,15 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 ## Kenaz
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
-| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 1 · 🔶 2 | ✅ 2 · 🔶 1 | ✅ 1 | — · 🔶 2 | ✅ 1 | **Zrcadlo** (napřed projít čekající nápady karty: N9, N7, N22, N23) |
-| 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | — | — · 🔶 1 | — · 🔶 2 | ✅ 2 · 🔶 2 | ✅ 1 | **čtení** (napřed projít čekající nápady karty: N6, N20, N21, N30) |
-| 3 Keeping the Flame | ✅ 4 · 🔶 1 | ✅ 10 · 🔶 5 | ✅ 1 · 🔶 2 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 3 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
+| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 | ✅ 1 · 🔶 1 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
+| 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | ✅ 1 | ✅ 1 · 🔶 1 | — · 🔶 2 | ✅ 2 · 🔶 2 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
+| 3 Keeping the Flame | ✅ 4 · 🔶 1 | ✅ 10 · 🔶 5 | ✅ 2 · 🔶 1 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #183 · 2026-12-22 · rune entry · Kenaz · tension 3.3e · v1 (new) · V4 · proposal — *what the only help at hand takes before it giv
 - #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur
-- #196 · 2026-12-22 · single · Kenaz · sand, spoon, candle and wet log whole · v5 (tunes #193, #194) · V4 · proposal — sand: sentenc
-- #197 · 2026-12-22 · single · Kenaz · S1 crack in the cup whole · v1 (new) · V4 · proposal — *Under the lamp, a hairline crack show
-- #198 · 2026-12-22 · single · Kenaz · S3 last driftwood whole · v1 (new; sentence 1 tunes #78) · V4 · proposal — *On the beach, the
-- #200 · 2026-12-22 · thought · Kenaz · other ✦ for pencil and beach fire · v1 · V4 · proposal — pencil *Being clear and pressing ha
-- #205 · 2026-12-23 · mirror · Kenaz · S1 tension 3.1a · v1 (new) · V4 · proposal · package ee5313fd37 — *Putting up with a thing is
-- #206 · 2026-12-23 · mirror · Kenaz · S1 tension 3.1b · v1 (new) · V4 · proposal · package ee5313fd37 — *Keeping quiet about what o
-- #207 · 2026-12-23 · mirror · Kenaz · S2 tension 3.2a · v1 (new) · V4 · proposal · package ee5313fd37 — *Caring about a thing is wh
-- #208 · 2026-12-23 · mirror · Kenaz · S2 tension 3.2b · v1 (new) · V4 · proposal · package ee5313fd37 — *A clear idea of how a thin
-- #209 · 2026-12-23 · mirror · Kenaz · S3 tension 3.3b · v1 (new) · V4 · proposal · package ee5313fd37 — *What people enjoy together
+- #212 · 2026-12-23 · mirror · Kenaz · S1 tension 3.1a · v2 (replaces #205) · V4 · proposal · package 00e57b504b — *People can live 
+- #213 · 2026-12-23 · mirror · Kenaz · S2 tension 3.2a · v2 (replaces #207) · V4 · proposal · package 00e57b504b — *One more try has
+- #214 · 2026-12-23 · mirror · Kenaz · S2 tension 3.2b · v2 (replaces #208) · V4 · proposal · package 00e57b504b — *Much of what get
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

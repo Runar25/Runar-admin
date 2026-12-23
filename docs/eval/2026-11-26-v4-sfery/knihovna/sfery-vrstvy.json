@@ -96,6 +96,12 @@
    "nazev": "ráno po nejdelší noci",
    "domena": "Land",
    "zdroj": "lab 2026-12-07, owner 2026-12-08 „zkus to“"
+  },
+  {
+   "id": "stul-pod-lampou",
+   "nazev": "hrnek na stole pod lampou",
+   "zdroj": "owner k motivu praskliny v hrnku (docs/runy/kenaz.zkouseno.md #44)",
+   "domena": "Hearth"
   }
  ],
  "runy": {

@@ -199,19 +199,18 @@
    "jeviste": "kresleni",
    "domena": "Craft",
    "seeker": "pozorovatel",
-   "en": "The pencil barely leaves a line, and the paper is thin.",
+   "en": "The pencil barely leaves a line on the paper.",
    "is": "Blýantsstrikið sést varla og pappírinn er þunnur.",
    "is_overeno": "Greynir OK (2026-12-08); korpus „sést varla“, „er þunnur“, „þunnur pappír“ 34 doložené",
    "slova": {
     "pencil": "V3 — čím tvar vzniká",
     "barely leaves": "V3 — zatím ho skoro není vidět",
     "line": "V3 — obrys",
-    "paper": "V5 — materiál",
-    "thin": "V5 — moc nesnese"
+    "paper": "V5 — materiál, který má taky co říct"
    },
-   "skrtaci": "tužka skoro nekreslí, papír je tenký — kolik přitlačit",
+   "skrtaci": "tužka na papíře skoro nekreslí — co s tím ruka udělá",
    "pravda": "tenký papír se pod hrotem protrhne",
-   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Původní znění slabé: „the paper is soft“ neřekne, že materiál má své slovo, papír se trhá pod hrotem, ne vedle, a pokračování učila trpělivosti. Přepsáno: tenký papír, obě cesty něco stojí. Přepsané znění znovu neposouzené.",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Původní znění slabé: „the paper is soft“ neřekne, že materiál má své slovo, papír se trhá pod hrotem, ne vedle, a pokračování učila trpělivosti. Přepsáno: tenký papír, obě cesty něco stojí. Přepsané znění znovu neposouzené. 2026-12-23: zkráceno (bez „and the paper is thin“), protože prozrazovalo větu 3 (H233); schváleno H234. IS zatím ve starém znění.",
    "model_odhad": "přidá ruku a stůl; může rovnou dopsat přitlačení"
   },
   {
@@ -220,22 +219,21 @@
    "jeviste": "stedry-vecer",
    "domena": "Hearth",
    "seeker": "v ději",
-   "en": "On Christmas Eve in church, a draught takes her candle but not yours.",
+   "en": "On Christmas Eve in church, two candles are held together, and only one is burning.",
    "is": "Á aðfangadag í kirkjunni slokknar á kertinu hennar í dragsúgnum en ekki á þínu.",
    "is_overeno": "Greynir OK (2026-12-07)",
    "slova": {
     "christmas eve": "J — Štědrý večer",
     "church": "J — kostel se svíčkami",
-    "draught": "V6 — co plamen bez ochrany zhasne",
-    "takes": "V6 — světlo je křehké",
-    "her candle": "V6 — světlo, které potřebuje znovu zapálit",
-    "yours": "V1 — světlo, které mám"
+    "two candles": "V6 — světlo, které se dá předat",
+    "held together": "V6 — plamen přenášený z ruky do ruky",
+    "one": "V1 — světlo, které je zatím jen jedno",
+    "burning": "V1 — malý dosah jednoho plamene"
    },
-   "skrtaci": "průvan zhasne její svíčku, tvoje hoří — předat, nebo chránit",
-   "pravda": "průvan v kostele svíčky zhasíná",
-   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Věta 1 silná, citem nejblíž sušence. Pokračování opravená podle posudku: naklání se zhaslá svíčka k hořící a druhá cesta už neobviňuje.",
+   "skrtaci": "dvě svíčky u sebe, hoří jen jedna — chytí druhá?",
+   "pravda": "v kostele se plamen předává ze svíčky na svíčku",
+   "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Věta 1 silná, citem nejblíž sušence. Pokračování opravená podle posudku: naklání se zhaslá svíčka k hořící a druhá cesta už neobviňuje. 2026-12-23: nová věta 1 (#193, #196); původní prozradila, že se svíčka zapálí od tvé (H233). Slepí čtenáři PASS. IS zatím ve starém znění.",
    "model_odhad": "přidá lavice, zpěv, tmu; může rovnou dopsat, že jí světlo dáš",
-   "osoba_duvod": "bez druhého člověka není komu světlo předat",
    "poznamka": "2026-12-20: sféra S7 → S3 (H206); jediný vánoční obraz Kenazu (svíčka vypnutá)."
   },
   {
@@ -348,6 +346,67 @@
    "posouzeni": "Soudce (podagent, 2026-12-08) runu znal a měl ownerův popis a pochválené obrazy. Střední, blízko k silnému: situaci člověk pozná hned; „the old way“ je spíš nálepka, jedna viditelná věc by pomohla.",
    "model_odhad": "může vymyslet, kdo se ptá a co přesně je postaru",
    "osoba_duvod": "otázku musí někdo položit, jinak zvyk běží dál"
+  },
+  {
+   "id": "K-S1-hrnek",
+   "sfera": "Kenaz S1",
+   "jeviste": "stul-pod-lampou",
+   "domena": "Hearth",
+   "seeker": "pozorovatel",
+   "en": "Under the lamp, a hairline crack shows in the cup.",
+   "is": "Undir lampanum sést hárfín sprunga í bollanum.",
+   "is_overeno": "Greynir OK a korpus při vzniku obrazu (IS sloupec beze změny, 2026-12-01 až 2026-12-20)",
+   "slova": {
+    "lamp": "V1 — světlo s malým dosahem",
+    "hairline crack": "V2 — co tam bylo celou dobu",
+    "shows": "V4 — od téhle chvíle to nejde nevidět",
+    "cup": "J — věc, kterou člověk bere do ruky denně"
+   },
+   "skrtaci": "lampa ukáže prasklinu — hrnek drží, ale už se bere jinak",
+   "pravda": "tenká prasklina je vidět až ve světle z boku",
+   "posouzeni": "Owner: slabé místo na něčem, co má člověk rád (#44); zapnutý od 2026-12-02 (H215 „9. ano“ hrnek zůstává). Slepí čtenáři PASS (#197, 2026-12-22 a 2026-12-23).",
+   "model_odhad": "od 2026-12-23 jde do čtení doslova jako věta 1 (stálé čtení, H238), model nic nepřidává"
+  },
+  {
+   "id": "K-S3-drevo",
+   "sfera": "Kenaz S3",
+   "jeviste": "ohen-na-plazi",
+   "domena": "Hearth",
+   "seeker": "pozorovatel",
+   "en": "On the beach, the last piece of driftwood goes on the fire.",
+   "is": "Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö.",
+   "is_overeno": "Greynir OK a korpus při vzniku obrazu (IS sloupec beze změny, 2026-12-01 až 2026-12-20)",
+   "slova": {
+    "beach": "J — oheň na pláži",
+    "last": "V6 — potrava dochází",
+    "piece of driftwood": "V6 — co oheň drží",
+    "goes on": "V6 — poslední přiložení",
+    "fire": "V1 — světlo pro malý kruh"
+   },
+   "skrtaci": "poslední dřevo jde na oheň — kdo zůstane, až světlo zeslábne",
+   "pravda": "naplavené dřevo na pláži jednou dojde",
+   "posouzeni": "Věta 1 z #78 přepsaná (#198): dřív prozradila konec a „only the two of you“ mohlo bolet toho, kdo je sám. Slepí čtenáři PASS. IS zatím ve starém znění.",
+   "model_odhad": "od 2026-12-23 jde do čtení doslova jako věta 1 (stálé čtení, H238), model nic nepřidává"
+  },
+  {
+   "id": "K-S3-poleno",
+   "sfera": "Kenaz S3",
+   "jeviste": "krb",
+   "domena": "Hearth",
+   "seeker": "pozorovatel",
+   "en": "The fire is getting low, and the only log within reach is still wet.",
+   "is": "Eldurinn er að dofna og eini viðarkubburinn innan seilingar er enn blautur.",
+   "is_overeno": "Greynir OK a korpus při vzniku obrazu (IS sloupec beze změny, 2026-12-01 až 2026-12-20)",
+   "slova": {
+    "fire": "V1 — světlo a teplo pro malý prostor",
+    "getting low": "V6 — bez péče slábne",
+    "only log within reach": "V6 — jediná pomoc po ruce",
+    "still wet": "V6 — pomoc, která není připravená"
+   },
+   "skrtaci": "oheň slábne a jediné poleno je mokré — přiložit, nebo čekat",
+   "pravda": "mokré dřevo oheň napřed ochladí",
+   "posouzeni": "Mokré dřevo je ownerův obraz; znění schválené H213, H217 (#177). Slepí čtenáři PASS (#196).",
+   "model_odhad": "od 2026-12-23 jde do čtení doslova jako věta 1 (stálé čtení, H238), model nic nepřidává"
   }
  ]
 }

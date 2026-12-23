@@ -494,3 +494,15 @@ Owner k větám v5.59: *„jmenovat runu timto zpusobem nefunguje“*, u lžíce
 | 3.2b | A wedding, a house or a child brought up: it came out differently from the plan, and it is real. |
 | 3.3b | The person who always arranges the family dinner, and spends it in the kitchen. |
 **Hranice:** čtenáři jsou model, n = 1–3 na text.
+## 33. Tři Zrcadla znovu; Kenaz zatím z hotových textů (H238, 2026-12-23)
+**Zrcadla:** owner u 3.1a, 3.2a a 3.2b vytkl stejný začátek (*… a thing*). Nová znění: záznam Kenazu #212–#214, balík `00e57b504b`. Ke každému dvě verze, obě přečtené naslepo dvěma čtenáři (#171 jako kontrola PASS); vybraná verze prošla vždy u obou. Poslední úpravy slov četl znovu jeden čtenář.
+**Slabé místo sady:** všech šest má stejnou stavbu (obecná věta → komplikace → tichý závěr). Začátky se teď liší, stavba ne.
+| Mirror | in a life (for us, the lab's own guess) |
+|---|---|
+| 3.1a | A sore back or a bill put aside: one lives with it, and never finds an afternoon to see how much it takes. |
+| 3.2a | One more brushstroke, one more sentence in a letter, one more word in an apology. |
+| 3.2b | A house, a wedding, a garden: it is not what was drawn, and it is there. |
+
+**Hotové texty v appce (v5.60):** `SFERY_VETY.Kenaz` = jedenáct celých čtení i s ✦. Model dostane text a vrátí ho slovo od slova. Platí pro angličtinu bez vlastní otázky; s otázkou a islandsky jede dosavadní cesta. Oblast, hledání, záměr ani jméno text nemění. Věta 2 má sáček čtyř míst, jméno runy je na jednom z nich a jen tam, kde prošlo čtením (bota, vrchol, tužka, oheň, poleno).
+**Slepé čtení osmi celých čtení** (jeden čtenář, pevný pokyn, část A): věty 1 a 3 bez chyby 8/8. Výhrady k větám 2, 4 a ✦, které předchozí čtenáři neměli: ✦ tužky bere *pressing* z obrazu · ✦ dřeva *warmth* se drží ohně · otázka hrnku a lžíce E4 · věta 2 pochodně napovídá větu 3 · ✦ polena převypráví děj · *live on* u svíčky může truchlícímu znít jako smrt. Nic z toho se neměnilo, rozhoduje owner nad celým čtením. Jediná změna textu: otázka hrnku měla *tomorrow* proti pevnému pravidlu T09, teď *next time*; pravidla pro texty nově hlídá i `scripts/verify_image_pin.js` na textech v kódu.
+**Hranice:** doslovnost na produkčním modelu nezměřená (API bez ownerova ano). Doklad je jen z labu T2 (věta 1 doslova 36/36) a ze zkoušky podagentem (sonnet, celé zadání i s pokyny postavy, 4/4 na znak stejné). Pokyn postavy „second person“ jde proti textům bez *you*; podagent dal přednost zadání čtení. Texty se budou opakovat, to je cena mezikroku.

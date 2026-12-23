@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
- "zapsano": "2026-12-22",
- "prompt_version": "v5.59-kenaz-thought-question",
+ "zapsano": "2026-12-23",
+ "prompt_version": "v5.60-kenaz-finished-readings",
  "pravidla": [
   {
    "hash": "084253a8b9d6",
@@ -226,238 +226,76 @@
    "zacatek": "The ending stays with what needs tending so it does not go out."
   },
   {
-   "hash": "def08fb7921a",
+   "hash": "894f072c4076",
    "lang": "en",
-   "zdroj": "plan_vet[v1]",
-   "zacatek": "Open with this picture in your own words, adding nothing that is not i"
+   "zdroj": "stale_cteni[pokyn]",
+   "zacatek": "THIS READING IS ALREADY WRITTEN AND CHECKED. Return it word for word, "
   },
   {
-   "hash": "d261584d27b3",
+   "hash": "a9ca93e6a345",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz pisek].v2",
-   "zacatek": "Then one sentence that stays in this scene, with Kenaz named in it by "
+   "zdroj": "stale_cteni[Kenaz pisek]",
+   "zacatek": "It is often easier to keep going than to find out what hurts. / You si"
   },
   {
-   "hash": "05af1c28f984",
+   "hash": "17e0ae296e4c",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz pisek.0].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
+   "zdroj": "stale_cteni[Kenaz bota]",
+   "zacatek": "Much effort can go into simply working around something. / Kenaz shows"
   },
   {
-   "hash": "8d6f29c40745",
+   "hash": "cd705c47d7d7",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz pisek.0].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
+   "zdroj": "stale_cteni[Kenaz hrnek]",
+   "zacatek": "Once a thing has been seen, it is hard to go back to not knowing. / Th"
   },
   {
-   "hash": "1809eaaf63a5",
+   "hash": "5befb7789071",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz pisek.1].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
+   "zdroj": "stale_cteni[Kenaz vrchol]",
+   "zacatek": "Some things are seen by one person long before they are talked about. "
   },
   {
-   "hash": "05ccd9a44001",
+   "hash": "0a20e06cb73c",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz konvice].v2",
-   "zacatek": "Then one sentence that stays in this scene, with Kenaz named in it by "
+   "zdroj": "stale_cteni[Kenaz lzice]",
+   "zacatek": "Most plans look smoother from the beginning than from the middle. / A "
   },
   {
-   "hash": "1ee3b2eb721c",
+   "hash": "d95236c21bf6",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz konvice.0].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
+   "zdroj": "stale_cteni[Kenaz tuzka]",
+   "zacatek": "Something can be there and still not come across. / Kenaz shows how so"
   },
   {
-   "hash": "c5e9c733fb30",
+   "hash": "01119833f97c",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz konvice.0].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
+   "zdroj": "stale_cteni[Kenaz konvice]",
+   "zacatek": "Two things can matter at once and still not fit into the same moment. "
   },
   {
-   "hash": "ebb5ed8e3566",
+   "hash": "7a0507331355",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz bota].v2",
-   "zacatek": "Then one sentence that stays in this scene, with Kenaz named in it by "
+   "zdroj": "stale_cteni[Kenaz ohen]",
+   "zacatek": "Something good can need help long before anyone says so. / Kenaz shows"
   },
   {
-   "hash": "5397fec4a91d",
+   "hash": "6a524517bc0a",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz bota.0].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
+   "zdroj": "stale_cteni[Kenaz drevo]",
+   "zacatek": "Some evenings are at their best just before they end. / Slowly the lig"
   },
   {
-   "hash": "0bd75c11f01c",
+   "hash": "4450f4c196ec",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz bota.0].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
+   "zdroj": "stale_cteni[Kenaz poleno]",
+   "zacatek": "Help does not always come ready to use. / Kenaz shows how the one who "
   },
   {
-   "hash": "d52c2e3fec3c",
+   "hash": "4053801b7073",
    "lang": "en",
-   "zdroj": "plan_vet[Kenaz bota.1].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "ddfc18ffb4a1",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz bota.1].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "a9c332004c6e",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz vrchol].v2",
-   "zacatek": "Then one sentence that stays in this scene, with Kenaz named in it by "
-  },
-  {
-   "hash": "2522d3539a38",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz vrchol.0].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "2f00faa5fd97",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz vrchol.0].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "1d14cdee95d6",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz vrchol.1].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "e1d52d8bd804",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz lzice].v2",
-   "zacatek": "Then one sentence that stays in this scene, with Kenaz named in it by "
-  },
-  {
-   "hash": "c848ea50280d",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz lzice.0].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "6a6b1f1283fd",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz lzice.0].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "4550f1c50555",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz lzice.1].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "00b2bc2019ad",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz lzice.1].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "81a05468872f",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz tuzka].v2",
-   "zacatek": "Then one sentence that stays in this scene, with Kenaz named in it by "
-  },
-  {
-   "hash": "040f827ba5e0",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz tuzka.0].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "22f543990019",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz tuzka.0].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "455a1236c70e",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz tuzka.1].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "bb73b2121f02",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz tuzka.1].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "b87e0effa8b2",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz ohen].v2",
-   "zacatek": "Then one sentence that stays in this scene, with Kenaz named in it by "
-  },
-  {
-   "hash": "427f770c7ff9",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz ohen.0].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "aabd3d172bfb",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz ohen.0].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "ef3d220ce7ec",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz ohen.1].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "248e708acd32",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz ohen.1].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "88cced2f7ae7",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz ohen.2].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "f493256e8fe4",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz ohen.2].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "6b99e89713dc",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz plamen].v2",
-   "zacatek": "Then one sentence that stays in this scene, with Kenaz named in it by "
-  },
-  {
-   "hash": "e93b9911e574",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz plamen.0].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "ef0291c0ed7c",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz plamen.0].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
-  },
-  {
-   "hash": "fbbcf74167a4",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz plamen.1].v3",
-   "zacatek": "Then one sentence that stays in the same scene and carries it on. Your"
-  },
-  {
-   "hash": "5271d4dbccda",
-   "lang": "en",
-   "zdroj": "plan_vet[Kenaz plamen.1].v4",
-   "zacatek": "End on one open question inside this scene, one that asks what, how or"
+   "zdroj": "stale_cteni[Kenaz plamen]",
+   "zacatek": "Keeping something safe and keeping it alive are not always the same. /"
   },
   {
    "hash": "91a1cf774b59",

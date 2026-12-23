@@ -425,8 +425,6 @@ function _promptDraws(prompt, lang) {
     if (line) {
       var c = line.indexOf(': ');
       var e = line.indexOf(tail, c);
-      // 2026-12-04: plán vět podle sféry má za obrazem jinou větu (SFERY_VETY_POKYN.en.v1) — bez druhé kotvy by se do obrazu započítala.
-      if (e < 0 && !isIs && typeof SFERY_VETY_POKYN !== 'undefined') e = line.indexOf(' ' + SFERY_VETY_POKYN.en.v1, c);
       if (c > 0) out.image = line.slice(c + 2, e > c ? e : undefined).replace(/\.\s*$/, '').trim();
       // Misto z jadra (2026-09-19): bez zaznamu by ho rekonstrukce hadala — tyz duvod jako
       // u cocky. Obraz se o segment mista ZKRATI, at mereni obrazu nezacne pocitat mista.
@@ -467,17 +465,16 @@ function _promptDraws(prompt, lang) {
           if (x.mysl && p.indexOf(x.mysl[L]) !== -1) out.sfera_mysl = sf;
         });
       });
-    // 2026-12-04: plán vět podle sféry (SFERY_VETY) — které sféry zdroje v promptu stály; jen EN (_vetyPlan).
-    if (!isIs && typeof SFERY_VETY !== 'undefined')
+    // 2026-12-23: stálé čtení (SFERY_VETY, jen EN) — který obraz, a jestli věta 2 nesla jméno runy. Řádek IMAGE v zadání není, obraz je věta 1.
+    if (!isIs && typeof SFERY_VETY !== 'undefined' && p.indexOf(SFERY_VETY_POKYN.en) !== -1)
       Object.keys(SFERY_VETY).forEach(function (rn) {
-        Object.keys(SFERY_VETY[rn]).forEach(function (sf) {
-          var sv = SFERY_VETY[rn][sf];
-          if (p.indexOf(sv.z2) === -1) return;
-          out.vety = sf; out.vety_runa = rn;
-          // 2026-12-06: které pokračování obrazu padlo (SFERY_VETY.pokr) a jestli ✦ jela ze zdroje sféry
-          (sv.pokr || []).forEach(function (k, i) { if (p.indexOf(k.z3) !== -1) out.vety_pokr = i; });
-          if (sv.mysl && p.indexOf(sv.mysl) !== -1) out.vety_mysl = 1;
-          if (sv.otaz && p.indexOf(sv.otaz) !== -1) { out.vety_mysl = 1; out.vety_otaz = 1; }   // 2026-12-22 (H226): ✦ jako otázka
+        Object.keys(SFERY_VETY[rn]).forEach(function (kl) {
+          var sv = SFERY_VETY[rn][kl];
+          if (p.indexOf(sv.v3) === -1) return;
+          out.vety = kl; out.vety_runa = rn;
+          out.vety_jmeno = sv.jmeno && p.indexOf(sv.jmeno) !== -1 ? 1 : 0;
+          if (p.indexOf(sv.mysl) !== -1) out.vety_mysl = 1;
+          out.image = _vetyRadek(rn, kl)[3].replace(/\.\s*$/, '').trim();
         });
       });
 

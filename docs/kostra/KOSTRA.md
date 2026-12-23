@@ -58,7 +58,7 @@ Pokusy na této části: P01 (přijato) · P02 (poučení) · P03 (odloženo) ·
 **V kódu od:** 2026-05-15 (nejstarší kus části)  
 **Práce:** co obraz ukazuje o runě — tak, aby to neslo její význam (smí se dotýkat i jiné runy — DECISIONS 2026-11-28 (1))  
 **Co má v člověku vyvolat:** člověk pochopí, co runa je, bez slovníku (owner: owner 2026-10-30 („chybí vysvětlení, čím runa sama je“))  
-**Z čeho vzniká:** V6 slovo významu, V9 sloveso esence · kusy zadání: RUNE-MEANING (od 2026-05-15), ESSENCE (od 2026-07-14), SENTENCE-3 (od 2026-12-04)
+**Z čeho vzniká:** V6 slovo významu, V9 sloveso esence · kusy zadání: RUNE-MEANING (od 2026-05-15), ESSENCE (od 2026-07-14)
 
 Varianty:
 - **K2-A** esenční řádek s definicí: „<Runa> <sloveso z losu> …“ — člověk se dozví, co runa je · produkce
@@ -260,6 +260,7 @@ Hlášení celkem 380: k vadě čtení 98, mimo čtení 282 (UI 81, chvála 76, 
 - **ADDRESS** oslovení podle rodu (islandština) → K1 K2 K3 K4 · od 2026-07-04
 - **FORMAT** tvar výstupu (JSON) · od 2026-06-17
 - **NO-FILLER** islandské zadání: vynech výplň → K1 K2 K3 K4 · od 2026-06-13
+- **FINISHED-READING** celé čtení napsané předem, model ho jen vrátí (EN Kenaz bez otázky, SFERY_VETY; mezikrok, cíl je model — H238) → K1 K2 K3 K4 · od 2026-12-23
 
 ## Vstupy
 

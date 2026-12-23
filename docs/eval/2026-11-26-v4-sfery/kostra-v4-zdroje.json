@@ -3067,6 +3067,21 @@
      "otázka"
     ]
    }
+  },
+  "H238": {
+   "typ": "rozhodnutí",
+   "overeno": "celá zpráva 2026-12-23 10:35 session 009e0353 a zpráva s otázkami, na kterou čísla 17 a 18 odpovídají. „zatim“ = dočasné; cíl zůstává model (H14, H23, H127).",
+   "otazka": "V-32: which of the five new Mirrors hold and which to rewrite? · V-31 (no. 17): switch off the image of the line by the lamp? · V-27, V-28 (no. 18): put all eleven readings into the app, and is sentence 4 written beforehand or left to the model?",
+   "vyklad": "Decision. (1) The Mirrors of 3.1b (#206) and 3.3b (#209) stand; those of 3.1a, 3.2a and 3.2b are rewritten: three openings of the same build (… a thing) sound alike and not like Rúnar. In general: texts of one set must not open the same way. (2) The image of the line drawn wrong (K47) is switched off in v2; this changes his no of 2026-12-03. (3) For now all four sentences and the thought of Kenaz are written beforehand, so that the rune can be finished. It is a step on the way, not the aim: in the end the model writes them, because fixed texts would sound the same again and again. He did not judge the eleven texts one by one here.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "43f920be4f78",
+    "kde": [
+     "2026-12-23 10:35 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

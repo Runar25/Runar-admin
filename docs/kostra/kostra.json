@@ -247,8 +247,7 @@
    ],
    "kusy": [
     "RUNE-MEANING",
-    "ESSENCE",
-    "SENTENCE-3"
+    "ESSENCE"
    ],
    "vstupy": [
     "V6",
@@ -1065,6 +1064,16 @@
     "K3",
     "K4"
    ]
+  },
+  {
+   "kus": "FINISHED-READING",
+   "co": "celé čtení napsané předem, model ho jen vrátí (EN Kenaz bez otázky, SFERY_VETY; mezikrok, cíl je model — H238)",
+   "dotyka": [
+    "K1",
+    "K2",
+    "K3",
+    "K4"
+   ]
   }
  ],
  "vyznamy": {
@@ -1127,7 +1136,6 @@
   "ANGLE": "READING_ANGLES",
   "IMAGE": "RUNE_IMAGES",
   "ESSENCE": "_describeRule",
-  "SENTENCE-3": "SFERY_VETY_POKYN",
   "NO-COLD-READING": "_noColdRead",
   "LENGTH": "LENGTH_BUDGETS",
   "AREA": "_domainContext",
@@ -1142,7 +1150,8 @@
   "FORMAT": "return ONLY this JSON",
   "THOUGHT-✦": "THOUGHT_MARK",
   "LENGTH-REMINDER": "_lengthReminder",
-  "NO-FILLER": "uppfyllingarefni"
+  "NO-FILLER": "uppfyllingarefni",
+  "FINISHED-READING": "FINISHED-READING"
  },
  "vznik": {
   "PERSON": {
@@ -1250,10 +1259,10 @@
    "commit": "3e5255a",
    "znak": "uppfyllingarefni"
   },
-  "SENTENCE-3": {
-   "od": "2026-12-04",
-   "commit": "4baa5e8",
-   "znak": "SFERY_VETY_POKYN"
+  "FINISHED-READING": {
+   "od": "2026-12-23",
+   "commit": "v5.60",
+   "znak": "FINISHED-READING"
   }
  },
  "_zdroje_stav": "Zdroje obsahu pro pokusy (významy, popisy, tabulky) a jejich stav. Owner 2026-11-25 (P20 vzal moderní významy z tabulky, která tu stála jako „neověřeno, nepoužito“): pokus vyjmenuje své zdroje v pokusy.json (pole zdroje) a hlídač API ho se zdrojem „neověřeno“ nepustí bez RUNAR_ZDROJ_OK=\"<proč>\". Ověřený zdroj = stav „ověřeno“ + čím (proti čemu) ověřen.",
