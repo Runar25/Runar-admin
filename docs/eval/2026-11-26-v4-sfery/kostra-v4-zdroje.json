@@ -3161,6 +3161,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H244": {
+   "typ": "směr",
+   "overeno": "celá zpráva 2026-12-23 v session 009e0353; tatáž slova vložil do rozhovoru 42Yalpim3hhY (výměna 61), čteno přímo ve sdílené stránce.",
+   "otazka": "V-34 (does the pencil Mirror #220 hold?) and V-36 (should a Mirror be one everyday situation at whose end a good thing turns?).",
+   "vyklad": "Direction. The pencil Mirror is the better one and serves as the model for how a Mirror is built; the two Mirrors told as a scene (#225, #226) are rejected and with them the idea of V-36. He calls the pencil Mirror a quite good draft, he does not say it is final. For the way of working: a new version starts from what already worked and changes one thing.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "f839573b8922",
+    "kde": [
+     "2026-12-23 22:20 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

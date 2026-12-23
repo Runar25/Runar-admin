@@ -9,7 +9,7 @@
 |---|---|---|
 | name | **Ask is renamed to Lantern** (H102, H119) and has **two steps after the Mirror** (H123) | ✅ |
 | Lantern 1 | the person clicks a stage (relationships · work and creating · direction and decisions · me and my habits · body and energy, H118) or the whole image without an area, and sees what tells them there which side the matter is on; it ends with a full stop (H123). Under a spread it does not ask: it takes over the area chosen before the draw ([vyklady.md](vyklady.md), H227) | ✅ direction |
-| Lantern 1 beside the Mirror | the Mirror shows **where the force turns**, Lantern 1 **what tells a person on which side of the turn the matter is** (H123, H243); the two must not say the same. Tried on two pairs, a blind reader heard something new in both ([core lab](../../2026-12-19-jadro-cteni/README.md) §35) | ➜ direction |
+| Lantern 1 beside the Mirror | the Mirror shows **where the force turns**, Lantern 1 **what tells a person on which side of the turn the matter is** (H123, H243); the two must not say the same. Tried on two pairs, a blind reader heard something new in both ([core lab](../../2026-12-19-jadro-cteni/README.md) §35; one of the two Mirrors was a scene and is rejected, so the pair is to be tried again) | ➜ direction |
 | who writes | **finished texts written in advance**; the model only once we know how a Lantern should sound (H216, H214) | ✅ |
 | first wave: general | **every rune is first built in the general form**: Lantern 1 for the whole image without an area; the stages (areas of life) come after all 25 runes (H213; the stage form stays valid for later) | ✅ |
 | Lantern 1 — choices | in the first version only prepared choices, one's own question later (H123) | ✅ direction |

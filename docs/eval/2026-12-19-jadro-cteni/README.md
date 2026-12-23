@@ -568,7 +568,7 @@ Prompt přitom jednoduchost žádá: *He speaks directly and warmly… Avoid abs
 | zní jako verdikt nad lidmi | 0 | 3 z 6 | 0 |
 | lepší z dvojice A × B | 4 | 2 | — |
 
-**Co z toho plyne:** překlad léčí hlavně **jedna konkrétní lidská situace**, stín až potom. Stín vložený do zadání jako řádek vede k soudu nad lidmi (*Some people hold to every part of the plan until the whole house is sour*).
+⚠️ Závěr níž padl v §36: scéna do Zrcadla nepatří (H219, H244) a soudce tu měl špatná měřítka. **Co z toho tehdy plynulo:** překlad léčí hlavně **jedna konkrétní lidská situace**, stín až potom. Stín vložený do zadání jako řádek vede k soudu nad lidmi (*Some people hold to every part of the plan until the whole house is sour*).
 Funguje, když se stane jako **následek** (*nobody enjoys it*). Rada Gemini poslat modelu řádek stínu tedy neplatí bez výhrady; model z appky se musí zkusit v obou ramenech.
 
 **Návrh rozdělení:** čtení: stín se smí stát, nikdo ho nejmenuje · Zrcadlo: kde se dobrá věc obrátí · Lucerna 1: podle čeho se pozná, na které straně obratu to je · Lucerna 2: mindfulness beze stínu. Dvojice Zrcadlo + Lucerna 1 (tužka, lžíce): čtenář slyšel v Lucerně něco nového v obou.
@@ -602,3 +602,40 @@ Slepý čtenář s pevným pokynem: v prvním znění tři chyby (lžíce čas s
 **Přehlédnuté podle mě:** první reakce člověka na sílu runy (heslo oddíl 5, *it can still be borne*) a fáze runy (P15, owner 2026-11-10 *„fáze vypadá dobře“*, čeká). Obojí je zdroj pro situaci v Zrcadle, ne nová vrstva.
 
 **Meze:** sonnet není model z appky · n = 1 na buňku · zadání se proti §34 změnilo ve třech věcech naráz (postava, *across a table*, bez zákazu oblasti), takže se neví, která kolik nese · A i B často pojmenují oblast (*in a family, at work*), což karta Zrcadla nechce.
+
+## 36. Proč #225 a #226 uhnuly od tužky #220 (H244, 2026-12-23) — čeká na ownera
+**Zadání:** rozebrat do posledního šroubku, proč nová Zrcadla zahodila, co fungovalo. Vlastní rozbor zapsaný před otevřením 42Yalpim3hhY; jedna věc (písek ve čtení zastaví) je z Gemini.
+
+| část | tužka #220 | lžíce #225, písek #226 |
+|---|---|---|
+| kdo tam je | nikdo, jen děj: řečeno, neslyšeno, hlasitěji | obsazení: unavený člověk, dva lidé, někdo nový u stolu |
+| pohyb čtení | celý: nestačí → přitlačí → vyjde to → něco povolí | lžíce obrácená (nůž zastaví × plán se protlačí); písek vynechal zastavení a vysypání |
+| opora | *Sometimes that is all it takes* | u lžíce žádná, u písku jen klidné večery |
+| obrat | uvnitř toho, co se podařilo (*it works, and…*) | na konci celého příběhu |
+| konec | otevřený, nikdo není vinen | uzavřený: *nobody enjoys it* |
+| slova | jedna řada: said, heard, louder, quieter | slova scény |
+| sféra | sílu nese materiál a tlak | lžíce: únava není odpor materiálu; písek vzal mlčení, které má schválené #206 v téže sféře |
+
+**Proč se to stalo:**
+1. **H219 v kartě Zrcadla chyběl.** Owner rozhodl, že konkrétní situace patří Lucerně; karta i balíček to neříkaly. Opraveno řádkem *no scene*.
+2. Ownerovo „něco navíc“ jsem vyložil jako nový obsah. Tužka to navíc má v jedné půlce věty.
+3. **Soudce v §35 měřil špatnou věc:** odměňoval novost a obecnou větu trestal jako „článek“; na obecnost, kterou karta žádá, se neptal.
+4. Otázka *across a table* a celá postava Rúnara přišly naráz a z dvanácti textů udělaly dvanáct situací. Bral jsem to jako úspěch.
+5. Vzor jsem měl a sám ho pojmenoval („tužka má obrat, lžíce ne“), ale lžíci jsem podle něj nenapsal.
+
+**Zkouška podle karty** (slepý čtenář: místa v životě, stejný pohyb, obě strany, výčitka; tužka a obě zamítnutá Zrcadla jako kontrola nástroje): v prvním kole skončily #225 a #226 poslední a čtenář u obou sám našel vynechaný nebo obrácený krok.
+První nové verze napodobily i zvuk (*Often… Sometimes it turns out well, and…*); čtenář: *one template filled four times*. Vzorem je tedy podstata, ne obraty.
+Ve druhém kole vyhrála u lžíce **stará #221**, kterou jsem v §35 zahodil: jediná jde se čtením krok za krokem, chyběla jí jen cena na konci. Úplně nové texty pokaždé něco ztratily (krok čtení, nebo rada navíc).
+Proto oprava jediné věci: lžíce = #221 s novou poslední větou, písek = #205 s novým začátkem (owner u něj vytkl jen začátek, H238).
+
+**Nová znění** (balíček dcaed97d36):
+> Lžíce (#230): Halfway through the work, something often turns up that was not in the plan, right where it matters most. What gets finished after that is not what was first imagined. It may turn out better, and the first idea is still missed.
+>
+> Písek (#231): Nobody stops for every little thing, or nothing would ever get done. Each of them takes a little room, too little to count. How big one really is shows only when someone stops for it, and stopping costs something too.
+
+Obě prošly slepým čtením s pevným pokynem bez chyby.
+
+**Gemini, výměna 61:** platí: obraz vyměněný za jiný obraz, ztracená druhá strana, rozchod se čtením, V-35 nepouštět. Neplatí beze zbytku: „přesně podle architektury tužky, dvě větve“ vede k šabloně (viz zkouška, H238).
+Přehlédl: H219 jako příčinu, špatná měřítka soudce, a že #226 bere téma schválenému #206.
+
+**Meze:** pět čtenářů celkem, sonnet; výsledné dvě verze četl jeden, a jen na chyby, ne ve srovnání · jediný vzor s ownerovým „mnohem lépe“ je tužka · znění jsem psal já, ne model z appky.
