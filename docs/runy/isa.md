@@ -8,7 +8,7 @@ form: meaning without images first, images apart; life situations, word boundari
 comes once the English content is approved, and is written anew, not translated. Later that day the story and the power cut were taken out (rules 4J12–4J14).*
 
 **State:** ✅ approved by the owner · 🔶 proposal, the owner has not seen it · — in store.
-**Origin:** 👤 the owner's description of the rune · 🔧 our reading or older material · 💬 idea from the owner's talk with Gemini · ⚠ not verified.
+**Origin:** 👤 the description of the rune (written by a model on the owner's prompt, accepted by him, H240) or the owner's own sentence where H or a date says so · 🔧 our reading or older material · 💬 idea from the owner's talk with Gemini · ⚠ not verified.
 
 ## 1. Identity (from the code, not copied)
 `v2/runar-runes.js`: rune 11, third of the second eight; life rune period 28 November – 12 December (`LIFE_RUNE_STARTS`, a modern division

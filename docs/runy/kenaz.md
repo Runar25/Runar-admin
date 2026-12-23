@@ -8,7 +8,7 @@ the record of tries and the contradictions moved to `docs/runy/kenaz.zkouseno.md
 with the same headings and written anew once the English content is approved.*
 
 **State:** ✅ approved by the owner · 🔶 proposal, the owner has not seen it · — in store.
-**Origin:** 👤 the owner's description of the rune · 🔧 our reading or older material · 💬 idea from the owner's talk with Gemini · ⚠ not verified.
+**Origin:** 👤 the description of the rune (written by a model on the owner's prompt, accepted by him, H240) or the owner's own sentence where H or a date says so · 🔧 our reading or older material · 💬 idea from the owner's talk with Gemini · ⚠ not verified.
 
 ## 1. Identity (from the code, not copied)
 `v2/runar-runes.js`: rune 6, sixth of the first eight (`aett: 'freya'`); life rune period 13 September – 27 September (`LIFE_RUNE_STARTS`
