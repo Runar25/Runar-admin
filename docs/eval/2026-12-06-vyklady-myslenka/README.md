@@ -1779,6 +1779,8 @@ Správně: přijatá definice Gebo. Vlastní slova ownera ke Gebo jsou jen: neza
 **Gemini 54 a 55:** platí: jméno sféry není vstup pro text; plamen byl motivační citát bez napětí. Sám pak správně zkritizoval, že náhrada abstraktními slovy vede k učebnici a že do měkké trojice se nemá tlačit rána.
 Neplatí: „světlo a plamen nejsou podstata Kenazu, jen jména sfér“ — jsou to i slova runy (heslo oddíl 4), jen nestačí. Nabídka pustit model hned: nejdřív musí sedět text, jinak model dostane špatnou definici.
 
+**Otevřené (výměna 55, podklad):** stačí ve výkladu celá podstata středové runy bez sféry? Nezkoušeno. S1 v2 a S3 v2 ukazují jen to, že táž podstata dá přes dvě napětí dva různé texty; text bez sféry vedle nich chybí. Napsat ho má smysl až po R-36.
+
 **Zkouška podstaty** (podagent sonnet, osm významů, devět dílů): v plameni z oddílu 45 u dílu Kenaz **„none“**; v prvním znění z podstaty Kenaz poznán 5 a 4 z 5, Jera 5 a 3, Gebo 4 a 5. Pořadí 3 a 2 z 5 (plamen 4).
 **Dvě slepá čtení:** první znění S1 = „textbook“, opsal jsem definici místo toho, jak věc v životě chodí (H231). Přepsané S1 i S3 jsou podle čtenáře dva různé texty, v obou je něco v sázce;
 S3 je nejživější. Po druhém čtení opraveno: *given away* (znělo jako prozradit), *answers make sense*, nejasné *it* a *them*. **Tyto poslední opravy a pořadí přepsaných znění už nikdo neověřil.**
