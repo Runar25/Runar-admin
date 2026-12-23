@@ -29,7 +29,5 @@
 ## Zodpovězeno
 - (2026-12-23) V-38, V-39: staženo. Owner: *„ani jeden dvuj navrh nechapu … nechce se mi zkouset neco“*; dvě session zůstávají, žádná dohlížející, žádná nová kontrola.
 - (2026-12-23) V-34: tužka zní mnohem lépe, je vzor (H244). V-36: ne, Zrcadlo není scéna (H244). V-35 stahuji, zadání stálo na V-36.
-- (2026-12-23) V-32: #206 a #209 platí, tři přepsat. V-31: čára vypnutá. V-27, V-28 (a tím V-20): zatím hotové texty, cíl model (H238).
-- (2026-12-22) V-30: tvary věty 2 se střídají, jméno runy občas losem (H235). V-29: jedna myšlenka, otázka nebo věta (H234). V-26: věta 2 překládá do života (H231).
-- (2026-12-22) V-19, V-21 až V-25: registr H224–H228. Pole „co si člověk může představit“ hotové u všech čtení Kenazu (H234, lab §30 a §31).
-- (do 2026-12-21) V-1 až V-18 a R-2 až R-16: registr H206–H220 (docs/eval/2026-11-26-v4-sfery/kostra-v4-historie.md).
+- (2026-12-23) V-31, V-32, V-27, V-28: registr H238.
+- (do 2026-12-22) V-1 až V-30 a R-2 až R-16: registr H206–H235 (docs/eval/2026-11-26-v4-sfery/kostra-v4-historie.md).
