@@ -8,6 +8,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Access-Control-Allow-Origin: *
 
+# no-transform: bez něj Cloudflare vkládá do HTML měření návštěvnosti (static.cloudflareinsights.com/beacon.min.js) lidem mimo EU, i když
+# nastavení domény hlásí „off“; odsud to vidět není (2026-12-23, našel appka_nasad.py --over z GitHubu). CSP skript blokovala, ale appka
+# má chodit přesně taková, jaká je v gitu, a zásady o měření nic neříkají.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
 # Zkušební adresa nepatří do vyhledávačů; app. taky ne, dokud je hlavní adresa na GitHub Pages (BACKLOG „Plán infrastruktury“, krok 8).
 https://:projekt.:ucet.workers.dev/*
   X-Robots-Tag: noindex
