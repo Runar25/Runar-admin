@@ -30,6 +30,7 @@ runar-auth.js         — updateAuthUI(), PWA, sign-in, redeem
 runar-reading.js      — startReading(), _generateReading(), generateVoice()
 runar-app.js          — state, DB init, fetchUserProfile(), showAppTab()
 runar-reporter.js     — in-app hlášení od testerů (bug_reports) · jen reader
+runar-adresa.js       — stará adresa (GitHub Pages) → app.therunekeeper.com · první skript všech stránek
 runar-client-errors.js — chyby JS u uživatelů → edge fn client-error (ops_events client_error) · jen reader, hned po configu
 runar-verze.js        — verze běžícího kódu pro hlášení (GENEROVANÉ hooks/pre-commit.py při bumpu sw.js, needitovat) · jen reader
 runar-rune-popup.js   — ťuknutí na glyf runy ve čtení → popup se jménem a významem · jen reader
@@ -54,7 +55,7 @@ runar-tree-prod.js    — strom v appce (GENEROVANÉ build_tree_production.py, C
 
 ### Load order
 ```
-vendor/supabase.min.js → runar-config.js → [reader: runar-client-errors.js] → runar-runes.js → [reader: runar-names.js → runar-names-registry.js] → runar-translations.js → runar-character.js
+runar-adresa.js → vendor/supabase.min.js → runar-config.js → [reader: runar-client-errors.js] → runar-runes.js → [reader: runar-names.js → runar-names-registry.js] → runar-translations.js → runar-character.js
 → runar-utils.js → runar-svgs.js → [reader: runar-runakort.js → runar-znacka.js]
 → [reader]: runar-svicka.js → runar-journal.js → runar-tree.js
             → runar-auth.js → runar-reading.js → runar-app.js

@@ -14,9 +14,6 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 
-# Zkušební adresa nepatří do vyhledávačů; app. taky ne, dokud je hlavní adresa na GitHub Pages (BACKLOG „Plán infrastruktury“, krok 8).
+# Zkušební adresa nepatří do vyhledávačů; app.therunekeeper.com je od 2026-12-23 hlavní adresa, ta noindex nemá.
 https://:projekt.:ucet.workers.dev/*
-  X-Robots-Tag: noindex
-
-https://app.therunekeeper.com/*
   X-Robots-Tag: noindex

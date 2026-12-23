@@ -36,7 +36,7 @@ export const DOMENY = [
 // stránka vrátí 200 taky; samotný status by výpadek domény propustil. Změřeno: obě stránky „Rúnar“ obsahují, 404 GitHub Pages ne.
 export const DOSTUPNOST = [
   { jmeno: "therunekeeper.com", url: "https://therunekeeper.com/", znacka: "Rúnar" },
-  { jmeno: "app", url: "https://runar25.github.io/Runar-admin/v2/runar-reader.html", znacka: "Rúnar" },
+  { jmeno: "app", url: "https://app.therunekeeper.com/runar-reader.html", znacka: "Rúnar" },
 ];
 export function stranaZije(status: number, text: string, znacka: string): boolean {
   return status >= 200 && status < 400 && text.indexOf(znacka) !== -1;

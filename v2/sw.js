@@ -1,10 +1,10 @@
-// Rúnar Service Worker — v980
+// Rúnar Service Worker — v981
 // HTML: network-first (always fresh). JS/CSS/icons: cache-first (fast, offline ok).
 // External (Supabase, ElevenLabs, fonts): pass-through, never intercepted.
 
 // Text upozornění na runu dne píše appka (runar-runa-dne.js) do vlastní cache — activate ji nesmí smazat s ostatními (2026-11-18).
 const NOTIF = 'runar-notif';
-const CACHE = 'runar-v980';
+const CACHE = 'runar-v981';
 // Cesty relativní k sw.js (2026-12-22): tytéž soubory běží na runar25.github.io/Runar-admin/v2/ i na app.therunekeeper.com.
 const JS_SHELL = [
   './runar-reader.css',
@@ -17,6 +17,7 @@ const JS_SHELL = [
   './runar-auth.js',
   './runar-reading.js',
   './runar-app.js',
+  './runar-adresa.js',   // 2026-12-23: stará adresa → app.therunekeeper.com
   './runar-config.js',
   './runar-client-errors.js',   // 2026-10-22: chyby appky → client-error
   './runar-runes.js',

@@ -7,7 +7,7 @@
 ---
 
 ## Co je Rúnar
-AI průvodce runami pro Agndofa (Island). Produkce: runar25.github.io/Runar-admin/v2/ · lokálně `C:\Users\zkuku\Downloads\Runar-admin\v2\`.
+AI průvodce runami pro Agndofa (Island). Produkce: app.therunekeeper.com · lokálně `C:\Users\zkuku\Downloads\Runar-admin\v2\`.
 Stack: HTML + CSS + vanilla JS · Supabase (`runar-config.js` SB_URL) · čtení přes edge funkci `claude-proxy` (model = `SOL_MODEL`, záloha `MODELS` tam) · ElevenLabs · IS primární + EN.
 **Kdo je Rúnar, jak mluví a kde co platí — načte se každé session:** @kostra/runar.md · @kostra/KOSTRA.md
 

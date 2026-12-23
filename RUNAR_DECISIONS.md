@@ -9,32 +9,6 @@
 
 ---
 
-## 2026-12-17 (1) — Záznam pokusů runy leží vedle hesla; pisatel ho nedostává, hotový návrh se proti němu kontroluje
-- **Rozhodl:** owner 2026-12-17 (rozhodnutí; H182): *„takze protoze jsem nekde rekl ma tam byt vsechno tak to budes delat i kdyz to neni dobre? … udelej lepsi reseni.“* · *„3. ano 4. ano“*. Podnět Gemini (soubor nafouklý, model odmítnutá znění recykluje).
-- **Co:** heslo `docs/runy/<runa>.md` nese jen platné; „už zkoušeno“ a rozpory v `docs/runy/<runa>.zkouseno.md` (Kenaz první, Isa a Tiwaz zatím oddíl v hesle). `zdroje.js`: balíček místo záznamu jen počet a cestu (Kenaz single 501 → 319 řádků); `--check` zastaví větu blízkou odmítnutému řádku a vypíše řádky téže části pro session. IS hesla stejně silná jako EN (`docs/postup-zivotni-runa.md` oddíl 8). **Hranice:** shoda je po písmenech: přeformulovanou kopii chytí (hvízdání 0,47), tentýž nápad jinými slovy ne (0,18) — ten hlídá session čtením řádků téže části.
-- **Nosič:** `scripts/utils/zdroje.js --test` (18–21) · `scripts/verify_jazyk_ui.js` (záznam bez IS dvojčete, čeština hlídaná).
-- Affected doc(s): `kostra/KOSTRA.md`, `docs/postup-zivotni-runa.md` — týž den.
-
-## 2026-12-17 (2) — Konvice v appce bez hvízdání v rukou; napětí sfér se píšou pěti posuny
-- **Rozhodl:** owner 2026-12-17 (rozhodnutí; H184): *„1. ano 2. ano 3. ano 4. ano“* na mé otázky (hvízdání pryč, pět posunů, vějíř jen obsahem, sféry tří obrazů).
-- **Co:** `SFERY_VETY.Kenaz.konvice` má jedno pokračování (produkční `_vetyPlan`, 20 losů: hvízdání 0, dřív 9); záznam slepého čtení překlíčován |1 → |0. Jak se píše napětí: karta `sfery-a-obrazy.md` řádek tension.
-- **Nosič:** `scripts/verify_obrazy_navrh.js` (otisk věty k slepému čtení) · `scripts/verify_kostra_v4.js` (H184 v kartě). **Nasazeno** 2026-12-17: `claude-proxy` v141 = v5.52-kettle-one, SW v960; `nasazene_vs_repo.py` = HEAD.
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — týž den.
-
-## 2026-12-17 (3) — Přihlášení kódem: čekající kód přežije nové načtení stránky
-- **Rozhodl:** owner 2026-12-17 (rozhodnutí): *„1. ano, oprav to a nasaď“* na plán opravy hlášení 8a780beb (tester kód dostala, neměla kam ho vložit).
-- **Co:** e-mail a čas žádosti v `localStorage` (`runar_auth_code`) nejvýš `AUTH_CODE_VALID_MIN` (`v2/runar-config.js`, kopie „Email OTP Expiration“ v Supabase); po startu okno rovnou u políčka; „request this after“ ukáže políčko; prošlý kód poznán z času (`auth_code_expired`); věta o spamu v `auth_code_sent` EN + IS; smaže přihlášení i „Use a different email“. Commit 54f8ddf.
-- **Nosič:** `scripts/verify_prihlaseni_kodem.js` (smoke, 9 stavů, `--test` 4 útoky) · `scripts/protipriklady.py`. **Nasazeno** 2026-12-17: SW v962; `claude-proxy` v142 (balík nese jen novou konstantu configu, prompt v5.52-kettle-one beze změny); `nasazene_vs_repo.py` = HEAD.
-- Affected doc(s): `RUNAR_PRIVACY.md` (řádek „účet a přihlášení“) — týž den.
-
-## 2026-12-17 (4) — „Kdo co dostane“ má jedno místo a kontrola definic čte i karty V4; kontrola významu runy měří schváleným heslem
-
-- **Rozhodl:** owner 2026-12-17 (pokyn): *„tohle je komentoani a opravovani niceho. jak to ze se to deje. najdi reseni a udelje nejlepe jak to jde!“* (H187, k ✦ „jen Rune Seeker“ × „pro každého“) a (pokyn) *„6. takze asi je potreba najit reseni a opravit“* (kontrola vytkla čtením Kenazu jiný smysl než starý popis). **Provedl:** CODE-read (Rúnar V4).
-- **Co:** (a) příčina opakované opravy: `scripts/verify_definice.js` nečetl karty kostry, rozcestník a karty V4 ani hesla run, takže po opravě H183 zůstalo v rozcestníku V4 „✦ (Rune Seeker)“. Teď je čte a „Who gets what“ je definice `who-gets-what` na jednom místě (`docs/eval/2026-11-26-v4-sfery/kostra-v4.md`); tytéž vzory hlídají i zprávu ownerovi. Ownerova otázka, zda Standard a Premium vidí ✦ i Zrcadlo, nebo Zrcadlo místo ✦, zůstává otevřená (karta myšlenky, bod 87). (b) soudce VD29 (`docs/kostra/soudci/VD29.md`) bere za měřítko oddíl 2 hesla runy, nese-li ✅; starý popis jen u run bez něj; výstup nese `zdroj`.
-- **Ověřeno:** kontrola definic chytí starou větu rozcestníku i „only for Rune Seeker“, čistý stav projde (222 souborů). VD29 na týchž 17 čteních: dřív ano 6, teď ano 1 (předaná svíčka: sdílení bez ztráty nekryje žádný řádek M), dvě těsná „ne“. **Hranice:** soudce je shovívavý (kalibrace 1 z 12) a sedm řádků M mu dává víc míst, kde se chytit; změna ubírá plané nálezy, nové vady nenajde. n = 14 čtení Kenazu, jeden soudce.
-- **Nosič:** `scripts/verify_definice.js` + `scripts/utils/pojmy.json` (`who-gets-what`) · útoky v `scripts/protipriklady.py` (㊞) · `docs/kostra/soudci/VD29.md`.
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` — v témže commitu.
-
 ## 2026-12-19 (2) — Pravidla pro obraz mají jedno místo: řádky T14+ v pravidlech pro texty, se všemi jmény a zdroji; hledání je ukáže pod kterýmkoli jménem
 
 - **Rozhodl:** owner 2026-12-19 (rozhodnutí, H191): *„pokud mame 4 definice na jednu vec, ale nic co by je spojilo tak to neni dobre. mam byt jedno misto ktere vezme ty definice a udela z jich jenu a porad dokaze ukazat na to z ceho to vniklo“*; k novým slovům *„jak to vyresit? poradne!“*. Spouštěč: zkouška skutečnosti stála na pěti místech pod čtyřmi jmény a session ownerovi napsala, že chybí.
@@ -245,3 +219,12 @@
 - **Hranice:** jen EN bez vlastní otázky tazatele; islandsky a s otázkou dosavadní cesta. Oblast, hledání, záměr a jméno člověka text nemění. Doslovnost na produkčním modelu nezměřená (podagent 4/4).
 - **Nosič:** `scripts/verify_image_pin.js` (oddíl 7) a útoky v `scripts/protipriklady.py` · slepé čtení vět `scripts/verify_obrazy_navrh.js`.
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md`, `docs/runy/kenaz.md` — v témže commitu.
+
+## 2026-12-23 (3) — Hlavní adresa appky je app.therunekeeper.com; stará na ni přesměruje
+
+- **Rozhodl:** owner 2026-12-23 (rozhodnutí, T-15): *„ano, přepni hlavní adresu na app.therunekeeper.com“*; podobu přesměrování zvolil CODE-tune.
+- **Co:** `v2/runar-adresa.js`, první skript každé stránky, na staré adrese přejde na novou i s `#kort`, `?rod`, `?src`. Čeká-li přihlášenému neuložené čtení, Ask nebo hlášení, stará appka ho napřed odešle. Upozornění na runu dne ze staré adresy se zruší, jinak by po zapnutí na nové chodilo dvakrát. Mění (5) z 2026-12-22: `noindex` pro `app.` pryč.
+- **Proč skript:** GitHub Pages neumí přesměrovat na serveru; ostatní soubory tam zůstávají, web z nich bere písma, styly a config.
+- **Hranice:** nová adresa = nové přihlášení a nová ikona na ploše. GitHub Pages a veřejné repo vypnout až po přesunu webu a e-mailových obrázků.
+- **Nosič:** `v2/runar-adresa.js` · dostupnost nové adresy hlídá `ops-watch`.
+- Affected doc(s): `CLAUDE.md`, `RUNAR_PRIVACY.md`, `docs/projekt-mapa.md`, `RUNAR_BACKLOG.md` (krok 8) — v témže commitu.

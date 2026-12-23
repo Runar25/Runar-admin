@@ -73,7 +73,7 @@ export function datum(d: Date, jazyk: "en" | "is"): string {
     : `${d.getUTCDate()} ${MESICE_EN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
-export const ODKAZ = "https://runar25.github.io/Runar-admin/v2/runar-reader.html";
+export const ODKAZ = "https://app.therunekeeper.com/runar-reader.html";
 
 // Text e-mailu. lang z user_metadata (appka ho zapisuje, jako u e-mailu s kódem): „en“ → anglicky, „is“ → islandsky, jinak oba (IS napřed).
 // IS ověřeno 2026-11-01 nástroji z CLAUDE.md §2 (Greynir + korpus), viz DECISIONS 2026-11-01 (3).
