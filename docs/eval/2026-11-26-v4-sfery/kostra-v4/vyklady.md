@@ -1,6 +1,6 @@
 # V4 card: spreads
 
-**State:** MOVING → [spreads lab](../../2026-12-06-vyklady-myslenka/README.md) (CODE-read: section 36 — a spread as the reading of the centre rune's tension, other runes acting on it; three hand-written trios on Kenaz, waits for the owner).
+**State:** MOVING → [spreads lab](../../2026-12-06-vyklady-myslenka/README.md) (CODE-read: section 49 — inventory of mistakes: one spread, #223, is finished before anything new is written; waits for the owner, R-40).
 **What it is:** a reading of several runes in places (Norns, Cross, Horseshoe, Yggdrasil and new kinds). V4 comes to them once the single reading is done (H6, H26).
 **Who has it:** in production by `SPREAD_COSTS` and the tier (`RUNAR_PRICING.md`); in V4 the same split of layers holds as for the single reading (H126, H183).
 

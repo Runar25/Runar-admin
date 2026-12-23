@@ -1858,7 +1858,7 @@ Výtka o představě stála doslova u v2 (oddíl 46), u v3 je to výtka o prázd
 **Gemini SrAtUd0VzHbm (výměny 59 a 60), co je pro výklady:** druh působení (krok × děj × prostor) máme jako skupiny A–D (H212), zkusí se na trojici s těžkou runou · stín, když jedna runa zatlačí druhou na její druhou stranu, sedí s dílem Gebo v S3 v3 ·
 rody run jako „teplota“ výkladu nebrat, významy rodů nemáme doložené · že používáme šablonu *nese → drží → narazí*, už neplatí od oddílu 44. Zbytek (stín, Zrcadlo, Lucerny, runa dne) řeší CODE-v4, lab jádra §35.
 
-## 48. Trojice s těžkou runou: Kenaz · Jera · Hagalaz (2026-12-23) — čeká na ownera (R-39)
+## 48. Trojice s těžkou runou: Kenaz · Jera · Hagalaz (2026-12-23) — odloženo, R-39 staženo (oddíl 49)
 **Zadání:** owner *„pokračuj tou trojicí s těžkou runou“*. Stejný způsob jako oddíl 47: jedna lidská situace, každá runa její jiná strana. Proti S1 v3 se mění jen třetí runa a napětí Kenazu:
 3.1a (jít dál, dokud se to dá unést × zastavit se a vidět, jak velké to je). Jera a Hagalaz z textu Sbírky, dočasně (H179). Dřívější trojice s Hagalazem T4 a T6 (36.3, 39) owner zamítl jako „placani“; zněly všechny stejně (*from outside, uninvited*).
 
@@ -1888,3 +1888,39 @@ Stejný text, jiný konec:
 > ✦ Sometimes "I'll manage" only means that asking is harder.
 
 **Meze:** psáno rukou, n = 1 · *everything is fine* zůstává v obou srovnáních první · ✦2 nenese středovou runu (H160) · nezabere na dobrý den a při učení o samotě · oba nejlepší výklady stojí na větě, kterou lidé říkají; **dvakrát totéž je už šablona**, příští situace má začínat jinak než výrokem.
+
+## 49. Inventura chyb u výkladů (owner 2026-12-23) — čeká na ownera (R-40)
+**Owner:** *„nevim co delas. co jsi navrhl se nikam neposunolo … udelal jsi ted tolik chyb ze je potreba udelat inveturu.“* Zkoušky textů stojí.
+
+**Měření** (oddíly 40–48; shodné úseky aspoň tří slov, kontrola nástroje: tentýž text = 100 %; první běh měl chybu, u šesti verzí nenašel text, opraveno):
+| krok | z předchozího textu zůstalo | co owner řekl k předchozímu | kdo chtěl změnu |
+|---|---|---|---|
+| #186 → #188 | 19 % | vypadá mnohem lépe | owner (sladit významy) |
+| #188 → #189 | 0 % | verze s jedním ohněm je lepší | owner (jiná sféra); prasklinu ve zdi jsem přinesl já proti H160 |
+| #189 → #203 | 3 % (přes #201, #202) | špatně | owner |
+| #203 → #204 | 57 % | takhle to funguje | owner (na co runa ukazuje) |
+| #204 → #210 · #188 → #211 | 0 % · 3 % | dobrý začátek | **já**, po rozhovoru s Gemini |
+| #210, #211 → #216, #217 | 0 % · 0 % | obě znějí dobře pro oblast | owner chtěl jiný **obecný**; verze pro oblast jsem nechal ležet |
+| #216, #217 → #218, #219 | 0 % · 0 % | hrozná zkratka | owner |
+| #218, #219 → #223, #224 | 4 % · 5 % | zatím nejlepší (ke Gemini) | owner (lidské situace) |
+| #223 → #232 | 0 %, jiné runy | zatím asi nejlepší | **já** (návrh další trojice) |
+
+Šestnáct textů a jeden konec navíc za dva dny, sedmkrát pochvala, ani jeden text dotažený do „platí“. Poslední změna výkladů v appce je v5.51 (2026-12-13), poslední text od modelu P24 (2026-12-16).
+Karta výkladů měla 2026-12-21 patnáct řádků pravidel, teď dvacet osm; většina stojí na jednom textu.
+
+**Chyby a proč:**
+1. **Pochvalu jsem bral jako povel k dalšímu textu.** Nikde nestojí, co je hotový výklad, takže jsem se ptal na směr, ne na to, jestli text platí.
+2. **Z každé věty ownera jsem udělal obecné pravidlo a šel do druhého extrému** (obraz → žádný obraz → jméno sféry → žádná osoba → lidská situace). Owner to vytkl už 2026-12-09: *„klasika jit z extremu do extremu“*.
+3. **Opakoval jsem zapsané chyby:** obraz zvenku (H160) v #189, prázdné *thing* místo přesného významu (H160, 2026-12-15) v #202, slova sféry místo jejího smyslu (H231) v #201 a znovu v #216, #217.
+4. **Zkoušky neměřily, co rozhoduje.** Pořadí dílů vyšlo nejlépe (5 z 5) u #217, kterou owner zamítl; #203 a poslední znění #218 a #219, která pochválil, nikdo slepě nečetl v konečné podobě. U #232 dal čtenář dvakrát přednost #223, a přesto jsem #232 poslal.
+5. **Otázky:** osm (R-26 až R-30, R-33, R-34, R-38) padlo nebo jsem je stáhl; vlastní definici jsem připsal ownerovi; tutéž otázku dostal ze dvou oken.
+
+**Cesta ven (návrh, R-40):** jeden výklad, #223. Dokud ho owner neoznačí za platný, mění se jen místo, na které ukáže, a staré znění stojí vedle nového. Pak teprve totéž zadání napíše model z appky. Žádná další trojice ani řádek v kartě předtím.
+
+**Útok na návrh:**
+- *Zákaz přepisu od nuly* by zastavil i #203, #218 a #223, tedy to nejlepší. Neplatí tedy „nepřepisovat“, ale: **po zamítnutí se smí psát znovu, po pochvale se mění jen vytknuté místo.**
+- Toto pravidlo by z devíti kroků zastavilo dva moje (#204 → #210, #223 → #232). Ostatní chtěl owner; chybu 3 by nezachytilo, na tu je porovnání se zamítnutými texty ve `docs/runy/kenaz.zkouseno.md` před odesláním.
+- Pravidlo v dokumentu nic nevynutí. Pojistka „staré vedle nového“ už čeká na ownera u CODE-v4 (V-38), druhou nestavím.
+- Riziko: #223 je psaný rukou. Když ho model nenapíše podobně dobře, dozvíme se to hned po prvním textu, ne po dalších patnácti.
+
+**Meze:** kterou ze dvou trojic (#223, #224) owner pochválil, neřekl; #223 volím podle slepého čtenáře. Jestli chyby způsobila délka session (šest compactů za dva dny), nevím.

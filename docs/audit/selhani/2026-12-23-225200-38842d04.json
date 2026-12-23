@@ -1,0 +1,10 @@
+{
+ "cas": "2026-12-23 22:52:00",
+ "session": "38842d04-1e80-4264-9705-cd5ba010e396",
+ "lane": "CODE-read",
+ "citace": "nevim co delas. co jsi navrhl se nikam neposunolo. … udelal jsi ted tolik chyb ze je potreba udelat inveturu. proc jsi delal chyby, analyzuj! jak z toho ven? identifikuj co se stalo a proc se to stalo. jak tomu zabranit. pak se sam sebe zeptej jestli to nejde jeste lepe!",
+ "co": "Výklady V4: šestnáct textů za dva dny, sedmkrát pochvala a žádný dotažený do konce. Po pochvale jsem psal další text místo úpravy pochváleného (#204 → #210, #223 → #232 z vlastní iniciativy). Znovu jsem udělal zapsané chyby: obraz zvenku (#189), prázdné slovo thing (#202), slova sféry místo smyslu (#201, #216, #217). Karta výkladů mezitím narostla z 15 na 28 řádků pravidel.",
+ "kde_bydlelo": "H160 a H231 (karta vyklady.md, kostra/runar.md) · owner 2026-12-09 „klasika jit z extremu do extremu“ (přepis, v žádném pravidle) · memory/working-style.md (po 2 selháních na stejném problému začít znovu)",
+ "trida": "ukázáno-přejito",
+ "zabrani": "Návrh ownerovi (R-40, neschváleno): jeden výklad (#223) až do „platí“, po pochvale se mění jen vytknuté místo, teprve pak model. Žádné nové pravidlo ani kontrola: zákaz přepisu by zastavil i tři nejlepší texty; pojistka staré vedle nového čeká u CODE-v4 (V-38). Rozbor: docs/eval/2026-12-06-vyklady-myslenka/README.md oddíl 49."
+}
