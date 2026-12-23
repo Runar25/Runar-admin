@@ -23,6 +23,12 @@ def konec(duvod):
         print('::error::' + duvod.replace('\n', ' '))
     sys.exit('appka_nasad: ' + duvod)
 
+def rozdil(nas, jejich):
+    # Kus stránky od prvního rozdílu: Cloudflare umí HTML cestou přepsat, a to jen pro některé návštěvníky (2026-12-23: z Islandu shodné, z GitHubu ne).
+    i = next((k for k, (x, y) in enumerate(zip(nas, jejich)) if x != y), min(len(nas), len(jejich)))
+    kus = ' '.join(jejich[max(0, i - 40):i + 260].decode('utf-8', 'replace').split())
+    return 'jiný obsah, %d B místo %d, od znaku %d: «%s»' % (len(jejich), len(nas), i, kus)
+
 def over(kol=6, pauza=10):
     """Porovná každý soubor balíčku s adresou. „cf deploy“ s kódem 0 znamená jen přijato, ne že lidé dostanou nové soubory (§19);
     nová verze se po Cloudflare šíří pár vteřin, proto se neshodné zkoušejí znovu."""
@@ -39,7 +45,8 @@ def over(kol=6, pauza=10):
             stopka = (getattr(e, 'headers', None) or {}).get('cf-mitigated')
             return '%s (%s%s)' % (f, getattr(e, 'code', type(e).__name__), ', cf-mitigated: ' + stopka if stopka else '')
         with open(os.path.join(PUB, *f.split('/')), 'rb') as g:
-            return None if g.read() == data else f + ' (jiný obsah)'
+            nas = g.read()
+        return None if nas == data else '%s (%s)' % (f, rozdil(nas, data))
     for kolo in range(kol):
         with concurrent.futures.ThreadPoolExecutor(8) as ex:
             vady = [(f, v) for f, v in zip(zbyva, ex.map(jiny, zbyva)) if v]
