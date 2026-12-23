@@ -639,3 +639,17 @@ Obě prošly slepým čtením s pevným pokynem bez chyby.
 Přehlédl: H219 jako příčinu, špatná měřítka soudce, a že #226 bere téma schválenému #206.
 
 **Meze:** pět čtenářů celkem, sonnet; výsledné dvě verze četl jeden, a jen na chyby, ne ve srovnání · jediný vzor s ownerovým „mnohem lépe“ je tužka · znění jsem psal já, ne model z appky.
+
+## 37. Inventura chyb (owner 2026-12-23) — čeká na ownera (V-38)
+**Kolik starého textu přežilo přepis** (shodné úseky aspoň tří slov, záznam Kenazu, všechny dvojice „replaces / tunes“ s oběma texty):
+| náhrada | zůstalo | verdikt ownera |
+|---|---|---|
+| Zrcadla #205→212, #207→213, #208→214, #213→220, #214→221, #221→225, #212→226 | 0 % u všech sedmi | jedna pochválená (#220), dvě zamítnuté, dvě vrácené kvůli slovům, dvě nahrazené mnou |
+| Lucerna #178→179 | 86 % | ✅ |
+| obraz #168→177, výklad #202→203 | 23 %, 17 % | ✅ |
+| dnešní oprava #221→230, #205→231 | 88 %, 60 % | čeká |
+
+Nízký překryv tedy sám o sobě není vada: dobrý text může vzniknout i znovu. Vadou je, že owner staré znění vedle nového neviděl.
+**Slepý čtenář:** všech sedm Zrcadel, která owner vrátil (#205, #207, #208, #213, #214, #225, #226), předtím prošlo bez chyby. Hledá chyby jazyka a smyslu, nepozná, co je lepší.
+**Kniha selhání:** z 23 dřívějších záznamů je 18 třídy „zapsáno, ale neukázáno“ (10) nebo „ukázáno, ale přejito“ (8). Skoro pokaždé přibylo další pravidlo nebo kontrola.
+**Karty:** podle nadpisů registru chybí v kartě Zrcadla 7 rozhodnutí, která o něm mluví, po přečtení nadpisů žádné není pravidlo pro jeho psaní; ✦ 12, Lucerna 4, runa dne 5, výklady 20, čtení 34 nikdo neprošel.

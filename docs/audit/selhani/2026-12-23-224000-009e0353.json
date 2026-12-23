@@ -1,0 +1,10 @@
+{
+ "cas": "2026-12-23 22:40:00",
+ "session": "009e0353-0042-4269-aa26-9eb8b84a51d4",
+ "lane": "CODE-v4",
+ "citace": "za me si zahodil co se do ted povedlo a proste sel na druhou stranu! … tady se ted zastavime. udelal jsi ted tolik chyb ze je potreba udelat inveturu. proc jsi delal chyby, analyzuj! jak z toho ven? identifikuj co se stalo a proc se to stalo. jak tomu zabranit. pak se sam sebe zeptej jestli to nejde jeste lepe!",
+ "co": "Zrcadla Kenazu: na každou výtku jsem napsal celý nový text místo opravy vytknutého místa (sedm náhrad #212–#214, #220, #221, #225, #226, z předchozího textu nezůstala ani tři slova za sebou). Srovnání v §35 posoudil soudce s mým vlastním zadáním bez zkušební sady; označil za prázdné i schválené Zrcadlo #171, a já to ohlásil jako nález místo jako vadu soudce. Naráz jsem změnil hlas, scénu i stín.",
+ "kde_bydlelo": "H219 (registr; v kartě Zrcadla do 2026-12-23 chybělo) · H122 a řádek „no area“ v kostra-v4/zrcadlo.md · docs/postup-agenti.md oddíl 4 (zkouška, než se agentovi věří) · táž chyba se soudcem den předtím: docs/audit/selhani/2026-12-22-230002-5a1dff14.json",
+ "trida": "ukázáno-přejito",
+ "zabrani": "Hotovo: karta Zrcadla má řádek „no scene“, takže ho balík zdrojů dá každému pisateli. Návrh ownerovi (V-38, neschváleno): kontrola zpráv nepustí nové znění textu bez předchozího znění hned vedle něj; slepý čtenář hledá jen chyby a nerozhoduje, co je lepší. Zákaz podle míry překryvu zamítnut měřením: zastavil by i dvě ze tří schválených náhrad (#177, #203)."
+}
