@@ -10,7 +10,7 @@
 - Kenaz jede v appce z hotových textů (v5.60, H238), jen EN bez vlastní otázky. Po ano na V-33 a V-34 Zrcadla schválit v záznamu (#212, #220, #221), pak celá islandština Kenazu. Zrcadlo nově z textu čtení (H241, lab jádra §34); po ano na V-35 zkusit model z appky.
 - Potom cesta zpět k modelu: co model potřebuje, aby věty 2–4 psal stejně dobře (karta single, řádek „from fixed texts back to the model“).
 - Kenaz do hotové runy: v každé sféře čtení, ✦, Zrcadlo a Lucerna; Lucerna k Taking Shape je česky z kovadliny (#141).
-- Až bude schválený text výkladu (R-36, CODE-read; R-33 staženo): do hesel oddíl „ve výkladu“ = jádro runy + jedno sloveso, co udělá s tím, co už tu je (H237, H239, H240, lab výkladů 44–46); začít Kenazem. Gebo: dar, nezamykat do dvou lidí.
+- Až bude schválený text výkladu (R-37, CODE-read; R-33 staženo): do hesel oddíl „ve výkladu“ = jádro runy + jedno sloveso, co udělá s tím, co už tu je (H237, H240, H242, lab výkladů 44–47); začít Kenazem. Gebo: dar, nezamykat do dvou lidí.
 - Pak Hagalaz (skupina B), Gebo (C), Jera (D) na základní úrovni (H212).
 
 ## Pozor na

@@ -3087,7 +3087,7 @@
    "typ": "směr",
    "overeno": "celá zpráva 2026-12-23 10:39 session 38842d04 a zpráva, na kterou odpovídal. „co kdyby“ a „si myslim“ = směr, ne rozhodnutí. Podle labu výkladů 45 píše totéž i ve výměně 53 rozhovoru auU0whIQcGyL (četl CODE-read, sem jen převzato).",
    "otazka": "Points 5, 9 and 10 of the message about the spreads Kenaz · Jera · Gebo (R-33, R-34): is there no bookkeeping in Gebo; who is the sentence about; do the two versions with people hold?",
-   "vyklad": "Direction, only for spreads. (1) A general spread, without an area, is not about a person: the force of the rune itself acts in the sentence, and its name is not said there. This narrows H237, where the general spread was in the third person of someone. (2) The two versions with people (#210, #211) sound good to him for a chosen area. (3) A sentence that locks Gebo to two people is wrong. He did not understand the phrase about bookkeeping, so it decides nothing about Gebo's meaning. The phrase is not his own sentence: it stands in the rune description that a model wrote on his prompt and he accepted (H240). How a general spread should sound is not approved yet.",
+   "vyklad": "Direction, only for spreads. (1) A general spread, without an area, is not about a person: the force of the rune itself acts in the sentence, and its name is not said there. This narrowed H237, where the general spread was in the third person of someone; point (1) is changed again by H242 (a human situation), points (2) and (3) hold. (2) The two versions with people (#210, #211) sound good to him for a chosen area. (3) A sentence that locks Gebo to two people is wrong. He did not understand the phrase about bookkeeping, so it decides nothing about Gebo's meaning. The phrase is not his own sentence: it stands in the rune description that a model wrote on his prompt and he accepted (H240). How a general spread should sound is not approved yet.",
    "vaha": "direction",
    "puvod": {
     "otisk": "6e1265a6181a",
@@ -3126,6 +3126,21 @@
      "2026-12-23 18:39 session 009e0353",
      "Gemini „Výklady run“ EqQyeP2WkqFj výměna 56 (2026-12-23)",
      "Gemini „Výklady run“ EqQyeP2WkqFj výměna 57 (2026-12-23)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H242": {
+   "typ": "směr",
+   "overeno": "výměny 55 a 56 rozhovoru EqQyeP2WkqFj čtené přímo ve sdílené stránce 2026-12-23: ve výměně 55 vložil verze v2 (#218, #219), ve výměně 56 je chválí a dává směr. „asi“, „ted v tuhle chvili“ a otazníky = směr. Podruhé za den se tím mění, o čem je věta obecného výkladu (H237, H239).",
+   "otazka": "R-36: is the essence of Kenaz in the two general versions v2 (#218, #219)? He answers Gemini, which had said that abstract nouns turn them into a lecture (he rather agrees).",
+   "vyklad": "Direction, only for spreads. A general spread describes a human situation: one theme, seen from the several sides of the runes; what else it may mean can come at the end. The versions v2 are the best so far for him, and he wants them better. How many sides fit into the text itself and what goes to the Mirror is open.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "890b290493c1",
+    "kde": [
+     "Gemini „Výklady run“ EqQyeP2WkqFj výměna 56 (2026-12-23)"
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []
