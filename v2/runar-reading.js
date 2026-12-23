@@ -153,16 +153,16 @@ function _zadaniPoVetach(p, L) {
   if (!radky.length) return [];
   var zac = function (pool) { return (pool || []).map(function (x) { return String(x).split('{')[0].trim(); }).filter(function (x) { return x.length > 12; }); };
   var ma = function (l, kusy) { return kusy.some(function (k) { return l.indexOf(k) !== -1; }); };
-  var POK = (typeof SFERY_VETY_POKYN !== 'undefined' && SFERY_VETY_POKYN.en) || {};
-  var KONCE = zac(isIs ? ENDING_OPEN_IS.concat(ENDING_HEAVY_IS) : ENDING_OPEN.concat(ENDING_HEAVY)).concat(zac([POK.v4]));
+  var KONCE = zac(isIs ? ENDING_OPEN_IS.concat(ENDING_HEAVY_IS) : ENDING_OPEN.concat(ENDING_HEAVY));
   if (typeof SFERY_RUN !== 'undefined') Object.keys(SFERY_RUN).forEach(function (r) { Object.keys(SFERY_RUN[r]).forEach(function (sf) {
     var k = SFERY_RUN[r][sf].konec; if (k && k[isIs ? 'is' : 'en']) KONCE.push(k[isIs ? 'is' : 'en']); }); });
   var JMENO = isIs ? NAME_PLACEMENTS_IS : NAME_PLACEMENTS;
   var SK = [
     ['rune and focus', function (l) { return /^(DRAWN RUNE|DREGNA RÚNIN)\b/.test(l); }],
+    ['sentences 1–4 — the finished reading, word for word', function (l) { return l === SFERY_VETY_POKYN.en || /^TEXT — /.test(l); }],
     ['sentence 1 — opening, the picture', function (l) { return /^(READING ANGLE|SJÓNARHORN)\b/.test(l) || /^(IMAGE|MYND) — /.test(l); }],
-    ['sentence 2 — the meaning', function (l) { return /^(THE ESSENCE LINE|KJARNALÍNAN)\b/.test(l) || ma(l, zac([POK.v2])); }],
-    ['sentence 3', function (l) { return ma(l, zac([POK.v3, POK.v3p].filter(Boolean))) || /^(The reading is for|Þessi lestur snýst um)\b/.test(l); }],
+    ['sentence 2 — the meaning', function (l) { return /^(THE ESSENCE LINE|KJARNALÍNAN)\b/.test(l); }],
+    ['sentence 3', function (l) { return /^(The reading is for|Þessi lestur snýst um)\b/.test(l); }],
     ['sentence 4 — the ending', function (l) { return ma(l, KONCE); }],
     ['name', function (l) { return JMENO.some(function (x) { var c = x.split('{name}'); return l.indexOf(c[0].trim()) === 0 && l.indexOf(c[1].trim()) !== -1; }); }],
     ['thought ✦', function (l) { return /^(AFTER THE READING|Á EFTIR LESTRINUM)\b/.test(l); }],
@@ -217,9 +217,9 @@ function _slozeniCteni() {
     var obr = String(d.image).slice(0, 40), sf = RUNE_IMAGES.filter(function (x) { return x[11] && (x[2].slice(0, 40) === obr || x[3].slice(0, 40) === obr); })[0];
     if (sf) out.push('sphere: ' + _imgStitek(sf) + ' (' + (_sferaJmeno(sf[0], sf[11], 'en') || sf[5]) + ')');
   }
-  // 2026-12-04: plán vět podle sféry (SFERY_VETY) — owner musí vědět, co testuje
-  if (d.vety) out.push('sentence plan: ' + d.vety + ' (' + d.vety_runa + ') · no angle · sentences 2–4 from the sphere sources'
-    + (typeof d.vety_pokr === 'number' ? ' · continuation ' + (d.vety_pokr + 1) + ' of ' + ((SFERY_VETY[d.vety_runa][d.vety] || {}).pokr || []).length : '') + ' · thought source: ' + (d.vety_mysl ? 'sphere' + (d.vety_otaz ? ', question' : ', statement') : 'Collection'));
+  // 2026-12-23: stálé čtení (SFERY_VETY) — owner musí vědět, co testuje a co text nemění
+  if (d.vety) out.push('finished reading: ' + d.vety + ' (' + d.vety_runa + ') · written in advance, word for word · sentence 2 ' + (d.vety_jmeno ? 'with' : 'without')
+    + ' the rune name · area, seeking, intention and name do not change it');
   // P22 2026-12-02: co sféra v tomhle čtení řídila (SFERY_RUN) — úhel z její sady, věta konce, zdroj ✦
   var sfR = d.sfera && typeof SFERY_RUN !== 'undefined' && SFERY_RUN[d.sfera_runa] && SFERY_RUN[d.sfera_runa][d.sfera];
   if (sfR) out.push('sphere steering: angle from the ' + d.sfera + ' set · ending line: ' + sfR.konec[isIs ? 'is' : 'en']
