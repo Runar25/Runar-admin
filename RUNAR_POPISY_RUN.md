@@ -13,7 +13,7 @@ nese. **Statické čtení** je něco jiného: krátký text **s hlasem** v zálo
 (`runar_static_audio`). Když owner řekne „statický popis", myslí tenhle doc.
 
 **Původ:** KUKY, 2026-09-22. Vzniklo promptem *„Udělej mi čtení runy <X>. Jako bys mi říkal, co znamená."*
-Texty jsou **ownerovy, zapsané doslovně** — CODE je needituje (obsah = doména ownera/Coworku).
+Texty psal model na tenhle ownerův prompt a owner je **přijal** (H240, 2026-12-23: věta odsud je přijatá definice, ne jeho vlastní slova); zapsané doslovně — CODE je needituje (obsah = doména ownera/Coworku).
 
 **K čemu to je (dvě věci, obě schválené 2026-09-22):**
 1. **Návod pro uživatele** — jak čtení run probíhá, proč Rúnar mluví obrazem, co má člověk hledat.
