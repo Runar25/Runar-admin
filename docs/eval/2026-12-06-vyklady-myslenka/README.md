@@ -1717,3 +1717,45 @@ Label: spread · Kenaz, Jera, Gebo · trio S3 · v3 (tunes v2) · V4 · proposal
 > ✦ Some care is first seen when it changes hands.
 
 **Meze:** S1 je slabší v návaznosti · S3 mluví o dvou lidech, kdo je sám, tomu tolik nesedne · bez nadpisu by v textu nikdo Kenaz nepoznal · model to ještě nepsal.
+
+## 45. Obecný výklad bez osoby: mluví síla runy (2026-12-23) — čeká na ownera
+**Owner:** *„5. neni v ni ucetnictvi? co to znamena? nechapu to! pokud moje veta zamyka do dvou lidi tak je to spatne. 9. co kdyby to nebyla osoba, nekdo jiny, ale ta runa. bez toho jmenovani runy.
+10. obe verze zni dobre pro oblast. u obecneho by to melo zni jinak si myslim.“* K tomu rozhovor https://share.gemini.google/auU0whIQcGyL (53 výměn; 1–52 jsou MfdlL4vPhvE7, nová je jen 53 a owner v ní říká totéž).
+
+**Z toho:** trio S1 v6 a S3 v3 (oddíl 44) = tvar pro zvolenou **oblast**. Obecný výklad je jiný text: podmětem je síla runy. Moje pravidlo „podmět je člověk“ platilo moc široce.
+**Gebo, vysvětlení:** „není v ní účetnictví“ je z ownerova popisu runy: kdo dává, nepočítá, kolik mu druhý dluží. Věta *„mezi tebou a někým nebo něčím“* do dvou lidí nezamyká; zamykala moje S3 (*passes into other hands*).
+
+**Gemini, výměna 53:** platí, že mezi *something* a *one person* je třetí možnost, sama síla, a že S3 zavřela Gebo na druhého člověka. Jeho ukázka (*Steady care looks, from the outside…*) má nejpevnější pořadí (5 z 5),
+slepý čtenář ji ale označil za nejstrojovější (*quiet upkeep settles so deeply into the background*) a ✦ jen opakuje text. „Ano“ k R-33 v ní napsal Gemini, ne owner.
+
+**Čtyři podagenti sonnet, dvě kola:**
+| text | pořadí (1–5) | slepý čtenář |
+|---|---|---|
+| 1. pokus S1 (*Clarity rarely brings…*) | 3, první díl by dal na konec | nejotevřenější ze čtyř, mlhavá |
+| 1. pokus S3 (*What is cared for stays alive…*) | 3, první díl by dal na konec | krutá k tomu, komu někdo zemřel → zahozeno |
+| Gemini S3 | 5 | nejstrojovější |
+| trio S3 v3 s lidmi (kontrola) | v tomto kole neměřeno (oddíl 44: 4) | poznal oblast (práce, domácnost) a druhou osobu; nejživější |
+| 2. pokus S1 (*Light adds nothing…*) | 3, správně | vesměs otevřená; *that*, *something* mlhavé |
+| 2. pokus S3 (*A flame…*) | 5, správně | živější z obou; *cannot last on its own* může zabolet osamělého; táhne ke vztahům |
+
+Druhý čtenář: obě verze druhého kola mají pořád **stejnou stavbu** (zákon → pomalé hromadění → *no one counts*). Proto je *no one counts* z obou pryč. **Opravená znění níž už nikdo nečetl.**
+
+Label: spread · Kenaz, Jera, Gebo · trio S1 general · v1 (new) · V4 · proposal · package 0e1b1884c7
+> **Kenaz** — Light makes nothing new. It falls on what was already there, and what has been seen once is hard to overlook.
+>
+> **Jera** — What the light shows did not come all at once. Time was at work in it, so slowly that nothing seemed to change.
+>
+> **Gebo** — And time did not work alone. Something was given too: attention, patience, trust.
+>
+> ✦ What was given can be seen in what grew.
+
+Label: spread · Kenaz, Jera, Gebo · trio S3 general · v1 (new) · V4 · proposal · package 0e1b1884c7
+> **Kenaz** — A flame does not have to be large to last. It only has to be looked after.
+>
+> **Jera** — That rarely takes much at once. It takes a little, and then a little again, and in time the flame grows steady.
+>
+> **Gebo** — What is given to it does not simply disappear. Some of it comes back as warmth.
+>
+> ✦ A little, given again and again, is not little.
+
+**Meze:** psáno rukou, n = 1 na sféru · S1 je abstraktnější než S3 · u truchlícího váznou obě · jak se obecný text liší od textu pro oblast, posoudil jen jeden čtenář.
