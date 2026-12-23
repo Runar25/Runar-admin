@@ -10,7 +10,7 @@
 
 ## Další krok
 - Lab výkladů 38 (ownerovy odpovědi na 37, 2026-12-21): slova předána CODE-v4 do registru, kritika švu věty 3 k jejich V-18; karta výkladů má řádek „sphere of the centre rune“ (směr).
-- Výklady (lab 44): části na sebe reagují (zkouška zpřeházením), 3. osoba, jméno runy nad částí, sféra jen u středu. Po R-33: zadání pro model, táž trojice ve dvou sférách, 6 volání; pak trojice s těžkou runou a s oblastí. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
+- Výklady (lab 44): části na sebe reagují (zkouška zpřeházením), 3. osoba, jméno runy nad částí, sféra jen u středu. Po R-33 model (6 volání), pak trojice s těžkou runou a s oblastí. Oddíl „ve výkladu“ v heslech dělá CODE-v4.
 - Ověření 87 zavřených labů strojem: u každého najít jeho výsledek v kartách; co se nenajde, přesunout do karty, nebo položit ownerovi jako R-.
 
 ## Pozor na
