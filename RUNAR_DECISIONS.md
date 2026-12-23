@@ -225,6 +225,6 @@
 - **Rozhodl:** owner 2026-12-23 (rozhodnutí, T-15): *„ano, přepni hlavní adresu na app.therunekeeper.com“*; podobu přesměrování zvolil CODE-tune.
 - **Co:** `v2/runar-adresa.js`, první skript každé stránky, na staré adrese přejde na novou i s `#kort`, `?rod`, `?src`. Čeká-li přihlášenému neuložené čtení, Ask nebo hlášení, stará appka ho napřed odešle. Upozornění na runu dne ze staré adresy se zruší, jinak by po zapnutí na nové chodilo dvakrát. Mění (5) z 2026-12-22: `noindex` pro `app.` pryč.
 - **Proč skript:** GitHub Pages neumí přesměrovat na serveru; ostatní soubory tam zůstávají, web z nich bere písma, styly a config.
-- **Hranice:** nová adresa = nové přihlášení a nová ikona na ploše. GitHub Pages a veřejné repo vypnout až po přesunu webu a e-mailových obrázků.
+- **Hranice:** nová adresa = nové přihlášení a nová ikona na ploše. GitHub Pages a veřejné repo vypnout až po přesunu webu.
 - **Nosič:** `v2/runar-adresa.js` · dostupnost nové adresy hlídá `ops-watch`.
 - Affected doc(s): `CLAUDE.md`, `RUNAR_PRIVACY.md`, `docs/projekt-mapa.md`, `RUNAR_BACKLOG.md` (krok 8) — v témže commitu.

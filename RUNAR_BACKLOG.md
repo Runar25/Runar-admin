@@ -595,7 +595,6 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    uživatelé se přihlásí znovu, PWA nainstalovat znovu. Appka, server a zásady přepnuté 2026-12-23 (DECISIONS 2026-12-23 (3)). Zbývá:
    - [ ] web: odkazy, písma, styly a config z nové adresy (`APP` a logo v `scripts/web_runy.py`, `web/site/web.js`, `<head>` stránek) — CODE-web
    - [ ] OWNER: Supabase → Authentication → URL Configuration → Site URL `https://app.therunekeeper.com`
-   - [ ] obrázky e-mailů leží na GitHub Pages (`v2/email/`) — přesunout dřív, než se Pages vypnou nebo repo zavře
 9. **Klíče Supabase** na nové (fakt 8) — do konce 2026. **Odděleno od kroku 1 (F3/F4)** — owner 2026-11-01 „20. ano“; plán z rešerše
    CODE-tune 2026-11-01 (docs supabase.com/docs/guides/api/api-keys a …/migrating-to-new-api-keys, citace v rešerši):
    - [x] ✅ *(owner 2026-11-01 „supabase hotovo“; cron bez klíče ověřen CODE-tune — 5 úloh, žádná neposílá Bearer ani JWT.)* **0 OWNER:** Settings → API Keys: publishable už existuje (`is-corr-qa.py` ho používá); založit secret jménem `default`. Ověřit v SQL,

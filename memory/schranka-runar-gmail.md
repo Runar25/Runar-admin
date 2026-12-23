@@ -40,7 +40,7 @@ ostatních. Nový tester v `allowed_emails` = je v příštím e-mailu sám.
 **Konektor ořezává HTML konceptu** (ověřeno 2026-10-10 na RAW konceptu): `<img>` pryč, barvy pozadí pryč, každý odkaz i holá
 adresa se obalí `google.com/url?q=…` (příjemce by po kliknutí viděl přesměrovací stránku Google). Text, tučné, nadpisy a seznamy
 přežijí. E-mail s obrázky a čistými odkazy: HTML soubor → owner ho otevře v prohlížeči, Ctrl+A, Ctrl+C a vloží do konceptu
-(obrázky musí ležet na veřejné adrese — `v2/email/` na GitHub Pages; Gmail nezobrazí obrázky vložené jako `data:`).
+(obrázky musí ležet na veřejné adrese, např. ve `v2/` = app.therunekeeper.com; dřívější `v2/email/` je smazaná; Gmail nezobrazí obrázky vložené jako `data:`).
 **Ani inline příloha nepomůže** (ověřeno 2026-10-10 na RAW konceptu): `<img src="cid:…">` konektor vyřízne taky a obrázek uloží jen
 jako přílohu na konec zprávy (Content-ID si vymyslí vlastní). Koncept, který owner upravuje v Gmailu, proto obrázky nikdy nemá, dokud do
 něj nevloží zkopírovanou stránku — 2026-10-10 to owner zjistil až v hotovém konceptu („chybí obrázky!!!“). Hned při předání konceptu
