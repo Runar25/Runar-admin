@@ -1,5 +1,5 @@
 # CODE-web — stav
-**Aktualizováno:** 2026-12-22 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
+**Aktualizováno:** 2026-12-23 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
 **Poslední číslo otázky:** W-4
 
 ## Cíl
@@ -16,7 +16,8 @@
   *„udelame pozdeji“* (2026-12-23), pár týdnů před spuštěním.
 - Runa dne na web zatím ne: texty V4 jsou odložené (karta `runa-dne.md`), stavělo by se na textech, které se vymění.
 - Web běží na GitHub Pages z repa therunekeeper-web; nasazuje jen `scripts/web_nasad.py`. DNS a Cloudflare vede CODE-tune.
-- Soubory a logo na webu míří na adresu appky (`APP` ve `scripts/web_runy.py`, `web.js`, `<head>` stránek) — s app.therunekeeper.com změnit všude.
+- Soubory, logo a odkazy na appku bere web z app.therunekeeper.com (od 2026-12-23; `APP` ve `scripts/web_runy.py`, `web.js`, `<head>` stránek).
+  Při zkoušce 2026-12-23 23:28 prohlížeč jednou nedostal z téhle adresy nic (ERR_CONNECTION_CLOSED), dalších 200 dotazů prošlo — opakuje-li se to, řešit.
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
