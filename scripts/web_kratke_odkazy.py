@@ -10,7 +10,7 @@ import io, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'web', 'site')
 FN = os.path.join(ROOT, 'supabase', 'functions', 'waitlist-join', 'index.ts')
-APP = 'https://runar25.github.io/Runar-admin/v2/'
+APP = 'https://app.therunekeeper.com/'
 
 STRANKA = '''<!doctype html>
 <html lang="is">

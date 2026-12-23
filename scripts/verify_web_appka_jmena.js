@@ -6,7 +6,7 @@
 // web načítá appku až u návštěvníka. Kontrola jmen chytí tuhle třídu chyby už při commitu a řekne, které jméno a kde (prohlížečová kontrola
 // webu by byla pomalejší a řekla by jen „stránka spadla“ — owner zvolil tuhle).
 //
-// Jak: pro každou stránku web/site/**/index.html vezme skripty v pořadí ze stránky (adresa runar25.github.io/Runar-admin/v2/X → v2/X z pracovního
+// Jak: pro každou stránku web/site/**/index.html vezme skripty v pořadí ze stránky (adresa app.therunekeeper.com/X → v2/X z pracovního
 // stromu, relativní cesty od stránky, vložené <script>) a spustí je v JEDNOM kontextu vm — top-level const/let/class sdílí skripty stejně jako
 // v prohlížeči, takže dvojí deklarace hodí táž SyntaxError „has already been declared“. Chyby za běhu (chybějící DOM) se ignorují: deklarace
 // vznikají před během skriptu. (b) z kódu webu (web.js + vložené skripty) vezme volání `jmeno(` (ne metody `.jmeno(`), co web sám nedeklaruje,
@@ -15,7 +15,7 @@
 //   node scripts/verify_web_appka_jmena.js        · --test = kontrola sama sebe (dočasný strom)
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), os = require('os');
-const APP = 'https://runar25.github.io/Runar-admin/v2/';
+const APP = 'https://app.therunekeeper.com/';
 const KLICOVA = new Set(['if', 'for', 'while', 'switch', 'catch', 'function', 'return', 'typeof', 'new', 'await', 'async', 'with', 'super', 'import']);
 const PROHLIZEC = ['fetch', 'URL', 'URLSearchParams', 'TextEncoder', 'TextDecoder', 'crypto', 'atob', 'btoa', 'structuredClone', 'queueMicrotask',
   'AbortController', 'Blob', 'FormData', 'Headers', 'Request', 'Response', 'Event', 'encodeURIComponent', 'decodeURIComponent'];

@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'web', 'site')
 NAHLED = os.path.join(ROOT, 'web', 'nahled-runy')
 WEB = 'https://therunekeeper.com/'
-APP = 'https://runar25.github.io/Runar-admin/v2/'
+APP = 'https://app.therunekeeper.com/'
 CHROME = [r'C:\Program Files\Google\Chrome\Application\chrome.exe',
           r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe']
 # Veřejné stránky webu mimo stránky run, které patří do sitemapy (při spuštění přibude 'ferdin/' — BACKLOG „Domovská stránka“).

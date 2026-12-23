@@ -16,7 +16,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIL = os.path.join(ROOT, 'web', 'site', 'icon-test')
-APP = 'https://runar25.github.io/Runar-admin/v2/'
+APP = 'https://app.therunekeeper.com/'
 # slug (složka), štítek pod ikonou na ploše, zdroj, výřez: 'uvnitr' = čtverec uvnitř zaobleného tvaru na pozadí, 'cely' = celý obrázek
 VARIANTY = [
     ('blue-rune', 'Rúnar blue', 'v2/assets/runar-icon-blue-rune.jpg', 'uvnitr'),
