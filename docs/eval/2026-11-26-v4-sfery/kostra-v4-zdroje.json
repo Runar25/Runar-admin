@@ -3046,6 +3046,27 @@
      "otázka"
     ]
    }
+  },
+  "H237": {
+   "typ": "směr",
+   "overeno": "zpráva v session 38842d04 čtena celá; výměny 46–52 rozhovoru MfdlL4vPhvE7 čteny přímo ve sdílené stránce 2026-12-23. „asi“, „muze byt problem“ a „tezko rict“ = směr, ne rozhodnutí. U sféry ve výkladu si není jistý („je otazka jestli by to u sreadu nemelo byt jinak? tezko rict“), proto jádro × sféra jen ke zkoušce.",
+   "otazka": "R-32: does Kenaz point to the moment when something becomes clear? He calls it a good start, talked it through with Gemini and asks whether it can be better; the points below are directions to try, not decisions.",
+   "vyklad": "Direction, only for spreads. (1) The name of the rune stands above its part, not inside the sentence; naming it is not a mistake, but it soon sounds the same. (2) A general spread is in the third person, one with a chosen area in the second. (3) Gebo should not be locked to two people from the start; that is one of its variants. (4) To be tested: the rune brings its core and the sphere shapes it. The model must be told how the runes act on one another, because it is the model that will put the spread together.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "c24f827b1676",
+    "kde": [
+     "2026-12-23 10:16 session 38842d04",
+     "Gemini „Výklady run“ MfdlL4vPhvE7 výměna 49 (2026-12-23)",
+     "Gemini „Výklady run“ MfdlL4vPhvE7 výměna 51 (2026-12-23)",
+     "Gemini „Výklady run“ MfdlL4vPhvE7 výměna 52 (2026-12-23)"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }

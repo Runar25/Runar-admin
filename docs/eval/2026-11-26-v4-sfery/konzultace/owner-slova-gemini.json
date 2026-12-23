@@ -1224,6 +1224,21 @@
    "n": "up41",
    "kde": "Gemini „Kontrola stavby Kenaz“ UpxOcZct1yZ9 (publikováno 2026-12-22 22:41)",
    "owner": "kenaz ukazuje na neco.. nebo je neco. nevim no. zni to divne. projdi poradne vsechny cteni."
+  },
+  {
+   "n": "mf49",
+   "kde": "Gemini „Výklady run“ MfdlL4vPhvE7 výměna 49 (2026-12-23)",
+   "owner": "jmenovani runy neni chyba. ale zkusime i s nejmenovanim runy, jelikoz jmenovani runy se tezko resi. neni moc variant jakto udelat zajimave. pokud se treba rika kenaz point to. i kdyz vymenit point to tak to porad bude pusobyt stejne casem. spis vyklad muze byt oddeleny odstavcem co je jina runa atd. a le to tu ted neresime."
+  },
+  {
+   "n": "mf51",
+   "kde": "Gemini „Výklady run“ MfdlL4vPhvE7 výměna 51 (2026-12-23)",
+   "owner": "R-32 najdi slabe a silne stranky, jde to jeste lepe. mame ruzne druhy run a ruzne sily uvnitr.\n\njera a myslenka zni dobre. souhlas.\n\nnereaguji. taky mi to prijde. jsou hezky napsane ale. mozny problem je ze proste zacinaji jmenem runy, to je mozna vytrhne z lepsi interakce. ve spreadech bude asi jmeno runy a pod nim vyklad, dalsi jmeno runy a pokracovani az do konce bez toho aby jmeno runy bylo ve vete.\n\n2. osoba - takze radsi 3 osoba?\n\ngebo - zamykani obecne do vice osob hned na zacatku muze byt problem. to by melo byt jako jedna z variant. prvni je clovek sam a druha mozna mezi s nekym jinym. nebo jak to udelat jeste lepe? silne a slabe strankyznova ke vsem bofum!\n\n2. hezky definovane. to je prave to, ze potrebujeme aby to poskladal model. tady se nam to rekne dobre, ale modelu pres api potrebujeme vysvetli na co ma skladat dohromady, jake jsou vazby mezi runami. sfery by meli prave nabidnout slovnim ktery by mekl ne dodrzovat, ale mel by to byt smer kudy jit, tak aby nesel jinam nez chceme. proto to potrebujeme mit rozebrane do sroubku tak aby jsme mohli rikat co ma ve sreadu probihat. kazda runa je jina a mezi jinymi runmi vznikaji jine vazby takze je potreba i vedet ze nam ty vazby do sebe budou zapadat. je to hrozne moc kombinaci, ale ja nevidim jinou moznost. jak by tse to dalo udelat jinak a lepe?"
+  },
+  {
+   "n": "mf52",
+   "kde": "Gemini „Výklady run“ MfdlL4vPhvE7 výměna 52 (2026-12-23)",
+   "owner": "slabe stranky sfery. sfery jsou od toho ze ukazuji jeden pohled, neserviruji vsechno zaraz. je otazka jestli by to u sreadu nemelo byt jinak? tezko rict.\n\njak to udelat jele zni zajimave. vytvoris jadro a sfera ho tvaruje. stoji za to otestovat.\n\ntakze 3 osoba pro obecny vyklad a druha pro urcenou oblast? to zni rozumne.\n\ngebo -jak to udelat lepe zni dobre.\n\n5. to necham na claude at to posoudi, jak nam to bude zapadat co do systemu."
   }
  ]
 }

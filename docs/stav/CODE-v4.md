@@ -10,6 +10,7 @@
 - Po ano na V-32: Zrcadla schválená v záznamu (#205–#209), pak celá islandština Kenazu.
 - Po ano na V-27: plán vět v `SFERY_VETY` (věta 2 = sáček `_seasonBagPick`, čtyři místa, jméno na jednom; ne u písku, lžíce a hrnku), vyměnit pokyn, který chce runu ve scéně (H228), srovnat pokračování věty 3 a `docs/slepy-ctenar.md`; prompt, nasazení. Napřed V-20 a V-28.
 - Kenaz do hotové runy: v každé sféře čtení, ✦, Zrcadlo a Lucerna; Lucerna k Taking Shape je česky z kovadliny (#141).
+- Po R-33 (CODE-read): do hesel oddíl „ve výkladu“ = jádro runy + jedno sloveso, co udělá s tím, co už tu je (H237, lab výkladů 44); začít Kenazem.
 - Pak Hagalaz (skupina B), Gebo (C), Jera (D) na základní úrovni (H212).
 
 ## Pozor na
