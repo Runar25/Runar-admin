@@ -236,3 +236,10 @@
 - **Hranice:** iPhone si ikonu uloží při přidání na plochu; kdo si appku přidal dřív, musí ji přidat znovu.
 - **Nosič:** `scripts/verify_sw_shell.js` (ikony v precache).
 - Affected doc(s): `v2/assets/README.md` — v témže commitu.
+
+## 2026-12-24 (2) — Mezi kameny účtů nic: stopy bot pryč v appce i na webu
+
+- **Rozhodl:** owner 2026-12-24 (rozhodnutí): *„odstranime boot print mezi ucty. na vsechn mistech. jsou i v apce.“* Mění jeho přání z 2026-10-20 (hlášení bd915d60).
+- **Co:** okno cesty v appce a stránka `/ferdin/` na webu. Kresbu (`stopyRozmisti`) měl web z appky, s ní zmizela i tam; prázdné prvky ve stránce uklízí CODE-web. Nic je nenahrazuje, čárkovaná čára z doby před nimi se nevrací.
+- **Nosič:** `scripts/verify_komponenty.js` (třída `journey-stopy` už není v základu, vrácená = FAIL).
+- Affected doc(s): žádný — stopy žádný živý doc nepopisoval.

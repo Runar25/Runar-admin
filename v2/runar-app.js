@@ -1956,12 +1956,6 @@ function _jesc(x) { return escapeHtml(x); }   // 2026-11-23: dřív vlastní kop
 // 2026-10-20: třetí karta „c“ = Rúnakort (owner, hlášení bd915d60: „vedle month, year jako zvlášť okno a u Rune Seekera odkaz“).
 var _jPk = 1, _jDes = 'o';   // karta Rúnakort v okně cesty: zvolený balíček (index CARD_PACKS) a vzhled (RK_DESIGNS) — 2026-10-21
 function _journeyObdobi(p) { _journeyP = (p === 'y' || p === 'c') ? p : 'm'; _journeyPaint(); }
-// Stopy bot mezi kameny (owner 2026-10-20) — kresba a rozmístění v runar-utils.js (stopyRozmisti), sdílí je web (2026-10-21).
-function _jStopy() { return '<div class="journey-stopy" aria-hidden="true"></div>'; }
-function _jStopyRozmisti() {
-  document.querySelectorAll('#journey-path .journey-stopy').forEach(function (box) { stopyRozmisti(box, 'dolu'); });
-}
-window.addEventListener('resize', function () { var m = document.getElementById('journey-modal'); if (m && m.classList.contains('open')) _jStopyRozmisti(); });
 function _journeyPaint() {
   var env = _journeyProstredi(), lk = lang === 'is' ? 'is' : 'en';
   var ja = !currentUser ? 0 : Math.max(1, JOURNEY_PORADI.indexOf(normalizeTier(userTier || 'rune_seeker')));
@@ -2048,10 +2042,10 @@ function _journeyPaint() {
         h += '<button type="button" class="tn-btn btn-upgrade" onclick="_journeyObdobi(\'c\')">' + _jesc(vl('card', lang).toUpperCase()) + ' →</button>';   // owner 2026-10-20: „stačit napsat jen rune reading card. bez buy.“ (klíč journey_buy_card zrušen)
       }
     }
-    h += '</div>' + (i < JOURNEY_PORADI.length - 1 ? _jStopy() : '') + '</div>';
+    h += '</div></div>';   // mezi kameny nic: stopy bot pryč (owner 2026-12-24, DECISIONS 2026-12-24 (2))
   });
   var path = document.getElementById('journey-path');
-  if (path) { path.innerHTML = h; kamenUctuVystred(path, JOURNEY_PORADI[ja]); _jStopyRozmisti(); }
+  if (path) { path.innerHTML = h; kamenUctuVystred(path, JOURNEY_PORADI[ja]); }
   setText('journey-foot', t(env === 'play' ? 'journey_play_foot' : 'journey_foot'));
 }
 function openJourney() {

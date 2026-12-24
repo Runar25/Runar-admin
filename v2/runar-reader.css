@@ -1022,16 +1022,13 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .modal-title{font-family:'Cinzel',serif;font-size:0.9em;letter-spacing:3px;color:var(--gold);margin-bottom:6px;}
 .modal-sub{font-size:0.9em;color:var(--muted);font-style:italic;margin-bottom:20px;line-height:1.7;}
 /* Okno „Your journey with Rúnar“ (2026-10-19, DECISIONS 2026-10-19 (7), (8)) — podoba náhledu webu CODE-web na mobilu: zastávky pod sebou,
-   kámen se značkou vlevo, čárkovaná svislá cesta mezi kameny, tlačítka jako v horním pruhu (tn-btn btn-upgrade). */
+   kámen se značkou vlevo, mezi kameny nic (2026-12-24), tlačítka jako v horním pruhu (tn-btn btn-upgrade). */
 .journey-card{max-width:440px;max-height:calc(100vh - 40px);overflow-y:auto;text-align:left;}
 /* 2026-10-20: titul a podtitul vlevo jako v ostatních oknech (.modal) — do té doby jen tohle okno na středu. */
 .journey-per{display:flex;justify-content:center;gap:22px;margin:-6px 0 20px;}
 .journey-per button{background:none;border:0;border-bottom:1px solid transparent;font-family:'Cinzel',serif;font-size:0.68em;letter-spacing:2px;color:var(--muted);padding:0 0 3px;cursor:pointer;}
 .journey-per button.on{color:var(--gold);border-bottom-color:var(--gold);}
 .journey-st{display:grid;grid-template-columns:44px 1fr;column-gap:14px;position:relative;padding-bottom:22px;}
-/* 2026-10-20 (owner, hlášení bd915d60): mezi kameny stopy bot místo čárkované čáry — _jStopy v runar-app.js, zlatá .4, bez pohybu. */
-.journey-stopy{position:absolute;left:13px;top:66px;bottom:4px;width:18px;pointer-events:none;}
-/* vzhled stopy (barva, rozměr) nese kresba sama — stopyRozmisti v runar-utils.js (2026-10-21, sdílí web) */
 .journey-pack{padding:10px 0;border-bottom:1px solid rgba(255,191,0,0.1);}
 /* 2026-10-21: balíček se volí klepnutím (náhled karty pod seznamem) — zvolený má zlatou linku vlevo jako volba v .journey-per */
 .journey-pack[role="button"]{cursor:pointer;padding-left:10px;border-left:2px solid transparent;}
