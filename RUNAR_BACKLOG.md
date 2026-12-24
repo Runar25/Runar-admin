@@ -560,7 +560,7 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
      Redirect URL `https://app.therunekeeper.com/**` v Supabase, `client-error` novou adresu přijímá
    - [x] ✅ *(opraveno 2026-12-23 · ověřeno 2026-12-23, DECISIONS 2026-12-23 (1))* appku po každém pushi nahrává GitHub a porovná ji s gitem (běh 689577a zelený).
      Kontrola hned našla, že Cloudflare lidem mimo EU vkládá do HTML měření návštěvnosti → `no-transform` v `hosting/_headers`; HTML proto jde bez komprese
-   - [ ] po přepnutí hlavní adresy (krok 8) zrušit přístup `cf` (owner: Cloudflare → Connected Applications)
+   - [x] ✅ *(opraveno 2026-12-24, owner „4. hotovo.“ · ověřeno 2026-12-24, `cf auth whoami` = Not logged in)* přístup `cf` po přepnutí hlavní adresy zrušený
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „ano, zapni app.therunekeeper.com“, DECISIONS 2026-12-22 (5))* appka na
      `app.therunekeeper.com`: 63 z 63 souborů shodných s gitem, zvuk po kusech, v Chromu worker a otevření bez sítě, dnešní adresa beze změny
    - [x] ✅ *(opraveno 2026-12-22 · ověřeno 2026-12-22, owner „8. ano“)* „Always Use HTTPS“ na doméně: `http://app.` → 301 na https; web beze změny
