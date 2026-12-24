@@ -1,6 +1,6 @@
 # CODE-read — stav
 **Aktualizováno:** 2026-12-24 · **Téma:** výklady (Norny, Kříž, Podkova, Yggdrasil; V4 i appka) a kontrola systému
-**Poslední číslo otázky:** R-47
+**Poslední číslo otázky:** R-48
 
 ## Cíl
 - Výklady V4 navazují na single: zkoušky výkladů se rozběhnou, až bude single na Kenazu schválený (karta výkladů: „spreads move to V4
@@ -10,7 +10,7 @@
 
 ## Další krok
 - STOP (lab výkladů 50): žádný text výkladu, zkouška ani řádek karty, dokud owner neřekne jinak.
-- Inventura pravidel hotová (lab kontroly systému oddíl 10); návrh stránky pravidel čeká na R-47, karta výkladů na R-45.
+- Inventura pravidel hotová (lab kontroly systému oddíl 10); pravidla po jednom s návrhem (pravidla-po-jednom.md) čekají na R-48, karta výkladů na R-45.
 - Po ano: ověření 87 zavřených labů (výsledek v kartách, jinak otázka ownerovi).
 - Odložené: trojice s Hagalazem (#232, #233), verze pro oblast (#210, #211, owner: znějí dobře).
 
@@ -21,9 +21,10 @@
 
 ## Otázky ownerovi
 - **R-45** (2026-12-23) Vrátit kartu výkladů do stavu z 21. 12., výklady V4 nechat stát do schváleného single a mezitím projít 87 labů?
-- **R-47** (2026-12-24, stranka-pravidel-navrh.md) Které z vět 7 až 14 neplatí nebo je chceš jinak?
+- **R-48** (2026-12-24, pravidla-po-jednom.md oddíl 8) Mám těch osm vět jádra začít dodržovat a dát vést údržbě jako platná pravidla?
 
 ## Zodpovězeno
+- **R-47** → neodpověděl číslem: chce vědět, co má smysl a zda se to dodržuje (nahradila R-48).
 - **R-46** → 2026-12-24 *„ano. a udelej svoje navrhy!“*. Údržba: *„jednou tydne“* (předáno CODE-tune).
 - **R-41 až R-44** staženy 2026-12-23 (nahradila je R-45).
 - **R-39**, **R-40** staženy (lab 49, 50).

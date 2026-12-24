@@ -288,4 +288,4 @@ nesmí odporovat. Do stránky ani do karet nic bez jeho „ano“ na jednu větu
 zastaralé, hluk kontrol) udělá údržba (vede CODE-tune; pravidla a hooky mění ona, ne CODE-read). Rozpory z 10.2 bod 2 rozhoduje owner po jednom.
 
 **Stav:** R-46 ano (owner 2026-12-24 *„ano. a udelej svoje navrhy! septej se sam sebe jde to jeste lepe?“*); k bodu o údržbě
-*„jednou tydne. max jednou na za tydny.“* Návrh stránky: [stranka-pravidel-navrh.md](stranka-pravidel-navrh.md), čeká na R-47.
+*„jednou tydne. max jednou na za tydny.“* Návrh stránky: [stranka-pravidel-navrh.md](stranka-pravidel-navrh.md). Na R-47 owner 2026-12-24: *„ja ani nevim jestli to dodrzujes … potrebuju vedet, solidne vedet co ma smysl!“* → [pravidla-po-jednom.md](pravidla-po-jednom.md) (hodnocení s daty a navržené jádro), čeká na R-48.

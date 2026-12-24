@@ -1,4 +1,5 @@
 # Jak se mnou pracujete — závazná pravidla (NÁVRH)
+**Nahrazeno 2026-12-24:** věty 7 až 14 nahrazuje jádro v [pravidla-po-jednom.md](pravidla-po-jednom.md) oddíl 8.
 **Stav:** návrh k R-47, **neplatí**, dokud ho owner neschválí větu po větě. Vznik: owner 2026-12-24 k R-46 *„ano. a udelej svoje navrhy!
 septej se sam sebe jde to jeste lepe?“* (inventura: `README.md` oddíl 10).
 
