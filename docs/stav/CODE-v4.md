@@ -8,7 +8,7 @@
 ## Další krok
 - **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; jejích šest vět platí hned.
 - **V nové konverzaci:** krok 3 nápravy — ukázat ownerovi po deseti řádky, které potřebuje jedno čtení (karta single a to, na čem stojí), a po jeho ano z nich napsat jedno čtení na zkoušku.
-- Krok 1 a věty do CLAUDE.md nastavuje CODE-tune (předáno 24. 12.); po týdnu od nasazení změřit `mereni_napravy.py`.
+- CODE-tune převzal (ownera se ptá jako T-21, neptat se znovu): napřed krok 1, šest vět až po týdnu (naprava.md, kritika 7). Den nasazení pošle; po týdnu od něj změřit `mereni_napravy.py`.
 - Karty: 74 řádků bez jeho slov je 🔶 proposal (commit 93e8993), 82 z jeho slov zůstává ✅ do svého tématu.
 - **Owner stop (12-23): žádná jiná čtení ani zkoušky** do té zkoušky.
 - **Do 27. 12.:** týdenní měření zavedené změny z 20. 12. (kontrola systému, oddíl 8.3).
