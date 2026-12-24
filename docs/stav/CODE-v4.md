@@ -17,7 +17,7 @@
 - Isa a Tiwaz nemají schválené sféry: obrazy ani čtení až po nich.
 
 ## Otázky ownerovi
-- **V-41** (2026-12-24, náprava) Platí náprava; které z osmi vět nesedí? Nahrazuje R-45 a R-48.
+- **V-41** (2026-12-24, náprava verze 2) Platí náprava; které ze šesti vět nesedí? Nahrazuje R-45 a R-48.
 - **V-40** (2026-12-23, lab jádra §39) Obnovit starou konverzaci „Runar-V4“?
 - **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo?
 
