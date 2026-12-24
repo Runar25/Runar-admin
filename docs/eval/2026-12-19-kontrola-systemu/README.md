@@ -276,7 +276,7 @@ co do nich ani pisete a kdy! takze je projdi, udelje inventuru. najdi slaba siln
 5. **Kontroly dělají hluk:** podle podagenta vrací kontrola na konci tahu asi každou pátou zprávu (69 z 353) a owner dostane dodatek; 21 běhů
    spadlo na limit 10 s a neprošlo nic; k tvým zprávám a krokům se přidává hodně textu a část se uřízne. Roli session hook hádá z přepisu
    (`runar-context.py:14`) a může ji přepsat citovaný text.
-6. **Chyba:** pravidla pro texty T27 a T28 (Lucerna, Zrcadlo, ✦) pisateli nikdy nepřijdou — `zdroje.js:108-111` zná jen single a image ✔.
+6. **Chyba:** pravidla pro texty T27 a T28 (Lucerna, Zrcadlo, ✦) pisateli nikdy nepřijdou — `zdroje.js:108-111` zná jen single a image ✔. **Opraveno 2026-12-24** (commit 3647960).
 
 ### 10.3 Silná místa
 Jedna karta na téma s váhou a zdrojem · DECISIONS píše i „Hranice“ (co ověřeno není) · pojistka na placené volání modelu · ochrana před smazáním
