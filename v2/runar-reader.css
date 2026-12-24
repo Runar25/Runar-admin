@@ -66,8 +66,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:none;}
 .side-panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 16px;border-bottom:1px solid rgba(46,74,112,0.3);}
 .side-panel-brand{font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:4px;color:var(--gold);opacity:0.85;}
-.side-panel-close{background:none;border:none;color:var(--gold);opacity:0.6;font-size:1.1em;cursor:pointer;padding:2px 4px;transition:opacity 0.2s;}
-.side-panel-close:hover{opacity:1;}
+.side-panel-close{margin:-8px -11px;}   /* vzhled křížku: společné pravidlo u .modal-close */
 /* ── SIDE PANEL SECTIONS ── */
 .side-panel-section{padding:18px 24px 14px;border-bottom:1px solid rgba(255,191,0,0.1);}
 .side-panel-lbl{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:3px;color:var(--gold);opacity:0.85;margin-bottom:14px;}
@@ -509,8 +508,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 /* Popis tvaru runy vedle glyfu (2026-09-30, KUKY bod 5) — písmo Rúnarova učení (.coll-audio-text), menší, ať sedí vedle kamene. */
 .coll-detail-shape{font-size:0.92em;font-style:italic;color:var(--muted);line-height:1.85;}   /* = .coll-audio-text (KUKY: „stejný jako ostatní písmo“) */
 @media(max-width:480px){.coll-detail{padding:18px 16px;}.coll-detail-header{column-gap:12px;}.coll-detail-header .cd-stone{width:56px;}}
-.coll-detail-close{background:none;border:none;color:var(--dim);font-size:1.1em;cursor:pointer;padding:4px;}
-.coll-detail-close:hover{color:var(--white);}
+.coll-detail-close{margin:-5px -11px -7px;}   /* vzhled křížku: společné pravidlo u .modal-close */
 .coll-detail-kw{flex:1;min-width:0;font-size:0.92em;font-style:italic;color:var(--gold);opacity:0.85;line-height:1.5;}   /* 2026-10-03 (KUKY): zlatě vedle jména; zalamuje se ve svém sloupci */
 .coll-detail-sep{width:32px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:14px 0;}
 .coll-audio-lbl{font-family:'Cinzel',serif;font-size:0.6em;letter-spacing:2px;color:var(--gold);margin-bottom:10px;}
@@ -1107,8 +1105,13 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 @keyframes znLet{0%{transform:translate(-9px,3px)}25%{transform:translate(-2px,-1.5px)}50%{transform:translate(7px,1px)}75%{transform:translate(1px,4px)}100%{transform:translate(-9px,3px)}}
 @keyframes znMav{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
 @media (prefers-reduced-motion:reduce){.kamen-uctu.zivy .zn-fl,.kamen-uctu.zivy .zn-fl2,.kamen-uctu.zivy .zn-ptak,.kamen-uctu.zivy .zn-kridla{animation:none;}}
-.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--dim);font-size:1.2em;cursor:pointer;}
-.modal-close:hover{color:var(--white);}
+/* Křížek zavření — jeden vzhled pro všechna okna, kartu kódu, detail runy a boční menu (2026-12-24, owner „ano, oprav všech šest věcí“ nad
+   auditem CODE-web): zlatý, plocha na klepnutí 44 × 44 px. Do té doby --dim (kontrast 2,0 : 1, §5) a plocha 16 × 26 px. Znak stojí tam,
+   kde stál; větší plochu vyrovnává poloha nebo záporný okraj u každé třídy zvlášť, takže se nic vedle neposunulo. */
+.modal-close,.redeem-close,.coll-detail-close,.side-panel-close{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;
+  background:none;border:none;color:var(--gold);opacity:0.75;font-size:1.2rem;line-height:1;cursor:pointer;transition:opacity 0.2s;}
+.modal-close:hover,.redeem-close:hover,.coll-detail-close:hover,.side-panel-close:hover{opacity:1;}
+.modal-close{position:absolute;top:9px;right:2px;}
 /* 2026-10-15 okno „Send Rúnar a line“: pole jako ostatní (.txt — jen spodní linka), víc řádků; poznámka tlumeně jako .modal-sub
    (--muted, ne --dim — §5: --dim nikdy pro text). */
 .line-ta{resize:vertical;min-height:120px;line-height:1.5;display:block;}
@@ -1197,7 +1200,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 /* ── CREDITS BANNER ── */
 
 /* ── REDEEM SECTION ── */
-.redeem-section{background:var(--card);border:1px solid var(--border);padding:20px 18px;margin-bottom:20px;animation:fadeUp 0.3s ease;}
+.redeem-section{position:relative;background:var(--card);border:1px solid var(--border);padding:20px 18px;margin-bottom:20px;animation:fadeUp 0.3s ease;}
 .redeem-lbl{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2px;color:var(--gold);margin-bottom:12px;}
 .redeem-row{display:flex;gap:10px;align-items:flex-end;}
 .redeem-input{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cinzel',serif;font-size:0.85em;letter-spacing:2px;padding:8px 0;text-transform:uppercase;}
@@ -1206,8 +1209,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 .redeem-btn{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:1.5px;padding:9px 18px;background:var(--gold);color:#000;border:none;cursor:pointer;white-space:nowrap;transition:all 0.2s;flex-shrink:0;}
 .redeem-btn:hover{background:#fff;}
 .redeem-btn:disabled{opacity:0.35;cursor:not-allowed;}
-.redeem-close{float:right;background:none;border:none;color:var(--dim);font-size:1em;cursor:pointer;margin-top:-4px;}
-.redeem-close:hover{color:var(--white);}
+.redeem-close{position:absolute;top:0;right:3px;}   /* vzhled křížku: společné pravidlo u .modal-close */
 .redeem-shop-link{margin-top:14px;text-align:right;}
 .redeem-shop-link a{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2px;color:var(--gold);opacity:0.75;text-decoration:none;transition:opacity 0.2s;}
 .redeem-shop-link a:hover{opacity:1;text-decoration:underline;}

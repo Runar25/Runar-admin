@@ -10,6 +10,7 @@
 //
 // KOMPONENTA        TŘÍDY                                                 KDY
 // okno              .modal-overlay .modal .modal-close .modal-title .modal-sub   každé okno; ✕ vždy; Esc + klik mimo = OKNA_ZAVRI
+// křížek            .modal-close .redeem-close .coll-detail-close .side-panel-close   jeden vzhled (zlatý, 44 × 44) u .modal-close
 //                                                                         (runar-app.js); souhlas testera jen ✕
 // plné tlačítko     .btn-full  (.small = malé plné)                       hlavní akce obrazovky, nejvýš jedna velká
 // obrysové          .btn-upgrade .tn-btn .btn-half                        ostatní akce; jedna velikost; .btn-full.sec = totéž

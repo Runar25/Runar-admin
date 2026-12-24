@@ -10,19 +10,16 @@
 <script src="runar-config.js"></script>
 <script src="runar-znacka.js"></script>   <!-- 2026-11-02: značka ᚱ kresbou -->
 <script src="runar-translations.js"></script>   <!-- 2026-10-21: jména výkladů (spread_mode_*) — jeden zdroj s appkou (§10, §18) -->
+<link rel="stylesheet" href="runar-reader.css">
 <style>
-:root{
-  --bg:#0a0c12;--card:#12161f;--border:#2E4A70;
-  --gold:#FFBF00;--white:#F2F5F7;--muted:#8ba5c0;--dim:#3a4a60;--teal:#7ED9B5;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{background:var(--bg);color:var(--white);font-family:'Cormorant Garamond',serif;min-height:100vh;padding-top:56px;}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(46,74,112,0.25) 0%,transparent 60%);}
+/* Barvy, písmo a pozadí nese runar-reader.css (2026-12-24, owner „ano, oprav všech šest věcí“): do té doby tu byla vlastní kopie :root
+   a slabší pozadí, které se od appky rozešlo (§18). Tady jen to, co má stránka jinak — proto se načítá PŘED tímhle blokem. */
+body{padding-top:56px;}
 
 /* TOPBAR */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,12,18,0.96);border-bottom:1px solid rgba(46,74,112,0.4);backdrop-filter:blur(16px);}
 .topbar-inner{max-width:760px;margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;}
-.brand{font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:4px;color:var(--gold);opacity:0.85;}
+.brand{cursor:default;}   /* tady to není odkaz */
 /* 2026-10-12 (owner „ano“): průhlednost zvednuta, ať text drží 4,5 : 1 (WCAG); dřív 3,4–3,6 : 1. Hlídá smoke ㊽. */
 .topbar-sub{font-family:'Cinzel',serif;font-size:0.58em;letter-spacing:2px;color:var(--muted);opacity:0.75;}
 .back-btn{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2px;color:var(--gold);opacity:0.7;text-decoration:none;transition:opacity 0.2s;padding:6px 14px;border:1px solid rgba(255,191,0,0.3);}

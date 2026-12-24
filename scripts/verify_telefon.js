@@ -268,6 +268,11 @@ const MERENI = `(() => {
       if (!m) { vady.push(jm + ': nešlo změřit'); continue; }
       if (m.docW > m.W + 1) vady.push(jm + ': stránka je širší než telefon (' + m.docW + ' > ' + m.W + ' px) — posouvá se do strany');
       if (m.pocet) vady.push(jm + ': ' + m.pocet + ' prvků přes okraj — ' + m.mimo.join(' · '));
+      // 2026-12-24 (audit CODE-web): táž stránka na počítači — tabulka zásad tam měla 1 747 px (IS 2 468) a telefon to neviděl.
+      await cmd('Emulation.setDeviceMetricsOverride', { width: 1024, height: 800, deviceScaleFactor: 1, mobile: false }); await sleep(150);
+      const sirokaPc = await ev('document.documentElement.scrollWidth');
+      await cmd('Emulation.setDeviceMetricsOverride', { width: SIRKA, height: VYSKA, deviceScaleFactor: 2, mobile: true }); await sleep(150);
+      if (!(sirokaPc > 0 && sirokaPc <= 1025)) vady.push(jm + ': na počítači (1024 px) je stránka široká ' + sirokaPc + ' px — sloupce mimo obraz');
       if (process.env.RUNAR_TEL_SNIMEK) { const sn = await cmd('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }); fs.writeFileSync(path.join(process.env.RUNAR_TEL_SNIMEK, st.replace('.html', '') + '_' + jaz + '.png'), Buffer.from(sn.result.data, 'base64')); }
     }
     vady.forEach((v) => console.log('        ' + v));

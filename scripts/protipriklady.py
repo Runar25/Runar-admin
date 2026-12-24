@@ -501,6 +501,7 @@ PRIPADY = [
      "u.area ? _domainContext(u.area, lang, areaFace) : ''"),
  # ㊔ appka na telefonu (2026-10-22, CODE-read; ㊓ = anatomie promptu): tlačítko širší než telefon (dřív slepé: oříznutí v kartě + innerWidth po oddálení)
  ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'append', '', '\n#begin-btn{min-width:520px}\n'),
+ ('chyti', 'verify_telefon.js', 'v2/runar-privacy.html', 'replace', 'color:var(--white);width:32%;line-height:1.7;}', 'color:var(--white);white-space:nowrap;}'),   # tabulka zásad přetéká na počítači (2026-12-24)
  # přehrávač-svíčka (CODE-tune 2026-10-29): prázdné místo vlevo (jako náhled 2) = nesouměrné mezery · posun po svíčce nehne zvukem
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', 'yb = yt + vy, x0 = 6, x1, L;', 'yb = yt + vy, x0 = 30, x1, L;'),
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', '    S.p = nq; a.currentTime = Math.min(nq * dl, Math.max(0, dl - 0.05));', '    S.p = nq;'),

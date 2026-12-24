@@ -9,19 +9,16 @@
 <link href="fonts/fonts.css" rel="stylesheet">
 <script src="runar-config.js"></script>
 <script src="runar-znacka.js"></script>   <!-- 2026-11-02: značka ᚱ kresbou -->
+<link rel="stylesheet" href="runar-reader.css">
 <style>
-:root{
-  --bg:#0a0c12;--card:#12161f;--border:#2E4A70;
-  --gold:#FFBF00;--white:#F2F5F7;--muted:#8ba5c0;--dim:#3a4a60;--teal:#7ED9B5;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{background:var(--bg);color:var(--white);font-family:'Cormorant Garamond',serif;min-height:100vh;padding-top:56px;}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(46,74,112,0.25) 0%,transparent 60%);}
+/* Barvy, písmo a pozadí nese runar-reader.css (2026-12-24, owner „ano, oprav všech šest věcí“): do té doby tu byla vlastní kopie :root
+   a slabší pozadí, které se od appky rozešlo (§18). Tady jen to, co má stránka jinak — proto se načítá PŘED tímhle blokem. */
+body{padding-top:56px;}
 
 /* TOPBAR */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,12,18,0.96);border-bottom:1px solid rgba(46,74,112,0.4);backdrop-filter:blur(16px);}
 .topbar-inner{max-width:760px;margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;}
-.brand{font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:4px;color:var(--gold);opacity:0.85;}
+.brand{cursor:default;}   /* tady to není odkaz */
 /* 2026-10-12 (owner „ano“): průhlednost zvednuta, ať text drží 4,5 : 1 (WCAG); dřív 3,4–3,6 : 1. Hlídá smoke ㊽. */
 .topbar-sub{font-family:'Cinzel',serif;font-size:0.58em;letter-spacing:2px;color:var(--muted);opacity:0.75;}
 .back-btn{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2px;color:var(--gold);opacity:0.7;text-decoration:none;transition:opacity 0.2s;padding:6px 14px;border:1px solid rgba(255,191,0,0.3);}
@@ -55,7 +52,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .data-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.9em;}
 .data-table th{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2px;color:var(--gold);opacity:0.6;padding:10px 12px;text-align:left;border-bottom:1px solid rgba(46,74,112,0.4);}
 .data-table td{padding:12px;border-bottom:1px solid rgba(46,74,112,0.2);color:var(--muted);vertical-align:top;line-height:1.6;}
-.data-table td:first-child{font-family:'Cinzel',serif;font-size:0.7em;letter-spacing:1.5px;color:var(--white);white-space:nowrap;}
+/* 2026-12-24: 1. sloupec se láme — s nowrap roztáhl stránku na počítači na 1 747 px (IS 2 468) a PROČ a JAK DLOUHO byly mimo obraz. */
+.data-table td:first-child{font-family:'Cinzel',serif;font-size:0.7em;letter-spacing:1.5px;color:var(--white);width:32%;line-height:1.7;}
 .data-table tr:last-child td{border-bottom:none;}
 
 /* RIGHTS LIST */
@@ -86,7 +84,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
   .data-table,.data-table tbody,.data-table tr,.data-table td{display:block;width:100%;}
   .data-table tr{padding:12px 0;border-bottom:1px solid rgba(46,74,112,0.2);}
   .data-table td{padding:3px 0;border-bottom:none;}
-  .data-table td:first-child{white-space:normal;padding-bottom:6px;}
+  .data-table td:first-child{width:100%;line-height:1.6;padding-bottom:6px;}
   .data-table td[data-l]::before{content:attr(data-l);display:block;font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:2px;color:var(--gold);opacity:0.6;}
   .back-btn{padding:6px 10px;letter-spacing:1px;}
   .rights-list .right-name{min-width:80px;}
