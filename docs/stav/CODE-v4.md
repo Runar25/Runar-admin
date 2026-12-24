@@ -7,7 +7,7 @@
 - Hotovo poznám ze `docs/kostra/stav-run.md` (skládá stroj): u Kenazu žádná sféra nemá „další krok“ a seznam „čeká na ownera“ je prázdný.
 
 ## Další krok
-- **Napřed verdikt k rozboru `docs/eval/2026-12-24-proc-to-brzdi/README.md`** (oddíl 5: ubrat strojový text, CODE-tune až po jeho ano; list „Platí“ od nuly pro Kenaz). Do té doby nic nového nezavádět.
+- **Napřed verdikt k rozboru `docs/eval/2026-12-24-proc-to-brzdi/README.md`** (oddíl 6: tři díry kostry; po jeho ano přeznačit 74 řádků na 🔶, úpravy hooků předat CODE-tune). Do té doby nic nového nezavádět.
 - **Owner 2026-12-23: nepokračuje se, dokud není jasné, co platí.** Projít s ním inventuru `docs/eval/2026-12-24-inventura-v4/README.md` po malých dávkách, napřed rozpory. Pravidlo se mění až po jeho verdiktu (verdikt do registru, pak řádek karty).
 - Jeden text na zprávu, měnit jen místo, na které ukázal (lab jádra §38). Žádné další texty, agenti ani srovnání navíc.
 - Odložené až po inventuře: tři Zrcadla Kenazu (#220, #230, #231), islandština Kenazu, otázka pro model z appky, věty psané modelem, Lucerna Taking Shape (#141), oddíl „ve výkladu“ v heslech (až po schválení textu výkladu), Hagalaz, Gebo, Jera.

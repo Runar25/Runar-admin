@@ -75,3 +75,37 @@ Na jeho otázku: máme obojí, dokumenty i funkční appku s databází a testy;
 ubraná připomínka může vrátit starou chybu — vrátí se jen ta, která se opravdu zopakuje.
 **Jde to ještě lépe?** Ano, pořadím: napřed bod 3 (nestojí ownera nic a pomůže hned), pak list pro Kenaz. Dál už jen měřením; další vrstva
 pravidel nebo hlídací session by zopakovala kruh z oddílu 1.
+
+## 6. Po ownerově odpovědi (2026-12-24)
+**Owner:** *„7. proto jsme navrhovali kostru v4. tak aby tam byla hyrarchie co je posledni a co plati. 1. tak to je sai hodne spatne! jak z toho ven?
+chci nejlepsi mozne reserni ke vsem bodum! code read pracuje na nestihleni a uprave memory.md, working style. atd. muzes si to nacist.“*
+
+Návrh listu od nuly (oddíl 5 bod 1) **stahuji**: vedle kostry by vznikl druhý seznam. Hierarchie v kostře je (registr → karta → lab), ale má tři díry.
+
+### 6.1 Proč hierarchie nezabrala
+| díra | doklad | oprava |
+|---|---|---|
+| značku „platí“ si dává sama session, která píše: kontrola chce jen, aby řádek citoval bod, který **ona** nazvala rozhodnutím nebo směrem | `verify_kostra_v4.js` (typy rozhodnutí · pokyn · směr); z 241 výroků jsme 17 vedli jinak; v citacích 61 platných je otazník; ze 74 řádků karet, které nejsou čistě jeho, prošlo kontrolou 69 | ✅ jen po jeho „ano“ na tu přesnou větu (v registru věta i „ano“); bez toho 🔶 návrh |
+| jeho poslední slovo je v pořadí až poslední: „produkce → karta → nejnovější záznam“ | `kostra/KOSTRA.md` „When two records disagree“, CLAUDE.md §20 | dvě otázky zvlášť: jak to **má být** → jeho poslední potvrzené slovo, pak karta; jak to **teď funguje** → kód |
+| nový řádek se přidá vedle starého | 20 rozporů v [inventuře](../2026-12-24-inventura-v4/README.md) | nový řádek říká, který nahrazuje; starý z karty pryč (zůstane v registru a gitu) |
+
+**Přechod:** 74 řádků karet V4 přeznačit na 🔶 (nic se nemaže, vratné); 82 zůstane ✅ prozatím. Potvrzovat po tématech, asi 10 vět, až se na tématu pracuje.
+Stejný princip navrhuje CODE-read pro pravidla práce (R-47, věta 8) — jedno pravidlo pro obojí, ne dvě.
+
+### 6.2 Strojový text (bod 1)
+Od 20. 12. přidávají hooky asi 18 000 znaků na jednu ownerovu zprávu (148 zpráv). Paměťová pravidla se z 86 % a souhrny run z 92 % přidávají ke zprávám strojů.
+| úprava (CODE-tune) | ubere na zprávu |
+|---|---|
+| nic nepřidávat ke zprávám agentů, jiných session a úloh na pozadí | 4 300 |
+| připomínka u nástroje jen odkaz, jednou za session, neopakovat po zhuštění | 5 700 |
+| karta po zhuštění: ownerova poslední slova a další krok, do 2 500 znaků | 2 700 |
+| souhrn runy jedním řádkem | 200 |
+| **zbyde** | **asi 5 000** |
+Odhad z délek v přepisech, ne z provedené úpravy. Kruh: po zhuštění se pravidla ukazují znovu → víc textu → další zhuštění.
+
+### 6.3 Ostatní body
+- **Práce mimo appku (bod 2):** na systému se pracuje, jen když o to owner požádá; co session cestou najde, zapíše jedním řádkem a řeší to týdenní údržba (owner 24. 12. *„jednou tydne“*).
+- **Proč minulá náprava nepomohla (bod 3):** najednou se změnilo víc věcí a výsledek se neměřil. Vždy jedna změna s číslem, které má pohnout; za týden změřit; nepohne-li, vrátit.
+- **Slabá místa (bod 7):** starší výrok nevypadne (řádek zůstane jako 🔶 a při práci na tématu se ukáže s citací) · ownerův čas jen u tématu, na kterém se pracuje, odpověď čísly · vrátí-li se po ubrání připomínky stará chyba, vrátí se jen ta jedna.
+- **Zkouška (zůstává):** po potvrzení tématu napíše čerstvá session ukázku jen z karty a schváleného vzoru.
+**Jde to ještě lépe?** Stroj umí ověřit, že ownerovo „ano“ v konverzaci opravdu padlo (`citace_ownera.py` hledá v přepisech); úsudek, co jeho otázka znamená, pak nepotřebuje nikdo.
