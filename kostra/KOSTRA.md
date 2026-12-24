@@ -31,7 +31,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | words we give the model, Icelandic generation, reading model | `kostra/slova-pro-model.md` (origin `RUNAR_DESIGN.md`) | STABLE | CODE-tune |
 | rune of the day | `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | POSTPONED | CODE-v4 (Rúnar V4) |
 | thought ✦ · Mirror · Lantern (Ask) · return (journal, week) · emotions | cards `myslenka.md` · `zrcadlo.md` · `lucerna.md` · `navrat.md` · `emoce.md` in `docs/eval/2026-11-26-v4-sfery/kostra-v4/` | see each card | CODE-v4 (Rúnar V4) |
-| spreads | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` · app today: `RUNAR_SPREADY.md` | MOVING | Runar-read |
+| spreads | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` · app today: `RUNAR_SPREADY.md` | MOVING | CODE-v4 (Rúnar V4) |
 | spheres and images | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · how to write an image: `docs/postup-obraz.md` | STABLE | CODE-v4 (Rúnar V4) |
 | life rune | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · procedure: `docs/postup-zivotni-runa.md` · app today: `buildLifeRunePrompt` in `v2/runar-character.js`, one generated text, kept forever (`RUNAR_DESIGN.md` `Life Rune`) | MOVING | CODE-v4 (Rúnar V4) |
 | measuring, tests, blind readers (note: `docs/kostra/KOSTRA.md` is the generated overview of experiments, not this map) | `docs/eval/2026-11-26-v4-sfery/kostra-v4/mereni.md` · experiments: `docs/kostra/` · `docs/postup-agenti.md` · `docs/slepy-ctenar.md` | STABLE | all |
@@ -82,7 +82,7 @@ get the record; the finished draft is checked against it (`zdroje.js --check`), 
 |---|---|---|
 | sources by kind of work: whoever drafts a text takes only approved rows named for that work and says v2, V4 or mixed (H172) | `docs/eval/2026-12-16-zdroje-podle-prace/README.md` | CODE-tune |
 | open fan (a word that opens 2–3 places in life where the same meaning holds) | `docs/zasobnik.md` | CODE-v4 (Rúnar V4) |
-| system check: what slows sessions down (one session for months, always-loaded text, blocking checks, shared working tree), what the core of a reading must hold, what to change; waits for the owner | `docs/eval/2026-12-19-kontrola-systemu/README.md` | Runar-read → CODE-tune |
+| system check: what slows sessions down (one session for months, always-loaded text, blocking checks, shared working tree), what the core of a reading must hold, what to change; waits for the owner | `docs/eval/2026-12-19-kontrola-systemu/README.md` | CODE-v4 → CODE-tune |
 
 ## When two records disagree
 Production wins (the code), then the card here, then the newest dated record. If the card is silent, it is a question for the owner — never a guess.

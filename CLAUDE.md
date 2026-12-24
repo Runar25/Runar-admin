@@ -88,8 +88,8 @@ Cowork kód nediagnostikuje, CODE nerozhoduje o obsahu a designu; o kódu se Cow
 ⭐ **Jedna session = jedno téma, od návrhu po nasazení** (DECISIONS 2026-12-06 (4)): navrhne, změří, zapíše, ověří (IS i EN sama), nasadí; nic, co
 zvládne sama, nepředává; ownerovi jen svůj výsledek (Stop-hook CIZÍ PRÁCE), jeden seznam otevřených otázek bez opakování.
 - **CODE-tune** `[tune]`: appka a provoz (reader UI/CSS, translations, config, pricing, auth, journal, reporter, hlášení, upozornění, platby, testy, BACKLOG, single v2).
-- **CODE-read** `[read]`: session **Runar-read** = výklady (Norny, Kříž, Podkova, Yggdrasil) i s kódem a nasazením.
-- **CODE-v4** `[v4]`: session **Rúnar V4** = kostra V4, jádro čtení, hesla run, obrazy a vše kolem V4 i převod do produkce (DECISIONS 2026-12-20 (2)).
+- **CODE-read** `[read]`: od 2026-12-24 bez vlastního tématu; výklady i kontrola systému přešly na CODE-v4.
+- **CODE-v4** `[v4]`: session **Rúnar V4** = kostra V4, jádro čtení, hesla run, obrazy a vše kolem V4 i převod do produkce, výklady (i v appce) a kontrola systému (DECISIONS 2026-12-24 (5)).
 - **CODE-tree** `[tree]`: vizuální engine stromu (`runar-tree-prod.js` z `build_tree_production.py`, tree-lab composery, `tree_state`); doc `RUNAR_TREE.md`.
 - **CODE-web** `[web]`: therunekeeper.com (`web/`), registrace, nákup Rúnakortu; appku (`v2/`) jen ČTE, změny předává vlastníkovi.
 - **`dverg-tarot/`** `[dverg]`: Dverg Tarot, samostatný produkt mimo Rúnara; Rúnarovy session nesahají (`dverg-tarot/README.md`) · **Cowork** `[cowork]`: design, docs, eval-obsah, copy, handoffy; repo READ-ONLY přes `git show HEAD:`.

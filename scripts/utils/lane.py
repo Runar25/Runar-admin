@@ -208,7 +208,7 @@ def samotest():
         ok += 1
     ano(cizi('CODE-read', ['docs/runy/isa.md'], mapa) == [('docs/runy/isa.md', 'CODE-v4')], 'heslo runy od CODE-read je cizí')
     ano(cizi('CODE-v4', ['docs/runy/isa.md'], mapa) == [], 'heslo runy od CODE-v4 projde')
-    ano(cizi('CODE-v4', ['docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md'], mapa) != [], 'nejdelší cesta vyhrává (výklady = CODE-read)')
+    ano(cizi('CODE-v4', ['a/b.md'], {'lanes': mapa['lanes'], 'vlastnici': [{'cesta': 'a/', 'lane': 'CODE-v4'}, {'cesta': 'a/b.md', 'lane': 'CODE-tune'}]}) == [('a/b.md', 'CODE-tune')], 'nejdelší cesta vyhrává')
     ano(cizi('CODE-read', ['docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md'], mapa) != [], 'karta V4 od CODE-read je cizí')
     ano(cizi('CODE-read', ['smoke.py', 'RUNAR_DECISIONS.md', 'v2/runar-character.js'], mapa) == [], 'společné soubory projdou')
     ano(cizi('Kuky', ['docs/runy/isa.md'], mapa) == [], 'neznámý autor se nehlídá')

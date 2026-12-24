@@ -233,3 +233,11 @@
 - **Co:** úklid = jen pravidla změněná od minula a rychlé kontroly, bez agentů, nejdéle po 14 dnech; celá údržba (A–I) ho zapíše také. `udrzba.py` s neznámým přepínačem vypíše nápovědu, dřív spustil celou údržbu.
 - **Nosič:** úlohy `uklid` a `udrzba` v `BEHY` (`_shared/ops_souhrn.ts`), e-mail po lhůtě; obě lhůty zkouší `scripts/verify_ops_souhrn.js`.
 - Affected doc(s): `RUNAR_UDRZBA.md` — v tomtéž commitu.
+
+## 2026-12-24 (5) — Výklady a kontrola systému přecházejí z CODE-read na CODE-v4
+
+- **Rozhodl:** owner 2026-12-24 (pokyn): *„vsechno predej code v4 at to muze dat vsechno dohromady a nikde se nam to nerozchazi.“*
+- **Co:** karta a lab výkladů, `RUNAR_SPREADY.md`, výklady v appce, lab kontroly systému, položky BACKLOGu CODE-read a otevřené otázky. Rozcestník: `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`.
+- **Hranice:** pravidla, hooky, paměť a údržbu dál mění CODE-tune. Lane CODE-read zůstává v mapě bez tématu.
+- **Nosič:** `scripts/utils/lane_mapa.json` (čtyři cesty).
+- Affected doc(s): `CLAUDE.md`, `kostra/KOSTRA.md` — v tomtéž commitu.
