@@ -7,12 +7,12 @@
 ## Valid in V4
 | what | rule and why | state |
 |---|---|---|
-| the image does not change | the image and sentences 1–3 do not change with the emotion: the image is checked (forces, Icelandic), and a sentence like "does not notice, because they are upset" would claim something about the person (4J2, 4J7; H57) | ✅ |
-| where it may act | only in **sentence 4** (the shape of the ending, the direction of the look) or in **one sentence outside the reading**, when the person chooses it (H57) | ✅ |
-| model of the sentence outside the reading | the owner approved: an image taken from the rune's image (wet wood instead of a dry log — it needs time before it starts to warm), given as a possibility "sometimes…", with no claim about the reader ([source](../../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md)) | ✅ |
-| the only input | the emotion is **the only input before the reading** and replaces today's choice of seeking and time (H103, H5) | ✅ |
+| the image does not change | the image and sentences 1–3 do not change with the emotion: the image is checked (forces, Icelandic), and a sentence like "does not notice, because they are upset" would claim something about the person (4J2, 4J7; H57) | 🔶 proposal |
+| where it may act | only in **sentence 4** (the shape of the ending, the direction of the look) or in **one sentence outside the reading**, when the person chooses it (H57) | 🔶 proposal |
+| model of the sentence outside the reading | the owner approved: an image taken from the rune's image (wet wood instead of a dry log — it needs time before it starts to warm), given as a possibility "sometimes…", with no claim about the reader ([source](../../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md)) | 🔶 proposal |
+| the only input | the emotion is **the only input before the reading** and replaces today's choice of seeking and time (H103, H5) | 🔶 proposal |
 | before or after | the owner also leaned towards the emotion after the reading; a test decides (H22); how to use it is built against what we know about the model from v2, not from zero (H25) | 🔶 test |
-| end of the reading | the emotion may shape sentence 4 (which side of the sphere, how sharp the ending) — only after the reading without emotions (H73). **The thought ✦ does not change with the mood** (H119) | ✅ |
+| end of the reading | the emotion may shape sentence 4 (which side of the sphere, how sharp the ending) — only after the reading without emotions (H73). **The thought ✦ does not change with the mood** (H119) | 🔶 proposal |
 | not to the model | the emotion is not named to the model (H21); a tone line in the prompt changed nothing, so it is gone (H47, measured in T4) | ✅ |
 | five moods | excitement · calm · tension · uncertainty · tiredness (H118, H103, H15) | ✅ |
 

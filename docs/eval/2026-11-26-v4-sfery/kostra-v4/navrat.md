@@ -9,7 +9,7 @@
 |---|---|---|
 | note | the person writes a note on the rune of the day (H106) | ✅ |
 | week | the week overview and the summary are in the BACKLOG (`Deník runy dne`, `Souhrn týdne`) and are not being dealt with now (H106) | ✅ postponed |
-| what is saved | the app keeps saving the reading and ✦ by itself; the Mirror and the Lantern get a mark *save* with a note; saving from Lantern 1 also keeps the chosen stage, so the next draw of the rune can show where it was carried last time (N28). Written now, built after the Kenaz pattern; the journal is CODE-tune's (H208, R-3) | ✅ |
+| what is saved | the app keeps saving the reading and ✦ by itself; the Mirror and the Lantern get a mark *save* with a note; saving from Lantern 1 also keeps the chosen stage, so the next draw of the rune can show where it was carried last time (N28). Written now, built after the Kenaz pattern; the journal is CODE-tune's (H208, R-3) | 🔶 proposal |
 
 ## Gaps and open
 | # | open | from |

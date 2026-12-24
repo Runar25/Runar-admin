@@ -1,6 +1,6 @@
 # Jedna náprava, verze 2 (CODE-v4, 2026-12-24)
 
-**Stav:** návrh, čeká na ownerovo ano (V-41). **Nic z toho zatím neplatí a nic se nezměnilo.**
+**Stav:** schváleno ownerem 2026-12-24 (H245, *„Ano, platí“*). Provedené: řádky karet bez ano označené jako návrh. Krok 1 a věty do CLAUDE.md nastavuje CODE-tune.
 **Zadání:** owner 2026-12-24 *„udelej z toho celistvou napravu!“* a k verzi 1 *„podrob to kritice, slava a silna mista! jde to jeste lepe? udelej!“*.
 Verze 1 je v gitu (commit 94cbc20). Měření a dřívější návrhy: [proč to brzdí](../2026-12-24-proc-to-brzdi/README.md) ·
 [pravidla po jednom](pravidla-po-jednom.md) · [kontrola systému](README.md). Čísla níž skládá `mereni_napravy.py` (přepisy od 20. 12.).

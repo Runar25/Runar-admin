@@ -6,9 +6,10 @@
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Verdikt V-41** nad `docs/eval/2026-12-19-kontrola-systemu/naprava.md`. Po ano: krok 1 předat CODE-tune; věty do registru, pak řádky karet; první téma single.
-- **Owner stop (12-23): žádná čtení, zkoušky ani nové řádky karet**, dokud není jasné, co platí (platí i pro výklady).
-- Po nápravě nová konverzace, tahle končí (návrh v nápravě).
+- **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; jejích šest vět platí hned.
+- **V nové konverzaci:** krok 3 nápravy — ukázat ownerovi po deseti řádky, které potřebuje jedno čtení (karta single a to, na čem stojí), a po jeho ano z nich napsat jedno čtení na zkoušku.
+- Krok 1 a věty do CLAUDE.md nastavuje CODE-tune; po týdnu změřit `mereni_napravy.py`.
+- **Owner stop (12-23): žádná jiná čtení ani zkoušky** do té zkoušky.
 - **Do 27. 12.:** týdenní měření zavedené změny z 20. 12. (kontrola systému, oddíl 8.3).
 
 ## Pozor na
@@ -17,11 +18,11 @@
 - Isa a Tiwaz nemají schválené sféry: obrazy ani čtení až po nich.
 
 ## Otázky ownerovi
-- **V-41** (2026-12-24, náprava verze 2) Platí náprava; které ze šesti vět nesedí? Nahrazuje R-45 a R-48.
 - **V-40** (2026-12-23, lab jádra §39) Obnovit starou konverzaci „Runar-V4“?
 - **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo?
 
 ## Zodpovězeno
+- (2026-12-24) V-41: *„Ano, platí“* → H245; nahradilo R-45 a R-48.
 - (2026-12-23) V-38, V-39: staženo. Owner: *„ani jeden dvuj navrh nechapu … nechce se mi zkouset neco“*; dvě session zůstávají, žádná dohlížející, žádná nová kontrola.
 - (2026-12-23) V-34: tužka zní mnohem lépe, je vzor (H244). V-36: ne, Zrcadlo není scéna (H244). V-35 stahuji, zadání stálo na V-36.
 - (2026-12-23) V-31, V-32, V-27, V-28: registr H238.

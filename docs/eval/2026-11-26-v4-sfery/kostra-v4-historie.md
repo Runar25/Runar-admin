@@ -627,6 +627,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-23 21:50, k bodům 8, 10 a 11 mé zprávy o H241): *„mam pocit ze to je runar jen ma mluvis jednoduseji mam ten pocit.“* · *„ale kdyz jsme vytvareli navrh V4 tak se snim pocitalo. jen nevim kde, nebylo to napeti?“* · *„a pokud neni nikde tak je to skvela vec co pridat a tim vyresit koflikt toho ze se nam nedari doddelit zrcadlo a lucernu jedna. ma byt stin primo ve cteni nebo treba az v zrcadle?“* · *„urcite to muzeme otestovat a zjistit.“* · ke Gemini téhož dne (SrAtUd0VzHbm, výměna 58): *„treba zrcadlo kolikrat zni jako preklad do pochopitelneho jazyka a chybi mu neco navic. stin by to mohl resit.“*
 244. **Zrcadlo k tužce zní mnohem lépe než nová Zrcadla se scénou; nový návrh nesmí zahodit, co se už povedlo**
      (2026-12-23, k #220, #225 a #226): *„tohle teda zni mnohem lepe nez to co jsi ted vytovirl. proc si myslis ze nove pohledy jsou lepsi? udelej rozbor. rozeber to do poslednicho sroubku. proc to tahle moc uhnulo od celkem dobreho predposledniho navrhu?“* · *„za me si zahodil co se do ted povedlo a proste sel na druhou stranu!“*
+245. **Náprava systému platí: šest vět pro každou session, týden s méně přidávaným textem, řádek karty bez ownerova „ano“ je návrh**
+     (2026-12-24, odpověď na V-41 k nápravě verze 2, [naprava.md](../2026-12-19-kontrola-systemu/naprava.md)): *„Ano, platí“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

@@ -147,8 +147,21 @@ def nacti():
     return priprav(zpravy)
 
 
+def kratke(text, zpravy):
+    """2026-12-24 (H245): „platí jen to, na co owner řekl ano“ — jeho „Ano, platí“ má dvě slova a citace() je přeskočí. Krátká citace se
+    uzná jen tehdy, když je to CELÁ ownerova zpráva; úryvek delší zprávy („ano“ uprostřed věty) dál nic nedokládá."""
+    out = []
+    for c in re.findall(r'\*„(.+?)“\*', re.sub(r'\s+', ' ', text)):
+        kde = sorted({z['kde'] for z in zpravy if norm(c) and norm(z['vlastni']).strip(' .!') == norm(c).strip(' .!')})
+        if kde:
+            out += [{'kus': c, 'shoda': 1.0, 'kde': k, 'priznak': 'otázka' if c.rstrip().endswith('?') else '', 'veta': c} for k in kde]
+    return out
+
+
 def puvod(text, zpravy):
     r = [x for x in (posud(k, zpravy) for k in citace(text)) if x]
+    if not r:
+        r = kratke(text, zpravy)
     if not r:
         return None
     if re.search(r'hlášení [0-9a-f]{8}', text):   # originál je hlášení z appky (DB), v přepisech řeči není
@@ -189,9 +202,13 @@ def test():
     lepsi = nezhorsi({'otisk': 'a', 'kde': ['A', 'B'], 'nejnizsi_shoda': 0.36}, {'otisk': 'a', 'kde': ['B', 'C'], 'nejnizsi_shoda': 0.37})
     if lepsi['kde'] != ['A', 'B', 'C'] or lepsi['nejnizsi_shoda'] != 0.37:
         sel.append('lepší shoda zahodila dřív nalezená místa')
+    zk = priprav([{'kde': 'C', 'vlastni': 'Ano, platí', 'cizi': ''}, {'kde': 'D', 'vlastni': 'ano platí to ale jen pro jednu runu', 'cizi': ''}])
+    k = puvod('1. **x** *„Ano, platí“*', zk)
+    if not k or k[0]['kde'] != ['C'] or puvod('1. **x** *„jen pro“*', zk) is not None:
+        sel.append('krátká odpověď: uzná se jen celá zpráva')
     if sel:
         print('FAIL  citace_ownera --test: ' + ' · '.join(sel)); sys.exit(1)
-    print('OK    citace_ownera --test: %d případů' % (len(P) + 3))
+    print('OK    citace_ownera --test: %d případů' % (len(P) + 4))
 
 
 def main():

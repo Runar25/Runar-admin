@@ -164,7 +164,15 @@
   },
   "H29": {
    "typ": "směr",
-   "overeno": "owner „ok“ jen ke zkoušce bez úhlu; novější H105 říká, že úhel je dobrý, když drží podstatu"
+   "overeno": "owner „ok“ jen ke zkoušce bez úhlu; novější H105 říká, že úhel je dobrý, když drží podstatu",
+   "puvod": {
+    "otisk": "88f390e6cc1e",
+    "kde": [
+     "2026-12-20 21:44 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H30": {
    "typ": "přemýšlení",
@@ -240,7 +248,15 @@
   },
   "H37": {
    "typ": "rozhodnutí",
-   "overeno": "souhlas s testem T8; jádro 4J1–4J10 bez rozporu"
+   "overeno": "souhlas s testem T8; jádro 4J1–4J10 bez rozporu",
+   "puvod": {
+    "otisk": "b56dbae0638f",
+    "kde": [
+     "2026-12-20 21:44 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H38": {
    "typ": "rozhodnutí",
@@ -331,7 +347,15 @@
    "prekonano": [
     "H57",
     "H58"
-   ]
+   ],
+   "puvod": {
+    "otisk": "8d512775490a",
+    "kde": [
+     "2026-12-06 20:12 session 12b7cce8"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   },
   "H45": {
    "typ": "rozhodnutí",
@@ -3180,6 +3204,21 @@
     "priznaky": [
      "otázka"
     ]
+   }
+  },
+  "H245": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-24 v session 009e0353: celá zpráva je „Ano, platí“, odpověď na otázku, zda platí náprava verze 2 (commit 840f748) a které ze šesti vět nesedí.",
+   "otazka": "V-41: does the remedy hold; which of the six sentences do not fit?",
+   "vyklad": "Decision. The owner approves remedy version 2 as written: six sentences for every session, one reversible week with less added text, a card row without his yes is a proposal, then only the rows one single reading needs and a test reading. It approves the remedy, not the content of any card row.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "55d99ba2d295",
+    "kde": [
+     "2026-12-24 16:09 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
    }
   }
  }

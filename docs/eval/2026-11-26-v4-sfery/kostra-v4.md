@@ -21,7 +21,7 @@ The map and the cards are written in English, each with an Icelandic twin file, 
 | a good thing that has no topic | `docs/zasobnik.md` (one row; whoever uses it writes where) |
 | a decision that changes production | `RUNAR_DECISIONS.md` and a link from the card |
 
-**How to write a card row:** what is valid and why, in our own words; ✅ decided by the owner · 🔶 lab proposal · ❓ open. Source **at the end** in brackets: **H<n>** = point
+**How to write a card row:** what is valid and why, in our own words; ✅ only after the owner's yes to this exact row (H245) · 🔶 proposal (no yes yet) · ❓ open. Source **at the end** in brackets: **H<n>** = point
 of the register (type and verification in [`kostra-v4-zdroje.json`](kostra-v4-zdroje.json)) · **D** = `RUNAR_DECISIONS.md`. Understand first, then write (H58, H60);
 only decisions and directions go into a card, questions and thinking aloud stay in the register. The owner's conversations with Gemini are read whole, and what is valid is **where
 the thought arrived** (H115, H117). What is unclear, ask first (H110).
@@ -134,7 +134,7 @@ here does not pass a commit. State: ✅ in use · 📦 **older, unchecked source
 
 | part | where | what is in it | state |
 |---|---|---|---|
-| why the project slows down and what to do (owner 2026-12-24) | [lab](../2026-12-24-proc-to-brzdi/README.md) | measured growth, where commits go, machine text per owner message, compactions; GPT's answer weighed; proposal: a short list of what holds, built from nothing | ❓ waits for the owner |
+| why the project slows down and what to do (owner 2026-12-24) | [remedy](../2026-12-19-kontrola-systemu/naprava.md) · [measurement](../2026-12-24-proc-to-brzdi/README.md) | approved (H245): six sentences, one week with less added text, then the rows one single reading needs and a test reading | ✅ approved (H245) |
 | inventory: what of everything marked valid is really the owner's | [lab](../2026-12-24-inventura-v4/README.md) | 230 rows of the cards, the text rules and the card of Rúnar, each checked against the owner's recorded words; no rule changed (owner 2026-12-23) | ❓ waits for the owner |
 | where a rule ends (comfort and other contested lines) | [lab](../2026-12-17-hranice-pravidel/README.md) | what comfort is, judged by what a sentence does to the weight of the rune, not by its form; the Isa sentence "is not failure" analysed; where rules were overstretched; a template for every contested rule in kostra/pravidla-textu.json (H186); a rune is defined by what it is, never by what it is not, and the Isa entry gets one clean block: is, is not, one strong image, other examples (H190); no thing is boxed to a rune, how it is described decides (under the ice a lake, not a river); the entry form holds for every rune, and where a rune names no thing its one strong image has to be found; the owner's verdicts tried as a test set (H194); the Blank rune's strong image is searched for, not left open: an empty page where something would be written; a definition sentence such as 'its time has not come' belongs to static texts about the rune, not to the image or the sentences of a reading (H196) | ❓ waits for the owner |
 | core of how a reading is built | [lab](../2026-12-19-jadro-cteni/README.md) | where every rule for a reading is written today, ten contradictions, why it keeps going round, Gemini's critique, what Kenaz as the pattern rune really has (app), how often sessions read only part of an output |
