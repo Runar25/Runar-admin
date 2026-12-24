@@ -21,7 +21,7 @@ The map and the cards are written in English, each with an Icelandic twin file, 
 | a good thing that has no topic | `docs/zasobnik.md` (one row; whoever uses it writes where) |
 | a decision that changes production | `RUNAR_DECISIONS.md` and a link from the card |
 
-**How to write a card row:** what is valid and why, in our own words; ✅ only after the owner's yes to this exact row (H245) · 🔶 proposal (no yes yet) · ❓ open. Source **at the end** in brackets: **H<n>** = point
+**How to write a card row:** what is valid and why, in our own words; ✅ the owner's yes to this exact row (H245); older ✅ rows resting on his own clear words stay until their topic is gone through · 🔶 proposal · ❓ open. Source **at the end** in brackets: **H<n>** = point
 of the register (type and verification in [`kostra-v4-zdroje.json`](kostra-v4-zdroje.json)) · **D** = `RUNAR_DECISIONS.md`. Understand first, then write (H58, H60);
 only decisions and directions go into a card, questions and thinking aloud stay in the register. The owner's conversations with Gemini are read whole, and what is valid is **where
 the thought arrived** (H115, H117). What is unclear, ask first (H110).
