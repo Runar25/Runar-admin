@@ -105,10 +105,12 @@ function kolekce(runa, prekladyText) {
 // ---------- pravidla pro texty ----------
 // 2026-12-19 (Rúnar V4, owner: čtyři definice téže věci a nic, co by je spojilo): pravidla pro obraz jsou řádky T14+ v pravidla-textu.json
 // (applies_to image) — pisatel obrazu je dostane z jednoho místa, ne ze čtyř souborů.
-const DRUH_PRAVIDEL = { single: 'single reading', image: 'image' };
+// 2026-12-24 (nález CODE-read): výčet znal jen single a image, takže T27 a T28 (lantern, mirror, thought) pisatel nedostal. Druh se teď
+// jmenuje v applies_to stejně jako v rozcestníku; výjimka je jen „single reading“.
+const DRUH_PRAVIDEL = { single: 'single reading' };
 function pravidla(json, druh) {
   let j; try { j = JSON.parse(json); } catch (e) { return null; }
-  const r = (j.rules || []).filter((x) => (x.applies_to || []).some((a) => a === 'all' || a === DRUH_PRAVIDEL[druh]));
+  const r = (j.rules || []).filter((x) => (x.applies_to || []).some((a) => a === 'all' || a === (DRUH_PRAVIDEL[druh] || druh)));
   return r.map((x) => '- **' + x.id + '** ' + x.rule + ' — ' + x.understanding + (x.allowed ? ' *Allowed:* ' + x.allowed : '')).join('\n');
 }
 
@@ -295,6 +297,9 @@ function test() {
   { const K2 = KOSTRA.replace('| entry |\n| single | v2', '| entry + spheres |\n| single | v2'); const s2 = balicek('single', 'V4', ['Isa'], null, io({ 'kostra/KOSTRA.md': K2 }));
     const s3 = balicek('single', 'V4', ['Isa'], null, io({ 'kostra/KOSTRA.md': K2, 'docs/runy/isa.md': SOUB['docs/runy/isa.md'] + '## 14. Spheres ✅ (owner 2026-12-20, H200)\nS1\n' }));
     chk('16. druh „entry + spheres“: heslo bez schválených sfér → MISSING, se sférami projde', s2.kod === 2 && /sféry runy Isa/.test(s2.text) && s3.kod === 0); }
+  { const J = JSON.stringify({ rules: [['A1', 'all'], ['A2', 'single reading'], ['A3', 'lantern'], ['A4', 'image']].map(([id, a]) => ({ id, applies_to: [a], rule: 'r', understanding: 'u' })) });
+    const ma = (d) => (pravidla(J, d).match(/A\d/g) || []).join(' ');
+    chk('15b. pravidla podle druhu: společná + vlastní, cizí ne', ma('single') === 'A1 A2' && ma('lantern') === 'A1 A3' && ma('image') === 'A1 A4' && ma('mirror') === 'A1'); }
   chk('15. --nove: cizí věta nemá vysokou shodu', (nove('A dog chases a red ball across the garden.', 'Isa', io())[0] || { skore: 0 }).skore < 0.4);
   { const s1 = balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'scene' });
     const s2 = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.zkouseno.md': SOUB['docs/runy/isa.zkouseno.md'] + '| 2 | single · Isa · scene · v1 | ❌ H9 | x |\n' }), { cast: 'scene' });
