@@ -244,7 +244,6 @@
 
 ## 2026-12-24 (6) — Náprava systému platí: šest vět, týden s méně textem, nepotvrzený řádek karty je návrh
 
-- **Rozhodl:** owner 2026-12-24 (rozhodnutí, odpověď na V-41, registr kostry H245): *„Ano, platí“*.
+- **Rozhodl:** owner 2026-12-24 (rozhodnutí, odpověď na V-41, registr kostry H245): *„Ano, platí“* — krok 1 a šest vět nastavuje CODE-tune, karty V4 označil CODE-v4.
 - **Nosič:** žádný — kontrola „ano k přesné větě“ (CODE-v4) a vypnutí textu (CODE-tune) ještě nejsou postavené.
-- **Co:** krok 1 (hooky) a šest vět do CLAUDE.md nastavuje CODE-tune; řádky karet V4 označil CODE-v4.
 - Affected doc(s): `docs/eval/2026-12-19-kontrola-systemu/naprava.md` — v tomtéž commitu.
