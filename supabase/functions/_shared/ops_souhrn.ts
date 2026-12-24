@@ -98,6 +98,8 @@ export const BEHY: Record<string, { kratce: string; lhutaH: number; zdroj: strin
   // 2026-11-23 (owner „metodika … třeba 1 za měsíc“, RUNAR_UDRZBA.md): měsíční údržba — 32 dní bez záznamu = e-mail;
   // neúplná (udrzba.py --neuplna, ok:false) = problém, dokud kolo nedoběhne.
   udrzba: { kratce: "monthly maintenance", lhutaH: 32 * 24, zdroj: "scripts/utils/udrzba.py" },
+  // 2026-12-24 (T-20): týdenní úklid pravidel a změn — cíl 7 dní, 14 dní bez záznamu = e-mail. Celá údržba ho zapíše také.
+  uklid: { kratce: "weekly cleanup", lhutaH: 14 * 24, zdroj: "scripts/utils/udrzba.py" },
 };
 export type BehPosledni = { kdy: string | null; ok: boolean | null; chyba: string | null; info: string | null };
 // Poslední záznam úlohy (kontrola každých 15 min) a součty za 24 h (ranní souhrn).

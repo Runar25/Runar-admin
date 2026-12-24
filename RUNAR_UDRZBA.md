@@ -1,8 +1,9 @@
-# RUNAR_UDRZBA.md — údržba celého systému jednou za měsíc
+# RUNAR_UDRZBA.md — údržba celého systému jednou za měsíc, úklid pravidel jednou týdně
 # Vlastní: POSTUP údržby — kdy, kdo, oblasti a otázky, nástroje, pořadí, výstup. Nevlastní: nálezy (→ `RUNAR_BACKLOG.md`
 # „Údržba RRRR-MM“), rozhodnutí (→ `RUNAR_DECISIONS.md`), pravidla (→ `CLAUDE.md`), zprávu z jednotlivé údržby (→ složka `docs/udrzba/` (soubor na měsíc)).
 # Changelog: 2026-11-23 vznik (CODE-tune; owner: „vypracuj metodiku, jak to budeme dělat, abychom udržovali systém čistý. třeba 1 za
 # měsíc. minule jsme dělali snad 4 kola dlouhých kontrol, teď jsi to odbyl“).
+# 2026-12-24 týdenní úklid (T-20, DECISIONS 2026-12-24 (4)).
 
 ## Proč
 Kontrola architektury (kola 1–3, 2026-10-09 → 11, `docs/archive/RUNAR_BACKLOG_kontrola-architektury.md`) našla desítky vad a z každé
@@ -11,13 +12,21 @@ z provozu: CLAUDE.md, paměť, docy, kontroly ani DB neprošla a změnila obsah 
 BACKLOG bod 15). Tenhle postup je proto pevný seznam — co se neprojde, se zapíše jmenovitě, nic se nevynechá potichu.
 
 ## Kdy a kdo
-- **Jednou za měsíc**, nejpozději 32 dní od poslední. Připomíná to hlídání provozu (úloha `udrzba` v `BEHY`, `_shared/ops_souhrn.ts`):
+- **Celá údržba jednou za měsíc**, nejpozději 32 dní od poslední. Připomíná to hlídání provozu (úloha `udrzba` v `BEHY`, `_shared/ops_souhrn.ts`):
   po lhůtě ranní souhrn PROBLEM a e-mail. Spouští owner slovem „údržba“, nebo session sama na připomínku.
 - **Vede CODE-tune.** **Čtení nemění** (prompt, obrazy, texty a stavba čtení, Ask): nálezy z nich jdou CODE-read do BACKLOGu
   (owner 2026-11-23 *„čtení neměň … s code read děláme na čteních“*) a **ani ho neprochází** — pořád se mění a dělá se na něm s CODE-read
   (owner 2026-11-23 *„kontrola asi není potřeba“*). Strom → CODE-tree, web → CODE-web: jen čte a předá.
 - Agenti: nejvýš 3–5 naráz, každý jedna oblast, dostane její otázky níž a vrací nálezy se `soubor:řádek`; nic neopravuje.
   Nález agenta je žádost o ověření, ne fakt (memory `verify-agent-claims-about-code`).
+
+## Týdenní úklid
+**Jednou týdně, nejdéle po 14 dnech** (úloha `uklid` v `BEHY`, pak e-mail). Vede CODE-tune, bez agentů a bez dlouhých běhů; v měsíci, kdy jde
+celá údržba, je v ní obsažený (`--hotovo` zapíše obojí).
+1. `python -X utf8 scripts/utils/udrzba.py --uklid` — která pravidla se od minula změnila, a rychlé kontroly.
+2. U změněných souborů: neříká totéž už jiné místo (§20)? Neodporuje si to s jiným pravidlem? Neplatí to už jen napůl? Dvojici slouč,
+   starou věc vyřaď; soubor jiné lane předej jejímu vlastníkovi. Změna významu pravidla = otázka ownerovi, ne úklid.
+3. `python -X utf8 scripts/utils/udrzba.py --uklid-hotovo "<shrnutí>"`; ownerovi nanejvýš tři věty: co zmizelo a co si odporovalo.
 
 ## Zásady
 1. **Napřed co se změnilo od minula** (`git log` od posledního záznamu údržby) — tam je vada nejpravděpodobnější.

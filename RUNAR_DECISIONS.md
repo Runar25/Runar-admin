@@ -226,3 +226,10 @@
 
 - **Rozhodl:** owner 2026-12-24 (rozhodnutí) k šesti nálezům CODE-web: *„ano, oprav všech šest věcí“*. **Co:** křížky `.modal-close` a tři další v `runar-reader.css`; nápověda a zásady ho načítají místo vlastní kopie barev.
 - **Nosič:** `scripts/verify_telefon.js` (šířka zásad a nápovědy i na 1024 px). Affected doc(s): žádný — hodnoty jen v CSS, soupis komponent v téže změně.
+
+## 2026-12-24 (4) — Úklid pravidel jednou týdně, celá údržba dál jednou za měsíc
+
+- **Rozhodl:** owner 2026-12-24 (odpověď na T-20): *„ano, týdně jen úklid, celá údržba jednou za měsíc“*.
+- **Co:** úklid = jen pravidla změněná od minula a rychlé kontroly, bez agentů, nejdéle po 14 dnech; celá údržba (A–I) ho zapíše také. `udrzba.py` s neznámým přepínačem vypíše nápovědu, dřív spustil celou údržbu.
+- **Nosič:** úlohy `uklid` a `udrzba` v `BEHY` (`_shared/ops_souhrn.ts`), e-mail po lhůtě; obě lhůty zkouší `scripts/verify_ops_souhrn.js`.
+- Affected doc(s): `RUNAR_UDRZBA.md` — v tomtéž commitu.

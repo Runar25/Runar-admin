@@ -8,11 +8,15 @@
 #
 #   python -X utf8 scripts/utils/udrzba.py                     automatická část + kostra zprávy (nic nezapisuje do DB)
 #   python -X utf8 scripts/utils/udrzba.py --hotovo "<shrnutí>"  záznam „údržba proběhla“ do ops_events
+#   python -X utf8 scripts/utils/udrzba.py --uklid              týdenní úklid: co se od minula změnilo v pravidlech + rychlé kontroly (jen vypíše)
+#   python -X utf8 scripts/utils/udrzba.py --uklid-hotovo "<shrnutí>"  záznam „úklid proběhl“ (kind „uklid“, e-mail po 14 dnech; T-20 2026-12-24)
 #   python -X utf8 scripts/utils/udrzba.py --neuplna "<co chybí>"  začatá, ne celá → ok:false, ranní souhrn ji ukazuje jako problém
 import os, sys, json, subprocess, datetime, io
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DNES = datetime.date.today()
+# Co prochází týdenní úklid: texty, které session čtou jako pravidla. Kód, čtení a DB patří celé údržbě.
+PRAVIDLA = ['CLAUDE.md', 'docs/pravidla.md', 'kostra', 'memory', 'hooks', 'RUNAR_UDRZBA.md', 'scripts/utils/pravidla_mapa.json', 'docs/postup-*.md']
 
 
 def sql(dotaz):
@@ -38,10 +42,10 @@ def beh(popis, cmd):
         return ('FAIL', popis, 'nespustilo se: %s' % e)
 
 
-def hotovo(shrnuti):
+def hotovo(shrnuti, kindy=('udrzba', 'uklid')):   # celá údržba v sobě úklid má, proto zapíše obojí
     detail = json.dumps({'ok': True, 'souhrn': shrnuti[:300]}, ensure_ascii=False).replace("'", "''")
-    sql("insert into public.ops_events (kind, detail) values ('udrzba', '" + detail + "'::jsonb) returning id;")
-    print('OK    údržba zapsána do ops_events (udrzba) — připomínka hlídání provozu se vynuluje')
+    sql('insert into public.ops_events (kind, detail) values ' + ', '.join("('%s', '" % k + detail + "'::jsonb)" for k in kindy) + ' returning id;')
+    print('OK    zapsáno do ops_events (%s) — připomínka hlídání provozu se vynuluje' % ', '.join(kindy))
 
 
 def neuplna(co_chybi):
@@ -51,11 +55,47 @@ def neuplna(co_chybi):
     print('OK    neúplná údržba zapsána (ok:false) — hlídání provozu ji ukáže, dokud nepoběží --hotovo')
 
 
+def uklid():
+    # Levné schválně (T-20): jen změny od minula a rychlé kontroly, žádní agenti; celá údržba jednou za měsíc projde zbytek.
+    try:
+        posl = sql("select to_char(max(created_at),'YYYY-MM-DD') from ops_events where kind in ('uklid','udrzba') and detail->>'ok'='true';")
+    except Exception as e:
+        posl = []
+        print('⚠ DB nedostupná (%s) — beru 7 dní' % str(e)[:120])
+    od = posl[0] if posl and posl[0].strip() else (DNES - datetime.timedelta(days=7)).isoformat()
+    log = subprocess.run(['git', 'log', '--since', od, '--format=', '--name-only', '--'] + PRAVIDLA, cwd=REPO, capture_output=True,
+                         text=True, encoding='utf-8').stdout.split('\n')
+    pocty = {}
+    for f in [x for x in log if x.strip()]:
+        pocty[f] = pocty.get(f, 0) + 1
+    print('Pravidla změněná od %s (%d souborů; změny: git log -p --since %s -- <soubor>):' % (od, len(pocty), od))
+    for f, n in sorted(pocty.items(), key=lambda kv: -kv[1]):
+        print('  %3d×  %s%s' % (n, f, '' if os.path.exists(os.path.join(REPO, f)) else '  (smazaný)'))
+    print()
+    for popis, skript in [('délka docu a strop CLAUDE.md', 'verify_doc_length.js'), ('opakování v kánonu', 'verify_new_duplicates.js'),
+                          ('index paměti', 'verify_memory_index.js'), ('odkazy v docích', 'verify_doc_links.js'), ('nosiče pravidel', 'verify_nosice.js')]:
+        stav, p, v = beh(popis, ['node', 'scripts/' + skript])
+        print('%-5s %s — %s' % (stav, p, v[:140]))
+    print('\nDál RUNAR_UDRZBA.md „Týdenní úklid“; nakonec --uklid-hotovo "<shrnutí>"')
+
+
+def napoveda():
+    with io.open(os.path.abspath(__file__), encoding='utf-8') as f:
+        print('\n'.join(l[4:].rstrip() for l in f if l.startswith('#   python')))
+
+
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == '--hotovo':
         return hotovo(sys.argv[2])
     if len(sys.argv) > 2 and sys.argv[1] == '--neuplna':
         return neuplna(sys.argv[2])
+    if len(sys.argv) > 2 and sys.argv[1] == '--uklid-hotovo':
+        return hotovo(sys.argv[2], ('uklid',))
+    if sys.argv[1:] == ['--uklid']:
+        return uklid()
+    if len(sys.argv) > 1:   # 2026-12-24: „--help“ dřív pustil celou údržbu a založil zprávu
+        napoveda()
+        return sys.exit(0 if sys.argv[1] in ('--help', '-h') else 2)
     out = ['# Údržba %s' % DNES.strftime('%Y-%m'), '', '*Kostra z `scripts/utils/udrzba.py` %s; postup `RUNAR_UDRZBA.md`.*' % DNES, '']
 
     # od kdy: poslední záznam údržby, jinak 30 dní
