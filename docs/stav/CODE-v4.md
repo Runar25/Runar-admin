@@ -1,5 +1,5 @@
 # CODE-v4 — stav
-**Aktualizováno:** 2026-12-23 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
+**Aktualizováno:** 2026-12-24 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
 **Poslední číslo otázky:** V-40
 
 ## Cíl
@@ -7,23 +7,18 @@
 - Hotovo poznám ze `docs/kostra/stav-run.md` (skládá stroj): u Kenazu žádná sféra nemá „další krok“ a seznam „čeká na ownera“ je prázdný.
 
 ## Další krok
-- **Jak pracovat (lab jádra §38):** jeden text na zprávu, změnit jen místo, na které owner ukázal, staré znění vedle nového, pak počkat na něj. Žádné další texty, agenti ani srovnání navíc.
-- Owner práci na textech zastavil. Nejdřív jeho odpověď na V-37 (jen tužka #220); lžíce #230 a písek #231 čekají, až na ně přijde řada, po jednom.
-- Kenaz jede v appce z hotových textů (v5.60, H238), jen EN bez vlastní otázky. Až budou schválená všechna tři Zrcadla (#220, pak #230, pak #231), celá islandština Kenazu. Vzor Zrcadla = tužka #220, bez scény (H219, H244, lab jádra §36). Teprve podle schválených tří napsat otázku pro model z appky a znovu se zeptat na placená volání (V-35 staženo).
-- Potom cesta zpět k modelu: co model potřebuje, aby věty 2–4 psal stejně dobře (karta single, řádek „from fixed texts back to the model“).
-- Kenaz do hotové runy: v každé sféře čtení, ✦, Zrcadlo a Lucerna; Lucerna k Taking Shape je česky z kovadliny (#141).
-- Až bude schválený text výkladu (směr má ano R-37, text zatím ne, čeká na R-40; do té doby oddíl nezakládat; CODE-read; R-33 staženo): do hesel oddíl „ve výkladu“ = jádro runy + jedno sloveso, co udělá s tím, co už tu je (H237, H240, H242, lab výkladů 44–47); začít Kenazem. Gebo: dar, nezamykat do dvou lidí.
-- Pak Hagalaz (skupina B), Gebo (C), Jera (D) na základní úrovni (H212).
+- **Owner 2026-12-23: nepokračuje se, dokud není jasné, co platí.** Projít s ním inventuru `docs/eval/2026-12-24-inventura-v4/README.md` po malých dávkách, napřed rozpory. Pravidlo se mění až po jeho verdiktu (verdikt do registru, pak řádek karty).
+- Jeden text na zprávu, měnit jen místo, na které ukázal (lab jádra §38). Žádné další texty, agenti ani srovnání navíc.
+- Odložené až po inventuře: tři Zrcadla Kenazu (#220, #230, #231), islandština Kenazu, otázka pro model z appky, věty psané modelem, Lucerna Taking Shape (#141), oddíl „ve výkladu“ v heslech (až po schválení textu výkladu), Hagalaz, Gebo, Jera.
 
 ## Pozor na
 - Slepý čtenář hledá jen chyby; co je lepší, vybírá owner (lab §37).
 - Nová verze textu vychází z poslední, která se povedla, a mění jednu věc; před psaním přečíst i registr k té vrstvě, ne jen kartu (H219 v kartě Zrcadla chyběl, proto vznikly scény; H244).
 - Balík zdrojů hlásí MISSING i u Isy a Tiwazu (nemají schválené sféry): obrazy ani čtení se pro ně nepíšou, napřed sféry.
 - Než postavím vrstvu runy, projdu čekající nápady její karty (stav run je u dalšího kroku vypíše sám) a každý použiji, nebo zamítnu s důvodem (řádek dostane ✅ / ❌).
-- Stav runy nikdy ručně: zapisuje se do záznamu pokusů, `stav_runy.js` ho přeskládá (pre-commit to dělá sám).
 
 ## Otázky ownerovi
-- **V-40** (2026-12-23, lab jádra §39) Mám obnovit starou konverzaci V4 „Runar-V4“ (local_ff510d16-fee2-4468-a800-61dcbf15e1dd, v archivu), ať pokračuje ona, a tuhle ukončit?
+- **V-40** (2026-12-23, lab jádra §39) Mám obnovit starou konverzaci V4 „Runar-V4“ (archivovaná), ať pokračuje ona?
 - **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo, nebo na ní něco změnit?
 
 ## Zodpovězeno
