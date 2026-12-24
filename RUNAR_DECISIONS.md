@@ -241,3 +241,9 @@
 - **Hranice:** pravidla, hooky, paměť a údržbu dál mění CODE-tune. Lane CODE-read zůstává v mapě bez tématu.
 - **Nosič:** `scripts/utils/lane_mapa.json` (čtyři cesty).
 - Affected doc(s): `CLAUDE.md`, `kostra/KOSTRA.md` — v tomtéž commitu.
+
+## 2026-12-24 (6) — Náprava systému platí: šest vět, týden s méně textem, nepotvrzený řádek karty je návrh
+
+- **Rozhodl:** owner 2026-12-24: *„Ano, platí“* (V-41, registr kostry H245).
+- **Co:** krok 1 (hooky) a šest vět do CLAUDE.md nastavuje CODE-tune; řádky karet V4 označil CODE-v4.
+- Affected doc(s): `docs/eval/2026-12-19-kontrola-systemu/naprava.md` — v tomtéž commitu.
