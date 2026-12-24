@@ -16,28 +16,30 @@
 <link rel="icon" type="image/png" sizes="96x96" href="https://app.therunekeeper.com/icons/favicon-96x96.png">
 <link rel="apple-touch-icon" href="https://app.therunekeeper.com/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://app.therunekeeper.com/fonts/fonts.css">
+<link rel="stylesheet" href="https://app.therunekeeper.com/runar-reader.css">
 <link rel="stylesheet" href="https://app.therunekeeper.com/runar-runakort.css">
+<link rel="stylesheet" href="../web.css?v=3320e40d64">
 <style>
-:root{--bg:#0a0c12;--gold:#FFBF00;--ember:#D6A85C;--white:#F2F5F7;--muted:#8ba5c0;--navy:#2E4A70;--wood:#7D5838;--ink:#1b2333}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg)}
-body{color:var(--white);font-family:'Cormorant Garamond',serif;font-size:19px;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 40px}
-.nav{width:100%;max-width:900px;display:flex;justify-content:space-between;align-items:center;font-family:'Cinzel',serif;font-size:13px;letter-spacing:4px;color:var(--gold);margin-bottom:28px}
-.nav a{color:inherit;text-decoration:none}
-.nav button{font:inherit;letter-spacing:3px;background:none;border:none;color:var(--gold);opacity:.55;cursor:pointer;padding:0;margin-left:14px}
-.nav button.on{opacity:1}
+/* 2026-12-24 (owner „vsechno je sladene“): pozadí, lišta, barvy a tlačítka z appky; dřív vlastní kopie bez záře a se zaoblením 2 px */
+body{display:flex;flex-direction:column}
+.topbar{width:100%}
+.k-lang button{font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:3px;background:none;border:none;color:var(--gold);opacity:.5;cursor:pointer;margin-left:14px}
+.k-lang button.on{opacity:.9}
+.k-page{position:relative;z-index:1;flex:1;width:100%;max-width:932px;margin:0 auto;padding:28px 16px 40px;display:flex;flex-direction:column;align-items:center}
 .cards{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;width:100%;max-width:900px}
 .tools{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
-.tools button{font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;border:1px solid #FFBF0080;background:none;color:var(--gold);padding:12px 20px;cursor:pointer;border-radius:2px}
-.tools button.main{background:var(--gold);color:#000;border-color:var(--gold)}
-.tools button.on{border-color:var(--gold);background:#FFBF0018}
-.hint{margin-top:18px;color:var(--muted);font-style:italic;text-align:center;max-width:36em;line-height:1.5}
+.tools #des{display:flex;gap:8px}
+.tools .btn-upgrade{border-color:var(--border);padding:12px 20px}
+.tools .btn-upgrade.on{border-color:var(--gold);background:var(--gold2);color:var(--gold)}
+.tools .btn-full{width:auto}
+.hint{margin-top:18px;color:var(--muted);font-size:19px;font-style:italic;text-align:center;max-width:36em;line-height:1.5}
 .miss{margin-top:60px;color:var(--white);font-size:22px;text-align:center}
 @page{size:85.6mm 54mm;margin:0}
 @media print{
   html,body{background:none}
-  body{padding:0;display:block}
-  .nav,.tools,.hint{display:none}
+  body{padding:0;display:block;min-height:0}
+  body::before,.topbar,.tools,.hint,.w-foot{display:none}
+  .k-page{padding:0;margin:0;max-width:none;display:block}
   .cards{display:block;max-width:none}
   .rk-wrap{width:85.6mm;height:54mm;break-after:page;page-break-after:always}
   .rk-wrap:last-child{break-after:auto;page-break-after:auto}
@@ -46,13 +48,19 @@ body{color:var(--white);font-family:'Cormorant Garamond',serif;font-size:19px;mi
 </style>
 </head>
 <body>
-<div class="nav"><a href="/" id="w-brand">RÚNAR</a><span><button data-l="is">IS</button><button data-l="en">EN</button></span></div>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" id="w-brand" href="/">RÚNAR</a>
+  <span class="k-lang"><button data-l="is">IS</button><button data-l="en">EN</button></span>
+</div></header>
+<main class="k-page">
 <div class="cards" id="cards"></div>
 <div class="tools" id="tools">
   <span id="des"></span>
-  <button class="main" id="print"></button>
+  <button class="btn-full small" id="print"></button>
 </div>
 <p class="hint" id="hint"></p>
+</main>
+<footer class="w-foot" id="w-foot"></footer>
 
 <!-- QR knihovna (qrcode-generator 1.4.4, MIT) u nás, ne z cdnjs: IP návštěvníka nemá vidět další firma (CODE-tune 2026-10-21) -->
 <script src="../vendor/qrcode-1.4.4.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1"></script>
@@ -61,7 +69,7 @@ body{color:var(--white);font-family:'Cormorant Garamond',serif;font-size:19px;mi
 <script src="https://app.therunekeeper.com/runar-translations.js"></script>
 <script src="https://app.therunekeeper.com/runar-svgs.js"></script>
 <script src="https://app.therunekeeper.com/runar-utils.js"></script>
-<script src="../web.js?v=7bcf990872"></script>
+<script src="../web.js?v=ca8acb0600"></script>
 <script src="https://app.therunekeeper.com/runar-runakort.js"></script>
 <script>
 var TXT = {
@@ -89,7 +97,8 @@ function qrSvg() {
 }
 function render() {
   document.documentElement.lang = LANG;
-  document.querySelectorAll('.nav button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === LANG); });
+  document.querySelectorAll('.k-lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === LANG); });
+  webPaticka(document.getElementById('w-foot'), LANG);
   var cards = document.getElementById('cards');
   if (!CODE) {
     cards.innerHTML = '<p class="miss">' + TXT.miss[LANG] + '</p>';
@@ -100,7 +109,7 @@ function render() {
   cards.innerHTML = '<div class="rk-wrap">' + rkFront({ design: DES, lang: LANG, credits: N, code: CODE }) + '</div>'
     + '<div class="rk-wrap">' + rkBack({ design: DES, lang: LANG, code: CODE, qr: qrSvg() }) + '</div>';
   document.getElementById('des').innerHTML = Object.keys(RK_DESIGNS).map(function (k) {
-    return '<button data-d="' + k + '" class="' + (k === DES ? 'on' : '') + '">' + RK_DESIGNS[k][LANG].toUpperCase() + '</button>';
+    return '<button data-d="' + k + '" class="btn-upgrade' + (k === DES ? ' on' : '') + '">' + RK_DESIGNS[k][LANG].toUpperCase() + '</button>';
   }).join(' ');
   document.querySelectorAll('[data-d]').forEach(function (b) {
     b.onclick = function () { DES = b.getAttribute('data-d'); save(); render(); };
@@ -113,7 +122,7 @@ function save() {
   P.set('v', DES); P.set('l', LANG);
   history.replaceState(null, '', '#' + P.toString());
 }
-document.querySelectorAll('.nav button').forEach(function (b) {
+document.querySelectorAll('.k-lang button').forEach(function (b) {
   b.onclick = function () { LANG = webJazyk(b.getAttribute('data-l')); save(); render(); };
 });
 document.getElementById('print').onclick = function () { window.print(); };

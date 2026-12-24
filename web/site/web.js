@@ -23,6 +23,14 @@ function webInstagram(el) {
   if (odd && odd.nodeType === 3) odd.textContent = u ? ' · ' : '';
   if (u) { el.href = u; el.target = '_blank'; el.rel = 'noopener'; }
 }
+// Patička webu na jednom místě (2026-12-24): /kort/, /ferdin/ a /skilmalar/ ji do té doby neměly. Vzhled .w-foot = web.css.
+// el = prázdný <footer class="w-foot">; název zásad soukromí z UI_TEXT appky.
+function webPaticka(el, lang) {
+  if (!el) return;
+  el.innerHTML = '© 2026 AGNDOFA EHF. · <a href="mailto:runar@therunekeeper.com">RUNAR@THERUNEKEEPER.COM</a> · <a href="'
+    + RUNAR_APP_URL.replace(/[^/]*$/, '') + 'runar-privacy.html">' + UI_TEXT[lang].sp_privacy_link + '</a> · <a style="display:none">INSTAGRAM</a>';
+  webInstagram(el.lastElementChild);
+}
 function webUvozovky(v, lang) {
   v = String(v || '').replace(/^"|"$/g, '');
   return lang === 'is' ? '\u201E' + v + '\u201C' : '\u201C' + v + '\u201D';

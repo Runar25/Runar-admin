@@ -24,6 +24,7 @@
      nebydlí. Islandština ověřena Greynirem a korpusem (DECISIONS 2026-11-01). -->
 <link rel="stylesheet" href="https://app.therunekeeper.com/fonts/fonts.css">
 <link rel="stylesheet" href="https://app.therunekeeper.com/runar-reader.css">
+<link rel="stylesheet" href="../web.css?v=3320e40d64">
 <style>
 /* vzhled dokumentu jako zásady soukromí appky (runar-privacy.html: help-hero / help-section / help-block), lišta jako /ferdin/ */
 .s-lang button{font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:3px;background:none;border:none;color:var(--gold);opacity:.5;cursor:pointer;margin-left:14px}
@@ -277,10 +278,11 @@
 
   <div class="s-updated">LAST UPDATED: 1 NOVEMBER 2026</div>
 </article>
+<footer class="w-foot" id="w-foot"></footer>
 
 <script src="https://app.therunekeeper.com/runar-config.js"></script>
 <script src="https://app.therunekeeper.com/runar-translations.js"></script>
-<script src="../web.js?v=7bcf990872"></script>
+<script src="../web.js?v=ca8acb0600"></script>
 <script>
 // Jména a štítky z appky (§10): účty z TIERS, název karty z VOCAB, poznámka o AI a „Send Rúnar a line“ z UI_TEXT.
 // Jazyk textu = lang článku, ve kterém prvek stojí (IS i EN se plní naráz; přepínač jen ukáže jeden).
@@ -304,6 +306,7 @@ function render() {
   document.title = (LANG === 'is' ? 'Skilmálar' : 'Terms') + ' · Rúnar';
   document.getElementById('t-is').hidden = LANG !== 'is';
   document.getElementById('t-en').hidden = LANG !== 'en';
+  webPaticka(document.getElementById('w-foot'), LANG);
   document.querySelectorAll('.s-lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === LANG); });
 }
 document.querySelectorAll('.s-lang button').forEach(function (b) {

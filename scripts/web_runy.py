@@ -169,10 +169,7 @@ a.btn-upgrade{display:inline-block;text-decoration:none}
 .w-origin{font-style:italic;color:var(--muted);font-size:0.9em;line-height:1.7;margin:16px auto 0;max-width:34em}
 .w-main .coll-grid{margin-top:36px}
 a.coll-cell{text-decoration:none}
-.w-foot{position:relative;z-index:1;text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;color:var(--muted);padding:20px 16px 36px;border-top:1px solid rgba(46,74,112,0.3)}
-.w-foot a{color:inherit;text-decoration:none}
-.w-foot a:hover{color:var(--gold)}
-</style>'''
+''' + ''.join(r for r in io.open(os.path.join(SITE, 'web.css'), encoding='utf-8') if r.startswith('.w-foot')) + '</style>'   # patička: jeden zdroj web.css (2026-12-24)
 
 def hlavicka(l, titul, popis, url, alt, obrazek, noindex, zdroj, ld):
     druhy = 'en' if l == 'is' else 'is'

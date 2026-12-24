@@ -1,0 +1,5 @@
+/* Společné styly stránek webu (CODE-web 2026-12-24): patička. Jen to, co nemá appka (runar-reader.css). Stránky run mají tahle
+   pravidla vložená přímo v sobě — scripts/web_runy.py je čte odsud. */
+.w-foot{position:relative;z-index:1;text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;color:var(--muted);padding:20px 16px 36px;border-top:1px solid rgba(46,74,112,0.3)}
+.w-foot a{color:inherit;text-decoration:none}
+.w-foot a:hover{color:var(--gold)}

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="https://app.therunekeeper.com/fonts/fonts.css">
 <link rel="stylesheet" href="https://app.therunekeeper.com/runar-reader.css">
 <link rel="stylesheet" href="https://app.therunekeeper.com/runar-runakort.css">
+<link rel="stylesheet" href="../web.css?v=3320e40d64">
 <style>
 .j-lang button{font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:3px;background:none;border:none;color:var(--gold);opacity:.5;cursor:pointer;margin-left:14px}
 .j-lang button.on{opacity:.9}
@@ -44,7 +45,7 @@
 /* dovětek (Ókeypis / měsíční částka u ročního) na vlastním řádku — v úzkém sloupci se „(2.900 kr. á mánuði)“ lámalo uprostřed (2026-10-21) */
 .j-pr small{display:block;font-size:16px;color:var(--muted)}
 .j-gift{font-style:italic;color:var(--ember, #D6A85C);font-size:16px;min-height:1.4em}
-.j-ft{list-style:none;font-size:17px;color:#c9d6e3;line-height:1.45;margin:12px 0 16px;max-width:15em}
+.j-ft{list-style:none;font-size:17px;color:var(--white);line-height:1.45;margin:12px 0 16px;max-width:15em}
 .j-ft li{margin-bottom:6px}
 /* tlačítka účtů = .btn-upgrade appky; stejná šířka všech, text na jeden řádek */
 .j-st .btn-upgrade{margin-top:auto;width:100%;max-width:250px;white-space:nowrap}
@@ -96,13 +97,14 @@
   </section>
   <div class="j-foot" data-k="journey_foot"></div>
 </div>
+<footer class="w-foot" id="w-foot"></footer>
 
 <script src="https://app.therunekeeper.com/runar-config.js"></script>
 <script src="https://app.therunekeeper.com/runar-runes.js"></script>
 <script src="https://app.therunekeeper.com/runar-translations.js"></script>
 <script src="https://app.therunekeeper.com/runar-svgs.js"></script>
 <script src="https://app.therunekeeper.com/runar-utils.js"></script>
-<script src="../web.js?v=7bcf990872"></script>
+<script src="../web.js?v=ca8acb0600"></script>
 <script src="https://app.therunekeeper.com/runar-runakort.js"></script>
 <script>
 var LANG = webJazyk(), P = 'm';   // jazyk napříč stránkami webu (web.js, 2026-10-27)
@@ -175,6 +177,7 @@ function render() {
   document.querySelectorAll('.j-lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === LANG); });
   document.getElementById('j-sub').textContent = tp('journey_sub', { casts: vlp('cast', LANG) });
   document.getElementById('per-k').textContent = vl('card', LANG).toUpperCase();
+  webPaticka(document.getElementById('w-foot'), LANG);
   document.getElementById('card-p').textContent = RK_TXT.note[LANG];
   karta();
   draw();

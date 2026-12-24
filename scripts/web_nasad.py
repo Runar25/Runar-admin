@@ -17,7 +17,7 @@ import hashlib, html, io, json, os, re, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'web', 'site')
 WEB = os.path.join(os.path.dirname(ROOT), 'therunekeeper-web')
-SDILENE = ['web.js']   # soubory, které načítá víc stránek; runakort.* se 2026-10-21 přestěhovaly do appky (v2/runar-runakort.*)
+SDILENE = ['web.js', 'web.css']   # soubory, které načítá víc stránek; runakort.* se 2026-10-21 přestěhovaly do appky (v2/runar-runakort.*)
 NECHAT = {'CNAME', '.git', '.nojekyll', 'README.md'}   # v repu webu, ale ne ve web/site — nemazat
 
 def h(p):
