@@ -37,7 +37,7 @@ Verze 1 je v gitu (commit 94cbc20). Měření a dřívější návrhy: [proč to
 zmínka cizí práce 22×, neúplná cesta 14×) a opraví se až příště. Co se po týdnu vrátí, zapne se zpátky, po jednom.
 
 ### Krok 2 — co platí (po ownerově ano)
-Šest vět na začátek CLAUDE.md, jediné místo, které se po zhuštění samo znovu načte (dokumentace Claude Code, memory):
+Šest vět na začátek CLAUDE.md, které se po zhuštění samo znovu načte (dokumentace Claude Code, memory):
 | # | věta | nahrazuje |
 |---|---|---|
 | 1 | Než na tématu něco udělám, přečtu, co je u něj zapsané, a řeknu jednou větou, co je dohodnuté jako další krok. Jde-li úkol jinam, zeptám se. | memory `napred-existujici-postup`, `napred-dohledej-co-uz-je` |
