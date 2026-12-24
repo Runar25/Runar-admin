@@ -239,3 +239,52 @@ měla test obráceně. Tvrzení o shodě s kánonem jsem neověřil vedle sebe (
 **Kdo:** 1 a 3 patří k souboru stavu lane a k rejstříku (krok 3 plánu; rejstřík vede CODE-v4); 2 udělám v rámci téhle kontroly; obsah
 souhrnu Gemini převzal CODE-v4.
 
+## 10. Inventura pravidel (owner 2026-12-24)
+
+**Owner:** *„pokud v nich nikdo nedelal dlouho poradek pravidla si muzou odporovat, duplivat, byt rozdilna nez co ted vyzaduji … a ja vlastne nevim
+co do nich ani pisete a kdy! takze je projdi, udelje inventuru. najdi slaba silna mista. jde to jeste lepe? navrh!“*
+
+**Jak:** čísla složil skript z historie gitu; obsah četli tři podagenti (paměť · hlavní pravidla · automatické kontroly), každý jen četl.
+✔ = ověřeno mnou v souboru; bez značky = tvrzení podagenta, před zásahem ověřit. Pravidla se neměnila.
+
+### 10.1 Co se kde mění (30 dní do 2026-12-24, úpravy souborů v gitu)
+| skupina | souborů | velikost | úprav za 30 dní |
+|---|---|---|---|
+| načítá se každé session (CLAUDE.md, karta Rúnara, rozcestník, rejstřík paměti) | 4 | 41 kB | 65 ✔ |
+| pravidla na vyžádání (docs/pravidla.md, pravidla pro texty, working-style, mapy) | 7 | 126 kB | 37 ✔ |
+| ostatní paměť | 60 | 97 kB | 164 ✔ |
+| postupy a další karty | 11 | 81 kB | 63 ✔ |
+| automatické kontroly (hooky, pre-commit) | 9 | 199 kB | 76 ✔ |
+
+Žádná z úprav se ownerovi nehlásí; oznámení o změnách jde jen session (`docs/pravidla.md:124-126`). Poslední měsíční údržba 2026-11-23
+(`docs/udrzba/2026-11.md`), pravidla ani paměť neprošla (`RUNAR_UDRZBA.md` „Proč“) ✔; další nejpozději 2026-12-25.
+
+### 10.2 Slabá místa (pořadí podle toho, jak snadno vedou session špatně)
+1. **Schválení ownera před řádkem karty nikde není jako krok ani kontrola.** `kostra/KOSTRA.md:17-18` (nový výrok → registr → řádek karty) ✔;
+   `memory/ownerovo-slovo-neni-spec.md:12` nechává typ věty posoudit session. Obecná věta „zeptej se u rozhodnutí o produktu“ je
+   (`memory/working-style.md:48-49` ✔), ale nic ji nehlídá. Řádky T14–T24 nesou „výklad session, owner je nečetl“ (DECISIONS 2026-12-19 (2)) ✔.
+2. **Rozpory, které rozhodne jen owner:** (a) nasazení bez ptaní na všechny funkce (`memory/nasazuj-claude-proxy-sam.md:10,22`) × ptát se u
+   nového chování a peněz (`memory/working-style.md:52-56`) ✔ · (b) „co se ukáže špatně, rozhodni a řekni“ (`working-style.md:47-48`) ✔ ×
+   dnešní „držte se dohodnutého“ · (c) „vyhrává kód“ (`KOSTRA.md:88`, `docs/pravidla.md:89`) ✔ × zamčené řádky karet · (d) placené zkoušky:
+   ano vždy (`naklady-testovani.md:13`, `pravidla.md:121`) × ano jen nad 50 (`cheapest-…md`, `runar-api-guard.py`) · (e) oznam ownerovi
+   změnu od jiné session (`runar-oznameni.py:88`) × kontrola zprávy zmínku jiné session zablokuje (`runar-zprava-check.py`).
+3. **Dvě ručně psané kopie pravidel** (věta v CLAUDE.md, plné znění v docs/pravidla.md), shodu nic nehlídá (DECISIONS 2026-12-20 (8)) ✔.
+   U §32 v krátké verzi chybí „napřed se zeptej ownera“ ✔.
+4. **Zastaralé a schované:** sedm platných poznámek v `memory/MEMORY.md:81-87` leží pod nadpisem „historický záznam“ ✔ · `working-style.md:166`
+   odkazuje na tabulku „co kam zapsat“, která tam není ✔ · `pravidla.md:50` odkazuje na příklady, které ve working-style nejsou ✔ · HTML mockupy
+   „nikdy“ × složka náhledů (`working-style.md:116,88`) ✔ · mapa pravidel má oblasti uzavřených labů, `/zabal` píše snímek, který nikdo neukáže.
+5. **Kontroly dělají hluk:** podle podagenta vrací kontrola na konci tahu asi každou pátou zprávu (69 z 353) a owner dostane dodatek; 21 běhů
+   spadlo na limit 10 s a neprošlo nic; k tvým zprávám a krokům se přidává hodně textu a část se uřízne. Roli session hook hádá z přepisu
+   (`runar-context.py:14`) a může ji přepsat citovaný text.
+6. **Chyba:** pravidla pro texty T27 a T28 (Lucerna, Zrcadlo, ✦) pisateli nikdy nepřijdou — `zdroje.js:108-111` zná jen single a image ✔.
+
+### 10.3 Silná místa
+Jedna karta na téma s váhou a zdrojem · DECISIONS píše i „Hranice“ (co ověřeno není) · pojistka na placené volání modelu · ochrana před smazáním
+cizí práce a celá kontrola před odesláním na GitHub · karta po zhuštění vrací ownerova poslední slova.
+
+### 10.4 Návrh
+**Ne přidávat, ale ubrat:** závazná jsou jen pravidla, která owner schválil, na **jedné české stránce**; všechno ostatní jsou poznámky, které jí
+nesmí odporovat. Do stránky ani do karet nic bez jeho „ano“ na jednu větu; kontrola mu změnu ukáže v té samé zprávě. Úklid (dvojice,
+zastaralé, hluk kontrol) udělá údržba (vede CODE-tune; pravidla a hooky mění ona, ne CODE-read). Rozpory z 10.2 bod 2 rozhoduje owner po jednom.
+
+**Stav:** čeká na ownera (R-46).
