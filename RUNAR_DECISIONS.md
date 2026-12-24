@@ -228,3 +228,11 @@
 - **Hranice:** nová adresa = nové přihlášení a nová ikona na ploše. GitHub Pages a veřejné repo vypnout až po přesunu webu.
 - **Nosič:** `v2/runar-adresa.js` · dostupnost nové adresy hlídá `ops-watch`.
 - Affected doc(s): `CLAUDE.md`, `RUNAR_PRIVACY.md`, `docs/projekt-mapa.md`, `RUNAR_BACKLOG.md` (krok 8) — v témže commitu.
+
+## 2026-12-24 (1) — Ikona appky je zase Rúnar s kamenem, modrá runa ᚱ končí
+
+- **Rozhodl:** owner 2026-12-24 (rozhodnutí): *„chci zmenit ikonu R na obrzek runara co tam byl predtim.“* Mění 2026-12-05 (7).
+- **Co:** `v2/icons` z `v2/assets/runar-app-icon.svg` skriptem `scripts/ikona_appky_runar.py`; jména souborů i manifest beze změny. Pro iPhone a Android výřez bez černých rohů.
+- **Hranice:** iPhone si ikonu uloží při přidání na plochu; kdo si appku přidal dřív, musí ji přidat znovu.
+- **Nosič:** `scripts/verify_sw_shell.js` (ikony v precache).
+- Affected doc(s): `v2/assets/README.md` — v témže commitu.

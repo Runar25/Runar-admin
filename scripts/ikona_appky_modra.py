@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# ⚠️ Od 2026-12-24 je ikonou appky zase Rúnar (scripts/ikona_appky_runar.py); spuštění tohohle skriptu by ji přepsalo.
 # ikona_appky_modra.py — ikony appky (v2/icons) z modré runy ᚱ v kameni (v2/assets/runar-icon-blue-rune.jpg).
 #
 # Proč: owner 2026-11-02 *„nové ikony pro Rúnara. ulož je. modrou použijeme pro appku.“* (DECISIONS 2026-11-02 (10)); 2026-11-03 si je
