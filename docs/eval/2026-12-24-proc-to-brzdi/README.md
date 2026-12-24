@@ -1,6 +1,6 @@
 # Proč se to sype a co nás nejvíc brzdí (CODE-v4, 2026-12-24)
 
-**Stav labu:** otevřeno — řešení čeká na ownera. Hooky, CLAUDE.md a kontroly vlastní CODE-tune; tenhle lab jen měří a navrhuje.
+**Stav labu:** uzavřen — návrh řešení přešel do [nápravy](../2026-12-19-kontrola-systemu/naprava.md); tady zůstává měření. Hooky, CLAUDE.md a kontroly vlastní CODE-tune; tenhle lab jen měří a navrhuje.
 **Zadání (owner 2026-12-24, doslova):** *„odpovez si na otazku, najdi reseni. slaba a silna mista, precti si co zjistil GPT, porovnej je. silna a slaba
 mista a navrhni jeste lepsi reseni. zjisti co nas nevice brzi a navrhni reseni. mas udealt pordobnou, hloubokovou analyzu!!!“*
 **Otázka, kterou owner položil GPT** (https://chatgpt.com/share/6b2ced5a-78d0-83eb-b30e-ec0a3cfe5773): *„Můj projekt je rozešel po velmi velkém počtu

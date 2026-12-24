@@ -1,4 +1,5 @@
 # Pravidla po jednom: co si zaslouží místo (owner 2026-12-24)
+**Pozn. CODE-v4 (2026-12-24):** návrh jádra (oddíl 8) nahrazen [nápravou](naprava.md); data a hodnocení platí.
 **Stav:** hodnocení a návrh; **žádné pravidlo se nezměnilo**. Vznik: *„kazde pravidlo projdi jednotlive estli si zaslouzi sve misto tam kde je? co to
 rika a jestli pomaha nebo ublizuje pro plynulost … jak maji byt pravidla zapsana aby jsi je neignoroval“*. Hodnocení je úsudek CODE-read;
 čísla v oddíle 1 jsou změřená, sloupce „verdikt“ a „proč“ změřené nejsou. Úpravy pravidel, paměti a hooků vede CODE-tune.

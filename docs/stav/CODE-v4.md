@@ -1,26 +1,24 @@
 # CODE-v4 — stav
-**Aktualizováno:** 2026-12-24 · **Téma:** kostra V4, jádro čtení, hesla run a obrazy; Kenaz jako vzorová runa až po jedno čtení, které owner schválí
-**Poslední číslo otázky:** V-40
+**Aktualizováno:** 2026-12-24 · **Téma:** kostra V4 a vše kolem V4; od 24. 12. i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
+**Poslední číslo otázky:** V-41
 
 ## Cíl
-- Kenaz dokončený jako vzor: u každé ze tří sfér schválené napětí, obraz, věty čtení, ✦, Zrcadlo a Lucerna; jedno celé čtení schválené ownerem (H197, H198, H203).
-- Hotovo poznám ze `docs/kostra/stav-run.md` (skládá stroj): u Kenazu žádná sféra nemá „další krok“ a seznam „čeká na ownera“ je prázdný.
+- Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Napřed verdikt k rozboru `docs/eval/2026-12-24-proc-to-brzdi/README.md`** (oddíl 6: tři díry kostry; po jeho ano přeznačit 74 řádků na 🔶, úpravy hooků předat CODE-tune). Do té doby nic nového nezavádět.
-- **Owner 2026-12-23: nepokračuje se, dokud není jasné, co platí.** Projít s ním inventuru `docs/eval/2026-12-24-inventura-v4/README.md` po malých dávkách, napřed rozpory. Pravidlo se mění až po jeho verdiktu (verdikt do registru, pak řádek karty).
-- Jeden text na zprávu, měnit jen místo, na které ukázal (lab jádra §38). Žádné další texty, agenti ani srovnání navíc.
-- Odložené až po inventuře: tři Zrcadla Kenazu (#220, #230, #231), islandština Kenazu, otázka pro model z appky, věty psané modelem, Lucerna Taking Shape (#141), oddíl „ve výkladu“ v heslech (až po schválení textu výkladu), Hagalaz, Gebo, Jera.
+- **Verdikt V-41** nad `docs/eval/2026-12-19-kontrola-systemu/naprava.md`. Po ano: krok 1 předat CODE-tune; věty do registru, pak řádky karet; první téma single.
+- **Owner stop (12-23): žádná čtení, zkoušky ani nové řádky karet**, dokud není jasné, co platí (platí i pro výklady).
+- Po nápravě nová konverzace, tahle končí (návrh v nápravě).
 
 ## Pozor na
-- Slepý čtenář hledá jen chyby; co je lepší, vybírá owner (lab §37).
-- Nová verze textu vychází z poslední, která se povedla, a mění jednu věc; před psaním přečíst i registr k té vrstvě, ne jen kartu (H219 v kartě Zrcadla chyběl, proto vznikly scény; H244).
-- Balík zdrojů hlásí MISSING i u Isy a Tiwazu (nemají schválené sféry): obrazy ani čtení se pro ně nepíšou, napřed sféry.
-- Než postavím vrstvu runy, projdu čekající nápady její karty (stav run je u dalšího kroku vypíše sám) a každý použiji, nebo zamítnu s důvodem (řádek dostane ✅ / ❌).
+- Verze textu vychází z poslední povedené a mění jednu věc; před psaním přečíst registr k vrstvě (H219, H244).
+- Výklady: žádný text není schválený; jeho nepředložený směr „popsat ho z vice stran runy … nebo to rict az na konci“ (12-23); předávka oddíl 3.
+- Isa a Tiwaz nemají schválené sféry: obrazy ani čtení až po nich.
 
 ## Otázky ownerovi
-- **V-40** (2026-12-23, lab jádra §39) Mám obnovit starou konverzaci V4 „Runar-V4“ (archivovaná), ať pokračuje ona?
-- **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo, nebo na ní něco změnit?
+- **V-41** (2026-12-24, náprava) Platí náprava; které z osmi vět nesedí? Nahrazuje R-45 a R-48.
+- **V-40** (2026-12-23, lab jádra §39) Obnovit starou konverzaci „Runar-V4“?
+- **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo?
 
 ## Zodpovězeno
 - (2026-12-23) V-38, V-39: staženo. Owner: *„ani jeden dvuj navrh nechapu … nechce se mi zkouset neco“*; dvě session zůstávají, žádná dohlížející, žádná nová kontrola.
