@@ -231,7 +231,7 @@
 
 - **Rozhodl:** owner 2026-12-24 (rozhodnutí, odpověď na T-20): *„ano, týdně jen úklid, celá údržba jednou za měsíc“*.
 - **Co:** úklid = jen pravidla změněná od minula a rychlé kontroly, bez agentů, nejdéle po 14 dnech; celá údržba (A–I) ho zapíše také. `udrzba.py` s neznámým přepínačem vypíše nápovědu, dřív spustil celou údržbu.
-- **Nosič:** úlohy `uklid` a `udrzba` v `BEHY` (`supabase/functions/_shared/ops_souhrn.ts`), e-mail po lhůtě; obě lhůty zkouší `scripts/verify_ops_souhrn.js`.
+- **Nosič:** úlohy `uklid` a `udrzba` v `BEHY` (`supabase/functions/_shared/ops_souhrn.ts`), e-mail po lhůtě; obě lhůty zkouší `scripts/verify_ops_souhrn.js`. **Nasazeno** 2026-12-24: ops-watch v25; claude-proxy v152 (jen odebraný kód stop bot z (2), prompt beze změny).
 - Affected doc(s): `RUNAR_UDRZBA.md` — v tomtéž commitu.
 
 ## 2026-12-24 (5) — Výklady a kontrola systému přecházejí z CODE-read na CODE-v4
