@@ -287,4 +287,5 @@ cizí práce a celá kontrola před odesláním na GitHub · karta po zhuštěn�
 nesmí odporovat. Do stránky ani do karet nic bez jeho „ano“ na jednu větu; kontrola mu změnu ukáže v té samé zprávě. Úklid (dvojice,
 zastaralé, hluk kontrol) udělá údržba (vede CODE-tune; pravidla a hooky mění ona, ne CODE-read). Rozpory z 10.2 bod 2 rozhoduje owner po jednom.
 
-**Stav:** čeká na ownera (R-46).
+**Stav:** R-46 ano (owner 2026-12-24 *„ano. a udelej svoje navrhy! septej se sam sebe jde to jeste lepe?“*); k bodu o údržbě
+*„jednou tydne. max jednou na za tydny.“* Návrh stránky: [stranka-pravidel-navrh.md](stranka-pravidel-navrh.md), čeká na R-47.
