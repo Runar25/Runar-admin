@@ -7,6 +7,7 @@
 
 ## Další krok
 - **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; jejích šest vět platí hned.
+- **Napřed postavit kontrolu „ano“** (naprava.md krok 2: platný řádek karty jen s větou, kterou jsem ownerovi ukázal pod číslem, a jeho „ano“); zatím není.
 - **V nové konverzaci:** krok 3 nápravy — ukázat ownerovi po deseti řádky, které potřebuje jedno čtení (karta single a to, na čem stojí), a po jeho ano z nich napsat jedno čtení na zkoušku.
 - CODE-tune převzal (ownera se ptá jako T-21, neptat se znovu): napřed krok 1, šest vět až po týdnu (naprava.md, kritika 7). Den nasazení pošle; po týdnu od něj změřit `mereni_napravy.py`.
 - Karty: 74 řádků bez jeho slov je 🔶 proposal (commit 93e8993), 82 z jeho slov zůstává ✅ do svého tématu.
