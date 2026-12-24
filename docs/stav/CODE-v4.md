@@ -9,6 +9,7 @@
 - **Verdikt V-41** nad `docs/eval/2026-12-19-kontrola-systemu/naprava.md`. Po ano: krok 1 předat CODE-tune; věty do registru, pak řádky karet; první téma single.
 - **Owner stop (12-23): žádná čtení, zkoušky ani nové řádky karet**, dokud není jasné, co platí (platí i pro výklady).
 - Po nápravě nová konverzace, tahle končí (návrh v nápravě).
+- **Do 27. 12.:** týdenní měření zavedené změny z 20. 12. (kontrola systému, oddíl 8.3).
 
 ## Pozor na
 - Verze textu vychází z poslední povedené a mění jednu věc; před psaním přečíst registr k vrstvě (H219, H244).
