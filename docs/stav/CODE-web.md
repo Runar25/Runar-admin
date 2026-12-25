@@ -1,11 +1,13 @@
 # CODE-web — stav
-**Aktualizováno:** 2026-12-24 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-5
+**Aktualizováno:** 2026-12-25 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
+**Poslední číslo otázky:** W-6
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
+- **Písmo čtení** (zadání Gemini, owner 2026-12-25 *„napred by jsi je tu navrhl az je schavalim tak je udelame“*): náhled `docs/nahledy/2026-12-25-pismo-cteni.html`
+  (skládá `.build.js` vedle). Do W-6 se v appce nic nemění; po schválení materiál pro `v2/` (CODE-tune), písma hostovat u nás (DECISIONS 2026-10-10 (32)).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd: až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
@@ -22,6 +24,7 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-6** (2026-12-25, písmo čtení) Schvaluješ sloupec 2 (Literata bez kurzívy, Cinzel a barvy zůstávají, ovládání „Aa“)?
 
 ## Zodpovězeno
 - (2026-12-24) W-5: opravit šest nálezů auditu vzhledu? „ano, oprav všech šest věcí“ → web 2e9e9d9, appka 91554c3 (CODE-tune), obojí ověřeno naživo.
