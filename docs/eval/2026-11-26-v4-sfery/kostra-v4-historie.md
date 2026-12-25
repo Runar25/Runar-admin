@@ -633,6 +633,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-25, odpověď na V-42): *„ano, platí, začni opravou té chyby“* · k tomu zadání: *„musime jit nejak systematicky. krok po kroku. tak abych vedel co delas. co delas myslim, jak co zapisujes“* · *„potrebuju videt kdyz neco tvorime aby vedel co s tim uddelat.“*
 247. **Kontrolu „ano“ postavit: nový nebo změněný řádek karty platí jen s ownerovým „platí“ k přesné větě, kterou viděl pod číslem**
      (2026-12-25, odpověď na otázku, zda postavit kontrolu, která bez jeho „ano“ neuzná řádek za platný): *„Ano, postav“*
+248. **Návrhy textů pro Rúnara se ukazují jen anglicky; česky je jen hovor mezi námi**
+     (2026-12-25, po otázce, zda mu ukázat prvních pět vět o čtení, a po účtence s českou větou v kontrole): *„navrhy se delaji jen anglicky! mi komunikujeme cesky, ale texty pro runara anglictky. tim nerikam nic noveho.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

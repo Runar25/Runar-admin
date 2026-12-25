@@ -3251,6 +3251,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H248": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-25 v session 009e0353, celá; reaguje na kontrolu „ano“ postavenou na české větě a na nabídku ukázat pět vět.",
+   "vyklad": "Instruction. Every proposed text for Rúnar is shown to the owner in English, exactly as it will stand in the file; Czech is only the conversation around it. The check of his yes therefore compares the English card text he saw with the file.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "978a92b54d45",
+    "kde": [
+     "2026-12-25 23:40 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

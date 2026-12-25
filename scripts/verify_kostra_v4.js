@@ -234,8 +234,8 @@ function zkontrolujAno(radky, reg, pin) {
     if (zaklad.has(r.otisk)) continue;
     const a = (reg.ano || {})[r.otisk];
     if (a && a.veta && a.cislo && a.odpoved && a.kde) continue;
-    v.push(r.kde + '  „' + r.radek.slice(0, 40) + '“ je veden jako platný, ale nemá ownerovo „ano“ k přesné větě — označ 🔶, nebo mu větu ukaž pod číslem a po jeho „platí“ zapiš: ' +
-      'python -X utf8 scripts/utils/ano.py zapis --otisk ' + r.otisk + ' --cislo N --veta "<věta>"');
+    v.push(r.kde + '  „' + r.radek.slice(0, 40) + '“ je veden jako platný, ale nemá ownerovo „ano“ k přesnému textu — označ 🔶, nebo mu anglický text řádku ukaž pod číslem a po jeho „platí“ zapiš: ' +
+      'python -X utf8 scripts/utils/ano.py zapis --otisk ' + r.otisk + ' --cislo N');
   }
   return v;
 }

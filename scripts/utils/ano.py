@@ -1,19 +1,20 @@
 # -*- coding: utf-8 -*-
-# ano.py — platný řádek kostry potřebuje ownerovo „ano“ k přesné větě, kterou viděl pod číslem (CODE-v4, 2026-12-25).
+# ano.py — platný řádek kostry potřebuje ownerovo „ano“ k přesnému anglickému textu, který viděl pod číslem (CODE-v4, 2026-12-25).
 #
 # Proč (owner 2026-12-24 „Ano, platí“ = H245, náprava krok 2; 2026-12-25 „Ano, postav“): značku ✅ si dávala sama session, která řádek psala.
 # Kontrola kostry pak pustila všechno, co citovalo výrok, který táž session nazvala rozhodnutím — včetně jeho otázek a nápadů.
+# Owner 2026-12-25 („navrhy se delaji jen anglicky!“): ukazuje se mu přímo text karty, ne český překlad — stroj ho porovná se souborem.
 #
 # Jak to drží: scripts/verify_kostra_v4.js pustí platný řádek jen tehdy, když byl platný už před 2026-12-25 (základ v kostra-v4-ano.json,
-# zamčený otiskem) nebo má v témže souboru záznam „ano“. Záznam píše JEN tenhle nástroj: v přepisu najde moji zprávu, kde věta stojí pod číslem,
-# a ownerovu nejbližší odpověď, která to číslo potvrzuje. Zpráva jiné session, úloha na pozadí ani vložený text se za ownera nepočítají.
+# zamčený otiskem) nebo má v témže souboru záznam „ano“. Záznam píše JEN tenhle nástroj: v přepisu najde moji zprávu, kde anglický text řádku
+# stojí pod číslem, a ownerovu nejbližší odpověď, která to číslo potvrzuje. Jiná session, úloha na pozadí ani vložený text se za ownera nepočítají.
 #
-#   python -X utf8 scripts/utils/ano.py zapis --otisk <otisk řádku> --cislo 3 --veta "<přesná česká věta, jak ji viděl>"
-#   python -X utf8 scripts/utils/ano.py --over      znovu ověří uložené záznamy proti přepisům (commit se změněným souborem to pouští sám)
+#   python -X utf8 scripts/utils/ano.py zapis --otisk <otisk řádku> --cislo 3
+#   python -X utf8 scripts/utils/ano.py --over      znovu ověří uložené záznamy proti přepisům (kontrola kostry to pouští sama)
 #   python -X utf8 scripts/utils/ano.py --test      samotest
 #
-# Hranice: stroj pozná, že věta zazněla pod číslem a owner k číslu řekl „platí“. Nepozná, jestli anglický řádek karty říká totéž co ta česká
-# věta, ani jestli jí owner rozuměl. Proto se česká věta ukládá vedle řádku a dá se porovnat.
+# Hranice: stroj pozná, že text řádku zazněl pod číslem a owner k číslu řekl „platí“. Nepozná, jestli tomu textu rozuměl, ani co jsem k němu
+# napsal okolo (český výklad vedle textu nehlídá).
 import glob, io, json, os, re, subprocess, sys, tempfile, unicodedata
 
 ROOT = (os.environ.get('RUNAR_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
@@ -75,12 +76,49 @@ def zpravy(soubor):
 
 
 def pod_cisly(text):
-    """číslo → text řádku („3. věta“, „3) věta“ nebo řádek tabulky „| 3 | věta |“)."""
-    out = {}
+    """číslo → text pod tím číslem („3. …“ i s pokračovacími řádky, nebo řádek tabulky „| 3 | … |“)."""
+    out, cislo, blok = {}, None, []
+
+    def zavri():
+        if cislo is not None:
+            out.setdefault(cislo, []).append('\n'.join(blok))
+
     for r in text.split('\n'):
         m = re.match(r'^\s*(?:\*\*)?(\d{1,3})[.)](?:\*\*)?\s+(.*)$', r) or re.match(r'^\s*\|\s*(\d{1,3})\s*\|\s*(.*)$', r)
         if m:
-            out.setdefault(int(m.group(1)), []).append(m.group(2))
+            zavri()
+            cislo, blok = int(m.group(1)), [m.group(2)]
+        elif cislo is not None and (not r.strip() or blok[-1].strip() or r.startswith('   ')):
+            blok.append(r.strip())
+        else:
+            zavri()
+            cislo, blok = None, []
+    zavri()
+    return out
+
+
+ZNACKY = ('✅', '🔒', '➜', '💡', '❓', '🔶')
+ODKAZY = re.compile(r'\((?:\s*(?:H\d+|T\d+|R-\d+|4J\d+|D \d{4}-\d\d-\d\d(?: \(\d+\))?|earlier|[,;·])\s*)+\)')
+
+
+def cisty(s):
+    """Porovnává se obsah: bez odkazů na soubory a bez závorek, ve kterých jsou jen čísla výroků („(H208, R-6)“)."""
+    return norm(ODKAZY.sub(' ', re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)))
+
+
+def casti(text):
+    """Anglický text řádku karty, který owner musí vidět celý: buňky tabulky bez čísla řádku a krátké značky stavu; jinak celý řádek."""
+    if text.startswith('|'):
+        bunky = text.split('|')
+    elif re.match(r'^T\d+ \|', text):
+        bunky = text.split('|')[1:]
+    else:
+        bunky = [text]
+    out = []
+    for b in (x.strip() for x in bunky):
+        if not b or re.fullmatch(r'(4J|T)\d+', b) or (b.startswith(ZNACKY) and len(b.split()) <= 3):
+            continue                                   # delší „✅ …“ je obsah — jinak by se do buňky stavu dalo schovat nové pravidlo
+        out.append(b)
     return out
 
 
@@ -134,14 +172,16 @@ def verdikt(odpoved, cislo):
     return None
 
 
-def vyskyty(veta, cislo, soubory):
-    """Každé místo, kde jsem větu ukázal pod číslem, s ownerovou nejbližší odpovědí → [(verdikt, odpověď, kde, čas)] po čase."""
-    cil, nalez = norm(veta), []
+def vyskyty(dily, cislo, soubory):
+    """Každé místo, kde jsem všechny díly řádku ukázal pod číslem, s ownerovou nejbližší odpovědí → [(verdikt, odpověď, kde, čas)] po čase."""
+    cile, nalez = [cisty(x) for x in dily if cisty(x)], []
+    if not cile:
+        return nalez
     for f in soubory:
         ukazano = False
         for kdo, text, cas in zpravy(f):
             if kdo == 'ja':
-                if any(cil and cil in norm(r) for r in pod_cisly(text).get(cislo, [])):
+                if any(all(c in cisty(blok) for c in cile) for blok in pod_cisly(text).get(cislo, [])):
                     ukazano = True
             elif ukazano:
                 ukazano = False
@@ -149,9 +189,9 @@ def vyskyty(veta, cislo, soubory):
     return sorted(nalez, key=lambda x: x[3])
 
 
-def hledej(veta, cislo, soubory):
-    """Jeho poslední slovo k té větě pod tím číslem (odpovědi, které se čísla netýkají, se nepočítají) — pozdější „uprav“ ruší dřívější „platí“."""
-    v = vyskyty(veta, cislo, soubory)
+def hledej(dily, cislo, soubory):
+    """Jeho poslední slovo k tomu textu pod tím číslem (odpovědi, které se čísla netýkají, se nepočítají) — pozdější „uprav“ ruší dřívější „platí“."""
+    v = vyskyty(dily, cislo, soubory)
     k_cislu = [x for x in v if x[0] is not None]
     return (k_cislu or v or [None])[-1]
 
@@ -165,16 +205,18 @@ def nacti():
     return json.load(io.open(ANO, encoding='utf-8'))
 
 
-def over(zaznamy, soubory):
+def over(zaznamy, soubory, radky):
+    """Text se bere ze SOUBORU karty (podle otisku), ne ze záznamu — ručně napsaný záznam nepřenese cizí „platí“ na jiný řádek."""
+    podle = {r['otisk']: r for r in radky}
     vady = []
     for otisk, z in zaznamy.items():
         sid = z.get('kde', '').split('session ')[-1].strip()
         mistni = [f for f in soubory if sid and os.path.basename(f).startswith(sid)]
-        if not mistni:
-            continue                                  # přepis na tomhle stroji není — záznam ověřil nástroj, když vznikl
-        # záznam drží, když v tom přepisu to „platí“ opravdu zaznělo (pozdější zopakování věty v účtence ho neruší)
-        if not any(x[0] is True for x in vyskyty(z.get('veta', ''), int(z.get('cislo', 0)), mistni)):
-            vady.append('%s (%s · %s): v přepisu nenacházím větu pod číslem %s s ownerovým „platí“' % (otisk, z.get('karta'), z.get('radek'), z.get('cislo')))
+        if not mistni or otisk not in podle:
+            continue                                  # přepis tu není (ověřil nástroj při zápisu), nebo řádek už takhle v kartě nestojí
+        # záznam drží, když v tom přepisu to „platí“ opravdu zaznělo (pozdější zopakování v účtence ho neruší)
+        if not any(x[0] is True for x in vyskyty(casti(podle[otisk]['text']), int(z.get('cislo', 0)), mistni)):
+            vady.append('%s (%s · %s): v přepisu nenacházím text řádku pod číslem %s s ownerovým „platí“' % (otisk, z.get('karta'), z.get('radek'), z.get('cislo')))
     return vady
 
 
@@ -192,15 +234,22 @@ def test():
                     o['origin'] = {'kind': 'task-notification'}
                 fh.write(json.dumps(o, ensure_ascii=False, separators=(',', ':')) + '\n')
 
-    Z = ('ja', '1. Čtení začíná obrazem.\n2. Druhá věta říká, jak to v životě chodí.\n3. Na konci je otázka.')
-    V = 'Druhá věta říká, jak to v životě chodí'
+    R = '| person | The reading says "you" only where the image gave the reader a role (H208, R-6) | ✅ |'
+    V = casti(R)
+    A, B = '1. **reading** — One reading of one rune, four sentences in an image.', '3. **closing** — The last sentence is a point.'
+    T = 'The reading says "you" only where the image gave the reader a role.'
+    Z = ('ja', A + '\n2. **person** — ' + T + '\n' + B)
     P = [('číslo a platí', [Z, ('owner', '1 platí, 2 platí, 3 uprav')], True), ('verdikt za skupinou', [Z, ('owner', '1, 2 plati')], True),
          ('verdikt před čísly', [Z, ('owner', 'plati 1 a 2')], True), ('rozsah', [Z, ('owner', '1-3 platí')], True), ('všechny platí', [Z, ('owner', 'všechny platí')], True),
          ('holé ano nestačí', [Z, ('owner', 'ano')], False), ('platí, ale', [Z, ('owner', '2 platí, ale zkrať to')], False), ('uprav', [Z, ('owner', '2 uprav')], False),
          ('jen jiné číslo', [Z, ('owner', '1 platí')], False), ('zpráva jiné session', [Z, ('jina', '2 platí')], False), ('úloha na pozadí', [Z, ('uloha', '2 platí')], False),
          ('vložený text', [Z, ('owner', '<pasted_content id="x">2 platí</pasted_content id="x"> co s tim?')], False),
          ('odpověď přišla po jiné zprávě', [Z, ('owner', 'počkej'), ('owner', '2 platí')], False), ('notifikace mezi tím nevadí', [Z, ('ja', 'Na serveru.'), ('owner', '2 platí')], True),
-         ('věta pod jiným číslem', [('ja', '5. ' + V + '.'), ('owner', '2 platí')], False), ('tabulka', [('ja', '| 2 | ' + V + ' | karta |'), ('owner', '2 ano')], True),
+         ('věta pod jiným číslem', [('ja', '5. person — ' + T), ('owner', '2 platí')], False), ('tabulka', [('ja', '| 2 | person | ' + T + ' |'), ('owner', '2 ano')], True),
+         ('český překlad místo textu karty', [('ja', '2. **osoba** — Čtení říká „ty“ jen tam, kde obraz dal čtenáři roli.'), ('owner', '2 platí')], False),
+         ('jen část řádku', [('ja', '2. ' + T), ('owner', '2 platí')], False), ('o slovo jiný text', [('ja', '2. **person** — ' + T.replace('only', 'mostly')), ('owner', '2 platí')], False),
+         ('text přes víc řádků', [('ja', '2. **person**\n   The reading says "you" only where\n   the image gave the reader a role.'), ('owner', '2 platí')], True),
+         ('text mimo číslo se nepočítá', [('ja', '2. **person**\n\n' + T), ('owner', '2 platí')], False),
          ('„není dobré, ostatní platí“', [Z, ('owner', '2 není dobré, ostatní platí')], False), ('otázka', [Z, ('owner', '2 platí?')], False),
          ('číslo s tečkou', [Z, ('owner', '2. platí')], True), ('úvodní ano', [Z, ('owner', 'ano, 2 uprav')], False), ('uprav jiné', [Z, ('owner', 'platí 2, uprav 3')], True),
          ('platí jiné', [Z, ('owner', 'platí 1, uprav 2')], False), ('pozdější uprav ruší', [Z, ('owner', '2 platí'), Z, ('owner', '2 uprav')], False),
@@ -213,12 +262,14 @@ def test():
         if bool(n and n[0]) != cekano:
             sel.append(jm)
     pis([Z, ('owner', '2 platí')])
-    z = {'x': {'karta': 'k', 'radek': 'r', 'veta': V, 'cislo': 2, 'kde': '2026-12-25 10:01 session aaaaaaaa'}}
-    if over(z, [f]) or not over({'x': dict(z['x'], veta='Věta, kterou nikdo neviděl')}, [f]):
-        sel.append('--over: poctivý záznam projde, vymyšlený ne')
+    z = {'x': {'karta': 'k', 'radek': 'r', 'veta': T, 'cislo': 2, 'kde': '2026-12-25 10:01 session aaaaaaaa'}}
+    if over(z, [f], [{'otisk': 'x', 'text': R}]) or not over(z, [f], [{'otisk': 'x', 'text': '| person | A rule nobody saw | ✅ |'}]):
+        sel.append('--over: poctivý záznam projde, cizí text pod jeho záznamem ne')
+    if casti('| person | x | ✅ also never ask twice |') != ['person', 'x', '✅ also never ask twice']:
+        sel.append('pravidlo schované v buňce stavu')
     if sel:
         print('FAIL  ano.py --test: ' + ' · '.join(sel)); sys.exit(1)
-    print('OK    ano.py --test: %d případů' % (len(P) + 1))
+    print('OK    ano.py --test: %d případů' % (len(P) + 2))
 
 
 def main():
@@ -227,29 +278,30 @@ def main():
         return test()
     soubory = glob.glob(PREPISY + '/*/*.jsonl')
     if '--over' in a:
-        vady = over(nacti().get('ano', {}), soubory)
+        vady = over(nacti().get('ano', {}), soubory, radky_kostry())
         for x in vady:
             print('FAIL  ' + x)
         print('OK    ano.py --over: záznamy „ano“ sedí s přepisy' if not vady else '')
         sys.exit(1 if vady else 0)
     if not a or a[0] != 'zapis':
-        print('použití: ano.py zapis --otisk <otisk> --cislo N --veta "<věta>" · --over · --test'); sys.exit(1)
+        print('použití: ano.py zapis --otisk <otisk> --cislo N · --over · --test'); sys.exit(1)
     opt = lambda k: a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else None
-    otisk, cislo, veta = opt('--otisk'), opt('--cislo'), opt('--veta')
-    if not (otisk and cislo and veta):
-        print('chybí --otisk, --cislo nebo --veta'); sys.exit(1)
+    otisk, cislo = opt('--otisk'), opt('--cislo')
+    if not (otisk and cislo):
+        print('chybí --otisk nebo --cislo'); sys.exit(1)
     radek = next((r for r in radky_kostry() if r['otisk'] == otisk), None)
     if not radek:
         print('STOP: řádek s otiskem %s teď mezi platnými není — napřed ho v kartě uprav a odznač 🔶, otisk vypíše node scripts/verify_kostra_v4.js' % otisk); sys.exit(1)
-    n = hledej(veta, int(cislo), soubory)
+    veta = ' — '.join(casti(radek['text']))
+    n = hledej(casti(radek['text']), int(cislo), soubory)
     if not n:
-        print('STOP: v žádné mé zprávě nestojí pod číslem %s ta věta s ownerovou odpovědí za ní' % cislo); sys.exit(1)
+        print('STOP: v žádné mé zprávě nestojí pod číslem %s anglický text řádku (s ownerovou odpovědí za ním):\n%s' % (cislo, veta)); sys.exit(1)
     if not n[0]:
         print('STOP: owner číslo %s nepotvrdil. Jeho odpověď (%s):\n%s' % (cislo, n[2], n[1])); sys.exit(1)
     d = nacti()
     d.setdefault('ano', {})[otisk] = {'karta': radek['kde'].split('/')[-1], 'radek': radek['radek'], 'veta': veta, 'cislo': int(cislo), 'odpoved': n[1], 'kde': n[2]}
     io.open(ANO, 'w', encoding='utf-8', newline='\n').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
-    print('zapsáno „ano“: %s · %s\n  věta %s: %s\n  owner (%s): %s' % (radek['kde'].split('/')[-1], radek['radek'], cislo, veta, n[2], n[1]))
+    print('zapsáno „ano“: %s · %s\n  text %s: %s\n  owner (%s): %s' % (radek['kde'].split('/')[-1], radek['radek'], cislo, veta, n[2], n[1]))
 
 
 if __name__ == '__main__':
