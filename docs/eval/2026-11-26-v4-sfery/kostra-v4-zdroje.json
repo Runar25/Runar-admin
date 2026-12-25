@@ -3220,6 +3220,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H246": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-25 v session 009e0353: celá zpráva je „ano, platí, začni opravou té chyby“, odpověď na otázku, zda platí postup po krocích a má-li se začít opravou.",
+   "otazka": "V-42: does the step-by-step procedure hold, starting with the fix?",
+   "vyklad": "Decision. One small part at a time: at most five sentences under numbers, each answered holds / change / later / out; after every write a short receipt (what, where, what it replaced); nothing goes into the app without a second yes; first the fix, so that no writer works without an approved structure. It approves the procedure, not the content of any card row.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "7f5fa1521ee5",
+    "kde": [
+     "2026-12-25 22:51 session 009e0353",
+     "2026-12-25 23:04 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

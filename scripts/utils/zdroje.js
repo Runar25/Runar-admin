@@ -64,6 +64,28 @@ function karta(text) {
   return { platne: platne.join('\n').replace(/\n{3,}/g, '\n\n').trim(), navrhy };
 }
 
+// ---------- stavba, bez které se text nepíše ----------
+// 2026-12-25 (Rúnar V4, owner V-42 „ano, platí, začni opravou té chyby“): balíček vyřadil neschválené řádky stavby čtení a přitom hlásil
+// „nothing missing“ — pisatel by psal bez stavby. Které řádky jsou bez výjimky potřeba, říká karta sama (jedno místo, §18):
+// „**Needed to write — <druh>:** řádek · řádek“. Karta V4 bez takové věty pro daný druh = díra také (fail-closed, žádná tichá zelená).
+function stavba(druh, karty) {
+  if (!karty.length) return [];
+  const uvod = '**Needed to write — ' + druh + ':**';
+  const chybi = [];
+  let vet = 0;
+  for (const k of karty) {
+    const radek = k.text.split('\n').find((r) => r.startsWith(uvod));
+    if (!radek) continue;
+    vet++;
+    const platne = new Set(karta(k.text).platne.split('\n').filter((r) => r.startsWith('|')).map((r) => r.split('|')[1].trim().replace(/\*\*/g, '')));
+    for (const jm of radek.slice(uvod.length).split(' — ')[0].split('·').map((x) => x.trim()).filter(Boolean)) {
+      if (!platne.has(jm)) chybi.push('stavba textu: řádek „' + jm + '“ v ' + k.cesta + ' není schválený');
+    }
+  }
+  if (!vet) chybi.push('stavba textu: žádná karta neříká, bez kterých řádků se „' + druh + '“ nepíše (věta „' + uvod + ' …“ chybí v ' + karty.map((k) => k.cesta).join(', ') + ')');
+  return chybi;
+}
+
 // ---------- heslo runy ----------
 const ODKAZ_OWNERA = /\bH\d{1,3}\b|\bD 20\d\d-\d\d-\d\d|owner,? 20\d\d-\d\d-\d\d/;
 function heslo(text) {
@@ -124,7 +146,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
   const radek = tab.find((x) => x.druh === druh && x.verze.toLowerCase() === String(verze).toLowerCase());
   if (!radek) return { kod: 2, text: 'STOP: druh „' + druh + ' ' + verze + '“ rozcestník nezná. Druhy: ' + tab.map((x) => x.druh + ' ' + x.verze).join(' · ') };
   if (radek.odlozeno) return { kod: 2, text: 'STOP: „' + druh + '“ je odložené (' + radek.text + ') — balíček není, text se nepíše.' };
-  const casti = [], chybi = [], neZdroj = [], interim = [], jmenaCasti = [], zkousenoRadky = [];
+  const casti = [], chybi = [], neZdroj = [], interim = [], jmenaCasti = [], zkousenoRadky = [], kartyV4 = [];
   for (const z of radek.zdroje) {
     if (/^v2\/runar-character\.js$/.test(z)) {
       casti.push('## Production prompt (v2)\nBuild it with the production builders in `v2/runar-character.js` (the same functions the app calls); do not retell it in your own words.');
@@ -136,10 +158,11 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     if (z.endsWith('.json')) { const p = pravidla(t, druh); if (p == null) chybi.push(z + ' (nejde přečíst)'); else casti.push('## Rules for every text (' + z + ')\n' + p); continue; }
     if (/\/kostra-v4\/[^/]+\.md$/.test(z) && /^\*\*State:\*\* POSTPONED/m.test(t)) { chybi.push(z + ' (karta je POSTPONED)'); continue; }
     const k = (/^kostra\/|\/kostra-v4\//.test(z)) ? karta(t) : { platne: t.trim(), navrhy: [] };
-    if (/\/kostra-v4\//.test(z)) jmenaCasti.push(t);
+    if (/\/kostra-v4\//.test(z)) { jmenaCasti.push(t); kartyV4.push({ cesta: z, text: t }); }
     casti.push('## ' + z + '\n' + k.platne);
     if (k.navrhy.length) neZdroj.push(z + ': ' + k.navrhy.join(' · '));
   }
+  chybi.push(...stavba(druh, kartyV4));
   for (const runa of runy) {
     const h = io.cti('docs/runy/' + runa.toLowerCase() + '.md');
     if (/^collection/.test(radek.vyznam) || !h) {
@@ -268,7 +291,7 @@ function test() {
     'kostra/KOSTRA.md': KOSTRA,
     'kostra/runar.md': '# Rúnar\n## How he speaks\n| what | def | w | s |\n|---|---|---|---|\n| third person | never I | 🔒 | D 2026-12-15 (1) |\n| idea | maybe | 🔶 | lab |\n## Open and waiting\n| ❓1 | secret open question | x |\n',
     'kostra/pravidla-textu.json': JSON.stringify({ rules: [{ id: 'T01', applies_to: ['all'], rule: 'No prediction.', understanding: 'u' }, { id: 'T99', applies_to: ['life rune'], rule: 'Only life rune.', understanding: 'u' }] }),
-    'docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md': '# Card V4: single\n**State:** MOVING → [lab](x)\n## Valid in V4\n| s1 | scene | ✅ |\n| s3 | twist | 🔶 lab |\n### Waiting ideas\n| N1 | hidden idea | x | y |\n## Gaps and open\n| 9 | gap | x |\n',
+    'docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md': '# Card V4: single\n**State:** MOVING → [lab](x)\n**Needed to write — single:** s1\n## Valid in V4\n| s1 | scene | ✅ |\n| s3 | twist | 🔶 lab |\n### Waiting ideas\n| N1 | hidden idea | x | y |\n## Gaps and open\n| 9 | gap | x |\n',
     'docs/runy/isa.md': '# Isa\n## 1. Identity (from the code, not copied)\nrune 11\n## 2. Meaning without images ✅ (owner 2026-12-16, H174)\nM1 It stops, and stays as it was.\n## 3. Words 🔶\nWORDPROPOSAL\n## 8. Defs ✅ (nobody)\nNOREF\n## 13. Already thought and tried\nKept in the record.\n',
     'docs/runy/isa.zkouseno.md': '# Record\n## Already thought and tried\n| 1 | under the ice the water may still be there | known | x |\n',  // doc-links:ok 2026-12-17 záměrně: soubor samotestu (obsah vymyšlený)
   };
@@ -317,6 +340,13 @@ function test() {
     const spatny = over(hl + '\nUnder the ice the water may still be there, unseen.', io(Z)), dobry = over(hl + '\nA door that nobody opened stands where it always stood.', io(Z));
     chk('21. over() bez io (cesta z příkazové řádky) nespadne', (() => { try { over('Text.'); return true; } catch (e) { return false; } })());
     chk('20. --over: věta blízká odmítnutému řádku → FAIL, nová věta projde; řádky téže části se vypíšou', spatny.some((x) => /odmítnutého/.test(x)) && dobry.length === 0 && tataCast(hl, io(Z)).length === 2); }
+  { const KARTA = 'docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md';
+    const s1 = balicek('single', 'V4', ['Isa'], 'x', io({ [KARTA]: SOUB[KARTA].replace(':** s1', ':** s1 · s3') }), { cast: 'scene' });
+    const s2 = balicek('single', 'V4', ['Isa'], 'x', io({ [KARTA]: SOUB[KARTA].replace(':** s1', ':** s9') }), { cast: 'scene' });
+    const s3 = balicek('single', 'V4', ['Isa'], 'x', io({ [KARTA]: SOUB[KARTA].replace('**Needed to write — single:** s1', '') }), { cast: 'scene' });
+    chk('22. potřebný řádek je jen návrh → MISSING a BLOCKED na prvním řádku', s1.kod === 2 && /^⛔ MISSING/.test(s1.text) && /„s3“/.test(s1.text) && /· BLOCKED ·/.test(s1.text));
+    chk('23. potřebný řádek v kartě vůbec není → MISSING', s2.kod === 2 && /„s9“/.test(s2.text));
+    chk('24. karta neříká, co je potřeba → MISSING, ne tichá zelená', s3.kod === 2 && /bez kterých řádků/.test(s3.text)); }
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   const spatne = ok.filter((x) => !x[1]).length;
   console.log(spatne ? 'FAIL  zdroje.js --test: ' + spatne + ' z ' + ok.length : 'OK    zdroje.js --test: ' + ok.length + ' stavů');

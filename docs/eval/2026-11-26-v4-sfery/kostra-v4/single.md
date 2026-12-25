@@ -3,6 +3,7 @@
 **State:** MOVING → [blind reader of sentences](../../../slepy-ctenar.md) and [trial of action sentences](../knihovna/vety-zkouska.json) (CODE-read: the action sentences are read blind, the new wording waits for the owner).
 **What it is:** one reading of one rune in one sphere: four sentences in an image. For some people the reading almost ends here, so it must be complete on its own.
 **Before it:** rune of the day ([runa-dne.md](runa-dne.md)) or one's own draw · **after it:** by tier ✦ ([myslenka.md](myslenka.md)), or the Mirror ([zrcadlo.md](zrcadlo.md)) and the Lanterns ([lucerna.md](lucerna.md)).
+**Needed to write — single:** 1 entry gate · 2 what the image holds · 3 shift · 4 closing point — while any of them is not approved, the writer's package says MISSING and no reading is written.
 
 ## Valid in V4 — flow
 | what | rule and why | state |

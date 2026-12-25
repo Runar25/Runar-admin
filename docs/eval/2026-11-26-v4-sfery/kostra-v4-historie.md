@@ -629,6 +629,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-23, k #220, #225 a #226): *„tohle teda zni mnohem lepe nez to co jsi ted vytovirl. proc si myslis ze nove pohledy jsou lepsi? udelej rozbor. rozeber to do poslednicho sroubku. proc to tahle moc uhnulo od celkem dobreho predposledniho navrhu?“* · *„za me si zahodil co se do ted povedlo a proste sel na druhou stranu!“*
 245. **Náprava systému platí: šest vět pro každou session, týden s méně přidávaným textem, řádek karty bez ownerova „ano“ je návrh**
      (2026-12-24, odpověď na V-41 k nápravě verze 2, [naprava.md](../2026-12-19-kontrola-systemu/naprava.md)): *„Ano, platí“*
+246. **Postup po krocích platí: nejvýš pět vět pod čísly, po každém zápisu účtenka (co, kam, co to nahradilo), do appky až po druhém „ano“; začít opravou, aby pisatel bez schválené stavby nepsal**
+     (2026-12-25, odpověď na V-42): *„ano, platí, začni opravou té chyby“* · k tomu zadání: *„musime jit nejak systematicky. krok po kroku. tak abych vedel co delas. co delas myslim, jak co zapisujes“* · *„potrebuju videt kdyz neco tvorime aby vedel co s tim uddelat.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

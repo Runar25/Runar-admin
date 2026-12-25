@@ -3,7 +3,7 @@
 **State:** STABLE — the system holds; Kenaz has 3 spheres, the spheres of the other runes wait for the owner (37). How an image is made: [`../system-obrazu.md`](../system-obrazu.md).
 **What it is:** what a reading stands on. A rune has **forces**, a **sphere** is one event between them, an **image** sets that event in a place the person knows.
 **Where it is used:** the choice of sphere and sentence 1 ([single.md](single.md)); the sphere ties the whole circle together (rune of the day, ✦, Mirror, Lantern).
-
+**Needed to write — image:** image
 ## Valid in V4 — forces and spheres
 | what | rule and why | state |
 |---|---|---|

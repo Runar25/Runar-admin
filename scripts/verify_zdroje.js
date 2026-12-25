@@ -17,7 +17,9 @@ const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..')).replace(/\\/
 const Z = require('./utils/zdroje.js');
 const ODKAZ_OWNERA = /\bH\d{1,3}\b|\bD 20\d\d-\d\d-\d\d|owner,? 20\d\d-\d\d-\d\d/;
 
-function kontrola(cti, existuje, hesla, staged) {
+// „pridane“ (2026-12-25): štítek návrhu se hlídá jen v řádcích, které commit PŘIDÁVÁ. Starší návrhy vznikly za tehdejších pravidel; bez tohohle
+// by nové hlášení chybějící stavby zablokovalo každý další zápis do záznamu pokusů.
+function kontrola(cti, existuje, hesla, staged, pridane) {
   const v = [];
   const kostra = cti('kostra/KOSTRA.md');
   const tab = kostra && Z.tabulka(kostra);
@@ -39,7 +41,7 @@ function kontrola(cti, existuje, hesla, staged) {
     // (4) 2026-12-19 (Rúnar V4, owner: „nástroj to dokonce hlásil („chybí schválené sféry“) a já to přešel!!! jak je to možné? jak to nejlépe
     // opravit?“): štítek návrhu v záznamu pokusů nebo v labu (… · V4 · proposal · package <otisk>) se přepočítá; hlásí-li balíček pro ten druh
     // a runu MISSING, zápis neprojde. Výjimka jen se značkou „package MISSING“ a důvodem v témže řádku (návrh vznikl dřív, owner ho přesto chce vidět).
-    for (const r of t.split('\n')) {
+    for (const r of (pridane ? pridane(s) : t).split('\n')) {
       const m = r.match(/(?:^|[|*\s])([a-z][a-z ]*?) · ([A-Z][a-z]+)(?:, [A-Z][a-z]+)* · [^|]*?· (V4|v2) · (?:proposal|BLOCKED) · package ([0-9a-f]{10})/);
       if (!m || /package MISSING/.test(r)) continue;
       const b = Z.balicek(m[1].trim(), m[3], [m[2]], null, { cti: (x) => cti(x) });
@@ -77,6 +79,10 @@ function test() {
   const ZK = 'docs/runy/isa.zkouseno' + '.md';
   chk('8. štítek návrhu s balíčkem MISSING → FAIL', R({ 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package eee87d29e6 — x |\n' }, [ZK]).some((x) => /MISSING/.test(x)));
   chk('9. týž štítek se značkou „package MISSING“ a důvodem projde', !R({ 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package eee87d29e6 — x | ⚠ package MISSING: written before, H198 |\n' }, [ZK]).some((x) => /MISSING/.test(x)));
+  { const zm = { 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package 0000000000 — x | 2026-12-19 | 🔶 | x |\n' };
+    const s = Object.assign({}, S, zm), c = (p) => (p in s ? s[p] : null);
+    chk('10. starý návrh v záznamu (commit ho nepřidává) další zápis neblokuje', kontrola(c, (p) => p in s, ['docs/runy/isa.md'], [ZK], () => '| 20 | poznámka |').length === 0);
+    chk('11. přidávaný návrh s balíčkem MISSING → FAIL', kontrola(c, (p) => p in s, ['docs/runy/isa.md'], [ZK], () => s[ZK]).length === 1); }
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   const r = require('child_process').spawnSync('node', [path.join(__dirname, 'utils', 'zdroje.js'), '--test'], { encoding: 'utf8' });
   const zt = (r.stdout || '').trim().split('\n').pop();
@@ -89,7 +95,9 @@ function test() {
 if (process.argv[2] === '--test') test();
 else {
   const x = realne();
-  const v = kontrola(x.cti, x.existuje, x.hesla, x.staged);
+  const pridane = (s) => require('child_process').execFileSync('git', ['diff', '--cached', '-U0', '--', s], { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+    .split('\n').filter((r) => r.startsWith('+') && !r.startsWith('+++')).map((r) => r.slice(1).replace(/\r$/, '')).join('\n');
+  const v = kontrola(x.cti, x.existuje, x.hesla, x.staged, pridane);
   if (v.length) { v.forEach((y) => console.log('FAIL  ' + y)); process.exit(1); }
   console.log('OK    balíček zdrojů: tabulka v kostra/KOSTRA.md ukazuje jen na existující zdroje, ✅ v heslech run nese ownerovo slovo' + (x.staged.length ? ', návrhy v commitu sedí s balíčkem' : ''));
 }
