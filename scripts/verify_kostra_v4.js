@@ -195,6 +195,51 @@ function zkontrolujKostru(soubory, hist, rej, je) {
   return v;
 }
 
+// ---------- platný řádek jen s ownerovým „ano“ (2026-12-25, H245 náprava krok 2, H246; nástroj scripts/utils/ano.py) ----------
+// Do té doby si značku „platí“ dávala sama session: stačilo citovat výrok, který sama vedla jako rozhodnutí. Teď řádek platí jen tehdy, když
+// (a) platil už před 2026-12-25 (základ, zamčený otiskem — owner H245: dřívější ✅ zůstávají do svého tématu), nebo (b) má záznam ownerova „ano“
+// k větě, kterou viděl pod číslem. Hlídá se řádek karty V4, řádek jádra 4J v rozcestníku a pravidlo v kostra/pravidla-textu.json.
+const ANO = DIR + 'kostra-v4-ano.json';
+const PRAVIDLA = 'kostra/pravidla-textu.json';
+const ZAKLAD_PIN = '574a03c83c1b';
+const NE_ODDIL = /^#{2,3} (Gaps and open|Open and waiting|Waiting ideas|Sources|Not on this card|In the app today|Runes)/;
+const holy = (r) => r.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+const pinZakladu = (z) => otisk([...(z || [])].sort().join(' '));
+function platneRadky(soubory, pravidlaText) {
+  const out = [];
+  for (const c of Object.keys(soubory)) {
+    const radky = bezKodu(soubory[c]).split('\n');
+    let vynech = false;
+    radky.forEach((r, i) => {
+      if (/^#{2,3} /.test(r)) vynech = NE_ODDIL.test(r);
+      // každý obsahový řádek karty, ne jen tabulka — pravidlo napsané odrážkou nebo odstavcem by jinak kontrolu obešlo
+      if (vynech || !r.trim() || /^(#|<!--|\*\*State:\*\*)/.test(r) || /^\|\s*:?-/.test(r) || (/^\|/.test(r) && /^\|\s*:?-/.test(radky[i + 1] || ''))) return;   // nadpis, stav, oddělovač a záhlaví tabulky
+      if (c === K && !/^\|\s*4J\d/.test(r)) return;
+      if (/🔶/.test(r) || (/❓/.test(r) && !/✅|🔒|➜/.test(r))) return;
+      out.push({ otisk: otisk(holy(r)), kde: c, radek: (/^\|/.test(r) ? r.split('|')[1] : r.slice(0, 60)).trim().replace(/\*\*/g, ''), text: holy(r) });
+    });
+  }
+  let j = null; try { j = JSON.parse(pravidlaText); } catch (e) {}
+  for (const x of (j && j.rules) || []) {
+    const text = holy([x.id, x.rule, x.understanding, x.allowed || ''].join(' | '));
+    out.push({ otisk: otisk(text), kde: PRAVIDLA, radek: x.id, text });
+  }
+  return out;
+}
+function zkontrolujAno(radky, reg, pin) {
+  if (!reg) return [ANO + ': chybí nebo není platný JSON — bez něj se nepozná, který platný řádek má ownerovo „ano“'];
+  const v = [], zaklad = new Set(reg.zaklad || []);
+  if (pinZakladu(reg.zaklad) !== pin) v.push(ANO + ': základ (řádky platné před 2026-12-25) se změnil — do základu se nepřidává, nový platný řádek potřebuje „ano“');
+  for (const r of radky) {
+    if (zaklad.has(r.otisk)) continue;
+    const a = (reg.ano || {})[r.otisk];
+    if (a && a.veta && a.cislo && a.odpoved && a.kde) continue;
+    v.push(r.kde + '  „' + r.radek.slice(0, 40) + '“ je veden jako platný, ale nemá ownerovo „ano“ k přesné větě — označ 🔶, nebo mu větu ukaž pod číslem a po jeho „platí“ zapiš: ' +
+      'python -X utf8 scripts/utils/ano.py zapis --otisk ' + r.otisk + ' --cislo N --veta "<věta>"');
+  }
+  return v;
+}
+
 // ---------- celý Rúnar: každá záložka appky má v kostře místo ----------
 const PREKLADY = 'v2/runar-translations.js';
 // záložky appky z kódu: první výskyt klíče atab_* = anglický blok UI_TEXT; null = soubor nejde přečíst (§19.2 — žádné tiché zelené)
@@ -451,6 +496,28 @@ function test() {
     n++; const zk = zalozkyZKodu("  atab_tree: 'TREE OF LIFE',\n  atab_tree: 'TRÉ LÍFSINS',\n");
     if (!zk || zk.tree !== 'TREE OF LIFE') sel.push('záložky z kódu: první výskyt (EN) nevyhrál');
   }
+  { // platný řádek jen s „ano“
+    const s = S((x) => { x[KA] = x[KA].replace('## Platí ve V4\n', '## Platí ve V4\n| what | rule | state |\n|---|---|---|\n| starý | [odkaz](a' + X + ') platí | ✅ |\n'); });
+    const zaklad = platneRadky(s, null).map((r) => r.otisk), pin = pinZakladu(zaklad);
+    const A = (soub, reg, pravidla) => zkontrolujAno(platneRadky(soub, pravidla || null), reg, pin);
+    const novy = S((x) => { x[KA] = s[KA].replace('| starý |', '| nový | něco jiného | ✅ |\n| starý |'); });
+    const otN = platneRadky(novy, null).find((r) => r.radek === 'nový').otisk;
+    const u = (jm, v) => { n++; if (!v) sel.push(jm); };
+    u('řádek ze základu projde', !A(s, { zaklad }).length);
+    u('přejmenovaný odkaz v řádku ze základu projde', !A(S((x) => { x[KA] = s[KA].replace('a' + X + ')', 'jinam' + X + ')'); }), { zaklad }).length);
+    u('nový platný řádek bez „ano“ → FAIL', A(novy, { zaklad }).length === 1);
+    u('změněný řádek ze základu bez „ano“ → FAIL', A(S((x) => { x[KA] = s[KA].replace('platí | ✅', 'platí jinak | ✅'); }), { zaklad }).length === 1);
+    u('pravidlo napsané odrážkou bez „ano“ → FAIL', A(S((x) => { x[KA] = s[KA].replace('## Gaps and open', '- nové pravidlo (H1)\n## Gaps and open'); }), { zaklad }).length === 1);
+    u('řádek v otevřených otázkách projde', !A(S((x) => { x[KA] = s[KA].replace('otázka (H2)', 'jiná otázka (H2)'); }), { zaklad }).length);
+    u('nový řádek jako 🔶 projde', !A(S((x) => { x[KA] = novy[KA].replace('něco jiného | ✅', 'něco jiného | 🔶 proposal'); }), { zaklad }).length);
+    u('nový řádek se záznamem „ano“ projde', !A(novy, { zaklad, ano: { [otN]: { veta: 'v', cislo: 1, odpoved: '1 platí', kde: 'x' } } }).length);
+    u('záznam bez ownerovy odpovědi nestačí', A(novy, { zaklad, ano: { [otN]: { veta: 'v', cislo: 1, kde: 'x' } } }).length === 1);
+    u('otisk dopsaný do základu → FAIL', A(novy, { zaklad: zaklad.concat(otN) }).length >= 1);
+    u('nové pravidlo textu bez „ano“ → FAIL', A(s, { zaklad }, JSON.stringify({ rules: [{ id: 'T99', rule: 'r', understanding: 'u' }] })).length === 1);
+    u('chybí soubor „ano“ → FAIL', A(s, null).length === 1);
+    const t = require('child_process').spawnSync('python', ['-X', 'utf8', path.join(__dirname, 'utils', 'ano.py'), '--test'], { encoding: 'utf8' });
+    u('ano.py --test (' + (t.stdout || t.stderr || '').trim().slice(0, 200) + ')', t.status === 0);
+  }
   if (sel.length) { console.log('FAIL scripts/verify_kostra_v4.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_kostra_v4 --test: ' + n + ' útoků chyceno, správná kostra prošla');
 }
@@ -469,6 +536,7 @@ function posledniCommit(p) {
 
 const arg = process.argv[2];
 if (arg === '--test') test();
+else if (arg === '--radky') process.stdout.write(JSON.stringify(platneRadky(nactiKostru(), cti(PRAVIDLA))));
 else if (arg === '--kod') {
   const { v, nove } = zkontrolujKod(nactiKostru(), ROOT, true);
   for (const c of Object.keys(nove)) { fs.writeFileSync(path.join(ROOT, c), nove[c], 'utf8'); console.log('přepsáno: ' + c); }
@@ -492,6 +560,13 @@ else if (arg === '--kod') {
   else { try { rej = JSON.parse(rejT); } catch (e) { v.push(DIR + 'kostra-v4-zdroje.json: není platný JSON'); } }
   if (!v.length) v.push(...zkontrolujHistorii(hist, rej), ...zkontrolujKostru(s, hist, rej, (p) => fs.existsSync(path.join(ROOT, p))));
   v.push(...zkontrolujKod(s, ROOT, false).v);
+  { let reg = null; try { reg = JSON.parse(cti(ANO)); } catch (e) {}
+    v.push(...zkontrolujAno(platneRadky(s, cti(PRAVIDLA)), reg, ZAKLAD_PIN));
+    // uložené záznamy se ověří proti přepisům; kde přepis není (jiný stroj), ověřil je nástroj při zápisu
+    if (reg && Object.keys(reg.ano || {}).length) {
+      const p = require('child_process').spawnSync('python', ['-X', 'utf8', path.join(ROOT, 'scripts/utils/ano.py'), '--over'], { encoding: 'utf8', env: Object.assign({}, process.env, { RUNAR_ROOT: ROOT }) });
+      if (p.status !== 0) v.push(ANO + ': záznam „ano“ nesedí s přepisy — ' + (p.stdout || p.stderr || '').trim().slice(0, 400));
+    } }
   if (s[K]) v.push(...zkontrolujMapu(s[K], cti(DIR + 'konzultace/README.md'), svetZDisku()));
   if (s[K]) v.push(...zkontrolujCelyRunar(s, zalozkyZKodu(cti(PREKLADY))));
   for (const f of svetZDisku().soubory) if (/\/konzultace\/.*\.md$/.test(f)) v.push(...zkontrolujRozhovor(f, cti(f) || '', (p) => cti(p) || ''));

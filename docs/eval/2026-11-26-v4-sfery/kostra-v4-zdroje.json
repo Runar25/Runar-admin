@@ -3236,6 +3236,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H247": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-25 v session 009e0353: celá zpráva je „Ano, postav“, odpověď na otázku z rámečku o kontrole „ano“.",
+   "otazka": "Should the check be built that does not accept a row as valid without the owner's yes?",
+   "vyklad": "Decision. A new or changed card line counts as valid only if the machine finds the message that showed that exact sentence under a number and the owner's answer 'platí' to that number. Lines valid before 2026-12-25 stay until their topic is gone through (H245).",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "1412ca57ad1c",
+    "kde": [
+     "2026-12-25 23:10 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

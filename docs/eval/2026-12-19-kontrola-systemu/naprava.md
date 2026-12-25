@@ -51,6 +51,8 @@ Dřívější pravidla o podobě zpráv (čísla u bodů, celá cesta, žádné 
 **Karty:** řádek bez ownerova „ano“ dostane značku návrh; nic se nemaže; nový říká, který nahrazuje. Kontrola při zápisu: platný řádek jen tehdy, když
 stroj najde moji zprávu s tou větou pod číslem a ownerovu odpověď s „ano“ k tomu číslu.
 
+**Postaveno 2026-12-25** (H247, *„Ano, postav“*): kontrola karet `scripts/verify_kostra_v4.js` + `scripts/utils/ano.py`, záznamy v `docs/eval/2026-11-26-v4-sfery/kostra-v4-ano.json`, pouští ji smoke při odeslání. Šest vět do CLAUDE.md zatím ne (po týdnu měření).
+
 ### Krok 3 — zpátky k práci a zkouška
 1. Potvrdit jen řádky, které potřebuje **jedno čtení** (asi 10–20, po deseti); s nimi rozpory a věci zapomenuté v labech, které se čtení týkají.
 2. **Zkouška:** nová konverzace napíše jedno čtení jen z potvrzených řádků. Teprve ownerův verdikt nad ním říká, že náprava funguje.

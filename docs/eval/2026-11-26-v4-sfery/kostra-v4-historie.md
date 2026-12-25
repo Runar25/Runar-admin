@@ -631,6 +631,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-24, odpověď na V-41 k nápravě verze 2, [naprava.md](../2026-12-19-kontrola-systemu/naprava.md)): *„Ano, platí“*
 246. **Postup po krocích platí: nejvýš pět vět pod čísly, po každém zápisu účtenka (co, kam, co to nahradilo), do appky až po druhém „ano“; začít opravou, aby pisatel bez schválené stavby nepsal**
      (2026-12-25, odpověď na V-42): *„ano, platí, začni opravou té chyby“* · k tomu zadání: *„musime jit nejak systematicky. krok po kroku. tak abych vedel co delas. co delas myslim, jak co zapisujes“* · *„potrebuju videt kdyz neco tvorime aby vedel co s tim uddelat.“*
+247. **Kontrolu „ano“ postavit: nový nebo změněný řádek karty platí jen s ownerovým „platí“ k přesné větě, kterou viděl pod číslem**
+     (2026-12-25, odpověď na otázku, zda postavit kontrolu, která bez jeho „ano“ neuzná řádek za platný): *„Ano, postav“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |
