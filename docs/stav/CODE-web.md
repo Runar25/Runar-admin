@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-25 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-7
+**Poslední číslo otázky:** W-9
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -24,6 +24,8 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-8** (2026-12-25, náhled `docs/nahledy/2026-12-25-velikost-textu.html`) Kde bude velikost textu a řádkování: A u textu, B v menu, C v horní liště (doporučeno)? Do té doby se umístění „Aa“ nenasazuje.
+- **W-9** (2026-12-25) Jméno runy u čtení 20 px místo 12,5 (jako v ukázce Gemini)?
 
 ## Zodpovězeno
 - (2026-12-25) W-7: „ano, udělej to v appce i na webu s dnešní zlatou“ → DECISIONS 2026-12-25 (7).
