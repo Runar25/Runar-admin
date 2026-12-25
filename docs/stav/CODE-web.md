@@ -6,8 +6,8 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- **Písmo čtení** (zadání Gemini, owner 2026-12-25 *„napred by jsi je tu navrhl az je schavalim tak je udelame“*): náhled `docs/nahledy/2026-12-25-pismo-cteni.html`
-  (skládá `.build.js` vedle). Druhý náhled s výběrem ownera, dvěma zlatými a webem: `2026-12-25-pismo-cteni-2.html`. Do W-7 se v appce ani na webu nic nemění; po schválení materiál pro `v2/` (CODE-tune), písma hostovat u nás (DECISIONS 2026-10-10 (32)).
+- **Písmo Literata** (DECISIONS 2026-12-25 (7)): web je v repu upravený a NENASAZENÝ, zadání pro appku `docs/inbox/2026-12-25-literata/README.md`. Až bude appka
+  živá: `web_nasad.py`, ověřit všechny stránky EN i IS, pak dát vědět, že Cormorant smí z `v2/fonts/` pryč. Náhledy `docs/nahledy/2026-12-25-pismo-cteni*.html`.
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd: až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
@@ -24,9 +24,9 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-7** (2026-12-25, písmo appky i webu) Udělat variantu A (dnešní zlatá) v appce i na webu, včetně stažení písma Literata?
 
 ## Zodpovězeno
+- (2026-12-25) W-7: „ano, udělej to v appce i na webu s dnešní zlatou“ → DECISIONS 2026-12-25 (7).
 - (2026-12-25) W-6: „libi se mi tvoje navigace, vetsi text runy. gemini text, tvoje tlacitka. co zlata barva? tvoje je mnohem vyraznejsi. jinak web se bude
   muset predelat aby to vsechno ladilo“ → navigace, jméno runy a tlačítka ze sloupce 2, text čtení ze sloupce 3 (Literata, #E6E2D8); zlatá a web = W-7.
 - (2026-12-24) W-5: opravit šest nálezů auditu vzhledu? „ano, oprav všech šest věcí“ → web 2e9e9d9, appka 91554c3 (CODE-tune), obojí ověřeno naživo.

@@ -33,18 +33,19 @@
 .w-main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:36px 16px 40px;text-align:center}
 .w-stone{width:120px;height:auto;display:block;margin:0 auto 18px}
 .w-h1{font-family:'Cinzel',serif;font-weight:400;font-size:1.9em;letter-spacing:7px;color:var(--gold);margin:0}
-.w-gloss{font-style:italic;color:var(--muted);margin-top:4px}
+.w-gloss{font-size:15px;color:var(--muted);margin-top:4px}
 .w-half{font-family:'Cinzel',serif;font-size:0.78em;letter-spacing:3px;color:var(--gold);opacity:.85;margin-top:18px}
-.w-lr{font-style:italic;color:var(--muted);font-size:0.95em;margin-top:4px}
+.w-lr{color:var(--muted);font-size:15px;margin-top:6px}
 .w-block{text-align:left;margin-top:34px}
-.w-shape{font-style:italic;color:var(--muted);line-height:1.85;margin:0}
+/* text runy jako čtení v appce (owner 2026-12-25, W-7): Literata rovně 18 px, měkčí bílá; Rúnarova otázka zlatou kurzívou */
+.w-shape{font-size:18px;line-height:1.7;color:var(--read,#E6E2D8);margin:0}
 .w-sep{width:32px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:16px 0}
-.w-text p{line-height:1.75;margin:0 0 14px}
-.w-q{font-style:italic}
+.w-text p{font-size:18px;line-height:1.7;color:var(--read,#E6E2D8);margin:0 0 14px}
+.w-text .w-q{font-style:italic;font-size:17.3px;line-height:1.55;color:var(--gold)}
 .w-cta{margin-top:30px}
 .w-cta .note{margin-bottom:12px}
 a.btn-upgrade{display:inline-block;text-decoration:none}
-.w-nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px;font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:2.5px}
+.w-nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px;font-family:'Cinzel',serif;font-size:0.78em;letter-spacing:2px}
 .w-nav a{color:var(--gold);text-decoration:none;opacity:.8}
 .w-nav a:hover{opacity:1}
 .w-now{margin:26px 0 8px}
@@ -53,11 +54,11 @@ a.btn-upgrade{display:inline-block;text-decoration:none}
 .w-now-t{font-family:'Cinzel',serif;font-size:0.9em;letter-spacing:3px;color:var(--gold)}
 .w-lrf{margin:30px auto 0;max-width:30em}
 .w-lrf .dob-row{display:flex;gap:10px;justify-content:center;margin-top:14px}
-.w-lrf input{width:6.5em;background:transparent;border:1px solid var(--border);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1em;padding:10px 12px;text-align:center}
+.w-lrf input{width:6.5em;background:transparent;border:1px solid var(--border);color:var(--white);font-family:'Literata',serif;font-size:16px;padding:10px 12px;text-align:center}
 .w-lrf button{margin-top:16px}
 .w-lr-out{margin-top:22px;display:none}
 .w-lr-out a{color:inherit;text-decoration:none}
-.w-origin{font-style:italic;color:var(--muted);font-size:0.9em;line-height:1.7;margin:16px auto 0;max-width:34em}
+.w-origin{color:var(--muted);font-size:14.5px;line-height:1.7;margin:16px auto 0;max-width:34em}
 .w-main .coll-grid{margin-top:36px}
 a.coll-cell{text-decoration:none}
 .w-foot{position:relative;z-index:1;text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;color:var(--muted);padding:20px 16px 36px;border-top:1px solid rgba(46,74,112,0.3)}

@@ -33,9 +33,9 @@
 <link rel="apple-touch-icon" href="https://app.therunekeeper.com/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://app.therunekeeper.com/fonts/fonts.css">
 <style>
-:root{--bg:#0a0c12;--gold:#FFBF00;--white:#F2F5F7;--muted:#8ba5c0}
+:root{--bg:#0a0c12;--gold:#FFBF00;--white:#F2F5F7;--muted:#8ba5c0;--read:#E6E2D8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:19px}
+body{background:var(--bg);color:var(--white);font-family:'Literata',serif;font-size:18px}
 .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center;
   background:radial-gradient(ellipse at 20% 30%,#123a3a 0%,transparent 45%),linear-gradient(90deg,#0b0d12,#0a0c12)}
 .art{position:absolute;left:0;top:0;bottom:0;width:52%;background:url(img/runar.jpg) 30% 22%/cover no-repeat;
@@ -52,16 +52,16 @@ body{background:var(--bg);color:var(--white);font-family:'Cormorant Garamond',se
 .bronze{font-family:'Cinzel',serif;font-size:30px;letter-spacing:9px;margin:2px 0 26px;
   background:linear-gradient(180deg,#f6dca0 0%,#c8964a 38%,#7a5426 62%,#d9ad62 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 10px #c8964a40)}
-.quote{font-style:italic;font-size:23px;line-height:1.5;white-space:nowrap;padding-left:18px;border-left:1px solid var(--gold);margin-bottom:30px}
+.quote{font-style:italic;font-size:20px;color:var(--read);line-height:1.5;white-space:nowrap;padding-left:18px;border-left:1px solid var(--gold);margin-bottom:30px}
 .wait{display:flex;max-width:430px;border:1px solid #FFBF0066}
-.wait input{flex:1;min-width:0;background:transparent;border:none;color:var(--white);font-family:'Cormorant Garamond',serif;font-size:18px;padding:13px 16px;outline:none}
+.wait input{flex:1;min-width:0;background:transparent;border:none;color:var(--white);font-family:'Literata',serif;font-size:16px;padding:13px 16px;outline:none}
 .wait input::placeholder{color:var(--muted)}
 .wait button{font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;background:var(--gold);color:#000;border:none;padding:0 20px;cursor:pointer}
-.fine{font-size:16px;color:var(--muted);margin-top:10px;font-style:italic}
+.fine{font-size:15px;color:var(--muted);margin-top:10px}
 /* odkaz na rejstřík run pod registrací (2026-11-02): písmo lišty, zlatě — v patičce (10 px) ho owner přehlédl */
 .coll-link{display:inline-block;margin-top:24px;font-family:'Cinzel',serif;font-size:13px;letter-spacing:4px;color:var(--gold);text-decoration:none;opacity:.85}
 .coll-link:hover{opacity:1}
-.foot{position:absolute;bottom:18px;left:0;right:0;padding:0 16px;text-align:center;font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;line-height:1.9;color:#D6A85CCC;z-index:4}
+.foot{position:absolute;bottom:18px;left:0;right:0;padding:0 16px;text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;line-height:1.9;color:#D6A85CCC;z-index:4}
 .foot a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .quote-m{display:none}
 @media(max-width:820px){
@@ -75,7 +75,7 @@ body{background:var(--bg);color:var(--white);font-family:'Cormorant Garamond',se
   .txt{margin:0;padding:10px 16px 140px;text-align:center}
   .wait{margin:0 auto}
   .nav{padding:16px}
-  .title{font-size:46px}.bronze{font-size:24px;letter-spacing:7px}.quote{white-space:normal;font-size:20px}
+  .title{font-size:46px}.bronze{font-size:24px;letter-spacing:7px}.quote{white-space:normal;font-size:18px}
 }
 </style>
 </head>
