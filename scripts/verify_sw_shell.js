@@ -57,6 +57,12 @@ const pevne = [['sw.js', shell.some((x) => !x.startsWith('./'))],
   ['runar-auth.js', !/serviceWorker\.register\('sw\.js', \{ scope: '\.\/' \}\)/.test(fs.readFileSync(D + 'runar-auth.js', 'utf8'))]].filter((x) => x[1]).map((x) => x[0]);
 rekni(!pevne.length, 'cesty appky jsou relativní (sw.js, manifest.json, registrace workeru)' + (pevne.length ? ' — PEVNÁ CESTA: ' + pevne.join(', ') : ''));
 
+// 2026-12-25 (CODE-tune): ikona z manifestu mimo precache = nainstalovaná appka ji po změně jména nemá z čeho vzít; název = jen „Rúnar“ (T-18),
+// stojí na startovní obrazovce Androidu pod ikonou.
+const man = JSON.parse(fs.readFileSync(D + 'manifest.json', 'utf8'));
+const bez = man.icons.map((i) => i.src).filter((x) => !shell.includes('./' + x));
+rekni(!bez.length && man.name === 'Rúnar', 'ikony z manifestu jsou v precache a appka se jmenuje „Rúnar“' + (bez.length ? ' — CHYBÍ: ' + bez.join(', ') : ' (' + man.name + ')'));
+
 console.log('');
 if (fail) { console.log('FAIL — ' + fail + ' kontrol precache neprošlo.'); process.exit(1); }
 console.log('OK    SW precache: úplný proti readeru (' + shell.length + ' položek) a instalace obchází HTTP cache.');

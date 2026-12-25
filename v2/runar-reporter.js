@@ -224,10 +224,16 @@
   }
   function setStatus(msg) { document.getElementById('br-status').textContent = msg || ''; }
 
+  // Jméno z účtu; ptá se jen toho, kdo ho v účtu nemá (2026-12-25, hlášení 659b3fef: „Proč se mě report ptá na jméno? Neměl by to vědět
+  // podle účtu z kterého píšu?“). Do té doby jen z prohlížeče — na nové adrese se ptal znovu.
+  function jmenoHlasitele() {
+    var u = (typeof currentUser !== 'undefined' && currentUser && typeof userName === 'string') ? userName : '';
+    return String(u || localStorage.getItem(TESTER_KEY) || '').trim().slice(0, 40);
+  }
   function openPanel() {
     applyText();
     renderTypes();
-    var hasName = !!(localStorage.getItem(TESTER_KEY) || '').trim();
+    var hasName = !!jmenoHlasitele();
     document.getElementById('br-name-step').classList.toggle('br-hide', hasName);
     document.getElementById('br-form').classList.toggle('br-hide', !hasName);
     var flag = document.getElementById('br-flag');
@@ -258,7 +264,7 @@
     if (!curType) { setStatus(L('report_need_type')); return; }
     var rep = {
       client_uuid: uuid(),
-      tester: (localStorage.getItem(TESTER_KEY) || '').slice(0, 40),
+      tester: jmenoHlasitele(),
       type: curType,
       // 2026-09-22: 1000 -> 5000. Owner psal do reportu popisy run (~1000-1300 zn.) a 13 z 25
       // se urizlo presne na 1000 vcetne zaverecne otazky; 5000 = tyz rad jako cap.text vyse.

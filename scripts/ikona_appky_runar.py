@@ -5,7 +5,9 @@
 # ᚱ v kameni (scripts/ikona_appky_modra.py); předtím od 2026-05-24 tahle kresba.
 # Výstup (GENEROVANÉ — needitovat ručně): favicon-96x96.png, favicon.ico (16/32/48), apple-touch-icon.png (180, nepatrný výřez: iPhone zaoblí
 # rohy sám a u celé kresby pod nimi prosvítaly černé rohy),
-# web-app-manifest-192x192.png a -512x512.png (purpose any = celá kresba), …-maskable.png (Android ořízne do tvaru).
+# runar-ikona-192.png a -512.png (purpose any = celá kresba), …-maskable.png (Android ořízne do tvaru).
+# ⚠️ Nová kresba = NOVÁ jména souborů (a v2/manifest.json, v2/sw.js): Chrome u nainstalované appky změnu pod stejnou adresou nepozná.
+# 2026-12-24 šla ikona pod starými jmény a owner dál viděl modré ᚱ. web-app-manifest-512x512.png zůstává jen pro web (logo v JSON-LD).
 # Maskovatelná verze = výřez uvnitř zaobleného čtverce, bez černých rohů a bez dokreslovaného okraje: obličej i kámen leží v bezpečné
 # zóně (kruh 80 % šířky), takže je neořízne žádný tvar. Zmenšit kresbu na 72 % jako u modré runy netřeba, obličej by byl drobný.
 #   python -X utf8 scripts/ikona_appky_runar.py [cílová složka]
@@ -35,8 +37,8 @@ def main(cil=CIL):
     uloz(cela, 96, 'favicon-96x96.png')
     uloz(vyrez(IPHONE), 180, 'apple-touch-icon.png')
     for v in (192, 512):
-        uloz(cela, v, 'web-app-manifest-%dx%d.png' % (v, v))
-        uloz(vnitrek, v, 'web-app-manifest-%dx%d-maskable.png' % (v, v))
+        uloz(cela, v, 'runar-ikona-%d.png' % v)
+        uloz(vnitrek, v, 'runar-ikona-%d-maskable.png' % v)
     cela.resize((48, 48), Image.LANCZOS).save(os.path.join(cil, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
     print('ikony appky (Rúnar) →', cil, '· zdroj', cela.size)
 

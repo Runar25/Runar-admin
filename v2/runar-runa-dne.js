@@ -9,6 +9,7 @@
 function _rodDnes() { return new Date().toISOString().slice(0, 10); }   // islandský den = UTC, týž klíč jako claude-proxy (denDnes)
 function _rodSmi() {
   if (typeof currentUser === 'undefined' || !currentUser) return false;
+  if (typeof relaceCeka !== 'undefined' && relaceCeka) return false;   // bez relace by dotaz vrátil prázdno a den by zůstal označený jako načtený (2026-12-25)
   if (typeof RUNE_OF_DAY !== 'undefined' && RUNE_OF_DAY.open_to === 'all') return true;
   return (typeof isTester !== 'undefined' && isTester) || isAdmin(currentUser.email);
 }

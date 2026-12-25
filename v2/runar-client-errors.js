@@ -17,11 +17,13 @@
   // náš soubor z adresy (jen stejný původ, .js nebo .html) — „runar-app.js“, „tree-lab-branch-composer/runar-branch.js“, „runar-reader.html“;
   // cizí = null. .html od 2026-10-22 (CODE-read): chyba v inline onclick (funkce po přejmenování neexistuje = mrtvé tlačítko) má filename
   // stránky — do té doby se zahodila jako cizí.
+  // 2026-12-25: appka na app.therunekeeper.com stojí v kořeni; do té doby se hledalo jen „/v2/“ a chyby z nové adresy se od 2026-12-22
+  // zahazovaly jako cizí.
   function nasSoubor(adresa) {
     try {
       var u = new URL(adresa, location.href);
       if (u.origin !== location.origin) return null;
-      var m = u.pathname.match(/\/v2\/((?:[\w-]+\/)?[\w-]+\.(?:js|html))$/);
+      var m = u.pathname.match(/^\/(?:.*\/?v2\/)?((?:[\w-]+\/)?[\w-]+\.(?:js|html))$/);
       return m ? m[1] : null;
     } catch (e) { return null; }
   }
@@ -41,6 +43,7 @@
     };
     try { navigator.sendBeacon(URL_CHYB, new Blob([JSON.stringify(telo)], { type: 'text/plain' })); } catch (e) {}
   }
+  window.runarZaznam = function (msg) { posli(msg, '', null); };   // vlastní zpráva appky touž cestou (runar-app.js, opakované přihlášení)
   window.addEventListener('error', function (e) {
     if (!e || !e.message) return;
     var s = e.filename ? nasSoubor(e.filename) : null;
@@ -49,7 +52,7 @@
   });
   window.addEventListener('unhandledrejection', function (e) {
     var r = e && e.reason, msg = r && r.message ? r.message : String(r == null ? '' : r);
-    var stack = (r && r.stack) || '', m = stack.match(/\/v2\/((?:[\w-]+\/)?[\w-]+\.js):(\d+)/);
+    var stack = (r && r.stack) || '', m = stack.match(/https?:\/\/[^\/\s]+\/(?:\S*?\/?v2\/)?((?:[\w-]+\/)?[\w-]+\.js):(\d+)/);
     posli(msg, m ? m[1] : '', m ? +m[2] : null);
   });
 })();

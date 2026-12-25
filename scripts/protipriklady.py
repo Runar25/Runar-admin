@@ -564,6 +564,14 @@ PRIPADY = [
  ('nesmi', 'verify_definice.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md', 'append', '', '\nFor Standard the Mirror never comes after ✦.\n'),
  # tatáž kontrola ve zprávě ownerovi (Stop-hook, pravidlo 11) — vypnutá musí padnout
  # 2026-12-17 (CODE-tune, 8a780beb): přihlášení jinou cestou musí čekající kód smazat — bez toho kontrola padne
+ # přihlášení drží (CODE-tune 2026-12-25): účet až po odpovědi serveru · 429 zase smaže relaci · úvodní obrazovka hned pryč · chyby z kořene
+ # adresy cizí → musí spadnout; komentář navíc nesmí
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', '  currentUser = _ulozenyUcet();\n', '  currentUser = null;\n'),
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', 'r.status === 429 || ', ''),
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-reader.html', 'replace', 'MIN = 1000, MAX = 3000', 'MIN = 0, MAX = 0'),
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-client-errors.js', 'replace', 'if (u.origin !== location.origin) return null;', 'if (u.pathname.indexOf("/v2/") < 0) return null;'),
+ ('nesmi', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'append', '', '\n// komentář navíc — správný kód\n'),
+ ('chyti', 'verify_sw_shell.js', 'v2/manifest.json', 'replace', 'icons/runar-ikona-512.png', 'icons/web-app-manifest-512x512.png'),
  ('chyti', 'verify_prihlaseni_kodem.js', 'v2/runar-auth.js', 'replace', "if (user) { _authCodeEmail = ''; _kodSmaz(); return; }", 'if (user) { return; }'),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', 'if rx.search(radek) and not NEG.search(radek)', 'if False and rx.search(radek)'),
  # 2026-12-19 (CODE-tune): časy hlasu — appka nesmí vzít časy, když počet slov nesedí na čtení (zlato by skočilo ke špatné runě)

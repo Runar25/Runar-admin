@@ -127,7 +127,7 @@ a souhlasí na pravdivém textu. Detail → `RUNAR_DECISIONS.md` 2026-09-11 (8).
   s účtem kaskádou. Zásady (EN/IS) ho zatím samostatně neuvádějí — bod v BACKLOGu „Právní/DPO review“. Migrace: `sql/2026-11-02_prompt_state.sql`.
 - **Hlášení testerů (`bug_reports`, zapsáno 2026-10-09 kontrolou architektury — do té doby tu nestálo nic):** typ, zpráva, označený
   výřez textu (u čtení začátek čtení, může nést jméno), kontext obrazovky, jazyk, verze appky, `user_agent` a pole `tester` =
-  jméno, které si tester sám napsal (2026-10-09: 0 e-mailů z 241). **Žádná vazba na účet** (`user_id` tabulka nemá) → smazání účtu
+  jméno, které si tester sám napsal, od 2026-12-25 jeho jméno z účtu v appce (2026-10-09: 0 e-mailů z 241). **Žádná vazba na účet** (`user_id` tabulka nemá) → smazání účtu
   hlášení nesmaže. Číst je smí jen admin přes `list-reports` (RLS bez SELECT politiky); do Slacku nejde nic (upozornění `notify-report`
   zrušeno 2026-10-14). Vložit hlášení smí od 2026-10-10 jen přihlášený (do té doby i nepřihlášený;
   politika `bug_reports_insert` → `authenticated`, `RUNAR_BACKLOG.md` „Kontrola architektury“, bod 9). **Doba uchování: 12 měsíců po vyřešení**
@@ -135,7 +135,7 @@ a souhlasí na pravdivém textu. Detail → `RUNAR_DECISIONS.md` 2026-09-11 (8).
   `sql/2026-10-22_mazani_provoz.sql`, úloha `reports_db` v MAZANI — běží, až ji owner spustí); zásady EN + IS mají řádek v tabulce dat.
 - **Chyby appky u uživatelů (`ops_events` kind `client_error`, od 2026-10-22, DECISIONS 2026-10-22 (11)):** text chyby ≤ 200 znaků bez e-mailů,
   adres a dlouhých čísel (čistí `v2/runar-client-errors.js` i edge fn `client-error`), náš soubor a řádek, verze, obrazovka, jazyk, přihlášený
-  ano/ne — žádné id, e-mail ani text čtení. Smaže se po 90 dnech (úloha `ops_events`, `sql/2026-10-22_mazani_provoz.sql`). IP jen v klíči limitu
+  ano/ne — žádné id, e-mail ani text čtení; od 2026-12-25 i „repeat sign-in“ (proč se účet přihlašuje znovu). Smaže se po 90 dnech (úloha `ops_events`, `sql/2026-10-22_mazani_provoz.sql`). IP jen v klíči limitu
   četnosti (`rate_limits`, jako dárkové kódy). Zásady EN + IS: dva řádky v tabulce dat.
 - **Zprávy čtenářů (`bug_reports`, typ `message`, od 2026-10-15):** smažou se 6 měsíců po poslední odpovědi, bez odpovědi po přijetí.
   DB denně `public.purge_reader_messages()` (pg_cron, `sql/2026-10-16_mazani_hlasi.sql`); kopie ve schránce runar@ (štítek Messages)

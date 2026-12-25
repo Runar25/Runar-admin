@@ -1,10 +1,10 @@
-// Rúnar Service Worker — v984
+// Rúnar Service Worker — v985
 // HTML: network-first (always fresh). JS/CSS/icons: cache-first (fast, offline ok).
 // External (Supabase, ElevenLabs, fonts): pass-through, never intercepted.
 
 // Text upozornění na runu dne píše appka (runar-runa-dne.js) do vlastní cache — activate ji nesmí smazat s ostatními (2026-11-18).
 const NOTIF = 'runar-notif';
-const CACHE = 'runar-v984';
+const CACHE = 'runar-v985';
 // Cesty relativní k sw.js (2026-12-22): tytéž soubory běží na runar25.github.io/Runar-admin/v2/ i na app.therunekeeper.com.
 const JS_SHELL = [
   './runar-reader.css',
@@ -54,10 +54,10 @@ const JS_SHELL = [
   './fonts/cormorant-garamond-latin.woff2',
   './manifest.json',
   './icons/apple-touch-icon.png',
-  './icons/web-app-manifest-192x192.png',
-  './icons/web-app-manifest-512x512.png',
-  './icons/web-app-manifest-192x192-maskable.png',
-  './icons/web-app-manifest-512x512-maskable.png',
+  './icons/runar-ikona-192.png',
+  './icons/runar-ikona-512.png',
+  './icons/runar-ikona-192-maskable.png',
+  './icons/runar-ikona-512-maskable.png',
 ];
 
 self.addEventListener('install', e => {
@@ -127,7 +127,7 @@ self.addEventListener('push', e => {
     caches.open(NOTIF).then(c => c.match(new URL('__notif', scope).href)).then(r => (r ? r.json() : null)).catch(() => null)
       .then(n => self.registration.showNotification((n && n.title) || 'RÚNAR', {
         body: (n && n.body) || '',
-        icon: new URL('icons/web-app-manifest-192x192.png', scope).href,
+        icon: new URL('icons/runar-ikona-192.png', scope).href,
         tag: 'rune-day',
         data: { url: (n && n.url) || scope },
       }))

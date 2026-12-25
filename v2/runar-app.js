@@ -9,12 +9,30 @@
 // RÚNAR · READER — user-facing
 // ═══════════════════════════════════════════════════════
 
-const sb = supabase.createClient(SB_URL, SB_KEY);
+// Přihlášení se nesmí ztratit kvůli serveru (2026-12-25, owner „kdy se znova otevru runara v apce tak si me nepamatuje“). Po víc než hodině
+// si appka při otevření musí relaci obnovit po síti; supabase-js při odpovědi 429 (moc pokusů) nebo 402 (vyčerpaný tarif) uloženou relaci
+// SMAŽE, ač je platná. Tyhle dvě odpovědi proto dostane jako výpadek sítě: relaci nechá a zkouší dál. 400 (opravdu neplatná) maže dál.
+function _sbFetch(u, o) {
+  return fetch(u, o).then(function (r) {
+    if ((r.status === 429 || r.status === 402) && /\/auth\/v1\/token\?grant_type=refresh_token/.test(String((u && u.url) || u))) throw new TypeError('refresh ' + r.status);
+    return r;
+  });
+}
+const sb = supabase.createClient(SB_URL, SB_KEY, { global: { fetch: _sbFetch } });
+// Účet z relace uložené v prohlížeči, i když ji server ještě neobnovil. Do 2026-12-25 appka po dobu obnovy (pomalá síť i desítky vteřin)
+// a po jejím nezdaru ukazovala SIGN IN, i když přihlášení v telefonu bylo — člověk se přihlašoval znovu.
+function _ulozenyUcet() {
+  try { var r = JSON.parse(localStorage.getItem(sb.auth.storageKey) || 'null'); return r && r.refresh_token && r.user && r.user.id ? r.user : null; }
+  catch (e) { return null; }
+}
 
 // ─── STATE ──────────────────────────────────────────────
 let lang           = APP.default_lang;
 let activeChar     = null;
 let currentUser    = null;
+let relaceCeka     = false;     // účet známe z prohlížeče, server relaci ještě neobnovil → profil, deník a runa dne se načtou až po obnově (2026-12-25)
+let startHotov     = false;     // INIT doběhl; úvodní obrazovka (runar-reader.html, html.uvod) čeká na _appkaHotova()
+let priznakyNacteny = false;    // příznaky testera dorazily (záleží na nich runa dne pod nápisem RÚNAR)
 let userTier       = 'free';    // DB: free_trial | rune_seeker | standard | premium ('free' = výchozí před načtením profilu; 2026-10-09 opraven výčet)
 let userCredits    = 0;         // credits_balance from user_profiles
 let userFreeBalance = 0;        // free_balance: 1 at registration, no replenish (model B)
@@ -170,7 +188,8 @@ async function fetchUserProfile(userId, _pokus) {
           if (typeof _paintReportBtn === 'function') _paintReportBtn();   // 2026-10-15: vlajka jen testerům — příznak přijde až teď
           if (typeof _rodPaint === 'function') _rodPaint();   // 2026-11-15: runa dne je na zkoušku jen testerům — příznak přijde až teď
         })
-        .catch(function () {});
+        .catch(function () {})
+        .then(function () { priznakyNacteny = true; });
       // Restore language preference
       // Priority: localStorage (active user choice) > DB default
       // If localStorage has a lang that matches current lang → user chose it while logged out;
@@ -1403,6 +1422,7 @@ function _svickaPriOtevreni() {
 function maybeShowWhereToStart() {
   var m = document.getElementById('wts-modal');
   if (!m || _wtsVidel() || m.classList.contains('open')) return;
+  if (document.documentElement.classList.contains('uvod')) { setTimeout(maybeShowWhereToStart, 400); return; }   // až po úvodní obrazovce (2026-12-25)
   // jen na obrazovce čtení (tam je „How a reading works“) a nikdy přes jiné okno (přihlášení, souhlas testera) — jinak to zkusí za chvíli
   if (activeAppTab !== 'reading' || document.querySelector('.modal-overlay.open')) {
     if (++_wtsPokusu < 40) setTimeout(maybeShowWhereToStart, 1500);
@@ -2336,7 +2356,18 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 // ─── INIT ────────────────────────────────────────────────
+// Je appka načtená tak, že se po odkrytí už nic nepřekreslí? Ptá se úvodní obrazovka (skript v hlavičce runar-reader.html).
+function _appkaHotova() {
+  if (!startHotov) return false;
+  return !currentUser || relaceCeka || profileLoadFailed || (profileLoaded && priznakyNacteny);
+}
+function _naPlose() { return typeof _isStandalone === 'function' && _isStandalone(); }
+
 window.addEventListener('DOMContentLoaded', async () => {
+  // Nainstalovaná appka požádá prohlížeč, ať její úložiště (přihlášení, jazyk) nemaže, když v telefonu dochází místo. Chrome i Safari
+  // rozhodnou bez dotazu; v obyčejné kartě nic, Firefox by se člověka ptal (2026-12-25).
+  if (_naPlose() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+  const _prazdneUloziste = !localStorage.getItem('runar_lang') && !localStorage.getItem(WTS_KLIC);   // viz záznam u SIGNED_IN níž
   _uklidStareKlice();   // klíče, které appka už nečte (STARE_KLICE výš)
   // Restore language from localStorage (before auth, so UI is correct immediately)
   const savedLang = localStorage.getItem('runar_lang');
@@ -2368,14 +2399,19 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 
   // Auth state — getSession() restores session from localStorage on refresh
+  // 2026-12-25: účet z uložené relace hned, getSession čeká na server (po hodině nečinnosti vždycky).
+  currentUser = _ulozenyUcet();
+  relaceCeka = !!currentUser;
+  updateAuthUI();
   let session = null;
   try {
     const { data } = await sb.auth.getSession();
     session = data?.session || null;
   } catch(e) { console.warn('getSession failed:', e.message); }
-  currentUser = session?.user || null;
+  currentUser = session?.user || _ulozenyUcet();   // bez relace, ale uložená = server se neozval; obnovu zkouší supabase-js dál (TOKEN_REFRESHED)
+  relaceCeka = !!currentUser && !session;
   updateAuthUI(); // always sync UI with initial session state
-  if (currentUser) {
+  if (session) {
     fetchUserProfile(currentUser.id); // tier + credits (also calls updateAuthUI)
     syncFreeBalance(currentUser.id);
     loadJournal();
@@ -2384,11 +2420,13 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   sb.auth.onAuthStateChange(async (event, session) => {
     const prevUser = currentUser;
-    currentUser = session?.user || null;
+    // INITIAL_SESSION bez relace při výpadku serveru: účet z prohlížeče platí dál (2026-12-25). SIGNED_OUT = opravdu odhlášený.
+    currentUser = session?.user || (event === 'INITIAL_SESSION' ? _ulozenyUcet() : null);
+    relaceCeka = !!currentUser && !session;
 
     updateAuthUI();
     if (typeof _authKodPoStartu === 'function') _authKodPoStartu(currentUser, event);   // čekající kód z e-mailu (2026-12-17)
-    if (currentUser) {
+    if (session) {
       closeAuthModal();
       if (typeof _kortPredvypln === 'function') _kortPredvypln();   // kód z QR Rúnakortu čekal na přihlášení (2026-10-19)
       if (window.location.search.includes('code=')) {
@@ -2403,6 +2441,12 @@ window.addEventListener('DOMContentLoaded', async () => {
         loadJournal();
       }
       if (event === 'SIGNED_IN') {
+        // Proč se člověk přihlašoval znovu (2026-12-25): prázdné úložiště = smazal ho telefon nebo jiný prohlížeč; plné = zmizela jen relace.
+        // Bez id a e-mailu, do ops_events přes client-error. Nový účet a vědomé odhlášení se nehlásí.
+        if (!prevUser && !_novyUcet() && !sessionStorage.getItem('runar_odhlasen') && typeof runarZaznam === 'function') {
+          runarZaznam('repeat sign-in: ' + (_prazdneUloziste ? 'storage empty' : 'storage kept, session gone') + (_naPlose() ? ', installed app' : ', browser tab'));
+        }
+        try { sessionStorage.removeItem('runar_odhlasen'); } catch (e) {}
         _navodPoPrvnimPrihlaseni();   // 2026-10-21: návod rozbalený po prvním přihlášení (jednou)
         // Vada 7 z průchodu 2026-10-19: u nového účtu se profil četl dřív, než upsertProfile založil řádek → prázdný profil a „0 spár
         // eftir“. Napřed řádek, pak čtení. Bez await: čekat na Supabase uvnitř onAuthStateChange umí zamrznout (zámek relace).
@@ -2423,10 +2467,11 @@ window.addEventListener('DOMContentLoaded', async () => {
   // Korekce. Postava se z DB nenačítá (2026-10-12, CODE-tune): editor ve shrine odešel 2026-07-10 (c6eb89c), tabulka
   // runar_character je prázdná a aktivní řádek by potichu přebil celý charakter z kódu (DEF_CHAR_EN/IS) — v jazyce, ve kterém byl
   // uložen (RUNAR_DECISIONS 2026-08-17). activeChar tak zůstává null = postava z kódu. Shrine si svou postavu čte dál sám.
+  // Greetings for anonymous visitors (logged-in users get them via fetchUserProfile)
+  if (!currentUser) { showTopbarGreeting(); }
+  startHotov = true;   // před korekcemi: jdou jen do promptu, na obrazovce nic nemění, a při pomalé síti by úvodní obrazovku držely 3 s
   await loadCorrections();
 
   updateAuthUI();
   updateUIText();
-  // Greetings for anonymous visitors (logged-in users get them via fetchUserProfile)
-  if (!currentUser) { showTopbarGreeting(); }
 });

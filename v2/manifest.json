@@ -1,5 +1,5 @@
 {
-  "name": "Rúnar — Rune Reader",
+  "name": "Rúnar",
   "short_name": "Rúnar",
   "description": "Draw a rune. Hear what the old stones whisper.",
   "start_url": "runar-reader.html",
@@ -11,35 +11,25 @@
   "lang": "en",
   "icons": [
     {
-      "src": "icons/favicon-96x96.png",
-      "sizes": "96x96",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/web-app-manifest-192x192.png",
+      "src": "icons/runar-ikona-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/web-app-manifest-512x512.png",
+      "src": "icons/runar-ikona-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/web-app-manifest-192x192-maskable.png",
+      "src": "icons/runar-ikona-192-maskable.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/web-app-manifest-512x512-maskable.png",
+      "src": "icons/runar-ikona-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

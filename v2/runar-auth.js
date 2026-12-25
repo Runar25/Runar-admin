@@ -255,7 +255,10 @@ function updateQuestionGate() {
 }
 
 function handleAuthBtn() {
-  if (currentUser) sb.auth.signOut();
+  if (currentUser) {
+    try { sessionStorage.setItem('runar_odhlasen', '1'); } catch (e) {}   // vědomé odhlášení — další přihlášení není ztráta (runar-app.js, SIGNED_IN)
+    sb.auth.signOut();
+  }
   else openAuthModal();
 }
 

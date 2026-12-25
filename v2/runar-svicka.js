@@ -173,7 +173,7 @@ function svickaNapoj(prefix) {
     var obr = runa ? _svickaObrazRuny(runa, function () { if (!a.paused) zamcena(); }) : null;   // kresba hotová → obraz vyměnit, hraje-li dál
     try {
       if (window.MediaMetadata) ms.metadata = new MediaMetadata({ title: n || 'Rúnar', artist: n ? 'Rúnar' : '',
-        artwork: [{ src: obr || 'icons/web-app-manifest-512x512.png', sizes: '512x512', type: 'image/png' }] });
+        artwork: [{ src: obr || 'icons/runar-ikona-512.png', sizes: '512x512', type: 'image/png' }] });
       ms.setActionHandler('play', function () { if (a.paused) hraj(); });
       ms.setActionHandler('pause', function () { if (!a.paused) a.pause(); });
       ms.setActionHandler('seekto', function (d) { if (delka()) posun(d.seekTime / delka()); });
