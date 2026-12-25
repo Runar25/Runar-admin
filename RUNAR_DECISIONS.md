@@ -128,3 +128,12 @@
 - **Rozhodl:** owner 2026-12-24 (rozhodnutí, odpověď na V-41, registr kostry H245): *„Ano, platí“* — krok 1 a šest vět nastavuje CODE-tune, karty V4 označil CODE-v4.
 - **Nosič:** žádný — kontrola „ano k přesné větě“ (CODE-v4) a vypnutí textu (CODE-tune) ještě nejsou postavené.
 - Affected doc(s): `docs/eval/2026-12-19-kontrola-systemu/naprava.md` — v tomtéž commitu.
+
+## 2026-12-25 (1) — Týden s méně textem: hooky nepřidávají pravidla ke zprávám a nevracejí zobrazenou zprávu, jeden vypínač
+
+- **Rozhodl:** owner 2026-12-25 (rozhodnutí, odpověď na T-21): *„ano, vypni to na týden, šest vět až potom“*. Krok 1 nápravy z 2026-12-24 (6).
+- **Co:** `hooks/claude/mene-textu.json` (`zapnuto: true`, 2026-12-25 až 2027-01-01). Ke zprávě se nepřidá paměť, souhrn runy, „co už víme“ ani kostra V4, jen jeden řádek o změně systému; u nástroje jen odkaz na pravidlo, jednou; karta po zhuštění do 2 500 znaků (zkouška na přepisu CODE-tune: 7 594 → 1 896); vadu podoby zprávy kontrola nevrací, připomene ji na začátku dalšího tahu.
+- **Platí dál beze změny:** hlídač API, pasti v příkazech, sdílené soubory, podagent bez balíčku, kniha selhání, kontroly commitu a pushe.
+- **Zpět:** `zapnuto: false` vrátí všechno. Po týdnu se nic nepřepne samo: karta CODE-tune a CODE-v4 od 2027-01-01 řekne změřit a předložit ownerovi; co chybělo, vrací se po jednom. Teprve pak šest vět do `CLAUDE.md`.
+- **Nosič:** `hooks/claude/_mene_textu.py`; oba stavy zkouší `scripts/verify_hooky_claude.py` a samotest `scripts/utils/pravidla_pri_dotyku.py`.
+- Affected doc(s): `docs/pravidla.md` (§30) — v tomtéž commitu.

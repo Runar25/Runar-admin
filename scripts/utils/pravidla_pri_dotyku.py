@@ -429,7 +429,7 @@ def projdi_prepis(tp, s):
         if not raw: continue
         line = raw.decode('utf-8', 'replace')
         if 'compact_boundary' in line and re.search(r'"subtype"\s*:\s*"compact_boundary"', line):
-            s['uz_vime'] = False; s['uz_vime_at'] = -1; s['shown'] = {}; s['need_read'] = {}; s['reads'] = []; s['kanon_pro'] = None; s['kusy'] = []   # po compactu se pravidla ukážou znovu celá (2026-12-20)
+            s['uz_vime'] = False; s['uz_vime_at'] = -1; s['shown'] = {}; s['need_read'] = {}; s['reads'] = []; s['kanon_pro'] = None; s['kusy'] = []; s['odkazy'] = []   # po compactu se pravidla ukážou znovu celá (2026-12-20)
             continue
         if 'queued_command' in line or re.search(r'"type"\s*:\s*"user"', line):
             t = text_ownera(line)
@@ -579,6 +579,42 @@ def agent_bez_balicku(inp):
             'Hlášení MISSING APPROVED SOURCE = díra: text nepiš, řekni ownerovi, co chybí. Vědomá zkouška bez balíčku: „BEZ_BALICKU: <proč>“ v zadání.\n\n'
             '(Hook pravidla_pri_dotyku.py — zdroje podle druhu práce)')
 
+# 2026-12-25 (krok 1 nápravy, owner „ano, vypni to na týden“; vypínač hooks/claude/mene-textu.json): místo znění pravidel jen odkaz, kde stojí.
+# Zastavující větve v rozhodni() (pasti, sdílené soubory, escape, neviditelné znaky, podagent bez balíčku) běží před tímhle a platí beze změny.
+def mene_textu():
+    try:
+        slozka = R + '/hooks/claude'
+        if slozka not in sys.path: sys.path.insert(0, slozka)
+        import _mene_textu
+        return _mene_textu.mene_textu()
+    except Exception:
+        return False
+
+
+def odkaz_oblasti(o):
+    kde = ['docs/pravidla.md ' + n for n in o.get('pravidla', [])]
+    kde += [d['soubor'] + ' „' + d['nadpis'][:50] + '“' for d in o.get('docs', [])]
+    kde += ['memory/' + jm + '.md' for jm in o.get('pamet', [])]
+    kde += [p + ' (hlavička)' for p in o.get('hlavicky', [])]
+    if o.get('souhrn_runy'): kde.append('docs/runy/' + o['souhrn_runy'].lower() + '.zkouseno.md')
+    return kde
+
+
+def jen_odkazy(hit, s):
+    # Každý odkaz jednou za session a znovu po compactu. Vlastní klíč (ne 'shown'), ať po přepnutí zpět session dostane celé znění.
+    videne, nove = s.setdefault('odkazy', []), []
+    for o in hit:
+        for k in odkaz_oblasti(o):
+            if k not in videne and k not in nove: nove.append(k)
+    if any(o.get('uz_vime') for o in hit):
+        k = 'node scripts/utils/uz_vime.js <pojmy> (není to už zapsané?)'
+        if k not in videne: nove.append(k)
+    s['odkazy'] = (videne + nove)[-400:]
+    if not nove: return None
+    t = 'Platí tu: ' + ' · '.join(nove)
+    return (t if len(t) <= 600 else t[:560] + '… (zbytek: scripts/utils/pravidla_mapa.json)') + '\n' + PRIPOMENUTI
+
+
 def rozhodni(vstup):
     tool = vstup.get('tool_name', '')
     inp = vstup.get('tool_input') or {}
@@ -640,6 +676,10 @@ def rozhodni(vstup):
     if not hit: return None
     p, s = nacti_stav(vstup.get('session_id') or 'nosid')
     projdi_prepis(vstup.get('transcript_path'), s)
+    if mene_textu():
+        t = jen_odkazy(hit, s)
+        json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+        return t
     zpravy = []
     if any(o.get('uz_vime') for o in hit) and s.get('owner') and s['owner']['id'] != s.get('kanon_pro'):
         s['kanon_pro'] = s['owner']['id']
@@ -743,6 +783,7 @@ def vystup(duvod):
 
 def samotest():
     import tempfile
+    os.environ['RUNAR_MENE_TEXTU'] = '0'   # stavy 1–82 zkoušejí plné znění; stavy m1–m6 dole krátkou podobu
     global STAV
     STAV = tempfile.mkdtemp()
     tp = os.path.join(STAV, 't.jsonl')
@@ -993,6 +1034,18 @@ def samotest():
         and not any(re.search(vzor_runy(a), b) for a, b in [('Isa', 'it is so'), ('Jera', 'jer'), ('Kenaz', 'kenazovitý'), ('Blank', 'a blank line')])
         and re.search(vzor_runy('Blank'), 'the Blank rune') is not None)
     chk('68. runa bez záznamu pokusů (Zzz) oblast nemá', not any(o['oblast'] == 'runa Zzz' for o in _ru))
+    # m1–m6 (2026-12-25): méně textu = jen odkazy, zastavení beze změny
+    os.environ['RUNAR_MENE_TEXTU'] = '1'
+    d = V('Edit', sid='m1', file_path=js)
+    chk('m1. méně textu: dotyk dá jen odkaz, ne znění pravidla', d and 'docs/pravidla.md §1' in d and '### §1' not in d and len(d) < 750)
+    chk('m2. méně textu: podruhé mlčí', V('Edit', sid='m1', file_path=js) is None)
+    chk('m3. méně textu: je to připomenutí, ne zastavení', d and 'additionalContext' in vystup(d)['hookSpecificOutput'])
+    chk('m4. méně textu: past v příkazu dál zastaví', (lambda x: x and 'PAST' in x and 'permissionDecision' in vystup(x)['hookSpecificOutput'])(
+        V('Bash', sid='m4', command='cat > s.py; echo a')))
+    chk('m5. méně textu: Edit na sdílený soubor dál zastaví', (lambda x: x and 'permissionDecision' in vystup(x)['hookSpecificOutput'])(
+        V('Edit', sid='m5', file_path=R + '/CLAUDE.md')))
+    os.environ['RUNAR_MENE_TEXTU'] = '0'
+    chk('m6. po přepnutí zpět dostane táž session celé znění', (lambda x: x and '### §1' in x)(V('Edit', sid='m1', file_path=js)))
     for jm, v in ok: print(('OK    ' if v else 'FAIL  ') + jm)
     return 0 if all(v for _, v in ok) else 1
 

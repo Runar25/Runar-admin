@@ -121,6 +121,8 @@ Co se má dít pokaždé, udělá skript, nebo zastaví práci, když se vynech�
   `node scripts/utils/najdi_cteni.js` (odpověď v datech?), pak ownerovo ano, malý vzorek napřed.
   Běh zapíše hlídač sám do `docs/kostra/behy/`; jeden pokus = jeden příkaz; slova z `docs/kostra/slova.json` a zdroj „neověřeno“
   (`kostra.json` `zdroje_stav`) zastaví, dokud nenapíšeš důvod (`RUNAR_SLOVA_OK` / `RUNAR_ZDROJ_OK`).
+- **Týden s méně textem** (2026-12-25 až 2027-01-01, DECISIONS 2026-12-25 (1)): při `zapnuto: true` v `hooks/claude/mene-textu.json` hooky níž místo znění
+  pravidel dají jen odkaz, kartu po compactu zkrátí a vadu zprávy připomenou až v dalším tahu; zastavující hlídače platí beze změny.
 - **Karta session, oznámení a kniha selhání** (hooky): po startu a compactu karta „kde jsem“ (lane, ownerovy zprávy, otevřené
   otázky); při každé zprávě ownera oznámení změn systému (pravidla, hooky, paměť, DECISIONS) od jiné session — přečti, co se tě
   týká; ownerova stížnost „máš to zapsané“ se zapíše do `docs/audit/selhani/` — zařaď ji, jinak tě Stop hook nepustí.

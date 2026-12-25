@@ -365,6 +365,10 @@ PRIPADY = [
  # 2026-11-26 (CODE-read, owner „ostatní session o tom vždy také musí vědět“): oznámení změn systému — opakované i vlastní musí mlčet
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'regex', r"    zapis\(videno_p, head\)\r?\n(    if not radky:)", r"\g<1>"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "        if lane and an == lane:", "        if False:"),
+ # 2026-12-25 (CODE-tune): vypínač „méně textu“ — hook, který ho přestane číst, musí shodit kontrolu (zpráva by se zase vracela / text přidával)
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', "    if not mene:", "    if True:"),
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "    if mene_textu():   # paměť", "    if False:   # paměť"),
+ ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_pri_dotyku.py', 'replace', "        t = jen_odkazy(hit, s)", "        t = None"),
  # karta nezapíše „viděno“ → obnovená session dostane stovky starých commitů (stalo se 2026-11-26) — musí spadnout
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "    if SID:   # „viděno“", "    if False:   # „viděno“"),
  # 2026-11-26 (CODE-read): odkaz [[paměť]] na zrušenou paměť v živém docu (zkrácení CLAUDE.md jich vrátilo 6) musí spadnout

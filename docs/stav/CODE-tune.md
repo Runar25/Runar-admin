@@ -1,12 +1,12 @@
 # CODE-tune — stav
-**Aktualizováno:** 2026-12-24 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
+**Aktualizováno:** 2026-12-25 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
 **Poslední číslo otázky:** T-21
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
 
 ## Další krok
-- **Náprava systému (T-21):** `docs/eval/2026-12-19-kontrola-systemu/naprava.md`, DECISIONS 2026-12-24 (6). Po ano krok 1 (`runar-oznameni.py`, `pravidla_pri_dotyku.py`, `runar-context.py`, `runar-zprava-check.py`, jeden vypínač), hlídač API a commitů beze změny; šest vět do CLAUDE.md až po týdnu, ať se měří jen jedna změna.
+- **Náprava systému:** krok 1 běží od 2026-12-25 (DECISIONS 2026-12-25 (1), vypínač `hooks/claude/mene-textu.json`). Po 2027-01-01 změřit `mereni_napravy.py 2026-12-26` (proti 18 200 znaků, 63 vrácených a 22 zhuštění na 100 zpráv), výsledek ownerovi; pak šest vět do CLAUDE.md podle `docs/eval/2026-12-19-kontrola-systemu/naprava.md` krok 2, zároveň smazat, co nahrazují. Do té doby CLAUDE.md neměnit.
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Úvodní obrazovka (T-17):** vyzkoušená kopie, 0 posunů: skripty z hlavičky na konec, `html.uvod` skryje vše kromě Rúnara, dokud nejsou písma a profil (1–3 s). Ikony pod NOVÝM názvem souboru (Chrome 144 jinak změnu nepozná), iPhone startup obrázek; ověřit i přihlášeného. Obrázek: `Claude outputs/2026-12-24-uvod-runar-dnes-a-navrh.png`.
 - **Údržba 2026-12 má termín 2026-12-25** (poslední 2026-11-23, lhůta 32 dní, pak e-mail PROBLEM): projít `RUNAR_UDRZBA.md` A–I. Zná už jeden rozdíl: nasazený `claude-proxy` nese smazaný kód stop bot (ed07766), na čtení bez vlivu, srovná ho příští nasazení.
@@ -17,7 +17,7 @@
 - Zkouška obnovy: probouzení Runar Testing z úlohy runar-schranka do `obnova_db.js --mesicni` (BACKLOG).
 
 ## Pozor na
-- `pravidla_pri_dotyku.py` od 2026-12-20 připomíná, nezastavuje (DECISIONS 2026-12-20 (2)); zastavují jen škody.
+- `pravidla_pri_dotyku.py` od 2026-12-20 připomíná, nezastavuje (DECISIONS 2026-12-20 (2)); zastavují jen škody. Do 2027-01-01 dává jen odkaz: pravidlo si otevři sám.
 - CLAUDE.md čtou všechny session: každá změna v jednom commitu se seznamem, kam který řádek odešel.
 
 ## Otázky ownerovi
@@ -26,9 +26,9 @@
 - **T-17** (2026-12-24, start appky) Postavit a nasadit úvodní obrazovku s Rúnarem i s opravou ikony?
 - **T-18** (2026-12-24, start appky) Jaký název pod ikonou při startu — jen „Rúnar“?
 - **T-19** (2026-12-24, odolnost) Udělat druhou část zkoušky odolnosti, s přihlášeným účtem, na zkušební kopii databáze?
-- **T-21** (2026-12-24, náprava systému) Vypnout teď na týden text přidávaný ke zprávám a vracení zobrazených zpráv, a šest vět do CLAUDE.md dát až po týdnu?
 
 ## Zodpovězeno
+- (2026-12-25) T-21: „ano, vypni to na týden, šest vět až potom“ → zapnuto do 2027-01-01.
 - (2026-12-24) T-20: „ano, týdně jen úklid, celá údržba jednou za měsíc“ → zavedené.
 - (2026-12-23) T-15: „ano, přepni hlavní adresu na app.therunekeeper.com“ → přepnuto.
 - (2026-12-23) T-14: „9. ano“ → DNSSEC platí po celé cestě (DS u GoDaddy vložil owner).

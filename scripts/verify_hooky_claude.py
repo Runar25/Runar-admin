@@ -17,6 +17,7 @@ import json, os, subprocess, sys, tempfile, glob, shutil
 
 R = (os.environ.get('RUNAR_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')).replace('\\', '/')
 SID = 'verify-hooky-test'
+os.environ['RUNAR_MENE_TEXTU'] = '0'   # případy níž zkoušejí plné chování; blok „méně textu“ v over() si zapne 1 sám
 F = '`' * 3
 
 
@@ -303,6 +304,44 @@ def over(d):
             except OSError: pass
         r = py(d, 'compact-backup.py', {'transcript_path': 'C:/neexistuje-verify-hooky.jsonl', 'session_id': SID})
         ok('před compactem dostane shrnutí pokyn zachovat lane a otevřené otázky', 'lane' in r.stdout and 'Otazky' in r.stdout, r.stdout[:120])
+
+        # 2026-12-25 (CODE-tune, owner „ano, vypni to na týden“): vypínač hooks/claude/mene-textu.json — oba stavy musí fungovat
+        tmpm = tempfile.mkdtemp(prefix='verify-mene-')
+        menv = dict(os.environ, RUNAR_MENE_TEXTU='1', RUNAR_LANE_DIR=tmpm, RUNAR_ROOT=R)
+        VELKA = 'psáno proti commitu abc: co budeme dělat s Kenazem ve V4, sféry, obraz a Zrcadlo, kostra a životní runa'
+        def pr(text, e=menv):
+            x = py(d, 'runar-oznameni.py', {'session_id': SID + 'mt', 'prompt': text}, env=e).stdout
+            return json.loads(x)['hookSpecificOutput']['additionalContext'] if x.strip() else ''
+        hned = pr(VELKA)
+        ok('méně textu: zpráva o runě, V4 a předávce nedostane nic navíc', not hned, hned[:200])
+        ok('méně textu: táž zpráva s vypínačem 0 text dostane (zkouška není prázdná)', len(pr(VELKA, dict(menv, RUNAR_MENE_TEXTU='0'))) > 1500, '')
+        if len(sysc) == 2:
+            open(os.path.join(tmpm, SID + 'mt.videno'), 'w', encoding='utf-8').write(predtim)
+            hned = pr('3. ano')
+            ok('méně textu: změna systému od jiné session zůstala, na jednom řádku', 'ZMĚNA SYSTÉMU' in hned and hsys in hned and '\n' not in hned
+               and len(hned) < 500, hned[:200])
+        pv = prepis('1. Hotovo.\n' + F + 'bash\nnode x.js\n' + F + '\n'); soubory.append(pv)
+        r = py(d, 'runar-zprava-check.py', {'transcript_path': pv, 'session_id': SID + 'mt'}, env=menv)
+        ok('méně textu: zobrazená zpráva s vadou se nevrátí', r.returncode == 0 and not r.stdout.strip(), r.stdout[:150] + r.stderr[-150:])
+        hned = pr('3. ano')
+        ok('méně textu: vada se připomene na začátku dalšího tahu', 'PŘÍKAZY OWNEROVI' in hned and len(hned) < 900, hned[:200])
+        ok('méně textu: vada se připomene jen jednou', not pr('4. ano'), '')
+        dl = [{'type': 'user', 'message': {'role': 'user', 'content': ('%d. ano, ' % i) + 'slovo ' * 900}} for i in range(14)]
+        dl += [{'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'name': 'Bash', 'input': {
+                'command': "git -c user.name='CODE-tune' commit -F m.txt -- x"}}]}}]
+        pk = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False, encoding='utf-8')
+        pk.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in dl)); pk.close(); soubory.append(pk.name)
+        r = py(d, 'runar-context.py', {'session_id': SID + 'mt', 'transcript_path': pk.name, 'source': 'compact'}, env=menv)
+        try: kk = json.loads(r.stdout)['hookSpecificOutput']['additionalContext']
+        except Exception: kk = ''
+        ok('méně textu: karta po zhuštění má do 2 500 znaků, poslední zprávu, lane a další krok', 0 < len(kk) <= 2500 and '13. ano' in kk
+           and 'MOJE LANE: CODE-tune' in kk and 'DALSI KROK' in kk and 'JAK PRACOVAT' not in kk, str(len(kk)) + ' ' + kk[:200] + r.stderr[-150:])
+        r = py(d, 'runar-api-guard.py', {'tool_name': 'Bash', 'tool_input': {'command': api}}, env=menv)
+        ok('méně textu: hlídač API platí beze změny', 'deny' in r.stdout and 'RUNAR_API_ANO' in r.stdout, r.stdout[:120])
+        try: vyp = json.load(open(d + '/mene-textu.json', encoding='utf-8'))
+        except Exception: vyp = {}
+        ok('méně textu: vypínač jde přečíst (zapnuto, od, do)', isinstance(vyp.get('zapnuto'), bool) and vyp.get('od') and vyp.get('do'), str(vyp)[:150])
+        shutil.rmtree(tmpm, ignore_errors=True)
 
         r = sh(d, 'start', {'session_id': SID, 'transcript_path': p, 'source': 'startup'})
         ok('tree-guard start doběhne a vrátí kontext', r.returncode == 0 and len(r.stdout) > 500, str(r.returncode) + ' ' + r.stderr[-150:])

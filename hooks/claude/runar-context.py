@@ -315,6 +315,34 @@ def blok_nova_session(cesta, lane):
             'přepisu se ztrácí detail a hooky ho čtou pomaleji.')
 
 
+# KRÁTKÁ KARTA PO ZHUŠTĚNÍ (2026-12-25, krok 1 nápravy): jen ownerovy poslední zprávy a další krok, do 2 500 znaků.
+STROP_KRATKE = 2500
+def kratka_karta(p, lane):
+    dnes = datetime.date.today().isoformat()
+    casti = ['RUNAR — KARTA SESSION (' + ZDROJ + '). DNES JE ' + dnes + '. MOJE LANE: ' + (lane or 'NEZNAMA — urci ji z toho, co owner chce') + '.'
+             + (' Cely prepis: ' + p['cesta'] if p.get('cesta') else ''),
+             bezpecne(po_terminu_pro(lane)), bezpecne(lambda: blok_owner(p['owner'], strop=1100, per=450))]
+    def krok():
+        t = io.open(os.path.join(REPO, 'docs', 'stav', lane + '.md'), encoding='utf-8').read()
+        m = re.search(r'^## Další krok.*?$(.*?)(?=^## |\Z)', t, re.M | re.S)
+        return ('DALSI KROK (docs/stav/' + lane + '.md, tam i otazky ownerovi s cislem):\n  '
+                + orez(' '.join(re.sub(r'<!--.*?-->', '', m.group(1), flags=re.S).split()), 650))
+    casti.append(bezpecne(krok) if lane else None)
+    return orez('\n\n'.join(c for c in casti if c), STROP_KRATKE)
+
+
+def po_terminu_pro(lane):
+    def f():
+        from _mene_textu import po_terminu
+        return po_terminu() if lane in ('CODE-tune', 'CODE-v4') else ''
+    return f
+
+
+def _mene():
+    from _mene_textu import mene_textu
+    return mene_textu()
+
+
 def sestav():
     p = bezpecne(precti_prepis) or {'owner': [], 'ja': None, 'lane': None, 'cesta': None}
     lane = p.get('lane') or lane_z_cache()
@@ -323,12 +351,14 @@ def sestav():
     if SID:   # „viděno“ pro oznámení změn systému (runar-oznameni.py): karta ukazuje poslední rozhodnutí → od teď hlásí jen novější
         bezpecne(lambda: (os.makedirs(LANE_DIR, exist_ok=True),
                           io.open(os.path.join(LANE_DIR, SID + '.videno'), 'w', encoding='utf-8').write(git('rev-parse', 'HEAD').strip())))
+    if ZDROJ in ('compact', 'resume') and bezpecne(_mene, False):
+        return kratka_karta(p, lane)
     dnes = datetime.date.today().isoformat()
     hlava = 'RUNAR — KARTA SESSION (' + ZDROJ + '). DNES JE ' + dnes + ' (datovany zaznam nese TOHLE datum).'
     if ZDROJ in ('compact', 'resume'):
         hlava += ('\n⚠️ PRAVE PROBEHL COMPACT/RESUME: srovnej se s tim, co owner rekl a na co jsem se ptal (nize), DRIV nez cokoli udelas.'
                   + (' Cely prepis: ' + p['cesta'] if p.get('cesta') else ''))
-    casti = [hlava, bezpecne(lambda: blok_nova_session(p.get('cesta') or _prepis_cesta(), lane))]
+    casti = [hlava, bezpecne(po_terminu_pro(lane)), bezpecne(lambda: blok_nova_session(p.get('cesta') or _prepis_cesta(), lane))]
     if ZDROJ in ('compact', 'resume'):
         casti += [bezpecne(lambda: blok_owner(p['owner'])), bezpecne(lambda: blok_ja(p['ja']))]
     casti += [bezpecne(lambda: blok_lane(lane)), blok_pravidla(lane), bezpecne(blok_kostra_v4), bezpecne(blok_fakta)]

@@ -104,6 +104,29 @@ def konec_prepisu(tp):
         return zaznamy
 
 
+# 2026-12-25 (krok 1 nápravy, owner „ano, vypni to na týden“): při méně textu se zobrazená zpráva nevrací; vada se uloží a runar-oznameni.py ji
+# jednou připomene na začátku dalšího tahu. Délka: první dvě vady, od každé jen začátek.
+def ohlas(d, vady):
+    try:
+        from _mene_textu import mene_textu
+        mene = mene_textu()
+    except Exception:
+        mene = False
+    if not mene:
+        print(json.dumps({'decision': 'block', 'reason': DOPLNEK + ' · '.join(vady)}, ensure_ascii=False))
+        return
+    sid = str(d.get('session_id') or '').replace('/', '_').replace('\\', '_')
+    if not sid:
+        return
+    slozka = os.environ.get('RUNAR_LANE_DIR') or os.path.expanduser('~/.claude/runar-lane')
+    try:
+        os.makedirs(slozka, exist_ok=True)
+        with open(os.path.join(slozka, sid + '.vady'), 'w', encoding='utf-8') as f:
+            f.write(' · '.join(v if len(v) <= 230 else v[:229] + '…' for v in vady[:2]) + (' · a další ' + str(len(vady) - 2) if len(vady) > 2 else ''))
+    except Exception:
+        pass
+
+
 def main():
     try:
         d = json.load(sys.stdin)
@@ -310,7 +333,7 @@ def main():
                     break
     if len(zprava) < 400:
         if vady:
-            print(json.dumps({'decision': 'block', 'reason': DOPLNEK + ' · '.join(vady)}, ensure_ascii=False))
+            ohlas(d, vady)
         return
     bez_kodu = re.sub(r'```.*?```', '', zprava, flags=re.S)
     radky = bez_kodu.split('\n')
@@ -334,6 +357,6 @@ def main():
                         '`node scripts/utils/uz_vime.js <pojmy>`. Dohledej, jestli to už není hotové, zamítnuté nebo zapsané '
                         '(RUNAR_DECISIONS, RUNAR_BACKLOG, EVAL_LOG, hlášení v DB) — hotové a zamítnuté znovu nenavrhuj, zapsané jen připomeň s odkazem.')
     if vady:
-        print(json.dumps({'decision': 'block', 'reason': DOPLNEK + ' · '.join(vady)}, ensure_ascii=False))
+        ohlas(d, vady)
 
 main()

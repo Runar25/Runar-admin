@@ -21,6 +21,9 @@ SYSTEM = ['CLAUDE.md', 'hooks', 'memory', 'RUNAR_DECISIONS.md', 'scripts/utils/p
           'scripts/utils/commit_vlastni.py', 'docs/kostra/slova.json', 'docs/kostra/kostra.json', 'docs/projekt-mapa.md']
 
 
+from _mene_textu import mene_textu   # vypínač „týden s méně textem“ (owner 2026-12-25)
+
+
 def git(*a):
     r = subprocess.run(['git'] + list(a), cwd=REPO, capture_output=True, text=True, encoding='utf-8', timeout=6)
     return r.stdout if r.returncode == 0 else ''
@@ -81,6 +84,10 @@ def oznameni(hook):
     zapis(videno_p, head)
     if not radky:
         return ''
+    if mene_textu():   # jeden řádek: nejnovější změna, počet ostatních a kde je najít
+        dalsi = len(radky) - 1
+        return ('⚠️ ZMĚNA SYSTÉMU od jiné session: ' + radky[0].strip()[:170]
+                + (' · a dalších ' + str(dalsi) + ': git log ' + ' '.join(rozsah) + ' -- ' + 'CLAUDE.md hooks memory RUNAR_DECISIONS.md' if dalsi else ''))
     t = ('⚠️ ZMĚNA SYSTÉMU od jiné session (od tvého posledního pohledu) — platí i pro tebe:\n' + '\n'.join(radky[:15])
          + ('\n  …a dalších ' + str(len(radky) - 15) if len(radky) > 15 else ''))
     if roz:
@@ -258,6 +265,21 @@ def runy_ve_zprave(hook):
             + '\n\n'.join(out))
 
 
+# VADA PODOBY Z MINULÉ ZPRÁVY (2026-12-25, krok 1 nápravy): kontrola zpráv při méně textu zprávu nevrací (owner ji už vidí), jen vadu uloží
+# do ~/.claude/runar-lane/<session>.vady. Tady se jednou připomene a smaže.
+def vady_minule(hook):
+    sid = str(hook.get('session_id') or '').replace('/', '_').replace('\\', '_')
+    p = os.path.join(LANE_DIR, sid + '.vady')
+    v = cti(p) if sid else None
+    if not v:
+        return ''
+    try:
+        os.remove(p)
+    except Exception:
+        pass
+    return 'VADA V MÉ MINULÉ ZPRÁVĚ (neposílej ji znovu, v téhle se jí vyhni; chybí-li ownerovi otázka nebo cesta, doplň ji): ' + v[:600]
+
+
 def main():
     try:
         raw = sys.stdin.read() if not sys.stdin.isatty() else ''
@@ -265,6 +287,15 @@ def main():
         t = oznameni(hook)
     except Exception:
         t, hook = '', {}
+    if mene_textu():   # paměť podle spouště, runy, „co už víme“ a kostra V4 se nepřidávají
+        try:
+            vm = vady_minule(hook)
+        except Exception:
+            vm = ''
+        t = '\n'.join(x for x in (t, vm) if x)
+        if t:
+            sys.stdout.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': t}}, ensure_ascii=False))
+        return
     try:
         sv = souvislosti(hook)
     except Exception:
