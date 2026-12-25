@@ -25,7 +25,7 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **W-8** (2026-12-25, náhled `docs/nahledy/2026-12-25-velikost-textu.html`) Kde bude velikost textu a řádkování: A u textu, B v menu, C v horní liště (doporučeno)? Do té doby se umístění „Aa“ nenasazuje.
-- **W-9** (2026-12-25) Jméno runy u čtení 20 px místo 12,5 (jako v ukázce Gemini)?
+- **W-9** (2026-12-25, náhled `docs/nahledy/2026-12-25-druhy-textu.html`) Sjednotit celou appku na sedm druhů textu (jeden blok v `v2/runar-reader.css`, hlídá `verify_komponenty.js`), včetně jména runy 20 px všude? Živá appka má 29 podob textu na osmi obrazovkách; navazuje na BACKLOG „Jednotný vzhled“ (a), (c).
 
 ## Zodpovězeno
 - (2026-12-25) W-7: „ano, udělej to v appce i na webu s dnešní zlatou“ → DECISIONS 2026-12-25 (7).
