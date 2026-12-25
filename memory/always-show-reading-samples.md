@@ -1,6 +1,6 @@
 ---
 name: always-show-reading-samples
-description: "Ownerovi vždy ukázat konkrétní texty čtení, ne jen výsledky měření a verdikty"
+description: "Ownerovi ukázat konkrétní texty, ne jen verdikty; texty a návrhy pro Rúnara jen anglicky, česky se nepřekládají"
 metadata: 
   node_type: memory
   type: feedback
@@ -8,6 +8,8 @@ metadata:
   modified: 2026-08-26T20:31:04.443Z
 spoust_soubor: docs/eval/**/README.md
 ---
+
+**Každý návrh textu pro Rúnara (řádek karty, heslo runy, obraz, věta čtení, pravidlo pro model) se ukazuje jen anglicky, tak jak bude v souboru; česky se jen povídá okolo.** (owner 2026-12-25: „navrhy se delaji jen anglicky! mi komunikujeme cesky, ale texty pro runara anglictky. tim nerikam nic noveho.“ — řekl to už 2026-12-22 u čtení.)
 
 Když se generují nebo měří čtení, ukaž ownerovi v chatu i samotné texty (celá čtení), ne jen tabulky, počty a verdikty soudců — hned, ne na vyžádání. Text čtení **jen anglicky**, česky se nepřekládá (owner 2026-12-22).
 - K textu vždy i instrukce, které do čtení vstoupily: user message, nebo aspoň losy (obraz, focus, úhel, délka, konec); u srovnání přesně ty řádky, které se liší.
