@@ -7,9 +7,14 @@
 // appka ho jen čte (RLS: své řádky), zapisuje claude-proxy.
 
 function _rodDnes() { return new Date().toISOString().slice(0, 10); }   // islandský den = UTC, týž klíč jako claude-proxy (denDnes)
-function _rodSmi() {
-  if (typeof currentUser === 'undefined' || !currentUser) return false;
+function _rodSmi() {   // smí se na ni ptát serveru
+  if (!_rodVidet()) return false;
   if (typeof relaceCeka !== 'undefined' && relaceCeka) return false;   // bez relace by dotaz vrátil prázdno a den by zůstal označený jako načtený (2026-12-25)
+  return true;
+}
+// Je člověku otevřená — stačí účet z telefonu (runar-app.js _ucetZTelefonu), tlačítko pak nenaskočí až po síti a neposune text (2026-12-25)
+function _rodVidet() {
+  if (typeof currentUser === 'undefined' || !currentUser) return false;
   if (typeof RUNE_OF_DAY !== 'undefined' && RUNE_OF_DAY.open_to === 'all') return true;
   return (typeof isTester !== 'undefined' && isTester) || isAdmin(currentUser.email);
 }
@@ -34,12 +39,13 @@ function _rodAdmin() { return !!(typeof currentUser !== 'undefined' && currentUs
 function _rodPaint() {
   var box = document.getElementById('rod');
   if (!box) return;
-  if (!_rodSmi()) {
+  if (!_rodVidet()) {
     _rodVid('rod', false); _rodVid('jtab', false); _rodVid('atab-runeday', false); rodDenikPrepni('readings'); _rodNacteno = ''; _rodMa = false;
     if (typeof activeAppTab !== 'undefined' && activeAppTab === 'runeday') showAppTab('reading');   // odhlášení na záložce runy dne
     return;
   }
   _rodVid('rod', true); _rodVid('jtab', true); _rodVid('atab-runeday', true);
+  if (!_rodSmi()) return;   // relace se obnovuje; _rodPaint přijde znovu s updateAuthUI
   var klic = currentUser.id + '|' + _rodDnes();
   if (_rodNacteno === klic) return;
   _rodNacteno = klic;
@@ -129,7 +135,12 @@ async function _rodJazyk() {
   } catch (e) { console.error('rune day language switch:', e && e.message); }
   finally { _rodJazykBezi = false; }
 }
-function rodOtevri() {
+function rodOtevri(_pokus) {
+  var p = typeof _pokus === 'number' ? _pokus : 0;
+  if (_rodVidet() && !_rodSmi()) {   // ťuknuto dřív, než server obnovil relaci: otevře se, jakmile to jde (nejdéle 10 s)
+    if (p < 40) setTimeout(function () { rodOtevri(p + 1); }, 250); else showToast(t('err_generic'));
+    return;
+  }
   if (!_rodSmi()) return;
   if (_rodMa && !_rodZnovu) { showAppTab('runeday'); return; }   // dnes už taženo → tlačítko pod RÚNAR vede do záložky
   _rodVid('rod-choices', true);

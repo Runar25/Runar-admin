@@ -28,28 +28,83 @@
 
   <link rel="stylesheet" href="runar-reader.css">
   <link rel="stylesheet" href="runar-runakort.css">
-<!-- 2026-12-25 ÚVODNÍ OBRAZOVKA (owner: „nějaký welcome statický obrázek … Rúnara na úvodu apky … 1-2 sec než se v pozadí všechno načte“):
-     hned Rúnar a jeho jméno, zbytek appky se odkryje najednou, až je načtený (písma, přihlášení, profil). Nejmíň 1 s, nejvýš 3 s — odkryje
-     i když skripty nenaběhnou. Proto jsou skripty na konci stránky: v hlavičce by Rúnara zdržely. Vzhled = html.uvod v runar-reader.css. -->
+<!-- ÚVODNÍ OBRAZOVKA (2026-12-25 obrázek Rúnara; 2026-12-25 „Rúnar mluví“, owner T-22 + T-23, lab docs/eval/2026-12-25-start-appky/):
+     fotka → THE RUNE KEEPER po slovech → RÚNAR vcelku → věta u hlavy po slovech → věta pod ním po slovech s horní lištou → RUNE OF THE DAY.
+     Celé po zavření appky; po obnovení stránky klidně a krátce (sessionStorage), ale když účet ještě není, mluví i tam. Ťuknutí = všechno hned.
+     Lišta a vše pod ní čeká na účet (_appkaHotova), nejvýš 6 s; po 9 s se odkryje i bez skriptů. Skripty jsou proto na konci stránky:
+     v hlavičce by Rúnara zdržely. Vzhled = html.uvod v runar-reader.css. -->
 <link rel="preload" as="image" href="img/runar-portrait.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-latin.woff2" crossorigin>
 <script>
 (function () {
-  var h = document.documentElement, MIN = 1000, MAX = 3000, konec = false;
+  var h = document.documentElement, konec = false, hned = false, klid = false, bezPohybu = false, UCET_MAX = 6000, MAX = 9000, mluvene = [], budik = null;
+  try {
+    bezPohybu = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    klid = bezPohybu || !!sessionStorage.getItem('runar_uvod');
+    sessionStorage.setItem('runar_uvod', '1');
+  } catch (e) {}
   h.classList.add('uvod');
+  function el(id) { return document.getElementById(id); }
+  function cekej(ms) { return new Promise(function (ok) { if (hned || konec) return ok(); var t = setTimeout(ok, ms); budik = function () { clearTimeout(t); ok(); }; }); }
+  function az(podminka, max) { return new Promise(function (ok) { (function zkus() { if (konec || podminka() || performance.now() > max) return ok(); setTimeout(zkus, 40); })(); }); }
+  function hotova() { try { return _appkaHotova(); } catch (e) { return false; } }
+  // Slova do <span>, každé se rozsvítí o `po` ms později; po = 0 → celá věta naráz. Appka mezitím smí text přepsat (updateUIText) → rozdělí se znovu.
+  function rozdel(m) {
+    var ub = performance.now() - m.t0, i = 0;
+    Array.prototype.slice.call(m.e.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var f = document.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach(function (w) {
+        if (!w.trim()) { f.appendChild(document.createTextNode(w)); return; }
+        var s = document.createElement('span');
+        s.className = 'u-slovo'; s.textContent = w; s.style.animationDelay = Math.round(i++ * m.po - ub) + 'ms';
+        f.appendChild(s);
+      });
+      m.e.replaceChild(f, n);
+    });
+    return i;
+  }
+  function mluv(id, po, nejvys) {
+    var e = el(id); if (!e || konec) return 0;
+    var slov = e.textContent.trim().split(/\s+/).length;
+    if (klid || hned) po = 0; else if (nejvys) po = Math.min(po, nejvys / slov);
+    var m = { e: e, po: po, t0: performance.now() };
+    rozdel(m); e.classList.add('u-mluvi');
+    m.hlidac = new MutationObserver(function () { if (!e.querySelector('.u-slovo')) rozdel(m); });
+    m.hlidac.observe(e, { childList: true });
+    mluvene.push(m);
+    return slov * po;
+  }
   function pryc() {
     if (konec) return;
     konec = true;
-    h.classList.add('uvod-konec'); h.classList.remove('uvod');
-    setTimeout(function () { h.classList.remove('uvod-konec'); }, 600);
+    mluvene.forEach(function (m) {
+      m.hlidac.disconnect(); m.e.classList.remove('u-mluvi');
+      m.e.querySelectorAll('.u-slovo').forEach(function (s) { s.replaceWith(s.textContent); });
+      m.e.normalize();
+    });
+    h.classList.remove('uvod', 'u-foto', 'u-jmeno', 'u-zbytek', 'u-runa', 'u-hned');
   }
-  function hotova() { try { return _appkaHotova(); } catch (e) { return false; } }
-  (function ceka() {
-    if (konec) return;
-    if (performance.now() >= MIN && hotova()) { document.fonts.ready.then(pryc); return; }
-    setTimeout(ceka, 50);
-  })();
-  setTimeout(pryc, Math.max(0, MAX - performance.now()));
+  window.addEventListener('pointerdown', function () { if (konec || hned) return; hned = true; h.classList.add('u-hned'); if (budik) budik(); });
+  document.addEventListener('DOMContentLoaded', async function () {
+    var i = document.querySelector('.hero-portrait-wrap img');
+    await Promise.race([i && i.decode ? i.decode().catch(function () {}) : 0, cekej(1500)]);
+    h.classList.add('u-foto');
+    await cekej(klid ? 350 : 550);
+    await az(function () { return !!(el('hero-quote') || {}).textContent && document.fonts.status === 'loaded'; }, UCET_MAX);   // jazyk appky je nastavený
+    if (klid && !bezPohybu && !hotova()) klid = false;   // čeká se na síť → ať Rúnar mluví i po obnovení
+    mluv('hero-eyebrow', 120); await cekej(Math.max(klid ? 0 : 250, mluv('hero-eyebrow-m', 120)));
+    h.classList.add('u-jmeno');
+    await cekej(klid ? 200 : 350);
+    mluv('hero-quote', 75); await cekej(mluv('hero-quote-m', 75) + (klid ? 150 : 250));
+    await az(hotova, UCET_MAX);
+    h.classList.add('u-zbytek');
+    await cekej(mluv('ui-sub', 70, 850) + (klid ? 100 : 250));
+    h.classList.add('u-runa');
+    await cekej(klid ? 450 : 700);
+    pryc();
+  });
+  setTimeout(pryc, MAX);
 })();
 </script>
 </head>

@@ -32,10 +32,19 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     radial-gradient(ellipse 60% 40% at 85% 100%,rgba(126,217,181,0.04) 0%,transparent 50%),
     radial-gradient(ellipse 35% 30% at 5% 55%,rgba(125,88,56,0.06) 0%,transparent 50%);}
 
-/* ── ÚVODNÍ OBRAZOVKA (2026-12-25) ── jen Rúnar a jeho jméno; třídu přidává a bere skript v hlavičce runar-reader.html. Lišta zůstává
-   (prázdná), jinak by pod ní prosvítal modrý pruh pozadí; nic se nesmí posunout, proto opacity, ne display. */
-.uvod body>*:not(.hero):not(.topbar),.uvod .topbar-inner,.uvod .hero-eyebrow,.uvod .hero-sub,.uvod .hero-quote,.uvod .hero-down,.uvod .hero .rod{opacity:0!important;pointer-events:none;}
-.uvod-konec .topbar-inner,.uvod-konec .hero-eyebrow,.uvod-konec .hero-sub,.uvod-konec .hero-quote,.uvod-konec .hero-down,.uvod-konec .hero .rod{transition:opacity .45s ease;}
+/* ── ÚVODNÍ OBRAZOVKA (2026-12-25, „Rúnar mluví“ 2026-12-25) ── pořadí řídí skript v hlavičce runar-reader.html: u-foto → u-jmeno → věty po
+   slovech (.u-mluvi, .u-slovo) → u-zbytek (lišta a appka) → u-runa. Nic se nesmí posunout, proto jen opacity a transform, ne display. */
+.uvod body>*:not(.hero):not(.topbar),.uvod .topbar-inner,.uvod .hero-down,.uvod .hero-title,.uvod .hero-portrait-wrap,.uvod .hero .rod{transition:opacity .5s ease;}
+.uvod:not(.u-zbytek) body>*:not(.hero):not(.topbar),.uvod:not(.u-zbytek) .topbar-inner,.uvod:not(.u-zbytek) .hero-down{opacity:0!important;pointer-events:none;}
+.uvod .hero-eyebrow:not(.u-mluvi),.uvod .hero-quote:not(.u-mluvi),.uvod .hero-sub:not(.u-mluvi),.uvod:not(.u-jmeno) .hero-title,.uvod:not(.u-foto) .hero-portrait-wrap{opacity:0;}
+.uvod.u-foto .hero-portrait-wrap{animation:uFoto 1s cubic-bezier(.3,.1,.3,1) both;}
+.uvod .hero .rod{opacity:0;pointer-events:none;transform:scale(.86);}
+.uvod.u-runa .hero .rod{opacity:1;pointer-events:auto;transform:none;transition:opacity .4s ease,transform .6s cubic-bezier(.2,.9,.3,1);}
+.u-slovo{animation:uSlovo .5s ease both;}
+.uvod.u-hned .u-slovo,.uvod.u-hned .hero-portrait-wrap{animation-duration:.01s!important;animation-delay:0s!important;}
+@keyframes uFoto{0%{opacity:0;filter:brightness(.15);transform:scale(1.05);}35%{opacity:1;filter:brightness(.4);}100%{opacity:1;filter:none;transform:none;}}
+@keyframes uSlovo{0%{opacity:0;color:#FFD060;text-shadow:0 0 12px rgba(255,191,0,.9);}55%{opacity:1;color:#FFE6A0;text-shadow:0 0 10px rgba(255,191,0,.6);}100%{opacity:1;}}
+@media (prefers-reduced-motion:reduce){.uvod.u-foto .hero-portrait-wrap,.u-slovo{animation:none;}.uvod .hero .rod{transform:none;}}
 
 /* ── TOPBAR ── */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(10,12,18,0.94);border-bottom:1px solid rgba(46,74,112,0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}

@@ -1,8 +1,8 @@
-# Start appky: postupné odkrývání (návrh)
-**Stav labu:** otevřený, čeká na ownera (T-22, T-23) · **Založeno:** 2026-12-25, CODE-tune · **Appka se nemění, dokud owner nevybere** (hlášení b4e7e933: „nic nedělej, napřed se udělá návrh“).
+# Start appky: postupné odkrývání
+**Stav labu:** uzavřený 2026-12-25, owner vybral A Rúnar mluví se svým pořadím (T-22, T-23; DECISIONS 2026-12-25 (4)) · **Založeno:** 2026-12-25, CODE-tune
 
 **Otázka:** Jak dlouho trvá automatické přihlášení, co po odkrytí ještě přeblikne a jak má Rúnar přicházet?
-**Výsledek:** přihlášení 1,5–2,4 s, na pomalé síti 8,1 s; tam se appka odkryje dřív, než je hotová. Tři natočené návrhy, vybírá owner.
+**Výsledek:** přihlášení 1,5–2,4 s, na pomalé síti 8,1 s; tam se appka odkryje dřív, než je hotová. Ze tří návrhů vybral owner A; postavené a změřené níž.
 
 ## Zadání ownera (2026-12-25)
 Texty a runa dne se mají ukazovat postupně, jako by to říkal Rúnar; první jeho fotka; dramatické a zajímavé, ne dlouhé. Napřed zjistit, jak dlouho trvá
@@ -24,3 +24,12 @@ Měření ukazuje počítač s podvrženým serverem, ne ownerův telefon.
 3. Celé jen při prvním otevření dne, jindy C; ťuknutí odkryje všechno hned; kdo má v telefonu vypnuté animace, dostane C.
 
 Nahrávky: kopie `v2/` s jiným skriptem úvodu, prohlížeč 390 × 844.
+
+## Postaveno (podvržený server, procesor 3× pomalejší, obnova 2,5 s, dotaz 0,7 s)
+| situace | úvod skončí | co se změní po odkrytí lišty |
+|---|---|---|
+| druhé otevření po zavření | 5,0 s | nic, text se neposune |
+| obnovení stránky | 2,3 s | nic |
+| úplně první přihlášení na telefonu | 6,8 s (před zkrácením pauz) | nic; na účet se čeká, Rúnar mezitím mluví |
+
+Nahrávky: `runar-mluvi.jpg` (průběh a tři podoby tlačítka), `runar-mluvi.gif` (tři podoby tlačítka vedle sebe: roste málo, roste z ničeho, jen se rozsvítí). V appce je první.

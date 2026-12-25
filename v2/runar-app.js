@@ -32,6 +32,8 @@ let activeChar     = null;
 let currentUser    = null;
 let relaceCeka     = false;     // účet známe z prohlížeče, server relaci ještě neobnovil → profil, deník a runa dne se načtou až po obnově (2026-12-25)
 let startHotov     = false;     // INIT doběhl; úvodní obrazovka (runar-reader.html, html.uvod) čeká na _appkaHotova()
+let ucetZnam       = false;     // jméno, tarif a počet čtení známe (z telefonu, nebo už ze serveru) → horní lišta se při načítání nemění
+let ucetNacitan    = '';        // id účtu, který INIT už načítá — INITIAL_SESSION ho nenačte podruhé (2026-12-25)
 let priznakyNacteny = false;    // příznaky testera dorazily (záleží na nich runa dne pod nápisem RÚNAR)
 let userTier       = 'free';    // DB: free_trial | rune_seeker | standard | premium ('free' = výchozí před načtením profilu; 2026-10-09 opraven výčet)
 let userCredits    = 0;         // credits_balance from user_profiles
@@ -189,7 +191,7 @@ async function fetchUserProfile(userId, _pokus) {
           if (typeof _rodPaint === 'function') _rodPaint();   // 2026-11-15: runa dne je na zkoušku jen testerům — příznak přijde až teď
         })
         .catch(function () {})
-        .then(function () { priznakyNacteny = true; });
+        .then(function () { priznakyNacteny = true; ucetZnam = true; _pamatujUcet(); });
       // Restore language preference
       // Priority: localStorage (active user choice) > DB default
       // If localStorage has a lang that matches current lang → user chose it while logged out;
@@ -280,6 +282,38 @@ async function upsertProfile() {
 //   treeLog           — recordTreeReading (23fc4d8, 2026-07-10, „free-solo“ strom) sem po každém vlastním čtení přidal runy,
 //                       oblast a záměr. Strom od té doby čte čtení z databáze (runar-tree.js) a tenhle záznam nečetlo nic — jen rostl.
 //   runar_trial_count — počítadlo zkušebního čtení návštěvníka, zrušené 2026-10-10 (523797a) bez úklidu.
+// Účet, jak ho telefon viděl naposled (2026-12-25, owner: „apka se nacte a pak to vypada jako refresh a neco dalsiho se nacte a jeste
+// jednou“). Do té doby stálo v liště „you“, za vteřiny naskočilo jméno s počtem a nakonec tlačítko runy dne, které posunulo text. Teď
+// se ukáže hned a server ho jen potvrdí nebo opraví; o čtení a zůstatku rozhoduje dál jen server. Odhlášení ho smaže.
+var UCET_KLIC = 'runar_ucet';
+function _pamatujUcet() {
+  if (!currentUser || !profileLoaded || !priznakyNacteny) return;
+  try {
+    localStorage.setItem(UCET_KLIC, JSON.stringify({ id: currentUser.id, tier: userTier, kredity: userCredits, volne: userFreeBalance,
+      jednotky: userMonthUnits, mesic: userMonthKey, jmeno: profileName, norse: norseName, oslov: addressPref, tester: isTester }));
+  } catch (e) {}
+}
+// Volá se všude, kde appka zjistí, že nikdo přihlášený není. Ne jen při SIGNED_OUT: neplatnou relaci (400) smaže supabase-js už uvnitř
+// getSession, dřív než appka poslouchá, a jméno by v telefonu zůstalo (našla verify_prihlaseni_drzi F).
+function _zapomenUcet() {
+  ucetZnam = false;
+  try { localStorage.removeItem(UCET_KLIC); } catch (e) {}
+  userTier = 'free'; userCredits = 0; userFreeBalance = 0; userMonthUnits = 0; userMonthKey = '';
+  profileName = ''; norseName = ''; isTester = false;
+  _resolveUserName();
+}
+function _ucetZTelefonu() {
+  var u = null;
+  try { u = JSON.parse(localStorage.getItem(UCET_KLIC) || 'null'); } catch (e) {}
+  if (!currentUser || !u || u.id !== currentUser.id) { _zapomenUcet(); return; }
+  userTier = normalizeTier(u.tier || 'rune_seeker');
+  userCredits = u.kredity || 0; userFreeBalance = u.volne || 0; userMonthUnits = u.jednotky || 0; userMonthKey = u.mesic || '';
+  profileName = u.jmeno || ''; norseName = u.norse || ''; addressPref = u.oslov === 'norse' ? 'norse' : 'name';
+  isTester = !!u.tester;
+  _resolveUserName();
+  ucetZnam = true;
+}
+
 var STARE_KLICE = ['treeLog', 'runar_trial_count'];
 function _uklidStareKlice() {
   STARE_KLICE.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
@@ -2176,7 +2210,7 @@ function _domuAppky() {
 // Kolik čtení zbývá — JEDNO místo pro kolečko v liště i nabídku pod jménem: Rune Seeker volné + kredity, předplatitel zbytek měsíce.
 // null = nevíme (profil se načítá) nebo účet čtení nepočítá.
 function _zbyvaCteni() {
-  if (!currentUser || !profileLoaded) return null;
+  if (!currentUser || !(profileLoaded || ucetZnam)) return null;
   if (normalizeTier(userTier) === 'rune_seeker') return Math.max(0, userFreeBalance) + Math.max(0, userCredits);
   if (TIERS[userTier] && TIERS[userTier].monthly_readings > 0) {
     var mesic = new Date().toISOString().slice(0, 7), pouzito = userMonthKey === mesic ? Math.max(0, userMonthUnits) : 0;
@@ -2189,6 +2223,7 @@ var _pocetMinule = null;
 function _pocetCteni() {
   var el = document.getElementById('pocet-cteni'); if (!el) return;
   var n = _zbyvaCteni();
+  _pamatujUcet();   // každá změna počtu prochází tudy
   if (n === null) { el.style.display = 'none'; _pocetMinule = null; return; }
   el.style.display = '';
   el.setAttribute('aria-label', tp('rs_credits_counter', { units: vn('unit', n, lang) }));
@@ -2358,8 +2393,9 @@ window.addEventListener('DOMContentLoaded', () => {
 // ─── INIT ────────────────────────────────────────────────
 // Je appka načtená tak, že se po odkrytí už nic nepřekreslí? Ptá se úvodní obrazovka (skript v hlavičce runar-reader.html).
 function _appkaHotova() {
+  if (currentUser && ucetZnam) return true;   // 2026-12-25: známe z telefonu, na server se nečeká
   if (!startHotov) return false;
-  return !currentUser || relaceCeka || profileLoadFailed || (profileLoaded && priznakyNacteny);
+  return !currentUser || profileLoadFailed || (profileLoaded && priznakyNacteny);
 }
 function _naPlose() { return typeof _isStandalone === 'function' && _isStandalone(); }
 
@@ -2402,7 +2438,9 @@ window.addEventListener('DOMContentLoaded', async () => {
   // 2026-12-25: účet z uložené relace hned, getSession čeká na server (po hodině nečinnosti vždycky).
   currentUser = _ulozenyUcet();
   relaceCeka = !!currentUser;
+  _ucetZTelefonu();
   updateAuthUI();
+  if (ucetZnam) showTopbarGreeting();
   let session = null;
   try {
     const { data } = await sb.auth.getSession();
@@ -2410,8 +2448,10 @@ window.addEventListener('DOMContentLoaded', async () => {
   } catch(e) { console.warn('getSession failed:', e.message); }
   currentUser = session?.user || _ulozenyUcet();   // bez relace, ale uložená = server se neozval; obnovu zkouší supabase-js dál (TOKEN_REFRESHED)
   relaceCeka = !!currentUser && !session;
+  if (!currentUser) _zapomenUcet();
   updateAuthUI(); // always sync UI with initial session state
   if (session) {
+    ucetNacitan = currentUser.id;
     fetchUserProfile(currentUser.id); // tier + credits (also calls updateAuthUI)
     syncFreeBalance(currentUser.id);
     loadJournal();
@@ -2423,6 +2463,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     // INITIAL_SESSION bez relace při výpadku serveru: účet z prohlížeče platí dál (2026-12-25). SIGNED_OUT = opravdu odhlášený.
     currentUser = session?.user || (event === 'INITIAL_SESSION' ? _ulozenyUcet() : null);
     relaceCeka = !!currentUser && !session;
+    if (!currentUser) _zapomenUcet();
 
     updateAuthUI();
     if (typeof _authKodPoStartu === 'function') _authKodPoStartu(currentUser, event);   // čekající kód z e-mailu (2026-12-17)
@@ -2435,7 +2476,8 @@ window.addEventListener('DOMContentLoaded', async () => {
       // INITIAL_SESSION fires on refresh when session is restored from storage
       // TOKEN_REFRESHED fires when Supabase silently refreshes an expired token
       // Both need fetchUserProfile to restore tier/credits
-      if (event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') {
+      // 2026-12-25: INITIAL_SESSION přijde vždy i po getSession výš — účet se načítal dvakrát a lišta podruhé přeblikla
+      if ((event === 'INITIAL_SESSION' && ucetNacitan !== currentUser.id) || event === 'TOKEN_REFRESHED') {
         fetchUserProfile(currentUser.id);
         syncFreeBalance(currentUser.id);
         loadJournal();

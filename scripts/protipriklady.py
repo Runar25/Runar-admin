@@ -570,7 +570,11 @@ PRIPADY = [
  # adresy cizí → musí spadnout; komentář navíc nesmí
  ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', '  currentUser = _ulozenyUcet();', '  currentUser = null;'),
  ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', 'r.status === 429 || ', ''),
- ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-reader.html', 'replace', 'MIN = 1000, MAX = 3000', 'MIN = 0, MAX = 0'),
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-reader.html', 'replace', 'MAX = 9000', 'MAX = 0'),
+ # 2026-12-25 (CODE-tune): účet z telefonu se nepoužije / po odhlášení zůstane / tlačítko runy dne zase čeká na server
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', '  _ucetZTelefonu();', ''),
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', '  try { localStorage.removeItem(UCET_KLIC); } catch (e) {}', ''),
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-runa-dne.js', 'replace', "  if (!_rodVidet()) {", "  if (!_rodSmi()) {"),
  ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-client-errors.js', 'replace', 'if (u.origin !== location.origin) return null;', 'if (u.pathname.indexOf("/v2/") < 0) return null;'),
  ('nesmi', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_sw_shell.js', 'v2/manifest.json', 'replace', 'icons/runar-ikona-512.png', 'icons/web-app-manifest-512x512.png'),

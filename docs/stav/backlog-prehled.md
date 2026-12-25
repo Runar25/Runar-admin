@@ -3,9 +3,9 @@
 Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede <lane>“, jinak první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.
 🟡 = bez data, nebo starší než 30 dní. Položku měň v BACKLOGu, tenhle soubor se přeskládá sám (pre-commit).
 
-**Celkem 88 otevřených** · CODE-read 4 · CODE-tree 10 · CODE-tune 47 · CODE-v4 9 · CODE-web 14 · Cowork 1 · — 3 · 🟡 15
+**Celkem 87 otevřených** · CODE-read 4 · CODE-tree 10 · CODE-tune 47 · CODE-v4 9 · CODE-web 14 · Cowork 1 · — 2 · 🟡 15
 
-## Čeká na ownera (14)
+## Čeká na ownera (13)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | 2026-12-04 | 21 | Kenaz se sférou: věta 2 o sféře neví, věta 3 jen pokračuje obrazem (hlášení 4f2fb126, čtení ca12831e, S3; C… | Čtení a islandština — co zbývá (prompt prakticky h | 10 |
@@ -20,7 +20,6 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 4 | Owner: název · zadní strana (AGNDOFA) · 24 textů (rady proti RUNAR_POPISY_RUN.md) · kde vyhodit dvojí citát… | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1147 |
 | CODE-tune | 2026-12-21 | 4 | The Grid of Fortune | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1153 |
 | CODE-tune | 2026-12-21 | 4 | Viditelné „← zpět“ na kartě tahu a tlačítko zpět telefonu o krok ve čtení | Krok zpět ve čtení (owner 2026-10-31, CODE-tune) | 1215 |
-| — | 2026-12-25 | 0 | b4e7e933 — start appky postupně, jako by mluvil Rúnar: | Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-2 | 1240 |
 | CODE-tune | 2026-12-21 | 4 | fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1302 |
 
 ## CODE-read (4, nejstarší nahoře)

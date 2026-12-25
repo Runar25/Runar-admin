@@ -1237,7 +1237,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   *(vede CODE-v4, prověřeno 2026-12-21: platí; patří ke kartě návratu `kostra-v4/navrat.md` (deník), spouštěč = V4 do produkce; samo pole v appce pak udělá CODE-tune)*
 
 ### Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-25, CODE-tune; hotové: 77788a21)
-- [ ] **b4e7e933 — start appky postupně, jako by mluvil Rúnar:** návrh a měření v `docs/eval/2026-12-25-start-appky/README.md`, čeká na ownera (T-22, T-23); bez výběru nic neměnit.
+- [x] ✅ *(opraveno 2026-12-25 · ověřeno 2026-12-25, `verify_prihlaseni_drzi.js` A–K a nahrávky)* **b4e7e933 — start appky postupně, jako by mluvil Rúnar** (DECISIONS 2026-12-25 (4)).
 - [ ] **1de2683d — islandská vazba ve čtení (v974):** „þess að sjást enn?“ → „þess að það sjáist enn?“; věta od modelu, sledovat, jestli se vrací.
 - [ ] **322156bc, 1e9ecdd1 — Kenaz (v974), Pro CODE-v4:** dráždění, které se neřeší, narůstá; konvice jako symbol naléhavosti a směr pro 4. větu (rozhodnout se ve chvíli naléhavosti není samozřejmé). Jeho slova v bug_reports.
 

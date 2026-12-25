@@ -53,8 +53,8 @@
 // VLASTNÍ .rod — runa dne (2026-11-15): jen rozvržení obalu pod nápisem RÚNAR a stavu v okně; uvnitř stávající komponenty
 // VLASTNÍ .nad — stav proužku #hero-down-mimo v ostatních záložkách: výška 0, leží přes obsah, ať jeho objevení po sjetí nic neposune (2026-11-03, be8d2237)
 // VLASTNÍ .vt .vt-lepi .vt-hraje .vt-p .vt-p1 .vt-p2 .vt-p3 .vt-p4 .vt-p5 .vt-p6 .vt-p7 .vt-p8 .vt-p9 .vt-norns .vt-kriz .vt-horseshoe .vt-yggdrasil .vt-misto — tvar výkladu nad textem, za hlasu přilepený a zmenšený se svítícím kamenem a místem (varianta D, owner 2026-12-19, hlášení 7a9be37d); rozmístění jako sloty tahu, žádná komponenta tvar nenese
-// VLASTNÍ .uvod — úvodní obrazovka 2026-12-25 (owner T-17): třída na <html>, jen skrývá zbytek appky, dokud není načtená; nic nekreslí
-// VLASTNÍ .uvod-konec — tatáž obrazovka, 0,6 s při odkrytí (prolnutí)
+// VLASTNÍ .uvod .u-foto .u-jmeno .u-zbytek .u-runa .u-hned — úvodní obrazovka (owner T-17, T-22): třídy na <html>, jen pořadí, v jakém se appka odkryje
+// VLASTNÍ .u-mluvi .u-slovo — věta, kterou Rúnar „říká“ po slovech; jen během úvodu, pak zmizí z DOM
 //
 // PRAVIDLA, KTERÁ KONTROLA HLÍDÁ:
 //   A) každá třída z tabulky v runar-reader.css existuje (soupis nehnije)
