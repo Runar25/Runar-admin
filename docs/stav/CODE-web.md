@@ -6,7 +6,7 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- **Písmo Literata** (DECISIONS 2026-12-25 (7)): web je v repu upravený a NENASAZENÝ, zadání pro appku `docs/inbox/2026-12-25-literata/README.md`. Až bude appka
+- **Písmo Literata** (DECISIONS 2026-12-25 (7)): web je v repu upravený a NENASAZENÝ, zadání pro appku `docs/nahledy/2026-12-25-literata/README.md`. Až bude appka
   živá: `web_nasad.py`, ověřit všechny stránky EN i IS, pak dát vědět, že Cormorant smí z `v2/fonts/` pryč. Náhledy `docs/nahledy/2026-12-25-pismo-cteni*.html`.
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
