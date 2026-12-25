@@ -1236,6 +1236,11 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
   *(vede CODE-v4, prověřeno 2026-12-21: platí; patří ke kartě návratu `kostra-v4/navrat.md` (deník), spouštěč = V4 do produkce; samo pole v appce pak udělá CODE-tune)*
 
+### Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-25, CODE-tune; hotové: 77788a21)
+- [ ] **b4e7e933 — start appky postupně, jako by mluvil Rúnar:** návrh a měření v `docs/eval/2026-12-25-start-appky/README.md`, čeká na ownera (T-22, T-23); bez výběru nic neměnit.
+- [ ] **1de2683d — islandská vazba ve čtení (v974):** „þess að sjást enn?“ → „þess að það sjáist enn?“; věta od modelu, sledovat, jestli se vrací.
+- [ ] **322156bc, 1e9ecdd1 — Kenaz (v974), Pro CODE-v4:** dráždění, které se neřeší, narůstá; konvice jako symbol naléhavosti a směr pro 4. větu (rozhodnout se ve chvíli naléhavosti není samozřejmé). Jeho slova v bug_reports.
+
 ### Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-17, CODE-read V4; hotové: a90168bb)
 - [x] ✅ *(opraveno 2026-12-17 54f8ddf — e-mail a čas žádosti v zařízení na dobu platnosti kódu, po načtení okno u políčka, políčko i při čekání, „kód vypršel“ z času, věta o spamu EN + IS · ověřeno 2026-12-17: prohlížeč lokálně s podvrženým odesláním (nové načtení → políčko s fokusem, špatný / prošlý kód, zpět, prošlý po startu) a `verify_prihlaseni_kodem.js` 9 stavů)* **Přihlášení kódem: tester se nedostal dovnitř** (8a780beb, 2026-12-17 12:56). Ověřeno v DB: účet ze seznamu testerů si v 12:48:23 vyžádal kód, kód zůstal
   nepoužitý a žádné přihlášení nevzniklo. Poslední úspěšné přihlášení kódem kohokoli je z týdne 2026-11-09, takže nic novějšího nedokládá, že cesta

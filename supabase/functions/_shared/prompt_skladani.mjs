@@ -1855,7 +1855,7 @@ const UI_TEXT = {
     // Teach tab
     teach_select_lbl:   'ᚠ VELJA RÚNU',
     teach_select_note:  'Veldu rún. Rúnar mun tala beint til þess sem dregur hana — í núverandi tungumáli.',
-    rune_none:          'Engin rúna valin.',
+    rune_none:          'Engin rún valin.',
     teach_speak_lbl:    '✦ RÚNAR TALAR',
     invoke_btn:         '↯ LÁTUM RÚNAR TALA',
     runar_speaks:       'RÚNAR TALAR',
@@ -2140,7 +2140,7 @@ const UI_TEXT = {
     name_known_untraced: 'Rúnar þekkir þetta nafn, en hefur ekki rakið rætur þess.',
     name_no_norse_from: 'Rúnar sér enga norræna rót í þessu nafni — það á rætur að rekja til {origin}.',
     name_lore_intro:    'Lífsrúnin þín kemur frá deginum sem þú fæddist. Nafnið er annar þráður — Rúnar getur litið á það, og segir hreint út ef það ber ekkert norrænt.',
-    tree_rs_teaser:     'Þessi rúna er rótin undir öllu sem þú ert — hún hefur verið þín frá fæðingu. Rúnar les enga framtíð úr henni; hann hjálpar þér að muna hana.',
+    tree_rs_teaser:     'Þessi rún er rótin undir öllu sem þú ert — hún hefur verið þín frá fæðingu. Rúnar les enga framtíð úr henni; hann hjálpar þér að muna hana.',
     life_rune_free:   'Fr\u00edtt',
     tree_rs_balance:    'spár:',
     tree_rs_free_line:  '{casts} fyrir venjulegar dregnar rúnir',   // 2026-10-10: viz EN; znění beze změny
