@@ -353,7 +353,9 @@ PRIPADY = [
  ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_mapa.json', 'replace', '"pravidla": ["§30"],', '"pravidla": ["§99"],'),
  # 2026-11-25 (CODE-read, audit paměti): nový lab musí dosáhnout na RUNAR_DESIGN „Slova“ — oblast „text pro model“ bez docs/eval/** musí padnout
  ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_mapa.json', 'replace', '"cesty": ["docs/eval/**", "docs/kostra/**"],', '"cesty": ["docs/kostra/**"],'),
- ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "    for m in LRE.finditer(data):", "    for m in []:"),
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "        out['lane'] = _lane_v(data)", "        out['lane'] = None"),
+ # 2026-12-25 (CODE-tune, hlásil CODE-read): lane z příkladu v CLAUDE.md, ne z vlastního příkazu → musí padnout
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "        if b'\"type\":\"assistant\"' in radek and b'\"type\":\"tool_use\"' in radek:", "        if True:"),
  # 2026-11-25 (CODE-read): hlídač API — dva pokusy jedním příkazem a slova se známým účinkem musí zastavit
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-api-guard.py', 'replace', "if prikaz.count('RUNAR_API_ANO=') > 1:", "if False:"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-api-guard.py', 'replace', "    for w in slova:", "    for w in []:"),
@@ -566,7 +568,7 @@ PRIPADY = [
  # 2026-12-17 (CODE-tune, 8a780beb): přihlášení jinou cestou musí čekající kód smazat — bez toho kontrola padne
  # přihlášení drží (CODE-tune 2026-12-25): účet až po odpovědi serveru · 429 zase smaže relaci · úvodní obrazovka hned pryč · chyby z kořene
  # adresy cizí → musí spadnout; komentář navíc nesmí
- ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', '  currentUser = _ulozenyUcet();\n', '  currentUser = null;\n'),
+ ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', '  currentUser = _ulozenyUcet();', '  currentUser = null;'),
  ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-app.js', 'replace', 'r.status === 429 || ', ''),
  ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-reader.html', 'replace', 'MIN = 1000, MAX = 3000', 'MIN = 0, MAX = 0'),
  ('chyti', 'verify_prihlaseni_drzi.js', 'v2/runar-client-errors.js', 'replace', 'if (u.origin !== location.origin) return null;', 'if (u.pathname.indexOf("/v2/") < 0) return null;'),

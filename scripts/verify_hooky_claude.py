@@ -287,7 +287,9 @@ def over(d):
         dlouhe = [{'type': 'user', 'message': {'role': 'user', 'content': ('%d. ano, ' % i) + 'slovo ' * 900}} for i in range(14)]
         dlouhe += [{'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'name': 'Bash', 'input': {
                     'command': "git -c user.name='CODE-read' commit -F m.txt -- x"}}]}},
-                   {'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': 'Výsledek. ' * 40 + '\n\n18. Mám to udělat takhle?'}]}}]
+                   {'type': 'assistant', 'message': {'content': [{'type': 'text', 'text': 'Výsledek. ' * 40 + '\n\n18. Mám to udělat takhle?'}]}},
+                   # 2026-12-25: CLAUDE.md v přepisu s příkladem cizí lane — nesmí přebít lane z vlastního příkazu
+                   {'type': 'attachment', 'attachment': {'content': "`git -c user.name='CODE-tune' commit -F <msg> -- <cesty>`"}}]
         t = tempfile.NamedTemporaryFile('w', suffix='.jsonl', delete=False, encoding='utf-8')
         t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in dlouhe)); t.close(); soubory.append(t.name)
         r = py(d, 'runar-context.py', {'session_id': SID, 'transcript_path': t.name, 'source': 'compact'})

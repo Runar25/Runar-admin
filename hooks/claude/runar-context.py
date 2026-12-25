@@ -79,6 +79,18 @@ def _je_sum(txt):
 _LANE_RE = re.compile(r"user\.name=\\?['\"]?(CODE-(?:tune|read|v4|tree|web|dverg))|commit_vlastni\.py\s+(?:uprav|commit|pridej)\s+(CODE-(?:tune|read|v4|tree|web|dverg))")
 
 
+def _lane_v(data):
+    """Lane z posledního PŘÍKAZU, který session sama spustila. Do 2026-12-25 platil poslední výskyt kdekoli v přepisu: Claude Code do něj
+    ukládá i CLAUDE.md a jeho příklad „user.name='CODE-tune'“ přiřadil lane CODE-tune i s jejím dalším krokem session Runar-read."""
+    lane = None
+    for m in re.finditer(_LANE_RE.pattern.encode('utf-8'), data):
+        konec = data.find(b'\n', m.end())
+        radek = data[data.rfind(b'\n', 0, m.start()) + 1:konec if konec >= 0 else len(data)].replace(b'": "', b'":"')
+        if b'"type":"assistant"' in radek and b'"type":"tool_use"' in radek:
+            lane = (m.group(1) or m.group(2)).decode('ascii')
+    return lane
+
+
 def precti_prepis():
     """Jeden pruchod prepisem (muze mit stovky MB): zpravy ownera, moje posledni zprava, lane. json.loads jen na radcich, ktere jsou potreba."""
     cesta = _prepis_cesta()
@@ -90,7 +102,6 @@ def precti_prepis():
     # Zpravy staci z konce prepisu (poslednich OKNO bajtu); lane z celeho souboru jednim regexem nad bajty (bez deleni na radky).
     # Cteni celych 300 MB trva ~4 s (disk), proto jen konec; cely soubor jen jednou, kdyz lane jeste neni v cache.
     OKNO = 40 * 1024 * 1024
-    LRE = re.compile(_LANE_RE.pattern.encode('utf-8'))
     with io.open(cesta, 'rb') as f:
         f.seek(0, 2)
         vel = f.tell()
@@ -98,12 +109,10 @@ def precti_prepis():
         data = f.read()
         if vel > OKNO:
             data = data[data.find(b'\n') + 1:]
-        for m in LRE.finditer(data):
-            out['lane'] = (m.group(1) or m.group(2)).decode('ascii')
+        out['lane'] = _lane_v(data)
         if not out['lane'] and vel > OKNO and not lane_z_cache():
             f.seek(0)
-            for m in LRE.finditer(f.read()):
-                out['lane'] = (m.group(1) or m.group(2)).decode('ascii')
+            out['lane'] = _lane_v(f.read())
     if True:
         for bl in data.split(b'\n'):
             if b'"isSidechain":true' in bl:
