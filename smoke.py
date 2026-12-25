@@ -195,6 +195,8 @@ _pred(['node', os.path.join(ROOT, 'scripts', 'verify_zakazy_cesty.js')], capture
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_zakazy_cesty.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_payback_pricing.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_payback_pricing.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_kostra_v4.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_kostra_v4.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_el_historie.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_ceny_server.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_ops_souhrn.js')], capture_output=True, text=True, encoding='utf-8')
@@ -1137,6 +1139,14 @@ r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_pravidla_textu.js')], ca
 r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_pravidla_textu.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'pravidla pro texty').strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
+
+# 2026-12-25 (CODE-v4, owner „Ano, postav“): kostra V4 — platný řádek karty jen s ownerovým „ano“ (scripts/utils/ano.py). Kontrola kostry do
+# té doby ve smoke neběžela sama, jen přes útoky v protipříkladech, a ty pouští jen útoky na změněné soubory.
+print('\n KOSTRA V4 (verify_kostra_v4.js)')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_kostra_v4.js')], capture_output=True, text=True, encoding='utf-8')
+r2 = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_kostra_v4.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r2.stdout + r.stdout + r.stderr + r2.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'kostra V4').strip(), r.returncode == 0 and r2.returncode == 0, '\n'.join(radky[:-1]) if (r.returncode or r2.returncode) else '')
 
 # 2026-12-16 (CODE-tune, owner H172: „chci, aby bylo jen jedno místo, které ukazuje na to, co je pravda … nechci, aby čerpal z dokumentů,
 # co pro to nejsou určené“): balíček zdrojů (scripts/utils/zdroje.js) z tabulky v kostra/KOSTRA.md — zdroje existují, ✅ v heslech nese ownera.
