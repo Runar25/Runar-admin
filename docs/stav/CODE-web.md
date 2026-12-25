@@ -1,13 +1,13 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-25 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-6
+**Poslední číslo otázky:** W-7
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
 - **Písmo čtení** (zadání Gemini, owner 2026-12-25 *„napred by jsi je tu navrhl az je schavalim tak je udelame“*): náhled `docs/nahledy/2026-12-25-pismo-cteni.html`
-  (skládá `.build.js` vedle). Do W-6 se v appce nic nemění; po schválení materiál pro `v2/` (CODE-tune), písma hostovat u nás (DECISIONS 2026-10-10 (32)).
+  (skládá `.build.js` vedle). Druhý náhled s výběrem ownera, dvěma zlatými a webem: `2026-12-25-pismo-cteni-2.html`. Do W-7 se v appce ani na webu nic nemění; po schválení materiál pro `v2/` (CODE-tune), písma hostovat u nás (DECISIONS 2026-10-10 (32)).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd: až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
@@ -24,12 +24,13 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-6** (2026-12-25, písmo čtení) Schvaluješ sloupec 2 (Literata bez kurzívy, Cinzel a barvy zůstávají, ovládání „Aa“)?
+- **W-7** (2026-12-25, písmo appky i webu) Udělat variantu A (dnešní zlatá) v appce i na webu, včetně stažení písma Literata?
 
 ## Zodpovězeno
+- (2026-12-25) W-6: „libi se mi tvoje navigace, vetsi text runy. gemini text, tvoje tlacitka. co zlata barva? tvoje je mnohem vyraznejsi. jinak web se bude
+  muset predelat aby to vsechno ladilo“ → navigace, jméno runy a tlačítka ze sloupce 2, text čtení ze sloupce 3 (Literata, #E6E2D8); zlatá a web = W-7.
 - (2026-12-24) W-5: opravit šest nálezů auditu vzhledu? „ano, oprav všech šest věcí“ → web 2e9e9d9, appka 91554c3 (CODE-tune), obojí ověřeno naživo.
   Neviděno: hotové čtení, plný deník, životní runa, strom (bez přihlášení).
 - (2026-12-22) W-1: odkazy na TikTok a YouTube v patičce čekají s celými sítěmi (*„vubec na tom nedelame“*); vrátit se k nim s prvním videem.
 - (2026-12-22) W-3, W-4: prověrka zastavena bezpečnostním filtrem, nedokončená → `docs/eval/2026-12-22-bezpecnost/README.md`; místo ní Security Advisor (0 chyb).
-- (2026-12-22) W-2: „smaz i zkusebni stranku s ikonami“ → smazáno z webu, originály ikon ve `v2/assets/`.
 - (2026-12-22) Vést web i schránku a přidat strukturovaná data: „ano, ved web i schranku a pridej strukturovana data“ → DECISIONS 2026-12-22 (2).
