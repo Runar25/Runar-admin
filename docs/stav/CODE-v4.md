@@ -18,6 +18,7 @@
 - Verze textu vychází z poslední povedené a mění jednu věc; před psaním přečíst registr k vrstvě (H219, H244).
 - Výklady: žádný text není schválený; jeho nepředložený směr „popsat ho z vice stran runy … nebo to rict az na konci“ (12-23); předávka oddíl 3.
 - Isa a Tiwaz nemají schválené sféry: obrazy ani čtení až po nich.
+- **Kenaz, dvě jeho hlášení z appky (bug_reports 322156bc, 1e9ecdd1, 12-22), přečíst celá před prací na Kenazu; nápady, ne rozhodnutí:** smí Kenaz nést drobné dráždění, které neřešené narůstá? · konvice = symbol naléhavosti, do kterého si člověk dosadí své; 4. věta by mohla mluvit o volání naléhavosti proti dokončení myšlenky (on: surový návrh).
 
 ## Otázky ownerovi
 - **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo?
