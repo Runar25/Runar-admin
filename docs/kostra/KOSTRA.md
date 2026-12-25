@@ -77,7 +77,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD08** slovo významu jako štítek („Disruption can…“) ← zdroj = jen slovo (pokus P06) · poučení · vzniká: pokyn
 - **VD12** slovo z hlavičky doslova ve čtení („the thing whose meaning waits sealed“) ← sol bere vstup doslova (hlavička „focus on: …“) (RUNAR_DESIGN.md „Slova, která dáváme modelu“) · poučení · vzniká: pokyn · hlášení 1 (posl. 2026-12-02)
 - **VD28** obraz v bance posouvá význam runy jinam (čepel u Kenaz, chléb jako sdílení u Fehu) ← obraz napsaný mimo známý smysl runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 2 (posl. 2026-09-22)
-- **VD29** z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo slovníková, neplyne z obrazu ← věta esence („what the rune does“) a slovo významu bez vazby na to, co obraz ukazuje (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 16 (posl. 2026-12-09)
+- **VD29** z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo slovníková, neplyne z obrazu ← věta esence („what the rune does“) a slovo významu bez vazby na to, co obraz ukazuje (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 17 (posl. 2026-12-22)
 
 Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P06 (čeká na ownera) · P11 (přijato) · P14 (čeká na ownera) · P15 (čeká na ownera) · P20 (čeká na ownera) · P22 (připraveno) · P23 (poučení) · P24 (poučení)
 
@@ -134,7 +134,7 @@ Měření:
 
 Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu C):
 - **VD18** „Where in your life …“ na začátku každé otázky ← model si šablonu vytvoří sám (pokus P04) · otevřené · vzniká: model · hlášení 1 (posl. 2026-12-03)
-- **VD32** konec nic neříká nebo jen opakuje obraz ← tvar konce bez vazby na význam runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 4 (posl. 2026-12-04)
+- **VD32** konec nic neříká nebo jen opakuje obraz ← tvar konce bez vazby na význam runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 5 (posl. 2026-12-22)
 
 Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P11 (přijato) · P17 (čeká na ownera) · P23 (poučení) · P24 (poučení)
 
@@ -170,11 +170,11 @@ Pokusy na této části: P07 (v produkci)
 
 ## Registr vad (hlášení → vada: docs/kostra/hlaseni.json; `node scripts/verify_kostra.js --vady`)
 
-Hlášení celkem 381: k vadě čtení 98, mimo čtení 283 (UI 81, chvála 76, islandština 25, chyba appky 23, texty appky 19, runa dne 15, jiné 12, návrh 4, hlas 4, výklady 4, spready 3, model 3, popis runy 2, dotaz 2, upozornění 2, nejasné 1, krize 1, pokyn ownera, ne vada čtení 1, pochvala, bez vady 1, přihlášení 1, UI výkladu 1, nápad k heslu Ansuz 1, hlaseni 1).
+Hlášení celkem 386: k vadě čtení 100, mimo čtení 286 (UI 83, chvála 76, islandština 25, chyba appky 23, texty appky 19, runa dne 15, jiné 12, návrh 4, hlas 4, výklady 4, spready 3, model 3, popis runy 2, dotaz 2, upozornění 2, nejasné 1, krize 1, pokyn ownera, ne vada čtení 1, pochvala, bez vady 1, přihlášení 1, UI výkladu 1, nápad k heslu Ansuz 1, hlaseni 1, islandstina 1).
 
 | vada | část | vzniká | stav | hlášení | poslední | po opravě |
 |---|---|---|---|---|---|---|
-| VD29 z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo  | K2 | pokyn | otevřené | 16 | 2026-12-09 | — |
+| VD29 z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo  | K2 | pokyn | otevřené | 17 | 2026-12-22 | — |
 | VD30 oblast se s obrazem tluče, stojí doslova jako štítek, promítne se jen  | K3 | kombinace | otevřené | 16 | 2026-11-19 | — |
 | VD26 slabý, rozporný nebo nesrozumitelný obraz v bance | K1 | banka | otevřené | 10 | 2026-12-08 | — |
 | VD23 detail navíc, který nenese význam a mate | K1 | pokyn | otevřené | 8 | 2026-12-01 | — |
@@ -184,8 +184,8 @@ Hlášení celkem 381: k vadě čtení 98, mimo čtení 283 (UI 81, chvála 76, 
 | VD35 Ask nekonkrétní: věc nepojmenuje, málo možností výkladu | K6 | ask | otevřené | 6 | 2026-09-26 | — |
 | VD36 Ask vysvětluje, že runa byla tažená a ne životní, místo vztahu run | K6 | ask | otevřené | 6 | 2026-10-06 | — |
 | VD04 šeď a počasí v každé scéně | K1 | pokyn | vyřešeno 2026-09-19 | 5 | 2026-10-07 | ⚠ 5 |
+| VD32 konec nic neříká nebo jen opakuje obraz | K4 | pokyn | otevřené | 5 | 2026-12-22 | — |
 | VD34 Ask opakuje čtení nebo otázku místo vysvětlení | K6 | ask | otevřené | 5 | 2026-11-03 | — |
-| VD32 konec nic neříká nebo jen opakuje obraz | K4 | pokyn | otevřené | 4 | 2026-12-04 | — |
 | VD02 převyprávění celého obrazu | K1 | banka | otevřené | 3 | 2026-11-24 | — |
 | VD15 tvrzení o životě čtenáře | K3 | pokyn | vyřešeno 2026-08-21 | 3 | 2026-10-08 | ⚠ 3 |
 | VD24 úhel míří na část, kterou obraz nemá | K1 | kombinace | otevřené | 3 | 2026-12-02 | — |

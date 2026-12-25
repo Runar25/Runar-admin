@@ -2501,6 +2501,40 @@
    "datum": "2026-12-24",
    "verze": "v984",
    "mimo": "hlaseni"
+  },
+  {
+   "id": "77788a21",
+   "datum": "2026-12-22",
+   "verze": "v974",
+   "mimo": "UI"
+  },
+  {
+   "id": "b4e7e933",
+   "datum": "2026-12-25",
+   "verze": "v985",
+   "mimo": "UI"
+  },
+  {
+   "id": "1de2683d",
+   "datum": "2026-12-22",
+   "verze": "v974",
+   "mimo": "islandstina"
+  },
+  {
+   "id": "322156bc",
+   "datum": "2026-12-22",
+   "verze": "v974",
+   "vady": [
+    "VD29"
+   ]
+  },
+  {
+   "id": "1e9ecdd1",
+   "datum": "2026-12-22",
+   "verze": "v974",
+   "vady": [
+    "VD32"
+   ]
   }
  ]
 }
