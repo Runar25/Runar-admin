@@ -1,15 +1,15 @@
 # CODE-v4 — stav
-**Aktualizováno:** 2026-12-24 · **Téma:** kostra V4 a vše kolem V4; od 24. 12. i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
+**Aktualizováno:** 2026-12-25 · **Téma:** kostra V4 a vše kolem V4; od 24. 12. i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
 **Poslední číslo otázky:** V-41
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; jejích šest vět platí hned.
+- **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; šest vět se do CLAUDE.md zapíše až po týdnu (DECISIONS 2026-12-25 (1)).
 - **Napřed postavit kontrolu „ano“** (naprava.md krok 2: platný řádek karty jen s větou, kterou jsem ownerovi ukázal pod číslem, a jeho „ano“); zatím není.
 - **V nové konverzaci:** krok 3 nápravy — ukázat ownerovi po deseti řádky, které potřebuje jedno čtení (karta single a to, na čem stojí), a po jeho ano z nich napsat jedno čtení na zkoušku.
-- CODE-tune převzal (ownera se ptá jako T-21, neptat se znovu): napřed krok 1, šest vět až po týdnu (naprava.md, kritika 7). Den nasazení pošle; po týdnu od něj změřit `mereni_napravy.py`.
+- **Krok 1 běží od 2026-12-25** (CODE-tune, vypínač `hooks/claude/mene-textu.json`). Změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26` (25. 12. je smíšený den), výsledek a další krok předložit ownerovi. Cíle: naprava.md krok 1.
 - Karty: 74 řádků bez jeho slov je 🔶 proposal (commit 93e8993), 82 z jeho slov zůstává ✅ do svého tématu.
 - **Owner stop (12-23): žádná jiná čtení ani zkoušky** do té zkoušky.
 - **Do 27. 12.:** týdenní měření zavedené změny z 20. 12. (kontrola systému, oddíl 8.3).

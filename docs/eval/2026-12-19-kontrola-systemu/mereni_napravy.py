@@ -7,10 +7,12 @@ D = os.path.join(os.path.expanduser("~"), ".claude", "projects", "C--Users-zkuku
 OD = sys.argv[1] if len(sys.argv) > 1 else "2026-12-20"
 DO = sys.argv[2] if len(sys.argv) > 2 else "9999-12-31"
 HLAVY = [("runa", "RUNA VE ZPRÁVĚ"), ("pamet", "PRAVIDLA Z PAMĚTI K TÉHLE"), ("uzvime", "CO UŽ K TÉHLE"), ("kostra", "KOSTRA V4 K TOMU"),
-         ("zmeny", "ZMĚNA SYSTÉMU"), ("dotyk", "PŘIPOMENUTÍ"), ("karta", "KARTA SESSION")]
+         ("zmeny", "ZMĚNA SYSTÉMU"), ("vada", "VADA V MÉ MINULÉ"), ("dotyk", "PŘIPOMENUTÍ"), ("karta", "KARTA SESSION")]
 
 
 def bloky(s):
+    if s.startswith("Platí tu: "):   # připomínka při dotyku od 2026-12-25 (jen odkaz)
+        return [("dotyk", len(s))]
     poz = sorted((s.find(h), k) for k, h in HLAVY if h in s)
     if not poz:
         return [("jine", len(s))]

@@ -1,6 +1,6 @@
 # Jedna náprava, verze 2 (CODE-v4, 2026-12-24)
 
-**Stav:** schváleno ownerem 2026-12-24 (H245, *„Ano, platí“*). Provedené: řádky karet bez ano označené jako návrh. Krok 1 a věty do CLAUDE.md nastavuje CODE-tune. Rozhodnutí: `RUNAR_DECISIONS.md` 2026-12-24 (6).
+**Stav:** schváleno ownerem 2026-12-24 (H245, *„Ano, platí“*). Provedené: řádky karet bez ano označené jako návrh. **Krok 1 zapnutý 2026-12-25** (CODE-tune, commit 75416e4, `RUNAR_DECISIONS.md` 2026-12-25 (1); vypínač `hooks/claude/mene-textu.json`): měří se od 26. 12. do 2027-01-01. Věty do CLAUDE.md až po měření. Rozhodnutí: `RUNAR_DECISIONS.md` 2026-12-24 (6).
 **Zadání:** owner 2026-12-24 *„udelej z toho celistvou napravu!“* a k verzi 1 *„podrob to kritice, slava a silna mista! jde to jeste lepe? udelej!“*.
 Verze 1 je v gitu (commit 94cbc20). Měření a dřívější návrhy: [proč to brzdí](../2026-12-24-proc-to-brzdi/README.md) ·
 [pravidla po jednom](pravidla-po-jednom.md) · [kontrola systému](README.md). Čísla níž skládá `mereni_napravy.py` (přepisy od 20. 12.).
