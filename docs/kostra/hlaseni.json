@@ -2495,6 +2495,12 @@
    "datum": "2026-10-16",
    "verze": "v696",
    "mimo": "UI"
+  },
+  {
+   "id": "659b3fef",
+   "datum": "2026-12-24",
+   "verze": "v984",
+   "mimo": "hlaseni"
   }
  ]
 }
