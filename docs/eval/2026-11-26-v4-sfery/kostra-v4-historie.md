@@ -635,6 +635,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
      (2026-12-25, odpověď na otázku, zda postavit kontrolu, která bez jeho „ano“ neuzná řádek za platný): *„Ano, postav“*
 248. **Návrhy textů pro Rúnara se ukazují jen anglicky; česky je jen hovor mezi námi**
      (2026-12-25, po otázce, zda mu ukázat prvních pět vět o čtení, a po účtence s českou větou v kontrole): *„navrhy se delaji jen anglicky! mi komunikujeme cesky, ale texty pro runara anglictky. tim nerikam nic noveho.“*
+249. **Stín runy měla nést třetí věta; u svých slov chce vidět, na co je říkal, a stavbu čtyř vět na skutečných čteních, ne na abstraktních řádcích** (2026-12-26, k pěti anglickým větám a k jeho starším slovům u nich): *„kdyz jsem naposledy resit stin runy tak jsme zjistili, ze to mela obsahovat 3 veta, ale uplne ti to z toho vypadlo.“* · *„tim, ze mi napises co jsem rekl bez toho na co jsem to rekl, ja samozrejme vubec nevim co ta moje poznamka znamena.“* · *„nemam nic hmatatelneho. je to pro ne abstraktni a memuzu rict tohle ano a tohle ne.“*
 
 ## 3. Jádro (platí pro všechno ve V4)
 | id | zásada |

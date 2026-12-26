@@ -3265,6 +3265,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H249": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-26 v session 009e0353, celá; reaguje na tabulku pěti anglických vět a na jeho starší slova vypsaná pod nimi bez souvislosti.",
+   "vyklad": "Instruction and correction. Sentence 3 of a reading is where the shadow of the rune belongs (whether always is still open). A proposal is shown to the owner on real readings he has judged, sentence by sentence, and any older words of his are shown together with what he was reacting to.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "2e39ca838446",
+    "kde": [
+     "2026-12-26 03:00 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   },
+   "otazka": "„vubec nevim co ta moje poznamka znamena“ není nejistota o pokynu: říká, že starou větu bez souvislosti nepozná. Otevřené zůstává jen, zda stín vždycky (V-44)."
   }
  }
 }
