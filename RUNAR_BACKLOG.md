@@ -364,7 +364,8 @@ Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Z
   probuzení spadl bez jediného čitelného řádku (`FATAL` ani `psql: error:` neprojde), druhý prošel.
   ✅ *(CODE-web 2026-11-19, owner „7. udělej to ty“, DECISIONS 2026-11-19 (2))* projekt probuzen, zkouška `--mesicni` 9/9 OK. Do opravy
   skriptu projekt probouzí denní úloha runar-schranka (`scripts/ulohy/schranka.md`).
-  *(úklid 2026-12-21: platí — uspaný projekt zatím probouzí denní úloha runar-schranka, oprava v `obnova_db.js` zbývá (provoz); vede CODE-tune)*
+  ✅ *(CODE-tune 2026-12-26, údržba)* `--mesicni` si projekt napřed probudí a počká, až databáze přijme spojení; neprobudí-li se, hlásí
+  „test project paused“ a filtr chyb pouští i `FATAL` a `psql: error:`. Běh 2026-12-14 ráno na tom spadl podruhé (odpoledne ručně OK).
 - [ ] **Heslo záloh v příkazové řádce** *(CODE-web 2026-11-23)*: `zaloha_db.js`, `zaloha_konverzaci.js` a `obnova_db.js` dávají
   7z heslo jako argument `-p<heslo>` — vidí ho každý proces téhož uživatele a 2026-11-23 se tak dostalo do přepisu session CODE-web
   (výpis běžících procesů při kontrole zálohy). Riziko je místní, archivy na Drivu zůstávají šifrované. Oprava: předat heslo 7z jinak

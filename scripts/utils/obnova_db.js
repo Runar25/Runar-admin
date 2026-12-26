@@ -81,9 +81,25 @@ function pribyloJen(prod, kopie) {
   return Object.keys(p).length === Object.keys(k).length && Object.keys(p).every((t) => t in k && k[t] <= p[t]);
 }
 
+// Uspaný zkušební projekt (Free, po týdnu bez provozu) napřed probudit: 2026-11-16 i 2026-12-14 na něm měsíční zkouška spadla a ranní e-mail
+// hlásil „cleanup failed“, ač kopie žádná nevznikla. Token ani adresu skript nevypisuje; umí jen zkušební projekt.
+function probud() {
+  try {
+    execFileSync('powershell', ['-NoProfile', '-File', path.join(__dirname, 'probud_zkusebni_projekt.ps1'), '-Probud', '-CekejMinut', '15'], { stdio: 'inherit', timeout: 20 * 60000 });
+  } catch (e) { return false; }
+  for (let i = 0; i < 10; i++) {   // hned po probuzení databáze ještě chvíli nepřijímá spojení (2026-11-19)
+    try { sql(CIL_URL, 'select 1'); return true; } catch (e) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 30000); }
+  }
+  return false;
+}
+
 function main() {
   if (process.argv.includes('--vycistit')) return vycistit();
   const mesicni = process.argv.includes('--mesicni');
+  if (mesicni && !probud()) {
+    hlasVysledek({ ok: false, chyba: 'test project paused' });
+    console.error('STOP: zkušební projekt neběží a nepodařilo se ho probudit (scripts/utils/probud_zkusebni_projekt.ps1)'); process.exit(1);
+  }
   if (mesicni && Number(sql(CIL_URL, "select count(*) from pg_tables where schemaname='public'")) > 0) vycistit();
   if (Number(sql(CIL_URL, "select count(*) from pg_tables where schemaname='public'")) > 0) {
     console.error('STOP: ve zkušebním projektu už jsou tabulky — napřed `node scripts/utils/obnova_db.js --vycistit`.'); process.exit(1);
@@ -126,7 +142,7 @@ function main() {
 // Chyby bez adresy databáze: execFileSync vrací celý příkaz psql i s připojovacím řetězcem (v něm heslo) — 2026-10-18 se tak dostal do výstupu.
 try { main(); } catch (e) {
   const zprava = String((e.stderr || '') + '\n' + (e.message || e)).replace(/postgres(ql)?:\/\/\S+/g, '<url>').split('\n')
-    .filter((l) => /ERROR|DETAIL|HINT|CONTEXT|STOP|Error:/.test(l)).slice(0, 8).join('\n');
+    .filter((l) => /ERROR|FATAL|DETAIL|HINT|CONTEXT|STOP|[Ee]rror:/.test(l)).slice(0, 8).join('\n');
   console.error('CHYBA obnovy (transakce vrácena, nic se nezapsalo):\n' + zprava);
   if (process.argv.includes('--mesicni')) { hlasVysledek({ ok: false, chyba: zprava.slice(0, 300) }); vycistitAHlasit(); }
   process.exit(1);
