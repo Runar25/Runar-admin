@@ -134,7 +134,11 @@ const srv = http.createServer((req, res) => {
     await cmd('Network.setBlockedURLs', { urls: ['*supabase.co*'] });   // databáze: nic se neodesílá ani nečte
     const BASE = 'http://127.0.0.1:' + srv.address().port + '/v2/';
     const stavy = [];
-    const zmer = async (jm) => { const v = await ev(MER); stavy.push({ jm, v: Array.isArray(v) ? v : null }); };
+    // 2026-12-26: text, který právě nabíhá (pozdrav v liště, 0,7 s), se měří až po doběhnutí přechodu — jinak ho kontrola chytla při průhlednosti
+    // 0,2 a zastavila push, ač je hotový plně čitelný. Rozhoduje konečná podoba; nejvýš 4 s, pak se měří, co je.
+    const DOBEH = `(async () => { for (const konec = performance.now() + 4000; performance.now() < konec;) {
+      if (!document.getAnimations().some((a) => a instanceof CSSTransition && a.playState === 'running')) return; await new Promise((r) => setTimeout(r, 50)); } })()`;
+    const zmer = async (jm) => { const v = await ev(DOBEH + '.then(() => (' + MER.trim().replace(/;$/, '') + '))'); stavy.push({ jm, v: Array.isArray(v) ? v : null }); };
     const jazyk = {};   // stránka → { en: [...], is: [...] } viditelných textů pro (B)
     const sber = async (str, l) => { const v = await ev(JAZYK); (jazyk[str] = jazyk[str] || {})[l] = Array.isArray(v) ? v : null; };
     const nacti = async (str, pripraven) => { await cmd('Page.navigate', { url: BASE + str }); await cekej(`document.readyState === 'complete' && (${pripraven})`); await sleep(600); };

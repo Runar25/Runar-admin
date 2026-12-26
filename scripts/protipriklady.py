@@ -259,6 +259,9 @@ PRIPADY = [
  # ㊽ čitelnost (2026-10-11, CODE-tune): upozornění zpět s průhledností 0,45 (2,41 : 1) · podnadpis úvodu barvou --dim (§5)
  ('chyti', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', "letter-spacing:0;color:var(--muted);line-height:1.6;}", "letter-spacing:0;color:var(--muted);opacity:0.45;line-height:1.6;}"),   # 2026-10-20: upozornění nese .fine (dřív .q-teaser-txt)
  ('chyti', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', '.hero-sub{font-size:1.12em;color:var(--muted);', '.hero-sub{font-size:1.12em;color:var(--dim);'),
+ # 2026-12-26 (CODE-tune): pozdrav nabíhá pomalu, ale končí čitelný → nesmí spadnout; pozdrav, který bledý zůstane → musí
+ ('nesmi', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', 'pointer-events:none;transition:opacity 0.7s ease;margin-right:4px', 'pointer-events:none;transition:opacity 2.5s ease;margin-right:4px'),
+ ('chyti', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', '#topbar-greeting.show{opacity:1;}', '#topbar-greeting.show{opacity:0.2;}'),
  # ㊽ (B) zaseklá angličtina: buňka tierů zase bez id · anglická věta s „Rúnar“ (její „ú“ ji nesmí pustit jako islandskou)
  ('chyti', 'verify_citelnost.js', 'v2/runar-help.html', 'replace', '<td id="tier-lbl-seeker">RUNE SEEKER</td>', '<td>RUNE SEEKER</td>'),
  ('obchazka', 'verify_citelnost.js', 'v2/runar-help.html', 'replace', '</body>', '<p>Rúnar reads the runes for you.</p></body>'),
