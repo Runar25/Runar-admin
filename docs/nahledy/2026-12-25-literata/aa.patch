@@ -1,0 +1,234 @@
+--- a/v2/runar-reader.html
++++ b/v2/runar-reader.html
+@@ -36,6 +36,16 @@
+ <link rel="preload" as="image" href="img/runar-portrait.webp" fetchpriority="high">
+ <link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-latin.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="fonts/literata-italic-latin.woff2" crossorigin>
++<script>
++// Velikost textu, kterou si člověk zvolil v „Aa“ — před prvním vykreslením, ať text po načtení neposkočí (ukládá ji aaZmen v runar-app.js)
++(function () {
++  try {
++    var p = JSON.parse(localStorage.getItem('runar_pismo') || 'null'), s = document.documentElement.style;
++    if (p && p.f >= 15 && p.f <= 21) s.setProperty('--read-size', p.f + 'px');
++    if (p && p.l >= 1.5 && p.l <= 1.9) s.setProperty('--read-line', p.l);
++  } catch (e) {}
++})();
++</script>
+ <script>
+ (function () {
+   var h = document.documentElement, konec = false, hned = false, klid = false, bezPohybu = false, UCET_MAX = 6000, MAX = 9000, mluvene = [], budik = null;
+@@ -612,6 +622,15 @@
+           <div class="reading-loading-motto" id="reading-loading-motto"></div>
+         </div>
+       </div>
++      <!-- „Aa“ (2026-12-25): velikost a řádkování Rúnarova textu, společné pro jednu runu i všechny výklady; aaPrepni v runar-app.js -->
++      <div class="aa" id="aa">
++        <button type="button" class="aa-btn" id="aa-btn" aria-expanded="false" aria-controls="aa-okno" onclick="aaPrepni()">Aa</button>
++        <div class="aa-okno" id="aa-okno" hidden>
++          <label><span id="aa-lbl-f"></span> <b id="aa-val-f"></b><input type="range" id="aa-f" min="15" max="21" step="1" oninput="aaZmen()"></label>
++          <label><span id="aa-lbl-l"></span> <b id="aa-val-l"></b><input type="range" id="aa-l" min="1.5" max="1.9" step="0.05" oninput="aaZmen()"></label>
++          <button type="button" id="aa-reset" onclick="aaZpet()"></button>
++        </div>
++      </div>
+       <!-- Reading layers (single rune) -->
+       <div class="layer1" id="single-layer1">
+         <div class="layer1-lbl" id="layer1-lbl">✦ RÚNAR SPEAKS</div>
+--- a/v2/runar-app.js
++++ b/v2/runar-app.js
+@@ -1113,6 +1113,8 @@
+   if (typeof _paintReadingHeader === 'function') _paintReadingHeader();
+   setText('layer2-lbl', t('layer2_lbl'));
+   setText('start-over-btn', t('start_over'));
++  setText('aa-lbl-f', t('aa_size')); setText('aa-lbl-l', t('aa_line')); setText('aa-reset', t('aa_reset'));
++  var _aaB = document.getElementById('aa-btn'); if (_aaB) _aaB.setAttribute('aria-label', t('aa_size'));
+   setText('opus-toggle-lbl', t('opus_toggle'));   // staticky popisek prepinace Opus 5 (jen admin ho vidi; do 2026-10-08 prepinac solu)
+   setText('img-pin-lbl', t('img_pin_lbl'));     // staticky popisek volby obrazu (jen admin ji vidi, 2026-10-06)
+   var _ipBox = document.getElementById('img-pin'); if (_ipBox) _ipBox.title = t('img_pin_title');
+@@ -2122,6 +2124,37 @@
+ // ── OKNA: Esc a klik mimo zavřou vždy (2026-10-20, CODE-read jednotný vzhled §1 „Okno“) ──
+ // Do té doby každé okno jinak: Esc jen Where to start a Walk with Rúnar, klik mimo jen tři okna, přihlášení ani jedno.
+ // Souhlas testera tu schválně není — souhlas je podmínka, zavře se jen svým ✕. Okno se jménem: zavřít = „Continue without a name“.
++// „Aa“ u čtení (2026-12-25, DECISIONS 2026-12-25 (7)): velikost a řádkování Rúnarova textu v celé appce (--read-size, --read-line na <html>).
++// Pamatuje si to telefon; před vykreslením to nasadí skript v hlavičce runar-reader.html. Výchozí hodnoty vlastní runar-reader.css (:root).
++var AA_KLIC = 'runar_pismo';
++function _aaUkaz() {
++  var s = getComputedStyle(document.documentElement), f = parseFloat(s.getPropertyValue('--read-size')), l = parseFloat(s.getPropertyValue('--read-line'));
++  document.getElementById('aa-f').value = f; document.getElementById('aa-l').value = l;
++  setText('aa-val-f', f + ' px'); setText('aa-val-l', String(l));
++}
++function aaPrepni(zavri) {
++  var o = document.getElementById('aa-okno');
++  o.hidden = zavri === true || !o.hidden;
++  document.getElementById('aa-btn').setAttribute('aria-expanded', String(!o.hidden));
++  if (!o.hidden) _aaUkaz();
++}
++function aaZmen() {
++  var p = { f: +document.getElementById('aa-f').value, l: +document.getElementById('aa-l').value }, s = document.documentElement.style;
++  s.setProperty('--read-size', p.f + 'px'); s.setProperty('--read-line', p.l);
++  try { localStorage.setItem(AA_KLIC, JSON.stringify(p)); } catch (e) {}
++  _aaUkaz();
++}
++function aaZpet() {
++  var s = document.documentElement.style;
++  s.removeProperty('--read-size'); s.removeProperty('--read-line');
++  try { localStorage.removeItem(AA_KLIC); } catch (e) {}
++  _aaUkaz();
++}
++document.addEventListener('keydown', function (e) {
++  if (e.key === 'Escape' && !document.getElementById('aa-okno').hidden) { aaPrepni(true); document.getElementById('aa-btn').focus(); }
++});
++document.addEventListener('click', function (e) { if (!document.getElementById('aa-okno').hidden && !e.target.closest('#aa')) aaPrepni(true); });
++
+ var OKNA_ZAVRI = {
+   'auth-modal': function () { closeAuthModal(); },
+   'wts-modal': function () { closeWhereToStart(false); },
+--- a/v2/runar-translations.js
++++ b/v2/runar-translations.js
+@@ -207,6 +207,7 @@
+     voice_btn_loading: 'ᚢ RÚNAR IS SPEAKING…',
+     voice_btn_regen:   'ᚢ REGENERATE VOICE',
+     voice_btn_done:    '♪ RÚNAR HAS SPOKEN',
++    aa_size: 'Text size', aa_line: 'Line spacing', aa_reset: 'Reset',   // „Aa“ u čtení (2026-12-25)
+     voice_player_lbl:  'RÚNAR SPEAKS',   // 2026-10-29 bez ♪ (owner „odeber notu“ — nota je hned pod nadpisem v přehrávači)
+ 
+     spread3_mode_single:      "SINGLE RUNE",
+@@ -823,6 +824,7 @@
+     voice_btn_loading: 'ᚢ RÚNAR TALAR…',
+     voice_btn_regen:   'ᚢ ENDURGERA RÖDD',
+     voice_btn_done:    '♪ RÚNAR HEFUR TALAÐ',
++    aa_size: 'Leturstærð', aa_line: 'Línubil', aa_reset: 'Endurstilla',   // korpus 139×, 424×, 600×
+     voice_player_lbl:  'RÚNAR TALAR',
+ 
+     // Ritual names — change here, reflects everywhere
+--- a/v2/runar-reader.css
++++ b/v2/runar-reader.css
+@@ -16,7 +16,7 @@
+   --white:#F2F5F7; --muted:#8ba5c0; --dim:#3a4a60;
+   --danger:#e07070; --panel:#0d1220;   /* 2026-10-20: chyba a tmavý panel (boční menu, odznak, sloty) — do té doby natvrdo (CODE-read) */
+   --blue:#5BB8FF; --teal:#7ED9B5;
+-  --read:#E6E2D8; --read-size:18px; --read-line:1.7;   /* 2026-12-25: Rúnarův text (Literata rovně); velikost a řádkování všeho čtení na jednom místě */
++  --read:#E6E2D8; --read-size:18px; --read-line:1.7;   /* 2026-12-25: Rúnarův text (Literata rovně); velikost a řádkování mění „Aa“ u čtení */
+   --hearthwood:#7D5838; --obsidian:#1E1E1E;
+ }
+ *{box-sizing:border-box;margin:0;padding:0;}
+@@ -951,6 +951,18 @@
+   83%{transform:translate(.35em,-.15em) rotate(12deg);animation-timing-function:ease-out;}
+   100%{opacity:1;transform:translate(0,0) rotate(0);}}
+ @media (prefers-reduced-motion:reduce){.myslenka-pero{animation:none;}}
++/* „Aa“ v rohu čtení (2026-12-25, owner „ano, udělej to v appce i na webu“): velikost a řádkování všeho Rúnarova textu. Řádek nemá výšku, tlačítko
++   leží vedle jména runy a nic neposune. Vidět jen u hotového čtení (starší prohlížeč bez :has ho neukáže, text se čte dál). */
++.aa{display:none;position:relative;height:0;z-index:31;}   /* nad přilepenou řadou run (.vt-lepi 30), pod lištou (50) */
++#reader-output:has(#out-short:not(:empty),#s3-out:not(:empty),#s5-out:not(:empty),#s7-out:not(:empty),#s9-out:not(:empty)) .aa{display:block;}
++#reading-loading:not([style*="none"]) ~ .aa{display:none!important;}
++.aa-btn{position:absolute;top:8px;right:6px;width:44px;height:44px;background:none;border:0;color:var(--gold);opacity:.8;font-family:'Cinzel',serif;font-size:15px;cursor:pointer;}
++.aa-btn:hover,.aa-btn[aria-expanded="true"]{opacity:1;}
++.aa-okno{position:absolute;top:52px;right:6px;width:240px;max-width:calc(100vw - 44px);padding:14px 16px 6px;background:var(--panel);border:1px solid var(--border);box-shadow:0 8px 28px rgba(0,0,0,.55);}
++.aa-okno label{display:block;margin-bottom:12px;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:1.2px;color:var(--muted);}
++.aa-okno b{float:right;font-weight:400;letter-spacing:0;color:var(--gold);}
++.aa-okno input{display:block;width:100%;height:28px;margin-top:4px;accent-color:var(--gold);cursor:pointer;}
++.aa-okno button{padding:10px 0;background:none;border:0;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:1.2px;color:var(--gold);cursor:pointer;}
+ /* Myšlenka ✦ po čtení (2026-09-30) — oddělená od textu čtení a mimo jeho prvek (hlas ji nečte); písmo čtení, zlatě. */
+ .reading-thought{font-size:calc(var(--read-size) * .96);line-height:1.55;font-style:italic;color:var(--gold);text-align:center;margin:22px 8px 6px;}
+ .stream-cur{display:none;}
+--- a/v2/runar-privacy.html
++++ b/v2/runar-privacy.html
+@@ -203,7 +203,7 @@
+     <div class="help-block">
+       <div class="help-block-body" id="s6-body">
+         <p>Rúnar does not use tracking cookies or third-party analytics.</p>
+-        <p>Your browser's local storage keeps only what the app and the website need on this device: your sign-in, your name, how many readings you have left and whether the rune of the day is open to you, your language and how Rúnar addresses you, which introductions and notices you have already seen, and which image Rúnar last used for each rune, so that he does not repeat himself. For the current visit only, it also remembers a gift card code you opened from a link, until you sign in, and whether you opened Rúnar from Google Play.</p>
++        <p>Your browser's local storage keeps only what the app and the website need on this device: your sign-in, your name, how many readings you have left and whether the rune of the day is open to you, your language, the text size you chose and how Rúnar addresses you, which introductions and notices you have already seen, and which image Rúnar last used for each rune, so that he does not repeat himself. For the current visit only, it also remembers a gift card code you opened from a link, until you sign in, and whether you opened Rúnar from Google Play.</p>
+         <p>Sometimes our server has not yet confirmed that a reading, or your question to Rúnar and his answer, has been saved. A copy then waits here; the app sends it to your account at the first opportunity and then removes it. If you sign out before that succeeds, the copy waits until you sign in again. If you send us a report from the app, it waits here until it has been sent. The name you give in reports is kept so that you do not have to type it again.</p>
+         <p>None of this leaves your device, except the copies on their way to your account and the reports you send us. You can clear all of it at any time in your browser settings; signing out removes your sign-in from the browser.</p>
+       </div>
+@@ -366,7 +366,7 @@
+ 
+     s6Lbl:  'COOKIES & LOCAL MEMORY',
+     s6Body: `<p>Rúnar does not use tracking cookies or third-party analytics.</p>
+-             <p>Your browser's local storage keeps only what the app and the website need on this device: your sign-in, your name, how many readings you have left and whether the rune of the day is open to you, your language and how Rúnar addresses you, which introductions and notices you have already seen, and which image Rúnar last used for each rune, so that he does not repeat himself. For the current visit only, it also remembers a gift card code you opened from a link, until you sign in, and whether you opened Rúnar from Google Play.</p>
++             <p>Your browser's local storage keeps only what the app and the website need on this device: your sign-in, your name, how many readings you have left and whether the rune of the day is open to you, your language, the text size you chose and how Rúnar addresses you, which introductions and notices you have already seen, and which image Rúnar last used for each rune, so that he does not repeat himself. For the current visit only, it also remembers a gift card code you opened from a link, until you sign in, and whether you opened Rúnar from Google Play.</p>
+              <p>Sometimes our server has not yet confirmed that a reading, or your question to Rúnar and his answer, has been saved. A copy then waits here; the app sends it to your account at the first opportunity and then removes it. If you sign out before that succeeds, the copy waits until you sign in again. If you send us a report from the app, it waits here until it has been sent. The name you give in reports is kept so that you do not have to type it again.</p>
+              <p>None of this leaves your device, except the copies on their way to your account and the reports you send us. You can clear all of it at any time in your browser settings; signing out removes your sign-in from the browser.</p>`,
+ 
+@@ -474,7 +474,7 @@
+ 
+     s6Lbl:  'VAFRAKÖKUR OG STAÐBUNDIN MINNI',
+     s6Body: `<p>Rúnar notar ekki vafrakökur til að rekja ferðir þínar og engin greiningartól þriðju aðila.</p>
+-             <p>Staðbundið minni vafrans geymir aðeins það sem forritið og vefsíðan þurfa á þessu tæki. Þar er innskráning þín, nafnið þitt, hve margar spár þú átt eftir og hvort rún dagsins stendur þér til boða. Þar er líka tungumálið þitt og hvernig Rúnar ávarpar þig. Þar kemur einnig fram hvaða kynningar og tilkynningar þú hefur þegar séð og hvaða mynd Rúnar notaði síðast fyrir hverja rún, svo að hann endurtaki sig ekki. Meðan á heimsókninni stendur man forritið einnig kóða gjafakorts sem þú opnaðir af hlekk, þar til þú skráir þig inn, og hvort þú opnaðir Rúnar úr Google Play.</p>
++             <p>Staðbundið minni vafrans geymir aðeins það sem forritið og vefsíðan þurfa á þessu tæki. Þar er innskráning þín, nafnið þitt, hve margar spár þú átt eftir og hvort rún dagsins stendur þér til boða. Þar er líka tungumálið þitt, leturstærðin sem þú valdir og hvernig Rúnar ávarpar þig. Þar kemur einnig fram hvaða kynningar og tilkynningar þú hefur þegar séð og hvaða mynd Rúnar notaði síðast fyrir hverja rún, svo að hann endurtaki sig ekki. Meðan á heimsókninni stendur man forritið einnig kóða gjafakorts sem þú opnaðir af hlekk, þar til þú skráir þig inn, og hvort þú opnaðir Rúnar úr Google Play.</p>
+              <p>Stundum hefur þjónninn okkar ekki enn staðfest að lestur eða spurning þín til Rúnars og svar hans hafi vistast. Þá bíður afrit hér. Forritið sendir það á reikninginn þinn við fyrsta tækifæri og fjarlægir það síðan. Ef þú skráir þig út áður en það tekst bíður afritið þar til þú skráir þig inn aftur. Ef þú sendir okkur tilkynningu úr forritinu bíður hún hér þar til hún hefur verið send. Nafnið sem þú gefur upp í tilkynningum er geymt svo að þú þurfir ekki að skrifa það aftur.</p>
+              <p>Ekkert af þessu fer úr tækinu nema afritin sem eru á leið á reikninginn þinn og tilkynningarnar sem þú sendir okkur. Þú getur hreinsað þetta allt hvenær sem er í stillingum vafrans og þegar þú skráir þig út er innskráningunni eytt úr vafranum.</p>`,
+ 
+--- a/scripts/verify_komponenty.js
++++ b/scripts/verify_komponenty.js
+@@ -54,6 +54,7 @@
+ // VLASTNÍ .nad — stav proužku #hero-down-mimo v ostatních záložkách: výška 0, leží přes obsah, ať jeho objevení po sjetí nic neposune (2026-11-03, be8d2237)
+ // VLASTNÍ .vt .vt-lepi .vt-hraje .vt-p .vt-p1 .vt-p2 .vt-p3 .vt-p4 .vt-p5 .vt-p6 .vt-p7 .vt-p8 .vt-p9 .vt-norns .vt-kriz .vt-horseshoe .vt-yggdrasil .vt-misto — tvar výkladu nad textem, za hlasu přilepený a zmenšený se svítícím kamenem a místem (varianta D, owner 2026-12-19, hlášení 7a9be37d); rozmístění jako sloty tahu, žádná komponenta tvar nenese
+ // VLASTNÍ .uvod .u-foto .u-jmeno .u-zbytek .u-runa .u-hned — úvodní obrazovka (owner T-17, T-22): třídy na <html>, jen pořadí, v jakém se appka odkryje
++// VLASTNÍ .aa .aa-btn .aa-okno — velikost a řádkování textu v rohu čtení (owner 2026-12-25, W-7); malý panel u tlačítka, ne okno přes appku
+ // VLASTNÍ .u-mluvi .u-slovo — věta, kterou Rúnar „říká“ po slovech; jen během úvodu, pak zmizí z DOM
+ //
+ // PRAVIDLA, KTERÁ KONTROLA HLÍDÁ:
+--- a/scripts/verify_telefon.js
++++ b/scripts/verify_telefon.js
+@@ -256,6 +256,39 @@
+     if (!vPs || !vPs.some((x) => /mezery/.test(x))) vady.push('SAMOTEST: odsunutou svíčku (nesouměrné mezery) kontrola nepoznala — ' + JSON.stringify(vPs));
+     const vP = await ev(PREHRAVAC + '(false)');
+     if (!vP) vady.push('přehrávač: nešlo změřit'); else vP.forEach((x) => vady.push('přehrávač: ' + x));
++    // 2026-12-25 („Aa“ u čtení, DECISIONS 2026-12-25 (7)): ve všech pěti výkladech jde na tlačítko i celý panel ťuknout (řada run je při čtení
++    // přilepená a tlačítko zakrývala) a nesahá na kámen; mění jen text čtení a volba přežije nové otevření appky.
++    await cmd('Emulation.setDeviceMetricsOverride', { width: 360, height: VYSKA, deviceScaleFactor: 2, mobile: true });
++    const AA = `(async () => { const v = [], sl = (ms) => new Promise((r) => setTimeout(r, ms)); showAppTab('reading'); aaZpet();
++      const VY = [['single', 'layer1-lbl', 'out-short', 'single-layer1', 1], ['norns', 's3-norns-lbl', 's3-out', 'spread3-output', 3], ['kriz', 's5-kriz-lbl', 's5-out', 'spread5-output', 5],
++        ['horseshoe', 's7-horseshoe-lbl', 's7-out', 'spread7-output', 7], ['yggdrasil', 's9-yggdrasil-lbl', 's9-out', 'spread9-output', 9]];
++      document.getElementById('reader-output').style.display = 'block';
++      for (const [jm, lbl, out, box, n] of VY) {
++        VY.forEach((x) => { document.getElementById(x[2]).textContent = ''; document.getElementById(x[3]).style.display = 'none'; });
++        document.getElementById(box).style.display = 'block'; document.getElementById(out).textContent = 'The cattle stand in the byre, breath rising in the cold. '.repeat(6);
++        _spreadMode = jm; _hdr = { lblId: lbl, outId: out, runes: RUNES.slice(0, n), single: n === 1, cast: null }; _paintReadingHeader(); await sl(60);
++        const b = document.getElementById('aa-btn'), vrch = (e, x, y) => { const t = document.elementFromPoint(x, y); return t && (t === e || e.contains(t)); };
++        b.scrollIntoView({ block: 'center' }); await sl(60);
++        const r = b.getBoundingClientRect(); if (!r.width) { v.push(jm + ': „Aa“ není vidět'); continue; }
++        if (![[6, 6], [38, 6], [22, 22], [6, 38], [38, 38]].every((q) => vrch(b, r.left + q[0], r.top + q[1]))) v.push(jm + ': na „Aa“ nejde ťuknout, něco ho zakrývá');
++        document.querySelectorAll('#' + lbl + ' .rune-svg').forEach((k) => { const q = k.getBoundingClientRect(); if (q.right > r.left + 8 && q.left < r.right && q.bottom > r.top + 8 && q.top < r.bottom - 8) v.push(jm + ': „Aa“ leží na kameni'); });
++        b.click(); const o = document.getElementById('aa-okno'), w = o.getBoundingClientRect();
++        if (![0.04, 0.5, 0.96].every((y) => vrch(o, w.left + w.width / 2, w.top + w.height * y))) v.push(jm + ': panel „Aa“ něco zakrývá');
++        if (w.left < 0 || w.right > innerWidth) v.push(jm + ': panel „Aa“ přes okraj'); b.click();
++      }
++      const px = (q) => getComputedStyle(document.querySelector(q)).fontSize, pred = [px('#s9-out'), px('.app-tab'), px('.ask-lbl')];
++      document.getElementById('aa-btn').click(); document.getElementById('aa-f').value = 21; aaZmen();
++      const po = [px('#s9-out'), px('.app-tab'), px('.ask-lbl')];
++      if (pred[0] !== '18px' || po[0] !== '21px' || pred[1] !== po[1] || pred[2] !== po[2]) v.push('„Aa“ má změnit jen text čtení: ' + pred + ' → ' + po);
++      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); if (!document.getElementById('aa-okno').hidden) v.push('Esc panel „Aa“ nezavřel');
++      if (!/Literata/.test(getComputedStyle(document.getElementById('s9-out')).fontFamily) || !document.fonts.check('18px Literata')) v.push('text čtení není písmem Literata');
++      return v; })()`;
++    await nacti(); const vA = await ev(AA);
++    if (!vA) vady.push('„Aa“: nešlo změřit'); else vA.forEach((x) => vady.push(x));
++    await nacti(); const poA = await ev(`getComputedStyle(document.getElementById('out-short')).fontSize`);
++    if (poA !== '21px') vady.push('velikost textu z „Aa“ po novém otevření appky neplatí (' + poA + ')');
++    await ev(`aaZpet(); 1`);
++    await cmd('Emulation.setDeviceMetricsOverride', { width: SIRKA, height: VYSKA, deviceScaleFactor: 2, mobile: true });
+     // 2026-10-28 (hlášení 8a6f3ff6): statické stránky — zásady a nápověda (EN i IS), týž telefon a táž měření.
+     const STRANKY = ['runar-privacy.html', 'runar-help.html'];
+     for (const st of STRANKY) for (const jaz of ['en', 'is']) {
+@@ -276,7 +309,7 @@
+       if (process.env.RUNAR_TEL_SNIMEK) { const sn = await cmd('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }); fs.writeFileSync(path.join(process.env.RUNAR_TEL_SNIMEK, st.replace('.html', '') + '_' + jaz + '.png'), Buffer.from(sn.result.data, 'base64')); }
+     }
+     vady.forEach((v) => console.log('        ' + v));
+-    rekni(!vady.length, 'telefon ' + SIRKA + ' px: v ' + STAVY.length + ' stavech appky a na zásadách i nápovědě (EN, IS) nic nepřetéká přes okraj a stránka se neposouvá do strany; lišta s krátkým i dlouhým jménem bez překryvu; přehrávač se stejnými mezerami a posunem po svíčce', vady.length + ' vad(a)');
++    rekni(!vady.length, 'telefon ' + SIRKA + ' px: v ' + STAVY.length + ' stavech appky a na zásadách i nápovědě (EN, IS) nic nepřetéká přes okraj a stránka se neposouvá do strany; lišta s krátkým i dlouhým jménem bez překryvu; „Aa“ funguje v pěti výkladech; přehrávač se stejnými mezerami a posunem po svíčce', vady.length + ' vad(a)');
+     rekni(!exc.length, 'bez chyb JS', exc.map((x) => (x.exception && x.exception.description || x.text || '').split('\n')[0]).join(' | ').slice(0, 300));
+   } catch (e) { rekni(false, 'prohlížeč spadl', String(e && e.message || e).slice(0, 200)); }
+   const dialogy = poj ? poj.hotovo() : [];
+--- a/scripts/protipriklady.py
++++ b/scripts/protipriklady.py
+@@ -509,6 +509,9 @@
+  ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'append', '', '\n#begin-btn{min-width:520px}\n'),
+  ('chyti', 'verify_telefon.js', 'v2/runar-privacy.html', 'replace', 'color:var(--white);width:32%;line-height:1.7;}', 'color:var(--white);white-space:nowrap;}'),   # tabulka zásad přetéká na počítači (2026-12-24)
+  # přehrávač-svíčka (CODE-tune 2026-10-29): prázdné místo vlevo (jako náhled 2) = nesouměrné mezery · posun po svíčce nehne zvukem
++ # 2026-12-25 (CODE-tune): „Aa“ pod přilepenou řadou run · volba velikosti se po novém otevření nepoužije
++ ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', 'height:0;z-index:31;}', 'height:0;z-index:6;}'),
++ ('chyti', 'verify_telefon.js', 'v2/runar-reader.html', 'replace', "localStorage.getItem('runar_pismo')", "localStorage.getItem('runar_pismo_x')"),
+  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', 'yb = yt + vy, x0 = 6, x1, L;', 'yb = yt + vy, x0 = 30, x1, L;'),
+  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', '    S.p = nq; a.currentTime = Math.min(nq * dl, Math.max(0, dl - 0.05));', '    S.p = nq;'),
+  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    if (max > 0 && fs > 0) ct.style.width = dr.style.width =", "    if (false) ct.style.width = dr.style.width ="),   # čas bez pevné šířky posouvá svíčku

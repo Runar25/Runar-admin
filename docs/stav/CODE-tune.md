@@ -1,5 +1,5 @@
 # CODE-tune — stav
-**Aktualizováno:** 2026-12-25 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
+**Aktualizováno:** 2026-12-26 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
 **Poslední číslo otázky:** T-24
 
 ## Cíl
@@ -10,6 +10,7 @@
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Přihlášení a start appky** (DECISIONS 2026-12-25 (2)): po dalších dnech se podívat do `ops_events` na `repeat sign-in` (prázdné úložiště = maže ho telefon, plné = zmizela relace). iPhone napřed krátce ukáže prázdnou plochu (řešit, jen kdyby vadila).
 - **Start „Rúnar mluví“** (DECISIONS 2026-12-25 (4)): hotový; počkat, co owner řekne po vyzkoušení v telefonu.
+- **Písmo Literata** (DECISIONS 2026-12-25 (7)): v appce. „Aa“ počká na W-8 (`docs/nahledy/2026-12-25-literata/aa.patch`), sjednocení textů na W-9; po webu smazat Cormorant z `v2/fonts/`.
 - **Údržba 2026-12 má termín 2026-12-25** (poslední 2026-11-23, lhůta 32 dní, pak e-mail PROBLEM): projít `RUNAR_UDRZBA.md` A–I. Zná už jeden rozdíl: nasazený `claude-proxy` nese smazaný kód stop bot (ed07766), na čtení bez vlivu, srovná ho příští nasazení.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): poprvé v rámci údržby 2026-12 (`--hotovo` zapíše obojí a lhůta 14 dní začne běžet), pak `udrzba.py --uklid`.
 - **Site URL** v Supabase je 2026-12-24 pořád `https://runar25.github.io` (změřeno: `/auth/v1/verify` s neplatným tokenem → Location); postup owner má.
@@ -31,4 +32,3 @@
 - (2026-12-25) T-22: „runar speaks vzpada nejlepe“ → A s jeho pořadím; T-23: „delsi varianta … po uzavreni apky a calm po znovunacteni“ → zavedené.
 - (2026-12-25) T-17: „rikal jsem ze to chci napravit“ → úvodní obrazovka a ikona hotové; T-18: název „Rúnar“ podle doporučení, řečeno ownerovi.
 - (2026-12-25) T-21: „ano, vypni to na týden, šest vět až potom“ → zapnuto do 2027-01-01.
-- (2026-12-24) T-20: „ano, týdně jen úklid, celá údržba jednou za měsíc“ → zavedené.

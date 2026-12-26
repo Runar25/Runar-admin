@@ -1,10 +1,10 @@
-// Rúnar Service Worker — v987
+// Rúnar Service Worker — v988
 // HTML: network-first (always fresh). JS/CSS/icons: cache-first (fast, offline ok).
 // External (Supabase, ElevenLabs, fonts): pass-through, never intercepted.
 
 // Text upozornění na runu dne píše appka (runar-runa-dne.js) do vlastní cache — activate ji nesmí smazat s ostatními (2026-11-18).
 const NOTIF = 'runar-notif';
-const CACHE = 'runar-v987';
+const CACHE = 'runar-v988';
 // Cesty relativní k sw.js (2026-12-22): tytéž soubory běží na runar25.github.io/Runar-admin/v2/ i na app.therunekeeper.com.
 const JS_SHELL = [
   './runar-reader.css',
@@ -48,10 +48,10 @@ const JS_SHELL = [
   './fonts/fonts.css',
   './fonts/cinzel-latin-ext.woff2',
   './fonts/cinzel-latin.woff2',
-  './fonts/cormorant-garamond-italic-latin-ext.woff2',
-  './fonts/cormorant-garamond-italic-latin.woff2',
-  './fonts/cormorant-garamond-latin-ext.woff2',
-  './fonts/cormorant-garamond-latin.woff2',
+  './fonts/literata-italic-latin-ext.woff2',
+  './fonts/literata-italic-latin.woff2',
+  './fonts/literata-latin-ext.woff2',
+  './fonts/literata-latin.woff2',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/runar-ikona-192.png',
