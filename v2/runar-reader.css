@@ -1175,7 +1175,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 .j-back{flex:none;padding:11px 12px 11px 0;letter-spacing:1.5px;color:var(--gold);}
 .j-name{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-family:'Cinzel',serif;color:var(--gold);text-transform:uppercase;}
 .j-name .rune-svg{display:block;width:26px;height:auto;}
-.j-runes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;margin:2px 0 18px;color:var(--gold-soft);}
+.j-runes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;max-width:360px;margin:2px auto 18px;color:var(--gold-soft);}   /* šířka: devět run Yggdrasilu se láme 6 + 3 jako na telefonu, ne 8 + 1 */
 .jcard-srune{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Cinzel',serif;letter-spacing:.6px;}
 .jcard-srune .rune-svg{display:block;width:34px;height:auto;}
 .jcard-text{color:var(--read);line-height:var(--read-line);} .jcard-text + .jcard-text{margin-top:12px;}
@@ -1195,7 +1195,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
   .j-row.active::before{content:'';position:absolute;left:-11px;top:0;bottom:0;width:2px;background:var(--gold);}
   .j-back{visibility:hidden;}
   .j-open .layer1{padding:26px 28px 28px;} .j-open .btn-voice{width:auto;padding-left:34px;padding-right:34px;}
-  .j-two.j-alone{display:block;} .j-alone .j-left{position:static;max-height:none;} .j-two.j-alone .j-open{display:none;}
+  .j-two.j-alone{display:block;max-width:620px;margin:0 auto;} .j-alone .j-left{position:static;max-height:none;} .j-two.j-alone .j-open{display:none;}
 }
 @media(prefers-reduced-motion:reduce){.j-write::after{animation:none;}.j-pen{display:none;}}
 /* chyba načtení */
