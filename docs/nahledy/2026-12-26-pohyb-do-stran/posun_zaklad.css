@@ -1,0 +1,11 @@
+
+.app-tabs-primary,.app-tabs,.hero-down,#hero-down-mimo,#hb-btn{display:none!important}
+.app{padding-top:38px}
+body.jen-runar .app,body.jen-runar .hero~section,body.jen-runar footer{display:none!important}
+body:not(.jen-runar) .hero{display:none!important}
+@media(max-width:768px){
+body.jen-runar .hero-portrait-wrap{height:min(150vw,calc(100svh - 160px))!important;overflow:hidden}
+body.jen-runar .hero-portrait-wrap img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+}
+.topbar:has(#topbar-greeting.show) .brand{display:none}
+.topbar:has(#topbar-greeting.show) .topbar-right{margin-left:auto}
