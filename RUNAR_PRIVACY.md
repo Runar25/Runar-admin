@@ -90,7 +90,8 @@ a souhlasí na pravdivém textu. Detail → `RUNAR_DECISIONS.md` 2026-09-11 (8).
   JSON) jde **zpět na tutéž adresu**, do měsíce. Žádost z jiné adresy → nejdřív ověřit přihlášením / potvrzovacím e-mailem na adresu účtu.
   Tlačítko v appce ne — e-mail z adresy účtu je ověření navíc.
   Export vyrobí `node scripts/utils/export_uctu.js --email <adresa žádosti>` → složka v `~/runar-export/` (soubor JSON a podsložka voice s mp3;
-  mimo git; na obrazovku jen počty) — zabalit a poslat. Se zprávami „Send Rúnar a line“ (od 2026-10-31); bez hlášení testerů
+  mimo git; na obrazovku jen počty) — zabalit a poslat. Se zprávami „Send Rúnar a line“ (od 2026-10-31), runou dne
+  i s poznámkami a odběrem upozornění (od 2026-12-26; novou tabulku s `user_id` hlídá `--test` v údržbě); bez hlášení testerů
   (nesou jméno, ne účet — v souboru o tom stojí věta EN + IS). Po odeslání složku smazat.
 - **Evidence pohybů kreditu (`credit_ledger`) přežívá smazání účtu — a je to v pořádku, protože
   po smazání se to UUID nemá s čím spojit.** `delete-account` nuluje `gift_codes.used_by` a pak

@@ -392,13 +392,7 @@ atomický upsert, úklid starších než hodina; stejně tak `use_credit` (atomi
 
 ### 🔴 Blockery prodeje — OWNER (odloženo, trigger = **6. 9. 2026**, scheduled task `runar-launch-blockers-reminder`)
 - [ ] **Právní/DPO review** (Island/EEA) IS textů + legal-basis modelu. `RUNAR_PRIVACY.md` je pracovní podklad, ne posudek. **Owner 2026-12-20: *„pravnika asi resit nebudeme“*** — posudek se nezadává; zásady a souhlasy drží `RUNAR_PRIVACY.md` a kontroly (DECISIONS 2026-12-20 (7)).
-  + *(CODE-tune 2026-11-02)* `prompt_state` (sáček obrazů na uživatele, F3b): v zásadách (EN/IS) zatím bez vlastního řádku — odvozené
-  z čtení, jen identifikátory obrazů; posoudit, jestli ho kryje řádek čtení (RUNAR_PRIVACY.md). Export účtu: přidat po spuštění SQL.
-  + *(CODE-tune 2026-11-15)* `rune_day` (text runy dne na den, sql/2026-11-15_rune_day.sql): totéž — řádek v zásadách, export účtu,
-  a jak dlouho staré dny držet (sáček pák je v `prompt_state`). *(2026-11-17)* Od deníku runy dne nese `rune_day` i vlastní poznámky
-  člověka (`note`, `note_later`) — staré dny tedy držet, řádek v zásadách a export účtu jsou teď nutné, ne volitelné.
-  + *(CODE-tune 2026-11-18)* `push_subscriptions` (ranní upozornění, DECISIONS 2026-11-18 (1)): adresa zařízení u push služby (Google FCM,
-  u počítače Mozilla / Microsoft) — řádek v zásadách (EN/IS) a příjemce v tabulce čl. 30 (`RUNAR_PRIVACY.md`).
+  ✅ *(CODE-tune 2026-12-26, údržba)* `rune_day`, `push_subscriptions` a `prompt_state`: export účtu je vydá; řádky prvních dvou v zásadách jsou.
       ➕ **2026-10-12:** owner „udělej ten posudek“ → technická kontrola GDPR hotová (`docs/archive/2026-10-12-gdpr-kontrola.md`, není to právní posudek);
       úkoly z ní v sekci „Soukromí — kontrola GDPR 2026-10-12“. Právník zůstává volitelný — podklad pro něj je ta kontrola.
       ⚠️ **Na seznam k posouzeni patri i `credit_ledger`:** radky prezivaji smazani uctu. Muj zaver „je to v poradku, protoze klic je znicen" je TECHNICKY ROZBOR (delete-account nuluje `gift_codes.used_by` a kaskadou maze `user_profiles` i `readings`, takze UUID uz nejde spojit s osobou), NE pravni posudek.

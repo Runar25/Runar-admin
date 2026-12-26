@@ -9,6 +9,9 @@
 // zprávy „Send Rúnar a line“ (bug_reports typu message — send-line je ukládá s e-mailem účtu) a uložené mp3 hlasu čtení
 // (bucket reading-voice, cesty z voice_tickets.path) do podsložky voice/. Zprávy a mp3 přibyly 2026-10-31 (owner „napřed všechny vady“):
 // zásady slibují „everything linked to your account“ a obojí k účtu patří.
+// Od 2026-12-26 (údržba) i runa dne s vlastními poznámkami (rune_day), odběr ranního upozornění (push_subscriptions, bez klíčů zařízení),
+// sáček obrazů (prompt_state), spotřeba modelu (model_usage), upozornění na neaktivitu a žádost o smazání: tabulky přibyly po vzniku
+// exportu a nikdo je nedoplnil. Proto --test porovná tabulky se sloupcem user_id v DB s tím, co export zná (V_EXPORTU, MIMO_EXPORT).
 // NEvyveze: hlášení testerů z appky (bug_reports ostatních typů) — nesou jen jméno, které si tester sám napsal, ne účet; v souboru
 // o tom stojí věta. Zálohy (30 dní) a přepisy konverzací se neprohledávají (RUNAR_PRIVACY.md).
 //
@@ -49,11 +52,23 @@ else json_build_object(
   'voice_usage', (select coalesce(json_agg(v order by v.created_at), '[]'::json) from public.voice_usage v where v.user_id = (select id from jeden)),
   'voice_tickets', (select coalesce(json_agg(t order by t.created_at), '[]'::json) from public.voice_tickets t where t.user_id = (select id from jeden)),
   'reading_reviews', (select coalesce(json_agg(w order by w.created_at), '[]'::json) from public.gpt_reviews w where w.user_id = (select id from jeden)),
+  'rune_of_the_day', (select coalesce(json_agg(d order by d.den), '[]'::json) from public.rune_day d where d.user_id = (select id from jeden)),
+  'morning_notifications', (select coalesce(json_agg(json_build_object('endpoint', n.endpoint, 'language', n.lang, 'created_at', n.created_at, 'last_sent', n.last_sent) order by n.created_at), '[]'::json)
+                            from public.push_subscriptions n where n.user_id = (select id from jeden)),
+  'reading_state', (select coalesce(json_agg(s), '[]'::json) from public.prompt_state s where s.user_id = (select id from jeden)),
+  'model_usage', (select coalesce(json_agg(m order by m.created_at), '[]'::json) from public.model_usage m where m.user_id = (select id from jeden)),
+  'inactivity_notices', (select coalesce(json_agg(i), '[]'::json) from public.inactive_notices i where i.user_id = (select id from jeden)),
+  'deletion_requests', (select coalesce(json_agg(x), '[]'::json) from public.deletion_requests x where x.user_id = (select id from jeden)),
   'tester_list', (select coalesce(json_agg(a), '[]'::json) from public.allowed_emails a where lower(a.email) = lower((select email from jeden))),
   'messages_to_runar', (select coalesce(json_agg(json_build_object('sent_at', b.reported_at, 'message', b.message, 'language', b.locale) order by b.reported_at), '[]'::json)
                         from public.bug_reports b where b.type = 'message' and lower(b.tester) = lower((select email from jeden)))
 ) end;
 `;
+
+// Tabulky public se sloupcem user_id: buď v exportu, nebo tady s důvodem. Nová tabulka mimo oba seznamy shodí --test.
+const V_EXPORTU = ['readings', 'credit_ledger', 'voice_usage', 'voice_tickets', 'gpt_reviews', 'rune_day', 'push_subscriptions', 'prompt_state',
+  'model_usage', 'inactive_notices', 'deletion_requests'];
+const MIMO_EXPORT = { reading_locks: 'zámek na dobu jednoho čtení, žádný údaj o člověku' };
 
 // stdio 'pipe' i pro vstup: psql() z pgdump_runar má stdin 'ignore' a dotaz by do psql nedošel (první běh 2026-10-20 vrátil prázdno).
 function vyvez(dbUrl, kdo) {
@@ -63,7 +78,8 @@ function vyvez(dbUrl, kdo) {
 }
 
 function pocty(d) {
-  const k = ['readings', 'credit_ledger', 'gift_codes_redeemed', 'voice_usage', 'voice_tickets', 'reading_reviews', 'tester_list', 'messages_to_runar'];
+  const k = ['readings', 'credit_ledger', 'gift_codes_redeemed', 'voice_usage', 'voice_tickets', 'reading_reviews', 'rune_of_the_day', 'morning_notifications', 'reading_state',
+    'model_usage', 'inactivity_notices', 'deletion_requests', 'tester_list', 'messages_to_runar'];
   return k.map((x) => x + ' ' + (Array.isArray(d[x]) ? d[x].length : '?')).join(' · ');
 }
 
@@ -109,6 +125,15 @@ function hlavni() {
     // Seed-and-assert na hranici DB → soubor: počet čtení v exportu = počet řádků readings toho účtu, spočítaný zvlášť.
     const n = parseInt(psql(dbUrl, ['-X', '-q', '-At', '-v', 'uid=' + d.account.id, '-f', '-'],
       { input: "select count(*) from public.readings where user_id = :'uid';\n", stdio: ['pipe', 'pipe', 'pipe'] }).trim(), 10);   // opt-out:ok 2026-10-20 samotest exportu jednoho účtu, žádná analýza
+    const tabulky = psql(dbUrl, ['-X', '-q', '-At', '-f', '-'], { input: "select c.table_name from information_schema.columns c join information_schema.tables t "
+      + "on t.table_schema = c.table_schema and t.table_name = c.table_name and t.table_type = 'BASE TABLE' where c.table_schema = 'public' and c.column_name = 'user_id' order by 1;\n",
+      stdio: ['pipe', 'pipe', 'pipe'] }).trim().split(/\s+/).filter(Boolean);
+    const nezname = tabulky.filter((t) => !V_EXPORTU.includes(t) && !MIMO_EXPORT[t]);
+    const bezDotazu = V_EXPORTU.filter((t) => !SQL.includes('from public.' + t + ' '));
+    if (!tabulky.length || nezname.length || bezDotazu.length) {
+      console.log('FAIL export_uctu --test: ' + (!tabulky.length ? 'seznam tabulek z DB je prázdný' : 'tabulky s účtem, které export nevydá: ' + nezname.concat(bezDotazu).join(', ')));
+      process.exit(1);
+    }
     // mp3: stáhnout do dočasné složky a spočítat proti cestám v DB, pak smazat (data ownera z disku pryč).
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'runar-export-test-'));
     const [mp3, maMp3] = stahniHlasy(d, tmp);

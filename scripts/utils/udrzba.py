@@ -144,6 +144,7 @@ def main():
         beh('odkazy v docích', ['node', 'scripts/verify_doc_links.js']),
         beh('nosiče pravidel', ['node', 'scripts/verify_nosice.js']),
         beh('hooky Claude Code', [sys.executable, '-X', 'utf8', 'scripts/verify_hooky_claude.py']),
+        beh('export účtu vydá všechny tabulky', ['node', 'scripts/utils/export_uctu.js', '--test']),   # 2026-12-26: runa dne v něm chyběla od listopadu
         beh('Greynir samotest', [sys.executable, '-X', 'utf8', 'is-greynir.py', '--samotest']),
     ]
     out += ['## Stroje (rychlé)', '']
