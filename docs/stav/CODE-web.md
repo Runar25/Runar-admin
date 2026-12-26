@@ -6,10 +6,8 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- **Celá appka a web najednou** (DECISIONS 2026-12-26 (1) až (4)): zadání `docs/nahledy/2026-12-26-pohyb-do-stran/README.md` a deník
-  `docs/nahledy/2026-12-26-denik/README.md`, obojí schválené a předané.
-  Můj díl: web srovnat na stejné velikosti a barvy (v repu je Literatou, NENASAZENÝ), po appce hned `web_nasad.py`, ověřit EN i IS a dát vědět, že Cormorant
-  smí z `v2/fonts/` pryč.
+- **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
+  Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd (2026-12-26 owner od Sigrún odpověď ještě nemá): až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
