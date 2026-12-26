@@ -155,10 +155,16 @@ function escapeHtml(s) {
 // Windows, měřeno 2026-10-11: Intl.DateTimeFormat.supportedLocalesOf(['is-IS']) → []) by islandskému uživateli napsal anglické
 // „May 21, 2026“ — dostane proto islandské číselné datum 21.5.2026. JEDEN pomocník pro deník i strom (§18): do 2026-10-11 měl tuhle
 // zálohu jen strom (`_treeDatum`), deník ji neměl (našel CODE-tree, opravil CODE-tune). Jinde v appce se 'is-IS' nepíše — hlídá smoke ㊻.
-function datumUI(iso, lng) {
+// tvar 'mesic' = nadpis v deníku („December“, u jiného roku s rokem), 'den' = krátké datum v seznamu („26 Dec“ / „26. des.“, 2026-12-26); jména
+// měsíců z LIFE_RUNE_MONTHS (runar-runes.js), takže nezávisí na datech prohlížeče.
+function datumUI(iso, lng, tvar) {
   if (!iso) return '';
   var d = new Date(iso);
   if (isNaN(d.getTime())) return '';
+  if (tvar) {
+    var is = lng === 'is', m = LIFE_RUNE_MONTHS[is ? 'is' : 'en'][d.getMonth()], rok = d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear();
+    return tvar === 'mesic' ? m + rok : is ? d.getDate() + '. ' + (m.length > 4 ? m.slice(0, 3) + '.' : m) : d.getDate() + ' ' + m.slice(0, 3);
+  }
   if (lng === 'is' && !(typeof Intl !== 'undefined' && Intl.DateTimeFormat.supportedLocalesOf && Intl.DateTimeFormat.supportedLocalesOf(['is-IS']).length))
     return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
   return d.toLocaleDateString(lng === 'is' ? 'is-IS' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });

@@ -1,80 +1,322 @@
 // ═══════════════════════════════════════════════════════
 // RÚNAR · JOURNAL
-// DB load, render, filter, audio playback for reading journal
+// Deník: čtení (tabulka readings) i runa dne (rune_day) v jednom seznamu podle data, výběr runy kamenem, otevřený záznam a jeho hlas.
+// Zadání: DECISIONS 2026-12-26 (4), docs/nahledy/2026-12-26-denik/README.md; vzhled = blok „JOURNAL“ v runar-reader.css.
 // Depends on globals: lang, currentUser, userTier, sb
-// Depends on functions: t(), _makeCapPlayer(), _capWire()
+// Depends on functions: t(), _makeCapPlayer(), _capWire(); runa dne a její poznámky: _rodJ, rodDenikNacti(), rodDenikUloz() (runar-runa-dne.js)
 // ═══════════════════════════════════════════════════════
 
-// ─── DB: JOURNAL ─────────────────────────────────────────
+let _journalCache = [];                 // čtení z databáze, nejnovější první
+var _jUcet = '', _jNacteno = false, _jChyba = false;   // čí deník to je · už jednou dorazil · čtení se nenačetla
+var _jCelkem = null;                    // kolik čtení má Rune Seeker v databázi doopravdy (deník mu ukáže posledních TIERS.*.journal)
+// Co je vybrané: co = all / readings / day · runa (RUNES[].n) · oblast ('spread', index v AREAS nebo starý text) · otevřený záznam · kam se vrátit
+var _jStav = { co: 'all', runa: '', oblast: '', vyber: false, ote: '', y: 0 };
+var _jVidet = [];                       // záznamy, které jsou teď v seznamu (předchozí a další u otevřeného)
+var _jHtml = {};                        // co je v seznamu a v záznamu nakreslené: stejné se nekreslí znovu (nezastaví hlas ani nesmaže rozepsané)
+
+// ─── NAČTENÍ ─────────────────────────────────────────────
 // Limit podle tieru: TIERS.*.journal (číslo = posledních N, null = celý deník) — jediné místo (§10; 2026-10-22 bez TIER_LIMITS).
 function journalLimit() {
   var j = (TIERS[normalizeTier(userTier)] || TIERS.rune_seeker).journal;
   return (typeof j === 'number' && j > 0) ? j : null;
 }
+// 'someone' readings (tester test data) never appear in the user's own journal
+var _J_MOJE = 'reading_mode.is.null,reading_mode.eq.mine';
 
 async function loadJournal() {
   if (!currentUser) { hideJournal(); return; }
+  const uid = currentUser.id;
+  if (_jUcet !== uid) { _jZapomen(); _jUcet = uid; }
+  _jUkazObsah();
+  // Relaci server teprve obnovuje: dotaz bez ní vrátí prázdno a deník by tvrdil „zatím žádná čtení“. Po obnově se načte znovu (initAuth).
+  if (typeof relaceCeka !== 'undefined' && relaceCeka) return;
+  const lim = journalLimit();
+  const dny = _jDenSmi() ? rodDenikNacti() : null;
+  const pocet = lim ? sb.from('readings').select('id', { count: 'exact', head: true }).eq('user_id', uid).or(_J_MOJE)
+    .then(function (r) { if (typeof r.count === 'number') _jCelkem = r.count; }, function () {}) : null;
+  const vedle = Promise.all([dny, pocet]);
   try {
     let q = sb.from('readings')
       .select('id, rune_name, rune_glyph, lang, short_text, deep_text, area, aol, seeking, intention, question, life_rune, credits_used, drawn_at, follow_up, usage')
-      .eq('user_id', currentUser.id)
-      // 'someone' readings (tester test data) never appear in the user's own journal
-      .or('reading_mode.is.null,reading_mode.eq.mine')
+      .eq('user_id', uid)
+      .or(_J_MOJE)
       .order('drawn_at', { ascending: false });
-    const lim = journalLimit();
     if (lim) q = q.limit(lim);
     const { data, error } = await q;
     if (error) throw error;   // klient chybu nevyhazuje — bez tohohle by chyba vypadala jako prázdný deník (2026-10-10)
-    _journalCache = data || [];
-    renderJournal(_journalCache);
-    if (userTier === 'standard' || userTier === 'premium') {
-      populateJournalFilters(_journalCache);
-      const _jt = document.getElementById('journal-standard-teaser'); if (_jt) _jt.style.display = 'none';   // po přechodu z Rune Seekera
-    } else {
-      updateJournalTeaser();
-    }
-  } catch(e) { _journalLoadFailed(); }
+    await Promise.race([vedle, new Promise(function (r) { setTimeout(r, 4000); })]);   // seznam naráz; zdržení runy dne ho ale nepodrží
+    if (_jUcet !== uid) return;
+    renderJournal(data || []);
+  } catch (e) {
+    if (_jUcet === uid) _journalLoadFailed();
+  }
+  vedle.then(function () { if (_jUcet === uid && _jNacteno) renderJournal(); });
 }
 
-// Chyba načtení u přihlášeného (2026-10-10, BACKLOG „Kontrola návštěvníka“ bod 2): do té doby se ukázala brána návštěvníka
-// („…It opens when you become a Rune Seeker“) i Rune Seekerovi, kterému jen spadlo spojení. Už načtená čtení nechat — přepsat je
-// hláškou by bylo horší než starý seznam; prázdný deník dostane hlášku místo „zatím žádná čtení“.
-function _journalLoadFailed() {
-  if (_journalCache.length) return;
-  const gate    = document.getElementById('journal-gate');
-  const content = document.getElementById('journal-content');
-  const list    = document.getElementById('journal-list');
-  const countEl = document.getElementById('journal-pane-count');
+// Chyba načtení u přihlášeného (2026-10-10): čtení, která už na obrazovce jsou, zůstanou; prázdný deník dostane hlášku místo „zatím žádná
+// čtení“ i místo brány návštěvníka.
+function _journalLoadFailed() { _jChyba = !_journalCache.length; renderJournal(); }
+
+function _jUkazObsah() {
+  const gate = document.getElementById('journal-gate'), content = document.getElementById('journal-content');
   if (gate)    gate.style.display    = 'none';
   if (content) content.style.display = 'block';
-  if (countEl) countEl.textContent   = '';
-  if (list)    list.innerHTML = `<div class="journal-empty">${t('journal_load_err')}</div>`;
 }
-
 function hideJournal() {
-  const gate    = document.getElementById('journal-gate');
-  const content = document.getElementById('journal-content');
+  const gate = document.getElementById('journal-gate'), content = document.getElementById('journal-content');
   if (gate)    gate.style.display    = 'block';
   if (content) content.style.display = 'none';
+  _jZapomen();
+}
+// Odhlášení nebo jiný účet: nic z cizího deníku (ani rozepsaná poznámka) nesmí zůstat na obrazovce ani v paměti.
+function _jZapomen() {
+  _jUcet = ''; _journalCache = []; _jNacteno = false; _jChyba = false; _jCelkem = null; _jVidet = [];
+  _jStav = { co: 'all', runa: '', oblast: '', vyber: false, ote: '', y: 0 };
+  if (typeof _rodJ !== 'undefined') { _rodJ.rows = []; _rodJ.rozepsane = {}; _rodJ.chyba = false; }
+  _jHlasStop(); _jHtml = {};
+  ['journal-bar', 'journal-pick', 'journal-list', 'journal-open'].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = ''; });
 }
 
-// 2026-09-25: co člověk zadal (oblast · hledání · záměr) do řádku s datem; u spreadu nese oblast `aol` (area = 'spread').
-function _jVolby(e, isSpread) {
-  const v = [isSpread ? e.aol : e.area, e.seeking, e.intention].filter(Boolean).map(escapeHtml);
-  return v.length ? ' · ' + v.join(' · ') : '';
+// ─── ZÁZNAMY ─────────────────────────────────────────────
+function _jDenSmi() { return typeof _rodVidet === 'function' && _rodVidet(); }   // komu je runa dne otevřená (RUNE_OF_DAY.open_to)
+function _jCely() { return journalLimit() === null; }                            // celý deník a výběr v něm
+function _jRuna(n) { return typeof RUNES === 'undefined' ? null : RUNES.find(function (x) { return x.n === n; }) || null; }
+// Runy výkladu z uloženého řádku „ᛃ JERA · ᛖ EHWAZ · ○ BLANK“ (rune_display). Hledá se podle GLYFU (jednoznačný v obou jazycích, jméno je
+// v jazyce čtení). Co se nepozná (Gathering, starý formát), zůstane textem — nic se neztratí.
+function _jRunyVykladu(txt) {
+  return String(txt || '').split(' · ').map(function (kus) {
+    var g = kus.trim().split(' ')[0];
+    return typeof RUNES === 'undefined' ? null : RUNES.find(function (x) { return x.g === g; });
+  }).filter(Boolean);
 }
-// Situace, výměny Asku (otázka + odpověď) a pro adminy model, který čtení napsal (readings.usage.model).
+// 2026-10-03: myšlenka ✦ je v uloženém textu čtení uvnitř (server ukládá celý výstup, DECISIONS 2026-09-30 (12)); odtrhne ji TÁŽ funkce
+// jako ve čtení (_splitThought, runar-character.js — §18).
+function _jThought(txt) {
+  const s = String(txt || '');
+  if (typeof _splitThought !== 'function' || s.indexOf('\u2726') === -1) return { text: s, thought: '' };
+  const sp = _splitThought(s, []);
+  return { text: sp.reading, thought: sp.thought };
+}
+function _jOblast(v) {   // oblast v kterémkoli jazyce → index v AREAS; starý text mimo seznam zůstane
+  if (!v) return '';
+  var i = typeof AREAS === 'undefined' ? -1 : (AREAS.en || []).indexOf(v);
+  if (i < 0 && typeof AREAS !== 'undefined') i = (AREAS.is || []).indexOf(v);
+  return i < 0 ? String(v) : String(i);
+}
+function _jZaznamy() {
+  var z = _journalCache.map(function (e, i) {
+    var vyklad = e.area === 'spread', th = _jThought(vyklad ? e.deep_text : e.short_text), r = vyklad ? null : _jRuna(e.rune_name);
+    return { k: 'c' + (e.id || i), den: false, e: e, vyklad: vyklad ? String(e.rune_name || '') : '', runy: vyklad ? _jRunyVykladu(e.short_text) : (r ? [r] : []),
+      text: th.text, myslenka: th.thought, datum: e.drawn_at, kdy: new Date(e.drawn_at || 0).getTime() || 0, oblast: _jOblast(vyklad ? e.aol : e.area) };
+  });
+  if (_jDenSmi() && typeof _rodJ !== 'undefined') _rodJ.rows.forEach(function (d) {
+    var r = _jRuna(d.rune), th = _jThought(d.text), den = String(d.den);
+    z.push({ k: 'd' + den, den: den, e: d, vyklad: '', runy: r ? [r] : [], text: th.text, myslenka: th.thought,
+      datum: den + 'T12:00:00', kdy: new Date(d.created_at || den + 'T12:00:00').getTime() || 0, oblast: '' });
+  });
+  return z.sort(function (a, b) { return b.kdy - a.kdy; });
+}
+function _jTyp(z) { return _jStav.co === 'all' || (_jStav.co === 'day') === !!z.den; }
+// Seznam po výběru. Rune Seeker má posledních pár čtení: pod nimi v ALL končí i runy dne (dál je závoj), ať to nevypadá, že starší
+// čtení nejsou; všechny své runy dne má pod RUNE OF THE DAY.
+function _jVyber() {
+  var vse = _jZaznamy(), mez = _jSchovane() && _jStav.co === 'all' && _journalCache.length ? vse.map(function (z) { return !z.den; }).lastIndexOf(true) : -1;
+  return vse.filter(function (z, i) {
+    return _jTyp(z) && (mez < 0 || i <= mez)
+      && (!_jStav.runa || z.runy.some(function (r) { return r.n === _jStav.runa; }))
+      && (!_jStav.oblast || (_jStav.oblast === 'spread' ? !!z.vyklad : z.oblast === _jStav.oblast));
+  });
+}
+function _jSchovane() { return !_jCely() && _jCelkem !== null && _jCelkem > _journalCache.length; }
+
+// ─── KRESLENÍ ────────────────────────────────────────────
+// renderJournal(čtení) po načtení, renderJournal() po každé změně výběru, jazyka nebo účtu.
+function renderJournal(entries) {
+  const list = document.getElementById('journal-list');
+  if (!list) return;
+  if (!currentUser) { hideJournal(); return; }
+  if (entries) { _journalCache = entries; _jNacteno = true; _jChyba = false; }
+  _jUkazObsah();
+  if (!_jNacteno && !_jChyba) return;   // ještě nic nedorazilo: prázdno, ne „zatím žádná čtení“
+  if (!_jDenSmi() && _jStav.co === 'day') _jStav.co = 'all';
+  if (!_jCely() && _jStav.co !== 'day') { _jStav.runa = _jStav.oblast = ''; _jStav.vyber = false; }   // výběr v celém deníku má vyšší účet
+  _jVidet = _jVyber();
+  var vse = _jZaznamy(), prazdno = !vse.length && !_jChyba;
+  if (!_jVidet.some(function (z) { return z.k === _jStav.ote; })) _jStav.ote = '';
+  _jKresliVyber(vse, prazdno || _jChyba);
+  _jKresliSeznam(list, prazdno);
+  _jKresliZavoj(prazdno);
+  _jKresliOtevreny(prazdno);
+}
+// innerHTML jen při změně; vrací, jestli se kreslilo
+function _jPis(id, html) {
+  var el = document.getElementById(id);
+  if (!el || (_jHtml[id] === html && el.innerHTML)) return false;
+  _jHtml[id] = html; el.innerHTML = html;
+  return true;
+}
+function _jIkona(co) {   // sluníčko runy dne = ikona její obrazovky (TAB_IKONY, runar-app.js)
+  return typeof TAB_IKONY === 'undefined' ? '' : '<svg class="atab-ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TAB_IKONY[co] + '</svg>';
+}
+// Řádek výběru: ALL · READINGS · RUNE OF THE DAY (jen komu je runa dne otevřená) a kámen, pod kterým je 25 run, výklady a oblasti.
+function _jKresliVyber(vse, prazdno) {
+  var zamek = !_jCely() && _jStav.co !== 'day', r = _jRuna(_jStav.runa), sviti = _jStav.vyber || _jStav.runa || _jStav.oblast;
+  var h = prazdno ? '' : (_jDenSmi() ? [['all', 'jf_all'], ['readings', 'jtab_readings'], ['day', 'rod_btn']].map(function (f) {
+    return '<button type="button" class="j-tab' + (_jStav.co === f[0] ? ' active' : '') + '" aria-pressed="' + (_jStav.co === f[0]) + '" onclick="denikCo(\'' + f[0] + '\')">' + escapeHtml(t(f[1])) + '</button>';
+  }).join('') : '')
+    + '<button type="button" class="j-stone' + (sviti ? ' active' : '') + (zamek ? ' pills-locked' : '') + '" id="journal-stone"' + (zamek ? ' aria-disabled="true"' : '')
+    + ' aria-expanded="' + _jStav.vyber + '" aria-controls="journal-pick" aria-label="' + escapeHtml(r ? rnSplit(r).name : t('jf_all_runes')) + '" onclick="denikKamen()">'
+    + (typeof runeSvg === 'function' ? runeSvg(r || _jRuna('Blank'), { frame: true }) : '') + '</button>';
+  _jPis('journal-bar', h);
+  var pick = document.getElementById('journal-pick');
+  if (!pick) return;
+  pick.hidden = !_jStav.vyber || prazdno;
+  if (pick.hidden) return;
+  var typ = vse.filter(_jTyp), mam = {}, obl = {};
+  typ.forEach(function (z) { z.runy.forEach(function (x) { mam[x.n] = 1; }); if (z.vyklad) obl.spread = 1; if (z.oblast) obl[z.oblast] = 1; });
+  h = '<div class="coll-grid">' + RUNES.map(function (x) {   // dlaždice Kolekce; svítí runy, které přišly
+    return '<button type="button" class="coll-cell' + (mam[x.n] ? '' : ' locked') + (_jStav.runa === x.n ? ' active' : '') + '"' + (mam[x.n] ? '' : ' disabled')
+      + ' aria-pressed="' + (_jStav.runa === x.n) + '" onclick="denikRuna(\'' + x.n + '\')">' + runeSvg(x, { frame: true, cls: 'coll-svg' }) + '<span class="coll-name">' + escapeHtml(rnSplit(x).name) + '</span></button>';
+  }).join('') + '</div>';
+  if (_jStav.co !== 'day') {   // runa dne oblast nemá
+    var jm = typeof AREAS === 'undefined' ? [] : (AREAS[lang] || AREAS.en), vol = [['spread', t('jf_spreads')]].concat(jm.map(function (n, i) { return [String(i), n]; }));
+    Object.keys(obl).forEach(function (k) { if (!vol.some(function (v) { return v[0] === k; })) vol.push([k, k]); });   // oblast ze starých čtení, která už v seznamu není
+    h += '<div class="pills">' + vol.map(function (v) {
+      return '<button type="button" class="pill' + (obl[v[0]] ? '' : ' pill-locked') + (_jStav.oblast === v[0] ? ' on' : '') + '"' + (obl[v[0]] ? '' : ' disabled')
+        + ' aria-pressed="' + (_jStav.oblast === v[0]) + '" data-v="' + escapeHtml(v[0]) + '" onclick="denikOblast(this.getAttribute(\'data-v\'))">' + escapeHtml(v[1]) + '</button>';
+    }).join('') + '</div>';
+  }
+  _jPis('journal-pick', h);
+}
+function denikCo(co) { _jStav.co = co; if (co === 'day') _jStav.oblast = ''; renderJournal(); }
+function denikKamen() {
+  if (!_jCely() && _jStav.co !== 'day') { _denikZavoj(true); return; }   // zamčený výběr vede do závoje (2026-11-01)
+  _jStav.vyber = !_jStav.vyber; renderJournal();
+}
+function denikRuna(n) { _jStav.runa = _jStav.runa === n ? '' : n; renderJournal(); }
+function denikOblast(v) { _jStav.oblast = _jStav.oblast === v ? '' : v; renderJournal(); }
+
+function _jJmeno(z) {
+  if (z.vyklad) return spreadLabel(z.vyklad, lang);
+  return z.runy[0] ? rnSplit(z.runy[0]).name : String(z.e.rune_name || z.e.rune || '');
+}
+// Jazyk jen u záznamu v jiném jazyce, než má appka.
+function _jJazyk(z) { return z.e.lang && z.e.lang !== lang ? ' · ' + escapeHtml(String(z.e.lang).toUpperCase()) : ''; }
+// Výklad = malé kameny v jeho tvaru (.vt, týž tvar jako nad čtením); jedna runa = kámen; nepoznaný starý formát = ✦.
+function _jKresba(z) {
+  if (!z.runy.length || typeof runeSvg !== 'function') return '<span class="j-pic">✦</span>';
+  if (!z.vyklad) return '<span class="j-pic">' + runeSvg(z.runy[0], { frame: true }) + '</span>';
+  return '<span class="j-pic"><span class="vt vt-' + escapeHtml(z.vyklad.toLowerCase()) + '">' + z.runy.map(function (r, i) { return '<span class="vt-p vt-p' + (i + 1) + '">' + runeSvg(r, { frame: true }) + '</span>'; }).join('') + '</span></span>';
+}
+// Věta, podle které záznam poznáš: poznámka člověka (runa dne) → myšlenka ✦ → první věta čtení.
+function _jVeta(z) {
+  if (z.den && z.e.note) return { t: (lang === 'is' ? '„' : '“') + z.e.note + (lang === 'is' ? '“' : '”'), moje: true };
+  if (z.myslenka) return { t: z.myslenka };
+  var s = z.text.trim(), m = /^[\s\S]*?[.!?…]["”“'’]?(?=\s|$)/.exec(s);
+  return { t: m ? m[0] : s };
+}
+function _jKresliSeznam(list, prazdno) {
+  var h = '', mesic = null;
+  if (_jChyba) h = '<div class="journal-empty">' + t('journal_load_err') + '</div>';
+  else if (prazdno) h = '<div class="j-none">' + (typeof runeSvg === 'function' ? runeSvg(_jRuna('Blank'), { frame: true, cls: 'cd-stone' }) : '') + '<p>' + t('journal_empty') + '</p>'
+    + '<button type="button" class="btn-full" onclick="navJdi(\'reading\')">' + escapeHtml(t('atab_reading')) + '</button></div>';
+  else {
+    if (_jDenSmi() && _jDenChyba() && _jStav.co !== 'readings') h += '<p class="note">' + escapeHtml(t('err_generic')) + '</p>';
+    _jVidet.forEach(function (z) {
+      var m = datumUI(z.datum, lang, 'mesic'), v = _jVeta(z);
+      if (m && m !== mesic) h += '<div class="j-month">' + escapeHtml(m) + '</div>';
+      mesic = m || mesic;
+      h += '<button type="button" class="j-row" data-k="' + escapeHtml(z.k) + '" onclick="otevriZaznam(this.getAttribute(\'data-k\'))">' + _jKresba(z)
+        + '<span class="j-txt"><span class="j-head"><span class="jcard-name">' + escapeHtml(_jJmeno(z)) + '</span><span class="jcard-date">' + (z.den ? _jIkona('runeday') : '')
+        + escapeHtml(datumUI(z.datum, lang, 'den')) + _jJazyk(z) + '</span></span><span class="j-line' + (v.moje ? ' j-mine' : '') + '">' + escapeHtml(v.t) + '</span></span></button>';
+    });
+    if (!_jVidet.length && !(_jDenChyba() && _jStav.co === 'day')) h += '<p class="j-empty">' + escapeHtml(t(_jStav.co === 'day' && !_jStav.runa ? 'rod_j_empty' : 'jf_none')) + '</p>';
+  }
+  _jPis('journal-list', h);
+  if (_jPero) denikPero();
+}
+function _jDenChyba() { return typeof _rodJ !== 'undefined' && !!_rodJ.chyba; }
+
+// ─── ZÁVOJ RUNE SEEKERA ──────────────────────────────────
+// 2026-10-22 (DECISIONS 2026-10-22 (3) bod 5): věta, že vyšší účet má celý deník, VŽDY; s počtem, když je čtení víc, než deník ukáže.
+// 2026-11-01: věta o vyšším účtu je závoj s tlačítkem do okna cesty. 2026-12-26: má-li starší čtení, tuší se pod závojem jako stíny.
+function _jKresliZavoj(prazdno) {
+  const teaser = document.getElementById('journal-standard-teaser'), txt = document.getElementById('journal-teaser-txt');
+  if (!teaser || !txt) return;
+  const ukaz = !_jCely() && _jStav.co !== 'day' && !_jChyba;
+  teaser.style.display = ukaz ? 'block' : 'none';
+  if (!ukaz) return;
+  txt.innerHTML = _jSchovane() ? tp('journal_teaser_count', { count: _jCelkem }) : t('journal_teaser');
+  if (teaser.classList) teaser.classList.toggle('j-veil', _jSchovane() && !prazdno);
+  _jPis('journal-ghost', _jSchovane() && typeof runeSvg === 'function' ? new Array(4).join('<div class="j-row"><span class="j-pic">' + runeSvg(_jRuna('Blank'), { frame: true }) + '</span><span class="j-txt"></span></div>') : ' ');
+  _denikZavoj(false);
+}
+// Závoj deníku: „celý deník otevírá {tier}“ + WALK ON AS {TIER} → (okno cesty). svit = klepnutí na ztlumený kámen (rozzáří a dojede k němu).
+function _denikZavoj(svit) {
+  var txt = document.getElementById('journal-teaser-txt');
+  if (!txt || typeof zavoj !== 'function') return;
+  zavoj('zavoj-denik', txt, tp('journal_zavoj', { tier: tierLabel('standard', lang, 'dat') }), zavojKrok('standard'), function () { openJourney(); }, svit);
+}
+
+// ─── OTEVŘENÝ ZÁZNAM ─────────────────────────────────────
+// Na telefonu celá obrazovka jako čtení samo (seznam se schová, ‹ BACK vrátí na totéž místo), od 1000 px vpravo vedle seznamu. Vpravo je vždy
+// něco: dokud si člověk nevybere, nejnovější záznam (na telefonu zůstane schovaný, rozhoduje .j-one).
+function _jOtevreny() { return _jVidet.find(function (z) { return z.k === _jStav.ote; }) || _jVidet[0] || null; }
+function _jKresliOtevreny(prazdno) {
+  var z = _jChyba ? null : _jOtevreny(), obal = document.getElementById('journal-two');
+  if (obal && obal.classList) { obal.classList.toggle('j-one', !!_jStav.ote); obal.classList.toggle('j-alone', prazdno || _jChyba); }
+  var h = z ? _jZaznamHtml(z) : ' ';
+  var kam = document.getElementById('journal-open');
+  if (kam && (_jHtml['journal-open'] !== h || !kam.innerHTML)) {
+    _jHlasStop();
+    _jPis('journal-open', h);
+    var b = z && document.getElementById('jvoice-btn');
+    if (b && typeof setRuneText === 'function') setRuneText(b, t('jcard_voice_btn'));   // runa popisku = naše SVG (§5)
+  }
+  if (z && z.den) _jPoznamky(z);
+  if (typeof document.querySelectorAll === 'function') document.querySelectorAll('#journal-list .j-row').forEach(function (r) {
+    var on = !!z && r.getAttribute('data-k') === z.k;
+    r.classList.toggle('active', on); if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current');
+  });
+}
+function _jOdstavce(txt) {
+  return String(txt || '').split(/\n+/).map(function (p) { return p.trim(); }).filter(Boolean).map(function (p) { return '<p class="jcard-text">' + escapeHtml(p) + '</p>'; }).join('');
+}
+// Kámen s významem po ťuknutí (runar-rune-popup.js), jako ve čtení.
+function _jKamen(r) { return '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r)) + '" data-kw="' + escapeHtml(rk(r)) + '">' + runeSvg(r, { frame: true }) + '</span>'; }
+// Co člověk zadal, v jazyce appky (týž převod jako řádek nad čtením, _castIdx).
+function _jVolby(e, vyklad) {
+  var u = { area: vyklad ? e.aol : e.area, seeking: e.seeking, intention: e.intention };
+  if (typeof _castIdx === 'function' && typeof _castLineHtml === 'function') return _castLineHtml(_castIdx(u)).replace(/<[^>]+>/g, '');
+  return [u.area, u.seeking, u.intention].filter(Boolean).map(escapeHtml).join(' · ');
+}
+function _jZaznamHtml(z) {
+  var e = z.e, volby = z.den ? '' : _jVolby(e, !!z.vyklad), jm = escapeHtml(_jJmeno(z));
+  var h = '<div class="j-top"><button type="button" class="j-back" id="journal-back" onclick="zavriZaznam()">' + escapeHtml(t('j_back')) + '</button><span class="jcard-date">'
+    + (z.den ? escapeHtml(t('rod_btn')) + ' · ' : '') + escapeHtml(datumUI(z.datum, lang)) + (volby ? ' · ' + volby : '') + _jJazyk(z) + '</span></div><div class="layer1">';
+  if (z.vyklad) h += '<div class="j-name">' + jm + '</div><div class="j-runes">' + (z.runy.length
+    ? z.runy.map(function (r) { return '<span class="jcard-srune">' + _jKamen(r) + escapeHtml(rnSplit(r).name) + '</span>'; }).join('') : escapeHtml(e.short_text || '')) + '</div>';
+  else h += '<div class="j-name">' + (z.runy[0] && typeof runeSvg === 'function' ? _jKamen(z.runy[0]) : '') + jm + '</div>';
+  if (e.question) h += '<div class="ask-question">❝ ' + escapeHtml(e.question) + ' ❞</div>';
+  h += _jOdstavce(z.text);
+  if (!z.vyklad && e.deep_text) h += '<div class="flbl">' + escapeHtml(t('layer2_lbl')) + '</div>' + _jOdstavce(e.deep_text);
+  if (z.myslenka) h += '<div class="jcard-thought">' + myslenkaSvg() + escapeHtml(z.myslenka) + '</div>';   // pírko Huginna (2026-10-30)
+  h += '</div>' + (z.den ? _jPoznamkyHtml(z) : _jHlas(e) + _jDetail(e));
+  var i = _jVidet.indexOf(z), soused = function (s, smer) {
+    return s ? '<button type="button" data-k="' + escapeHtml(s.k) + '" onclick="otevriZaznam(this.getAttribute(\'data-k\'))">' + (smer < 0 ? '‹ ' : '') + (s.runy[0] && typeof runeSvg === 'function' ? runeSvg(s.runy[0], { frame: true }) : '')
+      + escapeHtml(datumUI(s.datum, lang, 'den')) + (smer > 0 ? ' ›' : '') + '</button>' : '<span></span>';
+  };
+  return h + '<div class="j-next">' + soused(_jVidet[i + 1], -1) + soused(_jVidet[i - 1], 1) + '</div>';   // vlevo starší, vpravo novější
+}
+// Výměny Asku, životní runa a pro adminy model, cena a čas čtení i každé výměny (2026-09-29, KUKY „ať přesně vidíme každé čtení“).
 function _jDetail(e) {
-  // 2026-09-29 (KUKY „ať přesně vidíme každé čtení“): admin vidí u modelu i cenu a čas — u čtení i u každé výměny Asku.
   const adm = !!(currentUser && isAdmin(currentUser.email));
   const meta = function (us) { const l = costLabel(us); return `<div class="jcard-life-rune">Model: ${escapeHtml(_jModel(us.model))}${l ? ' · ' + escapeHtml(l) : ''}</div>`; };
-  let h = e.question ? `<div class="jcard-question">❝ ${escapeHtml(e.question)} ❞</div>` : '';
   const asks = Array.isArray(e.follow_up) ? e.follow_up.filter(function (f) { return f && f.a; }) : [];
-  if (asks.length) h += `<div class="jcard-layer-lbl" style="margin-top:18px;">${t('ask_lbl')}</div>` + asks.map(function (f) {
-    return (f.q ? `<div class="jcard-question">❝ ${escapeHtml(f.q)} ❞</div>` : '') + `<div class="jcard-text">${escapeHtml(f.a)}</div>`
-      + (adm && f.usage && f.usage.model ? meta(f.usage) : '');
-  }).join('');
-  if (e.life_rune) h += `<div class="jcard-life-rune">${t('life_rune_short')}: ${escapeHtml(e.life_rune)}</div>`;
+  let h = asks.length ? '<div class="flbl">' + escapeHtml(t('j_asked')) + '</div>' + asks.map(function (f) {
+    return (f.q ? '<div class="ask-question">' + escapeHtml(f.q) + '</div>' : '') + _jOdstavce(f.a) + (adm && f.usage && f.usage.model ? meta(f.usage) : '');
+  }).join('') : '';
+  if (e.life_rune) { const r = _jRuna(e.life_rune); h += `<div class="jcard-life-rune">${t('life_rune_short')}: ${escapeHtml(r ? rnSplit(r).name : e.life_rune)}</div>`; }
   if (adm && e.usage && e.usage.model) h += meta(e.usage);
   return h;
 }
@@ -85,42 +327,65 @@ function _jModel(m) {
   if (m.indexOf('gpt-') === 0) return 'GPT-' + m.slice(4).replace('-', ' ');
   return m;
 }
-
-// 2026-10-03 (KUKY „11 udělej zlatý řádek ✦ i v deníku“): myšlenka ✦ je v uloženém textu čtení uvnitř (server ukládá celý výstup,
-// DECISIONS 2026-09-30 (12)). Deník ji odtrhne TOUŽ funkcí jako čtení (_splitThought, runar-character.js — §18) a ukáže zlatým
-// řádkem pod textem; zabalený záznam ukazuje jen začátek čtení (řádek se odkryje s rozbalením, runar-reader.css .jcard-thought).
-function _jThought(txt) {
-  const s = String(txt || '');
-  if (typeof _splitThought !== 'function' || s.indexOf('\u2726') === -1) return { text: s, thought: '' };
-  const sp = _splitThought(s, []);
-  return { text: sp.reading, thought: sp.thought };
+// Poznámky k runě dne: co zůstalo, a ohlédnutí jen u dnů před dneškem. Zapisuje rodDenikUloz (runar-runa-dne.js) jen do note / note_later.
+function _jPoznamkyHtml(z) {
+  var d = escapeHtml(z.den), pole = function (id, co, ph) {
+    return '<textarea class="txt" rows="2" maxlength="2000" id="' + id + d + '"' + (ph ? ' placeholder="' + escapeHtml(ph) + '"' : '') + ' oninput="rodDenikPis(\'' + d + '\', \'' + co + '\', this.value)"></textarea>';
+  };
+  return '<label class="flbl" for="rodn-' + d + '">' + escapeHtml(t('rod_j_note_lbl')) + '</label>' + pole('rodn-', 'note', t('rod_j_note_ph'))
+    + (z.den < _rodDnes() ? '<label class="flbl" for="rodl-' + d + '">' + escapeHtml(t('rod_j_later_lbl')) + '</label>' + pole('rodl-', 'note_later', '') : '')
+    + '<button type="button" class="btn-voice" onclick="rodDenikUloz(\'' + d + '\')">' + escapeHtml(t('save_btn')) + '</button>';
 }
-function _jThoughtHtml(th) { return th ? `<div class="jcard-thought">${myslenkaSvg()}${escapeHtml(th)}</div>` : ''; }   // pírko Huginna (2026-10-30)
+// Do polí patří rozepsaný text, jinak uložený. Do pole, ve kterém člověk právě píše, se nesahá.
+function _jPoznamky(z) {
+  [['rodn-', 'note'], ['rodl-', 'note_later']].forEach(function (p) {
+    var el = document.getElementById(p[0] + z.den); if (!el || el === document.activeElement) return;
+    var roz = (_rodJ.rozepsane[z.den] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');
+    if (el.value !== v) el.value = v;
+  });
+}
 
+function _jSiroky() { return typeof _navSiroky === 'function' && _navSiroky(); }
+function _jRadek(k) { return [].slice.call(document.querySelectorAll('#journal-list .j-row')).find(function (r) { return r.getAttribute('data-k') === k; }); }
+function otevriZaznam(k) {
+  if (!_jStav.ote && !_jSiroky()) _jStav.y = window.scrollY;
+  _jStav.ote = k; renderJournal();
+  window.scrollTo(0, 0);
+  if (_jSiroky()) {   // předchozí / další: vybraný řádek zůstane v seznamu vidět
+    var r = _jRadek(k), box = document.getElementById('journal-left');
+    if (r && box) { var a = r.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.top < b.top) box.scrollTop -= b.top - a.top; else if (a.bottom > b.bottom) box.scrollTop += a.bottom - b.bottom; }
+  } else { var zpet = document.getElementById('journal-back'); if (zpet) zpet.focus({ preventScroll: true }); }
+}
+function zavriZaznam() {
+  var k = _jStav.ote; if (!k) return;
+  _jStav.ote = ''; _jHlasStop(); renderJournal();
+  if (_jSiroky()) return;
+  window.scrollTo(0, _jStav.y);
+  var r = _jRadek(k); if (r) r.focus({ preventScroll: true });
+}
+
+// ─── HLAS ────────────────────────────────────────────────
 // Hlas čtení v deníku (2026-10-11, owner: „vytvoří se čtení, uloží do databáze a může přehrát znova v deníku ne?“; DECISIONS (61)).
 // Rúnar čtení přečte jednou a server hlas uloží — další přehrání (tady i ve čtení) je zdarma. Zakládací Norny hlas nemají (textový
-// rituál, runar-reading.js; server je odmítne taky). Popisek vlastní (jcard_voice_btn — owner: „hear the reading by znělo líp“), stavy
-// a hláška chyby jako u čtení (_voiceErrMsg, runar-reading.js). Tlačítko s Rúnarovými slovy o RUNĚ z Kolekce (jcard_audio_btn,
-// playJournalAudio) z deníku pryč 2026-10-11 — owner: „z kolekce? to je určitě špatně. ty mají být jen v kolekci“.
-var _jEntries = [];
-function _jHlas(e, i) {
+// rituál, runar-reading.js; server je odmítne taky). Stavy a hláška chyby jako u čtení (_voiceErrMsg, runar-reading.js).
+function _jHlas(e) {
   if (!e || !e.id || (typeof _foundingReadingId !== 'undefined' && e.id === _foundingReadingId)) return '';
-  // popisek začíná runou (ᚢ) → do tlačítka ho dá setRuneText v renderJournal (naše SVG, ne písmo — §5, smoke ㉻)
-  return '<button class="jcard-audio-btn jvoice-btn" id="jvoice-btn-' + i + '" onclick="playReadingVoice(' + i + ')"></button>' +
-         '<div class="jcard-audio-player" id="jvoice-' + i + '"></div>';
+  return '<button type="button" class="btn-voice" id="jvoice-btn" onclick="playReadingVoice()"></button><div class="jcard-audio-player" id="jvoice"></div>';
 }
-async function playReadingVoice(i) {
-  const e = _jEntries[i];
-  const btn = document.getElementById('jvoice-btn-' + i), player = document.getElementById('jvoice-' + i);
+// Odchod ze záznamu: hlas skončí (vyměněný přehrávač by hrál dál bez ovládání).
+function _jHlasStop() { if (typeof _SVICKY !== 'undefined' && _SVICKY.jv && typeof svickaStop === 'function') svickaStop('jv'); }
+async function playReadingVoice() {
+  const z = _jOtevreny(), e = z && !z.den ? z.e : null;
+  const btn = document.getElementById('jvoice-btn'), player = document.getElementById('jvoice');
   if (!e || !btn || !player || !currentUser) return;
+  const porad = function () { return btn.isConnected !== false && document.getElementById('jvoice') === player; };   // člověk mezitím neotevřel jiný záznam
   btn.disabled = true; setRuneText(btn, t('voice_btn_loading'));
   try {
     const { data: { session } } = await sb.auth.getSession();
     const h = { 'Content-Type': 'application/json' };
     if (session && session.access_token) h['Authorization'] = 'Bearer ' + session.access_token;
     // `text` jen pro starou verzi serveru (do nasazení); nová si text vezme z deníku podle reading_id.
-    const txt = _jThought(e.area === 'spread' ? e.deep_text : e.short_text).text;
-    const res = await fetch(EL_PROXY, { method: 'POST', headers: h, body: JSON.stringify({ reading_id: e.id, lang: e.lang, text: txt }) });
+    const res = await fetch(EL_PROXY, { method: 'POST', headers: h, body: JSON.stringify({ reading_id: e.id, lang: e.lang, text: z.text }) });
     let data = {};
     try { data = await res.json(); } catch (_e) {}
     if (!res.ok || !data.audio_url) {
@@ -131,14 +396,12 @@ async function playReadingVoice(i) {
       return;
     }
     const blob = await fetch(data.audio_url).then(function (r) { return r.blob(); });
-    player.innerHTML = _makeCapPlayer('jv' + i, URL.createObjectURL(blob), true);
-    _capWire('jv' + i, true);
-    // název a runy na zamčené obrazovce: výklad nese runy v short_text „ᛈ PERTH · ᛇ EIHWAZ“ (jako _jSpreadRunes), jedna runa v rune_name
-    const _jRuny = typeof RUNES === 'undefined' ? [] : (e.area === 'spread'
-      ? String(e.short_text || '').split(' · ').map(function (kus) { const g = kus.trim().split(' ')[0]; return RUNES.find(function (x) { return x.g === g; }); })
-      : [RUNES.find(function (x) { return x.n === e.rune_name; })]).filter(Boolean);
-    svickaNazev('jv' + i, e.rune_name || '', _jRuny.length ? _jRuny : null);
-    setRuneText(btn, t('voice_btn_done'));
+    if (porad() && (typeof activeAppTab === 'undefined' || activeAppTab === 'journal')) {
+      player.innerHTML = _makeCapPlayer('jv', URL.createObjectURL(blob), true);
+      _capWire('jv', true);
+      svickaNazev('jv', _jJmeno(z), z.runy.length ? z.runy : null);   // název a runy na zamčené obrazovce
+      setRuneText(btn, t('voice_btn_done'));
+    } else { setRuneText(btn, t('jcard_voice_btn')); btn.disabled = false; }   // hlas je uložený, příště se pustí hned
     if (!data.stored && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // menu testera: počet hlasů
   } catch (err) {
     console.error('journal voice error:', err && err.message);
@@ -146,284 +409,24 @@ async function playReadingVoice(i) {
   }
 }
 
-function renderJournal(entries) {
-  const list = document.getElementById('journal-list');
-  if (!list) return;
-
-  const gate    = document.getElementById('journal-gate');
-  const content = document.getElementById('journal-content');
-
-  if (!currentUser) { hideJournal(); return; }
-  if (gate)    gate.style.display    = 'none';
-  if (content) content.style.display = 'block';
-
-  const isStandard = userTier === 'standard' || userTier === 'premium';
-  const isIs = lang === 'is';
-
-  // Header counts
-  const titleEl = document.getElementById('journal-pane-title');
-  const countEl = document.getElementById('journal-pane-count');
-  // 2026-10-20 (owner „symbol na začátku by mohla být otevřená kniha“): ikona knihy místo ✦, tenká linka jako ikony záložek (.atab-ikona)
-  // kniha s řádky, do kterých píše pero (_peroVDeniku); kreslí jen při změně, ať běžící pero nepřijde o svou knihu
-  if (titleEl && titleEl._knihaTxt !== String(t('journal_title'))) {
-    titleEl.innerHTML = _knihaSvg() + escapeHtml(t('journal_title'));
-    titleEl._knihaTxt = String(t('journal_title'));
-  }
-  // Počet: Standard vidí všechna čtení („5 lestrar“), ostatní jen posledních pár („síðustu 5“). Jedno čtení = „1 lestur“ v obou
-  // (2026-10-10: dřív „1 lestrar“ / „1 readings“ a islandský štítek posledních čtení jako kalk z „last N“ — zakázaný tvar
-  // je v check-is.py; tvar podle čísla dělá vn, VOCAB.reading).
-  var n = entries.length;
-  if (countEl) countEl.textContent = n === 0 ? '' : (isStandard || n === 1) ? vn('reading', n, lang) : tp('journal_count_recent', { n: n });
-
-  // Filter bar. 2026-11-01 (owner, náhled teaserů bod 6): Rune Seeker filtry VIDÍ, ztlumené (.pills-locked); klepnutí rozzáří závoj
-  // deníku (_denikZavoj). Do té doby je neviděl vůbec — nevěděl, že existují.
-  const filterBar = document.getElementById('journal-filter-bar');
-  if (filterBar) {
-    filterBar.style.display = 'flex';
-    const zamek = !isStandard;
-    if (filterBar.classList) filterBar.classList.toggle('pills-locked', zamek);
-    if (typeof filterBar.setAttribute === 'function') { if (zamek) filterBar.setAttribute('aria-disabled', 'true'); else filterBar.removeAttribute('aria-disabled'); }
-    filterBar.onclick = zamek ? function () { _denikZavoj(true); } : null;
-    if (typeof filterBar.querySelectorAll === 'function') filterBar.querySelectorAll('select').forEach(function (x) { x.tabIndex = zamek ? -1 : 0; });
-  }
-
-  // Empty state
-  if (entries.length === 0) {
-    list.innerHTML = `<div class="journal-empty">${t('journal_empty')}</div>`;
-    return;
-  }
-
-  // Řádek run spreadu („ᛃ JERA · ᛖ EHWAZ · ○ BLANK“, uložený rune_display) → kámen z runeSvg + jméno (2026-09-27, §5).
-  // Runa se hledá podle GLYFU (jednoznačný v obou jazycích; jméno je v jazyce čtení). Co se nepozná (Gathering, starý formát),
-  // zůstane textem jako dřív — nic se neztratí.
-  const _jSpreadRunes = function (txt) {
-    const s = String(txt || '');
-    if (!s || typeof RUNES === 'undefined' || typeof runeSvg !== 'function') return escapeHtml(s);
-    let poznano = 0;
-    const html = s.split(' · ').map(function (kus) {
-      const k = kus.trim(), mez = k.indexOf(' ');
-      const g = mez > 0 ? k.slice(0, mez) : '', jm = mez > 0 ? k.slice(mez + 1) : k;
-      const r = g ? RUNES.find(function (x) { return x.g === g; }) : null;
-      if (!r) return escapeHtml(k);
-      poznano++;
-      return '<span class="jcard-srune">' + runeSvg(r, { frame: true, cls: 'badge-stone' }) + ' ' + escapeHtml(jm) + '</span>';
-    }).join(' · ');
-    return poznano ? html : escapeHtml(s);
-  };
-  _jEntries = entries;   // playReadingVoice(i) — hlas čtení podle pořadí karty
-  list.innerHTML = entries.map((e, i) => {
-    // datumUI (runar-utils.js): islandsky i v prohlížeči bez islandských dat — do 2026-10-11 tu Chrome psal „May 21, 2026“.
-    const dateStr = datumUI(e.drawn_at, isIs ? 'is' : 'en');
-    const isSpread = e.area === 'spread';
-
-    // Every field below is user free text (question/area) or model text — escape before it
-    // goes into innerHTML (self-XSS hardening; also renders any literal < in a reading right).
-    const nameU  = escapeHtml((e.rune_name || '').toUpperCase());
-    const langU  = escapeHtml((e.lang || '').toUpperCase());
-    const glyph  = escapeHtml(e.rune_glyph || '◻');
-    const _jr = (typeof RUNES !== 'undefined') ? RUNES.find(function(x){ return x.n === e.rune_name; }) : null;
-    const glyphHtml = _jr ? runeSvg(_jr, { frame: true, cls: 'jcard-stone' }) : glyph;
-    const shortT = escapeHtml(e.short_text || '');
-    const deepT  = escapeHtml(e.deep_text || '');
-    // Text čtení stojí u spreadu v deep_text, u single v short_text — odtud se odtrhne myšlenka ✦ (_jThought výš).
-    const _jt = _jThought(isSpread ? e.deep_text : e.short_text);
-
-    if (isSpread) {
-      // ── Multi-rune spread card (Norns / Kríž / Horseshoe / Yggdrasil / Gathering) ──
-      const spreadNm = escapeHtml(spreadLabel(e.rune_name, e.lang));
-      return `<div class="jcard" id="jcard-${i}">
-        <div class="jcard-header" id="jhead-${i}" role="button" tabindex="0" aria-expanded="false" aria-controls="jbody-${i}" onclick="toggleJournalEntry(${i})">
-          <div class="jcard-left">
-            <div class="jcard-glyph" style="opacity:0.7;">✦</div>
-            <div class="jcard-info">
-              <div class="jcard-name">✦ ${spreadNm} · ${langU}</div>
-              <div class="jcard-date">${dateStr}${_jVolby(e, true)}</div>
-              <div class="jcard-gathering-runes">${_jSpreadRunes(e.short_text)}</div>
-              <div class="jcard-excerpt" id="jex-${i}">${escapeHtml(_jt.text)}</div>${_jThoughtHtml(_jt.thought)}
-            </div>
-          </div>
-          <span class="xp-plus" id="jarr-${i}" aria-hidden="true">+</span>
-        </div>
-        <div class="jcard-body" id="jbody-${i}" style="display:none;">${_jDetail(e)}${_jHlas(e, i)}</div>
-      </div>`;
-    }
-
-    // ── Regular reading card ──
-    return `<div class="jcard" id="jcard-${i}">
-      <div class="jcard-header" id="jhead-${i}" role="button" tabindex="0" aria-expanded="false" aria-controls="jbody-${i}" onclick="toggleJournalEntry(${i})">
-        <div class="jcard-left">
-          <div class="jcard-glyph">${glyphHtml}</div>
-          <div class="jcard-info">
-            <div class="jcard-name">${nameU} · ${langU}</div>
-            <div class="jcard-date">${dateStr}${_jVolby(e, false)}</div>
-            <div class="jcard-excerpt" id="jex-${i}">${escapeHtml(_jt.text)}</div>${_jThoughtHtml(_jt.thought)}
-          </div>
-        </div>
-        <span class="xp-plus" id="jarr-${i}" aria-hidden="true">+</span>
-      </div>
-      <div class="jcard-body" id="jbody-${i}" style="display:none;">
-        ${e.deep_text ? `
-        <div class="jcard-layer-lbl">${t('layer2_lbl')}</div>
-        <div class="jcard-text">${deepT}</div>` : ''}
-        ${_jDetail(e)}
-        ${_jHlas(e, i)}
-      </div>
-    </div>`;
-  }).join('');
-  // runa popisku = naše SVG (§5); kontroly ㉭ ㉮ ㉱ pouštějí deník ve zjednodušeném DOM bez querySelectorAll
-  if (typeof list.querySelectorAll === 'function') list.querySelectorAll('.jvoice-btn').forEach(function (b) { setRuneText(b, t('jcard_voice_btn')); });
-
+// ─── ZMĚNY ZVENČÍ ────────────────────────────────────────
+// Přepnutí jazyka na záložce Deník (setLang v runar-app.js): texty deníku kreslí jen renderJournal (§14 — do updateUIText nepatří). Znovu nic
+// nenačítá; výběr i otevřený záznam zůstanou. Hlídá smoke ㊽ (D).
+function prekresliDenik() { if (currentUser) renderJournal(); }
+// Účet nebo přístup k runě dne dorazil až po deníku (_rodPaint, runar-runa-dne.js): na otevřeném deníku se načte znovu, jinak až při otevření.
+var _jUcetKlic = '';
+function denikUcet() {
+  var k = currentUser ? userTier + '|' + _jDenSmi() : '';
+  if (k === _jUcetKlic) return;
+  _jUcetKlic = k;
+  if (k && typeof activeAppTab !== 'undefined' && activeAppTab === 'journal') loadJournal();
 }
-
-// Teaser pro rune_seeker — kolik čtení celkem mají v DB
-// 2026-10-22 (DECISIONS 2026-10-22 (3) bod 5): věta, že vyšší účet má celý deník, VŽDY (do té doby až od 6. čtení) —
-// nižší účet má vědět, co vyšší dostane. S počtem, když je čtení víc, než deník ukáže.
-// 2026-11-01 (owner, náhled teaserů bod 6): věta o vyšším účtu je závoj s tlačítkem do okna cesty (_denikZavoj) — dřív „Move to Rune
-// Walker…“ uvnitř věty a bez tlačítka. Blok se ukáže hned (bez počtu), počet doplní dotaz — ať ztlumené filtry nikdy neklepnou naprázdno.
-async function updateJournalTeaser() {
-  var lim = journalLimit();
-  if (lim === null) return;
-  const teaser = document.getElementById('journal-standard-teaser');
-  const txt    = document.getElementById('journal-teaser-txt');
-  if (!teaser || !txt || !currentUser) return;
-  txt.innerHTML = t('journal_teaser');
-  teaser.style.display = 'block';
-  _denikZavoj(false);
-  try {
-    const { count } = await sb.from('readings')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_id', currentUser.id);
-    if (count && count > lim) txt.innerHTML = tp('journal_teaser_count', { count: count });
-  } catch { /* silent */ }
+// Pero (owner chtěl pero 2026-10-20; od 2026-12-26 místo knihy): při otevření záložky napíše linku u prvního měsíce. Bez animací linka jen je.
+var _jPero = false;
+function denikPero() {
+  var m = document.querySelector('#journal-list .j-month');
+  _jPero = !m;   // seznam ještě nedorazil → napíše ji, až dorazí
+  if (!m || m.classList.contains('j-write')) return;
+  m.classList.add('j-write'); m.insertAdjacentHTML('beforeend', myslenkaSvg().replace('myslenka-pero', 'j-pen'));
+  setTimeout(function () { m.classList.remove('j-write'); var p = m.querySelector('.j-pen'); if (p) p.remove(); }, 2600);
 }
-// Závoj deníku: „celý deník otevírá {tier}“ + WALK ON AS {TIER} → (okno cesty). svit = klepnutí na ztlumený filtr (rozzáří a dojede k němu).
-function _denikZavoj(svit) {
-  var txt = document.getElementById('journal-teaser-txt');
-  if (!txt || typeof zavoj !== 'function') return;
-  zavoj('zavoj-denik', txt, tp('journal_zavoj', { tier: tierLabel('standard', lang, 'dat') }), zavojKrok('standard'), function () { openJourney(); }, svit);
-}
-
-// Filter journal (Rune Walker+) — data loaded in memory
-let _journalCache = [];
-function filterJournal() {
-  if (!_journalCache.length) return;
-  const rune = document.getElementById('jf-rune')?.value || '';
-  const area = document.getElementById('jf-area')?.value || '';
-  const jlng = document.getElementById('jf-lang')?.value || '';
-  const filtered = _journalCache.filter(e => {
-    const isSpread = e.area === 'spread';
-    if (e.area === 'gathering') return false; // Gathering no longer shown in journal
-    if (isSpread) {
-      // Spread entries: filter by spread name OR show all spreads, respect lang
-      return (!area || area === 'spread' || e.rune_name === area) && (!jlng || e.lang === jlng);
-    }
-    // Normal entries: hide if area filter is set to spread
-    if (area === 'spread') return false;
-    return (!rune || e.rune_name === rune) &&
-           (!area || e.area === area) &&
-           (!jlng || e.lang === jlng);
-  });
-  renderJournal(filtered);
-}
-
-// Přepnutí jazyka na záložce Deník (setLang v runar-app.js): texty karet kreslí jen renderJournal (§14 — do updateUIText nepatří), a tak
-// Deník zůstával v předchozí řeči — „✦ SPÁR ÞÍNAR“, „2 lestrar“, „~ DÝPRI HUGLEIÐING“, „HLUSTA Á LESTURINN“, islandské datum v anglické appce
-// (nález CODE-read 2026-10-11 při ukázkových čteních bez _journalCache; v produkci Deník překresloval _updateGateTexts v updateUIText, ale
-// celý — bez filtru a se zaklapnutými kartami, a proti §14). Překreslí načtená čtení se stejným filtrem, otevřené karty nechá otevřené
-// a obnoví pruh pro Rune Seekera; znovu nic nenačítá. Hlídá smoke ㊽ (D).
-function prekresliDenik() {
-  if (!currentUser) return;
-  if (!(userTier === 'standard' || userTier === 'premium')) updateJournalTeaser();   // i u prázdného deníku (věta + závoj v novém jazyce)
-  if (!_journalCache.length) return;
-  var otevrene = [];
-  document.querySelectorAll('[id^="jex-"]').forEach(function (el) {
-    if (el.classList.contains('jcard-excerpt--open')) otevrene.push(+el.id.slice(4));
-  });
-  var filtr = ['jf-rune', 'jf-area', 'jf-lang'].some(function (id) { var el = document.getElementById(id); return !!(el && el.value); });
-  if (filtr) filterJournal(); else renderJournal(_journalCache);
-  otevrene.forEach(function (i) { toggleJournalEntry(i); });
-}
-
-// Populate filter selectors from journal data
-function populateJournalFilters(entries) {
-  const runeEl = document.getElementById('jf-rune');
-  const areaEl = document.getElementById('jf-area');
-  if (!runeEl || !areaEl) return;
-  // Exclude Gathering + Spread entries from the rune dropdown (they have no single rune)
-  const normal = entries.filter(e => e.area !== 'gathering' && e.area !== 'spread');
-  const runes  = [...new Set(normal.map(e => e.rune_name).filter(Boolean))].sort();
-  const areas  = [...new Set(normal.map(e => e.area).filter(Boolean))].sort();
-  const hasSpread = entries.some(e => e.area === 'spread');
-  runeEl.innerHTML = `<option value="">${t('jf_all_runes')}</option>` + runes.map(r => `<option value="${r}">${r}</option>`).join('');
-  areaEl.innerHTML = `<option value="">${t('jf_all_areas')}</option>`
-    + (hasSpread ? `<option value="spread">${t('jf_spreads')}</option>` : '')
-    + areas.map(a => `<option value="${a}">${a}</option>`).join('');
-}
-
-// Pero v deníku (2026-10-20, owner: „knihu udělat animovanou s perem … pero zmizí z journalu, objeví se a zapíše do knihy, zmizí z knihy
-// a objeví se zase zpět“ → varianta 3 z náhledu docs/nahledy/2026-10-20-kniha-pero-kameny-nahled.html). Při každém otevření záložky:
-// pero v záložce pohasne, rozsvítí se u knihy, 3 s píše tři řádky, pohasne a vrátí se do záložky. Bez animací (prefers-reduced-motion)
-// nic — kniha zůstane s řádky. Polohu bere každý snímek znovu z obrazovky, takže drží i při posunu stránky.
-var _PERO_RADKY = [[13.6, 8.6, 19.2], [13.6, 11.2, 19.4], [13.6, 13.8, 18]];
-var _PERO_D = '<path d="M19 3C11 5 6 11 5 21"/><path d="M17 5l-5 1.6M15 8l-5 1.6M13 11l-4.5 1.5M11 14.5l-3.5 1.2"/>';
-function _knihaSvg() {
-  return '<svg class="atab-ikona kniha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"'
-    + ' stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5"/><path d="M12 6.5C14 5 17 4.5 21 5v13c-4-.5-7 0-9 1.5"/>'
-    + '<path d="M12 6.5v13"/>' + _PERO_RADKY.map(function (r) { return '<path class="rd" stroke-width="0.9" d="M' + r[0] + ' ' + r[1] + ' L' + r[2] + ' ' + r[1] + '"/>'; }).join('') + '</svg>';
-}
-var _peroBezi = false;
-function _peroVDeniku(pokus) {
-  if (_peroBezi || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var kn = document.querySelector('#journal-pane-title svg.kniha'), tp = document.querySelector('#atab-journal svg.atab-ikona');
-  if (!kn || !tp || !kn.getBoundingClientRect().width) { if ((pokus || 0) < 15) setTimeout(function () { _peroVDeniku((pokus || 0) + 1); }, 200); return; }
-  _peroBezi = true;
-  var rd = [].slice.call(kn.querySelectorAll('.rd'));
-  var pero = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  pero.setAttribute('viewBox', '0 0 24 24'); pero.setAttribute('class', 'pero-let'); pero.setAttribute('aria-hidden', 'true');
-  pero.setAttribute('fill', 'none'); pero.setAttribute('stroke', 'currentColor'); pero.setAttribute('stroke-width', '1.3');
-  pero.setAttribute('stroke-linecap', 'round'); pero.setAttribute('stroke-linejoin', 'round');
-  pero.innerHTML = _PERO_D; pero.style.opacity = 0; document.body.appendChild(pero);
-  var poloz = function (x, y, op) {   // hrot pera (5,21 z 24×24) na bod knihy (x, y)
-    var r = kn.getBoundingClientRect(), s = r.width / 24, w = r.width * 0.95;
-    pero.style.width = w + 'px'; pero.style.height = w + 'px'; pero.style.opacity = op;
-    pero.style.transform = 'translate(' + (r.left + x * s - w * 5 / 24) + 'px,' + (r.top + y * s - w * 21 / 24) + 'px) rotate(-8deg)';
-  };
-  rd.forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-  var R0 = _PERO_RADKY[0], RN = _PERO_RADKY[_PERO_RADKY.length - 1];
-  var useky = [[350, function (t) { tp.style.opacity = 1 - t; }], [350, function (t) { poloz(R0[0], R0[1], t); }]];
-  _PERO_RADKY.forEach(function (r, k) {
-    useky.push([1000, function (t) {
-      poloz(r[0] + (r[2] - r[0]) * t, r[1] - 0.5 * Math.abs(Math.sin(t * Math.PI * 7)), 1);
-      var L = rd[k].getTotalLength(); rd[k].style.strokeDashoffset = L * (1 - t);
-    }]);
-  });
-  useky.push([350, function (t) { poloz(RN[2], RN[1], 1 - t); }], [350, function (t) { tp.style.opacity = t; }]);
-  var konec = function () {
-    pero.remove(); tp.style.opacity = ''; rd.forEach(function (p) { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; }); _peroBezi = false;
-  };
-  var i = 0, t0 = null;
-  (function krok(ts) {
-    if (ts) {
-      if (t0 === null) t0 = ts;
-      if (!document.body.contains(kn)) { konec(); return; }   // deník se mezitím překreslil nebo zavřel
-      var u = useky[i], t = Math.min(1, (ts - t0) / u[0]); u[1](t);
-      if (t >= 1) { i++; t0 = ts; if (i >= useky.length) { konec(); return; } }
-    }
-    requestAnimationFrame(krok);
-  })();
-}
-
-// 2026-09-25 (KUKY: „jen ho rozbalit… nebude tam 2× začátek“): úryvek v hlavičce se rozbalí na celý text; tělo karty
-// už čtení neopakuje (nese jen hlubší vrstvu, otázku, životní runu a hlas). Prázdné tělo (spread) zůstává schované.
-function toggleJournalEntry(i) {
-  const body  = document.getElementById(`jbody-${i}`);
-  const head  = document.getElementById(`jhead-${i}`);
-  const ex = document.getElementById(`jex-${i}`);
-  if (!body && !ex) return;
-  const open = ex ? ex.classList.contains('jcard-excerpt--open') : body.style.display !== 'none';
-  if (ex) ex.classList.toggle('jcard-excerpt--open', !open);   // vypne CSS ořez na 2 řádky (runar-reader.css)
-  if (body) body.style.display = (open || !body.innerHTML.trim()) ? 'none' : 'block';
-  if (head) head.setAttribute('aria-expanded', open ? 'false' : 'true');   // 2026-10-20: „+“ → „×“ (rozbalovač; do té doby „▾“)
-}
-
-

@@ -102,13 +102,17 @@ for (const [jm, kus] of [['single prompt', "prompt += _promptKonec('SINGLE', [dr
       deep_text: 'Þokan lá á hlíðinni. Nú léttir þokunni. ✦ Hverju ert þú að svara í dag?' },
     { rune_name: 'Isa', rune_glyph: '', lang: 'en', area: '', drawn_at: '2026-09-19T11:04:00Z', deep_text: '', short_text: 'Isa is the stillness that holds.' },
   ]);
-  const html = el['journal-list'] ? el['journal-list'].innerHTML : '';
-  const ex = [...html.matchAll(/class="jcard-excerpt" id="jex-\d+">([^<]*)</g)].map((m) => m[1]);
+  // 2026-12-26: v seznamu je věta ✦ (bez ní první věta čtení), v otevřeném záznamu text bez ✦ a pod ním zlatý řádek
+  const vety = [...((el['journal-list'] || {}).innerHTML || '').matchAll(/class="j-line[^"]*">([^<]*)</g)].map((m) => m[1]);
+  const otev = [0, 1, 2].map((i) => { vm.runInContext('_jStav.ote = "c' + i + '"; renderJournal();', S); return el['journal-open'].innerHTML; });
+  const ex = otev.map((h) => [...h.matchAll(/<p class="jcard-text">([^<]*)</g)].map((m) => m[1]).join(' '));
   // 2026-10-30: před myšlenkou pírko Huginna (myslenkaSvg), ne ✦ — řádek = kresba pírka + text
-  const th = [...html.matchAll(/class="jcard-thought">(<svg class="myslenka-pero"[\s\S]*?<\/svg>)?([^<]*)</g)].map((m) => (m[1] ? 'PÍRKO ' : '') + m[2]);
-  ocek('deník: tři karty, text bez ✦', ex.length === 3 && ex.every((x) => x.indexOf('✦') === -1), JSON.stringify(ex));
-  ocek('deník: zlatý řádek u single i spreadu, u starého čtení ne', th.length === 2 && th[0].indexOf('feel like enough') !== -1
-    && th[1].indexOf('Hverju') !== -1 && th.every((x) => x.indexOf('PÍRKO ') === 0 && x.indexOf('✦') === -1), JSON.stringify(th));
+  const th = otev.map((h) => { const m = /class="jcard-thought">(<svg class="myslenka-pero"[\s\S]*?<\/svg>)?([^<]*)</.exec(h); return m ? (m[1] ? 'PÍRKO ' : '') + m[2] : ''; });
+  ocek('deník: v seznamu věta ✦, u starého čtení první věta', vety.length === 3 && vety.some((x) => x.indexOf('feel like enough') !== -1) && vety.some((x) => x.indexOf('Hverju') === 0)
+    && vety.indexOf('Isa is the stillness that holds.') !== -1 && vety.every((x) => x.indexOf('✦') === -1), JSON.stringify(vety));
+  ocek('deník: tři záznamy, text bez ✦', ex.every((x) => x.length > 10 && x.indexOf('✦') === -1), JSON.stringify(ex));
+  ocek('deník: zlatý řádek u single i spreadu, u starého čtení ne', th[0].indexOf('feel like enough') !== -1
+    && th[1].indexOf('Hverju') !== -1 && !th[2] && th.slice(0, 2).every((x) => x.indexOf('PÍRKO ') === 0 && x.indexOf('✦') === -1), JSON.stringify(th));
 }
 if (vady.length) { vady.forEach((v) => console.log('FAIL  ' + v)); console.log('CELKEM ' + vady.length + ' vad v myšlence ✦'); process.exit(1); }
 console.log('OK    myšlenka ✦: Rune Seeker/Standard/Premium/admin (návštěvník ne), single se zdrojovou runou a Kolekcí, výklady s vlastní ✦ bez obrazu a správnou zdrojovou runou (EN+IS), oddělená od textu a hlasu — i v deníku (zlatý řádek)');

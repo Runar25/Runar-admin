@@ -33,14 +33,19 @@ vm.runInContext('renderJournal', S)([
   { id: 'b', rune_name: 'NORNS', rune_glyph: '✦', lang: 'is', area: 'spread', short_text: 'ᛁ ÍSS · ᚲ KENAZ · ᚦ ÞURS', deep_text: 'x', drawn_at: now },
   { id: 'c', rune_name: 'THE GATHERING', rune_glyph: '✦', lang: 'en', area: 'spread', short_text: 'three runes gathered', deep_text: 'x', drawn_at: now },
 ]);
-const html = mk('journal-list').innerHTML;
-const radky = html.split('class="jcard-gathering-runes">').slice(1).map((s) => s.slice(0, s.indexOf('</div>', s.lastIndexOf('</span>') > -1 ? s.lastIndexOf('</span>') : 0)));
-rekni(radky.length === 3, 'deník vykreslil 3 karty spreadu (' + radky.length + ')');
+// 2026-12-26: seznam nese tvar výkladu z kamenů, otevřený záznam řadu kamenů se jmény (v jazyce appky)
+const seznam = mk('journal-list').innerHTML.split('class="j-row"').slice(1);
+const otevri = (k, L) => { vm.runInContext('lang=' + JSON.stringify(L) + '; _jStav.ote=' + JSON.stringify(k) + '; renderJournal();', S); const h = mk('journal-open').innerHTML;
+  return h.slice(h.indexOf('class="j-runes"'), h.indexOf('<p class="jcard-text">')); };
+const radky = [otevri('ca', 'en'), otevri('cb', 'is'), otevri('cc', 'en')];
+rekni(seznam.length === 3, 'deník vykreslil 3 výklady (' + seznam.length + ')');
 const svg = (s) => (s.match(/<svg/g) || []).length;
 const fontGlyf = (s) => /[\u16A0-\u16FF○]/.test(s.replace(/<svg[\s\S]*?<\/svg>/g, ''));
 rekni(svg(radky[0] || '') === 5 && !fontGlyf(radky[0] || ''), 'EN kříž: 5 run = 5 kamenů, žádný font glyf ani „○“ (Blank je kámen)');
-rekni(svg(radky[1] || '') === 3 && !fontGlyf(radky[1] || '') && (radky[1] || '').indexOf('ÞURS') !== -1, 'IS Norny: 3 kameny, islandská jména zůstala');
+rekni(svg(radky[1] || '') === 3 && !fontGlyf(radky[1] || '') && (radky[1] || '').indexOf('Þurs') !== -1, 'IS Norny: 3 kameny, islandská jména');
 rekni(svg(radky[2] || '') === 0 && (radky[2] || '').indexOf('three runes gathered') !== -1, 'nepoznaný formát zůstane textem (nic nezmizí)');
+rekni(svg(seznam[0]) === 5 && /vt vt-kriz/.test(seznam[0]) && svg(seznam[1]) === 3 && /vt vt-norns/.test(seznam[1]) && !seznam.some(fontGlyf),
+  'seznam: výklad jako malé kameny ve svém tvaru, žádný font glyf');
 
 console.log(fail ? '\n' + fail + ' selhalo' : '\nOK  runy spreadu v deníku jsou kameny, ne font glyfy');
 process.exit(fail ? 1 : 0);

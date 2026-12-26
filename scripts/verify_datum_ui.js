@@ -84,7 +84,7 @@ vm.runInContext(code, S);
 const v = (e) => vm.runInContext(e, S);
 const denik = (L, iso) => { v('lang = ' + JSON.stringify(L)); prvky['journal-list'] = null;
   v('renderJournal')([{ id: 'd1', rune_name: 'Fehu', rune_glyph: 'ᚠ', lang: L, short_text: 'x', deep_text: '', area: null, drawn_at: iso }]);
-  return mk('journal-list').innerHTML.replace(/<[^>]+>/g, ' '); };
+  return (mk('journal-list').innerHTML + ' ' + mk('journal-open').innerHTML).replace(/<[^>]+>/g, ' '); };   // seznam (měsíc, krátké datum) i otevřený záznam (celé)
 const strom = (L, iso) => { v('lang = ' + JSON.stringify(L)); return v('_treeDatum')(iso); };
 const datum = (iso, L) => v('datumUI')(iso, L);
 
@@ -103,6 +103,10 @@ rekni(datum(ISO, 'is') === '21.5.2026', '(A) bez islandských dat číselně „
 rekni(hBez.indexOf('21.5.2026') !== -1 && !ANGL_MESIC.test(hBez), '(A) deník bez islandských dat: „21.5.2026“, žádný anglický měsíc', hBez.trim().slice(0, 120));
 rekni(strom('is', ISO) === '21.5.2026', '(A) strom bez islandských dat = deník', strom('is', ISO));
 rekni(datum(ISO, 'en') === '21 May 2026', '(A) angličtinu chybějící islandská data nemění');
+rekni(datum(ISO, 'is') !== '' && v('datumUI')(ISO, 'is', 'den') === '21. maí' && v('datumUI')('2026-12-26T12:00:00Z', 'is', 'den') === '26. des.' && v('datumUI')(ISO, 'en', 'den') === '21 May',
+  '(A) krátké datum v seznamu: „21. maí“, „26. des.“, „21 May“', v('datumUI')('2026-12-26T12:00:00Z', 'is', 'den'));
+rekni(/^desember 2019$/.test(v('datumUI')('2019-12-26T12:00:00Z', 'is', 'mesic')) && v('datumUI')(new Date().toISOString(), 'en', 'mesic').indexOf(' ') === -1,
+  '(A) nadpis měsíce: jiný rok s rokem, letošek bez něj, islandsky i bez dat prohlížeče');
 v('Intl.DateTimeFormat.supportedLocalesOf = __sl;');
 
 rekni(datum(null, 'is') === '' && datum('nesmysl', 'is') === '' && strom('is', null) === '', '(A) žádné / neplatné datum = prázdno');
@@ -154,7 +158,7 @@ const srv = http.createServer((req, res) => {
     const r = await ev(`(() => {
       lang = 'is'; currentUser = { id: 'u1', email: 'nekdo@example.com' };
       renderJournal([{ id: 'd1', rune_name: 'Fehu', rune_glyph: 'ᚠ', lang: 'is', short_text: 'x', deep_text: '', area: null, drawn_at: ${JSON.stringify(ISO)} }]);
-      const el = document.querySelector('#journal-list .jcard-date');
+      const el = document.querySelector('#journal-open .jcard-date');
       return { data: Intl.DateTimeFormat.supportedLocalesOf(['is-IS']), text: el ? el.textContent : null,
                datum: datumUI(${JSON.stringify(ISO)}, 'is'), strom: _treeDatum(${JSON.stringify(ISO)}) };
     })()`);

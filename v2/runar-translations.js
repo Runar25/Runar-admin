@@ -219,8 +219,9 @@ const UI_TEXT = {
     tree_name_ph:             "A name only you will know...",
     redeem_ph:                "e.g. FEHU-7K3M-P9QX",
     jf_all_runes:             "All runes",
-    jf_all_areas:             "All areas",
-    jf_spreads:               "✦ Spreads",
+    jf_all:                   "ALL",          // deník: čtení i runa dne (2026-12-26, runar-journal.js)
+    jf_none:                  "Nothing here yet.",
+    jf_spreads:               "Spreads",
     slot_remove_hint:         "click to remove",
 
     // Corrections tab
@@ -254,8 +255,8 @@ const UI_TEXT = {
     delete_btn:         'DELETE',
     cancel_btn:         'CANCEL',
     deleting_btn:       'DELETING...',
-    journal_title:      'YOUR RUNE READINGS',   // 2026-10-20: ✦ → ikona knihy (runar-journal.js)
-    journal_count_recent: 'last {n}',   // 2026-10-10: dřív natvrdo v runar-journal.js; počet všech čtení skládá vn('reading')
+    j_back:             '‹ BACK',
+    j_asked:            'YOU ASKED RÚNAR',
     journal_empty:      'No rune readings recorded yet.<br>Draw your first rune.',
     profile_load_err:   'Could not load your account details — check your connection and try again.',   // 2026-10-12: selhané načtení profilu (fetchUserProfile), vzor journal_load_err
     profile_retry_btn:  'TRY AGAIN',
@@ -837,8 +838,9 @@ const UI_TEXT = {
     tree_name_ph:             "Nafn sem aðeins þú þekkir...",
     redeem_ph:                "T.d. FEHU-7K3M-P9QX",
     jf_all_runes:             "Allar rúnir",
-    jf_all_areas:             "Öll svið",
-    jf_spreads:               "✦ Lagnir",
+    jf_all:                   "ALLT",
+    jf_none:                  "Hér er ekkert enn.",
+    jf_spreads:               "Lagnir",
     slot_remove_hint:         "smelltu til að fjarlægja",
 
     // Corrections tab
@@ -872,8 +874,8 @@ const UI_TEXT = {
     delete_btn:         'EY\u00d0A',
     cancel_btn:         'H\u00c6TTA VI\u00d0',
     deleting_btn:       'EY\u00d0IR...',
-    journal_title:      'SP\u00c1R \u00de\u00cdNAR',
-    journal_count_recent: 'síðustu {n}',   // 2026-10-10: dřív kalk z „last N“ (tvar v check-is.py BAD_PATTERNS, korpus 2×); „síðustu fimm“ 13 235×
+    j_back:             '‹ TIL BAKA',
+    j_asked:            'ÞÚ SPURÐIR RÚNAR',
     journal_empty:      'Engar skr\u00e1\u00f0ar sp\u00e1r enn.<br>Dragðu fyrstu r\u00fanina þ\u00edna.',
     profile_load_err:   'Ekki tókst að sækja upplýsingarnar þínar — athugaðu nettenginguna og reyndu aftur.',   // 2026-10-12: greynir, korpus („sækja upplýsingarnar“ 44), is-gpt-check OK
     profile_retry_btn:  'REYNDU AFTUR',   // „Reyna aftur.“ greynir nerozebral (E001); „reyndu aftur“ korpus 370

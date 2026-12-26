@@ -273,6 +273,7 @@ Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Z
   bez počítadla · hledání podle runy · uložení na serveru, koncept nikdy tiše neztratit. **První verze postavena** (DECISIONS 2026-11-17 (2));
   na později: zrcadlo měsíce, „tento den před rokem“, export, nálada.
   *(úklid 2026-12-21: první verze stojí; zbytek owner odložil (H106, karta `kostra-v4/navrat.md`); vede CODE-tune)*
+  *(2026-12-26: vlastní deník runy dne skončil, je v jednom seznamu se čteními, DECISIONS 2026-12-26 (4); poznámky zůstaly)*
 - [ ] **Týden u runy dne a souhrn — teď se neřeší** (owner 2026-12-08 *„dej to do backlogu. tohle teď vůbec neřešíme“*; nejdřív řekl zdarma, pak ke Gemini, že placený se mu líbí; výměny 24 a 26): člověk vidí celý týden a runu každého dne; souhrn týdne *„už to není zdarma. to se mi líbí“*. Odporuje
   staršímu „zdarma“ níž ; rozhodne se, až na to přijde čas. Jméno „týdenní zrcadlo“ nepoužívat, Zrcadlo je teď jiná věc.
 - [ ] **Souhrn týdne / měsíce z run dne** (owner 2026-11-17: *„na základě rune of the day … určitý souhrn za týden, měsíc, kde bude výklad

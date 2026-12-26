@@ -183,7 +183,7 @@ const srv = http.createServer((req, res) => {
 
     // (D) Deník: přihlášený (podvržený), dvě ukázková čtení (IS a EN), první karta otevřená, přepnutí IS → EN přímo na záložce
     const DENIK = `[...(function () {
-      const OBSAH = '.jcard-name, .jcard-excerpt, .jcard-text, .jcard-question, .jcard-thought, .jcard-gathering-runes, .jcard-srune, .jcard-glyph';
+      const OBSAH = '.jcard-name, .j-name, .j-line, .jcard-text, .ask-question, .jcard-thought, .jcard-srune, .j-pic, .coll-name';
       const pane = document.getElementById('apane-journal'), out = new Set();
       if (!pane) return out;
       const w = document.createTreeWalker(pane, NodeFilter.SHOW_TEXT);
@@ -197,7 +197,7 @@ const srv = http.createServer((req, res) => {
       }
       return out;
     })()]`;
-    // druhé čtení v EN: filtr jazykem ho pak skryje (filtr runou výklady záměrně nefiltruje — filterJournal)
+    // výběr runy: Uruz je jen ve výkladu → 1 záznam ze 2, a musí přežít přepnutí jazyka
     const ukazka = [
       { id: 'd1', rune_name: 'Fehu', rune_glyph: 'ᚠ', lang: 'is', short_text: 'Fehu ber með sér gróður.', deep_text: 'Dýpri lestur rúnarinnar.', area: null,
         seeking: null, intention: null, question: null, life_rune: 'Uruz', drawn_at: '2026-05-21T12:00:00Z', follow_up: [] },
@@ -205,19 +205,19 @@ const srv = http.createServer((req, res) => {
         aol: null, seeking: null, intention: null, question: null, drawn_at: '2026-05-20T12:00:00Z', follow_up: [] }];
     await ev(`(() => { currentUser = { id: 'u1', email: 'tester@example.com' }; userTier = 'premium'; showAppTab('journal'); return true; })()`);
     await sleep(800);   // načtení z databáze spadne (zablokovaná) — ukázková čtení až potom
-    const d1 = await ev(`(() => { _journalCache = ${JSON.stringify(ukazka)}; renderJournal(_journalCache); toggleJournalEntry(0); return ${DENIK}; })()`);
+    const d1 = await ev(`(() => { renderJournal(${JSON.stringify(ukazka)}); denikKamen(); const s = ${DENIK}; denikKamen(); otevriZaznam('cd1'); return [...new Set(s.concat(${DENIK}))]; })()`);
     await ev(`setLang('en')`); await sleep(400);
-    const d2 = await ev(`(() => { const o = document.getElementById('jex-0'); return { texty: ${DENIK}, otevrena: !!(o && o.classList.contains('jcard-excerpt--open')) }; })()`);
-    const df = await ev(`(() => { setLang('is'); populateJournalFilters(_journalCache); const sel = document.getElementById('jf-lang'); sel.value = 'is'; filterJournal();
-      const pred = document.querySelectorAll('#journal-list .jcard').length; setLang('en'); const po = document.querySelectorAll('#journal-list .jcard').length;
-      sel.value = ''; return { pred: pred, po: po, hodnota: sel.value }; })()`);
+    const d2 = await ev(`(() => { const o = document.getElementById('journal-open'); const otevrena = _jStav.ote === 'cd1' && /Fehu ber/.test(o.textContent); let s = ${DENIK}; zavriZaznam(); denikKamen(); s = s.concat(${DENIK}); denikKamen(); return { texty: s, otevrena }; })()`);
+    const df = await ev(`(() => { setLang('is'); denikRuna('Uruz');
+      const pred = document.querySelectorAll('#journal-list .j-row').length; setLang('en'); const po = document.querySelectorAll('#journal-list .j-row').length;
+      denikRuna('Uruz'); return { pred: pred, po: po }; })()`);
     await ev(`(() => { setLang('is'); currentUser = null; _journalCache = []; showAppTab('reading'); return true; })()`);
     const stejne = (Array.isArray(d1) && d2 && Array.isArray(d2.texty))
       ? d1.filter((t) => d2.texty.indexOf(t) !== -1 && !/^(EN|IS)( \+ (EN|IS))?$/.test(t) && !/^(Fehu|Uruz|Thurisaz|NORNS)$/i.test(t)) : null;
     rekni(!!stejne && !stejne.length && d1.length > 3 && d2.otevrena,
-      '(D) Deník po přepnutí IS → EN na záložce: rozhraní anglicky (' + (Array.isArray(d1) ? d1.length : 0) + ' textů), otevřená karta zůstala otevřená',
-      stejne ? 'v EN zůstalo: ' + stejne.map((t) => '„' + t + '“').join(', ') + (d2 && !d2.otevrena ? ' · karta zaklapla' : '') : JSON.stringify({ d1, d2 }).slice(0, 300));
-    rekni(!!df && df.pred === 1 && df.po === 1, '(D) Deník po přepnutí jazyka drží filtr (jazyk IS: 1 čtení ze 2)', JSON.stringify(df));
+      '(D) Deník po přepnutí IS → EN na záložce: rozhraní anglicky (' + (Array.isArray(d1) ? d1.length : 0) + ' textů), otevřené čtení zůstalo otevřené',
+      stejne ? 'v EN zůstalo: ' + stejne.map((t) => '„' + t + '“').join(', ') + (d2 && !d2.otevrena ? ' · záznam se zavřel' : '') : JSON.stringify({ d1, d2 }).slice(0, 300));
+    rekni(!!df && df.pred === 1 && df.po === 1, '(D) Deník po přepnutí jazyka drží výběr runy (1 záznam ze 2)', JSON.stringify(df));
 
     // (E) Rúnakort v pádu: Rune Seeker po vyčerpání volného čtení (updateBanners) a popisek zadání kódu karty (updateUIText), islandsky
     const k = await ev(`(() => {

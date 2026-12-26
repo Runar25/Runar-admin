@@ -74,7 +74,7 @@ function _navZapisVidel() { try { localStorage.setItem(NAV_VIDEL, '1'); } catch 
 function navJdi(tab) {
   _navZapisVidel();
   nabidka(false);
-  if (tab === activeAppTab) { if (tab === 'runar') window.scrollTo(0, 0); return; }
+  if (tab === activeAppTab) { if (tab === 'runar') window.scrollTo(0, 0); else if (tab === 'journal') zavriZaznam(); return; }   // z otevřeného čtení zpět na seznam
   var k = _navKruh(), od = k.indexOf(activeAppTab), rozdil = (k.indexOf(tab) - od + k.length) % k.length;
   var smer = rozdil === 1 ? 1 : rozdil === k.length - 1 ? -1 : 0;
   if (!smer || _navSiroky() || _navKlid() || od < 0) { _navDokonci(); showAppTab(tab); return; }
@@ -207,7 +207,7 @@ var NAV_NE = 'input,textarea,select,[contenteditable="true"],[role="slider"],can
 // Velikost a řádkování všeho textu ke čtení (--read-size, --read-line na <html>). Pamatuje si to telefon; před vykreslením to nasadí skript
 // v hlavičce runar-reader.html. Výchozí hodnoty vlastní runar-reader.css (:root). Owner 2026-12-26: „zatim dobre. uvidime jak se osvedci“.
 var AA_KLIC = 'runar_pismo';
-var AA_TEXT = '.out-txt,.tree-reading-text,.coll-rune-text p,.coll-detail-shape,.jcard-excerpt--open,.jcard-text';
+var AA_TEXT = '.out-txt,.tree-reading-text,.coll-rune-text p,.coll-detail-shape,.jcard-text';
 function _aaHodnoty() {   // spočítané hodnoty (výchozí velikost je clamp podle šířky), ne text proměnné
   var e = document.createElement('span'); e.className = 'out-txt'; e.style.cssText = 'position:absolute;visibility:hidden;';
   document.body.appendChild(e);

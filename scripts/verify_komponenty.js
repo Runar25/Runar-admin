@@ -44,7 +44,12 @@
 //
 // VLASTNÍ (třída mimo komponenty, s důvodem):
 // VLASTNÍ .xp-plus — sám je komponenta rozbalovače (span tam, kde text plní JS a ::after nejde)
-// VLASTNÍ .pero-let — animované pero v deníku (owner 2026-10-20 „3 pero“), jediný prvek, který letí přes stránku; žádná komponenta to nedělá
+// VLASTNÍ .j-two .j-one .j-alone .j-left .j-open — deník: seznam a otevřený záznam (telefon jedno místo druhého, od 1000 px vedle sebe; owner 2026-12-26 „ano, schvaluju nový deník podle modelu.“)
+// VLASTNÍ .j-bar .j-tab .j-stone .j-pick — výběr v deníku: přepínač bez rámečku a kámen, pod kterým jsou dlaždice Kolekce a pilulky (2026-12-26, model deníku)
+// VLASTNÍ .j-month .j-write .j-pen — měsíc mezi linkami, pravou napíše pero (owner chtěl pero 2026-10-20; do 2026-12-26 psalo do knihy)
+// VLASTNÍ .j-row .j-pic .j-txt .j-head .j-line .j-mine .j-empty .j-none — záznam v seznamu: kámen nebo tvar výkladu, jméno, datum, věta; prázdný deník (2026-12-26)
+// VLASTNÍ .j-top .j-back .j-name .j-runes .j-next — hlava otevřeného záznamu, řada kamenů výkladu, předchozí a další (2026-12-26)
+// VLASTNÍ .j-ghost .j-veil — stíny starších čtení pod závojem Rune Seekera (2026-12-26)
 // VLASTNÍ .toast-klik — modifikátor toastu: výzva k obnovení na novou verzi zůstane a dá se klepnout (2026-10-22, DECISIONS 2026-10-22 (8))
 // VLASTNÍ .topbar-tuzka .tz-cara .tz-pero — tužka u jména v liště: jen při otevřené nabídce, „podepíše“ dvě písmena (owner 2026-10-28)
 // VLASTNÍ .pocet-cteni .rozzar — počet čtení v kolečku za jménem; po dobití se rozzáří a doběhne (owner 2026-10-28, hlášení 85d5ea31)

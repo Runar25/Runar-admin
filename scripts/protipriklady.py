@@ -194,7 +194,7 @@ PRIPADY = [
  ('chyti', 'verify_question_injection.js', 'v2/runar-character.js', 'replace', r".replace(/[\r\n\t\u2028\u2029]+/g, ' ')", ''),
  ('obchazka', 'verify_question_injection.js', 'v2/runar-character.js', 'replace', r"/[\r\n\t\u2028\u2029]+/g", r"/[\r\n\t]+/g"),
  ('chyti', 'verify_journal_glyphs.js', 'v2/runar-journal.js', 'replace',
-  "runeSvg(r, { frame: true, cls: 'badge-stone' }) + ' ' + escapeHtml(jm)", "escapeHtml(k)"),
+  "_jKamen(r) + escapeHtml(rnSplit(r).name)", "escapeHtml(r.g + ' ' + rnSplit(r).name)"),
  ('chyti', 'verify_tier_features.js', 'v2/runar-config.js', 'replace', 'if (v !== null && v !== undefined) out.push(', 'out.push('),
  ('chyti', 'verify_new_duplicates.js', 'RUNAR_PRIVACY.md', 'append', '', '\n**Bydlí v jiném docu → odkaz, ne převyprávění.**\n'),
  # 2026-12-05: ℹ → brána. Opis kapacity tieru v docu musí shodit ⑰; inbox: handoffy z 2026-10-18 bez položky BACKLOGu, která je drží;
@@ -271,7 +271,7 @@ PRIPADY = [
  ('obchazka', 'verify_en_natvrdo.js', 'v2/runar-reading.js', 'replace', "    setSt('st-voice', _voiceErrMsg(null, 0), 'err');", "    setSt('st-voice',\n      `Voice error: ${err && err.message}`, 'err');"),
  # ㊽ (D) Deník po přepnutí jazyka: setLang ho nepřekreslí · překreslí bez aktivního filtru
  ('chyti', 'verify_citelnost.js', 'v2/runar-app.js', 'replace', "  if (activeAppTab === 'journal' && typeof prekresliDenik === 'function') prekresliDenik();", "  // (útok: Deník se po přepnutí jazyka nepřekreslí)"),
- ('obchazka', 'verify_citelnost.js', 'v2/runar-journal.js', 'replace', "  if (filtr) filterJournal(); else renderJournal(_journalCache);", "  renderJournal(_journalCache);"),
+ ('obchazka', 'verify_citelnost.js', 'v2/runar-journal.js', 'replace', "function prekresliDenik() { if (currentUser) renderJournal(); }", "function prekresliDenik() { _jStav.runa = ''; if (currentUser) renderJournal(); }"),
  # pojistky prohlížeče (scripts/utils/prohlizec_pojistky.js): dialog na stránce nesmí kontrolu zablokovat — musí doběhnout s FAIL
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'append', '', "\nsetTimeout(function () { alert('útok: dialog'); }, 2500);\n"),
  # ㊽ (E) Rúnakort: zase 1. pád po „með“ · zase kalk „SLÁÐU INN {card} KÓÐA“
@@ -456,6 +456,19 @@ PRIPADY = [
  ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "  .nav-pripnuto .nav-okno{position:relative;", "  .nav-pripnuto .nav-okno{position:absolute;"),   # připnutá nabídka leží přes Rúnara
  ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "  .coll-dve{display:grid;", "  .coll-dve{"),   # Kolekce na počítači zase pod sebou
  ('nesmi', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'append', '', '\n// komentář navíc — správný kód\n'),
+ # ㋁ deník (2026-12-26, CODE-tune, DECISIONS 2026-12-26 (4)): každý útok = jedna věc, která by se rozbila potichu
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "    var roz = (_rodJ.rozepsane[z.den] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');", "    var v = z.e[p[1]] || '';"),   # rozepsaná poznámka po návratu zmizí
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  window.scrollTo(0, _jStav.y);', '  window.scrollTo(0, 0);'),   # ‹ BACK vrátí na začátek seznamu
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    if (lim) q = q.limit(lim);', ''),   # Rune Seeker stáhne celý deník
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    return _jTyp(z) && (mez < 0 || i <= mez)', '    return _jTyp(z)'),   # pod posledním čtením Rune Seekera pokračují runy dne, starší čtení jako by nebyla
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "  if (!_jCely() && _jStav.co !== 'day') { _denikZavoj(true); return; }", ''),   # zamčený kámen neukáže závoj
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  if (_jUcet !== uid) { _jZapomen(); _jUcet = uid; }', '  _jUcet = uid;'),   # po změně účtu zůstane rozepsaná poznámka předchozího
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "  if (typeof relaceCeka !== 'undefined' && relaceCeka) return;", ''),   # obnova relace ukáže prázdný deník
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "function _jDenSmi() { return typeof _rodVidet === 'function' && _rodVidet(); }", 'function _jDenSmi() { return true; }'),   # runu dne uvidí i ten, komu otevřená není
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    + (z.den < _rodDnes() ? ', '    + (true ? '),   # LOOKING BACK i u dneška
+ ('chyti', 'verify_denik.js', 'v2/runar-pohyb.js', 'replace', " else if (tab === 'journal') zavriZaznam();", ''),   # JOURNAL v nabídce otevřený záznam nezavře
+ ('chyti', 'verify_denik.js', 'v2/runar-reader.css', 'replace', '  .j-two{display:grid;', '  .j-two{'),   # na počítači zase pod sebou
+ ('nesmi', 'verify_denik.js', 'v2/runar-journal.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "  try { localStorage.setItem(WTS_KLIC, '1'); } catch (e) {}", ''),
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', '  setTimeout(maybeShowWhereToStart, 1800);', ''),
  ('nesmi', 'verify_wts.js', 'v2/runar-app.js', 'append', '', '\n// komentář navíc — správný kód\n'),

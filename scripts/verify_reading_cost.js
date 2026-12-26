@@ -32,7 +32,7 @@ rekni(cena({ model: 'neznamy-model', input_tokens: 10, output_tokens: 10 }) === 
 const cteni = [{ id: 'a', rune_name: 'Fehu', rune_glyph: 'ᚠ', lang: 'en', area: 'Love & Relationships', short_text: 'x', deep_text: 'y', drawn_at: new Date().toISOString(),
   usage: { model: 'claude-opus-5', input_tokens: 1692, output_tokens: 152, ms: 4200 },
   follow_up: [{ id: 'f1', q: 'What is this reading telling me?', a: 'An answer.', usage: { model: 'gpt-6-sol', prompt_tokens: 1000, prompt_tokens_details: { cached_tokens: 200 }, completion_tokens: 100, ms: 2100 } }] }];
-const vykresli = (email) => { vm.runInContext('currentUser={id:"u1",email:' + JSON.stringify(email) + '}', S); prvky['journal-list'] = null; vm.runInContext('renderJournal', S)(cteni); return mk('journal-list').innerHTML; };
+const vykresli = (email) => { vm.runInContext('currentUser={id:"u1",email:' + JSON.stringify(email) + '}', S); prvky['journal-list'] = null; vm.runInContext('_jHtml = {}', S); vm.runInContext('renderJournal', S)(cteni); return mk('journal-open').innerHTML; };   // otevřený záznam (2026-12-26)
 const admin = vm.runInContext('ADMIN_EMAILS', S)[0];
 const hA = vykresli(admin), hU = vykresli('nekdo@example.com');
 rekni(hA.indexOf('Model: Opus 5 · $0.0123 · 4.2 s') !== -1, 'admin: u čtení model + cena + čas („Model: Opus 5 · $0.0123 · 4.2 s“)');

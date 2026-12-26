@@ -72,7 +72,7 @@ def vysledek(skript):
 # souborů a každá si bere volný port a vlastní dočasný profil — proto jdou na pozadí taky.
 # 2026-11-28 (CODE-tune, owner „6. ano“ po rozboru „proč push trvá tak dlouho“): + ㊔ verify_telefon.js — nejdelší kontrola (50 s), běžela
 # sama až na konci, ač má taky vlastní port i profil; na pozadí smoke 145 s → 112 s, telefon zelený (měřeno v čisté kopii, 1 běh každé verze).
-for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js', 'verify_telefon.js', 'verify_prihlaseni_drzi.js', 'verify_pohyb.js'):
+for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js', 'verify_telefon.js', 'verify_prihlaseni_drzi.js', 'verify_pohyb.js', 'verify_denik.js'):
     predem(_s)
 # 2026-11-28 (CODE-tune, owner „7. ano“): ㊄ verify_hooky_claude.py — běh i --test (každý ~9 s, ~30 spuštění hooků) jedou ve vlákně na pozadí
 # od začátku smoke. ZA SEBOU, ne souběžně: oba používají tutéž testovací session (markery ~/.claude/tree-guard/verify-hooky-test*).
@@ -1523,6 +1523,14 @@ print('\n' + chr(0x32C0) + ' POHYB DO STRAN A NABÍDKA (verify_pohyb.js)')
 r = vysledek('verify_pohyb.js')   # spuštěno předem na pozadí
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola pohybu do stran probehla'
+check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
+# ㋁ Deník (CODE-tune 2026-12-26, DECISIONS 2026-12-26 (4)): čtení a runa dne v jednom seznamu, na telefonu otevřený záznam místo seznamu. Potichu
+# by se rozbila rozepsaná poznámka, návrat na totéž místo, limit Rune Seekera nebo cizí deník po změně účtu.
+print('\n' + chr(0x32C1) + ' DENÍK (verify_denik.js)')
+r = vysledek('verify_denik.js')   # spuštěno předem na pozadí
+radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+prvni = radky[-1] if radky else 'kontrola deníku probehla'
 check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
 # ㊕ Funkce z inline handlerů (CODE-read 2026-10-22, ověření (11) bod 1): každé jméno volané z onclick/onchange… v readeru a v šablonách

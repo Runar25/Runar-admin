@@ -1074,7 +1074,6 @@ function updateUIText() {
   // runa dne (2026-11-15): jen statické popisky tlačítka a okna (§14) — dnešní text kreslí _rodPaint/_rodUkaz (runar-runa-dne.js)
   setText('rod-btn', t('rod_btn')); setText('rod-title', t('rod_btn')); setText('rod-sub', t('rod_sub'));
   setText('rod-self', t('rod_self')); setRuneText('rod-random', t('random_btn'));
-  setText('jtab-readings', t('jtab_readings')); setText('jtab-rod', t('rod_btn'));   // deník runy dne (2026-11-17)   // „ᚲ …“ — runa kresbou, ne písmem (§5)
   // ⚠️ Staticke upozorneni patri SEM, ne do _updateReadingForm: (a) §14 rika, ze
   // updateUIText vlastni staticke preklady, (b) `setLang` vola updateUIText, ale
   // _updateReadingForm NE — text by pri prepnuti jazyka zustal anglicky.
@@ -1159,10 +1158,6 @@ function updateUIText() {
   setText('auth-or', t('auth_or'));
   // q_teaser (#q-teaser, vždy skrytý) pryč 2026-11-01 (náhled teaserů bod 7). Věta deníku Rune Seekera sem nepatří (§14, nese počet
   // čtení a závoj) — při přepnutí jazyka ji překreslí prekresliDenik (runar-journal.js).
-  var _jr = document.querySelector('#jf-rune option[value=""]');
-  if (_jr) _jr.textContent = t('jf_all_runes');
-  var _ja = document.querySelector('#jf-area option[value=""]');
-  if (_ja) _ja.textContent = t('jf_all_areas');
 }
 
 // ─── APP TABS ────────────────────────────────────────────
@@ -1185,10 +1180,7 @@ function showAppTab(tab) {
   else if (tab === 'collection') loadCollection();
   // Stavy životní runy řídí updateTreeTab() — prvky se přesunuly v DOM, funkce je hledá přes getElementById (2026-09-11).
   else if (tab === 'liferune' || tab === 'tree') updateTreeTab();
-  else if (tab === 'journal') {
-    loadJournal();
-    if (typeof _peroVDeniku === 'function') setTimeout(_peroVDeniku, 450);   // 2026-10-20: pero zapíše do knihy (owner „3 pero“)
-  }
+  else if (tab === 'journal') { denikPero(); loadJournal(); }   // pero napíše linku u měsíce
   window.scrollTo(0, 0);   // okamžitě, ne plynule — hlášení 51efe091 (2026-10-27)
 }
 

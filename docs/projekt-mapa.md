@@ -24,7 +24,7 @@ runar-character.js — DEF_CHAR_EN/IS, buildSysPrompt(), RP_* packs + buildReadi
   + spread dispatchers, buildLifeRunePrompt(), getCorrPrompt()
 runar-utils.js — t(), tp(), vn(), vl(), setText/setSt/showToast, stream, isAdmin() (seznam ADMIN_EMAILS v runar-config.js)
 runar-svgs.js — RUNE_SVGS: kresby run (jediný zdroj kresby, §5)
-runar-journal.js — loadJournal(), renderJournal(), filterJournal()
+runar-journal.js — deník: čtení i runa dne v jednom seznamu, výběr, otevřený záznam a jeho hlas · jen reader
 runar-tree.js — updateTreeTab(), generateLifeRuneReading(), loadLifeRuneFromDB()
 runar-auth.js — updateAuthUI(), PWA, sign-in, redeem
 runar-reading.js — startReading(), _generateReading(), generateVoice()

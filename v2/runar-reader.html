@@ -1008,45 +1008,20 @@
     <!-- Content: logged in -->
     <div id="journal-content" style="display:none;">
 
-      <!-- Přepínač čtení / runa dne (2026-11-17, deník runy dne): komponenta přepínač; vidí ho jen ten, komu je runa dne otevřená -->
-      <div class="lang-toggle" id="jtab" style="margin-bottom:22px;" hidden>
-        <button type="button" class="lang-btn active" id="jtab-readings" onclick="rodDenikPrepni('readings')"></button>
-        <button type="button" class="lang-btn" id="jtab-rod" onclick="rodDenikPrepni('rod')"></button>
+      <!-- Jeden seznam (čtení i runa dne), vedle něj otevřený záznam: na telefonu místo seznamu, od 1000 px vpravo (2026-12-26 (4)). Kreslí runar-journal.js. -->
+      <div class="j-two" id="journal-two">
+        <div class="j-left" id="journal-left">
+          <div class="j-bar" id="journal-bar"></div>
+          <div class="j-pick" id="journal-pick" hidden></div>
+          <div id="journal-list"></div>
+          <!-- Rune Seeker: věta a závoj (text = UI_TEXT journal_teaser / journal_teaser_count, bez statické kopie); pod nimi stíny starších čtení -->
+          <div class="journal-standard-teaser" id="journal-standard-teaser" style="display:none;">
+            <div class="j-ghost" id="journal-ghost" aria-hidden="true"></div>
+            <p class="journal-standard-teaser-txt" id="journal-teaser-txt"></p>
+          </div>
+        </div>
+        <div class="j-open" id="journal-open"></div>
       </div>
-      <div id="rod-journal" hidden></div>
-
-      <div id="jread">
-      <!-- Pane header -->
-      <div class="journal-pane-header">
-        <span class="journal-pane-title" id="journal-pane-title"></span>
-        <span class="journal-pane-count" id="journal-pane-count"></span>
-      </div>
-
-      <!-- Filter bar — Rune Walker/Rune Wanderer only -->
-      <div class="journal-filter-bar" id="journal-filter-bar">
-        <select class="journal-filter-select" id="jf-rune" onchange="filterJournal()">
-          <option value="">All runes</option>
-        </select>
-        <select class="journal-filter-select" id="jf-area" onchange="filterJournal()">
-          <option value="">All areas</option>
-        </select>
-        <select class="journal-filter-select" id="jf-lang" onchange="filterJournal()">
-          <option value="">EN + IS</option>
-          <option value="en">EN</option>
-          <option value="is">IS</option>
-        </select>
-      </div>
-
-      <!-- Entry list -->
-      <div id="journal-list"></div>
-
-      <!-- Rune Walker teaser — rune_seeker with >5 total readings -->
-      <div class="journal-standard-teaser" id="journal-standard-teaser" style="display:none;">
-        <!-- text = UI_TEXT journal_teaser / journal_teaser_count — 2026-10-10 bez statické kopie: blok je skrytý, dokud ho JS nenaplní,
-             a kopie měla tier natvrdo a slib „každé čtení“ -->
-        <p class="journal-standard-teaser-txt" id="journal-teaser-txt"></p>
-      </div>
-      </div><!-- /jread -->
 
     </div><!-- /journal-content -->
 
