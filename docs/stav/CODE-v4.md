@@ -6,7 +6,7 @@
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **H250 (12-26):** nic znovu od nuly; zapsané uspořádat do jádra pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta, smíšené řádky rozdělit; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). H251: u věty nejlepší znění, definice, řetěz změn; H252–H253: hotová = prošla zkouškou proti definici; definice Zrcadla po pěti řádcích (lab jádra §38, V-47).
+- **H250 (12-26):** nic znovu od nuly; zapsané uspořádat do jádra pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta, smíšené řádky rozdělit; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). H251: u věty nejlepší znění, definice, řetěz změn; H252–H253: hotová = prošla zkouškou proti definici; definice Zrcadla po pěti řádcích (lab §38; V-47 se ho ptá CODE-read, „platí“ zapsat z přepisu 38842d04). H254: jedna primární definice, rozdíl napřed ohlásit.
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
 - **Teď:** stavba čtyř vět na skutečných čteních, která 12-22 hodnotil (tužka, oheň, pochodeň); stín ve větě 3 (H249). Abstraktní řádky karty mu neukazovat bez čtení.
@@ -18,7 +18,7 @@
 
 ## Pozor na
 - Verze textu vychází z poslední povedené a mění jednu věc; před psaním přečíst registr k vrstvě (H219, H244).
-- Výklady: žádný text není schválený; jeho nepředložený směr „popsat ho z vice stran runy … nebo to rict az na konci“ (12-23); předávka oddíl 3.
+- Výklady: žádný text není schválený (předávka oddíl 3).
 - Isa a Tiwaz nemají schválené sféry: obrazy ani čtení až po nich.
 - **Kenaz, dvě jeho hlášení z appky (bug_reports 322156bc, 1e9ecdd1, 12-22), přečíst celá před prací na Kenazu; nápady, ne rozhodnutí:** smí Kenaz nést drobné dráždění, které neřešené narůstá? · konvice = symbol naléhavosti, do kterého si člověk dosadí své; 4. věta by mohla mluvit o volání naléhavosti proti dokončení myšlenky (on: surový návrh).
 

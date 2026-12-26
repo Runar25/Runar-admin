@@ -3341,6 +3341,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H254": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-26 13:55 v session 38842d04, přečtená celá i se zprávou s body 1–18, na kterou odpovídal.",
+   "vyklad": "Instruction. Above all the sentences about a part stands one clear definition that a session can use. There is one primary definition; everything else is history it links to. When the owner or Gemini says something that differs, say first how it is written now and test the idea against the definition; it changes only if the idea is better, and then it is recorded when, who and why. A draft that does not pass is told what stands in the way; finished sentences go to the app and serve the check, a new one is written only from the definition and the reading. The same way of working applies to every part.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "efc55b3a099d",
+    "kde": [
+     "2026-12-03 20:29 session 12b7cce8",
+     "2026-12-26 13:55 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
