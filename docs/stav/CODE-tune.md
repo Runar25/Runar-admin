@@ -9,8 +9,7 @@
 - **Náprava systému:** krok 1 běží od 2026-12-25 (DECISIONS 2026-12-25 (1), vypínač `hooks/claude/mene-textu.json`). Po 2027-01-01 změřit `mereni_napravy.py 2026-12-26` (proti 18 200 znaků, 63 vrácených a 22 zhuštění na 100 zpráv), výsledek ownerovi; pak šest vět do CLAUDE.md podle `docs/eval/2026-12-19-kontrola-systemu/naprava.md` krok 2, zároveň smazat, co nahrazují. Do té doby CLAUDE.md neměnit.
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Přihlášení a start appky** (DECISIONS 2026-12-25 (2)): po dalších dnech se podívat do `ops_events` na `repeat sign-in` (prázdné úložiště = maže ho telefon, plné = zmizela relace). iPhone napřed krátce ukáže prázdnou plochu (řešit, jen kdyby vadila).
-- **Start „Rúnar mluví“** (DECISIONS 2026-12-25 (4)): hotový; počkat, co owner řekne po vyzkoušení v telefonu.
-- **Nový vzhled a pohyb appky** (DECISIONS 2026-12-26 (1) až (3)): postavený na místní větvi `tune-novy-vzhled`, NENASAZENÝ. Čeká na CODE-web (deník, W-13); pak sloučit do main, smoke, push, ověřit naživo, hlášení 68d0ea5b uzavřít, CODE-web hash a verzi.
+- **Nový vzhled, pohyb do stran a deník** (DECISIONS 2026-12-26 (4), (5)): počkat, co owner řekne po vyzkoušení v telefonu (start „Rúnar mluví“, posun, krok zpět na iPhonu, „Aa“, deník). Po nasazení webu smí Cormorant z `v2/fonts/` pryč.
 - **Údržba 2026-12 má termín 2026-12-25** (poslední 2026-11-23, lhůta 32 dní, pak e-mail PROBLEM): projít `RUNAR_UDRZBA.md` A–I. Zná už jeden rozdíl: nasazený `claude-proxy` nese smazaný kód stop bot (ed07766), na čtení bez vlivu, srovná ho příští nasazení.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): poprvé v rámci údržby 2026-12 (`--hotovo` zapíše obojí a lhůta 14 dní začne běžet), pak `udrzba.py --uklid`.
 - **Site URL** v Supabase je 2026-12-24 pořád `https://runar25.github.io` (změřeno: `/auth/v1/verify` s neplatným tokenem → Location); postup owner má.
