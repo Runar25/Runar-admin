@@ -6,7 +6,7 @@
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **H250 (12-26):** nic znovu od nuly; zapsané uspořádat do jádra pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta, smíšené řádky rozdělit; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). H251: u věty nejlepší znění, definice, řetěz změn; vzorek Zrcadla tužky ukázán (V-46).
+- **H250 (12-26):** nic znovu od nuly; zapsané uspořádat do jádra pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta, smíšené řádky rozdělit; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). H251: u věty nejlepší znění, definice, řetěz změn; H252: věta je hotová po zkoušce proti definici (tužku zkouší CODE-read), „obraz“ = 1. věta.
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
 - **Teď:** stavba čtyř vět na skutečných čteních, která 12-22 hodnotil (tužka, oheň, pochodeň); stín ve větě 3 (H249). Abstraktní řádky karty mu neukazovat bez čtení.
@@ -23,13 +23,12 @@
 - **Kenaz, dvě jeho hlášení z appky (bug_reports 322156bc, 1e9ecdd1, 12-22), přečíst celá před prací na Kenazu; nápady, ne rozhodnutí:** smí Kenaz nést drobné dráždění, které neřešené narůstá? · konvice = symbol naléhavosti, do kterého si člověk dosadí své; 4. věta by mohla mluvit o volání naléhavosti proti dokončení myšlenky (on: surový návrh).
 
 ## Otázky ownerovi
-- **V-37** (2026-12-23, #220, lab §36) Platí tužka jako hotové Zrcadlo?
 - **V-43** (2026-12-26) Platí stavba čtyř vět, jak ji ukazují čtení tužky, ohně a pochodně?
 - **V-44** (2026-12-26, H249) Má být stín runy ve větě 3 vždycky, nebo jen když se hodí?
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
-- **V-46** (12-26, H251) Vyhovuje podoba: nejlepší věta, definice, řetěz změn?
 
 ## Zodpovězeno
+- (12-26) V-37, V-46: tužka *„hotova“*, projde-li zkouškou proti definici; podoba vzorku ano (H252).
 - (12-25) V-42 *„ano, platí“* → H246.
 - (12-24) V-40 odpadá (H245: nové téma, nová konverzace); V-41 *„Ano, platí“* → H245, nahradilo R-45, R-48.
 - (12-23) V-38, V-39 staženo: *„nechce se mi zkouset neco“*; žádná dohlížející session ani nová kontrola.

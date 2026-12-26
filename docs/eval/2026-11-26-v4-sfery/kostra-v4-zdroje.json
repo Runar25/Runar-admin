@@ -3310,6 +3310,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H252": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-26 13:12 v session 38842d04, přečtená celá i se zprávou s čísly 5, 6, 10–13, na kterou odpovídal.",
+   "vyklad": "Instruction. Every sentence written by anyone is tested against the definition of the part it is for (first the Mirror); one that passes is used as done. The pencil Mirror is done on that condition. The states of a sentence are proposal, good direction with something missing, and done (he asked whether to divide them otherwise). Old records are not reconstructed; it has to work from now on. By image he means the first sentence of a reading, the one that describes the rune or sphere. Definitions must not drift apart unnoticed, as happened with the place of the shadow.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "c6dc26324d51",
+    "kde": [
+     "2026-12-26 13:12 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+  },
+   "otazka": "Otázkou je jen dělení stavů (návrh, dobrý směr, hotovo: ptá se, zda takhle nebo jinak). Pokyny vedle ní otázky nejsou: každá věta projde zkouškou, co projde, je hotové; doložení nehledat; definice se nesmí rozejít."
   }
  }
 }
