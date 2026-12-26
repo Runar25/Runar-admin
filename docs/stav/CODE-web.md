@@ -1,6 +1,6 @@
 # CODE-web — stav
-**Aktualizováno:** 2026-12-25 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-9
+**Aktualizováno:** 2026-12-26 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
+**Poslední číslo otázky:** W-10
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -8,6 +8,9 @@
 ## Další krok
 - **Písmo Literata** (DECISIONS 2026-12-25 (7)): web je v repu upravený a NENASAZENÝ, zadání pro appku `docs/nahledy/2026-12-25-literata/README.md`. Až bude appka
   živá: `web_nasad.py`, ověřit všechny stránky EN i IS, pak dát vědět, že Cormorant smí z `v2/fonts/` pryč. Náhledy `docs/nahledy/2026-12-25-pismo-cteni*.html`.
+- **Celá appka znovu promyšlená** (owner 2026-12-26 *„ma to byt promyslene predtim nez se to nekam posle!“*): návrh `docs/nahledy/2026-12-26-cela-appka.html`,
+  styly `docs/nahledy/2026-12-26-cela-appka/navrh.css` (nad 594d8b6), měření `mereni.js` tamtéž (20 obrazovek, EN i IS, 320–1280 px). Po schválení W-10: zadání
+  pro appku, web srovnat na stejné velikosti, nasadit appku a hned web.
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd: až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
@@ -24,8 +27,7 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-8** (2026-12-25, náhled `docs/nahledy/2026-12-25-velikost-textu.html`) Kde bude velikost textu a řádkování: A u textu, B v menu, C v horní liště (doporučeno)? Do té doby se umístění „Aa“ nenasazuje.
-- **W-9** (2026-12-25, náhled `docs/nahledy/2026-12-25-druhy-textu.html`) Sjednotit celou appku na sedm druhů textu (jeden blok v `v2/runar-reader.css`, hlídá `verify_komponenty.js`), včetně jména runy 20 px všude? Živá appka má 29 podob textu na osmi obrazovkách; navazuje na BACKLOG „Jednotný vzhled“ (a), (c).
+- **W-10** (2026-12-26, nahrazuje W-8 a W-9) Schválit celý návrh appky najednou (dvě hustoty textu, tři barvy podle významu, „Aa“ v horní liště, úpravy rozložení)?
 
 ## Zodpovězeno
 - (2026-12-25) W-7: „ano, udělej to v appce i na webu s dnešní zlatou“ → DECISIONS 2026-12-25 (7).

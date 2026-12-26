@@ -1,0 +1,68 @@
+/* NÁVRH 2: dvě hustoty. ČTENÍ = jeden text je důvod obrazovky. PŘEHLED = víc věcí naráz. */
+:root{--read-size:clamp(17px,4.6vw,18px);--read-line:1.7;--t:14px;--pole:16px;--jm:20px;--hl:14px;--tl:12.5px;--po:11.5px;--dr:10.5px;}
+/* 1 ČTENÍ (mění „Aa“) */
+.out-txt,.tree-reading-text,.coll-rune-text p,.coll-detail-shape,.coll-audio-text,.rlbl-tvar,.jcard-text,.jcard-excerpt--open,.papir .guide p{font-size:var(--read-size);line-height:var(--read-line);color:var(--read);font-style:normal;}
+.reading-thought,.jcard-thought{font-size:calc(var(--read-size)*.96);line-height:1.55;font-style:italic;color:var(--gold);}
+/* 2 OBSAH v přehledu: bílá/krémová */
+.jcard-excerpt:not(.jcard-excerpt--open){font-size:var(--t);line-height:1.5;color:var(--read);}
+.journey-ft{font-size:var(--t);line-height:1.45;color:var(--white);}
+/* 3 VYSVĚTLENÍ: modrá */
+.note,.fine,.tree-intro,.tree-gate-text,.tree-reveal-intro,.modal-sub,.tn-text,.ask-hint,.pill,.rune-info,.journey-note,.journey-foot,.journey-gift,.sp-tier-desc,.sp-tier-detail,.ask-teaser,.auth-consent,.auth-code-note,.name-card-hint,.dd-email,.jcard-question,.ask-question,.reading-loading-motto,#rod-about{font-size:var(--t);line-height:1.55;}
+.coll-detail-kw,.journey-here{font-size:var(--t);line-height:1.45;}
+.hint-list .form-hint{font-size:var(--t);line-height:1.6;}
+.hero-sub{font-size:var(--pole);line-height:1.6;}
+/* 4 POLE 16 (menší by iPhone při klepnutí přiblížil) */
+.txt,.num,.ask-input,.journey-pr{font-size:var(--pole);}
+/* 5 JMÉNO RUNY */
+#layer1-lbl .rlbl-name,.tree-rune-name,.coll-detail-en,#rod-result .flbl{font-size:var(--jm);letter-spacing:3px;color:var(--gold);}
+/* 6 HLAVNÍ TLAČÍTKO, NADPIS OKNA, JMÉNO V SEZNAMU 14 */
+.btn-full,.modal-title,.jcard-name{font-size:var(--hl);}
+/* 7 TLAČÍTKO 12,5 */
+.btn-voice,.btn-random,.btn-upgrade,.btn-half,.ask-btn,.redeem-btn,.journey-nm,.journal-pane-title{font-size:var(--tl);letter-spacing:1.5px;}
+/* 8 POPISEK 11,5 */
+.flbl,.card-lbl,.guide-lbl,.auth-lbl,.redeem-lbl,.coll-audio-lbl,.side-panel-lbl,.sp-item,.reading-mode-btn,.mode-btn,.lang-btn,.journey-per button,.tree-rune-label,.layer1-lbl,.layer2-lbl,.name-card-lbl,.side-panel-brand,.auth-user,.brand,.coll-no-audio,.jcard-audio-btn,.app-tab-primary{font-size:var(--po);}
+.flbl,.auth-lbl,.side-panel-lbl,.sp-item,.name-card-lbl{letter-spacing:1.5px;}
+/* 9 DROBNÉ 10,5: nic menšího v appce není */
+.jcard-date,.jcard-gathering-runes,.jcard-layer-lbl,.jcard-life-rune,.journal-pane-count,.journal-filter-select,.auth-divider,.badge-life .badge-life-note,.rlbl-cast,.dd-tier,.dd-balance,#sp-pata #sp-privacy-link,.sp-delete-btn,.audio-player-lbl,.app-tab,.sp-toggle,.opus-toggle,.img-pin-lbl,.rb-n,.coll-name,.rb-t,.coll-tr{font-size:var(--dr);}
+.jcard-date,.jcard-gathering-runes{opacity:1;}
+#rod-result .flbl{letter-spacing:3px;}
+.journey-foot,.ai-note,.tree-gate-text,.tree-intro,#rod-about,.hero-sub,.reading-thought,.jcard-thought{text-wrap:balance;}
+body:has(.aa-list) #hb-btn{display:none;}
+.topbar:has(#topbar-greeting.show) .aa-btn{display:none;}
+.opt,.sp-higher-lbl,#sp-higher-lbl,#wts-later,#name-lore-btn,.pocet-cteni{font-size:var(--dr);}
+/* ROZLOŽENÍ NA TELEFONU */
+@media(max-width:480px){
+  .layer1,.layer2{padding:18px 14px;}
+  .app-tab{letter-spacing:.1px;}
+  .app-tab-primary{letter-spacing:.8px;}
+  .pills{gap:6px;}.pill{padding:5px 10px;}.flbl{margin:12px 0 5px;}.flbl:first-child{margin-top:0;}.note{margin-bottom:10px;}
+  .modal{padding:24px 18px;}
+  .journey-per{gap:14px;}.journey-per button{letter-spacing:.4px;white-space:nowrap;}
+  .journey-nm{flex-wrap:wrap;column-gap:10px;}.journey-here{white-space:nowrap;}
+  /* rozbalené čtení v deníku přes celou kartu, runa vedle jména */
+  .jcard:has(.jcard-excerpt--open) .jcard-header{position:relative;padding:14px;}
+  .jcard:has(.jcard-excerpt--open) .jcard-left{display:block;}
+  .jcard:has(.jcard-excerpt--open) .jcard-glyph{float:left;margin-right:12px;}
+  .jcard:has(.jcard-excerpt--open) .jcard-excerpt{clear:both;padding-top:10px;}
+  .jcard:has(.jcard-excerpt--open) .xp-plus{position:absolute;right:16px;top:12px;}
+  .journal-filter-bar{flex-wrap:nowrap;gap:6px;padding:10px;}.journal-filter-select{flex:1 1 auto;min-width:0;letter-spacing:.3px;padding:7px 4px;}
+  /* vysvětlení runy: kámen vlevo, popis ho obtéká a pokračuje přes celou šířku */
+  .coll-detail{padding:16px 14px;}
+  .coll-detail-header{display:flow-root;position:relative;}
+  .coll-detail-header .coll-detail-close{position:absolute;right:0;top:0;}
+  .coll-detail-names{display:block;padding-right:40px;margin-bottom:10px;}
+  .coll-detail-names > span{display:block;}
+  .coll-detail-header .coll-detail-glyph{float:left;margin:4px 14px 4px 0;}
+  .rb-n,.coll-name{letter-spacing:-.2px;}.coll-cell,.rb{padding-left:1px;padding-right:1px;}
+  .rb-t,.coll-tr{font-family:'Literata',serif;font-size:var(--dr);letter-spacing:-.35px;line-height:1.05;text-transform:lowercase;}
+  .side-panel-section{padding:14px 20px 10px;}.side-panel-lbl{margin-bottom:8px;}.sp-item{padding:10px 0;}
+  .topbar-right{gap:12px;}.auth-user,.brand{letter-spacing:2.5px;}.auth-user{max-width:112px;}
+}
+/* „Aa“ */
+.aa-btn{background:none;border:0;color:var(--gold);font:15px 'Cinzel',serif;width:32px;height:44px;margin:-12px 0;padding:0;flex:none;cursor:pointer;}
+.aa-list{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--panel);border-top:1px solid var(--gold-dim);padding:14px 16px 10px;box-shadow:0 -10px 30px rgba(0,0,0,.6);}
+.aa-list div{display:flex;gap:18px;max-width:560px;margin:0 auto;}
+.aa-list label{flex:1;font:11.5px 'Cinzel',serif;letter-spacing:1px;color:var(--muted);}
+.aa-list input{display:block;width:100%;height:30px;accent-color:var(--gold);}
+.aa-list button{background:none;border:0;color:var(--gold);font:11.5px 'Cinzel',serif;letter-spacing:1.5px;padding:10px 0;}
+.aa-list .p{justify-content:space-between;}
