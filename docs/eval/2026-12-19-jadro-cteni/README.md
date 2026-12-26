@@ -706,3 +706,5 @@ Navržené znění (po druhém kole změněno „to people“ na „in life / ab
 - 4. *It is more than the reading in plainer words: it adds at least one thing the reading did not say.*
 
 Meze: zamítnuté jsou jen scénky, takže u řádků 2 a 4 není ukázáno, že něco špatného chytí; pět Zrcadel nemá čtení; jeden čtenář na kolo. Řádek 3 zužuje jeho „konkrétní životní situace“ (H219) na scénku s postavami — čtení je moje, potřebuje jeho ano.
+
+**Po H256 (26. 12.):** V-48 stažena, nové znění řádků se nepotvrzuje; definicí Zrcadla je karta `zrcadlo.md`. Dvě drobnosti z karty (stejný pohyb a jedna tichá cena; každé čtení své Zrcadlo) má owner od CODE-read.

@@ -3370,6 +3370,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H256": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-26 18:50 v session 38842d04, přečtená celá i s odpovědí, která na ni navazovala.",
+   "vyklad": "Correction of how H255 was applied: no sentence of his is a definition by itself, and that is no reason to go to the other extreme. Nothing is redone from scratch and the good work stays; definitions already exist, perhaps under other names (the cards), and finding them is the session's job.",
+   "otazka": "Otázky v ní jsou řečnické a „ja nevim“ se týká názvů definic; pokyn sám je jasný.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "60e43d7e0725",
+    "kde": [
+     "2026-12-26 18:50 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }
