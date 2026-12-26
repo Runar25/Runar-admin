@@ -98,7 +98,7 @@ Welcome lines and the "Where to start" window in today's app stay in first perso
 The figure „X does not Y; it only Z“ is allowed: only the same structure repeated in all texts is a problem, and a denial that comforts a heavy rune (H74, 4J5).
 
 ## How we work
-- **Order first, no rebuild** (H250): put what is already written into one core per rune, Kenaz first, from the upper layers down, so that anyone who opens it knows how each piece is made (life rune, rune of the day, reading, spreads, Mirror, Lantern) and what each rule came from. A change to one part starts from what is recorded, not from zero.
+- **Order first, no rebuild** (H250): put what is already written into one core per rune, Kenaz first, from the upper layers down, so that anyone who opens it knows how each piece is made (life rune, rune of the day, reading, spreads, Mirror, Lantern) and what each rule came from. A change to one part starts from what is recorded, not from zero. For every written sentence it must be easy to find how it read, when, who came up with it and how each change shows in the text, with the best one and the definition on top (H251).
 - No API; judges = subagents without context, following `docs/postup-agenti.md` (memory `naklady-testovani`). Before a proposal `node scripts/utils/uz_vime.js`;
   the owner's words are read whole in the transcript (`node scripts/utils/najdi_v_konverzacich.js`), not in another session's summary.
 - Image: [`system-obrazu.md`](system-obrazu.md) (procedure) + [`docs/postup-obraz.md`](../../postup-obraz.md) (sentence rules); machine `scripts/verify_obrazy_navrh.js`.

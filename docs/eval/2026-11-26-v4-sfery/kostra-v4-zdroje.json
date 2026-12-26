@@ -3296,6 +3296,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H251": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-26 12:02 v session 38842d04, přečtená celá; reaguje na návrh plánu po H250 (bod 7 tohoto návrhu).",
+   "vyklad": "Instruction with a direction for its shape. For every sentence written for any part (Mirror, Lantern, and so on) it must be easy to find how it read, when, who came up with it and how each change shows in the text, with links to the source; on top stands the best sentence or sentences and the definition, so that any session, also after compaction, knows what it means. Reading the whole history is not needed. His own outline is an example, not a prescription: what counts is that it is easy to search and nothing gets forgotten or picked at will.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "1242d6e9a9f2",
+    "kde": [
+     "2026-12-26 12:02 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
