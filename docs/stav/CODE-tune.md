@@ -10,7 +10,7 @@
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Přihlášení a start appky** (DECISIONS 2026-12-25 (2)): po dalších dnech se podívat do `ops_events` na `repeat sign-in` (prázdné úložiště = maže ho telefon, plné = zmizela relace). iPhone napřed krátce ukáže prázdnou plochu (řešit, jen kdyby vadila).
 - **Start „Rúnar mluví“** (DECISIONS 2026-12-25 (4)): hotový; počkat, co owner řekne po vyzkoušení v telefonu.
-- **Písmo Literata** (DECISIONS 2026-12-25 (7)): NENASAZENO, owner chce celek promyšlený; čeká na zadání od CODE-web po ownerově schválení. Základ 594d8b6 + `aa.patch`; velikosti ve `v2/runar-reader.css` do té doby neměnit.
+- **Nový vzhled a pohyb appky** (DECISIONS 2026-12-26 (1) až (3)): postavený na místní větvi `tune-novy-vzhled`, NENASAZENÝ. Čeká, až CODE-web pošle schválený deník (W-13), nebo že se na něj nečeká; pak sloučit do main, smoke, push, ověřit naživo, hlášení 68d0ea5b uzavřít, CODE-web hash a verzi.
 - **Údržba 2026-12 má termín 2026-12-25** (poslední 2026-11-23, lhůta 32 dní, pak e-mail PROBLEM): projít `RUNAR_UDRZBA.md` A–I. Zná už jeden rozdíl: nasazený `claude-proxy` nese smazaný kód stop bot (ed07766), na čtení bez vlivu, srovná ho příští nasazení.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): poprvé v rámci údržby 2026-12 (`--hotovo` zapíše obojí a lhůta 14 dní začne běžet), pak `udrzba.py --uklid`.
 - **Site URL** v Supabase je 2026-12-24 pořád `https://runar25.github.io` (změřeno: `/auth/v1/verify` s neplatným tokenem → Location); postup owner má.
