@@ -76,7 +76,7 @@ const rekni = (ok, co) => { if (!ok) fail++; console.log((ok ? 'OK    ' : 'FAIL 
   rekni(/if \(userId && !readingId && mode === ""\) \{/.test(cp) && /await podepisServer\(/.test(cp) && /return podepis\(SERVER_KLIC, user, text\)/.test(kl) && /\.\.\.\(voice \? \{ voice \} : \{\}\)/.test(cp),
         'claude-proxy podepisuje neuložené čtení a podpis vrací');
   const rd = cti('v2/runar-reading.js');
-  rekni(/const _rt = readerTexts\[lang\] \|\| \{\};/.test(rd) && /reading_id: _rt\.id \|\| undefined,/.test(rd) && /ticket: _rt\.voice \? _rt\.voice\.ticket : undefined/.test(rd),
+  rekni(/const _rt = _rtNyni\(\);/.test(rd) && /function _rtNyni\(\) \{ return readerTexts\[lang\] \|\| readerTexts\[/.test(rd) && /reading_id: _rt\.id \|\| undefined,/.test(rd) && /ticket: _rt\.voice \? _rt\.voice\.ticket : undefined/.test(rd),
         'hlas ve čtení posílá reading_id i podpis čtení, které je NA OBRAZOVCE (po přepnutí jazyka jiné než poslední)');
   rekni((rd.match(/_voiceTicket = \(res && res\.voice\) \|\| null;/g) || []).length === 2 &&
         (rd.match(/readerTexts\[lang\] = \{ short: [a-z]+, deep: '', id: _lastReadingId, voice: _voiceTicket \};/g) || []).length === 2,
