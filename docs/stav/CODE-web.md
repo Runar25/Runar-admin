@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-26 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-13
+**Poslední číslo otázky:** W-14
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -24,6 +24,7 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-14** (2026-12-26, model `docs/nahledy/2026-12-26-kolekce.html`) Runes Collection podle modelu, a stejný kámen se jménem i v tahu runy, Life Rune a Rune of the Day?
 
 ## Zodpovězeno
 - (2026-12-26) W-13: „ano, schvaluju nový deník podle modelu.“ → DECISIONS 2026-12-26 (4).
