@@ -137,25 +137,33 @@ function _navDokonci() { if (_navHotovo) _navHotovo(); else if (_tah) _navUklid(
 var NAV_NE = 'input,textarea,select,[contenteditable="true"],[role="slider"],canvas,.aa-okno,.modal-overlay,.side-panel,.auth-dropdown,.nav-okno';
 (function () {
   var p = null;   // dotyk: x, y, čas, osa ('' = ještě se neví, 'x' = jede obrazovka, 'y' = roluje stránka)
+  // Tah poslouchá PRVEK, na kterém prst začal, ne dokument: překreslí-li appka formulář uprostřed tahu (doběhlo přihlášení), zmizelému prvku
+  // dotyky chodí dál, dokumentu už ne — obrazovka zůstala viset napůl (2026-12-26, našel útok pod zátěží).
+  var cil = null;
+  function posluchej(el) {
+    if (cil) { cil.removeEventListener('touchmove', tahni); cil.removeEventListener('touchend', konec); cil.removeEventListener('touchcancel', konec); }
+    cil = el;
+    if (cil) { cil.addEventListener('touchmove', tahni, { passive: false }); cil.addEventListener('touchend', konec); cil.addEventListener('touchcancel', konec); }
+  }
   function konec(e) {
-    var d = p; p = null;
+    var d = p; p = null; posluchej(null);
     if (!d || d.osa !== 'x' || !_tah) return;
     var dx = d.dx, rychle = Math.abs(dx) > 30 && Date.now() - d.t < 250;
     _navPust(e.type !== 'touchcancel' && dx * _tah.smer < 0 && (Math.abs(dx) > 80 || rychle));
   }
   document.addEventListener('touchstart', function (e) {
-    if (e.touches.length > 1) { if (p && p.osa === 'x' && _tah) _navPust(false); p = null; return; }
-    _navDokonci();
+    if (e.touches.length > 1) { if (p && p.osa === 'x' && _tah) _navPust(false); p = null; posluchej(null); return; }
+    _navDokonci(); posluchej(null);
     var c = e.touches[0], w = document.documentElement.clientWidth;
     p = null;
     if (c.clientX < 20 || c.clientX > w - 20) return;   // okraj patří telefonu (krok zpět)
     if (document.documentElement.classList.contains('uvod') || document.querySelector('.modal-overlay.open,.side-panel.open')) return;
     if (!e.target.closest || e.target.closest(NAV_NE) || (_navLista() && e.target.closest('.topbar-inner'))) return;
     if (String(window.getSelection ? window.getSelection() : '')) return;   // člověk označuje text
-    p = { x: c.clientX, y: c.clientY, t: Date.now(), osa: '', dx: 0 };
+    p = { x: c.clientX, y: c.clientY, t: Date.now(), osa: '', dx: 0 }; posluchej(e.target);
   }, { passive: true });
-  document.addEventListener('touchmove', function (e) {
-    if (!p) { if (_navOte()) nabidka(false); return; }
+  function tahni(e) {
+    if (!p) return;
     var c = e.touches[0], dx = c.clientX - p.x, dy = c.clientY - p.y;
     if (!p.osa) {
       if (Math.abs(dx) + Math.abs(dy) < 10) return;
@@ -170,9 +178,8 @@ var NAV_NE = 'input,textarea,select,[contenteditable="true"],[role="slider"],can
     if (_tah && _tah.smer !== smer) _navUklid();   // prst se vrátil přes začátek na druhou stranu
     if (!_tah) _navPriprav(smer);
     _navPoloz(Math.max(-_tah.w, Math.min(_tah.w, dx)), false);
-  }, { passive: false });
-  document.addEventListener('touchend', konec);
-  document.addEventListener('touchcancel', konec);
+  }
+  document.addEventListener('touchmove', function () { if (!p && _navOte()) nabidka(false); }, { passive: false });   // passive:false: prohlížeč drží dotyky zastavitelné už od začátku tahu
 
   // Ťuknutí vedle rozbalenou nabídku jen zavře (nic pod ní nespustí); rolování taky.
   document.addEventListener('click', function (e) {

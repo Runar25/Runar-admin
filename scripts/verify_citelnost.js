@@ -149,10 +149,13 @@ const srv = http.createServer((req, res) => {
     await zmer('reader · první návštěva (okno Where to start)');
     await ev(`localStorage.setItem('runar_wts_seen', '1')`);
     await nacti('runar-reader.html', `typeof setLang === 'function'`);
-    await ev(`setLang('en')`); await sleep(400); await zmer('reader · návštěvník EN'); await sber('reader', 'en');
+    // 2026-12-26: Rúnar a formulář jsou dvě obrazovky (runar-pohyb.js) — měří se obě; na úvodní formulář vidět není a útok na .opt prošel
+    await ev(`setLang('en')`); await sleep(400); await zmer('reader · úvod EN'); await sber('reader · úvod', 'en');
+    await ev(`showAppTab('reading')`); await sleep(200); await zmer('reader · návštěvník EN'); await sber('reader', 'en');
     await ev(`openAuthModal()`); await sleep(300); await sber('reader · přihlášení', 'en');
     await ev(`setLang('is')`); await sleep(400); await sber('reader · přihlášení', 'is'); await ev(`closeAuthModal()`); await sleep(200);
     await zmer('reader · návštěvník IS'); await sber('reader', 'is');
+    await ev(`showAppTab('runar')`); await sleep(200); await zmer('reader · úvod IS'); await sber('reader · úvod', 'is'); await ev(`showAppTab('reading')`);
     // 2026-11-19: přihlášený formulář — „(OPTIONAL)“ (.opt) u oblasti, hledání a záměru vidí jen přihlášený; bez tohoto stavu ho (A) neměřila
     // (do 316e4e0 ho viděla jen díky výchozímu HTML, dokud první updateUIText čekal na síť). setLang ne — u přihlášeného píše do DB.
     await ev(`(() => { currentUser = { id: 'u1', email: 'tester@example.com' }; userTier = 'premium'; updateUIText(); return true; })()`); await sleep(300);

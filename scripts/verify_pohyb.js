@@ -86,8 +86,15 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const cesta = []; for (let i = 0; i < 5; i++) { await tah(290, 420, 90, 425); cesta.push(await kde()); }
     rekni(cesta.join() === 'reading,journal,collection,liferune,runar', 'posun doleva jde kruhem (nepřihlášený pět míst)', cesta.join());
     await tah(90, 420, 290, 425); rekni(await kde() === 'liferune' && await ev(cisto), 'posun doprava jde zpátky a po sobě uklidí', await kde());
-    await ev(PRIHLAS);
-    const cesta6 = []; await ev("showAppTab('runar'); 1"); for (let i = 0; i < 6; i++) { await tah(290, 420, 90, 425); cesta6.push(await kde()); }
+    await ev(PRIHLAS); await ev("showAppTab('reading'); 1"); await stoji(); await sleep(300);
+    // Appka překreslí formulář uprostřed tahu (doběhlo přihlášení): prvek pod prstem zmizí, posun musí dojet
+    const pil = await ev(`(() => { const e = [...document.querySelectorAll('#apane-reading .pill')].find((x) => { const r = x.getBoundingClientRect(); return r.width; }); if (!e) return null; e.scrollIntoView({ block: 'center', behavior: 'instant' }); e.id = 'pod-prstem'; const r = e.getBoundingClientRect(); return [Math.max(120, Math.min(330, r.right - 12)), r.top + r.height / 2]; })()`);
+    if (!pil) rekni(false, 'na čtení není tlačítko, na kterém by tah začal');
+    else { await dotyk('touchStart', pil[0], pil[1]); await dotyk('touchMove', pil[0] - 30, pil[1]); await sleep(30); await ev("document.getElementById('pod-prstem').remove(); 1");
+      for (const d of [60, 90, 110]) { await dotyk('touchMove', pil[0] - d, pil[1]); await sleep(20); } await dotyk('touchEnd'); await sleep(120); await az('!_tah', 1500);
+      rekni(await kde() === 'journal' && await ev(cisto), 'posun dojede, i když appka prvek pod prstem mezitím překreslí', await kde() + ' ' + await ev('!!_tah')); await ev("if (_tah) _navUklid(); 1"); }
+    await ev(`window.__dot = []; ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach((t) => document.addEventListener(t, (e) => __dot.push([t.slice(5), e.touches[0] ? Math.round(e.touches[0].clientX) : '', Math.round(performance.now()), activeAppTab, e.target.id || e.target.className]), true)); 1`);
+    const cesta6 = []; await ev("showAppTab('runar'); 1"); for (let i = 0; i < 6; i++) { await tah(290, 420, 90, 425); cesta6.push(await kde()); if (cesta6.length > 1 && cesta6[cesta6.length - 1] === cesta6[cesta6.length - 2]) console.log('        spolknutý posun: ' + await ev('JSON.stringify(window.__dot.slice(-20))')); }
     rekni(cesta6.join() === 'reading,journal,collection,liferune,runeday,runar', 'přihlášený má v kruhu i runu dne', cesta6.join());
 
     await ev("showAppTab('runar'); navJdi('reading'); showAppTab('collection'); 1"); await sleep(700);

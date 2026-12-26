@@ -446,6 +446,7 @@ PRIPADY = [
  ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "    if (c.clientX < 20 || c.clientX > w - 20) return;", "    if (false) return;"),   # tah od okraje (krok zpět telefonu)
  ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "var NAV_NE = 'input,textarea,select,", "var NAV_NE = '"),   # posun z pole a z posuvníku „Aa“
  ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "e.preventDefault(); e.stopPropagation(); }", "}"),   # ťuknutí vedle nabídky spustí, co je pod ní
+ ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "osa: '', dx: 0 }; posluchej(e.target);", "osa: '', dx: 0 }; posluchej(document);"),   # překreslený formulář pod prstem nechá obrazovku napůl
  ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "  if (_tah) _navUklid();", "  if (false) _navUklid();"),   # rozjetý posun přepíše jinou obrazovku
  ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "_updateReadingForm(); _pokynyVeCteni(); }", "_updateReadingForm(); _pokynyVeCteni(); _resetReadingTab(); }"),   # návrat smaže čtení
  ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "  if (!el || !el.getClientRects().length) return;", "  if (!el) return;"),   # dopsané čtení posune obrazovku, na které člověk je
