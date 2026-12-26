@@ -1458,6 +1458,7 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
 .jen-runar #hb-btn,.ma-text #hb-btn,.aa-ote #hb-btn{display:none;}   /* „?“: Rúnarova obrazovka zůstává čistá, u textu by ležel přes řádky */
 .aa-ote #br-btn{display:none;}   /* leželo by přes DONE a ťuknutí by otevřelo hlášení */
 .topbar.zdravi .brand{display:none;} .topbar.zdravi .topbar-right{margin-left:auto;}   /* pozdrav dostane místo nápisu RÚNAR */
+.topbar:has(.auth-dropdown.open) #topbar-greeting{opacity:0;transition:none;}   /* otevřená nabídka účtu má vlevo od jména tužku; přes pozdrav by nešla přečíst */
 @media(max-width:768px){   /* celá Rúnarova obrazovka se vejde bez rolování */
   .appka .hero-portrait-wrap{height:min(150vw,calc(100vh - 184px));height:min(150vw,calc(100svh - 184px));overflow:hidden;}   /* 184 = lišta, runa dne a tři řádky věty: i nejdelší se na 640 px vejde */
   .appka .hero-portrait-wrap img{height:100%;object-fit:cover;object-position:50% 0;}

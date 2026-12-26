@@ -142,11 +142,14 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     await ev(`(async () => { showAppTab('reading'); resetReader(); _readingMode = 'mine'; startReading(); readerRune = RUNES[0]; window.__cteni = readRune(); return 1; })()`);
     await az(`document.getElementById('out-short').textContent.length > 20`, 6000);
     const rozepsano = await ev(`document.getElementById('out-short').textContent.length`);
-    await tah(290, 500, 90, 505); const mimo = await kde(); await ev('window.__cteni.then(() => 1)'); await sleep(200); const posun = await ev('window.scrollY');
+    await tah(290, 500, 90, 505); const mimo = await kde();
+    // Člověk je v deníku odrolovaný: nahoře na stránce by chybný posun (na 0) vidět nebyl
+    await stoji(); await ev("document.getElementById('apane-journal').style.minHeight = '2400px'; window.scrollTo({ top: 600, behavior: 'instant' }); 1"); const bezi = await ev(`document.getElementById('out-short').textContent.length < ${TEXT.length - 5}`);
+    await ev('window.__cteni.then(() => 1)'); await sleep(900); const posun = await ev('window.scrollY'); await ev("document.getElementById('apane-journal').style.minHeight = ''; 1"); await nahoru();
     await tah(90, 420, 290, 425);
     const zpet = await ev(`[activeAppTab, document.getElementById('out-short').textContent.replace(/\\s+/g, ' ').trim().length, !!document.getElementById('out-short').getClientRects().length]`);
     rekni(mimo === 'journal' && zpet[0] === 'reading' && zpet[1] >= TEXT.length - 5 && zpet[2], 'čtení, od kterého člověk odejde, zatímco se píše (' + rozepsano + ' znaků), je po návratu celé', JSON.stringify([mimo, zpet, TEXT.length]));
-    rekni(posun < 2, 'dopsání čtení nehýbe obrazovkou, na které člověk právě je', String(posun));
+    rekni(bezi && Math.abs(posun - 600) < 2, 'dopsání čtení nehýbe obrazovkou, na které člověk právě je', posun + ' místo 600, psalo se ještě: ' + bezi);
     await ev("showAppTab('runar'); showAppTab('reading'); 1"); rekni(await ev(`!!document.getElementById('out-short').getClientRects().length`), 'hotové čtení zůstane i přes Rúnarovu obrazovku');
 
     poj.krok('Aa');
