@@ -40,7 +40,7 @@ PRIPADY = [
  # ㊉ mapa souborů (CODE-read 2026-10-15): nový modul appky bez řádku v mapě → musí spadnout; od 2026-11-26 mapa v docs/projekt-mapa.md —
  # řádek z ní zmizí (soubor v v2/ zůstal) → musí spadnout
  ('chyti', 'verify_soubory_claude.js', 'v2/runar-protipriklad-modul.js', 'create', '', '// modul bez řádku v mapě\n'),
- ('chyti', 'verify_soubory_claude.js', 'docs/projekt-mapa.md', 'replace', 'runar-payback-admin.js  — shrine', 'payback-x.js  — shrine'),
+ ('chyti', 'verify_soubory_claude.js', 'docs/projekt-mapa.md', 'replace', 'runar-payback-admin.js — shrine', 'payback-x.js — shrine'),
  # ㉽ landing (CODE-read 2026-10-14, kolo 4): web/site čte klíč, který v UI_TEXT není (přejmenování v appce) → prázdné místo na webu
  ('chyti', 'verify_ui_text_used.js', 'web/site/index.html', 'replace', 'data-k="hero_eyebrow"', 'data-k="hero_eyebrow_v2"'),
  # ㉽ od 2026-10-21 (CODE-web) čte i podstránky webu (/ferdin/, /heim/, /kort/) a jejich U.klíč / tp('klíč'): podstránka čte klíč, který v appce není
