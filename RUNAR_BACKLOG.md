@@ -960,6 +960,8 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
    u Rune Seekera: funkce vidět celá, zamčená, pod ní řádek „opens with {tier}“) + výzva k registraci.
 
 ## Web therunekeeper.com (CODE-web, od 2026-10-12)
+- [ ] **Pohyb do stran mezi obrazovkami a runa dne bez tlačítka po vytažení (hlášení 68d0ea5b, 2026-12-26).** Klikací model
+  `docs/nahledy/2026-12-26-pohyb-do-stran.html`, podklad ke stavbě v README téže složky. Čeká na W-11; pak jedno zadání i s písmem a stromem (DECISIONS 2026-12-26 (1)).
 - [ ] **Stránka „The journey with Rúnar“ + nákup na webu (owner 2026-10-19, DECISIONS 2026-10-19 (7)):** všechny účty s cenami
   (měsíčně / ročně) a Rúnakort na therunekeeper.com; nákup (Rapyd / Shopify) jen tady, appka sem z prohlížeče odkazuje, z Google Play ne.
   Po zaplacení zpět do appky se stejným účtem (e-mail). Ceny ze stejného zdroje jako okno v appce (config), ne opsané.
