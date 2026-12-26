@@ -90,7 +90,8 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     // Appka překreslí formulář uprostřed tahu (doběhlo přihlášení): prvek pod prstem zmizí, posun musí dojet
     const pil = await ev(`(() => { const e = [...document.querySelectorAll('#apane-reading .pill')].find((x) => { const r = x.getBoundingClientRect(); return r.width; }); if (!e) return null; e.scrollIntoView({ block: 'center', behavior: 'instant' }); e.id = 'pod-prstem'; const r = e.getBoundingClientRect(); return [Math.max(120, Math.min(330, r.right - 12)), r.top + r.height / 2]; })()`);
     if (!pil) rekni(false, 'na čtení není tlačítko, na kterém by tah začal');
-    else { await dotyk('touchStart', pil[0], pil[1]); await dotyk('touchMove', pil[0] - 30, pil[1]); await sleep(30); await ev("document.getElementById('pod-prstem').remove(); 1");
+    else { await dotyk('touchStart', pil[0], pil[1]); await dotyk('touchMove', pil[0] - 30, pil[1]); await sleep(30); await ev("(document.getElementById('pod-prstem') || { remove() {} }).remove(); 1");   // appka ho mohla překreslit sama dřív — tím líp
+     
       for (const d of [60, 90, 110]) { await dotyk('touchMove', pil[0] - d, pil[1]); await sleep(20); } await dotyk('touchEnd'); await sleep(120); await az('!_tah', 1500);
       rekni(await kde() === 'journal' && await ev(cisto), 'posun dojede, i když appka prvek pod prstem mezitím překreslí', await kde() + ' ' + await ev('!!_tah')); await ev("if (_tah) _navUklid(); 1"); }
     await ev(`window.__dot = []; ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach((t) => document.addEventListener(t, (e) => __dot.push([t.slice(5), e.touches[0] ? Math.round(e.touches[0].clientX) : '', Math.round(performance.now()), activeAppTab, e.target.id || e.target.className]), true)); 1`);
