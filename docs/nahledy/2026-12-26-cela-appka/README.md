@@ -9,6 +9,7 @@ Zadání pro appku vznikne až po schválení; do té doby se nic nestaví ani n
   (u textu); návrh počítá s horní lištou a panelem dole, hodí se z něj ukládání a texty.
 - Při otevřeném panelu „Aa“ a na obrazovkách se čtením se „?“ (`#hb-btn`) schová; v měření to dělá skript, ne `navrh.css`.
 - Citát u Rúnarovy hlavy má v IS 3 řádky místo 2; nápověda v poli Ask se vedle tlačítka uřízne; tři záložky v EN vyplní celou šířku.
+- Mění se `.hero-sub` (1.12em → 16 px): s ním upravit útok v `scripts/protipriklady.py`, který hledá `1.12em`.
 
 ## Neověřeno
 - Strom, skutečný telefon, posouvání dlouhého výkladu s přilepenou řadou run a otevřeným panelem „Aa“.
