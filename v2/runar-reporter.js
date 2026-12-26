@@ -38,12 +38,7 @@
   function writeQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {} }
 
   function activeTab() {
-    var ids = ['reading', 'tree', 'collection', 'journal'];
-    for (var i = 0; i < ids.length; i++) {
-      var el = document.getElementById('apane-' + ids[i]);
-      if (el && el.style.display !== 'none') return ids[i];
-    }
-    return 'reading';
+    return typeof activeAppTab === 'string' ? activeAppTab : 'reading';   // 2026-12-26: dřív vlastní seznam bez životní runy a runy dne
   }
   function captureContext() {
     var sel = window.getSelection ? window.getSelection() : null;
@@ -60,7 +55,7 @@
       var idEl = el && el.closest ? el.closest('[id]') : null;
       cap.ctx = tab + (idEl ? ' · #' + idEl.id : '') + (tab === 'reading' ? rid : '');
     } else {
-      var pane = document.getElementById('apane-' + tab);
+      var pane = document.getElementById(tab === 'runar' ? 'reader-hero' : 'apane-' + tab);
       // 2026-10-09 (KUKY, hlášení 83f2d16c: „Tester bude mít v reportu jen text čtení a Ask. Neuvidí technické věci“): ne-admin
       // na záložce čtení posílá jen čtení (+ ✦) a Ask (připojí se níž), ne celou obrazovku s formulářem a tlačítky. Bez čtení na
       // obrazovce (hlášení vzhledu) zůstává celá obrazovka. Admin beze změny (obrazovka + složení čtení).
@@ -82,7 +77,7 @@
       // Složení čtení (jen admin, 2026-09-25) jde na konec a strop 5000 se mu uvolní předem — jinak by ho uřízl.
       var slozeni = (tab === 'reading' && typeof _slozeniCteni === 'function') ? _slozeniCteni() : '';
       var MAX = slozeni ? 5000 - slozeni.length - 2 : 5000;
-      cap.source = 'screen'; cap.key = ''; cap.ctx = tab + ' · #apane-' + tab + (tab === 'reading' ? rid : '');
+      cap.source = 'screen'; cap.key = ''; cap.ctx = tab + ' · #' + (pane ? pane.id : '') + (tab === 'reading' ? rid : '');
       // Odpověď Asku stojí na konci obrazovky → strop 5000 by ji uřízl jako první. Proto se vezme zvlášť
       // a připojí se na konec, i když se zbytek obrazovky musí zkrátit (2026-09-23, report „chybí mi Ask“).
       // Všechny výměny (od 2026-09-24 může být víc Asků na čtení): otázky a odpovědi v pořadí.

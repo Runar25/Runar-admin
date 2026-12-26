@@ -35,6 +35,17 @@
      v hlavičce by Rúnara zdržely. Vzhled = html.uvod v runar-reader.css. -->
 <link rel="preload" as="image" href="img/runar-portrait.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/cinzel-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/literata-italic-latin.woff2" crossorigin>
+<script>
+// Velikost textu, kterou si člověk zvolil v „Aa“ — před prvním vykreslením, ať text po načtení neposkočí (ukládá ji aaZmen v runar-pohyb.js)
+(function () {
+  try {
+    var p = JSON.parse(localStorage.getItem('runar_pismo') || 'null'), s = document.documentElement.style;
+    if (p && p.f >= 15 && p.f <= 21) s.setProperty('--read-size', p.f + 'px');
+    if (p && p.l >= 1.5 && p.l <= 1.9) s.setProperty('--read-line', p.l);
+  } catch (e) {}
+})();
+</script>
 <script>
 (function () {
   var h = document.documentElement, konec = false, hned = false, klid = false, bezPohybu = false, UCET_MAX = 6000, MAX = 9000, mluvene = [], budik = null;
@@ -108,7 +119,8 @@
 })();
 </script>
 </head>
-<body>
+<!-- appka = styly jen pro appku (týž soubor stylů načítá i web) · jen-runar = Rúnarova obrazovka, řídí showAppTab -->
+<body class="appka jen-runar">
 <!-- Toast — do 2026-09-11 CHYBEL, takze `showToast()` z 22 mist tise nedelal nic. -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -297,7 +309,38 @@
       </button>
     </div>
   </div>
+  <!-- POHYB DO STRAN (2026-12-26, DECISIONS 2026-12-26 (2)): řádek se šipkou a názvem obrazovky, z něj nabídka; runar-pohyb.js.
+       Ikony a jména položek plní _zalozka (runar-app.js), RUNE OF THE DAY ukazuje _rodPaint. K Rúnarovi vede posun a nápis RÚNAR. -->
+  <nav class="nav" id="nav">
+    <div class="nav-rada" id="nav-rada">
+      <button type="button" class="nav-strana" id="nav-zpet" onclick="navKrok(-1)">‹</button>
+      <button type="button" class="nav-sipka" id="nav-sipka" aria-expanded="false" aria-controls="nav-nab" onclick="nabidka()"><span id="nav-nazev"></span><svg viewBox="0 0 12 6" aria-hidden="true" focusable="false"><path d="M1 1l5 4 5-4"/></svg></button>
+      <button type="button" class="nav-strana" id="nav-dal" onclick="navKrok(1)">›</button>
+    </div>
+    <div class="nav-okno">
+      <div class="nav-nab" id="nav-nab">
+        <button type="button" class="nav-polozka" id="atab-runeday" onclick="navJdi('runeday')" style="display:none;"></button>
+        <button type="button" class="nav-polozka" id="atab-reading" onclick="navJdi('reading')"></button>
+        <button type="button" class="nav-polozka" id="atab-liferune" onclick="navJdi('liferune')"></button>
+        <button type="button" class="nav-polozka" id="atab-journal" onclick="navJdi('journal')"></button>
+        <button type="button" class="nav-polozka" id="atab-collection" onclick="navJdi('collection')"></button>
+        <button type="button" class="nav-pin" id="nav-pin" onclick="navPripni()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="aa-btn" id="aa-btn" aria-expanded="false" aria-controls="aa-okno" onclick="aaPrepni()">Aa</button>
+  </nav>
 </header>
+<!-- „Aa“: velikost a řádkování všeho textu ke čtení (runar-pohyb.js) -->
+<div class="aa-okno" id="aa-okno" hidden>
+  <div>
+    <label><span id="aa-lbl-f"></span><input type="range" id="aa-f" min="15" max="21" step="1" oninput="aaZmen()"></label>
+    <label><span id="aa-lbl-l"></span><input type="range" id="aa-l" min="1.5" max="1.9" step="0.05" oninput="aaZmen()"></label>
+  </div>
+  <div class="aa-pata">
+    <button type="button" id="aa-reset" onclick="aaZpet()"></button>
+    <button type="button" id="aa-done" onclick="aaPrepni(true)"></button>
+  </div>
+</div>
 
 <!-- ═══ HERO ═══ -->
 <section class="hero" id="reader-hero">
@@ -328,31 +371,9 @@
       <blockquote class="hero-quote" id="hero-quote"></blockquote>
     </div>
   </div>
-  <!-- 2026-10-09 (KUKY „proužek, na který při kliknutí se celá obrazovka posune na runy pod ní“): sjede k záložkám čtení -->
-  <button type="button" class="hero-down" id="hero-down" onclick="scrollToReading()" aria-label="Scroll down to the reading">
-    <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false"><path d="M2 2l10 8 10-8"/></svg>
-  </button>
 </section>
-<!-- 2026-10-28 (hlášení 47b63e3f): sem se proužek #hero-down přestěhuje v ostatních záložkách (_heroDownPresun v runar-app.js) -->
-<div id="hero-down-mimo"></div>
-
 <!-- ═══ APP ═══ -->
 <div class="app">
-
-  <!-- APP TABS — primary row: Tree of Life -->
-  <div class="app-tabs-primary">
-    <!-- 2026-11-18 (hlášení d9df437e, owner: „čtení a text runy přesunout po kliknutí vlevo od life rune, takže bude v seznamu jako první“) -->
-    <button class="app-tab-primary" id="atab-runeday" onclick="showAppTab('runeday')" style="display:none;">RUNE OF THE DAY</button>
-    <button class="app-tab-primary" id="atab-liferune" onclick="showAppTab('liferune')" style="display:none;">LIFE RUNE</button>
-    <button class="app-tab-primary" id="atab-tree" onclick="showAppTab('tree')" style="display:none;">TREE OF LIFE</button>
-  </div>
-
-  <!-- APP TABS — secondary row: Reading, Journal, Collection -->
-  <div class="app-tabs">
-    <button class="app-tab active" id="atab-reading"    onclick="showAppTab('reading')">RUNE READING</button>
-    <button class="app-tab"        id="atab-journal"    onclick="showAppTab('journal')">JOURNAL</button>
-    <button class="app-tab"        id="atab-collection" onclick="showAppTab('collection')">RUNES COLLECTION</button>
-  </div>
 
   <!-- ═ RUNA DNE (2026-11-18, hlášení d9df437e) ═ popis, co runa dne je (owner: „popis … dáme do toho nového okna“), před tahem
        tlačítko, po tahu kámen (ťuknutí = význam), jméno, hlas svislou svíčkou (zatím admin) a text. Kreslí runar-runa-dne.js. -->
@@ -365,7 +386,7 @@
   </div>
 
   <!-- ═ READING PANE ═ -->
-  <div id="apane-reading">
+  <div id="apane-reading" style="display:none;">
 
   <!-- REDEEM SECTION (collapsible) -->
   <div class="redeem-section" id="redeem-section" style="display:none;">
@@ -938,9 +959,10 @@
       <button class="tn-btn btn-upgrade" onclick="openAuthModal()" id="vcn-btn"></button>
     </div>
 
+    <!-- Vysvětlení runy: na telefonu pod mřížkou po ťuknutí, od 1000 px vpravo vedle ní a vždy některé otevřené (2026-12-26 (3)) -->
+    <div class="coll-dve">
     <div class="coll-grid" id="coll-grid"></div>
 
-    <!-- Inline detail (appears below grid when rune clicked) -->
     <div class="coll-detail" id="coll-detail" style="display:none;">
       <!-- 2026-10-02 (KUKY reporty 2026-10-02 09:54 a 09:56): jméno zlatě písmem jako AGNDOFA přímo NAD kamenem a významy
            (#cd-kw) VEDLE jména — bez nadpisu „Meaning“ (owner: „už být nemusí, pokud to bude jasně spojené se jménem runy“).
@@ -966,6 +988,7 @@
       <div class="coll-detail-sep"></div>
       <div class="coll-audio-lbl coll-rune-lbl" id="cd-rune-lbl">✦ HOW RÚNAR SEES THE RUNE</div>
       <div class="coll-rune-text" id="cd-rune-text"></div>
+    </div>
     </div>
 
   </div><!-- /apane-collection -->
@@ -1053,6 +1076,7 @@
 <script src="runar-auth.js"></script>
 <script src="runar-reading.js"></script>
 <script src="runar-app.js"></script>
+<script src="runar-pohyb.js"></script>   <!-- 2026-12-26: pohyb do stran, nabídka, „Aa“ -->
 <script src="runar-verze.js"></script>
 <script src="runar-reporter.js"></script>
 <script src="runar-rune-popup.js"></script>

@@ -258,7 +258,7 @@ PRIPADY = [
  ('chyti', 'verify_datum_ui.js', 'v2/runar-tree.js', 'replace', '  return datumUI(iso, lang);', "  return new Date(iso).toLocaleDateString('en-GB');"),
  # ㊽ čitelnost (2026-10-11, CODE-tune): upozornění zpět s průhledností 0,45 (2,41 : 1) · podnadpis úvodu barvou --dim (§5)
  ('chyti', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', "letter-spacing:0;color:var(--muted);line-height:1.6;}", "letter-spacing:0;color:var(--muted);opacity:0.45;line-height:1.6;}"),   # 2026-10-20: upozornění nese .fine (dřív .q-teaser-txt)
- ('chyti', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', '.hero-sub{font-size:1.12em;color:var(--muted);', '.hero-sub{font-size:1.12em;color:var(--dim);'),
+ ('chyti', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', '.hero-sub{color:var(--muted);', '.hero-sub{color:var(--dim);'),
  # 2026-12-26 (CODE-tune): pozdrav nabíhá pomalu, ale končí čitelný → nesmí spadnout; pozdrav, který bledý zůstane → musí
  ('nesmi', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', 'pointer-events:none;transition:opacity 0.7s ease;margin-right:4px', 'pointer-events:none;transition:opacity 2.5s ease;margin-right:4px'),
  ('chyti', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', '#topbar-greeting.show{opacity:1;}', '#topbar-greeting.show{opacity:0.2;}'),
@@ -439,7 +439,22 @@ PRIPADY = [
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-app.js', 'regex', r'if \(isTester\) \{(\r?\n\s+const vLimit = VOICE_MONTHLY_LIMIT_TESTER;)', r'if (true) {\1'),
  # okno „Where to start“ (㊺, CODE-tune 2026-10-11, DECISIONS (65)): popisek doprostřed obrazovky (let není vidět — první verze), appka si
  # nepamatuje, že okno viděl, okno se při startu vůbec neukáže → musí spadnout; komentář navíc nesmí
- ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', 'chci = vyska * 0.2;', 'chci = vyska * 0.5 - 10;'),
+ # 2026-12-26: okno je na Rúnarově obrazovce a letí do šipky (dřív k popisku, který tam není) → let bez cíle musí spadnout
+ ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "cil = uRunara ? document.querySelector('#nav-sipka svg') : ", "cil = "),
+ ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "  if (tab === 'reading') { if (typeof _updateReadingForm === 'function') _updateReadingForm(); _pokynyVeCteni(); }", "  if (tab === 'reading') { if (typeof _updateReadingForm === 'function') _updateReadingForm(); }"),
+ # ㋀ pohyb do stran (2026-12-26, CODE-tune): každý útok = jedna věc, kterou zadání zakázalo rozbít
+ ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "    if (c.clientX < 20 || c.clientX > w - 20) return;", "    if (false) return;"),   # tah od okraje (krok zpět telefonu)
+ ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "var NAV_NE = 'input,textarea,select,", "var NAV_NE = '"),   # posun z pole a z posuvníku „Aa“
+ ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "e.preventDefault(); e.stopPropagation(); }", "}"),   # ťuknutí vedle nabídky spustí, co je pod ní
+ ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "  if (_tah) _navUklid();", "  if (false) _navUklid();"),   # rozjetý posun přepíše jinou obrazovku
+ ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "_updateReadingForm(); _pokynyVeCteni(); }", "_updateReadingForm(); _pokynyVeCteni(); _resetReadingTab(); }"),   # návrat smaže čtení
+ ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "  if (!el || !el.getClientRects().length) return;", "  if (!el) return;"),   # dopsané čtení posune obrazovku, na které člověk je
+ ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "    lista.classList.add('zdravi');", ""),   # islandský pozdrav se na 360 px neukáže
+ ('chyti', 'verify_pohyb.js', 'v2/runar-runa-dne.js', 'replace', "  _rodVid('rod', !_rodMa);", "  _rodVid('rod', true);"),   # hlášení 68d0ea5b
+ ('chyti', 'verify_pohyb.js', 'v2/runar-reading.js', 'replace', "'var(--pod-listou, 76px)'", "'50px'"),   # řada run ve výkladu pod řádkem se šipkou
+ ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "  .nav-pripnuto .nav-okno{position:relative;", "  .nav-pripnuto .nav-okno{position:absolute;"),   # připnutá nabídka leží přes Rúnara
+ ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "  .coll-dve{display:grid;", "  .coll-dve{"),   # Kolekce na počítači zase pod sebou
+ ('nesmi', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "  try { localStorage.setItem(WTS_KLIC, '1'); } catch (e) {}", ''),
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', '  setTimeout(maybeShowWhereToStart, 1800);', ''),
  ('nesmi', 'verify_wts.js', 'v2/runar-app.js', 'append', '', '\n// komentář navíc — správný kód\n'),
@@ -517,7 +532,7 @@ PRIPADY = [
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    if (max > 0 && fs > 0) ct.style.width = dr.style.width =", "    if (false) ct.style.width = dr.style.width ="),   # čas bez pevné šířky posouvá svíčku
  # svislá svíčka po dohrání nezmizí (útok „nevytáhne se“ by neviděl nikdo: start zvuku ji ukáže celou kvůli zamčené obrazovce)
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "function () { S.zrusAnim = null; celaZnovu(); a.currentTime = 0; kresli(); });", "function () { S.zrusAnim = null; svg.style.opacity = ''; a.currentTime = 0; kresli(); });"),
- ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', '  if (_predTab !== tab) svickaZtisVse();', '  if (false) svickaZtisVse();'),   # hlas mluví dál po přepnutí záložky
+ ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', '  if (activeAppTab !== tab) svickaZtisVse();', '  if (false) svickaZtisVse();'),   # hlas mluví dál po přepnutí záložky
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', 'ztisOstatni(); rozmer(); zamcena();', 'ztisOstatni(); rozmer();'),   # zamčená obrazovka bez názvu a ovládání
  # runa na zamčené obrazovce (owner 2026-10-30 „6. ok“) · papír (owner 2026-10-30): ťuknutí vedle ho nestáhne · nota ho nerozvine
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    var obr = runa ? _svickaObrazRuny(runa,", "    var obr = false ? _svickaObrazRuny(runa,"),

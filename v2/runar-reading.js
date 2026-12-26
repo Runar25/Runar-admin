@@ -361,11 +361,8 @@ function _vtNapoj(a) {
   a.addEventListener('ended', _vtKonec);
   a.addEventListener('emptied', _vtKonec);
 }
-// přilepení pod horní lištu (výška lišty jako #hero-down-mimo, _heroDownMimoStav v runar-app.js)
-function _vtLepi(el) {
-  var lista = document.querySelector('.topbar');
-  el.style.top = (lista ? lista.offsetHeight : 0) + 'px';
-}
+// přilepení pod horní lištu a řádek se šipkou (výšku drží _navVyska v runar-pohyb.js)
+function _vtLepi(el) { el.style.top = 'var(--pod-listou, 76px)'; }
 // jen v prohlížeči: kontroly (verify_ask_hints.js aj.) načítají tenhle soubor se zástupným document bez addEventListener
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', function (e) {
   var g = e.target && e.target.closest ? e.target.closest('.vt .rlbl-glyph') : null;
@@ -677,7 +674,6 @@ function startReading() {
     question: document.getElementById('r-question').value.trim(),
     // 2026-10-16 v5.15 (A3.2): čtení pro někoho → _addressContext neoslovuje rodem majitele účtu (neutrální „hán“)
     proNekoho: !isMine };
-  document.getElementById('reader-hero').classList.add('hidden');
   document.getElementById('reader-setup').style.display = 'none';
   document.getElementById('reader-rune-card').style.display = 'block';
   document.getElementById('reader-output').style.display = 'none';
@@ -879,7 +875,6 @@ function zpetNaFormular() {
   _updateSpread3Slots(); _updateSpread5Slots(); _updateSpread7Slots(); _updateSpread9Slots();
   _syncSpeakBtn();
   document.getElementById('reader-rune-card').style.display = 'none';
-  document.getElementById('reader-hero').classList.remove('hidden');
   var setup = document.getElementById('reader-setup');
   setup.style.display = 'block';
   _posunPodListu(setup, false, 8);
@@ -1421,8 +1416,8 @@ async function askRunar() {
 // drawAnother() (DRAW ANOTHER RUNE) pryč 2026-10-27 — owner 2026-10-20 „draw another rune můžeme asi zrušit a nechat jen jedno velké
 // Start over“ (DECISIONS 2026-10-20 (1)). Další tah = START OVER (resetReader).
 
-// Owner request: on (re)entering the Rune Reading tab, clear any STALE spread output /
-// label / mode from a previous reading, so a spread result never lingers over a new single.
+// Smaže výklad z obrazovky čtení bez zásahu do formuláře. Do 2026-12-26 ji volal každý návrat na záložku čtení; teď čtení zůstává (DECISIONS
+// 2026-12-26 (2)) a volá ji jen založení stromu a přepnutí jazyka na jiné obrazovce (setLang).
 function _resetReadingTab() {
   _konecZalozeni();
   _spreadMode = 'single';
@@ -1451,7 +1446,6 @@ function resetReader() {
   readerUser = { d: readerUser.d, m: readerUser.m, y: readerUser.y };   // datum narození zůstává (viz startReading, 2026-10-11)
   readerRune = null; readerTexts = {}; voiceGenerated = {};
   _konecZalozeni();
-  document.getElementById('reader-hero').classList.remove('hidden');
   document.getElementById('reader-output').style.display = 'none';
   document.getElementById('reader-rune-card').style.display = 'none';
   _visitorJoin(false);
@@ -1462,7 +1456,7 @@ function resetReader() {
     const el = document.getElementById(id); if (el) el.value = '';
   });
   _hideQuestionConsent();   // 2026-10-12: otázka je pryč, políčko souhlasu k ní taky (DECISIONS 2026-10-12 (7))
-  _posunNa(0);   // 2026-10-13 (owner, schválený náhled): Start over = úplně nahoru k Rúnarově fotce, ne konec stránky
+  if (activeAppTab === 'reading') _posunNa(0);   // Start over = začátek obrazovky čtení (2026-10-13; Rúnar má od 2026-12-26 vlastní)
   readerUser.intention = '';
   buildPills();
 }

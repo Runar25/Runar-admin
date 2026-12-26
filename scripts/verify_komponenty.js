@@ -51,7 +51,12 @@
 // VLASTNÍ .myslenka-pero — pírko Huginna před myšlenkou na konci čtení a v deníku (owner 2026-10-30), jediná kresba myšlenky
 // VLASTNÍ .kad-zhava .kad-dym .kad-d1 .kad-d2 .kad-d3 .kad-hori — kadidlo u BEFORE WE BEGIN a jeho kouř (owner 2026-10-30), jediná ikona, která kouří
 // VLASTNÍ .rod — runa dne (2026-11-15): jen rozvržení obalu pod nápisem RÚNAR a stavu v okně; uvnitř stávající komponenty
-// VLASTNÍ .nad — stav proužku #hero-down-mimo v ostatních záložkách: výška 0, leží přes obsah, ať jeho objevení po sjetí nic neposune (2026-11-03, be8d2237)
+// VLASTNÍ .appka .jen-runar .ma-text .aa-ote — stavy na <body>: styly jen pro appku (soubor načítá i web), Rúnarova obrazovka, na obrazovce je text ke čtení, otevřené „Aa“ (2026-12-26)
+// VLASTNÍ .nav .nav-rada .nav-sipka .nav-strana .nav-okno .nav-nab .nav-polozka .nav-pin — řádek se šipkou a nabídka obrazovek pod lištou, jediná navigace appky (owner 2026-12-26 „10. ano.“)
+// VLASTNÍ .nav-ote .nav-pripnuto .nav-no-day .nav-tah .nav-vedle .nav-jede — stavy nabídky a rozjetého posunu do stran (runar-pohyb.js, 2026-12-26)
+// VLASTNÍ .aa-btn .aa-okno .aa-pata — velikost a řádkování textu ke čtení (owner 2026-12-26: „bude potreba mit moznost volit velikost pisma“)
+// VLASTNÍ .coll-dve — Kolekce od 1000 px: mřížka run vlevo, vysvětlení vpravo (owner 2026-12-26, W-12)
+// VLASTNÍ .zdravi — po dobu pozdravu mu nápis RÚNAR v liště uvolní místo (2026-12-26)
 // VLASTNÍ .vt .vt-lepi .vt-hraje .vt-p .vt-p1 .vt-p2 .vt-p3 .vt-p4 .vt-p5 .vt-p6 .vt-p7 .vt-p8 .vt-p9 .vt-norns .vt-kriz .vt-horseshoe .vt-yggdrasil .vt-misto — tvar výkladu nad textem, za hlasu přilepený a zmenšený se svítícím kamenem a místem (varianta D, owner 2026-12-19, hlášení 7a9be37d); rozmístění jako sloty tahu, žádná komponenta tvar nenese
 // VLASTNÍ .uvod .u-foto .u-jmeno .u-zbytek .u-runa .u-hned — úvodní obrazovka (owner T-17, T-22): třídy na <html>, jen pořadí, v jakém se appka odkryje
 // VLASTNÍ .u-mluvi .u-slovo — věta, kterou Rúnar „říká“ po slovech; jen během úvodu, pak zmizí z DOM
@@ -76,7 +81,7 @@ const ROOT = path.join(__dirname, '..');
 const CSS = path.join(ROOT, 'v2', 'runar-reader.css');
 const ZAKLAD = path.join(__dirname, 'komponenty_zaklad.json');
 const JS_READERU = ['runar-utils.js', 'runar-journal.js', 'runar-tree.js', 'runar-auth.js', 'runar-reading.js', 'runar-app.js',
-  'runar-reporter.js', 'runar-rune-popup.js', 'runar-helper.js', 'runar-runa-dne.js'];
+  'runar-reporter.js', 'runar-rune-popup.js', 'runar-helper.js', 'runar-runa-dne.js', 'runar-pohyb.js'];
 const CEKANI_OK = /whispers-loading-label|[Rr]dLoadTxt|reading-loading-txt/;
 // Pravidlo E — výjimky jen s důvodem ([soubor, kus řádku, důvod]). Prázdné od 2026-11-16: čekání stromu a rozboru jména sjednoceno
 // (_cekaniHtml v runar-reading.js — jediné místo, které komponentu skládá v JS).

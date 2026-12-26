@@ -14,42 +14,43 @@ Stack: HTML + CSS + vanilla JS · Supabase (projekt v `runar-config.js` SB_URL) 
 ## Soubory a jejich zodpovědnost
 
 ```
-runar-config.js       — TIERS, RUNAR_MODES, TIER_LIMITS, SPREAD_COSTS, SPREAD_CONFIG, VOCAB,
-                        VOICE_PROFILES + ACTIVE_VOICE_PROFILE (hlas), ADMIN_EMAILS, HEAVY_RUNES (úplný výčet má soubor)
-runar-runes.js        — 25 Elder Futhark + calcLifeRune()
-runar-names.js        — severská jména: seznam, který rozhoduje o rozboru jména (ne model) · jen reader
+runar-config.js — TIERS, RUNAR_MODES, TIER_LIMITS, SPREAD_COSTS, SPREAD_CONFIG, VOCAB,
+  VOICE_PROFILES + ACTIVE_VOICE_PROFILE (hlas), ADMIN_EMAILS, HEAVY_RUNES (úplný výčet má soubor)
+runar-runes.js — 25 Elder Futhark + calcLifeRune()
+runar-names.js — severská jména: seznam, který rozhoduje o rozboru jména (ne model) · jen reader
 runar-names-registry.js — Mannanafnaskrá (GENEROVANÉ scripts/import_mannanafnaskra.js, needitovat) · jen reader
 runar-translations.js — UI_TEXT {en, is}
-runar-character.js    — DEF_CHAR_EN/IS, buildSysPrompt(), RP_* packs + buildReadingPrompt()
-                         + spread dispatchers, buildLifeRunePrompt(), getCorrPrompt()
-runar-utils.js        — t(), tp(), vn(), vl(), setText/setSt/showToast, stream, isAdmin() (seznam ADMIN_EMAILS v runar-config.js)
-runar-svgs.js         — RUNE_SVGS: kresby run (jediný zdroj kresby, §5)
-runar-journal.js      — loadJournal(), renderJournal(), filterJournal()
-runar-tree.js         — updateTreeTab(), generateLifeRuneReading(), loadLifeRuneFromDB()
-runar-auth.js         — updateAuthUI(), PWA, sign-in, redeem
-runar-reading.js      — startReading(), _generateReading(), generateVoice()
-runar-app.js          — state, DB init, fetchUserProfile(), showAppTab()
-runar-reporter.js     — in-app hlášení od testerů (bug_reports) · jen reader
-runar-adresa.js       — stará adresa (GitHub Pages) → app.therunekeeper.com · první skript všech stránek
+runar-character.js — DEF_CHAR_EN/IS, buildSysPrompt(), RP_* packs + buildReadingPrompt()
+  + spread dispatchers, buildLifeRunePrompt(), getCorrPrompt()
+runar-utils.js — t(), tp(), vn(), vl(), setText/setSt/showToast, stream, isAdmin() (seznam ADMIN_EMAILS v runar-config.js)
+runar-svgs.js — RUNE_SVGS: kresby run (jediný zdroj kresby, §5)
+runar-journal.js — loadJournal(), renderJournal(), filterJournal()
+runar-tree.js — updateTreeTab(), generateLifeRuneReading(), loadLifeRuneFromDB()
+runar-auth.js — updateAuthUI(), PWA, sign-in, redeem
+runar-reading.js — startReading(), _generateReading(), generateVoice()
+runar-app.js — state, DB init, fetchUserProfile(), showAppTab()
+runar-reporter.js — in-app hlášení od testerů (bug_reports) · jen reader
+runar-adresa.js — stará adresa (GitHub Pages) → app.therunekeeper.com · první skript všech stránek
 runar-client-errors.js — chyby JS u uživatelů → edge fn client-error (ops_events client_error) · jen reader, hned po configu
-runar-verze.js        — verze běžícího kódu pro hlášení (GENEROVANÉ hooks/pre-commit.py při bumpu sw.js, needitovat) · jen reader
-runar-rune-popup.js   — ťuknutí na glyf runy ve čtení → popup se jménem a významem · jen reader
-runar-svicka.js       — JEDINÝ přehrávač hlasu (svíčka = posuvník): čtení, Kolekce, deník, rituál · jen reader
-runar-helper.js       — nápověda „?" (bublina: glyf-tap, Ask) + hesla zrcadla v UI_TEXT · jen reader
-runar-runa-dne.js     — runa dne: tlačítko pod RÚNAR, okno, text dne (čte rune_day, píše claude-proxy) · jen reader
+runar-verze.js — verze běžícího kódu pro hlášení (GENEROVANÉ hooks/pre-commit.py při bumpu sw.js, needitovat) · jen reader
+runar-rune-popup.js — ťuknutí na glyf runy ve čtení → popup se jménem a významem · jen reader
+runar-svicka.js — JEDINÝ přehrávač hlasu (svíčka = posuvník): čtení, Kolekce, deník, rituál · jen reader
+runar-helper.js — nápověda „?" (bublina: glyf-tap, Ask) + hesla zrcadla v UI_TEXT · jen reader
+runar-pohyb.js — řádek se šipkou, nabídka obrazovek, posun do stran, „Aa“ (velikost textu) · jen reader
+runar-runa-dne.js — runa dne: tlačítko pod RÚNAR, okno, text dne (čte rune_day, píše claude-proxy) · jen reader
 runar-runakort.js · runar-runakort.css — kresba karty Rúnakort (okno cesty); web ji čte odsud · třídy rk-* · jen reader
-runar-znacka.js       — značka ᚱ kresbou: znackaSvg() + vyplní [data-znacka] · reader, nápověda, soukromí
+runar-znacka.js — značka ᚱ kresbou: znackaSvg() + vyplní [data-znacka] · reader, nápověda, soukromí
 runar-readings-admin.js — shrine: prohlížeč čtení (edge fn list-readings)
-runar-reports-admin.js  — shrine: prohlížeč hlášení (edge fn list-reports)
-runar-voice-admin.js    — shrine: záložka VOICE, stav ElevenLabs (edge fn voice-usage)
-runar-testers-admin.js  — shrine: záložka TESTERS, účty testerů a týmu — čtení, Asky, hlasy, cena (edge fn voice-usage {accounts})
-runar-payback-admin.js  — shrine: záložka PAYBACK, kalkulačka návratnosti (čte tabulky RUNAR_PRICING.md)
-runar-help.html · runar-privacy.html — statické stránky (návod, zásady soukromí)
-runar-reader.html     — produkční app
-runar-reader.css      — styly
-runar-shrine.html     — admin app      ← Edit tool OK pro HTML
-sw.js                 — Service Worker (auto-bump via git hook · hooks/pre-commit.py)
-runar-tree-prod.js    — strom v appce (GENEROVANÉ build_tree_production.py, CODE-tree, needitovat)
+runar-reports-admin.js — shrine: prohlížeč hlášení (edge fn list-reports)
+runar-voice-admin.js — shrine: záložka VOICE, stav ElevenLabs (edge fn voice-usage)
+runar-testers-admin.js — shrine: záložka TESTERS, účty testerů a týmu — čtení, Asky, hlasy, cena (edge fn voice-usage {accounts})
+runar-payback-admin.js — shrine: záložka PAYBACK, kalkulačka návratnosti (čte tabulky RUNAR_PRICING.md)
+runar-help.html · runar-privacy.html — návod, zásady soukromí
+runar-reader.html — produkční app
+runar-reader.css — styly
+runar-shrine.html — admin app
+sw.js — Service Worker (auto-bump via git hook · hooks/pre-commit.py)
+runar-tree-prod.js — strom v appce (GENEROVANÉ build_tree_production.py, CODE-tree, needitovat)
 ```
 
 
@@ -58,7 +59,7 @@ runar-tree-prod.js    — strom v appce (GENEROVANÉ build_tree_production.py, C
 runar-adresa.js → vendor/supabase.min.js → runar-config.js → [reader: runar-client-errors.js] → runar-runes.js → [reader: runar-names.js → runar-names-registry.js] → runar-translations.js → runar-character.js
 → runar-utils.js → runar-svgs.js → [reader: runar-runakort.js → runar-znacka.js]
 → [reader]: runar-svicka.js → runar-journal.js → runar-tree.js
-            → runar-auth.js → runar-reading.js → runar-app.js
+            → runar-auth.js → runar-reading.js → runar-app.js → runar-pohyb.js
             → runar-verze.js → runar-reporter.js → runar-rune-popup.js → runar-helper.js → runar-runa-dne.js
 [jen kdo strom vidí, dynamicky z runar-tree.js]: tree-lab-trunk-composer/runar-trunk.js → tree-lab-branch-composer/runar-branch.js
             → runar-tree-prod.js

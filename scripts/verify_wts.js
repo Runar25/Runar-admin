@@ -47,12 +47,15 @@ const srv = http.createServer((req, res) => {
 
   // Let karty: vzorky středu a šířky (setTimeout, ne rAF — ten v pozadí stojí) a text popisku na konci.
   const zavri = (doKolekce) => ev(`(async () => {
-    const card = document.getElementById('wts-card'), lbl = document.getElementById('read-guide-lbl'), m = document.getElementById('wts-modal');
+    // 2026-12-26: okno je na Rúnarově obrazovce → letí do šipky pod lištou; „How a reading works“ se rozsvítí, až člověk přijde na čtení
+    const card = document.getElementById('wts-card'), lbl = document.getElementById('read-guide-lbl'), sip = document.querySelector('#nav-sipka svg'), m = document.getElementById('wts-modal');
     const b0 = card.getBoundingClientRect(), vz = [];
     closeWhereToStart(${doKolekce ? 'true' : 'false'});
     for (let i = 0; i < 30; i++) { await new Promise(r => setTimeout(r, 50)); const b = card.getBoundingClientRect();
       vz.push({ x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, open: m.classList.contains('open') }); }
-    const rg = document.createRange(); rg.selectNodeContents(lbl); const tr = rg.getBoundingClientRect();
+    const tr = sip.getBoundingClientRect(), odkud = activeAppTab;
+    let glow = false; if (!${doKolekce ? 'true' : 'false'}) { showAppTab('reading'); for (let i = 0; i < 20 && !glow; i++) { await new Promise(r => setTimeout(r, 60)); glow = lbl.classList.contains('svice'); } }
+    const lr = lbl.getBoundingClientRect();
     const cil = { x: tr.left + tr.width / 2, y: tr.top + tr.height / 2, w: tr.width };
     const d = (p) => Math.hypot(p.x - cil.x, p.y - cil.y);
     const zive = vz.filter(p => p.open);
@@ -62,8 +65,8 @@ const srv = http.createServer((req, res) => {
     return { d0: Math.round(d({ x: b0.left + b0.width / 2, y: b0.top + b0.height / 2 })), dy0: Math.round(Math.abs(b0.top + b0.height / 2 - cil.y)),
              dMin: nejbliz ? Math.round(d(nejbliz)) : null,
              w0: Math.round(b0.width), wMin: zive.length ? Math.round(Math.min.apply(null, zive.map(p => p.w))) : null,
-             zavreno: !m.classList.contains('open'), glow: lbl.classList.contains('svice'), seen: localStorage.getItem('runar_wts_seen'),
-             cilVidet: tr.top > 0 && tr.bottom < innerHeight, tab: activeAppTab };
+             zavreno: !m.classList.contains('open'), glow: glow, odkud: odkud, seen: localStorage.getItem('runar_wts_seen'),
+             cilVidet: tr.top > 0 && tr.bottom < innerHeight && lr.width > 0 && lr.top > 0 && lr.bottom < innerHeight, tab: activeAppTab };
   })()`);
 
   for (const [jm, sirka, vyska, mobil] of [['telefon', 390, 844, true], ['počítač', 1280, 800, false]]) {
@@ -82,9 +85,9 @@ const srv = http.createServer((req, res) => {
     ok(jm + ' (A) islandsky: přepnutí jazyka přepíše i otevřené okno', isT && isT.ok, JSON.stringify(isT));
     // (B) „Later“ → let k popisku
     const b = await zavri(false);
-    ok(jm + ' (B) karta letí k textu „How a reading works“ a zmenšuje se', b && b.dMin !== null && b.dMin < b.d0 * 0.5 && b.wMin < b.w0 * 0.7 && b.d0 > 80 && b.dy0 > 50,
+    ok(jm + ' (B) karta letí do šipky pod lištou a zmenšuje se', b && b.dMin !== null && b.dMin < b.d0 * 0.5 && b.wMin < b.w0 * 0.7 && b.d0 > 80 && b.dy0 > 50,
        JSON.stringify({ d0: b && b.d0, dy0: b && b.dy0, dMin: b && b.dMin, w0: b && b.w0, wMin: b && b.wMin }));
-    ok(jm + ' (B) okno zmizí, popisek se rozzáří a je vidět, appka si to pamatuje', b && b.zavreno && b.glow && b.cilVidet && b.seen === '1', JSON.stringify(b));
+    ok(jm + ' (B) okno zmizí, „How a reading works“ se rozzáří po příchodu na čtení, appka si to pamatuje', b && b.zavreno && b.glow && b.cilVidet && b.seen === '1', JSON.stringify(b));
     // (C) další načtení — okno už není
     await nacti(); await sleep(2600);
     const c = await ev(`document.getElementById('wts-modal').classList.contains('open')`);
@@ -100,13 +103,13 @@ const srv = http.createServer((req, res) => {
   await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await ev(`(() => { try { localStorage.removeItem('runar_wts_seen'); } catch (e) {} })()`); await nacti(); await sleep(2600);
   const e = await zavri(false);
-  ok('(E) vypnuté animace: okno zmizí hned, bez letu, popisek se rozzáří a je vidět', e && e.zavreno && e.glow && e.cilVidet && (e.dMin === null || e.dMin >= e.d0 * 0.9), JSON.stringify(e));
+  ok('(E) vypnuté animace: okno zmizí hned, bez letu, „How a reading works“ se rozzáří po příchodu na čtení', e && e.zavreno && e.glow && e.cilVidet && (e.dMin === null || e.dMin >= e.d0 * 0.9), JSON.stringify(e));
   ok('bez výjimek v appce', !exc.length, exc.map(x => (x.exception && x.exception.description || x.text || '').split('\n')[0]).join(' | ').slice(0, 300));
 
   const dialogy = poj.hotovo();
   ok('stránka neotevřela dialog (sám potvrzen, jinak by kontrolu zablokoval)', !dialogy.length, dialogy.join(' · '));
   for (const r of res) console.log(r);
   const zle = res.filter(r => r.startsWith('FAIL')).length;
-  console.log(zle ? '\n' + zle + ' selhalo' : '\nOK  „Where to start“: jednou, EN i IS, let do „How a reading works“ na telefonu i počítači, Kolekce, bez animací');
+  console.log(zle ? '\n' + zle + ' selhalo' : '\nOK  „Where to start“: jednou, EN i IS, let do šipky na telefonu i počítači, Kolekce, bez animací');
   konec(zle ? 1 : 0);
 })().catch(e => { console.log('FAIL  běh kontroly: ' + (e && e.message)); process.exit(1); });

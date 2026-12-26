@@ -1295,7 +1295,7 @@ function kamenUctuOziv(svg, ms) {
   svg._ozivT = setTimeout(function () { svg.classList.remove('zivy'); }, ms || 5000);
 }
 
-// ── PROUŽEK POD HERO (#hero-down) — appka i web therunekeeper.com ─────────────
+// ── PROUŽEK POD HERO (#hero-down) — od 2026-12-26 jen web therunekeeper.com; appka má pohyb do stran (runar-pohyb.js) ─────────────
 // Od 2026-10-26 tady, ne v runar-app.js: web načítá jen runar-utils.js (owner 2026-10-26 přes CODE-web: „chci pro therunekeeper.com
 // mobil stejnou lištu s posuvníkem jako je v runar app“). Na stránce bez #hero-down (shrine) posluchač nic nedělá.
 // Prvek: <button class="hero-down" id="hero-down" onclick="scrollToReading()">; cíl dolů = hned pod lepkavou .topbar.
@@ -1313,7 +1313,6 @@ function _heroDownNahoru() {
 function _heroDownStav() {
   var p = document.getElementById('hero-down');
   if (!p) return;
-  if (typeof _heroDownMimoStav === 'function') _heroDownMimoStav();   // appka: proužek v jiné záložce (runar-app.js, 2026-11-03)
   var nahoru = _heroDownNahoru();
   if (p.classList.contains('nahoru') === nahoru) return;
   p.classList.toggle('nahoru', nahoru);
@@ -1322,20 +1321,6 @@ function _heroDownStav() {
 function scrollToReading() {
   var p = document.getElementById('hero-down');
   if (!p) return;
-  // V jiné záložce appky (web záložky nemá) proužek vrací na začátek TÉ záložky — 2026-11-03, hlášení be8d2237, owner „5. a“. Od 2026-10-28
-  // (47b63e3f) přepínal do čtení k Rúnarovi; owner: „Skočí na úvodní stránku runara“, chtěl totéž, co dělá ve čtení.
-  if (typeof activeAppTab !== 'undefined' && activeAppTab !== 'reading') {
-    var _klid = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // 2026-11-19 (hlášení 6c8f52d0): na začátku záložky by posun nahoru nic neudělal — pak ke čtení, k Rúnarovi (fotka nahoře).
-    // showAppTab('reading') drží 0,8 s záložky na místě, než fotka doroste (hlášení 6deb9bb3) — posun až po něm.
-    if ((window.pageYOffset || 0) < 8 && typeof showAppTab === 'function') {
-      showAppTab('reading');
-      setTimeout(function () { window.scrollTo({ top: 0, behavior: _klid ? 'auto' : 'smooth' }); }, 820);
-      return;
-    }
-    window.scrollTo({ top: 0, behavior: _klid ? 'auto' : 'smooth' });
-    return;
-  }
   var lista = document.querySelector('.topbar');
   var cil = _heroDownNahoru() ? 0 : p.getBoundingClientRect().top + window.pageYOffset - (lista ? lista.offsetHeight : 0);
   var bezPohybu = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

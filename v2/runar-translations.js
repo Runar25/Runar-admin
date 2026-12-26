@@ -207,6 +207,8 @@ const UI_TEXT = {
     voice_btn_loading: 'ᚢ RÚNAR IS SPEAKING…',
     voice_btn_regen:   'ᚢ REGENERATE VOICE',
     voice_btn_done:    '♪ RÚNAR HAS SPOKEN',
+    aa_size: 'Text size', aa_line: 'Line spacing', aa_reset: 'Reset', aa_done: 'Done',   // „Aa“ (runar-pohyb.js, 2026-12-26)
+    nav_menu: 'Menu', nav_prev: 'Previous screen', nav_next: 'Next screen', nav_pin: 'Pin the menu', nav_unpin: 'Unpin the menu',   // řádek se šipkou, jen pro čtečku a nápovědu myši
     voice_player_lbl:  'RÚNAR SPEAKS',   // 2026-10-29 bez ♪ (owner „odeber notu“ — nota je hned pod nadpisem v přehrávači)
 
     spread3_mode_single:      "SINGLE RUNE",
@@ -361,7 +363,6 @@ const UI_TEXT = {
     hero_quote:         '"The runes do not predict your fate.<br>They show where to look."',
     hero_down_aria:     'Scroll down to the reading',   // 2026-10-09: proužek pod hero (#hero-down), jen pro čtečku obrazovky
     hero_up_aria:       'Back up to Rúnar',             // 2026-10-09: týž proužek u horní lišty (šipka nahoru)
-    hero_top_aria:      'Back to the top of the page',  // 2026-11-03: týž proužek v ostatních záložkách (be8d2237) — na začátek té stránky
     greet_hello:        'Good to see you.',   // 2026-10-10: bez jména (hlášení 26cac032) — jméno stojí vedle v liště
     greet_again:        'Good to see you again.',
     tester_suffix:        '(tester)',
@@ -823,6 +824,8 @@ const UI_TEXT = {
     voice_btn_loading: 'ᚢ RÚNAR TALAR…',
     voice_btn_regen:   'ᚢ ENDURGERA RÖDD',
     voice_btn_done:    '♪ RÚNAR HEFUR TALAÐ',
+    aa_size: 'Leturstærð', aa_line: 'Línubil', aa_reset: 'Endurstilla', aa_done: 'Lokið',   // korpus 139×, 424×, 600×
+    nav_menu: 'Valmynd', nav_prev: 'Fyrri skjár', nav_next: 'Næsti skjár', nav_pin: 'Festa valmyndina', nav_unpin: 'Losa valmyndina',
     voice_player_lbl:  'RÚNAR TALAR',
 
     // Ritual names — change here, reflects everywhere
@@ -972,7 +975,6 @@ const UI_TEXT = {
     hero_quote:         '"Rúnirnar spá ekki fyrir um örlög þín.<br>Þær sýna hvert á að líta."',
     hero_down_aria:     'Niður að lestrinum',   // 2026-10-09: „niður að“ + þgf. (korpus „niður að“ 26 390, „að lestrinum“ 127); jen pro čtečku
     hero_up_aria:       'Aftur upp til Rúnars', // 2026-10-09: korpus „aftur upp“ 20 637, „til Rúnars“ 155 (til + ef.)
-    hero_top_aria:      'Aftur efst á síðuna',  // 2026-11-03: korpus „efst á síðuna“ 91 (pohyb, á + þf.), „aftur efst á“ 27; Greynir OK
     greet_hello:        'Það er gaman að sjá þig.',
     greet_again:        'Það er gaman að sjá þig aftur.',
     tree_reveal_btn:    'OPINBERA L\u00cdFSR\u00daNUNA',

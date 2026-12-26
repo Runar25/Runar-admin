@@ -380,6 +380,13 @@ function setLang(l) {
   // Silently keep any existing reading's cached text on the current language so a
   // later return to the reading tab is consistent (no credit spent, no modal).
   if (readerRune && readerTexts[l]) showCachedReading(l);
+  // 2026-12-26: čtení zůstává i po odchodu na jinou obrazovku. Přepne-li tam člověk jazyk a čtení v něm není, vrátí se formulář (jako do té
+  // doby při každém odchodu) — hlas a Ask by jinak pracovaly s textem v jiném jazyce, než ve kterém appka mluví. Uložené čtení je v deníku.
+  else if (activeAppTab !== 'reading' && Object.keys(readerTexts).length) {
+    _resetReadingTab();
+    document.getElementById('reader-rune-card').style.display = 'none';
+    document.getElementById('reader-setup').style.display = 'block';
+  }
   if (document.getElementById('reader-rune-card').style.display !== 'none') buildGrid();
   // Refresh collection if open
   if (activeAppTab === 'collection') {
@@ -513,8 +520,14 @@ function showTopbarGreeting() {
   el.textContent = msg;
   // 2026-10-28 (owner: „jméno může být jakékoli délky“): na telefonu dlouhé jméno pozdrav smrskne na „G…“ nalepené na RÚNAR —
   // nevejde-li se celý, neukáže se (jméno vedle stojí tak jako tak).
-  setTimeout(() => { if (el.scrollWidth <= el.clientWidth + 1) el.classList.add('show'); }, DELAY_TOAST_IN);
-  setTimeout(() => el.classList.remove('show'), DURATION_TOAST);
+  // 2026-12-26 (DECISIONS 2026-12-26 (2)): po dobu pozdravu mu nápis RÚNAR uvolní místo, měří se až bez něj — jinak se islandský pozdrav
+  // na 360 a 390 px neukázal nikdy.
+  const lista = el.closest('.topbar');
+  setTimeout(() => {
+    lista.classList.add('zdravi');
+    if (el.scrollWidth <= el.clientWidth + 1) el.classList.add('show'); else lista.classList.remove('zdravi');
+  }, DELAY_TOAST_IN);
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => lista.classList.remove('zdravi'), 700); }, DURATION_TOAST);
 }
 
 // 2026-10-09 (KUKY): showHeroGreeting pryč — pozdrav pod Rúnarem opakoval ten z horní lišty (showTopbarGreeting) a odsouval
@@ -903,17 +916,15 @@ function openSidePanel() {
 // simply tell the truth“, „The stones have been keeping something for you“) — proti citátu o řádek níž i proti RUNAR_DESIGN
 // „zrcadlo, ne orákulum“; přepsány. IS „tilbúinn“ (jen mužský rod) nahrazeno „þegar þér hentar“.
 let _heroPhrase = null;
-// Proužek #hero-down (_heroDownNahoru, _heroDownStav, scrollToReading, posluchač scrollu) bydlí od 2026-10-26 v runar-utils.js —
-// sdílí ho web therunekeeper.com (owner: „stejnou lištu s posuvníkem jako je v runar app“).
 // Posune stránku tak, aby horní (nebo spodní) hrana prvku stála hned pod lepkavou lištou. 2026-10-13 (hlášení ownera c68119ac,
 // 1e562586): popis runy v Kolekci přistával dolů a po Begin ležela obrazovka na konci mřížky run — první runy mimo dohled.
 // Jeden pomocník pro všechna taková místa; bez animace, když si to systém nepřeje (jako scrollToReading).
 function _posunPodListu(el, spodniHrana, mezera) {
-  if (!el) return;
-  var lista = document.querySelector('.topbar'), r = el.getBoundingClientRect();
-  _posunNa((spodniHrana ? r.bottom : r.top) + window.pageYOffset - (lista ? lista.offsetHeight : 0) - (mezera || 0));
+  if (!el || !el.getClientRects().length) return;   // 2026-12-26: prvek na jiné obrazovce (člověk odešel, čtení doběhlo) stránkou nehýbe
+  var r = el.getBoundingClientRect();
+  _posunNa((spodniHrana ? r.bottom : r.top) + window.pageYOffset - _podListou() - (mezera || 0));
 }
-// Úplně nahoru (Start over — owner 2026-10-13: „start over nahoře u fotky“). Jeden posun pro oba pomocníky, ať ohled na
+// Úplně nahoru (Start over). Jeden posun pro oba pomocníky, ať ohled na
 // prefers-reduced-motion nestojí dvakrát.
 function _posunNa(y) {
   var klid = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1073,9 +1084,9 @@ function updateUIText() {
   setText('ai-note', t('ai_note'));
   _zalozka('reading');      // 2026-10-10: záložky a nadpis z UI_TEXT (ráčna ㉸); 2026-10-19 s kreslenou ikonou (_zalozka)
   _zalozka('collection');
-  _zalozka('tree');
   _zalozka('liferune');
   _zalozka('runeday');
+  if (typeof navKresli === 'function') navKresli();   // řádek se šipkou: název obrazovky a popisky (runar-pohyb.js)
   setText('rod-about', t('rod_about')); setText('rod-pane-btn', t('rod_btn'));   // záložka runy dne — statické texty (§14)
   _wtsPaint();   // okno „Where to start“ — statické texty (§14), přepnutí jazyka je přepíše i v otevřeném okně
   setText('hero-eyebrow',    t('hero_eyebrow'));
@@ -1090,8 +1101,6 @@ function updateUIText() {
   var heroQ = document.getElementById('hero-quote'), heroQm = document.getElementById('hero-quote-m');
   if (heroQ) heroQ.innerHTML = t('hero_quote');
   if (heroQm) heroQm.innerHTML = t('hero_quote').replace(/<br\s*\/?>/gi, ' ');
-  var heroDown = document.getElementById('hero-down');
-  if (heroDown) _heroDownMimoStav();   // popisek proužku pro čtečku podle záložky a směru (2026-11-03)
   // reader-card1-lbl and reader-note are set by _updateReadingForm() — not here
   _updateDobLabel();
   _updateAreaSeekLabels();
@@ -1157,104 +1166,30 @@ function updateUIText() {
 }
 
 // ─── APP TABS ────────────────────────────────────────────
-let activeAppTab = 'reading';
-
-// 2026-10-28 (hlášení 47b63e3f): proužek #hero-down zůstane i v ostatních záložkách, když už ukazoval nahoru (člověk sjel dolů) — týž prvek
-// se přestěhuje do #hero-down-mimo za sekcí s fotkou (ta se v jiných záložkách sbalí) a při návratu do čtení zpět.
-var _heroDownZustane = false;
-function _heroDownPresun(pred, tab) {
-  var p = document.getElementById('hero-down'), hero = document.getElementById('reader-hero'), mimo = document.getElementById('hero-down-mimo');
-  if (!p || !hero || !mimo) return;
-  // ve čtení směr šipky až po showAppTab: ten fotku rozbalí a stránku posune až po tomhle volání
-  if (tab === 'reading') { if (p.parentNode !== hero) hero.appendChild(p); setTimeout(_heroDownMimoStav, 0); }
-  else {
-    if (pred === 'reading') _heroDownZustane = typeof _heroDownNahoru === 'function' && _heroDownNahoru();
-    if (p.parentNode !== mimo) mimo.appendChild(p);
-  }
-  _heroDownMimoStav(tab);   // tab předán: showAppTab volá tohle dřív, než nastaví activeAppTab
-}
-// 2026-11-03 (hlášení be8d2237, owner „5. a“): v jiné záložce stojí proužek přilepený pod horní lištou (#hero-down-mimo je sticky) a ťuknutí
-// vrátí na začátek TÉ záložky (scrollToReading v runar-utils.js) — do té doby přepnul do čtení k Rúnarovi a owner chtěl, aby dělal „to stejné
-// co dělá v případě rune reading“. Vidět je, když zůstal ze čtení (2026-10-28 — pak drží místo nad záložkami jako dřív), nebo když je stránka
-// sjetá o víc než 120 px — tehdy leží PŘES obsah (.nad = výška 0), ať jeho objevení nic neposune.
-function _heroDownMimoStav(tab) {
-  var p = document.getElementById('hero-down'), mimo = document.getElementById('hero-down-mimo');
-  if (!p || !mimo) return;
-  var jinde = (tab || activeAppTab) !== 'reading', lista = document.querySelector('.topbar');
-  mimo.style.top = (lista ? lista.offsetHeight : 0) + 'px';
-  mimo.classList.toggle('nad', jinde && !_heroDownZustane);
-  mimo.classList.toggle('videt', jinde && (_heroDownZustane || (window.pageYOffset || 0) > 120));
-  // ve čtení směr podle polohy hned — po návratu z jiné záložky by bez posunu stránky zůstala šipka nahoru
-  p.classList.toggle('nahoru', jinde || _heroDownNahoru());
-  p.setAttribute('aria-label', t(jinde ? 'hero_top_aria' : p.classList.contains('nahoru') ? 'hero_up_aria' : 'hero_down_aria'));
-}
+// Rúnar je od 2026-12-26 vlastní obrazovka 'runar' (DECISIONS 2026-12-26 (2)), appka na ní začíná. Cestu mezi obrazovkami (posun, šipka,
+// nabídka) vlastní runar-pohyb.js; tady je samotné přepnutí. 'tree' zůstává jen v kódu, nevede k němu nic (treeVisibleFor).
+let activeAppTab = 'runar';
 function showAppTab(tab) {
-  var _predTab = activeAppTab;
-  if (_predTab !== tab) svickaZtisVse();   // hlas se při přepnutí záložky zastaví (owner 2026-10-29, runar-svicka.js)
-  _heroDownPresun(_predTab, tab);
+  if (_tah) _navUklid();   // rozjetý posun do stran končí: jinak by po chvíli dojel a přepsal obrazovku, kterou právě otevřelo něco jiného
+  if (activeAppTab !== tab) svickaZtisVse();   // hlas se při přepnutí záložky zastaví (owner 2026-10-29, runar-svicka.js)
   activeAppTab = tab;
-  document.getElementById('apane-reading').style.display    = tab === 'reading'    ? 'block' : 'none';
-  document.getElementById('apane-collection').style.display = tab === 'collection' ? 'block' : 'none';
-  document.getElementById('apane-journal').style.display    = tab === 'journal'    ? 'block' : 'none';
-  document.getElementById('apane-tree').style.display       = tab === 'tree'       ? 'block' : 'none';
-  var _plr = document.getElementById('apane-liferune');
-  if (_plr) _plr.style.display = tab === 'liferune' ? 'block' : 'none';
-  var _prd = document.getElementById('apane-runeday');
-  if (_prd) _prd.style.display = tab === 'runeday' ? 'block' : 'none';
-  document.getElementById('atab-reading').classList.toggle('active',    tab === 'reading');
-  document.getElementById('atab-collection').classList.toggle('active', tab === 'collection');
-  document.getElementById('atab-journal').classList.toggle('active',    tab === 'journal');
-  document.getElementById('atab-tree').classList.toggle('active',       tab === 'tree');
-  var _tlr = document.getElementById('atab-liferune');
-  if (_tlr) _tlr.classList.toggle('active', tab === 'liferune');
-  var _trd = document.getElementById('atab-runeday');
-  if (_trd) _trd.classList.toggle('active', tab === 'runeday');
-  if (tab === 'collection') {
-    document.getElementById('reader-hero').classList.add('hidden');
-    loadCollection();
-    window.scrollTo(0, 0);   // okamžitě, ne plynule — hlášení 51efe091 (2026-10-27)
-  } else if (tab === 'runeday') {   // runa dne (2026-11-18): obsah kreslí runar-runa-dne.js, tady jen jako ostatní záložky
-    document.getElementById('reader-hero').classList.add('hidden');
-    window.scrollTo(0, 0);
-  } else if (tab === 'liferune') {
-    // Stavy zivotni runy ridi dal `updateTreeTab()` — prvky se presunuly v DOM, ale
-    // funkce je hleda pres getElementById, takze ji to nevadi (2026-09-11).
-    document.getElementById('reader-hero').classList.add('hidden');
-    updateTreeTab();
-    window.scrollTo(0, 0);   // okamžitě, ne plynule — hlášení 51efe091 (2026-10-27)
-  } else if (tab === 'tree') {
-    document.getElementById('reader-hero').classList.add('hidden');
-    updateTreeTab();
-    window.scrollTo(0, 0);   // okamžitě, ne plynule — hlášení 51efe091 (2026-10-27)
-  } else if (tab === 'journal') {
-    document.getElementById('reader-hero').classList.add('hidden');
+  document.body.classList.toggle('jen-runar', tab === 'runar');
+  ['reading', 'collection', 'journal', 'tree', 'liferune', 'runeday'].forEach(function (k) {
+    var p = document.getElementById('apane-' + k), z = document.getElementById('atab-' + k);
+    if (p) p.style.display = tab === k ? 'block' : 'none';
+    if (z) { z.classList.toggle('active', tab === k); if (tab === k) z.setAttribute('aria-current', 'page'); else z.removeAttribute('aria-current'); }
+  });
+  nabidka(false); navKresli(); _aaStav();
+  // Rozdělané i hotové čtení na obrazovce zůstává (owner 2026-12-26 „to je super!“): do té doby ho návrat do záložky smazal. Nové = START OVER.
+  if (tab === 'reading') { if (typeof _updateReadingForm === 'function') _updateReadingForm(); _pokynyVeCteni(); }
+  else if (tab === 'collection') loadCollection();
+  // Stavy životní runy řídí updateTreeTab() — prvky se přesunuly v DOM, funkce je hledá přes getElementById (2026-09-11).
+  else if (tab === 'liferune' || tab === 'tree') updateTreeTab();
+  else if (tab === 'journal') {
     loadJournal();
-    window.scrollTo(0, 0);   // okamžitě, ne plynule — hlášení 51efe091 (2026-10-27)
     if (typeof _peroVDeniku === 'function') setTimeout(_peroVDeniku, 450);   // 2026-10-20: pero zapíše do knihy (owner „3 pero“)
-  } else {
-    // Owner request: reset stale spread output/label/mode to clean single on tab entry
-    if (typeof _resetReadingTab === 'function') _resetReadingTab();
-    // Restore hero only if no reading is in progress
-    // (2026-10-10 večer: výjimka pro mřížku návštěvníka `data-host` pryč spolu s _syncVisitorDraw — návštěvník má zase formulář.)
-    const inReading = document.getElementById('reader-output')?.style.display !== 'none'
-                   || document.getElementById('reader-rune-card')?.style.display !== 'none';
-    // 2026-10-22 (hlášení 6deb9bb3): fotka nad záložkami se vrací → stránka se posune o její výšku, ať záložky zůstanou na místě
-    // (do té doby obrazovka „skočila na Rúnarův profil“). Jen když fotka byla skrytá — při načtení appky se nehýbe nic.
-    var _hero = document.getElementById('reader-hero'), _zal = document.getElementById('atab-reading');
-    if (!inReading && _hero && _hero.classList.contains('hidden')) {
-      var _pred = _zal ? _zal.getBoundingClientRect().top : null;
-      _hero.classList.remove('hidden');
-      if (_zal && _pred !== null) {   // fotka na počítači roste 0,65 s (runar-reader.css .hero transition) → držet po celou dobu
-        var _t0 = Date.now();
-        (function _drz() {
-          var d = _zal.getBoundingClientRect().top - _pred; if (Math.abs(d) > 0.5) window.scrollBy(0, d);
-          if (Date.now() - _t0 < 800) requestAnimationFrame(_drz);
-        })();
-      }
-    } else if (!inReading && _hero) _hero.classList.remove('hidden');
-    // Update reading form mode/state when switching to reading tab
-    if (typeof _updateReadingForm === 'function') _updateReadingForm();
   }
+  window.scrollTo(0, 0);   // okamžitě, ne plynule — hlášení 51efe091 (2026-10-27)
 }
 
 // ─── COLLECTION ──────────────────────────────────────────
@@ -1264,6 +1199,9 @@ let activeCollRune = null;
 async function loadCollection() {
   const grid = document.getElementById('coll-grid');
   if (!grid) return;
+  // 2026-12-26: runy hned, nahrávky až z databáze — jinak by obrazovka při posunu do stran přijela prázdná a runy doskočily.
+  if (!Object.keys(collAudioMap).length) RUNES.forEach(r => { collAudioMap[r.n] = { en: [], is: [] }; });
+  _kresliKolekci();
 
   // Fetch audio availability — wrapped in try/catch so rune grid always renders
   let data = null;
@@ -1277,12 +1215,16 @@ async function loadCollection() {
     console.warn('Collection: audio fetch failed, rendering without audio markers', e);
   }
 
+  const bylaNahravka = !!(activeCollRune && collAudioMap[activeCollRune.n]?.[lang]?.length);
   collAudioMap = {};
   RUNES.forEach(r => { collAudioMap[r.n] = { en: [], is: [] }; });
   (data || []).forEach(row => {
     if (collAudioMap[row.rune_name]?.[row.lang]) collAudioMap[row.rune_name][row.lang].push(row);
   });
-
+  if (activeCollRune && !bylaNahravka) loadCollAudio(lang);   // otevřený popis runy: nahrávka dorazila až teď
+}
+function _kresliKolekci() {
+  const grid = document.getElementById('coll-grid');
   // ── Visitor gate: five runes unlocked ──
   // Banner i help.html slibovaly pět už dřív; brána pouštěla jednu. Owner 2026-08-15:
   // správně je PĚT. Jediné místo, kde brána žije (ověřeno grepem, §13 full-path).
@@ -1329,6 +1271,8 @@ async function loadCollection() {
     const activeCell = grid.querySelector(`[data-rune="${activeCollRune.n}"]`);
     if (activeCell) openCollDetail(activeCollRune, activeCell, true);
   }
+  // Na počítači stojí vysvětlení vedle mřížky (runar-reader.css .coll-dve): napoprvé první runa, ať vpravo není prázdno (2026-12-26 (3))
+  else if (_navSiroky()) openCollDetail(RUNES[0], grid.firstElementChild, true);
 }
 
 function openCollDetail(r, cell, skipScroll) {
@@ -1360,7 +1304,8 @@ function openCollDetail(r, cell, skipScroll) {
 
   // 2026-10-13 (hlášení ownera c68119ac): horní hrana rámečku popisu pod lištu — glyf a jméno runy hned vidět, dál se čte posunem dolů.
   // Do té doby block:'nearest' zarovnal popis dolů a člověk se musel vracet nahoru.
-  if (!skipScroll) _posunPodListu(det, false, 8);
+  // Od 1000 px stojí popis vedle mřížky: stránka se hne, jen když je jeho začátek schovaný pod lištou.
+  if (!skipScroll && (!_navSiroky() || det.getBoundingClientRect().top < _podListou())) _posunPodListu(det, false, 14);
 }
 
 // Navod pod statickou runou (KUKY 2026-09-23). Obsah se maluje z UI_TEXT pri otevreni a pri
@@ -1457,8 +1402,8 @@ function maybeShowWhereToStart() {
   var m = document.getElementById('wts-modal');
   if (!m || _wtsVidel() || m.classList.contains('open')) return;
   if (document.documentElement.classList.contains('uvod')) { setTimeout(maybeShowWhereToStart, 400); return; }   // až po úvodní obrazovce (2026-12-25)
-  // jen na obrazovce čtení (tam je „How a reading works“) a nikdy přes jiné okno (přihlášení, souhlas testera) — jinak to zkusí za chvíli
-  if (activeAppTab !== 'reading' || document.querySelector('.modal-overlay.open')) {
+  // jen na první (Rúnarově) obrazovce nebo ve čtení a nikdy přes jiné okno (přihlášení, souhlas testera) — jinak to zkusí za chvíli
+  if ((activeAppTab !== 'runar' && activeAppTab !== 'reading') || document.querySelector('.modal-overlay.open')) {
     if (++_wtsPokusu < 40) setTimeout(maybeShowWhereToStart, 1500);
     return;
   }
@@ -1466,8 +1411,23 @@ function maybeShowWhereToStart() {
   m.classList.add('open');
   var b = document.getElementById('wts-open'); if (b) b.focus();
 }
+var _wtsRozsvit = false, _navodCeka = false;
+// Co na čtení čeká, než na něj člověk poprvé přijde: rozsvícení „How a reading works“ a „?“ po okně Where to start, návod po prvním přihlášení.
+function _pokynyVeCteni() {
+  if (_wtsRozsvit) {
+    _wtsRozsvit = false;
+    var cil = document.getElementById('read-guide-lbl');
+    if (cil && typeof window.rozsvit === 'function') setTimeout(function () {
+      window.rozsvit(cil);
+      setTimeout(function () { var hb = document.getElementById('hb-btn'); if (hb && hb.getClientRects().length) window.rozsvit(hb); }, 4500);
+    }, 350);
+  }
+  if (_navodCeka) { _navodCeka = false; setTimeout(function () { if (!_papirOtevreny('guide')) toggleGuide(); }, 350); }
+}
 function closeWhereToStart(doKolekce) {
-  var m = document.getElementById('wts-modal'), card = document.getElementById('wts-card'), cil = document.getElementById('read-guide-lbl');
+  var m = document.getElementById('wts-modal'), card = document.getElementById('wts-card');
+  // 2026-12-26: na Rúnarově obrazovce letí okno do šipky pod lištou (hned nato se z ní poprvé rozbalí nabídka), ve čtení k „How a reading works“
+  var uRunara = activeAppTab === 'runar', cil = uRunara ? document.querySelector('#nav-sipka svg') : document.getElementById('read-guide-lbl');
   try { localStorage.setItem(WTS_KLIC, '1'); } catch (e) {}
   if (!m || !m.classList.contains('open')) return;
   var hotovo = false;
@@ -1477,22 +1437,21 @@ function closeWhereToStart(doKolekce) {
     if (card) { card.style.transform = ''; card.style.opacity = ''; }
     // 2026-10-19 (owner, DECISIONS 2026-10-19 (7)): svíčka C3 místo dvojího rozzáření; okno „by mělo ukázat i na helper“ — po popisku
     // „How a reading works“ se rozsvítí „?“ (4,5 s = délka nádechů). rozsvit žije v runar-helper.js (jedno místo pro všechna zvýraznění).
-    if (cil && typeof window.rozsvit === 'function') {
-      window.rozsvit(cil);
-      setTimeout(function () { var hb = document.getElementById('hb-btn'); if (hb) window.rozsvit(hb); }, 4500);
-    }
+    // 2026-12-26: „How a reading works“ i „?“ jsou na jiné obrazovce než Rúnar → rozsvítí se, až tam člověk přijde (_pokynyVeCteni).
+    _wtsRozsvit = true;
+    if (activeAppTab === 'reading') _pokynyVeCteni();
     if (doKolekce) setTimeout(function () { showAppTab('collection'); }, 600);
   };
   var klid = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!card || !cil || !cil.getBoundingClientRect().width) { dokonci(); return; }
   if (klid) {   // bez animací: žádný let ani plynulý posun — jen skok k popisku, ať je rozzáření vidět
     var rk = cil.getBoundingClientRect();
-    if (rk.top < 56 || rk.bottom > (window.innerHeight || 0) - 40) window.scrollTo(0, Math.max(0, window.scrollY + rk.top - (window.innerHeight || 0) * 0.2));
+    if (!uRunara && (rk.top < 56 || rk.bottom > (window.innerHeight || 0) - 40)) window.scrollTo(0, Math.max(0, window.scrollY + rk.top - (window.innerHeight || 0) * 0.2));
     dokonci(); return;
   }
   // Cíl = TEXT popisku, ne tlačítko přes celou šířku karty (s ním by měřítko vyšlo 1 a okno by se nezmenšilo).
   var cilText = function () {
-    try { var rg = document.createRange(); rg.selectNodeContents(cil); var tr = rg.getBoundingClientRect(); if (tr.width) return tr; } catch (e) {}
+    try { var rg = document.createRange(); if (uRunara) return cil.getBoundingClientRect(); rg.selectNodeContents(cil); var tr = rg.getBoundingClientRect(); if (tr.width) return tr; } catch (e) {}
     return cil.getBoundingClientRect();
   };
   var zasun = function () {
@@ -1508,7 +1467,7 @@ function closeWhereToStart(doKolekce) {
   // Cíl musí být vidět, jinak by zasunutí nikdo neviděl — na telefonu je „How a reading works“ pod Rúnarovou fotkou. A nesmí stát uprostřed
   // obrazovky: tam stojí okno, nebylo by kam letět (ověřeno v prohlížeči 2026-10-11) → popisek do horní třetiny.
   var r0 = cil.getBoundingClientRect(), vyska = window.innerHeight || 0, chci = vyska * 0.2;
-  if (r0.top < 56 || r0.top > vyska * 0.35) {
+  if (!uRunara && (r0.top < 56 || r0.top > vyska * 0.35)) {
     window.scrollTo({ top: Math.max(0, window.scrollY + r0.top - chci), behavior: 'smooth' });
     setTimeout(zasun, 550);
   } else zasun();
@@ -1526,7 +1485,8 @@ function _navodPoPrvnimPrihlaseni() {
   if (!zalozen || Date.now() - zalozen > 24 * 3600 * 1000) return;
   var w = document.getElementById('wts-modal');
   if (!_wtsVidel() || (w && w.classList.contains('open'))) return;
-  if (!_papirOtevreny('guide')) toggleGuide();
+  _navodCeka = true;
+  if (activeAppTab === 'reading') _pokynyVeCteni();   // jinak až člověk na čtení přijde (2026-12-26)
 }
 // Hlas rituálu (owner 2026-10-28: ♪ za „+“, přehrát může každý i návštěvník; nahrávka = varianta F, RUNAR_RITUAL_HLAS v configu).
 // 2026-10-29 (owner: „svíčka pro rituál bude kratší… stejně vysoká jako text“): týž přehrávač jako čtení (runar-svicka.js), malý, bez času.
@@ -1798,7 +1758,7 @@ function buildPills() {
 // obrazovku (dole v mřížce), dojede k ní — jinak by klepnutí zase nedělalo nic viditelného (důvod hlášky z 2026-10-12).
 function _kolekceZamek() {
   const n = document.getElementById('visitor-coll-notice'), b = document.getElementById('vcn-btn');
-  if (n) { const r = n.getBoundingClientRect(); if (r.top < 56 || r.bottom > (window.innerHeight || 0)) _posunPodListu(n, false, 8); }
+  if (n) { const r = n.getBoundingClientRect(); if (r.top < _podListou() || r.bottom > (window.innerHeight || 0)) _posunPodListu(n, false, 8); }
   if (b && typeof window.rozsvit === 'function') window.rozsvit(b);
 }
 // Klepnutí na zamčenou volbu ve formuláři (owner 2026-11-01, náhled teaserů body 3–4, docs/nahledy/2026-11-01-teasery.html): u voleb, kde
@@ -2186,26 +2146,10 @@ function _spText(id, v) {
   if (m && !/[\p{L}\p{N}]/u.test(m[1])) el.innerHTML = '<span class="sp-ik" aria-hidden="true">' + escapeHtml(m[1]) + '</span>' + escapeHtml(m[2]);
   else el.textContent = v;
 }
-// RÚNAR v liště = domů v appce: záložka čtení, nahoru k Rúnarovi (hlášení 228c8f1c).
+// RÚNAR v liště = domů v appce: Rúnarova obrazovka (hlášení 228c8f1c; vlastní obrazovka od 2026-12-26). Rozdělané čtení zůstává, kde bylo.
 function _domuAppky() {
   if (typeof closeSidePanel === 'function') closeSidePanel();
-  // 2026-10-31 (owner nad kartou tahu: „RÚNAR vlevo nahoře měl být home page, je to tak obyčejně všude“): z karty tahu (runa ještě
-  // nepromluvila, nic se neztratí) domů = Rúnarova fotka a formulář; vyplněné volby a otázka zůstávají, vytažené runy odejdou
-  // (_resetReadingTab ve showAppTab). Do té doby showAppTab kartu tahu nechal a fotku nevrátil — logo jen posunulo nahoru.
-  // Zakládací Norny ne: formulář tam není (_syncFoundingLock).
-  // Z hotového čtení taky domů (owner 2026-10-31 „11. ano“, i když čtení pro někoho jiného se neuloží). Výklad schovával už
-  // _resetReadingTab, ale hlas hrál dál nad formulářem: záložka zůstává 'reading', takže showAppTab hlas neztiší — tady ano.
-  var _rc = document.getElementById('reader-rune-card'), _ro = document.getElementById('reader-output');
-  var _vyklad = _ro && _ro.style.display !== 'none';
-  if (_rc && (_vyklad || _rc.style.display !== 'none') && !(typeof _foundingPending !== 'undefined' && _foundingPending)) {
-    if (_vyklad && typeof svickaZtisVse === 'function') svickaZtisVse();
-    _rc.style.display = 'none';
-    document.getElementById('reader-setup').style.display = 'block';
-    setSt('st-reader', '');
-  }
-  showAppTab('reading');
-  var klid = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: 0, behavior: klid ? 'auto' : 'smooth' });
+  navJdi('runar');
 }
 // Kolik čtení zbývá — JEDNO místo pro kolečko v liště i nabídku pod jménem: Rune Seeker volné + kredity, předplatitel zbytek měsíce.
 // null = nevíme (profil se načítá) nebo účet čtení nepočítá.

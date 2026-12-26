@@ -466,10 +466,9 @@ function _treeStepWire(btn, d) {
 
 // Kdo vidí strom: záložku (runar-auth.js updateTabVisibility), kreslení (renderLivingTree) i nabídky, které do stromu vedou.
 // JEDNO místo (§18) — do 2026-10-11 stála táž podmínka zvlášť v záložce a v kreslení a nabídka založení by vedla do záložky,
-// kterou člověk nevidí. Dnes jen admin (KUKY 2026-10-11: „strom by testeři vidět neměli, aspoň zatím“).
-function treeVisibleFor() {
-  return !!(currentUser && typeof isAdmin === 'function' && isAdmin(currentUser.email));
-}
+// kterou člověk nevidí. 2026-12-26 nikdo, ani admin (owner: „strom muzeme ted odstanit z apky. ted s nim vubec nepocitam. mozna se vrati
+// v budoucnu.“, DECISIONS 2026-12-26 (1)). Kód stromu zůstává; návrat = vrátit sem podmínku a položku nabídky (atab-tree).
+function treeVisibleFor() { return false; }
 
 // Engine kresby stromu se načte AŽ tomu, kdo strom vidí (2026-10-22, owner „bod 3 … strom života“, DECISIONS 2026-10-22 (12)). Do té doby
 // ho reader načítal každému při startu a sw.js ho dával do precache (~263 kB), ačkoli strom vidí jen admin. Pořadí je povinné (CODE-tree):
@@ -1254,6 +1253,7 @@ function updateSidePanelLang() {
 async function startTreeFounding() {
   if (!currentUser || !_lifeRuneText || userTreeFounded) return;
   _foundingPending = true;
+  if (typeof _resetReadingTab === 'function') _resetReadingTab();   // předchozí výklad pryč (do 2026-12-26 to dělal showAppTab)
   if (typeof showAppTab === 'function') showAppTab('reading');
   if (typeof _setSpreadMode === 'function') _setSpreadMode('norns');
   // TAH ZAKLÁDACÍCH NOREN (2026-10-11, owner: „neukážou se runy“): mřížku run a čtenáře nastavuje startReading(), který se při
@@ -1265,7 +1265,6 @@ async function startTreeFounding() {
     name: (typeof userName !== 'undefined' && userName) || t('name_you'),
     lifeRune: _lifeRuneNum ? RUNES[_lifeRuneNum - 1] : null,
     area: '', seeking: '', intention: '', question: '' });
-  var _hero = document.getElementById('reader-hero'); if (_hero) _hero.classList.add('hidden');
   var _out = document.getElementById('reader-output'); if (_out) _out.style.display = 'none';
   if (typeof buildGrid === 'function') buildGrid();
   if (typeof _paintSpreadCost === 'function') _paintSpreadCost();

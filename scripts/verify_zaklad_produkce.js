@@ -4,7 +4,9 @@
 //
 // Proto kontrola běží v SKUTEČNÉM prohlížeči (Chrome / Edge bez okna, DevTools protokol přes vestavěný WebSocket — žádné balíčky):
 // appka z pracovního stromu na 127.0.0.1, čistý profil = návštěvník. Základ (rozšiřovat jen sem, jedno místo):
-//   · Rúnarova fotka (#reader-hero s runar-portrait, ne .hidden) · čtyři záložky (Lífsrúnin, Spá, Lestrar, Safn rúna)
+//   · Rúnarova fotka na Rúnarově obrazovce, kterou appka začíná · čtyři obrazovky v nabídce u šipky (Lífsrúnin, Spá, Lestrar, Safn rúna)
+//     2026-12-26 (DECISIONS 2026-12-26 (2), owner „10. ano.“): fotka má vlastní obrazovku a záložky se rozbalují ze šipky pod lištou — dřív
+//     stály obě nad formulářem. Základ zůstává: fotka je první, co člověk vidí, a každá obrazovka je na jedno ťuknutí ze šipky.
 //   · všech pět výkladů (Ein rún, Nornir, Áttaviti, Skeifa, Yggdrasil) · 25 run v mřížce tahu · 25 run v Safn rúna
 // Stavy: po načtení · po návratu do Spá z každé záložky · Start over (resetReader) · tah návštěvníka (startReading) ·
 // přepnutí jazyka v tahu i na začátku ·
@@ -83,10 +85,13 @@ const ZAKLAD = String.raw`(function (stav) {
   var hero = document.getElementById('reader-hero');
   var foto = hero && hero.querySelector('img[src*="runar-portrait"]');   // 2026-10-22: z repa (img/runar-portrait.webp), ne ze Supabase Storage
   if (!hero || !foto) ch.push(stav + ': Rúnarova fotka v HTML chybí');
-  else if (hero.classList.contains('hidden')) ch.push(stav + ': Rúnarova fotka skrytá (.hidden)');
-  ['atab-liferune', 'atab-reading', 'atab-journal', 'atab-collection'].forEach(function (id) { if (!vid(document.getElementById(id))) ch.push(stav + ': záložka ' + id + ' není vidět'); });
+  else if (activeAppTab === 'runar' && !vid(foto)) ch.push(stav + ': Rúnarova fotka skrytá');
+  if (!vid(document.getElementById('nav-sipka'))) ch.push(stav + ': šipka nabídky není vidět');
+  var bylaOtevrena = _navOte(); nabidka(true);
+  ['atab-liferune', 'atab-reading', 'atab-journal', 'atab-collection'].forEach(function (id) { if (!vid(document.getElementById(id))) ch.push(stav + ': záložka ' + id + ' není v nabídce vidět'); });
+  nabidka(bylaOtevrena);
   var karta = document.getElementById('reader-rune-card');
-  if (karta && getComputedStyle(karta).display !== 'none') {
+  if (activeAppTab === 'reading' && karta && getComputedStyle(karta).display !== 'none') {
     ['single', 'norns', 'kriz', 'horseshoe', 'yggdrasil'].forEach(function (m) { if (!vid(document.getElementById('mode-btn-' + m))) ch.push(stav + ': výklad mode-btn-' + m + ' není vidět'); });
     var n = document.querySelectorAll('#reader-grid .rb').length; if (n !== 25) ch.push(stav + ': mřížka tahu má ' + n + ' run, ne 25');
   }
@@ -141,16 +146,18 @@ async function main() {
       (await ev(ZAKLAD + '(' + JSON.stringify(popis) + ')')).forEach((c) => chyby.push(c));
     };
     await krok('po načtení', '');
+    if (await ev('activeAppTab') !== 'runar') chyby.push('appka nezačíná na Rúnarově obrazovce');
     for (const tab of ['liferune', 'journal', 'collection']) {
+      await krok('Rúnar po návratu z ' + tab, "showAppTab('" + tab + "'); await new Promise(function(r){setTimeout(r,500)}); showAppTab('runar');");
       await krok('Spá po návratu z ' + tab, "showAppTab('" + tab + "'); await new Promise(function(r){setTimeout(r,500)}); showAppTab('reading');");
     }
     await krok('Start over', 'resetReader();');
     // Návštěvník má formulář (2026-10-10 večer, 2a3f03b vráceno): výklady a 25 run v tahu se u něj ukážou až po „DRAW A RUNE“
-    // (startReading). Během tahu fotku schovává startReading záměrně — jako u přihlášeného, proto filtr.
+    // (startReading).
     const tahKrok = async (popis, js) => {
       await ev('(async function(){ ' + js + ' })()');
       await cekej(700);
-      (await ev(ZAKLAD + '(' + JSON.stringify(popis) + ')')).filter((c) => !/Rúnarova fotka skrytá/.test(c)).forEach((c) => chyby.push(c));
+      (await ev(ZAKLAD + '(' + JSON.stringify(popis) + ')')).forEach((c) => chyby.push(c));
     };
     await tahKrok('návštěvník: tah', 'resetReader(); startReading();');
     await tahKrok('tah po přepnutí jazyka', "setLang(lang === 'is' ? 'en' : 'is');");
@@ -165,7 +172,7 @@ async function main() {
     await krok('přihlášený: Spá', "currentUser = { id: 'smoke-zaklad', email: 'smoke@example.invalid' }; userTier = 'rune_seeker'; showAppTab('reading'); resetReader(); _applyTierDesc();");
     await ev("startReading(); 0");
     await cekej(500);
-    (await ev(ZAKLAD + '("přihlášený: tah")')).filter((c) => !/Rúnarova fotka skrytá/.test(c)).forEach((c) => chyby.push(c));   // tah přihlášeného fotku schovává záměrně (startReading)
+    (await ev(ZAKLAD + '("přihlášený: tah")')).forEach((c) => chyby.push(c));
     // 2026-10-28 (owner k tužce vpravo od jména: „tohle tě mělo napadnout samotného, že to není žádoucí … nekontroluješ si to po sobě?“):
     // otevření nabídky pod jménem nesmí v liště pohnout ničím, co tam už stojí (jméno, kolečko s počtem čtení, ☰, RÚNAR). Ověřoval jsem jen
     // to nové (tužka je vidět, animace běží), ne to, co se kolem ní posunulo. Měří se, co v liště vidíš (prvky bez vnořených prvků; obal se smí rozšířit), bez nabídky samé a bez tužky.
@@ -183,9 +190,12 @@ async function main() {
     if (!pohybSab.length) chyby.push('SAMOTEST: tužka v toku řádku (pozdrav nebo jméno při otevření uskočí) kontrola nepoznala — ' + JSON.stringify(pohybSab));
     await ev("(function(){ var tz = document.getElementById('topbar-tuzka'); tz.style.position = ''; tz.style.transform = ''; return 1; })()");
     // Samotest: kontrola musí poznat skryté Norny i skrytou fotku (jinak by mlčela, i kdyby byly pryč)
-    const sabot = await ev("(function(){ resetReader(); currentUser = null; startReading(); document.getElementById('mode-btn-norns').style.display = 'none'; document.getElementById('reader-hero').classList.add('hidden'); return 1; })()");
+    const sabot = await ev("(function(){ resetReader(); currentUser = null; startReading(); document.getElementById('mode-btn-norns').style.display = 'none'; return 1; })()");
     await cekej(300);
     const st = await ev(ZAKLAD + '("samotest")');
+    await ev("document.querySelector('#reader-hero img[src*=\"runar-portrait\"]').style.display = 'none'; showAppTab('runar'); 1");
+    st.push(...await ev(ZAKLAD + '("samotest")'));
+    await ev("document.querySelector('#reader-hero img[src*=\"runar-portrait\"]').style.display = ''; showAppTab('reading'); 1");
     if (!sabot || !st.some((c) => /mode-btn-norns/.test(c)) || !st.some((c) => /fotka skrytá/.test(c))) chyby.push('SAMOTEST: kontrola nepoznala skryté Norny nebo fotku — ' + JSON.stringify(st));
     // Samotest rozbalovačů (2026-10-27): zmenšené „+“ u How a reading works a ▾ jako znak písma musí kontrola poznat.
     await ev("(function(){ resetReader(); var st = document.createElement('style'); st.id = '__rozbSab'; st.textContent = '.guide-lbl::after{font-size:1em !important}.auth-user::after{clip-path:none !important}'; document.head.appendChild(st); var l = document.getElementById('auth-user-label'); if (l) l.style.display = 'block'; return 1; })()");
@@ -207,6 +217,6 @@ async function main() {
     console.log('FAIL  základ produkce: ' + chyby.length + ' vad — fotka, záložky, výklady a runy nesmí z appky zmizet a appka nesmí padat (KUKY 2026-10-10)');
     process.exit(1);
   }
-  console.log('OK    základ produkce v prohlížeči: fotka, 4 záložky, 5 výkladů, 25 run (tah i Safn rúna), žádná chyba JS za běhu — 11 stavů návštěvníka i přihlášeného, rozbalovače podle vzoru (+ 1,35×, ▾ kreslená), otevření nabídky pod jménem lištou nepohne, samotest chytá skryté Norny, fotku i chybu JS');
+  console.log('OK    základ produkce v prohlížeči: fotka, 4 obrazovky v nabídce, 5 výkladů, 25 run (tah i Safn rúna), žádná chyba JS za běhu — 14 stavů návštěvníka i přihlášeného, rozbalovače podle vzoru (+ 1,35×, ▾ kreslená), otevření nabídky pod jménem lištou nepohne, samotest chytá skryté Norny, fotku i chybu JS');
 }
 main().catch((e) => { console.log('FAIL  základ produkce: ' + e.message); process.exit(1); });

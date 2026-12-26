@@ -35,27 +35,37 @@ var _rodZnovu = false;
 var _rodMa = false;
 function _rodAdmin() { return !!(typeof currentUser !== 'undefined' && currentUser && isAdmin(currentUser.email)); }   // uživatel + den, pro který už se dnešní text hledal (ať se DB neptá při každém překreslení)
 
+// Tlačítko na Rúnarově obrazovce je jen do vytažení (hlášení 68d0ea5b, DECISIONS 2026-12-26 (2)); pak k runě dne vede posun a nabídka. Dokud se
+// dnešní text hledá v databázi, drží místo neviditelně, ať se kvůli odpovědi nic neposune a tlačítko jen neproblikne.
+var _rodHleda = false;
+function _rodTlacitko() {
+  _rodVid('rod', !_rodMa);
+  var el = document.getElementById('rod'); if (el) el.style.visibility = _rodHleda ? 'hidden' : '';
+}
 // Ukáže/skryje tlačítko podle přihlášení a přístupu; jednou za den a uživatele zkusí najít dnešní text.
 function _rodPaint() {
   var box = document.getElementById('rod');
   if (!box) return;
   if (!_rodVidet()) {
     _rodVid('rod', false); _rodVid('jtab', false); _rodVid('atab-runeday', false); rodDenikPrepni('readings'); _rodNacteno = ''; _rodMa = false;
-    if (typeof activeAppTab !== 'undefined' && activeAppTab === 'runeday') showAppTab('reading');   // odhlášení na záložce runy dne
+    if (typeof activeAppTab !== 'undefined' && activeAppTab === 'runeday') showAppTab('runar');   // odhlášení na záložce runy dne
+    if (typeof navKresli === 'function') navKresli();   // nabídka a kruh bez runy dne
     return;
   }
-  _rodVid('rod', true); _rodVid('jtab', true); _rodVid('atab-runeday', true);
+  _rodVid('jtab', true); _rodVid('atab-runeday', true); _rodTlacitko();
+  if (typeof navKresli === 'function') navKresli();
   if (!_rodSmi()) return;   // relace se obnovuje; _rodPaint přijde znovu s updateAuthUI
   var klic = currentUser.id + '|' + _rodDnes();
   if (_rodNacteno === klic) return;
   _rodNacteno = klic;
-  _rodMa = false;
+  _rodMa = false; _rodHleda = true; _rodTlacitko();
+  setTimeout(function () { if (_rodHleda) { _rodHleda = false; _rodTlacitko(); } }, 5000);   // databáze neodpovídá → tlačítko i tak
   _rodVid('rod-result', false);
   _rodVid('rod-pane-btn', true);
   _rodPushNacti();
   sb.from('rune_day').select('rune, text, lang').eq('user_id', currentUser.id).eq('den', _rodDnes()).maybeSingle()
-    .then(function (r) { var ma = !!(r && r.data && r.data.text); if (ma) { _rodUkaz(r.data.rune, r.data.text, r.data.lang); _rodJazyk(); } _rodZUpozorneni(ma); })
-    .catch(function () {});   // bez tabulky (než owner pustí SQL) zůstane tlačítko; server pak runu dne odmítne
+    .then(function (r) { var ma = !!(r && r.data && r.data.text); _rodHleda = false; if (ma) { _rodUkaz(r.data.rune, r.data.text, r.data.lang); _rodJazyk(); } _rodTlacitko(); _rodZUpozorneni(ma); })
+    .catch(function () { _rodHleda = false; _rodTlacitko(); });   // bez tabulky (než owner pustí SQL) zůstane tlačítko; server pak runu dne odmítne
 }
 
 // Kámen = glyf s popupem významu (runar-rune-popup.js: .rlbl-glyph + data-rune/data-kw, jako ve čtení). Hlas (zatím jen admin, owner
@@ -78,7 +88,7 @@ function _rodUkaz(runa, text, jazyk) {
     + '</div>'
     + (hlas ? '<button type="button" class="tree-tester-btn" onclick="rodZnovu()">' + escapeHtml(t('rod_reset')) + '</button>' : '');
   if (hlas) _rodHlasNapoj();
-  _rodMa = true;
+  _rodMa = true; _rodTlacitko();
   _rodVid('rod-pane-btn', false);
   _rodVid('rod-result', true);
 }

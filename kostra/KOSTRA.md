@@ -35,7 +35,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | spheres and images | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · how to write an image: `docs/postup-obraz.md` | STABLE | CODE-v4 (Rúnar V4) |
 | life rune | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · procedure: `docs/postup-zivotni-runa.md` · app today: `buildLifeRunePrompt` in `v2/runar-character.js`, one generated text, kept forever (`RUNAR_DESIGN.md` `Life Rune`) | MOVING | CODE-v4 (Rúnar V4) |
 | measuring, tests, blind readers (note: `docs/kostra/KOSTRA.md` is the generated overview of experiments, not this map) | `docs/eval/2026-11-26-v4-sfery/kostra-v4/mereni.md` · experiments: `docs/kostra/` · `docs/postup-agenti.md` · `docs/slepy-ctenar.md` | STABLE | all |
-| tree of life | `RUNAR_TREE.md` | STABLE | CODE-tree |
+| tree of life | `RUNAR_TREE.md` · not in the app since 2026-12-26 (`RUNAR_DECISIONS.md` 2026-12-26 (1)); the code stays | POSTPONED | CODE-tree |
 | tiers, credits, prices | numbers only in `v2/runar-config.js` · business: `RUNAR_PRICING.md` | STABLE | CODE-tune |
 | products (Rúnakort card, bundles) | `RUNAR_PRODUKTY.md` | STABLE | CODE-tune, CODE-web |
 | web therunekeeper.com | `web/` · numbers over time: `docs/monitor/site-a-web.md` | STABLE | CODE-web |

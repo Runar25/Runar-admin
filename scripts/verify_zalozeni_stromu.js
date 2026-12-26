@@ -76,6 +76,7 @@ const srv = http.createServer((req, res) => {
           intention: null, seeking: null, drawn_at: new Date().toISOString() }]); }
       return { text: 'Zakládací čtení: Urður, Verðandi, Skuld.', reading_id: mode === 'founding' ? 'fnd1' : 'x1', model: 'test' };
     };
+    treeVisibleFor = function () { return true; };   // 2026-12-26: strom v appce nikdo nevidí (DECISIONS 2026-12-26 (1)); kód zůstává a kontrola ho drží funkční
     showAppTab('tree'); updateTreeTab(); await new Promise(r => setTimeout(r, 100));
     const fc = document.getElementById('tree-founding-cta');
     return { fcta: fc && fc.style.display !== 'none', btn: (document.getElementById('tree-founding-btn') || {}).textContent };

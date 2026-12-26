@@ -1419,6 +1419,8 @@ const UI_TEXT = {
     voice_btn_loading: 'ᚢ RÚNAR IS SPEAKING…',
     voice_btn_regen:   'ᚢ REGENERATE VOICE',
     voice_btn_done:    '♪ RÚNAR HAS SPOKEN',
+    aa_size: 'Text size', aa_line: 'Line spacing', aa_reset: 'Reset', aa_done: 'Done',   // „Aa“ (runar-pohyb.js, 2026-12-26)
+    nav_menu: 'Menu', nav_prev: 'Previous screen', nav_next: 'Next screen', nav_pin: 'Pin the menu', nav_unpin: 'Unpin the menu',   // řádek se šipkou, jen pro čtečku a nápovědu myši
     voice_player_lbl:  'RÚNAR SPEAKS',   // 2026-10-29 bez ♪ (owner „odeber notu“ — nota je hned pod nadpisem v přehrávači)
 
     spread3_mode_single:      "SINGLE RUNE",
@@ -1573,7 +1575,6 @@ const UI_TEXT = {
     hero_quote:         '"The runes do not predict your fate.<br>They show where to look."',
     hero_down_aria:     'Scroll down to the reading',   // 2026-10-09: proužek pod hero (#hero-down), jen pro čtečku obrazovky
     hero_up_aria:       'Back up to Rúnar',             // 2026-10-09: týž proužek u horní lišty (šipka nahoru)
-    hero_top_aria:      'Back to the top of the page',  // 2026-11-03: týž proužek v ostatních záložkách (be8d2237) — na začátek té stránky
     greet_hello:        'Good to see you.',   // 2026-10-10: bez jména (hlášení 26cac032) — jméno stojí vedle v liště
     greet_again:        'Good to see you again.',
     tester_suffix:        '(tester)',
@@ -2035,6 +2036,8 @@ const UI_TEXT = {
     voice_btn_loading: 'ᚢ RÚNAR TALAR…',
     voice_btn_regen:   'ᚢ ENDURGERA RÖDD',
     voice_btn_done:    '♪ RÚNAR HEFUR TALAÐ',
+    aa_size: 'Leturstærð', aa_line: 'Línubil', aa_reset: 'Endurstilla', aa_done: 'Lokið',   // korpus 139×, 424×, 600×
+    nav_menu: 'Valmynd', nav_prev: 'Fyrri skjár', nav_next: 'Næsti skjár', nav_pin: 'Festa valmyndina', nav_unpin: 'Losa valmyndina',
     voice_player_lbl:  'RÚNAR TALAR',
 
     // Ritual names — change here, reflects everywhere
@@ -2184,7 +2187,6 @@ const UI_TEXT = {
     hero_quote:         '"Rúnirnar spá ekki fyrir um örlög þín.<br>Þær sýna hvert á að líta."',
     hero_down_aria:     'Niður að lestrinum',   // 2026-10-09: „niður að“ + þgf. (korpus „niður að“ 26 390, „að lestrinum“ 127); jen pro čtečku
     hero_up_aria:       'Aftur upp til Rúnars', // 2026-10-09: korpus „aftur upp“ 20 637, „til Rúnars“ 155 (til + ef.)
-    hero_top_aria:      'Aftur efst á síðuna',  // 2026-11-03: korpus „efst á síðuna“ 91 (pohyb, á + þf.), „aftur efst á“ 27; Greynir OK
     greet_hello:        'Það er gaman að sjá þig.',
     greet_again:        'Það er gaman að sjá þig aftur.',
     tree_reveal_btn:    'OPINBERA L\u00cdFSR\u00daNUNA',
@@ -3740,7 +3742,7 @@ function kamenUctuOziv(svg, ms) {
   svg._ozivT = setTimeout(function () { svg.classList.remove('zivy'); }, ms || 5000);
 }
 
-// ── PROUŽEK POD HERO (#hero-down) — appka i web therunekeeper.com ─────────────
+// ── PROUŽEK POD HERO (#hero-down) — od 2026-12-26 jen web therunekeeper.com; appka má pohyb do stran (runar-pohyb.js) ─────────────
 // Od 2026-10-26 tady, ne v runar-app.js: web načítá jen runar-utils.js (owner 2026-10-26 přes CODE-web: „chci pro therunekeeper.com
 // mobil stejnou lištu s posuvníkem jako je v runar app“). Na stránce bez #hero-down (shrine) posluchač nic nedělá.
 // Prvek: <button class="hero-down" id="hero-down" onclick="scrollToReading()">; cíl dolů = hned pod lepkavou .topbar.
@@ -3758,7 +3760,6 @@ function _heroDownNahoru() {
 function _heroDownStav() {
   var p = document.getElementById('hero-down');
   if (!p) return;
-  if (typeof _heroDownMimoStav === 'function') _heroDownMimoStav();   // appka: proužek v jiné záložce (runar-app.js, 2026-11-03)
   var nahoru = _heroDownNahoru();
   if (p.classList.contains('nahoru') === nahoru) return;
   p.classList.toggle('nahoru', nahoru);
@@ -3767,20 +3768,6 @@ function _heroDownStav() {
 function scrollToReading() {
   var p = document.getElementById('hero-down');
   if (!p) return;
-  // V jiné záložce appky (web záložky nemá) proužek vrací na začátek TÉ záložky — 2026-11-03, hlášení be8d2237, owner „5. a“. Od 2026-10-28
-  // (47b63e3f) přepínal do čtení k Rúnarovi; owner: „Skočí na úvodní stránku runara“, chtěl totéž, co dělá ve čtení.
-  if (typeof activeAppTab !== 'undefined' && activeAppTab !== 'reading') {
-    var _klid = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // 2026-11-19 (hlášení 6c8f52d0): na začátku záložky by posun nahoru nic neudělal — pak ke čtení, k Rúnarovi (fotka nahoře).
-    // showAppTab('reading') drží 0,8 s záložky na místě, než fotka doroste (hlášení 6deb9bb3) — posun až po něm.
-    if ((window.pageYOffset || 0) < 8 && typeof showAppTab === 'function') {
-      showAppTab('reading');
-      setTimeout(function () { window.scrollTo({ top: 0, behavior: _klid ? 'auto' : 'smooth' }); }, 820);
-      return;
-    }
-    window.scrollTo({ top: 0, behavior: _klid ? 'auto' : 'smooth' });
-    return;
-  }
   var lista = document.querySelector('.topbar');
   var cil = _heroDownNahoru() ? 0 : p.getBoundingClientRect().top + window.pageYOffset - (lista ? lista.offsetHeight : 0);
   var bezPohybu = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -71,21 +71,15 @@ function updateTabVisibility() {
   // Journal tab — always visible (Visitor sees gate inside)
   const journalTabBtn = document.getElementById('atab-journal');
   if (journalTabBtn) journalTabBtn.style.display = '';
-  // Tree tab — ADMINum. Strom neni hotovy a testeri ho mit nemaji (KUKY 2026-09-11);
-  // schovava se ZAMERNE jen ikona, ne cela cesta — testeri jsou znami lide.
-  // Brána bydlí v treeVisibleFor() (runar-tree.js) — jedno místo pro záložku, kreslení i nabídky založení (2026-10-11).
-  const treeTabBtn = document.getElementById('atab-tree');
-  if (treeTabBtn) treeTabBtn.style.display = (typeof treeVisibleFor === 'function' && treeVisibleFor()) ? '' : 'none';
   // Life rune tab — VSEM, i nepřihlášeným (KUKY 2026-09-11: „ma byt pro vsechny").
   // Zivotni runa je ciste vypocet z data narozeni, zadny server ani ucet — navstevnik
   // tedy muze zjistit, KTEROU nese; za prihlasenim zustava jen CTENI. Vzor je journal:
   // zalozka je videt vzdy a brana je uvnitr.
   const lifeTabBtn = document.getElementById('atab-liferune');
   if (lifeTabBtn) lifeTabBtn.style.display = '';
-  // If logged out while on journal or tree tab — switch to reading
-  if (!currentUser && (activeAppTab === 'journal' || activeAppTab === 'tree')) showAppTab('reading');
-  // Odhlasil se admin, nebo uzivatel prisel o pravo — nesmi zustat stat na skryte zalozce.
-  if (activeAppTab === 'tree' && treeTabBtn && treeTabBtn.style.display === 'none') showAppTab('reading');
+  // Strom nikdo nevidí (treeVisibleFor, runar-tree.js) — nikdo na něm nesmí zůstat stát. Deník má bránu uvnitř (hideJournal), nepřihlášený na
+  // něm zůstává: do 2026-12-26 ho každé překreslení účtu (při startu několikrát) vrátilo na čtení.
+  if (activeAppTab === 'tree' && !(typeof treeVisibleFor === 'function' && treeVisibleFor())) showAppTab('runar');
 }
 
 // ── updateAuthLabel — auth label + sign-in button ──────────────────────────────

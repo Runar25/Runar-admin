@@ -8,7 +8,7 @@
    barvy tady. Vzhled s postavou (art v RK_DESIGNS) má navíc rozložení rk-l2 — to je společné, vzhled nese jen barvy a obrázek. */
 .rk-wrap{width:428px;max-width:100%;container-type:inline-size}
 .rk-card{width:100%;aspect-ratio:85.6/54;border-radius:3.7cqw;position:relative;overflow:hidden;box-shadow:0 18px 40px #0009;
-  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:'Cormorant Garamond',serif}
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:'Literata',serif}
 .rk-stone svg{width:100%;height:auto;display:block}
 .rk-qr{background:#fff;border-radius:1.4cqw;padding:1.6cqw;line-height:0;align-self:start}
 .rk-qr svg{width:100%;height:auto;display:block}

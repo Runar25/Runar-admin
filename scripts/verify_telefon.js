@@ -85,7 +85,7 @@ const MERENI = `(() => {
       ['návštěvník: Spá', null, "showAppTab('reading'); resetReader();"],
       ['návštěvník: tah runy', null, "startReading(); readerRune = RUNES[0]; readRune();"],
       ['návštěvník: Lestrar', null, "showAppTab('journal');"],
-      ['návštěvník: Lífsrúnin', null, "showAppTab('tree');"],
+      ['návštěvník: Lífsrúnin', null, "showAppTab('liferune');"],
       ['návštěvník: Safn rúna', null, "showAppTab('collection');"],
       ['návštěvník: okno cesty', null, "showAppTab('reading'); openJourney();"],
       ['přihlášený: Spá s pruhem zůstatku', 'nove', RS + " showAppTab('reading'); resetReader();"],
@@ -107,7 +107,7 @@ const MERENI = `(() => {
     // dlouhé jméno měřilo jen ručně a pozdrav se u něj na telefonu smrskl na „G…“ nalepené na RÚNAR.
     const LISTA_PREKRYV = `(async function(jmeno, vnutPozdrav){ ${RS} userName = jmeno; updateAuthUI(); updateDropdown();
       var dd = document.getElementById('auth-dropdown'), g = document.getElementById('topbar-greeting'); dd.classList.remove('open'); g.classList.remove('show');
-      greetingShown = false; showTopbarGreeting(); await new Promise(function(r){ setTimeout(r, DELAY_TOAST_IN + 150); }); if (vnutPozdrav) { g.style.transition = 'none'; g.classList.add('show'); }
+      greetingShown = false; showTopbarGreeting(); await new Promise(function(r){ setTimeout(r, DELAY_TOAST_IN + 150); }); if (vnutPozdrav) { g.style.transition = 'none'; g.textContent = 'Good to see you again, dear friend of the runes.'; g.classList.add('show'); }
       var mer = function(){ var b = [], orez = []; document.querySelectorAll('.topbar *').forEach(function(e){ if (dd.contains(e) || (e.closest('svg') && e.closest('svg') !== e) || (e.closest('#topbar-tuzka') && e.id !== 'topbar-tuzka')) return;
         if (e.id !== 'topbar-tuzka' && e.children.length && !(e.tagName === 'svg' || e.tagName === 'SVG')) return; if (!e.getClientRects().length) return; var r = e.getBoundingClientRect(), cs = getComputedStyle(e);
         if (r.width < 1 || cs.opacity === '0' || cs.visibility === 'hidden') return; var k = e.id || e.className.baseVal || e.className || e.tagName; b.push([k, r]);
@@ -121,7 +121,7 @@ const MERENI = `(() => {
       const v = await ev(LISTA_PREKRYV + '(' + JSON.stringify(jmeno) + ', false)');
       if (!v) vady.push('lišta se jménem „' + jmeno + '“: nešlo změřit'); else if (v.length) vady.push('lišta se jménem „' + jmeno + '“: překryv nebo useknutí ' + v.join(' · '));
     }
-    const vSab = await ev(LISTA_PREKRYV + '(' + JSON.stringify('Aðalheiður Sigurðardóttir') + ', true)');   // samotest: pozdrav vnucený i u dlouhého jména
+    const vSab = await ev(LISTA_PREKRYV + '(' + JSON.stringify('Aðalheiður Sigurðardóttir') + ', true)');   // samotest: vnucený pozdrav, který se nevejde (2026-12-26 delší: jméno má na telefonu nejvýš 112 px a obyčejný pozdrav se vedle něj už vejde)
     if (!vSab || !vSab.some((x) => /topbar-greeting/.test(x))) vady.push('SAMOTEST: vnucený pozdrav u dlouhého jména (useknutý „G…“ u RÚNAR) kontrola nepoznala — ' + JSON.stringify(vSab));
     // 2026-10-29 večer (owner: „mám nastavenou appku na EN, ale dostanu IS rituál?“): nahrávka rituálu = jazyk appky. Dvě cesty, kde se
     // rozešly: přepnutí jazyka u hotového čtení se zrušeným oknem „Speak again in …?“ (appka zůstane v EN) a start s uloženou volbou.
