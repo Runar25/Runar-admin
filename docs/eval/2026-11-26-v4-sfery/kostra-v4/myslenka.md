@@ -38,6 +38,7 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 |---|---|---|
 | — | **the principles of the spheres are written only for Kenaz** (`docs/runy/kenaz.md` section 2, H182); other runes have none, and there is no test of ✦ from a principle | this card |
 | — | defect VD33 open: ✦ does not come from the rune or the reading (7 reports) | `docs/kostra/kostra.json`, `node scripts/verify_kostra.js --vady` |
+| 88 | **✦ per tension, or per reading like the Mirror?** ✦ is the short form of its Mirror, written in advance for each tension (H214); since 2026-12-26 every reading has its own Mirror (H257) | H257 |
 | 62 | **what Rune Seeker gets after ✦ in V4** — Lantern 1 starts only from Standard | Runar-read 2026-12-13 |
 | 58 | what is saved to the journal (✦ yes, the Mirror and the Lantern nowhere) | card [navrat.md](navrat.md) |
 

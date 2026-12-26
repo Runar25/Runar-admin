@@ -1,7 +1,7 @@
 # Card V4: Mirror
 
 **State:** STABLE — the direction and the form hold; nothing is in the app.
-**What it is:** after the reading the person symbolically turns it over and sees **one general human situation for each tension** (H122, H208): the deeper thought of the reading (H210).
+**What it is:** after the reading the person symbolically turns it over and sees **one general human situation** (H122), its own for every reading and drawn from it (H257): the deeper thought of the reading (H210). 🔶
 **Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, in place of ✦: it is the thought of the reading turned into a human situation ([Who gets what](../kostra-v4.md), H188).
 
 ## Valid in V4
@@ -16,7 +16,7 @@
 | who writes | **from the text of the reading** (direction, H241): the model gets the reading and one well-put question, the way Ask works, not the tension alone. A first trial ([core lab](../../2026-12-19-jadro-cteni/README.md) §34, not on the app's model): made from the reading it belongs to that reading, written from the tension it could stand behind any text. Until the app's model is tried, Mirrors are written beforehand (H122) and **from the reading**. A new one comes from the definition and the reading (when tuning, also from that sentence and what stands in its way); finished ones serve the app and the check (H254) | 🔶 proposal · direction |
 | voice in the trials | the first trial left out Rúnar's character from the app, so the voice was missing; with it the texts speak plainly, but the question *the way he would say it across a table* turned them into scenes, which a Mirror may not be ([core lab](../../2026-12-19-jadro-cteni/README.md) §35, §36; still not the app's model) | 🔶 proposal · direction |
 | openings | **the Mirrors of one rune must not open the same way**, and none opens with an abstract *… a thing* (*Putting up with a thing*, *Caring about a thing*): it sounds alike and not like Rúnar (H238). Start from something concrete that people do or know; read the first sentences of the whole set side by side before the owner sees them | 🔶 proposal · way of writing |
-| one per tension | **a Mirror is written for each tension of the sphere**, not one per sphere, in the full 2–3 sentences; with one or two tensions per sphere to start, that is two to six per rune (H208, R-7) | ✅ |
+| its own Mirror | **Every reading has its own Mirror, drawn from that reading** (H257) | ✅ |
 | human situation | its place is the Mirror (H101); catalogue [`../knihovna/lidske-situace.md`](../knihovna/lidske-situace.md) | 🔶 proposal |
 | in spreads | the Mirror of a spread will be tried both generated and written in advance for the central rune (H134, card [vyklady.md](vyklady.md)) | ✅ direction |
 
@@ -24,7 +24,6 @@
 | # | open | from |
 |---|---|---|
 | 60 | **trials of the Mirror and the Lantern exist only for Kenaz** (`docs/runy/kenaz.zkouseno.md`, Mirror and Lantern; approved texts in the entry section 8.4); none for other runes, nor for the Icelandic of the new chain | [`../retezec-gemini.md`](../retezec-gemini.md) section 13 |
-| 87 | **one Mirror per tension, or every reading its own?** The valid row says one per tension (H208); a line the owner forwarded on 2026-12-26 says every reading has its own Mirror (seen on the sand and the boot readings, which share one tension) | H255 |
 
 ### Waiting ideas
 | no. | idea | from | how to try it |

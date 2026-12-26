@@ -3388,6 +3388,23 @@
      "otázka"
     ]
    }
+  },
+  "H257": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-26 19:14 v session 38842d04: za vloženým rozborem od Gemini vlastní slova „co si myslis co tom co rika gemini k bodu 5.?“ a „6. ano“; bod 6 stál ve zprávě, na kterou odpovídal.",
+   "otazka": "6: Every reading has its own Mirror, drawn from that reading. (Stejná zpráva se ptá i na bod 5; ten potvrzený není.)",
+   "vyklad": "Decision. Every reading has its own Mirror, drawn from that reading; this replaces one Mirror per tension of the sphere (H208, R-7). Point 5 of the same message (what a Mirror adds) is not approved. Whether ✦ follows the Mirror from per tension to per reading is not said.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "461f9fac6b11",
+    "kde": [
+     "2026-12-26 19:14 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

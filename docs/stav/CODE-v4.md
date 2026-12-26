@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-26 · **Téma:** kostra V4 a vše kolem V4; od 24. 12. i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-48
+**Poslední číslo otázky:** V-49
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -26,7 +26,8 @@
 - **V-43** (2026-12-26) Platí stavba čtyř vět, jak ji ukazují čtení tužky, ohně a pochodně?
 - **V-44** (2026-12-26, H249) Má být stín runy ve větě 3 vždycky, nebo jen když se hodí?
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
-- V-48 stažena (H256). Na „Platí body 5 a 6?“ o Zrcadle se ptá CODE-read (přepis 38842d04): po „platí“ do karty, neptat se.
+- Bod 5 („what it adds“) řeší CODE-read (38842d04): po „platí“ do karty, neptat se.
+- **V-49** (12-26) Má mít i ✦ každé čtení vlastní?
 
 ## Zodpovězeno
 - (12-26) V-37, V-46: tužka *„hotova“*, projde-li zkouškou proti definici; podoba vzorku ano (H252).
