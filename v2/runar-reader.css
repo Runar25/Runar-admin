@@ -16,13 +16,12 @@
   --white:#F2F5F7; --muted:#8ba5c0; --dim:#3a4a60;
   --danger:#e07070; --panel:#0d1220;   /* 2026-10-20: chyba a tmavý panel (boční menu, odznak, sloty) — do té doby natvrdo (CODE-read) */
   --blue:#5BB8FF; --teal:#7ED9B5;
-  --read:#E6E2D8; --read-size:18px; --read-line:1.7;   /* 2026-12-25: Rúnarův text (Literata rovně); velikost a řádkování všeho čtení na jednom místě */
   --hearthwood:#7D5838; --obsidian:#1E1E1E;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 
 /* ── BODY ── */
-body{background:var(--bg);color:var(--white);font-family:'Literata',serif;min-height:100vh;}
+body{background:var(--bg);color:var(--white);font-family:'Cormorant Garamond',serif;min-height:100vh;}
 /* 2026-10-16 (owner zprávou fd51c6f7: „číslovka 25 se píše tak, že 5 je pod úrovní 2“): číslice stejné výšky v celé appce. Cormorant má
    výchozí starodávné číslice — „5“ a „3“ padají pod účaří, „2“ je malá. Formulářová pole písmo nedědí, proto zvlášť. Do té doby to měl
    jen .tree-name-inp (2026-05-31, týž důvod) — tam už pravidlo není, platí tohle jedno. */
@@ -57,7 +56,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .topbar-right{display:flex;align-items:center;gap:18px;min-width:0;}
 .topbar-right .auth-badge,.topbar-right .hamburger-btn{flex-shrink:0;}
 /* ── TOPBAR GREETING ── */
-#topbar-greeting{font-family:'Literata',serif;font-style:italic;font-size:13px;color:var(--gold);opacity:0;white-space:nowrap;pointer-events:none;transition:opacity 0.7s ease;margin-right:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#topbar-greeting{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.95em;color:var(--gold);opacity:0;white-space:nowrap;pointer-events:none;transition:opacity 0.7s ease;margin-right:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;}
 #topbar-greeting.show{opacity:1;}
 /* ── AUTH ── */
 .auth-badge{display:flex;align-items:center;gap:8px;}
@@ -95,7 +94,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 .sp-item.coming{opacity:0.35;pointer-events:none;cursor:default;}
 /* ── YOUR PATH section ── */
 .sp-curr-tier-name{font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:3px;color:var(--gold);padding:10px 0 2px;display:block;}
-.sp-tier-desc{font-size:14px;color:var(--muted);line-height:1.6;padding:2px 0 10px;}
+.sp-tier-desc{font-size:0.78em;font-style:italic;color:var(--muted);line-height:1.6;padding:2px 0 10px;}
 /* 2026-10-15: jméno účtu jako tlačítko, které rozbalí výpis funkcí — „+“ ve stylu UPGRADE YOUR JOURNEY (.sp-path-toggle: Cinzel, zlatá,
    průhlednost 0.85, velikost jako jeho „+“ = 1.4 × 0.62em), písmo jména beze změny (.sp-curr-tier-name). */
 .sp-curr-toggle{display:flex;align-items:baseline;gap:10px;width:100%;background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;}
@@ -112,8 +111,8 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 .sp-tier-block:last-of-type{border-bottom:none;}
 .sp-tier-name{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2px;color:var(--gold);opacity:0.85;}
 /* 2026-10-19: opacity 0.5 → 0.85 — „coming soon“ měl kontrast 2,9 : 1 (smoke ㊽); dokud byla nabídka sbalená, nikdo ho neměřil, od 2026-10-19 ji návštěvník vidí rozbalenou. */
-.sp-tier-note{font-family:'Literata',serif;font-size:14px;font-style:italic;color:var(--gold);opacity:0.85;letter-spacing:0.5px;margin-left:6px;}
-.sp-tier-detail{font-size:14px;color:var(--muted);line-height:1.6;margin-top:2px;}
+.sp-tier-note{font-family:'Cormorant Garamond',serif;font-size:0.88em;font-style:italic;color:var(--gold);opacity:0.85;letter-spacing:0.5px;margin-left:6px;}
+.sp-tier-detail{font-size:0.71em;color:var(--muted);font-style:italic;line-height:1.6;margin-top:2px;}
 .sp-item.coming.active{opacity:0.85;pointer-events:auto;cursor:pointer;}
 /* danger zone — delete account */
 .sp-danger-zone{padding:10px 24px 18px;border-top:1px solid rgba(255,191,0,0.1);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:22px;row-gap:16px;}
@@ -186,7 +185,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 }
 .hero-eyebrow{font-family:'Cinzel',serif;font-size:0.9em;letter-spacing:5px;color:var(--gold);opacity:0.85;margin-bottom:16px;}
 .hero-title{font-family:'Cinzel',serif;font-size:2.65em;font-weight:400;letter-spacing:2px;color:var(--white);line-height:1.18;margin-bottom:14px;}
-.hero-sub{font-size:16.5px;color:var(--muted);font-style:italic;margin-bottom:28px;line-height:1.7;}
+.hero-sub{font-size:1.12em;color:var(--muted);font-style:italic;margin-bottom:28px;line-height:1.7;}
 .hero-quote{
   font-size:1.08em;font-style:italic;
   color:rgba(242,245,247,0.58);
@@ -348,7 +347,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 .name-card-rune{font-size:2em;color:var(--gold);opacity:0.7;margin-bottom:16px;}   /* ᚱ = značka Rúnara (§5), jako v okně přihlášení */
 .name-card-lbl{display:block;font-family:'Cinzel',serif;font-size:0.58em;letter-spacing:2.5px;color:var(--gold);opacity:0.8;margin:14px 0 4px;}
 .name-card .name-card-input{margin-bottom:8px;}
-.name-card-hint{font-size:14px;color:var(--muted);margin:0 0 10px;line-height:1.5;}
+.name-card-hint{font-size:0.82em;font-style:italic;color:var(--muted);margin:0 0 10px;line-height:1.5;}
 .name-card-call{margin:16px 0 6px;}
 .name-card-skip{display:block;margin:14px auto 0;background:none;border:0;padding:4px;cursor:pointer;}
 .name-card-skip:hover{color:var(--white);}
@@ -366,7 +365,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 .auth-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:#13192a;border:1px solid rgba(46,74,112,0.55);min-width:230px;z-index:100;display:none;box-shadow:0 8px 32px rgba(0,0,0,0.45);}
 .auth-dropdown.open{display:block;}
 .dd-tier{font-family:'Cinzel',serif;font-size:0.58em;letter-spacing:2px;color:var(--gold);padding:15px 18px 10px;border-bottom:1px solid rgba(46,74,112,0.3);}
-.dd-email{font-size:14px;color:var(--muted);padding:9px 18px 3px;}
+.dd-email{font-size:0.78em;font-style:italic;color:var(--muted);padding:9px 18px 3px;}
 .dd-balance{font-family:'Cinzel',serif;font-size:0.56em;letter-spacing:1px;color:var(--teal);padding:3px 18px 12px;border-bottom:1px solid rgba(46,74,112,0.3);}
 
 /* ── MAIN CONTENT ── */
@@ -378,7 +377,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 /* ── APP TABS ── */
 /* ── PRIMARY TAB ROW (Tree of Life) ── */
 .app-tabs-primary{display:flex;border-bottom:1px solid var(--gold-dim);margin-bottom:0;}
-.app-tab-primary{flex:1;text-align:center;font-family:'Cinzel',serif;font-size:12.5px;letter-spacing:1.2px;color:var(--muted);padding:13px 4px;cursor:pointer;border:none;border-bottom:2px solid transparent;background:transparent;white-space:nowrap;transition:all 0.2s;}
+.app-tab-primary{flex:1;text-align:center;font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:1.2px;color:var(--muted);padding:13px 4px;cursor:pointer;border:none;border-bottom:2px solid transparent;background:transparent;white-space:nowrap;transition:all 0.2s;}
 .app-tab-primary:hover{color:var(--gold);}
 .app-tab-primary.active{color:var(--gold);border-bottom-color:var(--gold);}
 
@@ -388,20 +387,20 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 /* 2026-09-28 (report KUKY, screenshoty): flex:1 dával třem záložkám STEJNOU třetinu, „◈ RUNES COLLECTION“ se do ní nevešel
    a přetékal ven (změřeno v iframe: 401–490 px o 6–13 px, ≤380 px o až 13 px + vodorovný posuv stránky). flex:1 1 auto dělí
    šířku podle délky popisku — delší záložka dostane víc. */
-.app-tab{flex:1 1 auto;min-width:0;text-align:center;font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.6px;color:var(--muted);padding:12px 4px;cursor:pointer;border:none;border-bottom:2px solid transparent;background:transparent;white-space:nowrap;transition:all 0.2s;}
+.app-tab{flex:1 1 auto;min-width:0;text-align:center;font-family:'Cinzel',serif;font-size:0.68em;letter-spacing:0.8px;color:var(--muted);padding:12px 4px;cursor:pointer;border:none;border-bottom:2px solid transparent;background:transparent;white-space:nowrap;transition:all 0.2s;}
 .app-tab:hover{color:var(--white);}
 .app-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
 /* 2026-10-19 (DECISIONS 2026-10-19 (8)): kreslená ikona záložky (_zalozka v runar-app.js) místo znaku — barva z textu (currentColor). */
 .atab-ikona{width:1.45em;height:1.45em;vertical-align:-0.42em;margin-right:5px;flex:none;}
-@media(max-width:480px){.app-tab{font-size:10.4px;letter-spacing:0.2px;padding:12px 2px;}}   /* 2026-12-25: víc se třemi záložkami na 360 px nevejde */
+@media(max-width:400px){.app-tab{font-size:0.56em;letter-spacing:0.2px;}.app-tab-primary{font-size:0.62em;}}
 
 /* ── TREE OF LIFE PANE ── */
 .tree-life-rune-section{padding:24px 0 16px;}
 .tree-rune-display{text-align:center;padding:20px 0 16px;}
 .tree-rune-label{font-family:'Cinzel',serif;font-size:0.6em;letter-spacing:2px;color:var(--muted);display:block;margin-bottom:8px;}
 .tree-rune-glyph{font-size:2.8em;color:var(--gold);opacity:0.85;line-height:1;}
-.tree-gate-text{text-align:center;color:var(--muted);font-size:14.5px;padding:0 20px 16px;}
-.tree-intro{text-align:center;color:var(--muted);line-height:1.9;padding:8px 24px 24px;max-width:480px;margin:0 auto;font-size:15px;}
+.tree-gate-text{text-align:center;color:var(--muted);font-size:0.9em;font-style:italic;padding:0 20px 16px;}
+.tree-intro{text-align:center;color:var(--muted);font-style:italic;line-height:2.2;padding:8px 24px 24px;max-width:480px;margin:0 auto;}
 .tree-intro p{margin:0 0 1.2em;}
 .tree-intro p:last-child{margin-bottom:0;font-size:1.05em;color:var(--white);opacity:0.75;}
 .tree-intro-title{font-style:normal !important;font-size:0.78em;letter-spacing:0.18em;color:var(--gold) !important;opacity:0.85;margin-bottom:1.8em !important;}
@@ -426,12 +425,12 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 /* 2026-10-27 (hlášení f624f328): na mobilu věta „You carry the life rune …“ na střed a kámen runy pod ní, ne vedle. */
 @media(max-width:480px){ .tree-rune-header{text-align:center;} .tree-rune-name-row{flex-direction:column;justify-content:center;} }
 .tree-static-open{font-family:'Cinzel',serif;font-size:0.85em;letter-spacing:0.5px;color:var(--muted);padding:12px 0 4px;}
-.tree-reading-text{font-size:var(--read-size);line-height:var(--read-line);color:var(--read);padding:12px 0 20px;}
-.tree-reveal-intro{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.7;padding:8px 16px 20px;}
+.tree-reading-text{font-size:1.1875em;line-height:1.8;color:var(--white);padding:12px 0 20px;font-style:italic;}
+.tree-reveal-intro{text-align:center;font-style:italic;color:var(--muted);font-size:0.95em;line-height:1.7;padding:8px 16px 20px;}
 .tree-loading-glyph{text-align:center;padding:24px 0 0;}   /* kámen životní runy nad komponentou čekání (2026-11-16; do té doby pulzoval sám a nápis byl šedý) */
 #tree-loading .note{text-align:center;}
 .tree-growth-section{padding:24px 0 8px;border-top:1px solid var(--border);}
-.tree-growth-quote{text-align:center;font-style:italic;color:var(--muted);font-size:14.5px;line-height:1.9;padding:0 12px;}
+.tree-growth-quote{text-align:center;font-style:italic;color:var(--muted);font-size:0.9em;line-height:1.9;padding:0 12px;}
 /* ── READING MODE TOGGLE ── */
 .reading-mode-row{display:flex;gap:0;margin-bottom:16px;border:1px solid rgba(46,74,112,0.4);}
 .reading-mode-btn{flex:1;font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2px;padding:10px 8px;background:transparent;border:none;color:var(--muted);cursor:pointer;transition:all 0.2s;text-align:center;border-bottom:2px solid transparent;}
@@ -521,13 +520,13 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 .coll-detail-is{flex:none;font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:1.5px;color:var(--muted);}
 .coll-detail-is:empty{display:none;}
 /* Popis tvaru runy vedle glyfu (2026-09-30, KUKY bod 5) — písmo Rúnarova učení (.coll-audio-text), menší, ať sedí vedle kamene. */
-.coll-detail-shape{font-size:var(--read-size);color:var(--read);line-height:var(--read-line);}   /* = .coll-audio-text (KUKY: „stejný jako ostatní písmo“) */
+.coll-detail-shape{font-size:0.92em;font-style:italic;color:var(--muted);line-height:1.85;}   /* = .coll-audio-text (KUKY: „stejný jako ostatní písmo“) */
 @media(max-width:480px){.coll-detail{padding:18px 16px;}.coll-detail-header{column-gap:12px;}.coll-detail-header .cd-stone{width:56px;}}
 .coll-detail-close{margin:-5px -11px -7px;}   /* vzhled křížku: společné pravidlo u .modal-close */
-.coll-detail-kw{flex:1;min-width:0;font-size:14.5px;font-style:italic;color:var(--gold);opacity:0.85;line-height:1.5;}   /* 2026-10-03 (KUKY): zlatě vedle jména; zalamuje se ve svém sloupci */
+.coll-detail-kw{flex:1;min-width:0;font-size:0.92em;font-style:italic;color:var(--gold);opacity:0.85;line-height:1.5;}   /* 2026-10-03 (KUKY): zlatě vedle jména; zalamuje se ve svém sloupci */
 .coll-detail-sep{width:32px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:14px 0;}
 .coll-audio-lbl{font-family:'Cinzel',serif;font-size:0.6em;letter-spacing:2px;color:var(--gold);margin-bottom:10px;}
-.coll-audio-text{font-size:var(--read-size);color:var(--read);line-height:var(--read-line);margin-bottom:14px;}
+.coll-audio-text{font-size:0.92em;font-style:italic;color:var(--muted);line-height:1.85;margin-bottom:14px;}
 /* Návod pod statickou runou (2026-09-23). Popisek = týž vzhled jako popisek Asku (malé kapitálky,
    +/−), ale vlastní třída: .ask-lbl dědí font a barvu z rodiče, v Kolekci by vypadal jinak. */
 /* 2026-09-24 (KUKY: „vypadá jako úplně nový font… nemá pod sebou mezeru, je nalepené na rámečku“):
@@ -596,7 +595,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 /* 2026-09-24 (KUKY: „jiný font, mělo by být odděleno výrazněji“): stejné písmo jako Rúnarovo učení (.coll-audio-text),
    oddělení nese vlastní nadpis a větší mezera nad ním. */
 .coll-rune-lbl{margin-top:22px;}
-.coll-rune-text p{font-size:var(--read-size);color:var(--read);line-height:var(--read-line);margin:0 0 12px;}
+.coll-rune-text p{font-size:0.92em;font-style:italic;color:var(--muted);line-height:1.85;margin:0 0 12px;}
 .guide p{font-size:0.92em;color:var(--muted);line-height:1.8;margin:0 0 10px;}
 .coll-no-audio{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:1.5px;color:var(--muted);padding:12px 0;}
 /* ── VISITOR COLLECTION NOTICE ── od 2026-10-10 .tier-notice (styl pruhu návštěvníka ve Spá); vlastní .visitor-coll-notice,
@@ -625,7 +624,7 @@ body:has(#side-panel.open) #br-btn,body:has(#side-panel.open) #hb-btn{display:no
 .tier-notice{background:var(--card);border:1px solid rgba(255,191,0,0.2);padding:22px 24px 20px;margin-bottom:22px;text-align:center;}
 .tn-counter{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2.5px;color:var(--gold);margin-bottom:14px;opacity:0.9;}
 .tn-counter.exhausted{color:var(--danger)!important;}
-.tn-text{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:18px;}
+.tn-text{font-size:0.95em;font-style:italic;color:var(--muted);line-height:1.85;margin-bottom:18px;}
 .tn-text strong,.tn-text b{color:var(--gold);font-style:normal;font-weight:400;}
 /* 2026-10-10 (KUKY, hlášení bc1ab90e: „Rámeček pro tenhle text být nemusí… Celý rámeček a text zabírá moc místa“): Rune Seeker
    vidí jen počet čtení na jedné řádce, vysvětlení se rozbalí přes „+“ — rozbalovač .xp-plus (od 2026-10-20 společný). */
@@ -687,7 +686,7 @@ button.card-lbl:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
 .papir-posuv{position:absolute;top:50px;bottom:12px;right:42px;width:2px;background:var(--card2);pointer-events:none;}
 .papir-posuv > span{display:block;width:2px;background:var(--border2);}
 .papir .guide{margin:0;}
-.papir .guide p{font-size:16px;line-height:1.65;color:var(--read);margin:0 0 10px;opacity:0;transform:translateY(4px);
+.papir .guide p{font-style:italic;font-size:1.02em;line-height:1.65;color:var(--white);margin:0 0 10px;opacity:0;transform:translateY(4px);
   transition:opacity .4s ease,transform .4s ease;}
 .papir .guide p.videt{opacity:1;transform:none;}
 /* svislá svíčka v pravém okraji papíru (runar-svicka.js, .svp-svisla) */
@@ -726,9 +725,9 @@ button.card-lbl:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
    „not professional advice“ nešlo přečíst (procházka CODE-read). Vzor .credit-note (Cinzel, malé písmo, --muted bez průhlednosti, 7,7 : 1). Smoke ㊽. */
 /* 2026-10-20 (CODE-read, jednotný vzhled): drobná poznámka všude stejně — upozornění pod BEGIN, teaser otázky, poznámky v oknech.
    Do té doby čtyři podoby (Cinzel 0.58–0.6 i Cormorant, kurzíva i ne) na téže obrazovce. --muted bez průhlednosti drží 4,5 : 1 (㊽). */
-.fine{font-family:'Literata',serif;font-size:14px;letter-spacing:0;color:var(--muted);line-height:1.6;}
-.note{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:14px;}
-.txt{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Literata',serif;font-size:16px;padding:10px 0;}
+.fine{font-family:'Cormorant Garamond',serif;font-size:0.8em;font-style:italic;letter-spacing:0;color:var(--muted);line-height:1.6;}
+.note{font-size:0.9em;color:var(--muted);font-style:italic;line-height:1.7;margin-bottom:14px;}
+.txt{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.1em;padding:10px 0;}
 .txt:focus{outline:none;border-bottom-color:var(--gold);}
 /* Automatické vyplňování prohlížeče nesmí pole přebarvit (KUKY 2026-10-10: „když zapisuju jméno… celé okno zbělá… všechno má být
    stejné jako všude jinde“). Chrome dává vyplněnému poli světle modré pozadí a černý text vlastním stylem, který se běžně přepsat nedá:
@@ -737,8 +736,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
   -webkit-text-fill-color:var(--white);caret-color:var(--white);transition:background-color 600000s 0s,color 600000s 0s;}
 /* Firefox barví vyplněné pole filtrem (žlutavě). Samostatné pravidlo: neznámá pseudotřída by ve starším prohlížeči zahodila celé pravidlo výš. */
 input:autofill{filter:none;}
-.txt::placeholder{color:var(--muted);}
-.txt::placeholder,.num::placeholder,.ask-input::placeholder,.redeem-input::placeholder{opacity:.78;text-overflow:ellipsis;}   /* 2026-12-25: čitelná, ale ne jako vyplněný text; --dim na text nesmí (§5) */
+.txt::placeholder{color:var(--dim);}
 /* 2026-09-08: ukazky formulace se PROLINAJI (KUKY: 1 s prichod, 3 s stani, 1 s odchod).
    Fade jde pres ::placeholder, ne pres prekryvny prvek — prekryv by se musel trefit do
    paddingu a fontu pole a pri kazde zmene stylu by se tise rozesel. Kde prohlizec
@@ -746,9 +744,9 @@ input:autofill{filter:none;}
    Casovani vlastni _phRotate v runar-reading.js — tady je jen delka prechodu. */
 .txt::placeholder,.ask-input::placeholder{transition:opacity 1s linear;}
 .txt.ph-out::placeholder,.ask-input.ph-out::placeholder{opacity:0;}
-.num{background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Literata',serif;font-size:16px;padding:10px 12px;width:100%;outline:none;}
+.num{background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.05em;padding:10px 12px;width:100%;outline:none;}
 .num:focus{border-color:var(--gold);}
-.num::placeholder{color:var(--muted);}
+.num::placeholder{color:var(--dim);}
 /* 2026-10-10 (KUKY: „datum není vycentrované“): od 2026-10-09 jen den a měsíc (rok pryč) — ve třísloupcové mřížce zůstal prázdný
    třetí sloupec a pole se natlačila doleva. Dva sloupce v šířce tlačítka pod nimi (max-width 300px), na střed, text v polích taky. */
 .dob-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:300px;margin:4px auto 0;}
@@ -756,7 +754,7 @@ input:autofill{filter:none;}
 
 /* ── PILLS ── */
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-.pill{padding:6px 14px;border:1px solid var(--border);background:transparent;font-family:'Literata',serif;font-size:14.5px;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+.pill{padding:6px 14px;border:1px solid var(--border);background:transparent;font-family:'Cormorant Garamond',serif;font-size:0.95em;font-style:italic;color:var(--muted);cursor:pointer;transition:all 0.2s;}
 .pill:hover{border-color:var(--border2);color:var(--white);}
 .pill.on{border-color:var(--gold);color:var(--gold);background:var(--gold2);}
 .pills-locked{opacity:0.35;}
@@ -836,7 +834,7 @@ input:autofill{filter:none;}
 .rb-t,.coll-tr{display:block;font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:0.3px;line-height:1.05;margin-top:1px;color:#6f86a0;opacity:0.85;text-align:center;max-width:100%;overflow-wrap:anywhere;}
 .rb.on .rb-t{color:var(--blue);opacity:0.75;}
 @media(max-width:480px){.rb-n,.coll-name{font-size:0.6em;letter-spacing:0;}.rb-t,.coll-tr{font-size:0.56em;letter-spacing:0;line-height:1.02;}.rb,.coll-cell{min-height:96px;padding:6px 3px;}}
-.rune-info{font-size:14.5px;color:#8bb8d8;min-height:18px;margin:6px 0;}
+.rune-info{font-size:0.9em;color:#8bb8d8;font-style:italic;min-height:18px;margin:6px 0;}
 
 /* 2026-09-24 (KUKY „13. opravit“; nález rozboru reportů 2026-09-23): 13 TEXTOVÝCH pravidel mělo color:var(--dim),
    což §5 pro text zakazuje (datum a počty v deníku, otázka u karty, „or“, souhlas s podmínkami, meta řádek v Kolekci…)
@@ -861,7 +859,7 @@ input:autofill{filter:none;}
    + all spread labels (#sN-*-lbl, same .layer1-lbl class) -> one consistent size. */
 .rlbl-glyph{font-size:1.85rem;line-height:1;color:var(--gold);vertical-align:middle;cursor:pointer;transition:opacity 0.15s;}
 .rlbl-glyph:hover{opacity:0.72;}
-.rlbl-name{font-size:12.5px;letter-spacing:2px;color:var(--muted);margin-left:9px;vertical-align:middle;}
+.rlbl-name{font-size:0.72rem;letter-spacing:2px;color:var(--muted);margin-left:9px;vertical-align:middle;}
 .rlbl-sep{font-size:1.4rem;color:var(--border);margin:0 6px;vertical-align:middle;}
 /* Volby čtení u tažené runy — oblast · hledání · záměr (KUKY 2026-09-23, report 2026-09-21).
    Tichý řádek vedle runy; na úzkém displeji pod ní. Barva textu = --muted (§5: --dim nikdy pro text). */
@@ -871,7 +869,7 @@ input:autofill{filter:none;}
    pruh sám je Cinzel 0,65em s prostrkáním, proto se písmo nastavuje celé. */
 .rlbl-s-tvarem{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;}
 .rlbl-tvar-sl .rlbl-name{margin-left:0;}
-.rlbl-tvar{display:block;margin-top:6px;font-family:'Literata',serif;font-size:var(--read-size);line-height:var(--read-line);letter-spacing:normal;color:var(--read);}
+.rlbl-tvar{display:block;margin-top:6px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.92rem;line-height:1.85;letter-spacing:normal;color:var(--muted);}
 @media(max-width:560px){.rlbl-cast{display:block;margin-left:0;margin-top:8px;}}
 /* Fáze B1 — tap a rune glyph -> its text-segment turns gold. Others unchanged (no dimming). */
 .rseg{transition:color 0.35s ease;}
@@ -896,19 +894,19 @@ input:autofill{filter:none;}
    (the app's prose input: underline, no box) and the button the outlined-gold convention.
    No border-radius anywhere — nothing else in this app has one. */
 .ask-input-wrap{display:flex;gap:10px;align-items:flex-end;}
-.ask-input{flex:1;min-width:0;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Literata',serif;font-size:16px;padding:10px 0;}
+.ask-input{flex:1;min-width:0;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.1em;padding:10px 0;}
 .ask-input:focus{outline:none;border-bottom-color:var(--gold);}
-.ask-input::placeholder{color:var(--muted);}
+.ask-input::placeholder{color:var(--dim);}
 /* 2026-09-10: z popisku Ask je tlacitko (rozbaluje napovedu). Vzhled musi zustat TYZ jako
    drive, proto se resetuje vse, co <button> pridava sam (ram, pozadi, font, zarovnani). */
 .ask-lbl{background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;
   text-transform:inherit;cursor:pointer;display:block;width:100%;text-align:center;margin-bottom:12px;}   /* 2026-10-20: dvě definice → jedna */
 .ask-hints{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px;}
 .ask-hint{background:none;border:1px solid var(--border);border-radius:0;
-  padding:9px 13px;color:var(--muted);font-family:'Literata',serif;font-size:15px;
+  padding:9px 13px;color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:1.02em;
   text-align:left;cursor:pointer;transition:all 0.2s;}
 .ask-hint:hover,.ask-hint:focus{color:var(--white);border-color:var(--border2);outline:none;}
-.ask-btn{font-family:'Cinzel',serif;font-size:12px;letter-spacing:1.5px;padding:9px 18px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;white-space:nowrap;transition:all 0.25s;flex-shrink:0;}
+.ask-btn{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:1.5px;padding:9px 18px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;white-space:nowrap;transition:all 0.25s;flex-shrink:0;}
 .ask-btn:hover:not(:disabled){background:var(--gold);color:#000;}
 .ask-btn:disabled{opacity:0.35;cursor:not-allowed;}
 /* Teaser pro tier bez Ask: blok je vidět celý, jen se s ním nedá hnout. Ztlumení
@@ -916,14 +914,14 @@ input:autofill{filter:none;}
    řádka jen dopoví proč. Registr kopíruje .ask-lbl (drobné, muted, na střed),
    kurzíva ji odliší od štítku nad polem. Žádné CTA — v readeru dnes není kam. */
 .ask-input:disabled{color:var(--muted);border-bottom-color:var(--border);cursor:not-allowed;}
-.ask-teaser{font-size:14px;color:var(--muted);text-align:center;margin-top:14px;}
-.ask-question{font-style:italic;color:var(--muted);margin:2px 0 15px;padding-left:13px;border-left:2px solid rgba(255,191,0,0.28);line-height:1.6;font-size:15.5px;}
-.ask-answer{margin-top:16px;}
+.ask-teaser{font-size:0.86rem;font-style:italic;color:var(--muted);text-align:center;margin-top:14px;}
+.ask-question{font-style:italic;color:var(--muted);margin:2px 0 15px;padding-left:13px;border-left:2px solid rgba(255,191,0,0.28);line-height:1.6;}
+.ask-answer{margin-top:16px;font-style:italic;}
 /* Tap-a-glyph popup: rune name + meaning (esp. for spreads with no names) */
 .rune-pop{position:absolute;z-index:200;background:var(--panel);border:1px solid rgba(255,191,0,0.5);border-radius:0;padding:8px 12px;box-shadow:0 4px 18px rgba(0,0,0,0.55);text-align:center;max-width:230px;pointer-events:none;}
 .rune-pop-g{font-size:1.5em;color:var(--gold);display:block;line-height:1;}
 .rune-pop-n{font-family:'Cinzel',serif;font-size:0.82em;letter-spacing:1.5px;color:#e6e9f0;display:block;margin-top:5px;}
-.rune-pop-kw{font-size:14px;color:#8bb8d8;display:block;margin-top:3px;}
+.rune-pop-kw{font-size:0.72em;color:#8bb8d8;font-style:italic;display:block;margin-top:3px;}
 /* Meaning-tap (zivotni runa, 2026-09-14): zakladni .rune-pop ma pointer-events:none — klikaci je jen popup se stitky vyznamu */
 .rune-pop--tap{pointer-events:auto;}
 .rune-pop-kw-item{display:inline-block;margin:2px 3px;padding:1px 8px;border:1px solid rgba(139,184,216,0.35);border-radius:0;cursor:pointer;transition:border-color .15s,color .15s;}
@@ -935,7 +933,7 @@ input:autofill{filter:none;}
 .layer2-lbl{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2px;color:var(--muted);margin-bottom:10px;}
 /* 2026-10-20: text čtení 1.05em (16,8 px) → 1.1875em (19 px) — testeři IS „Letrið er of lítið“ (4910de7c, db5e2b38), owner.
    Totéž čtení životní runy a myšlenka ✦, ať je čtení všude stejně velké. */
-.out-txt{font-size:var(--read-size);line-height:var(--read-line);color:var(--read);}
+.out-txt{font-size:1.1875em;line-height:1.9;font-style:italic;color:var(--white);}
 /* Pírko Huginna před myšlenkou (2026-10-30, owner „udělej pírko“; náhled docs/nahledy/2026-10-29-symbol-myslenky.html): tenká linka v barvě
    textu, jednou se snese a usadí; čtení i deník (myslenkaSvg v runar-utils.js). */
 .myslenka-pero{width:1.05em;height:1.05em;vertical-align:-0.14em;margin-right:.45em;fill:none;stroke:currentColor;stroke-width:1.5;
@@ -952,7 +950,7 @@ input:autofill{filter:none;}
   100%{opacity:1;transform:translate(0,0) rotate(0);}}
 @media (prefers-reduced-motion:reduce){.myslenka-pero{animation:none;}}
 /* Myšlenka ✦ po čtení (2026-09-30) — oddělená od textu čtení a mimo jeho prvek (hlas ji nečte); písmo čtení, zlatě. */
-.reading-thought{font-size:calc(var(--read-size) * .96);line-height:1.55;font-style:italic;color:var(--gold);text-align:center;margin:22px 8px 6px;}
+.reading-thought{font-size:1.1875em;line-height:1.8;font-style:italic;color:var(--gold);text-align:center;margin:22px 8px 6px;}
 .stream-cur{display:none;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes pulse-fade{0%,100%{opacity:0.35}50%{opacity:1}}
@@ -960,7 +958,7 @@ input:autofill{filter:none;}
 
 /* ── VOICE ── */
 #btn-zpet{margin-top:22px;}   /* 2026-11-01: odstup od HEAR RÚNAR SPEAK, ať se netrefí omylem */
-.btn-voice{width:100%;padding:14px;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'Cinzel',serif;font-size:12.5px;letter-spacing:1.5px;cursor:pointer;transition:all 0.25s;margin-top:4px;}
+.btn-voice{width:100%;padding:14px;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:1.5px;cursor:pointer;transition:all 0.25s;margin-top:4px;}
 .btn-voice:hover:not(:disabled){border-color:var(--blue);color:var(--blue);}
 .btn-voice:disabled{opacity:0.45;cursor:not-allowed;}
 .audio-player{display:none;margin-top:14px;background:transparent;border:1px solid rgba(255,191,0,0.3);border-radius:0;padding:16px 18px;}
@@ -1034,7 +1032,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .modal-overlay.open{display:flex;}
 .modal{background:var(--card);border:1px solid var(--gold);padding:32px;max-width:420px;width:100%;position:relative;max-height:94vh;overflow-y:auto;}   /* 2026-10-20: vysoké okno roluje uvnitř (dřív jen okno se jménem) */
 .modal-title{font-family:'Cinzel',serif;font-size:0.9em;letter-spacing:3px;color:var(--gold);margin-bottom:6px;}
-.modal-sub{font-size:14.5px;color:var(--muted);margin-bottom:20px;line-height:1.7;}
+.modal-sub{font-size:0.9em;color:var(--muted);font-style:italic;margin-bottom:20px;line-height:1.7;}
 /* Okno „Your journey with Rúnar“ (2026-10-19, DECISIONS 2026-10-19 (7), (8)) — podoba náhledu webu CODE-web na mobilu: zastávky pod sebou,
    kámen se značkou vlevo, mezi kameny nic (2026-12-24), tlačítka jako v horním pruhu (tn-btn btn-upgrade). */
 .journey-card{max-width:440px;max-height:calc(100vh - 40px);overflow-y:auto;text-align:left;}
@@ -1055,18 +1053,18 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .pero-let{position:fixed;left:0;top:0;z-index:60;pointer-events:none;color:var(--gold);overflow:visible;transform-origin:20.83% 87.5%;}
 .journey-nm{font-family:'Cinzel',serif;font-size:0.78em;letter-spacing:2px;color:rgba(255,191,0,0.7);display:flex;justify-content:space-between;gap:8px;align-items:baseline;}
 .journey-st.here .journey-nm{color:var(--gold);}
-.journey-here{font-family:'Literata',serif;font-style:italic;letter-spacing:0;font-size:14.5px;color:var(--gold);}
-.journey-pr{font-size:16px;color:var(--gold);margin-top:3px;}
+.journey-here{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:0;font-size:1.25em;color:var(--gold);}
+.journey-pr{font-size:1.05em;color:var(--gold);margin-top:3px;}
 .journey-pr small{color:var(--muted);font-size:0.85em;}
-.journey-gift{color:var(--gold-soft);font-size:14px;}
+.journey-gift{font-style:italic;color:var(--gold-soft);font-size:0.9em;}
 /* 2026-10-20 (CODE-read): kámen „you are here“ svítí vždy (i bez animací a u prázdného kamene Visitora) — .here z kamenUctuVystred. */
 .kamen-uctu.here{filter:drop-shadow(0 0 6px rgba(255,170,40,0.55));}
-.journey-ft{list-style:none;padding:0;margin:6px 0 4px;font-size:14.5px;color:var(--white);line-height:1.45;}
+.journey-ft{list-style:none;padding:0;margin:6px 0 4px;font-size:0.92em;color:var(--white);line-height:1.45;}
 .journey-ft li{margin-bottom:3px;}
 .journey-st .tn-btn{margin-top:8px;display:inline-block;text-decoration:none;}
-.journey-note{font-size:14px;color:var(--muted);margin-top:5px;}
+.journey-note{font-size:0.85em;color:var(--muted);font-style:italic;margin-top:5px;}
 .journey-note.klik{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,191,0,0.4);text-underline-offset:3px;text-align:center;margin-bottom:14px;}   /* 2026-10-27: na střed a s mezerou — čára patičky 2 px pod podtržením vypadala jako druhé podtržení */
-.journey-foot{border-top:1px solid var(--border);margin:2px 0 0;padding-top:12px;font-size:14px;color:var(--muted);text-align:center;}
+.journey-foot{border-top:1px solid var(--border);margin:2px 0 0;padding-top:12px;font-size:0.85em;color:var(--muted);font-style:italic;text-align:center;}
 /* 2026-10-20 (owner: „upgrade your journey by mělo dělat to stejné co dělá v menu … stejný styl. už jsme to řešili“): v nabídce pod
    jménem totéž tlačítko jako v menu (.btn-upgrade — rámeček, na střed, hover zlatou); tady jen rozložení. Do té doby holý text vlevo. */
 .dd-journey{display:block;width:calc(100% - 36px);margin:4px 18px 16px;text-align:center;}
@@ -1135,7 +1133,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 /* 2026-10-09: přihlášení e-mailem šestimístným kódem (runar-auth.js sendLoginCode/verifyLoginCode) — plocha „MAGIC LINK SENT“
    (.modal-success) pryč. Popisek .auth-lbl = dosavadní inline styl „YOUR EMAIL“. Text kroků --muted (§5: --dim nikdy pro text). */
 .auth-lbl{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2px;color:var(--gold);display:block;margin-bottom:8px;}
-.auth-code-note{color:var(--muted);margin:0 0 14px;line-height:1.6;overflow-wrap:anywhere;font-size:14.5px;}
+.auth-code-note{font-style:italic;color:var(--muted);margin:0 0 14px;line-height:1.6;overflow-wrap:anywhere;}
 .txt.auth-code{text-align:center;letter-spacing:0.45em;font-size:1.3em;}
 .auth-code-back{display:block;margin:12px auto 0;padding:4px 8px;background:none;border:0;color:var(--muted);font-family:inherit;font-size:0.92em;text-decoration:underline;cursor:pointer;}
 .auth-code-back:hover,.auth-code-back:focus-visible{color:var(--gold);}
@@ -1156,7 +1154,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 .pills-locked .journal-filter-select{pointer-events:none;}
 /* Standard upgrade teaser in journal */
 .journal-standard-teaser{padding:18px 18px;text-align:center;border-top:1px solid rgba(255,191,0,0.1);background:transparent;}
-.journal-standard-teaser-txt{font-size:14px;color:var(--muted);line-height:1.7;}
+.journal-standard-teaser-txt{font-size:0.82em;font-style:italic;color:var(--muted);line-height:1.7;}
 
 /* ── JOURNAL PANE ── */
 .journal-pane-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;}
@@ -1171,19 +1169,19 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 .jcard-info{flex:1;min-width:0;}
 .jcard-name{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:1.5px;color:var(--gold);margin-bottom:3px;}
 .jcard-date{font-family:'Cinzel',serif;font-size:0.55em;letter-spacing:1px;color:var(--muted);margin-bottom:7px;}
-.jcard-excerpt{font-size:calc(var(--read-size) * .92);color:var(--read);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.jcard-excerpt{font-size:0.86em;font-style:italic;color:var(--muted);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
 /* 2026-09-25 (KUKY: „v journal není potřeba to čtení znovu zobrazit celé, ale jen ho rozbalit… nebude tam 2× začátek“):
    rozbalená karta vypne ořez úryvku — celý text na místě, tělo karty ho už neopakuje (toggleJournalEntry). */
 .jcard-excerpt--open{display:block;-webkit-line-clamp:unset;overflow:visible;}
 /* 2026-10-03 (KUKY „zlatý řádek ✦ i v deníku“): myšlenka ✦ jako ve čtení (.reading-thought) — zlatá, kurzíva, na střed; jen u
    rozbaleného záznamu (zabalený ukazuje začátek čtení, ne myšlenku). */
-.jcard-thought{display:none;font-size:calc(var(--read-size) * .88);line-height:1.55;font-style:italic;color:var(--gold);text-align:center;margin:14px 8px 2px;}
+.jcard-thought{display:none;font-size:0.92em;line-height:1.7;font-style:italic;color:var(--gold);text-align:center;margin:14px 8px 2px;}
 .jcard-excerpt--open + .jcard-thought{display:block;}
 .jcard-header .xp-plus{padding-top:2px;}
 .jcard-body{padding:4px 18px 20px;border-top:1px solid rgba(255,191,0,0.12);}
 .jcard-layer-lbl{font-family:'Cinzel',serif;font-size:0.58em;letter-spacing:2.5px;color:var(--gold);opacity:0.7;margin:16px 0 8px;}
-.jcard-text{font-size:calc(var(--read-size) * .92);color:var(--read);line-height:var(--read-line);}
-.jcard-question{font-family:'Literata',serif;font-size:14.5px;font-style:italic;color:var(--muted);opacity:0.7;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,191,0,0.1);}
+.jcard-text{font-size:0.9em;font-style:italic;color:var(--muted);line-height:1.85;}
+.jcard-question{font-family:'Cormorant Garamond',serif;font-size:0.92em;font-style:italic;color:var(--muted);opacity:0.7;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,191,0,0.1);}
 .jcard-life-rune{font-family:'Cinzel',serif;font-size:0.53em;letter-spacing:2px;color:var(--gold);opacity:0.4;margin-top:10px;}
 .jcard-gathering-runes{font-family:'Cinzel',serif;font-size:0.56em;letter-spacing:1px;color:var(--gold);opacity:0.65;margin-top:5px;line-height:1.6;}
 /* 2026-09-27: runy spreadu v deníku jako kameny (runeSvg + badge-stone), ne font glyfy (§5) — kámen drží se svým jménem */
@@ -1206,7 +1204,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 .whispers-loading-star{font-size:1.6em;color:var(--gold);display:block;margin-bottom:10px;animation:runar-breathe 2.4s ease-in-out infinite;}
 .whispers-loading-label{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2.5px;color:var(--gold);animation:runar-breathe 2.4s ease-in-out infinite;animation-delay:0.3s;}
 /* Heslo zrcadla pod loading labelem — klidné (bez dechu), --muted je pro text povolené (§5 zakazuje jen --dim) */
-.reading-loading-motto{font-style:italic;font-size:14px;line-height:1.55;color:var(--muted);max-width:340px;margin:12px auto 0;}
+.reading-loading-motto{font-style:italic;font-size:0.72em;line-height:1.55;color:var(--muted);max-width:340px;margin:12px auto 0;}
 
 /* ── TOAST removed per owner (green showToast notification) ── */
 
@@ -1220,7 +1218,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 .redeem-lbl{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2px;color:var(--gold);margin-bottom:12px;}
 .redeem-row{display:flex;gap:10px;align-items:flex-end;}
 .redeem-input{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cinzel',serif;font-size:0.85em;letter-spacing:2px;padding:8px 0;text-transform:uppercase;}
-.redeem-input::placeholder{color:var(--muted);text-transform:none;font-family:'Literata',serif;letter-spacing:0;}
+.redeem-input::placeholder{color:var(--dim);text-transform:none;font-family:'Cormorant Garamond',serif;letter-spacing:0;}
 .redeem-input:focus{outline:none;border-bottom-color:var(--gold);}
 .redeem-btn{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:1.5px;padding:9px 18px;background:var(--gold);color:#000;border:none;cursor:pointer;white-space:nowrap;transition:all 0.2s;flex-shrink:0;}
 .redeem-btn:hover{background:#fff;}
@@ -1233,7 +1231,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 /* ── FREE USER BANNER ── */
 
 /* ── AUTH CONSENT TEXT ── */
-.auth-consent{font-size:14px;color:var(--muted);line-height:1.65;margin-top:14px;text-align:center;}
+.auth-consent{font-size:0.72em;color:var(--muted);font-style:italic;line-height:1.65;margin-top:14px;text-align:center;}
 .auth-consent a{color:var(--gold);opacity:0.75;text-decoration:none;}
 .auth-consent a:hover{opacity:1;}
 
@@ -1342,7 +1340,7 @@ body:has(.modal-overlay.open) #hb-btn{display:none;}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(8px);
   z-index:9999;max-width:min(92vw,520px);padding:12px 20px;
   background:var(--card2);color:var(--white);border:1px solid var(--border);border-radius:0;
-  font-family:'Literata',serif;font-size:15px;text-align:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.01em;text-align:center;
   box-shadow:0 8px 28px rgba(0,0,0,.55);
   opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}

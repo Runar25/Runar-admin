@@ -192,5 +192,5 @@
 - **Co:** Literata (rovně, 18 px, #E6E2D8) nahrazuje Cormorant všude; Rúnarova zlatá myšlenka zůstává kurzívou. Cinzel, kameny a zlatá #FFBF00 beze změny, navigace, jméno runy u čtení a tlačítka o něco větší. „Aa“ u čtení mění velikost a řádkování Rúnarova textu.
 - **Nevzato z Gemini:** Inter v navigaci a tlačítkách, tlumenější barvy a Google Fonts odkazem (písmo hostujeme u nás, 2026-10-10 (32)).
 - **Nosič:** zadání pro appku `docs/nahledy/2026-12-25-literata/README.md`; web `web/site/`, `scripts/web_runy.py`. Nasazuje se appka a hned po ní web.
-- **Appka (CODE-tune 2026-12-26):** písmo, barva a velikosti zavedené (`--read`, `--read-size`, `--read-line` v `v2/runar-reader.css`); poznámky rovně a nejmíň 14 px, citáty a otázka člověka zůstávají kurzívou. „Aa“ v appce NENÍ: o jeho místě rozhoduje owner (W-8). Hotové i s kontrolou čeká v `docs/nahledy/2026-12-25-literata/aa.patch` (umístění A; funkce platí pro všechna tři).
+- **Nasazení pozastavil owner 2026-12-26:** *„ma to byt promyslene predtim nez se to nekam posle!“* Appka zůstává v podobě v987. Vyzkoušená verze písma je v commitu 594d8b6 (velikosti, měření, kontroly), „Aa“ v `docs/nahledy/2026-12-25-literata/aa.patch`. Nasadí se naráz podle jednoho zadání velikostí pro celou appku, které připraví CODE-web a schválí owner.
 - Affected doc(s): `docs/stav/CODE-web.md`.

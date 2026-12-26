@@ -32,7 +32,7 @@
   --blue:#5BB8FF;--teal:#7ED9B5;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:var(--bg);color:var(--white);font-family:'Literata',serif;min-height:100vh;padding-top:56px;}
+body{background:var(--bg);color:var(--white);font-family:'Cormorant Garamond',serif;min-height:100vh;padding-top:56px;}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(46,74,112,0.3) 0%,transparent 60%),radial-gradient(ellipse 40% 30% at 90% 90%,rgba(126,217,181,0.05) 0%,transparent 50%);}
 /* ── TOPBAR ── */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,12,18,0.96);border-bottom:1px solid rgba(46,74,112,0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
@@ -60,13 +60,13 @@ h1{font-size:2.2em;font-weight:400;margin:6px 0 4px;}
 .flbl{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2px;color:var(--gold);display:block;margin:16px 0 6px;}
 .flbl:first-child{margin-top:0;}
 .opt{opacity:0.45;font-size:0.85em;}
-textarea{width:100%;background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Literata',serif;font-size:1.05em;line-height:1.8;padding:14px;resize:vertical;}
+textarea{width:100%;background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.05em;line-height:1.8;padding:14px;resize:vertical;}
 textarea:focus{outline:none;border-color:var(--gold);}
 textarea::placeholder{color:var(--dim);}
-.txt{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Literata',serif;font-size:1.1em;padding:10px 0;}
+.txt{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.1em;padding:10px 0;}
 .txt:focus{outline:none;border-bottom-color:var(--gold);}
 .txt::placeholder{color:var(--dim);}
-.num{background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Literata',serif;font-size:1.05em;padding:10px 12px;width:100%;outline:none;}
+.num{background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.05em;padding:10px 12px;width:100%;outline:none;}
 .num:focus{border-color:var(--gold);}
 .num::placeholder{color:var(--dim);}
 .dob-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:4px;}
@@ -83,7 +83,7 @@ textarea::placeholder{color:var(--dim);}
 .rb.on .rb-n{color:var(--blue);}
 .rune-info{font-size:0.9em;color:#8bb8d8;font-style:italic;min-height:18px;margin:6px 0;}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-.pill{padding:6px 14px;border:1px solid var(--border);background:transparent;font-family:'Literata',serif;font-size:0.95em;font-style:italic;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+.pill{padding:6px 14px;border:1px solid var(--border);background:transparent;font-family:'Cormorant Garamond',serif;font-size:0.95em;font-style:italic;color:var(--muted);cursor:pointer;transition:all 0.2s;}
 .pill:hover{border-color:var(--border2);color:var(--white);}
 .pill.on{border-color:var(--gold);color:var(--gold);background:var(--gold2);}
 .runar-box{background:#0a0e18;border-left:3px solid var(--blue);padding:20px;margin-top:14px;display:none;}
@@ -336,7 +336,7 @@ textarea::placeholder{color:var(--dim);}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;">
       <div>
         <label class="flbl">RUNE (themed code prefix)</label>
-        <select id="gc-rune" style="width:100%;background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Literata',serif;font-size:1em;padding:9px 10px;outline:none;">
+        <select id="gc-rune" style="width:100%;background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1em;padding:9px 10px;outline:none;">
           <option value="RUNAR">RUNAR (generic)</option>
         </select>
       </div>
@@ -356,14 +356,14 @@ textarea::placeholder{color:var(--dim);}
            jdou i do odkazu na kartu k tisku (therunekeeper.com/kort/, CODE-web: v = o černá / f bílá, l = is / en). -->
       <div>
         <label class="flbl">CARD DESIGN</label>
-        <select id="gc-design" style="width:100%;background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Literata',serif;font-size:1em;padding:9px 10px;outline:none;">
+        <select id="gc-design" style="width:100%;background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1em;padding:9px 10px;outline:none;">
           <option value="o">Black</option>
           <option value="f">White</option>
         </select>
       </div>
       <div>
         <label class="flbl">CARD LANGUAGE</label>
-        <select id="gc-lang" style="width:100%;background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Literata',serif;font-size:1em;padding:9px 10px;outline:none;">
+        <select id="gc-lang" style="width:100%;background:#080e18;border:1px solid var(--border);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1em;padding:9px 10px;outline:none;">
           <option value="is">Icelandic</option>
           <option value="en">English</option>
         </select>
