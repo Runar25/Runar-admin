@@ -33,4 +33,4 @@ DECISIONS 2026-12-26 (1) a 2026-12-26 (2). Nasazuje se **naráz**, hned po appce
 
 ## Dva sloupce na počítači (DECISIONS 2026-12-26 (3))
 - Runes Collection od 1000 px: mřížka vlevo, vysvětlení vybrané runy vpravo, podle `docs/nahledy/2026-12-26-pocitac.html`.
-- Journal nestavět, ani dva sloupce: vzhled se mění celý, návrh `docs/nahledy/2026-12-26-denik.html` čeká na ownera (W-13).
+- Journal: celý nový vzhled včetně dvou sloupců podle `docs/nahledy/2026-12-26-denik/README.md` (schváleno, DECISIONS 2026-12-26 (4)). Nasadit s ostatním naráz.

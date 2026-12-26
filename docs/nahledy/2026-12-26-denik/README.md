@@ -1,13 +1,13 @@
-# Journal: nový vzhled (NÁVRH, čeká na W-13)
+# Journal: nový vzhled, zadání pro appku (schváleno)
 
-Model `docs/nahledy/2026-12-26-denik.html` (skládá `denik_stranka.py`; texty čtení jsou ukázkové). Zadání ownera: DECISIONS 2026-12-26 (3).
+Model `docs/nahledy/2026-12-26-denik.html` (skládá `denik_stranka.py`; texty čtení jsou ukázkové). Schváleno: DECISIONS 2026-12-26 (4); nasazuje se naráz se zbytkem appky.
 
-| část | návrh | proč |
+| část | jak | proč |
 |---|---|---|
 | seznam | kámen, jméno, datum a věta ✦; bez rámečků, tenká linka, nadpis měsíce | deník poznáš podle věty, ne podle uťatého začátku; rámečky měl jen deník |
 | věta v seznamu | ✦; starší čtení bez ✦ = první věta čtení; runa dne = poznámka člověka v uvozovkách, jinak první věta | |
 | výklad | místo jednoho kamene malé kameny v rozložení výkladu | pozná se bez čtení |
-| jeden seznam | čtení i runa dne spolu podle data, sluníčko u runy dne; přepínač ALL · READINGS · RUNE OF THE DAY | dnes dva oddělené deníky; mění ownerovo „jiný deník než runový“ z 2026-11-17, proto otázka |
+| jeden seznam | čtení i runa dne spolu podle data, sluníčko u runy dne; přepínač ALL · READINGS · RUNE OF THE DAY | dnes dva oddělené deníky; ruší ownerovo „jiný deník než runový“ z 2026-11-17 |
 | výběr | kámen vpravo rozbalí 25 run jako v Kolekci, svítí ty, které přišly; pod nimi výklady a oblasti | místo tří rozbalovacích polí |
 | pryč | výběr jazyka, „· EN“ u jména, nadpis YOUR RUNE READINGS, počet | jazyk ukázat jen u čtení v jiném jazyce, než má appka |
 | otevřené čtení | na telefonu celá obrazovka jako čtení samo, ‹ BACK zpět na totéž místo, dole předchozí a další; na počítači vpravo | |

@@ -6,12 +6,13 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- **Celá appka a web najednou** (DECISIONS 2026-12-26 (1), (2)): zadání pro appku `docs/nahledy/2026-12-26-pohyb-do-stran/README.md` schválené a předané.
+- **Celá appka a web najednou** (DECISIONS 2026-12-26 (1) až (4)): zadání `docs/nahledy/2026-12-26-pohyb-do-stran/README.md` a deník
+  `docs/nahledy/2026-12-26-denik/README.md`, obojí schválené a předané.
   Můj díl: web srovnat na stejné velikosti a barvy (v repu je Literatou, NENASAZENÝ), po appce hned `web_nasad.py`, ověřit EN i IS a dát vědět, že Cormorant
   smí z `v2/fonts/` pryč.
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
-- Platby přes Rapyd: až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
+- Platby přes Rapyd (2026-12-26 owner od Sigrún odpověď ještě nemá): až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
 
 ## Pozor na
 - Vzhled, který se liší schválně, neměnit: bronzový nápis a obraz na úvodní stránce, zaoblení a bílé QR na kartě, světlý e-mail s kódem.
@@ -25,12 +26,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-13** (2026-12-26, model `docs/nahledy/2026-12-26-denik.html`) Nový vzhled deníku podle modelu, čtení a runa dne v jednom seznamu? Appka na odpověď čeká s nasazením.
 
 ## Zodpovězeno
+- (2026-12-26) W-13: „ano, schvaluju nový deník podle modelu.“ → DECISIONS 2026-12-26 (4).
 - (2026-12-26) W-12: „ano, Journal a Runes Collection vedle sebe.“ → DECISIONS 2026-12-26 (3).
 - (2026-12-26) W-11: „10. ano.“, nabídka bez RÚNAR, na počítači připnutí → DECISIONS 2026-12-26 (2).
 - (2026-12-26) W-10: „dobre je to. schvaluju s pripominkama.“ → DECISIONS 2026-12-26 (1).
 - (2026-12-25) W-7: „ano, udělej to v appce i na webu s dnešní zlatou“ → DECISIONS 2026-12-25 (7).
-- (2026-12-25) W-6: „libi se mi tvoje navigace, vetsi text runy. gemini text, tvoje tlacitka. co zlata barva? tvoje je mnohem vyraznejsi. jinak web se bude
-  muset predelat aby to vsechno ladilo“ → navigace, jméno runy a tlačítka ze sloupce 2, text čtení ze sloupce 3 (Literata, #E6E2D8); zlatá a web = W-7.
