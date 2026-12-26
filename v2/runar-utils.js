@@ -287,7 +287,7 @@ function zavoj(id, kotva, text, tlacitko, akce, svit) {
   if (svit) {
     if (typeof window.rozsvit === 'function') { window.rozsvit(p); window.rozsvit(b); }
     var r = z.getBoundingClientRect();
-    if ((r.top < 56 || r.bottom > (window.innerHeight || 0)) && z.scrollIntoView) z.scrollIntoView({ block: 'center',
+    if ((r.top < (typeof _podListou === 'function' ? _podListou() : 56) || r.bottom > (window.innerHeight || 0)) && z.scrollIntoView) z.scrollIntoView({ block: 'center',
       behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' });
   }
   return z;

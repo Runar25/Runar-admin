@@ -66,8 +66,10 @@ function _rodPaint() {
   _rodVid('rod-pane-btn', true);
   _rodPushNacti();
   sb.from('rune_day').select('rune, text, lang').eq('user_id', currentUser.id).eq('den', _rodDnes()).maybeSingle()
-    .then(function (r) { var ma = !!(r && r.data && r.data.text); _rodHleda = false; if (ma) { _rodUkaz(r.data.rune, r.data.text, r.data.lang); _rodJazyk(); } _rodTlacitko(); _rodZUpozorneni(ma); })
-    .catch(function () { _rodHleda = false; _rodTlacitko(); });   // bez tabulky (než owner pustí SQL) zůstane tlačítko; server pak runu dne odmítne
+    .then(function (r) {
+      if (r && r.error) throw new Error(r.error.message);   // klient chybu nevyhazuje; bez tohohle vypadal výpadek jako „dnes ještě netaženo“
+      var ma = !!(r && r.data && r.data.text); _rodHleda = false; if (ma) { _rodUkaz(r.data.rune, r.data.text, r.data.lang); _rodJazyk(); } _rodTlacitko(); _rodZUpozorneni(ma); })
+    .catch(function (e) { console.error('rune day read failed:', e && e.message); if (_rodNacteno === klic) _rodNacteno = ''; _rodHleda = false; _rodTlacitko(); });   // bez tabulky (než owner pustí SQL) zůstane tlačítko; server pak runu dne odmítne
 }
 
 // Kámen = glyf s popupem významu (runar-rune-popup.js: .rlbl-glyph + data-rune/data-kw, jako ve čtení). Hlas (zatím jen admin, owner
@@ -143,7 +145,11 @@ async function _rodJazyk() {
   var L = lang, r = _rodText.runa;
   try {
     var res = await callProxy(buildSysPrompt(activeChar, L), buildDayRunePrompt(r, L, corrections), RUNAR_MODES.rune_day.max_tokens, false, 0, null, 'rune_day', null, null);
-    if (res && !res.error && res.text && L === lang) _rodUkaz(res.rune || r.n, res.text, L);
+    if (res && !res.error && res.text && L === lang) {
+      _rodUkaz(res.rune || r.n, res.text, L);
+      var dnes = _rodJ.rows.find(function (x) { return String(x.den) === _rodDnes(); });   // deník drží týž řádek
+      if (dnes) { dnes.text = res.text; dnes.lang = L; if (typeof prekresliDenik === 'function') prekresliDenik(); }
+    }
   } catch (e) { console.error('rune day language switch:', e && e.message); }
   finally { _rodJazykBezi = false; }
 }
@@ -154,6 +160,7 @@ function rodOtevri(_pokus) {
     return;
   }
   if (!_rodSmi()) return;
+  if (_rodBezi) { document.getElementById('rod-modal').classList.add('open'); return; }   // okno zavřené během čekání: zase ukáže, že se runa čte
   if (_rodMa && !_rodZnovu) { showAppTab('runeday'); return; }   // dnes už taženo → tlačítko pod RÚNAR vede do záložky
   _rodVid('rod-choices', true);
   _rodVid('rod-grid', false);
@@ -206,8 +213,10 @@ async function _rodCti(r) {
     // Server mohl vrátit dnešní text z jiného zařízení — pak platí jeho runa, ne ta, kterou člověk právě zvolil.
     _rodZnovu = false;
     _rodUkaz(res.rune || r.n, res.text, lang);
+    // Kdo okno mezitím zavřel a šel jinam, toho runa dne z obrazovky nevytrhne (jako čtení, 2026-12-26); tlačítko už vede k ní.
+    var ceka = document.getElementById('rod-modal').classList.contains('open');
     rodZavri();
-    showAppTab('runeday');
+    if (ceka) showAppTab('runeday');
   } finally { _rodBezi = false; }
 }
 

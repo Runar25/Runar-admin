@@ -16,7 +16,6 @@
 
 // ── Delete Account ──────────────────────────────────────
 function openDeleteModal() {
-  const isIs = lang === 'is';
   const el = document.getElementById('delete-account-modal');
   if (!el) return;
   document.getElementById('dam-title').textContent   = t('dam_title');
@@ -33,7 +32,6 @@ function closeDeleteModal() {
 async function confirmDeleteAccount() {
   const confirmBtn = document.getElementById('dam-confirm');
   const errEl      = document.getElementById('dam-error');
-  const isIs       = lang === 'is';
 
   confirmBtn.disabled    = true;
   confirmBtn.textContent = t('deleting_btn');
@@ -44,7 +42,7 @@ async function confirmDeleteAccount() {
     const token   = session.data.session?.access_token;
     if (!token) throw new Error('Not authenticated');
 
-    const res  = await fetch('https://pmitxjvkeovijreepror.supabase.co/functions/v1/delete-account', {
+    const res  = await fetch(SB_URL + '/functions/v1/delete-account', {
       method:  'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
     });
@@ -59,7 +57,8 @@ async function confirmDeleteAccount() {
   } catch (e) {
     confirmBtn.disabled    = false;
     confirmBtn.textContent = t('delete_btn');
-    errEl.textContent      = e.message;
+    console.error('delete account failed:', e && e.message);   // technický text patří do konzole, ne člověku (§10)
+    errEl.textContent      = t('err_generic');
     errEl.style.display    = 'block';
   }
 }
@@ -395,7 +394,7 @@ async function redeemCode() {
   try {
     const { data: { session } } = await sb.auth.getSession();
     const res  = await fetch(
-      'https://pmitxjvkeovijreepror.supabase.co/functions/v1/redeem-code',
+      SB_URL + '/functions/v1/redeem-code',
       {
         method: 'POST',
         headers: {
@@ -416,7 +415,7 @@ async function redeemCode() {
         'Invalid session':       t('redeem_err_session'),
         'rate_limited':          t('redeem_err_rate'),
       };
-      setSt('st-redeem', msgs[data.error] || data.error || 'Error.', 'err');
+      setSt('st-redeem', msgs[data.error] || t('err_generic'), 'err');
       btn.disabled = false;
       return;
     }
@@ -444,7 +443,8 @@ async function redeemCode() {
     }, 4000);
 
   } catch(e) {
-    setSt('st-redeem', e.message, 'err');
+    console.error('redeem failed:', e && e.message);
+    setSt('st-redeem', t('err_generic'), 'err');
   }
   btn.disabled = false;
 }

@@ -23,9 +23,10 @@ function journalLimit() {
 // 'someone' readings (tester test data) never appear in the user's own journal
 var _J_MOJE = 'reading_mode.is.null,reading_mode.eq.mine';
 
+var _jNacitani = 0;   // číslo načtení: při přihlášení běží dvě (ještě s limitem Rune Seekera a s pravým účtem) a starší nesmí přepsat novější
 async function loadJournal() {
   if (!currentUser) { hideJournal(); return; }
-  const uid = currentUser.id;
+  const uid = currentUser.id, moje = ++_jNacitani;
   if (_jUcet !== uid) { _jZapomen(); _jUcet = uid; }
   _jUkazObsah();
   // Relaci server teprve obnovuje: dotaz bez ní vrátí prázdno a deník by tvrdil „zatím žádná čtení“. Po obnově se načte znovu (initAuth).
@@ -45,10 +46,10 @@ async function loadJournal() {
     const { data, error } = await q;
     if (error) throw error;   // klient chybu nevyhazuje — bez tohohle by chyba vypadala jako prázdný deník (2026-10-10)
     await Promise.race([vedle, new Promise(function (r) { setTimeout(r, 4000); })]);   // seznam naráz; zdržení runy dne ho ale nepodrží
-    if (_jUcet !== uid) return;
+    if (_jUcet !== uid || moje !== _jNacitani) return;
     renderJournal(data || []);
   } catch (e) {
-    if (_jUcet === uid) _journalLoadFailed();
+    if (_jUcet === uid && moje === _jNacitani) _journalLoadFailed();
   }
   vedle.then(function () { if (_jUcet === uid && _jNacteno) renderJournal(); });
 }
@@ -373,12 +374,13 @@ function _jHlas(e) {
   return '<button type="button" class="btn-voice" id="jvoice-btn" onclick="playReadingVoice()"></button><div class="jcard-audio-player" id="jvoice"></div>';
 }
 // Odchod ze záznamu: hlas skončí (vyměněný přehrávač by hrál dál bez ovládání).
-function _jHlasStop() { if (typeof _SVICKY !== 'undefined' && _SVICKY.jv && typeof svickaStop === 'function') svickaStop('jv'); }
+// Záznam s vyprázdněným přehrávačem se příště nakreslí znovu: do 2026-12-26 zůstalo po ‹ BACK a novém otevření „Rúnar promluvil“ a hlas nešel pustit.
+function _jHlasStop() { if (typeof _SVICKY !== 'undefined' && _SVICKY.jv && typeof svickaStop === 'function') { svickaStop('jv'); delete _jHtml['journal-open']; } }
 async function playReadingVoice() {
   const z = _jOtevreny(), e = z && !z.den ? z.e : null;
-  const btn = document.getElementById('jvoice-btn'), player = document.getElementById('jvoice');
+  const btn = document.getElementById('jvoice-btn'), player = document.getElementById('jvoice'), ote = _jStav.ote;
   if (!e || !btn || !player || !currentUser) return;
-  const porad = function () { return btn.isConnected !== false && document.getElementById('jvoice') === player; };   // člověk mezitím neotevřel jiný záznam
+  const porad = function () { return btn.isConnected !== false && document.getElementById('jvoice') === player && (_jStav.ote === ote || _jSiroky()); };   // člověk mezitím záznam nezavřel ani neotevřel jiný
   btn.disabled = true; setRuneText(btn, t('voice_btn_loading'));
   try {
     const { data: { session } } = await sb.auth.getSession();
@@ -398,7 +400,7 @@ async function playReadingVoice() {
     const blob = await fetch(data.audio_url).then(function (r) { return r.blob(); });
     if (porad() && (typeof activeAppTab === 'undefined' || activeAppTab === 'journal')) {
       player.innerHTML = _makeCapPlayer('jv', URL.createObjectURL(blob), true);
-      _capWire('jv', true);
+      _capWire('jv');
       svickaNazev('jv', _jJmeno(z), z.runy.length ? z.runy : null);   // název a runy na zamčené obrazovce
       setRuneText(btn, t('voice_btn_done'));
     } else { setRuneText(btn, t('jcard_voice_btn')); btn.disabled = false; }   // hlas je uložený, příště se pustí hned

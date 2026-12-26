@@ -357,6 +357,11 @@ function _capStop(p) { svickaStop(p); }
 
 // ─── LANGUAGE ────────────────────────────────────────────
 function setLang(l) {
+  if (typeof _cteniBezi !== 'undefined' && _cteniBezi) {   // čtení se právě tvoří: přepne se, až doběhne (_drzJazyk, runar-reading.js)
+    _jazykPoCteni = l === lang ? null : l;
+    if (_jazykPoCteni) showToast(t('lang_po_cteni'), 5000);
+    return;
+  }
   if (l === lang) return;
   localStorage.setItem('runar_lang', l);
   // Save to profile async (best-effort)
@@ -468,9 +473,9 @@ async function confirmLangSwitch() {
   document.getElementById('lang-switch-modal').classList.remove('open');
   if (!pendingLang) return;
   lang = pendingLang; pendingLang = null;
-  applyLangToggle(lang); updateUIText(); buildPills();
-  if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
-  await _generateReading();
+  applyLangToggle(lang); updateUIText(); updateSidePanel(); buildPills();
+  if (typeof _rodPushKresli === 'function') _rodPushKresli(); if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
+  await _drzJazyk(_generateReading);
 }
 function showCachedReading(l) {
   const cached = readerTexts[l];
@@ -1070,6 +1075,7 @@ function updateUIText() {
   document.documentElement.lang = lang;
   _syncPillLang();   // MUSI predchazet _askPlaceholder() nize — duvod u te funkce
   // 2026-10-21 (owner): značka RÚNAR → domovská stránka webu (RUNAR_HOME_URL); do té doby AGNDOFA → agndofa.is. V Play bez odkazu.
+  var _hb = document.getElementById('hamburger-btn'); if (_hb) _hb.setAttribute('aria-label', t('menu_aria'));
   setText('ui-brand', 'RÚNAR');   // 2026-10-28 (228c8f1c): vede domů v appce (_domuAppky), web je v menu
   // runa dne (2026-11-15): jen statické popisky tlačítka a okna (§14) — dnešní text kreslí _rodPaint/_rodUkaz (runar-runa-dne.js)
   setText('rod-btn', t('rod_btn')); setText('rod-title', t('rod_btn')); setText('rod-sub', t('rod_sub'));
@@ -1202,9 +1208,11 @@ async function loadCollection() {
       .select('rune_name, lang, version, text, audio_url, ready')
       .eq('ready', true)
       .order('version');
+    if (result.error) throw result.error;   // klient chybu nevyhazuje
     data = result.data;
   } catch(e) {
     console.warn('Collection: audio fetch failed, rendering without audio markers', e);
+    return;   // nahrávky z minula zůstanou
   }
 
   const bylaNahravka = !!(activeCollRune && collAudioMap[activeCollRune.n]?.[lang]?.length);
@@ -1403,7 +1411,7 @@ function maybeShowWhereToStart() {
   m.classList.add('open');
   var b = document.getElementById('wts-open'); if (b) b.focus();
 }
-var _wtsRozsvit = false, _navodCeka = false;
+var _wtsRozsvit = false, _navodCeka = false, _wtsOdchod = false;
 // Co na čtení čeká, než na něj člověk poprvé přijde: rozsvícení „How a reading works“ a „?“ po okně Where to start, návod po prvním přihlášení.
 function _pokynyVeCteni() {
   if (_wtsRozsvit) {
@@ -1432,13 +1440,14 @@ function closeWhereToStart(doKolekce) {
     // 2026-12-26: „How a reading works“ i „?“ jsou na jiné obrazovce než Rúnar → rozsvítí se, až tam člověk přijde (_pokynyVeCteni).
     _wtsRozsvit = true;
     if (activeAppTab === 'reading') _pokynyVeCteni();
-    if (doKolekce) setTimeout(function () { showAppTab('collection'); }, 600);
+    // ukázka nabídky (_navPoprve) počká: na Rúnarově obrazovce by se otevřela a hned zase zavřela
+    if (doKolekce) { _wtsOdchod = true; setTimeout(function () { _wtsOdchod = false; showAppTab('collection'); }, 600); }
   };
   var klid = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!card || !cil || !cil.getBoundingClientRect().width) { dokonci(); return; }
   if (klid) {   // bez animací: žádný let ani plynulý posun — jen skok k popisku, ať je rozzáření vidět
     var rk = cil.getBoundingClientRect();
-    if (!uRunara && (rk.top < 56 || rk.bottom > (window.innerHeight || 0) - 40)) window.scrollTo(0, Math.max(0, window.scrollY + rk.top - (window.innerHeight || 0) * 0.2));
+    if (!uRunara && (rk.top < _podListou() || rk.bottom > (window.innerHeight || 0) - 40)) window.scrollTo(0, Math.max(0, window.scrollY + rk.top - (window.innerHeight || 0) * 0.2));
     dokonci(); return;
   }
   // Cíl = TEXT popisku, ne tlačítko přes celou šířku karty (s ním by měřítko vyšlo 1 a okno by se nezmenšilo).
@@ -1459,7 +1468,7 @@ function closeWhereToStart(doKolekce) {
   // Cíl musí být vidět, jinak by zasunutí nikdo neviděl — na telefonu je „How a reading works“ pod Rúnarovou fotkou. A nesmí stát uprostřed
   // obrazovky: tam stojí okno, nebylo by kam letět (ověřeno v prohlížeči 2026-10-11) → popisek do horní třetiny.
   var r0 = cil.getBoundingClientRect(), vyska = window.innerHeight || 0, chci = vyska * 0.2;
-  if (!uRunara && (r0.top < 56 || r0.top > vyska * 0.35)) {
+  if (!uRunara && (r0.top < _podListou() || r0.top > vyska * 0.35)) {
     window.scrollTo({ top: Math.max(0, window.scrollY + r0.top - chci), behavior: 'smooth' });
     setTimeout(zasun, 550);
   } else zasun();

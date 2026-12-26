@@ -6,7 +6,8 @@
 // (nic se neodesílá ani neúčtuje). Prochází: (A) uložené čtení → hlas posílá jeho reading_id, žádný podpis · (B) přepnutí jazyka =
 // nové čtení; po návratu hlas patří ke čtení NA OBRAZOVCE, ne k poslednímu · (C) čtení pro někoho jiného (neukládá se) → podpis
 // z claude-proxy, žádné reading_id · (D) „už zaznělo“ (409) → tlačítko „Rúnar promluvil“, žádná chyba · (E) deník: hlas u single
-// i výkladu, zakládací Norny bez hlasu, ťuknutí pošle id své karty a pustí uložený hlas · (F) menu: počet hlasů jen testerovi.
+// i výkladu, zakládací Norny bez hlasu, ťuknutí pošle id své karty a pustí uložený hlas · (F) menu: počet hlasů jen testerovi ·
+// (G) přepnutí jazyka během tvorby výkladu počká, až výklad doběhne.
 // Netvrdí nic o serveru (to drží verify_hlas_ke_cteni.js) ani o vzhledu. Útok: scripts/protipriklady.py → PRIPADY.
 //   node scripts/verify_hlas_appka.js
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), cp = require('child_process');
@@ -126,6 +127,31 @@ const srv = http.createServer((req, res) => {
     const a = document.getElementById('jv-a'); otevriZaznam('cj-single'); v.konec = !!a && !a.getAttribute('src');
     return v;
   })()`);
+  // (E) nejnovější záznam: po ‹ BACK a novém otevření jde hlas pustit znovu; hlas, který dorazí až po zavření, nezačne hrát nad seznamem
+  const e2 = await ev(`(async () => {
+    const k = 'cnej', v = {};
+    renderJournal([{ id: 'nej', rune_name: 'Fehu', rune_glyph: 'ᚠ', lang: 'en', short_text: 'Nejnovější.', deep_text: '', area: null, drawn_at: new Date(Date.now() + 1000).toISOString() }]);
+    v.prvni = _jVidet[0].k === k; otevriZaznam(k); await playReadingVoice(); zavriZaznam(); otevriZaznam(k);
+    const b = document.getElementById('jvoice-btn'); v.znovu = !!b && !b.disabled;
+    const p = playReadingVoice(); zavriZaznam(); await p;
+    v.ticho = !((document.getElementById('jv-a') || { getAttribute() { return ''; } }).getAttribute('src'));
+    return v;
+  })()`);
+  ok('(E) deník: po zavření a novém otevření nejnovějšího záznamu jde hlas pustit znovu', e2 && e2.prvni && e2.znovu, JSON.stringify(e2));
+  ok('(E) deník: hlas, který dorazí po zavření záznamu, nezačne hrát', e2 && e2.ticho, JSON.stringify(e2));
+  // (G) přepnutí jazyka, zatímco se výklad tvoří: počká, text se uloží pod svůj jazyk a hlas po přepnutí patří k němu (2026-12-26)
+  const g = await ev(`(async () => {
+    showAppTab('reading'); lang = 'en'; _readingMode = 'mine'; readerRune = null; _spreadMode = 'norns'; _spread3Runes = RUNES.slice(0, 3);
+    const puv = callProxy; callProxy = async function () { await new Promise((r) => setTimeout(r, 200)); return puv.apply(null, arguments); };
+    const p = readRune(); await new Promise((r) => setTimeout(r, 60)); setLang('is');
+    const v = { behem: lang, hlaska: (document.getElementById('toast') || {}).textContent === t('lang_po_cteni') };
+    await p; callProxy = puv; v.po = lang; v.klice = Object.keys(readerTexts).join(',');
+    const n0 = window.__hlas.length; await generateVoice(); v.id = (window.__hlas.slice(n0)[0] || {}).reading_id || null; v.cekane = 'ctení-' + window.__cteni.length;
+    _spreadMode = 'single'; setLang('en'); return v;
+  })()`);
+  ok('(G) jazyk se během tvorby výkladu nepřepne, až po něm, a appka to řekne', g && g.behem === 'en' && g.hlaska && g.po === 'is', JSON.stringify(g));
+  ok('(G) výklad je uložený pod jazykem, ve kterém vznikl, a hlas patří k němu', g && g.klice === 'en' && g.id === g.cekane, JSON.stringify(g));
+
   ok('(E) deník: tlačítko hlasu u single i výkladu, u zakládacích Noren ne', e && e.tl && e.tl[0] && e.tl[1] && !e.tl[2], JSON.stringify(e && e.tl));
   ok('(E) deník: ťuknutí pošle id otevřeného čtení a jeho jazyk', e && e.body && e.body.reading_id === 'j-spread' && e.body.lang === 'is', JSON.stringify(e && e.body));
   ok('(E) deník: uložený hlas se pustí (přehrávač, tlačítko „promluvil“)', e && e.prehravac && String(e.btn).trim() === String(done).trim(), JSON.stringify(e));

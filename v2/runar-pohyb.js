@@ -61,7 +61,7 @@ function _navPoprve() {
     var videl = false; try { videl = localStorage.getItem(NAV_VIDEL) === '1'; } catch (e) {}
     if (videl || ++pokusu > 240) { clearInterval(hlidac); return; }
     if (document.documentElement.classList.contains('uvod') || !_wtsVidel() || document.querySelector('.modal-overlay.open,.side-panel.open')
-      || activeAppTab !== 'runar' || _tah) return;
+      || activeAppTab !== 'runar' || _wtsOdchod || _tah) return;
     clearInterval(hlidac);
     _navZapisVidel();
     if (!_navLista().classList.contains('nav-pripnuto') || !_navSiroky()) nabidka(true);

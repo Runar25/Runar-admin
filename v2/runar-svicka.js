@@ -16,7 +16,7 @@
 //   svickaHtml(prefix, src, {autoplay, svisla}) → markup (<audio id="<prefix>-a"> + .svp); svislá = jen zvuk a nota, kresbu
 //                                                 <svg class="svp-svisla" id="<prefix>-sv"> má papír (runar-reader.html)
 //   svickaNapoj(prefix)                        → oživí přehrávač s tím prefixem (po vložení markupu do stránky)
-//   svickaPrepni(prefix) · svickaReset(prefix) · svickaStop(prefix)
+//   svickaPrepni(prefix) · svickaStop(prefix)
 //   svickaTvor(prefix) · svickaHotovo(prefix)   čekání na hlas: svíčka se tvoří, po příchodu zvuku se dotvoří (níž u tvor())
 //   svickaZtis(prefix)                         tiché zastavení (smotaný papír, owner 2026-10-30 „7. ano“)
 
@@ -449,13 +449,14 @@ function svickaPrepni(prefix) { var s = _SVICKY[prefix]; if (s) s.prepni(); }
 function svickaNazev(prefix, nazev, runa) { var s = _SVICKY[prefix]; if (s) s.nazev(nazev, runa); }   // název (a runa) na zamčené obrazovce — text/objekt nebo funkce
 // Přepnutí záložky zastaví hlas (owner 2026-10-29 „má se zastavit“): svíčka mizí z očí, hlas by mluvil dál bez ovládání. Bez poryvu.
 function svickaZtisVse() { for (var k in _SVICKY) { var s = _SVICKY[k]; if (s && s.a && !s.a.paused) s.ztis(); } }
-function svickaReset(prefix) { var s = _SVICKY[prefix]; if (s) s.reset(); }
 function svickaZtis(prefix) { var s = _SVICKY[prefix]; if (s && s.a && !s.a.paused) s.ztis(); }   // tiché zastavení (smotaný papír)
 function svickaTvor(prefix) { var s = _SVICKY[prefix]; if (s) s.tvor(); }       // čekání na hlas: svíčka se tvoří
 function svickaHotovo(prefix) { var s = _SVICKY[prefix]; if (s) s.hotovo(); }   // hlas dorazil (src nastavený): dotvoří se a jiskra blikne
 function svickaStop(prefix) {   // zastavit a vyprázdnit (nové čtení, jiný jazyk); removeAttribute + load(), ne src='' (viz svickaHtml)
   var a = document.getElementById(prefix + '-a'), s = _SVICKY[prefix];
   if (s && a && !a.paused) s.ztis();
+  var src = a ? a.getAttribute('src') || '' : '';
   if (a) { a.removeAttribute('src'); a.load(); }
+  if (src.indexOf('blob:') === 0) URL.revokeObjectURL(src);   // jinak každý přehraný hlas drží paměť do obnovení stránky
   if (s) s.reset();
 }

@@ -468,6 +468,10 @@ PRIPADY = [
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    + (z.den < _rodDnes() ? ', '    + (true ? '),   # LOOKING BACK i u dneška
  ('chyti', 'verify_denik.js', 'v2/runar-pohyb.js', 'replace', " else if (tab === 'journal') zavriZaznam();", ''),   # JOURNAL v nabídce otevřený záznam nezavře
  ('chyti', 'verify_denik.js', 'v2/runar-reader.css', 'replace', '  .j-two{display:grid;', '  .j-two{'),   # na počítači zase pod sebou
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    if (_jUcet !== uid || moje !== _jNacitani) return;', '    if (_jUcet !== uid) return;'),   # starší načtení přepíše novější
+ ('chyti', 'verify_hlas_appka.js', 'v2/runar-journal.js', 'replace', "svickaStop('jv'); delete _jHtml['journal-open']; }", "svickaStop('jv'); }"),   # po novém otevření záznamu nejde hlas pustit
+ ('chyti', 'verify_hlas_appka.js', 'v2/runar-journal.js', 'replace', ' && (_jStav.ote === ote || _jSiroky()); };', '; };'),   # hlas začne hrát nad seznamem
+ ('chyti', 'verify_hlas_appka.js', 'v2/runar-app.js', 'replace', "  if (typeof _cteniBezi !== 'undefined' && _cteniBezi) {", '  if (false) {'),   # jazyk se přepne uprostřed tvorby čtení
  ('nesmi', 'verify_denik.js', 'v2/runar-journal.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "  try { localStorage.setItem(WTS_KLIC, '1'); } catch (e) {}", ''),
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', '  setTimeout(maybeShowWhereToStart, 1800);', ''),

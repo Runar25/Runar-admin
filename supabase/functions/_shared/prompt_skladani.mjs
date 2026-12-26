@@ -1459,6 +1459,8 @@ const UI_TEXT = {
     st_traversing:   'Rúnar is traversing the realms…',
     st_spoken:       '✓ Rúnar has spoken. Review and commit.',
     st_saving:       'Saving…',
+    lang_po_cteni:   'The language changes when this reading is done.',   // 2026-12-26: přepnutí během tvorby čtení počká
+    menu_aria:       'Menu',
     st_saved:        '✓ Saved.',
     st_saved_local:  '✓ Saved locally.',
     st_fill_fields:  'Fill in both fields.',
@@ -2078,6 +2080,8 @@ const UI_TEXT = {
     st_traversing:   'Rúnar fer um heimana…',
     st_spoken:       '✓ Rúnar hefur talað.',
     st_saving:       'Vistandi…',
+    lang_po_cteni:   'Tungumálið breytist þegar lestrinum lýkur.',   // 2026-12-26: „lestrinum lýkur“ viz seek_hint
+    menu_aria:       'Valmynd',
     st_saved:        '✓ Vistað.',
     st_saved_local:  '✓ Vistað staðbundið.',
     st_fill_fields:  'Fylltu í bæði svæðin.',
@@ -2736,7 +2740,7 @@ function zavoj(id, kotva, text, tlacitko, akce, svit) {
   if (svit) {
     if (typeof window.rozsvit === 'function') { window.rozsvit(p); window.rozsvit(b); }
     var r = z.getBoundingClientRect();
-    if ((r.top < 56 || r.bottom > (window.innerHeight || 0)) && z.scrollIntoView) z.scrollIntoView({ block: 'center',
+    if ((r.top < (typeof _podListou === 'function' ? _podListou() : 56) || r.bottom > (window.innerHeight || 0)) && z.scrollIntoView) z.scrollIntoView({ block: 'center',
       behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' });
   }
   return z;

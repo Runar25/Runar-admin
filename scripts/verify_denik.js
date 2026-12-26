@@ -29,9 +29,9 @@ const DB = `(() => {
   const dny = []; for (let i = 0; i < 30; i++) dny.push({ den: den(i), rune: 'Isa', lang: 'en', text: 'Day ' + i + ' is still.', note: null, note_later: null, created_at: den(i) + 'T07:00:00Z' });
   window.__db = { readings: cti, rune_day: dny }; window.__dotazy = []; window.__zapisy = []; window.__zapisChyba = false;
   sb.from = function (tab) {
-    const q = { tab, eq: {}, limit: 0, head: false, upd: null }; window.__dotazy.push(q);
+    const q = { tab, eq: {}, limit: 0, head: false, upd: null, ceka: window.__ceka || 20 }; window.__dotazy.push(q);
     const p = { select(s, o) { q.head = !!(o && o.head); return p; }, eq(k, v) { q.eq[k] = v; return p; }, or(v) { q.or = v; return p; }, order() { return p; }, limit(n) { q.limit = n; return p; }, update(v) { q.upd = v; return p; },
-      then(ok, ne) { return new Promise((r) => setTimeout(r, 20)).then(() => {
+      then(ok, ne) { return new Promise((r) => setTimeout(r, q.ceka)).then(() => {
         if (q.upd) { if (window.__zapisChyba) return { error: { message: 'x' } }; if (tab !== 'rune_day') return { error: null }; window.__zapisy.push(q); Object.assign(window.__db[tab].find((d) => d.den === q.eq.den), q.upd); return { error: null }; }
         const v = q.eq.user_id === 'denik' ? (window.__db[tab] || []) : []; return q.head ? { count: v.length, error: null } : { data: JSON.parse(JSON.stringify(q.limit ? v.slice(0, q.limit) : v)), error: null }; }).then(ok, ne); } };
     return p; };
@@ -137,6 +137,10 @@ const DB = `(() => {
     await klik('.j-tab:nth-child(3)'); r = await radky(); rekni(r.length === 30 && !await vidim('#zavoj-denik'), 'všechny své runy dne vidí pod RUNE OF THE DAY', String(r.length));
     await klik('#journal-stone'); rekni(await vidim('#journal-pick') && !await vidim('#journal-pick .pills'), 'výběr runy je u runy dne volný'); await ev("denikCo('all'); 1");
     rekni(!await vidim('#journal-pick') && !await ev('_jStav.runa'), 'zpět na ALL výběr zase zamkne');
+
+    // přihlášení na deníku: první načtení ještě s limitem Rune Seekera doběhne až po druhém s pravým účtem
+    const soubeh = await ev(`(async () => { __ucet('rune_seeker'); window.__ceka = 400; const a = loadJournal(); window.__ceka = 20; __ucet('premium'); const b = loadJournal(); await b; await a; return _jVidet.filter((z) => !z.den).length; })()`);
+    rekni(soubeh === 12, 'pomalejší starší načtení nepřepíše novější (celý deník zůstane celý)', String(soubeh));
 
     poj.krok('komu co patří');
     await ev('window.__den = false; 1'); await denik('premium'); r = await radky();

@@ -879,13 +879,27 @@ function zpetNaFormular() {
   setup.style.display = 'block';
   _posunPodListu(setup, false, 8);
 }
+// Přepnutí jazyka počká, až čtení doběhne (2026-12-26): text by se jinak uložil pod jazyk, do kterého člověk mezitím přepnul, a hlas i Ask
+// by pracovaly s textem v jiném jazyce. setLang (runar-app.js) si volbu odloží do _jazykPoCteni a řekne to.
+var _cteniBezi = false, _jazykPoCteni = null;
+async function _drzJazyk(tvor) {
+  _cteniBezi = true;
+  try { return await tvor(); }
+  finally {
+    _cteniBezi = false;
+    var l = _jazykPoCteni; _jazykPoCteni = null;
+    if (l && l !== lang) setLang(l);
+  }
+}
+// Text čtení, které je na obrazovce. Výklad po přepnutí jazyka zůstává v tom, ve kterém vznikl, a hlas i Ask patří k němu.
+function _rtNyni() { return readerTexts[lang] || readerTexts[lang === 'is' ? 'en' : 'is'] || {}; }
 async function readRune() {
   if (_spreadMode === 'kriz') {
     // Návštěvník táhne jako přihlášený; kartu po tahu dá _generateSpreadReading (2026-10-22, DECISIONS 2026-10-22 (4) bod 8b).
     if (_spreadCount(_spread5Runes) === _spreadN() && !readerRune) {
       _ukazVyklad();
       readerTexts = {}; voiceGenerated = {};
-      await _generateSpread5Reading();
+      await _drzJazyk(_generateSpread5Reading);
       return;
     }
     if (!readerRune) return;
@@ -900,7 +914,7 @@ async function readRune() {
     if (_spreadCount(_spread7Runes) === _spreadN() && !readerRune) {
       _ukazVyklad();
       readerTexts = {}; voiceGenerated = {};
-      await _generateHorseshoeReading();
+      await _drzJazyk(_generateHorseshoeReading);
       return;
     }
     if (!readerRune) return;
@@ -917,7 +931,7 @@ async function readRune() {
     if (_spreadCount(_spread9Runes) === _spreadN() && !readerRune) {
       _ukazVyklad();
       readerTexts = {}; voiceGenerated = {};
-      await _generateYggdrasilReading();
+      await _drzJazyk(_generateYggdrasilReading);
       return;
     }
     if (!readerRune) return;
@@ -932,7 +946,7 @@ async function readRune() {
     if (_spreadCount(_spread3Runes) === _spreadN() && !readerRune) {
       _ukazVyklad();
       readerTexts = {}; voiceGenerated = {};
-      await _generateNornsReading();
+      await _drzJazyk(_generateNornsReading);
       return;
     }
     if (!readerRune) return;
@@ -948,7 +962,7 @@ async function readRune() {
   const u = readerUser, drawn = readerRune, life = u.lifeRune;
   _renderLifeBadge(life);
   readerTexts = {}; voiceGenerated = {};
-  await _generateReading();
+  await _drzJazyk(_generateReading);
 }
 
 // ─── Ask Rúnar — follow-up Q&A (Premium, one question per reading) ───────────
@@ -1253,7 +1267,7 @@ function _askZavoj(q) {
 // Čekající otázka ze zamčeného Asku — sessionStorage (přežije odchod do okna cesty a na web v téže kartě). akce: 'uloz' | 'vezmi' | 'pryc'.
 // Váže se ke čtení (_lastReadingId; u neuloženého čtení začátek jeho textu): u jiného čtení 'vezmi' nevrátí nic.
 function _askCeka(akce, q) {
-  var cteni = _lastReadingId || ('t:' + String(((readerTexts[lang] || {}).short) || '').slice(0, 80));
+  var cteni = _lastReadingId || ('t:' + String(_rtNyni().short || '').slice(0, 80));
   try {
     if (akce === 'uloz') sessionStorage.setItem('runar_ask_ceka', JSON.stringify({ q: q, cteni: cteni }));
     else if (akce === 'pryc') sessionStorage.removeItem('runar_ask_ceka');
@@ -1331,7 +1345,7 @@ async function askRunar() {
   if (!q) return;
   // 2026-10-12 (DECISIONS 2026-10-12 (7), krok 2): psaná otázka bez souhlasu se neposílá — políčko souhlasu pod polem.
   if (_needsQuestionConsent()) { _showQuestionConsent(inp); setSt('ask-status', t('qconsent_need_ask')); return; }
-  var reading = (readerTexts[lang] && readerTexts[lang].short) || '';
+  var reading = _rtNyni().short || '';
   if (!reading) return;
   var runes = (_lastSegs && _lastSegs.length)
     ? _lastSegs.map(function (s) { return s.rune; }).filter(Boolean).join(', ')
@@ -1376,7 +1390,7 @@ async function askRunar() {
   // a komentář sliboval strop podle jazyka — byl jeden pro oba.
   var askCap = RUNAR_MODES.ask.max_tokens;
   // Neuložené čtení (pro někoho jiného): Ask stejně jako u vlastního — server ho pozná podle podpisu čtení (owner 2026-10-31).
-  var _rtA = readerTexts[lang] || {};
+  var _rtA = _rtNyni();
   var _askListek = (!_askJournal && _rtA.voice) ? { ticket: _rtA.voice.ticket, text: _rtA.voice.text } : null;
   var res = await callProxy(sys, prompt, askCap, shouldUseCredit(), SPREAD_COSTS.single.credits, _askJournal, 'ask', _askListek);
   if (res.error) {
@@ -1511,7 +1525,7 @@ async function generateVoice() {
     // 2026-10-11 (DECISIONS (61)): hlas patří ke čtení — uložené čtení server najde podle reading_id (text vezme z deníku a hlas uloží,
     // další přehrání je zdarma), neuložené nese podpis z claude-proxy (_voiceTicket). `text` posílá appka dál jen kvůli staré verzi
     // serveru, dokud se nová nenasadí; nová ho od ne-admina nebere.
-    const _rt = readerTexts[lang] || {};   // čtení, které je na obrazovce (po přepnutí jazyka to není _lastReadingId)
+    const _rt = _rtNyni();   // čtení, které je na obrazovce (po přepnutí jazyka to není _lastReadingId)
     const res = await fetch(EL_PROXY, {
       method: 'POST',
       headers: elHeaders,
