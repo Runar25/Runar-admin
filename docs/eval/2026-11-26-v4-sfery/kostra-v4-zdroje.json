@@ -3356,6 +3356,20 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H255": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-26 18:28 v session 38842d04, přečtená celá i s odpovědí, která na ni navazovala.",
+   "vyklad": "Instruction and correction. A sentence of the owner is a view, not a definition: it is checked like an idea from Gemini (how it is written now, what it would change in a finished text, strong and weak points) before anything becomes a definition; a definition changes only on his yes. The five rows compiled from his sentences are a draft, not the definition. The line that every reading has its own Mirror seems to come from a Gemini analysis he forwarded; it is being checked, not adopted: it differs from one Mirror per tension (H208).",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "a786199c4717",
+    "kde": [
+     "2026-12-26 18:28 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

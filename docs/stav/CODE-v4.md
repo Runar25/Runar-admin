@@ -1,12 +1,12 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-26 · **Téma:** kostra V4 a vše kolem V4; od 24. 12. i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-47
+**Poslední číslo otázky:** V-48
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **H250 (12-26):** nic znovu od nuly; zapsané uspořádat do jádra pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta, smíšené řádky rozdělit; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). H251: u věty nejlepší znění, definice, řetěz změn; H252–H253: hotová = prošla zkouškou proti definici; definice Zrcadla po pěti řádcích (lab §38; V-47 se ho ptá CODE-read, „platí“ zapsat z přepisu 38842d04). H254: jedna primární definice, rozdíl napřed ohlásit.
+- **H250 (12-26):** nic znovu od nuly; zapsané uspořádat do jádra pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta, smíšené řádky rozdělit; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). H251: u věty nejlepší znění, definice, řetěz změn; H252–H253: hotová = prošla zkouškou proti definici; pět řádků o Zrcadle prověřeno (lab §39, V-48); H255: jeho věta je pohled, prověřit. H254: jedna primární definice, rozdíl napřed ohlásit.
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
 - **Teď:** stavba čtyř vět na skutečných čteních, která 12-22 hodnotil (tužka, oheň, pochodeň); stín ve větě 3 (H249). Abstraktní řádky karty mu neukazovat bez čtení.
@@ -26,7 +26,7 @@
 - **V-43** (2026-12-26) Platí stavba čtyř vět, jak ji ukazují čtení tužky, ohně a pochodně?
 - **V-44** (2026-12-26, H249) Má být stín runy ve větě 3 vždycky, nebo jen když se hodí?
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
-- **V-47** (12-26) Které z pěti řádků definice Zrcadla platí?
+- **V-48** (12-26, H255) Platí řádky 2–4 o Zrcadle v novém znění (lab §39)?
 
 ## Zodpovězeno
 - (12-26) V-37, V-46: tužka *„hotova“*, projde-li zkouškou proti definici; podoba vzorku ano (H252).

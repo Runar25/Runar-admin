@@ -688,3 +688,21 @@ Zadání: *„najdi k ni vsechno tak to mame receno spravne.“* Pět řádků u
 
 Další dávka: délka (pohyby a intonace, ne počet vět; H167, H217) · bez otázky, základ pro Lucernu (H101, H210) · hlas Rúnara a různé začátky (H238) · píše se z textu čtení, napřed předem, pak model (H214, H238, H241) · model nedostane vzorovou ani odstrašující větu (H253).
 Do definice **ne**: „napřed opora“ a „nekončit ztrátou“ — nejsou jeho slova (první řádek karty stojí na H128, které mluví o břemeni člověka obecně).
+
+## 39. Prověrka pěti řádků o Zrcadle (H255, 2026-12-26): nejsou definice; V-47 nahrazuje V-48
+Dva slepí čtenáři (podagenti bez kontextu, jeden na kolo) zkoušeli řádky na Zrcadlech #206, #225, #220, #138, #171, #226, #209 (pět schválených, dvě zamítnutá scénková #225, #226); čtení jen u tužky a konvice.
+
+| znění | co ukázala zkouška |
+|---|---|
+| řádek 3 „no concrete situation“ | shazuje i schválenou tužku (*What is said and not heard is often said again, louder*) |
+| řádek 4 „does not retell or translate“ | shazuje schválenou konvici #171 (*A thought set down halfway does not always come back the same* opakuje čtení) |
+| řádky 1 a 4 | překrývají se: „turned into what happens to people“ je překlad, který 4 zakazuje |
+| druhé kolo „what happens to people in general“ | shazuje schválené #138 (mluví o věci, ne o lidech) |
+| druhé kolo, věc z obrazu pryč / „adds at least one thing“ | všechna posouditelná schválená prošla |
+
+Navržené znění (po druhém kole změněno „to people“ na „in life / about life“, to už nikdo nezkoušel):
+- 2. *It leaves the things of the picture behind; what happens to them may come along, as it happens in life.*
+- 3. *It speaks generally, about life: not a staged scene with its own cast, and no named area of life.*
+- 4. *It is more than the reading in plainer words: it adds at least one thing the reading did not say.*
+
+Meze: zamítnuté jsou jen scénky, takže u řádků 2 a 4 není ukázáno, že něco špatného chytí; pět Zrcadel nemá čtení; jeden čtenář na kolo. Řádek 3 zužuje jeho „konkrétní životní situace“ (H219) na scénku s postavami — čtení je moje, potřebuje jeho ano.

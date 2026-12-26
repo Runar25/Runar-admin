@@ -24,6 +24,7 @@
 | # | open | from |
 |---|---|---|
 | 60 | **trials of the Mirror and the Lantern exist only for Kenaz** (`docs/runy/kenaz.zkouseno.md`, Mirror and Lantern; approved texts in the entry section 8.4); none for other runes, nor for the Icelandic of the new chain | [`../retezec-gemini.md`](../retezec-gemini.md) section 13 |
+| 87 | **one Mirror per tension, or every reading its own?** The valid row says one per tension (H208); a line the owner forwarded on 2026-12-26 says every reading has its own Mirror (seen on the sand and the boot readings, which share one tension) | H255 |
 
 ### Waiting ideas
 | no. | idea | from | how to try it |
