@@ -83,7 +83,7 @@ function poloz(dx,jede,zmena){okna.forEach(function(d,n){var o=off(n),st=d._o==n
 function kresli(){var k=P[i].k;RA.className='rada'+(k==='runar'?' ciste':'');RA.innerHTML=rada(k,s,ote);NA.innerHTML=nabidka(k);NA.classList.toggle('ote',ote)}
 function zavri(){ote=false;NA.classList.remove('ote');var b=RA.querySelector('.sip');if(b)b.classList.remove('ote')}
 function jdi(n,naraz){n=(n+N)%%N;if(n!==i)okna[n].scrollTop=0;i=n;ote=false;if(naraz){okna.forEach(function(d){d._o=null});}poloz(0,!naraz,true);kresli()}
-T.addEventListener('click',function(e){if(e.target.closest('.rada,.nab'))return;var r=T.getBoundingClientRect(),q=360/r.width;if((e.clientY-r.top)*q<47&&(e.clientX-r.left)*q<110)jdi(0,Math.abs(off(0))>1)});
+T.addEventListener('click',function(e){if(e.composedPath().indexOf(RA)>=0||e.composedPath().indexOf(NA)>=0)return;var r=T.getBoundingClientRect(),q=360/r.width;if((e.clientY-r.top)*q<47&&(e.clientX-r.left)*q<110)jdi(0,Math.abs(off(0))>1)});
 window.__krok=function(d){jdi(i+d)};window.__stav=function(z){for(var x in z)s[x]=z[x];obrazky();kresli()};
 window.__prvni=function(){s.den=false;s.cteni=false;obrazky();jdi(0,true);setTimeout(function(){ote=true;kresli()},350)};
 window.__pozdrav=function(){jdi(0,true);LI.src=I.pozdrav;setTimeout(function(){LI.src=I.lista},4500)};

@@ -38,10 +38,10 @@
 .w-lr{color:var(--muted);font-size:15px;margin-top:6px}
 .w-block{text-align:left;margin-top:34px}
 /* text runy jako čtení v appce (owner 2026-12-25, W-7): Literata rovně 18 px, měkčí bílá; Rúnarova otázka zlatou kurzívou */
-.w-shape{font-size:18px;line-height:1.7;color:var(--read,#E6E2D8);margin:0}
+.w-shape{font-size:var(--read-size,18px);line-height:var(--read-line,1.7);color:var(--read,#E6E2D8);margin:0}
 .w-sep{width:32px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:16px 0}
-.w-text p{font-size:18px;line-height:1.7;color:var(--read,#E6E2D8);margin:0 0 14px}
-.w-text .w-q{font-style:italic;font-size:17.3px;line-height:1.55;color:var(--gold)}
+.w-text p{font-size:var(--read-size,18px);line-height:var(--read-line,1.7);color:var(--read,#E6E2D8);margin:0 0 14px}
+.w-text .w-q{font-style:italic;font-size:calc(var(--read-size,18px)*.96);line-height:1.55;color:var(--gold)}
 .w-cta{margin-top:30px}
 .w-cta .note{margin-bottom:12px}
 a.btn-upgrade{display:inline-block;text-decoration:none}
