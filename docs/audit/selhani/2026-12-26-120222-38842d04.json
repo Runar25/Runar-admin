@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-26 12:02:22",
+ "session": "38842d04-1e80-4264-9705-cd5ba010e396",
+ "lane": "CODE-read",
+ "citace": "7. tohle bylo hodne spatne! protoze prave to ztraceni detailu mi hrozne vadilo. \njinak co vidim ja. pokud tvorime zneni vety pro cokoliv. zrcadlo, lucerna1,2 atd. tak co si myslim ja je, ze mit zapsanou vetu jak znela, datum, kdo  s nim prisel. vetinou to jste ty nebo gemini a delam spis upravy. na tu navazuje nejaka zmena ktera je zapsana, ale nejdulezitejsi je jak ta zmena vypada v obraze. tim s",
+ "co": "Owner potvrzuje, že mu vadí ztráta detailu při úpravách textů. A v mé předchozí odpovědi jsem navrhoval pořádek v textech Kenazu a neřekl jsem, že štítky verzí, záznam všech pokusů a generovaný přehled schválených textů už existují.",
+ "kde_bydlelo": "kostra/KOSTRA.md „Label of a draft“ (H175, H180) · docs/runy/kenaz.zkouseno.md (H178) · docs/runy/kenaz.md oddíl 8.4 (generuje stav_runy.js)",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "Zatím nic strojového pro moji chybu. Návrh ownerovi (neschválený, nepostavený): generovaný list na runu — u každého místa definice, platná věta se štítkem a zamítnuté — aby stav byl vidět bez hledání. Odkaz verze na verzi už stroj drží: 44 z 44 od 18. 12.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
