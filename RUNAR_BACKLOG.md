@@ -7,6 +7,10 @@
 ---
 
 ## Čtení a islandština — co zbývá (prompt prakticky hotový, owner 2026-10-12)
+- [ ] **Čtyři nová čtení s možnou vadou (kontrola 23 anglických čtení 2026-12-26, owner *„zapsat do backlog“*; CODE-v4).** Nález soudce, ne potvrzená vada.
+  - Detail navíc (VD23): d94cfaec Hagalaz „the roots still hold the bank“ (kořeny v obrazu nejsou) · 06b9f733 Fehu „A loose knot sits at the edge of a new net“.
+  - Význam mimo schválené heslo Kenaz (VD29): 10fad756 teplo svolává lidi (M6 jen naznačen) · b59df667 světlo lze předat a o své nepřijít (nekryje žádný řádek M).
+  → ověřit proti obrazu a heslu; u Kenazu buď vada čtení, nebo námět na doplnění hesla.
 - [ ] **Kenaz se sférou: věta 2 o sféře neví, věta 3 jen pokračuje obrazem (hlášení 4f2fb126, čtení ca12831e, S3; CODE-tune 2026-12-04).**
   Owner: *„druhá věta pro sféry má mít jiný charakter. 3 věta je taková obyčejná“* + *„Ask vysvětlil lépe, proč je dobře živit oheň
   i mokrým dřevem“*. Rozklad po větách: `docs/eval/2026-12-04-rozklad-ca12831e/README.md`. Věta 2 = essence line stejná pro všechna
@@ -960,8 +964,8 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
    u Rune Seekera: funkce vidět celá, zamčená, pod ní řádek „opens with {tier}“) + výzva k registraci.
 
 ## Web therunekeeper.com (CODE-web, od 2026-10-12)
-- [ ] **Pohyb do stran mezi obrazovkami a runa dne bez tlačítka po vytažení (hlášení 68d0ea5b, 2026-12-26).** Klikací model
-  `docs/nahledy/2026-12-26-pohyb-do-stran.html`, podklad ke stavbě v README téže složky. Čeká na W-11; pak jedno zadání i s písmem a stromem (DECISIONS 2026-12-26 (1)).
+- [ ] **Nová podoba appky naráz: písmo, „Aa“, pohyb do stran, runa dne bez tlačítka po vytažení, strom pryč (hlášení 68d0ea5b, 2026-12-26).**
+  Schváleno (DECISIONS 2026-12-26 (1) a (2)), staví CODE-tune podle `docs/nahledy/2026-12-26-pohyb-do-stran/README.md`; hned po ní web (CODE-web).
 - [ ] **Stránka „The journey with Rúnar“ + nákup na webu (owner 2026-10-19, DECISIONS 2026-10-19 (7)):** všechny účty s cenami
   (měsíčně / ročně) a Rúnakort na therunekeeper.com; nákup (Rapyd / Shopify) jen tady, appka sem z prohlížeče odkazuje, z Google Play ne.
   Po zaplacení zpět do appky se stejným účtem (e-mail). Ceny ze stejného zdroje jako okno v appce (config), ne opsané.
