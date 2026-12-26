@@ -51,7 +51,7 @@ h1{font-size:21px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:6
 .hr .kw{margin-top:8px;font-size:14px;line-height:1.5;color:#8ba5c0;text-wrap:balance}.hr .nad{margin-bottom:16px;font:11.5px Cinzel,serif;letter-spacing:2px;color:#8ba5c0}
 .tx{font-size:18px;line-height:1.7;color:#E6E2D8}.tx+.tx{margin-top:14px}.ca{width:34px;height:1px;background:linear-gradient(to right,#FFBF00,transparent);margin:20px 0}
 .ot{margin:22px 8px 0;text-align:center;font:italic 17.3px/1.55 Literata,serif;color:#FFBF00;text-wrap:balance}
-.zp{height:32px;margin-top:-6px}.zp button{font:11.5px Cinzel,serif;letter-spacing:1.5px;color:#FFBF00;padding:6px 14px 6px 0}
+.nv .zpet{position:absolute;left:4px;top:-8px;height:44px;padding:0 12px;font:11.5px Cinzel,serif;letter-spacing:1.5px;color:#FFBF00}.nv .zpet svg{width:6px;height:11px;margin:0 9px 0 0;vertical-align:-1px;stroke-linecap:round;stroke-linejoin:round}
 .ap .bv{display:block;width:100%;text-align:center;border:1px solid #3a5a85;color:#8ba5c0;font:12.5px Cinzel,serif;letter-spacing:1.5px;padding:14px;margin-top:28px}.ap .bv:hover{border-color:#FFBF00;color:#FFBF00}
 .hl{margin-top:28px}.pl{display:flex;align-items:center;gap:14px;font:12px Cinzel,serif;color:#D6A85C;margin-bottom:14px}.pl svg{width:20px;height:20px;fill:none;stroke:#FFBF00;stroke-width:1.4}.pl i{flex:1;height:9px;border:1px solid #D6A85C;position:relative}.pl i::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8%;background:rgba(255,191,0,.4)}
 .so{display:flex;justify-content:space-between;margin-top:28px;padding-top:12px;border-top:1px solid rgba(255,191,0,.18)}.so button{display:flex;align-items:center;gap:10px;padding:8px 0;font:10.5px Cinzel,serif;letter-spacing:1.2px;color:#8ba5c0;text-transform:uppercase}.so button:hover{color:#FFBF00}
@@ -64,7 +64,7 @@ h1{font-size:21px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:6
 .dn .ra{margin-top:12px;background:#12161f;border:1px solid #FFBF00;padding:16px 14px}.dn .ra h4{font:20px Cinzel,serif;letter-spacing:3px;color:#FFBF00}.dn .ra em{display:block;font-size:14px;color:#d9a30a;margin-bottom:12px}.dn .ra svg{float:left;margin:4px 14px 4px 0}.dn .lb{font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;margin:0 0 10px}
 /* počítač */
 .obal{width:100%;max-width:1280px;overflow:hidden}.ap.pc{width:1280px;max-width:none;height:760px;transform-origin:0 0}.pc .li,.pc .nv{padding:0 96px}.pc .nv .aa{right:110px}
-.pc .dv{display:grid;grid-template-columns:430px 600px;gap:64px;justify-content:center}.pc .te{padding:24px 14px 48px}.pc .te.v{scrollbar-width:thin;scrollbar-color:#2a3650 transparent}.pc .mr{gap:24px 6px}.pc .zp{display:none}.pc .bv{width:auto;padding:13px 36px;margin-left:auto;margin-right:auto}
+.pc .dv{display:grid;grid-template-columns:430px 600px;gap:64px;justify-content:center}.pc .te{padding:24px 14px 48px}.pc .te.v{scrollbar-width:thin;scrollbar-color:#2a3650 transparent}.pc .mr{gap:24px 6px}.pc .bv{width:auto;padding:13px 36px;margin-left:auto;margin-right:auto}
 </style></head><body><svg width="0" height="0" style="position:absolute">__SYM__</svg>
 <h1>Runes Collection: nový vzhled</h1>
 <p class="uv">Je to živé: ťukni na runu, na ‹ BACK, na HEAR RÚNAR SPEAK (ukáže text, hlas tu nehraje) i na předchozí a další runu dole. Texty jsou ty, které má appka dnes.</p>
@@ -75,28 +75,28 @@ h1{font-size:21px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:6
 var R=__R__,VB=__VB__,X={};R.forEach(function(r,i){X[r.n]=i});
 var SIP='<svg viewBox="0 0 12 6"><path d="M1 1l5 4 5-4"/></svg>';
 function k(n,w,st){var v=VB[n];/* st: v mřížce stejná výška, ať jména stojí v řádce */return '<svg width="'+w+'" height="'+(st?w*88/72:w*v[3]/v[2]).toFixed(1)+'"><use href="#r-'+n+'"/></svg>'}
-function lista(n,pc,aa){return '<div class="li"><span>RÚNAR</span><span>KUKY ▾</span><span class="kr">75</span><span class="ha"></span></div><div class="nv">'+(pc?'<span class="st">‹</span>':'')+'<span>'+n+SIP+'</span>'+(pc?'<span class="st">›</span>':'')+(aa?'<span class="aa">Aa</span>':'')+'</div>'}
+function lista(n,pc,aa,zp){return '<div class="li"><span>RÚNAR</span><span>KUKY ▾</span><span class="kr">75</span><span class="ha"></span></div><div class="nv">'+(zp?'<button class="zpet"><svg viewBox="0 0 6 11"><path d="M5 1L1 5.5L5 10"/></svg>BACK</button>':'')+(pc?'<span class="st">‹</span>':'')+'<span>'+n+SIP+'</span>'+(pc?'<span class="st">›</span>':'')+(aa?'<span class="aa">Aa</span>':'')+'</div>'}
 function mriz(on,w,zam){return '<div class="mr">'+R.map(function(r,i){return '<button data-i="'+i+'" class="'+(on===i?'on':'')+(zam&&zam.indexOf(r.n)<0?' za':'')+'">'+k(r.n,w,1)+r.n+'</button>'}).join('')+'</div>'}
 function hlavicka(r,nad,bezkw){return '<div class="hr">'+(nad?'<div class="nad">'+nad+'</div>':'')+k(r.n,104)+'<div class="na">'+r.n+'</div>'+(bezkw?'':'<div class="kw">'+r.k+'</div>')+'</div>'}
 function runa(i,h){var r=R[i],a=(i+24)%25,b=(i+1)%25;
- return '<div class="zp"><button class="zpet">‹ BACK</button></div>'+hlavicka(r)+'<p class="tx">'+r.s+'</p><div class="ca"></div>'+r.t.slice(0,3).map(function(x){return '<p class="tx">'+x+'</p>'}).join('')+'<p class="ot">'+r.t[3]+'</p>'
+ return hlavicka(r)+'<p class="tx">'+r.s+'</p><div class="ca"></div>'+r.t.slice(0,3).map(function(x){return '<p class="tx">'+x+'</p>'}).join('')+'<p class="ot">'+r.t[3]+'</p>'
  +(h?'<div class="hl"><div class="pl"><svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>0:01<i></i>0:20</div><p class="tx">'+r.h+'</p></div>':'<button class="bv">HEAR RÚNAR SPEAK</button>')
  +'<div class="so"><button data-i="'+a+'">‹ '+k(R[a].n,20)+R[a].n+'</button><button data-i="'+b+'">'+R[b].n+k(R[b].n,20)+' ›</button></div>'}
 function Kol(el,o){var s={i:o.i==null?-1:o.i,h:false,y:0};el.className='ap'+(o.pc?' pc':'');
  function kresli(nahoru){
   if(o.pc){var v=el.querySelector('.v'),y=v&&!nahoru?v.scrollTop:0;el.innerHTML=lista('RUNES COLLECTION',1,1)+'<div class="dv"><div class="te">'+mriz(s.i,56)+'</div><div class="te v">'+runa(s.i,s.h)+'</div></div>';el.querySelector('.v').scrollTop=y;return}
   var t=el.querySelector('.te'),z=t?t.scrollTop:0,byla=t&&t.dataset.r;if(t&&!byla)s.y=z;
-  el.innerHTML=lista('RUNES COLLECTION',0,s.i>=0)+'<div class="te"'+(s.i>=0?' data-r="1"':'')+'>'+(s.i>=0?runa(s.i,s.h):mriz(s.zvol,50))+'</div>';
+  el.innerHTML=lista('RUNES COLLECTION',0,s.i>=0,s.i>=0)+'<div class="te"'+(s.i>=0?' data-r="1"':'')+'>'+(s.i>=0?runa(s.i,s.h):mriz(s.zvol,50))+'</div>';
   el.querySelector('.te').scrollTop=s.i<0?s.y:(nahoru?0:z)}
  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.i!=null){s.i=s.zvol=+b.dataset.i;s.h=false;kresli(true)}else if(b.classList.contains('zpet')){s.i=-1;kresli(true)}else if(b.classList.contains('bv')){s.h=true;kresli()}});kresli(true)}
 function tel(kam,b,i,f){var x=document.createElement('div');x.className='sl';x.innerHTML='<b>'+b+'</b><i>'+i+'</i><div class="ap"></div>';document.getElementById(kam).appendChild(x);var e=x.lastChild;if(typeof f==='string')e.innerHTML=f;else Kol(e,f);return e}
 var dg=R[X.Dagaz];
 tel('t1','1. Kolekce','Kameny bez rámečků, větší. Vybraný se rozzáří.',{});
-tel('t1','2. Otevřená runa','Celá obrazovka místo okna pod mřížkou. ‹ BACK vrátí zpět.',{i:X.Dagaz});
+tel('t1','2. Otevřená runa','Celá obrazovka místo okna pod mřížkou. ‹ BACK zůstává nahoře i po sjetí dolů.',{i:X.Dagaz});
 tel('t1','Dnes','Runa v rámečku, okno v rámečku, tři nadpisy a kámen dvakrát.',lista('RUNES COLLECTION',0,1)+'<div class="te dn">'+mriz(X.Dagaz,40)+'<div class="ra"><h4>Dagaz</h4><em>'+dg.k+'</em>'+k('Dagaz',56)+'<p class="tx">'+dg.s+'</p><div class="ca" style="clear:both"></div><p class="lb">♪ RUNE READING</p><p class="tx">'+dg.h+'</p><div class="ca"></div><p class="lb">✦ HOW RÚNAR SEES THE RUNE</p>'+dg.t.map(function(x){return '<p class="tx">'+x+'</p>'}).join('')+'</div></div>');
 var P=document.createElement('div');document.getElementById('pc').appendChild(P);Kol(P,{pc:1,i:X.Dagaz});
-tel('t2','3. Tah runy','Tatáž mřížka jako v Kolekci.',lista('RUNE READING')+'<div class="te"><div class="rz"><span class="on">SINGLE RUNE</span><span>NORNS</span><span>COMPASS</span><span>HORSESHOE</span><span>YGGDRASIL</span></div><p class="po">This reading costs 1 rune reading.</p>'+mriz(-1,46)+'<button class="bt">LET THE RUNES DECIDE</button></div>');
+tel('t2','3. Tah runy','Tatáž mřížka jako v Kolekci.',lista('RUNE READING',0,0,1)+'<div class="te"><div class="rz"><span class="on">SINGLE RUNE</span><span>NORNS</span><span>COMPASS</span><span>HORSESHOE</span><span>YGGDRASIL</span></div><p class="po">This reading costs 1 rune reading.</p>'+mriz(-1,46)+'<button class="bt">LET THE RUNES DECIDE</button></div>');
 var kn=R[X.Kenaz],telo=kn.t.map(function(x){return '<p class="tx">'+x+'</p>'}).join('');
 tel('t2','4. Life Rune','Dnes je jméno nad malým kamenem.',lista('LIFE RUNE',0,1)+'<div class="te">'+hlavicka(kn,'YOUR LIFE RUNE',1)+telo+'<p class="vy">The runic year turns through twenty-four half-months, one rune to each. Your life rune is the one the sun stood in on the day you came.</p></div>');
 tel('t2','5. Rune of the Day','Dnes je malý kámen a pod ním jméno jiným písmem.',lista('RUNE OF THE DAY',0,1)+'<div class="te">'+hlavicka(kn,'',1)+telo+'</div>');
