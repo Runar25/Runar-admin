@@ -43,7 +43,11 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const az = async (e, ms) => { for (let i = 0; i < (ms || 3000) / 60; i++) { if (await ev(e)) return true; await sleep(60); } return false; };
     const dotyk = (type, x, y) => cmd('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
     const tah = async (x0, y0, x1, y1, pomalu) => { await dotyk('touchStart', x0, y0); const n = 6; for (let i = 1; i <= n; i++) { await dotyk('touchMove', x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); await sleep(pomalu ? 60 : 12); } await dotyk('touchEnd'); await sleep(120); await az('!_tah', 3000); await sleep(60); };
-    const tuk = async (x, y) => { await dotyk('touchStart', x, y); await dotyk('touchEnd'); await sleep(360); };
+    // Oba dotyky naráz: pod zátěží by z ťuknutí bylo podržení. Ťuknutí hned po tahu prohlížeč občas sám spolkne (dojezd) — přijde dotyk, ale
+    // žádné mousedown; appka o něm neví, tak se jednou zopakuje. Ťuknutí, které by spolkla appka, mousedown má a neopakuje se.
+    const tuk = async (x, y) => { for (let i = 0; i < 2; i++) {
+      await ev(`window.__myd = 0; window.__mydH || (window.__mydH = document.addEventListener('mousedown', () => { window.__myd++; }, true) || 1); 1`);
+      await Promise.all([dotyk('touchStart', x, y), dotyk('touchEnd')]); await sleep(360); if (await ev('window.__myd')) return; await sleep(500); } };
     const stred = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
     const tukNa = async (sel) => { const s = await stred(sel); if (!s) throw new Error('není na co ťuknout: ' + sel); await tuk(s[0], s[1]); };
     const stoji = async () => { let y = -1; for (let i = 0; i < 40; i++) { const n = await ev('window.scrollY'); if (n === y) return; y = n; await sleep(90); } };   // dojezd po tahu
@@ -99,7 +103,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
 
     poj.krok('nabídka');
     await ev("document.activeElement.blur(); 1"); await nahoru();
-    await tukNa('#nav-sipka'); rekni(await ev('_navOte()'), 'ťuknutí na šipku nabídku rozbalí');
+    await tukNa('#nav-sipka'); rekni(await az('_navOte()', 1500), 'ťuknutí na šipku nabídku rozbalí');
     const nab = await ev(`[...document.querySelectorAll('.nav-polozka')].filter((b) => b.getClientRects().length).map((b) => b.textContent)`);
     rekni(nab.length === 5 && !nab.some((x) => /R.NAR/.test(x)), 'nabídka má pět položek a není v ní RÚNAR', nab.join(' · '));
     const pred = await ev(`document.querySelectorAll('.pill.on,.pill.active,.pill.sel').length`), pilulka = await ev(`(() => { const p = [...document.querySelectorAll('.pill')].map((e) => e.getBoundingClientRect()).find((r) => r.top > 330 && r.bottom < 630); return p ? [p.left + p.width / 2, p.top + p.height / 2] : null; })()`);
@@ -108,6 +112,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(!await ev('_navOte()') && await ev(`document.querySelectorAll('.pill.on,.pill.active,.pill.sel').length`) === pred, 'ťuknutí vedle nabídku jen zavře, nic pod ní nespustí');
     await tukNa('#nav-sipka'); await tah(200, 600, 200, 480); rekni(!await ev('_navOte()'), 'posun nahoru nabídku zavře'); await nahoru();
     await tukNa('#nav-sipka'); await tukNa('#atab-collection'); rekni(await kde() === 'collection' && !await ev('_navOte()') && await ev(`document.querySelectorAll('.coll-cell').length`) === 25, 'výběr v nabídce přepne a zavře ji; Kolekce má hned 25 run');
+    rekni(!await stred('#coll-detail'), 'na telefonu se vysvětlení runy samo neotevře');
     await ev('window.scrollTo(0, 300); 1'); await stoji();
     const rada = await ev(`(() => { const r = document.getElementById('nav-rada').getBoundingClientRect(), l = document.querySelector('.topbar').getBoundingClientRect(); return [Math.round(r.top - l.bottom), document.getElementById('nav-nazev').textContent]; })()`);
     rekni(Math.abs(rada[0]) <= 1 && rada[1] === 'RUNES COLLECTION', 'šipka s názvem drží pod lištou i po sjetí dolů', rada.join(' '));
@@ -122,7 +127,9 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(pozdrav.every(Boolean), 'islandský pozdrav se na 360 px ukáže celý místo nápisu RÚNAR, ten se pak vrátí', JSON.stringify(pozdrav));
     await ev(`setLang('en'); _rodUkaz('Kenaz', ${JSON.stringify(TEXT)}, 'en'); 1`);
     rekni(!await stred('#rod-btn'), 'po vytažení runy dne tlačítko z Rúnarovy obrazovky zmizí');
+    await ev(`currentUser.email = ADMIN_EMAILS[0]; updateAuthUI(); updateTabVisibility(); 1`);
     rekni(await ev(`treeVisibleFor() === false && !document.getElementById('atab-tree')`), 'strom v appce nikdo nevidí, ani admin');
+    rekni(await ev(`[...document.querySelectorAll('.nav-polozka')].filter((b) => b.getClientRects().length).length`) === 5, 'admin má v nabídce týchž pět položek'); await ev(`currentUser.email = 'x@example.invalid'; updateAuthUI(); 1`);
 
     poj.krok('čtení zůstává');
     await ev(`(async () => { showAppTab('reading'); resetReader(); _readingMode = 'mine'; startReading(); readerRune = RUNES[0]; window.__cteni = readRune(); return 1; })()`);
@@ -143,13 +150,13 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const os0 = await ev(`(() => { const r = document.getElementById('aa-f').getBoundingClientRect(); return [r.left + 8, r.right - 4, r.top + r.height / 2]; })()`);
     await tah(os0[0] + (os0[1] - os0[0]) * 0.4, os0[2], os0[1], os0[2]); const p1 = await ev(px);
     rekni(await kde() === 'reading' && p1[0] === '21px' && p1[1] === p0[1] && p1[2] === p0[2], '„Aa“ tažením zvětší jen text ke čtení a obrazovku neposune', p0 + ' → ' + p1);
-    await tukNa('#aa-hotovo'); rekni(await ev(`document.getElementById('aa-okno').hidden`), 'DONE panel zavře');
+    await tukNa('#aa-done'); rekni(await ev(`document.getElementById('aa-okno').hidden && !document.querySelector('#br-ov.on')`), 'DONE panel zavře a nic jiného nespustí');   // tlačítko hlášení leželo přes DONE
     const vyklady = await ev(`(async () => { const v = [], sl = (ms) => new Promise((r) => setTimeout(r, ms));
       const VY = [['norns', 's3-norns-lbl', 's3-out', 'spread3-output', 3], ['kriz', 's5-kriz-lbl', 's5-out', 'spread5-output', 5], ['horseshoe', 's7-horseshoe-lbl', 's7-out', 'spread7-output', 7], ['yggdrasil', 's9-yggdrasil-lbl', 's9-out', 'spread9-output', 9]];
       for (const [jm, lbl, out, box, n] of VY) { _hideAllSpreadOutputs(); document.getElementById('single-layer1').style.display = 'none'; document.getElementById('reader-output').style.display = 'block'; document.getElementById(box).style.display = 'block'; document.getElementById(out).textContent = ${JSON.stringify(TEXT)}.repeat(4);
         _spreadMode = jm; _hdr = { lblId: lbl, outId: out, runes: RUNES.slice(0, n), single: false, cast: null }; _paintReadingHeader(); window.scrollTo(0, 700); _aaStav(); await sl(250);
         const b = document.getElementById('aa-btn').getBoundingClientRect(), l = document.getElementById(lbl).getBoundingClientRect(), r = document.getElementById('nav-rada').getBoundingClientRect();
-        if (![[8, 12], [22, 20], [34, 30]].every((q) => document.elementFromPoint(b.left + q[0], b.top + q[1]) === document.getElementById('aa-btn'))) v.push(jm + ': na „Aa“ nejde ťuknout (' + [document.body.className, activeAppTab, Math.round(b.width), document.getElementById(out).getClientRects().length] + ')');
+        if (![[8, 12], [22, 20], [34, 30]].every((q) => document.elementFromPoint(b.left + q[0], b.top + q[1]) === document.getElementById('aa-btn'))) v.push(jm + ': na „Aa“ nejde ťuknout (' + [[8, 12], [22, 20], [34, 30]].map((q) => { const e = document.elementFromPoint(b.left + q[0], b.top + q[1]); return e ? e.tagName + '#' + e.id + '.' + e.className : 'nic'; }) + ')');
         if (l.top < r.bottom - 1.5) v.push(jm + ': přilepená řada run leží pod řádkem se šipkou (' + Math.round(l.top) + ' < ' + Math.round(r.bottom) + ')'); }
       return v; })()`);
     rekni(await ev(`/^.?Literata/.test(getComputedStyle(document.getElementById('s9-out')).fontFamily) && document.fonts.check('18px Literata')`), 'text ke čtení je písmem Literata');
@@ -176,6 +183,10 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(pin.drzi && pin.vRade && pin.vyska === 46 && pin.vListe && pin.runarOd >= -1 && pin.runarDo >= -1 && pin.rada === 'hidden', 'připnutá nabídka: pamatuje se, jeden řádek 46 px, nahradí řádek se šipkou a Rúnar je vidět celý', JSON.stringify(pin));
     await mys('#atab-liferune'); const obsah = await ev(`(() => { const p = document.getElementById('apane-liferune'), t = [...p.querySelectorAll('*')].find((e) => e.children.length === 0 && e.textContent.trim() && e.getClientRects().length); return t ? Math.round(t.getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom) : -999; })()`);
     rekni(await kde() === 'liferune' && obsah >= 0, 'obsah začíná pod připnutou nabídkou', String(obsah));
+    await mys('#atab-collection'); await sleep(200);
+    const dve = await ev(`(() => { const g = document.getElementById('coll-grid').getBoundingClientRect(), d = document.getElementById('coll-detail').getBoundingClientRect(), b = [...document.querySelectorAll('.coll-cell *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth); return [d.width > 400, d.left >= g.right, Math.abs(d.top - g.top) < 2, d.right <= innerWidth, document.getElementById('cd-name-en').textContent, b.length]; })()`);
+    await mys('.coll-cell[data-rune="Isa"]'); const isa = await ev(`document.getElementById('cd-name-en').textContent`);
+    rekni(dve.slice(0, 4).every(Boolean) && dve[4] === 'Fehu' && dve[5] === 0 && isa === 'Isa', 'Kolekce na počítači: runy vlevo, vysvětlení vpravo, napoprvé otevřená první runa', JSON.stringify(dve) + ' ' + isa);
 
     rekni(!exc.length, 'bez chyb JS', exc.map((x) => (x.exception && x.exception.description || x.text || '').split('\n')[0]).join(' | ').slice(0, 300));
   } catch (e) { rekni(false, 'kontrola se nedokončila', String(e && e.message || e).slice(0, 260)); }

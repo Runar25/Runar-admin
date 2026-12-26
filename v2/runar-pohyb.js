@@ -33,8 +33,8 @@ function navKresli() {
   document.getElementById('nav-zpet').setAttribute('aria-label', t('nav_prev'));
   document.getElementById('nav-dal').setAttribute('aria-label', t('nav_next'));
   p.setAttribute('aria-label', t(pin ? 'nav_unpin' : 'nav_pin')); p.title = t(pin ? 'nav_unpin' : 'nav_pin'); p.setAttribute('aria-pressed', String(pin));
-  _navLista().classList.toggle('nav-bez-dne', _navKruh().indexOf('runeday') < 0);
-  setText('aa-lbl-f', t('aa_size')); setText('aa-lbl-l', t('aa_line')); setText('aa-reset', t('aa_reset')); setText('aa-hotovo', t('aa_done'));
+  _navLista().classList.toggle('nav-no-day', _navKruh().indexOf('runeday') < 0);
+  setText('aa-lbl-f', t('aa_size')); setText('aa-lbl-l', t('aa_line')); setText('aa-reset', t('aa_reset')); setText('aa-done', t('aa_done'));
   document.getElementById('aa-btn').setAttribute('aria-label', t('aa_size'));
 }
 
