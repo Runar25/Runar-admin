@@ -24,9 +24,6 @@ def lista(k):
 I = {k: b64(tel(k)) for k in ('runarpred', 'runarpo', 'rodpred', 'runadne', 'zivotni', 'formular', 'cteni', 'denik', 'kolekce')}
 I['lista'] = b64(lista('runarpo'), 90)
 I['pozdrav'] = b64(lista('pozdrav'), 90)
-for k in ('runarpo', 'formular'):
-    a = Image.open(os.path.join(M, f'{k}_posun_en_1000x640.png')).convert('RGB')
-    I['pc_' + k] = b64(a.crop((0, 0, 1000, 640)))
 F = {n: 'data:font/woff2;base64,' + base64.b64encode(io.open(REPO + 'v2/fonts/' + n, 'rb').read()).decode() for n in ('cinzel-latin.woff2', 'cinzel-latin-ext.woff2')}
 app = io.open(REPO + 'v2/runar-app.js', encoding='utf-8').read()
 blok = app[app.index('var TAB_IKONY = {'):]
@@ -73,7 +70,7 @@ function ik(k){return k==='runar'?'<span style="font-size:19px;line-height:1">'+
 function obr(k,s){return k==='runar'?(s.den?'runarpo':'runarpred'):k==='reading'?(s.cteni?'cteni':'formular'):k==='journal'?'denik':k==='collection'?'kolekce':k==='liferune'?'zivotni':(s.den?'runadne':'rodpred')}
 function maAa(k,s){return k==='liferune'||(k==='reading'&&s.cteni)||(k==='runeday'&&s.den)}
 function rada(k,s,o){return '<button class="sip'+(o?' ote':'')+'" aria-label="Menu">'+(k==='runar'?'':P.find(function(p){return p.k===k}).t)+SIP+'</button>'+(maAa(k,s)?'<span class="aa">Aa</span>':'')}
-function nabidka(k){var por=[['runar',1],['runeday'],['reading'],['liferune'],['journal'],['collection',1]];return por.map(function(x){var p=P.find(function(q){return q.k===x[0]});return '<button data-k="'+x[0]+'" class="'+(x[1]?'cele ':'')+(k===x[0]?'on':'')+'">'+ik(x[0])+p.t+'</button>'}).join('')}
+function nabidka(k){var por=[['runeday'],['reading'],['liferune'],['journal'],['collection',1]];return por.map(function(x){var p=P.find(function(q){return q.k===x[0]});return '<button data-k="'+x[0]+'" class="'+(x[1]?'cele ':'')+(k===x[0]?'on':'')+'">'+ik(x[0])+p.t+'</button>'}).join('')}
 function kostra(){return '<img class="lst" alt="" src="'+I.lista+'"><div class="okna"></div><div class="rada"></div><div class="nab"></div>'}
 /* ── klikací telefon ── */
 (function(){
@@ -86,6 +83,7 @@ function poloz(dx,jede,zmena){okna.forEach(function(d,n){var o=off(n),st=d._o==n
 function kresli(){var k=P[i].k;RA.className='rada'+(k==='runar'?' ciste':'');RA.innerHTML=rada(k,s,ote);NA.innerHTML=nabidka(k);NA.classList.toggle('ote',ote)}
 function zavri(){ote=false;NA.classList.remove('ote');var b=RA.querySelector('.sip');if(b)b.classList.remove('ote')}
 function jdi(n,naraz){n=(n+N)%%N;if(n!==i)okna[n].scrollTop=0;i=n;ote=false;if(naraz){okna.forEach(function(d){d._o=null});}poloz(0,!naraz,true);kresli()}
+T.addEventListener('click',function(e){if(e.target.closest('.rada,.nab'))return;var r=T.getBoundingClientRect(),q=360/r.width;if((e.clientY-r.top)*q<47&&(e.clientX-r.left)*q<110)jdi(0,Math.abs(off(0))>1)});
 window.__krok=function(d){jdi(i+d)};window.__stav=function(z){for(var x in z)s[x]=z[x];obrazky();kresli()};
 window.__prvni=function(){s.den=false;s.cteni=false;obrazky();jdi(0,true);setTimeout(function(){ote=true;kresli()},350)};
 window.__pozdrav=function(){jdi(0,true);LI.src=I.pozdrav;setTimeout(function(){LI.src=I.lista},4500)};
@@ -108,10 +106,9 @@ window.addEventListener('keydown',function(e){if(e.key==='ArrowRight')jdi(i+1);i
 obrazky();jdi(0,true);
 })();
 /* ── všechny obrazovky ── */
-[['runar',{},0,'Rúnar','Ráno, než je runa dne vytažená. Šipka je malá pod horní lištou, dole nic není.'],['runar',{den:1},0,'Rúnar, runa dne vytažená','Tlačítko zmizelo, do runy dne se jde posunem nebo přes šipku.'],['runar',{den:1},1,'Rozbalená nabídka','Šest míst v kruhu. Vlevo je to, co leží vlevo od Rúnara, vpravo to, co leží vpravo.'],['reading',{},0,'Rune Reading','První obrazovka vpravo od Rúnara. Místo dvou řad záložek jen název a šipka.'],['reading',{cteni:1},0,'Rune Reading: hotové čtení','„Aa“ je vpravo vedle šipky, jen tam, kde je co číst.'],['journal',{},0,'Journal',''],['collection',{},0,'Runes Collection','Všech 25 run se vejde bez posouvání.'],['liferune',{},0,'Life Rune',''],['runeday',{},0,'Rune of the Day','Před vytažením. První obrazovka vlevo od Rúnara.'],['runeday',{den:1},0,'Rune of the Day, vytažená','']].forEach(function(g){
+[['runar',{},0,'Rúnar','Ráno, než je runa dne vytažená. Šipka je malá pod horní lištou, dole nic není.'],['runar',{den:1},0,'Rúnar, runa dne vytažená','Tlačítko zmizelo, do runy dne se jde posunem nebo přes šipku.'],['runar',{den:1},1,'Rozbalená nabídka','Pět míst. Vlevo je to, co leží vlevo od Rúnara, vpravo to, co leží vpravo. K Rúnarovi vede nápis RÚNAR nahoře.'],['reading',{},0,'Rune Reading','První obrazovka vpravo od Rúnara. Místo dvou řad záložek jen název a šipka.'],['reading',{cteni:1},0,'Rune Reading: hotové čtení','„Aa“ je vpravo vedle šipky, jen tam, kde je co číst.'],['journal',{},0,'Journal',''],['collection',{},0,'Runes Collection','Všech 25 run se vejde bez posouvání.'],['liferune',{},0,'Life Rune',''],['runeday',{},0,'Rune of the Day','Před vytažením. První obrazovka vlevo od Rúnara.'],['runeday',{den:1},0,'Rune of the Day, vytažená','']].forEach(function(g){
  var d=document.createElement('div');d.className='kus';d.innerHTML='<h3>'+g[3]+'</h3><div class="mal"><div class="tel">'+kostra()+'</div></div><p>'+g[4]+'</p>';document.getElementById('gal').appendChild(d);
  var T=d.querySelector('.tel');T.querySelector('.okna').innerHTML='<div class="okno"><img alt="" src="'+I[obr(g[0],g[1])]+'"></div>';var r=T.querySelector('.rada');r.className='rada'+(g[0]==='runar'?' ciste':'');r.innerHTML=rada(g[0],g[1],g[2]);var n=T.querySelector('.nab');n.innerHTML=nabidka(g[0]);if(g[2])n.classList.add('ote');T.style.pointerEvents='none'});
-[['runarpo','runar'],['formular','reading']].forEach(function(g){var d=document.createElement('div');d.className='pcobal';d.innerHTML='<div class="pc"><img alt="" src="'+I['pc_'+g[0]]+'"><div class="rada'+(g[1]==='runar'?' ciste':'')+'"><span class="str">‹</span>'+rada(g[1],{},0)+'<span class="str">›</span></div></div>';document.getElementById('pc').appendChild(d)});
 ''' % (json.dumps(I), json.dumps(IK), json.dumps(ZN))
 
 HTML = '''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rúnar: pohyb do stran</title><style>%s</style></head><body>
@@ -121,6 +118,7 @@ HTML = '''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name=
 <div class="vedle"><ul>
 <li><b>Kruh:</b> Rúnar → Rune Reading → Journal → Runes Collection → Life Rune → Rune of the Day → zase Rúnar. Jde se oběma směry a nikde nekončí. Nejdál je to tři posuny.</li>
 <li><b>Šipka</b> je na každé obrazovce na stejném místě. Ťuknutím se rozbalí nabídka.</li>
+<li><b>K Rúnarovi</b> vede posun nebo ťuknutí na RÚNAR vlevo nahoře. V nabídce už není.</li>
 <li><b>Nabídka se sroluje</b> výběrem, ťuknutím vedle nebo posunem kterýmkoli směrem.</li>
 <li><b>Posun nahoru a dolů</b> v obrazovce funguje dál. Směr se pozná hned na začátku pohybu.</li>
 <li><b>Runa dne:</b> ťukni na RUNE OF THE DAY, vytáhni ji a vrať se k Rúnarovi. Tlačítko už tam není.</li>
@@ -128,7 +126,7 @@ HTML = '''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name=
 <div class="ov"><button onclick="__krok(-1)">‹ posun</button><button onclick="__krok(1)">posun ›</button><button onclick="__prvni()">první spuštění appky</button><button onclick="__pozdrav()">uvítací zpráva</button><button onclick="__stav({den:false,cteni:false})">začít znovu</button></div>
 <p style="margin-top:14px"><b>První spuštění:</b> nabídka se jednou rozbalí sama, aby nový člověk věděl, kam může jít. Přijde až po okně Where to start, které appka ukazuje už dnes. Pak už jen na ťuknutí.</p></div></div>
 <h2>Všechny obrazovky</h2><div class="gal" id="gal"></div>
-<h2>Na počítači</h2><p>Myší se do stran netáhne, vybíral by se tím text. Vedle šipky proto stojí ‹ a › a fungují i klávesy se šipkami.</p><div class="gal" id="pc"></div>
+<p style="margin-top:30px">Počítač má vlastní model: <a style="color:#FFBF00" href="2026-12-26-pocitac.html">2026-12-26-pocitac.html</a></p>
 <script>%s</script></body></html>''' % (CSS, JS)
 io.open(R + '2026-12-26-pohyb-do-stran.html', 'w', encoding='utf-8', newline='\n').write(HTML)
 os.makedirs(R + '2026-12-26-pohyb-do-stran', exist_ok=True)
