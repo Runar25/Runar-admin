@@ -6,6 +6,8 @@ metadata:
   type: feedback
   originSessionId: 009e0353-0042-4269-aa26-9eb8b84a51d4
   modified: 2026-12-26T14:00:11.371Z
+spoust_soubor: docs/eval/2026-11-26-v4-sfery/kostra-v4/*.md
+spoust_zprava: (?i)definic
 ---
 
 Nade vším, co o části (Zrcadlo, Lucerna, runa dne, čtení…) padlo, stojí **jedna primární definice**; ostatní je historie, na kterou se odkazuje.
