@@ -52,11 +52,11 @@ Escape sekvence NIKDY — jen literal UTF-8 s `python -X utf8` (příklady → w
 NIKDY `email.split('@')[0]`. `displayName()` = jediný zdroj pravdy.
 ### §13 — Nová věc musí projít VŠEMI cestami (Full-path rule)
 Nový field → všechny buildery promptu v `runar-character.js` (`parts[]`) · startReading() · resetReader() · zápis na serveru (`claude-proxy`).
-Nový spread → readRune() · resetReader() · _setSpreadMode() · generateVoice().
+Nový spread → readRune() · resetReader() · _resetReadingTab() · _setSpreadMode() · generateVoice() · deník (`runar-journal.js`: seznam, záznam, `playReadingVoice()`).
 Migrace → grep starý text, aktualizovat VŠECHNY výskyty. Před commitem: „Existuje jiná cesta kódem, kde tohle chybí?“
 ### §14 — updateUIText() = POUZE statické překlady
 Volá se při každém přepnutí jazyka — NIKDY sem state-dependent obsah. Dynamický obsah: `_updateReadingForm()` (heading `reader-card1-lbl`
-+ `reader-note`), `_updateDobLabel()` (DOB). Porušení přepíše personalizovaný text.
++ `reader-note`), `_updateDobLabel()` (DOB), `renderJournal()` (deník). Porušení přepíše personalizovaný text.
 ### §16 — Two-output rule + Reconciliation (doc sync)
 Task měnící chování/rozhodnutí = práce + 1 záznam do `RUNAR_DECISIONS.md` (append-only) + oprava dotčeného docu **v tomtéž commitu**
 (řádek `Affected doc(s)` hlídá smoke ⑮). Reconciliation („Reconciliation: <doc|modul>“): každý rozpor doc × kód ověř a **sám oprav**;
@@ -130,8 +130,8 @@ Co se má dít pokaždé, udělá skript, nebo zastaví práci, když se vynech�
   v témže tahu; co čeká na ownera, polož jako otázku s otazníkem; „nejspíš/zřejmě“ ani „neověřeno“ o kódu a datech bez důvodu, proč ověřit nejde — jde-li to, ověř.
 - **Sdílené docy** (`RUNAR_*.md`, `CLAUDE.md`, `memory/`, `_SDILENE`) commituje jen `commit_vlastni.py`; Edit na ně zastaví hook →
   `commit_vlastni.py uprav <lane> <soubor> <stary.txt> <novy.txt>` nebo `cv.zapis`. Mazání cizích řádků z posledních 24 h jen s `RUNAR_CIZI_OK`.
-- **Pravidla při dotyku** (hook): první sáhnutí na soubor z `scripts/utils/pravidla_mapa.json` vypíše živá pravidla; zápis do docs/paměti až po
-  `uz_vime.js` puštěném po poslední zprávě ownera. Nové pravidlo k souborům → řádek do mapy.
+- **Pravidla při dotyku** (hook): první sáhnutí na soubor z `scripts/utils/pravidla_mapa.json` připomene živá pravidla (nezastaví);
+  před zápisem do docs a paměti pusť `uz_vime.js`. Nové pravidlo k souborům → řádek do mapy.
 - **Pasti v příkazech** (hook): heredoc se zpětným lomítkem, `grep … OK|FAIL … &&` jako podmínka, neviditelný znak v Edit/Write.
 - **Kontroly:** pre-commit pustí rychlé kontroly na staged soubory; pre-push celý smoke v čisté kopii. Nová kontrola = útok v
   `scripts/protipriklady.py` (`PRIPADY`) nebo důvod v `BEZ_UTOKU` (smoke ㊵).
@@ -145,7 +145,7 @@ Pravidlo porušené podruhé → nepiš ho jen do paměti, přidej mechanismus (
 - **Česky jen owner ↔ Claude:** chat, laby, postup práce, komentáře v kódu, commity, paměť, výstup `scripts/`. Text čtení i ownerovi jen anglicky, bez překladu (owner 2026-12-22). **Vše, z čeho se čerpá text, jen EN a IS, nikdy česky** (hesla run, karty kostry a jejich definice, pravidla pro texty, popisy, mytologie, sféry, obrazy): soubor EN a IS naráz, IS po schválení EN.
 - Hlídá smoke ㉹ (`scripts/verify_jazyk_ui.js`); minutou češtinu oprav a slovo přidej do `CZ_SLOVA`. Gmail → memory `schranka-runar-gmail`.
 ### §32 — Základ produkce se nesmí odebrat (platí pro VŠECHNY session)
-**Základ** = Rúnarova fotka, záložky, všech pět výkladů, 25 run v tahu i v Safn rúna; seznam vlastní `scripts/verify_zaklad_produkce.js` (smoke ㉼,
+**Základ** = Rúnarova fotka, čtyři obrazovky v nabídce u šipky, všech pět výkladů, 25 run v tahu i v Safn rúna; seznam vlastní `scripts/verify_zaklad_produkce.js` (smoke ㉼,
 skutečný prohlížeč, návštěvník i přihlášený, všechny stavy). Změna toho, co uživatel vidí: porovnej celou obrazovku PŘED a PO; co ze základu zmizí, je chyba — napřed se zeptej ownera.
 ## Pasti systémů (popis stavu → `docs/projekt-mapa.md`)
 **Tiery:** zdroj pravdy `v2/runar-config.js` (`TIERS`, `TIER_LIMITS`), neopisuje se. DB hodnoty `free_trial` · `rune_seeker` · `standard` · `premium`; ADMIN → `isAdmin()`.
@@ -155,7 +155,7 @@ kapacitu a brzdy testerů počítej jen pro testery; u každého ownerova pokynu
 v `claude-proxy`, ne klient. Měníš délku čtení (buildery v `runar-character.js`) → přepočítej pricing. `SEASON_POOLS` se do čtení nedostane (obraz bere `_seasonalImagery` z `RUNE_IMAGES`).
 **Spready:** kredity per typ čtení (`SPREAD_COSTS` / `SPREAD_CONFIG`). **Gating:** blokuje se jen **Visitor** (proxy 401, po tahu výzva k registraci);
 každý přihlášený dosáhne na všechno. ⭐ **Yggdrasil = KDYKOLIV, KDOKOLIV přihlášený** — slunovrat = větší síla ve stromě, ne podmínka přístupu.
-**Strom** (stav → `RUNAR_TREE.md`): ⚠️ **past pro `[tune]`:** strom bere runy ze známých glyfů — jednoduché čtení jen z `rune_glyph`, výklady
+**Strom** (stav → `RUNAR_TREE.md`; od 2026-12-26 v appce není, kód zůstává): ⚠️ **past pro `[tune]`:** strom bere runy ze známých glyfů — jednoduché čtení jen z `rune_glyph`, výklady
 z `rune_glyph + short_text` — změna formátu `short_text` výkladů = CODE-tree tiše přijde o větve (smoke ⑬).
 
 ## DB — user_profiles

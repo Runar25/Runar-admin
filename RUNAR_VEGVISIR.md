@@ -27,7 +27,7 @@ by driftovalo stejně.
 
 **Svět.** 🔒/📜 Ódin visel na **Yggdrasilu** — devět nocí, strom i runy jsou z téhož mýtu, takže
 Vegvísir patří do světa Stromu, který už stavíme. ⚠️ Zatím **tematická** kotva, **ne** tvrdá vazba
-na `tree_state` — propojení se rozhodne zvlášť a nestaví se předem.
+na data stromu — propojení se rozhodne zvlášť a nestaví se předem.
 
 **Potvrzené posuny** (owner, 2026-08-23):
 - Příběh = **sled tahů a vztahy MEZI runami**; hloubka je mezi nimi, ne uvnitř jedné. **Pozice

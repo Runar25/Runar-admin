@@ -61,7 +61,7 @@ runar-adresa.js → vendor/supabase.min.js → runar-config.js → [reader: runa
 → [reader]: runar-svicka.js → runar-journal.js → runar-tree.js
             → runar-auth.js → runar-reading.js → runar-app.js → runar-pohyb.js
             → runar-verze.js → runar-reporter.js → runar-rune-popup.js → runar-helper.js → runar-runa-dne.js
-[jen kdo strom vidí, dynamicky z runar-tree.js]: tree-lab-trunk-composer/runar-trunk.js → tree-lab-branch-composer/runar-branch.js
+[strom, dynamicky z runar-tree.js; od 2026-12-26 ho v appce nevidí nikdo]: tree-lab-trunk-composer/runar-trunk.js → tree-lab-branch-composer/runar-branch.js
             → runar-tree-prod.js
 ```
 ## Tier systém
@@ -83,11 +83,11 @@ se rozešel o 4 sloupce dřív, než si toho kdokoli všiml (2026-07-19: chyběl
 `is_tester`, `analytics_opt_out`, `tester_consent_at` — a do všech tří klient zapisuje).
 Aktuální sloupce: `supabase db query --linked "select column_name from information_schema.columns
 where table_name='user_profiles'"`.
-Co databáze sama neřekne (neexistující `email` / `updated_at`, kdo smí co zapsat) → CLAUDE.md „DB — user_profiles“.
+Co databáze sama neřekne (neexistující `email` / `updated_at`, kdo smí co zapsat) → `docs/pravidla.md` „DB — user_profiles“.
 
 ## Reading systém — stav
 **Unified format**: 1 plynoucí blok, žádné `|||`. `layer1-lbl` = glyf + jméno runy.
-`_readingMode` → CLAUDE.md „Pasti systémů“ (Čtení). Detail: journal píše server dvěma zápisy hned po odečtu kreditu (ne jedna transakce),
+`_readingMode` → `docs/pravidla.md` „Pasti systémů“ (Čtení). Detail: journal píše server dvěma zápisy hned po odečtu kreditu (ne jedna transakce),
 klient jen `loadJournal`.
 `u.area/seeking/intention/question` → `parts[]` → Claude. Norns axis: `_intentionContext(intention,lang)` v runar-character.js.
 **Délky čtení**: zdroj pravdy = buildery v `runar-character.js` (RP_* packy + `closing()` věty). Docs čísla NEopakují — když měníš délku, uprav builder + přepočítej pricing (RUNAR_PRICING.md). Délka = znaky = EL náklad. Jméno ne vždy na začátek; životní runa jen kontext.
@@ -114,12 +114,12 @@ neměl vstup, `RUNAR_DECISIONS.md` 2026-09-28 (1)); nová podoba čeká na `dete
 <!-- 2026-08-18: tady stál výčet pěti spreadů + „= ✅ produkce", tedy STAV, který §20.4 zakazuje
      a který navíc říkal totéž co tehdejší řádka o modulu Gatheringu o 326 řádek výš. Duplikát uvnitř
      jednoho souboru; pět spreadů je v configu, takže se dá odkázat místo opisovat. -->
-**Gating a Yggdrasil** → CLAUDE.md „Pasti systémů“ (Spready). Detail: Visitor má statickou Kolekci a životní runu (výpočet); po tahu runy mu
+**Gating a Yggdrasil** → `docs/pravidla.md` „Pasti systémů“ (Spready). Detail: Visitor má statickou Kolekci a životní runu (výpočet); po tahu runy mu
 appka ukáže výzvu k registraci a proxy nevolá (DECISIONS 2026-10-10 (1)).
 
 ## Tree of Life — stav
 Stav vlastní `RUNAR_TREE.md` (duše · zóny · stavba · co je a co není postavené) a `git log`.
-**Tady se neopisuje** — §20.4. Kdo strom vidí, vlastní `treeVisibleFor()` v `runar-tree.js`. Past pro `[tune]` → CLAUDE.md
+**Tady se neopisuje** — §20.4. Kdo strom vidí, vlastní `treeVisibleFor()` v `runar-tree.js`. Past pro `[tune]` → `docs/pravidla.md`
 „Pasti systémů“ (Strom; smoke ⑬).
 Kanonický vstupní bod = `RUNAR_TREE.md`. `RUNAR_TREE_LAB.md` = historie (docs/archive/tree/).
 
@@ -127,7 +127,7 @@ Kanonický vstupní bod = `RUNAR_TREE.md`. `RUNAR_TREE_LAB.md` = historie (docs/
 Živá data: `python show_corrections.py` · nová korekce do DB přes shrine (ověří `is-corr-qa.py`, §2); známá chyba ve zdroji → `BAD_PATTERNS` (§2 bod 1).
 
 ## Kde hledat co
-**Vlastník = `memory/MEMORY.md`, sekce „Rozcestník".** Sem se nekopíruje.
+**Vlastník = `kostra/KOSTRA.md`.** Sem se nekopíruje.
 Dvě mapy téhož = přesně to, co §20 zakazuje.
 **Doc-owner pravidla (2026-07-05):**
 - **Čísla = jen v configu / builderech** (SPREAD_COSTS, TIERS, character.js). Docs je NEopakují — odkazují na zdroj (délky→character.js, ceny/kredity→config).

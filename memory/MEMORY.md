@@ -24,7 +24,7 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 ## Index paměti
 - [working-style.md](working-style.md) — workflow, Python skripty, verifikace
 - [shrine-admin-not-lab.md](shrine-admin-not-lab.md) — runar-shrine.html je admin, ne lab; `teach` píše do produkce
-- [vocab-natvrdo-a-migrace.md](vocab-natvrdo-a-migrace.md) — Jak najít natvrdo zapsané vocab/tier termíny a po přejmenování ručně grepnout staré (k CLAUDE.md §13, §15)
+- [vocab-natvrdo-a-migrace.md](vocab-natvrdo-a-migrace.md) — Jak najít natvrdo zapsané vocab/tier termíny a po přejmenování ručně grepnout staré (k CLAUDE.md §13, §10)
 - [cowork-bash-mount.md](cowork-bash-mount.md) — Cowork: flaky bash mount uřezává repo soubory — čti z git objektu; Cowork do repa nepíše
 - [protokol-externi-dokumenty.md](protokol-externi-dokumenty.md) — Protokol pro externí dokumenty (patche, design docy): jak je přijímat a kam zapsat
 - [naklady-testovani.md](naklady-testovani.md) — testovací čtení píšeš sám, slepý soudce = subagent; API jen produkční model a srovnání modelů, malý vzorek

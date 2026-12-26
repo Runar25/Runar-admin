@@ -226,7 +226,7 @@ jen server (service_role) · zálohy šifrované, klíč jen u nás · hlas pře
 - ✅ `list-readings` **vylučuje opt-out usery** (GDPR); budoucí eval taktéž (pseudonymizace).
 - ✅ Tester consent modal (první login is_tester bez `tester_consent_at`; freely-given = dismissible).
 - ✅ Readings viewer: `is_tester` badge + „⚑ Testers" filtr.
-- Texty přes UI_TEXT (§10); IS hotová a ověřená (CLAUDE.md §2 — fronta „→ Sigrún“ zrušena 2026-07-18; opraveno 2026-10-12). Zbývá: flag/annotate + obohacení řádku (prompt_version…).
+- Texty přes UI_TEXT (§10); IS hotová a ověřená (CLAUDE.md §2 — fronta „→ Sigrún“ zrušena 2026-07-18; opraveno 2026-10-12).
 
 **Owner (mimo kód):**
 - ✅ **Supabase DPA — nic se nepodepisuje** (ověřil owner v dashboardu 2026-09-12). Supabase ho má
@@ -238,8 +238,6 @@ jen server (service_role) · zálohy šifrované, klíč jen u nás · hlas pře
   **Co z DPA plyne pro NÁS (čl. 4)** a kde to máme: informovat uživatele → privacy stránka ·
   souhlas, kde je potřeba → tester consent (text opraven 2026-09-11) · práva uživatele → smazání
   účtu. Nic nového k dělání nevzniká.
-  ⚠️ Do 2026-09-12 tu stálo „podepsat“, a CODE ownerovi radil „stáhnout PDF k firemním dokumentům“
-  — obojí zbytečné. Ukol, ktery nikdo neoveril, prezil dva mesice ve trech dokumentech.
 - ~~**Publikovat privacy policy** na agndofa.is (sekce výše) + odkaz z appky.~~ ✖ owner 2026-10-12: Rúnar je na therunekeeper.com, zásady = stránka appky.
 - **Právní review** IS textů + celého přístupu (Island/EEA). ➕ 2026-10-12: technická kontrola GDPR (CODE-read, není to právní
   posudek) → `docs/archive/2026-10-12-gdpr-kontrola.md` (nálezy, smlouvy u poskytovatelů); úkoly v `RUNAR_BACKLOG.md` „Soukromí — kontrola GDPR 2026-10-12“.

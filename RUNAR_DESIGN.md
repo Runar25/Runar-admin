@@ -212,16 +212,14 @@ Kánon zrcadla už tady je. Tohle mu dává **jméno a mechanismus** — a jedno
 ### Citace a motta pro UI (schválená zásoba)
 → platí `kostra/cteni-v2.md`
 
-**Vlastní tenhle soubor.** Jinde se NEOPISUJÍ (§20) — kdo je potřebuje pro web, appku nebo
-prostředí, bere je odsud. Vznikly v diskuzi owner × GPT × Cowork 2026-09-05/06; owner je
+**Vlastní `kostra/cteni-v2.md`;** tady je původ a důvody. Vznikly v diskuzi owner × GPT × Cowork 2026-09-05/06; owner je
 označil za použitelné, **ne za nasazené** — nasazení je samostatné rozhodnutí.
 
 ⚠️ **Střídat, nedávat pod sebe** (KUKY 2026-09-06: „můžeme je i střídat"). Většina z nich má
 TÉŽ figuru — *popření + „ve skutečnosti dělá tohle"*. Dvě takové na jedné obrazovce zní jako
 šablona; je to táž vada, která se u čtení měří jako „mechanické".
 
-**V produkci už běží** (`hero_quote` v `runar-translations.js`, hero nad čtením; ze Stromu pryč 2026-10-06):
-> „The runes do not predict your fate. They remind you of the path you already walk."
+**V produkci už běží:** `UI_TEXT.hero_quote` na Rúnarově obrazovce; znění a pravidla má karta `kostra/cteni-v2.md`.
 
 **Zásoba k použití:**
 | citace | zdroj | kam se hodí |
@@ -261,9 +259,7 @@ Rúnarovy věty:
   *„Rúnirnar ákveða ekki leið þína… þær hjálpa þér að muna hana."*
   — do 2026-08-15 bydlela **jen v promptu** (`DEF_CHAR.philosophy`), tedy na jediném místě, kam
   nepatřila. Zatím se nikde nezobrazuje; je volná k použití.
-- *„The runes do not predict your fate…"* — **viditelná v produktu** (hero nad čtením).
-  Zdroj pravdy = `UI_TEXT.hero_quote`; jiná kopie v kódu od 2026-10-09 není (poslední natvrdo
-  zapsaná v `runar-reader.html` pryč, duplikát v `RUNAR_BACKLOG.md` uzavřen).
+- *„The runes do not predict your fate…"* — **viditelná v produktu**; zdroj pravdy = `UI_TEXT.hero_quote`.
 
 ⭐ **Rúnar ve čteních a výkladech popisuje a nikdy nemluví sám za sebe** (owner 2026-12-15: *„Runar nikdy nebude mluvit v prvni osobe me ctenari. On popisuje.“*,
 DECISIONS 2026-12-15 (1)). Žádné „já“, „viděl jsem“, „znám“. *(Do té doby tu jako přirozený hlas stálo „Viděl jsem…“ a lab podle toho napsal text, který owner
@@ -630,18 +626,10 @@ Záměr, účel a čas Vegvísiru (odložený, NENÍ spread) vlastní od 2026-11
 
 ### Reading form — BEFORE WE BEGIN (2026-06-07)
 
-Heading (`reader-card1-lbl`) — logika:
-- MY READING + přihlášen se jménem → `✦ BEFORE WE BEGIN, {JMÉNO}`
-- MY READING + bez jména → `✦ BEFORE WE BEGIN`
-- FOR SOMEONE → `✦ BEFORE WE BEGIN` (nikdy "READING FOR SOMEONE")
-
-Note (`reader-note`) — obě situace (MY READING / FOR SOMEONE):
-*"The more you share, the more precisely I can speak. But the rune will find what needs finding either way."*
+Nadpis, poznámka a okno „Where to start“: karta `kostra/cteni-v2.md` (oddíl o formuláři) a `_updateReadingForm` v `runar-reading.js`.
 
 Name field label: "NAME" (ne "THEIR NAME") — platí pro oba módy.
 SIGNED_IN toast odstraněn — žádné uvítací okno při přihlášení.
-Jednorázové okno „Where to start“ (první otevření appky, ne přihlášení; ukáže Kolekci a zasune se do „How a reading works“) →
-`RUNAR_DECISIONS.md` 2026-10-11 (65).
 
 ⚠️ Heading a note řídí výhradně `_updateReadingForm()`. `updateUIText()` tyto prvky NESMÍ nastavovat.
 
@@ -676,7 +664,7 @@ Statická část (vždy, bez generování):
 - Header: "You carry life rune [Runa] [Glyf]."
 - Footer: citace o tom že runy nepředpovídají osud
 
-Generované Claudem:
+Generované modelem čtení:
 - Část 1 — datum: islandský měsíc a atmosféra doby narození
 - Část 2 — runa: tvar, mytologie, dar, stín — jméno vetkáno do textu
 - ~~Část 3 — jméno: etymologie + mytologická postava ← pouze Premium~~ → od 2026-09-11 samostatná volba **rozbor jména**,
@@ -757,7 +745,7 @@ Rúnarův hlas se kalibruje na konkrétního uživatele.
 přímý, konkrétní    střed (výchozí)    metaforický, obrazný
 ```
 
-Kalibrace se ukládá do tree_state. Nikdy se nevrací do defaultu.
+Kalibrace zatím nemá úložiště (tabulka `tree_state` zrušena 2026-10-14). Nikdy se nevrací do defaultu.
 Organická kalibrace: Rúnar sleduje jak uživatel reaguje a přizpůsobuje se.
 
 ---
@@ -841,8 +829,7 @@ Každé místo kde Claude generuje IS text musí mít tři vrstvy:
 Corrections blok z getCorrPrompt() musí být vždy připojen k IS promptu.
 
 Implementováno ve všech 3 generováních ✅:
-- Normální čtení: buildReadingPromptIS()
-- Life rune: buildLifeRunePromptIS()
+- čtení a výklady: buildery v `runar-character.js` · životní runa: `buildLifeRunePrompt` (tamtéž)
 - ~~The Gathering: buildWhispersPrompt() IS větev~~ (modul odstraněn 2026-09-28; nový Gathering prompt musí vrstvu korekcí mít taky)
 
 Každý nový prompt musí žít v mytologickém světě.

@@ -11,7 +11,7 @@ spoust_soubor: v2/runar-config.js
 ## Po přejmenování VOCAB vždy ruční grep na staré termíny (k CLAUDE.md §13 „Migrace“)
 Smoke test §10 chytí jen typické patterny. Po změně VOCAB (nebo jiném přejmenování termínu) spustit:
 ```
-grep -n "\bold_term\b" runar-app.js runar-auth.js runar-reading.js runar-tree.js runar-reader.html
+grep -n "\bold_term\b" v2/*.js v2/*.html
 ```
 Hardcoded výskyty mimo translations.js / VOCAB nejsou smoke testem zachyceny — kromě větví `lang === 'is' ? '…' : '…'`:
 ty od 2026-10-09 hlídá ráčna smoke ㉸ (`scripts/verify_lang_ternary.js`, počet na soubor nesmí stoupnout; stav tam v BASELINE).
@@ -33,4 +33,4 @@ ztratilo by to smysl. **Owner 2026-08-03 potvrdil: JEN user-facing; neviditelný
 (VOCAB klíč, `{casts}`, server pojem) NECHAT — nerozbíjet.** Viz CLAUDE.md §21.
 
 ## Tier hodnoty (sloučeno 2026-11-25 z working-style „Tier hodnoty“)
-Při změně tier hodnoty grepni `runar-app.js`, `runar-reader.html`, `runar-translations.js` (hodnoty jen z configu, CLAUDE.md §10).
+Při změně tier hodnoty grepni `v2/*.js v2/*.html` (hodnoty jen z configu, CLAUDE.md §10).

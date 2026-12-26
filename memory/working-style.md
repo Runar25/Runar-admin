@@ -95,12 +95,12 @@ Zastaví-li nasazení hlídač nástroje (auto mode), **není to otázka na owne
 DECISIONS, BACKLOG, paměť, laby, zdroje, inbox, archiv, hlášení v DB i **ownerova slova ze všech přepisů** (rejstřík `scripts/utils/rejstrik_ownera.js`,
 i to, co vložil od GPT a Gemini). Nález = soubor:řádek + nadpis sekce → čti jen tu sekci. Hlídá `scripts/verify_ulozeni.js` (smoke ㊝).
 Od 2026-12-01 nahoře **nejlepší nálezy napříč vším** (seskupené po záznamu), synonyma česky/anglicky/islandsky (`scripts/utils/pojmy.json` —
-nový pojem psaný víc způsoby = skupina tam), zrušené rozhodnutí nese ⚠ ZRUŠENO. **Ke každé zprávě ownera hledá hook sám** (`hooks/claude/runar-oznameni.py`,
-8 nejlepších míst v kontextu „CO UŽ K TÉHLE ZPRÁVĚ OWNERA MÁME“) — přečti je, než odpovíš nebo navrhneš.
+nový pojem psaný víc způsoby = skupina tam), zrušené rozhodnutí nese ⚠ ZRUŠENO. **Hook ke zprávě ownera sám nehledá, dokud běží `hooks/claude/mene-textu.json`**
+(DECISIONS 2026-12-25 (1)) — hledej sám, než odpovíš nebo navrhneš.
 Inbox (`docs/inbox/`) je od 2026-11-28 prázdný kromě `rune-cards/` (karty run, CODE-web) — nové vstupy mají místa výš.
 
 **Aktivní utility** (v KOŘENI repa, ne v `scripts/utils/`):
-- `smoke.py` — spustit před každým commitem
+- `smoke.py` — celý ho pouští pre-push, rychlé kontroly pre-commit; ručně po větší změně
 - `check-is.py` — kontrola IS textu · `check-translations.py` — chybějící IS klíče
 - `show_corrections.py` — živá data korekcí
 Ověřovací skripty (volané ze smoke) žijí v `scripts/verify_*.js`.
@@ -113,7 +113,7 @@ Ověřovací skripty (volané ze smoke) žijí v `scripts/verify_*.js`.
 ---
 
 ## Co NIKDY nedělat
-- HTML mockupy (žerou tokeny, nevypadají jako originál)
+- HTML mockup bez skutečných stylů appky (nevypadá jako originál); náhled k rozhodnutí stav nad jejím CSS do `docs/nahledy/`
 - Přidávat "vylepšení" která nebyla zadána
 - Nechávat patch skripty v rootu `Runar-admin/`
 (Commit po jedné věci → §7 · Edit na JS → §1 · kopie do Cowork → §17.)
@@ -165,7 +165,7 @@ Vlastník = CLAUDE.md §16.
 
 Při každé změně systému (příběh, design, pricing, code, workflow) — tato tabulka říká KAM.
 
-Kdo co vlastní → **rozcestník v `MEMORY.md`** (jediná mapa). Jak psát, aby informace žila na jednom místě, a kdo vyhrává při
+Kdo co vlastní → **rozcestník `kostra/KOSTRA.md`** (jediná mapa). Jak psát, aby informace žila na jednom místě, a kdo vyhrává při
 sporu → CLAUDE.md §20.
 
 ### Trigger: kdy zapsat

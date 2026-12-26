@@ -13,7 +13,8 @@ went stale (until 2026-10-10 this file still described the v1 admin tool). Each 
 
 | What | Owner |
 |---|---|
-| Architecture, files, load order, rules for contributors | [`CLAUDE.md`](CLAUDE.md) |
+| Rules for contributors | [`CLAUDE.md`](CLAUDE.md) |
+| Architecture, files, load order | [`docs/projekt-mapa.md`](docs/projekt-mapa.md) |
 | Why things are the way they are (dated decisions) | [`RUNAR_DECISIONS.md`](RUNAR_DECISIONS.md) |
 | Open work | [`RUNAR_BACKLOG.md`](RUNAR_BACKLOG.md) |
 | Design, mythology, Rúnar's voice | [`RUNAR_DESIGN.md`](RUNAR_DESIGN.md) |
@@ -25,7 +26,7 @@ went stale (until 2026-10-10 this file still described the v1 admin tool). Each 
 
 ## Stack in one line
 
-Static HTML/CSS/JS (no build step) on GitHub Pages · Supabase for the database, sign-in, server functions and storage ·
+Static HTML/CSS/JS (no build step) on Cloudflare Workers (app) and GitHub Pages (website) · Supabase for the database, sign-in, server functions and storage ·
 readings and voice generated through server functions, so no API key ever reaches the browser.
 
 ## Running and checking

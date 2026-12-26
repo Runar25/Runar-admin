@@ -29,7 +29,7 @@ Dokument zvenku (patch, design doc, vložený text, rozbor GPT / Gemini):
    - **návrh Gemini** se porovná **jen s kartou** (co platí): už tam je → zahodit; odporuje → zahodit s jednou větou proč; nové → čekající nápad
      v kartě (N, odkud, jak vyzkoušet) podle 0b; lab není strana srovnání, jen dílna;
    - **můj vlastní návrh** jen k otázkám, které owner v rozhovoru položil (0a);
-   - **kdo:** rozhovor o kostře V4, heslech run a obrazech zpracuje CODE-v4, o výkladech CODE-read, o appce CODE-tune — nikdy dvě session týž rozhovor.
+   - **kdo:** rozhovor o kostře V4, heslech run, obrazech a výkladech zpracuje CODE-v4, o appce CODE-tune — nikdy dvě session týž rozhovor.
 1. Přečíst celý. 2. Audit: co už je v kódu, co je jen návrh, co je nové rozhodnutí (tvrzení ověřit — [[verify-agent-claims-about-code]]).
 3. Text, ze kterého se rozhoduje, uložit doslova do `docs/eval/<lab>/konzultace/` nebo `docs/zdroje/` (hlavička Zdroj / Datum / Využito; soukromý do `soukrome/`).
 4. Zapsat ke správnému vlastníkovi: rozhodnutí → DECISIONS · pravidlo → CLAUDE.md · strom → RUNAR_TREE · úkoly → BACKLOG.

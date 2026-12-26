@@ -211,8 +211,15 @@ v `docs/archive/RUNAR_BACKLOG_odlozene.md` jako ⏸ — nejsou to úkoly. Vrací
 tři srovnávací skripty `compare_*` (nefunkční, 401), šly pryč s nimi. Prompty beze změny (golden); kontrola ㉦ přišla o krok, který
 hlídal jen V2 cestu.
 
-## Údržba 2026-11 — co zbylo (CODE-tune 2026-11-23; postup `RUNAR_UDRZBA.md`, zpráva `docs/udrzba/2026-11.md`)
-Kolo A–I proběhlo celé (A 2026-11-23 (3), B–I DECISIONS 2026-11-23 (5)). Zbylo:
+## Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; postup `RUNAR_UDRZBA.md`, zpráva `docs/udrzba/2026-12.md`)
+- [ ] **[tune] Úklid kódu appky, na uživatele bez vlivu:** `#sp-path-body` a třídy `.sp-tier-*` se skládají do skryté sekce (i `komponenty_zaklad.json`) ·
+  `toggleTierDesc` bez účinku · `_randomAspect`, `_randomImagery`, `_randomRegister`, `_randomPlacement` v `runar-utils.js` nikdo nevolá ·
+  `_resetReadingTab` a `resetReader` dělají skoro totéž · zbývající čtení počítá `updateDropdown` vedle `_zbyvaCteni` · `.jcard-text` a `.jcard-thought`
+  mají vzhled na dvou místech · `#name-lore-edit` v HTML není (měnit spolu s `verify_liferune_states.js`).
+- [ ] **[tune] ElevenLabs, noční doúklid:** když smazání položky historie selže, zapíše se jen do `ops_events` a znovu se nezkouší; zásady slibují smazání hned.
+- [ ] **[v4] Tvé soubory:** `kostra/cteni-v2.md` — „Above readings“ (citát je od 2026-12-26 na Rúnarově obrazovce) a ❓C8 (první osobu v návodu už povoluje
+  `kostra/runar.md`, H156 až H171) · `RUNAR_SPREADY.md` — odkazy na oddíly CLAUDE.md, které jsou v `docs/pravidla.md`, a kdo vidí strom (nikdo).
+- [ ] **[tree] Tvé soubory:** `RUNAR_TREE.md` „Muninn = `tree_state`“ — tabulka je smazaná od 2026-10-14; `sql/tree_state*.sql` založí smazanou tabulku znovu.
 
 ## Profil / personalizace
 
@@ -409,8 +416,7 @@ atomický upsert, úklid starších než hodina; stejně tak `use_credit` (atomi
   *(úklid 2026-12-21, CODE-tune: nahrazeno — čtení se označuje hlášením z appky (reportér nese id čtení, ✦ Keep this) a čte se `node scripts/nacti_cteni.js`; review tabulka netřeba)*
 
 ### 🟡 OWNER rozhodnutí
-- [ ] **Living tree: sundat admin gate** (`treeVisibleFor()` v `runar-tree.js`) — až uznáš betu za hotovou.
-  *(úklid 2026-12-21: ověřeno: strom vidí jen admin (`v2/runar-tree.js:470`); čeká na ownera; vede CODE-tune)*
+- [ ] **Návrat stromu do appky** — od 2026-12-26 ho nevidí nikdo (`treeVisibleFor()` v `runar-tree.js`, DECISIONS 2026-12-26 (1)); kód zůstává, čeká na ownera.
 
 ### 🔵 COWORK
 
@@ -517,8 +523,8 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
 
 **Kroky v pořadí** (každý se ověří, než jde další):
 1. **Prompt na server** (CODE-tune): stavba promptu do `claude-proxy`, klient posílá jen vstupy; stav z prohlížeče (sáček obrazů,
-   poslední obraz) do DB; shrine vlastní cesta jen pro admina; ověřit golden testem bajt po bajtu. Podklad = „Mapa: z čeho appka
-   skládá prompt“ níž.
+   poslední obraz) do DB; shrine vlastní cesta jen pro admina; ověřit golden testem bajt po bajtu. Podklad byl „Mapa: z čeho appka
+   skládá prompt“ (v gitu do 2026-12-26).
    **Postup (CODE-tune 2026-10-21, owner „ok začni“):** ✅ F1 balíček `supabase/functions/_shared/prompt_skladani.mjs` = týž kód jako appka
    (generuje `scripts/build_prompt_skladani.js`, pre-commit ho přegeneruje z indexu, smoke ㊌ 40/40 golden). ✅ F2 stínový režim: appka
    posílá `stin` (s čím skládala), `claude-proxy` prompt složí souběžně a zapíše shodu do `ops_events` „prompt_stin“ (bez textu); smoke ㊍.
@@ -676,63 +682,12 @@ Netlify: netlify.com/pricing. Supabase: supabase.com/pricing · /docs/guides/pla
 hetzner.com/cloud/cost-optimized. PostgreSQL: postgresql.org/docs/current/app-pgdump.html.
 
 ### PŘED SPUŠTĚNÍM: prompt je veřejný a repem to nespravíš (2026-08-16)
-→ **Úkol žije v F3 a F4** („Plán infrastruktury před spuštěním“, krok 1); tady zůstává důvod a kontext *(úklid 2026-10-31)*.
-KUKY: *„public repo. jako že se k nim může kdokoliv z venku dostat? i k promptu? nemělo by to
-být ošetřené, až půjde appka ven?"*
-
-**Ověřeno, ne odhadnuto.** `curl` bez jakéhokoli přihlášení stáhne
-`raw.githubusercontent.com/Runar25/Runar-admin/main/v2/runar-character.js` → **HTTP 200,
-115 535 znaků**. Uvnitř je celý hlas: `YOUR STANCE`, `NO COLD READING`, `RUNE_IMAGES`,
-voice profil. Úhly jsou v `v2/runar-utils.js`, taky veřejné.
-
-⭐ **Zprivátnění repa by NEZMĚNILO NIC.** Prompt se staví **v prohlížeči** a posílá se do proxy
-jako hotový text (`claude-proxy/index.ts:420` ho bere z body, `:668` ho posílá Claudovi). Kdokoli
-otevře appku a zmáčkne F12, má ho — bez ohledu na to, jestli je repo public.
-
-⭐ **ROZHODNUTO (KUKY 2026-09-12): přesune se to na server PŘED spuštěním pro veřejnost, NE kvůli
-testerům.** *„až budeme Rúnara spouštět, tak to přesuneme na server.“* Položka proto zůstává otevřená
-a smoke ㉕ ji dál ukazuje — je to vědomě odložená podmínka veřejného spuštění, ne zapomenutá věc.
-
-**Jediná skutečná oprava:** přesunout stavbu promptu do edge funkce a posílat z klienta jen
-parametry (runa, area, seeking, intention, otázka, jazyk, spread). Je to zásah přes celou cestu
-(§13) a rozhodnutí ownera: **je Rúnarův hlas to, co chceme chránit?** U tohohle produktu je copy
-podstatná část hodnoty, takže odpověď nejspíš ano — ale stojí to přestavbu.
-
-**Co naopak v pořádku JE** (ověřeno, ať se neopravuje, co není rozbité):
-- Klíče k Anthropicu a ElevenLabs v klientovi **nejsou** — jsou v edge funkci.
-- `SB_KEY` v `runar-config.js:8` je **anon** klíč (`"role":"anon"` v payloadu). Ten je veřejný
-  záměrně; co ochrání data, je RLS, ne jeho utajení.
-- **Admin se vynucuje na serveru** z ověřeného JWT (`claude-proxy/index.ts:447`), klientský
-  `isAdmin()` je jen UI. Podvržení e-mailu v klientovi nikam nevede.
-- `max_tokens` od klienta je serverově **zastropovaný na 2500** (`:432`).
-
-#### Mapa: z čeho appka skládá prompt — podklad pro přesun na server (CODE-read 2026-10-10)
-Platí pro Supabase edge funkci (zvolená cesta, owner 2026-10-15) — viz „Plán infrastruktury před spuštěním“ výš.
-1. **Vstupy od člověka** (z klienta dál jako parametry): jméno, oblast, co hledá, záměr, otázka, tažené runy + pozice ve spreadu,
-   jazyk, režim mine/someone, IS oslovení (`userGender` kk/kvk/hk), životní runa; u Asku navíc text čtení, otázka, předchozí výměna.
-2. **Data a kód appky** (přestěhují se na server; dnes veřejné soubory): `runar-character.js` (hlas, `RP_*`, `RUNE_IMAGES`, buildery),
-   `runar-runes.js`, `runar-config.js` (`SPREAD_CONFIG`, `TIERS`…), z `runar-utils.js` úhly, umístění jména, konce, `LENGTH_BUDGETS`, `_promptDraws`.
-3. **Z databáze:** korekce (`runar_corrections`), poslední obraz téže runy (`readings.prompt_draws`, `_loadServerLastImage`),
-   tarif pro myšlenku ✦ (server ho zná z JWT).
-4. ⚠️ **Stav v prohlížeči — musí do DB, jinak se změní chování:** sáček obrazů `seasonbag_<bucket>_<druh>`, poslední motiv a obraz
-   `seasonmotif_` / `seasonlast_<runa>` (localStorage, na zařízení), adminův výběr obrazu `runar_img_pin`. Na serveru stav na uživatele.
-   *(✅ F3b 2026-11-02, DECISIONS (9): sáček, motiv a obraz v `prompt_state`; výběr obrazu dál jen adminův, v zápisu skládání.)*
-5. **Náhoda a čas:** `Math.random` (úhel, délka, konec, jméno, obraz ze sáčku); `new Date().getMonth()` = sezóna obrazů — server běží
-   v UTC (Island = UTC; jinde se sezóna na přelomu měsíce posune o hodiny).
-6. **Engine:** `READ_ENGINE` (sol/opus) mění variantu promptu, volí ji klient — model ale server; při výpadku solu dnes dostane Claude
-   prompt psaný pro sol. Na serveru obojí na jednom místě.
-7. **Zpětné čtení losu:** `_promptDraws` dnes luští hotový prompt; na serveru jde zapsat přímo z losu.
-8. **Shrine** (laboratoř promptu) buildery používá taky (§3) — po přesunu potřebuje vlastní cestu jen pro admina, jinak zůstane kód veřejný.
-9. **Ověření:** golden — server pro stejné vstupy a stejný los musí dát bajtově stejný prompt jako dnes klient (`scripts/golden`).
-10. **Zavře navíc:** „libovolný prompt“ (níž), cenu spreadu z klienta (#4 v sekci C). Přestavba = CODE-tune.
-
-### Přihlášený uživatel může proxy poslat LIBOVOLNÝ prompt (2026-08-16)
-→ **Zavře F3** („Plán infrastruktury před spuštěním“, krok 1); tady jen kontext *(úklid 2026-10-31)*.
-Plyne z předchozího: proxy bere `prompt` jako text od klienta a jen ho zastropuje na 2500 tokenů.
-Přihlášený člověk si tedy může za cenu jednoho kreditu nechat vygenerovat cokoli — je to
-**metrované, ale neřízené obsahem**. Riziko není účet (kredity to omezují), ale to, že náš klíč
-generuje text, který s Rúnarem nemá nic společného.
-**Zmizí to samo**, když se prompt přesune na server (výš). Do té doby aspoň vědět, že to tak je.
+→ **Zbývá F4** („Plán infrastruktury před spuštěním“, krok 1). *(údržba 2026-12-26: zkráceno; F3 je hotové od 2026-11-02)*
+KUKY: *„public repo. jako že se k nim může kdokoliv z venku dostat? i k promptu? nemělo by to být ošetřené, až půjde appka ven?"*
+- Prompt skládá server (`slozPromptServer` v `claude-proxy`), libovolný prompt od přihlášeného odmítne. Buildery a `RUNE_IMAGES` ale dál leží
+  ve veřejných souborech appky (`v2/runar-character.js`), takže soukromé repo samo nic neschová — F12 v prohlížeči je ukáže.
+- **ROZHODNUTO (KUKY 2026-09-12):** *„až budeme Rúnara spouštět, tak to přesuneme na server.“* Vědomě odložená podmínka veřejného spuštění.
+- Shrine (laboratoř promptu) buildery používá taky → po F4 potřebuje vlastní cestu jen pro admina.
 
 ### ✖ Známkování čtení testery — a co s tím pak jde dělat (2026-08-16)
 *(owner 2026-10-31: „známkování NE“ — nestavět. Kánon k měření pocitu přesnosti: RUNAR_DESIGN „Rúnarův rejstřík“.)*
@@ -862,10 +817,10 @@ Souběh už zčásti hotový týž den: push s commitem vzniklým během smoke (
 
 ## Musí být hotové PŘED prvním cizím přihlášením
 Rozcestník *(úklid 2026-10-31, owner „12. ano“)*: úkoly žijí u svých položek, tady jen co a kde. Hotovou položku odtud smaž.
-- **Prompt na server:** F3 a F4 v „Plán infrastruktury před spuštěním“ (krok 1) — zavře veřejný prompt, libovolný prompt i cenu od prohlížeče.
+- **Prompt na server:** zbývá F4 v „Plán infrastruktury před spuštěním“ (krok 1) — buildery pryč z veřejných souborů.
 - **Pole s otázkou a Ask pro ostatní** (pole dnes jen admin, Ask jen admini a testeři): souhlas s otázkou a věk 13+ naživo běžným účtem (dosud ho nikdo neviděl, kontrola 2026-12-05) · krize v otázce (sekce „Krize v otázce“), souhlas jmenující správnou firmu
   (`qconsent_lbl` v „Revize nápovědy, zásad a textů“), brána otázky na serveru („#2b navazující flagy“).
-- **Infrastruktura (owner):** v plánu kroky 2–9 — Supabase Pro, soukromé repo, Cloudflare, DNS, domény, klíče Supabase (do konce 2026);
+- **Infrastruktura (owner):** v plánu zbývá Supabase Pro a soukromé repo (Cloudflare, DNS, domény a klíče hotové);
   strop útraty a statické soubory pryč ze Storage („Ponaučení z přetažení Supabase Free“).
 - **Právo a soukromí (owner):** posudek („Blockery prodeje“), otázky pro právníka ke krizi, sekce „Soukromí — kontrola GDPR“,
   upozornění na změnu zásad a export zpráv „Send Rúnar a line“ (obojí v „Revize nápovědy, zásad a textů“).
@@ -894,22 +849,11 @@ Podkova a Yggdrasil (cena, tlačítko, kameny v hlavičce, text), nápověda —
 s otázkou (krok 2) ověřen týmž způsobem: bez souhlasu čtení nezačne, neuložený souhlas nechá políčko prázdné, se souhlasem otázka projde.
 Procházka je tím úplná.
 
-## Ověřit naživo, než rozešleš odkaz
-
-
-
 ## Co testerům napsat dopředu (ať to nehlásí jako chybu)
 
-- [ ] **Tree of Life nemají** — ikona je skrytá, protože strom není hotový. Životní runu mají
-      ve vlastní záložce.
-  *(úklid 2026-12-21: platí — strom vidí jen admin (`v2/runar-tree.js:470`); vede CODE-tune)*
+- [ ] **Strom v appce není** (od 2026-12-26 ho nevidí nikdo). Životní runu mají na vlastní obrazovce, v nabídce u šipky.
 - [ ] **Režim „pro někoho jiného" testovat smí** — je to záměr, ne chyba.
   *(úklid 2026-12-21: platí — režim `someone` v appce je; vede CODE-tune)*
-
-## Zjištěno při auditu — nespěchá, ale ať se neztratí
-
-
----
 
 ## ✖ Meaning-tap: klik na význam runy zvýrazní, kde ve čtení žije (single + spready)
 *(owner 2026-10-31: „ťuk není potřeba“ — nestavět.)*
@@ -1133,7 +1077,7 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
   *(CODE-tune 2026-11-19)* Odklad BACKLOGu vypršel podruhé a zastavil push; `backlog_uklid.py` přesunul 48 hotových a zamítnutých
   položek (1 341 → 1 143 ř.), odklad obnoven 2026-11-19 se zkrácením. Týž den zkráceny i ostatní (DECISIONS 2026-11-19 (3)): DESIGN
   1 012 → 902 (Vegvísir do `RUNAR_VEGVISIR.md`), PRICING 575 → 458 (`RUNAR_PRODUKTY.md`), EVAL_LOG 6 584 → 1 283 (archiv 08-18→09-30),
-  working-style 364 → 247. Příští vypršení (2026-12-19) zase jen se zkrácením.
+  working-style 364 → 247. Další odklad zase jen se zkrácením (`node scripts/verify_doc_length.js`).
 
 ### Hlášení z appky 2026-10-19 / 20 (načtena 2026-10-20, CODE-tune; hotové: df67acda, 62283c8c — a56aa46)
 - [ ] **Jednotný vzhled — co ㊋ zatím nehlídá (zbytek po kroku 3, DECISIONS 2026-10-20 (3)):** (a) ~20 velikostí kurzívy textu karet

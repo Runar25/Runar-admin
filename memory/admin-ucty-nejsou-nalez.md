@@ -7,7 +7,7 @@ spoust_zprava: (?i)soukrom|gdpr|rok narozen
 spoust_obsah: (?i)soukrom|rok narozen|privacy
 ---
 
-**Účty týmu** (2 admin + 2 testovací Rune Seeker, CLAUDE.md „Účty“) nejsou uživatelé. Co v nich zbylo ze starších verzí appky (rok narození,
+**Účty týmu** (2 admin + 2 testovací Rune Seeker, `docs/projekt-mapa.md` „Účty“) nejsou uživatelé. Co v nich zbylo ze starších verzí appky (rok narození,
 staré volby, ručně měněné hodnoty), **není nález o ochraně dat uživatelů** a ownerovi se nepředkládá jako otázka.
 
 **Why:** KUKY 2026-10-10 na otázku, jestli smazat rok narození u 3 starých účtů: *„nechat, jsou to admin účty. už to někam zapiš,

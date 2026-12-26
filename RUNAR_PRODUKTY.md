@@ -153,7 +153,7 @@ android-developers.googleblog.com/2026/06/play-expanded-billing.html
 | App update maintenance | ~1–2× ročně | iOS/Android OS updates |
 
 ### Kdy přejít z PWA na nativní
-Island má ~65–70 % iOS. Remindery (pondělní drip, Yggdrasil okno) jdou emailem — push notifikace nejsou driver.
+Island má ~65–70 % iOS. Připomínku (runa dne) umí push i z appky na ploše, takže upozornění nejsou důvod.
 
 **Jediný skutečný důvod: App Store discovery.**
 Islanďané hledají appky v App Store. Rúnar tam teď není. To je akviziční problém, ne retenční.

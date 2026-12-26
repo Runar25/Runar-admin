@@ -14,7 +14,7 @@ BACKLOG bod 15). Tenhle postup je proto pevný seznam — co se neprojde, se zap
 ## Kdy a kdo
 - **Celá údržba jednou za měsíc**, nejpozději 32 dní od poslední. Připomíná to hlídání provozu (úloha `udrzba` v `BEHY`, `_shared/ops_souhrn.ts`):
   po lhůtě ranní souhrn PROBLEM a e-mail. Spouští owner slovem „údržba“, nebo session sama na připomínku.
-- **Vede CODE-tune.** **Čtení nemění** (prompt, obrazy, texty a stavba čtení, Ask): nálezy z nich jdou CODE-read do BACKLOGu
+- **Vede CODE-tune.** **Čtení nemění** (prompt, obrazy, texty a stavba čtení, Ask): nálezy z nich jdou CODE-v4 do BACKLOGu
   (owner 2026-11-23 *„čtení neměň … s code read děláme na čteních“*) a **ani ho neprochází** — pořád se mění a dělá se na něm s CODE-read
   (owner 2026-11-23 *„kontrola asi není potřeba“*). Strom → CODE-tree, web → CODE-web: jen čte a předá.
 - Agenti: nejvýš 3–5 naráz, každý jedna oblast, dostane její otázky níž a vrací nálezy se `soubor:řádek`; nic neopravuje.

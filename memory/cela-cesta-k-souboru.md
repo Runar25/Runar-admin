@@ -11,7 +11,7 @@ Každý soubor, který ownerovi zmíním, píšu **celou cestou od disku**, ne z
 **Why:** owner 2026-11-28 nad zprávou, kde stálo „`t0\vyber.md`“ a „pořadí obrazů ve `vyber.md` ve stejné složce“: *„tohle na mě nezkoušej.
 Napiš mi tu ten soubor, ať ho můžu jednoduše najít a kopírovat.“* Zkrácenou cestu musí skládat sám.
 
-**How to apply:** `C:\Users\zkuku\Downloads\Runar-admin\docs\eval\…\soubor.md` celá, u každého souboru zvlášť, i když jich je víc ve stejné
+**How to apply:** klikací odkaz s celou cestou (níž), u každého souboru zvlášť, i když jich je víc ve stejné
 složce. Když owner má něco z obsahu vybrat (např. obrazy), dej mu obsah rovnou do zprávy a cestu k souboru navíc.
 **Odkaz, který jde otevřít v appce** (owner 2026-12-26: *„davej mi odkazy tak abych je mohl otevrit tady!“*): cesta v kódu
 se nedá rozkliknout. Soubor piš jako markdown odkaz: název v hranatých závorkách, za ním
