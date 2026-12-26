@@ -105,9 +105,11 @@ const MERENI = `(() => {
     // 2026-10-28 (owner: „nezapomeň, že jméno může být jakékoli délky, ne jen Kuky“): lišta přihlášeného s krátkým i dlouhým jménem —
     // po pozdravu (skutečná cesta showTopbarGreeting) i s otevřenou nabídkou (tužka) se nic viditelného nesmí překrývat. Do té doby se
     // dlouhé jméno měřilo jen ručně a pozdrav se u něj na telefonu smrskl na „G…“ nalepené na RÚNAR.
+    // Konec pozdravu (DURATION_TOAST) se tu nespouští: v appce se zdraví jednou, tady pětkrát po sobě a časovač předchozího jména na
+    // pomalém stroji sebral místo pozdravu dalšího („useknutý 88 z 129 px“, push 2026-12-26).
     const LISTA_PREKRYV = `(async function(jmeno, vnutPozdrav){ ${RS} userName = jmeno; updateAuthUI(); updateDropdown();
       var dd = document.getElementById('auth-dropdown'), g = document.getElementById('topbar-greeting'); dd.classList.remove('open'); g.classList.remove('show');
-      greetingShown = false; showTopbarGreeting(); await new Promise(function(r){ setTimeout(r, DELAY_TOAST_IN + 150); }); if (vnutPozdrav) { g.style.transition = 'none'; g.textContent = 'Good to see you again, dear friend of the runes.'; g.classList.add('show'); }
+      greetingShown = false; var st0 = window.setTimeout; window.setTimeout = function(f, ms){ return ms >= DURATION_TOAST ? 0 : st0(f, ms); }; showTopbarGreeting(); window.setTimeout = st0; await new Promise(function(r){ setTimeout(r, DELAY_TOAST_IN + 150); }); if (vnutPozdrav) { g.style.transition = 'none'; g.textContent = 'Good to see you again, dear friend of the runes.'; g.classList.add('show'); }
       var mer = function(){ var b = [], orez = []; document.querySelectorAll('.topbar *').forEach(function(e){ if (dd.contains(e) || (e.closest('svg') && e.closest('svg') !== e) || (e.closest('#topbar-tuzka') && e.id !== 'topbar-tuzka')) return;
         if (e.id !== 'topbar-tuzka' && e.children.length && !(e.tagName === 'svg' || e.tagName === 'SVG')) return; if (!e.getClientRects().length) return; var r = e.getBoundingClientRect(), cs = getComputedStyle(e);
         if (r.width < 1 || cs.opacity === '0' || cs.visibility === 'hidden') return; var k = e.id || e.className.baseVal || e.className || e.tagName; b.push([k, r]);
