@@ -13,6 +13,8 @@ spoust_soubor: docs/eval/**/README.md
 
 **Navrhuju-li znění z jeho myšlenek, ukážu vedle něj jeho původní slova doslova a u každé části řeknu, co je jeho, co Gemini a co jsem přidal já.** (owner 2026-12-26: „tvoje prepisy jsou pro me nove! … potrebuju videt i tu myslenku“) Bez toho neví, co schvaluje.
 
+**Stavbu nebo pravidlo mu ukazuj na skutečných čteních, která hodnotil, větu po větě. Jeho starší slova vždy spolu s tím, na co je říkal** (owner 2026-12-26: „bez toho na co jsem to rekl … vubec nevim co ta moje poznamka znamena“, „nemam nic hmatatelneho“). Řádky karty pod vlastními názvy bez příkladu jsou pro něj abstraktní.
+
 Když se generují nebo měří čtení, ukaž ownerovi v chatu i samotné texty (celá čtení), ne jen tabulky, počty a verdikty soudců — hned, ne na vyžádání. Text čtení **jen anglicky**, česky se nepřekládá (owner 2026-12-22).
 - K textu vždy i instrukce, které do čtení vstoupily: user message, nebo aspoň losy (obraz, focus, úhel, délka, konec); u srovnání přesně ty řádky, které se liší.
 - Ve vzorku nic o uživateli — ani jméno, ani jeho otázku (`najdi_cteni.js` jméno maskuje; ručně zadané jméno přepiš sám).
