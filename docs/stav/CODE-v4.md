@@ -6,7 +6,7 @@
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Zadání H250 (12-26):** nic nezačínat znovu; uspořádat zapsané do jednoho jádra pro Kenaz, po vrstvách od horních (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne, pak výklady a životní runa), u pravidla vždy jeho původní věta; dlouhé smíšené řádky napřed rozdělit; hotovo = balíček `zdroje.js` pro Kenaz žádnou vrstvu neblokuje (způsob práce neschválil, ukázat mu ho na první vrstvě).
+- **H250 (12-26):** nic znovu od nuly; zapsané uspořádat do jádra pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta, smíšené řádky rozdělit; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil).
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
 - **Teď:** stavba čtyř vět na skutečných čteních, která 12-22 hodnotil (tužka, oheň, pochodeň); stín ve větě 3 (H249). Abstraktní řádky karty mu neukazovat bez čtení.
@@ -30,8 +30,7 @@
 
 ## Zodpovězeno
 - (2026-12-25) V-42: *„ano, platí, začni opravou té chyby“* → H246.
-- (2026-12-24) V-40: odpadá, náprava (H245) zavádí pro každé téma novou konverzaci.
-- (2026-12-24) V-41: *„Ano, platí“* → H245; nahradilo R-45 a R-48.
+- (12-24) V-40 odpadá (H245: nové téma, nová konverzace); V-41 *„Ano, platí“* → H245, nahradilo R-45, R-48.
 - (2026-12-23) V-38, V-39: staženo. Owner: *„ani jeden dvuj navrh nechapu … nechce se mi zkouset neco“*; dvě session zůstávají, žádná dohlížející, žádná nová kontrola.
 - (2026-12-23) V-34: tužka zní mnohem lépe, je vzor (H244). V-36: ne, Zrcadlo není scéna (H244). V-35 stahuji, zadání stálo na V-36.
 - (2026-12-23) V-31, V-32, V-27, V-28: registr H238.
