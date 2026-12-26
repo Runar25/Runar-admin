@@ -967,6 +967,7 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
 ## Web therunekeeper.com (CODE-web, od 2026-10-12)
 - [ ] **Nová podoba appky naráz: písmo, „Aa“, pohyb do stran, runa dne bez tlačítka po vytažení, strom pryč (hlášení 68d0ea5b, 2026-12-26).**
   Schváleno (DECISIONS 2026-12-26 (1) a (2)), staví CODE-tune podle `docs/nahledy/2026-12-26-pohyb-do-stran/README.md`; hned po ní web (CODE-web).
+  *(appka i s deníkem: opraveno 2026-12-26 35efe94 · ověřeno 2026-12-26: živá v995, 71 z 71 souborů shodných, otevřená v prohlížeči; zbývá web, CODE-web)*
 - [ ] **Stránka „The journey with Rúnar“ + nákup na webu (owner 2026-10-19, DECISIONS 2026-10-19 (7)):** všechny účty s cenami
   (měsíčně / ročně) a Rúnakort na therunekeeper.com; nákup (Rapyd / Shopify) jen tady, appka sem z prohlížeče odkazuje, z Google Play ne.
   Po zaplacení zpět do appky se stejným účtem (e-mail). Ceny ze stejného zdroje jako okno v appce (config), ne opsané.
