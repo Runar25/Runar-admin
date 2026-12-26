@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-26 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-12
+**Poslední číslo otázky:** W-13
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -25,13 +25,12 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-12** (2026-12-26, model `docs/nahledy/2026-12-26-pocitac.html`) Na počítači Journal a Runes Collection vedle sebe: seznam vlevo, text vpravo?
+- **W-13** (2026-12-26, model `docs/nahledy/2026-12-26-denik.html`) Nový vzhled deníku podle modelu, čtení a runa dne v jednom seznamu? Appka na odpověď čeká s nasazením.
 
 ## Zodpovězeno
+- (2026-12-26) W-12: „ano, Journal a Runes Collection vedle sebe.“ → DECISIONS 2026-12-26 (3).
 - (2026-12-26) W-11: „10. ano.“, nabídka bez RÚNAR, na počítači připnutí → DECISIONS 2026-12-26 (2).
 - (2026-12-26) W-10: „dobre je to. schvaluju s pripominkama.“ → DECISIONS 2026-12-26 (1).
 - (2026-12-25) W-7: „ano, udělej to v appce i na webu s dnešní zlatou“ → DECISIONS 2026-12-25 (7).
 - (2026-12-25) W-6: „libi se mi tvoje navigace, vetsi text runy. gemini text, tvoje tlacitka. co zlata barva? tvoje je mnohem vyraznejsi. jinak web se bude
   muset predelat aby to vsechno ladilo“ → navigace, jméno runy a tlačítka ze sloupce 2, text čtení ze sloupce 3 (Literata, #E6E2D8); zlatá a web = W-7.
-- (2026-12-24) W-5: opravit šest nálezů auditu vzhledu? „ano, oprav všech šest věcí“ → web 2e9e9d9, appka 91554c3 (CODE-tune), obojí ověřeno naživo.
-  Neviděno: hotové čtení, plný deník, životní runa, strom (bez přihlášení).

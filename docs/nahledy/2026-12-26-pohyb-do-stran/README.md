@@ -31,5 +31,6 @@ DECISIONS 2026-12-26 (1) a 2026-12-26 (2). Nasazuje se **naráz**, hned po appce
 ## Vyzkoušet před nasazením
 - Skutečný telefon (setrvačnost prstu, krok zpět na iPhonu), IS nabídka na 360 px, návštěvník, rune_seeker i admin.
 
-## Čeká na ownera (W-12), nestavět
-- Na počítači Journal a Runes Collection vedle sebe: seznam vlevo, text vpravo (od 1000 px šířky). Je v počítačovém modelu.
+## Dva sloupce na počítači (DECISIONS 2026-12-26 (3))
+- Runes Collection od 1000 px: mřížka vlevo, vysvětlení vybrané runy vpravo, podle `docs/nahledy/2026-12-26-pocitac.html`.
+- Journal nestavět, ani dva sloupce: vzhled se mění celý, návrh `docs/nahledy/2026-12-26-denik.html` čeká na ownera (W-13).
