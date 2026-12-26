@@ -53,7 +53,7 @@ const rekni = (ok, co) => { if (!ok) fail++; console.log((ok ? 'OK    ' : 'FAIL 
   }
   const px = cti('supabase/functions/elevenlabs-proxy/index.ts');
   rekni(/import \{[^}]*\bhlasovyText\b[^}]*\} from "\.\.\/_shared\/voice_direction\.ts"/.test(px) && /const hlas = await hlasovyText\(text, lang,/.test(px), '(3) proxy volá hlasovyText nad čtením');
-  rekni(/body: JSON\.stringify\(\{\s*text: recText,/.test(px) && /kredityHlasu\(resolvedModel, recText\.length\)/.test(px) && /chars: recText\.length/.test(px),
+  rekni(/body: JSON\.stringify\(\{\s*text: recText,/.test(px) && /await zastav\(recText\.length\)/.test(px) && /kredityHlasu\(resolvedModel, znaku\)/.test(px) && /chars: recText\.length/.test(px),
     '(3) ElevenLabs, brzda i evidence dostanou text z hlasovyText');
   rekni(!/body: JSON\.stringify\(\{\s*text,\s/.test(px), '(3) syrový text čtení do ElevenLabs nejde');
   const el = cti('supabase/functions/_shared/el_voice.ts');

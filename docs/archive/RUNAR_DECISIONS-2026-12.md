@@ -1272,3 +1272,56 @@
 
 ---
 
+## 2026-12-22 (1) — Appka na Cloudflare půjde přes Workers se soubory, ne přes Pages
+
+- **Rozhodl:** CODE-tune, technická volba; přechod sám schválil owner 2026-12-21 (rozhodnutí): *„ano, začneme. zalozeno ted.“*; firma, cena (zdarma) i cíl z DECISIONS 2026-10-15 (2) beze změny.
+- **Proč:** (a) Pages přesměruje `runar-reader.html` na `/runar-reader` a vypnout to nejde; service worker bere ze sítě jen adresy s `.html`, takže by lidem držel starou verzi appky. Workers mají `htmlHandling: none`. (b) Cloudflare sám pro nové projekty doporučuje Workers (docs, 2026-12-22). (c) Pages mají 500 sestavení měsíčně, u nahrání přes `cf` se tenhle strop neřeší.
+- **Co:** `hosting/` (nastavení, `_headers` s CSP, `src/index.ts`) + `scripts/appka_nasad.py` (balíček z commitu, ne ze složky: ve `v2/` leží i soubory, které ven nesmějí; neshoda s gitem nasazení zastaví).
+- **Past:** Workers na `Range` vrací celý soubor a Safari pak zvuk nepřehraje (docs „Range requests“) → `v2/audio/` jde přes malou funkci, která posílá kusy (206). Zdarma 100 000 volání denně; ostatní soubory bez stropu.
+- **Hranice:** ověřeno na místním běhu Cloudflare jako host, ne na veřejné adrese a ne v Safari; přihlášení na nové adrese nezkoušené. Produkce zůstává na GitHub Pages, soubory `v2/` se nezměnily.
+- **Nosič:** `scripts/appka_nasad.py` (shoda s gitem) · `hosting/cloudflare.config.ts`.
+- Affected doc(s): `RUNAR_BACKLOG.md` („Plán infrastruktury před spuštěním“, krok 4), `RUNAR_PRICING.md`, `docs/stav/CODE-tune.md` — týž den.
+
+## 2026-12-22 (2) — Strukturovaná data na webu; provoz webu a schránky runar@ vede zase CODE-web
+
+- **Rozhodl:** owner 2026-12-22 (pokyn) na otázky CODE-web: *„ano, ved web i schranku a pridej strukturovana data“*. Mění 2026-12-20 *„8. zatim jo“* (provoz webu a schránky u CODE-tune).
+- **Co:** JSON-LD (schema.org) vkládá `scripts/web_runy.py`: úvodní stránka = značka Rúnar s profily na sítích a Agndofou, web IS + EN; stránka runy = heslo ze sbírky a cesta Rúnar › Safn rúna › runa; rejstřík = sbírka 25 run.
+- **Proč takhle:** popis v datech je týž text, který stojí na stránce (nic navíc proti tomu, co vidí návštěvník). Instagram se čte z configu appky; TikTok a YouTube v něm nejsou, bydlí v `PROFILY` v generátoru. Úvodní stránka se píše ručně, proto do ní generátor jen vkládá blok.
+- **Hranice:** data nezaručují bohatší výsledek ve vyhledávání, rozhoduje Google.
+- **Nosič:** `scripts/verify_web_runy.py` (smoke; ruční úprava nebo chybějící blok = FAIL, změna v appce jen upozornění) + 3 útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `RUNAR_BACKLOG.md` (Veřejné stránky run, Domovská stránka, Sociální sítě) · `docs/stav/CODE-web.md`
+
+---
+
+## 2026-12-22 (3) — Kenaz: věta 2 uvnitř obrazu, otázka bez ankety, vrchol v napětí 3.1b, ✦ konvice schválená (v5.58)
+
+- **Rozhodl:** owner 2026-12-22 (pokyn, H224) k odpovědi Gemini na otázky 19, 21, 22: *„dava ti gemini odpoved smysl. pokud ano tak udelej.“*
+- **Co:** `v2/runar-character.js` `SFERY_VETY_POKYN` v2 a v4, osm zdrojů věty 2, dvě pokračování vrcholu, `n` písku a konvice, `mysl` konvice. Jen EN single u obrazů Kenazu s plánem vět; IS a ostatní runy beze změny. Napětí 3.3e přidáno do hesla (do promptu nejde).
+- **Proč:** pokyn „about people rather than the picture“ odporoval kartě V4 (H127) a vracel větu, kterou owner odmítl (188461b1); věta 4 vycházela jako „A, nebo B?“ (H208).
+- **Hranice:** nové znění vět 2 a vrcholu schválil směr, ne slova; ověřeno slepým čtením a zkušebním čtením podagenta, ne produkčním modelem. Tvar ✦ (výrok × otázka) zůstává na ownerovi (V-23).
+- **Nosič:** `scripts/verify_image_pin.js` (věta 2 jmenuje runu, nevyplněné `{R}`) · `scripts/verify_obrazy_navrh.js`.
+- Affected doc(s): `docs/runy/kenaz.md` (oddíly 3, 6, 7) · `docs/runy/kenaz.zkouseno.md` (#180–#183) · karty `single.md`, `myslenka.md` · lab jádra §24, §25
+
+---
+
+## 2026-12-22 (4) — Kenaz: ✦ zhruba napůl výrok a otázka, tvar určují data, ne model (v5.59)
+
+- **Rozhodl:** owner 2026-12-22 (rozhodnutí, H226): *„takze od ted to delame cca 50 na 50 uvidime co bude sedel lepe“*. Mění H210 (✦ jen výrok).
+- **Co:** `SFERY_VETY`: `konec: 1` u pokračování, které děj uzavře, `otaz` = otázka pro ✦; `THOUGHT_LINE_PLAN` dostává tvar; `prompt_draws.vety_otaz`. Jen EN single u obrazů Kenazu s plánem vět.
+- **Hranice:** pravidlo „otevřený děj → výrok, uzavřený → otázka“ je návrh labu ke zkoušce; ostatní runy, IS a výklady beze změny.
+- **Nosič:** `scripts/verify_image_pin.js` (tvar ✦ odpovídá pokračování, otázek aspoň čtvrtina).
+- Affected doc(s): karta `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` · `docs/runy/kenaz.zkouseno.md` (#184) · lab jádra §26
+
+---
+
+## 2026-12-22 (5) — Appka běží i na app.therunekeeper.com, soubory v kořeni; cesty v appce jsou relativní
+
+- **Rozhodl:** owner 2026-12-22 (rozhodnutí): *„ano, zapni app.therunekeeper.com“*; podobu adresy (kořen, ne `/Runar-admin/v2/`) zvolil CODE-tune.
+- **Co:** `sw.js`, `manifest.json` a registrace workeru mají relativní cesty, takže tytéž soubory běží na GitHub Pages i na Cloudflare. `/` a stará cesta přesměrují na reader. Hlavní adresa zůstává GitHub Pages, nová má do přepnutí `noindex`.
+- **Proč:** s pevnou cestou by se na nové adrese worker nenainstaloval; dvě verze souborů pro dvě adresy by se rozešly (§18).
+- **Hranice:** nová adresa = nový původ, přihlášení a nainstalovaná appka se z dnešní nepřenesou. Přihlášení Googlem čeká na Redirect URL v Supabase (owner).
+- **Nosič:** `scripts/verify_sw_shell.js` (pevná cesta = FAIL) + 2 útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `RUNAR_BACKLOG.md` („Plán infrastruktury před spuštěním“, kroky 4 a 8) · `docs/stav/CODE-tune.md`
+
+---
+

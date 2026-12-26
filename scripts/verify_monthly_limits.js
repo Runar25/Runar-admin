@@ -91,7 +91,8 @@ if (!/if \(vprof\?\.is_tester && vUsed >= VOICE_MONTHLY_LIMIT_TESTER\)/.test(elP
     if (/^const VOICE_SAFE_SHARE/m.test(s)) { fail++; console.log('FAIL  brzda: VOICE_SAFE_SHARE zustala v ' + jm + ' (nahradila ji brzdaHlasu)'); }
   }
   for (const [jm, s] of [['proxy', elProxy], ['static', elStatic]]) {
-    if (!/const brzda = brzdaHlasu\(kvota, kredityHlasu\(resolvedModel, (text|recText)\.length\)\)/.test(s) || !/if \(!brzda\.pustit\)/.test(s)) {
+    if (!/const brzda = brzdaHlasu\(kvota, kredityHlasu\(resolvedModel, (text\.length|znaku)\)\)/.test(s) || !/if \(!brzda\.pustit\)/.test(s)
+        || (jm === 'proxy' && !/if \(stop1\) return stop1;[\s\S]*await zastav\(recText\.length\);\s+if \(stop2\) return stop2;/.test(s))) {   // 2026-12-26: dvakrát, před režií a po ní
       fail++; console.log('FAIL  brzda: ' + jm + ' ji nevola nebo podle ni nevraci');
     }
   }
