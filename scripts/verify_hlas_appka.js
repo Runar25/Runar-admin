@@ -131,10 +131,14 @@ const srv = http.createServer((req, res) => {
   const e2 = await ev(`(async () => {
     const k = 'cnej', v = {};
     renderJournal([{ id: 'nej', rune_name: 'Fehu', rune_glyph: 'ᚠ', lang: 'en', short_text: 'Nejnovější.', deep_text: '', area: null, drawn_at: new Date(Date.now() + 1000).toISOString() }]);
-    v.prvni = _jVidet[0].k === k; otevriZaznam(k); await playReadingVoice(); zavriZaznam(); otevriZaznam(k);
-    const b = document.getElementById('jvoice-btn'); v.znovu = !!b && !b.disabled;
+    v.prvni = _jVidet[0].k === k; otevriZaznam(k);
+    // „ticho“ jako v čerstvě otevřené appce, kde v deníku ještě nic nehrálo: po prvním hlasu zavření záznam překreslí a hlas zastaví
+    // jiná pojistka, takže by kontrola chybu nepoznala (útok 2026-12-26 prošel)
+    delete _SVICKY.jv;
     const p = playReadingVoice(); zavriZaznam(); await p;
     v.ticho = !((document.getElementById('jv-a') || { getAttribute() { return ''; } }).getAttribute('src'));
+    otevriZaznam(k); await playReadingVoice(); zavriZaznam(); otevriZaznam(k);
+    const b = document.getElementById('jvoice-btn'); v.znovu = !!b && !b.disabled;
     return v;
   })()`);
   ok('(E) deník: po zavření a novém otevření nejnovějšího záznamu jde hlas pustit znovu', e2 && e2.prvni && e2.znovu, JSON.stringify(e2));

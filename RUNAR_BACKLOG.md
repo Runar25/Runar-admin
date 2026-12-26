@@ -217,9 +217,11 @@ hlídal jen V2 cestu.
   `_resetReadingTab` a `resetReader` dělají skoro totéž · zbývající čtení počítá `updateDropdown` vedle `_zbyvaCteni` · `.jcard-text` a `.jcard-thought`
   mají vzhled na dvou místech · `#name-lore-edit` v HTML není (měnit spolu s `verify_liferune_states.js`).
 - [ ] **[tune] ElevenLabs, noční doúklid:** když smazání položky historie selže, zapíše se jen do `ops_events` a znovu se nezkouší; zásady slibují smazání hned.
+- [ ] **[tune] Server, malé mezery:** rituály (životní runa, Norny, rozbor jména) nemají zámek souběhu — dva požadavky naráz zaplatí model dvakrát,
+  uloží se jeden · prázdná odpověď modelu, po které se jde na záložní model, se do `model_usage` nezapíše, i když se platí.
 - [ ] **[v4] Tvé soubory:** `kostra/cteni-v2.md` — „Above readings“ (citát je od 2026-12-26 na Rúnarově obrazovce) a ❓C8 (první osobu v návodu už povoluje
   `kostra/runar.md`, H156 až H171) · `RUNAR_SPREADY.md` — odkazy na oddíly CLAUDE.md, které jsou v `docs/pravidla.md`, a kdo vidí strom (nikdo).
-- [ ] **[tree] Tvé soubory:** `RUNAR_TREE.md` „Muninn = `tree_state`“ — tabulka je smazaná od 2026-10-14; `sql/tree_state*.sql` založí smazanou tabulku znovu.
+- [ ] **[tree] Tvé soubory:** `RUNAR_TREE.md` „Muninn = `tree_state`“ — tabulka je smazaná od 2026-10-14.
 
 ## Profil / personalizace
 

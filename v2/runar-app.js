@@ -1075,7 +1075,7 @@ function updateUIText() {
   document.documentElement.lang = lang;
   _syncPillLang();   // MUSI predchazet _askPlaceholder() nize — duvod u te funkce
   // 2026-10-21 (owner): značka RÚNAR → domovská stránka webu (RUNAR_HOME_URL); do té doby AGNDOFA → agndofa.is. V Play bez odkazu.
-  var _hb = document.getElementById('hamburger-btn'); if (_hb) _hb.setAttribute('aria-label', t('menu_aria'));
+  var _hb = document.getElementById('hamburger-btn'); if (_hb) _hb.setAttribute('aria-label', t('nav_menu'));
   setText('ui-brand', 'RÚNAR');   // 2026-10-28 (228c8f1c): vede domů v appce (_domuAppky), web je v menu
   // runa dne (2026-11-15): jen statické popisky tlačítka a okna (§14) — dnešní text kreslí _rodPaint/_rodUkaz (runar-runa-dne.js)
   setText('rod-btn', t('rod_btn')); setText('rod-title', t('rod_btn')); setText('rod-sub', t('rod_sub'));

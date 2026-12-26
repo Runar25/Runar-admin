@@ -1,3 +1,4 @@
+-- ⛔ ZRUŠENO, NESPOUŠTĚT (údržba 2026-12-26): tabulku smazalo sql/2026-10-14_drop_tree_state.sql. Soubor zůstává jako záznam.
 -- tree_state — add voice scale tracking columns (Vrstva C)
 -- Run in Supabase SQL Editor after tree_state.sql
 

@@ -25,8 +25,7 @@ const EL_API_KEY     = Deno.env.get("ELEVENLABS_API_KEY");
 // 2026-10-11, BACKLOG část 43). Shodu hlídá scripts/verify_monthly_limits.js. Hladinu kvóty VOICE_SAFE_SHARE 2026-10-11 nahradila brzda
 // kreditů (brzdaHlasu v _shared/voice_usage.ts, DECISIONS (48)).
 const VOICE_MONTHLY_LIMIT_TESTER = 15;
-// Admin smí nechat přečíst text bez čtení — Teach ve shrine (text tam upravuje ručně, podpis mít nemůže). Kopie seznamu z configu
-// jako v ostatních funkcích; shodu hlídá scripts/verify_admin_emails.js.
+// Admin smí nechat přečíst text bez čtení — Teach ve shrine (text tam upravuje ručně, podpis mít nemůže). Seznam: _shared/admini.ts.
 // Úložiště hlasu uložených čtení — soukromé (sql/2026-10-11_hlas_ke_cteni.sql); přehrání přes podepsaný odkaz na hodinu.
 const BUCKET = "reading-voice";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

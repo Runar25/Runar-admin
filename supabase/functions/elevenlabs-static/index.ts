@@ -1,6 +1,6 @@
 // supabase/functions/elevenlabs-static/index.ts
 // Admin only — generuje statické audio pro runu a ukládá do Storage
-// Deploy: supabase functions deploy elevenlabs-static
+// Deploy: supabase functions deploy elevenlabs-static --no-verify-jwt   (admina ověřuje funkce sama)
 // Používá service_role pro zápis do runar_static_audio a Storage
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"

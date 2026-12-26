@@ -1,3 +1,4 @@
+-- ⛔ ZRUŠENO, NESPOUŠTĚT (údržba 2026-12-26): tabulku smazalo sql/2026-10-14_drop_tree_state.sql; spuštění by ji založilo znovu. Soubor zůstává jako záznam.
 -- tree_state: one row per user, persistent reading memory
 -- Part of Vrstva A (Layer A) — Living Tree memory foundation
 
