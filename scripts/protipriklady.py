@@ -253,7 +253,7 @@ PRIPADY = [
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-shrine.html', 'replace', "setRuneText(btn, tUI('voice_btn_loading'));", "btn.textContent = tUI('voice_btn_loading');"),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-shrine.html', 'replace', '.lbl-rune .rune-svg{display:block;height:0.82em;width:auto;}', '.lbl-rune .rune-svg{display:block;height:1.4em;width:auto;}'),
  # ㊻ datum (2026-10-11, CODE-tune): návrat staré cesty deníku, záloha pryč z datumUI, strom vlastní cestou — každé musí shodit
- ('chyti', 'verify_datum_ui.js', 'v2/runar-journal.js', 'replace', "    const dateStr = datumUI(e.drawn_at, isIs ? 'is' : 'en');", "    const dateStr = new Date(e.drawn_at).toLocaleDateString(isIs ? 'is-IS' : 'en-GB', { day:'numeric', month:'short', year:'numeric' });"),
+ ('chyti', 'verify_datum_ui.js', 'v2/runar-journal.js', 'replace', 'escapeHtml(datumUI(z.datum, lang)) + (volby', "escapeHtml(new Date(z.datum).toLocaleDateString(lang === 'is' ? 'is-IS' : 'en-GB', { day:'numeric', month:'short', year:'numeric' })) + (volby"),
  ('chyti', 'verify_datum_ui.js', 'v2/runar-utils.js', 'replace', "    return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();", "    return d.toLocaleDateString('is-IS', { day: 'numeric', month: 'short', year: 'numeric' });"),
  ('chyti', 'verify_datum_ui.js', 'v2/runar-tree.js', 'replace', '  return datumUI(iso, lang);', "  return new Date(iso).toLocaleDateString('en-GB');"),
  # ㊽ čitelnost (2026-10-11, CODE-tune): upozornění zpět s průhledností 0,45 (2,41 : 1) · podnadpis úvodu barvou --dim (§5)
@@ -419,7 +419,7 @@ PRIPADY = [
  ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/_shared/voice_ticket.ts', 'replace', '  return ok ? nonce : null;', '  return nonce;'),
  ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/_shared/voice_ticket.ts', 'replace', 'const i = s.indexOf("\u2726");', 'const i = -1;'),
  ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '.eq("id", reading_id).eq("user_id", userId)', '.eq("id", reading_id)'),
- ('chyti', 'verify_hlas_ke_cteni.js', 'v2/runar-journal.js', 'regex', r'        \$\{_jHlas\(e, i\)\}\r?\n', ''),
+ ('chyti', 'verify_hlas_ke_cteni.js', 'v2/runar-journal.js', 'replace', ': _jHlas(e) + _jDetail(e));', ': _jDetail(e));'),
  ('nesmi', 'verify_hlas_ke_cteni.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'append', '', '\n// komentář navíc — správný kód\n'),
 # 2026-11-01: mazání účtu je ve sdíleném _shared/smaz_ucet.ts — útok na obě strany (sdílený soubor nemaže hlas / delete-account ho nevolá)
 ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/_shared/smaz_ucet.ts', 'replace', 'await sb.storage.from("reading-voice").remove(', 'await sb.storage.from("reading-voice").list('),

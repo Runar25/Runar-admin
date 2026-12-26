@@ -130,7 +130,10 @@ const DB = `(() => {
     const lim = await ev('TIERS.rune_seeker.journal'); r = await radky();
     rekni(await ev(`window.__dotazy.filter((q) => q.tab === 'readings' && !q.head).pop().limit`) === lim && r.filter((k) => k[0] === 'c').length === lim, 'Rune Seeker má posledních ' + lim + ' čtení', JSON.stringify(r));
     rekni(r[r.length - 1][0] === 'c' && await vidim('#journal-ghost') && /12/.test(await ev(`document.getElementById('journal-teaser-txt').textContent`)), 'pod nimi seznam končí, věta řekne, kolik jich je, a starší se tuší pod závojem', r[r.length - 1]);
-    await klik('#journal-stone'); rekni(!await vidim('#journal-pick') && await vidim('#zavoj-denik'), 'zamčený kámen vede do závoje, výběr neotevře');
+    // závoj je pod seznamem vždy, takže rozhoduje, že k němu obrazovka dojede (do 2026-12-26 večer to kontrola neviděla)
+    const uZavoje = "(() => { const r = document.getElementById('zavoj-denik').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()";
+    await ev("window.scrollTo(0, 0); 1"); const predtim = await ev(uZavoje);
+    await klik('#journal-stone'); rekni(!predtim && !await vidim('#journal-pick') && await az(uZavoje, 3000), 'zamčený kámen dovede k závoji, výběr neotevře', 'závoj vidět předem: ' + predtim); await ev("window.scrollTo(0, 0); 1");
     await klik('.j-tab:nth-child(3)'); r = await radky(); rekni(r.length === 30 && !await vidim('#zavoj-denik'), 'všechny své runy dne vidí pod RUNE OF THE DAY', String(r.length));
     await klik('#journal-stone'); rekni(await vidim('#journal-pick') && !await vidim('#journal-pick .pills'), 'výběr runy je u runy dne volný'); await ev("denikCo('all'); 1");
     rekni(!await vidim('#journal-pick') && !await ev('_jStav.runa'), 'zpět na ALL výběr zase zamkne');
