@@ -126,14 +126,14 @@ async function _flushPending() {
     var reads = _pendGet('pendingReadings').filter(_mine);
     for (var i = 0; i < reads.length; i++) {
       var r = reads[i];
-      var meta = Object.assign({}, r.journal, { model_text: r.model_text });
+      var meta = Object.assign({}, r.journal, { model_text: r.model_text, podpis: r.podpis });   // podpis serveru: resave bere jen text, který sám napsal (2026-12-26)
       var res = await callProxy('', '', 0, false, 0, meta, 'resave');
       if (res && !res.error && res.saved) _pendRemove('pendingReadings', r.id);
     }
     var asks = _pendGet('pendingAsks').filter(_mine);
     for (var j = 0; j < asks.length; j++) {
       var a = asks[j];
-      var meta2 = { kind: 'ask', reading_id: a.reading_id, ask_entry_id: a.id, question: a.question, answer: a.answer };
+      var meta2 = { kind: 'ask', reading_id: a.reading_id, ask_entry_id: a.id, question: a.question, answer: a.answer, model_text: a.model_text, podpis: a.podpis };
       var res2 = await callProxy('', '', 0, false, 0, meta2, 'resave');
       if (res2 && !res2.error && res2.saved) _pendRemove('pendingAsks', a.id);
     }

@@ -40,7 +40,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
-import { textKHlasu, normalizuj, odvozId } from "../_shared/voice_ticket.ts";
+import { textKHlasu, normalizuj, odvozId, textUlozeni } from "../_shared/voice_ticket.ts";
 import { SERVER_KLIC, podepisServer, overServer } from "../_shared/klic.ts";   // klíč a podpis hlasu z jednoho místa (2026-11-01)
 import { ADMIN_EMAILS } from "../_shared/admini.ts";
 import { KNIHOVNA } from "../_shared/runa_dne_knihovna.mjs";   // texty runy dne (2026-11-17, scripts/runa_dne_knihovna.js)   // seznam adminů na jednom místě (2026-10-22, DECISIONS 2026-10-22 (5))
@@ -588,7 +588,11 @@ serve(async (req: Request) => {
     // cannot spam its own journal. Idempotent on the client id / ask_entry_id; returns { saved }.
     if (mode === "resave") {
       if (!journal || !userId) return json({ saved: false });
-      const r = await persistJournal(journal, userId, journal.model_text ?? "", false);
+      // 2026-12-26 (údržba): jen text, který napsal server — podpis dostala appka s čtením, které se nepovedlo zapsat (textUlozeni).
+      const psano = String(journal.model_text ?? "");
+      if (!(await overServer(journal.podpis, userId, textUlozeni(journal, psano)))) return json({ saved: false, error: "unsigned" }, 403);
+      delete journal.answer;   // odpověď Asku do deníku z podepsaného textu (jako při prvním zápisu), ne z pole navíc
+      const r = await persistJournal(journal, userId, psano, false);
       return json({ saved: journal.kind === "ask" ? r.askSaved : !!r.readingId });
     }
 
@@ -1038,6 +1042,9 @@ serve(async (req: Request) => {
       const tk = await podepisServer(userId, vt);
       if (tk) voice = { text: vt, ticket: tk };
     }
+    // Zápis do deníku selhal → podpis, se kterým ho appka pošle znovu (resave přijme jen podepsaný text).
+    const ulozeni = journal && userId && (journal.kind === "ask" ? !askSaved : !readingId)
+      ? await podepisServer(userId, textUlozeni(journal, text)) : null;
 
     // Evidence pohybu (credit_ledger) tu ZAMERNE neni: zapisuje ji DB trigger na
     // user_profiles (sql/2026-07-19_credit_ledger.sql) — chyti i rucni zasah, ktery
@@ -1112,6 +1119,7 @@ serve(async (req: Request) => {
       ...(data?.usage ? { usage: { ...data.usage, model: data?.model ?? null } } : {}),
       ...(readingId ? { reading_id: readingId } : {}),
       ...(voice ? { voice } : {}),
+      ...(ulozeni ? { ulozeni } : {}),
       ...(mode === "ask" ? { ask_saved: askSaved } : {}),
       ...(runaDne ? { rune: runaDne } : {}),
       // F3b: los serveru (deník, Ask — význam runy) a adminovi i prompt (složení čtení v reportu); appka bez nich jede na svém

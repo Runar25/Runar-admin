@@ -48,6 +48,7 @@ const MAPA = {
       'if (String(prompt ?? "").length > MAX_PROMPT_CHARS ||': 'limit velikosti promptu a systému — náklad modelu',
       'if (!userId) return json({ error: "unauthorized" }, 401);': PRIHL,
       'if (!allowed) {': 'rate limit 10/min na účet (fail-closed: chyba RPC = odmítnout)',
+      'if (!(await overServer(journal.podpis, userId, textUlozeni(journal, psano)))) return json({ saved: false, error: "unsigned" }, 403);': 'resave jen textu, který napsal server (podpis k uložení)',
       // F3a (2026-11-02): prompt skládá server ze zápisu appky (_shared/prompt_server.mjs)
       'if (!zapis && !isAdmin) {': 'čtení bez zápisu skládání jen admin (shrine, nástroje) — ostatní by poslali vlastní prompt',
       'if (!isAdmin) return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 400);': 'zápis, ze kterého server prompt nesloží (cizí builder pro mode, rozbitý zápis), neprojde — jinak by model dostal text prohlížeče',

@@ -20,7 +20,7 @@ S.window = S; S.self = S; S.globalThis = S;
 vm.createContext(S);
 let code = 'var currentUser = null; var lang = "en"; var __posl = [];\n'
          + 'var callProxy = async function (s, p, t, u, c, meta, mode) {\n'
-         + '  __posl.push({ mode: mode, polozka: meta && (meta.ask_entry_id || meta.id), ucet: currentUser && currentUser.id });\n'
+         + '  __posl.push({ podpis: meta && meta.podpis, mode: mode, polozka: meta && (meta.ask_entry_id || meta.id), ucet: currentUser && currentUser.id });\n'
          + '  return { saved: true };\n};\n';
 for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', 'runar-utils.js'])
   code += fs.readFileSync(path.join(V2, f), 'utf8') + '\n;\n';
@@ -33,8 +33,8 @@ const ok = (c, m) => { console.log((c ? '  ok    ' : '  FAIL  ') + m); if (!c) f
 
 (async () => {
   run('currentUser = { id: "A" };');
-  run('_pendAdd("pendingReadings", { id: "rA", journal: { id: "rA", kind: "single" }, model_text: "x" });');
-  run('_pendAdd("pendingAsks", { id: "qA", reading_id: "rA", question: "q", answer: "a" });');
+  run('_pendAdd("pendingReadings", { id: "rA", journal: { id: "rA", kind: "single" }, model_text: "x", podpis: "pR" });');
+  run('_pendAdd("pendingAsks", { id: "qA", reading_id: "rA", question: "q", answer: "a", model_text: "a", podpis: "pQ" });');
   ok(fronta('pendingReadings')[0] && fronta('pendingReadings')[0].uid === 'A' && fronta('pendingAsks')[0] && fronta('pendingAsks')[0].uid === 'A',
      'položka ve frontě nese účet, který ji vytvořil');
 
@@ -48,6 +48,7 @@ const ok = (c, m) => { console.log((c ? '  ok    ' : '  FAIL  ') + m); if (!c) f
   await run('_flushPending()');
   const podA = run('__posl.slice()');
   ok(podA.length === 2 && podA.every((x) => x.ucet === 'A' && x.mode === 'resave'), 'pod svým účtem odejdou obě — odesláno: ' + JSON.stringify(podA));
+  ok(podA.map((x) => x.podpis).join() === 'pR,pQ', 'obě nesou podpis serveru (bez něj je resave odmítne)');
   ok(fronta('pendingReadings').length === 0 && fronta('pendingAsks').length === 0, 'po potvrzení serveru fronta zmizí');
 
   store.pendingReadings = JSON.stringify([{ id: 'rStara', journal: { id: 'rStara' }, model_text: 'x' }]);

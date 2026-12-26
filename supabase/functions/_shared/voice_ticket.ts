@@ -72,6 +72,16 @@ export async function odvozId(nonce: string, znacka: string): Promise<string> {
   return x.slice(0, 8) + "-" + x.slice(8, 12) + "-" + x.slice(12, 16) + "-" + x.slice(16, 20) + "-" + x.slice(20, 32);
 }
 
+// Podpis k pozdějšímu uložení (2026-12-26, údržba): `resave` v claude-proxy do té doby uložil JAKÝKOLI text přihlášeného jako jeho čtení —
+// a uložené čtení dostane hlas i Asky, takže se tím obešla vazba hlasu na čtení výš. Server teď k textu, který se nepodařilo zapsat,
+// přidá podpis a resave přijme jen ten. Úvodní slovo odděluje účel: podpis hlasu neuloží čtení a podpis uložení nedá hlas.
+// `j` = journal z požadavku: u čtení se váže na jeho id, u Asku na čtení i na id výměny.
+// deno-lint-ignore no-explicit-any
+export function textUlozeni(j: any, text: string): string {
+  const kam = j?.kind === "ask" ? "ask " + String(j.reading_id ?? "") + " " + String(j.ask_entry_id ?? "") : "reading " + String(j?.id ?? "");
+  return "runar-resave " + kam + " " + String(text ?? "");
+}
+
 // Patří podpis tomuhle uživateli a PŘESNĚ tomuhle textu? Vrátí nonce, jinak null.
 export async function over(tajemstvi: string, listek: unknown, user: string, text: string): Promise<string | null> {
   if (!tajemstvi || typeof listek !== "string" || !user) return null;

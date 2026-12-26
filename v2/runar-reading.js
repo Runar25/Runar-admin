@@ -538,7 +538,7 @@ async function _generateReading() {
   if (_lastGen && res && res.usage) _lastGen.usage = res.usage;   // 2026-09-29: cena čtení do reportu (costLabel)   // skutečný model (sol může spadnout na Opus) — složení v reportu
   _lastReadingId = (res && res.reading_id) || (_journal ? _journal.id : null);
   _voiceTicket = (res && res.voice) || null;   // jen neuložené čtení; uložené hlas najde podle reading_id
-  if (_journal && res && !res.error && res.text && !res.reading_id) _pendAdd('pendingReadings', { id: _journal.id, journal: _journal, model_text: res.text });
+  if (_journal && res && !res.error && res.text && !res.reading_id) _pendAdd('pendingReadings', { id: _journal.id, journal: _journal, model_text: res.text, podpis: res.ulozeni });
   _flushPending();
   if (res.error === 'rate_limited') {
     if (_rdLoadEl) _rdLoadEl.style.display = 'none';
@@ -1405,7 +1405,7 @@ async function askRunar() {
   }
   var answer = _parseSegments(res.text || '').reading || (res.text || '').trim(); // defensive: unwrap if model returns JSON
   answer = _trimToSentence(answer);  // FU pojistka: nikdy useknuty fragment
-  if (_askJournal && res && !res.error && !res.ask_saved) { _pendAdd('pendingAsks', { id: _askEntryId, reading_id: _lastReadingId, question: q, answer: answer }); _flushPending(); }
+  if (_askJournal && res && !res.error && !res.ask_saved) { _pendAdd('pendingAsks', { id: _askEntryId, reading_id: _lastReadingId, question: q, answer: answer, model_text: res.text, podpis: res.ulozeni }); _flushPending(); }
   _askCount++;
   _askLog.push({ q: q, a: answer, lang: lang });   // rozbor GPT-6 sol + předchozí výměna pro další Ask (krok 2, _askBuild)
   _askCeka('pryc');   // otázka odešla — čekající ze závoje už nepatří nikam
@@ -1664,7 +1664,7 @@ async function _generateSpreadReading(o) {
   if (_lastGen && res && res.usage) _lastGen.usage = res.usage;   // 2026-09-29: cena čtení do reportu (costLabel)
   _lastReadingId = (res && res.reading_id) || (_journalS ? _journalS.id : null);
   _voiceTicket = (res && res.voice) || null;   // jen neuložené čtení; uložené hlas najde podle reading_id
-  if (_journalS && res && !res.error && res.text && !res.reading_id) _pendAdd('pendingReadings', { id: _journalS.id, journal: _journalS, model_text: res.text });
+  if (_journalS && res && !res.error && res.text && !res.reading_id) _pendAdd('pendingReadings', { id: _journalS.id, journal: _journalS, model_text: res.text, podpis: res.ulozeni });
   _flushPending();
 
   if (rdLoad) rdLoad.style.display = 'none';

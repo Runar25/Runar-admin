@@ -1904,7 +1904,7 @@ async function callProxy(sys, prompt, maxTokens, use_credit = false, credit_cost
     // voice: podpis neuloženého čtení pro hlas (a od 2026-10-31 i pro Ask). Do 2026-10-31 se tu nepředával — server ho posílal od
     // 2026-10-11 (DECISIONS (61)), ale appka ho zahodila, takže čtení pro někoho jiného (ne tester) by hlas nedostalo (voice_unbound).
     return { text: data.content?.[0]?.text || data.text || '', reading_id: data.reading_id, saved: data.saved, ask_saved: data.ask_saved,
-             voice: data.voice || null,
+             voice: data.voice || null, ulozeni: data.ulozeni || null,   // ulozeni: podpis pro pozdější zápis do deníku (2026-12-26)
              rune: data.rune || null,   // 2026-11-15 runa dne: runa uloženého textu dne (claude-proxy, mode rune_day)
              model: (data.usage && data.usage.model) || null,   // 2026-09-25: skutečný model (fallback) — složení čtení v reportu
              name_lore_for: data.name_lore_for, name_lore_count: data.name_lore_count, name_lore_saved: data.name_lore_saved,

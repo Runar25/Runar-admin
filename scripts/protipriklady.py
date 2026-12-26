@@ -624,6 +624,11 @@ PRIPADY = [
  ('chyti', 'verify_lane.py', 'docs/stav/CODE-read.md', 'replace', '**Aktualizováno:**', '**Upraveno:**'),
  # 2026-12-20 (CODE-tune): nová položka v BACKLOGu bez přeskládaného přehledu musí padnout (backlog_prehled.js --over)
  ('chyti', 'verify_backlog_prehled.js', 'RUNAR_BACKLOG.md', 'append', '', '\n- [ ] **Nová položka bez přehledu** CODE-tune 2026-12-20\n'),
+ # 2026-12-26 údržba: resave jen textu s podpisem serveru, brzda hlasu před placenou režií
+ ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (!(await overServer(journal.podpis, userId, textUlozeni(journal, psano))))', 'if (!journal.podpis)'),
+ ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/_shared/voice_ticket.ts', 'replace', 'return "runar-resave " + kam + " " + String(text ?? "");', 'return String(text ?? "");'),
+ ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '    const stop1 = await zastav(text.length);', '    const stop1 = null;'),
+ ('chyti', 'verify_fronta_ucet.js', 'v2/runar-utils.js', 'replace', 'model_text: r.model_text, podpis: r.podpis }', 'model_text: r.model_text }'),
 ]
 
 

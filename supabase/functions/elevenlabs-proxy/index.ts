@@ -211,6 +211,21 @@ serve(async (req) => {
 
     // ── Text pro hlas: úvodní značka, pauzy a intonační značky od modelu výkladu (_shared/voice_direction.ts). Slova = čtení (pojistka
     // overZnacky); selže-li režie, jde hlas bez značek. Brzda, ElevenLabs, evidence i úklid historie počítají s TÍMHLE textem.
+    // Brzda už tady s délkou samotného čtení (2026-12-26): do té doby se nejdřív zaplatila režie a teprve pak se zjistilo, že hlas nepůjde.
+    const kvota = await fetchQuota(EL_API_KEY);
+    const zastav = async (znaku: number) => {
+      const brzda = brzdaHlasu(kvota, kredityHlasu(resolvedModel, znaku));
+      if (!brzda.pustit) {
+        console.warn(`voice brake: ${brzda.spotreba} + ${brzda.novych} > ${brzda.hladina}`);
+        await saveQuota(sb(), kvota!, "brake");   // každé zastavení brzdou = snímek — owner to musí vidět (48)
+        await pustZamek();   // 2026-11-23: zámek je od teď před brzdou — zastavený hlas nesmí čtení „spotřebovat“
+        return json({ error: "voice_quota_rest", used: brzda.spotreba, safe: brzda.hladina }, 429);
+      }
+      if (brzda.hladina === null) console.error("ElevenLabs quota unknown — allowing voice (brake not checked)");
+      return null;
+    };
+    const stop1 = await zastav(text.length);
+    if (stop1) return stop1;
     const hlas = await hlasovyText(text, lang, Deno.env.get("OPENAI_API_KEY"));
     if (hlas.rezie !== "tagged") console.warn("voice direction " + hlas.rezie + " — reading voiced without tags");
     const recText = hlas.text;
@@ -225,16 +240,9 @@ serve(async (req) => {
 
     // ── Brzda kreditů ElevenLabs (2026-10-11, DECISIONS (48): převod se smí vyčerpat, dobití ne) ──
     // Podle JEJICH počítadla (vidí i audio Kolekce a pokusy na webu EL), v kreditech. Pravidlo a důvod: brzdaHlasu v _shared/voice_usage.ts.
-    // Stav nezjištěn → pustit (fail open); osobní strop výš platí dál.
-    const kvota = await fetchQuota(EL_API_KEY);
-    const brzda = brzdaHlasu(kvota, kredityHlasu(resolvedModel, recText.length));
-    if (!brzda.pustit) {
-      console.warn(`voice brake: ${brzda.spotreba} + ${brzda.novych} > ${brzda.hladina}`);
-      await saveQuota(sb(), kvota!, "brake");   // každé zastavení brzdou = snímek — owner to musí vidět (48)
-      await pustZamek();   // 2026-11-23: zámek je od teď před brzdou — zastavený hlas nesmí čtení „spotřebovat“
-      return json({ error: "voice_quota_rest", used: brzda.spotreba, safe: brzda.hladina }, 429);
-    }
-    if (brzda.hladina === null) console.error("ElevenLabs quota unknown — allowing voice (brake not checked)");
+    // Stav nezjištěn → pustit (fail open); osobní strop výš platí dál. Podruhé s délkou i se značkami režie.
+    const stop2 = await zastav(recText.length);
+    if (stop2) return stop2;
 
 
     // ── Call ElevenLabs ──

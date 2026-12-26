@@ -35,6 +35,15 @@ const rekni = (ok, co) => { if (!ok) fail++; console.log((ok ? 'OK    ' : 'FAIL 
           'smetí, prázdno, nonce bez podpisu → neprojde');
     rekni((await m.podepis('', U, txt)) === null && (await m.over('', l, U, txt)) === null, 'prázdné tajemství → žádný podpis ani ověření');
 
+    // (1b) podpis k uložení (resave, 2026-12-26): jen text serveru, jen k témuž čtení nebo výměně; podpis hlasu ho nenahradí
+    const j1 = { kind: 'single', id: 'c1' }, a1 = { kind: 'ask', reading_id: 'c1', ask_entry_id: 'q1' };
+    const p1 = await m.podepis(T, U, m.textUlozeni(j1, txt)), pa = await m.podepis(T, U, m.textUlozeni(a1, txt));
+    const plati = async (p, j, t, u) => !!(await m.over(T, p, u || U, m.textUlozeni(j, t)));
+    rekni(await plati(p1, j1, txt) && await plati(pa, a1, txt), 'uložení: podepsaný text k témuž čtení i Asku projde');
+    rekni(!(await plati(p1, j1, 'My own words.')) && !(await plati(undefined, j1, txt)) && !(await plati(p1, { kind: 'single', id: 'c2' }, txt)) &&
+          !(await plati(p1, a1, txt)) && !(await plati(p1, j1, txt, U2)) && !(await plati(l, j1, txt)) && (await m.over(T, p1, U, txt)) === null,
+          'uložení: vlastní text, bez podpisu, jiné čtení, cizí účet ani podpis hlasu neprojdou');
+
     // (2) textKHlasu = _splitThought(...).reading — doslova funkce appky, ne opis (§19)
     const ch = cti('v2/runar-character.js');
     const src = (ch.match(/function _splitThought\(reading, segs\) \{[\s\S]*?\n\}/) || [])[0];
@@ -73,6 +82,12 @@ const rekni = (ok, co) => { if (!ok) fail++; console.log((ok ? 'OK    ' : 'FAIL 
 
   // (4) claude-proxy + appka
   const cp = cti('supabase/functions/claude-proxy/index.ts');
+  const iOver = cp.indexOf('overServer(journal.podpis, userId, textUlozeni(journal, psano))'), iResave = cp.indexOf('if (mode === "resave") {');
+  const iZapis = cp.indexOf('persistJournal(journal, userId, psano, false)');
+  rekni(iResave !== -1 && iResave < iOver && iOver < iZapis && /podepisServer\(userId, textUlozeni\(journal, text\)\)/.test(cp),
+        'claude-proxy: resave uloží jen text s podpisem serveru; podpis dostane čtení i Ask, který se nezapsal');
+  const iBrzda = el.indexOf('await zastav(text.length)'), iRezie = el.indexOf('await hlasovyText(');
+  rekni(iBrzda !== -1 && iBrzda < iRezie, 'brzda kreditů hlasu stojí PŘED placenou režií');
   rekni(/if \(userId && !readingId && mode === ""\) \{/.test(cp) && /await podepisServer\(/.test(cp) && /return podepis\(SERVER_KLIC, user, text\)/.test(kl) && /\.\.\.\(voice \? \{ voice \} : \{\}\)/.test(cp),
         'claude-proxy podepisuje neuložené čtení a podpis vrací');
   const rd = cti('v2/runar-reading.js');
