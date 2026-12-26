@@ -79,7 +79,7 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 - Složka `snapshots/` (2026-05-30 → 2026-10-07: Vegvísir, lab přestavby promptu, strom, audit §30); čti jen při potřebě historie.
 
 - [Bez okna s otázkou](bez-okna-s-otazkou.md) — na konci tahu wrap_up jen s recapem; otázky číslovaně do zprávy (owner 2026-11-27)
-- [Celá cesta k souboru](cela-cesta-k-souboru.md) — soubor ve zprávě ownerovi vždy celou cestou od disku, ne „t0\vyber.md“ (owner 2026-11-28)
+- [Celá cesta k souboru](cela-cesta-k-souboru.md) — soubor ve zprávě ownerovi vždy jako klikací odkaz s celou cestou od disku, náhled rovnou otevřít v panelu (owner 2026-11-28, 2026-12-26)
 - [Napřed existující postup](napred-existujici-postup.md) — před měřením najdi postup (obrazy: docs/postup-obraz.md 3) a jdi podle něj; vlastní otázka pro soudce četla kánon špatně (2026-11-28)
 - [V4: otevřené otázky v kartách](v4-otevrene-otazky-8a.md) — vše, na co owner neodpověděl, žije v kartě pojmu kostry V4 (kostra-v4/, „Hluchá místa a otevřené“); výroky doslova do kostra-v4-historie.md
 - [V4: vady v2 nepředávat](v4-vady-v2-predat-tune.md) — co lab najde a dělá i v2, do v2 nejde (v2 se neopravuje, každá session své téma sama)

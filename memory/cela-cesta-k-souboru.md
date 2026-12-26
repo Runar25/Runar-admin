@@ -13,4 +13,8 @@ Napiš mi tu ten soubor, ať ho můžu jednoduše najít a kopírovat.“* Zkrá
 
 **How to apply:** `C:\Users\zkuku\Downloads\Runar-admin\docs\eval\…\soubor.md` celá, u každého souboru zvlášť, i když jich je víc ve stejné
 složce. Když owner má něco z obsahu vybrat (např. obrazy), dej mu obsah rovnou do zprávy a cestu k souboru navíc.
+**Odkaz, který jde otevřít v appce** (owner 2026-12-26: *„davej mi odkazy tak abych je mohl otevrit tady!“*): cesta v kódu
+se nedá rozkliknout. Soubor piš jako markdown odkaz: název v hranatých závorkách, za ním
+v kulatých celá cesta od disku s lomítky dopředu (mezera = %20);
+náhled navíc rovnou otevři v panelu prohlížeče vedle chatu.
 Souvisí: [[bez-okna-s-otazkou]].
