@@ -84,4 +84,5 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 - [V4: otevřené otázky v kartách](v4-otevrene-otazky-8a.md) — vše, na co owner neodpověděl, žije v kartě pojmu kostry V4 (kostra-v4/, „Hluchá místa a otevřené“); výroky doslova do kostra-v4-historie.md
 - [V4: vady v2 nepředávat](v4-vady-v2-predat-tune.md) — co lab najde a dělá i v2, do v2 nejde (v2 se neopravuje, každá session své téma sama)
 - [Naplánovaná úloha a povolení](naplanovana-uloha-povoleni.md) — úloha ze session neběží v Auto; dlouhou práci pusť hned, nebo úlohu napřed vyzkoušej (2026-12-16)
+- [Jedna primární definice](definice-jedna-primarni.md) — řekne-li owner nebo Gemini něco jiného, napřed ukaž, jak je to zapsané (2026-12-26)
 - [V4: známky u zdroje](znamky-u-zdroje.md) — každý vstup V4 má známku v knihovna/ (A–D, X, ?, historie); ownerovu známku z chatu zapsat hned
