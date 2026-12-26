@@ -6,6 +6,7 @@
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
+- **Zadání H250 (12-26):** nic nezačínat znovu; uspořádat zapsané do jednoho jádra pro Kenaz, po vrstvách od horních (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne, pak výklady a životní runa), u pravidla vždy jeho původní věta; dlouhé smíšené řádky napřed rozdělit; hotovo = balíček `zdroje.js` pro Kenaz žádnou vrstvu neblokuje (způsob práce neschválil, ukázat mu ho na první vrstvě).
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
 - **Teď:** stavba čtyř vět na skutečných čteních, která 12-22 hodnotil (tužka, oheň, pochodeň); stín ve větě 3 (H249). Abstraktní řádky karty mu neukazovat bez čtení.

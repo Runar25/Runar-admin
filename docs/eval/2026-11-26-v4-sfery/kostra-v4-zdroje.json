@@ -3282,6 +3282,20 @@
     ]
    },
    "otazka": "„vubec nevim co ta moje poznamka znamena“ není nejistota o pokynu: říká, že starou větu bez souvislosti nepozná. Otevřené zůstává jen, zda stín vždycky (V-44)."
+  },
+  "H250": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-26 11:13 v session 38842d04, přečtená celá; reaguje na odpověď, která neřešila dohledání toho, jak u Kenazu všechno vzniká.",
+   "vyklad": "Instruction. The task is to put in order what is already written, not to rebuild: a solid core for the whole rune (Kenaz first) that shows how every piece is made, from the life rune and the rune of the day to the reading, spreads, Mirror and Lantern, fixed texts and model texts; taken from the upper layers down; each rule leads back to what it came from. Redoing one part is fine as long as what was written before is not ignored.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "e2f890b4045d",
+    "kde": [
+     "2026-12-26 11:13 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
