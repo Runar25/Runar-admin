@@ -3325,8 +3325,22 @@
     "priznaky": [
      "otázka"
     ]
-  },
+   },
    "otazka": "Otázkou je jen dělení stavů (návrh, dobrý směr, hotovo: ptá se, zda takhle nebo jinak). Pokyny vedle ní otázky nejsou: každá věta projde zkouškou, co projde, je hotové; doložení nehledat; definice se nesmí rozejít."
+  },
+  "H253": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-26 13:30 v session 38842d04, přečtená celá i se zprávou s body 7, 9 a 11, na které odpovídal.",
+   "vyklad": "Instruction. A definition states how the thing should be. A draft that does not meet it is told what stands in the way and is worked on further; nothing is dropped from a definition while looking for good wording (said about the shadow that fell out of sentence 3). Definitions change very rarely. A rune has more than one Mirror, a person must not get the same one again. The model never gets a sample sentence or a counter-example, it repeats them. Work goes through a hierarchy, each step leading to the next, so that none is skipped.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "0fd784701768",
+    "kde": [
+     "2026-12-26 13:30 session 38842d04"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

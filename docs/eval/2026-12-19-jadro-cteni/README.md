@@ -674,3 +674,17 @@ Nízký překryv tedy sám o sobě není vada: dobrý text může vzniknout i zn
 **Rozdělení práce drží:** od 2026-12-20 do souborů V4 kromě CODE-v4 zapisoval jen CODE-read, a to jen do karty výkladů (jeho téma).
 **Verdikty v záznamu Kenazu** (✅ z rozhodnutých ✅ + ❌, podle data prvního pokusu): první konverzace 43 : 32 (57 %), druhá 26 : 4 (87 %), třetí první den 6 : 5 (55 %). **Meze:** malý vzorek, dnes jiná vrstva (Zrcadlo), a s konverzací se změnil i model (opus-5-5 → opus-5-6). Příčina prokázaná není, časově to sedí.
 **Co předání neneslo:** jak se s ownerem pracovalo (délka zpráv, po kolika textech, co dělat po výtce); neslo jen stav a otázky.
+
+## 38. Definice Zrcadla: návrh řádků z jeho slov (H253, 2026-12-26) — po pěti, čeká na ownera
+Zadání: *„najdi k ni vsechno tak to mame receno spravne.“* Pět řádků ukázáno 12-26 (V-47); do karty `zrcadlo.md` až po „platí“ (`ano.py`), pak v ní věta „Needed to write — mirror“.
+
+| # | row (EN, as shown) | from |
+|---|---|---|
+| 1 | The Mirror is the deeper thought of the reading, turned into what happens to people: the reader turns the reading over and sees it in ordinary life. | H210, H101, H122 |
+| 2 | It does not speak in the picture of the reading; it speaks about life. | H101 |
+| 3 | It speaks generally: no concrete situation, no people acting a scene and no named area of life. Those belong to the Lantern. | H219, H122 |
+| 4 | It does not retell or translate the reading; it adds something and goes one step deeper. | H101, H243 |
+| 5 | A rune never has just one Mirror: there are several, so that a person does not get the same one again. | H101, H208, H253 |
+
+Další dávka: délka (pohyby a intonace, ne počet vět; H167, H217) · bez otázky, základ pro Lucernu (H101, H210) · hlas Rúnara a různé začátky (H238) · píše se z textu čtení, napřed předem, pak model (H214, H238, H241) · model nedostane vzorovou ani odstrašující větu (H253).
+Do definice **ne**: „napřed opora“ a „nekončit ztrátou“ — nejsou jeho slova (první řádek karty stojí na H128, které mluví o břemeni člověka obecně).
