@@ -1,6 +1,6 @@
 // runar-runa-dne.js — Runa dne (Rún dagsins). Jen reader, načítá se za runar-helper.js.
-// KUKY 2026-11-14 (DECISIONS 2026-11-14 (6)): tlačítko pod nápisem RÚNAR; klik → okno se dvěma volbami „I draw the rune“ (mřížka 25 run
-// jako v tahu) a „Let the runes decide“ (runa hned, bez mřížky); text se pak objeví místo tlačítka. Jen text, zdarma, jednou za islandský
+// KUKY 2026-11-14 (DECISIONS 2026-11-14 (6)): tlačítko pod nápisem RÚNAR; od 2026-12-27 vede na obrazovku runy dne, kde se táhne jako
+// jinde (mřížka 25 run, pod ní „Let the runes decide“ = runa hned); do té doby okno se dvěma volbami. Text se pak objeví místo tahu. Jen text, zdarma, jednou za islandský
 // den (= UTC) na účet, při znovuotevření týž text; jen přihlášení; do deníku ani do stromu ne. KUKY 2026-11-15: „postav to, ať to můžu
 // dát i testerům na zkoušku“ → komu je otevřená, říká RUNE_OF_DAY.open_to (runar-config.js); bránu drží server (claude-proxy, rune_day).
 // Prompt: buildDayRunePrompt (runar-character.js) — páky a výjimky run tam. Text dne drží tabulka rune_day (sql/2026-11-15_rune_day.sql):
@@ -38,6 +38,15 @@ function _rodAdmin() { return !!(typeof currentUser !== 'undefined' && currentUs
 // Tlačítko na Rúnarově obrazovce je jen do vytažení (hlášení 68d0ea5b, DECISIONS 2026-12-26 (2)); pak k runě dne vede posun a nabídka. Dokud se
 // dnešní text hledá v databázi, drží místo neviditelně, ať se kvůli odpovědi nic neposune a tlačítko jen neproblikne.
 var _rodHleda = false;
+// Co obrazovka runy dne ukazuje: 'uvod' (popis a tlačítko) · 'tah' (mřížka; ‹ BACK vede na 'uvod', _hloubka v runar-pohyb.js) · 'ceka' · 'text'.
+var _rodStav = 'uvod';
+function _rodNaStav(s, chyba) {
+  _rodStav = s;
+  _rodVid('rod-about', s === 'uvod'); _rodVid('rod-pane-btn', s === 'uvod'); _rodVid('rod-tah', s === 'tah');
+  _rodVid('rod-state', s === 'ceka'); _rodVid('rod-result', s === 'text');
+  var c = document.getElementById('rod-err'); if (c) c.textContent = chyba || '';
+  _rodVid('rod-err', !!chyba);
+}
 function _rodTlacitko() {
   _rodVid('rod', !_rodMa);
   var el = document.getElementById('rod'); if (el) el.style.visibility = _rodHleda ? 'hidden' : '';
@@ -47,7 +56,7 @@ function _rodPaint() {
   var box = document.getElementById('rod');
   if (!box) return;
   if (!_rodVidet()) {
-    _rodVid('rod', false); _rodVid('atab-runeday', false); _rodNacteno = ''; _rodMa = false;
+    _rodVid('rod', false); _rodVid('atab-runeday', false); _rodNacteno = ''; _rodMa = false; _rodNaStav('uvod');
     if (typeof activeAppTab !== 'undefined' && activeAppTab === 'runeday') showAppTab('runar');   // odhlášení na záložce runy dne
     if (typeof navKresli === 'function') navKresli();   // nabídka a kruh bez runy dne
     if (typeof denikUcet === 'function') denikUcet();
@@ -62,8 +71,7 @@ function _rodPaint() {
   _rodNacteno = klic;
   _rodMa = false; _rodHleda = true; _rodTlacitko();
   setTimeout(function () { if (_rodHleda) { _rodHleda = false; _rodTlacitko(); } }, 5000);   // databáze neodpovídá → tlačítko i tak
-  _rodVid('rod-result', false);
-  _rodVid('rod-pane-btn', true);
+  if (_rodStav === 'text') _rodNaStav('uvod');   // cizí nebo včerejší text pryč; rozdělaný tah a čekání nech (po výpadku databáze se sem chodí při každém překreslení účtu)
   _rodPushNacti();
   sb.from('rune_day').select('rune, text, lang').eq('user_id', currentUser.id).eq('den', _rodDnes()).maybeSingle()
     .then(function (r) {
@@ -84,8 +92,7 @@ function _rodUkaz(runa, text, jazyk) {
   if (typeof _SVICKY !== 'undefined' && _SVICKY.rdv) svickaStop('rdv');
   _rodText = { runa: r, text: odst.join('\n\n'), lang: jazyk || lang };
   document.getElementById('rod-result').innerHTML =
-    '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r)) + '" data-kw="' + escapeHtml(rk(r)) + '">' + runeSvg(r, { frame: true, cls: 'tree-stone' }) + '</span>'
-    + '<div class="flbl">' + escapeHtml(rn(r)) + '</div>'
+    '<div class="runa-tema">' + runaTemaHtml(r) + '</div>'
     + '<div id="rod-cteni"' + (hlas ? ' data-voice="1"' : '') + '>'
     + (hlas ? '<span id="rod-voice"></span><svg class="svp-svisla" id="rdv-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>' : '')
     + odst.map(function (p) { return '<p class="tree-reading-text">' + escapeHtml(p) + '</p>'; }).join('')   // jako text životní runy
@@ -93,8 +100,7 @@ function _rodUkaz(runa, text, jazyk) {
     + (hlas ? '<button type="button" class="tree-tester-btn" onclick="rodZnovu()">' + escapeHtml(t('rod_reset')) + '</button>' : '');
   if (hlas) _rodHlasNapoj();
   _rodMa = true; _rodTlacitko();
-  _rodVid('rod-pane-btn', false);
-  _rodVid('rod-result', true);
+  _rodNaStav('text');
 }
 function _rodHlasNapoj() {
   var host = document.getElementById('rod-voice');
@@ -160,38 +166,31 @@ function rodOtevri(_pokus) {
     return;
   }
   if (!_rodSmi()) return;
-  if (_rodBezi) { document.getElementById('rod-modal').classList.add('open'); return; }   // okno zavřené během čekání: zase ukáže, že se runa čte
-  if (_rodMa && !_rodZnovu) { showAppTab('runeday'); return; }   // dnes už taženo → tlačítko pod RÚNAR vede do záložky
-  _rodVid('rod-choices', true);
-  _rodVid('rod-grid', false);
-  document.getElementById('rod-state').innerHTML = '';
-  document.getElementById('rod-modal').classList.add('open');
+  if (_rodBezi || (_rodMa && !_rodZnovu)) { showAppTab('runeday'); return; }   // runa se čte, nebo dnes už taženo
+  rodMrizka(); _rodNaStav('tah');
+  if (activeAppTab === 'runeday') window.scrollTo(0, 0); else showAppTab('runeday');
 }
+// ‹ BACK z tahu; admin, který chtěl táhnout znovu, se vrátí ke svému dnešnímu textu
+function rodZpet() { _rodZnovu = false; _rodNaStav(_rodMa ? 'text' : 'uvod'); window.scrollTo(0, 0); }
 function rodZnovu() {
   if (!_rodAdmin()) return;
   _rodZnovu = true;
   rodOtevri();
 }
-function rodZavri() { document.getElementById('rod-modal').classList.remove('open'); }
 
-// „I draw the rune“ — mřížka 25 run jako v tahu (kámen = runeSvg frame:true, §5)
+// Mřížka 25 run, táž jako v tahu čtení (runaDlazdiceHtml)
 function rodMrizka() {
   var g = document.getElementById('rod-grid');
   g.innerHTML = '';
   RUNES.forEach(function (r) {
     var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'rb';
-    var sp = rnSplit(r);
-    b.innerHTML = runeSvg(r, { frame: true, cls: 'rb-svg' }) + '<span class="rb-n">' + escapeHtml(sp.name) + '</span>'
-      + (sp.tr ? '<span class="rb-t">(' + escapeHtml(sp.tr) + ')</span>' : '');
+    b.type = 'button'; b.className = 'rb'; b.innerHTML = runaDlazdiceHtml(r, 'rb');
     b.onclick = function () { _rodCti(r); };
     g.appendChild(b);
   });
-  _rodVid('rod-choices', false);
-  _rodVid('rod-grid', true);
 }
-// „Let the runes decide“ — runa hned, bez mřížky
+function rodJazykMrizky() { if (_rodStav === 'tah') rodMrizka(); }   // přepnutí jazyka uprostřed tahu (setLang)
+// „Let the runes decide“ — runa hned
 function rodNahoda() { _rodCti(RUNES[Math.floor(Math.random() * RUNES.length)]); }
 
 var _rodBezi = false;
@@ -199,24 +198,21 @@ async function _rodCti(r) {
   if (_rodBezi) return;
   _rodBezi = true;
   try {   // celé uvnitř try: výjimka kdekoli níž nesmí nechat _rodBezi zamčené (pak by runa dne do obnovení stránky nereagovala)
-  _rodVid('rod-choices', false);
-  _rodVid('rod-grid', false);
-  var stav = document.getElementById('rod-state');
-  stav.innerHTML = runeSvg(r, { frame: true, cls: 'tree-stone' }) + '<div class="flbl">' + escapeHtml(rn(r)) + '</div>'
-    + _cekaniHtml();   // komponenta čekání jako u čtení (hlášení 64005ae3; runar-utils.js)
+  document.getElementById('rod-state').innerHTML = '<div class="runa-tema">' + runaTemaHtml(r) + '</div>' + _cekaniHtml();   // komponenta čekání jako u čtení (hlášení 64005ae3; runar-utils.js)
+  _rodNaStav('ceka');
+  window.scrollTo(0, 0);
     var mode = RUNAR_MODES.rune_day;
     var prompt = buildDayRunePrompt(r, lang, corrections);
     var sys = buildSysPrompt(activeChar, lang);
     // Zdarma rozhoduje PROXY podle mode='rune_day' (claude-proxy, isRuneDay), ne tahle čísla.
     var res = await callProxy(sys, prompt, mode.max_tokens, false, 0, null, 'rune_day', null, _rodZnovu ? { rod_znovu: true } : null);
-    if (res.error || !res.text) { stav.innerHTML = '<p class="note">' + escapeHtml(t('err_generic')) + '</p>'; return; }
+    if (res.error || !res.text) { _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic')); return; }
     // Server mohl vrátit dnešní text z jiného zařízení — pak platí jeho runa, ne ta, kterou člověk právě zvolil.
     _rodZnovu = false;
-    _rodUkaz(res.rune || r.n, res.text, lang);
-    // Kdo okno mezitím zavřel a šel jinam, toho runa dne z obrazovky nevytrhne (jako čtení, 2026-12-26); tlačítko už vede k ní.
-    var ceka = document.getElementById('rod-modal').classList.contains('open');
-    rodZavri();
-    if (ceka) showAppTab('runeday');
+    _rodUkaz(res.rune || r.n, res.text, lang);   // kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
+  } catch (e) {
+    console.error('rune day:', e && e.message);
+    _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic'));   // obrazovka nesmí zůstat viset na čekání
   } finally { _rodBezi = false; }
 }
 
@@ -377,7 +373,7 @@ async function rodPushTest() {
     showToast(t('err_generic'));
   }
 }
-// Ťuknutí na upozornění otevře appku s ?rod=1: kdo dnes ještě netáhl, dostane rovnou okno runy dne; kdo už táhl, svůj text.
+// Ťuknutí na upozornění otevře appku s ?rod=1: kdo dnes ještě netáhl, dostane rovnou tah runy dne; kdo už táhl, svůj text.
 var _rodZNotif = (function () { try { return new URLSearchParams(location.search).get('rod') === '1'; } catch (e) { return false; } })();
 function _rodZUpozorneni(ma) {
   if (!_rodZNotif) return;

@@ -580,7 +580,6 @@ function updateTreeTab() {
   var rune = hasDob ? calcLifeRune(readerUser.d, readerUser.m, readerUser.y) : null;
   // Vytazeno sem 2026-09-11: potrebuje ho uz vetev navstevnika niz. `rune` muze byt null
   // (bez data narozeni), proto ten guard — driv se tenhle radek pocital az za ni.
-  var runeName = rune ? (isIs ? rune.is_n : rune.n) : '';
 
   // Hide all states
   // 'tree-founding-cta' tu 2026-07-19 CHYBELO -> jednou zobrazene uz se neskrylo
@@ -624,13 +623,7 @@ function updateTreeTab() {
     var tsV = document.getElementById('tree-rs-teaser');
     if (tsV) {
       tsV.style.display = 'block';
-      var lbV = document.getElementById('tree-rune-label');
-      if (lbV) lbV.textContent = t('life_rune_lbl');
-      var nmV = document.getElementById('tree-rune-name-teaser');
-      if (nmV) nmV.textContent = runeName;
-      var glV = document.getElementById('tree-rune-glyph-teaser');
-      // KÁMEN (KUKY 2026-09-23: „změnit glyf životních run na naše glyfy“) — dřív holá linka (§5 z 2026-07-14).
-      if (glV) glV.innerHTML = runeSvg(rune, { frame: true, cls: 'tree-stone' });
+      _treeTema('tree-tema-teaser', rune);
       // 2026-11-01 (owner, náhled teaserů bod 5): pozvánka v panelu jako ostatní pozvánky návštěvníka (#tree-visitor-cta = .tier-notice)
       // šablonou „… opens with {tier}“; text Rune Seekera (#tree-teaser-text) se návštěvníkovi skryje — dřív v něm stálo „Sign up to read…“.
       var ttV = document.getElementById('tree-teaser-text');
@@ -679,7 +672,7 @@ function updateTreeTab() {
   // teaser s tlacitkem REVEAL. Tier rozhoduje o tom, jak se cteni NABIZI —
   // ne o tom, jestli uz hotove cteni smi uzivatel videt.
   if (_lifeRuneText) {
-    _showTreeReading(rune, runeName, isIs);
+    _showTreeReading(rune, isIs);
     var _gsecR = document.getElementById('tree-growth-section');
     if (_gsecR) _gsecR.style.display = 'none';
     var tnsAll = document.getElementById('tree-name-section');
@@ -730,13 +723,9 @@ function updateTreeTab() {
       var ctaR = document.getElementById('tree-rs-cta-block');
       if (ctaR) ctaR.style.display = '';
       var vbR = document.getElementById('tree-visitor-cta'); if (vbR) vbR.style.display = 'none';   // jen pro návštěvníka (2026-10-10)
-      var nm = document.getElementById('tree-rune-name-teaser');
-      var gl = document.getElementById('tree-rune-glyph-teaser');
-      if (nm) nm.textContent = runeName;
-      if (gl) gl.innerHTML = runeSvg(rune, { frame: true, cls: 'tree-stone' });
+      _treeTema('tree-tema-teaser', rune);
       var tt = document.getElementById('tree-teaser-text');
       if (tt) { tt.textContent = t('tree_rs_teaser'); tt.style.display = ''; }   // návštěvníkovi skrytý (výš) — přihlášenému zpět
-      var lb = document.getElementById('tree-rune-label'); if (lb) lb.textContent = t('life_rune_lbl');
       // Credits balance + button state
       var LIFE_RUNE_COST = (SPREAD_COSTS && SPREAD_COSTS.life_rune) ? SPREAD_COSTS.life_rune.credits : 3;
       var bal = typeof userCredits !== 'undefined' ? userCredits : 0;
@@ -781,12 +770,8 @@ function updateTreeTab() {
     var ctaEl = document.getElementById('tree-reveal-cta');
     if (ctaEl) {
       ctaEl.style.display = 'block';
-      var nm = document.getElementById('tree-rune-name-cta');
-      var gl = document.getElementById('tree-rune-glyph-cta');
-      if (nm) nm.textContent = runeName;
-      if (gl) gl.innerHTML = runeSvg(rune, { frame: true, cls: 'tree-stone' });
+      _treeTema('tree-tema-cta', rune);
       var intro = document.getElementById('tree-reveal-intro');
-      var lbc = document.getElementById('tree-rune-label-cta'); if (lbc) lbc.textContent = t('life_rune_lbl');
       if (intro) intro.textContent = t('tree_reveal_intro');
       var btn = document.getElementById('tree-reveal-btn');
       if (btn) btn.textContent = t('tree_read_btn');
@@ -794,29 +779,21 @@ function updateTreeTab() {
   }
 }
 
-function _showTreeReading(rune, runeName, isIs) {
+// Hlavička životní runy ve všech stavech záložky: YOUR LIFE RUNE, kámen, jméno (runaTemaHtml v runar-utils.js).
+function _treeTema(id, rune, o) {
+  var el = document.getElementById(id);
+  if (el) el.innerHTML = runaTemaHtml(rune, Object.assign({ nad: t('life_rune_lbl') }, o));
+}
+function _showTreeReading(rune, isIs) {
   var existsEl = document.getElementById('tree-reading-exists');
   if (!existsEl) return;
   existsEl.style.display = 'block';
   // 2026-10-06 (KUKY „ze stromu ji smažeme“): citát „The runes do not predict your fate…“ na konci záložky Strom pryč — týž citát
   // stojí nad čtením (hero_quote v UI_TEXT).
-  var nm = document.getElementById('tree-rune-name-exists');
-  var gl = document.getElementById('tree-rune-glyph-exists');
-  var lbl = document.getElementById('tree-rune-label-exists');
-  // Header: 'You carry life rune Gebo ᵏ' — label hidden, name carries full phrase
-  if (lbl) lbl.style.display = 'none';
-  if (nm) nm.textContent = tp('tree_carry_life_rune', { rune: runeName });   // 2026-10-10 z UI_TEXT (dřív `isIs ? …` natvrdo)
-  // Glyf zivotni runy je klikaci jako ve cteni (KUKY 2026-09-13: „runa jde videt [v single]
-  // a chtel bych aby sla videt i v zivotni rune") — popup + data-lore zapina meaning-tap
-  // (klik na vyznam zvyrazni misto v textu; runar-rune-popup.js). Jmeno i klice jdou v JAZYCE
-  // ULOZENEHO TEXTU (_lifeRuneLang), ne UI — hledaji se v nem.
-  if (gl) {
-    var LL = (_lifeRuneLang === 'is' || (!_lifeRuneLang && isIs)) ? 'is' : 'en';
-    // KAMEN jako u cteni (KUKY 2026-09-14, meni §5 z 2026-07-14 — datovany zaznam v DECISIONS).
-    gl.innerHTML = ' <span class="rlbl-glyph" data-rune="' + (LL === 'is' ? rune.is_n : rune.n)
-      + '" data-kw="' + (LL === 'is' ? rune.k_is : rune.k)
-      + '" data-lore="tree-reading-text">' + runeSvg(rune, { frame: true, cls: 'rlbl-stone' }) + '</span>';
-  }
+  // Hlavička = kámen a jméno pod ním jako v Kolekci (runaTemaHtml; 2026-12-27, DECISIONS 2026-12-27 (1)); do té doby věta „You carry the life
+  // rune Gebo“ nad malým kamenem. Kámen je klikací jako ve čtení (KUKY 2026-09-13) — popup + data-lore zapíná ťuknutí na význam, které
+  // zvýrazní místo v textu (runar-rune-popup.js). Jméno i klíče k tomu jdou v JAZYCE ULOŽENÉHO TEXTU (_lifeRuneLang), ne UI — hledají se v něm.
+  _treeTema('tree-tema', rune, { lore: 'tree-reading-text', jazyk: (_lifeRuneLang === 'is' || (!_lifeRuneLang && isIs)) ? 'is' : 'en' });
   var open = document.getElementById('tree-static-open');
   if (open) open.textContent = '';
   var txt = document.getElementById('tree-reading-text');
@@ -1163,7 +1140,7 @@ async function generateLifeRuneReading() {
   ['tree-reveal-cta','tree-rs-teaser','tree-reading-exists'].forEach(function(id){
     var el=document.getElementById(id); if(el) el.style.display='none';
   });
-  _treeCekani(runeSvg(rune, { frame: true, cls: 'tree-stone' }));
+  _treeCekani(runaTemaHtml(rune, { nad: t('life_rune_lbl') }));
 
   var name = _lifeRuneName();
   // 2026-10-11: jeden režim pro všechny. Premium a admin měli strop 2000 místo 1200 tokenů, ale týž prompt a strop se nikdy
@@ -1205,8 +1182,7 @@ async function generateLifeRuneReading() {
     }
   }
 
-  var runeName = isIs ? rune.is_n : rune.n;
-  _showTreeReading(rune, runeName, isIs);
+  _showTreeReading(rune, isIs);
 }
 
 // Load life rune reading from DB (called after fetchUserProfile)

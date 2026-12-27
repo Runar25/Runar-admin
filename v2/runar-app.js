@@ -393,6 +393,7 @@ function setLang(l) {
     document.getElementById('reader-setup').style.display = 'block';
   }
   if (document.getElementById('reader-rune-card').style.display !== 'none') buildGrid();
+  if (typeof rodJazykMrizky === 'function') rodJazykMrizky();   // rozdělaný tah runy dne: jména run v novém jazyce
   // Refresh collection if open
   if (activeAppTab === 'collection') {
     loadCollection();
@@ -490,9 +491,9 @@ function showCachedReading(l) {
   setSt('st-voice', '');
   const vBtn = document.getElementById('btn-generate-voice');
   if (voiceGenerated[l]) {
-    setRuneText(vBtn, t('voice_btn_done')); vBtn.disabled = true;
+    vBtn.textContent = t('voice_btn_done'); vBtn.disabled = true;
   } else {
-    setRuneText(vBtn, t('voice_btn')); vBtn.disabled = false;
+    vBtn.textContent = t('voice_btn'); vBtn.disabled = false;
   }
 }
 
@@ -1078,8 +1079,7 @@ function updateUIText() {
   var _hb = document.getElementById('hamburger-btn'); if (_hb) _hb.setAttribute('aria-label', t('nav_menu'));
   setText('ui-brand', 'RÚNAR');   // 2026-10-28 (228c8f1c): vede domů v appce (_domuAppky), web je v menu
   // runa dne (2026-11-15): jen statické popisky tlačítka a okna (§14) — dnešní text kreslí _rodPaint/_rodUkaz (runar-runa-dne.js)
-  setText('rod-btn', t('rod_btn')); setText('rod-title', t('rod_btn')); setText('rod-sub', t('rod_sub'));
-  setText('rod-self', t('rod_self')); setRuneText('rod-random', t('random_btn'));
+  setText('rod-btn', t('rod_btn')); setText('rod-sub', t('rod_sub')); setText('rod-random', t('random_btn'));
   // ⚠️ Staticke upozorneni patri SEM, ne do _updateReadingForm: (a) §14 rika, ze
   // updateUIText vlastni staticke preklady, (b) `setLang` vola updateUIText, ale
   // _updateReadingForm NE — text by pri prepnuti jazyka zustal anglicky.
@@ -1110,9 +1110,9 @@ function updateUIText() {
   _updateDobLabel();
   _updateAreaSeekLabels();
   // begin-btn nastavuje _updateReadingForm (návštěvník má jiný text, 2026-10-10)
-  setRuneText('draw-lbl', t('draw_lbl'));   // popisky s runou → setRuneText (naše SVG, bod 11, 2026-10-10)
-  setRuneText('btn-random', t('random_btn'));
-  setText('btn-zpet', t('back_btn'));
+  setText('draw-lbl', t('draw_lbl'));   // 2026-12-27: runa v popiscích a tlačítkách pryč (4 až 6 px široká, nešla poznat)
+  setText('btn-random', t('random_btn'));
+  setText('cd-voice-btn', t('voice_btn'));
   setText('mode-btn-single',    t('spread3_mode_single'));
   setText('mode-btn-norns',     t('spread_mode_norns'));
   setText('mode-btn-kriz',      t('spread_mode_kriz'));
@@ -1141,10 +1141,10 @@ function updateUIText() {
   if (typeof _paintAskHints === 'function') _paintAskHints();   // rozbalena napoveda do nove reci
   if (typeof _refreshAskTeaser === 'function') _refreshAskTeaser();
   const vBtn = document.getElementById('btn-generate-voice');
-  if (vBtn && !vBtn.disabled) setRuneText(vBtn, t('voice_btn'));
+  if (vBtn && !vBtn.disabled) vBtn.textContent = t('voice_btn');
   // Re-render auth UI + side panel vždy — zajistí správné texty i pro odhlášeného uživatele při změně jazyka
   // IS „ᚠ SLÁÐU INN KÓÐANN Á {card}“ — určitý 3. pád (2026-10-11; dřív kalk „SLÁÐU INN RÚNAKORT KÓÐA“ z „ENTER {card} CODE“, CODE-read)
-  setRuneText('redeem-lbl', tp('redeem_card_code', { card: vl('card', lang, 'dat_def').toUpperCase() }));
+  setText('redeem-lbl', tp('redeem_card_code', { card: vl('card', lang, 'dat_def').toUpperCase() }));
   const shopLink = document.getElementById('redeem-shop-link');
   if (shopLink) shopLink.textContent = tp('shop_buy_more', { card: vlp('card', lang) });
   updateAuthUI();
@@ -1192,7 +1192,10 @@ function showAppTab(tab) {
 
 // ─── COLLECTION ──────────────────────────────────────────
 let collAudioMap  = {};   // { runeName: { en: [rows], is: [rows] } }
-let activeCollRune = null;
+let activeCollRune = null;   // runa, jejíž popis je vykreslený (na počítači stojí vpravo vždy některá)
+let _collOte = false;        // člověk runu otevřel: na telefonu je přes celou obrazovku a ‹ BACK vede do mřížky (_hloubka v runar-pohyb.js)
+let _collY = 0;              // kde mřížka stála, ať se do ní vrátí na totéž místo
+let _collNacteno = false;    // seznam nahrávek dorazil; do té doby se netvrdí, že runa nahrávku nemá
 
 async function loadCollection() {
   const grid = document.getElementById('coll-grid');
@@ -1216,6 +1219,7 @@ async function loadCollection() {
   }
 
   const bylaNahravka = !!(activeCollRune && collAudioMap[activeCollRune.n]?.[lang]?.length);
+  _collNacteno = true;
   collAudioMap = {};
   RUNES.forEach(r => { collAudioMap[r.n] = { en: [], is: [] }; });
   (data || []).forEach(row => {
@@ -1223,13 +1227,15 @@ async function loadCollection() {
   });
   if (activeCollRune && !bylaNahravka) loadCollAudio(lang);   // otevřený popis runy: nahrávka dorazila až teď
 }
+// ── Visitor gate: five runes unlocked ──
+// Banner i help.html slibovaly pět už dřív; brána pouštěla jednu. Owner 2026-08-15:
+// správně je PĚT. Jediné místo, kde brána žije (ověřeno grepem, §13 full-path): mřížka i předchozí / další pod runou.
+const VISITOR_RUNES = ['Fehu', 'Isa', 'Tiwaz', 'Sowilo', 'Ansuz'];
+function _collNavstevnik() { return !currentUser || userTier === 'free_trial'; }
+function _collZamcena(r) { return _collNavstevnik() && VISITOR_RUNES.indexOf(r.n) === -1; }
 function _kresliKolekci() {
   const grid = document.getElementById('coll-grid');
-  // ── Visitor gate: five runes unlocked ──
-  // Banner i help.html slibovaly pět už dřív; brána pouštěla jednu. Owner 2026-08-15:
-  // správně je PĚT. Jediné místo, kde brána žije (ověřeno grepem, §13 full-path).
-  const VISITOR_RUNES = ['Fehu', 'Isa', 'Tiwaz', 'Sowilo', 'Ansuz'];
-  const isVisitor = !currentUser || userTier === 'free_trial';
+  const isVisitor = _collNavstevnik();
   const notice = document.getElementById('visitor-coll-notice');
   if (notice) {
     notice.style.display = isVisitor ? 'block' : 'none';
@@ -1243,69 +1249,72 @@ function _kresliKolekci() {
 
   grid.innerHTML = '';
   RUNES.forEach(r => {
-    const locked  = isVisitor && VISITOR_RUNES.indexOf(r.n) === -1;
+    const locked  = _collZamcena(r);
 
     const cell = document.createElement('button');
     // 2026-09-23: bez trid has-audio/partial-audio — barvily jen tecky EN/IS, ktere odesly.
     cell.className = 'coll-cell' + (locked ? ' locked' : '');
-    if (activeCollRune?.n === r.n) cell.classList.add('active');
-
-    const svgHtml = runeSvg(r, { frame: true, cls: 'coll-svg' });
-
-    const _cp = rnSplit(r);
-    cell.innerHTML = `
-      ${svgHtml}
-      <span class="coll-name">${_cp.name}</span>${_cp.tr ? `<span class="coll-tr">(${_cp.tr})</span>` : ''}`;
-    // 2026-09-23 (KUKY): tecky „ma nahravku EN / IS" pryc — clovek vidi jen svuj jazyk.
+    cell.innerHTML = runaDlazdiceHtml(r, 'coll');
 
     cell.dataset.rune = r.n;
     // 2026-10-12 (owner „ano“, BACKLOG „Procházka appky“): klepnutí na zamčenou runu nedělalo nic — návštěvník měl dojem, že appka
     // nefunguje. Teď krátká hláška, co runu odemkne (CSS .locked už nemá pointer-events:none).
     // 2026-10-22 (DECISIONS 2026-10-22 (4) bod 9): zamčená runa rozsvítí pozvánku nad mřížkou (jako zamčené pilulky) — dřív hláška.
-    cell.onclick = locked ? () => _kolekceZamek() : () => openCollDetail(r, cell);
+    cell.onclick = locked ? () => _kolekceZamek() : () => openCollDetail(r);
     grid.appendChild(cell);
   });
 
-  // Re-open detail if a rune was already selected
-  if (activeCollRune) {
-    const activeCell = grid.querySelector(`[data-rune="${activeCollRune.n}"]`);
-    if (activeCell) openCollDetail(activeCollRune, activeCell, true);
-  }
-  // Na počítači stojí vysvětlení vedle mřížky (runar-reader.css .coll-dve): napoprvé první runa, ať vpravo není prázdno (2026-12-26 (3))
-  else if (_navSiroky()) openCollDetail(RUNES[0], grid.firstElementChild, true);
+  // Popis runy znovu (jiný jazyk, návrat na obrazovku). Na počítači stojí vedle mřížky (runar-reader.css .coll-dve): napoprvé první runa,
+  // ať vpravo není prázdno (2026-12-26 (3)); na telefonu se bez ťuknutí neotvírá nic.
+  const r = activeCollRune || (_navSiroky() ? RUNES[0] : null);
+  if (r) openCollDetail(r, true);
 }
 
-function openCollDetail(r, cell, skipScroll) {
+// Otevřená runa (2026-12-27, DECISIONS 2026-12-26 (7)): na telefonu celá obrazovka místo okna pod mřížkou, od 1000 px vpravo vedle ní.
+// Hlavička runaTemaHtml (kámen, jméno, významy), pod ní tvar runy, text a hlas. Do té doby rámeček s křížkem, jméno nad kamenem a tři
+// nadpisy. jenKresli = popis se jen vykreslí, nic se neotevírá ani neposouvá.
+function openCollDetail(r, jenKresli) {
+  if (!jenKresli) {
+    if (!_collOte && !_navSiroky()) _collY = window.scrollY;
+    _collOte = true;
+  }
   activeCollRune = r;
-  document.querySelectorAll('.coll-cell').forEach(c => c.classList.remove('active'));
-  cell.classList.add('active');
-
-  // Fill static info
-  document.getElementById('cd-glyph').innerHTML      = runeSvg(r, { frame: true, cls: 'cd-stone' });
-  // 2026-09-23 (KUKY): jen jazyk appky. #cd-name-en nese jmeno, #cd-name-is islandsky vyklad
-  // jmena (jen v IS, v EN prazdny) — ID zustala, aby se nemenilo nic, co na ne sahá.
-  const _np = rnSplit(r);
-  document.getElementById('cd-name-en').textContent  = _np.name;
-  document.getElementById('cd-name-is').textContent  = _np.tr || '';
-  document.getElementById('cd-kw').textContent        = lang === 'is' && r.k_is ? r.k_is : r.k;
-  // 2026-09-30 (KUKY bod 5): popis tvaru vedle glyfu, v jazyce appky; přepnutí jazyka sem vede přes loadCollection.
+  document.querySelectorAll('#coll-grid .coll-cell').forEach(c => c.classList.toggle('active', c.dataset.rune === r.n));
+  document.getElementById('cd-tema').innerHTML = runaTemaHtml(r, { vyznamy: true });
+  // 2026-09-30 (KUKY bod 5): popis tvaru v jazyce appky; přepnutí jazyka sem vede přes loadCollection.
   var _tv = t('coll_shape');
-  document.getElementById('cd-shape').textContent    = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';
-  // 2026-09-30 (KUKY „vyndat“): řádek svět · živel („THE ROOTS, WHAT LIES BENEATH · FIRE“) z detailu pryč — člověku nic neřekl;
-  // data RUNES.world/elements zůstávají (strom, hlavička runy v promptu).
-
-  // Show detail
+  document.getElementById('cd-shape').textContent = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';
+  _paintCollRuneText(r);   // text TEHLE runy v jazyce appky (KUKY 2026-09-23); pri zmene jazyka sem vede loadCollection
+  loadCollAudio(lang);
+  _collDalsi(r);
   const det = document.getElementById('coll-detail');
   det.style.display = 'block';
-
-  // Load audio for current lang
-  loadCollAudio(lang);
-  _paintCollRuneText(r);   // text TEHLE runy v jazyce appky (KUKY 2026-09-23); pri zmene jazyka sem vede loadCollection
-
-  // 2026-10-13 (hlášení ownera c68119ac): horní hrana rámečku popisu pod lištu — glyf a jméno runy hned vidět, dál se čte posunem dolů.
-  // Do té doby block:'nearest' zarovnal popis dolů a člověk se musel vracet nahoru.
+  document.getElementById('apane-collection').classList.toggle('coll-ote', _collOte);
+  if (jenKresli) return;
   // Od 1000 px stojí popis vedle mřížky: stránka se hne, jen když je jeho začátek schovaný pod lištou.
-  if (!skipScroll && (!_navSiroky() || det.getBoundingClientRect().top < _podListou())) _posunPodListu(det, false, 14);
+  if (_navSiroky()) { if (det.getBoundingClientRect().top < _podListou()) _posunPodListu(det, false, 14); }
+  else { window.scrollTo(0, 0); hloubkaSrovnej(); document.getElementById('nav-back').focus({ preventScroll: true }); }
+}
+// Předchozí a další runa pod textem (jako v deníku); návštěvníkovi jen mezi těmi, které má odemčené.
+function _collVedle(smer) {
+  const vol = RUNES.filter(r => !_collZamcena(r)), i = vol.indexOf(activeCollRune);
+  return vol[(i + smer + vol.length) % vol.length];
+}
+function _collDalsi() {
+  const tl = smer => { const r = _collVedle(smer), jm = '<span>' + escapeHtml(rnSplit(r).name) + '</span>', k = runeSvg(r, { frame: true });
+    return '<button type="button" onclick="openCollDetail(_collVedle(' + smer + '))">' + (smer < 0 ? '‹ ' + k + jm : jm + k + ' ›') + '</button>'; };
+  document.getElementById('cd-dalsi').innerHTML = tl(-1) + tl(1);
+}
+// ‹ BACK: zpět do mřížky na totéž místo; hlas runy se zastaví.
+function closeCollDetail() {
+  if (!_collOte) return;
+  _collOte = false;
+  loadCollAudio(lang);
+  document.getElementById('apane-collection').classList.remove('coll-ote');
+  if (_navSiroky()) return;
+  window.scrollTo(0, _collY);
+  const c = activeCollRune && document.querySelector('#coll-grid [data-rune="' + activeCollRune.n + '"]');
+  if (c) c.focus({ preventScroll: true });
 }
 
 // Navod pod statickou runou (KUKY 2026-09-23). Obsah se maluje z UI_TEXT pri otevreni a pri
@@ -1317,10 +1326,11 @@ function openCollDetail(r, cell, skipScroll) {
 function _paintCollRuneText(r) {
   var box = document.getElementById('cd-rune-text');
   if (!box) return;
-  var lbl = document.getElementById('cd-rune-lbl'); if (lbl) lbl.textContent = t('coll_rune_lbl');
   box.innerHTML = '';
   var vse = t('coll_rune'), odst = (vse && r && vse[r.n]) || [];
-  odst.forEach(function (x) { var p = document.createElement('p'); p.textContent = x; box.appendChild(p); });
+  odst.forEach(function (x, i) {   // poslední odstavec je otázka: zlatou kurzívou uprostřed, jako ✦ u čtení (2026-12-27)
+    var p = document.createElement('p'); p.textContent = x; if (i && i === odst.length - 1) p.className = 'coll-otazka'; box.appendChild(p);
+  });
   box.style.display = odst.length ? '' : 'none';
 }
 // Návod „jak čtení funguje“ — od 2026-09-23 v záložce čtení nad „My reading / For someone“ (KUKY: „obecný návod
@@ -1613,40 +1623,26 @@ function _papiryNapoj() {
 function toggleRitual() { if (_papirOtevreny('ritual')) _papirZavri('ritual'); else _papirOtevri('ritual'); }
 function toggleGuide() { _paintGuide(); if (_papirOtevreny('guide')) _papirZavri('guide'); else _papirOtevri('guide'); }
 
-function closeCollDetail() {
-  document.getElementById('coll-detail').style.display = 'none';
-  document.querySelectorAll('.coll-cell').forEach(c => c.classList.remove('active'));
-  activeCollRune = null;
-}
-
+// Hlas runy: napřed jen tlačítko HEAR RÚNAR SPEAK jako u čtení, přehrávač a mluvený text až po ťuknutí (2026-12-27; do té doby stály nad
+// textem runy pod nadpisem RUNE READING, tedy jménem jiné obrazovky). Mluví vždy jazykem appky (KUKY 2026-09-23).
+function _collNahravky(l) { return (activeCollRune && collAudioMap[activeCollRune.n]?.[l]) || []; }
 function loadCollAudio(l) {
   if (!activeCollRune) return;
-
-  // 2026-09-23: prepinac EN/IS z Kolekce odesel (KUKY) — uceni jde vzdy v jazyce appky.
-
-  const rows = collAudioMap[activeCollRune.n]?.[l] || [];
-  const textEl   = document.getElementById('cd-audio-text');
-  const playerEl = document.getElementById('cd-audio-player');
-  const lblEl    = document.getElementById('cd-audio-lbl');
-
-  if (lblEl) lblEl.textContent = t('shrine_audio_lbl');
-
-  if (rows.length === 0) {
-    textEl.textContent  = '';
-    playerEl.innerHTML  = `<div class="coll-no-audio">${t('coll_no_audio')}</div>`;   // §10, 2026-09-23
-    return;
-  }
-
-  // Pick random version
-  const pick = rows[Math.floor(Math.random() * rows.length)];
-  textEl.textContent = pick.text || '';
-  if (!pick.audio_url) {
-    playerEl.innerHTML = `<div class="coll-no-audio">${t('coll_audio_missing')}</div>`;   // §10, 2026-09-23
-  } else {
-    playerEl.innerHTML = _makeCapPlayer('coll', pick.audio_url, false);
-    _capWire('coll');
-    if (activeCollRune) svickaNazev('coll', rnSplit(activeCollRune).name, activeCollRune);
-  }
+  const je = _collNahravky(l).length > 0;
+  document.getElementById('cd-voice-btn').style.display = je ? '' : 'none';
+  document.getElementById('cd-audio-text').textContent = '';
+  document.getElementById('cd-audio-player').innerHTML = je || !_collNacteno ? '' : `<div class="coll-no-audio">${t('coll_no_audio')}</div>`;   // §10, 2026-09-23
+}
+function poslechKolekce() {
+  const rows = _collNahravky(lang), playerEl = document.getElementById('cd-audio-player');
+  if (!rows.length) return;
+  const pick = rows[Math.floor(Math.random() * rows.length)];   // víc nahrávek jedné runy: pokaždé jiná
+  document.getElementById('cd-voice-btn').style.display = 'none';
+  document.getElementById('cd-audio-text').textContent = pick.text || '';
+  if (!pick.audio_url) { playerEl.innerHTML = `<div class="coll-no-audio">${t('coll_audio_missing')}</div>`; return; }   // §10, 2026-09-23
+  playerEl.innerHTML = _makeCapPlayer('coll', pick.audio_url, true);
+  _capWire('coll');
+  svickaNazev('coll', rnSplit(activeCollRune).name, activeCollRune);
 }
 
 
@@ -1695,9 +1691,7 @@ function buildGrid() {
     const btn = document.createElement('button');
     btn.className = 'rb';
     btn.dataset.rune = r.n;
-    let inner = runeSvg(r, { frame: true, cls: 'rb-svg' });
-    var _rp = rnSplit(r);
-    btn.innerHTML = inner + `<span class="rb-n">${_rp.name}</span>` + (_rp.tr ? `<span class="rb-t">(${_rp.tr})</span>` : '');
+    btn.innerHTML = runaDlazdiceHtml(r, 'rb');
     btn.onclick = () => {
       grid.querySelectorAll('.rb').forEach(b => b.classList.remove('on'));
       btn.classList.add('on');
@@ -2091,8 +2085,7 @@ var OKNA_ZAVRI = {
   'line-modal': function () { closeLine(); },
   'lang-switch-modal': function () { cancelLangSwitch(); },
   'install-modal': function () { closeInstallModal(); },
-  'name-overlay': function () { skipName(); },
-  'rod-modal': function () { rodZavri(); }   // 2026-11-15 runa dne
+  'name-overlay': function () { skipName(); }
 };
 function _oknoNavrchu() { var o = document.querySelectorAll('.modal-overlay.open'); return o.length ? o[o.length - 1] : null; }
 document.addEventListener('keydown', function (e) {
@@ -2213,7 +2206,7 @@ function updateDropdown() {
   var _gift = document.getElementById('dd-gift');
   if (_gift) {
     _gift.style.display = (userTier === 'standard' || userTier === 'premium') ? 'none' : 'block';
-    setRuneText('dd-gift', tp('redeem_card_code', { card: vl('card', lang, 'dat_def').toUpperCase() }).replace(/^\u16a0\s*/, ''));
+    setText('dd-gift', tp('redeem_card_code', { card: vl('card', lang, 'dat_def').toUpperCase() }));
   }
   if (emailEl) emailEl.textContent = currentUser.email;
   if (balEl) {
@@ -2316,7 +2309,6 @@ window.addEventListener('DOMContentLoaded', () => {
   // na #runar-audio a `if (!a) return` by při chybějícím přehrávači přeskočil i zbytek téhle funkce.
   const capHost = document.getElementById('cap-host');
   if (capHost) { capHost.innerHTML = _makeCapPlayer('cap', '', false); _capWire('cap'); }
-  // Runy v oknech (souhlas testera ᛏ, smazání účtu ᚾ): naše SVG místo znaku písma — týmž setRuneText (bod 11, 2026-10-10).
   // 2026-10-13 (hlášení ownera 0681916e): runa v hlavičce okna je KÁMEN jako v Kolekci (runeSvg frame:true), ne holá linka
   // (setRuneText) — ta v okně „Where to start“ působila jako runa písmem. Holá linka zůstává jen u runy uvnitř textu (CLAUDE.md §5).
   document.querySelectorAll('[data-rune-glyph]').forEach(function (el) {

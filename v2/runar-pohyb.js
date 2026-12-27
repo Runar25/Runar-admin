@@ -1,7 +1,8 @@
-// runar-pohyb.js — řádek pod horní lištou: šipka s nabídkou, posun obrazovek do stran, připnutí na počítači a „Aa“ (velikost textu).
+// runar-pohyb.js — řádek pod horní lištou: šipka s nabídkou, posun obrazovek do stran, připnutí na počítači, ‹ BACK a „Aa“ (velikost textu).
 // Jen reader. Zadání: DECISIONS 2026-12-26 (1), (2); modely docs/nahledy/2026-12-26-pohyb-do-stran.html a 2026-12-26-pocitac.html.
 // Vzhled = blok „POHYB DO STRAN“ v runar-reader.css. Přepnutí obrazovky samo vlastní showAppTab (runar-app.js); tady je jen cesta k němu.
-// Expects globals: activeAppTab, showAppTab(), loadCollection(), updateTreeTab(), t(), setText(), _wtsVidel()
+// Expects globals: activeAppTab, showAppTab(), loadCollection(), updateTreeTab(), t(), setText(), _wtsVidel(); pro ‹ BACK zpetNaFormular(),
+// zavriZaznam(), closeCollDetail(), rodZpet() a stavy _jStav, _collOte, _rodStav, _foundingPending
 
 // ─── KRUH ────────────────────────────────────────────────
 // Obrazovky leží vedle sebe v kruhu bez konce; pořadí = ownerem schválený model. Rune of the Day má jen přihlášený (_rodPaint skrývá položku).
@@ -36,7 +37,54 @@ function navKresli() {
   _navLista().classList.toggle('nav-no-day', _navKruh().indexOf('runeday') < 0);
   setText('aa-lbl-f', t('aa_size')); setText('aa-lbl-l', t('aa_line')); setText('aa-reset', t('aa_reset')); setText('aa-done', t('aa_done'));
   document.getElementById('aa-btn').setAttribute('aria-label', t('aa_size'));
+  setText('nav-back-txt', t('j_back'));
+  hloubkaSrovnej();
 }
+
+// ─── ‹ BACK A TLAČÍTKO ZPĚT TELEFONU ─────────────────────
+// Owner 2026-12-26 (DECISIONS 2026-12-26 (7)): „chtel bych ho videt porad … dostavame hloubeji a je potreba navrat“. Kde je člověk hlouběji
+// než na obrazovce samé, stojí v řádku se šipkou ‹ BACK; řádek drží nahoře, takže je vidět i dole na stránce. _hloubka() je jediné místo,
+// které říká, kde to je a kam se odtud vrací. Kde stojí na počítači oba sloupce vedle sebe (Journal, Kolekce), hloubka není.
+function _hloubka() {
+  var vid = function (id) { var e = document.getElementById(id); return !!e && e.style.display !== 'none'; };
+  if (activeAppTab === 'reading') return (vid('reader-rune-card') || vid('reader-output')) && !_foundingPending ? zpetNaFormular : null;   // zakládání stromu je rituál bez kroku zpět
+  if (activeAppTab === 'journal') return _jStav.ote && !_navSiroky() ? zavriZaznam : null;
+  if (activeAppTab === 'collection') return _collOte && !_navSiroky() ? closeCollDetail : null;
+  if (activeAppTab === 'runeday') return _rodStav === 'tah' ? rodZpet : null;
+  return null;
+}
+function hloubkaZpet() { var z = _hloubka(); if (z) z(); }
+// Volá se při každé změně obrazovky (MutationObserver dole), ne z jednotlivých míst — nová cesta do hloubky nebo z ní tak nemůže chybět.
+function hloubkaSrovnej() {
+  var b = document.getElementById('nav-back'); if (!b) return;
+  var h = !!_hloubka();
+  if (b.hidden === h) { b.hidden = !h; _navLista().classList.toggle('hloub', h); }
+  _histSrovnej(h);
+}
+// Tlačítko zpět telefonu (a prohlížeče) = ‹ BACK: v hloubce má historie o krok víc, návrat ten krok spotřebuje. Vrátí-li se člověk v appce,
+// krok navíc se uklidí sám; dokud úklid neproběhl (history.back je opožděný), nic dalšího se do historie nezapisuje.
+var _hist = { krok: false, uklid: null };
+function _histSrovnej(h) {
+  if (_hist.uklid) return;
+  try {
+    if (h && !_hist.krok) { history.pushState({ hloub: 1 }, ''); _hist.krok = true; }
+    else if (!h && _hist.krok) {
+      _hist.uklid = setTimeout(function () { _hist.uklid = null; _hist.krok = false; hloubkaSrovnej(); }, 600);   // krok zpět nepřišel (není kam)
+      history.back();
+    }
+  } catch (e) {}
+}
+window.addEventListener('popstate', function (e) {
+  var uklid = _hist.uklid; if (uklid) { clearTimeout(uklid); _hist.uklid = null; }
+  _hist.krok = !!(e.state && e.state.hloub);
+  if (!uklid && !_hist.krok) {
+    var okno = _oknoNavrchu();   // okno nad otevřenou runou nebo čtením: napřed se zavře ono
+    if (document.querySelector('.side-panel.open')) closeSidePanel();
+    else if (okno && OKNA_ZAVRI[okno.id]) OKNA_ZAVRI[okno.id]();
+    else hloubkaZpet();
+  }
+  hloubkaSrovnej();
+});
 
 // ─── NABÍDKA ─────────────────────────────────────────────
 function _navOte() { return _navLista().classList.contains('nav-ote'); }
@@ -74,7 +122,7 @@ function _navZapisVidel() { try { localStorage.setItem(NAV_VIDEL, '1'); } catch 
 function navJdi(tab) {
   _navZapisVidel();
   nabidka(false);
-  if (tab === activeAppTab) { if (tab === 'runar') window.scrollTo(0, 0); else if (tab === 'journal') zavriZaznam(); return; }   // z otevřeného čtení zpět na seznam
+  if (tab === activeAppTab) { if (tab === 'runar') window.scrollTo(0, 0); else if (tab !== 'reading') hloubkaZpet(); return; }   // z otevřeného záznamu nebo runy zpět na seznam; čtení jen ‹ BACK
   var k = _navKruh(), od = k.indexOf(activeAppTab), rozdil = (k.indexOf(tab) - od + k.length) % k.length;
   var smer = rozdil === 1 ? 1 : rozdil === k.length - 1 ? -1 : 0;
   if (!smer || _navSiroky() || _navKlid() || od < 0) { _navDokonci(); showAppTab(tab); return; }
@@ -200,7 +248,9 @@ var NAV_NE = 'input,textarea,select,[contenteditable="true"],[role="slider"],can
     if (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"],[role="slider"]')) return;
     e.preventDefault(); navKrok(e.key === 'ArrowRight' ? 1 : -1);
   });
-  window.addEventListener('resize', _navVyska);
+  window.addEventListener('resize', function () { _navVyska(); hloubkaSrovnej(); });
+  // okno se roztáhlo na dva sloupce a v Kolekci ještě žádná runa otevřená není: vpravo by zůstalo prázdno
+  window.matchMedia('(min-width:1000px)').addEventListener('change', function (m) { if (m.matches && activeAppTab === 'collection' && !activeCollRune) _kresliKolekci(); });
 })();
 
 // ─── „Aa“ ────────────────────────────────────────────────
@@ -247,8 +297,9 @@ function _aaStav() {
 }
 document.addEventListener('DOMContentLoaded', function () {
   try { if (localStorage.getItem(NAV_PIN) === '1') _navLista().classList.add('nav-pripnuto'); } catch (e) {}
+  try { history.scrollRestoration = 'manual'; _hist.krok = !!(history.state && history.state.hloub); } catch (e) {}   // místo na stránce vrací appka sama; po obnovení stránky v hloubce zůstal krok navíc
   navKresli(); _navVyska(); _navPoprve();
   var ceka = null;
-  new MutationObserver(function () { if (!ceka) ceka = setTimeout(function () { ceka = null; _aaStav(); }, 120); })
+  new MutationObserver(function () { hloubkaSrovnej(); if (!ceka) ceka = setTimeout(function () { ceka = null; _aaStav(); }, 120); })
     .observe(document.querySelector('.app'), { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
 });

@@ -480,7 +480,7 @@ async function _generateReading() {
   if (!currentUser) { _showVisitorJoin(); return; }   // návštěvník: výzva k registraci, ne volání proxy (2026-10-10, viz _showVisitorJoin)
   _hideAllSpreadOutputs();  // isolate: no stale spread pane lingers over a single reading
   const vBtn = document.getElementById('btn-generate-voice');
-  vBtn.disabled = true; setRuneText(vBtn, t('voice_btn'));
+  vBtn.disabled = true; vBtn.textContent = t('voice_btn');
   document.getElementById('audio-player').classList.remove('visible');
   _capStop('cap'); setSt('st-voice', '');
   document.getElementById('out-short').innerHTML = '';
@@ -646,6 +646,7 @@ function _visitorJoin(on) {
 }
 
 function startReading() {
+  if (_cteniBezi) { _vratCteni(); return; }   // předchozí čtení se ještě píše (‹ BACK ho jen odložil)
   // Rune Seeker without enough for THIS reading is stopped here, before the draw. Single: free reading or ≥ 1 credit.
   // Spread: credits ≥ its price — 2026-10-09 the free reading stopped covering spreads (lacksCredits / shouldUseCredit in
   // runar-app.js, same rule in claude-proxy); until then a spread without credits got through to a 402 after the runes were drawn.
@@ -678,6 +679,7 @@ function startReading() {
   document.getElementById('reader-rune-card').style.display = 'block';
   document.getElementById('reader-output').style.display = 'none';
   buildGrid(); setSt('st-setup', ''); setSt('st-reader', '');
+  document.getElementById('reader-rune-info').textContent = ''; _syncSpeakBtn();   // 2026-12-27: nový tah začíná bez runy z minula (zůstával její popis a zapnuté HEAR RÚNAR SPEAK)
   // 2026-10-13 (hlášení ownera 1e562586, b674e012 + jeho screenshot téhož dne): fotka i formulář zmizely, stránka zůstala posunutá →
   // obrazovka ležela na konci mřížky. Teď začíná horní hranou karty tahu: nahoře výběr čtení (Single a spready), pod ním runy od Fehu.
   // (Ráno téhož dne cíl = čára záložek; mezi ní a kartou ale stojí pruh, takže karta zůstala níž — owner poslal, jak to má vypadat.)
@@ -867,17 +869,32 @@ function _ukazVyklad() {
   out.style.display = 'block';
   _posunPodListu(out, false, 8);
 }
-// 2026-11-01 (owner: „když kliknu na begin the reading a zmáčkl jsem to omylem, tak se nemůžu vrátit k předchozímu oknu. Jedině refresh
-// nebo Rúnar home.“): zpět z karty tahu na formulář. Vyplněné volby (jméno, otázka, oblast, hledání, záměr) zůstanou, tah se zahodí.
+// ‹ BACK z tahu i z hotového čtení na formulář (2026-11-01 z tahu, owner: „když kliknu na begin the reading a zmáčkl jsem to omylem, tak se
+// nemůžu vrátit k předchozímu oknu“; 2026-12-27 i ze čtení). Vyplněné volby (jméno, otázka, oblast, hledání, záměr) zůstanou. Hotové čtení
+// je v deníku, návštěvníkovi se neukládá a zmizí jako po START OVER. Čtení, které se právě píše, se jen odloží: je zaplacené.
+var _cteniStranou = false;
 function zpetNaFormular() {
-  readerRune = null;
-  _spread3Runes = []; _spread5Runes = []; _spread7Runes = []; _spread9Runes = [];
-  _updateSpread3Slots(); _updateSpread5Slots(); _updateSpread7Slots(); _updateSpread9Slots();
-  _syncSpeakBtn();
+  var out = document.getElementById('reader-output');
+  if (_cteniBezi) _cteniStranou = true;
+  else if (out.style.display !== 'none') { svickaZtisVse(); _clearThought(); _resetReadingTab(); }
+  else {
+    readerRune = null;
+    _spread3Runes = []; _spread5Runes = []; _spread7Runes = []; _spread9Runes = [];
+    _updateSpread3Slots(); _updateSpread5Slots(); _updateSpread7Slots(); _updateSpread9Slots();
+    _syncSpeakBtn();
+  }
+  out.style.display = 'none';
   document.getElementById('reader-rune-card').style.display = 'none';
   var setup = document.getElementById('reader-setup');
   setup.style.display = 'block';
+  setSt('st-reader', '');
   _posunPodListu(setup, false, 8);
+}
+// Odložené čtení zpátky na obrazovku: když dopsalo, nebo když člověk mezitím klepl na BEGIN THE READING (druhé by běželo přes první).
+function _vratCteni() {
+  _cteniStranou = false;
+  document.getElementById('reader-setup').style.display = 'none';
+  _ukazVyklad();
 }
 // Přepnutí jazyka počká, až čtení doběhne (2026-12-26): text by se jinak uložil pod jazyk, do kterého člověk mezitím přepnul, a hlas i Ask
 // by pracovaly s textem v jiném jazyce. setLang (runar-app.js) si volbu odloží do _jazykPoCteni a řekne to.
@@ -887,6 +904,7 @@ async function _drzJazyk(tvor) {
   try { return await tvor(); }
   finally {
     _cteniBezi = false;
+    if (_cteniStranou) { if (_rtNyni().short) _vratCteni(); else { _cteniStranou = false; _resetReadingTab(); } }   // nepovedlo se → formulář zůstane, chybu píše st-reader
     var l = _jazykPoCteni; _jazykPoCteni = null;
     if (l && l !== lang) setLang(l);
   }
@@ -1511,7 +1529,7 @@ async function generateVoice() {
   if (!voiceText) return;
   const deepText = voiceText;
   const btn = document.getElementById('btn-generate-voice');
-  btn.disabled = true; setRuneText(btn, t('voice_btn_loading'));
+  btn.disabled = true; btn.textContent = t('voice_btn_loading');
   setSt('st-voice', '');
   // 2026-10-30 (owner „10. ok“ k návrhu čekání): přehrávač se ukáže hned a svíčka se v něm tvoří, dokud hlas nedorazí (runar-svicka.js).
   // Dřív se do příchodu hlasu změnil jen nápis tlačítka — owner: „po zmáčknutí… vlastně nejde poznat, jestli se něco děje“.
@@ -1538,15 +1556,15 @@ async function generateVoice() {
       console.error('voice failed:', res.status, (data && data.error) || '');
       // Tohle čtení už jednou zaznělo (neuložené čtení, nebo druhé ťuknutí) — není to chyba, hlas se jen neopakuje.
       _bezHlasu();
-      if (data && data.error === 'voice_used') { setRuneText(btn, t('voice_btn_done')); btn.disabled = true; return; }
+      if (data && data.error === 'voice_used') { btn.textContent = t('voice_btn_done'); btn.disabled = true; return; }
       setSt('st-voice', _voiceErrMsg(data, res.status), 'err');
-      setRuneText(btn, t('voice_btn')); btn.disabled = false; return;
+      btn.textContent = t('voice_btn'); btn.disabled = false; return;
     }
     const data = await res.json();
     if (data.error) {
       _bezHlasu();
       setSt('st-voice', data.error, 'err');
-      setRuneText(btn, t('voice_btn')); btn.disabled = false; return;
+      btn.textContent = t('voice_btn'); btn.disabled = false; return;
     }
     if (!data.audio_url) throw new Error('No audio_url');
     if (currentUser && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // 2026-10-11: počítadlo hlasů v menu
@@ -1562,7 +1580,7 @@ async function generateVoice() {
       function () { return (_lastDrawn || []).filter(Boolean); });   // runy na zamčené obrazovce: jedna runa i všechny runy výkladu
     document.getElementById('audio-player').classList.add('visible');
     voiceGenerated[lang] = true;
-    setRuneText(btn, t('voice_btn_done'));
+    btn.textContent = t('voice_btn_done');
     btn.disabled = true;
     setSt('st-voice', '');
   } catch (err) {
@@ -1571,7 +1589,7 @@ async function generateVoice() {
     console.error('voice error:', err && err.message);
     _bezHlasu();
     setSt('st-voice', _voiceErrMsg(null, 0), 'err');
-    setRuneText(btn, t('voice_btn')); btn.disabled = false;
+    btn.textContent = t('voice_btn'); btn.disabled = false;
   }
 }
 
@@ -1585,7 +1603,7 @@ async function _generateSpreadReading(o) {
   if (o.runes.length < o.min) return;
 
   var vBtn = document.getElementById('btn-generate-voice');
-  if (vBtn) { vBtn.disabled = true; setRuneText(vBtn, t('voice_btn')); }
+  if (vBtn) { vBtn.disabled = true; vBtn.textContent = t('voice_btn'); }
   document.getElementById('audio-player').classList.remove('visible');
   _capStop('cap');
   setSt('st-voice', '');

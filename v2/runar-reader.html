@@ -166,20 +166,6 @@
      Rúnar říká (Kolekce, pod každou runou). Zavření okno zasune do „How a reading works“. Texty UI_TEXT wts_*, řídí maybeShowWhereToStart /
      closeWhereToStart v runar-app.js. Stojí PŘED oknem souhlasu testera — kdyby byla otevřená obě, souhlas je nahoře. -->
 <!-- 2026-11-15 runa dne: dvě volby jako v tahu (KUKY: „I draw the rune“ a „Let the runes decide“) — runar-runa-dne.js -->
-<div class="modal-overlay" id="rod-modal" role="dialog" aria-modal="true" aria-labelledby="rod-title">
-  <div class="modal">
-    <button class="modal-close" type="button" onclick="rodZavri()">✕</button>
-    <div class="modal-title" id="rod-title">RUNE OF THE DAY</div>
-    <div class="modal-sub" id="rod-sub"></div>
-    <div id="rod-choices">
-      <button type="button" class="btn-full" id="rod-self" onclick="rodMrizka()">I DRAW THE RUNE</button>
-      <button type="button" class="btn-random" id="rod-random" onclick="rodNahoda()">LET THE RUNES DECIDE</button>
-    </div>
-    <div class="rune-grid" id="rod-grid" hidden></div>
-    <div class="rod" id="rod-state"></div>
-  </div>
-</div>
-
 <div class="modal-overlay" id="wts-modal" role="dialog" aria-modal="true" aria-labelledby="wts-title">
   <div class="modal wts-card" id="wts-card">
     <button class="modal-close" type="button" onclick="closeWhereToStart(false)">✕</button>
@@ -313,6 +299,8 @@
        Ikony a jména položek plní _zalozka (runar-app.js), RUNE OF THE DAY ukazuje _rodPaint. K Rúnarovi vede posun a nápis RÚNAR. -->
   <nav class="nav" id="nav">
     <div class="nav-rada" id="nav-rada">
+      <!-- ‹ BACK (2026-12-27): jen kde je člověk hlouběji; kam vede, říká _hloubka() v runar-pohyb.js -->
+      <button type="button" class="nav-back" id="nav-back" onclick="hloubkaZpet()" hidden><svg viewBox="0 0 6 11" aria-hidden="true" focusable="false"><path d="M5 1L1 5.5L5 10"/></svg><span id="nav-back-txt">BACK</span></button>
       <button type="button" class="nav-strana" id="nav-zpet" onclick="navKrok(-1)">‹</button>
       <button type="button" class="nav-sipka" id="nav-sipka" aria-expanded="false" aria-controls="nav-nab" onclick="nabidka()"><span id="nav-nazev"></span><svg viewBox="0 0 12 6" aria-hidden="true" focusable="false"><path d="M1 1l5 4 5-4"/></svg></button>
       <button type="button" class="nav-strana" id="nav-dal" onclick="navKrok(1)">›</button>
@@ -381,6 +369,14 @@
     <div class="tree-life-rune-section">
       <div class="tree-intro" id="rod-about"></div>
       <button type="button" class="btn-full" id="rod-pane-btn" onclick="rodOtevri()">RUNE OF THE DAY</button>
+      <p class="note" id="rod-err" role="status" hidden></p>
+      <!-- tah (2026-12-27, DECISIONS 2026-12-27 (1)): táž mřížka jako u čtení, do té doby v okně -->
+      <div id="rod-tah" hidden>
+        <p class="tree-gate-text" id="rod-sub"></p>
+        <div class="rune-grid" id="rod-grid"></div>
+        <button type="button" class="btn-random" id="rod-random" onclick="rodNahoda()">LET THE RUNES DECIDE</button>
+      </div>
+      <div id="rod-state" hidden></div>
       <div id="rod-result" hidden></div>
     </div>
   </div>
@@ -610,8 +606,6 @@
       </div>
       <button class="btn-random" id="btn-random" onclick="drawRandomRune()"></button>
       <button class="btn-full" id="btn-speak" onclick="readRune()" disabled>HEAR RÚNAR SPEAK</button>
-      <!-- 2026-11-01 (owner): zpět na formulář, pod vším, kde vedle není nic jiného ke kliknutí -->
-      <button class="btn-voice" id="btn-zpet" onclick="zpetNaFormular()">← BACK</button>
     </div>
 
     <!-- OUTPUT -->
@@ -678,7 +672,6 @@
            Text = atab_tree; ukazuje _syncFoundingLock() v runar-reading.js. -->
       <button class="btn-full small" id="founding-to-tree" style="display:none;" onclick="showAppTab('tree')"></button>
       <!-- Voice -->
-      <!-- 2026-10-10: popisky s runou (draw-lbl, btn-random, hlas, redeem-lbl) plní setRuneText — runa jako naše SVG, ne písmo (bod 11) -->
       <button class="btn-voice" id="btn-generate-voice" onclick="generateVoice()" disabled></button>
       <div class="audio-player" id="audio-player">
         <div class="audio-player-lbl" id="audio-player-lbl">RÚNAR SPEAKS</div>
@@ -841,7 +834,7 @@
             <input class="num" id="tree-dob-m" type="number" placeholder="Month" min="1" max="12"   oninput="this.value=this.value.slice(0,2);if(+this.value>12)this.value=12;if(+this.value<0)this.value=''">
             <!-- 2026-10-09: pole roku pryč — rok se nezadává (report 58a0c728); runa ani islandský měsíc ho nepotřebují. -->
           </div>
-          <button class="btn-full sec" onclick="setTreeDOB()" style="max-width:300px;margin:16px auto 0;display:block;white-space:nowrap;" id="tree-dob-btn">REVEAL YOUR LIFE RUNE →</button>
+          <button class="btn-full" onclick="setTreeDOB()" id="tree-dob-btn">REVEAL YOUR LIFE RUNE →</button>
           <!-- 2026-10-10: text přepisuje updateUIText z UI_TEXT tree_reveal_btn (EN „REVEAL YOUR LIFE RUNE“, IS „OPINBERA LÍFSRÚNUNA“);
                tady stálo „MY“ — rozešlo se s UI_TEXT a Cowork z toho vyvodil, že je tlačítko natvrdo anglicky (HANDOFF64 B1). -->
 
@@ -849,11 +842,7 @@
 
         <!-- State: RS teaser (has DOB, not Standard+) -->
         <div id="tree-rs-teaser" style="display:none;">
-          <div class="tree-rune-display">
-            <span class="tree-rune-label" id="tree-rune-label">YOUR LIFE RUNE</span>
-            <div class="tree-rune-name" id="tree-rune-name-teaser"></div>
-            <div class="tree-rune-glyph" id="tree-rune-glyph-teaser"></div>
-          </div>
+          <div class="runa-tema" id="tree-tema-teaser"></div>
           <!-- 2026-09-27: odkud runa je — půlměsíc narození, moderní rozdělení roku (KUKY, DECISIONS 2026-09-27 (5)); text plní updateTreeTab -->
           <p class="tree-gate-text tree-lr-origin"></p>
           <p class="tree-gate-text" id="tree-teaser-text"></p>
@@ -868,7 +857,7 @@
           <!-- id 2026-09-11: navstevnik vidi tentyz teaser, ale nabidka za kredity
                pro nej nedava smysl (nema ucet) — skryva se mu. -->
           <div class="tree-cta-block" id="tree-rs-cta-block">
-            <button class="btn-full small" id="tree-rs-reveal-btn" onclick="_rsLifeRuneReading()">Read what it carries</button>
+            <button class="btn-full" id="tree-rs-reveal-btn" onclick="_rsLifeRuneReading()">Read what it carries</button>
             <div class="tree-cta-cost">
               <span id="tree-rs-cost-label"></span>
               <span id="tree-rs-balance-wrap">&nbsp;·&nbsp;
@@ -881,19 +870,15 @@
 
         <!-- State: Rune Walker/Rune Wanderer — no reading yet -->
         <div id="tree-reveal-cta" style="display:none;">
-          <div class="tree-rune-display">
-            <span class="tree-rune-label" id="tree-rune-label-cta">YOUR LIFE RUNE</span>
-            <div class="tree-rune-name" id="tree-rune-name-cta"></div>
-            <div class="tree-rune-glyph" id="tree-rune-glyph-cta"></div>
-          </div>
+          <div class="runa-tema" id="tree-tema-cta"></div>
           <p class="tree-gate-text tree-lr-origin"></p>
           <p class="tree-reveal-intro" id="tree-reveal-intro">Before the runes speak of today — shall Rúnar reveal the rune you carry since birth?</p>
-          <button class="btn-full small" id="tree-reveal-btn" onclick="generateLifeRuneReading()">Read what it carries</button>
+          <button class="btn-full" id="tree-reveal-btn" onclick="generateLifeRuneReading()">Read what it carries</button>
         </div>
 
         <!-- State: loading -->
         <div id="tree-loading" style="display:none;">
-          <div class="tree-loading-glyph" id="tree-loading-glyph"></div>
+          <div class="runa-tema" id="tree-loading-glyph"></div>
           <!-- komponenta čekání (_cekaniHtml, runar-reading.js) — jako čtení a runa dne, 2026-11-16 -->
           <div id="tree-loading-wait"></div>
           <p class="note" id="tree-loading-text" style="display:none;"></p>
@@ -904,17 +889,11 @@
         <!-- State: reading exists — text VZDY viditelny, zadne sbaleni (KUKY 2026-09-14:
              „zrus rozbalovani life rune… text runy vzdy viditelny") -->
         <div id="tree-reading-exists" style="display:none;">
-          <div class="tree-rune-header">
-            <span class="tree-rune-label" id="tree-rune-label-exists">YOUR LIFE RUNE</span>
-            <div class="tree-rune-name-row">
-              <span class="tree-rune-name" id="tree-rune-name-exists"></span>
-              <span class="tree-rune-glyph-inline" id="tree-rune-glyph-exists"></span>
-            </div>
-          </div>
-          <p class="tree-gate-text tree-lr-origin"></p>
+          <div class="runa-tema" id="tree-tema"></div>
           <div id="tree-reading-body">
             <div class="tree-static-open" id="tree-static-open"></div>
             <div class="tree-reading-text" id="tree-reading-text"></div>
+            <p class="tree-gate-text tree-lr-origin"></p>   <!-- odkud runa je, až pod čtením (2026-12-27); před čtením stojí nad tlačítkem -->
             <!-- Po vyložení runy: zasadit strom (KUKY 2026-10-11; nabídka chyběla od oddělení záložky 2026-09-11). Tvar = tree-founding-cta. -->
             <div id="lr-plant" style="display:none;">
               <p class="tree-reveal-intro" id="lr-plant-text"></p>
@@ -941,7 +920,7 @@
       </div>
       <p class="tree-gate-text" id="name-lore-intro"></p>
       <div class="tree-cta-block" id="name-lore-cta">
-        <button class="btn-full small" id="name-lore-btn" onclick="onNameLoreBtn()"></button>
+        <button class="btn-full sec" id="name-lore-btn" onclick="onNameLoreBtn()"></button>
       </div>
       <div id="name-lore-wait" style="display:none;"></div>
       <div class="tree-reading-text" id="name-lore-text" style="display:none;"></div>
@@ -959,35 +938,22 @@
       <button class="tn-btn btn-upgrade" onclick="openAuthModal()" id="vcn-btn"></button>
     </div>
 
-    <!-- Vysvětlení runy: na telefonu pod mřížkou po ťuknutí, od 1000 px vpravo vedle ní a vždy některé otevřené (2026-12-26 (3)) -->
+    <!-- Otevřená runa: na telefonu celá obrazovka (.coll-ote na #apane-collection), od 1000 px vpravo vedle mřížky a vždy některá
+         (2026-12-26 (3), 2026-12-26 (7)). Plní openCollDetail() v runar-app.js podle ID. -->
     <div class="coll-dve">
     <div class="coll-grid" id="coll-grid"></div>
 
     <div class="coll-detail" id="coll-detail" style="display:none;">
-      <!-- 2026-10-02 (KUKY reporty 2026-10-02 09:54 a 09:56): jméno zlatě písmem jako AGNDOFA přímo NAD kamenem a významy
-           (#cd-kw) VEDLE jména — bez nadpisu „Meaning“ (owner: „už být nemusí, pokud to bude jasně spojené se jménem runy“).
-           Pod tím kámen a popis tvaru (UI_TEXT.coll_shape) vedle sebe i na telefonu; kámen se svisle srovná s popisem.
-           Plní openCollDetail() podle ID — ID se nemění. -->
-      <div class="coll-detail-header">
-        <div class="coll-detail-names">
-          <span class="coll-detail-en" id="cd-name-en"></span>
-          <span class="coll-detail-is" id="cd-name-is"></span>
-          <span class="coll-detail-kw" id="cd-kw"></span>
-        </div>
-        <button class="coll-detail-close" onclick="closeCollDetail()">✕</button>
-        <div class="coll-detail-glyph" id="cd-glyph"></div>
-        <div class="coll-detail-shape" id="cd-shape"></div>
-      </div>
+      <div class="runa-tema" id="cd-tema"></div>
+      <div class="coll-detail-shape" id="cd-shape"></div>
       <div class="coll-detail-sep"></div>
-      <!-- 2026-09-23 (KUKY): přepínač EN/IS odstraněn — učení jde vždy v jazyce appky. -->
-      <div class="coll-audio-lbl" id="cd-audio-lbl">♪ RUNE READING</div>
-      <div class="coll-audio-text" id="cd-audio-text"></div>
-      <div class="coll-audio-player" id="cd-audio-player"></div>
-      <!-- Text TEHLE runy (KUKY 2026-09-23) — UI_TEXT.coll_rune, maluje _paintCollRuneText() v runar-app.js.
-           Obecný návod se odsud přesunul do záložky čtení. -->
-      <div class="coll-detail-sep"></div>
-      <div class="coll-audio-lbl coll-rune-lbl" id="cd-rune-lbl">✦ HOW RÚNAR SEES THE RUNE</div>
+      <!-- Text TEHLE runy (KUKY 2026-09-23) — UI_TEXT.coll_rune, maluje _paintCollRuneText() v runar-app.js. -->
       <div class="coll-rune-text" id="cd-rune-text"></div>
+      <!-- hlas jako u čtení: tlačítko, po ťuknutí přehrávač a mluvený text -->
+      <button type="button" class="btn-voice" id="cd-voice-btn" onclick="poslechKolekce()"></button>
+      <div class="coll-audio-player" id="cd-audio-player"></div>
+      <div class="coll-audio-text" id="cd-audio-text"></div>
+      <div class="j-next" id="cd-dalsi"></div>
     </div>
     </div>
 

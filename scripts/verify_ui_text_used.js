@@ -63,7 +63,10 @@ function htmlStrom(d) {   // všechny .html pod web/site včetně podsložek (st
   return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? htmlStrom(path.join(d, e.name))
     : /\.html$/.test(e.name) ? [path.join(d, e.name)] : []);
 }
-const webSrc = fs.existsSync(WEB) ? htmlStrom(WEB).map((f) => fs.readFileSync(f, 'utf8')).join('\n') : '';
+// 2026-12-27: stránky run na webu berou texty přes scripts/utils/web_runy_data.js (seznam KLICE) — klíč, který appka přestala číst, tam může žít dál
+const RUNY = path.join(__dirname, 'utils', 'web_runy_data.js');
+const webSrc = (fs.existsSync(WEB) ? htmlStrom(WEB).map((f) => fs.readFileSync(f, 'utf8')).join('\n') : '')
+  + (fs.existsSync(RUNY) ? '\n' + (/const KLICE = \[[^\]]*\]/.exec(fs.readFileSync(RUNY, 'utf8')) || [''])[0] : '');
 const src = fs.readdirSync(V2).filter((f) => /\.(js|html)$/.test(f) && f !== 'runar-translations.js')
   .map((f) => fs.readFileSync(path.join(V2, f), 'utf8')).join('\n') + '\n' + webSrc;
 const chybi = ctene_webem(webSrc).filter((k) => !keys.includes(k));

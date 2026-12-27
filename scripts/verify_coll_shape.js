@@ -10,7 +10,7 @@ const D = path.join(__dirname, '..', 'v2') + path.sep;
 const S = { console: { log() {}, warn() {}, error() {} } }; S.window = S; S.globalThis = S;
 const EL = {};
 const el = (id) => EL[id] || (EL[id] = { id, textContent: '', innerHTML: '', style: {}, children: [],
-  appendChild(c) { this.children.push(c); }, scrollIntoView() {}, classList: { add() {}, remove() {} } });
+  appendChild(c) { this.children.push(c); }, scrollIntoView() {}, classList: { add() {}, remove() {}, toggle() {} } });
 S.document = { getElementById: el, querySelectorAll: () => [], querySelector: () => null,
   createElement: () => ({ textContent: '', style: {} }) };
 S.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
@@ -21,7 +21,7 @@ for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', '
 const app = fs.readFileSync(D + 'runar-app.js', 'utf8');
 const vyrizni = (jm) => { const i = app.indexOf('\nfunction ' + jm + '('); if (i === -1) throw new Error(jm + ' v runar-app.js není');
   const j = app.indexOf('\nfunction ', i + 1); return app.slice(i, j === -1 ? undefined : j); };
-vm.runInContext('var activeCollRune = null; function loadCollAudio() {}\n' + vyrizni('openCollDetail') + '\n' + vyrizni('_paintCollRuneText'), S);
+vm.runInContext('var activeCollRune = null, _collOte = false; function loadCollAudio() {} function _collDalsi() {}\n' + vyrizni('openCollDetail') + '\n' + vyrizni('_paintCollRuneText'), S);
 const RUNES = vm.runInContext('RUNES', S), UI = vm.runInContext('UI_TEXT', S);
 const vady = [];
 for (const L of ['en', 'is']) {
@@ -29,9 +29,12 @@ for (const L of ['en', 'is']) {
   const tv = UI[L].coll_shape || {};
   for (const r of RUNES) {
     for (const k of Object.keys(EL)) delete EL[k];
-    S.openCollDetail(r, el('cell'), true);
+    S.openCollDetail(r, true);
     const tvar = el('cd-shape').textContent, odst = el('cd-rune-text').children.length;
     if (!tvar || tvar !== tv[r.n]) vady.push(L + ' ' + r.n + ': tvar v detailu „' + String(tvar).slice(0, 30) + '“ ≠ coll_shape');
+    const hl = el('cd-tema').innerHTML, jm = S.rnSplit(r).name;   // hlavička (runaTemaHtml): kámen, jméno, významy v jazyce appky
+    if (hl.indexOf('tema-kamen') < 0 || hl.indexOf('>' + jm + '<') < 0 || hl.indexOf(S.rk(r).slice(0, 12)) < 0) vady.push(L + ' ' + r.n + ': v hlavičce chybí kámen, jméno nebo významy');
+    if (odst === 4 && el('cd-rune-text').children[3].className !== 'coll-otazka') vady.push(L + ' ' + r.n + ': poslední odstavec není otázka');
     if (odst !== 4) vady.push(L + ' ' + r.n + ': text runy má ' + odst + ' odstavců, čeká se 4');
   }
   const navic = Object.keys(tv).filter((k) => !RUNES.some((r) => r.n === k));

@@ -1065,6 +1065,28 @@ function rnSplit(r) {
   return { name: full, tr: '' };
 }
 
+// ─── RUNA V MŘÍŽCE A RUNA JAKO TÉMA (2026-12-27, DECISIONS 2026-12-26 (7) a 2026-12-27 (1)) ───
+// Dlaždice mřížky 25 run: Kolekce, tah, runa dne a výběr v deníku mají tutéž. p = 'rb' (táhne se) nebo 'coll' (prohlíží se); vzhled je
+// v runar-reader.css jeden. Islandský význam pod jménem bez závorek; nejdelší má měkký rozdělovník, ať se láme mezi slovy, ne kdekoli.
+var _DELENI = { 'Hermannsandinn': 'Hermanns\u00ADandinn' };
+function runaDlazdiceHtml(r, p, bezVykladu) {
+  var d = rnSplit(r), rb = p === 'rb';
+  return runeSvg(r, { frame: true, cls: rb ? 'rb-svg' : 'coll-svg' }) + '<span class="' + (rb ? 'rb-n' : 'coll-name') + '">' + escapeHtml(d.name) + '</span>'
+    + (d.tr && !bezVykladu ? '<span class="' + (rb ? 'rb-t' : 'coll-tr') + '">' + escapeHtml(_DELENI[d.tr] || d.tr) + '</span>' : '');
+}
+// Hlavička obrazovky, jejímž tématem je runa sama (Kolekce, Life Rune, runa dne): velký kámen, pod ním jméno, islandsky i výklad jména.
+// o: nad = řádek nad kamenem · vyznamy = významy pod jménem (jen Kolekce, jinde je ukáže ťuknutí na kámen) · lore = id textu, ve kterém
+// ťuknutí na význam rozsvítí místo · jazyk = jazyk toho textu, když je jiný než jazyk appky (runar-rune-popup.js hledá slova v něm).
+function runaTemaHtml(r, o) {
+  o = o || {};
+  var d = rnSplit(r), kamen = runeSvg(r, { frame: true, cls: 'tema-kamen' });
+  return (o.nad ? '<div class="tema-nad">' + escapeHtml(o.nad) + '</div>' : '')
+    + (o.vyznamy ? kamen : '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r, o.jazyk)) + '" data-kw="' + escapeHtml(rk(r, o.jazyk)) + '"'
+      + (o.lore ? ' data-lore="' + o.lore + '"' : '') + '>' + kamen + '</span>')
+    + '<div class="tema-jmeno">' + escapeHtml(d.name) + '</div>' + (d.tr ? '<div class="tema-vyklad">' + escapeHtml(d.tr) + '</div>' : '')
+    + (o.vyznamy ? '<div class="tema-vyklad">' + escapeHtml(rk(r)) + '</div>' : '');
+}
+
 // ─── rworld() ─────────────────────────────────────────
 // Popis světa — obě řeči. Do 2026-08-13 tu byly JEN anglické, takže každý islandský
 // prompt nesl anglickou frázi (nalezl `scripts/utils/lint_prompts.js --lang`, 25 řádek).
@@ -1099,10 +1121,10 @@ function rworld(r, l) {
 function setText(id, v)   { const el = document.getElementById(id); if (el && v !== undefined) el.textContent = v; }
 
 // ─── setRuneText() ───────────────────────────────────
-// Popisek s runou na začátku („ᚠ DRAW YOUR RUNE“, „ᚲ LET THE RUNES DECIDE“, „ᚢ HEAR RÚNAR SPEAK“…) → runa jako NAŠE SVG (holá
+// Popisek s runou na začátku → runa jako NAŠE SVG; od 2026-12-27 jen ve shrine (v appce byla runa v tlačítku 4 až 6 px široká, pryč) (holá
 // linka), ne znak písma. KUKY 2026-10-10 (bod 11: „nahradit našimi glyfy“): Cormorant runy nemá, prohlížeč půjčil cizí písmo a runa
 // vypadala divně (§5: glyf jen z RUNE_SVGS). Kterou runu popisek nese, říká dál znak v UI_TEXT (jedno místo); barvu bere z textu
-// (.lbl-rune v CSS). ᚱ je značka Rúnara: od 2026-11-02 kresbou znackaSvg() (runar-znacka.js), ne holou linkou Raidho (§5).
+// (.lbl-rune ve stylech shrine). ᚱ je značka Rúnara: od 2026-11-02 kresbou znackaSvg() (runar-znacka.js), ne holou linkou Raidho (§5).
 // Bez runy na začátku = totéž co setText. Smoke ㉻ hlídá, že se klíče
 // s runou jinudy nesázejí.
 function setRuneText(idOrEl, v) {

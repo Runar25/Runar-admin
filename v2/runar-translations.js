@@ -162,12 +162,11 @@ const UI_TEXT = {
     ai_note:          'Rúnar is an AI. His readings are for reflection, not professional advice.',
     opt:              '(OPTIONAL)',
     begin_btn:        'BEGIN THE READING',
-    draw_lbl:         'ᚠ DRAW YOUR RUNE',
-    random_btn:       'ᚲ LET THE RUNES DECIDE',
+    draw_lbl:         'DRAW YOUR RUNE',
+    random_btn:       'LET THE RUNES DECIDE',
     rod_btn:          'RUNE OF THE DAY',   // runa dne (2026-11-15, runar-runa-dne.js)
     rod_sub:          'One rune for this day. Draw it with your own hand, or let the runes choose.',
     rod_about:        'Each morning one rune is waiting for you. Draw it with your own hand, or let the runes choose. It goes with you through the day and costs nothing. You can write down what stays with you.',   // záložka runy dne (2026-11-18, d9df437e)
-    rod_self:         'I DRAW THE RUNE',
     jtab_readings:    'READINGS',   // deník runy dne (2026-11-17, runar-runa-dne.js)
     rod_j_note_lbl:   'WHAT STAYED WITH YOU',
     rod_j_later_lbl:  'LOOKING BACK',
@@ -181,7 +180,6 @@ const UI_TEXT = {
     rod_push_body:    'A new day, a new rune.',   // 2026-12-06 owner: kratší, bez „It is waiting for you.“
     rod_push_test:    'SEND A TEST NOW (ADMIN)',
     rod_push_sent:    'Test sent.',
-    back_btn:         '← BACK',            // 2026-11-01: z karty tahu zpět na formulář
     speak_btn:        'HEAR RÚNAR SPEAK',
     begin_btn_visitor: 'DRAW A RUNE',        // 2026-10-10: návštěvník čtení nedostane — tlačítko ho neslibuje (_updateReadingForm); vráceno s formulářem návštěvníka
     speak_btn_visitor: 'DRAW THIS RUNE',     // 2026-10-10: návštěvník čtení nedostane — tlačítko tahu ho neslibuje (_updateReadingForm)
@@ -203,8 +201,8 @@ const UI_TEXT = {
     start_over:       'START OVER',
 
     // Voice
-    voice_btn:         'ᚢ HEAR RÚNAR SPEAK',
-    voice_btn_loading: 'ᚢ RÚNAR IS SPEAKING…',
+    voice_btn:         'HEAR RÚNAR SPEAK',
+    voice_btn_loading: 'RÚNAR IS SPEAKING…',
     voice_btn_regen:   'ᚢ REGENERATE VOICE',
     voice_btn_done:    '♪ RÚNAR HAS SPOKEN',
     aa_size: 'Text size', aa_line: 'Line spacing', aa_reset: 'Reset', aa_done: 'Done',   // „Aa“ (runar-pohyb.js, 2026-12-26)
@@ -256,7 +254,7 @@ const UI_TEXT = {
     delete_btn:         'DELETE',
     cancel_btn:         'CANCEL',
     deleting_btn:       'DELETING...',
-    j_back:             '‹ BACK',
+    j_back:             'BACK',   // ‹ BACK v řádku se šipkou, v celé appce jeden (2026-12-27); šipku kreslí SVG
     j_asked:            'YOU ASKED RÚNAR',
     journal_empty:      'No rune readings recorded yet.<br>Draw your first rune.',
     profile_load_err:   'Could not load your account details — check your connection and try again.',   // 2026-10-12: selhané načtení profilu (fetchUserProfile), vzor journal_load_err
@@ -265,7 +263,7 @@ const UI_TEXT = {
     life_rune_short:    'Life rune',
     // 2026-10-11: hlas čtení v deníku (owner „hear the reading by znělo líp“); tlačítko Kolekce z deníku pryč i s klíči jcard_audio_btn,
     // audio_loading/none/playing/error (owner: „ty mají být jen v kolekci“)
-    jcard_voice_btn:    'ᚢ HEAR THE READING',
+    jcard_voice_btn:    'HEAR THE READING',
     gift_card_btn:      '+ GET A {card}',
     become_rs_btn:      'BECOME A {tier} \u2192',   // {tier} = tierLabel('rune_seeker') velkými (tlacitkoNavstevnika, runar-utils.js); 2026-11-01 dřív natvrdo
     install_title:      'INSTALL R\u00daNAR',
@@ -323,7 +321,6 @@ const UI_TEXT = {
     life_rune_free:   'Free',
     tree_rs_balance:    'your rune readings:',
     tree_rs_free_line:  '{casts} available for regular draws',   // 2026-10-10: dřív natvrdo v runar-tree.js (ráčna ㉸)
-    tree_carry_life_rune: 'You carry the life rune {rune}',   // 2026-10-10: dřív natvrdo v runar-tree.js (isIs ? … — ㉸ alias neviděl)
     // 2026-10-12: + člen „the“ — „You carry life rune Fehu“ zní jako zkratka, ne věta (nález CODE-read při procházce appky)
     tree_name_label:    'NAME YOUR TREE',
     tree_hist_all:      'whole tree · {casts}',
@@ -578,7 +575,7 @@ const UI_TEXT = {
     visitor_join_note:  'As a <strong>{visitor}</strong>, you see which rune came to you. The reading itself opens with <strong>{tier}</strong> — {onboarding} when you join.<br><br>Meanwhile, the Runes Collection waits for you.',
     redeem_ok_msg:      '\u2746 {units} added{rune} \u2014 balance: {bal}',
     redeem_toast_msg:   '\u2746 {UNITS} ADDED',
-    redeem_card_code:   '\u16a0 ENTER {card} CODE',
+    redeem_card_code:   'ENTER {card} CODE',
     // 2026-10-09 (kontrola architektury, smoke \u3278): texty d\u0159\u00edv natvrdo v runar-auth.js / runar-tree.js \u2014 beze zm\u011bny zn\u011bn\u00ed.
     redeem_checking:      'Verifying code\u2026',
     redeem_err_not_found: 'Code not found.',
@@ -625,7 +622,6 @@ const UI_TEXT = {
     name_modal_skip:  'Continue without a name',
     name_modal_btn:   'LET THE RUNE READING BEGIN',
     name_modal_ph:    'Your name or nickname',
-    shrine_audio_lbl: "\u266a RUNE READING",   // 2026-09-28 report KUKY: je to jen rune reading (drive RUNAR'S TEACHING)
     coll_rune_lbl:    '\u2726 HOW R\u00daNAR SEES THE RUNE',   // nadpis textu runy v Kolekci (KUKY 2026-09-24)
     invalid_date:     'INVALID DATE',
     language_lbl:       'LANGUAGE',
@@ -781,12 +777,11 @@ const UI_TEXT = {
     ai_note:          'Rúnar er gervigreind. Lestrar hans eru til umhugsunar en ekki fagleg ráðgjöf.',
     opt:              '(VALKVÆTT)',
     begin_btn:        'HEFJA LESTURINN',
-    draw_lbl:         'ᚠ DRAGÐU RÚNINA ÞÍNA',
-    random_btn:       'ᚲ LÁTTU RÚNIRNAR VELJA',
+    draw_lbl:         'DRAGÐU RÚNINA ÞÍNA',
+    random_btn:       'LÁTTU RÚNIRNAR VELJA',
     rod_btn:          'RÚN DAGSINS',
     rod_sub:          'Ein rún fyrir þennan dag. Dragðu hana með eigin hendi eða láttu rúnirnar velja.',
     rod_about:        'Á hverjum morgni bíður þín ein rún. Dragðu hana með eigin hendi eða láttu rúnirnar velja. Hún fylgir þér út daginn og kostar ekkert. Þú getur skrifað niður það sem situr eftir.',
-    rod_self:         'ÉG DREG RÚNINA',
     jtab_readings:    'LESTRAR',
     rod_j_note_lbl:   'ÞAÐ SEM SAT EFTIR',
     rod_j_later_lbl:  'LITIÐ UM ÖXL',
@@ -800,7 +795,6 @@ const UI_TEXT = {
     rod_push_body:    'Nýr dagur, ný rún.',   // 2026-12-06 owner: „Nýr dagur, ný rún.“ (bez „Hún bíður þín.“)
     rod_push_test:    'SENDA PRUFU NÚNA (ADMIN)',
     rod_push_sent:    'Prufa send.',
-    back_btn:         '← TIL BAKA',        // 2026-11-01: „til baka“ korpus (běžné)
     speak_btn:        'HEYRA RÚNAR TALA',
     begin_btn_visitor: 'DRAGA RÚN',          // 2026-10-10: viz EN; „draga rún“ korpus 4× (jako DRAGA AÐRA RÚN)
     speak_btn_visitor: 'DRAGA ÞESSA RÚN',    // 2026-10-10: „draga þessa“ 928×, „þessa rún“ 6×
@@ -822,8 +816,8 @@ const UI_TEXT = {
     start_over:       'BYRJA AFTUR',
 
     // Voice
-    voice_btn:         'ᚢ HEYRA RÚNAR TALA',
-    voice_btn_loading: 'ᚢ RÚNAR TALAR…',
+    voice_btn:         'HEYRA RÚNAR TALA',
+    voice_btn_loading: 'RÚNAR TALAR…',
     voice_btn_regen:   'ᚢ ENDURGERA RÖDD',
     voice_btn_done:    '♪ RÚNAR HEFUR TALAÐ',
     aa_size: 'Leturstærð', aa_line: 'Línubil', aa_reset: 'Endurstilla', aa_done: 'Lokið',   // korpus 139×, 424×, 600×
@@ -876,14 +870,14 @@ const UI_TEXT = {
     delete_btn:         'EY\u00d0A',
     cancel_btn:         'H\u00c6TTA VI\u00d0',
     deleting_btn:       'EY\u00d0IR...',
-    j_back:             '‹ TIL BAKA',
+    j_back:             'TIL BAKA',
     j_asked:            'ÞÚ SPURÐIR RÚNAR',
     journal_empty:      'Engar skr\u00e1\u00f0ar sp\u00e1r enn.<br>Dragðu fyrstu r\u00fanina þ\u00edna.',
     profile_load_err:   'Ekki tókst að sækja upplýsingarnar þínar — athugaðu nettenginguna og reyndu aftur.',   // 2026-10-12: greynir, korpus („sækja upplýsingarnar“ 44), is-gpt-check OK
     profile_retry_btn:  'REYNDU AFTUR',   // „Reyna aftur.“ greynir nerozebral (E001); „reyndu aftur“ korpus 370
     journal_load_err:   'Ekki tókst að sækja spárnar þínar — athugaðu nettenginguna og reyndu aftur.',   // 2026-10-10: vzor err_save_failed; korpus viz runar-journal.js
     life_rune_short:    'L\u00edfsr\u00fan',
-    jcard_voice_btn:    'ᚢ HLUSTA Á LESTURINN',   // 2026-10-11: greynir + gpt-check OK, korpus „hlusta á lesturinn“ 17×
+    jcard_voice_btn:    'HLUSTA Á LESTURINN',   // 2026-10-11: greynir + gpt-check OK, korpus „hlusta á lesturinn“ 17×
     gift_card_btn:      '+ {card}',
     become_rs_btn:      'GERAST {tier} \u2192',   // {tier} 1. pád velkými (tlacitkoNavstevnika)
     install_title:      'SETJA INN R\u00daNAR',
@@ -939,7 +933,6 @@ const UI_TEXT = {
     life_rune_free:   'Fr\u00edtt',
     tree_rs_balance:    'spár:',
     tree_rs_free_line:  '{casts} fyrir venjulegar dregnar rúnir',   // 2026-10-10: viz EN; znění beze změny
-    tree_carry_life_rune: 'Þú ber lífsrún {rune}',   // 2026-10-10: viz EN; znění beze změny
     tree_name_label:    'NAFN TRÉSINS ÞÍNS',
     tree_hist_all:      'allt tréð · {casts}',
     tree_hist_at:       '{k}. spá af {n}',
@@ -1183,7 +1176,7 @@ const UI_TEXT = {
     visitor_join_note:  'Sem <strong>{visitor}</strong> sérðu hvaða rún kom til þín. Lesturinn sjálfur opnast með <strong>{tier_dat}</strong> — {onboarding} þegar þú skráir þig.<br><br>Á meðan bíður þín Safn rúna.',
     redeem_ok_msg:      '\u2746 {units} bætt við{rune} \u2014 staða: {bal}',
     redeem_toast_msg:   '\u2746 {UNITS} BÆTT VIÐ',
-    redeem_card_code:   'ᚠ SLÁÐU INN KÓÐANN Á {card}',   // 2026-10-11: dřív kalk „SLÁÐU INN {card} KÓÐA“; {card} = vl('card', lang, 'dat_def')
+    redeem_card_code:   'SLÁÐU INN KÓÐANN Á {card}',   // 2026-10-11: dřív kalk „SLÁÐU INN {card} KÓÐA“; {card} = vl('card', lang, 'dat_def')
     // 2026-10-09 (kontrola architektury, smoke ㉸): texty dřív natvrdo v runar-auth.js / runar-tree.js — beze změny znění.
     redeem_checking:      'Athuga kóða…',
     redeem_err_not_found: 'Kóði fannst ekki.',
@@ -1227,7 +1220,6 @@ const UI_TEXT = {
     name_modal_skip:  'Halda \u00e1fram \u00e1n nafns',
     name_modal_btn:   'L\u00c1TA SP\u00c1NA HEFJAST',
     name_modal_ph:    'Nafn \u00feitt e\u00f0a g\u00e6lunafn',
-    shrine_audio_lbl: '\u266a R\u00daNALESTUR',   // 2026-09-28 viz EN (drive RUNAR KENNIR)
     coll_rune_lbl:    '\u2726 HVERNIG R\u00daNAR S\u00c9R R\u00daNINA',
     invalid_date:     '\u00d3GILD DAGSETNING',
     language_lbl:       'TUNGUM\u00c1L',

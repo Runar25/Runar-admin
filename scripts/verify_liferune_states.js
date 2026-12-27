@@ -95,8 +95,8 @@ function stav(prihlasen, maDob, tier, L) {
   const g = (id) => (prvky[id] || mk(id));
   return {
     noDob: g('tree-no-dob').style.display, noDobText: String(g('tree-no-dob-text').textContent),
-    teaser: g('tree-rs-teaser').style.display, runa: String(g('tree-rune-name-teaser').textContent),
-    glyf: String(g('tree-rune-glyph-teaser').innerHTML), cta: g('tree-rs-cta-block').style.display,
+    teaser: g('tree-rs-teaser').style.display, runa: (/tema-jmeno">([^<]*)</.exec(String(g('tree-tema-teaser').innerHTML)) || [])[1] || '',
+    glyf: String(g('tree-tema-teaser').innerHTML), cta: g('tree-rs-cta-block').style.display,
     vyzva: String(g('tree-teaser-text').textContent), ttDisp: g('tree-teaser-text').style.display,
     vyzvaV: String(g('tree-visitor-txt').textContent),   // pozvánka návštěvníka v panelu .tier-notice (2026-11-01)
   };
@@ -397,7 +397,7 @@ if (rLife && rTree) {
   // Stavy, kterými `updateTreeTab()` přepíná životní runu. Kdyby některý skončil jinde,
   // záložka zůstane prázdná právě v tom stavu — a jen v něm, takže si toho nikdo nevšimne.
   const STAVY = ['tree-no-dob', 'tree-rs-teaser', 'tree-reveal-cta', 'tree-loading',
-                 'tree-reading-exists', 'tree-reading-text', 'tree-rune-name-exists',
+                 'tree-reading-exists', 'tree-reading-text', 'tree-tema', 'tree-tema-teaser', 'tree-tema-cta',
                  'tree-dob-btn', 'tree-reveal-btn', 'tree-rs-reveal-btn',
                  // rozbor jména (2026-09-11) — při psaní jsem ho omylem vložil ZA uzavírací
                  // značku panelu, tedy mimo něj. Proto je tady.
@@ -551,23 +551,23 @@ async function drat() {
   // Glyf životní runy nese popup data + cíl zvýraznění — v jazyce ULOŽENÉHO textu, ne UI.
   vm.runInContext('_lifeRuneText = "Gebo is the gift."; _lifeRuneLang = "en"; lang = "is";', S);
   Object.keys(prvky).forEach((k) => { prvky[k].style = {}; prvky[k].textContent = ''; prvky[k].innerHTML = ''; });
-  vm.runInContext('_showTreeReading(RUNES.find(r => r.n === "Gebo"), "Gebo", true)', S);
-  const gh = String((prvky['tree-rune-glyph-exists'] || mk('x')).innerHTML);
+  vm.runInContext('_showTreeReading(RUNES.find(r => r.n === "Gebo"), true)', S);
+  const gh = String((prvky['tree-tema'] || mk('x')).innerHTML);
   rekni(gh.indexOf('rlbl-glyph') !== -1 && gh.indexOf('data-lore="tree-reading-text"') !== -1,
         'glyf životní runy je klikací a míří na text čtení');
-  rekni(gh.indexOf('rlbl-stone') !== -1 && gh.indexOf('rune-svg-fl') === -1,
-        'glyf je KÁMEN jako u čtení, ne holá linka (KUKY 2026-09-14, mění §5)');
+  rekni(gh.indexOf('tema-kamen') !== -1 && gh.indexOf('rune-svg-fl') === -1 && gh.indexOf('tema-kamen') < gh.indexOf('tema-jmeno'),
+        'runa je velký KÁMEN a jméno stojí pod ním (KUKY 2026-09-14, od 2026-12-27 jako v Kolekci)');
   rekni(gh.indexOf('data-kw="gift, companionship') !== -1, 'klíče jdou v jazyce uloženého textu (EN text × IS UI)');
 
   // ADMIN reset tlačítko: adminovi se ukáže, ostatním ne (server má vlastní bránu z JWT).
   // 2026-09-25: přepínač čočky odešel — životní runa do čtení nezasahuje (KUKY); nic k ověření.
 
   vm.runInContext('isAdmin = function(){ return true; };', S);
-  vm.runInContext('_showTreeReading(RUNES.find(r => r.n === "Gebo"), "Gebo", false)', S);
+  vm.runInContext('_showTreeReading(RUNES.find(r => r.n === "Gebo"), false)', S);
   const rbA = prvky['tree-admin-reset'] || mk('x');
   rekni(rbA.style.display === '' && rbA.textContent.length > 3, 'admin vidí RESET tlačítko životní runy');
   vm.runInContext('isAdmin = function(){ return false; };', S);
-  vm.runInContext('_showTreeReading(RUNES.find(r => r.n === "Gebo"), "Gebo", false)', S);
+  vm.runInContext('_showTreeReading(RUNES.find(r => r.n === "Gebo"), false)', S);
   rekni((prvky['tree-admin-reset'] || mk('x')).style.display === 'none', 'ne-admin RESET tlačítko nevidí');
   vm.runInContext('_lifeRuneText = null; _lifeRuneLang = null; lang = "en";', S);
 }

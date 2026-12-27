@@ -138,24 +138,17 @@
   }
 
   function init() {
-    // 2026-10-21 (owner): „helper není průhledný při a po tom, co se rozzáří … jakmile na něj kliknu, tak už je průhledný“ — pravidlo
-    // #hb-btn.svice{opacity:1} pryč, svítí jen prstenec (sviceRing). „Problikne jako čtverec“: backdrop-filter u kulatého prvku
-    // Chromium při změně průhlednosti vykreslí krátce v obdélníku → pryč (pozadí .82 je skoro plné, rozmazání nebylo vidět);
-    // a bez šedého obdélníku po ťuknutí na dotykovém displeji (tap highlight).
+    // 2026-12-27 (DECISIONS 2026-12-27 (1)): „?“ stojí v řádku se šipkou vpravo, na místě „Aa“ (nikdy nejsou naráz), vzhled v runar-reader.css
+    // u .aa-btn. Do té doby plovoucí kruh vlevo dole, který ležel přes runy a volby čtení.
     var s = document.createElement("style");
     s.textContent =
-      "#hb-btn{position:fixed;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;" +
-      "background:rgba(14,22,34,.82);color:var(--gold,#FFBF00);border:1px solid var(--gold,#FFBF00);" +
-      "font-family:Cinzel,serif;font-size:19px;line-height:44px;text-align:center;cursor:pointer;" +
-      "z-index:99998;opacity:.55;-webkit-tap-highlight-color:transparent;transition:opacity .2s}" +
-      "@media (hover:hover){#hb-btn:hover{opacity:1}}#hb-btn:focus-visible,#hb-btn:active,#hb-btn.stisk{opacity:1}" +
       // 2026-11-19: popisek nápovědy — barvy panelu appky (ne žlutá bublina z 2026-10-19), přes obsah, kliky jím projdou
       "[data-hb-popis]{position:absolute;z-index:99997;background:var(--panel,#0d1220);color:var(--white,#F2F5F7);" +
       "border:1px solid rgba(255,191,0,.45);padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.45);" +
       "font-family:'Literata',Georgia,serif;font-size:15.5px;line-height:1.45;pointer-events:none;animation:hbPopis .25s ease}" +
       "@keyframes hbPopis{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}" +
       "@media (prefers-reduced-motion:reduce){[data-hb-popis]{animation:none}}";
-    // 2026-10-27 (hlášení c7ca6a41): na dotyku nebylo poznat ťuknutí — :active a .stisk (500 ms) dají tutéž odezvu jako hover.
+    // 2026-10-27 (hlášení c7ca6a41): na dotyku nebylo poznat ťuknutí — .stisk (500 ms).
     document.head.appendChild(s);
     btn = document.createElement("button");
     btn.id = "hb-btn"; btn.type = "button"; btn.textContent = "?";
@@ -163,7 +156,7 @@
     btn.setAttribute("aria-label", t("helper_btn"));
     btn.addEventListener("click", svitit);
     btn.addEventListener("click", function () { btn.classList.add("stisk"); setTimeout(function () { btn.classList.remove("stisk"); }, 500); });
-    document.body.appendChild(btn);
+    (document.getElementById("nav") || document.body).appendChild(btn);
     // Testovaci prusvit: ciste funkce bez UI (vzor _runePopKw v rune-popup).
     window._helperTest = { cile: CILE, svitit: svitit, viditelny: viditelny, rozsvit: rozsvit, zhasni: zhasni };
   }

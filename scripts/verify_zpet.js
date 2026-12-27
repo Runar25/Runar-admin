@@ -1,0 +1,189 @@
+// verify_zpet.js — ‹ BACK, tlačítko zpět telefonu a jednotná podoba run ve skutečném prohlížeči. Smoke ㋂.
+//
+// Proč (DECISIONS 2026-12-26 (7), 2026-12-27 (1); owner: „chtel bych ho videt porad … dostavame hloubeji a je potreba navrat … zkontrluj ze mame
+// vse stejne“): ‹ BACK stojí v řádku se šipkou všude, kde je člověk hlouběji, a tlačítko zpět telefonu dělá totéž. Rozbije-li se to potichu,
+// člověk uvízne v runě, zpět telefonu ho vyhodí z appky, nebo přijde o zaplacené čtení, od kterého odešel, zatímco se psalo.
+// Jak: Chrome bez okna, 360 × 640 s dotykem a 1280 × 720. Krok zpět telefonu = history.back() (vyvolá totéž popstate). Supabase blokovaná,
+// účet, čtení i runa dne podvržené jen v prohlížeči.
+// Neumí: gesto zpět na skutečném telefonu (to zkouší člověk) a vzhled proti modelu; hlídá jen rozměry, které zadání určilo.
+//   node scripts/verify_zpet.js
+'use strict';
+const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), cp = require('child_process');
+const ROOT = path.resolve(process.env.RUNAR_ROOT || path.join(__dirname, '..')).replace(/\\/g, '/');
+const TYPY = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png',
+  '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let fail = 0;
+const rekni = (ok, popis, info) => { if (ok) console.log('OK    ' + popis); else { fail++; console.log('FAIL  ' + popis + (info !== undefined ? ' — ' + (typeof info === 'string' ? info : JSON.stringify(info)) : '')); } };
+const srv = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  if (!f.startsWith(path.normalize(ROOT)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': TYPY[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' }); fs.createReadStream(f).pipe(res);
+});
+const TEXT = 'The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. '.repeat(3).trim();
+
+(async () => {
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const URL = 'http://127.0.0.1:' + srv.address().port + '/v2/runar-reader.html';
+  const EXE = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find((p) => fs.existsSync(p));
+  if (!EXE) { rekni(false, 'prohlížeč (Chrome/Edge) nenalezen'); srv.close(); process.exit(1); }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zpet-'));
+  const proc = cp.spawn(EXE, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
+  let poj = null;
+  try {
+    let dp = null; for (let i = 0; i < 100 && !dp; i++) { await sleep(100); try { dp = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split(/\r?\n/)[0]; } catch (e) {} }
+    const pg = (await (await fetch('http://127.0.0.1:' + dp + '/json/list')).json()).find((x) => x.type === 'page');
+    const ws = new WebSocket(pg.webSocketDebuggerUrl); await new Promise((ok, err) => { ws.onopen = ok; ws.onerror = err; });
+    let id = 0; const wait = {}, exc = [];
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && wait[d.id]) { wait[d.id](d); delete wait[d.id]; } else if (d.method === 'Runtime.exceptionThrown') exc.push(d.params.exceptionDetails); };
+    poj = require('./utils/prohlizec_pojistky').zabezpec({ ws, proc, jmeno: '‹ BACK a krok zpět', limitS: 150 });
+    const cmd = (method, params) => new Promise((ok) => { const i = ++id; wait[i] = ok; ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
+    const ev = async (e) => { const r = await cmd('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true, userGesture: true }); const x = r.result || {};
+      if (x.exceptionDetails) throw new Error(((x.exceptionDetails.exception || {}).description || x.exceptionDetails.text || '').slice(0, 200) + ' v: ' + e.slice(0, 90)); return (x.result || {}).value; };
+    const az = async (e, ms) => { for (let i = 0; i < (ms || 3000) / 50; i++) { if (await ev(e)) return true; await sleep(50); } return false; };
+    const klik = async (sel) => { await ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e || !e.getClientRects().length) throw new Error('není na co kliknout: ' + ${JSON.stringify(sel)});
+      const r = e.getBoundingClientRect(), n = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (r.top >= 0 && r.bottom <= innerHeight && n && !e.contains(n) && !n.contains(e)) throw new Error('na ' + ${JSON.stringify(sel)} + ' leží ' + (n.id || n.className)); e.click(); return 1; })()`); await sleep(60); };
+    const vidim = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; })()`);
+    const vlozeno = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= innerWidth + 1; })()`);
+    const klid = async () => { await sleep(80); await az('!_hist.uklid', 1500); await sleep(60); };   // úklid kroku v historii je opožděný
+    const jdi = async (o) => { await ev(`navJdi('${o}'); 1`); await az(`activeAppTab === '${o}' && !document.querySelector('.nav-vedle,.nav-jede')`, 2000); await klid(); };   // z nabídky: obrazovka přijede ze strany
+    const zpetTelefonu = async () => { await klid(); await ev('history.back(); 1'); await klid(); };
+    const sirka = (w, h, mobile) => cmd('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: !!mobile });
+    const PRIPRAV = `(() => { syncFreeBalance = loadJournal = fetchUserProfile = _loadServerLastImage = async function () {}; _rodSmi = _rodVidet = function () { return !!currentUser; }; _rodNacti = async function () {}; _rodPushNacti = function () {};
+      window.__odp = { text: ${JSON.stringify(TEXT)}, reading_id: 'x' }; window.__pust = null; window.__drz = false;
+      callProxy = function () { return window.__drz ? new Promise((ok) => { window.__pust = () => ok(window.__odp); }) : Promise.resolve(window.__odp); };
+      currentUser = { id: 'zpet', email: 'x@example.invalid' }; userTier = 'premium'; isTester = true; testerConsentAt = '2026-10-01'; userName = profileName = 'Kuky'; userCredits = 9; profileLoaded = true; updateAuthUI(); updateBanners(); updateUIText(); _rodTlacitko(); return 1; })()`;
+    const nabehla = async () => { if (!await az(`typeof navJdi === 'function' && document.readyState === 'complete' && !document.documentElement.classList.contains('uvod')`, 14000)) throw new Error('appka nenaběhla'); };
+    const nacti = async () => { await cmd('Page.navigate', { url: URL }); await sleep(150); await nabehla(); await ev(PRIPRAV); };
+    await cmd('Page.enable'); await cmd('Runtime.enable'); await sirka(360, 640, true); await cmd('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    await cmd('Page.addScriptToEvaluateOnNewDocument', { source: "try{localStorage.setItem('runar_wts_seen','1');localStorage.setItem('runar_nabidka_videl','1');localStorage.setItem('runar_lang','en');}catch(e){}" });
+    await nacti();
+
+    poj.krok('na obrazovkách samých');
+    const nahore = []; for (const o of ['runar', 'reading', 'journal', 'collection', 'liferune', 'runeday']) { await ev(`showAppTab('${o}'); 1`); await sleep(60); if (await vidim('#nav-back')) nahore.push(o); }
+    rekni(!nahore.length, 'na šesti obrazovkách samých ‹ BACK není', nahore);
+    await ev("showAppTab('reading'); 1"); await sleep(60);
+    rekni(await vlozeno('#hb-btn') && await ev(`(() => { const r = document.getElementById('hb-btn').getBoundingClientRect(); return r.right > innerWidth - 20 && r.top < 90 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2 + 6).id === 'hb-btn'; })()`), '„?“ stojí v řádku se šipkou vpravo a jde na něj ťuknout');
+
+    poj.krok('Kolekce');
+    await ev("showAppTab('collection'); 1"); await sleep(120); await ev('window.scrollTo(0, 160); 1'); await sleep(60);
+    const y0 = await ev('window.scrollY');
+    await klik('#coll-grid [data-rune="Tiwaz"]');
+    rekni(await vidim('#cd-tema') && !await vidim('#coll-grid') && await ev('window.scrollY') === 0, 'na telefonu ťuknutá runa zabere celou obrazovku a začíná nahoře');
+    rekni(await vidim('#nav-back') && await ev(`document.activeElement.id`) === 'nav-back', '‹ BACK se ukáže a drží zaměření');
+    const temaK = await ev(`(() => { const p = document.querySelector('#coll-detail'), k = document.querySelector('#cd-tema .tema-kamen').getBoundingClientRect(), j = document.querySelector('#cd-tema .tema-jmeno'), jr = j.getBoundingClientRect();
+      return [Math.round(k.width), j.textContent, jr.top > k.bottom, Math.abs(k.left + k.width / 2 - innerWidth / 2) < 2, p.querySelectorAll('.coll-rune-text p').length, getComputedStyle(p.querySelector('.coll-otazka')).fontStyle]; })()`);
+    rekni(temaK.join() === '104,Tiwaz,true,true,4,italic', 'otevřená runa: velký kámen uprostřed, jméno pod ním, čtyři odstavce, poslední je otázka', temaK);
+    await ev('window.scrollTo(0, 9999); 1'); await sleep(60);
+    rekni(await vlozeno('#nav-back') && await ev('window.scrollY') > 100, '‹ BACK je vidět i dole na stránce');
+    await klik('#cd-dalsi button:last-child'); rekni(await ev(`document.querySelector('#cd-tema .tema-jmeno').textContent`) === 'Berkana' && await ev('window.scrollY') === 0, 'další runa pod textem otevře sousední');
+    await klik('#nav-back'); await klid();
+    rekni(await vidim('#coll-grid') && !await vidim('#cd-tema') && !await vidim('#nav-back') && Math.abs(await ev('window.scrollY') - y0) < 2, '‹ BACK vrátí do mřížky na totéž místo', [await ev('window.scrollY'), y0]);
+    for (let i = 0; i < 2; i++) { await klik('#coll-grid [data-rune="Isa"]'); await zpetTelefonu();
+      rekni(await vidim('#coll-grid') && !await vidim('#cd-tema') && await ev('activeAppTab') === 'collection' && await ev('location.pathname').then((p) => /reader/.test(p)), 'tlačítko zpět telefonu runu zavře a appku nechá otevřenou (' + (i + 1) + '×)'); }
+    await klik('#coll-grid [data-rune="Isa"]'); await ev('openJourney(); 1'); await zpetTelefonu();
+    rekni(!await ev(`!!document.querySelector('.modal-overlay.open')`) && await vidim('#cd-tema'), 'krok zpět zavře nejdřív okno nad runou, runa zůstane');
+    await zpetTelefonu(); rekni(await vidim('#coll-grid'), 'další krok zpět vrátí do mřížky');
+    await klik('#coll-grid [data-rune="Isa"]'); await jdi('journal');
+    rekni(!await vidim('#nav-back') && await ev('!_hist.krok && !(history.state && history.state.hloub)'), 'odchod na jinou obrazovku krok navíc v historii uklidí');
+    await jdi('collection'); rekni(await vidim('#nav-back') && await vidim('#cd-tema'), 'po návratu na Kolekci je runa pořád otevřená a ‹ BACK s ní');
+    await ev("navJdi('collection'); 1"); await klid(); rekni(await vidim('#coll-grid') && !await vidim('#nav-back'), 'ťuknutí na RUNES COLLECTION v nabídce otevřenou runu zavře');
+    await ev(`collAudioMap = { Isa: { en: [{ text: 'spoken words', audio_url: 'data:audio/mpeg;base64,' }] } }; _collNacteno = true; 1`); await klik('#coll-grid [data-rune="Isa"]');
+    const h1 = await ev(`[document.getElementById('cd-audio-player').innerHTML, document.getElementById('cd-audio-text').textContent].join('')`); const h0 = await vidim('#cd-voice-btn'); await klik('#cd-voice-btn');
+    rekni(h0 && h1 === '' && await vidim('#cd-audio-player .svp') && await ev(`document.getElementById('cd-audio-text').textContent`) === 'spoken words' && !await vidim('#cd-voice-btn'), 'hlas runy: napřed jen tlačítko, přehrávač a mluvený text až po ťuknutí', [h0, h1]);
+    await klik('#nav-back'); rekni(await ev(`document.getElementById('cd-audio-player').innerHTML === ''`), '‹ BACK hlas runy zastaví'); await klid();
+    await ev("currentUser = null; userTier = 'free_trial'; updateAuthUI(); _kresliKolekci(); 1"); await klik('#coll-grid [data-rune="Fehu"]');
+    const sous = await ev(`[...document.querySelectorAll('#cd-dalsi button')].map((b) => b.textContent.replace(/[‹›\\s]/g, '')).join()`); rekni(sous === 'Sowilo,Ansuz' || sous === 'Tiwaz,Ansuz', 'návštěvníka předchozí a další vede jen po odemčených runách', sous);
+    await klik('#nav-back'); await klid(); await ev(PRIPRAV);
+
+    poj.krok('tah a čtení');
+    await ev("showAppTab('reading'); resetReader(); _readingMode = 'mine'; document.getElementById('r-question').value = ''; document.querySelector('#reader-setup .pill').click(); startReading(); 1"); await sleep(80);
+    rekni(await vidim('#nav-back') && await ev(`document.querySelectorAll('#reader-grid .rb').length`) === 25 && !await ev(`!!document.getElementById('btn-zpet')`), 'v tahu je ‹ BACK v řádku a druhé tlačítko zpět pod mřížkou není');
+    await klik('#reader-grid .rb:nth-child(3)'); await zpetTelefonu();
+    rekni(await vidim('#reader-setup') && !await vidim('#reader-grid') && await ev(`!!document.querySelector('#reader-setup .pill.on, #reader-setup .pill.sel, #reader-setup .pill.active')`), 'krok zpět z tahu ukáže formulář s vyplněnými volbami');
+    await ev('startReading(); 1'); await sleep(60);
+    rekni(await ev(`document.getElementById('reader-rune-info').textContent === '' && document.getElementById('btn-speak').disabled && !document.querySelector('#reader-grid .rb.on')`), 'nový tah začíná bez runy z minula');
+    await klik('#reader-grid .rb:nth-child(3)'); await ev('readRune(); 1'); await az(`document.getElementById('out-short').textContent.replace(/\\s+/g, ' ').trim().length >= ${TEXT.length - 5}`, 15000); await az('!_cteniBezi', 3000);
+    rekni(await vidim('#reader-output') && await vidim('#nav-back'), 'u hotového čtení je ‹ BACK');
+    await klik('#nav-back'); await klid();
+    rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), '‹ BACK z hotového čtení vede na formulář');
+
+    poj.krok('čtení, od kterého člověk odešel');
+    await ev('window.__drz = true; startReading(); 1'); await sleep(50); await klik('#reader-grid .rb:nth-child(5)'); await ev('readRune(); 1'); await az('!!window.__pust', 3000);
+    await klik('#nav-back'); await klid(); const odl = await vidim('#reader-setup');
+    await ev('window.__pust(); window.__drz = false; window.__pust = null; 1'); await az('!_cteniBezi', 15000); await sleep(100);
+    rekni(odl && await vidim('#reader-output') && await ev(`document.getElementById('out-short').textContent.replace(/\\s+/g, ' ').trim().length`) >= TEXT.length - 5, 'čtení, od kterého člověk odešel ‹ BACK, zatímco se psalo, se po dopsání samo ukáže celé');
+    await klik('#nav-back'); await klid();
+    await ev(`window.__drz = true; startReading(); 1`); await sleep(50); await klik('#reader-grid .rb:nth-child(5)'); await ev('readRune(); 1'); await az('!!window.__pust', 3000); await klik('#nav-back');
+    await ev('startReading(); 1'); await sleep(60); const zpetKCteni = await vidim('#reader-output') && !await vidim('#reader-grid'); await klik('#nav-back');
+    rekni(zpetKCteni, 'BEGIN THE READING, zatímco se předchozí čtení píše, vrátí k němu a nezačne druhé');
+    await ev(`const o = window.__odp; window.__odp = { error: 'server' }; window.__pust(); window.__drz = false; window.__pust = null; setTimeout(() => { window.__odp = o; }, 400); 1`); await az('!_cteniBezi', 6000); await sleep(450); await klid();
+    rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), 'když se odložené čtení nepovede, zůstane formulář');
+
+    poj.krok('runa dne');
+    await ev("showAppTab('runar'); 1"); await sleep(60); await klik('#rod-btn'); await sleep(80);
+    rekni(await ev('activeAppTab') === 'runeday' && await ev(`document.querySelectorAll('#rod-grid .rb').length`) === 25 && await vidim('#rod-grid') && await vidim('#nav-back') && !await ev(`!!document.querySelector('.modal-overlay.open')`), 'tlačítko u Rúnara otevře tah runy dne na obrazovce, ne v okně');
+    await ev("setLang('is'); 1"); await sleep(120); rekni(await ev(`document.querySelector('#rod-grid .rb:nth-child(3) .rb-n').textContent`) === 'Þurs' && await vidim('#rod-grid'), 'přepnutí jazyka uprostřed tahu přepíše jména run'); await ev("setLang('en'); 1"); await sleep(80);
+    await zpetTelefonu(); rekni(await vidim('#rod-pane-btn') && !await vidim('#rod-grid') && !await vidim('#nav-back'), 'krok zpět z tahu runy dne vrátí na její úvod');
+    await klik('#rod-pane-btn'); await ev(`window.__odp = { error: 'server' }; 1`); await klik('#rod-grid .rb:nth-child(6)'); await sleep(120);
+    rekni(await vidim('#rod-pane-btn') && (await ev(`document.getElementById('rod-err').textContent`)).length > 5 && !await ev('_rodBezi'), 'když se runa dne nepovede, je tu hláška a jde to zkusit znovu');
+    await klik('#rod-pane-btn'); await ev(`window.__odp = { text: ${JSON.stringify(TEXT)}, rune: 'Kenaz', reading_id: 'x' }; 1`); await klik('#rod-grid .rb:nth-child(6)'); await sleep(200);
+    const rod = await ev(`[...document.querySelectorAll('#rod-result .tema-jmeno')].map((e) => e.textContent).join() + ' ' + Math.round((document.querySelector('#rod-result .tema-kamen') || { getBoundingClientRect: () => ({}) }).getBoundingClientRect().width)`);
+    rekni(rod === 'Kenaz 104' && !await vidim('#rod-about') && !await vidim('#nav-back') && await vidim('#rod-result'), 'text runy dne: velký kámen, jméno pod ním, úvod ani ‹ BACK tu nejsou', rod);
+
+    poj.krok('stejné kameny');
+    const kam = {}; const sir = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return e && e.getClientRects().length ? Math.round(e.getBoundingClientRect().width) : 0; })()`);
+    const ram = (sel) => ev(`(() => { const s = getComputedStyle(document.querySelector(${JSON.stringify(sel)})); return s.borderTopWidth + s.backgroundColor + s.boxShadow; })()`);
+    await ev("showAppTab('collection'); 1"); await sleep(80); kam.kolekce = await sir('#coll-grid .coll-svg'); const r1 = await ram('#coll-grid .coll-cell');
+    await ev("showAppTab('reading'); resetReader(); startReading(); 1"); await sleep(80); kam.tah = await sir('#reader-grid .rb-svg'); const r2 = await ram('#reader-grid .rb'); await ev('resetReader(); 1');
+    await ev(`readerUser.d = 5; readerUser.m = 5; _lifeRuneText = 'Text.'; _lifeRuneLang = 'en'; showAppTab('liferune'); updateTreeTab(); 1`); await sleep(80); kam.zivotni = await sir('#tree-tema .tema-kamen');
+    await ev(`_lifeRuneText = ''; updateTreeTab(); 1`); kam.pred = await sir('#tree-tema-cta .tema-kamen');
+    rekni(JSON.stringify(kam) === '{"kolekce":50,"tah":50,"zivotni":104,"pred":104}' && r1 === r2 && r1 === '0pxrgba(0, 0, 0, 0)none', 'kámen v mřížkách 50 px bez rámečku, kámen jako téma 104 px, všude stejně', [kam, r1, r2]);
+
+    poj.krok('dlouhé okno');
+    await ev("openJourney(); document.querySelector('.modal-overlay.open .modal').scrollTop = 500; 1"); await sleep(80);
+    const okno = await ev(`(() => { const m = document.querySelector('.modal-overlay.open .modal'), x = m.querySelector('.modal-close'), r = x.getBoundingClientRect(), n = document.elementFromPoint(r.left + 22, r.top + 22); return [m.scrollTop > 50, r.top >= m.getBoundingClientRect().top - 1, r.top < m.getBoundingClientRect().top + 40, x === n || x.contains(n), m.scrollWidth <= m.clientWidth]; })()`);
+    rekni(okno.every(Boolean), 'křížek dlouhého okna drží v rohu i po sjetí dolů a okno nejde posouvat do stran', okno); await ev("document.querySelector('.modal-overlay.open .modal-close').click(); 1"); await sleep(80);
+
+    poj.krok('obnovení stránky v hloubce');
+    await ev("showAppTab('collection'); 1"); await sleep(60); await klik('#coll-grid [data-rune="Isa"]'); await klid(); const st = await ev('!!(history.state && history.state.hloub)');
+    await cmd('Page.reload'); await sleep(200); await nabehla(); await klid();
+    rekni(st && await ev('!(history.state && history.state.hloub) && !_hist.krok') && !await vidim('#nav-back'), 'obnovení stránky u otevřené runy po sobě nenechá krok navíc');
+
+    poj.krok('nápověda a zásady');
+    await ev(PRIPRAV); const cteni = await ev(`(() => { const e = document.createElement('div'); e.className = 'out-txt'; document.body.appendChild(e); const s = getComputedStyle(e), v = s.fontSize + s.color + s.lineHeight; e.remove(); return v; })()`);
+    for (const [str, sel] of [['runar-help.html', '#s1-body'], ['runar-privacy.html', '#s1-body']]) {
+      await ev(`location.href = '${str}'; 1`); await az(`/${str}/.test(location.pathname) && document.readyState === 'complete' && !!document.querySelector('.nav-back')`, 8000); await sleep(150);
+      const s = await ev(`(() => { const s = getComputedStyle(document.querySelector('${sel}')); window.scrollTo(0, 900); return s.fontSize + s.color + s.lineHeight; })()`);
+      rekni(s === cteni && await vlozeno('.nav-back') && await ev('document.documentElement.scrollWidth <= innerWidth'), str + ': text jako čtení a ‹ BACK drží nahoře', [s, cteni]);
+      await klik('.nav-back'); rekni(await az(`/runar-reader/.test(location.pathname) && document.readyState === 'complete'`, 8000), str + ': ‹ BACK vrátí, odkud člověk přišel'); await nabehla();
+    }
+
+    poj.krok('počítač');
+    await cmd('Emulation.setTouchEmulationEnabled', { enabled: false }); await sirka(1280, 720); await nacti();
+    await ev("showAppTab('collection'); 1"); await sleep(120); await klik('#coll-grid [data-rune="Isa"]');
+    rekni(await vidim('#coll-grid') && await vidim('#cd-tema') && !await vidim('#nav-back'), 'na počítači je runa vedle mřížky a ‹ BACK není');
+    await sirka(700, 720); await sleep(150); rekni(await vidim('#nav-back') && !await vidim('#coll-grid') && await vidim('#cd-tema'), 'po zúžení okna je otevřená runa přes celou obrazovku a ‹ BACK se objeví');
+    await sirka(1280, 720); await sleep(150); rekni(!await vidim('#nav-back') && await vidim('#coll-grid'), 'po rozšíření zpátky vedle sebe'); await klid();
+    await ev("showAppTab('reading'); 1"); await sleep(80); const n0 = await ev(`(() => { const r = document.getElementById('nav-sipka').getBoundingClientRect(); return r.left + r.width / 2; })()`);
+    await ev('resetReader(); startReading(); 1'); await sleep(80);
+    const n1 = await ev(`(() => { const r = document.getElementById('nav-sipka').getBoundingClientRect(), b = document.getElementById('nav-back').getBoundingClientRect(); return [r.left + r.width / 2, r.left - b.right, !document.getElementById('nav-dal').getClientRects().length]; })()`);
+    rekni(Math.abs(n1[0] - n0) < 2 && n1[1] >= 0 && n1[1] < 60 && n1[2], '‹ BACK je na počítači hned vlevo od názvu, název se nehne a ‹ › zmizí', [n0, n1]);
+    await ev('navPripni(); 1'); await sleep(150);
+    const pn = await ev(`(() => { const b = document.getElementById('nav-back').getBoundingClientRect(), n = document.getElementById('nav-nab').getBoundingClientRect(), p = [...document.querySelectorAll('.nav-polozka')].filter((e) => e.getClientRects().length)[0].getBoundingClientRect(); return [b.top >= n.top - 1, b.bottom <= n.bottom + 1, b.right < p.left, b.left < 60]; })()`);
+    rekni(await vidim('#nav-back') && pn.every(Boolean), 's připnutou nabídkou stojí ‹ BACK na jejím levém kraji', pn);
+    await klik('#nav-back'); await klid(); rekni(await vidim('#reader-setup'), 'a vede zpátky');
+
+    rekni(!exc.length, 'bez chyb JS', exc.map((x) => (x.exception && x.exception.description || x.text || '').split('\n')[0]).join(' | ').slice(0, 300));
+  } catch (e) { rekni(false, 'kontrola se nedokončila', String(e && e.message || e).slice(0, 260)); }
+  const dialogy = poj ? poj.hotovo() : [];
+  if (dialogy.length) rekni(false, 'stránka otevřela dialog', dialogy.join(' · '));
+  try { proc.kill(); } catch (e) {}
+  srv.close();
+  setTimeout(() => {
+    try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
+    console.log(fail ? 'FAIL  ‹ BACK a krok zpět: ' + fail + ' selhalo' : 'OK    ‹ BACK, krok zpět telefonu a jednotné runy fungují (telefon i počítač)');
+    process.exit(fail ? 1 : 0);
+  }, 300);
+})();

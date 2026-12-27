@@ -12,97 +12,52 @@
 <link rel="stylesheet" href="runar-reader.css">
 <style>
 /* Barvy, písmo a pozadí nese runar-reader.css (2026-12-24, owner „ano, oprav všech šest věcí“): do té doby tu byla vlastní kopie :root
-   a slabší pozadí, které se od appky rozešlo (§18). Tady jen to, co má stránka jinak — proto se načítá PŘED tímhle blokem. */
-body{padding-top:56px;}
-
-/* TOPBAR */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,12,18,0.96);border-bottom:1px solid rgba(46,74,112,0.4);backdrop-filter:blur(16px);}
-.topbar-inner{max-width:760px;margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;}
-.brand{cursor:default;}   /* tady to není odkaz */
-/* 2026-10-12 (owner „ano“): průhlednost zvednuta, ať text drží 4,5 : 1 (WCAG); dřív 3,4–3,6 : 1. Hlídá smoke ㊽. */
-.topbar-sub{font-family:'Cinzel',serif;font-size:0.58em;letter-spacing:2px;color:var(--muted);opacity:0.75;}
-.back-btn{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2px;color:var(--gold);opacity:0.7;text-decoration:none;transition:opacity 0.2s;padding:6px 14px;border:1px solid rgba(255,191,0,0.3);}
-.back-btn:hover{opacity:1;}
-
-/* LANG TOGGLE */
-
-/* CONTENT */
-.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:40px 24px 100px;}
-
-/* HERO */
-.help-hero{text-align:center;padding:40px 0 48px;border-bottom:1px solid rgba(46,74,112,0.3);margin-bottom:48px;}
-.help-rune{font-size:3em;color:var(--gold);opacity:0.55;margin-bottom:20px;line-height:1;}
-.help-title{font-family:'Cinzel',serif;font-size:1.6em;letter-spacing:4px;color:var(--white);font-weight:400;margin-bottom:16px;}
-.help-sub{font-size:1.15em;font-style:italic;color:var(--muted);line-height:1.8;max-width:500px;margin:0 auto;}
-
-/* SECTIONS */
-.help-section{margin-bottom:48px;}
-.help-section-label{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:4px;color:var(--gold);opacity:0.6;margin-bottom:24px;padding-bottom:10px;border-bottom:1px solid rgba(255,191,0,0.12);}
-.help-block{margin-bottom:32px;}
-.help-block-title{font-family:'Cinzel',serif;font-size:0.78em;letter-spacing:2.5px;color:var(--white);margin-bottom:12px;opacity:0.9;}
-.help-block-body{font-size:1.05em;line-height:1.9;color:var(--muted);}
-.help-block-body p{margin-bottom:12px;}
-.help-block-body p:last-child{margin-bottom:0;}
-.help-block-body strong{color:var(--white);font-style:normal;font-weight:400;}
-.help-block-body em{color:var(--gold);font-style:normal;opacity:0.85;}
+   a slabší pozadí, které se od appky rozešlo (§18). 2026-12-27 i lišta, nadpisy a text (.strana). Tady jen to, co má stránka navíc — proto se načítá PŘED tímhle blokem. */
 .help-block-body ul{padding-left:20px;margin-top:8px;}
 .help-block-body li{margin-bottom:8px;}
 
 /* DATA TABLE */
 .data-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.9em;}
 .data-table th{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:2px;color:var(--gold);opacity:0.6;padding:10px 12px;text-align:left;border-bottom:1px solid rgba(46,74,112,0.4);}
-.data-table td{padding:12px;border-bottom:1px solid rgba(46,74,112,0.2);color:var(--muted);vertical-align:top;line-height:1.6;}
+.data-table td{padding:12px;border-bottom:1px solid rgba(46,74,112,0.2);color:var(--read);vertical-align:top;line-height:1.6;}
 /* 2026-12-24: 1. sloupec se láme — s nowrap roztáhl stránku na počítači na 1 747 px (IS 2 468) a PROČ a JAK DLOUHO byly mimo obraz. */
 .data-table td:first-child{font-family:'Cinzel',serif;font-size:0.7em;letter-spacing:1.5px;color:var(--white);width:32%;line-height:1.7;}
 .data-table tr:last-child td{border-bottom:none;}
 
 /* RIGHTS LIST */
 .rights-list{list-style:none;padding:0;margin-top:8px;}
-.rights-list li{padding:14px 0;border-bottom:1px solid rgba(46,74,112,0.2);display:flex;gap:14px;align-items:flex-start;font-size:1.05em;line-height:1.8;color:var(--muted);}
+.rights-list li{padding:14px 0;border-bottom:1px solid rgba(46,74,112,0.2);display:flex;gap:14px;align-items:flex-start;font-size:var(--read-size);line-height:var(--read-line);color:var(--read);}
 .rights-list li:last-child{border-bottom:none;}
 .rights-list .right-name{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2px;color:var(--gold);opacity:0.85;white-space:nowrap;padding-top:4px;min-width:110px;}
 
-/* CONTACT */
-.contact-card{background:var(--card);border:1px solid rgba(255,191,0,0.15);padding:28px 24px;text-align:center;}
-.contact-card-lbl{font-family:'Cinzel',serif;font-size:0.62em;letter-spacing:3px;color:var(--gold);opacity:0.6;margin-bottom:14px;}
-.contact-card-text{font-size:1em;font-style:italic;color:var(--muted);line-height:1.8;margin-bottom:16px;}
-.contact-card a{color:var(--gold);opacity:0.85;text-decoration:none;}
-.contact-card a:hover{opacity:1;}
 
 /* UPDATED DATE */
 /* 2026-10-11 bez opacity 0.4: vycházelo 2,14 : 1, pod --dim, které §5 na text zakazuje (našla kontrola ㊽); vzor .credit-note v appce. */
 .updated{font-family:'Cinzel',serif;font-size:0.6em;letter-spacing:2px;color:var(--muted);text-align:center;margin-top:48px;}
 
 @media(max-width:600px){
-  .topbar-inner{padding:12px 18px;}
-  .app{padding:28px 18px 80px;}
-  .help-title{font-size:1.3em;}
   .data-table{font-size:0.82em;}
   /* 2026-10-28 (hlášení 8a6f3ff6): na telefonu se tři sloupce nevejdou (nowrap 1. sloupce roztáhl tabulku na 1 300 px, IS 1 900) — řádek
-     je blok: CO nahoře, pod ním PROČ a JAK DLOUHO se štítkem ze záhlaví (data-l, plní JS). Lišta: menší odsazení, ať se vejde ← TIL BAKA. */
+     je blok: CO nahoře, pod ním PROČ a JAK DLOUHO se štítkem ze záhlaví (data-l, plní JS). */
   .data-table thead{display:none;}
   .data-table,.data-table tbody,.data-table tr,.data-table td{display:block;width:100%;}
   .data-table tr{padding:12px 0;border-bottom:1px solid rgba(46,74,112,0.2);}
   .data-table td{padding:3px 0;border-bottom:none;}
   .data-table td:first-child{width:100%;line-height:1.6;padding-bottom:6px;}
   .data-table td[data-l]::before{content:attr(data-l);display:block;font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:2px;color:var(--gold);opacity:0.6;}
-  .back-btn{padding:6px 10px;letter-spacing:1px;}
   .rights-list .right-name{min-width:80px;}
 }
 </style>
 </head>
-<body>
+<body class="strana">
 
 <header class="topbar">
-  <div class="topbar-inner">
-    <div style="display:flex;align-items:center;gap:16px;">
-      <div>
-        <div class="brand">RÚNAR</div>
-        <div class="topbar-sub" id="tp-sub">PRIVACY POLICY</div>
-      </div>
-      <!-- 2026-10-28 (owner): bez přepínače jazyka — stránka je v jazyce appky (runar_lang) -->
-    </div>
-    <a class="back-btn" href="runar-reader.html" id="back-btn">← BACK</a>
+  <div class="topbar-inner"><div class="brand">RÚNAR</div></div>
+  <!-- 2026-12-27: řádek jako v appce. ‹ BACK vede, odkud člověk přišel; kdo otevřel stránku přímo, do appky.
+       2026-10-28 (owner): bez přepínače jazyka — stránka je v jazyce appky (runar_lang) -->
+  <div class="nav-rada">
+    <a class="nav-back" href="runar-reader.html" onclick="if (document.referrer && history.length > 1) { history.back(); return false; }"><svg viewBox="0 0 6 11" aria-hidden="true" focusable="false"><path d="M5 1L1 5.5L5 10"/></svg><span id="back-btn">BACK</span></a>
+    <span class="strana-nazev" id="tp-sub">PRIVACY POLICY</span>
   </div>
 </header>
 
@@ -253,7 +208,7 @@ body{padding-top:56px;}
 const C = {
   en: {
     tpSub:    'PRIVACY POLICY',
-    backBtn:  '← BACK',
+    backBtn:  'BACK',
     hTitle:   'WHAT RÚNAR REMEMBERS',
     hSub:     'Some things must be spoken plainly. This is our promise to you — what we know, why we know it, and how to ask us to forget.',
 
@@ -389,7 +344,7 @@ const C = {
 
   is: {
     tpSub:    'PERSÓNUVERNDARSTEFNA',
-    backBtn:  '← TIL BAKA',
+    backBtn:  'TIL BAKA',
     hTitle:   'HVAÐ RÚNAR MAN',
     hSub:     'Sumt verður að segja beint frá. Þetta er loforð okkar til þín — hvað við vitum, hvers vegna við vitum það, og hvernig þú getur beðið okkur um að gleyma.',
 

@@ -196,8 +196,8 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     await mys('#atab-liferune'); const obsah = await ev(`(() => { const p = document.getElementById('apane-liferune'), t = [...p.querySelectorAll('*')].find((e) => e.children.length === 0 && e.textContent.trim() && e.getClientRects().length); return t ? Math.round(t.getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom) : -999; })()`);
     rekni(await kde() === 'liferune' && obsah >= 0, 'obsah začíná pod připnutou nabídkou', String(obsah));
     await mys('#atab-collection'); await sleep(200);
-    const dve = await ev(`(() => { const g = document.getElementById('coll-grid').getBoundingClientRect(), d = document.getElementById('coll-detail').getBoundingClientRect(), b = [...document.querySelectorAll('.coll-cell *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth); return [d.width > 400, d.left >= g.right, Math.abs(d.top - g.top) < 2, d.right <= innerWidth, document.getElementById('cd-name-en').textContent, b.length]; })()`);
-    await mys('.coll-cell[data-rune="Isa"]'); const isa = await ev(`document.getElementById('cd-name-en').textContent`);
+    const dve = await ev(`(() => { const g = document.getElementById('coll-grid').getBoundingClientRect(), d = document.getElementById('coll-detail').getBoundingClientRect(), b = [...document.querySelectorAll('.coll-cell *')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth); return [d.width > 400, d.left >= g.right, Math.abs(d.top - g.top) < 2, d.right <= innerWidth, document.querySelector('#cd-tema .tema-jmeno').textContent, b.length]; })()`);
+    await mys('.coll-cell[data-rune="Isa"]'); const isa = await ev(`document.querySelector('#cd-tema .tema-jmeno').textContent`);
     rekni(dve.slice(0, 4).every(Boolean) && dve[4] === 'Fehu' && dve[5] === 0 && isa === 'Isa', 'Kolekce na počítači: runy vlevo, vysvětlení vpravo, napoprvé otevřená první runa', JSON.stringify(dve) + ' ' + isa);
 
     rekni(!exc.length, 'bez chyb JS', exc.map((x) => (x.exception && x.exception.description || x.text || '').split('\n')[0]).join(' | ').slice(0, 300));

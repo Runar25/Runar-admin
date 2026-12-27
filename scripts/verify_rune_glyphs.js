@@ -11,7 +11,8 @@
 //  3. Runa skládaná do textu z dat runy (`${r.g}`, `+ r.g`, `textContent = r.g`) bez runeSvg / setRuneText — v JS readeru, adminů i shrine.
 //     A runa z DB (`esc(r.rune_glyph)`, `${e.rune_glyph}`): smí být jen záloha pro runu, kterou RUNES nezná — runeSvg musí stát na témž
 //     nebo do dvou řádků níž (vzor deníku). Tak se schovávala v prohlížeči čtení ve shrine (do 2026-10-11).
-//  4. Shrine nenačítá runar-reader.css, a tak nese ZRCADLO tří pravidel .lbl-rune (velikost runy v popisku). Rozejdou-li se, FAIL (§20).
+//  4. Runu v popisku má od 2026-12-27 jen shrine (v appce šla sotva poznat a odešla, DECISIONS 2026-12-27 (1)); velikost a barvu jí dávají
+//     tři pravidla .lbl-rune v jeho <style>. Chybí-li některé nebo je runa vyšší než písmo, FAIL.
 // Shrine a jeho skripty od 2026-10-11 (do té doby „Mimo: shrine — popisky teach_* a hlas tam runu písmem zatím mají“; BACKLOG „Journal
 // SPREAD historie … zbývá: shrine obchází runeSvg“, owner „jeď ty tři chyby“). Prompty (runar-character.js) nehlídá — runa v textu pro model
 // je správně. Neumí: volání rozdělené na víc řádků (setRuneText( na jednom, t('x') na dalším) — dnes žádné není.
@@ -85,14 +86,14 @@ function kontrolaHtml(src, soubor) {
   return chyby;
 }
 
-// Zrcadlo .lbl-rune: tatáž tři pravidla v runar-reader.css a ve shrine, bajt po bajtu (konce řádků sjednocené).
-const ZRCADLO = ['.lbl-rune{', '.lbl-rune .rune-svg{', '.lbl-rune .rune-svg path{'];
-function kontrolaZrcadla(css, shrine) {
-  const pravidla = (src) => { const t = '\n' + src.replace(/\r\n/g, '\n');
-    return ZRCADLO.map((sel) => { const i = t.indexOf('\n' + sel); return i < 0 ? null : t.slice(i + 1, t.indexOf('}', i) + 1); }); };
-  const a = pravidla(css), b = pravidla(shrine);
-  const zle = ZRCADLO.filter((sel, k) => a[k] === null || a[k] !== b[k]);
-  return zle.length ? ['runar-shrine.html: zrcadlo ' + zle.join(' · ') + ' se rozešlo s runar-reader.css (nebo chybí) — zkopíruj pravidlo z CSS'] : [];
+// Runa v popisku ve shrine (setRuneText): pravidla .lbl-rune na místě a výška runy pod 1em (vyšší runa rozhodí řádek tlačítka).
+const POPISEK = ['.lbl-rune{', '.lbl-rune .rune-svg{', '.lbl-rune .rune-svg path{'];
+function kontrolaPopisku(shrine) {
+  const t = '\n' + shrine.replace(/\r\n/g, '\n');
+  const zle = POPISEK.filter((sel) => t.indexOf('\n' + sel) < 0);
+  const v = /\n\.lbl-rune \.rune-svg\{[^}]*height:([\d.]+)em/.exec(t);
+  if (!zle.length && !(v && +v[1] <= 1)) zle.push('výška runy v popisku má být do 1em');
+  return zle.length ? ['runar-shrine.html: ' + zle.join(' · ') + ' — runa v popisku (setRuneText) nemá správnou velikost'] : [];
 }
 
 if (process.argv.includes('--test')) {
@@ -123,9 +124,9 @@ if (process.argv.includes('--test')) {
     ['dyn: porovnání x.g === g projde', kontrolaDyn("  if (x.g === g) return x;", 'a.js').length === 0],
     ['dyn: esc(r.rune_glyph) bez runeSvg padne', kontrolaDyn("  var glyph = esc(r.rune_glyph || 'x');", 'a.js').length === 1],
     ['dyn: ${e.rune_glyph} bez runeSvg padne', kontrolaDyn("  el.innerHTML = `${e.rune_glyph} ${e.rune_name}`;", 'a.js').length === 1],
-    ['zrcadlo: shodné projde', kontrolaZrcadla('.lbl-rune{a}\n.lbl-rune .rune-svg{b}\n.lbl-rune .rune-svg path{c}', '<style>\r\n.lbl-rune{a}\r\n.lbl-rune .rune-svg{b}\r\n.lbl-rune .rune-svg path{c}').length === 0],
-    ['zrcadlo: jiná výška ve shrine padne', kontrolaZrcadla('.lbl-rune{a}\n.lbl-rune .rune-svg{b}\n.lbl-rune .rune-svg path{c}', '.lbl-rune{a}\n.lbl-rune .rune-svg{X}\n.lbl-rune .rune-svg path{c}').length === 1],
-    ['zrcadlo: chybí ve shrine padne', kontrolaZrcadla('.lbl-rune{a}\n.lbl-rune .rune-svg{b}\n.lbl-rune .rune-svg path{c}', '<style></style>').length === 1],
+    ['popisek ve shrine projde', kontrolaPopisku('<style>\r\n.lbl-rune{a}\r\n.lbl-rune .rune-svg{height:0.82em;}\r\n.lbl-rune .rune-svg path{c}').length === 0],
+    ['popisek ve shrine vyšší než písmo padne', kontrolaPopisku('.lbl-rune{a}\n.lbl-rune .rune-svg{height:1.4em;}\n.lbl-rune .rune-svg path{c}').length === 1],
+    ['popisek ve shrine bez pravidel padne', kontrolaPopisku('<style></style>').length === 1],
     ['dyn: rune_glyph jako záloha, runeSvg o dva řádky níž, projde', kontrolaDyn("  const glyph = escapeHtml(e.rune_glyph || 'x');\n  const _jr = null;\n  const h = _jr ? runeSvg(_jr) : glyph;", 'a.js').length === 0],
   ];
   const spatne = pripady.filter((p) => !p[1]);
@@ -142,7 +143,7 @@ for (const f of JS_READERU.concat(JS_ADMIN, ['runar-shrine.html'])) {
   chyby = chyby.concat(kontrolaJs(src, f, K), kontrolaDyn(src, f));
 }
 for (const f of STRANKY) chyby = chyby.concat(kontrolaHtml(fs.readFileSync(path.join(V2, f), 'utf8'), f));
-chyby = chyby.concat(kontrolaZrcadla(fs.readFileSync(path.join(V2, 'runar-reader.css'), 'utf8'), fs.readFileSync(path.join(V2, 'runar-shrine.html'), 'utf8')));
+chyby = chyby.concat(kontrolaPopisku(fs.readFileSync(path.join(V2, 'runar-shrine.html'), 'utf8')));
 if (chyby.length) {
   chyby.forEach((c) => console.log('  ' + c));
   console.log('FAIL  runy písmem: ' + chyby.length + ' míst — runa patří přes setRuneText / data-rune-glyph (naše SVG, §5)');

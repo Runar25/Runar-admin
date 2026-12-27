@@ -100,7 +100,7 @@ const DB = `(() => {
     await klik(`.j-row[data-k="${kl}"]`);
     rekni(!await vidim('#journal-list') && await vidim('#journal-open .layer1') && await ev('window.scrollY') === 0, 'na telefonu otevřený záznam nahradí seznam a začíná nahoře');
     await klik('.j-next button'); const dal = await ev('_jStav.ote'); rekni(dal !== kl && await vidim('#journal-open .layer1'), 'předchozí a další přejde na sousední záznam', dal);
-    await klik('#journal-back'); await sleep(80);
+    await klik('#nav-back'); await sleep(80);
     rekni(await vidim('#journal-list') && Math.abs(await ev('window.scrollY') - y0) < 2, '‹ BACK vrátí na totéž místo v seznamu', await ev('window.scrollY') + ' místo ' + y0);
     await klik(`.j-row[data-k="${kl}"]`); await ev("navJdi('journal'); 1"); rekni(await vidim('#journal-list') && !await ev('_jStav.ote'), 'ťuknutí na JOURNAL v nabídce otevřený záznam zavře');
     const p2 = await ev(PRETEK); await ev("otevriZaznam('cr1'); setLang('is'); 1"); const p3 = await ev(PRETEK); await ev("setLang('en'); zavriZaznam(); 1");
@@ -113,7 +113,7 @@ const DB = `(() => {
     const pis = (i, co) => ev(`(() => { const e = document.getElementById('${i}'); e.value = ${JSON.stringify(co)}; e.dispatchEvent(new Event('input', { bubbles: true })); return 1; })()`);
     const pole = (i) => ev(`(document.getElementById('${i}') || {}).value`);
     await pis('rodn-' + vcera, 'half a thought'); await pis('rodl-' + vcera, 'later on');
-    await klik('#journal-back'); await ev(`otevriZaznam('d${dnes}'); otevriZaznam('d${vcera}'); 1`);
+    await klik('#nav-back'); await ev(`otevriZaznam('d${dnes}'); otevriZaznam('d${vcera}'); 1`);
     rekni(await pole('rodn-' + vcera) === 'half a thought' && await pole('rodl-' + vcera) === 'later on', 'rozepsaná poznámka přežije ‹ BACK i jiný záznam', await pole('rodn-' + vcera));
     await ev("setLang('is'); setLang('en'); 1"); await ev('loadJournal()'); await ev("showAppTab('reading'); showAppTab('journal'); 1"); await sleep(250);
     if (!await vidim('#rodn-' + vcera)) await ev(`otevriZaznam('d${vcera}'); 1`);
@@ -123,7 +123,7 @@ const DB = `(() => {
     await ev('window.__zapisChyba = false; 1'); await ev(`rodDenikUloz('${vcera}')`);
     const z = await ev(`JSON.stringify(window.__zapisy.map((q) => [q.tab, q.eq, q.upd]))`);
     rekni(z === JSON.stringify([['rune_day', { user_id: 'denik', den: vcera }, { note: 'half a thought', note_later: 'later on' }]]), 'uloží se jen note a note_later toho dne a toho účtu', z);
-    await klik('#journal-back'); rekni(await ev(`document.querySelector('.j-row[data-k="d${vcera}"] .j-mine').textContent`) === '“half a thought”', 'uložená poznámka je hned v seznamu místo věty');
+    await klik('#nav-back'); rekni(await ev(`document.querySelector('.j-row[data-k="d${vcera}"] .j-mine').textContent`) === '“half a thought”', 'uložená poznámka je hned v seznamu místo věty');
 
     poj.krok('Rune Seeker');
     await denik('rune_seeker');

@@ -10,7 +10,7 @@
 //
 // KOMPONENTA        TŘÍDY                                                 KDY
 // okno              .modal-overlay .modal .modal-close .modal-title .modal-sub   každé okno; ✕ vždy; Esc + klik mimo = OKNA_ZAVRI
-// křížek            .modal-close .redeem-close .coll-detail-close .side-panel-close   jeden vzhled (zlatý, 44 × 44) u .modal-close
+// křížek            .modal-close .redeem-close .side-panel-close          jeden vzhled (zlatý, 44 × 44) u .modal-close
 //                                                                         (runar-app.js); souhlas testera jen ✕
 // plné tlačítko     .btn-full  (.small = malé plné)                       hlavní akce obrazovky, nejvýš jedna velká
 // obrysové          .btn-upgrade .tn-btn .btn-half                        ostatní akce; jedna velikost; .btn-full.sec = totéž
@@ -41,6 +41,10 @@
 // přehrávač         .svp .svp-nota .svp-cas .svp-svicka .svp-svisla (.hraje)  JEDINÝ přehrávač hlasu (runar-svicka.js, owner 2026-10-29): nota ·
 //                   .svp-lesk .svp-vosk .svp-plamen .svp-jadro .svp-jiskra   čas · svíčka (= posuvník) · délka; .svp-svisla = svíčka v okraji
 //                   .svp-kour .svp-telo                                   papíru (bez času); části kresby svíčky; .hraje = nota se houpe
+// runa jako téma    .runa-tema .tema-kamen .tema-jmeno .tema-nad .tema-vyklad   velký kámen, jméno pod ním: Kolekce, Life Rune, runa dne; staví
+//                                                                         runaTemaHtml() v runar-utils.js. U obrazu (čtení, deník) malý kámen vedle
+// mřížka 25 run     .rune-grid .rb  /  .coll-grid .coll-cell             pět v řadě, bez rámečků; dlaždici staví runaDlazdiceHtml() (2026-12-27)
+// ‹ BACK            .nav-back                                             v řádku se šipkou všude, kde je člověk hlouběji; kam vede: _hloubka() v runar-pohyb.js
 //
 // VLASTNÍ (třída mimo komponenty, s důvodem):
 // VLASTNÍ .xp-plus — sám je komponenta rozbalovače (span tam, kde text plní JS a ::after nejde)
@@ -48,7 +52,7 @@
 // VLASTNÍ .j-bar .j-tab .j-stone .j-pick — výběr v deníku: přepínač bez rámečku a kámen, pod kterým jsou dlaždice Kolekce a pilulky (2026-12-26, model deníku)
 // VLASTNÍ .j-month .j-write .j-pen — měsíc mezi linkami, pravou napíše pero (owner chtěl pero 2026-10-20; do 2026-12-26 psalo do knihy)
 // VLASTNÍ .j-row .j-pic .j-txt .j-head .j-line .j-mine .j-empty .j-none — záznam v seznamu: kámen nebo tvar výkladu, jméno, datum, věta; prázdný deník (2026-12-26)
-// VLASTNÍ .j-top .j-back .j-name .j-runes .j-next — hlava otevřeného záznamu, řada kamenů výkladu, předchozí a další (2026-12-26)
+// VLASTNÍ .j-top .j-name .j-runes .j-next — hlava otevřeného záznamu, řada kamenů výkladu, předchozí a další (2026-12-26)
 // VLASTNÍ .j-ghost .j-veil — stíny starších čtení pod závojem Rune Seekera (2026-12-26)
 // VLASTNÍ .toast-klik — modifikátor toastu: výzva k obnovení na novou verzi zůstane a dá se klepnout (2026-10-22, DECISIONS 2026-10-22 (8))
 // VLASTNÍ .topbar-tuzka .tz-cara .tz-pero — tužka u jména v liště: jen při otevřené nabídce, „podepíše“ dvě písmena (owner 2026-10-28)
@@ -60,6 +64,10 @@
 // VLASTNÍ .nav .nav-rada .nav-sipka .nav-strana .nav-okno .nav-nab .nav-polozka .nav-pin — řádek se šipkou a nabídka obrazovek pod lištou, jediná navigace appky (owner 2026-12-26 „10. ano.“)
 // VLASTNÍ .nav-ote .nav-pripnuto .nav-no-day .nav-tah .nav-vedle .nav-jede — stavy nabídky a rozjetého posunu do stran (runar-pohyb.js, 2026-12-26)
 // VLASTNÍ .aa-btn .aa-okno .aa-pata — velikost a řádkování textu ke čtení (owner 2026-12-26: „bude potreba mit moznost volit velikost pisma“)
+// VLASTNÍ .hloub — stav <nav>: člověk je hlouběji než na obrazovce samé, stojí tu ‹ BACK (2026-12-27)
+// VLASTNÍ .coll-ote .coll-otazka — Kolekce: runa otevřená přes celou obrazovku telefonu; poslední odstavec textu runy je otázka (2026-12-27)
+// VLASTNÍ .stisk — krátká odezva na ťuknutí na „?“ (na dotyku hover není; hlášení c7ca6a41)
+// VLASTNÍ .strana .strana-nazev .help-hero .help-rune .help-title .help-sub .help-section .help-section-label .help-block .help-block-title .help-block-body .contact-card .contact-card-lbl .contact-card-text — nápověda a zásady: lišta a text jako appka; do 2026-12-27 dvě kopie v těch stránkách
 // VLASTNÍ .coll-dve — Kolekce od 1000 px: mřížka run vlevo, vysvětlení vpravo (owner 2026-12-26, W-12)
 // VLASTNÍ .zdravi — po dobu pozdravu mu nápis RÚNAR v liště uvolní místo (2026-12-26)
 // VLASTNÍ .vt .vt-lepi .vt-hraje .vt-p .vt-p1 .vt-p2 .vt-p3 .vt-p4 .vt-p5 .vt-p6 .vt-p7 .vt-p8 .vt-p9 .vt-norns .vt-kriz .vt-horseshoe .vt-yggdrasil .vt-misto — tvar výkladu nad textem, za hlasu přilepený a zmenšený se svítícím kamenem a místem (varianta D, owner 2026-12-19, hlášení 7a9be37d); rozmístění jako sloty tahu, žádná komponenta tvar nenese

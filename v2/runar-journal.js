@@ -177,7 +177,7 @@ function _jKresliVyber(vse, prazdno) {
   typ.forEach(function (z) { z.runy.forEach(function (x) { mam[x.n] = 1; }); if (z.vyklad) obl.spread = 1; if (z.oblast) obl[z.oblast] = 1; });
   h = '<div class="coll-grid">' + RUNES.map(function (x) {   // dlaždice Kolekce; svítí runy, které přišly
     return '<button type="button" class="coll-cell' + (mam[x.n] ? '' : ' locked') + (_jStav.runa === x.n ? ' active' : '') + '"' + (mam[x.n] ? '' : ' disabled')
-      + ' aria-pressed="' + (_jStav.runa === x.n) + '" onclick="denikRuna(\'' + x.n + '\')">' + runeSvg(x, { frame: true, cls: 'coll-svg' }) + '<span class="coll-name">' + escapeHtml(rnSplit(x).name) + '</span></button>';
+      + ' aria-pressed="' + (_jStav.runa === x.n) + '" onclick="denikRuna(\'' + x.n + '\')">' + runaDlazdiceHtml(x, 'coll', true) + '</button>';
   }).join('') + '</div>';
   if (_jStav.co !== 'day') {   // runa dne oblast nemá
     var jm = typeof AREAS === 'undefined' ? [] : (AREAS[lang] || AREAS.en), vol = [['spread', t('jf_spreads')]].concat(jm.map(function (n, i) { return [String(i), n]; }));
@@ -260,7 +260,7 @@ function _denikZavoj(svit) {
 }
 
 // ─── OTEVŘENÝ ZÁZNAM ─────────────────────────────────────
-// Na telefonu celá obrazovka jako čtení samo (seznam se schová, ‹ BACK vrátí na totéž místo), od 1000 px vpravo vedle seznamu. Vpravo je vždy
+// Na telefonu celá obrazovka jako čtení samo (seznam se schová, ‹ BACK v řádku se šipkou vrátí na totéž místo, runar-pohyb.js), od 1000 px vpravo vedle seznamu. Vpravo je vždy
 // něco: dokud si člověk nevybere, nejnovější záznam (na telefonu zůstane schovaný, rozhoduje .j-one).
 function _jOtevreny() { return _jVidet.find(function (z) { return z.k === _jStav.ote; }) || _jVidet[0] || null; }
 function _jKresliOtevreny(prazdno) {
@@ -271,8 +271,6 @@ function _jKresliOtevreny(prazdno) {
   if (kam && (_jHtml['journal-open'] !== h || !kam.innerHTML)) {
     _jHlasStop();
     _jPis('journal-open', h);
-    var b = z && document.getElementById('jvoice-btn');
-    if (b && typeof setRuneText === 'function') setRuneText(b, t('jcard_voice_btn'));   // runa popisku = naše SVG (§5)
   }
   if (z && z.den) _jPoznamky(z);
   if (typeof document.querySelectorAll === 'function') document.querySelectorAll('#journal-list .j-row').forEach(function (r) {
@@ -293,7 +291,7 @@ function _jVolby(e, vyklad) {
 }
 function _jZaznamHtml(z) {
   var e = z.e, volby = z.den ? '' : _jVolby(e, !!z.vyklad), jm = escapeHtml(_jJmeno(z));
-  var h = '<div class="j-top"><button type="button" class="j-back" id="journal-back" onclick="zavriZaznam()">' + escapeHtml(t('j_back')) + '</button><span class="jcard-date">'
+  var h = '<div class="j-top"><span class="jcard-date">'
     + (z.den ? escapeHtml(t('rod_btn')) + ' · ' : '') + escapeHtml(datumUI(z.datum, lang)) + (volby ? ' · ' + volby : '') + _jJazyk(z) + '</span></div><div class="layer1">';
   if (z.vyklad) h += '<div class="j-name">' + jm + '</div><div class="j-runes">' + (z.runy.length
     ? z.runy.map(function (r) { return '<span class="jcard-srune">' + _jKamen(r) + escapeHtml(rnSplit(r).name) + '</span>'; }).join('') : escapeHtml(e.short_text || '')) + '</div>';
@@ -355,7 +353,7 @@ function otevriZaznam(k) {
   if (_jSiroky()) {   // předchozí / další: vybraný řádek zůstane v seznamu vidět
     var r = _jRadek(k), box = document.getElementById('journal-left');
     if (r && box) { var a = r.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.top < b.top) box.scrollTop -= b.top - a.top; else if (a.bottom > b.bottom) box.scrollTop += a.bottom - b.bottom; }
-  } else { var zpet = document.getElementById('journal-back'); if (zpet) zpet.focus({ preventScroll: true }); }
+  } else { hloubkaSrovnej(); document.getElementById('nav-back').focus({ preventScroll: true }); }
 }
 function zavriZaznam() {
   var k = _jStav.ote; if (!k) return;
@@ -371,7 +369,7 @@ function zavriZaznam() {
 // rituál, runar-reading.js; server je odmítne taky). Stavy a hláška chyby jako u čtení (_voiceErrMsg, runar-reading.js).
 function _jHlas(e) {
   if (!e || !e.id || (typeof _foundingReadingId !== 'undefined' && e.id === _foundingReadingId)) return '';
-  return '<button type="button" class="btn-voice" id="jvoice-btn" onclick="playReadingVoice()"></button><div class="jcard-audio-player" id="jvoice"></div>';
+  return '<button type="button" class="btn-voice" id="jvoice-btn" onclick="playReadingVoice()">' + escapeHtml(t('jcard_voice_btn')) + '</button><div class="jcard-audio-player" id="jvoice"></div>';
 }
 // Odchod ze záznamu: hlas skončí (vyměněný přehrávač by hrál dál bez ovládání).
 // Záznam s vyprázdněným přehrávačem se příště nakreslí znovu: do 2026-12-26 zůstalo po ‹ BACK a novém otevření „Rúnar promluvil“ a hlas nešel pustit.
@@ -381,7 +379,7 @@ async function playReadingVoice() {
   const btn = document.getElementById('jvoice-btn'), player = document.getElementById('jvoice'), ote = _jStav.ote;
   if (!e || !btn || !player || !currentUser) return;
   const porad = function () { return btn.isConnected !== false && document.getElementById('jvoice') === player && (_jStav.ote === ote || _jSiroky()); };   // člověk mezitím záznam nezavřel ani neotevřel jiný
-  btn.disabled = true; setRuneText(btn, t('voice_btn_loading'));
+  btn.disabled = true; btn.textContent = t('voice_btn_loading');
   try {
     const { data: { session } } = await sb.auth.getSession();
     const h = { 'Content-Type': 'application/json' };
@@ -392,8 +390,8 @@ async function playReadingVoice() {
     try { data = await res.json(); } catch (_e) {}
     if (!res.ok || !data.audio_url) {
       console.error('journal voice failed:', res.status, (data && data.error) || '');
-      if (data && data.error === 'voice_used') { setRuneText(btn, t('voice_btn_done')); return; }
-      setRuneText(btn, t('jcard_voice_btn')); btn.disabled = false;
+      if (data && data.error === 'voice_used') { btn.textContent = t('voice_btn_done'); return; }
+      btn.textContent = t('jcard_voice_btn'); btn.disabled = false;
       if (typeof showToast === 'function') showToast(_voiceErrMsg(data, res.status));
       return;
     }
@@ -402,12 +400,12 @@ async function playReadingVoice() {
       player.innerHTML = _makeCapPlayer('jv', URL.createObjectURL(blob), true);
       _capWire('jv');
       svickaNazev('jv', _jJmeno(z), z.runy.length ? z.runy : null);   // název a runy na zamčené obrazovce
-      setRuneText(btn, t('voice_btn_done'));
-    } else { setRuneText(btn, t('jcard_voice_btn')); btn.disabled = false; }   // hlas je uložený, příště se pustí hned
+      btn.textContent = t('voice_btn_done');
+    } else { btn.textContent = t('jcard_voice_btn'); btn.disabled = false; }   // hlas je uložený, příště se pustí hned
     if (!data.stored && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // menu testera: počet hlasů
   } catch (err) {
     console.error('journal voice error:', err && err.message);
-    setRuneText(btn, t('jcard_voice_btn')); btn.disabled = false;
+    btn.textContent = t('jcard_voice_btn'); btn.disabled = false;
   }
 }
 

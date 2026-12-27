@@ -276,7 +276,7 @@ PRIPADY = [
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'append', '', "\nsetTimeout(function () { alert('útok: dialog'); }, 2500);\n"),
  # ㊽ (E) Rúnakort: zase 1. pád po „með“ · zase kalk „SLÁÐU INN {card} KÓÐA“
  ('chyti', 'verify_citelnost.js', 'v2/runar-auth.js', 'replace', "card: vl('card', lang, 'dat')", "card: vl('card', lang)"),
- ('chyti', 'verify_citelnost.js', 'v2/runar-translations.js', 'replace', "'ᚠ SLÁÐU INN KÓÐANN Á {card}'", "'ᚠ SLÁÐU INN {card} KÓÐA'"),
+ ('chyti', 'verify_citelnost.js', 'v2/runar-translations.js', 'replace', "'SLÁÐU INN KÓÐANN Á {card}'", "'SLÁÐU INN {card} KÓÐA'"),
  # ㊽ (F) selhaný profil: chyba z databáze zase přejitá jako prázdný profil · pruh zase bez načteného profilu
  ('chyti', 'verify_citelnost.js', 'v2/runar-app.js', 'replace', "    if (error) throw error;   // 2026-10-12", "    if (false) throw error;   // 2026-10-12"),
  ('chyti', 'verify_citelnost.js', 'v2/runar-auth.js', 'replace', "    if (typeof profileLoaded !== 'undefined' && !profileLoaded) {", "    if (false) {"),
@@ -327,7 +327,7 @@ PRIPADY = [
  ('chyti', 'verify_kostra_v4.js', 'docs/eval/2026-11-26-v4-sfery/kostra-v4.md', 'replace', '| LIFE RUNE — life rune, name analysis |', '| (tab without a name) |'),
  ('chyti', 'verify_ask_hints.js', 'v2/runar-reading.js', 'replace', "  else if (_ko === 2) out.push(t('ask_h_why_question'));", "  else if (_ko === 9) out.push(t('ask_h_why_question'));"),
  ('chyti', 'verify_ask_hints.js', 'v2/runar-reading.js', 'replace', 'var many = dr.length > 1, life = u.lifeRune;', 'var many = true, life = u.lifeRune;'),
- ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', "document.getElementById('cd-shape').textContent    = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';", "document.getElementById('cd-shape').textContent    = '';"),
+ ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', "document.getElementById('cd-shape').textContent = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';", "document.getElementById('cd-shape').textContent    = '';"),
  ('chyti', 'verify_prompt_levers.js', 'v2/runar-character.js', 'regex', r"    _kus\('ADDRESS', 'address \(gender\)', 'whole', _addressContext\(lang\)\),(\r?\n    // _describeRule)", r'\g<1>'),   # 2026-10-22: řádek obalený _kus
  ('chyti', 'verify_readings_db.js', 'v2/runar-readings-admin.js', 'replace', "var rows = (typeof RUNE_IMAGES !== 'undefined') ? RUNE_IMAGES : [];", 'var rows = [];'),
  # kolo 3 / 4j (2026-10-11). Kontroly bez útoku jmenovitě s důvodem → BEZ_UTOKU (od 2026-10-15; do té doby výčet stál tady).
@@ -466,7 +466,7 @@ PRIPADY = [
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "  if (typeof relaceCeka !== 'undefined' && relaceCeka) return;", ''),   # obnova relace ukáže prázdný deník
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "function _jDenSmi() { return typeof _rodVidet === 'function' && _rodVidet(); }", 'function _jDenSmi() { return true; }'),   # runu dne uvidí i ten, komu otevřená není
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    + (z.den < _rodDnes() ? ', '    + (true ? '),   # LOOKING BACK i u dneška
- ('chyti', 'verify_denik.js', 'v2/runar-pohyb.js', 'replace', " else if (tab === 'journal') zavriZaznam();", ''),   # JOURNAL v nabídce otevřený záznam nezavře
+ ('chyti', 'verify_denik.js', 'v2/runar-pohyb.js', 'replace', " else if (tab !== 'reading') hloubkaZpet();", ''),   # JOURNAL v nabídce otevřený záznam nezavře
  ('chyti', 'verify_denik.js', 'v2/runar-reader.css', 'replace', '  .j-two{display:grid;', '  .j-two{'),   # na počítači zase pod sebou
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    if (_jUcet !== uid || moje !== _jNacitani) return;', '    if (_jUcet !== uid) return;'),   # starší načtení přepíše novější
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-journal.js', 'replace', "svickaStop('jv'); delete _jHtml['journal-open']; }", "svickaStop('jv'); }"),   # po novém otevření záznamu nejde hlas pustit
@@ -630,6 +630,26 @@ PRIPADY = [
  ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/_shared/voice_ticket.ts', 'replace', 'return "runar-resave " + kam + " " + String(text ?? "");', 'return String(text ?? "");'),
  ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '    const stop1 = await zastav(text.length);', '    const stop1 = null;'),
  ('chyti', 'verify_fronta_ucet.js', 'v2/runar-utils.js', 'replace', 'model_text: r.model_text, podpis: r.podpis }', 'model_text: r.model_text }'),
+ # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  window.scrollTo(0, _collY);\n', '  window.scrollTo(0, 0);\n'),   # ‹ BACK z runy vrátí na začátek mřížky
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  const vol = RUNES.filter(r => !_collZamcena(r)), i', '  const vol = RUNES.slice(), i'),   # návštěvník se přes další runu dostane k zamčeným
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  _collOte = false;\n  loadCollAudio(lang);\n', '  _collOte = false;\n'),   # hlas runy hraje dál nad mřížkou
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  else { window.scrollTo(0, 0); hloubkaSrovnej();', '  else { hloubkaSrovnej();'),   # otevřená runa začíná uprostřed textu
+ ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '    else if (okno && OKNA_ZAVRI[okno.id]) OKNA_ZAVRI[okno.id]();\n', ''),   # zpět telefonu zavře runu pod oknem, okno zůstane
+ ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', "history.pushState({ hloub: 1 }, ''); _hist.krok = true;", '_hist.krok = false;'),   # zpět telefonu z otevřené runy vyhodí z appky
+ ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '      history.back();\n    }\n  } catch', '    }\n  } catch'),   # po odchodu z runy zůstane krok navíc: zpět telefonu pak nic neudělá
+ ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', "return _rodStav === 'tah' ? rodZpet : null;", 'return null;'),   # z tahu runy dne není cesta zpět
+ ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', "(vid('reader-rune-card') || vid('reader-output'))", "vid('reader-rune-card')"),   # u hotového čtení ‹ BACK chybí
+ ('chyti', 'verify_zpet.js', 'v2/runar-reading.js', 'replace', '  if (_cteniBezi) _cteniStranou = true;\n  else if', '  if'),   # odchod od čtení, které se píše, o zaplacený text připraví
+ ('chyti', 'verify_zpet.js', 'v2/runar-reading.js', 'replace', '  if (_cteniBezi) { _vratCteni(); return; }', ''),   # BEGIN pustí druhé čtení přes první
+ ('chyti', 'verify_zpet.js', 'v2/runar-runa-dne.js', 'replace', "  if (_rodStav === 'text') _rodNaStav('uvod');", "  _rodNaStav('uvod');"),   # překreslení účtu zahodí rozdělaný tah runy dne
+ ('chyti', 'verify_zpet.js', 'v2/runar-runa-dne.js', 'replace', "function rodJazykMrizky() { if (_rodStav === 'tah') rodMrizka(); }", 'function rodJazykMrizky() {}'),   # jména run v tahu runy dne zůstanou ve starém jazyce
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.runa-tema .tema-kamen{display:block;width:104px;', '.runa-tema .tema-kamen{display:block;width:72px;'),   # kámen jako téma je zase jinak velký
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.modal-close{position:sticky;', '.modal-close{position:relative;'),   # křížek dlouhého okna odjede s textem
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'margin:-14px -14px -30px 0;', 'margin:-14px -34px -30px 0;'),   # okno jde posouvat do stran
+ ('nesmi', 'verify_zpet.js', 'v2/runar-pohyb.js', 'append', '', '\n// komentář navíc — správný kód\n'),
+ ('chyti', 'verify_ui_text_used.js', 'scripts/utils/web_runy_data.js', 'replace', "'coll_rune_lbl'", "'coll_rune_xx'"),   # klíč, který čte jen web, už nečte nikdo
+ ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', 'runaTemaHtml(r, { vyznamy: true })', 'runaTemaHtml(r)'),   # v otevřené runě chybí významy
 ]
 
 
