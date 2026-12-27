@@ -6,8 +6,8 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- Runes Collection, ‹ BACK a jednotný vzhled: zadání `docs/nahledy/2026-12-26-kolekce/README.md` schválené a předané appce. Až bude naživo, ověřit web
-  (sdílí `runar-reader.css`: `/heim/`, `/kort/`, stránky run) a porovnat appku s náhledem.
+- Runes Collection, ‹ BACK a jednotný vzhled jsou naživo (v999, DECISIONS 2026-12-27 (2)); web i appka porovnané s náhledem 2026-12-27. Zbývá v appce:
+  křížek zakrývá konec věty v oknech přihlášení a Walk with Rúnar, islandsky dvojí výklad u 10 run (nahlášeno CODE-tune) → po opravě přeměřit.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
   Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
