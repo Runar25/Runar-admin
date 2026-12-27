@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-27 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-25
+**Poslední číslo otázky:** T-26
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -10,10 +10,10 @@
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Přihlášení a start appky** (DECISIONS 2026-12-25 (2)): po dalších dnech se podívat do `ops_events` na `repeat sign-in` (prázdné úložiště = maže ho telefon, plné = zmizela relace). iPhone napřed krátce ukáže prázdnou plochu (řešit, jen kdyby vadila).
 - **Nový vzhled** (DECISIONS 2026-12-26 (4), (5), 2026-12-27 (2)): počkat, co owner řekne po vyzkoušení v telefonu (start, posun, ‹ BACK a krok zpět na iPhonu, „Aa“, deník, Kolekce). Cormorant ve `v2/fonts/` zůstává kvůli generátoru karet a starým náhledům.
-- **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. **Čeká nasazení `claude-proxy` a `elevenlabs-proxy`** (T-25): napřed appka naživo, pak funkce; srovná i rozdíl, který hlásí hlídání. Opravy pro CLAUDE.md jsou ve zprávě.
+- **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. `claude-proxy` a `elevenlabs-proxy` nasazené 2026-12-27; po prvním čtení a hlasu zkontrolovat log. Opravy pro CLAUDE.md jsou ve zprávě.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - **Site URL** v Supabase je 2026-12-27 pořád `https://runar25.github.io` (změřeno: `/auth/v1/verify` s neplatným tokenem → Location); postup owner má.
-- E-mail testerům o nové adrese: dva koncepty v Gmailu runar@ (IS, EN), odesílá owner; příjemci podle T-16.
+- E-mail testerům o nové adrese: dva koncepty v Gmailu runar@ (IS, EN) přepsané 2026-12-27 i pro lidi bez účtu, odesílá owner.
 - Po prvním hlasu výkladu zkontrolovat log `elevenlabs-proxy` („voice timing: words … do not match“); do 2026-12-21 žádný nový hlas.
 
 ## Pozor na
@@ -22,12 +22,11 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **T-16** (2026-12-24, e-mail testerům) Mám z e-mailu o nové adrese vyřadit eyrarpuki a kolbrun.reynisdottir1, kterým z runar@ nikdy nic nepřišlo a účet nemají, a připravit jim místo něj uvítací e-mail?
 - **T-19** (2026-12-24, odolnost) Udělat druhou část zkoušky odolnosti, s přihlášeným účtem, na zkušební kopii databáze?
-- **T-25** (2026-12-26, server) Mám nasadit opravené funkce `claude-proxy` a `elevenlabs-proxy`?
+- **T-26** (2026-12-27, server) Mám nasadit i ostatních 13 serverových funkcí, aby noční hlídání přestalo hlásit rozdíl? Chování se nezmění.
 
 ## Zodpovězeno
+- (2026-12-27) T-25: „ano, nasaď“ → nasazeno; T-16: „nech je tam ale priprav novy email“ → příjemci zůstali, text nový.
 - (2026-12-25) T-24: „dame jedna.“ → tlačítko runy dne roste málo (86 → 100 %), tak je v appce.
 - (2026-12-25) T-22: „runar speaks vzpada nejlepe“ → A s jeho pořadím; T-23: „delsi varianta … po uzavreni apky a calm po znovunacteni“ → zavedené.
 - (2026-12-25) T-17: „rikal jsem ze to chci napravit“ → úvodní obrazovka a ikona hotové; T-18: název „Rúnar“ podle doporučení, řečeno ownerovi.
-- (2026-12-25) T-21: „ano, vypni to na týden, šest vět až potom“ → zapnuto do 2027-01-01.
