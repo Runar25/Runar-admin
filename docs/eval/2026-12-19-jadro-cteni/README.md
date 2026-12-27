@@ -750,3 +750,17 @@ Zdroj: [`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-na-cem-stoji-kenaz-2026-
 **V-54:** *The core of a rune says what the rune does in a life, what its other side is, and what it is not. It has no images. A sphere chooses which part of it a reading goes through.*
 
 **Dohledáno po zápisu:** 15. 12. (DECISIONS 2026-12-15 (4)) owner schválil, že pole jádro, stín a hranice nese heslo runy, ne nové místo. 22. 12. (H224) ale napsal *„jadro kde jsou sfery a napeti jako zdroj“*, tedy se sférami. K V-54 proto položeno upřesnění: celé heslo je ta databáze, jádro je jeho část společná všem třem sférám; sféry a napětí stojí pod ní. Čeká na ownera.
+
+## 42. Jádro runy potvrzeno (H263); druhá strana Kenazu (2026-12-27)
+
+Owner k V-54: *„ano, jadro je spolecne vsem sferam, pokracuj“*. Kontrola „ano“ bere jen verdikt s číslem, proto je řádek v kartě zatím 🔶 a věta se mu ukazuje znovu pod 54, doplněná o jeho „společné všem sférám“. Slovo „jádro“ v nadpisech kostry nahrazeno „pravidla pro všechny texty“ (čísla 4J zůstávají).
+
+**Druhá strana (heslo oddíl 5), balíček b9afabc943, `--check` OK.** Kritika stávajícího textu: čtyři věci ve dvou odstavcích; „keeps the size of a feeling“ je nejasné; vynucený plán patří k tvoření, ne k dívání.
+
+| č. | bylo (17. 12., lab) | navrženo (27. 12.) | proč |
+|---|---|---|---|
+| 55 | One thing is looked at so closely that nothing around it is seen; it is taken apart until it is no longer lived. | One thing is looked at so closely that nothing around it is seen. | M1 přehnané; druhá půlka nejasná, odložena |
+| 56 | Or only the flaw is seen. | Only the flaw in it is seen. | M4; stín sféry 3.1 |
+| 57 | Or the plan is forced through what the material says. | The plan is forced through, whatever the material says. | M5; stín sféry 3.2 |
+| 58 | Nothing is looked at, so everything keeps the size of a feeling. | Nothing is looked at, so each thing stays as big as it feels. | M2; srozumitelnější, a neopisuje větu čtení #235 |
+| 59 | Things are begun and none is fed. | Things are begun and none is fed. | M6; beze změny |

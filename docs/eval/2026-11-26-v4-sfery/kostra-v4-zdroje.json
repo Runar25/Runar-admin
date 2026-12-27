@@ -3486,6 +3486,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H263": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-27 v session 009e0353: celá zpráva je citovaná věta, odpověď na otázku 54.",
+   "otazka": "Does the sentence about what the core of a rune is hold, read with the whole entry as the database and the core as its part common to all three spheres?",
+   "vyklad": "Yes: the core of a rune is common to all its spheres. Go on.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "70f3d2e91ec6",
+    "kde": [
+     "2026-12-27 20:45 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

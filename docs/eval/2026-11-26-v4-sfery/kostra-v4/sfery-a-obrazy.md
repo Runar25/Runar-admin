@@ -8,6 +8,7 @@
 | what | rule and why | state |
 |---|---|---|
 | how the lab understands it | a rune has several **forces** (layers) — each means something in human life and can be shown in several physical forms (H56, H57) | 🔶 proposal |
+| core of a rune | The core of a rune says what the rune does in a life, what its other side is, and what it is not. It is common to all its spheres and has no images. A sphere chooses which part of it a reading goes through. (H261, H262, H263) | 🔶 proposal |
 | sphere | one event between the forces (for Hagalaz: a force from outside changes within a moment what the person relied on) — so a rune has several spheres and each shows a different side (H56, H57). A spread takes each rune through one of them too, without an image and without the words of the sphere ([vyklady.md](vyklady.md), H230, H236); without a chosen area it describes one human situation, without the name of the rune (direction, H242, which changed H239); whether only the centre rune needs a sphere and the others bring just their core is being tested (H237) | 🔶 proposal |
 | number of spheres | a rune has as many as its meaning allows (H3), but it starts with few, so that the person knows what to click, and more are added step by step; one can start with 2–3 spheres (H95) | ✅ |
 | name of a sphere | understandable even without knowing the runes (H120); a sphere is a direction from which the rune can be looked at, and it should catch the person's interest (H12). It is **only a name**, hinting at the tension: neither the words nor the theme of a text are taken from it; a text is written from the essence of the whole rune (entry section 2) and the sphere only chooses which tension it goes through (H240) | ✅ |
@@ -53,7 +54,6 @@
 | 15b | spheres of 25 runes: go through the map from Gemini (68) against the rune descriptions and fix overlaps | H124, [`../retezec-gemini.md`](../retezec-gemini.md) section 5 |
 | 37 | **spheres and layers of Isa, Raidho, Gebo, Hagalaz** — to approve; then images by the system | this card |
 | 54 | **the passed-on light does not belong in Keeping the Flame:** the other images are joined by "something needs a hand, will someone come?", this one is about giving and not losing. Proposal: a sphere of its own | [`../retezec-gemini.md`](../retezec-gemini.md) section 14 |
-| 89 | **the core of a rune** (H261, H262): for Kenaz it is entry section 2 (M1–M7, approved); its other side (section 5) and what it is not (section 4) are proposals, Berkana is missing there; “core” in this system also names the rules for every text (4J) — [lab §41](../../2026-12-19-jadro-cteni/README.md) | H261, H262 |
 ### Waiting ideas
 | no. | idea | from | how to test it |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Rúnar V4 skeleton — the map (rebuilt 2026-12-13 into a map and concept cards)
 
-**Owns only:** what is valid in the V4 system **now**, and where. This file carries the goal, the circle and the core (valid for everything); each concept has its own **card**
+**Owns only:** what is valid in the V4 system **now**, and where. This file carries the goal, the circle and the rules for every text (valid for everything); each concept has its own **card**
 in the folder [kostra-v4/](kostra-v4/). The owner's words verbatim live only in [`kostra-v4-historie.md`](kostra-v4-historie.md). Why it is built like this:
 [`kostra-stavba-navrh.md`](kostra-stavba-navrh.md) (until 2026-12-13 the skeleton was one file of 37 thousand characters, and the spreads lived only in the lab for two days).
 The map and the cards are written in English, each with an Icelandic twin file, like everything texts are drawn from (H169); whatever is proposed to the owner for approval is shown in that English wording (H248); Czech stays only in the register of the owner's words ([`kostra-v4-historie.md`](kostra-v4-historie.md)). What is true is pointed to from one place, `kostra/KOSTRA.md`; whoever drafts a text draws only from the sources it names and says whether the draft follows V4, today's app (v2) or both (H172). Every draft or test is labelled with what it tests, what it follows and where each part came from; a writer who cannot tell where to take something from has found a hole in the skeleton, not a licence (H175).
@@ -76,7 +76,7 @@ The machine checks that every app tab is here (`atab_*` in `v2/runar-translation
 | JOURNAL — saved readings | [return](kostra-v4/navrat.md) |
 | visitor without an account | ❓ 73 |
 
-## Core (valid for all of V4)
+## Rules for every text (valid for all of V4, ids 4J)
 | id | principle |
 |---|---|
 | 4J1 | mirror, not oracle: predicts nothing |
