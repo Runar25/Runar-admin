@@ -1351,3 +1351,44 @@
 - **Nosič:** `v2/runar-adresa.js` · dostupnost nové adresy hlídá `ops-watch`.
 - Affected doc(s): `CLAUDE.md`, `RUNAR_PRIVACY.md`, `docs/projekt-mapa.md`, `RUNAR_BACKLOG.md` (krok 8) — v témže commitu.
 
+## 2026-12-24 (1) — Ikona appky je zase Rúnar s kamenem, modrá runa ᚱ končí
+
+- **Rozhodl:** owner 2026-12-24 (rozhodnutí): *„chci zmenit ikonu R na obrzek runara co tam byl predtim.“* Mění 2026-12-05 (7).
+- **Co:** `v2/icons` z `v2/assets/runar-app-icon.svg` skriptem `scripts/ikona_appky_runar.py`; jména souborů i manifest beze změny. Pro iPhone a Android výřez bez černých rohů.
+- **Hranice:** iPhone si ikonu uloží při přidání na plochu; kdo si appku přidal dřív, musí ji přidat znovu.
+- **Nosič:** `scripts/verify_sw_shell.js` (ikony v precache).
+- Affected doc(s): `v2/assets/README.md` — v témže commitu.
+
+## 2026-12-24 (2) — Mezi kameny účtů nic: stopy bot pryč v appce i na webu
+
+- **Rozhodl:** owner 2026-12-24 (rozhodnutí): *„odstranime boot print mezi ucty. na vsechn mistech. jsou i v apce.“* Mění jeho přání z 2026-10-20 (hlášení bd915d60).
+- **Co:** okno cesty v appce a stránka `/ferdin/` na webu. Kresbu (`stopyRozmisti`) měl web z appky, s ní zmizela i tam; prázdné prvky ve stránce uklízí CODE-web. Nic je nenahrazuje, čárkovaná čára z doby před nimi se nevrací.
+- **Nosič:** `scripts/verify_komponenty.js` (třída `journey-stopy` už není v základu, vrácená = FAIL).
+- Affected doc(s): žádný — stopy žádný živý doc nepopisoval.
+
+## 2026-12-24 (3) — Audit vzhledu, část appky: jeden zlatý křížek 44 × 44 px, nápověda a zásady s pozadím appky, tabulka zásad se vejde
+
+- **Rozhodl:** owner 2026-12-24 (rozhodnutí) k šesti nálezům CODE-web: *„ano, oprav všech šest věcí“*. **Co:** křížky `.modal-close` a tři další v `runar-reader.css`; nápověda a zásady ho načítají místo vlastní kopie barev.
+- **Nosič:** `scripts/verify_telefon.js` (šířka zásad a nápovědy i na 1024 px). Affected doc(s): žádný — hodnoty jen v CSS, soupis komponent v téže změně.
+
+## 2026-12-24 (4) — Úklid pravidel jednou týdně, celá údržba dál jednou za měsíc
+
+- **Rozhodl:** owner 2026-12-24 (rozhodnutí, odpověď na T-20): *„ano, týdně jen úklid, celá údržba jednou za měsíc“*.
+- **Co:** úklid = jen pravidla změněná od minula a rychlé kontroly, bez agentů, nejdéle po 14 dnech; celá údržba (A–I) ho zapíše také. `udrzba.py` s neznámým přepínačem vypíše nápovědu, dřív spustil celou údržbu.
+- **Nosič:** úlohy `uklid` a `udrzba` v `BEHY` (`supabase/functions/_shared/ops_souhrn.ts`), e-mail po lhůtě; obě lhůty zkouší `scripts/verify_ops_souhrn.js`. **Nasazeno** 2026-12-24: ops-watch v25; claude-proxy v152 (jen odebraný kód stop bot z (2), prompt beze změny).
+- Affected doc(s): `RUNAR_UDRZBA.md` — v tomtéž commitu.
+
+## 2026-12-24 (5) — Výklady a kontrola systému přecházejí z CODE-read na CODE-v4
+
+- **Rozhodl:** owner 2026-12-24 (pokyn): *„vsechno predej code v4 at to muze dat vsechno dohromady a nikde se nam to nerozchazi.“*
+- **Co:** karta a lab výkladů, `RUNAR_SPREADY.md`, výklady v appce, lab kontroly systému, položky BACKLOGu CODE-read a otevřené otázky. Rozcestník: `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`.
+- **Hranice:** pravidla, hooky, paměť a údržbu dál mění CODE-tune. Lane CODE-read zůstává v mapě bez tématu.
+- **Nosič:** `scripts/utils/lane_mapa.json` (čtyři cesty).
+- Affected doc(s): `CLAUDE.md`, `kostra/KOSTRA.md` — v tomtéž commitu.
+
+## 2026-12-24 (6) — Náprava systému platí: šest vět, týden s méně textem, nepotvrzený řádek karty je návrh
+
+- **Rozhodl:** owner 2026-12-24 (rozhodnutí, odpověď na V-41, registr kostry H245): *„Ano, platí“* — krok 1 a šest vět nastavuje CODE-tune, karty V4 označil CODE-v4.
+- **Nosič:** žádný — kontrola „ano k přesné větě“ (CODE-v4) a vypnutí textu (CODE-tune) ještě nejsou postavené.
+- Affected doc(s): `docs/eval/2026-12-19-kontrola-systemu/naprava.md` — v tomtéž commitu.
+
