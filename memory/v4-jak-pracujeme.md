@@ -1,0 +1,18 @@
+---
+name: v4-jak-pracujeme
+description: V4 — owner staví texty po cestách návrhu; nad cestou definice (co věta říká, ne jak zní); stejný postup pro všechny části
+metadata:
+  type: feedback
+---
+
+Jak s ownerem stavíme V4 (H254, H258–H260, 2026-12-26/27); celé znění v rozcestníku
+`docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, „How we work“:
+
+1. Každá část (věta, Zrcadlo, Lucerna…) má cestu: návrh a posuny, u každého datum, co ho posunulo, text. Ukazuj celou cestu
+   a celé čtení, ne vytrženou větu.
+2. Nad cestou stojí definice se svou cestou: **co** část říká. Jak zní (tvary, jméno runy) je zvlášť.
+3. Stejný postup platí pro všechny části; řekl to už 2026-12-26, znovu se neptat.
+4. Plné cesty hlavně pro základní runy, které dělají vzor; u ostatních jen pár návrhů tam, kde vzor nefunguje.
+
+**Why:** vytržené věty a míchání obsahu s formou ho vracely na začátek a rozhodoval o překonaném.
+**How to apply:** před každým návrhem textu V4 otevři cestu té části; připomínka k jednomu místu mění jen to místo.
