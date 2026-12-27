@@ -1519,7 +1519,7 @@ const UI_TEXT = {
     // rozdělení roku je moderní — ne dochované ze severu (HANDOFF62 Cowork, upraveno CODE-tune: „halves“ → „half-months“).
     tree_lr_origin:     'The runic year turns through twenty-four half-months, one rune to each. Your life rune is the one the sun stood in on the day you came. The runes are old; this way of dividing the year is not — it is a modern reckoning, not something carried down from the old north.',
     name_lore_lbl:      'YOUR NORSE NAME',
-    name_lore_intro_add: 'Your life rune comes from the day you were born. A name is a separate thread — give Rúnar your Norse name, your own or one you choose, and he will read what it carries.',
+    name_lore_intro_add: 'Give Rúnar your Norse name, your own or one you choose, and he will read what it carries.',
     name_lore_add_btn:  'Give Rúnar your Norse name',
     name_lore_limit:    'Rúnar has already read the names you gave him.',
     tree_admin_reset:      'RESET LIFE RUNE (ADMIN)',
@@ -1528,7 +1528,7 @@ const UI_TEXT = {
     name_no_norse:      'Rúnar sees no Norse root in this name.',
     name_known_untraced: 'Rúnar knows this name, but has not traced its roots.',
     name_no_norse_from: 'Rúnar sees no Norse root in this name — its roots go back to {origin}.',
-    name_lore_intro:    'Your life rune comes from the day you were born. Your name is a separate thread — Rúnar can look at it, and will say plainly if it holds nothing of the north.',
+    name_lore_intro:    'Rúnar can look at your name, and will say plainly if it holds nothing of the north.',
     tree_rs_teaser:     'This rune is the root you grew from, carried since birth. Rúnar does not foretell it — he helps you remember it.',
     life_rune_free:   'Free',
     tree_rs_balance:    'your rune readings:',
@@ -2127,7 +2127,7 @@ const UI_TEXT = {
     // IS vymyšleno islandsky, ne přeloženo; is-grammar-qa čisté, korpus: komst í heiminn 158, hálfa mánuði 157, sólin var í 19, úr fornöld 223.
     tree_lr_origin:     'Árið snýst í gegnum tuttugu og fjóra hálfa mánuði, ein rún fyrir hvern. Lífsrúnin þín er sú sem sólin var í daginn sem þú komst í heiminn. Rúnirnar eru fornar, en þessi skipting ársins er það ekki. Hún er ný, ekki arfur úr fornöld.',
     name_lore_lbl:      'NORRÆNA NAFNIÐ ÞITT',
-    name_lore_intro_add: 'Lífsrúnin þín kemur frá deginum sem þú fæddist. Nafnið er annar þráður — gefðu Rúnari norræna nafnið þitt, þitt eigið eða nafn sem þú velur þér, og hann les hvað það ber.',
+    name_lore_intro_add: 'Gefðu Rúnari norræna nafnið þitt, þitt eigið eða nafn sem þú velur þér, og hann les hvað það ber.',
     name_lore_add_btn:  'Gefðu Rúnari norræna nafnið þitt',
     name_lore_limit:    'Rúnar hefur þegar lesið þau nöfn sem þú gafst honum.',
     tree_admin_reset:      'ENDURSTILLA LÍFSRÚN (ADMIN)',
@@ -2136,7 +2136,7 @@ const UI_TEXT = {
     name_no_norse:      'Rúnar sér enga norræna rót í þessu nafni.',
     name_known_untraced: 'Rúnar þekkir þetta nafn, en hefur ekki rakið rætur þess.',
     name_no_norse_from: 'Rúnar sér enga norræna rót í þessu nafni — það á rætur að rekja til {origin}.',
-    name_lore_intro:    'Lífsrúnin þín kemur frá deginum sem þú fæddist. Nafnið er annar þráður — Rúnar getur litið á það, og segir hreint út ef það ber ekkert norrænt.',
+    name_lore_intro:    'Rúnar getur litið á nafnið þitt og segir hreint út ef það ber ekkert norrænt.',
     tree_rs_teaser:     'Þessi rún er rótin undir öllu sem þú ert — hún hefur verið þín frá fæðingu. Rúnar les enga framtíð úr henni; hann hjálpar þér að muna hana.',
     life_rune_free:   'Fr\u00edtt',
     tree_rs_balance:    'spár:',
@@ -3511,16 +3511,23 @@ function runaDlazdiceHtml(r, p, bezVykladu) {
 }
 // Hlavička obrazovky, jejímž tématem je runa sama (Kolekce, Life Rune, runa dne): velký kámen, pod ním jméno, islandsky i výklad jména.
 // o: nad = řádek nad kamenem · vyznamy = významy pod jménem (jen Kolekce, jinde je ukáže ťuknutí na kámen) · lore = id textu, ve kterém
-// ťuknutí na význam rozsvítí místo · jazyk = jazyk toho textu, když je jiný než jazyk appky (runar-rune-popup.js hledá slova v něm).
+// ťuknutí na význam rozsvítí místo · puvod = delší vysvětlení pod „?“ za řádkem nad kamenem · jazyk = jazyk toho textu, když je jiný než jazyk appky (runar-rune-popup.js hledá slova v něm).
 function runaTemaHtml(r, o) {
   o = o || {};
   var d = rnSplit(r), kamen = runeSvg(r, { frame: true, cls: 'tema-kamen' });
   if (o.vyznamy && d.tr && rk(r).split(',')[0].trim().toLowerCase() === d.tr.toLowerCase()) d = { name: d.name, tr: '' };   // „Kyndill“ a hned pod ním „kyndill, innra ljós…“: jednou stačí
-  return (o.nad ? '<div class="tema-nad">' + escapeHtml(o.nad) + '</div>' : '')
+  var nad = o.puvod ? '<button class="hint-tgl" type="button" aria-expanded="false" onclick="temaPuvod(this)">' + escapeHtml(o.nad) + '</button>' : escapeHtml(o.nad || '');
+  return (nad ? '<div class="tema-nad">' + nad + '</div>' : '') + (o.puvod ? '<p class="tree-gate-text" hidden>' + escapeHtml(o.puvod) + '</p>' : '')
     + (o.bezKamene ? '' : o.vyznamy ? kamen : '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r, o.jazyk)) + '" data-kw="' + escapeHtml(rk(r, o.jazyk)) + '"'
       + (o.lore ? ' data-lore="' + o.lore + '"' : '') + '>' + kamen + '</span>')
     + '<div class="tema-jmeno">' + escapeHtml(d.name) + '</div>' + (d.tr ? '<div class="tema-vyklad">' + escapeHtml(d.tr) + '</div>' : '')
     + (o.vyznamy ? '<div class="tema-vyklad">' + escapeHtml(rk(r)) + '</div>' : '');
+}
+
+// „?“ za YOUR LIFE RUNE (2026-12-27, W-18): vysvětlení je delší než řádek, proto se rozbalí pod nadpisem; ťuknutí na nadpis ho zase schová.
+function temaPuvod(b) {
+  var p = b.parentNode.nextElementSibling, o = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(o)); p.hidden = !o;
 }
 
 // ─── rworld() ─────────────────────────────────────────

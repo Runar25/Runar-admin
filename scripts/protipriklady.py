@@ -640,6 +640,12 @@ PRIPADY = [
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (uz) return json({ text', 'if (false) return json({ text'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'const journal = stropDeniku(journalVstup);', 'const journal = journalVstup;'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/redeem-code/index.ts', 'replace', 'if (!ucetSmi)', 'if (false)'),
+ # 2026-12-27 (W-17, W-18, pozadí čtení): ztmavení, tlačítko u okraje, podklad čtení, podklad tvaru v klidu, „?“ bez účinku
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "g.classList.toggle('vybrano', ", "g.classList.toggle('vybrana', "),
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.lze-cist ~ #btn-speak{position:sticky;', '.lze-cist ~ #btn-speak{'),
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.layer1{margin-bottom:16px;}', '.layer1{background:#0a0e18;margin-bottom:16px;}'),
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-drzi{', '.vt-lepi{'),
+ ('chyti', 'verify_zpet.js', 'v2/runar-utils.js', 'replace', 'p.hidden = !o;', ''),
  # 2026-12-27: hlas se zase převádí přes fetch(), který ostrá adresa zakazuje — v každé ze tří cest
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'await hlasBlob(data.audio_url)', 'await fetch(data.audio_url).then(r => r.blob())'),
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-journal.js', 'replace', 'await hlasBlob(data.audio_url)', 'await fetch(data.audio_url).then(r => r.blob())'),

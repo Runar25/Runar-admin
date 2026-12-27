@@ -1707,7 +1707,7 @@ function _vyskaObrazovky() {
 var _MRIZKY = { 'rod-grid': 'rod-random', 'reader-grid': 'btn-random' };
 function mrizkaVejdi(id) {
   var g = document.getElementById(id), konec = document.getElementById(_MRIZKY[id]), app = document.querySelector('.app');
-  var p = g && g.closest('[id^="apane-"]'), k0 = g && g.querySelector('.rb-svg');
+  var p = g && g.closest('[id^="apane-"]'), k0 = g && g.querySelector('.rb:not(.on) .rb-svg');   // vybraný kámen je zvětšený, míra je z ostatních
   if (!k0 || !konec || !p || !app || !g.getClientRects().length) return;
   g.style.removeProperty('--kamen'); g.style.removeProperty('--mezera'); g.classList.remove('names-only');
   var h0 = k0.getBoundingClientRect().height, m0 = parseFloat(getComputedStyle(g).rowGap) || 0, pomer = m0 / h0;
@@ -1734,6 +1734,8 @@ function drawRandomRune() {
   if (!buttons.length) return;
   var randomBtn = document.getElementById('btn-random');
   if (randomBtn) randomBtn.disabled = true;
+  document.querySelectorAll('#reader-grid .rb.on').forEach(function (b) { b.classList.remove('on'); });   // světlo běží po celých kamenech, ne po ztmavených
+  _tahStav();
 
   // Timing: fast start, then slow down to final stop
   var delays = [];
@@ -1766,6 +1768,14 @@ function drawRandomRune() {
 }
 
 // ─── RUNE GRID ───────────────────────────────────────────
+// Stav tahu na mřížce (2026-12-27, W-17): .vybrano = runa je vybraná (ostatní kameny ztmavnou), .lze-cist = hlavní tlačítko jde použít
+// (drží u spodního okraje ono, ne náhodný tah). Třídy, ne :has(): starší iPhony ho neznají. Volá se všude, kde se mění výběr nebo tlačítko.
+function _tahStav() {
+  var g = document.getElementById('reader-grid'), b = document.getElementById('btn-speak');
+  if (!g || !g.classList) return;
+  g.classList.toggle('vybrano', !!g.querySelector('.rb.on'));
+  g.classList.toggle('lze-cist', !!b && !b.disabled);
+}
 function buildGrid() {
   const grid = document.getElementById('reader-grid');
   grid.innerHTML = '';
@@ -1790,6 +1800,7 @@ function buildGrid() {
           _bsp.textContent = t('speak_btn_add');
         }
       }
+      _tahStav();
     };
     grid.appendChild(btn);
   });

@@ -793,7 +793,7 @@ function _showTreeReading(rune, isIs) {
   // Hlavička = kámen a jméno pod ním jako v Kolekci (runaTemaHtml; 2026-12-27, DECISIONS 2026-12-27 (1)); do té doby věta „You carry the life
   // rune Gebo“ nad malým kamenem. Kámen je klikací jako ve čtení (KUKY 2026-09-13) — popup + data-lore zapíná ťuknutí na význam, které
   // zvýrazní místo v textu (runar-rune-popup.js). Jméno i klíče k tomu jdou v JAZYCE ULOŽENÉHO TEXTU (_lifeRuneLang), ne UI — hledají se v něm.
-  _treeTema('tree-tema', rune, { lore: 'tree-reading-text', jazyk: (_lifeRuneLang === 'is' || (!_lifeRuneLang && isIs)) ? 'is' : 'en' });
+  _treeTema('tree-tema', rune, { puvod: t('tree_lr_origin'), lore: 'tree-reading-text', jazyk: (_lifeRuneLang === 'is' || (!_lifeRuneLang && isIs)) ? 'is' : 'en' });
   var open = document.getElementById('tree-static-open');
   if (open) open.textContent = '';
   var txt = document.getElementById('tree-reading-text');

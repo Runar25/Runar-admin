@@ -363,6 +363,14 @@ function _vtNapoj(a) {
 }
 // přilepení pod horní lištu a řádek se šipkou (výšku drží _navVyska v runar-pohyb.js)
 function _vtLepi(el) { el.style.top = 'var(--pod-listou, 76px)'; }
+// Podklad má tvar výkladu jen, dokud je přilepený a text pod ním projíždí (.vt-drzi); v klidu žádný, jako ostatní stránky (owner 2026-12-27)
+function _vtDrzi() {
+  document.querySelectorAll('.vt-lepi').forEach(function (l) {
+    var r = l.getBoundingClientRect();
+    if (r.height) l.classList.toggle('vt-drzi', r.top <= (parseFloat(getComputedStyle(l).top) || 0) + 1);
+  });
+}
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('scroll', _vtDrzi, { passive: true });
 // jen v prohlížeči: kontroly (verify_ask_hints.js aj.) načítají tenhle soubor se zástupným document bez addEventListener
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', function (e) {
   var g = e.target && e.target.closest ? e.target.closest('.vt .rlbl-glyph') : null;
@@ -691,6 +699,7 @@ function _setSpreadMode(mode) {
     var _sb = document.getElementById('btn-speak');
     if (_sb) { _sb.textContent = t('speak_btn_draw'); _sb.disabled = true; }
   }
+  _tahStav();
   mrizkaVejdi('reader-grid');   // řádek výkladu nad mřížkou je u každého jinak vysoký (runar-app.js)
 }
 
@@ -747,6 +756,7 @@ function _syncSpeakBtn() {
   var cfg = SPREAD_CONFIG[_SPREAD_COST_KEY[_spreadMode]];
   b.disabled = !!cfg && _spreadCount(_spreadRunesNow()) < cfg.rune_count;
   b.textContent = t(_speakBtnKey());
+  if (typeof _tahStav === 'function') _tahStav();   // runar-app.js; kontroly načítají tenhle soubor i bez něj
 }
 function _spreadAdd(arr, n, rune) {
   for (var i = 0; i < n; i++) { if (!arr[i]) { arr[i] = rune; return true; } }
@@ -758,6 +768,7 @@ function _syncGridUsed() {
   document.querySelectorAll('#reader-grid .rb').forEach(function(b){
     var used = names.indexOf(b.dataset.rune) !== -1;
     b.classList.toggle('used', used);
+    if (used) b.classList.remove('on');   // položená runa už není vybraná
     b.disabled = used;
   });
 }
@@ -792,6 +803,7 @@ function _updateSpreadSlots(cfg) {
           _updateSpreadSlots(cfg);
           var speakBtn = document.getElementById('btn-speak');
           if (speakBtn) speakBtn.disabled = true;
+          _tahStav();
         };
       })(i);
     } else {

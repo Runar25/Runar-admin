@@ -1076,16 +1076,23 @@ function runaDlazdiceHtml(r, p, bezVykladu) {
 }
 // Hlavička obrazovky, jejímž tématem je runa sama (Kolekce, Life Rune, runa dne): velký kámen, pod ním jméno, islandsky i výklad jména.
 // o: nad = řádek nad kamenem · vyznamy = významy pod jménem (jen Kolekce, jinde je ukáže ťuknutí na kámen) · lore = id textu, ve kterém
-// ťuknutí na význam rozsvítí místo · jazyk = jazyk toho textu, když je jiný než jazyk appky (runar-rune-popup.js hledá slova v něm).
+// ťuknutí na význam rozsvítí místo · puvod = delší vysvětlení pod „?“ za řádkem nad kamenem · jazyk = jazyk toho textu, když je jiný než jazyk appky (runar-rune-popup.js hledá slova v něm).
 function runaTemaHtml(r, o) {
   o = o || {};
   var d = rnSplit(r), kamen = runeSvg(r, { frame: true, cls: 'tema-kamen' });
   if (o.vyznamy && d.tr && rk(r).split(',')[0].trim().toLowerCase() === d.tr.toLowerCase()) d = { name: d.name, tr: '' };   // „Kyndill“ a hned pod ním „kyndill, innra ljós…“: jednou stačí
-  return (o.nad ? '<div class="tema-nad">' + escapeHtml(o.nad) + '</div>' : '')
+  var nad = o.puvod ? '<button class="hint-tgl" type="button" aria-expanded="false" onclick="temaPuvod(this)">' + escapeHtml(o.nad) + '</button>' : escapeHtml(o.nad || '');
+  return (nad ? '<div class="tema-nad">' + nad + '</div>' : '') + (o.puvod ? '<p class="tree-gate-text" hidden>' + escapeHtml(o.puvod) + '</p>' : '')
     + (o.bezKamene ? '' : o.vyznamy ? kamen : '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r, o.jazyk)) + '" data-kw="' + escapeHtml(rk(r, o.jazyk)) + '"'
       + (o.lore ? ' data-lore="' + o.lore + '"' : '') + '>' + kamen + '</span>')
     + '<div class="tema-jmeno">' + escapeHtml(d.name) + '</div>' + (d.tr ? '<div class="tema-vyklad">' + escapeHtml(d.tr) + '</div>' : '')
     + (o.vyznamy ? '<div class="tema-vyklad">' + escapeHtml(rk(r)) + '</div>' : '');
+}
+
+// „?“ za YOUR LIFE RUNE (2026-12-27, W-18): vysvětlení je delší než řádek, proto se rozbalí pod nadpisem; ťuknutí na nadpis ho zase schová.
+function temaPuvod(b) {
+  var p = b.parentNode.nextElementSibling, o = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(o)); p.hidden = !o;
 }
 
 // ─── rworld() ─────────────────────────────────────────

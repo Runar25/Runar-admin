@@ -15,6 +15,7 @@
 - E-mail testerům o nové adrese odeslal owner 2026-12-27; odkaz v něm jde přes stránku Googlu (přebalil ho konektor Gmailu, i bez `https://`). Dva krátké koncepty bez odkazu čekají (T-29).
 - **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): až owner spustí SQL stropů (T-30), pustit `scripts/utils/zkouska_odolnosti.js` po další noční záloze.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-28 po 20:00 ověřit první večerní běh na GitHubu.
+- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004. W-17, W-18 a pozadí čtení (DECISIONS 2026-12-27 (11)) jdou ven 2026-12-28 večer.
 - Po prvním hlasu výkladu zkontrolovat log `elevenlabs-proxy` („voice timing: words … do not match“); do 2026-12-21 žádný nový hlas.
 
 ## Pozor na
@@ -31,5 +32,4 @@
 - (2026-12-27) T-26: „ano, nasaď i těch 13 funkcí“ → nasazené a ověřené (DECISIONS 2026-12-27 (6)).
 - (2026-12-27) T-27: „kombinace 1 a 2. plus moje uprava“ → postavené (DECISIONS 2026-12-27 (4)); počkat, co řekne po vyzkoušení na starším iPhonu.
 - (2026-12-27) T-25: „ano, nasaď“ → nasazeno; T-16: „nech je tam ale priprav novy email“ → příjemci zůstali, text nový.
-- (2026-12-25) T-24: „dame jedna.“ → tlačítko runy dne roste málo (86 → 100 %), tak je v appce.
 

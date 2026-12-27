@@ -71,6 +71,9 @@
 // VLASTNÍ .strana .strana-nazev .help-hero .help-rune .help-title .help-sub .help-section .help-section-label .help-block .help-block-title .help-block-body .contact-card .contact-card-lbl .contact-card-text — nápověda a zásady: lišta a text jako appka; do 2026-12-27 dvě kopie v těch stránkách
 // VLASTNÍ .coll-dve — Kolekce od 1000 px: mřížka run vlevo, vysvětlení vpravo (owner 2026-12-26, W-12)
 // VLASTNÍ .zdravi — po dobu pozdravu mu nápis RÚNAR v liště uvolní místo (2026-12-26)
+// VLASTNÍ .vybrano .lze-cist — stavy mřížky tahu, ne prvky: ztmavené kameny kolem vybraného a hlavní tlačítko u okraje (W-17, owner 2026-12-27)
+// VLASTNÍ .vt-drzi — stav .vt-lepi: podklad jen, dokud je tvar výkladu přilepený (owner 2026-12-27)
+// VLASTNÍ .tree-name-lore — čára nad sekcí jména, ať není součástí životní runy (W-18, owner 2026-12-27)
 // VLASTNÍ .vt .vt-lepi .vt-hraje .vt-p .vt-p1 .vt-p2 .vt-p3 .vt-p4 .vt-p5 .vt-p6 .vt-p7 .vt-p8 .vt-p9 .vt-norns .vt-kriz .vt-horseshoe .vt-yggdrasil .vt-misto — tvar výkladu nad textem, za hlasu přilepený a zmenšený se svítícím kamenem a místem (varianta D, owner 2026-12-19, hlášení 7a9be37d); rozmístění jako sloty tahu, žádná komponenta tvar nenese
 // VLASTNÍ .uvod .u-foto .u-jmeno .u-zbytek .u-runa .u-hned — úvodní obrazovka (owner T-17, T-22): třídy na <html>, jen pořadí, v jakém se appka odkryje
 // VLASTNÍ .u-mluvi .u-slovo — věta, kterou Rúnar „říká“ po slovech; jen během úvodu, pak zmizí z DOM

@@ -265,7 +265,7 @@ const srv = http.createServer((req, res) => {
     // (G) „?“ u popisků formuláře (2026-12-27, do té doby „+“): ťuknutí ukáže v popisku pár slov místo „(optional)“ a druhé ťuknutí je zase schová
     const napovedy = (jz) => ev(`(() => {
       setLang(${JSON.stringify(jz)});
-      return [...document.querySelectorAll('.hint-tgl')].map((b) => b.getAttribute('data-hint')).map((id) => {
+      return [...document.querySelectorAll('.hint-tgl[data-hint]')].map((b) => b.getAttribute('data-hint')).map((id) => {
         const el = () => document.querySelector('.hint-tgl[data-hint="' + id + '"]'), veta = () => el().querySelector('.hint-veta');
         el().click(); const v = { id, text: veta() ? veta().textContent.trim() : null, otevreno: el().getAttribute('aria-expanded') === 'true' && !el().querySelector('.opt') };
         el().click(); v.zavreno = !veta() && el().getAttribute('aria-expanded') === 'false';

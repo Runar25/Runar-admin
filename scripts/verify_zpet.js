@@ -123,8 +123,23 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(await vidim('#reader-setup') && !await vidim('#reader-grid') && await ev(`!!document.querySelector('#reader-setup .pill.on, #reader-setup .pill.sel, #reader-setup .pill.active')`), 'krok zpět z tahu ukáže formulář s vyplněnými volbami');
     await ev('startReading(); 1'); await sleep(60);
     rekni(await ev(`document.getElementById('reader-rune-info').textContent === '' && document.getElementById('btn-speak').disabled && !document.querySelector('#reader-grid .rb.on')`), 'nový tah začíná bez runy z minula');
-    await klik('#reader-grid .rb:nth-child(3)'); await ev('readRune(); 1'); await az(`document.getElementById('out-short').textContent.replace(/\\s+/g, ' ').trim().length >= ${TEXT.length - 5}`, 15000); await az('!_cteniBezi', 3000);
+    await klik('#reader-grid .rb:nth-child(3)'); await sleep(350);
+    const vyb = await ev(`(() => { const g = document.getElementById('reader-grid'), k = (n) => g.querySelector('.rb:nth-child(' + n + ') .rb-svg'), o = (e) => +getComputedStyle(e).opacity, p = (i) => getComputedStyle(document.getElementById(i)).position;
+      return { on: o(k(3)), jiny: o(k(4)), jmeno: o(g.querySelector('.rb:nth-child(4) .rb-n')), vetsi: k(3).getBoundingClientRect().width / k(4).getBoundingClientRect().width, cist: p('btn-speak'), nahoda: p('btn-random') }; })()`);
+    rekni(vyb.on === 1 && vyb.jiny < .6 && vyb.jmeno === 1 && vyb.vetsi > 1.2 && vyb.cist === 'sticky' && vyb.nahoda === 'static',
+      'vybraná runa je větší, ostatní kameny ztmavnou (jména ne) a u okraje drží hlavní tlačítko (W-17)', JSON.stringify(vyb));
+    await ev('readRune(); 1'); await az(`document.getElementById('out-short').textContent.replace(/\\s+/g, ' ').trim().length >= ${TEXT.length - 5}`, 15000); await az('!_cteniBezi', 3000);
     rekni(await vidim('#reader-output') && await vidim('#nav-back'), 'u hotového čtení je ‹ BACK');
+    const poz = await ev(`(async () => {
+      const bg = (e) => getComputedStyle(e).backgroundColor, nic = 'rgba(0, 0, 0, 0)', l = document.getElementById('single-layer1'), v = document.createElement('div');
+      v.innerHTML = '<div style="height:900px"></div><div class="vt-lepi" style="top:60px">x</div><div style="height:2400px"></div>'; document.body.appendChild(v);
+      const h = v.children[1], y0 = scrollY, na = async (y) => { scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); return bg(h); }, y = h.getBoundingClientRect().top + scrollY;
+      const o = { cteni: bg(l) === nic, okraj: getComputedStyle(l).paddingLeft, klid: await na(y - 300) === nic, drzi: await na(y + 500) !== nic, zpet: await na(y - 300) === nic };
+      v.remove(); scrollTo(0, y0); return o; })()`);
+    rekni(poz.cteni && poz.okraj === '0px' && poz.klid && poz.drzi && poz.zpet, 'čtení nemá vlastní podklad ani vnitřní okraj, tvar výkladu ho má, jen dokud je přilepený', JSON.stringify(poz));
+    const lr = await ev(`(() => { const d = document.createElement('div'); d.innerHTML = runaTemaHtml(RUNES[4], { nad: t('life_rune_lbl'), puvod: t('tree_lr_origin') }); document.body.appendChild(d);
+      const b = d.querySelector('.hint-tgl'), p = d.querySelector('p'), v = () => p.getClientRects().length > 0, o = [v()]; b.click(); o.push(v()); b.click(); o.push(v()); d.remove(); return o.join() + (p.textContent === t('tree_lr_origin')); })()`);
+    rekni(lr === 'false,true,falsetrue', 'původ životní runy je pod „?“: ťuknutí ho ukáže, druhé schová (W-18)', lr);
     await klik('#nav-back'); await klid();
     rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), '‹ BACK z hotového čtení vede na formulář');
 
@@ -198,7 +213,8 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     await ev("showAppTab('collection'); 1"); await sleep(120); await klik('#coll-grid [data-rune="Isa"]');
     rekni(await vidim('#coll-grid') && await vidim('#cd-tema') && !await vidim('#nav-back'), 'na počítači je runa vedle mřížky a ‹ BACK není');
     await sirka(700, 720); await sleep(150); rekni(await vidim('#nav-back') && !await vidim('#coll-grid') && await vidim('#cd-tema'), 'po zúžení okna je otevřená runa přes celou obrazovku a ‹ BACK se objeví');
-    await sirka(1280, 720); await sleep(150); rekni(!await vidim('#nav-back') && await vidim('#coll-grid'), 'po rozšíření zpátky vedle sebe'); await klid();
+    await sirka(1280, 720); for (let k = 0; k < 20 && (await vidim('#nav-back') || !await vidim('#coll-grid')); k++) await sleep(150);   // zatížený počítač překreslí později
+    rekni(!await vidim('#nav-back') && await vidim('#coll-grid'), 'po rozšíření zpátky vedle sebe'); await klid();
     await ev("showAppTab('reading'); 1"); await sleep(80); const n0 = await ev(`(() => { const r = document.getElementById('nav-sipka').getBoundingClientRect(); return r.left + r.width / 2; })()`);
     await ev('resetReader(); startReading(); 1'); await sleep(80);
     const n1 = await ev(`(() => { const r = document.getElementById('nav-sipka').getBoundingClientRect(), b = document.getElementById('nav-back').getBoundingClientRect(); return [r.left + r.width / 2, r.left - b.right, !document.getElementById('nav-dal').getClientRects().length]; })()`);
