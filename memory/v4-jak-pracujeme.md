@@ -3,6 +3,7 @@ name: v4-jak-pracujeme
 description: V4 — owner staví texty po cestách návrhu; nad cestou definice (co věta říká, ne jak zní); stejný postup pro všechny části
 metadata:
   type: feedback
+spoust_soubor: docs/eval/2026-11-26-v4-sfery/**, docs/runy/**
 ---
 
 Jak s ownerem stavíme V4 (H254, H258–H260, 2026-12-26/27); celé znění v rozcestníku
