@@ -125,8 +125,8 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(await ev(`document.getElementById('reader-rune-info').textContent === '' && document.getElementById('btn-speak').disabled && !document.querySelector('#reader-grid .rb.on')`), 'nový tah začíná bez runy z minula');
     await klik('#reader-grid .rb:nth-child(3)'); await sleep(350);
     const vyb = await ev(`(() => { const g = document.getElementById('reader-grid'), k = (n) => g.querySelector('.rb:nth-child(' + n + ') .rb-svg'), o = (e) => +getComputedStyle(e).opacity, p = (i) => getComputedStyle(document.getElementById(i)).position;
-      return { on: o(k(3)), jiny: o(k(4)), jmeno: o(g.querySelector('.rb:nth-child(4) .rb-n')), vetsi: k(3).getBoundingClientRect().width / k(4).getBoundingClientRect().width, cist: p('btn-speak'), nahoda: p('btn-random') }; })()`);
-    rekni(vyb.on === 1 && vyb.jiny < .6 && vyb.jmeno === 1 && vyb.vetsi > 1.2 && vyb.cist === 'sticky' && vyb.nahoda === 'static',
+      return { on: o(k(3)), jiny: o(k(4)), jmeno: o(g.querySelector('.rb:nth-child(4) .rb-n')), vetsi: k(3).getBoundingClientRect().width / k(4).getBoundingClientRect().width, cist: p('btn-speak'), stin: getComputedStyle(document.getElementById('btn-speak')).boxShadow !== 'none', nahoda: p('btn-random') }; })()`);
+    rekni(vyb.on === 1 && vyb.jiny < .6 && vyb.jmeno === 1 && vyb.vetsi > 1.2 && vyb.cist === 'sticky' && vyb.stin && vyb.nahoda === 'static',
       'vybraná runa je větší, ostatní kameny ztmavnou (jména ne) a u okraje drží hlavní tlačítko (W-17)', JSON.stringify(vyb));
     await ev('readRune(); 1'); await az(`document.getElementById('out-short').textContent.replace(/\\s+/g, ' ').trim().length >= ${TEXT.length - 5}`, 15000); await az('!_cteniBezi', 3000);
     rekni(await vidim('#reader-output') && await vidim('#nav-back'), 'u hotového čtení je ‹ BACK');
@@ -138,8 +138,8 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
       v.remove(); scrollTo(0, y0); return o; })()`);
     rekni(poz.cteni && poz.okraj === '0px' && poz.klid && poz.drzi && poz.zpet, 'čtení nemá vlastní podklad ani vnitřní okraj, tvar výkladu ho má, jen dokud je přilepený', JSON.stringify(poz));
     const lr = await ev(`(() => { const d = document.createElement('div'); d.innerHTML = runaTemaHtml(RUNES[4], { nad: t('life_rune_lbl'), puvod: t('tree_lr_origin') }); document.body.appendChild(d);
-      const b = d.querySelector('.hint-tgl'), p = d.querySelector('p'), v = () => p.getClientRects().length > 0, o = [v()]; b.click(); o.push(v()); b.click(); o.push(v()); d.remove(); return o.join() + (p.textContent === t('tree_lr_origin')); })()`);
-    rekni(lr === 'false,true,falsetrue', 'původ životní runy je pod „?“: ťuknutí ho ukáže, druhé schová (W-18)', lr);
+      const b = d.querySelector('.hint-tgl'), p = d.querySelector('p'), v = () => (p.getClientRects().length > 0) + getComputedStyle(b, '::after').content, o = [v()]; b.click(); o.push(v()); b.click(); o.push(v()); d.remove(); return o.join() + (p.textContent === t('tree_lr_origin')); })()`);
+    rekni(lr === 'false"?",true"×",false"?"true', 'původ životní runy je pod „?“: ťuknutí ho ukáže a „?“ změní v „×“, druhé schová (W-18)', lr);
     await klik('#nav-back'); await klid();
     rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), '‹ BACK z hotového čtení vede na formulář');
 

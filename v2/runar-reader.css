@@ -212,7 +212,8 @@ body:has(#side-panel.open) #br-btn{display:none;}
 #rod-random,#btn-random{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2;
   background:linear-gradient(rgba(255,191,0,.05),rgba(255,191,0,.05)),var(--panel);}   /* na nejnižších obrazovkách drží u okraje, runy pod ním neprosvítají */
 /* runa je vybraná: u okraje drží hlavní tlačítko, náhodný tah se vrátí na své místo (_tahStav v runar-app.js) */
-.lze-cist ~ #btn-random{position:static;} .lze-cist ~ #btn-speak{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;}
+.lze-cist ~ #btn-random{position:static;} .lze-cist ~ #btn-speak{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;
+  box-shadow:0 calc(14px + env(safe-area-inset-bottom)) 0 var(--bg),0 -8px 0 var(--bg);}   /* stín zakryje mezeru pod tlačítkem, kudy prokukovaly kameny */
 #rod-random{margin:8px 0 0;}
 #coll-uvod{padding-top:24px;}
 @media(max-height:760px){#apane-runeday .tree-life-rune-section,#coll-uvod{padding-top:6px;} #rod-sub{padding-bottom:6px;}}
@@ -501,6 +502,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
 .hint-tgl::after,.guide-lbl::after{content:"?";display:inline-block;margin-left:.6em;font-family:'Cinzel',serif;font-size:1.35em;line-height:1;color:inherit;}
 .guide-lbl[aria-expanded="true"]::after{content:"×";font-family:'Literata',serif;font-size:1.7em;line-height:.79;}
 .hint-tgl[aria-expanded="true"]::after{content:none;}
+.tema-nad .hint-tgl[aria-expanded="true"]::after{content:"×";font-family:'Literata',serif;}   /* text je pod nadpisem, ne na místě „?“: křížek říká, že jde zavřít (W-18) */
 .hint-tgl[aria-expanded="true"]{white-space:nowrap;}
 .hint-veta{margin-left:.5em;font-family:'Literata',serif;font-size:var(--t);line-height:1;letter-spacing:0;text-transform:none;color:var(--muted);}
 .ask-lbl::after,#reader-card1-lbl::after,.xp-plus{content:"";display:inline-block;flex-shrink:0;width:12px;height:6px;margin-left:.75em;vertical-align:middle;position:relative;top:-1px;
