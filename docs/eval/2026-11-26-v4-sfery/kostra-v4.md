@@ -104,6 +104,7 @@ The figure „X does not Y; it only Z“ is allowed: only the same structure rep
 - **One primary definition per part** (H254): everything else about it is history. When the owner or Gemini says something different, say how it is written now before anything changes; it changes only for a better idea, recorded with when, who and why. The same for every part.
 - **His sentence is a view, not a definition** (H255): check it like an idea from Gemini (how it is written now, what it changes in a finished text, strong and weak points); only his yes to a definition changes it. No other extreme either: the cards are the definitions, nothing is redone from scratch (H256).
 - **Every part keeps its path** (H258): each step with date, who brought it and why, newest on top; a Gemini talk is answered and compared with the last step. A remark about one spot changes that spot only.
+- **Above each path, its definition** with its own path; what moved a step matters more than who (H259). V4 takes from v2 what worked and stays open.
 - No API; judges = subagents without context, following `docs/postup-agenti.md` (memory `naklady-testovani`). Before a proposal `node scripts/utils/uz_vime.js`;
   the owner's words are read whole in the transcript (`node scripts/utils/najdi_v_konverzacich.js`), not in another session's summary.
 - Image: [`system-obrazu.md`](system-obrazu.md) (procedure) + [`docs/postup-obraz.md`](../../postup-obraz.md) (sentence rules); machine `scripts/verify_obrazy_navrh.js`.

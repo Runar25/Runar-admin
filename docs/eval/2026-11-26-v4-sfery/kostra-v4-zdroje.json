@@ -3420,6 +3420,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H259": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-27 v session 009e0353, přečtená celá, odpověď na ukázku cesty druhé věty.",
+   "otazka": "Zpráva se ptá „jde to jeste lepe? silne slabe stranky? pujde to aplikovat na ostatni casti?“; samotné pokyny jsou jasné.",
+   "vyklad": "Approval of the direction and additions. The path of a proposal lets one see where it went wrong, step back, combine steps and then settle the model. Above each path stands the definition of what the sentence should say, with its own path. What moved a step and its text matter more than who brought it; a missing author may be filled in later. The whole system must be clearly recognisable. V4 is a new way of reading the runes: it takes from v2 what worked, stays open and keeps growing.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "ee614f8c88e8",
+    "kde": [
+     "2026-12-27 12:06 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }
