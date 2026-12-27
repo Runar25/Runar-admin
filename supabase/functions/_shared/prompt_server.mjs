@@ -132,9 +132,12 @@ export function prehravac() {
 // Vrací { system, prompt, builder, cena, maxTokens, denik: {kind, rune_name, rune_glyph, rune_display?} | null,
 // zivotni: {cislo, lang} | null (jen životní runa), dne: {runa, lang, otevreno, losy, verze, rod} | null (jen runa dne), draws (prompt_draws do deníku, jen čtení run), stav (sáček po skládání), los } nebo { chyba }.
 export function slozPromptServer(stin, { mode = "", tier = "", admin = false, korekce = null, vlastni = null, askCteni = null } = {}) {
+  // Zápis je cizí vstup: builder smí být jen text a mode jen klíč z POVOLENE, ne zděděná vlastnost objektu („constructor“). Do 2026-12-27
+  // na obojím funkce spadla a proxy pustila text prohlížeče (verify_server_podvrh.js).
   if (!stin || typeof stin !== "object" || !stin.sys || !stin.prompt) return { chyba: "no_record" };
+  if (typeof stin.sys.builder !== "string" || typeof stin.prompt.builder !== "string") return { chyba: "builder_not_text" };
   if (JSON.stringify(stin).length > 120000) return { chyba: "record_too_large" };
-  const povolene = POVOLENE[mode];
+  const povolene = Object.hasOwn(POVOLENE, String(mode)) ? POVOLENE[mode] : null;
   if (!povolene) return { chyba: "mode_without_builder" };
   if (String(stin.sys.builder) !== "buildSysPrompt") return { chyba: "system_not_buildSysPrompt" };
   if (!povolene.includes(String(stin.prompt.builder))) return { chyba: "builder_not_allowed_for_mode" };

@@ -1,6 +1,6 @@
 // Supabase Edge Function: redeem-code
 // Verifies a gift code, adds credits to user account, marks code as used.
-// Rate limit: 5 attempts / 15 min per IP — brute-force protection
+// Rate limit: 5 attempts / 15 min per IP and per account — brute-force protection
 // Deploy: supabase functions deploy redeem-code --project-ref pmitxjvkeovijreepror --no-verify-jwt
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
@@ -50,6 +50,11 @@ serve(async (req) => {
       authHeader.replace("Bearer ", ""),
     );
     if (authErr || !user) return json({ error: "Invalid session" }, 401);
+
+    // Druhý strop na účet (2026-12-27, zkouška odolnosti): adresu výš bere funkce z hlavičky, kterou si klient může napsat sám, takže
+    // hádání kódů s vymyšlenou adresou nic nezastavilo. Účet si vymyslet nejde.
+    const { data: ucetSmi } = await sb().rpc("check_rate_limit", { p_key: `redeem:user:${user.id}`, p_window_seconds: 900, p_max_requests: 5 });
+    if (!ucetSmi) return json({ error: "rate_limited", message: "Too many attempts. Please wait 15 minutes." }, 429);
 
     // ── Find code (code is the PK) ──
     const normalized = code.trim().toUpperCase();

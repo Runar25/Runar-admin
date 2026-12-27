@@ -158,14 +158,15 @@ const MAPA = {
     },
   },
   'redeem-code': {
-    kdo: 'přihlášený', velikost: '—', cetnost: '5 pokusů / 15 min na IP (před přihlášením — proti hádání kódů)',
-    log: 'chyby anglicky', pozn: 'limit jen na IP: kdo má víc IP, hádá rychleji — síla kódů rozhoduje (bod 4 zadání, neověřeno)',
+    kdo: 'přihlášený', velikost: '—', cetnost: '5 pokusů / 15 min na IP (před přihlášením) a 5 / 15 min na účet (2026-12-27)',
+    log: 'chyby anglicky', pozn: 'IP bere z hlavičky, kterou si klient napíše sám — hádání doopravdy drží strop na účet; zkouší verify_server_podvrh.js',
     ochrany: {
       'if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);': POST,
       'if (!code?.trim()) return json({ error: "Missing code" }, 400);': 'prázdný kód',
       'if (!allowed) {': 'rate limit na IP (fail-closed)',
       'if (!authHeader) return json({ error: "Not authenticated" }, 401);': HLAV,
       'if (authErr || !user) return json({ error: "Invalid session" }, 401);': PRIHL,
+      'if (!ucetSmi) return json({ error: "rate_limited", message: "Too many attempts. Please wait 15 minutes." }, 429);': 'rate limit na účet (fail-closed)',
       'if (fetchErr || !gift) return json({ error: "Code not found" }, 404);': 'neexistující kód',
       'if (gift.used_by || gift.used_at) return json({ error: "Code already used" }, 409);': 'použitý kód',
       'if (!markedRows || markedRows.length === 0) return json({ error: "Code already redeemed" }, 409);': 'souběh: kód mezitím uplatnil jiný (CAS)',

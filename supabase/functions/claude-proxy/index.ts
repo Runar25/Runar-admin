@@ -362,10 +362,22 @@ function composeReading(raw: string): string {
 // the deduction and the insert are SEPARATE writes (deduction first), so a reading whose insert failed
 // may have been charged and still lands with credits_used = false (2026-10-09 kontrola architektury;
 // until then this said the deduction „failed with the insert“, which the code does not guarantee).
+// Strop polí deníku od prohlížeče (2026-12-27): řádek jinak mohl mít megabajty a databáze má 500 MB na všechno. Appka pustí otázku do
+// 160 znaků, takže poctivý vstup strop nikdy nepotká; text modelu (answer, model_text) se nezkracuje. Vyměněný řetězec, ne odmítnutí:
+// čtení už je zaplacené a hotové.
+const DENIK_POLE_MAX = 2000, DENIK_LOSY_MAX = 20000;
+// deno-lint-ignore no-explicit-any
+function stropDeniku(j: any): any {
+  const o: Record<string, unknown> = { ...j };
+  for (const k of Object.keys(o)) if (k !== "answer" && k !== "model_text" && typeof o[k] === "string") o[k] = (o[k] as string).slice(0, DENIK_POLE_MAX);
+  if (o.draws && JSON.stringify(o.draws).length > DENIK_LOSY_MAX) o.draws = null;
+  return o;
+}
 async function persistJournal(
-  journal: any, userId: string, text: string, creditsUsed: boolean,
+  journalVstup: any, userId: string, text: string, creditsUsed: boolean,
   usage: Record<string, unknown> | null = null,
 ): Promise<{ readingId: string | null; askSaved: boolean }> {
+  const journal = stropDeniku(journalVstup);
   let readingId: string | null = null;
   let askSaved = false;
   try {
@@ -541,9 +553,14 @@ serve(async (req: Request) => {
         return json({ error: "update_app", message: "The runes are quiet. Reload the app and try again." }, 400);
       }
       if (zapis) {
-        let sv: any = null, detail: Record<string, unknown>;
-        try {
-          const { slozPromptServer } = await import("../_shared/prompt_server.mjs");
+        // 2026-12-27 (zkouška odolnosti, T-19): načtení balíčku a skládání zvlášť. Do té doby je držel jeden try, takže i zápis, na kterém
+        // skládání SPADLO (mode "constructor", builder jako objekt), dopadl jako výpadek balíčku a k modelu šel text prohlížeče — v režimu
+        // životní runy zdarma a dokola. Teď je pád skládání odmítnutí jako každá jiná chyba zápisu. Hlídá verify_server_podvrh.js.
+        // deno-lint-ignore no-explicit-any
+        let sv: any = null, slozPromptServer: any = null, detail: Record<string, unknown> = {};
+        try { ({ slozPromptServer } = await import("../_shared/prompt_server.mjs")); }
+        catch (e) { detail = { server: true, chyba: "import: " + String((e as Error)?.message || e).slice(0, 180) }; }
+        if (slozPromptServer) try {
           // F3b (2026-11-02, owner „1. ano“): losuje server — náhoda serveru, sáček z prompt_state, poslední obraz z deníku.
           // Text appky se tím od serverového liší (jiný los), proto se už neporovnává; shodu se stejným losem hlídá smoke ㊍.
           const [uloz, posledniObraz, askCteni] = await Promise.all([stavZDb(userId as string), posledniObrazZDb(userId as string, zapis),
@@ -553,7 +570,7 @@ serve(async (req: Request) => {
           detail = sv.chyba ? { server: true, vlastni: true, chyba: sv.chyba }
             : { server: true, vlastni: true, builder: sv.builder, delka_server: String(sv.prompt).length, nahod: sv.los?.nahod ?? null,
                 ...(mode === "ask" ? { ask_overeno: askCteni !== null, ask_nahrazeno: !!sv.askNahrazeno } : {}) };
-        } catch (e) { detail = { server: true, chyba: "import: " + String((e as Error)?.message || e).slice(0, 180) }; }
+        } catch (e) { sv = { chyba: "compose_failed" }; detail = { server: true, vlastni: true, chyba: "compose: " + String((e as Error)?.message || e).slice(0, 180) }; }
         zapisStin(detail);
         if (sv && sv.chyba) {
           if (!isAdmin) return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 400);
@@ -631,6 +648,8 @@ serve(async (req: Request) => {
     // starý počet); cena omylu je jedna odpověď navíc. Zápis do deníku je od 2026-09-27 atomický (append_follow_up) — žádná
     // odpověď se už neztratí, jen může výjimečně přibýt jedna nad limit.
     const askLimit = ASKS_PER_READING[userTier] ?? 0;
+    // Číslo výměny jen krátký text; cokoli jiného = bez čísla (výměna se vždycky přidá a počítá).
+    if (journal?.kind === "ask" && !(typeof journal.ask_entry_id === "string" && journal.ask_entry_id.length <= 64)) journal.ask_entry_id = null;
     if (mode === "ask" && askLimit < 1) {
       return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 403);
     }
@@ -639,7 +658,12 @@ serve(async (req: Request) => {
       const { data: parent } = await sb().from("readings")
         .select("follow_up").eq("id", journal.reading_id).eq("user_id", userId).maybeSingle();
       if (parent) {
-        const used = Array.isArray(parent.follow_up) ? parent.follow_up.length : 0;
+        const vymeny = Array.isArray(parent.follow_up) ? parent.follow_up : [];
+        const used = vymeny.length;
+        // Výměna se stejným číslem už ve čtení je (2026-12-27): append_follow_up ji podruhé nepřidá, takže `used` nerostlo a Premium se
+        // ptal dokola zdarma. Teď dostane uloženou odpověď bez modelu — totéž, co potřebuje appka, které se odpověď cestou ztratila.
+        const uz = journal.ask_entry_id ? vymeny.find((v: { id?: unknown }) => v?.id === journal.ask_entry_id) : null;
+        if (uz) return json({ text: String(uz.a ?? ""), ask_saved: true, stored: true });
         if (used >= askLimit) {
           return json({ error: "ask_limit", message: "The runes have answered all they will for this reading." }, 403);
         }
@@ -1074,7 +1098,9 @@ serve(async (req: Request) => {
     if (isLifeRune && userId && zivotniServer) {
       const { error: lErr } = await sb().from("user_profiles")
         .update({ life_rune_number: zivotniServer.cislo, life_rune_text: text, life_rune_lang: zivotniServer.lang })
-        .eq("id", userId).is("life_rune_text", null);
+        // I prázdný text = nezapsaná (2026-12-27): prázdný si smí zapsat prohlížeč, brána výš ho bere jako žádnou runu a zápis jen přes
+        // `is null` ho minul → životní runa zdarma dokola.
+        .eq("id", userId).or('life_rune_text.is.null,life_rune_text.eq.""');
       if (lErr) console.error("life rune persist failed:", lErr.message);
     }
 
