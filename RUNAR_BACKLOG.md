@@ -375,12 +375,11 @@ hlídal jen V2 cestu.
   skriptu projekt probouzí denní úloha runar-schranka (`scripts/ulohy/schranka.md`).
   ✅ *(CODE-tune 2026-12-26, údržba)* `--mesicni` si projekt napřed probudí a počká, až databáze přijme spojení; neprobudí-li se, hlásí
   „test project paused“ a filtr chyb pouští i `FATAL` a `psql: error:`. Běh 2026-12-14 ráno na tom spadl podruhé (odpoledne ručně OK).
-- [ ] **Heslo záloh v příkazové řádce** *(CODE-web 2026-11-23)*: `zaloha_db.js`, `zaloha_konverzaci.js` a `obnova_db.js` dávají
+- [x] ✅ *(opraveno 2026-12-27 `scripts/utils/sedmz.js` · ověřeno 2026-12-27 na skutečných archivech i bez konzole)* **Heslo záloh v příkazové řádce** *(CODE-web 2026-11-23)*: `zaloha_db.js`, `zaloha_konverzaci.js` a `obnova_db.js` dávají
   7z heslo jako argument `-p<heslo>` — vidí ho každý proces téhož uživatele a 2026-11-23 se tak dostalo do přepisu session CODE-web
   (výpis běžících procesů při kontrole zálohy). Riziko je místní, archivy na Drivu zůstávají šifrované. Oprava jde
   (zkouška 2026-12-27 s vymyšleným heslem): 7z ho vezme ze vstupu, `a … -p` čeká heslo 2×, `t` a `x` bez `-p` 1×; staré archivy se tak
-  otevřou také, špatné heslo selže. Kontroly procesů vypisovat bez CommandLine. Čeká na ownera (W-20). Výměna hesla = archivy z posledních 30 dní půjdou
-  otevřít jen starým heslem — rozhoduje owner.
+  otevřou také, špatné heslo selže. Kontroly procesů vypisovat bez CommandLine. Heslo se nemění (owner, W-20, DECISIONS 2026-12-27 (13)).
 - [ ] **`deno.lock` + Dependabot pro edge funkce** — přesné verze importů už hlídá smoke (`verify_edge_imports.js`, 2026-10-11);
   chybí zámek závislostí a automatické upozornění na nové verze.
   *(úklid 2026-12-21: platí, s přechodem na soukromé repo (T-6); vede CODE-tune)*

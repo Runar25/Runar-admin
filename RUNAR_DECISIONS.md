@@ -237,3 +237,12 @@
 - **Hranice:** jedno kolo na 18 větách, korektor je týž model jako autor; o nálezu rozhoduje korpus.
 - **Nosič:** `docs/pravidla.md` §2, krok 3.
 - Affected doc(s): `docs/pravidla.md`, `docs/nahledy/2026-12-27-hlaseni/README.md`, `docs/stav/CODE-web.md`.
+
+## 2026-12-27 (13) — Heslo záloh není v příkazové řádce; heslo zůstává stejné
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, W-20): *„ano, uprav zálohování a heslo nech stejné“*
+- **Co:** 7z dostává heslo vstupem, ne argumentem, a to ve všech šesti skriptech, které archivy balí nebo otevírají. Po zabalení se nově ověří i to, že bez hesla archiv otevřít nejde.
+- **Proč:** příkazovou řádku vidí každý program téhož uživatele; 2026-11-23 se tak heslo dostalo do přepisu session. Neměnit ho: starší archivy by dál otevřelo jen to dnešní.
+- **Hranice:** heslo dál stojí v pěti přepisech konverzací; ty jsou jen na ownerově počítači (kde leží i soubor s heslem) a v šifrované záloze. V repu není.
+- **Nosič:** `scripts/utils/sedmz.js`, jeho `--test` ve smoke ㊊ shodí každý skript, který by heslo dal do příkazu.
+- Affected doc(s): `RUNAR_BACKLOG.md` (položka uzavřena), `docs/stav/CODE-web.md`.
