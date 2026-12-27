@@ -127,8 +127,24 @@ function blokSchvalenych(runa, io) {
     if (!rr.length) continue;
     // jen schválený TEXT (kurzíva ve štítku), ne komentář k verdiktu — heslo je zdroj obsahu, pravidla pro texty v něm hledají vzory
     const texty = [];
-    for (const r of rr) for (const m of r.label.matchAll(/\*([^*]{8,})\*/g)) texty.push('*' + m[1].trim() + '* (#' + r.n + ')');
-    if (texty.length) o.push('- **' + jm + ':** ' + texty.join(' · '));
+    // Týž text z více řádků jen jednou (s čísly všech řádků). Útržek do tří slov bez interpunkce je zmínka ve štítku (#195 „*Kenaz shows*“),
+    // ne schválený text — 2026-12-27 v hesle stál mezi čteními a věty tam byly dvakrát (audit hesla, lab jádro-čtení §46).
+    // Nahrazené znění („replaces *…*“, „instead of *…*“) se nebere. Řádek schválený zčásti: berou se jen věty, které sloupec verdiktu
+    // cituje před prvním ❌; když cituje-li žádnou a ownerovo ❌ v něm je, nebere se nic (2026-12-27: blok „schválené“ nesl odmítnuté věty).
+    const kurziva = (x) => [...x.matchAll(/\*([^*]{8,})\*/g)].map((m) => m[1].trim());
+    for (const r of rr) {
+      const hlava = String(r.verdikt).split(/earlier:/)[0];
+      let kusy = kurziva(r.label.replace(/(replaces|instead of)( v\d+)?:? \*[^*]+\*/g, '$1'));
+      const cit = kurziva(hlava.split('❌')[0]).filter((t) => kusy.includes(t));
+      if (cit.length) kusy = cit;
+      else if (/;\s*❌ (?!by )/.test(hlava)) kusy = [];
+      for (const t of kusy) {
+      if (t.split(/\s+/).length < 4 && !/[.?!…]$/.test(t)) continue;
+      const uz = texty.find((x) => x.t === t);
+      if (uz) { if (!uz.n.includes(r.n)) uz.n.push(r.n); } else texty.push({ t, n: [r.n] });
+      }
+    }
+    if (texty.length) o.push('- **' + jm + ':** ' + texty.map((x) => '*' + x.t + '* (' + x.n.map((n) => '#' + n).join(', ') + ')').join(' · '));
   }
   if (o.length === 2) o.push('- nothing approved yet');
   o.push(ZNACKA_DO);
@@ -200,6 +216,15 @@ function test() {
   const io6 = { cti: (p) => p.endsWith('sfery-a-obrazy.md') ? K : p.endsWith('.zkouseno.md') ? Z([]) : p.endsWith('.md') ? H : '' };
   const s6 = stav('Kenaz', io6);
   chk('6. čekající nápad karty stojí u dalšího kroku, vyřízený (✅) ne', s6.tab[0].napady.join() === 'N1' && /N1/.test(md(s6)));
+  const s9 = blokSchvalenych('Kenaz', io(Z(['| 8 | single · Kenaz · S1 — *Much effort goes around it.* | d | ✅ H1 | w |', '| 9 | single · Kenaz · S1 — without *Kenaz shows* — *Much effort goes around it.* | d | ✅ H1 | w |']), H));
+  chk('9. týž text ze dvou řádků stojí jednou s oběma čísly', s9.split('Much effort goes around it.').length === 2 && /\(#8, #9\)/.test(s9));
+  chk('10. útržek do tří slov bez interpunkce (zmínka ve štítku) se za schválený text nebere', !/\*Kenaz shows\*/.test(s9));
+  const b = (lab, verd) => blokSchvalenych('Kenaz', io(Z(['| 8 | single · Kenaz · S1 — ' + lab + ' | d | ' + verd + ' | w |']), H));
+  chk('11. nahrazené znění v popisu („replaces“, „instead of“) se za schválené nebere', !/Old wording stays out/.test(b('v2 (replaces v1 *Old wording stays out here.*) — *New wording is in now.*', '✅ H1')) && !/Old wording stays out/.test(b('*New wording is in now.* instead of *Old wording stays out here.*', '✅ H1')));
+  const c = b('*The first one is good.* · *The second one is bad.*', '✅ H1 (*The first one is good.*); in v2');
+  chk('12. verdikt cituje schválenou větu = stojí jen ta', /first one is good/.test(c) && !/second one is bad/.test(c));
+  chk('13. řádek schválený zčásti bez citace = nestojí nic', !/first one is good/.test(b('*The first one is good.* · *The second one is bad.*', '✅ H1 for one; ❌ the other')));
+  chk('14. ❌ od slepých čtenářů schválení nemaže', /first one is good/.test(b('*The first one is good.*', '✅ H1: in the app; ❌ by the readers: a riddle')));
   for (const [j, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + j);
   const zle = ok.filter((x) => !x[1]).length;
   console.log(zle ? 'FAIL  stav_runy --test: ' + zle + ' nesedí' : 'OK    stav_runy --test: ' + ok.length + ' stavů');

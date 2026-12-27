@@ -156,7 +156,7 @@ Owner: everything is written into the encyclopedia and that is our source of tru
 0. ✅ **The entry is only in English and Icelandic** (owner 2026-12-15: the encyclopedia is strictly in EN and IS; `RUNAR_DECISIONS.md` 2026-12-15 (1) and (3)):
    two files founded together, `<runa>.md` and `<runa>.is.md`; no Czech content is made. Tiwaz and Isa are both in
    this form (H169).
-1. Only what is valid is in the entry. 🔶 Structure after Isa: identity · meaning without images · what the words mean and how the rune differs from similar ones · too much and missing ·
+1. Only what is valid is in the entry. 🔶 Structure after Isa: identity · meaning without images · spheres (as in Kenaz, section 3) · what the words mean and how the rune differs from similar ones · too much and missing ·
    life situations · images · texts by layer · approved definitions · beside other runes · tempo and voice · guardrails · backstage (H177). The record of tries and the
    contradictions found while building it live beside the entry in `<runa>.zkouseno.md` (H182, Kenaz first).
 1a. ✅ **What the rune is comes first, always** (H190; for images the rule is T23 in `kostra/pravidla-textu.json`): in the entry too every

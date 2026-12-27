@@ -810,3 +810,18 @@ Owner: *„54, 61–64 platí“*. Zapsáno: karta sfér, řádek „core of a r
 | 66 | It has to be seen; being told is not enough. | Ansuz |
 | 67 | What it shows is ready to be looked at, not still ripening out of sight. | Ingwaz |
 | 68 | Seeing a thing is the start; it does not yet mend it. | falešná útěcha (oddíl 11) |
+
+## 46. Gemini k 65–68 a audit hesla Kenaz (2026-12-27)
+
+Owner: *„prvni opravy od gemini. porovnej. jak to sedi?“* a k druhému textu *„projdi to napres sam a hledej chyby pak s tim co nasel gemini“*. Zdroj: `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-audit-hesla-kenaz-2026-12-27.md`. Prošel jsem heslo sám (skript proti tabulce a kódu) a nezávislým čtenářem; čtenář dostal s kontextem i většinu Geminiho textu, takže slepý nebyl.
+
+**Nalezeno navíc proti Geminimu (ověřeno, opraveno):**
+1. Blok „schválené texty“ (8.4) nesl odmítnuté a nahrazené věty: generátor bral každou kurzívu z řádku, který měl aspoň jedno ✅ (#190 písek, lžíce, svíčka; #164 dvě ze tří; #175 a #182 nahrazené znění). Opraveno v `scripts/utils/stav_runy.js`, zkoušky 9–14.
+2. U pěti živých obrazů (K27, K49, K51, K62, K68) měla appka anglicky jiné znění než tabulka (od 2026-12-23, H238). Tabulka srovnána. **Islandsky v appce u K49, K51, K62, K68 pořád stojí starší věta**, takže IS a EN tam říkají různé věci (K27 jen drobně).
+3. Čísla řádků kódu `RC:NNN` zastaralá; věta o štítcích S1–S7 ve v2 neplatila; úvod oddílu 7 si protiřečil; postup 9.1 neměl v stavbě hesla sféry.
+
+**Geminiho nálezy:** potvrzené a opravené: počty ❌ a ✅, K41/K42 v hesle, útržek a zdvojené věty v 8.4, ✦ #117 vedle #182, K69 → K71, changelog. Potvrzené, čekají na obsah: hranice Dagaz (nahradí ji věta 65) a Ansuz v oddílu 4; štítky M6 u situací 11–13 (žádná z M1–M7 cenu kroku nepojmenovává); chybí situace k 3.1b a 3.2a; 8.3 „None yet“; jádro rozložené v oddílech 2, 5 a 4; pár s Jerou (klišé „burning out“); „světlo“ ve dvou větách živého textu 8.1; K52 kovadlina. Nepotvrzené: míchání „you“ a třetí osoby (karta „Rúnar“ dovoluje „you“ v obraze, H193); pravidlo o čase (je to zkratka 4J12–4J14, výjimky jsou tam).
+
+**Ostatní, neopraveno:** `zdroje.js` bere celý oddíl s ✅ jako schválený, takže pisateli podá i 🔶 řádek 3.3e (ověřeno) → BACKLOG. Napětí 3.3d a 3.3e „čekají“, a přesto k nim appka má napsaná čtení (H238).
+
+**Věty 65–68:** 65 a 67 beze změny (67 napůl opakuje M2). 66 pryč: Geminiho oprava *not only from hearing* sama říká, že i ze slyšení, a schválené Zrcadlo #206 říká, že vyřčené dva vědí. 68 → 69 *Seeing a thing is not yet shaping it or keeping it going.* (bez předpokladu rozbité věci, nese i sféry 2 a 3).
