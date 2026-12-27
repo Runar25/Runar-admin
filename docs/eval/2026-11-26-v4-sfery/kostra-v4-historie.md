@@ -651,6 +651,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 262. **Co je u nás jádro Kenazu: zkontrolovat, jak je to zapsané, a určit; podle Gemini se naše „jádro“ liší** (2026-12-27, s vloženým textem Gemini: [zdroj](konzultace/zdroj-gemini-na-cem-stoji-kenaz-2026-12-27.md)): *„co je u nas jadro Kenazu? jelikoz jak spravne upozornuje gemini.“* · *„takze je potreba tomporadne zkontolovat jak to mame zapsane a urcit! jelikoz podlet toho co pise je u nas jadro neco jineho.“*
 263. **Jádro runy je společné všem sférám** (2026-12-27, odpověď na otázku 54, co znamená „jádro runy“): *„ano, jadro je spolecne vsem sferam, pokracuj“*
 264. **Geminiho rozbor druhé strany: zodpovědět tytéž otázky a navrhnout, co zapsat** (2026-12-27, s vloženým textem Gemini: [zdroj](konzultace/zdroj-gemini-druha-strana-kenazu-2026-12-27.md)): *„gemini to analyzoval a prisel s par upravama. odpovez na stejne otazky, silne slabe stranky, jde to jeste lepe? co z toho vychazi. navhr co zapiseme?“*
+265. **Porovnat návrh s pohledem Gemini: má díry?** (2026-12-27, k větám 60–63, s vloženým textem Gemini: [zdroj](konzultace/zdroj-gemini-diry-druhe-strany-2026-12-27.md)): *„porovnej to s gemini pohledem. ma to diry?“*
 
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |

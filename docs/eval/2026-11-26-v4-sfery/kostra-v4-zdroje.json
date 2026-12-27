@@ -3518,6 +3518,21 @@
      "otázka"
     ]
    }
+  },
+  "H265": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-27 v session 009e0353, přečtená celá, s vloženým textem Gemini.",
+   "otazka": "Věta o přehnaném Kenazu opravena jako V-64; Geminiho „54 platí“ není ownerovo.",
+   "vyklad": "Compare the proposal with Gemini's view: does it have holes?",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "6b91d0d47bf5",
+    "kde": [
+     "2026-12-27 21:26 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

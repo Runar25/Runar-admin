@@ -782,3 +782,18 @@ Zdroj: [`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-druha-strana-kenazu-2026
 **Cesta.** v0 (17. 12., oddíl 5): dva odstavce, čtyři věci · v1 (27. 12., #238): pět vět · v2 (27. 12., #239): dvě společné věty.
 
 **Navrženo:** V-60, V-61 (věty v2) · V-62 řádek „first reaction“ pryč · V-63 *what has become clear can be given: from seeing to giving.* (oddíl 9). Stíny sfér beze změny. V-54 čeká na číslované „platí“.
+
+## 44. Díry v druhé straně Kenazu (H265, 2026-12-27)
+
+Zdroj: [`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-diry-druhe-strany-2026-12-27.md`](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-diry-druhe-strany-2026-12-27.md).
+
+| Gemini | ověřeno | závěr |
+|---|---|---|
+| věta 60 nepokrývá „force the plan through“ | „what is around it stops counting“ neříká nic o materiálu (M5 „The material has a say too“) | **díra platí**; tvrzení v §43, že všech šest stínů spadá pod dvě věty, bylo u této buňky nepřesné |
+| jeho oprava: „…or is forced past what it allows, until what else matters stops counting“ | dva případy slepené přes „or“, totéž skládání po sférách jako ve v1 | neberat znění |
+| moc / málo nemusí sedět na další runy | postup (oddíl 9 bod 1, 🔶) má „too much and missing“ jako stavbu hesla; Isa ji už nese | 54 ji nepředepisuje; ověřit na Hagalazu dřív, než se vezme jako vzor |
+| 61 opisuje dopady tří sfér | unclear, unmade, fades jsou zároveň M3, M5, M6 | ponechat |
+| „first reaction“: ztratí se jen štítek | ano | beze změny |
+| pravidlo o názvech sfér nevidí | karta sfér, řádek „name of a sphere“ ✅ (H240) | je zapsané |
+
+**Oprava (V-64), mění se jen druhá půlka:** *Too much: one thing takes all the attention, and nothing else gets a say.* — kus věci vedle vady (S1), materiál (S2) i ostatní věci (S3) nedostanou slovo.
