@@ -18,7 +18,7 @@ const pg = require('./pgdump_runar.js');
 const H = os.homedir();
 const CIL_URL = pg.url(process.env.RUNAR_TEST_DB_URL_FILE || path.join(H, '.claude', 'runar-test-db-url.txt'));
 const ARCHIV_DIR = process.env.RUNAR_ZALOHA_CIL || path.join(H, 'runar-eval', 'zaloha-db', 'archiv');
-const SEVENZ = process.env.RUNAR_7Z || path.join(H, 'scoop', 'shims', '7z.exe');
+const sedmz = require('./sedmz');   // heslo jde do 7z vstupem, ne argumentem (2026-12-27)
 if (CIL_URL.indexOf(pg.PROD_REF) !== -1) { console.error('STOP: cíl je produkční projekt.'); process.exit(1); }
 
 const A = 'aaaaaaaa-0000-4000-8000-000000000001', B = 'bbbbbbbb-0000-4000-8000-000000000002';
@@ -156,7 +156,7 @@ function spust(dira, navic) {
   try {
     const archiv = fs.readdirSync(ARCHIV_DIR).filter((f) => /^runar-db-.*\.7z$/.test(f)).sort().pop();
     const heslo = fs.readFileSync(path.join(H, '.claude', 'runar-zaloha-heslo.txt'), 'utf8').trim();
-    execFileSync(SEVENZ, ['e', '-y', '-p' + heslo, '-o' + tmp, path.join(ARCHIV_DIR, archiv), 'schema.sql', 'roles.sql', '-r'], { stdio: 'ignore' });
+    sedmz.rozbal(path.join(ARCHIV_DIR, archiv), tmp, heslo, ['schema.sql', 'roles.sql']);
     const s = (j) => path.join(tmp, j);
     fs.writeFileSync(s('acl.sql'), pg.opravOpravneni(fs.readFileSync(s('schema.sql'), 'utf8')));
     fs.writeFileSync(s('zkouska.sql'), sqlZkousky(dira));

@@ -31,7 +31,7 @@ const DRIVE = process.env.RUNAR_ZALOHA_DRIVE || 'H:/My Drive/Runar-zalohy';
 const STAV = path.join(ROOT, 'stav-audio.json');
 const LOG = path.join(ROOT, 'log.txt');
 const DEN = new Date().toISOString().slice(0, 10);
-const SEVENZ = process.env.RUNAR_7Z || path.join(os.homedir(), 'scoop', 'shims', '7z.exe');
+const sedmz = require('./sedmz');   // heslo jde do 7z vstupem, ne argumentem (2026-12-27)
 // Plné cesty: naplánovaná úloha nemusí mít v PATH scoop shims. A `--output-format json`: bez něj CLI pod plánovačem vypisuje tabulku
 // místo JSON (2026-10-10: z plánovače padal dotaz, ručně ne). Změřeno týž den: JSON přepíná proměnná AI_AGENT (Claude Code ji
 // nastavuje, plánovač ne) — `--output-format json` sám nestačí, proto ji skript nastaví sám.
@@ -88,8 +88,7 @@ function heslo() {
   return h;
 }
 function zabal(archiv, soubory, h) {
-  execFileSync(SEVENZ, ['a', '-t7z', '-mx=9', '-mhe=on', '-p' + h, archiv, ...soubory], { stdio: 'ignore' });
-  execFileSync(SEVENZ, ['t', '-p' + h, archiv], { stdio: 'ignore' });   // ověř, že jde otevřít
+  sedmz.zabal(archiv, soubory, h, 9);   // sám ověří, že archiv heslem otevřít jde a bez něj ne
 }
 
 // Lhůta záloh 30 dní (KUKY 2026-10-10 „7. ano, 30 dní“). Do té doby se archivy nemazaly vůbec — data smazaného účtu (e-mail, čtení)

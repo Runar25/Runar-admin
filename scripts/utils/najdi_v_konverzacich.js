@@ -132,7 +132,7 @@ function zeZaloh(cil, tmp) {
     const jm = path.basename(id, '.jsonl');
     if (zive.has(jm.slice(0, 36))) continue;
     const kam = path.join(tmp, jm);
-    try { execFileSync(path.join(H, 'scoop', 'shims', '7z.exe'), ['x', '-y', '-p' + h, '-o' + kam, path.join(cil, v.archiv)], { stdio: 'ignore' }); } catch (_) { continue; }
+    try { require('./sedmz').rozbal(path.join(cil, v.archiv), kam, h); } catch (_) { continue; }
     for (const s of soubory(kam)) out.push({ soubor: s, zdroj: (id.startsWith('cowork/') ? 'Cowork' : 'CODE') + ' (záloha)' });
   }
   return out;

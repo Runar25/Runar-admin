@@ -11,9 +11,8 @@
 // Nic osobního nevypisuje — jen počty a jména souborů. Přepis změněný v poslední hodině (běžící session) se nepřepisuje; vypíše se a pustí
 // se znovu později. Hledá bez ohledu na velikost písmen.
 'use strict';
-const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
+const fs = require('fs'), path = require('path'), os = require('os'), sedmz = require('./sedmz');   // heslo jde do 7z vstupem, ne argumentem (2026-12-27)
 const H = os.homedir();
-const SEVENZ = process.env.RUNAR_7Z || path.join(H, 'scoop', 'shims', '7z.exe');
 const ZNACKA = '[VYMAZÁNO]';
 
 function soubory(dir, re, out = []) {
@@ -40,7 +39,7 @@ function vymaz(opt) {
     for (const a of fs.readdirSync(archivy).filter((x) => /\.7z$/.test(x) && !/^hooky-/.test(x))) {
       const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vymaz-'));
       try {
-        execFileSync(SEVENZ, ['x', '-y', '-p' + heslo, '-o' + tmp, path.join(archivy, a)], { stdio: 'ignore' });
+        sedmz.rozbal(path.join(archivy, a), tmp, heslo);
         let n = 0; const zmenene = [];
         for (const f of soubory(tmp, /\.jsonl$/)) {
           const t = fs.readFileSync(f, 'utf8'), k = (t.match(RE) || []).length;
@@ -50,8 +49,7 @@ function vymaz(opt) {
         if (ostre) {
           const novy = path.join(archivy, a + '.vymaz.7z');
           fs.rmSync(novy, { force: true });
-          execFileSync(SEVENZ, ['a', '-t7z', '-mx=3', '-mhe=on', '-p' + heslo, novy, ...soubory(tmp, /\.jsonl$/)], { stdio: 'ignore' });
-          execFileSync(SEVENZ, ['t', '-p' + heslo, novy], { stdio: 'ignore' });
+          sedmz.zabal(novy, soubory(tmp, /\.jsonl$/), heslo, 3);
           fs.renameSync(novy, path.join(archivy, a));   // původní archiv se nahradí až po ověření nového
         }
         vysledek.archivy.push({ f: a, n });
@@ -79,7 +77,7 @@ function samotest() {
   const stary = Date.now() / 1000 - 7200; fs.utimesSync(path.join(src, 'stary.jsonl'), stary, stary); fs.utimesSync(path.join(src, 'bezny.jsonl'), stary, stary);
   fs.writeFileSync(path.join(src, 'aktivni.jsonl'), radek('jana@example.com teď'));
   fs.writeFileSync(path.join(stage, 'a.jsonl'), radek('archiv: jana@example.com'));
-  execFileSync(SEVENZ, ['a', '-t7z', '-mhe=on', '-p' + heslo, path.join(arch, 'code-a.7z'), path.join(stage, 'a.jsonl')], { stdio: 'ignore' });
+  sedmz.zabal(path.join(arch, 'code-a.7z'), [path.join(stage, 'a.jsonl')], heslo, 3);
   const o = { pojmy: ['jana@example.com', 'Jana Nováková'], zdroje: [src], archivy: arch, heslo };
   const ok = [], chk = (jm, v) => ok.push([jm, !!v]);
   let v = vymaz(o);
@@ -91,7 +89,7 @@ function samotest() {
   chk('4. běžící session (změna < 1 h) se nepřepíše, jen ohlásí', v.aktivni.length === 1 && fs.readFileSync(path.join(src, 'aktivni.jsonl'), 'utf8').includes('jana@example.com'));
   chk('5. soubor bez údajů beze změny', fs.readFileSync(path.join(src, 'bezny.jsonl'), 'utf8').includes('bez údajů'));
   const ven = path.join(t, 'ven');
-  execFileSync(SEVENZ, ['x', '-y', '-p' + heslo, '-o' + ven, path.join(arch, 'code-a.7z')], { stdio: 'ignore' });
+  sedmz.rozbal(path.join(arch, 'code-a.7z'), ven, heslo);
   chk('6. archiv přebalený, rozšifrovatelný a bez údaje', !/jana@example\.com/i.test(fs.readFileSync(path.join(ven, 'a.jsonl'), 'utf8')));
   chk('7. druhý průchod už nic nenajde (kromě běžící session)', (() => { const w = vymaz(o); return w.prepisy.length === 1 && w.prepisy[0].f.endsWith('aktivni.jsonl') && w.archivy.length === 0; })());
   fs.rmSync(t, { recursive: true, force: true });

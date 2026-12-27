@@ -22,7 +22,7 @@ const H = os.homedir();
 const CIL_URL = pg.url(process.env.RUNAR_TEST_DB_URL_FILE || path.join(H, '.claude', 'runar-test-db-url.txt'));
 const PROD_URL_SOUBOR = path.join(H, '.claude', 'runar-db-url.txt');
 const ARCHIV_DIR = process.env.RUNAR_ZALOHA_CIL || path.join(H, 'runar-eval', 'zaloha-db', 'archiv');
-const SEVENZ = process.env.RUNAR_7Z || path.join(H, 'scoop', 'shims', '7z.exe');
+const sedmz = require('./sedmz');   // heslo jde do 7z vstupem, ne argumentem (2026-12-27)
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const ENV = Object.assign({}, process.env, { PGCLIENTENCODING: 'UTF8' });
 
@@ -108,7 +108,7 @@ function main() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'runar-obnova-'));
   try {
     const heslo = fs.readFileSync(path.join(H, '.claude', 'runar-zaloha-heslo.txt'), 'utf8').trim();
-    execFileSync(SEVENZ, ['x', '-y', '-p' + heslo, '-o' + tmp, archiv], { stdio: 'ignore' });
+    sedmz.rozbal(archiv, tmp, heslo);
     const najdi = (j) => { const f = fs.readdirSync(tmp, { recursive: true }).find((x) => path.basename(String(x)) === j); return f ? path.join(tmp, String(f)) : null; };
     const soubory = { roles: najdi('roles.sql'), schema: najdi('schema.sql'), data: najdi('data.sql') };
     if (!soubory.schema || !soubory.data) throw new Error('archiv ' + path.basename(archiv) + ' nemá výpis pg_dump (schema.sql / data.sql) — starší záloha jen s JSON');

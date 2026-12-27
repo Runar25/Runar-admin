@@ -16,10 +16,9 @@
 // Jen lokálně (~/runar-eval/zaloha-konverzaci), ne na Drive: přepisy nesou i výpisy z DB s e-maily testerů. Pouští ji noční zaloha_db.js.
 //   node scripts/utils/zaloha_konverzaci.js            · --test (samotest v dočasných složkách)
 'use strict';
-const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
 const H = os.homedir();
-const SEVENZ = process.env.RUNAR_7Z || path.join(H, 'scoop', 'shims', '7z.exe');
+const sedmz = require('./sedmz');   // heslo jde do 7z vstupem, ne argumentem (2026-12-27)
 const HESLO = process.env.RUNAR_ZALOHA_HESLO_SOUBOR || path.join(H, '.claude', 'runar-zaloha-heslo.txt');
 
 function soubory(dir, re, out = []) {
@@ -40,8 +39,7 @@ function zalohuj(opt) {
   const pack = (archiv, vstupy) => {
     const tmp = archiv + '.tmp.7z';
     fs.rmSync(tmp, { force: true });
-    execFileSync(SEVENZ, ['a', '-t7z', '-mx=3', '-mhe=on', '-p' + h, tmp, ...vstupy], { stdio: 'ignore' });
-    execFileSync(SEVENZ, ['t', '-p' + h, tmp], { stdio: 'ignore' });
+    sedmz.zabal(tmp, vstupy, h, 3);
     fs.renameSync(tmp, archiv);                 // starý archiv se nahradí až po úspěšném ověření nového
   };
   let nove = 0, beze = 0;
@@ -98,7 +96,7 @@ function samotest() {
   r = zalohuj(o); chk('4. smazaný zdroj: jeho archiv zůstane', fs.readdirSync(cil).filter((f) => /^code-s1-/.test(f)).length === 1);
   const h = fs.readFileSync(HESLO, 'utf8').trim(), ven = path.join(t, 'ven');
   const a2 = fs.readdirSync(cil).find((f) => /^code-s2-/.test(f));
-  execFileSync(SEVENZ, ['x', '-y', '-p' + h, '-o' + ven, path.join(cil, a2)], { stdio: 'ignore' });
+  sedmz.rozbal(path.join(cil, a2), ven, h);
   chk('5. archiv jde rozšifrovat a nese poslední stav přepisu', fs.readFileSync(path.join(ven, 's2.jsonl'), 'utf8') === '{"y":2}\n{"y":3}\n');
   fs.writeFileSync(path.join(hk, 'hook.py'), 'print(2)\n');
   r = zalohuj(o); chk('6. změněný hook → nová záloha hooků', /hooky-/.test(r.hookyStav));
