@@ -22,8 +22,9 @@ se přepíše, dokud mu nástroj nerozumí (§19.2). Flaguje se **jen chybějíc
 1. `python -X utf8 check-is.py` — ZDROJ (kód): známé chyby z `BAD_PATTERNS`, běží i v pre-commitu. Výstup modelu nevidí. Nová známá chyba → do `BAD_PATTERNS`.
 2. `python -X utf8 is-greynir.py --text "…"` (nebo soubor, text na řádek) — GreynirCorrect lokálně, zdarma, text neodchází ven. Překlepy a neznámá
    slova přesně; `E001` = věta nerozebraná → přepsat, ať jí nástroj rozumí. Falešné poplachy u vzácných slov (seznam v hlavičce nástroje).
-3. `is-gpt-check.py` — GPT korektor: shoda, pád, rod, kalky. Volá API → hlídač chce `RUNAR_API_ANO` + `RUNAR_API_ZAMER` (§30); náklady
-   každého volání zapisuje sám, souhrn `node scripts/utils/is_gpt_naklady.js`. Idiomy nevidí (`--samotest` to dokládá).
+3. Slepý korektor = subagent, bez API (owner 2026-12-27): dostane jen věty, bez původu a záměru, a mezi nimi 3–4 známé chyby (`SAMOTEST`
+   v `is-gpt-check.py`, „settu það niður“). Hledá kalky, nepřirozené obraty a obrácený smysl. Nenajde-li nastražené chyby, výsledek neplatí;
+   jeho nález je podnět, rozhoduje 4. `is-gpt-check.py` (API) není potřeba: idiomy nevidí.
 4. `python -X utf8 is-vazba.py --freq "<obrat>"` — korpus Risamálheild: idiomy, vazby, kolokace (0× = podezřelé); `is-vazba.py <slovo>` = slovník.
 Korekce v DB: `is-corr-qa.py` (BÍN); živá data `python show_corrections.py`, nová korekce přes shrine; známá chyba ve zdroji → `BAD_PATTERNS`.
 **Vazba ≠ tvar — rekci/pád/kolokaci/idiom NEHÁDEJ (vrstva NAD BÍN).** Vazbu ověř nástrojem 4, nikdy odhadem ani „pohledem“. → [[is-vazba-check]].
