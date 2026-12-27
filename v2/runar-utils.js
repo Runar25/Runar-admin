@@ -1362,6 +1362,22 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
   _heroDownRaf = requestAnimationFrame(function () { _heroDownRaf = 0; _heroDownStav(); });
 }, { passive: true });
 
+// ─── Nahrávka hlasu pro přehrávač (2026-12-27) ─────────────────
+// elevenlabs-proxy vrací nový hlas přímo v odpovědi (data:audio/mpeg;base64,…), uložený jako podepsanou adresu v úložišti. JEDINÉ místo pro
+// čtení, deník i runu dne. Nový hlas se rozloží tady a NEJDE přes fetch(): ten na data: zakazuje Content-Security-Policy ostré adresy
+// (hosting/_headers, connect-src), takže od přechodu na Cloudflare 23. 12. hlas nehrál, i když ho server vyrobil (hlášení 5e52b27a).
+async function hlasBlob(adresa) {
+  var m = /^data:([^;,]+);base64,/.exec(adresa);
+  if (m) {
+    var bin = atob(adresa.slice(m[0].length)), b = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return new Blob([b], { type: m[1] });
+  }
+  var r = await fetch(adresa);
+  if (!r.ok) throw new Error('voice file ' + r.status);   // vypršelá adresa vrací text chyby, ten do přehrávače nepatří
+  return r.blob();
+}
+
 // ─── Čekání na model (2026-11-16) ─────────────────────────────
 // Jen reader (znackaSvg je v runar-znacka.js, načte se po utils — volá se až za běhu). Shrine to nevolá.
 function _loadingMotto() {   // heslo zrcadla pod čekáním — čtení i runa dne (runar-runa-dne.js)

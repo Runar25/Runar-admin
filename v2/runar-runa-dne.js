@@ -126,7 +126,7 @@ async function _rodHlas() {
       body: JSON.stringify({ text: _rodText.text, lang: lang }) });
     var d = await res.json().catch(function () { return {}; });
     if (!res.ok || !d.audio_url) throw new Error('voice ' + res.status + ' ' + ((d && d.error) || ''));
-    var blob = await fetch(d.audio_url).then(function (r) { return r.blob(); });
+    var blob = await hlasBlob(d.audio_url);
     var a = document.getElementById('rdv-a');
     if (!a) return;
     a.src = URL.createObjectURL(blob);

@@ -391,8 +391,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
 .tree-name-edit-link:hover{color:var(--gold);}
 .tree-rune-header{cursor:pointer;padding:16px 0 8px;}
 .tree-rune-name-row{display:flex;align-items:center;gap:10px;padding:4px 0;-webkit-tap-highlight-color:transparent;}
-/* 2026-10-20 (hlášení df67acda: „když v life rune kliknu na runu, problikne celý text místo jen runy. Už jsme to řešili“): táž oprava jako
-   2026-10-07 u #reader-badge (.badge-life) — mobilní zvýraznění klepnutí na flex řádku rozblikalo i jméno vedle; tehdy chyběla v záložce Life Rune. */
+/* 2026-10-20 (hlášení df67acda: „když v life rune kliknu na runu, problikne celý text místo jen runy. Už jsme to řešili“): mobilní zvýraznění klepnutí na flex řádku rozblikalo i jméno vedle. */
 .tree-rune-name-row .rlbl-glyph{-webkit-tap-highlight-color:initial;}
 .tree-rune-name{font-family:'Cinzel',serif;letter-spacing:1px;color:var(--gold);margin-bottom:6px;}   /* 2026-10-20: dvě definice → jedna */
 /* 2026-10-27 (hlášení f624f328): na mobilu věta „You carry the life rune …“ na střed a kámen runy pod ní, ne vedle. */
@@ -423,7 +422,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
 .tree-stage canvas{display:block;width:100%;height:auto;transform-origin:0 0;touch-action:pan-y;
   -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}
 /* ↑ 2026-10-11 (owner: „když kliknu na strom, celý jako by obrázek problikne“): telefon při ťuknutí přebarví celý prvek s posluchačem
-   (tap highlight) — u plátna přes celý strom. Vypnuto jako u .badge-life; callout a výběr kvůli dlouhému podržení na iPhonu. */
+   (tap highlight) — u plátna přes celý strom. Vypnuto; callout a výběr kvůli dlouhému podržení na iPhonu. */
 .tree-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;}
 .tree-zbtn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:0;
   background:transparent;border:1px solid rgba(255,191,0,0.35);color:var(--gold);opacity:0.6;cursor:pointer;transition:opacity 0.2s;}
@@ -731,9 +730,6 @@ input:autofill{filter:none;}
 .rlbl-stone{width:34px;height:auto;vertical-align:middle;}   /* kámen vedle jména: čtení i deník stejně (2026-12-27) */
 .slot-stone{height:1.7em;width:auto;vertical-align:middle;}
 .cd-stone{width:clamp(60px,20vw,88px);height:auto;}
-/* Životní runa = KÁMEN i v odznaku a ve stromě (KUKY 2026-09-23: „změnit glyf životních run na naše glyfy").
-   Odznak je tichá vedlejší řádka → menší kámen než tažená runa (.rlbl-stone). */
-.badge-stone{width:20px;height:auto;vertical-align:middle;}
 .rlbl-glyph.seg-active .rune-svg{filter:drop-shadow(0 0 9px rgba(255,191,0,0.45));}
 .coll-svg{width:clamp(38px,11vw,72px);height:auto;aspect-ratio:72/88;display:block;}
 .coll-name{font-family:'Cinzel',serif;letter-spacing:0.5px;color:var(--muted);margin-top:4px;}
@@ -744,19 +740,6 @@ input:autofill{filter:none;}
 /* 2026-09-24 (KUKY „13. opravit“; nález rozboru reportů 2026-09-23): 13 TEXTOVÝCH pravidel mělo color:var(--dim),
    což §5 pro text zakazuje (datum a počty v deníku, otázka u karty, „or“, souhlas s podmínkami, meta řádek v Kolekci…)
    → var(--muted). --dim zůstává jen u ikon, šipek, oddělovačů a placeholderů. */
-/* ── BADGE (Life Rune + Drawn) ── */
-.badge{display:flex;align-items:center;padding:14px 18px;background:var(--panel);border:1px solid var(--border);margin-bottom:14px;}
-/* Life rune = quiet lens: small subordinate line (drawn rune shown prominently below) */
-.badge-life{gap:9px;padding:9px 15px;-webkit-tap-highlight-color:transparent;}
-.badge-life .badge-life-g{font-size:1.15em;line-height:1;color:var(--gold);opacity:0.82;}
-.badge-life .badge-life-name{font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:2px;color:#c9b77a;}
-.badge-life .badge-life-note{font-family:'Cinzel',serif;letter-spacing:2px;color:#6f7c92;margin-left:auto;}
-/* 2026-10-07 (hlášení e9897395, Android Chrome: „když kliknu na glyf runy, problikne i celý text vedle… normálně reaguje jen glyf“):
-   klepací glyf je vnořený inline span jako v hlavičce čtení (_renderLifeBadge). Řádek nemá zvýraznění klepnutí; glyf si nechává
-   výchozí (initial) jako glyfy jinde. Velikost a ztmavnutí při najetí zůstávají, jaké byly (0,82 × 0,88 ≈ 0,72 jako .rlbl-glyph:hover). */
-.badge-life .rlbl-glyph{font-size:inherit;line-height:1;-webkit-tap-highlight-color:initial;}
-.badge-life .rlbl-glyph:hover{opacity:0.88;}
-
 /* ── READING OUTPUT ── */
 .layer1{background:#0a0e18;padding:20px;margin-bottom:16px;}
 .layer1-lbl{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--muted);margin-bottom:10px;}
@@ -1337,7 +1320,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .flbl,.card-lbl,.guide-lbl,.auth-lbl,.redeem-lbl,.side-panel-lbl,.sp-item,.reading-mode-btn,.mode-btn,.lang-btn,.journey-per button,.tree-rune-label,.layer1-lbl,.layer2-lbl,.name-card-lbl,.side-panel-brand,.auth-user,.brand,.coll-no-audio,.journal-empty,.j-month,.tema-nad,.tree-intro-title,.nav-back{font-size:var(--po);}
 .flbl,.auth-lbl,.side-panel-lbl,.sp-item,.name-card-lbl{letter-spacing:1.5px;}
 /* 9 drobné: nic menšího v appce není */
-.jcard-date,.jcard-srune,.jcard-life-rune,.j-tab,.j-next button,.journal-filter-select,.auth-divider,.badge-life .badge-life-note,.rlbl-cast,.dd-tier,.dd-balance,#sp-pata #sp-privacy-link,.sp-delete-btn,.audio-player-lbl,.sp-toggle,.opus-toggle,.img-pin-lbl,.rb-n,.coll-name,.rb-t,.coll-tr,.opt,#sp-higher-lbl,#wts-later,.pocet-cteni{font-size:var(--dr);}
+.jcard-date,.jcard-srune,.jcard-life-rune,.j-tab,.j-next button,.journal-filter-select,.auth-divider,.rlbl-cast,.dd-tier,.dd-balance,#sp-pata #sp-privacy-link,.sp-delete-btn,.audio-player-lbl,.sp-toggle,.opus-toggle,.img-pin-lbl,.rb-n,.coll-name,.rb-t,.coll-tr,.opt,#sp-higher-lbl,#wts-later,.pocet-cteni{font-size:var(--dr);}
 .journey-foot,.ai-note,.tree-gate-text,.tree-intro,#rod-about,.hero-sub,.reading-thought,.jcard-thought{text-wrap:balance;}
 /* rozložení na telefonu */
 @media(max-width:480px){

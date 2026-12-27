@@ -212,3 +212,11 @@
 - **Hranice:** nezkoušelo se přihlášení samotné, soubory ve Storage, ostatní serverové funkce ani web. Není to potvrzení, že další díra nezbyla.
 - **Nosič:** `scripts/verify_server_podvrh.js` (smoke ㊤, 7 útoků) · `scripts/utils/zkouska_odolnosti.js` (měsíční údržba, sebezkouška `--dira`).
 - Affected doc(s): `docs/eval/2026-12-22-bezpecnost/README.md`, `RUNAR_UDRZBA.md` — v témže commitu.
+
+## 2026-12-27 (10) — Hlas v appce od 23. 12. nehrál; rámeček životní runy nad čtením pryč
+
+- **Rozhodl:** owner 2026-12-27 (hlášení a1c0f651): *„Rámeček s zivotni runou můžeme schovat. Nebude potřeba.“* Hlas je vada (hlášení 5e52b27a, příčinu našla CODE-web).
+- **Co:** appka převáděla nový hlas přes `fetch()` adresy `data:`, a tu bezpečnostní hlavička ostré adresy zakazuje. Teď ho rozloží sama (`hlasBlob`), hlavička se nemění. Týkalo se to dvou ownerových hlasů. Rámeček nad jednou runou i výklady je smazaný, životní runa zůstává v Asku. Islandská věta na úvodu podle testerky: „legðu það til hliðar“.
+- **Proč to neprošlo dřív kontrolou:** kontroly pouštěly appku bez hlaviček ostré adresy.
+- **Nosič:** `scripts/utils/hlavicky_appky.js`, čtou ho `verify_hlas_appka.js` (tři cesty hlasu) a `verify_prihlaseni_drzi.js`.
+- Affected doc(s): žádný — chování žádný živý doc nepopisoval.

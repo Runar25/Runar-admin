@@ -377,9 +377,6 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 
 function _paintReadingHeader() {
   var l1 = document.getElementById('layer1-lbl');
-  // Odznak životní runy nese jméno v jazyce UI → po přepnutí jazyka překreslit (dřív zůstalo v tom starém).
-  var _bd = document.getElementById('reader-badge');
-  if (_bd && _bd.style.display !== 'none' && typeof readerUser !== 'undefined' && readerUser && readerUser.lifeRune) _renderLifeBadge(readerUser.lifeRune);
   Object.keys(_SPREAD_LBL).forEach(function (m) {
     var el = document.getElementById(_SPREAD_LBL[m]);
     if (el && !(_hdr && _hdr.lblId === _SPREAD_LBL[m]) && m !== 'norns') el.textContent = '✦ ' + t('spread_mode_' + m);
@@ -438,41 +435,6 @@ function _readingErrMsg(errorType) {
   if (errorType === 'monthly_limit') return t('err_monthly_limit');
   if (errorType === 'session_expired') return t('auth_expired');   // 2026-10-22: přihlášení otevřela callProxy
   return t('err_generic');
-}
-
-// Life rune badge = quiet lens line. Shared by single + spread render (fixes the
-// spread stale-rune bug: badge shows the user-level life rune, not a leftover drawn rune).
-function _renderLifeBadge(life) {
-  var badge = document.getElementById('reader-badge');
-  if (!badge) return;
-  if (life) {
-    var g = document.getElementById('badge-life-g');
-    var n = document.getElementById('badge-life-name');
-    var note = document.getElementById('badge-life-note');
-    // KÁMEN (KUKY 2026-09-23: „změnit glyf životních run na naše glyfy“) — dřív holá linka podle §5 z 2026-07-14.
-    if (g) {
-      // 2026-10-07 (hlášení e9897395, Android Chrome: „když kliknu na glyf runy, problikne i celý text vedle… normálně reaguje jen
-      // glyf“): do té doby byl klepací (rlbl-glyph) sám #badge-life-g — prvek flex řádku. Teď je klepací glyf VNOŘENÝ inline span
-      // jako v hlavičce čtení (_paintReadingHeader výš) a řádek má vypnuté zvýraznění klepnutí (runar-reader.css .badge-life).
-      g.classList.remove('rlbl-glyph'); g.removeAttribute('data-rune'); g.removeAttribute('data-kw');
-      var gl = document.createElement('span');
-      gl.className = 'rlbl-glyph';
-      gl.setAttribute('data-rune', rn(life));
-      gl.setAttribute('data-kw', rk(life));
-      gl.innerHTML = runeSvg(life, { frame: true, cls: 'badge-stone' });
-      g.textContent = '';
-      g.appendChild(gl);
-      // 2026-09-25 (reporty KUKY: okno s významem po klepnutí + „stejné vlastnosti jako ty ostatní“): TÁŽ třída
-      // `rlbl-glyph` jako glyfy v textu čtení (a jako životní runa ve stromě, runar-tree.js) — dá okno s významem
-      // (runar-rune-popup.js), kurzor i jemné ztmavnutí při najetí (runar-reader.css). Bez data-seg: životní runa
-      // v textu čtení segment nemá, zvýraznění textu se přeskočí.
-    }
-    if (n) n.textContent = rn(life);
-    if (note) note.textContent = t('badge_life_note');
-    badge.style.display = 'flex';
-  } else {
-    badge.style.display = 'none';
-  }
 }
 
 async function _generateReading() {
@@ -977,9 +939,8 @@ async function readRune() {
   }
   // Single rune mode (original)
   if (!readerRune) return;
+  // Rámeček životní runy nad čtením (jedna runa i výklady) pryč 2026-12-27, owner: „Rámeček s zivotni runou můžeme schovat. Nebude potřeba.“
   _ukazVyklad();
-  const u = readerUser, drawn = readerRune, life = u.lifeRune;
-  _renderLifeBadge(life);
   readerTexts = {}; voiceGenerated = {};
   await _drzJazyk(_generateReading);
 }
@@ -1569,7 +1530,7 @@ async function generateVoice() {
     }
     if (!data.audio_url) throw new Error('No audio_url');
     if (currentUser && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // 2026-10-11: počítadlo hlasů v menu
-    const blob = await fetch(data.audio_url).then(r => r.blob());
+    const blob = await hlasBlob(data.audio_url);
     const audio = document.getElementById('cap-a');   // přehrávač hlasu = _makeCapPlayer('cap') (runar-app.js)
     audio._vtCasy = Array.isArray(data.casy) ? data.casy : null;   // časy slov k TOMUHLE hlasu (2026-12-19); bez nich odhad (_vtZacatky)
     audio.src = URL.createObjectURL(blob);
@@ -1621,7 +1582,6 @@ async function _generateSpreadReading(o) {
   var _lbl0 = document.getElementById(o.lblId); if (_lbl0) _lbl0.innerHTML = '';
   var _out0 = document.getElementById(o.outId); if (_out0) _out0.innerHTML = '';
   _clearThought();
-  _renderLifeBadge(readerUser.lifeRune);
   // 2026-10-22 (DECISIONS 2026-10-22 (4) bod 8b, owner „8. b“): návštěvník — runy výkladu v hlavičce a tatáž karta jako po jedné runě
   // (_visitorJoin: čtení je pro Rune Seekery). Proxy se nevolá. Do té doby ho readRune hláškou přepnul zpět na jednu runu.
   if (!currentUser) {

@@ -1408,7 +1408,6 @@ const UI_TEXT = {
     lsm_cancel:       'STAY IN {language}',
     spread_cost:      'This reading costs {casts}.',   // 2026-09-29 reporty ownera: cena čtení nikde nebyla
     life_rune_lbl:    'YOUR LIFE RUNE',
-    badge_life_note:  'your life rune',
     layer1_lbl:       '✦ RÚNAR SPEAKS',
     layer2_lbl:       '~ DEEPER REFLECTION',
     start_over:       'START OVER',
@@ -2020,7 +2019,6 @@ const UI_TEXT = {
     lsm_cancel:       'VERA ÁFRAM Á {language}',
     spread_cost:      'Þessi lestur kostar {casts}.',   // 2026-09-29 viz EN; is-grammar-qa čisté (spá/spár = 4. pád)
     life_rune_lbl:    'LÍFSRÚNIN ÞÍN',
-    badge_life_note:  'lífsrúnin þín',
     layer1_lbl:       '✦ RÚNAR TALAR',
     layer2_lbl:       '~ DÝPRI HUGLEIÐING',
     start_over:       'BYRJA AFTUR',
@@ -2176,7 +2174,7 @@ const UI_TEXT = {
       'Spurningin þarf ekki að vera skýr. Stundum sýnir lesturinn þér um hvað þú varst að spyrja.',
       'Suma daga talar steinninn hátt. Aðra daga hvíslar hann. En hann talar alltaf.',
       'Rún ákveður ekkert. Hún gefur þér eitthvað til að horfa á og ákvörðunin er þín.',
-      'Hvað sem þú berð með þér — settu það niður. Lesturinn hefst hér.',
+      'Hvað sem þú berð með þér — legðu það til hliðar. Lesturinn hefst hér.',
       'Dragðu þegar þér hentar. Engin stund er röng, aðeins sú sem þú velur.',
     ],
     hero_quote:         '"Rúnirnar spá ekki fyrir um örlög þín.<br>Þær sýna hvert á að líta."',
@@ -3798,6 +3796,22 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
   if (_heroDownRaf) return;
   _heroDownRaf = requestAnimationFrame(function () { _heroDownRaf = 0; _heroDownStav(); });
 }, { passive: true });
+
+// ─── Nahrávka hlasu pro přehrávač (2026-12-27) ─────────────────
+// elevenlabs-proxy vrací nový hlas přímo v odpovědi (data:audio/mpeg;base64,…), uložený jako podepsanou adresu v úložišti. JEDINÉ místo pro
+// čtení, deník i runu dne. Nový hlas se rozloží tady a NEJDE přes fetch(): ten na data: zakazuje Content-Security-Policy ostré adresy
+// (hosting/_headers, connect-src), takže od přechodu na Cloudflare 23. 12. hlas nehrál, i když ho server vyrobil (hlášení 5e52b27a).
+async function hlasBlob(adresa) {
+  var m = /^data:([^;,]+);base64,/.exec(adresa);
+  if (m) {
+    var bin = atob(adresa.slice(m[0].length)), b = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return new Blob([b], { type: m[1] });
+  }
+  var r = await fetch(adresa);
+  if (!r.ok) throw new Error('voice file ' + r.status);   // vypršelá adresa vrací text chyby, ten do přehrávače nepatří
+  return r.blob();
+}
 
 // ─── Čekání na model (2026-11-16) ─────────────────────────────
 // Jen reader (znackaSvg je v runar-znacka.js, načte se po utils — volá se až za běhu). Shrine to nevolá.

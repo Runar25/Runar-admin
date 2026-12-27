@@ -395,7 +395,7 @@ async function playReadingVoice() {
       if (typeof showToast === 'function') showToast(_voiceErrMsg(data, res.status));
       return;
     }
-    const blob = await fetch(data.audio_url).then(function (r) { return r.blob(); });
+    const blob = await hlasBlob(data.audio_url);
     if (porad() && (typeof activeAppTab === 'undefined' || activeAppTab === 'journal')) {
       player.innerHTML = _makeCapPlayer('jv', URL.createObjectURL(blob), true);
       _capWire('jv');
@@ -406,6 +406,7 @@ async function playReadingVoice() {
   } catch (err) {
     console.error('journal voice error:', err && err.message);
     btn.textContent = t('jcard_voice_btn'); btn.disabled = false;
+    if (typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // 2026-12-27: do té doby se tlačítko jen vrátilo a člověk nevěděl proč
   }
 }
 

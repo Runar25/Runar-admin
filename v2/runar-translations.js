@@ -196,7 +196,6 @@ const UI_TEXT = {
     lsm_cancel:       'STAY IN {language}',
     spread_cost:      'This reading costs {casts}.',   // 2026-09-29 reporty ownera: cena čtení nikde nebyla
     life_rune_lbl:    'YOUR LIFE RUNE',
-    badge_life_note:  'your life rune',
     layer1_lbl:       '✦ RÚNAR SPEAKS',
     layer2_lbl:       '~ DEEPER REFLECTION',
     start_over:       'START OVER',
@@ -808,7 +807,6 @@ const UI_TEXT = {
     lsm_cancel:       'VERA ÁFRAM Á {language}',
     spread_cost:      'Þessi lestur kostar {casts}.',   // 2026-09-29 viz EN; is-grammar-qa čisté (spá/spár = 4. pád)
     life_rune_lbl:    'LÍFSRÚNIN ÞÍN',
-    badge_life_note:  'lífsrúnin þín',
     layer1_lbl:       '✦ RÚNAR TALAR',
     layer2_lbl:       '~ DÝPRI HUGLEIÐING',
     start_over:       'BYRJA AFTUR',
@@ -964,7 +962,7 @@ const UI_TEXT = {
       'Spurningin þarf ekki að vera skýr. Stundum sýnir lesturinn þér um hvað þú varst að spyrja.',
       'Suma daga talar steinninn hátt. Aðra daga hvíslar hann. En hann talar alltaf.',
       'Rún ákveður ekkert. Hún gefur þér eitthvað til að horfa á og ákvörðunin er þín.',
-      'Hvað sem þú berð með þér — settu það niður. Lesturinn hefst hér.',
+      'Hvað sem þú berð með þér — legðu það til hliðar. Lesturinn hefst hér.',
       'Dragðu þegar þér hentar. Engin stund er röng, aðeins sú sem þú velur.',
     ],
     hero_quote:         '"Rúnirnar spá ekki fyrir um örlög þín.<br>Þær sýna hvert á að líta."',

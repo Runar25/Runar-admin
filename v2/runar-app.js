@@ -1123,7 +1123,6 @@ function updateUIText() {
   setPH('redeem-input', t('redeem_ph'));
   // btn-speak nese stav výkladu (§14): text určuje _speakBtnKey (runar-reading.js), nastaví ho _updateReadingForm níž. Do 2026-10-10
   // tu stálo natvrdo speak_btn — ve výkladu s chybějícími runami pak tlačítko po přepnutí jazyka slibovalo „HEAR RÚNAR SPEAK“.
-  setText('badge-life-note', t('badge_life_note'));
   if (typeof _paintReadingHeader === 'function') _paintReadingHeader();
   setText('layer2-lbl', t('layer2_lbl'));
   setText('start-over-btn', t('start_over'));
