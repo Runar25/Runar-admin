@@ -225,7 +225,7 @@
 
 ## 2026-12-27 (6) — Zbylých 13 serverových funkcí nasazeno; produkce = repo
 
-- **Rozhodl:** owner 2026-12-27 (rozhodnutí, T-26): *„ano, nasaď i těch 13 funkcí. napored mi rekni co to je na 13 funkci?“*
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, T-26): *„ano, nasaď i těch 13 funkcí.“*
 - **Co:** všechny funkce kromě `claude-proxy` a `elevenlabs-proxy`; lišily se jen nepoužitým `textUlozeni` ve `_shared/voice_ticket.ts` a komentáři. Po nasazení stažené a shodné, bez přihlášení odmítají, `verify_jwt` beze změny.
 - **Nosič:** `scripts/utils/nasazene_vs_repo.py --provoz` (noční porovnání).
 - Affected doc(s): `docs/stav/CODE-tune.md` — v témže commitu.
