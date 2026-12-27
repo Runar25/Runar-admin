@@ -881,3 +881,18 @@ Owner: *„nejde to jeste jinak a lepe? je to takove opravovani, ale me se zda z
 **Proti Gemini:** shoda v příčině. Cesta 1 (obecnější věta) je další věta k ladění. Cesta 2 (vyřadit pochodeň a židli) ohýbá obrazy podle věty; pochodeň nese schválené 3.1b. U židle má pravdu, že ve v2 není a porotci ji četli jako Othilu. Cesta 3 (dva směry) zdvojuje napětí a.
 
 **Slabiny:** sféru nepopisuje žádná věta; neříká, jak najít sféry u nové runy (zkusit na Hagalazu). **Dál po ano:** napětí pro hrnek a dřevo, kontrola, která obraz bez napětí ohlásí.
+
+## 53. Gemini k návrhu 74 (2026-12-27)
+
+Owner: *„porovnej s gemini kritikou. co z toho vypliva?“* Gemini: `../2026-11-26-v4-sfery/konzultace/zdroj-gemini-kritika-navrhu-74-kenaz-2026-12-27.md`.
+
+| výtka | ověřeno | co z toho |
+|---|---|---|
+| stín (72) proti *no sentence of its own* | platí; heslo oddíl 3 má stín u každé sféry a karta single (🔶) ho nechává stát se ve 3. větě (H249, H253) | stín zůstává u sféry, definice nesmí říkat „žádnou vlastní větu“ |
+| pochodeň nemá napětí v obraze | platí; mlčení přidává až čtení, v appce je napětí u plánu čtení, ne u obrazu | napětí patří čtení; obraz staví událost (řádek karty „image“ ✅ to už říká) |
+| co k sobě patří; bod 54; 3.3d a 3.3e „čekají“ | platí; bod 54 otevřený | bod 54 zůstává otázkou; poznámka v hesle opravena (appka obě čtení má) |
+| stará definice a výklady | napůl: výklad vybírá napětí (karta výkladů, *sphere → its tension*), řádek „image“ přepsat netřeba | přepsat jen řádek „sphere“ |
+
+**Co Gemini i já jsme minuli:** karta výkladů už má ✅ řádek: *Sphere = which event and tension of that essence the reading goes through.* (H240). Návrh 74 nebyl potřeba. A sféra je i to, kam vede zvolená oblast života (karta výkladů, *sphere of the centre rune*), to 74 vypustil.
+
+**Návrh V-75:** *Sphere = which event and tension of the rune's essence the reading goes through.* — jediná definice, v kartě sfér místo *one event between the forces*; *event* = část jádra (H261–H266).

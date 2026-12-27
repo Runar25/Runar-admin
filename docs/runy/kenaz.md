@@ -37,7 +37,7 @@ No sphere of sickness, sore or fever (H8). The V4 library still carries the labe
 these three (D 2026-12-08 (6); which tension each became 🔧 by content: S5 → 3.1a, S4 → 3.3c, S6 → 3.3b, S7 → 3.3d).
 Wording of the events, situations and shadows: 🔶 (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md`, section 1 and 2). Tensions are written by
 the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): 3.1a–3.3d approved (3.3c H182, 3.2b and 3.3d H215, the others H206), 3.3e added (H224); earlier wordings are in the record (#151, #162).
-**First wave (H208):** one or two tensions per sphere go into readings first; the others stay approved and wait. 3.1: a, b · 3.2: a, b · 3.3: c (kettle), b (beach fire); 3.3a, 3.3d and 3.3e wait (the ceiling of one or two per sphere holds for every rune).
+**First wave (H208):** one or two tensions per sphere go into readings first; the others stay approved and wait. 3.1: a, b · 3.2: a, b · 3.3: c (kettle), b (beach fire); 3.3a, 3.3d and 3.3e wait (v2 already has a reading on 3.3d, at Christmas, and one on 3.3e; the ceiling of one or two per sphere holds for every rune).
 
 ### 3.1 What the Light Shows (v2 label S1)
 **Event:** the small reach (V1) falls on what was there all along (V2), and what is seen stays seen (V4). 👤 *light that shows something we
