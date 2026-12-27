@@ -53,7 +53,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const PRIPRAV = `(() => { syncFreeBalance = loadJournal = fetchUserProfile = _loadServerLastImage = async function () {}; _rodSmi = _rodVidet = function () { return !!currentUser; }; _rodNacti = async function () {}; _rodPushNacti = function () {};
       window.__odp = { text: ${JSON.stringify(TEXT)}, reading_id: 'x' }; window.__pust = null; window.__drz = false;
       callProxy = function () { return window.__drz ? new Promise((ok) => { window.__pust = () => ok(window.__odp); }) : Promise.resolve(window.__odp); };
-      currentUser = { id: 'zpet', email: 'x@example.invalid' }; userTier = 'premium'; isTester = true; testerConsentAt = '2026-10-01'; userName = profileName = 'Kuky'; userCredits = 9; profileLoaded = true; updateAuthUI(); updateBanners(); updateUIText(); _rodTlacitko(); return 1; })()`;
+      currentUser = { id: 'zpet', email: 'x@example.invalid' }; userTier = 'premium'; isTester = true; testerConsentAt = '2026-10-01'; userName = profileName = 'Kuky'; userCredits = 9; profileLoaded = true; updateAuthUI(); updateBanners(); updateUIText(); return 1; })()`;
     const nabehla = async () => { if (!await az(`typeof navJdi === 'function' && document.readyState === 'complete' && !document.documentElement.classList.contains('uvod')`, 14000)) throw new Error('appka nenaběhla'); };
     const nacti = async () => { await cmd('Page.navigate', { url: URL }); await sleep(150); await nabehla(); await ev(PRIPRAV); };
     await cmd('Page.enable'); await cmd('Runtime.enable'); await sirka(360, 640, true); await cmd('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
