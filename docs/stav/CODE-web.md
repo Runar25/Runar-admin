@@ -6,6 +6,7 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
+- Stojan run v otevřené runě: zadání `docs/nahledy/2026-12-27-stojan/README.md` schválené a předané appce; až bude naživo, porovnat s modelem.
 - Runes Collection, ‹ BACK a jednotný vzhled jsou naživo (v1000, DECISIONS 2026-12-27 (2)); appka i web přeměřené 2026-12-27, bez vady; ‹ BACK na telefonu ownera funguje.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
   Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.
@@ -24,12 +25,11 @@
   Při zkoušce 2026-12-23 23:28 prohlížeč jednou nedostal z téhle adresy nic (ERR_CONNECTION_CLOSED), dalších 200 dotazů prošlo — opakuje-li se to, řešit.
 
 ## Otázky ownerovi
-- **W-16** (2026-12-27, `docs/nahledy/2026-12-27-stojan/README.md`) Schvaluješ stojan s runami nahoře místo řádku se sousedními runami dole?
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 
 ## Zodpovězeno
+- (2026-12-27) W-16: „ano, schvaluju stojan s runami nahoře.“ → DECISIONS 2026-12-27 (5).
 - (2026-12-27) W-15: „schvaluju.“ → DECISIONS 2026-12-27 (1).
 - (2026-12-26) W-14: „ano, schvaluju Runes Collection podle modelu, i všude jinde“ a ‹ BACK stále vidět → DECISIONS 2026-12-26 (7).
 - (2026-12-26) W-13: „ano, schvaluju nový deník podle modelu.“ → DECISIONS 2026-12-26 (4).
 - (2026-12-26) W-12: „ano, Journal a Runes Collection vedle sebe.“ → DECISIONS 2026-12-26 (3).
-- (2026-12-26) W-11: „10. ano.“, nabídka bez RÚNAR, na počítači připnutí → DECISIONS 2026-12-26 (2).
