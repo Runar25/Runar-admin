@@ -847,3 +847,7 @@ Owner: *„Ano, první sféru“*. Dnes v hesle 3.1 (neschváleno): *Event: the 
 - **V-72** stín beze změny: *Rather not look; or see nothing but the flaw.*
 - Vlastní „čím není“ první sféra nemá: hranice proti druhé a třetí sféře už říká věta jádra N3. Geminiho pojistka S1 (ne „říct × zamlčet“) by zakázala schválené napětí b.
 - Zkouška na čtení o botě z appky: *one grain of sand* = skutečná velikost, *the walk goes on* = raději se nedívat.
+
+## 50. Které čtení o botě je vzorové (2026-12-27)
+
+Owner k §49: *„uz v prvni vete reknes ze neco o velikosti! tlaci to jako kamen. ted nechapu … jak presne bylo vzorove cteni?“*. V §49 jsem ukázal čtení z appky se starou druhou větou, ne to, které se dnes ladilo. Vzorové celé čtení teď stojí na jednom místě: záznam pokusů #245. Heslo 8.4 drží jen jednotlivé věty, celé čtení nikde nestálo, proto se sáhlo po appce. „Jako kámen“ v první větě říká, jak velké to je na noze, ne co to je; co to je, přijde ve třetí větě. Čeká, jestli mu to tak sedí.

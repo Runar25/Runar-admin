@@ -14,7 +14,7 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 ## Kenaz
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
-| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 1 | ✅ 1 · 🔶 1 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
+| 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | ✅ 1 | ✅ 1 · 🔶 1 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 | 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | ✅ 1 | ✅ 1 · 🔶 1 | — · 🔶 2 | ✅ 3 · 🔶 1 | ✅ 1 · 🔶 2 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 | 3 Keeping the Flame | ✅ 4 · 🔶 1 | ✅ 10 · 🔶 5 | ✅ 2 · 🔶 1 | — · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
 **Čeká na ownera** (ukázané, bez verdiktu): 
