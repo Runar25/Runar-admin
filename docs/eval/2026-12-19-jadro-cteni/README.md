@@ -917,3 +917,10 @@ Owner: *„72, 76 platí“*. Zapsáno: řádek karty sfér „sphere“ a její
 - 3.3 Event: *care (V6) keeps the reach (V1) alive; without care it weakens. 👤 needs food · without care it goes out again.* Situation: *what is fed grows; what is forgotten weakens.*
 
 Zbývá: řádek „name of a sphere“ (schválený) mluví jen o volbě napětí (V-77) · stíny 3.2 a 3.3 · napětí pro hrnek a dřevo · bod 54.
+
+## 56. Dvě místa se starou definicí, k odsouhlasení (2026-12-27)
+
+Obě jsou platné řádky karty, takže potřebují ownerovo ano k přesnému znění. Navíc by žádné z nich nemělo definici opakovat (§20); ta je v řádku „sphere“.
+
+- **V-77** (řádek „name of a sphere“, vypouští poslední část o napětí): *name of a sphere: understandable even without knowing the runes; a sphere is a direction from which the rune can be looked at, and it should catch the person's interest. It is only a name, hinting at the tension: neither the words nor the theme of a text are taken from it.*
+- **V-78** (hlavička karty): *What it is: what a reading stands on: the forces of a rune, its spheres and its images.*
