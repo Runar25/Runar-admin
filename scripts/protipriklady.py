@@ -250,7 +250,7 @@ PRIPADY = [
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-reading.js', 'replace', "<span class=\"whispers-loading-star\">' + znackaSvg() + '</span>'", "<span class=\"whispers-loading-star\">&#x16b1;</span>'"),
  # ㉻ hlídá od 2026-10-11 i shrine a runu z DB (CODE-tune, owner „jeď ty tři chyby“): návrat každé ze tří opravených vad musí shodit
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-shrine.html', 'replace', '<span data-rune-glyph="Fehu"></span>GENERATE GIFT CODES', 'ᚠ GENERATE GIFT CODES'),
- ('chyti', 'verify_rune_glyphs.js', 'v2/runar-shrine.html', 'replace', "setRuneText(btn, tUI('voice_btn_loading'));", "btn.textContent = tUI('voice_btn_loading');"),
+ ('chyti', 'verify_rune_glyphs.js', 'v2/runar-shrine.html', 'replace', "setRuneText(btn, tUI('voice_btn_regen'));", "btn.textContent = tUI('voice_btn_regen');"),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-shrine.html', 'replace', '.lbl-rune .rune-svg{display:block;height:0.82em;width:auto;}', '.lbl-rune .rune-svg{display:block;height:1.4em;width:auto;}'),
  # ㊻ datum (2026-10-11, CODE-tune): návrat staré cesty deníku, záloha pryč z datumUI, strom vlastní cestou — každé musí shodit
  ('chyti', 'verify_datum_ui.js', 'v2/runar-journal.js', 'replace', 'escapeHtml(datumUI(z.datum, lang)) + (volby', "escapeHtml(new Date(z.datum).toLocaleDateString(lang === 'is' ? 'is-IS' : 'en-GB', { day:'numeric', month:'short', year:'numeric' })) + (volby"),
@@ -631,16 +631,16 @@ PRIPADY = [
  ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '    const stop1 = await zastav(text.length);', '    const stop1 = null;'),
  ('chyti', 'verify_fronta_ucet.js', 'v2/runar-utils.js', 'replace', 'model_text: r.model_text, podpis: r.podpis }', 'model_text: r.model_text }'),
  # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu
- ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  window.scrollTo(0, _collY);\n', '  window.scrollTo(0, 0);\n'),   # ‹ BACK z runy vrátí na začátek mřížky
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  window.scrollTo(0, _collY);', '  window.scrollTo(0, 0);'),   # ‹ BACK z runy vrátí na začátek mřížky
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  const vol = RUNES.filter(r => !_collZamcena(r)), i', '  const vol = RUNES.slice(), i'),   # návštěvník se přes další runu dostane k zamčeným
- ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  _collOte = false;\n  loadCollAudio(lang);\n', '  _collOte = false;\n'),   # hlas runy hraje dál nad mřížkou
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'function closeCollDetail() {', 'function closeCollDetail() { const loadCollAudio = () => {};'),   # hlas runy hraje dál nad mřížkou
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  else { window.scrollTo(0, 0); hloubkaSrovnej();', '  else { hloubkaSrovnej();'),   # otevřená runa začíná uprostřed textu
- ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '    else if (okno && OKNA_ZAVRI[okno.id]) OKNA_ZAVRI[okno.id]();\n', ''),   # zpět telefonu zavře runu pod oknem, okno zůstane
+ ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '    else if (okno && OKNA_ZAVRI[okno.id]) OKNA_ZAVRI[okno.id]();', ''),   # zpět telefonu zavře runu pod oknem, okno zůstane
  ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', "history.pushState({ hloub: 1 }, ''); _hist.krok = true;", '_hist.krok = false;'),   # zpět telefonu z otevřené runy vyhodí z appky
- ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '      history.back();\n    }\n  } catch', '    }\n  } catch'),   # po odchodu z runy zůstane krok navíc: zpět telefonu pak nic neudělá
+ ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '      history.back();', ''),   # po odchodu z runy zůstane krok navíc: zpět telefonu pak nic neudělá
  ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', "return _rodStav === 'tah' ? rodZpet : null;", 'return null;'),   # z tahu runy dne není cesta zpět
  ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', "(vid('reader-rune-card') || vid('reader-output'))", "vid('reader-rune-card')"),   # u hotového čtení ‹ BACK chybí
- ('chyti', 'verify_zpet.js', 'v2/runar-reading.js', 'replace', '  if (_cteniBezi) _cteniStranou = true;\n  else if', '  if'),   # odchod od čtení, které se píše, o zaplacený text připraví
+ ('chyti', 'verify_zpet.js', 'v2/runar-reading.js', 'replace', '  if (_cteniBezi) _cteniStranou = true;', '  if (false) {}'),   # odchod od čtení, které se píše, o zaplacený text připraví
  ('chyti', 'verify_zpet.js', 'v2/runar-reading.js', 'replace', '  if (_cteniBezi) { _vratCteni(); return; }', ''),   # BEGIN pustí druhé čtení přes první
  ('chyti', 'verify_zpet.js', 'v2/runar-runa-dne.js', 'replace', "  if (_rodStav === 'text') _rodNaStav('uvod');", "  _rodNaStav('uvod');"),   # překreslení účtu zahodí rozdělaný tah runy dne
  ('chyti', 'verify_zpet.js', 'v2/runar-runa-dne.js', 'replace', "function rodJazykMrizky() { if (_rodStav === 'tah') rodMrizka(); }", 'function rodJazykMrizky() {}'),   # jména run v tahu runy dne zůstanou ve starém jazyce
