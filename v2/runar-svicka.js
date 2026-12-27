@@ -86,7 +86,7 @@ function svickaHtml(prefix, src, o) {
   // bez src žádný atribut: src="" by prohlížeč načítal stránku jako zvuk
   return '<audio id="' + prefix + '-a"' + (src ? ' src="' + _svickaEsc(src) + '"' : '') + ' preload="metadata"' + (o.autoplay ? ' autoplay' : '') + '></audio>'
     + '<' + (o.svisla ? 'span' : 'div') + ' class="svp" id="' + prefix + '-svp">'
-    + '<button type="button" class="svp-nota" id="' + prefix + '-pb" aria-pressed="false" aria-label="' + _svickaEsc(t('player_listen')) + '">' + _SVICKA_NOTA + '</button>'
+    + '<button type="button" class="svp-nota" id="' + prefix + '-pb" aria-pressed="false" aria-label="' + _svickaEsc(t('player_listen')) + '" title="' + _svickaEsc(t('helper_player')) + '">' + _SVICKA_NOTA + '</button>'
     + (o.svisla ? '</span>' : '<span class="svp-cas" id="' + prefix + '-ct">0:00</span>'
     + '<svg class="svp-svicka" id="' + prefix + '-sv" role="slider" tabindex="0" aria-label="' + _svickaEsc(t('player_seek'))
     + '" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00"></svg>'
@@ -441,7 +441,7 @@ function svickaNapoj(prefix) {
 function svickaPopisky() {   // aria popisky v jazyce appky (volá updateUIText — statický překlad, §14)
   for (var k in _SVICKY) {
     var n = document.getElementById(k + '-pb'), v = document.getElementById(k + '-sv');
-    if (n) n.setAttribute('aria-label', t('player_listen'));
+    if (n) { n.setAttribute('aria-label', t('player_listen')); n.title = t('helper_player'); }
     if (v) v.setAttribute('aria-label', t('player_seek'));
   }
 }

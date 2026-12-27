@@ -127,14 +127,27 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     await tukNa('#ui-brand'); rekni(await kde() === 'runar', 'nápis RÚNAR vede k Rúnarovi');
 
     poj.krok('Rúnarova obrazovka');
-    for (const j of ['en', 'is']) { await ev(`setLang('${j}'); _rodHleda = false; _rodTlacitko(); 1`); await sleep(120);
+    for (const j of ['en', 'is']) { await ev(`setLang('${j}'); 1`); await sleep(120);
       const v = await ev(`(() => { const e = document.getElementById('ui-sub'), p = e.textContent; let m = 0, nej = ''; t('hero_phrases').forEach((x) => { e.textContent = x; const d = document.documentElement.scrollHeight - innerHeight; if (d > m) { m = d; nej = x; } }); e.textContent = p; return [m, !!document.getElementById('rod-btn').getClientRects().length, t('hero_phrases').length > 3, nej]; })()`);
       rekni(v[0] <= 1 && v[1] && v[2], 'Rúnar se na 360 × 640 vejde celý i s tlačítkem runy dne a s každou jeho větou (' + j + ')', JSON.stringify(v)); }
     const pozdrav = await ev(`(async () => { const g = document.getElementById('topbar-greeting'), l = document.querySelector('.topbar'); g.classList.remove('show'); l.classList.remove('zdravi'); greetingShown = false; showTopbarGreeting();
       await new Promise((r) => setTimeout(r, DELAY_TOAST_IN + 200)); const v = [g.classList.contains('show'), g.scrollWidth <= g.clientWidth + 1, !document.getElementById('ui-brand').getClientRects().length]; await new Promise((r) => setTimeout(r, DURATION_TOAST + 900 - DELAY_TOAST_IN)); v.push(!!document.getElementById('ui-brand').getClientRects().length); return v; })()`);
     rekni(pozdrav.every(Boolean), 'islandský pozdrav se na 360 px ukáže celý místo nápisu RÚNAR, ten se pak vrátí', JSON.stringify(pozdrav));
     await ev(`setLang('en'); _rodUkaz('Kenaz', ${JSON.stringify(TEXT)}, 'en'); 1`);
-    rekni(!await stred('#rod-btn'), 'po vytažení runy dne tlačítko z Rúnarovy obrazovky zmizí');
+    rekni(!!await stred('#rod-btn'), 'tlačítko runy dne zůstává u Rúnara i po vytažení');
+    // Appka otevřená přes půlnoc: ráno platí nový den, ne včerejší „už taženo“ (owner 2026-12-27: „já právě denní runu taženou neměl a byla schovaná“)
+    const rano = await ev(`(async () => { const smi = _rodSmi, dnes = _rodDnes, od = sb.from; let den = '2026-12-26'; _rodSmi = () => true; _rodDnes = () => den;
+      sb.from = function () { let d; const q = { select: () => q, eq: (k, v) => { if (k === 'den') d = v; return q; }, order: () => q, limit: async () => ({ data: [] }), maybeSingle: async () => ({ data: d === '2026-12-26' ? { rune: 'Kenaz', text: 'Text.', lang: 'en' } : null }) }; return q; };
+      _rodNacteno = ''; _rodPaint(); await new Promise((r) => setTimeout(r, 120)); const vecer = _rodMa; den = '2026-12-27'; document.dispatchEvent(new Event('visibilitychange')); await new Promise((r) => setTimeout(r, 120)); const po = _rodMa;
+      document.getElementById('rod-btn').click(); await new Promise((r) => setTimeout(r, 120)); const v = [vecer, po, activeAppTab, _rodStav]; _rodNaStav('uvod'); showAppTab('runar'); _rodSmi = smi; _rodDnes = dnes; sb.from = od; return v.join(); })()`);
+    rekni(rano === 'true,false,runeday,tah', 'appka otevřená přes půlnoc ráno nabídne novou runu dne a tlačítko vede rovnou k tahu', rano);
+    // Mřížka podle výšky: starší iPhone v prohlížeči i z plochy, malý Android, nízké okno — tlačítko pod runami je vždy na obrazovce
+    const mriz = []; for (const [w, h] of [[375, 553], [375, 647], [360, 560], [320, 454], [1280, 620]]) for (const j of ['en', 'is']) {
+      await cmd('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 1000 }); await ev(`setLang('${j}'); showAppTab('runeday'); rodMrizka(); _rodNaStav('tah'); 1`); await sleep(60);
+      const m = await ev(`(() => { const b = document.getElementById('rod-random').getBoundingClientRect(), r = [...document.querySelectorAll('#rod-grid .rb')].map((e) => e.getBoundingClientRect()); return [Math.round(b.bottom), r.length, Math.round(document.querySelector('#rod-grid .rb-svg').getBoundingClientRect().height), Math.round(Math.max(...r.map((x) => x.bottom)) - b.top)]; })()`);
+      if (m[0] > h || m[1] !== 25 || m[2] < 33 || (h > 600 && m[3] > 0)) mriz.push(w + '×' + h + ' ' + j + ' ' + m.join('/')); }
+    await telefon(); await ev(`setLang('en'); _rodNaStav('uvod'); showAppTab('runar'); 1`); await sleep(60);
+    rekni(!mriz.length, 'tah runy dne se vejde na starší iPhone, malý Android i do nízkého okna, „Let the runes decide“ je vždy vidět', mriz.join(' · '));
     await ev(`currentUser.email = ADMIN_EMAILS[0]; updateAuthUI(); updateTabVisibility(); 1`);
     rekni(await ev(`treeVisibleFor() === false && !document.getElementById('atab-tree')`), 'strom v appce nikdo nevidí, ani admin');
     rekni(await ev(`[...document.querySelectorAll('.nav-polozka')].filter((b) => b.getClientRects().length).length`) === 5, 'admin má v nabídce týchž pět položek'); await ev(`currentUser.email = 'x@example.invalid'; updateAuthUI(); 1`);
@@ -156,7 +169,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
 
     poj.krok('Aa');
     await sleep(300);
-    rekni(await ev(`!!document.getElementById('aa-btn').getClientRects().length && !(document.getElementById('hb-btn') || { getClientRects: () => [] }).getClientRects().length`), 'u čtení je „Aa“ a „?“ tam není');
+    rekni(await ev(`!!document.getElementById('aa-btn').getClientRects().length`), 'u čtení je „Aa“');
     await tukNa('#aa-btn'); rekni(await ev(`!document.getElementById('aa-okno').hidden`), 'ťuknutí na „Aa“ otevře panel');
     const px = `['#out-short', '#nav-nazev', '#start-over-btn'].map((q) => getComputedStyle(document.querySelector(q)).fontSize)`, p0 = await ev(px);
     const os0 = await ev(`(() => { const r = document.getElementById('aa-f').getBoundingClientRect(); return [r.left + 8, r.right - 4, r.top + r.height / 2]; })()`);

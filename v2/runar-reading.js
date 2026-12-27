@@ -729,6 +729,7 @@ function _setSpreadMode(mode) {
     var _sb = document.getElementById('btn-speak');
     if (_sb) { _sb.textContent = t('speak_btn_draw'); _sb.disabled = true; }
   }
+  mrizkaVejdi('reader-grid');   // řádek výkladu nad mřížkou je u každého jinak vysoký (runar-app.js)
 }
 
 // Cena tohoto typu čtení (2026-09-29, reporty KUKY 13:01/13:06/13:09: „chybová hláška říká, že nemám dost kreditu, ale nikde

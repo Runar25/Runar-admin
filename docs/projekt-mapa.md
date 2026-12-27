@@ -35,7 +35,7 @@ runar-client-errors.js — chyby JS u uživatelů → edge fn client-error (ops_
 runar-verze.js — verze běžícího kódu pro hlášení (GENEROVANÉ hooks/pre-commit.py při bumpu sw.js, needitovat) · jen reader
 runar-rune-popup.js — ťuknutí na glyf runy ve čtení → popup se jménem a významem · jen reader
 runar-svicka.js — JEDINÝ přehrávač hlasu (svíčka = posuvník): čtení, Kolekce, deník, rituál · jen reader
-runar-helper.js — nápověda „?" (bublina: glyf-tap, Ask) + hesla zrcadla v UI_TEXT · jen reader
+runar-helper.js — `rozsvit` (rámeček tlačítka svítí jako svíčka) a paměť, že člověk už na runu ťukl (rada pod runou zmizí) · jen reader
 runar-pohyb.js — řádek se šipkou, ‹ BACK a tlačítko zpět telefonu, nabídka obrazovek, posun do stran, „Aa“ (velikost textu) · jen reader
 runar-runa-dne.js — runa dne: tlačítko pod RÚNAR, tah na obrazovce, text dne (čte rune_day, píše claude-proxy) · jen reader
 runar-runakort.js · runar-runakort.css — kresba karty Rúnakort (okno cesty); web ji čte odsud · třídy rk-* · jen reader

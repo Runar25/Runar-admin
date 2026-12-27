@@ -1,7 +1,9 @@
-# Nápověda bez vyskakovacích oken — tři návrhy (čeká na ownera, T-27)
+# Nápověda bez vyskakovacích oken — tři návrhy (rozhodnuto a postaveno)
 
 Stránka `docs/nahledy/2026-12-27-napoveda.html`; skládá ji `napoveda_stranka.py` ze snímků skutečné appky, stavy obrazovek popisuje `stavy.js`.
 Zadání (owner 2026-12-27, pokyn): *„chci 3 navrhy. ciste, bez asi tech zbytecnych vyskakovacich oken. s pis integrovane nenapadne, ale dostatecne sdelujici.“*
+
+**Rozhodnuto 2026-12-27:** návrh 2 s větou na místě otazníku jako v návrhu 1, smí překrýt „(optional)“ (DECISIONS 2026-12-27 (4)). Míry níž jsou z návrhů, ne z hotové appky.
 
 | návrh | jak | délka formuláře k BEGIN (dnes 899 px, šířka 390) |
 |---|---|---|

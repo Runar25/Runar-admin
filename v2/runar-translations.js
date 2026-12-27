@@ -33,7 +33,7 @@ const UI_TEXT = {
 
     // Reader tab
     reader_card1_lbl: 'BEFORE WE BEGIN',   // 2026-10-21: ✦ → svíčka (kreslí _updateReadingForm v runar-reading.js)
-    // 2026-10-27 (owner, hlášení 5439bcc1 / 36f14a03): rituál pod BEFORE WE BEGIN, rozbalí se „+“.
+    // 2026-10-27 (owner, hlášení 5439bcc1 / 36f14a03): rituál pod BEFORE WE BEGIN, rozbalí se šipkou.
     // 2026-10-28 (owner „2. ano“): „think about what is on your heart“ — ownerova věta s doplněným „is“ (Google Books: „what is on your heart“
     // doloženo; „in your heart“ 11× častější, ale znamená city, „on“ = co tě tíží, k tahu sedí). Namluvené: v2/audio/ritual_en.mp3.
     ritual_text: 'Find a quiet place before you draw. Light a candle or some incense if you like, or simply sit in silence. Breathe in deeply and think about what is on your heart. When your mind settles, draw a rune.',
@@ -80,12 +80,12 @@ const UI_TEXT = {
     day_ph:           'Day',
     month_ph:         'Month',
     area_lbl:         'AREA OF LIFE',
-    // 2026-10-12: tři nápovědy pod „+“ vrácené (znění z 2026-09-29) — 2026-10-10 je úklid mrtvých klíčů smazal, protože je kód skládá
+    // 2026-10-12: tři nápovědy (dnes pod „?“) vrácené (znění z 2026-09-29) — 2026-10-10 je úklid mrtvých klíčů smazal, protože je kód skládá
     // `t(k + '_hint')` (_updateAreaSeekLabels, toggleFormHint) a ㉽ dynamickou příponu neviděla; „+“ pak ukazoval holý klíč.
-    area_hint:        'The area tells Rúnar where in your life to let the picture land.',
-    seek_hint:        'This shapes how the reading ends.',   // 2026-11-01 (owner): dřív „This sets the tone.“ — nic neříkalo; volba = tvar konce (SEEK_SHAPE)
-    intention_hint:   'This sets the time the reading speaks to — for a single rune only.',   // 2026-10-16 owner: „platí jen pro single“ → „stačí jen for a single rune only“
-    // 2026-09-29 (KUKY bod 4: jen jedna věta, „není potřeba to víc vysvětlovat, alespoň ne zatím“) — rozbalí „+“ u popisku.
+    area_hint:        'where the picture lands',   // 2026-12-27: pár slov na místě „?“ v řádku nadpisu; delší se na 360 px zalomí
+    seek_hint:        'shapes the ending',
+    intention_hint:   'its time, for one rune',
+    // 2026-09-29 (KUKY bod 4: jen jedna věta, „není potřeba to víc vysvětlovat, alespoň ne zatím“) — od 2026-12-27 se objeví na místě „?“ v popisku, proto jen pár slov.
     seek_lbl:         'WHAT ARE YOU SEEKING?',
     intention_lbl:    'THIS READING IS FOR',
     report_btn:       'Report a note',
@@ -130,11 +130,11 @@ const UI_TEXT = {
     // Navadi ke „kde stojim", ne k „co se stane" — to je hranice mezi otazkou,
     // na kterou Runar umi odpovedet, a otazkou, kterou musi odmitnout (G2b no-fate).
     q_hint:           'Tell Rúnar where you stand now — not what is to come.',
-    // 2026-10-12 (DECISIONS 2026-10-12 (7), kontrola GDPR bod 1): upozornění pod „+“ za THE SITUATION — volná otázka může nést
+    // 2026-10-12 (DECISIONS 2026-10-12 (7), kontrola GDPR bod 1): upozornění pod „?“ za THE SITUATION — volná otázka může nést
     // zvláštní kategorii údajů (zdraví, vztahy, víra), jde k AI v USA a u vlastního čtení se ukládá. Souhlas při psaní je krok 2.
     // 2026-10-13 (hlášení ownera 564fac2a, DECISIONS 2026-10-13 (1)): jen krátké obecné poučení, bez zmínky o AI — kam otázka jde
     // a že se ukládá, říká souhlas u pole (qconsent_lbl), který každý, kdo otázku píše, vidí dřív, než odejde.
-    qpriv_hint:       'Please do not write anything about your health here.',
+    qpriv_hint:       'nothing about your health',
     // 2026-10-12 (DECISIONS 2026-10-12 (7), krok 2): výslovný souhlas s odesláním a uložením otázky (čl. 9 GDPR) + věk 13+;
     // ukáže se při prvním psaní do otázky nebo Asku (_showQuestionConsent, runar-app.js), odvolání v menu (sp_qconsent_lbl).
     qconsent_lbl:     'I agree that my questions are sent to OpenAI in the USA, whose AI writes the readings, even when I write about my health or anything else sensitive. If OpenAI is down, they go to Anthropic in the USA. I also agree that they are kept in my journal when the reading is mine. I am 13 or older.',
@@ -166,6 +166,7 @@ const UI_TEXT = {
     random_btn:       'LET THE RUNES DECIDE',
     rod_btn:          'RUNE OF THE DAY',   // runa dne (2026-11-15, runar-runa-dne.js)
     rod_sub:          'One rune for this day. Draw it with your own hand, or let the runes choose.',
+    coll_sub:         'Twenty-five runes, each with a meaning of its own. Tap one to open it.',   // uvítání nad mřížkou Kolekce, dva řádky jako rod_sub (owner 2026-12-27)
     rod_about:        'Each morning one rune is waiting for you. Draw it with your own hand, or let the runes choose. It goes with you through the day and costs nothing. You can write down what stays with you.',   // záložka runy dne (2026-11-18, d9df437e)
     jtab_readings:    'READINGS',   // deník runy dne (2026-11-17, runar-runa-dne.js)
     rod_j_note_lbl:   'WHAT STAYED WITH YOU',
@@ -413,12 +414,8 @@ const UI_TEXT = {
     motto_image:        'Rúnar speaks in images — the rune lives inside the image.',
     motto_mirror:       'The image is a mirror. What you seek, you find in it yourself.',
     motto_paths:        'Rúnar does not tell you what to do. He points to what is possible.',
-    // Helper ? (runar-helper.js) — report #2, KUKY 2026-09-21: zviditelnit glyf-tap a Ask ("veci ktere nejdou na prvni pohled videt").
-    helper_btn:         'Help with the reading',
-    helper_guide:       'Tap here — it shows how a reading works.',
-    helper_glyph:       'Tap the rune — it tells its name and meaning.',
-    helper_ask:         'Tap here — suggested questions open.',
-    helper_ask2:        'Ask how the image touches your question.',
+    // Rada pod runou ve čtení a popisek noty (do 2026-12-27 bubliny „?“ v runar-helper.js) — report #2, KUKY 2026-09-21: zviditelnit glyf-tap a Ask ("veci ktere nejdou na prvni pohled videt").
+    helper_glyph:     'Tap a rune for its meaning.',   // 2026-12-27: řádek u runy ve čtení, jen do prvního ťuknutí na runu
     helper_player:      'Tap the note to listen. The candle burns down as Rúnar speaks. Tap the candle to move back or forward.',   // 2026-11-19 (fa9cb3e2)
     // Navod pod statickou runou (Kolekce), KUKY 2026-09-23. Radky = odstavce, poradi = hierarchie z RUNAR_DESIGN.
     // Kolekce (2026-09-23, z runar-app.js kvuli §10)
@@ -707,9 +704,9 @@ const UI_TEXT = {
     day_ph:           'Dagur',
     month_ph:         'Mánuður',
     area_lbl:         'SVIÐ LÍFSINS',
-    area_hint:        'Sviðið segir Rúnari hvar í lífi þínu myndin á að lenda.',   // 2026-10-12 vráceno (viz EN), znění z 2026-09-29
-    seek_hint:        'Þetta ræður því hvernig lestrinum lýkur.',   // 2026-11-01: viz EN; „ræður því hvernig“ 216×, „lestrinum lýkur“ 9×
-    intention_hint:   'Þetta ræður því um hvaða tíma lesturinn talar og á aðeins við um eina rún.',   // 2026-10-16: Greynir OK; věta o lagnir pryč (owner: stačí jen „for a single rune only“)
+    area_hint:        'hvar myndin lendir',   // 2026-12-27: pár slov na místě „?“ v řádku nadpisu; delší se na 360 px zalomí
+    seek_hint:        'mótar lokin',
+    intention_hint:   'ræður tímanum, ein rún',
     seek_lbl:         'HVAÐ ERTU AÐ LEITA AÐ?',
     intention_lbl:    'ÞESSI LESTUR ER FYRIR',
     report_btn:       'Tilkynna athugasemd',
@@ -751,7 +748,7 @@ const UI_TEXT = {
     // GreynirCorrect 0 flagu. Vymysleno islandsky, ne prelozeno (§2).
     q_hint:           'Segðu Rúnari hvar þú stendur núna, ekki hvað verður.',
     // 2026-10-13 viz EN. Greynir a is-gpt-check bez nálezu; „Ekki skrifa neitt…“ Greynir četl jako sloveso bez podmětu, „skrifaðu ekkert“ 0×.
-    qpriv_hint:       'Skrifaðu ekki neitt um heilsu þína hér.',
+    qpriv_hint:       'ekkert um heilsu þína',
     // 2026-10-12 krok 2 souhlasu, viz EN. Greynir u qconsent_lbl hlásí pád „spurningar mínar“ — falešně, „samþykki“ bere jako
     // podstatné jméno; korpus „ég samþykki að“ 93×, is-gpt-check 0 nálezů. „haka við“ (hakað við 996×), ne „haka í“ (0×).
     qconsent_lbl:     'Ég samþykki að spurningar mínar séu sendar til gervigreindar OpenAI í Bandaríkjunum sem semur lestrana, líka ef ég skrifa um heilsu mína eða annað viðkvæmt. Ef OpenAI liggur niðri fara þær til Anthropic í Bandaríkjunum. Ég samþykki líka að þær séu geymdar í dagbókinni minni þegar lesturinn er minn. Ég er 13 ára eða eldri.',
@@ -781,6 +778,7 @@ const UI_TEXT = {
     random_btn:       'LÁTTU RÚNIRNAR VELJA',
     rod_btn:          'RÚN DAGSINS',
     rod_sub:          'Ein rún fyrir þennan dag. Dragðu hana með eigin hendi eða láttu rúnirnar velja.',
+    coll_sub:         'Tuttugu og fimm rúnir, hver með sína merkingu. Snertu rún til að opna hana.',
     rod_about:        'Á hverjum morgni bíður þín ein rún. Dragðu hana með eigin hendi eða láttu rúnirnar velja. Hún fylgir þér út daginn og kostar ekkert. Þú getur skrifað niður það sem situr eftir.',
     jtab_readings:    'LESTRAR',
     rod_j_note_lbl:   'ÞAÐ SEM SAT EFTIR',
@@ -1026,11 +1024,7 @@ const UI_TEXT = {
     // sérðu það sem 53 · þú leitar að 759; Greynir čistý („finnur í spegli“ 0, „sérðu í honum“ 0 → proto „þar“).
     motto_mirror:       'Myndin er spegill. Þar sérðu það sem þú leitar að.',
     motto_paths:        'Rúnar segir þér ekki hvað þú átt að gera. Hann bendir á möguleika.',
-    helper_btn:         'Hjálp við lesturinn',
-    helper_guide:       'Smelltu hér til að sjá hvernig lestur verður til.',
-    helper_glyph:       'Snertu rúnina — hún segir nafn sitt og merkingu.',
-    helper_ask:         'Smelltu hér, þá opnast tillögur að spurningum.',
-    helper_ask2:        'Spurðu hvernig myndin snertir spurningu þína.',
+    helper_glyph:     'Snertu rún til að sjá merkingu hennar.',   // 2026-12-27: řádek u runy ve čtení, jen do prvního ťuknutí na runu
     helper_player:      'Snertu nótuna til að hlusta. Kertið brennur niður á meðan Rúnar talar. Snertu kertið til að fara aftur á bak eða áfram.',   // 2026-11-19: Greynir OK; til að hlusta 11 164, kertið brennur 38, brennur niður 40, fara aftur á 2 578, bak eða áfram 38
     coll_no_audio:      'Engin hljóðupptaka til.',
     coll_audio_missing: 'Hljóðskrá vantar.',

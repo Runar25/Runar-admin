@@ -17,7 +17,8 @@
 // tlačítko v řádku  .redeem-btn .ask-btn                                  vedle pole (kód karty, otázka)
 // široké vedlejší   .btn-voice                                            hlas, vedlejší široká akce
 // řada tlačítek     .btn-row                                              dvě .btn-half vedle sebe
-// rozbalovač        .xp-plus  (::after u .guide-lbl .hint-tgl .ask-lbl)   „+“ ZA textem → „×“; nositel tlačítko s aria-expanded
+// otazník           ::after u .hint-tgl a .guide-lbl                      „?“ ZA textem = je tu vysvětlení; u .hint-tgl se promění ve větu .hint-veta
+// šipka rozbalení   .xp-plus  (::after u .ask-lbl a #reader-card1-lbl)     rozbalí další obsah, otevřená míří nahoru; nositel tlačítko s aria-expanded
 // šipka „→“         v textu tlačítka/odkazu                              VEDE JINAM (okno, obrazovka, web); jinde nikdy
 // nabídka „▾“       .auth-user                                            jen nabídka pod jménem
 // přepínač          .lang-toggle .lang-btn                                dvě až tři volby vedle sebe
@@ -31,10 +32,9 @@
 // drobná poznámka   .fine                                                 upozornění, poznámka v okně
 // glyf runy         .rune-svg  (runeSvg v runar-utils.js, §5)             kámen = tahaná runa, holá = popisek
 // ikona položky     .sp-ik     (_spText v runar-app.js)                    značka / kreslená ikona položky menu, 1,35 × text (2026-10-28)
-// papír            .papir .papir-list .papir-hlava .papir-text           nadpis s „+“ a notou, rozvine se přes obsah pod ním („How a reading
+// papír            .papir .papir-list .papir-hlava .papir-text           nadpis s „?“ nebo šipkou a notou, rozvine se přes obsah pod ním („How a reading
 //                   (.otevreny .pohyb .rozvinuty .videt .papir-posuv)     works“, BEFORE WE BEGIN; owner 2026-10-30); .videt = odkrytý odstavec;
 //                                                                         .papir-posuv = ukazatel posunu dlouhého textu (2026-10-31)
-//                   .hint-papir .hint-list                                papír nápovědy za „+“ ve formuláři, bez noty (hlášení fe7a3143, 2026-11-18)
 // čekání na model   .whispers-loading-inner .whispers-loading-star        KAŽDÉ čekání na text od modelu: pulzující značka ᚱ (znackaSvg), nápis
 //                   .whispers-loading-label .reading-loading-motto        „THE STONES SPEAK IN SILENCE…“, heslo zrcadla (_loadingMotto); čtení i runa
 //                                                                         dne. Pravidlo E. (2026-11-16: runa dne dostala nápis v .note — hlášení 64005ae3)
@@ -48,6 +48,7 @@
 //
 // VLASTNÍ (třída mimo komponenty, s důvodem):
 // VLASTNÍ .xp-plus — sám je komponenta rozbalovače (span tam, kde text plní JS a ::after nejde)
+// VLASTNÍ .hint-veta .knows-rune .names-only — pár slov na místě „?“ v popisku; stav na body: rada u runy už není třeba; mřížka na nízké obrazovce bez islandského výkladu pod jmény (2026-12-27)
 // VLASTNÍ .j-two .j-one .j-alone .j-left .j-open — deník: seznam a otevřený záznam (telefon jedno místo druhého, od 1000 px vedle sebe; owner 2026-12-26 „ano, schvaluju nový deník podle modelu.“)
 // VLASTNÍ .j-bar .j-tab .j-stone .j-pick — výběr v deníku: přepínač bez rámečku a kámen, pod kterým jsou dlaždice Kolekce a pilulky (2026-12-26, model deníku)
 // VLASTNÍ .j-month .j-write .j-pen — měsíc mezi linkami, pravou napíše pero (owner chtěl pero 2026-10-20; do 2026-12-26 psalo do knihy)

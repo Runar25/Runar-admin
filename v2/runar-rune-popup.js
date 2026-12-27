@@ -169,6 +169,7 @@
     if (chip) { applyKwHl(chip); hide(); clearSeg(); return; }
     var g = e.target && e.target.closest ? e.target.closest('.rlbl-glyph') : null;
     if (!g || !g.getAttribute('data-rune')) { hide(); clearSeg(); clearKwHl(); return; }
+    if (!document.body.classList.contains('knows-rune')) { try { localStorage.setItem('runar_rune_tapped', '1'); } catch (e2) {} document.body.classList.add('knows-rune'); }   // rada #runa-rada
 
     var p = ensure();
     var kw = g.getAttribute('data-kw');

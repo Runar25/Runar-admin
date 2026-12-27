@@ -809,7 +809,7 @@ function updateSidePanel() {
   // Render current tier + higher path (PANEL_TIERS — single source of truth)
   _renderYourPath();
   // 2026-10-27 (owner: „chci upgrade your journey zpět do menu. Také bude na dvou místech“): přihlášený má UPGRADE YOUR JOURNEY v menu
-  // i pod jménem — v menu vždy, jako pod jménem (otevře okno cesty). Název účtu s „+“ jen pod jménem.
+  // i pod jménem — v menu vždy, jako pod jménem (otevře okno cesty). Název účtu s šipkou jen pod jménem.
   // 2026-11-19 (owner „upgrade your journey je u účtu, tak to asi necháme jen tam. a v menu nebude“; dřív 2026-10-27 „bude na dvou
   // místech“): přihlášený má cestu dál jen pod jménem → sekce cesty v menu pryč. Návštěvník (účet nemá) ji v menu má dál.
   var _ps = document.getElementById('sp-path-section');
@@ -978,21 +978,20 @@ function _updateAreaSeekLabels() {
   // Štítky zámku u popisků („· Become a … to unveil“, „· {card} unveils all“) pryč 2026-11-01 (owner, náhled teaserů body 3–4,
   // docs/nahledy/2026-11-01-teasery.html): zamčenou volbu vysvětlí závoj u voleb po klepnutí (_zamekKlep).
   const _optSpan = _isVisitor ? '' : ' <span class="opt">'+t('opt')+'</span>';
-  // 2026-09-29 (report KUKY 11:32): „+“ za popiskem rozbalí jednu větu, co volba ve čtení dělá (toggleFormHint níž).
-  // 2026-10-20 (owner: „když najedu kurzorem na area, seeking, intention, neobjeví se ručička stejně jako … how a reading works“): tlačítkem
-  // je CELÝ popisek (text + „(optional)“ + „+“), jako u „How a reading works“ — do té doby jen „+“ za textem.
-  const _tgl = function (k, obsah) { const box = document.getElementById(k + '-hint'); const open = !!(box && box.style.display !== 'none');
-    return '<button class="hint-tgl" type="button" aria-expanded="' + open + '" aria-controls="' + k + '-hint" onclick="toggleFormHint(\'' + k + '\')">' + obsah + '</button>'; };
-  if (albl) albl.innerHTML = _tgl('area', t('area_lbl') + _optSpan);
+  // „?“ za popiskem se ťuknutím promění v pár slov, co volba ve čtení dělá; věta stojí na místě „?“ i „(optional)“ (owner 2026-12-27:
+  // „text by se objevil v místě otazníku … ten text může překrýt optional“, DECISIONS 2026-12-27 (4)). Do té doby „+“ a papír přes formulář.
+  // Tlačítkem je CELÝ popisek (owner 2026-10-20), jako u „How a reading works“.
+  const _tgl = function (k, popisek, opt) { const o = _hintOtevrena === k;
+    return '<button class="hint-tgl" type="button" data-hint="' + k + '" aria-expanded="' + o + '" onclick="toggleFormHint(\'' + k + '\')">' + popisek
+      + (o ? ' <span class="hint-veta">' + t(k + '_hint') + '</span>' : opt) + '</button>'; };
+  if (albl) albl.innerHTML = _tgl('area', t('area_lbl'), _optSpan);
   const slbl = document.getElementById('seek-lbl');
-  if (slbl) slbl.innerHTML = _tgl('seek', t('seek_lbl') + _optSpan);
+  if (slbl) slbl.innerHTML = _tgl('seek', t('seek_lbl'), _optSpan);
   const ilbl = document.getElementById('intention-lbl');
-  if (ilbl) ilbl.innerHTML = _tgl('intention', t('intention_lbl') + _optSpan);
-  ['area', 'seek', 'intention', 'qpriv'].forEach(function (k) { setText(k + '-hint', t(k + '_hint')); });   // přepnutí jazyka přepíše i otevřenou nápovědu
+  if (ilbl) ilbl.innerHTML = _tgl('intention', t('intention_lbl'), _optSpan);
   setText('q-consent-lbl', t('qconsent_lbl'));   // políčko souhlasu u otázky (krok 2, DECISIONS 2026-10-12 (7))
   const qlbl = document.getElementById('q-lbl');
-  // 2026-10-12 (DECISIONS 2026-10-12 (7)): „+“ i za THE SITUATION — upozornění, co se s otázkou děje (#qpriv-hint).
-  if (qlbl) qlbl.innerHTML = _tgl('qpriv', t('q_lbl') + ' <span class="opt">'+t('opt')+'</span>');
+  if (qlbl) qlbl.innerHTML = _tgl('qpriv', t('q_lbl'), ' <span class="opt">'+t('opt')+'</span>');   // nic o zdraví (DECISIONS 2026-10-12 (7))
   // Napoveda k otazce. Patri SEM (a ne do updateUIText primo), protoze je soucasti
   // sekce otazky — a `_updateAreaSeekLabels` updateUIText vola (:746), takze se to
   // pri prepnuti jazyka prekresli.
@@ -1079,7 +1078,7 @@ function updateUIText() {
   var _hb = document.getElementById('hamburger-btn'); if (_hb) _hb.setAttribute('aria-label', t('nav_menu'));
   setText('ui-brand', 'RÚNAR');   // 2026-10-28 (228c8f1c): vede domů v appce (_domuAppky), web je v menu
   // runa dne (2026-11-15): jen statické popisky tlačítka a okna (§14) — dnešní text kreslí _rodPaint/_rodUkaz (runar-runa-dne.js)
-  setText('rod-btn', t('rod_btn')); setText('rod-sub', t('rod_sub')); setText('rod-random', t('random_btn'));
+  setText('rod-btn', t('rod_btn')); setText('rod-sub', t('rod_sub')); setText('rod-random', t('random_btn')); setText('coll-uvod', t('coll_sub')); setText('runa-rada', t('helper_glyph'));
   // ⚠️ Staticke upozorneni patri SEM, ne do _updateReadingForm: (a) §14 rika, ze
   // updateUIText vlastni staticke preklady, (b) `setLang` vola updateUIText, ale
   // _updateReadingForm NE — text by pri prepnuti jazyka zustal anglicky.
@@ -1346,36 +1345,13 @@ function _paintPapirText(id, radky, k) {
   box.innerHTML = '';
   radky.forEach(function (r) { var p = document.createElement('p'); p.textContent = r; if (videt) p.className = 'videt'; box.appendChild(p); });
 }
-// Jedna věta pod popiskem oblasti / hledání / záměru (2026-09-29, report KUKY 11:32; owner: „tohle stačí“).
-// 2026-11-18 (hlášení fe7a3143, owner: „rozbalit stejně jako how a reading works, ať se nemusí posouvat celý text pod ním“): věta je papír
-// přes formulář (.hint-papir v HTML/CSS) — natržené boky jako _papirS, otevřená nejvýš jedna, ťuknutí vedle ji stáhne (_hintVedle).
-// Stav dál nese display nápovědy (čte ho _tgl v _updateAreaSeekLabels při přepnutí jazyka).
-var _HINTY = ['area', 'seek', 'intention', 'qpriv'];
-function toggleFormHint(k, zavrit) {
-  var box = document.getElementById(k + '-hint'); if (!box) return;
-  var otevrit = !zavrit && box.style.display === 'none';
-  if (otevrit) _HINTY.forEach(function (j) { if (j !== k) toggleFormHint(j, true); });
-  var obal = box.closest('.hint-papir'), list = box.parentNode;
-  if (otevrit && obal && !obal.getAttribute('data-bok') && typeof _svickaRnd === 'function') {
-    _natrzenyOkraj(list, _svickaRnd(k + '-hint'), 5);
-    obal.setAttribute('data-bok', '1');
-  }
-  box.textContent = t(k + '_hint');
-  box.style.display = otevrit ? '' : 'none';
-  if (obal) obal.classList.toggle('otevreny', otevrit);
-  // tlačítko podle aria-controls, ne podle id popisku: u otázky nese „+“ popisek q-lbl a nápověda je qpriv-hint (2026-10-12)
-  var b = document.querySelector('.hint-tgl[aria-controls="' + k + '-hint"]');
-  if (b) b.setAttribute('aria-expanded', otevrit ? 'true' : 'false');
+// „?“ u popisků formuláře: otevřená nejvýš jedna věta; ťuknutím na týž popisek se vrátí „?“ (vykreslí ji _updateAreaSeekLabels).
+var _hintOtevrena = '';
+function toggleFormHint(k) {
+  _hintOtevrena = _hintOtevrena === k ? '' : k;
+  _updateAreaSeekLabels();
+  var b = document.querySelector('.hint-tgl[data-hint="' + k + '"]'); if (b) b.focus({ preventScroll: true });   // překreslení by klávesnici vzalo místo
 }
-function _hintVedle(e) {   // ťuknutí mimo otevřený papír i mimo jeho „+“ ho stáhne (jako papír návodu)
-  _HINTY.forEach(function (k) {
-    var box = document.getElementById(k + '-hint');
-    if (!box || box.style.display === 'none') return;
-    if (e.target.closest('.hint-tgl[aria-controls="' + k + '-hint"]') || (box.parentNode && box.parentNode.contains(e.target))) return;
-    toggleFormHint(k, true);
-  });
-}
-document.addEventListener('click', _hintVedle);
 // ─── „WHERE TO START“ — jednou pro každého, i návštěvníka (KUKY 2026-10-11, DECISIONS 2026-10-11 (65)) ───────────────────────────
 // Proč: číst runy, a hlavně to, co Rúnar říká, není napoprvé samozřejmé; vysvětlení stojí v Kolekci pod každou runou („How Rúnar sees the
 // rune“) a v „How a reading works“. Okno se ukáže jednou (pamatuje si prohlížeč, ne účet — owner schválil), jen na obrazovce čtení a nikdy
@@ -1421,17 +1397,10 @@ function maybeShowWhereToStart() {
   m.classList.add('open');
   var b = document.getElementById('wts-open'); if (b) b.focus();
 }
-var _wtsRozsvit = false, _navodCeka = false, _wtsOdchod = false;
-// Co na čtení čeká, než na něj člověk poprvé přijde: rozsvícení „How a reading works“ a „?“ po okně Where to start, návod po prvním přihlášení.
+var _navodCeka = false, _wtsOdchod = false;
+// Návod po prvním přihlášení čeká, než člověk na čtení poprvé přijde. (Do 2026-12-27 se tu i rozsvěcel text „How a reading works“ a „?“;
+// owner: „text asi už nemusí zlatě blikat“.)
 function _pokynyVeCteni() {
-  if (_wtsRozsvit) {
-    _wtsRozsvit = false;
-    var cil = document.getElementById('read-guide-lbl');
-    if (cil && typeof window.rozsvit === 'function') setTimeout(function () {
-      window.rozsvit(cil);
-      setTimeout(function () { var hb = document.getElementById('hb-btn'); if (hb && hb.getClientRects().length) window.rozsvit(hb); }, 4500);
-    }, 350);
-  }
   if (_navodCeka) { _navodCeka = false; setTimeout(function () { if (!_papirOtevreny('guide')) toggleGuide(); }, 350); }
 }
 function closeWhereToStart(doKolekce) {
@@ -1445,11 +1414,6 @@ function closeWhereToStart(doKolekce) {
     if (hotovo) return; hotovo = true;
     m.classList.remove('open', 'wts-out');
     if (card) { card.style.transform = ''; card.style.opacity = ''; }
-    // 2026-10-19 (owner, DECISIONS 2026-10-19 (7)): svíčka C3 místo dvojího rozzáření; okno „by mělo ukázat i na helper“ — po popisku
-    // „How a reading works“ se rozsvítí „?“ (4,5 s = délka nádechů). rozsvit žije v runar-helper.js (jedno místo pro všechna zvýraznění).
-    // 2026-12-26: „How a reading works“ i „?“ jsou na jiné obrazovce než Rúnar → rozsvítí se, až tam člověk přijde (_pokynyVeCteni).
-    _wtsRozsvit = true;
-    if (activeAppTab === 'reading') _pokynyVeCteni();
     // ukázka nabídky (_navPoprve) počká: na Rúnarově obrazovce by se otevřela a hned zase zavřela
     if (doKolekce) { _wtsOdchod = true; setTimeout(function () { _wtsOdchod = false; showAppTab('collection'); }, 600); }
   };
@@ -1645,6 +1609,40 @@ function poslechKolekce() {
   svickaNazev('coll', rnSplit(activeCollRune).name, activeCollRune);
 }
 
+
+// ─── MŘÍŽKA 25 RUN PODLE VÝŠKY OBRAZOVKY ─────────────────
+// 2026-12-27 (owner: „na starší Apple se nevejde Let the runes decide … přizpůsobit obrazovku“): kameny a mezery se zmenší právě o tolik, aby
+// se mřížka i s tlačítkem pod ní vešla. Výška = 100svh, tedy s vysunutými lištami prohlížeče: v Safari a Chromu je obrazovka nižší než
+// v appce z plochy a s lištami by se měnila pod rukou. Pod 34 px výšky kámen neklesne; islandský výklad pod jménem se schová dřív, než by
+// kámen klesl pod 40. Když ani to nestačí, tlačítko runy dne drží u spodního okraje (#rod-random v runar-reader.css).
+var _svhMerka = null;
+function _vyskaObrazovky() {
+  if (!_svhMerka) { _svhMerka = document.createElement('div'); _svhMerka.style.cssText = 'position:fixed;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(_svhMerka); }
+  return _svhMerka.offsetHeight || window.innerHeight || 0;   // starší prohlížeč svh nezná
+}
+var _MRIZKY = { 'rod-grid': 'rod-random', 'reader-grid': 'btn-random' };
+function mrizkaVejdi(id) {
+  var g = document.getElementById(id), konec = document.getElementById(_MRIZKY[id]), app = document.querySelector('.app');
+  var p = g && g.closest('[id^="apane-"]'), k0 = g && g.querySelector('.rb-svg');
+  if (!k0 || !konec || !p || !app || !g.getClientRects().length) return;
+  g.style.removeProperty('--kamen'); g.style.removeProperty('--mezera'); g.classList.remove('names-only');
+  var h0 = k0.getBoundingClientRect().height, m0 = parseFloat(getComputedStyle(g).rowGap) || 0, pomer = m0 / h0;
+  var info = document.getElementById('reader-rune-info'), pol = konec.style.position;
+  var cil = function () {   // výška kamene, se kterou konec tlačítka vyjde nad spodní okraj
+    konec.style.position = 'static';
+    var dolni = app.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(app).paddingTop) + konec.getBoundingClientRect().bottom - p.getBoundingClientRect().top;
+    konec.style.position = pol;
+    if (id === 'reader-grid' && info) dolni -= Math.max(0, info.offsetHeight - (parseFloat(getComputedStyle(info).minHeight) || 0));   // popis vybrané runy mřížku nezmenší pod rukou
+    return (5 * h0 + 4 * m0 - (dolni + 12 - _vyskaObrazovky())) / (5 + 4 * pomer);
+  };
+  var h = cil();
+  if (h >= h0) return;
+  if (h < 40 && g.querySelector('.rb-t')) { g.classList.add('names-only'); h = cil(); if (h >= h0) return; }
+  h = Math.max(34, h);
+  g.style.setProperty('--kamen', (h * 72 / 88).toFixed(1) + 'px'); g.style.setProperty('--mezera', (h * pomer).toFixed(1) + 'px');
+}
+function _mrizkyVejdi() { Object.keys(_MRIZKY).forEach(mrizkaVejdi); }
+window.addEventListener('resize', _mrizkyVejdi);
 
 // ─── RANDOM RUNE DRAW ────────────────────────────────────
 function drawRandomRune() {
@@ -2111,7 +2109,7 @@ function _applyHigherPath() {
 // ─── VÝPIS FUNKCÍ ÚČTU (sbalený) ──────────────────────────
 // 2026-10-15 (owner přes CODE-read: „zabalit popis, co účet třeba Rune Seeker obsahuje za features. Schovat stejně jako upgrade your
 // journey.“): výpis funkcí účtu se rozbalí klepnutím na jméno účtu, stejně jako UPGRADE YOUR JOURNEY. Návštěvník vidí pozvánku celou
-// a „+“ nemá — není to výpis funkcí účtu, ale co dostane po registraci. Stav drží proměnná, ať přepnutí jazyka (_renderYourPath)
+// a šipku nemá — není to výpis funkcí účtu, ale co dostane po registraci. Stav drží proměnná, ať přepnutí jazyka (_renderYourPath)
 // rozbalený výpis nezavře.
 var _tierDescOpen = false;
 function _applyTierDesc() {
@@ -2121,7 +2119,7 @@ function _applyTierDesc() {
   const ucet = !!currentUser;
   const open = !ucet || _tierDescOpen;
   if (desc) desc.style.display = open ? 'block' : 'none';
-  if (arrow) arrow.style.display = ucet ? '' : 'none';   // „+“ → „×“ otočením podle aria-expanded (2026-10-20, rozbalovač)
+  if (arrow) arrow.style.display = ucet ? '' : 'none';   // šipka se otočí podle aria-expanded (2026-10-20, rozbalovač)
   if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.style.cursor = ucet ? '' : 'default'; }
 }
 function toggleTierDesc() {

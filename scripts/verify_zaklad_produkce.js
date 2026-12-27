@@ -95,17 +95,15 @@ const ZAKLAD = String.raw`(function (stav) {
     ['single', 'norns', 'kriz', 'horseshoe', 'yggdrasil'].forEach(function (m) { if (!vid(document.getElementById('mode-btn-' + m))) ch.push(stav + ': výklad mode-btn-' + m + ' není vidět'); });
     var n = document.querySelectorAll('#reader-grid .rb').length; if (n !== 25) ch.push(stav + ': mřížka tahu má ' + n + ' run, ne 25');
   }
-  // 2026-10-27 (owner: „jak to, že jsi nenačetl, jak má být velké plus? … šipka se má točit kolem své osy“ — §30, pravidlo porušené
-  // podruhé = stroj): každé viditelné „+“ rozbalovače 1,35 × svého textu (::after jako .guide-lbl, nebo .xp-plus vedle textu);
+  // 2026-12-27 (DECISIONS 2026-12-27 (4)): „?“ = vysvětlení, 1,35 × svého textu; šipka = rozbalí další obsah, kreslená 12 × 6 px. „+“ nikde.
+  // (Do té doby „+“ 1,35 × textu; owner 2026-10-27 „jak to, že jsi nenačetl, jak má být velké plus?“ — §30, proto to hlídá stroj.)
   // ▾ u jména kreslená (clip-path), ne znak písma — znak má střed inkoustu jinde než střed boxu a při otočení poskočí.
   document.querySelectorAll('[aria-expanded]').forEach(function (el) {
     if (!vid(el)) return;
-    var a = getComputedStyle(el, '::after'), x = el.querySelector('.xp-plus'), plus = 0, text = 0;
-    if (a.content === '"+"') { plus = parseFloat(a.fontSize); text = parseFloat(getComputedStyle(el).fontSize); }
-    else if (x && vid(x)) { plus = parseFloat(getComputedStyle(x).fontSize); var s = x.previousElementSibling; text = s ? parseFloat(getComputedStyle(s).fontSize) : 0; }
-    else return;
-    var pom = text ? plus / text : 0;
-    if (pom < 1.3 || pom > 1.4) ch.push(stav + ': „+“ u #' + (el.id || el.className) + ' je ' + pom.toFixed(2) + '× text, vzor 1,35× (::after jako .guide-lbl, nebo .xp-plus vedle textu)');
+    var a = getComputedStyle(el, '::after'), x = el.querySelector('.xp-plus'), kdo = '#' + (el.id || el.getAttribute('data-hint') || el.className);
+    if (a.content === '"+"' || (x && x.textContent.trim())) ch.push(stav + ': ' + kdo + ' má „+“ místo „?“ nebo šipky');
+    else if (a.content === '"?"') { var pom = parseFloat(a.fontSize) / parseFloat(getComputedStyle(el).fontSize); if (pom < 1.3 || pom > 1.4) ch.push(stav + ': „?“ u ' + kdo + ' je ' + pom.toFixed(2) + '× text, vzor 1,35×'); }
+    else if (x && vid(x) && Math.round(x.getBoundingClientRect().width) !== 12) ch.push(stav + ': šipka u ' + kdo + ' není 12 px široká');
   });
   var jm = document.getElementById('auth-user-label');
   if (jm && getComputedStyle(jm, '::after').clipPath === 'none') ch.push(stav + ': ▾ u jména je znak písma — otáčí se mimo svou osu (má být kreslená, clip-path)');
@@ -197,12 +195,12 @@ async function main() {
     st.push(...await ev(ZAKLAD + '("samotest")'));
     await ev("document.querySelector('#reader-hero img[src*=\"runar-portrait\"]').style.display = ''; showAppTab('reading'); 1");
     if (!sabot || !st.some((c) => /mode-btn-norns/.test(c)) || !st.some((c) => /fotka skrytá/.test(c))) chyby.push('SAMOTEST: kontrola nepoznala skryté Norny nebo fotku — ' + JSON.stringify(st));
-    // Samotest rozbalovačů (2026-10-27): zmenšené „+“ u How a reading works a ▾ jako znak písma musí kontrola poznat.
+    // Samotest rozbalovačů (2026-10-27): zmenšené „?“ u How a reading works a ▾ jako znak písma musí kontrola poznat.
     await ev("(function(){ resetReader(); var st = document.createElement('style'); st.id = '__rozbSab'; st.textContent = '.guide-lbl::after{font-size:1em !important}.auth-user::after{clip-path:none !important}'; document.head.appendChild(st); var l = document.getElementById('auth-user-label'); if (l) l.style.display = 'block'; return 1; })()");
     await cekej(300);
     const sr = await ev(ZAKLAD + '("samotest rozbalovačů")');
     await ev("(function(){ var st = document.getElementById('__rozbSab'); if (st) st.remove(); return 1; })()");
-    if (!sr.some((c) => /„\+“ u #read-guide-lbl/.test(c)) || !sr.some((c) => /▾ u jména/.test(c))) chyby.push('SAMOTEST: kontrola nepoznala zmenšené „+“ nebo ▾ jako znak písma — ' + JSON.stringify(sr));
+    if (!sr.some((c) => /„\?“ u #read-guide-lbl/.test(c)) || !sr.some((c) => /▾ u jména/.test(c))) chyby.push('SAMOTEST: kontrola nepoznala zmenšené „?“ nebo ▾ jako znak písma — ' + JSON.stringify(sr));
     // Samotest chyb za běhu: volání funkce, která neexistuje, mimo ev() (v setTimeout) — musí ho zachytit Runtime.exceptionThrown
     await ev("setTimeout(function () { __zakladSamotestNeexistuje(); }, 0); 1");
     await cekej(400);

@@ -266,7 +266,7 @@ function tp(key, vars) {
 // ── ZÁVOJ (owner 2026-11-01, schválený náhled docs/nahledy/2026-11-01-teasery.html) ─────────────────────────────────────────────
 // Co se dá ovládat, jde ovládat až do chvíle, kdy přijde hodnota; pak se u toho místa rozzáří závoj: jedna Rúnarova věta a jedno
 // tlačítko (okno cesty, přihlášení, karta). JEDNA funkce a jedna třída (.zavoj) pro Ask, volby ve formuláři i deník — žádné kopie
-// po místech (§18). Rozzáření = svíčka rozsvit (runar-helper.js), táž jako u pozvánek návštěvníka.
+// po místech (§18). Rozzáří se rámeček tlačítka: rozsvit (runar-helper.js), týž jako u pozvánek návštěvníka.
 // id = jeden závoj na místo (znovu zavolaný se přesune za kotvu a přepíše) · kotva = prvek, ZA který se postaví · akce = klepnutí
 // na tlačítko · svit = rozzářit a dojet k němu (klepnutí na zamčenou věc); bez svit jen stojí (deník ho ukazuje trvale).
 function zavoj(id, kotva, text, tlacitko, akce, svit) {
@@ -285,7 +285,7 @@ function zavoj(id, kotva, text, tlacitko, akce, svit) {
   b.onclick = function () { if (typeof akce === 'function') akce(); };
   z.style.display = '';
   if (svit) {
-    if (typeof window.rozsvit === 'function') { window.rozsvit(p); window.rozsvit(b); }
+    if (typeof window.rozsvit === 'function') window.rozsvit(b);
     var r = z.getBoundingClientRect();
     if ((r.top < (typeof _podListou === 'function' ? _podListou() : 56) || r.bottom > (window.innerHeight || 0)) && z.scrollIntoView) z.scrollIntoView({ block: 'center',
       behavior: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' });

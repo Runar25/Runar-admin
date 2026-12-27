@@ -35,21 +35,19 @@ var _rodZnovu = false;
 var _rodMa = false;
 function _rodAdmin() { return !!(typeof currentUser !== 'undefined' && currentUser && isAdmin(currentUser.email)); }   // uživatel + den, pro který už se dnešní text hledal (ať se DB neptá při každém překreslení)
 
-// Tlačítko na Rúnarově obrazovce je jen do vytažení (hlášení 68d0ea5b, DECISIONS 2026-12-26 (2)); pak k runě dne vede posun a nabídka. Dokud se
-// dnešní text hledá v databázi, drží místo neviditelně, ať se kvůli odpovědi nic neposune a tlačítko jen neproblikne.
+// Tlačítko na Rúnarově obrazovce je tu vždycky (owner 2026-12-27: „zmizelo tlačítko … chci ho zpět. pak může dojít hned k přesměrování na tab“)
+// a vede na obrazovku runy dne; co tam bude, se rozhodne až tam. Od 2026-12-26 mizelo po vytažení, a protože se den ověřoval jen při
+// přihlášení, zůstalo v appce otevřené přes půlnoc schované i ráno. Hledá se dnešní text v databázi = _rodHleda.
 var _rodHleda = false;
-// Co obrazovka runy dne ukazuje: 'uvod' (popis a tlačítko) · 'tah' (mřížka; ‹ BACK vede na 'uvod', _hloubka v runar-pohyb.js) · 'ceka' · 'text'.
+// Co obrazovka runy dne ukazuje: 'uvod' (popis a tlačítko) · 'hleda' (popis bez tlačítka, než se ví, zda dnes už taženo) · 'tah' (mřížka; ‹ BACK vede na 'uvod', _hloubka v runar-pohyb.js) · 'ceka' · 'text'.
 var _rodStav = 'uvod';
 function _rodNaStav(s, chyba) {
   _rodStav = s;
-  _rodVid('rod-about', s === 'uvod'); _rodVid('rod-pane-btn', s === 'uvod'); _rodVid('rod-tah', s === 'tah');
+  _rodVid('rod-about', s === 'uvod' || s === 'hleda'); _rodVid('rod-pane-btn', s === 'uvod'); _rodVid('rod-tah', s === 'tah');
   _rodVid('rod-state', s === 'ceka'); _rodVid('rod-result', s === 'text');
   var c = document.getElementById('rod-err'); if (c) c.textContent = chyba || '';
   _rodVid('rod-err', !!chyba);
-}
-function _rodTlacitko() {
-  _rodVid('rod', !_rodMa);
-  var el = document.getElementById('rod'); if (el) el.style.visibility = _rodHleda ? 'hidden' : '';
+  if (s === 'tah') mrizkaVejdi('rod-grid');   // ať je vidět i tlačítko pod mřížkou (runar-app.js)
 }
 // Ukáže/skryje tlačítko podle přihlášení a přístupu; jednou za den a uživatele zkusí najít dnešní text.
 function _rodPaint() {
@@ -62,22 +60,22 @@ function _rodPaint() {
     if (typeof denikUcet === 'function') denikUcet();
     return;
   }
-  _rodVid('atab-runeday', true); _rodTlacitko();
+  _rodVid('atab-runeday', true); _rodVid('rod', true);
   if (typeof navKresli === 'function') navKresli();
   if (typeof denikUcet === 'function') denikUcet();   // deník ukazuje i runu dne (runar-journal.js)
   if (!_rodSmi()) return;   // relace se obnovuje; _rodPaint přijde znovu s updateAuthUI
   var klic = currentUser.id + '|' + _rodDnes();
   if (_rodNacteno === klic) return;
   _rodNacteno = klic;
-  _rodMa = false; _rodHleda = true; _rodTlacitko();
-  setTimeout(function () { if (_rodHleda) { _rodHleda = false; _rodTlacitko(); } }, 5000);   // databáze neodpovídá → tlačítko i tak
+  _rodMa = false; _rodHleda = true;
+  setTimeout(function () { if (_rodNacteno === klic) _rodHleda = false; }, 2500);   // databáze neodpovídá → táhnout jde i tak, dnešní text vrátí server
   if (_rodStav === 'text') _rodNaStav('uvod');   // cizí nebo včerejší text pryč; rozdělaný tah a čekání nech (po výpadku databáze se sem chodí při každém překreslení účtu)
   _rodPushNacti();
   sb.from('rune_day').select('rune, text, lang').eq('user_id', currentUser.id).eq('den', _rodDnes()).maybeSingle()
     .then(function (r) {
       if (r && r.error) throw new Error(r.error.message);   // klient chybu nevyhazuje; bez tohohle vypadal výpadek jako „dnes ještě netaženo“
-      var ma = !!(r && r.data && r.data.text); _rodHleda = false; if (ma) { _rodUkaz(r.data.rune, r.data.text, r.data.lang); _rodJazyk(); } _rodTlacitko(); _rodZUpozorneni(ma); })
-    .catch(function (e) { console.error('rune day read failed:', e && e.message); if (_rodNacteno === klic) _rodNacteno = ''; _rodHleda = false; _rodTlacitko(); });   // bez tabulky (než owner pustí SQL) zůstane tlačítko; server pak runu dne odmítne
+      var ma = !!(r && r.data && r.data.text); _rodHleda = false; if (ma) { _rodUkaz(r.data.rune, r.data.text, r.data.lang); _rodJazyk(); } _rodZUpozorneni(ma); })
+    .catch(function (e) { console.error('rune day read failed:', e && e.message); if (_rodNacteno === klic) _rodNacteno = ''; _rodHleda = false; });   // bez tabulky (než owner pustí SQL) zůstane tlačítko; server pak runu dne odmítne
 }
 
 // Kámen = glyf s popupem významu (runar-rune-popup.js: .rlbl-glyph + data-rune/data-kw, jako ve čtení). Hlas (zatím jen admin, owner
@@ -99,7 +97,7 @@ function _rodUkaz(runa, text, jazyk) {
     + '</div>'
     + (hlas ? '<button type="button" class="tree-tester-btn" onclick="rodZnovu()">' + escapeHtml(t('rod_reset')) + '</button>' : '');
   if (hlas) _rodHlasNapoj();
-  _rodMa = true; _rodTlacitko();
+  _rodMa = true;
   _rodNaStav('text');
 }
 function _rodHlasNapoj() {
@@ -159,17 +157,23 @@ async function _rodJazyk() {
   } catch (e) { console.error('rune day language switch:', e && e.message); }
   finally { _rodJazykBezi = false; }
 }
-function rodOtevri(_pokus) {
-  var p = typeof _pokus === 'number' ? _pokus : 0;
-  if (_rodVidet() && !_rodSmi()) {   // ťuknuto dřív, než server obnovil relaci: otevře se, jakmile to jde (nejdéle 10 s)
-    if (p < 40) setTimeout(function () { rodOtevri(p + 1); }, 250); else showToast(t('err_generic'));
-    return;
-  }
-  if (!_rodSmi()) return;
-  if (_rodBezi || (_rodMa && !_rodZnovu)) { showAppTab('runeday'); return; }   // runa se čte, nebo dnes už taženo
-  rodMrizka(); _rodNaStav('tah');
+function rodOtevri() {
+  if (!_rodVidet()) return;
+  _rodNovyDen();
   if (activeAppTab === 'runeday') window.scrollTo(0, 0); else showAppTab('runeday');
+  if (_rodBezi || (_rodMa && !_rodZnovu)) return;   // runa se čte, nebo dnes už taženo
+  _rodKTahu(0);
 }
+// Mřížka, jakmile se ví, že dnes taženo není. Ťuknuto dřív, než server obnovil relaci nebo našel dnešní text: počká se (nejdéle 10 s).
+function _rodKTahu(p) {
+  if (_rodSmi() && !_rodHleda) { if (_rodMa && !_rodZnovu) return; rodMrizka(); _rodNaStav('tah'); return; }
+  if (!p) _rodNaStav('hleda');
+  if (p >= 40) { _rodNaStav('uvod', t('err_generic')); return; }
+  setTimeout(function () { if (_rodStav === 'hleda') _rodKTahu(p + 1); }, 250);
+}
+// Appka zůstává otevřená přes půlnoc (telefon ji jen uspí): při návratu a před tahem se ověří den, jinak by platilo „dnes už taženo“ ze včerejška.
+function _rodNovyDen() { if (_rodSmi()) _rodPaint(); }
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') _rodNovyDen(); });
 // ‹ BACK z tahu; admin, který chtěl táhnout znovu, se vrátí ke svému dnešnímu textu
 function rodZpet() { _rodZnovu = false; _rodNaStav(_rodMa ? 'text' : 'uvod'); window.scrollTo(0, 0); }
 function rodZnovu() {

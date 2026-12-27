@@ -262,27 +262,25 @@ const srv = http.createServer((req, res) => {
     rekni(!!pf && pf.selhal && !pf.nacteno && pf.chyba === pf.ocekavana && pf.znovu && !pf.noDob && !pf.pruh && !pf.jmeno,
       '(F) selhané načtení profilu: Životní runa hlásí chybu se „zkusit znovu“, ne „kdy ses narodil?“; bez pruhu a bez výzvy ke jménu', JSON.stringify(pf));
 
-    // (G) nápovědy pod „+“: rozbalit každou v EN i IS (i v sekci, která je návštěvníkovi skrytá) a vrátit, jak byla
+    // (G) „?“ u popisků formuláře (2026-12-27, do té doby „+“): ťuknutí ukáže v popisku pár slov místo „(optional)“ a druhé ťuknutí je zase schová
     const napovedy = (jz) => ev(`(() => {
       setLang(${JSON.stringify(jz)});
-      return [...document.querySelectorAll('.hint-tgl')].map((b) => {
-        const id = b.getAttribute('aria-controls'), box = id && document.getElementById(id);
-        if (!box) return { id, text: null };
-        const bylo = box.style.display; b.click();
-        const v = { id, text: (box.textContent || '').trim(), otevreno: box.style.display !== 'none' };
-        if (bylo === 'none' && box.style.display !== 'none') b.click();
+      return [...document.querySelectorAll('.hint-tgl')].map((b) => b.getAttribute('data-hint')).map((id) => {
+        const el = () => document.querySelector('.hint-tgl[data-hint="' + id + '"]'), veta = () => el().querySelector('.hint-veta');
+        el().click(); const v = { id, text: veta() ? veta().textContent.trim() : null, otevreno: el().getAttribute('aria-expanded') === 'true' && !el().querySelector('.opt') };
+        el().click(); v.zavreno = !veta() && el().getAttribute('aria-expanded') === 'false';
         return v;
       });
     })()`);
     const hEn = await napovedy('en'), hIs = await napovedy('is');
     const klic = /^[a-z][a-z0-9_]*$/, vadne = [];
     for (const [jz, sada] of [['en', hEn], ['is', hIs]])
-      for (const h of (sada || [])) if (!h.text || klic.test(h.text) || !h.otevreno) vadne.push(jz + ' ' + h.id + ': „' + h.text + '“');
+      for (const h of (sada || [])) if (!h.text || klic.test(h.text) || !h.otevreno || !h.zavreno) vadne.push(jz + ' ' + h.id + ': „' + h.text + '“');
     (hEn || []).forEach((h, i) => { if (hIs && hIs[i] && h.text && h.text === hIs[i].text) vadne.push('stejné v EN i IS ' + h.id + ': „' + h.text + '“'); });
     // 2026-10-12: upozornění u otázky je informace o zpracování údajů (DECISIONS 2026-10-12 (7)); počet „aspoň 3“ by jeho zmizení nepoznal
-    if (!(hEn || []).some((h) => h.id === 'qpriv-hint')) vadne.push('chybí „+“ s upozorněním u otázky (qpriv-hint)');
+    if (!(hEn || []).some((h) => h.id === 'qpriv')) vadne.push('chybí „?“ s upozorněním u otázky (qpriv)');
     rekni(!!hEn && hEn.length >= 4 && !vadne.length,
-      '(G) nápovědy pod „+“ ve formuláři (' + ((hEn && hEn.length) || 0) + '): věta z UI_TEXT v jazyce appky, ne holý klíč', vadne.join(' · '));
+      '(G) nápovědy pod „?“ ve formuláři (' + ((hEn && hEn.length) || 0) + '): věta z UI_TEXT v jazyce appky, ne holý klíč', vadne.join(' · '));
 
     // (H) souhlas s odesláním otázky — brány startReading a askRunar, uložení, odvolání; databáze podvržená jen pro user_profiles
     const sq = await ev(`(async () => {

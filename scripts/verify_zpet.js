@@ -64,7 +64,10 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const nahore = []; for (const o of ['runar', 'reading', 'journal', 'collection', 'liferune', 'runeday']) { await ev(`showAppTab('${o}'); 1`); await sleep(60); if (await vidim('#nav-back')) nahore.push(o); }
     rekni(!nahore.length, 'na šesti obrazovkách samých ‹ BACK není', nahore);
     await ev("showAppTab('reading'); 1"); await sleep(60);
-    rekni(await vlozeno('#hb-btn') && await ev(`(() => { const r = document.getElementById('hb-btn').getBoundingClientRect(); return r.right > innerWidth - 20 && r.top < 90 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2 + 6).id === 'hb-btn'; })()`), '„?“ stojí v řádku se šipkou vpravo a jde na něj ťuknout');
+    const otaz = await ev(`(() => { const l = document.getElementById('area-lbl'), k = () => l.querySelector('.hint-tgl'), h0 = l.getBoundingClientRect().height, y0 = document.getElementById('area-pills').getBoundingClientRect().top;
+      const znak = getComputedStyle(k(), '::after').content; k().click(); const veta = l.querySelector('.hint-veta'), po = document.getElementById('area-pills').getBoundingClientRect().top; document.querySelector('[data-hint=seek]').click();
+      const v = [znak, !!veta && veta.textContent.length > 5, Math.abs(po - y0) <= 1, document.querySelectorAll('.hint-veta').length, !document.getElementById('hb-btn')]; toggleFormHint('seek'); return JSON.stringify(v); })()`);
+    rekni(otaz === '["\\"?\\"",true,true,1,true]', '„?“ u popisku se ťuknutím promění ve větu v tomtéž řádku, nic se neposune a otevřená je jen jedna', otaz);
 
     poj.krok('Kolekce');
     await ev("showAppTab('collection'); 1"); await sleep(120); await ev('window.scrollTo(0, 160); 1'); await sleep(60);
@@ -122,13 +125,13 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), 'když se odložené čtení nepovede, zůstane formulář');
 
     poj.krok('runa dne');
-    await ev("showAppTab('runar'); 1"); await sleep(60); await klik('#rod-btn'); await sleep(80);
+    await ev("showAppTab('runar'); 1"); await sleep(60); await klik('#rod-btn'); await az(`document.querySelectorAll('#rod-grid .rb').length === 25 && _rodStav === 'tah'`, 4000);
     rekni(await ev('activeAppTab') === 'runeday' && await ev(`document.querySelectorAll('#rod-grid .rb').length`) === 25 && await vidim('#rod-grid') && await vidim('#nav-back') && !await ev(`!!document.querySelector('.modal-overlay.open')`), 'tlačítko u Rúnara otevře tah runy dne na obrazovce, ne v okně');
     await ev("setLang('is'); 1"); await sleep(120); rekni(await ev(`document.querySelector('#rod-grid .rb:nth-child(3) .rb-n').textContent`) === 'Þurs' && await vidim('#rod-grid'), 'přepnutí jazyka uprostřed tahu přepíše jména run'); await ev("setLang('en'); 1"); await sleep(80);
     await zpetTelefonu(); rekni(await vidim('#rod-pane-btn') && !await vidim('#rod-grid') && !await vidim('#nav-back'), 'krok zpět z tahu runy dne vrátí na její úvod');
-    await klik('#rod-pane-btn'); await ev(`window.__odp = { error: 'server' }; 1`); await klik('#rod-grid .rb:nth-child(6)'); await sleep(120);
+    await klik('#rod-pane-btn'); await az(`document.querySelectorAll('#rod-grid .rb').length === 25 && _rodStav === 'tah'`, 4000); await ev(`window.__odp = { error: 'server' }; 1`); await klik('#rod-grid .rb:nth-child(6)'); await sleep(120);
     rekni(await vidim('#rod-pane-btn') && (await ev(`document.getElementById('rod-err').textContent`)).length > 5 && !await ev('_rodBezi'), 'když se runa dne nepovede, je tu hláška a jde to zkusit znovu');
-    await klik('#rod-pane-btn'); await ev(`window.__odp = { text: ${JSON.stringify(TEXT)}, rune: 'Kenaz', reading_id: 'x' }; 1`); await klik('#rod-grid .rb:nth-child(6)'); await sleep(200);
+    await klik('#rod-pane-btn'); await az(`document.querySelectorAll('#rod-grid .rb').length === 25 && _rodStav === 'tah'`, 4000); await ev(`window.__odp = { text: ${JSON.stringify(TEXT)}, rune: 'Kenaz', reading_id: 'x' }; 1`); await klik('#rod-grid .rb:nth-child(6)'); await sleep(200);
     const rod = await ev(`[...document.querySelectorAll('#rod-result .tema-jmeno')].map((e) => e.textContent).join() + ' ' + Math.round((document.querySelector('#rod-result .tema-kamen') || { getBoundingClientRect: () => ({}) }).getBoundingClientRect().width)`);
     rekni(rod === 'Kenaz 104' && !await vidim('#rod-about') && !await vidim('#nav-back') && await vidim('#rod-result'), 'text runy dne: velký kámen, jméno pod ním, úvod ani ‹ BACK tu nejsou', rod);
 

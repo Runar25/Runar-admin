@@ -406,11 +406,11 @@
   </div>
 
   <!-- THE CURIOUS NOTICE — 2026-10-10 (KUKY, hlášení bc1ab90e: „Rámeček pro tenhle text být nemusí. Nechal bych jen počet rune
-       reading a text vložíme do plus vedle remaining“): bez rámečku, jedna řádka s počtem, vysvětlení za „+“ (toggleFreeNote). -->
+       reading a text vložíme do plus vedle remaining“): bez rámečku, jedna řádka s počtem, vysvětlení za šipkou (toggleFreeNote). -->
   <div class="tier-notice curious tn-compact" id="free-user-banner" style="display:none;">
     <div class="tn-row" id="free-user-row" role="button" tabindex="0" aria-expanded="false" aria-controls="free-user-text" onclick="toggleFreeNote()">
       <span class="tn-counter" id="free-user-count"></span>
-      <span class="xp-plus" id="free-user-arrow" aria-hidden="true">+</span>
+      <span class="xp-plus" id="free-user-arrow" aria-hidden="true"></span>
     </div>
     <p class="tn-text" id="free-user-text" style="display:none;"></p>
     <button class="btn-full sec" onclick="toggleRedeem()" id="tn-curious-btn" style="margin-top:18px;"></button>
@@ -481,22 +481,15 @@
           <button class="lang-btn active" id="fg-hk"  type="button" onclick="setGender('hk')">Hán</button>
         </div>
       </div>
-      <!-- 2026-11-18 (hlášení fe7a3143, owner: „po kliku na plus rozbalit stejně jako how a reading works, ať se nemusí posouvat celý text
-           pod ním“): věta za „+“ je papír — .hint-papir má nulovou výšku, list v něm leží PŘES formulář. Ovládá toggleFormHint (runar-app.js). -->
       <label class="flbl" id="area-lbl" data-i18n="area_lbl">AREA OF LIFE <span class="opt">(OPTIONAL)</span></label>
-      <div class="hint-papir"><div class="hint-list"><p class="note form-hint" id="area-hint" style="display:none;"></p></div></div>
       <div class="pills" id="area-pills"></div>
       <label class="flbl" id="seek-lbl" data-i18n="seek_lbl">WHAT ARE YOU SEEKING? <span class="opt">(OPTIONAL)</span></label>
-      <div class="hint-papir"><div class="hint-list"><p class="note form-hint" id="seek-hint" style="display:none;"></p></div></div>
       <div class="pills" id="seek-pills"></div>
       <label class="flbl" id="intention-lbl" data-i18n="intention_lbl">THIS READING IS FOR <span class="opt">(OPTIONAL)</span></label>
-      <div class="hint-papir"><div class="hint-list"><p class="note form-hint" id="intention-hint" style="display:none;"></p></div></div>
       <div class="pills" id="intention-pills"></div>
       <!-- THE SITUATION — Rune Walker/Rune Wanderer only -->
       <div id="q-section" style="display:none;">
         <label class="flbl" id="q-lbl" data-i18n="q_lbl">SPECIFIC QUESTION <span class="opt">(OPTIONAL)</span></label>
-        <!-- 2026-10-12 (DECISIONS 2026-10-12 (7)): upozornění za „+“ u otázky — text qpriv_hint z UI_TEXT (toggleFormHint) -->
-        <div class="hint-papir"><div class="hint-list"><p class="note form-hint" id="qpriv-hint" style="display:none;"></p></div></div>
         <!-- Text plní setText('q-hint') v _updateAreaSeekLabels(); `data-i18n` překlad NEDĚLÁ
              (čte ho jen runar-reporter.js). Měřeno 2026-08-16: volný text ukotví čtení
              +8,8 b., kdežto výběr z nabídky +2,7 b. — proto se vyplatí navést, jak psát. -->
@@ -629,6 +622,7 @@
       <!-- Reading layers (single rune) -->
       <div class="layer1" id="single-layer1">
         <div class="layer1-lbl" id="layer1-lbl">✦ RÚNAR SPEAKS</div>
+        <p class="note" id="runa-rada"></p>
         <div class="out-txt" id="out-short"></div>
       </div>
       <div class="layer2" id="single-layer2">
@@ -766,7 +760,7 @@
         <div class="tree-rune-header" id="tree-founding-head" role="button" tabindex="0" aria-expanded="false" aria-controls="tree-founding-body" onclick="toggleFoundingReading()">
           <div class="tree-rune-name-row">
             <span class="tree-rune-name" id="tree-founding-name"></span>
-            <span class="xp-plus" id="tree-founding-arrow" aria-hidden="true">+</span>
+            <span class="xp-plus" id="tree-founding-arrow" aria-hidden="true"></span>
           </div>
         </div>
         <div id="tree-founding-body" style="display:none;">
@@ -929,6 +923,7 @@
 
   <!-- ═ COLLECTION PANE ═ -->
   <div id="apane-collection" style="display:none;">
+    <p class="tree-gate-text" id="coll-uvod"></p>
 
     <!-- Visitor notice — shown only for anonymous/free_trial users. 2026-10-10 (KUKY: „divná runa v okně. ten rámeček je úplně jiný,
          než co používáme. barva uvnitř“): styl pruhu návštěvníka ve Spá (.tier-notice · .tn-text · .tn-btn). Do té doby vlastní rámeček
@@ -1036,11 +1031,11 @@
 
   <!-- ① Path section — always visible (Visitor + logged-in) -->
   <div class="side-panel-section" id="sp-path-section">
-    <!-- 2026-10-15 (owner: „zabalit popis, co účet obsahuje… schovat stejně jako upgrade your journey“): jméno účtu je tlačítko s „+“,
-         výpis funkcí se rozbalí klepnutím (toggleTierDesc, runar-app.js). Návštěvník vidí pozvánku celou a „+“ nemá. -->
+    <!-- 2026-10-15 (owner: „zabalit popis, co účet obsahuje… schovat stejně jako upgrade your journey“): jméno účtu je tlačítko s šipkou,
+         výpis funkcí se rozbalí klepnutím (toggleTierDesc, runar-app.js). Návštěvník vidí pozvánku celou a šipku nemá. -->
     <button type="button" class="sp-curr-toggle" id="sp-curr-toggle" onclick="toggleTierDesc()" aria-expanded="false" aria-controls="sp-tier-desc">
       <span class="sp-curr-tier-name" id="sp-curr-tier-name"></span>
-      <span class="xp-plus" id="sp-curr-arrow" aria-hidden="true">+</span>
+      <span class="xp-plus" id="sp-curr-arrow" aria-hidden="true"></span>
     </button>
     <div class="sp-tier-desc" id="sp-tier-desc" style="display:none;"></div>
     <button class="sp-path-toggle" id="sp-higher-toggle" onclick="closeSidePanel();openJourney()" style="display:none;gap:10px;">
