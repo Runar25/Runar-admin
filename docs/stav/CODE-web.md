@@ -6,7 +6,7 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- Stojan run v otevřené runě: zadání `docs/nahledy/2026-12-27-stojan/README.md` schválené a předané appce; až bude naživo, porovnat s modelem.
+- Stojan run v otevřené runě: zadání `docs/nahledy/2026-12-27-stojan/README.md` je naživo (v1003, DECISIONS 2026-12-27 (7)) a sedí s modelem; chybí jen ownerův prst na telefonu.
 - Runes Collection, ‹ BACK a jednotný vzhled jsou naživo (v1000, DECISIONS 2026-12-27 (2)); appka i web přeměřené 2026-12-27, bez vady; ‹ BACK na telefonu ownera funguje.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
   Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.

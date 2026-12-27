@@ -1,6 +1,6 @@
 # Otáčení run v otevřené runě (Runes Collection) — zadání (schváleno)
 
-**Stav labu:** otevřený, schváleno ownerem (DECISIONS 2026-12-27 (5)), čeká na stavbu v appce. Živý model: `docs/nahledy/2026-12-27-stojan.html`, staví ho `stojan_stranka.py` z textů a kreseb appky.
+**Stav labu:** uzavřený, naživo v appce v1003 (DECISIONS 2026-12-27 (5) a (7)). Živý model: `docs/nahledy/2026-12-27-stojan.html`, staví ho `stojan_stranka.py` z textů a kreseb appky.
 
 **Zadání ownera:** runy před a po přesunout zdola nahoru vedle vybrané; možná kruh 25 run jako stojan; možná gesto po runě; hledat nejlepší řešení.
 
@@ -27,6 +27,9 @@ Kámen má 25 px (na prst se doporučuje aspoň 44), kruh zabere asi 370 px a na
 
 ## Na později (owner: „tohle bude pozdeji dulezite pri ctenich“)
 Ze čtení otevřít význam runy a vrátit se na totéž místo ve čtení.
+
+## Ověřeno v živé appce (v1003, 2026-12-27)
+Živá stránka v Chromu, EN 390 a 1280 px, IS 360 px, simulovaný prst a myš: polohy a velikosti kamenů jako model, 25 run dokola a návštěvníkovi 5, jméno, významy a text sedí ke každé, text se ustálí za 0,65 s a neskáče; tah, švih, ťuknutí, šipky; svislý posun přes kameny; záložka a návrat na tutéž runu; ‹ BACK i zpět telefonu do mřížky; hlas předchozí runy ztichne; rámeček kolem stojanu jen při ovládání klávesnicí. Odchylka od modelu: pás 172 px místo 190. Neověřeno: skutečný telefon.
 
 ## Ověřeno na modelu
 25 run dokola, text sedí ke každé; tah, ťuknutí a šipky; šířka 360 px. Neověřeno: prst na skutečném telefonu.
