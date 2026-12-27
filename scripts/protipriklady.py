@@ -640,7 +640,7 @@ PRIPADY = [
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.html', 'replace', 'id="cd-rack" role="slider"', 'id="cd-rack"'),   # tah po kamenech přepne obrazovku
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "if (activeCollRune === r) _collPopis(r); telo", "telo"),   # po otočení zůstane text předchozí runy
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "h.style.minHeight = nej + 'px';", ""),   # text pod stojanem při otáčení skáče
- ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "    e.preventDefault(); _stojanJed((", "    _stojanJed((_navSiroky() ? 0 : 0) || ("),   # šipka na stojanu přepne i obrazovku
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, k = _stojan;", "var d = 0, k = _stojan;"),   # šipky stojanem neotočí
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'function closeCollDetail() {', 'function closeCollDetail() { const loadCollAudio = () => {};'),   # hlas runy hraje dál nad mřížkou
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  else { window.scrollTo(0, 0); hloubkaSrovnej();', '  else { hloubkaSrovnej();'),   # otevřená runa začíná uprostřed textu
  ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '    else if (okno && OKNA_ZAVRI[okno.id]) OKNA_ZAVRI[okno.id]();', ''),   # zpět telefonu zavře runu pod oknem, okno zůstane
