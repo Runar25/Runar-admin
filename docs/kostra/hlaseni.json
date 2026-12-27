@@ -2541,6 +2541,48 @@
    "datum": "2026-12-26",
    "verze": "v989",
    "mimo": "UI"
+  },
+  {
+   "id": "24cfcbf4",
+   "datum": "2026-12-27",
+   "verze": "v1000",
+   "mimo": "islandština"
+  },
+  {
+   "id": "93473866",
+   "datum": "2026-12-27",
+   "verze": "v1000",
+   "mimo": "islandština"
+  },
+  {
+   "id": "234fbb74",
+   "datum": "2026-12-27",
+   "verze": "v1000",
+   "mimo": "islandština"
+  },
+  {
+   "id": "5e52b27a",
+   "datum": "2026-12-27",
+   "verze": "v1003",
+   "mimo": "chyba appky"
+  },
+  {
+   "id": "43d7e3f7",
+   "datum": "2026-12-27",
+   "verze": "v1003",
+   "mimo": "UI"
+  },
+  {
+   "id": "a1c0f651",
+   "datum": "2026-12-27",
+   "verze": "v1003",
+   "mimo": "UI"
+  },
+  {
+   "id": "a4dd832b",
+   "datum": "2026-12-27",
+   "verze": "v1003",
+   "mimo": "UI"
   }
  ]
 }
