@@ -377,8 +377,9 @@ hlídal jen V2 cestu.
   „test project paused“ a filtr chyb pouští i `FATAL` a `psql: error:`. Běh 2026-12-14 ráno na tom spadl podruhé (odpoledne ručně OK).
 - [ ] **Heslo záloh v příkazové řádce** *(CODE-web 2026-11-23)*: `zaloha_db.js`, `zaloha_konverzaci.js` a `obnova_db.js` dávají
   7z heslo jako argument `-p<heslo>` — vidí ho každý proces téhož uživatele a 2026-11-23 se tak dostalo do přepisu session CODE-web
-  (výpis běžících procesů při kontrole zálohy). Riziko je místní, archivy na Drivu zůstávají šifrované. Oprava: předat heslo 7z jinak
-  než argumentem (co 7z umí, neověřeno); kontroly procesů vypisovat bez CommandLine. Výměna hesla = archivy z posledních 30 dní půjdou
+  (výpis běžících procesů při kontrole zálohy). Riziko je místní, archivy na Drivu zůstávají šifrované. Oprava jde
+  (zkouška 2026-12-27 s vymyšleným heslem): 7z ho vezme ze vstupu, `a … -p` čeká heslo 2×, `t` a `x` bez `-p` 1×; staré archivy se tak
+  otevřou také, špatné heslo selže. Kontroly procesů vypisovat bez CommandLine. Čeká na ownera (W-20). Výměna hesla = archivy z posledních 30 dní půjdou
   otevřít jen starým heslem — rozhoduje owner.
 - [ ] **`deno.lock` + Dependabot pro edge funkce** — přesné verze importů už hlídá smoke (`verify_edge_imports.js`, 2026-10-11);
   chybí zámek závislostí a automatické upozornění na nové verze.
@@ -908,9 +909,9 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
    u Rune Seekera: funkce vidět celá, zamčená, pod ní řádek „opens with {tier}“) + výzva k registraci.
 
 ## Web therunekeeper.com (CODE-web, od 2026-10-12)
-- [ ] **Nová podoba appky naráz: písmo, „Aa“, pohyb do stran, runa dne bez tlačítka po vytažení, strom pryč (hlášení 68d0ea5b, 2026-12-26).**
+- [x] ✅ *(opraveno 2026-12-26 35efe94, web e5d565f · ověřeno 2026-12-26 naživo)* **Nová podoba appky naráz: písmo, „Aa“, pohyb do stran, runa dne bez tlačítka po vytažení, strom pryč (hlášení 68d0ea5b, 2026-12-26).**
   Schváleno (DECISIONS 2026-12-26 (1) a (2)), staví CODE-tune podle `docs/nahledy/2026-12-26-pohyb-do-stran/README.md`; hned po ní web (CODE-web).
-  *(appka i s deníkem: opraveno 2026-12-26 35efe94 · ověřeno 2026-12-26: živá v995, 71 z 71 souborů shodných, otevřená v prohlížeči; zbývá web, CODE-web)*
+  *(appka i s deníkem: opraveno 2026-12-26 35efe94 · ověřeno 2026-12-26: živá v995, 71 z 71 souborů shodných, otevřená v prohlížeči; web: opraveno i ověřeno 2026-12-26, EN i IS na 360 a 1280 px)*
 - [ ] **Stránka „The journey with Rúnar“ + nákup na webu (owner 2026-10-19, DECISIONS 2026-10-19 (7)):** všechny účty s cenami
   (měsíčně / ročně) a Rúnakort na therunekeeper.com; nákup (Rapyd / Shopify) jen tady, appka sem z prohlížeče odkazuje, z Google Play ne.
   Po zaplacení zpět do appky se stejným účtem (e-mail). Ceny ze stejného zdroje jako okno v appce (config), ne opsané.
