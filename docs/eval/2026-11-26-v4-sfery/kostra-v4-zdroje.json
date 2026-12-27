@@ -3437,6 +3437,23 @@
      "nejistota"
     ]
    }
+  },
+  "H260": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-27 v session 009e0353, přečtená celá, odpověď na cestu definice druhé věty.",
+   "otazka": "Znění definice druhé věty předloženo jako otázka 52; bez jeho „ano“ není řádek karty.",
+   "vyklad": "What a sentence says (its definition) must be kept apart from how it sounds (shapes, the rune name). Go back to where the definition path diverged and put it right. Attempt B (What is not looked at keeps the size it feels) sounds very good: it hints and does not say, the person senses it and may think it small or large. Full paths are built mainly for the basic runes that make the model; for the others a few proposals only where the model does not work. He has said earlier that the procedure applies to the other parts (H254); it must reach the session.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "f3a9dcd92f46",
+    "kde": [
+     "2026-12-27 12:36 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }
