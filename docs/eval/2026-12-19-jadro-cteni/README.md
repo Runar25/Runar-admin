@@ -797,3 +797,16 @@ Zdroj: [`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-diry-druhe-strany-2026-1
 | pravidlo o názvech sfér nevidí | karta sfér, řádek „name of a sphere“ ✅ (H240) | je zapsané |
 
 **Oprava (V-64), mění se jen druhá půlka:** *Too much: one thing takes all the attention, and nothing else gets a say.* — kus věci vedle vady (S1), materiál (S2) i ostatní věci (S3) nedostanou slovo.
+
+## 45. Schváleno 54, 61–64 (H266); třetí část jádra Kenazu (2026-12-27)
+
+Owner: *„54, 61–64 platí“*. Zapsáno: karta sfér, řádek „core of a rune“ ✅ (záznam `ano.py`); heslo oddíl 5 ✅ (dvě věty, řádek „first reaction“ pryč, žije v napětí 3.1a); oddíl 9 Kenaz → Gebo bez dvou lidí. Islandsky se oddíl 5 napíše, až bude hotová i třetí část.
+
+**Třetí část („čím není“).** Dohledáno: H190 (*„ji definuje tim cim neni je myslim to nejhorsi“*) a postup hesla 1a ✅: nejdřív čím runa je, „ne“ až po tom, jedna řádka, událost, nikdy jméno jiné runy. Tabulka oddílu 4 (Sowilo, Dagaz, Ansuz, Ingwaz) proto zůstává pomůckou pro pisatele, do jádra jdou věty bez jmen. Hranici proti Sowilo nesou M1 a M6 a proti Berkaně M2 („Nothing new arrives“), znovu se nepíšou.
+
+| č. | věta | proti čemu |
+|---|---|---|
+| 65 | One thing comes clear; everything else is looked at as before. | Dagaz |
+| 66 | It has to be seen; being told is not enough. | Ansuz |
+| 67 | What it shows is ready to be looked at, not still ripening out of sight. | Ingwaz |
+| 68 | Seeing a thing is the start; it does not yet mend it. | falešná útěcha (oddíl 11) |

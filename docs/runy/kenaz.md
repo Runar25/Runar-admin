@@ -16,6 +16,7 @@ through `lifeRuneSpan`, a modern division of the year). Before it Raidho, after 
 `v2/runar-config.js`): rule T05 does not bind it, but its seeing has a cost of its own (M4). Keywords, world and element stay in the code.
 
 ## 2. Meaning without images ✅ (owner 2026-12-17, H182)
+This is the first part of the **core of the rune** (card `sfery-a-obrazy.md`, row “core of a rune”); section 5 is the second, the third (what it is not) is not approved yet.
 What happens in a life when Kenaz is there. No light, no fire, no torch: those are images (section 7). Forces V1–V6 are the layers in
 `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json`, each with its quotation from the owner's description.
 | # | principle | in a life | force | origin |
@@ -91,12 +92,12 @@ a group of texts**; the others say directly what the symbol means in a life (own
 ⚠ One point to watch: the owner's description of Sowilo also says clarity can be unpleasant when it shows what we did not want to see.
 The two descriptions overlap there. Here it is taken as Kenaz's own (M4: one thing, and no way back); the Sowilo entry must set its side.
 
-## 5. Too much, and missing 🔶
+## 5. Too much, and missing ✅ (owner 2026-12-27, H266)
+The second part of the core of the rune, common to all three spheres; the shadow of each sphere stands in section 3.
 | | what it looks like | origin |
 |---|---|---|
-| too much | One thing is looked at so closely that nothing around it is seen; it is taken apart until it is no longer lived. Or only the flaw is seen. Or the plan is forced through what the material says. | 🔧 shadows of 3.1 and 3.2 · 🔧 older material ("too much light") |
-| missing | Nothing is looked at, so everything keeps the size of a feeling. Things are begun and none is fed. | 🔧 shadows of 3.1 and 3.3 |
-| first reaction | to look away, or to say it can still be borne | 👤 "it can still be borne" (owner, rune of the day lab) |
+| too much | Too much: one thing takes all the attention, and nothing else gets a say. | ✅ H266 · “say” from M5 · changed after Gemini’s objection (H265) |
+| missing | Too little: what needs attention does not get it, so it stays unclear, stays unmade, or fades. | ✅ H266 · 🔧 M3, M5, M6 |
 
 ## 6. Life situations 🔶 (about people in general, never about the reader)
 Each situation names the meaning (M, section 2) it shows: this is the supply of the open fan (H184), several places in life where the same meaning holds.
@@ -218,7 +219,7 @@ Texts the owner approved, as written in the record of tries (row number in brack
 | pair | what happens | type | origin |
 |---|---|---|---|
 | Raidho → Kenaz | the road is already under the feet; Kenaz shows its next step, not the whole way | before | 🔧 |
-| Kenaz → Gebo | what has become clear can be handed to another: from seeing to giving | after | 🔧 |
+| Kenaz → Gebo | what has become clear can be given: from seeing to giving | after | ✅ owner 2026-12-27 (H266): no locking into two people |
 | Kenaz + Isa | both leave one thing in view: Kenaz by showing it, Isa because the rest has stopped | same effect, other way | 🔧 `docs/runy/isa.md` section 9 |
 | Kenaz + Jera | Kenaz wants to make at once; Jera gives the thing time, and keeps the making from burning out | balancing | 💬 (`docs/eval/2026-12-14-encyklopedie-run/README.md`) |
 

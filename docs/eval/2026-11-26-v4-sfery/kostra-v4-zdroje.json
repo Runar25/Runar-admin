@@ -3533,6 +3533,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H266": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-27 v session 009e0353: celá zpráva je citovaná věta, odpověď na otázky 54 a 61–64.",
+   "otazka": "Do the sentence about the core of a rune and the four Kenaz changes hold?",
+   "vyklad": "Decision: 54, 61 to 64 hold.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "1b87fbfb60c3",
+    "kde": [
+     "2026-12-27 21:32 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
