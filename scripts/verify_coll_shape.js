@@ -21,7 +21,7 @@ for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', '
 const app = fs.readFileSync(D + 'runar-app.js', 'utf8');
 const vyrizni = (jm) => { const i = app.indexOf('\nfunction ' + jm + '('); if (i === -1) throw new Error(jm + ' v runar-app.js není');
   const j = app.indexOf('\nfunction ', i + 1); return app.slice(i, j === -1 ? undefined : j); };
-vm.runInContext('var activeCollRune = null, _collOte = false; function loadCollAudio() {} function _collDalsi() {}\n' + vyrizni('openCollDetail') + '\n' + vyrizni('_paintCollRuneText'), S);
+vm.runInContext('var activeCollRune = null, _collOte = false; function loadCollAudio() {} function _stojanPostav() {}\n' + vyrizni('openCollDetail') + '\n' + vyrizni('_collPopis') + '\n' + vyrizni('_collJmeno') + '\n' + vyrizni('_paintCollRuneText'), S);
 const RUNES = vm.runInContext('RUNES', S), UI = vm.runInContext('UI_TEXT', S);
 const vady = [];
 for (const L of ['en', 'is']) {
@@ -32,8 +32,8 @@ for (const L of ['en', 'is']) {
     S.openCollDetail(r, true);
     const tvar = el('cd-shape').textContent, odst = el('cd-rune-text').children.length;
     if (!tvar || tvar !== tv[r.n]) vady.push(L + ' ' + r.n + ': tvar v detailu „' + String(tvar).slice(0, 30) + '“ ≠ coll_shape');
-    const hl = el('cd-tema').innerHTML, jm = S.rnSplit(r).name;   // hlavička (runaTemaHtml): kámen, jméno, významy v jazyce appky
-    if (hl.indexOf('tema-kamen') < 0 || hl.indexOf('>' + jm + '<') < 0 || !hl.split('tema-vyklad').slice(1).some((x) => x.indexOf(S.rk(r).slice(0, 12)) >= 0)) vady.push(L + ' ' + r.n + ': v hlavičce chybí kámen, jméno nebo významy');
+    const hl = el('cd-tema').innerHTML, jm = S.rnSplit(r).name;   // hlavička (runaTemaHtml): jméno a významy v jazyce appky; kámen drží stojan (verify_zpet.js)
+    if (hl.indexOf('>' + jm + '<') < 0 || !hl.split('tema-vyklad').slice(1).some((x) => x.indexOf(S.rk(r).slice(0, 12)) >= 0)) vady.push(L + ' ' + r.n + ': v hlavičce chybí jméno nebo významy');
     const vyk = hl.split('tema-vyklad">').slice(1).map((x) => x.split('<')[0].split(',')[0].trim().toLowerCase());
     if (new Set(vyk).size !== vyk.length) vady.push(L + ' ' + r.n + ': výklad jména a významy začínají týmž slovem (' + vyk[0] + ')');
     if (odst === 4 && el('cd-rune-text').children[3].className !== 'coll-otazka') vady.push(L + ' ' + r.n + ': poslední odstavec není otázka');

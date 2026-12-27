@@ -1266,6 +1266,7 @@ function _kresliKolekci() {
 
   // Popis runy znovu (jiný jazyk, návrat na obrazovku). Na počítači stojí vedle mřížky (runar-reader.css .coll-dve): napoprvé první runa,
   // ať vpravo není prázdno (2026-12-26 (3)); na telefonu se bez ťuknutí neotvírá nic.
+  if (activeCollRune && _collZamcena(activeCollRune)) activeCollRune = RUNES[0];   // po odhlášení: otevřená runa může být pro návštěvníka zamčená
   const r = activeCollRune || (_navSiroky() ? RUNES[0] : null);
   if (r) openCollDetail(r, true);
 }
@@ -1278,36 +1279,119 @@ function openCollDetail(r, jenKresli) {
     if (!_collOte && !_navSiroky()) _collY = window.scrollY;
     _collOte = true;
   }
-  activeCollRune = r;
-  document.querySelectorAll('#coll-grid .coll-cell').forEach(c => c.classList.toggle('active', c.dataset.rune === r.n));
-  document.getElementById('cd-tema').innerHTML = runaTemaHtml(r, { vyznamy: true });
-  // 2026-09-30 (KUKY bod 5): popis tvaru v jazyce appky; přepnutí jazyka sem vede přes loadCollection.
-  var _tv = t('coll_shape');
-  document.getElementById('cd-shape').textContent = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';
-  _paintCollRuneText(r);   // text TEHLE runy v jazyce appky (KUKY 2026-09-23); pri zmene jazyka sem vede loadCollection
-  loadCollAudio(lang);
-  _collDalsi(r);
+  _collPopis(r);
   const det = document.getElementById('coll-detail');
   det.style.display = 'block';
   document.getElementById('apane-collection').classList.toggle('coll-ote', _collOte);
+  _stojanPostav();   // až je popis vidět: měří výšku hlavičky
   if (jenKresli) return;
   // Od 1000 px stojí popis vedle mřížky: stránka se hne, jen když je jeho začátek schovaný pod lištou.
   if (_navSiroky()) { if (det.getBoundingClientRect().top < _podListou()) _posunPodListu(det, false, 14); }
   else { window.scrollTo(0, 0); hloubkaSrovnej(); document.getElementById('nav-back').focus({ preventScroll: true }); }
 }
-// Předchozí a další runa pod textem (jako v deníku); návštěvníkovi jen mezi těmi, které má odemčené.
-function _collVedle(smer) {
-  const vol = RUNES.filter(r => !_collZamcena(r)), i = vol.indexOf(activeCollRune);
-  return vol[(i + smer + vol.length) % vol.length];
+// Vše, co patří k vybrané runě: označení v mřížce, jméno, významy, tvar, text a hlas. Volá openCollDetail a stojan po ustálení.
+function _collPopis(r) {
+  activeCollRune = r;
+  document.querySelectorAll('#coll-grid .coll-cell').forEach(c => c.classList.toggle('active', c.dataset.rune === r.n));
+  _collJmeno(r);
+  // 2026-09-30 (KUKY bod 5): popis tvaru v jazyce appky; přepnutí jazyka sem vede přes loadCollection.
+  var _tv = t('coll_shape');
+  document.getElementById('cd-shape').textContent = (_tv && typeof _tv === 'object' && _tv[r.n]) || '';
+  _paintCollRuneText(r);   // text TEHLE runy v jazyce appky (KUKY 2026-09-23); pri zmene jazyka sem vede loadCollection
+  loadCollAudio(lang);
 }
-function _collDalsi() {
-  const tl = smer => { const r = _collVedle(smer), jm = '<span>' + escapeHtml(rnSplit(r).name) + '</span>', k = runeSvg(r, { frame: true });
-    return '<button type="button" onclick="openCollDetail(_collVedle(' + smer + '))">' + (smer < 0 ? '‹ ' + k + jm : jm + k + ' ›') + '</button>'; };
-  document.getElementById('cd-dalsi').innerHTML = tl(-1) + tl(1);
+function _collJmeno(r) { document.getElementById('cd-tema').innerHTML = runaTemaHtml(r, { vyznamy: true, bezKamene: true }); }
+
+// ── STOJAN RUN nad otevřenou runou (2026-12-27, owner W-16 „ano, schvaluju stojan s runami nahoře.“, DECISIONS 2026-12-27 (5), model
+// docs/nahledy/2026-12-27-stojan.html): vybraná runa velká uprostřed, sousedé vedle ní, dokola. Do té doby jeden kámen a řádek ‹ JERA PERTH ›
+// až pod textem. Tah po kamenech otáčí, švih přeskočí i několik run, ťuknutí na souseda ho vybere, šipky taky. Jméno a významy se mění
+// během otáčení, text a hlas až po ustálení (do 0,7 s). role="slider" → posun mezi obrazovkami i jeho šipky ho vynechají (NAV_NE).
+// Návštěvníkovi jen odemčené runy. Otáčení nepřidává kroky do historie: ‹ BACK vede z jakékoli runy rovnou do mřížky.
+var _stojan = null;   // { runy, kusy, p = poloha (desetinné číslo runy), cil, an, tah, jm = vykreslené jméno }
+var _STOJAN_X = [0, 122, 190, 236], _STOJAN_VEL = [1, .5, .34, .26], _STOJAN_KRYTI = [1, .62, .26, 0];   // podle vzdálenosti od středu
+function _stojanPostav() {
+  var el = document.getElementById('cd-rack');
+  if (!el || !activeCollRune) return;
+  if (_stojan) cancelAnimationFrame(_stojan.an);
+  var runy = RUNES.filter(function (r) { return !_collZamcena(r); });
+  el.innerHTML = runy.map(function (r) { return '<div>' + runeSvg(r, { frame: true }) + '<span>' + escapeHtml(rnSplit(r).name) + '</span></div>'; }).join('');
+  _stojan = { runy: runy, p: Math.max(0, runy.indexOf(activeCollRune)), cil: null, an: 0, tah: null, jm: -1,
+    kusy: Array.from(el.children).map(function (d) { var v = d.firstChild.viewBox && d.firstChild.viewBox.baseVal; return { d: d, s: d.firstChild, j: d.lastChild, v: v && v.width ? 104 * v.height / v.width : 127 }; }) };
+  el.setAttribute('aria-label', t('atab_collection')); el.setAttribute('aria-valuemin', 1); el.setAttribute('aria-valuemax', runy.length);
+  // výklad má u některých run dva řádky: hlavička drží výšku nejdelšího, ať text pod ní při otáčení neskáče
+  var h = document.getElementById('cd-tema'); h.style.minHeight = '';
+  if (h.getClientRects().length) { var nej = 0; runy.forEach(function (r) { _collJmeno(r); nej = Math.max(nej, h.offsetHeight); }); h.style.minHeight = nej + 'px'; }
+  _stojanKresli();
 }
+function _stojanMezi(a, d) { d = Math.min(d, a.length - 1); var i = Math.floor(d); return a[i] + (i + 1 < a.length ? (a[i + 1] - a[i]) * (d - i) : 0); }
+function _stojanKresli() {
+  var k = _stojan, n = k.runy.length, i = ((Math.round(k.p) % n) + n) % n;
+  if (i !== k.jm) {
+    k.jm = i; _collJmeno(k.runy[i]);
+    var el = document.getElementById('cd-rack'); el.setAttribute('aria-valuenow', i + 1); el.setAttribute('aria-valuetext', rnSplit(k.runy[i]).name);
+  }
+  k.kusy.forEach(function (q, x) {
+    var o = (((x - k.p + n / 2) % n) + n) % n - n / 2, d = Math.abs(o);
+    q.d.style.display = d < 3 ? '' : 'none'; if (d >= 3) return;
+    q.d.style.transform = 'translateX(' + (Math.sign(o) * _stojanMezi(_STOJAN_X, d)).toFixed(1) + 'px)';
+    q.s.style.transform = 'translate(-50%,-50%) scale(' + _stojanMezi(_STOJAN_VEL, d).toFixed(3) + ')';
+    q.s.style.opacity = (_stojanMezi(_STOJAN_KRYTI, d) * Math.min(1, (n / 2 - d) * 2)).toFixed(3);   // u pěti run přechází kámen z kraje na kraj neviditelný
+    q.j.style.top = (q.v * _stojanMezi(_STOJAN_VEL, d) / 2 + 9).toFixed(1) + 'px'; q.j.style.opacity = Math.max(0, 1 - Math.abs(d - 1) * 2.2).toFixed(2);
+  });
+}
+function _stojanJed(cil) {
+  var k = _stojan, z = k.p, t0 = performance.now(), ms = Math.min(520, 240 + 80 * Math.abs(cil - z));
+  cancelAnimationFrame(k.an); k.cil = cil;
+  if (_navKlid() || z === cil) { _stojanUsad(); return; }
+  (function krok(ted) {
+    var x = Math.min(1, Math.max(0, (ted - t0) / ms)); k.p = z + (cil - z) * (1 - Math.pow(1 - x, 3)); _stojanKresli();
+    if (x < 1) k.an = requestAnimationFrame(krok); else _stojanUsad();
+  })(t0);
+}
+// Runa se ustálila: teprve teď nový text a hlas, krátkým prolnutím. Hlas předchozí runy ztichne hned.
+function _stojanUsad(hned) {
+  var k = _stojan; if (!k) return;
+  cancelAnimationFrame(k.an);
+  var n = k.runy.length; k.p = ((Math.round(k.cil === null ? k.p : k.cil) % n) + n) % n; k.cil = null; k.tah = null; _stojanKresli();
+  var r = k.runy[k.p], telo = document.getElementById('cd-body');
+  if (r === activeCollRune) return;
+  if (hned || _navKlid()) { _collPopis(r); return; }
+  activeCollRune = r; loadCollAudio(lang); telo.classList.add('swap');
+  setTimeout(function () { if (activeCollRune === r) _collPopis(r); telo.classList.remove('swap'); }, 150);
+}
+(function () {
+  var el = document.getElementById('cd-rack'); if (!el) return;
+  el.addEventListener('pointerdown', function (e) {
+    var k = _stojan; if (!k || e.button || k.tah) return;
+    cancelAnimationFrame(k.an);
+    k.tah = { id: e.pointerId, x: e.clientX, y: e.clientY, p: k.p, l: k.p, t: performance.now(), v: 0, hnul: false };
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove', function (e) {
+    var k = _stojan, s = k && k.tah; if (!s || s.id !== e.pointerId) return;
+    if (!s.hnul) { if (Math.hypot(e.clientX - s.x, e.clientY - s.y) < 6) return; s.hnul = true; k.cil = null; el.classList.add('drag'); }
+    k.p = s.p - (e.clientX - s.x) / 112;
+    var ted = performance.now(), dt = ted - s.t; if (dt > 8) { s.v = .6 * s.v + .4 * (k.p - s.l) / dt; s.l = k.p; s.t = ted; }
+    _stojanKresli();
+  });
+  function konec(e) {
+    var k = _stojan, s = k && k.tah; el.classList.remove('drag'); if (!s || s.id !== e.pointerId) return;
+    k.tah = null;
+    if (s.hnul) { var v = performance.now() - s.t > 90 ? 0 : s.v; _stojanJed(Math.round(k.p + Math.max(-6, Math.min(6, v * 170)))); return; }
+    var x = e.clientX - el.getBoundingClientRect().left - el.clientWidth / 2, a = Math.abs(x);
+    _stojanJed(Math.round(k.p) + (e.type !== 'pointerup' || a < 62 ? 0 : a < 158 ? Math.sign(x) : 2 * Math.sign(x)));   // pointercancel = stránka se posouvá svisle
+  }
+  el.addEventListener('pointerup', konec); el.addEventListener('pointercancel', konec);
+  el.addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, k = _stojan;
+    if (!d || !k || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); _stojanJed((k.cil === null ? Math.round(k.p) : k.cil) + d);
+  });
+})();
 // ‹ BACK: zpět do mřížky na totéž místo; hlas runy se zastaví.
 function closeCollDetail() {
   if (!_collOte) return;
+  _stojanUsad(true);   // otáčí-li se ještě, platí runa, ke které míří
   _collOte = false;
   loadCollAudio(lang);
   document.getElementById('apane-collection').classList.remove('coll-ote');

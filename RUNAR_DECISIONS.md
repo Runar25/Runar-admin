@@ -229,3 +229,11 @@
 - **Co:** všechny funkce kromě `claude-proxy` a `elevenlabs-proxy`; lišily se jen nepoužitým `textUlozeni` ve `_shared/voice_ticket.ts` a komentáři. Po nasazení stažené a shodné, bez přihlášení odmítají, `verify_jwt` beze změny.
 - **Nosič:** `scripts/utils/nasazene_vs_repo.py --provoz` (noční porovnání).
 - Affected doc(s): `docs/stav/CODE-tune.md` — v témže commitu.
+
+## 2026-12-27 (7) — Stojan run je v appce
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, W-16): *„ano, schvaluju stojan s runami nahoře.“* Provádí 2026-12-27 (5).
+- **Co:** `_stojanPostav` a další `_stojan*` v `v2/runar-app.js`; řádek se sousedy pod textem v Kolekci zrušen. Jméno a významy se mění během otáčení, text a hlas po ustálení (změřeno 0,58 s). Hlavička drží výšku nejdelší runy, ať text neskáče. Návštěvník točí jen odemčených pět. ‹ BACK vede z každé runy do mřížky.
+- **Hranice:** ověřeno v Chromu se simulovaným prstem (360, 390 a 1280 px, EN i IS), ne na skutečném telefonu.
+- **Nosič:** `scripts/verify_zpet.js` (tah, ťuknutí, šipka, skok textu, návštěvník), `scripts/verify_coll_shape.js`, útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/stav/CODE-tune.md`.

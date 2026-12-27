@@ -48,6 +48,7 @@
 //
 // VLASTNÍ (třída mimo komponenty, s důvodem):
 // VLASTNÍ .xp-plus — sám je komponenta rozbalovače (span tam, kde text plní JS a ::after nejde)
+// VLASTNÍ .rack .drag .swap — stojan run nad otevřenou runou v Kolekci, stav tahu a prolnutí textu po ustálení (owner W-16, 2026-12-27)
 // VLASTNÍ .hint-veta .knows-rune .names-only — pár slov na místě „?“ v popisku; stav na body: rada u runy už není třeba; mřížka na nízké obrazovce bez islandského výkladu pod jmény (2026-12-27)
 // VLASTNÍ .j-two .j-one .j-alone .j-left .j-open — deník: seznam a otevřený záznam (telefon jedno místo druhého, od 1000 px vedle sebe; owner 2026-12-26 „ano, schvaluju nový deník podle modelu.“)
 // VLASTNÍ .j-bar .j-tab .j-stone .j-pick — výběr v deníku: přepínač bez rámečku a kámen, pod kterým jsou dlaždice Kolekce a pilulky (2026-12-26, model deníku)

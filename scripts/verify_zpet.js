@@ -75,12 +75,28 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     await klik('#coll-grid [data-rune="Tiwaz"]');
     rekni(await vidim('#cd-tema') && !await vidim('#coll-grid') && await ev('window.scrollY') === 0, 'na telefonu ťuknutá runa zabere celou obrazovku a začíná nahoře');
     rekni(await vidim('#nav-back') && await ev(`document.activeElement.id`) === 'nav-back', '‹ BACK se ukáže a drží zaměření');
-    const temaK = await ev(`(() => { const p = document.querySelector('#coll-detail'), k = document.querySelector('#cd-tema .tema-kamen').getBoundingClientRect(), j = document.querySelector('#cd-tema .tema-jmeno'), jr = j.getBoundingClientRect();
+    const temaK = await ev(`(() => { const p = document.querySelector('#coll-detail'), k = [...document.querySelectorAll('#cd-rack div')].find((d) => d.lastChild.textContent === 'Tiwaz').firstChild.getBoundingClientRect(), j = document.querySelector('#cd-tema .tema-jmeno'), jr = j.getBoundingClientRect();
       return [Math.round(k.width), j.textContent, jr.top > k.bottom, Math.abs(k.left + k.width / 2 - innerWidth / 2) < 2, p.querySelectorAll('.coll-rune-text p').length, getComputedStyle(p.querySelector('.coll-otazka')).fontStyle]; })()`);
     rekni(temaK.join() === '104,Tiwaz,true,true,4,italic', 'otevřená runa: velký kámen uprostřed, jméno pod ním, čtyři odstavce, poslední je otázka', temaK);
     await ev('window.scrollTo(0, 9999); 1'); await sleep(60);
     rekni(await vlozeno('#nav-back') && await ev('window.scrollY') > 100, '‹ BACK je vidět i dole na stránce');
-    await klik('#cd-dalsi button:last-child'); rekni(await ev(`document.querySelector('#cd-tema .tema-jmeno').textContent`) === 'Berkana' && await ev('window.scrollY') === 0, 'další runa pod textem otevře sousední');
+    // Stojan run (2026-12-27, W-16): prst na kamenech otáčí runy, ne obrazovky; text až po ustálení
+    await ev('window.scrollTo(0, 0); 1'); await sleep(60);
+    const stoj = () => ev(`(() => { const v = [...document.querySelectorAll('#cd-rack div')].filter((d) => d.style.display !== 'none' && +d.firstChild.style.opacity > .5).map((d) => [d.firstChild.getBoundingClientRect().left, d.lastChild.textContent]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join();
+      return [activeAppTab, document.querySelector('#cd-tema .tema-jmeno').textContent, activeCollRune.n, document.getElementById('cd-rune-text').textContent.includes(UI_TEXT[lang].coll_rune[activeCollRune.n][0]), v, document.getElementById('cd-rack').getAttribute('aria-valuetext')].join(' '); })()`);
+    const ustal = () => az(`_stojan.cil === null && !_stojan.tah && !document.querySelector('#cd-body.swap')`, 2500);
+    const dotyk = (type, x, y) => cmd('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    const tah = async (odkud, kam, y) => { await dotyk('touchStart', odkud, y); for (let k = 1; k <= 6; k++) { await dotyk('touchMove', odkud + (kam - odkud) * k / 6, y); await sleep(16); } await sleep(120); };
+    const yS = await ev(`Math.round(document.getElementById('cd-rack').getBoundingClientRect().top + 80)`), kroku = await ev('history.length');
+    await tah(250, 130, yS); const uprostred = await ev(`[document.querySelector('#cd-tema .tema-jmeno').textContent, activeCollRune.n].join()`); await dotyk('touchEnd'); await ustal();
+    const s1 = await stoj(); rekni(uprostred === 'Berkana,Tiwaz' && s1 === 'collection Berkana Berkana true Tiwaz,Berkana,Ehwaz Berkana', 'tah po kamenech otočí na další runu: jméno hned, text po ustálení, záložka se nemění', [uprostred, s1]);
+    const xL = await ev(`Math.round([...document.querySelectorAll('#cd-rack div')].find((d) => d.lastChild.textContent === 'Tiwaz').firstChild.getBoundingClientRect().left + 20)`);
+    await dotyk('touchStart', xL, yS); await dotyk('touchEnd'); await ustal(); const s2 = await stoj(); rekni(/^collection Tiwaz Tiwaz true/.test(s2), 'ťuknutí na sousední kámen ho vybere', s2);
+    await ev(`openCollDetail(RUNES[RUNES.length - 1]); document.getElementById('cd-rack').focus(); 1`); await sleep(60);
+    await cmd('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 }); await cmd('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 }); await ustal();
+    const s3 = await stoj(); rekni(/^collection Fehu Fehu true Blank,Fehu,Uruz Fehu$/.test(s3) && await ev(`document.activeElement.id`) === 'cd-rack', 'šipka otočí z poslední runy na první, zaměření zůstane na stojanu', s3);
+    const skok = await ev(`(() => { const y = () => document.getElementById('cd-shape').getBoundingClientRect().top; const v = RUNES.map((r, i) => { _stojan.p = i; _stojanKresli(); return Math.round(y()); }); _stojan.p = 0; _stojanKresli(); return [...new Set(v)].length; })()`);
+    rekni(skok === 1 && await ev('history.length') === kroku && await ev('document.documentElement.scrollWidth <= innerWidth'), 'při otáčení text pod stojanem neskáče, nepřibývají kroky zpět a stránka nejde do stran', skok);
     await klik('#nav-back'); await klid();
     rekni(await vidim('#coll-grid') && !await vidim('#cd-tema') && !await vidim('#nav-back') && Math.abs(await ev('window.scrollY') - y0) < 2, '‹ BACK vrátí do mřížky na totéž místo', [await ev('window.scrollY'), y0]);
     for (let i = 0; i < 2; i++) { await klik('#coll-grid [data-rune="Isa"]'); await zpetTelefonu();
@@ -97,7 +113,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(h0 && h1 === '' && await vidim('#cd-audio-player .svp') && await ev(`document.getElementById('cd-audio-text').textContent`) === 'spoken words' && !await vidim('#cd-voice-btn'), 'hlas runy: napřed jen tlačítko, přehrávač a mluvený text až po ťuknutí', [h0, h1]);
     await klik('#nav-back'); rekni(await ev(`document.getElementById('cd-audio-player').innerHTML === ''`), '‹ BACK hlas runy zastaví'); await klid();
     await ev("currentUser = null; userTier = 'free_trial'; updateAuthUI(); _kresliKolekci(); 1"); await klik('#coll-grid [data-rune="Fehu"]');
-    const sous = await ev(`[...document.querySelectorAll('#cd-dalsi button')].map((b) => b.textContent.replace(/[‹›\\s]/g, '')).join()`); rekni(sous === 'Sowilo,Ansuz' || sous === 'Tiwaz,Ansuz', 'návštěvníka předchozí a další vede jen po odemčených runách', sous);
+    const sous = await ev(`_stojan.runy.map((r) => r.n).join() + ' ' + [...document.querySelectorAll('#cd-rack div')].filter((d) => d.style.display !== 'none').length`); rekni(sous === 'Fehu,Ansuz,Isa,Sowilo,Tiwaz 5', 'návštěvník má na stojanu jen odemčené runy', sous);
     await klik('#nav-back'); await klid(); await ev(PRIPRAV);
 
     poj.krok('tah a čtení');

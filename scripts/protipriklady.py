@@ -636,7 +636,11 @@ PRIPADY = [
  ('chyti', 'verify_fronta_ucet.js', 'v2/runar-utils.js', 'replace', 'model_text: r.model_text, podpis: r.podpis }', 'model_text: r.model_text }'),
  # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  window.scrollTo(0, _collY);', '  window.scrollTo(0, 0);'),   # ‹ BACK z runy vrátí na začátek mřížky
- ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  const vol = RUNES.filter(r => !_collZamcena(r)), i', '  const vol = RUNES.slice(), i'),   # návštěvník se přes další runu dostane k zamčeným
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'var runy = RUNES.filter(function (r) { return !_collZamcena(r); });', 'var runy = RUNES.slice();'),   # návštěvník se přes stojan dostane k zamčeným runám
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.html', 'replace', 'id="cd-rack" role="slider"', 'id="cd-rack"'),   # tah po kamenech přepne obrazovku
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "if (activeCollRune === r) _collPopis(r); telo", "telo"),   # po otočení zůstane text předchozí runy
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "h.style.minHeight = nej + 'px';", ""),   # text pod stojanem při otáčení skáče
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "    e.preventDefault(); _stojanJed((", "    _stojanJed((_navSiroky() ? 0 : 0) || ("),   # šipka na stojanu přepne i obrazovku
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'function closeCollDetail() {', 'function closeCollDetail() { const loadCollAudio = () => {};'),   # hlas runy hraje dál nad mřížkou
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  else { window.scrollTo(0, 0); hloubkaSrovnej();', '  else { hloubkaSrovnej();'),   # otevřená runa začíná uprostřed textu
  ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '    else if (okno && OKNA_ZAVRI[okno.id]) OKNA_ZAVRI[okno.id]();', ''),   # zpět telefonu zavře runu pod oknem, okno zůstane
@@ -655,7 +659,7 @@ PRIPADY = [
  ('chyti', 'verify_coll_shape.js', 'v2/runar-utils.js', 'replace', '  if (o.vyznamy && d.tr && rk(r)', '  if (false && rk(r)'),   # islandsky totéž slovo dvakrát pod sebou
  ('nesmi', 'verify_zpet.js', 'v2/runar-pohyb.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_ui_text_used.js', 'scripts/utils/web_runy_data.js', 'replace', "'coll_rune_lbl'", "'coll_rune_xx'"),   # klíč, který čte jen web, už nečte nikdo
- ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', 'runaTemaHtml(r, { vyznamy: true })', 'runaTemaHtml(r)'),   # v otevřené runě chybí významy
+ ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', 'runaTemaHtml(r, { vyznamy: true, bezKamene: true })', 'runaTemaHtml(r, { bezKamene: true })'),   # v otevřené runě chybí významy
 ]
 
 

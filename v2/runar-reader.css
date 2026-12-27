@@ -1468,7 +1468,14 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
 .tema-nad{margin-bottom:16px;}
 .tema-jmeno{margin:16px -6px 0 0;font-family:'Cinzel',serif;line-height:1.2;letter-spacing:6px;color:var(--gold);text-transform:uppercase;}
 .tema-vyklad{margin-top:8px;color:var(--muted);text-wrap:balance;}
-.coll-detail .runa-tema{padding-bottom:24px;}
+.coll-detail .runa-tema{padding:0 0 24px;}
+/* Stojan run (2026-12-27, W-16): kameny jsou 104 px široké jako .tema-kamen, menší je dělá měřítko (_stojanKresli v runar-app.js). */
+.rack{position:relative;height:172px;margin:0 -16px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:0;-webkit-tap-highlight-color:transparent;}
+.rack.drag{cursor:grabbing;} .rack:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,191,0,.55);}
+.rack div{position:absolute;left:50%;top:84px;width:0;height:0;will-change:transform;}
+.rack .rune-svg{position:absolute;width:104px;height:auto;}
+.rack span{position:absolute;left:0;transform:translateX(-50%);font-family:'Cinzel',serif;font-size:var(--dr);letter-spacing:.8px;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
+#cd-body{transition:opacity .15s;} #cd-body.swap{opacity:0;}
 .coll-rune-text p.coll-otazka{margin:22px 8px 0;text-align:center;font-size:calc(var(--read-size) * .96);line-height:1.55;font-style:italic;color:var(--gold);text-wrap:balance;}
 .names-only .rb-t{display:none;}
 @media(min-width:1000px){.rb-svg,.appka #apane-collection .coll-svg{width:var(--kamen,56px);}.rune-grid{gap:var(--mezera,26px) 6px;max-width:720px;margin-left:auto;margin-right:auto;}}
