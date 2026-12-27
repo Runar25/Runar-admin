@@ -15,8 +15,10 @@ Dnes ji odlišuje jen slabá záře, kámen má stejných 50 px jako ostatní.
   rozdělení roku je moderní, tedy zůstává. Před čtením stojí věta dál nad tlačítkem.
 - Sekce jména: nad ní čára; z `name_lore_intro_add` a `name_lore_intro` pryč věta, že runa je ze dne narození (říká to čtení samo).
   EN: „Give Rúnar your Norse name, your own or one you choose, and he will read what it carries.“ IS z dnešní věty:
-  „Gefðu Rúnari norræna nafnið þitt, þitt eigið eða nafn sem þú velur þér, og hann les hvað það ber.“ (Greynir bez nálezu).
-  U jména, které už v profilu je: „Rúnar can look at your name, and will say plainly if it holds nothing of the north.“ / „Rúnar getur litið á nafnið þitt og segir hreint út ef það ber ekkert norrænt.“ (Greynir bez nálezu; `is-gpt-check.py` 2026-12-27 neběžel, klíč OpenAI vypršel).
+  „Segðu Rúnari norræna nafnið þitt, þitt eigið eða nafn sem þú velur þér, og hann les hvað það ber með sér.“ (Greynir bez nálezu).
+  U jména, které už v profilu je: „Rúnar can look at your name, and will say plainly if it holds nothing of the north.“ / „Rúnar getur litið á nafnið þitt og segir hreint út ef það ber ekkert norrænt með sér.“
+  Tlačítko `name_lore_add_btn`: „Segðu Rúnari norræna nafnið þitt“. Opraveno 2026-12-27 po slepé kontrole: „gefa einhverjum nafn“ znamená někoho
+  pojmenovat a „bera“ bez „með sér“ zůstává nedokončené (korpus „ber með sér“ 5604). Greynir bez nálezu.
 
 ## Pozadí čtení (owner k náhledu)
 - `.layer1`, `.layer2`: pryč `background:#0a0e18` i vnitřní okraj, text začíná na stejném levém okraji jako jinde (16 px na telefonu). Týž `.layer1` má
