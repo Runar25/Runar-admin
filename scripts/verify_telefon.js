@@ -244,8 +244,13 @@ const MERENI = `(() => {
         if (lb2.height < 120 || !obal.querySelector('.papir-text p.videt')) v.push('nota papír ' + pre + ' nerozvinula (výška ' + Math.round(lb2.height) + ')');
         if (Math.abs(pozn.getBoundingClientRect().top - poz0) > 0.5) v.push('rozvinutý papír ' + pre + ' posunul obsah pod sebou o ' + Math.round(pozn.getBoundingClientRect().top - poz0) + ' px');
         if (st.delka < 1 || au.paused) v.push('papír ' + pre + ': svíčka se nevytáhla nebo hlas nehraje (' + JSON.stringify(st) + ', paused ' + au.paused + ')');
-        au.currentTime = Math.max(0, au.duration - 0.3);   // délku nenačtené MP3 prohlížeč jen odhadne → čekat na skutečný konec
-        for (var k7 = 0; k7 < 80 && !au.ended; k7++) await sl(100);
+        // 2026-12-27: na zatíženém počítači Chrome po skoku uvízl (8 s přesně na místě skoku, push neprošel, samotná kontrola 2× v pořádku)
+        // → skok, po kterém se hlas nepohnul vůbec, jednou zopakovat; vada přehrávače se ukáže i podruhé.
+        for (var pokus = 0; pokus < 2 && !au.ended; pokus++) {
+          var cilS = Math.max(0, au.duration - 0.3 - pokus); if (pokus && au.currentTime > cilS + 1.05) break;
+          au.currentTime = cilS;   // délku nenačtené MP3 prohlížeč jen odhadne → čekat na skutečný konec
+          for (var k7 = 0; k7 < 80 && !au.ended; k7++) await sl(100);
+        }
         var dohral = au.ended, kde = au.currentTime;   // po zmizení svíčky se zvuk vrátí na začátek → konec číst hned
         await sl(3800);
         if (!dohral) v.push('papír ' + pre + ': hlas nedohrál (' + kde.toFixed(1) + ' z ' + au.duration.toFixed(1) + ' s)');
