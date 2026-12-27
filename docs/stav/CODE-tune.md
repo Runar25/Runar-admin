@@ -22,9 +22,9 @@
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-19** (2026-12-24, odolnost) Udělat druhou část zkoušky odolnosti, s přihlášeným účtem, na zkušební kopii databáze?
-- **T-26** (2026-12-27, server) Mám nasadit i ostatních 13 serverových funkcí, aby noční hlídání přestalo hlásit rozdíl? Chování se nezmění.
 
 ## Zodpovězeno
+- (2026-12-27) T-26: „ano, nasaď i těch 13 funkcí“ → nasazené a ověřené (DECISIONS 2026-12-27 (6)).
 - (2026-12-27) T-27: „kombinace 1 a 2. plus moje uprava“ → postavené (DECISIONS 2026-12-27 (4)); počkat, co řekne po vyzkoušení na starším iPhonu.
 - (2026-12-27) T-25: „ano, nasaď“ → nasazeno; T-16: „nech je tam ale priprav novy email“ → příjemci zůstali, text nový.
 - (2026-12-25) T-24: „dame jedna.“ → tlačítko runy dne roste málo (86 → 100 %), tak je v appce.
