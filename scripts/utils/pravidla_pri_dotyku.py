@@ -840,7 +840,8 @@ def samotest():
     # 2026-11-25 (audit pamětí): oblast „prompt a hlas“ ukazuje i dlouhé paměti (co-dela-cteni-silnym…) — i ty chce hook přečíst; test je
     # čte podle živé mapy, ať nezávisí na tom, kolik dlouhých položek oblast zrovna má.
     for _o in json.loads(cti(MAPA))['oblasti']:
-        if 'v2/runar-character.js' in _o['cesty']:
+        # 2026-12-27: i oblast „JS ve v2“ (po compactu z testu 5 se čte znovu) — tabulka souborů přerostla LIMIT o 19 znaků a shodila push
+        if 'v2/runar-character.js' in _o['cesty'] or 'v2/*.js' in _o['cesty']:
             for _nad, _t, _soubor, _a, _b in polozky(_o):
                 if len(_t) > LIMIT and _soubor and _soubor != 'RUNAR_DESIGN.md':
                     prepis(tu('Read', file_path=R + '/' + _soubor))
