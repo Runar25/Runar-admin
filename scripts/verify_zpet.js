@@ -127,6 +127,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     poj.krok('runa dne');
     await ev("showAppTab('runar'); 1"); await sleep(60); await klik('#rod-btn'); await az(`document.querySelectorAll('#rod-grid .rb').length === 25 && _rodStav === 'tah'`, 4000);
     rekni(await ev('activeAppTab') === 'runeday' && await ev(`document.querySelectorAll('#rod-grid .rb').length`) === 25 && await vidim('#rod-grid') && await vidim('#nav-back') && !await ev(`!!document.querySelector('.modal-overlay.open')`), 'tlačítko u Rúnara otevře tah runy dne na obrazovce, ne v okně');
+    await ev("_rodNacteno = ''; _rodPaint(); 1"); await sleep(60); rekni(await vidim('#rod-grid'), 'překreslení účtu rozdělaný tah runy dne nezahodí');   // dřív to útok zkoušel jen podle toho, jak rychle odpověděla databáze
     await ev("setLang('is'); 1"); await sleep(120); rekni(await ev(`document.querySelector('#rod-grid .rb:nth-child(3) .rb-n').textContent`) === 'Þurs' && await vidim('#rod-grid'), 'přepnutí jazyka uprostřed tahu přepíše jména run'); await ev("setLang('en'); 1"); await sleep(80);
     await zpetTelefonu(); rekni(await vidim('#rod-pane-btn') && !await vidim('#rod-grid') && !await vidim('#nav-back'), 'krok zpět z tahu runy dne vrátí na její úvod');
     await klik('#rod-pane-btn'); await az(`document.querySelectorAll('#rod-grid .rb').length === 25 && _rodStav === 'tah'`, 4000); await ev(`window.__odp = { error: 'server' }; 1`); await klik('#rod-grid .rb:nth-child(6)'); await sleep(120);

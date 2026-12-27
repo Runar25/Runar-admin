@@ -394,6 +394,7 @@ function setLang(l) {
   }
   if (document.getElementById('reader-rune-card').style.display !== 'none') buildGrid();
   if (typeof rodJazykMrizky === 'function') rodJazykMrizky();   // rozdělaný tah runy dne: jména run v novém jazyce
+  _mrizkyVejdi();   // islandsky je mřížka vyšší (význam pod jménem)
   // Refresh collection if open
   if (activeAppTab === 'collection') {
     loadCollection();

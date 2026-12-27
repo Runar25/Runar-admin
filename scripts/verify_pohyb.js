@@ -144,9 +144,13 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     // Mřížka podle výšky: starší iPhone v prohlížeči i z plochy, malý Android, nízké okno — tlačítko pod runami je vždy na obrazovce
     const mriz = []; for (const [w, h] of [[375, 553], [375, 647], [360, 560], [320, 454], [1280, 620]]) for (const j of ['en', 'is']) { await ev(`_rodNaStav('uvod'); 1`);   // změna velikosti ve stavu „tah“ mřížku přepočítá sama a chybu by zakryla
      
-      await cmd('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 1000 }); await ev(`setLang('${j}'); showAppTab('runeday'); rodMrizka(); _rodNaStav('tah'); 1`); await sleep(60);
+      await cmd('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 1000 }); await sleep(120); await ev(`setLang('${j}'); showAppTab('runeday'); rodMrizka(); _rodNaStav('tah'); 1`); await sleep(60);
       const m = await ev(`(() => { const b = document.getElementById('rod-random').getBoundingClientRect(), r = [...document.querySelectorAll('#rod-grid .rb')].map((e) => e.getBoundingClientRect()); return [Math.round(b.bottom), r.length, Math.round(document.querySelector('#rod-grid .rb-svg').getBoundingClientRect().height), Math.round(Math.max(...r.map((x) => x.bottom)) - b.top)]; })()`);
       if (m[0] > h || m[1] !== 25 || m[2] < 33 || (h > 600 && m[3] > 0)) mriz.push(w + '×' + h + ' ' + j + ' ' + m.join('/')); }
+    // přepnutí jazyka uprostřed tahu: islandská mřížka je vyšší a poslední řada nesmí zajet pod tlačítko
+    await ev(`_rodNaStav('uvod'); 1`); await cmd('Emulation.setDeviceMetricsOverride', { width: 390, height: 780, deviceScaleFactor: 1, mobile: true }); await sleep(120); await ev(`setLang('en'); rodMrizka(); _rodNaStav('tah'); setLang('is'); 1`); await sleep(60);
+    const pod = await ev(`Math.round(Math.max(...[...document.querySelectorAll('#rod-grid .rb')].map((e) => e.getBoundingClientRect().bottom)) - document.getElementById('rod-random').getBoundingClientRect().top)`);
+    if (pod > 0) mriz.push('po přepnutí do IS poslední řada ' + pod + ' px pod tlačítkem');
     await telefon(); await ev(`setLang('en'); _rodNaStav('uvod'); showAppTab('runar'); 1`); await sleep(60);
     rekni(!mriz.length, 'tah runy dne se vejde na starší iPhone, malý Android i do nízkého okna, „Let the runes decide“ je vždy vidět', mriz.join(' · '));
     await ev(`currentUser.email = ADMIN_EMAILS[0]; updateAuthUI(); updateTabVisibility(); 1`);

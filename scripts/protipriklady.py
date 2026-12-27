@@ -454,6 +454,7 @@ PRIPADY = [
  ('chyti', 'verify_pohyb.js', 'v2/runar-runa-dne.js', 'replace', "_rodVid('rod', true);", "_rodVid('rod', !_rodMa);"),   # tlačítko runy dne u Rúnara po vytažení zmizí (owner 2026-12-27 „chci ho zpět“)
  ('chyti', 'verify_pohyb.js', 'v2/runar-runa-dne.js', 'replace', "document.addEventListener('visibilitychange',", "void ('visibilitychange',"),   # po půlnoci platí včerejší „už taženo“
  ('chyti', 'verify_pohyb.js', 'v2/runar-runa-dne.js', 'replace', "  if (s === 'tah') mrizkaVejdi('rod-grid');", "  if (s === 'tah') void 0;"),   # tah se na starší iPhone nevejde
+ ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "  _mrizkyVejdi();   // islandsky", "  // islandsky"),   # po přepnutí jazyka uprostřed tahu zajede poslední řada run pod tlačítko
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "  _hintOtevrena = _hintOtevrena === k ? '' : k;", "  _hintOtevrena = '';"),   # „?“ po ťuknutí nic neřekne
  ('chyti', 'verify_pohyb.js', 'v2/runar-reading.js', 'replace', "'var(--pod-listou, 76px)'", "'50px'"),   # řada run ve výkladu pod řádkem se šipkou
  ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "  .nav-pripnuto .nav-okno{position:relative;", "  .nav-pripnuto .nav-okno{position:absolute;"),   # připnutá nabídka leží přes Rúnara
