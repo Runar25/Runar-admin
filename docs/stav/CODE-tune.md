@@ -12,10 +12,9 @@
 - **Nový vzhled** (DECISIONS 2026-12-26 (4), (5), 2026-12-27 (2), (7)): počkat, co owner řekne po vyzkoušení v telefonu (start, posun, ‹ BACK a krok zpět na iPhonu, „Aa“, deník, Kolekce a stojan run). Cormorant ve `v2/fonts/` zůstává kvůli generátoru karet a starým náhledům.
 - **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. `claude-proxy` a `elevenlabs-proxy` nasazené 2026-12-27; po prvním čtení a hlasu zkontrolovat log. Opravy pro CLAUDE.md jsou ve zprávě.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
-- E-mail testerům o nové adrese odeslal owner 2026-12-27; odkaz v něm jde přes stránku Googlu (přebalil ho konektor Gmailu, i bez `https://`). Dva krátké koncepty bez odkazu čekají (T-29).
-- **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): až owner spustí SQL stropů (T-30), pustit `scripts/utils/zkouska_odolnosti.js` po další noční záloze.
+- **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): stropy délky jsou v produkci od 2026-12-27 (ověřeno). Po noční záloze pustit `scripts/utils/zkouska_odolnosti.js` bez `--sql`, má projít.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-28 po 20:00 ověřit první večerní běh na GitHubu.
-- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004. W-17, W-18 a pozadí čtení (DECISIONS 2026-12-27 (11)) jdou ven 2026-12-28 večer.
+- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004, skutečný nový hlas zatím nikdo nepustil. Dávka 2026-12-28 = v1006 (W-17 až W-19); až bude živá, uzavřít hlášení 43d7e3f7 a a4dd832b.
 - Po prvním hlasu výkladu zkontrolovat log `elevenlabs-proxy` („voice timing: words … do not match“); do 2026-12-21 žádný nový hlas.
 
 ## Pozor na
@@ -24,10 +23,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **T-29** (2026-12-27, e-mail) Odešle owner dva krátké koncepty o odkazu přes Google?
-- **T-30** (2026-12-27, odolnost) Spustí owner `sql/2026-12-27_stropy_delky.sql`?
+- žádná
 
 ## Zodpovězeno
+- (2026-12-27) T-29 a T-30: „sql hotovo, emaily odeslany“ → ověřeno: 13 stropů platí, e-maily šly 8 lidem, nic se nevrátilo.
 - (2026-12-27) T-28: „spis … ano, ale … at toho zase neni extremne moc“ → jednou denně ve 20:00; T-19: „ano“ → hotovo.
 - (2026-12-27) T-26: „ano, nasaď i těch 13 funkcí“ → nasazené a ověřené (DECISIONS 2026-12-27 (6)).
 - (2026-12-27) T-27: „kombinace 1 a 2. plus moje uprava“ → postavené (DECISIONS 2026-12-27 (4)); počkat, co řekne po vyzkoušení na starším iPhonu.
