@@ -6,12 +6,12 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- v1006 (W-17 až W-19, pozadí čtení, tři islandské věty) jde ven 2026-12-28 ve 20:00 UTC. Z gitu prošla 2026-12-27 (EN 390, IS 360, EN 1280);
-  chybí „×“ u rozbaleného původu životní runy a pod zlatým tlačítkem prokukuje další (ví o tom CODE-tune). Po 20:00 projít živou verzi, i tyhle dvě věci.
+- v1007 (W-17 až W-19, pozadí čtení, tři islandské věty, „×“ a stín pod tlačítkem 51fc271) jde ven 2026-12-28 ve 20:00 UTC. Z gitu prošla
+  2026-12-27 EN 390 i IS 360, bez vady. Po 20:00 projít živou verzi.
 - Runes Collection, ‹ BACK a jednotný vzhled jsou naživo (v1000, DECISIONS 2026-12-27 (2)); appka i web přeměřené 2026-12-27, bez vady; ‹ BACK na telefonu ownera funguje.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
   Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.
-- 2026-12-28 po 3:30: v logu zálohy ověřit databázi (`sedmz.js`); konverzace novým kódem ostře prošly 2026-12-27 23:05.
+- 2026-12-28 po 3:30: v logu zálohy ověřit první noční běh se `sedmz.js`; celý běh databáze i konverzace novým kódem prošly 2026-12-27 (zkušebně).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd (2026-12-26 owner od Sigrún odpověď ještě nemá): až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
