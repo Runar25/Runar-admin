@@ -1,0 +1,22 @@
+{
+ "cas": "2026-12-27 20:59:33",
+ "pokus": "mimo: jazyková kontrola islandských textů appky, ne čtení",
+ "volani": 1,
+ "zamer": "rozhodne, jestli kontrola kalků najde starou větu settu það niður a stejnou vadu v dalších větách; když najde, opravíme i ty další a kontrola se pouští na každou novou větu, když nenajde, na takové obraty nestačí a rozhoduje korpus",
+ "co_vola": "is-gpt-check.py",
+ "lane": "CODE-web",
+ "session": "ffc81eb4-856f-41db-8425-8582391bda37",
+ "head": "c21ba74",
+ "prompt": "v5.60-kenaz-finished-readings",
+ "prikaz": "RUNAR_API_ANO=1 RUNAR_POKUS=\"mimo: jazyková kontrola islandských textů appky, ne čtení\" RUNAR_API_ZAMER=\"rozhodne, jestli kontrola kalků najde starou větu settu það niður a stejnou vadu v dalších větách; když najde, opravíme i ty další a kontrola se pouští na každou novou větu, když nenajde, na takové obraty nestačí a rozhoduje korpus\" python -X utf8 is-gpt-check.py C:/Users/zkuku/AppData/Local/Temp/claude/s/244558163751/scratchpad/is4.txt; cat -n C:/Users/zkuku/AppData/Local/Temp/claude/s/244558163751/scratchpad/is4.txt",
+ "skripty": [
+  {
+   "cesta": "is-gpt-check.py",
+   "sha1": "ed414cb532ad"
+  }
+ ],
+ "ulohy": {},
+ "slova_ok": "",
+ "zdroj_ok": "",
+ "_co": "Zapsal hlídač API (hooks/claude/runar-api-guard.py) při puštění volání. Výsledky leží tam, kam je skript uložil (úlohy / složka pokusu)."
+}
