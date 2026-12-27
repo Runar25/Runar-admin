@@ -13,7 +13,7 @@
 #   záloha přepisu  — bez přepisu nespadne
 # Testovací session nechá v ~/.claude/tree-guard markery — na konci se smažou.
 #   python -X utf8 scripts/verify_hooky_claude.py      · --test = kontrola sama sebe (rozbitý hook musí padnout)
-import json, os, subprocess, sys, tempfile, glob, shutil
+import ast, json, os, re, subprocess, sys, tempfile, glob, shutil
 
 R = (os.environ.get('RUNAR_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')).replace('\\', '/')
 SID = 'verify-hooky-test'
@@ -79,7 +79,9 @@ def over(d):
         oenv = dict(os.environ, RUNAR_LANE_DIR=tmpl, RUNAR_ROOT=R)
         # 2026-12-01 (CODE-tune): nejnovější commit do SYSTÉMOVÉ cesty (ne jen CLAUDE.md) — „viděno“ = jeho rodič, takže výpis nese právě jeden
         # commit. S posledním commitem CLAUDE.md (166c7de) a desítkami systémových commitů po něm narazil výpis na STROP dřív, než k němu došel.
-        sysc = subprocess.run(['git', 'log', '-1', '--no-merges', '--format=%h\t%an', '--', 'CLAUDE.md', 'hooks', 'memory', 'RUNAR_DECISIONS.md'], cwd=R, capture_output=True, text=True,
+        # 2026-12-27: cesty se čtou z hooku (SYSTEM), ne z opisu — commit jen do docs/projekt-mapa.md hook hlásil a test ho neznal
+        cesty = ast.literal_eval(re.search(r'^SYSTEM = (\[.*?\])', open(os.path.join(R, 'hooks/claude/runar-oznameni.py'), encoding='utf-8').read(), re.S | re.M).group(1))
+        sysc = subprocess.run(['git', 'log', '-1', '--no-merges', '--format=%h\t%an', '--', *cesty], cwd=R, capture_output=True, text=True,
                               encoding='utf-8').stdout.strip().split('\t')
         if len(sysc) == 2:
             hsys, autor = sysc

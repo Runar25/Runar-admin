@@ -134,6 +134,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
       await new Promise((r) => setTimeout(r, DELAY_TOAST_IN + 200)); const v = [g.classList.contains('show'), g.scrollWidth <= g.clientWidth + 1, !document.getElementById('ui-brand').getClientRects().length]; await new Promise((r) => setTimeout(r, DURATION_TOAST + 900 - DELAY_TOAST_IN)); v.push(!!document.getElementById('ui-brand').getClientRects().length); return v; })()`);
     rekni(pozdrav.every(Boolean), 'islandský pozdrav se na 360 px ukáže celý místo nápisu RÚNAR, ten se pak vrátí', JSON.stringify(pozdrav));
     await ev(`setLang('en'); _rodUkaz('Kenaz', ${JSON.stringify(TEXT)}, 'en'); 1`);
+    await ev(`_rodPaint(); 1`);   // překreslení účtu po vytažení: tady tlačítko dřív mizelo
     rekni(!!await stred('#rod-btn'), 'tlačítko runy dne zůstává u Rúnara i po vytažení');
     // Appka otevřená přes půlnoc: ráno platí nový den, ne včerejší „už taženo“ (owner 2026-12-27: „já právě denní runu taženou neměl a byla schovaná“)
     const rano = await ev(`(async () => { const smi = _rodSmi, dnes = _rodDnes, od = sb.from; let den = '2026-12-26'; _rodSmi = () => true; _rodDnes = () => den;

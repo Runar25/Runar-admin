@@ -67,7 +67,6 @@
 // VLASTNÍ .aa-btn .aa-okno .aa-pata — velikost a řádkování textu ke čtení (owner 2026-12-26: „bude potreba mit moznost volit velikost pisma“)
 // VLASTNÍ .hloub — stav <nav>: člověk je hlouběji než na obrazovce samé, stojí tu ‹ BACK (2026-12-27)
 // VLASTNÍ .coll-ote .coll-otazka — Kolekce: runa otevřená přes celou obrazovku telefonu; poslední odstavec textu runy je otázka (2026-12-27)
-// VLASTNÍ .stisk — krátká odezva na ťuknutí na „?“ (na dotyku hover není; hlášení c7ca6a41)
 // VLASTNÍ .strana .strana-nazev .help-hero .help-rune .help-title .help-sub .help-section .help-section-label .help-block .help-block-title .help-block-body .contact-card .contact-card-lbl .contact-card-text — nápověda a zásady: lišta a text jako appka; do 2026-12-27 dvě kopie v těch stránkách
 // VLASTNÍ .coll-dve — Kolekce od 1000 px: mřížka run vlevo, vysvětlení vpravo (owner 2026-12-26, W-12)
 // VLASTNÍ .zdravi — po dobu pozdravu mu nápis RÚNAR v liště uvolní místo (2026-12-26)
@@ -115,7 +114,8 @@ function zkontrolujCekani(soubory, vyjimky) {   // soubory: [[jméno, zdroj]]
 
 function soupis() {
   const radky = [];
-  for (const l of fs.readFileSync(__filename, 'utf8').split('\n')) { if (/^\s*\/\//.test(l)) radky.push(l); else if (radky.length) break; }
+  for (const l of fs.readFileSync(__filename, 'utf8').split(/\r?\n/)) {   // \r: v kopii s CRLF se řádek VLASTNÍ nepoznal a push spadl, doma prošel (2026-12-27)
+    if (/^\s*\/\//.test(l)) radky.push(l); else if (radky.length) break; }
   const komp = new Set(), vlastni = new Map();
   let vTabulce = false;
   for (const l of radky) {
