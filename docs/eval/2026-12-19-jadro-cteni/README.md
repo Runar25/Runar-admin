@@ -896,3 +896,14 @@ Owner: *„porovnej s gemini kritikou. co z toho vypliva?“* Gemini: `../2026-1
 **Co Gemini i já jsme minuli:** karta výkladů už má ✅ řádek: *Sphere = which event and tension of that essence the reading goes through.* (H240). Návrh 74 nebyl potřeba. A sféra je i to, kam vede zvolená oblast života (karta výkladů, *sphere of the centre rune*), to 74 vypustil.
 
 **Návrh V-75:** *Sphere = which event and tension of the rune's essence the reading goes through.* — jediná definice, v kartě sfér místo *one event between the forces*; *event* = část jádra (H261–H266).
+
+## 54. Gemini k definici 75 (2026-12-27)
+
+Owner: *„gemini doplnuje. co ty na to?“* Gemini: `../2026-11-26-v4-sfery/konzultace/zdroj-gemini-k-definici-75-kenaz-2026-12-27.md`.
+
+- *event* = principy jádra: **přijímám**. Sedí na síly v hesle 3.1–3.3 (V1→M1, V2→M2, V3→M3, V4→M4, V5→M5, V6→M6): S1 M1, M2, M4 · S2 M3, M5 · S3 M1, M6. M7 je společný. Nic nového se nepíše.
+- stín v definici: **přijímám**, druhou větou.
+- srovnat všechna místa: **přijímám** pro hlavičku karty a řádky „sphere“ a „name of a sphere“. Řádek „image“ (*sets the event of the sphere*) s novou definicí sedí, neměnit.
+- navíc ode mne: řádky *Situation* v hesle 3.1–3.3 (🔶) by byly druhý popis sféry, po ano odejdou.
+
+**V-76** *Sphere = which event and tension of the rune's essence the reading goes through. Each sphere also has its own shadow.* **V-72** beze změny.
