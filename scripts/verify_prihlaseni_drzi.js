@@ -79,7 +79,7 @@ const DVOJE = (h) => [{ name: 'Access-Control-Allow-Origin', value: h }, { name:
     await c('Page.navigate', { url: ZAKLAD });
     const ev = async (e) => { const r = await c('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); return r.exceptionDetails ? { EXC: r.exceptionDetails.exception && r.exceptionDetails.exception.description } : r.result && r.result.value; };
     const STAV = `(() => { const vid = (i) => { const e = document.getElementById(i); return !!e && !e.hidden && getComputedStyle(e).display !== 'none'; };
-      const uvod = document.documentElement.classList.contains('uvod'); if (typeof currentUser === 'undefined' || typeof userGender === 'undefined') return { uvod };   // kód ještě nedorazil
+      const uvod = document.documentElement.classList.contains('uvod'); if (typeof currentUser === 'undefined' || typeof userGender === 'undefined' || (uvod && document.readyState !== 'complete')) return { uvod };   // kód ještě nedorazil nebo appka pod Rúnarem teprve startuje (pod zátěží i po 2 s; 2026-12-27). Co je vidět od odkrytí, drží lista
       return { uvod, user: !!currentUser, klic: Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)), prihlasit: vid('auth-action-btn'),
         jmeno: document.getElementById('auth-user-label').textContent, profil: profileLoaded, lang: lang, rod: userGender, runaDne: vid('rod'), wts: vid('wts-modal') && document.getElementById('wts-modal').classList.contains('open'),
         nula: vid('free-user-banner'), byl: window.__byl, lista: window.__lista, pamet: !!localStorage.getItem('runar_ucet'), wtsPod: window.__wtsPod, odkryto: window.__odkryto, posun: +window.__posun.toFixed(4) }; })()`;
@@ -130,7 +130,7 @@ const DVOJE = (h) => [{ name: 'Access-Control-Allow-Origin', value: h }, { name:
   ok('(I) druhé otevření, obnova 4 s: jméno, počet čtení a runa dne od první chvíle, nic se nezmění ani neposune', i.lista.length === 1 && /^Bjorn \| \d+ \| runa dne/.test(i.lista[0]) && i.profil && i.posun < 0.01, i);
   ok('(J) po obnovení stránky klidný úvod (kratší než celý) a lišta také bez změny', j.byl && j.lista.length === 1 && j.odkryto < i.odkryto - 1000, { obnova: j.odkryto, cely: i.odkryto, lista: j.lista });
   ok('(K) ťuknutí úvod zkrátí', k.odkryto < i.odkryto - 800, { tuk: k.odkryto, cely: i.odkryto });
-  ok('(G) návštěvník: napřed jen Rúnar, pak appka se SIGN IN; „Where to start“ až po odkrytí', g[1].byl && !g[1].wtsPod && !g[1].uvod && g[1].prihlasit && !g[1].user && g[1].wts && g[1].odkryto >= 2500 && g[1].odkryto <= 8000, g);
+  ok('(G) návštěvník: napřed jen Rúnar, pak appka se SIGN IN; „Where to start“ až po odkrytí', g[1].byl && !g[1].wtsPod && !g[1].uvod && g[1].prihlasit && !g[1].user && g[1].wts && g[1].odkryto >= 2500 && g[1].odkryto <= 11000, g);   // přesný čas měří (A) samo; tady běží devět stránek naráz, mez = strop úvodu 9 s a rezerva (2026-12-27)
   const maj = await G.ev(`(async () => { const n = window.__maj.length;
     window.dispatchEvent(new ErrorEvent('error', { message: 'zkouska kontroly', filename: location.origin + '/runar-app.js', lineno: 7 }));
     window.dispatchEvent(new ErrorEvent('error', { message: 'cizi', filename: 'https://cizi.example/x.js', lineno: 7 }));
