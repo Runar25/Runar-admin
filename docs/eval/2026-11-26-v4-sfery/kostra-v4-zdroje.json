@@ -3564,6 +3564,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H268": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-27 v session 009e0353: celá zpráva je citovaná věta, odpověď na otázku, jestli je „jako kámen“ v první větě v pořádku.",
+   "otazka": "Is like a stone in the first sentence of the boot reading fine?",
+   "vyklad": "Decision: it is fine; the first sentence stays.",
+   "vaha": "fixed",
+   "jednorazove": "potvrzení jedné věty vzorového čtení Kenazu, ne pravidlo karty; zapsáno v docs/runy/kenaz.zkouseno.md #245",
+   "puvod": {
+    "otisk": "2be6a6e062d7",
+    "kde": [
+     "Gemini „Sféry runového výkladu“ výměna 26"
+    ],
+    "nejnizsi_shoda": 0.43,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }
