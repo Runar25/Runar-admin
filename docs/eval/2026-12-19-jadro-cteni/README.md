@@ -748,3 +748,5 @@ Zdroj: [`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-na-cem-stoji-kenaz-2026-
 **Závěr.** Jádro Kenazu je zapsané a schválené (oddíl 2), jen se tak nejmenuje; slovo „jádro“ nese v systému jinou věc. Proti čtyřem částem od Gemini: co dělá = hotovo, dar = neseno M3 a M5 (samostatný řádek nenavrhuju), stín a čím není = návrhy. Otázka 53 stažena (byla by druhá definice vedle oddílu 2); tvrzení v §40 „chybí nám“ platí jen pro jednu větu, ne pro jádro.
 
 **V-54:** *The core of a rune says what the rune does in a life, what its other side is, and what it is not. It has no images. A sphere chooses which part of it a reading goes through.*
+
+**Dohledáno po zápisu:** 15. 12. (DECISIONS 2026-12-15 (4)) owner schválil, že pole jádro, stín a hranice nese heslo runy, ne nové místo. 22. 12. (H224) ale napsal *„jadro kde jsou sfery a napeti jako zdroj“*, tedy se sférami. K V-54 proto položeno upřesnění: celé heslo je ta databáze, jádro je jeho část společná všem třem sférám; sféry a napětí stojí pod ní. Čeká na ownera.
