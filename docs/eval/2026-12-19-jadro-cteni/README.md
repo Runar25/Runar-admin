@@ -867,3 +867,17 @@ Owner: *„odpovidaji vety sfere a jejim obrazum?“* a text od Gemini (`../2026
 - Gemini má pravdu: *real size* patří jen k napětí a, a vypadlo *one thing* (V1, M1). U hrnku přehání: ✦ *A weak spot is not yet a break* o velikosti je.
 - 72 ověřeno proti stínu 3.1 a oddílu 5: sedí. Pochodeň nenese 72, nese ji napětí b.
 - Nový návrh **V-73** místo V-71: *One thing that was there all along is seen as it is, wanted or not, and it cannot be unseen.* Slabina: *as it is* je obecnější než *real size*.
+
+## 52. Sféra bez vlastní věty (2026-12-27)
+
+Owner: *„nejde to jeste jinak a lepe? je to takove opravovani, ale me se zda ze to ma byt vymyslene lepe … navrhni. porovnej s gemini.“* Gemini: `../2026-11-26-v4-sfery/konzultace/zdroj-gemini-sfera-bez-vety-kenaz-2026-12-27.md`.
+
+**Chyba v mém postupu:** psal jsem pro sféru vlastní větu a tu jsem ohýbal podle obrazů. Schválené řádky to nechtějí: jméno sféry je jen jméno a text se píše z podstaty celé runy, sféra jen vybírá napětí (H240); jádro runy je společné všem sférám (H261–H266). Řádek karty „sphere“ (*one event between the forces*) je 🔶.
+
+**Návrh V-74** (místo V-71 a V-73): *A sphere is a named group of tensions of one rune. It has no sentence of its own: a text is written from the core of the rune, and each image carries one of the sphere's tensions.* Kenaz: What the Light Shows 3.1a, b · Taking Shape 3.2a, b · Keeping the Flame 3.3a–e. Řetěz: jádro → sféra → napětí → obraz → čtení.
+
+**Zkouška na 11 zapnutých obrazech v2:** 9 nese napětí (pochodeň 3.1b, písek a bota 3.1a, lžíce 3.2b, tužka 3.2a, mokré poleno 3.3e, konvice 3.3c, oheň 3.3b, plamen 3.3d). Bez napětí: hrnek (S1) a poslední naplavené dřevo (S3).
+
+**Proti Gemini:** shoda v příčině. Cesta 1 (obecnější věta) je další věta k ladění. Cesta 2 (vyřadit pochodeň a židli) ohýbá obrazy podle věty; pochodeň nese schválené 3.1b. U židle má pravdu, že ve v2 není a porotci ji četli jako Othilu. Cesta 3 (dva směry) zdvojuje napětí a.
+
+**Slabiny:** sféru nepopisuje žádná věta; neříká, jak najít sféry u nové runy (zkusit na Hagalazu). **Dál po ano:** napětí pro hrnek a dřevo, kontrola, která obraz bez napětí ohlásí.
