@@ -708,3 +708,26 @@ Navržené znění (po druhém kole změněno „to people“ na „in life / ab
 Meze: zamítnuté jsou jen scénky, takže u řádků 2 a 4 není ukázáno, že něco špatného chytí; pět Zrcadel nemá čtení; jeden čtenář na kolo. Řádek 3 zužuje jeho „konkrétní životní situace“ (H219) na scénku s postavami — čtení je moje, potřebuje jeho ano.
 
 **Po H256 (26. 12.):** V-48 stažena, nové znění řádků se nepotvrzuje; definicí Zrcadla je karta `zrcadlo.md`. Dvě drobnosti z karty (stejný pohyb a jedna tichá cena; každé čtení své Zrcadlo) má owner od CODE-read.
+
+## 40. Jádro a sféry Kenazu: návrh od Gemini proti zapsanému (H261, 2026-12-27)
+
+Zdroj: [`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-jadro-sfery-kenaz-2026-12-27.md`](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-jadro-sfery-kenaz-2026-12-27.md).
+Porovnáno s heslem [`../../runy/kenaz.md`](../../runy/kenaz.md) (oddíly 2, 3, 4, 5, 8.3).
+
+**Tři úrovně.** Jádro runy (jedno) · sféra (tři) · část čtení (druhá věta, stejná pro všechny runy). B je ukázka na průsečíku S1 a druhé věty.
+
+| řádek Gemini | zapsáno | nález |
+|---|---|---|
+| jádro: podstata | M1–M7 ✅ (H182); schválená jedna věta není (8.3 „None yet“) | **chybí nám**; jeho věta vypouští M1 (dosáhne jen kousek, hranice se Sowilo), M5 (dá se s tím pracovat) a M7 (co s tím teď) |
+| sféra: o čem je | událost a situace 🔶 | chybí schválená věta; S1 od Gemini vypouští „nejde to vzít zpět“ a vychází z obrazu boty (skutečná velikost); S3 zužuje na jasnost a porozumění, zápis nese i růst a to, co člověk drží |
+| napětí | ✅ 3.1a, b · 3.2a, b · 3.3a–d (H182, H206, H215), 3.3e 🔶 | **neberat**: S1 nahrazuje dvě schválená jedním, S3 není žádné z pěti (chybí běžící b oheň na pláži a c konvice), S2 = 3.2b, chybí 3.2a |
+| pojistka S1 „ne říct × zamlčet (Ansuz)“ | 3.1b „říct, co bylo vidět × mlčet a vídat to“ ✅ (H206) | **rozpor**: zakázala by schválené napětí a pochodeň, kterou sám uvádí jako oporu |
+| tichá cena | stíny 🔶 a oddíl 5 🔶 | S1 a S2 sedí; S3 přidává „udržování se změní v povinnost“, nové; chybí „hlídat jedno a neprovozovat nic jiného“ |
+| pojistka po sférách | jen po runě (tabulka „beside the runes it is mistaken for“: Sowilo, Dagaz, Ansuz, Ingwaz) | **chybí nám**; Berkana v tabulce není („nic nového nevzniká“) |
+| názvy sfér jen štítky | H240 ✅ | už zapsáno |
+| obecný text bez *light, flame, warmth* | nejvýš v jedné větě skupiny (oddíl 4) | Gemini je přísnější, neberat |
+
+Gemini sám píše, že S3 z repa neměl; schválená napětí v jeho tabulce nejsou u žádné sféry.
+
+**Návrh jádra (V-53)**, složený jen z M1–M6: *Kenaz reaches only a little way: something that was there all along gets its outline. Once seen, it cannot be unseen; it can be worked, and it lasts only while it is fed.*
+Po „ano“ stejně po jedné sféře (věta + čím není), napětí zůstávají.

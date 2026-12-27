@@ -53,7 +53,7 @@
 | 15b | spheres of 25 runes: go through the map from Gemini (68) against the rune descriptions and fix overlaps | H124, [`../retezec-gemini.md`](../retezec-gemini.md) section 5 |
 | 37 | **spheres and layers of Isa, Raidho, Gebo, Hagalaz** — to approve; then images by the system | this card |
 | 54 | **the passed-on light does not belong in Keeping the Flame:** the other images are joined by "something needs a hand, will someone come?", this one is about giving and not losing. Proposal: a sphere of its own | [`../retezec-gemini.md`](../retezec-gemini.md) section 14 |
-
+| 89 | **one sentence for the core of a rune and for each sphere, with what each is not** (H261): the Kenaz entry has principles M1–M7, approved tensions and shadows, but no approved sentence; Gemini's draft checked in [lab §40](../../2026-12-19-jadro-cteni/README.md) | H261 |
 ### Waiting ideas
 | no. | idea | from | how to test it |
 |---|---|---|---|

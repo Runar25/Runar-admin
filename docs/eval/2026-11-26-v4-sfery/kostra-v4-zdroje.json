@@ -3454,6 +3454,23 @@
      "nejistota"
     ]
    }
+  },
+  "H261": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-27 v session 009e0353, přečtená celá, s vloženým textem Gemini.",
+   "otazka": "Jádro Kenazu jednou větou předloženo jako otázka 53; „znění druhé věty je dobré“ se jako definice do karty nezapisuje, dokud nesedí i na S2 a S3.",
+   "vyklad": "The wording of sentence 2 is good, but what was tuned is one sentence for one sphere, so it may not belong into a definition. Gemini set out a core of Kenaz and three spheres (essence, tension, quiet cost, support, what it is not). Check it against the record; this level may be missing from the design.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "01c4d623223d",
+    "kde": [
+     "2026-12-27 13:10 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }
