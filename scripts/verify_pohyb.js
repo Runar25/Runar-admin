@@ -142,7 +142,8 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
       document.getElementById('rod-btn').click(); await new Promise((r) => setTimeout(r, 120)); const v = [vecer, po, activeAppTab, _rodStav]; _rodNaStav('uvod'); showAppTab('runar'); _rodSmi = smi; _rodDnes = dnes; sb.from = od; return v.join(); })()`);
     rekni(rano === 'true,false,runeday,tah', 'appka otevřená přes půlnoc ráno nabídne novou runu dne a tlačítko vede rovnou k tahu', rano);
     // Mřížka podle výšky: starší iPhone v prohlížeči i z plochy, malý Android, nízké okno — tlačítko pod runami je vždy na obrazovce
-    const mriz = []; for (const [w, h] of [[375, 553], [375, 647], [360, 560], [320, 454], [1280, 620]]) for (const j of ['en', 'is']) {
+    const mriz = []; for (const [w, h] of [[375, 553], [375, 647], [360, 560], [320, 454], [1280, 620]]) for (const j of ['en', 'is']) { await ev(`_rodNaStav('uvod'); 1`);   // změna velikosti ve stavu „tah“ mřížku přepočítá sama a chybu by zakryla
+     
       await cmd('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 1000 }); await ev(`setLang('${j}'); showAppTab('runeday'); rodMrizka(); _rodNaStav('tah'); 1`); await sleep(60);
       const m = await ev(`(() => { const b = document.getElementById('rod-random').getBoundingClientRect(), r = [...document.querySelectorAll('#rod-grid .rb')].map((e) => e.getBoundingClientRect()); return [Math.round(b.bottom), r.length, Math.round(document.querySelector('#rod-grid .rb-svg').getBoundingClientRect().height), Math.round(Math.max(...r.map((x) => x.bottom)) - b.top)]; })()`);
       if (m[0] > h || m[1] !== 25 || m[2] < 33 || (h > 600 && m[3] > 0)) mriz.push(w + '×' + h + ' ' + j + ' ' + m.join('/')); }

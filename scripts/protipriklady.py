@@ -344,9 +344,9 @@ PRIPADY = [
  ('chyti', 'verify_jazyk_parametr.js', 'v2/runar-character.js', 'replace', "return rk(r, lang).split(", "return rk(r).split("),
  ('obchazka', 'verify_jazyk_parametr.js', 'v2/runar-utils.js', 'replace', "function rn(r, l)  { return (l || lang) === 'is'", "function rn(r, l)  { return lang === 'is'"),
  # 2026-10-12 (CODE-tune): nápovědy pod „+“ — 2026-10-10 je úklid smazal jako mrtvé a „+“ ukazoval holý klíč „area_hint“.
- ('chyti', 'verify_citelnost.js', 'v2/runar-translations.js', 'replace', "    seek_hint:        'This shapes how the reading ends.',", ''),   # 2026-11-01: nové znění (DECISIONS 2026-11-01 (4))
+ ('chyti', 'verify_citelnost.js', 'v2/runar-translations.js', 'replace', "    seek_hint:        'shapes the ending',", ''),   # 2026-11-01: nové znění (DECISIONS 2026-11-01 (4))
  # 2026-10-12 (CODE-tune): „+“ s upozorněním u otázky (DECISIONS 2026-10-12 (7)) zmizí z popisku — (G) to musí poznat.
- ('chyti', 'verify_citelnost.js', 'v2/runar-app.js', 'replace', "qlbl.innerHTML = _tgl('qpriv', t('q_lbl') + ' <span class=\"opt\">'+t('opt')+'</span>');", "qlbl.innerHTML = t('q_lbl') + ' <span class=\"opt\">'+t('opt')+'</span>';"),   # 2026-10-20: nový tvar řádku (ab0cf88)
+ ('chyti', 'verify_citelnost.js', 'v2/runar-app.js', 'replace', "qlbl.innerHTML = _tgl('qpriv', t('q_lbl'), ' <span class=\"opt\">'+t('opt')+'</span>');", "qlbl.innerHTML = t('q_lbl') + ' <span class=\"opt\">'+t('opt')+'</span>';"),   # 2026-10-20: nový tvar řádku (ab0cf88)
  # 2026-10-12 (CODE-tune): práh (A) 4,5 : 1 — „(OPTIONAL)“ zpátky na průhlednost 0,45 (3,12 : 1) musí shodit kontrolu.
  ('chyti', 'verify_citelnost.js', 'v2/runar-reader.css', 'replace', '.opt{opacity:0.65;', '.opt{opacity:0.45;'),
  # 2026-10-12 (CODE-tune): ㊽ (H) — brána souhlasu u otázky obejitá ve čtení a v Asku (DECISIONS 2026-10-12 (7)).
