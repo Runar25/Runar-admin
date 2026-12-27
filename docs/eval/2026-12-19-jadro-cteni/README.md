@@ -851,3 +851,19 @@ Owner: *„Ano, první sféru“*. Dnes v hesle 3.1 (neschváleno): *Event: the 
 ## 50. Které čtení o botě je vzorové (2026-12-27)
 
 Owner k §49: *„uz v prvni vete reknes ze neco o velikosti! tlaci to jako kamen. ted nechapu … jak presne bylo vzorove cteni?“*. V §49 jsem ukázal čtení z appky se starou druhou větou, ne to, které se dnes ladilo. Vzorové celé čtení teď stojí na jednom místě: záznam pokusů #245. Heslo 8.4 drží jen jednotlivé věty, celé čtení nikde nestálo, proto se sáhlo po appce. „Jako kámen“ v první větě říká, jak velké to je na noze, ne co to je; co to je, přijde ve třetí větě. Čeká, jestli mu to tak sedí.
+
+## 51. Sedí věty 71 a 72 na sféru a její obrazy? (2026-12-27)
+
+Owner: *„odpovidaji vety sfere a jejim obrazum?“* a text od Gemini (`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-sfera-s1-kenaz-2026-12-27.md`). Zkoušeno na čtyřech obrazech S1 zapnutých v appce (pochodeň K09, hrnek K21, písek K27, bota K29) a na schváleném K13 (prázdná židle).
+
+| obraz | 71 *seen at its real size* | Gemini *comes into view* | 73 *seen as it is* |
+|---|---|---|---|
+| bota K29 | sedí | slabě (zmizí velikost) | sedí |
+| písek K27 | sedí | slabě | sedí |
+| hrnek K21 | napůl (velikost říká až ✦) | sedí | sedí |
+| pochodeň K09 | nesedí | sedí | sedí |
+| židle K13 | nesedí | sedí | sedí |
+
+- Gemini má pravdu: *real size* patří jen k napětí a, a vypadlo *one thing* (V1, M1). U hrnku přehání: ✦ *A weak spot is not yet a break* o velikosti je.
+- 72 ověřeno proti stínu 3.1 a oddílu 5: sedí. Pochodeň nenese 72, nese ji napětí b.
+- Nový návrh **V-73** místo V-71: *One thing that was there all along is seen as it is, wanted or not, and it cannot be unseen.* Slabina: *as it is* je obecnější než *real size*.
