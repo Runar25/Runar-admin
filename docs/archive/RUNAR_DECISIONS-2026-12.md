@@ -1325,3 +1325,29 @@
 
 ---
 
+## 2026-12-23 (1) — Appku na Cloudflare nahrává GitHub Actions po každé změně, ne počítač ownera
+
+- **Rozhodl:** owner 2026-12-23 (rozhodnutí): *„ano, priprav automaticke nahravani na cloudflare“*; podobu zvolil CODE-tune.
+- **Co:** změna `v2/` nebo `hosting/` na `main` → balíček z gitu, zkouška bez nahrání, nahrání, pak porovnání každého souboru na adrese s gitem. Neshoda nebo chyba = červený běh a e-mail od GitHubu.
+- **Proč:** `cf deploy` s kódem 0 neříká, co lidé dostanou (§19); nahrávání z počítače by stálo na širokém přihlášení `cf`, které se po přechodu ruší. Klíč umí jen Workers a dostane ho jediný krok.
+- **Hranice:** dokud klíč `CLOUDFLARE_API_TOKEN` v GitHubu není, běh jen varuje a nenahraje nic; po prvním úspěšném běhu se z varování stane chyba. U soukromého repa se běhy počítají do 2 000 minut měsíčně.
+- **Nosič:** `.github/workflows/appka-cloudflare.yml` · `scripts/appka_nasad.py --over`.
+- Affected doc(s): `RUNAR_BACKLOG.md` („Plán infrastruktury před spuštěním“) · `docs/stav/CODE-tune.md`
+
+## 2026-12-23 (2) — Kenaz zatím z hotových textů, cílem zůstává model (v5.60); obraz čáry vypnutý
+
+- **Rozhodl:** owner 2026-12-23 (rozhodnutí, H238): *„17. bez obrazu. 18. zatim jdeme staticky, at muzeme dokoncit kenaz, ale ultimatne to bude na modelu.“*
+- **Co:** `SFERY_VETY.Kenaz` nese jedenáct celých čtení i s ✦ a model je vrací slovo od slova. Věta 2 losuje ze čtyř míst, jméno runy je nejvýš na jednom. K47 v `IMG_VYPNUTE` (mění D 2026-12-03 (4)). Plán vět ze zdrojů (v5.39–v5.59) z kódu pryč.
+- **Hranice:** jen EN bez vlastní otázky tazatele; islandsky a s otázkou dosavadní cesta. Oblast, hledání, záměr a jméno člověka text nemění. Doslovnost na produkčním modelu nezměřená (podagent 4/4).
+- **Nosič:** `scripts/verify_image_pin.js` (oddíl 7) a útoky v `scripts/protipriklady.py` · slepé čtení vět `scripts/verify_obrazy_navrh.js`.
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md`, `docs/runy/kenaz.md` — v témže commitu.
+
+## 2026-12-23 (3) — Hlavní adresa appky je app.therunekeeper.com; stará na ni přesměruje
+
+- **Rozhodl:** owner 2026-12-23 (rozhodnutí, T-15): *„ano, přepni hlavní adresu na app.therunekeeper.com“*; podobu přesměrování zvolil CODE-tune.
+- **Co:** `v2/runar-adresa.js`, první skript každé stránky, na staré adrese přejde na novou i s `#kort`, `?rod`, `?src`. Čeká-li přihlášenému neuložené čtení, Ask nebo hlášení, stará appka ho napřed odešle. Upozornění na runu dne ze staré adresy se zruší, jinak by po zapnutí na nové chodilo dvakrát. Mění (5) z 2026-12-22: `noindex` pro `app.` pryč.
+- **Proč skript:** GitHub Pages neumí přesměrovat na serveru; ostatní soubory tam zůstávají, web z nich bere písma, styly a config.
+- **Hranice:** nová adresa = nové přihlášení a nová ikona na ploše. GitHub Pages a veřejné repo vypnout až po přesunu webu.
+- **Nosič:** `v2/runar-adresa.js` · dostupnost nové adresy hlídá `ops-watch`.
+- Affected doc(s): `CLAUDE.md`, `RUNAR_PRIVACY.md`, `docs/projekt-mapa.md`, `RUNAR_BACKLOG.md` (krok 8) — v témže commitu.
+
