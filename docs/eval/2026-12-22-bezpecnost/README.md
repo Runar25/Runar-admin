@@ -23,7 +23,7 @@
 | — | 2 ochrany | — | 6 kontrol zeleně: `verify_mapa_ochran` (15 funkcí, 8 módů, 90 ochran v kódu i mapě), `verify_write_surface`, `verify_nic_pred_prihlasenim` (žádná práce před bránou identity), `verify_admin_emails`, `verify_edge_imports` (verze připnuté), `verify_bez_storage`. | ✅ |
 | — | 3 klient | — | Čtení se vykresluje přes `textContent` (runar-reading.js), ne innerHTML; jinde `escapeHtml` (úplný: & < > " '), deník explicitně escapuje (runar-journal.js:220). Model-output ani jméno nejdou do stránky neescapované. | ✅ |
 
-| 1 | 2 ochrany | vysoká | Přihlášený dostal od `claude-proxy` odpověď modelu na vlastní text zdarma a dokola: zápisem, na kterém skládání promptu spadlo, prázdnou životní runou a Askem se stejným číslem. | ✅ opraveno 2026-12-27, hlídá `verify_server_podvrh.js` |
+| 1 | 2 ochrany | vysoká | Přihlášený dostal od `claude-proxy` odpověď modelu na vlastní text zdarma a dokola: zápisem, na kterém skládání promptu spadlo, prázdnou životní runou a Askem se stejným číslem. | ✅ opraveno 2026-12-27, hlídá `scripts/verify_server_podvrh.js` |
 | 2 | 6 funkce | střední | `redeem-code`: strop pokusů stál na adrese z hlavičky, kterou si klient napíše sám. | ✅ opraveno 2026-12-27 (strop na účet) |
 | 3 | 4 databáze | střední | Texty z prohlížeče bez stropu délky (jméno o milionu znaků prošlo). | `sql/2026-12-27_stropy_delky.sql`, spouští owner |
 

@@ -13,7 +13,7 @@
 - **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. `claude-proxy` a `elevenlabs-proxy` nasazené 2026-12-27; po prvním čtení a hlasu zkontrolovat log. Opravy pro CLAUDE.md jsou ve zprávě.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - E-mail testerům o nové adrese odeslal owner 2026-12-27; odkaz v něm jde přes stránku Googlu (přebalil ho konektor Gmailu, i bez `https://`). Dva krátké koncepty bez odkazu čekají (T-29).
-- **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): až owner spustí SQL stropů (T-30), pustit `zkouska_odolnosti.js` po další noční záloze.
+- **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): až owner spustí SQL stropů (T-30), pustit `scripts/utils/zkouska_odolnosti.js` po další noční záloze.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-28 po 20:00 ověřit první večerní běh na GitHubu.
 - Po prvním hlasu výkladu zkontrolovat log `elevenlabs-proxy` („voice timing: words … do not match“); do 2026-12-21 žádný nový hlas.
 
