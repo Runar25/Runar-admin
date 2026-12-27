@@ -838,3 +838,12 @@ Owner: *„porovnej to s gemini. co z toho vychazi?“*. Zdroj: `docs/eval/2026-
 ## 48. Schváleno 65, 67, 69, 70 (H267): jádro Kenazu je celé (2026-12-27)
 
 Owner: *„65, 67, 69, 70 platí“*. Heslo: oddíl 2 (co runa dělá, H182), oddíl 5 (druhá strana, H266), oddíl 5.1 (čím není, H267). Řádky Dagaz a Ansuz v oddílu 4 srovnány s 5.1. IS oddíl 5 a 5.1 napsán (GreynirCorrect a korpus; GPT ne). Další: sféry po jedné (věta a čím není), definice druhé věty (#235).
+
+## 49. První sféra Kenazu (2026-12-27)
+
+Owner: *„Ano, první sféru“*. Dnes v hesle 3.1 (neschváleno): *Event: the small reach falls on what was there all along, and what is seen stays seen* · *Situation: someone sees what was in front of them the whole time, and it cannot be taken back.* Gemini (H261): pohled zblízka odhalí skutečnou velikost a podobu toho, co už tu bylo.
+
+- **V-71** *What was there all along is seen at its real size, wanted or not, and it cannot be unseen.* Nahradila by Event i Situation (H254: jedna definice). Sféra bere z jádra M2 a M4.
+- **V-72** stín beze změny: *Rather not look; or see nothing but the flaw.*
+- Vlastní „čím není“ první sféra nemá: hranice proti druhé a třetí sféře už říká věta jádra N3. Geminiho pojistka S1 (ne „říct × zamlčet“) by zakázala schválené napětí b.
+- Zkouška na čtení o botě z appky: *one grain of sand* = skutečná velikost, *the walk goes on* = raději se nedívat.
