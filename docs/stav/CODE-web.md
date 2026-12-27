@@ -6,8 +6,8 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- W-17, W-18 a pozadí čtení schválené a předané appce (`docs/nahledy/2026-12-27-hlaseni/README.md`); hlas, rámeček a islandská věta jsou v kódu (c21ba74).
-  Až budou naživo, ověřit na živé appce (hlas ve čtení, v deníku i u runy dne) a hlášení uzavřít `--hotovo`.
+- W-17, W-18 a pozadí čtení postavené (be8fecc, v1005), ven jdou 2026-12-28 ve 20:00 UTC. Pak porovnat živou appku s `docs/nahledy/2026-12-27-hlaseni/README.md`
+  a podívat se na otevřený záznam deníku. Hlas ve v1004 hraje ve čtení, v deníku i u runy dne (ověřeno 2026-12-27 se zkušebním zvukem).
 - Klíč OpenAI pro `is-gpt-check.py` vypršel (2026-12-27, HTTP 401); až ho owner vymění, pustit kontrolu na 12 úvodních vět a dvě věty W-18.
 - Runes Collection, ‹ BACK a jednotný vzhled jsou naživo (v1000, DECISIONS 2026-12-27 (2)); appka i web přeměřené 2026-12-27, bez vady; ‹ BACK na telefonu ownera funguje.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
