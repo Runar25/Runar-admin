@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-27 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-19
+**Poslední číslo otázky:** W-20
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -28,6 +28,7 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-20** (2026-12-27, zálohy) Mám upravit zálohování tak, aby heslo nebylo vidět ve výpisu procesů, a heslo samotné neměnit?
 
 ## Zodpovězeno
 - (2026-12-27) W-19: „ano, schvaluju zkrácení úvodní věty v obou jazycích“ → DECISIONS 2026-12-27 (12).
