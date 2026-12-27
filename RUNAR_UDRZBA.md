@@ -52,7 +52,7 @@ bez útoku; hooky (`verify_hooky_claude.py`); rychlé kontroly při commitu; kon
 **F. Kód appky (`v2/`)** — nedefinovaná jména (㊚), mrtvé funkce, soubory a styly (postup kola 2 / 14), tatáž logika dvakrát, `UI_TEXT`
 (nepoužité klíče, EN bez IS, natvrdo), §5 invarianty; každá chyba JS u uživatele dohledaná k commitu, který ji způsobil.
 **G. Server** — edge funkce (proměnné, kopie hodnot z configu, `verify_jwt`, importy), po změně `_shared/` všechny funkce, které soubor
-načítají; DB jen čtením (RLS a granty, schéma repo × DB, tabulky a funkce bez použití, cron).
+načítají; co smí přihlášený doopravdy: `node scripts/utils/zkouska_odolnosti.js` i s `--dira`; DB jen čtením (RLS a granty, schéma repo × DB, tabulky a funkce bez použití, cron).
 **H. Sliby uživateli** — zásady soukromí × kód (co ukládáme, smazání účtu, EHP, opt-out), nápověda × co appka dělá.
 **I. Peníze** — plýtvání voláními (přehled v `nacti_cteni.js`), kvóty a stropy služeb (Supabase, ElevenLabs, OpenAI, Anthropic).
 

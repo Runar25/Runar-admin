@@ -634,6 +634,14 @@ PRIPADY = [
  ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/_shared/voice_ticket.ts', 'replace', 'return "runar-resave " + kam + " " + String(text ?? "");', 'return String(text ?? "");'),
  ('chyti', 'verify_hlas_ke_cteni.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '    const stop1 = await zastav(text.length);', '    const stop1 = null;'),
  ('chyti', 'verify_fronta_ucet.js', 'v2/runar-utils.js', 'replace', 'model_text: r.model_text, podpis: r.podpis }', 'model_text: r.model_text }'),
+ # 2026-12-27 zkouška odolnosti: každý útok otevře jednu z cest, které tehdy vedly kolem ochran serveru
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/_shared/prompt_server.mjs', 'replace', 'Object.hasOwn(POVOLENE, String(mode)) ? POVOLENE[mode] : null', 'POVOLENE[mode]'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'sv = { chyba: "compose_failed" }; ', ''),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', '.or(\'life_rune_text.is.null,life_rune_text.eq.""\')', '.is("life_rune_text", null)'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (uz) return json({ text', 'if (false) return json({ text'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'const journal = stropDeniku(journalVstup);', 'const journal = journalVstup;'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/redeem-code/index.ts', 'replace', 'if (!ucetSmi)', 'if (false)'),
+ ('nesmi', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'append', '', '\n// komentář navíc — správný kód\n'),
  # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  window.scrollTo(0, _collY);', '  window.scrollTo(0, 0);'),   # ‹ BACK z runy vrátí na začátek mřížky
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'var runy = RUNES.filter(function (r) { return !_collZamcena(r); });', 'var runy = RUNES.slice();'),   # návštěvník se přes stojan dostane k zamčeným runám

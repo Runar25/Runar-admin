@@ -211,6 +211,7 @@ _pred(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js'), '--test'],
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_skladani.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_stin.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_mapa_ochran.js')], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'verify_server_podvrh.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_nic_pred_prihlasenim.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_play_bez_nakupu.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_web_appka_jmena.js')], capture_output=True, text=True, encoding='utf-8')
@@ -1663,6 +1664,13 @@ print('\n' + chr(0x32A3) + ' PŘIHLÁŠENÍ DRŽÍ, ÚVODNÍ OBRAZOVKA (verify_p
 r = vysledek('verify_prihlaseni_drzi.js')   # předspuštěno na začátku
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'kontrola prihlaseni drzi probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
+# 2026-12-27 (CODE-tune, owner T-19 „ano“): podvržené požadavky přihlášeného člověka na skutečném kódu claude-proxy a redeem-code. Mapa ochran
+# hlídá, že ochrany stojí; tohle, že nejdou obejít (čtyři cesty kolem nich se 2026-12-27 našly).
+print('\n' + chr(0x32A4) + ' PODVRŽENÉ POŽADAVKY NA SERVER (verify_server_podvrh.js)')
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_server_podvrh.js')], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'podvrzene pozadavky probehly').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
 # ── Výsledek ─────────────────────────────────────────────────
 print()

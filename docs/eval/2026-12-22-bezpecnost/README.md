@@ -9,7 +9,7 @@
 1. **Tajemství ve veřejném repu** — unikl klíč? ✅ hotovo
 2. **Ochrany serverových funkcí** — kdo smí, limity, co jde do logu ✅ první pohled
 3. **Klient (XSS, úložiště)** — vkládání textu do stránky ✅ hotovo
-4. **Databáze** — RLS, zapisovatelná plocha, service_role, SECURITY DEFINER — další pass
+4. **Databáze** — RLS, zapisovatelná plocha, service_role, SECURITY DEFINER ✅ zkouška 2026-12-27 (CODE-tune, `scripts/utils/zkouska_odolnosti.js`: 1 664 pokusů, nic navíc)
 5. **Fail-open větve serveru** — kde výpadek pustí, co má zastavit — běží
 6. **Novější funkce** (delete-account, redeem-code, send-line, rune-day-push, waitlist-join) — další pass
 7. **Web** — hlavičky (CSP, frame), přesměrování, převzetí domény — další pass
@@ -22,6 +22,10 @@
 | — | 1 tajemství | — | Žádný tajný klíč v repu. `sb_publishable_…` (config, balík promptu) je veřejný záměrně. `eyJ…` v `runar-app-icon.svg` je base64 metadata ikony, ne JWT — ověřit okem. | ✅ čisto, 1 k ověření |
 | — | 2 ochrany | — | 6 kontrol zeleně: `verify_mapa_ochran` (15 funkcí, 8 módů, 90 ochran v kódu i mapě), `verify_write_surface`, `verify_nic_pred_prihlasenim` (žádná práce před bránou identity), `verify_admin_emails`, `verify_edge_imports` (verze připnuté), `verify_bez_storage`. | ✅ |
 | — | 3 klient | — | Čtení se vykresluje přes `textContent` (runar-reading.js), ne innerHTML; jinde `escapeHtml` (úplný: & < > " '), deník explicitně escapuje (runar-journal.js:220). Model-output ani jméno nejdou do stránky neescapované. | ✅ |
+
+| 1 | 2 ochrany | vysoká | Přihlášený dostal od `claude-proxy` odpověď modelu na vlastní text zdarma a dokola: zápisem, na kterém skládání promptu spadlo, prázdnou životní runou a Askem se stejným číslem. | ✅ opraveno 2026-12-27, hlídá `verify_server_podvrh.js` |
+| 2 | 6 funkce | střední | `redeem-code`: strop pokusů stál na adrese z hlavičky, kterou si klient napíše sám. | ✅ opraveno 2026-12-27 (strop na účet) |
+| 3 | 4 databáze | střední | Texty z prohlížeče bez stropu délky (jméno o milionu znaků prošlo). | `sql/2026-12-27_stropy_delky.sql`, spouští owner |
 
 ## Hranice nálezu
 Prověrka díru najde, nedokáže, že žádná nezbyla. Část webu a registrace psal CODE-web (nejsem nestranný). Běh na Opusu 4.8 (filtr přepnul model) — hlubší pasy ideálně na 5.6.
