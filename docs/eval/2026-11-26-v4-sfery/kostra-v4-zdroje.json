@@ -3501,6 +3501,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H264": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-27 v session 009e0353, přečtená celá, s vloženým textem Gemini.",
+   "otazka": "Navrženo pod čísly 54 a 60–63; Geminiho vlastní verdikty nejsou ownerovo „platí“.",
+   "vyklad": "Gemini analysed the proposal and came with changes. Answer the same questions (strong and weak sides, can it be better), say what follows and propose what to write.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "022a9e827512",
+    "kde": [
+     "2026-12-27 21:08 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

@@ -764,3 +764,21 @@ Owner k V-54: *„ano, jadro je spolecne vsem sferam, pokracuj“*. Kontrola „
 | 57 | Or the plan is forced through what the material says. | The plan is forced through, whatever the material says. | M5; stín sféry 3.2 |
 | 58 | Nothing is looked at, so everything keeps the size of a feeling. | Nothing is looked at, so each thing stays as big as it feels. | M2; srozumitelnější, a neopisuje větu čtení #235 |
 | 59 | Things are begun and none is fed. | Things are begun and none is fed. | M6; beze změny |
+
+## 43. Gemini k druhé straně Kenazu (H264, 2026-12-27)
+
+Zdroj: [`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-druha-strana-kenazu-2026-12-27.md`](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-druha-strana-kenazu-2026-12-27.md).
+
+| Gemini | ověřeno | závěr |
+|---|---|---|
+| polovina S2 („never begin“) chybí | v §42 chybí; v hesle oddíl 3.2 stojí | pravda o návrhu, ne o hesle |
+| pokrytí po sférách: šest stran | stíny sfér už vlastní oddíl 3 | **chyba byla v návrhu 55–59**: pět vět byly stíny sfér podruhé, ne společné jádro (54, H263) |
+| 54: „událost mezi silami“ × „část jádra“ | jedno říká, co sféra je, druhé co dělá | beze změny |
+| zapsat, že názvy sfér nejdou do zadání | karta sfér, řádek „name of a sphere“ ✅ (H240) | už zapsáno |
+| 59: „fed“ je obraz | totéž slovo nese schválené M6 | neměnit |
+| řádek „first reaction“ | „it can still be borne“ žije v napětí 3.1a | navrženo z oddílu 5 vypustit |
+| Kenaz → Gebo bez zamčení do dvou lidí | H237: zamykání do více lidí jen jako varianta | pravda; navržena kratší věta |
+
+**Cesta.** v0 (17. 12., oddíl 5): dva odstavce, čtyři věci · v1 (27. 12., #238): pět vět · v2 (27. 12., #239): dvě společné věty.
+
+**Navrženo:** V-60, V-61 (věty v2) · V-62 řádek „first reaction“ pryč · V-63 *what has become clear can be given: from seeing to giving.* (oddíl 9). Stíny sfér beze změny. V-54 čeká na číslované „platí“.
