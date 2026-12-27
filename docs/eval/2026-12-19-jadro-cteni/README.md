@@ -825,3 +825,12 @@ Owner: *„prvni opravy od gemini. porovnej. jak to sedi?“* a k druhému textu
 **Ostatní, neopraveno:** `zdroje.js` bere celý oddíl s ✅ jako schválený, takže pisateli podá i 🔶 řádek 3.3e (ověřeno) → BACKLOG. Napětí 3.3d a 3.3e „čekají“, a přesto k nim appka má napsaná čtení (H238).
 
 **Věty 65–68:** 65 a 67 beze změny (67 napůl opakuje M2). 66 pryč: Geminiho oprava *not only from hearing* sama říká, že i ze slyšení, a schválené Zrcadlo #206 říká, že vyřčené dva vědí. 68 → 69 *Seeing a thing is not yet shaping it or keeping it going.* (bez předpokladu rozbité věci, nese i sféry 2 a 3).
+
+## 47. Gemini k revizi a k 65–69; náhrada za 66 (2026-12-27)
+
+Owner: *„porovnej to s gemini. co z toho vychazi?“*. Zdroj: `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-k-vetam-65-69-kenaz-2026-12-27.md`.
+
+- Shoda: 65, 67, 69. Ownerovo „platí“ k nim zatím není.
+- Pátý obraz s rozdílem EN/IS je písek (K27): angličtina přišla o „small“, islandština ho má.
+- 66: Gemini má pravdu, že bez ní v jádru nic neodděluje Kenaz od Ansuzu (M1–M7 o slově mlčí, M3 „question at last in its right form“ je Ansuzu blízko). Jeho oprava mé námitky platí jen napůl: #206 hranici „začíná viděním“ neruší, ale s „being told is not enough“ se tluče, protože druhý se to dozví vyslovením.
+- Návrh 70 (#243): *It begins with something seen, not with something said.* Ostatní tři zaměňované runy hranici mají (Sowilo M1 a M6, Dagaz 65, Ingwaz 67).
