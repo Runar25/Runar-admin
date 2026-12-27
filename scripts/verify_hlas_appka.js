@@ -7,7 +7,8 @@
 // nové čtení; po návratu hlas patří ke čtení NA OBRAZOVCE, ne k poslednímu · (C) čtení pro někoho jiného (neukládá se) → podpis
 // z claude-proxy, žádné reading_id · (D) „už zaznělo“ (409) → tlačítko „Rúnar promluvil“, žádná chyba · (E) deník: hlas u single
 // i výkladu, zakládací Norny bez hlasu, ťuknutí pošle id své karty a pustí uložený hlas · (F) menu: počet hlasů jen testerovi ·
-// (G) přepnutí jazyka během tvorby výkladu počká, až výklad doběhne.
+// (G) přepnutí jazyka během tvorby výkladu počká, až výklad doběhne · (H) nahrávka se s hlavičkami ostré adresy opravdu dostane do
+// přehrávače ve čtení, v deníku i v runě dne.
 // Netvrdí nic o serveru (to drží verify_hlas_ke_cteni.js) ani o vzhledu. Útok: scripts/protipriklady.py → PRIPADY.
 //   node scripts/verify_hlas_appka.js
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), cp = require('child_process');
@@ -15,10 +16,12 @@ const ROOT = path.resolve(process.env.RUNAR_ROOT || path.join(__dirname, '..')).
 const TYPY = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Hlavičky ostré adresy (2026-12-27): bez nich kontrola neviděla, že prohlížeč hlas zablokuje (hlášení 5e52b27a).
+const CSP = require('./utils/hlavicky_appky'), HLAV = CSP.hlavicky(ROOT);
 const srv = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
   if (!f.startsWith(path.normalize(ROOT)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'Content-Type': TYPY[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  res.writeHead(200, { 'Content-Type': TYPY[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store', ...HLAV });
   fs.createReadStream(f).pipe(res);
 });
 (async () => {
@@ -39,6 +42,7 @@ const srv = http.createServer((req, res) => {
   const cmd = (method, params) => new Promise(ok => { const i = ++id; wait[i] = ok; ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
   const ev = async e => { const r = await cmd('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.result && r.result.exceptionDetails) return 'EXC: ' + (r.result.exceptionDetails.exception && r.result.exceptionDetails.exception.description || r.result.exceptionDetails.text); return r.result && r.result.result ? r.result.result.value : null; };
   await cmd('Page.enable'); await cmd('Runtime.enable');
+  await cmd('Page.addScriptToEvaluateOnNewDocument', { source: CSP.HLIDEJ_CSP });
   await cmd('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
   await cmd('Page.navigate', { url: 'http://127.0.0.1:' + port + '/v2/runar-reader.html' });
   for (let k = 0; k < 100; k++) { await sleep(150); if (await ev(`typeof generateVoice === 'function' && typeof renderJournal === 'function' && document.readyState === 'complete'`)) break; }
@@ -81,7 +85,8 @@ const srv = http.createServer((req, res) => {
     return { vis: b && b.style.display !== 'none', dis: b && b.disabled, short: (document.getElementById('out-short') || {}).innerText };
   })()`);
   const hlas = async () => ev(`(async () => { const n0 = window.__hlas.length; await generateVoice(); const b = document.getElementById('btn-generate-voice');
-    return { body: window.__hlas.slice(n0)[0] || null, btn: b.textContent, dis: b.disabled, st: (document.getElementById('st-voice') || {}).textContent }; })()`);
+    window.__zdroj = (document.getElementById('cap-a') || { getAttribute() {} }).getAttribute('src') || '';
+    return { zdroj: window.__zdroj, body: window.__hlas.slice(n0)[0] || null, btn: b.textContent, dis: b.disabled, st: (document.getElementById('st-voice') || {}).textContent }; })()`);
 
   // (A) uložené čtení EN
   const a = await cteni('en', 'mine');
@@ -122,7 +127,7 @@ const srv = http.createServer((req, res) => {
     otevriZaznam('cj-spread');
     const n0 = window.__hlas.length; await playReadingVoice(); window.__odpoved = null;
     const body = window.__hlas.slice(n0)[0] || null, btn = document.getElementById('jvoice-btn');
-    const v = { tl, body, btn: btn && btn.textContent, prehravac: !!(document.getElementById('jvoice') || {}).innerHTML, kolekce, popisek };
+    const v = { zdroj: ((document.getElementById('jv-a') || { getAttribute() {} }).getAttribute('src') || ''), tl, body, btn: btn && btn.textContent, prehravac: !!(document.getElementById('jvoice') || {}).innerHTML, kolekce, popisek };
     // odchod ze záznamu hlas ukončí: přehrávač bez zdroje, žádný zvuk dál (2026-12-26)
     const a = document.getElementById('jv-a'); otevriZaznam('cj-single'); v.konec = !!a && !a.getAttribute('src');
     return v;
@@ -164,6 +169,17 @@ const srv = http.createServer((req, res) => {
      JSON.stringify({ kolekce: e && e.kolekce, popisek: e && e.popisek }));
 
   ok('(E) deník: otevřu jiný záznam → hlas toho prvního skončí', e && e.konec, JSON.stringify(e && e.konec));
+
+  // (H) nahrávka v přehrávači; runa dne má hlas jen pro admina (server text bez čtení jinému nevezme)
+  const h = await ev(`(async () => {
+    const puv = isAdmin; isAdmin = () => true;
+    _rodUkaz('Fehu', 'Text runy dne.', 'en'); await _rodHlas(); isAdmin = puv;
+    return { zdroj: (document.getElementById('rdv-a') || { getAttribute() {} }).getAttribute('src') || '', csp: window.__csp };
+  })()`);
+  ok('(H) čtení: nahrávka je v přehrávači', hB && /^blob:/.test(hB.zdroj), JSON.stringify(hB && hB.zdroj));
+  ok('(H) deník: nahrávka je v přehrávači', e && /^blob:/.test(e.zdroj), JSON.stringify(e && e.zdroj));
+  ok('(H) runa dne: nahrávka je v přehrávači', h && /^blob:/.test(h.zdroj), JSON.stringify(h));
+  ok('(H) prohlížeč s hlavičkami ostré adresy nic nezablokoval', h && Array.isArray(h.csp) && !h.csp.length, JSON.stringify(h && h.csp));
 
   // (F) menu: počet hlasů jen tester
   const f = await ev(`(() => {

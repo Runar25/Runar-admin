@@ -15,10 +15,12 @@ const TYPY = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+// Hlavičky ostré adresy (2026-12-27): přihlášení a start appky se zkouší se stejným zákazem adres, jaký mají lidé.
+const CSP = require('./utils/hlavicky_appky'), HLAV = CSP.hlavicky(path.join(V2, '..'));
 const srv = http.createServer((req, res) => {
   const f = path.join(V2, decodeURIComponent(req.url.split('?')[0]));
   if (!f.startsWith(V2) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'Content-Type': TYPY[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  res.writeHead(200, { 'Content-Type': TYPY[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store', ...HLAV });
   fs.createReadStream(f).pipe(res);
 });
 const UID = '00000000-0000-4000-8000-000000000001';
