@@ -3405,6 +3405,21 @@
      "otázka"
     ]
    }
+  },
+  "H258": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-27 11:37 v session 009e0353, přečtená celá.",
+   "otazka": "Otázky „rozumime si? chapes co myslim?“ se ptají na pochopení pokynu; pokyn sám je jasný.",
+   "vyklad": "Instruction on how to work. The support to start from is the path of an idea, not loose sentences: a first proposal moves on because of what he, Claude or Gemini brings, and every step carries the date, who brought it and why, so one sees where we are, how we got there, and can step back. When he sends a Gemini conversation: read it, answer his questions, compare it with the last step and say where the proposal moved; then he takes it or we keep adjusting. A remark about one spot changes that spot only, not the whole sentence.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "6605ca441f76",
+    "kde": [
+     "2026-12-27 11:37 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
