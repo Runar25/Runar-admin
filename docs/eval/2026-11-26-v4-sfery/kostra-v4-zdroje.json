@@ -3471,6 +3471,21 @@
      "nejistota"
     ]
    }
+  },
+  "H262": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-27 v session 009e0353, přečtená celá, s vloženým textem Gemini.",
+   "otazka": "Význam slova „jádro runy“ předložen jako otázka 54; otázka 53 stažena.",
+   "vyklad": "What is the core of Kenaz with us? Gemini says the main source is the core of the rune (what it is and does, its gift, its shadow, what it is not), not the sphere. Check properly how this is written and determine it, because by Gemini's account our core is something else.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "f0d207acb794",
+    "kde": [
+     "2026-12-27 20:25 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -1,6 +1,6 @@
 # CODE-v4 — stav
-**Aktualizováno:** 2026-12-26 · **Téma:** kostra V4 a vše kolem V4; od 24. 12. i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-53
+**Aktualizováno:** 2026-12-27 · **Téma:** kostra V4 a vše kolem V4; od 24. 12. i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
+**Poslední číslo otázky:** V-54
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -9,12 +9,12 @@
 - **H250–H256:** nic od nuly; jádro pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). Hotová věta = prošla zkouškou proti definici (karta); jeho věta sama definice není; rozdíl od zapsaného napřed ohlásit.
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
-- **Teď (H258–H261):** bota věta 2 = B (#235); znění její definice „dobré“, do karty až po S2 a S3. Chybí věta jádra a sfér (lab §40, č. 89). **V-53** (12-27) Platí jádro Kenazu (#236)? Po „ano“ sféry po jedné; potom skript tabulek, Zrcadlo.
+- **Teď (H258–H262):** bota věta 2 = B (#235); znění její definice „dobré“, do karty až po S2 a S3. Jádro Kenazu = heslo oddíl 2 ✅; stín a čím není 🔶 (lab §41). **V-54** (12-27) Platí, co je „jádro runy“? Po „ano“ stín, pak čím není; potom sféry po jedné, skript tabulek, Zrcadlo. V-53 stažena.
 - **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; šest vět se do CLAUDE.md zapíše až po týdnu (DECISIONS 2026-12-25 (1)).
 - **Krok 1 běží od 2026-12-25** (CODE-tune, vypínač `hooks/claude/mene-textu.json`). Změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26` (25. 12. je smíšený den), výsledek a další krok předložit ownerovi. Cíle: naprava.md krok 1.
 - Karty: 74 řádků bez jeho slov je 🔶 proposal (commit 93e8993), 82 z jeho slov zůstává ✅ do svého tématu.
 - **Owner stop (12-23): žádná jiná čtení ani zkoušky** do té zkoušky.
-- **Do 27. 12.:** týdenní měření zavedené změny z 20. 12. (kontrola systému, oddíl 8.3).
+- **Dnes (27. 12.):** týdenní měření zavedené změny z 20. 12. (kontrola systému, oddíl 8.3).
 
 ## Pozor na
 - Verze textu vychází z poslední povedené a mění jednu věc; před psaním přečíst registr k vrstvě (H219, H244).

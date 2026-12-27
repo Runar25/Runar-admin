@@ -731,3 +731,20 @@ Gemini sám píše, že S3 z repa neměl; schválená napětí v jeho tabulce ne
 
 **Návrh jádra (V-53)**, složený jen z M1–M6: *Kenaz reaches only a little way: something that was there all along gets its outline. Once seen, it cannot be unseen; it can be worked, and it lasts only while it is fed.*
 Po „ano“ stejně po jedné sféře (věta + čím není), napětí zůstávají.
+
+## 41. Co je u nás jádro Kenazu (H262, 2026-12-27)
+
+Zdroj: [`../2026-11-26-v4-sfery/konzultace/zdroj-gemini-na-cem-stoji-kenaz-2026-12-27.md`](../2026-11-26-v4-sfery/konzultace/zdroj-gemini-na-cem-stoji-kenaz-2026-12-27.md).
+
+| kde | co tam stojí | stav |
+|---|---|---|
+| heslo oddíl 2 „Meaning without images“ | M1–M7: co runa dělá v životě, bez obrazů | ✅ H182; karta sfér: text se píše z něj (H240 ✅) |
+| heslo oddíl 5 „Too much, and missing“ | druhá strana (stín) runy | 🔶 |
+| heslo oddíl 4, tabulka run | čím není: Sowilo, Dagaz, Ansuz, Ingwaz; chybí Berkana | 🔶 |
+| kostra V4 „Core (valid for all of V4)“, 4J1–4J14; tento lab | „jádro“ = pravidla pro všechny texty, ne podstata runy | platí |
+| appka, `v2/runar-runes.js` | model dostává jako význam „torch, inner light, creativity, knowledge, fire“ (s otázkou nebo islandsky; anglicky bez otázky jde napsaný text) | v2, neměním |
+| Kolekce (8.1) | text pro člověka, starší než V4 | v produkci |
+
+**Závěr.** Jádro Kenazu je zapsané a schválené (oddíl 2), jen se tak nejmenuje; slovo „jádro“ nese v systému jinou věc. Proti čtyřem částem od Gemini: co dělá = hotovo, dar = neseno M3 a M5 (samostatný řádek nenavrhuju), stín a čím není = návrhy. Otázka 53 stažena (byla by druhá definice vedle oddílu 2); tvrzení v §40 „chybí nám“ platí jen pro jednu větu, ne pro jádro.
+
+**V-54:** *The core of a rune says what the rune does in a life, what its other side is, and what it is not. It has no images. A sphere chooses which part of it a reading goes through.*
