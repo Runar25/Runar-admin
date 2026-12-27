@@ -24,7 +24,7 @@ def prep(a, b, pa, pb):   # ťuknutím se přepne zavřeno / otevřeno
 CSS = '''*{box-sizing:border-box}body{margin:0;background:#0a0c12;color:#E6E2D8;font:16px/1.6 Georgia,serif}main{max-width:1240px;margin:0 auto;padding:28px 20px 80px}
 h1{font-size:26px;font-weight:400;color:#FFBF00;margin:0 0 6px}h2{font-size:21px;font-weight:400;color:#FFBF00;margin:0 0 8px}
 section{border-top:1px solid #2E4A70;padding:30px 0 10px;margin-top:34px}.p{max-width:720px;margin:0 0 10px}ul{max-width:720px;margin:0 0 20px;padding-left:20px}li{margin:4px 0}
-.r{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}figure{margin:0;width:min(390px,100%)}img{display:block;width:100%;border:1px solid #2E4A70}img[hidden],span[hidden]{display:none}
+.r{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}figure{margin:0;flex:1 1 300px;max-width:390px}img{display:block;width:100%;border:1px solid #2E4A70}img[hidden],span[hidden]{display:none}
 figcaption{color:#8ba5c0;font-size:14.5px;padding:8px 2px 0}.prep{cursor:pointer}.prep figcaption::after{content:" · ťukni na obrázek";color:#FFBF00}.d{color:#0a0c12;background:#FFBF00;font-size:13px;padding:2px 8px;margin-left:10px;vertical-align:3px}'''
 JS = '''document.querySelectorAll('.prep').forEach(function(f){function p(){f.querySelectorAll('img,span').forEach(function(e){e.hidden=!e.hidden})}
 f.addEventListener('click',p);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p()}})})'''
