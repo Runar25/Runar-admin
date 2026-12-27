@@ -25,8 +25,7 @@
 ## Otázky ownerovi
 - V-43, V-44 (čtyři věty, stín ve 3.) staženy, dokud neuvidí celé cesty.
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
-- Bod 5 („what it adds“) řeší CODE-read (38842d04): po „platí“ do karty, neptat se.
-- Štítky výroků navrhl ownerovi CODE-read; po „ano“ provedu (typ „pohled“, kaskáda jen u „platí“). Neptat se.
+- CODE-read 2026-12-27 své návrhy stáhl (štítky výroků, pohled na staré zprávy): neprovádět. Bod 5 Zrcadla („what it adds“) je v kartě nepotvrzený, patří do cesty Zrcadla tady.
 - **V-49** (12-26) Má mít i ✦ každé čtení vlastní?
 
 ## Zodpovězeno
