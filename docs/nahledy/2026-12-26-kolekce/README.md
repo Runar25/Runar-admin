@@ -1,9 +1,9 @@
-# Runes Collection: nový vzhled (schváleno) a jednotný vzhled appky (návrh, čeká na W-15)
+# Runes Collection: nový vzhled a jednotný vzhled celé appky, zadání (schváleno)
 
 Model `docs/nahledy/2026-12-26-kolekce.html` (skládá `kolekce_stranka.py`; `hlas.json` = mluvené texty z produkce, EN). Podnět: owner 2026-12-26
 *„myslim, ze zlaty ramecek neni potreba kolem runy. celkove ten styl je jiny nez zbytek a nesedi to k sobe. co navrhujes?“*
 
-Schváleno: DECISIONS 2026-12-26 (7). Stavět až spolu s částí W-15, ať appka nejde ven po kouskách.
+Schváleno: DECISIONS 2026-12-26 (7). Prohlídka celé appky: DECISIONS 2026-12-27 (1). Staví a nasazuje se všechno naráz.
 
 **Pravidlo:** je-li tématem runa sama (Kolekce, Life Rune, Rune of the Day, stránka runy na webu), stojí velký kámen uprostřed a jméno pod ním.
 Je-li tématem obraz (čtení, výklad, záznam v deníku), je kámen malý vedle jména. Dnes má každá z těch obrazovek jinou podobu.
@@ -36,12 +36,12 @@ Mění dřívější podobu: významy vedle jména a popis vedle kamene (owner 2
 - Pozor: dokud se čtení píše, ‹ BACK nesmí přijít o zaplacené čtení. Návštěvníkovi se čtení neukládá, návrat ho smaže stejně jako dnes START OVER.
 - Změřeno na 360 px islandsky: „TIL BAKA“, nejdelší název a Aa se vejdou vedle sebe, nic nepřetéká.
 
-## Prohlídka celé appky (návrh, W-15)
+## Prohlídka celé appky (schváleno)
 Stránka `docs/nahledy/2026-12-26-jednotny-vzhled.html` (skládá `jednota_stranka.py`; „po úpravě“ = skutečná appka s `po.css`). Měřeno na c1a54d6: 33 stavů, EN 390 a 1280 px, IS 360 px.
 
 **Sedí už dnes:** text ke čtení (jedna velikost a řádkování), písma, zlatá kreseb run, jméno runy v hlavičkách 20 px.
 
-| co nesedí dnes | návrh |
+| co nesedí dnes | jak to bude |
 |---|---|
 | kámen vedle jména 26, 27, 36 px; ve výkladu 40, v deníku 34; Life Rune a Kolekce ztlumené na 0,85 a 0,8 | vedle jména 34, ve výkladu i deníku 40, vždy plná barva |
 | jméno runy KENAZ i Kenaz | hlavička vždy velkými, v mřížce a pod malými kameny jako dnes; pod kameny v deníku modře jako v mřížkách, ne zlatě |

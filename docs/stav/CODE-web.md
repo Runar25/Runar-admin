@@ -1,12 +1,13 @@
 # CODE-web — stav
-**Aktualizováno:** 2026-12-26 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
+**Aktualizováno:** 2026-12-27 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
 **Poslední číslo otázky:** W-15
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- Po odpovědi na W-15 předat appce celé zadání `docs/nahledy/2026-12-26-kolekce/README.md` (Kolekce a ‹ BACK jsou schválené, zbytek návrh).
+- Runes Collection, ‹ BACK a jednotný vzhled: zadání `docs/nahledy/2026-12-26-kolekce/README.md` schválené a předané appce. Až bude naživo, ověřit web
+  (sdílí `runar-reader.css`: `/heim/`, `/kort/`, stránky run) a porovnat appku s náhledem.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
   Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
@@ -25,11 +26,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-15** (2026-12-26, `docs/nahledy/2026-12-26-jednotny-vzhled.html`) Sjednotit celou appku podle návrhu a postavit naráz s Runes Collection a ‹ BACK?
 
 ## Zodpovězeno
+- (2026-12-27) W-15: „schvaluju.“ → DECISIONS 2026-12-27 (1).
 - (2026-12-26) W-14: „ano, schvaluju Runes Collection podle modelu, i všude jinde“ a ‹ BACK stále vidět → DECISIONS 2026-12-26 (7).
 - (2026-12-26) W-13: „ano, schvaluju nový deník podle modelu.“ → DECISIONS 2026-12-26 (4).
 - (2026-12-26) W-12: „ano, Journal a Runes Collection vedle sebe.“ → DECISIONS 2026-12-26 (3).
 - (2026-12-26) W-11: „10. ano.“, nabídka bez RÚNAR, na počítači připnutí → DECISIONS 2026-12-26 (2).
-- (2026-12-26) W-10: „dobre je to. schvaluju s pripominkama.“ → DECISIONS 2026-12-26 (1).
