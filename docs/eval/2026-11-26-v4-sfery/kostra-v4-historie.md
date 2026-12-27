@@ -655,6 +655,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 266. **Platí: věta o jádru runy, druhá strana Kenazu dvěma společnými větami, řádek první reakce pryč, Kenaz a Gebo bez dvou lidí** (2026-12-27, odpověď na otázky 54 a 61–64): *„54, 61–64 platí“*
 267. **Platí třetí část jádra Kenazu, čím runa není: čtyři věty (jedna věc se vyjasní a ostatní se vidí jako dřív · je připravené k vidění · vidět není tvarovat ani udržovat · začíná tím, co se vidí, ne tím, co se řekne)** (2026-12-27, odpověď na otázky 65, 67, 69 a 70): *„65, 67, 69, 70 platí“*
 268. **„Jako kámen“ v první větě čtení u boty zůstává: věta říká, jak velké to připadá, ne co to je** (2026-12-27, k otázce, jestli je „jako kámen“ v první větě v pořádku): *„ok. mas pravdu. je to v pohode.“*
+269. **Platí stín první sféry a definice sféry: sféra říká, kterou událostí a kterým napětím z podstaty runy čtení jde, a každá má svůj stín** (2026-12-27, odpověď na otázku „Platí věty 72 a 76?“): *„72, 76 platí“*
 
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |

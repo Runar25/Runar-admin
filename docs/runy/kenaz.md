@@ -32,35 +32,32 @@ What happens in a life when Kenaz is there. No light, no fire, no torch: those a
 | M7 | **It asks: what now that it is seen?** | What is seen more clearly than before, and what will be done with it, now that it cannot be looked past. | — | 👤 the question |
 
 ## 3. Spheres ✅ (owner 2026-12-08, H120; D 2026-12-08 (6))
-Three spheres; the names are understandable, and the owner said they are still being tested (H120). A sphere is one event between forces.
+Three spheres; the names are understandable, and the owner said they are still being tested (H120). A sphere is which event and tension of the rune’s essence the reading goes through, and it has its own shadow (✅ H269).
 No sphere of sickness, sore or fever (H8). The V4 library still carries the labels S1–S7, v2 has S1–S3 since H206 (“v2 label S4–S7” in section 7 is a former label); the earlier S4–S7 became tensions under
 these three (D 2026-12-08 (6); which tension each became 🔧 by content: S5 → 3.1a, S4 → 3.3c, S6 → 3.3b, S7 → 3.3d).
-Wording of the events, situations and shadows: 🔶 (`docs/eval/2026-12-08-sfery-kontrola/kenaz-tri-sfery.md`, section 1 and 2). Tensions are written by
+The event of a sphere is principles of section 2, with no wording of its own (✅ H269). Shadows: 3.1 ✅ H269, 3.2 and 3.3 🔶. Tensions are written by
 the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): 3.1a–3.3d approved (3.3c H182, 3.2b and 3.3d H215, the others H206), 3.3e added (H224); earlier wordings are in the record (#151, #162).
 **First wave (H208):** one or two tensions per sphere go into readings first; the others stay approved and wait. 3.1: a, b · 3.2: a, b · 3.3: c (kettle), b (beach fire); 3.3a, 3.3d and 3.3e wait (v2 already has a reading on 3.3d, at Christmas, and one on 3.3e; the ceiling of one or two per sphere holds for every rune).
 
 ### 3.1 What the Light Shows (v2 label S1)
-**Event:** the small reach (V1) falls on what was there all along (V2), and what is seen stays seen (V4). 👤 *light that shows something we
-would rather not see*. **Situation:** someone sees what was in front of them the whole time, and it cannot be taken back.
-**Shadow:** rather not look; or see nothing but the flaw.
+**Event:** M1, M2, M4 (section 2).
+**Shadow:** rather not look; or see nothing but the flaw. ✅ H269
 | tension | one side | other side | state |
 |---|---|---|---|
 | a | going on while it can still be borne | stopping, and seeing how big it really is | ✅ (owner 2026-12-20, H206) |
 | b | saying what was seen | keeping quiet, and seeing it every time | ✅ (owner 2026-12-20, H206) |
 
 ### 3.2 Taking Shape (v2 label S2)
-**Event:** the outline (V3) forms in the material (V5), which has a say of its own. 👤 *the chance to make, mend or change*.
-**Situation:** someone makes something, and the thing in their hands says how much it will take.
-**Shadow:** force the plan through; or never begin.
+**Event:** M3, M5 (section 2).
+**Shadow:** force the plan through; or never begin. 🔶
 | tension | one side | other side | state |
 |---|---|---|---|
 | a | one more cut that could make it | one more cut that could spoil it | ✅ (owner 2026-12-20, H206) |
 | b | the shape as it was imagined | the shape the material allows | ✅ (owner 2026-12-20, H215); earlier wordings in the record (#162, #169) |
 
 ### 3.3 Keeping the Flame (v2 label S3)
-**Event:** care (V6) keeps the reach (V1) alive; without care it weakens. 👤 *needs food · without care it goes out again*.
-**Situation:** what is fed grows; what is forgotten weakens.
-**Shadow:** start ten things and keep none going; or guard one and see nothing else.
+**Event:** M1, M6 (section 2).
+**Shadow:** start ten things and keep none going; or guard one and see nothing else. 🔶
 | tension | one side | other side | state |
 |---|---|---|---|
 | a | the time it costs to go back to it | what cools while it waits | ✅ (owner 2026-12-20, H206) · waits (first wave) |

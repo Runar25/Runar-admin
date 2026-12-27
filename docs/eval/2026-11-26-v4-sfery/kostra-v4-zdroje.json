@@ -3582,6 +3582,21 @@
      "nenalezeno"
     ]
    }
+  },
+  "H269": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-27 v session 009e0353: celá zpráva je citovaná věta, odpověď na otázku, jestli platí věty 72 (stín první sféry) a 76 (definice sféry).",
+   "otazka": "Do sentences 72 (shadow of the first sphere) and 76 (what a sphere is) hold?",
+   "vyklad": "Decision: both hold. A sphere is which event and tension of the rune’s essence the reading goes through, and each sphere has its own shadow. Shadow of What the Light Shows: rather not look, or see nothing but the flaw. The event is principles of the core, not a new sentence.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "a8cdc71e7e84",
+    "kde": [
+     "2026-12-27 23:48 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

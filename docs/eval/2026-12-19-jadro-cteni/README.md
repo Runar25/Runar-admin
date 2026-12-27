@@ -907,3 +907,13 @@ Owner: *„gemini doplnuje. co ty na to?“* Gemini: `../2026-11-26-v4-sfery/kon
 - navíc ode mne: řádky *Situation* v hesle 3.1–3.3 (🔶) by byly druhý popis sféry, po ano odejdou.
 
 **V-76** *Sphere = which event and tension of the rune's essence the reading goes through. Each sphere also has its own shadow.* **V-72** beze změny.
+
+## 55. Schváleno 72 a 76 (H269, 2026-12-27)
+
+Owner: *„72, 76 platí“*. Zapsáno: řádek karty sfér „sphere“ a její hlavička; heslo oddíl 3 (událost = principy, stín 3.1 ✅). Z hesla odešly neschválené popisy (druhé popisy téže sféry):
+
+- 3.1 Event: *the small reach (V1) falls on what was there all along (V2), and what is seen stays seen (V4). 👤 light that shows something we would rather not see.* Situation: *someone sees what was in front of them the whole time, and it cannot be taken back.*
+- 3.2 Event: *the outline (V3) forms in the material (V5), which has a say of its own. 👤 the chance to make, mend or change.* Situation: *someone makes something, and the thing in their hands says how much it will take.*
+- 3.3 Event: *care (V6) keeps the reach (V1) alive; without care it weakens. 👤 needs food · without care it goes out again.* Situation: *what is fed grows; what is forgotten weakens.*
+
+Zbývá: řádek „name of a sphere“ (schválený) mluví jen o volbě napětí (V-77) · stíny 3.2 a 3.3 · napětí pro hrnek a dřevo · bod 54.
