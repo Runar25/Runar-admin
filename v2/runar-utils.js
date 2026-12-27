@@ -1080,6 +1080,7 @@ function runaDlazdiceHtml(r, p, bezVykladu) {
 function runaTemaHtml(r, o) {
   o = o || {};
   var d = rnSplit(r), kamen = runeSvg(r, { frame: true, cls: 'tema-kamen' });
+  if (o.vyznamy && d.tr && rk(r).split(',')[0].trim().toLowerCase() === d.tr.toLowerCase()) d = { name: d.name, tr: '' };   // „Kyndill“ a hned pod ním „kyndill, innra ljós…“: jednou stačí
   return (o.nad ? '<div class="tema-nad">' + escapeHtml(o.nad) + '</div>' : '')
     + (o.vyznamy ? kamen : '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r, o.jazyk)) + '" data-kw="' + escapeHtml(rk(r, o.jazyk)) + '"'
       + (o.lore ? ' data-lore="' + o.lore + '"' : '') + '>' + kamen + '</span>')

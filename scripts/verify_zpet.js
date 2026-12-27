@@ -146,6 +146,19 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const okno = await ev(`(() => { const m = document.querySelector('.modal-overlay.open .modal'), x = m.querySelector('.modal-close'), r = x.getBoundingClientRect(), n = document.elementFromPoint(r.left + 22, r.top + 22); return [m.scrollTop > 50, r.top >= m.getBoundingClientRect().top - 1, r.top < m.getBoundingClientRect().top + 40, x === n || x.contains(n), m.scrollWidth <= m.clientWidth]; })()`);
     rekni(okno.every(Boolean), 'křížek dlouhého okna drží v rohu i po sjetí dolů a okno nejde posouvat do stran', okno); await ev("document.querySelector('.modal-overlay.open .modal-close').click(); 1"); await sleep(80);
 
+    // 2026-12-27: křížek s pozadím zakryl konec první věty („Walk“ → „W“); řádek textu ho musí obtéct ve všech oknech
+    const KRIZ = `(() => { const v = []; document.querySelectorAll('.modal-overlay').forEach((o) => { const byl = o.classList.contains('open'); o.classList.add('open'); const m = o.querySelector('.modal-close');
+      if (m && m.getClientRects().length) { m.parentElement.scrollTop = 0; const k = m.getBoundingClientRect(), w = document.createTreeWalker(m.parentElement, NodeFilter.SHOW_TEXT); let radku = 0;
+        for (let t = w.nextNode(); t; t = w.nextNode()) { if (!t.nodeValue.trim() || m.contains(t)) continue; const g = document.createRange(); g.selectNodeContents(t);
+          for (const b of g.getClientRects()) { radku++; if (b.width && Math.min(b.right, k.right) - Math.max(b.left, k.left) > 1 && Math.min(b.bottom, k.bottom) - Math.max(b.top, k.top) > 1) v.push(o.id + ' „' + t.nodeValue.trim().slice(0, 30) + '“'); } }
+        if (!radku) v.push(o.id + ' bez textu, není co měřit'); window.__oken = (window.__oken || 0) + 1; }
+      if (!byl) o.classList.remove('open'); }); return v; })()`;
+    const zakryto = []; await ev('window.__oken = 0; 1');
+    for (const [w, h, m] of [[360, 640, true], [1280, 720, false]]) { await sirka(w, h, m);
+      for (const L of ['en', 'is']) { await ev(`setLang('${L}'); openJourney(); openLine(); openLangSwitchModal('${L === 'en' ? 'is' : 'en'}'); _tcmOtevri(document.getElementById('tester-consent-modal')); 1`); await sleep(100); for (const x of await ev(KRIZ)) zakryto.push(w + ' ' + L + ' ' + x); await ev(`closeJourney(); document.querySelectorAll('.modal-overlay.open').forEach((o) => o.classList.remove('open')); 1`); } }
+    const oken = await ev('window.__oken'); await ev("setLang('en'); 1"); await sirka(360, 640, true); await sleep(80);
+    rekni(!zakryto.length && oken >= 32, 'křížek v žádném okně nezakrývá text (EN i IS, telefon i počítač)', [oken, zakryto]);
+
     poj.krok('obnovení stránky v hloubce');
     await ev("showAppTab('collection'); 1"); await sleep(60); await klik('#coll-grid [data-rune="Isa"]'); await klid(); const st = await ev('!!(history.state && history.state.hloub)');
     await cmd('Page.reload'); await sleep(200); await nabehla(); await klid();

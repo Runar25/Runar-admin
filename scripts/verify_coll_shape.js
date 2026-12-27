@@ -34,6 +34,8 @@ for (const L of ['en', 'is']) {
     if (!tvar || tvar !== tv[r.n]) vady.push(L + ' ' + r.n + ': tvar v detailu „' + String(tvar).slice(0, 30) + '“ ≠ coll_shape');
     const hl = el('cd-tema').innerHTML, jm = S.rnSplit(r).name;   // hlavička (runaTemaHtml): kámen, jméno, významy v jazyce appky
     if (hl.indexOf('tema-kamen') < 0 || hl.indexOf('>' + jm + '<') < 0 || !hl.split('tema-vyklad').slice(1).some((x) => x.indexOf(S.rk(r).slice(0, 12)) >= 0)) vady.push(L + ' ' + r.n + ': v hlavičce chybí kámen, jméno nebo významy');
+    const vyk = hl.split('tema-vyklad">').slice(1).map((x) => x.split('<')[0].split(',')[0].trim().toLowerCase());
+    if (new Set(vyk).size !== vyk.length) vady.push(L + ' ' + r.n + ': výklad jména a významy začínají týmž slovem (' + vyk[0] + ')');
     if (odst === 4 && el('cd-rune-text').children[3].className !== 'coll-otazka') vady.push(L + ' ' + r.n + ': poslední odstavec není otázka');
     if (odst !== 4) vady.push(L + ' ' + r.n + ': text runy má ' + odst + ' odstavců, čeká se 4');
   }

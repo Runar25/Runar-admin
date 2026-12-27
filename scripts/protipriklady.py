@@ -646,7 +646,9 @@ PRIPADY = [
  ('chyti', 'verify_zpet.js', 'v2/runar-runa-dne.js', 'replace', "function rodJazykMrizky() { if (_rodStav === 'tah') rodMrizka(); }", 'function rodJazykMrizky() {}'),   # jména run v tahu runy dne zůstanou ve starém jazyce
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.runa-tema .tema-kamen{display:block;width:104px;', '.runa-tema .tema-kamen{display:block;width:72px;'),   # kámen jako téma je zase jinak velký
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.modal-close{position:sticky;', '.modal-close{position:relative;'),   # křížek dlouhého okna odjede s textem
- ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'margin:-14px -14px -30px 0;', 'margin:-14px -34px -30px 0;'),   # okno jde posouvat do stran
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'margin:-14px -14px 0 0;', 'margin:-14px -34px 0 0;'),   # okno jde posouvat do stran
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'margin:-14px -14px 0 0;', 'margin:-14px -14px -30px 0;'),   # křížek zakryje konec první věty
+ ('chyti', 'verify_coll_shape.js', 'v2/runar-utils.js', 'replace', '  if (o.vyznamy && d.tr && rk(r)', '  if (false && rk(r)'),   # islandsky totéž slovo dvakrát pod sebou
  ('nesmi', 'verify_zpet.js', 'v2/runar-pohyb.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_ui_text_used.js', 'scripts/utils/web_runy_data.js', 'replace', "'coll_rune_lbl'", "'coll_rune_xx'"),   # klíč, který čte jen web, už nečte nikdo
  ('chyti', 'verify_coll_shape.js', 'v2/runar-app.js', 'replace', 'runaTemaHtml(r, { vyznamy: true })', 'runaTemaHtml(r)'),   # v otevřené runě chybí významy
