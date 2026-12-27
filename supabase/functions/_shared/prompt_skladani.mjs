@@ -1569,7 +1569,7 @@ const UI_TEXT = {
       'Some days the stone speaks loudly. Other days it whispers. Either way — it speaks.',
       'A rune decides nothing. It gives you something to look at — the deciding stays with you.',
       'Whatever you carry through the door — leave it on the table. The reading begins from here.',
-      'Draw when you are ready. There is no wrong moment — only the one you chose.',
+      'Draw when you are ready. There is no wrong moment.',
     ],
     hero_quote:         '"The runes do not predict your fate.<br>They show where to look."',
     hero_down_aria:     'Scroll down to the reading',   // 2026-10-09: proužek pod hero (#hero-down), jen pro čtečku obrazovky
@@ -2127,8 +2127,8 @@ const UI_TEXT = {
     // IS vymyšleno islandsky, ne přeloženo; is-grammar-qa čisté, korpus: komst í heiminn 158, hálfa mánuði 157, sólin var í 19, úr fornöld 223.
     tree_lr_origin:     'Árið snýst í gegnum tuttugu og fjóra hálfa mánuði, ein rún fyrir hvern. Lífsrúnin þín er sú sem sólin var í daginn sem þú komst í heiminn. Rúnirnar eru fornar, en þessi skipting ársins er það ekki. Hún er ný, ekki arfur úr fornöld.',
     name_lore_lbl:      'NORRÆNA NAFNIÐ ÞITT',
-    name_lore_intro_add: 'Gefðu Rúnari norræna nafnið þitt, þitt eigið eða nafn sem þú velur þér, og hann les hvað það ber.',
-    name_lore_add_btn:  'Gefðu Rúnari norræna nafnið þitt',
+    name_lore_intro_add: 'Segðu Rúnari norræna nafnið þitt, þitt eigið eða nafn sem þú velur þér, og hann les hvað það ber með sér.',
+    name_lore_add_btn:  'Segðu Rúnari norræna nafnið þitt',
     name_lore_limit:    'Rúnar hefur þegar lesið þau nöfn sem þú gafst honum.',
     tree_admin_reset:      'ENDURSTILLA LÍFSRÚN (ADMIN)',
     tree_admin_reset_done: 'Lífsrún endurstillt.',
@@ -2136,7 +2136,7 @@ const UI_TEXT = {
     name_no_norse:      'Rúnar sér enga norræna rót í þessu nafni.',
     name_known_untraced: 'Rúnar þekkir þetta nafn, en hefur ekki rakið rætur þess.',
     name_no_norse_from: 'Rúnar sér enga norræna rót í þessu nafni — það á rætur að rekja til {origin}.',
-    name_lore_intro:    'Rúnar getur litið á nafnið þitt og segir hreint út ef það ber ekkert norrænt.',
+    name_lore_intro:    'Rúnar getur litið á nafnið þitt og segir hreint út ef það ber ekkert norrænt með sér.',
     tree_rs_teaser:     'Þessi rún er rótin undir öllu sem þú ert — hún hefur verið þín frá fæðingu. Rúnar les enga framtíð úr henni; hann hjálpar þér að muna hana.',
     life_rune_free:   'Fr\u00edtt',
     tree_rs_balance:    'spár:',
@@ -2175,7 +2175,7 @@ const UI_TEXT = {
       'Suma daga talar steinninn hátt. Aðra daga hvíslar hann. En hann talar alltaf.',
       'Rún ákveður ekkert. Hún gefur þér eitthvað til að horfa á og ákvörðunin er þín.',
       'Hvað sem þú berð með þér — legðu það til hliðar. Lesturinn hefst hér.',
-      'Dragðu þegar þér hentar. Engin stund er röng, aðeins sú sem þú velur.',
+      'Dragðu þegar þér hentar. Engin stund er röng.',
     ],
     hero_quote:         '"Rúnirnar spá ekki fyrir um örlög þín.<br>Þær sýna hvert á að líta."',
     hero_down_aria:     'Niður að lestrinum',   // 2026-10-09: „niður að“ + þgf. (korpus „niður að“ 26 390, „að lestrinum“ 127); jen pro čtečku
