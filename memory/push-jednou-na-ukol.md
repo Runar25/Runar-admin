@@ -17,5 +17,7 @@ na push“: *„10. ano“*. Pravidlo „push ihned“ (CLAUDE.md §7, §17) pla
 - Úkol z několika commitů (oprava + BACKLOG + DECISIONS): commituj průběžně, `git push` jednou po posledním, na pozadí.
 - Hlášení pre-push „✅ HOTOVO … Push NEOPAKUJ“ (DECISIONS 2026-11-28 (4)): push je hotový, druhý by testoval cizí commit — neopakuj.
 - „nic nového k odeslání“ = moje commity odnesl push jiné session; ověř `git branch -r --contains <sha>` a jdi dál.
+- **Appka jde ven jednou denně ve 20:00** (owner 2026-12-27, T-28; `.github/workflows/appka-cloudflare.yml`), ne po pushi: ownerovi řekni „večer“, ne „je to venku“.
+  Jen vážná chyba (přihlášení, čtení, ztráta dat, peníze) hned, značkou `[ihned: důvod]` ve zprávě commitu. Dávka nesmí být extrémně velká: pre-push počítá verze.
 - Nasazení edge funkce dál jen z pushnutého stavu (working-style „Explore → Plan → Implement“).
 Souvisí: [[parallel-code-sessions-collision]].

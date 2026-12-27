@@ -6,7 +6,7 @@
 # Soubory z v2/ jdou do kořene (app.therunekeeper.com/runar-reader.html); appka má cesty relativní, hlídá verify_sw_shell.js (2026-12-22).
 #   python -X utf8 scripts/appka_nasad.py            jen balíček do hosting/public/ (vypíše, co vynechal)
 #   python -X utf8 scripts/appka_nasad.py --nanecisto  balíček + cf deploy --dry-run (nepotřebuje klíč)
-#   python -X utf8 scripts/appka_nasad.py --nasadit    balíček + cf deploy; po každém pushi to dělá .github/workflows/appka-cloudflare.yml
+#   python -X utf8 scripts/appka_nasad.py --nasadit    balíček + cf deploy; denně ve 20:00 to dělá .github/workflows/appka-cloudflare.yml
 #   python -X utf8 scripts/appka_nasad.py --over       balíček × to, co podává ADRESA, soubor po souboru (i spolu s --nasadit)
 import concurrent.futures, glob, hashlib, io, os, shutil, subprocess, sys, tarfile, time, urllib.error, urllib.request
 

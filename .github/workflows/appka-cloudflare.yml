@@ -1,9 +1,15 @@
-# Appka na Cloudflare po každé změně (CODE-tune 2026-12-23, owner „ano, priprav automaticke nahravani na cloudflare“, T-13).
+# Appka na Cloudflare jednou denně ve 20:00 (CODE-tune 2026-12-23, owner „ano, priprav automaticke nahravani na cloudflare“, T-13).
 # Proč tady a ne z počítače ownera: nahrávání nesmí stát na něčím přihlášení; klíč umí jen Workers a dostane ho jediný krok.
 # Selže-li běh, GitHub pošle e-mail tomu, kdo pushnul. Ručně: Actions → Appka na Cloudflare → Run workflow.
+# 2026-12-27 (owner k T-28 „spis si myslim, ze to ma byt ano“): do té doby se nahrávalo po každém pushi, 2026-12-27 tři verze za 82 minut.
+# Teď jde ven jedna verze večer. Vážnou chybu (přihlášení, čtení, ztráta dat, peníze) pošle hned push, jehož některý commit má ve zprávě
+# značku s důvodem: hranatá závorka, slovo ihned, dvojtečka, důvod. Push sám se nezastavuje: větev je společná a stála by i práce mimo appku.
+# Každý večer se nahrává, i když se nic nezměnilo: stejný balíček nikomu nic nezmění a výpadek z předchozího dne se tím sám spraví.
 name: Appka na Cloudflare
 
 on:
+  schedule:
+    - cron: '0 20 * * *'   # UTC = islandský čas celý rok
   push:
     branches: [main]
     paths:
@@ -16,13 +22,14 @@ on:
 permissions:
   contents: read
 
-# Víc session pushuje krátce po sobě: běhy jdou po jednom a z čekajících zůstane jen nejnovější, starší verze nepřepíše novější.
+# Běhy se mohou potkat (večerní a vážná chyba): běhy jdou po jednom a z čekajících zůstane jen nejnovější, starší verze nepřepíše novější.
 concurrency:
   group: appka-cloudflare
   cancel-in-progress: false
 
 jobs:
   nahrat:
+    if: github.event_name != 'push' || contains(toJSON(github.event.commits.*.message), '[ihned:')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

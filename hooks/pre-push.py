@@ -318,6 +318,27 @@ def commity_v_pushi():
     a = ['log', '--format=%h %an: %s'] + ([rozsah] if isinstance(rozsah, str) else list(rozsah))
     return [l[:110] for l in git(*a).stdout.splitlines() if l.strip()]
 
+def verze_appky():
+    """Kdy půjdou změny appky z tohohle pushe ven (2026-12-27, owner T-28): jednou denně ve 20:00 z GitHubu, vážná chyba hned. Jen řekne,
+    nic nezastavuje. VELKA_DAVKA: běžný den mívá 3–5 verzí, 2026-12-26 jich bylo 11 a to už owner nechce („at toho zase neni extremne moc“)."""
+    import datetime
+    VELKA_DAVKA = 8
+    if not zaklad or not git('diff', '--name-only', zaklad, cil, '--', 'v2', 'hosting').stdout.strip():
+        return
+    if '[ihned:' in git('log', '--format=%B', zaklad + '..' + cil).stdout:
+        print('[pre-push] appka: commit má značku [ihned: …] → nová verze jde ven hned po pushi.')
+        return
+    ted = datetime.datetime.now(datetime.timezone.utc)
+    od = ted.replace(hour=20, minute=0, second=0, microsecond=0)
+    if od > ted:
+        od -= datetime.timedelta(days=1)
+    n = len(git('log', '--format=%h', '--since=' + od.isoformat(), cil, '--', 'v2/sw.js').stdout.split())
+    kam = 'dnes' if ted.hour < 20 else 'zítra'
+    print('[pre-push] appka: nová verze půjde ven %s ve 20:00 (čeká jich %d). Vážná chyba (přihlášení, čtení, ztráta dat, peníze) = '
+          '[ihned: důvod] ve zprávě commitu.' % (kam, n))
+    if n > VELKA_DAVKA:
+        print('[pre-push] ⚠ appka: dávka už je velká (%d verzí) — další změny vzhledu a chování nech na příští den (owner 2026-12-27).' % n)
+
 def posli_otestovane(proc):
     """Pošle na server přesně otestované commity (sha, ne jméno větve); vrátí True, když to prošlo.
     Vnořený push jde přes tuhle bránu znovu — commit je zapsaný jako prošlý, smoke se nepustí. Jen jedna úroveň vnoření."""
@@ -425,6 +446,7 @@ if not ok:
     print('\n[pre-push] ZABLOKOVÁNO — smoke neprošel. Oprav to, nebo `git push --no-verify`.')
     sys.exit(1)
 zapsat_proslo()   # commit prošel — platí i tehdy, když se mezitím posunula větev nebo server
+verze_appky()
 posunute, nove = [], []
 for ref, sha, _cekano, _vzd in vetve:
     ted = git('rev-parse', '--verify', '-q', ref).stdout.strip()
