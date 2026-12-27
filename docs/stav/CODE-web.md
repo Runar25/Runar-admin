@@ -12,6 +12,7 @@
 - Runes Collection, ‹ BACK a jednotný vzhled jsou naživo (v1000, DECISIONS 2026-12-27 (2)); appka i web přeměřené 2026-12-27, bez vady; ‹ BACK na telefonu ownera funguje.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
   Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.
+- 2026-12-28 ráno: první noční záloha s heslem mimo příkazovou řádku (`sedmz.js`, 3:30) — ověřit v logu zálohy, že proběhla databáze i konverzace.
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd (2026-12-26 owner od Sigrún odpověď ještě nemá): až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
@@ -28,11 +29,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-20** (2026-12-27, zálohy) Mám upravit zálohování tak, aby heslo nebylo vidět ve výpisu procesů, a heslo samotné neměnit?
 
 ## Zodpovězeno
+- (2026-12-27) W-20: „ano, uprav zálohování a heslo nech stejné“ → DECISIONS 2026-12-27 (13).
 - (2026-12-27) W-19: „ano, schvaluju zkrácení úvodní věty v obou jazycích“ → DECISIONS 2026-12-27 (12).
 - (2026-12-27) W-17, W-18: „ano, schvaluju vybranou runu i věty u životní runy“ → DECISIONS 2026-12-27 (11).
 - (2026-12-27) W-16: „ano, schvaluju stojan s runami nahoře.“ → DECISIONS 2026-12-27 (5).
 - (2026-12-27) W-15: „schvaluju.“ → DECISIONS 2026-12-27 (1).
-- (2026-12-26) W-14: „ano, schvaluju Runes Collection podle modelu, i všude jinde“ a ‹ BACK stále vidět → DECISIONS 2026-12-26 (7).
