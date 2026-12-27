@@ -6,7 +6,7 @@ texts are not here; section 13 says where each one lies.
 *Changelog: 2026-12-17 founded (CODE-tune) as the entry every other rune follows (H176, H179). 2026-12-17 section 2 approved (H182);
 the record of tries and the contradictions moved to `docs/runy/kenaz.zkouseno.md`, so the entry holds only what is valid (H182). English first; the Icelandic file is founded
 with the same headings and written anew once the English content is approved. 2026-12-20 tensions and images (H206, H215); 2026-12-22
-tension 3.3e (H224); 2026-12-23 images checked against the code; 2026-12-27 section 5 and the pair with Gebo approved (H266); counts, image
+tension 3.3e (H224); 2026-12-23 images checked against the code; 2026-12-27 section 5 and the pair with Gebo approved (H266), section 5.1 (H267); counts, image
 table and stale references corrected after an audit (lab `docs/eval/2026-12-19-jadro-cteni/README.md` §46).*
 
 **State:** ✅ approved by the owner · 🔶 proposal, the owner has not seen it · — in store.
@@ -18,7 +18,7 @@ through `lifeRuneSpan`, a modern division of the year). Before it Raidho, after 
 `v2/runar-config.js`): rule T05 does not bind it, but its seeing has a cost of its own (M4). Keywords, world and element stay in the code.
 
 ## 2. Meaning without images ✅ (owner 2026-12-17, H182)
-This is the first part of the **core of the rune** (card `sfery-a-obrazy.md`, row “core of a rune”); section 5 is the second, the third (what it is not) is not approved yet.
+This is the first part of the **core of the rune** (card `sfery-a-obrazy.md`, row “core of a rune”); section 5 is the second, section 5.1 the third (what it is not).
 What happens in a life when Kenaz is there. No light, no fire, no torch: those are images (section 7). Forces V1–V6 are the layers in
 `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json`, each with its quotation from the owner's description.
 | # | principle | in a life | force | origin |
@@ -87,8 +87,8 @@ a group of texts**; the others say directly what the symbol means in a life (own
 | shared word | Kenaz | the other rune | the difference in one line | origin |
 |---|---|---|---|---|
 | clarity, no longer able not to see | a small reach, one thing ahead; it must be fed | **Sowilo**: the sun lights the path so one sees where one stands; it need not persuade itself to shine; too sharp a light dazzles | Sowilo shines by itself, over the whole path. Kenaz reaches a step, and only while someone tends it. | 👤 both descriptions · the missing boundary found by Gemini, confirmed in the lab (`docs/eval/2026-12-14-encyklopedie-run/README.md`) |
-| seeing it differently | the thing gets its edges | **Dagaz**: a change of perspective, the same world from the other side, a threshold between two states | In Dagaz the one who looks has changed. In Kenaz the thing has. | 👤 both descriptions · 🔧 the line |
-| naming, a form for it | a question finds its form by being looked at, and the form is for the hands | **Ansuz**: a word names a thing so exactly it cannot be unseen; a word can also cover what is real | Ansuz comes through a word, said or heard. Kenaz through looking and making. | 👤 both descriptions · 🔧 the line |
+| seeing it differently | the thing gets its edges | **Dagaz**: a change of perspective, the same world from the other side, a threshold between two states | In Dagaz the whole view changes. In Kenaz one thing comes clear, and the rest is looked at as before. | 👤 both descriptions · 🔧 the line, as in 5.1 (H267) |
+| naming, a form for it | a question finds its form by being looked at, and the form is for the hands | **Ansuz**: a word names a thing so exactly it cannot be unseen; a word can also cover what is real | Ansuz comes through a word, said or heard. Kenaz begins with something seen; it can be said afterwards. | 👤 both descriptions · 🔧 the line, as in 5.1 (H267) |
 | already there | there all along, only unlit; once seen, it can be worked | **Ingwaz**: something ripens inside, closed, until it is ready | Ingwaz is not to be opened yet. What Kenaz shows is ready to be seen. | 👤 both descriptions · 🔧 the line |
 
 ⚠ One point to watch: the owner's description of Sowilo also says clarity can be unpleasant when it shows what we did not want to see.
@@ -100,6 +100,15 @@ The second part of the core of the rune, common to all three spheres; the shadow
 |---|---|---|
 | too much | Too much: one thing takes all the attention, and nothing else gets a say. | ✅ H266 · “say” from M5 · changed after Gemini’s objection (H265) |
 | missing | Too little: what needs attention does not get it, so it stays unclear, stays unmade, or fades. | ✅ H266 · 🔧 M3, M5, M6 |
+
+### 5.1 What it is not ✅ (owner 2026-12-27, H267)
+The third part of the core of the rune. Each line says an event and names no other rune (H190); the neighbours it guards against are in section 4.
+| # | what it is not | origin |
+|---|---|---|
+| N1 | One thing comes clear; everything else is looked at as before. | ✅ H267 |
+| N2 | What it shows is ready to be looked at, not still ripening out of sight. | ✅ H267 |
+| N3 | Seeing a thing is not yet shaping it or keeping it going. | ✅ H267 |
+| N4 | It begins with something seen, not with something said. | ✅ H267 · 🔧 from the two descriptions |
 
 ## 6. Life situations 🔶 (about people in general, never about the reader)
 Each situation names the meaning (M, section 2) it shows: this is the supply of the open fan (H184), several places in life where the same meaning holds.

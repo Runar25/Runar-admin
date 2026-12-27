@@ -1233,7 +1233,7 @@
     "kde": [
      "hlášení z appky"
     ],
-    "nejnizsi_shoda": 0.33,
+    "nejnizsi_shoda": 0.38,
     "priznaky": []
    }
   },
@@ -3544,6 +3544,22 @@
     "otisk": "1b87fbfb60c3",
     "kde": [
      "2026-12-27 21:32 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H267": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-27 v session 009e0353: celá zpráva je citovaná věta, odpověď na otázky 65, 67, 69 a 70.",
+   "otazka": "Do the four lines on what Kenaz is not hold?",
+   "vyklad": "Decision: lines 65, 67, 69 and 70 hold.",
+   "vaha": "fixed",
+   "jednorazove": "schválené věty jednoho hesla runy, ne pravidlo karty; zapsáno v docs/runy/kenaz.md, oddíl 5.1",
+   "puvod": {
+    "otisk": "8ca214099a1f",
+    "kde": [
+     "2026-12-27 22:09 session 009e0353"
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []

@@ -834,3 +834,7 @@ Owner: *„porovnej to s gemini. co z toho vychazi?“*. Zdroj: `docs/eval/2026-
 - Pátý obraz s rozdílem EN/IS je písek (K27): angličtina přišla o „small“, islandština ho má.
 - 66: Gemini má pravdu, že bez ní v jádru nic neodděluje Kenaz od Ansuzu (M1–M7 o slově mlčí, M3 „question at last in its right form“ je Ansuzu blízko). Jeho oprava mé námitky platí jen napůl: #206 hranici „začíná viděním“ neruší, ale s „being told is not enough“ se tluče, protože druhý se to dozví vyslovením.
 - Návrh 70 (#243): *It begins with something seen, not with something said.* Ostatní tři zaměňované runy hranici mají (Sowilo M1 a M6, Dagaz 65, Ingwaz 67).
+
+## 48. Schváleno 65, 67, 69, 70 (H267): jádro Kenazu je celé (2026-12-27)
+
+Owner: *„65, 67, 69, 70 platí“*. Heslo: oddíl 2 (co runa dělá, H182), oddíl 5 (druhá strana, H266), oddíl 5.1 (čím není, H267). Řádky Dagaz a Ansuz v oddílu 4 srovnány s 5.1. IS oddíl 5 a 5.1 napsán (GreynirCorrect a korpus; GPT ne). Další: sféry po jedné (věta a čím není), definice druhé věty (#235).

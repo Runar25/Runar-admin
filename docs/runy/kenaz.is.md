@@ -1,7 +1,7 @@
 # Rune entry: Kenaz ᚲ (encyclopedia of the runes — the pattern for every rune, proposal) — Icelandic version (empty frame)
 
 **This file alone owns:** the Icelandic text of the rune entry Kenaz. The English one is `docs/runy/kenaz.md`.
-**State:** section 2 is written (2026-12-17); the rest waits. The Icelandic is filled in once the owner has approved the English, and is written anew in Icelandic, not translated (CLAUDE.md §2).
+**State:** sections 2 and 5 are written (2026-12-17, 2026-12-27); the rest waits. The Icelandic is filled in once the owner has approved the English, and is written anew in Icelandic, not translated (CLAUDE.md §2).
 
 ## 1. Identity (from the code, not copied)
 
@@ -21,7 +21,20 @@ Skrifað á íslensku eftir að enski textinn var samþykktur, ekki þýtt. Athu
 
 ## 4. What the words mean here, and what they do not 🔶
 
-## 5. Too much, and missing 🔶
+## 5. Too much, and missing ✅ (owner 2026-12-27, H266)
+Skrifað á íslensku eftir að enski textinn var samþykktur, ekki þýtt. Athugað með GreynirCorrect og málheild (`is-vazba.py`); GPT-yfirlestur ekki keyrður.
+| | hvernig það birtist |
+|---|---|
+| of mikið | Of mikið: Eitt fær alla athyglina og ekkert annað kemst að. |
+| of lítið | Of lítið: Það sem þarf athygli fær hana ekki. Því verður það áfram óljóst, verður aldrei til eða dofnar. |
+
+### 5.1 What it is not ✅ (owner 2026-12-27, H267)
+| # | það sem Kenaz er ekki |
+|---|---|
+| N1 | Eitt skýrist; allt annað er séð sömu augum og áður. |
+| N2 | Það sem Kenaz sýnir má skoða strax; það er ekki enn að þroskast í felum. |
+| N3 | Að sjá eitthvað er ekki enn að móta það eða halda því gangandi. |
+| N4 | Kenaz byrjar á því sem sést, ekki á því sem er sagt. |
 
 ## 6. Life situations 🔶 (about people in general, never about the reader)
 
