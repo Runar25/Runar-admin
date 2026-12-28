@@ -5,7 +5,7 @@
 # a chybu zahodily; od října zůstalo přes 14 000 profilů, přes 100 GB. Kontroly ze smoke po sobě od téhož dne uklízí fronta prohlížečů
 # (prohlizec_fronta.js); tohle najde staré zbytky a ty po ručně puštěných kontrolách.
 # Co je naše: předpony, které v repu opravdu stojí u mkdtemp (čtou se z kódu, žádný seznam tady), s koncovkou, jakou mkdtemp dává.
-# K tomu prázdné složky scoped_dir<čísla>, které nechává Chrome. Nic mladšího než 24 hodin, nic jiného, na odkazy (junction) se nesahá.
+# K tomu složky scoped_dir<čísla> bez jediného souboru, které nechává Chrome. Nic mladšího než 24 hodin, nic jiného, na odkazy (junction) se nesahá.
 #   python -X utf8 scripts/utils/uklid_temp.py            jen vypíše, kolik čeho je (nic nemaže)
 #   python -X utf8 scripts/utils/uklid_temp.py --smaz     smaže; trvale, bez koše
 #   python -X utf8 scripts/utils/uklid_temp.py --test     samotest ve vlastní dočasné složce
@@ -38,7 +38,7 @@ def najdi(temp, pred, ted=None):
             if not e.is_dir(follow_symlinks=False) or getattr(st, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT: continue
             if ted - st.st_mtime < STARE_S: continue
             sk = next((x for x, r in vz if r.match(e.name)), None)
-            if not sk and re.match(r'scoped_dir\d+_\d+\Z', e.name) and not any(os.scandir(e.path)): sk = 'scoped_dir (prázdné)'
+            if not sk and re.match(r'scoped_dir\d+_\d+\Z', e.name) and not any(fs for _, _, fs in os.walk(e.path)): sk = 'scoped_dir (prázdné)'
             if sk: ven.append((sk, e.path))
         except OSError: continue
     return ven
