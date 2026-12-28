@@ -560,7 +560,7 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
    - [ ] ⏸ *(odloženo do přechodu hostingu — owner 2026-11-02 „3. ano“, DECISIONS 2026-11-02 (13): dokud je repo veřejné, nic neschová)*
      **F4 schovat:** buildery a RUNE_IMAGES z veřejných souborů appky pryč; appka posílá jen vstupy (bez vlastního skládání a sáčku v localStorage); shrine (laboratoř promptu) přes cestu jen pro admina;
      pak soukromé repo (krok 3) a nové klíče Supabase (krok 9).
-2. **Supabase Free → Pro**, ověřit, že denní zálohy běží. *(owner 2026-12-28 „ano“: Pro běží od 2026-12-28 z kreditu 75 $, denní zálohy ověřené přes `supabase backups list`; zbývá výkon Micro, DECISIONS 2026-12-28 (3))*
+2. **Supabase Free → Pro**, ověřit, že denní zálohy běží. *(owner 2026-12-28 „ano“: Pro běží od 2026-12-28 z kreditu 75 $, denní zálohy ověřené přes `supabase backups list`; výkon Micro od 2026-12-28 11:11 UTC, appka po restartu ověřená, DECISIONS 2026-12-28 (3))*
 3. **Repo soukromé.** Historie, klony a forky zůstanou — dnešní prompt brát jako vyzrazený (úsudek).
 4. **Cloudflare:** *(2026-12-22, vede CODE-tune, DECISIONS 2026-12-22 (1))* místo Pages **Workers se soubory** (projekt `hosting/`,
    nasazení `python -X utf8 scripts/appka_nasad.py --nasadit`). Ověřeno na místním běhu Cloudflare: 63 souborů shodných s gitem, zvuk po
