@@ -22,7 +22,8 @@
 # `commit_vlastni.py commit`; pathspec commit a nástroj Edit zastaví hooky (DECISIONS 2026-10-11 (58)).
 # Text útoku skládej z kousků (`'…xyz' + '.md'`), když nese vzor, který některá kontrola hledá i v scripts/ — jinak smoke chytí tenhle
 # soubor (2026-10-11: odkaz na neexistující doc, pevná cesta k repu a výčet nástrojů IS v případech kola 3 / 4g zastavily push).
-import hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, time
+import hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, threading, time
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/')
 # git bez proměnných, které nastaví hook (GIT_INDEX_FILE, GIT_DIR…): jinak by příkazy v kopii sahaly na index hlavního stromu.
@@ -30,7 +31,10 @@ ENV = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
 # Cache ve SPOLEČNÉM .git: pre-push pouští smoke v dočasném worktree, kde je .git soubor — cache v něm by nepřežila ani jeden push.
 _spol = subprocess.run(['git', '-C', ROOT, 'rev-parse', '--path-format=absolute', '--git-common-dir'],
                        capture_output=True, text=True, env=ENV).stdout.strip()
-CACHE = (_spol or ROOT + '/.git').replace('\\', '/') + '/runar-protipriklady.json'
+CACHE = os.environ.get('RUNAR_PROTI_CACHE') or (_spol or ROOT + '/.git').replace('\\', '/') + '/runar-protipriklady.json'
+# Víc než DAVKA útoků se rozdělí do dávek a NARAZ dávek běží souběžně, každá ve své kopii (2026-12-28, CODE-tune, owner „optimalizace celeho
+# systemu“): 20 útoků na jednu pomalou kontrolu běželo za sebou čtvrt hodiny a drželo frontu odesílání všem session.
+DAVKA, NARAZ = 5, 4
 # Výstup kontroly, která propustila útok typu chyti (2026-10-12): bez něj „exit 0“ neřekne, co kontrola viděla (souběh, jiná stránka…).
 PROPUSTENE = (_spol or ROOT + '/.git').replace('\\', '/') + '/runar-protipriklady-propustene'
 POSLEDNI_VYSTUP = ''
@@ -882,17 +886,71 @@ def beh(W, sk):
     return r.returncode, radek
 
 
-def uloz_cache(cache):
+def uloz_cache(klice):
+    # 2026-12-28 (CODE-tune): zapisují se jen NOVÉ klíče a přidají se k tomu, co je na disku teď. Dřív každý běh přepsal soubor tím, co si
+    # načetl na začátku: dva běhy naráz si výsledky mazaly (21 hotových útoků zmizelo) a další push je pouštěl znovu.
     # 2026-12-05 (CODE-read, owner „už nechci, aby se to opakovalo“): cache se dřív psala jen ve finally na konci běhu. Push, který
     # pouštěl ~15 útoků na ㊔ telefon (každý ~1 min), byl zabit — a další push je pouštěl všechny znovu. Pre-push teď smoke po stropu
     # (RUNAR_PREPUSH_LIMIT_S) zabíjí sám, takže hotové útoky se musí uložit hned, ať další push naváže. Zápis přes rename = nikdy půlka.
+    zamek = CACHE + '.zamek'; konec = time.time() + 10
+    while True:
+        try:
+            os.close(os.open(zamek, os.O_CREAT | os.O_EXCL)); break
+        except OSError:   # i PermissionError: Windows ho vrátí, když druhý zámek právě maže
+            try:
+                if time.time() - os.path.getmtime(zamek) > 30: os.remove(zamek)   # zůstal po zabitém běhu
+            except OSError: pass
+            if time.time() > konec: return   # jen mezipaměť: nezapsaný útok se příště pustí znovu
+            time.sleep(0.02)
     try:
+        try:
+            cache = json.load(open(CACHE, encoding='utf-8'))
+        except (OSError, ValueError):
+            cache = {}
+        cache.update((k, 'ok') for k in klice)
         tmp = CACHE + '.%d.tmp' % os.getpid()
         with open(tmp, 'w', encoding='utf-8') as f:
             json.dump(cache, f, ensure_ascii=False, indent=0)
         os.replace(tmp, CACHE)
     except OSError:
         pass
+    finally:
+        try: os.remove(zamek)
+        except OSError: pass
+
+
+def _samotest_cache():
+    global CACHE
+    d = tempfile.mkdtemp(prefix='proti-cache-'); CACHE = d.replace('\\', '/') + '/c.json'
+    t = [threading.Thread(target=lambda n=n: [uloz_cache(['%d-%d' % (n, i)]) for i in range(15)]) for n in range(4)]
+    for x in t: x.start()
+    for x in t: x.join()
+    n = len(json.load(open(CACHE, encoding='utf-8'))); zbyl = os.listdir(d)
+    shutil.rmtree(d, ignore_errors=True)
+    ok = n == 60 and zbyl == ['c.json']
+    print(('OK    ' if ok else 'FAIL  ') + 'protipříklady: čtyři souběžné zápisy výsledků, zůstalo %d ze 60, soubory %s' % (n, zbyl))
+    return 0 if ok else 1
+
+
+def souberne(ids):
+    """Dávky souběžně, každá jako vlastní proces s vlastní kopií repa. Vrátí řádky FAIL; útok bez výsledku je taky FAIL."""
+    ids = sorted(ids, key=lambda i: PRIPADY[i][1])
+    davky = [ids[j:j + DAVKA] for j in range(0, len(ids), DAVKA)]
+    def pust(x):
+        n, d = x
+        if n < NARAZ: time.sleep(n * 1.5)   # git worktree add ne ve stejnou chvíli
+        r = subprocess.run([sys.executable, '-X', 'utf8', os.path.abspath(__file__), '--davka=' + ','.join(map(str, d))],
+                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+        radky = r.stdout.split('\n')
+        ok = [l for l in radky if l.startswith('  ok ')]
+        zle = [l for l in radky if l.startswith('FAIL') and not l.startswith('FAIL  protipříklady:')]
+        if len(ok) + len(zle) != len(d) or (r.returncode == 0) != (not zle):
+            zle.append('FAIL  dávka útoků %s: %d výsledků z %d, exit %s — %s' % (sorted({PRIPADY[i][1] for i in d}), len(ok) + len(zle), len(d),
+                                                                              r.returncode, (r.stderr or r.stdout).strip()[-300:]))
+        print('\n'.join(ok), flush=True)
+        return zle
+    with ThreadPoolExecutor(NARAZ) as ex:
+        return [l for v in ex.map(pust, enumerate(davky)) for l in v]
 
 
 def _bezi(pid):
@@ -924,6 +982,8 @@ def uklid_opustenych():
 
 
 def main():
+    if '--test-cache' in sys.argv: return _samotest_cache()
+    davka = next((x[8:] for x in sys.argv[1:] if x.startswith('--davka=')), None)
     argy = [x for x in sys.argv[1:] if not x.startswith('--')]
     vse = '--vse' in sys.argv
     # Otisk KÓDU nástroje bez seznamu PRIPADY (2026-10-11): s ním přidání jediného útoku kteroukoli session zneplatnilo cache všech
@@ -937,7 +997,7 @@ def main():
     pokr = []
     if not _samotest_pokryti():
         pokr.append('FAIL  protipříklady: samotest ráčny pokrytí neprošel (pokryti() v scripts/protipriklady.py)')
-    if not argy:
+    if not argy and davka is None:
         chybi, navic = pokryti(open(os.path.join(ROOT, 'smoke.py'), encoding='utf-8').read(), PRIPADY, BEZ_UTOKU,
                                lambda m: os.path.exists(os.path.join(ROOT, 'scripts', m)))
         for k in chybi:
@@ -946,6 +1006,7 @@ def main():
             print('ℹ  BEZ_UTOKU: už má útok nebo není ve smoke — vyškrtni: ' + ' · '.join(navic))
     vybrane = [p for p in PRIPADY if not argy or p[1] in argy]
     kspusteni = [p for p in vybrane if vse or argy or cache.get(klic(p, ja)) != 'ok']
+    if davka is not None: kspusteni = [PRIPADY[int(i)] for i in davka.split(',')]
     if not kspusteni:
         if pokr:
             for c in pokr: print(c)
@@ -955,8 +1016,11 @@ def main():
               % (len(PRIPADY), len({p[1] for p in PRIPADY})))
         return 0
 
-    uklid_opustenych()
-    subprocess.run(['git', '-C', ROOT, 'worktree', 'prune'], capture_output=True, env=ENV)
+    if davka is None:
+        uklid_opustenych()
+        subprocess.run(['git', '-C', ROOT, 'worktree', 'prune'], capture_output=True, env=ENV)
+        if len(kspusteni) > DAVKA:
+            return vysledek(pokr + souberne([i for i, p in enumerate(PRIPADY) if p in kspusteni]), len(kspusteni))
     W = tempfile.mkdtemp(prefix='proti-').replace('\\', '/') + '/w'
     open(os.path.dirname(W) + '/pid.txt', 'w').write(str(os.getpid()))   # podle něj pozná úklid příštího běhu, že tahle kopie žije
     subprocess.run(['git', '-C', ROOT, 'worktree', 'add', '--detach', '-q', W, 'HEAD'], check=True, env=ENV)
@@ -990,8 +1054,7 @@ def main():
                 continue
             spravne = (k1 == 0) if typ == 'nesmi' else (k1 != 0)
             if spravne:
-                cache[klic(p, ja)] = 'ok'
-                uloz_cache(cache)
+                uloz_cache([klic(p, ja)])
                 print('  ok   %-8s %s [%s]%s' % (typ, sk, rel, ('  | ' + r1[:90]) if r1 else ''))
             elif typ == 'nesmi':
                 chyby.append('FAIL  %s [%s]: FALEŠNĚ ČERVENÁ na správném kódu (%s)' % (sk, rel, r1[:90]))
@@ -1004,15 +1067,17 @@ def main():
     finally:
         subprocess.run(['git', '-C', ROOT, 'worktree', 'remove', '--force', W], capture_output=True, env=ENV)
         shutil.rmtree(os.path.dirname(W), ignore_errors=True)
-        uloz_cache(cache)
-    chyby = pokr + chyby
+    return vysledek(pokr + chyby, len(kspusteni))
+
+
+def vysledek(chyby, spusteno):
     for c in chyby:
         print(c)
     if chyby:
-        print('FAIL  protipříklady: %d z %d spuštěných útoků nesedí' % (len(chyby), len(kspusteni)))
+        print('FAIL  protipříklady: %d z %d spuštěných útoků nesedí' % (len(chyby), spusteno))
         return 1
     print('OK    protipříklady: %d spuštěno (změněné kontroly), všechny sedí; celkem %d útoků na %d kontrol'
-          % (len(kspusteni), len(PRIPADY), len({p[1] for p in PRIPADY})))
+          % (spusteno, len(PRIPADY), len({p[1] for p in PRIPADY})))
     return 0
 
 

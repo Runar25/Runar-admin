@@ -1317,11 +1317,16 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊵ 2026-10-11 (CODE-read, kolo 3 kontroly): kontroly samy pod útokem — podstrčená chyba v čisté kopii musí kontrolu shodit.
 # Běží jen útoky na kontroly změněné od posledního úspěchu (cache ve společném .git), jinak ~1 s. Proč → hlavička nástroje.
 print('\n' + chr(0x32B5) + ' PROTIPŘÍKLADY — KONTROLY POD ÚTOKEM (scripts/protipriklady.py)')
-r = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'protipriklady.py')],
-                   capture_output=True, text=True, encoding='utf-8')
-radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
-prvni = radky[-1] if radky else 'protipriklady probehly'
-check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+# 2026-12-28 (CODE-tune): když už něco selhalo, push stejně neprojde a útok na vadném stromě nemá smysl → pustí je až opravený běh.
+# Dřív takový push zkoušel útoky dál a držel frontu odesílání všem.
+if fail_count:
+    print('  ⏭  útoky nepuštěny: %d kontrol výš selhalo — oprav je, útoky pustí další běh' % fail_count)
+else:
+    r = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'protipriklady.py')],
+                       capture_output=True, text=True, encoding='utf-8')
+    radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+    prvni = radky[-1] if radky else 'protipriklady probehly'
+    check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
 # ㊁ Mapa nosičů (CODE-read 2026-10-13, BACKLOG „Mapa nosičů“ z 2026-08-21): ke každému pravidlu §N v CLAUDE.md stojí v MAPA skriptu,
 # která kontrola, hook nebo nástroj ho drží, nebo „nevynutitelné + proč“. Padá na nové § bez řádku, řádek pro zrušené §, nosič, který
