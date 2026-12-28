@@ -6,6 +6,8 @@ metadata:
   type: feedback
   originSessionId: 009e0353-0042-4269-aa26-9eb8b84a51d4
   modified: 2026-12-28T11:32:24.369Z
+spoust_zprava: (?i)dohled|resili jsme|řešili jsme
+spoust_soubor: docs/eval/**/vrstvy-dohledavka*.md
 ---
 
 Dohledaný výrok ownera nepředkládej jako platný, dokud nepřečteš celou jeho zprávu a co jí předcházelo. Ke každému řekni, na co odpovídal, jestli ho nepřekonal novější a čím se liší od zapsané definice.

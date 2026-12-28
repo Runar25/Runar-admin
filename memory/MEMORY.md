@@ -88,6 +88,3 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 - [V4: známky u zdroje](znamky-u-zdroje.md) — každý vstup V4 má známku v knihovna/ (A–D, X, ?, historie); ownerovu známku z chatu zapsat hned
 - [V4: jak pracujeme](v4-jak-pracujeme.md) — cesta návrhu s datem a důvodem, nad ní definice (co část říká, ne jak zní), celé čtení; platí pro všechny části (owner 2026-12-27)
 - [Soubory k předání](soubory-do-schranky.md) — ukázané soubory rovnou otevřít v Průzkumníku, pohromadě (owner 2026-12-28; schránka přestala fungovat)
-- [Dohledané ověřit v celé zprávě](dohledane-overit-v-kontextu.md) — jedna vytržená věta nemusí platit; říct, čím se liší od definovaného (owner 2026-12-28)
-- [Rekapitulace postupu](rekapitulace-postupu.md) — jednou za čas sám: dělám to správně, jde to lépe, změnit postup? (owner 2026-12-28)
-- [Podagent vidí zprávu ownera](podagent-vidi-zpravu-ownera.md) — slepý čtenář pak není slepý

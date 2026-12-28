@@ -6,6 +6,7 @@ metadata:
   type: feedback
   originSessionId: 009e0353-0042-4269-aa26-9eb8b84a51d4
   modified: 2026-12-28T11:32:25.312Z
+nosic: docs/stav/CODE-v4.md — řádek „Rekapitulace postupu“ v dalším kroku, připomene se po zhuštění
 ---
 
 Po uzavření bloku práce a po zhuštění si sám polož: dělám to správně? jde to lépe? potřebuje postup změnu? Ownerovi to řekni krátce i bez vyzvání.
