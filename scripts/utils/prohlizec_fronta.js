@@ -34,7 +34,14 @@ function zije(soubor, pid) {
 }
 const PREPINACE = ['--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-default-apps', '--disable-sync',
   '--disable-component-extensions-with-background-pages', '--disable-features=OptimizationHints,OptimizationGuideModelDownloading,Translate,MediaRouter'];
-const uklid = (d, pokusu) => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: pokusu, retryDelay: 100 }); } catch (e) {} };
+// Opakování vlastní: rmSync s maxRetries skončil po prvním zamčeném souboru a 3 profily z 15 zůstaly (pre-push 2026-12-28).
+function uklid(d, pokusu) {
+  for (let i = 0; i <= pokusu; i++) {
+    try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) {}
+    if (!fs.existsSync(d)) return;
+    if (i < pokusu) spi(200);
+  }
+}
 
 // Vlastní dočasná složka, přepínače a dohled nad prohlížeči, které kontrola pustí.
 function dohled() {
@@ -51,7 +58,7 @@ function dohled() {
       process.exitCode = 1;
     }
     bezi.forEach((p) => { try { p.kill(); } catch (e) {} });
-    uklid(tmp, 8);
+    uklid(tmp, 40);   // nejvýš 8 s; běžně Chrome skončí do 1–2 s
     pustMisto();   // až po Chrome, jinak by další naběhl vedle dobíhajícího
   });
 }
