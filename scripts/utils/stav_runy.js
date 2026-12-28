@@ -20,7 +20,7 @@ const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..', '..')).replac
 const VYSTUP = 'docs/kostra/stav-run.md';
 // Pořadí vzoru Kenazu (lab jádra oddíl 9 a 10; karta single, kenaz-vety-navrh oddíl 6): napřed napětí sféry, pak obraz, pak to, co stojí na čtení.
 // 2026-12-20 (owner H212, R-11 přes CODE-read: „3 sfery, kazda jeden obraz“): hotová runa = tři sféry, v každé schválené napětí, obraz, čtení
-// (věty 1–4, štítek „single · <Runa> · S<n> …“), ✦, Zrcadlo a Lucerna. Runa dne je odložená (karta runa-dne.md POSTPONED): sloupec zůstává, další krok ji přeskočí.
+// (věty 1–4, štítek „single · <Runa> · S<n> …“), ✦, Zrcadlo a Lucerna. Runa dne hotovou sféru nepodmiňuje (H212): sloupec zůstává, další krok ji přeskočí.
 const VRSTVY = [
   ['tension', 'napětí'], ['image', 'obraz'], ['single', 'čtení'], ['thought', '✦'], ['rune of the day', 'runa dne'], ['mirror', 'Zrcadlo'], ['lantern', 'Lucerna'],
 ];
@@ -184,7 +184,7 @@ function runy(io) {
 function vystup(io) {
   const hlava = '# Stav run (GENEROVANÉ — needitovat; `node scripts/utils/stav_runy.js --zapis`)\n\n' +
     'Skládá se ze záznamu pokusů každé runy (`záznam pokusů runy (docs/runy, přípona zkouseno)`, sloupec verdiktu), z hesla (sféry a napětí) a z appky (štítky sfér).\n' +
-    'Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá nic schváleného (runa dne je odložená a hotovou sféru nepodmiňuje). Hotová runa = tři sféry, každá hotová (H212). Ručně se nic nepíše; stav se mění jen tím, co se zapíše do záznamu.\n';
+    'Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá nic schváleného (runa dne hotovou sféru nepodmiňuje, H212). Hotová runa = tři sféry, každá hotová (H212). Ručně se nic nepíše; stav se mění jen tím, co se zapíše do záznamu.\n';
   const s = runy(io).map((r) => stav(r, io));
   const s1 = s.filter((x) => x.maHeslo), s2 = s.filter((x) => !x.maHeslo);
   return hlava + '\n' + s1.map(md).join('\n\n') + '\n\n## Runy bez hesla\n' + s2.map((x) => x.runa + (x.maZaznam ? ' (' + x.celkem + ')' : '')).join(' · ') + '\n';
@@ -205,7 +205,7 @@ function test() {
   const vse = ['| 3 | image · Kenaz · S1 · v1 — a | d | ✅ H1 | w |', '| 4 | single · Kenaz · S1 whole reading · v1 — b | d | ✅ H1 | w |', '| 5 | thought · Kenaz · S1 · v1 — c | d | ✅ H1 | w |',
     '| 6 | mirror · Kenaz · S1 · v1 — e | d | ✅ H1 | w |', '| 7 | lantern · Kenaz · S1 · v1 — f | d | ✅ H1 | w |'];
   const s7 = stav('Kenaz', io(Z(vse), H));
-  chk('7. všechno kromě runy dne schválené = sféra hotová (runa dne je odložená)', /hotová/.test(s7.tab[0].dalsi));
+  chk('7. všechno kromě runy dne schválené = sféra hotová (runu dne H212 nepočítá)', /hotová/.test(s7.tab[0].dalsi));
   const s8 = stav('Kenaz', io(Z(vse.filter((r) => !/mirror/.test(r))), H));
   chk('8. chybí Zrcadlo = další krok Zrcadlo, ne hotovo', s8.tab[0].dalsi === 'Zrcadlo');
   const s4 = stav('Kenaz', io(Z([]), '# no spheres\n'));

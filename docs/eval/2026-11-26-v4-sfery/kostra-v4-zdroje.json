@@ -3659,6 +3659,25 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H274": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353, k rekapitulaci.",
+   "otazka": "His \"asi\" says he is not sure which session made the trials; that the layer must not be postponed is said firmly.",
+   "vyklad": "Decision: the rune of the day is not postponed. A pause of 2026-12-10 concerned that work in that session, not the layer.",
+   "vaha": "decision",
+   "jednorazove": "drží to stav karty runa-dne.md a řádek mapy KOSTRA.md",
+   "puvod": {
+    "otisk": "81414afb2fc4",
+    "kde": [
+     "2026-12-10 21:58 session 12b7cce8",
+     "2026-12-28 10:33 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }

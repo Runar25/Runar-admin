@@ -1,7 +1,7 @@
 # Stav run (GENEROVANÉ — needitovat; `node scripts/utils/stav_runy.js --zapis`)
 
 Skládá se ze záznamu pokusů každé runy (`záznam pokusů runy (docs/runy, přípona zkouseno)`, sloupec verdiktu), z hesla (sféry a napětí) a z appky (štítky sfér).
-Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá nic schváleného (runa dne je odložená a hotovou sféru nepodmiňuje). Hotová runa = tři sféry, každá hotová (H212). Ručně se nic nepíše; stav se mění jen tím, co se zapíše do záznamu.
+Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá nic schváleného (runa dne hotovou sféru nepodmiňuje, H212). Hotová runa = tři sféry, každá hotová (H212). Ručně se nic nepíše; stav se mění jen tím, co se zapíše do záznamu.
 
 ## Isa
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

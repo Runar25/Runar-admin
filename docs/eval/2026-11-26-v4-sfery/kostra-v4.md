@@ -48,7 +48,7 @@ with commits in the last 14 days that is neither on a card nor on the table · a
 ## Cards
 | card | about | state |
 |---|---|---|
-| [rune of the day](kostra-v4/runa-dne.md) | the morning text by the rune that invites into a reading | POSTPONED |
+| [rune of the day](kostra-v4/runa-dne.md) | the morning text by the rune that invites into a reading | MOVING |
 | [single reading](kostra-v4/single.md) | flow, choice of sphere, four sentences in the image, person | MOVING |
 | [thought ✦](kostra-v4/myslenka.md) | the sentence below the reading for Rune Seeker; for Standard and Premium the Mirror stands in its place (Who gets what); in the app today from code | STABLE |
 | [Mirror](kostra-v4/zrcadlo.md) | a general human situation for the sphere (from Standard) | STABLE |

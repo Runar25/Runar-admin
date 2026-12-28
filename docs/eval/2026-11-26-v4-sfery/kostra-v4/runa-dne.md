@@ -1,6 +1,6 @@
 # Card V4: rune of the day
 
-**State:** POSTPONED — the rules hold; the owner postponed the sentences for Kenaz on 2026-12-10 (BACKLOG `Runa dne V4 pro Kenaz`).
+**State:** MOVING → [`../runa-dne.md`](../runa-dne.md) — the layer is not postponed (H274); what was put aside on 2026-12-10 was putting the Kenaz sentences into the app, in that session (BACKLOG `Runa dne V4 pro Kenaz`).
 **What it is:** a short text the person sees in the morning with the rune of the day. It should catch them and invite them into a reading; it does not replace the reading.
 **Before it:** nothing (start of the circle) · **after it:** click through to a single reading ([single.md](single.md)) · **counterpart:** thought ✦ at the end of the reading ([myslenka.md](myslenka.md)).
 
@@ -18,7 +18,7 @@
 | one thought | the rune of the day is **one thought, either a question or a statement** (H234), so strong that the person still thinks of it in the evening, and it leads into the reading (H233). There is no second line for the evening and no pair with ✦. 💡 *When does putting up with something turn into not noticing it?* · *What does a light lose when another is lit from it?* (praised, #128) | 🔶 proposal · first example waits for the owner |
 | two kinds | a sentence about the meaning of the rune itself and a sentence aimed at a sphere (H121); the sphere sentence leads to a single reading of the same sphere (H68), the rune sentence to a single reading with a choice of sphere (H121) | 🔶 proposal |
 | length and source of the text | **short and striking, something to think about for this day** (H125, H183): one sentence, at most around 20 words (H121); the 3–5 is the number of different sentences in the library, not the length of one (H121 point 4); third person, from the library without a model call and therefore free; never repeated to the same person (H7, H67) | 🔶 proposal |
-| Kenaz | three praised sentences are the style model ([`../runa-dne.md`](../runa-dne.md) section 11); the owner wanted to deploy V4 for Kenaz (H114), on 2026-12-10 he postponed it | ✅ postponed |
+| Kenaz | three praised sentences are the style model ([`../runa-dne.md`](../runa-dne.md) section 11); the owner wanted to deploy V4 for Kenaz (H114); on 2026-12-10 that deployment was put aside in that session, the work on the layer goes on (H274) | 🔶 |
 
 ## Gaps and open
 | # | open | from |

@@ -29,7 +29,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | rune entries (encyclopedia: meaning, life rune texts, Collection text) | `docs/runy/<rune>.md` + `.is.md` | MOVING | CODE-v4 (Rúnar V4) |
 | single reading | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · app today: `kostra/cteni-v2.md` (structure, image, form; origin `RUNAR_DESIGN.md`) | MOVING | CODE-v4 (Rúnar V4) |
 | words we give the model, Icelandic generation, reading model | `kostra/slova-pro-model.md` (origin `RUNAR_DESIGN.md`) | STABLE | CODE-tune |
-| rune of the day | `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | POSTPONED | CODE-v4 (Rúnar V4) |
+| rune of the day | `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | MOVING | CODE-v4 (Rúnar V4) |
 | thought ✦ · Mirror · Lantern (Ask) · return (journal, week) · emotions | cards `myslenka.md` · `zrcadlo.md` · `lucerna.md` · `navrat.md` · `emoce.md` in `docs/eval/2026-11-26-v4-sfery/kostra-v4/` | see each card | CODE-v4 (Rúnar V4) |
 | spreads | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` · app today: `RUNAR_SPREADY.md` | MOVING | CODE-v4 (Rúnar V4) |
 | spheres and images | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · how to write an image: `docs/postup-obraz.md` | STABLE | CODE-v4 (Rúnar V4) |
@@ -64,7 +64,7 @@ stops. Every draft starts with the package header (purpose, v2 or V4, rune, fing
 | life rune | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · `docs/postup-zivotni-runa.md` | entry |
 | image | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/postup-obraz.md` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` | entry + spheres |
 | rune entry | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/postup-zivotni-runa.md` · `RUNAR_POPISY_RUN.md` (origin, only for writing the entry) | entry |
-| rune of the day | V4 | postponed: no package until its card is MOVING again | — |
+| rune of the day | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | entry + spheres |
 
 **Label of a draft** (H175, H180) — built by the package script (`--part`, `--relation`, `--n`), never invented:
 `Label: <kind> · <rune> · <part> · v<N> (<new | tunes vN | replaces vN>) · <V4 | v2> · <proposal | approved Hnnn | rejected Hnnn> · package <fingerprint>`.
