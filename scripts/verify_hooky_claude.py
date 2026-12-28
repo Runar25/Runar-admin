@@ -13,7 +13,8 @@
 #   záloha přepisu  — bez přepisu nespadne
 # Testovací session nechá v ~/.claude/tree-guard markery — na konci se smažou.
 #   python -X utf8 scripts/verify_hooky_claude.py      · --test = kontrola sama sebe (rozbitý hook musí padnout)
-import ast, json, os, re, subprocess, sys, tempfile, glob, shutil
+import ast, json, os, re, subprocess, sys, tempfile, glob, shutil, threading
+from concurrent.futures import ThreadPoolExecutor
 
 R = (os.environ.get('RUNAR_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')).replace('\\', '/')
 SID = 'verify-hooky-test-%d-' % os.getpid()   # vlastní pro každý běh: dva naráz si jinak mazaly značky (2026-12-28, pád při souběhu)
@@ -42,11 +43,22 @@ def sh(d, arg, vstup):
 
 
 def over(d):
-    vysl, soubory = [], []
+    # Části běží naráz (2026-12-28, owner „optimalizace celeho systemu je vice nez zadana!“): po jedné to trvalo přes minutu a pouští to každé
+    # odeslání i 21 útoků. Každá část má vlastní číslo session (SID), ať si nečtou značky; případ, který spoléhá na předchozí, patří do téže části.
+    soubory, SID_, moje = [], globals()['SID'], threading.local()
     def ok(jm, podm, info=''):
-        vysl.append((jm, bool(podm), info))
-    try:
-        api = 'curl https://api.openai' + '.com/v1/responses'
+        moje.vysl.append((jm, bool(podm), info))
+    api = 'curl https://api.openai' + '.com/v1/responses'
+    # 2026-12-01 (CODE-tune): nejnovější commit do SYSTÉMOVÉ cesty (ne jen CLAUDE.md) — „viděno“ = jeho rodič, takže výpis nese právě jeden
+    # commit. S posledním commitem CLAUDE.md (166c7de) a desítkami systémových commitů po něm narazil výpis na STROP dřív, než k němu došel.
+    # 2026-12-27: cesty se čtou z hooku (SYSTEM), ne z opisu — commit jen do docs/projekt-mapa.md hook hlásil a test ho neznal
+    cesty = ast.literal_eval(re.search(r'^SYSTEM = (\[.*?\])', open(os.path.join(R, 'hooks/claude/runar-oznameni.py'), encoding='utf-8').read(), re.S | re.M).group(1))
+    sysc = subprocess.run(['git', 'log', '-1', '--no-merges', '--format=%h\t%an', '--', *cesty], cwd=R, capture_output=True, text=True,
+                          encoding='utf-8').stdout.strip().split('\t')
+    hsys, autor = sysc if len(sysc) == 2 else ('', '')
+    predtim = subprocess.run(['git', 'rev-parse', hsys + '~1'], cwd=R, capture_output=True, text=True).stdout.strip() if hsys else ''
+    def cast_01():
+        SID = SID_ + '01-'
         r = py(d, 'runar-api-guard.py', {'tool_name': 'Bash', 'tool_input': {'command': api}})
         ok('hlídač API zablokuje volání API bez souhlasu', r.returncode == 0 and 'RUNAR_API_ANO' in r.stdout, r.stdout[:120] + r.stderr[-120:])
         r = py(d, 'runar-api-guard.py', {'tool_name': 'Bash', 'tool_input': {'command': 'ls -la'}})
@@ -73,19 +85,13 @@ def over(d):
            and json.load(open(zaz[0], encoding='utf-8')).get('slova_ok') == 'test: slovo měřím' if zaz else False, r.stdout[:160] + str(zaz))
         shutil.rmtree(tmpd, ignore_errors=True)
 
+    def cast_02():
+        SID = SID_ + '02-'
         # 2026-11-26 (CODE-read, owner „ostatní session o tom vždy také musí vědět“): oznámení změn systému od cizí lane
         # Stavy: cizí změna od posledního pohledu → ukáže · podruhé (viděno) → mlčí · změna mé vlastní lane → mlčí.
         tmpl = tempfile.mkdtemp(prefix='verify-ozn-')
         oenv = dict(os.environ, RUNAR_LANE_DIR=tmpl, RUNAR_ROOT=R)
-        # 2026-12-01 (CODE-tune): nejnovější commit do SYSTÉMOVÉ cesty (ne jen CLAUDE.md) — „viděno“ = jeho rodič, takže výpis nese právě jeden
-        # commit. S posledním commitem CLAUDE.md (166c7de) a desítkami systémových commitů po něm narazil výpis na STROP dřív, než k němu došel.
-        # 2026-12-27: cesty se čtou z hooku (SYSTEM), ne z opisu — commit jen do docs/projekt-mapa.md hook hlásil a test ho neznal
-        cesty = ast.literal_eval(re.search(r'^SYSTEM = (\[.*?\])', open(os.path.join(R, 'hooks/claude/runar-oznameni.py'), encoding='utf-8').read(), re.S | re.M).group(1))
-        sysc = subprocess.run(['git', 'log', '-1', '--no-merges', '--format=%h\t%an', '--', *cesty], cwd=R, capture_output=True, text=True,
-                              encoding='utf-8').stdout.strip().split('\t')
         if len(sysc) == 2:
-            hsys, autor = sysc
-            predtim = subprocess.run(['git', 'rev-parse', hsys + '~1'], cwd=R, capture_output=True, text=True).stdout.strip()
             def ozn(lane):
                 open(os.path.join(tmpl, SID + '.txt'), 'w', encoding='utf-8').write(lane)
                 return py(d, 'runar-oznameni.py', {'session_id': SID, 'hook_event_name': 'UserPromptSubmit'}, env=oenv)
@@ -106,6 +112,8 @@ def over(d):
             ok('oznámení: v repu se našel commit do CLAUDE.md', False, 'git log nic nevrátil — bez historie nejde oznámení ověřit')
         shutil.rmtree(tmpl, ignore_errors=True)
 
+    def cast_03():
+        SID = SID_ + '03-'
         def zprava(text):
             p = prepis(text); soubory.append(p)
             return py(d, 'runar-zprava-check.py', {'transcript_path': p, 'session_id': SID})
@@ -143,6 +151,11 @@ def over(d):
         r = zprava('1. Jak se model zachová na hotový obraz, je neověřeno — chování modelu ukáže až test.')
         ok('kontrola zpráv pustí neověřené chování modelu', 'OVĚŘITELNÉ NEOVĚŘENO' not in r.stdout, r.stdout[:150])
 
+    def cast_04():
+        SID = SID_ + '04-'
+        def zprava(text):
+            p = prepis(text); soubory.append(p)
+            return py(d, 'runar-zprava-check.py', {'transcript_path': p, 'session_id': SID})
         # pravidla 8–10 (CODE-tune 2026-12-03): celá cesta · SQL odkazem · extrémní výsledek bez protipříkladu
         r = zprava('1. Výběr je v t0' + chr(92) + 'vyber.md, ve stejné složce.')
         ok('kontrola zpráv zastaví zkrácenou cestu', 'CELÁ CESTA' in r.stdout, r.stdout[:150] + r.stderr[-150:])
@@ -175,6 +188,12 @@ def over(d):
         ok('kontrola zpráv pustí jméno lane, na kterou se owner ptá i bez pomlčky („code web“)', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
         r = zprava('1. Závěr Podkovy je v produkci, prompt v5.43.')
         ok('kontrola zpráv pustí vlastní výsledek', 'CIZÍ PRÁCE' not in r.stdout, r.stdout[:150])
+    def cast_05():
+        SID = SID_ + '05-'
+        def zprava(text):
+            p = prepis(text); soubory.append(p)
+            return py(d, 'runar-zprava-check.py', {'transcript_path': p, 'session_id': SID})
+        dlouha = 'Úvod. ' * 80 + '\n- první odrážka bez čísla\n- druhá odrážka bez čísla\n'
         # 2026-12-17 (kniha selhání 2026-12-17-223538): zpráva JINÉ session, která jmenuje session V4, není ownerova otázka na ni
         zaz = [{'type': 'user', 'message': {'role': 'user', 'content': 'oprav přihlášení'}},
                {'type': 'user', 'message': {'role': 'user', 'content': '<cross-session-message from="x" from-name="Runar-V4">session V4 '
@@ -234,6 +253,8 @@ def over(d):
         r = zprava('1. Myšlenka ✦ není ze všech výkladů pryč, stojí pod každým výkladem.')
         ok('kontrola zpráv pustí větu, která definici popírá', 'DEFINICE' not in r.stdout, r.stdout[:150])
 
+    def cast_06():
+        SID = SID_ + '06-'
         # spouště pravidel z paměti (CODE-tune 2026-12-03): zpráva od jiné session přidá paměti se spoust_zprava, ownerovo „3. ano“ ne
         r = py(d, 'runar-oznameni.py', {'session_id': SID + 'sp', 'prompt': '<cross-session-message from="x">psáno proti commitu abc</cross-session-message>'})
         ok('spoušť zprávy: zpráva jiné session přidá paměť verify-agent-claims-about-code', 'paměť verify-agent-claims-about-code' in r.stdout, r.stdout[:150])
@@ -268,6 +289,8 @@ def over(d):
         ok('kostra V4: ke sféře karta sfér i single (volba sféry)', 'kostra-v4/sfery-a-obrazy.md' in r and 'kostra-v4/single.md' in r and 'neexistuje' not in r, r[:200])
         shutil.rmtree(tmpk, ignore_errors=True)
 
+    def cast_07():
+        SID = SID_ + '07-'
         # 2026-12-20 (owner: „vsechno musi byt zapsane tak ze ho ostatni session automaticky najdou kdy se jen dotknout JERA!“): zpráva, která
         # jmenuje runu se záznamem pokusů, dostane odkaz na záznam — i v českém pádu a bez diakritiky; runa bez záznamu ani slovo „is“ nic nepřidají
         def runa(text):
@@ -290,6 +313,8 @@ def over(d):
         ok('karta: třetí compact dne doporučí novou session', 'DOPORUČ OWNEROVI NOVOU SESSION' in r.stdout and '3. compact dnes' in r.stdout, r.stdout[:200])
         shutil.rmtree(tmpn, ignore_errors=True)
 
+    def cast_08():
+        SID = SID_ + '08-'
         # 2026-11-25 (CODE-read, audit docs/audit/2026-11-25-pamet-a-pravidla/): karta po compactu se musí vejít pod strop Claude Code
         # (10 000 znaků, jinak jen náhled 2 000 a soubor, který nikdo nečte), poznat lane z přepisu a nenést cizí snapshoty stromu.
         dlouhe = [{'type': 'user', 'message': {'role': 'user', 'content': ('%d. ano, ' % i) + 'slovo ' * 900}} for i in range(14)]
@@ -315,6 +340,8 @@ def over(d):
         r = py(d, 'compact-backup.py', {'transcript_path': 'C:/neexistuje-verify-hooky.jsonl', 'session_id': SID})
         ok('před compactem dostane shrnutí pokyn zachovat lane a otevřené otázky', 'lane' in r.stdout and 'Otazky' in r.stdout, r.stdout[:120])
 
+    def cast_09():
+        SID = SID_ + '09-'
         # 2026-12-25 (CODE-tune, owner „ano, vypni to na týden“): vypínač hooks/claude/mene-textu.json — oba stavy musí fungovat
         tmpm = tempfile.mkdtemp(prefix='verify-mene-')
         menv = dict(os.environ, RUNAR_MENE_TEXTU='1', RUNAR_LANE_DIR=tmpm, RUNAR_ROOT=R)
@@ -353,12 +380,17 @@ def over(d):
         ok('méně textu: vypínač jde přečíst (zapnuto, od, do)', isinstance(vyp.get('zapnuto'), bool) and vyp.get('od') and vyp.get('do'), str(vyp)[:150])
         shutil.rmtree(tmpm, ignore_errors=True)
 
+    def cast_10():
+        SID = SID_ + '10-'
+        p = prepis('1. Hotovo.'); soubory.append(p)
         r = sh(d, 'start', {'session_id': SID, 'transcript_path': p, 'source': 'startup'})
         ok('tree-guard start doběhne a vrátí kontext', r.returncode == 0 and len(r.stdout) > 500, str(r.returncode) + ' ' + r.stderr[-150:])
         p2 = prepis('1. Hotovo.\n' + F + 'bash\nnode x.js\n' + F + '\n'); soubory.append(p2)
         r = sh(d, 'stop', {'session_id': SID, 'transcript_path': p2, 'stop_hook_active': False})
         ok('tree-guard stop předá zastavení z kontroly zpráv', r.returncode == 0 and 'PŘÍKAZY OWNEROVI' in r.stdout, r.stdout[:150] + r.stderr[-150:])
 
+    def cast_11():
+        SID = SID_ + '11-'
         # 2026-11-25 (CODE-read, audit paměti, bod 12): kniha selhání — stížnost ownera se zapíše sama a nevyplněná zastaví konec tahu
         tmps = tempfile.mkdtemp(prefix='verify-stiznost-')
         senv = dict(os.environ, RUNAR_SELHANI_DIR=tmps)
@@ -392,6 +424,8 @@ def over(d):
                              text=True, encoding='utf-8', env=senv, timeout=60)
         ok('vyplněný záznam konec tahu pustí', not stp.stdout.strip(), stp.stdout[:120])
         shutil.rmtree(tmps, ignore_errors=True)
+    def cast_12():
+        SID = SID_ + '12-'
         # 2026-12-28 (CODE-tune, owner „obvjevili jsme spoustu der a chtel bcyh aby jsi se koukal po dalsi a opravil je“): selhání hlídače
         # se nesmí ztratit. Nestihl limit → přepis; spadl uvnitř hooku → soubor .chyby; spadl hlídač API → příkaz stojí.
         import datetime as _dt
@@ -427,8 +461,16 @@ def over(d):
         shutil.rmtree(tmpb, ignore_errors=True)
         r = py(d, 'compact-backup.py', {'transcript_path': 'C:/neexistuje-verify-hooky.jsonl', 'session_id': SID})
         ok('záloha přepisu bez přepisu nespadne', r.returncode == 0, r.stderr[-150:])
-    except Exception as e:
-        ok('hooky doběhly bez výjimky', False, repr(e)[:200])
+    casti = [f for jm, f in sorted(locals().items()) if re.match(r'cast_\d\d$', jm)]
+    def pust(f):
+        moje.vysl = []
+        try: f()
+        except Exception as e: ok('hooky doběhly bez výjimky (' + f.__name__ + ')', False, repr(e)[:200])
+        if not moje.vysl: ok(f.__name__ + ' něco zkusila', False, 'část bez jediného případu')
+        return moje.vysl
+    try:
+        with ThreadPoolExecutor(6) as ex:
+            return [v for cele in ex.map(pust, casti) for v in cele]
     finally:
         for p in soubory:
             try: os.unlink(p)
@@ -436,7 +478,6 @@ def over(d):
         for m in glob.glob(os.path.expanduser('~/.claude/tree-guard/' + SID + '*')):
             try: os.remove(m)
             except OSError: pass
-    return vysl
 
 
 if '--test' in sys.argv:
