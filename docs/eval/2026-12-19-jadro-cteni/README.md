@@ -1078,3 +1078,20 @@ Vlastní rozbor před otevřením rozhovoru s Gemini (https://share.gemini.googl
 **Navržený úklid:** během ladění nepřidávat pravidla z jednoho příkladu (session z nich udělala řádky 103, 105, 108); jedna stránka pro pisatele (co která věta přináší + 3–4 schválená čtení); otevřené otázky 98, 99, 101, 106 vyřešit v ní; potom nová konverzace. Čeká na ownera (110).
 
 **Čtenář #257** (nebyl slepý: měl ownerovu zprávu): S1, S3 PASS; S2 REWRITE (ohlašuje větu 3); S4 REWRITE (scéna na ni neodpoví). U čtvrté věty stojí definice *inside the image* proti ownerovu přání, aby si člověk dosadil svoje; rozhodne se v úklidu.
+
+## 68. Poznámka pod obrazem, kterou jsme měli a nepoužili (2026-12-28, H280, H281)
+
+Můj rozbor vznikl před otevřením rozhovoru s Gemini (https://share.gemini.google/HQcA3TGw1rFH).
+
+**Zjištění (ověřeno):** otázka *What can a person picture under …?* je zapsaná od 2026-12-21 (H218, §22), ale pod obrazem s miskou ji nikdo nezodpověděl: obraz vymyslel pisatel při zkoušce (§62) a postupem pro obraz neprošel. Balíček pisatele pro jedno čtení odpověď ani nežádá: řádek *subtext* je mezi „not a source“, oddíl 6 hesla (životní situace) také, řádky *3 — cost* a *where a person finds themselves* jsou 🔶.
+
+**Zkouška ozvěny** (postup obrazu 3.4c, jeden čtenář jen s první větou a otázkou): střecha doslova · každý měsíc chybějící peníze doplněné z úspor · stejné rodinné napětí pokaždé uhlazené místo těžšího rozhovoru. Poklop: zdroj je nahoře a člověk se tam ještě nepodíval. Obraz tedy napětí 3.1a nese. Hranice: model, n = 1, čtenář mohl vidět kartu projektu a ownerovu zprávu o kapání a hrnci.
+
+**Poznámka pod obrazem, návrh** (Label: image · Kenaz · what the image can stand for · v1 (new) · V4 · proposal · package 8beec9c7f6):
+> *the bowl:* whatever you do so that it does not bother you today. *At stake:* the quiet of today × knowing how big it really is. *In a life:* money that runs short every month, topped up from savings · the same family quarrel smoothed over each time · a sore knee, a bandage, then the stairs taken sideways. *The hatch:* where you would have to go to look.
+
+**Řádek k odsouhlasení (111):** *Under the image (trial on Kenaz): before the sentences are written, note what the moving part of the image can stand for, what is at stake, and two or three everyday places where the same happens. The writer gets it; it is never a sentence of the reading.*
+
+**Gemini:** shoda (poznámka pod obrazem, zákazy do kontroly po napsání, schválené vzory). Neplatí: vzor „hrnek“ (nemá schválené napětí) · zkouška na mokrém poleni (vyplněné od 12-21, napětí 3.3e neschválené) · pět oblastí si prý pisatel musí pamatovat (balíček je nese řádkem *matter* a `verify_obrazy_navrh.js` je kontroluje; liší se jen štítky tabulky v `kenaz.md` §7). Vzory místo nich: miska #257, tužka #215, konvice #165.
+
+**N20 dohledáno:** *no a co?* byla ownerova otázka k jednomu obrazu (sekera ve špalku) a 2026-12-08 to řekl sám (H99); test z ní udělal lab. Řádek z karty single vyřazen.

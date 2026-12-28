@@ -3762,6 +3762,46 @@
      "otázka"
     ]
    }
+  },
+  "H280": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353, k čtení #257.",
+   "otazka": "Question 109 (does reading #257 hold) answered yes; the rest is said as a statement.",
+   "vyklad": "Reading #257 holds. What the image can stand for in a life is written before the sentences; the tuning rules are for the session, and other runes should need less tuning.",
+   "vaha": "decision",
+   "jednorazove": "schválení jednoho čtení (#257) a záznam v kenaz.zkouseno.md; řádek karty čeká na jeho „platí“",
+   "puvod": {
+    "otisk": "941c169669ef",
+    "kde": [
+     "2026-12-28 20:02 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
+  },
+  "H281": {
+   "typ": "rozhodnutí",
+   "overeno": "sdílený rozhovor share.gemini.google/HQcA3TGw1rFH, přečteno 2026-12-28; owner ho poslal v session 009e0353.",
+   "otazka": "He asks Gemini what else from the proposals is immediately usable; the rest is said as a statement.",
+   "vyklad": "Try the note under the image (H218, N30) on all of Kenaz; give the writer what to use and how, bans belong to the check after writing; the idea N20 was a misread question.",
+   "vaha": "decision",
+   "jednorazove": "zkouška na Kenazu; N20 vyřazeno z karty single; řádek karty čeká na jeho „platí“",
+   "puvod": {
+    "otisk": "b5b3806c1c56",
+    "kde": [
+     "2026-11-27 16:20 session 19d97179",
+     "2026-12-13 17:13 session 12b7cce8",
+     "2026-12-17 18:05 session 12b7cce8",
+     "2026-12-17 18:53 session 19d97179",
+     "Gemini „Sféry runového výkladu“ výměna 26"
+    ],
+    "nejnizsi_shoda": 0.32,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }
