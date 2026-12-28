@@ -14,7 +14,7 @@
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): stropy délky jsou v produkci od 2026-12-27 (ověřeno). Po noční záloze pustit `scripts/utils/zkouska_odolnosti.js` bez `--sql`, má projít.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-28 po 20:00 ověřit první večerní běh na GitHubu.
-- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004, skutečný nový hlas zatím nikdo nepustil. v1007 (W-17 až W-19) šla ven 2026-12-28 dopoledne na ownerovo „comitni verzi 1007“; hlášení 43d7e3f7 a a4dd832b po ověření uzavřít.
+- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004, skutečný nový hlas zatím nikdo nepustil. v1007 (W-17 až W-19) šla ven 2026-12-28 dopoledne na ownerovo „comitni verzi 1007“ (ověřeno 71/71, hlášení 43d7e3f7 a a4dd832b uzavřená).
 - **Prohlížeče kontrol** (owner 2026-12-27 „omez ty prohlizece hned“): fronta `scripts/utils/prohlizec_fronta.js`; kolem 2027-01-01 spočítat `hook_cancelled` v přepisech (47 za 22.–27. 12.).
 - Po prvním hlasu výkladu zkontrolovat log `elevenlabs-proxy` („voice timing: words … do not match“); do 2026-12-21 žádný nový hlas.
 
