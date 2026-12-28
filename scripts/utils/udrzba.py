@@ -76,6 +76,8 @@ def uklid():
                           ('index paměti', 'verify_memory_index.js'), ('odkazy v docích', 'verify_doc_links.js'), ('nosiče pravidel', 'verify_nosice.js')]:
         stav, p, v = beh(popis, ['node', 'scripts/' + skript])
         print('%-5s %s — %s' % (stav, p, v[:140]))
+    stav, p, v = beh('zbytky po kontrolách v dočasné složce', [sys.executable, '-X', 'utf8', 'scripts/utils/uklid_temp.py'])
+    print('%-5s %s — %s' % (stav, p, v[:200]))
     print('\nDál RUNAR_UDRZBA.md „Týdenní úklid“; nakonec --uklid-hotovo "<shrnutí>"')
 
 

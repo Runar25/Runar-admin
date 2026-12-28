@@ -9,7 +9,8 @@
 // odpovědi, zkopíruje do ~/runar-eval/zaloha/ — MIMO repo: výstupy nesou jméno a stojí na ownerových čteních, repo je veřejné
 // (DECISIONS 2026-08-08). docs/eval/ se nekopíruje — je v gitu. Stejný obsah podruhé nekopíruje (sha1 v manifestu).
 //   node scripts/utils/zaloha_cteni.js [--tichy] [--suchy]
-//   --tichy  nic nevypíše, když nic nového   ·   --suchy  jen ukáže, co by zkopíroval
+//   --tichy  z hooku: nejvýš jednou za 10 min (celý průchod = přes 60 000 souborů, 1,2–3,2 s; hook ho dřív po 2 s zabíjel uprostřed,
+//            2026-12-28). Nic neuteče: prochází scratchpady všech session, další konec tahu to dožene. Nic nevypíše, když nic nového   ·   --suchy  jen ukáže, co by zkopíroval
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
 const REPO = path.resolve(__dirname, '..', '..');
@@ -48,6 +49,7 @@ function zdroje() {
 
 fs.mkdirSync(CIL, { recursive: true });
 const MAN = path.join(CIL, 'manifest.json');
+if (TICHY) { try { if (Date.now() - fs.statSync(MAN).mtimeMs < 10 * 60 * 1000) process.exit(0); } catch (e) {} }
 let man = { soubory: {}, videno: {} };
 try { man = JSON.parse(fs.readFileSync(MAN, 'utf8')); } catch (e) {}
 man.soubory = man.soubory || {}; man.videno = man.videno || {};

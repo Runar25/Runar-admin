@@ -7,6 +7,12 @@
 // místo ještě PŘED svým prvním řádkem, takže čekání neubírá z jeho vlastních časových limitů. Ostatní skripty projdou hned.
 // Místa a fronta = soubory ve společné dočasné složce, platí tedy napříč session i čistými kopiemi z pre-push. Kdo skončil nebo byl
 // zabit, místo nedrží (pid nežije). Pořadí je podle příchodu. Po CEKEJ_S kontrola běží i bez místa a napíše to: fronta nesmí zastavit push.
+// Co dál dělá s prohlížečem kontroly (2026-12-28, owner „koukal po dalších dírách a opravil je“):
+//   úklid — kontrola dostane vlastní dočasnou složku a ta se smaže, až Chrome opravdu skončí. Kontroly mažou profil hned po kill(), kdy ho
+//     Chrome ještě asi 1 s drží, chybu zahodí a profil zůstal: od října se jich v %TEMP% nasbíralo přes 100 GB.
+//   bez stahování — Chrome si do prázdného profilu při každém běhu stahoval rozšíření a modely Googlu (~60 MB).
+//   nedokončená kontrola = FAIL — kontrola svůj prohlížeč na konci sama ukončí; skončí-li s kódem 0 a neukončila ho, na konec nedošla
+//     (Chrome spadl a čekání se nikdy nesplnilo → node skončí tiše s kódem 0).
 // Hranice: kontrola puštěná ručně mimo smoke (node scripts/verify_x.js) frontou neprochází; ručně:
 //   node --require ./scripts/utils/prohlizec_fronta.js scripts/verify_x.js
 //   node scripts/utils/prohlizec_fronta.js --test
@@ -26,8 +32,32 @@ function zije(soubor, pid) {
   try { if (Date.now() - fs.statSync(soubor).mtimeMs > STARE_MS) return false; } catch (e) { return false; }
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
 }
+const PREPINACE = ['--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-default-apps', '--disable-sync',
+  '--disable-component-extensions-with-background-pages', '--disable-features=OptimizationHints,OptimizationGuideModelDownloading,Translate,MediaRouter'];
+const uklid = (d, pokusu) => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: pokusu, retryDelay: 100 }); } catch (e) {} };
+
+// Vlastní dočasná složka, přepínače a dohled nad prohlížeči, které kontrola pustí.
+function dohled() {
+  const tmp = path.join(SLOZKA, 't-' + process.pid), cp = require('child_process'), puvodni = cp.spawn, bezi = [];
+  fs.mkdirSync(tmp, { recursive: true });
+  process.env.TEMP = process.env.TMP = process.env.TMPDIR = tmp;
+  cp.spawn = function (exe, args, o) {
+    if (!Array.isArray(args) || !args.includes(PRIZNAK)) return puvodni.apply(this, arguments);
+    const p = puvodni.call(this, exe, args.flatMap((a) => (a === PRIZNAK ? [a].concat(PREPINACE) : [a])), o); bezi.push(p); return p;
+  };
+  process.on('exit', (kod) => {
+    if (!kod && bezi.some((p) => !p.killed)) {
+      console.log('FAIL  ' + path.basename(process.argv[1]) + ': kontrola skončila dřív, než došla na konec (prohlížeč neukončila) — nic neověřila');
+      process.exitCode = 1;
+    }
+    bezi.forEach((p) => { try { p.kill(); } catch (e) {} });
+    uklid(tmp, 8);
+    pustMisto();   // až po Chrome, jinak by další naběhl vedle dobíhajícího
+  });
+}
 const smaz = (f) => { try { fs.unlinkSync(f); } catch (e) {} };
 
+let pustMisto = () => {};
 // Vrátí true = má místo, false = čekání vypršelo a běží bez něj.
 function pockej() {
   fs.mkdirSync(SLOZKA, { recursive: true });
@@ -35,7 +65,8 @@ function pockej() {
   const listek = path.join(SLOZKA, 'ceka-' + String(zacatek).padStart(15, '0') + '-' + process.pid);
   fs.writeFileSync(listek, '');
   let misto = null;
-  process.on('exit', () => { smaz(listek); if (misto) smaz(misto); });
+  process.on('exit', () => { smaz(listek); });
+  pustMisto = () => { if (misto) smaz(misto); };
   while (Date.now() - zacatek < CEKEJ_S * 1000) {
     const prvni = fs.readdirSync(SLOZKA).filter((n) => /^ceka-\d+-\d+$/.test(n)).sort().find((n) => {
       const f = path.join(SLOZKA, n), ok = zije(f, Number(n.split('-')[2]));
@@ -47,7 +78,11 @@ function pockej() {
       const mista = fs.readdirSync(SLOZKA).filter((n) => /^misto-\d+$/.test(n)).map((n) => path.join(SLOZKA, n));
       const plna = mista.filter((f) => { const ok = zije(f, Number(f.split('-').pop())); if (!ok) smaz(f); return ok; });
       if (plna.length < strop()) { misto = path.join(SLOZKA, 'misto-' + process.pid); fs.writeFileSync(misto, ''); }
-      if (misto) { smaz(listek); return true; }
+      if (misto) {
+        smaz(listek);
+        for (const n of fs.readdirSync(SLOZKA)) if (/^t-\d+$/.test(n) && !zije(path.join(SLOZKA, n), Number(n.slice(2)))) uklid(path.join(SLOZKA, n), 0);
+        return true;
+      }
     }
     spi(200);
   }
@@ -63,6 +98,7 @@ if (require.main !== module && !process.env.RUNAR_PROHLIZEC_MAM) {
   try { text = fs.readFileSync(process.argv[1], 'utf8'); } catch (e) {}
   if (text.includes(PRIZNAK)) {
     try { pockej(); } catch (e) { process.stderr.write('[prohlizec_fronta] fronta nejde použít (' + e.message + '), kontrola běží bez ní\n'); }
+    try { dohled(); } catch (e) { process.stderr.write('[prohlizec_fronta] dohled nejde zapnout (' + e.message + ')\n'); }
     process.env.RUNAR_PROHLIZEC_MAM = '1';   // node spuštěný z kontroly, která místo má, by čekal na ni samu
   }
 }
@@ -104,7 +140,19 @@ if (require.main === module && process.argv.includes('--test')) (async () => {
   await drzi;
   const vn = await pust(vnorena, [], { RUNAR_PROHLIZECU: '1' }, 'e');
   rekni(vn.kod === 0 && /^v /.test(vn.out), 'kontrola spuštěná z kontroly nečeká sama na sebe');
-  rekni(['a', 'c', 'd', 'e', 'g'].every((f) => fs.readdirSync(path.join(D, f)).length === 0), 'po doběhnutí nezůstal lístek ani obsazené místo');
+  // Místo Chrome dětský node, který drží otevřený soubor v profilu a po kill ještě chvíli žije vnuk (jako Chrome).
+  const pseudo = skript('pseudo.js', 'const fs=require("fs"),path=require("path");const d=process.argv.find((a)=>a.startsWith("--user-data-dir=")).slice(16);fs.writeFileSync(path.join(d,"arg"),process.argv.join(" "));fs.openSync(path.join(d,"drzim"),"w");' +
+    'if(!process.env.VNUK)require("child_process").spawn(process.execPath,[__filename].concat(process.argv.slice(2)),{env:Object.assign({},process.env,{VNUK:"1"}),stdio:"ignore"});setTimeout(()=>{},process.env.VNUK?1500:9000);');
+  const prohl = (konec) => 'const cp=require("child_process"),fs=require("fs"),os=require("os"),path=require("path");const d=fs.mkdtempSync(path.join(os.tmpdir(),"x-"));' +
+    'const p=cp.spawn(process.execPath,[' + JSON.stringify(pseudo) + ',"' + PRIZNAK + '","--user-data-dir="+d],{stdio:"ignore"});setTimeout(()=>{console.log("OK "+/disable-component-update/.test(fs.readFileSync(path.join(d,"arg"),"utf8"))+" "+d);' + konec + '},900);';
+  const cely = await pust(skript('cely.js', prohl('p.kill();process.exit(0);')), [], null, 'h');
+  rekni(cely.kod === 0 && /^OK true /.test(cely.out) && cely.out.includes(path.join('h', 't-')), 'prohlížeč kontroly dostane přepínače a profil v její vlastní složce');
+  const pul = await pust(skript('pul.js', prohl('process.exit(0);')), [], null, 'h');
+  rekni(pul.kod === 1 && /FAIL {2}pul\.js: kontrola skončila dřív/.test(pul.out), 'kontrola, která prohlížeč neukončila a skončila bez chyby, padá');
+  const D2 = path.join(D, 'i', 't-999999'); fs.mkdirSync(D2, { recursive: true }); fs.writeFileSync(path.join(D2, 'zbytek'), 'x');
+  await pust(kont, ['1', '10'], null, 'i');
+  rekni(!fs.existsSync(D2), 'zbytek po zabité kontrole uklidí další');
+  rekni(['a', 'c', 'd', 'e', 'g', 'h', 'i'].every((f) => fs.readdirSync(path.join(D, f)).length === 0), 'po doběhnutí nezůstal lístek, obsazené místo ani profil prohlížeče');
   try { fs.rmSync(D, { recursive: true, force: true }); } catch (e) {}
   process.exit(zle ? 1 : 0);
 })();

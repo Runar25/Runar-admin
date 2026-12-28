@@ -53,12 +53,23 @@ def check(label, passed, detail=''):
 # pozadí (každá má vlastní server na volném portu a vlastní profil prohlížeče) a na svém místě se jen vyzvedne výsledek. Výstup jde do
 # dočasného souboru, ne do roury — plná roura by kontrolu zastavila.
 import tempfile
+# Kontrola, která skončí bez chyby a nic nevypíše, neproběhla (2026-12-28): do té doby by ji ~48 míst níž uznalo jako zelenou, protože se
+# dívají jen na návratový kód. Našlo se to na samotestu fronty prohlížečů, který node pod smoke potichu přeskočil.
+def _mluvi(r, argv):
+    if r.returncode == 0 and r.stdout is not None and not ((r.stdout or '') + (r.stderr or '')).strip():
+        co = ' '.join(os.path.basename(str(a)) for a in argv[1:] if not str(a).startswith('-X') and a != 'utf8')
+        return subprocess.CompletedProcess(r.args, 97, 'FAIL  ' + co + ': skončil bez chyby, ale nic nevypsal — kontrola nejspíš vůbec neproběhla', '')
+    return r
+def _run(argv, **kw):
+    return _mluvi(subprocess.run(argv, **kw), argv)
 # Nejvýš 2 kontroly s prohlížečem naráz na celém počítači (2026-12-28, owner „omez ty prohlizece hned“): bez stropu jich smoke spustil až
 # 15 skoro zároveň, k tomu sady jiných session; notebook nestíhal a hooky vypršely. Důvod a hranice → hlavička prohlizec_fronta.js.
 # Limit útoku se zvedá o nejdelší čekání ve frontě (240 + 600 s), jinak by se čekající kontrola počítala jako „visí“.
 os.environ['NODE_OPTIONS'] = (os.environ.get('NODE_OPTIONS', '') + ' --require "' +
                               os.path.join(ROOT, 'scripts', 'utils', 'prohlizec_fronta.js').replace('\\', '/') + '"').strip()
 os.environ.setdefault('RUNAR_PROTI_LIMIT_S', '840')
+if _run([sys.executable, '-c', ''], capture_output=True, text=True).returncode != 97 or _run([sys.executable, '-c', 'print(1)'], capture_output=True, text=True).returncode:
+    check('kontrola bez výpisu se nesmí počítat jako zelená (_run ve smoke.py)', False)
 _PREDEM = {}
 def predem(skript):
     out = tempfile.TemporaryFile(mode='w+', encoding='utf-8')
@@ -66,13 +77,13 @@ def predem(skript):
                                         encoding='utf-8'), out)
 def vysledek(skript):
     if skript not in _PREDEM:
-        return subprocess.run(['node', os.path.join(ROOT, 'scripts', skript)], capture_output=True, text=True, encoding='utf-8')
+        return _run(['node', os.path.join(ROOT, 'scripts', skript)], capture_output=True, text=True, encoding='utf-8')
     proc, out = _PREDEM.pop(skript)
     proc.wait()
     out.seek(0)
     text = out.read()
     out.close()
-    return subprocess.CompletedProcess(proc.args, proc.returncode, text, '')
+    return _mluvi(subprocess.CompletedProcess(proc.args, proc.returncode, text, ''), proc.args)
 # 2026-10-13 (téhož dne, owner „pokračuj v kontrole“): po prvních dvou trvalo smoke 72 s a nejdražší zbylo dalších pět kontrol s prohlížečem
 # (základ produkce 12 s, založení stromu 8,5 s, verze v hlášení 7 s, hlas v appce 5 s, místa větví 5 s). Žádná nepíše do sdílených
 # souborů a každá si bere volný port a vlastní dočasný profil — proto jdou na pozadí taky.
@@ -87,7 +98,7 @@ import threading
 _HOOKY = {}
 def _hooky_pozadi():
     for _k, _arg in (('beh', []), ('test', ['--test'])):
-        _HOOKY[_k] = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_hooky_claude.py')] + _arg,
+        _HOOKY[_k] = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_hooky_claude.py')] + _arg,
                                     capture_output=True, text=True, encoding='utf-8')
 _HOOKY_VLAKNO = threading.Thread(target=_hooky_pozadi, daemon=True)
 _HOOKY_VLAKNO.start()
@@ -106,10 +117,10 @@ _BUDOUCI = {}
 def _klic(argv, kw):
     return (tuple(argv), tuple(sorted(kw.items())))
 def _pred(argv, **kw):
-    _BUDOUCI[_klic(argv, kw)] = _POOL.submit(subprocess.run, argv, **kw)
+    _BUDOUCI[_klic(argv, kw)] = _POOL.submit(_run, argv, **kw)
 def _beh(argv, **kw):
     b = _BUDOUCI.pop(_klic(argv, kw), None)
-    return b.result() if b is not None else subprocess.run(argv, **kw)
+    return b.result() if b is not None else _run(argv, **kw)
 _pred(['node', os.path.join(ROOT, 'golden_contracts.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_compose_mirror.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_contract_wiring.js')], capture_output=True, text=True, encoding='utf-8')
@@ -214,6 +225,7 @@ _pred(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js')], capture_outpu
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'utils', 'sedmz.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'utils', 'prohlizec_fronta.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'utils', 'uklid_temp.py'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_skladani.js')], capture_output=True, text=True, encoding='utf-8')
@@ -309,7 +321,7 @@ check(
 
 # ── 3. IS texty ─────────────────────────────────────────────
 print('\n③ IS TEXTY (check-is.py)')
-r = subprocess.run(
+r = _run(
     [sys.executable, '-X', 'utf8', os.path.join(ROOT, 'check-is.py')],
     capture_output=True, text=True, encoding='utf-8'
 )
@@ -325,7 +337,7 @@ check(
 
 # ── 4. Překlady ─────────────────────────────────────────────
 print('\n④ PŘEKLADY (check-translations.py)')
-r = subprocess.run(
+r = _run(
     [sys.executable, '-X', 'utf8', os.path.join(ROOT, 'check-translations.py')],
     capture_output=True, text=True, encoding='utf-8'
 )
@@ -447,7 +459,7 @@ check(first if passed else 'signál z DB nedojel do stromu (tichá ztráta umís
 # Yggdrasil POPÁTÉ — a i po cíleném auditu zbylo 5 dalších míst, která našla až tahle
 # kontrola. Pozná řetězec, ne význam: „founding ritual free" proti kódu neodhalí.
 print('\n⑭ ŽIVÁ DOKUMENTACE (check-docs.py)')
-r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'check-docs.py')],
+r = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'check-docs.py')],
                    capture_output=True, text=True, encoding='utf-8')
 passed = r.returncode == 0
 output = (r.stdout + r.stderr).strip()
@@ -1304,7 +1316,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊵ 2026-10-11 (CODE-read, kolo 3 kontroly): kontroly samy pod útokem — podstrčená chyba v čisté kopii musí kontrolu shodit.
 # Běží jen útoky na kontroly změněné od posledního úspěchu (cache ve společném .git), jinak ~1 s. Proč → hlavička nástroje.
 print('\n' + chr(0x32B5) + ' PROTIPŘÍKLADY — KONTROLY POD ÚTOKEM (scripts/protipriklady.py)')
-r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'protipriklady.py')],
+r = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'protipriklady.py')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'protipriklady probehly'
@@ -1365,7 +1377,7 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # Commit vlastních kusů (commit_vlastni.py --test, CODE-read 2026-11-26): samotest v dočasném repu (cizí změny venku, překryv, dvě
 # session v jedné lane …). Do 2026-11-26 ho nepouštělo nic — dvě session pod CODE-read sdílely záznam a commit jedné vzal práci druhé.
 print('\n' + chr(0x329C) + ' COMMIT VLASTNÍCH KUSŮ (commit_vlastni.py --test)')
-r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'utils', 'commit_vlastni.py'), '--test'],
+r = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'utils', 'commit_vlastni.py'), '--test'],
                    capture_output=True, text=True, encoding='utf-8')
 _cv = [l for l in (r.stdout + r.stderr).split('\n') if l.strip()]
 _sh = [l.strip().lstrip('✅ ') for l in _cv if '--test:' in l]
@@ -1384,7 +1396,7 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊆ Rychlé kontroly při commitu (CODE-tune 2026-10-14, domluveno s CODE-read): pre-commit pouští rychlé textové kontroly a zastaví jen
 # vadu na staged souboru (strom je sdílený). Rozbité rozhodování by pouštělo vlastní chyby, nebo blokovalo všechny kvůli cizí práci.
 print('\n' + chr(0x3286) + ' RYCHLÉ KONTROLY PŘI COMMITU (verify_rychle_kontroly.py)')
-r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_rychle_kontroly.py')],
+r = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_rychle_kontroly.py')],
                    capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 prvni = radky[-1] if radky else 'kontrola rychlych kontrol probehla'
@@ -1452,6 +1464,10 @@ r = _beh(['node', os.path.join(ROOT, 'scripts', 'utils', 'prohlizec_fronta.js'),
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check('nejvýš 2 kontroly s prohlížečem naráz (prohlizec_fronta.js --test)', r.returncode == 0 and bool(radky),
       '\n'.join(l for l in radky if not l.startswith('OK')))
+# Úklid dočasné složky smí vzít jen naše staré zbytky (2026-12-28): maže trvale, proto se zkouší i to, co zůstat musí.
+r = _beh([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'utils', 'uklid_temp.py'), '--test'], capture_output=True, text=True, encoding='utf-8')
+check('úklid dočasné složky bere jen naše staré zbytky (uklid_temp.py --test)', r.returncode == 0,
+      '\n'.join(l for l in (r.stdout + r.stderr).split('\n') if l.strip() and not l.startswith('OK')))
 
 # ㊋ Soupis komponent (CODE-tune 2026-10-20, owner: „musíš to mít někde speciálně napsané, abys to dodržoval? Tak to udělej.“):
 # nová třída v runar-reader.css použije komponentu ze soupisu (hlavička verify_komponenty.js) nebo má důvod; zaoblení 0; barvy tokeny.
@@ -1631,7 +1647,7 @@ check(((r.stdout + r.stderr).strip().split('\n') or [''])[-1].strip() or 'samote
 # v sql/ musí mít řádek v RUNAR_PRIVACY.md, nebo důvod, proč osobní údaj nenese.
 print('\n' + chr(0x329B) + ' TABULKY V ZÁSADÁCH SOUKROMÍ (verify_privacy_tabulky.js)')
 for _arg in ([], ['--test']):
-    r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_privacy_tabulky.js')] + _arg,
+    r = _run(['node', os.path.join(ROOT, 'scripts', 'verify_privacy_tabulky.js')] + _arg,
                        capture_output=True, text=True, encoding='utf-8')
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[0] if radky else 'kontrola tabulek v zasadach probehla').strip(), r.returncode == 0, '\n'.join(radky[1:]) if r.returncode != 0 else '')
@@ -1640,7 +1656,7 @@ for _arg in ([], ['--test']):
 # pojem má JEDNU definici (blok u vlastníka, scripts/utils/pojmy.json → definice) a jiná definice v kánonu, paměti, kódu ani na webu nestojí.
 print('\n' + chr(0x329E) + ' JEDNA DEFINICE NA POJEM (verify_definice.js)')
 for _arg in ([], ['--test']):
-    r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_definice.js')] + _arg,
+    r = _run(['node', os.path.join(ROOT, 'scripts', 'verify_definice.js')] + _arg,
                        capture_output=True, text=True, encoding='utf-8')
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[-1] if radky else 'kontrola definic probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1649,7 +1665,7 @@ for _arg in ([], ['--test']):
 # (odeslání, načtení, špatný a prošlý kód, čekání, zpět, přihlášení, prošlý po startu) produkčními funkcemi z runar-auth.js.
 print('\n' + chr(0x329F) + ' PŘIHLÁŠENÍ KÓDEM (verify_prihlaseni_kodem.js)')
 for _arg in ([], ['--test']):
-    r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_prihlaseni_kodem.js')] + _arg,
+    r = _run(['node', os.path.join(ROOT, 'scripts', 'verify_prihlaseni_kodem.js')] + _arg,
                        capture_output=True, text=True, encoding='utf-8')
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[-1] if radky else 'kontrola prihlaseni kodem probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1658,7 +1674,7 @@ for _arg in ([], ['--test']):
 # (elevenlabs-proxy /with-timestamps → _shared/voice_casy.ts → _vtZacatky) — skutečná odpověď ElevenLabs EN+IS, nesoulad → odhad.
 print('\n' + chr(0x32A0) + ' ČASY HLASU (verify_casy_hlasu.js)')
 for _arg in ([], ['--test']):
-    r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_casy_hlasu.js')] + _arg,
+    r = _run(['node', os.path.join(ROOT, 'scripts', 'verify_casy_hlasu.js')] + _arg,
                        capture_output=True, text=True, encoding='utf-8')
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[-1] if radky else 'kontrola casu hlasu probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
@@ -1666,14 +1682,14 @@ for _arg in ([], ['--test']):
 # ㊡ Vlastník souboru a stav lane (CODE-read 2026-12-20, DECISIONS 2026-12-20 (5)): mapa scripts/utils/lane_mapa.json (cesty existují,
 # žádná dvakrát) a soubory docs/stav/<lane>.md (oddíly, strop, trvalá čísla otázek). Chybějící nebo starý stav je jen žlutý.
 print('\n' + chr(0x32A1) + ' VLASTNÍK SOUBORU A STAV LANE (verify_lane.py)')
-r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_lane.py')], capture_output=True, text=True, encoding='utf-8')
+r = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_lane.py')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'kontrola lane probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
 # 2026-12-20 (CODE-tune, owner „pust se do toho“ k T-3; DECISIONS 2026-12-20 (10)): přehled otevřených položek BACKLOGu skládaný strojem
 # (scripts/utils/backlog_prehled.js → docs/stav/backlog-prehled.md) musí sedět s BACKLOGem — přeskládá ho pre-commit; samotest rozboru položek.
 print('\n' + chr(0x32A2) + ' PŘEHLED BACKLOGU (verify_backlog_prehled.js)')
-r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'verify_backlog_prehled.js')], capture_output=True, text=True, encoding='utf-8')
+r = _run(['node', os.path.join(ROOT, 'scripts', 'verify_backlog_prehled.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'prehled backlogu probehl').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 

@@ -101,8 +101,9 @@ if [ "$MODE" = "stop" ]; then
   # ── ZALOHA CTENI (2026-10-07, KUKY: "vsechna cteni, ktera udelame, musime zalohovat, protoze se nam budou hodit"):
   # vystupy pokusu ze scratchpadu VSECH session (+ eval_out/) -> ~/runar-eval/zaloha. Do te doby lezely jen v %TEMP%
   # a pravidlo z 2026-08-16 viselo na pameti session. Tise, jen nove soubory (~0,3 s), NIKDY neblokuje — chyba zalohy
-  # nesmi zastavit session. Skript a duvod: scripts/utils/zaloha_cteni.js. Po kontrole zpráv a nejvýš 2 s (zbytek limitu 10 s).
-  timeout 2 node "$REPO/scripts/utils/zaloha_cteni.js" --tichy >/dev/null 2>&1 || true
+  # nesmi zastavit session. Skript a duvod: scripts/utils/zaloha_cteni.js. Po kontrole zpráv; běží nejvýš jednou za
+  # 10 min a smí 5 s (2026-12-28: do té doby 2 s po každé odpovědi, při vytíženém počítači ji to pokaždé zabilo uprostřed).
+  timeout 5 node "$REPO/scripts/utils/zaloha_cteni.js" --tichy >/dev/null 2>&1 || true
   [ -f "$MARK" ] || exit 0
 
   # ── MEMORY: vznikl v teto session soubor v memory/, ktery neni v gitu?
