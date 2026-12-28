@@ -54,13 +54,12 @@ If S1 and S2 come first and the rest stands further down, stop there and write y
 are (1 no idea, 5 already told). Only then read on. A right guess at 4 or 5 is an ERROR: V1 or V2, whichever words told it.
 S1 the picture: a moment that is not yet decided.
    V1 ERROR: it is already resolved, or it gives away what the reading should reveal later.
-S2 says, impersonally, how such a thing goes in a life (the rune may or may not be named). It hints: it neither
-   says what the picture means, nor retells it, nor settles it.
-   V2 ERROR: it talks about the reader, says what the picture means, gives a dictionary definition or only a name
-   for the theme, or tells what S3 is about to show.
+S2 names the rune and says, impersonally, how such a thing goes in a life. It neither retells the picture nor settles it.
+   V2 ERROR: it talks about the reader, gives a dictionary definition or only a name for the theme, or tells
+   what S3 is about to show.
 S3 stays in the same scene: something happens next, or one more detail shows.
    V3 ERROR: it leaves the scene (a reflection, a lesson), repeats the things of S1, or contradicts S2.
-S4 one open question inside the picture that grows out of S3 and has at least two honest answers.
+S4 one open question inside the picture.
    V4 ERROR: it can be answered yes or no, it is a lesson, it asks what the reader feels, or the scene cannot answer it.
 ✦  if given: only whether it belongs to this reading.
    V5 ERROR: it retells the picture or uses its things, or it repeats S4. (Its content is judged by another reader.)
