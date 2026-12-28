@@ -6,6 +6,8 @@
 # (prohlizec_fronta.js); tohle najde staré zbytky a ty po ručně puštěných kontrolách.
 # Co je naše: předpony, které v repu opravdu stojí u mkdtemp (čtou se z kódu, žádný seznam tady), s koncovkou, jakou mkdtemp dává.
 # K tomu složky scoped_dir<čísla> bez jediného souboru, které nechává Chrome. Nic mladšího než 24 hodin, nic jiného, na odkazy (junction) se nesahá.
+# Co smazat nejde (2026-12-28: 833 z 28 144): profily od 19. 12., soubory v podsložce Default nejdou otevřít ani smazat, ačkoli práva sedí a žádný
+# Chrome neběží (i po restartu). Nejspíš ochrana dat prohlížeče v ESETu, v jeho nastavení neověřeno. Neobcházet, ESET nevypínat.
 #   python -X utf8 scripts/utils/uklid_temp.py            jen vypíše, kolik čeho je (nic nemaže)
 #   python -X utf8 scripts/utils/uklid_temp.py --smaz     smaže; trvale, bez koše
 #   python -X utf8 scripts/utils/uklid_temp.py --test     samotest ve vlastní dočasné složce
@@ -86,7 +88,7 @@ def main():
     with ThreadPoolExecutor(4) as ex: hot = list(ex.map(smaz, [p for _, p in vse]))
     for c in wt: subprocess.run(['git', '-C', REPO, 'worktree', 'remove', '--force', '--force', c], capture_output=True)
     subprocess.run(['git', '-C', REPO, 'worktree', 'prune'], capture_output=True)
-    print('%s smazáno %d z %d složek (asi %.0f GB); co zůstalo, drží běžící program' % ('OK   ' if all(hot) else 'POZOR', sum(hot), len(hot), sum(vel.values()) / 1e9))
+    print('%s smazáno %d z %d složek (asi %.0f GB); co zůstalo, nejde smazat (běžící prohlížeč, nebo ochrana ESETu, viz hlavička)' % ('OK   ' if all(hot) else 'POZOR', sum(hot), len(hot), sum(vel.values()) / 1e9))
     return 0
 
 
