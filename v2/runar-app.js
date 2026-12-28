@@ -1185,7 +1185,7 @@ function showAppTab(tab) {
   else if (tab === 'collection') loadCollection();
   // Stavy životní runy řídí updateTreeTab() — prvky se přesunuly v DOM, funkce je hledá přes getElementById (2026-09-11).
   else if (tab === 'liferune' || tab === 'tree') updateTreeTab();
-  else if (tab === 'journal') { denikPero(); loadJournal(); }   // pero napíše linku u měsíce
+  else if (tab === 'journal') loadJournal();
   window.scrollTo(0, 0);   // okamžitě, ne plynule — hlášení 51efe091 (2026-10-27)
 }
 
@@ -1679,6 +1679,7 @@ function loadCollAudio(l) {
   const je = _collNahravky(l).length > 0;
   document.getElementById('cd-voice-btn').style.display = je ? '' : 'none';
   document.getElementById('cd-audio-text').textContent = '';
+  document.getElementById('cd-listen').removeAttribute('data-voice');
   document.getElementById('cd-audio-player').innerHTML = je || !_collNacteno ? '' : `<div class="coll-no-audio">${t('coll_no_audio')}</div>`;   // §10, 2026-09-23
 }
 function poslechKolekce() {
@@ -1688,9 +1689,11 @@ function poslechKolekce() {
   document.getElementById('cd-voice-btn').style.display = 'none';
   document.getElementById('cd-audio-text').textContent = pick.text || '';
   if (!pick.audio_url) { playerEl.innerHTML = `<div class="coll-no-audio">${t('coll_audio_missing')}</div>`; return; }   // §10, 2026-09-23
-  playerEl.innerHTML = _makeCapPlayer('coll', pick.audio_url, true);
-  _capWire('coll');
-  svickaNazev('coll', rnSplit(activeCollRune).name, activeCollRune);
+  // svislá svíčka vpravo od mluveného textu, jako u runy dne a na papíru (owner 2026-12-28: „uděláme stejně svisle“)
+  document.getElementById('cd-listen').setAttribute('data-voice', '1');
+  playerEl.innerHTML = svickaSvisleHtml('coll', pick.audio_url);
+  svickaNapoj('coll'); svickaNazev('coll', rnSplit(activeCollRune).name, activeCollRune);
+  svickaPrepni('coll');
 }
 
 

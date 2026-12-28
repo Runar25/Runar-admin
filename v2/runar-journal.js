@@ -159,15 +159,17 @@ function _jPis(id, html) {
 function _jIkona(co) {   // sluníčko runy dne = ikona její obrazovky (TAB_IKONY, runar-app.js)
   return typeof TAB_IKONY === 'undefined' ? '' : '<svg class="atab-ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TAB_IKONY[co] + '</svg>';
 }
-// Řádek výběru: ALL · READINGS · RUNE OF THE DAY (jen komu je runa dne otevřená) a kámen, pod kterým je 25 run, výklady a oblasti.
+// Řádek výběru: ALL · READINGS · RUNE OF THE DAY (jen komu je runa dne otevřená), pod ním ALL RUNES ⌄, které rozbalí 25 run, výklady a oblasti.
+// Vybrané stojí na místě ALL RUNES i s křížkem, který výběr zruší. Do 2026-12-28 tu byl prázdný kámen (owner: „nejde poznat co má dělat“).
 function _jKresliVyber(vse, prazdno) {
-  var zamek = !_jCely() && _jStav.co !== 'day', r = _jRuna(_jStav.runa), sviti = _jStav.vyber || _jStav.runa || _jStav.oblast;
+  var zamek = !_jCely() && _jStav.co !== 'day', r = _jRuna(_jStav.runa), vybrano = _jStav.runa || _jStav.oblast;
   var h = prazdno ? '' : (_jDenSmi() ? [['all', 'jf_all'], ['readings', 'jtab_readings'], ['day', 'rod_btn']].map(function (f) {
     return '<button type="button" class="j-tab' + (_jStav.co === f[0] ? ' active' : '') + '" aria-pressed="' + (_jStav.co === f[0]) + '" onclick="denikCo(\'' + f[0] + '\')">' + escapeHtml(t(f[1])) + '</button>';
   }).join('') : '')
-    + '<button type="button" class="j-stone' + (sviti ? ' active' : '') + (zamek ? ' pills-locked' : '') + '" id="journal-stone"' + (zamek ? ' aria-disabled="true"' : '')
-    + ' aria-expanded="' + _jStav.vyber + '" aria-controls="journal-pick" aria-label="' + escapeHtml(r ? rnSplit(r).name : t('jf_all_runes')) + '" onclick="denikKamen()">'
-    + (typeof runeSvg === 'function' ? runeSvg(r || _jRuna('Blank'), { frame: true }) : '') + '</button>';
+    + '<span class="j-volba"><button type="button" class="j-rozbal' + (vybrano ? ' active' : '') + (zamek ? ' pills-locked' : '') + '" id="journal-volba"' + (zamek ? ' aria-disabled="true"' : '')
+    + ' aria-expanded="' + _jStav.vyber + '" aria-controls="journal-pick" onclick="denikVolba()">' + (r && typeof runeSvg === 'function' ? runeSvg(r, { frame: true }) : '')
+    + '<span>' + escapeHtml([r ? rnSplit(r).name : '', _jStav.oblast ? _jOblastJmeno(_jStav.oblast) : ''].filter(Boolean).join(' · ') || t('jf_all_runes')) + '</span><span class="xp-plus" aria-hidden="true"></span></button>'
+    + (vybrano ? '<button type="button" class="j-zrus" id="journal-zrus" aria-label="' + escapeHtml(t('jf_all_runes')) + '" onclick="denikZrus()">✕</button>' : '') + '</span>';
   _jPis('journal-bar', h);
   var pick = document.getElementById('journal-pick');
   if (!pick) return;
@@ -176,24 +178,31 @@ function _jKresliVyber(vse, prazdno) {
   var typ = vse.filter(_jTyp), mam = {}, obl = {};
   typ.forEach(function (z) { z.runy.forEach(function (x) { mam[x.n] = 1; }); if (z.vyklad) obl.spread = 1; if (z.oblast) obl[z.oblast] = 1; });
   h = '<div class="coll-grid">' + RUNES.map(function (x) {   // dlaždice Kolekce; svítí runy, které přišly
-    return '<button type="button" class="coll-cell' + (mam[x.n] ? '' : ' locked') + (_jStav.runa === x.n ? ' active' : '') + '"' + (mam[x.n] ? '' : ' disabled')
-      + ' aria-pressed="' + (_jStav.runa === x.n) + '" onclick="denikRuna(\'' + x.n + '\')">' + runaDlazdiceHtml(x, 'coll', true) + '</button>';
+    return '<button type="button" class="coll-cell' + (mam[x.n] ? '' : ' locked') + '" data-r="' + x.n + '"' + (mam[x.n] ? '' : ' disabled')
+      + ' onclick="denikRuna(\'' + x.n + '\')">' + runaDlazdiceHtml(x, 'coll', true) + '</button>';
   }).join('') + '</div>';
   if (_jStav.co !== 'day') {   // runa dne oblast nemá
     var jm = typeof AREAS === 'undefined' ? [] : (AREAS[lang] || AREAS.en), vol = [['spread', t('jf_spreads')]].concat(jm.map(function (n, i) { return [String(i), n]; }));
     Object.keys(obl).forEach(function (k) { if (!vol.some(function (v) { return v[0] === k; })) vol.push([k, k]); });   // oblast ze starých čtení, která už v seznamu není
     h += '<div class="pills">' + vol.map(function (v) {
-      return '<button type="button" class="pill' + (obl[v[0]] ? '' : ' pill-locked') + (_jStav.oblast === v[0] ? ' on' : '') + '"' + (obl[v[0]] ? '' : ' disabled')
-        + ' aria-pressed="' + (_jStav.oblast === v[0]) + '" data-v="' + escapeHtml(v[0]) + '" onclick="denikOblast(this.getAttribute(\'data-v\'))">' + escapeHtml(v[1]) + '</button>';
+      return '<button type="button" class="pill' + (obl[v[0]] ? '' : ' pill-locked') + '"' + (obl[v[0]] ? '' : ' disabled')
+        + ' data-v="' + escapeHtml(v[0]) + '" onclick="denikOblast(this.getAttribute(\'data-v\'))">' + escapeHtml(v[1]) + '</button>';
     }).join('') + '</div>';
   }
   _jPis('journal-pick', h);
+  // Vybrané jen přepíná třídy, mřížka se nekreslí znovu: kámen se zvětší plynule a zaměření klávesnice zůstane (jako v tahu, 2026-12-28).
+  var oznac = function (sel, tr, je) { pick.querySelectorAll(sel).forEach(function (b) { var on = je(b); b.classList.toggle(tr, on); b.setAttribute('aria-pressed', on); }); };
+  oznac('.coll-cell', 'active', function (b) { return b.getAttribute('data-r') === _jStav.runa; });
+  oznac('.pill', 'on', function (b) { return b.getAttribute('data-v') === _jStav.oblast; });
+  pick.querySelector('.coll-grid').classList.toggle('vybrano', !!_jStav.runa);
 }
+function _jOblastJmeno(v) { return v === 'spread' ? t('jf_spreads') : (typeof AREAS !== 'undefined' && (AREAS[lang] || AREAS.en)[+v]) || v; }
 function denikCo(co) { _jStav.co = co; if (co === 'day') _jStav.oblast = ''; renderJournal(); }
-function denikKamen() {
+function denikVolba() {
   if (!_jCely() && _jStav.co !== 'day') { _denikZavoj(true); return; }   // zamčený výběr vede do závoje (2026-11-01)
   _jStav.vyber = !_jStav.vyber; renderJournal();
 }
+function denikZrus() { _jStav.runa = _jStav.oblast = ''; renderJournal(); var b = document.getElementById('journal-volba'); if (b) b.focus({ preventScroll: true }); }
 function denikRuna(n) { _jStav.runa = _jStav.runa === n ? '' : n; renderJournal(); }
 function denikOblast(v) { _jStav.oblast = _jStav.oblast === v ? '' : v; renderJournal(); }
 
@@ -234,7 +243,6 @@ function _jKresliSeznam(list, prazdno) {
     if (!_jVidet.length && !(_jDenChyba() && _jStav.co === 'day')) h += '<p class="j-empty">' + escapeHtml(t(_jStav.co === 'day' && !_jStav.runa ? 'rod_j_empty' : 'jf_none')) + '</p>';
   }
   _jPis('journal-list', h);
-  if (_jPero) denikPero();
 }
 function _jDenChyba() { return typeof _rodJ !== 'undefined' && !!_rodJ.chyba; }
 
@@ -329,7 +337,7 @@ function _jModel(m) {
 // Poznámky k runě dne: co zůstalo, a ohlédnutí jen u dnů před dneškem. Zapisuje rodDenikUloz (runar-runa-dne.js) jen do note / note_later.
 function _jPoznamkyHtml(z) {
   var d = escapeHtml(z.den), pole = function (id, co, ph) {
-    return '<textarea class="txt" rows="2" maxlength="2000" id="' + id + d + '"' + (ph ? ' placeholder="' + escapeHtml(ph) + '"' : '') + ' oninput="rodDenikPis(\'' + d + '\', \'' + co + '\', this.value)"></textarea>';
+    return '<textarea class="txt" rows="1" maxlength="2000" id="' + id + d + '"' + (ph ? ' placeholder="' + escapeHtml(ph) + '"' : '') + ' oninput="_jVyska(this);rodDenikPis(\'' + d + '\', \'' + co + '\', this.value)"></textarea>';
   };
   return '<label class="flbl" for="rodn-' + d + '">' + escapeHtml(t('rod_j_note_lbl')) + '</label>' + pole('rodn-', 'note', t('rod_j_note_ph'))
     + (z.den < _rodDnes() ? '<label class="flbl" for="rodl-' + d + '">' + escapeHtml(t('rod_j_later_lbl')) + '</label>' + pole('rodl-', 'note_later', '') : '')
@@ -341,8 +349,15 @@ function _jPoznamky(z) {
     var el = document.getElementById(p[0] + z.den); if (!el || el === document.activeElement) return;
     var roz = (_rodJ.rozepsane[z.den] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');
     if (el.value !== v) el.value = v;
+    _jVyska(el);
   });
 }
+// Pole poznámky má jeden řádek a roste s textem (owner 2026-12-28; do té doby dva řádky od začátku). Skryté pole výšku nemá, změří se při ukázání.
+function _jVyska(el) {
+  el.style.height = 'auto';
+  if (el.scrollHeight) el.style.height = el.scrollHeight + 'px';
+}
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', function () { document.querySelectorAll('#journal-open textarea').forEach(_jVyska); });
 
 function _jSiroky() { return typeof _navSiroky === 'function' && _navSiroky(); }
 function _jRadek(k) { return [].slice.call(document.querySelectorAll('#journal-list .j-row')).find(function (r) { return r.getAttribute('data-k') === k; }); }
@@ -421,13 +436,4 @@ function denikUcet() {
   if (k === _jUcetKlic) return;
   _jUcetKlic = k;
   if (k && typeof activeAppTab !== 'undefined' && activeAppTab === 'journal') loadJournal();
-}
-// Pero (owner chtěl pero 2026-10-20; od 2026-12-26 místo knihy): při otevření záložky napíše linku u prvního měsíce. Bez animací linka jen je.
-var _jPero = false;
-function denikPero() {
-  var m = document.querySelector('#journal-list .j-month');
-  _jPero = !m;   // seznam ještě nedorazil → napíše ji, až dorazí
-  if (!m || m.classList.contains('j-write')) return;
-  m.classList.add('j-write'); m.insertAdjacentHTML('beforeend', myslenkaSvg().replace('myslenka-pero', 'j-pen'));
-  setTimeout(function () { m.classList.remove('j-write'); var p = m.querySelector('.j-pen'); if (p) p.remove(); }, 2600);
 }

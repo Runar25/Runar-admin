@@ -219,9 +219,10 @@ body:has(#side-panel.open) #br-btn{display:none;}
 @media(max-height:760px){#apane-runeday .tree-life-rune-section,#coll-uvod{padding-top:6px;} #rod-sub{padding-bottom:6px;}}
 #rod-err{text-align:center;margin-top:14px;}
 #rod-result{text-align:center;}
-#rod-cteni{position:relative;text-align:left;margin-top:8px;}
-#rod-cteni[data-voice]{padding-right:50px;min-height:280px;}
-#rod-voice{position:absolute;right:8px;top:4px;width:34px;height:40px;display:flex;align-items:center;justify-content:center;}
+#rod-cteni{text-align:left;margin-top:8px;}
+/* text, který Rúnar říká, a v pravém okraji nota se svislou svíčkou: runa dne a Kolekce (svickaSvisleHtml v runar-svicka.js) */
+.hlas-svisle{position:relative;} .hlas-svisle[data-voice]{padding-right:50px;min-height:280px;}
+.hlas-nota{position:absolute;right:8px;top:4px;width:34px;height:40px;display:flex;align-items:center;justify-content:center;}
 @media(max-width:768px){
   .rod{margin:0 auto 16px;}
 }
@@ -481,8 +482,8 @@ body:has(#side-panel.open) #br-btn{display:none;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
 .coll-detail-shape{color:var(--read);line-height:var(--read-line);}   /* = .coll-audio-text (KUKY: „stejný jako ostatní písmo“) */
 .coll-detail-sep{width:34px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:20px 0;}
-.coll-detail .btn-voice{margin-top:28px;} .coll-audio-player{margin-top:28px;} .coll-audio-player:empty,.coll-audio-text:empty{display:none;}
-.coll-audio-text{color:var(--read);line-height:var(--read-line);margin-top:14px;}
+.coll-detail .btn-voice{margin-top:28px;} #cd-listen[data-voice]{margin-top:28px;} .coll-audio-text:empty{display:none;}
+.coll-audio-text{color:var(--read);line-height:var(--read-line);}
 /* Návod pod statickou runou (2026-09-23). Popisek = týž vzhled jako popisek Asku (malé kapitálky,
    +/−), ale vlastní třída: .ask-lbl dědí font a barvu z rodiče, v Kolekci by vypadal jinak. */
 /* 2026-09-24 (KUKY: „vypadá jako úplně nový font… nemá pod sebou mezeru, je nalepené na rámečku“):
@@ -548,7 +549,6 @@ body:has(#side-panel.open) #br-btn{display:none;}
 /* 2026-10-12: bez pointer-events:none — klepnutí na zamčenou runu rozsvítí pozvánku (od 2026-10-22 _kolekceZamek v runar-app.js; dřív hláška) */
 .coll-cell.locked{opacity:0.28;cursor:not-allowed;}
 .coll-cell.locked:hover{background:transparent;border-color:var(--border);}
-.coll-audio-player{margin-top:10px;}
 
 /* ── TRIAL BANNER ── */
 /* ── TIER NOTICES (Visitor + Rune Seeker) ── */
@@ -1039,27 +1039,24 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .journal-filter-select{background:#080e18;border:1px solid var(--border);color:var(--muted);font-family:'Cinzel',serif;letter-spacing:1.5px;padding:6px 10px;outline:none;cursor:pointer;}   /* jen výběr obrazu pro admina (#img-pin-*) */
 .journal-filter-select:focus{border-color:var(--gold);}
 /* řádek výběru */
-.j-bar{display:flex;align-items:center;gap:17px;margin-bottom:6px;}
-.j-tab,.j-stone,.j-next button{background:none;border:0;cursor:pointer;font-family:'Cinzel',serif;color:var(--muted);}
+.j-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 17px;margin-bottom:6px;}
+.j-tab,.j-rozbal,.j-zrus,.j-next button{background:none;border:0;cursor:pointer;font-family:'Cinzel',serif;color:var(--muted);}
 .j-tab{padding:12px 0 6px;border-bottom:1px solid transparent;letter-spacing:1px;white-space:nowrap;}
 .j-tab:hover{color:var(--white);} .j-tab.active{color:var(--gold);border-color:var(--gold);}
-.j-stone{margin-left:auto;padding:8px 2px 8px 14px;}
-.j-stone .rune-svg{display:block;width:21px;height:auto;opacity:.85;transition:filter .2s,opacity .2s;}
-.j-stone:hover .rune-svg,.j-stone.active .rune-svg{opacity:1;} .j-stone.active .rune-svg{filter:drop-shadow(0 0 5px rgba(255,191,0,.6));}
+/* výběr runy, výkladu nebo oblasti: slova a šipka rozbalení; vybrané stojí na jejich místě, vedle křížek (2026-12-28, do té doby prázdný kámen) */
+.j-volba{flex:1 0 100%;display:flex;align-items:center;min-height:44px;}
+.j-rozbal{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;letter-spacing:1px;text-transform:uppercase;} .j-rozbal:hover{color:var(--white);} .j-rozbal.active{color:var(--gold);} .j-volba .rune-svg{width:17px;height:auto;}
+.j-zrus{width:44px;height:44px;font-size:14px;line-height:1;color:var(--gold);opacity:.75;} .j-zrus:hover{opacity:1;}
 .j-pick{padding:10px 0 8px;}
 .j-pick .pills{gap:6px 8px;margin-top:12px;} .j-pick .pill{padding:5px 10px;}
-/* měsíc: jméno mezi dvěma linkami, pravou napíše pero */
+/* měsíc: jméno mezi dvěma linkami, do 2026-12-28 pravou psalo pero (owner: „není potřeba“) */
 .j-month{position:relative;display:flex;align-items:center;gap:14px;margin:18px 0 2px;font-family:'Cinzel',serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
 .j-month::before,.j-month::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.55));}
 .j-month::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.55));}
-.j-write::after{transform-origin:0 50%;animation:j-line 1.7s .3s ease-in-out both;}
-.j-pen{position:absolute;right:0;top:-12px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none;animation:j-pen 2.3s .1s ease-in-out both;}
-@keyframes j-line{from{transform:scaleX(0);}to{transform:none;}}
-@keyframes j-pen{0%{right:33%;opacity:0;}12%{right:33%;opacity:1;}80%{right:0;opacity:1;}100%{right:0;opacity:0;}}
 /* záznam v seznamu */
 .j-row{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center;width:100%;padding:15px 0;background:none;border:0;border-bottom:1px solid rgba(46,74,112,.38);color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative;}
 .j-row:last-child{border-bottom:0;} .j-row:hover .jcard-name{color:var(--white);}
-.j-row:focus-visible,.j-tab:focus-visible,.j-stone:focus-visible,.j-next button:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:-1px;}
+.j-row:focus-visible,.j-tab:focus-visible,.j-rozbal:focus-visible,.j-zrus:focus-visible,.j-next button:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:-1px;}
 .j-pic{display:flex;align-items:center;justify-content:center;width:48px;min-height:52px;color:var(--gold);}
 .j-pic > .rune-svg{width:42px;height:auto;}
 .j-pic .vt{--vt-c:14px;--vt-m:3px;margin:0;transition:none;} .j-pic .vt-horseshoe,.j-pic .vt-yggdrasil{--vt-c:11px;--vt-m:2px;}
@@ -1093,7 +1090,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .jcard-thought{line-height:1.55;font-style:italic;color:var(--gold);text-align:center;margin:18px 8px 0;}
 .jcard-life-rune{font-family:'Cinzel',serif;letter-spacing:1.5px;color:var(--muted);margin-top:14px;}
 .jcard-audio-player{margin-top:10px;}
-.j-open > .flbl{margin-top:22px;} .j-open .txt{display:block;resize:vertical;line-height:1.5;} .j-open .txt ~ .btn-voice{margin-top:18px;}
+.j-open > .flbl{margin-top:22px;} .j-open .txt{display:block;resize:none;overflow:hidden;line-height:1.5;}   /* výšku podle textu dává _jVyska */ .j-open .txt ~ .btn-voice{margin-top:18px;}
 .j-next{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:12px;border-top:1px solid rgba(255,191,0,.18);}
 .j-next button{display:flex;align-items:center;gap:9px;padding:10px 0;letter-spacing:1.2px;text-transform:uppercase;} .j-next button:hover{color:var(--gold);}
 .j-next .rune-svg{width:18px;height:auto;}
@@ -1107,7 +1104,6 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
   .j-open .btn-voice{width:auto;padding-left:34px;padding-right:34px;}
   .j-two.j-alone{display:block;max-width:620px;margin:0 auto;} .j-alone .j-left{position:static;max-height:none;} .j-two.j-alone .j-open{display:none;}
 }
-@media(prefers-reduced-motion:reduce){.j-write::after{animation:none;}.j-pen{display:none;}}
 /* chyba načtení */
 .journal-empty{text-align:center;padding:36px 20px;font-family:'Cinzel',serif;letter-spacing:2px;color:var(--muted);line-height:2;}
 
@@ -1326,7 +1322,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .flbl,.card-lbl,.guide-lbl,.auth-lbl,.redeem-lbl,.side-panel-lbl,.sp-item,.reading-mode-btn,.mode-btn,.lang-btn,.journey-per button,.tree-rune-label,.layer1-lbl,.layer2-lbl,.name-card-lbl,.side-panel-brand,.auth-user,.brand,.coll-no-audio,.journal-empty,.j-month,.tema-nad,.tree-intro-title,.nav-back{font-size:var(--po);}
 .flbl,.auth-lbl,.side-panel-lbl,.sp-item,.name-card-lbl{letter-spacing:1.5px;}
 /* 9 drobné: nic menšího v appce není */
-.jcard-date,.jcard-srune,.jcard-life-rune,.j-tab,.j-next button,.journal-filter-select,.auth-divider,.rlbl-cast,.dd-tier,.dd-balance,#sp-pata #sp-privacy-link,.sp-delete-btn,.audio-player-lbl,.sp-toggle,.opus-toggle,.img-pin-lbl,.rb-n,.coll-name,.rb-t,.coll-tr,.opt,#sp-higher-lbl,#wts-later,.pocet-cteni{font-size:var(--dr);}
+.jcard-date,.jcard-srune,.jcard-life-rune,.j-tab,.j-rozbal,.j-next button,.journal-filter-select,.auth-divider,.rlbl-cast,.dd-tier,.dd-balance,#sp-pata #sp-privacy-link,.sp-delete-btn,.audio-player-lbl,.sp-toggle,.opus-toggle,.img-pin-lbl,.rb-n,.coll-name,.rb-t,.coll-tr,.opt,#sp-higher-lbl,#wts-later,.pocet-cteni{font-size:var(--dr);}
 .journey-foot,.ai-note,.tree-gate-text,.tree-intro,#rod-about,.hero-sub,.reading-thought,.jcard-thought{text-wrap:balance;}
 /* rozložení na telefonu */
 @media(max-width:480px){
@@ -1452,7 +1448,12 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
 .rb:disabled,.rb.used,.appka .coll-cell.locked{opacity:.28;cursor:not-allowed;} .rb:disabled:hover .rb-svg,.rb.used:hover .rb-svg,.appka .coll-cell.locked:hover .coll-svg{filter:none;}
 .appka .coll-cell:hover,.appka .coll-cell.active,.appka .coll-cell.locked:hover{background:none;box-shadow:none;}
 .rb:focus-visible,.appka .coll-cell:focus-visible{outline:1px solid var(--gold);outline-offset:3px;}
-.appka .j-pick .coll-grid{gap:12px 4px;} .appka .j-pick .coll-svg{width:40px;}
+.appka .j-pick .coll-grid{gap:16px 4px;} .appka .j-pick .coll-svg{width:40px;}
+/* vybraná runa v deníku jako v tahu: větší kámen i jméno, ostatní kameny ztmavnou (owner 2026-12-28) */
+.j-pick .coll-svg{transition:filter .2s,transform .2s,opacity .2s;} .j-pick .coll-name{transition:color .2s,transform .2s;}
+.j-pick .vybrano .coll-cell:not(.active):not(.locked) .coll-svg{opacity:.45;}
+.j-pick .coll-cell.active{position:relative;z-index:1;} .j-pick .coll-cell.active .coll-svg{transform:scale(1.32);} .j-pick .coll-cell.active .coll-name{transform:translateY(6px) scale(1.2);}
+@media (prefers-reduced-motion:reduce){.j-pick .coll-svg,.j-pick .coll-name{transition:none;}}
 .runa-tema{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 0 10px;}
 .runa-tema:empty{display:none;}
 .runa-tema .tema-kamen{display:block;width:104px;height:auto;}

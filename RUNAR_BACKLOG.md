@@ -219,6 +219,12 @@ hlídal jen V2 cestu.
   `toggleTierDesc` bez účinku · `_randomAspect`, `_randomImagery`, `_randomRegister`, `_randomPlacement` v `runar-utils.js` nikdo nevolá ·
   `_resetReadingTab` a `resetReader` dělají skoro totéž · zbývající čtení počítá `updateDropdown` vedle `_zbyvaCteni` · `.jcard-text` a `.jcard-thought`
   mají vzhled na dvou místech · `#name-lore-edit` v HTML není (měnit spolu s `verify_liferune_states.js`).
+- [ ] **[owner] Asi 50 GB zamčených profilů v Temp** (T-33, odloženo ownerem 2026-12-28): 938 složek `tel-`, `wts-` a `zpet-` v `C:\Users\zkuku\AppData\Local\Temp`
+  drží ESET („Enhanced data protection“ pustí k profilům jen prohlížeč), další už nepřibývají, na disku je přes 390 GB volných. Postup, nevyzkoušený: v ESETu Advanced setup ›
+  Protections › Browser protection › Browser protection allowlist přidat `C:\Windows\explorer.exe`, složky smazat v Průzkumníku a výjimku hned odebrat.
+  ESET nevypínat, `node.exe` ani Python do výjimek nedávat. Popis: hlavička `scripts/utils/uklid_temp.py`.
+- [ ] **[v4] Životní runa** (hlášení 591e88da, 4ee0272f, 2026-12-28): owner chce rozbor dnešního textu v appce (o čem mluví, z čeho vzniká) a co mu chybí, aby
+  to byla celá runa zaměřená na životní runu; dnešní text se mu nezdá špatný. Souvisí s otevřenými body 65, 66 a 83 karty `zivotni-runa.md`.
 - [ ] **[tune] ElevenLabs, noční doúklid:** když smazání položky historie selže, zapíše se jen do `ops_events` a znovu se nezkouší; zásady slibují smazání hned.
 - [ ] **[tune] Server, malé mezery:** rituály (životní runa, Norny, rozbor jména) nemají zámek souběhu — dva požadavky naráz zaplatí model dvakrát,
   uloží se jeden · prázdná odpověď modelu, po které se jde na záložní model, se do `model_usage` nezapíše, i když se platí.

@@ -84,14 +84,17 @@ const DB = `(() => {
     rekni(await ev(`document.querySelectorAll('.j-tab').length === 3 && document.querySelectorAll('#journal-list .j-row .atab-ikona').length === 30`), 'přepínač má tři volby a sluníčko je jen u runy dne');
     await klik('.j-tab:nth-child(2)'); r = await radky(); rekni(r.length === 12 && r.every((k) => k[0] === 'c'), 'READINGS = jen čtení', String(r.length));
     await klik('.j-tab:nth-child(3)'); r = await radky(); rekni(r.length === 30 && r.every((k) => k[0] === 'd'), 'RUNE OF THE DAY = jen runa dne', String(r.length));
-    await klik('.j-tab:nth-child(1)'); await klik('#journal-stone');
-    rekni(await ev(`document.querySelectorAll('#journal-pick .coll-cell').length`) === 25, 'kámen rozbalí 25 run');
+    await klik('.j-tab:nth-child(1)'); await klik('#journal-volba');
+    rekni(await ev(`document.querySelectorAll('#journal-pick .coll-cell').length`) === 25, 'ALL RUNES rozbalí 25 run');
     const chybi = await ev(`[...document.querySelectorAll('#journal-pick .coll-cell')].filter((b) => b.disabled !== b.classList.contains('locked')).length + '|' + document.querySelectorAll('#journal-pick .coll-cell:not([disabled])').length`);
     rekni(chybi === '0|' + await ev(`new Set([].concat(..._jZaznamy().map((z) => z.runy.map((x) => x.n)))).size`), 'svítí právě runy, které přišly', chybi);
     await ev("denikRuna('Jera'); 1"); rekni((await radky()).length === 6, 'výběr runy najde i výklady, ve kterých byla');
+    const vyb = () => ev(`(() => { const g = document.querySelector('#journal-pick .coll-grid'), a = [...g.querySelectorAll('.active')]; return [g.classList.contains('vybrano'), a.map((b) => b.dataset.r).join(), document.getElementById('journal-volba').textContent, !!document.getElementById('journal-zrus')].join('|'); })()`);
+    const v1 = await vyb(); await sleep(260); const vetsi = await ev(`(() => { const w = (s) => document.querySelector(s).getBoundingClientRect().width; return w('#journal-pick .active svg') / w('#journal-pick .coll-cell:not(.active) svg'); })()`);
+    await klik('#journal-zrus'); const v2 = await vyb(); rekni(v1 === 'true|Jera|Jera|true' && vetsi > 1.2 && v2 === 'false||All runes|false' && (await radky()).length === 42, 'vybraná runa je větší, stojí na místě ALL RUNES a křížek výběr zruší', [v1, vetsi, v2].join(' ')); await ev("denikRuna('Jera'); 1");
     await ev("denikRuna('Jera'); 1"); await ev(`denikOblast(String(AREAS.en.indexOf('Family & Home'))); 1`); await ev("setLang('is'); 1");
     rekni((await radky()).length === 6, 'výběr oblasti najde výklady podle jejich oblasti a drží i v druhém jazyce', String((await radky()).length));
-    const p1 = await ev(PRETEK); await ev(`denikOblast(_jStav.oblast); 1`); await klik('#journal-stone');
+    const p1 = await ev(PRETEK); await ev(`denikOblast(_jStav.oblast); 1`); await klik('#journal-volba');
     rekni(!p1.length, 'výběr v IS na 360 px nic nepřečnívá', p1.join(' · '));
 
     poj.krok('otevření a návrat');
@@ -114,6 +117,8 @@ const DB = `(() => {
     const pole = (i) => ev(`(document.getElementById('${i}') || {}).value`);
     await pis('rodn-' + vcera, 'half a thought'); await pis('rodl-' + vcera, 'later on');
     await klik('#nav-back'); await ev(`otevriZaznam('d${dnes}'); otevriZaznam('d${vcera}'); 1`);
+    const vys = (i) => ev(`document.getElementById('${i}').offsetHeight`), v0 = await vys('rodl-' + vcera); await pis('rodl-' + vcera, 'one\ntwo\nthree'); const v3 = await vys('rodl-' + vcera); await pis('rodl-' + vcera, 'later on');
+    rekni(v0 < 50 && v3 > v0 + 40 && await vys('rodl-' + vcera) === v0, 'pole poznámky má jeden řádek a roste s textem', [v0, v3].join());
     rekni(await pole('rodn-' + vcera) === 'half a thought' && await pole('rodl-' + vcera) === 'later on', 'rozepsaná poznámka přežije ‹ BACK i jiný záznam', await pole('rodn-' + vcera));
     await ev("setLang('is'); setLang('en'); 1"); await ev('loadJournal()'); await ev("showAppTab('reading'); showAppTab('journal'); 1"); await sleep(250);
     if (!await vidim('#rodn-' + vcera)) await ev(`otevriZaznam('d${vcera}'); 1`);
@@ -133,9 +138,9 @@ const DB = `(() => {
     // závoj je pod seznamem vždy, takže rozhoduje, že k němu obrazovka dojede (do 2026-12-26 večer to kontrola neviděla)
     const uZavoje = "(() => { const r = document.getElementById('zavoj-denik').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()";
     await ev("window.scrollTo(0, 0); 1"); const predtim = await ev(uZavoje);
-    await klik('#journal-stone'); rekni(!predtim && !await vidim('#journal-pick') && await az(uZavoje, 3000), 'zamčený kámen dovede k závoji, výběr neotevře', 'závoj vidět předem: ' + predtim); await ev("window.scrollTo(0, 0); 1");
+    await klik('#journal-volba'); rekni(!predtim && !await vidim('#journal-pick') && await az(uZavoje, 3000), 'zamčený výběr dovede k závoji, výběr neotevře', 'závoj vidět předem: ' + predtim); await ev("window.scrollTo(0, 0); 1");
     await klik('.j-tab:nth-child(3)'); r = await radky(); rekni(r.length === 30 && !await vidim('#zavoj-denik'), 'všechny své runy dne vidí pod RUNE OF THE DAY', String(r.length));
-    await klik('#journal-stone'); rekni(await vidim('#journal-pick') && !await vidim('#journal-pick .pills'), 'výběr runy je u runy dne volný'); await ev("denikCo('all'); 1");
+    await klik('#journal-volba'); rekni(await vidim('#journal-pick') && !await vidim('#journal-pick .pills'), 'výběr runy je u runy dne volný'); await ev("denikCo('all'); 1");
     rekni(!await vidim('#journal-pick') && !await ev('_jStav.runa'), 'zpět na ALL výběr zase zamkne');
 
     // přihlášení na deníku: první načtení ještě s limitem Rune Seekera doběhne až po druhém s pravým účtem

@@ -91,8 +91,8 @@ function _rodUkaz(runa, text, jazyk) {
   _rodText = { runa: r, text: odst.join('\n\n'), lang: jazyk || lang };
   document.getElementById('rod-result').innerHTML =
     '<div class="runa-tema">' + runaTemaHtml(r) + '</div>'
-    + '<div id="rod-cteni"' + (hlas ? ' data-voice="1"' : '') + '>'
-    + (hlas ? '<span id="rod-voice"></span><svg class="svp-svisla" id="rdv-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>' : '')
+    + '<div id="rod-cteni" class="hlas-svisle"' + (hlas ? ' data-voice="1"' : '') + '>'
+    + (hlas ? svickaSvisleHtml('rdv', '') : '')
     + odst.map(function (p) { return '<p class="tree-reading-text">' + escapeHtml(p) + '</p>'; }).join('')   // jako text životní runy
     + '</div>'
     + (hlas ? '<button type="button" class="tree-tester-btn" onclick="rodZnovu()">' + escapeHtml(t('rod_reset')) + '</button>' : '');
@@ -101,9 +101,9 @@ function _rodUkaz(runa, text, jazyk) {
   _rodNaStav('text');
 }
 function _rodHlasNapoj() {
-  var host = document.getElementById('rod-voice');
-  if (!host || typeof svickaHtml !== 'function') return;
-  host.innerHTML = svickaHtml('rdv', '', { svisla: true }); svickaNapoj('rdv');
+  var host = document.getElementById('rdv-hl');
+  if (!host) return;
+  svickaNapoj('rdv');
   svickaNazev('rdv', function () { return t('rod_btn') + (_rodText.runa ? ' · ' + rn(_rodText.runa) : ''); }, function () { return _rodText.runa ? [_rodText.runa] : []; });
   // první ťuknutí na notu: napřed nahrávka (svíčka se mezitím tvoří), pak hrát — zachyceno dřív, než notu uslyší přehrávač
   host.addEventListener('click', function (e) {

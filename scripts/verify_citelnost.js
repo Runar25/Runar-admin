@@ -205,9 +205,9 @@ const srv = http.createServer((req, res) => {
         aol: null, seeking: null, intention: null, question: null, drawn_at: '2026-05-20T12:00:00Z', follow_up: [] }];
     await ev(`(() => { currentUser = { id: 'u1', email: 'tester@example.com' }; userTier = 'premium'; showAppTab('journal'); return true; })()`);
     await sleep(800);   // načtení z databáze spadne (zablokovaná) — ukázková čtení až potom
-    const d1 = await ev(`(() => { renderJournal(${JSON.stringify(ukazka)}); denikKamen(); const s = ${DENIK}; denikKamen(); otevriZaznam('cd1'); return [...new Set(s.concat(${DENIK}))]; })()`);
+    const d1 = await ev(`(() => { renderJournal(${JSON.stringify(ukazka)}); denikVolba(); const s = ${DENIK}; denikVolba(); otevriZaznam('cd1'); return [...new Set(s.concat(${DENIK}))]; })()`);
     await ev(`setLang('en')`); await sleep(400);
-    const d2 = await ev(`(() => { const o = document.getElementById('journal-open'); const otevrena = _jStav.ote === 'cd1' && /Fehu ber/.test(o.textContent); let s = ${DENIK}; zavriZaznam(); denikKamen(); s = s.concat(${DENIK}); denikKamen(); return { texty: s, otevrena }; })()`);
+    const d2 = await ev(`(() => { const o = document.getElementById('journal-open'); const otevrena = _jStav.ote === 'cd1' && /Fehu ber/.test(o.textContent); let s = ${DENIK}; zavriZaznam(); denikVolba(); s = s.concat(${DENIK}); denikVolba(); return { texty: s, otevrena }; })()`);
     const df = await ev(`(() => { setLang('is'); denikRuna('Uruz');
       const pred = document.querySelectorAll('#journal-list .j-row').length; setLang('en'); const po = document.querySelectorAll('#journal-list .j-row').length;
       denikRuna('Uruz'); return { pred: pred, po: po }; })()`);

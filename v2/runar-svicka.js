@@ -1,5 +1,5 @@
-// runar-svicka.js — JEDINÝ přehrávač appky jako svíčka: hlas čtení, Kolekce, deník (vodorovná, s časem) a rituál s návodem
-// (svislá v okraji papíru, od 2026-10-30 — owner nad náhledem docs/nahledy/2026-10-30-papir.html: „papír super, svíčka super“).
+// runar-svicka.js — JEDINÝ přehrávač appky jako svíčka: hlas čtení a deník (vodorovná, s časem), rituál s návodem, runa dne a Kolekce
+// (svislá v okraji papíru nebo textu, od 2026-10-30 — owner nad náhledem docs/nahledy/2026-10-30-papir.html: „papír super, svíčka super“).
 //
 // Proč (owner 2026-10-29, hlášení 9c7d57f1 + 63278a3a; náhledy docs/inbox/2026-10-29-prehravac-svicka.*): přehrávač má být svíčka
 // ve stylu run — nota přehraje, jiskra na knotu zapálí, hoří zleva doprava s časem, za plamenem zůstává vosk stékající ze spodní
@@ -91,6 +91,12 @@ function svickaHtml(prefix, src, o) {
     + '<svg class="svp-svicka" id="' + prefix + '-sv" role="slider" tabindex="0" aria-label="' + _svickaEsc(t('player_seek'))
     + '" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00"></svg>'
     + '<span class="svp-cas" id="' + prefix + '-dr">0:00</span></div>');
+}
+
+// Svislá svíčka v pravém okraji textu (.hlas-svisle v runar-reader.css): nota a pod ní kresba. Runa dne a Kolekce (2026-12-28).
+function svickaSvisleHtml(prefix, src) {
+  return '<span class="hlas-nota" id="' + prefix + '-hl">' + svickaHtml(prefix, src, { svisla: true }) + '</span><svg class="svp-svisla" id="' + prefix + '-sv" role="slider" tabindex="0" aria-label="'
+    + _svickaEsc(t('player_seek')) + '" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>';
 }
 
 function svickaNapoj(prefix) {

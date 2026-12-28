@@ -1,5 +1,7 @@
 # Journal: nový vzhled, zadání pro appku (schváleno)
 
+**Změněno 2026-12-28:** výběr runy slovy místo prázdného kamene, pero u měsíce pryč, pole poznámek od jednoho řádku (DECISIONS 2026-12-28 (6)).
+
 Model `docs/nahledy/2026-12-26-denik.html` (skládá `denik_stranka.py`; texty čtení jsou ukázkové). Schváleno: DECISIONS 2026-12-26 (4); nasazuje se naráz se zbytkem appky.
 
 | část | jak | proč |
