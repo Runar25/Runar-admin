@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-28 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-32
+**Poslední číslo otázky:** T-33
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -25,9 +25,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **T-32** (2026-12-28, zbylých 833 profilů v Temp je zamčených) Půjde v Průzkumníku smazat `tel-01GIbq`? Prázdnou smazal; tuhle nenašel, 28. 12. jsem mu ji otevřel označenou.
+- **T-33** (2026-12-28, asi 50 GB profilů v Temp drží ESET, popis v hlavičce `uklid_temp.py`) Necháme je ležet, nebo je smaže s dočasnou výjimkou v ESETu pro Průzkumník?
 
 ## Zodpovězeno
+- (2026-12-28) T-32: „taky nemuzu“ → drží je ESET, ověřeno.
 - (2026-12-28) T-31: „ano, smaž ty staré zbytky po kontrolách“ → `uklid_temp.py --smaz`.
 - (2026-12-27) T-29 a T-30: „sql hotovo, emaily odeslany“ → ověřeno: 13 stropů platí, e-maily šly 8 lidem, nic se nevrátilo.
 - (2026-12-27) T-28: „spis … ano, ale … at toho zase neni extremne moc“ → jednou denně ve 20:00; T-19: „ano“ → hotovo.

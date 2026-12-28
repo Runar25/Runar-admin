@@ -7,7 +7,10 @@
 # Co je naše: předpony, které v repu opravdu stojí u mkdtemp (čtou se z kódu, žádný seznam tady), s koncovkou, jakou mkdtemp dává.
 # K tomu složky scoped_dir<čísla> bez jediného souboru, které nechává Chrome. Nic mladšího než 24 hodin, nic jiného, na odkazy (junction) se nesahá.
 # Co smazat nejde (2026-12-28: 833 z 28 144): profily od 19. 12., soubory v podsložce Default nejdou otevřít ani smazat, ačkoli práva sedí a žádný
-# Chrome neběží (i po restartu). Nejspíš ochrana dat prohlížeče v ESETu, v jeho nastavení neověřeno. Neobcházet, ESET nevypínat.
+# Chrome neběží (i po restartu). Je to ESET (Protections > Browser protection > Enhanced data protection):
+# do dat prohlížeče pustí jen prohlížeč. Ověřeno týž den: jeho log bpplog.dat zapsal PowerShell ve vteřině pokusu o otevření, je v něm i node,
+# python a cleanmgr; owner složku nesmazal ani v Průzkumníku jako správce. Neobcházet, ESET nevypínat, node ani python do jeho výjimek nedávat
+# (každý skript by pak směl číst skutečná uložená hesla). Řešení = smazat profil hned po konci Chrome, to dělá fronta prohlížečů.
 #   python -X utf8 scripts/utils/uklid_temp.py            jen vypíše, kolik čeho je (nic nemaže)
 #   python -X utf8 scripts/utils/uklid_temp.py --smaz     smaže; trvale, bez koše
 #   python -X utf8 scripts/utils/uklid_temp.py --test     samotest ve vlastní dočasné složce
