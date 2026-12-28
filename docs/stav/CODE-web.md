@@ -10,9 +10,8 @@
 - Runes Collection, ‹ BACK a jednotný vzhled jsou naživo (v1000, DECISIONS 2026-12-27 (2)); appka i web přeměřené 2026-12-27, bez vady; ‹ BACK na telefonu ownera funguje.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
   Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.
-- **Supabase Pro** (DECISIONS 2026-12-28 (3)): kredit uplatněný 2026-12-28, plán a Micro přepíná owner. Potom ověřit appku, `supabase backups list`, Micro a strop útraty,
-  opravit cenu v `RUNAR_PRICING.md` a limity Free v ranním souhrnu (`KVOTY`, vede CODE-tune). Před přepnutím: databáze běžela od 2026-05-08, shared_buffers 224MB. Připomínka: úloha
-  `supabase-pro-rozhodnuti` (2027-03-15).
+- **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží od 2026-12-28, denní zálohy jsou. Zbývá Micro (přepíná owner): potom ověřit, že databáze neběží od 2026-05-08
+  a appka odpovídá. Limity v ranním souhrnu mění CODE-tune. Připomínka: úloha `supabase-pro-rozhodnuti` (2027-03-15).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd (2026-12-26 owner od Sigrún odpověď ještě nemá): až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
