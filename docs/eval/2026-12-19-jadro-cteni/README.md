@@ -1019,3 +1019,20 @@ Díry, které pisatel v podkladech našel:
 Co už owner řekl o ✦, Zrcadle, Lucerně a runě dne: [vrstvy-dohledavka-2026-12-28.md](vrstvy-dohledavka-2026-12-28.md).
 
 Gemini (owner vložil 2026-12-28): 93 ano; 94 přechází z 3.2 do 3.1 (odhalení chyby = M4), proti H220; #215 nevyřazovat; věta 2 u tužky definici neporušuje, jen je doslovná; pokyn slepého čtenáře (jméno runy) je zastaralý; IS u tužky říká navíc, že je papír tenký. Souhlasím; slepý čtenář u 94 sféru neznal, proto ji posunutí nemohl vidět. 93/94 čekají na ownera.
+
+## 64. Proč do čtení lezl Kenaz a otázka „A, nebo B?“ (2026-12-28, H275, H276)
+
+Ověřeno v balíčku `2212393665`, který pisatel dostal:
+
+1. `kostra/pravidla-textu.json` T26 (platné): *sentence 2 names it inside the action*. Jediný pokyn o jménu runy, který měl.
+2. `kostra/runar.md`, řádek *strong reading* (platné): *the reading only says what the rune does in its image* a *a question with two real options*.
+3. Zákazy (runa jako činitel H228, *A or B?* R-5) byly od čištění 24.–25. 12. vedené jako 🔶, takže v balíčku nebyly. Před čištěním řádek o dvou odpovědích platil.
+4. Schválené texty *Kenaz shows how…* (§8.4 hesla) v balíčku **nebyly** (domněnka Gemini nesedí); v appce jsou jako jedna z možností druhé věty.
+
+Proč to Gemini našel a já ne: porovnal čtení se všemi pravidly. Já pustil strojovou kontrolu a čtenáře, jehož pokyn jméno runy sám žádal, a proti kartě jsem text nečetl.
+
+Opraveno: pokyn slepého čtenáře (část A, věta 2); `zdroje.js --check` vypisuje i nepotvrzené řádky karty. T26 čeká na ownerovo „platí“ (bod 98), do té doby platí staré znění:
+
+> No definition of the rune inside a reading. A reading shows the rune's force through its image and says how such a thing goes in a life. The rune is never a thing or an actor in it, and its name need not be there. What the rune means in general, its history or its poems live in the rune entry as a source for the writer, never as a sentence of the reading. *Allowed:* A sentence that says how such a thing goes in a life without naming the rune.
+
+Slepý čtenář a podagenti: podagent dostává ownerovu poslední zprávu (v přepisu jako `queued_command`). Obsahuje-li hodnocený text nebo rozbor, čtenář není slepý; ověřit v přepisu podagenta.

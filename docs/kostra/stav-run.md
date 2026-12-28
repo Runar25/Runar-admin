@@ -23,7 +23,7 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #230 · 2026-12-23 · mirror · Kenaz · S2 spoon (3.2b) · v5 (replaces #225, tunes v3 = #221) · V4 · proposal · package dcaed97d36 — 
 - #231 · 2026-12-23 · mirror · Kenaz · S1 sand (3.1a) · v4 (replaces #226, tunes v1 = #205) · V4 · proposal · package dcaed97d36 — *
 - #227 · 2026-12-23 · lantern · Kenaz · S2 pencil Lantern 1, general form · v1 (new) · V4 · proposal · package 75d0f7f159 — *Some wo
-- #252 · 2026-12-28 · single · Kenaz · S1 whole reading · v1 (new) · V4 · proposal · package 2212393665 — *You set a bowl under the 
+- #253 · 2026-12-28 · single · Kenaz · S1 whole reading · v2 (tunes #252) · V4 · proposal · package 2212393665 — *You set a bowl und
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

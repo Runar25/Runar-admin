@@ -3678,6 +3678,40 @@
      "nejistota"
     ]
    }
+  },
+  "H275": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353, k zkušebnímu čtení #252.",
+   "otazka": "Does the approved form \"Kenaz shows how…\" (H235, H238) fall with it? He did not say.",
+   "vyklad": "Decision: the rune that shows something inside a reading is wrong (restates H228); the fourth sentence of the trial reading is weak and he wants our own view on it.",
+   "vaha": "decision",
+   "jednorazove": "drží to pravidlo T26 a řádek karty single „2 — shapes and the name“",
+   "puvod": {
+    "otisk": "4b0498ec3e5a",
+    "kde": [
+     "2026-12-28 11:18 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H276": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353: souhlas s vloženým rozborem, který říká 93 vzít, 94 dát stranou.",
+   "vyklad": "Decision: pencil continuation #250 is taken, #251 set aside; the app changes only after a second yes.",
+   "otazka": "The quoted verdict is pasted text; his own words \"souhlasim s gemini\" endorse it, so it holds.",
+   "vaha": "decision",
+   "jednorazove": "drží to záznam pokusů #250 a #251",
+   "puvod": {
+    "otisk": "9123b49d964c",
+    "kde": [
+     "2026-12-28 11:18 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "cizí"
+    ]
+   }
   }
  }
 }

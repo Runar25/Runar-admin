@@ -48,3 +48,20 @@ Ověřeno v přepisu, 2026-12-21 06:50: *„6. ano.“* na otázku *„Schválit
 **V žádné kartě V4 není** a v `kenaz.md` 8.4 chybí jeho obecná Lucerna 1. Jeho Lucernu 2 (#178) týž den nahradila #179 (H220); jeho ✦ je #182.
 
 **Meze:** starší laby přečteny jen v oddílech k vrstvám; rozhovory s Gemini po 12-23 se na vrstvy neprohledávaly.
+
+## Po přečtení celých zpráv (2026-12-28, má přednost před oddíly výš)
+
+Owner: *„většinou řeknu něco v kontextu a pokud ty z toho vytáhneš jen jednu větu, nemusí to znít stejně“* (přepsáno s diakritikou). Ověřeno celými zprávami:
+
+| výrok | v jakém kontextu padl | váha pro definice |
+|---|---|---|
+| *musi to hodne vystupovat a zapusobyt* (12-06) | o závěrečné myšlence dlouhého výkladu | patří k výkladům, ne do definice ✦ u jedné runy |
+| *teaser s tim co by dostal pri upgradu* (12-13) | o tom, co má Rune Seeker zavřené | pravidlo tarifů, ne definice ✦ |
+| *az do vecera* (12-22) | opravoval můj vymyšlený „večerní“ text | přání síly ✦, ne definice |
+| *lucernaa1 … bez jeviste* (12-20) | věta pokračuje *to pridame pozdeji. az bude vsechn 25 run* | pořadí práce; úkol Lucerny 1 (jeviště) tím nepadá |
+| *v luvmcerne jsi to napojil na denni runu* (12-21) | končí otázkou *jinak by to asi melo mluvit obecne nebo ne?* | otázka, ne rozhodnutí |
+| *sikovne je smisit ve dvou vetach* (12-09) | jak dát v Lucerně 2 oba směry emoce | starší; platí, že Lucerna 2 je mindfulness (H221) a s ✦ nemá nic společného |
+| *Zrcadlo … to uz ma byt zivotni situace* (12-08) | před rozhodnutím 12-21 | překonáno: Zrcadlo obecné, jeviště až v Lucerně |
+| *jen text, ne hlas* (11-14) · *ASK nikdy neni soucast hlasu* (10-06) | o appce v2 | nejsou definice vrstev V4 |
+
+Do karet z toho dnes patří jen: schválený řetěz u konvice (H218) a že se vrstvy neopakují, ale jdou hlouběji (už v přehledu `kostra-v4.md`).

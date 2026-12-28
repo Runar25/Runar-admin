@@ -280,6 +280,18 @@ function tataCast(navrh, io) {
   return out;
 }
 
+// 2026-12-28 (V4, H275): balíček dává pisateli jen platné řádky; zákazy vedené jako 🔶 pisatel nevidí a návrh je porušil, aniž to kdo hlásil.
+// Kontrola je proto vypíše tomu, kdo návrh ukazuje — z první karty V4 daného druhu (u single jen řádky vět 1–4).
+function nepotvrzene(navrh, io) {
+  io = io || { cti };
+  const m = navrh.match(/<!-- balicek: kind=(.+?) version=(\S+) /);
+  if (!m) return [];
+  const radek = (tabulka(io.cti('kostra/KOSTRA.md') || '') || []).find((x) => x.druh === m[1] && x.verze === m[2]);
+  const karta1 = radek && radek.zdroje.find((z) => z.includes('/kostra-v4/'));
+  if (!karta1) return [];
+  return (io.cti(karta1) || '').split(/\r?\n/).filter((r) => /^\|/.test(r) && /🔶/.test(r) && (m[1] !== 'single' || /^\| [1-4] /.test(r)));
+}
+
 // ---------- samotest ----------
 function test() {
   const ok = [];
@@ -375,6 +387,8 @@ if (require.main === module) {
     v.forEach((x) => console.log('FAIL  ' + a[1] + ': ' + x)); if (!v.length) console.log('OK    ' + a[1] + ': hlavička sedí s balíčkem, žádná věta neopakuje odmítnuté');
     const tc = tataCast(t);
     console.log(tc.length ? '\nZkoušeno u téže části (' + tc.length + ') — přečti, než návrh ukážeš ownerovi:\n' + tc.map((r) => '  ' + r.slice(0, 260)).join('\n') : '\nU téže části se dosud nic nezkoušelo (nebo štítek nemá část).');
+    const np = nepotvrzene(t);
+    if (np.length) console.log('\nNepotvrzené řádky karty (pisatel je nedostal) — porovnej s nimi návrh sám, než ho ownerovi ukážeš:\n' + np.map((r) => '  ' + r.slice(0, 260)).join('\n'));
     process.exit(v.length ? 1 : 0);
   } else if (a[0] && a[1]) {
     const druh = a[0], verze = a[1], runy = (opt('--runa') || '').split(',').filter(Boolean);
@@ -382,4 +396,4 @@ if (require.main === module) {
     console.log(b.text); process.exit(b.kod);
   } else { console.log('použití: node scripts/utils/zdroje.js <druh> <V4|v2> [--runa X,Y] [--ucel "…"] · --seznam · --nove "<věta>" --runa X · --over <návrh.md> · --test'); process.exit(1); }
 }
-module.exports = { balicek, nove, over, tabulka, zaznam, tataCast };
+module.exports = { balicek, nove, over, tabulka, zaznam, tataCast, nepotvrzene };

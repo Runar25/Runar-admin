@@ -54,9 +54,9 @@ If S1 and S2 come first and the rest stands further down, stop there and write y
 are (1 no idea, 5 already told). Only then read on. A right guess at 4 or 5 is an ERROR: V1 or V2, whichever words told it.
 S1 the picture: a moment that is not yet decided.
    V1 ERROR: it is already resolved, or it gives away what the reading should reveal later.
-S2 names the rune and says, impersonally, how such a thing goes in a life. It neither retells the picture nor settles it.
+S2 says, impersonally, how such a thing goes in a life. It neither retells the picture nor settles it. The rune's name need not be there.
    V2 ERROR: it talks about the reader, gives a dictionary definition or only a name for the theme, or tells
-   what S3 is about to show.
+   what S3 is about to show, or makes the rune a thing or an actor in the scene (it points, waits, shows a place).
 S3 stays in the same scene: something happens next, or one more detail shows.
    V3 ERROR: it leaves the scene (a reflection, a lesson), repeats the things of S1, or contradicts S2.
 S4 one open question inside the picture.
@@ -85,6 +85,8 @@ B-ERROR (E7) "Some things are caught in time, and whoever did it never mentions 
 B-ERROR (E5) a ✦ that ends "…, including you"
         Owner: "that is pretty much an order"; the reader draws the conclusion themselves.
 ```
+
+**Změna části A (2026-12-28, H235, H228, H275):** S2 už nechce jméno runy a runa jako věc nebo činitel v ději je chyba; pokyn do té doby jméno vyžadoval a zkušební čtení #252 s *just where Kenaz shows it* prošlo.
 
 **Změna části A (2026-12-22, H233, H231):** (1) přibyl odhad věty 3 jen z vět 1 a 2, protože sedm čtení Kenazu (#187) prošlo vlastním zadáním labu, které se na prozrazení neptalo, a owner je vrátil: *„nemaji v prvni vete rict vsechno“*. Prozrazení se tím měří, nehádá. (2) Definice věty 2 podle H228 a H231 (jak to v životě chodí); do té doby pokyn chtěl runu v ději obrazu, kterou owner odmítl. Lab při pokusu nesmí psát vlastní zadání místo tohohle pokynu.
 
