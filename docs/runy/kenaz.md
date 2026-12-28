@@ -7,7 +7,8 @@ texts are not here; section 13 says where each one lies.
 the record of tries and the contradictions moved to `docs/runy/kenaz.zkouseno.md`, so the entry holds only what is valid (H182). English first; the Icelandic file is founded
 with the same headings and written anew once the English content is approved. 2026-12-20 tensions and images (H206, H215); 2026-12-22
 tension 3.3e (H224); 2026-12-23 images checked against the code; 2026-12-27 section 5 and the pair with Gebo approved (H266), section 5.1 (H267); counts, image
-table and stale references corrected after an audit (lab `docs/eval/2026-12-19-jadro-cteni/README.md` §46).*
+table and stale references corrected after an audit (lab `docs/eval/2026-12-19-jadro-cteni/README.md` §46). 2026-12-27 the definition of
+a sphere and the shadow of 3.1 approved; events are principles of section 2, the event and situation lines removed (H269).*
 
 **State:** ✅ approved by the owner · 🔶 proposal, the owner has not seen it · — in store.
 **Origin:** 👤 the description of the rune (written by a model on the owner's prompt, accepted by him, H240) or the owner's own sentence where H or a date says so · 🔧 our reading or older material · 💬 idea from the owner's talk with Gemini · ⚠ not verified.
