@@ -7,6 +7,8 @@
 ---
 
 ## Čtení a islandština — co zbývá (prompt prakticky hotový, owner 2026-10-12)
+
+- **Pokyn slepého čtenáře, část A, neodpovídá definicím čtyř vět** (CODE-v4 2026-12-28): `docs/slepy-ctenar.md` říká *S2 names the rune*, ale jméno runy být nemusí (H235, H273) a věta 4 má vyrůstat z věty 3 a mít dvě poctivé odpovědi. Srovnat spolu s novým slepým čtením vět v appce (otisk pokynu hlídá `verify_obrazy_navrh.js`).
 - [ ] **Čtyři nová čtení s možnou vadou (kontrola 23 anglických čtení 2026-12-26, owner *„zapsat do backlog“*; CODE-v4).** Nález soudce, ne potvrzená vada.
   - Detail navíc (VD23): d94cfaec Hagalaz „the roots still hold the bank“ (kořeny v obrazu nejsou) · 06b9f733 Fehu „A loose knot sits at the edge of a new net“.
   - Význam mimo schválené heslo Kenaz (VD29): 10fad756 teplo svolává lidi (M6 jen naznačen) · b59df667 světlo lze předat a o své nepřijít (nekryje žádný řádek M).
