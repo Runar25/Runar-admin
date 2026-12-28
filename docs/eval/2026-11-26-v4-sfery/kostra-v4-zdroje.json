@@ -3744,6 +3744,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H279": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353, k čtení #256.",
+   "otazka": "He asks for the context of his landscape sentence, for solutions and for a cleanup; the statements about the reading are said as assessments.",
+   "vyklad": "Decision: the reading stays with the thing of sentence 1; a house is one example of a setting and landscape stays; the reading only evokes, direction comes later in the thought, the Mirror and the Lanterns.",
+   "vaha": "decision",
+   "jednorazove": "drží to stávající řádky karet (matter, where a person finds themselves) a čtení #257; nové pravidlo se nezapisuje před úklidem",
+   "puvod": {
+    "otisk": "f4afe6cc56bf",
+    "kde": [
+     "2026-12-28 14:25 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

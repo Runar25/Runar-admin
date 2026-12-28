@@ -1061,8 +1061,20 @@ Vlastní rozbor před otevřením rozhovoru s Gemini (https://share.gemini.googl
 
 **Host:** do čtení nepatří; pravidlo už bylo (T21 ✅ *any other person has to earn their place*) a session ho porušila.
 
-**Dům:** nástroj pisatele, ne text. Pisatel před psaním určí, co v obraze stojí za člověka a co se v něm děje; čtení to nevysloví a věta musí obstát doslova. Napříč runami: tentýž dům, jiný děj (runa je ten děj, T15). Ne povinnost (obrazy z pěti oblastí ✅) a ne pevný slovník (sklep = to a to). Souvisí: rámec „krajina“ u životní runy owner odmítl mimo jiné slovy *„stejne v ni nebydli“* (H156); v domě člověk bydlí.
+**Dům:** nástroj pisatele, ne text. Pisatel před psaním určí, co v obraze stojí za člověka a co se v něm děje; čtení to nevysloví a věta musí obstát doslova. Napříč runami: tentýž dům, jiný děj (runa je ten děj, T15). Ne povinnost (obrazy z pěti oblastí ✅) a ne pevný slovník (sklep = to a to). **Oprava (H279):** tady stálo spojení s ownerovým odmítnutím rámce „krajina“ (H156); bylo vytržené z kontextu. 14. 12. session převzala od Gemini větu, že životní runa není úkol, ale krajina, ve které člověk bydlí, a 15. 12. se zeptala, kde ten rámec v životní runě zazní; odmítnutí se týkalo definice životní runy, ne obrazů s krajinou a ne domu.
 
 **Gemini:** shoda (bez hosta, pravidlo jen v zákulisí, ne jen dům kvůli pěti oblastem, u run mezi dvěma lidmi druhý zůstává); navíc: hlídat, aby domácí obraz neutekl k jiné runě. Zobecnění na *jakýkoli osobní prostor a věc* session nepřebírá: to už říká řádek subtext; nové je právě stálý dům. U věty 4 návrh: nezakazovat přesah do zbytku domu a života (přijato do návrhu 105).
 
 **Čtení #256:** věta 3 bez hosta, ukazuje cenu a dosah (*na jak dlouho*). Jednodušší *obcházíš to potmě* uhodl slepý čtenář #255 už z vět 1 a 2 (jistota 2 z 5), proto nevybráno. Slepý čtenář #256: čtyři × PASS.
+
+## 67. Zůstat u hrnce; proč se to cyklí; návrh úklidu (2026-12-28, H279)
+
+Vlastní rozbor před otevřením rozhovoru s Gemini (https://share.gemini.google/TMcY8c2FR2cQ).
+
+**Proč dveře:** session zavrhla jednodušší pokračování, protože ho slepý čtenář uhodl s jistotou 2 z 5, ačkoli pravidlo vadu vidí až od 4. Tím ji vlastní měřítko odvedlo od hrnce. Gemini totéž čte jako tlak pravidla T25; pravidlo říká jen, že věty 1 a 2 neprozrazují, ne že věta 3 musí překvapit.
+
+**Shoda s Gemini:** zůstat u hrnců; zákazy nahradit popisem, co má věta přinést, a schválenými vzory, zákazy přesunout do kontroly po napsání; dům jen jeden z příkladů. **Nesouhlas / pozor:** vzory pisatel opisuje (tak do čtení lezlo *Kenaz shows how*), musí být různých tvarů. Pět oblastí v systému je (T19, balíček, `verify_obrazy_navrh.js`); Gemini ty soubory neviděl; jen tabulka obrazů v `kenaz.md` §7 má vlastní čtyři štítky.
+
+**Navržený úklid:** během ladění nepřidávat pravidla z jednoho příkladu (session z nich udělala řádky 103, 105, 108); jedna stránka pro pisatele (co která věta přináší + 3–4 schválená čtení); otevřené otázky 98, 99, 101, 106 vyřešit v ní; potom nová konverzace. Čeká na ownera (110).
+
+**Čtenář #257** (nebyl slepý: měl ownerovu zprávu): S1, S3 PASS; S2 REWRITE (ohlašuje větu 3); S4 REWRITE (scéna na ni neodpoví). U čtvrté věty stojí definice *inside the image* proti ownerovu přání, aby si člověk dosadil svoje; rozhodne se v úklidu.
