@@ -349,7 +349,7 @@ Změřená útrata modelů a hlasu = `node scripts/utils/stats.js` (z `readings.
 | OpenAI API (čtení sol, korektor IS) | ~1 ✔ | proměnné | 30 dní: čtení + Ask přes sol ~$0.75 (`stats.js`), korektor IS $0.12 (`is_gpt_naklady.js`); po spuštění v „Variable“ níž |
 | Anthropic API (Opus pro admina, záloha, pokusy) | ~2–20 | ≤ 20 | 30 dní v appce ~$2.15 (Opus čtení + Ask, skoro vše admin); pokusy přes API mimo appku nezměřené; strop $20 (owner 2026-10-10) |
 | ElevenLabs | 6 ✔ | 22 | Starter (snímek předplatného 2026-10-12: 2 % kreditů využito, reset 2026-11-10); po spuštění Creator („ElevenLabs Plan“ výš) |
-| Supabase | 0 ✔ | 25 | Free; od 2026-12-28 rozhodnuto přejít na Pro hned, první tři měsíce z kreditu 75 $, první platba z karty kolem 2027-03-28 (DECISIONS 2026-12-28 (3)); po přepnutí opravit „Dnes“; Hetzner jako alternativa vypadl 2026-10-15 (DECISIONS 2026-10-15 (2)) |
+| Supabase | 0 ✔ | 25 | Pro od 2026-12-28; první tři měsíce z kreditu 75 $ (proto dnes 0), první platba z karty kolem 2027-03-28 (DECISIONS 2026-12-28 (3)); Hetzner jako alternativa vypadl 2026-10-15 (DECISIONS 2026-10-15 (2)) |
 | Google Workspace (schránka runar@, Drive se zálohami) | 0 ✔ | 0 | ✔ je to Workspace (DNS: MX Google); platí ho Agndofa v rámci agndofa.is (owner 2026-10-12: „je to už v ceně agndofa.is“) — Rúnarovi nic navíc |
 | Brevo (e-mail s kódem) | 0 ✔ | 0 | free tarif (300 e-mailů denně); Resend zamítnut 2026-09-12 |
 | GitHub (repo) · Cloudflare (hosting) | 0 ✔ | 0 | appka na Cloudflare Workers Free (od 2026-12-23), web a stará adresa na GitHub Pages; před spuštěním soukromé repo, Actions jen hlášení (zdarma) — BACKLOG „Plán infrastruktury“ (2026-10-15); Slack zrušen 2026-10-14 |

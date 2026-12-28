@@ -44,19 +44,20 @@ export function stranaZije(status: number, text: string, znacka: string): boolea
 export const RDAP_BEZ_CTENI_DNI = 3;   // RDAP dané domény neodpovídá tolik dní po sobě = WATCH (jinak by šedý řádek visel navždy)
 
 // Kvóty služeb, které jdou změřit strojem (owner 2026-10-22 „1. ano, schvaluji, připomínkou v souhrnu“, DECISIONS 2026-10-22 (6)). Proč: o
-// přetažení egressu Supabase Free jsme se dozvěděli až z banneru. Limity = Supabase Free (supabase.com/pricing, čteno 2026-10-22: databáze
-// 500 MB, soubory 1 GB) v desítkových jednotkách, tedy o kus přísněji. Čísla dodá SQL funkce public.ops_kvoty() (zdroj). Egress Supabase
+// přetažení egressu Supabase Free jsme se dozvěděli až z banneru. Limity = Supabase Pro od 2026-12-28 (DECISIONS 2026-12-28 (3); dokumentace
+// Supabase čtená týž den: 8 GB disku na projekt, soubory 100 GB, egress 250 GB; dřív Free 500 MB, 1 GB, 5 GB) v desítkových jednotkách, tedy
+// o kus přísněji. Strop útraty je zapnutý, přes limit se neúčtuje, ale služba se omezí. Vrátí-li se projekt na Free, vrátit i tahle čísla. Čísla dodá SQL funkce public.ops_kvoty() (zdroj). Egress Supabase
 // veřejné API neukazuje → pondělní připomínka v souhrnu (EGRESS_PRIPOMINKA). ElevenLabs hlídá brzda hlasu (kredity), modely stropy v konzolích.
 // Brevo (e-maily) zatím ne: počet e-mailů je malý a pole odpovědi /v3/account nejsou ověřená naživo (BACKLOG).
 export const KVOTY: Record<string, { kratce: string; limit: number; zdroj: string }> = {
-  db: { kratce: "DB", limit: 500e6, zdroj: "sql/2026-10-22_kvoty.sql" },
-  storage: { kratce: "storage", limit: 1e9, zdroj: "sql/2026-10-22_kvoty.sql" },
+  db: { kratce: "DB", limit: 8e9, zdroj: "sql/2026-10-22_kvoty.sql" },
+  storage: { kratce: "storage", limit: 100e9, zdroj: "sql/2026-10-22_kvoty.sql" },
 };
 // Staré klíče Supabase (anon, service_role) končí „do konce roku 2026“ (supabase.com/docs/guides/api/api-keys, čteno 2026-10-22; přesné datum
 // docs neuvádí) — krok 9 plánu infrastruktury. Odpočet v souhrnu od pozorOd, od problemOd stav souhrnu PROBLEM. Po výměně klíčů vymeneno: true.
 // 2026-11-23: staré klíče vypnuté (owner „vyměň klíče“, krok 5) → vymeneno: true, odpočet v souhrnu skončil.
 export const KLICE_SUPABASE = { vymeneno: true, konec: "2026-12-31", pozorOd: "2026-11-01", problemOd: "2026-12-01" };
-export const EGRESS_PRIPOMINKA = "Monday check: Supabase egress has no API — look at Usage in the Supabase dashboard (Free 5 GB).";
+export const EGRESS_PRIPOMINKA = "Monday check: Supabase egress has no API — look at Usage in the Supabase dashboard (Pro 250 GB).";
 
 // Automatická mazání — JEDINÉ místo, kde stojí, co se kde samo maže (owner 2026-10-16: „chci vždy potvrzení, že úloha … proběhla, kde
 // a co smazala. musíme mít kontroly! to platí pro všechna podobné příkazy“). Každý běh zapíše do ops_events událost kind „purge“
@@ -223,9 +224,9 @@ const POPIS: Record<string, { problem: string; resolved: string; co: string }> =
     co: "",   // která a od kdy, řekne vadyBehu()
   },
   quota: {
-    problem: "Supabase Free limit nearly used",
+    problem: "Supabase Pro limit nearly used",
     resolved: "Supabase usage back under 80 %",
-    co: "free space (old data, files) or move to the Pro plan before the limit is hit.",   // která kvóta a kolik, řekne kvotyNad()
+    co: "free space (old data, files) or turn off the spend cap (extra use is then billed).",   // která kvóta a kolik, řekne kvotyNad()
   },
   app_errors: {
     problem: "App errors are piling up in readers' browsers",
@@ -307,7 +308,7 @@ export function souhrn(d: Den): Email {
       : k === "runs" ? ((d.vadyBehu ?? []).join("; ") || "see the next check.")
       : k === "quota" ? kvotyNad(d.kvoty, PRAHY.kvotaProblem).join("; ") + "." : ""));
   // Kvóty 50–80 % (nad 80 % už stojí výš jako problém) · odpočet starých klíčů Supabase · pondělní připomínka egressu (2026-10-22)
-  if (d.otevrene.quota !== "problem") { const nad = kvotyNad(d.kvoty, PRAHY.kvotaPozor); if (nad.length) potreba.push("Supabase Free: " + nad.join("; ") + "."); }
+  if (d.otevrene.quota !== "problem") { const nad = kvotyNad(d.kvoty, PRAHY.kvotaPozor); if (nad.length) potreba.push("Supabase Pro: " + nad.join("; ") + "."); }
   const dnes = d.do.slice(0, 10);
   const klicePozde = !KLICE_SUPABASE.vymeneno && dnes >= KLICE_SUPABASE.problemOd;
   // Domény (RDAP): pod 60 dní řádek, pod 14 dní PROBLEM; selhaný dotaz jen šedě mezi čísly (veřejné RDAP občas neodpoví)

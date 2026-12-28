@@ -168,17 +168,17 @@ ok(radku(klid) <= 5 && radku(obn) <= 5 && radku(den) <= 9 && [klid, den, nacteno
 const cz = [klid, den, nacteno, zle, malo, bez, p, r, jeden, pm, pb, smaz, smazZle, obn, obnBez, obnZle].map((e) => e.subject + e.html + e.text).join(' ');
 ok(!/[ěščřžůňťďĚŠČŘŽŮŇŤĎ]/.test(cz), 'e-maily bez češtiny (§31 — admini EN)');
 
-// 2026-10-22: registr kvót (DECISIONS 2026-10-22 (6)) — Supabase Free databáze 500 MB, soubory 1 GB; 50 % = WATCH v souhrnu, 80 % = upozornění
-ok(O.stavy(H({ kvoty: { db: 410e6, storage: 1e6 } })).quota === 'problem' && O.stavy(H({ kvoty: { db: 300e6, storage: 1e6 } })).quota === 'ok'
+// 2026-10-22: registr kvót (DECISIONS 2026-10-22 (6)) — od 2026-12-28 Supabase Pro databáze 8 GB, soubory 100 GB; 50 % = WATCH v souhrnu, 80 % = upozornění
+ok(O.stavy(H({ kvoty: { db: 6.56e9, storage: 1e6 } })).quota === 'problem' && O.stavy(H({ kvoty: { db: 4.8e9, storage: 1e6 } })).quota === 'ok'
   && O.stavy(H({})).quota === 'unknown' && O.stavy(H({ kvoty: { db: null, storage: null } })).quota === 'unknown',
   'kvóty: DB 82 % = problém, 60 % ne; bez funkce ops_kvoty (null) = neznámo, bez poplachu');
 const kvKlid = O.souhrn(D({ kvoty: { db: 17e6, storage: 45e6 } }));
-ok(kvKlid.stav === 'OK' && /Backup 2026-10-14 02:00 UTC · 5\.0 MB · Supabase DB 17 MB of 500 MB · storage 45 MB of 1 GB/.test(kvKlid.text) && radku(kvKlid) <= 5,
+ok(kvKlid.stav === 'OK' && /Backup 2026-10-14 02:00 UTC · 5\.0 MB · Supabase DB 17 MB of 8 GB · storage 45 MB of 100 GB/.test(kvKlid.text) && radku(kvKlid) <= 5,
   'kvóty: čísla na řádku zálohy (žádný řádek navíc), klidný den zůstane OK');
-const kvPul = O.souhrn(D({ kvoty: { db: 300e6, storage: 45e6 } }));
-ok(kvPul.stav === 'WATCH' && /Supabase Free: DB 300 MB of 500 MB \(60 %\)\./.test(kvPul.text), 'kvóty: 60 % = WATCH s řádkem v „Needs you“');
-const kvMail = O.upozorneni(vse('ok'), Object.assign(vse('ok'), { quota: 'problem' }), H({ kvoty: { db: 1e6, storage: 850e6 } }));
-ok(kvMail && /Supabase Free limit nearly used/.test(kvMail.subject) && /storage 850 MB of 1 GB \(85 %\)/.test(kvMail.text),
+const kvPul = O.souhrn(D({ kvoty: { db: 4.8e9, storage: 45e6 } }));
+ok(kvPul.stav === 'WATCH' && /Supabase Pro: DB 4\.8 GB of 8 GB \(60 %\)\./.test(kvPul.text), 'kvóty: 60 % = WATCH s řádkem v „Needs you“');
+const kvMail = O.upozorneni(vse('ok'), Object.assign(vse('ok'), { quota: 'problem' }), H({ kvoty: { db: 1e6, storage: 85e9 } }));
+ok(kvMail && /Supabase Pro limit nearly used/.test(kvMail.subject) && /storage 85 GB of 100 GB \(85 %\)/.test(kvMail.text),
   'kvóty: přes 80 % upozornění e-mailem s tím, která kvóta a kolik');
 const kvJindy = (iso) => O.souhrn(D({ od: iso, do: iso, otevrene: vse('ok') }));
 const kl1 = kvJindy('2026-11-05T05:00:00.000Z'), kl2 = kvJindy('2026-12-02T05:00:00.000Z');
