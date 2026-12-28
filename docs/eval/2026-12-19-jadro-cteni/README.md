@@ -1054,3 +1054,15 @@ Můj rozbor vznikl před otevřením rozhovoru s Gemini (https://share.gemini.go
 **Slepí čtenáři:** #254: všechny věty PASS; výtka: mezi větou 1 a 3 neuplyne čas (*Then* zní jako za vteřinu), a odhad věty 3 byl neplatný (čtenář viděl celý soubor). #255 (věta 3 *One day a guest looks up…*), nový čtenář, odhad psaný před druhým souborem: *A few evenings later you step round the bowl…* (jistota 2 z 5), tedy neprozrazeno; všechny čtyři PASS, na hraně věta 4 (*what else* scéna sama nezodpoví; to je ale záměr čtení: míří k čtenářovu domovu).
 
 **Jedenáct čtení appky přečtených znovu** (ranní změna pevného pokynu je udělala nepřečtenými; záznam `knihovna/vety-zkouska.json`): věta 3 9 × PASS, 2 × REWRITE (bota *on the palm* E4, poleno *Someone lays it on* E2/E4). Ostatní nálezy, neopraveno: věta 2 u vrcholu prozrazuje větu 3 (obě varianty) · *the hand* v otázce u hrnku E4 · ✦ opakuje obraz u boty, hrnku, vrcholu, tužky, dřeva a polena (V5). Varianty *Kenaz shows how…* čtenář neoznačil (k otázce 101).
+
+## 66. Dům jako člověk; čtení bez hosta (2026-12-28, H278)
+
+Vlastní rozbor před otevřením rozhovoru s Gemini (https://share.gemini.google/CBaqCqyt3gwH).
+
+**Host:** do čtení nepatří; pravidlo už bylo (T21 ✅ *any other person has to earn their place*) a session ho porušila.
+
+**Dům:** nástroj pisatele, ne text. Pisatel před psaním určí, co v obraze stojí za člověka a co se v něm děje; čtení to nevysloví a věta musí obstát doslova. Napříč runami: tentýž dům, jiný děj (runa je ten děj, T15). Ne povinnost (obrazy z pěti oblastí ✅) a ne pevný slovník (sklep = to a to). Souvisí: rámec „krajina“ u životní runy owner odmítl mimo jiné slovy *„stejne v ni nebydli“* (H156); v domě člověk bydlí.
+
+**Gemini:** shoda (bez hosta, pravidlo jen v zákulisí, ne jen dům kvůli pěti oblastem, u run mezi dvěma lidmi druhý zůstává); navíc: hlídat, aby domácí obraz neutekl k jiné runě. Zobecnění na *jakýkoli osobní prostor a věc* session nepřebírá: to už říká řádek subtext; nové je právě stálý dům. U věty 4 návrh: nezakazovat přesah do zbytku domu a života (přijato do návrhu 105).
+
+**Čtení #256:** věta 3 bez hosta, ukazuje cenu a dosah (*na jak dlouho*). Jednodušší *obcházíš to potmě* uhodl slepý čtenář #255 už z vět 1 a 2 (jistota 2 z 5), proto nevybráno. Slepý čtenář #256: čtyři × PASS.

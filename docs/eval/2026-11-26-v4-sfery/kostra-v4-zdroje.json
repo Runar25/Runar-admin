@@ -3728,6 +3728,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H278": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353, k čtení #255.",
+   "otazka": "How one could work with the house as an image of the person he asks; that another protagonist is not needed is said as an assessment.",
+   "vyklad": "Decision: no second figure in this reading. Idea he finds meaningful: the house or its detail stands for the person, what happens in it happens in them, possibly for more runes; how to work with it is open.",
+   "vaha": "decision",
+   "jednorazove": "u tohoto čtení platí jeho verdikt; dům jako pravidlo je v kartě sfer jako návrh",
+   "puvod": {
+    "otisk": "8e5c89e28f75",
+    "kde": [
+     "2026-12-28 13:48 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
