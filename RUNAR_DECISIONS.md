@@ -189,3 +189,12 @@
 - **Hranice:** vypršení hlídače API Claude Code dál pustí (zastavit to neumí), session se to jen dozví. Kroky podagentů se nehlásí.
 - **Nosič:** `hooks/claude/_bez_kontroly.py`, 5 případů ve `scripts/verify_hooky_claude.py`, útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `docs/pravidla.md` (§30) — v tomtéž commitu.
+
+## 2026-12-28 (2) — Samotesty, které nikdo nepouštěl, běží při každém odeslání; selhaná záloha konverzací pošle e-mail
+
+- **Rozhodl:** owner 2026-12-28 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Proč:** samotesty zálohy konverzací, mazání osobních údajů, hesla databáze a další existovaly, ale nic je nespouštělo. Selhaná záloha konverzací zůstala jen v logu na počítači (zatím neselhala ani jednou).
+- **Co:** kontrola si nespouštěné samotesty najde sama a pustí je (32, všechny prošly). Záloha konverzací hlásí výsledek do `ops_events` (`talks_backup`), hlídání provozu se ozve po selhání nebo po 50 h ticha.
+- **Hranice:** úloha, která se neozvala ještě nikdy, se nehlásí jako chyba, jen „no run yet“ v ranním souhrnu.
+- **Nosič:** `scripts/verify_samotesty.py` (smoke ㊥), registr BEHY v `supabase/functions/_shared/ops_souhrn.ts`, útok v `scripts/protipriklady.py`.
+- Affected doc(s): žádný.
