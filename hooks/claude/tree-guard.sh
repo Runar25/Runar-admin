@@ -96,7 +96,15 @@ if [ "$MODE" = "stop" ]; then
   # 2026-12-17 (kniha selhání 2026-12-17-223538): kontrola běží PRVNÍ. Celý tree-guard má v ~/.claude/settings.json timeout 10 s;
   # do té doby před ní běžela záloha (až 8 s) a kontrola četla celý přepis (838 MB = 10,4 s) → Claude Code hook zabil (10,3 s,
   # hasOutput false) a zpráva ownerovi prošla bez kontroly. Kontrola teď čte jen konec přepisu (0,3 s).
-  ZPRAVA="$(printf '%s' "$IN" | timeout 7 python -X utf8 "$TG_DIR/runar-zprava-check.py" 2>/dev/null)"
+  ZERR="$GUARD/$SID.zerr"
+  ZPRAVA="$(printf '%s' "$IN" | timeout 7 python -X utf8 "$TG_DIR/runar-zprava-check.py" 2>"$ZERR")"; ZRC=$?
+  # Pád nebo vypršení = zpráva prošla bez kontroly. Do 2026-12-28 to nešlo poznat (chyba do /dev/null); teď to session uvidí
+  # u další ownerovy zprávy (_bez_kontroly.py).
+  if [ "$ZRC" -ne 0 ]; then
+    CHYBY="${RUNAR_LANE_DIR:-$HOME/.claude/runar-lane}"; mkdir -p "$CHYBY" 2>/dev/null
+    printf '%s kontrola zpravy ownerovi: kod %s (124 = nestihla 7 s) %s\n' "$(date '+%m-%d %H:%M')" "$ZRC" "$(tail -1 "$ZERR" | cut -c1-120)" >> "$CHYBY/$SID.chyby"
+  fi
+  rm -f "$ZERR"
   if [ -n "$ZPRAVA" ]; then printf '%s' "$ZPRAVA"; exit 0; fi
   # ── ZALOHA CTENI (2026-10-07, KUKY: "vsechna cteni, ktera udelame, musime zalohovat, protoze se nam budou hodit"):
   # vystupy pokusu ze scratchpadu VSECH session (+ eval_out/) -> ~/runar-eval/zaloha. Do te doby lezely jen v %TEMP%

@@ -251,6 +251,8 @@ def zapis_behu(d, prikaz, pokus, ano, zamer, co, texty, ul):
     except Exception:
         pass
 
+PRIKAZ = ['']
+
 def main():
     try:
         d = json.load(sys.stdin)
@@ -259,6 +261,7 @@ def main():
     if d.get('tool_name') not in ('Bash', 'PowerShell'):
         return
     prikaz = str((d.get('tool_input') or {}).get('command') or '')
+    PRIKAZ[0] = prikaz
     if not prikaz or '--dry-run' in prikaz:   # nanečisto API nevolá
         return
     co = vola_api(prikaz, d.get('cwd') or '')
@@ -320,4 +323,12 @@ def main():
     print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny',
                                              'permissionDecisionReason': duvod}}, ensure_ascii=False))
 
-main()
+# Spadlý hlídač = kód 1, a ten Claude Code bere jako „pusť dál“: placené volání by proběhlo bez souhlasu (CODE-tune 2026-12-28, owner „opravil je“).
+# Proto při pádu zastaví příkazy, které umějí volat ven; ostatní pustí, ať jde hlídač opravit (Edit a git fungují).
+try:
+    main()
+except Exception as e:
+    if re.search(r'\b(node|npx|deno|python3?|py|curl|wget|bash|sh|iwr|irm|Invoke-\w+)\b', PRIKAZ[0]):
+        print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny', 'permissionDecisionReason': (
+            'Hlídač placeného API spadl (' + repr(e)[:200] + '), a tak neví, jestli tenhle příkaz nevolá model. Oprav '
+            'hooks/claude/runar-api-guard.py nástrojem Edit; do té doby skripty nepouští.')}}, ensure_ascii=False))

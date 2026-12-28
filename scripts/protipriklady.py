@@ -360,6 +360,9 @@ PRIPADY = [
  # 2026-12-25 (CODE-tune, hlásil CODE-read): lane z příkladu v CLAUDE.md, ne z vlastního příkazu → musí padnout
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "        if b'\"type\":\"assistant\"' in radek and b'\"type\":\"tool_use\"' in radek:", "        if True:"),
  # 2026-11-25 (CODE-read): hlídač API — dva pokusy jedním příkazem a slova se známým účinkem musí zastavit
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "for x in (bez_kontroly(hook), t) if x", "for x in (t,) if x"),
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/tree-guard.sh', 'replace', '[ "$ZRC" -ne 0 ]', '[ "$ZRC" -eq 77 ]'),
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-api-guard.py', 'replace', ", PRIKAZ[0]):", ", ''):"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-api-guard.py', 'replace', "if prikaz.count('RUNAR_API_ANO=') > 1:", "if False:"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-api-guard.py', 'replace', "    for w in slova:", "    for w in []:"),
  # 2026-11-25 (CODE-read): kniha selhání — stížnost bez záznamu a nevyplněný záznam, který konec tahu pustí, musí shodit kontrolu

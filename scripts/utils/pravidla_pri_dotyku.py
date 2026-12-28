@@ -751,13 +751,20 @@ def rozhodni(vstup):
 
 
 def main():
+    vstup = {}
     try:
         vstup = json.load(sys.stdin)
         duvod = rozhodni(vstup)
     except Exception as e:
         try:
+            import time
+            zaz = time.strftime('%m-%d %H:%M') + ' pravidla_pri_dotyku: ' + repr(e)[:200] + '\n'
             os.makedirs(STAV, exist_ok=True)
-            io.open(os.path.join(STAV, 'chyby.log'), 'a', encoding='utf-8').write(repr(e) + '\n')
+            io.open(os.path.join(STAV, 'chyby.log'), 'a', encoding='utf-8').write(zaz)
+            # chyby.log nikdo nečetl (4 pády do 2026-12-23); session se to teď dozví u další ownerovy zprávy (hooks/claude/_bez_kontroly.py)
+            ld = os.environ.get('RUNAR_LANE_DIR') or os.path.join(os.path.expanduser('~'), '.claude', 'runar-lane')
+            sid = str((vstup or {}).get('session_id') or '').replace('/', '_').replace('\\', '_')
+            if sid: io.open(os.path.join(ld, sid + '.chyby'), 'a', encoding='utf-8').write(zaz)
         except Exception: pass
         return 0
     if duvod:

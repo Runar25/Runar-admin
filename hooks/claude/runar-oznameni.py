@@ -280,6 +280,14 @@ def vady_minule(hook):
     return 'VADA V MÉ MINULÉ ZPRÁVĚ (neposílej ji znovu, v téhle se jí vyhni; chybí-li ownerovi otázka nebo cesta, doplň ji): ' + v[:600]
 
 
+def bez_kontroly(hook):
+    try:
+        from _bez_kontroly import nove
+        return nove(hook, LANE_DIR)
+    except Exception as e:
+        return 'HLÍDAČ SELHAL — nejde přečíst, co proběhlo bez kontroly (' + repr(e)[:120] + '): oprav hooks/claude/_bez_kontroly.py'
+
+
 def main():
     try:
         raw = sys.stdin.read() if not sys.stdin.isatty() else ''
@@ -287,6 +295,7 @@ def main():
         t = oznameni(hook)
     except Exception:
         t, hook = '', {}
+    t = '\n'.join(x for x in (bez_kontroly(hook), t) if x)
     if mene_textu():   # paměť podle spouště, runy, „co už víme“ a kostra V4 se nepřidávají
         try:
             vm = vady_minule(hook)

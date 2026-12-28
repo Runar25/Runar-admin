@@ -386,6 +386,36 @@ def over(d):
                              text=True, encoding='utf-8', env=senv, timeout=60)
         ok('vyplněný záznam konec tahu pustí', not stp.stdout.strip(), stp.stdout[:120])
         shutil.rmtree(tmps, ignore_errors=True)
+        # 2026-12-28 (CODE-tune, owner „obvjevili jsme spoustu der a chtel bcyh aby jsi se koukal po dalsi a opravil je“): selhání hlídače
+        # se nesmí ztratit. Nestihl limit → přepis; spadl uvnitř hooku → soubor .chyby; spadl hlídač API → příkaz stojí.
+        import datetime as _dt
+        tmpb = tempfile.mkdtemp(prefix='verify-hooky-'); benv = dict(os.environ, RUNAR_LANE_DIR=tmpb, RUNAR_ROOT=R, RUNAR_MENE_TEXTU='1')
+        cas = lambda m: (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(minutes=m)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+        def bk(zaz, sid='bk', e=benv):
+            tp = os.path.join(tmpb, 'p.jsonl'); open(tp, 'w', encoding='utf-8').write('\n'.join(json.dumps(z, ensure_ascii=False) for z in zaz))
+            x = py(d, 'runar-oznameni.py', {'session_id': SID + sid, 'transcript_path': tp, 'prompt': '3. ano'}, env=e).stdout
+            return json.loads(x)['hookSpecificOutput']['additionalContext'] if x.strip() else ''
+        krok = {'type': 'assistant', 'timestamp': cas(9), 'message': {'content': [{'type': 'tool_use', 'id': 'toolu_x1', 'name': 'Bash', 'input': {'command': 'node drahy_pokus.js'}}]}}
+        zrus = {'type': 'attachment', 'timestamp': cas(8), 'attachment': {'type': 'hook_cancelled', 'hookEvent': 'PreToolUse', 'toolUseID': 'toolu_x1', 'command': 'python runar-api-guard.py'}}
+        rec = {'type': 'user', 'timestamp': cas(7), 'message': {'content': 'výpis: "hook_cancelled" a "hook_non_blocking_error"'}}
+        x = bk([krok, zrus, rec])
+        ok('hlídač nestihl odpovědět: session se dozví který a u kterého kroku', 'HLÍDAČ SELHAL' in x and 'runar-api-guard 1×' in x and 'node drahy_pokus.js' in x, x[:250])
+        ok('selhání hlídače se hlásí jen jednou', not bk([krok, zrus, rec]), '')
+        ok('řeč o selhání hlídače není selhání', not bk([krok, rec], 'bk2'), '')
+        rozb = os.path.join(tmpb, 'h'); shutil.copytree(d, rozb, ignore=shutil.ignore_patterns('__pycache__'))
+        zp = os.path.join(rozb, 'runar-zprava-check.py'); sz = open(zp, encoding='utf-8').read()
+        open(zp, 'w', encoding='utf-8').write(sz.replace('def main():', 'def main():\n    raise RuntimeError("zkouska padu")', 1))
+        st = subprocess.run(['bash', rozb.replace(chr(92), '/') + '/tree-guard.sh', 'stop'], input=json.dumps({'session_id': SID + 'bk3'}), capture_output=True, text=True,
+                            encoding='utf-8', env=dict(benv, TREE_GUARD_REPO=R), timeout=60)
+        x = bk([], 'bk3')
+        ok('spadlá kontrola zprávy se neztratí', st.returncode == 0 and 'spadlo 1×' in x and 'zkouska padu' in x, x[:250] + st.stderr[-120:])
+        gp = os.path.join(rozb, 'runar-api-guard.py'); sg = open(gp, encoding='utf-8').read()
+        assert sg.count('    co = vola_api(') == 1
+        open(gp, 'w', encoding='utf-8').write(sg.replace('    co = vola_api(', '    raise RuntimeError("zkouska padu")\n    co = vola_api(', 1))
+        r = py(rozb, 'runar-api-guard.py', {'tool_name': 'Bash', 'tool_input': {'command': 'node drahy_pokus.js'}})
+        r2 = py(rozb, 'runar-api-guard.py', {'tool_name': 'Bash', 'tool_input': {'command': 'git status'}})
+        ok('spadlý hlídač API skript nepustí, git ano', 'deny' in r.stdout and 'spadl' in r.stdout and r2.returncode == 0 and not r2.stdout.strip(), r.stdout[:150] + r2.stdout[:100])
+        shutil.rmtree(tmpb, ignore_errors=True)
         r = py(d, 'compact-backup.py', {'transcript_path': 'C:/neexistuje-verify-hooky.jsonl', 'session_id': SID})
         ok('záloha přepisu bez přepisu nespadne', r.returncode == 0, r.stderr[-150:])
     except Exception as e:

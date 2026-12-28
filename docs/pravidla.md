@@ -127,6 +127,8 @@ Co se má dít pokaždé, udělá skript, nebo zastaví práci, když se vynech�
 - **Karta session, oznámení a kniha selhání** (hooky): po startu a compactu karta „kde jsem“ (lane, ownerovy zprávy, otevřené
   otázky); při každé zprávě ownera oznámení změn systému (pravidla, hooky, paměť, DECISIONS) od jiné session — přečti, co se tě
   týká; ownerova stížnost „máš to zapsané“ se zapíše do `docs/audit/selhani/` — zařaď ji, jinak tě Stop hook nepustí.
+- **HLÍDAČ SELHAL** (od 2026-12-28, `hooks/claude/_bez_kontroly.py`): hook, který nestihne limit nebo spadne, krok pustí bez kontroly. Dozvíš se to
+  u další ownerovy zprávy i s výpisem kroků → projdi je sám. Spadlý hlídač API skripty zastaví, dokud ho neopravíš.
 - **Zpráva ownerovi** (Stop-hook): body a otázky číslované; návrh nebo otázka na rozhodnutí jen po `node scripts/utils/uz_vime.js <pojmy>`
   v témže tahu; co čeká na ownera, polož jako otázku s otazníkem; „nejspíš/zřejmě“ ani „neověřeno“ o kódu a datech bez důvodu, proč ověřit nejde — jde-li to, ověř.
 - **Sdílené docy** (`RUNAR_*.md`, `CLAUDE.md`, `memory/`, `_SDILENE`) commituje jen `commit_vlastni.py`; Edit na ně zastaví hook →
