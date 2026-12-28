@@ -13,7 +13,9 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = (os.environ.get('RUNAR_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')).replace('\\', '/')
 JA = 'verify_samotesty.py'
 PREPINAC = re.compile(r"""['"](--(?:samo)?test(?:-[\w-]+)?)['"]""")
-LIMIT_S = 60
+# Ve smoke skript s prohlížečem nejdřív čeká ve frontě (prohlizec_fronta.js, nejvýš 600 s) a to není zaseknutí: 2026-12-28 tak neprošlo
+# odeslání kvůli samotestu, který sám trvá 0,1 s.
+LIMIT_S = 60 + (660 if 'prohlizec_fronta.js' in os.environ.get('NODE_OPTIONS', '') else 0)
 
 
 def nepousti_nikdo(root=ROOT):
