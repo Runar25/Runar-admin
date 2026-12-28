@@ -1392,3 +1392,69 @@
 - **Nosič:** žádný — kontrola „ano k přesné větě“ (CODE-v4) a vypnutí textu (CODE-tune) ještě nejsou postavené.
 - Affected doc(s): `docs/eval/2026-12-19-kontrola-systemu/naprava.md` — v tomtéž commitu.
 
+## 2026-12-25 (1) — Týden s méně textem: hooky nepřidávají pravidla ke zprávám a nevracejí zobrazenou zprávu, jeden vypínač
+
+- **Rozhodl:** owner 2026-12-25 (rozhodnutí, odpověď na T-21): *„ano, vypni to na týden, šest vět až potom“*. Krok 1 nápravy z 2026-12-24 (6).
+- **Co:** `hooks/claude/mene-textu.json` (`zapnuto: true`, 2026-12-25 až 2027-01-01). Ke zprávě se nepřidá paměť, souhrn runy, „co už víme“ ani kostra V4, jen jeden řádek o změně systému; u nástroje jen odkaz na pravidlo, jednou; karta po zhuštění do 2 500 znaků (zkouška na přepisu CODE-tune: 7 594 → 1 896); vadu podoby zprávy kontrola nevrací, připomene ji na začátku dalšího tahu.
+- **Platí dál beze změny:** hlídač API, pasti v příkazech, sdílené soubory, podagent bez balíčku, kniha selhání, kontroly commitu a pushe.
+- **Zpět:** `zapnuto: false` vrátí všechno. Po týdnu se nic nepřepne samo: karta CODE-tune a CODE-v4 od 2027-01-01 řekne změřit a předložit ownerovi; co chybělo, vrací se po jednom. Teprve pak šest vět do `CLAUDE.md`.
+- **Nosič:** `hooks/claude/_mene_textu.py`; oba stavy zkouší `scripts/verify_hooky_claude.py` a samotest `scripts/utils/pravidla_pri_dotyku.py`.
+- Affected doc(s): `docs/pravidla.md` (§30) — v tomtéž commitu.
+
+## 2026-12-25 (2) — Appka nezapomíná přihlášení, začíná Rúnarem a jmenuje se jen „Rúnar“
+
+- **Rozhodl:** owner 2026-12-25 (pokyn): *„uz jsem to hlasil neni to oprave … rikal jsem ze to chci napravit“* · *„kdy se znova otevru runara v apce tak si me nepamatuje ani moje nastaveni“*; podoba obrazovky 2026-12-24: *„Runara na uvodu apkky … na 1-2 sec“* (T-17). Název „Rúnar“ doporučil CODE-tune (T-18).
+- **Příčina:** (a) přepnutí adresy 2026-12-23 (3): telefon drží přihlášení pro každou adresu zvlášť, na nové začínal prázdný. (b) Po víc než hodině se přihlášení obnovuje po síti; do odpovědi appka ukazovala SIGN IN, ač uložené bylo, a při 429/402 ho supabase-js smazal. Server žádné ownerovo přihlášení nezrušil. (c) Modré ᚱ = ikona z 2026-12-05 v nainstalované appce; oprava 2026-12-24 (1) šla pod stejnými jmény souborů, a tu Android nepozná.
+- **Co:** účet z uložené relace platí od první chvíle; 429 a 402 ji nemažou, 400 odhlásí dál; nainstalovaná appka žádá o trvalé úložiště. Úvodní obrazovka `html.uvod` 1–3 s, skripty na konci stránky. Ikony `runar-ikona-*`, `name` „Rúnar“. Hlášení bere jméno z účtu (659b3fef). Chyby appky z nové adresy se od 2026-12-22 zahazovaly, už ne.
+- **Hranice:** že (b) byla příčina i u ownerových přihlášení 24. a 25. 12., je nejpravděpodobnější, ne dokázané; smazání úložiště telefonem odsud vidět není. Appka proto opakované přihlášení ohlásí (`repeat sign-in`, ops_events). Appku přidanou na plochu dřív je třeba odebrat a přidat znovu.
+- **Nosič:** `scripts/verify_prihlaseni_drzi.js` (smoke, 5 útoků) · `scripts/verify_sw_shell.js`.
+- Affected doc(s): `RUNAR_PRIVACY.md`, `v2/assets/README.md`, `docs/stav/CODE-tune.md` — v témže commitu.
+
+## 2026-12-25 (3) — Balíček zdrojů hlásí chybějící stavbu textu a pisatele zastaví
+
+- **Rozhodl:** owner 2026-12-25 (rozhodnutí): *„ano, platí, začni opravou té chyby“* (registr kostry H246).
+- **Proč:** po označení 74 řádků jako návrh nedostal pisatel stavbu čtení a balíček hlásil „nothing missing“; zvrat a otázka na konci takhle vypadávaly už předtím.
+- **Co:** karta větou „Needed to write — <druh>: …“ říká, bez kterých řádků se text nepíše; neschválený řádek i karta bez věty = MISSING a BLOCKED. Větu má jedno čtení (čtyři věty) a obraz; Zrcadlo, Lucerna, ✦, výklady a životní runa stojí, dokud na ně nepřijde řada. v2 beze změny. Commit kontroluje štítky návrhů jen v přidaných řádcích.
+- **Hranice:** hlídá jen balíček; kdo píše bez něj, toho nezastaví. Stroj nepozná, že schválené řádky na dobrý text stačí.
+- **Nosič:** `scripts/utils/zdroje.js` (samotest 22–24) · `scripts/verify_zdroje.js` (útoky 10, 11).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`.
+
+## 2026-12-25 (4) — Start appky „Rúnar mluví“; telefon si pamatuje jméno a počet čtení
+
+- **Rozhodl:** owner 2026-12-25 (rozhodnutí, T-22 a T-23): *„runar speaks vzpada nejlepe. jen bych jako prvni … the run keeper a pak RUNAR“*, *„RUNE OF THE DAY jako posledni co se objevi“*, *„delsi varianta pro dlouhe nahravani. nebo po uzavreni apky a calm po znovunacteni. jinak souhlasim.“*
+- **Co:** fotka → THE RUNE KEEPER po slovech → RÚNAR vcelku → věta u hlavy → věta dole s horní lištou → tlačítko runy dne. Celé po zavření appky, klidně po obnovení stránky; čeká-li se na síť, mluví i tam. Ťuknutí = všechno hned.
+- **Proč účet v telefonu (`runar_ucet`):** na pomalé síti trvá přihlášení 8 s a jméno, počet a tlačítko naskakovaly po odkrytí. Teď jsou hned a server je potvrdí; o čtení a zůstatku rozhoduje dál jen server. Účet se zároveň přestal načítat dvakrát.
+- **Tlačítko roste jen z 86 % na 100 %** (owner T-24 nad nahrávkou tří podob: *„dame jedna.“*): růst z ničeho strhne pozornost od vět a působí jako reklama.
+- **Past:** neplatnou relaci (400) smaže supabase-js už uvnitř `getSession`, dřív než appka slyší SIGNED_OUT → účet se zapomíná podle stavu „nikdo není přihlášený“, ne podle události.
+- **Hranice:** měřeno v prohlížeči s podvrženým serverem, ne na ownerově telefonu. Úplně první přihlášení na telefonu na účet pořád čeká (nejvýš 6 s).
+- **Nosič:** `scripts/verify_prihlaseni_drzi.js` (A–K) + útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/eval/2026-12-25-start-appky/README.md` · `RUNAR_PRIVACY.md` · `v2/runar-privacy.html` · `RUNAR_BACKLOG.md` · `docs/stav/CODE-tune.md`
+
+## 2026-12-25 (5) — Platný řádek karty jen s ownerovým „platí“ k přesné větě
+
+- **Rozhodl:** owner 2026-12-25 (rozhodnutí): *„Ano, postav“* (registr kostry H247; krok 2 nápravy H245).
+- **Proč:** značku ✅ si dávala session, která řádek psala; kontrola kostry pustila všechno, co citovalo výrok, který táž session vedla jako rozhodnutí.
+- **Co:** nový nebo změněný obsahový řádek karty V4, řádek jádra 4J a pravidlo textu platí jen se záznamem v `kostra-v4-ano.json`; záznam píše jen `ano.py` z přepisu (moje zpráva s větou pod číslem + jeho „platí“ k číslu). Řádky platné před 12-25 jsou v základu zamčeném otiskem.
+- **Hranice:** stroj neporovná anglický řádek s českou větou, kterou viděl. Pouští se při odeslání (smoke), ne při commitu — `hooks/pre-commit.py` patří CODE-tune. Mapu mimo řádky 4J nehlídá.
+- **Nosič:** `scripts/verify_kostra_v4.js` (`zkontrolujAno`, útoky v `--test`) · `scripts/utils/ano.py` (`--test`) · `smoke.py` (KOSTRA V4).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`.
+
+## 2026-12-25 (6) — Kontrola „ano“ porovnává anglický text karty, ne český překlad
+
+- **Rozhodl:** owner 2026-12-25 (pokyn): *„navrhy se delaji jen anglicky! mi komunikujeme cesky, ale texty pro runara anglictky. tim nerikam nic noveho.“* (registr kostry H248).
+- **Proč:** kontrola z (5) chtěla českou větu — ukazoval by se mu překlad a stroj by ho se souborem neporovnal.
+- **Co:** v mé zprávě musí pod číslem stát anglický text řádku (všechny jeho buňky kromě značky stavu); `ano.py zapis` už nebere `--veta`. Ověření záznamu bere text ze souboru karty, ne ze záznamu. Nahrazuje hranici z (5) o české větě.
+- **Hranice:** nepozná, jestli textu rozuměl; český výklad vedle textu nehlídá.
+- **Nosič:** `scripts/utils/ano.py` (`--test`, 33 případů).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`.
+
+## 2026-12-25 (7) — Text ke čtení písmem Literata, v appce i na webu; velikost si člověk nastaví
+
+- **Rozhodl:** owner 2026-12-25 (rozhodnutí): *„libi se mi tvoje navigace, vetsi text runy. gemini text, tvoje tlacitka“* · *„ano, udělej to v appce i na webu s dnešní zlatou“* (W-6, W-7).
+- **Proč:** dlouhý text kurzívou Cormorant se špatně četl; nápověda v poli Ask měla kontrast 2,0 : 1.
+- **Co:** Literata (rovně, 18 px, #E6E2D8) nahrazuje Cormorant všude; Rúnarova zlatá myšlenka zůstává kurzívou. Cinzel, kameny a zlatá #FFBF00 beze změny, navigace, jméno runy u čtení a tlačítka o něco větší. „Aa“ u čtení mění velikost a řádkování Rúnarova textu.
+- **Nevzato z Gemini:** Inter v navigaci a tlačítkách, tlumenější barvy a Google Fonts odkazem (písmo hostujeme u nás, 2026-10-10 (32)).
+- **Nosič:** zadání pro appku `docs/nahledy/2026-12-25-literata/README.md`; web `web/site/`, `scripts/web_runy.py`. Nasazuje se appka a hned po ní web.
+- **Nasazení pozastavil owner 2026-12-26:** *„ma to byt promyslene predtim nez se to nekam posle!“* Appka zůstává v podobě v987. Vyzkoušená verze písma je v commitu 594d8b6 (velikosti, měření, kontroly), „Aa“ v `docs/nahledy/2026-12-25-literata/aa.patch`. Nasadí se naráz podle jednoho zadání velikostí pro celou appku, které připraví CODE-web a schválí owner.
+- Affected doc(s): `docs/stav/CODE-web.md`.
+

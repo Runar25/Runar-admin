@@ -130,7 +130,10 @@ if __name__ == '__main__':
             sys.exit(0)
         for m, t in zmenene.items():
             p = os.path.join(ARCHIV, 'RUNAR_DECISIONS-%s.md' % m).replace('\\', '/')
-            io.open(os.path.join(ROOT, p), 'w', encoding='utf-8', newline='\n').write(t)
+            # Přes commit_vlastni, ať jde do téhož commitu jako zkrácený hlavní soubor: 2026-12-28 odešel bez archivu a záznamy v gitu chyběly.
+            if os.path.isfile(os.path.join(ROOT, p)): cv.zapis(p, t, lane)
+            else:
+                io.open(os.path.join(ROOT, p), 'w', encoding='utf-8', newline='\n').write(t); cv.pridej(p, lane)
         cv.zapis(HLAVNI, novy, lane)
         print('přesunuto do archivu: ' + ', '.join(sorted(zmenene)) + ' · RUNAR_DECISIONS.md má %d řádků a drží %d dní' % (novy.count('\n'), dni))
-        print('archivní soubory jsou nové/změněné mimo commit_vlastni — commitni je pathspecem spolu s RUNAR_DECISIONS.md (commit_vlastni commit)')
+        print('teď: python -X utf8 scripts/utils/commit_vlastni.py commit %s <zprava.txt> (vezme archiv i RUNAR_DECISIONS.md)' % lane)
