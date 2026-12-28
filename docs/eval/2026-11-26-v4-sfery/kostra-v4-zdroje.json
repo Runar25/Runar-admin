@@ -3597,6 +3597,36 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H270": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353: první řádek zprávy, odpověď na otázku, jestli platí věty 77 a 78.",
+   "otazka": "Do sentences 77 (sphere name row) and 78 (card header) hold?",
+   "vyklad": "Decision: both hold. The name row and the header do not repeat the definition of a sphere.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "f1129f99e3de",
+    "kde": [
+     "2026-12-28 00:00 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H271": {
+   "typ": "pokyn",
+   "overeno": "zpráva 2026-12-28 v session 009e0353: ownerův vlastní text nad vloženým rozborem od Gemini.",
+   "otazka": null,
+   "vyklad": "Instruction: a waiting idea that is good and fits a rune is worked in; one outside what we want in Rúnar is removed; one that fits another rune goes to that rune and waits. The same for ideas outside these documents, carefully, so that no chaos arises.",
+   "vaha": "fixed",
+   "puvod": {
+    "otisk": "771c2a06644b",
+    "kde": [
+     "2026-12-28 00:00 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

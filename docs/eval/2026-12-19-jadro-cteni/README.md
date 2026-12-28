@@ -924,3 +924,21 @@ Obě jsou platné řádky karty, takže potřebují ownerovo ano k přesnému zn
 
 - **V-77** (řádek „name of a sphere“, vypouští poslední část o napětí): *name of a sphere: understandable even without knowing the runes; a sphere is a direction from which the rune can be looked at, and it should catch the person's interest. It is only a name, hinting at the tension: neither the words nor the theme of a text are taken from it.*
 - **V-78** (hlavička karty): *What it is: what a reading stands on: the forces of a rune, its spheres and its images.*
+
+## 57. Čekající nápady: pravidlo a první karta (2026-12-28)
+
+H270 (77, 78 platí) zapsáno do karty sfér. H271: dobrý nápad, který pasuje k runě, zapracovat; mimo záběr smazat; jiné runě předat; stejně s nápady mimo dokumenty, opatrně. Gemini: `../2026-11-26-v4-sfery/konzultace/zdroj-gemini-cekajici-napady-2026-12-28.md`.
+
+**Kde nápady leží:** 34 v tabulkách *Waiting ideas* deseti karet (lucerna 8, sfery-a-obrazy 7, single 4, zrcadlo 4, runa-dne 3, vyklady 2, zivotni-runa 2, myslenka 2, mereni 1, navrat 1) · `docs/zasobnik.md` · laby, BACKLOG, rozhovory s Gemini (nesepsané). Čísla N8 a N30 jsou použita dvakrát.
+
+**Sedm z karty sfér** (N5 přesunut do záznamu Raidho; ostatní čekají na ownera):
+
+| V | nápad | návrh | proč |
+|---|---|---|---|
+| 79 | N19 proměnné jedné scény | zapracovat: zkouška na tužce (S2) | variabilita bez nových scén (H205) |
+| 80 | N17 *shift*, dvě pokračování | zapracovat s N19, v téže zkoušce | pokračování už appka u dvou obrazů losovala; *shift* obrazu napětí nedává, to nese čtení (§53), proti Gemini |
+| 81 | N16 neutrální póly | smazat jako splněné | pět posunů u napětí (řádek „tension“) |
+| 82 | N18 stejné prostředí, jiná akce | ponechat pro stavbu Hagalazu | stejný začátek už platí (H96); zkouška potřebuje tři runy |
+| 83 | N4 atmosféra, N3 moderní obrazy | ponechat, nemazat | ownerova vlastní slova; N3 jen do povolení techniky |
+
+Geminiho chyba k ověření: K62 jako neutrální konec je správně (#198).

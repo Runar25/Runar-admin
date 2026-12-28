@@ -106,6 +106,7 @@ The figure „X does not Y; it only Z“ is allowed: only the same structure rep
 - **Every part keeps its path** (H258): each step with date, who brought it and why, newest on top; a Gemini talk is answered and compared with the last step. A remark about one spot changes that spot only.
 - **Above each path, its definition** with its own path; what moved a step matters more than who (H259). V4 takes from v2 what worked and stays open.
 - **What it says, apart from how it sounds** (H260): a definition path holds only what the part says; shapes and the rune name are kept apart. Full paths are built mainly for the basic runes that make the model.
+- **Waiting ideas** (H271): a good one that fits a rune is worked in; one outside what we want in Rúnar is removed; one that fits another rune goes to that rune’s record and waits. Ideas lying outside the cards are sorted the same way, one source at a time.
 - No API; judges = subagents without context, following `docs/postup-agenti.md` (memory `naklady-testovani`). Before a proposal `node scripts/utils/uz_vime.js`;
   the owner's words are read whole in the transcript (`node scripts/utils/najdi_v_konverzacich.js`), not in another session's summary.
 - Image: [`system-obrazu.md`](system-obrazu.md) (procedure) + [`docs/postup-obraz.md`](../../postup-obraz.md) (sentence rules); machine `scripts/verify_obrazy_navrh.js`.

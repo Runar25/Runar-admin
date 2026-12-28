@@ -1,7 +1,7 @@
 # V4 card: forces, spheres and images (the content of a rune)
 
 **State:** STABLE — the system holds; Kenaz has 3 spheres, the spheres of the other runes wait for the owner (37). How an image is made: [`../system-obrazu.md`](../system-obrazu.md).
-**What it is:** what a reading stands on. A rune has **forces**, a **sphere** is one event between them, an **image** sets that event in a place the person knows.
+**What it is:** what a reading stands on: the **forces** of a rune, its **spheres** and its **images**.
 **Where it is used:** the choice of sphere and sentence 1 ([single.md](single.md)); the sphere ties the whole circle together (rune of the day, ✦, Mirror, Lantern).
 **Needed to write — image:** image
 ## Valid in V4 — forces and spheres
@@ -11,7 +11,7 @@
 | core of a rune | The core of a rune says what the rune does in a life, what its other side is, and what it is not. It is common to all its spheres and has no images. A sphere chooses which part of it a reading goes through. (H261, H262, H263, H264, H265, H266) | ✅ |
 | sphere | which event and tension of the rune's essence the reading goes through. Each sphere also has its own shadow. (H269) | ✅ |
 | number of spheres | a rune has as many as its meaning allows (H3), but it starts with few, so that the person knows what to click, and more are added step by step; one can start with 2–3 spheres (H95) | ✅ |
-| name of a sphere | understandable even without knowing the runes (H120); a sphere is a direction from which the rune can be looked at, and it should catch the person's interest (H12). It is **only a name**, hinting at the tension: neither the words nor the theme of a text are taken from it; a text is written from the essence of the whole rune (entry section 2) and the sphere only chooses which tension it goes through (H240) | ✅ |
+| name of a sphere | understandable even without knowing the runes; a sphere is a direction from which the rune can be looked at, and it should catch the person's interest. It is **only a name**, hinting at the tension: neither the words nor the theme of a text are taken from it. (H12, H120, H240, H270) | ✅ |
 | tension | two fair sides of one sphere, written by five shifts (H182, H184): start from a lived moment, not a principle · neither side is the right way · each side named by what it would lose · nothing someone could deny about themselves · it happens often enough to be recognised. Kenaz 3.3c is the pattern: "a thought that would be lost × a call that will not wait". **One or two per sphere to start**, more added later as needed; every rune is first built at this basic level after the Kenaz pattern, not one rune to perfection (H208) | ✅ |
 | kind of rune | tension takes its group's form (H212): **A choice** — sides named by what they would lose (all runes not in B–D; Kenaz the pattern) · **B force from outside** — what can be held × what goes (Hagalaz, Nauthiz, Isa, Thurisaz, Perth) · **C two sides** — between two people (Gebo, Ehwaz, Mannaz, Wunjo) · **D time and ripening** — haste costs ripeness, waiting costs the moment (Jera, Berkana, Ingwaz, Eihwaz). For all: no side is right, each costs. After Kenaz: Hagalaz, Gebo, Jera. **Finished rune:** three spheres, each with one tension, one image and the whole chain (sentences 1–4, ✦, Mirror, Lantern 1 and 2), more later (H208); shown by `docs/kostra/stav-run.md` | 🔶 proposal |
 | rune confusion | confusion with another rune is not a defect, because the person knows which rune they drew (H32, D 2026-11-28 (1)); Kenaz without a sphere of illness (H8) | ✅ |
@@ -59,7 +59,6 @@
 |---|---|---|---|
 | N3 | **natural, or more modern images by the person's taste** | the owner to Gemini, `owner-slova-gemini.json` | once technology is allowed (not today, 4J14) |
 | N4 | **themes with atmosphere:** northern lights, gazing into a fire, painting a landscape or a portrait, a reflection in a mirror | same place | for spheres that have no image |
-| N5 | **a boat, wind and current:** sails too taut and too slack, against the current and with it | same place | an image for Raidho or Ehwaz by the system |
 | N16 | **neutral poles of a sphere** (yielding ↔ firm shape, not malleable ↔ rigid), so a sphere does not assume a difficulty | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | rewrite the poles of one Kenaz sphere and read them blind for a hidden problem |
 | N17 | **three kinds of image** (action · state · revelation) and one field *shift* with 2–3 paired branches: the library makes the variety, not the model | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | label the Kenaz images by kind; see which kind a sphere lacks |
 | N18 | **same setting, different action:** the verb and the state of the material tell runes apart, so not every rune gets its own fire | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §2.11) | one setting, three runes, blind assignment |
