@@ -33,7 +33,7 @@ const DB = `(() => {
     const p = { select(s, o) { q.sel = s || ''; q.head = !!(o && o.head); return p; }, eq(k, v) { q.eq[k] = v; return p; }, or(v) { q.or = v; return p; }, order() { return p; }, limit(n) { q.limit = n; return p; }, update(v) { q.upd = v; return p; },
       then(ok, ne) { return new Promise((r) => setTimeout(r, q.ceka)).then(() => {
         if (q.upd) { if (window.__zapisChyba) return { error: { message: 'x' } }; if (!window.__db[tab]) return { error: null }; window.__zapisy.push(q); const rad = window.__zapisNic ? null : window.__db[tab].find((d) => tab === 'readings' ? d.id === q.eq.id : d.den === q.eq.den); if (rad) Object.assign(rad, q.upd); return { data: q.sel ? (rad ? [{}] : []) : null, error: null }; }
-        if (window.__bezSloupcu && tab === 'readings' && /\bnote\b/.test(q.sel)) return { data: null, error: { code: '42703', message: 'column readings.note does not exist' } };
+        if (window.__bezSloupcu && tab === 'readings' && q.sel.indexOf('note') >= 0) return { data: null, error: { code: '42703', message: 'column readings.note does not exist' } };
         const v = q.eq.user_id === 'denik' ? (window.__db[tab] || []) : []; return q.head ? { count: v.length, error: null } : { data: JSON.parse(JSON.stringify(q.limit ? v.slice(0, q.limit) : v)), error: null }; }).then(ok, ne); } };
     return p; };
   syncFreeBalance = fetchUserProfile = _loadServerLastImage = async function () {}; _rodSmi = function () { return false; }; window.__den = true; _rodVidet = function () { return !!currentUser && window.__den; };
@@ -137,8 +137,8 @@ const DB = `(() => {
     const zc = await ev(`JSON.stringify(window.__zapisy.map((q) => [q.tab, q.eq, q.upd]))`); await klik('#nav-back');
     rekni(zc === JSON.stringify([['readings', { user_id: 'denik', id: 'r0' }, { note: 'to the reading', note_later: 'years on' }]]) && await ev(`document.querySelector('.j-row[data-k="cr0"] .j-mine').textContent`) === '“to the reading”', 'poznámka jde napsat i ke čtení: uloží se jen note a note_later a je hned v seznamu', zc);
     rekni(nic === ',true,to the reading', 'když databáze nezapíše ani řádek, appka netvrdí „uloženo“ a text zůstane', nic);
-    await ev('window.__bezSloupcu = true; window.__db.readings.forEach((c) => { delete c.note; delete c.note_later; }); 1'); await denik('premium'); const bez = await radky(); await ev("otevriZaznam('cr0'); 1");
-    rekni(bez.filter((k) => k[0] === 'c').length === 12 && await vidim('#journal-open .layer1') && !await vidim('#jn-cr0'), 'než databáze sloupce poznámek dostane, deník se načte celý a pole u čtení se neukážou', String(bez.length));
+    await ev('window.__bezSloupcu = true; window.__db.readings.forEach((c) => { delete c.note; delete c.note_later; }); window.__dotazy = []; _jZapomen(); 1'); await denik('premium'); const bez = await radky(); await ev("otevriZaznam('cr0'); 1");
+    rekni(bez.filter((k) => k[0] === 'c').length === 12 && await vidim('#journal-open .layer1') && !await vidim('#jn-cr0') && await ev(`window.__dotazy.filter((q) => q.tab === 'readings' && !q.head && !q.upd).length`) >= 2, 'než databáze sloupce poznámek dostane, deník se načte celý a pole u čtení se neukážou', String(bez.length));
     await ev('window.__bezSloupcu = false; window.__db.readings.forEach((c) => { c.note = c.note_later = null; }); zavriZaznam(); 1');
 
     poj.krok('Rune Seeker');

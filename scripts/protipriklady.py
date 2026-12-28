@@ -495,7 +495,7 @@ PRIPADY = [
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  if (_jUcet !== uid) { _jZapomen(); _jUcet = uid; }', '  _jUcet = uid;'),   # po změně účtu zůstane rozepsaná poznámka předchozího
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "  if (typeof relaceCeka !== 'undefined' && relaceCeka) return;", ''),   # obnova relace ukáže prázdný deník
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "function _jDenSmi() { return typeof _rodVidet === 'function' && _rodVidet(); }", 'function _jDenSmi() { return true; }'),   # runu dne uvidí i ten, komu otevřená není
- ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    + (z.den < _rodDnes() ? ', '    + (true ? '),   # LOOKING BACK i u dneška
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    + ((z.den || String(z.e.drawn_at).slice(0, 10)) < _rodDnes() ? ', '    + (true ? '),   # LOOKING BACK i u dneška
  ('chyti', 'verify_denik.js', 'v2/runar-pohyb.js', 'replace', " else if (tab !== 'reading') hloubkaZpet();", ''),   # JOURNAL v nabídce otevřený záznam nezavře
  ('chyti', 'verify_denik.js', 'v2/runar-reader.css', 'replace', '  .j-two{display:grid;', '  .j-two{'),   # na počítači zase pod sebou
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    if (_jUcet !== uid || moje !== _jNacitani) return;', '    if (_jUcet !== uid) return;'),   # starší načtení přepíše novější
@@ -992,6 +992,9 @@ def uklid_opustenych():
 
 def main():
     if '--test-cache' in sys.argv: return _samotest_cache()
+    # 2026-12-28: `--help` nástroj neznal a místo nápovědy pustil všechny změněné útoky (minuty prohlížečů naprázdno)
+    cizi = [x for x in sys.argv[1:] if x.startswith('--') and x != '--vse' and not x.startswith('--davka=')]
+    if cizi: print('protipriklady.py: neznámý přepínač ' + ' '.join(cizi) + '; umí: (nic) = změněné · --vse · verify_x.js · --test-cache'); return 2
     davka = next((x[8:] for x in sys.argv[1:] if x.startswith('--davka=')), None)
     argy = [x for x in sys.argv[1:] if not x.startswith('--')]
     vse = '--vse' in sys.argv
