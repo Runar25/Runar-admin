@@ -965,3 +965,19 @@ Owner: *„tak to meni gemini pohled? jaky je z toho vysledek?“* Gemini: `../2
 - **V-88** *4 closing point: an open, impersonal question inside the image, with two answers that can both honestly be given. It asks about weight or cost, not “A or B”, and does not repeat ✦.*
 
 **Štítky druhů obrazu (84, můj úsudek):** S2 má tužku jako *stav* a lžíci jako *odhalení*; obraz s *akcí* S2 nemá.
+
+## 60. Gemini k 85–88 a zkouška na jedenácti čteních v appce (2026-12-28)
+
+V-85 až V-88 nahrazeny V-89 až V-92. Zkoušeno čtením jedenácti dvojic obraz + pevné věty Kenazu z `v2/runar-character.js` (můj úsudek, ne slepý čtenář).
+
+- **85:** *forces of the sphere* je po H269 zastaralé a schválený řádek „image“ (H55, H92) říká *event*; *does not say everything* slabší než H233; *from the library · the model may only adjust* je postup, ne definice (H260: nemíchat).
+- **86:** chybělo *impersonally* (H57, H231) a zákaz prozradit větu 3. Gemini chce pryč *hints*: **ne**, „napovídá, ale neříká“ je ownerovo (H260); upřesněno na *does not say what the image means*. Znění *what is hidden in the image* nemá zdroj a tvrzení, že 86 je skoro jeho věta, bylo chybné: 27. 12. chválil ukázku (#235), ne definici.
+- **87:** vypadl stín (H253); *stays in the action* nesedí na hrnek a lžíci (detail, ne děj), *scene* ano. Stín *may*: z 11 čtení ho ukazují tužka a oheň na pláži; *must* by znamenalo přepsat ostatní (odpovídá na V-44, rozhodne owner).
+- **88:** *weight or cost* (🔶) sedí jen asi na 4 z 11 otázek; chyběla vazba na větu 3.
+- **Díra:** hrnek a poslední dřevo nemají napětí, větou 91 neprojdou (odloženo, ví se).
+- **Akční obraz v S2** v zásobě je: K39 (hlína, `v2: off`, 🔶), K04, K07; „chybí“ platilo jen o zapnutých v appce.
+
+- **V-89** *1 entry gate: an image that sets the event of the sphere in a place the person knows. Where the sphere can carry it, nothing is decided yet. It gives nothing away of sentence 3.*
+- **V-90** *2 what the image holds: it says impersonally how such a thing goes in a life. It hints: it does not say what the image means, and gives nothing away of sentence 3.*
+- **V-91** *3 shift: something shifts in the scene and another force comes in, without repeating sentence 1. It stays inside one tension of the sphere. The shadow of the sphere may happen here; nothing names it.*
+- **V-92** *4 closing point: an open, impersonal question inside the image that grows out of sentence 3. It has at least two honest answers and does not repeat ✦.*
