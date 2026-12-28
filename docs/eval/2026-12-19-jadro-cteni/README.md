@@ -981,3 +981,21 @@ V-85 až V-88 nahrazeny V-89 až V-92. Zkoušeno čtením jedenácti dvojic obra
 - **V-90** *2 what the image holds: it says impersonally how such a thing goes in a life. It hints: it does not say what the image means, and gives nothing away of sentence 3.*
 - **V-91** *3 shift: something shifts in the scene and another force comes in, without repeating sentence 1. It stays inside one tension of the sphere. The shadow of the sphere may happen here; nothing names it.*
 - **V-92** *4 closing point: an open, impersonal question inside the image that grows out of sentence 3. It has at least two honest answers and does not repeat ✦.*
+
+## 61. H273 (definice čtyř vět) a zkouška 84 na tužce (2026-12-28)
+
+89–92 platí; řádky karty `single.md` nesou jen schválené věty, zbytek starých řádků je ve vlastních řádcích 🔶. Vypuštěno jako odporující definici: *with all the forces of the sphere* (věta 1), *stays in the action* (věta 3), *asks about weight or cost* (dvě odpovědi). V-44 zodpovězena: stín *může*.
+
+**Zkouška 84** (jeden obraz, pokračování s jednou změněnou proměnnou; balíček `05d9912f36`). Věty 1 a 2 z #215 beze změny.
+
+| | proměnná | věta 3 | věta 4 |
+|---|---|---|---|
+| #215 ✅ H238 | síla | *The hand presses harder; the line stands out, and the paper gives under the point.* | *What can still be drawn on this sheet?* |
+| V-93 (#250) | načasování | *The hand goes over the line once more, and once more; then the point stops just above the paper.* | *What makes the hand stop there?* |
+| V-94 (#251) | vedlejší účinek | *The hand draws it again, firmly; now the line is clear, and so is the place where it went wrong.* | *What becomes of the drawing, now that the wrong turn shows?* |
+
+Před čtenářem jsem sám přepsal první podobu otázky V-93 (*What does the hand see…*: ruka nevidí).
+
+**Slepý čtenář** (jeden podagent, jedno kolo; všechna tři čtení, schválené jako kontrola bez označení): odhad věty 3 z vět 1–2 *tilted to the light, the paper shows the groove* s jistotou 2/5, tedy neprozrazují; tři PASS. Pořadí: V-94 nejsilnější, V-93, **#215 nejslabší** (*S3 settles S2's problem, S4 has less to pull on*). Poznámka k větě 2: *Something can be there and still not come across* je blízko „říká, co obraz znamená“, což nová definice 2 zakazuje — rozhodne owner. Čtenář dostal část A srovnanou s H273, ne pokyn z repa.
+
+**Rozpor k srovnání:** `docs/slepy-ctenar.md` část A dál říká *S2 names the rune* (odporuje H235 a H273). Změna pokynu znamená nové čtení všech vět v appce (`verify_obrazy_navrh.js`), proto jsem ji vrátil; zapsáno v BACKLOGu.
