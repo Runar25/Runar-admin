@@ -942,3 +942,13 @@ H270 (77, 78 platí) zapsáno do karty sfér. H271: dobrý nápad, který pasuje
 | 83 | N4 atmosféra, N3 moderní obrazy | ponechat, nemazat | ownerova vlastní slova; N3 jen do povolení techniky |
 
 Geminiho chyba k ověření: K62 jako neutrální konec je správně (#198).
+
+## 58. Gemini k 79–83: výsledek (2026-12-28)
+
+Owner: *„tak to meni gemini pohled? jaky je z toho vysledek?“* Gemini: `../2026-11-26-v4-sfery/konzultace/zdroj-gemini-k-zarazeni-79-83-2026-12-28.md`.
+
+- Řádek „sphere“ bez pravidel pro výklady: nic se neztratilo, všechny (H230, H236, H237, H239, H242) stojí v `vyklady.md`.
+- Zastaralá poznámka u Kenazu a umístění řádku v záznamu Raidho: platí, opraveno.
+- Můj „nesouhlas“ s *shift* nebyl skutečný: říkali jsme totéž.
+- 81: důvod opravuji. N16 není „splněné“; schválené pravidlo o napětí chce u každé strany, co by se ztratilo, a neutrální póly chtějí opak. Smazat proto, že je nahrazené.
+- 79 a 80 jsou jedna věc (**V-84**): jedna zkouška na tužce, jeden obraz, dvě až tři pokračování, u každého zapsáno, co se mění (síla, načasování, vedlejší účinek). Druhy obrazu (akce, stav, odhalení) jen jako štítek, aby bylo vidět, co sféře chybí.
