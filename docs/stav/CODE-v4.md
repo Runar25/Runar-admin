@@ -31,5 +31,5 @@
 ## Zodpovězeno
 - (12-25) V-42 *„ano, platí“* → H246.
 - (12-24) V-40 odpadá (H245: nové téma, nová konverzace); V-41 *„Ano, platí“* → H245, nahradilo R-45, R-48.
-- (12-23) V-38, V-39 staženo: *„nechce se mi zkouset neco“*; žádná dohlížející session ani nová kontrola.
+- (12-23) V-38, V-39 staženo.
 - (do 12-23) V-1 až V-36, R-2 až R-16: registr H206–H244.
