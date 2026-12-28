@@ -3643,6 +3643,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H273": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353: celá zpráva je citovaná věta, odpověď na otázku, jestli platí věty 89 až 92, které stály v předchozí zprávě doslova.",
+   "otazka": "Do the four sentence definitions 89 to 92 hold?",
+   "vyklad": "Decision: they hold. They are the definitions of sentences 1 to 4 of a single reading. The shadow of the sphere may happen in sentence 3, it need not.",
+   "vaha": "fixed",
+   "jednorazove": "definice stojí doslova v řádcích karty jednoho čtení, ta je drží",
+   "puvod": {
+    "otisk": "abde5428c5d5",
+    "kde": [
+     "2026-12-28 00:47 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
