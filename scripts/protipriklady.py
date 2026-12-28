@@ -646,7 +646,7 @@ PRIPADY = [
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.layer1{margin-bottom:16px;}', '.layer1{background:#0a0e18;margin-bottom:16px;}'),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-drzi{', '.vt-lepi{'),
  ('chyti', 'verify_zpet.js', 'v2/runar-utils.js', 'replace', 'p.hidden = !o;', ''),
- ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '{content:"×";font-family', '{font-family'),
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.hint-tgl[aria-expanded="true"]::after{content:"×";', '.hint-tgl[aria-expanded="true"]::after{'),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'box-shadow:0 calc(14px + env(safe-area-inset-bottom)) 0 var(--bg),0 -8px 0 var(--bg);', ''),
  # 2026-12-27: hlas se zase převádí přes fetch(), který ostrá adresa zakazuje — v každé ze tří cest
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'await hlasBlob(data.audio_url)', 'await fetch(data.audio_url).then(r => r.blob())'),

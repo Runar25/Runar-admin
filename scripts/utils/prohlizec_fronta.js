@@ -1,0 +1,108 @@
+// prohlizec_fronta.js — nejvýš STROP kontrol s prohlížečem naráz na celém počítači (CODE-tune 2026-12-28).
+//
+// Proč (owner 2026-12-27: „omez ty prohlizece hned, necekej na zitra“): smoke pouštěl až 15 kontrol, každou s vlastním Chrome, skoro
+// zároveň, a k tomu běžely sady jiných session. Notebook byl vytížený, ESET přidal ke každému Chrome okno bez názvu a hooky Claude Code
+// nestíhaly odpovědět (příkaz pak proběhl bez kontroly).
+// Jak: smoke.py ho předá každému node přes NODE_OPTIONS=--require. Skript, který si pouští prohlížeč (má v textu PRIZNAK), počká na volné
+// místo ještě PŘED svým prvním řádkem, takže čekání neubírá z jeho vlastních časových limitů. Ostatní skripty projdou hned.
+// Místa a fronta = soubory ve společné dočasné složce, platí tedy napříč session i čistými kopiemi z pre-push. Kdo skončil nebo byl
+// zabit, místo nedrží (pid nežije). Pořadí je podle příchodu. Po CEKEJ_S kontrola běží i bez místa a napíše to: fronta nesmí zastavit push.
+// Hranice: kontrola puštěná ručně mimo smoke (node scripts/verify_x.js) frontou neprochází; ručně:
+//   node --require ./scripts/utils/prohlizec_fronta.js scripts/verify_x.js
+//   node scripts/utils/prohlizec_fronta.js --test
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os');
+const STROP = Math.max(1, parseInt(process.env.RUNAR_PROHLIZECU, 10) || 2);
+// Málo volné paměti → jen jeden (změřeno 2026-12-28: při 0,5 GB volných Chrome nenaběhl do 10 s a 6 z 15 kontrol padlo i se stropem 2).
+const VOLNO_GB = process.env.RUNAR_PROHLIZEC_VOLNO_GB ? Number(process.env.RUNAR_PROHLIZEC_VOLNO_GB) : 4;
+const strop = () => (os.freemem() / 1e9 < VOLNO_GB ? 1 : STROP);
+const CEKEJ_S = Number(process.env.RUNAR_PROHLIZEC_CEKEJ_S) || 600;
+const SLOZKA = process.env.RUNAR_PROHLIZEC_FRONTA || path.join(os.tmpdir(), 'runar-prohlizece');
+const STARE_MS = 15 * 60 * 1000;   // pid může dostat jiný program; žádná kontrola neběží déle než 4 min
+const PRIZNAK = '--head' + 'less=new';
+
+const spi = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+function zije(soubor, pid) {
+  try { if (Date.now() - fs.statSync(soubor).mtimeMs > STARE_MS) return false; } catch (e) { return false; }
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
+}
+const smaz = (f) => { try { fs.unlinkSync(f); } catch (e) {} };
+
+// Vrátí true = má místo, false = čekání vypršelo a běží bez něj.
+function pockej() {
+  fs.mkdirSync(SLOZKA, { recursive: true });
+  const zacatek = Date.now();
+  const listek = path.join(SLOZKA, 'ceka-' + String(zacatek).padStart(15, '0') + '-' + process.pid);
+  fs.writeFileSync(listek, '');
+  let misto = null;
+  process.on('exit', () => { smaz(listek); if (misto) smaz(misto); });
+  while (Date.now() - zacatek < CEKEJ_S * 1000) {
+    const prvni = fs.readdirSync(SLOZKA).filter((n) => /^ceka-\d+-\d+$/.test(n)).sort().find((n) => {
+      const f = path.join(SLOZKA, n), ok = zije(f, Number(n.split('-')[2]));
+      if (!ok) smaz(f);
+      return ok;
+    });
+    // místa bere jen první ve frontě → dva naráz neuklidí ani neobsadí totéž místo
+    if (prvni === path.basename(listek)) {
+      const mista = fs.readdirSync(SLOZKA).filter((n) => /^misto-\d+$/.test(n)).map((n) => path.join(SLOZKA, n));
+      const plna = mista.filter((f) => { const ok = zije(f, Number(f.split('-').pop())); if (!ok) smaz(f); return ok; });
+      if (plna.length < strop()) { misto = path.join(SLOZKA, 'misto-' + process.pid); fs.writeFileSync(misto, ''); }
+      if (misto) { smaz(listek); return true; }
+    }
+    spi(200);
+  }
+  smaz(listek);
+  process.stderr.write('[prohlizec_fronta] místo se neuvolnilo do ' + CEKEJ_S + ' s, kontrola běží bez něj\n');
+  return false;
+}
+
+if (require.main !== module && !process.env.RUNAR_PROHLIZEC_MAM) {
+  let text = '';
+  try { text = fs.readFileSync(process.argv[1], 'utf8'); } catch (e) {}
+  if (text.includes(PRIZNAK)) {
+    try { pockej(); } catch (e) { process.stderr.write('[prohlizec_fronta] fronta nejde použít (' + e.message + '), kontrola běží bez ní\n'); }
+    process.env.RUNAR_PROHLIZEC_MAM = '1';   // node spuštěný z kontroly, která místo má, by čekal na ni samu
+  }
+}
+
+if (require.main === module && process.argv.includes('--test')) (async () => {
+  // Skutečné procesy přes NODE_OPTIONS jako ve smoke; místo Chrome jen spánek a zápis začátku a konce.
+  const cp = require('child_process');
+  const D = fs.mkdtempSync(path.join(os.tmpdir(), 'fronta-test-'));
+  let zle = 0; const rekni = (ok, co) => { console.log((ok ? 'OK    ' : 'FAIL  ') + co); if (!ok) zle++; };
+  const skript = (jmeno, telo) => { const f = path.join(D, jmeno); fs.writeFileSync(f, telo); return f; };
+  const kont = skript('kontrola.js', '// ' + PRIZNAK + '\nconst t=Date.now();setTimeout(()=>console.log(process.argv[2]+" "+t+" "+Date.now()),+process.argv[3]);');
+  const lehka = skript('lehka.js', 'console.log("hned");');
+  const vnorena = skript('vnorena.js', '// ' + PRIZNAK + '\nconsole.log(require("child_process").execFileSync(process.execPath,[' + JSON.stringify(kont) + ',"v","10"],{encoding:"utf8",timeout:8000}));');
+  let n = 0;
+  const pust = (f, args, env, fronta) => new Promise((hotovo) => {
+    const e = Object.assign({}, process.env, { NODE_OPTIONS: '--require "' + __filename.replace(/\\/g, '/') + '"', RUNAR_PROHLIZECU: '2', RUNAR_PROHLIZEC_VOLNO_GB: '0', RUNAR_PROHLIZEC_FRONTA: path.join(D, fronta || 'f' + (++n)) }, env || {});
+    delete e.RUNAR_PROHLIZEC_MAM;
+    const p = cp.spawn(process.execPath, [f].concat(args || []), { env: e });
+    let out = '', err = ''; p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { err += d; });
+    p.on('close', (kod) => hotovo({ kod, out: out.trim(), err: err.trim() }));
+    if (args && args[2] === 'zabij') setTimeout(() => p.kill(), 700);
+  });
+  const naraz = (r) => { const b = r.map((x) => x.out.split(' ').map(Number)); return Math.max(...b.map((x) => b.filter((y) => y[1] <= x[1] && y[2] > x[1]).length)); };
+  const vic = await Promise.all([...Array(7)].map((_, i) => pust(kont, [String(i), '400'], null, 'a')));
+  rekni(vic.every((r) => r.kod === 0 && /^\d \d+ \d+$/.test(r.out)) && naraz(vic) === 2, 'ze 7 kontrol běžely nejvýš 2 naráz a doběhly všechny (naráz ' + naraz(vic) + ')');
+  const malo = await Promise.all([...Array(4)].map((_, i) => pust(kont, [String(i), '300'], { RUNAR_PROHLIZEC_VOLNO_GB: '99999' }, 'g')));
+  rekni(malo.every((r) => r.kod === 0) && naraz(malo) === 1, 'při nedostatku paměti běží jen jedna (naráz ' + naraz(malo) + ')');
+  const bez = await Promise.all([...Array(7)].map((_, i) => pust(kont, [String(i), '1500'], { NODE_OPTIONS: '' }, 'b')));
+  rekni(naraz(bez) > 2, 'bez fronty jich běží víc (měřidlo souběh vidí: ' + naraz(bez) + ')');
+  const zab = pust(kont, ['x', '60000', 'zabij'], { RUNAR_PROHLIZECU: '1' }, 'c');
+  await new Promise((r) => setTimeout(r, 300));
+  const po = await pust(kont, ['1', '10'], { RUNAR_PROHLIZECU: '1', RUNAR_PROHLIZEC_CEKEJ_S: '8' }, 'c'); await zab;
+  rekni(po.kod === 0 && !po.err, 'po zabité kontrole se místo uvolní');
+  const drzi = pust(kont, ['1', '3000'], { RUNAR_PROHLIZECU: '1' }, 'd');
+  await new Promise((r) => setTimeout(r, 700));
+  const [l, dlouho] = await Promise.all([pust(lehka, [], { RUNAR_PROHLIZECU: '1' }, 'd'), pust(kont, ['1', '10'], { RUNAR_PROHLIZECU: '1', RUNAR_PROHLIZEC_CEKEJ_S: '1' }, 'd')]);
+  rekni(l.kod === 0 && l.out === 'hned' && !l.err, 'skript bez prohlížeče na nic nečeká');
+  rekni(dlouho.kod === 0 && /neuvolnilo/.test(dlouho.err), 'po vypršení čekání kontrola běží a řekne to');
+  await drzi;
+  const vn = await pust(vnorena, [], { RUNAR_PROHLIZECU: '1' }, 'e');
+  rekni(vn.kod === 0 && /^v /.test(vn.out), 'kontrola spuštěná z kontroly nečeká sama na sebe');
+  rekni(['a', 'c', 'd', 'e', 'g'].every((f) => fs.readdirSync(path.join(D, f)).length === 0), 'po doběhnutí nezůstal lístek ani obsazené místo');
+  try { fs.rmSync(D, { recursive: true, force: true }); } catch (e) {}
+  process.exit(zle ? 1 : 0);
+})();

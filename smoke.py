@@ -53,6 +53,12 @@ def check(label, passed, detail=''):
 # pozadí (každá má vlastní server na volném portu a vlastní profil prohlížeče) a na svém místě se jen vyzvedne výsledek. Výstup jde do
 # dočasného souboru, ne do roury — plná roura by kontrolu zastavila.
 import tempfile
+# Nejvýš 2 kontroly s prohlížečem naráz na celém počítači (2026-12-28, owner „omez ty prohlizece hned“): bez stropu jich smoke spustil až
+# 15 skoro zároveň, k tomu sady jiných session; notebook nestíhal a hooky vypršely. Důvod a hranice → hlavička prohlizec_fronta.js.
+# Limit útoku se zvedá o nejdelší čekání ve frontě (240 + 600 s), jinak by se čekající kontrola počítala jako „visí“.
+os.environ['NODE_OPTIONS'] = (os.environ.get('NODE_OPTIONS', '') + ' --require "' +
+                              os.path.join(ROOT, 'scripts', 'utils', 'prohlizec_fronta.js').replace('\\', '/') + '"').strip()
+os.environ.setdefault('RUNAR_PROTI_LIMIT_S', '840')
 _PREDEM = {}
 def predem(skript):
     out = tempfile.TemporaryFile(mode='w+', encoding='utf-8')
@@ -207,6 +213,7 @@ _pred(['node', os.path.join(ROOT, 'scripts', 'verify_soubory_claude.js'), '--tes
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_mazani.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'utils', 'sedmz.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+_pred(['node', os.path.join(ROOT, 'scripts', 'utils', 'prohlizec_fronta.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_komponenty.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_prompt_skladani.js')], capture_output=True, text=True, encoding='utf-8')
@@ -1440,6 +1447,11 @@ r = _beh(['node', os.path.join(ROOT, 'scripts', 'utils', 'sedmz.js'), '--test'],
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check('heslo záloh jde do 7z vstupem a archiv bez něj otevřít nejde (sedmz.js --test)', r.returncode == 0,
       '\n'.join(l for l in radky if not l.startswith('OK')) or 'samotest nic nevypsal')
+# Fronta prohlížečů (2026-12-28): strop opravdu platí, zabitá kontrola místo pustí a čekání nezastaví push.
+r = _beh(['node', os.path.join(ROOT, 'scripts', 'utils', 'prohlizec_fronta.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+check('nejvýš 2 kontroly s prohlížečem naráz (prohlizec_fronta.js --test)', r.returncode == 0 and bool(radky),
+      '\n'.join(l for l in radky if not l.startswith('OK')))
 
 # ㊋ Soupis komponent (CODE-tune 2026-10-20, owner: „musíš to mít někde speciálně napsané, abys to dodržoval? Tak to udělej.“):
 # nová třída v runar-reader.css použije komponentu ze soupisu (hlavička verify_komponenty.js) nebo má důvod; zaoblení 0; barvy tokeny.
