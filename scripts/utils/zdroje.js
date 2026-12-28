@@ -249,6 +249,7 @@ function over(navrh, io) {
   if (/Purpose: <fill in:/.test(navrh)) v.push('v hlavičce chybí účel (Purpose: co se testuje)');
   if (/<fill in: part/.test(navrh)) v.push('ve štítku chybí část (--cast "<slovo z karty nebo hesla>")');
   if (!/^Label: /m.test(navrh)) v.push('návrh nemá řádek Label: (štítek z balíčku)');
+  if (m[1] === 'single' && !/^Says: \S/m.test(navrh)) v.push('chybí řádek Says: — napřed co má čtení čtenáři říct a kde se v něm pozná, teprve potom věty (H277, H234)');
   for (const runa of (m[3] ? m[3].split(',') : [])) {
     const odm = zaznam(runa, io.cti('docs/runy/' + runa.toLowerCase() + '.md'), io).radky.filter((r) => /❌/.test(r));
     for (const veta of vetyNavrhu(navrh)) {
@@ -260,7 +261,7 @@ function over(navrh, io) {
 }
 // věty textu návrhu (bez hlavičky balíčku, štítku, nadpisů a poznámek)
 function vetyNavrhu(navrh) {
-  return navrh.split('\n').filter((r) => r.trim() && !/^(<!--|Label:|Purpose:|⚠|#|\*\*Use only)/.test(r.trim()))
+  return navrh.split('\n').filter((r) => r.trim() && !/^(<!--|Label:|Purpose:|Says:|⚠|#|\*\*Use only)/.test(r.trim()))
     .join(' ').split(/(?<=[.?!])\s+/).map((s) => s.trim()).filter((s) => s.length >= 25);
 }
 // řádky záznamu pokusů téže části (session je čte, než návrh uvidí owner)
@@ -281,7 +282,7 @@ function tataCast(navrh, io) {
 }
 
 // 2026-12-28 (V4, H275): balíček dává pisateli jen platné řádky; zákazy vedené jako 🔶 pisatel nevidí a návrh je porušil, aniž to kdo hlásil.
-// Kontrola je proto vypíše tomu, kdo návrh ukazuje — z první karty V4 daného druhu (u single jen řádky vět 1–4).
+// Kontrola je proto vypíše tomu, kdo návrh ukazuje — z první karty V4 daného druhu (všechny; filtr na věty 1–4 jeden takový schoval).
 function nepotvrzene(navrh, io) {
   io = io || { cti };
   const m = navrh.match(/<!-- balicek: kind=(.+?) version=(\S+) /);
@@ -289,7 +290,7 @@ function nepotvrzene(navrh, io) {
   const radek = (tabulka(io.cti('kostra/KOSTRA.md') || '') || []).find((x) => x.druh === m[1] && x.verze === m[2]);
   const karta1 = radek && radek.zdroje.find((z) => z.includes('/kostra-v4/'));
   if (!karta1) return [];
-  return (io.cti(karta1) || '').split(/\r?\n/).filter((r) => /^\|/.test(r) && /🔶/.test(r) && (m[1] !== 'single' || /^\| [1-4] /.test(r)));
+  return (io.cti(karta1) || '').split(/\r?\n/).filter((r) => /^\|/.test(r) && /🔶/.test(r));
 }
 
 // ---------- samotest ----------
@@ -324,7 +325,7 @@ function test() {
   chk('11. v2 „collection“ bere text runy v Kolekci jako zdroj, ne interim', /Collection text \(source/.test(balicek('single', 'v2', ['Jera'], null, io()).text));
   const zmena = io({ 'docs/runy/isa.md': SOUB['docs/runy/isa.md'].replace('M1 It stops', 'M1 It halts') });
   chk('12. otisk: stejný vstup = stejný otisk, změna zdroje = jiný', balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'scene' }).otisk === b.otisk && balicek('single', 'V4', ['Isa'], 'x', zmena).otisk !== b.otisk);
-  const navrh = b.text.split('\n').slice(0, 3).join('\n') + '\nText.';
+  const navrh = b.text.split('\n').slice(0, 3).join('\n') + '\nSays: x\nText.';
   chk('13. --over: aktuální návrh projde, po změně zdroje spadne, bez hlavičky spadne, bez účelu spadne', over(navrh, io()).length === 0 && over(navrh, zmena).length === 1 &&
     over('Text.', io()).length === 1 && over(balicek('single', 'V4', ['Isa'], null, io(), { cast: 'scene' }).text.split('\n').slice(0, 3).join('\n'), io()).some((x) => /účel/.test(x)));
   const n = nove('Under the ice, water may still be flowing.', 'Isa', io());
@@ -348,8 +349,9 @@ function test() {
     const bez = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.zkouseno.md': undefined }), { cast: 'scene' });
     const vHesle = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.zkouseno.md': undefined, 'docs/runy/isa.md': SOUB['docs/runy/isa.md'] + '| 5 | single · Isa · scene · v1 | ❌ H9 | x |\n' }), { cast: 'scene' });
     chk('19. bez souboru záznamu → MISSING (H178), i když má heslo řádky v oddílu 13 (záloha zrušena)', bez.kod === 2 && /záznam pokusů/.test(bez.text) && vHesle.kod === 2);
-    const hl = s.text.split('\n').slice(0, 3).join('\n');
+    const hl = s.text.split('\n').slice(0, 3).join('\n') + '\nSays: x';
     const spatny = over(hl + '\nUnder the ice the water may still be there, unseen.', io(Z)), dobry = over(hl + '\nA door that nobody opened stands where it always stood.', io(Z));
+    chk('26. --over: jedno čtení bez řádku Says: (co má čtenáři říct) neprojde', over(s.text.split('\n').slice(0, 3).join('\n') + '\nA door that nobody opened stands where it always stood.', io(Z)).some((x) => /Says:/.test(x)));
     chk('21. over() bez io (cesta z příkazové řádky) nespadne', (() => { try { over('Text.'); return true; } catch (e) { return false; } })());
     chk('20. --over: věta blízká odmítnutému řádku → FAIL, nová věta projde; řádky téže části se vypíšou', spatny.some((x) => /odmítnutého/.test(x)) && dobry.length === 0 && tataCast(hl, io(Z)).length === 2); }
   { const KARTA = 'docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md';

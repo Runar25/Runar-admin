@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-28 13:22:53",
+ "session": "009e0353-0042-4269-aa26-9eb8b84a51d4",
+ "lane": "CODE-v4",
+ "citace": "Proč to Gemini našel a já ne: porovnal čtení se všemi pravidly. Já pustil strojovou kontrolu a čtenáře, jehož pokyn jméno runy sám žádal, a s kartou jsem text neporovnal. To je moje chyba.\ntohle je velka chyba. bez kontroly! to je porad dokola. a pritom staci zkontrlovovat!\n3. druha veta zni dobre. navozuje pocit ze problem muze byt docasne vyresen a igrnorovan, ale na jak dlouho. nevim co ma 3 ve",
+ "co": "Čtení Kenazu (#252, #253) šlo ownerovi bez rozboru, co má čtenáři říct a kde se v něm pozná (jeho požadavek 2026-12-22, H234), a bez porovnání s řádky karty i se schváleným „dynamics, cost“.",
+ "kde_bydlelo": "kostra-v4/single.md řádky „where a person finds themselves“ (🔶, H234) a „3 — cost“ (🔶, R-4); kostra/runar.md řádek „strong reading“ (✅); lab 2026-12-19-jadro-cteni §30",
+ "trida": "zapsáno-neukázáno",
+ "zabrani": "scripts/utils/zdroje.js --check: jedno čtení bez řádku Says: neprojde a vypíšou se všechny nepotvrzené řádky karty (samotest 26)",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
