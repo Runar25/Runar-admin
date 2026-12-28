@@ -1013,3 +1013,9 @@ Díry, které pisatel v podkladech našel:
 - **T26 proti definici věty 2:** `kostra/pravidla-textu.json` T26 dál říká, že věta 2 jmenuje runu v ději obrazu; platí H228, H235 a H273 (neosobně, jméno jen jedna z možností). Zastaralé pravidlo v podkladech.
 - **Sousední runy:** `docs/postup-obraz.md` 2b posílá do oddílu 5 hesla; tabulka sousedů je dnes v oddílu 9 (🔶) a do balíčku se nedostane.
 - **„another force“** v definici věty 3 není nikde vysvětlené; pisatel to četl jako druhé znamení, ne nového činitele.
+
+## 63. Dohledávka vrstev a Gemini k V-93/94 (2026-12-28)
+
+Co už owner řekl o ✦, Zrcadle, Lucerně a runě dne: [vrstvy-dohledavka-2026-12-28.md](vrstvy-dohledavka-2026-12-28.md).
+
+Gemini (owner vložil 2026-12-28): 93 ano; 94 přechází z 3.2 do 3.1 (odhalení chyby = M4), proti H220; #215 nevyřazovat; věta 2 u tužky definici neporušuje, jen je doslovná; pokyn slepého čtenáře (jméno runy) je zastaralý; IS u tužky říká navíc, že je papír tenký. Souhlasím; slepý čtenář u 94 sféru neznal, proto ji posunutí nemohl vidět. 93/94 čekají na ownera.
