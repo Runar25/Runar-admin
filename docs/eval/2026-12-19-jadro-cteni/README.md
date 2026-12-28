@@ -999,3 +999,17 @@ Před čtenářem jsem sám přepsal první podobu otázky V-93 (*What does the 
 **Slepý čtenář** (jeden podagent, jedno kolo; všechna tři čtení, schválené jako kontrola bez označení): odhad věty 3 z vět 1–2 *tilted to the light, the paper shows the groove* s jistotou 2/5, tedy neprozrazují; tři PASS. Pořadí: V-94 nejsilnější, V-93, **#215 nejslabší** (*S3 settles S2's problem, S4 has less to pull on*). Poznámka k větě 2: *Something can be there and still not come across* je blízko „říká, co obraz znamená“, což nová definice 2 zakazuje — rozhodne owner. Čtenář dostal část A srovnanou s H273, ne pokyn z repa.
 
 **Rozpor k srovnání:** `docs/slepy-ctenar.md` část A dál říká *S2 names the rune* (odporuje H235 a H273). Změna pokynu znamená nové čtení všech vět v appce (`verify_obrazy_navrh.js`), proto jsem ji vrátil; zapsáno v BACKLOGu.
+
+## 62. Zkouška nápravy (krok 3): čistý pisatel, první sféra Kenazu (2026-12-28)
+
+Owner: *„udelje zkousku na kenaz.“* Pisatel = podagent bez historie, dostal balíček `2212393665` (v zadání zkrácený o sloupce se zdroji, plný soubor měl k dispozici a řídil se jím); v kontextu měl i pravidla projektu, žádné dřívější čtení. Výsledek beze změny:
+
+> *You set a bowl under the drip and glance up at the loft hatch.* *Many a trouble is handled just where Kenaz shows it, while life carries on around it.* *Then, right above the bed, you notice an old brown stain.* *Does the bed get moved, or does the ladder come in?*
+
+`zdroje.js --check`: žádná věta neopakuje odmítnuté. Slepý čtenář (jeden, pevný pokyn): odhad věty 3 z vět 1–2 jistota 2/5 (dostal všechno v jedné zprávě, takže odhad není úplně slepý); 1, 3, 4 PASS; 2 REWRITE (E2, *just where*).
+
+Díry, které pisatel v podkladech našel:
+
+- **T26 proti definici věty 2:** `kostra/pravidla-textu.json` T26 dál říká, že věta 2 jmenuje runu v ději obrazu; platí H228, H235 a H273 (neosobně, jméno jen jedna z možností). Zastaralé pravidlo v podkladech.
+- **Sousední runy:** `docs/postup-obraz.md` 2b posílá do oddílu 5 hesla; tabulka sousedů je dnes v oddílu 9 (🔶) a do balíčku se nedostane.
+- **„another force“** v definici věty 3 není nikde vysvětlené; pisatel to četl jako druhé znamení, ne nového činitele.
