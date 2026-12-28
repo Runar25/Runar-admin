@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-28 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-21
+**Poslední číslo otázky:** W-22
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -28,6 +28,7 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-22** (2026-12-28, připomínka Supabase Pro) Mám založit jednorázovou naplánovanou úlohu na 2027-03-15? (první pokus zablokoval režim Auto)
 
 ## Zodpovězeno
 - (2026-12-28) W-21: „ano, využijeme nabídku supabase.“ → DECISIONS 2026-12-28 (3).
