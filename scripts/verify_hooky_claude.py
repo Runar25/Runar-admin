@@ -214,9 +214,15 @@ def over(d):
         vypln = json.dumps({'type': 'progress', 'data': 'x' * 1000}) + '\n'
         t.write(vypln * 60000)
         t.write('\n'.join(json.dumps(z, ensure_ascii=False) for z in [zaz[0], zaz[2]])); t.close(); soubory.append(t.name)
-        t0 = time.time()
-        r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
-        trvalo = time.time() - t0
+        # nejlepší ze tří běhů (2026-12-28): na vytíženém počítači jeden běh trval 2,95 s a zkouška spadla bez vady hooku; hook, který čte
+        # celý soubor, zpomalí všechny tři. Další běh jen po pomalém.
+        trvalo = 99
+        for _ in range(3):
+            t0 = time.time()
+            r = py(d, 'runar-zprava-check.py', {'transcript_path': t.name, 'session_id': SID})
+            trvalo = min(trvalo, time.time() - t0)
+            if trvalo < 2 or 'CIZÍ PRÁCE' not in r.stdout:
+                break
         ok('kontrola zpráv čte jen konec dlouhého přepisu (60 MB, rozbitý řádek) a zastaví do 2 s (%.2f s)' % trvalo,
            'CIZÍ PRÁCE' in r.stdout and trvalo < 2, r.stdout[:150])
 
