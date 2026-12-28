@@ -223,6 +223,11 @@ hlídal jen V2 cestu.
   drží ESET („Enhanced data protection“ pustí k profilům jen prohlížeč), další už nepřibývají, na disku je přes 390 GB volných. Postup, nevyzkoušený: v ESETu Advanced setup ›
   Protections › Browser protection › Browser protection allowlist přidat `C:\Windows\explorer.exe`, složky smazat v Průzkumníku a výjimku hned odebrat.
   ESET nevypínat, `node.exe` ani Python do výjimek nedávat. Popis: hlavička `scripts/utils/uklid_temp.py`.
+- [ ] **[tune] Otevírání run v Runes Collection** (hlášení 66bb9175): tři živé varianty v `docs/nahledy/2026-12-28-kolekce-otevreni.html`, čeká na volbu ownera (T-36).
+- [ ] **[tune] Prostředí pro V4 a návod v panelu z boku** (hlášení 50122d0b, 6944b32b): náhled a pořadí stavby v `docs/nahledy/2026-12-28-prostredi-v4/README.md`,
+  čeká na ownera (T-37).
+- [ ] **[tune] Vlastní poznámka ke čtení v deníku** (hlášení 0d49f44f): dnes jde psát jen k runě dne. Chce sloupec v `readings` (SQL pouští owner), pole v otevřeném
+  záznamu a zásady ochrany údajů; čeká na ownera (T-35). Ve V4 je poznámka na konci čtení tak jako tak (karta `navrat.md`).
 - [ ] **[v4] Životní runa** (hlášení 591e88da, 4ee0272f, 2026-12-28): owner chce rozbor dnešního textu v appce (o čem mluví, z čeho vzniká) a co mu chybí, aby
   to byla celá runa zaměřená na životní runu; dnešní text se mu nezdá špatný. Souvisí s otevřenými body 65, 66 a 83 karty `zivotni-runa.md`.
 - [ ] **[tune] ElevenLabs, noční doúklid:** když smazání položky historie selže, zapíše se jen do `ops_events` a znovu se nezkouší; zásady slibují smazání hned.

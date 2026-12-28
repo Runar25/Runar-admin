@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-28 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-33
+**Poslední číslo otázky:** T-37
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -14,10 +14,9 @@
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): hotová; zkouška nad noční zálohou 2026-12-28 prošla i bez `--sql`.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-28 po 20:00 ověřit první večerní běh na GitHubu.
-- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004, skutečný nový hlas zatím nikdo nepustil. v1007 živá od 2026-12-28 (71/71).
+- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004, skutečný nový hlas zatím nikdo nepustil; po prvním zkontrolovat log `elevenlabs-proxy` („voice timing“).
 - **Prohlížeče kontrol** (owner 2026-12-27 „omez ty prohlizece hned“): fronta `scripts/utils/prohlizec_fronta.js`; selhání hlídačů teď hlásí stroj (DECISIONS 2026-12-28 (1)). Po noční záloze 29. 12. ověřit `talks_backup` a `deploy_drift` v `ops_events` a že nevznikl `_provoz.txt` (2026-12-28 (2), (4)).
 - **Supabase Pro** od 2026-12-28 (DECISIONS 2026-12-28 (3)): limity v ranním souhrnu změněné; ověřit v souhrnu 2026-12-29.
-- Po prvním hlasu výkladu zkontrolovat log `elevenlabs-proxy` („voice timing: words … do not match“); do 2026-12-21 žádný nový hlas.
 
 ## Pozor na
 - `pravidla_pri_dotyku.py` od 2026-12-20 připomíná, nezastavuje (DECISIONS 2026-12-20 (2)); zastavují jen škody. Do 2027-01-01 dává jen odkaz: pravidlo si otevři sám.
@@ -25,12 +24,15 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **T-33** (2026-12-28, asi 50 GB profilů v Temp drží ESET, popis v hlavičce `uklid_temp.py`) Necháme je ležet, nebo je smaže s dočasnou výjimkou v ESETu pro Průzkumník?
+- **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
+- **T-35** (2026-12-28) Přidat do deníku poznámku i ke čtení?
+- **T-36** (2026-12-28, náhled `kolekce-otevreni`) Která varianta otevírání run?
+- **T-37** (2026-12-28, náhled `prostredi-v4`) Stavět podle něj, panel návodu hned a zbytek na Kenazu jen pro admina?
 
 ## Zodpovězeno
+- (2026-12-28) T-33: „zapis to do backlogu“ → v BACKLOGu.
 - (2026-12-28) T-32: „taky nemuzu“ → drží je ESET, ověřeno.
 - (2026-12-28) T-31: „ano, smaž ty staré zbytky po kontrolách“ → `uklid_temp.py --smaz`.
 - (2026-12-27) T-29 a T-30: „sql hotovo, emaily odeslany“ → ověřeno: 13 stropů platí, e-maily šly 8 lidem, nic se nevrátilo.
-- (2026-12-27) T-28: „spis … ano, ale … at toho zase neni extremne moc“ → jednou denně ve 20:00; T-19: „ano“ → hotovo.
 - (2026-12-27) T-27: „kombinace 1 a 2. plus moje uprava“ → postavené (DECISIONS 2026-12-27 (4)); počkat, co řekne po vyzkoušení na starším iPhonu.
 
