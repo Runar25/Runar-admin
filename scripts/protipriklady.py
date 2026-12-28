@@ -360,6 +360,7 @@ PRIPADY = [
  # 2026-12-25 (CODE-tune, hlásil CODE-read): lane z příkladu v CLAUDE.md, ne z vlastního příkazu → musí padnout
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "        if b'\"type\":\"assistant\"' in radek and b'\"type\":\"tool_use\"' in radek:", "        if True:"),
  # 2026-11-25 (CODE-read): hlídač API — dva pokusy jedním příkazem a slova se známým účinkem musí zastavit
+ ('chyti', 'verify_samotesty.py', 'scripts/utils/zaloha_db.js', 'replace', "hlas('talks_backup', { ok: false", "hlas('talks_backup', { ok: true"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "for x in (bez_kontroly(hook), t) if x", "for x in (t,) if x"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/tree-guard.sh', 'replace', '[ "$ZRC" -ne 0 ]', '[ "$ZRC" -eq 77 ]'),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-api-guard.py', 'replace', ", PRIKAZ[0]):", ", ''):"),

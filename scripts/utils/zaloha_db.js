@@ -289,15 +289,28 @@ if (process.argv.includes('--test-prechodna')) {
 // Krok 7 (2026-10-11, KUKY „pravidelná záloha z konverzace… ať se nic neztratí“, DECISIONS 2026-10-11): šifrovaná kopie všech konverzací
 // a hooků (zaloha_konverzaci.js). Běží VŽDY, i když záloha DB selže — do kola 3 kontroly (2026-10-11) jela jen po úspěchu DB, takže výpadek
 // Supabase CLI by zastavil i zálohu konverzací, se kterou nesouvisí. Výsledek: DB selhala → exit 1; jen konverzace → exit 2.
-function konverzace() {
+function konverzace(pust, hlas) {
+  pust = pust || (() => execFileSync(process.execPath, [path.join(__dirname, 'zaloha_konverzaci.js')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+  hlas = hlas || (process.env.RUNAR_ZALOHA_TEST_DB_SELZE ? () => {} : hlasProvoz);   // zkouška do provozu nepíše
   try {
-    const out = execFileSync(process.execPath, [path.join(__dirname, 'zaloha_konverzaci.js')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    const out = pust();
     log('konverzace: ' + out.trim().replace(/^OK\s+/, ''));
+    hlas('talks_backup', { ok: true });
     return true;
   } catch (e) {
     log('CHYBA konverzace: ' + String((e.stdout || '') + (e.message || '')).trim().slice(0, 300));
+    // Do 2026-12-28 selhání zůstalo jen v tomhle logu a v kódu 2 úlohy Windows, nikdo by se ho nedozvěděl. Text chyby ne: nese cesty na PC.
+    hlas('talks_backup', { ok: false, chyba: 'see zaloha-db/log.txt on the PC' });
     return false;
   }
+}
+if (process.argv.includes('--test-konverzace')) {
+  process.env.RUNAR_ZALOHA_TICHY_LOG = '1';
+  const z = [], hlas = (k, d) => z.push(k + ':' + d.ok);
+  const a = konverzace(() => 'OK    přepisy: 1 zabaleno', hlas), b = konverzace(() => { throw new Error('zkouška pádu C:/tajna/cesta'); }, hlas);
+  const ok = a === true && b === false && z.join() === 'talks_backup:true,talks_backup:false';
+  console.log((ok ? 'OK    ' : 'FAIL  ') + 'záloha konverzací hlásí provozu úspěch i selhání: ' + z.join(' · '));
+  process.exit(ok ? 0 : 1);
 }
 // Každou noc: nasazené edge funkce proti origin/main (2026-10-22, DECISIONS 2026-10-22 (11) bod 3 — tehdy jen v pondělí; od 2026-12-20 denně,
 // owner „10 ano“: v5.56 stálo v DECISIONS jako nasazené, produkce běžela na starší verzi a týdenní kontrola by to našla až za 6 dní).

@@ -16,7 +16,7 @@
 import ast, json, os, re, subprocess, sys, tempfile, glob, shutil
 
 R = (os.environ.get('RUNAR_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')).replace('\\', '/')
-SID = 'verify-hooky-test'
+SID = 'verify-hooky-test-%d-' % os.getpid()   # vlastní pro každý běh: dva naráz si jinak mazaly značky (2026-12-28, pád při souběhu)
 os.environ['RUNAR_MENE_TEXTU'] = '0'   # případy níž zkoušejí plné chování; blok „méně textu“ v over() si zapne 1 sám
 F = '`' * 3
 

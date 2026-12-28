@@ -245,6 +245,7 @@ _pred(['node', os.path.join(ROOT, 'scripts', 'verify_ritual_hlas.js')], capture_
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_ritual_hlas.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_hlas_rezie.js')], capture_output=True, text=True, encoding='utf-8')
 _pred([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_web_runy.py')], capture_output=True, text=True, encoding='utf-8')
+_pred([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_samotesty.py')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_nedefinovane.js')], capture_output=True, text=True, encoding='utf-8')
 _pred(['node', os.path.join(ROOT, 'scripts', 'verify_nedefinovane.js'), '--test'], capture_output=True, text=True, encoding='utf-8')
 
@@ -1706,6 +1707,13 @@ print('\n' + chr(0x32A4) + ' PODVRŽENÉ POŽADAVKY NA SERVER (verify_server_pod
 r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_server_podvrh.js')], capture_output=True, text=True, encoding='utf-8')
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'podvrzene pozadavky probehly').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
+# 2026-12-28 (CODE-tune, owner „pokračuj v hledání dalších děr a oprav je“): 24 samotestů nikdo nepouštěl (záloha konverzací, mazání osobních
+# údajů, heslo databáze). Kontrola si je najde sama, ručně se sem nic nepřidává.
+print('\n' + chr(0x32A5) + ' SAMOTESTY, KTERÉ JINAK NIKDO NEPOUŠTÍ (verify_samotesty.py)')
+r = _beh([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_samotesty.py')], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'samotesty probehly').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
 # ── Výsledek ─────────────────────────────────────────────────
 print()
