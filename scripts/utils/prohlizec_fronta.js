@@ -56,6 +56,8 @@ function pockej() {
   return false;
 }
 
+// Načtený předem zůstane v paměti node a `node prohlizec_fronta.js --test` by pak neudělal nic (pre-push 2026-12-28: samotest bez výpisu).
+if (require.main !== module) delete require.cache[__filename];
 if (require.main !== module && !process.env.RUNAR_PROHLIZEC_MAM) {
   let text = '';
   try { text = fs.readFileSync(process.argv[1], 'utf8'); } catch (e) {}
