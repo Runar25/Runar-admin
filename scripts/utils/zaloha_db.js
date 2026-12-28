@@ -77,14 +77,22 @@ function hlasProvoz(kind, detail) {
     q("insert into public.ops_events (kind, detail) values ('" + kind + "', '" + JSON.stringify(detail).replace(/'/g, "''") + "'::jsonb) returning id");
   } catch (e) { log('ops_events (' + kind + ') nezapsáno: ' + String(e.message).slice(0, 150)); }
 }
-function heslo() {
+// 2026-12-28 (owner „pokračuj v hledání dalších děr a oprav je“): když soubor s heslem zmizel, záloha si potichu vyrobila nové a starší archivy by
+// nikdo neotevřel. Nové heslo smí vzniknout, jen když žádný archiv ještě není; a heslo musí otevřít aspoň jeden ze tří posledních archivů
+// (tři: jeden poškozený archiv nesmí zálohování zastavit). Jinak záloha selže nahlas (backup_fail → e-mail).
+function heslo(HESLO_ = HESLO, slozky = [CIL, DRIVE]) {
+  const HESLO = HESLO_, archivy = slozky.flatMap((d) => { try { return fs.readdirSync(d).filter((f) => /^runar-db-.*\.7z$/.test(f)).map((f) => path.join(d, f)); } catch (e) { return []; } })
+    .sort((a, b) => path.basename(b).localeCompare(path.basename(a)));
   if (!fs.existsSync(HESLO)) {
+    if (archivy.length) throw new Error('soubor s heslem záloh zmizel, archivy už jsou: nové heslo nezakládám, vrať původní do ' + path.basename(HESLO));
     fs.mkdirSync(path.dirname(HESLO), { recursive: true });
     fs.writeFileSync(HESLO, crypto.randomBytes(24).toString('base64url') + '\n', { mode: 0o600 });
     log('vytvořeno nové heslo záloh: ' + HESLO + ' — ULOŽ HO I JINAM (správce hesel), bez něj nejde zálohu otevřít');
   }
   const h = fs.readFileSync(HESLO, 'utf8').trim();
   if (h.length < 20) throw new Error('heslo záloh je podezřele krátké');
+  if (archivy.length && !archivy.slice(0, 3).some((a) => { try { sedmz.over(a, h); return true; } catch (e) { return false; } }))
+    throw new Error('heslo záloh neotevře žádný ze tří posledních archivů: změnil se soubor ' + path.basename(HESLO) + '?');
   return h;
 }
 function zabal(archiv, soubory, h) {
@@ -321,7 +329,48 @@ function nasazeniProtiRepu() {
     { encoding: 'utf8', timeout: 15 * 60 * 1000 });
   log('nasazené funkce × origin/main: ' + String((r.stdout || '') + (r.error ? r.error.message : '')).trim().split('\n').slice(-1)[0].slice(0, 200));
 }
+// Kdo hlídá hlídače (2026-12-28, owner „pokračuj v hledání dalších děr a oprav je“): všechna upozornění posílá ops-watch v cloudu e-mailem. Kdyby
+// přestal běžet nebo přestal chodit e-mail, neozvalo by se nic. ops-watch hlídá, že proběhla tahle záloha; záloha hlídá, že odešel jeho ranní
+// souhrn (06:00 UTC, v noci je starý ~21 h). E-mailem to říct nejde, proto soubor, který hook runar-oznameni.py ukáže každé session.
+const HLIDKA_SOUBOR = path.join(os.homedir(), '.claude', 'runar-lane', '_provoz.txt');
+function hlidkaZije(dotaz, ted, soubor) {
+  let kdy;
+  try { kdy = (dotaz("select max(created_at) as kdy from public.ops_events where kind = 'digest_sent'")[0] || {}).kdy || null; }
+  catch (e) { log('hlídání provozu neověřeno: ' + String(e.message).slice(0, 150)); return null; }   // DB nedostupná: selhala i záloha, tu ohlásí ops-watch
+  const h = kdy ? (ted - Date.parse(kdy)) / 3.6e6 : Infinity;
+  if (h <= 26) { fs.rmSync(soubor, { force: true }); return true; }
+  fs.mkdirSync(path.dirname(soubor), { recursive: true });
+  fs.writeFileSync(soubor, 'ranní souhrn provozu naposledy odešel ' + (kdy ? String(kdy).slice(0, 16) + ' UTC' : 'nikdy') + ' (zjištěno ' + new Date(ted).toISOString().slice(0, 16) + ')');
+  log('HLÍDÁNÍ PROVOZU MLČÍ: ' + fs.readFileSync(soubor, 'utf8'));
+  return false;
+}
+if (process.argv.includes('--test-heslo')) {
+  process.env.RUNAR_ZALOHA_TICHY_LOG = '1';
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'runar-heslo-')), hs = path.join(d, 'h.txt'), arch = path.join(d, 'a'), f = path.join(d, 'x.txt');
+  fs.mkdirSync(arch); fs.writeFileSync(f, 'x');
+  const zk = () => { try { return heslo(hs, [arch]); } catch (e) { return 'CHYBA ' + e.message; } };
+  const prvni = zk(), znovu = zk();
+  sedmz.zabal(path.join(arch, 'runar-db-2026-12-01.7z'), [f], prvni, 1);
+  const sArchivem = zk();
+  fs.writeFileSync(path.join(arch, 'runar-db-2026-12-02.7z'), 'poškozený'); const poskozeny = zk();
+  fs.writeFileSync(hs, 'jine-heslo-dlouhe-aspon-dvacet-znaku\n'); const jine = zk();
+  fs.unlinkSync(hs); const zmizel = zk(), nezalozil = !fs.existsSync(hs);
+  fs.rmSync(d, { recursive: true, force: true });
+  const ok = prvni.length >= 20 && !/^CHYBA/.test(prvni) && znovu === prvni && sArchivem === prvni && poskozeny === prvni && /^CHYBA heslo záloh neotevře/.test(jine) && /^CHYBA soubor s heslem záloh zmizel/.test(zmizel) && nezalozil;
+  console.log((ok ? 'OK    ' : 'FAIL  ') + 'heslo záloh: první se založí, zmizelé ani vyměněné zálohu nepustí, jeden poškozený archiv nevadí');
+  process.exit(ok ? 0 : 1);
+}
+if (process.argv.includes('--test-hlidka')) {
+  process.env.RUNAR_ZALOHA_TICHY_LOG = '1';
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'runar-hlidka-')), f = path.join(d, 'x', '_provoz.txt'), ted = Date.parse('2026-12-29T03:35:00Z');
+  const zk = (kdy) => [hlidkaZije(() => [{ kdy }], ted, f), fs.existsSync(f)].join('/');
+  const v = [zk('2026-12-28 06:00:12.09+00'), zk('2026-12-27 06:00:12.09+00'), [hlidkaZije(() => { throw new Error('zkouška'); }, ted, f), fs.existsSync(f)].join('/'), zk('2026-12-28 06:00:12.09+00'), zk(null)];
+  fs.rmSync(d, { recursive: true, force: true });
+  const ok = v.join(' ') === 'true/false false/true /true true/false false/true';
+  console.log((ok ? 'OK    ' : 'FAIL  ') + 'hlídání provozu mlčí: včerejší souhrn v pořádku, předvčerejší a žádný ohlásí, po nápravě hlášení zmizí · ' + v.join(' '));
+  process.exit(ok ? 0 : 1);
+}
 if (process.env.RUNAR_ZALOHA_TEST_DB_SELZE) main = async () => { throw new Error('test: záloha DB selhala'); };   // jen samotest kroku 7
-main().then(() => { if (!konverzace()) process.exitCode = 2; nasazeniProtiRepu(); })
+main().then(() => { if (!konverzace()) process.exitCode = 2; hlidkaZije(q, Date.now(), HLIDKA_SOUBOR); nasazeniProtiRepu(); })
   .catch((e) => { log('CHYBA: ' + e.message); hlasProvoz('backup_fail', { error: String(e.message).replace(/\S+@\S+/g, '[e-mail]').slice(0, 200) });
     konverzace(); nasazeniProtiRepu(); process.exit(1); });

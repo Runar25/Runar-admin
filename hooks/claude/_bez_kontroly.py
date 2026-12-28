@@ -25,6 +25,19 @@ def _jmeno(prikaz):
     return m.group(1) if m else '?'
 
 
+def provoz(hook, slozka):
+    """Hlídání provozu mlčí (soubor píše a maže noční scripts/utils/zaloha_db.js). Každá session to uslyší jednou za každé zjištění."""
+    sid = str(hook.get('session_id') or '').replace('/', '_').replace('\\', '_')
+    p = os.path.join(slozka, '_provoz.txt')
+    if not sid or not os.path.isfile(p): return ''
+    t = io.open(p, encoding='utf-8', errors='replace').read().strip()
+    v = os.path.join(slozka, sid + '.provoz')
+    if not t or (os.path.isfile(v) and io.open(v, encoding='utf-8').read() == t): return ''
+    io.open(v, 'w', encoding='utf-8').write(t)
+    return ('HLÍDÁNÍ PROVOZU MLČÍ — ' + t + '. Upozornění na výpadky teď nemusí chodit: CODE-tune zjistí proč (edge funkce ops-watch, pg_cron, Brevo) '
+            'a řekne to ownerovi; ostatní jen vědí.')
+
+
 def nove(hook, slozka):
     """Text pro session, nebo ''. Každé selhání ohlásí jednou."""
     sid = str(hook.get('session_id') or '').replace('/', '_').replace('\\', '_')

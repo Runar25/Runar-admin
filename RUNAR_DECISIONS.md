@@ -207,3 +207,12 @@
 - **Hranice:** kredit platí 93 dní od uplatnění a čtvrtá platba (kolem 2027-03-28) jde z karty → v půlce března 2027 rozhodnout, jestli Pro zůstane. Podmínky kódu známe jen z e-mailu. Noční záloha běží dál.
 - **Nosič:** připomínka v `docs/stav/CODE-web.md`; zálohy u Supabase ukáže `supabase backups list`.
 - Affected doc(s): `RUNAR_BACKLOG.md` (plán infrastruktury, krok 2), `docs/stav/CODE-web.md`; `RUNAR_PRICING.md` až po přepnutí.
+
+## 2026-12-28 (4) — Klíč nebo heslo do veřejného repa nejde commitnout; hlídání provozu a večerní nahrání appky mají vlastního hlídače
+
+- **Rozhodl:** owner 2026-12-28 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Nález:** v historii veřejného repa je od 2026-05-09 (`index.html`, 90206f3) tajný klíč Supabase. Neplatí: projekt má jediný tajný klíč, založený 2026-11-01, a je jiný. Kdy přesně starý skončil, z CLI zjistit nejde. Prověrka z 2026-10-10 tenhle tvar nehledala, prověrka z 2026-12-22 četla jen současné soubory.
+- **Co:** commit s klíčem (11 tvarů) nebo s hodnotou z `~/.claude/runar-*.txt` se zastaví, hodnota se nevypíše. Noční záloha ověří, že odešel ranní souhrn ops-watch; když ne, řekne to hook každé session (e-mail v tu chvíli nemusí chodit). Zmizelé nebo vyměněné heslo záloh zálohu zastaví nahlas, dřív si potichu vyrobila nové a staré archivy by nikdo neotevřel. Noční porovnání nasazení pozná i appku starší než verze z posledních 20:00.
+- **Hranice:** klíč rozdělený na kusy nebo v binárním souboru kontrola nepozná. Historie se nepřepisuje, mrtvý klíč nikomu neškodí.
+- **Nosič:** `scripts/verify_tajemstvi.js` (`hooks/pre-commit.py`, smoke), `hlidkaZije` a `heslo` ve `scripts/utils/zaloha_db.js`, `appka_vada` ve `scripts/utils/nasazene_vs_repo.py`, `hooks/claude/_bez_kontroly.py`; útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/eval/2026-12-22-bezpecnost/README.md`.

@@ -19,7 +19,7 @@
 
 | # | vrstva | závažnost | nález | stav |
 |---|---|---|---|---|
-| — | 1 tajemství | — | Žádný tajný klíč v repu. `sb_publishable_…` (config, balík promptu) je veřejný záměrně. `eyJ…` v `runar-app-icon.svg` je base64 metadata ikony, ne JWT — ověřit okem. | ✅ čisto, 1 k ověření |
+| — | 1 tajemství | — | Žádný tajný klíč v repu. `sb_publishable_…` (config, balík promptu) je veřejný záměrně. `eyJ…` v `runar-app-icon.svg` je base64 metadata ikony, ne JWT — ověřit okem. **Oprava 2026-12-28:** četly se jen současné soubory; v historii (2026-05-09, `index.html`) je starý tajný klíč Supabase, dnes neplatný. Hlídá `scripts/verify_tajemstvi.js`. | ✅ současné soubory čisté, klíč z historie neplatí |
 | — | 2 ochrany | — | 6 kontrol zeleně: `verify_mapa_ochran` (15 funkcí, 8 módů, 90 ochran v kódu i mapě), `verify_write_surface`, `verify_nic_pred_prihlasenim` (žádná práce před bránou identity), `verify_admin_emails`, `verify_edge_imports` (verze připnuté), `verify_bez_storage`. | ✅ |
 | — | 3 klient | — | Čtení se vykresluje přes `textContent` (runar-reading.js), ne innerHTML; jinde `escapeHtml` (úplný: & < > " '), deník explicitně escapuje (runar-journal.js:220). Model-output ani jméno nejdou do stránky neescapované. | ✅ |
 

@@ -282,8 +282,8 @@ def vady_minule(hook):
 
 def bez_kontroly(hook):
     try:
-        from _bez_kontroly import nove
-        return nove(hook, LANE_DIR)
+        from _bez_kontroly import nove, provoz
+        return '\n'.join(x for x in (nove(hook, LANE_DIR), provoz(hook, LANE_DIR)) if x)
     except Exception as e:
         return 'HLÍDAČ SELHAL — nejde přečíst, co proběhlo bez kontroly (' + repr(e)[:120] + '): oprav hooks/claude/_bez_kontroly.py'
 

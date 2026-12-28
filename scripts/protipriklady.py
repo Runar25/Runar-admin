@@ -360,6 +360,15 @@ PRIPADY = [
  # 2026-12-25 (CODE-tune, hlásil CODE-read): lane z příkladu v CLAUDE.md, ne z vlastního příkazu → musí padnout
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "        if b'\"type\":\"assistant\"' in radek and b'\"type\":\"tool_use\"' in radek:", "        if True:"),
  # 2026-11-25 (CODE-read): hlídač API — dva pokusy jedním příkazem a slova se známým účinkem musí zastavit
+ # 2026-12-28 (CODE-tune): klíč ve veřejném repu (skládaný z kusů, ať ho tenhle soubor sám nenese) · veřejný anon klíč projít musí
+ ('chyti', 'verify_tajemstvi.js', 'docs/projekt-mapa.md', 'append', '', 'sk-' + 'ant-api03-' + 'Ab3' * 12 + '\n'),
+ ('chyti', 'verify_tajemstvi.js', 'v2/runar-config.js', 'append', '', '// sb_' + 'secret_' + 'Ab3' * 12 + '\n'),
+ ('nesmi', 'verify_tajemstvi.js', 'docs/projekt-mapa.md', 'append', '', 'sb_publishable_' + 'Ab3' * 12 + '\n'),
+ # 2026-12-28 (CODE-tune): ops-watch přestal posílat a nikdo to neřekne · appku GitHub večer nenahrál a noční kontrola to nepozná
+ ('chyti', 'verify_samotesty.py', 'scripts/utils/zaloha_db.js', 'replace', "if (h <= 26) {", "if (h <= 260) {"),
+ ('chyti', 'verify_samotesty.py', 'scripts/utils/zaloha_db.js', 'replace', "if (archivy.length) throw", "if (false) throw"),
+ ('chyti', 'verify_samotesty.py', 'scripts/utils/nasazene_vs_repo.py', 'replace', "if ziva >= mela else", "if ziva >= mela - 1 else"),
+ ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "provoz(hook, LANE_DIR)) if x", "'') if x"),
  ('chyti', 'verify_samotesty.py', 'scripts/utils/zaloha_db.js', 'replace', "hlas('talks_backup', { ok: false", "hlas('talks_backup', { ok: true"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "for x in (bez_kontroly(hook), t) if x", "for x in (t,) if x"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/tree-guard.sh', 'replace', '[ "$ZRC" -ne 0 ]', '[ "$ZRC" -eq 77 ]'),

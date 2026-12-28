@@ -263,6 +263,14 @@ if is_src:
         print('[hook] check-is: bad IS literal in staged source -> commit blocked (fix or update BAD_PATTERNS).')
         sys.exit(1)
 
+# ── Tajný klíč do veřejného repa nesmí (CODE-tune 2026-12-28, owner „pokračuj v hledání dalších děr a oprav je“) ──
+# Zvlášť, ne přes rychle_kontroly: ty zastaví jen vadu v souboru, jehož příponu znají (.env ani .pem ne). Čte přesně to, co jde do commitu.
+if staged:
+    _r = subprocess.run(['node', os.path.join(REPO, 'scripts', 'verify_tajemstvi.js'), '--staged'], cwd=REPO, capture_output=True, text=True, encoding='utf-8')
+    if _r.returncode != 0:
+        print('[hook] commit zastaven — kontrola tajných klíčů:\n' + ((_r.stdout or '') + (_r.stderr or ''))[-1500:])
+        sys.exit(1)
+
 # ── Rychlé textové kontroly (CODE-tune 2026-10-14, domluveno s CODE-read) ──
 # Proč: 2026-10-12, -13 a -14 šel commit bez kontroly, která čte měněný soubor (㊽ ㊱ shodily pre-push, ㊸ prošel na server, 49db492
 # zablokoval push i CODE-read). Strom je sdílený → zastaví JEN vada na staged souboru; cizí vadu jen vypíše (chytí ji pre-push v čisté

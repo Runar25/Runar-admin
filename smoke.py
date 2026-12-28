@@ -1715,6 +1715,13 @@ r = _beh([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_sa
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'samotesty probehly').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
+# 2026-12-28 (CODE-tune): repo je veřejné; klíč nebo heslo v něm = FAIL. Commit ho zastaví hned (hooks/pre-commit.py), tohle je druhá brána.
+print('\n' + chr(0x32A6) + ' ŽÁDNÝ TAJNÝ KLÍČ V REPU (verify_tajemstvi.js)')
+for _arg in ([], ['--test']):
+    r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_tajemstvi.js')] + _arg, capture_output=True, text=True, encoding='utf-8')
+    radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+    check((radky[-1] if radky else 'kontrola tajnych klicu probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
 # ── Výsledek ─────────────────────────────────────────────────
 print()
 print('══════════════════════════════════════════')

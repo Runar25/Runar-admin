@@ -11,7 +11,7 @@
 # --provoz (2026-10-22, DECISIONS 2026-10-22 (11) bod 3): z noční zálohy (scripts/utils/zaloha_db.js) — do 2026-12-20 jen v pondělí, teď každou noc, úloha deploy_drift
 # v registru BEHY (supabase/functions/_shared/ops_souhrn.ts) — rozdíl nebo neozvání do 8 dní ohlásí hlídání provozu. Proti origin/main,
 # ne HEAD: v produkci má být to, co je pushnuté; lokální HEAD sdíleného stromu může být pozadu i napřed.
-import json, os, subprocess, sys, tempfile, shutil
+import datetime, json, os, re, subprocess, sys, tempfile, shutil, time, urllib.request
 
 R = (os.environ.get('RUNAR_ROOT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
 REF = 'pmitxjvkeovijreepror'
@@ -26,7 +26,54 @@ def head(rel):
     return r.stdout.replace(b'\r\n', b'\n') if r.returncode == 0 else None
 
 
+# Appka (2026-12-28, owner „pokračuj v hledání dalších děr a oprav je“): nahrává ji GitHub denně ve 20:00 UTC. Když běh spadne, GitHub pošle
+# e-mail; když ho vůbec nespustí (u plánovaných běhů se to stává), nepřijde nic a lidem zůstane stará verze. V produkci smí být novější verze
+# než ta z posledních 20:00 (oprava s [ihned:]), starší nikdy. Číslo verze zvedá pre-commit u každé změny v2/.
+def appka_vada(ziva, mela):
+    if ziva is None or mela is None: return 'APPKA verze nezjištěna (živá %s, z gitu %s)' % (ziva, mela)
+    return None if ziva >= mela else 'APPKA živá je v%d, ve 20:00 měla jít ven v%d — podívej se na běh „Appka na Cloudflare“ na GitHubu' % (ziva, mela)
+
+
+def posledni_vecer(ted):
+    v = ted.replace(hour=20, minute=0, second=0, microsecond=0)
+    return v if ted >= v + datetime.timedelta(hours=2) else v - datetime.timedelta(days=1)   # 2 h na zpoždění běhu
+
+
+def verze(text):
+    m = re.search(r"CACHE = 'runar-v(\d+)'", text or '')
+    return int(m.group(1)) if m else None
+
+
+def appka():
+    v = posledni_vecer(datetime.datetime.now(datetime.timezone.utc))
+    # reflog = kdy commit skutečně odešel na server; datum commitu může být o hodiny starší
+    r = subprocess.run(['git', '-C', R, 'show', 'origin/main@{%s +0000}:v2/sw.js' % v.strftime('%Y-%m-%d %H:%M:%S')], capture_output=True, text=True, encoding='utf-8')
+    ziva = None
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request('https://app.therunekeeper.com/sw.js', headers={'User-Agent': 'appka-nasad'}), timeout=20) as o:
+                ziva = verze(o.read().decode('utf-8')); break
+        except Exception:
+            time.sleep(5)
+    return appka_vada(ziva, verze(r.stdout)), ziva
+
+
+def _test():
+    D = lambda s: datetime.datetime.strptime(s, '%Y-%m-%d %H:%M')
+    zle = [n for n, p in {
+        'v noci platí včerejší večer': posledni_vecer(D('2026-12-29 03:35')) == D('2026-12-28 20:00'),
+        've 21:00 ještě včerejší': posledni_vecer(D('2026-12-28 21:00')) == D('2026-12-27 20:00'),
+        've 22:00 už dnešní': posledni_vecer(D('2026-12-28 22:00')) == D('2026-12-28 20:00'),
+        'starší verze je vada': 'v1006' in (appka_vada(1006, 1007) or ''),
+        'stejná a novější ne': appka_vada(1007, 1007) is None and appka_vada(1008, 1007) is None,
+        'nezjištěná není v pořádku': bool(appka_vada(None, 1007)) and bool(appka_vada(1007, None)),
+        'číslo ze sw.js': verze(open(R + '/v2/sw.js', encoding='utf-8').read()) is not None}.items() if not p]
+    print(('FAIL  nasazene_vs_repo --test: ' + ' · '.join(zle)) if zle else 'OK    nasazene_vs_repo --test: appka, kterou GitHub večer nenahrál, se pozná (7 případů)')
+    return 1 if zle else 0
+
+
 def main():
+    if '--test' in sys.argv: return _test()
     if PROVOZ:
         subprocess.run(['git', '-C', R, 'fetch', '-q', 'origin'], capture_output=True)
     out = subprocess.run('"' + SUPABASE + '" functions list --project-ref ' + REF + ' -o json', shell=True, capture_output=True, text=True, encoding='utf-8')
@@ -75,10 +122,14 @@ def main():
                 ok.append(fn + ' v' + str(ver))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    if PROVOZ or not [a for a in sys.argv[1:] if not a.startswith('--')]:
+        vada, ziva = appka()
+        if vada: nalezy.append(vada)
+        else: print('appka: živá v%d, nejmíň to, co mělo jít ven naposledy ve 20:00' % ziva)
     for n in nalezy:
         print(n)
     if PROVOZ:
-        jmena = sorted(set(n.split()[1] for n in nalezy if len(n.split()) > 1))
+        jmena = sorted(set('app' if n.startswith('APPKA') else n.split()[1] for n in nalezy if len(n.split()) > 1))
         provoz({'ok': not nalezy, 'functions': len(ok), 'rozdily': jmena} if not nalezy
                else {'ok': False, 'rozdily': jmena, 'chyba': 'Deployed ≠ repo: ' + ', '.join(jmena)})
     print(('OK    ' if not nalezy else 'POZOR ') + 'nasazené = ' + STROM + ': ' + str(len(ok)) + ' funkcí' + (' (' + ', '.join(ok) + ')' if ok else '')
