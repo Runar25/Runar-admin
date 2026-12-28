@@ -3,6 +3,7 @@ name: soubory-do-schranky
 description: ke každému souboru, který ownerovi ukazuju, dát jedním klikem kopírování do schránky
 metadata:
   type: feedback
+spoust_zprava: (?i)gemini|schr[aá]nk|zkop[ií]r
 ---
 
 Owner 2026-12-28: soubory, které mu ukazuju, chce zkopírovat do schránky jedním klikem.
