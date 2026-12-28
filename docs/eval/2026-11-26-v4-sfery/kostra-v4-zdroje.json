@@ -3712,6 +3712,22 @@
      "cizí"
     ]
    }
+  },
+  "H277": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353, k čtení #253.",
+   "otazka": "Whether the definitions or a skipped check is at fault he asks; that the reading is analysed first is said as an instruction.",
+   "vyklad": "Decision: before the sentences, say what the reading gives the reader and where they recognise themselves; sentence 2 of #253 is good, 3 and 4 are weak.",
+   "vaha": "decision",
+   "jednorazove": "drží to kontrola zdroje.js --check (řádek Says:) a navržené řádky karty single",
+   "puvod": {
+    "otisk": "b3143a10cc26",
+    "kde": [
+     "2026-12-28 13:22 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

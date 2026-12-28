@@ -1036,3 +1036,21 @@ Opraveno: pokyn slepého čtenáře (část A, věta 2); `zdroje.js --check` vyp
 > No definition of the rune inside a reading. A reading shows the rune's force through its image and says how such a thing goes in a life. The rune is never a thing or an actor in it, and its name need not be there. What the rune means in general, its history or its poems live in the rune entry as a source for the writer, never as a sentence of the reading. *Allowed:* A sentence that says how such a thing goes in a life without naming the rune.
 
 Slepý čtenář a podagenti: podagent dostává ownerovu poslední zprávu (v přepisu jako `queued_command`). Obsahuje-li hodnocený text nebo rozbor, čtenář není slepý; ověřit v přepisu podagenta.
+
+## 65. Napřed co má čtení říct, potom věty (2026-12-28, H277)
+
+Můj rozbor vznikl před otevřením rozhovoru s Gemini (https://share.gemini.google/RVxMCH8usqNN).
+
+**Čtení říká** (sféra 1, napětí 3.1a): provizorní obchvat zdomácní; potíž se obchází, až vypadá jako normální stav. Člověk se pozná ve chvíli, kdy to na sobě uslyší. Podívat se i jít dál je jeho volba, bez výčitky a bez rady. Úkol vět: 1 chvíle, kterou znám · 2 tak to chodí · 3 co se z toho stalo · 4 co moje.
+
+**Kde je chyba:** definice 89–92 říkají tvar věty, ne co z ní čtenář má. Řádky, které to říkají (3 — cost, where a person finds themselves H234), jsou 🔶, takže je pisatel nedostal; a schválené *dynamics, cost* (`kostra/runar.md`) jsem proti větě 3 se skvrnou nezkontroloval. Rozbor H234 jsem před psaním neudělal.
+
+**Gemini** (nezávisle): stejné jádro (*provizorium, které se zabydlí*); věta 3 bez sázky, věta 4 zpět k rekvizitě, #253 neschvalovat; do 91 doplnit, že posun odkrývá dosah téhož problému, do 92, že otázka nemíří na předmět ani na chybu; záměr čtení jako povinný krok. Kde se lišíme: jeho *co teď člověk udělá* u věty 4 hrozí radou. Můj první pokus (*What would it take to open that hatch?*) se k rekvizitě vracel stejně; přepsáno před ukázáním.
+
+**Audit všech definic od Gemini (týž rozhovor), neověřeno, k prověření po tomhle čtení:** stáří řádků core (chybí H267) · name of a sphere × 🔶 řádek single · *forces* v image a v definici 91 po H269 · *impersonal* × T21 · tvar *Kenaz shows how* jako hraniční · napětí 3.1a/b a 3.2 nepojmenovávají ztrátu obou stran · islandské obrazy K27, K49, K51 prozrazují větu 3 · light/fire v #196 a #198 · K21 a K62 bez napětí.
+
+**Kontrola:** `zdroje.js --check` u jednoho čtení vyžaduje řádek `Says:` a vypisuje všechny nepotvrzené řádky karty.
+
+**Slepí čtenáři:** #254: všechny věty PASS; výtka: mezi větou 1 a 3 neuplyne čas (*Then* zní jako za vteřinu), a odhad věty 3 byl neplatný (čtenář viděl celý soubor). #255 (věta 3 *One day a guest looks up…*), nový čtenář, odhad psaný před druhým souborem: *A few evenings later you step round the bowl…* (jistota 2 z 5), tedy neprozrazeno; všechny čtyři PASS, na hraně věta 4 (*what else* scéna sama nezodpoví; to je ale záměr čtení: míří k čtenářovu domovu).
+
+**Jedenáct čtení appky přečtených znovu** (ranní změna pevného pokynu je udělala nepřečtenými; záznam `knihovna/vety-zkouska.json`): věta 3 9 × PASS, 2 × REWRITE (bota *on the palm* E4, poleno *Someone lays it on* E2/E4). Ostatní nálezy, neopraveno: věta 2 u vrcholu prozrazuje větu 3 (obě varianty) · *the hand* v otázce u hrnku E4 · ✦ opakuje obraz u boty, hrnku, vrcholu, tužky, dřeva a polena (V5). Varianty *Kenaz shows how…* čtenář neoznačil (k otázce 101).

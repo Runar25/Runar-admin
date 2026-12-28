@@ -6,98 +6,103 @@
    "veta": "You sit down on a stone, tip the boot, and a little sand runs out.",
    "kamera": "chodec si sedne na kámen, nakloní botu, vysype se trocha písku",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, celé čtení); věty 1 a 3 bez chyby",
-   "datum": "2026-12-23",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   },
   "Kenaz|bota|0": {
    "otisk": "68efeb46046b",
    "veta": "The boot comes off, and on the palm lies one grain of sand.",
    "kamera": "zutá bota a zrnko písku na dlani",
-   "verdikt": "projde",
-   "ctenar": "slepý podagent, 1. kolo",
-   "datum": "2026-12-11"
+   "verdikt": "přepsat",
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc",
+   "nalez": "E4 „on the palm“: předtím není ruka ani člověk, čte se jako překlad",
+   "ceka": "owner: věta zůstává v appce, dokud nerozhodne (otázka 106)"
   },
   "Kenaz|hrnek|0": {
    "otisk": "7a8bb4f12c0f",
    "veta": "The tea in it is still warm, and not a drop has leaked.",
    "kamera": "z hrnku s prasklinou se kouří čaj, stůl pod ním je suchý",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, celé čtení); věty 1 a 3 bez chyby",
-   "datum": "2026-12-23",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   },
   "Kenaz|vrchol|0": {
    "otisk": "771f21adab2f",
    "veta": "At the edge of its light a narrow path turns off, and whoever holds the torch says nothing.",
    "kamera": "na kraji světla odbočuje úzká cesta, nosič pochodně mlčí",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, celé čtení); věty 1 a 3 bez chyby",
-   "datum": "2026-12-23",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   },
   "Kenaz|lzice|0": {
    "otisk": "8dd8538d941e",
    "veta": "There is a knot right where the handle was meant to go.",
    "kamera": "rozdělaná lžíce, nůž stojí, v místě násady je suk",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, celé čtení); věty 1 a 3 bez chyby",
-   "datum": "2026-12-23",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   },
   "Kenaz|tuzka|0": {
    "otisk": "be245692ce4a",
    "veta": "The hand presses harder; the line stands out, and the paper gives under the point.",
    "kamera": "ruka přitlačí, čára ztmavne, papír se pod hrotem prohne nebo protrhne",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, celé čtení); věty 1 a 3 bez chyby",
-   "datum": "2026-12-23",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   },
   "Kenaz|konvice|0": {
    "otisk": "88a60612d1fb",
    "veta": "The chair is pushed back, the whistle dies, and half a sentence stays on the page.",
    "kamera": "odsunutá židle, konvice utichne, stránka s půlkou věty",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1), změna pokynu H233",
-   "datum": "2026-12-22",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   },
   "Kenaz|ohen|0": {
    "otisk": "964e2213e0e9",
    "veta": "They look at the driftwood at the edge of the light, and nobody gets up.",
    "kamera": "tváře otočené k dřevu na kraji světla, nikdo se nehne",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, věta 3 za větou 1), změna pokynu H233",
-   "datum": "2026-12-22",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   },
   "Kenaz|drevo|0": {
    "otisk": "d2bdd7e4e459",
    "veta": "Slowly the light draws in, until it reaches only those who stayed.",
    "kamera": "kruh světla se zmenšuje k těm, kdo u ohně zůstali",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, celé čtení); věty 1 a 3 bez chyby",
-   "datum": "2026-12-23",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   },
   "Kenaz|poleno|0": {
    "otisk": "dfec4f896119",
    "veta": "Someone lays it on; it hisses, and the flames draw back.",
    "kamera": "ruka přiloží mokré poleno, zasyčí a plameny ustoupí",
-   "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, celé čtení); věty 1 a 3 bez chyby",
-   "datum": "2026-12-23",
-   "pokyn": "d8a10769e03e"
+   "verdikt": "přepsat",
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc",
+   "nalez": "E2/E4 „Someone lays it on“: „it“ padá na „help“ z věty 2 a „lays it on“ zní jako idiom přehánět",
+   "ceka": "owner: věta zůstává v appce, dokud nerozhodne (otázka 106)"
   },
   "Kenaz|plamen|0": {
    "otisk": "771cf898a4f9",
    "veta": "The second wick catches, and a draught from the door bends both flames.",
    "kamera": "druhý knot chytí, průvan ode dveří ohne oba plameny",
    "verdikt": "projde",
-   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md (část A, celé čtení); věty 1 a 3 bez chyby",
-   "datum": "2026-12-23",
-   "pokyn": "d8a10769e03e"
+   "ctenar": "slepý podagent, pevný pokyn docs/slepy-ctenar.md z 2026-12-28 (část A, celé čtení)",
+   "datum": "2026-12-28",
+   "pokyn": "375caa8b43cc"
   }
  }
 }
