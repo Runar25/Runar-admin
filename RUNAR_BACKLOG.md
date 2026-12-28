@@ -8,6 +8,7 @@
 
 ## Čtení a islandština — co zbývá (prompt prakticky hotový, owner 2026-10-12)
 
+- [ ] **Obraz s tužkou (K51): islandská věta říká něco navíc** — EN *The pencil barely leaves a line on the paper.* × IS *Blýantsstrikið sést varla og pappírinn er þunnur.* („papír je tenký“ v angličtině není). Našel Gemini, ověřeno v `v2/runar-character.js` 2026-12-28. Opravit s nejbližší úpravou obrazů v appce (CODE-v4).
 - **Pokyn slepého čtenáře, část A, neodpovídá definicím čtyř vět** (CODE-v4 2026-12-28): `docs/slepy-ctenar.md` říká *S2 names the rune*, ale jméno runy být nemusí (H235, H273) a věta 4 má vyrůstat z věty 3 a mít dvě poctivé odpovědi. Srovnat spolu s novým slepým čtením vět v appce (otisk pokynu hlídá `verify_obrazy_navrh.js`).
 - [ ] **Čtyři nová čtení s možnou vadou (kontrola 23 anglických čtení 2026-12-26, owner *„zapsat do backlog“*; CODE-v4).** Nález soudce, ne potvrzená vada.
   - Detail navíc (VD23): d94cfaec Hagalaz „the roots still hold the bank“ (kořeny v obrazu nejsou) · 06b9f733 Fehu „A loose knot sits at the edge of a new net“.
