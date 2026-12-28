@@ -20,7 +20,7 @@
 #   python -X utf8 scripts/utils/commit_vlastni.py zahod <lane>
 #   python -X utf8 scripts/utils/commit_vlastni.py --test                         (dočasné repo, ověří všechny stavy níž)
 # Push zůstává na tobě (git push hned po commitu, CLAUDE.md §7).
-import io, os, sys, json, shutil, subprocess, tempfile
+import io, os, sys, json, shutil, subprocess, tempfile, threading, time
 
 NL_ = chr(10)
 _CETL = {}   # cesta -> obsah, jak ho cti()/zapis() naposled viděly (kontrola zastaralého čtení v zapis())
@@ -34,6 +34,19 @@ def git(args, cwd, env=None, inp=None, check=True):
     if check and p.returncode != 0:
         raise SystemExit('❌ git ' + ' '.join(args) + ': ' + (p.stderr or p.stdout).decode('utf8', 'replace')[-500:])
     return p
+
+def srovnej_index(soubory, R, cekej=30):
+    # 2026-12-28 (CODE-tune): jiná session držela .git/index.lock přesně ve chvíli po mém commitu. Commit prošel, index zůstal starý a příští
+    # holý commit kohokoli by moji změnu potichu vrátil (66ec977, srovnáno ručně). Zámek trvá zlomky vteřiny, proto se opakuje.
+    konec = time.time() + cekej
+    while True:
+        p = git(['reset', '-q', '--'] + soubory, R, check=False)
+        chyba = (p.stderr or b'').decode('utf8', 'replace')
+        if p.returncode == 0: return True
+        if 'index.lock' not in chyba or time.time() > konec:
+            print('⚠ COMMIT PROŠEL, ale index zůstal starý (' + chyba.strip()[:160] + '). Hned pusť: git reset -q -- ' + ' '.join(soubory))
+            return False
+        time.sleep(0.3)
 
 def _rel(R, path):
     return os.path.relpath(os.path.abspath(os.path.join(R, path)), R).replace(os.sep, '/')
@@ -155,11 +168,13 @@ def commit(lane, msgfile, R=None):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     zm = [x for x in git(['diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD'], R).stdout.decode().splitlines() if x]
-    git(['reset', '-q', '--'] + zm, R)   # skutečný index = nový HEAD (i soubory, které přidal hook, např. sw.js)
+    # skutečný index = nový HEAD (i soubory, které přidal hook, např. sw.js); + mé cesty, kdyby mezitím commitnul někdo další
+    srovnano = srovnej_index(sorted(set(zm) | set(res)), R)
     shutil.rmtree(d, ignore_errors=True)
     h = git(['log', '-1', '--format=%h %an %s'], R).stdout.decode().strip()
     cizi = git(['diff', '--stat', '--'] + paths, R).stdout.decode().strip()
     print('✅ ' + h + NL_ + '   soubory: ' + ', '.join(zm) + NL_ + ('   ve stromě zůstává cizí necommitnuté:' + NL_ + cizi if cizi else '   cizí necommitnuté v nich nic'))
+    if not srovnano: raise SystemExit(3)
 
 def _test():
     R = tempfile.mkdtemp(prefix='vlastni_test_'); ok = []
@@ -205,6 +220,11 @@ def _test():
         s = cti('a.md', R); zapis('a.md', s + 'M3\n', 'T', R); sh('add', 'a.md'); git(['-c', 'user.name=cizi', 'commit', '-q', '-m', 'cizi2', '--', 'a.md'], R)
         h1 = sh('rev-parse', 'HEAD').stdout; commit('T', msg, R)
         check(sh('rev-parse', 'HEAD').stdout == h1 and not _load(_store(R, 'T')), 'moje změny už v HEAD: žádný prázdný commit, záznamy zahozeny')
+        # 4b) zámek indexu od jiné session ve chvíli po commitu (2026-12-28): počká a srovná; natrvalo zamčený ohlásí
+        zamek = os.path.join(R, '.git', 'index.lock'); s = cti('c.md', R); zapis('c.md', s.replace('R\n', 'R1\n'), 'T', R)
+        io.open(zamek, 'w').close(); threading.Timer(1.2, lambda: os.remove(zamek)).start(); commit('T', msg, R)
+        check(sh('diff', '--cached', '--name-only').stdout.decode().strip() == '' and 'R1' in head('c.md'), 'zamčený index: commit počká a srovná ho')
+        io.open(zamek, 'w').close(); check(srovnej_index(['c.md'], R, 0.5) is False, 'index zamčený natrvalo: ohlásí to, netváří se hotově'); os.remove(zamek)
         # 5) pridej: nový soubor od jiného nástroje projde celý, trackovaný odmítne
         wt('w.md', 'od Write' + NL_); pridej('w.md', 'T', R); commit('T', msg, R)
         check(head('w.md') == 'od Write' + NL_, 'pridej: nový soubor od jiného nástroje commitnut celý')
