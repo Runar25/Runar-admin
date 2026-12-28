@@ -78,6 +78,8 @@
 // VLASTNÍ .vt .vt-lepi .vt-hraje .vt-p .vt-p1 .vt-p2 .vt-p3 .vt-p4 .vt-p5 .vt-p6 .vt-p7 .vt-p8 .vt-p9 .vt-norns .vt-kriz .vt-horseshoe .vt-yggdrasil .vt-misto — tvar výkladu nad textem, za hlasu přilepený a zmenšený se svítícím kamenem a místem (varianta D, owner 2026-12-19, hlášení 7a9be37d); rozmístění jako sloty tahu, žádná komponenta tvar nenese
 // VLASTNÍ .uvod .u-foto .u-jmeno .u-zbytek .u-runa .u-hned — úvodní obrazovka (owner T-17, T-22): třídy na <html>, jen pořadí, v jakém se appka odkryje
 // VLASTNÍ .u-mluvi .u-slovo — věta, kterou Rúnar „říká“ po slovech; jen během úvodu, pak zmizí z DOM
+// VLASTNÍ .coll-otisk .coll-let — otisky staré obrazovky a letící kámen Kolekce (2026-12-28, T-36): jen kresba během letu, pak zmizí z DOM
+// VLASTNÍ .doma — kámen v mřížce krátce zasvítí po návratu z otevřené runy (tamtéž)
 //
 // PRAVIDLA, KTERÁ KONTROLA HLÍDÁ:
 //   A) každá třída z tabulky v runar-reader.css existuje (soupis nehnije)

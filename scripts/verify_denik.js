@@ -1,4 +1,4 @@
-// verify_denik.js — deník ve skutečném prohlížeči: jeden seznam, výběr, otevřený záznam, poznámky k runě dne, limit Rune Seekera.
+// verify_denik.js — deník ve skutečném prohlížeči: jeden seznam, výběr, otevřený záznam, poznámky k runě dne i ke čtení, limit Rune Seekera.
 //
 // Proč (DECISIONS 2026-12-26 (4)): deník spojil dvě tabulky do jednoho seznamu a otevřený záznam ho na telefonu nahradí. Co by se rozbilo
 // potichu: rozepsaná poznámka zmizí při ‹ BACK nebo překreslení, po ‹ BACK člověk začíná zase nahoře, Rune Seeker uvidí víc (nebo se mu
@@ -24,15 +24,16 @@ const DB = `(() => {
   const den = (n) => { const d = new Date(Date.now() - n * 864e5), z = (x) => String(x).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
   const TEXT = 'The kettle whistles, but the page on the table is only half written. Two things can matter at once.';
   const cti = []; for (let i = 0; i < 12; i++) cti.push(i % 2
-    ? { id: 'r' + i, rune_name: 'NORNS', lang: 'en', short_text: 'ᚲ KENAZ · ᛃ JERA · ᚷ GEBO', deep_text: TEXT, area: 'spread', aol: 'Family & Home', drawn_at: den(i * 2 + 1) + 'T10:00:00Z' }
-    : { id: 'r' + i, rune_name: RUNES[i].n, lang: 'en', short_text: TEXT, deep_text: '', area: 'Career & Creativity', drawn_at: den(i * 2 + 1) + 'T10:00:00Z' });
+    ? { id: 'r' + i, rune_name: 'NORNS', lang: 'en', short_text: 'ᚲ KENAZ · ᛃ JERA · ᚷ GEBO', deep_text: TEXT, area: 'spread', aol: 'Family & Home', note: null, note_later: null, drawn_at: den(i * 2 + 1) + 'T10:00:00Z' }
+    : { id: 'r' + i, rune_name: RUNES[i].n, lang: 'en', short_text: TEXT, deep_text: '', area: 'Career & Creativity', note: null, note_later: null, drawn_at: den(i * 2 + 1) + 'T10:00:00Z' });
   const dny = []; for (let i = 0; i < 30; i++) dny.push({ den: den(i), rune: 'Isa', lang: 'en', text: 'Day ' + i + ' is still.', note: null, note_later: null, created_at: den(i) + 'T07:00:00Z' });
   window.__db = { readings: cti, rune_day: dny }; window.__dotazy = []; window.__zapisy = []; window.__zapisChyba = false;
   sb.from = function (tab) {
     const q = { tab, eq: {}, limit: 0, head: false, upd: null, ceka: window.__ceka || 20 }; window.__dotazy.push(q);
-    const p = { select(s, o) { q.head = !!(o && o.head); return p; }, eq(k, v) { q.eq[k] = v; return p; }, or(v) { q.or = v; return p; }, order() { return p; }, limit(n) { q.limit = n; return p; }, update(v) { q.upd = v; return p; },
+    const p = { select(s, o) { q.sel = s || ''; q.head = !!(o && o.head); return p; }, eq(k, v) { q.eq[k] = v; return p; }, or(v) { q.or = v; return p; }, order() { return p; }, limit(n) { q.limit = n; return p; }, update(v) { q.upd = v; return p; },
       then(ok, ne) { return new Promise((r) => setTimeout(r, q.ceka)).then(() => {
-        if (q.upd) { if (window.__zapisChyba) return { error: { message: 'x' } }; if (tab !== 'rune_day') return { error: null }; window.__zapisy.push(q); Object.assign(window.__db[tab].find((d) => d.den === q.eq.den), q.upd); return { error: null }; }
+        if (q.upd) { if (window.__zapisChyba) return { error: { message: 'x' } }; if (!window.__db[tab]) return { error: null }; window.__zapisy.push(q); const rad = window.__zapisNic ? null : window.__db[tab].find((d) => tab === 'readings' ? d.id === q.eq.id : d.den === q.eq.den); if (rad) Object.assign(rad, q.upd); return { data: q.sel ? (rad ? [{}] : []) : null, error: null }; }
+        if (window.__bezSloupcu && tab === 'readings' && /\bnote\b/.test(q.sel)) return { data: null, error: { code: '42703', message: 'column readings.note does not exist' } };
         const v = q.eq.user_id === 'denik' ? (window.__db[tab] || []) : []; return q.head ? { count: v.length, error: null } : { data: JSON.parse(JSON.stringify(q.limit ? v.slice(0, q.limit) : v)), error: null }; }).then(ok, ne); } };
     return p; };
   syncFreeBalance = fetchUserProfile = _loadServerLastImage = async function () {}; _rodSmi = function () { return false; }; window.__den = true; _rodVidet = function () { return !!currentUser && window.__den; };
@@ -111,24 +112,34 @@ const DB = `(() => {
 
     poj.krok('poznámky');
     const dnes = await ev('_rodDnes()'), vcera = await ev(`_rodJ.rows.find((d) => String(d.den) < _rodDnes()).den`);
-    await ev(`otevriZaznam('d${dnes}'); 1`); rekni(await vidim('#rodn-' + dnes) && !await vidim('#rodl-' + dnes), 'u dneška je jen poznámka, bez LOOKING BACK');
-    await ev(`otevriZaznam('d${vcera}'); 1`); rekni(await vidim('#rodn-' + vcera) && await vidim('#rodl-' + vcera), 'u dne před dneškem je i LOOKING BACK');
+    await ev(`otevriZaznam('d${dnes}'); 1`); rekni(await vidim('#jn-d' + dnes) && !await vidim('#jl-d' + dnes), 'u dneška je jen poznámka, bez LOOKING BACK');
+    await ev(`otevriZaznam('d${vcera}'); 1`); rekni(await vidim('#jn-d' + vcera) && await vidim('#jl-d' + vcera), 'u dne před dneškem je i LOOKING BACK');
     const pis = (i, co) => ev(`(() => { const e = document.getElementById('${i}'); e.value = ${JSON.stringify(co)}; e.dispatchEvent(new Event('input', { bubbles: true })); return 1; })()`);
     const pole = (i) => ev(`(document.getElementById('${i}') || {}).value`);
-    await pis('rodn-' + vcera, 'half a thought'); await pis('rodl-' + vcera, 'later on');
+    await pis('jn-d' + vcera, 'half a thought'); await pis('jl-d' + vcera, 'later on');
     await klik('#nav-back'); await ev(`otevriZaznam('d${dnes}'); otevriZaznam('d${vcera}'); 1`);
-    const vys = (i) => ev(`document.getElementById('${i}').offsetHeight`), v0 = await vys('rodl-' + vcera); await pis('rodl-' + vcera, 'one\ntwo\nthree'); const v3 = await vys('rodl-' + vcera); await pis('rodl-' + vcera, 'later on');
-    rekni(v0 < 50 && v3 > v0 + 40 && await vys('rodl-' + vcera) === v0, 'pole poznámky má jeden řádek a roste s textem', [v0, v3].join());
-    rekni(await pole('rodn-' + vcera) === 'half a thought' && await pole('rodl-' + vcera) === 'later on', 'rozepsaná poznámka přežije ‹ BACK i jiný záznam', await pole('rodn-' + vcera));
+    const vys = (i) => ev(`document.getElementById('${i}').offsetHeight`), v0 = await vys('jl-d' + vcera); await pis('jl-d' + vcera, 'one\ntwo\nthree'); const v3 = await vys('jl-d' + vcera); await pis('jl-d' + vcera, 'later on');
+    rekni(v0 < 50 && v3 > v0 + 40 && await vys('jl-d' + vcera) === v0, 'pole poznámky má jeden řádek a roste s textem', [v0, v3].join());
+    rekni(await pole('jn-d' + vcera) === 'half a thought' && await pole('jl-d' + vcera) === 'later on', 'rozepsaná poznámka přežije ‹ BACK i jiný záznam', await pole('jn-d' + vcera));
     await ev("setLang('is'); setLang('en'); 1"); await ev('loadJournal()'); await ev("showAppTab('reading'); showAppTab('journal'); 1"); await sleep(250);
-    if (!await vidim('#rodn-' + vcera)) await ev(`otevriZaznam('d${vcera}'); 1`);
-    rekni(await pole('rodn-' + vcera) === 'half a thought', 'rozepsaná poznámka přežije jazyk, nové načtení i odchod na jinou obrazovku', await pole('rodn-' + vcera));
-    await ev('window.__zapisChyba = true; 1'); await ev(`rodDenikUloz('${vcera}')`);
-    rekni(await pole('rodn-' + vcera) === 'half a thought' && await ev(`!!_rodJ.rozepsane['${vcera}'].note`), 'když uložení selže, text v poli zůstane');
-    await ev('window.__zapisChyba = false; 1'); await ev(`rodDenikUloz('${vcera}')`);
+    if (!await vidim('#jn-d' + vcera)) await ev(`otevriZaznam('d${vcera}'); 1`);
+    rekni(await pole('jn-d' + vcera) === 'half a thought', 'rozepsaná poznámka přežije jazyk, nové načtení i odchod na jinou obrazovku', await pole('jn-d' + vcera));
+    await ev('window.__zapisChyba = true; 1'); await ev(`denikUloz('d${vcera}')`);
+    rekni(await pole('jn-d' + vcera) === 'half a thought' && await ev(`!!_jRozepsane['d${vcera}'].note`), 'když uložení selže, text v poli zůstane');
+    await ev('window.__zapisChyba = false; 1'); await ev(`denikUloz('d${vcera}')`);
     const z = await ev(`JSON.stringify(window.__zapisy.map((q) => [q.tab, q.eq, q.upd]))`);
     rekni(z === JSON.stringify([['rune_day', { user_id: 'denik', den: vcera }, { note: 'half a thought', note_later: 'later on' }]]), 'uloží se jen note a note_later toho dne a toho účtu', z);
     await klik('#nav-back'); rekni(await ev(`document.querySelector('.j-row[data-k="d${vcera}"] .j-mine').textContent`) === '“half a thought”', 'uložená poznámka je hned v seznamu místo věty');
+    // Poznámka ke čtení (2026-12-28, T-35): táž pole, jiná tabulka; databáze bez sloupců pole neukáže a deník se načte celý
+    await ev("window.__zapisy = []; otevriZaznam('cr0'); 1"); await pis('jn-cr0', 'to the reading'); await pis('jl-cr0', 'years on');
+    await ev('window.__zapisNic = true; 1'); await ev("denikUloz('cr0')"); const nic = [await ev('window.__db.readings[0].note'), await ev(`!!_jRozepsane.cr0.note`), await pole('jn-cr0')].join();
+    await ev('window.__zapisNic = false; window.__zapisy = []; 1'); await ev("denikUloz('cr0')");
+    const zc = await ev(`JSON.stringify(window.__zapisy.map((q) => [q.tab, q.eq, q.upd]))`); await klik('#nav-back');
+    rekni(zc === JSON.stringify([['readings', { user_id: 'denik', id: 'r0' }, { note: 'to the reading', note_later: 'years on' }]]) && await ev(`document.querySelector('.j-row[data-k="cr0"] .j-mine').textContent`) === '“to the reading”', 'poznámka jde napsat i ke čtení: uloží se jen note a note_later a je hned v seznamu', zc);
+    rekni(nic === ',true,to the reading', 'když databáze nezapíše ani řádek, appka netvrdí „uloženo“ a text zůstane', nic);
+    await ev('window.__bezSloupcu = true; window.__db.readings.forEach((c) => { delete c.note; delete c.note_later; }); 1'); await denik('premium'); const bez = await radky(); await ev("otevriZaznam('cr0'); 1");
+    rekni(bez.filter((k) => k[0] === 'c').length === 12 && await vidim('#journal-open .layer1') && !await vidim('#jn-cr0'), 'než databáze sloupce poznámek dostane, deník se načte celý a pole u čtení se neukážou', String(bez.length));
+    await ev('window.__bezSloupcu = false; window.__db.readings.forEach((c) => { c.note = c.note_later = null; }); zavriZaznam(); 1');
 
     poj.krok('Rune Seeker');
     await denik('rune_seeker');
@@ -150,9 +161,9 @@ const DB = `(() => {
     poj.krok('komu co patří');
     await ev('window.__den = false; 1'); await denik('premium'); r = await radky();
     rekni(!await vidim('.j-tab') && r.length === 12 && r.every((k) => k[0] === 'c'), 'kdo runu dne otevřenou nemá, vidí jen čtení bez přepínače', String(r.length));
-    await ev('window.__den = true; 1'); await denik('premium'); await ev(`otevriZaznam('d${vcera}'); 1`); await pis('rodn-' + vcera, 'secret');
+    await ev('window.__den = true; 1'); await denik('premium'); await ev(`otevriZaznam('d${vcera}'); 1`); await pis('jn-d' + vcera, 'secret');
     await ev("__ucet('premium', 'jiny')"); await ev('loadJournal()'); await sleep(120);
-    rekni(await vidim('.j-none') && !(await radky()).length && !await ev(`document.getElementById('journal-content').textContent.includes('Kenaz') || JSON.stringify(_rodJ).includes('secret')`), 'po změně účtu nezůstane nic z deníku předchozího');
+    rekni(await vidim('.j-none') && !(await radky()).length && !await ev(`document.getElementById('journal-content').textContent.includes('Kenaz') || JSON.stringify([_rodJ, _jRozepsane]).includes('secret')`), 'po změně účtu nezůstane nic z deníku předchozího');
     await denik('premium'); await ev("currentUser = null; userTier = 'visitor'; loadJournal()"); rekni(await vidim('#journal-gate') && !await vidim('#journal-content') && !await ev(`document.getElementById('journal-list').innerHTML`), 'návštěvník má bránu a prázdný deník');
     await ev("__ucet('premium'); relaceCeka = true; window.__dotazy = []; 1"); await ev('loadJournal()');
     rekni(await ev('window.__dotazy.length') === 0 && !await vidim('.j-none'), 'než server obnoví přihlášení, deník netvrdí, že je prázdný'); await ev('relaceCeka = false; 1');

@@ -3,7 +3,7 @@
 // Deník: čtení (tabulka readings) i runa dne (rune_day) v jednom seznamu podle data, výběr runy kamenem, otevřený záznam a jeho hlas.
 // Zadání: DECISIONS 2026-12-26 (4), docs/nahledy/2026-12-26-denik/README.md; vzhled = blok „JOURNAL“ v runar-reader.css.
 // Depends on globals: lang, currentUser, userTier, sb
-// Depends on functions: t(), _makeCapPlayer(), _capWire(); runa dne a její poznámky: _rodJ, rodDenikNacti(), rodDenikUloz() (runar-runa-dne.js)
+// Depends on functions: t(), _makeCapPlayer(), _capWire(); runa dne: _rodJ, rodDenikNacti() (runar-runa-dne.js)
 // ═══════════════════════════════════════════════════════
 
 let _journalCache = [];                 // čtení z databáze, nejnovější první
@@ -12,6 +12,7 @@ var _jCelkem = null;                    // kolik čtení má Rune Seeker v datab
 // Co je vybrané: co = all / readings / day · runa (RUNES[].n) · oblast ('spread', index v AREAS nebo starý text) · otevřený záznam · kam se vrátit
 var _jStav = { co: 'all', runa: '', oblast: '', vyber: false, ote: '', y: 0 };
 var _jVidet = [];                       // záznamy, které jsou teď v seznamu (předchozí a další u otevřeného)
+var _jRozepsane = {};                   // poznámky, které člověk píše a ještě neuložil: klíč záznamu → { note, note_later }
 var _jHtml = {};                        // co je v seznamu a v záznamu nakreslené: stejné se nekreslí znovu (nezastaví hlas ani nesmaže rozepsané)
 
 // ─── NAČTENÍ ─────────────────────────────────────────────
@@ -23,6 +24,7 @@ function journalLimit() {
 // 'someone' readings (tester test data) never appear in the user's own journal
 var _J_MOJE = 'reading_mode.is.null,reading_mode.eq.mine';
 
+var _J_SLOUPCE = 'id, rune_name, rune_glyph, lang, short_text, deep_text, area, aol, seeking, intention, question, life_rune, credits_used, drawn_at, follow_up, usage';
 var _jNacitani = 0;   // číslo načtení: při přihlášení běží dvě (ještě s limitem Rune Seekera a s pravým účtem) a starší nesmí přepsat novější
 async function loadJournal() {
   if (!currentUser) { hideJournal(); return; }
@@ -37,13 +39,13 @@ async function loadJournal() {
     .then(function (r) { if (typeof r.count === 'number') _jCelkem = r.count; }, function () {}) : null;
   const vedle = Promise.all([dny, pocet]);
   try {
-    let q = sb.from('readings')
-      .select('id, rune_name, rune_glyph, lang, short_text, deep_text, area, aol, seeking, intention, question, life_rune, credits_used, drawn_at, follow_up, usage')
-      .eq('user_id', uid)
-      .or(_J_MOJE)
-      .order('drawn_at', { ascending: false });
-    if (lim) q = q.limit(lim);
-    const { data, error } = await q;
+    const nacti = function (sloupce) {
+      const q = sb.from('readings').select(sloupce).eq('user_id', uid).or(_J_MOJE).order('drawn_at', { ascending: false });
+      return lim ? q.limit(lim) : q;
+    };
+    let { data, error } = await nacti(_J_SLOUPCE + ', note, note_later');
+    // Sloupce poznámek (sql/2026-12-28_poznamka_ke_cteni.sql) v databázi ještě nejsou: deník se načte bez nich a pole u čtení se neukážou.
+    if (error && error.code === '42703') ({ data, error } = await nacti(_J_SLOUPCE));
     if (error) throw error;   // klient chybu nevyhazuje — bez tohohle by chyba vypadala jako prázdný deník (2026-10-10)
     await Promise.race([vedle, new Promise(function (r) { setTimeout(r, 4000); })]);   // seznam naráz; zdržení runy dne ho ale nepodrží
     if (_jUcet !== uid || moje !== _jNacitani) return;
@@ -73,7 +75,7 @@ function hideJournal() {
 function _jZapomen() {
   _jUcet = ''; _journalCache = []; _jNacteno = false; _jChyba = false; _jCelkem = null; _jVidet = [];
   _jStav = { co: 'all', runa: '', oblast: '', vyber: false, ote: '', y: 0 };
-  if (typeof _rodJ !== 'undefined') { _rodJ.rows = []; _rodJ.rozepsane = {}; _rodJ.chyba = false; }
+  _jRozepsane = {}; if (typeof _rodJ !== 'undefined') { _rodJ.rows = []; _rodJ.chyba = false; }
   _jHlasStop(); _jHtml = {};
   ['journal-bar', 'journal-pick', 'journal-list', 'journal-open'].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = ''; });
 }
@@ -218,9 +220,9 @@ function _jKresba(z) {
   if (!z.vyklad) return '<span class="j-pic">' + runeSvg(z.runy[0], { frame: true }) + '</span>';
   return '<span class="j-pic"><span class="vt vt-' + escapeHtml(z.vyklad.toLowerCase()) + '">' + z.runy.map(function (r, i) { return '<span class="vt-p vt-p' + (i + 1) + '">' + runeSvg(r, { frame: true }) + '</span>'; }).join('') + '</span></span>';
 }
-// Věta, podle které záznam poznáš: poznámka člověka (runa dne) → myšlenka ✦ → první věta čtení.
+// Věta, podle které záznam poznáš: poznámka člověka → myšlenka ✦ → první věta čtení.
 function _jVeta(z) {
-  if (z.den && z.e.note) return { t: (lang === 'is' ? '„' : '“') + z.e.note + (lang === 'is' ? '“' : '”'), moje: true };
+  if (z.e.note) return { t: (lang === 'is' ? '„' : '“') + z.e.note + (lang === 'is' ? '“' : '”'), moje: true };
   if (z.myslenka) return { t: z.myslenka };
   var s = z.text.trim(), m = /^[\s\S]*?[.!?…]["”“'’]?(?=\s|$)/.exec(s);
   return { t: m ? m[0] : s };
@@ -280,7 +282,7 @@ function _jKresliOtevreny(prazdno) {
     _jHlasStop();
     _jPis('journal-open', h);
   }
-  if (z && z.den) _jPoznamky(z);
+  if (z) _jPoznamky(z);
   if (typeof document.querySelectorAll === 'function') document.querySelectorAll('#journal-list .j-row').forEach(function (r) {
     var on = !!z && r.getAttribute('data-k') === z.k;
     r.classList.toggle('active', on); if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current');
@@ -308,7 +310,7 @@ function _jZaznamHtml(z) {
   h += _jOdstavce(z.text);
   if (!z.vyklad && e.deep_text) h += '<div class="flbl">' + escapeHtml(t('layer2_lbl')) + '</div>' + _jOdstavce(e.deep_text);
   if (z.myslenka) h += '<div class="jcard-thought">' + myslenkaSvg() + escapeHtml(z.myslenka) + '</div>';   // pírko Huginna (2026-10-30)
-  h += '</div>' + (z.den ? _jPoznamkyHtml(z) : _jHlas(e) + _jDetail(e));
+  h += '</div>' + (z.den ? '' : _jHlas(e) + _jDetail(e)) + _jPoznamkyHtml(z);
   var i = _jVidet.indexOf(z), soused = function (s, smer) {
     return s ? '<button type="button" data-k="' + escapeHtml(s.k) + '" onclick="otevriZaznam(this.getAttribute(\'data-k\'))">' + (smer < 0 ? '‹ ' : '') + (s.runy[0] && typeof runeSvg === 'function' ? runeSvg(s.runy[0], { frame: true }) : '')
       + escapeHtml(datumUI(s.datum, lang, 'den')) + (smer > 0 ? ' ›' : '') + '</button>' : '<span></span>';
@@ -334,23 +336,51 @@ function _jModel(m) {
   if (m.indexOf('gpt-') === 0) return 'GPT-' + m.slice(4).replace('-', ' ');
   return m;
 }
-// Poznámky k runě dne: co zůstalo, a ohlédnutí jen u dnů před dneškem. Zapisuje rodDenikUloz (runar-runa-dne.js) jen do note / note_later.
+// Poznámky (runa dne od 2026-11-17, čtení od 2026-12-28, owner „10. chtel jsem ke cteni.“): co zůstalo, a ohlédnutí jen u dnů před dneškem.
+// Dokud databáze sloupce u čtení nemá, záznam pole „note“ nenese a nic se neukáže.
 function _jPoznamkyHtml(z) {
-  var d = escapeHtml(z.den), pole = function (id, co, ph) {
-    return '<textarea class="txt" rows="1" maxlength="2000" id="' + id + d + '"' + (ph ? ' placeholder="' + escapeHtml(ph) + '"' : '') + ' oninput="_jVyska(this);rodDenikPis(\'' + d + '\', \'' + co + '\', this.value)"></textarea>';
+  if (!('note' in z.e)) return '';
+  var k = escapeHtml(z.k), pole = function (id, co, ph) {
+    return '<textarea class="txt" rows="1" maxlength="2000" id="' + id + k + '" data-k="' + k + '"' + (ph ? ' placeholder="' + escapeHtml(ph) + '"' : '') + ' oninput="_jVyska(this);denikPis(this.getAttribute(\'data-k\'), \'' + co + '\', this.value)"></textarea>';
   };
-  return '<label class="flbl" for="rodn-' + d + '">' + escapeHtml(t('rod_j_note_lbl')) + '</label>' + pole('rodn-', 'note', t('rod_j_note_ph'))
-    + (z.den < _rodDnes() ? '<label class="flbl" for="rodl-' + d + '">' + escapeHtml(t('rod_j_later_lbl')) + '</label>' + pole('rodl-', 'note_later', '') : '')
-    + '<button type="button" class="btn-voice" onclick="rodDenikUloz(\'' + d + '\')">' + escapeHtml(t('save_btn')) + '</button>';
+  return '<label class="flbl" for="jn-' + k + '">' + escapeHtml(t('rod_j_note_lbl')) + '</label>' + pole('jn-', 'note', t('rod_j_note_ph'))
+    + ((z.den || String(z.e.drawn_at).slice(0, 10)) < _rodDnes() ? '<label class="flbl" for="jl-' + k + '">' + escapeHtml(t('rod_j_later_lbl')) + '</label>' + pole('jl-', 'note_later', '') : '')
+    + '<button type="button" class="btn-voice" data-k="' + k + '" onclick="denikUloz(this.getAttribute(\'data-k\'))">' + escapeHtml(t('save_btn')) + '</button>';
 }
 // Do polí patří rozepsaný text, jinak uložený. Do pole, ve kterém člověk právě píše, se nesahá.
 function _jPoznamky(z) {
-  [['rodn-', 'note'], ['rodl-', 'note_later']].forEach(function (p) {
-    var el = document.getElementById(p[0] + z.den); if (!el || el === document.activeElement) return;
-    var roz = (_rodJ.rozepsane[z.den] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');
+  [['jn-', 'note'], ['jl-', 'note_later']].forEach(function (p) {
+    var el = document.getElementById(p[0] + z.k); if (!el || el === document.activeElement) return;
+    var roz = (_jRozepsane[z.k] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');
     if (el.value !== v) el.value = v;
     _jVyska(el);
   });
+}
+// Rozepsaný text žije v _jRozepsane, dokud se neuloží — nikdy tiše neztratit (zpět do seznamu, jiný záznam, překreslení).
+function denikPis(k, co, text) { (_jRozepsane[k] = _jRozepsane[k] || {})[co] = text; }
+// Klient smí v obou tabulkách psát JEN note a note_later a jen do svých řádků (sql/2026-11-17_rune_day_poznamky.sql,
+// sql/2026-12-28_poznamka_ke_cteni.sql; stranu appky hlídá verify_write_surface). Databáze zápis do cizího nebo smazaného řádku nehlásí jako
+// chybu, jen nezmění nic: proto se ptáme na zapsaný řádek.
+async function denikUloz(k) {
+  if (!currentUser) return;
+  var z = _jZaznamy().find(function (x) { return x.k === k; }), n = document.getElementById('jn-' + k), l = document.getElementById('jl-' + k);
+  if (!z || !n) return;
+  var psano = { note: n.value, note_later: l ? l.value : '' }, uid = currentUser.id;
+  var note = psano.note.trim().slice(0, 2000) || null, later = l ? psano.note_later.trim().slice(0, 2000) || null : z.e.note_later || null;
+  const { data, error } = z.den
+    ? await sb.from('rune_day').update({ note: note, note_later: later }).eq('user_id', uid).eq('den', z.den).select('den')
+    : await sb.from('readings').update({ note: note, note_later: later }).eq('user_id', uid).eq('id', z.e.id).select('id');
+  if (error || !data || !data.length) {   // text zůstává v poli
+    console.error('journal note save failed:', error ? error.message : 'no row');
+    showToast(t('err_generic'));
+    return;
+  }
+  if (_jUcet !== uid) return;   // mezitím odhlášení nebo jiný účet
+  z.e.note = note; z.e.note_later = later;
+  var roz = _jRozepsane[k] || {};   // uložené už rozepsané není; co člověk mezitím připsal, zůstane
+  ['note', 'note_later'].forEach(function (c) { if (roz[c] === psano[c]) delete roz[c]; });
+  renderJournal();
+  showToast(t('st_saved'));
 }
 // Pole poznámky má jeden řádek a roste s textem (owner 2026-12-28; do té doby dva řádky od začátku). Skryté pole výšku nemá, změří se při ukázání.
 function _jVyska(el) {

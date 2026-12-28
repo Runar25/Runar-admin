@@ -1,4 +1,4 @@
-# Prostředí pro V4 a otevírání run v Kolekci — návrhy (čekají na ownera)
+# Prostředí pro V4 a otevírání run v Kolekci — návrhy
 
 Stránky `docs/nahledy/2026-12-28-prostredi-v4.html` (T-37) a `docs/nahledy/2026-12-28-kolekce-otevreni.html` (T-36), obě skládá `stranky.py`.
 Zadání: hlášení ownera 2026-12-28 50122d0b a 6944b32b (prostředí, návod z boku) a 66bb9175 (Kolekce). Zdroj obrazovek jsou jen karty V4
@@ -23,6 +23,19 @@ Z deseti vět návodu zůstává šest: první čtyři mluví o formuláři, kte
 - **Za vypínačem jen pro admina:** obrazovky 2 až 6 na Kenazu, protože je vzor a má schválené sféry. Lucerna 1 má schválený jen styl (`docs/runy/kenaz.zkouseno.md` #141), pro sféru z náhledu text chybí.
 - **Zatím ne:** odebrat dnešní formulář všem. Dokud čtení ostatních run píše model z oblasti, hledání a času, přišlo by o vstupy a zhoršilo by se.
 - **Výklady:** obrazovky ano, texty stojí (karta vyklady).
+
+## Co na to owner (2026-12-28 večer) a druhé kolo náhledu
+| obrazovka | jeho slova | co je v náhledu teď |
+|---|---|---|
+| Kolekce | „kolekce 3. nejlepsi!“ | postavené v appce (DECISIONS 2026-12-28 (7)) |
+| návod | „me to dava smysl. jak bude vyjizdet a zajizdet?“ | živý pohyb: vyjede za 0,34 s, zavře se za 0,26 s křížkem, ťuknutím vedle, zpět v telefonu nebo odsunutím prstem |
+| cesty runy | „nastaveni ano, grafika ne … tak dobry“; významy po ťuknutí na velkou runu, po slovech, runa uhne stranou, „aby clovek chapal proc to ma takova jmena“ | kámen uhne doleva, píšou se tři věty o Kenazu (M2, M5, M6 z hesla) a s každou se rozsvítí cesta, která z ní vychází. Věty pro ostatní runy a jejich konečné znění se teprve napíšou |
+| čtení | „dobry“ | beze změny |
+| Zrcadlo | „musime vymyslet jak bude vypada … odraz runy v zrcadle nebo neco jineho“ | hladina (návrh) · rub kamene · dvojice |
+| Lucerna | „where should it shine se mi libi. okna s textem uz ne … lepsi geometrie“, totéž u „The whole image“ | kužel · kruh s plamenem uprostřed (návrh) · kolečko; vybrané jméno stojí ve světle bez rámečku |
+
+Hladina: odraz je vzhůru nohama, takže je poznat i u souměrných run (Isa, Gebo, Dagaz), u kterých dvojice nic neukáže. Vlnění dělá filtr SVG;
+před stavbou změřit na starším telefonu, náhrada je pouhé prolnutí. Kruh má pět míst: šesté (otevřené v kartě lucerna) znamená přepočítat úhly.
 
 ## Otevřené z karet, náhled o nich nerozhoduje
 Čtení bez sféry (17) · Blank (70) · čtení pro někoho jiného (71) · jméno a čas (11, 12) · jestli výklad bude mít i otázku (vyklady „with and without a question“).

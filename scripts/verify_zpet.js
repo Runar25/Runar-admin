@@ -74,6 +74,14 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const y0 = await ev('window.scrollY');
     await klik('#coll-grid [data-rune="Tiwaz"]');
     rekni(await vidim('#cd-tema') && !await vidim('#coll-grid') && await ev('window.scrollY') === 0, 'na telefonu ťuknutá runa zabere celou obrazovku a začíná nahoře');
+    // Runa vystoupí z mřížky (2026-12-28, T-36): let je jen kresba navíc. Po něm nesmí nic zbýt a kámen na stojanu musí být vidět; ťuknutí ho utne.
+    const let_ = () => ev(`[document.querySelectorAll('.coll-let').length, document.querySelectorAll('.coll-otisk').length > 0, [...document.querySelectorAll('#cd-rack svg, #coll-grid svg')].filter((e) => e.style.visibility === 'hidden').length].join()`);
+    const leti = await let_(); await sleep(900); const poLetu = await let_();
+    rekni(leti === '1,true,1' && poLetu === '0,false,0', 'runa vystoupí z mřížky a po letu nezůstane nic navíc', [leti, poLetu]);
+    await ev('closeCollDetail(); 1'); const domu = await let_(), yZpet = await ev('window.scrollY'); rekni(Math.abs(yZpet - y0) < 2, '‹ BACK vrátí do mřížky na totéž místo', [yZpet, y0]); await ev(`document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); 1`); const utnuto = await let_();
+    rekni(domu === '1,true,1' && utnuto === '0,false,0' && await vidim('#coll-grid'), '‹ BACK: runa letí zpět do mřížky a ťuknutí let utne', [domu, utnuto]);
+    await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); await ev('window.scrollTo(0, 160); 1'); await klik('#coll-grid [data-rune="Tiwaz"]');
+    rekni(await let_() === '0,false,0' && await vidim('#cd-tema'), 'při omezeném pohybu se runa otevře bez letu'); await cmd('Emulation.setEmulatedMedia', { features: [] });
     rekni(await vidim('#nav-back') && await ev(`document.activeElement.id`) === 'nav-back', '‹ BACK se ukáže a drží zaměření');
     const temaK = await ev(`(() => { const p = document.querySelector('#coll-detail'), k = [...document.querySelectorAll('#cd-rack div')].find((d) => d.lastChild.textContent === 'Tiwaz').firstChild.getBoundingClientRect(), j = document.querySelector('#cd-tema .tema-jmeno'), jr = j.getBoundingClientRect();
       return [Math.round(k.width), j.textContent, jr.top > k.bottom, Math.abs(k.left + k.width / 2 - innerWidth / 2) < 2, p.querySelectorAll('.coll-rune-text p').length, getComputedStyle(p.querySelector('.coll-otazka')).fontStyle]; })()`);
@@ -98,7 +106,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const skok = await ev(`(() => { const y = () => document.getElementById('cd-shape').getBoundingClientRect().top; const v = RUNES.map((r, i) => { _stojan.p = i; _stojanKresli(); return Math.round(y()); }); _stojan.p = 0; _stojanKresli(); return [...new Set(v)].length; })()`);
     rekni(skok === 1 && await ev('history.length') === kroku && await ev('document.documentElement.scrollWidth <= innerWidth'), 'při otáčení text pod stojanem neskáče, nepřibývají kroky zpět a stránka nejde do stran', skok);
     await klik('#nav-back'); await klid();
-    rekni(await vidim('#coll-grid') && !await vidim('#cd-tema') && !await vidim('#nav-back') && Math.abs(await ev('window.scrollY') - y0) < 2, '‹ BACK vrátí do mřížky na totéž místo', [await ev('window.scrollY'), y0]);
+    rekni(await vidim('#coll-grid') && !await vidim('#cd-tema') && !await vidim('#nav-back') && await vlozeno('#coll-grid [data-rune="Fehu"]') && await ev(`document.activeElement.dataset.rune`) === 'Fehu', '‹ BACK vrátí do mřížky k runě, u které člověk na stojanu skončil', await ev('window.scrollY'));
     for (let i = 0; i < 2; i++) { await klik('#coll-grid [data-rune="Isa"]'); await zpetTelefonu();
       rekni(await vidim('#coll-grid') && !await vidim('#cd-tema') && await ev('activeAppTab') === 'collection' && await ev('location.pathname').then((p) => /reader/.test(p)), 'tlačítko zpět telefonu runu zavře a appku nechá otevřenou (' + (i + 1) + '×)'); }
     await klik('#coll-grid [data-rune="Isa"]'); await ev('openJourney(); 1'); await zpetTelefonu();

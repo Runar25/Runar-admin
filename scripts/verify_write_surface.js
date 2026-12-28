@@ -152,6 +152,12 @@ TABLE = 'rune_day';
 GRANT_SQL = 'sql/2026-11-17_rune_day_poznamky.sql';
 PRIVILEGED = ['user_id', 'den', 'rune', 'lang', 'text', 'text_id', 'draws', 'prompt_version', 'created_at'];
 celkem += zkontroluj();
+// 2026-12-28: poznámka ke čtení (T-35) — do readings smí klient psát JEN poznámky; text, cenu, model a výměny Asku píše server (service_role).
+TABLE = 'readings';
+GRANT_SQL = 'sql/2026-12-28_poznamka_ke_cteni.sql';
+PRIVILEGED = ['id', 'user_id', 'rune_name', 'rune_glyph', 'lang', 'short_text', 'deep_text', 'area', 'aol', 'seeking', 'intention', 'question', 'drawn_at', 'life_rune', 'credits_used', 'follow_up',
+  'prompt_version', 'address', 'reading_mode', 'prompt_draws', 'usage'];
+celkem += zkontroluj();
 // 2026-11-18: upozornění na runu dne — klient vkládá jen svůj odběr; kdy odešlo poslední upozornění píše rune-day-push (service_role).
 TABLE = 'push_subscriptions';
 GRANT_SQL = 'sql/2026-11-18_push_odbery.sql';

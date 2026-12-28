@@ -1471,6 +1471,9 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
 .rack .rune-svg{position:absolute;width:104px;height:auto;}
 .rack span{position:absolute;left:0;transform:translateX(-50%);font-family:'Cinzel',serif;font-size:var(--dr);letter-spacing:.8px;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
 #cd-body{transition:opacity .15s;} #cd-body.swap{opacity:0;}
+/* Runa vystoupí z mřížky a vrátí se (2026-12-28, T-36 varianta 3): otisky staré obrazovky a letící kámen, kreslí _letOtevri / _letZavri (runar-app.js) */
+.coll-otisk,.coll-let{position:fixed!important;z-index:2;pointer-events:none;} .coll-let{left:0;top:0;z-index:3;will-change:transform;}
+.appka .coll-svg.doma{animation:kamen-doma .7s ease-out;} @keyframes kamen-doma{0%{filter:drop-shadow(0 0 14px rgba(255,191,0,.95));}}
 .coll-rune-text p.coll-otazka{margin:22px 8px 0;text-align:center;font-size:calc(var(--read-size) * .96);line-height:1.55;font-style:italic;color:var(--gold);text-wrap:balance;}
 .names-only .rb-t{display:none;}
 @media(min-width:1000px){.rb-svg,.appka #apane-collection .coll-svg{width:var(--kamen,56px);}.rune-grid{gap:var(--mezera,26px) 6px;max-width:720px;margin-left:auto;margin-right:auto;}}

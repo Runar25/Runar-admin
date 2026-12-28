@@ -222,10 +222,9 @@ async function _rodCti(r) {
 
 // ─── Runa dne v deníku (2026-11-17) ──────────────────────────────────────────
 // Owner 2026-11-17: „umožníme zápis do deníku … vidí, jakou runu ten den vytáhl, a může si zapsat, co se mu líbilo“: jedno volné pole a volitelné
-// ohlédnutí později. Od 2026-12-26 je runa dne v jednom seznamu se čteními (runar-journal.js, DECISIONS 2026-12-26 (4)); tady zůstává načtení
-// a zápis. Zápis jen do rune_day.note / note_later (sql/2026-11-17_rune_day_poznamky.sql; klientskou stranu hlídá verify_write_surface).
-// Rozepsaný text žije v rozepsane, dokud se neuloží — nikdy tiše neztratit (zpět do seznamu, jiný záznam, překreslení).
-var _rodJ = { rows: [], rozepsane: {}, chyba: false };
+// ohlédnutí později. Od 2026-12-26 je runa dne v jednom seznamu se čteními (runar-journal.js, DECISIONS 2026-12-26 (4)); tady zůstává načtení.
+// Poznámky zapisuje denikUloz (runar-journal.js) stejně jako u čtení (2026-12-28).
+var _rodJ = { rows: [], chyba: false };
 async function rodDenikNacti() {
   if (!currentUser) return;
   try {
@@ -237,26 +236,6 @@ async function rodDenikNacti() {
     console.error('rune day journal read failed:', e && e.message);
     _rodJ.chyba = !_rodJ.rows.length;   // co už na obrazovce je, zůstane
   }
-}
-function rodDenikPis(den, co, text) { (_rodJ.rozepsane[den] = _rodJ.rozepsane[den] || {})[co] = text; }
-async function rodDenikUloz(den) {
-  if (!currentUser) return;
-  var n = document.getElementById('rodn-' + den), l = document.getElementById('rodl-' + den);
-  var row = _rodJ.rows.find(function (r) { return String(r.den) === den; });
-  var psano = { note: n ? n.value : '', note_later: l ? l.value : '' };
-  var note = psano.note.trim().slice(0, 2000), later = psano.note_later.trim().slice(0, 2000);
-  const { error } = await sb.from('rune_day').update({ note: note || null, note_later: l ? (later || null) : (row ? row.note_later : null) })
-    .eq('user_id', currentUser.id).eq('den', den);
-  if (error) {   // text zůstává v poli
-    console.error('rune day note save failed:', error.message);
-    showToast(t('err_generic'));
-    return;
-  }
-  if (row) { row.note = note || null; if (l) row.note_later = later || null; }
-  var roz = _rodJ.rozepsane[den] || {};   // uložené už rozepsané není; co člověk mezitím připsal, zůstane
-  ['note', 'note_later'].forEach(function (k) { if (roz[k] === psano[k]) delete roz[k]; });
-  renderJournal();
-  showToast(t('st_saved'));
 }
 
 // ─── Upozornění na runu dne (2026-11-18) ─────────────────────────────────────

@@ -235,3 +235,13 @@
 - **Hranice:** naležato zůstává svíčka ve čtení a v otevřeném záznamu deníku (otázka T-34).
 - **Nosič:** `scripts/verify_denik.js`, `scripts/verify_zpet.js`, `scripts/verify_citelnost.js`; svíčku runy dne i Kolekce skládá jedna funkce `svickaSvisleHtml` (`v2/runar-svicka.js`).
 - Affected doc(s): `docs/projekt-mapa.md`, `docs/nahledy/2026-12-26-denik/README.md`.
+
+## 2026-12-28 (7) — Kolekce: runa vystoupí z mřížky a vrátí se; poznámku jde psát i ke čtení
+
+- **Rozhodl:** owner 2026-12-28 (rozhodnutí): *„kolekce 3. nejlepsi!“* (T-36) a *„10. chtel jsem ke cteni.“* (T-35).
+- **Kolekce:** na telefonu se ťuknutá runa rozzáří, vyletí na místo velkého kamene a text se rozsvítí (0,66 s). ‹ BACK ji vrátí do mřížky k runě, u které člověk skončil, a ta krátce zasvítí; je-li mimo obrazovku, mřížka se k ní posune. Obrazovka se přepíná hned jako dřív, let je jen kresba nad ní a ťuknutí ho utne. Při omezeném pohybu a na počítači (mřížka i popis vedle sebe) bez letu.
+- **Poznámka:** otevřené čtení v deníku má táž dvě pole jako runa dne (co zůstalo, od druhého dne i ohlédnutí). Vlastní věta je pak v seznamu místo věty ze čtení. Zapisuje se jen to, co databáze potvrdí; když nic nezapíše, text v poli zůstane.
+- **Díra nalezená cestou:** `readings` měla plošné právo zápisu pro přihlášené i nepřihlášené a držela ji jen chybějící řádková pravidla. Samotné přidání pravidla by člověku dovolilo přepsat text i cenu svého čtení (ověřeno na zkušební databázi). SQL proto práva napřed odebere a vrátí jen dva sloupce poznámek.
+- **Hranice:** dokud owner SQL nepustí, deník se načte bez poznámek a pole u čtení se neukážou.
+- **Nosič:** `scripts/verify_zpet.js`, `scripts/verify_denik.js`, `scripts/verify_write_surface.js`, útoky v `scripts/protipriklady.py`; SQL `sql/2026-12-28_poznamka_ke_cteni.sql`.
+- Affected doc(s): `RUNAR_PRIVACY.md`, `v2/runar-privacy.html`, `RUNAR_BACKLOG.md`.

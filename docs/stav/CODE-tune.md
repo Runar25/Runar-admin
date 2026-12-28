@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-28 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-37
+**Poslední číslo otázky:** T-40
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -25,14 +25,13 @@
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
-- **T-35** (2026-12-28) Přidat do deníku poznámku i ke čtení?
-- **T-36** (2026-12-28, náhled `kolekce-otevreni`) Která varianta otevírání run?
-- **T-37** (2026-12-28, náhled `prostredi-v4`) Stavět podle něj, panel návodu hned a zbytek na Kenazu jen pro admina?
+- **T-37** (2026-12-28, náhled `prostredi-v4`) Postavit panel s návodem do appky hned?
+- **T-38** (2026-12-28) Pustíš v Supabase SQL pro poznámku ke čtení?
+- **T-39** a **T-40** (2026-12-28, tamtéž) Která podoba Zrcadla a která Lucerny?
 
 ## Zodpovězeno
+- (2026-12-28) T-36: „kolekce 3. nejlepsi!“ a T-35: „10. chtel jsem ke cteni.“ → postavené (DECISIONS 2026-12-28 (7)).
 - (2026-12-28) T-33: „zapis to do backlogu“ → v BACKLOGu.
 - (2026-12-28) T-32: „taky nemuzu“ → drží je ESET, ověřeno.
 - (2026-12-28) T-31: „ano, smaž ty staré zbytky po kontrolách“ → `uklid_temp.py --smaz`.
-- (2026-12-27) T-29 a T-30: „sql hotovo, emaily odeslany“ → ověřeno: 13 stropů platí, e-maily šly 8 lidem, nic se nevrátilo.
-- (2026-12-27) T-27: „kombinace 1 a 2. plus moje uprava“ → postavené (DECISIONS 2026-12-27 (4)); počkat, co řekne po vyzkoušení na starším iPhonu.
 

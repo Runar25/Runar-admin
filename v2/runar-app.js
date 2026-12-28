@@ -1274,8 +1274,11 @@ function _kresliKolekci() {
 // Hlavička runaTemaHtml (kámen, jméno, významy), pod ní tvar runy, text a hlas. Do té doby rámeček s křížkem, jméno nad kamenem a tři
 // nadpisy. jenKresli = popis se jen vykreslí, nic se neotevírá ani neposouvá.
 function openCollDetail(r, jenKresli) {
+  var odkud = null;
   if (!jenKresli) {
+    _letKonec();
     if (!_collOte && !_navSiroky()) _collY = window.scrollY;
+    if (!_collOte && _letSmi()) odkud = _letPriprav(document.querySelector('#coll-grid [data-rune="' + r.n + '"] .coll-svg'), ['coll-uvod', 'visitor-coll-notice', 'coll-grid']);
     _collOte = true;
   }
   _collPopis(r);
@@ -1286,7 +1289,7 @@ function openCollDetail(r, jenKresli) {
   if (jenKresli) return;
   // Od 1000 px stojí popis vedle mřížky: stránka se hne, jen když je jeho začátek schovaný pod lištou.
   if (_navSiroky()) { if (det.getBoundingClientRect().top < _podListou()) _posunPodListu(det, false, 14); }
-  else { window.scrollTo(0, 0); hloubkaSrovnej(); document.getElementById('nav-back').focus({ preventScroll: true }); }
+  else { window.scrollTo(0, 0); hloubkaSrovnej(); document.getElementById('nav-back').focus({ preventScroll: true }); if (odkud) _letOtevri(odkud); }
 }
 // Vše, co patří k vybrané runě: označení v mřížce, jméno, významy, tvar, text a hlas. Volá openCollDetail a stojan po ustálení.
 function _collPopis(r) {
@@ -1387,17 +1390,91 @@ function _stojanUsad(hned) {
     e.preventDefault(); _stojanJed((k.cil === null ? Math.round(k.p) : k.cil) + d);
   });
 })();
+// ── RUNA VYSTOUPÍ Z MŘÍŽKY (2026-12-28, owner „kolekce 3. nejlepsi!“, DECISIONS 2026-12-28 (7), model docs/nahledy/2026-12-28-kolekce-otevreni.html)
+// Jen telefon (na počítači stojí mřížka i popis vedle sebe) a jen bez omezeného pohybu. Obrazovka se přepne HNED jako dřív; let je kresba nad ní,
+// která nic nedrží: ťuknutí ho utne, ‹ BACK i krok zpět fungují od první chvíle. Staré prvky dožijí jako nehybné otisky na svém místě.
+var _collLet = null;   // { pryc: prvky ke smazání, skryte: kameny schované za letícím, an: běžící animace, cas }
+function _letSmi() { return !_navSiroky() && !_navKlid() && document.visibilityState === 'visible' && typeof document.body.animate === 'function'; }
+// Kde a jak široký je kámen doopravdy nakreslený: v mřížce má kolem kresby volné místo, na stojanu ne.
+function _kamenMisto(svg) {
+  var b = svg.getBoundingClientRect(), v = svg.viewBox.baseVal;
+  return { x: b.left + b.width / 2, y: b.top + b.height / 2, w: v.width * Math.min(b.width / v.width, b.height / v.height) };
+}
+// Před přepnutím: místo kamene a otisky toho, co z obrazovky zmizí.
+function _letPriprav(svg, ids) {
+  if (!svg || !svg.getClientRects().length) return null;
+  svg.setAttribute('data-let', '');
+  var otisky = ids.map(function (id) {
+    var e = document.getElementById(id); if (!e || !e.getClientRects().length) return null;
+    var b = e.getBoundingClientRect(), s = getComputedStyle(e), o = e.cloneNode(true);
+    o.removeAttribute('id'); o.querySelectorAll('[id]').forEach(function (x) { x.removeAttribute('id'); });
+    o.classList.add('coll-otisk'); o.setAttribute('aria-hidden', 'true'); o.inert = true;
+    o.style.cssText += ';left:' + b.left + 'px;top:' + b.top + 'px;width:' + b.width + 'px;margin:0;padding:' + s.padding;
+    return o;
+  }).filter(Boolean);
+  svg.removeAttribute('data-let');
+  return { misto: _kamenMisto(svg), svg: svg, otisky: otisky };
+}
+// Letící kámen má velikost cíle nebo zdroje, podle toho, který je větší, ať je kresba ostrá.
+function _letKamen(z, kam, svg, kroky, ms) {
+  var w = Math.max(z.w, kam.w), v = svg.viewBox.baseVal, h = w * v.height / v.width, f = document.createElement('div'), k = svg.cloneNode(true);
+  var kde = function (m) { return 'translate(' + (m.x - w / 2).toFixed(1) + 'px,' + (m.y - h / 2).toFixed(1) + 'px) scale(' + (m.w / w).toFixed(4) + ')'; };
+  k.removeAttribute('class'); k.style.cssText = 'display:block;width:100%;height:auto';
+  f.className = 'coll-let'; f.setAttribute('aria-hidden', 'true'); f.style.width = w + 'px'; f.appendChild(k);
+  return { el: f, start: function () { return f.animate(kroky(kde(z), kde(kam)), { duration: ms, fill: 'both' }); } };
+}
+function _letSpust(pryc, skryte, animace, ms, potom) {
+  pryc.forEach(function (e) { document.body.appendChild(e); });
+  skryte.forEach(function (e) { e.style.visibility = 'hidden'; });
+  _collLet = { pryc: pryc, skryte: skryte, an: animace(), cas: setTimeout(function () { _letKonec(); if (potom) potom(); }, ms) };
+  document.addEventListener('pointerdown', _letKonec, true);
+}
+function _letKonec() {
+  var l = _collLet; if (!l) return;
+  _collLet = null; clearTimeout(l.cas); document.removeEventListener('pointerdown', _letKonec, true);
+  l.an.forEach(function (a) { a.cancel(); }); l.pryc.forEach(function (e) { e.remove(); }); l.skryte.forEach(function (e) { e.style.visibility = ''; });
+}
+function _stojanKamen() { return _stojan && _stojan.kusy[_stojan.jm] && _stojan.kusy[_stojan.jm].s; }
+// 0–200 ms kámen v mřížce zazáří a ostatní ztmavnou · do 660 ms doletí na místo velké runy, mřížka zmizí a rozsvítí se text.
+function _letOtevri(o) {
+  var cil = _stojanKamen(); if (!cil) return;
+  var f = _letKamen(o.misto, _kamenMisto(cil), cil, function (a, b) { return [
+    { transform: a, filter: 'drop-shadow(0 0 0 rgba(255,191,0,0))', easing: 'ease-out' },
+    { transform: a, filter: 'drop-shadow(0 0 14px rgba(255,191,0,.9))', offset: .3, easing: 'cubic-bezier(.3,0,.15,1)' },
+    { transform: b, filter: 'drop-shadow(0 0 0 rgba(255,191,0,0))' }]; }, 660);
+  o.otisky.forEach(function (e) { var c = e.querySelector('[data-let]'); if (c) c.style.visibility = 'hidden'; });
+  _letSpust(o.otisky.concat(f.el), [cil], function () {
+    return [f.start(), document.getElementById('coll-detail').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 360, fill: 'both' })]
+      .concat(o.otisky.map(function (e) { return e.animate([{ opacity: 1 }, { opacity: .4, offset: .45 }, { opacity: 0 }], { duration: 440, fill: 'both' }); }));
+  }, 660);
+}
+// ‹ BACK: kámen letí 380 ms do mřížky k runě, u které člověk skončil, a tam krátce zasvítí.
+function _letZavri(o, svg) {
+  var f = _letKamen(o.misto, _kamenMisto(svg), o.svg, function (a, b) { return [{ transform: a, easing: 'cubic-bezier(.3,0,.15,1)' }, { transform: b }]; }, 380);
+  o.otisky.forEach(function (e) { var c = e.querySelector('[data-let]'); if (c) c.style.visibility = 'hidden'; });
+  _letSpust(o.otisky.concat(f.el), [svg], function () {
+    return [f.start()].concat(['coll-uvod', 'visitor-coll-notice', 'coll-grid'].map(function (id) { return document.getElementById(id).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, fill: 'both' }); }))
+      .concat(o.otisky.map(function (e) { return e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'both' }); }));
+  }, 380, function () { svg.classList.add('doma'); setTimeout(function () { svg.classList.remove('doma'); }, 700); });
+}
 // ‹ BACK: zpět do mřížky na totéž místo; hlas runy se zastaví.
 function closeCollDetail() {
   if (!_collOte) return;
+  _letKonec();
   _stojanUsad(true);   // otáčí-li se ještě, platí runa, ke které míří
+  var odkud = _letSmi() ? _letPriprav(_stojanKamen(), ['cd-rack', 'cd-tema', 'cd-body']) : null;
   _collOte = false;
   loadCollAudio(lang);
   document.getElementById('apane-collection').classList.remove('coll-ote');
   if (_navSiroky()) return;
   window.scrollTo(0, _collY);
   const c = activeCollRune && document.querySelector('#coll-grid [data-rune="' + activeCollRune.n + '"]');
-  if (c) c.focus({ preventScroll: true });
+  if (!c) return;
+  // na stojanu se dá dojít k runě, která je v mřížce mimo obrazovku: mřížka se k ní posune, jinak zůstane, kde byla
+  const b = c.getBoundingClientRect();
+  if (c.getClientRects().length && (b.top < _podListou() || b.bottom > window.innerHeight)) c.scrollIntoView({ block: 'center' });
+  c.focus({ preventScroll: true });
+  if (odkud) _letZavri(odkud, c.querySelector('.coll-svg'));
 }
 
 // Navod pod statickou runou (KUKY 2026-09-23). Obsah se maluje z UI_TEXT pri otevreni a pri

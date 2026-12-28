@@ -483,9 +483,13 @@ PRIPADY = [
  ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "  .coll-dve{display:grid;", "  .coll-dve{"),   # Kolekce na počítači zase pod sebou
  ('nesmi', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  # ㋁ deník (2026-12-26, CODE-tune, DECISIONS 2026-12-26 (4)): každý útok = jedna věc, která by se rozbila potichu
- ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "    var roz = (_rodJ.rozepsane[z.den] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');", "    var v = z.e[p[1]] || '';"),   # rozepsaná poznámka po návratu zmizí
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "    var roz = (_jRozepsane[z.k] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');", "    var v = z.e[p[1]] || '';"),   # rozepsaná poznámka po návratu zmizí
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  if (error || !data || !data.length) {', '  if (error) {'),   # nic se nezapsalo a appka hlásí uloženo
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "    if (error && error.code === '42703')", '    if (false)'),   # databáze bez sloupců poznámek = deník se nenačte
+ ('chyti', 'verify_write_surface.js', 'v2/runar-journal.js', 'replace', "sb.from('readings').update({ note: note,", "sb.from('readings').update({ credits_used: true, note: note,"),   # klient píše cenu čtení
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  l.an.forEach(function (a) { a.cancel(); }); l.pryc.forEach(function (e) { e.remove(); });', '  l.an.forEach(function (a) { a.cancel(); });'),   # letící kámen a otisky zůstanou na obrazovce
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  window.scrollTo(0, _jStav.y);', '  window.scrollTo(0, 0);'),   # ‹ BACK vrátí na začátek seznamu
- ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    if (lim) q = q.limit(lim);', ''),   # Rune Seeker stáhne celý deník
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '      return lim ? q.limit(lim) : q;', '      return q;'),   # Rune Seeker stáhne celý deník
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    return _jTyp(z) && (mez < 0 || i <= mez)', '    return _jTyp(z)'),   # pod posledním čtením Rune Seekera pokračují runy dne, starší čtení jako by nebyla
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "  if (!_jCely() && _jStav.co !== 'day') { _denikZavoj(true); return; }", ''),   # zamčený kámen neukáže závoj
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  if (_jUcet !== uid) { _jZapomen(); _jUcet = uid; }', '  _jUcet = uid;'),   # po změně účtu zůstane rozepsaná poznámka předchozího
