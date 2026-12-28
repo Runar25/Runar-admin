@@ -54,7 +54,10 @@ def velikost(p):
 
 
 def smaz(p):
-    try: shutil.rmtree(p); return True
+    # Zkušební repa (vlastni_test_, pp-test-) mají objekty gitu jen pro čtení a Windows je odmítne smazat → sundat příznak a zkusit znovu.
+    def znovu(f, c, e):
+        os.chmod(c, stat.S_IWRITE); f(c)
+    try: shutil.rmtree(p, onexc=znovu); return True
     except OSError: return False
 
 
@@ -97,11 +100,12 @@ def samotest():
     for jm in ('tel-poznamky', 'tel-aB3dE67', 'telefon', 'moje fotky', 'proti-ab12cd34'): d(jm)
     d('scoped_dir123_457'); d('tel-Mlad01', cas=time.time())
     open(os.path.join(T, 'tel-soubo'), 'w').close()
+    os.chmod(os.path.join(T, 'vlastni_ab12_x9z', 'x'), stat.S_IREAD)   # jako objekt gitu
     nas = {p for _, p in najdi(T, pred)}
     for co, v in (('najde jen naše staré složky (cizí jméno, delší koncovka, plný scoped_dir, mladá a soubor zůstanou)', nas == ano),
                   ('kopie repa nemaže rmtree', not any('proti-' in p for p in nas)),
                   ('předpony čte z kódu', ('tel-', 6) in predpony() and ('vlastni_', 8) in predpony()),
-                  ('smazání nic jiného nevezme', all(smaz(p) for p in nas) and len(os.listdir(T)) == 8)):
+                  ('smazání zvládne i soubor jen pro čtení a nic jiného nevezme', all(smaz(p) for p in nas) and len(os.listdir(T)) == 8)):
         print(('OK    ' if v else 'FAIL  ') + co); ok = ok and v
     shutil.rmtree(T, ignore_errors=True)
     return 0 if ok else 1

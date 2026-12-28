@@ -14,7 +14,7 @@
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): stropy délky jsou v produkci od 2026-12-27 (ověřeno). Po noční záloze pustit `scripts/utils/zkouska_odolnosti.js` bez `--sql`, má projít.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-28 po 20:00 ověřit první večerní běh na GitHubu.
-- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004, skutečný nový hlas zatím nikdo nepustil. Dávka 2026-12-28 = v1007 (W-17 až W-19); až bude živá, uzavřít hlášení 43d7e3f7 a a4dd832b.
+- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004, skutečný nový hlas zatím nikdo nepustil. v1007 (W-17 až W-19) šla ven 2026-12-28 dopoledne na ownerovo „comitni verzi 1007“; hlášení 43d7e3f7 a a4dd832b po ověření uzavřít.
 - **Prohlížeče kontrol** (owner 2026-12-27 „omez ty prohlizece hned“): fronta `scripts/utils/prohlizec_fronta.js`; kolem 2027-01-01 spočítat `hook_cancelled` v přepisech (47 za 22.–27. 12.).
 - Po prvním hlasu výkladu zkontrolovat log `elevenlabs-proxy` („voice timing: words … do not match“); do 2026-12-21 žádný nový hlas.
 
@@ -24,9 +24,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **T-31** (2026-12-28, zbytky po kontrolách) Smazat trvale 28 tisíc starých složek, asi 71 GB (`uklid_temp.py --smaz`)?
+- žádná
 
 ## Zodpovězeno
+- (2026-12-28) T-31: „ano, smaž ty staré zbytky po kontrolách“ → `uklid_temp.py --smaz`.
 - (2026-12-27) T-29 a T-30: „sql hotovo, emaily odeslany“ → ověřeno: 13 stropů platí, e-maily šly 8 lidem, nic se nevrátilo.
 - (2026-12-27) T-28: „spis … ano, ale … at toho zase neni extremne moc“ → jednou denně ve 20:00; T-19: „ano“ → hotovo.
 - (2026-12-27) T-26: „ano, nasaď i těch 13 funkcí“ → nasazené a ověřené (DECISIONS 2026-12-27 (6)).
