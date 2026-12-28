@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-27 · **Téma:** kostra V4 a vše kolem V4; od 24. 12. i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-84
+**Poslední číslo otázky:** V-88
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -9,7 +9,7 @@
 - **H250–H256:** nic od nuly; jádro pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). Hotová věta = prošla zkouškou proti definici (karta); jeho věta sama definice není; rozdíl od zapsaného napřed ohlásit.
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
-- **Teď (H258–H267):** jádro Kenazu celé a schválené (heslo oddíly 2, 5, 5.1; IS 5 a 5.1 bez GPT). **H269** definice sféry a stín S1 platí (§55). **V-81 až V-84** čekající nápady (H271, §58; 84 = 79+80). Vzorové čtení u boty = #245 (ne appka; věta 1 potvrzena H268; B v appce není). Pak druhá a třetí sféra, definice druhé věty (#235), skript tabulek cest, Zrcadlo. IS obrazy v2 zaostávají za EN (§46); zdroje.js → BACKLOG.
+- **Teď (H258–H267):** jádro Kenazu celé a schválené (heslo oddíly 2, 5, 5.1; IS 5 a 5.1 bez GPT). **H269** definice sféry a stín S1 platí (§55). **H272** nápady zařazeny. **V-85 až V-88** definice čtyř vět (§59); zkouška na tužce (84) na ně čeká. Vzorové čtení u boty = #245 (ne appka; věta 1 potvrzena H268; B v appce není). Pak druhá a třetí sféra, definice druhé věty (#235), skript tabulek cest, Zrcadlo. IS obrazy v2 zaostávají za EN (§46); zdroje.js → BACKLOG.
 - **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; šest vět se do CLAUDE.md zapíše až po týdnu (DECISIONS 2026-12-25 (1)).
 - **Krok 1 běží od 2026-12-25** (CODE-tune, vypínač `hooks/claude/mene-textu.json`). Změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26` (25. 12. je smíšený den), výsledek a další krok předložit ownerovi. Cíle: naprava.md krok 1.
 - Karty: 74 řádků bez jeho slov je 🔶 proposal (commit 93e8993), 82 z jeho slov zůstává ✅ do svého tématu.

@@ -952,3 +952,16 @@ Owner: *„tak to meni gemini pohled? jaky je z toho vysledek?“* Gemini: `../2
 - Můj „nesouhlas“ s *shift* nebyl skutečný: říkali jsme totéž.
 - 81: důvod opravuji. N16 není „splněné“; schválené pravidlo o napětí chce u každé strany, co by se ztratilo, a neutrální póly chtějí opak. Smazat proto, že je nahrazené.
 - 79 a 80 jsou jedna věc (**V-84**): jedna zkouška na tužce, jeden obraz, dvě až tři pokračování, u každého zapsáno, co se mění (síla, načasování, vedlejší účinek). Druhy obrazu (akce, stav, odhalení) jen jako štítek, aby bylo vidět, co sféře chybí.
+
+## 59. 81–84 platí (H272); zkouška na tužce čeká na stavbu čtení (2026-12-28)
+
+`zdroje.js "single" V4` pro tužku hlásí **MISSING APPROVED SOURCE**: v `kostra-v4/single.md` nejsou schválené řádky *1 entry gate*, *2 what the image holds*, *3 shift*, *4 closing point*. Pokračování proto nepíšu; bez definice 3. věty by nebylo, proti čemu je zkoušet.
+
+**K odsouhlasení** (každá jedna definice; podrobnosti dál v řádcích „how“, „cost“, „shadow“, které zůstávají 🔶):
+
+- **V-85** *1 entry gate: a finished image from the library that holds the forces of the sphere; the model may only adjust it. Where it can, it starts at the moment when nothing is decided yet, and it does not say everything.*
+- **V-86** *2 what the image holds: the second sentence shows what is hidden in the image, how such a thing goes in a life. It hints and does not say it outright.*
+- **V-87** *3 shift: something shifts in the image and the reading stays in the action, without repeating the first sentence. It stays inside one tension of the sphere; what it costs may show and is never named.*
+- **V-88** *4 closing point: an open, impersonal question inside the image, with two answers that can both honestly be given. It asks about weight or cost, not “A or B”, and does not repeat ✦.*
+
+**Štítky druhů obrazu (84, můj úsudek):** S2 má tužku jako *stav* a lžíci jako *odhalení*; obraz s *akcí* S2 nemá.

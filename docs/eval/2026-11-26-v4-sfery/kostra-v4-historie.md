@@ -658,6 +658,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 269. **Platí stín první sféry a definice sféry: sféra říká, kterou událostí a kterým napětím z podstaty runy čtení jde, a každá má svůj stín** (2026-12-27, odpověď na otázku „Platí věty 72 a 76?“): *„72, 76 platí“*
 270. **Platí řádek o jménu sféry a úvod karty, definice se v nich neopakuje** (2026-12-28, odpověď na otázku „Platí věty 77 a 78?“): *„77.78 ano“*
 271. **Čekající nápady: dobrý a pasuje k runě zapracovat; mimo to, co u Rúnara chceme, smazat; patří-li jiné runě, jde k ní a čeká; stejně s nápady ležícími mimo tyto dokumenty, ale opatrně** (2026-12-28, s Geminiho rozborem čekajících nápadů): *„gemini prosel waitong idea. to je prave to co se ma zapracovat pokud je to donbry napad a pasuje pro runu. ideas ktere jsou mimo to co u runara chceme ta smazat. to co si najde misto u jine runy jak gemini treba popisuje tak ma jit k te rune a cekat na zapojeni.“* · *„takhle mame hodne napadu mimo tyhle dokumenty a melo by se snema zachazet stejne, ale opatrne aby nevznikl chaos!“*
+272. **Platí zařazení čekajících nápadů: neutrální dvojice smazat (nahrazené pravidlem o napětí); stejné prostředí pro jinou runu až u Hagalazu; atmosféru a modernější obrazy nechat; proměnné scény a pokračování vyzkoušet jako jednu věc na tužce** (2026-12-28, odpověď na otázku „Platí zařazení 81 až 84?“): *„81–84 platí“*
 
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |

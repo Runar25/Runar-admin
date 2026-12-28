@@ -3627,6 +3627,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H272": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva 2026-12-28 v session 009e0353: celá zpráva je citovaná věta, odpověď na otázku, jestli platí zařazení 81 až 84.",
+   "otazka": "Does the sorting 81 to 84 of the waiting ideas hold?",
+   "vyklad": "Decision: it holds. N16 is removed (replaced by the tension rule), N18 waits for Hagalaz, N3 and N4 stay, N17 and N19 are tried as one thing on the pencil image.",
+   "vaha": "fixed",
+   "jednorazove": "zařazení konkrétních nápadů; tabulka Waiting ideas karty sfér to drží",
+   "puvod": {
+    "otisk": "40548148f305",
+    "kde": [
+     "2026-12-28 00:26 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

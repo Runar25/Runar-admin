@@ -59,10 +59,9 @@
 |---|---|---|---|
 | N3 | **natural, or more modern images by the person's taste** | the owner to Gemini, `owner-slova-gemini.json` | once technology is allowed (not today, 4J14) |
 | N4 | **themes with atmosphere:** northern lights, gazing into a fire, painting a landscape or a portrait, a reflection in a mirror | same place | for spheres that have no image |
-| N16 | **neutral poles of a sphere** (yielding ↔ firm shape, not malleable ↔ rigid), so a sphere does not assume a difficulty | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | rewrite the poles of one Kenaz sphere and read them blind for a hidden problem |
-| N17 | **three kinds of image** (action · state · revelation) and one field *shift* with 2–3 paired branches: the library makes the variety, not the model | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | label the Kenaz images by kind; see which kind a sphere lacks |
-| N18 | **same setting, different action:** the verb and the state of the material tell runes apart, so not every rune gets its own fire | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §2.11) | one setting, three runes, blind assignment |
-| N19 | **one scene, several variables** (amount of force, timing, side effect) for variety without new scenes | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | three readings of one Kenaz image, each with another variable |
+| N17 | **three kinds of image** (action · state · revelation) and one field *shift* with 2–3 paired branches: the library makes the variety, not the model | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | in trial with N19 on the pencil (H272); kinds only as a label, to see what a sphere lacks |
+| N18 | **same setting, different action:** the verb and the state of the material tell runes apart, so not every rune gets its own fire | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §2.11) | one setting, three runes, blind assignment; waits for the building of Hagalaz (H272) |
+| N19 | **one scene, several variables** (amount of force, timing, side effect) for variety without new scenes | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | in trial with N17 on the pencil (H272): two or three continuations of one image, each with the variable it changes |
 
 ## Sources
 [`../system-obrazu.md`](../system-obrazu.md) (the whole system) · `docs/postup-obraz.md` (rules of the sentence) · [`../knihovna/sfery-vrstvy.json`](../knihovna/sfery-vrstvy.json) · [`../knihovna/obrazy-navrh.json`](../knihovna/obrazy-navrh.json) (guarded by `scripts/verify_obrazy_navrh.js`)
