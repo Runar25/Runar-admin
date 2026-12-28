@@ -31,7 +31,9 @@ const CLAUDE_HISTORIE = [
 function kontrolaClaude() {
   const f = path.join(ROOT, 'CLAUDE.md');
   if (!fs.existsSync(f)) return [];
-  const buf = fs.readFileSync(f), vady = [];
+  // Bajty bez \r (2026-12-28): git dá do čisté kopie konce řádků CRLF, ve stromě je LF — tentýž commit tu prošel a pre-push ho zastavil všem.
+  const cti = (x) => Buffer.from(fs.readFileSync(x, 'utf8').replace(/\r/g, ''));
+  const buf = cti(f), vady = [];
   const radku = (buf.toString('utf8').match(/\n/g) || []).length;   // jako wc -l
   if (radku > CLAUDE_STROP_RADKY)
     vady.push('FAIL  CLAUDE.md má ' + radku + ' řádků, strop ' + CLAUDE_STROP_RADKY + ' — zkrať: detail k vlastníkovi (docs/projekt-mapa.md, pravidla-duvody.md, paměť), tady pravidlo + odkaz');
@@ -46,10 +48,12 @@ function kontrolaClaude() {
   for (const p of importy.concat(['memory/MEMORY.md'])) {
     const fp = path.join(ROOT, p);
     if (!fs.existsSync(fp)) { vady.push('FAIL  CLAUDE.md importuje ' + p + ', který neexistuje'); continue; }
-    const n = fs.statSync(fp).size; vzdy += n; rozpis.push(p + ' ' + n);
+    const n = cti(fp).length; vzdy += n; rozpis.push(p + ' ' + n);
   }
   if (vzdy > VZDY_STROP_B)
-    vady.push('FAIL  CLAUDE.md: vždy načtený text má ' + vzdy + ' B, strop ' + VZDY_STROP_B + ' B (' + rozpis.join(' · ') + ') — plné znění do docs/pravidla.md, '
+    // řádek pro každý soubor součtu: pre-commit zastaví jen vadu na commitovaném souboru a strop 2026-12-28 přetáhl MEMORY.md, ne CLAUDE.md
+    for (const c of ['CLAUDE.md', ...importy, 'memory/MEMORY.md'])
+      vady.push('FAIL  ' + c + ': vždy načtený text má ' + vzdy + ' B, strop ' + VZDY_STROP_B + ' B (' + rozpis.join(' · ') + ') — plné znění do docs/pravidla.md, '
               + 'pravidlo k souboru do scripts/utils/pravidla_mapa.json, paměť se spouští místo řádku v indexu');
   buf.toString('utf8').split('\n').forEach((l, i) => {
     for (const [re, co] of CLAUDE_HISTORIE)
