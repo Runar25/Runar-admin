@@ -27,6 +27,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/')
 # git bez proměnných, které nastaví hook (GIT_INDEX_FILE, GIT_DIR…): jinak by příkazy v kopii sahaly na index hlavního stromu.
+# Fronta prohlížečů i mimo smoke (2026-12-28, owner 2026-12-27 „omez ty prohlizece hned“): útoky puštěné ručně ji obcházely, prohlížečů běželo
+# víc než dva a po dopoledním běhu zbylo v %TEMP% přes 40 profilů, které už nejdou smazat. Ze smoke sem proměnná přijde hotová.
+if 'prohlizec_fronta.js' not in os.environ.get('NODE_OPTIONS', ''):
+    os.environ['NODE_OPTIONS'] = (os.environ.get('NODE_OPTIONS', '') + ' --require "' + ROOT.replace(chr(92), '/') + '/scripts/utils/prohlizec_fronta.js"').strip()
+    os.environ.setdefault('RUNAR_PROTI_LIMIT_S', '840')   # čekání ve frontě není zaseknutá kontrola
 ENV = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
 # Cache ve SPOLEČNÉM .git: pre-push pouští smoke v dočasném worktree, kde je .git soubor — cache v něm by nepřežila ani jeden push.
 _spol = subprocess.run(['git', '-C', ROOT, 'rev-parse', '--path-format=absolute', '--git-common-dir'],

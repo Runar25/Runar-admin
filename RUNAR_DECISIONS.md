@@ -222,6 +222,7 @@
 - **Rozhodl:** owner 2026-12-28 (pokyn): *„optimalizace celeho systemu je vice nez zadana!“*
 - **Proč:** dva běhy naráz si přepisovaly seznam hotových útoků (21 zmizelo); další odeslání je zkoušelo znovu po jednom, asi čtvrt hodiny, a drželo frontu všem. Dělal to i push, který už měl jinou kontrolu červenou.
 - **Co:** výsledky se k seznamu přidávají pod zámkem; víc než 5 útoků běží po dávkách ve 4 kopiích naráz, útok bez výsledku je chyba. Když ve smoke už něco selhalo, útoky počkají na opravený běh.
+- **Prohlížeče:** útoky puštěné mimo smoke jdou taky frontou (nejvýš dva naráz). Předtím ji obcházely a dopoledne po nich zbylo přes 40 profilů, které ESET zamkl; po opravě 455 útoků a žádný nový.
 - **Hranice:** žádný útok se nevynechal, jen odložil; push s červenou kontrolou neprojde ani tak.
 - **Nosič:** `scripts/protipriklady.py` (`--test-cache` pouští `scripts/verify_samotesty.py`), `smoke.py`.
 - Affected doc(s): žádný.
