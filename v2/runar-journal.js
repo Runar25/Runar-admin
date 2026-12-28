@@ -367,9 +367,10 @@ async function denikUloz(k) {
   if (!z || !n) return;
   var psano = { note: n.value, note_later: l ? l.value : '' }, uid = currentUser.id;
   var note = psano.note.trim().slice(0, 2000) || null, later = l ? psano.note_later.trim().slice(0, 2000) || null : z.e.note_later || null;
-  const { data, error } = z.den
-    ? await sb.from('rune_day').update({ note: note, note_later: later }).eq('user_id', uid).eq('den', z.den).select('den')
-    : await sb.from('readings').update({ note: note, note_later: later }).eq('user_id', uid).eq('id', z.e.id).select('id');
+  let zapis;
+  if (z.den) zapis = await sb.from('rune_day').update({ note: note, note_later: later }).eq('user_id', uid).eq('den', z.den).select('den')
+  else zapis = await sb.from('readings').update({ note: note, note_later: later }).eq('user_id', uid).eq('id', z.e.id).select('id');
+  const { data, error } = zapis;
   if (error || !data || !data.length) {   // text zůstává v poli
     console.error('journal note save failed:', error ? error.message : 'no row');
     showToast(t('err_generic'));
