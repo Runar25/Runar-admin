@@ -3,10 +3,20 @@
 **State:** MOVING · **Kept by:** CODE-tune (builds it) · **This card alone owns:** how the screens of V4 look and follow each other, what is picked, what is kept in reserve and what is missing.
 **Look at it here:** `docs/nahledy/2026-12-28-prostredi-v4.html` (live phones; part 4 = the whole way from the draw to the journal). How each screen came about,
 with the owner's words: `docs/nahledy/2026-12-28-prostredi-v4/README.md`. What the texts on the screens must do: the cards in `docs/eval/2026-11-26-v4-sfery/kostra-v4/`.
+Rune of the day and the way from it into its reading: `docs/nahledy/2026-12-29-runa-dne-v4.html`.
 Icelandic version: `kostra/rozhrani-v4.is.md` (filled after the owner approves EN).
 
 Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not picked · ❓ nobody has designed it. **D** = `RUNAR_DECISIONS.md` or its archive · **H** = the register.
 **Nothing below is in the app** except the guide panel. None of it has been tried on a real phone.
+
+## Rune of the day
+| step | what is on the screen | state | source |
+|---|---|---|---|
+| morning | the 25 stones at once, one line above them, LET THE RUNES DECIDE | 🔶 | preview 2026-12-29 |
+| the sentence | large stone, name, one sentence in large type and OPEN THE READING; a tap on the stone shows its general words, as in step 2 below | 🔶 | H125 · preview |
+| where the button leads | a sentence about one way opens the reading of that way at once; a sentence about the rune itself leads to the choice of ways | 🔶 | H68, H121 |
+| the transition | A the stone shrinks to its place in the reading and the text lights up sentence by sentence (recommended) · B the same and the sentence moves above the reading · C sideways, as between screens today | 🔶 owner picks | preview |
+| later that day | the same sentence, a line for a note, and BACK TO THE READING once it was opened | 🔶 | H106 · preview |
 
 ## The way through one rune
 | step | what is on the screen | state | source |
@@ -50,13 +60,14 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 ## Missing
 | # | what | who decides or writes |
 |---|---|---|
-| 1 | ❓ **screens nobody has drawn for V4:** rune of the day and the tap from it straight into its reading (H68) · life rune · Collection with the ways of a rune · journal with the Mirror and the Lantern | design: CODE-tune; content: their V4 cards |
+| 1 | ❓ **screens nobody has drawn for V4:** life rune · Collection with the ways of a rune · journal with the Mirror and the Lantern | design: CODE-tune; content: their V4 cards |
 | 2 | ❓ Blank, which has no ways (70) · reading for someone else (71) · visitor without an account (73) | owner |
 | 3 | ❓ which parts are read aloud, so where the candle stands (72) | owner |
 | 4 | ❓ whether the app keeps the Mirror and the Lantern by itself or only after a tap; the preview shows a button, the card `navrat.md` proposes a mark *save* | owner |
 | 5 | ❓ Mirror longer than about 41 words or with the largest *Aa*: a limit, or a stone that grows with the text | CODE-tune when building |
 | 6 | ❓ computer screen and Icelandic labels: the preview is a phone in English | CODE-tune |
-| 7 | texts: Lantern 1 for the areas, words under the areas, sentences under the ways of the other runes, all spreads | CODE-v4 |
+| 7 | ❓ whether the reading opened from the rune of the day costs one rune reading like any other, or is part of the free rune of the day | owner |
+| 8 | texts: Lantern 1 for the areas, words under the areas, sentences under the ways of the other runes, all spreads | CODE-v4 |
 
 ## Order of building
 Behind a switch for admin only, first Kenaz (the only rune with approved ways). Today's form stays for everyone until the other runes have their texts,
