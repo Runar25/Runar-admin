@@ -160,7 +160,7 @@ serve(async (req) => {
   // zabírá: po přečtení čtení nahlas nesmí počet našeho hlasu vzrůst. Jen čtení, nic nemaže. Chyba nesmí shodit zbytek záložky.
   let history: any = null;
   try {
-    const hr = await fetch("https://api.elevenlabs.io/v1/history?page_size=1000", { headers: { "xi-api-key": key } });
+    const hr = await fetch("https://api.elevenlabs.io/v1/history?page_size=1000", { headers: { "xi-api-key": key }, signal: AbortSignal.timeout(15000) });
     if (hr.ok) {
       const hd: any = await hr.json();
       const items: any[] = Array.isArray(hd?.history) ? hd.history : [];

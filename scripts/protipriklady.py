@@ -541,6 +541,8 @@ PRIPADY = [
  ('chyti', 'verify_prompt_stin.js', 'supabase/functions/_shared/prompt_server.mjs', 'replace', 'if (delka(u.question) > STROP.volny || delka(u.name) > STROP.jmeno) return "input_too_long";', ''),
  # ㊎ mapa ochran (2026-10-21, CODE-read): vypnutá brána · obrácený limit · nová ochrana bez zápisu · nový mode · nová funkce
  ('chyti', 'verify_mapa_ochran.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (!userId) return json({ error: "unauthorized" }, 401);', 'if (false && (!userId)) return json({ error: "unauthorized" }, 401);'),
+ ('chyti', 'verify_mapa_ochran.js', 'supabase/functions/rune-day-push/index.ts', 'replace', ', signal: AbortSignal.timeout(10000) });', ' });'),
+ ('chyti', 'verify_mapa_ochran.js', 'v2/runar-reading.js', 'replace', 'signal: casovyStrop(150000),', ''),
  ('chyti', 'verify_mapa_ochran.js', 'supabase/functions/send-line/index.ts', 'replace', 'if (zprava.length > MAX_ZNAKU)', 'if (zprava.length < MAX_ZNAKU)'),
  ('chyti', 'verify_mapa_ochran.js', 'supabase/functions/reset-tree/index.ts', 'replace', '    if (!prof?.is_tester) return', '    if (!user.email) return json({ error: "x" }, 403);\n    if (!prof?.is_tester) return'),
  ('chyti', 'verify_mapa_ochran.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (!prompt && mode !== "resave"', 'if (mode === "free" + "bie") return json({ ok: 1 });\n    if (!prompt && mode !== "resave"'),
@@ -706,6 +708,8 @@ PRIPADY = [
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', ''),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '_rodUkaz(res.rune || r.n, res.text, L); _rodJazyk();', '_rodUkaz(res.rune || r.n, res.text, lang);'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', 'return muj || chyba ? true : null;', 'return true;'),
+ ('chyti', 'verify_odchod_uctu.js', 'v2/runar-app.js', 'replace', 'if (prevUser && currentUser && prevUser.id !== currentUser.id)', 'if (false)'),
+ ('chyti', 'verify_odchod_uctu.js', 'v2/runar-tree.js', 'replace', '  _lifeRuneLang = L;', '  _lifeRuneLang = lang;'),
  ('nesmi', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'pol.find((p) => p?.request_id === req)', 'pol[0]'),
  ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'if (!r.ok) {', 'if (false) {'),

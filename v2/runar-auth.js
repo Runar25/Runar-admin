@@ -43,7 +43,7 @@ async function confirmDeleteAccount() {
     if (!token) throw new Error('Not authenticated');
 
     const res  = await fetch(SB_URL + '/functions/v1/delete-account', {
-      method:  'POST',
+      method:  'POST', signal: casovyStrop(60000),
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
     });
     const data = await res.json();
@@ -409,7 +409,7 @@ async function redeemCode() {
     const res  = await fetch(
       SB_URL + '/functions/v1/redeem-code',
       {
-        method: 'POST',
+        method: 'POST', signal: casovyStrop(45000),   // druhý pokus po ztracené odpovědi kredity nezdvojí (redeem-code)
         headers: {
           'Content-Type':  'application/json',
           'Authorization': `Bearer ${session?.access_token}`,

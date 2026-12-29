@@ -442,7 +442,7 @@ async function playReadingVoice() {
     const h = { 'Content-Type': 'application/json' };
     if (session && session.access_token) h['Authorization'] = 'Bearer ' + session.access_token;
     // `text` jen pro starou verzi serveru (do nasazení); nová si text vezme z deníku podle reading_id.
-    const res = await fetch(EL_PROXY, { method: 'POST', headers: h, body: JSON.stringify({ reading_id: e.id, lang: e.lang, text: z.text }) });
+    const res = await fetch(EL_PROXY, { method: 'POST', signal: casovyStrop(150000), headers: h, body: JSON.stringify({ reading_id: e.id, lang: e.lang, text: z.text }) });
     let data = {};
     try { data = await res.json(); } catch (_e) {}
     if (!res.ok || !data.audio_url) {

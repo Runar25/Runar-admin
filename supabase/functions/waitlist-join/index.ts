@@ -99,7 +99,10 @@ Deno.serve(async (req) => {
       templateId: BREVO_TEMPLATE_ID,
       redirectionUrl: REDIRECT_URL,
     }),
-  });
+    signal: AbortSignal.timeout(15000),
+  }).catch((e) => { console.error("waitlist-join: Brevo unreachable: " + String((e as Error).message).slice(0, 200)); return null; });
+  // Do 2026-12-29 výpadek spojení shodil funkci bez hlaviček CORS a formulář na webu nedostal žádnou odpověď.
+  if (!res) return json({ error: "server_error" }, 502);
 
   if (res.ok) {
     await Promise.allSettled([zapisUdalost(sb, z), oznam(sb, key, z)]);   // ani jedno nesmí registraci shodit
@@ -137,6 +140,7 @@ async function oznam(sb: ReturnType<typeof createClient>, key: string, z: string
       textContent: "Someone joined the Rúnar waitlist (awaiting e-mail confirmation)." + (z ? " Channel: " + z + "." : ""),
       tags: ["waitlist"],
     }),
+    signal: AbortSignal.timeout(15000),
   });
   if (!r.ok) console.error("waitlist-join: notify Brevo " + r.status + ": " + (await r.text()).slice(0, 200));
 }

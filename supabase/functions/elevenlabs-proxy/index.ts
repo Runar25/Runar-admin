@@ -83,7 +83,7 @@ async function smazHistorii(text: string, odUnix: number, reqId: string | null):
   try {
     for (let pokus = 0; pokus <= CEKANI_HISTORIE_MS.length; pokus++) {
       const r = await fetch(`https://api.elevenlabs.io/v1/history?voice_id=${EL_VOICE_ID}&date_after_unix=${odUnix}&page_size=50`,
-        { headers: hlavicky });
+        { headers: hlavicky, signal: AbortSignal.timeout(15000) });
       if (!r.ok) { console.warn(`EL history list ${r.status}: ${(await r.text()).slice(0, 200)}`); await hlasMazani(false, "list " + r.status, kde); return; }
       const d: any = await r.json();
       const pol: any[] = d?.history || [];
@@ -91,7 +91,7 @@ async function smazHistorii(text: string, odUnix: number, reqId: string | null):
       const podleId = reqId ? pol.find((h) => h?.request_id === reqId) : undefined;
       const naj = podleId || pol.find((h) => normalizuj(h?.text ?? "") === normalizuj(text));
       if (naj?.history_item_id) {
-        const del = await fetch(`https://api.elevenlabs.io/v1/history/${naj.history_item_id}`, { method: "DELETE", headers: hlavicky });
+        const del = await fetch(`https://api.elevenlabs.io/v1/history/${naj.history_item_id}`, { method: "DELETE", headers: hlavicky, signal: AbortSignal.timeout(15000) });
         if (!del.ok) { console.warn(`EL history delete ${del.status}: ${(await del.text()).slice(0, 200)}`); await hlasMazani(false, "delete " + del.status, kde); }
         else { console.log(`EL history deleted (match: ${podleId ? "request_id" : "text"}, try ${pokus + 1})`); await hlasMazani(true); }
         return;
@@ -282,6 +282,8 @@ serve(async (req) => {
           model_id: resolvedModel,
           voice_settings: EL_VOICE_SETTINGS,
         }),
+        // Zaseknuté spojení (2026-12-29): bez stropu by funkci ukončila až platforma a zámek hlasu by zůstal. Kratší než strop appky (150 s).
+        signal: AbortSignal.timeout(120000),
       },
     ).catch(async (e) => { await pustZamek(); throw e; });
 

@@ -278,10 +278,27 @@ const mody = modyVKodu(), mapaMody = Object.keys((MAPA['claude-proxy'] || {}).mo
 for (const m of mody) if (!mapaMody.includes(m)) vady.push(`FAIL  supabase/functions/claude-proxy/index.ts — mode "${m}" není v mapě (kdo smí, účtuje se?)`);
 for (const m of mapaMody) if (!mody.includes(m)) vady.push(`FAIL  scripts/verify_mapa_ochran.js — mapa jmenuje mode "${m}", který claude-proxy nezná`);
 
+// Časový strop (2026-12-29): každé volání ven ze serveru i z appky na server nese `signal`. Do té doby ho nemělo 11 volání serveru a 8 appky:
+// jedno zaseknuté spojení zdrželo všechno za ním (upozornění na runu dne ostatním, hlas čtení se zamčeným zámkem, tlačítko navždy „pracuje“).
+const V2 = path.join(DIR, '..', '..', 'v2');
+const soubory = [...funkce.map((fn) => path.join(DIR, fn, 'index.ts')), ...fs.readdirSync(path.join(DIR, '_shared')).filter((f) => f.endsWith('.ts')).map((f) => path.join(DIR, '_shared', f)),
+  ...['app', 'auth', 'reading', 'journal', 'runa-dne', 'tree', 'utils'].map((f) => path.join(V2, 'runar-' + f + '.js'))];
+let volani = 0;
+for (const f of soubory) {
+  const src = fs.readFileSync(f, 'utf8');
+  for (const m of src.matchAll(/(?:await|=)\s+f(?:etch)?\(/g)) {
+    let i = m.index + m[0].length, hl = 1;
+    while (i < src.length && hl) { if (src[i] === '(') hl++; else if (src[i] === ')') hl--; i++; }
+    volani++;
+    if (!/\bsignal:/.test(src.slice(m.index, i))) vady.push(`FAIL  ${path.relative(path.join(DIR, '..', '..'), f).replace(/\\/g, '/')}:${src.slice(0, m.index).split('\n').length} volání bez časového stropu (signal)`);
+  }
+}
+if (volani < 20) vady.push(`FAIL  scripts/verify_mapa_ochran.js — našla jen ${volani} volání fetch; hledání je slepé`);
+
 if (vady.length) {
   vady.forEach((v) => console.log(v));
   console.log(`FAIL  mapa ochran: ${vady.length} nález(ů)`);
   process.exit(1);
 }
 const n = Object.values(MAPA).reduce((a, m) => a + Object.keys(m.ochrany).length, 0);
-console.log(`OK    mapa ochran: ${funkce.length} edge funkcí, ${mody.length} módů claude-proxy, ${n} ochran — všechny v kódu i v mapě`);
+console.log(`OK    mapa ochran: ${funkce.length} edge funkcí, ${mody.length} módů claude-proxy, ${n} ochran — všechny v kódu i v mapě; ${volani} volání po síti má časový strop`);

@@ -28,13 +28,13 @@ export async function doklidHistorii(db: any, key: string, ted: Date, f: typeof 
   let smazano = 0, zbyva = 0;
   for (const { req, od: odS } of cekaji.values()) {
     const h = { "xi-api-key": key };
-    const r = await f(`https://api.elevenlabs.io/v1/history?voice_id=${EL_VOICE_ID}&date_after_unix=${odS}&date_before_unix=${odS + OKNO_S}&page_size=1000`, { headers: h });
+    const r = await f(`https://api.elevenlabs.io/v1/history?voice_id=${EL_VOICE_ID}&date_after_unix=${odS}&date_before_unix=${odS + OKNO_S}&page_size=1000`, { headers: h, signal: AbortSignal.timeout(15000) });
     if (!r.ok) { console.warn("EL history retry: list " + r.status); zbyva++; continue; }
     // deno-lint-ignore no-explicit-any
     const pol: any[] = (await r.json())?.history ?? [];
     const nase = req ? pol.find((p) => p?.request_id === req) : undefined;
     if (nase?.history_item_id) {
-      const del = await f(`https://api.elevenlabs.io/v1/history/${nase.history_item_id}`, { method: "DELETE", headers: h });
+      const del = await f(`https://api.elevenlabs.io/v1/history/${nase.history_item_id}`, { method: "DELETE", headers: h, signal: AbortSignal.timeout(15000) });
       if (!del.ok) { console.warn("EL history retry: delete " + del.status); zbyva++; continue; }
     } else if (pol.length) { console.warn("EL history retry: item not recognised among " + pol.length); zbyva++; continue; }
     const { error: zErr } = await db.from("ops_events").insert({ kind: "purge",

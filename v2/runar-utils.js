@@ -96,6 +96,8 @@ function myslenkaSvg() {
 // stash the reading/ask (text + meta are both known here) in localStorage and re-send it,
 // idempotent on a client-generated id, once things recover. See claude-proxy mode:'resave'.
 // Loss window: the user clears storage / never returns before recovery.
+// Časový strop požadavku na server (2026-12-29): spojení, které nikdy neskončí, by nechalo tlačítko navždy „pracovat“. Starý prohlížeč bez stropu.
+function casovyStrop(ms) { return (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(ms) : undefined; }
 function _uuid() {
   try { if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -1392,7 +1394,7 @@ async function hlasBlob(adresa) {
     for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
     return new Blob([b], { type: m[1] });
   }
-  var r = await fetch(adresa);
+  var r = await fetch(adresa, { signal: casovyStrop(60000) });
   if (!r.ok) throw new Error('voice file ' + r.status);   // vypršelá adresa vrací text chyby, ten do přehrávače nepatří
   return r.blob();
 }

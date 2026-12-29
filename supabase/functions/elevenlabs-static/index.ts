@@ -120,6 +120,7 @@ serve(async (req) => {
           model_id: resolvedModel,
           voice_settings: EL_VOICE_SETTINGS,
         }),
+        signal: AbortSignal.timeout(120000),
       }
     )
 

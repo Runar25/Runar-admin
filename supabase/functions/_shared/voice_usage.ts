@@ -19,7 +19,7 @@ export async function logVoice(sb: any, row: {
 // Stav předplatného EL. Vrací celou odpověď (null při chybě) — názvy polí se neopisují, `raw` je nese všechny.
 export async function fetchQuota(key: string): Promise<Record<string, unknown> | null> {
   try {
-    const res = await fetch("https://api.elevenlabs.io/v1/user/subscription", { headers: { "xi-api-key": key } });
+    const res = await fetch("https://api.elevenlabs.io/v1/user/subscription", { headers: { "xi-api-key": key }, signal: AbortSignal.timeout(8000) });   // na stav kreditů čeká hlas čtení (2026-12-29)
     if (!res.ok) { console.error("EL subscription:", res.status, (await res.text().catch(() => "")).slice(0, 200)); return null; }
     return await res.json();
   } catch (e) {

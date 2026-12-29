@@ -79,7 +79,7 @@ const ok = (c, m) => { console.log((c ? '  ok    ' : '  FAIL  ') + m); if (!c) f
   if (a1 < 0 || b1 < a1) { console.log('FAIL  v runar-app.js chybí ZTRACENO_MS / callProxy'); process.exit(1); }
   const ztrata = async (o) => {
     let cas = 1e6, dotazu = 0;
-    const X = { console: { log() {}, warn() {}, error() {} }, Promise, JSON, Math, Date: { now: () => cas }, AbortSignal: undefined,
+    const X = { console: { log() {}, warn() {}, error() {} }, Promise, JSON, Math, Date: { now: () => cas }, casovyStrop: () => undefined,
       setTimeout: (f, ms) => { cas += ms; Promise.resolve().then(f); }, PROXY: 'x', _stinVezmi: () => undefined, updateAuthUI() {}, _prihlaseniVyprselo: () => false,
       currentUser: { id: 'A' }, userTier: 'premium', userCredits: 0,
       fetch: async () => { cas += o.spadlo; if (o.odhlasi) X.currentUser = null; throw new Error('Load failed'); } };

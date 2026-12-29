@@ -33,7 +33,9 @@ async function posli(komu: string, e: { subject: string; html: string; text: str
     headers: { "api-key": key, "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({ sender: ODESILATEL, to: [{ email: komu }], subject: e.subject, htmlContent: e.html, textContent: e.text,
       tags: ["inactive"] }),
-  });
+    signal: AbortSignal.timeout(15000),
+  }).catch((e) => { console.error("inactive-accounts: Brevo unreachable: " + String((e as Error).message).slice(0, 200)); return null; });
+  if (!r) return false;   // jeden nedostupný e-mail nesmí zastavit ostatní účty (2026-12-29)
   if (!r.ok) { console.error("inactive-accounts: Brevo " + r.status + ": " + (await r.text()).slice(0, 200)); return false; }
   return true;
 }

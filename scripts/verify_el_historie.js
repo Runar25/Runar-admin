@@ -36,7 +36,7 @@ async function beh(scenar) {
   let volani = 0;
   const ctx = {
     console: { log: (...x) => log.push('log ' + x.join(' ')), warn: (...x) => log.push('warn ' + x.join(' ')), error: (...x) => log.push('error ' + x.join(' ')) },
-    setTimeout: (f) => f(), EL_VOICE_ID: 'VOICE', EL_API_KEY: 'k',
+    setTimeout: (f) => f(), EL_VOICE_ID: 'VOICE', EL_API_KEY: 'k', AbortSignal: { timeout: () => undefined },
     normalizuj: (s) => String(s ?? '').replace(/\s+/g, ' ').trim(),   // táž definice jako _shared/voice_ticket.ts
     fetch: async (url, opt) => {
       if (opt && opt.method === 'DELETE') {
@@ -104,7 +104,7 @@ const nase = (t) => ({ history_item_id: 'NASE', request_id: 'r-nase', text: t })
   ok(!d.zapsano.length && d.v.zbyva === 1, 'výpis historie selhal: prázdno se nebere jako smazáno');
   // selhání z proxy musí nést, podle čeho ho ráno najít
   r = null; const zap = [];
-  { const ctx2 = { console: { log() {}, warn() {}, error() {} }, setTimeout: (f) => f(), EL_VOICE_ID: 'VOICE', EL_API_KEY: 'k', normalizuj: (s) => String(s ?? ''),
+  { const ctx2 = { console: { log() {}, warn() {}, error() {} }, setTimeout: (f) => f(), EL_VOICE_ID: 'VOICE', EL_API_KEY: 'k', AbortSignal: { timeout: () => undefined }, normalizuj: (s) => String(s ?? ''),
       sb: () => ({ from: () => ({ insert: async (x) => { zap.push(x.detail); return { error: null }; } }) }), fetch: async () => ({ ok: true, status: 200, json: async () => ({ history: [] }) }) };
     vm.createContext(ctx2); vm.runInContext(js + '\n;globalThis.__smaz = smazHistorii;', ctx2); await ctx2.__smaz(TEXT, 1000, 'r-nase'); }
   ok(zap.length === 1 && zap[0].ok === false && zap[0].req === 'r-nase' && zap[0].od === 1000 && !JSON.stringify(zap).includes(TEXT), 'selhání mazání nese request-id a čas, ne text čtení');

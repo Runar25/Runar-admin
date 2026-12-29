@@ -1535,7 +1535,7 @@ async function generateVoice() {
     // serveru, dokud se nová nenasadí; nová ho od ne-admina nebere.
     const _rt = _rtNyni();   // čtení, které je na obrazovce (po přepnutí jazyka to není _lastReadingId)
     const res = await fetch(EL_PROXY, {
-      method: 'POST',
+      method: 'POST', signal: casovyStrop(150000),
       headers: elHeaders,
       body: JSON.stringify({ text: deepText, lang, reading_id: _rt.id || undefined,
                              ticket: _rt.voice ? _rt.voice.ticket : undefined, voice_text: _rt.voice ? _rt.voice.text : undefined })

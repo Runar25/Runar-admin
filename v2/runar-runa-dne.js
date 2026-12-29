@@ -122,7 +122,7 @@ async function _rodHlas() {
     var s = await sb.auth.getSession();
     var tok = s && s.data && s.data.session ? s.data.session.access_token : '';
     // admin text bez čtení (elevenlabs-proxy, větev „admin“ — jako Teach ve shrine); nikomu jinému server text nevezme
-    var res = await fetch(EL_PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+    var res = await fetch(EL_PROXY, { method: 'POST', signal: casovyStrop(150000), headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
       body: JSON.stringify({ text: _rodText.text, lang: lang }) });
     var d = await res.json().catch(function () { return {}; });
     if (!res.ok || !d.audio_url) throw new Error('voice ' + res.status + ' ' + ((d && d.error) || ''));
@@ -359,7 +359,7 @@ async function rodPushTest() {
   try {
     var s = await sb.auth.getSession();
     var tok = s && s.data && s.data.session ? s.data.session.access_token : '';
-    var r = await fetch(SB_URL + '/functions/v1/rune-day-push', { method: 'POST',
+    var r = await fetch(SB_URL + '/functions/v1/rune-day-push', { method: 'POST', signal: casovyStrop(45000),
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ mode: 'me' }) });
     var d = await r.json().catch(function () { return {}; });
     if (!r.ok || !d.sent) {

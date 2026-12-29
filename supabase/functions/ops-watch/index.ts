@@ -42,7 +42,9 @@ async function posli(e: Email): Promise<boolean> {
     headers: { "api-key": key, "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({ sender: ODESILATEL, to: [{ email: PRIJEMCE, name: "Rúnar" }], subject: e.subject,
       htmlContent: e.html, textContent: e.text, tags: ["ops"] }),
-  });
+    signal: AbortSignal.timeout(15000),
+  }).catch((e) => { console.error("ops-watch: Brevo unreachable: " + String((e as Error).message).slice(0, 200)); return null; });
+  if (!r) return false;   // stav upozornění se neuloží, další běh to zkusí znovu
   if (!r.ok) { console.error("ops-watch: Brevo " + r.status + ": " + (await r.text()).slice(0, 200)); return false; }
   return true;
 }

@@ -892,7 +892,7 @@ async function sendLine() {
     const token = session && session.access_token;
     if (!token) throw new Error('not_authenticated');
     const res = await fetch(LINE_FN, {
-      method: 'POST',
+      method: 'POST', signal: casovyStrop(45000),
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
       // verze běžícího kódu stejně jako v hlášení testerů (runar-reporter.js, _reportVersion)
       body: JSON.stringify({ message: text, app_version: (typeof window._reportVersion === 'function' ? window._reportVersion() : ''), locale: lang }),
@@ -2081,7 +2081,7 @@ async function callProxy(sys, prompt, maxTokens, use_credit = false, credit_cost
     _odeslano = Date.now();
     const res  = await fetch(PROXY, {
       method: 'POST', headers,
-      signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(150000) : undefined,   // spojení, které nikdy neskončí (server má strop kratší)
+      signal: casovyStrop(150000),   // spojení, které nikdy neskončí (server má strop kratší)
       body: JSON.stringify({ system: sys, prompt, max_tokens: maxTokens, use_credit, spread_cost: credit_cost, journal, mode,
         ...(extra || {}),   // 2026-11-15: pole navíc pro jeden mode (runa dne: rod_znovu — adminovo „táhnout znovu“, uzná ho jen server)
         ask_listek: askListek || undefined,   // 2026-10-31: Ask k neuloženému čtení — podpis čtení (claude-proxy, askSloty)
@@ -2620,6 +2620,9 @@ window.addEventListener('DOMContentLoaded', async () => {
     currentUser = session?.user || (event === 'INITIAL_SESSION' ? _ulozenyUcet() : null);
     relaceCeka = !!currentUser && !session;
     if (!currentUser) _zapomenUcet();
+    // Jiný účet v téže stránce (přihlášení v druhém okně, 2026-12-29): životní runa, datum i strom předchozího by zůstaly novému a životní
+    // runa se zapisuje navždy. Stránka začne znovu, jako po odhlášení.
+    if (prevUser && currentUser && prevUser.id !== currentUser.id) { _zapomenUcet(); window.location.reload(); return; }
 
     updateAuthUI();
     if (typeof _authKodPoStartu === 'function') _authKodPoStartu(currentUser, event);   // čekající kód z e-mailu (2026-12-17)

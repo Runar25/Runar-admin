@@ -10,8 +10,8 @@ export default defineConfig({
 		domains: ["app.therunekeeper.com"],
 		workersDev: true,
 		assets: {
-			// Adresy přesně jako dnes: výchozí režim přesměruje runar-reader.html na /runar-reader a service worker (v2/sw.js) by pak
-			// stránku bral z mezipaměti místo ze sítě = lidé by drželi starou verzi appky.
+			// Adresy přesně jako dnes: výchozí režim přesměruje runar-reader.html na /runar-reader. Service worker (v2/sw.js) stránku
+			// ukládá pod adresou z HTML a přesměrovanou odpověď prohlížeč při otevření odmítne = appka by se neotevřela.
 			htmlHandling: "none",
 			notFoundHandling: "none",
 			runWorkerFirst: ["/audio/*"],

@@ -1152,7 +1152,9 @@ async function generateLifeRuneReading() {
 
   // Zivotni runa je zdarma pro vsechny. O cene rozhoduje PROXY podle mode='life_rune',
   // ne tahle dve cisla — klient si zdarma rict nesmi (viz claude-proxy, isLifeRune).
+  var uid = currentUser.id, L = lang;   // čí a v jakém jazyce runa vzniká: jazyk jde přepnout i během psaní (2026-12-29)
   var res = await callProxy(sys, prompt, mode.max_tokens, false, 0, null, 'life_rune');
+  if (!currentUser || currentUser.id !== uid) return;   // odhlášení nebo jiný účet; server ji už zapsal svému
   // 2026-11-23: do té doby tu stálo loadEl / loadTxt, které c61cc37 zrušil → ReferenceError u uživatelů (client_error 11-17, 11-19).
   var _tl = document.getElementById('tree-loading'); if (_tl) _tl.style.display = 'none';
 
@@ -1168,7 +1170,7 @@ async function generateLifeRuneReading() {
   _lifeRuneText = text;
   // Zivotni runa prave vznikla -> Norny se maji objevit hned, bez reloadu.
   if (typeof _syncNornsGate === 'function') _syncNornsGate();
-  _lifeRuneLang = lang;
+  _lifeRuneLang = L;
   _lifeRuneNum  = RUNES.findIndex(function(r){ return r.n === rune.n; }) + 1;
 
   // Save to DB — the result MUST be checked (see setTreeDOB): discarding it leaves a life rune
@@ -1291,7 +1293,7 @@ async function resetTreeTester() {
     var token = session.data.session && session.data.session.access_token;
     if (!token) throw new Error('no session');
     var res = await fetch(RESET_TREE, {
-      method: 'POST',
+      method: 'POST', signal: casovyStrop(45000),
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }
     });
     var data = await res.json();

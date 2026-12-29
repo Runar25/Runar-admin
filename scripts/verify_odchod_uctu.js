@@ -5,7 +5,8 @@
 // (A) odhlášení odpojí upozornění na runu dne od účtu dřív, než skončí relace · (B) odhlášení s vypršelou relací, když server neodpovídá: do té
 // doby knihovna vrátila chybu, relaci nechala a tlačítko neudělalo nic · (C) #kort=… v už otevřené appce předvyplní kód (stránka se nenačte znovu)
 // · (D) runa dne, která dorazí po odhlášení, se neukáže · (E) jazyk přepnutý během čekání na runu dne: text skončí v novém jazyce · (F) odběr
-// prohlížeče patřící jinému účtu se zruší a přepínač ukáže vypnuto, vlastní zůstane zapnutý.
+// prohlížeče patřící jinému účtu se zruší a přepínač ukáže vypnuto, vlastní zůstane zapnutý · (G) jiný účet přihlášený z druhého okna: stránka
+// začne znovu, nic z předchozího účtu nezůstane · (H) jazyk přepnutý, když se píše životní runa: uloží se s jazykem, ve kterém vznikla.
 // Netvrdí nic o doručení upozornění ani o naskenování karty foťákem telefonu.
 //   node scripts/verify_odchod_uctu.js
 'use strict';
@@ -111,6 +112,22 @@ const HLAV = [{ name: 'Access-Control-Allow-Origin', value: '*' }, { name: 'Acce
       await s.ev("window.__v[1] && window.__v[1].r({ text: 'Dagurinn.', rune: RUNES[0].n }); 1"); await sleep(300);
       const e = await s.ev("({ jazyk: _rodText.lang, text: _rodText.text, druhe: window.__v[1] && window.__v[1].L })");
       ok('(E) jazyk přepnutý během čekání: runa dne skončí v novém jazyce', dva && e.jazyk === 'is' && e.text === 'Dagurinn.' && e.druhe === 'is', e);
+    })(),
+    (async () => {
+      const s = await situace({ ulozena: 3600 }), B = '00000000-0000-4000-8000-000000000002';
+      const jiny = relace(3600); jiny.user = Object.assign({}, UCET, { id: B }); jiny.access_token = b64({ alg: 'HS256', typ: 'JWT' }) + '.' + b64({ sub: B, exp: jiny.expires_at, role: 'authenticated' }) + '.x';
+      const tyz = await s.ev(`(async () => { window.__stara = 1; _lifeRuneText = 'Runa uctu A.'; await sb.auth._notifyAllSubscribers('SIGNED_IN', ${JSON.stringify(relace(3600))}, false); await new Promise((r) => setTimeout(r, 600)); return !!window.__stara; })()`);
+      await s.ev(`localStorage.setItem('sb-${ref}-auth-token', ${JSON.stringify(JSON.stringify(jiny))}); setTimeout(function () { sb.auth._notifyAllSubscribers('SIGNED_IN', ${JSON.stringify(jiny)}, false); }, 0); 1`);
+      const nova = await s.az('!window.__stara && startHotov && currentUser', 12000), g = await s.ev("({ id: currentUser && currentUser.id, runa: _lifeRuneText })");
+      ok('(G) jiný účet z druhého okna: stránka začne znovu bez dat předchozího; týž účet ji neobnoví', tyz === true && nova && g.id === B && !g.runa, { tyz, nova, g });
+    })(),
+    (async () => {
+      const s = await situace({ ulozena: 3600 });
+      await s.ev("window.__pust = null; callProxy = function () { return new Promise(function (r) { window.__pust = r; }); }; navJdi('liferune'); generateLifeRuneReading(); 1");
+      const psal = await s.az('window.__pust', 3000);
+      await s.ev("setLang('is'); window.__pust({ text: 'An English life rune.' }); 1"); await s.az('_lifeRuneText', 3000);
+      const h = await s.ev('({ jazyk: _lifeRuneLang, app: lang, text: _lifeRuneText })');
+      ok('(H) jazyk přepnutý během psaní životní runy: uloží se s jazykem, ve kterém vznikla', psal && h.app === 'is' && h.jazyk === 'en' && h.text === 'An English life rune.', { psal, h });
     })(),
     ...[['cizí', [], 'off', true], ['vlastní', [{ endpoint: 'https://fcm.googleapis.com/fcm/send/zkouska' }], 'on', false]].map(async ([jm, odber, stav, zrusen]) => {
       const s = await situace({ ulozena: 3600, odber });
