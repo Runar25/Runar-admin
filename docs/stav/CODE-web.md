@@ -1,5 +1,5 @@
 # CODE-web — stav
-**Aktualizováno:** 2026-12-28 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
+**Aktualizováno:** 2026-12-29 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
 **Poslední číslo otázky:** W-22
 
 ## Cíl
@@ -10,8 +10,8 @@
 - Runes Collection, ‹ BACK a jednotný vzhled jsou naživo (v1000, DECISIONS 2026-12-27 (2)); appka i web přeměřené 2026-12-27, bez vady; ‹ BACK na telefonu ownera funguje.
 - **Nový vzhled je naživo** v appce (v995) i na webu (2026-12-26; web ověřen EN i IS na 360 a 1280 px, 62 stránek bez Cormorantu).
   Čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`), změna v appce platí i tady.
-- **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží od 2026-12-28 i s výkonem Micro, zálohy a appka ověřené. 2026-12-29 zkontrolovat, že noční záloha (3:30)
-  i záloha Supabase po přechodu proběhly. Připomínka: úloha `supabase-pro-rozhodnuti` (2027-03-15).
+- **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
+  `supabase-pro-rozhodnuti` (2027-03-15).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
 - Hlídat běhy úloh runar-schranka, runar-zpravy-gmail a runar-prehled-site-a-web (`list_task_runs`); postup schránky `scripts/ulohy/schranka.md`.
 - Platby přes Rapyd (2026-12-26 owner od Sigrún odpověď ještě nemá): až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
