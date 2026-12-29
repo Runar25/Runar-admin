@@ -587,7 +587,7 @@ PRIPADY = [
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', ' .navod-ote #br-btn{display:none;}', ''),   # hlášení zase přes šipku návodu
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.html', 'replace', ' id="navod-clona" onclick="navodZavri()"', ' id="navod-clona"'),   # ťuknutí vedle panel návodu nezavře
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "      if (S.stav !== 'roste' && S.stav !== 'zapaluje') return;", "      return;"),   # hlas začne mluvit až po odchodu
- ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "  if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);\n", ""),   # po přepnutí záložky hlas mluví dál
+ ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "  if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);", ""),   # po přepnutí záložky hlas mluví dál
  # čekání na hlas (owner 2026-10-30 „10. ok“): svíčka se při čekání netvoří
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    if (S.stav === 'tvori') { if (svisla) S.delka = 1 - tvorP(performance.now() - S.tv0); else S.p = tvorP(performance.now() - S.tv0); }", "    if (false) { if (svisla) S.delka = 1 - tvorP(performance.now() - S.tv0); else S.p = tvorP(performance.now() - S.tv0); }"),
  # hlas návodu „How a reading works“ (owner 2026-10-30): nahrávka bez hostitele v appce · návod změněný bez nové nahrávky

@@ -241,6 +241,18 @@ const MERENI = `(() => {
         if (pre === 'nav') {   // stránky s hlasem: počet předělů = počet stránek, u třetího předělu stojí třetí stránka
           var pr = RUNAR_NAVOD_HLAS.is.strany, kde = document.getElementById('navod-kde');
           if (pr.length !== _navodStran() || RUNAR_NAVOD_HLAS.en.strany.length !== pr.length) v.push('návod má ' + _navodStran() + ' stránek, nahrávka ' + pr.length + ' předělů');
+          // časy předělů proti délce textu (2026-12-29: porovnávaly se samy se sebou, takže špatné časy prošly). Podíl znaků × délka nahrávky
+          // sedí na 1,8 s v IS a 0,4 s v EN; víc než 4 s = stránka se otáčí jinde, než kde hlas čte.
+          for (var lj of ['en', 'is']) {
+            var na = lj === 'is' ? au : new Audio(RUNAR_NAVOD_HLAS.en.src);
+            for (var k9 = 0; k9 < 80 && !(isFinite(na.duration) && na.duration > 0); k9++) await sl(100);
+            var zn = UI_TEXT[lj].guide_lines.map(function (x) { return x.replace(/<[^>]*>/g, '').length; }), vse = zn.reduce(function (a, b) { return a + b; }, 0);
+            if (!(na.duration > 0)) v.push('nahrávka návodu ' + lj + ' se nenačetla');
+            else RUNAR_NAVOD_HLAS[lj].strany.forEach(function (cas, i) {
+              var cek = zn.slice(0, i * NAVOD_VET).reduce(function (a, b) { return a + b; }, 0) / vse * na.duration;
+              if (Math.abs(cas - cek) > 4) v.push('návod ' + lj + ': stránka ' + (i + 1) + ' začíná v ' + cas + ' s, podle textu kolem ' + cek.toFixed(1) + ' s');
+            });
+          }
           au.currentTime = pr[2] + 0.3; for (var k8 = 0; k8 < 30 && kde.textContent.indexOf('3 /') !== 0; k8++) await sl(100);
           if (kde.textContent.indexOf('3 /') !== 0) v.push('hlas návodu neotočil stránku (je ' + kde.textContent + ')');
         }
