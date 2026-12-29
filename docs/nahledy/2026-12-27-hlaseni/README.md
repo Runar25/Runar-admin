@@ -1,6 +1,6 @@
-# Návrhy k hlášením z 2026-12-27 (W-17, W-18) — zadání (schváleno)
+# Návrhy k hlášením z 2026-12-27 (W-17, W-18) — postavené
 
-**Stav labu:** otevřený, schváleno ownerem (DECISIONS 2026-12-27 (11)), čeká na stavbu v appce. Náhled `docs/nahledy/2026-12-27-hlaseni.html`; fotky jsou živá appka v1003 (EN, 390 px) s vloženým
+**Stav labu:** uzavřený, naživo v appce v1007 od 2026-12-28 (DECISIONS 2026-12-27 (11)). Náhled `docs/nahledy/2026-12-27-hlaseni.html`; fotky jsou živá appka v1003 (EN, 390 px) s vloženým
 stylem návrhu, ne kresba. Text životní runy na fotkách je text Isy z Kolekce, ne ničí skutečné čtení.
 
 ## W-17 Vybraná runa (hlášení 43d7e3f7)

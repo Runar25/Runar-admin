@@ -1,7 +1,7 @@
-# Celá appka najednou — podklad k návrhu (čeká na W-10)
+# Celá appka najednou — podklad k návrhu (schválený W-10, naživo od 2026-12-26)
 
 Náhled `docs/nahledy/2026-12-26-cela-appka.html` · styly `navrh.css` (sedí na 594d8b6, brát z gitu, ne ze složky `v2/`) · měření `mereni.js`.
-Zadání pro appku vznikne až po schválení; do té doby se nic nestaví ani nenasazuje.
+Postavené a nasazené (DECISIONS 2026-12-26 (1), (5)); co platí dnes, říká kód (`v2/runar-reader.css`), tady je původ.
 
 ## Na co si dát pozor při stavbě (změřeno na 594d8b6, 360 px)
 - Pozdrav v horní liště nejvýš 13 px (u 14 px se u krátkého jména uřízne); po dobu pozdravu se „Aa“ schová, dlouhé jméno se zkracuje na 112 px.
