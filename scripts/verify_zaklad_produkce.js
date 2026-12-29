@@ -98,7 +98,7 @@ const ZAKLAD = String.raw`(function (stav) {
   // 2026-12-27 (DECISIONS 2026-12-27 (4)): „?“ = vysvětlení, 1,35 × svého textu; šipka = rozbalí další obsah, kreslená 12 × 6 px. „+“ nikde.
   // (Do té doby „+“ 1,35 × textu; owner 2026-10-27 „jak to, že jsi nenačetl, jak má být velké plus?“ — §30, proto to hlídá stroj.)
   // ▾ u jména kreslená (clip-path), ne znak písma — znak má střed inkoustu jinde než střed boxu a při otočení poskočí.
-  document.querySelectorAll('[aria-expanded]').forEach(function (el) {
+  document.querySelectorAll('[aria-expanded],#read-guide-lbl').forEach(function (el) {   // nadpis návodu od 2026-12-29 otevírá panel, „?“ má dál
     if (!vid(el)) return;
     var a = getComputedStyle(el, '::after'), x = el.querySelector('.xp-plus'), kdo = '#' + (el.id || el.getAttribute('data-hint') || el.className);
     if (a.content === '"+"' || (x && x.textContent.trim())) ch.push(stav + ': ' + kdo + ' má „+“ místo „?“ nebo šipky');

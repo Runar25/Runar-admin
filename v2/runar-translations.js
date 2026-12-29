@@ -430,6 +430,7 @@ const UI_TEXT = {
     wts_note:           'You will find this again under “{guide}”.',
     wts_open:           'OPEN THE RUNES COLLECTION',
     wts_later:          'LATER',
+    navod_pred: 'Previous page', navod_dal: 'Next page', navod_zavrit: 'Close',   // panel návodu z boku, jen pro čtečku (aria-label, 2026-12-29)
     guide_title:        'How a reading works',
     // 2026-09-29 (report KUKY 10:04 „mělo by být: you bring the question… in area of life, pak pojmenovat seeking a intention“):
     // první řádek nahrazen čtyřmi o tom, co člověk volí a co to ve čtení dělá (oblast · tón · čas · volitelné).
@@ -1038,6 +1039,7 @@ const UI_TEXT = {
     wts_note:           'Þetta finnurðu aftur þar sem stendur „{guide}“.',
     wts_open:           'OPNAÐU SAFN RÚNA',
     wts_later:          'SEINNA',
+    navod_pred: 'Fyrri síða', navod_dal: 'Næsta síða', navod_zavrit: 'Loka',
     guide_title:        'Hvernig lestur verður til',
     // 2026-09-29 viz EN; psáno islandsky, is-grammar-qa čisté.
     // 2026-10-30 viz EN (Rúnar v 1. osobě). Greynir čisté; korpus: „hluta lífs þíns“ 24 · „á að líta“ 3860 · „hvað þú leitar“ 9 ·

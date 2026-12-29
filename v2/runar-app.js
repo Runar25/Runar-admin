@@ -1129,8 +1129,7 @@ function updateUIText() {
   setText('opus-toggle-lbl', t('opus_toggle'));   // staticky popisek prepinace Opus 5 (jen admin ho vidi; do 2026-10-08 prepinac solu)
   setText('img-pin-lbl', t('img_pin_lbl'));     // staticky popisek volby obrazu (jen admin ji vidi, 2026-10-06)
   var _ipBox = document.getElementById('img-pin'); if (_ipBox) _ipBox.title = t('img_pin_title');
-  _paintGuide();   // návod a rituál v papíru — statický text (§14); odstavce vidět, je-li papír otevřený (2026-10-30)
-  _paintPapirText('ritual-box', [t('ritual_text')], 'ritual');   // 2026-10-27: rituál pod BEFORE WE BEGIN
+  _paintGuide();   // návod a rituál v panelu z boku — statický text (§14)
   svickaPopisky();   // aria popisky přehrávačů (nota, svíčka) v jazyce appky — statický překlad
   _hlasyTextu();     // nahrávky rituálu a návodu v jazyce appky (staví se jen při změně jazyka)
   setText('audio-player-lbl', t('voice_player_lbl'));
@@ -1171,6 +1170,7 @@ function updateUIText() {
 let activeAppTab = 'runar';
 function showAppTab(tab) {
   if (_tah) _navUklid();   // rozjetý posun do stran končí: jinak by po chvíli dojel a přepsal obrazovku, kterou právě otevřelo něco jiného
+  if (activeAppTab !== tab && navodOtevreny()) navodZavri();   // otevřelo ji něco jiného než člověk (upozornění)
   if (activeAppTab !== tab) svickaZtisVse();   // hlas se při přepnutí záložky zastaví (owner 2026-10-29, runar-svicka.js)
   activeAppTab = tab;
   document.body.classList.toggle('jen-runar', tab === 'runar');
@@ -1494,17 +1494,17 @@ function _paintCollRuneText(r) {
   box.style.display = odst.length ? '' : 'none';
 }
 // Návod „jak čtení funguje“ — od 2026-09-23 v záložce čtení nad „My reading / For someone“ (KUKY: „obecný návod
-// patří do záložky čtení“). Od 2026-10-30 v papíru: text je v něm vždy, zavřený papír ho skrývá; nadpis = statický překlad.
+// patří do záložky čtení“). Od 2026-12-29 v panelu z boku (navodOtevri níž); nadpis = statický překlad.
 function _paintGuide() {
-  setText('read-guide-txt', t('guide_title'));
-  var radky = t('guide_lines');
-  _paintPapirText('read-guide', Array.isArray(radky) ? radky : [], 'guide');
+  setText('read-guide-txt', t('guide_title')); setText('navod-tab-guide', t('guide_title')); setText('navod-tab-ritual', t('reader_card1_lbl'));
+  _navodText('ritual-box', [t('ritual_text')]);
+  var z = document.getElementById('navod-zavrit'); if (z) z.setAttribute('aria-label', t('navod_zavrit'));
+  _navodKresli();
 }
-function _paintPapirText(id, radky, k) {
+function _navodText(id, radky) {
   var box = document.getElementById(id); if (!box) return;
-  var videt = _papirOtevreny(k);
   box.innerHTML = '';
-  radky.forEach(function (r) { var p = document.createElement('p'); p.textContent = r; if (videt) p.className = 'videt'; box.appendChild(p); });
+  radky.forEach(function (r) { var p = document.createElement('p'); p.textContent = r; box.appendChild(p); });
 }
 // „?“ u popisků formuláře: otevřená nejvýš jedna věta; ťuknutím na týž popisek se vrátí „?“ (vykreslí ji _updateAreaSeekLabels).
 var _hintOtevrena = '';
@@ -1562,7 +1562,7 @@ var _navodCeka = false, _wtsOdchod = false;
 // Návod po prvním přihlášení čeká, než člověk na čtení poprvé přijde. (Do 2026-12-27 se tu i rozsvěcel text „How a reading works“ a „?“;
 // owner: „text asi už nemusí zlatě blikat“.)
 function _pokynyVeCteni() {
-  if (_navodCeka) { _navodCeka = false; setTimeout(function () { if (!_papirOtevreny('guide')) toggleGuide(); }, 350); }
+  if (_navodCeka) { _navodCeka = false; setTimeout(function () { navodOtevri('guide'); }, 350); }
 }
 function closeWhereToStart(doKolekce) {
   var m = document.getElementById('wts-modal'), card = document.getElementById('wts-card');
@@ -1642,111 +1642,113 @@ function _hlasyTextu() {
     if (_SVICKY[x.prefix]) svickaStop(x.prefix);
     var h = H[lang] || H.en;
     host.setAttribute('data-lang', lang);
-    host.innerHTML = svickaHtml(x.prefix, h.src, { svisla: true }); svickaNapoj(x.prefix);   // kresba = <svg id="<prefix>-sv"> v papíru (HTML)
+    host.innerHTML = svickaHtml(x.prefix, h.src, { svisla: true }); svickaNapoj(x.prefix);   // kresba = <svg id="<prefix>-sv"> v panelu návodu (HTML)
     svickaNazev(x.prefix, function () { var e = document.getElementById(x.nadpis); return e ? e.textContent.trim() : ''; });
   });
 }
-// Rituál pod BEFORE WE BEGIN (owner 2026-10-27) a „How a reading works“: nadpis je rozbalovač. Od 2026-10-30 PAPÍR (owner nad náhledem
-// docs/nahledy/2026-10-30-papir.html: „papír super, svíčka super“; „before we begin se rozbalí na papír stejně“): zavřený proužek
-// s nadpisem a notou; otevřený se rozvine dolů PŘES formulář a řádky se objevují, jak list sjíždí; ťuknutí kamkoli vedle ho rychle
-// stáhne a hlas utichne (owner „7. ano“). Nota zavřený papír napřed rozvine, pak se vytáhne svíčka a hraje. Dlouhý text: papír je vysoký
-// jako svíčka i s voskem přetékajícím přes podložku, dál se v něm posouvá (owner 2026-10-31 nad screenshotem telefonu: „zkrátíme okno,
-// ať nezabírá celou plochu, musí být velký min jako celá délka svíčky i s voskem přetékajícím přes hranu … ať se okno nenačítá dlouho
-// a uživatel může spustit hlas“). Do té doby nejvýš 72 % výšky okna — na telefonu celý návod přes celou obrazovku a rozvíjení 1,9 s.
-var _PAPIRY = {
-  guide:  { obal: 'read-guide-papir', lbl: 'read-guide-lbl',   hlas: 'guide-voice',  prefix: 'nav' },
-  ritual: { obal: 'ritual-papir',     lbl: 'reader-card1-lbl', hlas: 'ritual-voice', prefix: 'rit' },
-};
-var _PAPIR_ZAVRENY = 44;   // výška zavřeného proužku (runar-reader.css .papir)
-var _PAPIR_VYSKA = 50 + 230 + 26;   // otevřený nejvýš: .svp-svisla top 50 + výška 230 (kaluž a přetékající vosk jsou uvnitř) + spodní okraj
-// Natržené boky papíru: nepravidelný ořez listu (procenta výšky → drží i při rozvíjení), z deterministického losu rnd; krok v % výšky.
-// 2026-11-23: jediné místo (dřív stejný kód v toggleFormHint a _papirS). Pořadí losu L, pak P — tvar papírů se nemění.
-function _natrzenyOkraj(list, rnd, krok) {
-  var bok = function () { var b = []; for (var y = 0; y <= 100; y += krok) b.push([(rnd() < .22 ? 1.5 + rnd() * 3 : rnd() * 1.2).toFixed(2), y]); return b; };
-  var Lb = bok(), Pb = bok().reverse();
-  list.style.clipPath = 'polygon(' + Lb.map(function (b) { return b[0] + 'px ' + b[1] + '%'; })
-    .concat(Pb.map(function (b) { return 'calc(100% - ' + b[0] + 'px) ' + b[1] + '%'; })).join(',') + ')';
-}
-function _papirS(k) {
-  var c = _PAPIRY[k]; if (c.s) return c.s;
-  var obal = document.getElementById(c.obal), list = obal && obal.querySelector('.papir-list'), txt = obal && obal.querySelector('.papir-text');
-  if (!list || !txt) return null;
-  // natržené boky: nepravidelný ořez listu (procenta výšky → drží i při rozvíjení), pro každý papír jiný a pořád stejný
-  _natrzenyOkraj(list, _svickaRnd(c.obal), 2.5);
-  c.s = { obal: obal, list: list, txt: txt, h: _PAPIR_ZAVRENY, zrus: null };
-  return c.s;
-}
-function _papirOtevreny(k) { var l = document.getElementById(_PAPIRY[k].lbl); return !!l && l.getAttribute('aria-expanded') === 'true'; }
-function _papirAnim(s, cil, ms, hotovo) {
-  if (s.zrus) s.zrus();
-  var od = s.h, t0 = null, stop = false, odst = s.txt.querySelectorAll('p');
-  s.zrus = function () { stop = true; };
-  if (document.hidden || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) ms = 1;
-  function f(ts) {
-    if (stop) return;
-    if (t0 === null) t0 = ts;
-    var q = Math.min(1, (ts - t0) / ms), e = cil > od ? (q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2) : 1 - Math.pow(1 - q, 2);
-    s.h = od + (cil - od) * e; s.list.style.height = s.h + 'px';
-    [].forEach.call(odst, function (p) { p.classList.toggle('videt', _PAPIR_ZAVRENY + p.offsetTop + 16 < s.h); });
-    if (q < 1) requestAnimationFrame(f); else { s.zrus = null; if (hotovo) hotovo(); }
-  }
-  requestAnimationFrame(f);
-}
-function _papirOtevri(k, potom) {
-  var s = _papirS(k), lbl = document.getElementById(_PAPIRY[k].lbl);
-  if (!s || !lbl) return;
-  if (_papirOtevreny(k)) { if (potom) potom(); return; }
-  for (var j in _PAPIRY) if (j !== k && _papirOtevreny(j)) _papirZavri(j);   // jeden papír naráz
-  lbl.setAttribute('aria-expanded', 'true'); s.obal.classList.add('pohyb', 'otevreny');
-  var cil = Math.min(_PAPIR_ZAVRENY + s.txt.scrollHeight, _PAPIR_VYSKA);
-  // Posouvat jde až rozvinutý list: během rozvíjení je text vyšší než list, takže posuvník naskočil a na konci zase zmizel
-  // (owner 2026-10-31 „pořád se objevuje posuvník a pak zmizí“). Ukazatel vlastní (.papir-posuv): na telefonu se systémový schovává.
-  _papirAnim(s, cil, 900, function () { [].forEach.call(s.txt.querySelectorAll('p'), function (p) { p.classList.add('videt'); });
-    s.obal.classList.add('rozvinuty'); _papirPosuv(s); if (potom) potom(); });
-}
-// Ukazatel posunu v papíru: tenká čárka podél textu, jen když se text do listu nevejde. Jen ukazuje (posouvá se prstem / kolečkem).
-function _papirPosuv(s) {
-  var u = s.posuv;
-  if (!u) {
-    u = s.posuv = document.createElement('span'); u.className = 'papir-posuv'; u.setAttribute('aria-hidden', 'true');
-    u.appendChild(document.createElement('span')); s.list.appendChild(u);
-    s.txt.addEventListener('scroll', function () { _papirPosuv(s); }, { passive: true });
-  }
-  var vys = s.txt.clientHeight, cela = s.txt.scrollHeight;
-  if (!s.obal.classList.contains('rozvinuty') || cela <= vys + 1) { u.style.display = 'none'; return; }
-  u.style.display = '';
-  var h = Math.max(24, vys * vys / cela), y = (vys - h) * s.txt.scrollTop / (cela - vys);
-  u.firstChild.style.height = h + 'px'; u.firstChild.style.transform = 'translateY(' + y + 'px)';
-}
-function _papirZavri(k) {
-  var s = _papirS(k), lbl = document.getElementById(_PAPIRY[k].lbl);
-  if (!s || !lbl) return;
-  lbl.setAttribute('aria-expanded', 'false'); s.obal.classList.remove('otevreny', 'rozvinuty'); s.txt.scrollTop = 0;
-  if (s.posuv) s.posuv.style.display = 'none';
-  if (typeof svickaZtis === 'function') svickaZtis(_PAPIRY[k].prefix);   // smotaný papír = hlas utichne (owner „7. ano“)
-  _papirAnim(s, _PAPIR_ZAVRENY, 380, function () { s.obal.classList.remove('pohyb'); [].forEach.call(s.txt.querySelectorAll('p'), function (p) { p.classList.remove('videt'); }); });
-}
-function _papiryNapoj() {
-  Object.keys(_PAPIRY).forEach(function (k) {
-    var c = _PAPIRY[k], obal = document.getElementById(c.obal), host = document.getElementById(c.hlas);
-    if (!obal || !_papirS(k)) return;
-    // nota na zavřeném papíru: napřed papír rozvinout, pak hrát (svíčka se vytahuje do hotového okraje). Zachyceno na hostiteli dřív,
-    // než notu uslyší přehrávač; hostitel zůstává, i když _hlasyTextu při změně jazyka vymění jeho obsah.
-    if (host) host.addEventListener('click', function (e) {
-      if (!e.target.closest('#' + c.prefix + '-pb') || _papirOtevreny(k)) return;
-      e.stopPropagation(); e.preventDefault();
-      _papirOtevri(k, function () { svickaPrepni(c.prefix); });
-    }, true);
+// ─── NÁVOD Z BOKU ─────────────────────────────────────
+// „How a reading works“ a BEFORE WE BEGIN v jednom panelu zprava (owner 2026-12-28 „jak bude vyjíždět a zajíždět?“, 2026-12-29 k náhledu
+// docs/nahledy/2026-12-28-prostredi-v4.html: „je dobra. pouzijem“). Do té doby dva papíry, které se rozvíjely přes formulář. Vyjede za
+// 0,34 s, zavře se za 0,26 s křížkem, ťuknutím vedle, Esc, tlačítkem zpět telefonu (runar-pohyb.js) nebo odsunutím prstem doprava; krátké
+// odsunutí se vrátí. Zavřením i přepnutím záložky hlas utichne. Návod se listuje po dvou větách; když ho Rúnar čte, otočí stránku sám
+// (RUNAR_NAVOD_HLAS.*.strany = vteřiny, kdy stránka začíná). Kdo mezitím listuje sám, tomu se stránka vrátí až na dalším předělu.
+var NAVOD_VET = 2;   // vět na stránku
+var _navod = { zal: 'guide', str: 0, hlasStr: -1, bezi: false, odkud: null };
+var _NAVOD_HLAS = { guide: 'nav', ritual: 'rit' };
+function navodOtevreny() { var n = document.getElementById('navod'); return !!n && !n.hidden; }
+function _navodStran() { return Math.ceil((t('guide_lines') || []).length / NAVOD_VET); }
+function _navodKresli() {
+  if (!document.getElementById('navod')) return;
+  var g = _navod.zal === 'guide', n = _navodStran();
+  _navod.str = Math.max(0, Math.min(n - 1, _navod.str));
+  _navodText('read-guide', (t('guide_lines') || []).slice(_navod.str * NAVOD_VET, (_navod.str + 1) * NAVOD_VET));
+  ['guide', 'ritual'].forEach(function (k) {
+    document.getElementById('navod-' + k).hidden = k !== _navod.zal;
+    document.getElementById('navod-tab-' + k).setAttribute('aria-selected', String(k === _navod.zal));
   });
-  document.addEventListener('click', function (e) {   // ťuknutí kamkoli vedle papír stáhne
-    Object.keys(_PAPIRY).forEach(function (k) {
-      var obal = document.getElementById(_PAPIRY[k].obal);
-      if (obal && _papirOtevreny(k) && !obal.contains(e.target)) _papirZavri(k);
-    });
+  document.getElementById('navod').setAttribute('aria-labelledby', 'navod-tab-' + _navod.zal);
+  document.getElementById('navod-strany').hidden = !g || n < 2;
+  document.getElementById('navod-kde').textContent = (_navod.str + 1) + ' / ' + n;
+  var a = document.getElementById('navod-pred'), b = document.getElementById('navod-dal');
+  a.disabled = _navod.str === 0; b.disabled = _navod.str === n - 1;
+  a.setAttribute('aria-label', t('navod_pred')); b.setAttribute('aria-label', t('navod_dal'));
+}
+function navodStrana(o) { _navod.str += o; _navodKresli(); document.getElementById('navod-guide').scrollTop = 0; }
+function navodZalozka(k) {
+  if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);
+  _navod.zal = k; _navodKresli();
+}
+function _navodPohyb(el, kf, ms, krivka) {
+  if (document.hidden || !el.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) ms = 1;
+  var a = el.animate(kf, { duration: ms, easing: krivka || 'cubic-bezier(.2,0,.1,1)' });
+  return new Promise(function (ok) { a.onfinish = a.oncancel = ok; setTimeout(ok, ms + 200); });
+}
+function navodOtevri(k) {
+  var n = document.getElementById('navod'); if (!n) return;
+  if (_navod.bezi) return;
+  if (!n.hidden) { navodZalozka(k); return; }
+  _navod.zal = k; _navod.str = 0; _navod.hlasStr = -1; _navod.odkud = document.activeElement;
+  _navodKresli();
+  n.hidden = false; _navod.bezi = true;
+  document.body.classList.add('navod-ote');
+  hloubkaSrovnej();   // zpět v telefonu panel zavře (krok v historii)
+  document.getElementById('navod-zavrit').focus({ preventScroll: true });
+  _navodPohyb(document.getElementById('navod-clona'), [{ opacity: 0 }, { opacity: 1 }], 340);
+  _navodPohyb(document.getElementById('navod-list'), [{ transform: 'translateX(104%)' }, { transform: 'none' }], 340).then(function () { _navod.bezi = false; });
+}
+function navodZavri() {
+  var n = document.getElementById('navod'), l = document.getElementById('navod-list'), c = document.getElementById('navod-clona');
+  if (!n || n.hidden || _navod.bezi) return;
+  _navod.bezi = true;
+  svickaZtis('nav'); svickaZtis('rit');
+  var od = l.style.transform || 'none', op = c.style.opacity || 1;   // odsouvá-li ho prst, pokračuje odtud
+  _navodPohyb(c, [{ opacity: op }, { opacity: 0 }], 260);
+  _navodPohyb(l, [{ transform: od }, { transform: 'translateX(104%)' }], 260, 'cubic-bezier(.4,0,.9,.6)').then(function () {
+    _navod.bezi = false; n.hidden = true; l.style.transform = ''; c.style.opacity = '';
+    document.body.classList.remove('navod-ote'); hloubkaSrovnej();
+    if (_navod.odkud && _navod.odkud.focus && _navod.odkud !== document.body) _navod.odkud.focus({ preventScroll: true });
   });
 }
-function toggleRitual() { if (_papirOtevreny('ritual')) _papirZavri('ritual'); else _papirOtevri('ritual'); }
-function toggleGuide() { _paintGuide(); if (_papirOtevreny('guide')) _papirZavri('guide'); else _papirOtevri('guide'); }
+function _navodNapoj() {
+  var n = document.getElementById('navod'), l = document.getElementById('navod-list'), c = document.getElementById('navod-clona'), p = null, tah = 0;
+  if (!n) return;
+  n.addEventListener('timeupdate', function (e) {   // hlas čte dál → stránka se otočí s ním
+    if (e.target.id !== 'nav-a' || e.target.paused) return;
+    var st = (RUNAR_NAVOD_HLAS[lang] || RUNAR_NAVOD_HLAS.en).strany, i = 0;
+    while (i + 1 < st.length && e.target.currentTime >= st[i + 1]) i++;
+    if (i === _navod.hlasStr) return;
+    _navod.hlasStr = i; if (i !== _navod.str) navodStrana(i - _navod.str);
+  }, true);
+  n.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.stopPropagation(); navodZavri(); return; }
+    if (e.key === 'Tab') {   // klávesnice zůstává v panelu
+      var f = [].filter.call(n.querySelectorAll('button,[tabindex="0"]'), function (x) { return !x.disabled && x.getClientRects().length; });
+      var i = f.indexOf(document.activeElement), j = e.shiftKey ? i - 1 : i + 1;
+      if (i < 0 || j < 0 || j >= f.length) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+      return;
+    }
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.getAttribute('role') !== 'slider' && _navod.zal === 'guide') {
+      e.preventDefault(); navodStrana(e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+  l.addEventListener('pointerdown', function (e) {
+    p = _navod.bezi || e.target.closest('.svp-svisla') ? null : { x: e.clientX, y: e.clientY, t: performance.now(), d: 0, id: e.pointerId, jede: false };
+  });
+  l.addEventListener('pointermove', function (e) {
+    if (!p || e.pointerId !== p.id) return;
+    var d = e.clientX - p.x;
+    if (!p.jede) { if (Math.abs(d) < 8 || Math.abs(e.clientY - p.y) > Math.abs(d)) return; p.jede = true; l.setPointerCapture(e.pointerId); }
+    p.d = Math.max(0, d); l.style.transform = 'translateX(' + p.d + 'px)'; c.style.opacity = 1 - p.d / l.offsetWidth;
+  });
+  var pust = function () {
+    var q = p; p = null; if (!q || !q.jede) return;
+    tah = performance.now();
+    if (q.d > l.offsetWidth * .32 || q.d / (performance.now() - q.t) > .5) { navodZavri(); return; }
+    _navodPohyb(l, [{ transform: 'translateX(' + q.d + 'px)' }, { transform: 'none' }], 200); l.style.transform = ''; c.style.opacity = '';
+  };
+  l.addEventListener('pointerup', pust); l.addEventListener('pointercancel', pust);
+  l.addEventListener('click', function (e) { if (performance.now() - tah < 120) { e.preventDefault(); e.stopPropagation(); } }, true);   // konec tahu není ťuknutí
+}
 
 // Hlas runy: napřed jen tlačítko HEAR RÚNAR SPEAK jako u čtení, přehrávač a mluvený text až po ťuknutí (2026-12-27; do té doby stály nad
 // textem runy pod nadpisem RUNE READING, tedy jménem jiné obrazovky). Mluví vždy jazykem appky (KUKY 2026-09-23).
@@ -2490,7 +2492,7 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   setTimeout(maybeShowWhereToStart, 1800);   // „Where to start“ — jednou, až se appka usadí (DECISIONS 2026-10-11 (65))
   _svickaPriOtevreni();   // kadidlo u BEFORE WE BEGIN jednou vypustí kouř, až nadpis poprvé dojede na obrazovku (2026-10-30)
-  _papiryNapoj();         // papíry návodu a rituálu: natržený tvar, ťuknutí vedle je stáhne, nota je rozvine (2026-10-30)
+  _navodNapoj();          // panel návodu: odsunutí prstem, klávesy, hlas otáčí stránky (2026-12-29)
   // ── Close topbar dropdown on outside click ──
   document.addEventListener('click', function(e) {
     const wrap = document.getElementById('auth-dropdown-wrap');

@@ -1,4 +1,9 @@
 // Tap a drawn-rune glyph in a reading -> small popup with the rune's name + meaning.
+// 2026-12-29 (hlášení ownera 3e976e7b, 38c393a0, fc8ab887: „okno je moc velké, překrývá text čtení“, „stačí jen text bez runy“): okno
+// opakovalo ťuknutý kámen a ten bez vlastní šířky vyplnil celé okno (u životní runy 383 px). Kámen v okně není; u runy jako tématu
+// (.runa-tema) okno není vůbec a významy se ukážou jako řádek pod jménem, stejně jako v Kolekci. Ve výkladu stojí jméno a významy pod tvarem
+// (.vt-vyznam), aby nezakryly ani text, ani ostatní kameny; jen za hlasu, kdy je tvar přilepený nahoře, zůstává malé okno. Druhé ťuknutí
+// na týž kámen řádek schová.
 // Main value: spreads show glyphs only (◇ · H · B); tapping identifies each rune.
 // Mobile-friendly (click, not hover). Loaded by runar-reader.html. Classic script.
 // Glyph spans carry data-rune (name) + data-kw (keywords), set in runar-reading.js.
@@ -163,38 +168,70 @@
     }
   }
 
+  // Významy do prvku: s lore klikací štítky (rozsvítí místo v textu), jinak prostý text.
+  function plnVyznamy(el, kw, lore) {
+    if (!lore) { el.textContent = kw; return; }
+    kw.split(',').forEach(function (jeden) {
+      var t2 = jeden.trim();
+      if (!t2) return;
+      var it = document.createElement('span');
+      it.className = 'rune-pop-kw-item';
+      it.textContent = t2;
+      it.setAttribute('data-lore', lore);
+      el.appendChild(it);
+    });
+  }
+  // Runa jako téma obrazovky: řádek významů pod jménem.
+  function radekTematu(g, kw) {
+    var tema = g.closest('.runa-tema');
+    if (!tema) return false;
+    var r = tema.querySelector('.tema-vyznam');
+    if (r) { r.parentNode.removeChild(r); clearKwHl(); return true; }
+    if (!kw) return true;
+    r = document.createElement('div');
+    r.className = 'tema-vyklad tema-vyznam';
+    plnVyznamy(r, kw, g.getAttribute('data-lore'));
+    tema.appendChild(r);
+    return true;
+  }
+
+  // Výklad: řádek pod tvarem. Vrací true, když ho obsloužil.
+  function radekVykladu(g, kw) {
+    var tvar = g.closest('.vt'), hlava = tvar && tvar.closest('.vt-lepi');
+    if (!hlava || hlava.classList.contains('vt-hraje')) return false;
+    var r = hlava.querySelector('.vt-vyznam'), seg = g.getAttribute('data-seg'), tyz = r && r.getAttribute('data-seg') === seg;
+    zavriVyklad();
+    if (tyz) return true;
+    r = document.createElement('span');
+    r.className = 'vt-vyznam';
+    r.setAttribute('data-seg', seg);
+    r.innerHTML = '<span class="rune-pop-n"></span><span class="rune-pop-kw"></span>';
+    r.firstChild.textContent = g.getAttribute('data-rune');
+    r.lastChild.textContent = kw || '';
+    tvar.parentNode.insertBefore(r, tvar.nextSibling);
+    return true;
+  }
+  function zavriVyklad() { document.querySelectorAll('.vt-vyznam').forEach(function (x) { x.parentNode.removeChild(x); }); }
+
   document.addEventListener('click', function (e) {
     // Stitek vyznamu ma prednost pred vsim: zvyrazni a popup zavri.
     var chip = e.target && e.target.closest ? e.target.closest('.rune-pop-kw-item') : null;
     if (chip) { applyKwHl(chip); hide(); clearSeg(); return; }
     var g = e.target && e.target.closest ? e.target.closest('.rlbl-glyph') : null;
-    if (!g || !g.getAttribute('data-rune')) { hide(); clearSeg(); clearKwHl(); return; }
+    if (!g || !g.getAttribute('data-rune')) { hide(); zavriVyklad(); clearSeg(); clearKwHl(); return; }
     if (!document.body.classList.contains('knows-rune')) { try { localStorage.setItem('runar_rune_tapped', '1'); } catch (e2) {} document.body.classList.add('knows-rune'); }   // rada #runa-rada
 
-    var p = ensure();
     var kw = g.getAttribute('data-kw');
+    if (radekTematu(g, kw)) { hide(); clearSeg(); return; }
+    if (radekVykladu(g, kw)) { hide(); toggleSeg(g); return; }
+    var p = ensure();
     // Build empty structure, then set text via textContent (no injection from data).
-    p.innerHTML = '<span class="rune-pop-g"></span><span class="rune-pop-n"></span>' +
-                  (kw ? '<span class="rune-pop-kw"></span>' : '');
-    p.querySelector('.rune-pop-g').innerHTML = g.innerHTML;   // g holds a runeSvg SVG (trusted), not text
+    p.innerHTML = '<span class="rune-pop-n"></span>' + (kw ? '<span class="rune-pop-kw"></span>' : '');
     p.querySelector('.rune-pop-n').textContent = g.getAttribute('data-rune');
     var lore = g.getAttribute('data-lore');
     // Zakladni .rune-pop ma pointer-events:none — klikaci je jen popup s vyznamy.
     pop.classList[lore ? 'add' : 'remove']('rune-pop--tap');
-    if (kw) {
-      var kwEl = p.querySelector('.rune-pop-kw');
-      if (lore) {
-        kw.split(',').forEach(function (jeden) {
-          var t2 = jeden.trim();
-          if (!t2) return;
-          var it = document.createElement('span');
-          it.className = 'rune-pop-kw-item';
-          it.textContent = t2;
-          it.setAttribute('data-lore', lore);
-          kwEl.appendChild(it);
-        });
-      } else kwEl.textContent = kw;
-    }
+    if (kw) plnVyznamy(p.querySelector('.rune-pop-kw'), kw, lore);
     p.style.display = 'block';
 
     // Position above the glyph, centred, clamped to the viewport (flip below if no room).

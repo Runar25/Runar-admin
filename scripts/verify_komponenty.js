@@ -32,9 +32,9 @@
 // drobná poznámka   .fine                                                 upozornění, poznámka v okně
 // glyf runy         .rune-svg  (runeSvg v runar-utils.js, §5)             kámen = tahaná runa, holá = popisek
 // ikona položky     .sp-ik     (_spText v runar-app.js)                    značka / kreslená ikona položky menu, 1,35 × text (2026-10-28)
-// papír            .papir .papir-list .papir-hlava .papir-text           nadpis s „?“ nebo šipkou a notou, rozvine se přes obsah pod ním („How a reading
-//                   (.otevreny .pohyb .rozvinuty .videt .papir-posuv)     works“, BEFORE WE BEGIN; owner 2026-10-30); .videt = odkrytý odstavec;
-//                                                                         .papir-posuv = ukazatel posunu dlouhého textu (2026-10-31)
+// návod z boku     .navod .navod-clona .navod-list .navod-hlava           panel, který vyjede zprava: „How a reading works“ a BEFORE WE BEGIN jako dvě
+//                   .navod-zalozky .navod-text .navod-strany .navod-ote    záložky, text po stránkách, hlas se svislou svíčkou (owner 2026-12-29);
+//                   .navod-rada                                           .navod-rada = řádek s nadpisem na formuláři, .navod-ote = stav na body
 // čekání na model   .whispers-loading-inner .whispers-loading-star        KAŽDÉ čekání na text od modelu: pulzující značka ᚱ (znackaSvg), nápis
 //                   .whispers-loading-label .reading-loading-motto        „THE STONES SPEAK IN SILENCE…“, heslo zrcadla (_loadingMotto); čtení i runa
 //                                                                         dne. Pravidlo E. (2026-11-16: runa dne dostala nápis v .note — hlášení 64005ae3)
@@ -72,6 +72,7 @@
 // VLASTNÍ .strana .strana-nazev .help-hero .help-rune .help-title .help-sub .help-section .help-section-label .help-block .help-block-title .help-block-body .contact-card .contact-card-lbl .contact-card-text — nápověda a zásady: lišta a text jako appka; do 2026-12-27 dvě kopie v těch stránkách
 // VLASTNÍ .coll-dve — Kolekce od 1000 px: mřížka run vlevo, vysvětlení vpravo (owner 2026-12-26, W-12)
 // VLASTNÍ .zdravi — po dobu pozdravu mu nápis RÚNAR v liště uvolní místo (2026-12-26)
+// VLASTNÍ .tema-vyznam .vt-vyznam — významy runy po ťuknutí na kámen: řádek pod jménem velké runy, řádek pod tvarem výkladu (hlášení 2026-12-29)
 // VLASTNÍ .vybrano .lze-cist — stavy mřížky tahu, ne prvky: ztmavené kameny kolem vybraného a hlavní tlačítko u okraje (W-17, owner 2026-12-27)
 // VLASTNÍ .vt-drzi — stav .vt-lepi: podklad jen, dokud je tvar výkladu přilepený (owner 2026-12-27)
 // VLASTNÍ .tree-name-lore — čára nad sekcí jména, ať není součástí životní runy (W-18, owner 2026-12-27)

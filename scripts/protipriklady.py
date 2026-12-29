@@ -584,15 +584,22 @@ PRIPADY = [
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', 'ztisOstatni(); rozmer(); zamcena();', 'ztisOstatni(); rozmer();'),   # zamčená obrazovka bez názvu a ovládání
  # runa na zamčené obrazovce (owner 2026-10-30 „6. ok“) · papír (owner 2026-10-30): ťuknutí vedle ho nestáhne · nota ho nerozvine
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    var obr = runa ? _svickaObrazRuny(runa,", "    var obr = false ? _svickaObrazRuny(runa,"),
- ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "      if (obal && _papirOtevreny(k) && !obal.contains(e.target)) _papirZavri(k);", ""),   # ťuknutí vedle papír nestáhne
- ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "      _papirOtevri(k, function () { svickaPrepni(c.prefix); });", "      svickaPrepni(c.prefix);"),   # nota papír nerozvine
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', ' .navod-ote #br-btn{display:none;}', ''),   # hlášení zase přes šipku návodu
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.html', 'replace', ' id="navod-clona" onclick="navodZavri()"', ' id="navod-clona"'),   # ťuknutí vedle panel návodu nezavře
+ ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "      if (S.stav !== 'roste' && S.stav !== 'zapaluje') return;", "      return;"),   # hlas začne mluvit až po odchodu
+ ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "  if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);\n", ""),   # po přepnutí záložky hlas mluví dál
  # čekání na hlas (owner 2026-10-30 „10. ok“): svíčka se při čekání netvoří
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    if (S.stav === 'tvori') { if (svisla) S.delka = 1 - tvorP(performance.now() - S.tv0); else S.p = tvorP(performance.now() - S.tv0); }", "    if (false) { if (svisla) S.delka = 1 - tvorP(performance.now() - S.tv0); else S.p = tvorP(performance.now() - S.tv0); }"),
  # hlas návodu „How a reading works“ (owner 2026-10-30): nahrávka bez hostitele v appce · návod změněný bez nové nahrávky
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "{ prefix: 'nav', host: 'guide-voice',", "{ prefix: 'nav', host: 'guide-voice-x',"),
  ('chyti', 'verify_telefon.js', 'v2/runar-reading.js', 'replace', 'style="display:inline-block;vertical-align:.28em;margin-right:0.45em"', 'style="display:inline-block;vertical-align:0;margin-right:0.45em"'),   # kadidlo zase níž než písmena (2026-10-31)
- ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', '.papir-hlava > #guide-voice,.papir-hlava > #ritual-voice{position:absolute;right:8px;', '.papir-hlava > #guide-voice,.papir-hlava > #ritual-voice{position:absolute;right:0px;'),   # nota mimo osu svíčky
- ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', '#read-guide-papir .papir-hlava{justify-content:center;padding-left:50px;}', '#read-guide-papir .papir-hlava{padding-left:50px;}'),   # návod zpátky vlevo
+ ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', '.hlas-nota{position:absolute;right:8px;', '.hlas-nota{position:absolute;right:0px;'),   # nota mimo osu svíčky
+ ('chyti', 'verify_telefon.js', 'v2/runar-config.js', 'replace', 'strany: [0, 12.82, 25.06, 44.92, 63.64]', 'strany: [0, 12.82, 60.06, 61.92, 63.64]'),   # hlas neotočí stránku, kde má
+ ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '_histSrovnej(h || navodOtevreny());', '_histSrovnej(h);'),   # zpět v telefonu odejde ze čtení místo zavření panelu
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'if (q.d > l.offsetWidth * .32 ||', 'if (q.d > 20 ||'),   # panel zavře i drobné odsunutí
+ ('chyti', 'verify_zpet.js', 'v2/runar-rune-popup.js', 'replace', '    if (radekTematu(g, kw)) {', '    if (false) {'),   # významy zase v okně přes text
+ ('chyti', 'verify_zpet.js', 'v2/runar-rune-popup.js', 'replace', '    if (radekVykladu(g, kw)) {', '    if (false) {'),
+ ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.vt-kriz{grid-template-columns:repeat(3,var(--vt-c));grid-auto-rows:var(--vt-r);}', '.vt-kriz{grid-template-columns:repeat(3,var(--vt-c));grid-auto-rows:var(--vt-c);}'),   # kameny výkladu přes sebe
  ('chyti', 'verify_ritual_hlas.js', 'v2/runar-translations.js', 'replace', "'Segðu mér hvað þú leitar að. Þá veit ég hvernig ég á að tala.'", "'Segðu mér hvað þú leitar að. Þá veit ég hvernig ég tala.'"),
  # verify_onclick_funkce.js (CODE-read 2026-10-22): přejmenovaná funkce v onclick v HTML · v šabloně v JS · metoda po tečce není funkce appky
  ('chyti', 'verify_onclick_funkce.js', 'v2/runar-reader.html', 'replace', 'onclick="treeZoomAll()"', 'onclick="treeZoomVse()"'),

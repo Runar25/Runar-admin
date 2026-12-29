@@ -225,7 +225,7 @@ hlídal jen V2 cestu.
   ESET nevypínat, `node.exe` ani Python do výjimek nedávat. Popis: hlavička `scripts/utils/uklid_temp.py`.
 - [ ] **[tune] Prostředí pro V4 a návod v panelu z boku** (hlášení 50122d0b, 6944b32b): druhé kolo náhledu a pořadí stavby v `docs/nahledy/2026-12-28-prostredi-v4/README.md`,
   čeká na ownera (T-37 panel, T-39 Zrcadlo, T-40 Lucerna); volbu pak zapsat i do karet V4 (vlastník CODE-v4).
-- [ ] **[owner] SQL poznámky ke čtení** (T-38): `sql/2026-12-28_poznamka_ke_cteni.sql` pustit v Supabase; pak ověřit práva z produkce a poznámku u skutečného čtení. Do té doby appka pole u čtení neukazuje.
+- [ ] **Poznámka u čtení v ostrém provozu** (SQL pustil owner 2026-12-29, práva ověřená z produkce): po prvním večerním nahrání appky zkontrolovat, že se u skutečného čtení uloží.
 - [ ] **[v4] Životní runa** (hlášení 591e88da, 4ee0272f, 2026-12-28): owner chce rozbor dnešního textu v appce (o čem mluví, z čeho vzniká) a co mu chybí, aby
   to byla celá runa zaměřená na životní runu; dnešní text se mu nezdá špatný. Souvisí s otevřenými body 65, 66 a 83 karty `zivotni-runa.md`.
 - [ ] **[tune] ElevenLabs, noční doúklid:** když smazání položky historie selže, zapíše se jen do `ops_events` a znovu se nezkouší; zásady slibují smazání hned.

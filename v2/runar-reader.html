@@ -434,19 +434,10 @@
     <div class="card" id="reader-setup">
       <!-- Návod „jak čtení funguje“ — nad přepínačem, ne v něm (přepínač návštěvník nevidí, návod ano).
            KUKY 2026-09-23. Texty = UI_TEXT guide_title / guide_lines; maluje _paintGuide() v runar-app.js. -->
-      <!-- 2026-10-30 (owner nad náhledem docs/nahledy/2026-10-30-papir.html: „papír super, svíčka super“): návod je PAPÍR — zavřený proužek
-           s nadpisem a notou, ťuknutím se rozvine dolů PŘES formulář (nic neroztahuje), ťuknutím vedle se stáhne. Nota ho rozvine a v okraji
-           se vytáhne svislá svíčka (runar-svicka.js). Ovládá _papir* v runar-app.js. Text nadpisu nese #read-guide-txt. -->
-      <div class="papir" id="read-guide-papir">
-        <div class="papir-list">
-          <div class="papir-hlava">
-            <button class="guide-lbl" id="read-guide-lbl" type="button" aria-expanded="false"
-                    aria-controls="read-guide" onclick="toggleGuide()"><span id="read-guide-txt">How a reading works</span></button>
-            <span id="guide-voice"></span>
-          </div>
-          <div class="papir-text"><div class="guide" id="read-guide"></div></div>
-          <svg class="svp-svisla" id="nav-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
-        </div>
+      <!-- 2026-12-29 (owner k náhledu docs/nahledy/2026-12-28-prostredi-v4.html: „je dobra. pouzijem“): ťuknutí otevře panel z boku (#navod dole
+           v tomhle souboru); do té doby se tu text rozvíjel jako papír přes formulář. Text nadpisu nese #read-guide-txt. -->
+      <div class="navod-rada">
+        <button class="guide-lbl" id="read-guide-lbl" type="button" aria-haspopup="dialog" onclick="navodOtevri('guide')"><span id="read-guide-txt">How a reading works</span></button>
       </div>
       <!-- READING MODE TOGGLE — shown for RS+ only -->
       <div class="reading-mode-row" id="reading-mode-row" style="display:none;">
@@ -455,16 +446,9 @@
       </div>
       <!-- 2026-10-27: nadpis rozbalí rituál před tahem (owner, hlášení 5439bcc1 / 36f14a03); text maluje updateUIText (ritual_text) -->
       <!-- 2026-10-28 (owner): nota za nadpisem — hlas rituálu, vidět bez rozbalení, pro každého i návštěvníka; nota se při přehrávání pohupuje -->
-      <!-- 2026-10-30 (owner „before we begin se rozbalí na papír stejně“): rituál je týž papír jako návod -->
-      <div class="papir" id="ritual-papir">
-        <div class="papir-list">
-          <div class="papir-hlava">
-            <button type="button" class="card-lbl" id="reader-card1-lbl" aria-expanded="false" aria-controls="ritual-box" onclick="toggleRitual()">BEFORE WE BEGIN</button>
-            <span id="ritual-voice"></span>
-          </div>
-          <div class="papir-text"><div class="guide" id="ritual-box"></div></div>
-          <svg class="svp-svisla" id="rit-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
-        </div>
+      <!-- 2026-12-29: rituál je druhá záložka téhož panelu jako návod (#navod); hlas je v něm -->
+      <div class="navod-rada">
+        <button type="button" class="card-lbl" id="reader-card1-lbl" aria-haspopup="dialog" onclick="navodOtevri('ritual')">BEFORE WE BEGIN</button>
       </div>
       <p class="note" id="reader-note"></p><!-- text z UI_TEXT (reader_note / setup_someone_note) dává _updateReadingForm; do 2026-10-12 tu stála anglická výchozí věta, kterou nikdo neviděl -->
       <!-- NAME ROW — hidden in 'mine' mode when name + life rune known -->
@@ -1017,6 +1001,30 @@
 <script src="runar-runa-dne.js"></script>
 
 <!-- ═══ SIDE PANEL ═══ -->
+<!-- NÁVOD Z BOKU (2026-12-29): How a reading works a BEFORE WE BEGIN. Ovládá navod* v runar-app.js; hlas a svíčka runar-svicka.js. -->
+<div class="navod" id="navod" role="dialog" aria-modal="true" aria-labelledby="navod-tab-guide" hidden>
+  <div class="navod-clona" id="navod-clona" onclick="navodZavri()"></div>
+  <div class="navod-list" id="navod-list">
+    <div class="navod-hlava">
+      <div class="navod-zalozky" role="tablist">
+        <button type="button" role="tab" id="navod-tab-guide" aria-controls="navod-guide" onclick="navodZalozka('guide')"></button>
+        <button type="button" role="tab" id="navod-tab-ritual" aria-controls="navod-ritual" onclick="navodZalozka('ritual')"></button>
+      </div>
+      <button type="button" class="side-panel-close" id="navod-zavrit" onclick="navodZavri()">✕</button>
+    </div>
+    <div class="navod-text hlas-svisle" data-voice="1" id="navod-guide" role="tabpanel" aria-labelledby="navod-tab-guide">
+      <span class="hlas-nota" id="guide-voice"></span><svg class="svp-svisla" id="nav-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
+      <div class="guide" id="read-guide" aria-live="polite"></div>
+    </div>
+    <div class="navod-text hlas-svisle" data-voice="1" id="navod-ritual" role="tabpanel" aria-labelledby="navod-tab-ritual" hidden>
+      <span class="hlas-nota" id="ritual-voice"></span><svg class="svp-svisla" id="rit-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
+      <div class="guide" id="ritual-box"></div>
+    </div>
+    <div class="navod-strany" id="navod-strany">
+      <button type="button" id="navod-pred" onclick="navodStrana(-1)">‹</button><span id="navod-kde"></span><button type="button" id="navod-dal" onclick="navodStrana(1)">›</button>
+    </div>
+  </div>
+</div>
 <div class="side-overlay" id="side-overlay" onclick="closeSidePanel()"></div>
 <nav class="side-panel" id="side-panel">
 

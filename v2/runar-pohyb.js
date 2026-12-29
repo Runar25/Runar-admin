@@ -59,7 +59,7 @@ function hloubkaSrovnej() {
   var b = document.getElementById('nav-back'); if (!b) return;
   var h = !!_hloubka();
   if (b.hidden === h) { b.hidden = !h; _navLista().classList.toggle('hloub', h); }
-  _histSrovnej(h);
+  _histSrovnej(h || navodOtevreny());   // panel návodu nemá ‹ BACK, ale zpět v telefonu ho zavře (2026-12-29)
 }
 // Tlačítko zpět telefonu (a prohlížeče) = ‹ BACK: v hloubce má historie o krok víc, návrat ten krok spotřebuje. Vrátí-li se člověk v appce,
 // krok navíc se uklidí sám; dokud úklid neproběhl (history.back je opožděný), nic dalšího se do historie nezapisuje.
@@ -79,7 +79,8 @@ window.addEventListener('popstate', function (e) {
   _hist.krok = !!(e.state && e.state.hloub);
   if (!uklid && !_hist.krok) {
     var okno = _oknoNavrchu();   // okno nad otevřenou runou nebo čtením: napřed se zavře ono
-    if (document.querySelector('.side-panel.open')) closeSidePanel();
+    if (navodOtevreny()) navodZavri();
+    else if (document.querySelector('.side-panel.open')) closeSidePanel();
     else if (okno && OKNA_ZAVRI[okno.id]) OKNA_ZAVRI[okno.id]();
     else hloubkaZpet();
   }
@@ -205,7 +206,7 @@ var NAV_NE = 'input,textarea,select,[contenteditable="true"],[role="slider"],can
     var c = e.touches[0], w = document.documentElement.clientWidth;
     p = null;
     if (c.clientX < 20 || c.clientX > w - 20) return;   // okraj patří telefonu (krok zpět)
-    if (document.documentElement.classList.contains('uvod') || document.querySelector('.modal-overlay.open,.side-panel.open')) return;
+    if (document.documentElement.classList.contains('uvod') || document.querySelector('.modal-overlay.open,.side-panel.open') || navodOtevreny()) return;
     if (!e.target.closest || e.target.closest(NAV_NE) || (_navLista() && e.target.closest('.topbar-inner'))) return;
     if (String(window.getSelection ? window.getSelection() : '')) return;   // člověk označuje text
     p = { x: c.clientX, y: c.clientY, t: Date.now(), osa: '', dx: 0 }; posluchej(e.target);
@@ -244,7 +245,7 @@ var NAV_NE = 'input,textarea,select,[contenteditable="true"],[role="slider"],can
       return;
     }
     if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
-    if (document.querySelector('.modal-overlay.open,.side-panel.open') || document.documentElement.classList.contains('uvod')) return;
+    if (document.querySelector('.modal-overlay.open,.side-panel.open') || navodOtevreny() || document.documentElement.classList.contains('uvod')) return;
     if (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"],[role="slider"]')) return;
     e.preventDefault(); navKrok(e.key === 'ArrowRight' ? 1 : -1);
   });

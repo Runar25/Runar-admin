@@ -472,9 +472,11 @@ const RUNAR_RITUAL_HLAS = {
 };
 // Hlas návodu „How a reading works“ (owner 2026-10-30: „chci taky s hlasem“, text verze B = Rúnar v 1. osobě; DECISIONS 2026-10-30 (1)).
 // Týž recept jako rituál (F); otisk = guide_lines spojené \n. Změníš-li návod, smoke ㊗ spadne — gen.js --navod, pak --navod --do-appky F.
+// strany = vteřiny, kdy začíná první, třetí, pátá … věta (po dvou na stránku, NAVOD_VET v runar-app.js); změřeno z pomlk v nahrávce
+// (2026-12-29). Nová nahrávka = změřit znovu.
 const RUNAR_NAVOD_HLAS = {
-  en: { src: 'audio/navod_en.mp3', text_sha1: '4ca46f41885cd0bf4a30b0e65a831734b1076839' },
-  is: { src: 'audio/navod_is.mp3', text_sha1: '38cb664f3773462b064cd8d4c64456e45747b11d' },
+  en: { src: 'audio/navod_en.mp3', text_sha1: '4ca46f41885cd0bf4a30b0e65a831734b1076839', strany: [0, 11.26, 21.64, 39.86, 56.9] },
+  is: { src: 'audio/navod_is.mp3', text_sha1: '38cb664f3773462b064cd8d4c64456e45747b11d', strany: [0, 12.82, 25.06, 44.92, 63.64] },
 };
 
 const CARD_PACKS = [
@@ -1642,6 +1644,7 @@ const UI_TEXT = {
     wts_note:           'You will find this again under “{guide}”.',
     wts_open:           'OPEN THE RUNES COLLECTION',
     wts_later:          'LATER',
+    navod_pred: 'Previous page', navod_dal: 'Next page', navod_zavrit: 'Close',   // panel návodu z boku, jen pro čtečku (aria-label, 2026-12-29)
     guide_title:        'How a reading works',
     // 2026-09-29 (report KUKY 10:04 „mělo by být: you bring the question… in area of life, pak pojmenovat seeking a intention“):
     // první řádek nahrazen čtyřmi o tom, co člověk volí a co to ve čtení dělá (oblast · tón · čas · volitelné).
@@ -2250,6 +2253,7 @@ const UI_TEXT = {
     wts_note:           'Þetta finnurðu aftur þar sem stendur „{guide}“.',
     wts_open:           'OPNAÐU SAFN RÚNA',
     wts_later:          'SEINNA',
+    navod_pred: 'Fyrri síða', navod_dal: 'Næsta síða', navod_zavrit: 'Loka',
     guide_title:        'Hvernig lestur verður til',
     // 2026-09-29 viz EN; psáno islandsky, is-grammar-qa čisté.
     // 2026-10-30 viz EN (Rúnar v 1. osobě). Greynir čisté; korpus: „hluta lífs þíns“ 24 · „á að líta“ 3860 · „hvað þú leitar“ 9 ·

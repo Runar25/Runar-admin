@@ -454,9 +454,11 @@ const RUNAR_RITUAL_HLAS = {
 };
 // Hlas návodu „How a reading works“ (owner 2026-10-30: „chci taky s hlasem“, text verze B = Rúnar v 1. osobě; DECISIONS 2026-10-30 (1)).
 // Týž recept jako rituál (F); otisk = guide_lines spojené \n. Změníš-li návod, smoke ㊗ spadne — gen.js --navod, pak --navod --do-appky F.
+// strany = vteřiny, kdy začíná první, třetí, pátá … věta (po dvou na stránku, NAVOD_VET v runar-app.js); změřeno z pomlk v nahrávce
+// (2026-12-29). Nová nahrávka = změřit znovu.
 const RUNAR_NAVOD_HLAS = {
-  en: { src: 'audio/navod_en.mp3', text_sha1: '4ca46f41885cd0bf4a30b0e65a831734b1076839' },
-  is: { src: 'audio/navod_is.mp3', text_sha1: '38cb664f3773462b064cd8d4c64456e45747b11d' },
+  en: { src: 'audio/navod_en.mp3', text_sha1: '4ca46f41885cd0bf4a30b0e65a831734b1076839', strany: [0, 11.26, 21.64, 39.86, 56.9] },
+  is: { src: 'audio/navod_is.mp3', text_sha1: '38cb664f3773462b064cd8d4c64456e45747b11d', strany: [0, 12.82, 25.06, 44.92, 63.64] },
 };
 
 const CARD_PACKS = [

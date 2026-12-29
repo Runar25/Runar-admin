@@ -339,7 +339,7 @@ function svickaNapoj(prefix) {
     });
   }
   function ztisOstatni() {
-    for (var k in _SVICKY) { var o = _SVICKY[k]; if (o !== api && !o.a.paused) { o.ztis(); } }
+    for (var k in _SVICKY) { var o = _SVICKY[k]; if (o !== api) o.ztis(); }
   }
   function hraj() {
     if (!a.getAttribute('src') || S.stav === 'zapaluje' || S.stav === 'roste') return;
@@ -433,7 +433,13 @@ function svickaNapoj(prefix) {
     reset: celaZnovu,
     tvor: tvor,
     hotovo: hotovo,
-    ztis: function () { S.tise = true; a.pause(); },
+    ztis: function () {
+      if (!a.paused) { S.tise = true; a.pause(); return; }
+      if (S.stav !== 'roste' && S.stav !== 'zapaluje') return;
+      // hlas ještě nezačal (svíčka se vytahuje nebo zapaluje, až 1,4 s): zrušit, jinak by začal mluvit po odchodu ze záložky (2026-12-29)
+      zastavAnim(); S.stav = 'klid'; S.js = null; jiskra.setAttribute('opacity', 0); plamen.setAttribute('opacity', 0);
+      zhasniNotu(); if (svisla && !a.currentTime) S.delka = 0; kresli();
+    },
     zrus: function () { zastavAnim(); S.bezi = false; udalosti.forEach(function (u) { u[0].removeEventListener(u[1], u[2]); });
       if (ro) ro.disconnect(); else window.removeEventListener('resize', prekresli); if (_SVICKY[prefix] === api) delete _SVICKY[prefix]; },
     _stav: function () { return { p: S.p, stav: S.stav, delka: S.delka, W: W, x0: x0, x1: x1, rampouchu: kapky.length,
@@ -454,8 +460,8 @@ function svickaPopisky() {   // aria popisky v jazyce appky (volá updateUIText 
 function svickaPrepni(prefix) { var s = _SVICKY[prefix]; if (s) s.prepni(); }
 function svickaNazev(prefix, nazev, runa) { var s = _SVICKY[prefix]; if (s) s.nazev(nazev, runa); }   // název (a runa) na zamčené obrazovce — text/objekt nebo funkce
 // Přepnutí záložky zastaví hlas (owner 2026-10-29 „má se zastavit“): svíčka mizí z očí, hlas by mluvil dál bez ovládání. Bez poryvu.
-function svickaZtisVse() { for (var k in _SVICKY) { var s = _SVICKY[k]; if (s && s.a && !s.a.paused) s.ztis(); } }
-function svickaZtis(prefix) { var s = _SVICKY[prefix]; if (s && s.a && !s.a.paused) s.ztis(); }   // tiché zastavení (smotaný papír)
+function svickaZtisVse() { for (var k in _SVICKY) svickaZtis(k); }
+function svickaZtis(prefix) { var s = _SVICKY[prefix]; if (s) s.ztis(); }   // tiché zastavení (zavřený panel návodu)
 function svickaTvor(prefix) { var s = _SVICKY[prefix]; if (s) s.tvor(); }       // čekání na hlas: svíčka se tvoří
 function svickaHotovo(prefix) { var s = _SVICKY[prefix]; if (s) s.hotovo(); }   // hlas dorazil (src nastavený): dotvoří se a jiskra blikne
 function svickaStop(prefix) {   // zastavit a vyprázdnit (nové čtení, jiný jazyk); removeAttribute + load(), ne src='' (viz svickaHtml)

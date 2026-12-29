@@ -43,7 +43,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
       if (x.exceptionDetails) throw new Error(((x.exceptionDetails.exception || {}).description || x.exceptionDetails.text || '').slice(0, 200) + ' v: ' + e.slice(0, 90)); return (x.result || {}).value; };
     const az = async (e, ms) => { for (let i = 0; i < (ms || 3000) / 50; i++) { if (await ev(e)) return true; await sleep(50); } return false; };
     const klik = async (sel) => { await ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e || !e.getClientRects().length) throw new Error('není na co kliknout: ' + ${JSON.stringify(sel)});
-      const r = e.getBoundingClientRect(), n = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (r.top >= 0 && r.bottom <= innerHeight && n && !e.contains(n) && !n.contains(e)) throw new Error('na ' + ${JSON.stringify(sel)} + ' leží ' + (n.id || n.className)); e.click(); return 1; })()`); await sleep(60); };
+      const r = e.getBoundingClientRect(), n = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (r.top >= 0 && r.bottom <= innerHeight && n && !e.contains(n) && !n.contains(e)) throw new Error('na ' + ${JSON.stringify(sel)} + ' leží ' + (n.id || n.className)); if (e.click) e.click(); else e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); return 1; })()`); await sleep(60); };
     const vidim = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; })()`);
     const vlozeno = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= innerWidth + 1; })()`);
     const klid = async () => { await sleep(80); await az('!_hist.uklid', 1500); await sleep(60); };   // úklid kroku v historii je opožděný
@@ -149,8 +149,39 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const lr = await ev(`(() => { const d = document.createElement('div'); d.innerHTML = runaTemaHtml(RUNES[4], { nad: t('life_rune_lbl'), puvod: t('tree_lr_origin') }); document.body.appendChild(d);
       const b = d.querySelector('.hint-tgl'), p = d.querySelector('p'), v = () => (p.getClientRects().length > 0) + getComputedStyle(b, '::after').content, o = [v()]; b.click(); o.push(v()); b.click(); o.push(v()); d.remove(); return o.join() + (p.textContent === t('tree_lr_origin')); })()`);
     rekni(lr === 'false"?",true"×",false"?"true', 'původ životní runy je pod „?“: ťuknutí ho ukáže a „?“ změní v „×“, druhé schová (W-18)', lr);
+    // Významy runy (hlášení 2026-12-29 3e976e7b, 38c393a0): skutečným ťuknutím, u velké runy řádek pod jménem, ve výkladu řádek pod tvarem; nikde
+    // velký kámen v okně a nic nepřekrývá text. Kameny výkladu se pod sebou nedotýkají (76737b42).
+    await ev(`(() => { const d = document.createElement('div'); d.id = 'zk-vyznam'; d.style.cssText = 'position:fixed;inset:0;z-index:999;background:#0a0c12;overflow:auto;padding-top:70px;text-align:center';
+      d.innerHTML = '<div class="runa-tema">' + runaTemaHtml(RUNES[10], { lore: 'zk-lore' }) + '</div><p id="zk-lore" class="jcard-text">Isa is ice. Its stillness holds.</p><div class="layer1-lbl vt-lepi" id="zk-hlava"></div>';
+      document.body.appendChild(d); window.__hdr0 = _hdr; _hdr = { lblId: 's5-kriz-lbl', single: false, runes: RUNES.slice(0, 5), cast: null };
+      document.getElementById('zk-hlava').innerHTML = _vtHtml(_hdr.runes.map((r, i) => '<span class="rlbl-glyph" data-rune="' + rn(r) + '" data-kw="' + rk(r) + '" data-seg="' + i + '">' + runeSvg(r, { cls: 'rlbl-stone' }) + '</span>')); return 1; })()`);
+    const oknoRuny = `[...document.querySelectorAll('.rune-pop')].some((p) => p.getClientRects().length)`;
+    await klik('#zk-vyznam .tema-kamen'); await sleep(80);
+    const v1 = await ev(`({ n: document.querySelectorAll('#zk-vyznam .tema-vyznam .rune-pop-kw-item').length, okno: ${oknoRuny} })`);
+    await klik('#zk-vyznam .rune-pop-kw-item:nth-child(2)'); await sleep(60); const v2 = await ev(`(document.querySelector('#zk-lore .kw-hl') || {}).textContent`);
+    await klik('#zk-vyznam .tema-kamen'); await sleep(60); const v3 = await ev(`document.querySelectorAll('#zk-vyznam .tema-vyznam').length`);
+    rekni(v1.n === 5 && !v1.okno && v2 === 'stillness' && v3 === 0, 'ťuknutí na velkou runu ukáže významy pod jménem, význam rozsvítí místo v textu, druhé ťuknutí je schová', JSON.stringify([v1, v2, v3]));
+    await klik('#zk-hlava .vt-p3 .rlbl-glyph'); await sleep(80);
+    const v4 = await ev(`(() => { const r = document.querySelector('#zk-hlava .vt-vyznam'), k = [...document.querySelectorAll('#zk-hlava .rlbl-stone')].map((x) => x.getBoundingClientRect()); if (!r) return null;
+      const mez = [[1, 0], [0, 2]].map(([a, b]) => k[b].top - k[a].bottom); return { jm: r.firstChild.textContent, kw: r.lastChild.textContent.length > 5, pod: r.getBoundingClientRect().top >= Math.max(...k.map((x) => x.bottom)), okno: ${oknoRuny}, mez: Math.min(...mez) }; })()`);
+    rekni(v4 && v4.jm === 'Thurisaz' && v4.kw && v4.pod && !v4.okno && v4.mez >= 6, 've výkladu stojí jméno a významy ťuknuté runy pod tvarem a kameny se pod sebou nedotýkají', JSON.stringify(v4));
+    await ev(`_hdr = window.__hdr0; document.getElementById('zk-vyznam').remove(); 1`);
     await klik('#nav-back'); await klid();
     rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), '‹ BACK z hotového čtení vede na formulář');
+
+    poj.krok('návod z boku');
+    const pan = 'navodOtevreny()', cekPan = async (o) => { await az(`navodOtevreny() === ${o} && !_navod.bezi`, 2500); await sleep(60); return await ev(pan) === o; };
+    await klik('#read-guide-lbl'); const p1 = await cekPan(true); await klik('#navod-dal'); const p2 = await ev(`document.getElementById('navod-kde').textContent`);
+    await zpetTelefonu(); const p3 = await cekPan(false) && await vidim('#reader-setup') && await ev(`activeAppTab`) === 'reading';
+    rekni(p1 && p2.indexOf('2 /') === 0 && p3, 'nadpis návodu otevře panel, šipka listuje a tlačítko zpět telefonu panel zavře a zůstane ve čtení', JSON.stringify([p1, p2, p3]));
+    await klid(); await klik('#reader-card1-lbl'); await cekPan(true); const p4 = await ev(`!document.getElementById('navod-ritual').hidden && document.getElementById('ritual-box').textContent.length > 50`);
+    await ev(`window.__cl = document.elementFromPoint(10, 400); window.__cl.click(); 1`); const p5 = await ev(`window.__cl.id === 'navod-clona'`) && await cekPan(false);
+    rekni(p4 && p5, 'BEFORE WE BEGIN otevře druhou záložku a ťuknutí vedle panel zavře', JSON.stringify([p4, p5]));
+    await klid(); await ev(`navodOtevri('guide'); 1`); await cekPan(true);
+    const tahni = (d) => ev(`(async () => { const l = document.getElementById('navod-list'), p = document.querySelector('#read-guide p'), u = (t, x) => p.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 1, clientX: x, clientY: 300 }));
+      l.setPointerCapture = () => {}; u('pointerdown', 120); for (let i = 1; i <= 8; i++) { u('pointermove', 120 + ${d} * i / 8); await new Promise((r) => setTimeout(r, 40)); } u('pointerup', 120 + ${d}); return 1; })()`);
+    await tahni(50); await sleep(350); const p6 = await ev(pan); await tahni(190); const p7 = await cekPan(false);
+    rekni(p6 && p7, 'krátké odsunutí prstem panel vrátí, delší ho zavře', JSON.stringify([p6, p7])); await klid();
 
     poj.krok('čtení, od kterého člověk odešel');
     await ev('window.__drz = true; startReading(); 1'); await sleep(50); await klik('#reader-grid .rb:nth-child(5)'); await ev('readRune(); 1'); await az('!!window.__pust', 3000);

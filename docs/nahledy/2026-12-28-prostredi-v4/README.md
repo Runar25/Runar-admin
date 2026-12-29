@@ -12,7 +12,7 @@ Zadání: hlášení ownera 2026-12-28 50122d0b a 6944b32b (prostředí, návod 
 | 2 Cesta runy | tři jména sfér, pod každým jedna věta s oběma stranami, LET RÚNAR CHOOSE; „read before“ u té, kterou už člověk četl | single „choice of sphere“, „name of the sphere“, otevřené 17 |
 | 3 Čtení | čtyři věty, svíčka svisle; Rune Seeker má pod nimi ✦, ostatní tlačítko TURN THE STONE OVER | single „flow“, zrcadlo |
 | 4 Zrcadlo | kámen je vidět zezadu, text nahradí čtení, ‹ BACK ho vrátí | zrcadlo „turns it over“; kámen zezadu návrh |
-| 5 Lucerna 1 | celý obraz, nebo jedno z pěti míst; u výkladu rovnou zvolená oblast | lucerna |
+| 5 Lucerna 1 | vlastní obrazovka po Zrcadle: celý obraz, nebo jedno z pěti míst; u výkladu rovnou zvolená oblast | lucerna |
 | 6 Lucerna 2, poznámka | jen Rune Wanderer; nakonec vlastní poznámka a deník | lucerna; navrat (R-3, návrh) |
 
 Návod: jeden panel zprava přes 86 % šířky, stejné pozadí jako stránka, dvě záložky (HOW IT WORKS, BEFORE WE BEGIN), listuje se po stránkách.
@@ -34,7 +34,18 @@ Z deseti vět návodu zůstává šest: první čtyři mluví o formuláři, kte
 | Zrcadlo | „musime vymyslet jak bude vypada … odraz runy v zrcadle nebo neco jineho“ | hladina (návrh) · rub kamene · dvojice |
 | Lucerna | „where should it shine se mi libi. okna s textem uz ne … lepsi geometrie“, totéž u „The whole image“ | kužel · kruh s plamenem uprostřed (návrh) · kolečko; vybrané jméno stojí ve světle bez rámečku |
 
-Hladina: odraz je vzhůru nohama, takže je poznat i u souměrných run (Isa, Gebo, Dagaz), u kterých dvojice nic neukáže. Vlnění dělá filtr SVG;
+## Třetí kolo (2026-12-29)
+| obrazovka | jeho slova | co je v náhledu teď |
+|---|---|---|
+| návod | „je dobra. pouzijem“ | postavený v appce (DECISIONS 2026-12-29 (1)), z náhledu pryč |
+| cesty runy | „tohle se mi neobjevilo“ | chyba náhledu: neviditelné pole s větami leželo přes kámen. Opraveno, ověřeno skutečným ťuknutím; významy ukáže i ťuknutí na jméno |
+| Zrcadlo | „neni ten odraz v zrcadle spis stin runy? protoze tam se pouziva reverse rune?“ | žádná převrácená runa: rub kamene (návrh) · hladina, do které se kámen ponoří |
+| Lucerna | „kuzel vubec neni dobry … kolecko bylo OK … svoje okno … stlumene texty jevist a celeho obrazu a kdyz na text kliknu … se rosviti jako osvetlene lucernou“ | vlastní obrazovka: texty ve tmě a rozsvítí se dotykem (návrh) · světlo pod prstem · kolečko |
+
+Ve tmě je z textu vidět jen první řádek a rozmazaně: nic se nepřečte omylem a všech šest míst se vejde na obrazovku. Světlo nemá hrany,
+aby z něj nebylo zase okno. Kolikrát smí člověk posvítit jinam, karta lucerna neříká; náhled to nechává volné.
+
+Hladina (druhé kolo, vyřazená): odraz je vzhůru nohama, takže je poznat i u souměrných run (Isa, Gebo, Dagaz), u kterých dvojice nic neukáže. Vlnění dělá filtr SVG;
 před stavbou změřit na starším telefonu, náhrada je pouhé prolnutí. Kruh má pět míst: šesté (otevřené v kartě lucerna) znamená přepočítat úhly.
 
 ## Otevřené z karet, náhled o nich nerozhoduje
