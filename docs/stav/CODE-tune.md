@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-29 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-41
+**Poslední číslo otázky:** T-42
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -19,12 +19,14 @@
 - **Supabase Pro** od 2026-12-28 (DECISIONS 2026-12-28 (3)): limity v ranním souhrnu změněné; ověřit v souhrnu 2026-12-29.
 
 ## Pozor na
+- T02 v `kostra/pravidla-textu.json` má v allowed příklady s „you“. Potvrdí-li owner pravidlo o oslovení u jedné runy, navrhnout příklad bez něj; změna T02 jen s jeho „platí“.
 - `pravidla_pri_dotyku.py` od 2026-12-20 připomíná, nezastavuje (DECISIONS 2026-12-20 (2)); zastavují jen škody. Do 2027-01-01 dává jen odkaz: pravidlo si otevři sám.
 - CLAUDE.md čtou všechny session: každá změna v jednom commitu se seznamem, kam který řádek odešel.
 
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
+- **T-42** (2026-12-29, náhled `prostredi-v4`, část 2) Význam runy u výkladu: ťuknutý kámen vystoupí doprostřed a ostatní zmizí?
 
 ## Zodpovězeno
 - (2026-12-29) T-39 „rub kamen vyhrava“, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3)).
