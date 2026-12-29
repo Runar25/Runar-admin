@@ -91,3 +91,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-28 | https://share.gemini.google/CBaqCqyt3gwH | dům jako člověk v obraze, čtení bez druhé postavy; ownerova slova H278, porovnání §66 |
 | 2026-12-28 | https://share.gemini.google/TMcY8c2FR2cQ | zůstat u hrnce, proč se to cyklí, zákazy nahradit popisem a vzory; ownerova slova H279, porovnání §67 |
 | 2026-12-28 | https://share.gemini.google/HQcA3TGw1rFH | otázka pod obrazem (H218) a N30 ke zkoušce na celém Kenazu, pět oblastí, co a jak použít místo zákazů; ownerova slova H281, porovnání §68 |
+| 2026-12-29 | https://share.gemini.google/JK70mtwKIIqS | poznámka pod miskou (příklad s kolenem proti zábranám Kenazu), rozklad obrazu z několika míst a co z něj dostane pisatel čtení; ownerova slova H282, porovnání §69 |

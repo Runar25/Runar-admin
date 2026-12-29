@@ -1095,3 +1095,19 @@ Můj rozbor vznikl před otevřením rozhovoru s Gemini (https://share.gemini.go
 **Gemini:** shoda (poznámka pod obrazem, zákazy do kontroly po napsání, schválené vzory). Neplatí: vzor „hrnek“ (nemá schválené napětí) · zkouška na mokrém poleni (vyplněné od 12-21, napětí 3.3e neschválené) · pět oblastí si prý pisatel musí pamatovat (balíček je nese řádkem *matter* a `verify_obrazy_navrh.js` je kontroluje; liší se jen štítky tabulky v `kenaz.md` §7). Vzory místo nich: miska #257, tužka #215, konvice #165.
 
 **N20 dohledáno:** *no a co?* byla ownerova otázka k jednomu obrazu (sekera ve špalku) a 2026-12-08 to řekl sám (H99); test z ní udělal lab. Řádek z karty single vyřazen.
+
+## 69. Pohledy pod obrazem: kde hledat (2026-12-29, H282)
+
+Můj pohled vznikl před otevřením rozhovoru s Gemini (https://share.gemini.google/JK70mtwKIIqS).
+
+**Stav zapracování (ověřeno balíčkem pisatele):** z Gemini návrhů k zadání (§67, §68) se k pisateli nedostalo nic: balíček pro jedno čtení nemá rozklad pod obrazem ani schválená čtení a pravidla má jako zákazy. Bylo to jen zapsané a odsunuté za otázku 111.
+
+**Zkouška (tři čtenáři bez projektu, Claude, po jednom běhu):** holá otázka *A leaking roof, a pot under the drip*: peníze první, potom bolest, hádka, práce, únava (všechno záplata věci) · s pěti jevišti: navíc večerní pití a „dočasné“ řešení, a druhá strana (hrnec je rozumný, dokud prší) · otázka na čin, ne na škodu: dosáhla do hlavy (pochybnost utišená telefonem, rozhodnutí odložené po svátcích); sázku napsala jako hrozbu (trámy hnijí).
+
+**Vlastní pohled:** ptát se, co se v obraze dělá, ne co je rozbité · hledat na pěti jevištích (H118; jeden seznam, H225), ne v pěti oblastech látky · i to, co je jen v hlavě · prázdné místo povoleno · sázka dvoustranně, jinak straší · co platí všude, je podklad Zrcadla.
+
+**Gemini:** shoda (první asociace; víc pohledů včetně myšlení; živí Zrcadlo a Lucernu 1; prověrka slabého obrazu). Lepší než můj návrh: pisatel čtení nedostane jednotlivá místa, jen to, co je jim společné, jinak je vypíše do čtení. Nepřebírám: jeho pět nových čoček (byl by to třetí seznam oblastí; jeviště jsou H118) a dvě citace pravidel (H20 a H21 říkají něco jiného). Správně: příklad s bolavým kolenem v §68 porušuje zábrany Kenazu (`kenaz.md` §11, H8). #215 i #165 jsou schválené (H238, H218).
+
+**Řádky k odsouhlasení (112 nahrazuje 111, 113):**
+112. *Under the image: before any sentence is written, look at what is done in the picture, not at what is broken. For each of the five stages (relationships · work and creating · direction and decisions · me and my habits · body and energy) say what in a life is the same move, also what happens only in the head; a stage may stay empty. Then say what the move gives and what it costs.*
+113. *The writer of a single reading gets the four sentence definitions, one or two lines of what the stages share, and three approved readings (#257, #215, #165); the stages themselves go to the Mirror and Lantern 1. Rules about the form of a sentence are checked after writing.*

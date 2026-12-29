@@ -3802,6 +3802,22 @@
      "nenalezeno"
     ]
    }
+  },
+  "H282": {
+   "typ": "rozhodnutí",
+   "overeno": "sdílený rozhovor share.gemini.google/JK70mtwKIIqS, přečteno 2026-12-29; owner ho poslal v session 009e0353.",
+   "otazka": "He asks how Gemini's suggestions about the writer's input were worked in, and proposes several views of what an image can stand for, with the places to look.",
+   "vyklad": "Before writing, unfold the image into several places in a life, including what happens only in the head; use it for the later layers too.",
+   "vaha": "decision",
+   "jednorazove": "zkouška na Kenazu; řádky karty 112 a 113 čekají na jeho „platí“",
+   "puvod": {
+    "otisk": "e08440636ada",
+    "kde": [
+     "2026-12-29 09:52 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
