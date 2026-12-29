@@ -11,6 +11,7 @@ import { rozhodni, denSmazani, email, chranen, rozhodniZadost } from "../_shared
 import type { Ucet, Zaznam } from "../_shared/necinne_ucty.ts";
 import { jeAdmin } from "../_shared/admini.ts";
 import { smazUcet } from "../_shared/smaz_ucet.ts";
+import { vsechny } from "../_shared/stranky.ts";
 
 const ODESILATEL = { name: "Rúnar", email: "noreply@therunekeeper.com" };
 
@@ -57,16 +58,16 @@ serve(async (req) => {
       uzivatele.push(...data.users);
       if (data.users.length < 1000) break;
     }
-    const { data: profily, error: pErr } = await db.from("user_profiles").select("id, tier, credits_balance, is_tester");
+    const { data: profily, error: pErr } = await vsechny((a, b) => db.from("user_profiles").select("id, tier, credits_balance, is_tester").order("id").range(a, b));
     if (pErr) throw new Error("profiles: " + pErr.message);
     const profil = new Map((profily || []).map((p: { id: string }) => [p.id, p]));
-    const { data: zaznamy, error: zErr } = await db.from("inactive_notices").select("user_id, last_activity, first_at, second_at");
+    const { data: zaznamy, error: zErr } = await vsechny((a, b) => db.from("inactive_notices").select("user_id, last_activity, first_at, second_at").order("user_id").range(a, b));
     if (zErr) throw new Error("notices: " + zErr.message);
     const zaznam = new Map((zaznamy || []).map((z: { user_id: string }) => [z.user_id, z]));
 
     // Žádosti o smazání (měkké smazání, 2026-11-23): přihlásil se po žádosti → zrušit; po ZADOST_DNI dnech → smazat (smazání na žádost
     // nehlídá kredity ani předplatné — člověk o něj požádal sám). Účty s žádostí běžná pravidla opuštěných účtů níž přeskočí.
-    const { data: zadosti, error: rqErr } = await db.from("deletion_requests").select("user_id, requested_at");
+    const { data: zadosti, error: rqErr } = await vsechny((a, b) => db.from("deletion_requests").select("user_id, requested_at").order("user_id").range(a, b));
     if (rqErr) throw new Error("deletion requests: " + rqErr.message);
     const sZadosti = new Set<string>();
     const podleId = new Map(uzivatele.map((u) => [u.id, u]));
@@ -100,6 +101,16 @@ serve(async (req) => {
       // deno-lint-ignore no-explicit-any
       const zr: any = zaznam.get(u.id);
       const z: Zaznam = zr ? { posledni: zr.last_activity, prvni: zr.first_at, druhe: zr.second_at } : null;
+      // Appka drží přihlášení sama a last_sign_in_at se při tom neobnovuje (2026-12-29): kdo ji tři roky používá bez odhlášení, vypadal by jako
+      // opuštěný. Komu hrozí upozornění nebo smazání, tomu se proto dohledá poslední čtení a poslední runa dne.
+      if (z || rozhodni(ucet, null, ted) !== "none") {
+        const [ct, rd] = await Promise.all([
+          db.from("readings").select("drawn_at").eq("user_id", u.id).order("drawn_at", { ascending: false }).limit(1),
+          db.from("rune_day").select("created_at").eq("user_id", u.id).order("created_at", { ascending: false }).limit(1)]);
+        if (ct.error || rd.error) { vysledek.chyb++; vysledek.chyby.push(u.id.slice(0, 8) + " activity"); continue; }   // nevíme → nemazat
+        for (const kdy of [ct.data?.[0]?.drawn_at, rd.data?.[0]?.created_at])
+          if (kdy && new Date(kdy).getTime() > new Date(ucet.posledni).getTime()) ucet.posledni = kdy;
+      }
       const akce = rozhodni(ucet, z, ted);
       const id8 = u.id.slice(0, 8);
       if (akce === "none") continue;
@@ -124,8 +135,11 @@ serve(async (req) => {
         if (druhe) vysledek.druhe++; else vysledek.prvni++;
         continue;
       }
-      // smazat — ještě jednou pojistka ochrany (kredity / předplatné se mohly změnit)
-      if (chranen(ucet)) { vysledek.chraneno++; continue; }
+      // smazat — ještě jednou pojistka ochrany z čerstvého profilu (kredity / předplatné se mohly změnit; do 2026-12-29 se porovnával
+      // tentýž profil podruhé, takže pojistka nic nejistila). Profil, který nejde přečíst nebo chybí, = nemazat a ohlásit.
+      const { data: cp, error: cpErr } = await db.from("user_profiles").select("tier, credits_balance, is_tester").eq("id", u.id).maybeSingle();
+      if (cpErr || !cp) { vysledek.chyb++; vysledek.chyby.push(id8 + " profile"); continue; }
+      if (chranen({ ...ucet, kredity: Number(cp.credits_balance) || 0, tier: cp.tier ?? null, tester: !!cp.is_tester })) { vysledek.chraneno++; continue; }
       if (!zkouska) {
         const r = await smazUcet(db, u.id, ucet.email);
         if (!r.ok) { vysledek.chyb++; vysledek.chyby.push(id8 + " " + r.chyba.slice(0, 60)); continue; }

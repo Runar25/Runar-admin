@@ -56,6 +56,52 @@ const ok = (c, m) => { console.log((c ? '  ok    ' : '  FAIL  ') + m); if (!c) f
   await run('_flushPending()');
   ok(run('__posl.length') === 1, 'položka bez účtu (z doby před opravou) jde jako dřív');
 
+  // ── Odpověď serveru se cestou ztratila (2026-12-29) ─────────────────────────────────────────────────────────────────────
+  // Telefon přepne jinam, spojení spadne, server ale čtení dokončí, strhne a uloží. Skutečné callProxy (runar-app.js) tu dostane síť, která
+  // spadne, a databázi, kde se text objeví až po chvíli; hodiny jsou falešné. Měří se, co appka vrátí obrazovce a jak dlouho člověk čeká.
+  const app = fs.readFileSync(path.join(V2, 'runar-app.js'), 'utf8');
+  const a1 = app.indexOf('var ZTRACENO_MS'), b1 = app.indexOf('// Vrátí true, pokud čtení za');
+  if (a1 < 0 || b1 < a1) { console.log('FAIL  v runar-app.js chybí ZTRACENO_MS / callProxy'); process.exit(1); }
+  const ztrata = async (o) => {
+    let cas = 1e6, dotazu = 0;
+    const X = { console: { log() {}, warn() {}, error() {} }, Promise, JSON, Math, Date: { now: () => cas }, AbortSignal: undefined,
+      setTimeout: (f, ms) => { cas += ms; Promise.resolve().then(f); }, PROXY: 'x', _stinVezmi: () => undefined, updateAuthUI() {}, _prihlaseniVyprselo: () => false,
+      currentUser: { id: 'A' }, userTier: 'premium', userCredits: 0,
+      fetch: async () => { cas += o.spadlo; if (o.odhlasi) X.currentUser = null; throw new Error('Load failed'); } };
+    const start = cas;
+    const q = (tab) => { const e = {}; const p = { select: () => p, eq: (k, v) => { e[k] = v; return p; }, maybeSingle: async () => { dotazu++;
+      if (o.bezSite && cas - start < o.bezSite) return { data: null, error: { message: 'Failed to fetch' } };
+      const r = cas - start >= (o.hotovo ?? 1e9) ? o.radek : null;
+      return { data: r && r.tab === tab && r.kdo === e[tab === 'readings' ? 'user_id' : 'id'] && (tab !== 'readings' || r.id === e.id) ? r : null, error: null }; } }; return p; };
+    X.sb = { auth: { getSession: async () => { if (o.bezRelace) throw new Error('offline'); return { data: { session: { access_token: 't' } } }; } }, from: q };
+    vm.createContext(X); vm.runInContext(app.slice(a1, b1), X);
+    const r = await X.callProxy('s', 'p', 1, false, 1, o.journal, o.mode || '');
+    return { r, ceka: Math.round((cas - start) / 1000), dotazu };
+  };
+  const JED = { id: 'r1', kind: 'single' }, radek = { tab: 'readings', kdo: 'A', id: 'r1', rune_glyph: 'ᚠ', short_text: 'Hotové čtení.', deep_text: '', follow_up: [{ id: 'q0', a: 'jiná' }, { id: 'q1', a: 'Odpověď.' }], prompt_draws: { image: 'x' } };
+  let v = await ztrata({ spadlo: 2000, hotovo: 6000, radek, journal: JED });
+  ok(v.r.text === 'Hotové čtení.' && v.r.reading_id === 'r1' && !v.r.error, 'spojení spadlo během čtení: hotové čtení se dohledá a ukáže — ' + JSON.stringify(v.r).slice(0, 90));
+  v = await ztrata({ spadlo: 2000, hotovo: 6000, radek: Object.assign({}, radek, { rune_glyph: '✦', short_text: 'ᚠ FEHU', deep_text: 'Hotový výklad.' }), journal: { id: 'r1', kind: 'spread' } });
+  ok(v.r.text === 'Hotový výklad.', 'totéž u výkladu z víc run (text, ne řádek run) — ' + v.r.text);
+  v = await ztrata({ spadlo: 2000, hotovo: 5000, radek, mode: 'ask', journal: { kind: 'ask', reading_id: 'r1', ask_entry_id: 'q1' } });
+  ok(v.r.text === 'Odpověď.' && v.r.ask_saved === true, 'Ask: dohledá se odpověď na TUHLE otázku — ' + v.r.text);
+  v = await ztrata({ spadlo: 2000, hotovo: 5000, radek: { tab: 'user_profiles', kdo: 'A', life_rune_text: 'Životní runa.' }, mode: 'life_rune', journal: null });
+  ok(v.r.text === 'Životní runa.', 'životní runa se dohledá v profilu — ' + v.r.text);
+  v = await ztrata({ spadlo: 40000, bezSite: 45000, hotovo: 6000, radek, journal: JED });
+  ok(v.r.text === 'Hotové čtení.', 'telefon spal a síť se vrátila později: čtení se dohledá — po ' + v.ceka + ' s');
+  v = await ztrata({ spadlo: 100, bezSite: 1e9, journal: JED });
+  ok(v.r.error === 'network_error' && v.ceka < 2 && v.dotazu === 1, 'bez signálu od začátku: chyba hned, bez čekání — ' + v.ceka + ' s');
+  v = await ztrata({ spadlo: 2000, journal: JED });
+  ok(v.r.error === 'network_error' && v.ceka >= 25 && v.ceka <= 40, 'server čtení nedokončil: chyba do 40 s — ' + v.ceka + ' s');
+  v = await ztrata({ spadlo: 2000, hotovo: 3000, radek: Object.assign({}, radek, { kdo: 'B' }), journal: JED });
+  ok(v.r.error === 'network_error', 'čtení cizího účtu se neukáže');
+  v = await ztrata({ spadlo: 2000, hotovo: 3000, radek, journal: JED, odhlasi: true });
+  ok(v.r.error === 'network_error' && v.dotazu === 0, 'kdo se mezitím odhlásil, nic nedostane');
+  v = await ztrata({ spadlo: 2000, journal: null });
+  ok(v.r.error === 'network_error' && v.dotazu === 0 && v.ceka <= 2, 'čtení, které se neukládá (pro někoho jiného): chyba hned');
+  v = await ztrata({ spadlo: 2000, journal: JED, bezRelace: true });
+  ok(v.r.error === 'network_error' && v.dotazu === 0, 'požadavek vůbec neodešel: nic se nehledá');
+
   if (fail) { console.log('FAIL  fronta neuložených čtení: ' + fail + ' kroků neprošlo'); process.exit(1); }
-  console.log('OK    fronta neuložených čtení patří účtu, který ji vytvořil — čtení i Ask; cizí zůstane ve frontě, stará jde jako dřív');
+  console.log('OK    fronta neuložených čtení patří účtu, který ji vytvořil — čtení i Ask; cizí zůstane ve frontě, stará jde jako dřív; ztracená odpověď se dohledá');
 })();

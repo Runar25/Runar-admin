@@ -230,3 +230,15 @@
 - **Hranice:** jen v náhledu, na telefonu nezkoušeno.
 - **Nosič:** žádný — zatím jen náhled `docs/nahledy/2026-12-28-prostredi-v4/stranky.py`; kontrola přijde se stavbou v appce.
 - Affected doc(s): `docs/nahledy/2026-12-28-prostredi-v4/README.md`, `docs/stav/CODE-tune.md`.
+
+## 2026-12-29 (6) — Díry z dalšího kola: ztracená odpověď, souběh, němý hlas, mazání opuštěných účtů
+
+- **Rozhodl:** owner 2026-12-29 (zadání): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Ztracená odpověď:** spadne-li spojení během tahu, server čtení strhne a uloží, appka ale hlásila chybu a druhý pokus platil znovu. Appka teď hotový text dohledá v databázi (čtení, výklad, Ask, životní runa). Čtení pro někoho jiného se neukládá, tam to nejde.
+- **Souběh:** životní runa, Norny, rozbor jména a Ask berou týž zámek jako čtení; dva požadavky naráz platily model dvakrát a obešly strop Asků.
+- **Co nikdo nehlásil:** selhaný hlas a pád serveru jdou do `ops_events` (hlas dvakrát za hodinu = e-mail), hlas, který dorazil a nehrál, hlásí appka; člověku se neukazuje text dodavatele. Prázdná zaplacená odpověď je v účtu; souhrn počítá cenu ze všech volání, ne jen z deníku.
+- **Opuštěné účty:** úklid četl nejvýš 1000 profilů (platícího za tisícím by smazal) a řídil se jen přihlášením, které se v trvale přihlášené appce neobnovuje. Čte po stránkách, počítá i poslední čtení a runu dne a před smazáním čte profil znovu. Nikoho se to nedotklo.
+- **Dál:** historie ElevenLabs se po selhaném smazání zkouší znovu každý den; deník se načte celý i přes 1000 čtení.
+- **Hranice:** kolik čtení se takhle ztratilo, z dat nejde poznat; na skutečném telefonu se ztráta spojení nezkoušela.
+- **Nosič:** `verify_server_podvrh.js`, `verify_fronta_ucet.js`, `verify_el_historie.js`, `verify_ops_souhrn.js`, `verify_denik.js` + útoky v `protipriklady.py`.
+- Affected doc(s): `RUNAR_BACKLOG.md`, `RUNAR_PRIVACY.md`, `docs/stav/CODE-tune.md`.

@@ -76,6 +76,39 @@ const nase = (t) => ({ history_item_id: 'NASE', request_id: 'r-nase', text: t })
   r = await beh({ text: TEXT, reqId: 'r-nase', delOk: false, polozky: () => [nase(TEXT)] });
   ok(r.log.some((l) => /EL history delete 401: .*missing_permissions/.test(l)), 'mazání 401: log nese kód i důvod');
 
+  // 6) co se nesmazalo hned, zkusí ráno znovu ops-watch (_shared/el_history.ts, 2026-12-29): maže jen položku se svým request-id
+  const { doklidHistorii } = await import(require('url').pathToFileURL(path.join(ROOT, 'supabase', 'functions', '_shared', 'el_history.ts')).href);
+  const doklid = async (zaznamy, polozky, delOk = true, listOk = true) => {
+    const zapsano = [], smazano = [];
+    const q = { select: () => q, eq: () => q, gte: () => q, order: async () => ({ data: zaznamy.map((d) => ({ detail: Object.assign({ job: 'el_history' }, d) })), error: null }),
+      insert: async (r) => { zapsano.push(r.detail); return { error: null }; } };
+    const cw = console.warn; console.warn = () => {};
+    const v = await doklidHistorii({ from: () => q }, 'k', new Date(), async (u, o) => {
+      if (o && o.method === 'DELETE') { smazano.push(String(u).split('/').pop()); return { ok: delOk, status: delOk ? 200 : 500 }; }
+      return { ok: listOk, status: listOk ? 200 : 500, json: async () => ({ history: polozky }) }; });
+    console.warn = cw;
+    return { v, zapsano, smazano };
+  };
+  const selhal = { ok: false, error: 'not_found', req: 'r-nase', od: 1000 };
+  let d = await doklid([selhal], [cizi, nase('x')]);
+  ok(d.smazano.join() === 'NASE' && d.zapsano.length === 1 && d.zapsano[0].ok === true && d.zapsano[0].deleted === 1 && d.v.zbyva === 0, 'ranní doúklid smaže svou položku, cizí nechá a zapíše úspěch');
+  d = await doklid([selhal, { ok: true, deleted: 1, req: 'r-nase', od: 1000 }], [cizi, nase('x')]);
+  ok(!d.smazano.length && !d.zapsano.length, 'co už je smazané, se znovu nezkouší');
+  d = await doklid([selhal], [cizi]);
+  ok(!d.smazano.length && !d.zapsano.length && d.v.zbyva === 1, 'mezi cizími položkami svou nepozná: nic nesmaže a selhání zůstane hlášené');
+  d = await doklid([selhal], []);
+  ok(!d.smazano.length && d.zapsano.length === 1 && d.zapsano[0].deleted === 0, 'v historii žádná položka toho hlasu není: hotovo, smazáno 0');
+  d = await doklid([selhal], [nase('x')], false);
+  ok(!d.zapsano.length && d.v.zbyva === 1, 'mazání znovu selhalo: úspěch se nezapíše');
+  d = await doklid([selhal], [], true, false);
+  ok(!d.zapsano.length && d.v.zbyva === 1, 'výpis historie selhal: prázdno se nebere jako smazáno');
+  // selhání z proxy musí nést, podle čeho ho ráno najít
+  r = null; const zap = [];
+  { const ctx2 = { console: { log() {}, warn() {}, error() {} }, setTimeout: (f) => f(), EL_VOICE_ID: 'VOICE', EL_API_KEY: 'k', normalizuj: (s) => String(s ?? ''),
+      sb: () => ({ from: () => ({ insert: async (x) => { zap.push(x.detail); return { error: null }; } }) }), fetch: async () => ({ ok: true, status: 200, json: async () => ({ history: [] }) }) };
+    vm.createContext(ctx2); vm.runInContext(js + '\n;globalThis.__smaz = smazHistorii;', ctx2); await ctx2.__smaz(TEXT, 1000, 'r-nase'); }
+  ok(zap.length === 1 && zap[0].ok === false && zap[0].req === 'r-nase' && zap[0].od === 1000 && !JSON.stringify(zap).includes(TEXT), 'selhání mazání nese request-id a čas, ne text čtení');
+
   console.log(fail ? '\nFAIL  mazání z historie ElevenLabs: ' + fail + ' případů nesedí'
     : '\nOK    mazání z historie ElevenLabs: smaže svou položku podle request_id (záložně podle textu), cizí nechá, chyby ElevenLabs loguje s důvodem');
   process.exit(fail ? 1 : 0);

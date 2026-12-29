@@ -8,9 +8,11 @@
 // Do e-mailu jdou jen počty a typy — žádné texty čtení, otázky ani jména (RUNAR_PRIVACY.md).
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
+import { vsechny } from "../_shared/stranky.ts";
 import { SERVER_KLIC } from "../_shared/klic.ts";   // serverový klíč Supabase z jednoho místa (2026-11-01, krok 9 plánu)
 import { fetchQuota, brzdaHlasu, EL_KREDIT_USD } from "../_shared/voice_usage.ts";
 import { kredityHlasu } from "../_shared/el_voice.ts";
+import { doklidHistorii } from "../_shared/el_history.ts";
 import { readingCostUsd } from "../_shared/ceny_modelu.ts";
 import { stavy, upozorneni, souhrn, vadyMazani, vadyBehu, KLICE, MAZANI, BEHY, DOMENY, DOSTUPNOST, stranaZije } from "../_shared/ops_souhrn.ts";
 import type { Stav, Hlidka, Den, Email, Zaloha, Kredity, MazaniPosledni, MazaniDen, BehPosledni } from "../_shared/ops_souhrn.ts";
@@ -115,7 +117,7 @@ async function nactiStavy(db: any): Promise<Record<string, Stav>> {
 // deno-lint-ignore no-explicit-any
 async function hlidka(db: any, ted: Date): Promise<Hlidka> {
   const od = new Date(ted.getTime() - 3.6e6).toISOString();
-  const [chyb, zaloh, cteni, brzd, z, mz, poLhute, bh] = await Promise.all([
+  const [chyb, zaloh, cteni, brzd, z, mz, poLhute, bh, hlasu] = await Promise.all([
     udalosti(db, "model_error", od),
     udalosti(db, "model_fallback", od),
     pocet(db.from("readings").select("id", { count: "exact", head: true }).gte("drawn_at", od)),
@@ -124,8 +126,9 @@ async function hlidka(db: any, ted: Date): Promise<Hlidka> {
     mazaniPosledni(db),
     zpravyPoLhute(db, ted),
     behyPosledni(db),
+    udalosti(db, "voice_error", od),
   ]);
-  return { ted: ted.toISOString(), chybModelu60: chyb, zalohModelu60: zaloh, cteni60: cteni, brzd60: brzd, zaloha: z, mazani: mz, zpravyPoLhute: poLhute,
+  return { ted: ted.toISOString(), chybModelu60: chyb, zalohModelu60: zaloh, cteni60: cteni, brzd60: brzd, chybHlasu60: hlasu, zaloha: z, mazani: mz, zpravyPoLhute: poLhute,
     behy: bh, kvoty: await kvoty(db), chybAppky60: await udalosti(db, "client_error", od), nedostupne: await nedostupne() };
 }
 
@@ -200,9 +203,9 @@ async function kvoty(db: any): Promise<Record<string, number | null>> {
 // deno-lint-ignore no-explicit-any
 async function den(db: any, ted: Date, h: Hlidka): Promise<Den> {
   const od = new Date(ted.getTime() - 864e5).toISOString();
-  const [rd, vu, br, chyb, zaloh, brzd, z, otevrene, raw, neprectena, pu, cekatele] = await Promise.all([
-    db.from("readings").select("area, usage, follow_up").gte("drawn_at", od),
-    db.from("voice_usage").select("model, chars").gte("created_at", od),
+  const [rd, vu, br, chyb, zaloh, brzd, z, otevrene, raw, neprectena, pu, cekatele, mu, chybHlasu] = await Promise.all([
+    vsechny((a, b) => db.from("readings").select("area, follow_up").gte("drawn_at", od).order("drawn_at").order("id").range(a, b)),
+    vsechny((a, b) => db.from("voice_usage").select("model, chars").gte("created_at", od).order("created_at").order("id").range(a, b)),
     db.from("bug_reports").select("type").gte("created_at", od),
     udalosti(db, "model_error", od),
     udalosti(db, "model_fallback", od),
@@ -215,8 +218,12 @@ async function den(db: any, ted: Date, h: Hlidka): Promise<Den> {
     pocet(db.from("bug_reports").select("id", { count: "exact", head: true }).eq("status", "new").neq("type", "keep").neq("type", "message")),
     db.from("ops_events").select("created_at, detail").eq("kind", "purge").gte("created_at", od),
     udalosti(db, "waitlist_signup", od),   // 2026-10-21 (7): registrace čekatelů — zapisuje waitlist-join (CODE-web), bez adres
+    // Cena modelů z účtu plateb (2026-12-29): do té doby se sčítala jen čtení a Asky z deníku — životní runa, runa dne, rozbor jména,
+    // čtení pro někoho a režie hlasu v souhrnu chyběly (30 dní: 93 volání, sečteno 74).
+    vsechny((a, b) => db.from("model_usage").select("model, usage").gte("created_at", od).order("created_at").order("id").range(a, b)),
+    udalosti(db, "voice_error", od),
   ]);
-  for (const q of [rd, vu, br, pu]) if (q.error) throw new Error(q.error.message);
+  for (const q of [rd, vu, br, pu, mu]) if (q.error) throw new Error(q.error.message);
   // Mazání za 24 h podle úlohy (2026-10-16): počet běhů, smazáno, položky (id zpráv / názvy archivů), selhání; poslední běh vůbec z h.
   const mazani: Record<string, MazaniDen> = {};
   for (const job of Object.keys(MAZANI)) mazani[job] = { behu: 0, smazano: 0, polozky: [], chyb: 0, posledni: h.mazani[job]?.kdy ?? null };
@@ -239,11 +246,9 @@ async function den(db: any, ted: Date, h: Hlidka): Promise<Den> {
   };
   for (const r of rd.data ?? []) {
     if (r.area === "spread") spready++;
-    zapocti(r.usage);
-    const fu = Array.isArray(r.follow_up) ? r.follow_up : [];
-    asky += fu.length;
-    for (const f of fu) zapocti(f?.usage);
+    asky += Array.isArray(r.follow_up) ? r.follow_up.length : 0;
   }
+  for (const m of mu.data ?? []) zapocti({ ...(m.usage ?? {}), model: m.model });
   let znaky = 0, kredity = 0;
   for (const v of vu.data ?? []) { znaky += v.chars || 0; kredity += kredityHlasu(v.model, v.chars || 0); }
   const hlaseni: Record<string, number> = {};
@@ -263,7 +268,7 @@ async function den(db: any, ted: Date, h: Hlidka): Promise<Den> {
   return {
     od, do: ted.toISOString(), cteni: (rd.data ?? []).length, spready, asky, modely, cenaModelu: cena, bezCeny,
     hlasy: (vu.data ?? []).length, znakyHlasu: znaky, cenaHlasu: kredity * EL_KREDIT_USD, hlaseni, neprectena, ulozeno,
-    chybModelu: chyb, zalohModelu: zaloh, brzd, kredity: kr, zaloha: z, otevrene,
+    chybModelu: chyb, zalohModelu: zaloh, brzd, chybHlasu, kredity: kr, zaloha: z, otevrene,
     mazani, vadyMazani: vadyMazani(h, stavy(h).backup), behy: h.behy, vadyBehu: vadyBehu(h), cekatele, kvoty: h.kvoty,
     chybyAppky: await chybyAppky(db, od), ...(await domenyStav(db)),
   };
@@ -278,6 +283,9 @@ serve(async (req) => {
   const ted = new Date();
   try {
     if (mode === "digest") {
+      // Napřed doúklid historie ElevenLabs, ať souhrn hlásí stav po něm. Jeho pád souhrn nesmí zastavit.
+      try { await doklidHistorii(db, Deno.env.get("ELEVENLABS_API_KEY") ?? "", ted); }
+      catch (e) { console.error("EL history retry failed:", (e as Error).message); }
       const e = souhrn(await den(db, ted, await hlidka(db, ted)));
       const poslano = await posli(e);
       await db.from("ops_events").insert({ kind: poslano ? "digest_sent" : "digest_failed", detail: { stav: e.stav } });

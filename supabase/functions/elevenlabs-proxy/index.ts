@@ -59,21 +59,32 @@ const CEKANI_HISTORIE_MS = [2000, 3000, 5000, 8000, 12000, 20000];
 // Výsledek každého mazání do ops_events (kind „purge“, job el_history — registr MAZANI v _shared/ops_souhrn.ts), 2026-10-16, owner:
 // „chci vždy potvrzení … kde a co smazala. musíme mít kontroly!“ Hlídání ohlásí selhání, ranní souhrn počet. Jen výsledek a kód chyby,
 // žádný text čtení. Zápis nesmí hlas nikdy shodit.
-async function hlasMazani(ok: boolean, chyba?: string): Promise<void> {
+// Selhání nese req a od (2026-12-29): podle nich to ranní běh ops-watch zkusí znovu (_shared/el_history.ts) — do té doby se nezkusilo nikdy.
+async function hlasMazani(ok: boolean, chyba?: string, kde?: { req: string | null; od: number }): Promise<void> {
   try {
     const { error } = await sb().from("ops_events").insert({ kind: "purge",
-      detail: ok ? { job: "el_history", ok: true, deleted: 1 } : { job: "el_history", ok: false, deleted: 0, error: chyba ?? "unknown" } });
+      detail: ok ? { job: "el_history", ok: true, deleted: 1 } : { job: "el_history", ok: false, deleted: 0, error: chyba ?? "unknown", ...(kde ?? {}) } });
     if (error) console.error("ops_events purge insert failed:", error.message);
   } catch (e) { console.error("ops_events purge insert failed:", (e as Error).message); }
+}
+// Hlas selhal (2026-12-29): do té doby o tom věděl jen člověk, který viděl „zkus to později“, a log, který stroj nečte — hlas mohl být
+// týden rozbitý bez jediného upozornění. ops-watch z toho pozná poruchu (stav „voice“ v _shared/ops_souhrn.ts). Jen místo a kód, žádný text.
+function hlasChyba(stage: string, status?: number): void {
+  const zapis = sb().from("ops_events").insert({ kind: "voice_error", detail: { stage, status: status ?? null } })
+    .then(({ error }: { error: { message: string } | null }) => { if (error) console.error("ops_events insert failed:", error.message); });
+  // deno-lint-ignore no-explicit-any
+  const er = (globalThis as any).EdgeRuntime;
+  if (er?.waitUntil) er.waitUntil(zapis);
 }
 async function smazHistorii(text: string, odUnix: number, reqId: string | null): Promise<void> {
   const hlavicky = { "xi-api-key": EL_API_KEY! };
   let videno = 0;
+  const kde = { req: reqId, od: odUnix };
   try {
     for (let pokus = 0; pokus <= CEKANI_HISTORIE_MS.length; pokus++) {
       const r = await fetch(`https://api.elevenlabs.io/v1/history?voice_id=${EL_VOICE_ID}&date_after_unix=${odUnix}&page_size=50`,
         { headers: hlavicky });
-      if (!r.ok) { console.warn(`EL history list ${r.status}: ${(await r.text()).slice(0, 200)}`); await hlasMazani(false, "list " + r.status); return; }
+      if (!r.ok) { console.warn(`EL history list ${r.status}: ${(await r.text()).slice(0, 200)}`); await hlasMazani(false, "list " + r.status, kde); return; }
       const d: any = await r.json();
       const pol: any[] = d?.history || [];
       videno = pol.length;
@@ -81,23 +92,28 @@ async function smazHistorii(text: string, odUnix: number, reqId: string | null):
       const naj = podleId || pol.find((h) => normalizuj(h?.text ?? "") === normalizuj(text));
       if (naj?.history_item_id) {
         const del = await fetch(`https://api.elevenlabs.io/v1/history/${naj.history_item_id}`, { method: "DELETE", headers: hlavicky });
-        if (!del.ok) { console.warn(`EL history delete ${del.status}: ${(await del.text()).slice(0, 200)}`); await hlasMazani(false, "delete " + del.status); }
+        if (!del.ok) { console.warn(`EL history delete ${del.status}: ${(await del.text()).slice(0, 200)}`); await hlasMazani(false, "delete " + del.status, kde); }
         else { console.log(`EL history deleted (match: ${podleId ? "request_id" : "text"}, try ${pokus + 1})`); await hlasMazani(true); }
         return;
       }
       if (pokus < CEKANI_HISTORIE_MS.length) await new Promise((ok) => setTimeout(ok, CEKANI_HISTORIE_MS[pokus]));
     }
     console.warn(`EL history item not found — left in history (request-id ${reqId ? "present" : "missing"}, items of our voice since start: ${videno})`);
-    await hlasMazani(false, "not_found");
+    await hlasMazani(false, "not_found", kde);
   } catch (e) {
     console.warn("EL history cleanup failed:", (e as Error).message);
-    await hlasMazani(false, "exception");
+    await hlasMazani(false, "exception", kde);
   }
 }
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST")    return json({ error: "Method not allowed" }, 405);
+
+  // Pro `catch` na konci (2026-12-29): kdo se ptá a zámek, který ještě nemá svůj hlas. Pád mezi zámkem a hlasem dřív zámek nechal ležet
+  // a čtení už nikdy nepromluvilo („voice_used“).
+  let kdo: string | null = null;
+  let vraceni: (() => Promise<void>) | null = null;
 
   try {
     if (!EL_API_KEY) return json({ error: "ELEVENLABS_API_KEY not set" }, 500);
@@ -115,6 +131,7 @@ serve(async (req) => {
     // SECURITY: require a logged-in user. Visitor has only the static Rune Collection,
     // no live voice -> anonymous is rejected here before any ElevenLabs cost.
     if (!userId) return json({ error: "unauthorized" }, 401);
+    kdo = userId;
 
     // ── Rate limit: 5 req/60s per user ──
     const rlKey = `elevenlabs:user:${userId}`;
@@ -203,10 +220,12 @@ serve(async (req) => {
       if (zErr) {
         if (zErr.code === "23505") return json({ error: "voice_used" }, 409);
         console.error("voice lock failed:", zErr.message);
+        hlasChyba("lock");
         return json({ error: "voice_lock_failed" }, 500);
       }
     }
-    const pustZamek = async () => { if (zamek) await sb().from("voice_tickets").delete().eq("id", zamek); };
+    const pustZamek = async () => { vraceni = null; if (zamek) await sb().from("voice_tickets").delete().eq("id", zamek); };
+    vraceni = pustZamek;
 
     // ── Text pro hlas: úvodní značka, pauzy a intonační značky od modelu výkladu (_shared/voice_direction.ts). Slova = čtení (pojistka
     // overZnacky); selže-li režie, jde hlas bez značek. Brzda, ElevenLabs, evidence i úklid historie počítají s TÍMHLE textem.
@@ -269,14 +288,19 @@ serve(async (req) => {
     if (!elRes.ok) {
       const err = await elRes.text();
       await pustZamek();
-      return json({ error: `ElevenLabs ${elRes.status}: ${err}` }, 502);
+      console.error(`ElevenLabs ${elRes.status}: ${err.slice(0, 300)}`);
+      hlasChyba("elevenlabs", elRes.status);
+      // Důvod patří do logu, ne do prohlížeče čtenáře (do 2026-12-29 mu šla celá odpověď ElevenLabs).
+      return json({ error: "voice_failed" }, 502);
     }
     const reqId = elRes.headers.get("request-id");   // ke smazání položky z historie (smazHistorii), 2026-10-14
     const elData: any = await elRes.json().catch(async (e) => { await pustZamek(); throw e; });
     if (typeof elData?.audio_base64 !== "string" || !elData.audio_base64) {
       await pustZamek();
-      return json({ error: "ElevenLabs: no audio" }, 502);
+      hlasChyba("no_audio");
+      return json({ error: "voice_failed" }, 502);
     }
+    vraceni = null;   // hlas je zaplacený a jde ven — zámek zůstává
     // Časy slov čtení; nesedí-li slova hlasu na čtení, null → appka odhaduje z délky textu jako dřív (žádné zlato u špatné runy).
     const casy = casySlov(text, elData.alignment);
     if (!casy) console.warn("voice timing: words of the voice do not match the reading — no timings");
@@ -300,7 +324,7 @@ serve(async (req) => {
     // Když uložení selže, hlas člověk stejně dostal; zámek zůstane bez cesty (podruhé „voice_used“) — radši než platit znovu.
     if (ulozit && zamek) {
       const { error: upErr } = await sb().storage.from(BUCKET).upload(ulozit, bajtyZBase64(b64), { contentType: "audio/mpeg", upsert: true });
-      if (upErr) console.error("voice store failed:", upErr.message);
+      if (upErr) { console.error("voice store failed:", upErr.message); hlasChyba("store"); }
       else {
         await sb().from("voice_tickets").update({ path: ulozit }).eq("id", zamek);
         // Časy zvlášť: bez sloupce casy (SQL ještě nespuštěné) selže jen tenhle zápis, cesta k hlasu zůstane a přehrání v deníku jde dál.
@@ -319,6 +343,11 @@ serve(async (req) => {
     return json({ audio_url: `data:audio/mpeg;base64,${b64}`, casy: casy ?? undefined });
 
   } catch (e) {
-    return json({ error: (e as Error).message }, 500);
+    console.error("elevenlabs-proxy threw:", (e as Error)?.stack || (e as Error)?.message || e);
+    if (kdo) hlasChyba("exception");
+    // deno-lint-ignore no-explicit-any
+    const vrat = vraceni as any;
+    if (vrat) try { await vrat(); } catch (e2) { console.error("voice lock release failed:", (e2 as Error).message); }
+    return json({ error: "voice_failed" }, 500);
   }
 });

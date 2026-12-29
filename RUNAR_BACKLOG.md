@@ -224,13 +224,10 @@ hlídal jen V2 cestu.
   Protections › Browser protection › Browser protection allowlist přidat `C:\Windows\explorer.exe`, složky smazat v Průzkumníku a výjimku hned odebrat.
   ESET nevypínat, `node.exe` ani Python do výjimek nedávat. Popis: hlavička `scripts/utils/uklid_temp.py`.
 - [ ] **[tune] Prostředí pro V4 a návod v panelu z boku** (hlášení 50122d0b, 6944b32b): druhé kolo náhledu a pořadí stavby v `docs/nahledy/2026-12-28-prostredi-v4/README.md`,
-  čeká na ownera (T-37 panel, T-39 Zrcadlo, T-40 Lucerna); volbu pak zapsat i do karet V4 (vlastník CODE-v4).
+  owner vybral (DECISIONS 2026-12-29 (3) až (5)), zapsané i v kartách V4; staví se v appce spolu s V4.
 - [ ] **Poznámka u čtení v ostrém provozu** (SQL pustil owner 2026-12-29, práva ověřená z produkce): po prvním večerním nahrání appky zkontrolovat, že se u skutečného čtení uloží.
 - [ ] **[v4] Životní runa** (hlášení 591e88da, 4ee0272f, 2026-12-28): owner chce rozbor dnešního textu v appce (o čem mluví, z čeho vzniká) a co mu chybí, aby
   to byla celá runa zaměřená na životní runu; dnešní text se mu nezdá špatný. Souvisí s otevřenými body 65, 66 a 83 karty `zivotni-runa.md`.
-- [ ] **[tune] ElevenLabs, noční doúklid:** když smazání položky historie selže, zapíše se jen do `ops_events` a znovu se nezkouší; zásady slibují smazání hned.
-- [ ] **[tune] Server, malé mezery:** rituály (životní runa, Norny, rozbor jména) nemají zámek souběhu — dva požadavky naráz zaplatí model dvakrát,
-  uloží se jeden · prázdná odpověď modelu, po které se jde na záložní model, se do `model_usage` nezapíše, i když se platí.
 - [ ] **[v4] Tvé soubory:** `kostra/cteni-v2.md` — „Above readings“ (citát je od 2026-12-26 na Rúnarově obrazovce) a ❓C8 (první osobu v návodu už povoluje
   `kostra/runar.md`, H156 až H171) · `RUNAR_SPREADY.md` — odkazy na oddíly CLAUDE.md, které jsou v `docs/pravidla.md`, a kdo vidí strom (nikdo).
 - [ ] **[tree] Tvé soubory:** `RUNAR_TREE.md` „Muninn = `tree_state`“ — tabulka je smazaná od 2026-10-14.

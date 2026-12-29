@@ -10,12 +10,12 @@
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Přihlášení a start appky** (DECISIONS 2026-12-25 (2)): po dalších dnech se podívat do `ops_events` na `repeat sign-in` (prázdné úložiště = maže ho telefon, plné = zmizela relace).
 - **Nový vzhled** (DECISIONS 2026-12-26 (4), (5), 2026-12-27 (2), (7)): počkat, co owner řekne po vyzkoušení v telefonu (start, posun, ‹ BACK a krok zpět na iPhonu, „Aa“, deník, Kolekce a stojan run).
-- **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. `claude-proxy` a `elevenlabs-proxy` nasazené 2026-12-27; po prvním čtení a hlasu zkontrolovat log. Opravy pro CLAUDE.md jsou ve zprávě.
+- **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. Opravy pro CLAUDE.md jsou ve zprávě.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): hotová; zkouška nad noční zálohou 2026-12-28 prošla i bez `--sql`.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-29 po 20:00 UTC ověřit nahrání (`appka_nasad.py --over`): panel návodu, okno runy, poznámka u čtení (DECISIONS 2026-12-29 (1)).
-- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004, skutečný nový hlas zatím nikdo nepustil; po prvním zkontrolovat log `elevenlabs-proxy` („voice timing“).
-- **Prohlížeče kontrol** (owner 2026-12-27 „omez ty prohlizece hned“): fronta `scripts/utils/prohlizec_fronta.js`; selhání hlídačů teď hlásí stroj (DECISIONS 2026-12-28 (1)). Po noční záloze 29. 12. ověřit `talks_backup` a `deploy_drift` v `ops_events` a že nevznikl `_provoz.txt` (2026-12-28 (2), (4)).
+- **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004; po prvním novém hlasu zkontrolovat log `elevenlabs-proxy` („voice timing“). Selhání od 2026-12-29 (6) hlásí `ops_events` (`voice_error`, `client_error`).
+- **Prohlížeče kontrol** (owner 2026-12-27 „omez ty prohlizece hned“): fronta `scripts/utils/prohlizec_fronta.js`; selhání hlídačů teď hlásí stroj (DECISIONS 2026-12-28 (1)).
 - **Supabase Pro** od 2026-12-28 (DECISIONS 2026-12-28 (3)): limity v ranním souhrnu změněné; ověřit v souhrnu 2026-12-29.
 
 ## Pozor na

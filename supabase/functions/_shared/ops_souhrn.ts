@@ -15,6 +15,7 @@ export const PRAHY = {
   chybModeluZaHodinu: 3,        // „The runes are quiet“ uživateli ≥ 3× za hodinu = problém
   zalohModeluZaHodinu: 3,       // přepnutí sol → Claude ≥ 3× za hodinu…
   podilZalohModelu: 0.3,        // …a zároveň ≥ 30 % pokusů
+  chybHlasuZaHodinu: 2,         // hlas selhal ≥ 2× za hodinu = problém (2026-12-29; hlasů je pár týdně, víckrát by to nikdo nezkoušel)
   zalohaDbMaxHodin: 26,         // noční záloha: bez úspěšné zálohy déle než 26 h = problém (pozná i zálohu, která vůbec neběžela)
   kredityMaloPodil: 0.1,        // do brzdy hlasu zbývá < 10 % tarifu = pozor v souhrnu
   kvotaPozor: 0.5,              // kvóta (KVOTY) od 50 % = řádek v „Needs you“ (WATCH)
@@ -118,6 +119,7 @@ export type Hlidka = {
   ted: string;
   chybModelu60: number; zalohModelu60: number; cteni60: number;
   brzd60: number;
+  chybHlasu60?: number;                        // hlas selhal (ops_events voice_error, elevenlabs-proxy) — 2026-12-29
   zaloha: Zaloha;
   mazani: Record<string, MazaniPosledni>;      // poslední záznam „purge“ každé úlohy z MAZANI
   behy?: Record<string, BehPosledni>;          // poslední záznam každé úlohy z BEHY
@@ -127,7 +129,7 @@ export type Hlidka = {
   nedostupne?: string[];                       // DOSTUPNOST.jmeno, které neodpověděly (2 pokusy); undefined = nekontrolováno
 };
 export type Stav = "ok" | "problem" | "unknown";
-export const KLICE = ["model", "voice_brake", "backup", "purge", "runs", "quota", "app_errors", "uptime"] as const;
+export const KLICE = ["model", "voice", "voice_brake", "backup", "purge", "runs", "quota", "app_errors", "uptime"] as const;
 
 export function stavy(h: Hlidka): Record<string, Stav> {
   const pokusy = Math.max(1, h.cteni60 + h.chybModelu60);
@@ -142,7 +144,7 @@ export function stavy(h: Hlidka): Record<string, Stav> {
     const chybaPo = h.zaloha.posledniChyba && Date.parse(h.zaloha.posledniChyba) > Date.parse(h.zaloha.posledniOk);
     backup = hodin > PRAHY.zalohaDbMaxHodin || chybaPo ? "problem" : "ok";
   } else if (h.zaloha.posledniChyba) backup = "problem";
-  return { model: model ? "problem" : "ok", voice_brake: h.brzd60 > 0 ? "problem" : "ok", backup, purge: stavMazani(h, backup),
+  return { model: model ? "problem" : "ok", voice: (h.chybHlasu60 ?? 0) >= PRAHY.chybHlasuZaHodinu ? "problem" : "ok", voice_brake: h.brzd60 > 0 ? "problem" : "ok", backup, purge: stavMazani(h, backup),
     runs: vadyBehu(h).length ? "problem" : Object.values(h.behy ?? {}).some((p) => p && p.kdy) ? "ok" : "unknown",
     quota: kvotyNad(h.kvoty, PRAHY.kvotaProblem).length ? "problem" : Object.values(h.kvoty ?? {}).some((v) => v != null) ? "ok" : "unknown",
     app_errors: (h.chybAppky60 ?? 0) >= PRAHY.chybAppkyZaHodinu ? "problem" : "ok",
@@ -203,6 +205,11 @@ const POPIS: Record<string, { problem: string; resolved: string; co: string }> =
     resolved: "Reading model is working again",
     co: "readers may see “The runes are quiet”; check the claude-proxy logs in Supabase.",
   },
+  voice: {
+    problem: "Reading aloud is failing",
+    resolved: "Reading aloud is working again",
+    co: "readers tap the voice button and hear nothing; check the elevenlabs-proxy logs in Supabase.",
+  },
   voice_brake: {
     problem: "Voice hit the ElevenLabs credit brake",
     resolved: "Voice brake released",
@@ -236,7 +243,7 @@ const POPIS: Record<string, { problem: string; resolved: string; co: string }> =
   uptime: {
     problem: "Website or app not reachable",
     resolved: "Website and app reachable again",
-    co: "check hosting (GitHub Pages), the domain and its certificate.",
+    co: "check hosting (Cloudflare), the domain and its certificate.",
   },
 };
 
@@ -259,6 +266,7 @@ export function upozorneni(predtim: Record<string, Stav>, ted: Record<string, St
 function detail(k: string, h: Hlidka): string {
   if (k === "model") return " Last hour: " + h.chybModelu60 + " failed, " + h.zalohModelu60 + " fell back to Claude, " + h.cteni60 + " readings saved.";
   if (k === "backup") return zalohaVeta(h.zaloha);
+  if (k === "voice") return " Last hour: " + (h.chybHlasu60 ?? 0) + " failed.";
   if (k === "purge") return " " + vadyMazani(h, stavy(h).backup).join("; ") + ".";
   if (k === "runs") return " " + vadyBehu(h).join("; ") + ".";
   if (k === "quota") return " " + kvotyNad(h.kvoty, PRAHY.kvotaProblem).join("; ") + ".";
@@ -279,13 +287,13 @@ function zalohaVeta(z: Zaloha): string {
 export type Den = {
   od: string; do: string;
   cteni: number; spready: number; asky: number;
-  modely: Record<string, number>;              // usage.model × počet (čtení i Asky)
+  modely: Record<string, number>;              // model × počet volání z účtu plateb model_usage (do 2026-12-29 jen čtení a Asky z deníku)
   cenaModelu: number; bezCeny: number;          // USD; volání, jejichž model nemá cenu v MODEL_PRICES
   hlasy: number; znakyHlasu: number; cenaHlasu: number;
   hlaseni: Record<string, number>;             // hlášení z appky za 24 h podle typu, bez „keep“ (jen čísla)
   neprectena: number;                          // hlášení ve stavu new (nikdo je nenačetl), bez „keep“ — jen tohle jde do „Needs you“
   ulozeno: number;                              // ✦ Keep — uložené věty, ne problém
-  chybModelu: number; zalohModelu: number; brzd: number;
+  chybModelu: number; zalohModelu: number; brzd: number; chybHlasu?: number;
   kredity: Kredity | null;
   zaloha: Zaloha;
   otevrene: Record<string, Stav>;               // stav upozornění teď (ops_alert_state)
@@ -345,7 +353,7 @@ export function souhrn(d: Den): Email {
   // Jen když záloha ještě není hlášená jako problém — jinak by o ní stály dva řádky (souhrn 2026-10-15).
   if (!d.zaloha.posledniOk && d.otevrene.backup !== "problem") potreba.push("No database backup has reported yet — check the nightly backup task on the PC.");
   const problem = KLICE.some((k) => d.otevrene[k] === "problem") || klicePozde || domenaPozde;
-  const stav = problem ? "PROBLEM" : (potreba.length || d.chybModelu || d.zalohModelu || d.brzd ? "WATCH" : "OK");
+  const stav = problem ? "PROBLEM" : (potreba.length || d.chybModelu || d.zalohModelu || d.brzd || d.chybHlasu ? "WATCH" : "OK");
 
   const celkem = d.cenaModelu + d.cenaHlasu;
   const subject = "Rúnar Ops · " + stav + " · " + d.cteni + " reading" + (d.cteni === 1 ? "" : "s") + " · " + d.hlasy + " voice"
@@ -354,7 +362,7 @@ export function souhrn(d: Den): Email {
   // Záloha bez záznamu tu není — tu už hlásí řádek nahoře.
   const cisla: string[] = [];
   const model = [seznam(d.modely) ? "Models " + seznam(d.modely) : "", d.asky ? "Asks " + d.asky : "", d.spready ? "spreads " + d.spready : "",
-    d.zalohModelu ? "fallbacks " + d.zalohModelu : "", d.chybModelu ? "failures " + d.chybModelu : ""].filter(Boolean).join(" · ");
+    d.zalohModelu ? "fallbacks " + d.zalohModelu : "", d.chybModelu ? "failures " + d.chybModelu : "", d.chybHlasu ? "voice failures " + d.chybHlasu : ""].filter(Boolean).join(" · ");
   if (model) cisla.push(model);
   const cena = [d.cenaModelu ? "models $" + d.cenaModelu.toFixed(2) : "",
     d.cenaHlasu ? "voice $" + d.cenaHlasu.toFixed(2) + (d.znakyHlasu ? " (" + cislo(d.znakyHlasu) + " characters)" : "") : ""].filter(Boolean);

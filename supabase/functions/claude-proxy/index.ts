@@ -22,7 +22,7 @@
 //   CODE-read, BACKLOG part 40). A metered reading now takes a per-account lock (acquire_reading_lock, sql/2026-10-11_reading_lock.sql)
 //   BEFORE the balance is read, and releases it in the handler's finally. A concurrent request gets 429 reading_in_progress.
 //   Not a reservation on purpose: a function killed after reserving would keep the credit without a reading; the lock just
-//   expires (10 min). Rituals and an Ask on one's own reading are not metered and not locked.
+//   expires (10 min). Since 2026-12-29 rituals and Asks take the same lock (their caps are read from the DB too); only the rune of the day does not.
 // RESILIENCE (2026-07-04): the Claude fetch has an AbortController timeout and
 //   retries transient upstream errors (429/5xx/529) with backoff, then returns a
 //   clean 503 with a friendly message instead of leaking a platform 503 or
@@ -133,6 +133,12 @@ async function korekceZDb(): Promise<unknown[]> {
   if (error) { console.error("corrections read failed (using last known):", error.message); return _korekce?.data ?? []; }
   _korekce = { kdy: Date.now(), data: data ?? [] };
   return _korekce.data;
+}
+
+// Řádek účtu plateb za model (sql/2026-11-16_model_usage.sql). Selhání zápisu čtení nezastaví.
+async function ucetModelu(userId: string, mode: unknown, model: string | null, usage: Record<string, unknown>, readingId: string | null = null) {
+  const { error } = await sb().from("model_usage").insert({ user_id: userId, mode: String(mode ?? ""), model, usage, reading_id: readingId });
+  if (error) console.error("model usage write failed:", error.message);
 }
 
 // (getISOWeekKey odstraněn 2026-10-09: nikdo ho nevolal — týdenní příděl skončil s modelem B 2026-06-12.)
@@ -263,7 +269,8 @@ async function callSol(system: string, prompt: string, maxTokens: number, key: s
       }
       const d = await res.json().catch(() => null);
       const text = String(d?.choices?.[0]?.message?.content ?? "").trim();
-      if (!text) { console.warn("sol: empty text, finish_reason", d?.choices?.[0]?.finish_reason); return null; }
+      // Prázdná odpověď se platí taky (2026-12-29): spotřeba jde ven, volající ji zapíše do model_usage a čtení převezme záloha.
+      if (!text) { console.warn("sol: empty text, finish_reason", d?.choices?.[0]?.finish_reason); return { text: "", usage: d?.usage ?? null }; }
       return { text, usage: d?.usage ?? null };
     }
     return null;
@@ -450,9 +457,13 @@ serve(async (req: Request) => {
 
   // Zámek účtovaného čtení (2026-10-11, CONCURRENCY v hlavičce) — vezme se níž, uvolní ho `finally` na konci handleru.
   let zamek: { user: string; token: string } | null = null;
+  // Kdo se ptá — pro `catch` na konci: pád u přihlášeného je porucha k hlášení, rozbité tělo od kohokoli ne (2026-12-29).
+  let kdo: string | null = null;
+  // deno-lint-ignore no-explicit-any
+  const body: any = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") return json({ error: "bad_request" }, 400);
 
   try {
-    const body = await req.json();
     let {   // let: system, prompt a cenu od F3a (2026-11-02) přepíše server ze zápisu appky — níž u „F3a“
       system,
       prompt,
@@ -537,6 +548,7 @@ serve(async (req: Request) => {
     // SECURITY: require a logged-in user. Visitor has only the static Rune Collection,
     // no live reading -> anonymous is rejected here before any Claude cost.
     if (!userId) return json({ error: "unauthorized" }, 401);
+    kdo = userId;
     // ── F3a (2026-11-02, owner „ok, pokračuj s F3a“): prompt skládá SERVER ze zápisu appky (`stin`), text od prohlížeče se nepoužije ──
     // Proč a co server od prohlížeče nebere (postava, korekce, engine, myšlenka ✦, cena, strop odpovědi): hlavička _shared/prompt_server.mjs.
     // Až po přihlášení — tarif rozhoduje o myšlence ✦ a skládání stojí CPU. Admin bez zápisu (shrine, gen_batch, evaly) jede dál na svém
@@ -638,15 +650,38 @@ serve(async (req: Request) => {
     // ── Eligibility (rune_seeker only) — decide the plan, DO NOT deduct yet ──
     // Deduction is applied after a verified-successful reading (credit safety).
     let deductPlan: DeductPlan = { kind: "none" };
+    // 2026-10-11 (owner „předěláme admin. bude mít přesně to co má premium, takže 75 čtení a pak automatickou obnovu, ať to vidím, jak
+    // to vypadá“): admin se v appce počítá jako premium — zámek, měsíční strop i odečet jednotek. Do té doby se neúčtoval vůbec. Mimo
+    // počítadlo zůstávají jen nástroje, které jdou adminovým tokenem — gen_batch.js (evaly a pokusy by jinak jedly jeho 75 jednotek
+    // a souběžné volání by narazilo na zámek) a shrine teach. Ohlásí se eval:true; ne-adminovi se příznak ignoruje, strop si nikdo nevypne.
+    const bezPocitani = isAdmin && evalFlag === true;
+    // Zámek: jedno volání modelu naráz na účet. 2026-10-11 jen účtovaná čtení (BACKLOG část 40, nález CODE-read (m)); od 2026-12-29 i Ask
+    // a rituály (životní runa, Norny, rozbor jména): jejich strop se čte z databáze, a než se první odpověď zapsala, prošly souběžné
+    // požadavky všechny — model se zaplatil víckrát a Ask nad limit prošel. Bere se VŽDY před čtením stropu nebo zůstatku, jinak by
+    // požadavek se starou hodnotou prošel po uvolnění. Runa dne ne: běží vedle čtení a víc než jeden řádek za den nedovolí klíč tabulky.
+    const vezmiZamek = async (): Promise<Response | null> => {
+      if (zamek || bezPocitani) return null;
+      const token = crypto.randomUUID();
+      const { data: vzat, error: zErr } = await sb().rpc("acquire_reading_lock", { p_user_id: userId, p_token: token, p_ttl_seconds: 600 });
+      if (zErr) {
+        // Fail OPEN jako měsíční strop: výpadek DB (nebo proxy nasazená dřív než SQL) nesmí zastavit čtení — cena omylu je
+        // stav před 2026-10-11 bez zámku. Jde do logu.
+        console.error("reading lock unavailable (allowing):", zErr.message);
+        return null;
+      }
+      // Klient každé 429 ukáže jako „počkej chvíli“ (err_rate_limited); po dokončení běžícího čtení projde.
+      if (!vzat) return json({ error: "reading_in_progress", message: "A reading is already being drawn. Wait for it to finish." }, 429);
+      zamek = { user: userId as string, token };
+      return null;
+    };
 
     // ── Ask Rúnar: počet na čtení podle tarifu (2026-09-25) ───────────────────────────
     // Dřív „PREMIUM ONLY“ a zdarma jen PRVNÍ Ask — druhý by prémiovému uživateli strhl měsíční čtení a Standard by
     // dostal 403. Teď: tarif bez Asku (askLimit 0) → 403 jako dřív (skrytý box není brána); pravý follow-up (kind 'ask'
     // na vlastním čtení) je zdarma, dokud follow_up nemá askLimit položek; nad limit se ODMÍTNE a NIC se nestrhne.
     // Ask bez ověřitelného čtení (neuložené čtení pro někoho) dál počítá jako čtení — „any doubt -> it counts“.
-    // (isAdmin výš dává userTier 'premium' → admin má 2.) ⚠️ Dva souběžné Asky můžou oba projít kontrolou limitu (obě vidí
-    // starý počet); cena omylu je jedna odpověď navíc. Zápis do deníku je od 2026-09-27 atomický (append_follow_up) — žádná
-    // odpověď se už neztratí, jen může výjimečně přibýt jedna nad limit.
+    // (isAdmin výš dává userTier 'premium' → admin má 2.) ⚠️ Dva souběžné Asky od 2026-12-29 neprojdou (vezmiZamek); do té doby
+    // oba viděly starý počet. Zápis do deníku je od 2026-09-27 atomický (append_follow_up).
     const askLimit = ASKS_PER_READING[userTier] ?? 0;
     // Číslo výměny jen krátký text; cokoli jiného = bez čísla (výměna se vždycky přidá a počítá).
     if (journal?.kind === "ask" && !(typeof journal.ask_entry_id === "string" && journal.ask_entry_id.length <= 64)) journal.ask_entry_id = null;
@@ -654,6 +689,7 @@ serve(async (req: Request) => {
       return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 403);
     }
     let legitAsk = false;
+    if (mode === "ask") { const stuj = await vezmiZamek(); if (stuj) return stuj; }
     if (mode === "ask" && journal?.kind === "ask" && journal?.reading_id && userId) {
       const { data: parent } = await sb().from("readings")
         .select("follow_up").eq("id", journal.reading_id).eq("user_id", userId).maybeSingle();
@@ -720,6 +756,7 @@ serve(async (req: Request) => {
       if (!userId) {
         return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 401);
       }
+      if (!isRuneDay) { const stuj = await vezmiZamek(); if (stuj) return stuj; }
       const { data: pr, error: prErr } = await sb()
         .from("user_profiles").select("life_rune_text, tree_founded_at, name_lore_text, norse_name, name_lore_for, name_lore_count, is_tester")
         .eq("id", userId).maybeSingle();
@@ -827,32 +864,9 @@ serve(async (req: Request) => {
     }
 
     const countsAsCast = !legitAsk && !isRitual;
-    // 2026-10-11 (owner „předěláme admin. bude mít přesně to co má premium, takže 75 čtení a pak automatickou obnovu, ať to vidím, jak
-    // to vypadá“): admin se v appce počítá jako premium — zámek, měsíční strop i odečet jednotek. Do té doby se neúčtoval vůbec. Mimo
-    // počítadlo zůstávají jen nástroje, které jdou adminovým tokenem — gen_batch.js (evaly a pokusy by jinak jedly jeho 75 jednotek
-    // a souběžné volání by narazilo na zámek) a shrine teach. Ohlásí se eval:true; ne-adminovi se příznak ignoruje, strop si nikdo nevypne.
-    const bezPocitani = isAdmin && evalFlag === true;
-
-    // ── Zámek: jedno účtované čtení naráz na účet (2026-10-11, BACKLOG část 40 — nález CODE-read (m)) ──────────────
-    // Bere se PŘED čtením zůstatku: kdyby se bral až po něm, požadavek, který zůstatek přečetl před cizím odečtem a zámek
-    // dostal až po jeho uvolnění, by prošel podruhé. Rituály a Ask k vlastnímu čtení se neúčtují a mají vlastní ochranu (CAS,
-    // trigger, strop Asků) — zámek je neblokuje. Admin se od 2026-10-11 účtuje jako premium; nástroje s eval:true ne (bezPocitani).
-    if (countsAsCast && !bezPocitani && userId &&
-        (userTier === "rune_seeker" || userTier === "standard" || userTier === "premium")) {
-      const token = crypto.randomUUID();
-      const { data: vzat, error: zErr } = await sb().rpc("acquire_reading_lock",
-        { p_user_id: userId, p_token: token, p_ttl_seconds: 600 });
-      if (zErr) {
-        // Fail OPEN jako měsíční strop: výpadek DB (nebo proxy nasazená dřív než SQL) nesmí zastavit čtení — cena omylu je
-        // stav před 2026-10-11 bez zámku. Jde do logu.
-        console.error("reading lock unavailable (allowing):", zErr.message);
-      } else if (!vzat) {
-        // Klient každé 429 ukáže jako „počkej chvíli“ (err_rate_limited); po dokončení běžícího čtení projde.
-        return json({ error: "reading_in_progress", message: "A reading is already being drawn. Wait for it to finish." }, 429);
-      } else {
-        zamek = { user: userId, token };
-      }
-    }
+    // Účtované čtení: zámek PŘED čtením zůstatku (vezmiZamek výš) — kdyby se bral až po něm, požadavek, který zůstatek přečetl před
+    // cizím odečtem a zámek dostal až po jeho uvolnění, by prošel podruhé. Nástroje s eval:true ne (bezPocitani).
+    if (countsAsCast) { const stuj = await vezmiZamek(); if (stuj) return stuj; }
     if ((userTier === "standard" || userTier === "premium") && userId && countsAsCast && !bezPocitani) {
       const limit = MONTHLY_LIMITS[userTier];
       const mKey = monthKey();
@@ -941,7 +955,8 @@ serve(async (req: Request) => {
     if (useSol) {
       const openaiKey = Deno.env.get("OPENAI_API_KEY");
       const sol = openaiKey ? await callSol(baseSystem, String(prompt ?? ""), cappedMaxTokens, openaiKey) : null;
-      if (sol) { text = sol.text; data = { model: SOL_MODEL, usage: sol.usage }; tries.push("sol"); }
+      if (sol && !sol.text && sol.usage) await ucetModelu(userId, mode, SOL_MODEL, { ...sol.usage, ms: Date.now() - t0, empty: true });
+      if (sol?.text) { text = sol.text; data = { model: SOL_MODEL, usage: sol.usage }; tries.push("sol"); }
       else { tries.push("sol:fail"); console.warn("sol unavailable — falling back to Claude"); logOps("model_fallback", { from: SOL_MODEL }); }
     }
 
@@ -996,7 +1011,11 @@ serve(async (req: Request) => {
     data = result.data;
     // A 2xx body that still carries an error object = a genuine bad request; do
     // not retry, do not deduct.
-    if (data?.error) return json({ error: data.error.message ?? "Claude error" }, 400);
+    if (data?.error) {
+      console.error("claude 2xx with error:", data.error.message ?? "");
+      logOps("model_error", { stage: "body_error" });
+      return json({ error: "server_error", message: "The runes are quiet. Try again shortly." }, 400);
+    }
 
     // Text podle TYPU bloku, ne první blok (2026-09-24): kdyby model vrátil napřed blok přemýšlení,
     // content[0].text by byl prázdný a čtení by skončilo chybou „empty“, přestože text přišel.
@@ -1004,6 +1023,7 @@ serve(async (req: Request) => {
       .filter((c: any) => c && c.type === "text").map((c: any) => c.text || "").join("");
     if (!text) {
       logOps("model_error", { stage: "empty", model: data?.model ?? null });
+      if (data?.usage) await ucetModelu(userId, mode, data?.model ?? null, { ...data.usage, ms: Date.now() - t0, empty: true });
       return json({
         error:   "empty",
         message: "No reading came through — please try again.",
@@ -1048,13 +1068,7 @@ serve(async (req: Request) => {
     // Účet plateb za model (2026-11-16, owner „jak to, že se neukládá? platíme, tak se to má ukládat!“): KAŽDÉ úspěšné volání, i to,
     // které do deníku nejde (čtení pro někoho, životní runa, rozbor jména, runa dne). Do té doby jen readings.usage = jen čtení v deníku.
     // Tabulka: sql/2026-11-16_model_usage.sql. Selhání zápisu čtení nezastaví (jen log) — text už je hotový a zaplacený.
-    if (userId && data?.usage) {
-      const { error: muErr } = await sb().from("model_usage").insert({
-        user_id: userId, mode: String(mode ?? ""), model: data?.model ?? null,
-        usage: { ...data.usage, ms: Date.now() - t0, tries }, reading_id: readingId,
-      });
-      if (muErr) console.error("model usage write failed:", muErr.message);
-    }
+    if (userId && data?.usage) await ucetModelu(userId, mode, data?.model ?? null, { ...data.usage, ms: Date.now() - t0, tries }, readingId);
 
     // ── Hlas ke čtení, které se neuložilo (2026-10-11, DECISIONS (61)) ──
     // Uložené čtení si elevenlabs-proxy najde podle reading_id; tohle (pro někoho jiného, nebo když zápis selhal) dostane podpis —
@@ -1160,13 +1174,18 @@ serve(async (req: Request) => {
     });
 
   } catch (e) {
-    return json({ error: (e as Error).message }, 500);
+    // 2026-12-29: do té doby šel text výjimky jen člověku do prohlížeče — v logu ani v hlídání provozu po pádu nezbylo nic.
+    console.error("claude-proxy threw:", (e as Error)?.stack || (e as Error)?.message || e);
+    if (kdo) logOps("model_error", { stage: "exception", name: (e as Error)?.name ?? null });
+    return json({ error: "server_error", message: "The runes are quiet. Try again shortly." }, 500);
   } finally {
     // Uvolnit zámek účtovaného čtení na KAŽDÉ cestě (čtení, 402, 503, výjimka). Selhání uvolnění nevadí — zámek vyprší sám;
     // vlastní try, protože výjimka ve finally by přebila už hotovou odpověď.
-    if (zamek) {
+    // deno-lint-ignore no-explicit-any
+    const drzi = zamek as any;   // bere se ve vezmiZamek — bez přetypování tu TypeScript vidí jen null
+    if (drzi) {
       try {
-        const { error: uErr } = await sb().rpc("release_reading_lock", { p_user_id: zamek.user, p_token: zamek.token });
+        const { error: uErr } = await sb().rpc("release_reading_lock", { p_user_id: drzi.user, p_token: drzi.token });
         if (uErr) console.error("reading lock release failed (expires on its own):", uErr.message);
       } catch (e) {
         console.error("reading lock release threw (expires on its own):", (e as Error).message);

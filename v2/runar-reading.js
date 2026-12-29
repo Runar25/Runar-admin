@@ -1483,6 +1483,10 @@ function _voiceErrMsg(data, status) {
   return t('voice_resting');
 }
 
+// Hlas dorazil, ale appka ho nepustila (2026-12-29): server o tom neví a čtenář to většinou nenapíše. Tak hlas nehrál do v1004 (zakázaný zdroj
+// v hlavičce webu) a přišlo se na to až z hlášení. Jde touž cestou jako chyby skriptů (runar-client-errors.js), bez textu čtení.
+function hlasNehraje(err) { if (typeof runarZaznam === 'function') runarZaznam('voice arrived but did not play: ' + ((err && err.message) || '')); }
+
 async function generateVoice() {
   var voiceText;
   if (_spreadMode === 'kriz') {
@@ -1509,6 +1513,7 @@ async function generateVoice() {
   // Dřív se do příchodu hlasu změnil jen nápis tlačítka — owner: „po zmáčknutí… vlastně nejde poznat, jestli se něco děje“.
   var _apl = document.getElementById('audio-player');
   _capStop('cap'); _apl.classList.add('visible'); svickaTvor('cap');
+  var _hlasPrisel = false;
   var _bezHlasu = function () { _capStop('cap'); _apl.classList.remove('visible'); };   // chyba / hlas už zazněl: přehrávač zase pryč
   try {
     const { data: { session: elSession } } = await sb.auth.getSession();
@@ -1537,10 +1542,11 @@ async function generateVoice() {
     const data = await res.json();
     if (data.error) {
       _bezHlasu();
-      setSt('st-voice', data.error, 'err');
+      setSt('st-voice', _voiceErrMsg(data, 0), 'err');
       btn.textContent = t('voice_btn'); btn.disabled = false; return;
     }
     if (!data.audio_url) throw new Error('No audio_url');
+    _hlasPrisel = true;
     if (currentUser && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // 2026-10-11: počítadlo hlasů v menu
     const blob = await hlasBlob(data.audio_url);
     const audio = document.getElementById('cap-a');   // přehrávač hlasu = _makeCapPlayer('cap') (runar-app.js)
@@ -1561,6 +1567,7 @@ async function generateVoice() {
     // 2026-10-11: dřív „Voice error: …“ natvrdo anglicky i v islandské appce (technická hláška, třeba výpadek sítě). Člověk dostane hlášku
     // hlasu z UI_TEXT jako u chyby serveru, technický text jde do konzole. Našla ji ráčna ㊾ (anglický text natvrdo v JS readeru).
     console.error('voice error:', err && err.message);
+    if (_hlasPrisel) hlasNehraje(err);
     _bezHlasu();
     setSt('st-voice', _voiceErrMsg(null, 0), 'err');
     btn.textContent = t('voice_btn'); btn.disabled = false;

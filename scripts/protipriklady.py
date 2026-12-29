@@ -489,7 +489,7 @@ PRIPADY = [
  ('chyti', 'verify_write_surface.js', 'v2/runar-journal.js', 'replace', "sb.from('readings').update({ note: note,", "sb.from('readings').update({ credits_used: true, note: note,"),   # klient píše cenu čtení
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  l.an.forEach(function (a) { a.cancel(); }); l.pryc.forEach(function (e) { e.remove(); });', '  l.an.forEach(function (a) { a.cancel(); });'),   # letící kámen a otisky zůstanou na obrazovce
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  window.scrollTo(0, _jStav.y);', '  window.scrollTo(0, 0);'),   # ‹ BACK vrátí na začátek seznamu
- ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '      return lim ? q.limit(lim) : q;', '      return q;'),   # Rune Seeker stáhne celý deník
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '      if (lim) return q().limit(lim);', ''),   # Rune Seeker stáhne celý deník
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '    return _jTyp(z) && (mez < 0 || i <= mez)', '    return _jTyp(z)'),   # pod posledním čtením Rune Seekera pokračují runy dne, starší čtení jako by nebyla
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "  if (!_jCely() && _jStav.co !== 'day') { _denikZavoj(true); return; }", ''),   # zamčený kámen neukáže závoj
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  if (_jUcet !== uid) { _jZapomen(); _jUcet = uid; }', '  _jUcet = uid;'),   # po změně účtu zůstane rozepsaná poznámka předchozího
@@ -673,6 +673,24 @@ PRIPADY = [
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (uz) return json({ text', 'if (false) return json({ text'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'const journal = stropDeniku(journalVstup);', 'const journal = journalVstup;'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/redeem-code/index.ts', 'replace', 'if (!ucetSmi)', 'if (false)'),
+ # 2026-12-29: souběh rituálů a Asků, pád serveru, prázdná odpověď v účtu, selhaný hlas; ztracená odpověď v appce; deník přes tisíc čtení
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (!isRuneDay) { const stuj = await vezmiZamek(); if (stuj) return stuj; }', ''),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (mode === "ask") { const stuj = await vezmiZamek(); if (stuj) return stuj; }', ''),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (kdo) logOps("model_error", { stage: "exception"', 'if (false) logOps("model_error", { stage: "exception"'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (sol && !sol.text && sol.usage) await', 'if (false) await'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '    if (vrat) try {', '    if (false) try {'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', 'hlasChyba("elevenlabs", elRes.status);', ''),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/client-error/index.ts', 'replace', '  "https://app.therunekeeper.com",', ''),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/_shared/stranky.ts', 'replace', '    data.push(...r.data);', '    data.push(...r.data); return { data, error: null };'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/inactive-accounts/index.ts', 'replace', 'if (z || rozhodni(ucet, null, ted) !== "none") {', 'if (false) {'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/inactive-accounts/index.ts', 'replace', 'if (cpErr || !cp) {', 'if (cpErr) {'),
+ ('chyti', 'verify_ops_souhrn.js', 'supabase/functions/_shared/ops_souhrn.ts', 'replace', '  chybHlasuZaHodinu: 2,', '  chybHlasuZaHodinu: 20,'),
+ ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'pol.find((p) => p?.request_id === req)', 'pol[0]'),
+ ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'if (!r.ok) {', 'if (false) {'),
+ ('chyti', 'verify_fronta_ucet.js', 'v2/runar-app.js', 'replace', "if (_odeslano && mode !== 'resave') {", 'if (false) {'),
+ ('chyti', 'verify_fronta_ucet.js', 'v2/runar-app.js', 'replace', ".eq('id', id).eq('user_id', uid).maybeSingle();", ".eq('id', id).maybeSingle();"),
+ ('chyti', 'verify_fronta_ucet.js', 'v2/runar-app.js', 'replace', 'return x && x.id === journal.ask_entry_id;', 'return x;'),
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', 'if ((s.data || []).length < _J_STRANKA) return', 'if (true) return'),
  # 2026-12-27 (W-17, W-18, pozadí čtení): ztmavení, tlačítko u okraje, podklad čtení, podklad tvaru v klidu, „?“ bez účinku
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "g.classList.toggle('vybrano', ", "g.classList.toggle('vybrana', "),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.lze-cist ~ #btn-speak{position:sticky;', '.lze-cist ~ #btn-speak{'),

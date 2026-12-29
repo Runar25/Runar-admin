@@ -23,8 +23,8 @@ registerHooks({ resolve(s, c, dal) {
   return dal(s, c);
 } });
 process.removeAllListeners('warning');
-const ENV = { SUPABASE_URL: 'http://db.test', SUPABASE_SECRET_KEYS: '{"default":"zkusebni-klic"}', OPENAI_API_KEY: 'x', ANTHROPIC_API_KEY: 'x' };
-globalThis.Deno = { env: { get: (k) => ENV[k] } };
+const ENV = { SUPABASE_URL: 'http://db.test', SUPABASE_SECRET_KEYS: '{"default":"zkusebni-klic"}', OPENAI_API_KEY: 'x', ANTHROPIC_API_KEY: 'x', ELEVENLABS_API_KEY: 'x', OPS_CRON_SECRET: 'cron' };
+globalThis.Deno = { env: { get: (k) => ENV[k] }, serve: (f) => { globalThis.__obsluha = f; } };
 const ticho = () => {}; console.error = ticho; console.warn = ticho;
 
 const A = 'aaaaaaaa-0000-4000-8000-000000000001', CTENI = 'cccccccc-0000-4000-8000-000000000003';
@@ -37,9 +37,9 @@ function nacti(profil) {
   prompt_state: [], runar_corrections: [], ops_events: [], model_usage: [], voice_tickets: [], rune_day: [], reading_locks: [], gift_codes: [] };
 }
 function dotaz(tab) {
-  const f = []; let co = 'select', radek = null, jeden = false;
+  const f = []; let co = 'select', radek = null, jeden = false, odR = 0, poR = 1e9;
   const q = {
-    select: () => q, order: () => q, limit: () => q, gte: () => q,
+    select: () => q, order: () => q, limit: () => q, gte: () => q, range: (a, b) => { odR = a; poR = b; return q; },
     eq: (k, v) => { f.push((r) => r[k] === v); return q; },
     is: (k, v) => { f.push((r) => (r[k] ?? null) === v); return q; },
     in: (k, v) => { f.push((r) => v.includes(r[k])); return q; },
@@ -62,6 +62,7 @@ function dotaz(tab) {
         if (co === 'insert') { if (radek.id && T[tab].some((r) => r.id === radek.id)) { error = { code: '23505', message: 'duplicate' }; d = []; } else { d = [Object.assign({ id: radek.id || crypto.randomUUID() }, radek)]; T[tab].push(d[0]); } }
         if (co === 'update') sedi.forEach((r) => Object.assign(r, radek));
         if (co === 'delete') T[tab] = T[tab].filter((r) => !sedi.includes(r));
+        if (co === 'select') d = d.slice(odR, Math.min(poR + 1, odR + 1000));   // jako PostgREST: nejvýš 1000 řádků, zbytek tiše chybí
         d = JSON.parse(JSON.stringify(d));
         v = { data: error ? null : jeden ? (d[0] ?? null) : d, error };
       } catch (e) { return Promise.reject(e).then(ok, ne); }
@@ -72,7 +73,8 @@ function dotaz(tab) {
 }
 const RPC = {
   check_rate_limit: (p) => { limity[p.p_key] = (limity[p.p_key] || 0) + 1; return limity[p.p_key] <= p.p_max_requests; },
-  acquire_reading_lock: () => true, release_reading_lock: () => true,
+  acquire_reading_lock: (p) => { if (T.reading_locks.some((x) => x.user_id === p.p_user_id)) return false; T.reading_locks.push({ user_id: p.p_user_id, token: p.p_token }); return true; },
+  release_reading_lock: (p) => { T.reading_locks = T.reading_locks.filter((x) => x.token !== p.p_token); return true; },
   use_credit: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); return r.credits_balance > 0 ? --r.credits_balance : -1; },
   use_free_balance: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); if (r.free_balance !== p.p_expected) return false; r.free_balance--; return true; },
   bump_month_units: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); r.month_units = (r.month_key === p.p_key ? r.month_units : 0) + p.p_cost; r.month_key = p.p_key; return r.month_units; },
@@ -80,11 +82,19 @@ const RPC = {
     if (p.p_entry.id != null && (r.follow_up || []).some((e) => e.id === p.p_entry.id)) return 'duplicate'; r.follow_up = (r.follow_up || []).concat(p.p_entry); return 'appended'; },
   add_credits: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); return (r.credits_balance += p.p_amount); },
 };
-globalThis.__db = { from: dotaz, rpc: async (j, p) => { if (!RPC[j]) throw new Error('falešná DB nezná funkci ' + j); return { data: RPC[j](p), error: null }; },
+let audio = [];
+globalThis.__db = { storage: { from: () => ({ upload: async (c) => { audio.push(c); return { error: null }; }, createSignedUrl: async (c) => ({ data: { signedUrl: 'http://u/' + c } }) }) }, from: dotaz, rpc: async (j, p) => { if (!RPC[j]) throw new Error('falešná DB nezná funkci ' + j); return { data: RPC[j](p), error: null }; },
   auth: { getUser: async (t) => ({ data: { user: t === 'A' ? { id: A, email: 'a@zkouska.test' } : null }, error: null }) } };
+let solPrazdny = false, hlasStav = 200, hlasu = 0;
 globalThis.fetch = async (url, o) => {
+  if (String(url).includes('elevenlabs.io')) {
+    if (String(url).includes('text-to-speech')) { hlasu++; return hlasStav === 200 ? new Response(JSON.stringify({ audio_base64: 'AAAA', alignment: null })) : new Response('tajny duvod dodavatele', { status: hlasStav }); }
+    return new Response(JSON.stringify({ character_count: 1, character_limit: 100000, history: [] }));
+  }
+  await new Promise((ok2) => setTimeout(ok2, 15));   // model chvíli píše — souběžné požadavky se opravdu potkají
   const b = JSON.parse(o.body); model.push(JSON.stringify(b.messages));
-  if (String(url).includes('openai')) return new Response(JSON.stringify({ choices: [{ message: { content: 'Odpověď modelu ' + model.length } }], usage: { total_tokens: 1 } }));
+  if (String(url).includes('openai')) return new Response(JSON.stringify({ choices: [{ message: { content: solPrazdny ? '' : 'Odpověď modelu ' + model.length } }], usage: { total_tokens: 1 } }));
+  if (String(url).includes('anthropic')) return new Response(JSON.stringify({ model: 'claude-zkouska', content: [{ type: 'text', text: 'Záložní text' }], usage: { input_tokens: 1 } }));
   throw new Error('neočekávaná síť ' + url);
 };
 
@@ -101,6 +111,7 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
 (async () => {
   await import(F('claude-proxy/index.ts')); const proxy = globalThis.__obsluha;
   await import(F('redeem-code/index.ts')); const kod = globalThis.__obsluha;
+  await import(F('elevenlabs-proxy/index.ts')); const hlas = globalThis.__obsluha;
   const posli = async (f, telo, hl) => { const r = await f(new Request('http://f.test', { method: 'POST', headers: Object.assign({ Authorization: 'Bearer A' }, hl), body: JSON.stringify(telo) })); return { s: r.status, d: await r.json() }; };
   const chyby = [], ok = [];
   const over = (jm, plati, detail) => { (plati ? ok : chyby).push(jm + (plati ? '' : ' — ' + detail)); };
@@ -150,6 +161,73 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   nacti({}); await posli(proxy, P({ stin: cteni(), journal: { id: crypto.randomUUID(), kind: 'single', lang: 'en', question: 'x'.repeat(300000), life_rune: 'y'.repeat(300000), draws: null } }));
   const vel = JSON.stringify(T.readings[1] || {}).length;
   over('pole deníku od prohlížeče mají strop', T.readings.length === 2 && vel < 60000, 'řádek ' + vel + ' znaků');
+
+  // (5) souběžné požadavky (2026-12-29): strop rituálu a Asku se čte z databáze, takže bez zámku prošly všechny, než se zapsal první
+  const naraz = async (n, telo) => (await Promise.all(Array.from({ length: n }, (_x, i) => posli(proxy, P(telo(i)))))).map((x) => x.s).sort().join();
+  nacti({}); let ss = await naraz(4, () => ({ mode: 'life_rune', stin: zivotni() }));
+  over('čtyři životní runy naráz zaplatí model jednou', ss === '200,429,429,429' && model.length === 1, ss + ', model ' + model.length + '×');
+  over('zámek se po životní runě uvolní', !T.reading_locks.length, T.reading_locks.length + ' zámků');
+  nacti({ tier: 'premium' }); ss = await naraz(5, (i) => ({ mode: 'ask', stin: ask(), journal: jAsk('s' + i) }));
+  over('pět Asků naráz strop neobejde', model.length === 1 && ss === '200,429,429,429,429', ss + ', model ' + model.length + '×');
+  st.length = 0; for (let i = 0; i < 2; i++) st.push((await posli(proxy, P({ mode: 'ask', stin: ask(), journal: jAsk('p' + i) }))).s);
+  over('po souběhu má Premium pořád svůj druhý Ask', st.join() === '200,403', st.join());
+  nacti({ norse_name: 'Ari' }); ss = await naraz(3, () => ({ mode: 'name_lore', stin: zapis('buildNameLorePrompt', ['Ari', null, 'en', []]) }));
+  over('tři rozbory jména naráz zaplatí model jednou', model.length === 1 && T.user_profiles[0].name_lore_count === 1, ss + ', model ' + model.length + '×');
+  nacti({ tier: 'premium', month_units: 74, month_key: new Date().toISOString().slice(0, 7) }); ss = await naraz(3, () => ({ stin: cteni() }));
+  over('poslední měsíční čtení nejde vzít třikrát naráz', ss === '200,429,429' && T.user_profiles[0].month_units === 75, ss + ', jednotek ' + T.user_profiles[0].month_units);
+
+  // (6) pád uvnitř serveru: člověk nedostane text výjimky, provoz se to dozví, zámek nezůstane viset
+  nacti({}); const puvodni = RPC.use_free_balance; RPC.use_free_balance = () => { throw new Error('vnitrni tajemstvi'); };
+  r = await posli(proxy, P({ stin: cteni() })); RPC.use_free_balance = puvodni; await new Promise((o2) => setTimeout(o2, 5));
+  over('pád serveru: obecná hláška, záznam v provozu, zámek pryč', r.s === 500 && !JSON.stringify(r.d).includes('tajemstvi') && !T.reading_locks.length
+    && T.ops_events.some((e) => e.kind === 'model_error' && e.detail.stage === 'exception'), r.s + ' ' + JSON.stringify(r.d) + ', zámků ' + T.reading_locks.length);
+  nacti({}); const rozbite = async (t, hl) => (await proxy(new Request('http://f.test', { method: 'POST', headers: hl || {}, body: t }))).status;
+  const bs = [await rozbite('{nejson'), await rozbite('null'), await rozbite('"text"')].join(); await new Promise((o2) => setTimeout(o2, 5));
+  over('rozbité tělo od nepřihlášeného: 400 a žádný poplach', bs === '400,400,400' && !T.ops_events.length, bs + ', událostí ' + T.ops_events.length);
+
+  // (7) prázdná odpověď modelu se platí → musí být v účtu, i když čtení napíše záloha
+  nacti({}); solPrazdny = true; r = await posli(proxy, P({ stin: cteni() })); solPrazdny = false;
+  over('prázdná odpověď modelu je v účtu plateb', r.s === 200 && r.d.text === 'Záložní text' && T.model_usage.length === 2 && T.model_usage[0].usage.empty === true, r.s + ', řádků účtu ' + T.model_usage.length);
+
+  // (8) hlas: selhání neprozradí důvod, dozví se o něm provoz a čtení o hlas nepřijde
+  const hp = () => ({ reading_id: CTENI }), hTab = () => { T.voice_usage = []; T.voice_quota_snapshots = []; };
+  nacti({}); hTab(); hlasStav = 500; r = await posli(hlas, hp()); hlasStav = 200; await new Promise((o2) => setTimeout(o2, 5));
+  over('selhaný hlas: obecná hláška, záznam v provozu, zámek pryč', r.s === 502 && !JSON.stringify(r.d).includes('tajny') && !T.voice_tickets.length
+    && T.ops_events.some((e) => e.kind === 'voice_error' && e.detail.status === 500), r.s + ' ' + JSON.stringify(r.d) + ', zámků ' + T.voice_tickets.length);
+  nacti({}); hTab(); delete T.model_usage; hlasu = 0; r = await posli(hlas, hp()); await new Promise((o2) => setTimeout(o2, 5));
+  over('pád mezi zámkem a hlasem čtení o hlas nepřipraví', r.s === 500 && hlasu === 0 && !T.voice_tickets.length && T.ops_events.some((e) => e.kind === 'voice_error'), r.s + ', zámků ' + T.voice_tickets.length);
+  nacti({}); hTab(); hlasu = 0; r = await posli(hlas, hp()); const r2 = await posli(hlas, hp());
+  over('hlas se zaplatí jednou a podruhé se pustí uložený', r.s === 200 && r2.s === 200 && r2.d.stored === true && hlasu === 1, [r.s, r2.s, hlasu].join() + ' ' + JSON.stringify(r2.d).slice(0, 80));
+
+  // (9) mazání opuštěných účtů (2026-12-29): víc než tisíc účtů, platící až za tisícím, a člověk, který appku používá bez nového přihlášení
+  await import(F('inactive-accounts/index.ts')); const uklid = globalThis.__obsluha;
+  const STARE = '2021-01-01T00:00:00.000Z', uid = (i) => 'dddddddd-0000-4000-8000-' + String(i).padStart(12, '0'), N = 1200;
+  const lide = Array.from({ length: N }, (_x, i) => ({ id: uid(i), email: 'u' + i + '@zkouska.test', last_sign_in_at: STARE, created_at: STARE }));
+  nacti({}); T.user_profiles = lide.map((u, i) => ({ id: u.id, tier: i === 1150 ? 'premium' : 'rune_seeker', credits_balance: i === 1100 ? 5 : 0, is_tester: false }));
+  T.inactive_notices = lide.map((u) => ({ user_id: u.id, last_activity: STARE, first_at: '2026-10-01T00:00:00.000Z', second_at: '2026-11-01T00:00:00.000Z' })); T.deletion_requests = [];
+  T.readings = [{ id: 'ctu', user_id: uid(7), drawn_at: '2026-12-20T00:00:00.000Z' }]; T.rune_day = [{ user_id: uid(8), created_at: '2026-12-21T00:00:00.000Z' }];
+  T.user_profiles = T.user_profiles.filter((x) => x.id !== uid(9));
+  globalThis.__db.auth.admin = { listUsers: async ({ page, perPage }) => ({ data: { users: lide.slice((page - 1) * perPage, page * perPage) }, error: null }) };
+  r = await posli(uklid, { mode: 'dry', now: '2026-12-29T00:00:00Z' }, { 'x-ops-secret': 'cron' });
+  over('platícího ani člověka s kredity za tisícím účtem úklid nesmaže', r.d.chraneno === 2 && r.d.ucty === N, 'chráněno ' + r.d.chraneno + ', účtů ' + r.d.ucty);
+  over('kdo appku používá bez nového přihlášení, není opuštěný', r.d.obnoveno === 2, 'obnoveno ' + r.d.obnoveno);
+  over('účet bez profilu se nemaže a ohlásí se; ostatní opuštěné ano', r.d.chyb === 1 && r.d.smazano === N - 5, 'chyb ' + r.d.chyb + ', smazáno ' + r.d.smazano);
+
+  // (10) hlášení chyb z telefonů (2026-12-29): skutečný skript appky na ostré adrese → skutečná funkce → řádek v provozu. Od 19. 11. nepřišlo
+  // žádné a nebylo poznat, jestli je klid, nebo je cesta přerušená (do 2026-12-25 opravdu byla).
+  await import(F('client-error/index.ts')); const chybaFn = globalThis.__obsluha;
+  const vm = require('vm'), slysi = {}, odeslano = [], ADR = 'https://app.therunekeeper.com';
+  const okno = { SB_URL: 'http://db.test', RUNAR_VERZE: 'v1008', activeAppTab: 'reading', lang: 'is', currentUser: { id: A }, URL, console,
+    location: { href: ADR + '/runar-reader.html', origin: ADR }, sessionStorage: { getItem: () => null, setItem() {} }, Blob: function (c, t) { this.telo = c.join(''); this.typ = t.type; },
+    navigator: { sendBeacon: (u, b2) => { odeslano.push([u, b2]); return true; } }, addEventListener: (k, f) => { slysi[k] = f; } };
+  okno.window = okno; vm.createContext(okno); vm.runInContext(require('fs').readFileSync(path.join(R, 'v2', 'runar-client-errors.js'), 'utf8'), okno);
+  slysi.error({ message: 'x is not a function', filename: ADR + '/runar-app.js', lineno: 12 }); okno.runarZaznam('voice arrived but did not play: a@b.is');
+  slysi.error({ message: 'cizi', filename: 'https://cizi.test/x.js', lineno: 1 });
+  nacti({}); const stavyCh = [];
+  for (const [, b2] of odeslano) stavyCh.push((await chybaFn(new Request('http://f.test', { method: 'POST', headers: { origin: ADR, 'Content-Type': b2.typ }, body: b2.telo }))).status);
+  const chd = T.ops_events.filter((e) => e.kind === 'client_error').map((e) => e.detail);
+  over('chyba z telefonu dojde do provozu (skript i hlas), cizí skript a e-mail ne', stavyCh.join() === '204,204' && chd.length === 2 && chd[0].src === 'runar-app.js' && chd[0].line === 12
+    && chd[0].ver === 'v1008' && chd[1].msg === 'voice arrived but did not play: <email>', stavyCh.join() + ' ' + JSON.stringify(chd));
 
   // (4) hádání dárkových kódů s vymyšlenou adresou
   nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: null, used_at: null }]; let odmit = 0;

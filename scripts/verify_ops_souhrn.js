@@ -80,12 +80,19 @@ const pb = O.upozorneni(Object.assign(vse('ok'), { runs: 'ok' }), Object.assign(
 ok(pb && /^Rúnar Ops · PROBLEM · A scheduled check failed/.test(pb.subject) && /Restore test: last run failed at/.test(pb.text),
   'běh v pořádku → problém: e-mail říká, která úloha');
 
+// 2026-12-29: selhaný hlas (ops_events voice_error) — do té doby nezapsal nic a rozbitý hlas nikdo nehlásil
+ok(O.stavy(H({ chybHlasu60: 2 })).voice === 'problem' && O.stavy(H({ chybHlasu60: 1 })).voice === 'ok' && O.stavy(H({})).voice === 'ok', 'hlas: 2 selhání za hodinu = problém, 1 ne');
+const hv = O.upozorneni(vse('ok'), O.stavy(H({ chybHlasu60: 3 })), H({ chybHlasu60: 3 }));
+ok(hv && /Reading aloud is failing/.test(hv.subject) && /Last hour: 3 failed\./.test(hv.text), 'rozbitý hlas pošle e-mail s počtem');
+
 // 3) ranní souhrn
 const D = (o) => Object.assign({ od: hod(24), do: TED, cteni: 0, spready: 0, asky: 0, modely: {}, cenaModelu: 0, bezCeny: 0, hlasy: 0, znakyHlasu: 0,
   cenaHlasu: 0, hlaseni: {}, neprectena: 0, ulozeno: 0, chybModelu: 0, zalohModelu: 0, brzd: 0,
   kredity: { spotreba: 3000, hladina: 90000, limit: 103807, reset: '2026-11-10T00:00:00.000Z' },
   zaloha: { posledniOk: hod(3), bajtu: 5e6, posledniChyba: null }, otevrene: vse('ok') }, o);
 const klid = O.souhrn(D({}));
+const hs = O.souhrn(D({ chybHlasu: 1 }));
+ok(hs.stav === 'WATCH' && /voice failures 1/.test(hs.text), 'jediné selhání hlasu je v ranním souhrnu vidět (WATCH)');
 ok(klid.stav === 'OK' && klid.subject === 'Rúnar Ops · OK · 0 readings · 0 voices · $0.00' && /Nothing needs you/.test(klid.text), 'klidný den: OK, „Nothing needs you“');
 const den = O.souhrn(D({ cteni: 12, spready: 2, asky: 3, modely: { 'gpt-6-sol': 14, 'claude-opus-5': 1 }, cenaModelu: 0.21, hlasy: 7, znakyHlasu: 2100,
   cenaHlasu: 0.1, hlaseni: { crash: 1, visual: 2 }, neprectena: 2, ulozeno: 4 }));

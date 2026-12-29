@@ -8,6 +8,7 @@
 //                      nic nemaže a nezapisuje do provozu (mazání hlásí jen pravidelný běh).
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
+import { vsechny } from "../_shared/stranky.ts";
 import { SERVER_KLIC } from "../_shared/klic.ts";
 import { jeAdmin } from "../_shared/admini.ts";
 import { komuPoslat, vapidHlavicka, vapidKlic, vysledekPush } from "../_shared/web_push.ts";
@@ -52,15 +53,16 @@ serve(async (req) => {
   try {
     if (!pub || !priv || !subject) throw new Error("VAPID secrets missing");
     const den = new Date().toISOString().slice(0, 10);   // islandský den = UTC (claude-proxy denDnes)
-    let q = db.from("push_subscriptions").select("endpoint, user_id");
-    if (adminId) q = q.eq("user_id", adminId);
-    const { data: odbery, error: oErr } = await q;
+    // po stránkách (2026-12-29): databáze vydá nejvýš 1000 řádků — další by upozornění tiše nedostali
+    const { data: odbery, error: oErr } = await vsechny((a, b) => {
+      const q = db.from("push_subscriptions").select("endpoint, user_id");
+      return (adminId ? q.eq("user_id", adminId) : q).order("endpoint").range(a, b);
+    });
     if (oErr) throw new Error("push_subscriptions: " + oErr.message);
     v.odberu = (odbery ?? []).length;
     const tahli = new Set<string>();
     if (!adminId && v.odberu) {
-      const ids = [...new Set((odbery ?? []).map((o: Odber) => o.user_id))];
-      const { data: dr, error: dErr } = await db.from("rune_day").select("user_id").eq("den", den).in("user_id", ids);
+      const { data: dr, error: dErr } = await vsechny((a, b) => db.from("rune_day").select("user_id").eq("den", den).order("user_id").range(a, b));
       if (dErr) throw new Error("rune_day: " + dErr.message);
       for (const r of dr ?? []) tahli.add(r.user_id);
     }

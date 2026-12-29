@@ -1157,6 +1157,9 @@ async function generateLifeRuneReading() {
   var _tl = document.getElementById('tree-loading'); if (_tl) _tl.style.display = 'none';
 
   if (res.error) {
+    // Server odmítl, protože životní runa už je (druhé zařízení, dřívější ztracená odpověď) → ukázat ji, ne chybu (2026-12-29).
+    await loadLifeRuneFromDB();
+    if (_lifeRuneText) { if (typeof _syncNornsGate === 'function') _syncNornsGate(); _showTreeReading(rune, isIs); return; }
     _treeCekaniChyba(t('reading_error'));
     return;
   }

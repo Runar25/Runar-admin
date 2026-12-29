@@ -30,11 +30,11 @@ const DB = `(() => {
   window.__db = { readings: cti, rune_day: dny }; window.__dotazy = []; window.__zapisy = []; window.__zapisChyba = false;
   sb.from = function (tab) {
     const q = { tab, eq: {}, limit: 0, head: false, upd: null, ceka: window.__ceka || 20 }; window.__dotazy.push(q);
-    const p = { select(s, o) { q.sel = s || ''; q.head = !!(o && o.head); return p; }, eq(k, v) { q.eq[k] = v; return p; }, or(v) { q.or = v; return p; }, order() { return p; }, limit(n) { q.limit = n; return p; }, update(v) { q.upd = v; return p; },
+    const p = { select(s, o) { q.sel = s || ''; q.head = !!(o && o.head); return p; }, eq(k, v) { q.eq[k] = v; return p; }, or(v) { q.or = v; return p; }, order() { return p; }, limit(n) { q.limit = n; return p; }, range(a, b) { q.od = a; q.po = b; return p; }, update(v) { q.upd = v; return p; },
       then(ok, ne) { return new Promise((r) => setTimeout(r, q.ceka)).then(() => {
         if (q.upd) { if (window.__zapisChyba) return { error: { message: 'x' } }; if (!window.__db[tab]) return { error: null }; window.__zapisy.push(q); const rad = window.__zapisNic ? null : window.__db[tab].find((d) => tab === 'readings' ? d.id === q.eq.id : d.den === q.eq.den); if (rad) Object.assign(rad, q.upd); return { data: q.sel ? (rad ? [{}] : []) : null, error: null }; }
         if (window.__bezSloupcu && tab === 'readings' && q.sel.indexOf('note') >= 0) return { data: null, error: { code: '42703', message: 'column readings.note does not exist' } };
-        const v = q.eq.user_id === 'denik' ? (window.__db[tab] || []) : []; return q.head ? { count: v.length, error: null } : { data: JSON.parse(JSON.stringify(q.limit ? v.slice(0, q.limit) : v)), error: null }; }).then(ok, ne); } };
+        const v = q.eq.user_id === 'denik' ? (window.__db[tab] || []) : []; return q.head ? { count: v.length, error: null } : { data: JSON.parse(JSON.stringify(q.limit ? v.slice(0, q.limit) : v.slice(q.od || 0, Math.min(q.po == null ? 1e9 : q.po + 1, (q.od || 0) + 1000)))), error: null }; }).then(ok, ne); } };
     return p; };
   syncFreeBalance = fetchUserProfile = _loadServerLastImage = async function () {}; _rodSmi = function () { return false; }; window.__den = true; _rodVidet = function () { return !!currentUser && window.__den; };
   window.__ucet = (tier, id) => { currentUser = { id: id || 'denik', email: 'x@example.invalid' }; userTier = tier; isTester = false; userName = profileName = 'Kuky'; userCredits = 9; profileLoaded = true; relaceCeka = false; updateAuthUI(); updateBanners(); updateUIText(); return 1; };
@@ -140,6 +140,11 @@ const DB = `(() => {
     await ev('window.__bezSloupcu = true; window.__db.readings.forEach((c) => { delete c.note; delete c.note_later; }); window.__dotazy = []; _jZapomen(); 1'); await denik('premium'); const bez = await radky(); await ev("otevriZaznam('cr0'); 1");
     rekni(bez.filter((k) => k[0] === 'c').length === 12 && await vidim('#journal-open .layer1') && !await vidim('#jn-cr0') && await ev(`window.__dotazy.filter((q) => q.tab === 'readings' && !q.head && !q.upd).length`) >= 2, 'než databáze sloupce poznámek dostane, deník se načte celý a pole u čtení se neukážou', String(bez.length));
     await ev('window.__bezSloupcu = false; window.__db.readings.forEach((c) => { c.note = c.note_later = null; }); zavriZaznam(); 1');
+
+    // databáze vydá na dotaz nejvýš 1000 řádků (jako tady výš): deník s víc čteními se musí načíst celý, bez dvojníků
+    const moc = await ev(`(async () => { const p = window.__db.readings, vz = p[0]; window.__db.readings = p.concat(Array.from({ length: 2100 - p.length }, (_x, i) => Object.assign({}, vz, { id: 'x' + i }))); _jZapomen(); await loadJournal();
+      const n = _journalCache.length, j = new Set(_journalCache.map((c) => c.id)).size; window.__db.readings = p; _jZapomen(); await loadJournal(); return n + ',' + j + ',' + _journalCache.length; })()`);
+    rekni(moc === '2100,2100,12', 'deník s 2 100 čteními se načte celý (databáze vydá nejvýš tisíc naráz)', moc);
 
     poj.krok('Rune Seeker');
     await denik('rune_seeker');

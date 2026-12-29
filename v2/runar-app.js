@@ -2037,14 +2037,49 @@ function _stinVezmi() { var z = _stinZaznam; _stinZaznam = { sys: null, prompt: 
 
 // ─── PROXY ───────────────────────────────────────────────
 // use_credit: true = odečíst kredit na backendu (monthly slot vyčerpán)
+// Odpověď se cestou ztratila (2026-12-29): telefon přepnul jinam nebo na chvíli ztratil signál. Server čtení dokončí, strhne a uloží, ale do té
+// doby člověk viděl „zkus to znovu“ a druhý pokus zaplatil podruhé. Teď se hotový text dohledá v databázi podle čísla, které čtení dostalo
+// tady (journal.id, u Asku ask_entry_id), a jde na obrazovku jako obvyklá odpověď. Čtení pro někoho jiného se neukládá — tam dohledat není co.
+// Jak dlouho: model odpovídá 3–6 s, se zálohou déle; bez spojení se čeká, až se vrátí. Spadne-li volání hned a databáze taky
+// neodpoví, telefon je bez signálu a nic neodešlo → chyba rovnou. Hlídá scripts/verify_fronta_ucet.js.
+var ZTRACENO_MS = { hned: 1500, hnedKonec: 10000, konec: 30000, bezSpojeni: 60000, pauza: 3000 };
+async function _najdiHotove(journal, mode, od) {
+  var uid = currentUser && currentUser.id, ask = !!(journal && journal.kind === 'ask'), zivotni = mode === 'life_rune';
+  var id = journal && (ask ? journal.reading_id : journal.id);
+  if (!uid || (!id && !zivotni)) return null;
+  var hned = Date.now() - od < ZTRACENO_MS.hned;
+  for (;;) {
+    var r;
+    try {
+      r = zivotni ? await sb.from('user_profiles').select('life_rune_text').eq('id', uid).maybeSingle()
+        : await sb.from('readings').select('id, rune_glyph, short_text, deep_text, follow_up, prompt_draws').eq('id', id).eq('user_id', uid).maybeSingle();
+    } catch (e) { r = { error: e }; }
+    if (!currentUser || currentUser.id !== uid) return null;   // mezitím odhlášený nebo jiný účet
+    var d = r && !r.error && r.data, text = '';
+    if (d && zivotni) text = d.life_rune_text || '';
+    else if (d && ask) text = ((d.follow_up || []).filter(function (x) { return x && x.id === journal.ask_entry_id; })[0] || {}).a || '';
+    else if (d) text = (d.rune_glyph === '✦' ? d.deep_text : d.short_text) || '';
+    if (text) {
+      if (userTier === 'rune_seeker' && typeof fetchUserProfile === 'function') fetchUserProfile(uid);   // zůstatek po odečtu
+      return { text: text, reading_id: ask || zivotni ? undefined : d.id, ask_saved: ask || undefined, voice: null, ulozeni: null,
+        model: null, draws: (!ask && d.prompt_draws) || null };
+    }
+    var trva = Date.now() - od;
+    if (r.error ? (hned || trva > ZTRACENO_MS.bezSpojeni) : trva > (hned ? ZTRACENO_MS.hnedKonec : ZTRACENO_MS.konec)) return null;
+    await new Promise(function (ok) { setTimeout(ok, ZTRACENO_MS.pauza); });
+  }
+}
 async function callProxy(sys, prompt, maxTokens, use_credit = false, credit_cost = 1, journal = null, mode = '', askListek = null, extra = null) {
+  var _odeslano = 0;
   try {
     const headers = { 'Content-Type': 'application/json' };
     const { data: { session } } = await sb.auth.getSession();
     if (session?.access_token) headers['Authorization'] = `Bearer ${session.access_token}`;
 
+    _odeslano = Date.now();
     const res  = await fetch(PROXY, {
       method: 'POST', headers,
+      signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(150000) : undefined,   // spojení, které nikdy neskončí (server má strop kratší)
       body: JSON.stringify({ system: sys, prompt, max_tokens: maxTokens, use_credit, spread_cost: credit_cost, journal, mode,
         ...(extra || {}),   // 2026-11-15: pole navíc pro jeden mode (runa dne: rod_znovu — adminovo „táhnout znovu“, uzná ho jen server)
         ask_listek: askListek || undefined,   // 2026-10-31: Ask k neuloženému čtení — podpis čtení (claude-proxy, askSloty)
@@ -2080,7 +2115,14 @@ async function callProxy(sys, prompt, maxTokens, use_credit = false, credit_cost
              // 2026-11-02 F3b: los serveru (co si prompt vylosoval) a adminovi serverový prompt — od F3b losuje server, text v appce je jiný los
              draws: data.draws || null, prompt_admin: data.prompt_admin || null,
              reset: data.reset };
-  } catch (e) { console.error('callProxy:', e && e.message); return { error: 'network_error' }; }
+  } catch (e) {
+    console.error('callProxy:', e && e.message);
+    if (_odeslano && mode !== 'resave') {
+      var hotove = await _najdiHotove(journal, mode, _odeslano);
+      if (hotove) return hotove;
+    }
+    return { error: 'network_error' };
+  }
 }
 
 // Vrátí true, pokud čtení za `cena` jednotek (SPREAD_COSTS, výchozí 1 = single) platí Rune Seeker kreditem.

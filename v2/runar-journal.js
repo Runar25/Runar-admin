@@ -25,6 +25,7 @@ function journalLimit() {
 var _J_MOJE = 'reading_mode.is.null,reading_mode.eq.mine';
 
 var _J_SLOUPCE = 'id, rune_name, rune_glyph, lang, short_text, deep_text, area, aol, seeking, intention, question, life_rune, credits_used, drawn_at, follow_up, usage';
+var _J_STRANKA = 1000;
 var _jNacitani = 0;   // číslo načtení: při přihlášení běží dvě (ještě s limitem Rune Seekera a s pravým účtem) a starší nesmí přepsat novější
 async function loadJournal() {
   if (!currentUser) { hideJournal(); return; }
@@ -39,9 +40,18 @@ async function loadJournal() {
     .then(function (r) { if (typeof r.count === 'number') _jCelkem = r.count; }, function () {}) : null;
   const vedle = Promise.all([dny, pocet]);
   try {
-    const nacti = function (sloupce) {
-      const q = sb.from('readings').select(sloupce).eq('user_id', uid).or(_J_MOJE).order('drawn_at', { ascending: false });
-      return lim ? q.limit(lim) : q;
+    // Databáze vydá na jeden dotaz nejvýš _J_STRANKA řádků a zbytek potichu zahodí: celý deník se proto čte po stránkách (2026-12-29; do té
+    // doby by člověku po tisícím čtení začala mizet nejstarší).
+    const nacti = async function (sloupce) {
+      const q = function () { return sb.from('readings').select(sloupce).eq('user_id', uid).or(_J_MOJE).order('drawn_at', { ascending: false }); };
+      if (lim) return q().limit(lim);
+      let vse = [];
+      for (;;) {
+        const s = await (vse.length ? q().range(vse.length, vse.length + _J_STRANKA - 1) : q());
+        if (s.error) return s;
+        vse = vse.concat(s.data || []);
+        if ((s.data || []).length < _J_STRANKA) return { data: vse, error: null };
+      }
     };
     let { data, error } = await nacti(_J_SLOUPCE + ', note, note_later');
     // Sloupce poznámek (sql/2026-12-28_poznamka_ke_cteni.sql) v databázi ještě nejsou: deník se načte bez nich a pole u čtení se neukážou.
@@ -426,6 +436,7 @@ async function playReadingVoice() {
   if (!e || !btn || !player || !currentUser) return;
   const porad = function () { return btn.isConnected !== false && document.getElementById('jvoice') === player && (_jStav.ote === ote || _jSiroky()); };   // člověk mezitím záznam nezavřel ani neotevřel jiný
   btn.disabled = true; btn.textContent = t('voice_btn_loading');
+  var hlasPrisel = false;
   try {
     const { data: { session } } = await sb.auth.getSession();
     const h = { 'Content-Type': 'application/json' };
@@ -441,6 +452,7 @@ async function playReadingVoice() {
       if (typeof showToast === 'function') showToast(_voiceErrMsg(data, res.status));
       return;
     }
+    hlasPrisel = true;
     const blob = await hlasBlob(data.audio_url);
     if (porad() && (typeof activeAppTab === 'undefined' || activeAppTab === 'journal')) {
       player.innerHTML = _makeCapPlayer('jv', URL.createObjectURL(blob), true);
@@ -451,6 +463,7 @@ async function playReadingVoice() {
     if (!data.stored && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // menu testera: počet hlasů
   } catch (err) {
     console.error('journal voice error:', err && err.message);
+    if (hlasPrisel) hlasNehraje(err);
     btn.textContent = t('jcard_voice_btn'); btn.disabled = false;
     if (typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // 2026-12-27: do té doby se tlačítko jen vrátilo a člověk nevěděl proč
   }
