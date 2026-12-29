@@ -34,12 +34,12 @@ function nacti(profil) {
   T = { user_profiles: [Object.assign({ id: A, tier: 'rune_seeker', credits_balance: 0, free_balance: 1, month_units: 0, month_key: null, life_rune_text: null,
     tree_founded_at: null, name_lore_count: 0, name_lore_for: null, norse_name: null, is_tester: false }, profil)],
   readings: [{ id: CTENI, user_id: A, rune_name: 'Fehu', rune_glyph: 'ᚠ', short_text: 'A gate stands open in the rain.', deep_text: '', follow_up: null }],
-  prompt_state: [], runar_corrections: [], ops_events: [], model_usage: [], voice_tickets: [], rune_day: [], reading_locks: [], gift_codes: [] };
+  prompt_state: [], credit_ledger: [], runar_corrections: [], ops_events: [], model_usage: [], voice_tickets: [], rune_day: [], reading_locks: [], gift_codes: [] };
 }
 function dotaz(tab) {
   const f = []; let co = 'select', radek = null, jeden = false, odR = 0, poR = 1e9;
   const q = {
-    select: () => q, order: () => q, limit: () => q, gte: () => q, range: (a, b) => { odR = a; poR = b; return q; },
+    select: () => q, order: () => q, limit: () => q, gte: (k, v) => { f.push((r) => r[k] == null || String(r[k]) >= String(v)); return q; }, range: (a, b) => { odR = a; poR = b; return q; },
     eq: (k, v) => { f.push((r) => r[k] === v); return q; },
     is: (k, v) => { f.push((r) => (r[k] ?? null) === v); return q; },
     in: (k, v) => { f.push((r) => v.includes(r[k])); return q; },
@@ -80,7 +80,7 @@ const RPC = {
   bump_month_units: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); r.month_units = (r.month_key === p.p_key ? r.month_units : 0) + p.p_cost; r.month_key = p.p_key; return r.month_units; },
   append_follow_up: (p) => { const r = T.readings.find((x) => x.id === p.p_reading_id && x.user_id === p.p_user_id); if (!r) return 'missing';
     if (p.p_entry.id != null && (r.follow_up || []).some((e) => e.id === p.p_entry.id)) return 'duplicate'; r.follow_up = (r.follow_up || []).concat(p.p_entry); return 'appended'; },
-  add_credits: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); return (r.credits_balance += p.p_amount); },
+  add_credits: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); (T.credit_ledger = T.credit_ledger || []).push({ id: 1, user_id: p.p_user_id, asset: 'credit', delta: p.p_amount, at: new Date().toISOString() }); return (r.credits_balance += p.p_amount); },
 };
 let audio = [];
 globalThis.__db = { storage: { from: () => ({ upload: async (c) => { audio.push(c); return { error: null }; }, createSignedUrl: async (c) => ({ data: { signedUrl: 'http://u/' + c } }) }) }, from: dotaz, rpc: async (j, p) => { if (!RPC[j]) throw new Error('falešná DB nezná funkci ' + j); return { data: RPC[j](p), error: null }; },
@@ -237,7 +237,23 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   r = await posli(kod, { code: 'dobry' }, { 'x-forwarded-for': '10.0.0.1' });
   over('platný kód se uplatní', r.s === 200 && T.user_profiles[0].credits_balance === 5, r.s + ' ' + JSON.stringify(r.d));
   r = await posli(kod, { code: 'dobry' }, { 'x-forwarded-for': '10.0.0.1' });
-  over('kód podruhé neprojde', r.s === 409 && T.user_profiles[0].credits_balance === 5, String(r.s));
+  over('ztracená odpověď: druhý pokus řekne, že kredity přišly, a nic nepřidá', r.s === 200 && r.d.new_balance === 5 && T.user_profiles[0].credits_balance === 5, r.s + ' ' + JSON.stringify(r.d));
+  const pred = (min) => new Date(Date.now() - min * 60000).toISOString(), kd = () => posli(kod, { code: 'dobry' }, { 'x-forwarded-for': '10.0.0.1' });
+  limity = {}; T.gift_codes[0].used_at = pred(60); T.credit_ledger[0].at = pred(60); r = await kd();
+  over('kód podruhé neprojde', r.s === 409 && r.d.error === 'Code already used' && T.user_profiles[0].credits_balance === 5, r.s + ' ' + JSON.stringify(r.d));
+  // funkce spadla mezi označením kódu a připsáním (2026-12-29): kód označený, v účetní knize nic
+  nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: A, used_at: pred(30) }];
+  const oba = await Promise.all([kd(), kd()]);
+  over('nepřipsané kredity druhý pokus doplní, a to jednou, a provoz se to dozví', T.user_profiles[0].credits_balance === 5 && oba.some((x) => x.s === 200) && T.ops_events.some((e) => e.kind === 'redeem_error'),
+    oba.map((x) => x.s).join() + ', zůstatek ' + T.user_profiles[0].credits_balance);
+  nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: A, used_at: pred(0) }]; r = await kd();
+  over('dokud první pokus může běžet, druhý nepřipisuje', r.s === 409 && T.user_profiles[0].credits_balance === 0, r.s + ', zůstatek ' + T.user_profiles[0].credits_balance);
+  nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: 'nekdo-jiny', used_at: pred(30) }, { code: 'STARY', credits: 5, used_by: A, used_at: '2026-07-01T00:00:00Z' }, { code: 'SMAZANY', credits: 5, used_by: null, used_at: pred(30) }];
+  const cizi = []; for (const c of ['DOBRY', 'STARY', 'SMAZANY']) cizi.push((await posli(kod, { code: c }, { 'x-forwarded-for': '10.0.0.1' })).s);
+  over('cizí kód, kód smazaného účtu ani kód starší než účetní kniha nic nepřipíšou', cizi.join() === '409,409,409' && T.user_profiles[0].credits_balance === 0, cizi.join() + ', zůstatek ' + T.user_profiles[0].credits_balance);
+  nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: null, used_at: null }]; const pc = RPC.add_credits; RPC.add_credits = () => { throw new Error('vnitrni tajemstvi'); };
+  r = await kd(); RPC.add_credits = pc;
+  over('pád při připsání: obecná hláška a záznam v provozu', r.s === 500 && !JSON.stringify(r.d).includes('tajemstvi') && T.ops_events.some((e) => e.kind === 'redeem_error'), r.s + ' ' + JSON.stringify(r.d));
 
   for (const c of chyby) console.log('FAIL  ' + c);
   console.log(chyby.length ? 'FAIL  podvržené požadavky: ' + chyby.length + ' z ' + (ok.length + chyby.length) + ' zkoušek neprošlo'

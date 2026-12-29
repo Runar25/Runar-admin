@@ -22,13 +22,41 @@ function sb() {
   );
 }
 
+// Porucha u kódu = zaplacená karta, která nedala kredity (2026-12-29) → ops-watch pošle e-mail hned po první (stav „redeem“). Bez kódu.
+async function kodChyba(stage: string): Promise<void> {
+  try {
+    const { error } = await sb().from("ops_events").insert({ kind: "redeem_error", detail: { stage } });
+    if (error) console.error("ops_events insert failed:", error.message);
+  } catch (e) { console.error("ops_events insert failed:", (e as Error).message); }
+}
+// Kód, který tenhle účet už uplatnil (2026-12-29). Do té doby druhý pokus dostal „už použitý“ i tehdy, když se první odpověď cestou
+// ztratila (kredity přišly, člověk to nevěděl) nebo funkce spadla mezi označením kódu a připsáním (kredity nepřišly nikdy).
+// Rozhoduje účetní kniha (credit_ledger, píše ji trigger): připsáno → do OPAKOVANI_MS táž odpověď jako napoprvé, potom „už použitý“;
+// nepřipsáno → připsat teď. Před tím CAS na used_at: ze dvou souběžných pokusů projde jeden. Na kódy starší než kniha se nesahá, a dokud
+// první pokus může ještě běžet (BEH_MS), nic se nepřipisuje.
+const KNIHA_OD = Date.parse("2026-07-20T00:00:00Z"), OPAKOVANI_MS = 15 * 60000, BEH_MS = 60000;
+// deno-lint-ignore no-explicit-any
+async function mujKod(gift: any, userId: string): Promise<"credited" | "credit_now" | "running" | "used"> {
+  const kdy = Date.parse(gift.used_at ?? "");
+  if (gift.used_by !== userId || !(kdy > KNIHA_OD)) return "used";
+  const { data, error } = await sb().from("credit_ledger").select("id").eq("user_id", userId).eq("asset", "credit").eq("delta", gift.credits)
+    .gte("at", new Date(kdy - 5000).toISOString()).limit(1);
+  if (error) throw new Error("ledger: " + error.message);
+  if (data?.length) return Date.now() - kdy < OPAKOVANI_MS ? "credited" : "used";
+  if (Date.now() - kdy < BEH_MS) return "running";
+  const { data: vzato, error: vErr } = await sb().from("gift_codes").update({ used_at: new Date().toISOString() })
+    .eq("code", gift.code).eq("used_by", userId).eq("used_at", gift.used_at).select();
+  if (vErr) throw new Error("gift claim: " + vErr.message);
+  return vzato?.length ? "credit_now" : "running";
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST")    return json({ error: "Method not allowed" }, 405);
 
   try {
-    const { code } = await req.json();
-    if (!code?.trim()) return json({ error: "Missing code" }, 400);
+    const { code } = (await req.json().catch(() => null)) ?? {};
+    if (typeof code !== "string" || !code.trim()) return json({ error: "Missing code" }, 400);
 
     // ── Rate limit: 5 attempts / 15 min per IP ──
     const ip    = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -64,13 +92,22 @@ serve(async (req) => {
       .eq("code", normalized)
       .maybeSingle();
 
-    if (fetchErr || !gift) return json({ error: "Code not found" }, 404);
+    // Výpadek databáze není „kód neexistuje“ (2026-12-29) — majitel karty by ji pokládal za neplatnou.
+    if (fetchErr) { console.error("gift lookup failed:", fetchErr.message); await kodChyba("lookup"); return json({ error: "server_error" }, 503); }
+    if (!gift) return json({ error: "Code not found" }, 404);
     // Použitý = used_by NEBO used_at (2026-10-09, kontrola architektury). delete-account nuluje used_by (FK bez kaskády),
     // used_at nechá — dokud se hlídalo jen used_by, kód smazaného účtu šel uplatnit znovu (v produkci 2 takové kódy).
-    if (gift.used_by || gift.used_at) return json({ error: "Code already used" }, 409);
+    const drive = gift.used_by || gift.used_at ? await mujKod(gift, user.id) : null;
+    if (drive === "used") return json({ error: "Code already used" }, 409);
+    if (drive === "running") return json({ error: "in_progress" }, 409);
+    if (drive === "credited") {
+      const { data: pr } = await sb().from("user_profiles").select("credits_balance").eq("id", user.id).maybeSingle();
+      return json({ success: true, credits_added: gift.credits, new_balance: pr?.credits_balance ?? gift.credits, rune_name: gift.rune_name ?? null });
+    }
+    if (drive === "credit_now") await kodChyba("credits_missing");   // první pokus spadl — kredity se připíšou níž, provoz se to dozví
 
     // ── Atomic: mark as used (race-condition guard via .is null filter) ──
-    const { data: markedRows, error: markErr } = await sb()
+    const { data: markedRows, error: markErr } = drive === "credit_now" ? { data: [gift], error: null } : await sb()
       .from("gift_codes")
       .update({ used_by: user.id, used_at: new Date().toISOString() })
       .eq("code", normalized)
@@ -78,7 +115,7 @@ serve(async (req) => {
       .is("used_at", null)   // viz výš: kód smazaného účtu má used_by null, ale used_at drží
       .select();   // returns updated rows — empty array = someone else won the race
 
-    if (markErr) return json({ error: "Failed to redeem: " + markErr.message }, 500);
+    if (markErr) { console.error("gift mark failed:", markErr.message); await kodChyba("mark"); return json({ error: "server_error" }, 500); }
     if (!markedRows || markedRows.length === 0) return json({ error: "Code already redeemed" }, 409);
 
     // ── Add credits atomically via RPC ──
@@ -93,8 +130,10 @@ serve(async (req) => {
       const { error: undoErr } = await sb().from("gift_codes")
         .update({ used_by: null, used_at: null })
         .eq("code", normalized).eq("used_by", user.id);
-      if (undoErr) console.error("redeem compensation failed — code stays used without credits:", normalized, undoErr.message);
-      return json({ error: "Failed to add credits: " + creditErr.message }, 500);
+      if (undoErr) console.error("redeem compensation failed — code stays used without credits (user " + user.id.slice(0, 8) + "):", undoErr.message);
+      console.error("add_credits failed:", creditErr.message);
+      await kodChyba(undoErr ? "credits_lost" : "credits");
+      return json({ error: "server_error" }, 500);
     }
 
     // ── Upgrade tier to 'rune_seeker' if still on free/trial ──
@@ -111,6 +150,8 @@ serve(async (req) => {
     });
 
   } catch (e) {
-    return json({ error: (e as Error).message }, 500);
+    console.error("redeem-code threw:", (e as Error)?.stack || (e as Error)?.message || e);
+    await kodChyba("exception");
+    return json({ error: "server_error" }, 500);
   }
 });

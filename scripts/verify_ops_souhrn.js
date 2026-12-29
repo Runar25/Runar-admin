@@ -80,6 +80,8 @@ const pb = O.upozorneni(Object.assign(vse('ok'), { runs: 'ok' }), Object.assign(
 ok(pb && /^Rúnar Ops · PROBLEM · A scheduled check failed/.test(pb.subject) && /Restore test: last run failed at/.test(pb.text),
   'běh v pořádku → problém: e-mail říká, která úloha');
 
+ok(O.stavy(H({ chybKodu60: 1 })).redeem === 'problem' && O.stavy(H({})).redeem === 'ok' && /Gift codes are failing/.test((O.upozorneni(vse('ok'), O.stavy(H({ chybKodu60: 1 })), H({ chybKodu60: 1 })) || {}).subject || ''),
+  'dárkový kód: jediné selhání serveru pošle e-mail (zaplacená karta)');
 // 2026-12-29: selhaný hlas (ops_events voice_error) — do té doby nezapsal nic a rozbitý hlas nikdo nehlásil
 ok(O.stavy(H({ chybHlasu60: 2 })).voice === 'problem' && O.stavy(H({ chybHlasu60: 1 })).voice === 'ok' && O.stavy(H({})).voice === 'ok', 'hlas: 2 selhání za hodinu = problém, 1 ne');
 const hv = O.upozorneni(vse('ok'), O.stavy(H({ chybHlasu60: 3 })), H({ chybHlasu60: 3 }));
