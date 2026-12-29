@@ -135,7 +135,30 @@ def _kusy(veta):
     return kusy
 
 
-def verdikt(odpoved, cislo):
+def jedina_otazka(text):
+    """Moje zpráva se ptá právě jednou a ta otázka začíná „Platí“ — pak jeho samotné „platí“ nemá jiný možný cíl.
+    2026-12-29 (owner „ano, uprav kontrolu“; „plati bylo na vsechny protoze jsme je ladili zaroven“). Citované otázky se nepočítají."""
+    holy = re.sub(r'„[^“”]*[“”]|"[^"\n]*"|\*[^*\n]+\*', ' ', text)
+    if len(re.findall(r'\?', holy)) != 1:
+        return False
+    veta = re.split(r'[.!\n]', holy.split('?')[0])[-1]
+    return norm(veta).lstrip('0123456789 ').startswith('plati')
+
+
+def hole_plati(t):
+    """Odpověď má samostatnou větu „platí“ („plati.“, „ano, platí“, „vše platí“) a mimo otázky žádné odmítnutí."""
+    hole, slova = False, set()
+    for cast, konec in re.findall(r'([^\n;!?]*?)((?<!\d)\.|[\n;!?]|$)', t):
+        if konec == '?':
+            continue
+        k = [x for x in _kusy(cast)]
+        slova |= set(x for x in k if isinstance(x, str))
+        if 'plati' in k and all(x in SOUHLAS or x in VSE for x in k):
+            hole = True
+    return hole and not slova & NESOUHLAS
+
+
+def verdikt(odpoved, cislo, jedina=False):
     """Co owner řekl k číslu: True = „platí“, False = odmítl nebo s podmínkou, None = k číslu nic. Platí jen verdikt HNED u čísla
     („2 platí“, „1, 3 platí“, „platí 1 a 2“) nebo „všechny platí“ — věta „3 není dobré, ostatní platí“ tak trojku neschválí."""
     t = bez_hacku(odpoved)
@@ -166,6 +189,8 @@ def verdikt(odpoved, cislo):
                 out[n] = False if out.get(n) is False else (slovo in SOUHLAS and not podminka)
     if cislo in out:
         return out[cislo]
+    if jedina and not out and hole_plati(t):
+        return True
     slova = set(x for x in _kusy(t) if isinstance(x, str))
     if not re.search(r'\d', t) and slova & VSE and slova & SOUHLAS and '?' not in t:
         return not slova & (NESOUHLAS | PODMINKA)
@@ -178,14 +203,14 @@ def vyskyty(dily, cislo, soubory):
     if not cile:
         return nalez
     for f in soubory:
-        ukazano = False
+        ukazano = jedina = False
         for kdo, text, cas in zpravy(f):
             if kdo == 'ja':
                 if any(all(c in cisty(blok) for c in cile) for blok in pod_cisly(text).get(cislo, [])):
-                    ukazano = True
+                    ukazano, jedina = True, jedina_otazka(text)
             elif ukazano:
                 ukazano = False
-                nalez.append((verdikt(text, cislo), text.strip()[:500], cas[:16].replace('T', ' ') + ' session ' + os.path.basename(f)[:8], cas))
+                nalez.append((verdikt(text, cislo, jedina), text.strip()[:500], cas[:16].replace('T', ' ') + ' session ' + os.path.basename(f)[:8], cas))
     return sorted(nalez, key=lambda x: x[3])
 
 
@@ -255,6 +280,13 @@ def test():
          ('platí jiné', [Z, ('owner', 'platí 1, uprav 2')], False), ('pozdější uprav ruší', [Z, ('owner', '2 platí'), Z, ('owner', '2 uprav')], False),
          ('účtenka s jinou odpovědí neruší', [Z, ('owner', '2 platí'), Z, ('owner', 'dobře, pokračuj')], True),
          ('„ano“ jako začátek hovoru', [Z, ('owner', '2. ano to že ji definuje tím čím není je nejhorší')], False), ('ano za ano', [Z, ('owner', '1. ano 2. ano 3.ano')], True)]
+    J = ('ja', A + '\n2. **person** — ' + T + '\n' + B + '\n\nPlatí všech osm? Stačí napsat „vše platí“.')
+    D = ('ja', J[1] + '\n4. Mám postavit kontrolu?')
+    P += [('jediná otázka: holé platí', [J, ('owner', 'jak to ze? plati. bude to fungovat na sol 6?')], True),
+          ('jediná otázka: ano, platí', [J, ('owner', 'ano. platí.')], True), ('dvě otázky: holé platí nestačí', [D, ('owner', 'platí.')], False),
+          ('bez mé otázky holé platí nestačí', [Z, ('owner', 'platí.')], False), ('jediná otázka: neplatí', [J, ('owner', 'neplati. plati.')], False),
+          ('jediná otázka: platí jako otázka', [J, ('owner', 'platí?')], False), ('jediná otázka: platí, ale', [J, ('owner', 'platí, ale zkrať to.')], False),
+          ('jediná otázka: platí jen k jinému číslu', [J, ('owner', '1 platí')], False), ('jediná otázka: „platí“ uvnitř věty', [J, ('owner', 'nevim jestli to plati u vseho.')], False)]
     sel = []
     for jm, pol, cekano in P:
         pis(pol)

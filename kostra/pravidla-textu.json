@@ -203,8 +203,7 @@
     {
       "id": "T26", "core": "4J8", "weight": "decision", "applies_to": ["single reading"], "phase": "write · check",
       "rule": "No definition of the rune inside a reading.",
-      "understanding": "A reading says only what the rune does in its image (sentence 2 names it inside the action). What the rune means in general, its history or its poems live in the rune entry as a source for the writer, never as a sentence of the reading.",
-      "allowed": "A sentence that names the rune inside the action of the image (sentence 2).",
+      "understanding": "A reading never defines the rune: what it means in general, its history and its poems stay in the rune entry as a source for the writer. Sentence 2 speaks of how such a thing goes in a life; it is not a definition of the rune.",
       "also_called": ["defining sentence", "definition of the rune in the reading", "dictionary definition", "static meaning of the rune", "historical interpretation in the reading"],
       "source": "H116 · H198 (owner 2026-12-19: the defining sentence does not belong in a reading) · kostra/runar.md \"strong reading\" · docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md \"meaning of the rune, static\" · docs/slepy-ctenar.md V2 (a dictionary definition of the rune is an error)"
     },
