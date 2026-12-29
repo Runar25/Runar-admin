@@ -48,5 +48,18 @@ aby z něj nebylo zase okno. Kolikrát smí člověk posvítit jinam, karta luce
 Hladina (druhé kolo, vyřazená): odraz je vzhůru nohama, takže je poznat i u souměrných run (Isa, Gebo, Dagaz), u kterých dvojice nic neukáže. Vlnění dělá filtr SVG;
 před stavbou změřit na starším telefonu, náhrada je pouhé prolnutí. Kruh má pět míst: šesté (otevřené v kartě lucerna) znamená přepočítat úhly.
 
+## Čtvrté kolo (2026-12-29 odpoledne)
+| obrazovka | jeho slova | co je v náhledu teď |
+|---|---|---|
+| Zrcadlo: hladina | „hladina se mi libi asi nejvic … ty kameny jakoby spadnou do vodu … the mirrror se ze svoji pozice pod runou posune nahoru a prekrije ten cely efekt“ | kámen spadne, na okamžik mu jde naproti odraz, kruhy, pak nadpis s textem vyjede nahoru a zůstane jen čára vody; asi 2 s |
+| Zrcadlo: rub kamene | „rub kamene vypada zajimave … klidne muze zacinat u single jako mensi kamen te runy a zvetsit se a otacet“ | malý kámen vyroste a otočí se; rub je kresba téže runy bez jejího znaku, obrys zrcadlově |
+| obojí u výkladů | „v rycheljsim sledu. klidne vice zaraz. klidne podle toho jakou maji vahu ve spredu nebo rozlozeni“ | kameny padají na místa podle tvaru výkladu, poslední a největší je ten, který výklad nese (`_THOUGHT_SOURCE` v `v2/runar-character.js`); u rubu se otočí jen on |
+| cesty runy | „tenhle text bude primo pro sfery. tady by mel byt obecny vyznam run“ | po ťuknutí obecná slova runy (`k` v `v2/runar-runes.js`); věty M2, M5, M6 stojí pod jmény svých cest |
+| Lucerna 1 | „lucerna 1. rozsviti se dotykem“ | jen dotyk, ostatní podoby pryč |
+| oblast života u výkladu | „area of life mela byt lucerna 1 a tam by se mozna hodil spis kolecko nebo by se to muselo jeste vymyslet jinak“ | táž lucerna před tahem: kruh s lucernou uprostřed (návrh) · kolečko · dotyk; střed = celý výklad, takže není co přeskakovat (H227) |
+
+Odraz je teď vidět jen na okamžik, takže ho nikdo nemá čas číst jako obrácenou runu (námitka z třetího kola). Pohyb nemá filtr SVG, jen posun
+a průhlednost. Přiřazení vět M2, M5, M6 ke jménům cest je v náhledu návrh, ne schválený text hesla.
+
 ## Otevřené z karet, náhled o nich nerozhoduje
 Čtení bez sféry (17) · Blank (70) · čtení pro někoho jiného (71) · jméno a čas (11, 12) · jestli výklad bude mít i otázku (vyklady „with and without a question“).

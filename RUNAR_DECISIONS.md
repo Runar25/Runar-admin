@@ -193,3 +193,11 @@
 - **Hranice:** na skutečném telefonu nezkoušeno. Zrcadlo a Lucerna jsou jen v náhledu.
 - **Nosič:** `scripts/verify_telefon.js`, `scripts/verify_zpet.js` (skutečná ťuknutí, zpět, tah) a útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `docs/nahledy/2026-12-28-prostredi-v4/README.md`, `docs/stav/CODE-tune.md`, `RUNAR_BACKLOG.md`.
+
+## 2026-12-29 (2) — Lucerna 1 se rozsvítí dotykem; hladina zpátky ve hře; oblast života u výkladu je táž lucerna
+
+- **Rozhodl:** owner 2026-12-29 (rozhodnutí): *„lucerna 1. rozsviti se dotykem“* (T-40) · pod kamenem *„by mel byt obecny vyznam run“*, dnešní věty patří sférám · (směr) *„hladina se mi libi asi nejvic“*, rub kamene *„nechal bych ho jako potencialni navrhr“* (T-39) · (směr) *„area of life mela byt lucerna 1“* (T-41).
+- **Mění (1):** hladina se vrací. Odraz je vidět jen na okamžik pádu a pak ho text překryje, takže se nečte jako obrácená runa.
+- **Výklady:** kameny dopadají podle tvaru výkladu, poslední a největší ten, který výklad nese; stejná data jako u myšlenky (`_THOUGHT_SOURCE`), žádný vlastní seznam vah.
+- **Hranice:** vše jen v náhledu, do karet V4 až po ownerově volbě. Na telefonu nezkoušeno.
+- Affected doc(s): `docs/nahledy/2026-12-28-prostredi-v4/README.md`, `docs/stav/CODE-tune.md`.

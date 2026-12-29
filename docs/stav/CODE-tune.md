@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-29 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-40
+**Poslední číslo otázky:** T-41
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -25,12 +25,12 @@
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
-- **T-39** (2026-12-29, náhled `prostredi-v4`, třetí kolo) Zrcadlo jako rub kamene?
-- **T-40** (2026-12-29, tamtéž) Lucerna rozsvícená dotykem, nebo kolečko?
+- **T-39** (2026-12-29, náhled `prostredi-v4`, čtvrté kolo) Zrcadlo: hladina, nebo rub kamene?
+- **T-41** (2026-12-29, tamtéž) Oblast života u výkladu: kruh s lucernou, kolečko, nebo dotyk?
 
 ## Zodpovězeno
+- (2026-12-29) T-40: „lucerna 1. rozsviti se dotykem“ (DECISIONS 2026-12-29 (2)).
 - (2026-12-29) T-37: „je dobra. pouzijem“ → postavené; T-38: „sql hotovo.“ → ověřené.
 - (2026-12-28) T-36: „kolekce 3. nejlepsi!“ a T-35: „10. chtel jsem ke cteni.“ → postavené (DECISIONS 2026-12-28 (7)).
 - (2026-12-28) T-33: „zapis to do backlogu“ → v BACKLOGu.
-- (2026-12-28) T-32: „taky nemuzu“ → drží je ESET, ověřeno.
 
