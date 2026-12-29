@@ -1106,8 +1106,39 @@ Můj pohled vznikl před otevřením rozhovoru s Gemini (https://share.gemini.go
 
 **Vlastní pohled:** ptát se, co se v obraze dělá, ne co je rozbité · hledat na pěti jevištích (H118; jeden seznam, H225), ne v pěti oblastech látky · i to, co je jen v hlavě · prázdné místo povoleno · sázka dvoustranně, jinak straší · co platí všude, je podklad Zrcadla.
 
-**Gemini:** shoda (první asociace; víc pohledů včetně myšlení; živí Zrcadlo a Lucernu 1; prověrka slabého obrazu). Lepší než můj návrh: pisatel čtení nedostane jednotlivá místa, jen to, co je jim společné, jinak je vypíše do čtení. Nepřebírám: jeho pět nových čoček (byl by to třetí seznam oblastí; jeviště jsou H118) a dvě citace pravidel (H20 a H21 říkají něco jiného). Správně: příklad s bolavým kolenem v §68 porušuje zábrany Kenazu (`kenaz.md` §11, H8). #215 i #165 jsou schválené (H238, H218).
+**Gemini:** shoda (první asociace; víc pohledů včetně myšlení; živí Zrcadlo a Lucernu 1; prověrka slabého obrazu). Lepší než můj návrh: pisatel čtení nedostane jednotlivá místa, jen to, co je jim společné, jinak je vypíše do čtení. Nepřebírám: jeho pět nových čoček (byl by to třetí seznam oblastí; jeviště jsou H118) a tvrzení, že dvě jeho citace pravidel nesedí, bylo chybné: H20 a H21 citoval přes řádky karty single *cage — solution* a *input taken literally* (opraveno §70). Správně: příklad s bolavým kolenem v §68 porušuje zábrany Kenazu (`kenaz.md` §11, H8). #215 i #165 jsou schválené (H238, H218).
 
 **Řádky k odsouhlasení (112 nahrazuje 111, 113):**
 112. *Under the image: before any sentence is written, look at what is done in the picture, not at what is broken. For each of the five stages (relationships · work and creating · direction and decisions · me and my habits · body and energy) say what in a life is the same move, also what happens only in the head; a stage may stay empty. Then say what the move gives and what it costs.*
 113. *The writer of a single reading gets the four sentence definitions, one or two lines of what the stages share, and three approved readings (#257, #215, #165); the stages themselves go to the Mirror and Lantern 1. Rules about the form of a sentence are checked after writing.*
+
+## 70. Tabulka Gemini návrhů po jednom (2026-12-29, H283)
+
+**Proč chyběla:** byla v rozhovoru, který jsem 12-28 četl (HQcA3TGw1rFH); vzal jsem z ní jen H218 a N30.
+
+| návrh | stav (ověřeno) | co s ním |
+|---|---|---|
+| H218 + N30 (obě půlky) | rozklad jen pro misku, řádek 🔶 | řádek 114 |
+| H234 kde se člověk pozná | kontrola `--check` chce řádek `Says:`; řádek karty 🔶 | řádek 115; slepému čtenáři `Says:` nedávat, navedlo by ho |
+| §6, 13 životních situací | 🔶, pisatel je nedostává | zásoba pro rozklady (beru hned), ne vstup pisatele |
+| H231 jak se to překládá do života | 🔶 | řádek 116 |
+| H20, H21 vstupy místo zákazů | 🔶; *věta 4 bez věcí z obrazu* odporuje ✅ H273 | řádek 117 bez té části |
+| H75–H101 lidská situace | 🔶 | řádek 118 |
+| test dvou scén | neprováděl se | součást řádku 114 |
+| N20 *so what?* | vyřazeno (H281, H99) | nepoužívat |
+| N21 švy, R-4 cena | slepý čtenář se na ně neptá | kontroluju před ukázáním čtení |
+| R-5 *A, or B?* | čtenář takovou otázku 12-28 pustil | přidáno do zkušební sady čtenáře |
+| H64 odhad, co model udělá | platí až pro psaní modelem | později |
+| §4 slova a sousedé | pisatel je nedostává | kontrola po napsání |
+| N6, H105, H212, H61, §9, §10, #54 | — | souhlas: počkají |
+
+**Zkouška na konvici (čtenář bez projektu, Claude, jeden běh, znění řádku 114):** všech pět jevišť vyplněno přirozeně, i to, co je jen v hlavě; druhá scéna ze stejného napětí vznikla (*the bus is pulling in, and the melody she is humming has no ending yet*); společná věta *Something still forming meets something that sets its own time* sedí na schválené Zrcadlo konvice (#165), které čtenář neviděl.
+
+**Konvice jako vzor:** zapsané #165 má ve větě 2 runu jako činitele (*Kenaz lights only the page*), proti H228. Vzor je znění z appky (*Two things can matter at once and still not fit into the same moment.*).
+
+**Řádky k odsouhlasení (114 nahrazuje 112):**
+114. *Under every image, before any sentence is written: what is done or happens in the picture, the same move in each of the five stages (relationships · work and creating · direction and decisions · me and my habits · body and energy), also what happens only in the head, and what it gives and what it costs; a stage may stay empty. The tension should also give a second, different scene. None of this is part of the reading.*
+115. *Before the four sentences, write one or two lines: what the reading says to the reader and where in a life they may recognise themselves. Each sentence is checked against it.*
+116. *Sentence 2 says how such a thing goes in a life, not what it is called: what a person does instead, what shows outside and what happens inside, or what it may cost (may, never will); no area of life and no retelling of the scene.*
+117. *Each sentence gets only its own input. Words are not forbidden, what should not be said is simply not given: no word for the emotion, and ✦ gets the tension without the things of the image.*
+118. *A human situation is not an image and does not replace sentence 1. It belongs to the Mirror, then to the Lantern and the sphere card; sentences 2 and 3 only rest on it.*

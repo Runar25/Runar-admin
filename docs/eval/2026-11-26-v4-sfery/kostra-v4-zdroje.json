@@ -3818,6 +3818,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H283": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-29; tabulka je z rozhovoru share.gemini.google/HQcA3TGw1rFH.",
+   "otazka": "Which Gemini suggestions he meant when he asked how they had been worked in.",
+   "vyklad": "The whole table of unused proposals for Kenaz is to be gone through and worked in, not only the note under the image.",
+   "vaha": "decision",
+   "jednorazove": "projito §70; řádky 114–118 a 113 čekají na jeho „platí“",
+   "puvod": {
+    "otisk": "7d80593c83e4",
+    "kde": [
+     "2026-12-29 10:04 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

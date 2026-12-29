@@ -3,9 +3,9 @@
  "session": "009e0353-0042-4269-aa26-9eb8b84a51d4",
  "lane": "CODE-v4",
  "citace": "jak jsi zapracoval gemini navrhy pro navrhy? uz jsem to rikal predtim ze je chci zapracovat. melo se to stat uz davno. takze chci vedet co stim chces udelat!?\n3. myslim si, ze je to pro pisatele slozity ukol on spis pravdepodobne fungije na tom co mu derava strecha pripomina a to je rida na penize. ale tezko si pod tim predstavi ze muze jit o mysleni cloveka, on to vidi jako mechanicke poskozeni a",
- "co": "Gemini návrhy, jak dávat zadání pisateli (rozklad pod obrazem, schválená čtení jako vzory, popis místo zákazů, zákazy do kontroly po napsání), se nedostaly do balíčku pisatele; byly jen zapsané a odsunuté za otázku 111.",
- "kde_bydlelo": "kostra-v4-historie.md H281; docs/eval/2026-12-19-jadro-cteni/README.md §67, §68; docs/stav/CODE-v4.md",
- "trida": "zapsáno-neukázáno",
- "zabrani": "Navrženo ownerovi (112, 113): po „platí“ budou rozklad pod obrazem a schválená čtení součástí balíčku zdroje.js, takže je pisatel dostane bez paměti session; chybí-li u obrazu rozklad, balíček ho hlásí jako chybějící zdroj.",
+ "co": "Tabulka Gemini návrhů pro Kenaz (H234, §6, H231, H20/H21, lidská situace, test dvou scén, kontroly) se nezapracovala: z rozhovoru HQcA3TGw1rFH jsem 12-28 vzal jen H218 a N30, zbytek jsem přešel.",
+ "kde_bydlelo": "rozhovor Gemini HQcA3TGw1rFH (přečtený 12-28); docs/eval/2026-12-19-jadro-cteni/README.md §68",
+ "trida": "ukázáno-přejito",
+ "zabrani": "Porovnání s Gemini se v labu zapisuje tabulkou po jednom návrhu se stavem a rozhodnutím (vzor §70), ne shrnutím „shoda / neshoda“, ze kterého vynechaný návrh nejde poznat. Stroj na to zatím není.",
  "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
 }
