@@ -479,13 +479,13 @@
     "K3"
    ],
    "hypoteza": "očekávám: formát drží 10/10 a „you“ se chybně objeví nejvýš v 1 · očekávám: věta 2 převezme slova ze vstupu a tvar vzorů · tuším: aspoň ve 3 z 10 řekne věta 2 pointu nahlas; celé očekávání je v sol/ocekavani.md (E1–E10)",
-   "stav": "připraveno",
+   "stav": "čeká na ownera",
    "slozka": "docs/eval/2026-12-19-jadro-cteni",
    "prompt": "lab (krátký systém; vstupy po větách podle řádků 115, 117, 121, 123, 127)",
    "n": "4 obrazy × 2 běhy se vzory + 2 bez vzorů = 10 volání",
-   "vysledek": "",
+   "vysledek": "tvar tří vět 10/10; věta 2 = přeformulovaný řádek ze vstupu 10/10; „you“ ve větě 4 2/10; věta 4 uzavřená nebo buď–anebo 7/10, „What“ 0/10; postava navíc u obrazů bez čtenáře; vzory beze vlivu; 0/10 prošlo všemi řádky (rozbor.md)",
    "owner": "2026-12-29: „ano, uprav kontrolu a zkus to na solu. max 10 cteni. chceme to jen vyzkouset.“",
-   "dalsi": "",
+   "dalsi": "owner: věty psát dopředu (V-131)",
    "souvisi": [
     "P05"
    ],

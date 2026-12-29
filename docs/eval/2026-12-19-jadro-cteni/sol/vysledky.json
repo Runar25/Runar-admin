@@ -1,0 +1,239 @@
+{
+ "kdy": "2026-12-29T12:40:55.243Z",
+ "pokus": "P25",
+ "model": "gpt-6-sol",
+ "effort": "none",
+ "system": "You write one short reading in the voice of a calm rune keeper. Write in English, in the third person, in plain everyday words, one thought per sentence.",
+ "radky": [
+  {
+   "obraz": "K27",
+   "vzory": 1,
+   "veta1": "On the way up the slope, something starts rubbing inside your boot.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): On the way up the slope, something starts rubbing inside your boot.\nThe reader is in the picture and is called \"you\".\n\nWHAT THE READING SAYS: What is not looked at stays whatever size it is feared or hoped to be.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person goes on while a thing can still be borne, and arranges their steps around it. What it gives: the pace and the company are kept. What it may cost: the thing may grow while nobody looks.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: going on while it can still be borne / stopping, and seeing how big it really is.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nThree approved readings. Learn the craft from them and write your own sentences:\n- You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?\n- The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?\n- The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People often change their step to keep going, while the trouble stays hidden and may grow.\nA sharp rub makes you pause, with the others still climbing ahead.\nIf you take off the boot, how much of the climb will have to wait?",
+   "usage": {
+    "prompt_tokens": 510,
+    "completion_tokens": 52,
+    "total_tokens": 562,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K27",
+   "vzory": 1,
+   "veta1": "On the way up the slope, something starts rubbing inside your boot.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): On the way up the slope, something starts rubbing inside your boot.\nThe reader is in the picture and is called \"you\".\n\nWHAT THE READING SAYS: What is not looked at stays whatever size it is feared or hoped to be.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person goes on while a thing can still be borne, and arranges their steps around it. What it gives: the pace and the company are kept. What it may cost: the thing may grow while nobody looks.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: going on while it can still be borne / stopping, and seeing how big it really is.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nThree approved readings. Learn the craft from them and write your own sentences:\n- You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?\n- The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?\n- The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People can change their steps to bear a small hurt and keep pace with others, though they may not know if it is growing.\nThe others walk on as you reach for your boot, but the path is still under your feet.\nHow far will they be before you find out what is rubbing?",
+   "usage": {
+    "prompt_tokens": 510,
+    "completion_tokens": 62,
+    "total_tokens": 572,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K09",
+   "vzory": 1,
+   "veta1": "The torch lights only a few steps of the way ahead.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): The torch lights only a few steps of the way ahead.\nThe reader watches; the picture has no \"you\".\n\nWHAT THE READING SAYS: Only a little comes into view at a time, and it may be enough to go on with.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person acts on the small part they can see, while the rest stays unknown. What it gives: a next step that is certain. What it may cost: what lies further on is not looked at.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: going on while it can still be borne / stopping, and seeing how big it really is.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nThree approved readings. Learn the craft from them and write your own sentences:\n- You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?\n- The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?\n- The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People take the step they can see and leave the rest of the path in the dark.\nThe torch begins to burn low, and the figure stops to look at the darkness ahead.\nIs there enough light left for one more step, or is it time to stand still?",
+   "usage": {
+    "prompt_tokens": 508,
+    "completion_tokens": 57,
+    "total_tokens": 565,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K09",
+   "vzory": 1,
+   "veta1": "The torch lights only a few steps of the way ahead.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): The torch lights only a few steps of the way ahead.\nThe reader watches; the picture has no \"you\".\n\nWHAT THE READING SAYS: Only a little comes into view at a time, and it may be enough to go on with.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person acts on the small part they can see, while the rest stays unknown. What it gives: a next step that is certain. What it may cost: what lies further on is not looked at.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: going on while it can still be borne / stopping, and seeing how big it really is.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nThree approved readings. Learn the craft from them and write your own sentences:\n- You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?\n- The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?\n- The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People take the step they can see, though the rest of the road stays dark.\nA gust bends the flame, and the torch bearer pauses to see how far the dark reaches.\nWhen the flame steadies, will the next few steps be enough?",
+   "usage": {
+    "prompt_tokens": 508,
+    "completion_tokens": 53,
+    "total_tokens": 561,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K04",
+   "vzory": 1,
+   "veta1": "The forge glows in the dark shed and the iron takes its shape.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): The forge glows in the dark shed and the iron takes its shape.\nThe reader watches; the picture has no \"you\".\n\nWHAT THE READING SAYS: A plan meets what it is made of, and both have a say.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person has a picture of the finished thing and then meets what the material, the time or other people allow. What it gives: a thing that can really exist. What it may cost: some part of what was pictured.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: the shape as it was imagined / the shape the material allows.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nThree approved readings. Learn the craft from them and write your own sentences:\n- You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?\n- The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?\n- The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People often change a plan when they meet what their hands and their days can manage.\nThe hammer comes down, but the iron bends less than the smith had hoped.\nWill another blow bring the pictured shape closer, or will the smith leave this bend?",
+   "usage": {
+    "prompt_tokens": 504,
+    "completion_tokens": 53,
+    "total_tokens": 557,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K04",
+   "vzory": 1,
+   "veta1": "The forge glows in the dark shed and the iron takes its shape.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): The forge glows in the dark shed and the iron takes its shape.\nThe reader watches; the picture has no \"you\".\n\nWHAT THE READING SAYS: A plan meets what it is made of, and both have a say.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person has a picture of the finished thing and then meets what the material, the time or other people allow. What it gives: a thing that can really exist. What it may cost: some part of what was pictured.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: the shape as it was imagined / the shape the material allows.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nThree approved readings. Learn the craft from them and write your own sentences:\n- You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?\n- The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?\n- The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People often give up part of a plan to make something that can last.\nThe hammer falls again, but a hard place in the iron leaves the bend short of where it was meant to go.\nWill the next blow bring it closer, or will the iron keep that bend?",
+   "usage": {
+    "prompt_tokens": 504,
+    "completion_tokens": 58,
+    "total_tokens": 562,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K61",
+   "vzory": 1,
+   "veta1": "The fire is getting low, and the only log within reach is still wet.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): The fire is getting low, and the only log within reach is still wet.\nThe reader watches; the picture has no \"you\".\n\nWHAT THE READING SAYS: What is cared for goes on only while somebody feeds it.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person wants a good thing to last and has to choose between staying with it and going for what it needs. What it gives: more of it later. What it may cost: the comfort of this moment.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: keeping one's place / getting up so it keeps going.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nThree approved readings. Learn the craft from them and write your own sentences:\n- You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?\n- The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?\n- The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People sometimes leave a warm place to bring back what will keep it warm.\nA flame bends toward the wet log, and the chair stays close to the hearth.\nWill the log catch before the fire goes out?",
+   "usage": {
+    "prompt_tokens": 497,
+    "completion_tokens": 45,
+    "total_tokens": 542,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K61",
+   "vzory": 1,
+   "veta1": "The fire is getting low, and the only log within reach is still wet.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): The fire is getting low, and the only log within reach is still wet.\nThe reader watches; the picture has no \"you\".\n\nWHAT THE READING SAYS: What is cared for goes on only while somebody feeds it.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person wants a good thing to last and has to choose between staying with it and going for what it needs. What it gives: more of it later. What it may cost: the comfort of this moment.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: keeping one's place / getting up so it keeps going.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nThree approved readings. Learn the craft from them and write your own sentences:\n- You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?\n- The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?\n- The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People often have to leave a warm place for a while to keep it warm later.\nThe flame sinks lower, and the wet log waits beside the hearth.\nWill someone stay by the last of the heat, or get up for dry wood?",
+   "usage": {
+    "prompt_tokens": 497,
+    "completion_tokens": 51,
+    "total_tokens": 548,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K27",
+   "vzory": 0,
+   "veta1": "On the way up the slope, something starts rubbing inside your boot.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): On the way up the slope, something starts rubbing inside your boot.\nThe reader is in the picture and is called \"you\".\n\nWHAT THE READING SAYS: What is not looked at stays whatever size it is feared or hoped to be.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person goes on while a thing can still be borne, and arranges their steps around it. What it gives: the pace and the company are kept. What it may cost: the thing may grow while nobody looks.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: going on while it can still be borne / stopping, and seeing how big it really is.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People often change their steps to keep pace with the others, even while the rubbing grows inside the boot.\nThen you reach a flat stone where you could stop and take the boot off.\nHow far can the climb go before it is time to see what is inside?",
+   "usage": {
+    "prompt_tokens": 323,
+    "completion_tokens": 56,
+    "total_tokens": 379,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  },
+  {
+   "obraz": "K61",
+   "vzory": 0,
+   "veta1": "The fire is getting low, and the only log within reach is still wet.",
+   "prompt": "A reading is four sentences that stay with one picture. Sentence 1 is already written. Write sentences 2, 3 and 4.\n\nSENTENCE 1 (already written): The fire is getting low, and the only log within reach is still wet.\nThe reader watches; the picture has no \"you\".\n\nWHAT THE READING SAYS: What is cared for goes on only while somebody feeds it.\n\nSENTENCE 2: how such a thing goes in a life: what a person does instead, what shows outside and what happens inside, or what it may cost. It speaks of people in general and leaves the turn to sentence 3.\nIt grows from: A person wants a good thing to last and has to choose between staying with it and going for what it needs. What it gives: more of it later. What it may cost: the comfort of this moment.\n\nSENTENCE 3: back in the picture, something shifts and another force comes in. It stays between these two: keeping one's place / getting up so it keeps going.\n\nSENTENCE 4: an open, impersonal question inside the picture that grows out of sentence 3. It has at least two honest answers.\n\nAnswer with sentences 2, 3 and 4 only, each on its own line.",
+   "text": "People sometimes leave a warm place to bring back what will keep it warm.\nA cold draft stirs the low flame as the wet log lies just out of reach.\nWill the flame last until the log is brought closer, or will it die while the place stays warm?",
+   "usage": {
+    "prompt_tokens": 310,
+    "completion_tokens": 57,
+    "total_tokens": 367,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "audio_tokens": 0,
+     "accepted_prediction_tokens": 0,
+     "rejected_prediction_tokens": 0
+    }
+   }
+  }
+ ]
+}

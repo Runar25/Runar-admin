@@ -1,0 +1,22 @@
+{
+ "cas": "2026-12-29 12:40:49",
+ "pokus": "P25",
+ "volani": 10,
+ "zamer": "rozhodne, jestli sol bez premysleni udrzi tvar a smysl vet 2-4: kdyz selze jen doslovnost, upravim vstupy, kdyz selze smysl, zive psani vet timto zadanim nejde",
+ "co_vola": "zkouska_sol.js",
+ "lane": "CODE-v4",
+ "session": "009e0353-0042-4269-aa26-9eb8b84a51d4",
+ "head": "ac8fbb5",
+ "prompt": "v5.60-kenaz-finished-readings",
+ "prikaz": "cd \"C:/Users/zkuku/Downloads/Runar-admin\"\nRUNAR_API_ANO=10 RUNAR_POKUS=P25 RUNAR_SLOVA_OK=\"leaves room je ve schvalenem cteni se lzici (vzor od ownera), jeho ozvenu prave sleduju\" RUNAR_API_ZAMER=\"rozhodne, jestli sol bez premysleni udrzi tvar a smysl vet 2-4: kdyz selze jen doslovnost, upravim vstupy, kdyz selze smysl, zive psani vet timto zadanim nejde\" node docs/eval/2026-12-19-jadro-cteni/sol/zkouska_sol.js",
+ "skripty": [
+  {
+   "cesta": "docs/eval/2026-12-19-jadro-cteni/sol/zkouska_sol.js",
+   "sha1": "b3fd76710b1d"
+  }
+ ],
+ "ulohy": {},
+ "slova_ok": "leaves room je ve schvalenem cteni se lzici (vzor od ownera), jeho ozvenu prave sleduju",
+ "zdroj_ok": "",
+ "_co": "Zapsal hlídač API (hooks/claude/runar-api-guard.py) při puštění volání. Výsledky leží tam, kam je skript uložil (úlohy / složka pokusu)."
+}

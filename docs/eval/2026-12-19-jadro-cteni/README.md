@@ -1205,3 +1205,7 @@ Owner: *„zkus to na solu. max 10 cteni.“* Sol 6 bez přemýšlení píše v�
 čteními jako vzorem, 2 bez nich. Zadání a skript: `sol/zkouska_sol.js`, očekávání sepsané před voláním: `sol/ocekavani.md` (E1–E10).
 Vstupy pod obrazem (záměr, co fáze sdílejí, co pohyb dává a stojí) jsou návrhy labu. První spuštění skončilo na prošlém klíči.
 Po novém klíči se pustí pod číslem P25 a ke každému řádku očekávání přibude, co vyšlo.
+
+**Výsledek (10 čtení, `sol/rozbor.md`):** věta 2 je přeformulovaný řádek „co fáze sdílejí“ (10/10), věta 4 z 7/10 uzavřená nebo buď–anebo,
+u obrazu bez čtenáře věta 3 dosadí postavu, vzorová čtení skoro nic nezměnila; žádné z 10 neprošlo všemi schválenými řádky. Doporučení:
+věty psát a schvalovat dopředu, živé psaní nepoužívat (čeká na ownera, V-131).

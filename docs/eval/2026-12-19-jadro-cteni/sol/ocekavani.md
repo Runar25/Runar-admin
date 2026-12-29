@@ -19,4 +19,4 @@ Owner: *„ty by jsi mel predpokladat jaky bude vystup.“* Zkouška: 10 čtení
 **Co rozhodne:** drží-li tvar (E1, E4, E5) a padne-li jen na doslovnost (E2, E7), stačí upravit vstupy. Propadne-li smysl (E10, rozpor
 věty 3 s obrazem), živé psaní vět tímto zadáním nejde.
 
-**Stav:** první spuštění 2026-12-29 skončilo na prošlém klíči (401), nevzniklo žádné čtení; očekávání platí beze změny.
+**Stav:** po novém klíči proběhlo 10 čtení; co vyšlo, je v `rozbor.md`.
