@@ -223,8 +223,8 @@ hlídal jen V2 cestu.
   drží ESET („Enhanced data protection“ pustí k profilům jen prohlížeč), další už nepřibývají, na disku je přes 390 GB volných. Postup, nevyzkoušený: v ESETu Advanced setup ›
   Protections › Browser protection › Browser protection allowlist přidat `C:\Windows\explorer.exe`, složky smazat v Průzkumníku a výjimku hned odebrat.
   ESET nevypínat, `node.exe` ani Python do výjimek nedávat. Popis: hlavička `scripts/utils/uklid_temp.py`.
-- [ ] **[tune] Prostředí pro V4 a návod v panelu z boku** (hlášení 50122d0b, 6944b32b): druhé kolo náhledu a pořadí stavby v `docs/nahledy/2026-12-28-prostredi-v4/README.md`,
-  owner vybral (DECISIONS 2026-12-29 (3) až (5)), zapsané i v kartách V4; staví se v appce spolu s V4.
+- [ ] **[tune] Rozhraní V4** (hlášení 50122d0b, 6944b32b): co je vybrané, co je návrh a co ještě nikdo nenakreslil, drží jen karta
+  `kostra/rozhrani-v4.md` (oddíl „Missing“); sem se seznam neopisuje. Staví se v appce spolu s V4.
 - [ ] **Poznámka u čtení v ostrém provozu** (SQL pustil owner 2026-12-29, práva ověřená z produkce): po prvním večerním nahrání appky zkontrolovat, že se u skutečného čtení uloží.
 - [ ] **[v4] Životní runa** (hlášení 591e88da, 4ee0272f, 2026-12-28): owner chce rozbor dnešního textu v appce (o čem mluví, z čeho vzniká) a co mu chybí, aby
   to byla celá runa zaměřená na životní runu; dnešní text se mu nezdá špatný. Souvisí s otevřenými body 65, 66 a 83 karty `zivotni-runa.md`.

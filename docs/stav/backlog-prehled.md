@@ -3,7 +3,7 @@
 Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede <lane>“, jinak první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.
 🟡 = bez data, nebo starší než 30 dní. Položku měň v BACKLOGu, tenhle soubor se přeskládá sám (pre-commit).
 
-**Celkem 95 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 46 · CODE-v4 13 · CODE-web 14 · Cowork 1 · — 6 · 🟡 17
+**Celkem 95 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 46 · CODE-v4 13 · CODE-web 14 · Cowork 1 · — 6 · 🟡 18
 
 ## Čeká na ownera (14)
 | lane | naposledy | dní | položka | oddíl | řádek |
@@ -50,6 +50,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | — | ? 🟡 | [tune] Úklid kódu appky, na uživatele bez vlivu: | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 218 |
+| CODE-tune | — | ? 🟡 | [tune] Rozhraní V4 | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 226 |
 | CODE-tune | 2026-11-19 | 40 🟡 | Odklady délky v scripts/verify_doc_length.js pro RUNAR_BACKLOG.md, RUNAR_DESIGN.md, RUNAR_EVAL_LOG.md, RUNA… | Délka živých doců (smoke ㉝, obnoveno potřetí 2026- | 1084 |
 | CODE-tune | 2026-12-06 | 23 | 5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1260 |
 | CODE-tune | 2026-12-08 | 21 | Ranní upozornění nepřišlo, po admin testu ano | Hlášení z appky 2026-12-11 (načtena 2026-12-11, CO | 1230 |
@@ -84,7 +85,6 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 8 | Menu — co přibude, až bude co ukázat (b026bd00, návrh 2026-10-28 schválen): | Hlášení z appky 2026-10-28 — účet a menu: návrh če | 1167 |
 | CODE-tune | 2026-12-21 | 8 | Hlas runy dne — doplněk k 5006ae34 | Hlášení z appky 2026-11-19 — co v tahu nezůstalo h | 1253 |
 | CODE-tune | 2026-12-26 | 3 | Deník runy dne — vlastní zápis | Tree — pozastavené signály + vrstva významu (konso | 286 |
-| CODE-tune | 2026-12-29 | 0 | [tune] Prostředí pro V4 a návod v panelu z boku | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 226 |
 
 ## CODE-v4 (13, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
