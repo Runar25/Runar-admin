@@ -4025,6 +4025,36 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H295": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-29.",
+   "otazka": "Does this order hold: nothing made up and good Icelandic, then the person finds themselves in it, then variety, then price?",
+   "vyklad": "Yes. Where these four get in each other's way, this order decides.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "126be4958258",
+    "kde": [
+     "2026-12-29 18:50 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H296": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-29.",
+   "otazka": "Is the first version of V4 without a question the person types after the reading?",
+   "vyklad": "Yes, definitely without it. In the first version the person only picks from prepared choices after the reading.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "fd32154240dd",
+    "kde": [
+     "2026-12-29 18:50 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

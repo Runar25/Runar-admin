@@ -40,6 +40,7 @@ with commits in the last 14 days that is neither on a card nor on the table · a
   sentence ✦. For **Standard and Premium** the thought turns into the **Mirror**: the Mirror stands in place of ✦, they never get both. Lantern 1 from Standard up ·
   Lantern 2 in Premium. So the Mirror must carry the thought of the reading itself; it is not a second layer added after ✦.
 <!-- /definice -->
+- **What weighs most** (H295): first nothing made up and good Icelandic, then that the person finds themselves in it, then variety, then price.
 - **Each part adds something new and goes deeper**, none repeats the previous one (H101), not even in other words. People carry heavy things inside and they cannot be seen on them: each must find them and take them off alone; we only shine a light and show a direction, without anxiety (H128). The goal is that people come back because they take something away from the app (H11).
 - **What we want to pass on** (H91): runes in today's clothes, which gently lead a person to look at ordinary life experience differently too. When the person asks how they should see it, that is the moment **to show them directions**. The first theme is an open cycle, that is
   a thing put off for later; more will follow. Whether it works, we are only finding out (H99). The image is only a form for making the reading more interesting and bringing Icelandic nature into it (H108).

@@ -9,7 +9,7 @@
 - **H250–H256:** nic od nuly; jádro pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). Hotová věta = prošla zkouškou proti definici (karta); jeho věta sama definice není; rozdíl od zapsaného napřed ohlásit.
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
-- **Teď (12-29, H290–H294):** čtení psané dopředu, ladí se pisatel tady, ne model. Další: napětí do tabulky obrazů v `kenaz.md` §7 (K04, K21, K62 navrhnout), pak jedno čtení na sféru. Živé věty 2–4 jsou pozdější cíl (H238).
+- **Teď (12-29, H290–H294):** čtení psané dopředu, ladí se pisatel tady, ne model. Další: napětí do tabulky obrazů v `kenaz.md` §7 (K04, K21, K62 navrhnout), pak jedno čtení na sféru. První V4 bez otázky psané po čtení (H296). Živé věty 2–4 jsou pozdější cíl (H238).
 - **Rekapitulace postupu (owner 12-28):** po každém bloku a po zhuštění si ji udělej sám: děláš to správně, jde to lépe, má se postup změnit?
 - **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; šest vět se do CLAUDE.md zapíše až po týdnu (DECISIONS 2026-12-25 (1)).
 - **Krok 1 běží od 2026-12-25** (CODE-tune, vypínač `hooks/claude/mene-textu.json`). Změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26`, výsledek a další krok předložit ownerovi. Cíle: naprava.md krok 1.
@@ -24,12 +24,13 @@
 - **Kenaz, dvě jeho hlášení z appky (bug_reports 322156bc, 1e9ecdd1, 12-22), přečíst celá před prací na Kenazu; nápady, ne rozhodnutí:** smí Kenaz nést drobné dráždění, které neřešené narůstá? · konvice = symbol naléhavosti, do kterého si člověk dosadí své; 4. věta by mohla mluvit o volání naléhavosti proti dokončení myšlenky (on: surový návrh).
 
 ## Otázky ownerovi
-- **Čeká** (12-29): V-132 pořadí důležitého; V-136 první V4 bez otázky psané po čtení (V-134, V-135 zanikly). 98, 99, 101, 106 v úklidu.
+- **Čeká:** nic nového; 98, 99, 101, 106 v úklidu.
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - CODE-read 2026-12-27 své návrhy stáhl (štítky výroků, pohled na staré zprávy): neprovádět. Bod 5 Zrcadla („what it adds“) je v kartě nepotvrzený, patří do cesty Zrcadla tady.
 - **V-49** (12-26) Má mít i ✦ každé čtení vlastní?
 
 ## Zodpovězeno
+- (12-29) V-132 *„plati“* → H295; V-136 *„urcite nedavat“* → H296.
 - (12-25) V-42 *„ano, platí“* → H246.
 - (12-24) V-40 odpadá (H245: nové téma, nová konverzace); V-41 *„Ano, platí“* → H245, nahradilo R-45, R-48.
 - (12-23) V-38, V-39 staženo.
