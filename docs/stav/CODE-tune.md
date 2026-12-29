@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-29 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-42
+**Poslední číslo otázky:** T-43
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -26,11 +26,10 @@
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
-- **T-42** (2026-12-29, náhled `prostredi-v4`, část 2) Význam runy u výkladu: ťuknutý kámen vystoupí doprostřed a ostatní zmizí?
+- **T-43** (2026-12-29, náhled `prostredi-v4`, část 3) Mají být pod oblastí života tři až čtyři slova jen ke čtení, ne k dalšímu výběru?
 
 ## Zodpovězeno
-- (2026-12-29) T-39 „rub kamen vyhrava“, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3)).
+- (2026-12-29) T-42 „vypada to dobre“; T-39 rub kamene, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3), (4)).
 - (2026-12-29) T-37: „je dobra. pouzijem“ → postavené; T-38: „sql hotovo.“ → ověřené.
 - (2026-12-28) T-36: „kolekce 3. nejlepsi!“ a T-35: „10. chtel jsem ke cteni.“ → postavené (DECISIONS 2026-12-28 (7)).
-- (2026-12-28) T-33: „zapis to do backlogu“ → v BACKLOGu.
 
