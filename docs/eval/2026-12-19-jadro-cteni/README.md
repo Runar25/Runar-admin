@@ -1227,3 +1227,26 @@ Napětí obrazů: kód (`SFERY_VETY`) ho u obrazu zná, tabulka obrazů v `kenaz
 nedostane; kovárna K04, hrnek K21 a poslední dřevo K62 napětí nemají, 3.3e u mokrého polena čeká na schválení.
 Pojistka, tři různá měření: 40 ze 124 ownerových odpovědí od 25. 9.; 28/30 v labu na dvou tehdy nejhorších nápovědách;
 25 z 56 anglických odpovědí od 10. 10. (jednodušší vzor než `pojistka.js`).
+
+## 78. Napětí u obrazů Kenazu: moje přiřazení proti slepému čtenáři (2026-12-29)
+
+**Záměr:** ověřit, které napětí z hesla (oddíl 3) obraz ukazuje **sám**. **Slepý čtenář:** subagent bez repa a bez mého přiřazení; dostal devět napětí
+pod písmeny a dvanáct anglických vět obrazů; směl odpovědět „none“. Žádné placené volání. Jeden čtenář, jedno kolo.
+
+| obraz | napětí v kódu (`SFERY_VETY`) | já před čtenářem | slepý čtenář (obraz sám) | zapsáno 🔶 |
+|---|---|---|---|---|
+| K27 bota dře | 3.1a | obě strany | 3.1a, obě strany | 3.1a · both |
+| K29 kámen v botě | 3.1a | obě strany | 3.1a, jedna strana | 3.1a · one side |
+| K21 prasklina | žádné | 3.1a | nic | 3.1a · none (přinese další věta) |
+| K09 pochodeň | 3.1b | nic | nic | 3.1b · none |
+| K04 výheň | — | nic | nic | none |
+| K49 lžíce | 3.2b | napůl | 3.2a (druhá možnost 3.2b), jedna strana | 3.2b · one side (rozhodne suk ve 3. větě) |
+| K51 tužka | 3.2a | napůl | nic | 3.2a · none |
+| K72 konvice | 3.3c | obě strany | 3.3c, obě strany | 3.3c · both |
+| K64 oheň na pláži | 3.3b | obě strany | 3.3b, jedna strana | 3.3b · one side |
+| K62 poslední dřevo | žádné | 3.3b | nic | none |
+| K61 mokré poleno | 3.3e | obě strany | 3.3e, obě strany | 3.3e · both |
+| K68 dvě svíčky | 3.3d | napůl | 3.3d, jedna strana | 3.3d · one side |
+
+**Nález:** sám obraz drží obě strany jen u 3.1a (K27), 3.3c (K72) a 3.3e (K61); K84 (miska) čtenář nedostal. U 3.1b, 3.2a a 3.2b druhou stranu vždy
+nese až další věta. **Hranice:** to není vada sama o sobě (schválené čtení o lžíci to tak má); říká to pisateli, co musí 3. věta dodat.

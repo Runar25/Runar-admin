@@ -110,7 +110,9 @@ function obrazy(hesloText) {
   const o = hesloText.split(/\n(?=## )/).find((x) => /^## 7\. Images/.test(x));
   if (!o) return [];
   return o.split('\n').filter((r) => /^\|\s*K\d+\s*\|/.test(r)).map((r) => r.split('|').map((x) => x.trim()))
-    .filter((c) => (c[4] || '').startsWith('S') && (c[6] || '').startsWith('✅')).map((c) => '- ' + c[1] + ' · sphere ' + c[4] + ' · ' + c[2]);
+    .filter((c) => (c[4] || '').startsWith('S') && (c[6] || '').startsWith('✅'))
+    // 2026-12-29: sloupec „tension“ (poslední, c[10]) jde do balíčku jen schválený (✅) — návrh 🔶 není zdroj.
+    .map((c) => '- ' + c[1] + ' · sphere ' + c[4] + ((c[10] || '').startsWith('✅') ? ' · tension ' + c[10].slice(1).trim() : '') + ' · ' + c[2]);
 }
 
 // ---------- záznam pokusů runy ----------
@@ -352,6 +354,8 @@ function test() {
   { const J = JSON.stringify({ rules: [['A1', 'all'], ['A2', 'single reading'], ['A3', 'lantern'], ['A4', 'image']].map(([id, a]) => ({ id, applies_to: [a], rule: 'r', understanding: 'u' })) });
     const ma = (d) => (pravidla(J, d).match(/A\d/g) || []).join(' ');
     chk('15b. pravidla podle druhu: společná + vlastní, cizí ne', ma('single') === 'A1 A2' && ma('lantern') === 'A1 A3' && ma('image') === 'A1 A4' && ma('mirror') === 'A1'); }
+  { const O = '## 7. Images\n| K1 | Ice closes the well. | x | S1 | nature | ✅ H1 | o | u | l | ✅ 3.1a · both |\n| K3 | Snow. | x | S1 | nature | ✅ H1 | o | u | l | 🔶 3.2a · none |\n';
+    const v = obrazy(O).join('\n'); chk('29. napětí u obrazu: schválené (✅) jde do balíčku, návrh (🔶) ne', /K1 · sphere S1 · tension 3\.1a · both · Ice/.test(v) && /K3 · sphere S1 · Snow/.test(v)); }
   chk('15. --nove: cizí věta nemá vysokou shodu', (nove('A dog chases a red ball across the garden.', 'Isa', io())[0] || { skore: 0 }).skore < 0.4);
   { const s1 = balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'scene' });
     const s2 = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.zkouseno.md': SOUB['docs/runy/isa.zkouseno.md'] + '| 2 | single · Isa · scene · v1 | ❌ H9 | x |\n' }), { cast: 'scene' });
