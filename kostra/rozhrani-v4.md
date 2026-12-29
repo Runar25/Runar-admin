@@ -1,0 +1,63 @@
+# Card: the V4 interface — screens, order, look
+
+**State:** MOVING · **Kept by:** CODE-tune (builds it) · **This card alone owns:** how the screens of V4 look and follow each other, what is picked, what is kept in reserve and what is missing.
+**Look at it here:** `docs/nahledy/2026-12-28-prostredi-v4.html` (live phones; part 4 = the whole way from the draw to the journal). How each screen came about,
+with the owner's words: `docs/nahledy/2026-12-28-prostredi-v4/README.md`. What the texts on the screens must do: the cards in `docs/eval/2026-11-26-v4-sfery/kostra-v4/`.
+Icelandic version: `kostra/rozhrani-v4.is.md` (filled after the owner approves EN).
+
+Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not picked · ❓ nobody has designed it. **D** = `RUNAR_DECISIONS.md` or its archive · **H** = the register.
+**Nothing below is in the app** except the guide panel. None of it has been tried on a real phone.
+
+## The way through one rune
+| step | what is on the screen | state | source |
+|---|---|---|---|
+| 1 Draw | no form: 25 stones and LET THE RUNES DECIDE; above them two words to tap (what is drawn, for whom) and HOW IT WORKS | ✅ no form · 🔶 layout | H103, H292 · preview |
+| 2 Ways of the rune | the stone, below it the names of its ways (spheres), one sentence under each, LET RÚNAR CHOOSE; *read before* at a way already read | ✅ arrangement · 🔶 look of the rows, sentences | H10, H124 · preview round 2 |
+| 2 — tap on the stone | the stone moves aside and the general words of the rune appear beside it; stone and words are one group in the middle, the words never taller than the stone; it closes by the stone, the name with ×, the small line under it, or ‹ BACK | ✅ | D 2026-12-29 (2), (3), (4) |
+| 3 Reading | small stone, name of the rune, name of the way, four sentences, upright candle | ✅ | preview round 2 |
+| 3 — end of it | Rune Seeker: the thought ✦ and it ends here · Rune Walker and Rune Wanderer: the button TURN THE STONE OVER instead | ✅ who gets what · 🔶 button | H183, H188 |
+| 4 Mirror | the small stone grows, turns over and comes closer until it fills the width; the text stands on its back. Only the outline of the stone, inside it the background of the screen | ✅ | D 2026-12-29 (3), (4), (5) |
+| 5 Lantern 1 | a screen of its own: a circle with the lantern in the middle, five areas of life around it, the middle = the whole image; a tap moves the light there and the text lights up under the circle | ✅ | D 2026-12-29 (1), (3) |
+| 5 — words under an area | three or four words of what can belong there, only to be read | ✅ form · words not written | H289, H291 |
+| 6 Lantern 2 | Rune Wanderer only, on the same screen under Lantern 1, after one more tap | ✅ who · 🔶 place | H188 · preview |
+| 7 Note and journal | *What stayed with you* and KEEP IT IN THE JOURNAL | 🔶 | card `navrat.md` |
+
+## What differs in a spread
+| step | what is on the screen | state | source |
+|---|---|---|---|
+| before the draw | the same circle as Lantern 1 asks for the area of life, once; the middle = the whole spread, so there is nothing to skip | ✅ | H227 · D 2026-12-29 (3), (4) |
+| reading | the shape of the spread on top; the name of each rune above its part, not in the sentence | 🔶 | H237 · preview |
+| tap on a stone | the same scene as with one rune: it steps out of the shape into the middle, the others fade, under it its name and place | ✅ | D 2026-12-29 (4) |
+| Mirror | only the stone that carries the spread turns over (`_THOUGHT_SOURCE` in `v2/runar-character.js`) | 🔶 which stone | preview round 4 |
+| Lantern 1 | does not ask again, it shines straight into the area chosen before the draw | ✅ | H227 |
+
+## Valid on every screen
+| what | rule | state | source |
+|---|---|---|---|
+| basis | V4 keeps today's look of the app: type, gold, stones, buttons, ‹ BACK in the bar, *Aa*, moving sideways between screens. It changes the way through a reading, not the look | 🔶 | D 2026-12-26 (4), (5) · D 2026-12-27 (2), (7) |
+| guide | one panel from the side with HOW IT WORKS and BEFORE WE BEGIN, in pages. Built. Four of its ten sentences speak about the form and go together with it | ✅ | D 2026-12-29 (1) |
+| gone in V4 | the form before a reading with THE SITUATION · the question typed after a reading (Ask) | ✅ | H103, H292, H296 |
+| tree of life | not in the app now; it may come back one day (74), so no screen here counts on it | ✅ | D 2026-12-26 (1) |
+| not in the first version | emotion before the draw; it comes after all 25 runes | ✅ | H213 |
+
+## Kept in reserve
+| what | instead of |
+|---|---|
+| water surface: the stones fall in and the text rises · the first back of the stone, with the inner frame | Mirror |
+| small wheel of names turned by a finger | circle of the Lantern |
+| variant C of a spread read aloud: only the rune being read, large, with its place and text (`docs/nahledy/2026-12-17-vyklad-hlas-tvar.html`, D 2026-12-19 (1)) | today's variant D |
+
+## Missing
+| # | what | who decides or writes |
+|---|---|---|
+| 1 | ❓ **screens nobody has drawn for V4:** rune of the day and the tap from it straight into its reading (H68) · life rune · Collection with the ways of a rune · journal with the Mirror and the Lantern | design: CODE-tune; content: their V4 cards |
+| 2 | ❓ Blank, which has no ways (70) · reading for someone else (71) · visitor without an account (73) | owner |
+| 3 | ❓ which parts are read aloud, so where the candle stands (72) | owner |
+| 4 | ❓ whether the app keeps the Mirror and the Lantern by itself or only after a tap; the preview shows a button, the card `navrat.md` proposes a mark *save* | owner |
+| 5 | ❓ Mirror longer than about 41 words or with the largest *Aa*: a limit, or a stone that grows with the text | CODE-tune when building |
+| 6 | ❓ computer screen and Icelandic labels: the preview is a phone in English | CODE-tune |
+| 7 | texts: Lantern 1 for the areas, words under the areas, sentences under the ways of the other runes, all spreads | CODE-v4 |
+
+## Order of building
+Behind a switch for admin only, first Kenaz (the only rune with approved ways). Today's form stays for everyone until the other runes have their texts,
+otherwise their readings lose the input they are written from. Spreads last (H6, H26).
