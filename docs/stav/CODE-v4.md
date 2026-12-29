@@ -12,7 +12,7 @@
 - **Teď (12-29, §69, H282):** čeká 112 a 113. Po „platí“: řádek do karty sfér (místo 🔶 části *subtext*) + `ano.py`; do balíčku pisatele (`zdroje.js`) společné řádky z rozkladu a čtení #257, #215, #165; pravidla tvaru vět do kontroly po napsání; zkouška čistého pisatele na misce a konvici, pak celý Kenaz (N30). Každé čtení: `Says:`, věty, kontrola proti definicím. Nová konverzace.
 - **Rekapitulace postupu (owner 12-28):** po každém bloku a po zhuštění si ji udělej sám: děláš to správně, jde to lépe, má se postup změnit?
 - **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; šest vět se do CLAUDE.md zapíše až po týdnu (DECISIONS 2026-12-25 (1)).
-- **Krok 1 běží od 2026-12-25** (CODE-tune, vypínač `hooks/claude/mene-textu.json`). Změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26` (25. 12. je smíšený den), výsledek a další krok předložit ownerovi. Cíle: naprava.md krok 1.
+- **Krok 1 běží od 2026-12-25** (CODE-tune, vypínač `hooks/claude/mene-textu.json`). Změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26`, výsledek a další krok předložit ownerovi. Cíle: naprava.md krok 1.
 - Karty: 74 řádků bez jeho slov je 🔶 proposal (commit 93e8993), 82 z jeho slov zůstává ✅ do svého tématu.
 - **Owner stop (12-23): žádná jiná čtení ani zkoušky** do té zkoušky.
 - Týdenní měření změny z 20. 12. (kontrola systému, oddíl 8.3) je na 27. 12.
