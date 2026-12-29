@@ -114,6 +114,16 @@ function _pendAdd(key, item) {
 }
 function _pendRemove(key, id) { _pendSet(key, _pendGet(key).filter(function (x) { return x.id !== id; })); }
 
+// Server položku odmítl kvůli podpisu (2026-12-29). Bez podpisu (z doby před 2026-12-26) ji nevezme nikdy; s podpisem ji zahodí až páté
+// odmítnutí, protože jedno může být chyba serveru. Do té doby se posílala při každém startu navždy a na staré adrese bránila přesměrování.
+var PEND_ODMITNUTI = 5;
+function _pendOdmitnuto(key, id) {
+  var a = _pendGet(key), x = a.find(function (y) { return y.id === id; });
+  if (!x) return;
+  x.odmitnuto = (x.odmitnuto || 0) + 1;
+  if (!x.podpis || x.odmitnuto >= PEND_ODMITNUTI) _pendRemove(key, id); else _pendSet(key, a);
+}
+
 // Re-send anything the server never confirmed. Readings first (so an Ask can attach to its parent
 // row), then Asks. Idempotent server-side; a still-failing item just stays queued for next time.
 var _flushing = false;
@@ -129,6 +139,7 @@ async function _flushPending() {
       var meta = Object.assign({}, r.journal, { model_text: r.model_text, podpis: r.podpis });   // podpis serveru: resave bere jen text, který sám napsal (2026-12-26)
       var res = await callProxy('', '', 0, false, 0, meta, 'resave');
       if (res && !res.error && res.saved) _pendRemove('pendingReadings', r.id);
+      else if (res && res.error === 'unsigned') _pendOdmitnuto('pendingReadings', r.id);
     }
     var asks = _pendGet('pendingAsks').filter(_mine);
     for (var j = 0; j < asks.length; j++) {
@@ -136,6 +147,7 @@ async function _flushPending() {
       var meta2 = { kind: 'ask', reading_id: a.reading_id, ask_entry_id: a.id, question: a.question, answer: a.answer, model_text: a.model_text, podpis: a.podpis };
       var res2 = await callProxy('', '', 0, false, 0, meta2, 'resave');
       if (res2 && !res2.error && res2.saved) _pendRemove('pendingAsks', a.id);
+      else if (res2 && res2.error === 'unsigned') _pendOdmitnuto('pendingAsks', a.id);
     }
   } catch (e) { console.warn('_flushPending:', e && e.message); }
   _flushing = false;

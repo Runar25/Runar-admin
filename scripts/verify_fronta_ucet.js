@@ -56,6 +56,21 @@ const ok = (c, m) => { console.log((c ? '  ok    ' : '  FAIL  ') + m); if (!c) f
   await run('_flushPending()');
   ok(run('__posl.length') === 1, 'položka bez účtu (z doby před opravou) jde jako dřív');
 
+  // ── Server položku odmítl kvůli podpisu (2026-12-29): bez podpisu pryč hned, s podpisem až po pátém odmítnutí, výpadek nezahodí nic ──
+  run('currentUser = { id: "A" }; var __puvodni = callProxy; var __chyba = "unsigned"; callProxy = async function () { return { error: __chyba, status: 403 }; };');
+  store.pendingReadings = JSON.stringify([{ id: 'bez', uid: 'A', journal: { id: 'bez' }, model_text: 'x' }, { id: 's', uid: 'A', journal: { id: 's' }, model_text: 'x', podpis: 'p' }]);
+  store.pendingAsks = JSON.stringify([{ id: 'qs', uid: 'A', reading_id: 's', podpis: 'p' }]);
+  const kolik = () => fronta('pendingReadings').map((x) => x.id).join() + '|' + fronta('pendingAsks').map((x) => x.id).join();
+  await run('_flushPending()');
+  ok(kolik() === 's|qs', 'odmítnutí: položka bez podpisu odejde z fronty, podepsaná zůstane — ' + kolik());
+  run('__chyba = "server_error"'); for (let i = 0; i < 8; i++) await run('_flushPending()');
+  ok(kolik() === 's|qs', 'výpadek serveru nezahodí nic — ' + kolik());
+  run('__chyba = "unsigned"'); for (let i = 0; i < 3; i++) await run('_flushPending()');
+  ok(kolik() === 's|qs', 'po čtvrtém odmítnutí podepsaná položka ještě čeká — ' + kolik());
+  await run('_flushPending()');
+  ok(kolik() === '|', 'páté odmítnutí ji zahodí, fronta je prázdná — ' + kolik());
+  run('callProxy = __puvodni;');
+
   // ── Odpověď serveru se cestou ztratila (2026-12-29) ─────────────────────────────────────────────────────────────────────
   // Telefon přepne jinam, spojení spadne, server ale čtení dokončí, strhne a uloží. Skutečné callProxy (runar-app.js) tu dostane síť, která
   // spadne, a databázi, kde se text objeví až po chvíli; hodiny jsou falešné. Měří se, co appka vrátí obrazovce a jak dlouho člověk čeká.

@@ -694,6 +694,8 @@ PRIPADY = [
  ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'pol.find((p) => p?.request_id === req)', 'pol[0]'),
  ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'if (!r.ok) {', 'if (false) {'),
  ('chyti', 'verify_fronta_ucet.js', 'v2/runar-app.js', 'replace', "if (_odeslano && mode !== 'resave') {", 'if (false) {'),
+ ('chyti', 'verify_fronta_ucet.js', 'v2/runar-utils.js', 'replace', 'if (!x.podpis || x.odmitnuto >= PEND_ODMITNUTI)', 'if (false)'),   # odmítnutá položka se posílá navždy
+ ('chyti', 'verify_fronta_ucet.js', 'v2/runar-utils.js', 'replace', "else if (res && res.error === 'unsigned')", 'else if (res && res.error)'),   # výpadek zahodí neuložené čtení
  ('chyti', 'verify_fronta_ucet.js', 'v2/runar-app.js', 'replace', ".eq('id', id).eq('user_id', uid).maybeSingle();", ".eq('id', id).maybeSingle();"),
  ('chyti', 'verify_fronta_ucet.js', 'v2/runar-app.js', 'replace', 'return x && x.id === journal.ask_entry_id;', 'return x;'),
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', 'if ((s.data || []).length < _J_STRANKA) return', 'if (true) return'),

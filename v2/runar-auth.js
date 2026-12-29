@@ -57,6 +57,7 @@ async function confirmDeleteAccount() {
   } catch (e) {
     confirmBtn.disabled    = false;
     confirmBtn.textContent = t('delete_btn');
+    if (typeof runarZaznam === 'function') runarZaznam('delete account failed: ' + ((e && e.message) || ''));   // žádost o smazání se nesmí ztratit potichu (2026-12-29)
     console.error('delete account failed:', e && e.message);   // technický text patří do konzole, ne člověku (§10)
     errEl.textContent      = t('err_generic');
     errEl.style.display    = 'block';

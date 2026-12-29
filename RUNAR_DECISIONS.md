@@ -148,6 +148,7 @@
 - **Rozhodl:** owner 2026-12-29 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
 - **Co:** odpověď Asku nebo hlas, které dorazí až po START OVER a dalším tahu, se do nového čtení nedostanou; uložené jsou u svého čtení v deníku. START OVER ve chvíli, kdy se čtení píše, ho jen odloží jako ‹ BACK a po dopsání se ukáže.
 - **Proč:** stará odpověď se vypsala do nového čtení a sebrala mu otázku, starý hlas mu sebral tlačítko; zaplacené čtení po START OVER zmizelo z obrazovky.
+- **Dál:** neuložené čtení, které server odmítne kvůli podpisu, se neposílá navždy (bez podpisu pryč hned, s podpisem po pátém odmítnutí; výpadek nezahodí nic). Když selže žádost o smazání účtu, jde záznam do `ops_events`.
 - **Hranice:** odpověď Asku ke čtení pro někoho jiného se neukládá, po START OVER je pryč.
-- **Nosič:** `verify_hlas_appka.js` (I) + útoky v `protipriklady.py`.
+- **Nosič:** `verify_hlas_appka.js` (I), `verify_fronta_ucet.js` + útoky v `protipriklady.py`.
 - Affected doc(s): žádný (kód a kontroly).
