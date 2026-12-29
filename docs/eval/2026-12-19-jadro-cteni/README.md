@@ -1217,3 +1217,13 @@ toho, co je důležité (V-132), a zkouška živé odpovědi nad hotovým čten�
 
 Z dat appky od 2026-10-10: pojistka („does not say“, „leaves room“, „not a promise“) stojí ve 25 z 56 anglických odpovědí sol na otázku nad
 čtením (`najdi_cteni.js`, bez volání). Schválené čtení se lžící má samo *„leave room“*, pro zkoušku proto mísa.
+
+## 77. Živá odpověď nad hotovým čtením: druhý pohled ověřený v souborech (2026-12-29)
+
+Gemini radí psát odpovědi na naše otázky dopředu a živý model nechat jen vlastní otázce. Ověřeno: Lucerna 1 a 2 jsou
+jako hotové texty rozhodnuté od 2026-12-20 (H216); §76 to přehlédl. Proti H290 (statické doplněné živým) zbývá jedna
+otázka: je vlastní otázka už v první verzi (H123 ji dává na později)? Appka ji dnes má jako volné pole.
+Napětí obrazů: kód (`SFERY_VETY`) ho u obrazu zná, tabulka obrazů v `kenaz.md` §7 sloupec nemá, takže ho balíček pisatele
+nedostane; kovárna K04, hrnek K21 a poslední dřevo K62 napětí nemají, 3.3e u mokrého polena čeká na schválení.
+Pojistka, tři různá měření: 40 ze 124 ownerových odpovědí od 25. 9.; 28/30 v labu na dvou tehdy nejhorších nápovědách;
+25 z 56 anglických odpovědí od 10. 10. (jednodušší vzor než `pojistka.js`).
