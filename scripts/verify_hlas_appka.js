@@ -161,6 +161,28 @@ const srv = http.createServer((req, res) => {
   ok('(G) jazyk se během tvorby výkladu nepřepne, až po něm, a appka to řekne', g && g.behem === 'en' && g.hlaska && g.po === 'is', JSON.stringify(g));
   ok('(G) výklad je uložený pod jazykem, ve kterém vznikl, a hlas patří k němu', g && g.klice === 'en' && g.id === g.cekane, JSON.stringify(g));
 
+  // (I) START OVER a nové čtení, zatímco se čeká na Ask nebo na hlas: nic z prvního čtení se do druhého nedostane (2026-12-29)
+  const i = await ev(`(async () => {
+    const ceka = (ms) => new Promise((r) => setTimeout(r, ms)), runa = async (jm) => { _spreadMode = 'single'; readerRune = RUNES.find((r) => r.n === jm); await readRune(); };
+    showAppTab('reading'); lang = 'en'; _readingMode = 'mine'; userTier = 'premium'; await runa('Fehu');
+    const puv = callProxy, pend = [], puvPend = _pendAdd; _pendAdd = (k, x) => { pend.push([k, x.reading_id]); }; const prvni = _rtNyni().id;
+    const puvSouhlas = _needsQuestionConsent; _needsQuestionConsent = () => false;
+    callProxy = async function (s, p, t2, u, c, meta, mode) { if (mode !== 'ask') return puv.apply(null, arguments); await ceka(400); return { text: 'Stará odpověď.' }; };
+    document.getElementById('ask-input').value = 'Why?'; const a = askRunar(); resetReader(); await runa('Uruz'); await a;
+    const v = { askCount: _askCount, stara: document.getElementById('ask-runar').textContent.includes('Stará odpověď'), pend: JSON.stringify(pend), cekane: JSON.stringify([['pendingAsks', prvni]]), nove: _rtNyni().id !== prvni };
+    _pendAdd = puvPend; callProxy = puv; _needsQuestionConsent = puvSouhlas;
+    const f = window.fetch; window.fetch = async (u, o) => { if (String(u) === EL_PROXY) await ceka(400); return f(u, o); };
+    const h2 = generateVoice(); resetReader(); await runa('Jera'); await h2; window.fetch = f;
+    const b = document.getElementById('btn-generate-voice'); v.hlasDalsi = !b.disabled && b.textContent.trim() === t('voice_btn').trim(); v.prehravac = document.getElementById('audio-player').classList.contains('visible');
+    callProxy = async function () { await ceka(300); return puv.apply(null, arguments); }; readerRune = RUNES.find((r) => r.n === 'Isa');
+    const c = readRune(); await ceka(60); resetReader(); v.formular = document.getElementById('reader-output').style.display === 'none'; await c; callProxy = puv;
+    v.vratilo = document.getElementById('reader-output').style.display !== 'none' && !!_rtNyni().short; return v;
+  })()`);
+  ok('(I) odpověď Asku po START OVER nejde do dalšího čtení a nesebere mu otázku', i && i.nove && !i.stara && i.askCount === 0, JSON.stringify(i));
+  ok('(I) neuložená odpověď se doručí ke svému čtení', i && i.pend === i.cekane, JSON.stringify(i));
+  ok('(I) hlas po START OVER nehraje v dalším čtení a nesebere mu tlačítko', i && i.hlasDalsi && !i.prehravac, JSON.stringify(i));
+  ok('(I) START OVER, když se čtení píše: zaplacené čtení se po dopsání ukáže', i && i.formular && i.vratilo, JSON.stringify(i));
+
   ok('(E) deník: tlačítko hlasu u single i výkladu, u zakládacích Noren ne', e && e.tl && e.tl[0] && e.tl[1] && !e.tl[2], JSON.stringify(e && e.tl));
   ok('(E) deník: ťuknutí pošle id otevřeného čtení a jeho jazyk', e && e.body && e.body.reading_id === 'j-spread' && e.body.lang === 'is', JSON.stringify(e && e.body));
   ok('(E) deník: uložený hlas se pustí (přehrávač, tlačítko „promluvil“)', e && e.prehravac && String(e.btn).trim() === String(done).trim(), JSON.stringify(e));

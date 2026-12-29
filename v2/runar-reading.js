@@ -1375,8 +1375,11 @@ async function askRunar() {
   // only then, so it is the single gate (never re-check the save conditions here: that is how
   // 'someone' readings silently lost their Ask). Identical for mine + someone.
   var _askEntryId = _uuid();
-  var _askJournal = (currentUser && _lastReadingId)
-    ? { kind: 'ask', reading_id: _lastReadingId, ask_entry_id: _askEntryId, question: q } : null;
+  // Odpověď patří čtení, u kterého otázka padla (2026-12-29). Každé nové čtení má nové readerTexts; do té doby se odpověď, která dorazila až
+  // po START OVER a dalším tahu, vypsala do nového čtení a sebrala mu otázku. Uložená je u svého čtení v deníku.
+  var _texty = readerTexts, _askCteni = _lastReadingId;
+  var _askJournal = (currentUser && _askCteni)
+    ? { kind: 'ask', reading_id: _askCteni, ask_entry_id: _askEntryId, question: q } : null;
   // mode 'ask' = not a cast: it must not draw down the monthly cap (see claude-proxy).
   // Strop odpovědi = RUNAR_MODES.ask.max_tokens (config, §10; historie stropu stojí tam). Do 2026-10-12 tu stál natvrdo
   // a komentář sliboval strop podle jazyka — byl jeden pro oba.
@@ -1385,7 +1388,9 @@ async function askRunar() {
   var _rtA = _rtNyni();
   var _askListek = (!_askJournal && _rtA.voice) ? { ticket: _rtA.voice.ticket, text: _rtA.voice.text } : null;
   var res = await callProxy(sys, prompt, askCap, shouldUseCredit(), SPREAD_COSTS.single.credits, _askJournal, 'ask', _askListek);
+  var _jineCteni = readerTexts !== _texty;
   if (res.error) {
+    if (_jineCteni) return;
     // chyba: výměna zmizí, jako by se Ask nestal (otázka zůstává v poli k novému pokusu)
     if (cislo === 1) { if (qEl) qEl.style.display = 'none'; if (ans) { ans.innerHTML = ''; ans.style.display = 'none'; } }
     else { if (qEl) qEl.remove(); if (ans) ans.remove(); }
@@ -1397,7 +1402,8 @@ async function askRunar() {
   }
   var answer = _parseSegments(res.text || '').reading || (res.text || '').trim(); // defensive: unwrap if model returns JSON
   answer = _trimToSentence(answer);  // FU pojistka: nikdy useknuty fragment
-  if (_askJournal && res && !res.error && !res.ask_saved) { _pendAdd('pendingAsks', { id: _askEntryId, reading_id: _lastReadingId, question: q, answer: answer, model_text: res.text, podpis: res.ulozeni }); _flushPending(); }
+  if (_askJournal && res && !res.error && !res.ask_saved) { _pendAdd('pendingAsks', { id: _askEntryId, reading_id: _askCteni, question: q, answer: answer, model_text: res.text, podpis: res.ulozeni }); _flushPending(); }
+  if (_jineCteni) return;
   _askCount++;
   _askLog.push({ q: q, a: answer, lang: lang });   // rozbor GPT-6 sol + předchozí výměna pro další Ask (krok 2, _askBuild)
   _askCeka('pryc');   // otázka odešla — čekající ze závoje už nepatří nikam
@@ -1413,6 +1419,7 @@ async function askRunar() {
   }
   if (!dalsi) _showAskMoreTeaser(pole && wrap ? wrap : ans);   // 2026-09-30: Standard po své otázce uvidí, že další otevírá Premium (pod polem)
   await stream(ansId, answer);
+  if (readerTexts !== _texty) return;   // během vypisování začalo jiné čtení — jeho pole nemazat
   if (pole) {
     if (inp) { inp.value = ''; inp.disabled = false; }
     if (btn) { btn.disabled = false; btn.textContent = t('ask_btn'); }
@@ -1443,6 +1450,7 @@ function _resetReadingTab() {
 }
 
 function resetReader() {
+  if (_cteniBezi) { zpetNaFormular(); return; }   // čtení se právě píše a je zaplacené: jen odložit jako ‹ BACK, ukáže se, až dopíše (2026-12-29)
   _clearThought();   // 2026-09-30 (§13)
   _spreadMode = 'single';
   _spread3Runes = []; _spread5Runes = []; _spread7Runes = []; _spread9Runes = [];
@@ -1514,6 +1522,9 @@ async function generateVoice() {
   var _apl = document.getElementById('audio-player');
   _capStop('cap'); _apl.classList.add('visible'); svickaTvor('cap');
   var _hlasPrisel = false;
+  // Hlas, který dorazí až po START OVER, nezačne hrát v dalším čtení ani mu nesebere tlačítko (2026-12-29; deník to hlídal už dřív).
+  // Zaplacený je uložený u svého čtení a pustí se z deníku.
+  var _texty = readerTexts, _jine = function () { return readerTexts !== _texty; };
   var _bezHlasu = function () { _capStop('cap'); _apl.classList.remove('visible'); };   // chyba / hlas už zazněl: přehrávač zase pryč
   try {
     const { data: { session: elSession } } = await sb.auth.getSession();
@@ -1533,6 +1544,7 @@ async function generateVoice() {
       let data = {};
       try { data = await res.json(); } catch (_e) {}
       console.error('voice failed:', res.status, (data && data.error) || '');
+      if (_jine()) return;
       // Tohle čtení už jednou zaznělo (neuložené čtení, nebo druhé ťuknutí) — není to chyba, hlas se jen neopakuje.
       _bezHlasu();
       if (data && data.error === 'voice_used') { btn.textContent = t('voice_btn_done'); btn.disabled = true; return; }
@@ -1541,6 +1553,7 @@ async function generateVoice() {
     }
     const data = await res.json();
     if (data.error) {
+      if (_jine()) return;
       _bezHlasu();
       setSt('st-voice', _voiceErrMsg(data, 0), 'err');
       btn.textContent = t('voice_btn'); btn.disabled = false; return;
@@ -1549,6 +1562,7 @@ async function generateVoice() {
     _hlasPrisel = true;
     if (currentUser && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // 2026-10-11: počítadlo hlasů v menu
     const blob = await hlasBlob(data.audio_url);
+    if (_jine()) return;
     const audio = document.getElementById('cap-a');   // přehrávač hlasu = _makeCapPlayer('cap') (runar-app.js)
     audio._vtCasy = Array.isArray(data.casy) ? data.casy : null;   // časy slov k TOMUHLE hlasu (2026-12-19); bez nich odhad (_vtZacatky)
     audio.src = URL.createObjectURL(blob);
@@ -1568,6 +1582,7 @@ async function generateVoice() {
     // hlasu z UI_TEXT jako u chyby serveru, technický text jde do konzole. Našla ji ráčna ㊾ (anglický text natvrdo v JS readeru).
     console.error('voice error:', err && err.message);
     if (_hlasPrisel) hlasNehraje(err);
+    if (_jine()) return;
     _bezHlasu();
     setSt('st-voice', _voiceErrMsg(null, 0), 'err');
     btn.textContent = t('voice_btn'); btn.disabled = false;

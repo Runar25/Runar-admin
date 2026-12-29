@@ -251,3 +251,12 @@
 - **Hranice:** v provozu se to zatím nestalo (8 použitých kódů, poslední v říjnu). Kódů starších než účetní kniha se oprava netýká.
 - **Nosič:** `verify_server_podvrh.js`, `verify_ops_souhrn.js` + útoky v `protipriklady.py`.
 - Affected doc(s): žádný (kód a kontroly).
+
+## 2026-12-29 (8) — Odpověď Asku a hlas patří čtení, u kterého vznikly
+
+- **Rozhodl:** owner 2026-12-29 (zadání): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Co:** odpověď Asku nebo hlas, které dorazí až po START OVER a dalším tahu, se do nového čtení nedostanou; uložené jsou u svého čtení v deníku. START OVER ve chvíli, kdy se čtení píše, ho jen odloží jako ‹ BACK a po dopsání se ukáže.
+- **Proč:** stará odpověď se vypsala do nového čtení a sebrala mu otázku, starý hlas mu sebral tlačítko; zaplacené čtení po START OVER zmizelo z obrazovky.
+- **Hranice:** odpověď Asku ke čtení pro někoho jiného se neukládá, po START OVER je pryč.
+- **Nosič:** `verify_hlas_appka.js` (I) + útoky v `protipriklady.py`.
+- Affected doc(s): žádný (kód a kontroly).
