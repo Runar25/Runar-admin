@@ -89,7 +89,7 @@ def vysledek(skript):
 # souborů a každá si bere volný port a vlastní dočasný profil — proto jdou na pozadí taky.
 # 2026-11-28 (CODE-tune, owner „6. ano“ po rozboru „proč push trvá tak dlouho“): + ㊔ verify_telefon.js — nejdelší kontrola (50 s), běžela
 # sama až na konci, ač má taky vlastní port i profil; na pozadí smoke 145 s → 112 s, telefon zelený (měřeno v čisté kopii, 1 běh každé verze).
-for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js', 'verify_telefon.js', 'verify_prihlaseni_drzi.js', 'verify_pohyb.js', 'verify_denik.js', 'verify_zpet.js'):
+for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js', 'verify_telefon.js', 'verify_prihlaseni_drzi.js', 'verify_pohyb.js', 'verify_denik.js', 'verify_zpet.js', 'verify_odchod_uctu.js'):
     predem(_s)
 # 2026-11-28 (CODE-tune, owner „7. ano“): ㊄ verify_hooky_claude.py — běh i --test (každý ~9 s, ~30 spuštění hooků) jedou ve vlákně na pozadí
 # od začátku smoke. ZA SEBOU, ne souběžně: oba používají tutéž testovací session (markery ~/.claude/tree-guard/verify-hooky-test*).
@@ -1726,6 +1726,13 @@ for _arg in ([], ['--test']):
     r = _beh(['node', os.path.join(ROOT, 'scripts', 'verify_tajemstvi.js')] + _arg, capture_output=True, text=True, encoding='utf-8')
     radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
     check((radky[-1] if radky else 'kontrola tajnych klicu probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
+# 2026-12-29 (CODE-tune, owner „pokračuj v hledání dalších děr a oprav je“): odhlášení platí i bez odpovědi serveru, upozornění na runu dne se
+# od účtu odpojí, runa dne a karta s QR se dostanou, kam patří.
+print('\n' + chr(0x32A7) + ' ODCHOD ÚČTU A KARTA S QR (verify_odchod_uctu.js)')
+r = vysledek('verify_odchod_uctu.js')   # předspuštěno na začátku
+radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'kontrola odchodu uctu probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
 # ── Výsledek ─────────────────────────────────────────────────
 print()

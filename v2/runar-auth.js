@@ -251,9 +251,20 @@ function updateQuestionGate() {
 function handleAuthBtn() {
   if (currentUser) {
     try { sessionStorage.setItem('runar_odhlasen', '1'); } catch (e) {}   // vědomé odhlášení — další přihlášení není ztráta (runar-app.js, SIGNED_IN)
-    sb.auth.signOut();
+    _odhlas();
   }
   else openAuthModal();
+}
+// Odhlášení platí na tomhle zařízení vždy (2026-12-29). Knihovna po hodině bez obnovené relace a bez signálu vrátí jen chybu, relaci nechá
+// uloženou a událost SIGNED_OUT nepošle: tlačítko neudělalo nic a člověk zůstal přihlášený. Upozornění na runu dne se napřed odpojí od účtu.
+async function _odhlas() {
+  if (typeof _rodPushOdhlas === 'function') await _rodPushOdhlas();
+  // knihovna zkouší obnovit relaci až 30 s; déle než 4 s se nečeká
+  try { await Promise.race([sb.auth.signOut(), new Promise(function (r) { setTimeout(r, 4000); })]); } catch (e) { console.warn('sign out:', e && e.message); }
+  if (!_ulozenyUcet()) return;   // odhlášeno, dál SIGNED_OUT (runar-app.js)
+  try { localStorage.removeItem(sb.auth.storageKey); } catch (e) {}
+  _zapomenUcet();
+  window.location.reload();
 }
 
 // ── PWA INSTALL ──────────────────────────────────────────
@@ -308,8 +319,7 @@ function closeInstallModal() {
 // 2026-10-22 (CODE-read, owner „6. ano, předej 7. s výzvou.“, DECISIONS 2026-10-22 (8)): do té doby (1) nová verze se hledala jen při
 // načtení stránky — nainstalovaná appka uspaná v pozadí ji neviděla dny; (2) controllerchange hned volal location.reload(), i uprostřed
 // psaní otázky nebo běžícího čtení. Teď: hledat i po návratu z pozadí (nejvýš jednou za 5 min) a nabídnout obnovení klepnutím.
-// sw.js dál dělá skipWaiting: HTML jde ze sítě první, takže ČEKAJÍCÍ worker by při ručním obnovení smíchal nové HTML se starým JS
-// z cache. Běžící stránka má kód v paměti, nový worker jen podává soubory pro příští načtení.
+// sw.js dál dělá skipWaiting: příští otevření jede na nové verzi celé (HTML i JS z jedné cache, 2026-12-29). Běžící stránka má kód v paměti, nový worker jen podává soubory pro příští načtení.
 if ('serviceWorker' in navigator) {
   // controllerchange přijde i při PRVNÍ instalaci (clients.claim) — to není nová verze, jen první převzetí stránky.
   let _swMelKontrolu = !!navigator.serviceWorker.controller;
@@ -317,6 +327,8 @@ if ('serviceWorker' in navigator) {
     if (!_swMelKontrolu) { _swMelKontrolu = true; return; }
     _swNabidniObnovu();
   });
+  // Nový worker se ptá, jestli je okno načtené (sw.js oknaNactena). Prohlížeč zprávu doručí až po načtení všech skriptů stránky.
+  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'runar-nacteno' && e.ports[0]) e.ports[0].postMessage(1); });
 
   let _swReg = null, _swPosledniKontrola = Date.now();
   window.addEventListener('load', () => {
@@ -456,7 +468,7 @@ async function signInWithGoogle() {
     provider: 'google',
     options: { redirectTo: cleanUrl }
   });
-  if (error) setSt('st-auth', error.message, 'err');
+  if (error) setSt('st-auth', _authMsg(error), 'err');   // 2026-12-29: dřív anglický technický text knihovny i v islandštině (§10)
 }
 
 // ─── PŘIHLÁŠENÍ E-MAILEM: ŠESTIMÍSTNÝ KÓD (2026-10-09) ─────────────────────────────────────
@@ -591,6 +603,8 @@ function _kortZAdresy() {
   try { sessionStorage.setItem('runar_kort', kod); } catch (e) { window._runarKort = kod; }
   _kortPredvypln();
 }
+// Karta naskenovaná do už otevřené appky (2026-12-29): adresa se liší jen za #, stránka se nenačte znovu a kód se do té doby ztratil.
+window.addEventListener('hashchange', _kortZAdresy);
 function _kortPredvypln() {
   var kod = null;
   try { kod = sessionStorage.getItem('runar_kort'); } catch (e) { kod = window._runarKort || null; }

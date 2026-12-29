@@ -1,12 +1,18 @@
-// Rúnar Service Worker — v1015
-// HTML: network-first (always fresh). JS/CSS/icons: cache-first (fast, offline ok).
+// Rúnar Service Worker — v1016
+// Appka = jeden celek: stránky i JS/CSS/písma ze seznamu JS_SHELL jdou z cache TÉTO verze (2026-12-29). Ostatní HTML (shrine) ze sítě.
+// Do té doby šlo HTML ze sítě a JS z cache: první otevření po nové verzi (vychází denně) jelo na novém HTML se starým JS, a protože
+// výměna verze starou cache i s HTML smazala, appka se pak bez signálu neotevřela vůbec. Novou verzi stáhne worker na pozadí, appka ji
+// nabídne (runar-auth.js _swNabidniObnovu) a příští otevření už na ní jede celé. Verzi proto musí zvednout i změna HTML (hooks/pre-commit.py).
 // External (Supabase, ElevenLabs, fonts): pass-through, never intercepted.
 
 // Text upozornění na runu dne píše appka (runar-runa-dne.js) do vlastní cache — activate ji nesmí smazat s ostatními (2026-11-18).
 const NOTIF = 'runar-notif';
-const CACHE = 'runar-v1015';
+const CACHE = 'runar-v1016';
 // Cesty relativní k sw.js (2026-12-22): tytéž soubory běží na runar25.github.io/Runar-admin/v2/ i na app.therunekeeper.com.
 const JS_SHELL = [
+  './runar-reader.html',
+  './runar-help.html',
+  './runar-privacy.html',
   './runar-reader.css',
   './runar-utils.js',
   // 2026-10-10: supabase-js u nás (dřív cdn.jsdelivr.net, SW externí nechytal) — bez precache by offline appka nenaběhla.
@@ -61,12 +67,21 @@ const JS_SHELL = [
   './icons/runar-ikona-512-maskable.png',
 ];
 
+// Nová verze převezme okna, až žádné není uprostřed načítání: převzetí v tu chvíli dá stránce HTML staré a JS nové verze (změřeno 2026-12-29).
+// Okno odpoví, jakmile má skripty načtené (runar-auth.js); kdo neodpoví (jiná stránka, uspané okno), na toho se čeká 5 s.
+const oknaNactena = () => self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(okna => Promise.all(okna.map(o => new Promise(hotovo => {
+  const k = new MessageChannel();
+  k.port1.onmessage = hotovo;
+  setTimeout(hotovo, 5000);
+  o.postMessage('runar-nacteno', [k.port2]);
+}))));
+
 self.addEventListener('install', e => {
   e.waitUntil(
     // {cache:'reload'} obchazi HTTP cache prohlizece. Bez nej si NOVY worker pri instalaci
     // natahl STARE soubory z HTTP cache (GitHub Pages max-age=600) a ulozil je pod novou verzi
     // — videno zive 2026-09-14: cache runar-v398 nesla runar-rune-popup.js bez _kwExpand.
-    caches.open(CACHE).then(c => c.addAll(JS_SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())
+    caches.open(CACHE).then(c => c.addAll(JS_SHELL.map(u => new Request(u, { cache: 'reload' })))).then(oknaNactena).then(() => self.skipWaiting())
   );
 });
 
@@ -89,7 +104,16 @@ self.addEventListener('fetch', e => {
   // Zvuk (v2/audio/) jde rovnou ze sítě: přehrávač žádá kusy (Range, 206) a ty cache-first neumí — Safari pak nehraje (2026-10-28).
   if (url.pathname.indexOf('/audio/') !== -1) return;
 
-  // ── HTML pages: network-first so user always gets latest code ──
+  // ── Soubor appky: jen z cache téhle verze, bez obnovování na pozadí (to by do ní přimíchalo soubory verze další). Dotaz za ? (?rod=1
+  // z upozornění, ?code= z přihlášení) si čte stránka sama, na soubor nemá vliv. V cache není = prohlížeč ji vyklidil → síť.
+  const koren = new URL(self.registration.scope).pathname;
+  const soubor = './' + url.pathname.slice(koren.length);
+  if (url.pathname.indexOf(koren) === 0 && JS_SHELL.includes(soubor)) {
+    e.respondWith(caches.open(CACHE).then(c => c.match(new URL(soubor, self.registration.scope).href, { ignoreVary: true })).then(r => r || fetch(e.request)));
+    return;
+  }
+
+  // ── Ostatní HTML (shrine, kořen adresy): ze sítě; bez signálu uložená kopie, u kořene appka ──
   if (url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     e.respondWith(
       fetch(e.request)
@@ -100,12 +124,13 @@ self.addEventListener('fetch', e => {
           }
           return response;
         })
-        .catch(() => caches.match(e.request)) // offline fallback
+        .catch(() => caches.open(CACHE).then(c => c.match(url.pathname === koren ? new URL('runar-reader.html', self.registration.scope).href : e.request, { ignoreSearch: true }))
+          .then(r => r || Response.error()))
     );
     return;
   }
 
-  // ── JS / icons / manifest: cache-first, update in background ──
+  // ── Zbytek (obrázky, soubory shrine): cache-first, na pozadí obnovit ──
   e.respondWith(
     caches.match(e.request).then(cached => {
       const networkFetch = fetch(e.request).then(response => {
@@ -115,6 +140,7 @@ self.addEventListener('fetch', e => {
         }
         return response;
       });
+      if (cached) networkFetch.catch(() => {});   // bez signálu není co obnovit
       return cached || networkFetch;
     })
   );

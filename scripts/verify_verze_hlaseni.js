@@ -12,6 +12,8 @@
 //      2. pod workerem → „vN“ · 3. nasazená vN+1, okno pořád běží na vN (worker nový ještě nemá) → „vN (now vN+1)“ ·
 //      4. worker se aktualizuje → okno ukáže výzvu „nová verze“ a do klepnutí běží dál na vN; po klepnutí → „vN+1“ (od 2026-10-22,
 //      DECISIONS 2026-10-22 (8): dřív se okno načetlo samo, i uprostřed psaní).
+//  (C) 2026-12-29: v kroku 3 je z verze vN i HTML (do té doby šlo ze sítě a míchalo se se starým JS) · 5. po výměně verze se appka bez
+//      signálu otevře celá na vN+1, i z upozornění (?rod=1), z kořene adresy a návod (do té doby vůbec: s verzí se smazalo i uložené HTML).
 // Neumí: telefon (iOS a Android aktualizují worker po svém); stav, kdy CDN vrátí část JS novou a část starou.
 // Útok: scripts/protipriklady.py → PRIPADY.
 //   node scripts/verify_verze_hlaseni.js
@@ -43,11 +45,12 @@ if (!(N > 0)) konec();
 // ── (B) skutečný prohlížeč se service workerem ───────────────────────────────────────
 // Režim serveru: 1–2 vše vN · 3 nasazená vN+1 (stránce), ale worker při kontrole aktualizace dostane pořád vN (hlavička
 // Service-Worker: script) — okno tak zůstane na starém kódu · 4 vše vN+1.
-let rezim = 1, proWorker = 0;
+let rezim = 1, proWorker = 0, bezSite = false;
 const TYPY = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const srv = http.createServer((req, res) => {
+  if (bezSite) { req.socket.destroy(); return; }
   let u = decodeURIComponent(req.url.split('?')[0]);
   if (!u.startsWith('/Runar-admin/')) { res.writeHead(404); res.end(); return; }
   u = u.slice('/Runar-admin'.length);
@@ -56,6 +59,10 @@ const srv = http.createServer((req, res) => {
   const typ = TYPY[path.extname(f).toLowerCase()] || 'application/octet-stream';
   const worker = req.headers['service-worker'] === 'script';
   if (worker) proWorker++;
+  if (u.endsWith('.html')) {   // verze, ke které HTML patří
+    res.writeHead(200, { 'Content-Type': typ, 'Cache-Control': 'no-store' });
+    res.end(fs.readFileSync(f, 'utf8').replace('</head>', '<meta name="zkouska-verze" content="v' + (rezim >= 3 && (rezim === 4 || !worker) ? N + 1 : N) + '"></head>')); return;
+  }
   if (u === '/v2/sw.js' || u === '/v2/runar-verze.js') {
     let txt = fs.readFileSync(f, 'utf8');
     if (rezim === 4 || (rezim === 3 && !worker))
@@ -139,6 +146,8 @@ const srv = http.createServer((req, res) => {
     const r3 = await odesli();
     rekni(nas && r3 && r3.worker && r3.bezi === vN && r3.app_version === vN + ' (now ' + vN1 + ')',
       '(B) 3. nasazená ' + vN1 + ', okno běží na ' + vN + ': „' + vN + ' (now ' + vN1 + ')“', JSON.stringify(r3) + ' · dotazů workeru na skript: ' + proWorker);
+    const HTML = `(document.querySelector('meta[name=zkouska-verze]') || {}).content || null`, h3 = await ev(HTML);
+    rekni(h3 === vN, '(C) 3. okno na ' + vN + ' má z téže verze i HTML', 'HTML ' + h3);
 
     // 4. worker se aktualizuje → výzva, okno do klepnutí běží na vN; klepnutí → nové načtení na vN+1
     rezim = 4;
@@ -151,6 +160,17 @@ const srv = http.createServer((req, res) => {
     await cekej(`window._reportVersion() === '${vN1}'`, 8000);
     const r4 = await odesli();
     rekni(nove && r4 && r4.worker && r4.app_version === vN1, '(B) 4b. po klepnutí na výzvu okno znovu načtené: „' + vN1 + '“', JSON.stringify(r4));
+
+    // 5. bez signálu hned po výměně verze
+    bezSite = true; srv.closeAllConnections();
+    for (const [jm, adr] of [['appka', URL_APP], ['z upozornění', URL_APP + '?rod=1'], ['kořen adresy', URL_APP.replace('runar-reader.html', '')]]) {
+      await cmd('Page.navigate', { url: adr });
+      const jede = await cekej(pripraven, 10000), v = await ev(`JSON.stringify([${HTML}, typeof RUNAR_VERZE === 'string' ? RUNAR_VERZE : null])`);
+      rekni(jede && v === JSON.stringify([vN1, vN1]), '(C) 5. bez signálu: ' + jm + ' se otevře na ' + vN1, 'naběhla ' + jede + ' · HTML a JS ' + v);
+    }
+    await cmd('Page.navigate', { url: URL_APP.replace('runar-reader', 'runar-help') });
+    const navod = await cekej(`document.readyState === 'complete' && !!document.querySelector('a.nav-back')`, 10000);
+    rekni(navod, '(C) 5. bez signálu: návod se otevře');
   } catch (e) { rekni(false, '(B) prohlížeč spadl', String(e && e.message || e).slice(0, 200)); }
   const dialogy = poj ? poj.hotovo() : [];
   if (dialogy.length) rekni(false, 'stránka otevřela dialog (sám potvrzen, jinak by kontrolu zablokoval)', dialogy.join(' · '));

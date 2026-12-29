@@ -686,8 +686,9 @@ async function setAnalyticsOptOut(optOut) {
   var prev = analyticsOptOut;
   analyticsOptOut = !!optOut;
   try {
-    var r = await sb.from('user_profiles').update({ analytics_opt_out: analyticsOptOut }).eq('id', currentUser.id);
+    var r = await sb.from('user_profiles').update({ analytics_opt_out: analyticsOptOut }).eq('id', currentUser.id).select('id');
     if (r.error) throw r.error;
+    if (!r.data || !r.data.length) throw new Error('0 rows');   // volba o soukromí se nesmí hlásit jako uložená, když se nezapsala (2026-12-29)
     if (typeof showToast === 'function') showToast(analyticsOptOut ? t('optout_saved_off') : t('optout_saved_on'), 'ok');
   } catch (e) {
     analyticsOptOut = prev;                 // revert on failure
@@ -722,8 +723,9 @@ async function acceptTesterConsent() {
   if (!currentUser) { closeTesterConsent(); return; }
   var stamp = new Date().toISOString();
   try {
-    var r = await sb.from('user_profiles').update({ tester_consent_at: stamp }).eq('id', currentUser.id);
+    var r = await sb.from('user_profiles').update({ tester_consent_at: stamp }).eq('id', currentUser.id).select('id');
     if (r.error) throw r.error;
+    if (!r.data || !r.data.length) throw new Error('0 rows');
     testerConsentAt = stamp;
     closeTesterConsent();
   } catch (e) {

@@ -117,7 +117,7 @@ async function nactiStavy(db: any): Promise<Record<string, Stav>> {
 // deno-lint-ignore no-explicit-any
 async function hlidka(db: any, ted: Date): Promise<Hlidka> {
   const od = new Date(ted.getTime() - 3.6e6).toISOString();
-  const [chyb, zaloh, cteni, brzd, z, mz, poLhute, bh, hlasu, kodu] = await Promise.all([
+  const [chyb, zaloh, cteni, brzd, z, mz, poLhute, bh, hlasu, kodu, zprav] = await Promise.all([
     udalosti(db, "model_error", od),
     udalosti(db, "model_fallback", od),
     pocet(db.from("readings").select("id", { count: "exact", head: true }).gte("drawn_at", od)),
@@ -128,8 +128,9 @@ async function hlidka(db: any, ted: Date): Promise<Hlidka> {
     behyPosledni(db),
     udalosti(db, "voice_error", od),
     udalosti(db, "redeem_error", od),
+    udalosti(db, "line_error", od),
   ]);
-  return { ted: ted.toISOString(), chybModelu60: chyb, zalohModelu60: zaloh, cteni60: cteni, brzd60: brzd, chybHlasu60: hlasu, chybKodu60: kodu, zaloha: z, mazani: mz, zpravyPoLhute: poLhute,
+  return { ted: ted.toISOString(), chybModelu60: chyb, zalohModelu60: zaloh, cteni60: cteni, brzd60: brzd, chybHlasu60: hlasu, chybKodu60: kodu, chybZprav60: zprav, zaloha: z, mazani: mz, zpravyPoLhute: poLhute,
     behy: bh, kvoty: await kvoty(db), chybAppky60: await udalosti(db, "client_error", od), nedostupne: await nedostupne() };
 }
 

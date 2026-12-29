@@ -146,10 +146,10 @@ var _rodJazykBezi = false;
 async function _rodJazyk() {
   if (!_rodMa || !_rodText.runa || !_rodText.lang || _rodText.lang === lang || _rodJazykBezi || !_rodSmi()) return;
   _rodJazykBezi = true;
-  var L = lang, r = _rodText.runa;
+  var L = lang, r = _rodText.runa, uid = currentUser.id;
   try {
     var res = await callProxy(buildSysPrompt(activeChar, L), buildDayRunePrompt(r, L, corrections), RUNAR_MODES.rune_day.max_tokens, false, 0, null, 'rune_day', null, null);
-    if (res && !res.error && res.text && L === lang) {
+    if (res && !res.error && res.text && L === lang && currentUser && currentUser.id === uid) {
       _rodUkaz(res.rune || r.n, res.text, L);
       var dnes = _rodJ.rows.find(function (x) { return String(x.den) === _rodDnes(); });   // deník drží týž řádek
       if (dnes) { dnes.text = res.text; dnes.lang = L; if (typeof prekresliDenik === 'function') prekresliDenik(); }
@@ -201,6 +201,8 @@ var _rodBezi = false;
 async function _rodCti(r) {
   if (_rodBezi) return;
   _rodBezi = true;
+  var uid = currentUser && currentUser.id, L = lang;   // čí a v jakém jazyce runa vznikla (2026-12-29)
+  var jiny = function () { return !currentUser || currentUser.id !== uid; };   // odhlášení nebo jiný účet během čekání: text mu nepatří
   try {   // celé uvnitř try: výjimka kdekoli níž nesmí nechat _rodBezi zamčené (pak by runa dne do obnovení stránky nereagovala)
   document.getElementById('rod-state').innerHTML = '<div class="runa-tema">' + runaTemaHtml(r) + '</div>' + _cekaniHtml();   // komponenta čekání jako u čtení (hlášení 64005ae3; runar-utils.js)
   _rodNaStav('ceka');
@@ -210,13 +212,14 @@ async function _rodCti(r) {
     var sys = buildSysPrompt(activeChar, lang);
     // Zdarma rozhoduje PROXY podle mode='rune_day' (claude-proxy, isRuneDay), ne tahle čísla.
     var res = await callProxy(sys, prompt, mode.max_tokens, false, 0, null, 'rune_day', null, _rodZnovu ? { rod_znovu: true } : null);
+    if (jiny()) return;
     if (res.error || !res.text) { _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic')); return; }
     // Server mohl vrátit dnešní text z jiného zařízení — pak platí jeho runa, ne ta, kterou člověk právě zvolil.
     _rodZnovu = false;
-    _rodUkaz(res.rune || r.n, res.text, lang);   // kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
+    _rodUkaz(res.rune || r.n, res.text, L); _rodJazyk();   // jazyk přepnutý během čekání: táž runa v něm; kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
   } catch (e) {
     console.error('rune day:', e && e.message);
-    _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic'));   // obrazovka nesmí zůstat viset na čekání
+    if (!jiny()) _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic'));   // obrazovka nesmí zůstat viset na čekání
   } finally { _rodBezi = false; }
 }
 
@@ -229,7 +232,7 @@ async function rodDenikNacti() {
   if (!currentUser) return;
   try {
     const { data, error } = await sb.from('rune_day').select('den, rune, text, lang, note, note_later, created_at')
-      .eq('user_id', currentUser.id).order('den', { ascending: false }).limit(400);
+      .eq('user_id', currentUser.id).order('den', { ascending: false }).limit(1000);
     if (error) throw error;
     _rodJ.rows = data || []; _rodJ.chyba = false;
   } catch (e) {
@@ -277,7 +280,18 @@ async function _rodPushUloz(sub) {
     console.error('push_subscriptions insert:', error.message);
     return false;
   }
-  return true;
+  // Odběr téhož prohlížeče může v databázi patřit účtu, který tu byl přihlášený dřív (vložení ho potichu přeskočí): upozornění by se řídila
+  // jeho runou dne a přepínač by lhal (2026-12-29). null = cizí; nejde-li to zjistit, platí za uložený.
+  const { data: muj, error: chyba } = await sb.from('push_subscriptions').select('endpoint').eq('endpoint', j.endpoint).maybeSingle();
+  return muj || chyba ? true : null;
+}
+// Odhlášení: odběr se od účtu odpojí, jinak by upozornění na jeho runu dne chodila do odhlášeného telefonu dál. Odběr v prohlížeči zůstává,
+// po přihlášení se připojí znovu (_rodPushNacti). Odhlášení na síť nečeká déle než 2 s.
+async function _rodPushOdhlas() {
+  var sub = _rodPush.sub;
+  if (!sub) return;
+  await Promise.race([sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint).then(function (r) { if (r && r.error) console.error('push_subscriptions delete:', r.error.message); }, function () {}),
+    new Promise(function (r) { setTimeout(r, 2000); })]);
 }
 // 2026-11-18 (hlášení db02d0e0): přepínač bydlí v menu (#sp-notif), ne u runy dne — skupina je vidět jen s přepínačem.
 function _rodPushSkupina(ukaz) { var g = document.getElementById('sp-notif'); if (g) g.style.display = ukaz ? '' : 'none'; }
@@ -289,7 +303,10 @@ async function _rodPushNacti() {
   try { var reg = await navigator.serviceWorker.ready; sub = await reg.pushManager.getSubscription(); } catch (e) { return; }
   _rodPush.sub = sub;
   _rodPush.stav = Notification.permission === 'denied' ? 'blocked' : (sub && Notification.permission === 'granted' ? 'on' : 'off');
-  if (_rodPush.stav === 'on') _rodPushUloz(sub);   // odběr z prohlížeče do DB i po přihlášení na jiný účet nebo smazaném řádku
+  if (_rodPush.stav === 'on' && (await _rodPushUloz(sub)) === null) {   // odběr z prohlížeče do DB i po přihlášení na jiný účet nebo smazaném řádku
+    try { await sub.unsubscribe(); } catch (e) {}   // patří jinému účtu: zrušit, tenhle člověk si upozornění zapne sám (nový odběr)
+    _rodPush.sub = null; _rodPush.stav = 'off';
+  }
   _rodPushKresli();
 }
 function _rodPushKresli() {

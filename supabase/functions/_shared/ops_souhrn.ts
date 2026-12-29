@@ -120,6 +120,7 @@ export type Hlidka = {
   chybModelu60: number; zalohModelu60: number; cteni60: number;
   brzd60: number;
   chybKodu60?: number;                         // dárkový kód selhal na serveru (ops_events redeem_error, redeem-code) — 2026-12-29
+  chybZprav60?: number;                        // zpráva Rúnarovi nedošla e-mailem (ops_events line_error, send-line) — 2026-12-29
   chybHlasu60?: number;                        // hlas selhal (ops_events voice_error, elevenlabs-proxy) — 2026-12-29
   zaloha: Zaloha;
   mazani: Record<string, MazaniPosledni>;      // poslední záznam „purge“ každé úlohy z MAZANI
@@ -130,7 +131,7 @@ export type Hlidka = {
   nedostupne?: string[];                       // DOSTUPNOST.jmeno, které neodpověděly (2 pokusy); undefined = nekontrolováno
 };
 export type Stav = "ok" | "problem" | "unknown";
-export const KLICE = ["model", "voice", "redeem", "voice_brake", "backup", "purge", "runs", "quota", "app_errors", "uptime"] as const;
+export const KLICE = ["model", "voice", "redeem", "line", "voice_brake", "backup", "purge", "runs", "quota", "app_errors", "uptime"] as const;
 
 export function stavy(h: Hlidka): Record<string, Stav> {
   const pokusy = Math.max(1, h.cteni60 + h.chybModelu60);
@@ -145,7 +146,7 @@ export function stavy(h: Hlidka): Record<string, Stav> {
     const chybaPo = h.zaloha.posledniChyba && Date.parse(h.zaloha.posledniChyba) > Date.parse(h.zaloha.posledniOk);
     backup = hodin > PRAHY.zalohaDbMaxHodin || chybaPo ? "problem" : "ok";
   } else if (h.zaloha.posledniChyba) backup = "problem";
-  return { model: model ? "problem" : "ok", voice: (h.chybHlasu60 ?? 0) >= PRAHY.chybHlasuZaHodinu ? "problem" : "ok", redeem: (h.chybKodu60 ?? 0) > 0 ? "problem" : "ok", voice_brake: h.brzd60 > 0 ? "problem" : "ok", backup, purge: stavMazani(h, backup),
+  return { model: model ? "problem" : "ok", voice: (h.chybHlasu60 ?? 0) >= PRAHY.chybHlasuZaHodinu ? "problem" : "ok", redeem: (h.chybKodu60 ?? 0) > 0 ? "problem" : "ok", line: (h.chybZprav60 ?? 0) > 0 ? "problem" : "ok", voice_brake: h.brzd60 > 0 ? "problem" : "ok", backup, purge: stavMazani(h, backup),
     runs: vadyBehu(h).length ? "problem" : Object.values(h.behy ?? {}).some((p) => p && p.kdy) ? "ok" : "unknown",
     quota: kvotyNad(h.kvoty, PRAHY.kvotaProblem).length ? "problem" : Object.values(h.kvoty ?? {}).some((v) => v != null) ? "ok" : "unknown",
     app_errors: (h.chybAppky60 ?? 0) >= PRAHY.chybAppkyZaHodinu ? "problem" : "ok",
@@ -216,6 +217,11 @@ const POPIS: Record<string, { problem: string; resolved: string; co: string }> =
     resolved: "Gift codes are working again",
     co: "a gift code or Rúnakort was not credited; check the redeem-code logs in Supabase and the credit ledger.",
   },
+  line: {
+    problem: "A reader's message was not e-mailed",
+    resolved: "Reader messages are e-mailed again",
+    co: "Send Rúnar a line did not reach the runar@ mailbox; saved ones are in bug_reports (type message), check the send-line logs in Supabase.",
+  },
   voice_brake: {
     problem: "Voice hit the ElevenLabs credit brake",
     resolved: "Voice brake released",
@@ -273,6 +279,7 @@ function detail(k: string, h: Hlidka): string {
   if (k === "model") return " Last hour: " + h.chybModelu60 + " failed, " + h.zalohModelu60 + " fell back to Claude, " + h.cteni60 + " readings saved.";
   if (k === "backup") return zalohaVeta(h.zaloha);
   if (k === "redeem") return " Last hour: " + (h.chybKodu60 ?? 0) + " failed.";
+  if (k === "line") return " Last hour: " + (h.chybZprav60 ?? 0) + " not e-mailed.";
   if (k === "voice") return " Last hour: " + (h.chybHlasu60 ?? 0) + " failed.";
   if (k === "purge") return " " + vadyMazani(h, stavy(h).backup).join("; ") + ".";
   if (k === "runs") return " " + vadyBehu(h).join("; ") + ".";

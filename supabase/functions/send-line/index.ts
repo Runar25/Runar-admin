@@ -77,6 +77,7 @@ serve(async (req) => {
   if (!key) console.error("send-line: BREVO_API_KEY missing");
   else {
     const meta = [verze || "version unknown", zarizeniKratce(ua), jazyk.toUpperCase()].join(" · ");
+    // fetch, který spadne (síť, 10 s bez odpovědi), nesmí shodit uloženou zprávu: do 2026-12-29 člověk viděl chybu a poslal ji znovu
     const r = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: { "api-key": key, "Content-Type": "application/json", "Accept": "application/json" },
@@ -88,9 +89,15 @@ serve(async (req) => {
           + '<div style="font:12px/1.5 Arial,Helvetica,sans-serif;color:#777;margin-top:10px">' + esc(meta) + "</div>",
         tags: ["line"],
       }),
-    });
-    if (r.ok) poslano = true;
-    else console.error("send-line: Brevo " + r.status + ": " + (await r.text()).slice(0, 200));
+      signal: AbortSignal.timeout(10000),
+    }).catch((e) => { console.error("send-line: Brevo unreachable: " + String((e as Error).message).slice(0, 200)); return null; });
+    if (r?.ok) poslano = true;
+    else if (r) console.error("send-line: Brevo " + r.status + ": " + (await r.text()).slice(0, 200));
+  }
+  // Odpovídá se z Gmailu: zpráva bez e-mailu leží jen v databázi a nikdo ji neuvidí → ops-watch pošle upozornění (stav „line“, 2026-12-29).
+  if (!poslano) {
+    const { error } = await sb.from("ops_events").insert({ kind: "line_error", detail: { saved: !dbErr, ref } });
+    if (error) console.error("send-line: ops_events insert failed: " + error.message);
   }
 
   if (dbErr && !poslano) return json({ error: "failed" }, 502);

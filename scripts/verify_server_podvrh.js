@@ -229,6 +229,18 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   over('chyba z telefonu dojde do provozu (skript i hlas), cizí skript a e-mail ne', stavyCh.join() === '204,204' && chd.length === 2 && chd[0].src === 'runar-app.js' && chd[0].line === 12
     && chd[0].ver === 'v1008' && chd[1].msg === 'voice arrived but did not play: <email>', stavyCh.join() + ' ' + JSON.stringify(chd));
 
+  // (11) zpráva Rúnarovi (2026-12-29): e-mail, který spadne, nesmí shodit uloženou zprávu — člověk ji do té doby poslal znovu a nikdo se nedozvěděl,
+  // že v Gmailu není. Skutečná send-line, Brevo podvržené: spadne / odmítne / vezme.
+  await import(F('send-line/index.ts')); const zprava = globalThis.__obsluha, sit = globalThis.fetch; ENV.BREVO_API_KEY = 'x';
+  const line = [];
+  for (const brevo of [async () => { throw new TypeError('network'); }, async () => new Response('no', { status: 500 }), async () => new Response('{}', { status: 201 })]) {
+    nacti({}); T.bug_reports = []; globalThis.fetch = (u, o) => String(u).includes('brevo') ? brevo() : sit(u, o);
+    let o; try { o = await posli(zprava, { message: 'Halló', locale: 'is' }); } catch (e) { o = { s: 'pád', d: {} }; }
+    line.push([o.s, o.d.ok === true, T.bug_reports.length, T.ops_events.filter((e) => e.kind === 'line_error' && !JSON.stringify(e.detail).includes('Halló')).length].join());
+  }
+  globalThis.fetch = sit;
+  over('zpráva Rúnarovi bez e-mailu zůstane uložená, člověk dostane „ok“ a provoz upozornění; doručená nic nehlásí', line.join(' | ') === '200,true,1,1 | 200,true,1,1 | 200,true,1,0', line.join(' | '));
+
   // (4) hádání dárkových kódů s vymyšlenou adresou
   nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: null, used_at: null }]; let odmit = 0;
   for (let i = 0; i < 30; i++) if ((await posli(kod, { code: 'SPATNY' + i }, { 'x-forwarded-for': '10.0.0.' + i })).s === 429) odmit++;

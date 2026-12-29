@@ -49,7 +49,7 @@ runar-help.html · runar-privacy.html — návod, zásady soukromí
 runar-reader.html — produkční app
 runar-reader.css — styly
 runar-shrine.html — admin app
-sw.js — Service Worker (auto-bump via git hook · hooks/pre-commit.py)
+sw.js — Service Worker: stránky i skripty z cache jedné verze (auto-bump via git hook · hooks/pre-commit.py)
 runar-tree-prod.js — strom v appce (GENEROVANÉ build_tree_production.py, CODE-tree, needitovat)
 ```
 

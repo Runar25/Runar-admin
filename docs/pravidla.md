@@ -32,6 +32,7 @@ Každé generování v IS má **3 vrstvy**, všechny v promptu: `buildSysPrompt`
 (korekce DO promptu). ⚠️ **Žádná 4. vrstva:** post-processor na IS text (substring náhrady) už nikdy nezaváděj — neumí pád ani rod; korekce patří do promptu.
 ### §4 — SW verze
 Auto-bump: git pre-commit hook (hooks/pre-commit.py). Po fresh clone: `python -X utf8 hooks/install-hooks.py`. Ruční bump, je-li sw.js už staged.
+Verzi zvedá i změna HTML, ikon, písem a `hosting/_headers`: stránky appky jdou od 2026-12-29 z cache své verze, ne ze sítě (DECISIONS 2026-12-29 (9)).
 ### §5 — UI invarianty
 `--dim` NIKDY pro text (jen ikony, šipky, oddělovače, placeholdery) · reader-content se NIKDY neskrývá (tokeny bydlí v `runar-reader.css`).
 Runa ᚱ: vždy zlatá, NIKDY s ozdobami (◌ ᚱ ◌ zakázáno); ᚱ brand = kresba `znackaSvg()` / `data-znacka` (`runar-znacka.js`), nikdy písmo ani `runeSvg`.

@@ -152,3 +152,14 @@
 - **Hranice:** odpověď Asku ke čtení pro někoho jiného se neukládá, po START OVER je pryč.
 - **Nosič:** `verify_hlas_appka.js` (I), `verify_fronta_ucet.js` + útoky v `protipriklady.py`.
 - Affected doc(s): žádný (kód a kontroly).
+
+## 2026-12-29 (9) — Appka je po nové verzi celá z jedné verze a otevře se i bez signálu; odhlášení platí vždy
+
+- **Rozhodl:** owner 2026-12-29 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Co:** `v2/sw.js` podává stránky (čtení, návod, zásady) i skripty z cache téže verze; do té doby šla stránka ze sítě a skripty z cache. Verzi proto zvedá i změna HTML, ikon, písem a hlaviček hostingu (`hooks/pre-commit.py`). Nová verze převezme okno, až je načtené.
+- **Proč:** změřeno v prohlížeči: první otevření po nové verzi (vychází denně) jelo na nové stránce se starým kódem a po výměně verze se appka bez signálu neotevřela vůbec.
+- **Cena:** po nahrání jede první otevření celé na předchozí verzi a nabídne obnovení; skripty tak jely už dřív.
+- **Dál:** odhlášení platí i s vypršelou relací bez odpovědi serveru (do té doby tlačítko neudělalo nic) a odpojí upozornění na runu dne; odběr patřící jinému účtu se zruší · kód z QR karty se předvyplní i v už otevřené appce · runa dne po odhlášení se neukáže a po přepnutí jazyka skončí v novém · zpráva Rúnarovi, která nedošla e-mailem, pošle upozornění (stav `line`) a člověku nehlásí chybu · volba o soukromí se nehlásí jako uložená, když se nezapsala.
+- **Hranice:** zkoušeno v prohlížeči na počítači, ne na telefonu. Lidé s verzí před touhle ji poprvé dostanou ještě postaru.
+- **Nosič:** `verify_verze_hlaseni.js` (C), `verify_sw_shell.js`, `verify_odchod_uctu.js`, `verify_server_podvrh.js` (11), `verify_ops_souhrn.js` + útoky v `protipriklady.py`.
+- Affected doc(s): `docs/pravidla.md` §4, `docs/projekt-mapa.md`.

@@ -301,10 +301,11 @@ if any(f in staged for f in _PROMPT_ZDROJE):
     subprocess.run(['git', 'update-index', '--add', '--cacheinfo', '100644,' + _h + ',' + _cil], cwd=REPO)
     print('[hook] prompt_skladani.mjs přegenerován ze staged zdrojů a přidán do commitu')
 
-# Je změněno JS/CSS v v2/?
+# Je změněno něco, co service worker drží v cache verze? Od 2026-12-29 i HTML, ikony a písma (sw.js je bere jen z cache své verze, takže
+# bez bumpu by se změna k lidem nedostala) a hlavičky hostingu (CSP se ukládá s HTML). Do té doby jen JS a CSS.
 js_css = [f for f in staged
-          if (f.startswith('v2/') or f == 'v2/sw.js')
-          and f.endswith(('.js', '.css'))
+          if (f.startswith('v2/') and f.endswith(('.js', '.css', '.html', '.json', '.png', '.jpg', '.webp', '.woff2', '.svg'))
+              or f == 'hosting/_headers')
           and 'sw.js' not in f]
 
 # 2026-12-05 (CODE-tune): commit JEN se sw.js (ruční bump, CLAUDE.md §4) dřív skončil tady — runar-verze.js zůstal na staré verzi
