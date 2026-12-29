@@ -25,11 +25,14 @@ const strop = () => (os.freemem() / 1e9 < VOLNO_GB ? 1 : STROP);
 const CEKEJ_S = Number(process.env.RUNAR_PROHLIZEC_CEKEJ_S) || 600;
 const SLOZKA = process.env.RUNAR_PROHLIZEC_FRONTA || path.join(os.tmpdir(), 'runar-prohlizece');
 const STARE_MS = 15 * 60 * 1000;   // pid může dostat jiný program; žádná kontrola neběží déle než 4 min
+// Tep (2026-12-29): kdo čeká nebo drží místo, sahá na svůj soubor; kdo přestal, o něj přijde, i když jeho pid žije. Zabitý pre-push nechal
+// lístek, jeho pid dostal protipriklady.py a ten pak s celou frontou čekal 10 min sám na sebe (žádný prohlížeč přitom neběžel).
+const TEP_MS = (Number(process.env.RUNAR_PROHLIZEC_TEP_S) || 30) * 1000;
 const PRIZNAK = '--head' + 'less=new';
 
 const spi = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-function zije(soubor, pid) {
-  try { if (Date.now() - fs.statSync(soubor).mtimeMs > STARE_MS) return false; } catch (e) { return false; }
+function zije(soubor, pid, mez) {
+  try { if (Date.now() - fs.statSync(soubor).mtimeMs > (mez || STARE_MS)) return false; } catch (e) { return false; }
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
 }
 const PREPINACE = ['--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-default-apps', '--disable-sync',
@@ -64,6 +67,14 @@ function dohled() {
 }
 const smaz = (f) => { try { fs.unlinkSync(f); } catch (e) {} };
 
+// Místo drží vlákno, ne časovač: kontrola umí hlavní vlákno na minuty zablokovat (execFileSync). Po STARE_MS přestane, zaseknutá místo pustí.
+function tep(soubor) {
+  const { Worker } = require('worker_threads');
+  new Worker('const fs=require("fs"),{workerData:w}=require("worker_threads"),k=Date.now()+w.dost;const t=setInterval(()=>{if(Date.now()>k)return clearInterval(t);' +
+    'try{const d=new Date();fs.utimesSync(w.soubor,d,d)}catch(e){}},w.po);',
+    { eval: true, execArgv: [], env: Object.assign({}, process.env, { RUNAR_PROHLIZEC_MAM: '1', NODE_OPTIONS: '' }), workerData: { soubor, po: TEP_MS / 6, dost: STARE_MS } }).unref();
+}
+
 let pustMisto = () => {};
 // Vrátí true = má místo, false = čekání vypršelo a běží bez něj.
 function pockej() {
@@ -71,20 +82,22 @@ function pockej() {
   const zacatek = Date.now();
   const listek = path.join(SLOZKA, 'ceka-' + String(zacatek).padStart(15, '0') + '-' + process.pid);
   fs.writeFileSync(listek, '');
-  let misto = null;
+  let misto = null, tepl = Date.now();
   process.on('exit', () => { smaz(listek); });
   pustMisto = () => { if (misto) smaz(misto); };
   while (Date.now() - zacatek < CEKEJ_S * 1000) {
+    // zápis, ne jen čas: po probuzení počítače jsou staré všechny lístky a kdo přijde první, smaže i ten můj (jméno a pořadí zůstává)
+    if (Date.now() - tepl > TEP_MS / 6) { tepl = Date.now(); try { fs.writeFileSync(listek, ''); } catch (e) {} }
     const prvni = fs.readdirSync(SLOZKA).filter((n) => /^ceka-\d+-\d+$/.test(n)).sort().find((n) => {
-      const f = path.join(SLOZKA, n), ok = zije(f, Number(n.split('-')[2]));
+      const f = path.join(SLOZKA, n), ok = zije(f, Number(n.split('-')[2]), TEP_MS);
       if (!ok) smaz(f);
       return ok;
     });
     // místa bere jen první ve frontě → dva naráz neuklidí ani neobsadí totéž místo
     if (prvni === path.basename(listek)) {
       const mista = fs.readdirSync(SLOZKA).filter((n) => /^misto-\d+$/.test(n)).map((n) => path.join(SLOZKA, n));
-      const plna = mista.filter((f) => { const ok = zije(f, Number(f.split('-').pop())); if (!ok) smaz(f); return ok; });
-      if (plna.length < strop()) { misto = path.join(SLOZKA, 'misto-' + process.pid); fs.writeFileSync(misto, ''); }
+      const plna = mista.filter((f) => { const ok = zije(f, Number(f.split('-').pop()), TEP_MS); if (!ok) smaz(f); return ok; });
+      if (plna.length < strop()) { misto = path.join(SLOZKA, 'misto-' + process.pid); fs.writeFileSync(misto, ''); tep(misto); }
       if (misto) {
         smaz(listek);
         for (const n of fs.readdirSync(SLOZKA)) if (/^t-\d+$/.test(n) && !zije(path.join(SLOZKA, n), Number(n.slice(2)))) uklid(path.join(SLOZKA, n), 0);
@@ -145,6 +158,17 @@ if (require.main === module && process.argv.includes('--test')) (async () => {
   rekni(l.kod === 0 && l.out === 'hned' && !l.err, 'skript bez prohlížeče na nic nečeká');
   rekni(dlouho.kod === 0 && /neuvolnilo/.test(dlouho.err), 'po vypršení čekání kontrola běží a řekne to');
   await drzi;
+  // Lístek i místo po zabité kontrole, jejichž pid už patří živému programu (tady testu samému).
+  for (const [d, jm] of [['j', 'ceka-000000000000001-' + process.pid], ['k', 'misto-' + process.pid]]) {
+    fs.mkdirSync(path.join(D, d)); const f = path.join(D, d, jm); fs.writeFileSync(f, ''); const stare = new Date(Date.now() - 60000); fs.utimesSync(f, stare, stare);
+    const po2 = await pust(kont, ['1', '10'], { RUNAR_PROHLIZECU: '1', RUNAR_PROHLIZEC_CEKEJ_S: '8' }, d);
+    rekni(po2.kod === 0 && !po2.err, 'opuštěný soubor ' + jm.split('-')[0] + ' s cizím živým pid frontu nedrží');
+  }
+  const blok = skript('blok.js', '// ' + PRIZNAK + '\nconst t=Date.now();Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,3500);console.log("0 "+t+" "+Date.now());');
+  const T = { RUNAR_PROHLIZECU: '1', RUNAR_PROHLIZEC_TEP_S: '1.2' }, b1 = pust(blok, [], T, 'l');
+  await new Promise((r) => setTimeout(r, 700));
+  const dva = await Promise.all([b1, pust(kont, ['1', '300'], T, 'l'), pust(kont, ['2', '300'], T, 'l')]);
+  rekni(dva.every((r) => r.kod === 0 && !r.err) && naraz(dva) === 1, 'zablokovaná kontrola i čekající svá místa udrží (naráz ' + naraz(dva) + ')');
   const vn = await pust(vnorena, [], { RUNAR_PROHLIZECU: '1' }, 'e');
   rekni(vn.kod === 0 && /^v /.test(vn.out), 'kontrola spuštěná z kontroly nečeká sama na sebe');
   // Místo Chrome dětský node, který drží otevřený soubor v profilu a po kill ještě chvíli žije vnuk (jako Chrome).
@@ -159,7 +183,7 @@ if (require.main === module && process.argv.includes('--test')) (async () => {
   const D2 = path.join(D, 'i', 't-999999'); fs.mkdirSync(D2, { recursive: true }); fs.writeFileSync(path.join(D2, 'zbytek'), 'x');
   await pust(kont, ['1', '10'], null, 'i');
   rekni(!fs.existsSync(D2), 'zbytek po zabité kontrole uklidí další');
-  rekni(['a', 'c', 'd', 'e', 'g', 'h', 'i'].every((f) => fs.readdirSync(path.join(D, f)).length === 0), 'po doběhnutí nezůstal lístek, obsazené místo ani profil prohlížeče');
+  rekni(['a', 'c', 'd', 'e', 'g', 'h', 'i', 'j', 'k', 'l'].every((f) => fs.readdirSync(path.join(D, f)).length === 0), 'po doběhnutí nezůstal lístek, obsazené místo ani profil prohlížeče');
   try { fs.rmSync(D, { recursive: true, force: true }); } catch (e) {}
   process.exit(zle ? 1 : 0);
 })();
