@@ -202,6 +202,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
       '(`node scripts/utils/zdroje.js --check <draft>`): a sentence close to a rejected one stops the draft, and the session reads the tries of the same part\n' +
       'before the owner sees anything (H182).');
     else chybi.push('heslo ' + runa + ': záznam pokusů docs/runy/' + runa.toLowerCase() + '.zkouseno.md (H178)');
+    if (druh === 'single' && verze === 'V4' && obrazy(h).length) e.navrh = e.navrh.filter((x) => !/^7\. Images/.test(x));   // 2026-12-29: schválené obrazy výš jsou, „není zdroj“ by jim odporovalo
     if (e.navrh.length) neZdroj.push('docs/runy/' + runa.toLowerCase() + '.md: ' + e.navrh.join(' · '));
     e.varovani.forEach((v) => neZdroj.push(runa + ': ' + v));
   }
@@ -228,7 +229,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     '**Use only what is below.** Labs, Czech origins, talks with Gemini and memory are not sources. If the package lists MISSING APPROVED SOURCE,\n' +
     'do not write the text: report what is missing. Copy the three lines above to the top of your draft; in the owner\'s message the Label line\n' +
     'stands above every sample. When the owner decides, the state becomes approved Hnnn or rejected Hnnn and the label goes into the rune\'s\n' +
-    'record of tries (docs/runy/<rune>.zkouseno.md). Write the draft in English only; Icelandic follows once the owner approves the English.\n\n';
+    'record of tries (docs/runy/<rune>.zkouseno.md). This draft is the English one (the owner judges proposals in English); the Icelandic is written afterwards, in Icelandic from the start, never translated.\n\n';
   return { kod: chybi.length ? 2 : 0, text: hlava + telo, otisk, chybi, interim };
 }
 

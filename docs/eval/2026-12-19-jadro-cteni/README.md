@@ -1170,3 +1170,24 @@ Můj pohled vznikl před otevřením rozhovoru s Gemini (https://share.gemini.go
 **Zbývá z nálezů, neopraveno:** úkol neříká sféru a napětí · stíny 3.2 a 3.3 s 🔶 jsou uvnitř schváleného oddílu · K69 má 20 slov proti stropu 16 · příklady u T02 („you may be…“, „the runes remind…“) jdou proti řádku o oslovení (soubor CODE-tune).
 
 **Rozdělení kontrol (návrh):** pevný tvar (chybí obraz, „you“ ve větě 2 nebo 4, runa jako činitel, *A, or B?*) → stroj, jen na návrhu · rozpory mezi pravidly → čistý čtenář po dávce schválených řádků · smysl věty → slepý čtenář, jako dnes · nic dalšího, nic nového neblokuje.
+
+## 73. Řádky po verdiktech Gemini: přesná znění, která čekají na „platí“ (2026-12-29, H286)
+
+Owner řekl, že platí i s Geminiho úpravou. Kontrola chce „platí“ k přesnému textu pod číslem (`ano.py`), a druhá věta se sloučila s definicí 90,
+tak se znění ukazují jednou. Po „platí“: řádky do karet (121 místo *person*; 127 místo řádků 2 a *how it is carried over*; 117 místo *cage* a
+*input taken literally*; 122 do T26 bez *allowed*; 114 místo dovětku u *subtext*; 115 a 118 místo svých 🔶 řádků), `ano.py`, čistý čtenář.
+
+121. **who is addressed** — *"You" stands only in the scene of a reading (sentences 1 and 3), when the image gave the reader a part in it, and in a Lantern question. Sentence 2, the question of sentence 4, the thought, the Mirror and the rune of the day never say "you".*
+127. **2 what the image holds** — *Sentence 2 says how such a thing goes in a life, not what it is called: what a person does instead, what shows outside and what happens inside, or what it may cost (may or not always, never will). It hints: it does not say what the image means, names no area of life, does not retell the scene and gives nothing away of sentence 3. The rune is never a thing or an actor in it.*
+122. **No definition of the rune inside a reading.** — *A reading never defines the rune: what it means in general, its history and its poems stay in the rune entry as a source for the writer. Sentence 2 speaks of how such a thing goes in a life; it is not a definition of the rune.*
+123. **writer inputs** — *The writer of a single reading gets, on top of the basic inputs (the core, the sphere and its tension, the image and the reader's place in it): the four sentence definitions, the line of intent, one or two lines on what the stages share, what the move gives and what it costs, and three approved readings (bowl, spoon, kettle). The shared principle goes to the Mirror, the concrete stage to Lantern 1. Rules about the form of a sentence are checked after writing.*
+114. **breakdown under the image** — *Under every image, before any sentence is written: what is done, noticed or happens in the picture, the same move in each of the five stages (relationships · work and creating · direction and decisions · me and my habits · body and energy), also what happens only in the head, and what it gives and what it costs; a stage may stay empty, and all stay within the rune's guardrails. End with what the stages share, without naming a stage. Each tension should also give a second, different scene. None of this is part of the reading.*
+115. **where a person finds themselves** — *Before the four sentences, one line says what the reading tells the reader, without naming any area of life; the writer gets it. Where in a life a person may recognise themselves stays with us, to check the sentences against.*
+117. **input of each sentence** — *Each sentence gets only its own input. Words are not forbidden in the writing input, what should not be said is simply not given: no word for the emotion, and the thought gets the tension without the things of the image. Hard guardrails stay in the check after writing.*
+118. **human situation** — *A human situation is not an image and does not replace sentence 1. Its general form belongs to the Mirror, its concrete stage to Lantern 1, then the sphere card; sentences 2 and 3 only rest on it.*
+
+**Druhá kontrola rozporů** (čistý čtenář, balíček s těmito řádky): ve zněních žádný přímý rozpor. Dva nálezy v balíčku opraveny (obrazy zároveň
+schválené i „není zdroj“, jazyk návrhu).
+
+**Zůstává:** příklady s „you“ u T02 (soubor CODE-tune) · úkol pro pisatele neříká sféru a napětí · před kontrolou na runu jako činitele rozhodnout
+otázku 101 (*Kenaz shows how…*) · K67 a další starší obrazy v seznamu.
