@@ -470,7 +470,6 @@ i v angličtině a mezera zaniká sama. To je levnější a nikoho to nečeká.
 
 ## Nálezy z workflow — k triáži
 
-- **Balíček zdrojů podá i návrh uvnitř schváleného oddílu** (CODE-v4 2026-12-27, ověřeno): `zdroje.js` bere celý `##` oddíl hesla s ✅ v nadpisu, takže pisateli jde i řádek 🔶 (Kenaz, napětí 3.3e); naopak ✅ řádek v oddílu 🔶 (Kenaz → Gebo) se nepodá. Rozhodovat po řádcích tabulek. Lab `docs/eval/2026-12-19-jadro-cteni/README.md` §46.
 
 ### Haiku 5.5 (vyšel 2026-10-07) — kde by šel použít; srovnání s lunou čeká na ownerovo ano (hlášení b4365ead) (CODE-tune)
 Owner: *„Zjisti všechno o Haiku 5.5… Nabízí se nám nějaké možnosti, jak tyhle levné modely používat? Jak by se dal porovnat s Luna 6?“*
