@@ -97,7 +97,9 @@
    }
   },
   "H20": {
-   "prekonano": ["H288"],
+   "prekonano": [
+    "H288"
+   ],
    "typ": "směr",
    "overeno": "jádro 4J1–4J10 bez rozporu"
   },
@@ -137,7 +139,9 @@
    "overeno": "jádro 4J1–4J10 bez rozporu"
   },
   "H27": {
-   "prekonano": ["H288"],
+   "prekonano": [
+    "H288"
+   ],
    "typ": "směr",
    "overeno": "zkouší se (test), jádro 4J1–4J10 bez rozporu; owner „zkusíme bez you a uvidíme“ = směr k testu, ne rozhodnutí (do 2026-12-05 tu stálo „rozhodnutí“ — našel audit zákazů Runar-read)",
    "puvod": {
@@ -367,7 +371,9 @@
    ]
   },
   "H46": {
-   "prekonano": ["H288"],
+   "prekonano": [
+    "H288"
+   ],
    "typ": "rozhodnutí",
    "overeno": "jádro 4J1–4J10 bez rozporu",
    "puvod": {
@@ -691,7 +697,9 @@
    }
   },
   "H75": {
-   "prekonano": ["H288"],
+   "prekonano": [
+    "H288"
+   ],
    "typ": "směr",
    "overeno": "sedí s H69 a H72 (různé závěry téže sféry), 4J10 (nikdy všechno naráz) a s pochvalou Wunja („více variant, jak ji chápat“, knihovna/pochvalene-obrazy.json); měřeno ne",
    "puvod": {
@@ -785,7 +793,9 @@
    }
   },
   "H82": {
-   "prekonano": ["H288"],
+   "prekonano": [
+    "H288"
+   ],
    "typ": "směr",
    "overeno": "dřívější soupisy nalezené: krok44-zdroj-gpt.md oddíl 3 (24 run po 6, 2026-11-03), katalog Gemini 2026-12-02, Gebo krok30; kostra na ně do 2026-12-06 neodkazovala; sedí s H79",
    "puvod": {
@@ -3918,6 +3928,24 @@
     "otisk": "91360e2f470d",
     "kde": [
      "2026-12-29 12:09 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H289": {
+   "typ": "směr",
+   "overeno": "zpráva ownera v session 77e28b58, 2026-12-29 12:37, věta čtena v přepisu celá (předala jiná session).",
+   "otazka": "What should stand under a chosen area of life in the Lantern?",
+   "vyklad": "A few words showing what can be meant by the area, so it is not one narrow box and the person's mind gets somewhere to go.",
+   "vaha": "direction",
+   "temata": [
+    "lucerna"
+   ],
+   "puvod": {
+    "otisk": "819c2f6e0334",
+    "kde": [
+     "2026-12-29 12:37 session 77e28b58"
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []

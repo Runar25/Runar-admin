@@ -20,6 +20,7 @@
 | not saying everything | the reading does not say everything (H95) | ✅ |
 | self-knowledge | questions for self-knowledge will be tried in three ways (H16) | ✅ direction |
 | on screen | a circle with the lantern in the middle (the small wheel is kept in reserve); the middle = the whole image; Lantern 1 lights up on touch and the text under it: owner's pick in the preview, D 2026-12-29 (2), (3) | 🔶 preview only, not in the app |
+| words under an area of life | under the chosen area a few words show what can be meant by it, so that it is not one narrow box and the mind gets somewhere to go (H289); whether they are only read or can be chosen is open (the second step of choosing was dropped, H123) | 🔶 direction, form open, no words yet |
 
 ## Gaps and open
 | # | open | from |
