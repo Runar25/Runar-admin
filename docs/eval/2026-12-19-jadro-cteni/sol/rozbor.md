@@ -29,8 +29,8 @@ pozorování nevymýšlí. Kvalita věty 2 je tedy kvalita řádku, který dosta
 | „People often…“ 10/10 | moje slova *„It speaks of people in general“* |
 | „you“ ve větě 4 | napsal jsem *„impersonal“*; model tomu nerozumí jako „bez you“ |
 | buď–anebo a ano/ne otázky 7/10 | schválené znění *„at least two honest answers“*: model dá dvě možnosti nebo ano/ne |
-| postava ve větě 3 u obrazů bez čtenáře (*the figure*, *the torch bearer*, *the smith*) 4/4 u pochodně a kovárny | „another force comes in“ + obraz bez čtenáře: model si dosadí jednajícího |
-| vzory skoro nic nezměnily | pokyn po větách přebil vzory |
+| postava ve větě 3 u obrazů bez čtenáře (*the figure*, *the torch bearer*, *the smith*) 3 ze 4 u pochodně a kovárny (celkem s „the others“ v 7/10, viz `puvod.md`) | „another force comes in“ + obraz bez čtenáře: model si dosadí jednajícího |
+| tvar vět ze vzorů nepřevzal; u kovárny ale převzal zápletku ze lžíce | oprava původního „vzory nic nezměnily“ → `puvod.md` |
 | věta 3 občas prázdná nebo nesmyslná (č. 2, 7, 8, 10 věta 4) | sklon modelu bez přemýšlení; kód to nepozná |
 
 ## Doporučení

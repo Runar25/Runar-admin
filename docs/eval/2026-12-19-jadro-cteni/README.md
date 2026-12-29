@@ -1209,3 +1209,8 @@ Po novém klíči se pustí pod číslem P25 a ke každému řádku očekáván�
 **Výsledek (10 čtení, `sol/rozbor.md`):** věta 2 je přeformulovaný řádek „co fáze sdílejí“ (10/10), věta 4 z 7/10 uzavřená nebo buď–anebo,
 u obrazu bez čtenáře věta 3 dosadí postavu, vzorová čtení skoro nic nezměnila; žádné z 10 neprošlo všemi schválenými řádky. Doporučení:
 věty psát a schvalovat dopředu, živé psaní nepoužívat (čeká na ownera, V-131).
+
+## 76. Odkud se vzalo, co sol řekl (H290)
+
+Zadání, parametry, rozdíl proti appce a zdroj každé formule: `sol/puvod.md`. Owner: zatím statické části doplněné živým. Navrženo pořadí
+toho, co je důležité (V-132), a zkouška živé odpovědi nad hotovým čtením (V-133).

@@ -3950,6 +3950,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H290": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-29, čtena celá.",
+   "otazka": "After the live-sentence trial: how to go on?",
+   "vyklad": "For now use the static parts complemented by live: the model answers a question we tune, over an already finished reading; everything that goes to the model is written down with where each word came from.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "20d963410c9f",
+    "kde": [
+     "2026-12-29 13:07 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
