@@ -3884,6 +3884,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H287": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-29 11:49, čtena celá.",
+   "otazka": "Do the eight rows hold; how did the wrong fix happen; will the rows work for live sentences written by sol without thinking?",
+   "vyklad": "The eight rows hold. Two questions to answer: the remedy for the wrong fix, and live generation on sol without thinking.",
+   "vaha": "decision",
+   "jednorazove": "stav napětí jen v hesle runy; řádky do karet, až je zápis ano.py přijme",
+   "puvod": {
+    "otisk": "32ab84770c43",
+    "kde": [
+     "2026-12-29 11:49 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }
