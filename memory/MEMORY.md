@@ -87,4 +87,4 @@ Druh pravdy: 🔒 externě ukotveno · 📜 kánon · 🔄 interně rozhodnuto �
 - [Jedna primární definice](definice-jedna-primarni.md) — řekne-li owner nebo Gemini něco jiného, napřed ukaž, jak je to zapsané (2026-12-26)
 - [V4: známky u zdroje](znamky-u-zdroje.md) — každý vstup V4 má známku v knihovna/ (A–D, X, ?, historie); ownerovu známku z chatu zapsat hned
 - [V4: jak pracujeme](v4-jak-pracujeme.md) — cesta návrhu s datem a důvodem, nad ní definice (co část říká, ne jak zní), celé čtení; platí pro všechny části (owner 2026-12-27)
-- [Soubory k předání](soubory-do-schranky.md) — ukázané soubory rovnou otevřít v Průzkumníku, pohromadě (owner 2026-12-28; schránka přestala fungovat)
+- [Soubory k předání](soubory-do-schranky.md) — každý výpis souborů kartou „Show in Explorer“ (reveal_path), všechny session (owner 2026-12-29)
