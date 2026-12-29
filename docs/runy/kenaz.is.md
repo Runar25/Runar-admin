@@ -51,3 +51,5 @@ Skrifað á íslensku eftir að enski textinn var samþykktur, ekki þýtt. Athu
 ## 12. Backstage
 
 ## 13. Already thought and tried — look here before proposing anything for Kenaz
+
+## 14. Approved whole readings ✅ (owner 2026-12-23, H238; 2026-12-28, H280)

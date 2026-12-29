@@ -97,7 +97,7 @@ function heslo(text) {
     if (/Already thought and tried/i.test(nadpis)) { zkouseno.push(o.trim()); continue; }
     const schvaleno = /✅/.test(nadpis) && ODKAZ_OWNERA.test(nadpis);
     if (/✅/.test(nadpis) && !schvaleno) varovani.push('„' + nadpis + '“ má ✅ bez odkazu na ownera (H…, D …, owner datum) — bere se jako návrh');
-    if (schvaleno || /from the code/i.test(nadpis)) zdroj.push(o.trim());
+    if (schvaleno || /from the code/i.test(nadpis)) zdroj.push(o.split('\n').filter((r) => !(/^\|/.test(r) && /🔶/.test(r))).join('\n').trim());   // 2026-12-29: 🔶 řádek tabulky není zdroj ani uvnitř schváleného oddílu
     else navrh.push(nadpis);
   }
   return { zdroj, navrh, zkouseno, varovani };
@@ -320,7 +320,7 @@ function test() {
     'kostra/runar.md': '# Rúnar\n## How he speaks\n| what | def | w | s |\n|---|---|---|---|\n| third person | never I | 🔒 | D 2026-12-15 (1) |\n| idea | maybe | 🔶 | lab |\n## Open and waiting\n| ❓1 | secret open question | x |\n',
     'kostra/pravidla-textu.json': JSON.stringify({ rules: [{ id: 'T01', applies_to: ['all'], rule: 'No prediction.', understanding: 'u' }, { id: 'T99', applies_to: ['life rune'], rule: 'Only life rune.', understanding: 'u' }] }),
     'docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md': '# Card V4: single\n**State:** MOVING → [lab](x)\n**Needed to write — single:** s1\n## Valid in V4\n| s1 | scene | ✅ |\n| s3 | twist | 🔶 lab |\n### Waiting ideas\n| N1 | hidden idea | x | y |\n## Gaps and open\n| 9 | gap | x |\n',
-    'docs/runy/isa.md': '# Isa\n## 1. Identity (from the code, not copied)\nrune 11\n## 2. Meaning without images ✅ (owner 2026-12-16, H174)\nM1 It stops, and stays as it was.\n## 3. Words 🔶\nWORDPROPOSAL\n## 8. Defs ✅ (nobody)\nNOREF\n## 7. Images\n| K1 | Ice closes the well. | x | S1 | nature | ✅ H1 | o | u | l |\n| K2 | BADIMAGE melts. | x | S1 | nature | 🔶 | o | u | l |\n## 13. Already thought and tried\nKept in the record.\n',
+    'docs/runy/isa.md': '# Isa\n## 1. Identity (from the code, not copied)\nrune 11\n## 2. Meaning without images ✅ (owner 2026-12-16, H174)\nM1 It stops, and stays as it was.\n| e | ROWPENDING | 🔶 lab |\n## 3. Words 🔶\nWORDPROPOSAL\n## 8. Defs ✅ (nobody)\nNOREF\n## 7. Images\n| K1 | Ice closes the well. | x | S1 | nature | ✅ H1 | o | u | l |\n| K2 | BADIMAGE melts. | x | S1 | nature | 🔶 | o | u | l |\n## 13. Already thought and tried\nKept in the record.\n',
     'docs/runy/isa.zkouseno.md': '# Record\n## Already thought and tried\n| 1 | under the ice the water may still be there | known | x |\n',  // doc-links:ok 2026-12-17 záměrně: soubor samotestu (obsah vymyšlený)
   };
   const io = (zmena) => { const s = Object.assign({}, SOUB, zmena || {}); return { cti: (p) => (p in s ? s[p] : null), kolekce: (r) => (r === 'Jera' ? 'Jera is the turning of the year.' : null) }; };
@@ -378,6 +378,7 @@ function test() {
     chk('24. karta neříká, co je potřeba → MISSING, ne tichá zelená', s3.kod === 2 && /bez kterých řádků/.test(s3.text)); }
   { const bez = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': SOUB['docs/runy/isa.md'].replace('✅ H1', '🔶') }), { cast: 'scene' });
     chk('27. jedno čtení dostane jen obrazy se stavem ✅; bez nich MISSING', /Ice closes the well/.test(b.text) && !/BADIMAGE/.test(b.text) && bez.kod === 2 && /obraz runy Isa/.test(bez.text)); }
+  chk('28. 🔶 řádek tabulky uvnitř schváleného oddílu hesla pisatel nedostane', /M1 It stops/.test(b.text) && !/ROWPENDING/.test(b.text));
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   const spatne = ok.filter((x) => !x[1]).length;
   console.log(spatne ? 'FAIL  zdroje.js --test: ' + spatne + ' z ' + ok.length : 'OK    zdroje.js --test: ' + ok.length + ' stavů');

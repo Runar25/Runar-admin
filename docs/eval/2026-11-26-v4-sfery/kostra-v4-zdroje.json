@@ -3868,6 +3868,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H286": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-29, s vloženou tabulkou verdiktů Gemini.",
+   "otazka": "Do rows 114-126 hold, with Gemini's adjustments?",
+   "vyklad": "They hold with the adjustment: sentence 2 is one row with the earlier definition. Exact final texts are shown once more for the record.",
+   "vaha": "decision",
+   "jednorazove": "kostra/runar.md a vzory čtení zapsány; řádky karet po „platí“ k přesnému znění (lab §73)",
+   "puvod": {
+    "otisk": "184884830b15",
+    "kde": [
+     "2026-12-29 11:17 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

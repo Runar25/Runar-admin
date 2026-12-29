@@ -54,7 +54,7 @@ only approved rows; proposals are listed as not a source. If something is missin
 stops. Every draft starts with the package header (purpose, v2 or V4, rune, fingerprint).
 | kind | version | sources | rune meaning |
 |---|---|---|---|
-| single | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · `docs/postup-obraz.md` | entry + spheres |
+| single | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` | entry + spheres |
 | single | v2 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `kostra/cteni-v2.md` · `kostra/slova-pro-model.md` · `v2/runar-character.js` (production prompt) | collection |
 | mirror | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md` | entry + spheres |
 | lantern | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/lucerna.md` | entry + spheres |
