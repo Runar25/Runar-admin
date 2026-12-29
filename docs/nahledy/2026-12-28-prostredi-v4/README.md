@@ -76,12 +76,16 @@ písmo z „Aa“ se do něj nevejde; při stavbě buď strop délky, nebo káme
 ## Páté kolo (2026-12-29 večer)
 | obrazovka | jeho slova | co je v náhledu teď |
 |---|---|---|
-| Zrcadlo: rub | „bez vnitřního ramecku … by mel vic vyplnt obrazovku. nebo se mozue ve svoji posledni fazy jeste vice priblizit. a tim jako by ukazat focus“ | jen vnější obrys kamene, plný; po otočení se kámen přiblíží až na šířku obrazovky (352 z 360 px) a text má stejné písmo jako čtení |
+| Zrcadlo: rub | „bez vnitřního ramecku … by mel vic vyplnt obrazovku. nebo se mozue ve svoji posledni fazy jeste vice priblizit. a tim jako by ukazat focus“ | jen vnější obrys kamene, uvnitř pozadí obrazovky (viz níž); po otočení se kámen přiblíží až na šířku obrazovky (352 z 360 px) a text má stejné písmo jako čtení |
 | Zrcadlo: hladina (záloha) | „runy byt viditelne od zacatku u spreadu v jedne linii a padat polameji. kolem 2sec max. mozna delsi srerad … trochu vic“ | jedna řada od první chvíle, pád 0,85 s; text vyjíždí po 1,5 s u jedné runy, 2,0 a 2,1 s u Norn a Kříže, 2,4 a 2,5 s u Podkovy a Yggdrasilu. Do tvaru výkladu už nepadají |
 | návrat z detailu runy | „tap to close … drobne pismo nebo znam nebo neco“ | jméno s × jako u jedné runy, pod ním drobně *Tap to see all the runes*; vrátí i ťuknutí na kámen, vedle něj a ‹ BACK |
 | slova pod oblastí | „pod textem … co vsechno se da pod pojmem napriklad relationship predstavit, at nevytvarime jen jednu skatulku“ | místo pod textem Lucerny (u výkladu pod kruhem) jako šedý pruh. Slova napsaná nejsou: balíček zdrojů hlásí chybějící schválený zdroj |
 
 Změřeno: text Zrcadla leží uvnitř obrysu kamene u všech 25 run (každý řádek s rezervou 6 px); návrat pěti cestami skutečným ťuknutím.
+
+Dodatek téhož večera: *„v zrcadle ma byt stejna barva jako na pozadi. zrcadlo ndela nove pozadi. originalni rub kamen take zustane jako zaloha.“*
+Kámen proto nemá vlastní výplň a v náhledu stojí tři podoby: rub (platí), původní rub ze čtvrtého kola a hladina (zálohy). T-43 *„ano“*:
+slova pod oblastí jsou jen ke čtení.
 
 ## Otevřené z karet, náhled o nich nerozhoduje
 Čtení bez sféry (17) · Blank (70) · čtení pro někoho jiného (71) · jméno a čas (11, 12) · jestli výklad bude mít i otázku (vyklady „with and without a question“).

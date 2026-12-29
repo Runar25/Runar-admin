@@ -26,10 +26,9 @@
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
-- **T-43** (2026-12-29, náhled `prostredi-v4`, část 3) Mají být pod oblastí života tři až čtyři slova jen ke čtení, ne k dalšímu výběru?
 
 ## Zodpovězeno
-- (2026-12-29) T-42 „vypada to dobre“; T-39 rub kamene, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3), (4)).
+- (2026-12-29) T-43 „ano“ (jen ke čtení, DECISIONS 2026-12-29 (5)); T-42 „vypada to dobre“; T-39 rub kamene, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3), (4)).
 - (2026-12-29) T-37: „je dobra. pouzijem“ → postavené; T-38: „sql hotovo.“ → ověřené.
 - (2026-12-28) T-36: „kolekce 3. nejlepsi!“ a T-35: „10. chtel jsem ke cteni.“ → postavené (DECISIONS 2026-12-28 (7)).
 
