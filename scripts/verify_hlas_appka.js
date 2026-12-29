@@ -167,8 +167,8 @@ const srv = http.createServer((req, res) => {
     showAppTab('reading'); lang = 'en'; _readingMode = 'mine'; userTier = 'premium'; await runa('Fehu');
     const puv = callProxy, pend = [], puvPend = _pendAdd; _pendAdd = (k, x) => { pend.push([k, x.reading_id]); }; const prvni = _rtNyni().id;
     const puvSouhlas = _needsQuestionConsent; _needsQuestionConsent = () => false;
-    callProxy = async function (s, p, t2, u, c, meta, mode) { if (mode !== 'ask') return puv.apply(null, arguments); await ceka(400); return { text: 'Stará odpověď.' }; };
-    document.getElementById('ask-input').value = 'Why?'; const a = askRunar(); resetReader(); await runa('Uruz'); await a;
+    callProxy = async function (s, p, t2, u, c, meta, mode) { if (mode !== 'ask') return puv.apply(null, arguments); await new Promise((r) => { window.__pustAsk = r; }); return { text: 'Stará odpověď.' }; };
+    document.getElementById('ask-input').value = 'Why?'; const a = askRunar(); resetReader(); await runa('Uruz'); window.__pustAsk(); await a;   // dorazí až po dopsání druhého čtení (dřív by ji smazalo samo)
     const v = { askCount: _askCount, stara: document.getElementById('ask-runar').textContent.includes('Stará odpověď'), pend: JSON.stringify(pend), cekane: JSON.stringify([['pendingAsks', prvni]]), nove: _rtNyni().id !== prvni };
     _pendAdd = puvPend; callProxy = puv; _needsQuestionConsent = puvSouhlas;
     const f = window.fetch; window.fetch = async (u, o) => { if (String(u) === EL_PROXY) await ceka(400); return f(u, o); };
