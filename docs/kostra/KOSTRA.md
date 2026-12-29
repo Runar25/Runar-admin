@@ -326,7 +326,7 @@ Jak s kterým vstupem model pracuje (kolik převezme, do které věty, co si v o
 |---|---|---|---|---|---|---|---|
 | P09 | 2026-11-23 | Úhly pohledu ve větě 3 (dvě strany, bod zlomu, přehlížená stránka …) | K3 | — | data pro 5 run; úhly podle Gemini jako druhy, obsah z ownerových popisů | 2026-11-23 „ano, přesně tak“ | až po krocích 1–3 plánu |
 | P22 | 2026-12-01 | Kenaz se sférami ve v2 (sféra = obraz ze sféry + slovo významu sféry) | K1 K2 | — | tabulka obraz × sféra: každý obraz unese právě jednu sféru (slepý soudce); 6 nových obrazů, IS ověřeno | 2026-12-01 „udělej mi to na Kenaz a já ho budu testovat na produkci“ | CODE-tune zapíše řádky do RUNE_IMAGES; owner testuje a pošle rozbor |
-| P25 | 2026-12-29 | Živé věty V4: sol 6 bez přemýšlení píše věty 2–4 k hotovému obrazu (Kenaz) | K1 K2 K3 | — | — | 2026-12-29: „ano, uprav kontrolu a zkus to na solu. max 10 cteni. chceme to jen vyzkouset.“ | — |
+| P25 | 2026-12-29 | Živé věty V4: sol 6 bez přemýšlení píše věty 2–4 k hotovému obrazu (Kenaz) | K1 K2 K3 | 1× (posl. 2026-12-29) | — | 2026-12-29: „ano, uprav kontrolu a zkus to na solu. max 10 cteni. chceme to jen vyzkouset.“ | — |
 
 ## Pokusy: nápad
 
