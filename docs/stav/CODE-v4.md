@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-29 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-135
+**Poslední číslo otázky:** V-136
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -9,7 +9,7 @@
 - **H250–H256:** nic od nuly; jádro pro Kenaz od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa), u pravidla jeho původní věta; hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil). Hotová věta = prošla zkouškou proti definici (karta); jeho věta sama definice není; rozdíl od zapsaného napřed ohlásit.
 - **Postup platí (H246):** po pěti větách pod čísly; odpovědi platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Oprava balíčku hotová (DECISIONS 2026-12-25 (3)).
 - **Kontrola „ano“ postavena (H247).** Řádek se odznačí z 🔶 až po `python -X utf8 scripts/utils/ano.py zapis --otisk … --cislo N`; ukazuje se anglický text řádku, ne překlad (12-25).
-- **Teď (12-29, §76–§77, H290):** hybrid: čtení psané dopředu; Lucerna 1, 2 hotové texty (H216), živě nejspíš jen vlastní otázka (V-134). Po V-135 zkouška produkční cestou (`DRY=1`, bez ✦, čtení s mísou), očekávání napřed. Dluh: tabulka obrazů v heslu nemá napětí.
+- **Teď (12-29, H290–H294):** čtení psané dopředu, ladí se pisatel tady, ne model. Další: napětí do tabulky obrazů v `kenaz.md` §7 (K04, K21, K62 navrhnout), pak jedno čtení na sféru. Živé věty 2–4 jsou pozdější cíl (H238).
 - **Rekapitulace postupu (owner 12-28):** po každém bloku a po zhuštění si ji udělej sám: děláš to správně, jde to lépe, má se postup změnit?
 - **Náprava schválena (H245)**, `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; šest vět se do CLAUDE.md zapíše až po týdnu (DECISIONS 2026-12-25 (1)).
 - **Krok 1 běží od 2026-12-25** (CODE-tune, vypínač `hooks/claude/mene-textu.json`). Změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26`, výsledek a další krok předložit ownerovi. Cíle: naprava.md krok 1.
@@ -24,7 +24,7 @@
 - **Kenaz, dvě jeho hlášení z appky (bug_reports 322156bc, 1e9ecdd1, 12-22), přečíst celá před prací na Kenazu; nápady, ne rozhodnutí:** smí Kenaz nést drobné dráždění, které neřešené narůstá? · konvice = symbol naléhavosti, do kterého si člověk dosadí své; 4. věta by mohla mluvit o volání naléhavosti proti dokončení myšlenky (on: surový návrh).
 
 ## Otázky ownerovi
-- **Čeká** (12-29, §77): V-132 pořadí důležitého; V-134 živě jen vlastní otázka už v první verzi; V-135 zkouška (9 volání; nahradila V-133). 98, 99, 101, 106 v úklidu.
+- **Čeká** (12-29): V-132 pořadí důležitého; V-136 první V4 bez otázky psané po čtení (V-134, V-135 zanikly). 98, 99, 101, 106 v úklidu.
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - CODE-read 2026-12-27 své návrhy stáhl (štítky výroků, pohled na staré zprávy): neprovádět. Bod 5 Zrcadla („what it adds“) je v kartě nepotvrzený, patří do cesty Zrcadla tady.
 - **V-49** (12-26) Má mít i ✦ každé čtení vlastní?

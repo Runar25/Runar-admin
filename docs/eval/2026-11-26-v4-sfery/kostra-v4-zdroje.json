@@ -3980,6 +3980,51 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H292": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-29.",
+   "otazka": "Is the free field before the draw (THE SITUATION) part of V4?",
+   "vyklad": "No. It could come back once the model can pick the key words out of what the person writes; postponed. Nothing said about a question typed after the reading.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "5024e3ca81e8",
+    "kde": [
+     "2026-12-29 16:33 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H293": {
+   "typ": "směr",
+   "overeno": "zpráva ownera v této session 2026-12-29.",
+   "otazka": "Is it right that only live text is tuned on the model, and that what is tuned now is the writer of the static texts?",
+   "vyklad": "Say for every part whether it is written or live; tune the model prompt only for live text; for written texts tune whoever writes them here. Live reading stays the later goal (H238).",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "171a591a321d",
+    "kde": [
+     "2026-12-29 16:33 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H294": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-29.",
+   "otazka": "Start with one reading per sphere and add variants later?",
+   "vyklad": "Yes: first one written reading for each sphere; further variants are added afterwards.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "0173a63446c4",
+    "kde": [
+     "2026-12-29 16:33 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
