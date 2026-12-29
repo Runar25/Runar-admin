@@ -51,7 +51,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD26** slabý, rozporný nebo nesrozumitelný obraz v bance (číslo nebo doba v obrazu, postava, o které není jasné, že je čtenář) ← obraz v bance napsaný bez kostry (kdo je čtenář, místo, stav, prvek nesoucí význam) (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 10 (posl. 2026-12-08)
 - **VD27** tentýž obraz znovu (rebarbora dvakrát po sobě, mince u Tiwaz opakovaně) ← los obrazu bez paměti posledních obrazů (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: los · hlášení 3 (posl. 2026-09-23)
 
-Pokusy na této části: P01 (přijato) · P02 (poučení) · P03 (odloženo) · P05 (čeká na ownera) · P12 (čeká na ownera) · P13 (odloženo) · P14 (čeká na ownera) · P18 (v produkci) · P21 (čeká na ownera) · P22 (připraveno)
+Pokusy na této části: P01 (přijato) · P02 (poučení) · P03 (odloženo) · P05 (čeká na ownera) · P12 (čeká na ownera) · P13 (odloženo) · P14 (čeká na ownera) · P18 (v produkci) · P21 (čeká na ownera) · P22 (připraveno) · P25 (připraveno)
 
 ### K2 Význam (věta 2)
 
@@ -79,7 +79,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD28** obraz v bance posouvá význam runy jinam (čepel u Kenaz, chléb jako sdílení u Fehu) ← obraz napsaný mimo známý smysl runy (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: banka · hlášení 2 (posl. 2026-09-22)
 - **VD29** z čtení nejde pochopit, co runa znamená; věta významu abstraktní nebo slovníková, neplyne z obrazu ← věta esence („what the rune does“) a slovo významu bez vazby na to, co obraz ukazuje (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: pokyn · hlášení 17 (posl. 2026-12-22)
 
-Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P06 (čeká na ownera) · P11 (přijato) · P14 (čeká na ownera) · P15 (čeká na ownera) · P20 (čeká na ownera) · P22 (připraveno) · P23 (poučení) · P24 (poučení)
+Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P06 (čeká na ownera) · P11 (přijato) · P14 (čeká na ownera) · P15 (čeká na ownera) · P20 (čeká na ownera) · P22 (připraveno) · P23 (poučení) · P24 (poučení) · P25 (připraveno)
 
 ### K3 Dopad (věta 3)
 
@@ -109,7 +109,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD30** oblast se s obrazem tluče, stojí doslova jako štítek, promítne se jen názvem, nebo čtení na oblast neodpoví ← podoba oblasti × obraz se nelosují spolu; znění podoby oblasti se přebírá doslova (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: kombinace · hlášení 16 (posl. 2026-11-19)
 - **VD31** věta bez vlastní funkce: opakuje předchozí, vata, osobní propojení jen přebírá slova oblasti ← role vět 2–4 se v zadání překrývají (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: model · hlášení 7 (posl. 2026-12-04)
 
-Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P08 (nápad) · P09 (připraveno) · P10 (čeká na ownera) · P11 (přijato) · P16 (čeká na ownera) · P19 (čeká na ownera) · P20 (čeká na ownera) · P23 (poučení) · P24 (poučení)
+Pokusy na této části: P04 (odloženo) · P05 (čeká na ownera) · P08 (nápad) · P09 (připraveno) · P10 (čeká na ownera) · P11 (přijato) · P16 (čeká na ownera) · P19 (čeká na ownera) · P20 (čeká na ownera) · P23 (poučení) · P24 (poučení) · P25 (připraveno)
 
 ### K4 Otevření (věta 4)
 
@@ -235,6 +235,8 @@ Hlášení celkem 409: k vadě čtení 100, mimo čtení 309 (UI 99, chvála 76,
 
 ## Zdroje obsahu pro pokusy a jejich stav (neověřený zdroj hlídač API nepustí bez RUNAR_ZDROJ_OK)
 
+- **ověřeno** · docs/runy/kenaz.md — heslo Kenazu — jen oddíly a řádky se značkou ✅ (schváleno ownerem (H182, H206, H280))
+- **ověřeno** · docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md — karta jednoho čtení V4 — jen platné řádky (schváleno ownerem (H273, H288))
 - **neověřeno** · docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md — moderní významy 25 run (tabulka GPT: základní téma, další významy, stín) (intake od GPT (2026-11-02), nesrovnáno s ownerovými popisy ani s anglickými texty o runách)
 - **ověřeno** · RUNAR_POPISY_RUN.md — ownerovy popisy run (kánon (owner))
 - **ověřeno** · v2/runar-runes.js — klíčová slova a data run v produkci (produkce)
@@ -324,6 +326,7 @@ Jak s kterým vstupem model pracuje (kolik převezme, do které věty, co si v o
 |---|---|---|---|---|---|---|---|
 | P09 | 2026-11-23 | Úhly pohledu ve větě 3 (dvě strany, bod zlomu, přehlížená stránka …) | K3 | — | data pro 5 run; úhly podle Gemini jako druhy, obsah z ownerových popisů | 2026-11-23 „ano, přesně tak“ | až po krocích 1–3 plánu |
 | P22 | 2026-12-01 | Kenaz se sférami ve v2 (sféra = obraz ze sféry + slovo významu sféry) | K1 K2 | — | tabulka obraz × sféra: každý obraz unese právě jednu sféru (slepý soudce); 6 nových obrazů, IS ověřeno | 2026-12-01 „udělej mi to na Kenaz a já ho budu testovat na produkci“ | CODE-tune zapíše řádky do RUNE_IMAGES; owner testuje a pošle rozbor |
+| P25 | 2026-12-29 | Živé věty V4: sol 6 bez přemýšlení píše věty 2–4 k hotovému obrazu (Kenaz) | K1 K2 K3 | — | — | 2026-12-29: „ano, uprav kontrolu a zkus to na solu. max 10 cteni. chceme to jen vyzkouset.“ | — |
 
 ## Pokusy: nápad
 

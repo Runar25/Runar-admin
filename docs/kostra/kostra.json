@@ -1268,6 +1268,18 @@
  "_zdroje_stav": "Zdroje obsahu pro pokusy (významy, popisy, tabulky) a jejich stav. Owner 2026-11-25 (P20 vzal moderní významy z tabulky, která tu stála jako „neověřeno, nepoužito“): pokus vyjmenuje své zdroje v pokusy.json (pole zdroje) a hlídač API ho se zdrojem „neověřeno“ nepustí bez RUNAR_ZDROJ_OK=\"<proč>\". Ověřený zdroj = stav „ověřeno“ + čím (proti čemu) ověřen.",
  "zdroje_stav": [
   {
+   "cesta": "docs/runy/kenaz.md",
+   "stav": "ověřeno",
+   "co": "heslo Kenazu — jen oddíly a řádky se značkou ✅",
+   "proc": "schváleno ownerem (H182, H206, H280)"
+  },
+  {
+   "cesta": "docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md",
+   "stav": "ověřeno",
+   "co": "karta jednoho čtení V4 — jen platné řádky",
+   "proc": "schváleno ownerem (H273, H288)"
+  },
+  {
    "cesta": "docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md",
    "stav": "neověřeno",
    "co": "moderní významy 25 run (tabulka GPT: základní téma, další významy, stín)",

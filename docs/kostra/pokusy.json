@@ -469,6 +469,31 @@
    ],
    "datum": "2026-12-16",
    "zdroje": []
+  },
+  {
+   "id": "P25",
+   "nazev": "Živé věty V4: sol 6 bez přemýšlení píše věty 2–4 k hotovému obrazu (Kenaz)",
+   "sloty": [
+    "K1",
+    "K2",
+    "K3"
+   ],
+   "hypoteza": "očekávám: formát drží 10/10 a „you“ se chybně objeví nejvýš v 1 · očekávám: věta 2 převezme slova ze vstupu a tvar vzorů · tuším: aspoň ve 3 z 10 řekne věta 2 pointu nahlas; celé očekávání je v sol/ocekavani.md (E1–E10)",
+   "stav": "připraveno",
+   "slozka": "docs/eval/2026-12-19-jadro-cteni",
+   "prompt": "lab (krátký systém; vstupy po větách podle řádků 115, 117, 121, 123, 127)",
+   "n": "4 obrazy × 2 běhy se vzory + 2 bez vzorů = 10 volání",
+   "vysledek": "",
+   "owner": "2026-12-29: „ano, uprav kontrolu a zkus to na solu. max 10 cteni. chceme to jen vyzkouset.“",
+   "dalsi": "",
+   "souvisi": [
+    "P05"
+   ],
+   "datum": "2026-12-29",
+   "zdroje": [
+    "docs/runy/kenaz.md",
+    "docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md"
+   ]
   }
  ],
  "_zdroje": "Pole zdroje (od 2026-11-25): cesty k souborům, ze kterých pokus bere obsah vstupu (významy, popisy, obrazy). Stav zdroje vlastní kostra.json „zdroje_stav“. Povinné pro pokusy vzniklé od 2026-11-25; prázdný seznam = pokus nebere obsah z žádného zdroje mimo produkci."
