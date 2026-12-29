@@ -1,0 +1,11 @@
+{
+ "cas": "2026-12-29 12:09:47",
+ "session": "009e0353-0042-4269-aa26-9eb8b84a51d4",
+ "lane": "CODE-v4",
+ "citace": "ano, uprav kontrolu a zkus to na solu. max 10 cteni. chceme to jen vyzkouset. neni potreba zkouset vsechno. jen tak aby jsme vedeli jak to popise. pak je potreba udelat rozbor tech cteni tak at vime jak model reaguje. ty by jsi mel predpokladat jaky bude vystup. to uz jsme resili. \nano. plati bylo na vsechny protoze jsme je ladili zaroven nejakou dobu.",
+ "co": "Navrhl jsem zkoušku na solu (V-129) jen s počtem volání a cenou, bez toho, jaký výstup čekám — a owner to musel připomenout („to uz jsme resili“).",
+ "kde_bydlelo": "memory/cheapest-deciding-measurement-first.md (záměr + předpoklad před každým měřením), CLAUDE.md §30 a text hlídače volání modelu (ownerova slova 2026-10-07: záměr a předpoklad)",
+ "trida": "ukázáno-přejito",
+ "zabrani": "Hlídač volání modelu nepustí volání bez „co čekám“; u P25 je očekávání v souboru commitnutém před prvním voláním (fab9238). Dotaz ownerovi před zkouškou nese očekávaný výstup.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

@@ -35,7 +35,7 @@ const OBRAZY = {
     obraz: 'The forge glows in the dark shed and the iron takes its shape.',
     ctenar: 'The reader watches; the picture has no "you".',
     zamer: 'A plan meets what it is made of, and both have a say.',
-    sdili: 'A person holds a picture of the finished thing and then meets what the material, the time or other people allow.',
+    sdili: 'A person has a picture of the finished thing and then meets what the material, the time or other people allow.',
     dava: 'a thing that can really exist', stoji: 'some part of what was pictured',
     a: 'the shape as it was imagined', b: 'the shape the material allows',
   },

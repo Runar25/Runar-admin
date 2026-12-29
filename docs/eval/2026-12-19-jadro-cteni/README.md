@@ -1198,3 +1198,10 @@ Podnět k ověření, ownerův verdikt k nim není.
 - **Význam proti heslu (2× Kenaz), ověřeno:** čtení 02e2b0af má doslova schválenou myšlenku #200, tedy omyl soudce. Čtení b59df667 (předané světlo) řádky
   M1–M7 nekryjí, ale téma má schválená věta runy dne #128; k úklidu hesla: patří předané světlo mezi významy?
 - **Detail navíc (3×: d94cfaec, 06b9f733, 599381e3):** čtení v2 z modelu; do v2 se nezasahuje. Pro V4 to hlídá slepý čtenář u každé věty.
+
+## 75. Živé věty na solu (P25, H288): připraveno, čeká na klíč
+
+Owner: *„zkus to na solu. max 10 cteni.“* Sol 6 bez přemýšlení píše věty 2–4 k hotovému obrazu Kenazu; 8 běhů se třemi schválenými
+čteními jako vzorem, 2 bez nich. Zadání a skript: `sol/zkouska_sol.js`, očekávání sepsané před voláním: `sol/ocekavani.md` (E1–E10).
+Vstupy pod obrazem (záměr, co fáze sdílejí, co pohyb dává a stojí) jsou návrhy labu. První spuštění skončilo na prošlém klíči.
+Po novém klíči se pustí pod číslem P25 a ke každému řádku očekávání přibude, co vyšlo.
