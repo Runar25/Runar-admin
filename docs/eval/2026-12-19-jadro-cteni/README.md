@@ -1142,3 +1142,17 @@ Můj pohled vznikl před otevřením rozhovoru s Gemini (https://share.gemini.go
 116. *Sentence 2 says how such a thing goes in a life, not what it is called: what a person does instead, what shows outside and what happens inside, or what it may cost (may, never will); no area of life and no retelling of the scene.*
 117. *Each sentence gets only its own input. Words are not forbidden, what should not be said is simply not given: no word for the emotion, and ✦ gets the tension without the things of the image.*
 118. *A human situation is not an image and does not replace sentence 1. It belongs to the Mirror, then to the Lantern and the sphere card; sentences 2 and 3 only rest on it.*
+
+## 71. Jeden zdroj pravdy: kde se rozešel (2026-12-29, H284)
+
+**Moje chyba u citací:** šel jsem za číslem v závorce (H20, H21) do registru, ne do řádku karty, který Gemini citoval.
+
+**Zkouška:** čistý čtenář bez projektu přečetl celý balíček pisatele (jedno čtení, Kenaz) a hledal rozpory. Nálezy, ověřené:
+1. **T26** žádalo jméno runy v ději věty 2, zrušené H228, H235, H275. Šlo pisateli v každém balíčku. Při opravě pokynu slepého čtenáře (12-28) se T26 neopravilo; u H275 jsem navíc zapsal, že ho T26 drží. Nové znění T26 (bez kopie tvaru věty 2) čeká na „platí“ (119): platné pravidlo bez ownerova „ano“ kontrola změnit nepustí.
+2. Řádek *person* (věty 2–4) × věta 2 neosobně: upravuje řádek 116 (*never says you*).
+3. Balíček nemá **žádný obraz** Kenazu (oddíl 7 je „not a source“) a hlásí *nothing missing*; pisatel si obraz vymýšlí.
+4. Menší: T02 nemá výjimku pro „you“ v obraze (H193); v balíčku čtení je postup výroby obrazu, který ho posílá mimo balíček.
+
+**Gemini k 113–118:** všechny připomínky přebírám. Jedna vychází ze starého souboru (*for us* stálo v kartě do 12-28), věcně ale platí: konkrétní situace pisateli nedávat.
+
+**Náprava:** pravidlo na jednom místě · posuzuje se proti řádku karty, ne proti číslu · Gemini dostává aktuální soubory · návrh 120: po změně pravidel kontrola rozporů v balíčku, bez ní `--check` návrh nepustí.

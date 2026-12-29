@@ -3685,7 +3685,7 @@
    "otazka": "Does the approved form \"Kenaz shows how…\" (H235, H238) fall with it? He did not say.",
    "vyklad": "Decision: the rune that shows something inside a reading is wrong (restates H228); the fourth sentence of the trial reading is weak and he wants our own view on it.",
    "vaha": "decision",
-   "jednorazove": "drží to pravidlo T26 a řádek karty single „2 — shapes and the name“",
+   "jednorazove": "drží to jen řádek karty single „2 — shapes and the name“ (🔶, pisatel ho zatím nedostává); T26 žádá opak, nové znění čeká na „platí“ (119)",
    "puvod": {
     "otisk": "4b0498ec3e5a",
     "kde": [
@@ -3833,6 +3833,24 @@
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []
+   }
+  },
+  "H284": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-29, s vloženým rozborem Gemini.",
+   "otazka": "How the two mistakes happened when there is meant to be one source of truth, and what the remedy is.",
+   "vyklad": "One source of truth: the card and the rules file; a number in brackets points to evidence, not to the rule; a rule is not written twice. ✦ stands for the thought.",
+   "vaha": "decision",
+   "jednorazove": "drží to §71 a kontrola rozporů v balíčku (návrh 120)",
+   "puvod": {
+    "otisk": "69904691f3bc",
+    "kde": [
+     "2026-12-29 10:18 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
    }
   }
  }
