@@ -161,6 +161,7 @@
 - **Cena:** po nahrání jede první otevření celé na předchozí verzi a nabídne obnovení; skripty tak jely už dřív.
 - **Dál:** odhlášení platí i s vypršelou relací bez odpovědi serveru (do té doby tlačítko neudělalo nic) a odpojí upozornění na runu dne; odběr patřící jinému účtu se zruší · kód z QR karty se předvyplní i v už otevřené appce · runa dne po odhlášení se neukáže a po přepnutí jazyka skončí v novém · životní runa se uloží s jazykem, ve kterém vznikla, i když ho člověk během psaní přepne · jiný účet přihlášený v druhém okně začne na čisté stránce · zpráva Rúnarovi, která nedošla e-mailem, pošle upozornění (stav `line`) a člověku nehlásí chybu · volba o soukromí se nehlásí jako uložená, když se nezapsala.
 - **Časový strop:** každé volání ze serveru ven i z appky na server ho má (e-mail, hlas, upozornění, dárkový kód); do té doby jedno zaseknuté spojení zdrželo všechno za ním. Hlídá `verify_mapa_ochran.js`.
+- **Večerní verze:** GitHub běh z 28. 12. zdržel o 6 h 43 min a 29. 12. do 23:10 nespustil; plán je nově ve 20:17 UTC (mimo špičku) a noční kontrola čeká na zpožděný běh 10 h, pak pošle e-mail.
 - **Hranice:** zkoušeno v prohlížeči na počítači, ne na telefonu. Lidé s verzí před touhle ji poprvé dostanou ještě postaru.
 - **Nosič:** `verify_verze_hlaseni.js` (C), `verify_sw_shell.js`, `verify_odchod_uctu.js`, `verify_server_podvrh.js` (11), `verify_ops_souhrn.js` + útoky v `protipriklady.py`.
 - Affected doc(s): `docs/pravidla.md` §4, `docs/projekt-mapa.md`.

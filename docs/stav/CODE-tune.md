@@ -13,7 +13,7 @@
 - **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. Opravy pro CLAUDE.md jsou ve zprávě.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - **Zkouška odolnosti** (DECISIONS 2026-12-27 (9)): hotová; zkouška nad noční zálohou 2026-12-28 prošla i bez `--sql`.
-- **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-29 po 20:00 UTC ověřit nahrání (`appka_nasad.py --over`): panel návodu, okno runy, poznámka u čtení (DECISIONS 2026-12-29 (1)).
+- **Appka jednou denně** (DECISIONS 2026-12-27 (8)): 2026-12-30 ráno ověřit nahrání (`appka_nasad.py --over`; běh z 29. 12. do 23:10 nepřišel): panel návodu, okno runy, poznámka u čtení (DECISIONS 2026-12-29 (1)).
 - **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004; po prvním novém hlasu zkontrolovat log `elevenlabs-proxy` („voice timing“). Selhání od 2026-12-29 (6) hlásí `ops_events` (`voice_error`, `client_error`).
 - **Prohlížeče kontrol** (owner 2026-12-27 „omez ty prohlizece hned“): fronta `scripts/utils/prohlizec_fronta.js`; selhání hlídačů teď hlásí stroj (DECISIONS 2026-12-28 (1)).
 - **Supabase Pro** od 2026-12-28 (DECISIONS 2026-12-28 (3)): limity v ranním souhrnu změněné; ověřit v souhrnu 2026-12-29.

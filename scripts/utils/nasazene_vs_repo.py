@@ -36,7 +36,10 @@ def appka_vada(ziva, mela):
 
 def posledni_vecer(ted):
     v = ted.replace(hour=20, minute=0, second=0, microsecond=0)
-    return v if ted >= v + datetime.timedelta(hours=2) else v - datetime.timedelta(days=1)   # 2 h na zpoždění běhu
+    # 10 h na zpoždění běhu: 2026-12-28 přišel o 6 h 43 min později; s kratší rezervou by noční kontrola hlásila vadu, která se sama spraví
+    while ted < v + datetime.timedelta(hours=10):
+        v -= datetime.timedelta(days=1)
+    return v
 
 
 def verze(text):
@@ -61,9 +64,9 @@ def appka():
 def _test():
     D = lambda s: datetime.datetime.strptime(s, '%Y-%m-%d %H:%M')
     zle = [n for n, p in {
-        'v noci platí včerejší večer': posledni_vecer(D('2026-12-29 03:35')) == D('2026-12-28 20:00'),
-        've 21:00 ještě včerejší': posledni_vecer(D('2026-12-28 21:00')) == D('2026-12-27 20:00'),
-        've 22:00 už dnešní': posledni_vecer(D('2026-12-28 22:00')) == D('2026-12-28 20:00'),
+        've 21:00 ještě včerejší večer': posledni_vecer(D('2026-12-28 21:00')) == D('2026-12-27 20:00'),
+        'v noci ještě předvčerejší (běh se smí zpozdit)': posledni_vecer(D('2026-12-29 03:35')) == D('2026-12-27 20:00'),
+        'ráno už včerejší': posledni_vecer(D('2026-12-29 09:41')) == D('2026-12-28 20:00'),
         'starší verze je vada': 'v1006' in (appka_vada(1006, 1007) or ''),
         'stejná a novější ne': appka_vada(1007, 1007) is None and appka_vada(1008, 1007) is None,
         'nezjištěná není v pořádku': bool(appka_vada(None, 1007)) and bool(appka_vada(1007, None)),

@@ -119,7 +119,10 @@ ZAMEK_STARY = LIMIT_S + 5 * 60   # s; živý hook nikdy nedrží zámek déle ne
 
 def zabij_strom(pid):
     if os.name == 'nt':
-        subprocess.run(['taskkill', '/T', '/F', '/PID', str(pid)], capture_output=True, timeout=60)
+        try:
+            subprocess.run(['taskkill', '/T', '/F', '/PID', str(pid)], capture_output=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            pass   # 2026-12-29: po probuzení počítače taskkill nestihl minutu a hook spadl výpisem Pythonu místo vysvětlení
     else:
         try:
             os.killpg(pid, 9)
@@ -233,7 +236,8 @@ def smoke_s_logem(cmd, cwd, env):
                 fronta.put(l)
             fronta.put(None)
         threading.Thread(target=cti, daemon=True).start()
-        start = posledni = time.time()
+        start = posledni = minule = time.time()
+        spal = 0.0   # uspaný počítač se do stropu nepočítá (2026-12-29: víko zavřené v polovině, po probuzení hook smoke zabil)
         konec_procesu = None
         while True:
             try:
@@ -243,6 +247,9 @@ def smoke_s_logem(cmd, cwd, env):
             if l is None:
                 break
             ted = time.time()
+            if ted - minule > 60:   # smyčka jinak tiká nejvýš po 5 s
+                spal += ted - minule
+            minule = ted
             if l:
                 posledni = ted
                 sys.stdout.write(l)
@@ -254,7 +261,7 @@ def smoke_s_logem(cmd, cwd, env):
                 konec_procesu = konec_procesu or ted
                 if ted - konec_procesu > 10:
                     break   # smoke skončil, rouru drží jen zděděný vnuk — dál se nečeká
-            elif ted - start > LIMIT_S:
+            elif ted - start - spal > LIMIT_S:
                 zabij_strom(p.pid)
                 zprava = ('\n[pre-push] ❌ smoke nedoběhl do %d min — přerušen i se všemi podprocesy. Hotové útoky protipříkladů zůstaly uložené, '
                           'další push naváže. Celý výpis: %s\n' % (LIMIT_S // 60, LOG.replace('\\', '/')))
@@ -269,7 +276,7 @@ def smoke_s_logem(cmd, cwd, env):
             elif ted - posledni >= 60:
                 posledni = ted
                 sys.stdout.write('[pre-push] smoke běží %d min (strop %d min) — nevisí, jen dlouho počítá (útoky na kontroly umí trvat minuty). '
-                                 'Nezabíjej ho.\n' % ((ted - start) // 60, LIMIT_S // 60))
+                                 'Nezabíjej ho.\n' % ((ted - start - spal) // 60, LIMIT_S // 60))
             sys.stdout.flush()
         p.wait()
     sys.stdout.flush()
@@ -334,7 +341,7 @@ def verze_appky():
         od -= datetime.timedelta(days=1)
     n = len(git('log', '--format=%h', '--since=' + od.isoformat(), cil, '--', 'v2/sw.js').stdout.split())
     kam = 'dnes' if ted.hour < 20 else 'zítra'
-    print('[pre-push] appka: nová verze půjde ven %s ve 20:00 (čeká jich %d). Vážná chyba (přihlášení, čtení, ztráta dat, peníze) = '
+    print('[pre-push] appka: nová verze půjde ven %s večer po 20:00, GitHub ji umí zdržet i do rána (čeká jich %d). Vážná chyba (přihlášení, čtení, ztráta dat, peníze) = '
           '[ihned: důvod] ve zprávě commitu.' % (kam, n))
     if n > VELKA_DAVKA:
         print('[pre-push] ⚠ appka: dávka už je velká (%d verzí) — další změny vzhledu a chování nech na příští den (owner 2026-12-27).' % n)

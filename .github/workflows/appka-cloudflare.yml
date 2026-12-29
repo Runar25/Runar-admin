@@ -9,7 +9,9 @@ name: Appka na Cloudflare
 
 on:
   schedule:
-    - cron: '0 20 * * *'   # UTC = islandský čas celý rok
+    # Mimo celou hodinu: GitHub ve špičce na začátku hodiny plánované běhy zdržuje nebo vynechá (2026-12-28 vyšla verze až v 02:43 místo
+    # ve 20:00). Vynechaný běh pozná noční kontrola scripts/utils/nasazene_vs_repo.py --provoz a pošle e-mail.
+    - cron: '17 20 * * *'   # UTC = islandský čas celý rok
   push:
     branches: [main]
     paths:
