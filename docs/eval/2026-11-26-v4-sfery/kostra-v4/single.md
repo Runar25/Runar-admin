@@ -15,7 +15,7 @@
 | choice of sphere | one sphere per reading, another next time; the rune shows what the person has already opened (H10, H12) | ✅ direction |
 | name of the sphere | should draw the person in: 2–4 words, a living state or action, natural English; **under it one sentence that shows both sides of the sphere**, without things from the image and without an area of life. The axis of two forces stays only with us (H124). Test T8 decides the form of the name (H37) | 🔶 proposal · direction |
 | number of spheres | a rune has as many spheres as it carries, usually three; the map of 68 spheres is the base, corrections: [`../retezec-gemini.md`](../retezec-gemini.md) section 5 (H124) | ✅ direction |
-| under the stone and under the ways | under the stone the general words of the rune, today's sentences belong to the spheres (D 2026-12-29 (2)); in the preview the sentences M2, M5, M6 stand under the names of the three ways, and which belongs to which is a proposal, not approved | 🔶 preview only |
+| under the stone and under the ways | the text under the stone is the general words of the rune, today's sentences belong to the spheres (D 2026-12-29 (2)); which of M2, M5, M6 belongs to which way is a proposal, not approved. How it looks: [the V4 interface card](../../../../kostra/rozhrani-v4.md), step 2 | 🔶 not in the app |
 
 ## Valid in V4 — four sentences
 The owner accepted the dramaturgy on 2026-12-03 as a correction from Gemini (H57); it comes from the methodology of 2026-12-02

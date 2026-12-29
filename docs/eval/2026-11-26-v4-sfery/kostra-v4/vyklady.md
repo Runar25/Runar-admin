@@ -36,7 +36,7 @@
 | precision | what a rune means is set in the encyclopedia (rune entry) **for whoever writes the reading** (session, model), so that they do not invent the meaning; for the reader the meaning is not defined, and what it touches in their life stays open to them. Vague words ("something") instead of the exact meaning are a defect (H160) | 🔶 proposal · direction |
 | rune links | name and add the links from rune to rune so that a spread can be built; do not lock the reader into a box; spoken × unspoken question; several variants of structure (H155) | 🔶 proposal · direction |
 | encyclopedia | the rune entry (Tiwaz) is the model for how a rune is described — not the content of a spread (it will not be Týr and the wolf); what spreads drawn from the encyclopedia will look like is not clear (H148) | 🔶 proposal |
-| area of life on screen | before the draw, the same circle as in Lantern 1, the middle = the whole spread: owner's pick in the preview, D 2026-12-29 (3), H227 | 🔶 preview only, not in the app |
+| area of life on screen | how it looks and when it is asked: [the V4 interface card](../../../../kostra/rozhrani-v4.md), "What differs in a spread" | 🔶 not in the app |
 
 ## In the app today
 v2 runs: places, conclusions and ✦ under each spread. Owned by `RUNAR_SPREADY.md` (✦: block `myslenka-ve-vykladech`) and the code; who reaches what,
