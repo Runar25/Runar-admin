@@ -1521,3 +1521,112 @@
 - **Nosič:** `docs/nahledy/2026-12-26-kolekce/README.md` (zadání), model `docs/nahledy/2026-12-26-kolekce.html`. Zbytek sjednocení je návrh, čeká na W-15.
 - Affected doc(s): `docs/stav/CODE-web.md`.
 
+## 2026-12-27 (1) — Jednotný vzhled celé appky podle prohlídky, naráz s Runes Collection a ‹ BACK
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí): *„schvaluju.“* na otázku W-15 „Schvaluješ sjednocení celé appky podle bodů 1 a 3, aby se postavilo naráz s Runes Collection a ‹ BACK?“
+- **Co:** velikosti kamenů, mřížky, tlačítka, „?“ v řádku, křížek v okně, nápověda a zásady podle tabulky v zadání; tlačítko zpět v telefonu udělá totéž co ‹ BACK; runa dne se táhne na obrazovce, ne v okně.
+- **Proč:** prohlídka 33 stavů našla na stejných věcech různé velikosti, barvy a místa; po kouskách by se appka zase rozešla.
+- **Nosič:** `docs/nahledy/2026-12-26-kolekce/README.md` (zadání) a `docs/nahledy/2026-12-26-jednotny-vzhled.html` (dnes a po úpravě).
+- Affected doc(s): `docs/nahledy/2026-12-26-kolekce/README.md`, `docs/stav/CODE-web.md`.
+
+## 2026-12-27 (2) — Jednotný vzhled, Runes Collection a ‹ BACK jsou v appce; co se při stavbě doplnilo
+
+- **Rozhodl:** CODE-tune, technická volba; podobu schválil owner dřív (rozhodnutí 2026-12-26 (7), 2026-12-27 (1)).
+- **Co:** kam ‹ BACK vede, říká jediné místo (`_hloubka()` v `v2/runar-pohyb.js`); hlouběji má historie prohlížeče o krok víc, takže zpět telefonu udělá totéž a appku nezavře. Je-li nahoře okno, zavře se napřed ono. Čtení, od kterého člověk odešel, zatímco se psalo, se po dopsání ukáže samo (je zaplacené) a BEGIN k němu vrátí, druhé nezačne. Runa v popisku tlačítka z appky odešla, má ji jen shrine.
+- **Opraveno cestou:** po START OVER zůstával popis runy z minula a zapnuté tlačítko; po výpadku databáze zahodilo překreslení účtu rozdělaný tah runy dne.
+- **Hranice:** gesto zpět na skutečném telefonu kontrola neumí, zkouší ho člověk. Web bere tytéž styly: devět stránek na telefonu i počítači změřeno beze změny, jen tlačítko tisku v `/kort/` je celé velkými písmeny.
+- **Nosič:** `scripts/verify_zpet.js` (smoke ㋂) a útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/projekt-mapa.md`, `docs/stav/CODE-tune.md` — v témže commitu.
+
+## 2026-12-27 (3) — Opravené `claude-proxy` a `elevenlabs-proxy` nasazené; e-mail testerům je jeden pro všechny
+
+- **Rozhodl:** owner (T-25, souhlas): *„ano, nasaď claude-proxy a elevenlabs-proxy“*; (T-16, rozhodnutí): *„nech je tam ale priprav novy email.“*
+- **Co:** `claude-proxy` v153 a `elevenlabs-proxy` v56 = HEAD (`nasazene_vs_repo.py`), `verify_jwt` false, bez přihlášení vrací 401. Končí poznámka NENASAZENÉ v 2026-12-26 (6).
+- **E-mail:** oba koncepty přepsané tak, aby sedly i člověku bez účtu (kdo jsem, nová adresa a vzhled, přihlásit se adresou, na kterou přišel); příjemci beze změny. Odesílá owner.
+- **Hranice:** ostatních 13 funkcí se od repa liší jen nepoužitou funkcí ve sdíleném `voice_ticket.ts` a komentáři; noční hlídání je proto dál hlásí (T-26). Čtení a hlas s přihlášeným účtem po nasazení nezkoušené.
+- **Nosič:** `scripts/utils/nasazene_vs_repo.py` — porovná nasazené funkce s repem, každou noc i v hlídání provozu.
+- Affected doc(s): `docs/stav/CODE-tune.md`.
+
+## 2026-12-27 (4) — Nápověda je „?“ s pár slovy v řádku; tlačítko runy dne zůstává; mřížka run se vejde na každou obrazovku
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, T-27): *„takze kombinace 1 a 2. plus moje uprava.“*, *„zmizelo tlacitko … chci ho zpet. pak muze dojit hned k presmerovani na tab“*, *„text asi uz nemusi zlate blikat“*; mřížka, záložka při půlnoci a znění vět CODE-tune.
+- **Co:** „?“ = je tu vysvětlení, po ťuknutí se na jeho místě ukáže pár slov (překryje „(optional)“), otevřená je jedna; šipka = rozbalí další obsah; „+“, papíry nápovědy a „?“ v horním řádku pryč. RUNE OF THE DAY je u Rúnara vždy a vede na záložku. Runes Collection má uvítání. Text se nerozsvěcí, rámeček tlačítka ano.
+- **Proč tlačítko zmizelo:** den se ověřoval jen při přihlášení, appka otevřená přes půlnoc držela včerejší „už taženo“ (zopakováno pokusem). Teď se ověří při každém návratu do appky a před tahem.
+- **Mřížka:** `mrizkaVejdi` spočítá velikost kamene z výšky, která je opravdu vidět (100svh, tedy i s lištami prohlížeče), při otočení znovu; pod 40 px schová islandský význam pod jménem, tlačítko pod runami drží u spodního okraje. Dřív chybělo na 375×647 103 px, na 375×553 197 px.
+- **Hranice:** změřeno v Chromu na 14 velikostech EN i IS, ne na skutečném iPhonu. U tří islandských obratů korpus neodpověděl; mluvnici potvrdil GreynirCorrect.
+- **Nosič:** `scripts/verify_pohyb.js` (půlnoc, mřížka) · `scripts/verify_zpet.js`, `scripts/verify_citelnost.js` („?“) · `scripts/verify_zaklad_produkce.js` („+“ se nevrátí) · `scripts/verify_wts.js` (text nebliká) · útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/projekt-mapa.md`, `docs/stav/CODE-tune.md`, `docs/nahledy/2026-12-27-napoveda/README.md` — v témže commitu.
+
+## 2026-12-27 (5) — Otevřená runa v Runes Collection: sousední runy nahoře jako stojan
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, W-16): *„ano, schvaluju stojan s runami nahoře.“*
+- **Co:** vedle velké vybrané runy stojí menší sousedé; tah po kamenech otáčí, ťuknutí vybere, pořadí jde dokola. Řádek se sousedy pod textem zmizí. Tah jinde na obrazovce dál mění záložku.
+- **Proč:** sousední runy byly až pod textem, kde je člověk nevidí. Celý kruh 25 run ne: kameny 25 px jsou na prst malé a kruh odsune text; všechny runy ukazuje mřížka.
+- **Nosič:** `docs/nahledy/2026-12-27-stojan/README.md` (zadání), model `docs/nahledy/2026-12-27-stojan.html`.
+- Affected doc(s): `docs/nahledy/2026-12-27-stojan/README.md`, `docs/stav/CODE-web.md`.
+
+## 2026-12-27 (6) — Zbylých 13 serverových funkcí nasazeno; produkce = repo
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, T-26): *„ano, nasaď i těch 13 funkcí.“*
+- **Co:** všechny funkce kromě `claude-proxy` a `elevenlabs-proxy`; lišily se jen nepoužitým `textUlozeni` ve `_shared/voice_ticket.ts` a komentáři. Po nasazení stažené a shodné, bez přihlášení odmítají, `verify_jwt` beze změny.
+- **Nosič:** `scripts/utils/nasazene_vs_repo.py --provoz` (noční porovnání).
+- Affected doc(s): `docs/stav/CODE-tune.md` — v témže commitu.
+
+## 2026-12-27 (7) — Stojan run je v appce
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, W-16): *„ano, schvaluju stojan s runami nahoře.“* Provádí 2026-12-27 (5).
+- **Co:** `_stojanPostav` a další `_stojan*` v `v2/runar-app.js`; řádek se sousedy pod textem v Kolekci zrušen. Jméno a významy se mění během otáčení, text a hlas po ustálení (změřeno 0,58 s). Hlavička drží výšku nejdelší runy, ať text neskáče. Návštěvník točí jen odemčených pět. ‹ BACK vede z každé runy do mřížky.
+- **Hranice:** ověřeno v Chromu se simulovaným prstem (360, 390 a 1280 px, EN i IS), ne na skutečném telefonu.
+- **Nosič:** `scripts/verify_zpet.js` (tah, ťuknutí, šipka, skok textu, návštěvník), `scripts/verify_coll_shape.js`, útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/stav/CODE-tune.md`.
+
+## 2026-12-27 (8) — Appka jde ven jednou denně ve 20:00, vážná chyba hned
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, odpověď na T-28): *„spis si myslim, ze to ma byt ano, ale kdyz bude oprav vic tak at toho zase neni extremne moc..“* Mění 2026-12-23 (1).
+- **Co:** GitHub nahrává appku denně ve 20:00 místo po každém pushi. Hned jde jen commit se značkou `[ihned: důvod]` (přihlášení, čtení, ztráta dat, peníze). Push se nezastavuje: větev je společná a stála by i práce mimo appku.
+- **Hranice:** nad 8 čekajících verzí hook řekne, ať další změny počkají na příští den (běžný den 3–5, 2026-12-26 jich bylo 11); nezastaví je.
+- **Nosič:** `.github/workflows/appka-cloudflare.yml` · `verze_appky()` v `hooks/pre-push.py`.
+- Affected doc(s): `memory/push-jednou-na-ukol.md`, hlavička `scripts/appka_nasad.py` — v témže commitu.
+
+## 2026-12-27 (9) — Zkouška odolnosti s přihlášeným účtem: databáze drží, server měl čtyři cesty kolem ochran
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí): *„t-19 ano“*. Databáze na Runar Testing (jen schéma, žádná data lidí), server na skutečném kódu s falešným modelem a databází; produkce se nezkoušela.
+- **Co:** přihlášený si uměl brát odpovědi modelu zdarma a dokola (rozbitý zápis čtení, prázdná životní runa, Ask se stejným číslem) a hádat dárkové kódy bez omezení. V záznamech provozu po tom není stopa. Opraveno. Texty z prohlížeče neměly strop délky: `sql/2026-12-27_stropy_delky.sql` (spouští owner).
+- **Hranice:** nezkoušelo se přihlášení samotné, soubory ve Storage, ostatní serverové funkce ani web. Není to potvrzení, že další díra nezbyla.
+- **Nosič:** `scripts/verify_server_podvrh.js` (smoke ㊤, 7 útoků) · `scripts/utils/zkouska_odolnosti.js` (měsíční údržba, sebezkouška `--dira`).
+- Affected doc(s): `docs/eval/2026-12-22-bezpecnost/README.md`, `RUNAR_UDRZBA.md` — v témže commitu.
+
+## 2026-12-27 (10) — Hlas v appce od 23. 12. nehrál; rámeček životní runy nad čtením pryč
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, hlášení a1c0f651): *„Rámeček s zivotni runou můžeme schovat. Nebude potřeba.“* Hlas je vada (hlášení 5e52b27a, příčinu našla CODE-web).
+- **Co:** appka převáděla nový hlas přes `fetch()` adresy `data:`, a tu bezpečnostní hlavička ostré adresy zakazuje. Teď ho rozloží sama (`hlasBlob`), hlavička se nemění. Týkalo se to dvou ownerových hlasů. Rámeček nad jednou runou i výklady je smazaný, životní runa zůstává v Asku. Islandská věta na úvodu podle testerky: „legðu það til hliðar“.
+- **Proč to neprošlo dřív kontrolou:** kontroly pouštěly appku bez hlaviček ostré adresy.
+- **Nosič:** `scripts/utils/hlavicky_appky.js`, čtou ho `verify_hlas_appka.js` (tři cesty hlasu) a `verify_prihlaseni_drzi.js`.
+- Affected doc(s): žádný — chování žádný živý doc nepopisoval.
+
+## 2026-12-27 (11) — Vybraná runa před čtením, věty u životní runy a čtení na stejném pozadí jako ostatní stránky
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, W-17 a W-18): *„ano, schvaluju vybranou runu i věty u životní runy“* a k pozadí čtení: *„chci ho stejne jako ho maji ostatni stranky.“*
+- **Co:** vybraná runa je větší a ostatní kameny ztmavnou, po výběru drží u okraje HEAR RÚNAR SPEAK. Původ životní runy je pod „?“, jméno má jednu větu za čarou. Text čtení nemá vlastní tmavší podklad, ani ve výkladech a v deníku.
+- **Proč:** označená runa se poznala jen podle slabé záře. Podklad pod čtením zbyl při sjednocení vzhledu jako jediný: Life Rune, Kolekce i runa dne ho nemají.
+- **Nosič:** `docs/nahledy/2026-12-27-hlaseni/README.md` (zadání), náhled `docs/nahledy/2026-12-27-hlaseni.html`.
+- Affected doc(s): `docs/nahledy/2026-12-27-hlaseni/README.md`, `docs/stav/CODE-web.md`.
+
+## 2026-12-27 (12) — Úvodní věta zkrácená; doslovné překlady v islandštině hledá slepý korektor, ne GPT API
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, W-19): *„ano, schvaluju zkrácení úvodní věty v obou jazycích“* a (pokyn) *„to muzes zkontrolovat tady nepotrebujes volat GPT API ne?“*
+- **Co:** „Draw when you are ready. There is no wrong moment.“ / „Dragðu þegar þér hentar. Engin stund er röng.“ Třetí krok kontroly IS je subagent, který dostane jen věty a mezi nimi známé chyby.
+- **Proč:** věta „settu það niður“ (doslovný překlad z května) prošla v říjnu gramatickou kontrolou. `is-gpt-check.py` idiomy nepozná (má to v hlavičce) a klíč vypršel. Slepý korektor našel všechny 4 nastražené chyby, jedinou jistě správnou větu nechal být a vytkl dvě nové věty W-18.
+- **Hranice:** jedno kolo na 18 větách, korektor je týž model jako autor; o nálezu rozhoduje korpus.
+- **Nosič:** `docs/pravidla.md` §2, krok 3.
+- Affected doc(s): `docs/pravidla.md`, `docs/nahledy/2026-12-27-hlaseni/README.md`, `docs/stav/CODE-web.md`.
+
+## 2026-12-27 (13) — Heslo záloh není v příkazové řádce; heslo zůstává stejné
+
+- **Rozhodl:** owner 2026-12-27 (rozhodnutí, W-20): *„ano, uprav zálohování a heslo nech stejné“*
+- **Co:** 7z dostává heslo vstupem, ne argumentem, a to ve všech šesti skriptech, které archivy balí nebo otevírají. Po zabalení se nově ověří i to, že bez hesla archiv otevřít nejde.
+- **Proč:** příkazovou řádku vidí každý program téhož uživatele; 2026-11-23 se tak heslo dostalo do přepisu session. Neměnit ho: starší archivy by dál otevřelo jen to dnešní.
+- **Hranice:** heslo dál stojí v pěti přepisech konverzací; ty jsou jen na ownerově počítači (kde leží i soubor s heslem) a v šifrované záloze. V repu není.
+- **Nosič:** `scripts/utils/sedmz.js`, jeho `--test` ve smoke ㊊ shodí každý skript, který by heslo dal do příkazu.
+- Affected doc(s): `RUNAR_BACKLOG.md` (položka uzavřena), `docs/stav/CODE-web.md`.
+
