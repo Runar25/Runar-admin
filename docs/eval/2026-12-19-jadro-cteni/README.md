@@ -1191,3 +1191,10 @@ schválené i „není zdroj“, jazyk návrhu).
 
 **Zůstává:** příklady s „you“ u T02 (soubor CODE-tune) · úkol pro pisatele neříká sféru a napětí · před kontrolou na runu jako činitele rozhodnout
 otázku 101 (*Kenaz shows how…*) · K67 a další starší obrazy v seznamu.
+
+## 74. Nálezy soudců nad 28 čteními z appky (2026-12-29, předala CODE-tune)
+
+Podnět k ověření, ownerův verdikt k nim není.
+- **Význam proti heslu (2× Kenaz), ověřeno:** čtení 02e2b0af má doslova schválenou myšlenku #200, tedy omyl soudce. Čtení b59df667 (předané světlo) řádky
+  M1–M7 nekryjí, ale téma má schválená věta runy dne #128; k úklidu hesla: patří předané světlo mezi významy?
+- **Detail navíc (3×: d94cfaec, 06b9f733, 599381e3):** čtení v2 z modelu; do v2 se nezasahuje. Pro V4 to hlídá slepý čtenář u každé věty.

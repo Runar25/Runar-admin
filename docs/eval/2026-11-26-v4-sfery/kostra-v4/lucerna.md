@@ -19,6 +19,7 @@
 | patterns | psychological patterns are only our check of tone, the person does not see them, and it will not become counselling (H129) | ✅ |
 | not saying everything | the reading does not say everything (H95) | ✅ |
 | self-knowledge | questions for self-knowledge will be tried in three ways (H16) | ✅ direction |
+| on screen | a circle with the lantern in the middle (the small wheel is kept in reserve); the middle = the whole image; Lantern 1 lights up on touch and the text under it: owner's pick in the preview, D 2026-12-29 (2), (3) | 🔶 preview only, not in the app |
 
 ## Gaps and open
 | # | open | from |

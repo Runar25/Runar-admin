@@ -18,6 +18,7 @@
 | source of meaning | the owner's rune descriptions (`RUNAR_POPISY_RUN.md`) are the starting source, not the only one — forces and spheres take quotations from them; other sources (v2 keywords, mythology, rune paths, modern meanings) are checked against them (H61) | 🔶 proposal |
 | clash of forces | **a hypothesis, tested for each sphere** (H71): sphere = two forces pulling against each other. Tested 2026-12-05 on 13 spheres: each has a counter-pull, but the clash can be shown directly in the image for only 3 ([`../kruh-rozbor.md`](../kruh-rozbor.md) section 14). Each sphere carries the entry `souboj` in `knihovna/sfery-vrstvy.json` | ✅ entry; 🔶 hypothesis |
 | Runes Collection | the sphere card as a deeper layer of a rune; first a sample, then a decision (H9, H100) | ✅ direction |
+| under the stone and under the ways | under the stone the general words of the rune, today's sentences belong to the spheres (D 2026-12-29 (2)); in the preview the sentences M2, M5, M6 stand under the names of the three ways, and which belongs to which is a proposal, not approved | 🔶 preview only |
 
 ## Valid in V4 — image
 | what | rule and why | state |
