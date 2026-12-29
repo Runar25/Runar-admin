@@ -61,5 +61,17 @@ před stavbou změřit na starším telefonu, náhrada je pouhé prolnutí. Kruh
 Odraz je teď vidět jen na okamžik, takže ho nikdo nemá čas číst jako obrácenou runu (námitka z třetího kola). Pohyb nemá filtr SVG, jen posun
 a průhlednost. Přiřazení vět M2, M5, M6 ke jménům cest je v náhledu návrh, ne schválený text hesla.
 
+## Vybráno (2026-12-29, po čtvrtém kole)
+| obrazovka | jeho slova | platí |
+|---|---|---|
+| Zrcadlo | „rub kamen vyhrava. hladina v zaloze.“ | malý kámen vyroste a otočí se, text stojí na rubu; hladina zůstává v náhledu jako záloha |
+| význam runy | „je to dobre. bude potreba hlidat zarovnani runa text a obrazovka. text by nemel byt vetsi nez runa. nevim jak tohle udelame u sreadu“ | kámen a slova jsou jedna skupina na střed obrazovky; slova nejsou nikdy vyšší než kámen (řádkování se přizpůsobí) |
+| význam u výkladu | (odpověď na „nevim“, návrh) | táž scéna: ťuknutý kámen vystoupí z tvaru doprostřed, ostatní ustoupí, slova vedle něj, pod ním jméno a místo ve výkladu; druhé ťuknutí ho vrátí |
+| Lucerna 1 i oblast života | „lucerna kruh je nejlepsi, kolecko v zaloze“ · „taky kruh“ | kruh s lucernou uprostřed na obou místech; u jedné runy se pod ním rozsvítí text. Řádky na dotyk pryč |
+
+Změřeno: 25 run a všechny kameny čtyř výkladů (49 měření), střed skupiny do 1 px od středu obrazovky, žádná slova vyšší než kámen.
+Text Zrcadla (41 slov) se do rubu vejde u všech 25 run. **Hranice pro stavbu:** kámen má pevnou výšku, takže výrazně delší Zrcadlo nebo největší
+písmo z „Aa“ se do něj nevejde; při stavbě buď strop délky, nebo kámen, který s textem povyroste.
+
 ## Otevřené z karet, náhled o nich nerozhoduje
 Čtení bez sféry (17) · Blank (70) · čtení pro někoho jiného (71) · jméno a čas (11, 12) · jestli výklad bude mít i otázku (vyklady „with and without a question“).

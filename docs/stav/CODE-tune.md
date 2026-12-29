@@ -25,11 +25,9 @@
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
-- **T-39** (2026-12-29, náhled `prostredi-v4`, čtvrté kolo) Zrcadlo: hladina, nebo rub kamene?
-- **T-41** (2026-12-29, tamtéž) Oblast života u výkladu: kruh s lucernou, kolečko, nebo dotyk?
 
 ## Zodpovězeno
-- (2026-12-29) T-40: „lucerna 1. rozsviti se dotykem“ (DECISIONS 2026-12-29 (2)).
+- (2026-12-29) T-39 „rub kamen vyhrava“, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3)).
 - (2026-12-29) T-37: „je dobra. pouzijem“ → postavené; T-38: „sql hotovo.“ → ověřené.
 - (2026-12-28) T-36: „kolekce 3. nejlepsi!“ a T-35: „10. chtel jsem ke cteni.“ → postavené (DECISIONS 2026-12-28 (7)).
 - (2026-12-28) T-33: „zapis to do backlogu“ → v BACKLOGu.
