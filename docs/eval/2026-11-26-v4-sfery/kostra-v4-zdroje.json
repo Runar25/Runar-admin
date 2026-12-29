@@ -3852,6 +3852,22 @@
      "otázka"
     ]
    }
+  },
+  "H285": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-29, se snímkem karty Show in Explorer a s verdikty Gemini.",
+   "otazka": "Where the recurring errors are, how much to check, and how files are handed over.",
+   "vyklad": "Hand files over with the Show in Explorer card (all sessions); try the contradiction check; write the rule on you once; few checks, chosen by what they catch.",
+   "vaha": "decision",
+   "jednorazove": "soubory: memory/soubory-do-schranky.md; kontrola a chyby: lab §72; znění řádků čeká na „platí“",
+   "puvod": {
+    "otisk": "d96e20e0393b",
+    "kde": [
+     "2026-12-29 10:55 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

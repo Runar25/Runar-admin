@@ -1156,3 +1156,17 @@ Můj pohled vznikl před otevřením rozhovoru s Gemini (https://share.gemini.go
 **Gemini k 113–118:** všechny připomínky přebírám. Jedna vychází ze starého souboru (*for us* stálo v kartě do 12-28), věcně ale platí: konkrétní situace pisateli nedávat.
 
 **Náprava:** pravidlo na jednom místě · posuzuje se proti řádku karty, ne proti číslu · Gemini dostává aktuální soubory · návrh 120: po změně pravidel kontrola rozporů v balíčku, bez ní `--check` návrh nepustí.
+
+## 72. Kde vznikají chyby a co na ně (2026-12-29, H285)
+
+**Druhy chyb, které se dnes ukázaly:**
+1. **Jedno pravidlo na víc místech**, změna opraví jedno: jméno runy v ději (T26), dvě odpovědi (`kostra/runar.md`), „you“ (T21, řádek *person*, řádky 2 a 4, H136).
+2. **Balíček hlásil „nic nechybí“ a neměl obraz.** Opraveno v `zdroje.js`: jedno čtení dostává obrazy se stavem ✅ (15 u Kenazu), bez nich MISSING.
+3. **Balíček nesl poznámky o stavu karet** a neříkal jazyk návrhu. Opraveno.
+4. **Já porovnával se záznamem ownerových slov místo s řádkem karty.**
+
+**Zkouška kontroly (bod 120):** čistý čtenář nad balíčkem s navrženým zněním, 35 s, 8 nálezů. Našel i rozpor v mém návrhu T26 (*only what the rune does in its image* × věta 2 obecně o životě), který Gemini pustil.
+
+**Zbývá z nálezů, neopraveno:** úkol neříká sféru a napětí · stíny 3.2 a 3.3 s 🔶 jsou uvnitř schváleného oddílu · K69 má 20 slov proti stropu 16 · příklady u T02 („you may be…“, „the runes remind…“) jdou proti řádku o oslovení (soubor CODE-tune).
+
+**Rozdělení kontrol (návrh):** pevný tvar (chybí obraz, „you“ ve větě 2 nebo 4, runa jako činitel, *A, or B?*) → stroj, jen na návrhu · rozpory mezi pravidly → čistý čtenář po dávce schválených řádků · smysl věty → slepý čtenář, jako dnes · nic dalšího, nic nového neblokuje.
