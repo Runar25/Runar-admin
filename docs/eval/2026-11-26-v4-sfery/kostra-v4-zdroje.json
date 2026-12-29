@@ -3965,6 +3965,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H291": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v session 77e28b58, 2026-12-29, dohledána v přepisu (předala jiná session).",
+   "otazka": "Are the words under an area of life in the Lantern only for reading, with no further choosing?",
+   "vyklad": "Yes: they are only read; nothing more is chosen there. The words themselves are not written yet.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "4ae3b019993d",
+    "kde": [
+     "2026-12-29 13:11 session 77e28b58"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

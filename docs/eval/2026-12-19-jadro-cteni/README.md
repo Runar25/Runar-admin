@@ -1214,3 +1214,6 @@ věty psát a schvalovat dopředu, živé psaní nepoužívat (čeká na ownera,
 
 Zadání, parametry, rozdíl proti appce a zdroj každé formule: `sol/puvod.md`. Owner: zatím statické části doplněné živým. Navrženo pořadí
 toho, co je důležité (V-132), a zkouška živé odpovědi nad hotovým čtením (V-133).
+
+Z dat appky od 2026-10-10: pojistka („does not say“, „leaves room“, „not a promise“) stojí ve 25 z 56 anglických odpovědí sol na otázku nad
+čtením (`najdi_cteni.js`, bez volání). Schválené čtení se lžící má samo *„leave room“*, pro zkoušku proto mísa.

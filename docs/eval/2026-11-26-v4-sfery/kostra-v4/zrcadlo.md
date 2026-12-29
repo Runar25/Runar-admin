@@ -19,7 +19,7 @@
 | its own Mirror | **Every reading has its own Mirror, drawn from that reading** (H257) | ✅ |
 | human situation | its place is the Mirror (H101); catalogue [`../knihovna/lidske-situace.md`](../knihovna/lidske-situace.md) | 🔶 proposal |
 | in spreads | the Mirror of a spread will be tried both generated and written in advance for the central rune (H134, card [vyklady.md](vyklady.md)) | ✅ direction |
-| on screen | the back of the stone (the water surface is kept in reserve): owner's pick in the preview, D 2026-12-29 (3). The back has a fixed height: 41 words fit for all 25 runes, a much longer text does not (measured in the preview) | 🔶 preview only, not in the app |
+| on screen | the back of the stone as an outline only, with the screen's background inside (the original back and the water surface are kept in reserve): owner's pick in the preview, D 2026-12-29 (3), (5). The back has a fixed height: 41 words fit for all 25 runes, a much longer text does not (measured in the preview) | 🔶 preview only, not in the app |
 
 ## Gaps and open
 | # | open | from |
