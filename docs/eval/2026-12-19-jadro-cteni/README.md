@@ -1351,3 +1351,40 @@ Návrh zkoušky (čeká na ownera, V-147), čtyři otázky na větu: (1) není v
 | *A thing lasts while it is tended, and tending it takes from the rest.* | ano | ano | zčásti: a, b ano; c, d, e slabě | nezkoušeno |
 
 Posouzení sloupců 1–3 je moje, bez čtenáře. Nové věty zatím žádné.
+
+## 84. Čtení č. 1 z kola 2: můj rozbor před Gemini (2026-12-30, po ownerově výtce)
+
+Owner: čtení jsem nerozebral, vzal jsem verdikt čtenáře; napětí a gradaci v něm nevidí. Slepý čtenář hledá jen chyby (E1–E8, V1–V4); napětí ani gradaci v pokynu nemá, takže je ověřit nemohl.
+
+**Co má čtení čtenáři nabídnout (H277):** má po ruce něco napůl hotového a málo sil. Dá do toho část z mála, co zbývá, nebo počká na lepší a mezitím mu to dochází?
+
+| věta | co dělá | vada |
+|---|---|---|
+| 1 *The fire is getting low, and the only log within reach is still wet.* | postaví volbu | žádná: obě strany jsou tu |
+| 2 *Some help has to be carried part of the way by the very one who needs it.* | rozhodne ji | je to můj řádek ze zadání, ne „jak to v životě chodí“; *carried* se bije s *within reach*; říká „to břemeno přijmi“, tedy jedna strana; cena čekání chybí |
+| 3 *You stand the log on end beside the embers, where it takes the warmth that had been reaching your hands.* | cena se ukáže | postavit poleno k ohni sušit je třetí cesta, která volbu obejde; rozhoduje za čtenáře; čtenář musí luštit, proč poleno bere teplo rukám |
+| 4 *Which gives out first, the damp in the wood or the glow that is drying it?* | uzavírá | hádanka o fyzice: člověk může jen tipovat, co se stane; není to otázka na jeho volbu |
+
+**Gradace:** není. Věta 1 napětí postaví, věta 2 odskočí do obecné rady, věta 3 ho obejde sušením, věta 4 se ptá na předpověď.
+
+**Co má říct věta 2 a kam mířit:** proč poleno ještě neleží v ohni, tedy tah jedné strany, bez prozrazení, co přijde. Věta 3 potom zatlačí z druhé strany, takže obě ceny stojí proti sobě. Věta 4 se ptá na práh: kdy je to nedokonalé dost dobré.
+
+**Můj návrh (nezkoušený čtenářem):**
+1. *The fire is getting low, and the only log within reach is still wet.*
+2. *With little left, it is hard to spend any of it on a maybe.*
+3. *While you turn the log over in your hands, another ember goes grey.*
+4. *At what point does a wet log become good enough?*
+
+**Po přečtení Gemini** (https://share.gemini.google/BBb5a14M1wmK):
+- Shoda: verdikt čtenáře jsem přijal bez vlastní kontroly; věta 2 je mimo obraz (*carried* × *within reach*) a opisuje *help*; věta 3 negraduje; věta 4 je hádanka.
+- Gemini našel navíc: *you* ve větě 3 u obrazu, který čtenáři roli nedal, porušuje schválený řádek `who is addressed` (H288). Chyba byla v mém zadání pisateli, které *you* dovolilo.
+  U čtení č. 2: *under its weight* je fyzikálně špatně (mokré dřevo dusí vlhkem a chladem) a věta 2 prozrazuje větu 3.
+- Kde se lišíme: „A, or B?“ je v kartě 🔶 návrh, ne pravidlo. Čtení v appce (#196) Gemini nazývá schváleným; schválené po větách není (H238), má slabou větu 2.
+- Owner v téže konverzaci uvažoval nahlas: *you* mu tolik nevadí a zdá se mu zajímavé, když v první větě čtenář není a později ano (zatím jen u Gemini, v registru to není).
+  Můj pohled: smysl to dává, dokud *you* nerozhodne za čtenáře (dívá se, váhá, obrací poleno v ruce); položit poleno je volba jedné strany (srov. H217).
+- Gemini navrhuje opravu 146 jako platnou; to je jeho názor, owner k 146 neodpověděl.
+- Druhá varianta mé věty 3 bez *you*: *While the log is turned over once more, another ember goes grey.*
+
+**Slepý čtenář k návrhu** (pevný pokyn, dva soubory; balíček 38ef5767a7, `--check` OK): varianta s *you* PASS ve všech čtyřech větách; o celku: věta 2 dá důvod
+váhat, věta 3 ukáže, že i váhání bere z ohně, věta 4 se ptá, kde je hranice. NOTE: někomu u umírajícího může *you* znít jako *you waited*. Varianta bez *you*
+(*While the log is turned over once more*) REWRITE: trpný rod zní jako překlad a poleno jde číst jako už ležící v ohni.

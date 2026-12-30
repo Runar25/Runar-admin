@@ -4317,6 +4317,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H314": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "The first shown reading of the wet log, passed by the blind reader.",
+   "vyklad": "Before a reading is shown, the session analyses it itself: what it offers, whether the tension is held, whether it rises from sentence to sentence, whether the question is a riddle. A blind reader verdict does not replace this.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "54fc6f98c78a",
+    "kde": [
+     "2026-12-30 12:36 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }
