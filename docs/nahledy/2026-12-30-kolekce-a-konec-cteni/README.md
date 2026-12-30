@@ -10,7 +10,9 @@ poznámka WHAT STAYED WITH YOU a pozvánka k vyššímu účtu (`zavoj()`, `jour
 | obrazovka | 1 | 2 |
 |---|---|---|
 | otevřená runa (W-40) | cesty pod textem runy a hlasem, na jedné stránce | záložky THE RUNE · ITS WAYS pod jménem; záložka při otáčení kamenů zůstává |
-| konec čtení (W-41) | poznámka, pod ní dva tiché řádky: ostatní cesty runy · Zrcadlo otevírá Rune Walker (ťuknutí rozbalí pozvánku) | poznámka a tlačítko TURN THE STONE OVER; kámen se otočí a na rubu je pozvánka |
+| konec čtení (W-41) | hned pod ✦ zlatý řádek o Zrcadle (ťuknutí rozbalí pozvánku), pak poznámka, DRAW AGAIN a řádek k ostatním cestám runy | poznámka a tlačítko TURN THE STONE OVER; kámen se otočí a na rubu je pozvánka |
+
+**Proč je řádek hned pod ✦:** owner 2026-12-30 (H324) *„ale pro rune seeker to ma byt take impuls prejit na standard nebo premium.“* Myšlenka zůstává celá, táhne jen další krok pod ní.
 
 **Návrh, ne pravidlo:** z Kolekce se nové čtení neotevírá, runa přichází jen tahem; přečtená cesta vede do deníku (Rune Wanderer, W-30). Neotevřená cesta je vidět celá, ne zamčená (`kostra/runar.md`, never all at once).
 Blank cesty nemá, proto ani záložky. Ostatní runy mají místo cest šedé pruhy, dokud nejsou napsané.

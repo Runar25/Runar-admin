@@ -50,7 +50,7 @@ CSS = r'''
 .kol .cl{margin-top:14px;padding:0;transition:opacity .16s}.kol .cl.me{opacity:0}.ca{width:34px;height:1px;background:linear-gradient(to right,#FFBF00,transparent);margin:20px 0}
 .kol .sA{margin-top:4px}.kol .ra{padding:12px 4px}.kol .sA b{text-align:center}.nadc{margin:34px 0 8px;text-align:center;font:11.5px Cinzel,serif;letter-spacing:2px;color:#8ba5c0}.kol .sd{margin-left:auto;margin-right:auto;width:70%!important}
 .zal{display:flex;justify-content:center;gap:30px;margin-top:6px}.ap .zal .jt{min-height:44px;letter-spacing:1.4px;font-size:11.5px}
-.kon .pozn:not(.pise) .bV{display:none}.kon .pozn{margin-top:26px}.dalsi{margin-top:22px}.ap .dl{display:block;width:100%;min-height:44px;text-align:center;font:15.5px Literata,serif;color:#a9bdd1}.dl .sip{transform:rotate(-90deg);width:10px;height:10px}.dl[aria-expanded=true] .sip{transform:none}
+.kon .pozn:not(.pise) .bV{display:none}.kon .pozn{margin-top:26px}.dalsi{margin-top:12px}.krok{margin-top:10px}.ap .krok .dl{color:#D6A85C}.ap .dl{display:block;width:100%;min-height:44px;text-align:center;font:15.5px Literata,serif;color:#a9bdd1}.dl .sip{transform:rotate(-90deg);width:10px;height:10px}.dl[aria-expanded=true] .sip{transform:none}
 .zavoj{border:1px solid rgba(255,191,0,.45);box-shadow:0 0 18px rgba(255,170,40,.22);padding:14px 16px 16px;margin:4px 0 6px;text-align:center;animation:nab .5s both}.zavoj p{font:15px/1.6 Literata,serif;color:#a9bdd1;margin-bottom:12px}.ap .tnb{border:1px solid rgba(255,191,0,.7);color:#FFBF00;font:12px Cinzel,serif;letter-spacing:1.5px;padding:0 14px;min-height:44px}
 .rb_ .zamc .tnb{letter-spacing:1px;padding:0 8px;white-space:nowrap}.rb_ .zamc{animation:nab .8s 1.35s both}.rb_ .zamc p{font:17px/1.6 Literata,serif;color:#E6E2D8;margin-bottom:20px;text-wrap:balance}
 '''
@@ -77,9 +77,9 @@ function textK(r){return '<p class="tx">'+r.s+'</p><div class="ca"></div>'+r.t.s
 function hlavaC(i){return lista('RUNE READING',1,1)+'<div class="te kon">'+hlava({},64)+'<p class="kw" style="margin:2px 0 14px">'+CESTY[i]+'</p>'}
 obraz=function(s){
  if(s.misto==='kolekce')return lista('RUNES COLLECTION',1,1)+'<div class="te kol"><div class="st" tabindex="0" aria-label="Runes"></div><p class="na"></p><div class="kw"></div>'+(s.zal?'<div class="zal"><button class="jt'+(s.cast?'':' on')+'" data-c="0">THE RUNE</button><button class="jt'+(s.cast?' on':'')+'" data-c="1">ITS WAYS</button></div>':'')+'<div class="cl"></div></div>';
- if(s.misto==='konec')return hlavaC(0)+'<div class="ct">'+svicka()+'<p class="tx">'+CT[0].join(' ')+'</p></div><p class="ot">✦ '+D.my+'</p>'+pozn(0)
+ if(s.misto==='konec')return hlavaC(0)+'<div class="ct">'+svicka()+'<p class="tx">'+CT[0].join(' ')+'</p></div><p class="ot">✦ '+D.my+'</p>'+(s.kamen?'':'<div class="krok"><button class="dl" data-c="zavoj" aria-expanded="false">The Mirror opens with '+TIER+sipD()+'</button></div>')+pozn(0)
   +(s.kamen?'<button class="bt" data-c="otoc">TURN THE STONE OVER</button><button class="bt ti" style="margin-top:10px">DRAW AGAIN</button>'
-   :'<button class="bt ti">DRAW AGAIN</button><div class="dalsi"><button class="dl" data-c="kolekce">The other ways of Kenaz'+sipD()+'</button><button class="dl" data-c="zavoj" aria-expanded="false">The Mirror opens with '+TIER+sipD()+'</button></div>')+'</div>';
+   :'<button class="bt ti">DRAW AGAIN</button><div class="dalsi"><button class="dl" data-c="kolekce">The other ways of Kenaz'+sipD()+'</button></div>')+'</div>';
  if(s.misto==='zamek'){var o=zrcadlo({zr:2,tvar:0}),i=o.indexOf('<p class="tx zt"'),j=o.indexOf('</p>',i)+4;if(i<0)throw 'text Zrcadla nenalezen';
   return lista('RUNE READING',1,1)+'<div class="te">'+o.slice(0,i)+'<div class="zamc"><p>This side of the stone opens with '+TIER+'.</p><button class="tnb">'+KOL.krok+'</button></div>'+o.slice(j)+'</div>'}
  return stareS(s)};
@@ -98,7 +98,7 @@ function telK(kam,nazev,popis,zac){var a=telS(kam,nazev,popis,zac),z=a.z,s=a.s;s
  a.kresliK=kresli;kresli(s.misto);return a}
 if(KOL.r[5].n!=='Kenaz')throw 'Kenaz neni na sestem miste';
 var KO=[telK('p1','1. Cesty pod textem runy','Všechno na jedné stránce, cesty až dole za textem a hlasem.',{misto:'kolekce'}),telK('p1','2. Dvě záložky','Text runy a cesty jsou od sebe na jedno ťuknutí. Runa se otevře na THE RUNE, tady jsou rovnou vidět cesty. Při otáčení záložka zůstává.',{misto:'kolekce',zal:1,cast:1})];
-var KN=[telK('p2','1. Tichý řádek','O Zrcadle řekne řádek pod čtením. Po ťuknutí se rozbalí stejná pozvánka jako dnes v appce. Druhý řádek vede na ostatní cesty runy.',{misto:'konec',konec:1}),telK('p2','2. Kámen se otočí','Stejné tlačítko jako u vyšších účtů. Kámen se otočí, ale místo Zrcadla je na rubu pozvánka.',{misto:'konec',konec:1,kamen:1})];
+var KN=[telK('p2','1. Tichý řádek','O Zrcadle řekne zlatý řádek hned pod myšlenkou. Po ťuknutí se rozbalí pozvánka jako dnes v appce. Dole je cesta k ostatním cestám runy.',{misto:'konec',konec:1}),telK('p2','2. Kámen se otočí','Stejné tlačítko jako u vyšších účtů. Kámen se otočí, ale místo Zrcadla je na rubu pozvánka.',{misto:'konec',konec:1,kamen:1})];
 (function(){var el=document.getElementById('o1'),J=[['Rune Seeker a Rune Walker',1],['Rune Wanderer (přesné datum)',2]];
  function kr(){el.innerHTML=J.map(function(q){return '<button data-v="'+q[1]+'" class="'+(U.ucet===q[1]?'on':'')+'">'+q[0]+'</button>'}).join('')}
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;U.ucet=+b.dataset.v;kr();KO.forEach(function(a){a.kresliK('kolekce')})};kr()})();
