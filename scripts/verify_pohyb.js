@@ -158,13 +158,24 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(await ev(`treeVisibleFor() === false && !document.getElementById('atab-tree')`), 'strom v appce nikdo nevidí, ani admin');
     rekni(await ev(`[...document.querySelectorAll('.nav-polozka')].filter((b) => b.getClientRects().length).length`) === 5, 'admin má v nabídce týchž pět položek'); await ev(`currentUser.email = 'x@example.invalid'; updateAuthUI(); 1`);
 
+    poj.krok('text na střed a zlatá linka');   // owner 2026-12-30 (W-44): pod runou nebo nadpisem uprostřed je i text uprostřed, co začíná vlevo, zůstává vlevo
+    const osa = await ev(`(() => { const d = document.createElement('div'); d.style.width = '328px'; d.innerHTML = '<div class="layer1"><p class="jcard-text">a</p></div><p class="jcard-text">a</p><div class="j-month">MAY</div><div class="coll-detail-sep"></div><div class="coll-rune-text"><p>a</p></div><button class="j-row">a</button>'; document.body.appendChild(d);
+      const z = (e) => getComputedStyle(e).textAlign, q = (s) => d.querySelector(s), i = (x) => document.getElementById(x), stred = [q('.layer1 .jcard-text'), q('.coll-rune-text p'), i('out-short'), i('s3-out'), i('s9-out'), i('cd-shape'), i('cd-audio-text'), i('tree-reading-text')].map(z), vlevo = [q(':scope > .jcard-text'), q('.j-row'), i('ask-answer'), i('read-guide')].map(z);
+      const linky = [q('.j-month'), q('.coll-detail-sep')].map((e) => { const r = e.getBoundingClientRect(), o = d.getBoundingClientRect(); return [Math.round(r.width), Math.round((r.left + r.right) / 2 - (o.left + o.right) / 2)]; }); d.remove(); return [stred.every((x) => x === 'center'), !vlevo.includes('center'), linky.every((x) => x[0] === 264 && Math.abs(x[1]) <= 1), stred, vlevo, linky]; })()`);
+    rekni(osa[0] && osa[1], 'text pod runou uprostřed stojí na střed, řádky deníku, odpověď Asku a návod vlevo', JSON.stringify(osa));
+    rekni(osa[2], 'zlatá linka u měsíce a v Kolekci: 264 px a uprostřed', JSON.stringify(osa[5]));
+
     poj.krok('čtení zůstává');
     await ev(`(async () => { showAppTab('reading'); resetReader(); _readingMode = 'mine'; startReading(); readerRune = RUNES[0]; window.__cteni = readRune(); return 1; })()`);
-    await az(`document.getElementById('out-short').textContent.length > 20`, 6000);
-    const rozepsano = await ev(`document.getElementById('out-short').textContent.length`);
+    await ev(`window.__psano = () => [...document.querySelectorAll('#out-short span')].filter((x) => x.style.visibility !== 'hidden' && x.style.display !== 'none').map((x) => x.textContent).join('').length; window.__skryto = () => [...document.querySelectorAll('#out-short span')].some((x) => x.style.visibility === 'hidden'); 1`);
+    await az(`__psano() > 20`, 6000);
+    const rozepsano = await ev(`__psano()`);
+    // text na střed: rozepsaný řádek se s dalším slovem nesmí posunout do stran
+    const drzi = await ev(`(async () => { const s = document.querySelector('#out-short span'), a = s.getBoundingClientRect(), v = document.getElementById('out-short').offsetHeight; const n = __psano(); await new Promise((r) => setTimeout(r, 250)); const b = s.getBoundingClientRect(); return [__psano() > n, Math.abs(a.left - b.left) < 1, document.getElementById('out-short').offsetHeight === v, getComputedStyle(document.getElementById('out-short')).textAlign]; })()`);
+    rekni(drzi[0] && drzi[1] && drzi[2] && drzi[3] === 'center', 'výklad se píše na střed a s dalším slovem se nic neposune', JSON.stringify(drzi));
     await tah(290, 500, 90, 505); const mimo = await kde();
     // Člověk je v deníku odrolovaný: nahoře na stránce by chybný posun (na 0) vidět nebyl
-    await stoji(); await ev("document.getElementById('apane-journal').style.minHeight = '2400px'; window.scrollTo({ top: 600, behavior: 'instant' }); 1"); const bezi = await ev(`document.getElementById('out-short').textContent.length < ${TEXT.length - 5}`);
+    await stoji(); await ev("document.getElementById('apane-journal').style.minHeight = '2400px'; window.scrollTo({ top: 600, behavior: 'instant' }); 1"); const bezi = await ev(`__skryto()`);
     await ev('window.__cteni.then(() => 1)'); await ev('_ukazVyklad(); 1'); await sleep(900); const posun = await ev('window.scrollY');   // _ukazVyklad = výklad právě dorazil (stránku posouvá on, ne konec psaní)
     await ev("document.getElementById('apane-journal').style.minHeight = ''; 1"); await nahoru();
     await tah(90, 420, 290, 425);

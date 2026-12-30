@@ -213,3 +213,13 @@
 - **Hranice:** na telefonu nezkoušeno. Nainstalovaná appka si obrázek vymění, až ji Chrome sám obnoví, nebo po nové instalaci. iPhone při startu ikonu neukazuje. Samsung Internet vybírá ikony po svém, neověřeno.
 - **Nosič:** `scripts/ikona_startu.py`, `scripts/verify_sw_shell.js` (výběr ikon na osmi displejích), `scripts/verify_tlacitko_runy.js`, 7 útoků.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `v2/assets/README.md`.
+
+## 2026-12-30 (13) — Text pod runou uprostřed stojí na střed; zlatá linka je v deníku i v Kolekci stejná
+
+- **Rozhodl:** owner 2026-12-30 (rozhodnutí): *„ano, dej proužek na všechna tři místa a srovnej měsíc. k textu. kde je nadpis centrolavnu doprostred. to plati i pro runy centrovane do prostred, v deniku je runa zarovnana v levo take text zustane v levo. atd.“*
+- **Na střed:** výklad a všechny spready, Kolekce, životní runa, runa dne, text v otevřeném záznamu deníku. **Vlevo:** řádky deníku, poznámka, návod, odpověď pod otázkou.
+- **Linka:** 1 px, 264 px, uprostřed nejjasnější (.75); u měsíce byla přes celou šířku a slabší, v Kolekci 34 px vlevo.
+- **Psaní výkladu:** slova se jen odkrývají na svém místě. Přidávaná by u textu na střed posouvala rozepsaný řádek do stran.
+- **Otevřené:** svislá svíčka posouvá osu textu proti runě v Kolekci a u runy dne (otázka W-45).
+- **Nosič:** `scripts/verify_pohyb.js`, 3 útoky.
+- Affected doc(s): `kostra/rozhrani-v2.md`.

@@ -219,7 +219,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
 @media(max-height:760px){#apane-runeday .tree-life-rune-section,#coll-uvod{padding-top:6px;} #rod-sub{padding-bottom:6px;}}
 #rod-err{text-align:center;margin-top:14px;}
 #rod-result{text-align:center;}
-#rod-cteni{text-align:left;margin-top:8px;}
+#rod-cteni{margin-top:8px;}
 /* text, který Rúnar říká, a v pravém okraji nota se svislou svíčkou: runa dne a Kolekce (svickaSvisleHtml v runar-svicka.js) */
 /* Svíčka nikdy nesahá pod text (owner 2026-12-30: „text muze pretekat svicku ale ne obracene“): výšku krabičky dává jen text, ne pevných 280 px. */
 .hlas-svisle{position:relative;} .hlas-svisle[data-voice]{padding-right:50px;min-height:44px;}
@@ -482,7 +482,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
 .coll-detail{animation:fadeUp 0.3s ease;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
 .coll-detail-shape{color:var(--read);line-height:var(--read-line);}   /* = .coll-audio-text (KUKY: „stejný jako ostatní písmo“) */
-.coll-detail-sep{width:34px;height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:20px 0;}
+.coll-detail-sep{width:264px;max-width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent);margin:20px auto;}
 .coll-detail .btn-voice{margin-top:28px;} #cd-listen[data-voice]{margin-top:28px;} .coll-audio-text:empty{display:none;}
 .coll-audio-text{color:var(--read);line-height:var(--read-line);}
 /* Návod pod statickou runou (2026-09-23). Popisek = týž vzhled jako popisek Asku (malé kapitálky,
@@ -1052,9 +1052,10 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .j-pick{padding:10px 0 8px;}
 .j-pick .pills{gap:6px 8px;margin-top:12px;} .j-pick .pill{padding:5px 10px;}
 /* měsíc: jméno mezi dvěma linkami, do 2026-12-28 pravou psalo pero (owner: „není potřeba“) */
-.j-month{position:relative;display:flex;align-items:center;gap:14px;margin:18px 0 2px;font-family:'Cinzel',serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
-.j-month::before,.j-month::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.55));}
-.j-month::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.55));}
+/* Zlatá linka je všude táž: 1 px, 264 px na střed, nejjasnější uprostřed (owner 2026-12-30, W-44; kostra/rozhrani-v4.md „golden line“) */
+.j-month{position:relative;display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:18px auto 2px;font-family:'Cinzel',serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase;}
+.j-month::before,.j-month::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75));}
+.j-month::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.75));}
 /* záznam v seznamu */
 .j-row{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center;width:100%;padding:15px 0;background:none;border:0;border-bottom:1px solid rgba(46,74,112,.38);color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative;}
 .j-row:last-child{border-bottom:0;} .j-row:hover .jcard-name{color:var(--white);}
@@ -1308,6 +1309,10 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
    docs/nahledy/2026-12-26-cela-appka/). Dvě hustoty: ČTENÍ = jeden text je důvod obrazovky (mění ho „Aa“), PŘEHLED = víc věcí naráz.
    Hodnoty stupňů vlastní :root (--t, --pole, --jm, --hl, --tl, --po, --dr). Nový text = přidat sem selektor, ne psát font-size k pravidlu. ── */
 /* 1 čtení */
+/* Pod runou nebo nadpisem uprostřed stojí uprostřed i text; co začíná vlevo, zůstává vlevo: řádky deníku, poznámka, návod, odpověď pod otázkou
+   s čárou (owner 2026-12-30: „kde je nadpis, centrovat doprostřed… v deníku je runa zarovnaná vlevo, také text zůstane vlevo“) */
+.out-txt,#tree-reading-body,.coll-rune-text p,.coll-detail-shape,.coll-audio-text,.rlbl-tvar,#rod-cteni,.layer1 .jcard-text{text-align:center;}
+.out-txt.ask-answer{text-align:left;}
 .out-txt,.tree-reading-text,.coll-rune-text p,.coll-detail-shape,.coll-audio-text,.rlbl-tvar,.jcard-text,.navod .guide p{font-size:var(--read-size);line-height:var(--read-line);color:var(--read);font-style:normal;}
 .reading-thought,.jcard-thought{font-size:calc(var(--read-size) * .96);line-height:1.55;font-style:italic;color:var(--gold);}
 /* 2 obsah v přehledu */

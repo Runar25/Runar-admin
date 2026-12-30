@@ -137,7 +137,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
       return { on: o(k(3)), jiny: o(k(4)), jmeno: o(g.querySelector('.rb:nth-child(4) .rb-n')), vetsi: k(3).getBoundingClientRect().width / k(4).getBoundingClientRect().width, cist: p('btn-speak'), stin: getComputedStyle(document.getElementById('btn-speak')).boxShadow !== 'none', nahoda: p('btn-random') }; })()`);
     rekni(vyb.on === 1 && vyb.jiny < .6 && vyb.jmeno === 1 && vyb.vetsi > 1.2 && vyb.cist === 'sticky' && vyb.stin && vyb.nahoda === 'static',
       'vybraná runa je větší, ostatní kameny ztmavnou (jména ne) a u okraje drží hlavní tlačítko (W-17)', JSON.stringify(vyb));
-    await ev('readRune(); 1'); await az(`document.getElementById('out-short').textContent.replace(/\\s+/g, ' ').trim().length >= ${TEXT.length - 5}`, 15000); await az('!_cteniBezi', 3000);
+    await ev('readRune(); 1'); await az(`document.getElementById('out-short').textContent.replace(/\\s+/g, ' ').trim().length >= ${TEXT.length - 5}`, 15000); await az('!_cteniBezi', 15000);
     rekni(await vidim('#reader-output') && await vidim('#nav-back'), 'u hotového čtení je ‹ BACK');
     const poz = await ev(`(async () => {
       const bg = (e) => getComputedStyle(e).backgroundColor, nic = 'rgba(0, 0, 0, 0)', l = document.getElementById('single-layer1'), v = document.createElement('div');

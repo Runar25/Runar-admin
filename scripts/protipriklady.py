@@ -482,6 +482,9 @@ PRIPADY = [
  ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "    lista.classList.add('zdravi');", ""),   # islandský pozdrav se na 360 px neukáže
  ('chyti', 'verify_pohyb.js', 'v2/runar-runa-dne.js', 'replace', "_rodVid('rod', _rodTazeno !== klic);", "_rodVid('rod', true);"),   # tlačítko runy dne visí i po vytažení (owner 2026-12-30)
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "_rodVid('rod', _rodTazeno !== klic);", "_rodVid('rod', true);"),   # visí i po vytažení (owner 2026-12-30)
+ ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "#rod-cteni,.layer1 .jcard-text{text-align:center;}", "#rod-cteni,.layer1 .jcard-text{}"),   # text pod runou zase vlevo (owner 2026-12-30, W-44)
+ ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', ".coll-detail-sep{width:264px;", ".coll-detail-sep{width:34px;"),   # linka v Kolekci zase krátká
+ ('chyti', 'verify_pohyb.js', 'v2/runar-utils.js', 'replace', "span.style.visibility = 'hidden';", "span.style.display = 'none';"),   # psaný text na střed cuká do stran
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "setInterval(_rodHlidejDen, 30000);", ""),   # další den se nevrátí v appce, která je celou dobu na očích
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "localStorage.setItem('runar_rod_den', _rodTazeno);", ";"),   # po znovuotevření bez signálu zase visí
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "el.style.visibility = _rodVi === klic ? '' : 'hidden';", ""),   # taženo jinde: tlačítko problikne

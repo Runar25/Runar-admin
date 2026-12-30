@@ -1242,12 +1242,12 @@ function stream(id, text) {
   return new Promise(resolve => {
     const el = document.getElementById(id); if (!el) { resolve(); return; }
     el.innerHTML = '';
-    const words = text.split(' ');
+    // celý text leží na místě hned a slova se jen odkrývají: přidávaná slova by u textu na střed posouvala rozepsaný řádek do stran (2026-12-30)
+    const slova = text.split(' ').map((w, n) => { const span = document.createElement('span'); span.textContent = (n > 0 ? ' ' : '') + w; span.style.visibility = 'hidden'; el.appendChild(span); return span; });
     let i = 0;
     const tick = setInterval(() => {
-      if (i >= words.length) { clearInterval(tick); resolve(); return; }
-      const span = document.createElement('span'); span.textContent = (i > 0 ? ' ' : '') + words[i++];
-      el.appendChild(span);
+      if (i >= slova.length) { clearInterval(tick); resolve(); return; }
+      slova[i++].removeAttribute('style');
     }, APP.stream_delay_ms);
   });
 }
