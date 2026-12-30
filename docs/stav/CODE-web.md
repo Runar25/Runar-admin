@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-29
+**Poslední číslo otázky:** W-35
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -28,12 +28,16 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 
-- **W-28** (2026-12-30) Nakreslit tři podoby výběru cest runy a k nim životní runu?
-- **W-29** (2026-12-30) Strhnout čtení až ve chvíli, kdy si člověk vybere cestu, ne při tahu?
+- **W-30** (2026-12-30) Výběr sféry: A, B, nebo C? (`docs/nahledy/2026-12-30-sfery-a-lucerna2.html`)
+- **W-31** (2026-12-30) Lucerna 2: 1 dech, 2 odstup, nebo 3 ticho?
+- **W-32** (2026-12-30) Sedí věty s oběma stranami jako vzor pro ostatní runy?
+- **W-33** (2026-12-30) Obecné čtení ne, LET RÚNAR CHOOSE nechat?
+- **W-34** (2026-12-30) Blank: po tahu rovnou čtení?
+- **W-35** (2026-12-30) Číst nahlas i Zrcadlo a Lucernu?
 
 ## Zodpovězeno
+- (2026-12-30) W-28: „ano“ (životní runu teď ne) → náhled sfér; W-29: „ano“ → `kostra/rozhrani-v4.md`, krok 2.
 - (2026-12-30) W-27: „ano.“ na doporučení postavit význam runy už do dnešní appky → předáno CODE-tune.
 - (2026-12-30) W-26: „světlo po kameni, a všude stejně“ → `kostra/rozhrani-v4.md`, oddíl o runě.
 - (2026-12-30) W-25: „ano. zatim je to navrh.“ → karta `kostra/rozhrani-v2.md`, opravy předané.
 - (2026-12-30) W-24: „ano. urcite!“, W-23: „A“ → `kostra/rozhrani-v4.md`, oddíl Rune of the day.
-- (2026-12-28) W-22: „ano, založ připomínku na 15. března“ → úloha `supabase-pro-rozhodnuti` založená.
