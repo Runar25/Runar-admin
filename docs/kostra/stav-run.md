@@ -24,7 +24,6 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #231 · 2026-12-23 · mirror · Kenaz · S1 sand (3.1a) · v4 (replaces #226, tunes v1 = #205) · V4 · proposal · package dcaed97d36 — *
 - #227 · 2026-12-23 · lantern · Kenaz · S2 pencil Lantern 1, general form · v1 (new) · V4 · proposal · package 75d0f7f159 — *Some wo
 - #264 · 2026-12-30 · single · Kenaz · S3 wet log whole · v14 (tunes #263: sentence 2 as one short thought) · V4 · proposal · packag
-- #265 · 2026-12-30 · single · Kenaz · name of the sphere (sentence under it) · v1 (new) · V4 · proposal · package 207e6960c6 — What
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

@@ -1338,3 +1338,16 @@ Slepý čtenář dostal pevný pokyn (`docs/slepy-ctenar.md`, část A) a do sad
   a nejlépe hodnocená věta 2 je skoro doslova můj řádek pod obrazem (*the help has to be carried first by the one who needs it*).
 - Další kolo: do zadání nedávat hotové věty, které jdou opsat, a řádek o tom, co čtení říká, napsat bez slova z napětí.
 - **Hranice:** jeden obraz, jeden čtenář na kolo; čtenář druhého kola ohlásil, že měl v kontextu projektové pokyny (není úplně slepý). Odhad věty 3 byl ve druhém kole oddělený dvěma soubory, v prvním ne.
+
+## 83. Věty pod názvy sfér proti H313 (2026-12-30)
+
+Návrh zkoušky (čeká na ownera, V-147), čtyři otázky na větu: (1) není v ní věc z žádného obrazu sféry; (2) jdou pojmenovat dvě férové strany;
+(3) sedí na každé napětí sféry, ne jen na jedno; (4) slepý čtenář by ji otevřel a dva čtenáři si pod ní vybaví různé situace.
+
+| věta (z náhledu, záznam 265) | 1 bez obrazu | 2 napětí | 3 všechna napětí sféry | 4 |
+|---|---|---|---|---|
+| *Once seen, a thing can be spoken of, or lived with in silence.* | ano | ano | ne: je to jen 3.1b | nezkoušeno |
+| *One more change can make a thing, or spoil it.* | ano | ano | ne: je to jen 3.2a | nezkoušeno |
+| *A thing lasts while it is tended, and tending it takes from the rest.* | ano | ano | zčásti: a, b ano; c, d, e slabě | nezkoušeno |
+
+Posouzení sloupců 1–3 je moje, bez čtenáře. Nové věty zatím žádné.

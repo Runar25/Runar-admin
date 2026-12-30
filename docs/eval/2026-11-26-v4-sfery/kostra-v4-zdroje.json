@@ -4302,6 +4302,21 @@
      "nejistota"
     ]
    }
+  },
+  "H313": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera 2026-12-30 12:13 (přepis session ffc81eb4).",
+   "otazka": "Three sentences under the sphere names of Kenaz, shown in the V4 preview.",
+   "vyklad": "The sentence under a sphere must pass a test: it shows no image, holds tension, bears different images and tensions of the sphere, and makes the person want to open it.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "458aa45d2f79",
+    "kde": [
+     "2026-12-30 12:13 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
