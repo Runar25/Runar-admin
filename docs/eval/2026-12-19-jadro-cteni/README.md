@@ -1556,3 +1556,13 @@ Owner: *„gemini rika ze to jeste neni ono … zkontroluj to!“* (https://shar
 **✦ k polenu, dva slepí čtenáři (pokyn A a B, v1 vedle dnešní věty 2; čtenáři měli v kontextu pravidla projektu, takže nebyli úplně slepí):**
 obě bez chyby. A: v1 ke čtení patří, je blízko věty 2. B: kdyby měla zůstat jedna, v2, protože v1 slibuje, že pomoc něco dá, a to se komu
 pečuje o umírajícího nemusí stát.
+
+## 95. Po pushi: co dostává pisatel a co hlídá stroj (2026-12-30)
+
+- **Balíček pisatele** (`scripts/utils/zdroje.js`): nedává už obraz vypnutý v appce (K28, K58, K63, K67 — nahrazené, druhý z motivu,
+  rozuzlující) ani řádek textu schváleného oddílu končící 🔶 (stíny 3.2 a 3.3). Balíček Kenaze ověřen: 0 z těch čtyř vět, stín jen 3.1.
+- **Zamítnutá věta mezi schválenými** (`scripts/utils/stav_runy.js`): řádek záznamu s ✅ i ownerovým ❌, který necituje, co platí, nedá
+  do §8.4 nic a `--over` ho ohlásí. Dnes takový řádek není. Hranice: zrušené čtení, které nikdo v záznamu neoznačí (jako #198), stroj nevidí.
+- **Karta rozhraní** (`scripts/verify_kostra_v4.js --cidlo`): změnila-li se od srovnání s kartami V4, hlásí to prvním řádkem; po srovnání
+  `--srovnano`. Změny od 19363b7 (W-44, vodní hladina) prošly: karta Zrcadla hladinu má, jiná karta V4 starou podobu nenese.
+

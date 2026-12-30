@@ -99,3 +99,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-30 | https://share.gemini.google/nUb6NNvl5szl | čtvrtá věta: proč ne teplo, co zastupuje oheň a uhlík, čtení proti sféře |
 | 2026-12-30 | https://share.gemini.google/TGbNKva370bS | čtvrtá věta (b) o uhlících; pravidlo o slovech ohně: jeden obraz na sféru |
 | 2026-12-30 | https://share.gemini.google/4FsWml9tBYYs | audit osmi souborů pro Gemini (zamítnuté věty mezi schválenými, existující ✦ k polenu), lab jádra §93 |
+| 2026-12-30 | https://share.gemini.google/6Ck3KW48UBDO | druhé kolo auditu: co ještě není ono (T25, Lucerna 2, „A, nebo B?“, writer inputs), lab jádra §94 |

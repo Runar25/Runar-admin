@@ -223,3 +223,13 @@
 - **Otevřené:** svislá svíčka posouvá osu textu proti runě v Kolekci a u runy dne (otázka W-45).
 - **Nosič:** `scripts/verify_pohyb.js`, 3 útoky.
 - Affected doc(s): `kostra/rozhrani-v2.md`.
+
+## 2026-12-30 (14) — Pisatel nedostává vypnuté obrazy ani nepotvrzené stíny; karta rozhraní má čidlo
+
+- **Rozhodl:** CODE-v4 (technické); k čidlu owner 2026-12-30 (hodnocení, výtka): *„jak je mozne ze tyhle podstatne veci mines a nezkontrolujes to?“*
+- **Balíček pisatele:** bez obrazů `v2: off` a bez řádků schváleného oddílu hesla končících 🔶.
+- **§8.4 hesla:** řádek s ✅ i ownerovým ❌ bez citace schválených vět do seznamu nepouští nic; `stav_runy.js --over` selže.
+- **Karta rozhraní:** `verify_kostra_v4.js --cidlo` hlásí změnu od posledního srovnání (`--srovnano`); commit nezastaví.
+- **Nosič:** `scripts/utils/zdroje.js --test` (30, 31), `scripts/utils/stav_runy.js --test` (9b, 9c), `scripts/verify_kostra_v4.js --test` (rozhraní).
+- Affected doc(s): `docs/eval/2026-12-19-jadro-cteni/README.md` §95.
+
