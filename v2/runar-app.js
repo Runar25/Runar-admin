@@ -12,7 +12,15 @@
 // Přihlášení se nesmí ztratit kvůli serveru (2026-12-25, owner „kdy se znova otevru runara v apce tak si me nepamatuje“). Po víc než hodině
 // si appka při otevření musí relaci obnovit po síti; supabase-js při odpovědi 429 (moc pokusů) nebo 402 (vyčerpaný tarif) uloženou relaci
 // SMAŽE, ač je platná. Tyhle dvě odpovědi proto dostane jako výpadek sítě: relaci nechá a zkouší dál. 400 (opravdu neplatná) maže dál.
+// Dotaz do databáze, na který do 15 s nepřijde odpověď, skončí jako výpadek (2026-12-30): na zaseknuté síti zůstal deník prázdný a SAVE
+// u poznámky bez jediného slova. Přerušení je AbortError schválně — ten knihovna neopakuje, jinou chybu čtení zkouší ještě třikrát.
+var SB_STROP_MS = 15000;
 function _sbFetch(u, o) {
+  if (/\/rest\/v1\//.test(String((u && u.url) || u)) && !(o && o.signal) && typeof AbortController !== 'undefined') {
+    var stop = new AbortController();
+    setTimeout(function () { stop.abort(); }, SB_STROP_MS);
+    o = Object.assign({}, o, { signal: stop.signal });
+  }
   return fetch(u, o).then(function (r) {
     if ((r.status === 429 || r.status === 402) && /\/auth\/v1\/token\?grant_type=refresh_token/.test(String((u && u.url) || u))) throw new TypeError('refresh ' + r.status);
     return r;
@@ -114,7 +122,7 @@ async function fetchUserProfile(userId, _pokus) {
   let chyba = null;
   try {
     const { data, error } = await sb.from('user_profiles')
-      .select('tier, credits_balance, free_balance, month_units, month_key, voice_month_count, voice_month_key, name, norse_name, address_pref, lang, life_rune_number, life_rune_text, life_rune_lang, dob_day, dob_month, dob_year, tree_name, tree_founded_at, founding_reading_id')
+      .select('tier, credits_balance, free_balance, month_units, month_key, voice_month_count, voice_month_key, name, norse_name, address_pref, lang, life_rune_number, life_rune_text, life_rune_lang, name_lore_text, name_lore_for, name_lore_count, dob_day, dob_month, dob_year, tree_name, tree_founded_at, founding_reading_id')
       .eq('id', userId)
       .maybeSingle();
     if (error) throw error;   // 2026-10-12: dřív se chyba přešla jako prázdný profil (viz výš)
@@ -146,12 +154,20 @@ async function fetchUserProfile(userId, _pokus) {
         _lifeRuneLang = data.life_rune_lang;
         _lifeRuneNum  = data.life_rune_number;
       }
+      // Hotový rozbor jména (2026-12-30): do té doby se četl jen po chybě, takže po každém otevření zmizel a appka ho nabízela znovu.
+      _nameLoreText  = data.name_lore_text || null;
+      _nameLoreFor   = data.name_lore_for || null;
+      _nameLoreCount = Number(data.name_lore_count || 0);
       // Load DOB from DB → Tree tab can find life rune without Reading form
       // 2026-10-09: stačí den a měsíc — rok se už nezadává (report 58a0c728). Uložený rok starých účtů se čte jen pro semínko stromu.
       if (data.dob_day && data.dob_month) {
         readerUser.d = data.dob_day;
         readerUser.m = data.dob_month;
         readerUser.y = data.dob_year || null;
+        _datumUlozeno = true;
+      } else {
+        _datumUlozeno = false;
+        if (!data.life_rune_text && readerUser.d && readerUser.m) _ulozDatum();   // zadané ještě před přihlášením (2026-12-30, runar-tree.js)
       }
       // Load tree name (single source: currentUser.tree_name) -> render edit/display state
       if (currentUser) currentUser.tree_name = data.tree_name || '';
@@ -169,7 +185,12 @@ async function fetchUserProfile(userId, _pokus) {
       _updateGenderPills();
       // Cross-device gender — best-effort own query (address_gender column may not exist yet; never blocks profile load)
       sb.from('user_profiles').select('address_gender').eq('id', userId).maybeSingle()
-        .then(function (r) { if (r && r.data && r.data.address_gender) { userGender = r.data.address_gender; localStorage.setItem('runar_gender', userGender); _updateGenderPills(); } })
+        .then(function (r) { 
+          var vDb = r && r.data && r.data.address_gender, tady = localStorage.getItem('runar_gender');
+          if (!vDb) return;
+          // právě založený účet nese výchozí hodnotu databáze, ne volbu: platí, co si člověk zvolil před přihlášením (2026-12-30, vzor jazyk níž)
+          if (_novyUcet() && tady && tady !== vDb) { setGender(tady); return; }
+          userGender = vDb; localStorage.setItem('runar_gender', userGender); _updateGenderPills(); })
         .catch(function () {});
       // 2026-10-12 (DECISIONS 2026-10-12 (7)): souhlas s odesláním otázky — vlastní dotaz, ať chybějící sloupec (než owner pustí SQL)
       // nerozbije příznaky testera níž. Bez odpovědi zůstane null → otázka se bez souhlasu nepošle (raději se zeptat než poslat).
@@ -231,6 +252,7 @@ async function fetchUserProfile(userId, _pokus) {
   // Profil dobehl -> na Tree tabu prekresli (loading -> spravny stav: founding CTA / no-dob formular).
   if ((activeAppTab === 'tree' || activeAppTab === 'liferune') && typeof updateTreeTab === 'function') updateTreeTab();   // + Lífsrúnin (vlastní záložka od 2026-09-11; doplněno 2026-10-10)
   updateAuthUI();
+  if (typeof rodPoProfilu === 'function') rodPoProfilu();   // jazyk účtu je známý až teď
   showTopbarGreeting();
   if (typeof _updateReadingForm === 'function') _updateReadingForm();
   _renewalNotice();   // až tady: tarif i jazyk účtu jsou načtené (jazyk se z DB obnovuje výš)
@@ -438,7 +460,7 @@ function setGender(g) {
   if (g !== 'kk' && g !== 'kvk' && g !== 'hk') g = 'hk';
   userGender = g;
   localStorage.setItem('runar_gender', g);
-  if (currentUser) sb.from('user_profiles').update({ address_gender: g }).eq('id', currentUser.id).then(r => { if (r && r.error) console.error('persist gender failed:', r.error.message); });
+  if (currentUser) sb.from('user_profiles').update({ address_gender: g }).eq('id', currentUser.id).then(r => { if (r && r.error) { console.error('persist gender failed:', r.error.message); showToast(t('err_save_failed')); } });
   _updateGenderPills();
 }
 function _updateGenderPills() {
@@ -668,6 +690,11 @@ function skipName() {
 // Z nastaveni i ze zalozky zivotni runy — obe cesty otviraji TOTEZ okno (§18, zadna druha kopie).
 function openNamesEdit() {
   if (!currentUser) return;
+  if (!profileLoaded && !ucetZnam) {   // jména ještě nedorazila: prázdné okno by uložením smazalo severské jméno (2026-12-30)
+    if (profileLoadFailed) { showToast(t('profile_load_err')); znovuNactiProfil(); return; }
+    setTimeout(openNamesEdit, 300);
+    return;
+  }
   const sp = document.getElementById('side-panel');
   if (sp && sp.classList.contains('open') && typeof closeSidePanel === 'function') closeSidePanel();
   showNamePrompt(true);
@@ -1780,6 +1807,7 @@ function loadCollAudio(l) {
   document.getElementById('cd-voice-btn').style.display = je ? '' : 'none';
   document.getElementById('cd-audio-text').textContent = '';
   document.getElementById('cd-listen').removeAttribute('data-voice');
+  if (_SVICKY.coll) svickaStop('coll');   // zapalující se svíčka by po přepsání pustila hlas bez ovládání (2026-12-30)
   document.getElementById('cd-audio-player').innerHTML = je || !_collNacteno ? '' : `<div class="coll-no-audio">${t('coll_no_audio')}</div>`;   // §10, 2026-09-23
 }
 function poslechKolekce() {

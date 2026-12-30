@@ -95,9 +95,9 @@ const VIDET = `window.vid = function (i) { var e = document.getElementById(i); r
       const l = await s.beh(`var from = sb.from.bind(sb), pust = [], n = 0; sb.from = function (x) { return x !== 'bug_reports' ? from(x) : { insert: function () { n++; return new Promise(function (r) { pust.push(r); }); } }; };
         document.getElementById('br-btn') && document.getElementById('br-btn').click(); var typ = document.querySelector('.br-type'); typ && typ.click(); document.getElementById('br-msg').value = 'zkouska';
         var b = document.getElementById('br-send'); b.click(); b.click(); var hned = txt('br-status'), dvakrat = n; pust[0]({ error: { code: '500' } }); await new Promise(function (r) { setTimeout(r, 200); });
-        var po = txt('br-status'); b.click(); pust[pust.length - 1]({ error: null }); await new Promise(function (r) { setTimeout(r, 200); });
-        return { hned: hned, dvakrat: dvakrat, po: po === t('report_saved'), nakonec: txt('br-status') === t('report_sent') };`);
-      ok('(L) hlášení: „Sent“ až z databáze, dvojí klepnutí pošle jedno', l.hned === '' && l.dvakrat === 1 && l.po && l.nakonec, l);
+        var po = txt('br-status'); b.click(); var potreti = n; document.getElementById('br-btn').click(); document.querySelector('.br-type').click(); b.click(); pust[pust.length - 1]({ error: null }); await new Promise(function (r) { setTimeout(r, 200); });
+        return { hned: hned, dvakrat: dvakrat, potreti: potreti, po: po === t('report_saved'), nakonec: txt('br-status') === t('report_sent') };`);
+      ok('(L) hlášení: „Sent“ až z databáze, dvojí klepnutí pošle jedno', l.hned === '' && l.dvakrat === 1 && l.potreti === 1 && l.po && l.nakonec, l);
     }),
   ]);
   for (const r of res.sort((a, b) => a.slice(6).localeCompare(b.slice(6)))) console.log(r);

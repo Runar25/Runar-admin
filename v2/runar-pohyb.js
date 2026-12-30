@@ -54,13 +54,21 @@ function _hloubka() {
   if (activeAppTab === 'runeday') return _rodStav === 'tah' ? rodZpet : null;
   return null;
 }
+// Co leží nad obrazovkou a zpět telefonu to zavře. Do 2026-12-30 to platilo jen nad otevřenou runou nebo čtením: z okna na hlavní obrazovce
+// zpět odešlo z appky i s rozepsaným textem. Okno bez zavření zvenku (souhlas testera, OKNA_ZAVRI) sem nepatří.
+function _oknoZpet() {
+  if (document.querySelector('#br-ov.on')) return window._reportZavri || null;
+  if (navodOtevreny()) return navodZavri;
+  if (document.querySelector('.side-panel.open')) return closeSidePanel;
+  var o = _oknoNavrchu(); return (o && OKNA_ZAVRI[o.id]) || null;
+}
 function hloubkaZpet() { var z = _hloubka(); if (z) z(); }
 // Volá se při každé změně obrazovky (MutationObserver dole), ne z jednotlivých míst — nová cesta do hloubky nebo z ní tak nemůže chybět.
 function hloubkaSrovnej() {
   var b = document.getElementById('nav-back'); if (!b) return;
   var h = !!_hloubka();
   if (b.hidden === h) { b.hidden = !h; _navLista().classList.toggle('hloub', h); }
-  _histSrovnej(h || navodOtevreny());   // panel návodu nemá ‹ BACK, ale zpět v telefonu ho zavře (2026-12-29)
+  _histSrovnej(h || !!_oknoZpet());   // panel ani okno nemá ‹ BACK, ale zpět v telefonu je zavře (panel 2026-12-29, okna 2026-12-30)
 }
 // Tlačítko zpět telefonu (a prohlížeče) = ‹ BACK: v hloubce má historie o krok víc, návrat ten krok spotřebuje. Vrátí-li se člověk v appce,
 // krok navíc se uklidí sám; dokud úklid neproběhl (history.back je opožděný), nic dalšího se do historie nezapisuje.
@@ -79,11 +87,7 @@ window.addEventListener('popstate', function (e) {
   var uklid = _hist.uklid; if (uklid) { clearTimeout(uklid); _hist.uklid = null; }
   _hist.krok = !!(e.state && e.state.hloub);
   if (!uklid && !_hist.krok) {
-    var okno = _oknoNavrchu();   // okno nad otevřenou runou nebo čtením: napřed se zavře ono
-    if (navodOtevreny()) navodZavri();
-    else if (document.querySelector('.side-panel.open')) closeSidePanel();
-    else if (okno && OKNA_ZAVRI[okno.id]) OKNA_ZAVRI[okno.id]();
-    else hloubkaZpet();
+    (_oknoZpet() || hloubkaZpet)();   // okno nad otevřenou runou nebo čtením: napřed se zavře ono
   }
   hloubkaSrovnej();
 });
@@ -306,4 +310,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var ceka = null;
   new MutationObserver(function () { hloubkaSrovnej(); if (!ceka) ceka = setTimeout(function () { ceka = null; _aaStav(); }, 120); })
     .observe(document.querySelector('.app'), { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+  var okna = new MutationObserver(hloubkaSrovnej);   // okna a postranní panel leží mimo .app; panel hlášení ⚑ volá hloubkaSrovnej sám
+  document.querySelectorAll('.modal-overlay,.side-panel').forEach(function (o) { okna.observe(o, { attributes: true, attributeFilter: ['class'] }); });
 });

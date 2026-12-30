@@ -88,7 +88,7 @@ function _rodUkaz(runa, text, jazyk) {
   var odst = String(text).split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
   var hlas = _rodAdmin();
   if (typeof _SVICKY !== 'undefined' && _SVICKY.rdv) svickaStop('rdv');
-  _rodText = { runa: r, text: odst.join('\n\n'), lang: jazyk || lang };
+  _rodText = { runa: r, text: odst.join('\n\n'), lang: jazyk || lang, ui: lang };
   document.getElementById('rod-result').innerHTML =
     '<div class="runa-tema">' + runaTemaHtml(r) + '</div>'
     + '<div id="rod-cteni" class="hlas-svisle"' + (hlas ? ' data-voice="1"' : '') + '>'
@@ -143,8 +143,18 @@ async function _rodHlas() {
 // než ve kterém appka teď běží → server vrátí TUTÉŽ runu z knihovny v jazyce appky a řádek dne přepíše (claude-proxy, rune_day).
 // Volá se po přepnutí jazyka (setLang, confirmLangSwitch v runar-app.js) a když se dnešní text načte v jiném jazyce.
 var _rodJazykBezi = false;
+// Appka na novém zařízení startuje islandsky a jazyk účtu se dozví až s profilem. Do té doby se o jiné znění neříká: server by jím přepsal
+// uložený text a anglický účet by měl runu dne islandsky (2026-12-30). Jazyk vybraný na tomhle zařízení platí hned.
+function _rodJazykZnam() {
+  try { if (localStorage.getItem('runar_lang') === lang) return true; } catch (e) {}
+  return typeof profileLoaded === 'undefined' || profileLoaded;
+}
+function rodPoProfilu() {
+  if (_rodMa && _rodText.runa && _rodText.ui !== lang) _rodUkaz(_rodText.runa.n, _rodText.text, _rodText.lang);   // jméno a popisky kolem textu
+  _rodPushKresli(); _rodJazyk();
+}
 async function _rodJazyk() {
-  if (!_rodMa || !_rodText.runa || !_rodText.lang || _rodText.lang === lang || _rodJazykBezi || !_rodSmi()) return;
+  if (!_rodMa || !_rodText.runa || !_rodText.lang || _rodText.lang === lang || _rodJazykBezi || !_rodSmi() || !_rodJazykZnam()) return;
   _rodJazykBezi = true;
   var L = lang, r = _rodText.runa, uid = currentUser.id;
   try {
@@ -159,6 +169,7 @@ async function _rodJazyk() {
 }
 function rodOtevri() {
   if (!_rodVidet()) return;
+  if (!_rodMa && !_rodBezi) _rodNacteno = '';   // netaženo jen podle této obrazovky: odpověď se mohla ztratit, nebo se táhlo jinde (2026-12-30)
   _rodNovyDen();
   if (activeAppTab === 'runeday') window.scrollTo(0, 0); else showAppTab('runeday');
   if (_rodBezi || (_rodMa && !_rodZnovu)) return;   // runa se čte, nebo dnes už taženo
@@ -267,6 +278,16 @@ async function rodDenikNacti() {
 // uživatele (UI_TEXT) uloží appka sem do Cache Storage a sw.js ho při push ukáže (_shared/web_push.ts proč). Odběr = řádek v
 // push_subscriptions (sql/2026-11-18_push_odbery.sql; appka smí vložit / smazat jen svůj). iPhone a iPad zatím ne — BACKLOG.
 var _RODN_CACHE = 'runar-notif';   // týž název v sw.js (activate ji nesmí smazat s ostatními cache)
+// Kdo je na tomhle zařízení zapnul (id účtu). Odběr je prohlížeče, ne člověka: bez toho je zdědil další přihlášený, a když odběr prohlížeč
+// zahodil, upozornění potichu skončila (2026-12-30).
+var _RODN_UCET = 'runar_push_ucet';
+function _rodPushCi(id) {   // bez parametru čte, '' maže
+  try {
+    if (id === undefined) return localStorage.getItem(_RODN_UCET) || '';
+    if (id) localStorage.setItem(_RODN_UCET, id); else localStorage.removeItem(_RODN_UCET);
+  } catch (e) {}
+  return id || '';
+}
 var _rodPush = { sub: null, stav: '' };   // stav: '' neznámý · 'on' · 'off' · 'blocked'
 function _rodPushUmi() {
   if (typeof VAPID_PUBLIC_KEY !== 'string' || !VAPID_PUBLIC_KEY) return false;
@@ -310,8 +331,10 @@ async function _rodPushUloz(sub) {
 async function _rodPushOdhlas() {
   var sub = _rodPush.sub;
   if (!sub) return;
-  await Promise.race([sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint).then(function (r) { if (r && r.error) console.error('push_subscriptions delete:', r.error.message); }, function () {}),
-    new Promise(function (r) { setTimeout(r, 2000); })]);
+  var odpojeno = await Promise.race([sb.from('push_subscriptions').delete().eq('endpoint', sub.endpoint).then(function (r) { if (r && r.error) console.error('push_subscriptions delete:', r.error.message); return !(r && r.error); }, function () { return false; }),
+    new Promise(function (r) { setTimeout(function () { r(false); }, 2000); })]);
+  if (!odpojeno) { try { await sub.unsubscribe(); } catch (e) {} }   // bez signálu: ať do odhlášeného telefonu nechodí dál; po přihlášení se zapne znovu
+  _rodPush.sub = null;
 }
 // 2026-11-18 (hlášení db02d0e0): přepínač bydlí v menu (#sp-notif), ne u runy dne — skupina je vidět jen s přepínačem.
 function _rodPushSkupina(ukaz) { var g = document.getElementById('sp-notif'); if (g) g.style.display = ukaz ? '' : 'none'; }
@@ -321,11 +344,22 @@ async function _rodPushNacti() {
   if (!_rodPushUmi() || !_rodSmi()) { box.innerHTML = ''; _rodPushSkupina(false); return; }
   var sub = null;
   try { var reg = await navigator.serviceWorker.ready; sub = await reg.pushManager.getSubscription(); } catch (e) { return; }
+  var uid = currentUser && currentUser.id, ci = _rodPushCi(), smi = Notification.permission === 'granted';
+  if (sub && smi && !ci) {   // zapnuto dřív, než se účet pamatoval: platí ten, komu odběr patří v databázi
+    const { data: muj, error: chyba } = await sb.from('push_subscriptions').select('endpoint').eq('endpoint', sub.endpoint).maybeSingle();
+    if (chyba) { console.error('push_subscriptions read:', chyba.message); return; }   // nevíme: nic neměnit, zkusí se příště
+    if (muj) ci = _rodPushCi(uid);
+  }
+  if (!currentUser || currentUser.id !== uid) return;   // mezitím odhlášení nebo jiný účet
+  if (sub && smi && ci !== uid) { try { await sub.unsubscribe(); } catch (e) {} sub = null; }   // zapnul je někdo jiný
+  if (!sub && smi && ci === uid) {   // tenhle člověk je zapnuté má, odběr zmizel
+    try { sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: _rodB64(VAPID_PUBLIC_KEY) }); } catch (e) { console.warn('rod push obnova:', e && e.message); }
+  }
   _rodPush.sub = sub;
-  _rodPush.stav = Notification.permission === 'denied' ? 'blocked' : (sub && Notification.permission === 'granted' ? 'on' : 'off');
+  _rodPush.stav = Notification.permission === 'denied' ? 'blocked' : (sub && smi ? 'on' : 'off');
   if (_rodPush.stav === 'on' && (await _rodPushUloz(sub)) === null) {   // odběr z prohlížeče do DB i po přihlášení na jiný účet nebo smazaném řádku
     try { await sub.unsubscribe(); } catch (e) {}   // patří jinému účtu: zrušit, tenhle člověk si upozornění zapne sám (nový odběr)
-    _rodPush.sub = null; _rodPush.stav = 'off';
+    _rodPushCi(''); _rodPush.sub = null; _rodPush.stav = 'off';
   }
   _rodPushKresli();
 }
@@ -357,7 +391,7 @@ async function rodPushZapni() {
       showToast(t('err_generic'));
       return;
     }
-    _rodPush.sub = sub; _rodPush.stav = 'on'; _rodPushKresli();
+    _rodPushCi(currentUser.id); _rodPush.sub = sub; _rodPush.stav = 'on'; _rodPushKresli();
   } catch (e) {
     console.error('rod push zapnout:', e);
     _rodPushKresli();   // stav se nezměnil: přepínač ukáže, co platí
@@ -373,6 +407,7 @@ async function rodPushVypni() {
       await sub.unsubscribe();
     }
   } catch (e) { console.error('rod push vypnout:', e); }
+  _rodPushCi('');
   _rodPush.sub = null; _rodPush.stav = 'off'; _rodPushKresli();
 }
 // Admin: pošle upozornění hned na své odběry (funkce ověří admina z JWT, ostatním 401) — zkouška na vlastním telefonu.
@@ -397,6 +432,14 @@ async function rodPushTest() {
 }
 // Ťuknutí na upozornění otevře appku s ?rod=1: kdo dnes ještě netáhl, dostane rovnou tah runy dne; kdo už táhl, svůj text.
 var _rodZNotif = (function () { try { return new URLSearchParams(location.search).get('rod') === '1'; } catch (e) { return false; } })();
+// Totéž, když appka už běží (zpráva ze sw.js): nic se nenačítá znovu, rozepsané a přečtené zůstane. false = tenhle člověk runu dne nevidí.
+function rodZBezici() {
+  if (!_rodVidet()) return false;
+  if (document.querySelector('.side-panel.open')) closeSidePanel();
+  nabidka(false);
+  rodOtevri();   // otevřené okno s rozepsaným textem zůstane, runa dne čeká pod ním
+  return true;
+}
 function _rodZUpozorneni(ma) {
   if (!_rodZNotif) return;
   _rodZNotif = false;

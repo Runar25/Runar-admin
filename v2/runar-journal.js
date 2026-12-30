@@ -30,7 +30,7 @@ var _jNacitani = 0;   // číslo načtení: při přihlášení běží dvě (je
 async function loadJournal() {
   if (!currentUser) { hideJournal(); return; }
   const uid = currentUser.id, moje = ++_jNacitani;
-  if (_jUcet !== uid) { _jZapomen(); _jUcet = uid; }
+  if (_jUcet !== uid) { _jZapomen(); _jUcet = uid; _jRozNacti(uid); }
   _jUkazObsah();
   // Relaci server teprve obnovuje: dotaz bez ní vrátí prázdno a deník by tvrdil „zatím žádná čtení“. Po obnově se načte znovu (initAuth).
   if (typeof relaceCeka !== 'undefined' && relaceCeka) return;
@@ -370,7 +370,10 @@ function _jPoznamky(z) {
   });
 }
 // Rozepsaný text žije v _jRozepsane, dokud se neuloží — nikdy tiše neztratit (zpět do seznamu, jiný záznam, překreslení).
-function denikPis(k, co, text) { (_jRozepsane[k] = _jRozepsane[k] || {})[co] = text; }
+// Kopie v sessionStorage přežije nové načtení stránky (obnovení, nová verze appky; 2026-12-30): jen v téhle kartě, jen pro týž účet, smaže ji odhlášení.
+function denikPis(k, co, text) { (_jRozepsane[k] = _jRozepsane[k] || {})[co] = text; _jRozUloz(); }
+function _jRozUloz() { try { sessionStorage.setItem('runar_rozepsane', JSON.stringify({ u: _jUcet, r: _jRozepsane })); } catch (e) {} }
+function _jRozNacti(uid) { try { var x = JSON.parse(sessionStorage.getItem('runar_rozepsane') || 'null'); if (x && x.u === uid && x.r) _jRozepsane = x.r; } catch (e) {} }
 // Klient smí v obou tabulkách psát JEN note a note_later a jen do svých řádků (sql/2026-11-17_rune_day_poznamky.sql,
 // sql/2026-12-28_poznamka_ke_cteni.sql; stranu appky hlídá verify_write_surface). Databáze zápis do cizího nebo smazaného řádku nehlásí jako
 // chybu, jen nezmění nic: proto se ptáme na zapsaný řádek.
@@ -379,20 +382,29 @@ async function denikUloz(k) {
   var z = _jZaznamy().find(function (x) { return x.k === k; }), n = document.getElementById('jn-' + k), l = document.getElementById('jl-' + k);
   if (!z || !n) return;
   var psano = { note: n.value, note_later: l ? l.value : '' }, uid = currentUser.id;
-  var note = psano.note.trim().slice(0, 2000) || null, later = l ? psano.note_later.trim().slice(0, 2000) || null : z.e.note_later || null;
-  let zapis;
-  if (z.den) zapis = await sb.from('rune_day').update({ note: note, note_later: later }).eq('user_id', uid).eq('den', z.den).select('den')
-  else zapis = await sb.from('readings').update({ note: note, note_later: later }).eq('user_id', uid).eq('id', z.e.id).select('id');
-  const { data, error } = zapis;
-  if (error || !data || !data.length) {   // text zůstává v poli
-    console.error('journal note save failed:', error ? error.message : 'no row');
-    showToast(t('err_generic'));
-    return;
+  // Jen pole, která člověk změnil (2026-12-30; nezměněné je undefined a do zápisu se nedostane): obě naráz by prázdným polem přepsala poznámku mezitím napsanou na jiném zařízení.
+  var novy = { note: psano.note.trim().slice(0, 2000) || null }, zmena = {};
+  if (l) novy.note_later = psano.note_later.trim().slice(0, 2000) || null;
+  Object.keys(novy).forEach(function (c) { if (novy[c] !== (z.e[c] || null)) zmena[c] = novy[c]; });
+  if (Object.keys(zmena).length) {
+    var tl = document.querySelector('#journal-open .btn-voice[data-k]'); if (tl) tl.disabled = true;
+    let zapis;
+    try {
+      if (z.den) zapis = await sb.from('rune_day').update({ note: zmena.note, note_later: zmena.note_later }).eq('user_id', uid).eq('den', z.den).select('den')
+      else zapis = await sb.from('readings').update({ note: zmena.note, note_later: zmena.note_later }).eq('user_id', uid).eq('id', z.e.id).select('id');
+    } finally { if (tl) tl.disabled = false; }
+    const { data, error } = zapis;
+    if (error || !data || !data.length) {   // text zůstává v poli
+      console.error('journal note save failed:', error ? error.message : 'no row');
+      showToast(t('err_generic'));
+      return;
+    }
   }
   if (_jUcet !== uid) return;   // mezitím odhlášení nebo jiný účet
-  z.e.note = note; z.e.note_later = later;
+  Object.assign(z.e, zmena);
   var roz = _jRozepsane[k] || {};   // uložené už rozepsané není; co člověk mezitím připsal, zůstane
   ['note', 'note_later'].forEach(function (c) { if (roz[c] === psano[c]) delete roz[c]; });
+  _jRozUloz();
   renderJournal();
   showToast(t('st_saved'));
 }

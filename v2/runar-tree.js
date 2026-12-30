@@ -577,7 +577,9 @@ function updateTreeTab() {
   }
   var hasDob = readerUser && readerUser.d && readerUser.m;   // 2026-10-09: rok se nezadává (report 58a0c728)
   var isStdPlus = currentUser && (userTier === 'standard' || userTier === 'premium' || isAdmin(currentUser.email));
-  var rune = hasDob ? calcLifeRune(readerUser.d, readerUser.m, readerUser.y) : null;
+  // Hotový text patří své runě, i kdyby u účtu datum chybělo (2026-12-30): jinak by se appka znovu ptala na datum, které databáze už nepřijme.
+  var rune = _lifeRuneHotova() || (hasDob ? calcLifeRune(readerUser.d, readerUser.m, readerUser.y) : null);
+  hasDob = hasDob || !!_lifeRuneHotova();
   // Vytazeno sem 2026-09-11: potrebuje ho uz vetev navstevnika niz. `rune` muze byt null
   // (bez data narozeni), proto ten guard — driv se tenhle radek pocital az za ni.
 
@@ -824,6 +826,7 @@ async function adminResetLifeRune() {
   var res = await callProxy('', '', 1, false, 1, null, 'life_rune_reset');
   if (!res || res.error || !res.reset) { showToast(t('reading_error')); return; }
   _lifeRuneText = null; _lifeRuneNum = null; _lifeRuneLang = null;
+  _datumUlozeno = false;
   _foundingText = null; userTreeFounded = false; _foundingReadingId = null;   // reset maže i založení (RUNAR_TREE.md §2); do 2026-10-11 to klient nevěděl do obnovení
   if (readerUser) { readerUser.d = null; readerUser.m = null; readerUser.y = null; readerUser.lifeRune = null; }
   if (currentUser) currentUser.tree_name = '';
@@ -831,6 +834,23 @@ async function adminResetLifeRune() {
   updateTreeTab();
   showToast(t('tree_admin_reset_done'));
 }
+
+// Datum narození v databázi. Zapsat se MUSÍ dřív, než vznikne text životní runy: pak ho databáze zamkne (trg_life_rune_immutable). Do 2026-12-30
+// se datum zadané před přihlášením nezapsalo vůbec; po novém otevření text zmizel a zadat ho znovu nešlo.
+var _datumUlozeno = false;
+async function _ulozDatum() {
+  if (_datumUlozeno) return true;
+  if (!currentUser || !readerUser.d || !readerUser.m) return false;
+  var uid = currentUser.id, chyba = null;
+  try {
+    var r = await sb.from('user_profiles').update({ dob_day: readerUser.d, dob_month: readerUser.m }).eq('id', uid);   // dob_year se nezapisuje (2026-10-09)
+    chyba = r && r.error;
+  } catch (e) { chyba = e; }
+  if (chyba) { console.error('persist DOB failed:', chyba.message); return false; }
+  if (currentUser && currentUser.id === uid) _datumUlozeno = true;
+  return true;
+}
+function _lifeRuneHotova() { return _lifeRuneText && _lifeRuneNum ? RUNES[_lifeRuneNum - 1] || null : null; }
 
 async function setTreeDOB() {
   var d = parseInt(document.getElementById('tree-dob-d').value);
@@ -843,16 +863,9 @@ async function setTreeDOB() {
     return;
   }
   readerUser.d = d; readerUser.m = m; readerUser.y = null;   // rok jen u starých účtů (semínko stromu), nově se nesbírá
-  // Save DOB to DB. supabase-js RESOLVES a failed write as { error } — it never throws — so
-  // the old .then(noop).catch() could not see a failure at all. A lost DOB is invisible until
-  // the next login, when the life rune (computed from memory) is simply gone.
-  if (currentUser) {
-    var _dobRes = await sb.from('user_profiles')
-      .update({ dob_day: d, dob_month: m }).eq('id', currentUser.id);   // dob_year se nezapisuje (2026-10-09)
-    if (_dobRes && _dobRes.error) {
-      console.error('persist DOB failed:', _dobRes.error.message);
-      showToast(t('err_save_failed'));
-    }
+  if (currentUser) {   // neuloženo = nepokračovat: formulář i zadané datum zůstanou a jde to zkusit znovu
+    _datumUlozeno = false;
+    if (!(await _ulozDatum())) { readerUser.d = null; readerUser.m = null; showToast(t('err_save_failed')); return; }
   }
   updateTreeTab();
 }
@@ -1095,7 +1108,7 @@ async function generateNameLore() {
     _renderNameLore();
     return;
   }
-  if (!res || res.error || !res.text) { setSt('st-voice', t('reading_error'), 'err'); _renderNameLore(); return; }
+  if (!res || res.error || !res.text) { showToast(t('reading_error')); _renderNameLore(); return; }   // 2026-12-30: hláška šla do záložky Čtení, kde ji nikdo neviděl
   // ⚠️ Klient uz nic NEUKLADA — text, jmeno i pocitadlo zapsal server v tomtez kroku jako cteni.
   // Do 2026-09-12 si to klient ukladal sam, a proto sel rozbor z konzole generovat dokola.
   _nameLoreText  = res.text;
@@ -1130,7 +1143,9 @@ var _lifeRuneBezi = null;
 async function generateLifeRuneReading() {
   if (!currentUser || _lifeRuneBezi === currentUser.id) return;
   _lifeRuneBezi = currentUser.id;
-  try { await _napisZivotniRunu(); } finally { _lifeRuneBezi = null; }
+  var chyba = '';
+  try { chyba = await _napisZivotniRunu(); } finally { _lifeRuneBezi = null; }
+  if (chyba) { showToast(chyba); updateTreeTab(); }   // nabídka zpátky; do 2026-12-30 zbyla jen věta o chybě a žádné tlačítko
 }
 async function _napisZivotniRunu() {
   var hasDob = readerUser && readerUser.d && readerUser.m;   // 2026-10-09: rok se nezadává (report 58a0c728)
@@ -1140,6 +1155,7 @@ async function _napisZivotniRunu() {
   // zapisovatelne, takze tenhle radek obejde kazdy, kdo umi otevrit konzoli.
   // Je tu proto, aby se nestrhl kredit za zapis, ktery server stejne odmitne.
   if (_lifeRuneText) return;
+  if (!_datumUlozeno && !(await _ulozDatum())) return t('err_save_failed');
 
   var rune = calcLifeRune(readerUser.d, readerUser.m, readerUser.y);
   var isIs = lang === 'is';
@@ -1169,9 +1185,8 @@ async function _napisZivotniRunu() {
   if (res.error) {
     // Server odmítl, protože životní runa už je (druhé zařízení, dřívější ztracená odpověď) → ukázat ji, ne chybu (2026-12-29).
     await loadLifeRuneFromDB();
-    if (_lifeRuneText) { if (typeof _syncNornsGate === 'function') _syncNornsGate(); _showTreeReading(rune, isIs); return; }
-    _treeCekaniChyba(t('reading_error'));
-    return;
+    if (_lifeRuneText) { if (typeof _syncNornsGate === 'function') _syncNornsGate(); _showTreeReading(_lifeRuneHotova() || rune, isIs); return; }
+    return t('reading_error');
   }
 
   var text = res.text || '';

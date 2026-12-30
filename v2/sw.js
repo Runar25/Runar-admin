@@ -1,4 +1,4 @@
-// Rúnar Service Worker — v1025
+// Rúnar Service Worker — v1026
 // Appka = jeden celek: stránky i JS/CSS/písma ze seznamu JS_SHELL jdou z cache TÉTO verze (2026-12-29). Ostatní HTML (shrine) ze sítě.
 // Do té doby šlo HTML ze sítě a JS z cache: první otevření po nové verzi (vychází denně) jelo na novém HTML se starým JS, a protože
 // výměna verze starou cache i s HTML smazala, appka se pak bez signálu neotevřela vůbec. Novou verzi stáhne worker na pozadí, appka ji
@@ -7,7 +7,7 @@
 
 // Text upozornění na runu dne píše appka (runar-runa-dne.js) do vlastní cache — activate ji nesmí smazat s ostatními (2026-11-18).
 const NOTIF = 'runar-notif';
-const CACHE = 'runar-v1025';
+const CACHE = 'runar-v1026';
 // Cesty relativní k sw.js (2026-12-22): tytéž soubory běží na runar25.github.io/Runar-admin/v2/ i na app.therunekeeper.com.
 const JS_SHELL = [
   './runar-reader.html',
@@ -160,6 +160,14 @@ self.addEventListener('push', e => {
       }))
   );
 });
+// Běžící appka si runu dne otevře sama (2026-12-30): navigate() ji načetl celou znovu a rozepsaná poznámka i čtení na obrazovce byly pryč.
+// Neodpoví-li do vteřiny (starší verze appky, jiná stránka), načte se adresa jako dřív.
+const otevriVOkne = o => new Promise(hotovo => {
+  const k = new MessageChannel();
+  k.port1.onmessage = () => hotovo(true);
+  setTimeout(() => hotovo(false), 1000);
+  o.postMessage('runar-runa-dne', [k.port2]);
+});
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = (e.notification.data && e.notification.data.url) || self.registration.scope;
@@ -167,6 +175,7 @@ self.addEventListener('notificationclick', e => {
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async list => {
       const okno = list.find(c => c.url.indexOf(self.registration.scope) === 0);
       if (okno) {
+        if (await otevriVOkne(okno)) return okno.focus();
         try { const w = await okno.navigate(url); return (w || okno).focus(); } catch (err) { /* nekontrolované okno — otevřít nové */ }
       }
       return self.clients.openWindow(url);

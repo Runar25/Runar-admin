@@ -185,3 +185,13 @@
 - **Cizí práce:** nahrávání dosud radilo cizí chybu neopravovat; teď vypíše cizí změny kódu ke kontrole a říká opravit a dát autorovi vědět. Texty a ownerova rozhodnutí se takhle nemění.
 - **Nosič:** `scripts/verify_vyznam_runy.js` (H), 4 útoky; `hooks/pre-push.py` (`cizi_kod`), paměť `verify-agent-claims-about-code`.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `memory/verify-agent-claims-about-code.md`.
+
+## 2026-12-30 (10) — Co člověk zadal, mu zůstane, a když něco nejde, dozví se to
+
+- **Rozhodl:** owner 2026-12-30 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Životní runa:** datum zadané před přihlášením se do databáze nezapsalo; jakmile vznikl text, databáze datum zamkla a po novém otevření text zmizel natrvalo. Datum se teď uloží dřív než text, hotový text patří své runě i bez data a neuložené datum člověka nepustí dál. V produkci postižený účet nebyl (0 z 9).
+- **Rozepsané a zvolené:** ťuknuté upozornění běžící appku nenačte znovu, rozepsaná poznámka přežije obnovení stránky, ohlédnutí nepřepíše poznámku z jiného zařízení, oslovení zvolené před přihlášením zůstane, zpět telefonu zavře okno místo appky, text hlášení přežije zavření panelu.
+- **Upozornění a runa dne:** upozornění patří účtu, který je zapnul (druhý člověk je nezdědí, zaniklý odběr se obnoví); po ztracené odpovědi se ukáže runa, která padla; text se nepřepíše do jazyka, ve kterém appka jen startuje.
+- **Selhání se řekne:** výpadek při zadání kódu už není „kód nefunguje“, dotaz do databáze končí po 15 s hláškou, hlas bez signálu a chyba životní runy se řeknou a jde to zkusit znovu. Hotový rozbor jména je vidět hned.
+- **Nosič:** `scripts/verify_neztratit.js` (20 zkoušek, smoke), 20 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `RUNAR_BACKLOG.md`.

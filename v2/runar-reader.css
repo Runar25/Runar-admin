@@ -788,7 +788,7 @@ input:autofill{filter:none;}
    kurzíva ji odliší od štítku nad polem. Žádné CTA — v readeru dnes není kam. */
 .ask-input:disabled{color:var(--muted);border-bottom-color:var(--border);cursor:not-allowed;}
 .ask-teaser{color:var(--muted);text-align:center;margin-top:14px;}
-.ask-question{font-style:italic;color:var(--muted);margin:2px 0 15px;padding-left:13px;border-left:2px solid rgba(255,191,0,0.28);line-height:1.6;}
+.ask-question{overflow-wrap:anywhere;font-style:italic;color:var(--muted);margin:2px 0 15px;padding-left:13px;border-left:2px solid rgba(255,191,0,0.28);line-height:1.6;}
 .ask-answer{margin-top:16px;}
 /* ── VÝZNAM RUNY (2026-12-30, DECISIONS 2026-12-30 (5); náhled docs/nahledy/2026-12-30-vyznam-runy.html) ──
    .vyz = scéna kolem kamenů, .vyz-ote = jeden vystoupil, .vyz-on = který. Kam a jak velký, spočítá runar-rune-popup.js (--tx, --ty, --ts, --sx, výška). */
@@ -1131,7 +1131,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .redeem-section{position:relative;background:var(--card);border:1px solid var(--border);padding:20px 18px;margin-bottom:20px;animation:fadeUp 0.3s ease;}
 .redeem-lbl{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--gold);margin-bottom:12px;}
 .redeem-row{display:flex;gap:10px;align-items:flex-end;}
-.redeem-input{flex:1;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cinzel',serif;font-size:0.85em;letter-spacing:2px;padding:8px 0;text-transform:uppercase;}
+.redeem-input{flex:1;min-width:0;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cinzel',serif;font-size:0.85em;letter-spacing:2px;padding:8px 0;text-transform:uppercase;}
 .redeem-input::placeholder{color:var(--muted);text-transform:none;font-family:'Literata',serif;letter-spacing:0;}
 .redeem-input:focus{outline:none;border-bottom-color:var(--gold);}
 .redeem-btn{font-family:'Cinzel',serif;letter-spacing:1.5px;padding:9px 18px;background:var(--gold);color:#000;border:none;cursor:pointer;white-space:nowrap;transition:all 0.2s;flex-shrink:0;}

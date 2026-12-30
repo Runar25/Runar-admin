@@ -5,7 +5,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 
 **Celkem 95 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 43 · CODE-v4 12 · CODE-web 15 · Cowork 1 · — 9 · 🟡 22
 
-## Čeká na ownera (13)
+## Čeká na ownera (14)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | 2026-12-04 | 26 | Kenaz se sférou: věta 2 o sféře neví, věta 3 jen pokračuje obrazem (hlášení 4f2fb126, čtení ca12831e, S3; C… | Čtení a islandština — co zbývá (prompt prakticky h | 17 |
@@ -21,6 +21,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 9 | The Grid of Fortune | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1114 |
 | CODE-tune | 2026-12-28 | 2 | Runa dne V4 pro Kenaz do appky | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1235 |
 | CODE-tune | 2026-12-21 | 9 | fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1263 |
+| — | — | ? 🟡 | Datum narození nejde opravit | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1274 |
 
 ## CODE-read (4, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
@@ -120,14 +121,13 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 |---|---|---|---|---|---|
 | Cowork | 2026-08-18 | 134 🟡 | Dvě otázky na Cowork k memory/cowork-handoff-quality-bar.md (2026-08-18, obsah = jejich lane). | B — rozpory / duplikáty k rozhodnutí | 362 |
 
-## — (8, nejstarší nahoře)
+## — (7, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | — | — | ? 🟡 | 1de2683d — islandská vazba ve čtení (v974): | Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-2 | 1202 |
 | — | — | ? 🟡 | Limit 15 hlasů testera jde souběhem překročit: | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1270 |
 | — | — | ? 🟡 | Hlášení z appky smí vložit i nepřihlášený | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1271 |
 | — | — | ? 🟡 | PAYBACK po převodu repa na soukromé: | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1272 |
-| — | — | ? 🟡 | Neuložená poznámka v deníku | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1273 |
 | — | 2026-12-26 | 4 | Strom v appce není | Co testerům napsat dopředu (ať to nehlásí jako chy | 868 |
 | — | 2026-12-28 | 2 | [owner] Asi 50 GB zamčených profilů v Temp | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 222 |
 | — | 2026-12-29 | 1 | Poznámka u čtení v ostrém provozu | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 228 |

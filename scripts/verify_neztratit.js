@@ -1,0 +1,195 @@
+// verify_neztratit.js — co člověk zadal, napsal nebo zapnul, to mu zůstane, a když něco nejde, dozví se to (CODE-tune 2026-12-30).
+//
+// Proč: kolo hledání děr 2026-12-30 (owner „pokračuj v hledání dalších děr a oprav je“). Skutečná appka v prohlížeči, databáze a server podvržené
+// (nic neodejde ven, model se nevolá).
+// (A) datum zadané před přihlášením se uloží dřív, než vznikne životní runa, a po novém otevření je text i runa zpět · (B) účet s textem bez
+// data vidí svou runu, ne formulář · (C) neuložené datum člověka nepustí dál · (D) oslovení zvolené před přihlášením zůstane novému účtu ·
+// (E) kód bez sítě: „nejde spojit“, 429 „moc pokusů“, špatný kód dál „nefunguje“ · (F) hotový rozbor jména je po otevření vidět ·
+// (G) selhání u životní runy i rozboru se řekne a nabídka se vrátí · (H) okno se jmény počká na profil · (I) hlas v Kolekci nehraje po ‹ BACK ·
+// (J) hlas bez signálu to řekne a po návratu signálu hraje · (K) zpět telefonu zavře okno i na hlavní obrazovce · (L) zaseknutá databáze skončí
+// hláškou · (M) ohlédnutí nepřepíše poznámku z jiného zařízení a rozepsaný text přežije nové načtení · (N) hlášení: text přežije zavření a druhé
+// klepnutí nic nepošle · (O) upozornění patří tomu, kdo je zapnul, a zaniklý odběr se obnoví · (P) ťuknuté upozornění běžící appku nenačte znovu ·
+// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px.
+// Neumí: skutečné upozornění a gesto zpět na telefonu.
+//   node scripts/verify_neztratit.js
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const ROOT = path.resolve(process.env.RUNAR_ROOT || path.join(__dirname, '..'));
+const { spust } = require('./utils/appka_situace.js');
+const POMOC = `window.vid = function (i) { var e = document.getElementById(i); return !!e && e.getClientRects().length > 0; }; window.txt = function (i) { return (document.getElementById(i) || {}).textContent || ''; };
+ window.toasty = []; if (!window.__t) { window.__t = showToast; showToast = function (m) { window.toasty.push(m); return window.__t.apply(null, arguments); }; }
+ window.cekej = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }; window.cekejNa = async function (f, ms) { for (var i = 0; i < ms / 50; i++) { try { if (f()) return true; } catch (e) {} await cekej(50); } return false; }; 1`;
+const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 'test@example.com'; await sendLoginCode(); document.getElementById('auth-code').value = '123456'; await verifyLoginCode();
+ await cekejNa(function () { return currentUser && profileLoaded && priznakyNacteny; }, 8000); await cekej(300);`;
+
+(async () => {
+  const { situace, konec, relace, UCET, KLIC, sleep } = await spust(140);
+  const res = [], ok = (n, c, i) => res.push((c ? 'OK    ' : 'FAIL  ') + n + (c ? '' : ' — ' + JSON.stringify(i)));
+  const pust = (nazev, f) => f().catch((e) => ok(nazev + ' doběhla', false, String(e && e.message)));
+  // Profil v databázi i se zámkem životní runy (sql/2026-07-19_life_rune_immutable.sql) a výchozími hodnotami sloupců.
+  const db = (init) => {
+    const d = Object.assign({ id: UCET.id, tier: 'rune_seeker', credits_balance: 0, free_balance: 1, month_units: 0, name: 'Bjorn', norse_name: null, address_pref: 'name', lang: 'en', dob_day: null, dob_month: null,
+      dob_year: null, address_gender: 'hk', is_tester: false, analytics_opt_out: false, life_rune_text: null, name_lore_text: null, name_lore_count: 0 }, init);
+    const b = { d, patche: [], proxy: null, novy: false, spadni: false };
+    b.odpoved = (u, met, telo) => {
+      if (/auth\/v1\/verify/.test(u)) { const r = relace(3600); if (b.novy) r.user = Object.assign({}, UCET, { created_at: new Date().toISOString() }); return { telo: r }; }
+      if (/auth\/v1\/user/.test(u) && b.novy) return { telo: Object.assign({}, UCET, { created_at: new Date().toISOString() }) };
+      if (/auth\/v1\/otp/.test(u)) return { telo: {} };
+      if (/functions\/v1\/claude-proxy/.test(u) && met === 'POST') return b.proxy ? b.proxy(JSON.parse(telo)) : null;
+      if (!/user_profiles/.test(u)) return null;
+      if (met === 'PATCH') { const p = JSON.parse(telo); b.patche.push(p);
+        if (b.spadni || (d.life_rune_text && ['dob_day', 'dob_month', 'life_rune_text', 'life_rune_number'].some((k) => k in p && p[k] !== d[k]))) return { kod: 403, telo: { code: '42501', message: 'life rune already set; it is immutable' } };
+        Object.assign(d, p); return { telo: [{ id: d.id }] }; }
+      return { telo: met === 'GET' ? [d] : [] };
+    };
+    return b;
+  };
+  const beh = (s, k) => s.ev('(async () => {' + k + '})()');
+  const navstevnik = async (s) => { await s.ev(`${KLIC.replace('getItem', 'removeItem')}; localStorage.removeItem('runar_ucet'); location.reload(); 1`); await sleep(700); await s.az('startHotov && !currentUser', 10000); await s.ev(POMOC); };
+  const znovu = async (s) => { await s.ev('location.reload(); 1'); await sleep(700); await s.az('startHotov && currentUser && profileLoaded && priznakyNacteny', 10000); await s.ev(POMOC); };
+
+  const davky = [[
+    pust.bind(null, '(A)', async () => {
+      const b = db({}), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await navstevnik(s);
+      b.proxy = () => { if (!b.d.dob_day) b.bezData = true; b.d.life_rune_text = 'Text of the rune.'; b.d.life_rune_lang = 'en'; b.d.life_rune_number = 14; return { telo: { text: 'Text of the rune.' } }; };
+      const a = await beh(s, `showAppTab('liferune'); document.getElementById('tree-dob-d').value = '5'; document.getElementById('tree-dob-m').value = '5'; await setTreeDOB(); ${PRIHLAS} showAppTab('liferune');
+        var runa = calcLifeRune(5, 5).n; document.getElementById('tree-rs-reveal-btn').click(); await cekejNa(function () { return vid('tree-reading-text'); }, 4000); return { runa: runa, text: txt('tree-reading-text') };`);
+      const den = b.d.dob_day; await znovu(s);
+      const c = await beh(s, `showAppTab('liferune'); await cekej(300); return { formular: vid('tree-no-dob'), text: txt('tree-reading-text'), tema: txt('tree-tema') };`);
+      ok('(A) datum zadané před přihlášením se uloží před textem životní runy a po novém otevření je vše zpět', den === 5 && !b.bezData && /Text of/.test(a.text) && !c.formular && /Text of/.test(c.text), { a, den, bezData: b.bezData, c });
+    }),
+    pust.bind(null, '(B)', async () => {
+      const b = db({ life_rune_text: 'Old text.', life_rune_lang: 'en', life_rune_number: 14 }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.ev(POMOC);
+      const a = await beh(s, `showAppTab('liferune'); await cekej(300); return { formular: vid('tree-no-dob'), text: txt('tree-reading-text'), tema: txt('tree-tema').toUpperCase(), ma: rnSplit(RUNES[13]).name.toUpperCase() };`);
+      ok('(B) účet s textem bez data vidí svou runu, ne formulář', !a.formular && /Old text/.test(a.text) && a.tema.indexOf(a.ma) >= 0, a);
+    }),
+    pust.bind(null, '(C) (G) (H)', async () => {
+      const b = db({ norse_name: 'Sigrún' }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.ev(POMOC);
+      b.spadni = true;
+      const c = await beh(s, `showAppTab('liferune'); await cekej(200); document.getElementById('tree-dob-d').value = '5'; document.getElementById('tree-dob-m').value = '5'; await setTreeDOB();
+        return { formular: vid('tree-no-dob'), den: document.getElementById('tree-dob-d').value, rekl: toasty.indexOf(t('err_save_failed')) >= 0, nabidka: vid('tree-rs-reveal-btn') };`);
+      ok('(C) neuložené datum: řekne to, formulář zůstane i se zadáním a k runě nepustí', c.formular && c.den === '5' && c.rekl && !c.nabidka, c);
+      b.spadni = false; b.proxy = () => ({ kod: 503, telo: { error: 'server_error' } });
+      const g = await beh(s, `await setTreeDOB(); toasty.length = 0; document.getElementById('tree-rs-reveal-btn').click(); await cekejNa(function () { return toasty.length; }, 6000); await cekej(100);
+        var o = { rekl: toasty.indexOf(t('reading_error')) >= 0, nabidka: vid('tree-rs-reveal-btn'), cekani: vid('tree-loading') }; toasty.length = 0;
+        document.getElementById('name-lore-btn').click(); await cekejNa(function () { return toasty.length; }, 6000); o.jmeno = toasty.indexOf(t('reading_error')) >= 0; o.jmenoZnovu = vid('name-lore-btn'); return o;`);
+      ok('(G) selhání životní runy i rozboru jména se řekne a tlačítko je zpět', g.rekl && g.nabidka && !g.cekani && g.jmeno && g.jmenoZnovu, g);
+      const h = await beh(s, `profileLoaded = false; ucetZnam = false; norseName = ''; openNamesEdit(); await cekej(100); var hned = document.getElementById('name-overlay').classList.contains('open');
+        norseName = 'Sigrún'; profileLoaded = true; await cekej(500); return { hned: hned, pak: document.getElementById('name-overlay').classList.contains('open'), pole: document.getElementById('name-norse-input').value };`);
+      ok('(H) okno se jmény se otevře, až když jsou jména načtená', !h.hned && h.pak && h.pole === 'Sigrún', h);
+    }),
+    pust.bind(null, '(D) (E)', async () => {
+      const b = db({}), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); b.novy = true; await navstevnik(s);
+      const e = await beh(s, `var o = {}, puv = window.fetch, co = null; window.fetch = function (u) { return co && /auth.v1.(verify|otp)/.test(String((u && u.url) || u)) ? co() : puv.apply(window, arguments); };
+        var odp = function (k, m) { return function () { return Promise.resolve(new Response(JSON.stringify({ code: k, error_code: 'x', msg: m }), { status: k, headers: { 'Content-Type': 'application/json' } })); }; };
+        var kod = async function () { document.getElementById('auth-code').value = '123456'; await verifyLoginCode(); return txt('st-auth'); };
+        openAuthModal(); document.getElementById('auth-email').value = 'test@example.com'; await sendLoginCode();
+        co = function () { return Promise.reject(new TypeError('Failed to fetch')); }; o.bezSite = (await kod()) === t('auth_offline'); await sendLoginCode(); o.emailBezSite = txt('st-auth') === t('auth_offline');
+        co = odp(503, 'x'); o.vypadek = (await kod()) === t('auth_offline'); co = odp(429, 'Request rate limit reached'); o.moc = (await kod()) === t('auth_rate');
+        co = odp(403, 'Token has expired or is invalid'); o.spatny = (await kod()) === t('auth_code_bad'); co = null; closeAuthModal(); return o;`);
+      ok('(E) kód: výpadek, moc pokusů a špatný kód mají každý svou větu', e.bezSite && e.emailBezSite && e.vypadek && e.moc && e.spatny, e);
+      const d = await beh(s, `setLang('is'); setGender('kvk'); ${PRIHLAS} return { rod: userGender, ulozeno: localStorage.getItem('runar_gender') };`);
+      ok('(D) oslovení zvolené před přihlášením zůstane novému účtu', d.rod === 'kvk' && d.ulozeno === 'kvk' && b.d.address_gender === 'kvk', { d, db: b.d.address_gender });
+    }),
+  ], [
+    pust.bind(null, '(F) (S)', async () => {
+      const b = db({ norse_name: 'Sigrún', dob_day: 5, dob_month: 5, life_rune_text: 'LR', life_rune_lang: 'en', life_rune_number: 14, name_lore_text: 'What the name carries.', name_lore_for: 'Sigrún', name_lore_count: 2 });
+      const s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.ev(POMOC);
+      const f = await beh(s, `showAppTab('liferune'); await cekej(300); return { text: vid('name-lore-text') && txt('name-lore-text'), tlacitko: vid('name-lore-btn') };`);
+      ok('(F) hotový rozbor jména je po otevření vidět bez klepnutí', f.text === 'What the name carries.' && !f.tlacitko, f);
+      await s.c('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
+      const p = await beh(s, `var o = {}, sirka = function () { return document.documentElement.scrollWidth; }; norseName = 'Aðalsteinnsigurbjörnþorvaldurhallgrímurx'; _renderNameLore(); await cekej(200); o.jmeno = sirka();
+        showAppTab('reading'); var r = document.getElementById('redeem-section') || document.querySelector('.redeem-section'); if (r) { r.style.display = 'block'; r.removeAttribute('hidden'); } await cekej(200); o.kod = sirka(); o.poleKodu = !!r && r.getClientRects().length > 0;
+        var q = document.createElement('div'); q.className = 'ask-question'; q.textContent = 'https://example.com/' + 'a'.repeat(160); document.getElementById('apane-reading').appendChild(q); await cekej(100); o.otazka = sirka(); return o;`);
+      ok('(S) na 320 px nic nepřeteče: dlouhé jméno, pole na kód karty, dlouhý odkaz v otázce', p.jmeno === 320 && p.kod === 320 && p.poleKodu && p.otazka === 320, p);
+    }),
+    pust.bind(null, '(I) (J)', async () => {
+      const nahr = ['Fehu', 'Uruz', 'Thurisaz'].map((r) => ({ rune_name: r, lang: 'en', version: 1, text: 'Text of ' + r, audio_url: '/audio/ritual_en.mp3?r=' + r, ready: true }));
+      const s = await situace({ ulozena: 3600, profil: { tier: 'premium' }, odpoved: (u) => /runar_static_audio/.test(u) ? { telo: nahr } : null }); await s.ev(POMOC);
+      const g = async (e) => { const r = await s.c('Runtime.evaluate', { expression: '(async () => {' + e + '})()', awaitPromise: true, returnByValue: true, userGesture: true }); return r.exceptionDetails ? { EXC: (r.exceptionDetails.exception || {}).description } : r.result && r.result.value; };
+      const i = await g(`window.__a = []; var p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (__a.indexOf(this) < 0) __a.push(this); return p.call(this); };
+        showAppTab('collection'); await cekejNa(function () { return _collNacteno; }, 4000); openCollDetail(RUNES[0]); await cekej(800); document.getElementById('cd-voice-btn').click(); await cekej(500); document.getElementById('nav-back').click(); await cekej(2000);
+        var poZpet = __a.filter(function (a) { return !a.paused; }).length; openCollDetail(RUNES[1]); await cekej(800); document.getElementById('cd-voice-btn').click(); var hraje = await cekejNa(function () { return __a.some(function (a) { return !a.paused; }); }, 5000);
+        return { poZpet: poZpet, hraje: hraje, naraz: __a.filter(function (a) { return !a.paused; }).length };`);
+      ok('(I) hlas v Kolekci: ‹ BACK zapalující se svíčku zruší a další runa mluví sama', i.poZpet === 0 && i.hraje && i.naraz === 1, i);
+      await g(`__a.forEach(function (a) { a.pause(); }); closeCollDetail(); await cekej(300); openCollDetail(RUNES[2]); await cekej(800);`);
+      await s.c('Network.enable'); await s.c('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+      const j1 = await g(`toasty.length = 0; __a.length = 0; document.getElementById('cd-voice-btn').click(); await cekejNa(function () { return toasty.length; }, 6000); return toasty.slice();`);
+      await s.c('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+      const j2 = await g(`await cekej(300); document.getElementById('coll-pb').click(); return await cekejNa(function () { var a = document.getElementById('coll-a'); return a && !a.paused && a.currentTime > 0; }, 6000);`);
+      ok('(J) hlas bez signálu to řekne a po návratu signálu na první klepnutí hraje', j1.length === 1 && j2 === true, { j1, j2 });
+    }),
+    pust.bind(null, '(K) (N)', async () => {
+      const hlaseni = [], s = await situace({ ulozena: 3600, profil: { is_tester: true }, odpoved: (u, m, telo) => { if (/bug_reports/.test(u) && m === 'POST') { hlaseni.push(1); return { kod: 201, telo: [] }; } return null; } }); await s.ev(POMOC);
+      const zpet = `history.back(); await cekej(400);`, klid = `await cekejNa(function () { return !_hist.uklid; }, 1500); await cekej(80);`;
+      const k = await beh(s, `var o = {}; openLine(); await cekej(200); ${zpet} o.okno = !document.getElementById('line-modal').classList.contains('open') && typeof showAppTab === 'function'; ${klid}
+        document.getElementById('side-panel').classList.add('open'); await cekej(200); ${zpet} o.panel = !document.querySelector('.side-panel.open'); ${klid}
+        openLine(); await cekej(150); closeLine(); await cekej(100); ${klid} o.krok = _hist.krok; o.obrazovka = activeAppTab; return o;`);
+      ok('(K) zpět telefonu zavře okno i menu na hlavní obrazovce a po zavření nezbude krok navíc', k.okno && k.panel && k.krok === false && k.obrazovka === 'runar', k);
+      const n = await beh(s, `var o = {}, ov = document.getElementById('br-ov'); document.getElementById('br-btn').click(); document.getElementById('br-msg').value = 'a long report'; ov.click(); await cekej(300);
+        document.getElementById('br-btn').click(); o.drzi = document.getElementById('br-msg').value; await cekej(200); ${zpet} o.zpet = !ov.classList.contains('on'); ${klid}
+        document.getElementById('br-btn').click(); document.querySelectorAll('.br-type')[0].click(); var tl = document.getElementById('br-send'); tl.click(); await cekej(500); tl.click(); await cekej(1500);
+        document.getElementById('br-btn').click(); o.poOdeslani = document.getElementById('br-msg').value; o.lze = !tl.disabled; return o;`);
+      ok('(N) hlášení: text přežije zavření, zpět telefonu panel zavře, druhé klepnutí nic nepošle', n.drzi === 'a long report' && n.zpet && hlaseni.length === 1 && n.poOdeslani === '' && n.lze, { n, poslano: hlaseni.length });
+    }),
+    pust.bind(null, '(L) (M)', async () => {
+      const cteni = { id: 'r0', rune_name: 'Fehu', rune_glyph: 'ᚠ', lang: 'en', short_text: 'The kettle whistles.', deep_text: '', area: 'Career & Creativity', drawn_at: '2026-12-20T10:00:00Z', note: null, note_later: null }, zapisy = [];
+      const s = await situace({ ulozena: 3600, profil: { tier: 'premium' }, odpoved: (u, m, telo) => { if (!/rest.v1.readings/.test(u)) return null; if (m === 'PATCH') { zapisy.push(JSON.parse(telo)); return { telo: [{ id: 'r0' }] }; } return { telo: [cteni] }; } }); await s.ev(POMOC);
+      const pis = `var pis = function (id, x) { var e = document.getElementById(id); e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); };`;
+      const m = await beh(s, pis + `showAppTab('journal'); await cekejNa(function () { return document.querySelector('#journal-list .j-row'); }, 5000); otevriZaznam('cr0'); await cekej(200); pis('jl-cr0', 'looking back'); await denikUloz('cr0'); pis('jn-cr0', 'half a thou'); return { roz: JSON.stringify(_jRozepsane) };`);
+      await znovu(s);
+      const m2 = await beh(s, `showAppTab('journal'); await cekejNa(function () { return document.querySelector('#journal-list .j-row'); }, 5000); otevriZaznam('cr0'); await cekej(200); return document.getElementById('jn-cr0').value;`);
+      ok('(M) uloží se jen změněné pole a rozepsaná poznámka přežije nové načtení stránky', JSON.stringify(zapisy) === '[{"note_later":"looking back"}]' && m2 === 'half a thou', { zapisy, m, m2 });
+      const l = await beh(s, `SB_STROP_MS = 500; toasty.length = 0; var puv = window.fetch; window.fetch = function (u, o) { return /rest.v1/.test(String((u && u.url) || u)) ? new Promise(function (ok, ne) { if (o && o.signal) o.signal.addEventListener('abort', function () { ne(new DOMException('aborted', 'AbortError')); }); }) : puv.apply(window, arguments); };
+        denikUloz('cr0'); await cekej(100); var tl = document.querySelector('#journal-open .btn-voice[data-k]'), vypnute = tl.disabled; await cekejNa(function () { return toasty.length; }, 3000); window.fetch = puv; return { vypnute: vypnute, rekl: toasty.slice(), pole: document.getElementById('jn-cr0').value, lze: !tl.disabled };`);
+      ok('(L) zaseknutá databáze: SAVE řekne, že se nepovedlo, a text zůstane', l.vypnute && l.rekl.length === 1 && l.pole === 'half a thou' && l.lze, l);
+    }),
+  ], [
+    pust.bind(null, '(O)', async () => {
+      let radky = []; const zapsal = [];
+      const s = await situace({ ulozena: 3600, odpoved: (u, m, telo) => { if (!/push_subscriptions/.test(u)) return null;
+        if (m === 'POST') { radky = [].concat(JSON.parse(telo)); zapsal.push(radky[0].user_id.slice(-3)); return { kod: 201, telo: [] }; } if (m === 'DELETE') { radky = []; return { telo: [] }; } return { telo: radky }; } }); await s.ev(POMOC);
+      const o = await beh(s, `var sub = function () { return { endpoint: 'https://fcm.googleapis.com/fcm/send/x', toJSON: function () { return { endpoint: this.endpoint, keys: { p256dh: 'a', auth: 'b' } }; }, unsubscribe: async function () { window.__sub = null; return true; } }; };
+        window.__sub = sub(); window.__novy = 0; Object.defineProperty(Notification, 'permission', { configurable: true, get: function () { return 'granted'; } }); Notification.requestPermission = async function () { return 'granted'; };
+        Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: { ready: Promise.resolve({ pushManager: { getSubscription: async function () { return window.__sub; }, subscribe: async function () { window.__novy++; return window.__sub = sub(); } } }) } });
+        var o = {}, A = currentUser; await rodPushZapni(); o.zapnul = _rodPush.stav; window.__sub = null; window.__novy = 0; await _rodPushNacti(); o.obnoveno = _rodPush.stav + window.__novy;
+        await _rodPushOdhlas(); currentUser = Object.assign({}, A, { id: '00000000-0000-4000-8000-000000000999', email: 'b@example.com' }); isTester = true; window.__sub = window.__sub || sub(); await _rodPushNacti(); o.druhy = _rodPush.stav; o.odber = !!window.__sub;
+        currentUser = A; window.__novy = 0; await _rodPushNacti(); o.zpatky = _rodPush.stav; await rodPushVypni(); window.__novy = 0; await _rodPushNacti(); o.vypnul = _rodPush.stav + window.__novy; return o;`);
+      ok('(O) upozornění: zaniklý odběr se obnoví, druhý účet je nezdědí, vypnuté zůstane vypnuté', o.zapnul === 'on' && o.obnoveno === 'on1' && o.druhy === 'off' && !o.odber && o.zpatky === 'on' && o.vypnul === 'off0' && zapsal.indexOf('999') < 0, { o, zapsal });
+    }),
+    pust.bind(null, '(P)', async () => {
+      // stránka: odpoví na zprávu ze sw.js, nic nenačte znovu
+      const s = await situace({ ulozena: 3600, odpoved: (u, m) => /rest.v1.rune_day/.test(u) && m === 'GET' ? { telo: [] } : null }); await s.ev(POMOC);
+      const p = await beh(s, `window.__tyz = 1; denikPis('x1', 'note', 'half a sentence'); var k = new MessageChannel(), odp = null; k.port1.onmessage = function () { odp = true; };
+        navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: 'runar-runa-dne', ports: [k.port2] })); await cekejNa(function () { return _rodStav === 'tah'; }, 4000); return { odp: odp, stav: _rodStav, obrazovka: activeAppTab, roz: JSON.stringify(_jRozepsane), tyz: window.__tyz };`);
+      ok('(P) ťuknuté upozornění otevře v běžící appce tah runy dne a rozepsané zůstane', p.odp && p.stav === 'tah' && p.obrazovka === 'runeday' && /half a sentence/.test(p.roz) && p.tyz === 1, p);
+      // service worker: načte adresu znovu, jen když okno neodpoví
+      const klepni = async (odpovi) => { const co = [], posl = {}; const okno = { url: 'https://x.test/runar-reader.html', postMessage: (d, porty) => { co.push(d); if (odpovi) porty[0].postMessage(1); }, navigate: async () => { co.push('navigate'); return okno; }, focus: async () => { co.push('focus'); } };
+        const sandbox = { URL, Promise, MessageChannel, setTimeout, clearTimeout, console, caches: {}, fetch: () => {}, self: { registration: { scope: 'https://x.test/' }, location: { hostname: 'x.test' }, addEventListener: (n, f) => { posl[n] = f; }, clients: { matchAll: async () => [okno], openWindow: async () => { co.push('open'); } }, skipWaiting() {} } };
+        vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'v2', 'sw.js'), 'utf8'), sandbox); let hotovo; posl.notificationclick({ notification: { close() {}, data: { url: 'https://x.test/runar-reader.html?rod=1' } }, waitUntil: (w) => { hotovo = w; } }); await hotovo; return co.join(' '); };
+      const a = await klepni(true), b = await klepni(false);
+      ok('(P) service worker běžící okno jen přenese dopředu, stránku načte jen bez odpovědi', a === 'runar-runa-dne focus' && b === 'runar-runa-dne navigate focus', { a, b });
+    }),
+    pust.bind(null, '(Q)', async () => {
+      let radek = null, ztrat = true;
+      const s = await situace({ ulozena: 3600, odpoved: (u, m) => { if (/rest.v1.rune_day/.test(u) && m === 'GET') return { telo: radek ? [radek] : [] };
+        if (/claude-proxy/.test(u) && m === 'POST') { radek = radek || { rune: 'Fehu', text: 'Text of the day.', lang: 'en' }; if (ztrat) { ztrat = false; return { kod: 502, telo: 'x' }; } return { telo: { text: radek.text, rune: radek.rune, stored: true } }; } return null; } }); await s.ev(POMOC);
+      const q = await beh(s, `await cekej(300); rodOtevri(); await cekejNa(function () { return _rodStav === 'tah'; }, 4000); document.querySelectorAll('#rod-grid .rb')[0].click(); await cekejNa(function () { return _rodStav === 'uvod'; }, 9000); var po = _rodStav;
+        rodOtevri(); await cekej(1200); return { po: po, stav: _rodStav, runa: _rodText.runa && _rodText.runa.n };`);
+      ok('(Q) runa dne: po ztracené odpovědi se ukáže runa, která padla, ne nový tah', q.po === 'uvod' && q.stav === 'text' && q.runa === 'Fehu', q);
+    }),
+    pust.bind(null, '(R)', async () => {
+      const zadosti = [], s = await situace({ ulozena: 3600, profil: { lang: 'en' }, odpoved: (u, m, telo) => { if (/rest.v1.rune_day/.test(u) && m === 'GET') return { telo: [{ rune: 'Fehu', text: 'English text.', lang: 'en' }] };
+        if (/claude-proxy/.test(u) && m === 'POST') { zadosti.push(1); return { telo: { text: 'Islenskur texti.', rune: 'Fehu' } }; } return null; } });
+      await s.c('Page.addScriptToEvaluateOnNewDocument', { source: `if (!window.__f) { window.__f = window.fetch; window.fetch = function (u, o) { var a = arguments; return /user_profiles/.test(String((u && u.url) || u)) ? new Promise(function (r) { setTimeout(r, 500); }).then(function () { return window.__f.apply(window, a); }) : window.__f.apply(window, a); }; }` });
+      await s.ev(`localStorage.removeItem('runar_lang'); 1`); await znovu(s);
+      const r = await beh(s, `await cekej(700); return { lang: lang, text: _rodText.text, ui: _rodText.ui };`);
+      ok('(R) runa dne anglického účtu se na novém zařízení nepřepíše do islandštiny', r.lang === 'en' && /English text/.test(r.text) && r.ui === 'en' && zadosti.length === 0, { r, zadosti: zadosti.length });
+    }),
+  ]];
+  for (const d of davky) await Promise.all(d.map((f) => f()));
+  const spatne = res.filter((r) => r.startsWith('FAIL'));
+  res.sort().forEach((r) => console.log(r));
+  console.log(spatne.length ? 'FAIL  neztratit: ' + spatne.length + ' z ' + res.length : 'neztratit: ' + res.length + ' zkoušek, co člověk zadal, mu zůstane a selhání se řekne');
+  konec(spatne.length ? 1 : 0);
+})();

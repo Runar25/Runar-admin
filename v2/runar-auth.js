@@ -258,6 +258,8 @@ function handleAuthBtn() {
 // Odhlášení platí na tomhle zařízení vždy (2026-12-29). Knihovna po hodině bez obnovené relace a bez signálu vrátí jen chybu, relaci nechá
 // uloženou a událost SIGNED_OUT nepošle: tlačítko neudělalo nic a člověk zůstal přihlášený. Upozornění na runu dne se napřed odpojí od účtu.
 async function _odhlas() {
+  try { localStorage.removeItem('runar_gender'); sessionStorage.removeItem('runar_rozepsane'); } catch (e) {}   // oslovení a rozepsané poznámky patří účtu
+  userGender = 'hk';
   if (typeof _rodPushOdhlas === 'function') await _rodPushOdhlas();
   // knihovna zkouší obnovit relaci až 30 s; déle než 4 s se nečeká
   try { await Promise.race([sb.auth.signOut(), new Promise(function (r) { setTimeout(r, 4000); })]); } catch (e) { console.warn('sign out:', e && e.message); }
@@ -328,7 +330,11 @@ if ('serviceWorker' in navigator) {
     _swNabidniObnovu();
   });
   // Nový worker se ptá, jestli je okno načtené (sw.js oknaNactena). Prohlížeč zprávu doručí až po načtení všech skriptů stránky.
-  navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'runar-nacteno' && e.ports[0]) e.ports[0].postMessage(1); });
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (!e.ports[0]) return;
+    if (e.data === 'runar-nacteno') e.ports[0].postMessage(1);
+    if (e.data === 'runar-runa-dne' && typeof rodZBezici === 'function' && rodZBezici()) e.ports[0].postMessage(1);   // ťuknuté upozornění na runu dne
+  });
 
   let _swReg = null, _swPosledniKontrola = Date.now();
   window.addEventListener('load', () => {
@@ -503,7 +509,10 @@ function _authKodPoStartu(user, event) {
   var emailOn = typeof AUTH_EMAIL_ENABLED === 'undefined' || !!AUTH_EMAIL_ENABLED;
   if (event === 'INITIAL_SESSION' && emailOn && _kodObnov()) openAuthModal();
 }
+// Výpadek sítě nebo serveru: supabase-js ho nevyhodí, vrátí ho v res.error (2026-12-30; do té doby „kód nefunguje“, i když byl správný).
+function _authVypadek(err) { return !!err && err.name === 'AuthRetryableFetchError'; }
 function _authMsg(err) {
+  if (_authVypadek(err)) return t('auth_offline');
   var m = String((err && err.message) || err || '');
   if (/closed_test/i.test(m)) return t('auth_closed_test');
   // 2026-10-10: druhý kód do minuty (Supabase „…only request this after N seconds“, 429) není „moc pokusů“ — kód je na cestě.
@@ -567,6 +576,7 @@ async function verifyLoginCode() {
   if (res.error) {
     // Supabase vrací pro špatný i prošlý kód stejnou chybu → „vypršel“ poznáme z času žádosti (2026-12-17).
     var hl = /closed_test/i.test(res.error.message || '') ? t('auth_closed_test')
+           : _authVypadek(res.error) ? t('auth_offline') : res.error.status === 429 ? t('auth_rate')
            : (_authCodeT && !_kodPlati(_authCodeT)) ? t('auth_code_expired') : t('auth_code_bad');
     setSt('st-auth', hl, 'err');
     return;

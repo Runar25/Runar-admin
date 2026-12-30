@@ -346,6 +346,7 @@ function svickaNapoj(prefix) {
     rozmer();
     if (S.stav === 'dohorela') { celaZnovu(); a.currentTime = 0; }
     if (S.stav === 'dotvari') { zastavAnim(); S.p = 0; S.js = null; jiskra.setAttribute('opacity', 0); }   // ťuknutí ještě při dotváření
+    if (a.error) a.load();   // minule nedorazila: zkusit znovu, prohlížeč si chybu jinak pamatuje i po návratu signálu
     ztisOstatni();
     zastavAnim(); kour.style.opacity = 0;
     nota.classList.add('hraje'); nota.setAttribute('aria-pressed', 'true');
@@ -353,7 +354,8 @@ function svickaNapoj(prefix) {
       zapal(function () {
         S.stav = 'hori'; spust();
         // prohlížeč přehrání odmítl (bez gesta, chyba zvuku) → zpátky do klidu; svislá svíčka, která ještě nehořela, zase zmizí
-        var pr = a.play(); if (pr && pr.catch) pr.catch(function () { plamen.setAttribute('opacity', 0); S.stav = 'klid'; zhasniNotu(); if (svisla && !a.currentTime) S.delka = 0; kresli(); });
+        var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (a.error && a.getAttribute('src') && typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // nahrávka nedorazila (2026-12-30: do té doby bez slova)
+          plamen.setAttribute('opacity', 0); S.stav = 'klid'; zhasniNotu(); if (svisla && !a.currentTime) S.delka = 0; kresli(); });
       });
     };
     if (svisla && S.delka < 1) {   // svislá: napřed se od knotu dolů vytáhne (0,9 s), pak ji jiskra zapálí
@@ -392,7 +394,7 @@ function svickaNapoj(prefix) {
   }
   function naCas() { if (!S.tah && S.stav !== 'dohorela' && S.stav !== 'hori' && delka()) { S.p = Math.min(1, a.currentTime / delka()); kresli(); } }
   function naDelku() { if (dr) dr.textContent = _svickaCas(delka()); rozmer(); vosk(); kresli(); }
-  function naPrazdno() { if (dr) dr.textContent = '0:00'; if (S.stav !== 'tvori' && S.stav !== 'dotvari') celaZnovu(); }   // nový zvuk při dotváření
+  function naPrazdno() { if (dr) dr.textContent = '0:00'; if (['tvori', 'dotvari', 'roste', 'zapaluje'].indexOf(S.stav) < 0) celaZnovu(); }   // nový zvuk při dotváření
   function naKonec() { dohor(); }
   function naNotu() { if (!a.paused) a.pause(); else hraj(); }
   function naDolu(e) {

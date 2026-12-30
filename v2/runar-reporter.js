@@ -176,7 +176,7 @@
     document.body.appendChild(ov);
     panel = ov;
 
-    document.getElementById('br-cancel').addEventListener('click', closePanel);
+    document.getElementById('br-cancel').addEventListener('click', function () { smazText(); closePanel(); });
     document.getElementById('br-send').addEventListener('click', submit);
     document.getElementById('br-name-save').addEventListener('click', saveName);
   }
@@ -237,15 +237,18 @@
     flag.textContent = cap.text ? (L('report_flagging') + '\n' + cap.text) : '';
     flag.style.display = cap.text ? 'block' : 'none';
     curType = ''; setStatus('');
-    document.getElementById('br-msg').value = '';
-    if (document.getElementById('br-repl')) document.getElementById('br-repl').value = '';
+    document.getElementById('br-send').disabled = false;
     Array.prototype.forEach.call(document.querySelectorAll('.br-type'), function (b) { b.classList.remove('on'); });
     document.getElementById('br-repl-wrap').classList.add('br-hide');
     panel.classList.add('on');
+    if (typeof hloubkaSrovnej === 'function') hloubkaSrovnej();
     if (hasName) { var m = document.getElementById('br-msg'); }
     else { document.getElementById('br-name').value = ''; document.getElementById('br-name').focus(); }
   }
-  function closePanel() { panel.classList.remove('on'); }
+  // Rozepsaný text přežije zavření (ťuknutí vedle, zpět telefonu); smaže ho až odeslání nebo Cancel (2026-12-30).
+  function closePanel() { panel.classList.remove('on'); if (typeof hloubkaSrovnej === 'function') hloubkaSrovnej(); }
+  function smazText() { document.getElementById('br-msg').value = ''; document.getElementById('br-repl').value = ''; }
+  window._reportZavri = closePanel;
 
   function saveName() {
     var v = (document.getElementById('br-name').value || '').trim().slice(0, 40);
@@ -283,9 +286,9 @@
     q.push(rep); ulozeno = writeQueue(q);
     tl.disabled = true;
     (navigator.onLine ? posli(rep) : Promise.resolve(false)).then(function (ok) {
-      tl.disabled = false;
+      tl.disabled = ok || ulozeno;   // odesláno: tlačítko zůstane vypnuté, než se panel zavře (druhé klepnutí poslalo totéž znovu)
       setStatus(L(ok ? 'report_sent' : ulozeno ? 'report_saved' : 'err_save_failed'));
-      if (ok || ulozeno) setTimeout(closePanel, 1200);
+      if (ok || ulozeno) { smazText(); setTimeout(closePanel, 1200); }
     });
   }
   // Jedno hlášení do databáze; true = je tam (23505 = duplicitni client_uuid, uz odeslano) a z fronty zmizí.
