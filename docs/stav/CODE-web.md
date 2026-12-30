@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-46
+**Poslední číslo otázky:** W-47
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -27,7 +27,8 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-46** (2026-12-30) Má svíčka stát u kraje obrazovky, aby text ležel přesně pod runou, i v dnešní appce (Kolekce, runa dne)? Po „ano“ předat CODE-tune a dát do základu náhledů.
+- **W-46** (2026-12-30) Která podoba přehrávače: 1 svíčka vedle runy, 2 svíčka se vysune ze strany, 3 rozsvítí se runa, 4 plamínek na proužku? Náhled `docs/nahledy/2026-12-30-prehravac.html`, doporučeno 2 a ve výkladu k ní světlo ze 3. Po odpovědi předat CODE-tune a dát do základu náhledů.
+- **W-47** (2026-12-30) Má tlačítko k Zrcadlu znít LOOK INTO THE WATER (nadpis zůstává The Mirror)? Mění W-43; islandsky ještě neověřeno.
 
 ## Zodpovězeno
 - (2026-12-30) W-45 „svicku chci vedle textu“ → ležící svíčka zamítnutá, `kostra/rozhrani-v4.md`.
