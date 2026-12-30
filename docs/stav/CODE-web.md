@@ -27,8 +27,8 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-46** (2026-12-30) Která podoba přehrávače: 1 svíčka vedle runy, 2 svíčka se vysune ze strany, 3 rozsvítí se runa, 4 plamínek na proužku? Náhled `docs/nahledy/2026-12-30-prehravac.html`, doporučeno 2 a ve výkladu k ní světlo ze 3. Po odpovědi předat CODE-tune a dát do základu náhledů.
-- **W-47** (2026-12-30) Má tlačítko k Zrcadlu znít LOOK INTO THE WATER (nadpis zůstává The Mirror)? Mění W-43; islandsky ještě neověřeno.
+- **W-46** (2026-12-30) Co má jít po zlatém proužku, když Rúnar mluví: světlo, runa, slunce, nebo vlny? Náhled `docs/nahledy/2026-12-30-prouzek-a-hladina.html`, doporučeny vlny. Pak předat CODE-tune.
+- **W-47** (2026-12-30) Mají se kameny převrátit pod čáru (C) a jmenovat se to LOOK INTO THE WATER → The Reflection? Mění W-42 a W-43.
 
 ## Zodpovězeno
 - (2026-12-30) W-45 „svicku chci vedle textu“ → ležící svíčka zamítnutá, `kostra/rozhrani-v4.md`.
