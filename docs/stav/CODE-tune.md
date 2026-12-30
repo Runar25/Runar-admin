@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-47
+**Poslední číslo otázky:** T-48
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -28,6 +28,7 @@
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
 - **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-47** (2026-12-30) Má jít datum narození opravit, dokud text životní runy nevznikl?
+- **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)?
 
 ## Zodpovězeno
 - (2026-12-30) T-45 „ano“ → složka smazaná; T-46 „ano“ → postavené (DECISIONS 2026-12-30 (9)).
