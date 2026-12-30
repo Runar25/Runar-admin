@@ -44,10 +44,12 @@ const HLIDAC = `window.__tl = function () { var e = document.getElementById('rod
     ok('další den se tlačítko vrátí samo, i když je appka celou dobu na očích', await s.az('__tl()', 4000));
     await s.ev(`_rodUkaz('Fehu', 'Text of the day.', 'en'); showAppTab('runeday'); window._rodDnes = function () { return '2099-01-03'; }; 1`); await sleep(700);
     ok('kdo o půlnoci čte svou runu, tomu text nezmizí', await s.ev(`_rodStav === 'text' && !!document.getElementById('rod-result').getClientRects().length`));
-    db.zadosti = 0; await s.ev(`setLang('is'); 1`); await sleep(900); await s.ev(`setLang('en'); showAppTab('runar'); 1`);   // server by žádost o jiný jazyk vzal jako dnešní tah
+    db.zadosti = 0; await s.ev(`setLang('is'); 1`); await sleep(900); await s.ev(`setLang('en'); showAppTab('runar'); 1`);
     ok('jazyk přepnutý po půlnoci nad včerejší runou nevytáhne tu dnešní', !db.zadosti && await s.az('__tl()', 4000), db.zadosti);
     await s.ev(`_rodZnam(false); _rodUkaz('Fehu', 'Text of the day.', 'en', '2099-01-02'); showAppTab('runar'); 1`);   // tah před půlnocí, odpověď po ní
     ok('odpověď, která přišla až po půlnoci, nevezme dnešní tah', await s.ev(`_rodTazeno !== _rodKlic()`) && await s.az('__tl()', 4000));
+    db.zadosti = 0; await s.ev(`_rodUkaz('Fehu', 'Texti dagsins.', 'is', '2099-01-02'); _rodJazyk(); 1`); await sleep(900);   // konec _rodCti: jazyk přepnutý během čekání; server by žádost vzal jako dnešní tah
+    ok('ani když se během čekání přepnul jazyk', !db.zadosti && await s.ev(`_rodMa && _rodText.lang !== lang`), db.zadosti);
   };
   const jinde = async () => {
     const db = { radek: RADEK, dole: false }, s = await situ(db);

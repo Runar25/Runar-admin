@@ -176,7 +176,7 @@ function rodPoProfilu() {
   _rodPushKresli(); _rodJazyk();
 }
 async function _rodJazyk() {
-  // Po půlnoci je na obrazovce ještě včerejší runa: server by žádost vzal jako dnešní tah a člověk by o svou dnešní runu přišel (2026-12-30).
+  // Tah před půlnocí, jazyk přepnutý během čekání, odpověď po půlnoci: server by žádost o jiný jazyk vzal jako dnešní tah (2026-12-30).
   if (_rodText.den !== _rodDnes()) return;
   if (!_rodMa || !_rodText.runa || !_rodText.lang || _rodText.lang === lang || _rodJazykBezi || !_rodSmi() || !_rodJazykZnam()) return;
   _rodJazykBezi = true;
