@@ -534,6 +534,7 @@ serve(async (req: Request) => {
     let userTier = "anonymous";
     let isAdmin = false;
     let creditsBalance = 0;
+    let profilNejde = false;
 
 
     if (authHeader) {
@@ -555,10 +556,7 @@ serve(async (req: Request) => {
             .eq("id", user.id)
             .maybeSingle();
           // Profil nejde přečíst (2026-12-30): do té doby byl předplatitel na tu chvíli Rune Seeker bez kreditů a dostal „nemáš čtení“.
-          if (pErr) {
-            console.error("profile read failed:", pErr.message); logOps("model_error", { stage: "profile" });
-            return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 503);
-          }
+          if (pErr) { console.error("profile read failed:", pErr.message); profilNejde = true; }   // odpověď až za bránou identity
           userTier       = profile?.tier           ?? "rune_seeker";
           creditsBalance = profile?.credits_balance ?? 0;
         }
@@ -570,6 +568,10 @@ serve(async (req: Request) => {
     // SECURITY: require a logged-in user. Visitor has only the static Rune Collection,
     // no live reading -> anonymous is rejected here before any Claude cost.
     if (!userId) return json({ error: "unauthorized" }, 401);
+    if (profilNejde) {
+      logOps("model_error", { stage: "profile" });
+      return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 503);
+    }
     kdo = userId;
     // ── Rate limiting ── (hned po přihlášení; do 2026-12-30 až za skládáním promptu, které stojí výpočet a čtyři dotazy do databáze)
     const rlKey = `claude:user:${userId}`;

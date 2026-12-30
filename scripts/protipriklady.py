@@ -725,7 +725,7 @@ PRIPADY = [
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/list-reports/index.ts', 'replace', 'total: count ?? (data || []).length', 'total: (data || []).length'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/_shared/stranky.ts', 'replace', '    data.push(...r.data);', '    data.push(...r.data); return { data, error: null };'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (!user && uErr &&', 'if (false && uErr &&'),
- ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', '          if (pErr) {', '          if (false) {'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', '    if (profilNejde) {', '    if (false) {'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (error) { selhal("credit", error); return null; }', ''),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (error) selhal("free", error);', ''),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (sol?.text && rozbitaOdpoved(sol.text)) {', 'if (false && sol) {'),
