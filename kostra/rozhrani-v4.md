@@ -67,6 +67,10 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 | # | what | who decides or writes |
 |---|---|---|
 | 1 | ❓ **screens nobody has drawn for V4:** life rune · Collection with the ways of a rune · journal with the Mirror and the Lantern | design: CODE-tune; content: their V4 cards |
+| 1b | ❓ **look of the ways of a rune (step 2):** the arrangement is picked, the look is not (owner 2026-12-28: arrangement yes, graphics no, no better idea yet). Material on record: the names reminded him of tarot cards, not a bad thing (`docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-sfery-vykladu-2026-12-10.md` exchange 14) · a way already read has to be recognisable (H10); Gemini drew it as dimmed with a small mark and *Explored*, and a gold edge of the stone in the Collection once all ways are read (`docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-architektura.txt`, `zdroj-gemini-odpoved-3.md` 9.4). Against it: he dropped golden frames around runes (D 2026-12-26 (7)) and boxes with text in the Lantern (2026-12-28) | design: draft for the owner (W-28) |
+| 1c | ❓ sentences under the ways: the preview shows short meanings of the rune; the definition asks for one sentence with both sides of the way and no thing from its image (H124) | CODE-v4 |
+| 1d | ❓ when the credit is taken with one rune: at the draw, or when a way is chosen; the preview shows no price before a reading | owner (W-29) |
+| 1e | ❓ end of the reading for Rune Seeker: the preview has only ✦ and DRAW AGAIN, no note and nothing about what lies further (card `myslenka.md` 62) | design: draft; owner |
 | 2 | ❓ Blank, which has no ways (70) · reading for someone else (71) · visitor without an account (73) | owner |
 | 3 | ❓ which parts are read aloud, so where the candle stands (72) | owner |
 | 4 | ❓ whether the app keeps the Mirror and the Lantern by itself or only after a tap; the preview shows a button, the card `navrat.md` proposes a mark *save* | owner |

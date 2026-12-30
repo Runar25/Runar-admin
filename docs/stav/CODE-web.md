@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-27
+**Poslední číslo otázky:** W-29
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -27,6 +27,9 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+
+- **W-28** (2026-12-30) Nakreslit tři podoby výběru cest runy a k nim životní runu?
+- **W-29** (2026-12-30) Strhnout čtení až ve chvíli, kdy si člověk vybere cestu, ne při tahu?
 
 ## Zodpovězeno
 - (2026-12-30) W-27: „ano.“ na doporučení postavit význam runy už do dnešní appky → předáno CODE-tune.
