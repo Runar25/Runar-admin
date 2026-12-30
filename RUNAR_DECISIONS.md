@@ -233,3 +233,11 @@
 - **Nosič:** `scripts/utils/zdroje.js --test` (30, 31), `scripts/utils/stav_runy.js --test` (9b, 9c), `scripts/verify_kostra_v4.js --test` (rozhraní).
 - Affected doc(s): `docs/eval/2026-12-19-jadro-cteni/README.md` §95.
 
+## 2026-12-30 (15) — Vynechané večerní vydání splatí kterýkoli push, ještě týž večer
+
+- **Rozhodl:** CODE-tune podle ownera 2026-12-30 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*. Jedna verze denně večer (T-28, 2026-12-27 (8)) platí dál. Mění (1): push platil dluh až po 04:17 a jen s appkou.
+- **Proč:** GitHub nespustil večerní plán 29. ani 30. 12. (podruhé měl od 20:05 poruchu Actions), pushe ale běhy spouštěly.
+- **Co:** od 21:47 splatí dluh první push do main, ať mění cokoli. Je-li večerní verze venku, push nenahraje nic.
+- **Hranice:** když se GitHubu nespustí ani push, nevyjde nic; pozná to noční `nasazene_vs_repo.py --provoz`.
+- **Nosič:** `scripts/appka_nasad.py --test` (přes `verify_samotesty.py`), útok v `scripts/protipriklady.py`.
+- Affected doc(s): `.github/workflows/appka-cloudflare.yml`, `docs/stav/CODE-tune.md`.

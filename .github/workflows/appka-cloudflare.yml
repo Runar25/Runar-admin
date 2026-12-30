@@ -6,7 +6,7 @@
 # značku s důvodem: hranatá závorka, slovo ihned, dvojtečka, důvod; stejně tak, když si owner o verzi řekne (2026-12-28 „comitni verzi 1007“). Push sám se nezastavuje: větev je společná a stála by i práce mimo appku.
 # Každý večer se nahrává, i když se nic nezměnilo: stejný balíček nikomu nic nezmění a výpadek z předchozího dne se tím sám spraví.
 # 2026-12-30: večerní běh z 29. 12. GitHub nespustil vůbec. Tři záložní plány proto zkusí totéž znovu a nahrají jen to, co mělo večer jít
-# ven a venku není; nepřijde-li ani jeden, splatí dluh první push po 04:17. Rozhoduje scripts/appka_nasad.py --rozhodni (samotest --test).
+# ven a venku není; od 21:47 ho splatí i kterýkoli push (jakýkoli, ne jen s appkou: plány 29. a 30. 12. nepřišly, pushe ano). Rozhoduje scripts/appka_nasad.py --rozhodni (samotest --test).
 name: Appka na Cloudflare
 
 on:
@@ -19,11 +19,6 @@ on:
     - cron: '47 2 * * *'
   push:
     branches: [main]
-    paths:
-      - 'v2/**'
-      - 'hosting/**'
-      - 'scripts/appka_nasad.py'
-      - '.github/workflows/appka-cloudflare.yml'
   workflow_dispatch:
 
 permissions:

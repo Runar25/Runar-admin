@@ -23,7 +23,8 @@ ADRESA = 'https://app.therunekeeper.com/'
 # ven v posledních 20:17 a venku není. Tím zůstává jedna verze za den (owner T-28) a zpožděný běh nepřidá druhou.
 VECER = (20, 17)          # stejný čas jako první cron v .github/workflows/appka-cloudflare.yml (hlídá --test)
 VCAS = datetime.timedelta(minutes=90)      # první plán, který přišel do téhle doby, nahrává vždy (spraví i neúplné nahrání z předchozího dne)
-PO_ZALOHACH = datetime.timedelta(hours=8)  # teprve když nepřišel ani poslední záložní plán, smí dluh splatit i obyčejný push
+# Push smí dluh splatit, jakmile mine VCAS, a stačí jakýkoli push (2026-12-30 večer): do té doby až 8 h po večeru a jen push s appkou.
+# GitHub nespustil plány dva večery po sobě (29. a 30. 12.; podruhé měl poruchu Actions), zato pushe spouštěl.
 
 def posledni_vecer(ted):
     v = ted.replace(hour=VECER[0], minute=VECER[1], second=0, microsecond=0)
@@ -40,7 +41,7 @@ def ma_jit_ven(udalost, plan, ihned, ted, ziva, mela):
         if ziva is None or mela is None:
             return True, 'verze nezjištěna (živá %s, z gitu %s), radši nahrát znovu' % (ziva, mela)
         return (True, 'dluh: živá v%d, večer měla jít v%d' % (ziva, mela)) if ziva < mela else (False, 'večerní verze v%d už venku je' % ziva)
-    if ziva is not None and mela is not None and ziva < mela and po >= PO_ZALOHACH:
+    if ziva is not None and mela is not None and ziva < mela and po > VCAS:
         return True, 'dluh: živá v%d, večer měla jít v%d a žádný plánovaný běh nepřišel' % (ziva, mela)
     return False, 'počká na večer'
 
@@ -83,13 +84,16 @@ def test():
         'nezjištěná verze se nahraje': v('schedule', Z, False, D('2026-12-29 21:50'), None, 1017) and v('schedule', Z, False, D('2026-12-29 21:50'), 1017, None),
         'push přes den čeká na večer': not v('push', '', False, D('2026-12-30 12:00'), 1017, 1017),
         'push večer nepředběhne plán': not v('push', '', False, D('2026-12-29 20:40'), 1010, 1017),
+        'push po vynechaném plánu splatí dluh ještě týž večer': v('push', '', False, D('2026-12-29 22:00'), 1010, 1017),
+        'push večer po nahrané verzi nic': not v('push', '', False, D('2026-12-29 22:00'), 1017, 1017),
         'push ráno po vynechaném večeru dluh splatí': v('push', '', False, D('2026-12-30 09:00'), 1010, 1017),
         'push s nezjištěnou verzí nenahrává': not v('push', '', False, D('2026-12-30 09:00'), None, 1017),
         'vážná chyba a ruční spuštění hned': v('push', '', True, D('2026-12-30 12:00'), 1017, 1017) and v('workflow_dispatch', '', False, D('2026-12-30 12:00'), 1017, 1017),
         'workflow má první plán ve VECER a aspoň dva záložní': plany[:1] == [P] and len(plany) >= 3,
+        'dluh splatí jakýkoli push, nejen push s appkou': 'paths:' not in wf and '  push:' in wf,
         'workflow se ptá rozhodni a nahrává jen s ven': '--rozhodni' in wf and "needs.rozhodnout.outputs.ven == 'true'" in wf,
         'číslo verze ze sw.js': cislo_verze(open(os.path.join(ROOT, 'v2', 'sw.js'), encoding='utf-8').read()) is not None}.items() if not ok]
-    print(('FAIL  appka_nasad --test: ' + ' · '.join(zle)) if zle else 'OK    appka_nasad --test: vynechaný večer se nahraje sám a jen jednou (13 případů)')
+    print(('FAIL  appka_nasad --test: ' + ' · '.join(zle)) if zle else 'OK    appka_nasad --test: vynechaný večer se nahraje sám a jen jednou (16 případů)')
     return 1 if zle else 0
 
 def konec(duvod):

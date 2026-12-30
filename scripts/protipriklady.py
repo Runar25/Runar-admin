@@ -380,6 +380,7 @@ PRIPADY = [
  # 2026-12-30 (CODE-tune): večer, který GitHub vynechal, musí splatit záložní plán · záložní plán nesmí přidat druhou verzi za večer
  ('chyti', 'verify_samotesty.py', 'scripts/appka_nasad.py', 'replace', "if ziva < mela else (False", "if ziva < 0 else (False"),
  ('chyti', 'verify_samotesty.py', 'scripts/appka_nasad.py', 'replace', "and po <= VCAS:", "and True:"),
+    ('chyti', 'verify_samotesty.py', 'scripts/appka_nasad.py', 'replace', "ziva < mela and po > VCAS:", "ziva < mela and po > 6 * VCAS:"),
  ('chyti', 'verify_samotesty.py', '.github/workflows/appka-cloudflare.yml', 'regex', r"    - cron: '47 21 \* \* \*'\r?\n    - cron: '37 23 \* \* \*'\r?\n    - cron: '47 2 \* \* \*'\r?\n", ""),   # regex: kopie z checkoutu má CRLF
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "provoz(hook, LANE_DIR)) if x", "'') if x"),
  ('chyti', 'verify_samotesty.py', 'scripts/utils/zaloha_db.js', 'replace', "hlas('talks_backup', { ok: false", "hlas('talks_backup', { ok: true"),

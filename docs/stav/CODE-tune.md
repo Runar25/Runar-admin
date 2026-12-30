@@ -12,7 +12,7 @@
 - **Nový vzhled** (DECISIONS 2026-12-26 (4), (5), 2026-12-27 (2), (7)): počkat, co owner řekne po vyzkoušení v telefonu (start, posun, ‹ BACK a krok zpět na iPhonu, „Aa“, deník, Kolekce a stojan run).
 - **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. Opravy pro CLAUDE.md jsou ve zprávě.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
-- **Appka jednou denně** (DECISIONS 2026-12-27 (8), 2026-12-30 (1)): večerní vydání má tři záložní časy; po 30. 12. ověřit, že jedno z nich naběhlo.
+- **Appka jednou denně** (DECISIONS 2026-12-27 (8), 2026-12-30 (1), (15)): plány GitHubu 29. a 30. 12. nenaběhly; od 21:47 dluh splatí kterýkoli push.
 - **Kola hledání děr** (DECISIONS 2026-12-30 (1) až (4), (10)): zbytek v BACKLOGu.
 - **Význam runy** (DECISIONS 2026-12-30 (6)): počkat, co owner řekne na telefonu.
 - **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004; po prvním novém hlasu zkontrolovat log `elevenlabs-proxy` („voice timing“). Selhání od 2026-12-29 (6) hlásí `ops_events` (`voice_error`, `client_error`).
