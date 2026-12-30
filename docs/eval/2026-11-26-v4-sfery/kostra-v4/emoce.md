@@ -20,6 +20,7 @@
 | # | open | from |
 |---|---|---|
 | 59 | **mood** is the only input and so far changes nothing; lab: it may only soften, never harden | [`../retezec-gemini.md`](../retezec-gemini.md) section 11 |
+| — | **whether an emotion is used at all** is not decided (H331) | owner 2026-12-30 |
 
 ## Sources
 [`../emoce.md`](../emoce.md) · [`../emoce-ve-cteni-resers.md`](../emoce-ve-cteni-resers.md) (📦 only after the reading without emotions)

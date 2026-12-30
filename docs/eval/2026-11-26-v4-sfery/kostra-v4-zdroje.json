@@ -4569,6 +4569,66 @@
     "priznaky": []
    },
    "jednorazove": "úkol proveden 2026-12-30: balíček pisatele uklizen (lab jádro čtení §90)"
+  },
+  "H330": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-30 v jiné session, dohledaná v přepisu i s otázkami, na které odpovídal.",
+   "otazka": "Shall the button to the Mirror be renamed?",
+   "vyklad": "The button is LOOK INTO THE MIRROR; the stone still turns.",
+   "puvod": {
+    "otisk": "9bfbf7aa4993",
+    "kde": [
+     "2026-12-30 17:17 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H331": {
+   "typ": "přemýšlení",
+   "vaha": "direction",
+   "overeno": "zpráva ownera 2026-12-30 v jiné session, dohledaná v přepisu i s otázkami, na které odpovídal.",
+   "otazka": "Records count on an emotion before the draw, which comes after all 25 runes.",
+   "vyklad": "It is not decided that emotion will be used at all.",
+   "puvod": {
+    "otisk": "31dfb1f2d560",
+    "kde": [
+     "2026-12-30 17:17 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H332": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-30 v jiné session, dohledaná v přepisu i s otázkami, na které odpovídal.",
+   "otazka": "Areas without texts must be hidden on the Lantern 1 screen.",
+   "vyklad": "Yes: an area without a text is not shown.",
+   "puvod": {
+    "otisk": "7a87ba920d74",
+    "kde": [
+     "2026-12-30 17:17 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H333": {
+   "typ": "přemýšlení",
+   "vaha": "direction",
+   "overeno": "zpráva ownera 2026-12-30 v jiné session, dohledaná v přepisu i s otázkami, na které odpovídal.",
+   "otazka": "V4 has five areas of life, the app eight; the list was to be solved after the 25 runes.",
+   "vyklad": "Neither the list nor the number of areas is decided; it will depend on what the rune offers.",
+   "puvod": {
+    "otisk": "2cbbbd4d5505",
+    "kde": [
+     "2026-12-30 17:17 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

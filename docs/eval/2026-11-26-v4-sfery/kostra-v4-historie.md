@@ -716,6 +716,10 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 327. **Po ✦ se Rune Seekerovi otočí kámen** (2026-12-30, k bodu 324): *„2. kamen se otoci.“* · Jak tomu rozumíme: pod ✦ stejné tlačítko jako u ostatních, kámen se otočí a na rubu je místo Zrcadla pozvánka k vyššímu tarifu.
 328. **Mezi slova ohně patří i *flame*** (2026-12-30, odpověď na 157): *„151.ano 156. ano 157. ano“* · Jak tomu rozumíme: slova *light, fire, flame, torch* dohromady smí mít v každé sféře jen jeden používaný obraz.
 329. **Pravidla pro pisatele uklidit** (2026-12-30, odpověď na 156): *„151.ano 156. ano 157. ano“* · Jak tomu rozumíme: obsah pravidel se nemění; v balíčku stojí každé jednou a jen ta, která pisatel k té práci potřebuje; co jde spočítat, hlídá stroj.
+330. **Tlačítko k Zrcadlu se jmenuje LOOK INTO THE MIRROR** (2026-12-30, odpověď v rozhraní): *„ano, změň tlačítko na LOOK INTO THE MIRROR“* · Jak tomu rozumíme: nahrazuje název TURN THE STONE OVER; kámen se dál otočí.
+331. **Není jisté, že se emoce vůbec použije** (2026-12-30): *„uvidime jestli emoci vubec pouzijeme.“* · Jak tomu rozumíme: emoce před čtením ani po 25 runách není daná věc.
+332. **Oblast Lucerny bez textu se neukáže** (2026-12-30, odpověď na bod, že oblasti bez textů musí být schované): *„11.ano 12. ano. tohle jeste neni vyresne.“* (k bodu 11 „ano“) · Jak tomu rozumíme: dokud oblast nemá text, na obrazovce není a Lucerna 1 svítí na celý obraz.
+333. **Seznam oblastí života není vyřešený, ani jejich počet** (2026-12-30): *„tohle jeste neni vyresne. ani to kolik jich bude. bude zalezet na tom co runa nabizi. jake pohledy.“* · Jak tomu rozumíme: pět ani osm neplatí jako dané; počet se bude řídit tím, jaké pohledy runa nabízí.
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |
 |---|---|
