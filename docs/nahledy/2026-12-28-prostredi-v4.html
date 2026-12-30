@@ -30,9 +30,9 @@ h1{font-size:21px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:6
    Svíčka stojí vpravo, proto má text stejný okraj i vlevo, jinak by jeho osa ujela od osy runy. */
 .te .tx,.te .pvd{text-align:center;text-wrap:pretty}.te .sd{margin-left:auto;margin-right:auto}.te .ct{padding:0 40px}
 /* leží: svíčka nad textem, text na celou šířku */
-.lez .te .ct{padding:0;min-height:0}.lez .te .sv{position:static;display:flex;align-items:flex-end;justify-content:center;width:auto;margin:0 0 16px}.lez .te .sv u{width:170px;height:12px;margin:0}.lez .te .sv i{order:2;margin:0 0 12px -4px}
+.okr .te .ct{padding:0 20px}.okr .te .sv{right:-14px}.okr .te .ct .nd{margin-left:auto}.appd .te .ct{padding:0 50px 0 0}
 /* Proužek jako dělítko: se slovem (měsíc, The Mirror, The Lantern, runa ve výkladu) nebo bez něj (Kolekce). Bez záře, 264 px. (W-44) */
-.jm,.fl_,.ct .nd{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:26px auto 10px;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;white-space:nowrap}.jm{margin:14px auto 2px;letter-spacing:3px}.te .ct .nd{max-width:none;margin-left:-8px}.lez .te .ct .nd{margin-left:auto}
+.jm,.fl_,.ct .nd{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:26px auto 10px;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;white-space:nowrap}.jm{margin:14px auto 2px;letter-spacing:3px}.te .ct .nd{max-width:none;margin-left:-8px}
 .jm::before,.jm::after,.fl_::before,.fl_::after,.ct .nd::before,.ct .nd::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75))}.jm::after,.fl_::after,.ct .nd::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.75))}
 .cara{display:block;width:264px;height:1px;margin:22px auto;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent)}
 .pn{margin-top:20px;border-bottom:1px solid #3a5a85;padding-bottom:8px;color:#8ba5c0;font-size:15.5px}

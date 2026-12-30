@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-45
+**Poslední číslo otázky:** W-46
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -27,11 +27,11 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-45** (2026-12-30) Text pod vystředěnou runou je na střed; má svíčka ležet nad ním místo stát vpravo, i v dnešní appce?
+- **W-46** (2026-12-30) Má svíčka stát u kraje obrazovky, aby text ležel přesně pod runou, i v dnešní appce (Kolekce, runa dne)? Po „ano“ předat CODE-tune a dát do základu náhledů.
 
 ## Zodpovězeno
+- (2026-12-30) W-45 „svicku chci vedle textu“ → ležící svíčka zamítnutá, `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-44 „ano, dej proužek na všechna tři místa a srovnej měsíc“; text pod vystředěnou runou nebo nadpisem na střed → `kostra/rozhrani-v4.md`; appka předaná CODE-tune.
 - (2026-12-30) „pouzijeme hladinu“ místo rubu kamene; proužek všude stejný → `kostra/rozhrani-v4.md`; IS popisky doplněné v `.is.md`.
 - (2026-12-30) W-43 „ano, změň tlačítko na LOOK INTO THE MIRROR a oprav náhledy“ → hotovo; oblasti Lucerny skryté, dokud nemají texty; IS popisky dodělat.
 - (2026-12-30) W-42 „nechame mirror“; jména se musí hodit i pro islandštinu → `kostra/rozhrani-v4.md`.
-- (2026-12-30) W-36 a W-37 „ano“; W-34 prázdná runa později; W-35 hlas: pevné texty ano, jinak napřed spočítat → spočítáno, `kostra/rozhrani-v4.md`, Missing 3.

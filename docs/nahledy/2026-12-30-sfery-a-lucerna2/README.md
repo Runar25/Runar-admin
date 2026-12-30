@@ -1,4 +1,4 @@
-# Výběr sféry, Zrcadlo, Lucerna 2 a deník — vybráno, čeká W-45
+# Výběr sféry, Zrcadlo, Lucerna 2 a deník — vybráno, čeká W-46
 
 Stránka `docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, skládá ji `stranka.py` (telefon a styly z náhledu `2026-12-30-vyznam-runy`). Co platí, drží karta `kostra/rozhrani-v4.md`.
 
@@ -47,7 +47,7 @@ v náhledu je sjednocený, bez záře. Návrh dalších míst (oddíl 7, W-44): 
 
 **Sedmé kolo, owner 2026-12-30:** *„ano, dej proužek na všechna tři místa a srovnej měsíc. k textu. kde je nadpis centrolavnu doprostred. to plati i pro runy centrovane do prostred, v deniku je runa zarovnana
 v levo take text zustane v levo.“* Proužek je v deníku, ve výkladu i v Kolekci (oddíl 7), text pod vystředěnou runou nebo nadpisem je na střed ve všech náhledech. Vlevo zůstaly řádky deníku, poznámka a panel návodu.
-Svíčka vpravo by posunula osu textu proti runě, proto má text stejný okraj i vlevo; čtení má pak 11 řádků místo 8. Oddíl 8 ukazuje ležící svíčku nad textem (W-45).
+Svíčka vpravo by posunula osu textu proti runě, proto má text stejný okraj i vlevo; čtení má pak 11 řádků místo 8. Ležící svíčku nad textem owner 2026-12-30 odmítl: *„svicku chci vedle textu“* (W-45). Oddíl 8 proto ukazuje svíčku u kraje obrazovky (W-46). Změřeno v živé appce na šířce 375 px, čtyři runy: dnes text 293 px a osa 25 px vlevo od kamene (IS 48 řádků, EN 42); u kraje 295 px, osa 0, IS 48 a EN 41 řádků, mezera mezi textem a svíčkou 11 px; stejný okraj z obou stran bez posunu svíčky 243 px, IS 59 a EN 51 řádků.
 Dnešní appka, kde je runa na střed a text vlevo: čtení i výklady, Kolekce, životní runa, runa dne, otevřený záznam deníku; web: 50 stránek run.
 
 **B (záloha):** věta vybrané sféry má pod názvy pevné místo, takže se nic neposune; tlačítka a cena stojí na pixel stejně jako v A.
