@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-41
+**Poslední číslo otázky:** W-42
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -28,12 +28,11 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-40** (2026-12-30) Kolekce: cesty pod textem, nebo záložky? (`docs/nahledy/2026-12-30-kolekce-a-konec-cteni.html`)
-- **W-41** (2026-12-30) Konec čtení pro Rune Seeker: tichý řádek, nebo otočený kámen? (tamtéž)
+- **W-42** (2026-12-30) Nechat jméno The Mirror, nebo The Reflection? (doporučeno The Mirror; `kostra/rozhrani-v4.md`, krok 4)
 
 ## Zodpovězeno
+- (2026-12-30) W-40 „do rune colection davat sfery nebudeme!!“; W-41 „kamen se otoci.“ → `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-38 „prouzek. nejlepsi.“; W-39 „zatim nechavame rub kamene. zaloha je pripravena.“ → `kostra/rozhrani-v4.md`, kroky 4 a 6.
 - (2026-12-30) W-36 a W-37 „ano“; W-34 prázdná runa později; W-35 hlas: pevné texty ano, jinak napřed spočítat → spočítáno, `kostra/rozhrani-v4.md`, Missing 3.
 - (2026-12-30) W-30 „A“ s výběrem a zamčeným tlačítkem, B záloha; W-31 „text jako 1. lucerna jako 2.“; W-32 věty musí projít testem → CODE-v4; W-33 LET THE RUNES DECIDE → `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-28: „ano“ (životní runu teď ne) → náhled sfér; W-29: „ano“ → `kostra/rozhrani-v4.md`, krok 2.
-- (2026-12-30) W-27: „ano.“ na doporučení postavit význam runy už do dnešní appky → předáno CODE-tune.
