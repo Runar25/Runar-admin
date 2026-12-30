@@ -1457,3 +1457,17 @@ Semeno ještě v zemi Kenaz není (N2: *ready to be looked at, not still ripenin
 **Co rozvedou další vrstvy** (z karet): čtení musí stát samo (pro někoho tu končí) · ✦ = význam bez obrazu, Rune Seeker · Zrcadlo = obecná lidská situace, od Standard místo ✦ · Lucerna 1 = část života, kterou si člověk vybere (Standard) · Lucerna 2 = odstup, nerozluští nic (Premium).
 
 **Pravidlo o slovech** (H320): §4 a §11 hesla Kenaz přepsány na „nejvýš jeden obraz na sféru“, stav 🔶, čeká na ownerovo „platí“ (V-154). Zapnuté obrazy s těmi slovy: S1 K09 (torch) · S2 žádný · S3 dva, K61 (mokré poleno) a K64 (oheň na pláži) → jeden ze dvou je potřeba rozhodnout (V-155). Gemini počítal stejně.
+
+## 89. Audit pravidel, která dostává pisatel jednoho čtení V4 (2026-12-30, H325)
+
+**Co se četlo:** celý balíček `zdroje.js single V4 Kenaz` (250 řádků, 36 kB). Ne pravidla pro chod sessions (CLAUDE.md, hooky).
+
+**Počty:** 72 pravidel = karta Rúnar 25 · pravidla pro texty 14 · karta jednoho čtení 13 · karta sfér a obrazů 20.
+
+**Dvakrát i víckrát (11 témat):** nevěštit (karta 2× + T01) · žádné tvrzení o člověku (T02) · žádný pokyn (T03) · těžké runy (T05) · první osoba (T06) · klišé (T07) · ne všechno naráz (T08) · čas, vymyšlené životy, technika (T09–T11 + dva řádky obrazů) · islandština (T12) · 112 (T13) · žádná definice runy (T26 + karta čtení).
+
+**Na psaní čtyř vět není potřeba (zhruba 20):** pravidla pro psaní obrazu (obraz je hotový z knihovny), řádky o toku a počtu sfér, vzhled Rúnara, 112, těžké runy u Kenaza.
+
+**Díry:** (1) H315, H317, H318 stojí v řádcích 🔶, balíček je nedává; pravidlo o slovech ohně (H322) stálo v oddílu 🔶 → opraveno, je v §4.1 hesla a v balíčku. (2) Zákazy runy (§11) pisatel nedostane. (3) Pro délku čtyř vět není pravidlo, jen pro obraz (16 slov). (4) Řádek `writer inputs` slibuje „co stupně sdílejí, co pohyb dává a stojí“, balíček to nemá a hlásí „nothing missing“. (5) T06 má uvítací věty jako otevřené, karta je má rozhodnuté. (6) Slova ohně: jen light, fire, torch; flame chybí.
+
+**Návrh úklidu (čeká, V-156):** obsah pravidel se nemění. (a) Nová ponaučení k potvrzení a tím do balíčku. (b) Každé pravidlo v balíčku jednou. (c) Balíček podle práce: obrazová pravidla jen při psaní obrazu. (d) Co jde, hlídá stroj (slova ohně na sféru, chybějící vstup). Odhad cíle: asi polovina pravidel. `zdroje.js` a T01–T13 jsou mimo čistě moje soubory, domluvit předem.

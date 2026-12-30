@@ -68,11 +68,9 @@ the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): 3.1a–3.3d app
 | e | what the only help at hand takes before it gives | what runs out while better help is awaited | ✅ (owner 2026-12-30, H305; he asked for the tension 2026-12-22, H224) · the wet log K61 · waits (first wave) |
 
 ## 4. What the words mean here, and what they do not 🔶
-A word never stands in an entry alone (👤 owner 2026-12-15). **The image words of Kenaz (light, fire, torch) are meaning words and must not
-be everywhere: in each sphere at most one image uses them.** The reading and the texts grown from that image may use them again; other
-images and texts say directly what the symbol means in a life. An image held in reserve does not count until it is put to use
-✅ (owner 2026-12-30, H320, H322, H323; 2026-12-09: light used everywhere solves nothing,
-`kenaz-tri-sfery.md` section 2c).
+A word never stands in an entry alone (👤 owner 2026-12-15).
+The rule on the image words is section 4.1.
+
 | word | here it means | used for | it is not |
 |---|---|---|---|
 | light | what lets one thing be seen: understanding, a revealing, attention, a name for what had none | every layer, sparingly | brightness, goodness or reward; not daylight over everything |
@@ -93,6 +91,12 @@ images and texts say directly what the symbol means in a life. An image held in 
 
 ⚠ One point to watch: the owner's description of Sowilo also says clarity can be unpleasant when it shows what we did not want to see.
 The two descriptions overlap there. Here it is taken as Kenaz's own (M4: one thing, and no way back); the Sowilo entry must set its side.
+
+## 4.1 Meaning words ✅ (owner 2026-12-30, H320, H322, H323)
+The image words of Kenaz (light, fire, torch) are meaning words and must not be everywhere: in each sphere at most one image
+uses them. The reading and the texts grown from that image may use them again; other images and texts say directly what the symbol
+means in a life. An image held in reserve does not count until it is put to use.
+(owner 2026-12-09: light used everywhere solves nothing, `kenaz-tri-sfery.md` section 2c)
 
 ## 5. Too much, and missing ✅ (owner 2026-12-27, H266)
 The second part of the core of the rune, common to all three spheres; the shadow of each sphere stands in section 3.
@@ -251,7 +255,7 @@ never sweet. ⚠ Not tried by ear.
 Never: light at the end of the tunnel · let your light shine · a spark of inspiration · find your passion · follow your fire ·
 enlightenment · now everything is clear · now you know the truth. Not a heavy rune, yet no promise that seeing makes things better (M4).
 Nothing about what the reader sees, knows or now understands (T02). No sickness, sore, fever or wound (H8). No dazzling (section 4).
-Light, fire or torch in at most one image per sphere (section 4). No dates and no lengths of time, no family history, no modern
+Light, fire or torch in at most one image per sphere (section 4.1). No dates and no lengths of time, no family history, no modern
 technology (core 4J12–4J14).
 
 ## 12. Backstage

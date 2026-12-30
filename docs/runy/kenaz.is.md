@@ -21,6 +21,8 @@ Skrifað á íslensku eftir að enski textinn var samþykktur, ekki þýtt. Athu
 
 ## 4. What the words mean here, and what they do not 🔶
 
+## 4.1 Meaning words ✅ (owner 2026-12-30, H320, H322, H323)
+
 ## 5. Too much, and missing ✅ (owner 2026-12-27, H266)
 Skrifað á íslensku eftir að enski textinn var samþykktur, ekki þýtt. Athugað með GreynirCorrect og málheild (`is-vazba.py`); GPT-yfirlestur ekki keyrður.
 | | hvernig það birtist |
