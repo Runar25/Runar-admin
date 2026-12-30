@@ -1,13 +1,13 @@
 # CODE-web — stav
-**Aktualizováno:** 2026-12-29 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-25
+**Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
+**Poslední číslo otázky:** W-26
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- **Rozhraní V4** má jednu kartu `kostra/rozhrani-v4.md` (založená 2026-12-29, drží CODE-tune); runa dne a přechod do čtení: náhled
-  `docs/nahledy/2026-12-29-runa-dne-v4.html`, čeká na W-23 a W-24. Další sjednocení čeká na W-25.
+- **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune. Čeká na W-26: náhled
+  `docs/nahledy/2026-12-30-vyznam-runy.html` (místo „?“ za jménem runy, jedna scéna významu všude).
 - Nový vzhled je naživo v appce (v1007) i na webu, přeměřený 2026-12-27 a 28 bez vady; čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`).
 - **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
   `supabase-pro-rozhodnuti` (2027-03-15).
@@ -27,13 +27,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-23** (2026-12-29) Který přechod z runy dne do čtení: A kámen, B věta zůstane, C do strany?
-- **W-24** (2026-12-29) Má čtení otevřené z runy dne stát jedno čtení jako každé jiné?
-- **W-25** (2026-12-29) Mám založit kartu dnešního vzhledu appky a předat ostatní nálezy (RUNAR_DESIGN, BACKLOG, obrazy) těm, kdo je drží?
+- **W-26** (2026-12-30) Co místo „?“ za jménem runy: světlo po kameni, první slovo se šipkou, nebo linka pod jménem?
 
 ## Zodpovězeno
+- (2026-12-30) W-25: „ano. zatim je to navrh.“ → karta `kostra/rozhrani-v2.md`, opravy předané.
+- (2026-12-30) W-24: „ano. urcite!“, W-23: „A“ → `kostra/rozhrani-v4.md`, oddíl Rune of the day.
 - (2026-12-28) W-22: „ano, založ připomínku na 15. března“ → úloha `supabase-pro-rozhodnuti` založená.
 - (2026-12-28) W-21: „ano, využijeme nabídku supabase.“ → DECISIONS 2026-12-28 (3).
-- (2026-12-27) W-20: „ano, uprav zálohování a heslo nech stejné“ → DECISIONS 2026-12-27 (13).
-- (2026-12-27) W-19: „ano, schvaluju zkrácení úvodní věty v obou jazycích“ → DECISIONS 2026-12-27 (12).
-- (2026-12-27) W-17, W-18: „ano, schvaluju vybranou runu i věty u životní runy“ → DECISIONS 2026-12-27 (11).

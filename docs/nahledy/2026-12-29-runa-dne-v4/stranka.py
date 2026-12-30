@@ -64,9 +64,9 @@ var stary=obraz;
 function slovaV(v,nab){return '<p class="ve'+(nab?' nab':'')+'" aria-live="polite"'+(v.length>70?' style="font-size:21px"':'')+'>'+v.split(' ').map(function(x,i){return '<span style="--i:'+i+'">'+x+'</span>'}).join(' ')+'</p>'}
 obraz=function(s){
  if(s.krok==='rano')return lista('RUNE OF THE DAY')+'<div class="te"><p class="uvt">One rune for this day. Draw it with your own hand, or let the runes choose.</p><div class="mr">'+R.map(function(r){return '<button data-x="tah">'+k(r.n,42)+r.n+'</button>'}).join('')+'</div><button class="bt ti" data-x="tah">LET THE RUNES DECIDE</button></div>';
- if(s.krok==='veta')return lista('RUNE OF THE DAY',0,1)+'<div class="te"><div class="rv">'+scena(['Kenaz'],[[0,0]],112,0,0)+'<button class="na" data-j="vyznam" data-i="0" aria-expanded="false"><span>Kenaz<i>?</i></span></button>'+slovaV(VETA[s.veta],s.nova)
+ if(s.krok==='veta')return lista('RUNE OF THE DAY',0,1)+'<div class="te"><div class="rv">'+scena(['Kenaz'],[[0,0]],112,0,0)+'<button class="na" data-j="vyznam" data-i="0" aria-expanded="false"><span>Kenaz</span></button>'+slovaV(VETA[s.veta],s.nova)
    +'<button class="bt" data-x="cist">'+(s.cteno?'BACK TO THE READING':'OPEN THE READING')+'</button>'+(s.pozdeji?'<p class="pn">What stayed with you<small>One line is enough.</small></p>':'')+'</div></div>';
- var h=stary(s);
+ var h=stary(s).replace('<i>?</i>','');
  if(s.krok==='cteni'){h=h.replace('Keeping the Flame',CESTA).replace('<button class="bt ti" data-j="znovu">DRAW AGAIN</button>','');if(s.pr==='b'&&s.veta==='cesta')h=h.replace('<div class="ct">','<p class="zv_">'+VETA.cesta+'</p><div class="ct">')}
  if(s.krok==='zrcadlo')h=h.replace(/<p class="tx zt"[\s\S]*?<\/p>/,'<div class="zt" style="padding:0 8px"><span style="--i:0;--od:1.75s;display:block">'+pruhy(4)+'</span></div>');
  return h};
@@ -101,7 +101,7 @@ function telR(kam,nazev,popis,zac){
   if(j==='zpet'&&s.oz==null){e.stopImmediatePropagation();if(s.krok==='cteni'){s.cteno=true;prejdi(s.veta==='runa'?'sfera':'veta',1)}else if(s.krok==='sfera')prejdi('veta',1);else if(s.krok==='zrcadlo'){s.krok='cteni';a.kresli(false)}return}
   if(j==='znovu'){e.stopImmediatePropagation();s.cteno=true;s.krok='veta';a.kresli(false)}},true);
  a.prejdi=prejdi;a.kresli(false);return a}
-var P=[['A. Kámen jde s tebou (návrh)','Kámen runy dne se zmenší na své místo ve čtení, věta zhasne a čtení se rozsvítí po větách.','a'],['B. Věta zůstane nad čtením','Kámen udělá totéž a ranní věta se přestěhuje nad čtení, takže je vidět, odkud člověk přišel.','b'],['C. Posun do strany','Stejný pohyb jako dnes mezi obrazovkami. Runa dne a čtení jsou dvě oddělené věci.','c']].map(function(q){return telR('p1',q[0],q[1],{krok:'veta',pr:q[2]})});
+var P=[['A. Kámen jde s tebou (vybráno)','Kámen runy dne se zmenší na své místo ve čtení, věta zhasne a čtení se rozsvítí po větách.','a'],['B. Věta zůstane nad čtením','Kámen udělá totéž a ranní věta se přestěhuje nad čtení, takže je vidět, odkud člověk přišel.','b'],['C. Posun do strany','Stejný pohyb jako dnes mezi obrazovkami. Runa dne a čtení jsou dvě oddělené věci.','c']].map(function(q){return telR('p1',q[0],q[1],{krok:'veta',pr:q[2]})});
 var C=telR('p2','','',{});
 var L=[telR('p3','Čtení ještě neotevřené','Pod větou je tlačítko do čtení a řádek na poznámku.',{krok:'veta',pozdeji:1}),telR('p3','Čtení už otevřené','Tlačítko vede zpátky k témuž čtení, nové se nezačíná.',{krok:'veta',pozdeji:1,cteno:1})];
 document.getElementById('pomalu').onclick=function(){POMALU=POMALU===1?4:1;this.classList.toggle('on',POMALU>1)};

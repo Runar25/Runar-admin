@@ -1,4 +1,4 @@
-# Runa dne ve V4 a přechod do čtení — návrh
+# Runa dne ve V4 a přechod do čtení — přechod A vybraný (owner 2026-12-30: *„A je vyborne“*)
 
 Stránka `docs/nahledy/2026-12-29-runa-dne-v4.html`, skládá ji `stranka.py` (telefon a styly bere z `docs/nahledy/2026-12-28-prostredi-v4/stranky.py`).
 Zadání: owner 2026-12-29 *„ano, nakresli runu dne a přechod do čtení.“* Co platí, drží karta `kostra/rozhrani-v4.md`; tady je jen původ.
@@ -17,6 +17,8 @@ V Zrcadle se kámen zvětšuje a otáčí, tady se zmenšuje, takže se ty dva p
 
 **Texty:** věta #126 a čtení o botě jsou schválené, obojí z cesty *What the Light Shows*; věta s pochodní je ownerův vzor (H121), ne schválený text do appky.
 Nové jsou jen popisky OPEN THE READING a BACK TO THE READING. Zrcadlo k tomuhle čtení schválené není, proto šedé pruhy.
+
+**Znak „?“ za jménem** owner 2026-12-30 zamítl, tady už není; co místo něj, řeší `docs/nahledy/2026-12-30-vyznam-runy/README.md`.
 
 **Zkoušeno:** ťuknutí tam i zpět u všech tří podob, u obou druhů vět, 360 px, v prohlížeči na počítači. Ne na skutečném telefonu, bez islandštiny.
 

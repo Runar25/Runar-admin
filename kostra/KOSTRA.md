@@ -33,6 +33,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 | thought ✦ · Mirror · Lantern (Ask) · return (journal, week) · emotions | cards `myslenka.md` · `zrcadlo.md` · `lucerna.md` · `navrat.md` · `emoce.md` in `docs/eval/2026-11-26-v4-sfery/kostra-v4/` | see each card | CODE-v4 (Rúnar V4) |
 | spreads | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md` · app today: `RUNAR_SPREADY.md` | MOVING | CODE-v4 (Rúnar V4) |
 | **V4 interface:** screens, their order, what is picked, in reserve and missing | `kostra/rozhrani-v4.md` (live preview linked there) | MOVING | CODE-tune |
+| interface of today's app | `kostra/rozhrani-v2.md` | DRAFT | CODE-tune |
 | spheres and images | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · how to write an image: `docs/postup-obraz.md` | STABLE | CODE-v4 (Rúnar V4) |
 | life rune | V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · procedure: `docs/postup-zivotni-runa.md` · app today: `buildLifeRunePrompt` in `v2/runar-character.js`, one generated text, kept forever (`RUNAR_DESIGN.md` `Life Rune`) | MOVING | CODE-v4 (Rúnar V4) |
 | measuring, tests, blind readers (note: `docs/kostra/KOSTRA.md` is the generated overview of experiments, not this map) | `docs/eval/2026-11-26-v4-sfery/kostra-v4/mereni.md` · experiments: `docs/kostra/` · `docs/postup-agenti.md` · `docs/slepy-ctenar.md` | STABLE | all |

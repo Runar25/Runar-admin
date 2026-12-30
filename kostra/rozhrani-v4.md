@@ -15,7 +15,8 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 | morning | the 25 stones at once, one line above them, LET THE RUNES DECIDE | 🔶 | preview 2026-12-29 |
 | the sentence | large stone, name, one sentence in large type and OPEN THE READING; a tap on the stone shows its general words, as in step 2 below | 🔶 | H125 · preview |
 | where the button leads | a sentence about one way opens the reading of that way at once; a sentence about the rune itself leads to the choice of ways | 🔶 | H68, H121 |
-| the transition | A the stone shrinks to its place in the reading and the text lights up sentence by sentence (recommended) · B the same and the sentence moves above the reading · C sideways, as between screens today | 🔶 owner picks | preview |
+| the transition | the stone shrinks to its place in the reading, the sentence fades and the text lights up sentence by sentence | ✅ | owner 2026-12-30 (W-23) |
+| price | the reading opened from here costs one rune reading like any other, the price is seen before the tap; the rune of the day itself stays free | ✅ | owner 2026-12-30 (W-24) |
 | later that day | the same sentence, a line for a note, and BACK TO THE READING once it was opened | 🔶 | H106 · preview |
 
 ## The way through one rune
@@ -44,7 +45,9 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 ## Valid on every screen
 | what | rule | state | source |
 |---|---|---|---|
-| basis | V4 keeps today's look of the app: type, gold, stones, buttons, ‹ BACK in the bar, *Aa*, moving sideways between screens. It changes the way through a reading, not the look | 🔶 | D 2026-12-26 (4), (5) · D 2026-12-27 (2), (7) |
+| basis | V4 keeps today's look of the app (`kostra/rozhrani-v2.md`): type, gold, stones, buttons, ‹ BACK in the bar, *Aa*, moving sideways between screens. It changes the way through a reading, not the look | 🔶 | D 2026-12-26 (4), (5) · D 2026-12-27 (2), (7) |
+| tap on a rune for its meaning | the same scene everywhere a rune is the topic: ways of the rune, reading, spread, life rune, rune of the day, open journal entry; not in the grid of 25 and the list of the journal, where a tap does something else. Preview `docs/nahledy/2026-12-30-vyznam-runy.html` | ✅ the same everywhere · 🔶 the list of places | owner 2026-12-30 |
+| sign that a rune can be tapped | no "?" behind the name. Proposed: light passes over the stone and one line stands under the name, both only until the first tap | ✅ no "?" · 🔶 what instead (W-26) | owner 2026-12-30 · the same preview |
 | guide | one panel from the side with HOW IT WORKS and BEFORE WE BEGIN, in pages. Built. Four of its ten sentences speak about the form and go together with it | ✅ | D 2026-12-29 (1) |
 | not in the first version of V4 | THE SITUATION before a reading: postponed, it may return once a model can pick the key words · the question typed after a reading (Ask) | ✅ | H292, H296 |
 | gone in V4 | the rest of the form before a reading (area, what you seek, time) | ✅ | H103 |
@@ -67,8 +70,7 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 | 4 | ❓ whether the app keeps the Mirror and the Lantern by itself or only after a tap; the preview shows a button, the card `navrat.md` proposes a mark *save* | owner |
 | 5 | ❓ Mirror longer than about 41 words or with the largest *Aa*: a limit, or a stone that grows with the text | CODE-tune when building |
 | 6 | ❓ computer screen and Icelandic labels: the preview is a phone in English | CODE-tune |
-| 7 | ❓ whether the reading opened from the rune of the day costs one rune reading like any other, or is part of the free rune of the day | owner |
-| 8 | texts: Lantern 1 for the areas, words under the areas, sentences under the ways of the other runes, all spreads | CODE-v4 |
+| 7 | texts: Lantern 1 for the areas, words under the areas, sentences under the ways of the other runes, all spreads | CODE-v4 |
 
 ## Order of building
 🔶 Our proposal except the last sentence (✅ H6, H26). Behind a switch for admin only, first Kenaz (the only rune with approved ways). Today's form stays for everyone until the other runes have their texts,
