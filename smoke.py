@@ -75,6 +75,21 @@ def predem(skript):
     out = tempfile.TemporaryFile(mode='w+', encoding='utf-8')
     _PREDEM[skript] = (subprocess.Popen(['node', os.path.join(ROOT, 'scripts', skript)], stdout=out, stderr=subprocess.STDOUT,
                                         encoding='utf-8'), out)
+# Co spadne v souběhu, pustí se ještě jednou samo, až doběhne všechno, co smoke pustil naráz; platí až druhý výsledek (2026-12-30). Pod zátěží
+# nenaběhl prohlížeč do 10 s a gitu v hooku nestačilo 6 s: tři pushe po sobě zastavily kontroly, které samy prošly. Skutečná vada spadne
+# podruhé taky; první pád se vypíše, ať je vidět, co kolísá.
+def _znovu(r, argv):
+    if r.returncode == 0:
+        return r
+    for _p, _o in list(_PREDEM.values()):
+        _p.wait()
+    for _b in list(_BUDOUCI.values()):
+        _b.result()
+    r2 = _run(argv, capture_output=True, text=True, encoding='utf-8')
+    if r2.returncode == 0:
+        prvni = [l.strip() for l in ((r.stdout or '') + (r.stderr or '')).split('\n') if 'FAIL' in l or 'Error' in l][:1]
+        print('  ↻ v souběhu spadla, sama prošla: ' + (prvni[0][:200] if prvni else 'bez výpisu'))
+    return r2
 def vysledek(skript):
     if skript not in _PREDEM:
         return _run(['node', os.path.join(ROOT, 'scripts', skript)], capture_output=True, text=True, encoding='utf-8')
@@ -83,7 +98,7 @@ def vysledek(skript):
     out.seek(0)
     text = out.read()
     out.close()
-    return _mluvi(subprocess.CompletedProcess(proc.args, proc.returncode, text, ''), proc.args)
+    return _znovu(_mluvi(subprocess.CompletedProcess(proc.args, proc.returncode, text, ''), proc.args), proc.args)
 # 2026-10-13 (téhož dne, owner „pokračuj v kontrole“): po prvních dvou trvalo smoke 72 s a nejdražší zbylo dalších pět kontrol s prohlížečem
 # (základ produkce 12 s, založení stromu 8,5 s, verze v hlášení 7 s, hlas v appce 5 s, místa větví 5 s). Žádná nepíše do sdílených
 # souborů a každá si bere volný port a vlastní dočasný profil — proto jdou na pozadí taky.
@@ -1373,7 +1388,8 @@ check(prvni.strip(), passed, '\n'.join(radky[:-1]) if not passed else '')
 # hooku jen zaloguje —, takže rozbití by se jinak projevilo až tím, že hlídání přestane hlídat.
 print('\n' + chr(0x3284) + ' HOOKY CLAUDE CODE (verify_hooky_claude.py)')
 _HOOKY_VLAKNO.join()   # běh i samotest jely na pozadí od začátku smoke (vlákno nahoře u predem)
-r, r2 = _HOOKY['beh'], _HOOKY['test']
+r = _znovu(_HOOKY['beh'], [sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_hooky_claude.py')])
+r2 = _znovu(_HOOKY['test'], [sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_hooky_claude.py'), '--test'])
 passed = r.returncode == 0 and r2.returncode == 0
 output = (r2.stdout + r.stdout + r.stderr + r2.stderr).strip()
 radky = [l for l in output.split('\n') if l.strip()]
