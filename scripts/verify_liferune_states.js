@@ -31,7 +31,7 @@ const mk = (id) => ({
   replaceChildren() {}, append() {}, remove() {}, querySelector: () => null, querySelectorAll: () => [],
   children: [], childNodes: [], dataset: {}, addEventListener() {}, removeEventListener() {},
   closest: () => null, focus() {}, blur() {}, scrollIntoView() {},
-  getBoundingClientRect: () => ({ top: 0, left: 0, width: 0, height: 0 }),
+  getBoundingClientRect: () => ({ top: 0, left: 0, width: 0, height: 0 }), getClientRects: () => [],
 });
 const doc = {
   // Hostitel přehrávače rituálu chybí schválně: updateUIText() do něj staví svíčku (SVG, měření písma, ResizeObserver — 2026-10-29)
