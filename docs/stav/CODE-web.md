@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-39
+**Poslední číslo otázky:** W-41
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -28,6 +28,8 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-40** (2026-12-30) Kolekce: cesty pod textem, nebo záložky? (`docs/nahledy/2026-12-30-kolekce-a-konec-cteni.html`)
+- **W-41** (2026-12-30) Konec čtení pro Rune Seeker: tichý řádek, nebo otočený kámen? (tamtéž)
 
 ## Zodpovězeno
 - (2026-12-30) W-38 „prouzek. nejlepsi.“; W-39 „zatim nechavame rub kamene. zaloha je pripravena.“ → `kostra/rozhrani-v4.md`, kroky 4 a 6.
