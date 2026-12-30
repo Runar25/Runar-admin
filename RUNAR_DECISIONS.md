@@ -227,9 +227,10 @@
 
 ## 2026-12-30 (7) — Kenaz: poslední dřevo vyřazené, dvě boty nejdou po sobě, runa dne neopakuje posledních 7 dní
 
-- **Rozhodl:** owner 2026-12-30: *„ted rusim i posledni driftwood“* (H302) a *„platí všechny čtyři“* (H305).
+- **Rozhodl:** owner 2026-12-30 (rozhodnutí): *„ted rusim i posledni driftwood“* (H302) a *„platí všechny čtyři“* (H305).
 - **Co:** obraz K62 i s jeho stálým čtením je vypnutý (kovárna byla vypnutá už dřív); oba obrazy s botou mají motiv `bota`, takže nepřijdou po sobě;
   „Let the runes decide“ u runy dne nevybere runu z posledních `RUNE_OF_DAY.no_repeat_days` (7) dní, ruční výběr z mřížky se neomezuje.
 - **Proč ne balíček 25 bez vracení:** ke konci by se dalo uhodnout, která runa přijde.
 - **Hranice:** motiv hlídá jen dva tahy po sobě; losování runy dne čeká na databázi nejdéle 2,5 s a při výpadku losuje ze všech run.
+- **Nosič:** motiv hlídá `scripts/verify_image_motifs.js` (smoke ㉟); losování runy dne žádný — zkoušeno jednou 2026-12-30, chyba by se ukázala jen jako opakovaná runa.
 - Affected doc(s): `docs/runy/kenaz.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`.
