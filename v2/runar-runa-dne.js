@@ -179,8 +179,8 @@ function rodOtevri() {
 function _rodKTahu(p) {
   if (_rodSmi() && !_rodHleda) { if (_rodMa && !_rodZnovu) return; rodMrizka(); _rodNaStav('tah'); return; }
   if (!p) _rodNaStav('hleda');
-  if (p >= 40) { _rodNaStav('uvod', t('err_generic')); return; }
-  setTimeout(function () { if (_rodStav === 'hleda') _rodKTahu(p + 1); }, 250);
+  if (p >= 100) { _rodNaStav('uvod', t('err_generic')); return; }
+  setTimeout(function () { if (_rodStav === 'hleda') _rodKTahu(p + 1); }, 100);
 }
 // Appka zůstává otevřená přes půlnoc (telefon ji jen uspí): při návratu a před tahem se ověří den, jinak by platilo „dnes už taženo“ ze včerejška.
 function _rodNovyDen() { if (_rodSmi()) _rodPaint(); }

@@ -789,16 +789,23 @@ PRIPADY = [
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reading.js', 'replace', 'window.scrollBy(0, l.offsetHeight - v0);', ''),
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-rune-popup.js', 'replace', 'function (s) { return s.getClientRects().length; }', 'function (s) { return true; }'),
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-utils.js', 'replace', 'p.hidden = !o;', ''),   # původ životní runy se neotevře
+ # 2026-12-30: panel zavřený těsně po obnovení krokem zpět zrušil načtení nové verze (nactiZnovu)
+ ('chyti', 'verify_neztratit.js', 'v2/runar-pohyb.js', 'replace', '  if (_hist.uklid || _hist.odchod) return;', '  if (_hist.uklid) return;'),
+ # 2026-12-30 (DECISIONS 2026-12-30 (11)): svíčka nikdy nesahá pod text
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'padding-right:50px;min-height:44px;}', 'padding-right:50px;min-height:280px;}'),   # pevná výška krabičky
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'height:var(--svicka,min(230px,calc(100% - 46px)))', 'height:230px'),   # pevná výška svíčky
+ ('chyti', 'verify_svicka.js', 'v2/runar-app.js', 'replace', "  k.style.setProperty('--svicka', Math.max(0, Math.min(230, min - 46)) + 'px');", ''),   # svíčka návodu s každou stránkou jiná
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', 'SH = Math.max(STOP + 66, 34 * r.height / r.width);', 'SH = 34 * r.height / r.width;'),   # přetečení u velmi krátkého textu
  # 2026-12-30 (DECISIONS 2026-12-30 (10)): co člověk zadal, mu zůstane a selhání se řekne
- ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  if (_datumUlozeno) return true;\n', '  return true;\n'),   # datum se neuloží před textem
+ ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  if (_datumUlozeno) return true;', '  return true;'),   # datum se neuloží před textem
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  var rune = _lifeRuneHotova() || (hasDob', '  var rune = (hasDob'),   # účet s textem bez data
- ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "showToast(t('err_save_failed')); return; }\n  }\n  updateTreeTab();", "showToast(t('err_save_failed')); }\n  }\n  readerUser.d = d; readerUser.m = m; updateTreeTab();"),   # neuložené datum pustí dál
+ ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "readerUser.d = null; readerUser.m = null; showToast(t('err_save_failed')); return; }", "showToast(t('err_save_failed')); }"),   # neuložené datum pustí dál
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', 'if (chyba) { showToast(chyba); updateTreeTab(); }', 'if (chyba) { showToast(chyba); }'),   # selhání bez tlačítka
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', 'if (_novyUcet() && tady && tady !== vDb)', 'if (false)'),   # výchozí oslovení přebije volbu
- ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '      _nameLoreText  = data.name_lore_text || null;\n', ''),   # hotový rozbor jména zmizí
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '      _nameLoreText  = data.name_lore_text || null;', ''),   # hotový rozbor jména zmizí
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "  if (_SVICKY.coll) svickaStop('coll');", ''),   # hlas po ‹ BACK
- ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '    setTimeout(function () { stop.abort(); }, SB_STROP_MS);\n', ''),   # zaseknutá databáze bez hlášky
- ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '    setTimeout(openNamesEdit, 300);\n    return;\n', ''),   # okno se jmény před profilem
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '    setTimeout(function () { stop.abort(); }, SB_STROP_MS);', ''),   # zaseknutá databáze bez hlášky
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '  if (!profileLoaded && !ucetZnam) {', '  if (false) {'),   # okno se jmény před profilem
  ('chyti', 'verify_neztratit.js', 'v2/runar-auth.js', 'replace', ": _authVypadek(res.error) ? t('auth_offline')", ''),   # výpadek = špatný kód
  ('chyti', 'verify_neztratit.js', 'v2/runar-svicka.js', 'replace', '    if (a.error) a.load();', ''),   # hlas po návratu signálu nehraje
  ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', 'tl.disabled = ok || ulozeno;', 'tl.disabled = false;'),   # hlášení dvakrát
@@ -806,7 +813,7 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', '_jUcet = uid; _jRozNacti(uid);', '_jUcet = uid;'),   # rozepsané po obnovení
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', 'ci !== uid) { try { await sub.unsubscribe()', 'false) { try { await sub.unsubscribe()'),   # cizí upozornění
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', 'if (!sub && smi && ci === uid)', 'if (false)'),   # zaniklý odběr
- ('chyti', 'verify_neztratit.js', 'v2/sw.js', 'replace', '        if (await otevriVOkne(okno)) return okno.focus();\n', ''),   # upozornění načte appku znovu
+ ('chyti', 'verify_neztratit.js', 'v2/sw.js', 'replace', '        if (await otevriVOkne(okno)) return okno.focus();', ''),   # upozornění načte appku znovu
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', "  if (!_rodMa && !_rodBezi) _rodNacteno = '';", ''),   # nový tah po ztracené odpovědi
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', ' || !_rodJazykZnam()) return;', ') return;'),   # přepis do startovního jazyka
  ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '.redeem-input{flex:1;min-width:0;', '.redeem-input{flex:1;'),   # pole na kód přeteče

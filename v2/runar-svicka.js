@@ -121,7 +121,7 @@ function svickaNapoj(prefix) {
   function rozmer() {
     var r = svg.getBoundingClientRect();
     if (svisla) {
-      if (r.width > 0 && r.height > 0) SH = 34 * r.height / r.width;
+      if (r.width > 0 && r.height > 0) SH = Math.max(STOP + 66, 34 * r.height / r.width);   // u velmi krátkého textu se zmenší celá (viewBox), místo aby přetekla pod něj
       SDNO = Math.max(STOP + 40, SH - 26);   // pod dnem místo pro podložku, kaluž a přetékající vosk
       svg.setAttribute('viewBox', '0 0 34 ' + SH.toFixed(2)); return;
     }

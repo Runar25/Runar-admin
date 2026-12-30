@@ -460,7 +460,11 @@ function setGender(g) {
   if (g !== 'kk' && g !== 'kvk' && g !== 'hk') g = 'hk';
   userGender = g;
   localStorage.setItem('runar_gender', g);
-  if (currentUser) sb.from('user_profiles').update({ address_gender: g }).eq('id', currentUser.id).then(r => { if (r && r.error) { console.error('persist gender failed:', r.error.message); showToast(t('err_save_failed')); } });
+  if (currentUser) sb.from('user_profiles').update({ address_gender: g }).eq('id', currentUser.id).then(r => {
+    if (!r || !r.error) return;
+    console.error('persist gender failed:', r.error.message);
+    showToast(t('err_save_failed'));
+  });
   _updateGenderPills();
 }
 function _updateGenderPills() {
@@ -1720,7 +1724,23 @@ function _navodKresli() {
   var a = document.getElementById('navod-pred'), b = document.getElementById('navod-dal');
   a.disabled = _navod.str === 0; b.disabled = _navod.str === n - 1;
   a.setAttribute('aria-label', t('navod_pred')); b.setAttribute('aria-label', t('navod_dal'));
+  _navodSvicka();
 }
+// Svíčka návodu má na všech stránkách výšku podle té nejkratší (owner 2026-12-30: svíčka nesmí pod text): hlas stránky otáčí sám a hořící
+// svíčka by jinak s každou z nich měnila velikost. Měří se jednou pro jazyk, šířku a velikost písma.
+var _navodSvKlic = '';
+function _navodSvicka() {
+  var b = document.getElementById('read-guide'), k = b.parentNode, vet = t('guide_lines') || [];
+  if (!b.getClientRects().length) return;
+  var klic = [lang, k.clientWidth, getComputedStyle(b).fontSize, getComputedStyle(b).lineHeight].join('|');
+  if (klic === _navodSvKlic) return;
+  var min = Infinity;
+  for (var i = 0; i < _navodStran(); i++) { _navodText('read-guide', vet.slice(i * NAVOD_VET, (i + 1) * NAVOD_VET)); min = Math.min(min, k.offsetHeight); }
+  _navodText('read-guide', vet.slice(_navod.str * NAVOD_VET, (_navod.str + 1) * NAVOD_VET));
+  k.style.setProperty('--svicka', Math.max(0, Math.min(230, min - 46)) + 'px');
+  _navodSvKlic = klic;
+}
+window.addEventListener('resize', function () { if (navodOtevreny()) _navodSvicka(); });
 function navodStrana(o) { _navod.str += o; _navodKresli(); document.getElementById('navod-guide').scrollTop = 0; }
 function navodZalozka(k) {
   if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);
@@ -1737,7 +1757,7 @@ function navodOtevri(k) {
   if (!n.hidden) { navodZalozka(k); return; }
   _navod.zal = k; _navod.str = 0; _navod.hlasStr = -1; _navod.odkud = document.activeElement;
   _navodKresli();
-  n.hidden = false; _navod.bezi = true;
+  n.hidden = false; _navod.bezi = true; _navodSvicka();
   document.body.classList.add('navod-ote');
   hloubkaSrovnej();   // zpět v telefonu panel zavře (krok v historii)
   document.getElementById('navod-zavrit').focus({ preventScroll: true });
@@ -2678,7 +2698,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (!currentUser) _zapomenUcet();
     // Jiný účet v téže stránce (přihlášení v druhém okně, 2026-12-29): životní runa, datum i strom předchozího by zůstaly novému a životní
     // runa se zapisuje navždy. Stránka začne znovu, jako po odhlášení.
-    if (prevUser && currentUser && prevUser.id !== currentUser.id) { _zapomenUcet(); window.location.reload(); return; }
+    if (prevUser && currentUser && prevUser.id !== currentUser.id) { _zapomenUcet(); nactiZnovu(); return; }
 
     updateAuthUI();
     if (typeof _authKodPoStartu === 'function') _authKodPoStartu(currentUser, event);   // čekající kód z e-mailu (2026-12-17)
@@ -2717,7 +2737,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       hideJournal();
       // Toast „You have left the circle“ ZRUŠEN 2026-10-16 (owner: „tohle tam nechci“); prodleva před načtením zůstává.
       // Reset local state and reload so the page starts fresh for the next visitor
-      setTimeout(() => window.location.reload(), DELAY_RELOAD);
+      setTimeout(nactiZnovu, DELAY_RELOAD);
     }
   });
 

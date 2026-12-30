@@ -1013,14 +1013,14 @@
       </div>
       <button type="button" class="side-panel-close" id="navod-zavrit" onclick="navodZavri()">✕</button>
     </div>
-    <div class="navod-text hlas-svisle" data-voice="1" id="navod-guide" role="tabpanel" aria-labelledby="navod-tab-guide">
+    <div class="navod-text" id="navod-guide" role="tabpanel" aria-labelledby="navod-tab-guide"><div class="hlas-svisle" data-voice="1">
       <span class="hlas-nota" id="guide-voice"></span><svg class="svp-svisla" id="nav-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
       <div class="guide" id="read-guide" aria-live="polite"></div>
-    </div>
-    <div class="navod-text hlas-svisle" data-voice="1" id="navod-ritual" role="tabpanel" aria-labelledby="navod-tab-ritual" hidden>
+    </div></div>
+    <div class="navod-text" id="navod-ritual" role="tabpanel" aria-labelledby="navod-tab-ritual" hidden><div class="hlas-svisle" data-voice="1">
       <span class="hlas-nota" id="ritual-voice"></span><svg class="svp-svisla" id="rit-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
       <div class="guide" id="ritual-box"></div>
-    </div>
+    </div></div>
     <div class="navod-strany" id="navod-strany">
       <button type="button" id="navod-pred" onclick="navodStrana(-1)">‹</button><span id="navod-kde"></span><button type="button" id="navod-dal" onclick="navodStrana(1)">›</button>
     </div>

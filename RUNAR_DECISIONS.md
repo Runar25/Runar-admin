@@ -193,5 +193,14 @@
 - **Rozepsané a zvolené:** ťuknuté upozornění běžící appku nenačte znovu, rozepsaná poznámka přežije obnovení stránky, ohlédnutí nepřepíše poznámku z jiného zařízení, oslovení zvolené před přihlášením zůstane, zpět telefonu zavře okno místo appky, text hlášení přežije zavření panelu.
 - **Upozornění a runa dne:** upozornění patří účtu, který je zapnul (druhý člověk je nezdědí, zaniklý odběr se obnoví); po ztracené odpovědi se ukáže runa, která padla; text se nepřepíše do jazyka, ve kterém appka jen startuje.
 - **Selhání se řekne:** výpadek při zadání kódu už není „kód nefunguje“, dotaz do databáze končí po 15 s hláškou, hlas bez signálu a chyba životní runy se řeknou a jde to zkusit znovu. Hotový rozbor jména je vidět hned.
-- **Nosič:** `scripts/verify_neztratit.js` (20 zkoušek, smoke), 20 útoků v `scripts/protipriklady.py`.
+- **Obnovení appky:** jde jen přes `nactiZnovu()` (`v2/runar-pohyb.js`), protože krok zpět v historii rozjeté načtení zruší.
+- **Nosič:** `scripts/verify_neztratit.js` (21 zkoušek, smoke), 21 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `RUNAR_BACKLOG.md`.
+
+## 2026-12-30 (11) — Svislá svíčka nikdy nesahá pod text
+
+- **Rozhodl:** owner 2026-12-30 (pokyn): *„text v how a reading work a before we begin by mel byt vedle svikcy tak aby svicky nepretekla dolu pod text. zkontolovat i na ostatnich mistech. text muze pretekat svicku ale ne obracene.“*
+- **Co se změnilo:** krabička textu měla pevných 280 px a svíčka u krátkého textu visela až 109 px pod ním. Teď ji drží jen text: návod, BEFORE WE BEGIN, runa dne i Kolekce. V návodu má svíčka na všech stránkách výšku podle té nejkratší, protože hlas stránky otáčí sám a hořící svíčka by jinak skákala.
+- **Nosič:** `scripts/verify_svicka.js` (54 míst: EN i IS, tři velikosti písma, telefon 390 a 320 px; smoke), 4 útoky.
+- **Hranice:** na skutečném telefonu nezkoušeno.
+- Affected doc(s): `kostra/rozhrani-v2.md`.

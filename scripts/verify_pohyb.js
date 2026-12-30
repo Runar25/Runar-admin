@@ -140,7 +140,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const rano = await ev(`(async () => { const smi = _rodSmi, dnes = _rodDnes, od = sb.from; let den = '2026-12-26'; _rodSmi = () => true; _rodDnes = () => den;
       sb.from = function () { let d; const q = { select: () => q, eq: (k, v) => { if (k === 'den') d = v; return q; }, order: () => q, limit: async () => ({ data: [] }), maybeSingle: async () => ({ data: d === '2026-12-26' ? { rune: 'Kenaz', text: 'Text.', lang: 'en' } : null }) }; return q; };
       _rodNacteno = ''; _rodPaint(); await new Promise((r) => setTimeout(r, 120)); const vecer = _rodMa; den = '2026-12-27'; document.dispatchEvent(new Event('visibilitychange')); await new Promise((r) => setTimeout(r, 120)); const po = _rodMa;
-      document.getElementById('rod-btn').click(); await new Promise((r) => setTimeout(r, 120)); const v = [vecer, po, activeAppTab, _rodStav]; _rodNaStav('uvod'); showAppTab('runar'); _rodSmi = smi; _rodDnes = dnes; sb.from = od; return v.join(); })()`);
+      document.getElementById('rod-btn').click(); for (let i = 0; i < 12 && _rodStav !== 'tah'; i++) await new Promise((r) => setTimeout(r, 50)); const v = [vecer, po, activeAppTab, _rodStav]; _rodNaStav('uvod'); showAppTab('runar'); _rodSmi = smi; _rodDnes = dnes; sb.from = od; return v.join(); })()`);
     rekni(rano === 'true,false,runeday,tah', 'appka otevřená přes půlnoc ráno nabídne novou runu dne a tlačítko vede rovnou k tahu', rano);
     // Mřížka podle výšky: starší iPhone v prohlížeči i z plochy, malý Android, nízké okno — tlačítko pod runami je vždy na obrazovce
     const mriz = []; for (const [w, h] of [[375, 553], [375, 647], [360, 560], [320, 454], [1280, 620]]) for (const j of ['en', 'is']) { await ev(`_rodNaStav('uvod'); 1`);   // změna velikosti ve stavu „tah“ mřížku přepočítá sama a chybu by zakryla
@@ -185,13 +185,15 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     const vyklady = await ev(`(async () => { const v = [], sl = (ms) => new Promise((r) => setTimeout(r, ms));
       const VY = [['norns', 's3-norns-lbl', 's3-out', 'spread3-output', 3], ['kriz', 's5-kriz-lbl', 's5-out', 'spread5-output', 5], ['horseshoe', 's7-horseshoe-lbl', 's7-out', 'spread7-output', 7], ['yggdrasil', 's9-yggdrasil-lbl', 's9-out', 'spread9-output', 9]];
       for (const [jm, lbl, out, box, n] of VY) { _hideAllSpreadOutputs(); document.getElementById('single-layer1').style.display = 'none'; document.getElementById('reader-output').style.display = 'block'; document.getElementById(box).style.display = 'block'; document.getElementById(out).textContent = ${JSON.stringify(TEXT)}.repeat(4);
-        _spreadMode = jm; _hdr = { lblId: lbl, outId: out, runes: RUNES.slice(0, n), single: false, cast: null }; _paintReadingHeader(); window.scrollTo(0, 700); _aaStav(); await sl(250);
+        _spreadMode = jm; _hdr = { lblId: lbl, outId: out, runes: RUNES.slice(0, n), single: false, cast: null }; _paintReadingHeader(); window.scrollTo(0, 700); await sl(60);
+        if (document.getElementById(lbl).getBoundingClientRect().bottom > 0) v.push(jm + ': řada run drží nahoře i bez hlasu (T-46)');
+        _vtBezi(true); _aaStav(); await sl(250);
         const b = document.getElementById('aa-btn').getBoundingClientRect(), l = document.getElementById(lbl).getBoundingClientRect(), r = document.getElementById('nav-rada').getBoundingClientRect();
         if (![[8, 12], [22, 20], [34, 30]].every((q) => document.elementFromPoint(b.left + q[0], b.top + q[1]) === document.getElementById('aa-btn'))) v.push(jm + ': na „Aa“ nejde ťuknout (' + [[8, 12], [22, 20], [34, 30]].map((q) => { const e = document.elementFromPoint(b.left + q[0], b.top + q[1]); return e ? e.tagName + '#' + e.id + '.' + e.className : 'nic'; }) + ')');
         if (l.top < r.bottom - 1.5) v.push(jm + ': přilepená řada run leží pod řádkem se šipkou (' + Math.round(l.top) + ' < ' + Math.round(r.bottom) + ')'); }
       return v; })()`);
     rekni(await ev(`/^.?Literata/.test(getComputedStyle(document.getElementById('s9-out')).fontFamily) && document.fonts.check('18px Literata')`), 'text ke čtení je písmem Literata');
-    rekni(!vyklady.length, 've výkladech je „Aa“ volné a přilepená řada run stojí pod řádkem se šipkou', vyklady.join(' · '));
+    rekni(!vyklady.length, 've výkladech je „Aa“ volné a řada run, přilepená jen za hlasu, stojí pod řádkem se šipkou', vyklady.join(' · '));
     await nacti('');
     rekni(await ev(`getComputedStyle(document.getElementById('out-short')).fontSize`) === '21px', 'velikost z „Aa“ platí i po novém otevření'); await ev('aaZpet(); 1');
     rekni(await ev(`(showAppTab('reading'), _aaStav(), !document.getElementById('aa-btn').getClientRects().length)`), 'u formuláře „Aa“ není');

@@ -52,7 +52,7 @@ async function confirmDeleteAccount() {
     // Success — sign out locally and reload
     await sb.auth.signOut();
     localStorage.clear();
-    location.reload();
+    nactiZnovu();
 
   } catch (e) {
     confirmBtn.disabled    = false;
@@ -266,7 +266,7 @@ async function _odhlas() {
   if (!_ulozenyUcet()) return;   // odhlášeno, dál SIGNED_OUT (runar-app.js)
   try { localStorage.removeItem(sb.auth.storageKey); } catch (e) {}
   _zapomenUcet();
-  window.location.reload();
+  nactiZnovu();
 }
 
 // ── PWA INSTALL ──────────────────────────────────────────
@@ -359,7 +359,7 @@ function _swNabidniObnovu() {
     el.type = 'button';
     el.className = 'toast toast-klik';
     el.setAttribute('role', 'status');
-    el.addEventListener('click', () => window.location.reload());
+    el.addEventListener('click', nactiZnovu);
     document.body.appendChild(el);
   }
   el.textContent = t('sw_update');

@@ -89,7 +89,7 @@ def vysledek(skript):
 # souborů a každá si bere volný port a vlastní dočasný profil — proto jdou na pozadí taky.
 # 2026-11-28 (CODE-tune, owner „6. ano“ po rozboru „proč push trvá tak dlouho“): + ㊔ verify_telefon.js — nejdelší kontrola (50 s), běžela
 # sama až na konci, ač má taky vlastní port i profil; na pozadí smoke 145 s → 112 s, telefon zelený (měřeno v čisté kopii, 1 běh každé verze).
-for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js', 'verify_telefon.js', 'verify_prihlaseni_drzi.js', 'verify_pohyb.js', 'verify_denik.js', 'verify_zpet.js', 'verify_odchod_uctu.js', 'verify_cesty_cteni.js', 'verify_administrace.js', 'verify_vyznam_runy.js', 'verify_neztratit.js'):
+for _s in ('verify_citelnost.js', 'verify_wts.js', 'verify_zaklad_produkce.js', 'verify_zalozeni_stromu.js', 'verify_verze_hlaseni.js', 'verify_hlas_appka.js', 'verify_tree_mista.js', 'verify_telefon.js', 'verify_prihlaseni_drzi.js', 'verify_pohyb.js', 'verify_denik.js', 'verify_zpet.js', 'verify_odchod_uctu.js', 'verify_cesty_cteni.js', 'verify_administrace.js', 'verify_vyznam_runy.js', 'verify_neztratit.js', 'verify_svicka.js'):
     predem(_s)
 # 2026-11-28 (CODE-tune, owner „7. ano“): ㊄ verify_hooky_claude.py — běh i --test (každý ~9 s, ~30 spuštění hooků) jedou ve vlákně na pozadí
 # od začátku smoke. ZA SEBOU, ne souběžně: oba používají tutéž testovací session (markery ~/.claude/tree-guard/verify-hooky-test*).
@@ -1760,6 +1760,12 @@ print('\n' + chr(0x32AB) + ' CO ČLOVĚK ZADAL, MU ZŮSTANE (verify_neztratit.js
 r = vysledek('verify_neztratit.js')   # předspuštěno na začátku
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'kontrola neztratit probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
+
+# 2026-12-30 (CODE-tune, owner „text muze pretekat svicku ale ne obracene“; DECISIONS 2026-12-30 (11)): svíčka vedle textu nesahá pod něj.
+print('\n' + chr(0x32AC) + ' SVÍČKA NESAHÁ POD TEXT (verify_svicka.js)')
+r = vysledek('verify_svicka.js')   # předspuštěno na začátku
+radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
+check((radky[-1] if radky else 'kontrola svicky probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
 # ── Výsledek ─────────────────────────────────────────────────
 print()

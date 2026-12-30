@@ -186,6 +186,15 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       const r = await beh(s, `await cekej(700); return { lang: lang, text: _rodText.text, ui: _rodText.ui };`);
       ok('(R) runa dne anglického účtu se na novém zařízení nepřepíše do islandštiny', r.lang === 'en' && /English text/.test(r.text) && r.ui === 'en' && zadosti.length === 0, { r, zadosti: zadosti.length });
     }),
+    pust.bind(null, '(T)', async () => {   // zavření panelu udělá krok zpět v historii a ten rozjeté načtení zruší (nactiZnovu v runar-pohyb.js)
+      const s = await situace({ ulozena: 3600 }), videl = [];
+      for (const poradi of ['klik(); window._reportZavri();', 'window._reportZavri(); klik();']) {
+        await s.az('startHotov && currentUser', 10000); await s.ev(POMOC);
+        await beh(s, `document.getElementById('br-btn').click(); await cekej(200); window.__stara = _hist.krok; _swNabidniObnovu(); var klik = function () { document.getElementById('sw-update').click(); }; setTimeout(function () { ${poradi} }, 30);`);
+        await sleep(1500); videl.push(await s.ev(`typeof window.__stara === 'undefined'`));
+      }
+      ok('(T) výzva „nová verze“ appku obnoví, i když se právě zavírá panel', videl.join() === 'true,true', { videl });
+    }),
   ]];
   for (const d of davky) await Promise.all(d.map((f) => f()));
   const spatne = res.filter((r) => r.startsWith('FAIL'));

@@ -50,5 +50,5 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 | Life Rune | where the rune comes from is under a row with an arrow below the text; the name is a separate part under a line | ✅ | D 2026-12-27 (11), 2026-12-30 (6) |
 | Journal | readings and runes of the day in one list by date: stone, name, date, one sentence; a switch and the row ALL RUNES choose what is shown | ✅ | D 2026-12-26 (4), 2026-12-28 (6) · `2026-12-26-denik` |
 | notes | *What stayed with you* at a reading and at a rune of the day, looking back from the next day on | ✅ | D 2026-12-28 (7) |
-| voice | upright candle beside the text in the Collection and at the Rune of the Day, lying one in a reading and in the Journal | ✅ upright · ❓ the rest (T-34) | D 2026-12-28 (6) |
+| voice | upright candle beside the text in the Collection and at the Rune of the Day, lying one in a reading and in the Journal. The upright one never reaches below the last line of the text; the text may be longer than the candle | ✅ upright · ❓ the rest (T-34) | D 2026-12-28 (6), 2026-12-30 (11) |
 | tree of life | not in the app since 2026-12-26 | ✅ | D 2026-12-26 (1) |

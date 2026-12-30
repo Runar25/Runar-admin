@@ -72,9 +72,9 @@ function hloubkaSrovnej() {
 }
 // Tlačítko zpět telefonu (a prohlížeče) = ‹ BACK: v hloubce má historie o krok víc, návrat ten krok spotřebuje. Vrátí-li se člověk v appce,
 // krok navíc se uklidí sám; dokud úklid neproběhl (history.back je opožděný), nic dalšího se do historie nezapisuje.
-var _hist = { krok: false, uklid: null };
+var _hist = { krok: false, uklid: null, odchod: false };
 function _histSrovnej(h) {
-  if (_hist.uklid) return;
+  if (_hist.uklid || _hist.odchod) return;
   try {
     if (h && !_hist.krok) { history.pushState({ hloub: 1 }, ''); _hist.krok = true; }
     else if (!h && _hist.krok) {
@@ -91,6 +91,18 @@ window.addEventListener('popstate', function (e) {
   }
   hloubkaSrovnej();
 });
+
+// Appka se načítá znovu JEN tudy (2026-12-30): history.back() rozjeté načtení zruší. Zavřel-li se právě panel nebo okno, výzva „nová verze“
+// ani odhlášení pak stránku neobnovily. Napřed doběhne rozdělaný krok zpět a nový se už nezapíše.
+function nactiZnovu() {
+  if (_hist.odchod) return;
+  _hist.odchod = true;
+  var n = 0;
+  (function jdi() {
+    if (_hist.uklid && n++ < 14) { setTimeout(jdi, 50); return; }
+    window.location.reload();
+  })();
+}
 
 // ─── NABÍDKA ─────────────────────────────────────────────
 function _navOte() { return _navLista().classList.contains('nav-ote'); }
