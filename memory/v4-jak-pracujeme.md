@@ -17,3 +17,5 @@ Jak s ownerem stavíme V4 (H254, H258–H260, 2026-12-26/27); celé znění v ro
 
 **Why:** vytržené věty a míchání obsahu s formou ho vracely na začátek a rozhodoval o překonaném.
 **How to apply:** před každým návrhem textu V4 otevři cestu té části; připomínka k jednomu místu mění jen to místo.
+
+**Řádek karty k potvrzení:** anglický text dej hned pod číslo otázky, odsazený (aspoň 3 mezery), jinak ho `ano.py` k číslu nepřiřadí a owner musí potvrdit znovu (stalo se u otázky 150, 2026-12-30).
