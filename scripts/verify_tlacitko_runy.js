@@ -11,7 +11,8 @@ const RADEK = { rune: 'Fehu', text: 'Text of the day.', lang: 'en' };
 // vidět = zabírá místo a není neviditelné; __videl hlídá každý snímek od načtení (probliknutí)
 const HLIDAC = `window.__tl = function () { var e = document.getElementById('rod-btn'); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible'; };
  window.__videl = 0; (function f() { if (window.__tl()) window.__videl++; requestAnimationFrame(f); })();
- var __si = window.setInterval; window.setInterval = function (f, ms) { return __si(f, ms >= 30000 ? 150 : ms); };`;
+ var __si = window.__si || window.setInterval; window.__si = __si; window.setInterval = function (f, ms) { return __si(f, ms >= 30000 ? 150 : ms); };
+ if (!window.__f) { window.__f = window.fetch; window.fetch = function (u) { var a = arguments; return /rune_day/.test(String((u && u.url) || u)) ? new Promise(function (r) { setTimeout(r, 400); }).then(function () { return window.__f.apply(window, a); }) : window.__f.apply(window, a); }; }`;   // databáze odpoví za 0,4 s jako doopravdy; hned = probliknutí nebylo vidět (našel útok 2026-12-30)
 
 (async () => {
   const { situace, konec, sleep } = await spust(80);

@@ -53,7 +53,7 @@ function _rodZnam(tazeno) {
 function _rodTlacitko() {
   var el = document.getElementById('rod');
   if (!el) return;
-  if (!_rodVidet()) { _rodVid('rod', false); return; }
+  if (!_rodVidet()) return _rodVid('rod', false);
   var klic = _rodKlic();
   _rodVid('rod', _rodTazeno !== klic);
   el.style.visibility = _rodVi === klic ? '' : 'hidden';
