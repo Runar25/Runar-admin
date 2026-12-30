@@ -12,6 +12,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 import { SERVER_KLIC } from "../_shared/klic.ts";   // serverový klíč Supabase z jednoho místa (2026-11-01, krok 9 plánu)
 import { fetchQuota, saveQuota, EL_DOBITI_KREDITY, EL_TARIF_KREDITY, EL_KREDIT_USD } from "../_shared/voice_usage.ts";
 import { kredityHlasu, EL_VOICE_ID } from "../_shared/el_voice.ts";
+import { vsechny } from "../_shared/stranky.ts";   // databáze vydá nejvýš 1000 řádků na dotaz (2026-12-30: součty by od tisícího čtení stály)
 import { ADMIN_EMAILS } from "../_shared/admini.ts";   // seznam adminů na jednom místě (2026-10-22, DECISIONS 2026-10-22 (5))
 
 const cors = {
@@ -67,7 +68,9 @@ serve(async (req) => {
   let byModel: Record<string, { chars: number; credits: number; n: number }> = {};
   let logged = { chars: 0, credits: 0, n: 0 };
   try {
-    const { data: rows } = await sb.from("voice_usage").select("user_id, chars, model").gte("created_at", since.toISOString());
+    const { data: rows, error: rowsErr } = await vsechny((a, b) => sb.from("voice_usage").select("user_id, chars, model").gte("created_at", since.toISOString())
+      .order("created_at").order("id").range(a, b));
+    if (rowsErr) throw new Error(rowsErr.message);
     const ids = [...new Set((rows ?? []).map((r: any) => r.user_id).filter(Boolean))];
     const testers = new Set<string>();
     if (ids.length) {
@@ -127,8 +130,9 @@ serve(async (req) => {
       const ids = [...podleId.keys()];
       const TYP: Record<string, string> = { NORNS: "Norns", KRIZ: "Cross", HORSESHOE: "Horseshoe", YGGDRASIL: "Yggdrasil" };
       if (ids.length) {
-        const { data: rd } = await sb.from("readings").select("user_id, drawn_at, rune_name, usage, follow_up")
-          .gte("drawn_at", sinceDay + "T00:00:00Z").in("user_id", ids).limit(20000);
+        const { data: rd, error: rdErr } = await vsechny((a, b) => sb.from("readings").select("user_id, drawn_at, rune_name, usage, follow_up")
+          .gte("drawn_at", sinceDay + "T00:00:00Z").in("user_id", ids).order("drawn_at").order("id").range(a, b));
+        if (rdErr) throw new Error(rdErr.message);
         for (const r of (rd ?? []) as any[]) {
           const a = podleId.get(r.user_id); if (!a) continue;
           const typ = TYP[r.rune_name] || "Single";
@@ -140,8 +144,9 @@ serve(async (req) => {
             if (f && f.usage && f.usage.model) a.total.usage.push(f.usage);
           }
         }
-        const { data: vu } = await sb.from("voice_usage").select("user_id, created_at, chars, model")
-          .gte("created_at", sinceDay + "T00:00:00Z").in("user_id", ids).eq("source", "dynamic").limit(20000);
+        const { data: vu, error: vuErr } = await vsechny((a, b) => sb.from("voice_usage").select("user_id, created_at, chars, model")
+          .gte("created_at", sinceDay + "T00:00:00Z").in("user_id", ids).eq("source", "dynamic").order("created_at").order("id").range(a, b));
+        if (vuErr) throw new Error(vuErr.message);
         for (const v of (vu ?? []) as any[]) {
           const a = podleId.get(v.user_id); if (!a) continue;
           a.total.voices++; a.total.credits += kredityHlasu(v.model, v.chars);

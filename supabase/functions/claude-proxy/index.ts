@@ -303,14 +303,18 @@ type DeductPlan =
   | { kind: "none" };
 
 // Apply the deduction AFTER the model returned real text. Returns the remaining
-// credit balance for a paid reading (undefined otherwise).
+// credit balance for a paid reading (undefined otherwise; null = the deduction failed and the balance is unknown).
+// Selhaný odečet (2026-12-30): čtení je hotové a člověk ho dostane, ale provoz se to dozví (do té doby kredity a volné čtení mlčely) a appka
+// nedostane vymyšlený zůstatek (odečet s chybou vracel 0).
 // `ref` = klientske id cteni (journal.id, existuje uz PRED odectem) — jde do ledgeru
 // jako p_ref, at ma kazdy odecet sve cteni. `reason` odlisi reading/ask.
-async function applyDeduction(plan: DeductPlan, userId: string | null, reason: string, ref: string | null): Promise<number | undefined> {
+async function applyDeduction(plan: DeductPlan, userId: string | null, reason: string, ref: string | null): Promise<number | null | undefined> {
+  const selhal = (co: string, e: { message: string }) => { console.error("deduction failed (" + co + "):", e.message); logOps("model_error", { stage: "deduct", co }); };
   if (plan.kind === "paid" && userId) {
     let remaining = 0;
     for (let i = 0; i < plan.cost; i++) {
-      const { data } = await sb().rpc("use_credit", { p_user_id: userId, p_reason: reason, p_ref: ref });
+      const { data, error } = await sb().rpc("use_credit", { p_user_id: userId, p_reason: reason, p_ref: ref });
+      if (error) { selhal("credit", error); return null; }
       if (data === -1) break; // ran out mid-deduct (rare race) — reading already delivered
       remaining = data as number;
     }
@@ -325,15 +329,16 @@ async function applyDeduction(plan: DeductPlan, userId: string | null, reason: s
     const { error } = await sb().rpc("bump_month_units", {
       p_user_id: userId, p_cost: plan.cost, p_key: plan.mKey, p_reason: reason, p_ref: ref,
     });
-    if (error) console.error("monthly counter bump failed:", error.message);
+    if (error) selhal("month", error);
     return undefined;
   }
   if (plan.kind === "free" && userId) {
     // Tyz CAS jako drive, ale pres RPC — primy UPDATE z PostgREST neumi nastavit
     // duvod pro ledger trigger (set_config zije jen v transakci RPC). Soubeh = no-op.
-    await sb().rpc("use_free_balance", {
+    const { error } = await sb().rpc("use_free_balance", {
       p_user_id: userId, p_expected: plan.freeBalance, p_reason: reason, p_ref: ref,
     });
+    if (error) selhal("free", error);
   }
   return undefined;
 }
@@ -360,6 +365,13 @@ function composeReading(raw: string): string {
     } catch (_e) { /* not segmented JSON — fall through */ }
   }
   return String(raw);
+}
+
+// Useknutá nebo rozbitá odpověď (2026-12-30): začíná jako segmenty `[{`, ale nejde rozebrat. Do té doby šel člověku syrový JSON jako čtení a
+// zaplatil za něj. Bere se jako prázdná: po solu převezme záloha, po záloze se nic nestrhne.
+function rozbitaOdpoved(raw: string): boolean {
+  const s = String(raw).replace(/^\s*```(?:json)?\s*/i, "");
+  return /^\s*\[\s*\{/.test(s) && composeReading(raw) === String(raw);
 }
 
 // ── Durable journal write, idempotent — used by the live path AND the resave retry ──
@@ -525,18 +537,28 @@ serve(async (req: Request) => {
 
 
     if (authHeader) {
-      const { data: { user } } = await sb().auth.getUser(authHeader.replace("Bearer ", ""));
+      const { data: { user }, error: uErr } = await sb().auth.getUser(authHeader.replace("Bearer ", ""));
+      // Přihlašovací služba neodpověděla (bez stavu nebo 5xx) — člověk přihlášený je, jen to teď nejde ověřit (2026-12-30; dřív 401 „nepřihlášený“).
+      if (!user && uErr && !((uErr.status ?? 0) >= 400 && (uErr.status ?? 0) < 500)) {
+        console.error("auth unavailable:", uErr.message);
+        return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 503);
+      }
       if (user) {
         userId = user.id;
         if (user.email && ADMIN_EMAILS.includes(user.email.toLowerCase())) {
           userTier = "premium";
           isAdmin  = true;   // admin = premium; od 2026-10-11 se i počítá (75 jednotek, obnova) — výjimka jen pro nástroje, viz bezPocitani
         } else {
-          const { data: profile } = await sb()
+          const { data: profile, error: pErr } = await sb()
             .from("user_profiles")
             .select("tier, credits_balance")
             .eq("id", user.id)
             .maybeSingle();
+          // Profil nejde přečíst (2026-12-30): do té doby byl předplatitel na tu chvíli Rune Seeker bez kreditů a dostal „nemáš čtení“.
+          if (pErr) {
+            console.error("profile read failed:", pErr.message); logOps("model_error", { stage: "profile" });
+            return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 503);
+          }
           userTier       = profile?.tier           ?? "rune_seeker";
           creditsBalance = profile?.credits_balance ?? 0;
         }
@@ -549,6 +571,14 @@ serve(async (req: Request) => {
     // no live reading -> anonymous is rejected here before any Claude cost.
     if (!userId) return json({ error: "unauthorized" }, 401);
     kdo = userId;
+    // ── Rate limiting ── (hned po přihlášení; do 2026-12-30 až za skládáním promptu, které stojí výpočet a čtyři dotazy do databáze)
+    const rlKey = `claude:user:${userId}`;
+    const { data: allowed } = await sb().rpc("check_rate_limit", {
+      p_key: rlKey, p_window_seconds: 60, p_max_requests: 10,
+    });
+    if (!allowed) {
+      return json({ error: "rate_limited", message: "Too many requests. Please wait a moment." }, 429);
+    }
     // ── F3a (2026-11-02, owner „ok, pokračuj s F3a“): prompt skládá SERVER ze zápisu appky (`stin`), text od prohlížeče se nepoužije ──
     // Proč a co server od prohlížeče nebere (postava, korekce, engine, myšlenka ✦, cena, strop odpovědi): hlavička _shared/prompt_server.mjs.
     // Až po přihlášení — tarif rozhoduje o myšlence ✦ a skládání stojí CPU. Admin bez zápisu (shrine, gen_batch, evaly) jede dál na svém
@@ -601,15 +631,6 @@ serve(async (req: Request) => {
           }
         }
       }
-    }
-
-    // ── Rate limiting ──
-    const rlKey = `claude:user:${userId}`;
-    const { data: allowed } = await sb().rpc("check_rate_limit", {
-      p_key: rlKey, p_window_seconds: 60, p_max_requests: 10,
-    });
-    if (!allowed) {
-      return json({ error: "rate_limited", message: "Too many requests. Please wait a moment." }, 429);
     }
 
     // ── RESAVE: re-persist a reading/ask the client stashed locally when the DB was down.
@@ -915,11 +936,15 @@ serve(async (req: Request) => {
       } else {
         // ── Free balance reading (single rune only) — 1 at registration, no replenish (model B) ──
         if (userId) {
-          const { data: profile } = await sb()
+          const { data: profile, error: fErr } = await sb()
             .from("user_profiles")
             .select("free_balance")
             .eq("id", userId)
             .maybeSingle();
+          if (fErr) {   // jako u profilu výš: výpadek není „volné čtení je pryč“
+            console.error("free balance read failed:", fErr.message); logOps("model_error", { stage: "profile" });
+            return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 503);
+          }
 
           const freeBalance = profile?.free_balance ?? 0;
           if (freeBalance <= 0) {
@@ -956,6 +981,11 @@ serve(async (req: Request) => {
       const openaiKey = Deno.env.get("OPENAI_API_KEY");
       const sol = openaiKey ? await callSol(baseSystem, String(prompt ?? ""), cappedMaxTokens, openaiKey) : null;
       if (sol && !sol.text && sol.usage) await ucetModelu(userId, mode, SOL_MODEL, { ...sol.usage, ms: Date.now() - t0, empty: true });
+      if (sol?.text && rozbitaOdpoved(sol.text)) {
+        console.warn("sol: broken segments, " + sol.text.length + " characters");
+        if (sol.usage) await ucetModelu(userId, mode, SOL_MODEL, { ...sol.usage, ms: Date.now() - t0, broken: true });
+        sol.text = "";
+      }
       if (sol?.text) { text = sol.text; data = { model: SOL_MODEL, usage: sol.usage }; tries.push("sol"); }
       else { tries.push("sol:fail"); console.warn("sol unavailable — falling back to Claude"); logOps("model_fallback", { from: SOL_MODEL }); }
     }
@@ -1021,9 +1051,10 @@ serve(async (req: Request) => {
     // content[0].text by byl prázdný a čtení by skončilo chybou „empty“, přestože text přišel.
     text = (Array.isArray(data?.content) ? data.content : [])
       .filter((c: any) => c && c.type === "text").map((c: any) => c.text || "").join("");
-    if (!text) {
-      logOps("model_error", { stage: "empty", model: data?.model ?? null });
-      if (data?.usage) await ucetModelu(userId, mode, data?.model ?? null, { ...data.usage, ms: Date.now() - t0, empty: true });
+    const rozbita = !!text && rozbitaOdpoved(text);
+    if (!text || rozbita) {
+      logOps("model_error", { stage: rozbita ? "broken" : "empty", model: data?.model ?? null });
+      if (data?.usage) await ucetModelu(userId, mode, data?.model ?? null, { ...data.usage, ms: Date.now() - t0, ...(rozbita ? { broken: true } : { empty: true }) });
       return json({
         error:   "empty",
         message: "No reading came through — please try again.",
@@ -1168,7 +1199,7 @@ serve(async (req: Request) => {
       ...(isNameLore && nameLorePrev
         ? { name_lore_for: nameLorePrev.name, name_lore_count: nameLorePrev.count + 1, name_lore_saved: nameLoreSaved }
         : {}),
-      ...(deductPlan.kind === "paid"
+      ...(deductPlan.kind === "paid" && creditsRemaining !== null
         ? { credits_remaining: creditsRemaining ?? Math.max(0, creditsBalance - deductPlan.cost) }
         : {}),
     });

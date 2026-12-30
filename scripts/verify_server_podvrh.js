@@ -37,34 +37,39 @@ function nacti(profil) {
   prompt_state: [], credit_ledger: [], runar_corrections: [], ops_events: [], model_usage: [], voice_tickets: [], rune_day: [], reading_locks: [], gift_codes: [] };
 }
 function dotaz(tab) {
-  const f = []; let co = 'select', radek = null, jeden = false, odR = 0, poR = 1e9;
+  const f = []; let co = 'select', radek = null, jeden = false, odR = 0, poR = 1e9, kon = null;
+  const g = (r, k) => { const [a, b] = String(k).split('->>'); return b ? (r[a] || {})[b] : r[a]; };   // sloupec->>klíč
   const q = {
-    select: () => q, order: () => q, limit: () => q, gte: (k, v) => { f.push((r) => r[k] == null || String(r[k]) >= String(v)); return q; }, range: (a, b) => { odR = a; poR = b; return q; },
-    eq: (k, v) => { f.push((r) => r[k] === v); return q; },
+    select: () => q, order: () => q, limit: (n) => { poR = Math.min(poR, odR + n - 1); return q; }, gte: (k, v) => { f.push((r) => r[k] == null || String(r[k]) >= String(v)); return q; }, lte: (k, v) => { f.push((r) => String(r[k]) <= String(v)); return q; }, ilike: () => { f.push(() => false); return q; }, neq: (k, v) => { f.push((r) => r[k] !== v); return q; }, range: (a, b) => { odR = a; poR = b; return q; },
+    eq: (k, v) => { f.push((r) => g(r, k) === v); return q; },
     is: (k, v) => { f.push((r) => (r[k] ?? null) === v); return q; },
     in: (k, v) => { f.push((r) => v.includes(r[k])); return q; },
     not: (k, _o, v) => { f.push((r) => (r[k] ?? null) !== v); return q; },
     or: (vyraz) => {   // jen tvary, které funkce používají: sloupec.is.null, sloupec.eq.hodnota
+      if (/and\(/.test(vyraz)) { f.push(() => false); return q; }   // zprávy po lhůtě (ops-watch) — tady žádné nejsou
       const c = vyraz.split(',').map((x) => { const [k, o, ...v] = x.split('.'); const h = v.join('.');
         if (o === 'is' && h === 'null') return (r) => (r[k] ?? null) === null;
         if (o === 'eq') return (r) => (r[k] ?? null) !== null && String(r[k]) === h.replace(/^"|"$/g, '');
         throw new Error('falešná DB neumí or(' + x + ')'); });
       f.push((r) => c.some((g) => g(r))); return q; },
-    insert: (r) => { co = 'insert'; radek = r; return q; }, upsert: (r) => { co = 'insert'; radek = r; return q; },
+    insert: (r) => { co = 'insert'; radek = r; return q; }, upsert: (r, o) => { co = 'insert'; radek = r; kon = (o || {}).onConflict || null; return q; },
     update: (r) => { co = 'update'; radek = r; return q; }, delete: () => { co = 'delete'; return q; },
     maybeSingle: () => { jeden = true; return q; }, single: () => { jeden = true; return q; },
     then: (ok, ne) => {
       let v;
       try {
         if (!T[tab]) throw new Error('falešná DB nezná tabulku ' + tab);
+        if (vypadek[tab] && !--vypadek[tab]) return Promise.resolve({ data: null, error: { code: '', message: 'tajemstvi databaze' } }).then(ok, ne);   // n-tý dotaz na tabulku selže
+        if (kon && tab === 'ops_alert_state') { for (const x of [].concat(radek)) { T[tab] = T[tab].filter((y) => y[kon] !== x[kon]); T[tab].push(x); } return Promise.resolve({ data: null, error: null }).then(ok, ne); }
         const sedi = T[tab].filter((r) => f.every((g) => g(r)));
         let d = sedi, error = null;
         if (co === 'insert') { if (radek.id && T[tab].some((r) => r.id === radek.id)) { error = { code: '23505', message: 'duplicate' }; d = []; } else { d = [Object.assign({ id: radek.id || crypto.randomUUID() }, radek)]; T[tab].push(d[0]); } }
         if (co === 'update') sedi.forEach((r) => Object.assign(r, radek));
         if (co === 'delete') T[tab] = T[tab].filter((r) => !sedi.includes(r));
+        const pocet = sedi.length;
         if (co === 'select') d = d.slice(odR, Math.min(poR + 1, odR + 1000));   // jako PostgREST: nejvýš 1000 řádků, zbytek tiše chybí
         d = JSON.parse(JSON.stringify(d));
-        v = { data: error ? null : jeden ? (d[0] ?? null) : d, error };
+        v = { data: error ? null : jeden ? (d[0] ?? null) : d, error, count: pocet };
       } catch (e) { return Promise.reject(e).then(ok, ne); }
       return Promise.resolve(v).then(ok, ne);
     },
@@ -82,10 +87,10 @@ const RPC = {
     if (p.p_entry.id != null && (r.follow_up || []).some((e) => e.id === p.p_entry.id)) return 'duplicate'; r.follow_up = (r.follow_up || []).concat(p.p_entry); return 'appended'; },
   add_credits: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); (T.credit_ledger = T.credit_ledger || []).push({ id: 1, user_id: p.p_user_id, asset: 'credit', delta: p.p_amount, at: new Date().toISOString() }); return (r.credits_balance += p.p_amount); },
 };
-let audio = [];
-globalThis.__db = { storage: { from: () => ({ upload: async (c) => { audio.push(c); return { error: null }; }, createSignedUrl: async (c) => ({ data: { signedUrl: 'http://u/' + c } }) }) }, from: dotaz, rpc: async (j, p) => { if (!RPC[j]) throw new Error('falešná DB nezná funkci ' + j); return { data: RPC[j](p), error: null }; },
+let audio = [], vypadek = {}, rpcChyba = {}, rpcPresto = false;   // vypadek[tabulka] = kolikátý dotaz selže · rpcPresto = databáze to provedla, jen odpověď nedošla
+globalThis.__db = { storage: { from: () => ({ upload: async (c) => { audio.push(c); return { error: null }; }, createSignedUrl: async (c) => ({ data: { signedUrl: 'http://u/' + c } }) }) }, from: dotaz, rpc: async (j, p) => { if (!RPC[j]) throw new Error('falešná DB nezná funkci ' + j); if (rpcChyba[j]) { if (rpcPresto) RPC[j](p); return { data: null, error: rpcChyba[j] }; } return { data: RPC[j](p), error: null }; },
   auth: { getUser: async (t) => ({ data: { user: t === 'A' ? { id: A, email: 'a@zkouska.test' } : null }, error: null }) } };
-let solPrazdny = false, hlasStav = 200, hlasu = 0;
+let solPrazdny = false, solText = null, claudeText = null, hlasStav = 200, hlasu = 0;
 globalThis.fetch = async (url, o) => {
   if (String(url).includes('elevenlabs.io')) {
     if (String(url).includes('text-to-speech')) { hlasu++; return hlasStav === 200 ? new Response(JSON.stringify({ audio_base64: 'AAAA', alignment: null })) : new Response('tajny duvod dodavatele', { status: hlasStav }); }
@@ -93,8 +98,8 @@ globalThis.fetch = async (url, o) => {
   }
   await new Promise((ok2) => setTimeout(ok2, 15));   // model chvíli píše — souběžné požadavky se opravdu potkají
   const b = JSON.parse(o.body); model.push(JSON.stringify(b.messages));
-  if (String(url).includes('openai')) return new Response(JSON.stringify({ choices: [{ message: { content: solPrazdny ? '' : 'Odpověď modelu ' + model.length } }], usage: { total_tokens: 1 } }));
-  if (String(url).includes('anthropic')) return new Response(JSON.stringify({ model: 'claude-zkouska', content: [{ type: 'text', text: 'Záložní text' }], usage: { input_tokens: 1 } }));
+  if (String(url).includes('openai')) return new Response(JSON.stringify({ choices: [{ message: { content: solPrazdny ? '' : solText || 'Odpověď modelu ' + model.length } }], usage: { total_tokens: 1 } }));
+  if (String(url).includes('anthropic')) return new Response(JSON.stringify({ model: 'claude-zkouska', content: [{ type: 'text', text: claudeText || 'Záložní text' }], usage: { input_tokens: 1 } }));
   throw new Error('neočekávaná síť ' + url);
 };
 
@@ -241,6 +246,92 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   globalThis.fetch = sit;
   over('zpráva Rúnarovi bez e-mailu zůstane uložená, člověk dostane „ok“ a provoz upozornění; doručená nic nehlásí', line.join(' | ') === '200,true,1,1 | 200,true,1,1 | 200,true,1,0', line.join(' | '));
 
+  // (12) výpadek databáze není „nemáš čtení“ a selhaný odečet se nesmí tvářit jako nula (2026-12-30)
+  const pred = (min) => new Date(Date.now() - min * 60000).toISOString();
+  const pockej = () => new Promise((o2) => setTimeout(o2, 5));
+  nacti({ tier: 'premium' }); vypadek = { user_profiles: 1 }; r = await posli(proxy, P({ stin: cteni() })); vypadek = {}; await pockej();
+  over('výpadek čtení profilu: „zkus to za chvíli“, ne „nemáš čtení“', r.s === 503 && r.d.error === 'unavailable' && !model.length && T.ops_events.some((e) => e.detail.stage === 'profile'), r.s + ' ' + JSON.stringify(r.d));
+  nacti({}); vypadek = { user_profiles: 2 }; r = await posli(proxy, P({ stin: cteni() })); vypadek = {};
+  over('výpadek při čtení volného zůstatku: také 503', r.s === 503 && !model.length, r.s + ' ' + JSON.stringify(r.d));
+  const getUser = globalThis.__db.auth.getUser;
+  globalThis.__db.auth.getUser = async () => ({ data: { user: null }, error: { name: 'AuthRetryableFetchError', status: 0, message: 'fetch failed' } });
+  nacti({}); r = await posli(proxy, P({ stin: cteni() }));
+  globalThis.__db.auth.getUser = async () => ({ data: { user: null }, error: { status: 403, message: 'invalid JWT' } });
+  const r401 = await posli(proxy, P({ stin: cteni() })); globalThis.__db.auth.getUser = getUser;
+  over('nedostupné přihlášení je 503, neplatné 401', r.s === 503 && r401.s === 401 && !model.length, r.s + ', ' + r401.s);
+  for (const [jm, prof, fn] of [['kredit', { free_balance: 0, credits_balance: 3 }, 'use_credit'], ['volné čtení', {}, 'use_free_balance'], ['měsíční jednotka', { tier: 'standard' }, 'bump_month_units']]) {
+    nacti(prof); rpcChyba = { [fn]: { code: '57014', message: 'timeout' } };
+    r = await posli(proxy, P({ stin: cteni(), use_credit: fn === 'use_credit' })); rpcChyba = {}; await pockej();
+    over('selhaný odečet (' + jm + '): čtení přijde, provoz to ví, zůstatek si server nevymýšlí', r.s === 200 && r.d.credits_remaining === undefined && T.ops_events.some((e) => e.kind === 'model_error' && e.detail.stage === 'deduct'),
+      r.s + ', zůstatek ' + r.d.credits_remaining + ', události ' + JSON.stringify(T.ops_events.map((e) => e.detail.stage)));
+  }
+  nacti({ free_balance: 0, credits_balance: 3 }); r = await posli(proxy, P({ stin: cteni(), use_credit: true }));
+  over('povedený odečet vrátí skutečný zůstatek', r.s === 200 && r.d.credits_remaining === 2, r.s + ', ' + r.d.credits_remaining);
+
+  // (13) limit požadavků stojí hned za přihlášením: požadavek nad limit už prompt neskládá (stín se nezapíše)
+  nacti({ tier: 'premium' }); limity['claude:user:' + A] = 10; r = await posli(proxy, P({ stin: cteni() })); await pockej();
+  over('požadavek nad limit neskládá prompt', r.s === 429 && !T.ops_events.length && !model.length, r.s + ', událostí ' + T.ops_events.length);
+
+  // (14) useknutá odpověď ve tvaru segmentů: člověk nesmí dostat syrový JSON ani za něj zaplatit
+  const USEKNUTA = '[{"rune":"Fehu","text":"A gate stands op';
+  nacti({}); solText = USEKNUTA; r = await posli(proxy, P({ stin: cteni() }));
+  over('useknutá odpověď solu: čtení převezme záloha a účet obě volání má', r.s === 200 && r.d.text === 'Záložní text' && T.model_usage.length === 2 && T.model_usage[0].usage.broken === true, r.s + ' ' + String(r.d.text).slice(0, 60) + ', řádků ' + T.model_usage.length);
+  nacti({}); claudeText = USEKNUTA; r = await posli(proxy, P({ stin: cteni() })); await pockej();
+  over('useknutá i záloha: nic se nestrhne a nic se neukáže', r.s === 503 && !JSON.stringify(r.d).includes('gate stands') && T.user_profiles[0].free_balance === 1 && T.readings.length === 1, r.s + ', volných ' + T.user_profiles[0].free_balance);
+  claudeText = null; nacti({}); solText = '```json\n[{"rune":"Fehu","text":"A gate stands open."}]\n```'; r = await posli(proxy, P({ stin: cteni() })); solText = null;
+  over('celé segmenty v bloku kódu projdou', r.s === 200 && model.length === 1 && r.d.text.includes('A gate stands open.'), r.s + ', model ' + model.length + '×');
+
+  // (15) smazání účtu a administrace
+  await import(F('delete-account/index.ts')); const smaz = globalThis.__obsluha;
+  globalThis.__db.auth.admin = { signOut: async () => ({ error: null }) };
+  nacti({}); T.deletion_requests = []; T.push_subscriptions = [{ endpoint: 'e1', user_id: A }, { endpoint: 'e2', user_id: 'nekdo-jiny' }];
+  r = await posli(smaz, {});
+  over('žádost o smazání účtu hned vypne upozornění, cizí nechá', r.s === 200 && r.d.success && T.deletion_requests.length === 1 && T.push_subscriptions.map((x) => x.endpoint).join() === 'e2', r.s + ', odběrů ' + T.push_subscriptions.length);
+  nacti({}); T.push_subscriptions = []; T.deletion_requests = []; vypadek = { deletion_requests: 1 }; r = await posli(smaz, {}); vypadek = {};
+  over('selhaná žádost o smazání neprozradí text databáze', r.s === 500 && r.d.error === 'server_error', r.s + ' ' + JSON.stringify(r.d));
+  const { smazUcet } = await import(F('_shared/smaz_ucet.ts'));
+  nacti({}); T.allowed_emails = []; T.bug_reports = []; T.model_usage = [{ id: 1, user_id: A, reading_id: CTENI }, { id: 2, user_id: 'x', reading_id: 'jine' }];
+  const sbS = Object.assign({}, globalThis.__db, { storage: { from: () => ({ list: async () => ({ data: [], error: null }) }) }, auth: { admin: { deleteUser: async () => ({ error: null }) } } });
+  r = await smazUcet(sbS, A, null);
+  over('smazaný účet nenechá odkaz na čtení v účtu plateb, cizí řádek zůstane', r.ok && T.model_usage[0].reading_id === null && T.model_usage[1].reading_id === 'jine', JSON.stringify(T.model_usage));
+  await import(F('list-readings/index.ts')); const prehled = globalThis.__obsluha;
+  const admini = (await import(F('_shared/admini.ts'))).ADMIN_EMAILS;
+  globalThis.__db.auth.getUser = async () => ({ data: { user: { id: 'admin', email: admini[0] } }, error: null });
+  nacti({ analytics_opt_out: true }); T.bug_reports = []; T.readings.push({ id: 'd2', user_id: 'bez-profilu', rune_name: 'Uruz' }, { id: 'd3', user_id: 'svoluje', rune_name: 'Isa' }); T.user_profiles.push({ id: 'svoluje', name: 'B' });
+  r = await posli(prehled, {}); vypadek = { user_profiles: 1 }; const rp = await posli(prehled, {}); vypadek = {};
+  over('čtení člověka, který nesvolil (nebo nevíme), se v administraci neukáže ani při výpadku profilů', r.s === 200 && r.d.readings.map((x) => x.id).join() === 'd3' && rp.s === 500 && !rp.d.readings, r.s + ' ' + JSON.stringify((r.d.readings || []).map((x) => x.id)) + ', ' + rp.s);
+  await import(F('list-reports/index.ts')); const hlaseni = globalThis.__obsluha;
+  nacti({}); T.bug_reports = Array.from({ length: 409 }, (_x, i) => ({ id: 'h' + i, status: 'new' })); r = await posli(hlaseni, {});
+  over('seznam hlášení řekne, kolik jich je celkem', r.s === 200 && r.d.reports.length === 300 && r.d.total === 409, r.d.reports?.length + ' z ' + r.d.total);
+  await import(F('voice-usage/index.ts')); const spotreba = globalThis.__obsluha; ENV.ELEVENLABS_API_KEY = 'x';
+  nacti({ is_tester: true }); T.voice_quota_snapshots = []; T.allowed_emails = []; const dnesIso = new Date().toISOString();
+  T.voice_usage = Array.from({ length: 1300 }, (_x, i) => ({ id: i, user_id: A, chars: 10, model: 'eleven_v3', source: 'dynamic', created_at: dnesIso }));
+  T.readings = Array.from({ length: 1200 }, (_x, i) => ({ id: 'r' + i, user_id: A, rune_name: 'Fehu', drawn_at: dnesIso }));
+  globalThis.__db.auth.admin = { listUsers: async () => ({ data: { users: [{ id: A, email: 'a@zkouska.test' }] }, error: null }) };
+  r = await posli(spotreba, { accounts: true, since: dnesIso.slice(0, 10) });
+  const ucet = (r.d.accounts?.list || []).find((x) => x.email === 'a@zkouska.test');
+  over('spotřeba hlasu a čtení se sečte i za tisícím řádkem', r.s === 200 && r.d.logged.n === 1300 && ucet?.total.readings === 1200 && ucet?.total.voices === 1300, 'hlasů ' + r.d.logged?.n + ', účet ' + JSON.stringify(ucet?.total && { c: ucet.total.readings, h: ucet.total.voices }));
+  globalThis.__db.auth.getUser = getUser;
+
+  // (16) hlídač provozu: ranní souhrn pozná, že kontrola po 15 minutách stojí, a starý uložený stav nebere za dnešní
+  await import(F('ops-watch/index.ts')); const hlidac = globalThis.__obsluha; ENV.BREVO_API_KEY = 'x'; ENV.OPS_CRON_SECRET = 'cron';
+  const sit2 = globalThis.fetch; let posta = [];
+  globalThis.fetch = async (u, o) => String(u).includes('brevo') ? (posta.push(JSON.parse(o.body)), new Response('{}', { status: 201 })) : String(u).includes('therunekeeper.com/') && !String(u).includes('rdap') ? new Response('Rúnar') : /rdap/.test(String(u)) ? new Response('{}') : sit2(u, o);
+  RPC.ops_kvoty = () => null;
+  const ops = async (mode, tep, udal) => { nacti({}); posta = []; T.bug_reports = []; T.voice_usage = []; T.voice_quota_snapshots = []; T.readings = [];
+    T.ops_alert_state = [{ key: 'voice', state: 'ok', changed_at: dnesIso }].concat(tep ? [{ key: 'check', state: 'ok', changed_at: pred(tep) }] : []);
+    T.ops_events = [{ id: 0, kind: 'backup_ok', created_at: pred(60), detail: { bytes: 1 } }].concat(udal || []);
+    const o = await posli(hlidac, { mode }, { 'x-ops-secret': 'cron' }); return { o, text: posta.map((p) => p.subject + '\n' + p.textContent).join('\n') }; };
+  let s1 = await ops('digest', 10), s2 = await ops('digest', 180), s3 = await ops('digest', 0);
+  over('souhrn ohlásí stojící kontrolu, živou ani ještě nezapsanou ne', /15-minute check has not run since/.test(s2.text) && /PROBLEM/.test(s2.text) && s1.text && !/15-minute/.test(s1.text) && !/15-minute/.test(s3.text), JSON.stringify([s1.o, s2.text.slice(0, 200), s3.o]).slice(0, 400));
+  s1 = await ops('digest', 10, [1, 2, 3].map((i) => ({ id: i, kind: 'voice_error', created_at: pred(5), detail: {} })));
+  over('souhrn hlásí poruchu, která právě trvá, i když uložený stav je „ok“', /Reading aloud is failing/.test(s1.text), s1.text.slice(0, 200));
+  s1 = await ops('check', 180);
+  over('kontrola po sobě nechá čas doběhnutí', Date.now() - Date.parse(T.ops_alert_state.find((x) => x.key === 'check').changed_at) < 60000, JSON.stringify(s1.o));
+  s1 = await ops('check', 10, [{ id: 1, kind: 'purge', created_at: pred(120), detail: { job: 'el_history', ok: false, error: 'not_found', req: 'r1', od: 1 } }, { id: 2, kind: 'purge', created_at: pred(30), detail: { job: 'el_history', ok: true, deleted: 1 } }]);
+  over('nesmazaný hlas u ElevenLabs drží stav otevřený, i když další mazání prošlo', T.ops_alert_state.some((x) => x.key === 'purge' && x.state === 'problem') && /1 recording still in the ElevenLabs history/.test(s1.text), JSON.stringify(T.ops_alert_state.filter((x) => x.key === 'purge')) + s1.text.slice(0, 200));
+  globalThis.fetch = sit2;
+
   // (4) hádání dárkových kódů s vymyšlenou adresou
   nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: null, used_at: null }]; let odmit = 0;
   for (let i = 0; i < 30; i++) if ((await posli(kod, { code: 'SPATNY' + i }, { 'x-forwarded-for': '10.0.0.' + i })).s === 429) odmit++;
@@ -250,7 +341,7 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   over('platný kód se uplatní', r.s === 200 && T.user_profiles[0].credits_balance === 5, r.s + ' ' + JSON.stringify(r.d));
   r = await posli(kod, { code: 'dobry' }, { 'x-forwarded-for': '10.0.0.1' });
   over('ztracená odpověď: druhý pokus řekne, že kredity přišly, a nic nepřidá', r.s === 200 && r.d.new_balance === 5 && T.user_profiles[0].credits_balance === 5, r.s + ' ' + JSON.stringify(r.d));
-  const pred = (min) => new Date(Date.now() - min * 60000).toISOString(), kd = () => posli(kod, { code: 'dobry' }, { 'x-forwarded-for': '10.0.0.1' });
+  const kd = () => posli(kod, { code: 'dobry' }, { 'x-forwarded-for': '10.0.0.1' });
   limity = {}; T.gift_codes[0].used_at = pred(60); T.credit_ledger[0].at = pred(60); r = await kd();
   over('kód podruhé neprojde', r.s === 409 && r.d.error === 'Code already used' && T.user_profiles[0].credits_balance === 5, r.s + ' ' + JSON.stringify(r.d));
   // funkce spadla mezi označením kódu a připsáním (2026-12-29): kód označený, v účetní knize nic
@@ -266,6 +357,18 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: null, used_at: null }]; const pc = RPC.add_credits; RPC.add_credits = () => { throw new Error('vnitrni tajemstvi'); };
   r = await kd(); RPC.add_credits = pc;
   over('pád při připsání: obecná hláška a záznam v provozu', r.s === 500 && !JSON.stringify(r.d).includes('tajemstvi') && T.ops_events.some((e) => e.kind === 'redeem_error'), r.s + ' ' + JSON.stringify(r.d));
+
+  // ztracené spojení při připsání (2026-12-30): kredity mohly přijít, takže kód se nesmí vrátit jako nepoužitý
+  nacti({}); limity = {}; T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: null, used_at: null }]; const pr2 = RPC.add_credits;
+  rpcChyba = { add_credits: { code: '', message: 'TypeError: fetch failed' } }; rpcPresto = true; r = await kd(); rpcChyba = {}; rpcPresto = false;
+  const poPadu = T.gift_codes[0].used_by; r = await kd();
+  over('ztracená odpověď databáze při připsání kredity nezdvojí', poPadu === A && r.s === 200 && T.user_profiles[0].credits_balance === 5 && RPC.add_credits === pr2, 'označen ' + poPadu + ', ' + r.s + ', zůstatek ' + T.user_profiles[0].credits_balance);
+  nacti({}); limity = {}; T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: null, used_at: null }];
+  rpcChyba = { add_credits: { code: '57014', message: 'canceled' } }; r = await kd(); rpcChyba = {}; const vracen = T.gift_codes[0].used_by; const rz = await kd();
+  over('odmítnuté připsání kód vrátí a druhý pokus projde', r.s === 500 && vracen === null && rz.s === 200 && T.user_profiles[0].credits_balance === 5, r.s + ', ' + rz.s + ', zůstatek ' + T.user_profiles[0].credits_balance);
+  // jiný kód stejné hodnoty připsaný později nesmí schovat ten, který nepřišel
+  nacti({}); limity = {}; T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: A, used_at: pred(30) }]; T.credit_ledger = [{ id: 1, user_id: A, asset: 'credit', delta: 5, at: pred(20) }]; r = await kd();
+  over('nepřipsaný kód se doplní, i když mezitím přišel jiný za stejnou částku', r.s === 200 && T.user_profiles[0].credits_balance === 5, r.s + ' ' + JSON.stringify(r.d));
 
   for (const c of chyby) console.log('FAIL  ' + c);
   console.log(chyby.length ? 'FAIL  podvržené požadavky: ' + chyby.length + ' z ' + (ok.length + chyby.length) + ' zkoušek neprošlo'

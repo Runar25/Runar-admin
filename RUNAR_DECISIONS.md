@@ -184,3 +184,13 @@
 - **Hranice:** ověřeno v prohlížeči počítače s falešným serverem, na telefonu ne.
 - **Nosič:** `scripts/verify_cesty_cteni.js` (14 situací, smoke ㊨), společný spodek `scripts/utils/appka_situace.js`, 13 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): žádný.
+
+## 2026-12-30 (3) — Server: výpadek není „nemáš čtení“, useknutá odpověď se neplatí a hlídač hlásí i sám sebe
+
+- **Rozhodl:** owner 2026-12-30 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Čtení a kredity:** když databáze na chvíli neodpověděla, předplatitel dostal „nemáš čtení“; teď „zkus to za chvíli“. Useknutou odpověď modelu (syrový JSON) převezme záloha, a není-li ani ta celá, nic se nestrhne. Selhaný odečet se hlásí provozu. Ztracená odpověď při připsání dárkového kódu ho už nevrátí jako nepoužitý (kredity by přišly dvakrát).
+- **Soukromí:** žádost o smazání účtu hned vypne upozornění na runu dne. Přehled čtení v administraci při výpadku neukáže čtení lidí, kteří s prohlížením nesouhlasili. Text hlasu, který se z ElevenLabs nesmazal, se zkouší a hlásí 30 dní (dřív 7 a úspěch u dalšího hlasu ho schoval).
+- **Provoz:** když přestane běžet kontrola po 15 minutách, řekne to ranní souhrn a stavy si spočítá sám. Součty hlasu a čtení v administraci jdou přes tisíc řádků.
+- **Hranice:** patnáctý hlas testera jde souběhem o jeden dva překročit (brzda kreditů platí dál). Přestane-li běžet celý plánovač, nepřijde ani souhrn; to pozná noční záloha na počítači.
+- **Nosič:** `scripts/verify_server_podvrh.js` (68 zkoušek na skutečném kódu), `scripts/verify_el_historie.js`, 19 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): žádný.

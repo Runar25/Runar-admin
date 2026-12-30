@@ -94,7 +94,7 @@ const rekni = (ok, co) => { if (!ok) fail++; console.log((ok ? 'OK    ' : 'FAIL 
   rekni(/const _rt = _rtNyni\(\);/.test(rd) && /function _rtNyni\(\) \{ return readerTexts\[lang\] \|\| readerTexts\[/.test(rd) && /reading_id: _rt\.id \|\| undefined,/.test(rd) && /ticket: _rt\.voice \? _rt\.voice\.ticket : undefined/.test(rd),
         'hlas ve čtení posílá reading_id i podpis čtení, které je NA OBRAZOVCE (po přepnutí jazyka jiné než poslední)');
   rekni((rd.match(/_voiceTicket = \(res && res\.voice\) \|\| null;/g) || []).length === 2 &&
-        (rd.match(/readerTexts\[lang\] = \{ short: [a-z]+, deep: '', id: _lastReadingId, voice: _voiceTicket \};/g) || []).length === 2,
+        (rd.match(/readerTexts\[lang\] = \{ short: [a-z]+, deep: '', id: _lastReadingId, voice: _voiceTicket(?: \}|, segs: )/g) || []).length === 2,   /* jedna runa nese od 2026-12-30 i segmenty a myšlenku */
         'single i výklad si id a podpis uloží k textu svého jazyka');
   const jr = cti('v2/runar-journal.js');
   rekni(/z\.den \? '' : _jHlas\(e\)/.test(jr) && /async function playReadingVoice\(\)/.test(jr), 'deník: hlas u každého čtení (single i výklad), u runy dne ne');

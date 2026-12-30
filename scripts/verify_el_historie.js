@@ -80,7 +80,7 @@ const nase = (t) => ({ history_item_id: 'NASE', request_id: 'r-nase', text: t })
   const { doklidHistorii } = await import(require('url').pathToFileURL(path.join(ROOT, 'supabase', 'functions', '_shared', 'el_history.ts')).href);
   const doklid = async (zaznamy, polozky, delOk = true, listOk = true) => {
     const zapsano = [], smazano = [];
-    const q = { select: () => q, eq: () => q, gte: () => q, order: async () => ({ data: zaznamy.map((d) => ({ detail: Object.assign({ job: 'el_history' }, d) })), error: null }),
+    const q = { select: () => q, eq: () => q, gte: () => q, order: () => q, range: async (a, b) => ({ data: zaznamy.map((d) => ({ detail: Object.assign({ job: 'el_history' }, d) })).slice(a, b + 1), error: null }),
       insert: async (r) => { zapsano.push(r.detail); return { error: null }; } };
     const cw = console.warn; console.warn = () => {};
     const v = await doklidHistorii({ from: () => q }, 'k', new Date(), async (u, o) => {
@@ -102,6 +102,12 @@ const nase = (t) => ({ history_item_id: 'NASE', request_id: 'r-nase', text: t })
   ok(!d.zapsano.length && d.v.zbyva === 1, 'mazání znovu selhalo: úspěch se nezapíše');
   d = await doklid([selhal], [], true, false);
   ok(!d.zapsano.length && d.v.zbyva === 1, 'výpis historie selhal: prázdno se nebere jako smazáno');
+  // 2026-12-30: první dotaz spadne → druhý hlas se přesto smaže
+  { let n = 0; const zap3 = [], q = { select: () => q, eq: () => q, gte: () => q, order: () => q, insert: async (r) => { zap3.push(r.detail); return { error: null }; },
+      range: async (a) => ({ data: a ? [] : [{ detail: selhal }, { detail: Object.assign({}, selhal, { req: 'r-druhy', od: 2000 }) }], error: null }) };
+    const cw = console.warn; console.warn = () => {};
+    const v = await doklidHistorii({ from: () => q }, 'k', new Date(), async () => { if (!n++) throw new Error('timeout'); return { ok: true, status: 200, json: async () => ({ history: [] }) }; });
+    console.warn = cw; ok(zap3.length === 1 && zap3[0].req === 'r-druhy' && v.zbyva === 1, 'spadlý dotaz u jednoho hlasu nezastaví doúklid dalších'); }
   // selhání z proxy musí nést, podle čeho ho ráno najít
   r = null; const zap = [];
   { const ctx2 = { console: { log() {}, warn() {}, error() {} }, setTimeout: (f) => f(), EL_VOICE_ID: 'VOICE', EL_API_KEY: 'k', AbortSignal: { timeout: () => undefined }, normalizuj: (s) => String(s ?? ''),

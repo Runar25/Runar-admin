@@ -21,6 +21,7 @@ export const PRAHY = {
   kvotaPozor: 0.5,              // kvóta (KVOTY) od 50 % = řádek v „Needs you“ (WATCH)
   kvotaProblem: 0.8,            // od 80 % = stav „quota“ problem → upozornění e-mailem (jen při změně)
   chybAppkyZaHodinu: 10,        // chyby JS u uživatelů (client-error) ≥ 10 za hodinu = skok → upozornění (DECISIONS 2026-10-22 (11))
+  kontrolaMaxHodin: 1,          // kontrola po 15 min: hodinu se neozvala = souhrn PROBLEM (upozornění nechodí, 2026-12-30)
   domenaPozorDni: 60,           // doména vyprší do 60 dní = řádek v souhrnu (WATCH)
   domenaProblemDni: 14,         // do 14 dní = souhrn PROBLEM
 };
@@ -310,7 +311,8 @@ export type Den = {
   chybModelu: number; zalohModelu: number; brzd: number; chybHlasu?: number;
   kredity: Kredity | null;
   zaloha: Zaloha;
-  otevrene: Record<string, Stav>;               // stav upozornění teď (ops_alert_state)
+  otevrene: Record<string, Stav>;               // stav upozornění teď (stavy(h))
+  kontrola?: string | null;                     // kdy naposledy doběhla kontrola po 15 min (ops_alert_state „check“); null = ještě nikdy
   mazani: Record<string, MazaniDen>;           // „purge“ za 24 h podle úlohy (+ poslední běh vůbec)
   vadyMazani: string[];                        // vadyMazani() z kontroly — do „Needs you“, když je stav purge problem
   behy?: Record<string, BehPosledni>;          // poslední běh úloh z BEHY (z kontroly)
@@ -325,6 +327,9 @@ export type Email = { subject: string; html: string; text: string; stav: string 
 
 export function souhrn(d: Den): Email {
   const potreba: string[] = [];
+  // Kontrola po 15 minutách se neozvala → okamžitá upozornění nechodí; ví to jen tenhle souhrn (2026-12-30).
+  const kontrolaStoji = !!d.kontrola && (Date.parse(d.do) - Date.parse(d.kontrola)) / 3.6e6 > PRAHY.kontrolaMaxHodin;
+  if (kontrolaStoji) potreba.push("The 15-minute check has not run since " + kdy(d.kontrola!) + " — instant alerts are off; check the ops-watch cron and its logs in Supabase.");
   for (const k of KLICE) if (d.otevrene[k] === "problem") potreba.push(POPIS[k].problem + " — " + POPIS[k].co
     + (k === "backup" ? zalohaVeta(d.zaloha) : k === "purge" ? (d.vadyMazani.join("; ") || "see the next check.")
       : k === "runs" ? ((d.vadyBehu ?? []).join("; ") || "see the next check.")
@@ -366,7 +371,7 @@ export function souhrn(d: Den): Email {
   if (d.bezCeny) potreba.push(d.bezCeny + " model call" + (d.bezCeny > 1 ? "s have" : " has") + " no price in MODEL_PRICES — cost below is incomplete.");
   // Jen když záloha ještě není hlášená jako problém — jinak by o ní stály dva řádky (souhrn 2026-10-15).
   if (!d.zaloha.posledniOk && d.otevrene.backup !== "problem") potreba.push("No database backup has reported yet — check the nightly backup task on the PC.");
-  const problem = KLICE.some((k) => d.otevrene[k] === "problem") || klicePozde || domenaPozde;
+  const problem = KLICE.some((k) => d.otevrene[k] === "problem") || klicePozde || domenaPozde || kontrolaStoji;
   const stav = problem ? "PROBLEM" : (potreba.length || d.chybModelu || d.zalohModelu || d.brzd || d.chybHlasu ? "WATCH" : "OK");
 
   const celkem = d.cenaModelu + d.cenaHlasu;

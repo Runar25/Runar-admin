@@ -12,7 +12,7 @@ import { vsechny } from "../_shared/stranky.ts";
 import { SERVER_KLIC } from "../_shared/klic.ts";   // serverový klíč Supabase z jednoho místa (2026-11-01, krok 9 plánu)
 import { fetchQuota, brzdaHlasu, EL_KREDIT_USD } from "../_shared/voice_usage.ts";
 import { kredityHlasu } from "../_shared/el_voice.ts";
-import { doklidHistorii } from "../_shared/el_history.ts";
+import { nesmazane, doklidHistorii } from "../_shared/el_history.ts";
 import { readingCostUsd } from "../_shared/ceny_modelu.ts";
 import { stavy, upozorneni, souhrn, vadyMazani, vadyBehu, KLICE, MAZANI, BEHY, DOMENY, DOSTUPNOST, stranaZije } from "../_shared/ops_souhrn.ts";
 import type { Stav, Hlidka, Den, Email, Zaloha, Kredity, MazaniPosledni, MazaniDen, BehPosledni } from "../_shared/ops_souhrn.ts";
@@ -78,6 +78,9 @@ async function mazaniPosledni(db: any): Promise<Record<string, MazaniPosledni>> 
     const r = data?.[0];
     o[job] = { kdy: r?.created_at ?? null, ok: r ? r.detail?.ok !== false : null, chyba: r?.detail?.error ? String(r.detail.error).slice(0, 80) : null };
   }));
+  // Hlasy, které v historii ElevenLabs zůstaly, drží stav otevřený, i když pozdější mazání prošla (2026-12-30).
+  const zbylo = (await nesmazane(db, new Date())).length;
+  if (zbylo && o.el_history) o.el_history = { ...o.el_history, ok: false, chyba: zbylo + " recording" + (zbylo > 1 ? "s" : "") + " still in the ElevenLabs history" };
   return o;
 }
 // Poslední záznam každé úlohy z BEHY (2026-10-18, owner: „cokoliv, co je třeba neviditelné, ale je dobré vidět, že to proběhlo“).
@@ -114,6 +117,14 @@ async function nactiStavy(db: any): Promise<Record<string, Stav>> {
   const o: Record<string, Stav> = {};
   for (const r of data ?? []) o[r.key] = r.state;
   return o;
+}
+
+// Kdy naposledy doběhla kontrola po 15 minutách (řádek „check“ v ops_alert_state). null = ještě se nezapsala.
+// deno-lint-ignore no-explicit-any
+async function kontrolaKdy(db: any): Promise<string | null> {
+  const { data, error } = await db.from("ops_alert_state").select("changed_at").eq("key", "check").maybeSingle();
+  if (error) throw new Error(error.message);
+  return data?.changed_at ?? null;
 }
 
 // deno-lint-ignore no-explicit-any
@@ -207,7 +218,7 @@ async function kvoty(db: any): Promise<Record<string, number | null>> {
 // deno-lint-ignore no-explicit-any
 async function den(db: any, ted: Date, h: Hlidka): Promise<Den> {
   const od = new Date(ted.getTime() - 864e5).toISOString();
-  const [rd, vu, br, chyb, zaloh, brzd, z, otevrene, raw, neprectena, pu, cekatele, mu, chybHlasu] = await Promise.all([
+  const [rd, vu, br, chyb, zaloh, brzd, z, kontrola, raw, neprectena, pu, cekatele, mu, chybHlasu] = await Promise.all([
     vsechny((a, b) => db.from("readings").select("area, follow_up").gte("drawn_at", od).order("drawn_at").order("id").range(a, b)),
     vsechny((a, b) => db.from("voice_usage").select("model, chars").gte("created_at", od).order("created_at").order("id").range(a, b)),
     db.from("bug_reports").select("type").gte("created_at", od),
@@ -215,7 +226,7 @@ async function den(db: any, ted: Date, h: Hlidka): Promise<Den> {
     udalosti(db, "model_fallback", od),
     pocet(db.from("voice_quota_snapshots").select("id", { count: "exact", head: true }).eq("source", "brake").gte("taken_at", od)),
     zaloha(db),
-    nactiStavy(db),
+    kontrolaKdy(db),
     fetchQuota(Deno.env.get("ELEVENLABS_API_KEY") ?? ""),
     // nepřečtená = stav new kdykoli (ne jen za 24 h) — do „Needs you“ (2026-10-14: souhrn hlásil i uzavřené hlášení)
     // 2026-10-15: bez zpráv čtenářů („Send Rúnar a line“, typ message) — na ty owner odpovídá v Gmailu, CODE je nenačítá
@@ -272,7 +283,9 @@ async function den(db: any, ted: Date, h: Hlidka): Promise<Den> {
   return {
     od, do: ted.toISOString(), cteni: (rd.data ?? []).length, spready, asky, modely, cenaModelu: cena, bezCeny,
     hlasy: (vu.data ?? []).length, znakyHlasu: znaky, cenaHlasu: kredity * EL_KREDIT_USD, hlaseni, neprectena, ulozeno,
-    chybModelu: chyb, zalohModelu: zaloh, brzd, chybHlasu, kredity: kr, zaloha: z, otevrene,
+    chybModelu: chyb, zalohModelu: zaloh, brzd, chybHlasu, kredity: kr, zaloha: z,
+    // Stavy spočítané teď, ne uložené (2026-12-30): uložené mění jen kontrola po 15 minutách, a když přestane běžet, zůstaly by navždy „ok“.
+    otevrene: stavy(h), kontrola,
     mazani, vadyMazani: vadyMazani(h, stavy(h).backup), behy: h.behy, vadyBehu: vadyBehu(h), cekatele, kvoty: h.kvoty,
     chybyAppky: await chybyAppky(db, od), ...(await domenyStav(db)),
   };
@@ -307,6 +320,11 @@ serve(async (req) => {
         const { error } = await db.from("ops_alert_state").upsert(zmenene, { onConflict: "key" });
         if (error) throw new Error(error.message);
       }
+    }
+    // Tep: kontrola doběhla (a když bylo co poslat, e-mail odešel). Ranní souhrn podle něj pozná, že upozornění přestala chodit (2026-12-30).
+    if (!mail || poslano) {
+      const { error } = await db.from("ops_alert_state").upsert({ key: "check", state: "ok", changed_at: ted.toISOString() }, { onConflict: "key" });
+      if (error) console.error("ops-watch heartbeat failed:", error.message);
     }
     if (mail && poslano) await db.from("ops_events").insert({ kind: "alert_sent", detail: { subject: mail.subject } });
     return json({ ok: true, mode, stavy: nyni, poslano });

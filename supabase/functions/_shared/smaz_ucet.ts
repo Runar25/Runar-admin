@@ -41,6 +41,10 @@ export async function smazUcet(sb: any, id: string, email: string | null): Promi
     if (soubory.length < 100) break;
   }
 
+  // Účet plateb za model přežije bez člověka (user_id vynuluje databáze) — ať nezůstane ani odkaz na smazané čtení (2026-12-30).
+  const { error: muErr } = await sb.from("model_usage").update({ reading_id: null }).eq("user_id", id);
+  if (muErr) return { ok: false, chyba: "Failed to clear reading links in model usage: " + muErr.message };
+
   const { error: deleteErr } = await sb.auth.admin.deleteUser(id);
   if (deleteErr) return { ok: false, chyba: "Failed to delete account: " + deleteErr.message };
   return { ok: true };

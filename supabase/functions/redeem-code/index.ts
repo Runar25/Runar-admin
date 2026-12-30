@@ -33,14 +33,15 @@ async function kodChyba(stage: string): Promise<void> {
 // ztratila (kredity přišly, člověk to nevěděl) nebo funkce spadla mezi označením kódu a připsáním (kredity nepřišly nikdy).
 // Rozhoduje účetní kniha (credit_ledger, píše ji trigger): připsáno → do OPAKOVANI_MS táž odpověď jako napoprvé, potom „už použitý“;
 // nepřipsáno → připsat teď. Před tím CAS na used_at: ze dvou souběžných pokusů projde jeden. Na kódy starší než kniha se nesahá, a dokud
-// první pokus může ještě běžet (BEH_MS), nic se nepřipisuje.
+// první pokus může ještě běžet (BEH_MS), nic se nepřipisuje. Hledá se jen připsání do BEH_MS po označení (2026-12-30): pozdější připsání stejné
+// částky patří jinému kódu a nepřipsaný kód by se kvůli němu tvářil jako vyřízený.
 const KNIHA_OD = Date.parse("2026-07-20T00:00:00Z"), OPAKOVANI_MS = 15 * 60000, BEH_MS = 60000;
 // deno-lint-ignore no-explicit-any
 async function mujKod(gift: any, userId: string): Promise<"credited" | "credit_now" | "running" | "used"> {
   const kdy = Date.parse(gift.used_at ?? "");
   if (gift.used_by !== userId || !(kdy > KNIHA_OD)) return "used";
   const { data, error } = await sb().from("credit_ledger").select("id").eq("user_id", userId).eq("asset", "credit").eq("delta", gift.credits)
-    .gte("at", new Date(kdy - 5000).toISOString()).limit(1);
+    .gte("at", new Date(kdy - 5000).toISOString()).lte("at", new Date(kdy + BEH_MS).toISOString()).limit(1);
   if (error) throw new Error("ledger: " + error.message);
   if (data?.length) return Date.now() - kdy < OPAKOVANI_MS ? "credited" : "used";
   if (Date.now() - kdy < BEH_MS) return "running";
@@ -123,6 +124,13 @@ serve(async (req) => {
       p_user_id: user.id,
       p_amount:  gift.credits,
     });
+    if (creditErr && !creditErr.code) {
+      // Bez kódu chyby databáze = spojení spadlo a nevíme, jestli se kredity připsaly (2026-12-30). Do té doby se kód vrátil jako nepoužitý a druhý
+      // pokus je připsal podruhé. Zůstane označený; další pokus po BEH_MS rozhodne podle účetní knihy (mujKod).
+      console.error("add_credits: no answer:", creditErr.message);
+      await kodChyba("credits_unknown");
+      return json({ error: "server_error" }, 503);
+    }
     if (creditErr) {
       // Kompenzace (2026-10-11, nález CODE-read kolo 2 / 9): kód se výš označil jako použitý a kredity se připisují až tady. Bez
       // vrácení by zaplacená karta propadla — kód spotřebovaný, kredity žádné a další pokus by četl „already used“. Vrací se jen

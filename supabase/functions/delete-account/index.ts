@@ -41,13 +41,17 @@ serve(async (req) => {
     // nové přihlášení, a to smazání zruší. Smaže až noční inactive-accounts přes _shared/smaz_ucet.ts (jediná cesta smazání).
     const ted = new Date();
     const { error: rqErr } = await sb.from("deletion_requests").upsert({ user_id: user.id, requested_at: ted.toISOString() });
-    if (rqErr) return json({ error: "Failed to record the request: " + rqErr.message }, 500);
+    if (rqErr) { console.error("delete-account: request failed: " + rqErr.message); return json({ error: "server_error" }, 500); }
+    // Upozornění na runu dne hned přestanou (2026-12-30): účet se maže až po ZADOST_DNI dnech a do té doby by na telefon chodila dál.
+    const { error: psErr } = await sb.from("push_subscriptions").delete().eq("user_id", user.id);
+    if (psErr) console.error("delete-account: push subscriptions not removed: " + psErr.message);   // žádost platí
     const { error: soErr } = await sb.auth.admin.signOut(authHeader.replace("Bearer ", ""), "global");
     if (soErr) console.error("delete-account: sign-out failed: " + soErr.message);   // žádost platí; appka se odhlásí sama
 
     return json({ success: true, delete_at: new Date(ted.getTime() + ZADOST_DNI * 86400000).toISOString() });
 
   } catch (e) {
-    return json({ error: (e as Error).message }, 500);
+    console.error("delete-account threw:", (e as Error)?.stack || (e as Error)?.message || e);   // text výjimky do logu, ne člověku (2026-12-30)
+    return json({ error: "server_error" }, 500);
   }
 });

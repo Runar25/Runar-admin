@@ -53,13 +53,13 @@ serve(async (req) => {
 
     // action === "list"
     let q = sb.from("bug_reports")
-      .select("id,tester,type,message,suggested_replacement,flagged_text,flagged_source,i18n_key,screen_context,locale,app_version,reported_at,synced_at,status")
+      .select("id,tester,type,message,suggested_replacement,flagged_text,flagged_source,i18n_key,screen_context,locale,app_version,reported_at,synced_at,status", { count: "exact" })
       .order("synced_at", { ascending: false })
       .limit(300);
     if (body.status && body.status !== "all") q = q.eq("status", body.status);
-    const { data, error } = await q;
+    const { data, error, count } = await q;
     if (error) return json({ error: error.message }, 500);
-    return json({ reports: data || [] });
+    return json({ reports: data || [], total: count ?? (data || []).length });   // seznam končí na 300; kolik jich je celkem, musí být vidět (2026-12-30)
 
   } catch (e) {
     return json({ error: (e as Error).message }, 500);

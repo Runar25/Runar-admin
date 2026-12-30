@@ -59,8 +59,10 @@ serve(async (req) => {
     const ids = [...new Set(rows.map((r: any) => r.user_id).filter(Boolean))];
     const who: Record<string, { name: string | null; tier: string | null; is_tester: boolean; opt_out: boolean }> = {};
     if (ids.length) {
-      const { data: profs } = await sb.from("user_profiles")
+      const { data: profs, error: pErr } = await sb.from("user_profiles")
         .select("id,name,tier,is_tester,analytics_opt_out").in("id", ids);
+      // Bez profilů nevíme, kdo si prohlížení čtení nepřeje (2026-12-30): do té doby výpadek ukázal i čtení odhlášených lidí.
+      if (pErr) return json({ error: "profiles: " + pErr.message }, 500);
       for (const p of (profs || [])) who[p.id] = {
         name: p.name ?? null, tier: p.tier ?? null,
         is_tester: !!p.is_tester, opt_out: !!p.analytics_opt_out,
@@ -69,7 +71,7 @@ serve(async (req) => {
     const testersOnly = body.testers_only === true;
     const enriched = rows
       // GDPR: never surface readings of users who opted out of quality analysis.
-      .filter((r: any) => !(who[r.user_id]?.opt_out))
+      .filter((r: any) => who[r.user_id] && !who[r.user_id].opt_out)   // bez profilu = neznámý souhlas, neukázat
       .filter((r: any) => !testersOnly || who[r.user_id]?.is_tester)
       .map((r: any) => ({
         ...r,

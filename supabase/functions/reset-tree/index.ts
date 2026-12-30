@@ -61,11 +61,12 @@ serve(async (req) => {
       tree_founded_at:     null,
       founding_reading_id: null,
     }).eq("id", user.id);
-    if (updErr) return json({ error: "reset failed: " + updErr.message }, 500);
+    if (updErr) { console.error("reset-tree failed:", updErr.message); return json({ error: "reset failed" }, 500); }
 
     return json({ success: true });
 
   } catch (e) {
-    return json({ error: (e as Error).message }, 500);
+    console.error("reset-tree threw:", (e as Error)?.stack || (e as Error)?.message || e);   // text výjimky do logu, ne člověku (2026-12-30)
+    return json({ error: "server_error" }, 500);
   }
 });
