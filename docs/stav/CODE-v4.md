@@ -9,7 +9,7 @@
 - **Ladit pisatele** (H293): lab jádro čtení §84–§90 (§89 audit pravidel, §90 úklid, §91 Gemini k řádkům). Čtení mokrého polena schválené celé (H318, H319, H321; heslo §14). Další vrstva: ✦ k němu. Před ukázáním vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil).
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
-- Po každém bloku a po zhuštění si sám projdi postup (owner 12-28).
+- Po každém bloku a po zhuštění si sám projdi postup (owner 12-28). Do toho patří i **karta rozhraní** `kostra/rozhrani-v4.md` a ownerovy zprávy v jiných sessions z toho dne: rozhodnutí, která tam padla, srovnat s kartami V4 a napřed dohledat, jestli už zapsaná nejsou (owner 2026-12-30).
 - **Náprava (H245):** `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; šest vět do CLAUDE.md až po týdnu (DECISIONS 2026-12-25 (1)). Krok 1 změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26` a předložit ownerovi. Měření z 20. 12. (oddíl 8.3, termín 27. 12.) neověřeno.
 - Karty: 74 řádků bez jeho slov je 🔶 (93e8993), 82 z jeho slov zůstává ✅.
 
@@ -19,12 +19,10 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost, do které si člověk dosadí své (4. věta).
 
 ## Otázky ownerovi
-- **V-158 až V-160** Tři řádky karty single k potvrzení (H315, H317, H318; 159 a 160 upravené po Gemini, lab §91). Po „ano“: zapsat do karty (sloučit s 🔶 řádky, strop 70), `ano.py --cislo N`.
-- **V-161** Platí zkrácený oddíl zákazů v hesle Kenaz (§11, lab §91)? Po „ano“: přepsat §11, nadpis ✅ s H.
 - **V-147** Zkoušet věty pod sférou čtyřmi otázkami (H313, lab §83)? Potom nové věty.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 - CODE-read své návrhy z 27. 12. stáhl (neprovádět); bod 5 Zrcadla v kartě je nepotvrzený.
 
 ## Zodpovězeno
-- V-1 až V-42, R-2 až R-48: registr H206–H246; 151 → H321, 156 → H329, 157 → H328; 154 → H322, 155 → H323; V-132 → H295, V-136 → H296; 137–144 → H299–H305.
+- V-1 až V-42, R-2 až R-48: registr H206–H246; 151 → H321, 156 → H329, 157 → H328; 154 → H322, 155 → H323; V-132 → H295, V-136 → H296; 137–144 → H299–H305; 158–161 → H334.
