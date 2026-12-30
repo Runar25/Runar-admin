@@ -673,7 +673,7 @@ input:autofill{filter:none;}
 
 /* ── PILLS ── */
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-.pill{padding:6px 14px;border:1px solid var(--border);background:transparent;font-family:'Literata',serif;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+.pill{padding:6px 14px;border:1px solid var(--border);background:transparent;font-family:'Literata',serif;color:var(--muted);text-align:left;cursor:pointer;transition:all 0.2s;}
 .pill:hover{border-color:var(--border2);color:var(--white);}
 .pill.on{border-color:var(--gold);color:var(--gold);background:var(--gold2);}
 .pills-locked{opacity:0.35;}
