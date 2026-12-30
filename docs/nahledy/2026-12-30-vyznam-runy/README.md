@@ -1,4 +1,4 @@
-# Význam runy: bez otazníku a všude stejně — návrh (čeká na W-26)
+# Význam runy: bez otazníku a všude stejně — vybráno 1 a jedna scéna všude (owner 2026-12-30, W-26: *„světlo po kameni, a všude stejně“*)
 
 Stránka `docs/nahledy/2026-12-30-vyznam-runy.html`, skládá ji `stranka.py` (telefon, styly a scéna z `docs/nahledy/2026-12-28-prostredi-v4/stranky.py`).
 Zadání: owner 2026-12-30 *„ten otaznik za jmenem runy nevypada dobre. musime to vymyslet jinak“* a *„prikliknuti na runy kde se zobrazi vyznamy runy by melo byt na zivotni rune
@@ -23,4 +23,9 @@ Zavírá se ťuknutím nebo ‹ BACK, který se objeví i tam, kde jinak není (
 
 **Původ životní runy:** místo „?“ u nadpisu řádek se šipkou pod textem; znění *Where this rune comes from* je nové, islandsky zatím ne.
 
-**Zkoušeno:** ťuknutí, zavření kamenem i ‹ BACK na všech osmi telefonech v prohlížeči na počítači. Ne na skutečném telefonu, bez islandštiny.
+**Výklad** je táž scéna, kterou owner vybral už 2026-12-29 (T-42) v `docs/nahledy/2026-12-28-prostredi-v4/README.md`; tady je jen přenesená.
+
+**Změřeno na všech 25 runách, EN i IS, na třech obrazovkách (150 měření):** kámen a slova jsou na střed (odchylka pod 4 px), slova nikde nepřetečou okraj obrazovky ani se nedotknou kamene.
+U čtyř run (Thurisaz, Sowilo, Laguz, Othila) je sloupec slov i s řádkovou mezerou o 3 až 6 px vyšší než kámen; při stavbě to pohlídat (owner: „text by nemel byt vetsi nez runa“).
+
+**Zkoušeno:** ťuknutí, zavření kamenem i ‹ BACK na všech osmi telefonech v prohlížeči na počítači. Ne na skutečném telefonu; islandsky jen významy run, ne nové řádky.
