@@ -54,7 +54,7 @@ __STYLV__
 .l2 .hal{position:absolute;left:50%;top:var(--hy);width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,60,.34),rgba(255,180,30,.13) 42%,rgba(255,170,0,.04) 68%,transparent)}
 .l2 .vt_{position:absolute;left:26px;right:26px;text-align:center;font:21px/1.5 Literata,serif;color:#F6F1E4;text-wrap:balance}.l2 .vt_ span{animation:nab 1.6s var(--od) both}.l2 .vt_ .d2{display:block;margin-top:18px}
 .l2 .pn_{position:absolute;left:26px;right:26px;bottom:34px;animation:nab 1.6s var(--od) both}.l2 .pn_ input{width:100%;background:none;border:0;border-bottom:1px solid #3a5a85;color:#E6E2D8;font:16px Literata,serif;padding:10px 0;outline:0;border-radius:0}.l2 .pn_ input:focus{border-color:#FFBF00}.l2 .pn_ input::placeholder{color:#8ba5c0;opacity:1}.l2 .pn_ p{margin-top:9px;font:13.5px Literata,serif;color:#8ba5c0;text-align:center}
-.l2.hned *{animation-delay:0s!important;animation-duration:.4s!important}.l2.hned .hal,.l2.hned .fl{animation-duration:10s!important}
+.l2.hned *{animation-delay:0s!important;animation-duration:.4s!important}.d1.hned .hal{animation-duration:10s!important}
 /* 1 dech světla: 4 s se rozlévá, 6 s ustupuje */
 .d1 .hal{width:460px;height:460px;margin:-230px 0 0 -230px;animation:dech 10s 1s ease-in-out infinite both}@keyframes dech{0%,100%{transform:scale(.55);opacity:.6}40%{transform:scale(1.12);opacity:1}}.d1 .pl_{position:absolute;left:50%;margin-left:-13px;top:calc(var(--hy) - 19px);animation:nab 1.4s both}
 /* 2 odstup: lucerna vystoupá, světlo se rozlije a místo, kde svítila, zůstane malé dole */
