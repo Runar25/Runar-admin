@@ -1,4 +1,4 @@
-# Výběr sféry, Zrcadlo, Lucerna 2 a deník — čtvrté kolo, čeká W-38 a W-39
+# Výběr sféry, Zrcadlo, Lucerna 2 a deník — páté kolo, čeká jen W-39
 
 Stránka `docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, skládá ji `stranka.py` (telefon a styly z náhledu `2026-12-30-vyznam-runy`). Co platí, drží karta `kostra/rozhrani-v4.md`.
 
@@ -24,6 +24,12 @@ Stránka `docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, skládá ji `stranka.p
 presunuje do horni pozice, mizi a meni se na svetelny prouzek. cca na sirku textu?“* · *„zrcadlo. ukaz mi zalozni hladina. jeste rozhodnu ktere pouzijeme.“*
 Proužek = linka u měsíců v deníku (`.j-month`), 264 px; lucerna je nahoře za 1,8 s, proužek celý za 2,4 s, první věta hned po něm. Hladina je beze změny z `2026-12-28-prostredi-v4`, vedle ní rub kamene;
 přepínač ukáže i Norns a The Cross. Končí také linkou nahoře, takže hladina a proužek by dvě různé obrazovky zakončily skoro stejně.
+
+**Páté kolo, owner 2026-12-30:** *„1. prouzek. nejlepsi.“* · *„2. zrcadlo. ty co padaji do vody jsi udelal znova a pritom uz je mame hotove. vidim ze runy nepadaji do vody jako obrazec spreadu ale vedle sebe. najdi tu predchozi verzy.“* ·
+*„3. stejny prouzek je i v zrcadle hladina a mel by byt i na podobne pozici.“*
+Lucerna 2 = proužek (verze 1 a 2 z náhledu pryč, jsou v historii `7a5bed1`). Hladina, kde kameny dopadnou do tvaru výkladu, je z `27a29c6` (2026-12-29 11:21); `stranka.py` si ji čte přímo z gitu. Pád v jedné řadě přišel až
+v `5e4ca3c` podle slov „runy byt viditelne od zacatku u spreadu v jedne linii a padat polameji“, proto je vedle i spojení obojího: od začátku v řadě, padají pomaleji, dopadnou do tvaru.
+Změřeno u všech pěti výkladů: linka hladiny i proužek Lucerny 2 leží 130 px od horního okraje telefonu a jsou široké 264 px; míst dopadu je 1, 3, 5, 7 a 9.
 
 **Z appky převzato, nic nového:** LET THE RUNES DECIDE (`.btn-random`, `random_btn`), plné zlaté tlačítko a jeho zamčená podoba (`.btn-full`, `.3`), ztlumení ostatních po výběru (`.vybrano`), světlo, které
 běží a zpomaluje (`drawRandomRune`, kratší, protože sféry jsou tři), cena (`spread_cost`), WHAT STAYED WITH YOU, *One line is enough.*, SAVE, řádky, záložky a výběr v deníku. Nová jsou jen slova OPEN THE READING.

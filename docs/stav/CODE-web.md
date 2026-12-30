@@ -29,8 +29,7 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 
-- **W-38** (2026-12-30) Lucerna 2: 3 proužek, 1 zůstane nahoře, nebo 2 odejde? (`docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, oddíl 3)
-- **W-39** (2026-12-30) Zrcadlo: rub kamene, nebo hladina? (tamtéž, oddíl 5)
+- **W-39** (2026-12-30) Zrcadlo: hladina dřívější, hladina z řady do tvaru, nebo rub kamene? (`docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, oddíl 5)
 
 ## Zodpovězeno
 - (2026-12-30) W-36 a W-37 „ano“; W-34 prázdná runa později; W-35 hlas: pevné texty ano, jinak napřed spočítat → spočítáno, `kostra/rozhrani-v4.md`, Missing 3.
