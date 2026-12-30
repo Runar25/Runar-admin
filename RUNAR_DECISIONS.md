@@ -214,3 +214,13 @@
 - **Hranice:** zatím jen v náhledu, na telefonu nezkoušeno.
 - **Nosič:** žádný — zatím jen náhled `docs/nahledy/2026-12-30-vyznam-runy/stranka.py`; kontrola přijde se stavbou v appce.
 - Affected doc(s): `kostra/rozhrani-v4.md`, `kostra/rozhrani-v2.md`, `docs/stav/CODE-web.md`.
+
+## 2026-12-30 (6) — Význam runy postavený v dnešní appce
+
+- **Rozhodl:** owner 2026-12-30 (rozhodnutí, W-27): *„ano“* na stavbu už do dnešní appky; podoba podle (5).
+- **Co:** čtení, výklad, životní runa, runa dne a otevřený záznam deníku mají tutéž scénu; okno, řádek pod jménem i řádek pod tvarem skončily. Kámen je skutečné tlačítko, jde i klávesnicí. Původ životní runy je pod řádkem „Where this rune comes from“ pod textem, islandsky „Hvers vegna þessi rún?“ (doslovný překlad zněl cize).
+- **Co z toho plyne:** čtení jedné runy a jeho záznam v deníku mají kámen uprostřed a jméno pod ním jako ostatní obrazovky, jen menší; dřív stál malý kámen vedle jména.
+- **Slova se vejdou vždy:** změřeno 450× (25 run, EN i IS, šířky 320, 390 a 1200, nejmenší, běžné a největší „Aa“), nejmenší písmo 14 px.
+- **Hranice:** když hraje hlas výkladu, ťuknutí dál posouvá hlas a význam se neotevře. Světlo přejede po kameni desetkrát, pak přestane, ať nevybíjí telefon. Na skutečném telefonu nezkoušeno.
+- **Nosič:** `scripts/verify_vyznam_runy.js` (7 oddílů ve skutečném prohlížeči, smoke ㊪), 9 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`, `docs/projekt-mapa.md`.

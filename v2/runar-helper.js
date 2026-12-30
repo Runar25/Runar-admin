@@ -13,7 +13,7 @@
   }
   window.rozsvit = rozsvit;
 
-  // „Tap a rune for its meaning.“ (#runa-rada) jen do prvního ťuknutí na runu; ťuknutí zapíše runar-rune-popup.js
+  // Rada pod jménem runy (.runa-rada) a světlo po kameni (.lesk) jen do prvního ťuknutí na runu; ťuknutí zapíše runar-rune-popup.js
   function knowsRune() { try { if (localStorage.getItem("runar_rune_tapped") === "1") document.body.classList.add("knows-rune"); } catch (e) {} }
   if (document.body) knowsRune(); else document.addEventListener("DOMContentLoaded", knowsRune);
 })();

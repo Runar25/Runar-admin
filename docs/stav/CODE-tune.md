@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-45
+**Poslední číslo otázky:** T-46
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -13,7 +13,8 @@
 - **Údržba 2026-12** hotová (DECISIONS 2026-12-26 (6), `docs/udrzba/2026-12.md`), další do 2027-01-27. Opravy pro CLAUDE.md jsou ve zprávě.
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8), 2026-12-30 (1)): večerní vydání má tři záložní časy; po 30. 12. ověřit, že jedno z nich naběhlo.
-- **Kolo 4 hledání děr** (DECISIONS 2026-12-30 (1) až (4)): zbytek v BACKLOGu; po nasazení ops-watch se dívat na tep `check` v `ops_alert_state`.
+- **Kolo 4 hledání děr** (DECISIONS 2026-12-30 (1) až (4)): venku ve v1021 a na serveru; zbytek v BACKLOGu.
+- **Význam runy** (DECISIONS 2026-12-30 (6)): počkat, co owner řekne na telefonu.
 - **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004; po prvním novém hlasu zkontrolovat log `elevenlabs-proxy` („voice timing“). Selhání od 2026-12-29 (6) hlásí `ops_events` (`voice_error`, `client_error`).
 - **Prohlížeče kontrol** (owner 2026-12-27 „omez ty prohlizece hned“): fronta `scripts/utils/prohlizec_fronta.js`; selhání hlídačů teď hlásí stroj (DECISIONS 2026-12-28 (1)).
 
@@ -27,9 +28,9 @@
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
 - **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-45** (2026-12-30) Smazat nezašifrovaný zbytek zálohy z 29. 12. (`%TEMP%\runar-zaloha-tfL46f`)?
+- **T-46** (2026-12-30) Držet tvar výkladu nahoře jen za hlasu? Dnes drží vždy, u devíti run půl obrazovky.
 
 ## Zodpovězeno
 - (2026-12-29) T-43 „ano“ (jen ke čtení, DECISIONS 2026-12-29 (5)); T-42 „vypada to dobre“; T-39 rub kamene, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3), (4)).
-- (2026-12-29) T-37: „je dobra. pouzijem“ → postavené; T-38: „sql hotovo.“ → ověřené.
 - (2026-12-28) T-36: „kolekce 3. nejlepsi!“ a T-35: „10. chtel jsem ke cteni.“ → postavené (DECISIONS 2026-12-28 (7)).
 

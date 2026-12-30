@@ -33,7 +33,7 @@ runar-reporter.js — in-app hlášení od testerů (bug_reports) · jen reader
 runar-adresa.js — stará adresa (GitHub Pages) → app.therunekeeper.com · první skript všech stránek
 runar-client-errors.js — chyby JS u uživatelů → edge fn client-error (ops_events client_error) · jen reader, hned po configu
 runar-verze.js — verze běžícího kódu pro hlášení (GENEROVANÉ hooks/pre-commit.py při bumpu sw.js, needitovat) · jen reader
-runar-rune-popup.js — ťuknutí na glyf runy ve čtení → popup se jménem a významem · jen reader
+runar-rune-popup.js — ťuknutí na kámen → kámen vystoupí a jeho slova stojí vedle něj; čtení, výklad, životní runa, runa dne, deník · jen reader
 runar-svicka.js — JEDINÝ přehrávač hlasu (svíčka = posuvník): čtení a deník naležato, runa dne, Kolekce, návod a rituál svisle · jen reader
 runar-helper.js — `rozsvit` (rámeček tlačítka svítí) a paměť, že člověk už na runu ťukl · jen reader
 runar-pohyb.js — řádek se šipkou, ‹ BACK a tlačítko zpět telefonu, nabídka obrazovek, posun do stran, „Aa“ (velikost textu) · jen reader

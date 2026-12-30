@@ -1,7 +1,7 @@
 // appka_situace.js — skutečná appka v prohlížeči s vymyšlenou relací a podvrženou databází (nic neodejde ven). Spodek kontrol
 // verify_odchod_uctu.js, verify_cesty_cteni.js a verify_administrace.js; vyňato 2026-12-30, aby druhá kontrola nebyla kopií první (§18).
 //   const { situace, konec, UID, UCET, relace, b64, sleep, ref } = await spust(75);   // strop v sekundách
-//   const s = await situace({ ulozena: 3600, profil: { tier: 'rune_seeker' } });   s.ev(kód) · s.az(podmínka, ms) · s.volani
+//   const s = await situace({ ulozena: 3600, profil: { tier: 'rune_seeker' } });   s.ev(kód) · s.az(podmínka, ms) · s.volani · s.c(příkaz prohlížeče)
 // Jiná stránka: stranka: '/runar-shrine.html', email, hotovo: 'podmínka'. odpoved(url, metoda, telo) smí vrátit { kod, telo } a přebije
 // podvrženou databázi. Stránky dostávají stejná pravidla obsahu (CSP) jako ostrá adresa, z hosting/_headers (2026-12-30: náhled hlasu tím neprošel).
 'use strict';
@@ -66,7 +66,7 @@ async function spust(strop) {
     const ev = async (e) => { const r = await c('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); return r.exceptionDetails ? { EXC: r.exceptionDetails.exception && r.exceptionDetails.exception.description } : r.result && r.result.value; };
     const az = async (e, ms) => { for (let i = 0; i < ms / 100; i++) { if ((await ev(`(() => { try { return !!(${e}); } catch (x) { return false; } })()`)) === true) return true; await sleep(100); } return false; };
     await az(hotovo || `startHotov && currentUser && ${token503 ? 'true' : 'profileLoaded && priznakyNacteny'}`, 15000);
-    return { ev, az, volani };
+    return { ev, az, volani, c };
   }
   const KLIC = `localStorage.getItem('sb-${ref}-auth-token')`;
   return { situace, konec, UID, UCET, relace, b64, sleep, ref, KLIC };

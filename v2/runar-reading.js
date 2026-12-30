@@ -284,7 +284,7 @@ function _castLineHtml(cast) {
 // kterou hlas čte, pod tvarem stojí její místo (SPREAD_CONFIG positions) a její text se zlatí. Klepnutí na kámen hlas posune k té runě.
 // Kde hlas v textu je: od 2026-12-19 (owner „ano, zapni ukládání časů“) podle ČASŮ SLOV, které vrací elevenlabs-proxy (casy,
 // _shared/voice_casy.ts); do té doby ODHAD z délky textu (lab docs/eval/2026-12-19-casy-hlasu/: o 0,4–1,0 s napřed). Odhad zůstává
-// pro hlas bez časů (starší nahrávka, slova hlasu nesedla na čtení). Klepnutí na runu bez hlasu dál zlatí text a otevře význam (runar-rune-popup.js).
+// pro hlas bez časů (starší nahrávka, slova hlasu nesedla na čtení). Klepnutí na runu bez hlasu zlatí text a ukáže význam (runar-rune-popup.js).
 var _VT_POZICE = { norns: 'norns', kriz: 'cross', horseshoe: 'horseshoe', yggdrasil: 'yggdrasil' };
 function _vtRezim() {
   if (!_hdr || _hdr.single) return null;
@@ -294,11 +294,11 @@ function _vtRezim() {
 function _vtHtml(runy) {
   var m = _vtRezim();
   if (!m) return runy.join('<span class="rlbl-sep">·</span>');
-  return '<span class="vt vt-' + m + '">' + runy.map(function (g, i) { return '<span class="vt-p vt-p' + (i + 1) + '">' + g + '</span>'; }).join('')
-    + '</span><span class="vt-misto" aria-live="polite"></span>';
+  return vyzHtml('<span class="vt vt-' + m + '">' + runy.map(function (g, i) { return '<span class="vt-p vt-p' + (i + 1) + '">' + g + '</span>'; }).join('')
+    + '</span>', true) + '<span class="vt-misto" aria-live="polite"></span>';
 }
-function _vtMisto(i) {
-  var m = _vtRezim(), c = m && typeof SPREAD_CONFIG !== 'undefined' ? SPREAD_CONFIG[_VT_POZICE[m]] : null;
+function _vtMisto(i, rezim) {   // rezim jen v deníku, kde výklad není na obrazovce čtení
+  var m = rezim || _vtRezim(), c = m && typeof SPREAD_CONFIG !== 'undefined' ? SPREAD_CONFIG[_VT_POZICE[m]] : null;
   var p = c && c.positions ? (c.positions[lang] || c.positions.en || []) : [];
   return p[i] ? (i + 1) + ' · ' + p[i] : '';
 }
@@ -340,7 +340,7 @@ function _vtKrok() {
   var a = document.getElementById('cap-a');
   if (!a || !_vtRezim() || !a.duration || !isFinite(a.duration)) return;
   var lbl = document.getElementById(_hdr.lblId);
-  if (lbl) lbl.classList.add('vt-hraje');
+  if (lbl && !lbl.classList.contains('vt-hraje')) { if (lbl.querySelector('.vyz-ote')) vyznamZavri(); lbl.classList.add('vt-hraje'); }
   if (a.paused) return;
   var z = _vtZacatky(), f = a.currentTime / a.duration, i = -1;
   for (var k = 0; k < z.length; k++) if (f >= z[k]) i = k;
@@ -393,18 +393,17 @@ function _paintReadingHeader() {
   var el = document.getElementById(_hdr.lblId);
   if (!el) return;
   var runy = _hdr.runes.map(function (r, i) {
-    return '<span class="rlbl-glyph" data-rune="' + rn(r) + '" data-kw="' + rk(r) + '" data-seg="' + i + '">' + runeSvg(r, { frame: true, cls: 'rlbl-stone' }) + '</span>';
+    return runaKamenHtml(r, { cls: 'rlbl-stone', seg: i, misto: _hdr.single ? '' : _vtMisto(i) });
   });
   // Návštěvník čtení nedostane — po tahu má u runy aspoň popis jejího tvaru ze Safn rúna (KUKY 2026-10-10: „můžeme pro visitora po
   // tažení runy bez textu přidat vedle runy text popisu tvaru runy, co máme v rune collection“). Text = UI_TEXT.coll_shape (jedno
   // místo, §20), vzhled = .coll-detail-shape. Kreslí se tady, ne v _showVisitorJoin, aby po přepnutí jazyka přišel v novém (§14).
   var _tv = (_hdr.single && !currentUser) ? t('coll_shape') : null;
   var tvar = (_tv && typeof _tv === 'object' && _tv[_hdr.runes[0].n]) || '';
+  // Jedna runa má od 2026-12-30 hlavičku jako Life Rune a runa dne, jen s menším kamenem (DECISIONS 2026-12-30 (5)); tvar pro návštěvníka stojí
+  // pod ní jako v Kolekci.
   el.innerHTML = _hdr.single
-    ? (tvar
-        ? '<span class="rlbl-s-tvarem">' + runy[0] + '<span class="rlbl-tvar-sl"><span class="rlbl-name">' + rn(_hdr.runes[0]).toUpperCase()
-          + '</span><span class="rlbl-tvar">' + escapeHtml(tvar) + '</span></span></span>'
-        : runy[0] + '<span class="rlbl-name">' + rn(_hdr.runes[0]).toUpperCase() + '</span>') + _castLineHtml(_hdr.cast)
+    ? '<div class="runa-tema runa-tema-m">' + runaTemaHtml(_hdr.runes[0]) + '</div>' + (tvar ? '<p class="rlbl-tvar">' + escapeHtml(tvar) + '</p>' : '') + _castLineHtml(_hdr.cast)
     : _vtHtml(runy) + _castLineHtml(_hdr.cast);
   el.classList.toggle('vt-lepi', !_hdr.single && !!_vtRezim());   // varianta D (2026-12-19): tvar výkladu přilepený při hlasu
   el.classList.remove('vt-hraje');
@@ -1606,7 +1605,9 @@ async function generateVoice() {
     svickaHotovo('cap');   // svíčka se dotvoří a jiskra blikne (bez tvoření = jako dřív reset přehrávače)
     // název na zamčené obrazovce = nadpis čtení, který je vidět (jméno runy / výkladu), bez ozdob
     svickaNazev('cap', function () { var l = [].find.call(document.querySelectorAll('#reader-output .layer1-lbl'), function (e) { return e.offsetParent !== null; });
-      return l ? l.textContent.replace(/[✦~]/g, '').trim() : ''; },
+      if (!l) return '';
+      l = l.cloneNode(true); l.querySelectorAll('.vyz,.vyz-pod,.vt-misto,.runa-rada,.rlbl-tvar').forEach(function (x) { x.remove(); });   // jen jméno a volby, ne slova a rady
+      return Array.prototype.map.call(l.querySelectorAll('.tema-jmeno,.rlbl-cast'), function (x) { return x.textContent; }).join(' · ') || l.textContent.replace(/[✦~]/g, '').trim(); },
       function () { return (_lastDrawn || []).filter(Boolean); });   // runy na zamčené obrazovce: jedna runa i všechny runy výkladu
     document.getElementById('audio-player').classList.add('visible');
     btn.textContent = t('voice_btn_done');

@@ -301,8 +301,13 @@ function _jKresliOtevreny(prazdno) {
 function _jOdstavce(txt) {
   return String(txt || '').split(/\n+/).map(function (p) { return p.trim(); }).filter(Boolean).map(function (p) { return '<p class="jcard-text">' + escapeHtml(p) + '</p>'; }).join('');
 }
-// Kámen s významem po ťuknutí (runar-rune-popup.js), jako ve čtení.
-function _jKamen(r) { return '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r)) + '" data-kw="' + escapeHtml(rk(r)) + '">' + runeSvg(r, { frame: true }) + '</span>'; }
+// Hlavička otevřeného záznamu: jedna runa jako ve čtení, výklad jako řada kamenů se jmény. Význam ukáže ťuknutí na kámen (runar-rune-popup.js).
+function _jHlava(z, jm) {
+  if (!z.vyklad) return z.runy[0] ? '<div class="runa-tema runa-tema-m">' + runaTemaHtml(z.runy[0]) + '</div>' : '<div class="j-name">' + jm + '</div>';
+  return '<div class="j-name">' + jm + '</div>' + (z.runy.length ? vyzHtml('<span class="j-runes">' + z.runy.map(function (r, i) {
+    return '<span class="jcard-srune">' + runaKamenHtml(r, { seg: i, misto: typeof _vtMisto === 'function' ? _vtMisto(i, z.vyklad.toLowerCase()) : '' }) + escapeHtml(rnSplit(r).name) + '</span>';
+  }).join('') + '</span>', true) : '<div class="j-runes">' + escapeHtml(z.e.short_text || '') + '</div>');
+}
 // Co člověk zadal, v jazyce appky (týž převod jako řádek nad čtením, _castIdx).
 function _jVolby(e, vyklad) {
   var u = { area: vyklad ? e.aol : e.area, seeking: e.seeking, intention: e.intention };
@@ -313,9 +318,7 @@ function _jZaznamHtml(z) {
   var e = z.e, volby = z.den ? '' : _jVolby(e, !!z.vyklad), jm = escapeHtml(_jJmeno(z));
   var h = '<div class="j-top"><span class="jcard-date">'
     + (z.den ? escapeHtml(t('rod_btn')) + ' · ' : '') + escapeHtml(datumUI(z.datum, lang)) + (volby ? ' · ' + volby : '') + _jJazyk(z) + '</span></div><div class="layer1">';
-  if (z.vyklad) h += '<div class="j-name">' + jm + '</div><div class="j-runes">' + (z.runy.length
-    ? z.runy.map(function (r) { return '<span class="jcard-srune">' + _jKamen(r) + escapeHtml(rnSplit(r).name) + '</span>'; }).join('') : escapeHtml(e.short_text || '')) + '</div>';
-  else h += '<div class="j-name">' + (z.runy[0] && typeof runeSvg === 'function' ? _jKamen(z.runy[0]) : '') + jm + '</div>';
+  h += _jHlava(z, jm);
   if (e.question) h += '<div class="ask-question">❝ ' + escapeHtml(e.question) + ' ❞</div>';
   h += _jOdstavce(z.text);
   if (!z.vyklad && e.deep_text) h += '<div class="flbl">' + escapeHtml(t('layer2_lbl')) + '</div>' + _jOdstavce(e.deep_text);

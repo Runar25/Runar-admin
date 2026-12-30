@@ -413,7 +413,11 @@ const UI_TEXT = {
     motto_mirror:       'The image is a mirror. What you seek, you find in it yourself.',
     motto_paths:        'Rúnar does not tell you what to do. He points to what is possible.',
     // Rada pod runou ve čtení a popisek noty (do 2026-12-27 bubliny „?“ v runar-helper.js) — report #2, KUKY 2026-09-21: zviditelnit glyf-tap a Ask ("veci ktere nejdou na prvni pohled videt").
-    helper_glyph:     'Tap a rune for its meaning.',   // 2026-12-27: řádek u runy ve čtení, jen do prvního ťuknutí na runu
+    helper_glyph:     'Tap a rune for its meaning.',   // výklad: pod kameny, jen do prvního ťuknutí na runu (runaRadaHtml)
+    helper_glyph_one: 'Tap the rune for its meaning.',   // 2026-12-30: jedna runa, řádek pod jménem
+    rune_all_hint:    'Tap the rune to see them all.',   // 2026-12-30: pod vystouplou runou výkladu
+    rune_meaning_aria: '{rune}: see its meaning',   // jméno tlačítka pro čtečku obrazovky
+    lr_origin_btn:    'Where this rune comes from',   // řádek se šipkou pod textem životní runy, rozbalí tree_lr_origin
     helper_player:      'Tap the note to listen. The candle burns down as Rúnar speaks. Tap the candle to move back or forward.',   // 2026-11-19 (fa9cb3e2)
     // Navod pod statickou runou (Kolekce), KUKY 2026-09-23. Radky = odstavce, poradi = hierarchie z RUNAR_DESIGN.
     // Kolekce (2026-09-23, z runar-app.js kvuli §10)
@@ -1021,7 +1025,11 @@ const UI_TEXT = {
     // sérðu það sem 53 · þú leitar að 759; Greynir čistý („finnur í spegli“ 0, „sérðu í honum“ 0 → proto „þar“).
     motto_mirror:       'Myndin er spegill. Þar sérðu það sem þú leitar að.',
     motto_paths:        'Rúnar segir þér ekki hvað þú átt að gera. Hann bendir á möguleika.',
-    helper_glyph:     'Snertu rún til að sjá merkingu hennar.',   // 2026-12-27: řádek u runy ve čtení, jen do prvního ťuknutí na runu
+    helper_glyph:     'Snertu rún til að sjá merkingu hennar.',   // výklad: pod kameny, jen do prvního ťuknutí na runu (runaRadaHtml)
+    helper_glyph_one: 'Snertu rúnina til að sjá merkingu hennar.',
+    rune_all_hint:    'Snertu rúnina til að sjá þær allar.',
+    rune_meaning_aria: '{rune}: sjá merkingu',
+    lr_origin_btn:    'Hvers vegna þessi rún?',
     helper_player:      'Snertu nótuna til að hlusta. Kertið brennur niður á meðan Rúnar talar. Snertu kertið til að fara aftur á bak eða áfram.',   // 2026-11-19: Greynir OK; til að hlusta 11 164, kertið brennur 38, brennur niður 40, fara aftur á 2 578, bak eða áfram 38
     coll_no_audio:      'Engin hljóðupptaka til.',
     coll_audio_missing: 'Hljóðskrá vantar.',

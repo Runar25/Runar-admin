@@ -502,7 +502,6 @@ body:has(#side-panel.open) #br-btn{display:none;}
    textu; nositel je vždy tlačítko s aria-expanded. Dvě podoby šipky: ::after a <span class="xp-plus"> tam, kde text plní JS. */
 .hint-tgl::after,.guide-lbl::after{content:"?";display:inline-block;margin-left:.6em;font-family:'Cinzel',serif;font-size:1.35em;line-height:1;color:inherit;}
 .hint-tgl[aria-expanded="true"]::after{content:none;}
-.tema-nad .hint-tgl[aria-expanded="true"]::after{content:"×";font-family:'Literata',serif;}   /* text je pod nadpisem, ne na místě „?“: křížek říká, že jde zavřít (W-18) */
 .hint-tgl[aria-expanded="true"]{white-space:nowrap;}
 .hint-veta{margin-left:.5em;font-family:'Literata',serif;font-size:var(--t);line-height:1;letter-spacing:0;text-transform:none;color:var(--muted);}
 .ask-lbl::after,#reader-card1-lbl::after,.xp-plus{content:"";display:inline-block;flex-shrink:0;width:12px;height:6px;margin-left:.75em;vertical-align:middle;position:relative;top:-1px;
@@ -513,7 +512,6 @@ body:has(#side-panel.open) #br-btn{display:none;}
 [role="button"][aria-expanded]:focus-visible{outline:1px solid var(--gold);outline-offset:3px;}
 [aria-expanded]{-webkit-tap-highlight-color:transparent;}   /* ťuknutí na rozbalovač „+“ nebliká celým řádkem (hlášení 0c56a131, 2026-11-19); klávesnici zůstává focus-visible */
 @media (prefers-reduced-motion:reduce){.ask-lbl::after,#reader-card1-lbl::after,.xp-plus{transition:none;}}
-#runa-rada{margin:0 0 12px;} .knows-rune #runa-rada{display:none;}
 .guide{margin-top:14px;}
 /* „Where to start“ (2026-10-11, DECISIONS (65)) — okno appky (.modal); zavření ho zmenší a zasune do „How a reading works“
    (transform z closeWhereToStart v runar-app.js), závoj zmizí a popisek se dvakrát rozzáří. Bez animací (prefers-reduced-motion) jen rozzáření. */
@@ -718,7 +716,6 @@ input:autofill{filter:none;}
 /* Frameless (bare-line) rune: height tracks the container font-size (~old glyph, slightly larger). */
 .rune-svg-fl{height:1.1em;width:auto;}
 /* Stone (framed) runes = drawn runes you hold: reading strip, spread slots, collection detail. */
-.rlbl-stone{width:34px;height:auto;vertical-align:middle;}   /* kámen vedle jména: čtení i deník stejně (2026-12-27) */
 .slot-stone{height:1.7em;width:auto;vertical-align:middle;}
 .cd-stone{width:clamp(60px,20vw,88px);height:auto;}
 .rlbl-glyph.seg-active .rune-svg{filter:drop-shadow(0 0 9px rgba(255,191,0,0.45));}
@@ -737,20 +734,16 @@ input:autofill{filter:none;}
 .layer1-lbl{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--muted);margin-bottom:10px;}
 /* Drawn rune(s) = the subject: prominent gold glyph. Shared by single (#layer1-lbl)
    + all spread labels (#sN-*-lbl, same .layer1-lbl class) -> one consistent size. */
-.rlbl-glyph{font-size:1.85rem;line-height:1;color:var(--gold);vertical-align:middle;cursor:pointer;transition:opacity 0.15s;}
-.rlbl-glyph:hover{opacity:0.72;}
-.rlbl-name{font-size:12.5px;letter-spacing:2px;color:var(--muted);margin-left:9px;vertical-align:middle;}
+.rlbl-glyph{position:relative;display:block;background:none;border:0;padding:0;font-size:1.85rem;line-height:1;color:var(--gold);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.rlbl-glyph::before{content:"";position:absolute;inset:-4px;}   /* plocha pro prst */
+.rlbl-glyph:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
 .rlbl-sep{font-size:1.4rem;color:var(--border);margin:0 6px;vertical-align:middle;}
 /* Volby čtení u tažené runy — oblast · hledání · záměr (KUKY 2026-09-23, report 2026-09-21).
    Tichý řádek vedle runy; na úzkém displeji pod ní. Barva textu = --muted (§5: --dim nikdy pro text). */
-.rlbl-cast{display:inline-block;margin-left:14px;letter-spacing:1px;color:var(--muted);vertical-align:middle;line-height:1.5;}
-/* Návštěvník po tahu: kámen vlevo, vpravo jméno runy a pod ním popis jejího tvaru ze Safn rúna (KUKY 2026-10-10). Popis má písmo,
-   velikost, řádkování i barvu jako .coll-detail-shape v kolekci (změřeno: Cormorant Garamond kurzíva 14,72 px, 1,85, --muted) —
-   pruh sám je Cinzel 0,65em s prostrkáním, proto se písmo nastavuje celé. */
-.rlbl-s-tvarem{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;}
-.rlbl-tvar-sl .rlbl-name{margin-left:0;}
-.rlbl-tvar{display:block;margin-top:6px;font-family:'Literata',serif;line-height:var(--read-line);letter-spacing:normal;color:var(--read);}
-@media(max-width:560px){.rlbl-cast{display:block;margin-left:0;margin-top:8px;}}
+.rlbl-cast{display:block;text-align:center;letter-spacing:1px;color:var(--muted);line-height:1.5;}
+/* Návštěvník po tahu: pod jménem runy popis jejího tvaru ze Safn rúna (KUKY 2026-10-10), písmem jako .coll-detail-shape v Kolekci; pruh sám je
+   Cinzel s prostrkáním, proto se písmo nastavuje celé. */
+.rlbl-tvar{margin:4px 0 12px;font-family:'Literata',serif;line-height:var(--read-line);letter-spacing:normal;color:var(--read);}
 /* Fáze B1 — tap a rune glyph -> its text-segment turns gold. Others unchanged (no dimming). */
 .rseg{transition:color 0.35s ease;}
 .rseg.on{color:var(--gold);}
@@ -797,18 +790,36 @@ input:autofill{filter:none;}
 .ask-teaser{color:var(--muted);text-align:center;margin-top:14px;}
 .ask-question{font-style:italic;color:var(--muted);margin:2px 0 15px;padding-left:13px;border-left:2px solid rgba(255,191,0,0.28);line-height:1.6;}
 .ask-answer{margin-top:16px;}
-/* Tap-a-glyph popup: rune name + meaning (esp. for spreads with no names) */
-.rune-pop{position:absolute;z-index:200;background:var(--panel);border:1px solid rgba(255,191,0,0.5);border-radius:0;padding:8px 12px;box-shadow:0 4px 18px rgba(0,0,0,0.55);text-align:center;max-width:230px;pointer-events:none;}
-.rune-pop-n{font-family:'Cinzel',serif;font-size:0.82em;letter-spacing:1.5px;color:#e6e9f0;display:block;}
-.rune-pop-kw{font-size:14px;color:#8bb8d8;display:block;margin-top:3px;}
-/* Meaning-tap (zivotni runa, 2026-09-14): zakladni .rune-pop ma pointer-events:none — klikaci je jen popup se stitky vyznamu */
-.rune-pop--tap{pointer-events:auto;}
-.rune-pop-kw-item{display:inline-block;margin:2px 3px;padding:1px 8px;border:1px solid rgba(139,184,216,0.35);border-radius:0;cursor:pointer;transition:border-color .15s,color .15s;}
-.rune-pop-kw-item:hover{border-color:var(--gold);color:var(--gold);}
-/* významy pod jménem velké runy po ťuknutí na kámen (2026-12-29); štítky mají výšku pro prst */
-.tema-vyznam{animation:temaVyznam .3s ease both;} .tema-vyznam .rune-pop-kw-item{margin:4px 3px;padding:6px 11px;}
-@keyframes temaVyznam{0%{opacity:0;}}
-@media (prefers-reduced-motion:reduce){.tema-vyznam,.vt-vyznam{animation:none;}}
+/* ── VÝZNAM RUNY (2026-12-30, DECISIONS 2026-12-30 (5); náhled docs/nahledy/2026-12-30-vyznam-runy.html) ──
+   .vyz = scéna kolem kamenů, .vyz-ote = jeden vystoupil, .vyz-on = který. Kam a jak velký, spočítá runar-rune-popup.js (--tx, --ty, --ts, --sx, výška). */
+.vyz{position:relative;display:flex;justify-content:center;align-items:flex-start;width:100%;transition:height .45s cubic-bezier(.3,0,.15,1);}
+.vyz .rlbl-glyph{transition:transform .45s cubic-bezier(.3,0,.15,1),opacity .35s;}
+.vyz-ote{cursor:pointer;}
+.vyz-ote .rlbl-glyph{opacity:0;pointer-events:none;}
+.vyz-ote .rlbl-glyph.vyz-on{opacity:1;pointer-events:auto;z-index:1;transform:translate(var(--tx),var(--ty)) scale(var(--ts));}
+.vyz-ote .rlbl-glyph.vyz-on .rune-svg,.vyz-ote .rlbl-glyph.vyz-on.seg-active .rune-svg{transform:none;filter:drop-shadow(0 0 calc(6px / var(--ts)) rgba(255,191,0,.5));}   /* záře stejná, ať kámen roste jakkoli */
+.vyz-mer,.vyz-mer .rlbl-glyph{transition:none!important;} .vyz-mer .rlbl-glyph{transform:none!important;}
+.vyz-slova{position:absolute;left:var(--sx,0);top:50%;transform:translateY(-50%);width:max-content;white-space:nowrap;text-align:left;pointer-events:none;
+  font-family:'Literata',serif;font-size:calc(var(--read-size) * .94);line-height:1.4;letter-spacing:normal;text-transform:none;color:var(--read);}
+.vyz-slovo{display:block;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;}
+.vyz-slovo > span{opacity:0;transition:opacity .15s;} .vyz-ote .vyz-slovo > span{opacity:1;transition:opacity .4s calc(var(--i) * 170ms + 380ms);}
+button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo{pointer-events:auto;} .vyz-slovo.on{color:var(--gold);}
+.vyz-slovo:focus-visible{outline:1px solid var(--gold);outline-offset:1px;}
+.vyz-pod{display:block;overflow:hidden;text-align:center;transition:height .45s cubic-bezier(.3,0,.15,1);} .vyz-pod > *{display:block;}
+.vyz-misto{margin-top:4px;color:var(--muted);letter-spacing:2px;} .vyz-pod .note{padding:6px 0;}
+/* řádek „Tap the rune…“ a světlo po kameni: jen do prvního ťuknutí (.knows-rune na body) */
+.runa-rada,.vyz-pod .note{font-family:'Literata',serif;letter-spacing:normal;text-transform:none;}
+.runa-rada{display:block;height:34px;padding:8px 0 0;text-align:center;overflow:hidden;transition:opacity .4s,height .45s,padding .45s,visibility .45s;}
+.knows-rune .runa-rada{opacity:0;height:0;padding:0;visibility:hidden;}
+.lesk{position:absolute;inset:0;pointer-events:none;filter:brightness(1.7) drop-shadow(0 0 5px rgba(255,191,0,.6));
+  -webkit-mask:linear-gradient(112deg,transparent 42%,#000 50%,transparent 58%) 120% 0/300% 100% no-repeat;mask:linear-gradient(112deg,transparent 42%,#000 50%,transparent 58%) 120% 0/300% 100% no-repeat;
+  animation:lesk 6s calc(var(--d,0s) + .9s) linear 10 both;}   /* desetkrát = minuta; dál by jen vybíjelo telefon */
+.lesk .rune-svg{display:block;width:100%;height:100%;}
+@keyframes lesk{0%{-webkit-mask-position:120% 0;mask-position:120% 0;}22%,100%{-webkit-mask-position:-20% 0;mask-position:-20% 0;}}
+.knows-rune .lesk{display:none;}
+.odkud{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:44px;margin-top:14px;background:none;border:0;cursor:pointer;font-family:'Literata',serif;color:var(--muted);}
+.odkud .xp-plus{color:inherit;}
+@media (prefers-reduced-motion:reduce){.lesk{display:none;}.vyz,.vyz .rlbl-glyph,.vyz-slovo > span,.vyz-ote .vyz-slovo > span,.vyz-pod,.runa-rada{transition:none;}}
 .kw-hl{color:var(--gold);border-bottom:1px solid rgba(255,191,0,0.5);text-shadow:0 0 8px rgba(255,191,0,0.3);}
 /* 2026-09-14 KUKY: oznacuje se VETA nesouci vyznam (jemne pozadi), slovo v ni silneji (.kw-hl) */
 .kw-hl-sent{background:rgba(255,191,0,0.09);border-radius:0;padding:0 2px;}
@@ -1072,9 +1083,9 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .j-top{margin:4px 0 14px;}   /* den a volby; ‹ BACK je v řádku se šipkou */
 .j-top .jcard-date{line-height:1.6;text-transform:uppercase;}
 .j-name{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-family:'Cinzel',serif;color:var(--gold);text-transform:uppercase;}
-.j-name .rune-svg{display:block;width:34px;height:auto;}
 .j-runes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;max-width:380px;margin:2px auto 18px;color:var(--muted);}   /* šířka: devět run Yggdrasilu se láme 6 + 3 jako na telefonu, ne 8 + 1 */
-.jcard-srune{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Cinzel',serif;letter-spacing:.6px;}
+.jcard-srune{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Cinzel',serif;letter-spacing:.6px;transition:color .35s;}
+.vyz-ote .jcard-srune{color:transparent;}   /* jméno vystouplé runy stojí pod ní větší */
 .jcard-srune .rune-svg{display:block;width:40px;height:auto;}
 .jcard-text{color:var(--read);line-height:var(--read-line);} .jcard-text + .jcard-text{margin-top:12px;}
 .jcard-thought{line-height:1.55;font-style:italic;color:var(--gold);text-align:center;margin:18px 8px 0;}
@@ -1268,8 +1279,8 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .vt{--vt-c:40px;--vt-m:9px;--vt-r:calc(var(--vt-c) * 1.42);display:grid;justify-content:center;place-items:center;gap:var(--vt-m);margin:4px auto 6px;transition:gap .3s ease;}
 .vt-hraje .vt{--vt-c:26px;--vt-m:5px;} .vt-hraje .vt-yggdrasil{--vt-c:22px;--vt-m:4px;}
 .vt-p{display:flex;justify-content:center;width:var(--vt-c);transition:width .3s ease;}
-.vt-p .rlbl-glyph{display:flex;width:100%;}
-.vt-p .rlbl-stone{width:100%;height:auto;}
+.vt-p .rlbl-glyph{width:100%;}
+.vt-p .rlbl-stone{display:block;width:100%;height:auto;}
 .vt-norns{grid-auto-flow:column;}
 .vt-kriz{grid-template-columns:repeat(3,var(--vt-c));grid-auto-rows:var(--vt-r);}
 .vt-kriz .vt-p1{grid-area:2/2;} .vt-kriz .vt-p2{grid-area:1/2;} .vt-kriz .vt-p3{grid-area:3/2;} .vt-kriz .vt-p4{grid-area:2/1;} .vt-kriz .vt-p5{grid-area:2/3;}
@@ -1286,9 +1297,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .vt .rlbl-glyph.seg-active .rune-svg{filter:drop-shadow(0 0 2px rgba(255,191,0,.95)) drop-shadow(0 0 8px rgba(255,191,0,.8));transform:scale(1.12);}
 .vt-misto{display:block;text-align:center;color:var(--gold);letter-spacing:2px;min-height:0;}
 .vt-misto:empty{display:none;}
-.vt-vyznam{display:block;font-family:'Literata',serif;font-size:16px;max-width:330px;margin:10px auto 2px;text-align:center;letter-spacing:normal;text-transform:none;line-height:1.45;animation:temaVyznam .3s ease both;}
-.vt-hraje .vt-vyznam{display:none;}
-.vt-lepi .rlbl-cast{display:block;text-align:center;}
+.vt-hraje .vyz-pod{display:none;}
 .vt-hraje .rlbl-cast{display:none;}
 @media (prefers-reduced-motion: reduce){.vt,.vt-p,.vt-lepi{transition:none;}}
 
@@ -1303,14 +1312,14 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .j-empty,.j-none,.journal-standard-teaser-txt{font-size:var(--t);}
 .journey-ft{font-size:var(--t);line-height:1.45;color:var(--white);}
 /* 3 vysvětlení */
-.note,.fine,.tree-intro,.tree-gate-text,.tree-reveal-intro,.modal-sub,.tn-text,.ask-hint,.pill,.rune-info,.journey-note,.journey-foot,.journey-gift,.sp-tier-desc,.sp-tier-detail,.ask-teaser,.auth-consent,.auth-code-note,.name-card-hint,.dd-email,.ask-question,.reading-loading-motto,#rod-about,.tema-vyklad{font-size:var(--t);line-height:1.55;}
+.note,.fine,.tree-intro,.tree-gate-text,.tree-reveal-intro,.modal-sub,.tn-text,.ask-hint,.pill,.rune-info,.journey-note,.journey-foot,.journey-gift,.sp-tier-desc,.sp-tier-detail,.ask-teaser,.auth-consent,.auth-code-note,.name-card-hint,.dd-email,.ask-question,.reading-loading-motto,#rod-about,.tema-vyklad,.odkud{font-size:var(--t);line-height:1.55;}
 .journey-here{font-size:var(--t);line-height:1.45;}
 /* 4 pole 16 px (menší by iPhone při klepnutí přiblížil) a věta pod Rúnarem */
 .txt,.num,.ask-input,.journey-pr{font-size:var(--pole);}
 .hero-sub{font-size:var(--pole);line-height:1.6;}
 /* 5 jméno runy: pod velkým kamenem (runa je téma) a vedle malého */
 .tema-jmeno{font-size:var(--tema);}
-#layer1-lbl .rlbl-name,.tree-rune-name,.j-name{font-size:var(--jm);letter-spacing:3px;color:var(--gold);}
+.tree-rune-name,.j-name{font-size:var(--jm);letter-spacing:3px;color:var(--gold);}
 /* 6 hlavní tlačítko, nadpis okna, jméno v seznamu */
 .btn-full,.modal-title,.jcard-name{font-size:var(--hl);}
 /* 7 tlačítko */
@@ -1319,7 +1328,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .flbl,.card-lbl,.guide-lbl,.auth-lbl,.redeem-lbl,.side-panel-lbl,.sp-item,.reading-mode-btn,.mode-btn,.lang-btn,.journey-per button,.tree-rune-label,.layer1-lbl,.layer2-lbl,.name-card-lbl,.side-panel-brand,.auth-user,.brand,.coll-no-audio,.journal-empty,.j-month,.tema-nad,.tree-intro-title,.nav-back{font-size:var(--po);}
 .flbl,.auth-lbl,.side-panel-lbl,.sp-item,.name-card-lbl{letter-spacing:1.5px;}
 /* 9 drobné: nic menšího v appce není */
-.jcard-date,.jcard-srune,.jcard-life-rune,.j-tab,.j-rozbal,.j-next button,.journal-filter-select,.auth-divider,.rlbl-cast,.dd-tier,.dd-balance,#sp-pata #sp-privacy-link,.sp-delete-btn,.audio-player-lbl,.sp-toggle,.opus-toggle,.img-pin-lbl,.rb-n,.coll-name,.rb-t,.coll-tr,.opt,#sp-higher-lbl,#wts-later,.pocet-cteni{font-size:var(--dr);}
+.jcard-date,.jcard-srune,.jcard-life-rune,.vyz-misto,.j-tab,.j-rozbal,.j-next button,.journal-filter-select,.auth-divider,.rlbl-cast,.dd-tier,.dd-balance,#sp-pata #sp-privacy-link,.sp-delete-btn,.audio-player-lbl,.sp-toggle,.opus-toggle,.img-pin-lbl,.rb-n,.coll-name,.rb-t,.coll-tr,.opt,#sp-higher-lbl,#wts-later,.pocet-cteni{font-size:var(--dr);}
 .journey-foot,.ai-note,.tree-gate-text,.tree-intro,#rod-about,.hero-sub,.reading-thought,.jcard-thought{text-wrap:balance;}
 /* rozložení na telefonu */
 @media(max-width:480px){
@@ -1454,12 +1463,12 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
 .runa-tema{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 0 10px;}
 .runa-tema:empty{display:none;}
 .runa-tema .tema-kamen{display:block;width:104px;height:auto;}
-.runa-tema .rlbl-glyph{display:block;}
+.runa-tema-m{padding:2px 0 6px;} .runa-tema-m .tema-kamen{width:64px;} .runa-tema-m .tema-jmeno{margin-top:12px;}   /* u textu čtení a v deníku (2026-12-30) */
 .tema-nad,.tree-intro-title{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--muted);}
 .tema-nad{margin-bottom:16px;}
 .tree-name-lore{margin-top:26px;padding-top:26px;border-top:1px solid rgba(255,191,0,.18);}   /* jméno je jiná věc než životní runa (W-18) */
 .tema-jmeno{margin:16px -6px 0 0;font-family:'Cinzel',serif;line-height:1.2;letter-spacing:6px;color:var(--gold);text-transform:uppercase;}
-.tema-vyklad{margin-top:8px;color:var(--muted);text-wrap:balance;}
+.tema-vyklad{margin-top:8px;font-family:'Literata',serif;letter-spacing:normal;color:var(--muted);text-wrap:balance;}
 .coll-detail .runa-tema{padding:0 0 24px;}
 /* Stojan run (2026-12-27, W-16): kameny jsou 104 px široké jako .tema-kamen, menší je dělá měřítko (_stojanKresli v runar-app.js). */
 .rack{position:relative;height:172px;margin:0 -16px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:0;-webkit-tap-highlight-color:transparent;}

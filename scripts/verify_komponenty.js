@@ -42,7 +42,7 @@
 //                   .svp-lesk .svp-vosk .svp-plamen .svp-jadro .svp-jiskra   čas · svíčka (= posuvník) · délka; .svp-svisla = svíčka v okraji
 //                   .svp-kour .svp-telo                                   papíru (bez času); části kresby svíčky; .hraje = nota se houpe
 // runa jako téma    .runa-tema .tema-kamen .tema-jmeno .tema-nad .tema-vyklad   velký kámen, jméno pod ním: Kolekce, Life Rune, runa dne; staví
-//                                                                         runaTemaHtml() v runar-utils.js. U obrazu (čtení, deník) malý kámen vedle
+//                                                                         runaTemaHtml() v runar-utils.js. U textu čtení a v deníku menší kámen (.runa-tema-m)
 // mřížka 25 run     .rune-grid .rb  /  .coll-grid .coll-cell             pět v řadě, bez rámečků; dlaždici staví runaDlazdiceHtml() (2026-12-27)
 // ‹ BACK            .nav-back                                             v řádku se šipkou všude, kde je člověk hlouběji; kam vede: _hloubka() v runar-pohyb.js
 //
@@ -72,7 +72,10 @@
 // VLASTNÍ .strana .strana-nazev .help-hero .help-rune .help-title .help-sub .help-section .help-section-label .help-block .help-block-title .help-block-body .contact-card .contact-card-lbl .contact-card-text — nápověda a zásady: lišta a text jako appka; do 2026-12-27 dvě kopie v těch stránkách
 // VLASTNÍ .coll-dve — Kolekce od 1000 px: mřížka run vlevo, vysvětlení vpravo (owner 2026-12-26, W-12)
 // VLASTNÍ .zdravi — po dobu pozdravu mu nápis RÚNAR v liště uvolní místo (2026-12-26)
-// VLASTNÍ .tema-vyznam .vt-vyznam — významy runy po ťuknutí na kámen: řádek pod jménem velké runy, řádek pod tvarem výkladu (hlášení 2026-12-29)
+// VLASTNÍ .vyz .vyz-ote .vyz-on .vyz-mer .vyz-slova .vyz-slovo .vyz-pod .vyz-misto — význam runy: scéna kolem kamenů, vystouplý kámen, slova vedle něj, jméno a místo pod výkladem (owner 2026-12-30, W-26)
+// VLASTNÍ .lesk .runa-rada — světlo po kameni a řádek „Tap the rune…“, obojí jen do prvního ťuknutí (owner 2026-12-30, W-26)
+// VLASTNÍ .runa-tema-m — runa jako téma s menším kamenem: čtení a záznam v deníku (2026-12-30)
+// VLASTNÍ .odkud — řádek se šipkou pod textem životní runy: odkud runa je (2026-12-30, místo „?“ u nadpisu)
 // VLASTNÍ .vybrano .lze-cist — stavy mřížky tahu, ne prvky: ztmavené kameny kolem vybraného a hlavní tlačítko u okraje (W-17, owner 2026-12-27)
 // VLASTNÍ .vt-drzi — stav .vt-lepi: podklad jen, dokud je tvar výkladu přilepený (owner 2026-12-27)
 // VLASTNÍ .tree-name-lore — čára nad sekcí jména, ať není součástí životní runy (W-18, owner 2026-12-27)

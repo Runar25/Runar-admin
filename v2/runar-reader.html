@@ -599,7 +599,6 @@
       <!-- Reading layers (single rune) -->
       <div class="layer1" id="single-layer1">
         <div class="layer1-lbl" id="layer1-lbl">✦ RÚNAR SPEAKS</div>
-        <p class="note" id="runa-rada"></p>
         <div class="out-txt" id="out-short"></div>
       </div>
       <div class="layer2" id="single-layer2">
@@ -864,7 +863,9 @@
           <div id="tree-reading-body">
             <div class="tree-static-open" id="tree-static-open"></div>
             <div class="tree-reading-text" id="tree-reading-text"></div>
-            <!-- odkud runa je: u hotového čtení pod „?“ u nadpisu (runaTemaHtml, 2026-12-27 W-18); před čtením stojí nad tlačítkem -->
+            <!-- odkud runa je: u hotového čtení pod řádkem se šipkou (temaPuvod, 2026-12-30 W-26); před čtením stojí nad tlačítkem -->
+            <button type="button" class="odkud" aria-expanded="false" onclick="temaPuvod(this)"><span id="tree-odkud-lbl"></span><span class="xp-plus" aria-hidden="true"></span></button>
+            <p class="tree-gate-text" id="tree-odkud-text" hidden></p>
             <!-- Po vyložení runy: zasadit strom (KUKY 2026-10-11; nabídka chyběla od oddělení záložky 2026-09-11). Tvar = tree-founding-cta. -->
             <div id="lr-plant" style="display:none;">
               <p class="tree-reveal-intro" id="lr-plant-text"></p>

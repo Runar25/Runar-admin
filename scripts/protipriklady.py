@@ -606,9 +606,16 @@ PRIPADY = [
  ('chyti', 'verify_telefon.js', 'v2/runar-config.js', 'replace', 'strany: [0, 12.82, 25.06, 44.92, 63.64]', 'strany: [0, 12.82, 60.06, 61.92, 63.64]'),   # hlas neotočí stránku, kde má
  ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '_histSrovnej(h || navodOtevreny());', '_histSrovnej(h);'),   # zpět v telefonu odejde ze čtení místo zavření panelu
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'if (q.d > l.offsetWidth * .32 ||', 'if (q.d > 20 ||'),   # panel zavře i drobné odsunutí
- ('chyti', 'verify_zpet.js', 'v2/runar-rune-popup.js', 'replace', '    if (radekTematu(g, kw)) {', '    if (false) {'),   # významy zase v okně přes text
- ('chyti', 'verify_zpet.js', 'v2/runar-rune-popup.js', 'replace', '    if (radekVykladu(g, kw)) {', '    if (false) {'),
- ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.vt-kriz{grid-template-columns:repeat(3,var(--vt-c));grid-auto-rows:var(--vt-r);}', '.vt-kriz{grid-template-columns:repeat(3,var(--vt-c));grid-auto-rows:var(--vt-c);}'),   # kameny výkladu přes sebe
+ # 2026-12-30 (CODE-tune): význam runy — jedna scéna všude, slova se vejdou
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-rune-popup.js', 'replace', '      if (m > 0.999) break;', '      break;'),   # písmo se nezmenší a slova přetečou
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reader.css', 'replace', 'font-size:calc(var(--read-size) * .94);line-height:1.4;', 'font-size:calc(var(--read-size) * .94);line-height:1.7;'),   # řádkování jiné, než s jakým počítá výpočet
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reader.css', 'replace', '.vyz-ote .rlbl-glyph{opacity:0;pointer-events:none;}', ''),   # ostatní kameny zůstanou pod slovy
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-pohyb.js', 'replace', '&& vyznamOtevreny()) return vyznamZavri;', '&& false) return vyznamZavri;'),   # ‹ BACK odejde ze čtení místo zavření významu
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reading.js', 'replace', "if (lbl.querySelector('.vyz-ote')) vyznamZavri(); ", ''),   # hlas běží a význam drží přes tvar
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-rune-popup.js', 'replace', "      document.body.classList.add('knows-rune');", ''),   # rada a světlo neskončí
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-journal.js', 'replace', "runaTemaHtml(z.runy[0]) + '</div>'", "runeSvg(z.runy[0]) + '</div>'"),   # v deníku na runu nejde ťuknout
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-rune-popup.js', 'replace', 'if (!svitilo) { slovo.classList.add(\'on\'); applyKwHl(slovo); }', ''),   # slovo životní runy nic nerozsvítí
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reader.css', 'replace', '.vt-kriz{grid-template-columns:repeat(3,var(--vt-c));grid-auto-rows:var(--vt-r);}', '.vt-kriz{grid-template-columns:repeat(3,var(--vt-c));grid-auto-rows:var(--vt-c);}'),   # kameny výkladu přes sebe
  ('chyti', 'verify_ritual_hlas.js', 'v2/runar-translations.js', 'replace', "'Segðu mér hvað þú leitar að. Þá veit ég hvernig ég á að tala.'", "'Segðu mér hvað þú leitar að. Þá veit ég hvernig ég tala.'"),
  # verify_onclick_funkce.js (CODE-read 2026-10-22): přejmenovaná funkce v onclick v HTML · v šabloně v JS · metoda po tečce není funkce appky
  ('chyti', 'verify_onclick_funkce.js', 'v2/runar-reader.html', 'replace', 'onclick="treeZoomAll()"', 'onclick="treeZoomVse()"'),

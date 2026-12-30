@@ -146,26 +146,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
       const o = { cteni: bg(l) === nic, okraj: getComputedStyle(l).paddingLeft, klid: await na(y - 300) === nic, drzi: await na(y + 500) !== nic, zpet: await na(y - 300) === nic };
       v.remove(); scrollTo(0, y0); return o; })()`);
     rekni(poz.cteni && poz.okraj === '0px' && poz.klid && poz.drzi && poz.zpet, 'čtení nemá vlastní podklad ani vnitřní okraj, tvar výkladu ho má, jen dokud je přilepený', JSON.stringify(poz));
-    const lr = await ev(`(() => { const d = document.createElement('div'); d.innerHTML = runaTemaHtml(RUNES[4], { nad: t('life_rune_lbl'), puvod: t('tree_lr_origin') }); document.body.appendChild(d);
-      const b = d.querySelector('.hint-tgl'), p = d.querySelector('p'), v = () => (p.getClientRects().length > 0) + getComputedStyle(b, '::after').content, o = [v()]; b.click(); o.push(v()); b.click(); o.push(v()); d.remove(); return o.join() + (p.textContent === t('tree_lr_origin')); })()`);
-    rekni(lr === 'false"?",true"×",false"?"true', 'původ životní runy je pod „?“: ťuknutí ho ukáže a „?“ změní v „×“, druhé schová (W-18)', lr);
-    // Významy runy (hlášení 2026-12-29 3e976e7b, 38c393a0): skutečným ťuknutím, u velké runy řádek pod jménem, ve výkladu řádek pod tvarem; nikde
-    // velký kámen v okně a nic nepřekrývá text. Kameny výkladu se pod sebou nedotýkají (76737b42).
-    await ev(`(() => { const d = document.createElement('div'); d.id = 'zk-vyznam'; d.style.cssText = 'position:fixed;inset:0;z-index:999;background:#0a0c12;overflow:auto;padding-top:70px;text-align:center';
-      d.innerHTML = '<div class="runa-tema">' + runaTemaHtml(RUNES[10], { lore: 'zk-lore' }) + '</div><p id="zk-lore" class="jcard-text">Isa is ice. Its stillness holds.</p><div class="layer1-lbl vt-lepi" id="zk-hlava"></div>';
-      document.body.appendChild(d); window.__hdr0 = _hdr; _hdr = { lblId: 's5-kriz-lbl', single: false, runes: RUNES.slice(0, 5), cast: null };
-      document.getElementById('zk-hlava').innerHTML = _vtHtml(_hdr.runes.map((r, i) => '<span class="rlbl-glyph" data-rune="' + rn(r) + '" data-kw="' + rk(r) + '" data-seg="' + i + '">' + runeSvg(r, { cls: 'rlbl-stone' }) + '</span>')); return 1; })()`);
-    const oknoRuny = `[...document.querySelectorAll('.rune-pop')].some((p) => p.getClientRects().length)`;
-    await klik('#zk-vyznam .tema-kamen'); await sleep(80);
-    const v1 = await ev(`({ n: document.querySelectorAll('#zk-vyznam .tema-vyznam .rune-pop-kw-item').length, okno: ${oknoRuny} })`);
-    await klik('#zk-vyznam .rune-pop-kw-item:nth-child(2)'); await sleep(60); const v2 = await ev(`(document.querySelector('#zk-lore .kw-hl') || {}).textContent`);
-    await klik('#zk-vyznam .tema-kamen'); await sleep(60); const v3 = await ev(`document.querySelectorAll('#zk-vyznam .tema-vyznam').length`);
-    rekni(v1.n === 5 && !v1.okno && v2 === 'stillness' && v3 === 0, 'ťuknutí na velkou runu ukáže významy pod jménem, význam rozsvítí místo v textu, druhé ťuknutí je schová', JSON.stringify([v1, v2, v3]));
-    await klik('#zk-hlava .vt-p3 .rlbl-glyph'); await sleep(80);
-    const v4 = await ev(`(() => { const r = document.querySelector('#zk-hlava .vt-vyznam'), k = [...document.querySelectorAll('#zk-hlava .rlbl-stone')].map((x) => x.getBoundingClientRect()); if (!r) return null;
-      const mez = [[1, 0], [0, 2]].map(([a, b]) => k[b].top - k[a].bottom); return { jm: r.firstChild.textContent, kw: r.lastChild.textContent.length > 5, pod: r.getBoundingClientRect().top >= Math.max(...k.map((x) => x.bottom)), okno: ${oknoRuny}, mez: Math.min(...mez) }; })()`);
-    rekni(v4 && v4.jm === 'Thurisaz' && v4.kw && v4.pod && !v4.okno && v4.mez >= 6, 've výkladu stojí jméno a významy ťuknuté runy pod tvarem a kameny se pod sebou nedotýkají', JSON.stringify(v4));
-    await ev(`_hdr = window.__hdr0; document.getElementById('zk-vyznam').remove(); 1`);
+    // význam runy po ťuknutí (scéna, ‹ BACK, původ životní runy) hlídá od 2026-12-30 verify_vyznam_runy.js
     await klik('#nav-back'); await klid();
     rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), '‹ BACK z hotového čtení vede na formulář');
 

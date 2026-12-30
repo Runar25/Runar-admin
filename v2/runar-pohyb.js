@@ -47,6 +47,7 @@ function navKresli() {
 // které říká, kde to je a kam se odtud vrací. Kde stojí na počítači oba sloupce vedle sebe (Journal, Kolekce), hloubka není.
 function _hloubka() {
   var vid = function (id) { var e = document.getElementById(id); return !!e && e.style.display !== 'none'; };
+  if (typeof vyznamOtevreny === 'function' && vyznamOtevreny()) return vyznamZavri;   // vystouplá runa: napřed se vrátí na místo (2026-12-30)
   if (activeAppTab === 'reading') return (vid('reader-rune-card') || vid('reader-output')) && !_foundingPending ? zpetNaFormular : null;   // zakládání stromu je rituál bez kroku zpět
   if (activeAppTab === 'journal') return _jStav.ote && !_navSiroky() ? zavriZaznam : null;
   if (activeAppTab === 'collection') return _collOte && !_navSiroky() ? closeCollDetail : null;
@@ -278,12 +279,14 @@ function aaZmen() {
   var p = { f: +document.getElementById('aa-f').value, l: +document.getElementById('aa-l').value }, s = document.documentElement.style;
   s.setProperty('--read-size', p.f + 'px'); s.setProperty('--read-line', p.l);
   try { localStorage.setItem(AA_KLIC, JSON.stringify(p)); } catch (e) {}
+  if (typeof vyznamSrovnej === 'function') vyznamSrovnej();   // slova vedle kamene mají velikost podle „Aa“
 }
 function aaZpet() {
   var s = document.documentElement.style;
   s.removeProperty('--read-size'); s.removeProperty('--read-line');
   try { localStorage.removeItem(AA_KLIC); } catch (e) {}
   _aaUkaz();
+  if (typeof vyznamSrovnej === 'function') vyznamSrovnej();
 }
 document.addEventListener('click', function (e) {
   if (!document.getElementById('aa-okno').hidden && !e.target.closest('#aa-okno,#aa-btn')) aaPrepni(true);

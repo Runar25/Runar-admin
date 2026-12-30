@@ -27,10 +27,11 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 ## Runes on the screen
 | what | rule | weight | source |
 |---|---|---|---|
-| the rune is the topic | large stone in the middle, name under it, no golden frame: Collection, Life Rune, Rune of the Day | ✅ | D 2026-12-26 (7) · `2026-12-26-kolekce` |
+| the rune is the topic | large stone in the middle, name under it, no golden frame: Collection, Life Rune, Rune of the Day; with a smaller stone in a reading of one rune and its journal entry | ✅ | D 2026-12-26 (7), 2026-12-30 (6) · `2026-12-26-kolekce` |
 | grid of 25 | stones without frames; the grid shrinks so that it always fits with the button under it | ✅ no frames · 🔧 fitting | D 2026-12-26 (7), 2026-12-27 (4) |
 | chosen rune | it grows, the others darken; HEAR RÚNAR SPEAK stays at the edge of the screen | ✅ | D 2026-12-27 (11) · `2026-12-27-hlaseni` |
-| tap on a rune for its meaning | three forms today: a small window (one rune, Journal), a line under the name (Life Rune, Rune of the Day), a line under the shape (spread). Only one rune has a hint, until the first tap. One form for all is picked in `kostra/rozhrani-v4.md` and will be built here too (owner 2026-12-30, W-27) | 🔧 | `v2/runar-rune-popup.js` · measured 2026-12-30 |
+| tap on a rune for its meaning | one scene everywhere the rune is the topic (reading, spread, Life Rune, Rune of the Day, open journal entry): the stone steps out and grows, its words stand beside it, never taller than the stone; in a spread the others fade and name and place stand under it. A second tap, ‹ BACK or the phone's back closes it. While the voice of a spread plays, a tap moves the voice instead | ✅ | D 2026-12-30 (5), (6) |
+| sign that a rune can be tapped | light passes over the stone and one line stands under the name, both only until the first tap anywhere; no "?" | ✅ | D 2026-12-30 (5), (6) |
 | Collection, opening | the stone lights up, flies to its place and returns to the grid on ‹ BACK | ✅ | D 2026-12-28 (7) |
 | Collection, open rune | neighbours stand beside the chosen stone and turn under the finger; the meanings are always visible | ✅ | D 2026-12-27 (5), (7) · `2026-12-27-stojan` |
 
@@ -45,7 +46,7 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 | screen | rule | weight | source |
 |---|---|---|---|
 | Rune of the Day | drawn on its own screen, not in a window; its button at Rúnar is always there | ✅ | D 2026-12-27 (1), (4) |
-| Life Rune | where the rune comes from is under "?" at the heading; the name is a separate part under a line | ✅ | D 2026-12-27 (11) |
+| Life Rune | where the rune comes from is under a row with an arrow below the text; the name is a separate part under a line | ✅ | D 2026-12-27 (11), 2026-12-30 (6) |
 | Journal | readings and runes of the day in one list by date: stone, name, date, one sentence; a switch and the row ALL RUNES choose what is shown | ✅ | D 2026-12-26 (4), 2026-12-28 (6) · `2026-12-26-denik` |
 | notes | *What stayed with you* at a reading and at a rune of the day, looking back from the next day on | ✅ | D 2026-12-28 (7) |
 | voice | upright candle beside the text in the Collection and at the Rune of the Day, lying one in a reading and in the Journal | ✅ upright · ❓ the rest (T-34) | D 2026-12-28 (6) |

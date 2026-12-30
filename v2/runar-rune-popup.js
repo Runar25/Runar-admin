@@ -1,30 +1,12 @@
-// Tap a drawn-rune glyph in a reading -> small popup with the rune's name + meaning.
-// 2026-12-29 (hlášení ownera 3e976e7b, 38c393a0, fc8ab887: „okno je moc velké, překrývá text čtení“, „stačí jen text bez runy“): okno
-// opakovalo ťuknutý kámen a ten bez vlastní šířky vyplnil celé okno (u životní runy 383 px). Kámen v okně není; u runy jako tématu
-// (.runa-tema) okno není vůbec a významy se ukážou jako řádek pod jménem, stejně jako v Kolekci. Ve výkladu stojí jméno a významy pod tvarem
-// (.vt-vyznam), aby nezakryly ani text, ani ostatní kameny; jen za hlasu, kdy je tvar přilepený nahoře, zůstává malé okno. Druhé ťuknutí
-// na týž kámen řádek schová.
-// Main value: spreads show glyphs only (◇ · H · B); tapping identifies each rune.
-// Mobile-friendly (click, not hover). Loaded by runar-reader.html. Classic script.
-// Glyph spans carry data-rune (name) + data-kw (keywords), set in runar-reading.js.
+// Význam runy po ťuknutí na kámen: jedna scéna na všech místech, kde je runa tématem (čtení, výklad, životní runa, runa dne, otevřený záznam
+// deníku). Kámen vystoupí a jeho slova stojí vedle něj; nic nezakryjí, text pod nimi se posune. Zavře ho druhé ťuknutí, ‹ BACK a zpět telefonu.
+// Do 2026-12-30 měl týž význam tři podoby (okno, řádek pod jménem, řádek pod tvarem) a nápovědu jen u čtení jedné runy (owner: „at to mame
+// vsude stejne“, DECISIONS 2026-12-30 (5)). Za hlasu výkladu ťuknutí posune hlas, význam se neotvírá.
+// Kámen je tlačítko .rlbl-glyph s data-rune (jméno) a data-kw (významy), staví ho runaKamenHtml v runar-utils.js. Classic script.
 //
-// Meaning-tap (2026-09-14, KUKY 2026-09-13): glyf s data-lore="<id prvku se ctenim>" dostane
-// vyznamy jako KLIKACI stitky — klik na vyznam zvyrazni misto ve cteni, klik kamkoli jinam
-// zvyrazneni zrusi. data-lore ma dnes JEN zivotni runa (runar-tree.js); cteni ho nemaji,
-// takze jejich popup je beze zmeny (single/spready → vlastni rozhodnuti, RUNAR_BACKLOG.md).
+// Meaning-tap (2026-09-14, KUKY 2026-09-13): kámen s data-lore="<id prvku se čtením>" má slova jako tlačítka: ťuknutí rozsvítí místo ve čtení.
+// Dnes jen životní runa (runar-tree.js).
 (function () {
-  var pop = null;
-
-  function ensure() {
-    if (pop) return pop;
-    pop = document.createElement('div');
-    pop.className = 'rune-pop';
-    pop.style.display = 'none';
-    document.body.appendChild(pop);
-    return pop;
-  }
-  function hide() { if (pop) pop.style.display = 'none'; }
-
   // ── Meaning-tap ───────────────────────────────────────────────────────────
   var _hl = null; // { el, html } — puvodni obsah prvku pred zvyraznenim
 
@@ -168,87 +150,150 @@
     }
   }
 
-  // Významy do prvku: s lore klikací štítky (rozsvítí místo v textu), jinak prostý text.
-  function plnVyznamy(el, kw, lore) {
-    if (!lore) { el.textContent = kw; return; }
+  // ── SCÉNA VÝZNAMU (.vyz, staví ji vyzHtml v runar-utils.js) ────────────────
+  // Kameny zůstávají ve svém rozmístění; ťuknutý se z něj jen posune a zvětší, ostatní ustoupí a slova stojí vedle něj. Kámen a slova jsou jedna
+  // skupina na střed. Rozměry vybral owner na náhledu docs/nahledy/2026-12-30-vyznam-runy/stranka.py.
+  var KV = 92, KROST = 1.15, MEZ = 18;   // šířka vystouplého kamene, kolikrát smí povyrůst, mezera ke slovům
+  var RAD = 1.4, OBSAH = 1.52, OKRAJ = 8;   // řádkování slov; výška písma Literata i s tahy (první a poslední řádek); místo nad a pod kamenem
+  var DOBA = 450;   // délka pohybu, stejná jako .vyz v runar-reader.css
+
+  // Slova nejsou nikdy vyšší než kámen (owner 2026-12-30: „nemelo by to pretekat. automaticky zmenit velikost pisma?“): napřed povyroste kámen,
+  // teprve pak se zmenší písmo i s řádkováním. Základ písma je „Aa“ (--read-size), proto se čte ze stylu, ne z čísla. pomer = výška : šířka kamene.
+  function vejdi(slova, pomer, sirka) {
+    slova.style.fontSize = '';
+    var f = parseFloat(getComputedStyle(slova).fontSize), radku = slova.children.length, kv = KV, tw = 0;
+    var vyska = function (q) { return ((radku - 1) * RAD + OBSAH) * q; };
+    for (var i = 0; i < 12; i++) {
+      slova.style.fontSize = f.toFixed(2) + 'px';
+      tw = Math.ceil(slova.getBoundingClientRect().width);
+      kv = Math.max(KV, Math.min(KV * KROST, vyska(f) / pomer, sirka - MEZ - tw));
+      var m = Math.min(1, kv * pomer / vyska(f), (sirka - MEZ - kv) / tw);
+      if (m > 0.999) break;
+      f *= m * 0.998;
+    }
+    return { kv: kv, tw: tw };
+  }
+
+  function rozloz(v, g) {
+    var slova = v.querySelector('.vyz-slova'), vice = v.querySelectorAll('.rlbl-glyph').length > 1;
+    v.classList.add('vyz-mer');   // měří se klid: bez posunu a bez rozběhnutého pohybu
+    var bylo = v.style.height; v.style.height = '';
+    var rv = v.getBoundingClientRect(), rg = g.getBoundingClientRect(), klid = v.offsetHeight, pomer = rg.height / rg.width;
+    var r = vejdi(slova, pomer, v.clientWidth), vk = r.kv * pomer, ho = Math.max(vice ? klid - 40 : klid, vk + 2 * OKRAJ);
+    v.style.height = bylo || klid + 'px'; void v.offsetHeight;
+    v.classList.remove('vyz-mer');
+    var l = (v.clientWidth - r.kv - MEZ - r.tw) / 2, s = v.style;
+    s.setProperty('--tx', (l + r.kv / 2 - (rg.left - rv.left + rg.width / 2)).toFixed(1) + 'px');
+    s.setProperty('--ty', (ho / 2 - (rg.top - rv.top + rg.height / 2)).toFixed(1) + 'px');
+    s.setProperty('--ts', (r.kv / rg.width).toFixed(4));
+    s.setProperty('--sx', (l + r.kv + MEZ).toFixed(1) + 'px');
+    s.height = ho.toFixed(0) + 'px';
+    return klid;
+  }
+
+  function slovaDo(el, kw, lore) {
+    var i = 0;
+    el.textContent = '';
     kw.split(',').forEach(function (jeden) {
-      var t2 = jeden.trim();
-      if (!t2) return;
-      var it = document.createElement('span');
-      it.className = 'rune-pop-kw-item';
-      it.textContent = t2;
-      it.setAttribute('data-lore', lore);
-      el.appendChild(it);
+      jeden = jeden.trim();
+      if (!jeden) return;
+      var b = document.createElement(lore ? 'button' : 'span');
+      b.className = 'vyz-slovo';
+      if (lore) { b.type = 'button'; b.setAttribute('data-lore', lore); }
+      jeden.split(' ').forEach(function (slovo, k) {
+        if (k) b.appendChild(document.createTextNode(' '));
+        var s = document.createElement('span');
+        s.style.setProperty('--i', i++);
+        s.textContent = slovo;
+        b.appendChild(s);
+      });
+      el.appendChild(b);
     });
   }
-  // Runa jako téma obrazovky: řádek významů pod jménem.
-  function radekTematu(g, kw) {
-    var tema = g.closest('.runa-tema');
-    if (!tema) return false;
-    var r = tema.querySelector('.tema-vyznam');
-    if (r) { r.parentNode.removeChild(r); clearKwHl(); return true; }
-    if (!kw) return true;
-    r = document.createElement('div');
-    r.className = 'tema-vyklad tema-vyznam';
-    plnVyznamy(r, kw, g.getAttribute('data-lore'));
-    tema.appendChild(r);
-    return true;
+
+  // Řádek pod výkladem: u jedné runy stojí jméno pod kamenem pořád, ve výkladu ho řekne až ťuknutí (jméno, místo ve výkladu, jak zpátky).
+  function podDo(pod, g) {
+    pod.textContent = '';
+    [['tema-jmeno', g.getAttribute('data-rune')], ['vyz-misto', g.getAttribute('data-misto')], ['note', t('rune_all_hint')]].forEach(function (p) {
+      if (!p[1]) return;
+      var e = document.createElement('span'); e.className = p[0]; e.textContent = p[1]; pod.appendChild(e);
+    });
+    pod.style.height = pod.scrollHeight + 'px';
   }
 
-  // Výklad: řádek pod tvarem. Vrací true, když ho obsloužil.
-  function radekVykladu(g, kw) {
-    var tvar = g.closest('.vt'), hlava = tvar && tvar.closest('.vt-lepi');
-    if (!hlava || hlava.classList.contains('vt-hraje')) return false;
-    var r = hlava.querySelector('.vt-vyznam'), seg = g.getAttribute('data-seg'), tyz = r && r.getAttribute('data-seg') === seg;
-    zavriVyklad();
-    if (tyz) return true;
-    r = document.createElement('span');
-    r.className = 'vt-vyznam';
-    r.setAttribute('data-seg', seg);
-    r.innerHTML = '<span class="rune-pop-n"></span><span class="rune-pop-kw"></span>';
-    r.firstChild.textContent = g.getAttribute('data-rune');
-    r.lastChild.textContent = kw || '';
-    tvar.parentNode.insertBefore(r, tvar.nextSibling);
+  function otevrena() {
+    var v = document.querySelector('.vyz-ote');
+    return v && v.getClientRects().length ? v : null;
+  }
+  function otevri(g) {
+    var v = g.closest('.vyz'), kw = g.getAttribute('data-kw');
+    if (!v || !kw) return false;
+    zavri();
+    clearTimeout(v._uklid);
+    v.querySelectorAll('.vyz-on').forEach(function (x) { x.classList.remove('vyz-on'); });
+    slovaDo(v.querySelector('.vyz-slova'), kw, g.getAttribute('data-lore'));
+    v._klid = rozloz(v, g);
+    g.classList.add('vyz-on'); g.setAttribute('aria-expanded', 'true');
+    v.classList.add('vyz-ote');
+    var pod = v.nextElementSibling;
+    if (pod && pod.classList.contains('vyz-pod')) { pod.style.height = pod.offsetHeight + 'px'; void pod.offsetHeight; podDo(pod, g); }
     return true;
   }
-  function zavriVyklad() { document.querySelectorAll('.vt-vyznam').forEach(function (x) { x.parentNode.removeChild(x); }); }
+  function zavri() {
+    document.querySelectorAll('.vyz-ote').forEach(function (v) {
+      var pod = v.nextElementSibling;
+      if (!pod || !pod.classList.contains('vyz-pod')) pod = null;
+      v.classList.remove('vyz-ote');
+      v.querySelectorAll('.rlbl-glyph').forEach(function (g) { g.setAttribute('aria-expanded', 'false'); });
+      v.style.height = v._klid + 'px';
+      if (pod) pod.style.height = '0px';
+      clearTimeout(v._uklid);
+      v._uklid = setTimeout(function () {   // po dojezdu: rozmístění zase drží jen styl (šířka se mohla mezitím změnit)
+        v.style.height = '';
+        v.querySelectorAll('.vyz-on').forEach(function (x) { x.classList.remove('vyz-on'); });
+        v.querySelector('.vyz-slova').textContent = '';
+        if (pod) { pod.textContent = ''; pod.style.height = ''; }
+      }, DOBA + 50);
+    });
+    clearSeg(); clearKwHl();
+  }
 
   document.addEventListener('click', function (e) {
-    // Stitek vyznamu ma prednost pred vsim: zvyrazni a popup zavri.
-    var chip = e.target && e.target.closest ? e.target.closest('.rune-pop-kw-item') : null;
-    if (chip) { applyKwHl(chip); hide(); clearSeg(); return; }
-    var g = e.target && e.target.closest ? e.target.closest('.rlbl-glyph') : null;
-    if (!g || !g.getAttribute('data-rune')) { hide(); zavriVyklad(); clearSeg(); clearKwHl(); return; }
-    if (!document.body.classList.contains('knows-rune')) { try { localStorage.setItem('runar_rune_tapped', '1'); } catch (e2) {} document.body.classList.add('knows-rune'); }   // rada #runa-rada
-
-    var kw = g.getAttribute('data-kw');
-    if (radekTematu(g, kw)) { hide(); clearSeg(); return; }
-    if (radekVykladu(g, kw)) { hide(); toggleSeg(g); return; }
-    var p = ensure();
-    // Build empty structure, then set text via textContent (no injection from data).
-    p.innerHTML = '<span class="rune-pop-n"></span>' + (kw ? '<span class="rune-pop-kw"></span>' : '');
-    p.querySelector('.rune-pop-n').textContent = g.getAttribute('data-rune');
-    var lore = g.getAttribute('data-lore');
-    // Zakladni .rune-pop ma pointer-events:none — klikaci je jen popup s vyznamy.
-    pop.classList[lore ? 'add' : 'remove']('rune-pop--tap');
-    if (kw) plnVyznamy(p.querySelector('.rune-pop-kw'), kw, lore);
-    p.style.display = 'block';
-
-    // Position above the glyph, centred, clamped to the viewport (flip below if no room).
-    var r = g.getBoundingClientRect();
-    var pw = p.offsetWidth, ph = p.offsetHeight;
-    var vw = document.documentElement.clientWidth;
-    var left = window.scrollX + r.left + r.width / 2 - pw / 2;
-    var top = window.scrollY + r.top - ph - 8;
-    if (r.top - ph - 8 < 4) top = window.scrollY + r.bottom + 8;
-    left = Math.max(window.scrollX + 6, Math.min(left, window.scrollX + vw - pw - 6));
-    p.style.left = left + 'px';
-    p.style.top = top + 'px';
+    var cil = e.target && e.target.closest ? e.target : null;
+    if (!cil) return;
+    // Slovo u životní runy rozsvítí místo v textu; druhé ťuknutí na totéž slovo ho zhasne.
+    var slovo = cil.closest('.vyz-ote .vyz-slovo[data-lore]');
+    if (slovo) {
+      var svitilo = slovo.classList.contains('on');
+      document.querySelectorAll('.vyz-slovo.on').forEach(function (x) { x.classList.remove('on'); });
+      clearKwHl();
+      if (!svitilo) { slovo.classList.add('on'); applyKwHl(slovo); }
+      return;
+    }
+    if (cil.closest('.vyz-ote')) { zavri(); return; }   // kámen nebo kamkoli do scény
+    var g = cil.closest('.rlbl-glyph');
+    if (!g || !g.getAttribute('data-rune')) { if (!otevrena()) { clearSeg(); clearKwHl(); } return; }
+    if (g.closest('.vt-hraje')) { toggleSeg(g); return; }   // hlas běží: ťuknutí ho posune k té runě (runar-reading.js), význam počká
+    if (!otevri(g)) return;
     toggleSeg(g);
+    if (!document.body.classList.contains('knows-rune')) {   // rada pod jménem a světlo po kameni končí prvním ťuknutím kdekoli
+      try { localStorage.setItem('runar_rune_tapped', '1'); } catch (e2) {}
+      document.body.classList.add('knows-rune');
+    }
   });
+
+  // Otočený telefon, jiná šířka okna nebo „Aa“: otevřená scéna se přepočítá.
+  function srovnej() {
+    var v = otevrena(), g = v && v.querySelector('.vyz-on');
+    if (!g) return;
+    v._klid = rozloz(v, g);
+  }
+  window.addEventListener('resize', srovnej);
+  // ‹ BACK a zpět telefonu zavřou napřed význam (_hloubka v runar-pohyb.js); rozběhnutý hlas výkladu také (_vtKrok v runar-reading.js).
+  window.vyznamOtevreny = function () { return !!otevrena(); };
+  window.vyznamZavri = zavri;
+  window.vyznamSrovnej = srovnej;
 
   // Testovaci prusvit (kontrola ㉣): ciste funkce hledani, bez DOM.
   window._runePopKw = { stems: _kwStems, findIn: _kwFindIn, expand: _kwExpand, sentence: _kwSentence, markup: _kwMarkup };
-
-  window.addEventListener('scroll', hide, true);
 })();

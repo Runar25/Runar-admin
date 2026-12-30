@@ -1627,7 +1627,11 @@ const UI_TEXT = {
     motto_mirror:       'The image is a mirror. What you seek, you find in it yourself.',
     motto_paths:        'Rúnar does not tell you what to do. He points to what is possible.',
     // Rada pod runou ve čtení a popisek noty (do 2026-12-27 bubliny „?“ v runar-helper.js) — report #2, KUKY 2026-09-21: zviditelnit glyf-tap a Ask ("veci ktere nejdou na prvni pohled videt").
-    helper_glyph:     'Tap a rune for its meaning.',   // 2026-12-27: řádek u runy ve čtení, jen do prvního ťuknutí na runu
+    helper_glyph:     'Tap a rune for its meaning.',   // výklad: pod kameny, jen do prvního ťuknutí na runu (runaRadaHtml)
+    helper_glyph_one: 'Tap the rune for its meaning.',   // 2026-12-30: jedna runa, řádek pod jménem
+    rune_all_hint:    'Tap the rune to see them all.',   // 2026-12-30: pod vystouplou runou výkladu
+    rune_meaning_aria: '{rune}: see its meaning',   // jméno tlačítka pro čtečku obrazovky
+    lr_origin_btn:    'Where this rune comes from',   // řádek se šipkou pod textem životní runy, rozbalí tree_lr_origin
     helper_player:      'Tap the note to listen. The candle burns down as Rúnar speaks. Tap the candle to move back or forward.',   // 2026-11-19 (fa9cb3e2)
     // Navod pod statickou runou (Kolekce), KUKY 2026-09-23. Radky = odstavce, poradi = hierarchie z RUNAR_DESIGN.
     // Kolekce (2026-09-23, z runar-app.js kvuli §10)
@@ -2235,7 +2239,11 @@ const UI_TEXT = {
     // sérðu það sem 53 · þú leitar að 759; Greynir čistý („finnur í spegli“ 0, „sérðu í honum“ 0 → proto „þar“).
     motto_mirror:       'Myndin er spegill. Þar sérðu það sem þú leitar að.',
     motto_paths:        'Rúnar segir þér ekki hvað þú átt að gera. Hann bendir á möguleika.',
-    helper_glyph:     'Snertu rún til að sjá merkingu hennar.',   // 2026-12-27: řádek u runy ve čtení, jen do prvního ťuknutí na runu
+    helper_glyph:     'Snertu rún til að sjá merkingu hennar.',   // výklad: pod kameny, jen do prvního ťuknutí na runu (runaRadaHtml)
+    helper_glyph_one: 'Snertu rúnina til að sjá merkingu hennar.',
+    rune_all_hint:    'Snertu rúnina til að sjá þær allar.',
+    rune_meaning_aria: '{rune}: sjá merkingu',
+    lr_origin_btn:    'Hvers vegna þessi rún?',
     helper_player:      'Snertu nótuna til að hlusta. Kertið brennur niður á meðan Rúnar talar. Snertu kertið til að fara aftur á bak eða áfram.',   // 2026-11-19: Greynir OK; til að hlusta 11 164, kertið brennur 38, brennur niður 40, fara aftur á 2 578, bak eða áfram 38
     coll_no_audio:      'Engin hljóðupptaka til.',
     coll_audio_missing: 'Hljóðskrá vantar.',
@@ -3525,24 +3533,42 @@ function runaDlazdiceHtml(r, p, bezVykladu) {
   return runeSvg(r, { frame: true, cls: rb ? 'rb-svg' : 'coll-svg' }) + '<span class="' + (rb ? 'rb-n' : 'coll-name') + '">' + escapeHtml(d.name) + '</span>'
     + (d.tr && !bezVykladu ? '<span class="' + (rb ? 'rb-t' : 'coll-tr') + '">' + escapeHtml(_DELENI[d.tr] || d.tr) + '</span>' : '');
 }
-// Hlavička obrazovky, jejímž tématem je runa sama (Kolekce, Life Rune, runa dne): velký kámen, pod ním jméno, islandsky i výklad jména.
-// o: nad = řádek nad kamenem · vyznamy = významy pod jménem (jen Kolekce, jinde je ukáže ťuknutí na kámen) · lore = id textu, ve kterém
-// ťuknutí na význam rozsvítí místo · puvod = delší vysvětlení pod „?“ za řádkem nad kamenem · jazyk = jazyk toho textu, když je jiný než jazyk appky (runar-rune-popup.js hledá slova v něm).
+// ─── KÁMEN, NA KTERÝ JDE ŤUKNOUT (2026-12-30, DECISIONS 2026-12-30 (5)) ───
+// Význam ukáže runar-rune-popup.js. Že jde ťuknout, říká světlo, které přejede po kameni (.lesk = světlejší otisk téže kresby), a řádek pod jménem;
+// obojí jen do prvního ťuknutí kdekoli. Pak se otisk ani nekreslí.
+function _umiRunu() { return typeof document === 'undefined' || !document.body || !document.body.classList || document.body.classList.contains('knows-rune'); }
+// o: cls = třída kresby · jazyk = jazyk slov, když je jiný než jazyk appky · lore = id textu, ve kterém slovo rozsvítí místo · seg = pořadí části
+// výkladu · misto = místo ve výkladu, stojí pod jménem vystouplé runy
+function runaKamenHtml(r, o) {
+  o = o || {};
+  var a = function (k, v) { return v === undefined || v === null || v === '' ? '' : ' data-' + k + '="' + escapeHtml(String(v)) + '"'; };
+  return '<button type="button" class="rlbl-glyph" aria-expanded="false" aria-label="' + escapeHtml(tp('rune_meaning_aria', { rune: rnSplit(r).name })) + '"'
+    + a('rune', rnSplit(r).name) + a('kw', rk(r, o.jazyk)) + a('lore', o.lore) + a('seg', o.seg) + a('misto', o.misto) + '>'
+    + runeSvg(r, { frame: true, cls: o.cls || '' }) + (_umiRunu() ? '' : '<span class="lesk" style="--d:' + (o.seg || 0) * 0.28 + 's">' + runeSvg(r, { frame: true }) + '</span>') + '</button>';
+}
+function runaRadaHtml(vice) { return _umiRunu() ? '' : '<span class="note runa-rada">' + escapeHtml(t(vice ? 'helper_glyph' : 'helper_glyph_one')) + '</span>'; }
+// Scéna: kameny v jakémkoli rozmístění a místo pro slova. Výklad má pod sebou ještě řádek, kde vystouplá runa řekne jméno a místo.
+function vyzHtml(kameny, vice) {
+  return '<span class="vyz">' + kameny + '<span class="vyz-slova" aria-live="polite"></span></span>'
+    + (vice ? '<span class="vyz-pod" aria-live="polite">' + runaRadaHtml(true) + '</span>' : '');
+}
+// Hlavička obrazovky, jejímž tématem je runa sama (Kolekce, Life Rune, runa dne, čtení jedné runy a jeho záznam v deníku): kámen, pod ním jméno,
+// islandsky i výklad jména. Menší kámen u čtení a v deníku dělá .runa-tema-m.
+// o: nad = řádek nad kamenem · vyznamy = významy pod jménem (jen Kolekce, jinde je ukáže ťuknutí na kámen) · lore a jazyk viz runaKamenHtml.
 function runaTemaHtml(r, o) {
   o = o || {};
-  var d = rnSplit(r), kamen = runeSvg(r, { frame: true, cls: 'tema-kamen' });
+  var d = rnSplit(r), kamen = o.bezKamene ? '' : o.vyznamy ? runeSvg(r, { frame: true, cls: 'tema-kamen' })
+    : vyzHtml(runaKamenHtml(r, { cls: 'tema-kamen', lore: o.lore, jazyk: o.jazyk }));
   if (o.vyznamy && d.tr && rk(r).split(',')[0].trim().toLowerCase() === d.tr.toLowerCase()) d = { name: d.name, tr: '' };   // „Kyndill“ a hned pod ním „kyndill, innra ljós…“: jednou stačí
-  var nad = o.puvod ? '<button class="hint-tgl" type="button" aria-expanded="false" onclick="temaPuvod(this)">' + escapeHtml(o.nad) + '</button>' : escapeHtml(o.nad || '');
-  return (nad ? '<div class="tema-nad">' + nad + '</div>' : '') + (o.puvod ? '<p class="tree-gate-text" hidden>' + escapeHtml(o.puvod) + '</p>' : '')
-    + (o.bezKamene ? '' : o.vyznamy ? kamen : '<span class="rlbl-glyph" data-rune="' + escapeHtml(rn(r, o.jazyk)) + '" data-kw="' + escapeHtml(rk(r, o.jazyk)) + '"'
-      + (o.lore ? ' data-lore="' + o.lore + '"' : '') + '>' + kamen + '</span>')
+  return (o.nad ? '<div class="tema-nad">' + escapeHtml(o.nad) + '</div>' : '') + kamen
     + '<div class="tema-jmeno">' + escapeHtml(d.name) + '</div>' + (d.tr ? '<div class="tema-vyklad">' + escapeHtml(d.tr) + '</div>' : '')
-    + (o.vyznamy ? '<div class="tema-vyklad">' + escapeHtml(rk(r)) + '</div>' : '');
+    + (o.vyznamy ? '<div class="tema-vyklad">' + escapeHtml(rk(r)) + '</div>' : runaRadaHtml());
 }
 
-// „?“ za YOUR LIFE RUNE (2026-12-27, W-18): vysvětlení je delší než řádek, proto se rozbalí pod nadpisem; ťuknutí na nadpis ho zase schová.
+// „Where this rune comes from“ pod textem životní runy: šipka rozbalí vysvětlení. Do 2026-12-30 to bylo „?“ za YOUR LIFE RUNE (owner: „ten
+// otaznik za jmenem runy nevypada dobre“).
 function temaPuvod(b) {
-  var p = b.parentNode.nextElementSibling, o = b.getAttribute('aria-expanded') !== 'true';
+  var p = b.nextElementSibling, o = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', String(o)); p.hidden = !o;
 }
 
