@@ -142,10 +142,14 @@ Short paths: **RC** = `v2/runar-character.js` (search the sentence) · **KS** = 
 sentence alone shows it: *both* sides · *one side* (the next sentence has to bring the other) · *none* (the image sets the event only). Empty: not
 assigned yet. Checked by one blind reader, except K84 (lab `docs/eval/2026-12-19-jadro-cteni/README.md` §78). The writer’s package takes a cell only once it starts with ✅.
 
+**Motifs** (H205, H300: images of one motif are variants; only one of them is offered at a time, the others come later): **boot** K27 · K28 · K29 (also K30, K31, K33) ·
+**beach fire** K62 · K63 · K64 🔶 · **kettle** K69 · K71 · K72 🔶 · **cup** K10 · K21 · K22 🔶 · **log on the fire** K58 · K59 · K60 · K61 🔶 · **candle** K67 · K68 🔶.
+The boot is named by the owner; the other groups are ours.
+
 | id | EN text | IS text | sphere | world | state | origin | used where today | lives in | tension |
 |---|---|---|---|---|---|---|---|---|---|
 | K03 | The embers stay alive under the ash until morning. | Glæðurnar lifa undir öskunni fram á morgun. | S3 ✅ (owner 2026-12-17, H184) | nature/physics | grade X 2026-11-28; owner *leave them there* D 2026-12-01 (3) (#23) | CODE (v2 bank) | v2: off | `RC` · `KN/obrazy.json kenaz-v2-02` |  |
-| K04 | The forge glows in the dark shed and the iron takes its shape. | Aflinn glóir í dimmri smiðjunni og hamarinn mótar járnið. | S2 (v2 label S2) | craft/work | ✅ owner v2 report *nice image* (undated) · grade B (#24) | CODE (v2 bank) | v2: off | `RC` · `KN/obrazy.json kenaz-v2-01` · `KS/README §2 O01` | 🔶 none |
+| K04 | The forge glows in the dark shed and the iron takes its shape. | Aflinn glóir í dimmri smiðjunni og hamarinn mótar járnið. | S2 (v2 label S2) | craft/work | ❌ owner 2026-12-30 *kovarnu vypnout* (H299) · earlier *nice image* (v2 report, undated) · grade B (#24, #261) | CODE (v2 bank) | v2: off | `RC` · `KN/obrazy.json kenaz-v2-01` · `KS/README §2 O01` | 🔶 none |
 | K06 | A single lamp burns over the workbench. (2026-09-21: "A single lamp over the bench.") | Það logar á einum lampa yfir hefilbekknum. | outside: no event of Kenaz (owner 2026-12-17, H184) | craft/work | grade D · 🔶 (#26) | CODE (split of K05) | v2: off | `RC` · `KN/obrazy.json kenaz-v2-03` |  |
 | K07 | The shavings curl away from the blade. | Spænirnir liðast undan egginni. | S2 ✅ (owner 2026-12-17, H184) | craft/work | grade X · 🔶 (#27) | CODE (split of K05) | v2: off | `RC` · `KN/obrazy.json kenaz-v2-04` |  |
 | K09 | The torch lights only a few steps of the way ahead. | Kyndillinn lýsir aðeins nokkur skref fram á veginn. | S1 (v2 label S1) | craft/work | ✅ owner 2026-09-23 · grade C (#29) | CODE (v2 bank) | v2: on (plan `vrchol`, H217) | `RC` · `KN/obrazy.json kenaz-v2-05` · `KS/README O05` | 🔶 3.1b · none |
@@ -196,7 +200,7 @@ assigned yet. Checked by one blind reader, except K84 (lab `docs/eval/2026-12-19
 | K84 | You set a bowl under the drip and glance up at the loft hatch. | — | S1 | everyday/home | ✅ owner 2026-12-28 (H280: the whole reading it opens) · #257 | V4 lab (writer from approved rows) | nowhere; sentence 1 of the approved reading, section 14 | `docs/runy/kenaz.zkouseno.md` #257 | 🔶 3.1a · both |
 
 **Count:** 50 rows (ids run to K84; rows that are not valid live only in the record of tries). Owner ✅ (image or wording approved at least once): 21 — K04, K09, K12, K24, K26–K29, K49, K58, K61 (the wet wood), K62–K64, K67, K69, K72, K81–K83 (as a set), K84.
-Owner ❌: 18 — K05, K08, K23, K38, K41, K42, K47, K48, K55, K61 (the sentence), K65, K66, K70, K73, K74–K77. Dropped by the lab's own procedure or broken (record of tries only): K01, K02, K19, K20, K43, K44–K46, K54 (technology), K80 (wrong physics).
+Owner ❌: 19 — K04, K05, K08, K23, K38, K41, K42, K47, K48, K55, K61 (the sentence), K65, K66, K70, K73, K74–K77. Dropped by the lab's own procedure or broken (record of tries only): K01, K02, K19, K20, K43, K44–K46, K54 (technology), K80 (wrong physics).
 🔶 no owner verdict: the rest. Some rows are in two groups (approved, later criticised or replaced); see section 13.
 In v2 today (`RUNE_IMAGES`, checked against the code 2026-12-23): 33 rows — on 10, only around Christmas 1, disabled 22. Eight of them are not in this table and live only in the record of tries: K41 and K42 (❌, “anvil out”), K23 (❌ for V4), K47 (❌, disabled 2026-12-23, H238), K12, K24 and K57 (wait under the technology rule T11), K55 (❌). In this table: on 10, Christmas 1, disabled 14, V4 library only 1, nowhere or replaced 24.
 

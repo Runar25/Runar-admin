@@ -4085,6 +4085,39 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H299": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Do the two images without a tension stay: the forge and the last driftwood?",
+   "vyklad": "The forge image (K04) is switched off. About the driftwood he asked whether it is a good image; not decided.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "1e8395e121bc",
+    "kde": [
+     "2026-12-30 10:13 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H300": {
+   "typ": "směr",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Should nearly identical images stand side by side, or as variants of one?",
+   "vyklad": "As variants of one motif, not side by side; asked back whether that makes sense. It matches H205.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "63d829d16a71",
+    "kde": [
+     "2026-12-30 10:13 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }

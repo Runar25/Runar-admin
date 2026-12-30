@@ -93,3 +93,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-28 | https://share.gemini.google/HQcA3TGw1rFH | otázka pod obrazem (H218) a N30 ke zkoušce na celém Kenazu, pět oblastí, co a jak použít místo zákazů; ownerova slova H281, porovnání §68 |
 | 2026-12-29 | https://share.gemini.google/JK70mtwKIIqS | poznámka pod miskou (příklad s kolenem proti zábranám Kenazu), rozklad obrazu z několika míst a co z něj dostane pisatel čtení; ownerova slova H282, porovnání §69 |
 | 2026-12-29 | https://share.gemini.google/0a0vE8Bn0LXm | živá odpověď × psaní dopředu; statické texty bez ladění promptu, ale s kontrolou; ladit dílnu pisatele; napětí obrazů na jedno místo; ownerova slova H292–H294, lab jádra §77 |
+| 2026-12-30 | https://share.gemini.google/N9523I8036sR | napětí v obrazech, jednostranné čtení, víc napětí, pojmenování, opakování čtení, kovárna; ownerova slova H299–H300, lab jádra §79 |

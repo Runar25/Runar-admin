@@ -1250,3 +1250,36 @@ pod písmeny a dvanáct anglických vět obrazů; směl odpovědět „none“. 
 
 **Nález:** sám obraz drží obě strany jen u 3.1a (K27), 3.3c (K72) a 3.3e (K61); K84 (miska) čtenář nedostal. U 3.1b, 3.2a a 3.2b druhou stranu vždy
 nese až další věta. **Hranice:** to není vada sama o sobě (schválené čtení o lžíci to tak má); říká to pisateli, co musí 3. věta dodat.
+
+## 79. Ownerovy otázky k napětí a opakování: odpovědi sepsané před Gemini (2026-12-30)
+
+Owner: *„odpovez vzdy napred na moji otazku pak precti co gemini a co z toho vyjde?“* Níž je, co jsem odpověděl **dřív**, než jsem odkaz otevřel.
+
+| otázka | odpověď před Gemini | o co se opírá |
+|---|---|---|
+| musí obraz ukazovat dvě strany | ne; obraz (1. věta) dá děj a nechá ho nerozhodnutý, druhá strana přijde ve 3. větě | T25, karta single „3 shift“ ✅ H273 |
+| stejné čtení znovu, nebo nové | nové, dokud nějaké nepřečtené je | karta sfér „library“ 🔶 H62 |
+| po jaké době zpět | ne po dnech, ale po pořadí: až po všech ostatních; a přiznat, že je to návrat (deník má poznámku) | H62; N28 |
+| je jednostranné čtení silné | může znít dobře, silné podle definice není (chybí co rozhodnout) | runar.md „strong reading“ ✅ |
+| napětí až ve druhé větě | v pořádku, je to schválená stavba; riziko: když 3. věta druhou stranu nepřinese, chybí celé | H273 |
+| obraz bez napětí | obraz může, čtení ne (kromě tiché výjimky) | totéž |
+| víc napětí, víc stran | víc napětí v jednom obrazu ano (lžíce 3.2a i 3.2b), v jednom čtení jedno; v jednom napětí dvě strany | H273, §78 |
+| jak poznat | u obrazu se zeptat „co tu může jít dvojím směrem“; u každé strany říct, co by se ztratilo; slepý čtenář; poslední otázka má dvě poctivé odpovědi | H182, H184 |
+| jak pojmenovat | dvě krátké činnosti („jít dál × podívat se“), ne abstraktní slova ani čísla 3.1a; čtenáři se jméno neukazuje | H270 (jméno sféry je jen jméno) |
+| obě strany, nebo jedna | obě musí být možné; čtení jednu ukáže v ději a druhou otevře otázkou | čtení o misce (H280) |
+| vývoj, když je strana jedna | pak to není napětí, ale nabalování (miska, hrnec, další); nese pohyb a cenu, volbu otevře až otázka | totéž |
+| jeviště a co ještě ovlivňuje | jeviště napětí nemění, mění to, co se v něm ztrácí a získává; dál ovlivňuje pokračování losované do 3. věty, druh runy, místo čtenáře, ve výkladu sousední runy | H288, H87, H212, T21 |
+| skoro stejné obrazy (bota) | jeden motiv, varianty, nabídne se jen jedna; **už rozhodnuto** | H205, karta sfér „subgroup of an image“ ✅ |
+| dřevo na pláži | dobrý jako obraz, slabý jako obraz Kenazu: volba už padla; patří pod motiv ohně na pláži | §78 |
+
+**Po Gemini** (https://share.gemini.google/N9523I8036sR): v hlavních odpovědích se shoduje. **Lepší než moje:** (1) jednostranné napětí se vyvíjí třemi způsoby,
+ne jedním: stupňování téhož činu (miska) · reakce materiálu nebo času (papír povolí, oheň dohoří) · posun v pohledu (prasklina, M4); (2) slepý test obrazu
+**bez seznamu napětí** („jaké dva tahy jsou vidět a co se může stát dál“), můj test seznam dal a tím napovídal; (3) místo mého „both / one side / none“ čtyři
+role první věty: otevřená vidlice (K72, K61, miska) · jeden tah (K29, K49, K64, K68) · tichý začátek, napětí přinese 3. věta (K09, K51, K21) · uzavřený obraz
+(K04, K62); moje „none“ slévalo poslední dvě. (4) Silné může být i čtení s jednou stranou, když druhá zůstává tiše přítomná (K62, K21); já jsem to viděl přísněji.
+Ownerovy věty v té konverzaci (psal je Gemini, ne nám): u tužky může povolit i tuha nebo čára ujede (další větve 3. věty); u kovárny váhá, zda ji nepředělat na
+něco lidem bližšího; víc napětí nechtěl v jednom čtení, ale jako variantu dalšího; tester dostal za asi 5 dní třikrát stejnou runu dne.
+
+**Ověřeno v kódu a souborech:** dvě schválené větve tužky už jsou (#215 papír povolí, #250 ruka se zastaví nad papírem, H276) · runa dne „Let the runes decide“
+je prostá náhoda z 25 bez paměti (`v2/runar-runa-dne.js` `rodNahoda`), text se ale neopakuje (server vybírá neviděnou variantu) · stejná runa aspoň 3× v 5
+tazích má u prosté náhody pravděpodobnost asi 1,5 % · appka motivy obrazů umí hlídat (8. sloupec `RUNE_IMAGES`), u bot a ohně na pláži ho ale nemá vyplněný.
