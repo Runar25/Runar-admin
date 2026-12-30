@@ -236,7 +236,7 @@ PRIPADY = [
 ('nesmi', 'verify_jazyk_ui.js', 'docs/runy/isa.is.md', 'append', '', '\nÞað stöðvast og bíður.\n'),
 # 2026-12-16 (CODE-tune): pravidla pro texty — časový údaj v hesle runy, odmítnutá věta, kterou vzor nechytí; čistá věta projde
 ('chyti', 'verify_pravidla_textu.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test\nTwo sisters stopped speaking. That was nine years ago.\n'),
-('chyti', 'verify_pravidla_textu.js', 'kostra/pravidla-textu.json', 'replace', '"For years the house stood empty."', '"For a decade the house stood empty."'),
+('chyti', 'verify_pravidla_textu.js', 'kostra/pravidla-textu.json', 'replace', '"For years the house stood empty."', '"The house stood empty."'),
 ('nesmi', 'verify_pravidla_textu.js', 'docs/runy/isa.md', 'append', '', '\n## 99. Test\nThe ice holds, and nothing moves under it.\n'),
 ('chyti', 'verify_jazyk_ui.js', 'kostra/runar.md', 'append', '', '\nRúnar mluví klidně a vždy ve třetí osobě.\n'),
 # 2026-12-16 (owner H169 „všechno, z čeho se čerpá“): karty V4, mytologie a postupy psaní jsou obsah — čeština i chybějící IS dvojče zastaví commit
