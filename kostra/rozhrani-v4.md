@@ -23,12 +23,12 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 |---|---|---|---|
 | 1 Draw | no form: 25 stones and LET THE RUNES DECIDE; above them two words to tap (what is drawn, for whom) and HOW IT WORKS | ✅ no form · 🔶 layout | H103, H292 · preview |
 | 2 Ways of the rune | the stone, below it the names of its ways (spheres), one sentence under each, LET RÚNAR CHOOSE; *read before* at a way already read | ✅ arrangement · 🔶 look of the rows, sentences | H10, H124 · preview round 2 |
-| 2 — tap on the stone | the stone moves aside and the general words of the rune appear beside it; stone and words are one group in the middle, the words never taller than the stone; it closes by the stone, the name with ×, the small line under it, or ‹ BACK | ✅ | D 2026-12-29 (2), (3), (4) |
+| 2 — tap on the stone | the stone moves aside and the general words of the rune appear beside it; stone and words are one group in the middle, the words never taller than the stone; it closes by the stone, the name with ×, or ‹ BACK | ✅ the scene · 🔶 how it closes (he asked for a small hint, the form is ours) | D 2026-12-29 (2), (3), (4) |
 | 3 Reading | small stone, name of the rune, name of the way, four sentences, upright candle | ✅ | preview round 2 |
 | 3 — end of it | Rune Seeker: the thought ✦ and it ends here · Rune Walker and Rune Wanderer: the button TURN THE STONE OVER instead | ✅ who gets what · 🔶 button | H183, H188 |
-| 4 Mirror | the small stone grows, turns over and comes closer until it fills the width; the text stands on its back. Only the outline of the stone, inside it the background of the screen | ✅ | D 2026-12-29 (3), (4), (5) |
+| 4 Mirror | the small stone grows, turns over and comes closer until it fills the width; the text stands on its back. Only the outline of the stone, inside it the background of the screen | ✅ the back, the outline, the background · 🔶 how close it comes (his direction: fill the screen more, or come closer at the end) | D 2026-12-29 (3), (4), (5) |
 | 5 Lantern 1 | a screen of its own: a circle with the lantern in the middle, five areas of life around it, the middle = the whole image; a tap moves the light there and the text lights up under the circle | ✅ | D 2026-12-29 (1), (3) |
-| 5 — words under an area | three or four words of what can belong there, only to be read | ✅ form · words not written | H289, H291 |
+| 5 — words under an area | three or four words of what can belong there, only to be read | ✅ only to be read · 🔶 how many · words not written | H289, H291 |
 | 6 Lantern 2 | Rune Wanderer only, on the same screen under Lantern 1, after one more tap | ✅ who · 🔶 place | H188 · preview |
 | 7 Note and journal | *What stayed with you* and KEEP IT IN THE JOURNAL | 🔶 | card `navrat.md` |
 
@@ -37,7 +37,7 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 |---|---|---|---|
 | before the draw | the same circle as Lantern 1 asks for the area of life, once; the middle = the whole spread, so there is nothing to skip | ✅ | H227 · D 2026-12-29 (3), (4) |
 | reading | the shape of the spread on top; the name of each rune above its part, not in the sentence | 🔶 | H237 · preview |
-| tap on a stone | the same scene as with one rune: it steps out of the shape into the middle, the others fade, under it its name and place | ✅ | D 2026-12-29 (4) |
+| tap on a stone | the same scene as with one rune: it steps out of the shape into the middle, the others fade, under it its name and place, and a small line *Tap to see all the runes* | ✅ the scene · 🔶 the line | D 2026-12-29 (4) |
 | Mirror | only the stone that carries the spread turns over (`_THOUGHT_SOURCE` in `v2/runar-character.js`) | 🔶 which stone | preview round 4 |
 | Lantern 1 | does not ask again, it shines straight into the area chosen before the draw | ✅ | H227 |
 
@@ -46,9 +46,10 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 |---|---|---|---|
 | basis | V4 keeps today's look of the app: type, gold, stones, buttons, ‹ BACK in the bar, *Aa*, moving sideways between screens. It changes the way through a reading, not the look | 🔶 | D 2026-12-26 (4), (5) · D 2026-12-27 (2), (7) |
 | guide | one panel from the side with HOW IT WORKS and BEFORE WE BEGIN, in pages. Built. Four of its ten sentences speak about the form and go together with it | ✅ | D 2026-12-29 (1) |
-| gone in V4 | the form before a reading with THE SITUATION · the question typed after a reading (Ask) | ✅ | H103, H292, H296 |
+| not in the first version of V4 | THE SITUATION before a reading: postponed, it may return once a model can pick the key words · the question typed after a reading (Ask) | ✅ | H292, H296 |
+| gone in V4 | the rest of the form before a reading (area, what you seek, time) | ✅ | H103 |
 | tree of life | not in the app now; it may come back one day (74), so no screen here counts on it | ✅ | D 2026-12-26 (1) |
-| not in the first version | emotion before the draw; it comes after all 25 runes | ✅ | H213 |
+| comes later | emotion before the draw; it comes after all 25 runes | ✅ | H213 |
 
 ## Kept in reserve
 | what | instead of |
@@ -70,5 +71,5 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 | 8 | texts: Lantern 1 for the areas, words under the areas, sentences under the ways of the other runes, all spreads | CODE-v4 |
 
 ## Order of building
-Behind a switch for admin only, first Kenaz (the only rune with approved ways). Today's form stays for everyone until the other runes have their texts,
-otherwise their readings lose the input they are written from. Spreads last (H6, H26).
+🔶 Our proposal except the last sentence (✅ H6, H26). Behind a switch for admin only, first Kenaz (the only rune with approved ways). Today's form stays for everyone until the other runes have their texts,
+otherwise their readings lose the input they are written from. Spreads last.
