@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-29 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-144
+**Poslední číslo otázky:** V-146
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -25,6 +25,9 @@
 
 ## Otázky ownerovi
 - **Schváleno 12-30** (H305): napětí obrazů ✅, motiv bota, runa dne bez 7 dní, 3.3e. Dál: ladit pisatele na čtení (H293).
+- **V-145** (12-30) Platí první ukázané čtení mokrého polena z kola 2 (lab §82, kolo 2 č. 5)?
+- **V-146** (12-30) Opravit v appce třetí větu čtení mokrého polena na *Someone lays the log on; it hisses, and the flames draw back.*?
+- Ladění pisatele: dvě kola hotová (lab §82). Další kolo: zadání bez opsatelných vět a bez slova z napětí.
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - CODE-read 2026-12-27 své návrhy stáhl (štítky výroků, pohled na staré zprávy): neprovádět. Bod 5 Zrcadla („what it adds“) je v kartě nepotvrzený, patří do cesty Zrcadla tady.
 - **V-49** (12-26) Má mít i ✦ každé čtení vlastní?

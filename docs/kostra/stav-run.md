@@ -16,13 +16,15 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 |---|---|---|---|---|---|---|---|---|
 | 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 4 · 🔶 3 | ✅ 2 · 🔶 1 | ✅ 1 | ✅ 1 · 🔶 1 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 | 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | ✅ 1 | ✅ 1 · 🔶 1 | — · 🔶 2 | ✅ 3 · 🔶 1 | ✅ 1 · 🔶 2 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
-| 3 Keeping the Flame | ✅ 5 | ✅ 10 · 🔶 5 | ✅ 2 · 🔶 1 | — · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
+| 3 Keeping the Flame | ✅ 5 | ✅ 10 · 🔶 5 | ✅ 2 · 🔶 3 | — · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #183 · 2026-12-22 · rune entry · Kenaz · tension 3.3e · v1 (new) · V4 · proposal — *what the only help at hand takes before it giv
 - #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur
 - #230 · 2026-12-23 · mirror · Kenaz · S2 spoon (3.2b) · v5 (replaces #225, tunes v3 = #221) · V4 · proposal · package dcaed97d36 — 
 - #231 · 2026-12-23 · mirror · Kenaz · S1 sand (3.1a) · v4 (replaces #226, tunes v1 = #205) · V4 · proposal · package dcaed97d36 — *
 - #227 · 2026-12-23 · lantern · Kenaz · S2 pencil Lantern 1, general form · v1 (new) · V4 · proposal · package 75d0f7f159 — *Some wo
+- #264 · 2026-12-30 · single · Kenaz · S3 wet log whole · v14 (tunes #263: sentence 2 as one short thought) · V4 · proposal · packag
+- #265 · 2026-12-30 · single · Kenaz · name of the sphere (sentence under it) · v1 (new) · V4 · proposal · package 207e6960c6 — What
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).

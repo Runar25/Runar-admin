@@ -1302,3 +1302,39 @@ Owner H303, H304. Gemini (owner vložil): „uzavřený“ jako třídicí ští
 vypnuto 23) · „jednou za rok“ se drží v `prompt_state` (klíč `seasonlast_svatek_…` spadá do `SEZONA`) · T25 nemá textový vzor, takže uzavřenost slovy stroj
 nepozná. Můj návrh otázky pro čtenáře-stroj: *zbývá po té větě ještě něco, co se může stát nebo rozhodnout?* Nezkoušeno. Otázka „ukazuje obě strany“ by nestačila:
 slepý čtenář dal „žádnou“ i tichým začátkům (K09, K51, K21), ne jen uzavřeným (§78). Server claude-proxy nasazen (v159 = HEAD).
+
+## 82. Ladění pisatele, první dvě kola na mokrém polenu (2026-12-30, H293)
+
+Nový pisatel (agent bez souborů a bez dřívějších pokusů) dostal to, co mu podle H288 patří: část jádra, sféru, napětí 3.3e, obraz K61, čtyři definice vět,
+řádek o tom, co čtení říká, rozbor pod obrazem (co stojí a co dává; napsal jsem ho) a tři schválená čtení (mísa, lžíce, konvice). Balíček `zdroje.js` 207e6960c6.
+Slepý čtenář dostal pevný pokyn (`docs/slepy-ctenar.md`, část A) a do sady přimíchané čtení, které je v appce (#196). Bez volání API modelu; dvě kola po dvou agentech.
+
+**Změna mezi koly (jediná):** k definici věty 2 přibylo *„Say only one of these, as one short thought, about as long as sentence 2 in the approved readings below.“*
+
+**Kolo 1** (sentence 1 is the image in all of them: *The fire is getting low, and the only log within reach is still wet.*)
+
+| # | sentence 2 | sentence 3 | sentence 4 | blind reader |
+|---|---|---|---|---|
+| 1 | *Help that arrives unready may be weighed again and again, while what it was meant to save quietly grows smaller.* | *You hold the log near the embers, and water begins to bead and hiss at its cut end.* | *Is that the sound of something being lost, or of something getting ready?* | REWRITE E6 |
+| 2 | *What comes half ready may ask for the very thing that is already short, and a person can hold back while calling it patience.* | *Across the yard the woodshed door stays shut, and the red in the hearth has drawn back to a patch no wider than your palm.* | *How much of that red can be spared for wood that has given nothing yet?* | REWRITE E6 |
+| 3 | *Doing nothing may feel safer than making things worse for a while, with no promise that they will turn.* | *Someone lays the log on the embers, and the last small flame goes under it into thick smoke.* | *Is there still a fire down there, or only the log that was put on it?* | REWRITE E4 |
+| 4 | *Holding out for something better may be plain good sense, and from outside it can look like calm while inside a person keeps counting what is left.* | *You listen for someone coming with dry wood, and at the edge of the hearth one more coal turns grey.* | *What would dry wood still find here?* | PASS |
+| 5 | *Some help comes with work still in it, and a tired person may look at it and see only one more thing that needs care.* | *The loose bark comes away in your hand, and the wood beneath is dark with water on one side and pale on the other.* | *Which side goes to the embers first?* | PASS (first of six) |
+
+**Kolo 2** (sentence 1 is the image in all of them: *The fire is getting low, and the only log within reach is still wet.*)
+
+| # | sentence 2 | sentence 3 | sentence 4 | blind reader |
+|---|---|---|---|---|
+| 1 | *Help that arrives unready may ask for care before it has anything to give back.* | *You lay the log across the embers, and the brightest one goes dark under its weight.* | *How many more can go dark like that before there is nothing left to catch from?* | PASS (second of eight) |
+| 2 | *While something better is expected, what is already here can start to look like nothing at all.* | *A coal breaks in two, and the glow that was there a moment ago is half the size.* | *When something dry does turn up, what might still be glowing to meet it?* | PASS |
+| 3 | *Some help may take its price long before it shows any sign of working.* | *You set one end of the log on the coals, and smoke rolls out where the warmth had been.* | *Is that the wood beginning to give, or the embers giving up?* | REWRITE V2, E4 (gave S3 away) |
+| 4 | *Needing something badly can make it harder to spend even a little of what is left on getting it.* | *Where the bark has split, a thin strip underneath looks nearly dry, though prying it loose is slow work.* | *What can the embers spare while cold fingers work it free?* | PASS |
+| 5 | *Some help has to be carried part of the way by the very one who needs it.* | *You stand the log on end beside the embers, where it takes the warmth that had been reaching your hands.* | *Which gives out first, the damp in the wood or the glow that is drying it?* | PASS (first of eight) |
+
+**Co z toho plyne:**
+- Celé prošlo v prvním kole 2 z 5, ve druhém 4 z 5. Věta 2 se zkrátila z 20–27 slov na 14–19 (schválené mají 12–15).
+- Čtení v appce (#196) dostalo od obou čtenářů nezávisle REWRITE u věty 3: v *Someone lays it on* jde *it* přiřadit k *Help* z věty 2 a *lay it on* znamená i přehánět. První čtenář k tomu měl E7 u věty 2.
+- Pisatel bere slova ze zadání: ve druhém kole začínají tři věty 2 z pěti slovem *help* (slovo z napětí a z řádku o tom, co čtení říká; srov. H236),
+  a nejlépe hodnocená věta 2 je skoro doslova můj řádek pod obrazem (*the help has to be carried first by the one who needs it*).
+- Další kolo: do zadání nedávat hotové věty, které jdou opsat, a řádek o tom, co čtení říká, napsat bez slova z napětí.
+- **Hranice:** jeden obraz, jeden čtenář na kolo; čtenář druhého kola ohlásil, že měl v kontextu projektové pokyny (není úplně slepý). Odhad věty 3 byl ve druhém kole oddělený dvěma soubory, v prvním ne.
