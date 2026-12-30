@@ -627,6 +627,9 @@ let teachAudioUrl = null;
 // znovu a ElevenLabs se platil dvakrát. Uloží se přesně to, co admin slyšel; změna textu náhled zahodí (onTeachTextEdit).
 let teachPreviewBlob = null;
 let teachVersion  = null;
+// Runa a jazyk, pro které text na obrazovce vznikl (2026-12-30). Hlas i uložení je braly z toho, co bylo vybrané ve chvíli klepnutí: kdo mezitím
+// klepl na jinou runu nebo přepnul jazyk, uložil text a hlas pod cizí jméno.
+let teachPro      = null;
 let corrections    = [];        // shared format: [{from_word, to_word, lang}]
 let corrScope     = 'both';
 let currentUser   = null;
@@ -851,24 +854,27 @@ async function generateCodes() {
     }
   }
 
-  // Insert into Supabase in chunks of 100
-  let inserted = 0;
-  for (let i = 0; i < rows.length; i += 100) {
-    const chunk = rows.slice(i, i + 100);
-    const { error } = await sb.from('gift_codes').insert(chunk);
-    if (error) { setSt('st-gc', 'DB error: ' + error.message, 'err'); btn.disabled = false; return; }
-    inserted += chunk.length;
-  }
-
-  generatedCodes = rows;
-  setSt('st-gc', `✓ ${inserted} codes saved.`, 'ok');
+  // Celá dávka jedním zápisem (2026-12-30): vznikne celá, nebo vůbec. Po stovkách mohla vzniknout půlka a její kódy už nešly zobrazit.
+  const { error } = await sb.from('gift_codes').insert(rows);
   btn.disabled = false;
+  if (error) {
+    setSt('st-gc', error.code ? 'DB error, no code was saved: ' + error.message
+      : 'No answer from the database. Check EXISTING BATCHES for “' + batchId + '” before you generate again.', 'err');
+    loadBatches();
+    return;
+  }
+  setSt('st-gc', `✓ ${rows.length} codes saved.`, 'ok');
+  ukazKody(rows, batchId);
+  loadBatches();
+}
 
-  // Show results
+// Kódy dávky s odkazy na kartu a CSV — po vytvoření i kdykoli později z EXISTING BATCHES (2026-12-30: do té doby jen hned po vytvoření).
+function ukazKody(rows, davka) {
+  generatedCodes = rows;
   const card = document.getElementById('gc-result-card');
   card.style.display = 'block';
   document.getElementById('gc-result-note').textContent =
-    `${inserted} codes · ${credits} credits each · batch: ${batchId}`;
+    `${rows.length} codes · ${rows[0].credits} credits each · batch: ${davka}`;
   // Odkaz na kartu k tisku (2026-10-19): stránka CODE-web nese kód za # — na server se nepošle, nekončí v logu. Jeden vzhled = jedno
   // místo (§20): shrine kartu nekreslí, jen na ni odkazuje.
   const list = document.getElementById('gc-code-list');
@@ -876,10 +882,18 @@ async function generateCodes() {
   rows.forEach(r => {
     const a = document.createElement('a');
     a.href = kartaUrl(r); a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = r.code; a.style.color = 'var(--teal)'; a.style.display = 'block';
+    a.textContent = r.code + (r.used_by || r.used_at ? ' · used' : ''); a.style.color = 'var(--teal)'; a.style.display = 'block';
     list.appendChild(a);
   });
-  loadBatches();
+}
+async function openBatch(davka) {
+  setSt('st-gc', 'Loading codes…');
+  const { data, error } = await sb.from('gift_codes').select('code, credits, rune_name, batch_id, design, lang, channel, complimentary, used_by, used_at')
+    .eq('batch_id', davka).order('code').limit(1000);
+  if (error || !data.length) { setSt('st-gc', 'Codes could not be loaded' + (error ? ': ' + error.message : '.'), 'err'); return; }
+  setSt('st-gc', '');
+  ukazKody(data, davka);
+  document.getElementById('gc-result-card').scrollIntoView({ block: 'start' });
 }
 
 function kartaUrl(r) {
@@ -904,14 +918,20 @@ function downloadCSV() {
 async function loadBatches() {
   const el = document.getElementById('gc-batches'); if (!el) return;
   el.textContent = 'Loading…';
-  const { data, error } = await sb.from('gift_codes')
-    .select('batch_id, credits, used_by, used_at, created_at')
-    .order('created_at', { ascending: false });
-  if (error) { el.textContent = 'Error: ' + error.message; return; }
+  // Databáze vydá na dotaz nejvýš 1000 řádků a zbytek zamlčí (2026-12-30): od tisícího kódu by nejstarší dávky zmizely.
+  const data = [];
+  for (;;) {
+    const { data: cast, error } = await sb.from('gift_codes')
+      .select('batch_id, credits, used_by, used_at, created_at')
+      .order('created_at', { ascending: false }).order('code').range(data.length, data.length + 999);
+    if (error) { el.textContent = 'Error: ' + error.message; return; }
+    if (!cast.length) break;
+    data.push(...cast);
+  }
 
   // Group by batch
   const batches = {};
-  (data || []).forEach(row => {
+  data.forEach(row => {
     const b = row.batch_id || '(no batch)';
     if (!batches[b]) batches[b] = { total: 0, used: 0, credits: row.credits, date: row.created_at };
     batches[b].total++;
@@ -925,15 +945,17 @@ async function loadBatches() {
     const pct = Math.round(b.used / b.total * 100);
     const date = new Date(b.date).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
     return `<div style="padding:10px 0;border-bottom:1px solid var(--border);">
-      <div style="font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:1.5px;color:var(--gold);margin-bottom:4px;">${name}</div>
+      <div style="font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:1.5px;color:var(--gold);margin-bottom:4px;">${escapeHtml(name)}</div>
       <div style="font-size:0.85em;color:var(--muted);">
         ${b.used}/${b.total} used (${pct}%) · ${b.credits} credits each · ${date}
+        ${name === '(no batch)' ? '' : `<button class="rep-act" type="button" data-davka="${escapeHtml(name)}">show codes</button>`}
       </div>
       <div style="height:3px;background:var(--border);margin-top:6px;border-radius:2px;">
         <div style="height:100%;width:${pct}%;background:var(--teal);border-radius:2px;transition:width 0.4s;"></div>
       </div>
     </div>`;
   }).join('');
+  el.querySelectorAll('[data-davka]').forEach(b => { b.onclick = () => openBatch(b.dataset.davka); });
 }
 
 // ─── RUNE GRID ──────────────────────────────────────────
@@ -974,6 +996,8 @@ function onTeachTextEdit() {
 
 async function invokeRunar() {
   if (!teachRune) return;
+  const pro = teachPro = { rune: teachRune, lang };
+  teachText = ''; teachVersion = null; teachPreviewBlob = null;   // verze platí jen pro jedno uložení (2026-12-30: druhá runa dostala číslo první)
   document.getElementById('btn-invoke').disabled = true;
   document.getElementById('btn-teach-voice').style.display = 'none';
   document.getElementById('btn-save-voice').style.display = 'none';
@@ -996,6 +1020,7 @@ async function invokeRunar() {
   const prompt = buildReadingPrompt(u, teachRune, lang, corrections);
 
   const res = await callProxy(sys, prompt, RUNAR_MODES.quick_reading.max_tokens); // stejná délka jako produkční single
+  if (teachPro !== pro) return;   // mezitím začala jiná runa
   if (res.error) {
     setSt('st-invoke', 'Failed: ' + res.error, 'err');
     document.getElementById('btn-invoke').disabled = false;
@@ -1006,6 +1031,7 @@ async function invokeRunar() {
   // zadny post-processor uz neexistuje — applyISCorrections smazana 2026-08-09.
   teachText = _parseSegments(res.text).reading.trim();
   await stream('teach-txt', teachText);
+  if (teachPro !== pro) return;
 
   // Show editable textarea with generated text
   const editEl = document.getElementById('teach-edit');
@@ -1017,12 +1043,14 @@ async function invokeRunar() {
   document.getElementById('btn-teach-voice').disabled = false;
   setRuneText('btn-teach-voice', tUI('voice_btn'));
 
-  setSt('st-invoke', tUI('st_spoken'), 'ok');
+  setSt('st-invoke', tUI('st_spoken') + ' · ' + pro.rune.n + ' ' + pro.lang.toUpperCase(), 'ok');
+  document.getElementById('btn-invoke').disabled = !teachRune;
 }
 
 // ─── STATIC VOICE ───────────────────────────────────────
 async function generateStaticVoice() {
-  if (!teachText || !teachRune) return;
+  const pro = teachPro;
+  if (!teachText || !pro) return;
   const btn = document.getElementById('btn-teach-voice');
   btn.disabled = true;
   setRuneText(btn, tUI('voice_btn_loading'));
@@ -1038,7 +1066,7 @@ async function generateStaticVoice() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json',
                  ...(_teachSession?.access_token ? { Authorization: 'Bearer ' + _teachSession.access_token } : {}) },
-      body: JSON.stringify({ text: teachText, lang: lang || 'en' })
+      body: JSON.stringify({ text: teachText, lang: pro.lang })
     });
 
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -1046,7 +1074,8 @@ async function generateStaticVoice() {
     if (data.error) throw new Error(data.error);
     if (!data.audio_url) throw new Error('No audio_url in response');
 
-    const teachBlob = await fetch(data.audio_url).then(r => r.blob());
+    const teachBlob = await hlasBlob(data.audio_url);   // ne fetch(): na data: ho ostrá adresa zakazuje (2026-12-30; náhled hlasu od 23. 12. nešel)
+    if (teachPro !== pro) return;
     teachPreviewBlob = teachBlob;
     const teachBlobUrl = URL.createObjectURL(teachBlob);
     teachAudioUrl = data.audio_url;
@@ -1068,7 +1097,8 @@ async function generateStaticVoice() {
 }
 
 async function saveStaticVoice() {
-  if (!teachText || !teachRune) return;
+  const pro = teachPro;
+  if (!teachText || !pro) return;
   const btn = document.getElementById('btn-save-voice');
   btn.disabled = true;
   setSt('st-teach-voice', tUI('teach_voice_saving'));
@@ -1078,8 +1108,8 @@ async function saveStaticVoice() {
     if (!teachVersion) {
       const { data: maxRow, error: maxErr } = await sb.from('runar_static_audio')
         .select('version')
-        .eq('rune_name', teachRune.n)
-        .eq('lang', lang)
+        .eq('rune_name', pro.rune.n)
+        .eq('lang', pro.lang)
         .order('version', { ascending: false })
         .limit(1)
         .maybeSingle();
@@ -1097,9 +1127,9 @@ async function saveStaticVoice() {
                  ...(_elSession?.access_token ? { Authorization: 'Bearer ' + _elSession.access_token } : {}) },
       body: JSON.stringify({
         text:       teachText,
-        rune_name:  teachRune.n,
-        rune_glyph: teachRune.g,
-        lang:       lang || 'en',
+        rune_name:  pro.rune.n,
+        rune_glyph: pro.rune.g,
+        lang:       pro.lang,
         version:    teachVersion,
         ...(audioB64 ? { audio_b64: audioB64 } : {}),
       })
@@ -1109,7 +1139,8 @@ async function saveStaticVoice() {
     const data = await res.json();
     if (data.error) throw new Error(data.error);
 
-    setSt('st-teach-voice', `✓ ${teachRune.n} — version ${teachVersion} saved. Rune is ready.`, 'ok');
+    setSt('st-teach-voice', `✓ ${pro.rune.n} ${pro.lang.toUpperCase()} — version ${teachVersion} saved. Rune is ready.`, 'ok');
+    teachVersion = null;   // další uložení si vezme další číslo
     btn.textContent = 'SAVED ✓';
     btn.disabled = true;
     document.getElementById('btn-next-rune').style.display = 'block';
@@ -1138,7 +1169,7 @@ function resetTeach() {
   document.getElementById('teach-audio').src = '';
   document.getElementById('teach-rune-info').textContent = 'No rune selected.';
   document.querySelectorAll('#teach-grid .rb').forEach(b => b.classList.remove('on'));
-  teachRune = null; teachText = ''; teachAudioUrl = null; teachVersion = null; teachPreviewBlob = null;
+  teachRune = null; teachPro = null; teachText = ''; teachAudioUrl = null; teachVersion = null; teachPreviewBlob = null;
   document.getElementById('btn-invoke').disabled = true;
   document.getElementById('btn-teach-voice').style.display = 'none';
   setRuneText('btn-teach-voice', tUI('voice_btn'));
@@ -1297,20 +1328,20 @@ async function saveCorrection() {
   setSt('st-corr', tUI('st_saving'));
   const rec = { original_phrase: from, replacement_phrase: to, context: document.getElementById('corr-ctx').value.trim() || null, lang_scope: corrScope, created_at: new Date().toISOString() };
   try { const { error } = await sb.from('runar_corrections').insert([rec]); if (error) throw error; setSt('st-corr', tUI('st_saved'), 'ok'); }
-  catch (e) { const saved = JSON.parse(localStorage.getItem('runar_corr') || '[]'); saved.push(rec); localStorage.setItem('runar_corr', JSON.stringify(saved)); setSt('st-corr', tUI('st_saved_local'), 'ok'); }
+  // Neuložená oprava (2026-12-30): do té doby zůstala jen v tomhle prohlížeči, hlásila zeleně „Saved locally“ a do čtení se nikdy nedostala.
+  catch (e) { setSt('st-corr', 'Not saved: ' + (e.message || e) + ' — try again.', 'err'); return; }
   document.getElementById('corr-from').value = ''; document.getElementById('corr-to').value = ''; document.getElementById('corr-ctx').value = '';
   loadCorrections();
 }
 
 async function loadCorrections() {
-  let items = [], zDb = true;
+  let items = [];
   // 2026-10-12: Supabase chybu nevyhodí, vrátí { error } — do té doby se při výpadku DB ukázalo „No corrections yet.“
-  // místo korekcí uložených v prohlížeči (runar_corr), na které tahle větev myslela.
   try {
     const { data, error } = await sb.from('runar_corrections').select('*').order('created_at', { ascending: false }).limit(50);
     if (error) throw error;
     items = data || [];
-  } catch (e) { items = JSON.parse(localStorage.getItem('runar_corr') || '[]'); zDb = false; }
+  } catch (e) { document.getElementById('corr-list').innerHTML = ''; setSt('st-corr', 'Corrections could not be loaded: ' + (e.message || e), 'err'); return; }
   // Normalize to shared correction format for getCorrPrompt()
   corrections = normalizeCorrections(items);
   const list = document.getElementById('corr-list');
@@ -1322,7 +1353,7 @@ async function loadCorrections() {
     d.innerHTML = `<div><div class="corr-from">"${escapeHtml(it.original_phrase)}"</div><div class="corr-to">→ "${escapeHtml(it.replacement_phrase)}"</div>`
       + (it.context ? `<div class="corr-ctx">${escapeHtml(it.context)}</div>` : '') + `</div>`
       + `<div class="corr-side"><div class="corr-scope">${escapeHtml((it.lang_scope || 'both').toUpperCase())}</div>`
-      + (zDb && it.id ? `<button class="detail-delete corr-del" type="button">✕ DELETE</button>` : '') + `</div>`;
+      + (it.id ? `<button class="detail-delete corr-del" type="button">✕ DELETE</button>` : '') + `</div>`;
     const b = d.querySelector('.corr-del');
     if (b) b.addEventListener('click', () => deleteCorrection(it));
     list.appendChild(d);

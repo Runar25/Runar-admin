@@ -1263,3 +1263,9 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - ✖ **8a22120d, 4c83224d, e1d7fd32 — detail navíc a úhel × obraz:** vady VD23 a VD24 v kostře (příčina u VD23 doložena složeným zadáním:
   pokyn obrazu „down to one detail the sentence does not name“); úhly podle obrazu a skupin run → pokus P21 a lab V4.
   *(prověřeno 2026-12-21, CODE-v4: u obrazů se sférou (Kenaz V4) je doplněk „one detail“ vypnutý (`v2/runar-character.js` ř. 918); u ostatních run se v2 neopravuje, nahradí ji V4; úhly × obraz žijí jako pokus P21 v `docs/kostra/pokusy.json`)*
+
+### Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tune)
+- [ ] **Limit 15 hlasů testera jde souběhem překročit:** počet se čte a zapisuje zvlášť, dvě klepnutí naráz projdou obě. Brzda kreditů platí dál, škoda je hlas nebo dva.
+- [ ] **Hlášení z appky smí vložit i nepřihlášený** (politika `bug_reports_insert`): jen zápis, nic se nepřečte. Zpřísnit spolu s další změnou databáze.
+- [ ] **PAYBACK po převodu repa na soukromé:** ceník se čte z veřejné adresy repa; tehdy dát funkci přístup nebo ceník uložit do databáze.
+- [ ] **Neuložená poznámka v deníku** se ztratí při obnovení stránky; na telefonu nezkoušeno.

@@ -1,17 +1,20 @@
 // appka_situace.js — skutečná appka v prohlížeči s vymyšlenou relací a podvrženou databází (nic neodejde ven). Spodek kontrol
-// verify_odchod_uctu.js a verify_cesty_cteni.js; vyňato 2026-12-30, aby druhá kontrola nebyla kopií první (§18).
+// verify_odchod_uctu.js, verify_cesty_cteni.js a verify_administrace.js; vyňato 2026-12-30, aby druhá kontrola nebyla kopií první (§18).
 //   const { situace, konec, UID, UCET, relace, b64, sleep, ref } = await spust(75);   // strop v sekundách
 //   const s = await situace({ ulozena: 3600, profil: { tier: 'rune_seeker' } });   s.ev(kód) · s.az(podmínka, ms) · s.volani
+// Jiná stránka: stranka: '/runar-shrine.html', email, hotovo: 'podmínka'. odpoved(url, metoda, telo) smí vrátit { kod, telo } a přebije
+// podvrženou databázi. Stránky dostávají stejná pravidla obsahu (CSP) jako ostrá adresa, z hosting/_headers (2026-12-30: náhled hlasu tím neprošel).
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), cp = require('child_process');
 const V2 = path.join(path.resolve(process.env.RUNAR_ROOT || path.join(__dirname, '..', '..')), 'v2');
+const CSP = (fs.readFileSync(path.join(V2, '..', 'hosting', '_headers'), 'utf8').match(/Content-Security-Policy: (.+)/) || [])[1].trim();
 const TYPY = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json', '.woff2': 'font/woff2' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const srv = http.createServer((req, res) => {
   const f = path.join(V2, decodeURIComponent(req.url.split('?')[0]));
   if (!f.startsWith(V2) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); res.end(); return; }
-  res.writeHead(200, { 'Content-Type': TYPY[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  res.writeHead(200, { 'Content-Type': TYPY[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP });
   fs.createReadStream(f).pipe(res);
 });
 const UID = '00000000-0000-4000-8000-000000000001';
@@ -39,7 +42,8 @@ async function spust(strop) {
   const ref = (fs.readFileSync(path.join(V2, 'runar-config.js'), 'utf8').match(/https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1];
 
   // Jedna situace = vlastní čisté úložiště. token503 = obnova relace selhává; odber = co databáze vrátí na dotaz po řádku odběru.
-  async function situace({ ulozena, token503 = false, odber = [], profil = {} }) {
+  async function situace({ ulozena, token503 = false, odber = [], profil = {}, stranka = '/runar-reader.html', email = '', hotovo = '', odpoved = null }) {
+    const ucet = email ? Object.assign({}, UCET, { email }) : UCET, rel = (za) => Object.assign(relace(za), { user: ucet });
     const { browserContextId } = await cmd('Target.createBrowserContext');
     const { targetId } = await cmd('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await cmd('Target.attachToTarget', { targetId, flatten: true });
@@ -48,19 +52,20 @@ async function spust(strop) {
       if (d.method !== 'Fetch.requestPaused') return;
       const u = d.params.request.url, met = d.params.request.method, opt = met === 'OPTIONS', tok = !opt && /\/auth\/v1\/token/.test(u);
       if (!opt) volani.push(met + ' ' + u.replace(/^https?:\/\/[^/]+/, '').split('?')[0]);
-      const telo = opt ? {} : tok ? (token503 ? { message: 'test' } : relace(3600)) : /auth.v1.user/.test(u) ? UCET : /user_profiles/.test(u) ? [Object.assign({}, PROFIL, profil)] : /push_subscriptions/.test(u) && met === 'GET' ? odber : [];
-      c('Fetch.fulfillRequest', { requestId: d.params.requestId, responseCode: tok && token503 ? 503 : 200, responseHeaders: HLAV, body: Buffer.from(JSON.stringify(telo)).toString('base64') });
+      const vl = !opt && odpoved && odpoved(u, met, d.params.request.postData || '');
+      const telo = vl ? vl.telo : opt ? {} : tok ? (token503 ? { message: 'test' } : rel(3600)) : /auth.v1.user/.test(u) ? ucet : /user_profiles/.test(u) ? [Object.assign({}, PROFIL, profil)] : /push_subscriptions/.test(u) && met === 'GET' ? odber : [];
+      c('Fetch.fulfillRequest', { requestId: d.params.requestId, responseCode: vl && vl.kod ? vl.kod : tok && token503 ? 503 : 200, responseHeaders: HLAV, body: Buffer.from(JSON.stringify(telo)).toString('base64') });
     };
     for (const x of ['Page', 'Runtime']) await c(x + '.enable');
     await c('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await c('Fetch.enable', { patterns: [{ urlPattern: '*supabase.co*' }] });
     await c('Page.addScriptToEvaluateOnNewDocument', { source: `if (!localStorage.getItem('zkouska')) { localStorage.setItem('zkouska','1');
-      localStorage.setItem('sb-${ref}-auth-token', ${JSON.stringify(JSON.stringify(relace(ulozena)))}); localStorage.setItem('runar_lang','en'); localStorage.setItem('runar_wts_seen','1'); }
+      localStorage.setItem('sb-${ref}-auth-token', ${JSON.stringify(JSON.stringify(rel(ulozena)))}); localStorage.setItem('runar_lang','en'); localStorage.setItem('runar_wts_seen','1'); }
       navigator.sendBeacon = function () { return true; };` });
-    await c('Page.navigate', { url: ZAKLAD });
+    await c('Page.navigate', { url: ZAKLAD.replace('/runar-reader.html', stranka) });
     const ev = async (e) => { const r = await c('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); return r.exceptionDetails ? { EXC: r.exceptionDetails.exception && r.exceptionDetails.exception.description } : r.result && r.result.value; };
     const az = async (e, ms) => { for (let i = 0; i < ms / 100; i++) { if ((await ev(`(() => { try { return !!(${e}); } catch (x) { return false; } })()`)) === true) return true; await sleep(100); } return false; };
-    await az(`startHotov && currentUser && ${token503 ? 'true' : 'profileLoaded && priznakyNacteny'}`, 15000);
+    await az(hotovo || `startHotov && currentUser && ${token503 ? 'true' : 'profileLoaded && priznakyNacteny'}`, 15000);
     return { ev, az, volani };
   }
   const KLIC = `localStorage.getItem('sb-${ref}-auth-token')`;

@@ -38,6 +38,8 @@
       var data = await res.json();
       if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
       render(data.reports || []);
+      var n = (data.reports || []).length;
+      if (data.total > n) list.insertAdjacentHTML('afterbegin', '<div class="empty">Showing the newest ' + n + ' of ' + Number(data.total) + '.</div>');   // 2026-12-30: starší tiše chyběly
     } catch (e) {
       list.innerHTML = '';
       setErr('Error: ' + e.message);

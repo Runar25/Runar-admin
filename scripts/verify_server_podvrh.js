@@ -303,6 +303,11 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   await import(F('list-reports/index.ts')); const hlaseni = globalThis.__obsluha;
   nacti({}); T.bug_reports = Array.from({ length: 409 }, (_x, i) => ({ id: 'h' + i, status: 'new' })); r = await posli(hlaseni, {});
   over('seznam hlášení řekne, kolik jich je celkem', r.s === 200 && r.d.reports.length === 300 && r.d.total === 409, r.d.reports?.length + ' z ' + r.d.total);
+  { const sit = globalThis.fetch; let volano = 0; globalThis.fetch = async () => { volano++; return new Response('CENIK'); };
+    const a = await posli(hlaseni, { action: 'pricing' }), kdo = globalThis.__db.auth.getUser;
+    globalThis.__db.auth.getUser = async () => ({ data: { user: { id: A, email: 'nekdo@zkouska.test' } }, error: null });
+    const b = await posli(hlaseni, { action: 'pricing' }); globalThis.__db.auth.getUser = kdo; globalThis.fetch = sit;
+    over('ceník pro PAYBACK dostane jen admin', a.s === 200 && a.d.text === 'CENIK' && b.s === 403 && volano === 1, a.s + ' ' + b.s + ' ' + volano); }
   await import(F('voice-usage/index.ts')); const spotreba = globalThis.__obsluha; ENV.ELEVENLABS_API_KEY = 'x';
   nacti({ is_tester: true }); T.voice_quota_snapshots = []; T.allowed_emails = []; const dnesIso = new Date().toISOString();
   T.voice_usage = Array.from({ length: 1300 }, (_x, i) => ({ id: i, user_id: A, chars: 10, model: 'eleven_v3', source: 'dynamic', created_at: dnesIso }));

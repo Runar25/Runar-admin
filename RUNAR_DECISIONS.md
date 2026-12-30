@@ -194,3 +194,13 @@
 - **Hranice:** patnáctý hlas testera jde souběhem o jeden dva překročit (brzda kreditů platí dál). Přestane-li běžet celý plánovač, nepřijde ani souhrn; to pozná noční záloha na počítači.
 - **Nosič:** `scripts/verify_server_podvrh.js` (68 zkoušek na skutečném kódu), `scripts/verify_el_historie.js`, 19 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): žádný.
+
+## 2026-12-30 (4) — Administrace ukládá pod správné jméno; po přerušené záloze nezůstanou nezašifrovaná data
+
+- **Rozhodl:** owner 2026-12-30 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Teach:** hlas i uložení patří runě a jazyku, pro které text vznikl; do té doby se vzalo to, co bylo vybrané při klepnutí. Každé uložení dostane vlastní číslo verze. Náhled hlasu od přechodu na Cloudflare nešel, protože ostrá adresa zakazuje číst nahrávku tímhle způsobem.
+- **Opravy textu a dárkové kódy:** neuložená oprava to řekne a pole nechá (dřív zeleně „Saved locally“ a do čtení se nedostala). Dávka kódů vznikne celá, nebo vůbec; kódy a CSV jdou otevřít i později.
+- **PAYBACK:** ceník na ostré adrese není, záložka ho teď dostane přes `list-reports` jen pro adminy. Zdroj zůstává `RUNAR_PRICING.md`. Až bude repo soukromé, funkce ho přestane číst a záložka to řekne.
+- **Zálohy:** přerušený běh nechal v dočasné složce rozbalená data. Záloha i zkouška obnovy teď takové zbytky smažou, starší než dvě hodiny; složku z 29. 12. nechají, o té rozhodne owner (T-45). Když databáze v noci neodpoví vůbec, uslyší to každá session při další zprávě.
+- **Nosič:** `scripts/verify_administrace.js` (10 zkoušek v prohlížeči s pravidly ostré adresy, smoke ㊩, 12 útoků), `scripts/utils/zbytky_tmp.js --test`, `scripts/utils/zaloha_db.js --test-hlidka`.
+- Affected doc(s): `docs/projekt-mapa.md`, `RUNAR_BACKLOG.md`.

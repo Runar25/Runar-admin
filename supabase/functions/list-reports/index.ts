@@ -51,6 +51,14 @@ serve(async (req) => {
       return json({ success: true });
     }
 
+    // Ceník pro záložku PAYBACK (2026-12-30): ostrá appka se nahrává bez docs a její pravidla cizí adresu volat nedovolí. Zdroj zůstává jeden
+    // (RUNAR_PRICING.md v repu). Až bude repo soukromé, tenhle dotaz selže a záložka to řekne.
+    if (action === "pricing") {
+      const r = await fetch("https://raw.githubusercontent.com/Runar25/Runar-admin/main/RUNAR_PRICING.md", { signal: AbortSignal.timeout(15000) });
+      if (!r.ok) return json({ error: "pricing: HTTP " + r.status }, 502);
+      return json({ text: await r.text() });
+    }
+
     // action === "list"
     let q = sb.from("bug_reports")
       .select("id,tester,type,message,suggested_replacement,flagged_text,flagged_source,i18n_key,screen_context,locale,app_version,reported_at,synced_at,status", { count: "exact" })

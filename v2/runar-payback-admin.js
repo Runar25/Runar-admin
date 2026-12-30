@@ -196,20 +196,30 @@
     }).join('');
   }
 
+  // Ceník: na počítači přímo soubor z repa; na ostré adrese (2026-12-30) přes funkci jen pro adminy — appka se nahrává bez docs, takže tam
+  // záložka od přechodu na Cloudflare končila chybou 404.
+  async function cenik() {
+    var r = await fetch('../RUNAR_PRICING.md', { cache: 'no-store' });
+    if (r.ok) return r.text();
+    var tk = await sessionToken();
+    if (!tk) throw new Error('Not signed in as admin');
+    r = await fetch(SB_URL + '/functions/v1/list-reports', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk }, body: '{"action":"pricing"}' });
+    var d = await r.json();
+    if (!r.ok || !d.text) throw new Error(d.error || ('HTTP ' + r.status));
+    return d.text;
+  }
   root.loadPayback = async function () {
     var box = $('pb-root');
     if (!box) return;
     if (P) return;   // jednou za otevření stránky; nová čísla z docu = obnovit stránku
     box.innerHTML = '<p class="pb-note">Reading RUNAR_PRICING.md…</p>';
     try {
-      var r = await fetch('../RUNAR_PRICING.md', { cache: 'no-store' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      var p = parsePricing(await r.text());
+      var p = parsePricing(await cenik());
       if (p.chyby.length) throw new Error(p.chyby.join('; '));
       P = p;
       vykresli();
     } catch (e) {
-      box.innerHTML = '<p class="pb-err">Could not read the numbers from RUNAR_PRICING.md (' + esc(e.message || e) + '). The calculator does not guess — fix the table in the doc.</p>';
+      box.innerHTML = '<p class="pb-err">Could not read the numbers from RUNAR_PRICING.md (' + esc(e.message || e) + '). The calculator does not guess.</p>';
     }
   };
 })(typeof window !== 'undefined' ? window : this);

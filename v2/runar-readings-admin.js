@@ -146,7 +146,10 @@
     if (list && list.scrollIntoView && _f.img) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  // Pořadí dotazu (2026-12-30): odpověď na starší výběr, která přijde později, nesmí přepsat seznam ani chybu novějšího.
+  var _dotaz = 0;
   window.loadReadings = async function () {
+    var muj = ++_dotaz;
     var list = document.getElementById('readings-list');
     if (!list) return;
     list.innerHTML = '<div class="empty">Loading…</div>';
@@ -160,10 +163,12 @@
         body: JSON.stringify({ action: 'list', lang: _lang, limit: _rune ? 500 : 100, testers_only: _testersOnly, rune: _rune || undefined }),
       });
       var data = await res.json();
+      if (muj !== _dotaz) return;
       if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
       _rows = data.readings || [];
       renderAll();
     } catch (e) {
+      if (muj !== _dotaz) return;
       list.innerHTML = '';
       setErr('Error: ' + e.message);
     }

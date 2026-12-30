@@ -44,7 +44,7 @@ runar-readings-admin.js — shrine: prohlížeč čtení (edge fn list-readings)
 runar-reports-admin.js — shrine: prohlížeč hlášení (edge fn list-reports)
 runar-voice-admin.js — shrine: záložka VOICE, stav ElevenLabs (edge fn voice-usage)
 runar-testers-admin.js — shrine: záložka TESTERS, účty testerů a týmu — čtení, Asky, hlasy, cena (edge fn voice-usage {accounts})
-runar-payback-admin.js — shrine: záložka PAYBACK, kalkulačka návratnosti (čte tabulky RUNAR_PRICING.md)
+runar-payback-admin.js — shrine: záložka PAYBACK, kalkulačka návratnosti (čte tabulky RUNAR_PRICING.md; na ostré adrese přes list-reports)
 runar-help.html · runar-privacy.html — návod, zásady soukromí
 runar-reader.html — produkční app
 runar-reader.css — styly
