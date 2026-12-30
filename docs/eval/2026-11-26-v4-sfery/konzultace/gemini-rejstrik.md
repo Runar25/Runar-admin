@@ -98,3 +98,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-30 | https://share.gemini.google/3Vww671QjIcq | zastavit scénu u volby, rozbor písku v botě, semínko a plán pro další runy, bouřka na hoře, čtvrtá věta |
 | 2026-12-30 | https://share.gemini.google/nUb6NNvl5szl | čtvrtá věta: proč ne teplo, co zastupuje oheň a uhlík, čtení proti sféře |
 | 2026-12-30 | https://share.gemini.google/TGbNKva370bS | čtvrtá věta (b) o uhlících; pravidlo o slovech ohně: jeden obraz na sféru |
+| 2026-12-30 | https://share.gemini.google/4FsWml9tBYYs | audit osmi souborů pro Gemini (zamítnuté věty mezi schválenými, existující ✦ k polenu), lab jádra §93 |

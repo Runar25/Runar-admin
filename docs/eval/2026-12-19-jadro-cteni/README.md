@@ -1506,3 +1506,28 @@ Balíček pisatele 0c9bcb2464 (karta myšlenky dostala řádek *Needed to write*
 | (d) *It takes some strength to be helped.* | blízko otřepanému *it takes strength to ask for help* | REWRITE (opakuje větu 4) | PASS, 4. (známé) |
 
 **Díra:** balíček pro ✦ nenese řádek karty single *who is addressed* (✦ neříká *you*); dnešní návrhy ho drží. Doplnit do `zdroje.js` po pushi CODE-tune.
+
+## 93. Audit osmi souborů pro Gemini: můj a jeho (2026-12-30)
+
+Ownerova otázka Gemini: projít všechny poslané soubory a hledat chyby, nedodělky, duplikáty, díry a nesrovnalosti; mně: napřed odpovědět sám,
+pak porovnat (https://share.gemini.google/4FsWml9tBYYs). Vlastní audit jsem sepsal před otevřením jeho odpovědi.
+
+**Shoda:** seznam schválených textů v hesle (oddíl 8.4) nesl zamítnuté věty; K61 je „v záloze“ a zároveň v appce zapnutý; zastaralé oddíly
+rejstříku pokusů; T06.
+
+**Našel Gemini, já ne (ověřeno v repu):**
+- ✦ k mokrému polenu už existuje: *Some help takes before it gives.* (#194), od H238 jako pevný text v appce. Můj štítek „v1 (new)“ byl
+  chybný. Proč jsem ji minul: ✦ zkoušená uvnitř celého čtení je v rejstříku pod „Single reading“, ne pod „Thought ✦“.
+- čtení s dřívím na pláži (#198) zůstalo mezi schválenými, ač ho H302 zrušil.
+- karta Zrcadla a Lucerny nemá řádek „Needed to write“ (balíček pro Zrcadlo proto hlásí MISSING).
+- strojové vzory propouštějí *I'm*, *journey*, *for two days* a označí *fog begins to lift* (patří CODE-tune).
+
+**Našel jsem já, on ne:** balíček pisatele nese čtyři vypnuté obrazy, které rozuzlují děj (K28, K58, K63, K67), a neschválené stíny 3.2 a 3.3;
+T25 proti H315; řádek Lucerny 2 špatně přeložil ownerovu větu (H221); „where a person finds themselves“ slibuje pisateli řádek, který
+neexistuje; rozbor pod obrazem se má psát před každou větou a neexistuje žádný; karta sfér opakuje pravidla obrazu z T14, T18 a T20.
+
+**Kde se Gemini mýlí:** balíček T06, T07, T12, T13 neopakuje záměrně (nese je karta Rúnara); K27 a K29 zapnuté oba neporušují „jeden z
+motivu“ (ten řídí, co se nabídne); otočení kamene (H327) už neplatí, H337.
+
+**Opraveno hned:** #165, #167, #183, #198, #268, #269, #270. **Čeká na ownerovo „platí“** (platné řádky): T25 (proti H315), řádek Lucerny 2 (H221), později „writer inputs“ v kartě single (počet vzorových čtení).
+**Zbývá:** filtr obrazů a stíny v balíčku (`scripts/utils/zdroje.js`) a dělení verdiktu (`stav_runy.js`) po pushi.
