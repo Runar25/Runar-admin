@@ -156,8 +156,8 @@ table{border-collapse:collapse;max-width:900px;font-size:14.5px}td,th{border-bot
 <h2>4. Deník se Zrcadlem a Lucernou (vybráno)</h2>
 <p class="uv">Vlevo seznam: ALL RUNES ⌄ rozbalí výběr jako dnes, nové jsou v něm jen The Mirror a The Lantern. Vpravo otevřené čtení se vším, co k němu patří. Šedé pruhy jsou texty, které ještě nejsou napsané.</p>
 <div class="telefony" id="p4"></div>
-<h2>5. Zrcadlo: hladina, nebo rub kamene</h2>
-<p class="uv">Přepínač přehraje všechny tři hned. Zlatý proužek hladiny je stejný a na stejném místě jako v Lucerně 2. U výkladů jsou místo textu pruhy, protože Zrcadla výkladů ještě nejsou napsaná.</p>
+<h2>5. Zrcadlo: rub kamene, hladina v záloze</h2>
+<p class="uv">Přepínač přehraje obě podoby hned. Zlatý proužek hladiny je stejný a na stejném místě jako v Lucerně 2. U výkladů jsou místo textu pruhy, protože Zrcadla výkladů ještě nejsou napsaná.</p>
 <div class="ov" id="o5"></div>
 <div class="telefony" id="p5"></div>
 <script>
@@ -403,7 +403,7 @@ function losuj(z,hotovo){var ra=[].slice.call(z.querySelectorAll('.ra')),b=z.que
 var SF=[['A. Jen slova (vybráno)','Vybraná sféra svítí, ostatní se ztlumí, zlaté tlačítko otevře čtení.','A'],['B. Kapitoly (v záloze)','Nejdřív jen názvy. Věta vybrané sféry se objeví na svém místě pod nimi, nic se neposune.','B']].map(function(q){return telS('p1',q[0],q[1],{misto:'sfery',t:q[2]})});
 var LU=[telS('p3','Lucerna 2 (vybráno)','Zhoupne se už cestou nahoru, zmizí a její světlo se rozlije do zlatého proužku, stejného jako u měsíců v deníku.',{misto:'lu',ucet:2,dal:2})];
 var DE=[telS('p4','Seznam','Zkus v ALL RUNES ⌄ vybrat The Lantern: u každého čtení se ukáže jen jeho otázka.',{misto:'zaznam',sez:1}),telS('p4','Otevřené čtení','Čtení, Zrcadlo, Lucerna a poznámka pod sebou.',{misto:'zaznam'})];
-var ZC=[telS('p5','Hladina, dřívější verze','Z 29. prosince: kameny přilétnou shora a dopadnou do vody ve tvaru výkladu.',{misto:'pred'}),telS('p5','Hladina, z řady do tvaru','Totéž, ale kameny jsou vidět od začátku v jedné řadě a padají pomaleji.',{misto:'pred',rada:1}),telS('p5','Rub kamene','Kámen se otočí, na okamžik zezadu prosvitne runa a zhasne před textem.',{misto:'pred',gl:1})];
+var ZC=[telS('p5','Rub kamene (vybráno)','Kámen se otočí, na okamžik zezadu prosvitne runa a zhasne před textem.',{misto:'pred',gl:1}),telS('p5','Hladina (záloha)','Kameny jsou od začátku vidět v řadě a do vody dopadnou ve tvaru výkladu.',{misto:'pred',rada:1})];
 DE[0].na('seznam');
 (function(){var el=document.getElementById('o5'),v=0;function kr(){el.innerHTML=['Jedna runa','Norns','The Cross','Horseshoe','Yggdrasil'].map(function(n,i){return '<button data-v="'+i+'" class="'+(v===i?'on':'')+'">'+n+'</button>'}).join('')+'<button data-v="z">Přehrát znovu</button>'}
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v!=='z')v=+b.dataset.v;kr();ZC.forEach(function(a){a.s.tvar=v;a.na('zr')})};kr()})();
