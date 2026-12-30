@@ -6,10 +6,9 @@
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
-- **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune. Význam runy je
-  vybraný (náhled `docs/nahledy/2026-12-30-vyznam-runy.html`) a předaný ke stavbě do dnešní appky; po nasazení projít v appce.
-- **Svíčka pod textem** (owner 2026-12-30): příčina a ověřená oprava předané CODE-tune; po nasazení přeměřit návod, rituál, Kolekci, runu dne.
-- Nový vzhled je naživo v appce (v1007) i na webu, přeměřený 2026-12-27 a 28 bez vady; čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`).
+- **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune.
+- **Text na střed a zlatý proužek** jsou naživo v appce (v1031) i na webu od 2026-12-30, oboje projité naživo v IS i EN (Kolekce, návod,
+  rituál, význam 25 run, stránky run); čeká se, co owner řekne na telefonu. Svíčka runy dne u krátkého textu 20 px pod ním → předáno CODE-tune.
 - **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
   `supabase-pro-rozhodnuti` (2027-03-15).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
@@ -28,7 +27,7 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-45** (2026-12-30) Text pod vystředěnou runou je na střed; má svíčka ležet nad ním místo stát vpravo, i v dnešní appce? Potom zarovnat i stránky run na webu a jejich krátkou čárku (`scripts/web_runy.py`), naráz s appkou.
+- **W-45** (2026-12-30) Text pod vystředěnou runou je na střed; má svíčka ležet nad ním místo stát vpravo, i v dnešní appce?
 
 ## Zodpovězeno
 - (2026-12-30) W-44 „ano, dej proužek na všechna tři místa a srovnej měsíc“; text pod vystředěnou runou nebo nadpisem na střed → `kostra/rozhrani-v4.md`; appka předaná CODE-tune.
