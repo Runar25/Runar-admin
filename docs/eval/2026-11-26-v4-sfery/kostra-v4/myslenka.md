@@ -2,7 +2,7 @@
 
 **State:** STABLE — the direction holds; the principles of the spheres are written only for Kenaz (entry section 2, M1–M7, H182) and there is no test of ✦ from a principle.
 **What it is:** one sentence under the reading that the person takes away (H66). The deeper meaning of the reading without the image.
-**Before it:** single reading ([single.md](single.md)) · **after it:** in the app today Ask and the journal; in V4 the stone turns, and for Rune Seeker its back is an invitation (H327) · **counterpart:** rune of the day ([runa-dne.md](runa-dne.md)). 🔶
+**Before it:** single reading ([single.md](single.md)) · **after it:** in the app today Ask and the journal; in V4 the stone falls into the water, and for Rune Seeker an invitation stands under the golden line (H337) · **counterpart:** rune of the day ([runa-dne.md](runa-dne.md)). 🔶
 **Needed to write — thought:** what it is · content · pattern — while any of them is not approved, the writer's package says MISSING and no ✦ is written. 🔶
 
 ## In the app today (from the code — written by a machine, do not edit by hand)
@@ -24,7 +24,7 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 | what | rule and why | state |
 |---|---|---|
 | who has it | **Rune Seeker** reads the thought of the reading as the sentence ✦; for Standard and Premium the thought turns into the Mirror, which stands in its place — nobody gets both ([Who gets what](../kostra-v4.md), H183, H188) | ✅ |
-| the step up | for Rune Seeker ✦ also makes a person want to go on to Standard or Premium (H324): the sentence stays whole; under it the same button as the others have (LOOK INTO THE MIRROR, H330), the stone turns and its back carries an invitation where the others get the Mirror (H327). Screen and order: `kostra/rozhrani-v4.md`, step 3 — end of it | 🔶 wording of the invitation open |
+| the step up | for Rune Seeker ✦ also makes a person want to go on to Standard or Premium (H324): the sentence stays whole; under it the same button as the others have (LOOK INTO THE MIRROR, H330), the stone falls into the water the same way and an invitation stands under the golden line where the others get the Mirror (H337). Screen and order: `kostra/rozhrani-v4.md`, step 3 — end of it | 🔶 wording of the invitation open |
 | source | each sphere gets a written **principle** — how to look at the matter one step further than the action of the image shows (with the grain in the shoe: look one step ahead, not only at the pain under the heel). The rune of the day is written in advance from the principle. **✦ is written in advance for each tension, as the short form of its Mirror; the model does not compose it** (H214; the model-composed ✦ is defect VD33). The source is the principle of the sphere, not the Collection (H66) | 🔶 proposal |
 | content | must not sum up the image or repeat sentence 4 — it is **the deeper meaning without the image**, no things from the scene; it adds a direction that is not in the image (H78, H104) | ✅ |
 | pattern | 💡 *Getting used to a thing does not make it smaller.* · *A thing can be small and still have hurt the whole way.* (owner: excellent, H233). Why they work: no thing from the image, no area of life, and anyone can put their own trouble into them | ✅ |

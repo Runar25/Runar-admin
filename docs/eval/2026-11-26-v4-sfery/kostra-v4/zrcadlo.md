@@ -19,7 +19,7 @@
 | its own Mirror | **Every reading has its own Mirror, drawn from that reading** (H257) | ✅ |
 | human situation | its place is the Mirror (H101); catalogue [`../knihovna/lidske-situace.md`](../knihovna/lidske-situace.md) | 🔶 proposal |
 | in spreads | the Mirror of a spread will be tried both generated and written in advance for the central rune (H134, card [vyklady.md](vyklady.md)) | ✅ direction |
-| on screen | how it looks and follows: [the V4 interface card](../../../../kostra/rozhrani-v4.md), step 4; how much text fits on the back of the stone: there, Missing 5 | 🔶 not in the app |
+| on screen | how it looks and follows: [the V4 interface card](../../../../kostra/rozhrani-v4.md), step 4; the Mirror is the water surface, the text rises under the golden line; the back of the stone is in reserve (H337) | 🔶 not in the app |
 
 ## Gaps and open
 | # | open | from |

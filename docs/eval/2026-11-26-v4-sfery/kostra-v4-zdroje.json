@@ -4537,7 +4537,10 @@
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []
-   }
+   },
+   "prekonano": [
+    "H337"
+   ]
   },
   "H328": {
    "typ": "rozhodnutí",
@@ -4671,6 +4674,21 @@
     "otisk": "fd5358652225",
     "kde": [
      "2026-12-30 14:58 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H337": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-30 17:49 v jiné session, dohledaná v přepisu.",
+   "otazka": "The Mirror: the back of the stone, or the water surface kept in reserve?",
+   "vyklad": "The water surface, it goes with the golden line of the other screens.",
+   "puvod": {
+    "otisk": "6635823b3798",
+    "kde": [
+     "2026-12-30 17:49 session ffc81eb4"
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []

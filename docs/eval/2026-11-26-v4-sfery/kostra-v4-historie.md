@@ -723,6 +723,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 334. **Potvrzené řádky o scéně, příčině, otázce čtvrté věty a zákazy Kenaza** (2026-12-30, odpověď na otázky 158–161): *„158-161. plati.“* · Jak tomu rozumíme: tři řádky karty jednoho čtení a oddíl zákazů v hesle Kenaz platí ve znění, které mu bylo ukázáno.
 335. **Slova musí fungovat i islandsky** (2026-12-30, odpověď v rozhraní): *„uplne jsem zapomnel ze se slova musi hodit i pro IS. to je dulezite.“* · Jak tomu rozumíme: jména, která ve V4 vybíráme anglicky (cesty runy, vrstvy, tlačítka), se rovnou zkoušejí i na islandštinu.
 336. **Prázdná runa se bude řešit později** (2026-12-30, odpověď v rozhraní): *„prazdnou runou se teprve budeme zabivat.“* · Jak tomu rozumíme: Blank ve V4 zatím nemá stavbu a teď se nenavrhuje.
+337. **Zrcadlo je hladina** (2026-12-30 17:49, v rozhraní): *„pouzijeme hladinu. krasne se hodi k ostatnim pro jeji zlaty prouzek.“* · Jak tomu rozumíme: kameny padají do vody a text vystoupá pod zlatým proužkem; rub kamene jde do zálohy. Mění H327: místo otočeného kamene stojí pozvánka pro Rune Seekera pod proužkem.
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |
 |---|---|

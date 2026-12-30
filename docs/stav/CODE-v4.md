@@ -26,4 +26,4 @@
 - CODE-read své návrhy z 27. 12. stáhl (neprovádět); bod 5 Zrcadla v kartě je nepotvrzený.
 
 ## Zodpovězeno
-- V-1 až V-42, R-2 až R-48: registr H206–H246; 151 → H321, 156 → H329, 157 → H328; 154 → H322, 155 → H323; V-132 → H295, V-136 → H296; 137–144 → H299–H305; 158–161 → H334. V-147 byla zodpovězená už H313 (čtyři otázky jsou jeho kritéria; W-32): nové věty pod sférami Kenaze psát a zkoušet jimi.
+- V-1 až V-42, R-2 až R-48: registr H206–H246; 151 → H321, 156 → H329, 157 → H328; 154 → H322, 155 → H323; V-132 → H295, V-136 → H296; 137–144 → H299–H305; 158–161 → H334. V-147 byla zodpovězená už H313 (čtyři otázky jsou jeho kritéria; W-32): nové věty pod sférami Kenaze psát a zkoušet jimi. Až se EN věty změní, dát vědět CODE-web (IS překlad v `kostra/rozhrani-v4.is.md`).
