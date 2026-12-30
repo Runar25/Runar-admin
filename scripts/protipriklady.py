@@ -377,6 +377,10 @@ PRIPADY = [
  ('chyti', 'verify_samotesty.py', 'scripts/utils/zaloha_db.js', 'replace', "if (h <= 26) {", "if (h <= 260) {"),
  ('chyti', 'verify_samotesty.py', 'scripts/utils/zaloha_db.js', 'replace', "if (archivy.length) throw", "if (false) throw"),
  ('chyti', 'verify_samotesty.py', 'scripts/utils/nasazene_vs_repo.py', 'replace', "if ziva >= mela else", "if ziva >= mela - 1 else"),
+ # 2026-12-30 (CODE-tune): večer, který GitHub vynechal, musí splatit záložní plán · záložní plán nesmí přidat druhou verzi za večer
+ ('chyti', 'verify_samotesty.py', 'scripts/appka_nasad.py', 'replace', "if ziva < mela else (False", "if ziva < 0 else (False"),
+ ('chyti', 'verify_samotesty.py', 'scripts/appka_nasad.py', 'replace', "and po <= VCAS:", "and True:"),
+ ('chyti', 'verify_samotesty.py', '.github/workflows/appka-cloudflare.yml', 'replace', "    - cron: '47 21 * * *'\n    - cron: '37 23 * * *'\n    - cron: '47 2 * * *'\n", ""),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "provoz(hook, LANE_DIR)) if x", "'') if x"),
  ('chyti', 'verify_samotesty.py', 'scripts/utils/zaloha_db.js', 'replace', "hlas('talks_backup', { ok: false", "hlas('talks_backup', { ok: true"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "for x in (bez_kontroly(hook), t) if x", "for x in (t,) if x"),

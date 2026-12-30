@@ -166,3 +166,14 @@
 - **Hranice:** zkoušeno v prohlížeči na počítači, ne na telefonu. Lidé s verzí před touhle ji poprvé dostanou ještě postaru.
 - **Nosič:** `verify_verze_hlaseni.js` (C), `verify_sw_shell.js`, `verify_odchod_uctu.js`, `verify_server_podvrh.js` (11), `verify_ops_souhrn.js` + útoky v `protipriklady.py`.
 - Affected doc(s): `docs/pravidla.md` §4, `docs/projekt-mapa.md`.
+
+---
+
+## 2026-12-30 (1) — Večerní verzi appky nahraje záložní plán, když GitHub první běh vynechá
+
+- **Rozhodl:** owner 2026-12-30 (pokyn): *„pokračuj v hledání dalších děr a oprav je / comitnuto?“*.
+- **Nález:** večerní běh z 29. 12. GitHub nespustil vůbec. Lidé zůstali na v1010, i když v1011 až v1017 byly nahrané v gitu, a další pokus by přišel až za den.
+- **Co:** workflow má tři záložní plány (21:47, 23:37, 02:47 UTC). Nahrají jen verzi, která měla večer jít ven a venku není; nepřijde-li ani jeden, splatí dluh první push appky po 04:17. Pravidlo jedna verze za den (T-28) platí dál, zpožděný běh nepřidá druhou.
+- **Dál:** čekající vážnou opravu už nezruší jiný push, který sám nic nenahrává: pořadí hlídá jen samotné nahrávání.
+- **Nosič:** `scripts/appka_nasad.py --rozhodni` a `--test` (pouští `verify_samotesty.py`), tři útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `memory/push-jednou-na-ukol.md`.

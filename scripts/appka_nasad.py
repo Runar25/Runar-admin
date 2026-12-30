@@ -8,7 +8,8 @@
 #   python -X utf8 scripts/appka_nasad.py --nanecisto  balíček + cf deploy --dry-run (nepotřebuje klíč)
 #   python -X utf8 scripts/appka_nasad.py --nasadit    balíček + cf deploy; denně ve 20:00 to dělá .github/workflows/appka-cloudflare.yml
 #   python -X utf8 scripts/appka_nasad.py --over       balíček × to, co podává ADRESA, soubor po souboru (i spolu s --nasadit)
-import concurrent.futures, glob, hashlib, io, os, shutil, subprocess, sys, tarfile, time, urllib.error, urllib.request
+#   python -X utf8 scripts/appka_nasad.py --rozhodni   má tenhle běh na GitHubu nahrávat? (ven=true/false) · --test = samotest rozhodnutí
+import concurrent.futures, datetime, glob, hashlib, io, os, re, shutil, subprocess, sys, tarfile, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = os.path.join(ROOT, 'hosting')
@@ -16,6 +17,80 @@ PUB = os.path.join(HOST, 'public')
 VYNECHAT_SLOZKY = ('v2/assets/',)   # designové podklady (20 MB), appka je nečte (v2/assets/README.md)
 VYNECHAT_PRIPONY = ('.md',)
 ADRESA = 'https://app.therunekeeper.com/'
+
+# Kdy má verze jít ven (2026-12-30, owner „pokračuj v hledání dalších děr a oprav je“): večerní běh z 2026-12-29 GitHub nespustil vůbec a lidé
+# zůstali na v1010, i když šest dalších verzí čekalo. Záložní plány ve workflow proto zkouší totéž znovu a nahrají jen DLUH: verzi, která měla jít
+# ven v posledních 20:17 a venku není. Tím zůstává jedna verze za den (owner T-28) a zpožděný běh nepřidá druhou.
+VECER = (20, 17)          # stejný čas jako první cron v .github/workflows/appka-cloudflare.yml (hlídá --test)
+VCAS = datetime.timedelta(minutes=90)      # první plán, který přišel do téhle doby, nahrává vždy (spraví i neúplné nahrání z předchozího dne)
+PO_ZALOHACH = datetime.timedelta(hours=8)  # teprve když nepřišel ani poslední záložní plán, smí dluh splatit i obyčejný push
+
+def posledni_vecer(ted):
+    v = ted.replace(hour=VECER[0], minute=VECER[1], second=0, microsecond=0)
+    return v if v <= ted else v - datetime.timedelta(days=1)
+
+def ma_jit_ven(udalost, plan, ihned, ted, ziva, mela):
+    """ziva = verze na adrese, mela = verze v gitu v posledních 20:17; None = nezjištěno."""
+    if udalost == 'workflow_dispatch' or (udalost == 'push' and ihned):
+        return True, 'na pokyn'
+    po = ted - posledni_vecer(ted)
+    if udalost == 'schedule':
+        if plan == '%d %d * * *' % (VECER[1], VECER[0]) and po <= VCAS:
+            return True, 'večerní verze'
+        if ziva is None or mela is None:
+            return True, 'verze nezjištěna (živá %s, z gitu %s), radši nahrát znovu' % (ziva, mela)
+        return (True, 'dluh: živá v%d, večer měla jít v%d' % (ziva, mela)) if ziva < mela else (False, 'večerní verze v%d už venku je' % ziva)
+    if ziva is not None and mela is not None and ziva < mela and po >= PO_ZALOHACH:
+        return True, 'dluh: živá v%d, večer měla jít v%d a žádný plánovaný běh nepřišel' % (ziva, mela)
+    return False, 'počká na večer'
+
+def cislo_verze(text):
+    m = re.search(r"CACHE = 'runar-v(\d+)'", text or '')
+    return int(m.group(1)) if m else None
+
+def rozhodni():
+    ted = datetime.datetime.now(datetime.timezone.utc)
+    git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, encoding='utf-8').stdout
+    sha = git('rev-list', '-1', '--before=' + posledni_vecer(ted).isoformat(), 'HEAD').strip()
+    mela = cislo_verze(git('show', sha + ':v2/sw.js')) if sha else None
+    ziva = None
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(ADRESA + 'sw.js', headers={'User-Agent': 'appka-nasad'}), timeout=20) as r:
+                ziva = cislo_verze(r.read().decode('utf-8'))
+            break
+        except (urllib.error.URLError, OSError):
+            time.sleep(5)
+    e = os.environ
+    ven, proc = ma_jit_ven(e.get('UDALOST', ''), e.get('PLAN', ''), e.get('IHNED') == 'true', ted, ziva, mela)
+    print('%sappka: %s (%s)' % ('::notice::' if e.get('GITHUB_ACTIONS') else '', 'nahrávám' if ven else 'nenahrávám', proc))
+    if e.get('GITHUB_OUTPUT'):
+        with open(e['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+            f.write('ven=%s\n' % ('true' if ven else 'false'))
+
+def test():
+    D = lambda s: datetime.datetime.strptime(s, '%Y-%m-%d %H:%M')
+    P, Z = '17 20 * * *', '47 21 * * *'
+    v = lambda *a: ma_jit_ven(*a)[0]
+    with open(os.path.join(ROOT, '.github', 'workflows', 'appka-cloudflare.yml'), encoding='utf-8') as f:
+        wf = f.read()
+    plany = re.findall(r"- cron: '([^']+)'", wf)
+    zle = [n for n, ok in {
+        'večerní běh včas nahrává i stejnou verzi': v('schedule', P, False, D('2026-12-29 20:25'), 1017, 1017),
+        'záložní plán splatí vynechaný večer': v('schedule', Z, False, D('2026-12-29 21:50'), 1010, 1017),
+        'záložní plán po nahraném večeru nic': not v('schedule', Z, False, D('2026-12-29 21:50'), 1017, 1017),
+        'zpožděný první plán nepřidá druhou verzi': not v('schedule', P, False, D('2026-12-30 02:43'), 1017, 1017),
+        'nezjištěná verze se nahraje': v('schedule', Z, False, D('2026-12-29 21:50'), None, 1017) and v('schedule', Z, False, D('2026-12-29 21:50'), 1017, None),
+        'push přes den čeká na večer': not v('push', '', False, D('2026-12-30 12:00'), 1017, 1017),
+        'push večer nepředběhne plán': not v('push', '', False, D('2026-12-29 20:40'), 1010, 1017),
+        'push ráno po vynechaném večeru dluh splatí': v('push', '', False, D('2026-12-30 09:00'), 1010, 1017),
+        'push s nezjištěnou verzí nenahrává': not v('push', '', False, D('2026-12-30 09:00'), None, 1017),
+        'vážná chyba a ruční spuštění hned': v('push', '', True, D('2026-12-30 12:00'), 1017, 1017) and v('workflow_dispatch', '', False, D('2026-12-30 12:00'), 1017, 1017),
+        'workflow má první plán ve VECER a aspoň dva záložní': plany[:1] == [P] and len(plany) >= 3,
+        'workflow se ptá rozhodni a nahrává jen s ven': '--rozhodni' in wf and "needs.rozhodnout.outputs.ven == 'true'" in wf,
+        'číslo verze ze sw.js': cislo_verze(open(os.path.join(ROOT, 'v2', 'sw.js'), encoding='utf-8').read()) is not None}.items() if not ok]
+    print(('FAIL  appka_nasad --test: ' + ' · '.join(zle)) if zle else 'OK    appka_nasad --test: vynechaný večer se nahraje sám a jen jednou (13 případů)')
+    return 1 if zle else 0
 
 def konec(duvod):
     # Log běhu na GitHubu vidí jen přihlášený, hlášku „::error::“ každý (první ostrý běh 2026-12-23: appka nahraná, kontrola selhala, důvod nečitelný).
@@ -59,6 +134,10 @@ def over(kol=6, pauza=10):
     return [v for _, v in vady]
 
 def main():
+    if '--test' in sys.argv:
+        sys.exit(test())
+    if '--rozhodni' in sys.argv:
+        return rozhodni()
     commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     # autocrlf=false: na Windows jinak git archive přepíše konce řádků na CRLF a balíček by nebyl to, co je v gitu (změřeno 2026-12-22).
     tar = subprocess.run(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=tar', commit, 'v2'],
