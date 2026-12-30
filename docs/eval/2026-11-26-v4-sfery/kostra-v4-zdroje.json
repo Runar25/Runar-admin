@@ -4381,6 +4381,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H318": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Sentence 4 of reading v16: How much warmth is a careful choice worth?",
+   "vyklad": "Sentence 2 holds. Sentence 4 asks about a concrete thing of the image the reader has already filled in, never about a new or abstract word.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "638a862f0801",
+    "kde": [
+     "2026-12-30 15:47 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
