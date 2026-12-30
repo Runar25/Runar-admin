@@ -3,9 +3,9 @@
 Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede <lane>“, jinak první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.
 🟡 = bez data, nebo starší než 30 dní. Položku měň v BACKLOGu, tenhle soubor se přeskládá sám (pre-commit).
 
-**Celkem 95 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 43 · CODE-v4 12 · CODE-web 15 · Cowork 1 · — 9 · 🟡 22
+**Celkem 94 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 43 · CODE-v4 12 · CODE-web 15 · Cowork 1 · — 8 · 🟡 21
 
-## Čeká na ownera (14)
+## Čeká na ownera (13)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | 2026-12-04 | 26 | Kenaz se sférou: věta 2 o sféře neví, věta 3 jen pokračuje obrazem (hlášení 4f2fb126, čtení ca12831e, S3; C… | Čtení a islandština — co zbývá (prompt prakticky h | 17 |
@@ -21,7 +21,6 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 9 | The Grid of Fortune | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1114 |
 | CODE-tune | 2026-12-28 | 2 | Runa dne V4 pro Kenaz do appky | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1235 |
 | CODE-tune | 2026-12-21 | 9 | fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1263 |
-| — | — | ? 🟡 | Datum narození nejde opravit | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1274 |
 
 ## CODE-read (4, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |

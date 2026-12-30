@@ -1631,6 +1631,7 @@ const UI_TEXT = {
     helper_glyph_one: 'Tap the rune for its meaning.',   // 2026-12-30: jedna runa, řádek pod jménem
     rune_all_hint:    'Tap the rune to see them all.',   // 2026-12-30: pod vystouplou runou výkladu
     rune_meaning_aria: '{rune}: see its meaning',   // jméno tlačítka pro čtečku obrazovky
+    lr_datum_btn:     'Change your birth date',   // dokud text životní runy nevznikl (zmenDatum)
     lr_origin_btn:    'Where this rune comes from',   // řádek se šipkou pod textem životní runy, rozbalí tree_lr_origin
     helper_player:      'Tap the note to listen. The candle burns down as Rúnar speaks. Tap the candle to move back or forward.',   // 2026-11-19 (fa9cb3e2)
     // Navod pod statickou runou (Kolekce), KUKY 2026-09-23. Radky = odstavce, poradi = hierarchie z RUNAR_DESIGN.
@@ -2243,6 +2244,7 @@ const UI_TEXT = {
     helper_glyph_one: 'Snertu rúnina til að sjá merkingu hennar.',
     rune_all_hint:    'Snertu rúnina til að sjá þær allar.',
     rune_meaning_aria: '{rune}: sjá merkingu',
+    lr_datum_btn:     'Breyta fæðingardegi',
     lr_origin_btn:    'Hvers vegna þessi rún?',
     helper_player:      'Snertu nótuna til að hlusta. Kertið brennur niður á meðan Rúnar talar. Snertu kertið til að fara aftur á bak eða áfram.',   // 2026-11-19: Greynir OK; til að hlusta 11 164, kertið brennur 38, brennur niður 40, fara aftur á 2 578, bak eða áfram 38
     coll_no_audio:      'Engin hljóðupptaka til.',

@@ -810,7 +810,9 @@ PRIPADY = [
  # 2026-12-30 (DECISIONS 2026-12-30 (10)): co člověk zadal, mu zůstane a selhání se řekne
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  if (_datumUlozeno) return true;', '  return true;'),   # datum se neuloží před textem
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  var rune = _lifeRuneHotova() || (hasDob', '  var rune = (hasDob'),   # účet s textem bez data
- ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "readerUser.d = null; readerUser.m = null; showToast(t('err_save_failed')); return; }", "showToast(t('err_save_failed')); }"),   # neuložené datum pustí dál
+ ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "readerUser.d = drivD; readerUser.m = drivM; readerUser.y = drivY; showToast(t('err_save_failed')); return; }", "showToast(t('err_save_failed')); }"),   # neuložené datum pustí dál
+ ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "readerUser.d = drivD; readerUser.m = drivM; readerUser.y = drivY; showToast", "showToast"),   # neuložená změna přepíše platné datum
+ ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "  _datumMenim = true;", ""),   # odkaz na změnu data nic neudělá
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', 'if (chyba) { showToast(chyba); updateTreeTab(); }', 'if (chyba) { showToast(chyba); }'),   # selhání bez tlačítka
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', 'if (_novyUcet() && tady && tady !== vDb)', 'if (false)'),   # výchozí oslovení přebije volbu
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '      _nameLoreText  = data.name_lore_text || null;', ''),   # hotový rozbor jména zmizí

@@ -9,7 +9,8 @@
 // (J) hlas bez signálu to řekne a po návratu signálu hraje · (K) zpět telefonu zavře okno i na hlavní obrazovce · (L) zaseknutá databáze skončí
 // hláškou · (M) ohlédnutí nepřepíše poznámku z jiného zařízení a rozepsaný text přežije nové načtení · (N) hlášení: text přežije zavření a druhé
 // klepnutí nic nepošle · (O) upozornění patří tomu, kdo je zapnul, a zaniklý odběr se obnoví · (P) ťuknuté upozornění běžící appku nenačte znovu ·
-// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px.
+// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px ·
+// (T) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum.
 // Neumí: skutečné upozornění a gesto zpět na telefonu.
 //   node scripts/verify_neztratit.js
 'use strict';
@@ -102,6 +103,25 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
         showAppTab('reading'); var r = document.getElementById('redeem-section') || document.querySelector('.redeem-section'); if (r) { r.style.display = 'block'; r.removeAttribute('hidden'); } await cekej(200); o.kod = sirka(); o.poleKodu = !!r && r.getClientRects().length > 0;
         var q = document.createElement('div'); q.className = 'ask-question'; q.textContent = 'https://example.com/' + 'a'.repeat(160); document.getElementById('apane-reading').appendChild(q); await cekej(100); o.otazka = sirka(); return o;`);
       ok('(S) na 320 px nic nepřeteče: dlouhé jméno, pole na kód karty, dlouhý odkaz v otázce', p.jmeno === 320 && p.kod === 320 && p.poleKodu && p.otazka === 320, p);
+    }),
+    pust.bind(null, '(T)', async () => {
+      const b = db({ dob_day: 5, dob_month: 5 }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.ev(POMOC);
+      const KROK = `var odkaz = function () { return Array.prototype.find.call(document.querySelectorAll('.lr-datum'), function (e) { return e.getClientRects().length > 0; }); };
+        var stav = function () { return { runa: txt('tree-tema-teaser').toUpperCase(), formular: vid('tree-no-dob'), nabidka: vid('tree-rs-reveal-btn'), odkaz: !!odkaz() }; }, jm = function (d, m) { return rnSplit(calcLifeRune(d, m)).name.toUpperCase(); };`;
+      const t1 = await beh(s, KROK + `var o = {}; showAppTab('liferune'); await cekej(300); o.pred = stav(); o.popis = odkaz() && odkaz().textContent === t('lr_datum_btn'); o.stara = jm(5, 5); o.nova = jm(20, 9);
+        odkaz().click(); await cekej(100); o.po = stav(); o.pole = document.getElementById('tree-dob-d').value + '/' + document.getElementById('tree-dob-m').value; return o;`);
+      b.spadni = true;
+      const t2 = await beh(s, KROK + `document.getElementById('tree-dob-d').value = '20'; document.getElementById('tree-dob-m').value = '9'; toasty.length = 0; await setTreeDOB(); return { stav: stav(), rekl: toasty.indexOf(t('err_save_failed')) >= 0, plati: readerUser.d + '/' + readerUser.m, pole: document.getElementById('tree-dob-d').value };`);
+      b.spadni = false; const vDb = b.d.dob_day;
+      const t3 = await beh(s, KROK + `await setTreeDOB(); await cekej(100); return stav();`);
+      const vDb2 = b.d.dob_day + '/' + b.d.dob_month; let poslano = '';
+      b.proxy = (x) => { poslano = b.d.dob_day + '/' + b.d.dob_month; b.d.life_rune_text = 'Text of the rune.'; b.d.life_rune_lang = 'en'; b.d.life_rune_number = 1; return { telo: { text: 'Text of the rune.' } }; };
+      const t4 = await beh(s, KROK + `document.getElementById('tree-rs-reveal-btn').click(); await cekejNa(function () { return vid('tree-reading-text'); }, 4000); zmenDatum(); await cekej(100); return { stav: stav(), text: vid('tree-reading-text') };`);
+      ok('(T) datum jde opravit do vzniku textu, neuložená změna nechá staré a po textu už odkaz není',
+        t1.pred.nabidka && t1.popis && t1.stara !== t1.nova && t1.pred.runa.indexOf(t1.stara) >= 0 && t1.po.formular && !t1.po.nabidka && t1.pole === '5/5'
+        && t2.stav.formular && t2.rekl && t2.plati === '5/5' && t2.pole === '20' && vDb === 5
+        && !t3.formular && t3.nabidka && t3.runa.indexOf(t1.nova) >= 0 && vDb2 === '20/9' && poslano === '20/9'
+        && t4.text && !t4.stav.formular && !t4.stav.odkaz, { t1, t2, vDb, t3, vDb2, poslano, t4 });
     }),
     pust.bind(null, '(I) (J)', async () => {
       const nahr = ['Fehu', 'Uruz', 'Thurisaz'].map((r) => ({ rune_name: r, lang: 'en', version: 1, text: 'Text of ' + r, audio_url: '/audio/ritual_en.mp3?r=' + r, ready: true }));

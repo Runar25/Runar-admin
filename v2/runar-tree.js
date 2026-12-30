@@ -579,7 +579,8 @@ function updateTreeTab() {
   var isStdPlus = currentUser && (userTier === 'standard' || userTier === 'premium' || isAdmin(currentUser.email));
   // Hotový text patří své runě, i kdyby u účtu datum chybělo (2026-12-30): jinak by se appka znovu ptala na datum, které databáze už nepřijme.
   var rune = _lifeRuneHotova() || (hasDob ? calcLifeRune(readerUser.d, readerUser.m, readerUser.y) : null);
-  hasDob = hasDob || !!_lifeRuneHotova();
+  if (_lifeRuneHotova()) _datumMenim = false;   // text mezitím vznikl: datum už databáze nezmění
+  hasDob = (hasDob && !_datumMenim) || !!_lifeRuneHotova();
   // Vytazeno sem 2026-09-11: potrebuje ho uz vetev navstevnika niz. `rune` muze byt null
   // (bez data narozeni), proto ten guard — driv se tenhle radek pocital az za ni.
 
@@ -592,6 +593,7 @@ function updateTreeTab() {
   // 2026-09-27: odkud runa je (půlměsíc narození, moderní rozdělení roku) — pod runou ve všech stavech, kde se runa ukazuje;
   // statický text, ale plní se tady, protože prvky existují jen v téhle záložce (DECISIONS 2026-09-27 (5)).
   document.querySelectorAll('.tree-lr-origin').forEach(function (el) { el.textContent = t('tree_lr_origin'); });
+  document.querySelectorAll('.lr-datum').forEach(function (el) { el.textContent = t('lr_datum_btn'); });
   var _gsec = document.getElementById('tree-growth-section');
   if (_gsec) _gsec.style.display = 'block';
   // CESTA K ZALOŽENÍ (KUKY 2026-10-11): kdo strom vidí a životní runu ještě nemá, dostane v záložce stromu nabídku ji vyložit —
@@ -852,6 +854,15 @@ async function _ulozDatum() {
 }
 function _lifeRuneHotova() { return _lifeRuneText && _lifeRuneNum ? RUNES[_lifeRuneNum - 1] || null : null; }
 
+// Překlep v datu (2026-12-30, owner T-47 „ano opravit“): formulář se vrátí i s dosavadním datem. Staré datum platí, dokud se nové neuloží.
+var _datumMenim = false;
+function zmenDatum() {
+  if (_lifeRuneText || (currentUser && _lifeRuneBezi === currentUser.id)) return;
+  _datumMenim = true;
+  document.getElementById('tree-dob-d').value = readerUser.d || '';
+  document.getElementById('tree-dob-m').value = readerUser.m || '';
+  updateTreeTab();
+}
 async function setTreeDOB() {
   var d = parseInt(document.getElementById('tree-dob-d').value);
   var m = parseInt(document.getElementById('tree-dob-m').value);
@@ -862,11 +873,13 @@ async function setTreeDOB() {
     if (btn) { btn.textContent = t('invalid_date'); setTimeout(function(){ btn.textContent = t('tree_reveal_btn') + ' →'; }, DELAY_ERROR_RESET); }
     return;
   }
+  var drivD = readerUser.d || null, drivM = readerUser.m || null, drivY = readerUser.y || null;
   readerUser.d = d; readerUser.m = m; readerUser.y = null;   // rok jen u starých účtů (semínko stromu), nově se nesbírá
   if (currentUser) {   // neuloženo = nepokračovat: formulář i zadané datum zůstanou a jde to zkusit znovu
     _datumUlozeno = false;
-    if (!(await _ulozDatum())) { readerUser.d = null; readerUser.m = null; showToast(t('err_save_failed')); return; }
+    if (!(await _ulozDatum())) { readerUser.d = drivD; readerUser.m = drivM; readerUser.y = drivY; showToast(t('err_save_failed')); return; }
   }
+  _datumMenim = false;
   updateTreeTab();
 }
 

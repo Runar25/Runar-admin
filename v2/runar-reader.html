@@ -836,6 +836,8 @@
             </div>
             <div class="tree-cta-free" id="tree-rs-free-line" style="display:none;"></div>
           </div>
+          <!-- překlep v datu jde opravit, dokud text runy nevznikl (2026-12-30, owner T-47 „ano opravit“); potom ho zamkne databáze -->
+          <button type="button" class="odkud lr-datum" onclick="zmenDatum()"></button>
         </div>
 
         <!-- State: Rune Walker/Rune Wanderer — no reading yet -->
@@ -844,6 +846,7 @@
           <p class="tree-gate-text tree-lr-origin"></p>
           <p class="tree-reveal-intro" id="tree-reveal-intro">Before the runes speak of today — shall Rúnar reveal the rune you carry since birth?</p>
           <button class="btn-full" id="tree-reveal-btn" onclick="generateLifeRuneReading()">Read what it carries</button>
+          <button type="button" class="odkud lr-datum" onclick="zmenDatum()"></button>
         </div>
 
         <!-- State: loading -->
