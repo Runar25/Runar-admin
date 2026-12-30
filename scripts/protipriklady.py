@@ -803,6 +803,7 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-pohyb.js', 'replace', '  if (_hist.uklid || _hist.odchod) return;', '  if (_hist.uklid) return;'),
  # 2026-12-30 (DECISIONS 2026-12-30 (11)): svíčka nikdy nesahá pod text
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'padding-right:50px;min-height:44px;}', 'padding-right:50px;min-height:280px;}'),   # pevná výška krabičky
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '#rod-cteni .tree-reading-text:last-child{padding-bottom:0;}', ''),   # mezera pod odstavcem natáhne svíčku pod poslední řádek
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'height:var(--svicka,min(230px,calc(100% - 46px)))', 'height:230px'),   # pevná výška svíčky
  ('chyti', 'verify_svicka.js', 'v2/runar-app.js', 'replace', "  k.style.setProperty('--svicka', Math.max(0, Math.min(230, min - 46)) + 'px');", ''),   # svíčka návodu s každou stránkou jiná
  ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', 'SH = Math.max(STOP + 66, 34 * r.height / r.width);', 'SH = 34 * r.height / r.width;'),   # přetečení u velmi krátkého textu

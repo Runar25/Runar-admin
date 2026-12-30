@@ -34,7 +34,8 @@ async function spust(strop) {
   const proc = cp.spawn(EXE, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
   const konec = (kod) => { try { proc.kill(); } catch (e) {} srv.close(); setTimeout(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {} process.exit(kod); }, 300); };
   setTimeout(() => { console.log('FAIL  kontrola nedoběhla do ' + strop + ' s'); konec(1); }, strop * 1000).unref();
-  let dp = null; for (let i = 0; i < 100 && !dp; i++) { await sleep(100); try { dp = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split(/\r?\n/); } catch (e) {} }
+  let dp = null; for (let i = 0; i < 300 && !dp; i++) { await sleep(100); try { dp = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split(/\r?\n/); } catch (e) {} }
+  if (!dp) { console.log('FAIL  prohlížeč nenaběhl do 30 s (vytížený počítač?)'); konec(1); return new Promise(() => {}); }
   const ws = new WebSocket('ws://127.0.0.1:' + dp[0] + dp[1]); await new Promise((ok, err) => { ws.onopen = ok; ws.onerror = err; });
   let id = 0; const wait = {}, posluchac = {};
   ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && wait[d.id]) { wait[d.id](d.result || { chyba: d.error }); delete wait[d.id]; } else if (d.sessionId && posluchac[d.sessionId]) posluchac[d.sessionId](d); };

@@ -219,7 +219,8 @@ body:has(#side-panel.open) #br-btn{display:none;}
 @media(max-height:760px){#apane-runeday .tree-life-rune-section,#coll-uvod{padding-top:6px;} #rod-sub{padding-bottom:6px;}}
 #rod-err{text-align:center;margin-top:14px;}
 #rod-result{text-align:center;}
-#rod-cteni{margin-top:8px;}
+#rod-cteni{margin:8px 0 20px;}
+#rod-cteni .tree-reading-text:last-child{padding-bottom:0;}   /* mezera pod posledním odstavcem je vně krabičky, jinak o ni svíčka přesahuje poslední řádek (2026-12-30) */
 /* text, který Rúnar říká, a v pravém okraji nota se svislou svíčkou: runa dne a Kolekce (svickaSvisleHtml v runar-svicka.js) */
 /* Svíčka nikdy nesahá pod text (owner 2026-12-30: „text muze pretekat svicku ale ne obracene“): výšku krabičky dává jen text, ne pevných 280 px. */
 .hlas-svisle{position:relative;} .hlas-svisle[data-voice]{padding-right:50px;min-height:44px;}

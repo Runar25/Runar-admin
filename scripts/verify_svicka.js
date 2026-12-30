@@ -11,7 +11,10 @@
 const { spust } = require('./utils/appka_situace.js');
 const KRATKY = 'Something is still moving under the ice, though nothing on the surface has changed. Two people stand on the bank and wait to see who takes the first step.';
 const MERIC = `window.cekej = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
- window.presah = function (svg, box) { var r = document.createRange(); r.selectNodeContents(box); var t = r.getBoundingClientRect().bottom, k = svg.getBoundingClientRect().bottom;
+ /* dno textu = spodek posledního řádku, ne odstavce: do 2026-12-30 se počítala i mezera pod odstavcem a 20 px přesahu u runy dne prošlo */
+ window.dnoTextu = function (box) { var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n, d = 0; while ((n = w.nextNode())) { if (!n.nodeValue.trim() || n.parentElement.closest('svg')) continue;
+   var r = document.createRange(); r.selectNodeContents(n); var lh = parseFloat(getComputedStyle(n.parentElement).lineHeight) || 0; Array.prototype.forEach.call(r.getClientRects(), function (q) { if (q.height) d = Math.max(d, q.bottom + Math.max(0, (lh - q.height) / 2)); }); } return d; };
+ window.presah = function (svg, box) { var t = dnoTextu(box), k = svg.getBoundingClientRect().bottom;
    svg.querySelectorAll('path,ellipse,circle,line,rect').forEach(function (e) { if (e.getAttribute('opacity') === '0' || e.closest('[opacity="0"]') || e.closest('clipPath,defs')) return; var b = e.getBoundingClientRect(); if (b.width || b.height) k = Math.max(k, b.bottom); });
    return Math.round(k - t); };
  window.vyska = function (id) { return Math.round(document.getElementById(id).getBoundingClientRect().height); }; 1`;
