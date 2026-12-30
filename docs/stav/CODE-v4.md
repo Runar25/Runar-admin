@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-163
+**Poslední číslo otázky:** V-165
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -21,6 +21,8 @@
 
 ## Otázky ownerovi
 - **V-163** (nahrazuje V-162) ✦ k mokrému polenu: nechat *Some help takes before it gives.* (v1, #194, v appce), nebo *Help can be one more thing to look after.* (v2, #270)? Po volbě: heslo §8/§14, rejstřík #270.
+- **V-164** platí nové znění T25 (věta 3 = pokračování, nebo zastavení u volby, H315)?
+- **V-165** platí opravený řádek Lucerny 2 (H221: „that a person takes something away from it has nothing to do with the thought ✦“)?
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 - CODE-read své návrhy z 27. 12. stáhl (neprovádět); bod 5 Zrcadla v kartě je nepotvrzený.
