@@ -13,7 +13,7 @@ and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are
 ## Valid on every screen
 **Labels on the screens.** 🔶 Proposal 2026-12-30, not yet seen by the owner. EN and IS need not match word for word, better if they do (owner 2026-12-30). A label the app already has is not
 repeated here: LET THE RUNES DECIDE, WHAT STAYED WITH YOU, SAVE, the price, *Tap the rune for its meaning.* and WALK ON AS … come from `v2/runar-translations.js`.
-Checked: GreynirCorrect (it only doubts *lukt*, a real word, and *Aftur í lesturinn*, not used), the corpus where it answered, a blind proofreader who found all four planted mistakes.
+Checked: GreynirCorrect (it only doubts *lukt*, a real word, and *Aftur í lesturinn*, not used), the corpus where it answered, a blind proofreader, twice, who found all four planted mistakes each time.
 | EN | IS | note |
 |---|---|---|
 | The Mirror | Spegillinn | |
@@ -25,12 +25,26 @@ Checked: GreynirCorrect (it only doubts *lukt*, a real word, and *Aftur í lestu
 | HOLD THE LANTERN HIGHER | LYFTU LUKTINNI HÆRRA | |
 | OPEN THE READING | OPNA LESTURINN | infinitive like HEFJA LESTURINN |
 | BACK TO THE READING | TIL BAKA Í LESTURINN | *aftur* could mean "again" |
-| DRAW AGAIN | DRAGA AÐRA RÚN | "one more rune"; for a spread it needs its own wording |
+| DRAW AGAIN, one rune | DRAGA AÐRA RÚN | "one more rune" |
+| DRAW AGAIN, a spread | DRAGA NÝJAR RÚNIR | "draw new runes"; says more than *draga aftur* |
 | last read 12 November | síðast lesið 12. nóvember | |
 | read before | áður lesið | |
-| This side of the stone opens with Rune Walker. | Þessi hlið steinsins opnast með {tier_dat}. | same pattern as the visitor's text in the app |
+| It opens with Rune Walker. | Hann opnast með {tier_dat}. | under the title Spegillinn |
+| What the Light Shows | Það sem ljósið sýnir | names of the ways: `SFERY_JMENA` in `v2/runar-character.js` |
+| Taking Shape | Að taka á sig mynd | |
+| Keeping the Flame | Að halda loganum lifandi | |
+| Once seen, a thing can be spoken of, or lived with in silence. | Það má tala um það sem hefur sést, eða lifa með því í þögn. | the EN sentences are drafts too (W-32) |
+| One more change can make a thing, or spoil it. | Ein breyting enn getur gert gæfumuninn, eða spillt öllu. | |
+| A thing lasts while it is tended, and tending it takes from the rest. | Það sem hlúð er að lifir, en umhyggjan tekur tíma frá öðru. | |
+| The whole spread | Allur lesturinn | |
+| Relationships | Tengsl | wider than *sambönd*, which leans to love |
+| Work & creating | Starf og sköpun | |
+| Direction & decisions | Stefna og ákvarðanir | |
+| Me & my habits | Ég og venjur mínar | |
+| Body & energy | Líkami og orka | |
+| (area) can be … | Til dæmis: … | a small line before the examples |
 
-Not written: names and sentences of the ways, areas of life in V4.
+The areas of life are a working list, their number is open. Not written: ways of the other runes.
 
 ## Kept in reserve
 

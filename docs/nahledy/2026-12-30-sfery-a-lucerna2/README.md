@@ -1,4 +1,4 @@
-# Výběr sféry, Zrcadlo, Lucerna 2 a deník — vybráno, nic nečeká
+# Výběr sféry, Zrcadlo, Lucerna 2 a deník — vybráno, čeká W-44
 
 Stránka `docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, skládá ji `stranka.py` (telefon a styly z náhledu `2026-12-30-vyznam-runy`). Co platí, drží karta `kostra/rozhrani-v4.md`.
 
@@ -40,11 +40,16 @@ běží a zpomaluje (`drawRandomRune`, kratší, protože sféry jsou tři), cen
 **Sféry:** druhé ťuknutí výběr zruší; bez výběru zůstává zlaté tlačítko zamčené. Vyřazeno: C (tarotová karta s kresbou, 68 kreseb), čtvrtá volba „The Whole Rune“, LET RÚNAR CHOOSE.
 Zlaté tlačítko je poslední, stejně jako na obrazovce tahu.
 
+**Šesté kolo, owner 2026-12-30:** *„pouzijeme hladinu. krasne se hodi k ostatnim pro jeji zlaty prouzek. musime ale zkontrolovat ze sila prouzku, delka , intenzita svetla je stejna. at se nam to nerozchazi? vidim
+ze podobny prouzek pouzivame v deniku s mesicem uprostred. kde jeste by jsme to mohli pouzit?“*
+Zrcadlo = hladina, rub kamene je záloha. Proužek má jednu definici ve stylu; změřeno v prohlížeči, Zrcadlo i Lucerna 2 stejně: 1 px, 264 px, jas .75, záře .3 (69 px), 130 px od horního okraje. Měsíc v dnešní appce je 328 px a .55;
+v náhledu je sjednocený, bez záře. Návrh dalších míst (oddíl 7, W-44): The Mirror a The Lantern v otevřeném záznamu deníku, jména run ve výkladu, krátká čárka v Kolekci.
+
 **B (záloha):** věta vybrané sféry má pod názvy pevné místo, takže se nic neposune; tlačítka a cena stojí na pixel stejně jako v A.
 
 **Lucerna 2:** lucerna z Lucerny 1 se zhoupne a jedním pohybem se vzdálí tam, kde na jiných obrazovkách stojí kámen runy; tam zůstane v poloviční velikosti. Druhá verze: odejde do dálky a zmizí. Světlo má jen své vlastní. Texty přicházejí po jednom, bez světýlek, plamene a čáry. Ťuknutí ukáže vše hned.
 
-**Zrcadlo (vybráno):** při otočení na okamžik prosvitne znak runy převráceně a zhasne dřív, než přijde text. Proč jen na okamžik: převrácená runa se jinde čte jako
+**Rub kamene (záloha):** při otočení na okamžik prosvitne znak runy převráceně a zhasne dřív, než přijde text. Proč jen na okamžik: převrácená runa se jinde čte jako
 obrácená a Rúnar obrácené runy nepoužívá (D 2026-12-29 (1)). U souměrných run (Gebo, Isa, Ingwaz, Dagaz) převrácení vidět není.
 
 **Deník:** Zrcadlo a Lucerna pod čtením, pak poznámka. Do dnešního výběru přibyly dvě volby, The Mirror a The Lantern: seznam pak u každého čtení ukáže jen tu jednu větu.

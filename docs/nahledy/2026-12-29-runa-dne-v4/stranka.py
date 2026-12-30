@@ -62,7 +62,7 @@ obraz=function(s){
  if(s.krok==='cteni'){h=h.replace('<button class="bt ti" data-j="znovu">DRAW AGAIN</button>','');if(s.pr==='b'&&s.veta==='cesta')h=h.replace('<div class="ct">','<p class="zv_">'+VETA.cesta+'</p><div class="ct">')}
  return h};
 function telR(kam,nazev,popis,zac){
- var a=telS(kam,nazev,popis,Object.assign({krok:'rano',cesta:1,volne:1,veta:'cesta',sf:0,pr:'a',ucet:2,jenZr:1,zr:2},zac)),z=a.z,s=a.s,bezi=false;
+ var a=telS(kam,nazev,popis,Object.assign({krok:'rano',cesta:1,volne:1,veta:'cesta',sf:0,pr:'a',ucet:2,jenZr:1,zr:1},zac)),z=a.z,s=a.s,bezi=false;
  function anim(el,kf,ms,e){return el.animate(kf,{duration:KLID?1:ms*POMALU,easing:e||'cubic-bezier(.3,0,.15,1)',fill:'both'}).finished}
  function misto(el){var r=el.getBoundingClientRect(),o=z.getBoundingClientRect();return {x:r.left-o.left,y:r.top-o.top,w:r.width}}
  function let_(z0,z1,ms){var f=document.createElement('div');f.className='letk';f.innerHTML=k('Kenaz',112);z.appendChild(f);var t=function(q){return 'translate('+q.x+'px,'+q.y+'px) scale('+q.w/112+')'};

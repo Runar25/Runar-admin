@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-43
+**Poslední číslo otázky:** W-44
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -28,10 +28,11 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-44** (2026-12-30) Zlatý proužek i v deníku (The Mirror, The Lantern), u jmen run ve výkladu a v Kolekci, a srovnat podle něj měsíc v dnešní appce?
 
 ## Zodpovězeno
+- (2026-12-30) „pouzijeme hladinu“ místo rubu kamene; proužek všude stejný → `kostra/rozhrani-v4.md`; IS popisky doplněné v `.is.md`.
 - (2026-12-30) W-43 „ano, změň tlačítko na LOOK INTO THE MIRROR a oprav náhledy“ → hotovo; oblasti Lucerny skryté, dokud nemají texty; IS popisky dodělat.
 - (2026-12-30) W-42 „nechame mirror“; jména se musí hodit i pro islandštinu → `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-40 „do rune colection davat sfery nebudeme!!“; W-41 „kamen se otoci.“ → `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-36 a W-37 „ano“; W-34 prázdná runa později; W-35 hlas: pevné texty ano, jinak napřed spočítat → spočítáno, `kostra/rozhrani-v4.md`, Missing 3.
-- (2026-12-30) W-30 „A“ s výběrem a zamčeným tlačítkem, B záloha; W-31 „text jako 1. lucerna jako 2.“; W-32 věty musí projít testem → CODE-v4; W-33 LET THE RUNES DECIDE → `kostra/rozhrani-v4.md`.

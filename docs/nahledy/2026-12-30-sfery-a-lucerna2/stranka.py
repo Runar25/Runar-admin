@@ -76,8 +76,12 @@ __STYLV__
 @keyframes pryc{0%{transform:none}100%{transform:translate(0,var(--dy)) scale(.5)}}
 .l2.dal .lam{animation:dal 4.6s 2s cubic-bezier(.4,0,.5,1) both}@keyframes dal{0%{transform:none;opacity:1}70%{opacity:1}100%{transform:translate(0,var(--dy)) scale(.03);opacity:0}}
 .l2.pru .lam{animation:pru 1.25s .55s cubic-bezier(.45,0,.3,1) both}@keyframes pru{0%{transform:none;opacity:1}62%{opacity:1}100%{transform:translate(0,var(--dy)) scale(.42,.2);opacity:0}}
-.l2 .pruh{position:absolute;left:50%;top:56px;width:264px;height:1px;margin-left:-132px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent);animation:rozl .95s 1.45s cubic-bezier(.15,.6,.2,1) both}@keyframes rozl{0%{transform:scaleX(.1);opacity:0}22%{opacity:1}100%{transform:none}}
-.l2 .pruh::before{content:'';position:absolute;left:0;right:0;top:-34px;height:69px;background:radial-gradient(closest-side,rgba(255,191,0,.5),rgba(255,191,0,.12) 55%,transparent);animation:dosvit 2.2s 1.5s ease-out both}@keyframes dosvit{0%{opacity:1}100%{opacity:.3}}
+/* Zlatý proužek má jednu definici (owner 2026-12-30: „at se nam to nerozchazi“): 1 px, délka 264 px = 80 % šířky textu na telefonu, jas uprostřed .75, záře .3.
+   Deník má tentýž proužek s měsícem uprostřed, jen bez záře: ta patří okamžiku, kdy se světlo rozlije. */
+.l2 .pruh,.hl27 .vo .h,.vzor_ .pruh{height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent)}
+.l2 .pruh::before,.hl27 .vo .h::before,.vzor_ .pruh.zar::before{content:'';position:absolute;left:0;right:0;top:-34px;height:69px;background:radial-gradient(closest-side,rgba(255,191,0,.5),rgba(255,191,0,.12) 55%,transparent);opacity:.3}
+.l2 .pruh{position:absolute;left:50%;top:56px;width:264px;margin-left:-132px;animation:rozl .95s 1.45s cubic-bezier(.15,.6,.2,1) both}@keyframes rozl{0%{transform:scaleX(.1);opacity:0}22%{opacity:1}100%{transform:none}}
+.l2 .pruh::before{animation:dosvit 2.2s 1.5s ease-out both}@keyframes dosvit{0%{opacity:1}100%{opacity:.3}}
 .l2.pru .hou{animation-duration:2.1s}
 .l2 .hou{transform-origin:50% 4%;animation:houp 3.4s .15s both}
 @keyframes houp{0%{transform:none;animation-timing-function:ease-out}7%{transform:translateY(5px);animation-timing-function:ease-in-out}16%{transform:translateY(-3px) rotate(-7deg);animation-timing-function:ease-in-out}28%{transform:translateY(-2px) rotate(6deg);animation-timing-function:ease-in-out}42%{transform:rotate(-4.4deg);animation-timing-function:ease-in-out}57%{transform:rotate(3deg);animation-timing-function:ease-in-out}73%{transform:rotate(-1.7deg);animation-timing-function:ease-in-out}88%{transform:rotate(.7deg);animation-timing-function:ease-in-out}100%{transform:none}}
@@ -87,19 +91,22 @@ __STYLV__
 .hl27{--L:104px;--F:56px}.hl27 .vo{animation-name:vos27}.hl27 .vi{animation-name:vis27}@keyframes vos27{0%{height:var(--H)}100%{height:calc(var(--F) + 40px)}}@keyframes vis27{0%{transform:none}100%{transform:translateY(calc(var(--F) - var(--L)))}}
 .hl27 .p svg,.hl27 .q svg{animation-duration:.5s;animation-timing-function:cubic-bezier(.55,0,.9,.5)}
 .hl27.zrad .p svg,.hl27.zrad .q svg{animation-duration:.85s;animation-timing-function:cubic-bezier(.5,0,.88,.62)}.hl27.zrad .p,.hl27.zrad .q{animation:doTvaru .8s var(--t) cubic-bezier(.4,0,.5,1) both}@keyframes doTvaru{0%{transform:translateX(var(--rx))}100%{transform:none}}
-.hl27 .vo .h{background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent);animation:zuz .62s var(--T) cubic-bezier(.3,0,.15,1) both}@keyframes zuz{0%{transform:none}100%{transform:scaleX(.7333)}}
-.hl27 .vo .h::before{content:'';position:absolute;left:0;right:0;top:-34px;height:69px;background:radial-gradient(closest-side,rgba(255,191,0,.5),rgba(255,191,0,.12) 55%,transparent);opacity:.3;animation:nab .8s var(--T) both}
+.hl27 .vo .h{animation:zuz .62s var(--T) cubic-bezier(.3,0,.15,1) both}@keyframes zuz{0%{transform:none}100%{transform:scaleX(.7333)}}
+.hl27 .vo .h::before{animation:nab .8s var(--T) both}
 /* Zrcadlo: runa prosvitne zezadu, tedy převráceně, a zhasne dřív, než přijde text */
 .rb_ .b>svg.gl{position:absolute;left:0;top:0;animation:prosvit 1.5s 1s ease-in-out both}@keyframes prosvit{0%{opacity:0}40%,55%{opacity:.55}100%{opacity:0}}
 .rb_ .gl~.i .zj{animation:nab .7s 2s both}
 @media(prefers-reduced-motion:reduce){.rb_ .b>svg.gl{display:none}}
 /* konec čtení a rub kamene s pozvánkou pro Rune Seeker */
 .kon .pozn:not(.pise) .bV,.dole .pozn:not(.pise) .bV{display:none}.kon .pozn,.dole .pozn{margin-top:26px}.ap .tnb{border:1px solid rgba(255,191,0,.7);color:#FFBF00;font:12px Cinzel,serif;letter-spacing:1px;padding:0 8px;min-height:44px;white-space:nowrap}
-.zamc{animation:nab .8s 1.35s both}.zamc p{font:17px/1.6 Literata,serif;color:#E6E2D8;margin-bottom:20px;text-wrap:balance}
+.zamc{text-align:center;animation:nab .8s var(--od,1.35s) both}.zamc p{font:17px/1.6 Literata,serif;color:#E6E2D8;margin-bottom:20px;text-wrap:balance}
 /* deník: řádky, záložky a pilulky z appky */
 .jb{display:flex;gap:18px;align-items:center;padding-top:4px}.ap .jt{padding:12px 0 6px;font:11px Cinzel,serif;letter-spacing:1px;color:#8ba5c0;border-bottom:1px solid transparent}.ap .jt.on{color:#FFBF00;border-color:#FFBF00}.ap .jv{margin-left:auto;min-height:44px;font:11px Cinzel,serif;letter-spacing:1px;color:#8ba5c0}.ap .jv.on{color:#FFBF00}.jv .sip{width:10px;height:10px}.jv[aria-expanded=true] .sip{transform:rotate(180deg)}
 .jp{display:flex;flex-wrap:wrap;gap:6px 8px;padding:6px 0 8px}.ap .pi{padding:5px 10px;min-height:34px;border:1px solid #2E4A70;color:#8ba5c0;font:14px Literata,serif}.ap .pi.on{border-color:#FFBF00;color:#FFBF00;background:rgba(255,191,0,.08)}
-.jm{display:flex;align-items:center;gap:14px;margin:12px 0 2px;font:11.5px Cinzel,serif;letter-spacing:3px;color:#FFBF00}.jm::before,.jm::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.55))}.jm::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.55))}
+.jm,.pjm .fl_,.pjm .nd{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:14px auto 2px;font:11.5px Cinzel,serif;letter-spacing:3px;color:#FFBF00;white-space:nowrap}.pjm .fl_,.pjm .nd{margin:26px auto 10px;letter-spacing:2px}.jm::before,.jm::after,.pjm .fl_::before,.pjm .fl_::after,.pjm .nd::before,.pjm .nd::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75))}.jm::after,.pjm .fl_::after,.pjm .nd::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.75))}
+/* dnešní měsíc v deníku appky (.j-month), jen pro srovnání */
+.jm.dnes_{width:328px}.jm.dnes_::before{background:linear-gradient(to right,transparent,rgba(255,191,0,.55))}.jm.dnes_::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.55))}
+.vzor_{width:360px;max-width:100%;background:#0a0c12;outline:1px solid #2a3650;padding:6px 16px 18px;margin-bottom:22px}.vzor_ p{font:13.5px system-ui;color:#9db0c3;margin:16px 0 6px}.vzor_ .mis{position:relative;height:72px}.vzor_ .pruh{display:block;position:absolute;top:36px;left:50%;width:264px;margin-left:-132px}
 .ap .jr{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid rgba(46,74,112,.38);text-align:left}.jr:last-child{border:0}.jr u{display:flex;justify-content:space-between;text-decoration:none;font:14px Cinzel,serif;letter-spacing:1px;color:#FFBF00}.jr u em{font:11.5px Cinzel,serif;color:#8ba5c0}.jr i{display:block;margin-top:4px;font:italic 16px/1.45 Literata,serif;color:#E6E2D8}.jr i.mo{font-style:normal}
 .fl_{display:block;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;margin:22px 0 6px}
 @media(prefers-reduced-motion:reduce){.l2 .lam{animation:none!important;transform:translate(0,var(--dy)) scale(.5)}.l2.dal .lam,.l2.pru .lam{display:none}.l2 .pruh{animation:none}.l2 .hou{animation:none!important}}
@@ -119,10 +126,16 @@ __STYLV__
 <h2>4. Deník se Zrcadlem a Lucernou (vybráno)</h2>
 <p class="uv">Vlevo seznam: ALL RUNES ⌄ rozbalí výběr jako dnes, nové jsou v něm jen The Mirror a The Lantern. Vpravo otevřené čtení se vším, co k němu patří. Šedé pruhy jsou texty, které ještě nejsou napsané.</p>
 <div class="telefony" id="p4"></div>
-<h2>5. Zrcadlo: rub kamene, hladina v záloze</h2>
+<h2>5. Zrcadlo: hladina, rub kamene v záloze</h2>
 <p class="uv">Přepínač přehraje obě podoby hned. Zlatý proužek hladiny je stejný a na stejném místě jako v Lucerně 2. U výkladů jsou místo textu pruhy, protože Zrcadla výkladů ještě nejsou napsaná.</p>
 <div class="ov" id="o5"></div>
 <div class="telefony" id="p5"></div>
+<h2>6. Zlatý proužek: všude stejný</h2>
+<p class="uv">Zrcadlo a Lucerna 2 berou proužek z jednoho místa, takže se nemůžou rozejít. Měsíc v deníku má dnes proužek delší a slabší.</p>
+<div class="vzor_"><p>Zrcadlo a Lucerna 2</p><div class="mis"><i class="pruh zar"></i></div><p>Měsíc v deníku dnes</p><div class="jm dnes_">DECEMBER</div><p>Měsíc v deníku sjednocený: stejná délka, tloušťka i jas, bez záře</p><div class="jm">DECEMBER</div></div>
+<h2>7. Kde by ještě mohl být</h2>
+<p class="uv">Pokaždé proužek se slovem uprostřed, jako měsíc v deníku.</p>
+<div class="telefony" id="p7"></div>
 <script>__STROJ__
 __VEJDI____KUS__
 var VETY=__VETY__,CT=[__BOTA__,null,__KONVICE__],MYSL=__MYSL__,POZV=__POZV__,RIM=['I','II','III'],U={ucet:2},stareV=obraz;
@@ -144,8 +157,9 @@ function denikS(s){var f=s.filtr||'',o='',me='';ZAZ.forEach(function(q){var t=f=
   +(s.vyb?'<div class="jp">'+[['z','The Mirror'],['l','The Lantern']].map(function(q){return '<button class="pi'+(f===q[0]?' on':'')+'" data-x="filtr" data-f="'+q[0]+'">'+q[1]+'</button>'}).join('')+['Spreads','Relationships','Work & creating'].map(function(q){return '<button class="pi">'+q+'</button>'}).join('')+'</div>':'')+o+'</div>'}
 function denikZ(s){return lista('JOURNAL',1,1)+'<div class="te"><p class="dat" style="text-align:left">30 December 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Keeping the Flame</p><p class="tx">'+CT[2].join(' ')+'</p><span class="fl_">THE MIRROR</span><p class="tx">'+MIRROR.join(' ')+'</p><span class="fl_">THE LANTERN</span><p class="tx">'+L1+'</p><p class="tx">'+L2+'</p>'+pozn(0)+'</div>'}
 var ZT=/<p class="tx zt"[\s\S]*?<\/p>|<div class="zt">[\s\S]*?<\/div>/;
-function pozvanka(tvar){var o=zrcadlo({zr:2,tvar:tvar||0});if(!ZT.test(o))throw 'text Zrcadla nenalezen';return o.replace(ZT,function(){return '<div class="zamc"><p>This side of the stone opens with '+POZV.tier+'.</p><button class="tnb">'+POZV.krok+'</button></div>'})}
-/* 1 hladina (záloha), 2 rub kamene, 3 původní rub (záloha) */
+function pozvanka(tvar,zr){var o=zr>1?zrcadlo({zr:2,tvar:tvar||0}):'<div class="hl27 zrad">'+hladina({zr:1,tvar:tvar||0,rada:1})+'</div>';if(!ZT.test(o))throw 'text Zrcadla nenalezen';
+ return o.replace(ZT,function(q){return '<div class="zamc" style="'+(q.match(/--od:[^";]*/)||[''])[0]+'"><p>'+(zr>1?'This side of the stone opens':'It opens')+' with '+POZV.tier+'.</p><button class="tnb">'+POZV.krok+'</button></div>'})}
+/* 1 hladina (vybraná), 2 rub kamene, 3 původní rub (zálohy) */
 function zrcadloS(s){var tv=s.vyklad||s.jenZr?s.tvar||0:0,o;
  if(s.zr===1)o='<div class="hl27 zrad">'+hladina({zr:1,tvar:tv,rada:1})+'</div>';else{o=zrcadlo({zr:s.zr,tvar:tv});if(s.zr===2)o=prosvit(o,tv)}
  if(!tv&&!maText(s))o=o.replace(ZT,function(q){return '<div class="zt"><span style="--i:0;'+(q.match(/--od:[^"]*/)||[''])[0]+';display:block">'+pruhy(4)+'</span></div>'});return o}
@@ -197,7 +211,9 @@ function losuj(z,hotovo){var ra=[].slice.call(z.querySelectorAll('.ra')),b=z.que
 var SF=[['A. Jen slova (vybráno)','Vybraná sféra svítí, ostatní se ztlumí, zlaté tlačítko otevře čtení.','A'],['B. Kapitoly (v záloze)','Nejdřív jen názvy. Věta vybrané sféry se objeví na svém místě pod nimi, nic se neposune.','B']].map(function(q){return telS('p1',q[0],q[1],{misto:'sfery',t:q[2]})});
 var LU=[telS('p3','Lucerna 2 (vybráno)','Zhoupne se už cestou nahoru, zmizí a její světlo se rozlije do zlatého proužku, stejného jako u měsíců v deníku.',{misto:'lu',ucet:2,dal:2})];
 var DE=[telS('p4','Seznam','Zkus v ALL RUNES ⌄ vybrat The Lantern: u každého čtení se ukáže jen jeho otázka.',{misto:'zaznam',sez:1}),telS('p4','Otevřené čtení','Čtení, Zrcadlo, Lucerna a poznámka pod sebou.',{misto:'zaznam'})];
-var ZC=[telS('p5','Rub kamene (vybráno)','Kámen se otočí, na okamžik zezadu prosvitne runa a zhasne před textem.',{misto:'pred',gl:1}),telS('p5','Hladina (záloha)','Kameny jsou od začátku vidět v řadě a do vody dopadnou ve tvaru výkladu.',{misto:'pred',rada:1})];
+var ZC=[telS('p5','Hladina (vybráno)','Kameny jsou od začátku vidět v řadě a do vody dopadnou ve tvaru výkladu.',{misto:'pred',rada:1}),telS('p5','Rub kamene (záloha)','Kámen se otočí, na okamžik zezadu prosvitne runa a zhasne před textem.',{misto:'pred',gl:1})];
+document.getElementById('p7').classList.add('pjm');
+var PJ=[telS('p7','Otevřené čtení v deníku','Zrcadlo a Lucerna mají v deníku stejné znamení, pod kterým je člověk viděl.',{misto:'zaznam'}),telS('p7','Výklad','Jméno runy stojí v proužku nad svou částí.',{krok:'cteni',cesta:1,vyklad:true,tvar:1})];
 DE[0].na('seznam');
 (function(){var el=document.getElementById('o5'),v=0;function kr(){el.innerHTML=['Jedna runa','Norns','The Cross','Horseshoe','Yggdrasil'].map(function(n,i){return '<button data-v="'+i+'" class="'+(v===i?'on':'')+'">'+n+'</button>'}).join('')+'<button data-v="z">Přehrát znovu</button>'}
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v!=='z')v=+b.dataset.v;kr();ZC.forEach(function(a){a.s.tvar=v;a.na('zr')})};kr()})();
@@ -208,7 +224,7 @@ pocitac();
  function kr(){el.innerHTML=J.map(function(q){return '<button data-v="'+q[1]+'" class="'+(U.ucet===q[1]?'on':'')+'">'+q[0]+'</button>'}).join('')}
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;U.ucet=+b.dataset.v;kr();SF.forEach(function(a){a.na('sfery')});pocitac()};kr()})();
 document.getElementById('znovu').onclick=function(){LU.forEach(function(a){a.na('lu');setTimeout(function(){a.z.querySelector('[data-x=vys]').click()},KLID?1:500)})};
-window._n={SF:SF,LU:LU,DE:DE,ZC:ZC,U:U};
+window._n={PJ:PJ,SF:SF,LU:LU,DE:DE,ZC:ZC,U:U};
 </script></body></html>'''
 html = STRANKA.replace('__HLADINA__', HLADINA).replace('__KUS__', KUS).replace('__STYLV__', styl_v).replace('__STYL__', n['STYL']).replace('__STROJ__', n['STROJ']).replace('__VEJDI__', n['VEJDI'])
 for a, b in (('__VETY__', VETY), ('__BOTA__', BOTA), ('__KONVICE__', KONVICE), ('__MYSL__', MYSL), ('__POZV__', POZV)):
