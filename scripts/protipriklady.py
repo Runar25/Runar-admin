@@ -203,7 +203,7 @@ PRIPADY = [
  ('chyti', 'verify_question_injection.js', 'v2/runar-character.js', 'replace', r".replace(/[\r\n\t\u2028\u2029]+/g, ' ')", ''),
  ('obchazka', 'verify_question_injection.js', 'v2/runar-character.js', 'replace', r"/[\r\n\t\u2028\u2029]+/g", r"/[\r\n\t]+/g"),
  ('chyti', 'verify_journal_glyphs.js', 'v2/runar-journal.js', 'replace',
-  "_jKamen(r) + escapeHtml(rnSplit(r).name)", "escapeHtml(r.g + ' ' + rnSplit(r).name)"),
+  "runaKamenHtml(r, { seg: i,", "(function (x) { return x.g; })(r, { seg: i,"),
  ('chyti', 'verify_tier_features.js', 'v2/runar-config.js', 'replace', 'if (v !== null && v !== undefined) out.push(', 'out.push('),
  ('chyti', 'verify_new_duplicates.js', 'RUNAR_PRIVACY.md', 'append', '', '\n**Bydlí v jiném docu → odkaz, ne převyprávění.**\n'),
  # 2026-12-05: ℹ → brána. Opis kapacity tieru v docu musí shodit ⑰; inbox: handoffy z 2026-10-18 bez položky BACKLOGu, která je drží;
@@ -782,8 +782,7 @@ PRIPADY = [
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.lze-cist ~ #btn-speak{position:sticky;', '.lze-cist ~ #btn-speak{'),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.layer1{margin-bottom:16px;}', '.layer1{background:#0a0e18;margin-bottom:16px;}'),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-drzi{', '.vt-lepi{'),
- ('chyti', 'verify_zpet.js', 'v2/runar-utils.js', 'replace', 'p.hidden = !o;', ''),
- ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.hint-tgl[aria-expanded="true"]::after{content:"×";', '.hint-tgl[aria-expanded="true"]::after{'),
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-utils.js', 'replace', 'p.hidden = !o;', ''),   # původ životní runy se neotevře
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'box-shadow:0 calc(14px + env(safe-area-inset-bottom)) 0 var(--bg),0 -8px 0 var(--bg);', ''),
  # 2026-12-27: hlas se zase převádí přes fetch(), který ostrá adresa zakazuje — v každé ze tří cest
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'await hlasBlob(data.audio_url)', 'await fetch(data.audio_url).then(r => r.blob())'),
