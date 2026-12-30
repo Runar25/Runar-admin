@@ -4334,6 +4334,38 @@
      "otázka"
     ]
    }
+  },
+  "H315": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "The v15 reading of the wet log and question 149.",
+   "vyklad": "A scene does not have to be played out: the first sentence leads in, the tension opens a choice, the image stops there and the transfer to life goes on. \"You\" may enter first in sentence 3 when the reader decides nothing by it.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "b10e67db69ff",
+    "kde": [
+     "2026-12-30 14:36 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H316": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera v této session 2026-12-30; část z jeho rozhovoru s Gemini shrnuta.",
+   "otazka": "Image ideas for other runes: a seed in a pot as a plan; a storm left behind on a mountain.",
+   "vyklad": "Ideas for images of other runes are written down at once; one image may carry readings for more runes; from a memory only the basic words are taken.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "ef5851d5cb82",
+    "kde": [
+     "2026-12-30 14:36 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }

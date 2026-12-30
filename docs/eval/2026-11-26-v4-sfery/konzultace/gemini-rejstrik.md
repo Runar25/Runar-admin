@@ -95,3 +95,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-29 | https://share.gemini.google/0a0vE8Bn0LXm | živá odpověď × psaní dopředu; statické texty bez ladění promptu, ale s kontrolou; ladit dílnu pisatele; napětí obrazů na jedno místo; ownerova slova H292–H294, lab jádra §77 |
 | 2026-12-30 | https://share.gemini.google/N9523I8036sR | napětí v obrazech, jednostranné čtení, víc napětí, pojmenování, opakování čtení, kovárna; ownerova slova H299–H300, lab jádra §79 |
 | 2026-12-30 | https://share.gemini.google/BBb5a14M1wmK | čtení mokrého polena: napětí a gradace, věta 2 a 4, *you* až ve třetí větě |
+| 2026-12-30 | https://share.gemini.google/3Vww671QjIcq | zastavit scénu u volby, rozbor písku v botě, semínko a plán pro další runy, bouřka na hoře, čtvrtá věta |

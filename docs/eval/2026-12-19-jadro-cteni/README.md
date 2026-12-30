@@ -1388,3 +1388,35 @@ Owner: čtení jsem nerozebral, vzal jsem verdikt čtenáře; napětí a gradaci
 **Slepý čtenář k návrhu** (pevný pokyn, dva soubory; balíček 38ef5767a7, `--check` OK): varianta s *you* PASS ve všech čtyřech větách; o celku: věta 2 dá důvod
 váhat, věta 3 ukáže, že i váhání bere z ohně, věta 4 se ptá, kde je hranice. NOTE: někomu u umírajícího může *you* znít jako *you waited*. Varianta bez *you*
 (*While the log is turned over once more*) REWRITE: trpný rod zní jako překlad a poleno jde číst jako už ležící v ohni.
+
+## 85. Scéna se nemusí dohrát; písek v botě; semínko a plán (2026-12-30, moje odpovědi před Gemini)
+
+**Jak byl písek rozebraný** (záznamy 46–49, 166, 175, 190–196, 235; lab §30):
+1. Nejdřív obraz hned řekl, že je to písek: *it spoils the whole reading*. *Something small* ho pořád prozrazovalo. Potom se neřeklo nikdy a chyběl (H234). Pravidlo, které z toho vyšlo: ve větě 1 schovat, ve větě 3 ukázat.
+2. Obraz se rozdělil na nerozhodnutý začátek a pokračování (H87): jde se dál × bota dolů a na dlani zrnko.
+3. Schválené pokračování I se zastaví před koncem: *You stop on the slope and sit down on a stone, the boot half unlaced.* (#175, H217).
+4. Pod obrazem: otrava, která se dá snášet (zub, tření s kolegou); teprve potom je vidět, kolik pozornosti vzala. Bota: jedna poznámka cítěná ještě za týden, neotevřená pošta.
+5. Owner k fyzice: písek neroste, ale bolavé místo se zvětšuje, jako od třísky.
+
+**Co to napovídá:** obraz potřebuje něco, co každý zná z těla nebo z domu, jednu pohyblivou část, kterou má čtenář v ruce (bota napůl rozvázaná · poleno v ruce), a zastavit se u ní. Dva druhy:
+- skryté: první věta něco schová, třetí to ukáže nebo k tomu dovede (bota);
+- viditelné: první věta ukáže celý rozpor (mokré poleno každý zná), třetí dovede k volbě a dál nejde.
+V obou děj nekončí a přenos do života pokračuje v člověku. Hranice: konvice volbu udělá a ukáže cenu, a funguje taky; není to pravidlo pro všechny.
+
+**Semínko a plán — pod které runy:**
+| runa | která část | napětí |
+|---|---|---|
+| Ingwaz | semeno v květináči, nic není vidět a přesto se zalévá | nechat uzrát uvnitř × nedat tomu nikdy tvar (stejné jako záznam 1 u Ingwazu) |
+| Berkana | první lístek, něco malého potřebuje péči; nápad je přímo v ownerově popisu | chránit × nechat sílit samo |
+| Jera | doba mezi zasetím a úrodou | vyhrabat a zkontrolovat × nechat být (ownerův popis Jery) |
+| Kenaz | jen chvíle, kdy se něco ukáže a chce pozornost (M6) | teď, když to vidím, budu to živit? |
+Semeno ještě v zemi Kenaz není (N2: *ready to be looked at, not still ripening out of sight*).
+
+**Po přečtení Gemini** (https://share.gemini.google/3Vww671QjIcq):
+- Shoda: zastavit se u pantu volby (bota napůl rozvázaná = poleno v rukou) a za čtenáře nerozhodovat; směr v15 je správný; věta 2 slabá (*little left* opakuje *low*, *spend* zní jako peníze), věta 4 se má ptát z toho, co ukázala věta 3 (H277), ne na vlhkost.
+- Gemini vynechalo: když se písek neřekl nikdy, owner ho postrádal (H234). Jeho „u boty zastavení odsouvá odhalení“ platí jen pro pokračování I (#175); pokračování II zrnko ukáže.
+- Semínko: Gemini dává vyhrabání ze země Ingwazu. Ownerův popis to má u Jery (*nemusíš každý den vykopávat semeno*); u Ingwazu stojí *už není potřeba nic přidávat*, takže zalévání k němu sedí nejméně.
+- Gemini k 149: řádek `who is addressed` musí změnit znění (✅ H288).
+- Čtvrtá věta *What / When*: všechna tři vzorová čtení mají *What*; pisatel opisuje rytmus vzorů. Střídat tázací slovo samo nestačí, otázka má vycházet z věty 3.
+- Bouřka (nápad z hor): tři Geminiho věty vzpomínku dělí a žádná nedrží to, že bouřka trvá a člověk už v ní není. Zapsáno jako koncept u Dagazu, Sowila a Hagalazu.
+- Stahuji V-146: navržená věta poleno pořád přikládá; po H315 je lepší se zastavit před tím. Čtení v appce se změní, až bude nové schválené.

@@ -23,7 +23,6 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #230 · 2026-12-23 · mirror · Kenaz · S2 spoon (3.2b) · v5 (replaces #225, tunes v3 = #221) · V4 · proposal · package dcaed97d36 — 
 - #231 · 2026-12-23 · mirror · Kenaz · S1 sand (3.1a) · v4 (replaces #226, tunes v1 = #205) · V4 · proposal · package dcaed97d36 — *
 - #227 · 2026-12-23 · lantern · Kenaz · S2 pencil Lantern 1, general form · v1 (new) · V4 · proposal · package 75d0f7f159 — *Some wo
-- #266 · 2026-12-30 · single · Kenaz · S3 wet log whole · v15 (tunes #264 after the owner's objection H314) · V4 · proposal · packag
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).
@@ -32,4 +31,4 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #4 · 2026-12-15 · life rune · Tiwaz · whole reading · v2 (tunes v1) · V4 — weak points mended, part 3 is two people arguing acro
 
 ## Runy bez hesla
-Algiz (2) · Ansuz (4) · Berkana (3) · Blank (2) · Dagaz (3) · Ehwaz (3) · Eihwaz (3) · Fehu (3) · Gebo (3) · Hagalaz (3) · Ingwaz (2) · Jera (5) · Laguz (3) · Mannaz (4) · Nauthiz (4) · Othila (2) · Perth (3) · Raidho (5) · Sowilo (2) · Thurisaz (4) · Uruz (2) · Wunjo (3)
+Algiz (2) · Ansuz (4) · Berkana (4) · Blank (2) · Dagaz (4) · Ehwaz (3) · Eihwaz (3) · Fehu (3) · Gebo (3) · Hagalaz (4) · Ingwaz (3) · Jera (6) · Laguz (3) · Mannaz (4) · Nauthiz (4) · Othila (2) · Perth (3) · Raidho (5) · Sowilo (3) · Thurisaz (4) · Uruz (2) · Wunjo (3)

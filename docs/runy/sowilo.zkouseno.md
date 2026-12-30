@@ -13,3 +13,8 @@ A seed is a tension hidden in a rune-of-the-day sentence we already made (two fo
 |---|---|---|---|---|
 | 1 | rune of the day · Sowilo · tension seed — **energy that sustains × effort that uses one up** · from *Too little can leave things feeling flat, while too much can turn effort into strain. Even a clear sense of purpose can become tiring when it leaves no room for rest. For today, you might consider the difference between energy that sustains you and effort that uses you up. + Today, the care you give your energy is worth noticing: what warms it, and what uses it up. + On a day like this, the rune points to the difference between energy that is present and energy that is spent.* | in the v2 library | 🔶 seed (strong), lab 2026-12-20, not judged by the owner · life force, will (overlaps Uruz v3) | library Sowilo v3 + library Sowilo v2 + library Sowilo v1 |
 | 2 | rune of the day · Sowilo · tension seed — **wanting to be shown the way × seeing where one stands** · from *The sun breaks through on the pass: it shows no direction, only where the walker stands.* | 2026-12-05 | 🔶 seed (medium), lab 2026-12-20, not judged by the owner · sun, clarity | docs/archive/v4/runa-dne-25/navrh.md:127 |
+
+### Image ideas in store (2026-12-30)
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 3 | image · Sowilo · idea · v1 (new) · V4 · proposal — storm left behind (owner's memory, H316; basic words: ridge, storm cloud, path, sunlight, across the valley; direction not important). Gemini draft: *The cloud parts overhead, and the sun lights the whole path.* | 2026-12-30 | 🔶 idea in store, not judged; to be worked out when the rune is built | `docs/eval/2026-12-19-jadro-cteni/README.md` §85 |
