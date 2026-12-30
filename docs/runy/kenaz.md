@@ -202,7 +202,7 @@ The boot is named by the owner; the other groups are ours.
 **Count:** 50 rows (ids run to K84; rows that are not valid live only in the record of tries). Owner ✅ (image or wording approved at least once): 21 — K04, K09, K12, K24, K26–K29, K49, K58, K61 (the wet wood), K62–K64, K67, K69, K72, K81–K83 (as a set), K84.
 Owner ❌: 20 — K62, K04, K05, K08, K23, K38, K41, K42, K47, K48, K55, K61 (the sentence), K65, K66, K70, K73, K74–K77. Dropped by the lab's own procedure or broken (record of tries only): K01, K02, K19, K20, K43, K44–K46, K54 (technology), K80 (wrong physics).
 🔶 no owner verdict: the rest. Some rows are in two groups (approved, later criticised or replaced); see section 13.
-In v2 today (`RUNE_IMAGES`, checked against the code 2026-12-23): 33 rows — on 10, only around Christmas 1, disabled 22. Eight of them are not in this table and live only in the record of tries: K41 and K42 (❌, “anvil out”), K23 (❌ for V4), K47 (❌, disabled 2026-12-23, H238), K12, K24 and K57 (wait under the technology rule T11), K55 (❌). In this table: on 10, Christmas 1, disabled 14, V4 library only 1, nowhere or replaced 24.
+In v2 today (`RUNE_IMAGES`, checked against the code 2026-12-23): 33 rows — on 9, only around Christmas 1, disabled 23. Eight of them are not in this table and live only in the record of tries: K41 and K42 (❌, “anvil out”), K23 (❌ for V4), K47 (❌, disabled 2026-12-23, H238), K12, K24 and K57 (wait under the technology rule T11), K55 (❌). In this table: on 9, Christmas 1, disabled 15, V4 library only 1, nowhere or replaced 24.
 
 ## 8. Texts by layer
 ### 8.1 Collection text — in production · ✅ the procedure (owner 2026-09-23) · 🔶 this wording

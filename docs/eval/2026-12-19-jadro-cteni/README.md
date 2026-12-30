@@ -1294,3 +1294,11 @@ obrazy (poleno, konvice, oheň) a o Vánocích čtvrtý (plamen). Věta o naplav
 (2) prosté „platí“ by schválilo i neschválené znění napětí 3.3e (ověřeno, ptát se zvlášť); (3) K68 je na hraně dvou rolí — role jsou pomůcka k psaní 3. věty,
 ne pravidlo ke schválení; (4) motivy zapnout obecně (v kódu už obecné je, chybí jen vyplnit sloupec; hlídá jen dva tahy po sobě); (5) runa dne: vynechat
 posledních 5–7 dní, nebo balíček 25 bez vracení; mně vychází lépe posledních 7 dní (u balíčku je ke konci další runa předvídatelná).
+
+## 81. Uzavřené obrazy, svátky; Gemini k bodům 1, 3, 4 (2026-12-30)
+
+Owner H303, H304. Gemini (owner vložil): „uzavřený“ jako třídicí štítek vedle tří rolí, ne čtvrtá role; svátek hlídat „nejvýš jednou“; 137, 141, 143, 144 „platí“
+(názor Gemini, ne ownerův souhlas); v §7 hesla zastaralé počty. **Ověřeno:** počty byly zastaralé (spočteno z kódu a tabulky, opraveno: zapnuto 9, o Vánocích 1,
+vypnuto 23) · „jednou za rok“ se drží v `prompt_state` (klíč `seasonlast_svatek_…` spadá do `SEZONA`) · T25 nemá textový vzor, takže uzavřenost slovy stroj
+nepozná. Můj návrh otázky pro čtenáře-stroj: *zbývá po té větě ještě něco, co se může stát nebo rozhodnout?* Nezkoušeno. Otázka „ukazuje obě strany“ by nestačila:
+slepý čtenář dal „žádnou“ i tichým začátkům (K09, K51, K21), ne jen uzavřeným (§78). Server claude-proxy nasazen (v159 = HEAD).

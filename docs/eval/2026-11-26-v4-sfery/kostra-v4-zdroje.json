@@ -4148,6 +4148,36 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H303": {
+   "typ": "směr",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Should an image that closes the action have a place of its own?",
+   "vyklad": "It may be kept under a mark that says it does not fit, and is later rewritten or removed; he asked whether we see it differently.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "cef2994a89f7",
+    "kde": [
+     "2026-12-30 10:43 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H304": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Is the Christmas candle a fourth image of the sphere?",
+   "vyklad": "It is only a change of scene: other holidays the same, a short time, once, never twice in that period.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "b03fd4f5debc",
+    "kde": [
+     "2026-12-30 10:43 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
