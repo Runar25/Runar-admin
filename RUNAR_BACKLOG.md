@@ -330,7 +330,7 @@ hlídal jen V2 cestu.
   **Plán rozhodnut** (DECISIONS 2026-11-14 (6)): umístění, zdarma jen text, jednou denně, jen přihlášení, bez deníku. Dál: prompt + jeden vzorek (CODE-tune).
   **Postaveno pro testery** (DECISIONS 2026-11-15 (1)), SQL spuštěno a `claude-proxy` nasazena (DECISIONS 2026-11-15 (2)). Zbývá:
   číst první texty z modelu (první IS — Hagalaz 2026-11-16 — Greynir čistý); otevřít všem = `RUNE_OF_DAY.open_to: 'all'` (owner). Web s náhodnou runou → CODE-web, až owner řekne.
-  *(úklid 2026-12-21: ověřeno `RUNE_OF_DAY.open_to: 'testers'` (`v2/runar-config.js:155`); otevřít všem rozhodne owner s runou dne V4 (karta `runa-dne.md` POSTPONED); vede CODE-tune)*
+  *(úklid 2026-12-21: ověřeno `RUNE_OF_DAY.open_to: 'testers'` (`v2/runar-config.js:155`); otevřít všem rozhodne owner s runou dne V4 (karta `runa-dne.md` je MOVING, runa dne odložená není, H274); vede CODE-tune)*
 - [ ] **Fotorealistická kůra = WebGL, vlastní projekt (rozbor 2026-08-10).** KUKY chce obojí — kresbu i fotografii. Kresbu řeší „kůra ze stavby" (`hrebeny` + `tonPramene`, viz RUNAR_TREE.md). **Fotografii 2D plátno neumí**: textura potřebuje plochu a canvas kreslí siluetu, takže se dlaždice drží obrazovky a čte se jako nálepka (ověřeno a vráceno 2026-08-10). Cesta je **UV mapování na pás trojúhelníků ve WebGL** — strom jako geometrie s materiálem kůry, stínování i textura per pixel. Není to posuvník, je to přepis rendereru; zatím jen v labu, produkce běží na telefonech.
   *(vede CODE-tree — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-tree)*
 - [ ] **Strom = jádro Rúnara / čtení v čase / potenciál samostatné appky** (KUKY 2026-08-02, vize). Přidaná hodnota = strom v čase (databáze osobnosti). ⚠️ Platí až s retencí + dost čteními (strom musí ohromit brzo); standalone = hypotéza, teď neřídí stavbu. Detail → RUNAR_DECISIONS 2026-08-02.
@@ -1191,7 +1191,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 ### V4 — co si owner nechal na později (2026-12-08, CODE-read)
 - [ ] **Statický text o runě z dnešních textů runy dne** (owner *„statické, to je něco jiného. tam přemýšlím, že přesuneme to, co máme teď pro denní runu … ať na to nezapomenu“*). Runa dne se předělá podle V4 (jedna věta ze sféry);
   dnešní delší texty (`supabase/functions/_shared/runa_dne_knihovna.mjs`) nemazat, přesunout jako statický text k runě. Ve čtení definice ani historický výklad nebude (kostra V4 H116).
-  *(vede CODE-v4, prověřeno 2026-12-21: platí; spouštěč = karta runy dne znovu MOVING (dnes POSTPONED, KOSTRA))*
+  *(vede CODE-v4, prověřeno 2026-12-21: platí; spouštěč = karta runy dne znovu MOVING — nastal, karta je MOVING (H274))*
 - [x] ✅ *(opraveno 2026-12-28 d3fca9e, DECISIONS 2026-12-28 (7) · ověřeno 2026-12-30 `verify_denik.js`)* **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
   *(vede CODE-v4, prověřeno 2026-12-21: platí; patří ke kartě návratu `kostra-v4/navrat.md` (deník), spouštěč = V4 do produkce; samo pole v appce pak udělá CODE-tune)*
 
