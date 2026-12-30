@@ -333,12 +333,14 @@ async function rodPushZapni() {
     await _rodPushTexty();
     if (!(await _rodPushUloz(sub))) {
       try { await sub.unsubscribe(); } catch (e) {}
+      _rodPush.sub = null; _rodPush.stav = 'off'; _rodPushKresli();   // přepínač zpátky (2026-12-30; dřív zůstal zapnutý a upozornění nechodila)
       showToast(t('err_generic'));
       return;
     }
     _rodPush.sub = sub; _rodPush.stav = 'on'; _rodPushKresli();
   } catch (e) {
     console.error('rod push zapnout:', e);
+    _rodPushKresli();   // stav se nezměnil: přepínač ukáže, co platí
     showToast(t('err_generic'));
   }
 }

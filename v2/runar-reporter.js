@@ -35,7 +35,7 @@
   function L(k) { try { return (typeof t === 'function') ? t(k) : k; } catch (e) { return k; } }
   function uuid() { return _uuid(); }   // 2026-11-23: dřív vlastní kopie (§18), _uuid je v runar-utils.js
   function readQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; } }
-  function writeQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); } catch (e) {} }
+  function writeQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); return true; } catch (e) { return false; } }   // false = plné úložiště
 
   function activeTab() {
     return typeof activeAppTab === 'string' ? activeAppTab : 'reading';   // 2026-12-26: dřív vlastní seznam bez životní runy a runy dne
@@ -277,23 +277,30 @@
       reported_at: new Date().toISOString(),
       status: 'new'
     };
-    var q = readQueue(); q.push(rep); writeQueue(q);
-    setStatus(navigator.onLine ? L('report_sent') : L('report_saved'));
-    flush();
-    setTimeout(closePanel, 1200);
+    // 2026-12-30: „Sent“ až po odpovědi databáze (do té doby hned, i když hlášení neodešlo); druhé klepnutí mezitím nic neposílá; když nejde
+    // odeslat ani uložit, okno zůstane otevřené s textem.
+    var tl = document.getElementById('br-send'), q = readQueue(), ulozeno;
+    q.push(rep); ulozeno = writeQueue(q);
+    tl.disabled = true;
+    (navigator.onLine ? posli(rep) : Promise.resolve(false)).then(function (ok) {
+      tl.disabled = false;
+      setStatus(L(ok ? 'report_sent' : ulozeno ? 'report_saved' : 'err_save_failed'));
+      if (ok || ulozeno) setTimeout(closePanel, 1200);
+    });
+  }
+  // Jedno hlášení do databáze; true = je tam (23505 = duplicitni client_uuid, uz odeslano) a z fronty zmizí.
+  function posli(rep) {
+    if (typeof sb === 'undefined' || !sb) return Promise.resolve(false);
+    return Promise.race([sb.from('bug_reports').insert(rep).then(function (res) { return !!res && (!res.error || res.error.code === '23505'); }),
+      new Promise(function (r) { setTimeout(function () { r(false); }, 10000); })])
+      .catch(function () { return false; })
+      .then(function (ok) { if (ok) writeQueue(readQueue().filter(function (x) { return x.client_uuid !== rep.client_uuid; })); return ok; });
   }
 
   function flush() {
     if (!navigator.onLine || typeof sb === 'undefined' || !sb) return;
     var q = readQueue(); if (!q.length) return;
-    q.forEach(function (rep) {
-      sb.from('bug_reports').insert(rep)
-        .then(function (res) {
-          if (res && (!res.error || res.error.code === '23505')) {  // 23505 = duplicitni client_uuid (uz odeslano)
-            writeQueue(readQueue().filter(function (x) { return x.client_uuid !== rep.client_uuid; }));
-          }
-        });
-    });
+    q.forEach(posli);
   }
 
   // 2026-10-10 (DECISIONS 2026-10-10 (1) bod 2 — kontrola architektury, KUKY „opravit“): tlačítko vidí jen přihlášený. Databáze

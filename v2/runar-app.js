@@ -363,25 +363,23 @@ function setLang(l) {
     return;
   }
   if (l === lang) return;
-  localStorage.setItem('runar_lang', l);
-  // Save to profile async (best-effort)
-  _ulozJazykUctu(l);
   const outputVisible = document.getElementById('reader-output')?.style.display !== 'none';
   // Only the reading tab treats a language switch as "re-speak the reading". On
   // collection/journal/tree the user is browsing -> fall through so the visible
   // content re-renders in the new language (bug: collection rune popis stayed stale).
   // Návštěvník (2026-10-10): po tahu runy čtení nemá — okno „SPEAK AGAIN IN ICELANDIC? … uses one credit“ pro něj nedává smysl
   // (do té doby se mu ukázalo). Jazyk se přepne rovnou; kartu po tahu i hlavičku runy přepíše updateUIText.
-  if (activeAppTab === 'reading' && outputVisible && readerRune && currentUser) {
+  // Kdo na další čtení nemá (2026-12-30): okno by nabídlo něco, co server odmítne. Jazyk se přepne a čtení zůstane v tom, ve kterém vzniklo.
+  if (activeAppTab === 'reading' && outputVisible && readerRune && currentUser && (readerTexts[l] || !lacksCredits(SPREAD_COSTS.single.credits))) {
     if (readerTexts[l]) {
-      lang = l; applyLangToggle(l); showCachedReading(l); updateUIText(); updateSidePanel(); buildPills();
+      _nastavJazyk(l); showCachedReading(l); updateUIText(); updateSidePanel(); buildPills();
       if (typeof _rodPushKresli === 'function') _rodPushKresli(); if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
     } else {
       pendingLang = l; openLangSwitchModal(l); applyLangToggle(lang);
     }
     return;
   }
-  lang = l; applyLangToggle(l); updateUIText(); updateSidePanel(); buildPills();
+  _nastavJazyk(l); updateUIText(); updateSidePanel(); buildPills();
   // Silently keep any existing reading's cached text on the current language so a
   // later return to the reading tab is consistent (no credit spent, no modal).
   if (readerRune && readerTexts[l]) showCachedReading(l);
@@ -409,6 +407,13 @@ function setLang(l) {
   if (typeof _rodPushKresli === 'function') _rodPushKresli(); if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
 }
 
+// Jazyk appky se mění a ukládá tady najednou (2026-12-30). Do té doby se volba uložila do telefonu i k účtu dřív, než se člověk rozhodl v okně
+// „mluvit znovu“: odmítl, appka zůstala v původním jazyce a po dalším otevření byla v tom, který odmítl.
+function _nastavJazyk(l) {
+  lang = l; applyLangToggle(l);
+  localStorage.setItem('runar_lang', l);
+  _ulozJazykUctu(l);
+}
 function applyLangToggle(l) {
   const enBtn = document.getElementById('sp-btn-en');
   const isBtn = document.getElementById('sp-btn-is');
@@ -474,19 +479,32 @@ function cancelLangSwitch() {
 async function confirmLangSwitch() {
   document.getElementById('lang-switch-modal').classList.remove('open');
   if (!pendingLang) return;
-  lang = pendingLang; pendingLang = null;
-  applyLangToggle(lang); updateUIText(); updateSidePanel(); buildPills();
+  const puvodni = lang, novy = pendingLang, texty = readerTexts; pendingLang = null;
+  _nastavJazyk(novy); updateUIText(); updateSidePanel(); buildPills();
   if (typeof _rodPushKresli === 'function') _rodPushKresli(); if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
-  await _drzJazyk(_generateReading);
+  const chyba = await _drzJazyk(_generateReading);
+  // Nové čtení nevzniklo (2026-12-30): zpátky to, které člověk měl před sebou, i s jazykem. Do té doby zůstala obrazovka prázdná.
+  if (chyba && readerTexts === texty && !texty[novy] && texty[puvodni]) {
+    if (lang === novy) setLang(puvodni);
+    setSt('st-reader', _readingErrMsg(chyba), 'err');
+  }
 }
+// Vrátí na obrazovku celé čtení v jazyce l: text, hlavičku, myšlenku i výměny v Asku (2026-12-30). Do té doby se vrátil jen text a pod ním
+// zůstala myšlenka a Ask čtení v druhém jazyce; otázka pak šla k jinému čtení, než které člověk viděl.
 function showCachedReading(l) {
   const cached = readerTexts[l];
   if (!cached) return;
+  _lastReadingId = cached.id || null; _voiceTicket = cached.voice || null;
+  if (cached.gen) _lastGen = cached.gen;
+  if (cached.hdr) { _hdr = cached.hdr; _paintReadingHeader(); }
   // Výklad má vlastní okno (o.outId); #out-short je u výkladu skrytý — do 2026-09-23 sem šel i text výkladu
   // a okno výkladu zůstalo po přepnutí jazyka ve starém jazyce.
   var _outId = (typeof _hdr !== 'undefined' && _hdr && !_hdr.single && _hdr.outId) ? _hdr.outId : 'out-short';
   document.getElementById(_outId).textContent = cached.short;
   document.getElementById('out-deep').textContent  = cached.deep || '';
+  if (cached.segs) { _lastSegs = cached.segs; _renderSegments(_outId, cached.segs); }
+  _paintThought(_outId, cached.thought);
+  _showAsk(); _askObnov(cached.log);
   document.getElementById('audio-player').classList.remove('visible');
   _capStop('cap');
   setSt('st-voice', '');
@@ -1173,6 +1191,7 @@ let activeAppTab = 'runar';
 function showAppTab(tab) {
   if (_tah) _navUklid();   // rozjetý posun do stran končí: jinak by po chvíli dojel a přepsal obrazovku, kterou právě otevřelo něco jiného
   if (activeAppTab !== tab && navodOtevreny()) navodZavri();   // otevřelo ji něco jiného než člověk (upozornění)
+  if (tab === 'runeday') _rodNovyDen();   // včerejší runa dne po půlnoci pryč i při ťuknutí na záložku (2026-12-30; dřív jen při návratu do appky)
   if (activeAppTab !== tab) svickaZtisVse();   // hlas se při přepnutí záložky zastaví (owner 2026-10-29, runar-svicka.js)
   activeAppTab = tab;
   document.body.classList.toggle('jen-runar', tab === 'runar');
@@ -1813,13 +1832,21 @@ function _mrizkyVejdi() { Object.keys(_MRIZKY).forEach(mrizkaVejdi); }
 window.addEventListener('resize', _mrizkyVejdi);
 
 // ─── RANDOM RUNE DRAW ────────────────────────────────────
+// _losTah = pořadí běžícího tahu. Klepnutí na kámen nebo nová mřížka (jazyk, ‹ BACK) ho zruší, HEAR RÚNAR SPEAK je po dobu tahu vypnuté
+// (2026-12-30): do té doby šlo spustit čtení s dřív vybranou runou a světlo pak runu vyměnilo pod hotovým čtením.
+var _losTah = 0;
 function drawRandomRune() {
+  if (_spreadPlny()) return;
   var buttons = Array.from(document.querySelectorAll('#reader-grid .rb')).filter(function(b){ return !b.disabled; });
   if (!buttons.length) return;
   var randomBtn = document.getElementById('btn-random');
   if (randomBtn) randomBtn.disabled = true;
   document.querySelectorAll('#reader-grid .rb.on').forEach(function (b) { b.classList.remove('on'); });   // světlo běží po celých kamenech, ne po ztmavených
+  readerRune = null; document.getElementById('reader-rune-info').textContent = '';
+  var mluv = document.getElementById('btn-speak'); if (mluv) mluv.disabled = true;
   _tahStav();
+  var muj = ++_losTah;
+  var plati = function () { return muj === _losTah && buttons[0].isConnected; };
 
   // Timing: fast start, then slow down to final stop
   var delays = [];
@@ -1832,6 +1859,7 @@ function drawRandomRune() {
 
   function tick() {
     if (lastBtn) lastBtn.classList.remove('flashing');
+    if (!plati()) { if (randomBtn) randomBtn.disabled = false; return; }
     var idx = Math.floor(Math.random() * buttons.length);
     lastBtn = buttons[idx];
     lastBtn.classList.add('flashing');
@@ -1842,7 +1870,7 @@ function drawRandomRune() {
       setTimeout(function() {
         if (lastBtn) {
           lastBtn.classList.remove('flashing');
-          lastBtn.click();
+          if (plati()) lastBtn.click();
         }
         if (randomBtn) randomBtn.disabled = false;
       }, 250);
@@ -1869,6 +1897,8 @@ function buildGrid() {
     btn.dataset.rune = r.n;
     btn.innerHTML = runaDlazdiceHtml(r, 'rb');
     btn.onclick = () => {
+      _losTah++;
+      if (_spreadPlny()) return;   // výklad má všechny runy: další kámen by jen zablokoval HEAR (první klepnutí na něj nic neudělalo, 2026-12-30)
       grid.querySelectorAll('.rb').forEach(b => b.classList.remove('on'));
       btn.classList.add('on');
       readerRune = r;
@@ -1877,12 +1907,7 @@ function buildGrid() {
       var _bsp = document.getElementById('btn-speak');
       if (_bsp) {
         _bsp.disabled = false;
-        var _sm = (typeof _spreadMode !== 'undefined') ? _spreadMode : 'single';
-        var _full3 = (_sm === 'norns') && (typeof _spread3Runes !== 'undefined') && _spreadCount(_spread3Runes) >= 3;
-        var _full5 = (_sm === 'kriz') && (typeof _spread5Runes !== 'undefined') && _spreadCount(_spread5Runes) >= 5;
-        if (_sm !== 'single' && !_full3 && !_full5) {
-          _bsp.textContent = t('speak_btn_add');
-        }
+        if (_spreadMode !== 'single') _bsp.textContent = t('speak_btn_add');
       }
       _tahStav();
     };
@@ -1952,7 +1977,9 @@ function buildPillGroup(containerId, items, type, unlockedCount, visitorLock) {
   c.innerHTML = '';
   items.forEach((label, idx) => {
     const locked = unlockedCount !== undefined && idx >= unlockedCount;
-    const p = document.createElement('div');
+    const p = document.createElement('button');   // 2026-12-30: dřív <div>, volba nešla vybrat klávesnicí ani čtečkou obrazovky
+    p.type = 'button';
+    p.setAttribute('aria-pressed', String(label === current && !locked));
     p.className = 'pill' + (label === current && !locked ? ' on' : '') + (locked ? ' pill-locked' : '');
     p.textContent = label;
     if (visitorLock || locked) {   // zamčená (návštěvník celá skupina, Rune Seeker před volným čtením část) — klepnutí rozzáří závoj, nevybere
@@ -1962,7 +1989,8 @@ function buildPillGroup(containerId, items, type, unlockedCount, visitorLock) {
     } else if (!locked) {
       p.onclick = () => {
         const isOn = p.classList.contains('on');
-        c.querySelectorAll('.pill:not(.pill-locked)').forEach(x => x.classList.remove('on'));
+        c.querySelectorAll('.pill:not(.pill-locked)').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        p.setAttribute('aria-pressed', String(!isOn));
         if (!isOn) {
           p.classList.add('on');
           if (type === 'area') readerUser.area = label;

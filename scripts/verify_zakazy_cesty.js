@@ -65,7 +65,9 @@ function castD(reading) {
   const rezimy = (m[1].match(/(\w+)\s*:/g) || []).map((x) => x.replace(/\s*:$/, '')).filter((x) => x !== 'single');
   if (rezimy.length < 1) return ['(D) §13 v2/runar-reading.js: _SPREAD_COST_KEY bez výkladů — kontrola by nic neověřila'];
   for (const f of CESTY) {
-    const b = telo(reading, f);
+    let b = telo(reading, f);
+    // 2026-12-30: resetReader a návrat na formulář sdílejí _naJednuRunu — kdo ji volá, projde výklady přes ni
+    if (b && /\b_naJednuRunu\(\)/.test(b)) b += telo(reading, '_naJednuRunu') || '';
     if (!b) { v.push('(D) §13 v2/runar-reading.js: funkce ' + f + ' chybí (přejmenovaná? uprav CESTY v kontrole)'); continue; }
     for (const r of rezimy) if (!new RegExp("['\"]" + r + "['\"]").test(b)) v.push('(D) §13 v2/runar-reading.js: výklad \'' + r + '\' chybí v ' + f + '()');
   }
@@ -98,6 +100,8 @@ if (process.argv.includes('--test')) {
     ['C komentář projde', castC([['a.js', "// NIKDY email.split('@')[0]"]]), 0],
     ['D všude projde', castD(R0 + vse), 0],
     ['D chybí v generateVoice padne', castD(R0 + bez), 1],
+    ['D přes _naJednuRunu projde', castD(R0 + vse.replace(telo(vse, 'resetReader'), 'function resetReader() { _naJednuRunu(); }') + telo(vse, 'resetReader').replace('resetReader', '_naJednuRunu')), 0],
+    ['D prázdná _naJednuRunu padne', castD(R0 + vse.replace(telo(vse, 'resetReader'), 'function resetReader() { _naJednuRunu(); }') + ' function _naJednuRunu() { }'), 1],
     ['D chybí funkce padne', castD(R0 + vse.replace('function resetReader', 'function resetX')), 1],
   ];
   let spatne = 0;

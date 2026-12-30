@@ -666,6 +666,7 @@ function updateTreeTab() {
 
   renderLivingTree(rune);
 
+  if (_lifeRuneBezi === currentUser.id && !_lifeRuneText) { _treeCekani(runaTemaHtml(rune, { nad: t('life_rune_lbl') })); return; }
   // Hotove cteni se ukazuje VSEM tierum. Do 2026-07-19 tenhle test zil az ZA
   // `return` z RS vetve, takze Rune Seeker svou zivotni runu nikdy neuvidel:
   // vygenerovala se, jednou zobrazila, a pri prvnim prekresleni tabu se vratil
@@ -1123,8 +1124,14 @@ function _lifeRuneName() {
   if (readerUser && readerUser.name) return readerUser.name;
   return t('name_you');
 }
+// Čí životní runa se právě píše (2026-12-30): odchod na jinou obrazovku a návrat během psaní do té doby čekání schoval a nabídl tlačítko znovu.
+var _lifeRuneBezi = null;
 async function generateLifeRuneReading() {
-  if (!currentUser) return;
+  if (!currentUser || _lifeRuneBezi === currentUser.id) return;
+  _lifeRuneBezi = currentUser.id;
+  try { await _napisZivotniRunu(); } finally { _lifeRuneBezi = null; }
+}
+async function _napisZivotniRunu() {
   var hasDob = readerUser && readerUser.d && readerUser.m;   // 2026-10-09: rok se nezadává (report 58a0c728)
   if (!hasDob) return;
   // Zivotni runa je NEMENNA. Skutecna brana je DB trigger trg_life_rune_immutable

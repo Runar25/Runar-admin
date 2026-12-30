@@ -449,6 +449,7 @@ async function _generateReading() {
   if (!readerRune) return;
   if (!currentUser) { _showVisitorJoin(); return; }   // návštěvník: výzva k registraci, ne volání proxy (2026-10-10, viz _showVisitorJoin)
   _hideAllSpreadOutputs();  // isolate: no stale spread pane lingers over a single reading
+  setSt('st-reader', '');
   const vBtn = document.getElementById('btn-generate-voice');
   vBtn.disabled = true; vBtn.textContent = t('voice_btn');
   document.getElementById('audio-player').classList.remove('visible');
@@ -515,7 +516,7 @@ async function _generateReading() {
     if (_pL1) _pL1.classList.remove('pulsing');
     if (_pL2) _pL2.classList.remove('pulsing');
     setSt('st-reader', _readingErrMsg('rate_limited'), 'err');
-    return;
+    return res.error;   // confirmLangSwitch podle toho vrátí předchozí čtení (2026-12-30)
   }
   if (res.error === 'no_credits') {
     if (_rdLoadEl) _rdLoadEl.style.display = 'none';
@@ -525,7 +526,7 @@ async function _generateReading() {
     document.getElementById('out-deep').innerHTML  = '';
     setSt('st-reader', _readingErrMsg('no_credits'), 'err');
     if (currentUser) { syncFreeBalance(currentUser.id); await fetchUserProfile(currentUser.id); }
-    return;
+    return res.error;
   }
   if (res.error) {
     if (_rdLoadEl) _rdLoadEl.style.display = 'none';
@@ -534,7 +535,7 @@ async function _generateReading() {
     console.error('reading failed:', res.error, res.status || '');
     setSt('st-reader', _readingErrMsg(res.error), 'err');
     if (currentUser) { syncFreeBalance(currentUser.id); await fetchUserProfile(currentUser.id); }
-    return;
+    return res.error;
   }
 
   // Unified reading — single block, no split
@@ -542,9 +543,11 @@ async function _generateReading() {
   var _th = _splitThought(_seg.reading.trim(), _seg.segs);   // 2026-09-30: řádek ✦ zvlášť — ne do textu čtení ani do hlasu
   const reading = _th.reading;
   _lastSegs = _th.segs;
-  _lastDrawn = [readerRune];
+  _lastDrawn = [drawn];   // 2026-12-30: runa, ze které čtení vzniklo, ne ta, která je vybraná teď
   // id a podpis hlasu patří k TOMUHLE textu: přepnutí jazyka vytvoří jiné čtení a hlas se musí vázat na to, které je vidět (DECISIONS 2026-10-11 (61)).
-  readerTexts[lang] = { short: reading, deep: '', id: _lastReadingId, voice: _voiceTicket };
+  // Zbytek (segmenty, myšlenka, hlavička, zadání, výměny v Asku) = co po přepnutí jazyka vrátí showCachedReading (2026-12-30).
+  readerTexts[lang] = { short: reading, deep: '', id: _lastReadingId, voice: _voiceTicket, segs: _lastSegs, thought: _th.thought, gen: _lastGen,
+                        hdr: { lblId: 'layer1-lbl', runes: [drawn], single: true, cast: _castNow }, log: [] };
 
   // Po čtení obnov panel; přihlášenému i strom, deník a zůstatek. Návštěvník sem nedojde — místo čtení dostane výzvu
   // k registraci (_showVisitorJoin, return před voláním proxy).
@@ -621,7 +624,10 @@ function startReading() {
   // Spread: credits ≥ its price — 2026-10-09 the free reading stopped covering spreads (lacksCredits / shouldUseCredit in
   // runar-app.js, same rule in claude-proxy); until then a spread without credits got through to a 402 after the runes were drawn.
   // Rune Walker / Rune Wanderer / Admin are never blocked here.
-  if (lacksCredits((SPREAD_COSTS[_SPREAD_COST_KEY[_spreadMode] || 'single'] || {}).credits)) {
+  // 2026-12-30: ‹ BACK z výkladu ho nechá vybraný. Kdo na něj nemá, ale na jednu runu ano, začne jednou runou; do té doby ho formulář odmítl
+  // („What you have left is not enough“) a k volbě jedné runy se bez obnovení stránky nedostal.
+  if (_spreadMode !== 'single' && _chybiKredity()) _naJednuRunu();
+  if (_chybiKredity()) {
     updateAuthUI();
     setSt('st-setup', _readingErrMsg('no_credits'));
     return;
@@ -648,7 +654,7 @@ function startReading() {
   document.getElementById('reader-setup').style.display = 'none';
   document.getElementById('reader-rune-card').style.display = 'block';
   document.getElementById('reader-output').style.display = 'none';
-  buildGrid(); setSt('st-setup', ''); setSt('st-reader', '');
+  buildGrid(); setSt('st-setup', ''); setSt('st-reader', ''); _paintSpreadCost();   // cena podle toho, co se teď táhne
   document.getElementById('reader-rune-info').textContent = ''; _syncSpeakBtn();   // 2026-12-27: nový tah začíná bez runy z minula (zůstával její popis a zapnuté HEAR RÚNAR SPEAK)
   // 2026-10-13 (hlášení ownera 1e562586, b674e012 + jeho screenshot téhož dne): fotka i formulář zmizely, stránka zůstala posunutá →
   // obrazovka ležela na konci mřížky. Teď začíná horní hranou karty tahu: nahoře výběr čtení (Single a spready), pod ním runy od Fehu.
@@ -715,10 +721,16 @@ function _paintSpreadCost() {
   if (navstevnik || !c) { el.style.display = 'none'; return; }
   // Zakládací Norny jsou zdarma (proxy mode 'founding' nic neúčtuje) — do 2026-10-11 tu při založení stálo „stojí 2 čtení“ (owner, snímek).
   if (typeof _foundingPending !== 'undefined' && _foundingPending && _spreadMode === 'norns') { el.textContent = t('founding_cost'); el.style.display = ''; return; }
-  el.textContent = tp('spread_cost', { casts: vn('cast', c.credits, lang) });
+  // Nemá-li na tenhle výklad, řekne se to hned u volby, ne až po vytažení run (2026-12-30)
+  el.textContent = tp('spread_cost', { casts: vn('cast', c.credits, lang) }) + (_chybiKredity() ? ' ' + _readingErrMsg('no_credits') : '');
   el.style.display = '';
 }
 
+// Má Rune Seeker na to, co je právě vybrané? Zakládací Norny jsou zdarma.
+function _chybiKredity() {
+  if (typeof _foundingPending !== 'undefined' && _foundingPending && _spreadMode === 'norns') return false;
+  return lacksCredits((SPREAD_COSTS[_SPREAD_COST_KEY[_spreadMode] || 'single'] || {}).credits);
+}
 // Runy aktuálního spreadu (multi-rune) → zabránit duplicitnímu výběru
 function _spreadRunesNow() {
   if (_spreadMode === 'norns')     return _spread3Runes;
@@ -750,6 +762,7 @@ function _spreadN() {
   var cfg = SPREAD_CONFIG[_SPREAD_COST_KEY[_spreadMode]];
   return cfg ? cfg.rune_count : 0;
 }
+function _spreadPlny() { var n = _spreadN(); return n > 1 && _spreadCount(_spreadRunesNow()) >= n; }
 function _syncSpeakBtn() {
   var b = document.getElementById('btn-speak');
   if (!b) return;
@@ -887,6 +900,7 @@ async function _drzJazyk(tvor) {
 // Text čtení, které je na obrazovce. Výklad po přepnutí jazyka zůstává v tom, ve kterém vznikl, a hlas i Ask patří k němu.
 function _rtNyni() { return readerTexts[lang] || readerTexts[lang === 'is' ? 'en' : 'is'] || {}; }
 async function readRune() {
+  if (_chybiKredity()) { showToast(_readingErrMsg('no_credits'), 6000); return; }   // před tahem, ne po něm (2026-12-30)
   if (_spreadMode === 'kriz') {
     // Návštěvník táhne jako přihlášený; kartu po tahu dá _generateSpreadReading (2026-10-22, DECISIONS 2026-10-22 (4) bod 8b).
     if (_spreadCount(_spread5Runes) === _spreadN() && !readerRune) {
@@ -986,6 +1000,44 @@ function _askLimit() {
 }
 // Další výměny (2., 3.…) se přidávají POD předchozí odpověď a pole se posune pod ně, ať to čte jako
 // rozhovor. První výměna zůstává v původních #ask-question/#ask-answer (reporter, styly).
+// Místo pro výměnu číslo `cislo` ve vlákně; vrátí prvky otázky a odpovědi (nová otázka i návrat ke čtení po přepnutí jazyka).
+function _askMisto(cislo, q) {
+  var qEl, ans, ansId;
+  if (cislo === 1) {
+    qEl = document.getElementById('ask-question'); ans = document.getElementById('ask-answer'); ansId = 'ask-answer';
+  } else {
+    // další výměna pod poslední odpověď (od 2026-10-04 krok 2: Rúnar dostane i poslední výměnu, viz _askBuild)
+    var posledni = document.querySelectorAll('#ask-runar .ask-answer');
+    posledni = posledni[posledni.length - 1];
+    qEl = document.createElement('div'); qEl.className = 'ask-question ask-extra';
+    ans = document.createElement('div'); ans.className = 'out-txt ask-answer ask-extra'; ansId = 'ask-answer-' + cislo; ans.id = ansId;
+    posledni.after(qEl); qEl.after(ans);
+  }
+  if (qEl) { qEl.textContent = q; qEl.style.display = 'block'; }
+  if (ans) ans.style.display = 'block';
+  return { q: qEl, ans: ans, id: ansId };
+}
+// Pole a řádek o vyšším účtu pod poslední odpovědí; vrátí, jestli pole zůstává.
+function _askPole(ans) {
+  var wrap = document.getElementById('ask-input-wrap'), dalsi = _askCount < _askLimit();
+  // 2026-11-01 (owner, náhled teaserů bod 2): po poslední povolené otázce pole ZŮSTANE, má-li vyšší účet víc otázek — člověk další
+  // otázku napíše a po ASK se rozzáří závoj (_askZavoj). Do té doby pole zmizelo a zůstala jen věta. Nejvyšší účet: pole pryč jako dřív.
+  var pole = dalsi || !!_askVyssiTarif(_askLimit());
+  if (!pole) _askPhStop();   // pole mizí, timer nemá co dělat
+  if (wrap) {
+    if (pole && ans) { ans.after(wrap); wrap.style.display = ''; } else wrap.style.display = 'none';
+  }
+  if (!dalsi) _showAskMoreTeaser(pole && wrap ? wrap : ans);   // 2026-09-30: Standard po své otázce uvidí, že další otevírá Premium (pod polem)
+  return pole;
+}
+// Výměny čtení, ke kterému se člověk vrátil přepnutím jazyka (po _showAsk, který vlákno vyprázdní). Počítají se dál: strop platí na čtení.
+function _askObnov(log) {
+  if (!log || !log.length || _askLimit() <= 0) return;
+  var posl = null;
+  log.forEach(function (x, i) { var m = _askMisto(i + 1, x.q); if (m.ans) { m.ans.textContent = x.a; posl = m.ans; } });
+  _askLog = log.slice(); _askCount = log.length;
+  _askPole(posl);
+}
 function _askResetThread() {
   document.querySelectorAll('#ask-runar .ask-extra').forEach(function (e) { e.remove(); });
   if (typeof zavojPryc === 'function') zavojPryc('zavoj-ask');   // závoj zamčeného Asku patří k předchozímu čtení
@@ -1351,22 +1403,10 @@ async function askRunar() {
   // Vizuál = týž dech jako načítání čtení (.whispers-loading-*), text = existující ask_thinking; nic nového.
   var cislo = _askCount + 1;
   var wrap = document.getElementById('ask-input-wrap');
-  var qEl, ans, ansId;
-  if (cislo === 1) {
-    qEl = document.getElementById('ask-question'); ans = document.getElementById('ask-answer'); ansId = 'ask-answer';
-  } else {
-    // další výměna pod poslední odpověď (od 2026-10-04 krok 2: Rúnar dostane i poslední výměnu, viz _askBuild)
-    var posledni = document.querySelectorAll('#ask-runar .ask-answer');
-    posledni = posledni[posledni.length - 1];
-    qEl = document.createElement('div'); qEl.className = 'ask-question ask-extra';
-    ans = document.createElement('div'); ans.className = 'out-txt ask-answer ask-extra'; ansId = 'ask-answer-' + cislo; ans.id = ansId;
-    posledni.after(qEl); qEl.after(ans);
-  }
-  if (qEl) { qEl.textContent = q; qEl.style.display = 'block'; }
+  var misto = _askMisto(cislo, q), qEl = misto.q, ans = misto.ans, ansId = misto.id;
   if (ans) {
     ans.innerHTML = '<div class="whispers-loading-inner"><span class="whispers-loading-star">' + znackaSvg() + '</span>'
       + '<div class="whispers-loading-label">' + escapeHtml(t('ask_thinking')) + '</div></div>';
-    ans.style.display = 'block';
   }
   if (wrap) wrap.style.display = 'none';   // pole se vrátí pod odpověď, až přijde
   var sys = buildSysPrompt(activeChar, lang);
@@ -1377,7 +1417,8 @@ async function askRunar() {
   var _askEntryId = _uuid();
   // Odpověď patří čtení, u kterého otázka padla (2026-12-29). Každé nové čtení má nové readerTexts; do té doby se odpověď, která dorazila až
   // po START OVER a dalším tahu, vypsala do nového čtení a sebrala mu otázku. Uložená je u svého čtení v deníku.
-  var _texty = readerTexts, _askCteni = _lastReadingId;
+  // 2026-12-30: „jiné čtení“ je i totéž čtení v druhém jazyce (přepnutí jazyka během odpovědi), proto se porovnává záznam čtení, ne celé readerTexts.
+  var _rtA = _rtNyni(), _askCteni = _lastReadingId, _askJazyk = lang;
   var _askJournal = (currentUser && _askCteni)
     ? { kind: 'ask', reading_id: _askCteni, ask_entry_id: _askEntryId, question: q } : null;
   // mode 'ask' = not a cast: it must not draw down the monthly cap (see claude-proxy).
@@ -1385,10 +1426,9 @@ async function askRunar() {
   // a komentář sliboval strop podle jazyka — byl jeden pro oba.
   var askCap = RUNAR_MODES.ask.max_tokens;
   // Neuložené čtení (pro někoho jiného): Ask stejně jako u vlastního — server ho pozná podle podpisu čtení (owner 2026-10-31).
-  var _rtA = _rtNyni();
   var _askListek = (!_askJournal && _rtA.voice) ? { ticket: _rtA.voice.ticket, text: _rtA.voice.text } : null;
   var res = await callProxy(sys, prompt, askCap, shouldUseCredit(), SPREAD_COSTS.single.credits, _askJournal, 'ask', _askListek);
-  var _jineCteni = readerTexts !== _texty;
+  var _jineCteni = _rtNyni() !== _rtA;
   if (res.error) {
     if (_jineCteni) return;
     // chyba: výměna zmizí, jako by se Ask nestal (otázka zůstává v poli k novému pokusu)
@@ -1403,23 +1443,15 @@ async function askRunar() {
   var answer = _parseSegments(res.text || '').reading || (res.text || '').trim(); // defensive: unwrap if model returns JSON
   answer = _trimToSentence(answer);  // FU pojistka: nikdy useknuty fragment
   if (_askJournal && res && !res.error && !res.ask_saved) { _pendAdd('pendingAsks', { id: _askEntryId, reading_id: _askCteni, question: q, answer: answer, model_text: res.text, podpis: res.ulozeni }); _flushPending(); }
+  (_rtA.log = _rtA.log || []).push({ q: q, a: answer, lang: _askJazyk });   // i když je teď vidět jiné čtení: vrátí se s ním (_askObnov)
   if (_jineCteni) return;
   _askCount++;
-  _askLog.push({ q: q, a: answer, lang: lang });   // rozbor GPT-6 sol + předchozí výměna pro další Ask (krok 2, _askBuild)
+  _askLog.push({ q: q, a: answer, lang: _askJazyk });   // rozbor GPT-6 sol + předchozí výměna pro další Ask (krok 2, _askBuild)
   _askCeka('pryc');   // otázka odešla — čekající ze závoje už nepatří nikam
-  var dalsi = _askCount < _askLimit();
-  // 2026-11-01 (owner, náhled teaserů bod 2): po poslední povolené otázce pole ZŮSTANE, má-li vyšší účet víc otázek — člověk další
-  // otázku napíše a po ASK se rozzáří závoj (_askZavoj). Do té doby pole zmizelo a zůstala jen věta. Nejvyšší účet: pole pryč jako dřív.
-  var vyssi = !dalsi && !!_askVyssiTarif(_askLimit());
-  var pole = dalsi || vyssi;
-  if (!pole) _askPhStop();   // pole mizí, timer nemá co dělat
   if (ans) ans.textContent = '';   // pryč „Rúnar listens…“, přichází odpověď
-  if (wrap) {
-    if (pole && ans) { ans.after(wrap); wrap.style.display = ''; } else wrap.style.display = 'none';
-  }
-  if (!dalsi) _showAskMoreTeaser(pole && wrap ? wrap : ans);   // 2026-09-30: Standard po své otázce uvidí, že další otevírá Premium (pod polem)
+  var pole = _askPole(ans);
   await stream(ansId, answer);
-  if (readerTexts !== _texty) return;   // během vypisování začalo jiné čtení — jeho pole nemazat
+  if (_rtNyni() !== _rtA) return;   // během vypisování začalo jiné čtení — jeho pole nemazat
   if (pole) {
     if (inp) { inp.value = ''; inp.disabled = false; }
     if (btn) { btn.disabled = false; btn.textContent = t('ask_btn'); }
@@ -1429,36 +1461,37 @@ async function askRunar() {
 // drawAnother() (DRAW ANOTHER RUNE) pryč 2026-10-27 — owner 2026-10-20 „draw another rune můžeme asi zrušit a nechat jen jedno velké
 // Start over“ (DECISIONS 2026-10-20 (1)). Další tah = START OVER (resetReader).
 
+// Volba zpátky na jednu runu, bez vytažených run. Obrazovky nepřepíná (na rozdíl od _setSpreadMode).
+function _naJednuRunu() {
+  _spreadMode = 'single';
+  _spread3Runes = []; _spread5Runes = []; _spread7Runes = []; _spread9Runes = [];
+  readerRune = null;
+  ['single','kriz','norns','horseshoe','yggdrasil'].forEach(function (m) { var b = document.getElementById('mode-btn-' + m); if (b) b.classList.toggle('active', m === 'single'); });
+  _updateSpread3Slots(); _updateSpread5Slots(); _updateSpread7Slots(); _updateSpread9Slots();
+}
 // Smaže výklad z obrazovky čtení bez zásahu do formuláře. Do 2026-12-26 ji volal každý návrat na záložku čtení; teď čtení zůstává (DECISIONS
 // 2026-12-26 (2)) a volá ji jen založení stromu a přepnutí jazyka na jiné obrazovce (setLang).
 function _resetReadingTab() {
   _konecZalozeni();
-  _spreadMode = 'single';
-  _spread3Runes = []; _spread5Runes = []; _spread7Runes = []; _spread9Runes = [];
-  readerRune = null; readerTexts = {}; voiceGenerated = {};
+  _naJednuRunu();
+  readerTexts = {}; voiceGenerated = {};
   _hdr = null;
   _hideAllSpreadOutputs();
   var _ro = document.getElementById('reader-output'); if (_ro) _ro.style.display = 'none';
   _visitorJoin(false);   // karta po tahu návštěvníka pryč, horní pruh zpět (2026-10-10)
-  ['single','kriz','norns','horseshoe','yggdrasil'].forEach(function(m){
-    var _b = document.getElementById('mode-btn-' + m); if (_b) _b.classList.toggle('active', m === 'single');
-  });
   _hdr = null;
   var _l1 = document.getElementById('layer1-lbl'); if (_l1) { _l1.textContent = t('layer1_lbl'); _l1.classList.remove('pulsing'); }
-  _updateSpread3Slots(); _updateSpread5Slots(); _updateSpread7Slots(); _updateSpread9Slots();
   _syncNornsGate();
 }
 
 function resetReader() {
   if (_cteniBezi) { zpetNaFormular(); return; }   // čtení se právě píše a je zaplacené: jen odložit jako ‹ BACK, ukáže se, až dopíše (2026-12-29)
+  svickaZtisVse();   // 2026-12-30: hlas čtení, které mizí, hrál dál nad prázdným formulářem (‹ BACK ho zastavoval)
   _clearThought();   // 2026-09-30 (§13)
-  _spreadMode = 'single';
-  _spread3Runes = []; _spread5Runes = []; _spread7Runes = []; _spread9Runes = [];
-  _updateSpread3Slots(); _updateSpread5Slots(); _updateSpread7Slots(); _updateSpread9Slots();
+  _naJednuRunu();
   _hideAllSpreadOutputs();
-  ['single','kriz','norns','horseshoe','yggdrasil'].forEach(function(m){ var _b = document.getElementById('mode-btn-' + m); if (_b) _b.classList.toggle('active', m === 'single'); });
   readerUser = { d: readerUser.d, m: readerUser.m, y: readerUser.y };   // datum narození zůstává (viz startReading, 2026-10-11)
-  readerRune = null; readerTexts = {}; voiceGenerated = {};
+  readerTexts = {}; voiceGenerated = {};
   _konecZalozeni();
   document.getElementById('reader-output').style.display = 'none';
   document.getElementById('reader-rune-card').style.display = 'none';
@@ -1524,7 +1557,10 @@ async function generateVoice() {
   var _hlasPrisel = false;
   // Hlas, který dorazí až po START OVER, nezačne hrát v dalším čtení ani mu nesebere tlačítko (2026-12-29; deník to hlídal už dřív).
   // Zaplacený je uložený u svého čtení a pustí se z deníku.
-  var _texty = readerTexts, _jine = function () { return readerTexts !== _texty; };
+  // 2026-12-30: ani po přepnutí na totéž čtení v druhém jazyce. Hlas patří záznamu čtení a jazyku, ve kterém vzniklo (výklad zůstává ve svém).
+  const _rt = _rtNyni();   // čtení, které je na obrazovce (po přepnutí jazyka to není _lastReadingId)
+  const _jazykTextu = readerTexts[lang] === _rt ? lang : (Object.keys(readerTexts).find(function (k) { return readerTexts[k] === _rt; }) || lang);
+  var _jine = function () { return _rtNyni() !== _rt; };
   var _bezHlasu = function () { _capStop('cap'); _apl.classList.remove('visible'); };   // chyba / hlas už zazněl: přehrávač zase pryč
   try {
     const { data: { session: elSession } } = await sb.auth.getSession();
@@ -1533,11 +1569,10 @@ async function generateVoice() {
     // 2026-10-11 (DECISIONS (61)): hlas patří ke čtení — uložené čtení server najde podle reading_id (text vezme z deníku a hlas uloží,
     // další přehrání je zdarma), neuložené nese podpis z claude-proxy (_voiceTicket). `text` posílá appka dál jen kvůli staré verzi
     // serveru, dokud se nová nenasadí; nová ho od ne-admina nebere.
-    const _rt = _rtNyni();   // čtení, které je na obrazovce (po přepnutí jazyka to není _lastReadingId)
     const res = await fetch(EL_PROXY, {
       method: 'POST', signal: casovyStrop(150000),
       headers: elHeaders,
-      body: JSON.stringify({ text: deepText, lang, reading_id: _rt.id || undefined,
+      body: JSON.stringify({ text: deepText, lang: _jazykTextu, reading_id: _rt.id || undefined,
                              ticket: _rt.voice ? _rt.voice.ticket : undefined, voice_text: _rt.voice ? _rt.voice.text : undefined })
     });
     if (!res.ok) {
@@ -1560,6 +1595,7 @@ async function generateVoice() {
     }
     if (!data.audio_url) throw new Error('No audio_url');
     _hlasPrisel = true;
+    voiceGenerated[_jazykTextu] = true;
     if (currentUser && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // 2026-10-11: počítadlo hlasů v menu
     const blob = await hlasBlob(data.audio_url);
     if (_jine()) return;
@@ -1573,7 +1609,6 @@ async function generateVoice() {
       return l ? l.textContent.replace(/[✦~]/g, '').trim() : ''; },
       function () { return (_lastDrawn || []).filter(Boolean); });   // runy na zamčené obrazovce: jedna runa i všechny runy výkladu
     document.getElementById('audio-player').classList.add('visible');
-    voiceGenerated[lang] = true;
     btn.textContent = t('voice_btn_done');
     btn.disabled = true;
     setSt('st-voice', '');

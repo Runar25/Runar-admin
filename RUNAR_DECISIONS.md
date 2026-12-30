@@ -175,3 +175,12 @@
 - **Dál:** čekající vážnou opravu už nezruší jiný push, který sám nic nenahrává: pořadí hlídá jen samotné nahrávání.
 - **Nosič:** `scripts/appka_nasad.py --rozhodni` a `--test` (pouští `verify_samotesty.py`), tři útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `memory/push-jednou-na-ukol.md`.
+
+## 2026-12-30 (2) — Cesty kolem čtení: krok zpět, jiný jazyk, odchod a dvojí klepnutí už nic neztratí ani nezablokují
+
+- **Rozhodl:** owner 2026-12-30 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Nález:** kdo měl jedno čtení zdarma, vybral výklad, dostal odmítnutí a po ‹ BACK už jednu runu nespustil. Odmítnuté „mluvit znovu“ jazyk stejně uložilo; když čtení v druhém jazyce selhalo, zmizelo i původní. Po přepnutí jazyka zůstala pod textem myšlenka a Ask druhého čtení. START OVER nechal hlas hrát. Hlášení ukázalo „Sent“, i když neodešlo.
+- **Co:** nedostatek čtení řekne appka už u volby výkladu a krok zpět vrátí jednu runu. Každé čtení si drží vlastní myšlenku, otázky i hlas a přepnutí jazyka vrátí celek. Losování runy ruší klepnutí na kámen. Volby formuláře jsou tlačítka (klávesnice, čtečka obrazovky). „Sent“ až po odpovědi databáze.
+- **Hranice:** ověřeno v prohlížeči počítače s falešným serverem, na telefonu ne.
+- **Nosič:** `scripts/verify_cesty_cteni.js` (14 situací, smoke ㊨), společný spodek `scripts/utils/appka_situace.js`, 13 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): žádný.
