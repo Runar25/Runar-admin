@@ -1429,3 +1429,23 @@ Semeno ještě v zemi Kenaz není (N2: *ready to be looked at, not still ripenin
 
 **v16** (věty 2 a 4 psané z balíčku b80b87a1af, `--check` OK; 1 a 3 beze změny). Vlastní rozbor před čtenářem: věta 2 dává důvod nepřiložit (zvedá sázku přiložení), věta 3 sázku čekání, věta 4 se ptá na hranici. Slabiny: věta 2 je blízko větě 1 jinými slovy; *careful choice* je odtažité.
 **Slepý čtenář:** PASS ve všech čtyřech. Poznámky: věta 2 čte jako obraz v abstraktních slovech a tlačí k „nepřikládej“; rychlý čtenář ji může vzít jako radu čekat; obrat mezi 2 a 3 je nejlepší místo; *another ember* předpokládá už jeden šedý; někdo, kdo váhal u blízkého, může v šedém uhlíku slyšet cenu svého váhání.
+
+## 87. Věta 2 výborná, věta 4 nesedí: co má čtvrtá věta vyvolat (2026-12-30, moje odpovědi před Gemini)
+
+**Co je zapsané:** 4 closing point (✅ H273): otevřená neosobní otázka uvnitř obrazu, vyrůstá z věty 3, aspoň dvě poctivé odpovědi, neopakuje ✦. K tomu: člověk se v čtení najde, zeptá se sám sebe, přemýšlí (karta runar); ne „A, nebo B?“ (H208); 🔶 ptá se na to, co ukázala věta 3, ne na chybu čtenáře (H277); není hádanka (H314).
+
+**Proč nesedí moje věta:** *warmth* se v čtení předtím neobjeví, obraz mluví o ohni a žhavém uhlíku, takže čtenář nemá, co si pod teplem představit. *a careful choice* pojmenovává abstraktně, co dělá čtenář (to je práce věty 2), a ještě váhání chválí. Owner má pravdu: ptát se má na oheň.
+
+**Co si pod obrazem představit:** oheň = to, co ve věci ještě žije a o co se dá přijít (dobrá vůle mezi dvěma, chuť do díla, trpělivost) · mokré poleno = napůl hotová věc po ruce (nedotažený nápad, omluva řečená moc brzy) · šednoucí uhlík = co mezitím ubírá čekání.
+
+**Věta 4 jako věta 2 s něčím navíc:** ne. Věta 2 říká, jak to v životě chodí, a nechává to být. Věta 4 zůstává v obraze a vrací to čtenáři jako otázku. Obecná myšlenka s sebou je ✦, ta se s větou 4 nemá opakovat (H104). Moje věta 4 nesedí právě proto, že zní jako věta 2 s otazníkem.
+
+**Kandidáti:** *How much can still be asked of this fire?* · *What is the fire still strong enough to take on?* · *What is still worth risking to keep the fire going?*
+
+**Po přečtení Gemini** (https://share.gemini.google/nUb6NNvl5szl):
+- Shoda: věta 2 sedí; *warmth*, *careful choice*, *worth* pryč; věta 4 zpátky k obrazu; „věta 2 s něčím navíc“ by byla ✦; čtenář si oheň nemá číst jako šifru, dosazuje vlastní dvojici; sféra sama podstatu čtení neurčuje, určuje ji napětí 3.3e.
+- Rozdíl: Gemini kotví v uhlíku (*what is still red*), protože *fire* stojí už ve větě 1 a heslo Kenaz §4 (🔶, z ownerovy poznámky 2026-12-09) drží světlo, oheň a pochodeň v jedné větě skupiny. Jeho nástřel *When the hand moves at last…* rozhoduje, že se ruka pohne.
+- Gemini: věta 2 (*can undo*) je tvrdší než 3.3e (*takes before it gives*); totéž slepý čtenář. Ownerovi se líbí, neměním.
+- Gemini ownerovi radí poslat „151 platí“; to není ownerův souhlas, V-151 zůstává otevřená.
+
+**Slepý čtenář tří čtvrtých vět** (balíček 37b69a0bbc, `--check` OK): všechny PASS. Nejjasněji se ptá *What are the embers still strong enough to take on?*, ale věta 2 na ni z poloviny odpovídá. *How much can still be asked of this fire?* se snáz přenese do života; trpný rod bez tazatele. *…of the embers?* nejslabší.
