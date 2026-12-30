@@ -118,6 +118,20 @@ function stav(runa, io) {
 // ležely jen v záznamu pokusů a heslo vypadalo prázdné (lab jádra oddíl 9, H200); blok se skládá, takže se se záznamem nerozejde.
 const ZNACKA_OD = '*[generated from the record of tries: approved texts by layer; do not edit]*', ZNACKA_DO = '*[end of generated]*';
 const DRUHY_TEXTU = [['single', 'reading'], ['thought', '✦'], ['rune of the day', 'rune of the day'], ['mirror', 'Mirror'], ['lantern', 'Lantern']];
+const kurziva = (x) => [...x.matchAll(/\*([^*]{8,})\*/g)].map((m) => m[1].trim());
+// 2026-12-30 (lab jádro čtení §94): zamítnutí ownera v hlavě verdiktu; „❌ by … readers“ je nález čtenářů, ne ownerovo ne.
+function schvalene(r) {
+  const hlava = String(r.verdikt).split(/earlier:/)[0];
+  const kusy = kurziva(r.label.replace(/(replaces|instead of)( v\d+)?:? \*[^*]+\*/g, '$1'));
+  const cit = kurziva(hlava.split('❌')[0]).filter((t) => kusy.includes(t));
+  const ne = hlava.replace(/❌ by [^;·.]*readers?/g, '').includes('❌');
+  return { kusy: cit.length ? cit : (ne ? [] : kusy), necituje: ne && !cit.length && kusy.length > 0 };
+}
+// řádky, kde u ✅ stojí i ownerovo ❌ a verdikt necituje, která věta platí — do bloku nejde nic a --over to ohlásí
+function necitovane(runa, io) {
+  io = io || { cti };
+  return radkyZaznamu(io.cti('docs/runy/' + runa.toLowerCase() + '.zkouseno.md')).filter((r) => r.runa === runa && r.stav === 'ok' && schvalene(r).necituje).map((r) => r.n);
+}
 function blokSchvalenych(runa, io) {
   io = io || { cti };
   const rows = radkyZaznamu(io.cti('docs/runy/' + runa.toLowerCase() + '.zkouseno.md')).filter((r) => r.runa === runa && r.stav === 'ok');
@@ -131,13 +145,8 @@ function blokSchvalenych(runa, io) {
     // ne schválený text — 2026-12-27 v hesle stál mezi čteními a věty tam byly dvakrát (audit hesla, lab jádro-čtení §46).
     // Nahrazené znění („replaces *…*“, „instead of *…*“) se nebere. Řádek schválený zčásti: berou se jen věty, které sloupec verdiktu
     // cituje před prvním ❌; když cituje-li žádnou a ownerovo ❌ v něm je, nebere se nic (2026-12-27: blok „schválené“ nesl odmítnuté věty).
-    const kurziva = (x) => [...x.matchAll(/\*([^*]{8,})\*/g)].map((m) => m[1].trim());
     for (const r of rr) {
-      const hlava = String(r.verdikt).split(/earlier:/)[0];
-      let kusy = kurziva(r.label.replace(/(replaces|instead of)( v\d+)?:? \*[^*]+\*/g, '$1'));
-      const cit = kurziva(hlava.split('❌')[0]).filter((t) => kusy.includes(t));
-      if (cit.length) kusy = cit;
-      else if (/;\s*❌ (?!by )/.test(hlava)) kusy = [];
+      const kusy = schvalene(r).kusy;
       for (const t of kusy) {
       if (t.split(/\s+/).length < 4 && !/[.?!…]$/.test(t)) continue;
       const uz = texty.find((x) => x.t === t);
@@ -197,6 +206,10 @@ function test() {
   const ok = [];
   const chk = (jm, v) => ok.push([jm, !!v]);
   const prazdny = stav('Kenaz', io(Z([]), H));
+  { const R = (v) => io(Z(['| 9 | single · Kenaz · S1 whole · v1 — *First sentence here.* *Second sentence here.* | d | ' + v + ' | w |']), H);
+    chk('9b. ✅ i ownerovo ❌ bez citace: do schválených nic a řádek se ohlásí', !/sentence here/.test(blokSchvalenych('Kenaz', R('✅ H1 · ❌ owner on one'))) && necitovane('Kenaz', R('✅ H1 · ❌ owner on one')).join() === '9');
+    chk('9c. s citací jen citovaná věta; ❌ čtenářů se za ownerovo nepočítá', /First sentence here/.test(blokSchvalenych('Kenaz', R('✅ *First sentence here.* ❌ owner'))) && !/Second sentence/.test(blokSchvalenych('Kenaz', R('✅ *First sentence here.* ❌ owner')))
+      && /Second sentence/.test(blokSchvalenych('Kenaz', R('✅ H1 · ❌ by blind readers'))) && !necitovane('Kenaz', R('✅ H1 · ❌ by blind readers')).length); }
   chk('1. prázdný záznam: žádný obraz, další krok je obraz (ne „hotovo“)', prazdny.tab[0].bunky[1].ok === 0 && prazdny.tab[0].dalsi === 'obraz');
   const s2 = stav('Kenaz', io(Z(['| 1 | image · Kenaz · S1 · v1 — x ✅ in the label | 2026-12-01 | 🔶 waiting for the owner | w |']), H));
   chk('2. ✅ v popisu návrhu se nepočítá, verdikt je jen ze sloupce verdiktu', s2.tab[0].bunky[1].ok === 0 && s2.cekaNaOwnera.length === 1);
@@ -249,6 +262,8 @@ if (require.main === module) {
     for (const r of runy()) { const n = hesloSBlokem(r); if (n !== null && n !== cti('docs/runy/' + r.toLowerCase() + '.md')) { fs.writeFileSync(ROOT + 'docs/runy/' + r.toLowerCase() + '.md', n); console.log('zapsáno: heslo ' + r + ' (schválené texty)'); } }
   }
   else if (a.includes('--over')) {
+    const bezCitace = runy().map((r) => [r, necitovane(r)]).filter((x) => x[1].length);
+    if (bezCitace.length) { console.log('FAIL  stav run: řádek záznamu má ✅ i ❌ a necituje, která věta platí — ' + bezCitace.map((x) => x[0] + ' #' + x[1].join(', #')).join(' · ') + ' (ve verdiktu před prvním ❌ uveď schválené věty kurzívou)'); process.exit(1); }
     const zastarale = runy().filter((r) => { const n = hesloSBlokem(r); return n !== null && n !== cti('docs/runy/' + r.toLowerCase() + '.md'); });
     if (zastarale.length) { console.log('FAIL  stav run: schválené texty v hesle ' + zastarale.join(', ') + ' neodpovídají záznamu pokusů — node scripts/utils/stav_runy.js --zapis'); process.exit(1); }
     const teď = vystup(), soubor = cti(VYSTUP);

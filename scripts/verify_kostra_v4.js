@@ -42,6 +42,10 @@
 //     neohlásí; stroj nepozná, jestli práce skončila — stav nastavuje session.
 // Životní cyklus: rozcestník, karty nebo historie chybí → FAIL s důvodem; řádek bez H se nehlídá (jádro, odkazy na D a soubory);
 // nové H v historii bez záznamu = FAIL.
+//   - ROZHRANÍ (2026-12-30, owner: „jak je mozne ze tyhle podstatne veci mines“): rozhodnutí padají i při práci na vzhledu v kartě
+//     kostra/rozhrani-v4.md, kterou vede jiná session. Změnila-li se od posledního srovnání s kartami V4, --cidlo to ukáže prvním
+//     řádkem; po srovnání --srovnano zapíše otisk. Nezastaví commit (kartu mění jiná lane).
+//   node scripts/verify_kostra_v4.js --srovnano  karta rozhraní srovnána s kartami V4 (zapíše otisk)
 //   node scripts/verify_kostra_v4.js          kontrola
 //   node scripts/verify_kostra_v4.js --kod    přepíše bloky z kódu v kartách
 //   node scripts/verify_kostra_v4.js --cidlo  stav karet a POZOR (pro kartu session)
@@ -359,6 +363,14 @@ function zkontrolujKod(soubory, root, opravit) {
 }
 
 // ---------- čidlo: kde se pracuje (nezastaví) ----------
+const ROZHRANI = 'kostra/rozhrani-v4.md', SROVNANO = 'scripts/utils/rozhrani_srovnano.json';
+function rozhraniZmeneno(text, zaznamText) {
+  if (text === null) return null;
+  let z = null; try { z = JSON.parse(zaznamText); } catch (e) {}
+  if (z && z.otisk === otisk(text)) return null;
+  return 'POZOR ' + ROZHRANI + ' se změnila od srovnání s kartami V4' + (z && z.datum ? ' (' + z.datum + ')' : '') + ' — přečti změny, srovnej karty a pak --srovnano';
+}
+
 function cidlo(soubory, svet, posledni, ted) {
   const v = [], DEN = 86400, OKNO = 14 * DEN;
   const roz = soubory[K] || '', stul = oddil(roz, 'On the table') || '';
@@ -518,6 +530,9 @@ function test() {
     const t = require('child_process').spawnSync('python', ['-X', 'utf8', path.join(__dirname, 'utils', 'ano.py'), '--test'], { encoding: 'utf8' });
     u('ano.py --test (' + (t.stdout || t.stderr || '').trim().slice(0, 200) + ')', t.status === 0);
   }
+  { const z = JSON.stringify({ otisk: otisk('a b'), datum: 'd' });
+    n++; if (rozhraniZmeneno('a  b', z) !== null) sel.push('rozhraní: nezměněná karta ohlášená');
+    n++; if (!rozhraniZmeneno('a c', z) || !rozhraniZmeneno('a b', null)) sel.push('rozhraní: změna nebo chybějící záznam bez upozornění'); }
   if (sel.length) { console.log('FAIL scripts/verify_kostra_v4.js --test: ' + sel.join(' · ')); process.exit(1); }
   console.log('OK  verify_kostra_v4 --test: ' + n + ' útoků chyceno, správná kostra prošla');
 }
@@ -543,12 +558,19 @@ else if (arg === '--kod') {
   for (const x of v) console.log('FAIL  ' + x);
   if (!Object.keys(nove).length && !v.length) console.log('OK  bloky z kódu v kartách sedí');
   process.exit(v.length ? 1 : 0);
+} else if (arg === '--srovnano') {
+  const t = cti(ROZHRANI);
+  if (t === null) { console.log('FAIL  ' + ROZHRANI + ': chybí'); process.exit(1); }
+  fs.writeFileSync(path.join(ROOT, SROVNANO), JSON.stringify({ otisk: otisk(t), datum: new Date().toISOString().slice(0, 10) }) + '\n', 'utf8');
+  console.log('zapsáno: ' + SROVNANO);
 } else if (arg === '--cidlo') {
   const s = nactiKostru(), radky = [];
   for (const c of Object.keys(s)) if (c !== K) { const st = stavKarty(s[c]); if (st && st.stav === 'MOVING') radky.push('MOVING  ' + path.posix.basename(c) + st.zbytek); }
   const stul = (oddil(s[K] || '', 'On the table') || '').split('\n').filter((r) => /^\| [^-—|]/.test(r) && !/^\| what \|/.test(r));
   for (const r of stul) radky.push('ON THE TABLE  ' + r);
   radky.push(...cidlo(s, svetZDisku(), posledniCommit, Math.floor(Date.now() / 1000)));
+  const rz = rozhraniZmeneno(cti(ROZHRANI), cti(SROVNANO));
+  if (rz) radky.unshift(rz);
   console.log(radky.join('\n'));
 } else {
   const s = nactiKostru(), hist = cti(DIR + 'kostra-v4-historie.md'), rejT = cti(DIR + 'kostra-v4-zdroje.json');

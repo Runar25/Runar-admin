@@ -102,7 +102,7 @@ function heslo(text) {
     if (/Already thought and tried/i.test(nadpis)) { zkouseno.push(o.trim()); continue; }
     const schvaleno = /✅/.test(nadpis) && ODKAZ_OWNERA.test(nadpis);
     if (/✅/.test(nadpis) && !schvaleno) varovani.push('„' + nadpis + '“ má ✅ bez odkazu na ownera (H…, D …, owner datum) — bere se jako návrh');
-    if (schvaleno || /from the code/i.test(nadpis)) zdroj.push(o.split('\n').filter((r) => !(/^\|/.test(r) && /🔶/.test(r))).join('\n').trim());   // 2026-12-29: 🔶 řádek tabulky není zdroj ani uvnitř schváleného oddílu
+    if (schvaleno || /from the code/i.test(nadpis)) zdroj.push(o.split('\n').filter((r) => !(/^\|/.test(r) && /🔶/.test(r)) && !/🔶\s*$/.test(r)).join('\n').trim());   // 2026-12-29: 🔶 řádek tabulky není zdroj ani uvnitř schváleného oddílu; 2026-12-30 (lab §93): ani řádek textu končící 🔶 (stíny 3.2 a 3.3 pisatel dostával)
     else navrh.push(nadpis);
   }
   return { zdroj, navrh, zkouseno, varovani };
@@ -116,6 +116,9 @@ function obrazy(hesloText) {
   if (!o) return [];
   return o.split('\n').filter((r) => /^\|\s*K\d+\s*\|/.test(r)).map((r) => r.split('|').map((x) => x.trim()))
     .filter((c) => (c[4] || '').startsWith('S') && (c[6] || '').startsWith('✅'))
+    // 2026-12-30 (lab §93): obraz vypnutý v appce („v2: off“ — nahrazený jiným, druhý z téhož motivu, rozuzluje děj) pisatel nedostává;
+    // předtím mu šly K28, K58, K63 a K67 vedle svých náhrad.
+    .filter((c) => !(c[8] || '').startsWith('v2: off'))
     // 2026-12-29: sloupec „tension“ (poslední, c[10]) jde do balíčku jen schválený (✅) — návrh 🔶 není zdroj.
     .map((c) => '- ' + c[1] + ' · sphere ' + c[4] + ((c[10] || '').startsWith('✅') ? ' · tension ' + c[10].slice(1).trim() : '') + ' · ' + c[2]);
 }
@@ -421,6 +424,9 @@ function test() {
     chk('15b. pravidla podle druhu: společná + vlastní, cizí ne', ma('single') === 'A1 A2' && ma('lantern') === 'A1 A3' && ma('image') === 'A1 A4' && ma('mirror') === 'A1'); }
   { const O = '## 7. Images\n| K1 | Ice closes the well. | x | S1 | nature | ✅ H1 | o | u | l | ✅ 3.1a · both |\n| K3 | Snow. | x | S1 | nature | ✅ H1 | o | u | l | 🔶 3.2a · none |\n';
     const v = obrazy(O).join('\n'); chk('29. napětí u obrazu: schválené (✅) jde do balíčku, návrh (🔶) ne', /K1 · sphere S1 · tension 3\.1a · both · Ice/.test(v) && /K3 · sphere S1 · Snow/.test(v)); }
+  { const O = '## 7. Images\n| K1 | Ice closes the well. | x | S1 | nature | ✅ H1 | o | v2: on | l | |\n| K2 | SWITCHEDOFF | x | S1 | nature | ✅ H1 | o | v2: off (H1) | l | |\n';
+    const v = obrazy(O).join('\n'); chk('30. vypnutý obraz (v2: off) pisatel nedostane, zapnutý ano', /Ice closes the well/.test(v) && !/SWITCHEDOFF/.test(v)); }
+  chk('31. řádek textu končící 🔶 ve schváleném oddílu hesla je návrh; zmínka 🔶 uvnitř řádku zůstává', (() => { const h = heslo('## 3. Spheres ✅ (owner, H1)\nKEPT about 3.2 🔶, more.\n**Shadow:** PENDINGSHADOW. 🔶\n').zdroj.join('\n'); return /KEPT/.test(h) && !/PENDINGSHADOW/.test(h); })());
   chk('15. --nove: cizí věta nemá vysokou shodu', (nove('A dog chases a red ball across the garden.', 'Isa', io())[0] || { skore: 0 }).skore < 0.4);
   { const s1 = balicek('single', 'V4', ['Isa'], 'x', io(), { cast: 'scene' });
     const s2 = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.zkouseno.md': SOUB['docs/runy/isa.zkouseno.md'] + '| 2 | single · Isa · scene · v1 | ❌ H9 | x |\n' }), { cast: 'scene' });
