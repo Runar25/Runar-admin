@@ -23,6 +23,7 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 | what | rule and why | state |
 |---|---|---|
 | who has it | **Rune Seeker** reads the thought of the reading as the sentence ✦; for Standard and Premium the thought turns into the Mirror, which stands in its place — nobody gets both ([Who gets what](../kostra-v4.md), H183, H188) | ✅ |
+| the step up | for Rune Seeker ✦ also makes a person want to go on to Standard or Premium (H324). Proposal how: the sentence stays whole and true; what draws is the next step the screen shows under it, never a cut-off thought, fear or a sales tone (card Rúnar) | 🔶 proposal |
 | source | each sphere gets a written **principle** — how to look at the matter one step further than the action of the image shows (with the grain in the shoe: look one step ahead, not only at the pain under the heel). The rune of the day is written in advance from the principle. **✦ is written in advance for each tension, as the short form of its Mirror; the model does not compose it** (H214; the model-composed ✦ is defect VD33). The source is the principle of the sphere, not the Collection (H66) | 🔶 proposal |
 | content | must not sum up the image or repeat sentence 4 — it is **the deeper meaning without the image**, no things from the scene; it adds a direction that is not in the image (H78, H104) | ✅ |
 | pattern | 💡 *Getting used to a thing does not make it smaller.* · *A thing can be small and still have hurt the whole way.* (owner: excellent, H233). Why they work: no thing from the image, no area of life, and anyone can put their own trouble into them | ✅ |
@@ -39,7 +40,7 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 | — | **the principles of the spheres are written only for Kenaz** (`docs/runy/kenaz.md` section 2, H182); other runes have none, and there is no test of ✦ from a principle | this card |
 | — | defect VD33 open: ✦ does not come from the rune or the reading (7 reports) | `docs/kostra/kostra.json`, `node scripts/verify_kostra.js --vady` |
 | 88 | **✦ per tension, or per reading like the Mirror?** ✦ is the short form of its Mirror, written in advance for each tension (H214); since 2026-12-26 every reading has its own Mirror (H257) | H257 |
-| 62 | **what Rune Seeker gets after ✦ in V4** — Lantern 1 starts only from Standard | Runar-read 2026-12-13 |
+| 62 | **what Rune Seeker gets after ✦ in V4** — Lantern 1 starts only from Standard; owner: an impulse to move up (H324), how it looks is open | Runar-read 2026-12-13 |
 | 58 | what is saved to the journal (✦ yes, the Mirror and the Lantern nowhere) | card [navrat.md](navrat.md) |
 
 ### Waiting ideas

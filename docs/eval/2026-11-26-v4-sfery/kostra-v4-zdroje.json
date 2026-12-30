@@ -4426,6 +4426,85 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H321": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Question 151: does the new row who is addressed hold?",
+   "vyklad": "The new row who is addressed holds: You may also enter in sentence 3 for the first time.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "a4fe6e6ea17d",
+    "kde": [
+     "2026-12-30 16:28 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
+  },
+  "H322": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Question 154: does the new rule on the words light, fire, torch hold?",
+   "vyklad": "The rule holds on condition that it is kept and understood.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "78c885fb406c",
+    "kde": [
+     "2026-12-30 16:28 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H323": {
+   "typ": "směr",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Question 155: which image of the third sphere keeps the word fire?",
+   "vyklad": "An image may be held in reserve; only what production needs is made now, more images will be added.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "4442c49a534f",
+    "kde": [
+     "2026-12-30 16:28 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H324": {
+   "typ": "směr",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Do the further layers unpack the image, and for whom?",
+   "vyklad": "For Rune Seeker the thought of the reading is also an impulse to move to Standard or Premium.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "11a253027b53",
+    "kde": [
+     "2026-12-30 16:28 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H325": {
+   "typ": "otázka",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Rules for writing texts: too many, similar, senseless, holes?",
+   "vyklad": "A task: audit the rules.",
+   "puvod": {
+    "otisk": "350ed427f77e",
+    "kde": [
+     "2026-12-30 16:28 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   },
+   "vaha": "direction"
   }
  }
 }

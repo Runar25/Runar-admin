@@ -6,7 +6,7 @@
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Ladit pisatele** (H293): lab jádro čtení §84–§88. Čtení mokrého polena vybrané (H319). Další vrstva: ✦ k němu. Před ukázáním vlastní rozbor (H314).
+- **Ladit pisatele** (H293): lab jádro čtení §84–§89. Čtení mokrého polena schválené celé (H318, H319, H321; heslo §14). Další vrstva: ✦ k němu. Před ukázáním vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil).
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
 - Po každém bloku a po zhuštění si sám projdi postup (owner 12-28).
@@ -19,13 +19,11 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost, do které si člověk dosadí své (4. věta).
 
 ## Otázky ownerovi
-- **V-151** Platí řádek `who is addressed` (owner 150 „ano“, `ano.py` chce text hned pod číslem)? Po „platí“: karta, další H, `ano.py --cislo 151`; čtení do §14 hesla.
-- **V-154** Platí nové pravidlo o slovech *light, fire, torch* (heslo Kenaz §4, lab §88)?
-- **V-155** Který obraz v S3 si nechá *fire*: mokré poleno (K61), nebo oheň na pláži (K64)?
+- **V-151** Řádek `who is addressed`: owner 151 „ano“ (H321), stroj ho nevzal (mezi textem a odpovědí byla jiná zpráva) → ukázat text znovu, po „ano“ zapsat řádek a `ano.py --cislo 151`.
 - **V-147** Zkoušet věty pod sférou čtyřmi otázkami (H313, lab §83)? Potom nové věty.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 - CODE-read své návrhy z 27. 12. stáhl (neprovádět); bod 5 Zrcadla v kartě je nepotvrzený.
 
 ## Zodpovězeno
-- V-1 až V-42, R-2 až R-48: registr H206–H246; V-132 → H295, V-136 → H296; 137–144 → H299–H305.
+- V-1 až V-42, R-2 až R-48: registr H206–H246; 154 → H322, 155 → H323; V-132 → H295, V-136 → H296; 137–144 → H299–H305.

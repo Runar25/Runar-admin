@@ -70,7 +70,8 @@ the five shifts (card `sfery-a-obrazy.md`, row "tension"; H184): 3.1a–3.3d app
 ## 4. What the words mean here, and what they do not 🔶
 A word never stands in an entry alone (👤 owner 2026-12-15). **The image words of Kenaz (light, fire, torch) are meaning words and must not
 be everywhere: in each sphere at most one image uses them.** The reading and the texts grown from that image may use them again; other
-images and texts say directly what the symbol means in a life (H320; owner 2026-12-09: light used everywhere solves nothing,
+images and texts say directly what the symbol means in a life. An image held in reserve does not count until it is put to use
+✅ (owner 2026-12-30, H320, H322, H323; 2026-12-09: light used everywhere solves nothing,
 `kenaz-tri-sfery.md` section 2c).
 | word | here it means | used for | it is not |
 |---|---|---|---|
@@ -275,3 +276,4 @@ Patterns for the writer: copy the craft, never the sentences.
 - **bowl** (sphere 3.1; H280): *You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?*
 - **spoon** (sphere 3.2; H238): *The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?*
 - **kettle** (sphere 3.3; H238): *The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?*
+- **wet log** (sphere 3.3; H318, H319, H321; its image waits in reserve): *The fire is getting low, and the only log within reach is still wet. What is not ready can undo what is barely holding. While you turn the log over in your hands, another ember goes grey. What are the embers still strong enough to take on?*
