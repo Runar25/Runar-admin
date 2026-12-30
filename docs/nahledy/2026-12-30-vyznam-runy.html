@@ -69,7 +69,7 @@ h1{font-size:21px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:6
 table{border-collapse:collapse;max-width:900px;font-size:14.5px}td,th{border-bottom:1px solid #22304a;padding:8px 14px 8px 0;text-align:left;vertical-align:top}th{color:#9db0c3;font-weight:500}
 .np{min-height:52px;padding-top:16px;text-align:center}.np p{font:14px Literata,serif;color:#8ba5c0}.np .sd,.l3t .np .sd{width:78%;margin:8px auto 0;background:#2a3a58}
 
-.ap{touch-action:manipulation}.dnes{display:flex;flex-wrap:wrap;gap:28px;margin:14px 0 8px}.dnes figure{margin:0;width:260px}.dnes img{display:block;width:260px;border:1px solid #22304a}.dnes figcaption{font-size:14px;line-height:1.45;color:#a9bdd1;margin-top:8px}
+.ap{touch-action:manipulation}.vz .vt{max-width:none}.dnes{display:flex;flex-wrap:wrap;gap:28px;margin:14px 0 8px}.dnes figure{margin:0;width:260px}.dnes img{display:block;width:260px;border:1px solid #22304a}.dnes figcaption{font-size:14px;line-height:1.45;color:#a9bdd1;margin-top:8px}
 .rada{min-height:26px;margin:2px 8px 12px;text-align:center;font:14px/1.5 Literata,serif;color:#8ba5c0;transition:opacity .5s}.rada.jednou{height:26px;overflow:hidden;transition:opacity .4s,height .45s,min-height .45s}.umi .rada.jednou,.je .rada{opacity:0}.umi .rada.jednou{height:0;min-height:0}
 .sip{display:inline-block;width:11px;height:11px;margin-left:9px;transform:translateY(-1px)}.sip path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ap .rada button{color:#a9bdd1;font:15px Literata,serif;min-height:32px;padding:0 12px}
@@ -220,8 +220,8 @@ function tel(kam,nazev,popis,zac,stoj){
   {d.innerHTML=ob?napln(l)+TAHNI:dole(s);if(nove)anim(d,[{opacity:0},{opacity:0},{opacity:1}],800)}}
  /* kámen i vystoupí, slova vedle něj; druhé ťuknutí ho vrátí */
  function vyznam(i){var v=z.querySelector('.vz'),b=v.querySelectorAll('.kn')[i],vt=v.querySelector('.vt'),on=!v.classList.contains('oz'),n=b.dataset.n,nm=z.querySelector('.nm'),x=z.querySelector('.na i');
-  if(on){var w=parseFloat(b.style.getPropertyValue('--w'));vt.innerHTML=slova(n);vt.style.lineHeight=Math.min(23,(vk(n,KV)-1)/vt.children.length).toFixed(1)+'px';
-   var tw=Math.ceil(vt.getBoundingClientRect().width),l=(360-KV-MEZ-tw)/2;b.style.setProperty('--ox',(l+KV/2)+'px');b.style.setProperty('--os',KV/w);v.style.setProperty('--tx',(l+KV+MEZ)+'px');vt.offsetWidth}
+  if(on){var w=parseFloat(b.style.getPropertyValue('--w'));vt.innerHTML=slova(n);var rz=vejdi(vt,n),KN=rz.kv,tw=rz.tw,l=(360-KN-MEZ-tw)/2;b.style.setProperty('--ox',(l+KN/2)+'px');b.style.setProperty('--os',KN/w);v.style.setProperty('--tx',(l+KN+MEZ)+'px');
+   if(!v.dataset.ho)v.dataset.ho=parseFloat(v.style.getPropertyValue('--ho'));v.style.setProperty('--ho',Math.max(+v.dataset.ho,vk(n,KN)+16).toFixed(0)+'px');vt.offsetWidth}
   v.classList.toggle('oz',on);[].forEach.call(v.querySelectorAll('.kn'),function(q,j){q.classList.toggle('on',on&&j===i);q.setAttribute('aria-expanded',on&&j===i)});
   if(x){x.textContent=on?'×':'?';z.querySelector('.na').setAttribute('aria-expanded',on)}
   s.oz=on?i:null;if(nm){nm.classList.toggle('oz',on);nm.innerHTML=on?'<button class="na" data-j="vyznam" data-i="'+i+'" aria-expanded="true"><span>'+n+'<i>×</i></span></button><p class="kw">'+D.po[s.tvar-1][i]+'</p><button class="zv" data-j="vyznam" data-i="'+i+'">Tap to see all the runes</button>':'<p class="kw">Tap a rune for its meaning</p>';anim(nm,[{opacity:0},{opacity:1}],400)}
@@ -239,6 +239,14 @@ function tel(kam,nazev,popis,zac,stoj){
  kresli(stoj?'bez':false);
  return {s:s,z:z,kresli:kresli,panel:panel,zavri:zavri}}
 
+var PISMO=16.5,RAD=1.4,OBSAH=1.52,KROST=1.15,OKRAJ=14;
+/* OBSAH = výška písma Literata i s horním a dolním tahem; podle něj se měří první a poslední řádek */
+function vejdi(vt,n){var p=vt.children.length,f=PISMO,kv,tw;
+ function vyska(q){return ((p-1)*RAD+OBSAH)*q}
+ function sirka(){vt.style.fontSize=f.toFixed(2)+'px';vt.style.lineHeight=(f*RAD).toFixed(2)+'px';return Math.ceil(vt.getBoundingClientRect().width)}
+ for(var i=0;i<12;i++){tw=sirka();kv=Math.min(KV*KROST,Math.max(KV,KV*vyska(f)/vk(n,KV)));kv=Math.max(KV,Math.min(kv,360-2*OKRAJ-MEZ-tw));
+  var m=Math.min(1,vk(n,kv)/vyska(f),(360-2*OKRAJ-MEZ-kv)/tw);if(m>.999)break;f*=m*.998}
+ return {kv:kv,tw:tw,f:f}}
 var SIP='<svg class="sip" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>',VAR=1,VSE=[],stary=obraz;
 function nap(v,vice){return v===2?(vice?'<p class="rada">Tap a rune for its meaning.</p>':'<p class="rada"><button data-j="vyznam" data-i="0" tabindex="-1">'+slova1('Kenaz')+SIP+'</button></p>'):v===3?(vice?'<p class="rada">Tap a rune for its meaning.</p>':''):'<p class="rada jednou">Tap '+(vice?'a':'the')+' rune for its meaning.</p>'}
 function slova1(n){return R.filter(function(r){return r.n===n})[0].k.split(', ')[0]}

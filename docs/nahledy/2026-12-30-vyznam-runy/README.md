@@ -25,7 +25,9 @@ Zavírá se ťuknutím nebo ‹ BACK, který se objeví i tam, kde jinak není (
 
 **Výklad** je táž scéna, kterou owner vybral už 2026-12-29 (T-42) v `docs/nahledy/2026-12-28-prostredi-v4/README.md`; tady je jen přenesená.
 
-**Změřeno na všech 25 runách, EN i IS, na třech obrazovkách (150 měření):** kámen a slova jsou na střed (odchylka pod 4 px), slova nikde nepřetečou okraj obrazovky ani se nedotknou kamene.
-U čtyř run (Thurisaz, Sowilo, Laguz, Othila) je sloupec slov i s řádkovou mezerou o 3 až 6 px vyšší než kámen; při stavbě to pohlídat (owner: „text by nemel byt vetsi nez runa“).
+**Slova se vejdou vždy** (owner 2026-12-30: *„nemelo by to pretekat. automaticky zmenit velikost pisma?“*). Napřed povyroste kámen, nejvýš o 15 %; když to
+nestačí, zmenší se písmo i s řádkováním ve stejném poměru (`vejdi` ve `stranka.py`). Proč ne jen písmo: sedm slov by kleslo pod 13 px a četla by se hůř než ostatní.
+Změřeno 25 run, EN i IS, čtyři obrazovky, běžné písmo a o 30 % větší (400 měření): sloupec slov nikde není vyšší než kámen, odchylka od středu do 0,5 px,
+okraj obrazovky nejmíň 14 px. Z běžných 16,5 px se zmenší čtyři runy: Laguz a Othila na 14,7, Sowilo na 15,7, Thurisaz na 16,4.
 
 **Zkoušeno:** ťuknutí, zavření kamenem i ‹ BACK na všech osmi telefonech v prohlížeči na počítači. Ne na skutečném telefonu; islandsky jen významy run, ne nové řádky.

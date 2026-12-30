@@ -7,7 +7,7 @@
 
 ## Další krok
 - **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune. Význam runy je
-  vybraný (náhled `docs/nahledy/2026-12-30-vyznam-runy.html`) a předaný; kdy ho stavět, čeká na W-27.
+  vybraný (náhled `docs/nahledy/2026-12-30-vyznam-runy.html`) a předaný ke stavbě do dnešní appky; po nasazení projít v appce.
 - Nový vzhled je naživo v appce (v1007) i na webu, přeměřený 2026-12-27 a 28 bez vady; čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`).
 - **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
   `supabase-pro-rozhodnuti` (2027-03-15).
@@ -27,11 +27,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-27** (2026-12-30) Postavit nový význam runy už do dnešní appky, nebo až s V4?
 
 ## Zodpovězeno
+- (2026-12-30) W-27: „ano.“ na doporučení postavit význam runy už do dnešní appky → předáno CODE-tune.
 - (2026-12-30) W-26: „světlo po kameni, a všude stejně“ → `kostra/rozhrani-v4.md`, oddíl o runě.
 - (2026-12-30) W-25: „ano. zatim je to navrh.“ → karta `kostra/rozhrani-v2.md`, opravy předané.
 - (2026-12-30) W-24: „ano. urcite!“, W-23: „A“ → `kostra/rozhrani-v4.md`, oddíl Rune of the day.
 - (2026-12-28) W-22: „ano, založ připomínku na 15. března“ → úloha `supabase-pro-rozhodnuti` založená.
-- (2026-12-28) W-21: „ano, využijeme nabídku supabase.“ → DECISIONS 2026-12-28 (3).

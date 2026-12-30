@@ -15,6 +15,25 @@ STYL = v4[v4.index('__ZAKLAD__') + 10:v4.index('</style>')]
 STROJ = v4[v4.index('<script>') + 8:v4.index("var VY=tel(")]
 
 
+# Slova vedle kamene se vejdou vždy (owner 2026-12-30: „nemelo by to pretekat. automaticky zmenit velikost pisma?“): napřed povyroste kámen
+# (nejvýš KROST ×), teprve pak se zmenší písmo i s řádkováním ve stejném poměru. Vzor z 2026-12-28 řádky jen mačkal a písmo nechal.
+STARE = """vt.style.lineHeight=Math.min(23,(vk(n,KV)-1)/vt.children.length).toFixed(1)+'px';
+   var tw=Math.ceil(vt.getBoundingClientRect().width),l=(360-KV-MEZ-tw)/2;b.style.setProperty('--ox',(l+KV/2)+'px');b.style.setProperty('--os',KV/w);v.style.setProperty('--tx',(l+KV+MEZ)+'px');"""
+NOVE = """var rz=vejdi(vt,n),KN=rz.kv,tw=rz.tw,l=(360-KN-MEZ-tw)/2;b.style.setProperty('--ox',(l+KN/2)+'px');b.style.setProperty('--os',KN/w);v.style.setProperty('--tx',(l+KN+MEZ)+'px');
+   if(!v.dataset.ho)v.dataset.ho=parseFloat(v.style.getPropertyValue('--ho'));v.style.setProperty('--ho',Math.max(+v.dataset.ho,vk(n,KN)+16).toFixed(0)+'px');"""
+assert STROJ.count(STARE) == 1, 'scéna ve vzoru se změnila'
+STROJ = STROJ.replace(STARE, NOVE)
+VEJDI = r"""var PISMO=16.5,RAD=1.4,OBSAH=1.52,KROST=1.15,OKRAJ=14;
+/* OBSAH = výška písma Literata i s horním a dolním tahem; podle něj se měří první a poslední řádek */
+function vejdi(vt,n){var p=vt.children.length,f=PISMO,kv,tw;
+ function vyska(q){return ((p-1)*RAD+OBSAH)*q}
+ function sirka(){vt.style.fontSize=f.toFixed(2)+'px';vt.style.lineHeight=(f*RAD).toFixed(2)+'px';return Math.ceil(vt.getBoundingClientRect().width)}
+ for(var i=0;i<12;i++){tw=sirka();kv=Math.min(KV*KROST,Math.max(KV,KV*vyska(f)/vk(n,KV)));kv=Math.max(KV,Math.min(kv,360-2*OKRAJ-MEZ-tw));
+  var m=Math.min(1,vk(n,kv)/vyska(f),(360-2*OKRAJ-MEZ-kv)/tw);if(m>.999)break;f*=m*.998}
+ return {kv:kv,tw:tw,f:f}}
+"""
+
+
 def z_gitu(cesta):
     return subprocess.run(['git', 'show', 'HEAD:' + cesta], cwd=REPO, capture_output=True, encoding='utf-8', check=True).stdout
 
@@ -36,7 +55,7 @@ def foto(n):
 
 STRANKA = r'''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Význam runy: bez otazníku a všude stejně</title><style>
 __ZAKLAD____STYL__
-.ap{touch-action:manipulation}.dnes{display:flex;flex-wrap:wrap;gap:28px;margin:14px 0 8px}.dnes figure{margin:0;width:260px}.dnes img{display:block;width:260px;border:1px solid #22304a}.dnes figcaption{font-size:14px;line-height:1.45;color:#a9bdd1;margin-top:8px}
+.ap{touch-action:manipulation}.vz .vt{max-width:none}.dnes{display:flex;flex-wrap:wrap;gap:28px;margin:14px 0 8px}.dnes figure{margin:0;width:260px}.dnes img{display:block;width:260px;border:1px solid #22304a}.dnes figcaption{font-size:14px;line-height:1.45;color:#a9bdd1;margin-top:8px}
 .rada{min-height:26px;margin:2px 8px 12px;text-align:center;font:14px/1.5 Literata,serif;color:#8ba5c0;transition:opacity .5s}.rada.jednou{height:26px;overflow:hidden;transition:opacity .4s,height .45s,min-height .45s}.umi .rada.jednou,.je .rada{opacity:0}.umi .rada.jednou{height:0;min-height:0}
 .sip{display:inline-block;width:11px;height:11px;margin-left:9px;transform:translateY(-1px)}.sip path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ap .rada button{color:#a9bdd1;font:15px Literata,serif;min-height:32px;padding:0 12px}
@@ -75,7 +94,7 @@ __ZAKLAD____STYL__
 <tr><td>YOUR LIFE RUNE ?</td><td>otazník u nadpisu</td><td>řádek se šipkou pod textem</td></tr>
 <tr><td>otazníky ve formuláři a u HOW A READING WORKS</td><td>čtyři na jedné obrazovce</td><td>ve V4 zmizí s formulářem, návod má šipku</td></tr></table>
 <script>__STROJ__
-var SIP='<svg class="sip" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>',VAR=1,VSE=[],stary=obraz;
+__VEJDI__var SIP='<svg class="sip" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>',VAR=1,VSE=[],stary=obraz;
 function nap(v,vice){return v===2?(vice?'<p class="rada">Tap a rune for its meaning.</p>':'<p class="rada"><button data-j="vyznam" data-i="0" tabindex="-1">'+slova1('Kenaz')+SIP+'</button></p>'):v===3?(vice?'<p class="rada">Tap a rune for its meaning.</p>':''):'<p class="rada jednou">Tap '+(vice?'a':'the')+' rune for its meaning.</p>'}
 function slova1(n){return R.filter(function(r){return r.n===n})[0].k.split(', ')[0]}
 function hlava(s,w){return scena(['Kenaz'],[[0,0]],w,0,0)+'<button class="na" data-j="vyznam" data-i="0" aria-expanded="false"><span>Kenaz</span></button>'}
@@ -110,7 +129,7 @@ document.getElementById('znovu').onclick=function(){P.forEach(function(a){a.znov
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=+b.dataset.v;if(v)[].forEach.call(el.children,function(x){x.classList.toggle('on',x===b)});M.forEach(function(a){if(v)a.s.v=v;a.znovu()})}})();
 window._n={P:P,M:M};
 </script></body></html>'''
-html = STRANKA.replace('__PUVOD__', PUVOD).replace('__STYL__', STYL).replace('__STROJ__', STROJ)
+html = STRANKA.replace('__PUVOD__', PUVOD).replace('__STYL__', STYL).replace('__STROJ__', STROJ).replace('__VEJDI__', VEJDI)
 for i, n in enumerate(['dnes-cteni', 'dnes-zivotni', 'dnes-vyklad']):
     html = html.replace('__F%d__' % (i + 1), foto(n))
 g['slozit']('2026-12-30-vyznam-runy.html', html)
