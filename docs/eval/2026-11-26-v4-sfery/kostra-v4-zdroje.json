@@ -4366,6 +4366,21 @@
      "nejistota"
     ]
    }
+  },
+  "H317": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "How the sand in the boot was worked out and what it suggests.",
+   "vyklad": "The thing under an image need not be named when the person can put their own in its place; naming it is one angle.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "d6c8106f1209",
+    "kde": [
+     "2026-12-30 15:09 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
