@@ -1,6 +1,6 @@
 # RUNAR_DESIGN.md
 # Domluvená designová rozhodnutí — co a proč, ne jak.
-# Přečíst vždy když pracujeme na Tree, Spreads, promptech nebo novém generování.
+# Při práci na čtení, promptech a generování se čtou karty kostry níž; tenhle doc jen pro důvody a pro strom.
 # ⚠️ Od 2026-12-16 (owner H169: všechno, z čeho se čerpá, EN a IS) platí karty kostry: kostra/runar.md (kdo je Rúnar, hlas),
 #    kostra/cteni-v2.md (stavba čtení, obraz, formulář), kostra/slova-pro-model.md (slova pro model, IS generování, model).
 #    Tenhle doc je český původ a doklady; nové pravidlo piš do karty, ne sem.
@@ -655,6 +655,8 @@ Zdroj pravdy = helpery v `runar-character.js` (`_domainContext` / `_registerCont
 ## Tree of Life — designová rozhodnutí
 
 ### Life Rune — princip
+→ V4: `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · dnešní appka: `buildLifeRunePrompt` v `v2/runar-character.js`
+
 Vypočítána z data narození — fixní, nelze změnit, nelze přegenerovat.
 Je CELÝ obraz člověka hned od začátku.
 Jednou vygenerována, uložena v DB, navždy stejná. Text only — bez hlasu.
@@ -720,18 +722,8 @@ Každý návrat je nová větev. Strom neposuzuje nepřítomnost.
 ## Specifická otázka — reframing
 → platí `kostra/cteni-v2.md`
 
-Uživatel píše otázku volně. Rúnar ji nikdy neodpovídá doslova.
-Interně ji přeformuluje na hlubší vrstvu — na to co za otázkou skutečně leží.
-Uživatel nikdy neuvidí přeformulování. Jen pocítí že čtení sedí přesněji.
-
-**Implementace v promptu** (instrukce Rúnarovi):
-*"Uživatel položil otázku: [otázka]. Nejdřív interně identifikuj co za ní skutečně leží.
-Z této hlubší otázky čti. Nikdy neprozraď přeformulování."*
-
-Příklady (interní, neviditelné):
-- "Co mám dělat s prací?" → Co je hranice mezi tím k čemu se cítí povolán a povinností?
-- "Bude vztah fungovat?" → Co se nejvíc bojí ztratit — a mluví ten strach hlasitěji?
-- "Proč dělám stále stejné chyby?" → Jaké přesvědčení chrání opakováním tohoto vzorce?
+Původní pokyn „interně identifikuj, co za otázkou skutečně leží“ skončil 2026-09-18: žádal po modelu, aby hádal vnitřní život člověka.
+Runa na otázku odpovídá obrazem a symbolem (karta, řádek „the person's own question“).
 
 ---
 

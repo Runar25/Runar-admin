@@ -3,9 +3,9 @@
 Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede <lane>“, jinak první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.
 🟡 = bez data, nebo starší než 30 dní. Položku měň v BACKLOGu, tenhle soubor se přeskládá sám (pre-commit).
 
-**Celkem 99 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 46 · CODE-v4 13 · CODE-web 14 · Cowork 1 · — 10 · 🟡 22
+**Celkem 95 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 43 · CODE-v4 12 · CODE-web 14 · Cowork 1 · — 10 · 🟡 22
 
-## Čeká na ownera (14)
+## Čeká na ownera (13)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | 2026-12-04 | 26 | Kenaz se sférou: věta 2 o sféře neví, věta 3 jen pokračuje obrazem (hlášení 4f2fb126, čtení ca12831e, S3; C… | Čtení a islandština — co zbývá (prompt prakticky h | 17 |
@@ -19,7 +19,6 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 9 | Ownerova diskuse D–H (uvítání Visitora v menu, statický „Rúnar's welcome“, vysvětlení v Journalu, blok jako… | Účty vypadají a ovládají se stejně — HANDOFF66 (ow | 1080 |
 | CODE-tune | 2026-12-21 | 9 | Owner: název · zadní strana (AGNDOFA) · 24 textů (rady proti RUNAR_POPISY_RUN.md) · kde vyhodit dvojí citát… | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1106 |
 | CODE-tune | 2026-12-21 | 9 | The Grid of Fortune | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 1112 |
-| CODE-tune | 2026-12-21 | 9 | Viditelné „← zpět“ na kartě tahu a tlačítko zpět telefonu o krok ve čtení | Krok zpět ve čtení (owner 2026-10-31, CODE-tune) | 1174 |
 | CODE-tune | 2026-12-28 | 2 | Runa dne V4 pro Kenaz do appky | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1233 |
 | CODE-tune | 2026-12-21 | 9 | fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1261 |
 
@@ -46,19 +45,17 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tree | 2026-10-14 | 77 🟡 | [tree] Tvé soubory: | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 233 |
 | CODE-tree | 2026-11-14 | 46 🟡 | Strom: popis větve Rúnarovým hlasem — směr schválen, zatím koncept | Tree — pozastavené signály + vrstva významu (konso | 266 |
 
-## CODE-tune (36, nejstarší nahoře)
+## CODE-tune (34, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | — | ? 🟡 | [tune] Úklid kódu appky, na uživatele bez vlivu: | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 218 |
 | CODE-tune | — | ? 🟡 | [tune] Rozhraní V4 | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 226 |
 | CODE-tune | 2026-11-19 | 41 🟡 | Odklady délky v scripts/verify_doc_length.js pro RUNAR_BACKLOG.md, RUNAR_DESIGN.md, RUNAR_EVAL_LOG.md, RUNA… | Délka živých doců (smoke ㉝, obnoveno potřetí 2026- | 1084 |
 | CODE-tune | 2026-12-06 | 24 | 5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1260 |
-| CODE-tune | 2026-12-08 | 22 | Ranní upozornění nepřišlo, po admin testu ano | Hlášení z appky 2026-12-11 (načtena 2026-12-11, CO | 1230 |
 | CODE-tune | 2026-12-17 | 13 | Změřit, jestli se v kartách kostry V4 hledá líp než ve staré kostře | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1237 |
 | CODE-tune | 2026-12-21 | 9 | SEASON_POOLS — 133 obrazů v kódu, do čtení se nedostanou | Čtení a islandština — co zbývá (prompt prakticky h | 206 |
 | CODE-tune | 2026-12-21 | 9 | Náklady — zmapovat pořádně | Profil / personalizace | 237 |
 | CODE-tune | 2026-12-21 | 9 | data-i18n atributy (architektura) | i18n / prevence uvízlé angličtiny | 253 |
-| CODE-tune | 2026-12-21 | 9 | Souhrn týdne / měsíce z run dne | Tree — pozastavené signály + vrstva významu (konso | 297 |
 | CODE-tune | 2026-12-21 | 9 | Ukázat, ne popisovat: obsah předplatného | Tree — pozastavené signály + vrstva významu (konso | 310 |
 | CODE-tune | 2026-12-21 | 9 | Ask pro Rune Seekera, jedno nebo dvě předplatná | Tree — pozastavené signály + vrstva významu (konso | 321 |
 | CODE-tune | 2026-12-21 | 9 | Config hodnoty opsané do docí | B — rozpory / duplikáty k rozhodnutí | 361 |
@@ -86,7 +83,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 9 | Hlas runy dne — doplněk k 5006ae34 | Hlášení z appky 2026-11-19 — co v tahu nezůstalo h | 1253 |
 | CODE-tune | 2026-12-26 | 4 | Deník runy dne — vlastní zápis | Tree — pozastavené signály + vrstva významu (konso | 286 |
 
-## CODE-v4 (13, nejstarší nahoře)
+## CODE-v4 (12, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-v4 | — | ? 🟡 | 322156bc, 1e9ecdd1 — Kenaz (v974), Pro CODE-v4: | Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-2 | 1201 |
@@ -94,7 +91,6 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-v4 | 2026-12-18 | 12 | „Art of communication“: pracovní věc, ne obsah runy | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1221 |
 | CODE-v4 | 2026-12-21 | 9 | Osobní runa dne se životní runou | Tree — pozastavené signály + vrstva významu (konso | 317 |
 | CODE-v4 | 2026-12-21 | 9 | Statický text o runě z dnešních textů runy dne | V4 — co si owner nechal na později (2026-12-08, CO | 1192 |
-| CODE-v4 | 2026-12-21 | 9 | Poznámka u čtení v deníku | V4 — co si owner nechal na později (2026-12-08, CO | 1195 |
 | CODE-v4 | 2026-12-21 | 9 | Runa dne: konec dnešního textu × V4 ze sféry | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1212 |
 | CODE-v4 | 2026-12-21 | 9 | Hodnocení obrazu přímo v hlášení | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1243 |
 | CODE-v4 | 2026-12-21 | 9 | Hrnek: prasklina nic neříká | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1247 |

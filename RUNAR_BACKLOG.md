@@ -294,7 +294,7 @@ hlídal jen V2 cestu.
   *(2026-12-26: vlastní deník runy dne skončil, je v jednom seznamu se čteními, DECISIONS 2026-12-26 (4); poznámky zůstaly)*
 - [ ] **Týden u runy dne a souhrn — teď se neřeší** (owner 2026-12-08 *„dej to do backlogu. tohle teď vůbec neřešíme“*; nejdřív řekl zdarma, pak ke Gemini, že placený se mu líbí; výměny 24 a 26): člověk vidí celý týden a runu každého dne; souhrn týdne *„už to není zdarma. to se mi líbí“*. Odporuje
   staršímu „zdarma“ níž ; rozhodne se, až na to přijde čas. Jméno „týdenní zrcadlo“ nepoužívat, Zrcadlo je teď jiná věc.
-- [ ] **Souhrn týdne / měsíce z run dne** (owner 2026-11-17: *„na základě rune of the day … určitý souhrn za týden, měsíc, kde bude výklad
+- ✖ *(sloučeno 2026-12-30 s položkou „Týden u runy dne a souhrn“ výš; zůstává jako její podklad)* **Souhrn týdne / měsíce z run dne** (owner 2026-11-17: *„na základě rune of the day … určitý souhrn za týden, měsíc, kde bude výklad
   z run, co byly rune of the day“*). Vzor: popis větve od CODE-tree (2026-11-14, výstupy `eval_out/vetev_popis_*.json`, owner *„správný
   směr“*, *„jde o runy, obraz není potřeba“*; builder necommitnutý). Owner 2026-11-17: nejčastější runa = základ, ostatní se k ní přidávají
   — u stromu je to jen hypotéza (DECISIONS 2026-10-10 (5)), tvar ho nepoužívá (`RUNAR_TREE.md` §5). Owner 2026-11-17: *„to, co je ve
@@ -1171,7 +1171,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 ### Hlášení z appky 2026-10-29 — design (načtena 2026-10-29, CODE-tune; hotové: 17245e7e — DECISIONS 2026-10-29 (1))
 
 ### Krok zpět ve čtení (owner 2026-10-31, CODE-tune)
-- [ ] *(Viditelná půlka hotová: CODE-tune 2026-11-01, owner „Back musí být někde, kde se nedá kliknout na nic jiného … pod HEAR RÚNAR SPEAK?“, DECISIONS 2026-11-01 (2) — „← BACK“ pod HEAR RÚNAR SPEAK vrátí formulář s vyplněnými volbami. Zbývá tlačítko zpět telefonu.)* **Viditelné „← zpět“ na kartě tahu a tlačítko zpět telefonu o krok ve čtení** (owner: *„když jsem v rune reading a chci jít o krok
+- [x] ✅ *(opraveno 2026-12-27 b5178b4, DECISIONS 2026-12-27 (2) · ověřeno 2026-12-30 `verify_zpet.js`: zpět telefonu dělá totéž co ‹ BACK a appku nezavře)* *(Viditelná půlka hotová: CODE-tune 2026-11-01, owner „Back musí být někde, kde se nedá kliknout na nic jiného … pod HEAR RÚNAR SPEAK?“, DECISIONS 2026-11-01 (2) — „← BACK“ pod HEAR RÚNAR SPEAK vrátí formulář s vyplněnými volbami. Zbývá tlačítko zpět telefonu.)* **Viditelné „← zpět“ na kartě tahu a tlačítko zpět telefonu o krok ve čtení** (owner: *„když jsem v rune reading a chci jít o krok
   zpět, tak je to složité, asi tam chybí někde zpět“*; na návrh *„10. zpět, do backlogu. teď nevím“*). Dnes vede zpět jen logo RÚNAR
   (z karty tahu i z hotového čtení domů, DECISIONS 2026-10-31 (2)). Tlačítko zpět telefonu dnes appku zavře. Vrátit se, až owner bude vědět.
   *(úklid 2026-12-21: zbývá tlačítko zpět telefonu; čeká na ownera („teď nevím“); vede CODE-tune)*
@@ -1192,7 +1192,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] **Statický text o runě z dnešních textů runy dne** (owner *„statické, to je něco jiného. tam přemýšlím, že přesuneme to, co máme teď pro denní runu … ať na to nezapomenu“*). Runa dne se předělá podle V4 (jedna věta ze sféry);
   dnešní delší texty (`supabase/functions/_shared/runa_dne_knihovna.mjs`) nemazat, přesunout jako statický text k runě. Ve čtení definice ani historický výklad nebude (kostra V4 H116).
   *(vede CODE-v4, prověřeno 2026-12-21: platí; spouštěč = karta runy dne znovu MOVING (dnes POSTPONED, KOSTRA))*
-- [ ] **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
+- [x] ✅ *(opraveno 2026-12-28 d3fca9e, DECISIONS 2026-12-28 (7) · ověřeno 2026-12-30 `verify_denik.js`)* **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
   *(vede CODE-v4, prověřeno 2026-12-21: platí; patří ke kartě návratu `kostra-v4/navrat.md` (deník), spouštěč = V4 do produkce; samo pole v appce pak udělá CODE-tune)*
 
 ### Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-25, CODE-tune; hotové: 77788a21)
@@ -1227,7 +1227,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   *(oprava 2026-12-22, CODE-v4: zavřeno předčasně — zdroj „Attention reaches one thing at a time“ v appce zůstal a věta se vrátila; pryč až ve v5.58, H224)*
 - ✖ **Písek v botě neodpovídá tomu, co owner řešil s Gemini** (9151a615 owner *„najít přesně moji konverzaci s Gemini na tento obraz a předložit mi ji, projedeme ji znovu celou“*; čtení 5ada5951). Session Rúnar V4.
   *(prověřeno 2026-12-21, CODE-v4: překonáno — obraz písku owner prošel znovu v dávce A/B (H205) a schválil nové znění a pokračování I (H213, H217, záznam #166, #175); všechny jeho konverzace s Gemini má rejstřík `docs/eval/2026-11-26-v4-sfery/konzultace/gemini-rejstrik.md`)*
-- [ ] **Ranní upozornění nepřišlo, po admin testu ano** (45318a78, b3f922c0, 2026-12-08): totéž co 5b0c7375 níž. CODE-tune.
+- ✖ **Ranní upozornění nepřišlo, po admin testu ano** (45318a78, b3f922c0, 2026-12-08): sloučeno s 5b0c7375 níž. CODE-tune.
 
 ### Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 2026-12-08, CODE-read)
 - [ ] **Runa dne V4 pro Kenaz do appky** (9f99c6c9 owner *„už bychom měli taky nasadit“*). Owner 2026-12-08 21:49 ji napřed řeší s CODE-tune; lab V4 na ni do té doby nesahá. **Odloženo 2026-12-10** (owner *„necháváme to tady být“*). Je: 14 anglických vět, o runě samé · **Owner 2026-12-28 (H274):** odložené bylo jen nasazení v tehdejší session, runa dne sama odložená není.
