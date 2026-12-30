@@ -1,6 +1,6 @@
 # V4 card: emotion (mood)
 
-**State:** POSTPONED — it will be tried only once the reading without emotions is done and measured (H73). **First wave without emotion:** emotion is added after all 25 runes are built (H213).
+**State:** POSTPONED — it will be tried only once the reading without emotions is done and measured (H73). **First wave without emotion:** emotion is tried only after all 25 runes are built, and tests decide whether it is used at all (H213, H22).
 **What it is:** a mood the person may choose before the reading. The only input before the reading (H103).
 **Where it acts:** only in sentence 4 or in one sentence outside the reading ([single.md](single.md)).
 
@@ -11,7 +11,7 @@
 | where it may act | only in **sentence 4** (the shape of the ending, the direction of the look) or in **one sentence outside the reading**, when the person chooses it (H57) | 🔶 proposal |
 | model of the sentence outside the reading | the owner approved: an image taken from the rune's image (wet wood instead of a dry log — it needs time before it starts to warm), given as a possibility "sometimes…", with no claim about the reader ([source](../../2026-12-01-kenaz-sfery/konzultace/2026-12-03-gemini-emoce-mimo-cteni.md)) | 🔶 proposal |
 | the only input | the emotion is **the only input before the reading** and replaces today's choice of seeking and time (H103, H5) | 🔶 proposal |
-| before or after | the owner also leaned towards the emotion after the reading; a test decides (H22); how to use it is built against what we know about the model from v2, not from zero (H25) | 🔶 test |
+| before or after | the owner also leaned towards the emotion after the reading; a test decides where it stays and whether at all (H22, H331); how to use it is built against what we know about the model from v2, not from zero (H25) | 🔶 test |
 | end of the reading | the emotion may shape sentence 4 (which side of the sphere, how sharp the ending) — only after the reading without emotions (H73). **The thought ✦ does not change with the mood** (H119) | 🔶 proposal |
 | not to the model | the emotion is not named to the model (H21); a tone line in the prompt changed nothing, so it is gone (H47, measured in T4) | ✅ |
 | five moods | excitement · calm · tension · uncertainty · tiredness (H118, H103, H15) | ✅ |
@@ -20,7 +20,6 @@
 | # | open | from |
 |---|---|---|
 | 59 | **mood** is the only input and so far changes nothing; lab: it may only soften, never harden | [`../retezec-gemini.md`](../retezec-gemini.md) section 11 |
-| — | **whether an emotion is used at all** is not decided (H331) | owner 2026-12-30 |
 
 ## Sources
 [`../emoce.md`](../emoce.md) · [`../emoce-ve-cteni-resers.md`](../emoce-ve-cteni-resers.md) (📦 only after the reading without emotions)

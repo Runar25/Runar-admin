@@ -8,7 +8,7 @@
 | what | rule and why | state |
 |---|---|---|
 | name | **Ask is renamed to Lantern** (H102, H119) and has **two steps after the Mirror** (H123) | ✅ |
-| Lantern 1 | the person clicks a stage (relationships · work and creating · direction and decisions · me and my habits · body and energy, H118) or the whole image without an area, and sees what tells them there which side the matter is on; it ends with a full stop (H123). Under a spread it does not ask: it takes over the area chosen before the draw ([vyklady.md](vyklady.md), H227) | 🔶 proposal · direction |
+| Lantern 1 | the person clicks a stage (relationships · work and creating · direction and decisions · me and my habits · body and energy, H118; a working list, H333) or the whole image without an area, and sees what tells them there which side the matter is on; it ends with a full stop (H123). An area that has no text yet is not shown (H332). Under a spread it does not ask: it takes over the area chosen before the draw ([vyklady.md](vyklady.md), H227) | 🔶 proposal · direction |
 | Lantern 1 beside the Mirror | the Mirror shows **where the force turns**, Lantern 1 **what tells a person on which side of the turn the matter is** (H123, H243); the two must not say the same. Tried on two pairs, a blind reader heard something new in both ([core lab](../../2026-12-19-jadro-cteni/README.md) §35; one of the two Mirrors was a scene and is rejected, so the pair is to be tried again) | 🔶 proposal · direction |
 | who writes | **finished texts written in advance**; the model only once we know how a Lantern should sound (H216, H214) | ✅ |
 | first wave: general | **every rune is first built in the general form**: Lantern 1 for the whole image without an area; the stages (areas of life) come after all 25 runes (H213; the stage form stays valid for later) | ✅ |
@@ -22,7 +22,6 @@
 | self-knowledge | questions for self-knowledge will be tried in three ways (H16) | ✅ direction |
 | on screen | how it looks and follows: [the V4 interface card](../../../../kostra/rozhrani-v4.md), step 5 | 🔶 not in the app |
 | words under an area of life | under the chosen area a few words show what can be meant by it, so that it is not one narrow box and the mind gets somewhere to go (H289); they are only read, nothing more is chosen there (H291) | 🔶 direction; form decided, words not written |
-| areas without a text | an area of life that has no text yet is not shown; until then Lantern 1 shines on the whole image (H332) | 🔶 owner decided, wording not shown |
 
 ## Gaps and open
 | # | open | from |
@@ -34,7 +33,7 @@
 | 56 | **one Lantern 2 per sphere, or one for each choice** (who writes it is decided: finished texts, H216) | [`../retezec-gemini.md`](../retezec-gemini.md) section 3 point 11 |
 | 57 | **how the layer ends:** whoever stops at ✦ or Lantern 1 will not see the end of Lantern 2; proposal: a question that does not ask about what weighs on them | H128, [`../retezec-gemini.md`](../retezec-gemini.md) sections 10 and 14 |
 | 60 | trials of the Mirror and the Lantern exist only for Kenaz | card [zrcadlo.md](zrcadlo.md) |
-| — | **one list of areas of life** (H225): this card owns it, spreads take it over. Today there are two: five here (H118) and eight in the app (`AREAS` in `v2/runar-runes.js`; the tree and the Norns read them **by position**, so the order must not move). Open: how many, whether *home and what one has* is a sixth (the app has *Family & Home*, money and belongings are nowhere), and a catchier name than *Home and resources*. Not decided, nor how many there will be: it depends on what the rune offers (H333). Not before the 25 runes are done (H213) | H219, H225, taken over from CODE-read (R-21) |
+| — | **one list of areas of life** (H225): this card owns it, spreads take it over. Today there are two: five here (H118) and eight in the app (`AREAS` in `v2/runar-runes.js`; the tree and the Norns read them **by position**, so the order must not move). Open: how many (reduce to an acceptable number, H107; it depends on what a rune offers, H219, H333), whether *home and what one has* is a sixth (the app has *Family & Home*, money and belongings are nowhere), and a catchier name than *Home and resources*. Not before the 25 runes are done (H213) | H219, H225, taken over from CODE-read (R-21) |
 
 ### Waiting ideas
 | no. | idea | from | how to try it |
