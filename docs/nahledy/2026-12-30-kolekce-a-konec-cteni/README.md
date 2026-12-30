@@ -13,6 +13,6 @@
 Pořadí na obrazovce: čtení, ✦, TURN THE STONE OVER, poznámka, DRAW AGAIN. Tlačítko je hned pod ✦, protože ✦ má být i impuls k vyššímu účtu (H324), a na stejném místě jako u vyšších účtů.
 Text na rubu je návrh: *This side of the stone opens with Rune Walker.*
 
-**Jméno Zrcadla:** owner se 2026-12-30 ptal, jestli místo The Mirror nepoužít *The Reflection* (W-42).
+**Jméno Zrcadla:** owner se 2026-12-30 ptal, jestli místo The Mirror nepoužít *The Reflection* (W-42). Rozhodl: *„nechame mirror“*, slova se musí hodit i pro islandštinu.
 
 **Neověřeno:** islandština, největší písmo, skutečný telefon, podoba na počítači.

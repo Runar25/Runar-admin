@@ -55,6 +55,7 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 | not in the first version of V4 | THE SITUATION before a reading: postponed, it may return once a model can pick the key words · the question typed after a reading (Ask) | ✅ | H292, H296 |
 | gone in V4 | the rest of the form before a reading (area, what you seek, time) | ✅ | H103 |
 | Runes Collection | stays as it is in today's app: a place to read what a rune means. No ways of the rune (spheres) in it | ✅ for now | owner 2026-12-30 (W-40) |
+| name of step 4 | **The Mirror** stays, not The Reflection. A name must work in Icelandic too: *spegill* carries both a mirror and still water (*spegilsléttur*, smooth as a mirror), so it would fit the water surface in reserve as well; the two senses of *reflection* are two Icelandic words (*spegilmynd*, *hugleiðing*) | ✅ the name · 🔶 the reasons | owner 2026-12-30 (W-42) |
 | life rune | stays as it is in the app until a better version is found; not dealt with now | ✅ | owner 2026-12-30 |
 | tree of life | not in the app now; it may come back one day (74), so no screen here counts on it | ✅ | D 2026-12-26 (1) |
 | comes later | emotion before the draw; it comes after all 25 runes | ✅ | H213 |
