@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-37
+**Poslední číslo otázky:** W-38
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -8,6 +8,7 @@
 ## Další krok
 - **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune. Význam runy je
   vybraný (náhled `docs/nahledy/2026-12-30-vyznam-runy.html`) a předaný ke stavbě do dnešní appky; po nasazení projít v appce.
+- **Svíčka pod textem** (owner 2026-12-30): příčina a ověřená oprava předané CODE-tune; po nasazení přeměřit návod, rituál, Kolekci, runu dne.
 - Nový vzhled je naživo v appce (v1007) i na webu, přeměřený 2026-12-27 a 28 bez vady; čeká se na připomínky ownera. Velikost textu bere web z appky (`--read-size`).
 - **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
   `supabase-pro-rozhodnuti` (2027-03-15).
@@ -28,14 +29,11 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 
-- **W-34** (2026-12-30) Blank: po tahu rovnou čtení?
-- **W-35** (2026-12-30) Číst nahlas i Zrcadlo a Lucernu?
-- **W-36** (2026-12-30) Zrcadlo: nechat při otočení na okamžik prosvitnout převrácenou runu? (náhled sfér, 5)
-- **W-37** (2026-12-30) Deník: Zrcadlo a Lucerna pod čtením a jako dvě volby v dnešním výběru?
+- **W-38** (2026-12-30) Lucerna 2: 1 zůstane nahoře, nebo 2 odejde? (`docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, oddíl 3)
 
 ## Zodpovězeno
+- (2026-12-30) W-36 a W-37 „ano“; W-34 prázdná runa později; W-35 hlas: pevné texty ano, jinak napřed spočítat → spočítáno, `kostra/rozhrani-v4.md`, Missing 3.
 - (2026-12-30) W-30 „A“ s výběrem a zamčeným tlačítkem, B záloha; W-31 „text jako 1. lucerna jako 2.“; W-32 věty musí projít testem → CODE-v4; W-33 LET THE RUNES DECIDE → `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-28: „ano“ (životní runu teď ne) → náhled sfér; W-29: „ano“ → `kostra/rozhrani-v4.md`, krok 2.
 - (2026-12-30) W-27: „ano.“ na doporučení postavit význam runy už do dnešní appky → předáno CODE-tune.
 - (2026-12-30) W-26: „světlo po kameni, a všude stejně“ → `kostra/rozhrani-v4.md`, oddíl o runě.
-- (2026-12-30) W-25: „ano. zatim je to navrh.“ → karta `kostra/rozhrani-v2.md`, opravy předané.
