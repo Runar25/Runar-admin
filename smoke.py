@@ -1332,6 +1332,10 @@ check(prvni.strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode !=
 # ㊵ 2026-10-11 (CODE-read, kolo 3 kontroly): kontroly samy pod útokem — podstrčená chyba v čisté kopii musí kontrolu shodit.
 # Běží jen útoky na kontroly změněné od posledního úspěchu (cache ve společném .git), jinak ~1 s. Proč → hlavička nástroje.
 print('\n' + chr(0x32B5) + ' PROTIPŘÍKLADY — KONTROLY POD ÚTOKEM (scripts/protipriklady.py)')
+# Cíle všech útoků (verify_cile_utoku.py, 2026-12-30): i těch, jejichž výsledek je v cache a nepouštějí se
+r = _run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'scripts', 'verify_cile_utoku.py')], capture_output=True, text=True, encoding='utf-8')
+radky = [l for l in (r.stdout + r.stderr).strip().split(chr(10)) if l.strip()]
+check((radky[-1] if radky else 'cile utoku probehly').strip(), r.returncode == 0, chr(10).join(radky[:-1]) if r.returncode != 0 else '')
 # 2026-12-28 (CODE-tune): když už něco selhalo, push stejně neprojde a útok na vadném stromě nemá smysl → pustí je až opravený běh.
 # Dřív takový push zkoušel útoky dál a držel frontu odesílání všem.
 if fail_count:

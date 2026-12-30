@@ -505,6 +505,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
 .hint-tgl::after,.guide-lbl::after{content:"?";display:inline-block;margin-left:.6em;font-family:'Cinzel',serif;font-size:1.35em;line-height:1;color:inherit;}
 .hint-tgl[aria-expanded="true"]::after{content:none;}
 .hint-tgl[aria-expanded="true"]{white-space:nowrap;}
+@media(max-width:359px){.hint-tgl[aria-expanded="true"]{white-space:normal;}}   /* 2026-12-30: na 320 px věta přetékala a stránka se posouvala do stran */
 .hint-veta{margin-left:.5em;font-family:'Literata',serif;font-size:var(--t);line-height:1;letter-spacing:0;text-transform:none;color:var(--muted);}
 .ask-lbl::after,#reader-card1-lbl::after,.xp-plus{content:"";display:inline-block;flex-shrink:0;width:12px;height:6px;margin-left:.75em;vertical-align:middle;position:relative;top:-1px;
   background:currentColor;transition:transform .25s ease;-webkit-mask:var(--sipka) center/contain no-repeat;mask:var(--sipka) center/contain no-repeat;}

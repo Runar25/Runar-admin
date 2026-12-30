@@ -9,7 +9,7 @@
 // (J) hlas bez signálu to řekne a po návratu signálu hraje · (K) zpět telefonu zavře okno i na hlavní obrazovce · (L) zaseknutá databáze skončí
 // hláškou · (M) ohlédnutí nepřepíše poznámku z jiného zařízení a rozepsaný text přežije nové načtení · (N) hlášení: text přežije zavření a druhé
 // klepnutí nic nepošle · (O) upozornění patří tomu, kdo je zapnul, a zaniklý odběr se obnoví · (P) ťuknuté upozornění běžící appku nenačte znovu ·
-// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px ·
+// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px · (W) čekání mluví jazykem appky ·
 // (U) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum ·
 // (V) prohlížeč, který ukládat nedovolí, i plné úložiště: appka nastartuje, jazyk i oslovení jdou přepnout.
 // Neumí: skutečné upozornění a gesto zpět na telefonu.
@@ -102,8 +102,23 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       await s.c('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
       const p = await beh(s, `var o = {}, sirka = function () { return document.documentElement.scrollWidth; }; norseName = 'Aðalsteinnsigurbjörnþorvaldurhallgrímurx'; _renderNameLore(); await cekej(200); o.jmeno = sirka();
         showAppTab('reading'); var r = document.getElementById('redeem-section') || document.querySelector('.redeem-section'); if (r) { r.style.display = 'block'; r.removeAttribute('hidden'); } await cekej(200); o.kod = sirka(); o.poleKodu = !!r && r.getClientRects().length > 0;
-        var q = document.createElement('div'); q.className = 'ask-question'; q.textContent = 'https://example.com/' + 'a'.repeat(160); document.getElementById('apane-reading').appendChild(q); await cekej(100); o.otazka = sirka(); return o;`);
+        var q = document.createElement('div'); q.className = 'ask-question'; q.textContent = 'https://example.com/' + 'a'.repeat(160); document.getElementById('apane-reading').appendChild(q); await cekej(100); o.otazka = sirka();
+        o.napovedy = []; for (var j of ['en', 'is']) { setLang(j); for (var k of ['area', 'seek', 'intention', 'qpriv']) { toggleFormHint(k); await cekej(40); var h = document.querySelector('.hint-tgl[data-hint="' + k + '"]'), v = h.querySelector('.hint-veta');
+          if (h.getClientRects().length) o.napovedy.push(!!v && v.getBoundingClientRect().right <= 320.5); toggleFormHint(k); await cekej(20); } } return o;`);
       ok('(S) na 320 px nic nepřeteče: dlouhé jméno, pole na kód karty, dlouhý odkaz v otázce', p.jmeno === 320 && p.kod === 320 && p.poleKodu && p.otazka === 320, p);
+      ok('(S) na 320 px se vejde i věta na místě „?“ u popisků formuláře, EN i IS', p.napovedy.length >= 6 && p.napovedy.every(Boolean), p.napovedy);
+    }),
+    pust.bind(null, '(W)', async () => {
+      const b = db({ is_tester: true }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.az('currentUser && profileLoaded && priznakyNacteny && !_rodHleda', 10000); await s.ev(POMOC);
+      const w = await beh(s, `var o = {}, tema = function (id) { return document.querySelector('#' + id + ' .runa-tema').textContent; }, r = RUNES[0], motta = function () { return ['motto_image', 'motto_mirror', 'motto_paths'].map(function (k) { return t(k); }); };
+        window.callProxy = function () { return new Promise(function (ok) { window.__pust = ok; }); };
+        setLang('en'); greetingShown = false; showTopbarGreeting(); showAppTab('runeday'); _rodCti(r); await cekej(150); var en = tema('rod-state'); o.ceka = _rodStav === 'ceka';
+        var veta = function () { return document.querySelector('#rod-state .reading-loading-motto').textContent; }, v0 = veta(); o.stejna = true; for (var i = 0; i < 12; i++) { updateUIText(); if (veta() !== v0) o.stejna = false; }
+        setLang('is'); await cekej(50); o.nadpis = document.querySelector('#rod-state .whispers-loading-label').textContent === t('reading_loading'); o.motto = motta().indexOf(document.querySelector('#rod-state .reading-loading-motto').textContent) > -1;
+        var d = document.createElement('div'); d.innerHTML = runaTemaHtml(r); o.runa = tema('rod-state') === d.textContent && tema('rod-state') !== en; o.pozdrav = [t('greet_hello'), t('greet_again')].indexOf(document.getElementById('topbar-greeting').textContent) > -1;
+        window.__pust({ text: 'Text of the day.', rune: r.n }); await cekej(150); o.text = _rodStav === 'text'; window.__pust({ error: 'x' }); await cekej(50);
+        setLang('en'); await cekej(50); o.runaText = tema('rod-result') === en; return o;`);
+      ok('(W) jazyk přepnutý během čekání na runu dne: čekání, jméno runy i pozdrav se přepnou hned, bez odpovědi serveru', w.ceka && w.stejna && w.nadpis && w.motto && w.runa && w.pozdrav && w.text && w.runaText, w);
     }),
     pust.bind(null, '(U)', async () => {
       const b = db({ dob_day: 5, dob_month: 5 }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.ev(POMOC);

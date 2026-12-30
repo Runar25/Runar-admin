@@ -553,22 +553,17 @@ function displayName() {
   return tierLabel('free_trial', lang);             // jméno tieru z TIERS (§15) — Visitor / Gestur
 }
 
+function _pozdrav() { return t(!currentUser || _novyUcet() ? 'greet_hello' : 'greet_again'); }   // 2026-12-30: jedno místo i pro přepnutí jazyka (updateUIText)
 function showTopbarGreeting() {
   if (greetingShown) return;
   greetingShown = true;
   const el = document.getElementById('topbar-greeting');
   if (!el) return;
-  let msg = '';
   // 2026-10-10 (KUKY, hlášení 26cac032: „Hláška good to see you again může být asi beze jména… v horní liště, kde se objevuje,
   // je i jméno uživatele stále viditelné“): pozdrav bez jména — jméno stojí hned vedle (auth-user-label). Do té doby {name}
   // (u návštěvníka jméno tieru „Visitor“).
-  if (!currentUser) {
-    msg = t('greet_hello');
-  } else {
-    // 2026-10-19 (vada 4 z průchodu appkou): „again“ dostával i úplně nový účet — každý přihlášený má tier, takže byl „returning“.
-    msg = t(_novyUcet() ? 'greet_hello' : 'greet_again');
-  }
-  el.textContent = msg;
+  // 2026-10-19 (vada 4 z průchodu appkou): „again“ dostával i úplně nový účet — každý přihlášený má tier, takže byl „returning“.
+  el.textContent = _pozdrav();
   // 2026-10-28 (owner: „jméno může být jakékoli délky“): na telefonu dlouhé jméno pozdrav smrskne na „G…“ nalepené na RÚNAR —
   // nevejde-li se celý, neukáže se (jméno vedle stojí tak jako tak).
   // 2026-12-26 (DECISIONS 2026-12-26 (2)): po dobu pozdravu mu nápis RÚNAR uvolní místo, měří se až bez něj — jinak se islandský pozdrav
@@ -1126,6 +1121,8 @@ function _updateGateTexts() {
 function updateUIText() {
   document.documentElement.lang = lang;
   _syncPillLang();   // MUSI predchazet _askPlaceholder() nize — duvod u te funkce
+  _cekaniJazyk();
+  var _poz = document.getElementById('topbar-greeting'); if (_poz && _poz.textContent) _poz.textContent = _pozdrav();
   // 2026-10-21 (owner): značka RÚNAR → domovská stránka webu (RUNAR_HOME_URL); do té doby AGNDOFA → agndofa.is. V Play bez odkazu.
   var _hb = document.getElementById('hamburger-btn'); if (_hb) _hb.setAttribute('aria-label', t('nav_menu'));
   setText('ui-brand', 'RÚNAR');   // 2026-10-28 (228c8f1c): vede domů v appce (_domuAppky), web je v menu

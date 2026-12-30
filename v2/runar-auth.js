@@ -617,10 +617,12 @@ function _kortZAdresy() {
 window.addEventListener('hashchange', _kortZAdresy);
 function _kortPredvypln() {
   var kod = null;
-  try { kod = sessionStorage.getItem('runar_kort'); } catch (e) { kod = window._runarKort || null; }
+  try { kod = sessionStorage.getItem('runar_kort'); } catch (e) {}
+  kod = kod || window._runarKort;   // plné úložiště čte bez chyby, jen v něm kód není (2026-12-30)
   if (!kod) return;
   if (!currentUser) { openAuthModal(); setSt('st-auth', t('redeem_err_signin')); return; }
-  try { sessionStorage.removeItem('runar_kort'); } catch (e) { window._runarKort = null; }
+  window._runarKort = null;
+  try { sessionStorage.removeItem('runar_kort'); } catch (e) {}
   if (typeof showAppTab === 'function') showAppTab('reading');
   var sec = document.getElementById('redeem-section'), inp = document.getElementById('redeem-input');
   if (inp) inp.value = kod;

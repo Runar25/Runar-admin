@@ -727,8 +727,9 @@ PRIPADY = [
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', "  if (typeof _rodPushOdhlas === 'function') await _rodPushOdhlas();", ''),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', '  try { localStorage.removeItem(sb.auth.storageKey); } catch (e) {}', ''),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-auth.js', 'replace', "window.addEventListener('hashchange', _kortZAdresy);", ''),
+ ('chyti', 'verify_cile_utoku.py', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', '    if (jiny()) { return; }'),   # přepsaný řádek, na který míří útok
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', ''),
- ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '_rodUkaz(res.rune || r.n, res.text, L); _rodJazyk();', '_rodUkaz(res.rune || r.n, res.text, lang);'),
+ ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', '_rodUkaz(res.rune || r.n, res.text, L, den); _rodJazyk();', '_rodUkaz(res.rune || r.n, res.text, lang, den);'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-runa-dne.js', 'replace', 'return muj || chyba ? true : null;', 'return true;'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-app.js', 'replace', 'if (prevUser && currentUser && prevUser.id !== currentUser.id)', 'if (false)'),
  ('chyti', 'verify_odchod_uctu.js', 'v2/runar-tree.js', 'replace', '  _lifeRuneLang = L;', '  _lifeRuneLang = lang;'),
@@ -834,6 +835,10 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', "  if (!_rodMa && !_rodBezi) _rodNacteno = '';", ''),   # nový tah po ztracené odpovědi
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', ' || !_rodJazykZnam()) return;', ') return;'),   # přepis do startovního jazyka
  ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '.redeem-input{flex:1;min-width:0;', '.redeem-input{flex:1;'),   # pole na kód přeteče
+ ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '@media(max-width:359px){.hint-tgl', '@media(max-width:300px){.hint-tgl'),   # věta na místě „?“ přeteče
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '  _cekaniJazyk();', ''),   # čekání zůstane v původním jazyce
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '_poz.textContent = _pozdrav();', 'void 0;'),   # pozdrav zůstane v původním jazyce
+ ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', '  _rodPopisky();', ''),   # jméno runy zůstane v původním jazyce
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'box-shadow:0 calc(14px + env(safe-area-inset-bottom)) 0 var(--bg),0 -8px 0 var(--bg);', ''),
  # 2026-12-27: hlas se zase převádí přes fetch(), který ostrá adresa zakazuje — v každé ze tří cest
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'await hlasBlob(data.audio_url)', 'await fetch(data.audio_url).then(r => r.blob())'),

@@ -172,10 +172,15 @@ function _rodJazykZnam() {
   return typeof profileLoaded === 'undefined' || profileLoaded;
 }
 function rodPoProfilu() {
-  if (_rodMa && _rodText.runa && _rodText.ui !== lang) _rodUkaz(_rodText.runa.n, _rodText.text, _rodText.lang, _rodText.den);   // jméno a popisky kolem textu
   _rodPushKresli(); _rodJazyk();
 }
+// Jméno runy a popisky kolem ní v jazyce appky hned, text až ze serveru (2026-12-30). Do té doby zůstaly v původním jazyce, dokud nepřišla odpověď.
+function _rodPopisky() {
+  if (_rodStav === 'ceka' && _rodCteRunu) document.querySelector('#rod-state .runa-tema').innerHTML = runaTemaHtml(_rodCteRunu);
+  else if (_rodStav === 'text' && _rodText.runa && _rodText.ui !== lang) _rodUkaz(_rodText.runa.n, _rodText.text, _rodText.lang, _rodText.den);
+}
 async function _rodJazyk() {
+  _rodPopisky();
   // Tah před půlnocí, jazyk přepnutý během čekání, odpověď po půlnoci: server by žádost o jiný jazyk vzal jako dnešní tah (2026-12-30).
   if (_rodText.den !== _rodDnes()) return;
   if (!_rodMa || !_rodText.runa || !_rodText.lang || _rodText.lang === lang || _rodJazykBezi || !_rodSmi() || !_rodJazykZnam()) return;
@@ -256,9 +261,10 @@ async function rodNahoda() {
 }
 
 var _rodBezi = false;
+var _rodCteRunu = null;   // runa, na jejíž čtení se čeká (_rodPopisky)
 async function _rodCti(r) {
   if (_rodBezi) return;
-  _rodBezi = true;
+  _rodBezi = true; _rodCteRunu = r;
   var uid = currentUser && currentUser.id, L = lang, den = _rodDnes();   // čí, v jakém jazyce a pro který den runa vznikla (2026-12-29)
   var jiny = function () { return !currentUser || currentUser.id !== uid; };   // odhlášení nebo jiný účet během čekání: text mu nepatří
   try {   // celé uvnitř try: výjimka kdekoli níž nesmí nechat _rodBezi zamčené (pak by runa dne do obnovení stránky nereagovala)
