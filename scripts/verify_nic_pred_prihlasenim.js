@@ -21,7 +21,8 @@ const BEZ_PRIHLASENI = {
     + 'drží ho limity check_rate_limit (10 / h na IP, 60 / h celkem), 2 kB a jen vybraná pole',
   'waitlist-join': 'veřejný zápis na čekací listinu z webu — přihlášení z principu nemá; drží ho tři limity check_rate_limit a dvojí opt-in Brevo',
 };
-const BRANA = /if\s*\(\s*(!userId\b|authErr\s*\|\|\s*!user\b|!user\b|!caller\b)|x-ops-secret/;
+// `!user && …` není brána, jen výpadek přihlašovací služby v claude-proxy (2026-12-30: kontrola kvůli němu přestala vidět dál)
+const BRANA = /if\s*\(\s*(!userId\b|authErr\s*\|\|\s*!user\b|!user\b(?!\s*&&)|!caller\b)|x-ops-secret/;
 const PRACE = /\.(insert|update|upsert|delete)\s*\(|waitUntil|\bfetch\s*\(|\.rpc\s*\(\s*"(?!check_rate_limit")/;
 
 function funkcePrace(src) {

@@ -460,10 +460,10 @@ PRIPADY = [
  ('chyti', 'verify_tier_features.js', 'v2/runar-config.js', 'replace', "if (v === 'month') return 'Rúnar les hverja ' + VOCAB.cast.is + ' upphátt.';", "if (v === 'month') return 'Rúnar les allt að 5 ' + VOCAB.cast.is_pl + ' upphátt á mánuði.';"),
  # hlas v appce (㊹, CODE-tune 2026-10-11): hlas k poslednímu čtení místo k tomu na obrazovce · zakládací Norny s hlasem v deníku ·
  # počet hlasů v menu i netesterovi → musí spadnout
- ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'var _jineCteni = readerTexts !== _texty;', 'var _jineCteni = false;'),
- ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', '_jine = function () { return readerTexts !== _texty; };', '_jine = function () { return false; };'),
+ ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'var _jineCteni = _rtNyni() !== _rtA;', 'var _jineCteni = false;'),
+ ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', '_jine = function () { return _rtNyni() !== _rt; };', '_jine = function () { return false; };'),
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', '  if (_cteniBezi) { zpetNaFormular(); return; }', ''),
- ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'reading_id: _rt.id || undefined,', 'reading_id: _lastReadingId || undefined,'),
+ ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'const _rt = _rtNyni();', 'const _rt = readerTexts.is || _rtNyni();'),
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-journal.js', 'replace', "if (!e || !e.id || (typeof _foundingReadingId !== 'undefined' && e.id === _foundingReadingId)) return '';", "if (!e || !e.id) return '';"),
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-app.js', 'regex', r'if \(isTester\) \{(\r?\n\s+const vLimit = VOICE_MONTHLY_LIMIT_TESTER;)', r'if (true) {\1'),
  # okno „Where to start“ (㊺, CODE-tune 2026-10-11, DECISIONS (65)): popisek doprostřed obrazovky (let není vidět — první verze), appka si
