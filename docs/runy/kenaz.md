@@ -132,6 +132,25 @@ Each situation names the meaning (M, section 2) it shows: this is the supply of 
 13. Someone takes a step in the right direction, and the first answer is resistance. (3.3e · M6 · Gemini 2026-12-20, taken by the owner H218)
 Source: `docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md` section 2, rewritten without "he".
 
+## 6.1 What happens in a person: M1 and M6 🔶 (proposal; the source before any image)
+Label: rune entry · Kenaz · life situations · v1 (new) · V4 · proposal · package a6a3d0f13d
+Written from the meanings, not from an image. Only the two meanings under the kettle (tension 3.3c).
+
+| | M1 · it reaches only a little way | M6 · it lasts only while it is fed |
+|---|---|---|
+| inside | One thing fills the view. The others are still there and are not looked at. What calls from outside feels like a break-in, even when it is fair. | An interest, a thought or an intention stays alive while someone returns to it. Left alone it fades, with no decision to drop it. |
+| what a person does | goes on with the one, drops it for the louder one, or does both badly | comes back to it, keeps it going in a small way, or lets it go quiet |
+| relationships | listening to one person while another waits to be heard | a friendship kept up by small questions turns polite without them |
+| work and creating | an idea half worked out, and someone asks for something else | a piece left aside; the thread has to be found again |
+| direction and decisions | one side of a choice is looked at so closely that the other stops being weighed | a choice that seemed clear loses its reasons while it is put off |
+| me and my habits | what is loud takes the place of the small thing done every day | what is easy while it is done daily has to be started over |
+| body and energy | absorbed in a task, hunger or tiredness is noticed only at the end | strength has to be fed too |
+| gives | the one thing gets clear and gets done | what is tended grows and is easy to pick up |
+| costs | what stays outside the view waits and may be missed | tending takes from everything else |
+
+**Together (tension 3.3c):** only one thing is in view, and the one left behind starts to fade: a thought that would be lost × a call that will not wait.
+**What the kettle takes from it:** the half-written page is what is being fed; the whistle is the call from outside.
+
 ## 7. Images — the one store (used only when a text is written; never a definition)
 Every image of Kenaz that exists anywhere, once, with where it lives and what state it is in. Rejected images are not here; they are in
 the record of tries `docs/runy/kenaz.zkouseno.md` with the owner's verdict (18 rows); K11, K12, K14, K15, K24, K36, K57 break the rule on technology (T11) and wait there too. A new image is added here first, then used; the bank in v2 and the
@@ -263,7 +282,7 @@ Texts the owner approved, as written in the record of tries (row number in brack
 - **✦:** *Some help takes before it gives.* (#272) · *Help can be one more thing to look after.* (#272) · *Being clear and pressing hard are not the same thing.* (#200) · *What everyone enjoys is easily left to someone else.* (#200) · *Seeing one step ahead is often enough to take it.* (#170) · *What waits until later still takes up room in the day.* (#182) · *Getting used to a thing does not make it smaller.* (#191) · *A thing can be small and still have hurt the whole way.* (#191)
 - **rune of the day:** *In the dark, a thing is free to be any size.* (#126) · *The fire everyone gathers at is the easiest one to leave unfed.* (#127) · *What does a light lose when another is lit from it?* (#128)
 - **Mirror:** *While a thing is in motion, direction and shape are easy to change; once it sets, every change costs far more* (#138) · *Staying with one thing is how a thought gets all the way to its end. Meanwhile other things press in, and some of them cannot wait. A thought set down halfway does not always come back the same.* (#171) · *Keeping quiet about what one has noticed can be a way of looking after someone. The one who keeps quiet still sees it, every time, and sees it alone. Once it is said, two people know it, and neither can hand it back.* (#206) · *What people enjoy together lasts because someone looks after it. Whoever does that misses a part of it in the meantime. When everyone leaves it to someone else, nothing seems wrong at first; little by little there is less to enjoy.* (#209) · *What is said and not heard is often said again, louder. Sometimes that is all it takes. Sometimes it works, and the quieter things become harder to say.* (#220)
-- **Lantern:** *Outside pressure for a quick close, inside room to keep it open* (#141) · *Which postponed thing takes the most quiet out of today?* (#142) · *What comes into view when you look just one step ahead?* (#173) · *What hurries and what matters often arrive in the same voice. What is pulling at you right now, before anything is done about it?* (#179)
+- **Lantern:** *Outside pressure for a quick close, inside room to keep it open* (#141) · *Which postponed thing takes the most quiet out of today?* (#142) · *What comes into view when you look just one step ahead?* (#173) · *What hurries and what matters often arrive in the same voice. What is pulling at you right now, before anything is done about it?* (#179) · *One sign is which of the two keeps coming back to mind after it has been set aside.* (#274)
 *[end of generated]*
 
 ## 9. Beside other runes (for spreads) 🔶
@@ -306,5 +325,5 @@ session reads the tries of the same part before the owner sees anything (H182). 
 Patterns for the writer: copy the craft, never the sentences.
 - **bowl** (sphere 3.1; H280): *You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?*
 - **spoon** (sphere 3.2; H238): *The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?*
-- **kettle** (sphere 3.3; H238): *The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?*
+- **kettle** (sphere 3.3; H238; **the sample of the whole chain for every rune**, H218: with ✦ #182, Mirror #171, Lantern 1 #274, Lantern 2 #179): *The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?*
 - **wet log** (sphere 3.3; H318, H319, H321; its image waits in reserve): *The fire is getting low, and the only log within reach is still wet. What is not ready can undo what is barely holding. While you turn the log over in your hands, another ember goes grey. What are the embers still strong enough to take on?*

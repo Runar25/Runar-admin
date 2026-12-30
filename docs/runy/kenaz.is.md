@@ -40,6 +40,8 @@ Skrifað á íslensku eftir að enski textinn var samþykktur, ekki þýtt. Athu
 
 ## 6. Life situations 🔶 (about people in general, never about the reader)
 
+## 6.1 What happens in a person: M1 and M6 🔶 (proposal; the source before any image)
+
 ## 7. Images — the one store (used only when a text is written; never a definition)
 
 ## 7.1 Breakdown under the image 🔶 (proposal; row “breakdown under the image”, card `sfery-a-obrazy.md`, H288)

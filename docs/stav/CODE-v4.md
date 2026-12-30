@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-170
+**Poslední číslo otázky:** V-171
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -20,8 +20,8 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost, do které si člověk dosadí své (4. věta).
 
 ## Otázky ownerovi
-- **V-170** platí rozklad pod mokrým polenem (heslo §7.1)?
-- **V-166** kratší T25 · **V-167** řádek Lucerny 2 · **V-168** „4 closing point“ bez *A, or B?* (lab §94; ukázané s čteními 30. 12.)
+- **V-171** je heslo §6.1 (co se děje v člověku, M1 a M6) ten rozklad, který owner myslel? Po „ano“: kontrola v `zdroje.js` (dnes žádá schválený rozbor pod obrazem) přejde na tenhle rozklad, stejný pro další významy, a vzorový list bude skládat skript.
+- **Vzor celého řetězu je konvice K72** (H218; heslo §14), ne mokré poleno (to je v záloze). Otázky 166, 168 a 170 stažené.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 - CODE-read své návrhy z 27. 12. stáhl (neprovádět); bod 5 Zrcadla v kartě je nepotvrzený.

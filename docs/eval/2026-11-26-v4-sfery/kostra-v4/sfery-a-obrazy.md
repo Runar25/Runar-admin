@@ -53,7 +53,7 @@
 |---|---|---|
 | 13 | what the model may change in a finished Icelandic image and how that is checked | card [single.md](single.md) |
 | 15b | spheres of 25 runes: go through the map from Gemini (68) against the rune descriptions and fix overlaps | H124, [`../retezec-gemini.md`](../retezec-gemini.md) section 5 |
-| 37 | **spheres and layers of Isa, Raidho, Gebo, Hagalaz** — to approve; then images by the system | this card |
+| 37 | **spheres and layers of Isa, Raidho, Gebo, Hagalaz** — to approve; then images by the system · before that, **the order of the sample:** the sample of the whole chain (the kettle, H218) stands alone, complete and simple, so that the next rune is made from it with nothing overlooked (H340); the breakdown starts from what the rune’s meanings are in a person’s life, the image comes after (H342). The row “breakdown under the image” stays as it is until he confirms the new order (rune entry Kenaz §6.1) | this card, H340, H342 |
 | 54 | **the passed-on light does not belong in Keeping the Flame:** the other images are joined by "something needs a hand, will someone come?", this one is about giving and not losing. Proposal: a sphere of its own | [`../retezec-gemini.md`](../retezec-gemini.md) section 14 |
 ### Waiting ideas
 | no. | idea | from | how to test it |

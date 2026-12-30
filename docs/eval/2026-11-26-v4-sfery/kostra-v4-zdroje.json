@@ -4725,6 +4725,60 @@
      "nejistota"
     ]
    }
+  },
+  "H340": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-30, čtena celá.",
+   "otazka": "What makes the sample reading usable for the other runes?",
+   "vyklad": "The sample must stand alone, complete and simple, so that nothing is overlooked when the next rune is made.",
+   "puvod": {
+    "otisk": "c7bc37e5e651",
+    "kde": [
+     "2026-12-30 23:16 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
+  },
+  "H341": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-30, čtena celá.",
+   "otazka": "Can a definition be approved without its output (question 166)?",
+   "vyklad": "No: a wording is put to the owner together with what comes out of it.",
+   "puvod": {
+    "otisk": "55550f156451",
+    "kde": [
+     "2026-12-30 23:16 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   },
+   "jednorazove": "způsob práce, zapsaný v memory/v4-jak-pracujeme.md („k potvrzení jen s ukázkou“)"
+  },
+  "H342": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "slova ownera v rozhovoru s Gemini share.gemini.google/Gmz7vp2QrjC0, přečteno 2026-12-30.",
+   "otazka": "Where does the breakdown start: from the image or from the rune?",
+   "vyklad": "First what the rune’s meanings are in a life and in a person; the image comes after, and the check under it only verifies it carries the meaning.",
+   "puvod": {
+    "otisk": "8ee8e99ecb0f",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179",
+     "2026-12-20 18:38 session 19d97179"
+    ],
+    "nejnizsi_shoda": 0.39,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }
