@@ -1,4 +1,4 @@
-# Výběr sféry, Zrcadlo, Lucerna 2 a deník — vybráno, čeká W-44
+# Výběr sféry, Zrcadlo, Lucerna 2 a deník — vybráno, čeká W-45
 
 Stránka `docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, skládá ji `stranka.py` (telefon a styly z náhledu `2026-12-30-vyznam-runy`). Co platí, drží karta `kostra/rozhrani-v4.md`.
 
@@ -44,6 +44,11 @@ Zlaté tlačítko je poslední, stejně jako na obrazovce tahu.
 ze podobny prouzek pouzivame v deniku s mesicem uprostred. kde jeste by jsme to mohli pouzit?“*
 Zrcadlo = hladina, rub kamene je záloha. Proužek má jednu definici ve stylu; změřeno v prohlížeči, Zrcadlo i Lucerna 2 stejně: 1 px, 264 px, jas .75, záře .3 (69 px), 130 px od horního okraje. Měsíc v dnešní appce je 328 px a .55;
 v náhledu je sjednocený, bez záře. Návrh dalších míst (oddíl 7, W-44): The Mirror a The Lantern v otevřeném záznamu deníku, jména run ve výkladu, krátká čárka v Kolekci.
+
+**Sedmé kolo, owner 2026-12-30:** *„ano, dej proužek na všechna tři místa a srovnej měsíc. k textu. kde je nadpis centrolavnu doprostred. to plati i pro runy centrovane do prostred, v deniku je runa zarovnana
+v levo take text zustane v levo.“* Proužek je v deníku, ve výkladu i v Kolekci (oddíl 7), text pod vystředěnou runou nebo nadpisem je na střed ve všech náhledech. Vlevo zůstaly řádky deníku, poznámka a panel návodu.
+Svíčka vpravo by posunula osu textu proti runě, proto má text stejný okraj i vlevo; čtení má pak 11 řádků místo 8. Oddíl 8 ukazuje ležící svíčku nad textem (W-45).
+Dnešní appka, kde je runa na střed a text vlevo: čtení i výklady, Kolekce, životní runa, runa dne, otevřený záznam deníku; web: 50 stránek run.
 
 **B (záloha):** věta vybrané sféry má pod názvy pevné místo, takže se nic neposune; tlačítka a cena stojí na pixel stejně jako v A.
 

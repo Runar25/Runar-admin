@@ -96,6 +96,7 @@ function lista(kde,zpet,aa){return '<div class="li"><span>RÚNAR</span><span>KUK
 
 KOLEKCE = r'''<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kolekce: jak se otevře runa</title><style>
 __ZAKLAD__
+.te .tx{text-align:center;text-wrap:pretty}.cara{display:block;width:264px;height:1px;margin:22px auto;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent)}
 .vr{position:absolute;inset:0}.vr.pryc{visibility:hidden}.st{position:relative;height:172px}.st div{position:absolute;left:50%;top:84px}.st svg{position:absolute;transform:translate(-50%,-50%)}.st button{position:absolute;top:84px}.st button svg{opacity:.55}
 .let{position:absolute;left:0;top:0;z-index:5;transform-origin:0 0;pointer-events:none}.mr svg.doma{animation:doma .7s ease-out}@keyframes doma{0%{filter:drop-shadow(0 0 12px rgba(255,191,0,.95))}100%{filter:drop-shadow(0 0 0 rgba(255,191,0,0))}}
 </style></head><body><svg width="0" height="0" style="position:absolute">__SYM__</svg>
@@ -114,7 +115,7 @@ function tel(nazev,popis,druh){
  var ap=x.lastChild,m=ap.firstChild,d=ap.lastChild,i=0,bezi=false;
  m.innerHTML=lista('RUNES COLLECTION')+'<div class="te"><p class="kw" style="margin:14px 0 6px">Twenty-five runes, each with a meaning of its own. Tap one to open it.</p><div class="mr">'+R.map(function(r,j){return '<button data-i="'+j+'">'+k(r.n,44)+r.n+'</button>'}).join('')+'</div></div>';
  function popisRuny(){var r=R[i],s=function(o,x0){var q=R[(i+o+25)%25];return '<button data-o="'+o+'" style="left:calc(50% + '+x0+'px)" aria-label="'+q.n+'">'+k(q.n,52)+'</button>'};
-  d.innerHTML=lista('RUNES COLLECTION',1,1)+'<div class="te"><div class="st">'+s(-1,-118)+s(1,118)+'<div class="hl">'+k(r.n,100)+'</div></div><div class="tl"><p class="na">'+r.n+'</p><p class="kw">'+r.k+'</p><p class="tx">'+r.s+'</p>'+r.t.slice(0,2).map(function(q){return '<p class="tx">'+q+'</p>'}).join('')+'</div></div>'}
+  d.innerHTML=lista('RUNES COLLECTION',1,1)+'<div class="te"><div class="st">'+s(-1,-118)+s(1,118)+'<div class="hl">'+k(r.n,100)+'</div></div><div class="tl"><p class="na">'+r.n+'</p><p class="kw">'+r.k+'</p><p class="tx">'+r.s+'</p><i class="cara"></i>'+r.t.slice(0,2).map(function(q){return '<p class="tx">'+q+'</p>'}).join('')+'</div></div>'}
  function misto(el){var a=el.getBoundingClientRect(),b=ap.getBoundingClientRect();return {x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}}
  function tr(p,z){return 'translate('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px) scale('+(p.w/z).toFixed(4)+')'}
  function let_(z,do_,ms,zar){var f=document.createElement('div');f.className='let';f.innerHTML=k(R[i].n,100);ap.appendChild(f);
@@ -148,6 +149,15 @@ __ZAKLAD__
 .ob{display:flex;flex-wrap:wrap;gap:2px 20px}.ap .ob button{color:#a9bdd1;font:15px Literata,serif;min-height:40px}.ap .ob button.on{color:#FFBF00;text-shadow:0 0 12px rgba(255,191,0,.7)}
 .km{display:flex;justify-content:center;gap:18px;margin:20px 0 12px}.km svg{display:block}
 .ct{position:relative;padding-right:44px;min-height:200px}.sv{position:absolute;right:4px;top:6px;width:26px}.sv i{display:block;width:4px;height:12px;margin:0 auto 3px;background:#FFBF00;border-radius:50% 50% 45% 45%;box-shadow:0 0 10px #FFBF00}.sv u{display:block;height:130px;border:1px solid #D6A85C;margin:0 5px}
+/* Text pod vystředěnou runou nebo nadpisem je na střed (owner 2026-12-30). Vlevo zůstává, co má i nadpis vlevo: poznámka, řádky deníku, panel návodu.
+   Svíčka stojí vpravo, proto má text stejný okraj i vlevo, jinak by jeho osa ujela od osy runy. */
+.te .tx,.te .pvd{text-align:center;text-wrap:pretty}.te .sd{margin-left:auto;margin-right:auto}.te .ct{padding:0 40px}
+/* leží: svíčka nad textem, text na celou šířku */
+.lez .te .ct{padding:0;min-height:0}.lez .te .sv{position:static;display:flex;align-items:flex-end;justify-content:center;width:auto;margin:0 0 16px}.lez .te .sv u{width:170px;height:12px;margin:0}.lez .te .sv i{order:2;margin:0 0 12px -4px}
+/* Proužek jako dělítko: se slovem (měsíc, The Mirror, The Lantern, runa ve výkladu) nebo bez něj (Kolekce). Bez záře, 264 px. (W-44) */
+.jm,.fl_,.ct .nd{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:26px auto 10px;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;white-space:nowrap}.jm{margin:14px auto 2px;letter-spacing:3px}.te .ct .nd{max-width:none;margin-left:-8px}.lez .te .ct .nd{margin-left:auto}
+.jm::before,.jm::after,.fl_::before,.fl_::after,.ct .nd::before,.ct .nd::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75))}.jm::after,.fl_::after,.ct .nd::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.75))}
+.cara{display:block;width:264px;height:1px;margin:22px auto;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent)}
 .pn{margin-top:20px;border-bottom:1px solid #3a5a85;padding-bottom:8px;color:#8ba5c0;font-size:15.5px}
 /* návod z boku */
 .ta{position:absolute;inset:0;background:rgba(3,5,9,.62);z-index:6}.pa{position:absolute;top:0;bottom:0;right:0;width:86%;z-index:7;background:radial-gradient(ellipse 120% 55% at 50% 0%,rgba(46,74,112,.4) 0%,transparent 55%),#0a0c12;border-left:1px solid #D6A85C;box-shadow:-18px 0 40px rgba(0,0,0,.6);padding:14px 20px 20px;display:flex;flex-direction:column;touch-action:pan-y;user-select:none}

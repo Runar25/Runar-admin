@@ -103,12 +103,10 @@ __STYLV__
 /* deník: řádky, záložky a pilulky z appky */
 .jb{display:flex;gap:18px;align-items:center;padding-top:4px}.ap .jt{padding:12px 0 6px;font:11px Cinzel,serif;letter-spacing:1px;color:#8ba5c0;border-bottom:1px solid transparent}.ap .jt.on{color:#FFBF00;border-color:#FFBF00}.ap .jv{margin-left:auto;min-height:44px;font:11px Cinzel,serif;letter-spacing:1px;color:#8ba5c0}.ap .jv.on{color:#FFBF00}.jv .sip{width:10px;height:10px}.jv[aria-expanded=true] .sip{transform:rotate(180deg)}
 .jp{display:flex;flex-wrap:wrap;gap:6px 8px;padding:6px 0 8px}.ap .pi{padding:5px 10px;min-height:34px;border:1px solid #2E4A70;color:#8ba5c0;font:14px Literata,serif}.ap .pi.on{border-color:#FFBF00;color:#FFBF00;background:rgba(255,191,0,.08)}
-.jm,.pjm .fl_,.pjm .nd{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:14px auto 2px;font:11.5px Cinzel,serif;letter-spacing:3px;color:#FFBF00;white-space:nowrap}.pjm .fl_,.pjm .nd{margin:26px auto 10px;letter-spacing:2px}.jm::before,.jm::after,.pjm .fl_::before,.pjm .fl_::after,.pjm .nd::before,.pjm .nd::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75))}.jm::after,.pjm .fl_::after,.pjm .nd::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.75))}
 /* dnešní měsíc v deníku appky (.j-month), jen pro srovnání */
 .jm.dnes_{width:328px}.jm.dnes_::before{background:linear-gradient(to right,transparent,rgba(255,191,0,.55))}.jm.dnes_::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.55))}
 .vzor_{width:360px;max-width:100%;background:#0a0c12;outline:1px solid #2a3650;padding:6px 16px 18px;margin-bottom:22px}.vzor_ p{font:13.5px system-ui;color:#9db0c3;margin:16px 0 6px}.vzor_ .mis{position:relative;height:72px}.vzor_ .pruh{display:block;position:absolute;top:36px;left:50%;width:264px;margin-left:-132px}
 .ap .jr{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid rgba(46,74,112,.38);text-align:left}.jr:last-child{border:0}.jr u{display:flex;justify-content:space-between;text-decoration:none;font:14px Cinzel,serif;letter-spacing:1px;color:#FFBF00}.jr u em{font:11.5px Cinzel,serif;color:#8ba5c0}.jr i{display:block;margin-top:4px;font:italic 16px/1.45 Literata,serif;color:#E6E2D8}.jr i.mo{font-style:normal}
-.fl_{display:block;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;margin:22px 0 6px}
 @media(prefers-reduced-motion:reduce){.l2 .lam{animation:none!important;transform:translate(0,var(--dy)) scale(.5)}.l2.dal .lam,.l2.pru .lam{display:none}.l2 .pruh{animation:none}.l2 .hou{animation:none!important}}
 </style></head><body><svg width="0" height="0" style="position:absolute">__SYM__</svg>
 <h1>Výběr sféry, Zrcadlo, Lucerna 2 a deník</h1>
@@ -133,9 +131,12 @@ __STYLV__
 <h2>6. Zlatý proužek: všude stejný</h2>
 <p class="uv">Zrcadlo a Lucerna 2 berou proužek z jednoho místa, takže se nemůžou rozejít. Měsíc v deníku má dnes proužek delší a slabší.</p>
 <div class="vzor_"><p>Zrcadlo a Lucerna 2</p><div class="mis"><i class="pruh zar"></i></div><p>Měsíc v deníku dnes</p><div class="jm dnes_">DECEMBER</div><p>Měsíc v deníku sjednocený: stejná délka, tloušťka i jas, bez záře</p><div class="jm">DECEMBER</div></div>
-<h2>7. Kde by ještě mohl být</h2>
-<p class="uv">Pokaždé proužek se slovem uprostřed, jako měsíc v deníku.</p>
+<h2>7. Proužek jako dělítko</h2>
+<p class="uv">V deníku a ve výkladu má uprostřed slovo, v Kolekci je bez něj.</p>
 <div class="telefony" id="p7"></div>
+<h2>8. Text na střed: kam se svíčkou</h2>
+<p class="uv">Pod vystředěnou runou je na střed i text. Svíčka vpravo mu ale bere místo z obou stran.</p>
+<div class="telefony" id="p8"></div>
 <script>__STROJ__
 __VEJDI____KUS__
 var VETY=__VETY__,CT=[__BOTA__,null,__KONVICE__],MYSL=__MYSL__,POZV=__POZV__,RIM=['I','II','III'],U={ucet:2},stareV=obraz;
@@ -155,7 +156,7 @@ function denikS(s){var f=s.filtr||'',o='',me='';ZAZ.forEach(function(q){var t=f=
  var J=['','The Mirror','The Lantern'][f==='z'?1:f==='l'?2:0];
  return lista('JOURNAL')+'<div class="te"><div class="jb"><button class="jt on">ALL</button><button class="jt">READINGS</button><button class="jt">RUNE OF THE DAY</button></div><div class="jb" style="padding:0"><button class="jv'+(f?' on':'')+'" style="margin:0" data-x="vyb" aria-expanded="'+!!s.vyb+'">'+(J?J.toUpperCase():'ALL RUNES')+SIP+'</button>'+(f?'<button class="jv on" style="margin:0" data-x="filtr" data-f="" aria-label="All runes">✕</button>':'')+'</div>'
   +(s.vyb?'<div class="jp">'+[['z','The Mirror'],['l','The Lantern']].map(function(q){return '<button class="pi'+(f===q[0]?' on':'')+'" data-x="filtr" data-f="'+q[0]+'">'+q[1]+'</button>'}).join('')+['Spreads','Relationships','Work & creating'].map(function(q){return '<button class="pi">'+q+'</button>'}).join('')+'</div>':'')+o+'</div>'}
-function denikZ(s){return lista('JOURNAL',1,1)+'<div class="te"><p class="dat" style="text-align:left">30 December 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Keeping the Flame</p><p class="tx">'+CT[2].join(' ')+'</p><span class="fl_">THE MIRROR</span><p class="tx">'+MIRROR.join(' ')+'</p><span class="fl_">THE LANTERN</span><p class="tx">'+L1+'</p><p class="tx">'+L2+'</p>'+pozn(0)+'</div>'}
+function denikZ(s){return lista('JOURNAL',1,1)+'<div class="te"><p class="dat">30 December 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Keeping the Flame</p><p class="tx">'+CT[2].join(' ')+'</p><span class="fl_">THE MIRROR</span><p class="tx">'+MIRROR.join(' ')+'</p><span class="fl_">THE LANTERN</span><p class="tx">'+L1+'</p><p class="tx">'+L2+'</p>'+pozn(0)+'</div>'}
 var ZT=/<p class="tx zt"[\s\S]*?<\/p>|<div class="zt">[\s\S]*?<\/div>/;
 function pozvanka(tvar,zr){var o=zr>1?zrcadlo({zr:2,tvar:tvar||0}):'<div class="hl27 zrad">'+hladina({zr:1,tvar:tvar||0,rada:1})+'</div>';if(!ZT.test(o))throw 'text Zrcadla nenalezen';
  return o.replace(ZT,function(q){return '<div class="zamc" style="'+(q.match(/--od:[^";]*/)||[''])[0]+'"><p>'+(zr>1?'This side of the stone opens':'It opens')+' with '+POZV.tier+'.</p><button class="tnb">'+POZV.krok+'</button></div>'})}
@@ -173,6 +174,8 @@ obraz=function(s){
  if(s.misto==='ct'){var c=CT[s.i];return lista('RUNE READING',1,1)+'<div class="te">'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">'+CESTY[s.i]+'</p><div class="ct">'+svicka()+(c?'<p class="tx">'+c.join(' ')+'</p>':pruhy(7))+'</div></div>'}
  if(s.misto==='stare')return lista('JOURNAL',1,1)+'<div class="te"><p class="dat">12 November 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Taking Shape</p>'+pruhy(6)+pozn(0)+'</div>';
  if(s.misto==='lu')return lista('RUNE READING',1,1)+'<div class="te"><div data-lu class="sviti">'+kamSviti(s,9)+'</div><div class="l3t" data-kt>'+L1+'</div><div class="dole"><button class="bt" data-x="vys">HOLD THE LANTERN HIGHER</button></div></div>';
+ if(s.misto==='kolekce'){var r=R.filter(function(q){return q.n===s.runa})[0],i=R.indexOf(r),so=function(o,x){return '<span style="position:absolute;top:84px;left:calc(50% + '+x+'px);transform:translate(-50%,-50%);opacity:'+(o?.55:1)+'">'+k(R[(i+o+25)%25].n,o?52:100)+'</span>'};
+  return lista('RUNES COLLECTION',1,1)+'<div class="te"><div style="position:relative;height:172px">'+so(-1,-118)+so(1,118)+so(0,0)+'</div><p class="na">'+r.n+'</p><p class="kw">'+r.k+'</p><p class="tx">'+r.s+'</p><i class="cara"></i>'+r.t.map(function(q,j){return '<p class="'+(j===r.t.length-1?'ot':'tx')+'">'+q+'</p>'}).join('')+'</div>'}
  return stareV(s)};
 function rozsvit(z){var m=z.querySelector('.ko_');if(!m)return;m.classList.add('vy');m.querySelector('.st4').classList.add('on');var p=m.querySelector('.sp');p.style.transform='scale(1.5)';p.style.opacity=1}
 var V1=L2.split('. ')[0]+'.',V2=L2.split('. ')[1];
@@ -212,8 +215,8 @@ var SF=[['A. Jen slova (vybráno)','Vybraná sféra svítí, ostatní se ztlumí
 var LU=[telS('p3','Lucerna 2 (vybráno)','Zhoupne se už cestou nahoru, zmizí a její světlo se rozlije do zlatého proužku, stejného jako u měsíců v deníku.',{misto:'lu',ucet:2,dal:2})];
 var DE=[telS('p4','Seznam','Zkus v ALL RUNES ⌄ vybrat The Lantern: u každého čtení se ukáže jen jeho otázka.',{misto:'zaznam',sez:1}),telS('p4','Otevřené čtení','Čtení, Zrcadlo, Lucerna a poznámka pod sebou.',{misto:'zaznam'})];
 var ZC=[telS('p5','Hladina (vybráno)','Kameny jsou od začátku vidět v řadě a do vody dopadnou ve tvaru výkladu.',{misto:'pred',rada:1}),telS('p5','Rub kamene (záloha)','Kámen se otočí, na okamžik zezadu prosvitne runa a zhasne před textem.',{misto:'pred',gl:1})];
-document.getElementById('p7').classList.add('pjm');
-var PJ=[telS('p7','Otevřené čtení v deníku','Zrcadlo a Lucerna mají v deníku stejné znamení, pod kterým je člověk viděl.',{misto:'zaznam'}),telS('p7','Výklad','Jméno runy stojí v proužku nad svou částí.',{krok:'cteni',cesta:1,vyklad:true,tvar:1})];
+var PJ=[telS('p7','Otevřené čtení v deníku','Zrcadlo a Lucerna mají v deníku stejné znamení, pod kterým je člověk viděl.',{misto:'zaznam'}),telS('p7','Výklad','Jméno runy stojí v proužku nad svou částí.',{krok:'cteni',cesta:1,vyklad:true,tvar:1}),telS('p7','Kolekce','Proužek místo krátké čárky, text na střed. Celý text runy Kenaz z dnešní appky.',{misto:'kolekce',runa:'Kenaz'})];
+var SV=[telS('p8','Svíčka stojí vpravo','',{misto:'pred'}),telS('p8','Svíčka leží nad textem','',{misto:'pred'}),telS('p8','Výklad, svíčka leží','',{krok:'cteni',cesta:1,vyklad:true,tvar:1})];[1,2].forEach(function(i){SV[i].z.parentNode.classList.add('lez')});
 DE[0].na('seznam');
 (function(){var el=document.getElementById('o5'),v=0;function kr(){el.innerHTML=['Jedna runa','Norns','The Cross','Horseshoe','Yggdrasil'].map(function(n,i){return '<button data-v="'+i+'" class="'+(v===i?'on':'')+'">'+n+'</button>'}).join('')+'<button data-v="z">Přehrát znovu</button>'}
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v!=='z')v=+b.dataset.v;kr();ZC.forEach(function(a){a.s.tvar=v;a.na('zr')})};kr()})();
@@ -224,7 +227,7 @@ pocitac();
  function kr(){el.innerHTML=J.map(function(q){return '<button data-v="'+q[1]+'" class="'+(U.ucet===q[1]?'on':'')+'">'+q[0]+'</button>'}).join('')}
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;U.ucet=+b.dataset.v;kr();SF.forEach(function(a){a.na('sfery')});pocitac()};kr()})();
 document.getElementById('znovu').onclick=function(){LU.forEach(function(a){a.na('lu');setTimeout(function(){a.z.querySelector('[data-x=vys]').click()},KLID?1:500)})};
-window._n={PJ:PJ,SF:SF,LU:LU,DE:DE,ZC:ZC,U:U};
+window._n={PJ:PJ,SV:SV,SF:SF,LU:LU,DE:DE,ZC:ZC,U:U};
 </script></body></html>'''
 html = STRANKA.replace('__HLADINA__', HLADINA).replace('__KUS__', KUS).replace('__STYLV__', styl_v).replace('__STYL__', n['STYL']).replace('__STROJ__', n['STROJ']).replace('__VEJDI__', n['VEJDI'])
 for a, b in (('__VETY__', VETY), ('__BOTA__', BOTA), ('__KONVICE__', KONVICE), ('__MYSL__', MYSL), ('__POZV__', POZV)):
