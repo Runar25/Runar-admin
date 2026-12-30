@@ -720,6 +720,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 331. **Není jisté, že se emoce vůbec použije** (2026-12-30): *„uvidime jestli emoci vubec pouzijeme.“* · Jak tomu rozumíme: emoce před čtením ani po 25 runách není daná věc.
 332. **Oblast Lucerny bez textu se neukáže** (2026-12-30, odpověď na bod, že oblasti bez textů musí být schované): *„11.ano 12. ano. tohle jeste neni vyresne.“* (k bodu 11 „ano“) · Jak tomu rozumíme: dokud oblast nemá text, na obrazovce není a Lucerna 1 svítí na celý obraz.
 333. **Seznam oblastí života není vyřešený, ani jejich počet** (2026-12-30): *„tohle jeste neni vyresne. ani to kolik jich bude. bude zalezet na tom co runa nabizi. jake pohledy.“* · Jak tomu rozumíme: pět ani osm neplatí jako dané; počet se bude řídit tím, jaké pohledy runa nabízí.
+334. **Potvrzené řádky o scéně, příčině, otázce čtvrté věty a zákazy Kenaza** (2026-12-30, odpověď na otázky 158–161): *„158-161. plati.“* · Jak tomu rozumíme: tři řádky karty jednoho čtení a oddíl zákazů v hesle Kenaz platí ve znění, které mu bylo ukázáno.
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |
 |---|---|

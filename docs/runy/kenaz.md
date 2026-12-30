@@ -251,12 +251,10 @@ verbs of hands and of looking; few abstract nouns. Neither hurried nor still. Fo
 (`supabase/functions/_shared/voice_direction.ts`): `[short pause]` before the sentence where it fits, `[thoughtfully]` rather than `[warmly]`;
 never sweet. ⚠ Not tried by ear.
 
-## 11. Guardrails
+## 11. Guardrails ✅ (owner 2026-12-30, H334)
 Never: light at the end of the tunnel · let your light shine · a spark of inspiration · find your passion · follow your fire ·
-enlightenment · now everything is clear · now you know the truth. Not a heavy rune, yet no promise that seeing makes things better (M4).
-Nothing about what the reader sees, knows or now understands (T02). No sickness, sore, fever or wound (H8). No dazzling (section 4).
-Light, fire, flame or torch in at most one image per sphere (section 4.1). No dates and no lengths of time, no family history, no modern
-technology (core 4J12–4J14).
+enlightenment · now everything is clear · now you know the truth. Not a heavy rune, yet no promise that seeing makes things better.
+No sickness, sore, fever or wound. Kenaz never dazzles.
 
 ## 12. Backstage
 Forces and spheres: `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json` (seven sphere labels; three spheres since H120).

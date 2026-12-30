@@ -48,7 +48,7 @@ Skrifað á íslensku eftir að enski textinn var samþykktur, ekki þýtt. Athu
 
 ## 10. Tempo and voice 🔶
 
-## 11. Guardrails
+## 11. Guardrails ✅ (owner 2026-12-30, H334)
 
 ## 12. Backstage
 

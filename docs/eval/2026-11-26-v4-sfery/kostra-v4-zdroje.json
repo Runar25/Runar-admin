@@ -4629,6 +4629,22 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H334": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-30 v této session, odpověď na otázky 158–161 s textem řádků.",
+   "otazka": "Do these three rows and the guardrails of Kenaz hold?",
+   "vyklad": "Yes, all four hold in the wording shown.",
+   "puvod": {
+    "otisk": "94ddd7ca60cb",
+    "kde": [
+     "2026-12-30 17:39 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   },
+   "jednorazove": "potvrzení 2026-12-30: řádky stojí v kartě single (H315, H317, H318) se záznamy ano.py, zákazy v heslu Kenaz §11"
   }
  }
 }
