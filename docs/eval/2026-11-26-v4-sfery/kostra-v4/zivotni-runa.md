@@ -45,7 +45,7 @@ attempts and their reasons: [work sheet](../../2026-12-14-encyklopedie-run/zivot
 | # | open | from |
 |---|---|---|
 | 65 | **path:** the direction is a portrait and sides from the rune's meaning. Still open: the order of the sides, the pace (one step per return?) and how many sides a life rune can carry. Earlier proposals fell: three lab variants, "Descent into the rune" (H138, H139) and six weeks from Gemini | Tiwaz entry section 4; work sheet sections 2–5 |
-| 66 | **what to do with today's generated reading** of the life rune: the new form replaces it, or grows out of it | `v2/runar-character.js` (`RP_LIFE`) |
+| 66 | **what to do with today's generated reading** of the life rune: the new form replaces it, or grows out of it. Until a better version is found, today's text stays, also for V4; it should pass a check; not dealt with now (H310) | `v2/runar-character.js` (`RP_LIFE`) |
 | 67 | **does the circle know it?** In v2 it does not enter the reading and Ask knows it only when asked (D 2026-09-25 (7)); whether the Lantern knows it, nobody has decided | old skeleton 4.5 and 4.8 (git `2c1438e~1`), [v4-v2-mapa.md](../v4-v2-mapa.md) line 17 |
 | 68 | **heavy life rune:** heavy runes hold 6 of the 24 half-months in the calendar. The text must not feel like a label or like comfort (4J5); Tiwaz is a heavy rune and is the model of how it sounds | core 4J5 |
 | 69 | **name analysis** (a separate free option, D 2026-09-11 (7)) — does it belong to the life rune in V4, or stay as it is | `RUNAR_DESIGN.md` `Life Rune výklad` |

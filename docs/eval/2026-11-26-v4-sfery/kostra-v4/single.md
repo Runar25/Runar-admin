@@ -14,6 +14,8 @@
 | inputs | there will be no inputs before the reading other than emotion (H103); the "what you seek" choice was to go into Ask (H19), whether it will still exist is open (48, Lantern card) | ✅ |
 | choice of sphere | one sphere per reading, another next time; the rune shows what the person has already opened (H10, H12) | ✅ direction |
 | name of the sphere | should draw the person in: 2–4 words, a living state or action, natural English; **under it one sentence that shows both sides of the sphere**, without things from the image and without an area of life. The axis of two forces stays only with us (H124). Test T8 decides the form of the name (H37) | 🔶 proposal · direction |
+| showing the spheres | text first, graphics may be added later; on a sphere already read Premium also sees the exact date of the last draw, the kind of detail that makes Premium; whether a general text stands beside the spheres and whether "let Rúnar choose" is offered is open (H308). The owner wants to see a sentence under each sphere with both sides of it (H309) | 🔶 proposal · direction |
+| for someone else, visitor | a reading for someone else is the same as one for oneself, without a name, which is not entered in V4; a visitor without an account gets the same as today (H311) | 🔶 proposal |
 | number of spheres | a rune has as many spheres as it carries, usually three; the map of 68 spheres is the base, corrections: [`../retezec-gemini.md`](../retezec-gemini.md) section 5 (H124) | ✅ direction |
 | under the stone and under the ways | the text under the stone is the general words of the rune, today's sentences belong to the spheres (D 2026-12-29 (2)); which of M2, M5, M6 belongs to which way is a proposal, not approved. How it looks: [the V4 interface card](../../../../kostra/rozhrani-v4.md), step 2 | 🔶 not in the app |
 
@@ -55,7 +57,6 @@ The owner accepted the dramaturgy on 2026-12-03 as a correction from Gemini (H57
 | 17, 55 | **reading without a sphere** (the flow allows it): the Mirror and the Lantern are both written to a sphere. Gemini's proposal, the lab agrees: when the person does not choose a sphere, Rúnar chooses it | [`../plan-testu.md`](../plan-testu.md) T7, [`../retezec-gemini.md`](../retezec-gemini.md) section 14 |
 | — | **from fixed texts back to the model** (H238): what the model needs so that its own sentences 2–4 are as good as the fixed ones; the eleven Kenaz readings are the pattern to compare with | `SFERY_VETY` in `v2/runar-character.js` |
 | 70 | **Blank in V4:** it is in the draw (25 runes), but the card says nothing about it. The old skeleton 4.7 proposed a reading without spheres, three images (an unwritten stone, the silence before the first stroke, snow without a track) and only chips in Ask 🔶; dropped on 2026-12-03 | old skeleton 4.7 (git `2c1438e~1`), 17 above |
-| 71 | **reading for someone else** (FOR SOMEONE choice, not saved to the journal): how a V4 reading, the Mirror and the Lantern sound when the reader is not the one asking | `v2/runar-reading.js` (`_readingMode`) |
 
 ### Waiting ideas
 | no. | idea | from | how to try it |

@@ -4193,6 +4193,115 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H306": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera 2026-12-30 11:40 (přepis session ffc81eb4).",
+   "otazka": "The V4 preview calls the note of the rune of the day an evening note.",
+   "vyklad": "There is no evening note of the rune of the day: it is a note and it does not matter when it is written; the wording must not mislead.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "49338f102c01",
+    "kde": [
+     "2026-12-30 11:40 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H307": {
+   "typ": "směr",
+   "overeno": "zpráva ownera 2026-12-30 11:40 (přepis session ffc81eb4).",
+   "otazka": "How should Lantern 2 look?",
+   "vyklad": "Lantern 2 is mindfulness, so it should stand out visually.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "b03a881b2fc7",
+    "kde": [
+     "2026-12-30 11:40 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H308": {
+   "typ": "směr",
+   "overeno": "zpráva ownera 2026-12-30 11:40 (přepis session ffc81eb4).",
+   "otazka": "The choice of sphere: text or graphics, what else is offered, what Premium sees.",
+   "vyklad": "Start with text, graphics perhaps later; letting Rúnar choose may not be a good idea; Premium should have the details that make it premium, such as the exact date of a sphere already read.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "03da9ea3da96",
+    "kde": [
+     "2026-12-30 11:40 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
+  },
+  "H309": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera 2026-12-30 11:40 (přepis session ffc81eb4).",
+   "otazka": "The sentence under the name of a sphere.",
+   "vyklad": "Show how a sentence under the sphere with both sides of the sphere would look.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "56358ef6fb6d",
+    "kde": [
+     "2026-12-30 11:40 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H310": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera 2026-12-30 11:40 (přepis session ffc81eb4).",
+   "otazka": "The life rune text in V4.",
+   "vyklad": "The life rune stays as it is today until a better version is found; it should pass a check; not to be dealt with now.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "b708c10bc864",
+    "kde": [
+     "2026-12-30 11:40 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H311": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera 2026-12-30 11:40 (přepis session ffc81eb4).",
+   "otazka": "A reading for someone else, and a visitor without an account.",
+   "vyklad": "A reading for someone else is like one for oneself, without a name (the name is no longer entered in V4); a visitor gets the same as today.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "c3b7f8cceb11",
+    "kde": [
+     "2026-12-30 11:40 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H312": {
+   "typ": "směr",
+   "overeno": "zpráva ownera 2026-12-30 11:40 (přepis session ffc81eb4).",
+   "otazka": "How are the Mirror and the Lantern saved?",
+   "vyklad": "Probably the same way the thought and Ask are saved today; they are in substance their predecessors.",
+   "vaha": "direction",
+   "puvod": {
+    "otisk": "2e0519fe98ee",
+    "kde": [
+     "2026-12-30 11:40 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }

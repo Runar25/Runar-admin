@@ -8,6 +8,7 @@
 | what | rule and why | state |
 |---|---|---|
 | what it is | **a distillate of one sphere, not an image** — it describes what the rune or the sphere expresses and touches the theme of the sphere, not the image in it; like a chapter title that fits what the person is thinking about (H121) | ✅ |
+| the note | the person can write a note to the rune of the day at any time; no text calls it an evening note (H306) | 🔶 proposal |
 | in one look | **one short sentence a person carries through the day**: they read it in one breath, stop for a moment ("that is true"), recognise themselves in it, and want to know more. Something to think about for this day, not an answer (H125, H183) | ✅ |
 | model sentence | 💡 *"Generosity stops being a gift the moment it starts costing the ground you stand on."* (owner: "that is it, short and striking, many people will recognise themselves", H125). Why it works: a value everyone knows · the exact point where it turns · nothing about the reader, yet anyone finds their own case · 15 words | ✅ |
 | style | an impersonal aphorism in the third person (H121). The same strength as ✦ on the opposite side: the rune of the day pulls into the reading, ✦ is an extract from it | ✅ |

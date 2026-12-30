@@ -69,7 +69,7 @@ The machine checks that every app tab is here (`atab_*` in `v2/runar-translation
 |---|---|
 | RUNE OF THE DAY — rune text, note, rune-of-the-day journal, notifications | [rune of the day](kostra-v4/runa-dne.md) · [return](kostra-v4/navrat.md) |
 | RUNE READING — single, spreads, Ask, ✦ | [single](kostra-v4/single.md) · [spreads](kostra-v4/vyklady.md) · [✦](kostra-v4/myslenka.md) · [Mirror](kostra-v4/zrcadlo.md) · [Lantern](kostra-v4/lucerna.md) · [emotions](kostra-v4/emoce.md) |
-| RUNE READING — Blank, reading for another person (FOR SOMEONE) | [single](kostra-v4/single.md) ❓ 70, 71 |
+| RUNE READING — Blank, reading for another person (FOR SOMEONE) | [single](kostra-v4/single.md) ❓ 70 |
 | RUNE READING — voice of the reading (candle) | ❓ 72 |
 | LIFE RUNE — life rune, name analysis | [life rune](kostra-v4/zivotni-runa.md) (name analysis ❓ 69) |
 | RUNES COLLECTION — rune descriptions, rune page | [spheres and images](kostra-v4/sfery-a-obrazy.md), the row on the Runes Collection; the rune encyclopedia is On the table |
