@@ -123,6 +123,24 @@ function obrazy(hesloText) {
     .map((c) => '- ' + c[1] + ' · sphere ' + c[4] + ((c[10] || '').startsWith('✅') ? ' · tension ' + c[10].slice(1).trim() : '') + ' · ' + c[2]);
 }
 
+// ---------- rozklad pod obrazem ----------
+// 2026-12-30 (Rúnar V4, owner: „z nejakeho duvodu preskakujes … vytvaris pravidla bez kontroly“): řádek „breakdown under the image“
+// (✅ H288, „before any sentence is written“) platil od 29. 12., žádný rozklad neexistoval a balíček pisateli říkal „write without it“ —
+// každá věta k obrazu tak vznikla bez zdroje. Teď se bez schváleného rozkladu nepíše.
+// Tvar v hesle: oddíl „## 7.1 Breakdown under the image“, na obraz blok „### K61 · … ✅ (owner …)“; řádky **Says:**, **Shared by the
+// stages:** a **Gives and costs:** dostane pisatel čtení (řádek „writer inputs“), celý blok ✦, Zrcadlo a Lucerna.
+const PRO_CTENI = /^\*\*(Says|Shared by the stages|Gives and costs):\*\*/;
+function rozklady(hesloText) {
+  const o = hesloText.split(/\n(?=## )/).find((x) => /^## 7\.1 Breakdown under the image/.test(x));
+  const out = {};
+  for (const b of (o ? o.split(/\n(?=### )/).slice(1) : [])) {
+    const nadpis = b.split('\n')[0];
+    const id = (nadpis.match(/\bK\d+\b/) || [])[0];
+    if (id && /✅/.test(nadpis) && ODKAZ_OWNERA.test(nadpis)) out[id] = b.trim();
+  }
+  return out;
+}
+
 // ---------- záznam pokusů runy ----------
 // Jen samostatný soubor docs/runy/<runa>.zkouseno.md. Záloha „oddíl v hesle“ zrušena 2026-12-17, když Isa a Tiwaz přešly (V4 76dfbb6):  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
 // druhé místo pro totéž by se rozešlo (§18).  // doc-links:ok 2026-12-17 vzor cesty (<runa> = jméno runy), ne soubor
@@ -161,7 +179,7 @@ const VYNECHAT = {
         'recognising oneself', 'length', 'models', 'one place for the rules of an image'],
     },
     pravidla: ['T06', 'T07', 'T12', 'T13'],
-    zatim: ['the breakdown under the image (what the stages share, what the move gives and what it costs): no approved one exists for any image yet'],
+    zatim: [],
   },
 };
 const bunka = (r) => (r.split('|')[1] || '').trim().replace(/\*\*/g, '');
@@ -259,10 +277,21 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     // sféry (KOSTRA „entry + spheres“): Zrcadlo, obraz i čtení se píšou ke sféře — bez schválených sfér je to díra, ne volnost (měření 2026-12-16 B: neschválené sféry Isy z labu)
     if (/spheres/.test(radek.vyznam) && !e.zdroj.some((o) => /^## .*spheres?/im.test(o))) chybi.push('sféry runy ' + runa + ': heslo nemá schválený oddíl se sférami');
     casti.push('## ' + runa + ' — rune entry, approved sections\n' + e.zdroj.join('\n\n'));
+    const roz = rozklady(h);
+    const bezRozkladu = (co) => 'rozklad pod obrazem runy ' + runa + ' (heslo oddíl 7.1, ✅ H288 „before any sentence is written“): ' + co;
     if (druh === 'single' && verze === 'V4') {
-      const ob = obrazy(h);
-      if (ob.length) casti.push('## ' + runa + ' — approved images (entry section 7)\n' + ob.join('\n'));
-      else chybi.push('obraz runy ' + runa + ': heslo nemá v oddílu 7 žádný obraz se stavem ✅');
+      const vsechny = obrazy(h);
+      const ob = vsechny.filter((x) => roz[(x.match(/^- (K\d+)/) || [])[1]]);
+      if (ob.length) {
+        casti.push('## ' + runa + ' — approved images (entry section 7)\n' + ob.join('\n'));
+        casti.push('## ' + runa + ' — under the image (not part of the reading)\n' + ob.map((x) => { const id = x.match(/^- (K\d+)/)[1];
+          return '### ' + id + '\n' + roz[id].split('\n').filter((r) => PRO_CTENI.test(r)).join('\n'); }).join('\n'));
+      } else chybi.push(vsechny.length ? bezRozkladu('žádný zapnutý schválený obraz ho nemá schválený') : 'obraz runy ' + runa + ': heslo nemá v oddílu 7 žádný obraz se stavem ✅');
+    }
+    if (verze === 'V4' && ['thought', 'mirror', 'lantern'].includes(druh)) {
+      const bloky = Object.values(roz);
+      if (bloky.length) casti.push('## ' + runa + ' — under the image (not part of any text)\n' + bloky.join('\n\n'));
+      else chybi.push(bezRozkladu('žádný schválený'));
     }
     const zz = zaznam(runa, h, io);
     zz.radky.forEach((r) => zkousenoRadky.push(r));
@@ -271,7 +300,8 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
       '(`node scripts/utils/zdroje.js --check <draft>`): a sentence close to a rejected one stops the draft, and the session reads the tries of the same part\n' +
       'before the owner sees anything (H182).');
     else chybi.push('heslo ' + runa + ': záznam pokusů docs/runy/' + runa.toLowerCase() + '.zkouseno.md (H178)');
-    if (druh === 'single' && verze === 'V4' && obrazy(h).length) e.navrh = e.navrh.filter((x) => !/^7\. Images/.test(x));   // 2026-12-29: schválené obrazy výš jsou, „není zdroj“ by jim odporovalo
+    if (druh === 'single' && verze === 'V4' && obrazy(h).length) e.navrh = e.navrh.filter((x) => !/^7\. Images/.test(x));
+    if (Object.keys(roz).length) e.navrh = e.navrh.filter((x) => !/^7\.1 /.test(x));   // 2026-12-29: schválené obrazy výš jsou, „není zdroj“ by jim odporovalo
     if (e.navrh.length) neZdroj.push('docs/runy/' + runa.toLowerCase() + '.md: ' + e.navrh.join(' · '));
     e.varovani.forEach((v) => neZdroj.push(runa + ': ' + v));
   }
@@ -391,7 +421,7 @@ function test() {
     'kostra/runar.md': '# Rúnar\n## How he speaks\n| what | def | w | s |\n|---|---|---|---|\n| third person | never I | 🔒 | D 2026-12-15 (1) |\n| idea | maybe | 🔶 | lab |\n## Open and waiting\n| ❓1 | secret open question | x |\n',
     'kostra/pravidla-textu.json': JSON.stringify({ rules: [{ id: 'T01', applies_to: ['all'], rule: 'No prediction.', understanding: 'u' }, { id: 'T99', applies_to: ['life rune'], rule: 'Only life rune.', understanding: 'u' }] }),
     'docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md': '# Card V4: single\n**State:** MOVING → [lab](x)\n**Needed to write — single:** s1\n## Valid in V4\n| s1 | scene | ✅ |\n| s3 | twist | 🔶 lab |\n### Waiting ideas\n| N1 | hidden idea | x | y |\n## Gaps and open\n| 9 | gap | x |\n',
-    'docs/runy/isa.md': '# Isa\n## 1. Identity (from the code, not copied)\nrune 11\n## 2. Meaning without images ✅ (owner 2026-12-16, H174)\nM1 It stops, and stays as it was.\n| e | ROWPENDING | 🔶 lab |\n## 3. Words 🔶\nWORDPROPOSAL\n## 8. Defs ✅ (nobody)\nNOREF\n## 7. Images\n| K1 | Ice closes the well. | x | S1 | nature | ✅ H1 | o | u | l |\n| K2 | BADIMAGE melts. | x | S1 | nature | 🔶 | o | u | l |\n## 13. Already thought and tried\nKept in the record.\n',
+    'docs/runy/isa.md': '# Isa\n## 1. Identity (from the code, not copied)\nrune 11\n## 2. Meaning without images ✅ (owner 2026-12-16, H174)\nM1 It stops, and stays as it was.\n| e | ROWPENDING | 🔶 lab |\n## 3. Words 🔶\nWORDPROPOSAL\n## 8. Defs ✅ (nobody)\nNOREF\n## 7. Images\n| K1 | Ice closes the well. | x | S1 | nature | ✅ H1 | o | u | l |\n| K2 | BADIMAGE melts. | x | S1 | nature | 🔶 | o | u | l |\n## 7.1 Breakdown under the image\n### K1 · ice ✅ (owner 2026-12-20, H200)\n**Says:** SAYSLINE\n**Gives and costs:** GCLINE\n| stage | STAGETABLE |\n## 13. Already thought and tried\nKept in the record.\n',
     'docs/runy/isa.zkouseno.md': '# Record\n## Already thought and tried\n| 1 | under the ice the water may still be there | known | x |\n',  // doc-links:ok 2026-12-17 záměrně: soubor samotestu (obsah vymyšlený)
   };
   const io = (zmena) => { const s = Object.assign({}, SOUB, zmena || {}); return { cti: (p) => (p in s ? s[p] : null), kolekce: (r) => (r === 'Jera' ? 'Jera is the turning of the year.' : null) }; };
@@ -454,6 +484,12 @@ function test() {
     chk('24. karta neříká, co je potřeba → MISSING, ne tichá zelená', s3.kod === 2 && /bez kterých řádků/.test(s3.text)); }
   { const bez = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': SOUB['docs/runy/isa.md'].replace('✅ H1', '🔶') }), { cast: 'scene' });
     chk('27. jedno čtení dostane jen obrazy se stavem ✅; bez nich MISSING', /Ice closes the well/.test(b.text) && !/BADIMAGE/.test(b.text) && bez.kod === 2 && /obraz runy Isa/.test(bez.text)); }
+  { const H = SOUB['docs/runy/isa.md'];
+    const navrhovany = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': H.replace('### K1 · ice ✅ (owner 2026-12-20, H200)', '### K1 · ice 🔶') }), { cast: 'scene' });
+    const myslenka = balicek('thought', 'V4', ['Isa'], 'x', io({ 'kostra/KOSTRA.md': KOSTRA.replace('| rune of the day', '| thought | V4 | `kostra/runar.md` | entry |\n| rune of the day'),
+      'docs/runy/isa.md': H.replace('## 7.1 Breakdown', '## 7.9 Other') }));
+    chk('32. obraz bez schváleného rozkladu se nepíše: 🔶 rozklad = MISSING u čtení, žádný = MISSING u ✦', navrhovany.kod === 2 && /rozklad pod obrazem/.test(navrhovany.text) && /rozklad pod obrazem/.test(myslenka.text));
+    chk('33. pisatel čtení dostane z rozkladu Says a Gives and costs, tabulku jevišť ne', /SAYSLINE/.test(b.text) && /GCLINE/.test(b.text) && !/STAGETABLE/.test(b.text)); }
   chk('28. 🔶 řádek tabulky uvnitř schváleného oddílu hesla pisatel nedostane', /M1 It stops/.test(b.text) && !/ROWPENDING/.test(b.text));
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   const spatne = ok.filter((x) => !x[1]).length;
