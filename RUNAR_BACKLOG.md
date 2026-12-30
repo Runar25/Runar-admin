@@ -294,6 +294,8 @@ hlídal jen V2 cestu.
   *(2026-12-26: vlastní deník runy dne skončil, je v jednom seznamu se čteními, DECISIONS 2026-12-26 (4); poznámky zůstaly)*
 - [ ] **Týden u runy dne a souhrn — teď se neřeší** (owner 2026-12-08 *„dej to do backlogu. tohle teď vůbec neřešíme“*; nejdřív řekl zdarma, pak ke Gemini, že placený se mu líbí; výměny 24 a 26): člověk vidí celý týden a runu každého dne; souhrn týdne *„už to není zdarma. to se mi líbí“*. Odporuje
   staršímu „zdarma“ níž ; rozhodne se, až na to přijde čas. Jméno „týdenní zrcadlo“ nepoužívat, Zrcadlo je teď jiná věc.
+  *(CODE-web 2026-12-30)* Owner k deníku V4: *„jeslti mu z toho do budoucna nemuzeme delat jakysi guideline“*. Rozumíme tomu jako přehledu z toho,
+  co si člověk sám uložil (otázky Lucerny a jeho poznámky za čas pohromadě); nic netvrdí o něm a neradí, co má dělat (`kostra/runar.md`). Až po stavbě deníku V4.
 - ✖ *(sloučeno 2026-12-30 s položkou „Týden u runy dne a souhrn“ výš; zůstává jako její podklad)* **Souhrn týdne / měsíce z run dne** (owner 2026-11-17: *„na základě rune of the day … určitý souhrn za týden, měsíc, kde bude výklad
   z run, co byly rune of the day“*). Vzor: popis větve od CODE-tree (2026-11-14, výstupy `eval_out/vetev_popis_*.json`, owner *„správný
   směr“*, *„jde o runy, obraz není potřeba“*; builder necommitnutý). Owner 2026-11-17: nejčastější runa = základ, ostatní se k ní přidávají
