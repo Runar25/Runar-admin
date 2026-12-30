@@ -16,7 +16,7 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 |---|---|---|---|---|---|---|---|---|
 | 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 4 · 🔶 3 | ✅ 2 · 🔶 1 | ✅ 1 | ✅ 1 · 🔶 1 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 | 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | ✅ 1 | ✅ 1 · 🔶 1 | — · 🔶 2 | ✅ 3 · 🔶 1 | ✅ 1 · 🔶 2 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
-| 3 Keeping the Flame | ✅ 5 | ✅ 10 · 🔶 5 | ✅ 4 · 🔶 3 | — · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
+| 3 Keeping the Flame | ✅ 5 | ✅ 10 · 🔶 5 | ✅ 4 · 🔶 3 | — · 🔶 2 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #183 · 2026-12-22 · rune entry · Kenaz · tension 3.3e · v1 (new) · V4 · proposal — *what the only help at hand takes before it giv
 - #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur

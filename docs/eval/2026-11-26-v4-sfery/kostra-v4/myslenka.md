@@ -3,6 +3,7 @@
 **State:** STABLE — the direction holds; the principles of the spheres are written only for Kenaz (entry section 2, M1–M7, H182) and there is no test of ✦ from a principle.
 **What it is:** one sentence under the reading that the person takes away (H66). The deeper meaning of the reading without the image.
 **Before it:** single reading ([single.md](single.md)) · **after it:** in the app today Ask and the journal; in V4 the stone turns, and for Rune Seeker its back is an invitation (H327) · **counterpart:** rune of the day ([runa-dne.md](runa-dne.md)). 🔶
+**Needed to write — thought:** what it is · content · pattern — while any of them is not approved, the writer's package says MISSING and no ✦ is written. 🔶
 
 ## In the app today (from the code — written by a machine, do not edit by hand)
 <!-- kod:myslenka -->

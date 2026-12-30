@@ -1493,3 +1493,16 @@ Semeno ještě v zemi Kenaz není (N2: *ready to be looked at, not still ripenin
 **K61 `v2: on`:** pravda; stroj počítá první vlnu V4, dnešní appka losuje oba obrazy, pravidlo platí pro V4.
 
 **Zákazy Kenaza (§11):** potvrdit se vyplatí, ale ne beze změny: T02, T09–T11 a slova ohně už pisatel dostává jinudy, potvrzením by se vrátila dvojí pravidla. Navržen zkrácený oddíl (V-161).
+
+## 92. ✦ k mokrému polenu (2026-12-30)
+
+Balíček pisatele 0c9bcb2464 (karta myšlenky dostala řádek *Needed to write*). Čtyři návrhy, dva slepí čtenáři (A: patří ke čtení; B: obsah, s kontrolní schválenou větou *A thing can be small and still have hurt the whole way*, ta prošla jako druhá).
+
+| návrh | můj rozbor | čtenář A | čtenář B |
+|---|---|---|---|
+| (a) *Help can be one more thing to look after.* | nový směr (pomoc jako další práce), obraz neshrnuje, čtenář si dosadí své; riziko: kdo pomoc nabídl, může slyšet, že je na obtíž | PASS, 1. | PASS, 1. |
+| (b) *Sometimes what could help needs help first.* | rozšifruje poleno, ale opírá se o větu 2 a zní jako hříčka | PASS, 2. | PASS, 3. (hádanka) |
+| (c) *Waiting for better help costs something too.* | druhá strana napětí; *too* visí na čtení, samo je neúplné | PASS, 3. | PASS, 5. |
+| (d) *It takes some strength to be helped.* | blízko otřepanému *it takes strength to ask for help* | REWRITE (opakuje větu 4) | PASS, 4. (známé) |
+
+**Díra:** balíček pro ✦ nenese řádek karty single *who is addressed* (✦ neříká *you*); dnešní návrhy ho drží. Doplnit do `zdroje.js` po pushi CODE-tune.
