@@ -70,9 +70,9 @@ const DB = `(() => {
       await ev(DB);
     };
     const denik = async (tier) => { await ev(`__ucet('${tier}')`); await ev("showAppTab('runar'); showAppTab('journal'); 1"); await az("document.querySelector('#journal-list .j-row')"); await sleep(150); };
-    // nic v deníku nepřečnívá obrazovku do stran a žádné jméno runy ani tlačítko není uříznuté
+    // nic v deníku nepřečnívá obrazovku do stran a žádné jméno runy ani tlačítko není uříznuté (kámen runy text nemá, jen větší plochu pro prst; 2026-12-30)
     const PRETEK = `(() => { const v = [], w = document.documentElement.clientWidth; if (document.documentElement.scrollWidth > w) v.push('stránka ' + document.documentElement.scrollWidth);
-      document.querySelectorAll('#journal-content *').forEach((e) => { if (e.closest('svg') || !e.getClientRects().length) return; const r = e.getBoundingClientRect(); if (r.right > w + 1 || r.left < -1 || (e.matches('button,.coll-name') && e.scrollWidth > e.clientWidth + 1 && e.clientWidth)) v.push((e.className || e.tagName) + ' ' + Math.round(r.right)); }); return v.slice(0, 4); })()`;
+      document.querySelectorAll('#journal-content *').forEach((e) => { if (e.closest('svg') || !e.getClientRects().length) return; const r = e.getBoundingClientRect(); if (r.right > w + 1 || r.left < -1 || (e.matches('button:not(.rlbl-glyph),.coll-name') && e.scrollWidth > e.clientWidth + 1 && e.clientWidth)) v.push((e.className || e.tagName) + ' ' + Math.round(r.right)); }); return v.slice(0, 4); })()`;
     await cmd('Page.enable'); await cmd('Runtime.enable'); await sirka(360, 640, true);
     await cmd('Page.addScriptToEvaluateOnNewDocument', { source: "try{localStorage.setItem('runar_wts_seen','1');localStorage.setItem('runar_nabidka_videl','1');localStorage.setItem('runar_lang','en');}catch(e){}" });
     await nacti();
@@ -180,7 +180,7 @@ const DB = `(() => {
       rekni(d.every(Boolean) && !p.length, 'na ' + w + ' px je seznam vlevo a záznam vpravo, dokud nevybereš, tak nejnovější', JSON.stringify(d) + p.join(' · '));
     }
     await ev(`document.getElementById('journal-left').scrollTop = 900; 1`); await klik('.j-row[data-k="cr4"]'); await sleep(60);
-    rekni(await vidim('.j-row[data-k="cr4"].active') && await ev(`document.getElementById('journal-left').scrollTop > 300`) && await ev(`document.querySelector('#journal-open .j-name').textContent`) === (await ev('rnSplit(RUNES[4]).name')), 'kliknutí ukáže záznam vpravo a seznam zůstane, kde byl');
+    rekni(await vidim('.j-row[data-k="cr4"].active') && await ev(`document.getElementById('journal-left').scrollTop > 300`) && await ev(`document.querySelector('#journal-open .tema-jmeno').textContent`) === (await ev('rnSplit(RUNES[4]).name')), 'kliknutí ukáže záznam vpravo a seznam zůstane, kde byl');
     rekni(!exc.length, 'žádná chyba v konzoli', exc.map((x) => (x.exception || {}).description || x.text).join(' · ').slice(0, 300));
   } catch (e) { rekni(false, 'kontrola deníku doběhla', e.message); }
   const dialogy = poj ? poj.hotovo() : [];
