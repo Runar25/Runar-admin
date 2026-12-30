@@ -1084,7 +1084,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .j-top .jcard-date{line-height:1.6;text-transform:uppercase;}
 .j-name{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-family:'Cinzel',serif;color:var(--gold);text-transform:uppercase;}
 .j-runes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;max-width:380px;margin:2px auto 18px;color:var(--muted);}   /* šířka: devět run Yggdrasilu se láme 6 + 3 jako na telefonu, ne 8 + 1 */
-.jcard-srune{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'Cinzel',serif;letter-spacing:.6px;transition:color .35s;}
+.jcard-srune{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;font-family:'Cinzel',serif;letter-spacing:.6px;transition:color .35s;}
 .vyz-ote .jcard-srune{color:transparent;}   /* jméno vystouplé runy stojí pod ní větší */
 .jcard-srune .rune-svg{display:block;width:40px;height:auto;}
 .jcard-text{color:var(--read);line-height:var(--read-line);} .jcard-text + .jcard-text{margin-top:12px;}

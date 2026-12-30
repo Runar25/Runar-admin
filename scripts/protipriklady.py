@@ -509,6 +509,7 @@ PRIPADY = [
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-journal.js', 'replace', "svickaStop('jv'); delete _jHtml['journal-open']; }", "svickaStop('jv'); }"),   # po novém otevření záznamu nejde hlas pustit
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-journal.js', 'replace', ' && (_jStav.ote === ote || _jSiroky()); };', '; };'),   # hlas začne hrát nad seznamem
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-app.js', 'replace', "  if (typeof _cteniBezi !== 'undefined' && _cteniBezi) {", '  if (false) {'),   # jazyk se přepne uprostřed tvorby čtení
+ ('chyti', 'verify_denik.js', 'v2/runar-reader.css', 'replace', 'align-items:center;justify-content:space-between;gap:6px;', 'align-items:center;gap:6px;'),   # jména run pod výkladem zase v různé výšce
  ('nesmi', 'verify_denik.js', 'v2/runar-journal.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "  try { localStorage.setItem(WTS_KLIC, '1'); } catch (e) {}", ''),
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', '  setTimeout(maybeShowWhereToStart, 1800);', ''),

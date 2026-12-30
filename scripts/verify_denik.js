@@ -109,6 +109,10 @@ const DB = `(() => {
     await klik(`.j-row[data-k="${kl}"]`); await ev("navJdi('journal'); 1"); rekni(await vidim('#journal-list') && !await ev('_jStav.ote'), 'ťuknutí na JOURNAL v nabídce otevřený záznam zavře');
     const p2 = await ev(PRETEK); await ev("otevriZaznam('cr1'); setLang('is'); 1"); const p3 = await ev(PRETEK); await ev("setLang('en'); zavriZaznam(); 1");
     rekni(!p2.length && !p3.length, 'seznam ani otevřený výklad na 360 px nepřečnívá', p2.concat(p3).join(' · '));
+    // 2026-12-30: kameny jsou různě vysoké, jména pod nimi ale stojí v každém řádku na jedné lince (všech 25 run po pěti)
+    const linka = await ev(`(() => { const d = document.createElement('div'); d.className = 'j-runes'; d.innerHTML = RUNES.map((r) => '<span class="jcard-srune">' + runaKamenHtml(r, {}) + escapeHtml(rnSplit(r).name) + '</span>').join(''); document.getElementById('journal-content').appendChild(d);
+      const rady = {}; [...d.children].forEach((e) => { const g = document.createRange(); g.selectNode(e.lastChild); (rady[Math.round(e.getBoundingClientRect().top)] = rady[Math.round(e.getBoundingClientRect().top)] || []).push(g.getBoundingClientRect().bottom); }); const r = Object.values(rady), nej = Math.max(...r.map((x) => Math.max(...x) - Math.min(...x))); d.remove(); return [r.length, Math.round(nej * 10) / 10]; })()`);
+    rekni(linka[0] > 2 && linka[1] <= 1, 'jména run pod výkladem stojí v jedné lince', linka);
 
     poj.krok('poznámky');
     const dnes = await ev('_rodDnes()'), vcera = await ev(`_rodJ.rows.find((d) => String(d.den) < _rodDnes()).den`);
