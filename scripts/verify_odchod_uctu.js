@@ -72,9 +72,9 @@ const { spust } = require('./utils/appka_situace.js');
       const h = await s.ev('({ jazyk: _lifeRuneLang, app: lang, text: _lifeRuneText })');
       ok('(H) jazyk přepnutý během psaní životní runy: uloží se s jazykem, ve kterém vznikla', psal && h.app === 'is' && h.jazyk === 'en' && h.text === 'An English life rune.', { psal, h });
     })(),
-    ...[['cizí', [], 'off', true], ['vlastní', [{ endpoint: 'https://fcm.googleapis.com/fcm/send/zkouska' }], 'on', false]].map(async ([jm, odber, stav, zrusen]) => {
+    ...[['cizí', [], 'off', true], ['cizí, ačkoli si ho prohlížeč pamatuje jako svůj', [], 'off', true, true], ['vlastní', [{ endpoint: 'https://fcm.googleapis.com/fcm/send/zkouska' }], 'on', false]].map(async ([jm, odber, stav, zrusen, pamatuje]) => {
       const s = await situace({ ulozena: 3600, odber });
-      const f = await s.ev(`(async () => { window.__zrusen = false; const sub = { endpoint: 'https://fcm.googleapis.com/fcm/send/zkouska', toJSON: function () { return { endpoint: this.endpoint, keys: { p256dh: 'a', auth: 'b' } }; }, unsubscribe: async function () { window.__zrusen = true; } };
+      const f = await s.ev(`(async () => { window.__zrusen = false; if (${!!pamatuje}) _rodPushCi(currentUser.id); const sub = { endpoint: 'https://fcm.googleapis.com/fcm/send/zkouska', toJSON: function () { return { endpoint: this.endpoint, keys: { p256dh: 'a', auth: 'b' } }; }, unsubscribe: async function () { window.__zrusen = true; } };
         Object.defineProperty(navigator.serviceWorker, 'ready', { configurable: true, value: Promise.resolve({ pushManager: { getSubscription: async function () { return sub; } } }) });
         Object.defineProperty(Notification, 'permission', { configurable: true, get: function () { return 'granted'; } });
         await _rodPushNacti(); return { stav: _rodPush.stav, zrusen: window.__zrusen, sub: !!_rodPush.sub }; })()`);
