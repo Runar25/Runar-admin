@@ -96,3 +96,5 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-30 | https://share.gemini.google/N9523I8036sR | napětí v obrazech, jednostranné čtení, víc napětí, pojmenování, opakování čtení, kovárna; ownerova slova H299–H300, lab jádra §79 |
 | 2026-12-30 | https://share.gemini.google/BBb5a14M1wmK | čtení mokrého polena: napětí a gradace, věta 2 a 4, *you* až ve třetí větě |
 | 2026-12-30 | https://share.gemini.google/3Vww671QjIcq | zastavit scénu u volby, rozbor písku v botě, semínko a plán pro další runy, bouřka na hoře, čtvrtá věta |
+| 2026-12-30 | https://share.gemini.google/nUb6NNvl5szl | čtvrtá věta: proč ne teplo, co zastupuje oheň a uhlík, čtení proti sféře |
+| 2026-12-30 | https://share.gemini.google/TGbNKva370bS | čtvrtá věta (b) o uhlících; pravidlo o slovech ohně: jeden obraz na sféru |

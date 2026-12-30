@@ -1449,3 +1449,11 @@ Semeno ještě v zemi Kenaz není (N2: *ready to be looked at, not still ripenin
 - Gemini ownerovi radí poslat „151 platí“; to není ownerův souhlas, V-151 zůstává otevřená.
 
 **Slepý čtenář tří čtvrtých vět** (balíček 37b69a0bbc, `--check` OK): všechny PASS. Nejjasněji se ptá *What are the embers still strong enough to take on?*, ale věta 2 na ni z poloviny odpovídá. *How much can still be asked of this fire?* se snáz přenese do života; trpný rod bez tazatele. *…of the embers?* nejslabší.
+
+## 88. Čtvrtá věta (b), další vrstvy a pravidlo o slovech ohně (2026-12-30)
+
+**Volba:** (b) *What are the embers still strong enough to take on?* (H319). Owner: s *ember* měl špatný úsudek, oheň dohořívá, uhlík sedí.
+
+**Co rozvedou další vrstvy** (z karet): čtení musí stát samo (pro někoho tu končí) · ✦ = význam bez obrazu, Rune Seeker · Zrcadlo = obecná lidská situace, od Standard místo ✦ · Lucerna 1 = část života, kterou si člověk vybere (Standard) · Lucerna 2 = odstup, nerozluští nic (Premium).
+
+**Pravidlo o slovech** (H320): §4 a §11 hesla Kenaz přepsány na „nejvýš jeden obraz na sféru“, stav 🔶, čeká na ownerovo „platí“ (V-154). Zapnuté obrazy s těmi slovy: S1 K09 (torch) · S2 žádný · S3 dva, K61 (mokré poleno) a K64 (oheň na pláži) → jeden ze dvou je potřeba rozhodnout (V-155). Gemini počítal stejně.

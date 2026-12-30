@@ -4396,6 +4396,36 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H319": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Which sentence 4 of the wet log reading: (a) asked of this fire, (b) what the embers can take on.",
+   "vyklad": "Sentence 4 (b) holds for the wet log reading. A reading may stay imaged; the thought, the Mirror and the Lantern bring it closer to a life step by step.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "91adecd40877",
+    "kde": [
+     "2026-12-30 16:17 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H320": {
+   "typ": "pokyn",
+   "overeno": "zpráva ownera v této session 2026-12-30; obsah pravidla z jeho rozhovoru s Gemini shrnut.",
+   "otazka": "The Kenaz rule on the words light, fire, torch in a group of texts.",
+   "vyklad": "The meaning words of Kenaz are not everywhere: at most one image per sphere uses them.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "776ce981747c",
+    "kde": [
+     "2026-12-30 16:17 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
