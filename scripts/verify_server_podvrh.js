@@ -91,6 +91,10 @@ let audio = [], vypadek = {}, rpcChyba = {}, rpcPresto = false;   // vypadek[tab
 globalThis.__db = { storage: { from: () => ({ upload: async (c) => { audio.push(c); return { error: null }; }, createSignedUrl: async (c) => ({ data: { signedUrl: 'http://u/' + c } }) }) }, from: dotaz, rpc: async (j, p) => { if (!RPC[j]) throw new Error('falešná DB nezná funkci ' + j); if (rpcChyba[j]) { if (rpcPresto) RPC[j](p); return { data: null, error: rpcChyba[j] }; } return { data: RPC[j](p), error: null }; },
   auth: { getUser: async (t) => ({ data: { user: t === 'A' ? { id: A, email: 'a@zkouska.test' } : null }, error: null }) } };
 let solPrazdny = false, solText = null, claudeText = null, hlasStav = 200, hlasu = 0;
+// Čekání funkcí mezi pokusy (mazání nahrávky na pozadí 2–20 s) se zkrátí tisíckrát: zkouška jím stála 50 z 51 s a běží jednou na každý útok
+// (2026-12-30). Pokusů je pořád stejně a stropy, které volání ruší (abort), zůstávají v plné délce.
+const casovac = globalThis.setTimeout;
+globalThis.setTimeout = (f, ms, ...a) => casovac(f, ms >= 1000 && !/abort/.test(String(f)) ? ms / 1000 : ms, ...a);
 globalThis.fetch = async (url, o) => {
   if (String(url).includes('elevenlabs.io')) {
     if (String(url).includes('text-to-speech')) { hlasu++; return hlasStav === 200 ? new Response(JSON.stringify({ audio_base64: 'AAAA', alignment: null })) : new Response('tajny duvod dodavatele', { status: hlasStav }); }

@@ -743,7 +743,7 @@ PRIPADY = [
  ('chyti', 'verify_administrace.js', 'v2/runar-shrine.html', 'replace', "catch (e) { setSt('st-corr', 'Not saved: ' + (e.message || e) + ' — try again.', 'err'); return; }", "catch (e) { setSt('st-corr', tUI('st_saved'), 'ok'); }"),
  ('chyti', 'verify_administrace.js', 'v2/runar-shrine.html', 'replace', "const { error } = await sb.from('gift_codes').insert(rows);", "let error = null; for (let i = 0; i < rows.length && !error; i += 100) ({ error } = await sb.from('gift_codes').insert(rows.slice(i, i + 100)));"),
  ('chyti', 'verify_administrace.js', 'v2/runar-shrine.html', 'replace', "setSt('st-gc', error.code ? ", "setSt('st-gc', true ? "),
- ('chyti', 'verify_administrace.js', 'v2/runar-shrine.html', 'replace', '    if (!cast.length) break;', '    if (data.push(...cast)) break;'),
+ ('chyti', 'verify_administrace.js', 'v2/runar-shrine.html', 'replace', '    if (!cast.length) break;', '    if (data.push(...cast) || true) break;'),
  ('chyti', 'verify_administrace.js', 'v2/runar-shrine.html', 'replace', 'margin-bottom:4px;">${escapeHtml(name)}</div>', 'margin-bottom:4px;">${name}</div>'),
  ('chyti', 'verify_administrace.js', 'v2/runar-readings-admin.js', 'replace', 'var muj = ++_dotaz;', 'var muj = _dotaz;'),
  ('chyti', 'verify_administrace.js', 'v2/runar-reports-admin.js', 'replace', 'if (data.total > n)', 'if (false)'),
