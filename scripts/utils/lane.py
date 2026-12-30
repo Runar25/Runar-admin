@@ -245,7 +245,7 @@ def main(a):
         for v in var:
             print('  ⚠ ' + v)
         for c in chyby:
-            print('  ✗ ' + c)
+            print('FAIL  ' + re.sub(r'^(CODE-\w+): ', r'docs/stav/\1.md: ', c))   # cesta na začátku: podle ní commit pozná, čí vada to je
         print('lane: %s (mapa %d cest, chyb %d, varování %d)' % ('FAIL' if chyby else 'OK', len(nacti()['vlastnici']), len(chyby), len(var)))
         return 1 if chyby else 0
     if a[:1] == ['vlastnik']:

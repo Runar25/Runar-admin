@@ -106,6 +106,7 @@ if (NOSIC_VADY.length) {
   NOSIC_VADY.forEach((v) => console.log('  · ' + v));
   process.exit(1);
 }
+if (process.argv.includes('--jen-nosic')) { console.log('OK    záznamy DECISIONS mají nosiče a druh ownerovy věty'); process.exit(0); }   // před commitem (rychle_kontroly.py)
 
 // `Affected doc(s): CLAUDE.md §2 · memory/MEMORY.md · runar-config.js`
 // 2026-12-01: + json/mjs a hranice za příponou — „golden_baseline.json“ se dřív četlo jako „golden_baseline.js“ (FAIL „není v gitu“).

@@ -234,3 +234,11 @@
 - **Hranice:** motiv hlídá jen dva tahy po sobě; losování runy dne čeká na databázi nejdéle 2,5 s a při výpadku losuje ze všech run.
 - **Nosič:** motiv hlídá `scripts/verify_image_motifs.js` (smoke ㉟); losování runy dne žádný — zkoušeno jednou 2026-12-30, chyba by se ukázala jen jako opakovaná runa.
 - Affected doc(s): `docs/runy/kenaz.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`.
+
+## 2026-12-30 (8) — Vadný záznam nebo dlouhý stav zastaví commit svého autora, ne nahrávání všem
+
+- **Rozhodl:** owner 2026-12-30 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Proč:** záznam bez nosiče a stav přes 4000 B ten den dvakrát zastavily nahrávání celé fronty, pokaždé až po čtvrt hodině kontrol.
+- **Co:** forma záznamu a stav session se kontrolují už před commitem; cizí vada commit nezastaví. Slib opravy dokumentu se dál ověřuje až při nahrávání.
+- **Nosič:** `scripts/utils/rychle_kontroly.py`, útok na obě v `scripts/verify_rychle_kontroly.py` (smoke ㊆).
+- Affected doc(s): žádný.

@@ -47,10 +47,20 @@ KONTROLY = ['verify_is_kontrola_jedno_misto.js', 'verify_doc_links.js', 'verify_
             'verify_ulozeni.js',
             # 2026-12-16 (owner H172, H175): balíček zdrojů — tabulka v rozcestníku na neexistující zdroj, ✅ v hesle runy bez ownerova slova
             # nebo commitovaný návrh, jehož hlavička nesedí s balíčkem, zastaví commit
-            'verify_zdroje.js']
+            'verify_zdroje.js',
+            # 2026-12-30 (CODE-tune): záznam DECISIONS bez nosiče nebo druhu ownerovy věty a stav lane přes strop zastavily týž den push všem
+            # třem session, každý po čtvrt hodině; teď zastaví commit toho, kdo to napsal. Bez „--jen-nosic“ by kontrola chtěla i opravu docu,
+            # která je teprve v témže commitu.
+            'verify_decisions_followthrough.js --jen-nosic', 'verify_lane.py']
 # 2026-11-24 (CODE-read): „json“ před „js“ a konec slova za příponou — dřív se z „docs/kostra/pokusy.json“ spárovalo „pokusy.js“ a vada
 # ve staged .json souboru commit nezastavila (chytil útok verify_kostra.js v verify_rychle_kontroly.py).
 CESTA = re.compile(r'((?:[A-Za-z]:[\\/])?(?:[\w.@-]+[\\/])*[\w.@-]+\.(?:json|js|py|md|html|css|ts|sql|sh|toml|txt|ps1)(?![\w]))(?::\d+)?')
+
+
+def prikaz(k, koren):
+    """Položka KONTROLY („soubor“ nebo „soubor --volba“) → příkaz; .py pustí Python, jinak node."""
+    jm, *volby = k.split(' ')
+    return ([sys.executable, '-X', 'utf8'] if jm.endswith('.py') else ['node']) + [koren + '/scripts/' + jm] + volby
 
 
 def umisteni(radek):
@@ -96,9 +106,8 @@ def rozhodni(vystupy, staged):
 def spust(staged):
     beh = []
     for k in KONTROLY:
-        p = ROOT + '/scripts/' + k
-        if os.path.exists(p):
-            beh.append((k, subprocess.Popen(['node', p], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8')))
+        if os.path.exists(ROOT + '/scripts/' + k.split(' ')[0]):
+            beh.append((k, subprocess.Popen(prikaz(k, ROOT), cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8')))
     vystupy = []
     for k, pr in beh:
         try:

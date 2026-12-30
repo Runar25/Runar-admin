@@ -20,7 +20,7 @@ import hashlib, json
 def _otisk():
     h = hashlib.sha1()
     soubory = [R + '/scripts/verify_rychle_kontroly.py', R + '/scripts/utils/rychle_kontroly.py']
-    soubory += sorted(set(R + '/scripts/' + p[0] for p in PRIPADY)) + sorted(set(R + '/' + p[1] for p in PRIPADY))
+    soubory += sorted(set(R + '/scripts/' + p[0].split(' ')[0] for p in PRIPADY)) + [R + '/scripts/utils/lane.py'] + sorted(set(R + '/' + p[1] for p in PRIPADY))
     for f in soubory:
         h.update(os.path.relpath(f, R).replace('\\', '/').encode('utf-8'))   # relativně: čistá kopie pre-push má jinou absolutní cestu
         try:
@@ -61,6 +61,9 @@ PRIPADY = [
     # 2026-11-24 (CODE-read): kostra čtení — neznámý stav pokusu zastaví commit rejstříku, cizí commit ne
     # první stav v rejstříku, ať je jakýkoli (2026-12-23: přesný text přestal být jediný po zavření P23 a P24)
     ('verify_kostra.js', 'docs/kostra/pokusy.json', 'regex', r'"stav": "[^"]*"', '"stav": "hotovo"'),
+    # 2026-12-30 (CODE-tune): záznam bez nosiče a stav lane přes strop
+    ('verify_decisions_followthrough.js --jen-nosic', 'RUNAR_DECISIONS.md', 'append', '', '\n## 2099-12-30 (1) — Protipříklad\n\n- **Rozhodl:** owner 2099-12-30: *„ano“*\n'),
+    ('verify_lane.py', 'docs/stav/CODE-web.md', 'append', '', '\n' + 'x' * 4100 + '\n'),
 ]
 sys.path.insert(0, R + '/scripts/utils')
 import rychle_kontroly as rk
@@ -78,7 +81,7 @@ if g.returncode != 0:
     print('FAIL  rychlé kontroly — útok: kopii repa nejde vytvořit (' + (g.stderr or '').strip()[-150:] + ')'); sys.exit(1)
 vady = []
 try:
-    for k in set(p[0] for p in PRIPADY):                       # kontroly z kopie, kterou smoke pouští (pracovní strom / pushovaný commit)
+    for k in set(p[0].split(' ')[0] for p in PRIPADY) | {'utils/lane.py'}:                       # kontroly z kopie, kterou smoke pouští (pracovní strom / pushovaný commit)
         shutil.copy(R + '/scripts/' + k, W + '/scripts/' + k)
     for k, rel, mode, a, b in PRIPADY:
         p = W + '/' + rel
@@ -92,7 +95,7 @@ try:
         if t == s:
             vady.append(k + ' [' + rel + ']: podstrčení se neprojevilo — cílový text se změnil; uprav případ v PRIPADY'); continue
         io.open(p, 'w', encoding='utf-8', newline='').write(t)
-        v = subprocess.run(['node', W + '/scripts/' + k], cwd=W, capture_output=True, text=True, encoding='utf-8', env=dict(os.environ, RUNAR_ROOT=W), timeout=120)
+        v = subprocess.run(rk.prikaz(k, W), cwd=W, capture_output=True, text=True, encoding='utf-8', env=dict(os.environ, RUNAR_ROOT=W), timeout=120)
         out = (v.stdout or '') + (v.stderr or '')
         subprocess.run(['git', '-C', W, 'checkout', '-q', '--', rel])
         if v.returncode == 0:
