@@ -227,9 +227,7 @@
 ## 2026-12-30 (14) — Pisatel nedostává vypnuté obrazy ani nepotvrzené stíny; karta rozhraní má čidlo
 
 - **Rozhodl:** CODE-v4 (technické); k čidlu owner 2026-12-30 (hodnocení, výtka): *„jak je mozne ze tyhle podstatne veci mines a nezkontrolujes to?“*
-- **Balíček pisatele:** bez obrazů `v2: off` a bez řádků schváleného oddílu hesla končících 🔶.
-- **§8.4 hesla:** řádek s ✅ i ownerovým ❌ bez citace schválených vět do seznamu nepouští nic; `stav_runy.js --over` selže.
-- **Karta rozhraní:** `verify_kostra_v4.js --cidlo` hlásí změnu od posledního srovnání (`--srovnano`); commit nezastaví.
+- **Co:** pisatel bez obrazů `v2: off` a bez řádků končících 🔶; §8.4 nebere řádek s ✅ i ❌ bez citace; `verify_kostra_v4.js --cidlo` hlásí změnu karty rozhraní.
 - **Nosič:** `scripts/utils/zdroje.js --test` (30, 31), `scripts/utils/stav_runy.js --test` (9b, 9c), `scripts/verify_kostra_v4.js --test` (rozhraní).
 - Affected doc(s): `docs/eval/2026-12-19-jadro-cteni/README.md` §95.
 
@@ -245,8 +243,7 @@
 ## 2026-12-30 (16) — Bez schváleného rozkladu pod obrazem se k obrazu nepíše
 
 - **Rozhodl:** CODE-v4 (technické: prosazení ✅ řádku „breakdown under the image“, H288); podnět owner 2026-12-30 (pochybnost): *„vytvaris pravidla bez kontroly“*.
-- **Proč:** řádek platil, žádný rozklad nevznikl a balíček pisateli říkal „write without it“.
-- **Co:** čtení V4 bere jen obraz se schváleným rozkladem v hesle (oddíl 7.1); ✦, Zrcadlo a Lucerna bez rozkladu hlásí MISSING.
+- **Proč a co:** řádek platil, rozklad nevznikl a balíček říkal „write without it“; čtení V4 teď bere jen obraz se schváleným rozkladem v hesle (oddíl 7.1); ✦, Zrcadlo a Lucerna bez rozkladu hlásí MISSING.
 - **Nosič:** `scripts/utils/zdroje.js` (testy 32, 33) a `scripts/verify_zdroje.js`.
 - Affected doc(s): `docs/runy/kenaz.md` §7.1 · `docs/eval/2026-12-19-jadro-cteni/README.md` §96.
 
