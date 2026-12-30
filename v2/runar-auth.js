@@ -49,9 +49,9 @@ async function confirmDeleteAccount() {
     const data = await res.json();
     if (!res.ok || !data.success) throw new Error(data.error || 'Unknown error');
 
-    // Success — sign out locally and reload
-    await sb.auth.signOut();
-    localStorage.clear();
+    // Smazáno: odhlášení účtu, který server už odhlásil, smí selhat nebo viset, člověku se smazání nesmí ohlásit jako nezdar (2026-12-30)
+    try { await Promise.race([sb.auth.signOut(), new Promise(function (r) { setTimeout(r, 4000); })]); } catch (e) {}
+    try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
     nactiZnovu();
 
   } catch (e) {

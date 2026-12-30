@@ -103,13 +103,13 @@ function _rodPaint() {
 // 2026-11-18 „zatím jen pro admina na vyzkoušení. svislá svíčka jako přehrávač“): nota v pravém okraji textu, pod ní svislá svíčka
 // (runar-svicka.js, týž přehrávač jako papír návodu); nahrávka se dělá až na ťuknutí na notu (_rodHlasNapoj).
 var _rodText = { runa: null, text: '', lang: '' };
-function _rodUkaz(runa, text, jazyk) {
+function _rodUkaz(runa, text, jazyk, den) {   // den = kterému dni text patří (nic = dnešku)
   var r = RUNES.find(function (x) { return x.n === runa; });
   if (!r || !text) return;
   var odst = String(text).split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
   var hlas = _rodAdmin();
   if (typeof _SVICKY !== 'undefined' && _SVICKY.rdv) svickaStop('rdv');
-  _rodText = { runa: r, text: odst.join('\n\n'), lang: jazyk || lang, ui: lang };
+  _rodText = { runa: r, text: odst.join('\n\n'), lang: jazyk || lang, ui: lang, den: den || _rodDnes() };
   document.getElementById('rod-result').innerHTML =
     '<div class="runa-tema">' + runaTemaHtml(r) + '</div>'
     + '<div id="rod-cteni" class="hlas-svisle"' + (hlas ? ' data-voice="1"' : '') + '>'
@@ -119,7 +119,7 @@ function _rodUkaz(runa, text, jazyk) {
     + (hlas ? '<button type="button" class="tree-tester-btn" onclick="rodZnovu()">' + escapeHtml(t('rod_reset')) + '</button>' : '');
   if (hlas) _rodHlasNapoj();
   _rodMa = true;
-  _rodZnam(true);
+  if (_rodText.den === _rodDnes()) _rodZnam(true);   // taženo před půlnocí, odpověď po ní: dnešek zůstává volný
   _rodNaStav('text');
 }
 function _rodHlasNapoj() {
@@ -172,10 +172,12 @@ function _rodJazykZnam() {
   return typeof profileLoaded === 'undefined' || profileLoaded;
 }
 function rodPoProfilu() {
-  if (_rodMa && _rodText.runa && _rodText.ui !== lang) _rodUkaz(_rodText.runa.n, _rodText.text, _rodText.lang);   // jméno a popisky kolem textu
+  if (_rodMa && _rodText.runa && _rodText.ui !== lang) _rodUkaz(_rodText.runa.n, _rodText.text, _rodText.lang, _rodText.den);   // jméno a popisky kolem textu
   _rodPushKresli(); _rodJazyk();
 }
 async function _rodJazyk() {
+  // Po půlnoci je na obrazovce ještě včerejší runa: server by žádost vzal jako dnešní tah a člověk by o svou dnešní runu přišel (2026-12-30).
+  if (_rodText.den !== _rodDnes()) return;
   if (!_rodMa || !_rodText.runa || !_rodText.lang || _rodText.lang === lang || _rodJazykBezi || !_rodSmi() || !_rodJazykZnam()) return;
   _rodJazykBezi = true;
   var L = lang, r = _rodText.runa, uid = currentUser.id;
@@ -257,7 +259,7 @@ var _rodBezi = false;
 async function _rodCti(r) {
   if (_rodBezi) return;
   _rodBezi = true;
-  var uid = currentUser && currentUser.id, L = lang;   // čí a v jakém jazyce runa vznikla (2026-12-29)
+  var uid = currentUser && currentUser.id, L = lang, den = _rodDnes();   // čí, v jakém jazyce a pro který den runa vznikla (2026-12-29)
   var jiny = function () { return !currentUser || currentUser.id !== uid; };   // odhlášení nebo jiný účet během čekání: text mu nepatří
   try {   // celé uvnitř try: výjimka kdekoli níž nesmí nechat _rodBezi zamčené (pak by runa dne do obnovení stránky nereagovala)
   document.getElementById('rod-state').innerHTML = '<div class="runa-tema">' + runaTemaHtml(r) + '</div>' + _cekaniHtml();   // komponenta čekání jako u čtení (hlášení 64005ae3; runar-utils.js)
@@ -272,7 +274,7 @@ async function _rodCti(r) {
     if (res.error || !res.text) { _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic')); return; }
     // Server mohl vrátit dnešní text z jiného zařízení — pak platí jeho runa, ne ta, kterou člověk právě zvolil.
     _rodZnovu = false;
-    _rodUkaz(res.rune || r.n, res.text, L); _rodJazyk();   // jazyk přepnutý během čekání: táž runa v něm; kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
+    _rodUkaz(res.rune || r.n, res.text, L, den); _rodJazyk();   // jazyk přepnutý během čekání: táž runa v něm; kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
   } catch (e) {
     console.error('rune day:', e && e.message);
     if (!jiny()) _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic'));   // obrazovka nesmí zůstat viset na čekání

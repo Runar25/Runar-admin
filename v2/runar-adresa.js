@@ -5,6 +5,18 @@
 // na ně vedou staré odkazy, ikony na ploše a web z nich bere písma a styly; stránku appky ale otevřít nemá. GitHub Pages neumí přesměrovat
 // na serveru, proto to dělá první skript každé stránky (reader, nápověda, zásady, shrine).
 // Samostatný soubor, ne runar-config.js: z configu se skládá i serverová část čtení (scripts/build_prompt_skladani.js) a načítá ho web.
+// Prohlížeč, který ukládat nedovolí (zablokované cookies), hází chybu už při sáhnutí na localStorage: appka se zasekla na úvodní obrazovce
+// (2026-12-30). Dostane úložiště v paměti; funguje vše, jen přihlášení, jazyk a písmo vydrží do zavření. Tady, protože je to první skript stránky.
+['localStorage', 'sessionStorage'].forEach(function (jm) {
+  try { window[jm].getItem('x'); return; } catch (e) {}
+  var d = {}, je = function (k) { return Object.prototype.hasOwnProperty.call(d, k); };
+  var pamet = {
+    getItem: function (k) { return je(String(k)) ? d[String(k)] : null; }, setItem: function (k, v) { d[String(k)] = String(v); },
+    removeItem: function (k) { delete d[String(k)]; }, clear: function () { d = {}; }, key: function (i) { return Object.keys(d)[i] || null; },
+    get length() { return Object.keys(d).length; }
+  };
+  try { Object.defineProperty(window, jm, { configurable: true, value: pamet }); } catch (e) {}
+});
 (function () {
   var STARA = 'runar25.github.io', CESTA = '/Runar-admin/v2/', NOVA = 'https://app.therunekeeper.com/';
   var l = window.location;

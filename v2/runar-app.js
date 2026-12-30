@@ -433,7 +433,7 @@ function setLang(l) {
 // „mluvit znovu“: odmítl, appka zůstala v původním jazyce a po dalším otevření byla v tom, který odmítl.
 function _nastavJazyk(l) {
   lang = l; applyLangToggle(l);
-  localStorage.setItem('runar_lang', l);
+  try { localStorage.setItem('runar_lang', l); } catch (e) {}   // plné úložiště: jazyk platí i tak, k účtu se uloží níž (2026-12-30)
   _ulozJazykUctu(l);
 }
 function applyLangToggle(l) {
@@ -459,7 +459,7 @@ function _ulozJazykUctu(l, jenMeta) {
 function setGender(g) {
   if (g !== 'kk' && g !== 'kvk' && g !== 'hk') g = 'hk';
   userGender = g;
-  localStorage.setItem('runar_gender', g);
+  try { localStorage.setItem('runar_gender', g); } catch (e) {}
   if (currentUser) sb.from('user_profiles').update({ address_gender: g }).eq('id', currentUser.id).then(r => {
     if (!r || !r.error) return;
     console.error('persist gender failed:', r.error.message);

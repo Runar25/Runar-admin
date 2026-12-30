@@ -21,7 +21,7 @@ const HLIDAC = `window.__tl = function () { var e = document.getElementById('rod
   const otevri = async (s) => { await s.ev('window.__stara = 1; 1'); await s.c('Page.reload', {}); await s.az('!window.__stara && startHotov && currentUser && profileLoaded && priznakyNacteny', 15000); };
   const situ = async (db) => { const s = await situace({ ulozena: 3600, profil: { lang: 'en' }, odpoved: (u, m) => {
     if (/rest.v1.rune_day/.test(u) && m === 'GET') return db.dole ? { kod: 503, telo: { message: 'x' } } : { telo: db.radek ? [db.radek] : [] };
-    if (/claude-proxy/.test(u) && m === 'POST') { db.radek = RADEK; return { telo: { text: RADEK.text, rune: RADEK.rune } }; } return null; } });
+    if (/claude-proxy/.test(u) && m === 'POST') { db.zadosti = (db.zadosti || 0) + 1; db.radek = RADEK; return { telo: { text: RADEK.text, rune: RADEK.rune } }; } return null; } });
     await s.c('Page.addScriptToEvaluateOnNewDocument', { source: HLIDAC }); await otevri(s); return s; };
 
   const tah = async () => {
@@ -44,6 +44,10 @@ const HLIDAC = `window.__tl = function () { var e = document.getElementById('rod
     ok('další den se tlačítko vrátí samo, i když je appka celou dobu na očích', await s.az('__tl()', 4000));
     await s.ev(`_rodUkaz('Fehu', 'Text of the day.', 'en'); showAppTab('runeday'); window._rodDnes = function () { return '2099-01-03'; }; 1`); await sleep(700);
     ok('kdo o půlnoci čte svou runu, tomu text nezmizí', await s.ev(`_rodStav === 'text' && !!document.getElementById('rod-result').getClientRects().length`));
+    db.zadosti = 0; await s.ev(`setLang('is'); 1`); await sleep(900); await s.ev(`setLang('en'); showAppTab('runar'); 1`);   // server by žádost o jiný jazyk vzal jako dnešní tah
+    ok('jazyk přepnutý po půlnoci nad včerejší runou nevytáhne tu dnešní', !db.zadosti && await s.az('__tl()', 4000), db.zadosti);
+    await s.ev(`_rodZnam(false); _rodUkaz('Fehu', 'Text of the day.', 'en', '2099-01-02'); showAppTab('runar'); 1`);   // tah před půlnocí, odpověď po ní
+    ok('odpověď, která přišla až po půlnoci, nevezme dnešní tah', await s.ev(`_rodTazeno !== _rodKlic()`) && await s.az('__tl()', 4000));
   };
   const jinde = async () => {
     const db = { radek: RADEK, dole: false }, s = await situ(db);

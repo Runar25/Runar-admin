@@ -10,7 +10,8 @@
 // hláškou · (M) ohlédnutí nepřepíše poznámku z jiného zařízení a rozepsaný text přežije nové načtení · (N) hlášení: text přežije zavření a druhé
 // klepnutí nic nepošle · (O) upozornění patří tomu, kdo je zapnul, a zaniklý odběr se obnoví · (P) ťuknuté upozornění běžící appku nenačte znovu ·
 // (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px ·
-// (U) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum.
+// (U) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum ·
+// (V) prohlížeč, který ukládat nedovolí, i plné úložiště: appka nastartuje, jazyk i oslovení jdou přepnout.
 // Neumí: skutečné upozornění a gesto zpět na telefonu.
 //   node scripts/verify_neztratit.js
 'use strict';
@@ -122,6 +123,17 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
         && t2.stav.formular && t2.rekl && t2.plati === '5/5' && t2.pole === '20' && vDb === 5
         && !t3.formular && t3.nabidka && t3.runa.indexOf(t1.nova) >= 0 && vDb2 === '20/9' && poslano === '20/9'
         && t4.text && !t4.stav.formular && !t4.stav.odkaz, { t1, t2, vDb, t3, vDb2, poslano, t4 });
+    }),
+    pust.bind(null, '(V)', async () => {
+      const zkus = async (skript, ulozena) => {
+        const s = await situace({ ulozena, profil: { lang: 'en' } }); await s.c('Page.addScriptToEvaluateOnNewDocument', { source: skript });
+        await s.ev('window.__stara = 1; location.reload(); 1'); const start = await s.az(`!window.__stara && startHotov && !document.documentElement.classList.contains('uvod')`, 10000);
+        return Object.assign({ start: !!start }, await s.ev(`(async () => { var o = {}; try { setLang('is'); o.is = lang; setLang('en'); o.en = lang; setGender('kvk'); o.rod = userGender; showAppTab('collection'); o.zalozka = activeAppTab; } catch (e) { o.chyba = e.message; } return o; })()`));
+      };
+      const zakaz = `['localStorage', 'sessionStorage'].forEach(function (j) { Object.defineProperty(window, j, { configurable: true, get: function () { throw new DOMException('denied', 'SecurityError'); } }); });`;
+      const plno = `Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); };`;
+      const a = await zkus(zakaz, 0), c = await zkus(plno, 3600), dobre = (o) => o.start && o.is === 'is' && o.en === 'en' && o.rod === 'kvk' && o.zalozka === 'collection' && !o.chyba;
+      ok('(V) bez povoleného ukládání i s plným úložištěm appka nastartuje a jazyk i oslovení jdou přepnout', dobre(a) && dobre(c), { a, c });
     }),
     pust.bind(null, '(I) (J)', async () => {
       const nahr = ['Fehu', 'Uruz', 'Thurisaz'].map((r) => ({ rune_name: r, lang: 'en', version: 1, text: 'Text of ' + r, audio_url: '/audio/ritual_en.mp3?r=' + r, ready: true }));

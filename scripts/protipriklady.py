@@ -806,12 +806,16 @@ PRIPADY = [
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '#rod-cteni .tree-reading-text:last-child{padding-bottom:0;}', ''),   # mezera pod odstavcem natáhne svíčku pod poslední řádek
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'height:var(--svicka,min(230px,calc(100% - 46px)))', 'height:230px'),   # pevná výška svíčky
  ('chyti', 'verify_svicka.js', 'v2/runar-app.js', 'replace', "  k.style.setProperty('--svicka', Math.max(0, Math.min(230, min - 46)) + 'px');", ''),   # svíčka návodu s každou stránkou jiná
+ ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', '  if (_rodText.den !== _rodDnes()) return;', ''),   # jazyk po půlnoci spotřebuje dnešní tah
+ ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', '  if (_rodText.den === _rodDnes()) _rodZnam(true);', '  _rodZnam(true);'),   # odpověď po půlnoci = dnes taženo
  ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', 'SH = Math.max(STOP + 66, 34 * r.height / r.width);', 'SH = 34 * r.height / r.width;'),   # přetečení u velmi krátkého textu
  # 2026-12-30 (DECISIONS 2026-12-30 (10)): co člověk zadal, mu zůstane a selhání se řekne
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  if (_datumUlozeno) return true;', '  return true;'),   # datum se neuloží před textem
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  var rune = _lifeRuneHotova() || (hasDob', '  var rune = (hasDob'),   # účet s textem bez data
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "readerUser.d = drivD; readerUser.m = drivM; readerUser.y = drivY; showToast(t('err_save_failed')); return; }", "showToast(t('err_save_failed')); }"),   # neuložené datum pustí dál
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "readerUser.d = drivD; readerUser.m = drivM; readerUser.y = drivY; showToast", "showToast"),   # neuložená změna přepíše platné datum
+ ('chyti', 'verify_neztratit.js', 'v2/runar-adresa.js', 'replace', "  try { Object.defineProperty(window, jm,", "  try { Object.defineProperty({}, jm,"),   # zakázané ukládání zastaví start
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "  try { localStorage.setItem('runar_lang', l); } catch (e) {}", "  localStorage.setItem('runar_lang', l);"),   # plné úložiště shodí jazyk
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "  _datumMenim = true;", ""),   # odkaz na změnu data nic neudělá
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', 'if (chyba) { showToast(chyba); updateTreeTab(); }', 'if (chyba) { showToast(chyba); }'),   # selhání bez tlačítka
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', 'if (_novyUcet() && tady && tady !== vDb)', 'if (false)'),   # výchozí oslovení přebije volbu
