@@ -74,6 +74,18 @@ const RUNA = (id, rezim, kolik) => ({ id, rune_name: rezim, rune_glyph: '✦', l
       const f = await s.beh(`var a = document.getElementById('cap-a'), H = '#s9-yggdrasil-lbl', k = document.querySelectorAll(H + ' .rlbl-glyph'); k[2].click(); var pred = vyznamOtevreny();
         Object.defineProperty(a, 'duration', { get: function () { return 90; }, configurable: true }); Object.defineProperty(a, 'paused', { get: function () { return false; }, configurable: true }); _vtKrok(); var zaHlasu = vyznamOtevreny(); k[4].click(); return { pred: pred, zaHlasu: zaHlasu, po: vyznamOtevreny() };`);
       ok('(F) hlas výkladu význam zavře a ťuknutí za hlasu ho neotevře', f.pred && !f.zaHlasu && !f.po, f);
+      // (H) tvar výkladu drží nahoře, jen když hlas opravdu hraje (owner 2026-12-30, T-46); po hlasu čtený řádek neuskočí
+      const h = await s.beh(`var a = document.getElementById('cap-a'), H = document.getElementById('s9-yggdrasil-lbl'), hraje = false; Object.defineProperty(a, 'paused', { get: function () { return !hraje; }, configurable: true });
+        Object.defineProperty(a, 'currentTime', { get: function () { return 30; }, set: function () {}, configurable: true }); document.querySelectorAll('.rseg').forEach(function (x) { x.textContent = new Array(12).join(x.textContent + ' '); });
+        var lista = document.querySelector('#s9-yggdrasil-lbl').style.top, kde = async function (y) { window.scrollTo(0, y); await spi(250); return Math.round(H.getBoundingClientRect().top); }, strop = parseFloat(getComputedStyle(H).top);
+        _vtKonec(); _vtNapoj(a); await spi(200); var klid = await kde(900), podklad = getComputedStyle(H).backgroundColor;
+        hraje = true; a.dispatchEvent(new Event('play')); await spi(900); var zaHlasu = Math.round(H.getBoundingClientRect().top), bg = getComputedStyle(H).backgroundColor;
+        hraje = false; a.dispatchEvent(new Event('pause')); await spi(250); var pauza = Math.round(H.getBoundingClientRect().top);
+        hraje = true; a.dispatchEvent(new Event('play')); await spi(900); var zas = Math.round(H.getBoundingClientRect().top);
+        var s = document.querySelectorAll('#s9-yggdrasil-lbl ~ * .rseg, .rseg')[5], y0 = s.getBoundingClientRect().top, vyska = H.offsetHeight; hraje = false; a.dispatchEvent(new Event('pause')); a.dispatchEvent(new Event('ended')); var hned = s.getBoundingClientRect().top - y0; await spi(500);
+        return { strop: strop, klid: klid, zaHlasu: zaHlasu, pauza: pauza, zas: zas, bezPodkladu: podklad === 'rgba(0, 0, 0, 0)', podkladHlas: bg !== 'rgba(0, 0, 0, 0)', narostl: H.offsetHeight - vyska, hned: Math.round(hned * 10) / 10, potom: Math.round((s.getBoundingClientRect().top - y0) * 10) / 10, sviti: document.querySelectorAll('.rseg.on').length };`);
+      ok('(H) tvar výkladu drží nahoře, jen když hlas hraje; pauza ho pustí a po hlasu text neuskočí', !h.EXC && h.klid < 0 && h.bezPodkladu && Math.abs(h.zaHlasu - h.strop) <= 1 && h.podkladHlas && h.pauza < 0 && Math.abs(h.zas - h.strop) <= 1
+        && h.narostl > 40 && Math.abs(h.hned) <= 2 && Math.abs(h.potom) <= 2 && !h.sviti, h);
     }),
     pust('(C) (D) (G)', async () => {
       const s = await nova(390, false), UMI = `localStorage.removeItem('runar_rune_tapped'); document.body.classList.remove('knows-rune');`;

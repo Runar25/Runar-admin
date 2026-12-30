@@ -141,11 +141,11 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     rekni(await vidim('#reader-output') && await vidim('#nav-back'), 'u hotového čtení je ‹ BACK');
     const poz = await ev(`(async () => {
       const bg = (e) => getComputedStyle(e).backgroundColor, nic = 'rgba(0, 0, 0, 0)', l = document.getElementById('single-layer1'), v = document.createElement('div');
-      v.innerHTML = '<div style="height:900px"></div><div class="vt-lepi" style="top:60px">x</div><div style="height:2400px"></div>'; document.body.appendChild(v);
+      v.innerHTML = '<div style="height:900px"></div><div class="vt-lepi vt-bezi" style="top:60px">x</div><div style="height:2400px"></div>'; document.body.appendChild(v);
       const h = v.children[1], y0 = scrollY, na = async (y) => { scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); return bg(h); }, y = h.getBoundingClientRect().top + scrollY;
       const o = { cteni: bg(l) === nic, okraj: getComputedStyle(l).paddingLeft, klid: await na(y - 300) === nic, drzi: await na(y + 500) !== nic, zpet: await na(y - 300) === nic };
       v.remove(); scrollTo(0, y0); return o; })()`);
-    rekni(poz.cteni && poz.okraj === '0px' && poz.klid && poz.drzi && poz.zpet, 'čtení nemá vlastní podklad ani vnitřní okraj, tvar výkladu ho má, jen dokud je přilepený', JSON.stringify(poz));
+    rekni(poz.cteni && poz.okraj === '0px' && poz.klid && poz.drzi && poz.zpet, 'čtení nemá vlastní podklad ani vnitřní okraj, tvar výkladu ho má, jen dokud je za hlasu přilepený', JSON.stringify(poz));
     // význam runy po ťuknutí (scéna, ‹ BACK, původ životní runy) hlídá od 2026-12-30 verify_vyznam_runy.js
     await klik('#nav-back'); await klid();
     rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), '‹ BACK z hotového čtení vede na formulář');

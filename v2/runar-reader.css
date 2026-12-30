@@ -1273,7 +1273,9 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
    .s5-cross, Norny v řadě). Za hlasu (.vt-hraje, _vtKrok v runar-reading.js) se hlavička přilepí pod horní lištu (top z JS) a tvar
    se zmenší; svítí kámen čtené části (.seg-active), pod tvarem její místo (.vt-misto), text se zlatí (.rseg.on). */
 .vt-lepi.vt-drzi{background:var(--bg);box-shadow:0 -8px 0 var(--bg);}   /* stín zakryje škvíru pod lištou, kudy prokukoval text */
-.vt-lepi{position:sticky;z-index:30;padding:6px 0 4px;transition:padding .3s ease;}
+.vt-lepi{padding:6px 0 4px;transition:padding .3s ease;}
+.vt-lepi.vt-bezi{position:sticky;z-index:30;}   /* jen když hlas hraje (owner 2026-12-30, T-46) */
+.vt-hned,.vt-hned .vt,.vt-hned .vt-p{transition:none;}
 /* --vt-r = výška řádku. Kámen je vyšší než širší (poměr 1,25–1,45); s řádkem vysokým jako sloupec se kameny pod sebou o 5–8 px překrývaly
    (hlášení 76737b42, 2026-12-29). */
 .vt{--vt-c:40px;--vt-m:9px;--vt-r:calc(var(--vt-c) * 1.42);display:grid;justify-content:center;place-items:center;gap:var(--vt-m);margin:4px auto 6px;transition:gap .3s ease;}

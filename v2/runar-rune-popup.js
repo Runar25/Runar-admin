@@ -141,11 +141,12 @@
   function toggleSeg(g) {
     var idx = g.getAttribute('data-seg');
     if (idx === null) return;
-    var alreadyOn = false;
-    document.querySelectorAll('.rseg[data-seg="' + idx + '"].on').forEach(function () { alreadyOn = true; });
+    // jen části, které jsou vidět: ve stránce zůstávají i skrytá starší čtení a jejich svit by první ťuknutí v novém čtení obrátil (2026-12-30)
+    var casti = [].filter.call(document.querySelectorAll('.rseg[data-seg="' + idx + '"]'), function (s) { return s.getClientRects().length; });
+    var alreadyOn = casti.some(function (s) { return s.classList.contains('on'); });
     clearSeg();
     if (!alreadyOn) {
-      document.querySelectorAll('.rseg[data-seg="' + idx + '"]').forEach(function (s) { s.classList.add('on'); });
+      casti.forEach(function (s) { s.classList.add('on'); });
       g.classList.add('seg-active');
     }
   }

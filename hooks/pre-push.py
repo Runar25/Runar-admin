@@ -325,6 +325,18 @@ def commity_v_pushi():
     a = ['log', '--format=%h %an: %s'] + ([rozsah] if isinstance(rozsah, str) else list(rozsah))
     return [l[:110] for l in git(*a).stdout.splitlines() if l.strip()]
 
+def cizi_kod():
+    """Změny kódu od víc autorů v jednom pushi: kdo pushuje, projde i cizí (owner 2026-12-30 „pred zapisem zkontroluj, ze to jina session
+    udelala spravne. pokud je neco off, tak opravis“). Jen řekne, nic nezastavuje."""
+    if not zaklad:
+        return
+    r = [l for l in git('log', '--format=%h %an: %s', zaklad + '..' + cil, '--', 'v2', 'supabase/functions', 'web', 'hooks').stdout.splitlines() if l.strip()]
+    if len({l.split(' ', 1)[1].split(':')[0] for l in r}) < 2:
+        return
+    print('[pre-push] V pushi je kód od víc session — cizí změny projdi, co je vedle, oprav a řekni to autorovi (owner 2026-12-30):')
+    for l in r[:12]:
+        print('  ' + l[:110])
+
 def verze_appky():
     """Kdy půjdou změny appky z tohohle pushe ven (2026-12-27, owner T-28): jednou denně ve 20:00 z GitHubu, vážná chyba hned. Jen řekne,
     nic nezastavuje. VELKA_DAVKA: běžný den mívá 3–5 verzí, 2026-12-26 jich bylo 11 a to už owner nechce („at toho zase neni extremne moc“)."""
@@ -424,6 +436,7 @@ try:
         print('[pre-push] „co přibylo“ se měří proti ' + zaklad[:7] + ' (co už má server)')
     _rc, VADY = smoke_s_logem(PY + [os.path.join(tmp, 'smoke.py')], tmp, env)
     ok = _rc == 0
+    cizi_kod()
     print('[pre-push] soubory zapomenuté mimo git (sdílený strom)…')
     for s in NAD_SDILENYM:
         try:
@@ -447,7 +460,7 @@ if not ok:
         print('  ' + v)
     _c = commity_v_pushi()
     if _c:
-        print('\n[pre-push] V pushi jsou tyto commity (sdílená větev nese i cizí) — spadlo-li to na commitu jiné lane, napiš jí a neopravuj za ni:')
+        print('\n[pre-push] V pushi jsou tyto commity (sdílená větev nese i cizí) — spadlo-li to na commitu jiné lane, oprav to a řekni jí to (owner 2026-12-30):')
         for l in _c[:15]:
             print('  ' + l)
     print('\n[pre-push] ZABLOKOVÁNO — smoke neprošel. Oprav to, nebo `git push --no-verify`.')

@@ -1630,3 +1630,68 @@
 - **Nosič:** `scripts/utils/sedmz.js`, jeho `--test` ve smoke ㊊ shodí každý skript, který by heslo dal do příkazu.
 - Affected doc(s): `RUNAR_BACKLOG.md` (položka uzavřena), `docs/stav/CODE-web.md`.
 
+## 2026-12-28 (1) — Když hlídač nestihne odpovědět nebo spadne, session se to dozví; spadlý hlídač placeného API skripty nepustí
+
+- **Rozhodl:** owner 2026-12-28 (pokyn): *„obvjevili jsme spoustu der a chtel bcyh aby jsi se koukal po dalsi a opravil je“*, *„pokračuj v hledání dalších děr a oprav je“*.
+- **Proč:** za 14 dní hook 294× nestihl limit a 11× skončil chybou; krok pokaždé proběhl bez kontroly a zapsané to bylo jen v přepisu. Dělo se to při nedostatku paměti; od restartu 2026-12-28 00:37 ani jednou.
+- **Co:** další ownerova zpráva přinese session počet a seznam kroků bez kontroly. Pád hlídače API znamenal „pusť dál“, teď zastaví příkazy, které umějí volat ven. Archiv rozhodnutí odsune i záznamy mladší 7 dní, když se soubor nevejde pod strop.
+- **Hranice:** vypršení hlídače API Claude Code dál pustí (zastavit to neumí), session se to jen dozví. Kroky podagentů se nehlásí.
+- **Nosič:** `hooks/claude/_bez_kontroly.py`, 5 případů ve `scripts/verify_hooky_claude.py`, útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/pravidla.md` (§30) — v tomtéž commitu.
+
+## 2026-12-28 (2) — Samotesty, které nikdo nepouštěl, běží při každém odeslání; selhaná záloha konverzací pošle e-mail
+
+- **Rozhodl:** owner 2026-12-28 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Proč:** samotesty zálohy konverzací, mazání osobních údajů, hesla databáze a další existovaly, ale nic je nespouštělo. Selhaná záloha konverzací zůstala jen v logu na počítači (zatím neselhala ani jednou).
+- **Co:** kontrola si nespouštěné samotesty najde sama a pustí je (32, všechny prošly). Záloha konverzací hlásí výsledek do `ops_events` (`talks_backup`), hlídání provozu se ozve po selhání nebo po 50 h ticha.
+- **Hranice:** úloha, která se neozvala ještě nikdy, se nehlásí jako chyba, jen „no run yet“ v ranním souhrnu.
+- **Nosič:** `scripts/verify_samotesty.py` (smoke ㊥), registr BEHY v `supabase/functions/_shared/ops_souhrn.ts`, útok v `scripts/protipriklady.py`.
+- Affected doc(s): žádný.
+
+## 2026-12-28 (3) — Supabase Pro už teď, tři měsíce z kreditu 75 $
+
+- **Rozhodl:** owner 2026-12-28 (rozhodnutí, W-21): *„ano, využijeme nabídku supabase.“* Mění načasování z 2026-10-15 (2) („dokud se neprodává“), plán sám ne.
+- **Co:** kredit se uplatní do 2026-12-31 pro organizaci Agndofa, pak Pro. Strop útraty zůstane zapnutý, výkon se přepne na Micro (v ceně). Testovací projekt je v jiné organizaci a zůstává zdarma.
+- **Proč:** nabídka končí 31. 12. a na později ji schovat nejde. Hned přinese denní zálohy mimo ownerův počítač a appku, která se po přetažení přenosu nezastaví (odklad na Free vypršel).
+- **Hranice:** kredit platí 93 dní od uplatnění a čtvrtá platba (kolem 2027-03-28) jde z karty → v půlce března 2027 rozhodnout, jestli Pro zůstane. Podmínky kódu známe jen z e-mailu. Noční záloha běží dál.
+- **Nosič:** připomínka v `docs/stav/CODE-web.md`; zálohy u Supabase ukáže `supabase backups list`.
+- Affected doc(s): `RUNAR_BACKLOG.md` (plán infrastruktury, krok 2), `docs/stav/CODE-web.md`; `RUNAR_PRICING.md` až po přepnutí.
+
+## 2026-12-28 (4) — Klíč nebo heslo do veřejného repa nejde commitnout; hlídání provozu a večerní nahrání appky mají vlastního hlídače
+
+- **Rozhodl:** owner 2026-12-28 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Nález:** v historii veřejného repa je od 2026-05-09 (`index.html`, 90206f3) tajný klíč Supabase. Neplatí: projekt má jediný tajný klíč, založený 2026-11-01, a je jiný. Kdy přesně starý skončil, z CLI zjistit nejde. Prověrka z 2026-10-10 tenhle tvar nehledala, prověrka z 2026-12-22 četla jen současné soubory.
+- **Co:** commit s klíčem (11 tvarů) nebo s hodnotou z `~/.claude/runar-*.txt` se zastaví, hodnota se nevypíše. Noční záloha ověří, že odešel ranní souhrn ops-watch; když ne, řekne to hook každé session (e-mail v tu chvíli nemusí chodit). Zmizelé nebo vyměněné heslo záloh zálohu zastaví nahlas, dřív si potichu vyrobila nové a staré archivy by nikdo neotevřel. Noční porovnání nasazení pozná i appku starší než verze z posledních 20:00.
+- **Hranice:** klíč rozdělený na kusy nebo v binárním souboru kontrola nepozná. Historie se nepřepisuje, mrtvý klíč nikomu neškodí.
+- **Nosič:** `scripts/verify_tajemstvi.js` (`hooks/pre-commit.py`, smoke), `hlidkaZije` a `heslo` ve `scripts/utils/zaloha_db.js`, `appka_vada` ve `scripts/utils/nasazene_vs_repo.py`, `hooks/claude/_bez_kontroly.py`; útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/eval/2026-12-22-bezpecnost/README.md`.
+
+## 2026-12-28 (5) — Útoky na kontroly běží souběžně, výsledky se neztrácejí a vadný push je nepouští
+
+- **Rozhodl:** owner 2026-12-28 (pokyn): *„optimalizace celeho systemu je vice nez zadana!“*
+- **Proč:** dva běhy naráz si přepisovaly seznam hotových útoků (21 zmizelo); další odeslání je zkoušelo znovu po jednom, asi čtvrt hodiny, a drželo frontu všem. Dělal to i push, který už měl jinou kontrolu červenou.
+- **Co:** výsledky se k seznamu přidávají pod zámkem; víc než 5 útoků běží po dávkách ve 4 kopiích naráz, útok bez výsledku je chyba. Když ve smoke už něco selhalo, útoky počkají na opravený běh.
+- **Prohlížeče:** útoky puštěné mimo smoke jdou taky frontou (nejvýš dva naráz). Předtím ji obcházely a dopoledne po nich zbylo přes 40 profilů, které ESET zamkl; po opravě 455 útoků a žádný nový.
+- **Hranice:** žádný útok se nevynechal, jen odložil; push s červenou kontrolou neprojde ani tak.
+- **Nosič:** `scripts/protipriklady.py` (`--test-cache` pouští `scripts/verify_samotesty.py`), `smoke.py`.
+- Affected doc(s): žádný.
+
+## 2026-12-28 (6) — Deník: runa se vybírá slovy, pero pryč, poznámka má jeden řádek; svíčka v Kolekci svisle
+
+- **Rozhodl:** owner 2026-12-28 (hlášení z appky, rozhodnutí): ff8a031d, 83f03805, 875277ca, 2d17a6ed, d9c50090. Podobu výběru zvolil CODE-tune.
+- **Co:** místo prázdného kamene je pod přepínačem řádek ALL RUNES ⌄; po výběru ukazuje kámen, jméno runy, oblast a křížek na zrušení. Vybraná runa se zvětší a rozzáří jako při tahu, ostatní ztmavnou. Čára s perem u nadpisu měsíce zmizela. Obě pole u runy dne začínají jedním řádkem a rostou s textem. Hlas v Kolekci má svislou svíčku vedle textu jako runa dne.
+- **Proč:** prázdný kámen vypadal jako runa Blank a neříkal, co dělá. Mění výběr kamenem z 2026-12-26 (4) a ležatou svíčku Kolekce z 2026-10-29 (3).
+- **Hranice:** naležato zůstává svíčka ve čtení a v otevřeném záznamu deníku (otázka T-34).
+- **Nosič:** `scripts/verify_denik.js`, `scripts/verify_zpet.js`, `scripts/verify_citelnost.js`; svíčku runy dne i Kolekce skládá jedna funkce `svickaSvisleHtml` (`v2/runar-svicka.js`).
+- Affected doc(s): `docs/projekt-mapa.md`, `docs/nahledy/2026-12-26-denik/README.md`.
+
+## 2026-12-28 (7) — Kolekce: runa vystoupí z mřížky a vrátí se; poznámku jde psát i ke čtení
+
+- **Rozhodl:** owner 2026-12-28 (rozhodnutí): *„kolekce 3. nejlepsi!“* (T-36) a *„10. chtel jsem ke cteni.“* (T-35).
+- **Kolekce:** na telefonu se ťuknutá runa rozzáří, vyletí na místo velkého kamene a text se rozsvítí (0,66 s). ‹ BACK ji vrátí do mřížky k runě, u které člověk skončil, a ta krátce zasvítí; je-li mimo obrazovku, mřížka se k ní posune. Obrazovka se přepíná hned jako dřív, let je jen kresba nad ní a ťuknutí ho utne. Při omezeném pohybu a na počítači (mřížka i popis vedle sebe) bez letu.
+- **Poznámka:** otevřené čtení v deníku má táž dvě pole jako runa dne (co zůstalo, od druhého dne i ohlédnutí). Vlastní věta je pak v seznamu místo věty ze čtení. Zapisuje se jen to, co databáze potvrdí; když nic nezapíše, text v poli zůstane.
+- **Díra nalezená cestou:** `readings` měla plošné právo zápisu pro přihlášené i nepřihlášené a držela ji jen chybějící řádková pravidla. Samotné přidání pravidla by člověku dovolilo přepsat text i cenu svého čtení (ověřeno na zkušební databázi). SQL proto práva napřed odebere a vrátí jen dva sloupce poznámek.
+- **Hranice:** dokud owner SQL nepustí, deník se načte bez poznámek a pole u čtení se neukážou.
+- **Nosič:** `scripts/verify_zpet.js`, `scripts/verify_denik.js`, `scripts/verify_write_surface.js`, útoky v `scripts/protipriklady.py`; SQL `sql/2026-12-28_poznamka_ke_cteni.sql`.
+- Affected doc(s): `RUNAR_PRIVACY.md`, `v2/runar-privacy.html`, `RUNAR_BACKLOG.md`.
+

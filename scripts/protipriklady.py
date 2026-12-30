@@ -783,6 +783,11 @@ PRIPADY = [
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.lze-cist ~ #btn-speak{position:sticky;', '.lze-cist ~ #btn-speak{'),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.layer1{margin-bottom:16px;}', '.layer1{background:#0a0e18;margin-bottom:16px;}'),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-drzi{', '.vt-lepi{'),
+ # 2026-12-30 (CODE-tune, T-46): tvar výkladu nahoře jen za hlasu, text po hlasu neuskočí, ťuknutí nesvítí ve skrytém čtení
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-bezi{position:sticky;', '.vt-lepi{position:sticky;'),
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reading.js', 'replace', "_vtBezi(!a.paused);", "_vtBezi(true);"),
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reading.js', 'replace', 'window.scrollBy(0, l.offsetHeight - v0);', ''),
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-rune-popup.js', 'replace', 'function (s) { return s.getClientRects().length; }', 'function (s) { return true; }'),
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-utils.js', 'replace', 'p.hidden = !o;', ''),   # původ životní runy se neotevře
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'box-shadow:0 calc(14px + env(safe-area-inset-bottom)) 0 var(--bg),0 -8px 0 var(--bg);', ''),
  # 2026-12-27: hlas se zase převádí přes fetch(), který ostrá adresa zakazuje — v každé ze tří cest

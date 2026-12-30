@@ -14,5 +14,6 @@ Tvrzení jiné session (handoff, kritika, rozbor GPT / Gemini, i ownerův materi
 - Napřed „jak to je teď“ (změřit současný stav), teprve pak „šlo by to jinak“; doporučení nese měření ve stejné zprávě.
 - „Nemám přístup / nejde to“ je tvrzení stejné váhy — vyzkoušej ho teď, ne podle vzpomínky.
 - Původ piš přesně: „owner řekl“ jen z ownerova chatu, jinak „Cowork / CODE-read tvrdí“; shoda dvou session na 🔒/📜 není důkaz — jeden pas proti vnějšímu zdroji.
+- Owner 2026-12-30: než zapíšeš nebo nahraješ, zkontroluj, že to jiná session udělala správně; co je vedle, oprav sám a řekni jí to (cizí soubor: `RUNAR_VLASTNIK_OK` s důvodem). Význam textů a jeho rozhodnutí neměň, to je otázka.
 - Handoff nese „psáno proti commitu <hash>“; bez něj srovnej jeho předpoklady s HEAD sám.
 Doklady a historie: docs/archive/pamet-doklady/verify-agent-claims-about-code.md

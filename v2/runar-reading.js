@@ -341,6 +341,7 @@ function _vtKrok() {
   if (!a || !_vtRezim() || !a.duration || !isFinite(a.duration)) return;
   var lbl = document.getElementById(_hdr.lblId);
   if (lbl && !lbl.classList.contains('vt-hraje')) { if (lbl.querySelector('.vyz-ote')) vyznamZavri(); lbl.classList.add('vt-hraje'); }
+  _vtBezi(!a.paused);
   if (a.paused) return;
   var z = _vtZacatky(), f = a.currentTime / a.duration, i = -1;
   for (var k = 0; k < z.length; k++) if (f >= z[k]) i = k;
@@ -350,14 +351,32 @@ function _vtKrok() {
 }
 function _vtKonec() {
   _vtAkt = -1;
-  document.querySelectorAll('.vt-lepi.vt-hraje').forEach(function (l) { l.classList.remove('vt-hraje'); });
+  _vtBezi(false);
+  document.querySelectorAll('.vt-lepi.vt-hraje').forEach(_vtNarust);
   if (_vtRezim()) _vtUkaz(-1, false);
+}
+// Tvar výkladu drží nahoře, jen když hlas opravdu hraje (owner 2026-12-30, T-46: bez hlasu bral u devíti run půl obrazovky). Pauza ho pustí.
+function _vtBezi(ano) {
+  var lbl = _hdr && document.getElementById(_hdr.lblId);
+  document.querySelectorAll('.vt-lepi').forEach(function (l) { l.classList.toggle('vt-bezi', ano && l === lbl); });
+  _vtDrzi();
+}
+// Po hlasu se tvar vrátí na plnou velikost. Je-li nad obrazovkou, povyrostl by a text pod ním by uskočil (Safari si místo v textu samo nedrží):
+// zvětší se naráz a stránka se posune o totéž.
+function _vtNarust(l) {
+  var pryc = l.getBoundingClientRect().bottom < (parseFloat(getComputedStyle(l).top) || 0), k = document.documentElement;
+  if (!pryc) { l.classList.remove('vt-hraje'); return; }
+  var v0 = l.offsetHeight, misto = l.querySelector('.vt-misto');
+  k.style.overflowAnchor = 'none'; l.classList.add('vt-hned'); l.classList.remove('vt-hraje'); if (misto) misto.textContent = '';
+  window.scrollBy(0, l.offsetHeight - v0);
+  setTimeout(function () { l.classList.remove('vt-hned'); k.style.overflowAnchor = ''; }, 60);
 }
 function _vtNapoj(a) {
   if (!a || a._vtNapojeno) return;
   a._vtNapojeno = true;
   a.addEventListener('timeupdate', _vtKrok);
   a.addEventListener('play', _vtKrok);
+  a.addEventListener('pause', _vtKrok);
   a.addEventListener('ended', _vtKonec);
   a.addEventListener('emptied', _vtKonec);
 }
@@ -367,7 +386,7 @@ function _vtLepi(el) { el.style.top = 'var(--pod-listou, 76px)'; }
 function _vtDrzi() {
   document.querySelectorAll('.vt-lepi').forEach(function (l) {
     var r = l.getBoundingClientRect();
-    if (r.height) l.classList.toggle('vt-drzi', r.top <= (parseFloat(getComputedStyle(l).top) || 0) + 1);
+    if (r.height) l.classList.toggle('vt-drzi', l.classList.contains('vt-bezi') && r.top <= (parseFloat(getComputedStyle(l).top) || 0) + 1);
   });
 }
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('scroll', _vtDrzi, { passive: true });
@@ -406,7 +425,7 @@ function _paintReadingHeader() {
     ? '<div class="runa-tema runa-tema-m">' + runaTemaHtml(_hdr.runes[0]) + '</div>' + (tvar ? '<p class="rlbl-tvar">' + escapeHtml(tvar) + '</p>' : '') + _castLineHtml(_hdr.cast)
     : _vtHtml(runy) + _castLineHtml(_hdr.cast);
   el.classList.toggle('vt-lepi', !_hdr.single && !!_vtRezim());   // varianta D (2026-12-19): tvar výkladu přilepený při hlasu
-  el.classList.remove('vt-hraje');
+  el.classList.remove('vt-hraje', 'vt-bezi', 'vt-drzi');
   if (!_hdr.single) _vtLepi(el);
   el.classList.remove('pulsing');
   if (!_hdr.single && l1) l1.textContent = t('layer1_lbl');

@@ -32,6 +32,7 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 | chosen rune | it grows, the others darken; HEAR RÚNAR SPEAK stays at the edge of the screen | ✅ | D 2026-12-27 (11) · `2026-12-27-hlaseni` |
 | tap on a rune for its meaning | one scene everywhere the rune is the topic (reading, spread, Life Rune, Rune of the Day, open journal entry): the stone steps out and grows, its words stand beside it, never taller than the stone; in a spread the others fade and name and place stand under it. A second tap, ‹ BACK or the phone's back closes it. While the voice of a spread plays, a tap moves the voice instead | ✅ | D 2026-12-30 (5), (6) |
 | sign that a rune can be tapped | light passes over the stone and one line stands under the name, both only until the first tap anywhere; no "?" | ✅ | D 2026-12-30 (5), (6) |
+| shape of the spread above the text | stays at the top of the screen, smaller, only while the voice plays; without the voice and in a pause it scrolls away with the text | ✅ | owner 2026-12-30 (T-46) · D 2026-12-30 (9) |
 | Collection, opening | the stone lights up, flies to its place and returns to the grid on ‹ BACK | ✅ | D 2026-12-28 (7) |
 | Collection, open rune | neighbours stand beside the chosen stone and turn under the finger; the meanings are always visible | ✅ | D 2026-12-27 (5), (7) · `2026-12-27-stojan` |
 
