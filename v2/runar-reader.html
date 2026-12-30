@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="runar-reader.css">
   <link rel="stylesheet" href="runar-runakort.css">
 <!-- ÚVODNÍ OBRAZOVKA (2026-12-25 obrázek Rúnara; 2026-12-25 „Rúnar mluví“, owner T-22 + T-23, lab docs/eval/2026-12-25-start-appky/):
-     fotka → THE RUNE KEEPER po slovech → RÚNAR vcelku → věta u hlavy po slovech → věta pod ním po slovech s horní lištou.
+     fotka → THE RUNE KEEPER po slovech → RÚNAR vcelku → věta u hlavy po slovech → věta pod ním po slovech s horní lištou → RUNE OF THE DAY (jen dokud dnes není taženo).
      Celé po zavření appky; po obnovení stránky klidně a krátce (sessionStorage), ale když účet ještě není, mluví i tam. Ťuknutí = všechno hned.
      Lišta a vše pod ní čeká na účet (_appkaHotova), nejvýš 6 s; po 9 s se odkryje i bez skriptů. Skripty jsou proto na konci stránky:
      v hlavičce by Rúnara zdržely. Vzhled = html.uvod v runar-reader.css. -->
@@ -94,7 +94,7 @@
       m.e.querySelectorAll('.u-slovo').forEach(function (s) { s.replaceWith(s.textContent); });
       m.e.normalize();
     });
-    h.classList.remove('uvod', 'u-foto', 'u-jmeno', 'u-zbytek', 'u-hned');
+    h.classList.remove('uvod', 'u-foto', 'u-jmeno', 'u-zbytek', 'u-runa', 'u-hned');
   }
   window.addEventListener('pointerdown', function () { if (konec || hned) return; hned = true; h.classList.add('u-hned'); if (budik) budik(); });
   document.addEventListener('DOMContentLoaded', async function () {
@@ -110,7 +110,9 @@
     mluv('hero-quote', 75); await cekej(mluv('hero-quote-m', 75) + (klid ? 150 : 250));
     await az(hotova, UCET_MAX);
     h.classList.add('u-zbytek');
-    await cekej(mluv('ui-sub', 70, 850) + (klid ? 450 : 700));
+    await cekej(mluv('ui-sub', 70, 850) + (klid ? 100 : 250));
+    h.classList.add('u-runa');
+    await cekej(klid ? 450 : 700);
     pryc();
   });
   setTimeout(pryc, MAX);
@@ -346,7 +348,11 @@
     <div class="hero-text-col">
       <div class="hero-eyebrow hero-desk-only" id="hero-eyebrow">THE RUNE KEEPER</div>
       <h1 class="hero-title hero-desk-only" id="ui-title">Rúnar</h1>
-      <!-- runa dne tu od 2026-12-30 není: má jen svou obrazovku (owner „mela byt jen v tabu denni runa“; dřív 2026-12-27 „chci ho zpet“) -->
+      <!-- Runa dne: tlačítko je tu jen do vytažení, pak až další den (owner 2026-12-30 „než si uživatel nechá runu dne vyložit a pak má zmizet
+           do druhého dne“). Řídí _rodTlacitko (runar-runa-dne.js). Na mobilu je sloupec hned pod portrétem, takže stojí pod RÚNAR i tam. -->
+      <div class="rod" id="rod" hidden>
+        <button type="button" class="btn-full" id="rod-btn" onclick="rodOtevri()">RUNE OF THE DAY</button>
+      </div>
       <p class="hero-sub" id="ui-sub">Draw a rune. Hear the old tongue speak.</p>
       <!-- 2026-10-09 (KUKY): pozdrav pod Rúnarem pryč — „Good to see you again…“ stojí v horní liště (#topbar-greeting) -->
       <!-- text jen z UI_TEXT.hero_quote (updateUIText); 2026-10-09 natvrdo zapsaná kopie pryč (§20) -->

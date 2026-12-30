@@ -480,7 +480,12 @@ PRIPADY = [
  ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "_updateReadingForm(); _pokynyVeCteni(); }", "_updateReadingForm(); _pokynyVeCteni(); _resetReadingTab(); }"),   # návrat smaže čtení
  ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "  if (!el || !el.getClientRects().length) return;", "  if (!el) return;"),   # dopsané čtení posune obrazovku, na které člověk je
  ('chyti', 'verify_pohyb.js', 'v2/runar-app.js', 'replace', "    lista.classList.add('zdravi');", ""),   # islandský pozdrav se na 360 px neukáže
- ('chyti', 'verify_pohyb.js', 'v2/runar-reader.html', 'replace', '      <p class="hero-sub" id="ui-sub">', '      <button type="button" class="btn-full" onclick="rodOtevri()">X</button><p class="hero-sub" id="ui-sub">'),   # runa dne zase u Rúnara (owner 2026-12-30 „jen v tabu denni runa“)
+ ('chyti', 'verify_pohyb.js', 'v2/runar-runa-dne.js', 'replace', "_rodVid('rod', _rodTazeno !== klic);", "_rodVid('rod', true);"),   # tlačítko runy dne visí i po vytažení (owner 2026-12-30)
+ ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "_rodVid('rod', _rodTazeno !== klic);", "_rodVid('rod', true);"),   # visí i po vytažení (owner 2026-12-30)
+ ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "setInterval(_rodHlidejDen, 30000);", ""),   # další den se nevrátí v appce, která je celou dobu na očích
+ ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "localStorage.setItem('runar_rod_den', _rodTazeno);", ";"),   # po znovuotevření bez signálu zase visí
+ ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "el.style.visibility = _rodVi === klic ? '' : 'hidden';", ""),   # taženo jinde: tlačítko problikne
+ ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "if (_rodVi !== klic && _rodKlic() === klic) { _rodVi = klic; _rodTlacitko(); }", ""),   # databáze neodpoví a tlačítko se neukáže nikdy
  ('chyti', 'verify_sw_shell.js', 'v2/manifest.json', 'replace', '"sizes": "336x336"', '"sizes": "448x448"'),   # na startu zase zmenšený Rúnar (owner 2026-12-30)
  ('chyti', 'verify_pohyb.js', 'v2/runar-runa-dne.js', 'replace', "document.addEventListener('visibilitychange',", "void ('visibilitychange',"),   # po půlnoci platí včerejší „už taženo“
  ('chyti', 'verify_pohyb.js', 'v2/runar-runa-dne.js', 'replace', "  if (s === 'tah') mrizkaVejdi('rod-grid');", "  if (s === 'tah') void 0;"),   # tah se na starší iPhone nevejde

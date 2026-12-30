@@ -11,7 +11,7 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 |---|---|---|---|
 | six screens | Rúnar, Rune Reading, Rune of the Day, Life Rune, Runes Collection, Journal; in a circle without an end, moved sideways by a finger, on a computer by ‹ › | ✅ | D 2026-12-26 (2) · `2026-12-26-pohyb-do-stran` |
 | arrow and menu | the row under the top bar holds the name of the screen with a small arrow; it opens the menu of five screens. To Rúnar leads the sideways move and the word RÚNAR in the bar. On a computer the menu can be pinned | ✅ | D 2026-12-26 (2) |
-| Rune of the Day | lives only on its own screen; Rúnar's screen has no button for it. The menu, the sideways move and a notification lead there | ✅ | D 2026-12-30 (12) |
+| Rune of the Day | has its own screen. The button on Rúnar's screen leads there only until the day's rune is drawn; then it is gone and returns the next day. The menu, the sideways move and a notification lead there always | ✅ | D 2026-12-30 (12) |
 | start on Android | the icon on the home screen is Rúnar; while the app opens, the golden ᚱ on the dark background | ✅ | D 2026-12-30 (12) |
 | ‹ BACK | in the same row on the left, on every deeper screen, visible while scrolling; the phone's own back does the same and never closes the app; over an open window, the menu or a report it closes that first, on every screen | ✅ | D 2026-12-26 (7), 2026-12-27 (1), (2) |
 | a reading stays | leaving the screen erases neither a started nor a finished reading; a new one begins with START OVER | ✅ | D 2026-12-26 (2), (5) |

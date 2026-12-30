@@ -258,7 +258,7 @@ function handleAuthBtn() {
 // Odhlášení platí na tomhle zařízení vždy (2026-12-29). Knihovna po hodině bez obnovené relace a bez signálu vrátí jen chybu, relaci nechá
 // uloženou a událost SIGNED_OUT nepošle: tlačítko neudělalo nic a člověk zůstal přihlášený. Upozornění na runu dne se napřed odpojí od účtu.
 async function _odhlas() {
-  try { localStorage.removeItem('runar_gender'); sessionStorage.removeItem('runar_rozepsane'); } catch (e) {}   // oslovení a rozepsané poznámky patří účtu
+  try { localStorage.removeItem('runar_gender'); localStorage.removeItem('runar_rod_den'); sessionStorage.removeItem('runar_rozepsane'); } catch (e) {}   // oslovení, vytažená runa dne a rozepsané poznámky patří účtu
   userGender = 'hk';
   if (typeof _rodPushOdhlas === 'function') await _rodPushOdhlas();
   // knihovna zkouší obnovit relaci až 30 s; déle než 4 s se nečeká

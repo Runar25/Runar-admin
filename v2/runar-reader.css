@@ -36,16 +36,18 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
     radial-gradient(ellipse 35% 30% at 5% 55%,rgba(125,88,56,0.06) 0%,transparent 50%);}
 
 /* ── ÚVODNÍ OBRAZOVKA (2026-12-25, „Rúnar mluví“ 2026-12-25) ── pořadí řídí skript v hlavičce runar-reader.html: u-foto → u-jmeno → věty po
-   slovech (.u-mluvi, .u-slovo) → u-zbytek (lišta a appka). Nic se nesmí posunout, proto jen opacity a transform, ne display. */
-.uvod body>*:not(.hero):not(.topbar),.uvod .topbar-inner,.uvod .hero-down,.uvod .hero-title,.uvod .hero-portrait-wrap{transition:opacity .5s ease;}
+   slovech (.u-mluvi, .u-slovo) → u-zbytek (lišta a appka) → u-runa. Nic se nesmí posunout, proto jen opacity a transform, ne display. */
+.uvod body>*:not(.hero):not(.topbar),.uvod .topbar-inner,.uvod .hero-down,.uvod .hero-title,.uvod .hero-portrait-wrap,.uvod .hero .rod{transition:opacity .5s ease;}
 .uvod:not(.u-zbytek) body>*:not(.hero):not(.topbar),.uvod:not(.u-zbytek) .topbar-inner,.uvod:not(.u-zbytek) .hero-down{opacity:0!important;pointer-events:none;}
 .uvod .hero-eyebrow:not(.u-mluvi),.uvod .hero-quote:not(.u-mluvi),.uvod .hero-sub:not(.u-mluvi),.uvod:not(.u-jmeno) .hero-title,.uvod:not(.u-foto) .hero-portrait-wrap{opacity:0;}
 .uvod.u-foto .hero-portrait-wrap{animation:uFoto 1s cubic-bezier(.3,.1,.3,1) both;}
+.uvod .hero .rod{opacity:0;pointer-events:none;transform:scale(.86);}
+.uvod.u-runa .hero .rod{opacity:1;pointer-events:auto;transform:none;transition:opacity .4s ease,transform .6s cubic-bezier(.2,.9,.3,1);}
 .u-slovo{animation:uSlovo .5s ease both;}
 .uvod.u-hned .u-slovo,.uvod.u-hned .hero-portrait-wrap{animation-duration:.01s!important;animation-delay:0s!important;}
 @keyframes uFoto{0%{opacity:0;filter:brightness(.15);transform:scale(1.05);}35%{opacity:1;filter:brightness(.4);}100%{opacity:1;filter:none;transform:none;}}
 @keyframes uSlovo{0%{opacity:0;color:#FFD060;text-shadow:0 0 12px rgba(255,191,0,.9);}55%{opacity:1;color:#FFE6A0;text-shadow:0 0 10px rgba(255,191,0,.6);}100%{opacity:1;}}
-@media (prefers-reduced-motion:reduce){.uvod.u-foto .hero-portrait-wrap,.u-slovo{animation:none;}}
+@media (prefers-reduced-motion:reduce){.uvod.u-foto .hero-portrait-wrap,.u-slovo{animation:none;}.uvod .hero .rod{transform:none;}}
 
 /* ── TOPBAR ── */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(10,12,18,0.94);border-bottom:1px solid rgba(46,74,112,0.4);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
@@ -197,8 +199,10 @@ body:has(#side-panel.open) #br-btn{display:none;}
   max-width:400px;
 }
 
-/* ── RUNA DNE (2026-11-15) — obrazovka runy dne; uvnitř jen komponenty (.btn-full, .runa-tema, .rune-grid,
+/* ── RUNA DNE (2026-11-15) — tlačítko pod nápisem RÚNAR a obrazovka runy dne; uvnitř jen komponenty (.btn-full, .runa-tema, .rune-grid,
    .tree-reading-text jako životní runa, .note). Vlastní je jen rozvržení. ── */
+.rod{max-width:420px;margin:0 0 22px;}
+.rod .btn-full{margin-top:0;}
 #rod-push{display:flex;flex-direction:column;align-items:flex-start;gap:8px;}   /* upozornění na runu dne v menu (2026-11-18, db02d0e0) */
 #rod-push:empty{display:none;}
 #rod-push .note{margin:0;}
@@ -220,6 +224,9 @@ body:has(#side-panel.open) #br-btn{display:none;}
 /* Svíčka nikdy nesahá pod text (owner 2026-12-30: „text muze pretekat svicku ale ne obracene“): výšku krabičky dává jen text, ne pevných 280 px. */
 .hlas-svisle{position:relative;} .hlas-svisle[data-voice]{padding-right:50px;min-height:44px;}
 .hlas-nota{position:absolute;right:8px;top:0;width:34px;height:40px;display:flex;align-items:center;justify-content:center;}
+@media(max-width:768px){
+  .rod{margin:0 auto 16px;}
+}
 
 /* ── MOBILE HERO LABEL (overlaid on portrait) ── */
 .hero-mob-label{display:none;} /* hidden on desktop */
