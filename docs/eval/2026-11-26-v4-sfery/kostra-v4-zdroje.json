@@ -4708,6 +4708,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H339": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "zpráva ownera 2026-12-30 22:47 v jiné session, dohledaná v přepisu.",
+   "otazka": "The Mirror is now the water surface: shall its words change too?",
+   "vyklad": "Open: whether and how the Mirror can be made interesting in words as well; no rule yet.",
+   "puvod": {
+    "otisk": "d7e9289ed10a",
+    "kde": [
+     "2026-12-30 22:47 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }
