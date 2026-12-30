@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-38
+**Poslední číslo otázky:** W-39
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -29,7 +29,8 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 
-- **W-38** (2026-12-30) Lucerna 2: 1 zůstane nahoře, nebo 2 odejde? (`docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, oddíl 3)
+- **W-38** (2026-12-30) Lucerna 2: 3 proužek, 1 zůstane nahoře, nebo 2 odejde? (`docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, oddíl 3)
+- **W-39** (2026-12-30) Zrcadlo: rub kamene, nebo hladina? (tamtéž, oddíl 5)
 
 ## Zodpovězeno
 - (2026-12-30) W-36 a W-37 „ano“; W-34 prázdná runa později; W-35 hlas: pevné texty ano, jinak napřed spočítat → spočítáno, `kostra/rozhrani-v4.md`, Missing 3.

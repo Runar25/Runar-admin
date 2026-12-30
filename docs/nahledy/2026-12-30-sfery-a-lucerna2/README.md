@@ -1,4 +1,4 @@
-# Výběr sféry, Zrcadlo, Lucerna 2 a deník — třetí kolo, čeká jen W-38
+# Výběr sféry, Zrcadlo, Lucerna 2 a deník — čtvrté kolo, čeká W-38 a W-39
 
 Stránka `docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, skládá ji `stranka.py` (telefon a styly z náhledu `2026-12-30-vyznam-runy`). Co platí, drží karta `kostra/rozhrani-v4.md`.
 
@@ -19,6 +19,11 @@ Stránka `docs/nahledy/2026-12-30-sfery-a-lucerna2.html`, skládá ji `stranka.p
   a tim necha cele okno jen pro zpravu mindfullness.“*
 - B: *„Open the reading bude taky viditelne a umistene stejne jako A nelibi se mi jak se obe okna posouvaji kdy se otevre sfera.“*
 - W-36 (prosvitnutí) *„ano“* · W-37 (deník) *„ano“* · W-34 prázdná runa *„se teprve budeme zabivat“* · W-35 hlas *„pokud je to staticke da se to udelat pokud ne musi se to napred spocitat“* (spočítáno v kartě, Missing 3)
+
+**Čtvrté kolo, owner 2026-12-30:** *„co kdyby se lucerna amenila na zlaty prozek? pouzivame ten prouizek uz nekde jinde. jako by se lucerna rozlila do svetla. spis rychleji nez pomalu. zhoupne se a uz se
+presunuje do horni pozice, mizi a meni se na svetelny prouzek. cca na sirku textu?“* · *„zrcadlo. ukaz mi zalozni hladina. jeste rozhodnu ktere pouzijeme.“*
+Proužek = linka u měsíců v deníku (`.j-month`), 264 px; lucerna je nahoře za 1,8 s, proužek celý za 2,4 s, první věta hned po něm. Hladina je beze změny z `2026-12-28-prostredi-v4`, vedle ní rub kamene;
+přepínač ukáže i Norns a The Cross. Končí také linkou nahoře, takže hladina a proužek by dvě různé obrazovky zakončily skoro stejně.
 
 **Z appky převzato, nic nového:** LET THE RUNES DECIDE (`.btn-random`, `random_btn`), plné zlaté tlačítko a jeho zamčená podoba (`.btn-full`, `.3`), ztlumení ostatních po výběru (`.vybrano`), světlo, které
 běží a zpomaluje (`drawRandomRune`, kratší, protože sféry jsou tři), cena (`spread_cost`), WHAT STAYED WITH YOU, *One line is enough.*, SAVE, řádky, záložky a výběr v deníku. Nová jsou jen slova OPEN THE READING.

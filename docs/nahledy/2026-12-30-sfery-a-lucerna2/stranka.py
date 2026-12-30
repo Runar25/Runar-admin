@@ -59,6 +59,10 @@ __STYLV__
 .l2 .lam{position:absolute;left:var(--lx);top:var(--ly);width:74px;height:74px;margin:-37px 0 0 -37px;animation:pryc 2.6s 2s cubic-bezier(.45,0,.2,1) both}
 @keyframes pryc{0%{transform:none}100%{transform:translate(0,var(--dy)) scale(.5)}}
 .l2.dal .lam{animation:dal 4.6s 2s cubic-bezier(.4,0,.5,1) both}@keyframes dal{0%{transform:none;opacity:1}70%{opacity:1}100%{transform:translate(0,var(--dy)) scale(.03);opacity:0}}
+.l2.pru .lam{animation:pru 1.25s .55s cubic-bezier(.45,0,.3,1) both}@keyframes pru{0%{transform:none;opacity:1}62%{opacity:1}100%{transform:translate(0,var(--dy)) scale(.42,.2);opacity:0}}
+.l2 .pruh{position:absolute;left:50%;top:56px;width:264px;height:1px;margin-left:-132px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent);animation:rozl .95s 1.45s cubic-bezier(.15,.6,.2,1) both}@keyframes rozl{0%{transform:scaleX(.1);opacity:0}22%{opacity:1}100%{transform:none}}
+.l2 .pruh::before{content:'';position:absolute;left:0;right:0;top:-34px;height:69px;background:radial-gradient(closest-side,rgba(255,191,0,.5),rgba(255,191,0,.12) 55%,transparent);animation:dosvit 2.2s 1.5s ease-out both}@keyframes dosvit{0%{opacity:1}100%{opacity:.3}}
+.l2.pru .hou{animation-duration:2.1s}
 .l2 .hou{transform-origin:50% 4%;animation:houp 3.4s .15s both}
 @keyframes houp{0%{transform:none;animation-timing-function:ease-out}7%{transform:translateY(5px);animation-timing-function:ease-in-out}16%{transform:translateY(-3px) rotate(-7deg);animation-timing-function:ease-in-out}28%{transform:translateY(-2px) rotate(6deg);animation-timing-function:ease-in-out}42%{transform:rotate(-4.4deg);animation-timing-function:ease-in-out}57%{transform:rotate(3deg);animation-timing-function:ease-in-out}73%{transform:rotate(-1.7deg);animation-timing-function:ease-in-out}88%{transform:rotate(.7deg);animation-timing-function:ease-in-out}100%{transform:none}}
 .l2 .hou::before{content:'';position:absolute;left:50%;top:56%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,191,0,.3),rgba(255,191,0,.1) 50%,transparent)}.l2 .lu_{position:relative;padding:0}
@@ -73,7 +77,7 @@ __STYLV__
 .jm{display:flex;align-items:center;gap:14px;margin:12px 0 2px;font:11.5px Cinzel,serif;letter-spacing:3px;color:#FFBF00}.jm::before,.jm::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.55))}.jm::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.55))}
 .ap .jr{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid rgba(46,74,112,.38);text-align:left}.jr:last-child{border:0}.jr u{display:flex;justify-content:space-between;text-decoration:none;font:14px Cinzel,serif;letter-spacing:1px;color:#FFBF00}.jr u em{font:11.5px Cinzel,serif;color:#8ba5c0}.jr i{display:block;margin-top:4px;font:italic 16px/1.45 Literata,serif;color:#E6E2D8}.jr i.mo{font-style:normal}
 .fl_{display:block;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;margin:22px 0 6px}
-@media(prefers-reduced-motion:reduce){.l2 .lam{animation:none!important;transform:translate(0,var(--dy)) scale(.5)}.l2.dal .lam{display:none}.l2 .hou{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.l2 .lam{animation:none!important;transform:translate(0,var(--dy)) scale(.5)}.l2.dal .lam,.l2.pru .lam{display:none}.l2 .pruh{animation:none}.l2 .hou{animation:none!important}}
 </style></head><body><svg width="0" height="0" style="position:absolute">__SYM__</svg>
 <h1>Výběr sféry, Zrcadlo, Lucerna 2 a deník</h1>
 <p class="uv">Telefony jsou živé. Tlačítka, ztlumení ostatních, cena, poznámka i řádky deníku jsou převzaté z dnešní appky.</p>
@@ -85,14 +89,14 @@ __STYLV__
 <div id="p2"></div>
 <h2>3. Lucerna 2: ticho a odstup</h2>
 <p class="uv">Ťukni na HOLD THE LANTERN HIGHER. Lucerna se zhoupne, vzdálí se a všechno ostatní zhasne. Ťuknutí do obrazovky ukáže celý text hned.</p>
-<div class="ov"><button id="znovu">Přehrát obě znovu</button></div>
+<div class="ov"><button id="znovu">Přehrát všechny znovu</button></div>
 <div class="telefony" id="p3"></div>
 <h2>4. Deník se Zrcadlem a Lucernou (vybráno)</h2>
 <p class="uv">Vlevo seznam: ALL RUNES ⌄ rozbalí výběr jako dnes, nové jsou v něm jen The Mirror a The Lantern. Vpravo otevřené čtení se vším, co k němu patří. Šedé pruhy jsou texty, které ještě nejsou napsané.</p>
 <div class="telefony" id="p4"></div>
-<h2>5. Zrcadlo: co je na druhé straně kamene</h2>
-<p class="uv">Vybráno. Ťukni na TURN THE STONE OVER.</p>
-<div class="ov"><button id="znovuZ">Přehrát znovu</button></div>
+<h2>5. Zrcadlo: rub kamene, nebo hladina</h2>
+<p class="uv">Přepínač přehraje obě podoby hned. U výkladů jsou místo textu pruhy, protože Zrcadla výkladů ještě nejsou napsaná.</p>
+<div class="ov" id="o5"></div>
 <div class="telefony" id="p5"></div>
 <script>__STROJ__
 __VEJDI____KUS__
@@ -117,8 +121,8 @@ function denikZ(s){return lista('JOURNAL',1,1)+'<div class="te"><p class="dat" s
 obraz=function(s){
  if(s.misto==='sfery')return sfery(s);
  if(s.misto==='seznam')return denikS(s);if(s.misto==='zaznam')return denikZ(s);
- if(s.misto==='pred')return lista('RUNE READING',1,1)+'<div class="te">'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Keeping the Flame</p><div class="ct">'+svicka()+'<p class="tx">'+CT[2].join(' ')+'</p></div><button class="bt" data-x="otoc">TURN THE STONE OVER</button></div>';
- if(s.misto==='zr'){var o=zrcadlo({zr:2,tvar:0});if(s.gl)o=o.replace('<div class="i">',k('Kenaz',352).replace('<svg ','<svg data-gl viewBox="'+VB.Kenaz.join(' ')+'" ').replace(/<use[^>]*>(<\/use>)?/,ZNAK)+'<div class="i">').replace(/--od:1\.75s/g,'--od:2.3s');return lista('RUNE READING',1,1)+'<div class="te">'+o+'</div>'}
+ if(s.misto==='pred')return lista('RUNE READING',1,1)+'<div class="te">'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Keeping the Flame</p><div class="ct">'+svicka()+'<p class="tx">'+CT[2].join(' ')+'</p></div><button class="bt" data-x="otoc">'+(s.gl?'TURN THE STONE OVER':'LOOK INTO THE WATER')+'</button></div>';
+ if(s.misto==='zr'){var o=zrcadlo({zr:s.gl?2:1,tvar:s.tvar||0}),nj=TVARY[s.tvar||0].r[TVARY[s.tvar||0].nej];if(s.gl)o=o.replace('<div class="i">',k(nj,352).replace('<svg ','<svg data-gl viewBox="'+VB[nj].join(' ')+'" ').replace(/<use[^>]*>(<\/use>)?/,znak(nj))+'<div class="i">').replace(/--od:1\.75s/g,'--od:2.3s');return lista('RUNE READING',1,1)+'<div class="te">'+o+'</div>'}
  if(s.misto==='ct'){var c=CT[s.i];return lista('RUNE READING',1,1)+'<div class="te">'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">'+CESTY[s.i]+'</p><div class="ct">'+svicka()+(c?'<p class="tx">'+c.join(' ')+'</p>':pruhy(7))+'</div></div>'}
  if(s.misto==='stare')return lista('JOURNAL',1,1)+'<div class="te"><p class="dat">12 November 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Taking Shape</p>'+pruhy(6)+pozn(0)+'</div>';
  if(s.misto==='lu')return lista('RUNE READING',1,1)+'<div class="te"><div data-lu class="sviti">'+kamSviti(s,9)+'</div><div class="l3t"><p>'+L1+'</p></div><button class="bt" data-x="vys">HOLD THE LANTERN HIGHER</button></div>';
@@ -126,12 +130,12 @@ obraz=function(s){
 function rozsvit(z){var m=z.querySelector('.ko_');if(!m)return;m.classList.add('vy');m.querySelector('.st4').classList.add('on');var p=m.querySelector('.sp');p.style.transform='scale(1.5)';p.style.opacity=1}
 var V1=L2.split('. ')[0]+'.',V2=L2.split('. ')[1];
 /* jen znak runy, bez kresby kamene (první zlatá cesta symbolu) */
-var ZNAK=[].filter.call(document.getElementById('r-Kenaz').children,function(c){return c.outerHTML.indexOf('#1e2535')<0})[0].outerHTML;
-function druha(z,dal){var g=z.querySelector('.st4 .lu_ svg'),a=g.getBoundingClientRect(),b=z.getBoundingClientRect(),x=a.left-b.left+a.width/2,y=a.top-b.top-74+a.height/2;g.style.visibility='hidden';
- return '<div class="l2'+(dal?' dal':'')+'" style="--vt:'+(dal?200:190)+'px"><div class="tma"></div><div class="lam sviti" style="--lx:'+x.toFixed(1)+'px;--ly:'+y.toFixed(1)+'px;--dy:'+(56-y).toFixed(1)+'px"><div class="hou">'+kresbaL(74)+'</div></div><p class="vt_"><span style="--od:'+(dal?6:4.4)+'s">'+V1+'</span><span class="d2" style="--od:'+(dal?9.8:8.2)+'s">'+V2+'</span></p>'+pozn(dal?14:12.4)+'</div>'}
+function znak(n){return [].filter.call(document.getElementById('r-'+n).children,function(c){return c.outerHTML.indexOf('#1e2535')<0}).slice(0,n==='Jera'?2:1).map(function(c){return c.outerHTML}).join('')}
+function druha(z,v){var g=z.querySelector('.st4 .lu_ svg'),a=g.getBoundingClientRect(),b=z.getBoundingClientRect(),x=a.left-b.left+a.width/2,y=a.top-b.top-74+a.height/2,c=[[4.4,8.2,12.4,190],[6,9.8,14,200],[2.3,5.6,9.4,150]][v];g.style.visibility='hidden';
+ return '<div class="l2'+['',' dal',' pru'][v]+'" style="--vt:'+c[3]+'px"><div class="tma"'+(v===2?' style="animation-duration:.9s"':'')+'></div>'+(v===2?'<i class="pruh"></i>':'')+'<div class="lam sviti" style="--lx:'+x.toFixed(1)+'px;--ly:'+y.toFixed(1)+'px;--dy:'+(56-y).toFixed(1)+'px"><div class="hou">'+kresbaL(74)+'</div></div><p class="vt_"><span style="--od:'+c[0]+'s">'+V1+'</span><span class="d2" style="--od:'+c[1]+'s">'+V2+'</span></p>'+pozn(c[2])+'</div>'}
 function telS(kam,nazev,popis,zac){var a=telV(kam,nazev,popis,Object.assign({v:1,i:0},zac)),z=a.z,s=a.s,bezi=false;
  function na(misto,i){s.misto=misto;if(i!=null)s.i=i;s.oz=null;z.classList.remove('tis');a.znovu();po()}
- function po(){if(s.misto==='lu')rozsvit(z);if(s.misto==='zr'&&!KLID)z.querySelector('.rb_').getAnimations({subtree:true}).forEach(function(q){q.currentTime=0;q.play()});var g=z.querySelector('[data-gl]');if(g)g.classList.add('gl')}
+ function po(){if(s.misto==='lu')rozsvit(z);if(s.misto==='zr'&&!KLID)z.querySelector('.te').getAnimations({subtree:true}).forEach(function(q){q.currentTime=0;q.play()});var g=z.querySelector('[data-gl]');if(g)g.classList.add('gl')}
  function otevri(i){na('ct',i);z.querySelector('.te').animate([{opacity:0},{opacity:1}],{duration:KLID?1:450})}
  /* rodič + capture: běží dřív než posluchače telefonu, který ‹ BACK jinak zastaví */
  z.parentNode.addEventListener('click',function(e){var b=e.target.closest('[data-x]'),zp=e.target.closest('[data-j=zpet]'),l2=z.querySelector('.l2');
@@ -151,11 +155,12 @@ function vyberS(z,ra,jen){var v=ra.parentNode,on=jen||!ra.classList.contains('on
 function losuj(z,hotovo){var ra=[].slice.call(z.querySelectorAll('.ra')),b=z.querySelector('[data-x=runy]'),c=z.querySelector('[data-x=cti]'),cas=[90,90,90,110,140,180,240,320,430,560],i=0,p=-1,cil=Math.floor(Math.random()*3);b.disabled=true;if(c)c.disabled=true;ra.forEach(function(r){r.classList.remove('on')});ra[0].parentNode.classList.remove('vybrano');[].forEach.call(z.querySelectorAll('.sl.on'),function(q){q.classList.remove('on')});if(KLID)i=cas.length;
  var zac=((cil-cas.length+1)%3+3)%3;(function t(){if(!ra[0].isConnected)return;if(p>=0)ra[p].classList.remove('bezi');if(i<cas.length){p=(zac+i)%3;ra[p].classList.add('bezi');setTimeout(t,cas[i++])}else{b.disabled=false;hotovo(ra[cil])}})()}
 var SF=[['A. Jen slova (vybráno)','Vybraná sféra svítí, ostatní se ztlumí, zlaté tlačítko otevře čtení.','A'],['B. Kapitoly (v záloze)','Nejdřív jen názvy. Věta vybrané sféry se objeví na svém místě pod nimi, nic se neposune.','B']].map(function(q){return telS('p1',q[0],q[1],{misto:'sfery',t:q[2]})});
-var LU=[['1. Lucerna zůstane nahoře','Zhoupne se, jednou se vzdálí na místo, kde bývá runa, a tam už se nemění.',0],['2. Lucerna odejde','Zhoupne se, odejde do dálky a zmizí. Celá obrazovka patří textu.',1]].map(function(q){return telS('p3',q[0],q[1],{misto:'lu',ucet:2,dal:q[2]})});
+var LU=[['3. Lucerna se rozlije v proužek (nové)','Zhoupne se už cestou nahoru, zmizí a její světlo se rozlije do zlatého proužku, stejného jako u měsíců v deníku.',2],['1. Lucerna zůstane nahoře','Zhoupne se, jednou se vzdálí na místo, kde bývá runa, a tam už se nemění.',0],['2. Lucerna odejde','Zhoupne se, odejde do dálky a zmizí. Celá obrazovka patří textu.',1]].map(function(q){return telS('p3',q[0],q[1],{misto:'lu',ucet:2,dal:q[2]})});
 var DE=[telS('p4','Seznam','Zkus v ALL RUNES ⌄ vybrat The Lantern: u každého čtení se ukáže jen jeho otázka.',{misto:'zaznam',sez:1}),telS('p4','Otevřené čtení','Čtení, Zrcadlo, Lucerna a poznámka pod sebou.',{misto:'zaznam'})];
-var ZC=[telS('p5','Zrcadlo','Zezadu na okamžik prosvitne runa, převráceně jako v zrcadle, a zhasne před textem.',{misto:'pred',gl:1})];
+var ZC=[telS('p5','Rub kamene','Kámen se otočí, na okamžik zezadu prosvitne runa a zhasne před textem.',{misto:'pred',gl:1}),telS('p5','Hladina (záloha)','Kámen spadne do vody, na okamžik mu jde naproti odraz. Pak vyjede text a zůstane jen čára vody.',{misto:'pred'})];
 DE[0].na('seznam');
-document.getElementById('znovuZ').onclick=function(){ZC.forEach(function(a){a.na('zr')})};
+(function(){var el=document.getElementById('o5'),v=0;function kr(){el.innerHTML=['Jedna runa','Norns, 3 runy','The Cross, 5 run'].map(function(n,i){return '<button data-v="'+i+'" class="'+(v===i?'on':'')+'">'+n+'</button>'}).join('')+'<button data-v="z">Přehrát znovu</button>'}
+ el.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v!=='z')v=+b.dataset.v;kr();ZC.forEach(function(a){a.s.tvar=v;a.na('zr')})};kr()})();
 function pocitac(){var p=document.getElementById('p2');p.innerHTML='<div class="sir">'+lista('RUNE READING',1,1)+'<div class="stre">'+k('Kenaz',84)+'<p class="na" style="margin-top:10px">Kenaz</p></div><div class="tri">'+[0,1,2].map(function(i){return '<div class="ra" data-i="'+i+'"><button data-x="vyber" aria-pressed="false"><b>'+CESTY[i]+'</b><i>'+VETY[i]+'</i></button>'+byl(i)+'</div>'}).join('')+'</div>'+PATA+'</div>';
  p.onclick=function(e){var b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='vyber')vyberS(p,b.closest('.ra'));if(b.dataset.x==='runy')losuj(p,function(r){vyberS(p,r,1)})}}
 pocitac();
