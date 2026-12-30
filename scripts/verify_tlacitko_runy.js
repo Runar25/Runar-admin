@@ -46,7 +46,8 @@ const HLIDAC = `window.__tl = function () { var e = document.getElementById('rod
     ok('kdo o půlnoci čte svou runu, tomu text nezmizí', await s.ev(`_rodStav === 'text' && !!document.getElementById('rod-result').getClientRects().length`));
   };
   const jinde = async () => {
-    const db = { radek: RADEK, dole: false }, s = await situ(db); await sleep(3200);
+    const db = { radek: RADEK, dole: false }, s = await situ(db);
+    await s.ev(`localStorage.removeItem('runar_rod_den'); 1`); await otevri(s); await sleep(3200);   // telefon o tahu neví (první otevření si ho už zapsalo)
     ok('taženo na jiném zařízení: tlačítko ani neproblikne', await s.ev('__videl') === 0 && await s.ev(`_rodMa`), await s.ev('__videl'));
     db.radek = null; await s.ev(`currentUser = Object.assign({}, currentUser, { id: '00000000-0000-4000-8000-000000000002' }); _rodTlacitko(); 1`);
     ok('vytaženo platí pro účet, ne pro telefon', await s.az('__tl()', 4000));
