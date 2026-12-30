@@ -117,7 +117,7 @@ var L2='What hurries and what matters often arrive in the same voice. What is pu
 var STAGES=['Relationships','Work & creating','Direction & decisions','Me & my habits','Body & energy'],CELE='The whole image';
 var CESTY=['What the Light Shows','Taking Shape','Keeping the Flame'];
 var UCTY=['Rune Seeker','Rune Walker','Rune Wanderer'];
-var ZR=['','LOOK INTO THE WATER','TURN THE STONE OVER','TURN THE STONE OVER'];
+var DO_ZR='LOOK INTO THE MIRROR';/* jedno jméno pro rub kamene i hladinu (owner 2026-12-30, W-43) */
 var L1='One sign is which of the two keeps coming back to mind after it has been set aside.';
 function pruhy(n,p){var o='';for(var i=0;i<n;i++)o+='<span class="sd" style="width:'+[100,94,97,62][i%4]+'%"></span>';return o+(p?'<p class="pz">'+p+'</p>':'')}
 function svicka(){return '<div class="sv" aria-hidden="true"><i></i><u></u></div>'}
@@ -145,16 +145,17 @@ function zrcadlo(s){var t=TVARY[s.tvar||0],jedna=!s.tvar,L=190;
 /* Lucerna: kruh s lucernou uprostřed (owner 2026-12-29), v záloze kolečko. Střed = celý obraz / celý výklad. Tatáž podoba před tahem výkladu i po čtení. */
 var MISTA4=[[180,34],[284,112],[252,266],[108,266],[76,112]];
 function kresbaL(w){return '<div class="lu_"><svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/><path d="M9 4.4h6l1.4 2.2H7.6z"/><path d="M8.2 6.6h7.6v10.6H8.2z"/><path d="M8.2 9h7.6M8.2 14.8h7.6" stroke-width=".7"/><path d="M7.2 17.2h9.6l-1 2.6H8.2z"/><path class="fl" d="M12 9.8c1 1.2 1.4 2 1.4 2.8a1.4 1.4 0 0 1-2.8 0c0-.8.4-1.6 1.4-2.8z"/></svg></div>'}
-function svit(l){return l===9?L1:pruhy(2)}
+/* schválená Lucerna i Zrcadlo patří ke čtení konvice (cesta 2); ostatní cesty mají pruhy */
+function maText(s){return !s.vyklad&&(s.sf==null||s.sf===2)}
+function svit(l,s){return l===9&&maText(s)?L1:pruhy(2)}
 function napln(l){return '<div class="np">'+(l>8?'':'<p>'+jmeno(l)+' can be</p><span class="sd"></span>')+'</div>'}
 function kruh(st){return '<div class="ko_"><i class="sp"></i><button class="st4" data-l="'+st+'">'+kresbaL(74)+jmeno(st)+'</button>'+STAGES.map(function(a,i){return '<button data-l="'+i+'" style="left:'+MISTA4[i][0]+'px;top:'+MISTA4[i][1]+'px">'+a+'</button>'}).join('')+'</div>'}
 function kamSviti(s,st){return (s.ob===1?'':kresbaL(58))+'<p class="zj" style="margin:2px -5px 0 0">The Lantern</p><p class="lh">Where should it shine?</p>'+(s.ob===1?kruh(st):'<div class="l3" data-kolo>'+[0,1,st,2,3,4].map(function(l,i){return '<button data-l="'+l+'" data-r="'+i+'">'+jmeno(l)+'</button>'}).join('')+'</div>')}
-function dole(s){if(s.lampa==null&&!s.vyklad)return '';var h='';
- if(s.ucet===2)h+=s.dal?(s.vyklad?'<div style="height:14px"></div>'+pruhy(2):'<p class="tx" style="margin-top:20px">'+L2+'</p>'):'<button class="bt" data-j="dal">HOLD THE LANTERN HIGHER</button>';
- if(s.ucet===1||s.dal)h+='<p class="pn">What stayed with you</p><button class="bt ti" data-j="znovu">KEEP IT IN THE JOURNAL</button>';
- return h}
+/* Zrcadlo a Lucerna se ukládají samy (W-37), tlačítko na uložení tu není; Lucernu 2 kreslí druha() */
+function dole(s){if(s.lampa==null&&!s.vyklad)return '';
+ return s.ucet===2?'<button class="bt" data-x="vys">HOLD THE LANTERN HIGHER</button>':pozn(0)+'<button class="bt ti" data-j="znovu">DRAW AGAIN</button>'}
 function lucerna(s){
- if(s.vyklad){var l=s.oblast==null?10:s.oblast;return kresbaL(58)+'<p class="zj" style="margin:2px -5px 0 0">The Lantern</p><p class="lj">'+jmeno(l)+'</p><div class="l3t">'+svit(l)+napln(l)+'</div><div class="dole">'+dole(s)+'</div>'}
+ if(s.vyklad){var l=s.oblast==null?10:s.oblast;return kresbaL(58)+'<p class="zj" style="margin:2px -5px 0 0">The Lantern</p><p class="lj">'+jmeno(l)+'</p><div class="l3t">'+svit(l,s)+napln(l)+'</div><div class="dole">'+dole(s)+'</div>'}
  return '<div data-lu>'+kamSviti(s,9)+'</div><div class="l3t" data-kt aria-live="polite"></div><div class="dole">'+dole(s)+'</div>'}
 function oblast(s){return '<div data-lu>'+kamSviti(s,10)+'</div><div class="dole">'+(s.oblast===undefined?'':napln(s.oblast==null?10:s.oblast)+TAHNI)+'</div>'}
 var TAHNI='<button class="bt" data-j="tahat">DRAW YOUR RUNES</button>';
@@ -168,18 +169,18 @@ function scena(runy,m,w,dx,dy){var max=Math.max.apply(null,m.map(function(p){ret
  return '<div class="vz" style="--h:'+h.toFixed(0)+'px;--ho:'+Math.max(runy.length>1?h-40:h,138).toFixed(0)+'px">'+runy.map(function(n,i){return '<button class="kn" data-j="vyznam" data-i="'+i+'" data-n="'+n+'" aria-expanded="false" aria-label="What '+n+' means" style="--w:'+w+'px;--x:'+(180+m[i][0]*dx)+'px;--y:'+(8+v0/2+m[i][1]*dy).toFixed(1)+'px">'+k(n,w)+'</button>'}).join('')+'<div class="vt" aria-live="polite"></div></div>'}
 var LEZI=[null,[46,92,0],[44,78,66],[42,82,60],[42,78,60]];
 function leziVyklad(s){var t=TVARY[s.tvar],q=LEZI[s.tvar];return scena(t.r,t.m,q[0],q[1],q[2])+'<div class="nm"><p class="kw">Tap a rune for its meaning</p></div>'}
-/* s = {vyklad, ucet, krok, oblast (undefined = nevybráno, null = celý výklad), tazeno, panel, str, zr, tvar, ob, lampa, dal, id} */
+/* s = {vyklad, ucet, krok, oblast (undefined = nevybráno, null = celý výklad), tazeno, panel, str, zr, tvar, ob, lampa, sf (cesta runy 0–2), id} */
 function obraz(s){var N=['Fehu','Gebo','Isa'],h;
  if(s.krok==='oblast')h=lista('RUNE READING')+'<div class="te">'+volby(s)+oblast(s)+'</div>';
  if(s.krok==='tah'){h=lista('RUNE READING',s.vyklad)+'<div class="te">'+(s.vyklad?'<button class="lc" data-j="zpet" aria-label="'+jmeno(s.oblast==null?10:s.oblast)+', change">'+kresbaL(30)+jmeno(s.oblast==null?10:s.oblast)+' ⌄</button>':volby(s))
    +'<p class="nd" style="text-align:center">'+(s.vyklad?'Draw your runes · '+(s.tazeno||0)+' of 3':'Draw your rune')+'</p><div class="mr">'+R.map(function(r,i){return '<button data-j="runa" data-i="'+i+'" class="'+(s.vyklad&&N.slice(0,s.tazeno||0).indexOf(r.n)>=0?'on':'')+'">'+k(r.n,s.vyklad?36:42)+r.n+'</button>'}).join('')+'</div><button class="bt ti" data-j="los">LET THE RUNES DECIDE</button></div>'}
- if(s.krok==='sfera'){
-  h=lista('RUNE READING',1)+'<div class="te">'+scena([s.runa||'Kenaz'],[[0,0]],84,0,0)+'<button class="na" data-j="vyznam" data-i="0" aria-expanded="false"><span>'+(s.runa||'Kenaz')+'<i>?</i></span></button><p class="kw" style="margin-bottom:8px">Three ways this rune can go. Choose one.</p>'
-   +CESTY.map(function(n,i){return '<button class="sf" data-j="cteni">'+(i===1?'<em>read before</em>':'')+'<b>'+n+'</b><i>'+D.m[i]+'</i></button>'}).join('')+'<button class="bt" data-j="cteni">LET RÚNAR CHOOSE</button></div>'}
- if(s.krok==='cteni')h=lista('RUNE READING',1,1)+'<div class="te">'+(s.vyklad?leziVyklad(s)+'<div class="ct">'+svicka()+TVARY[s.tvar].r.map(function(n){return '<p class="nd">'+n+'</p>'+pruhy(3)}).join('')+'</div><p class="pz">Jméno runy stojí nad svou částí, ne ve větě. Texty výkladů zatím stojí.</p>'
-     :'<div class="km">'+k('Kenaz',64)+'</div><p class="na">Kenaz</p><p class="kw">Keeping the Flame</p><div class="ct">'+svicka()+'<p class="tx">'+D.ct.join(' ')+'</p></div>')
-   +(s.ucet===0?(s.vyklad?'<p class="ot">✦</p>'+pruhy(1):'<p class="ot">'+D.my+'</p>')+'<button class="bt ti" data-j="znovu">DRAW AGAIN</button>':'<button class="bt" data-j="zrcadlo">'+ZR[s.zr]+'</button>')+'</div>';
- if(s.krok==='zrcadlo')h=lista('RUNE READING',1,1)+'<div class="te">'+zrcadlo(s)+(s.jenZr?'':'<button class="bt" data-j="lucerna" style="margin-top:28px">LIGHT THE LANTERN</button>')+'</div>';
+ /* Cesty, čtení, konec a Zrcadlo skládají funkce z ../2026-12-30-vyznam-runy a ../2026-12-30-sfery-a-lucerna2 (hlava, nap, sfery, pozn, pozvanka,
+    zrcadloS, druha), ať vybraná podoba žije jednou. Proto se tahle větev kreslí jen na stroji ze sfery-a-lucerna2. */
+ if(s.krok==='sfera'){U.ucet=s.ucet;h=sfery({t:'A'})}
+ if(s.krok==='cteni'){var ci=s.sf==null?2:s.sf;h=lista('RUNE READING',1,1)+'<div class="te kon">'+(s.vyklad?leziVyklad(s).replace(/<div class="nm">[\s\S]*$/,'<div class="nm">'+nap(1,1)+'</div>')+'<div class="ct">'+svicka()+TVARY[s.tvar].r.map(function(n){return '<p class="nd">'+n+'</p>'+pruhy(3)}).join('')+'</div>'
+     :hlava(s,64)+'<p class="kw" style="margin:2px 0 4px">'+CESTY[ci]+'</p>'+nap(1)+'<div class="ct">'+svicka()+(CT[ci]?'<p class="tx">'+CT[ci].join(' ')+'</p>':pruhy(7))+'</div>')
+   +(s.ucet===0?(!s.vyklad&&MYSL[ci]?'<p class="ot">✦ '+MYSL[ci]+'</p>':'<p class="ot">✦</p>'+pruhy(1)):'')+'<button class="bt" data-j="zrcadlo">'+DO_ZR+'</button>'+pozn(0)+'<button class="bt ti" data-j="znovu">DRAW AGAIN</button></div>'}
+ if(s.krok==='zrcadlo')h=lista('RUNE READING',1,1)+'<div class="te">'+(s.ucet===0?pozvanka(s.vyklad?s.tvar:0):zrcadloS(s)+(s.jenZr?'':'<button class="bt" data-j="lucerna" style="margin-top:28px">LIGHT THE LANTERN</button>'))+'</div>';
  if(s.krok==='lucerna')h=lista('RUNE READING',1,1)+'<div class="te">'+lucerna(s)+'</div>';
  if(s.panel){var ST=s.panel==='jak'?[[D.g[4],D.g[5]],[D.g[6],D.g[7]],[D.g[8],D.g[9]]]:[[D.ri]],n=Math.min(s.str||0,ST.length-1);
   h+='<div class="ta" data-j="zavri"></div><div class="pa" role="dialog" aria-label="How it works"><div class="zl"><button data-p="jak" class="'+(s.panel==='jak'?'on':'')+'">HOW IT WORKS</button><button data-p="nez" class="'+(s.panel==='nez'?'on':'')+'">BEFORE WE BEGIN</button><button class="x" data-j="zavri" aria-label="Close">×</button></div><div class="st"><div class="ct">'+svicka()+ST[n].map(function(q){return '<p class="tx">'+q+'</p>'}).join('')+'</div></div>'+(ST.length>1?'<div class="li2"><button data-s="-1" aria-label="Previous">‹</button><span>'+(n+1)+' / '+ST.length+'</span><button data-s="1" aria-label="Next">›</button></div>':'')+'</div>'}
@@ -214,27 +215,26 @@ function tel(kam,nazev,popis,zac,stoj){
   el._zvol=function(r){jed(r,function(){posviti(+bs[r].dataset.l)})};kr()}
  /* světlo dopadne na místo dotyku a rozlije se po textu; ostatní pohasnou */
  function posvit(l){var lu=z.querySelector('[data-lu]'),ob=s.krok==='oblast',nove=!lu.classList.contains('sviti'),d=z.querySelector('.dole');lu.classList.add('sviti');
-  if(ob)s.oblast=l===10?null:l;else{s.lampa=l;s.dal=false}
+  if(ob)s.oblast=l===10?null:l;else s.lampa=l;
   var m=lu.querySelector('.ko_');if(m){var st=l>8,q=st?[180,159]:MISTA4[l],sp=m.querySelector('.sp');m.classList.add('vy');[].forEach.call(m.querySelectorAll('button'),function(b){b.classList.toggle('on',+b.dataset.l===l)});sp.style.transform='translate('+(q[0]-180)+'px,'+(q[1]-159)+'px) scale('+(st?1.5:.66)+')';sp.style.opacity=1}
-  if(!ob){var kt=z.querySelector('[data-kt]');kt.innerHTML=svit(l)+napln(l);anim(kt,[{opacity:0,filter:'blur(3px)'},{opacity:1,filter:'none'}],700)}
+  if(!ob){var kt=z.querySelector('[data-kt]');kt.innerHTML=svit(l,s)+napln(l);anim(kt,[{opacity:0,filter:'blur(3px)'},{opacity:1,filter:'none'}],700)}
   {d.innerHTML=ob?napln(l)+TAHNI:dole(s);if(nove)anim(d,[{opacity:0},{opacity:0},{opacity:1}],800)}}
  /* kámen i vystoupí, slova vedle něj; druhé ťuknutí ho vrátí */
  function vyznam(i){var v=z.querySelector('.vz'),b=v.querySelectorAll('.kn')[i],vt=v.querySelector('.vt'),on=!v.classList.contains('oz'),n=b.dataset.n,nm=z.querySelector('.nm'),x=z.querySelector('.na i');
   if(on){var w=parseFloat(b.style.getPropertyValue('--w'));vt.innerHTML=slova(n);var rz=vejdi(vt,n),KN=rz.kv,tw=rz.tw,l=(360-KN-MEZ-tw)/2;b.style.setProperty('--ox',(l+KN/2)+'px');b.style.setProperty('--os',KN/w);v.style.setProperty('--tx',(l+KN+MEZ)+'px');
    if(!v.dataset.ho)v.dataset.ho=parseFloat(v.style.getPropertyValue('--ho'));v.style.setProperty('--ho',Math.max(+v.dataset.ho,vk(n,KN)+16).toFixed(0)+'px');vt.offsetWidth}
   v.classList.toggle('oz',on);[].forEach.call(v.querySelectorAll('.kn'),function(q,j){q.classList.toggle('on',on&&j===i);q.setAttribute('aria-expanded',on&&j===i)});
-  if(x){x.textContent=on?'×':'?';z.querySelector('.na').setAttribute('aria-expanded',on)}
+  if(x){x.textContent=on?'×':'';z.querySelector('.na').setAttribute('aria-expanded',on)}
   s.oz=on?i:null;if(nm){nm.classList.toggle('oz',on);nm.innerHTML=on?'<button class="na" data-j="vyznam" data-i="'+i+'" aria-expanded="true"><span>'+n+'<i>×</i></span></button><p class="kw">'+D.po[s.tvar-1][i]+'</p><button class="zv" data-j="vyznam" data-i="'+i+'">Tap to see all the runes</button>':'<p class="kw">Tap a rune for its meaning</p>';anim(nm,[{opacity:0},{opacity:1}],400)}
   if(POMALU>1)z.getAnimations({subtree:true}).forEach(function(a){a.playbackRate=1/POMALU})}
- function vys(){var d=z.querySelector('.dole'),te=z.querySelector('.te');d.innerHTML=dole(s);anim(d,[{opacity:0},{opacity:1}],600);te.scrollTo({top:te.scrollHeight,behavior:KLID?'auto':'smooth'})}
  z.addEventListener('click',function(e){var b=e.target.closest('[data-j],[data-l],[data-p],[data-s]');if(!b&&s.oz!=null&&e.target.closest('.vz')){vyznam(s.oz);return}if(!b||bezi||performance.now()-otoc<120)return;var q=b.dataset,drz=false;
   if(q.l){if(s.ob===1)posvit(+q.l);else if(e.detail===0)b.parentNode._zvol(+q.r);return}
   else if(q.p){s.panel=q.p;s.str=0;drz='bez'}else if(q.s){s.str=Math.max(0,Math.min(2,(s.str||0)+ +q.s));drz='bez'}
   else switch(q.j){case 'druh':Object.assign(s,{vyklad:!s.vyklad,krok:s.vyklad?'tah':'oblast',tvar:s.vyklad?0:1,tazeno:0,oblast:undefined});break;case 'tahat':s.krok='tah';s.tazeno=0;break;case 'panel':panel('jak');return;case 'zavri':zavri();return;
    case 'vyznam':vyznam(+q.i);return;
    case 'los':case 'runa':if(!s.vyklad)s.krok='sfera';else{s.tazeno=q.j==='los'?3:(s.tazeno||0)+1;drz='bez';if(s.tazeno>=3){s.krok='cteni';drz=false}}break;
-   case 'cteni':s.krok='cteni';break;case 'zrcadlo':s.krok='zrcadlo';break;case 'lucerna':s.krok='lucerna';s.lampa=null;s.dal=false;break;case 'dal':s.dal=true;vys();return;
-   case 'zpet':if(s.oz!=null){vyznam(s.oz);return}if(s.krok==='tah')s.oblast=undefined;if(stoj){s.lampa=null;s.dal=false;s.krok=zac.krok;break}s.krok=s.krok==='tah'?'oblast':s.krok==='lucerna'?'zrcadlo':s.krok==='zrcadlo'?'cteni':s.krok==='cteni'&&!s.vyklad?'sfera':'tah';s.tazeno=0;break;case 'znovu':Object.assign(s,{krok:stoj?zac.krok:s.vyklad?'oblast':'tah',tazeno:0,lampa:null,dal:false,oblast:undefined});break}
+   case 'cteni':s.krok='cteni';break;case 'zrcadlo':s.krok='zrcadlo';break;case 'lucerna':s.krok='lucerna';s.lampa=null;break;
+   case 'zpet':if(s.oz!=null){vyznam(s.oz);return}if(s.krok==='tah')s.oblast=undefined;if(stoj){s.lampa=null;s.krok=zac.krok;break}s.krok=s.krok==='tah'?'oblast':s.krok==='lucerna'?'zrcadlo':s.krok==='zrcadlo'?'cteni':s.krok==='cteni'&&!s.vyklad?'sfera':'tah';s.tazeno=0;break;case 'znovu':Object.assign(s,{krok:stoj?zac.krok:s.vyklad?'oblast':'tah',tazeno:0,lampa:null,sf:null,oblast:undefined});break}
   kresli(drz)});
  kresli(stoj?'bez':false);
  return {s:s,z:z,kresli:kresli,panel:panel,zavri:zavri}}
@@ -255,26 +255,27 @@ obraz=function(s){var m=s.misto,h,cte='<div class="ct">'+svicka()+'<p class="tx"
  if(m==='cesty')h=lista('RUNE READING',1)+'<div class="te">'+hlava(s,84)+nap(s.v)+CESTY.map(function(n,i){return '<div class="sf"><b>'+n+'</b><i>'+D.m[i]+'</i></div>'}).join('')+'</div>';
  if(m==='zivotni')h=lista('LIFE RUNE',0,1)+'<div class="te zivot"><p class="nadr">YOUR LIFE RUNE</p>'+hlava(s,104)+nap(s.v)+'<div class="cl">'+pruhy(7)+'</div><button class="odkud" data-x="odkud" aria-expanded="false">Where this rune comes from'+SIP+'</button><p class="pvd" hidden>The runic year turns through twenty-four half-months, one rune to each. Your life rune is the one the sun stood in on the day you came. The runes are old; this way of dividing the year is not — it is a modern reckoning, not something carried down from the old north.</p></div>';
  if(m==='den')h=lista('RUNE OF THE DAY',0,1)+'<div class="te">'+hlava(s,104)+nap(s.v)+'<p class="ve">In the dark, a thing is free to be any size.</p><button class="bt">OPEN THE READING</button></div>';
- if(m==='cteni')h=lista('RUNE READING',1,1)+'<div class="te">'+hlava(s,64)+'<p class="kw" style="margin:2px 0 4px">What the Light Shows</p>'+nap(s.v)+cte+'<button class="bt">TURN THE STONE OVER</button></div>';
+ if(m==='cteni')h=lista('RUNE READING',1,1)+'<div class="te">'+hlava(s,64)+'<p class="kw" style="margin:2px 0 4px">What the Light Shows</p>'+nap(s.v)+cte+'<button class="bt">'+DO_ZR+'</button></div>';
  if(m==='denik')h=lista('JOURNAL',1,1)+'<div class="te"><p class="dat">28 December 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 4px">What the Light Shows</p>'+nap(s.v)+'<p class="tx">'+D.ct.join(' ')+'</p><p class="ot">✦ '+D.my+'</p></div>';
  if(m==='vyklad')h=lista('RUNE READING',1,1)+'<div class="te">'+leziVyklad(s).replace(/<div class="nm">[\s\S]*$/,'<div class="nm">'+nap(s.v,1)+'</div>')+'<div class="ct">'+svicka()+TVARY[s.tvar].r.map(function(n){return '<p class="nd">'+n+'</p>'+pruhy(3)}).join('')+'</div></div>';
  return h};
+/* zac.volne = telefon jde celou cestou (jinak ‹ BACK vrací na začátek), zac.cesta = kroky řídí základ */
 function telV(kam,nazev,popis,zac){
- var a=tel(kam,nazev,popis,zac,1),z=a.z,s=a.s,umi=false,zp=!!z.querySelector('.zp'),puv=a.kresli;
+ var a=tel(kam,nazev,popis,zac,!zac.volne),z=a.z,s=a.s,umi=false,puv=a.kresli;
  function dopln(){z.className='ap v'+s.v+(umi?' umi':'');if(s.v===1)[].forEach.call(z.querySelectorAll('.kn'),function(b,i){var l=b.firstChild.cloneNode(true);l.setAttribute('class','lesk');l.style.setProperty('--d',i*.28+'s');b.appendChild(l)})}
  function obnov(){puv('bez');dopln()}
  function stav(){var je=s.oz!=null;z.classList.toggle('je',je);if(je){umi=true;z.classList.add('umi')}
   var nm=z.querySelector('.nm');if(nm){var x=nm.querySelector('i');if(x)x.remove();if(!je)nm.innerHTML=nap(s.v,1)}
   var na=z.querySelector('.na');if(na)na.setAttribute('aria-expanded',je);
-  if(!zp){var b=z.querySelector('.zp');if(je&&!b){b=document.createElement('button');b.className='zp';b.dataset.j='zpet';b.textContent='‹ BACK';z.querySelector('.nv').prepend(b)}else if(!je&&b)b.remove()}
+  {var b=z.querySelector('.zp');if(je&&!b){b=document.createElement('button');b.className='zp';b.dataset.navic=1;b.dataset.j='zpet';b.textContent='‹ BACK';z.querySelector('.nv').prepend(b)}else if(!je&&b&&b.dataset.navic)b.remove()}
   if(!je)[].forEach.call(z.querySelectorAll('.sv_'),function(q){q.classList.remove('sv_')})}
  /* životní runa: slovo vedle kamene rozsvítí místo v textu, jako dnes */
  z.addEventListener('click',function(e){var w=e.target.closest('.zivot .vz.oz .vt b'),o=e.target.closest('[data-x=odkud]'),b=e.target.closest('[data-j=zpet]');
   if(w){e.stopImmediatePropagation();var i=[].indexOf.call(w.parentNode.children,w),byl=w.classList.contains('sv_');[].forEach.call(z.querySelectorAll('.sv_'),function(q){q.classList.remove('sv_')});if(!byl){w.classList.add('sv_');z.querySelectorAll('.cl .sd')[i+1].classList.add('sv_')}return}
   if(o){e.stopImmediatePropagation();var p=o.nextSibling,n=p.hidden;p.hidden=!n;o.setAttribute('aria-expanded',n);if(n)p.scrollIntoView({block:'nearest',behavior:KLID?'auto':'smooth'});return}
-  if(b&&s.oz==null)e.stopImmediatePropagation()},true);
+  if(b&&s.oz==null&&!s.cesta)e.stopImmediatePropagation()},true);
  z.addEventListener('click',stav);
- a.znovu=function(){umi=false;obnov();stav()};dopln();VSE.push(a);return a}
+ a.znovu=function(){umi=false;obnov();stav()};a.dopln=dopln;dopln();VSE.push(a);return a}
 var P=[['1. Světlo přejede po kameni (vybráno)','Po kameni jednou za chvíli přejede světlo a pod jménem stojí jeden řádek. Po prvním ťuknutí obojí navždy zmizí a zůstane čistá runa se jménem.'],['2. První slovo a šipka','Pod jménem stojí pořád první význam runy a šipka, stejná jako jinde v appce, kde se něco rozbalí.'],['3. Tenká linka pod jménem','Jméno vypadá jako odkaz. Nic nehýbe a nic nepíše, ale zůstává pořád.']].map(function(q,i){return telV('p1',q[0],q[1],{misto:'cesty',v:i+1})});
 var M=[['Životní runa','Slovo vedle kamene navíc rozsvítí své místo v textu, jako dnes.','zivotni'],['Runa dne','Věta zůstane vidět i s otevřeným významem.','den'],['Čtení','Malý kámen vyroste, text se posune dolů.','cteni'],['Výklad','Vybraná runa vystoupí doprostřed.','vyklad'],['Záznam v deníku','Stejná hlavička jako u čtení.','denik']].map(function(q){return telV('p2',q[0],q[1],{misto:q[2],v:1,vyklad:q[2]==='vyklad',tvar:q[2]==='vyklad'?1:0})});
 document.getElementById('znovu').onclick=function(){P.forEach(function(a){a.znovu()})};

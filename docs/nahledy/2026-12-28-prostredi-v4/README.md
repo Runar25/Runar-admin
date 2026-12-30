@@ -10,7 +10,7 @@ Zadání: hlášení ownera 2026-12-28 50122d0b a 6944b32b (prostředí, návod 
 | 1 Tah | žádný formulář; co táhneš a pro koho jsou dvě slova nad kameny, vpravo HOW IT WORKS | single „inputs“; rozmístění návrh |
 | 1 Tah u výkladu | navíc oblast života, jednou a dobrovolně (pět míst z karty lucerna) | vyklady „area of life“ |
 | 2 Cesta runy | tři jména sfér, pod každým jedna věta s oběma stranami, LET RÚNAR CHOOSE; „read before“ u té, kterou už člověk četl | single „choice of sphere“, „name of the sphere“, otevřené 17 |
-| 3 Čtení | čtyři věty, svíčka svisle; Rune Seeker má pod nimi ✦, ostatní tlačítko TURN THE STONE OVER | single „flow“, zrcadlo |
+| 3 Čtení | čtyři věty, svíčka svisle; Rune Seeker má pod nimi ✦, ostatní tlačítko TURN THE STONE OVER (od W-43 LOOK INTO THE MIRROR) | single „flow“, zrcadlo |
 | 4 Zrcadlo | kámen je vidět zezadu, text nahradí čtení, ‹ BACK ho vrátí | zrcadlo „turns it over“; kámen zezadu návrh |
 | 5 Lucerna 1 | vlastní obrazovka po Zrcadle: celý obraz, nebo jedno z pěti míst; u výkladu rovnou zvolená oblast | lucerna |
 | 6 Lucerna 2, poznámka | jen Rune Wanderer; nakonec vlastní poznámka a deník | lucerna; navrat (R-3, návrh) |
@@ -89,3 +89,8 @@ slova pod oblastí jsou jen ke čtení.
 
 ## Otevřené z karet, náhled o nich nerozhoduje
 Čtení bez sféry (17) · Blank (70) · čtení pro někoho jiného (71) · jméno a čas (11, 12) · jestli výklad bude mít i otázku (vyklady „with and without a question“).
+
+## Srovnání s tím, co je vybrané (2026-12-30)
+Owner: *„vsiml jsem si ze rikas turn the stone over kdyz prechazime na zrcadlo. to nedava smysl … kde jeste mame nejake nesrovnalosti?“* a *„ano, změň tlačítko na
+LOOK INTO THE MIRROR a oprav náhledy“* (W-43). Celá cesta teď běží na stroji z `../2026-12-30-sfery-a-lucerna2/stranka.py`: označení cesty a OPEN THE READING, světlo po
+kameni bez „?“, konec pro Rune Seeker, zlatý proužek Lucerny 2, poznámka místo KEEP IT IN THE JOURNAL. Tabulky výš popisují starší kola; co platí, je v `kostra/rozhrani-v4.md`.

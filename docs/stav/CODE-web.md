@@ -28,11 +28,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-43** (2026-12-30) Tlačítko k Zrcadlu LOOK INTO THE MIRROR místo TURN THE STONE OVER a srovnat podle toho náhledy?
 
 ## Zodpovězeno
+- (2026-12-30) W-43 „ano, změň tlačítko na LOOK INTO THE MIRROR a oprav náhledy“ → hotovo; oblasti Lucerny skryté, dokud nemají texty; IS popisky dodělat.
 - (2026-12-30) W-42 „nechame mirror“; jména se musí hodit i pro islandštinu → `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-40 „do rune colection davat sfery nebudeme!!“; W-41 „kamen se otoci.“ → `kostra/rozhrani-v4.md`.
-- (2026-12-30) W-38 „prouzek. nejlepsi.“; W-39 „zatim nechavame rub kamene. zaloha je pripravena.“ → `kostra/rozhrani-v4.md`, kroky 4 a 6.
 - (2026-12-30) W-36 a W-37 „ano“; W-34 prázdná runa později; W-35 hlas: pevné texty ano, jinak napřed spočítat → spočítáno, `kostra/rozhrani-v4.md`, Missing 3.
 - (2026-12-30) W-30 „A“ s výběrem a zamčeným tlačítkem, B záloha; W-31 „text jako 1. lucerna jako 2.“; W-32 věty musí projít testem → CODE-v4; W-33 LET THE RUNES DECIDE → `kostra/rozhrani-v4.md`.

@@ -12,7 +12,7 @@ g = {'__file__': VZOR, '__name__': 'vzor'}
 exec(compile(zdroj[:zdroj.index("KOLEKCE = r'''")], VZOR, 'exec'), g)
 v4 = zdroj[zdroj.index("V4 = r'''") + 9:]
 STYL = v4[v4.index('__ZAKLAD__') + 10:v4.index('</style>')]
-STROJ = v4[v4.index('<script>') + 8:v4.index("var VY=tel(")]
+STROJ = v4[v4.index('<script>') + 8:v4.index("var VY=telS(")]
 
 
 # Slova vedle kamene se vejdou vždy (owner 2026-12-30: „nemelo by to pretekat. automaticky zmenit velikost pisma?“): napřed povyroste kámen
@@ -102,26 +102,27 @@ obraz=function(s){var m=s.misto,h,cte='<div class="ct">'+svicka()+'<p class="tx"
  if(m==='cesty')h=lista('RUNE READING',1)+'<div class="te">'+hlava(s,84)+nap(s.v)+CESTY.map(function(n,i){return '<div class="sf"><b>'+n+'</b><i>'+D.m[i]+'</i></div>'}).join('')+'</div>';
  if(m==='zivotni')h=lista('LIFE RUNE',0,1)+'<div class="te zivot"><p class="nadr">YOUR LIFE RUNE</p>'+hlava(s,104)+nap(s.v)+'<div class="cl">'+pruhy(7)+'</div><button class="odkud" data-x="odkud" aria-expanded="false">Where this rune comes from'+SIP+'</button><p class="pvd" hidden>__PUVOD__</p></div>';
  if(m==='den')h=lista('RUNE OF THE DAY',0,1)+'<div class="te">'+hlava(s,104)+nap(s.v)+'<p class="ve">In the dark, a thing is free to be any size.</p><button class="bt">OPEN THE READING</button></div>';
- if(m==='cteni')h=lista('RUNE READING',1,1)+'<div class="te">'+hlava(s,64)+'<p class="kw" style="margin:2px 0 4px">What the Light Shows</p>'+nap(s.v)+cte+'<button class="bt">TURN THE STONE OVER</button></div>';
+ if(m==='cteni')h=lista('RUNE READING',1,1)+'<div class="te">'+hlava(s,64)+'<p class="kw" style="margin:2px 0 4px">What the Light Shows</p>'+nap(s.v)+cte+'<button class="bt">'+DO_ZR+'</button></div>';
  if(m==='denik')h=lista('JOURNAL',1,1)+'<div class="te"><p class="dat">28 December 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 4px">What the Light Shows</p>'+nap(s.v)+'<p class="tx">'+D.ct.join(' ')+'</p><p class="ot">✦ '+D.my+'</p></div>';
  if(m==='vyklad')h=lista('RUNE READING',1,1)+'<div class="te">'+leziVyklad(s).replace(/<div class="nm">[\s\S]*$/,'<div class="nm">'+nap(s.v,1)+'</div>')+'<div class="ct">'+svicka()+TVARY[s.tvar].r.map(function(n){return '<p class="nd">'+n+'</p>'+pruhy(3)}).join('')+'</div></div>';
  return h};
+/* zac.volne = telefon jde celou cestou (jinak ‹ BACK vrací na začátek), zac.cesta = kroky řídí základ */
 function telV(kam,nazev,popis,zac){
- var a=tel(kam,nazev,popis,zac,1),z=a.z,s=a.s,umi=false,zp=!!z.querySelector('.zp'),puv=a.kresli;
+ var a=tel(kam,nazev,popis,zac,!zac.volne),z=a.z,s=a.s,umi=false,puv=a.kresli;
  function dopln(){z.className='ap v'+s.v+(umi?' umi':'');if(s.v===1)[].forEach.call(z.querySelectorAll('.kn'),function(b,i){var l=b.firstChild.cloneNode(true);l.setAttribute('class','lesk');l.style.setProperty('--d',i*.28+'s');b.appendChild(l)})}
  function obnov(){puv('bez');dopln()}
  function stav(){var je=s.oz!=null;z.classList.toggle('je',je);if(je){umi=true;z.classList.add('umi')}
   var nm=z.querySelector('.nm');if(nm){var x=nm.querySelector('i');if(x)x.remove();if(!je)nm.innerHTML=nap(s.v,1)}
   var na=z.querySelector('.na');if(na)na.setAttribute('aria-expanded',je);
-  if(!zp){var b=z.querySelector('.zp');if(je&&!b){b=document.createElement('button');b.className='zp';b.dataset.j='zpet';b.textContent='‹ BACK';z.querySelector('.nv').prepend(b)}else if(!je&&b)b.remove()}
+  {var b=z.querySelector('.zp');if(je&&!b){b=document.createElement('button');b.className='zp';b.dataset.navic=1;b.dataset.j='zpet';b.textContent='‹ BACK';z.querySelector('.nv').prepend(b)}else if(!je&&b&&b.dataset.navic)b.remove()}
   if(!je)[].forEach.call(z.querySelectorAll('.sv_'),function(q){q.classList.remove('sv_')})}
  /* životní runa: slovo vedle kamene rozsvítí místo v textu, jako dnes */
  z.addEventListener('click',function(e){var w=e.target.closest('.zivot .vz.oz .vt b'),o=e.target.closest('[data-x=odkud]'),b=e.target.closest('[data-j=zpet]');
   if(w){e.stopImmediatePropagation();var i=[].indexOf.call(w.parentNode.children,w),byl=w.classList.contains('sv_');[].forEach.call(z.querySelectorAll('.sv_'),function(q){q.classList.remove('sv_')});if(!byl){w.classList.add('sv_');z.querySelectorAll('.cl .sd')[i+1].classList.add('sv_')}return}
   if(o){e.stopImmediatePropagation();var p=o.nextSibling,n=p.hidden;p.hidden=!n;o.setAttribute('aria-expanded',n);if(n)p.scrollIntoView({block:'nearest',behavior:KLID?'auto':'smooth'});return}
-  if(b&&s.oz==null)e.stopImmediatePropagation()},true);
+  if(b&&s.oz==null&&!s.cesta)e.stopImmediatePropagation()},true);
  z.addEventListener('click',stav);
- a.znovu=function(){umi=false;obnov();stav()};dopln();VSE.push(a);return a}
+ a.znovu=function(){umi=false;obnov();stav()};a.dopln=dopln;dopln();VSE.push(a);return a}
 var P=[['1. Světlo přejede po kameni (vybráno)','Po kameni jednou za chvíli přejede světlo a pod jménem stojí jeden řádek. Po prvním ťuknutí obojí navždy zmizí a zůstane čistá runa se jménem.'],['2. První slovo a šipka','Pod jménem stojí pořád první význam runy a šipka, stejná jako jinde v appce, kde se něco rozbalí.'],['3. Tenká linka pod jménem','Jméno vypadá jako odkaz. Nic nehýbe a nic nepíše, ale zůstává pořád.']].map(function(q,i){return telV('p1',q[0],q[1],{misto:'cesty',v:i+1})});
 var M=[['Životní runa','Slovo vedle kamene navíc rozsvítí své místo v textu, jako dnes.','zivotni'],['Runa dne','Věta zůstane vidět i s otevřeným významem.','den'],['Čtení','Malý kámen vyroste, text se posune dolů.','cteni'],['Výklad','Vybraná runa vystoupí doprostřed.','vyklad'],['Záznam v deníku','Stejná hlavička jako u čtení.','denik']].map(function(q){return telV('p2',q[0],q[1],{misto:q[2],v:1,vyklad:q[2]==='vyklad',tvar:q[2]==='vyklad'?1:0})});
 document.getElementById('znovu').onclick=function(){P.forEach(function(a){a.znovu()})};
