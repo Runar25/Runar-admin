@@ -1283,3 +1283,14 @@ něco lidem bližšího; víc napětí nechtěl v jednom čtení, ale jako varia
 **Ověřeno v kódu a souborech:** dvě schválené větve tužky už jsou (#215 papír povolí, #250 ruka se zastaví nad papírem, H276) · runa dne „Let the runes decide“
 je prostá náhoda z 25 bez paměti (`v2/runar-runa-dne.js` `rodNahoda`), text se ale neopakuje (server vybírá neviděnou variantu) · stejná runa aspoň 3× v 5
 tazích má u prosté náhody pravděpodobnost asi 1,5 % · appka motivy obrazů umí hlídat (8. sloupec `RUNE_IMAGES`), u bot a ohně na pláži ho ale nemá vyplněný.
+
+## 80. Dřevo pryč; Gemini k mým otázkám 137 a 141–143 (2026-12-30)
+
+Owner H301, H302. Zeptal se, zda pak závěry platí stejně. **Mění se:** role „uzavřený“ (kovárna, dřevo) zmizela, zbývají tři; obraz, který děj zavírá, se nebere (T25).
+Otázka o dřevu jako tiché variantě odpadá. U ohně na pláži zbyl v appce jeden obraz, dvojice k hlídání je jen u boty. Sféra Keeping the Flame má v appce tři
+obrazy (poleno, konvice, oheň) a o Vánocích čtvrtý (plamen). Věta o naplaveném dříví ve čtení o ohni na pláži zůstává.
+
+**Gemini (owner vložil):** (1) v mé tabulce rolí chyběl K27 (ověřeno, patří mezi otevřené volby: nic ještě nerozhodnuto, slepý čtenář viděl obě strany);
+(2) prosté „platí“ by schválilo i neschválené znění napětí 3.3e (ověřeno, ptát se zvlášť); (3) K68 je na hraně dvou rolí — role jsou pomůcka k psaní 3. věty,
+ne pravidlo ke schválení; (4) motivy zapnout obecně (v kódu už obecné je, chybí jen vyplnit sloupec; hlídá jen dva tahy po sobě); (5) runa dne: vynechat
+posledních 5–7 dní, nebo balíček 25 bez vracení; mně vychází lépe posledních 7 dní (u balíčku je ke konci další runa předvídatelná).

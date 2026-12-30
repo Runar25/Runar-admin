@@ -212,7 +212,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   }
   const pFe = zadani(u(''), runa('Fehu'), 'en');
   rekni(!dataVada, 'stálá čtení: věta 2 a ✦ bez věcí z obrazu, jméno jen ve verzi jmeno, věta 4 je otázka (vadných ' + dataVada + ')');
-  rekni(stN >= 88 && jmN > 0 && !stVada, 'stálé čtení: ' + stN + ' EN zadání — text i ✦ doslova jednou, nic, co by ho měnilo, jméno runy jednou ze čtyř (celkem ' + jmN + '×), draws (vadných ' + stVada + ')');
+  rekni(zapnute.length >= 8 && stN === zapnute.length * 8 && jmN > 0 && !stVada, 'stálé čtení: ' + stN + ' EN zadání — text i ✦ doslova jednou, nic, co by ho měnilo, jméno runy jednou ze čtyř (celkem ' + jmN + '×), draws (vadných ' + stVada + ')');   // 2026-12-30 (H302): počet se čte z obrazů, ne napevno 88
   rekni(!otVada && !isVada && pFe.indexOf(VT) === -1 && /READING ANGLE/.test(pFe) && /Length, once more/.test(pFe), 's otázkou tazatele (vadných ' + otVada + '), islandsky (vadných ' + isVada + ') a u Fehu běžná cesta');
   vm.runInContext('IMG_PIN = null;', S);
   // 8) 2026-12-07 sváteční obraz (IMG_SVATKY): mimo okno nikdy · v okně padne hned a do konce roku už ne, ani u dalšího čtení · další rok znovu · ne dřív
@@ -232,7 +232,7 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   den(2029, 12, 24); const ot2 = padlSv('Othila', 'en');
   rekni(jPred === 0 && jPo === 'solstice' && ge === 'jol' && ot === 0 && ot2 === 'jol', 'sváteční obraz dalších run: Jera až po slunovratu, Vánoce jednou za rok napříč runami (' + [jPred, jPo, ge, ot, ot2].join('/') + ')');
   const st2 = IM.filter((r) => r[11] && !S._imgVypnuto(r)).map((r) => r[0] + ' ' + S._imgStitek(r));
-  rekni(st2.length > 10 && new Set(st2).size === st2.length && st2.every((x) => /S\d\.\d+$/.test(x)) && IM.every((r) => !r[11] || S._sferaJmeno(r[0], r[11], 'en') && S._sferaJmeno(r[0], r[11], 'is')),
+  rekni(st2.length >= 8 && new Set(st2).size === st2.length && st2.every((x) => /S\d\.\d+$/.test(x)) && IM.every((r) => !r[11] || S._sferaJmeno(r[0], r[11], 'en') && S._sferaJmeno(r[0], r[11], 'is')),
     'štítek pro ownera: každý obraz sféry má své S<sféra>.<pořadí> a každá sféra jméno (' + st2.length + ' obrazů)');
   rekni(nic.every((x) => x === 0) && prvni && pak === 0 && tyzRok === 0 && dalsi && dalsiPak === 0,
     'sváteční obraz: jen v okně kolem svátku, hned napoprvé, pak až příští rok (mimo okno ' + nic.join('/') + ', po prvním ' + pak + '/' + tyzRok + '/' + dalsiPak + ')');

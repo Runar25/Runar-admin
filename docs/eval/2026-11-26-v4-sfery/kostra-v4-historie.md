@@ -687,6 +687,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 298. **Čtení otevřené z runy dne stojí jako každé jiné** (2026-12-30, k otázce na cenu čtení z runy dne): *„3. A 4. ano. urcite!“* (k tomuto bodu patří „4. ano. urcite!“) · Jak tomu rozumíme: runa dne sama zůstává zdarma; čtení otevřené z ní ubere jedno čtení runy a cena je vidět před klepnutím.
 299. **Obraz kovárny vypnout** (2026-12-30, k bodu 140 o obrazech bez napětí): *„140. kovarnu vypnout.“* · Jak tomu rozumíme: obraz s výhní (K04) se do čtení nedává; nový obraz místo něj jsme si neslíbili.
 300. **Skoro stejné obrazy nedávat vedle sebe, ale jako varianty téhož** (2026-12-30, k bodům 137–139, položeno s otázkou, zda to dává smysl): *„pokud jsou nejkae obrazy prakticky stejne jako treba 138. stone a 137. pisek tak bych je nedaval asi vedle sebe ale jako jinou variantu tehoz?“* · Jak tomu rozumíme: obrazy se stejným motivem (kámen a písek v botě) jsou jedna rodina, nabídne se z ní jen jeden a ostatní přijdou jindy; potvrzuje H205.
+301. **Slabý obraz se upraví, nebo vyřadí** (2026-12-30, k bodu o dřevě na pláži, které jsem označil za slabé): *„pokud je to slabe tak bud ho upravit nebo vyradit.“* · Jak tomu rozumíme: obraz, o kterém víme, že je slabý, se nenechává jako tichá varianta; buď se přepíše, nebo jde pryč.
+302. **Poslední dřevo na pláži se ruší** (2026-12-30): *„kovarna je vypnuta a tedy pryc a ted rusim i posledni driftwood.“* · Jak tomu rozumíme: oba obrazy jsou pryč, i ze čtení v appce; věta o naplaveném dříví uvnitř čtení o ohni na pláži je jiná věc a zůstává.
 
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |

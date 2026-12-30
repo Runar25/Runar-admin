@@ -723,7 +723,7 @@ var RUNE_IMAGES = [
   // 2026-12-20 (owner H206, dávka B5): věta 1 končí u suku — co se s násadou stane, říkají až dvě pokračování věty 3 (dřív to věta 1 prozradila sama).
   ['Kenaz', 'any', 'Þegar þú tálgar skeið við eldavélina lendirðu á kvisti.', 'The spoon is half carved when the knife stops.', 'það sem efniviðurinn leyfir', 'what the material allows', 'D', '', '', '', '', 'S2', 'lzice'],
   ['Kenaz', 'any', 'Blýantsstrikið sést varla og pappírinn er þunnur.', 'The pencil barely leaves a line on the paper.', 'hversu mikið er nóg', 'how much is enough', 'D', '', '', '', '', 'S2', 'tuzka'],
-  ['Kenaz', 'any', 'Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö.', 'On the beach, the last piece of driftwood goes on the fire.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3', 'drevo'],   // skládačka F
+  ['Kenaz', 'any', 'Rekaviðurinn í fjörunni klárast og brátt lýsir eldurinn aðeins upp ykkur tvö.', 'On the beach, the last piece of driftwood goes on the fire.', 'eldur sem þarf næringu', 'fire that needs feeding', 'E', '', '', '', '', 'S3'],   // skládačka F · vypnuté 2026-12-30 (H302)
   ['Kenaz', 'any', 'Þegar eldurinn í fjörunni tekur við sér koma hinir einn af öðrum og setjast.', 'When the fire on the beach catches, the others come one by one to sit.', 'eldurinn sem safnar fólki saman', 'the fire that gathers people', 'E', '', '', '', '', 'S3'],
   ['Kenaz', 'any', 'Eldurinn í fjörunni er að slokkna og allir færa sig aðeins nær.', 'The fire on the beach burns low, and everyone moves a little closer.', 'það sem allir njóta góðs af', 'what everyone enjoys', 'E', '', '', '', '', 'S3', 'ohen'],
   // 2026-12-07: místo celé zimy jen kolem Vánoc (IMG_SVATKY). Dřív: H jen v zimě (owner 2026-12-04 20:34 „dobrý obraz kolem Vánoc. přes rok by to mělo být něco jiného“); admin volba ho pustí kdykoli.
@@ -872,7 +872,9 @@ var IMG_VYPNUTE = [
   // 2026-12-20 (owner H215, H217): lucerna na vrcholu hory není věrohodná; vrchol stojí na pochodni K09
   'Kenaz|Í ljósaskiptunum á toppn',
   // 2026-12-23 (owner V-31 „bez obrazu“, H238): čára, která se konečně povede — větu odmítl už 3. 12., obraz tehdy nechal zapnutý.
-  'Kenaz|Línan sem þú dregur allt'
+  'Kenaz|Línan sem þú dregur allt',
+  // 2026-12-30 (owner H301, H302): slabý obraz se upraví, nebo vyřadí — poslední dřevo na pláži už jde na oheň, není co rozhodnout.
+  'Kenaz|Rekaviðurinn í fjörunni '
 ];
 function _imgVypnuto(row) { return IMG_VYPNUTE.indexOf(_imgId(row)) !== -1; }
 
@@ -974,11 +976,6 @@ var SFERY_VETY = {
       v3: 'They look at the driftwood at the edge of the light, and nobody gets up.',
       v4: 'What does it cost to be the first to stand?',
       mysl: 'What everyone enjoys is easily left to someone else.' },
-    drevo: { napeti: '',   // žádné schválené napětí hesla na konec večera nesedí (#198)
-      v2: ['Some evenings are at their best just before they end.'],
-      v3: 'Slowly the light draws in, until it reaches only those who stayed.',
-      v4: 'What gets said in the light that is left?',
-      mysl: 'An ending can have a warmth of its own.' },
     poleno: { napeti: '3.3e',
       v2: ['Help does not always come ready to use.'],
       jmeno: 'Kenaz shows how the one who comes to help may need help first.',

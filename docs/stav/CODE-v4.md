@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-29 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-143
+**Poslední číslo otázky:** V-144
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér schválené napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -24,7 +24,7 @@
 - **Kenaz, dvě jeho hlášení z appky (bug_reports 322156bc, 1e9ecdd1, 12-22), přečíst celá před prací na Kenazu; nápady, ne rozhodnutí:** smí Kenaz nést drobné dráždění, které neřešené narůstá? · konvice = symbol naléhavosti, do kterého si člověk dosadí své; 4. věta by mohla mluvit o volání naléhavosti proti dokončení myšlenky (on: surový návrh).
 
 ## Otázky ownerovi
-- **Čeká** (12-30): V-137–139 napětí u obrazů · V-141 motivy v appce · V-142 dřevo · V-143 opakování runy dne.
+- **Čeká** (12-30): V-137 napětí u obrazů · V-141 motiv bota · V-143 runa dne · V-144 znění 3.3e. (Kovárna a dřevo pryč, H299, H302.)
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - CODE-read 2026-12-27 své návrhy stáhl (štítky výroků, pohled na staré zprávy): neprovádět. Bod 5 Zrcadla („what it adds“) je v kartě nepotvrzený, patří do cesty Zrcadla tady.
 - **V-49** (12-26) Má mít i ✦ každé čtení vlastní?

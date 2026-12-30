@@ -4118,6 +4118,36 @@
      "otázka"
     ]
    }
+  },
+  "H301": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "What happens to an image judged weak?",
+   "vyklad": "A weak image is either rewritten or removed, not kept as a quiet variant.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "0f31c8a9c4a8",
+    "kde": [
+     "2026-12-30 10:28 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H302": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Does the last driftwood image stay as a quiet variant?",
+   "vyklad": "No: the last driftwood image is cancelled, like the forge, including its reading in the app.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "7f6668c6e426",
+    "kde": [
+     "2026-12-30 10:28 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
