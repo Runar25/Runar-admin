@@ -1531,3 +1531,28 @@ motivu“ (ten řídí, co se nabídne); otočení kamene (H327) už neplatí, H
 
 **Opraveno hned:** #165, #167, #183, #198, #268, #269, #270. **Čeká na ownerovo „platí“** (platné řádky): T25 (proti H315), řádek Lucerny 2 (H221), později „writer inputs“ v kartě single (počet vzorových čtení).
 **Zbývá:** filtr obrazů a stíny v balíčku (`scripts/utils/zdroje.js`) a dělení verdiktu (`stav_runy.js`) po pushi.
+
+## 94. Druhé kolo Gemini: co ještě není ono (2026-12-30)
+
+Owner: *„gemini rika ze to jeste neni ono … zkontroluj to!“* (https://share.gemini.google/6Ck3KW48UBDO). Ověřeno po bodech:
+
+| výtka | ověření | co s tím |
+|---|---|---|
+| T25 v navrženém znění stále vyjmenovává, co smí věta 3 | pravda: pravidla věty 3 vlastní karta single (řádky „3 shift“, „3 — where the scene may stop“); kopie v pravidle obrazu se znovu rozejde | kratší znění bez kopie, čeká na „platí“ (V-166) |
+| řádek Lucerny 2 má nejasné *it* a zní jako překlad | pravda | přepsáno, čeká (V-167) |
+| zákaz „A, nebo B?“ pisatel nedostává | pravda: owner ho vzal s R-5 (H208), při čištění 24.–25. 12. spadl mezi 🔶 (§64) | doplnit do řádku „4 closing point“, čeká (V-168) |
+| „writer inputs“ jmenuje tři čtení a vstupy, které neexistují | pravda | přepsáno, čeká (V-169) |
+| pravidlo o slovech ohně má kopii v 🔶 řádku „1 — source and angle“ | pravda | smazána |
+| Lucerna 2 cituje starší znění | pravda (🔶 řádek) | nahrazeno schváleným #179 |
+| souhrnné tabulky rejstříku jsou zamrzlé | pravda | sloupec „valid now“ smazán, oddíl rozporů označen jako snímek |
+| §8.4: emoce mimo čtení mezi čteními | pravda | #113 přeřazen |
+| §8.4: stará věta 3 polena, Lucerny #142 a #173, neúplné #245/#257 | owner je schválil (nebo jsou pevný text appky), oddíl pisatel nedostává | ponecháno; obě Lucerny posoudit u kroku Lucerny |
+| v balíčku chybí K21, K51, K68 | K51 owner schválil (H234), tabulka to neuváděla; K21 a K68 sám neposoudil | K51 doplněn |
+| T05, T13 v balíčku chybí | T05 platí jen pro těžké runy, T13 pro rozhovor s člověkem | nic |
+| „nebo jen stop“ musí být cena volitelná | cena je ✅ vlastnost silného čtení (`kostra/runar.md`), jen nemusí být ve větě 3 | do T25 nepatří |
+| 4 „does not repeat ✦“ je kruhové | kontroluje se, až když se píše ✦ | nic |
+| jeden řádek na schvalovanou větu, generovat souhrny | přepsat 270 řádků se nevyplatí; po pushi kontrola, že věta s ❌ není v §8.4 | stav |
+
+**✦ k polenu, dva slepí čtenáři (pokyn A a B, v1 vedle dnešní věty 2; čtenáři měli v kontextu pravidla projektu, takže nebyli úplně slepí):**
+obě bez chyby. A: v1 ke čtení patří, je blízko věty 2. B: kdyby měla zůstat jedna, v2, protože v1 slibuje, že pomoc něco dá, a to se komu
+pečuje o umírajícího nemusí stát.
