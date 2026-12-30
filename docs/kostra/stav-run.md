@@ -16,7 +16,7 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 |---|---|---|---|---|---|---|---|---|
 | 1 What the Light Shows | ✅ 2 | ✅ 9 · 🔶 8 | ✅ 4 · 🔶 3 | ✅ 2 · 🔶 1 | ✅ 1 | ✅ 1 · 🔶 1 | ✅ 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 | 2 Taking Shape | ✅ 2 | ✅ 2 · 🔶 9 | ✅ 1 | ✅ 1 · 🔶 1 | — · 🔶 2 | ✅ 3 · 🔶 1 | ✅ 1 · 🔶 2 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
-| 3 Keeping the Flame | ✅ 5 | ✅ 10 · 🔶 5 | ✅ 3 · 🔶 3 | — · 🔶 2 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **✦** (napřed projít čekající nápady karty: N14, N15) |
+| 3 Keeping the Flame | ✅ 5 | ✅ 10 · 🔶 6 | ✅ 3 · 🔶 3 | ✅ 1 · 🔶 1 | ✅ 2 · 🔶 1 | ✅ 2 · 🔶 2 | ✅ 2 · 🔶 1 | **sféra hotová (napětí, obraz, čtení, ✦, Zrcadlo, Lucerna)** |
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #181 · 2026-12-22 · single · Kenaz · S1 torch continuations inside 3.1b · v5 (replaces *At the edge of its light a narrow path tur
 - #230 · 2026-12-23 · mirror · Kenaz · S2 spoon (3.2b) · v5 (replaces #225, tunes v3 = #221) · V4 · proposal · package dcaed97d36 — 

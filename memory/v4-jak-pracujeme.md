@@ -19,3 +19,7 @@ Jak s ownerem stavíme V4 (H254, H258–H260, 2026-12-26/27); celé znění v ro
 **How to apply:** před každým návrhem textu V4 otevři cestu té části; připomínka k jednomu místu mění jen to místo.
 
 **Řádek karty k potvrzení:** anglický text dej hned pod číslo otázky, odsazený (aspoň 3 mezery), jinak ho `ano.py` k číslu nepřiřadí a owner musí potvrdit znovu (stalo se u otázky 150, 2026-12-30).
+
+**Pravidlo k potvrzení jen s ukázkou** (owner 2026-12-30: *„se me ptas jestli ten radek plati aniz by jsi mi ukazal jedine cteni“*): vedle řádku
+věta nebo celé čtení, na kterém je vidět, že drží, a protipříklad, který ho porušuje. Co se na textu ukázat nedá (vstupy pisatele, soubory), není otázka pro ownera.
+

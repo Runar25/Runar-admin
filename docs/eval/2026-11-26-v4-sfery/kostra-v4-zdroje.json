@@ -4693,6 +4693,13 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H338": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-30 v této session, odpověď na otázku 163.",
+   "otazka": "Which of the two thoughts for the wet log stays?",
+   "vyklad": "Both, one at a time; the thought is to be more varied and drawn from what the things of the image can stand for in life."
   }
  }
 }

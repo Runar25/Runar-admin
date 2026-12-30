@@ -42,6 +42,8 @@ Skrifað á íslensku eftir að enski textinn var samþykktur, ekki þýtt. Athu
 
 ## 7. Images — the one store (used only when a text is written; never a definition)
 
+## 7.1 Breakdown under the image 🔶 (proposal; row “breakdown under the image”, card `sfery-a-obrazy.md`, H288)
+
 ## 8. Texts by layer
 
 ## 9. Beside other runes (for spreads) 🔶

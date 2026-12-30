@@ -1566,3 +1566,18 @@ pečuje o umírajícího nemusí stát.
 - **Karta rozhraní** (`scripts/verify_kostra_v4.js --cidlo`): změnila-li se od srovnání s kartami V4, hlásí to prvním řádkem; po srovnání
   `--srovnano`. Změny od 19363b7 (W-44, vodní hladina) prošly: karta Zrcadla hladinu má, jiná karta V4 starou podobu nenese.
 
+## 96. Rozklad pod obrazem: platil od 29. 12. a nikdy nevznikl (2026-12-30, H338)
+
+Owner: *„z nejakeho duvodu preskakujes … vytvaris pravidla bez kontroly, jdes silou za vysledkem myslenky, ale chybit samotna podstata“*.
+
+- **Zjištění (ověřeno):** řádek „breakdown under the image“ ✅ H288 říká *before any sentence is written*; žádný obraz rozklad neměl a
+  `zdroje.js` pisateli psal „write without it“. Stejně bez obsahu a bez kontroly stojí „where a person finds themselves“. Věty 4 (#266–#269)
+  i ✦ (#194, #270) k polenu tak vznikly bez zdroje a ladily se pravidly.
+- **Oprava:** čtení V4 jen k obrazu se schváleným rozkladem; ✦, Zrcadlo a Lucerna bez něj MISSING (testy 32, 33). Řádek „co má čtení říct“
+  je v rozkladu jako **Says**.
+- **Cesta od obrazu:** obraz → rozklad (slovo po slově, pět jevišť, co dává a bere, Says) → čtyři věty → ✦ (zásoba) → Zrcadlo → Lucerna.
+  Zrcadlo a Lucerna zatím nemají řádek „Needed to write“, takže se jim balíček nesloží.
+- **Gemini (text vložený ownerem):** shoda, že rozklad chybí a obě ✦ nechat. Jeho hotová odpověď čísluje 164–167, jde ale o 166–169; poslaná
+  tak by potvrdila jiné řádky. Jeho doplnění vstupů pisatele: oddíly 11 a 4.1 hesla pisatel dostává; otázku 169 stahuju (ownerovi není co posoudit).
+  Jeho obava „víc ✦ × Zrcadlo“: ✦ a Zrcadlo tentýž člověk nevidí (H183, H188), zásoba ✦ se střídá sama.
+

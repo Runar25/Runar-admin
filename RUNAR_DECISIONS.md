@@ -241,3 +241,12 @@
 - **Hranice:** když se GitHubu nespustí ani push, nevyjde nic; pozná to noční `nasazene_vs_repo.py --provoz`.
 - **Nosič:** `scripts/appka_nasad.py --test` (přes `verify_samotesty.py`), útok v `scripts/protipriklady.py`.
 - Affected doc(s): `.github/workflows/appka-cloudflare.yml`, `docs/stav/CODE-tune.md`.
+
+## 2026-12-30 (16) — Bez schváleného rozkladu pod obrazem se k obrazu nepíše
+
+- **Rozhodl:** CODE-v4 (technické: prosazení ✅ řádku „breakdown under the image“, H288); podnět owner 2026-12-30 (pochybnost): *„vytvaris pravidla bez kontroly“*.
+- **Proč:** řádek platil, žádný rozklad nevznikl a balíček pisateli říkal „write without it“.
+- **Co:** čtení V4 bere jen obraz se schváleným rozkladem v hesle (oddíl 7.1); ✦, Zrcadlo a Lucerna bez rozkladu hlásí MISSING.
+- **Nosič:** `scripts/utils/zdroje.js` (testy 32, 33) a `scripts/verify_zdroje.js`.
+- Affected doc(s): `docs/runy/kenaz.md` §7.1 · `docs/eval/2026-12-19-jadro-cteni/README.md` §96.
+
