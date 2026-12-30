@@ -46,7 +46,7 @@
       "understanding": "He describes. No 'I', 'I have seen', 'I know' in any content text.",
       "allowed": "Open: welcome lines of today's app (question 84).",
       "source": "D 2026-12-15 (1) · H156 · H157",
-      "patterns": ["\\bI (have|had|know|knew|see|saw|think|remember)\\b", "\\bI've\\b"],
+      "patterns": ["\\bI (have|had|know|knew|see|saw|think|remember)\\b", "\\bI('ve|'m| am)\\b"],
       "rejected_examples": ["I have seen this rune many times."]
     },
     {
@@ -55,7 +55,7 @@
       "understanding": "If a line could be a horoscope or a fridge magnet, it goes. 'Journey' is never a metaphor for growth.",
       "allowed": "",
       "source": "4J6 · 4J9 · DEF_CHAR_EN.never, .grammar",
-      "patterns": ["\\bembrace\\b", "\\byour truth\\b", "\\bthe universe\\b", "\\btrust the process\\b", "\\bstep into your power\\b", "\\bdeep within\\b", "!"]
+      "patterns": ["\\bembrace\\b", "\\byour truth\\b", "\\bthe universe\\b", "\\btrust the process\\b", "\\bstep into your power\\b", "\\bdeep within\\b", "\\b(your|life's|inner|personal|spiritual|healing) journey\\b", "\\b(it|this|life) is (a|the|your) journey\\b", "!"]
     },
     {
       "id": "T08", "core": "4J10", "weight": "decision", "applies_to": ["all"],
@@ -70,7 +70,7 @@
       "understanding": "No statement of when something happened or how long it lasted (years, months, 'last summer', 'yesterday', 'ten days ago'). The model turns it into a claim about the reader's past, and a reader for whom it is different falls out of the text.",
       "allowed": "An open 'for a while'; a word of time that carries the rune itself (Jera, the turn of the year), with a reason.",
       "source": "4J12 · H76 · H161",
-      "patterns": ["\\b(yesterday|tomorrow|since then|last (week|month|year|summer|winter|spring|autumn))\\b", "\\b(\\d+|many|some|a few|few|several|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty) (days|weeks|months|years|decades) (ago|later|before|earlier)\\b", "\\b(days|weeks|months|years|decades) (ago|later|before|earlier)\\b", "\\bfor (days|weeks|months|years|decades|ages|hours)\\b", "\\ball (day|night|morning|evening|week|year|winter|summer)\\b", "\\ba year ago\\b", "\\bin (may|june|july|august|september|october|november|december|january|february|march|april)\\b"],
+      "patterns": ["\\b(yesterday|tomorrow|since then|last (week|month|year|summer|winter|spring|autumn))\\b", "\\b(\\d+|many|some|a few|few|several|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty) (days|weeks|months|years|decades) (ago|later|before|earlier)\\b", "\\b(days|weeks|months|years|decades) (ago|later|before|earlier)\\b", "\\bfor ((\\d+|a|an|many|some|a few|few|several|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty) )?(hour|day|week|month|year|decade|age)s?\\b", "\\ball (day|night|morning|evening|week|year|winter|summer)\\b", "\\ba year ago\\b", "\\bin (may|june|july|august|september|october|november|december|january|february|march|april)\\b"],
       "rejected_examples": ["Two sisters stopped speaking. That was nine years ago.", "For years the house stood empty."]
     },
     {
@@ -87,7 +87,7 @@
       "understanding": "Situations are of today, but without phones, screens, cars, offices or household machines.",
       "allowed": "",
       "source": "4J14 · H79 · H130 · D 2026-12-02 (5)",
-      "patterns": ["\\b(phone|phones|screen|laptop|computer|email|message|car|cars|bus|train|engine|motor|office|plastic|power cut|power (goes|went|is) (out|off)|switch(es|ed)? (on|off)|(the|a) switch|light switch|bulb|socket|traffic|elevator|lift|napkin|fridge|freezer|refrigerator|microwave|tv|television|wi-?fi|internet|app)\\b"],
+      "patterns": ["\\b(phone|phones|screen|laptop|computer|email|message|car|cars|bus|train|engine|motor|office|plastic|power cut|power (goes|went|is) (out|off)|switch(es|ed)? (on|off)|(the|a) switch|light switch|bulb|socket|traffic|elevator|(the|a) lift|napkin|fridge|freezer|refrigerator|microwave|tv|television|wi-?fi|internet|app)\\b"],
       "rejected_examples": ["The power goes out and the house goes quiet."]
     },
     {
