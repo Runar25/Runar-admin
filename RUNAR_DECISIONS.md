@@ -210,6 +210,7 @@
 - **Rozhodl:** owner 2026-12-30 (rozhodnutí, W-26): *„světlo po kameni, a všude stejně“*; k výkladům *„dobry. souhlasim.“*
 - **Co:** po kameni přejede světlo a pod jménem stojí jeden řádek, obojí jen do prvního ťuknutí. Po ťuknutí kámen ustoupí a slova stojí vedle něj, zavře ‹ BACK nebo druhé ťuknutí. Platí pro cesty runy, čtení, výklad, životní runu, runu dne a záznam deníku; Runes Collection, mřížka a seznam deníku beze změny. Výklad je podoba vybraná 2026-12-29 (4).
 - **Proč:** v appce má týž význam tři podoby a nápovědu jen čtení s jednou runou; „?“ za jménem k vzhledu neladil.
-- **Hranice:** jen v náhledu, na telefonu nezkoušeno. Kdy se to postaví, rozhodne owner (W-27).
+- **Kdy:** už do dnešní appky, nečeká na V4 (W-27, *„ano“* na doporučení). Slova nesmí kámen přesáhnout (*„nemelo by to pretekat“*): napřed povyroste kámen, pak se zmenší písmo.
+- **Hranice:** zatím jen v náhledu, na telefonu nezkoušeno.
 - **Nosič:** žádný — zatím jen náhled `docs/nahledy/2026-12-30-vyznam-runy/stranka.py`; kontrola přijde se stavbou v appce.
 - Affected doc(s): `kostra/rozhrani-v4.md`, `kostra/rozhrani-v2.md`, `docs/stav/CODE-web.md`.
