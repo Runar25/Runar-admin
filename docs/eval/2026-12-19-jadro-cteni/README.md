@@ -1420,3 +1420,12 @@ Semeno ještě v zemi Kenaz není (N2: *ready to be looked at, not still ripenin
 - Čtvrtá věta *What / When*: všechna tři vzorová čtení mají *What*; pisatel opisuje rytmus vzorů. Střídat tázací slovo samo nestačí, otázka má vycházet z věty 3.
 - Bouřka (nápad z hor): tři Geminiho věty vzpomínku dělí a žádná nedrží to, že bouřka trvá a člověk už v ní není. Zapsáno jako koncept u Dagazu, Sowila a Hagalazu.
 - Stahuji V-146: navržená věta poleno pořád přikládá; po H315 je lepší se zastavit před tím. Čtení v appce se změní, až bude nové schválené.
+
+## 86. „150. ano“, písek jako úhel pohledu, Geminiho úpravy a věty 2 a 4 (2026-12-30)
+
+**Geminiho úpravy proti souborům:** řádek `person` se *sentences 2–4* v žádné kartě V4 není (není co opravit) · T21 o číslech vět nemluví, rozpor nevzniká, pravidlo o *you* zůstává jen v `who is addressed` · T02 tvrzení o čtenáři už zakazuje · čtvrté věty vzorů: konvice začíná *When*, moje „všechny začínají What“ bylo špatně · citace z popisu Jery ověřena (`RUNAR_POPISY_RUN.md`, Jera).
+
+**„150. ano“:** `ano.py` ho nepřijal, protože anglický text stál pod číslem až po prázdném řádku bez odsazení. Karta drží H288; text se ukazuje znovu (V-151).
+
+**v16** (věty 2 a 4 psané z balíčku b80b87a1af, `--check` OK; 1 a 3 beze změny). Vlastní rozbor před čtenářem: věta 2 dává důvod nepřiložit (zvedá sázku přiložení), věta 3 sázku čekání, věta 4 se ptá na hranici. Slabiny: věta 2 je blízko větě 1 jinými slovy; *careful choice* je odtažité.
+**Slepý čtenář:** PASS ve všech čtyřech. Poznámky: věta 2 čte jako obraz v abstraktních slovech a tlačí k „nepřikládej“; rychlý čtenář ji může vzít jako radu čekat; obrat mezi 2 a 3 je nejlepší místo; *another ember* předpokládá už jeden šedý; někdo, kdo váhal u blízkého, může v šedém uhlíku slyšet cenu svého váhání.

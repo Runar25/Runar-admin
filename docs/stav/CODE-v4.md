@@ -1,12 +1,12 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-150
+**Poslední číslo otázky:** V-152
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Ladit pisatele** (H293): lab jádro čtení §84, §85. Směr v15 sedí (H315): zlepšit větu 2 a 4, scéna smí skončit u volby. Před ukázáním vlastní rozbor (H314).
+- **Ladit pisatele** (H293): lab jádro čtení §84–§86. Scéna smí skončit u volby (H315), věc pod obrazem se jmenovat nemusí (H317). Před ukázáním vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil).
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
 - Po každém bloku a po zhuštění si sám projdi postup (owner 12-28).
@@ -19,7 +19,8 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost, do které si člověk dosadí své (4. věta).
 
 ## Otázky ownerovi
-- **V-150** Platí nové anglické znění řádku `who is addressed` (karta single; po „platí“ zapsat přes `ano.py`)?
+- **V-151** Platí řádek `who is addressed` (owner 150 „ano“, `ano.py` chce text hned pod číslem)? Po „platí“: karta, H318, `ano.py --cislo 151`.
+- **V-152** Platí čtení mokrého polena v16 (záznam 268, lab §86)?
 - **V-147** Zkoušet věty pod sférou čtyřmi otázkami (H313, lab §83)? Potom nové věty.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
