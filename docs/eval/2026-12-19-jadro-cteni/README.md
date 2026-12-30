@@ -1481,3 +1481,15 @@ Semeno ještě v zemi Kenaz není (N2: *ready to be looked at, not still ripenin
 **Neopraveno:** T06 má uvítací věty jako otevřené, karta Rúnara je má rozhodnuté (H170, H171); řádek je veden jako platný, změnit se smí jen s ownerovým „ano“ k novému textu. V balíčku jednoho čtení už není.
 
 **Zbývá:** tři ponaučení (H315, H317, H318) k potvrzení (V-158 až V-160) · pravidlo o délce čtyř vět není · zákazy runy (§11) pisatel nedostane, dokud oddíl nemá ✅ · rozbor pod obrazem není. Ostatní druhy práce (✦, Zrcadlo, Lucerna) se uklidí, až na ně dojde.
+
+## 91. Připomínky Gemini k řádkům 158–160 (2026-12-30, owner vložil jejich text)
+
+**160:** Gemini má pravdu: moje *never about a new or abstract word* by vyřadilo všechna tři schválená čtení (*house*, *wood*, *pen* a *line* v první až třetí větě nejsou). Řádek jsem na schválených čteních předem nevyzkoušel. Jeho náhrada (*a concrete thing of the scene or one directly belonging to it*) ale vypouští, že si pod věc čtenář dosadí své (H318), a propustila by *warmth*, které k ohni patří. Nové znění: věc, kterou si lze představit ve scéně nebo hned vedle ní; ne myšlenka ani vlastnost. Vyzkoušeno: miska, lžíce, konvice, mokré poleno (b) i (a) projdou; v16 (*warmth*, *careful choice*) neprojde.
+
+**159:** štítek *1 and 2* mate (věta 2 věci z obrazu nenese) → *1 and 3*; výčet *sand, grass, a bad seam* pryč, pisatel příklady opisuje.
+
+**158:** beze změny; pojistka, kterou Gemini chce (i zastavení před volbou ukáže posun), už platí v řádku *3 shift* (H273).
+
+**K61 `v2: on`:** pravda; stroj počítá první vlnu V4, dnešní appka losuje oba obrazy, pravidlo platí pro V4.
+
+**Zákazy Kenaza (§11):** potvrdit se vyplatí, ale ne beze změny: T02, T09–T11 a slova ohně už pisatel dostává jinudy, potvrzením by se vrátila dvojí pravidla. Navržen zkrácený oddíl (V-161).

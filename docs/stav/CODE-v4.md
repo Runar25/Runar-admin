@@ -1,12 +1,12 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-160
+**Poslední číslo otázky:** V-161
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Ladit pisatele** (H293): lab jádro čtení §84–§90 (§89 audit pravidel, §90 úklid). Čtení mokrého polena schválené celé (H318, H319, H321; heslo §14). Další vrstva: ✦ k němu. Před ukázáním vlastní rozbor (H314).
+- **Ladit pisatele** (H293): lab jádro čtení §84–§90 (§89 audit pravidel, §90 úklid, §91 Gemini k řádkům). Čtení mokrého polena schválené celé (H318, H319, H321; heslo §14). Další vrstva: ✦ k němu. Před ukázáním vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil).
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
 - Po každém bloku a po zhuštění si sám projdi postup (owner 12-28).
@@ -19,7 +19,8 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost, do které si člověk dosadí své (4. věta).
 
 ## Otázky ownerovi
-- **V-158 až V-160** Tři řádky karty single k potvrzení (H315, H317, H318; znění ve zprávě 12-30). Po „ano“: zapsat do karty (sloučit s 🔶 řádky, strop 70), `ano.py --cislo N`.
+- **V-158 až V-160** Tři řádky karty single k potvrzení (H315, H317, H318; 159 a 160 upravené po Gemini, lab §91). Po „ano“: zapsat do karty (sloučit s 🔶 řádky, strop 70), `ano.py --cislo N`.
+- **V-161** Platí zkrácený oddíl zákazů v hesle Kenaz (§11, lab §91)? Po „ano“: přepsat §11, nadpis ✅ s H.
 - **V-147** Zkoušet věty pod sférou čtyřmi otázkami (H313, lab §83)? Potom nové věty.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
