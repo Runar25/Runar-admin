@@ -34,6 +34,16 @@ function kontrola(cti, existuje, hesla, staged, pridane) {
     const t = cti(h) || '';
     for (const m of t.matchAll(/^## (.*✅.*)$/gm)) if (!ODKAZ_OWNERA.test(m[1])) v.push(h + ': oddíl „' + m[1].slice(0, 60) + '“ má ✅ bez odkazu na ownera (H…, D …, owner datum) — schválené je jen to, co owner řekl');
   }
+  // (5) 2026-12-30 (H328, H329): slova s významem runy v každé sféře jen v jednom používaném obraze; a jména řádků, které balíček
+  // vynechává, musí v kartě pořád být.
+  for (const h of hesla) for (const [sfera, k] of Object.entries(Z.slovaVObrazech(cti(h) || '')))
+    if (k.length > 1) v.push(h + ': sféra ' + sfera + ' má slova s významem runy ve dvou používaných obrazech (' + k.join(', ') + ') — nejvýš jeden (oddíl 4.1)');
+  for (const [co, x] of Object.entries(Z.VYNECHAT)) for (const [cesta, jmena] of Object.entries(x.soubory)) {
+    const radky = (cti(cesta) || '').split('\n').filter((r) => r.startsWith('|'));
+    if (!radky.length) continue;
+    const je = new Set(radky.map((r) => r.split('|')[1].trim().replace(/\*\*/g, '')));
+    for (const j of jmena) if (!je.has(j)) v.push('scripts/utils/zdroje.js: balíček „' + co + '“ vynechává řádek „' + j + '“, který v ' + cesta + ' není — oprav jméno, nebo výjimku smaž');
+  }
   for (const s of staged) {
     const t = cti(s);
     if (!t) continue;
@@ -83,6 +93,11 @@ function test() {
     const s = Object.assign({}, S, zm), c = (p) => (p in s ? s[p] : null);
     chk('10. starý návrh v záznamu (commit ho nepřidává) další zápis neblokuje', kontrola(c, (p) => p in s, ['docs/runy/isa.md'], [ZK], () => '| 20 | poznámka |').length === 0);
     chk('11. přidávaný návrh s balíčkem MISSING → FAIL', kontrola(c, (p) => p in s, ['docs/runy/isa.md'], [ZK], () => s[ZK]).length === 1); }
+  { const H = (stav) => '## 3. Spheres\n### 3.3 Keeping\n| a | x | y | ✅ |\n| e | x | y | ✅ · waits (first wave) |\n## 4.1 Meaning words ✅ (owner 2026-12-30, H1)\nThe image words of Kenaz (light, fire) are meaning words.\n## 7. Images\n' +
+      '| K1 | The fire burns. | x | S3 | w | ✅ H1 | o | u | l | ✅ 3.3a |\n| K2 | Two fires. | x | S3 | w | ✅ H1 | o | u | l | ' + stav + ' |\n';
+    chk('12. slovo s významem ve dvou používaných obrazech sféry → FAIL', R({ 'docs/runy/isa.md': H('✅ 3.3a') }).some((x) => /ve dvou používaných/.test(x)));
+    chk('13. druhý obraz v záloze (napětí čeká) se nepočítá', !R({ 'docs/runy/isa.md': H('✅ 3.3e') }).some((x) => /ve dvou používaných/.test(x)));
+    chk('14. vynechávaný řádek, který v kartě není → FAIL', R({ 'kostra/runar.md': '| what | d |\n|---|---|\n| other | x |\n' }).some((x) => /vynechává řádek/.test(x))); }
   for (const [jm, v] of ok) console.log((v ? 'OK    ' : 'FAIL  ') + jm);
   const r = require('child_process').spawnSync('node', [path.join(__dirname, 'utils', 'zdroje.js'), '--test'], { encoding: 'utf8' });
   const zt = (r.stdout || '').trim().split('\n').pop();

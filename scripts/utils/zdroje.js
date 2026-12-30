@@ -64,6 +64,11 @@ function karta(text) {
   return { platne: platne.join('\n').replace(/\n{3,}/g, '\n\n').trim(), navrhy };
 }
 
+// tabulka, ze které nic nezbylo, i se svým nadpisem pisateli nic neříká
+function bezPrazdnych(text) {
+  return text.replace(/^\|[^\n]*\|\n\|(?:\s*-+\s*\|)+\s*(?=\n[^|]|\n*$)/gm, '').replace(/^#{2,3} [^\n]*\n\s*(?=#{2,3} |$(?![\s\S]))/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 // ---------- stavba, bez které se text nepíše ----------
 // 2026-12-25 (Rúnar V4, owner V-42 „ano, platí, začni opravou té chyby“): balíček vyřadil neschválené řádky stavby čtení a přitom hlásil
 // „nothing missing“ — pisatel by psal bez stavby. Které řádky jsou bez výjimky potřeba, říká karta sama (jedno místo, §18):
@@ -136,15 +141,70 @@ function kolekce(runa, prekladyText) {
   return Array.isArray(k) ? k.join('\n\n') : (k || null);
 }
 
+// ---------- co pisatel k té práci nepotřebuje ----------
+// 2026-12-30 (Rúnar V4, H325, H329): balíček jednoho čtení nesl 72 pravidel, 11 témat dvakrát a víckrát. Obsah pravidel se nemění —
+// vynechává se jen opakování (totéž nese druhý řádek) a řádky jiné práce (psaní obrazu, tok appky, pravidla pro repo). Jména řádků musí
+// v souboru existovat (verify_zdroje.js), jinak by výjimka po přejmenování potichu přestala platit.
+const V4 = 'docs/eval/2026-11-26-v4-sfery/kostra-v4/';
+const VYNECHAT = {
+  'single V4': {
+    soubory: {
+      'kostra/runar.md': ['everyone has their own Rúnar', 'appearance', 'not a fortune teller', 'never all at once', 'no claim about the person',
+        'never bends the meaning back', 'no instruction, no verdict', 'heavy runes', 'no time, no invented lives, no technology', 'self-harm',
+        'content only in EN and IS'],
+      [V4 + 'single.md']: ['inputs', 'choice of sphere', 'number of spheres', 'meaning of the rune, static', 'vocabulary cage',
+        'input of each sentence', 'writer inputs'],
+      [V4 + 'sfery-a-obrazy.md']: ['number of spheres', 'breakdown under the image', 'same beginning', 'subgroup of an image',
+        'recognising oneself', 'length', 'models', 'one place for the rules of an image'],
+    },
+    pravidla: ['T06', 'T07', 'T12', 'T13'],
+    zatim: ['the breakdown under the image (what the stages share, what the move gives and what it costs): no approved one exists for any image yet'],
+  },
+};
+const bunka = (r) => (r.split('|')[1] || '').trim().replace(/\*\*/g, '');
+// pravidlo o těžkých runách jde jen k těžké runě; nejde-li seznam z configu přečíst, zůstane (radši navíc než chybět)
+function tezke(runy, io) {
+  const m = (io.cti('v2/runar-config.js') || '').match(/HEAVY_RUNES\s*=\s*\{\s*names:\s*\[([^\]]*)\]/);
+  return !m || !runy.length || runy.some((r) => m[1].includes("'" + r + "'") || m[1].includes('"' + r + '"'));
+}
+
+// ---------- slova s významem runy ----------
+// heslo „## 4.1 Meaning words ✅“: v každé sféře je smí mít jen jeden používaný obraz (H320, H322, H323, H328). Používaný = schválený obraz
+// se schváleným napětím, které nečeká (první vlna, H208); obraz v záloze se nepočítá. Hlídá verify_zdroje.js. Hranice: jen celé tvary slov
+// (i množné číslo), složeniny typu firelight nevidí.
+function slovaVObrazech(hesloText) {
+  const o = hesloText.split(/\n(?=## )/).find((x) => /^## 4\.1 Meaning words.*✅/.test(x));
+  const m = o && o.match(/image words of [^()]*\(([^)]+)\)/);
+  if (!m) return {};
+  const re = new RegExp('\\b(' + m[1].split(',').map((x) => x.trim()).filter(Boolean).join('|') + ')(s|es)?\\b', 'i');
+  const cekaji = new Set();
+  let sfera = '';
+  for (const r of hesloText.split('\n')) {
+    const h = r.match(/^### (\d\.\d) /);
+    if (h) sfera = h[1];
+    const n = r.match(/^\| ([a-z]) \|/);
+    if (n && sfera && /waits \(first wave\)/.test(r)) cekaji.add(sfera + n[1]);
+  }
+  const obr = hesloText.split(/\n(?=## )/).find((x) => /^## 7\. Images/.test(x)) || '';
+  const podle = {};
+  for (const r of obr.split('\n').filter((x) => /^\|\s*K\d+\s*\|/.test(x))) {
+    const c = r.split('|').map((x) => x.trim());
+    const nap = ((c[10] || '').match(/^✅\s*(\d\.\d[a-z])/) || [])[1];
+    if (!(c[4] || '').startsWith('S') || !(c[6] || '').startsWith('✅') || !nap || cekaji.has(nap) || !re.test(c[2] || '')) continue;
+    (podle[c[4].slice(0, 2)] = podle[c[4].slice(0, 2)] || []).push(c[1]);
+  }
+  return podle;
+}
+
 // ---------- pravidla pro texty ----------
 // 2026-12-19 (Rúnar V4, owner: čtyři definice téže věci a nic, co by je spojilo): pravidla pro obraz jsou řádky T14+ v pravidla-textu.json
 // (applies_to image) — pisatel obrazu je dostane z jednoho místa, ne ze čtyř souborů.
 // 2026-12-24 (nález CODE-read): výčet znal jen single a image, takže T27 a T28 (lantern, mirror, thought) pisatel nedostal. Druh se teď
 // jmenuje v applies_to stejně jako v rozcestníku; výjimka je jen „single reading“.
 const DRUH_PRAVIDEL = { single: 'single reading' };
-function pravidla(json, druh) {
+function pravidla(json, druh, vynech) {
   let j; try { j = JSON.parse(json); } catch (e) { return null; }
-  const r = (j.rules || []).filter((x) => (x.applies_to || []).some((a) => a === 'all' || a === (DRUH_PRAVIDEL[druh] || druh)));
+  const r = (j.rules || []).filter((x) => (x.applies_to || []).some((a) => a === 'all' || a === (DRUH_PRAVIDEL[druh] || druh)) && !(vynech || []).includes(x.id));
   return r.map((x) => '- **' + x.id + '** ' + x.rule + ' — ' + x.understanding + (x.allowed ? ' *Allowed:* ' + x.allowed : '')).join('\n');
 }
 
@@ -159,6 +219,8 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
   if (!radek) return { kod: 2, text: 'STOP: druh „' + druh + ' ' + verze + '“ rozcestník nezná. Druhy: ' + tab.map((x) => x.druh + ' ' + x.verze).join(' · ') };
   if (radek.odlozeno) return { kod: 2, text: 'STOP: „' + druh + '“ je odložené (' + radek.text + ') — balíček není, text se nepíše.' };
   const casti = [], chybi = [], neZdroj = [], interim = [], jmenaCasti = [], zkousenoRadky = [], kartyV4 = [];
+  const vyn = VYNECHAT[radek.druh + ' ' + radek.verze] || { soubory: {}, pravidla: [], zatim: [] };
+  const vynPravidla = vyn.pravidla.concat(vyn.pravidla.length && !tezke(runy, io) ? ['T05'] : []);
   for (const z of radek.zdroje) {
     if (/^v2\/runar-character\.js$/.test(z)) {
       casti.push('## Production prompt (v2)\nBuild it with the production builders in `v2/runar-character.js` (the same functions the app calls); do not retell it in your own words.');
@@ -167,11 +229,13 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     if (z === 'RUNAR_POPISY_RUN.md') continue;   // původ jen pro psaní hesla — níž u runy
     const t = io.cti(z);
     if (t == null) { chybi.push(z + ' (soubor neexistuje)'); continue; }
-    if (z.endsWith('.json')) { const p = pravidla(t, druh); if (p == null) chybi.push(z + ' (nejde přečíst)'); else casti.push('## Rules for every text (' + z + ')\n' + p); continue; }
+    if (z.endsWith('.json')) { const p = pravidla(t, druh, vynPravidla); if (p == null) chybi.push(z + ' (nejde přečíst)'); else casti.push('## Rules for every text (' + z + ')\n' + p); continue; }
     if (/\/kostra-v4\/[^/]+\.md$/.test(z) && /^\*\*State:\*\* POSTPONED/m.test(t)) { chybi.push(z + ' (karta je POSTPONED)'); continue; }
     const k = (/^kostra\/|\/kostra-v4\//.test(z)) ? karta(t) : { platne: t.trim(), navrhy: [] };
     if (/\/kostra-v4\//.test(z)) { jmenaCasti.push(t); kartyV4.push({ cesta: z, text: t }); }
-    casti.push('## ' + z + '\n' + k.platne.replace(/^\*\*State:\*\*.*\r?\n?/m, ''));
+    const mimo = vyn.soubory[z] || [];
+    const platne = k.platne.split('\n').filter((r) => !(r.startsWith('|') && mimo.includes(bunka(r)))).join('\n');
+    casti.push('## ' + z + '\n' + bezPrazdnych(platne.replace(/^\*\*State:\*\*.*\r?\n?/m, '')));
     if (k.navrhy.length) neZdroj.push(z + ': ' + k.navrhy.join(' · '));
   }
   chybi.push(...stavba(druh, kartyV4));
@@ -208,6 +272,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     if (e.navrh.length) neZdroj.push('docs/runy/' + runa.toLowerCase() + '.md: ' + e.navrh.join(' · '));
     e.varovani.forEach((v) => neZdroj.push(runa + ': ' + v));
   }
+  if (vyn.zatim.length) casti.push('## Not given yet (write without it, do not invent it)\n' + vyn.zatim.map((x) => '- ' + x).join('\n'));
   const telo = casti.join('\n\n') + '\n\n## Not a source (proposals — never use them as truth)\n' + (neZdroj.map((x) => '- ' + x).join('\n') || '- none') +
     '\n\n## MISSING APPROVED SOURCE\n' + (chybi.map((x) => '- ' + x).join('\n') || '- nothing missing');
   const otisk = crypto.createHash('sha1').update(telo, 'utf8').digest('hex').slice(0, 10);
@@ -421,4 +486,4 @@ if (require.main === module) {
     console.log(b.text); process.exit(b.kod);
   } else { console.log('použití: node scripts/utils/zdroje.js <druh> <V4|v2> [--runa X,Y] [--ucel "…"] · --seznam · --nove "<věta>" --runa X · --over <návrh.md> · --test'); process.exit(1); }
 }
-module.exports = { balicek, nove, over, tabulka, zaznam, tataCast, nepotvrzene };
+module.exports = { balicek, nove, over, tabulka, zaznam, tataCast, nepotvrzene, slovaVObrazech, VYNECHAT };

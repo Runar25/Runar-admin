@@ -714,6 +714,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 325. **Projít všechna pravidla** (2026-12-30): *„nestalo by za to zkontrolovat vsechny pravidla? je jich celkem dost? aby nebyla podobna. aby jich nebylo moc? jestli maji smysl? budes je cist? hledej v nich diry! jde to jeste lepe?“* · Jak tomu rozumíme: úkol projít pravidla pro psaní textů: zdvojení, rozpory, zbytečná pravidla, díry; a jestli je pisatel opravdu čte.
 326. **Kolekce run zůstává bez sfér** (2026-12-30, odpověď na otázku z webu a rozhraní): *„do rune colection davat sfery nebudeme!! ta je jen pro to si precist co runa znamena. zatim nechame jak je.“* · Jak tomu rozumíme: Kolekce jen říká, co runa znamená, jako dnes; sféry tam nepatří. Nahrazuje bod 9.
 327. **Po ✦ se Rune Seekerovi otočí kámen** (2026-12-30, k bodu 324): *„2. kamen se otoci.“* · Jak tomu rozumíme: pod ✦ stejné tlačítko jako u ostatních, kámen se otočí a na rubu je místo Zrcadla pozvánka k vyššímu tarifu.
+328. **Mezi slova ohně patří i *flame*** (2026-12-30, odpověď na 157): *„151.ano 156. ano 157. ano“* · Jak tomu rozumíme: slova *light, fire, flame, torch* dohromady smí mít v každé sféře jen jeden používaný obraz.
+329. **Pravidla pro pisatele uklidit** (2026-12-30, odpověď na 156): *„151.ano 156. ano 157. ano“* · Jak tomu rozumíme: obsah pravidel se nemění; v balíčku stojí každé jednou a jen ta, která pisatel k té práci potřebuje; co jde spočítat, hlídá stroj.
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |
 |---|---|

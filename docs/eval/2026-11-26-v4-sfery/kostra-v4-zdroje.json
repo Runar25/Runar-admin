@@ -4538,6 +4538,37 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H328": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session 2026-12-30, odpověď hned pod čísly otázek.",
+   "otazka": "Question 157: does flame belong to the words of fire?",
+   "vyklad": "Yes: flame counts among the meaning words of Kenaz.",
+   "puvod": {
+    "otisk": "fe47e67dfd85",
+    "kde": [
+     "2026-12-30 16:59 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H329": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session 2026-12-30, odpověď hned pod čísly otázek.",
+   "otazka": "Question 156: shall the rules of the writer be tidied up as proposed?",
+   "vyklad": "Yes: each rule once, only what the job needs, the content unchanged, the machine checks what it can.",
+   "puvod": {
+    "otisk": "803780517039",
+    "kde": [
+     "2026-12-30 16:59 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   },
+   "jednorazove": "úkol proveden 2026-12-30: balíček pisatele uklizen (lab jádro čtení §90)"
   }
  }
 }

@@ -1471,3 +1471,13 @@ Semeno ještě v zemi Kenaz není (N2: *ready to be looked at, not still ripenin
 **Díry:** (1) H315, H317, H318 stojí v řádcích 🔶, balíček je nedává; pravidlo o slovech ohně (H322) stálo v oddílu 🔶 → opraveno, je v §4.1 hesla a v balíčku. (2) Zákazy runy (§11) pisatel nedostane. (3) Pro délku čtyř vět není pravidlo, jen pro obraz (16 slov). (4) Řádek `writer inputs` slibuje „co stupně sdílejí, co pohyb dává a stojí“, balíček to nemá a hlásí „nothing missing“. (5) T06 má uvítací věty jako otevřené, karta je má rozhodnuté. (6) Slova ohně: jen light, fire, torch; flame chybí.
 
 **Návrh úklidu (čeká, V-156):** obsah pravidel se nemění. (a) Nová ponaučení k potvrzení a tím do balíčku. (b) Každé pravidlo v balíčku jednou. (c) Balíček podle práce: obrazová pravidla jen při psaní obrazu. (d) Co jde, hlídá stroj (slova ohně na sféru, chybějící vstup). Odhad cíle: asi polovina pravidel. `zdroje.js` a T01–T13 jsou mimo čistě moje soubory, domluvit předem.
+
+## 90. Úklid balíčku pisatele (2026-12-30, H328, H329)
+
+**Hotovo:** balíček jednoho čtení V4 pro Kenaz nese 40 pravidel místo 72; obsah žádného pravidla se nezměnil. Vynechané řádky a důvod jsou v `scripts/utils/zdroje.js` (`VYNECHAT`), jména hlídá `verify_zdroje.js`. T05 jde jen k těžké runě. Prázdné tabulky balíček netiskne. Co pisatel nedostane a měl by, stojí v oddílu „Not given yet“.
+
+**Stroj nově hlídá:** slova s významem runy (heslo §4.1, u Kenazu light, fire, flame, torch) smí mít v každé sféře jen jeden používaný obraz; obraz, jehož napětí v první vlně čeká, se nepočítá. Dnes: S1 jeden (K09), S3 jeden (K64). Hranice: jen celé tvary slov, složeniny typu *firelight* nevidí.
+
+**Neopraveno:** T06 má uvítací věty jako otevřené, karta Rúnara je má rozhodnuté (H170, H171); řádek je veden jako platný, změnit se smí jen s ownerovým „ano“ k novému textu. V balíčku jednoho čtení už není.
+
+**Zbývá:** tři ponaučení (H315, H317, H318) k potvrzení (V-158 až V-160) · pravidlo o délce čtyř vět není · zákazy runy (§11) pisatel nedostane, dokud oddíl nemá ✅ · rozbor pod obrazem není. Ostatní druhy práce (✦, Zrcadlo, Lucerna) se uklidí, až na ně dojde.

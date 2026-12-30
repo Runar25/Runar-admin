@@ -1,12 +1,12 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-157
+**Poslední číslo otázky:** V-160
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Ladit pisatele** (H293): lab jádro čtení §84–§89 (§89 audit pravidel). Čtení mokrého polena schválené celé (H318, H319, H321; heslo §14). Další vrstva: ✦ k němu. Před ukázáním vlastní rozbor (H314).
+- **Ladit pisatele** (H293): lab jádro čtení §84–§90 (§89 audit pravidel, §90 úklid). Čtení mokrého polena schválené celé (H318, H319, H321; heslo §14). Další vrstva: ✦ k němu. Před ukázáním vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil).
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
 - Po každém bloku a po zhuštění si sám projdi postup (owner 12-28).
@@ -19,13 +19,11 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost, do které si člověk dosadí své (4. věta).
 
 ## Otázky ownerovi
-- **V-151** Řádek `who is addressed`: owner 151 „ano“ (H321), stroj ho nevzal (mezi textem a odpovědí byla jiná zpráva) → ukázat text znovu, po „ano“ zapsat řádek a `ano.py --cislo 151`.
-- **V-156** Uklidit pravidla pro pisatele podle lab §89 (obsah se nemění)?
-- **V-157** Počítá se mezi slova ohně i *flame*?
+- **V-158 až V-160** Tři řádky karty single k potvrzení (H315, H317, H318; znění ve zprávě 12-30). Po „ano“: zapsat do karty (sloučit s 🔶 řádky, strop 70), `ano.py --cislo N`.
 - **V-147** Zkoušet věty pod sférou čtyřmi otázkami (H313, lab §83)? Potom nové věty.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 - CODE-read své návrhy z 27. 12. stáhl (neprovádět); bod 5 Zrcadla v kartě je nepotvrzený.
 
 ## Zodpovězeno
-- V-1 až V-42, R-2 až R-48: registr H206–H246; 154 → H322, 155 → H323; V-132 → H295, V-136 → H296; 137–144 → H299–H305.
+- V-1 až V-42, R-2 až R-48: registr H206–H246; 151 → H321, 156 → H329, 157 → H328; 154 → H322, 155 → H323; V-132 → H295, V-136 → H296; 137–144 → H299–H305.
