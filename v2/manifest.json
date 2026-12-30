@@ -29,7 +29,13 @@
       "purpose": "maskable"
     },
     {
-      "src": "icons/runar-ikona-512-maskable.png",
+      "src": "icons/runar-ikona-336-maskable.png",
+      "sizes": "336x336",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/runar-start-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

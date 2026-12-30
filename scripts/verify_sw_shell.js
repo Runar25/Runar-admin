@@ -87,6 +87,13 @@ const man = JSON.parse(fs.readFileSync(D + 'manifest.json', 'utf8'));
 const bez = man.icons.map((i) => i.src).filter((x) => !shell.includes('./' + x));
 rekni(!bez.length && man.name === 'Rúnar', 'ikony z manifestu jsou v precache a appka se jmenuje „Rúnar“' + (bez.length ? ' — CHYBÍ: ' + bez.join(', ') : ' (' + man.name + ')'));
 
+// Start appky na Androidu = zlaté ᚱ, plocha = Rúnar (owner 2026-12-30). Výběr jako v Chromiu (manifest_icon_selector.cc): nejblíž nad žádanou
+// velikostí, jinak největší pod ní; plocha 83 dp, start 192 dp, displeje 1,5× až 4×.
+const maskov = man.icons.filter((i) => /maskable/.test(i.purpose)).map((i) => ({ src: i.src, v: parseInt(i.sizes, 10) }));
+const vyber = (chci) => (maskov.filter((i) => i.v >= chci).sort((a, b) => a.v - b.v)[0] || maskov.slice().sort((a, b) => b.v - a.v)[0] || {}).src || '';
+const spatneIkony = [1.5, 2, 2.25, 2.625, 2.75, 3, 3.5, 4].filter((h) => !/runar-ikona/.test(vyber(Math.round(83 * h))) || (h >= 2 && !/runar-start/.test(vyber(Math.round(192 * h)))));
+rekni(!spatneIkony.length, 'na ploše je Rúnar, při startu zlaté ᚱ' + (spatneIkony.length ? ' — NE na displeji ' + spatneIkony.join(', ') + '×' : ''));
+
 (async () => {
   const ano = await prevzeti(true), ne = await prevzeti(false);
   rekni(!!ano && ano.odpovedelo === true, 'nová verze převezme okno, až ohlásí, že je načtené');

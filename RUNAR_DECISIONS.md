@@ -204,3 +204,12 @@
 - **Nosič:** `scripts/verify_svicka.js` (54 míst: EN i IS, tři velikosti písma, telefon 390 a 320 px; smoke), 4 útoky.
 - **Hranice:** na skutečném telefonu nezkoušeno.
 - Affected doc(s): `kostra/rozhrani-v2.md`.
+
+## 2026-12-30 (12) — Runa dne má jen svou obrazovku; Android při startu ukáže zlaté ᚱ
+
+- **Rozhodl:** owner 2026-12-30 (rozhodnutí): *„prijde mi ze okno denni runy je porad v home page runara, ikdyz by se mela byt jen v tabu denni runa. pri nacitani apky se objevi jeste zmensena ikona runara. to uz bych tam radeji videl zlate runarovo R nez spatnou ikonu.“* Mění 2026-12-27 (4), kde tlačítko u Rúnara chtěl zpět.
+- **Runa dne:** tlačítko RUNE OF THE DAY z Rúnarovy obrazovky pryč, i z úvodu. Vede k ní nabídka, posun prstem a upozornění.
+- **Start:** zmenšeného Rúnara kreslí Android z manifestu, ne appka. Chrome bere na plochu obrázek nejblíž nad 83 dp a na start nejblíž nad 192 dp (zdrojový kód Chromia, čteno 2026-12-30). Rúnar je proto ve velikostech 192 a 336 px a zlaté ᚱ v 512 px, na barvě pozadí startu. Ikona na ploše zůstává.
+- **Hranice:** na telefonu nezkoušeno. Nainstalovaná appka si obrázek vymění, až ji Chrome sám obnoví, nebo po nové instalaci. iPhone při startu ikonu neukazuje. Samsung Internet vybírá ikony po svém, neověřeno.
+- **Nosič:** `scripts/ikona_startu.py`, `scripts/verify_sw_shell.js` (výběr ikon na osmi displejích), `scripts/verify_pohyb.js`, 2 útoky.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `v2/assets/README.md`.

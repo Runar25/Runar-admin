@@ -128,19 +128,19 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
 
     poj.krok('Rúnarova obrazovka');
     for (const j of ['en', 'is']) { await ev(`setLang('${j}'); 1`); await sleep(120);
-      const v = await ev(`(() => { const e = document.getElementById('ui-sub'), p = e.textContent; let m = 0, nej = ''; t('hero_phrases').forEach((x) => { e.textContent = x; const d = document.documentElement.scrollHeight - innerHeight; if (d > m) { m = d; nej = x; } }); e.textContent = p; return [m, !!document.getElementById('rod-btn').getClientRects().length, t('hero_phrases').length > 3, nej]; })()`);
-      rekni(v[0] <= 1 && v[1] && v[2], 'Rúnar se na 360 × 640 vejde celý i s tlačítkem runy dne a s každou jeho větou (' + j + ')', JSON.stringify(v)); }
+      const v = await ev(`(() => { const e = document.getElementById('ui-sub'), p = e.textContent; let m = 0, nej = ''; t('hero_phrases').forEach((x) => { e.textContent = x; const d = document.documentElement.scrollHeight - innerHeight; if (d > m) { m = d; nej = x; } }); e.textContent = p; return [m, !document.querySelector('.hero .btn-full'), t('hero_phrases').length > 3, nej]; })()`);
+      rekni(v[0] <= 1 && v[1] && v[2], 'Rúnar se na 360 × 640 vejde celý s každou jeho větou, runa dne u něj není (' + j + ')', JSON.stringify(v)); }
     const pozdrav = await ev(`(async () => { const g = document.getElementById('topbar-greeting'), l = document.querySelector('.topbar'); g.classList.remove('show'); l.classList.remove('zdravi'); greetingShown = false; showTopbarGreeting();
       await new Promise((r) => setTimeout(r, DELAY_TOAST_IN + 200)); const v = [g.classList.contains('show'), g.scrollWidth <= g.clientWidth + 1, !document.getElementById('ui-brand').getClientRects().length]; await new Promise((r) => setTimeout(r, DURATION_TOAST + 900 - DELAY_TOAST_IN)); v.push(!!document.getElementById('ui-brand').getClientRects().length); return v; })()`);
     rekni(pozdrav.every(Boolean), 'islandský pozdrav se na 360 px ukáže celý místo nápisu RÚNAR, ten se pak vrátí', JSON.stringify(pozdrav));
     await ev(`setLang('en'); _rodUkaz('Kenaz', ${JSON.stringify(TEXT)}, 'en'); 1`);
     await ev(`_rodPaint(); 1`);   // překreslení účtu po vytažení: tady tlačítko dřív mizelo
-    rekni(!!await stred('#rod-btn'), 'tlačítko runy dne zůstává u Rúnara i po vytažení');
+    rekni(await ev(`!document.querySelector('.hero [onclick*="rod"]') && document.getElementById('atab-runeday').style.display !== 'none'`), 'runa dne má svou obrazovku i po vytažení, u Rúnara není');
     // Appka otevřená přes půlnoc: ráno platí nový den, ne včerejší „už taženo“ (owner 2026-12-27: „já právě denní runu taženou neměl a byla schovaná“)
     const rano = await ev(`(async () => { const smi = _rodSmi, dnes = _rodDnes, od = sb.from; let den = '2026-12-26'; _rodSmi = () => true; _rodDnes = () => den;
       sb.from = function () { let d; const q = { select: () => q, eq: (k, v) => { if (k === 'den') d = v; return q; }, order: () => q, limit: async () => ({ data: [] }), maybeSingle: async () => ({ data: d === '2026-12-26' ? { rune: 'Kenaz', text: 'Text.', lang: 'en' } : null }) }; return q; };
       _rodNacteno = ''; _rodPaint(); await new Promise((r) => setTimeout(r, 120)); const vecer = _rodMa; den = '2026-12-27'; document.dispatchEvent(new Event('visibilitychange')); await new Promise((r) => setTimeout(r, 120)); const po = _rodMa;
-      document.getElementById('rod-btn').click(); for (let i = 0; i < 12 && _rodStav !== 'tah'; i++) await new Promise((r) => setTimeout(r, 50)); const v = [vecer, po, activeAppTab, _rodStav]; _rodNaStav('uvod'); showAppTab('runar'); _rodSmi = smi; _rodDnes = dnes; sb.from = od; return v.join(); })()`);
+      rodOtevri(); for (let i = 0; i < 12 && _rodStav !== 'tah'; i++) await new Promise((r) => setTimeout(r, 50)); const v = [vecer, po, activeAppTab, _rodStav]; _rodNaStav('uvod'); showAppTab('runar'); _rodSmi = smi; _rodDnes = dnes; sb.from = od; return v.join(); })()`);
     rekni(rano === 'true,false,runeday,tah', 'appka otevřená přes půlnoc ráno nabídne novou runu dne a tlačítko vede rovnou k tahu', rano);
     // Mřížka podle výšky: starší iPhone v prohlížeči i z plochy, malý Android, nízké okno — tlačítko pod runami je vždy na obrazovce
     const mriz = []; for (const [w, h] of [[375, 553], [375, 647], [360, 560], [320, 454], [1280, 620]]) for (const j of ['en', 'is']) { await ev(`_rodNaStav('uvod'); 1`);   // změna velikosti ve stavu „tah“ mřížku přepočítá sama a chybu by zakryla

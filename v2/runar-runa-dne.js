@@ -49,18 +49,17 @@ function _rodNaStav(s, chyba) {
   _rodVid('rod-err', !!chyba);
   if (s === 'tah') mrizkaVejdi('rod-grid');   // ať je vidět i tlačítko pod mřížkou (runar-app.js)
 }
-// Ukáže/skryje tlačítko podle přihlášení a přístupu; jednou za den a uživatele zkusí najít dnešní text.
+// Ukáže/skryje obrazovku runy dne podle přihlášení a přístupu; jednou za den a uživatele zkusí najít dnešní text.
 function _rodPaint() {
-  var box = document.getElementById('rod');
-  if (!box) return;
+  if (!document.getElementById('apane-runeday')) return;
   if (!_rodVidet()) {
-    _rodVid('rod', false); _rodVid('atab-runeday', false); _rodNacteno = ''; _rodMa = false; _rodNaStav('uvod');
+    _rodVid('atab-runeday', false); _rodNacteno = ''; _rodMa = false; _rodNaStav('uvod');
     if (typeof activeAppTab !== 'undefined' && activeAppTab === 'runeday') showAppTab('runar');   // odhlášení na záložce runy dne
     if (typeof navKresli === 'function') navKresli();   // nabídka a kruh bez runy dne
     if (typeof denikUcet === 'function') denikUcet();
     return;
   }
-  _rodVid('atab-runeday', true); _rodVid('rod', true);
+  _rodVid('atab-runeday', true);
   if (typeof navKresli === 'function') navKresli();
   if (typeof denikUcet === 'function') denikUcet();   // deník ukazuje i runu dne (runar-journal.js)
   if (!_rodSmi()) return;   // relace se obnovuje; _rodPaint přijde znovu s updateAuthUI
