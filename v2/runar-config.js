@@ -152,7 +152,7 @@ const NAME_LORE_LIMIT = 2;
 // 'testers' = jen testeři (user_profiles.is_tester) a admin — zkouška (KUKY 2026-11-15: „postav to, ať to můžu dát i testerům na
 // zkoušku“); 'all' = všichni přihlášení (owner 2026-11-14: „jen přihlášení“). Přepíná owner. Čte ho appka (tlačítko) i claude-proxy
 // (brána) — server ho bere z balíčku prompt_skladani.mjs, takže jedno místo (§18).
-const RUNE_OF_DAY = { open_to: 'testers' };
+const RUNE_OF_DAY = { open_to: 'testers', no_repeat_days: 7 };   // no_repeat_days (2026-12-30, owner H305): „Let the runes decide“ nevybere runu z posledních dní
 
 const RUNAR_MODES = {
   quick_reading: {

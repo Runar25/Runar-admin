@@ -170,7 +170,7 @@ const NAME_LORE_LIMIT = 2;
 // 'testers' = jen testeři (user_profiles.is_tester) a admin — zkouška (KUKY 2026-11-15: „postav to, ať to můžu dát i testerům na
 // zkoušku“); 'all' = všichni přihlášení (owner 2026-11-14: „jen přihlášení“). Přepíná owner. Čte ho appka (tlačítko) i claude-proxy
 // (brána) — server ho bere z balíčku prompt_skladani.mjs, takže jedno místo (§18).
-const RUNE_OF_DAY = { open_to: 'testers' };
+const RUNE_OF_DAY = { open_to: 'testers', no_repeat_days: 7 };   // no_repeat_days (2026-12-30, owner H305): „Let the runes decide“ nevybere runu z posledních dní
 
 const RUNAR_MODES = {
   quick_reading: {
@@ -4564,7 +4564,7 @@ var RUNE_IMAGES = [
   // V4 skládačka 2026-12-04 (CODE-read docs/eval/2026-12-01-kenaz-sfery/kenaz-obrazy-ze-skladacky.md, owner „1. ano“): sféry A–H jsou
   // pracovní štítky nových sfér, které SFERY_RUN nezná → obraz jede bez řízení úhlu, konce a ✦ (jako obraz bez sféry); štítek vidí admin
   // ve volbě obrazu a v READING COMPOSITION. F (oheň potřebuje potravu) = dnešní S3 se stejným slovem významu → pod S3, s řízením.
-  ['Kenaz', 'any', 'Á leiðinni upp hlíðina fer eitthvað smátt að nudda innan í skónum.', 'On the way up the slope, something starts rubbing inside your boot.', 'það sem lítill hlutur sýnir', 'what a small thing shows', 'E', '', '', '', '', 'S1', 'pisek'],
+  ['Kenaz', 'any', 'Á leiðinni upp hlíðina fer eitthvað smátt að nudda innan í skónum.', 'On the way up the slope, something starts rubbing inside your boot.', 'það sem lítill hlutur sýnir', 'what a small thing shows', 'E', 'bota', '', '', '', 'S1', 'pisek'],
   // 2026-12-08 konvice podle návodu (knihovna K-S4-konvice): vrácený smysl, který owner pochválil (nedodělaná práce tě nepustí), bez „almost done“.
   // 2026-12-07 (owner: písek nechat, konvici a tužku přidat): další obrazy S4 a S2, oba s otevřeným začátkem.
   // 2026-12-20 (owner H206, dávka B2): věta 1 říká, jaká práce čeká (dva slepí čtenáři nevěděli, #88); pokračování v ní odsune židli od stránky.
@@ -4572,7 +4572,7 @@ var RUNE_IMAGES = [
   ['Kenaz', 'any', 'Flautan á katlinum gellur en blaðið á borðinu er aðeins hálfklárað.', 'The kettle whistles, but the page on the table is only half written.', 'það sem kallar á athygli', 'what calls for attention', 'D', '', '', '', '', 'S3', 'konvice'],
   ['Kenaz', 'any', 'Á toppnum hristirðu úr skónum sandkorn sem virtist vera steinn.', 'At the top you shake out a grain of sand that felt like a stone.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'S1'],
   // 2026-12-06 (owner „zkusíme v appce“): B a G s otevřeným začátkem — co se stane dál, dostane až věta 3 (SFERY_VETY.pokr). Předchozí dva obrazy vypnuté (IMG_VYPNUTE).
-  ['Kenaz', 'any', 'Það er eitthvað í skónum sem meiðir eins og steinn, en áfram er gengið.', 'Something in the boot presses like a stone, and the walk goes on.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', '', '', '', '', 'S1', 'bota'],
+  ['Kenaz', 'any', 'Það er eitthvað í skónum sem meiðir eins og steinn, en áfram er gengið.', 'Something in the boot presses like a stone, and the walk goes on.', 'raunveruleg stærð hlutanna', 'the true size of things', 'E', 'bota', '', '', '', 'S1', 'bota'],
   ['Kenaz', 'any', 'Í ljósaskiptunum á toppnum lýsir ljóskerið þitt aðeins upp fyrstu skrefin niður.', 'At dusk on the summit, your lantern reaches only the first steps down.', 'það sem ekki verður aftur tekið', 'what cannot be taken back', 'E', '', '', '', '', 'S1'],
   // 2026-12-20 (owner H206, dávka B5): věta 1 končí u suku — co se s násadou stane, říkají až dvě pokračování věty 3 (dřív to věta 1 prozradila sama).
   ['Kenaz', 'any', 'Þegar þú tálgar skeið við eldavélina lendirðu á kvisti.', 'The spoon is half carved when the knife stops.', 'það sem efniviðurinn leyfir', 'what the material allows', 'D', '', '', '', '', 'S2', 'lzice'],

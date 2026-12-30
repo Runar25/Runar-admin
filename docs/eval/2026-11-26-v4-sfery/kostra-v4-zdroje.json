@@ -4178,6 +4178,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H305": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera v této session 2026-12-30.",
+   "otazka": "Four numbered questions: tensions on Kenaz images, the boot motif in the app, the rune of the day draw, the wording of tension 3.3e.",
+   "vyklad": "All four hold: the image tensions, boot images never one after another in the app, the daily draw leaves out the last 7 days, 3.3e wording.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "0ba0c957867d",
+    "kde": [
+     "2026-12-30 10:48 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

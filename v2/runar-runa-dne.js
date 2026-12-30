@@ -194,8 +194,28 @@ function rodMrizka() {
   });
 }
 function rodJazykMrizky() { if (_rodStav === 'tah') rodMrizka(); }   // přepnutí jazyka uprostřed tahu (setLang)
-// „Let the runes decide“ — runa hned
-function rodNahoda() { _rodCti(RUNES[Math.floor(Math.random() * RUNES.length)]); }
+// „Let the runes decide“ — runa hned. 2026-12-30 (owner H305, D 2026-12-30): runa, která padla v posledních RUNE_OF_DAY.no_repeat_days dnech,
+// se nelosuje — tester dostal za pár dní třikrát tutéž. Z 25 jich zbývá aspoň 18, takže se na konci nedá uhodnout, co přijde (balíček bez vracení
+// by to dovolil). Ruční výběr z mřížky se neomezuje. Když se poslední dny nepodaří přečíst, losuje se ze všech: tah nesmí stát na databázi.
+function _rodNedavne() {
+  var od = new Date(Date.now() - RUNE_OF_DAY.no_repeat_days * 86400000).toISOString().slice(0, 10);   // den = UTC, jako _rodDnes
+  var dotaz = Promise.resolve().then(function () { return sb.from('rune_day').select('rune').eq('user_id', currentUser.id).gte('den', od); })
+    .then(function (r) { if (r && r.error) throw new Error(r.error.message); return ((r && r.data) || []).map(function (x) { return x.rune; }); })
+    .catch(function (e) { console.error('rune day recent read failed:', e && e.message); return []; });
+  return Promise.race([dotaz, new Promise(function (hotovo) { setTimeout(function () { hotovo([]); }, 2500); })]);
+}
+var _rodLosuje = false;
+async function rodNahoda() {
+  if (_rodBezi || _rodLosuje) return;
+  _rodLosuje = true;
+  try {
+    var nedavne = await _rodNedavne();
+    if (_rodStav !== 'tah') return;   // mezitím zpět, odhlášení nebo runa vybraná z mřížky
+    var volne = RUNES.filter(function (r) { return nedavne.indexOf(r.n) === -1; });
+    var z = volne.length ? volne : RUNES;
+    _rodCti(z[Math.floor(Math.random() * z.length)]);
+  } finally { _rodLosuje = false; }
+}
 
 var _rodBezi = false;
 async function _rodCti(r) {

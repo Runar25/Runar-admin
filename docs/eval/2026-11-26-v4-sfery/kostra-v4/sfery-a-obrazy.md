@@ -44,7 +44,7 @@
 ## Runes
 | rune | layers and spheres | images | state |
 |---|---|---|---|
-| Kenaz | **3 spheres** (H120): What the Light Shows · Taking Shape · Keeping the Flame. The earlier S4–S7 are tensions and the images under them: [kenaz-tri-sfery.md](../../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | images stay, a new one is added beside the old one (H97, D 2026-12-07 (2)); all eight tensions approved (H182, H206); the app moves to the three spheres (H206). Summit and fire III rewritten (H207). Anvil images off (H209); one image per motif (H215). Kettle: tension 3.3c "a thought that would be lost × a call that will not wait", two fair calls that mix; never the whistle in the hands (H181, H182) | 🔶 proposal · spheres; tensions: `docs/runy/kenaz.md` §3 |
+| Kenaz | **3 spheres** (H120): What the Light Shows · Taking Shape · Keeping the Flame. The earlier S4–S7 are tensions and the images under them: [kenaz-tri-sfery.md](../../2026-12-08-sfery-kontrola/kenaz-tri-sfery.md) | images stay, a new one is added beside the old one (H97, D 2026-12-07 (2)); all nine tensions approved (H182, H206, H305); the app moves to the three spheres (H206). Summit and fire III rewritten (H207). Anvil images off (H209); one image per motif (H215, H305). Kettle: tension 3.3c "a thought that would be lost × a call that will not wait", two fair calls that mix; never the whistle in the hands (H181, H182) | 🔶 proposal · spheres; tensions: `docs/runy/kenaz.md` §3 |
 | Hagalaz | 6 layers, 3 spheres | 3 — a sample of the system (a wave on the beach, the coast after a storm, a landslide on a climb) | 🔶 waits for the owner |
 | Isa, Raidho, Gebo | layers and spheres | none — the owner rejected 12 images on 2026-12-03 (`knihovna/stare/`) | 🔶 |
 

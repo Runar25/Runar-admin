@@ -24,7 +24,7 @@
 - **Kenaz, dvě jeho hlášení z appky (bug_reports 322156bc, 1e9ecdd1, 12-22), přečíst celá před prací na Kenazu; nápady, ne rozhodnutí:** smí Kenaz nést drobné dráždění, které neřešené narůstá? · konvice = symbol naléhavosti, do kterého si člověk dosadí své; 4. věta by mohla mluvit o volání naléhavosti proti dokončení myšlenky (on: surový návrh).
 
 ## Otázky ownerovi
-- **Čeká** (12-30): V-137 napětí u obrazů · V-141 motiv bota · V-143 runa dne · V-144 znění 3.3e. (Kovárna a dřevo pryč, H299, H302.)
+- **Schváleno 12-30** (H305): napětí obrazů ✅, motiv bota, runa dne bez 7 dní, 3.3e. Dál: ladit pisatele na čtení (H293).
 - **V-45** (2026-12-26) Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - CODE-read 2026-12-27 své návrhy stáhl (štítky výroků, pohled na staré zprávy): neprovádět. Bod 5 Zrcadla („what it adds“) je v kartě nepotvrzený, patří do cesty Zrcadla tady.
 - **V-49** (12-26) Má mít i ✦ každé čtení vlastní?
