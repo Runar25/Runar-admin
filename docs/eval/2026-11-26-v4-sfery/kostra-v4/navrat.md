@@ -21,7 +21,7 @@
 | N28 | **a note when saving** (*Save with a note*): the next draw of the same rune shows what the person dealt with then | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | a sketch of the screen for the owner |
 
 ## In the app today
-The app has a rune-of-the-day journal; it saves the reading and ✦.
+The journal is one list of readings and runes of the day (D 2026-12-26 (4)); it saves the reading and ✦. An opened entry of either kind has a line for what stayed and, from the next day, a look back (D 2026-12-28 (7)).
 
 ## Sources
 [week summary](../../2026-11-19-souhrn-tydne/README.md) (📦 first samples)

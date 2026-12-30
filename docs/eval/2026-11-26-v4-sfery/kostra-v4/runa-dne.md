@@ -17,6 +17,7 @@
 | task | to catch the person, stay in their head through the day and make them want a reading (H11); the person should recognise themselves in it without it claiming anything about them (H125) | ✅ |
 | one thought | the rune of the day is **one thought, either a question or a statement** (H234), so strong that the person still thinks of it in the evening, and it leads into the reading (H233). There is no second line for the evening and no pair with ✦. 💡 *When does putting up with something turn into not noticing it?* · *What does a light lose when another is lit from it?* (praised, #128) | 🔶 proposal · first example waits for the owner |
 | two kinds | a sentence about the meaning of the rune itself and a sentence aimed at a sphere (H121); the sphere sentence leads to a single reading of the same sphere (H68), the rune sentence to a single reading with a choice of sphere (H121) | 🔶 proposal |
+| into the reading | how one gets from the sentence into its reading, and what that reading costs: owned by [the V4 interface card](../../../../kostra/rozhrani-v4.md), section "Rune of the day" (H297, H298) | 🔶 pointer, decided there |
 | length and source of the text | **short and striking, something to think about for this day** (H125, H183): one sentence, at most around 20 words (H121); the 3–5 is the number of different sentences in the library, not the length of one (H121 point 4); third person, from the library without a model call and therefore free; never repeated to the same person (H7, H67) | 🔶 proposal |
 | Kenaz | three praised sentences are the style model ([`../runa-dne.md`](../runa-dne.md) section 11); the owner wanted to deploy V4 for Kenaz (H114); on 2026-12-10 that deployment was put aside in that session, the work on the layer goes on (H274) | 🔶 |
 
@@ -25,6 +26,7 @@
 |---|---|---|
 | — | the Gemini and GPT rules for selection and their conflicts (a template from one sentence would grow stale over time) | [`../runa-dne.md`](../runa-dne.md) section 0 |
 | — | the 14 sentences for Kenaz were written before the rule "the person recognises themselves in it" and need to be gone through again | [`../runa-dne.md`](../runa-dne.md) sections 2b, 2c |
+| — | sentence #127 (*The fire everyone gathers at is the easiest one to leave unfed.*) and the ✦ of the beach fire reading (*What everyone enjoys is easily left to someone else.*) say nearly the same, so the reading behind that sentence would end on the morning thought (row "it is not"); one of the two changes before the sentence goes into a library | [record of tries](../../../runy/kenaz.zkouseno.md) #127 |
 
 ### Waiting ideas
 | no. | idea | from | how to try it |
@@ -34,7 +36,7 @@
 | N13 | **every sentence has a point of friction**, otherwise it reads like a toxically positive diary | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | blind reader: what pulls against what in this sentence? |
 
 ## In the app today
-Older rune-of-the-day texts run (`supabase/functions/_shared/runa_dne_knihovna.mjs`), not V4. The app has a rune-of-the-day journal ([navrat.md](navrat.md)).
+Older rune-of-the-day texts run (`supabase/functions/_shared/runa_dne_knihovna.mjs`), not V4. The app's journal keeps the rune of the day and readings in one list ([navrat.md](navrat.md)).
 
 ## Sources
 [`../runa-dne.md`](../runa-dne.md) (selection rules with their source, sentences for Kenaz, older drafts) · [lab 2026-11-14](../../2026-11-14-runa-dne/README.md) (the library that runs in the app)

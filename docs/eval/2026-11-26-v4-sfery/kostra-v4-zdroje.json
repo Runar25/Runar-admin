@@ -4055,6 +4055,36 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H297": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera 2026-12-30, dohledána v přepisu.",
+   "otazka": "Which transition leads from the rune of the day into its reading?",
+   "vyklad": "Variant A: the stone shrinks to its place in the reading, the sentence fades and the text lights up sentence by sentence.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "dfb4e737eb39",
+    "kde": [
+     "2026-12-30 09:41 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H298": {
+   "typ": "rozhodnutí",
+   "overeno": "zpráva ownera 2026-12-30, dohledána v přepisu.",
+   "otazka": "Does a reading opened from the rune of the day cost as any other reading?",
+   "vyklad": "Yes. The rune of the day itself stays free; the reading opened from it costs one rune reading, and the price is seen before the tap.",
+   "vaha": "decision",
+   "puvod": {
+    "otisk": "44be0f328f42",
+    "kde": [
+     "2026-12-30 09:41 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

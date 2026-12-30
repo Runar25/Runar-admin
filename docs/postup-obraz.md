@@ -1,8 +1,10 @@
 # Procedure: how an image for the bank is made (the one place where the order of steps stands)
 Converted from Czech to English on 2026-12-16 (owner, H169); meaning unchanged.
 
-Owns: **the order of steps and tests** when writing or rewriting an image for `RUNE_IMAGES`. The rules themselves are owned by `RUNAR_DESIGN.md`
-(`Obraz — dvě síta`, `Typ obrazu`, `Délka a tvar obrazu`, `Obraz od modelu`) — they are not copied here, only pointed to at the right moment.
+Owns: **the order of steps and tests** when writing or rewriting an image for `RUNE_IMAGES`. The rules themselves are the rows T14 and on of `kostra/pravidla-textu.json`
+(H191). The steps below still name sections of `RUNAR_DESIGN.md` (`Obraz — dvě síta`, `Typ obrazu`, `Délka a tvar obrazu`, `Hlas a styl`): they are
+the origin, not a source. Where a row says the same, the row wins, and a writer working from the source package does not open them. Not every rule of
+those sections has been compared with the rows.
 *Changelog: 2026-11-14 founded (CODE-read). The owner asked why we were making them badly and how we should make them better, whether it could
 be done even better, and approved (point 15) one file with the procedure and a machine check. Reason: the rules lay in five places and nobody
 had them in front of them when writing an image; analysis of causes → `docs/eval/2026-11-09-v2-vyklad-z-v3/audit-deje/pruchod-code-read.md` sections 4 and 7.*
@@ -12,6 +14,8 @@ never read side by side. Source: `docs/eval/2026-11-26-v4-sfery/konzultace/zdroj
 *2026-12-19, later (Rúnar V4, H191): **what holds for an image now lives as rows T14 and on in `kostra/pravidla-textu.json`** — one wording per rule, with every
 name it has gone by and every place it came from; the writer gets them from the source package (`scripts/utils/zdroje.js "image"`). This file owns the order
 of steps and the tests. Where a sentence below says the same as a row, the row wins; the sentences below are cut down to pointers once the owner has read the rows.*
+
+*2026-12-30 (Rúnar V4): the opening lines said the rules are owned by `RUNAR_DESIGN.md`, against the note of 2026-12-19; corrected.*
 
 ## 1. Before I write the image
 1. **What the owner has already said about images of that rune** — `node scripts/utils/uz_vime.js <runa> obraz` and
