@@ -289,3 +289,19 @@ zastaralé, hluk kontrol) udělá údržba (vede CODE-tune; pravidla a hooky mě
 
 **Stav:** R-46 ano (owner 2026-12-24 *„ano. a udelej svoje navrhy! septej se sam sebe jde to jeste lepe?“*); k bodu o údržbě
 *„jednou tydne. max jednou na za tydny.“* Návrh stránky: [stranka-pravidel-navrh.md](stranka-pravidel-navrh.md). Na R-47 owner 2026-12-24: *„ja ani nevim jestli to dodrzujes … potrebuju vedet, solidne vedet co ma smysl!“* → [pravidla-po-jednom.md](pravidla-po-jednom.md) (hodnocení s daty a navržené jádro), čeká na R-48.
+
+## 11. Kontrola dokumentů po dávkách přes Gemini (owner 2026-12-30, H343)
+
+Owner: Gemini nachází v souvisejících dokumentech hodně děr; systém má být čistý; dávky souvisejících souborů mu budu chystat, on je
+předá Gemini. Postup: (1) sestavím dávku (nejvýš 10 souborů se zadáním pro Gemini, včetně toho, co už víme); (2) owner ji dá do
+nového rozhovoru Gemini a pošle odkaz; (3) každý nález ověřím v souborech, co nepotřebuje ownera opravím, ostatní přinesu jako otázky
+s ukázkou výstupu; (4) další dávku sestavím až z opravených souborů.
+
+| dávka | téma | stav |
+|---|---|---|
+| 1 | životní runa a runa dne (dvě chybějící části vzorového řetězu) | připravená, čeká na ownera |
+| 2 | mapa a pravidla psaní a kontroly | připravená, před předáním obnovit |
+| 3 | vrstvy po čtení, výklady, obrazovky | připravená, před předáním obnovit |
+
+Dávky leží mimo repo (`Downloads/pro-gemini/2026-12-31-kontrola/`), jsou to jen snímky.
+

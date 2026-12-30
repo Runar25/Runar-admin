@@ -4779,6 +4779,22 @@
      "nenalezeno"
     ]
    }
+  },
+  "H343": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-30, čtena celá.",
+   "otazka": "How are the documents made clean?",
+   "vyklad": "By batches of related files that Gemini checks; the session prepares them, verifies findings and fixes.",
+   "jednorazove": "postup zapsaný v labu kontroly systému, oddíl 11, a v memory/v4-jak-pracujeme.md",
+   "puvod": {
+    "otisk": "18ca701773b4",
+    "kde": [
+     "2026-12-30 23:48 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

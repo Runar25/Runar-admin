@@ -21,6 +21,7 @@
 
 ## Otázky ownerovi
 - **V-171** je heslo §6.1 (co se děje v člověku, M1 a M6) ten rozklad, který owner myslel? Po „ano“: kontrola v `zdroje.js` (dnes žádá schválený rozbor pod obrazem) přejde na tenhle rozklad, stejný pro další významy, a vzorový list bude skládat skript.
+- **Kontrola dokumentů po dávkách** (H343, lab kontroly systému §11): dávka 1 čeká na odkaz Gemini od ownera; dávky 2 a 3 před předáním sestavit znovu z repa.
 - **Vzor celého řetězu je konvice K72** (H218; heslo §14), ne mokré poleno (to je v záloze). Otázky 166, 168 a 170 stažené.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
