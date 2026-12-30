@@ -38,7 +38,10 @@
   },
   "H9": {
    "typ": "směr",
-   "overeno": "jádro 4J1–4J10 bez rozporu; „napřed ukázka“ — rozhodnutí až po ní"
+   "overeno": "jádro 4J1–4J10 bez rozporu; „napřed ukázka“ — rozhodnutí až po ní",
+   "prekonano": [
+    "H326"
+   ]
   },
   "H10": {
    "typ": "rozhodnutí",
@@ -4505,6 +4508,36 @@
     ]
    },
    "vaha": "direction"
+  },
+  "H326": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-30 v jiné session, dohledaná v přepisu (najdi_v_konverzacich --kdo owner).",
+   "otazka": "Do the sphere cards go into the Runes Collection?",
+   "vyklad": "No: the Collection stays as it is today and only tells what a rune means; no spheres there.",
+   "puvod": {
+    "otisk": "73561007b194",
+    "kde": [
+     "2026-12-30 16:51 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H327": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-30 v jiné session, dohledaná v přepisu (najdi_v_konverzacich --kdo owner).",
+   "otazka": "What does Rune Seeker get under the thought of the reading?",
+   "vyklad": "The stone turns for Rune Seeker too.",
+   "puvod": {
+    "otisk": "f96378dd0a10",
+    "kde": [
+     "2026-12-30 16:51 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -712,6 +712,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 323. **Obraz může být v záloze** (2026-12-30): *„155. pouzijeme obe zaraz? nemuze byt jedno v zaloze? ted tvorime jen to co potrebujeme na produkci, ale obrazy budeme pridavat!“* · Jak tomu rozumíme: pravidlo o slovech se počítá z obrazů, které se používají; obraz v záloze se nepřepisuje.
 324. **Rune Seeker: ✦ má být i impuls k vyššímu tarifu** (2026-12-30): *„presne tak. ale pro rune seeker to ma byt take impuls prejit na standard nebo premium.“* · Jak tomu rozumíme: ✦ je celá a pravdivá sama a zároveň vzbudí chuť pokračovat k Zrcadlu a Lucerně.
 325. **Projít všechna pravidla** (2026-12-30): *„nestalo by za to zkontrolovat vsechny pravidla? je jich celkem dost? aby nebyla podobna. aby jich nebylo moc? jestli maji smysl? budes je cist? hledej v nich diry! jde to jeste lepe?“* · Jak tomu rozumíme: úkol projít pravidla pro psaní textů: zdvojení, rozpory, zbytečná pravidla, díry; a jestli je pisatel opravdu čte.
+326. **Kolekce run zůstává bez sfér** (2026-12-30, odpověď na otázku z webu a rozhraní): *„do rune colection davat sfery nebudeme!! ta je jen pro to si precist co runa znamena. zatim nechame jak je.“* · Jak tomu rozumíme: Kolekce jen říká, co runa znamená, jako dnes; sféry tam nepatří. Nahrazuje bod 9.
+327. **Po ✦ se Rune Seekerovi otočí kámen** (2026-12-30, k bodu 324): *„2. kamen se otoci.“* · Jak tomu rozumíme: pod ✦ stejné tlačítko jako u ostatních, kámen se otočí a na rubu je místo Zrcadla pozvánka k vyššímu tarifu.
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |
 |---|---|
