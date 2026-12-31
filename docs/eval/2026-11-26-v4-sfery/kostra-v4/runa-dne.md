@@ -39,7 +39,7 @@
 | N13 | **every sentence has a point of friction**, otherwise it reads like a toxically positive diary | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | blind reader: what pulls against what in this sentence? |
 
 ## In the app today
-Older rune-of-the-day texts run (`supabase/functions/_shared/runa_dne_knihovna.mjs`), not V4. The app's journal keeps the rune of the day and readings in one list ([navrat.md](navrat.md)).
+Older rune-of-the-day texts run (`supabase/functions/_shared/runa_dne_knihovna.mjs`), not V4; they stay until V4 has its own. Since 2026-12-31 they come without the description of the rune they used to open with; it is kept in the library (field `popis`), its place is open (H351). They say "you", which is fine (H351). The app's journal keeps the rune of the day and readings in one list ([navrat.md](navrat.md)).
 
 ## Sources
 [`../runa-dne.md`](../runa-dne.md) (selection rules with their source, sentences for Kenaz, older drafts) · [lab 2026-11-14](../../2026-11-14-runa-dne/README.md) (the library that runs in the app)

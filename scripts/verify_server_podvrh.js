@@ -403,6 +403,23 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   over('pořadník: po výpadku se třetí pokus netváří jako registrace', wlPad === '502 server_error, 502 server_error, 429 rate_limited', wlPad);
   over('pořadník: kdo potvrzení dostal nebo už registrovaný je, vidí pořád totéž „ok“', wlDobre === '200 ok, 200 ok, 200 ok' && wlUz === wlDobre, wlDobre + ' · ' + wlUz);
 
+  // runa dne bez popisu runy (owner 2026-12-31, H351): z knihovny, po přepnutí jazyka i od modelu; popis zůstane uložený
+  const { KNIHOVNA: KN } = await import(F('_shared/runa_dne_knihovna.mjs')), { rozdelRunuDne } = await import(F('_shared/runa_dne_cast.mjs'));
+  const den = (L) => ({ sys: z('buildSysPrompt', [null, L]), prompt: Object.assign(z('buildDayRunePrompt', [RUNA, L, []]), { stav: { lang: L, userGender: 'hk' } }) });
+  const zazn = (d) => KN.texty.find((t) => t.runa === 'Fehu' && t.text === d.text);
+  nacti({ is_tester: true }); r = await posli(proxy, P({ mode: 'rune_day', stin: den('en') }));
+  const zKn = zazn(r.d), ulozEn = (T.rune_day[0] || {}).text; const rIs = await posli(proxy, P({ mode: 'rune_day', stin: den('is') })), zIs = zazn(rIs.d);
+  over('runa dne z knihovny přijde bez popisu runy, i po přepnutí jazyka', r.s === 200 && !!zKn && !!zKn.popis && !r.d.text.includes(zKn.popis) && ulozEn === r.d.text && !!zIs && zIs.lang === 'is' && !rIs.d.text.includes(zIs.popis) && model.length === 0,
+    r.s + '/' + rIs.s + ' ' + JSON.stringify([r.d, rIs.d]).slice(0, 200));
+  nacti({ is_tester: true }); KN.texty.filter((t) => t.runa === 'Fehu').forEach((t, i) => T.rune_day.push({ user_id: A, den: '2020-01-' + (10 + i), rune: 'Fehu', text_id: t.id }));
+  const pocet = T.rune_day.length; solText = 'Fehu stands for wealth.\n\nYou may have enough.\n\nToday, look at it.'; r = await posli(proxy, P({ mode: 'rune_day', stin: den('en') })); solText = null;
+  const novy = T.rune_day[pocet] || {};
+  over('runa dne od modelu přijde bez popisu, popis zůstane v draws', r.s === 200 && model.length === 1 && r.d.text === 'You may have enough.\n\nToday, look at it.' && novy.text === r.d.text && (novy.draws || {}).popis === 'Fehu stands for wealth.', r.s + ' ' + JSON.stringify([r.d, novy]).slice(0, 260));
+  const vadne = KN.texty.filter((t) => !t.popis || !t.text || t.text.split(/\n\n/).length !== 2 || /^(Kannski talar hún|Hún |That |It )/.test(t.text) || /^(Auða rúnin|\S+) (stands for|represents|signifies|táknar|stendur fyrir|er rún)(?=[ ,])/.test(t.text)).map((t) => t.id);
+  over('knihovna runy dne: každý text má popis zvlášť a sám s ním nezačíná', KN.texty.length > 250 && !vadne.length, KN.texty.length + ', vadné ' + vadne.join(', '));
+  const jedenOdst = rozdelRunuDne('Isa stendur fyrir ís. Rúnin táknar bið. Kannski vantar þig hlé. Í dag er gott að bíða.'), nejde2 = rozdelRunuDne('Isa stands for ice.');
+  over('text v jednom odstavci se rozdělí před první větou k člověku, nejasný zůstane celý', jedenOdst.popis === 'Isa stendur fyrir ís. Rúnin táknar bið.' && jedenOdst.text === 'Kannski vantar þig hlé. Í dag er gott að bíða.' && nejde2.text === 'Isa stands for ice.' && !nejde2.popis, JSON.stringify([jedenOdst, nejde2]));
+
   for (const c of chyby) console.log('FAIL  ' + c);
   console.log(chyby.length ? 'FAIL  podvržené požadavky: ' + chyby.length + ' z ' + (ok.length + chyby.length) + ' zkoušek neprošlo'
     : 'OK    podvržené požadavky: všech ' + ok.length + ' zkoušek na skutečném kódu serveru');

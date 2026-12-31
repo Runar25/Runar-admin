@@ -451,3 +451,5 @@ Rozhovor eBDEozfNPOU9, ověřeno v souborech:
 | 4J8 nikdo nezkusil na čtenáři | pravda; zkouška má smysl až po V-181 |
 
 Oprava mé ukázky: *Kenaz points at the boot.* je zkratka z karty single. Skutečná zamítnutá věta (#180) zní *Kenaz keeps pointing at the boot, and no one has looked inside yet.*
+
+**Odpověď (H351, 2026-12-31):** V-181 — druhá věta bez jména runy; pět vět „Kenaz shows how…“ je z appky pryč. Řádek 1-9: „you“ v runě dne je v pořádku, mění se tedy karta single (`who is addressed`), ne vzorová věta; přesné znění čeká jako V-182. Pro botu bez jména už schválená věta je (#235, H260), do appky čeká jako V-183.

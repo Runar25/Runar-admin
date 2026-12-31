@@ -44,6 +44,7 @@ import { textKHlasu, normalizuj, odvozId, textUlozeni } from "../_shared/voice_t
 import { SERVER_KLIC, podepisServer, overServer } from "../_shared/klic.ts";   // klíč a podpis hlasu z jednoho místa (2026-11-01)
 import { prihlaseniNejde } from "../_shared/prihlaseni.ts";
 import { ADMIN_EMAILS } from "../_shared/admini.ts";
+import { rozdelRunuDne } from "../_shared/runa_dne_cast.mjs";   // popis runy pryč z runy dne (2026-12-31, owner H351)
 import { KNIHOVNA } from "../_shared/runa_dne_knihovna.mjs";   // texty runy dne (2026-11-17, scripts/runa_dne_knihovna.js)   // seznam adminů na jednom místě (2026-10-22, DECISIONS 2026-10-22 (5))
 
 const cors = {
@@ -1160,13 +1161,16 @@ serve(async (req: Request) => {
     let runaDne: string | null = null;
     if (isRuneDay && userId && denServer) {
       runaDne = denServer.runa;
+      // 2026-12-31 (owner H351): člověk dostane text bez popisu runy; popis zůstane v draws.popis, ať se dá použít jinde.
+      const cast = rozdelRunuDne(text);
+      text = cast.text;
       const zaklad = { user_id: userId, den: denDnes, rune: denServer.runa, lang: denServer.lang, text };
       // 2026-11-16: verze promptu a losy (sql/2026-11-16_rune_day_draws.sql). Chybí-li sloupce (42703), zapíše se řádek bez nich —
       // bez řádku by „jednou denně“ nic nehlídalo a runa dne by šla táhnout zdarma znovu a znovu.
       const zapisDne = (radek: Record<string, unknown>) => rodZnovu
         ? sb().from("rune_day").upsert(radek, { onConflict: "user_id,den" })
         : sb().from("rune_day").insert(radek);
-      let { error: dwErr } = await zapisDne({ ...zaklad, prompt_version: denServer.verze ?? null, draws: denServer.losy ?? null });
+      let { error: dwErr } = await zapisDne({ ...zaklad, prompt_version: denServer.verze ?? null, draws: cast.popis ? { ...((denServer.losy as Record<string, unknown>) || {}), popis: cast.popis } : denServer.losy ?? null });
       if (dwErr && (dwErr.code === "42703" || dwErr.code === "PGRST204")) {
         console.error("rune day draws columns missing:", dwErr.message);
         ({ error: dwErr } = await zapisDne(zaklad));

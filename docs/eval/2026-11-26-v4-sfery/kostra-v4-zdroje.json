@@ -4888,16 +4888,14 @@
    "otazka": "The message asks which figures have entered the images, whether direction should replace prohibitions (he calls it open), and whether staying simpler is right.",
    "vyklad": "Images point to what happens in the reader, not in others; who appears in an image is judged by where it pulls attention; keep it simple.",
    "puvod": {
-    "otisk": "c4a5632e6c43",
+    "otisk": "d42fabdad952",
     "kde": [
      "2026-11-26 20:53 session 12b7cce8",
      "2026-12-17 22:35 session 12b7cce8",
-     "2026-12-31 12:43 session 009e0353",
-     "2026-12-31 17:59 session 009e0353"
+     "2026-12-31 12:43 session 009e0353"
     ],
     "nejnizsi_shoda": 0.42,
     "priznaky": [
-     "nejistota",
      "nenalezeno",
      "otázka"
     ]
@@ -4909,7 +4907,32 @@
    "overeno": "zpráva ownera v session 009e0353, 2026-12-31, čtena celá; týká se toho, jak mu ukazovat věty, s kartou čtení se nebije.",
    "otazka": "The message asks to see the exact image sentence above the second sentence when a sentence is put to the owner.",
    "vyklad": "A sentence of a reading is shown together with the sentences above it, word for word.",
-   "jednorazove": "způsob práce, zapsaný v memory/always-show-reading-samples.md"
+   "jednorazove": "způsob práce, zapsaný v memory/always-show-reading-samples.md",
+   "puvod": {
+    "otisk": "fd24e1ab7288",
+    "kde": [
+     "2026-12-31 17:59 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
+  },
+  "H351": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-31, čtena celá; ruší jméno runy jako jednu z možností (H235) u stálých čtení.",
+   "otazka": "May sentence 2 carry the rune's name, may the rune of the day say \"you\", and what happens to the description at the start of the daily texts?",
+   "vyklad": "Sentence 2 stands without the rune's name. \"You\" in the rune of the day is fine. Today's daily texts stay, without their first part; the description is kept to be used elsewhere.",
+   "puvod": {
+    "otisk": "2711d028c8c4",
+    "kde": [
+     "2026-12-31 21:10 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

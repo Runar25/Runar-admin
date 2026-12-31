@@ -1,7 +1,7 @@
 {
  "poznamka": "Otisky instrukcnich radek promptu. Zmena = kontrola ㉜ zcervena, dokud ji nekdo vedome nezaregistruje (--zapis). Nehodnoti vyznam, vynucuje pozornost.",
- "zapsano": "2026-12-23",
- "prompt_version": "v5.60-kenaz-finished-readings",
+ "zapsano": "2026-12-31",
+ "prompt_version": "v5.61-kenaz-sentence-2-no-name",
  "pravidla": [
   {
    "hash": "084253a8b9d6",
@@ -238,10 +238,10 @@
    "zacatek": "It is often easier to keep going than to find out what hurts. / You si"
   },
   {
-   "hash": "17e0ae296e4c",
+   "hash": "b938ab054ab8",
    "lang": "en",
    "zdroj": "stale_cteni[Kenaz bota]",
-   "zacatek": "Much effort can go into simply working around something. / Kenaz shows"
+   "zacatek": "Much effort can go into simply working around something. / The boot co"
   },
   {
    "hash": "cd705c47d7d7",
@@ -250,7 +250,7 @@
    "zacatek": "Once a thing has been seen, it is hard to go back to not knowing. / Th"
   },
   {
-   "hash": "5befb7789071",
+   "hash": "0e78fbe53dd2",
    "lang": "en",
    "zdroj": "stale_cteni[Kenaz vrchol]",
    "zacatek": "Some things are seen by one person long before they are talked about. "
@@ -262,10 +262,10 @@
    "zacatek": "Most plans look smoother from the beginning than from the middle. / A "
   },
   {
-   "hash": "d95236c21bf6",
+   "hash": "240e796a2377",
    "lang": "en",
    "zdroj": "stale_cteni[Kenaz tuzka]",
-   "zacatek": "Something can be there and still not come across. / Kenaz shows how so"
+   "zacatek": "Something can be there and still not come across. / The hand presses h"
   },
   {
    "hash": "01119833f97c",
@@ -274,22 +274,16 @@
    "zacatek": "Two things can matter at once and still not fit into the same moment. "
   },
   {
-   "hash": "7a0507331355",
+   "hash": "31cfab40752f",
    "lang": "en",
    "zdroj": "stale_cteni[Kenaz ohen]",
-   "zacatek": "Something good can need help long before anyone says so. / Kenaz shows"
+   "zacatek": "Something good can need help long before anyone says so. / They look a"
   },
   {
-   "hash": "6a524517bc0a",
-   "lang": "en",
-   "zdroj": "stale_cteni[Kenaz drevo]",
-   "zacatek": "Some evenings are at their best just before they end. / Slowly the lig"
-  },
-  {
-   "hash": "4450f4c196ec",
+   "hash": "3fe975235b08",
    "lang": "en",
    "zdroj": "stale_cteni[Kenaz poleno]",
-   "zacatek": "Help does not always come ready to use. / Kenaz shows how the one who "
+   "zacatek": "Help does not always come ready to use. / Someone lays it on; it hisse"
   },
   {
    "hash": "4053801b7073",

@@ -125,7 +125,7 @@ const DATA = /^(PERSON|DRAWN|SEEKER|LIFE|AREA|SEEKING|INTENTION|QUESTION|REALM|E
       pridej(L, 'stale_cteni[pokyn]', VT);   // 2026-12-23 (H238): celé čtení napsané předem místo zdrojů pro model
       Object.keys(VP).forEach((rn) => Object.keys(VP[rn]).forEach((kl) => {
         const z = VP[rn][kl];
-        pridej(L, 'stale_cteni[' + rn + ' ' + kl + ']', z.v2.concat(z.jmeno || [], z.v3, z.v4, '✦ ' + z.mysl).join(' / '));
+        pridej(L, 'stale_cteni[' + rn + ' ' + kl + ']', z.v2.concat(z.v3, z.v4, '✦ ' + z.mysl).join(' / '));
       }));
     }
     // 2026-09-30: pokyn k obrazu se zvířetem (IMG_POSTAVA) — jen u 11 obrazů; fixture ho nevylosuje, takže by ho registr nikdy neviděl.

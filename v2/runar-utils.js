@@ -488,14 +488,13 @@ function _promptDraws(prompt, lang) {
           if (x.mysl && p.indexOf(x.mysl[L]) !== -1) out.sfera_mysl = sf;
         });
       });
-    // 2026-12-23: stálé čtení (SFERY_VETY, jen EN) — který obraz, a jestli věta 2 nesla jméno runy. Řádek IMAGE v zadání není, obraz je věta 1.
+    // 2026-12-23: stálé čtení (SFERY_VETY, jen EN) — který obraz (vety_jmeno mají jen čtení do 2026-12-31, H351). Řádek IMAGE v zadání není, obraz je věta 1.
     if (!isIs && typeof SFERY_VETY !== 'undefined' && p.indexOf(SFERY_VETY_POKYN.en) !== -1)
       Object.keys(SFERY_VETY).forEach(function (rn) {
         Object.keys(SFERY_VETY[rn]).forEach(function (kl) {
           var sv = SFERY_VETY[rn][kl];
           if (p.indexOf(sv.v3) === -1) return;
           out.vety = kl; out.vety_runa = rn;
-          out.vety_jmeno = sv.jmeno && p.indexOf(sv.jmeno) !== -1 ? 1 : 0;
           if (p.indexOf(sv.mysl) !== -1) out.vety_mysl = 1;
           out.image = _vetyRadek(rn, kl)[3].replace(/\.\s*$/, '').trim();
         });

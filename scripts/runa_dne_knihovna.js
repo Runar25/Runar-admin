@@ -6,7 +6,8 @@
 // Cena textu změřená v model_usage (5 run dne): 1 426 tokenů vstup, 114 výstup = $0,004. Knihovna stojí jednou, ne za každého člověka.
 //
 // Knihovna = supabase/functions/_shared/runa_dne_knihovna.mjs (jediné místo; claude-proxy ji importuje, oprava textu = diff v gitu).
-// Záznam: id · runa · lang · rod (jen is: kk/kvk/hk — oslovení) · varianta (číslo v rámci runy a jazyka) · losy · verze · text · ok · zdroj.
+// Záznam: id · runa · lang · rod (jen is: kk/kvk/hk — oslovení) · varianta (číslo v rámci runy a jazyka) · losy · verze · popis · text · ok · zdroj.
+// `popis` = popis runy, člověk ho od 2026-12-31 nedostává (owner H351); nový text se dělí rozdelRunuDne (_shared/runa_dne_cast.mjs).
 // `ok: false` = ke kontrole; server dává jen `ok: true`. Islandština: Greynir + korpus před ok (CLAUDE.md §2), angličtinu čte owner.
 // Varianta k je v islandštině TÁŽ ve všech třech rodech (stejné losy, jiné oslovení) — počítadlo člověka jde po variantách, ne po rodech.
 // Pestrost: losy se táhnou PRODUKČNÍM builderem (buildDayRunePrompt, sáčky _seasonBagPick) a sáček runy se napřed zbaví poloh, které
@@ -112,20 +113,22 @@ function stav(k) {
 }
 
 (async () => {
+  const { rozdelRunuDne } = await import(require('url').pathToFileURL(path.join(ROOT, 'supabase', 'functions', '_shared', 'runa_dne_cast.mjs')).href);
   const k = nacti();
   if (args.includes('--stav')) return stav(k);
 
   if (args.includes('--z-produkce')) {
     // Texty runy dne, které lidé už dostali živě (rune_day bez text_id) → varianty ke kontrole. Jen čtení z DB (supabase CLI).
     const out = cp.execSync('supabase db query --linked "select d.rune, d.lang, d.text, d.draws, d.prompt_version, p.address_gender g '
-      + 'from rune_day d left join user_profiles p on p.id = d.user_id order by d.created_at"', { cwd: ROOT, encoding: 'utf8' });   // text z knihovny se pozná shodou textu níž
+      + 'from rune_day d left join user_profiles p on p.id = d.user_id where d.text_id is null order by d.created_at"', { cwd: ROOT, encoding: 'utf8' });   // text z knihovny má text_id (shoda textu nestačí: oprava v knihovně by starý text vrátila jako nový, 2026-12-31)
     const rows = JSON.parse(out.slice(out.indexOf('{'))).rows;
     let n = 0;
     for (const r of rows) {
-      if (k.texty.some((t) => t.text === r.text)) continue;
+      const cast = r.draws && r.draws.popis ? { popis: r.draws.popis, text: r.text } : rozdelRunuDne(r.text);
+      if (k.texty.some((t) => t.text === cast.text || t.popis === cast.popis && cast.popis)) continue;
       const lang = r.lang === 'is' ? 'is' : 'en', rod = lang === 'is' ? (ROD_IS.includes(r.g) ? r.g : 'hk') : null;
       const varianta = 1 + Math.max(0, ...k.texty.filter((t) => t.runa === r.rune && t.lang === lang).map((t) => t.varianta));
-      const t = { runa: r.rune, lang, rod, varianta, losy: r.draws || null, verze: r.prompt_version || null, text: r.text, ok: false, zdroj: 'zive' };
+      const t = { runa: r.rune, lang, rod, varianta, losy: r.draws ? Object.assign({}, r.draws, { popis: undefined }) : null, verze: r.prompt_version || null, ...cast, ok: false, zdroj: 'zive' };
       t.id = idZaznamu(t); k.texty.push(t); n++;
       console.log('+', t.id, r.text.slice(0, 70).replace(/\n/g, ' '));
     }
@@ -168,7 +171,7 @@ function stav(k) {
       const u = ulohy[i++];
       const r = await sol(u.sys, u.prompt, key, maxTokens);
       usd += ((r.usage?.prompt_tokens || 0) * 2 + (r.usage?.completion_tokens || 0) * 10) / 1e6;
-      const t = { runa: u.runa, lang: u.lang, rod: u.rod, varianta: u.varianta, losy: u.losy, verze, text: r.text, ok: false, zdroj: 'lab' };
+      const t = { runa: u.runa, lang: u.lang, rod: u.rod, varianta: u.varianta, losy: u.losy, verze, ...rozdelRunuDne(r.text), ok: false, zdroj: 'lab' };
       t.id = idZaznamu(t); k.texty.push(t); process.stdout.write('.');
     }
   }

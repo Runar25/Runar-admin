@@ -182,37 +182,36 @@ rekni(cizi === 0 && vm.runInContext('_imgPinPouzit', S) === false, 'bez volby: o
   // nehlídal nikdo: otázka hrnku nesla „tomorrow“ (T09) a zastavil ji až opis v hesle.
   const PRAV = JSON.parse(fs.readFileSync(path.join(D, '../kostra/pravidla-textu.json'), 'utf8')).rules.filter((r) => (r.applies_to || []).includes('all'))
     .flatMap((r) => (r.patterns || []).map((x) => [r.id, new RegExp(x, 'i')]));
-  const poruseno = (row, z) => [row[3], ...z.v2, z.jmeno, z.v3, z.v4, z.mysl].filter(Boolean).flatMap((t) => PRAV.filter(([, x]) => x.test(t)).map(([i]) => i + ' „' + t + '“'));
+  const poruseno = (row, z) => [row[3], ...z.v2, z.v3, z.v4, z.mysl].filter(Boolean).flatMap((t) => PRAV.filter(([, x]) => x.test(t)).map(([i]) => i + ' „' + t + '“'));
   rekni(PRAV.length > 0 && poruseno([0, 0, 0, 'How will it look tomorrow?'], { v2: [] }).length === 1, 'pravidla pro texty: ' + PRAV.length + ' vzorů, zkušební věta s „tomorrow“ padá');
-  let dataVada = 0, stVada = 0, stN = 0, jmN = 0, otVada = 0, isVada = 0;
+  let dataVada = 0, stVada = 0, stN = 0, otVada = 0, isVada = 0;
   const vse = { name: 'Kuky', area: 'Inner Growth', seeking: vm.runInContext('SEEKS', S).en[0], intention: vm.runInContext('INTENTIONS', S).en[0], question: '' };
   const zadani = (kdo, r, L) => S.buildReadingPrompt(kdo, r, L, []) + S._promptKonec('SINGLE', [r], L, true);
   for (const row of zapnute) {
     const z = VP.Kenaz[row[12]] || { v2: [] }, por = poruseno(row, z);
     if (por.length) { dataVada++; console.log('  pravidlo pro texty: ' + row[12] + ' ' + por.join(' · ')); }
-    if (!z.v2.length || z.v2.length > 2 || z.v2.some((t) => /Kenaz/.test(t) || REKV.test(t)) || (z.jmeno && !/^Kenaz /.test(z.jmeno)) || !/\?$/.test(z.v4) || !/\.$/.test(z.v3)
+    if (!z.v2.length || z.v2.length > 2 || z.v2.some((t) => /Kenaz/.test(t) || REKV.test(t)) || z.jmeno || !/\?$/.test(z.v4) || !/\.$/.test(z.v3)
       || !z.mysl || REKV.test(z.mysl) || z.mysl.split(' ').length > 12) { dataVada++; console.log('  data čtení: ' + row[12]); }
     vm.runInContext('IMG_PIN = ' + JSON.stringify({ Kenaz: { img: id(row), vyz: '' } }) + ';', S);
     Object.keys(st).filter((k) => k.indexOf('seasonbag_veta2_') === 0).forEach((k) => delete st[k]);
-    const v2 = z.v2.concat(z.jmeno || []), padlo = [];
+    const v2 = z.v2, padlo = [];
     for (let i = 0; i < 8; i++) {
       stN++;
       const p = zadani(i % 2 ? vse : u(''), K, 'en'), d = S._promptDraws(p, 'en') || {};
       const kt = v2.findIndex((v) => pocet(p, VT + '\nTEXT — ' + [row[3], v, z.v3, z.v4].join(' ') + '\n') === 1);
-      const jm = kt !== -1 && v2[kt] === z.jmeno; padlo.push(v2[kt]); if (jm) jmN++;
+      padlo.push(v2[kt]);
       if (kt === -1 || BEZNE.test(p) || pocet(p, 'this line word for word: ' + z.mysl) !== 1 || pocet(p, z.mysl) !== 1 || !/JSON array/.test(p)
-        || d.vety !== row[12] || d.vety_runa !== 'Kenaz' || d.vety_jmeno !== (jm ? 1 : 0) || d.vety_mysl !== 1 || d.image !== row[3].replace(/\.$/, '') || d.thought !== 1 || d.kws !== row[5]) stVada++;
-      if (jm && vm.runInContext('_imgHotove', S) === null) stVada++;
+        || d.vety !== row[12] || d.vety_runa !== 'Kenaz' || d.vety_mysl !== 1 || d.image !== row[3].replace(/\.$/, '') || d.thought !== 1 || d.kws !== row[5]) stVada++;
       const po = zadani(Object.assign({}, vse, { question: 'What now?' }), K, 'en');
       if (po.indexOf(VT) !== -1 || po.indexOf('word for word') !== -1 || !/READING ANGLE/.test(po) || !/Length, once more/.test(po) || po.indexOf('What now?') === -1 || (S._promptDraws(po, 'en') || {}).vety) otVada++;
       const pi = zadani(u(''), K, 'is');
       if (pi.indexOf(VT) !== -1 || pi.indexOf(z.v3) !== -1 || (S._promptDraws(pi, 'is') || {}).vety || typeof (S._promptDraws(pi, 'is') || {}).angle !== 'number') isVada++;
     }
-    for (let j = 0; j < 8; j += 4) { const c = padlo.slice(j, j + 4); if (c.filter((x) => x === z.jmeno).length !== (z.jmeno ? 1 : 0) || z.v2.some((v) => c.indexOf(v) === -1)) stVada++; }
+    for (let j = 0; j < 8; j += 4) { const c = padlo.slice(j, j + 4); if (z.v2.some((v) => c.indexOf(v) === -1)) stVada++; }
   }
   const pFe = zadani(u(''), runa('Fehu'), 'en');
-  rekni(!dataVada, 'stálá čtení: věta 2 a ✦ bez věcí z obrazu, jméno jen ve verzi jmeno, věta 4 je otázka (vadných ' + dataVada + ')');
-  rekni(zapnute.length >= 8 && stN === zapnute.length * 8 && jmN > 0 && !stVada, 'stálé čtení: ' + stN + ' EN zadání — text i ✦ doslova jednou, nic, co by ho měnilo, jméno runy jednou ze čtyř (celkem ' + jmN + '×), draws (vadných ' + stVada + ')');   // 2026-12-30 (H302): počet se čte z obrazů, ne napevno 88
+  rekni(!dataVada, 'stálá čtení: věta 2 a ✦ bez věcí z obrazu a věta 2 bez jména runy (H351), věta 4 je otázka (vadných ' + dataVada + ')');
+  rekni(zapnute.length >= 8 && stN === zapnute.length * 8 && !stVada, 'stálé čtení: ' + stN + ' EN zadání — text i ✦ doslova jednou, nic, co by ho měnilo, draws (vadných ' + stVada + ')');   // 2026-12-30 (H302): počet se čte z obrazů, ne napevno 88
   rekni(!otVada && !isVada && pFe.indexOf(VT) === -1 && /READING ANGLE/.test(pFe) && /Length, once more/.test(pFe), 's otázkou tazatele (vadných ' + otVada + '), islandsky (vadných ' + isVada + ') a u Fehu běžná cesta');
   vm.runInContext('IMG_PIN = null;', S);
   // 8) 2026-12-07 sváteční obraz (IMG_SVATKY): mimo okno nikdy · v okně padne hned a do konce roku už ne, ani u dalšího čtení · další rok znovu · ne dřív

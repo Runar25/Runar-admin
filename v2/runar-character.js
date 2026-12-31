@@ -922,9 +922,9 @@ function _imgStitek(row) {
 // jede běžná cesta jako u ostatních run, protože napsaný text na otázku odpovědět nemůže.
 // Do v5.59 tu místo vět stály zdroje pro model (z2, pokr, n, otaz) a pokyn, ať runu pojmenuje uvnitř děje obrazu; to owner odmítl (H228).
 // Zdroje a jejich historie: git v5.45–v5.59 a docs/runy/kenaz.zkouseno.md.
-// Věta 1 = anglický text obrazu v RUNE_IMAGES (jedno místo). v2 = věta 2 beze jména runy, jmeno = totéž se jménem runy; sáček má čtyři místa a jméno
-// na jednom z nich (H235: jméno je jen jedna z možností). Písek, lžíce a hrnek jméno nemají: slepým čtenářům s ním zněly špatně (#199).
-// konvice, svíčka a dřevo ho nemají napsané. `napeti` = schválené napětí v hesle (docs/runy/kenaz.md oddíl 3), podle něj se vybírá Zrcadlo
+// Věta 1 = anglický text obrazu v RUNE_IMAGES (jedno místo). v2 = věta 2, vždy beze jména runy: tvar „Kenaz shows how …“ (dřív jedna ze čtyř,
+// H235) vypadl 2026-12-31, owner „udelej to bez kenaz“ (H351); runa ve větě 2 nic neukazuje ani nedělá (H275, H288).
+// `napeti` = schválené napětí v hesle (docs/runy/kenaz.md oddíl 3), podle něj se vybírá Zrcadlo
 // a Lucerna. Texty: docs/runy/kenaz.zkouseno.md #190, #191, #196–#200. Oblast, hledání, záměr a jméno člověka stálé čtení nezmění.
 // Čtou: buildReadingPromptSingle, _promptKonec, _promptDraws (vety), READING COMPOSITION, registr ㉜. Hlídá ㉶ oddíl 7.
 var SFERY_VETY_POKYN = {
@@ -939,7 +939,6 @@ var SFERY_VETY = {
       mysl: 'Getting used to a thing does not make it smaller.' },
     bota: { napeti: '3.1a',
       v2: ['Much effort can go into simply working around something.'],
-      jmeno: 'Kenaz shows how much effort can go into simply working around something.',
       v3: 'The boot comes off, and on the palm lies one grain of sand.',
       v4: 'What made one grain feel like a stone?',
       mysl: 'A thing can be small and still have hurt the whole way.' },
@@ -950,7 +949,6 @@ var SFERY_VETY = {
       mysl: 'A weak spot is not yet a break.' },
     vrchol: { napeti: '3.1b',
       v2: ['Some things are seen by one person long before they are talked about.'],
-      jmeno: 'Kenaz shows how one person can know a thing before the others do.',
       v3: 'At the edge of its light a narrow path turns off, and whoever holds the torch says nothing.',
       v4: 'What keeps the one with the torch quiet?',
       mysl: 'Silence does not put a thing back in the dark.' },
@@ -961,7 +959,6 @@ var SFERY_VETY = {
       mysl: 'What stands in the way may also give a thing its shape.' },
     tuzka: { napeti: '3.2a',
       v2: ['Something can be there and still not come across.'],
-      jmeno: 'Kenaz shows how something can be there and still not come across.',
       v3: 'The hand presses harder; the line stands out, and the paper gives under the point.',
       v4: 'What can still be drawn on this sheet?',
       mysl: 'Being clear and pressing hard are not the same thing.' },
@@ -972,13 +969,11 @@ var SFERY_VETY = {
       mysl: 'What waits until later still takes up room in the day.' },
     ohen: { napeti: '3.3b',
       v2: ['Something good can need help long before anyone says so.'],
-      jmeno: 'Kenaz shows how a good thing rarely says out loud what it needs.',
       v3: 'They look at the driftwood at the edge of the light, and nobody gets up.',
       v4: 'What does it cost to be the first to stand?',
       mysl: 'What everyone enjoys is easily left to someone else.' },
     poleno: { napeti: '3.3e',
       v2: ['Help does not always come ready to use.'],
-      jmeno: 'Kenaz shows how the one who comes to help may need help first.',
       v3: 'Someone lays it on; it hisses, and the flames draw back.',
       v4: 'How long can the fire wait for the log to give something back?',
       mysl: 'Some help takes before it gives.' },
@@ -998,7 +993,7 @@ function _vetyPlan(drawn, lang, hasQ) {
   var p = _imgPlan.split('|'), x = p[0] === drawn.n && SFERY_VETY[p[0]] && SFERY_VETY[p[0]][p[1]];
   if (!x) return null;
   var i = +_seasonBagPick('veta2', p[0] + '_' + p[1], ['0', '1', '2', '3']);
-  var v2 = (i === 3 && x.jmeno) ? x.jmeno : x.v2[i % x.v2.length];
+  var v2 = x.v2[i % x.v2.length];
   _imgHotove = { runa: p[0], klic: p[1], text: [_vetyRadek(p[0], p[1])[3], v2, x.v3, x.v4].join(' '), mysl: x.mysl };
   return _imgHotove;
 }
