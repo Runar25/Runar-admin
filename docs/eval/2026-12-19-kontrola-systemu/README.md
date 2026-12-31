@@ -358,3 +358,41 @@ postupu (`docs/postup-obraz.md` 3) a tabulka obrazů ji neukazovala (teď ano, s
 3.1a (K27), 3.3c (K72) a 3.3e (K61); schválená čtení o lžíci a tužce druhou stranu dodávají až další větou. Síto, které by jednostranný obraz
 zahodilo, by tedy zahodilo i je — o tom rozhoduje owner (V-178).
 
+## 14. Postavy v obraze, zákazy a jednoduchost (owner 2026-12-31, H349)
+
+**Co už v obrazech vystupuje** (banka dnešní appky, 217 anglických obrazů, překryvy možné): „you“ 71 · jiný člověk nebo dítě asi 25 · zvíře 20 ·
+„nikdo“ nebo prázdné místo 15 · bez živé bytosti i čtenáře 105. Schválená čtení Kenaze: tři ze čtyř začínají stopou po člověku bez člověka
+(lžíce, stránka, poleno), jedno „you“ (miska).
+
+**Zkouška** (čtyři slepí čtenáři bez repa, každý čtyři věty, čtyři scény × čtyři způsoby; žádné placené volání):
+
+| kdo je ve větě | tvrdí něco o čtenáři | kde čtenář stojí | chce další větu (1–5) |
+|---|---|---|---|
+| „you“ | 4 ze 4 | uvnitř | 3,0 |
+| on / ona | 0 ze 4 | dívá se zvenku | 3,5 |
+| nikdo, jen stopa | 1 ze 4 (lehce) | uvnitř nebo vedle | 3,5 |
+| druhý živý, který něco potřebuje (3 věty ze 4 i s „you“) | 4 ze 4 (lehce) | uvnitř | 4,0 |
+
+Každý ze čtyř čtenářů vybral jako nejvolnější větu bez „you“. „The kettle whistles, but the page on the table is only half written.“ čtenář
+četl jako svou a nic mu netvrdila. „The child’s swing…“ čtenář četl jako rodič, který musí vstát — houpačku z §13 jsem doporučil špatně.
+**Hranice:** modeloví čtenáři, jedna rodina modelu, jedno kolo; věty se lišily i obsahem.
+
+**Co z toho (🔶).** Nezužuje počet postav, ale to, že věta čtenáři přidělí roli („you have only just sat down“). Věta o někom druhém (dvě osoby
+u houpačky s otcem) nechala místa nejvíc, ale čtenář stojí venku. Stopa po člověku drží obojí: je uvnitř a nic se o něm neříká.
+
+**Gemini** (6uKsMg56vO9o): dítě táhne pozornost ven, doporučil kočku a jednu otázku „dovnitř, nebo ven“; pravidlo „čím víc bytostí, tím užší“
+zkouška nepotvrzuje (počet sám nerozhodl). Správně našel, že napětí 3.3b je v §6 č. 8 i v Zrcadle #209 o skupině, a moje čtyři obrazy z §13 byly
+pro jednoho člověka — ověřeno. Správně, že konvice šestá u soudce znamená: soudce hlídá, jestli jsou dvě strany vidět, ne kvalitu. Otázku
+„dovnitř, nebo ven“ má dostat slepý čtenář, ne autor: autor si odpoví, co chce.
+
+**Nové obrazy pro 3.3b ze stopy** (jeden slepý čtenář; `zdroje.js --new`: nic podobného): džbán a židle — nic netvrdí, vstát může kdokoli, 3;
+koš u kamen — nic netvrdí, kdokoli, 4; rostlina a křeslo — jen pro jednoho, lehce vyčítá, 4. Ke každé si čtenář sám vybavil dvě životní situace.
+
+**Zákazy a směr (🔶, čeká na ownera).** 12 z 28 pravidel v `kostra/pravidla-textu.json` je napsaných jako zákaz a list pisatele má celý oddíl
+„Never“, kde zakázané fráze i jmenuje — proti `kostra/slova-pro-model.md` č. 13. Návrh: pisatel dostane, co dělat; zákazy zůstanou v kontrole a
+v kartě. Příklad místo čtyř zákazů u Kenaze: *Keep the light small and close: it shows one thing at hand, in plain words, and leaves open what to
+do with it.* Meze, kde by porušení člověku ublížilo (věštba, tvrzení o něm, útěcha u těžké runy, 112), se nemění.
+
+**Jednoduchost a dokumenty.** Nesrovnávat všechny dokumenty mezi sebou, ale to, co z nich dojde k pisateli a ke kontrole: každá věta v listu má
+jeden zdrojový řádek, všechno ostatní pisatel nevidí. 28 nálezů Gemini (rozhovor OXvdf650QxsM) zůstává neověřených.
+

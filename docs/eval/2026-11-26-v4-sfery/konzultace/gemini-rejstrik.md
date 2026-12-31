@@ -102,3 +102,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-30 | https://share.gemini.google/6Ck3KW48UBDO | druhé kolo auditu: co ještě není ono (T25, Lucerna 2, „A, nebo B?“, writer inputs), lab jádra §94 |
 | 2026-12-31 | https://share.gemini.google/OXvdf650QxsM | kontrola dávek 1 (obě části) a 2: rozpory v kartách a heslech, lab kontroly systému §11 |
 | 2026-12-31 | https://share.gemini.google/Sb7bYFXjex9C | rozbor čtení #276 a listu: obraz neunese obě strany napětí; dva listy (obraz, čtení); lab kontroly systému §13 |
+| 2026-12-31 | https://share.gemini.google/6uKsMg56vO9o | postavy v obraze: dítě táhne pozornost ven, kočka × houpačka, otázka „dovnitř, nebo ven“; 3.3b je v §6 a Zrcadle #209 skupinové; lab kontroly systému §14 |

@@ -4880,6 +4880,26 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H349": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-31, čtena celá; věta o mířeni k nám je z jeho části sdíleného rozhovoru s Gemini.",
+   "otazka": "The message asks which figures have entered the images, whether direction should replace prohibitions (he calls it open), and whether staying simpler is right.",
+   "vyklad": "Images point to what happens in the reader, not in others; who appears in an image is judged by where it pulls attention; keep it simple.",
+   "puvod": {
+    "otisk": "d42fabdad952",
+    "kde": [
+     "2026-11-26 20:53 session 12b7cce8",
+     "2026-12-17 22:35 session 12b7cce8",
+     "2026-12-31 12:43 session 009e0353"
+    ],
+    "nejnizsi_shoda": 0.42,
+    "priznaky": [
+     "nenalezeno",
+     "otázka"
+    ]
+   }
   }
  }
 }
