@@ -4,6 +4,18 @@
 Slova: *„look into the water nedava smylsl. see the reflexion? proc by si mel nekdo spojitvodu s necim co mu chcem ukazat? on ma chcit videt odraz ne?“* → voda ven z tlačítka i z věty, návrh SEE THE REFLECTION (W-48).
 Světlo v základu náhledů: `../2026-12-28-prostredi-v4/stranky.py`, vidět v oddílu 8 `../2026-12-30-sfery-a-lucerna2.html`. Níž je stav před rozhodnutím.
 
+## Světlo na proužku v dnešní appce (owner 2026-12-31: „ano, SEE THE REFLECTION a světlo i do dnešní appky“, W-49)
+- **Kde:** všude, kde je dnes svíčka: čtení a výklad, runa dne, Kolekce, deník, návod. Vyjde naráz jako celek; svíčka jde do zálohy.
+- **Vzhled:** čára 264 px, 1 px, jako zlatý proužek. V klidu nota uprostřed čáry. Za hlasu nota vlevo, po čáře jde světlo a za ním zůstává rozsvícená
+  (.30 → .95), zbytek .24. Hodnoty a pohyb: `.hs` v `../2026-12-28-prostredi-v4/stranky.py`, vidět v oddílu 8 `../2026-12-30-sfery-a-lucerna2.html`.
+- **Text:** vedle textu už nic nestojí → celá šířka, osa textu = osa runy.
+- **Zůstává z dnešního přehrávače:** ťuknutí a tažení po čáře přesune hlas, pauza, čekání, než se hlas vytvoří, obraz na zamčené obrazovce, ticho po
+  přepnutí záložky, hraje vždy jen jeden, klid bez pohybu při omezených animacích. Čekání v náhledu není; návrh: světlo slabě dýchá uprostřed u noty.
+- **Při rolování** zůstane čára nahoře pod lištou (náš návrh, owner o něm ví, výslovně ho nepotvrdil). Čas a délka hlasu v náhledu nejsou.
+- **Texty o svíčce:** `helper_player` a `v2/runar-help.html` (EN i IS). Návrh EN: *Tap the note to listen. A light moves along the line as Rúnar speaks.
+  Tap the line to move back or forward.*
+
+
 Náhled: [`../2026-12-30-prouzek-a-hladina.html`](../2026-12-30-prouzek-a-hladina.html) · sestavení `python -X utf8 docs/nahledy/2026-12-30-prouzek-a-hladina/stranka.py`
 
 **Proč:** owner 2026-12-30 po náhledu čtyř přehrávačů: *„zlatu prouzek ale neco jineho misto plaminku? co to muze byt?“* · *„taky jsme se bavili o

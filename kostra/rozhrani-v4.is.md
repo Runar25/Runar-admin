@@ -16,8 +16,8 @@ repeated here: LET THE RUNES DECIDE, WHAT STAYED WITH YOU, SAVE, the price, *Tap
 Checked: GreynirCorrect (it only doubts *lukt*, a real word, and *Aftur í lesturinn*, not used), the corpus where it answered, a blind proofreader, twice, who found all four planted mistakes each time.
 | EN | IS | note |
 |---|---|---|
-| The Mirror | Spegillinn | |
-| SEE THE REFLECTION | SJÁÐU SPEGILMYNDINA | *sjá spegilmyndina* 7×, *sjá spegilmynd sína* 14× in the corpus, GreynirCorrect clean; a blind proofreader after the owner confirms the EN name (W-48) |
+| The Mirror | Spegillinn | if the owner takes The Reflection (W-50): *Spegilmyndin*; the proofreader: it fits the text under the line better, *Spegillinn* is the mirror as a thing; it carries the figurative sense too (*spegilmynd samfélagsins*) |
+| SEE THE REFLECTION | SJÁÐU SPEGILMYNDINA | *sjá spegilmyndina* 7×, *sjá spegilmynd sína* 14× in the corpus, GreynirCorrect clean, a blind proofreader found it natural (2026-12-31, both planted mistakes found) |
 | The Lantern | Luktin | the everyday word; *ljósker* is more literary |
 | LIGHT THE LANTERN | KVEIKTU Á LUKTINNI | |
 | Where should it shine? | Hvert á hún að lýsa? | *hvar* would ask where the lantern stands |

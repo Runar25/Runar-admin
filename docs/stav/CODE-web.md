@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2026-12-31 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-49
+**Poslední číslo otázky:** W-50
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -27,10 +27,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-48** (2026-12-31) Tlačítko SEE THE REFLECTION a pod ním dál nadpis The Mirror? Mění W-43. V náhledech už je, islandsky SJÁÐU SPEGILMYNDINA (chybí korektor); po ano říct CODE-v4 (karta `myslenka.md`).
-- **W-49** (2026-12-31) Dát světlo na proužku místo svíčky i do dnešní appky (čtení, runa dne, Kolekce, deník, návod), naráz? Po ano předat CODE-tune.
+- **W-50** (2026-12-31) Má nadpis pod čárou být taky The Reflection, takže jedno jméno všude (tlačítko, nadpis, deník, pozvánka)? Mění W-42; islandsky Spegilmyndin.
 
 ## Zodpovězeno
+- (2026-12-31) W-48, W-49 „ano, SEE THE REFLECTION a světlo i do dnešní appky“ → karta; popis pro appku v README náhledu `2026-12-30-prouzek-a-hladina`, staví CODE-tune.
 - (2026-12-31) W-46 „svetlo 1. jako hlas“ → světlo na zlatém proužku, svíčka v záloze · W-47 „co je dnes zatim nejlepsi. oistatni v zaloze“ → kameny padají do vody, převrácení v záloze.
 - (2026-12-30) W-45 „svicku chci vedle textu“ → ležící svíčka zamítnutá, `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-44 „ano, dej proužek na všechna tři místa a srovnej měsíc“; text pod vystředěnou runou nebo nadpisem na střed → `kostra/rozhrani-v4.md`; appka předaná CODE-tune.
