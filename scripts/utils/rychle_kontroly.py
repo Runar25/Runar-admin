@@ -53,7 +53,9 @@ KONTROLY = ['verify_is_kontrola_jedno_misto.js', 'verify_doc_links.js', 'verify_
             # která je teprve v témže commitu.
             'verify_decisions_followthrough.js --jen-nosic', 'verify_lane.py',
             # 2026-12-30 (CODE-tune): přepsaný řádek, na který míří útok, zastavil push až po 21 minutách; teď zastaví commit
-            'verify_cile_utoku.py']
+            'verify_cile_utoku.py',
+            # 2026-12-31 (CODE-tune): obě trvají půl vteřiny a zastavily push až po 18 minutách
+            'verify_en_natvrdo.js', 'verify_komponenty.js']
 # 2026-11-24 (CODE-read): „json“ před „js“ a konec slova za příponou — dřív se z „docs/kostra/pokusy.json“ spárovalo „pokusy.js“ a vada
 # ve staged .json souboru commit nezastavila (chytil útok verify_kostra.js v verify_rychle_kontroly.py).
 CESTA = re.compile(r'((?:[A-Za-z]:[\\/])?(?:[\w.@-]+[\\/])*[\w.@-]+\.(?:json|js|py|md|html|css|ts|sql|sh|toml|txt|ps1)(?![\w]))(?::\d+)?')

@@ -3875,8 +3875,8 @@ function _loadingMotto() {   // heslo zrcadla pod čekáním — čtení i runa 
 // Přepnutí jazyka během čekání (updateUIText): texty čekání do té doby zůstaly v původním jazyce, dokud nepřišla odpověď (2026-12-30).
 function _cekaniJazyk() {
   document.querySelectorAll('.whispers-loading-inner').forEach(function (e) {
-    var l = e.querySelector('.whispers-loading-label'), m = e.querySelector('.reading-loading-motto');
-    if (l && l.textContent) l.textContent = t('reading_loading');
+    var m = e.querySelector('.reading-loading-motto');
+    var l = e.querySelector('.whispers-loading-label'); if (l && l.textContent) l.textContent = t('reading_loading');
     if (m && m.textContent && !MOTTA_CEKANI.some(function (k) { return t(k) === m.textContent; })) m.textContent = _loadingMotto();   // updateUIText chodí i beze změny jazyka
   });
 }

@@ -669,7 +669,10 @@ async function saveName() {
   } catch (e) { chyba = e; }
   finally { if (tl) tl.disabled = false; }
   if (!currentUser || currentUser.id !== uid) return;   // mezitím odhlášení nebo jiný účet
-  if (chyba) { console.error('persist name failed:', chyba.message); showToast(t('err_save_failed')); return; }   // okno i zadání zůstanou
+  if (chyba) {   // okno i zadání zůstanou
+    console.error('persist name failed:', chyba.message);
+    showToast(t('err_save_failed')); return;
+  }
   profileName = pVal;
   norseName   = nVal;
   addressPref = pref;

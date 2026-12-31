@@ -64,6 +64,9 @@ PRIPADY = [
     # 2026-12-30 (CODE-tune): záznam bez nosiče a stav lane přes strop
     ('verify_decisions_followthrough.js --jen-nosic', 'RUNAR_DECISIONS.md', 'append', '', '\n## 2099-12-30 (1) — Protipříklad\n\n- **Rozhodl:** owner 2099-12-30: *„ano“*\n'),
     ('verify_lane.py', 'docs/stav/CODE-web.md', 'append', '', '\n' + 'x' * 4100 + '\n'),
+    ('verify_en_natvrdo.js', 'v2/runar-app.js', 'append', '', "\nfunction _protiEn(e) { showToast('Voice err" + "or: ' + e.message); }\n"),
+    ('verify_komponenty.js', 'v2/runar-app.js', 'append', '', "\nfunction _x() { document.getElementById('x').textContent = t('reading_" + "loading'); }\n"),
+    ('verify_komponenty.js', 'v2/runar-reader.css', 'append', '', '\n.fine{color:#12' + '3abc;}\n'),
     ('verify_cile_utoku.py', 'v2/runar-runa-dne.js', 'replace', '    if (jiny()) return;', '    if (jiny()) { return; }'),
 ]
 sys.path.insert(0, R + '/scripts/utils')

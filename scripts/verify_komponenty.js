@@ -225,7 +225,7 @@ const zaklad = JSON.parse(fs.readFileSync(ZAKLAD, 'utf8'));
 const { vady, tridy } = zkontroluj(fs.readFileSync(CSS, 'utf8'), zaklad, sp);
 vady.push(...zkontrolujCekani(JS_READERU.map((f) => [f, fs.readFileSync(path.join(ROOT, 'v2', f), 'utf8')])));
 if (vady.length) {
-  for (const v of vady) console.log('  ' + v);
+  for (const v of vady) console.log('FAIL  v2/' + (/^E\) (\S+) /.test(v) ? v.slice(3) : 'runar-reader.css: ' + v));   // cesta první: podle ní rychlá kontrola pozná, čí commit zastavit (2026-12-31)
   console.log('FAIL  soupis komponent: ' + vady.length + ' vad v v2/runar-reader.css (soupis: hlavička scripts/verify_komponenty.js)');
   process.exit(1);
 }

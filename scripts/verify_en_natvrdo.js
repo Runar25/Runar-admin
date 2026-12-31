@@ -62,7 +62,7 @@ if (process.argv.includes('--test')) {
 let chyby = [];
 for (const f of JS_READERU) chyby = chyby.concat(kontrola(fs.readFileSync(path.join(V2, f), 'utf8'), f));
 if (chyby.length) {
-  chyby.forEach((c) => console.log('  ' + c));
+  chyby.forEach((c) => console.log('FAIL  v2/' + c));   // cesta první: podle ní rychlá kontrola pozná, čí commit zastavit (2026-12-31)
   console.log('FAIL  anglický text natvrdo v JS readeru: ' + chyby.length + ' míst — patří do UI_TEXT (t / tp), §10');
   process.exit(1);
 }
