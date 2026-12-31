@@ -11,6 +11,8 @@
 //   úklid — kontrola dostane vlastní dočasnou složku a ta se smaže, až Chrome opravdu skončí. Kontroly mažou profil hned po kill(), kdy ho
 //     Chrome ještě asi 1 s drží, chybu zahodí a profil zůstal: od října se jich v %TEMP% nasbíralo přes 100 GB.
 //   bez stahování — Chrome si do prázdného profilu při každém běhu stahoval rozšíření a modely Googlu (~60 MB).
+//   bez výstupu zvuku (2026-12-31) — každé přehrání nechalo ve zvukovém programu Windows (audiodg.exe) asi 41 otevřených položek, které už
+//     neuvolní: za 3 h od startu počítače 271 tisíc a 1,1 GB. Bez výstupu 12 na celý prohlížeč, zvuk na stránce běží stejně.
 //   nedokončená kontrola = FAIL — kontrola svůj prohlížeč na konci sama ukončí; skončí-li s kódem 0 a neukončila ho, na konec nedošla
 //     (Chrome spadl a čekání se nikdy nesplnilo → node skončí tiše s kódem 0).
 // Kontrola se pozná i přes společný soubor (2026-12-31): od 2026-12-30 pouští 7 kontrol prohlížeč přes appka_situace.js, PRIZNAK v jejich textu
@@ -54,7 +56,7 @@ function zije(soubor, pid, mez) {
   try { if (Date.now() - fs.statSync(soubor).mtimeMs > (mez || STARE_MS)) return false; } catch (e) { return false; }
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
 }
-const PREPINACE = ['--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-default-apps', '--disable-sync',
+const PREPINACE = ['--disable-audio-output', '--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-default-apps', '--disable-sync',
   '--disable-component-extensions-with-background-pages', '--disable-features=OptimizationHints,OptimizationGuideModelDownloading,Translate,MediaRouter'];
 // Opakování vlastní: rmSync s maxRetries skončil po prvním zamčeném souboru a 3 profily z 15 zůstaly (pre-push 2026-12-28).
 function uklid(d, pokusu) {
@@ -212,7 +214,7 @@ if (require.main === module && process.argv.includes('--test')) (async () => {
   const pseudo = skript('pseudo.js', 'const fs=require("fs"),path=require("path");const d=process.argv.find((a)=>a.startsWith("--user-data-dir=")).slice(16);fs.writeFileSync(path.join(d,"arg"),process.argv.join(" "));fs.openSync(path.join(d,"drzim"),"w");' +
     'if(!process.env.VNUK)require("child_process").spawn(process.execPath,[__filename].concat(process.argv.slice(2)),{env:Object.assign({},process.env,{VNUK:"1"}),stdio:"ignore"});setTimeout(()=>{},process.env.VNUK?1500:9000);');
   const prohl = (konec) => 'const cp=require("child_process"),fs=require("fs"),os=require("os"),path=require("path");const d=fs.mkdtempSync(path.join(os.tmpdir(),"x-"));' +
-    'const p=cp.spawn(process.execPath,[' + JSON.stringify(pseudo) + ',"' + PRIZNAK + '","--user-data-dir="+d],{stdio:"ignore"});setTimeout(()=>{console.log("OK "+/disable-component-update/.test(fs.readFileSync(path.join(d,"arg"),"utf8"))+" "+d);' + konec + '},900);';
+    'const p=cp.spawn(process.execPath,[' + JSON.stringify(pseudo) + ',"' + PRIZNAK + '","--user-data-dir="+d],{stdio:"ignore"});setTimeout(()=>{console.log("OK "+/disable-audio-output.*disable-component-update/.test(fs.readFileSync(path.join(d,"arg"),"utf8"))+" "+d);' + konec + '},900);';
   const cely = await pust(skript('cely.js', prohl('p.kill();process.exit(0);')), [], null, 'h');
   rekni(cely.kod === 0 && /^OK true /.test(cely.out) && cely.out.includes(path.join('h', 't-')), 'prohlížeč kontroly dostane přepínače a profil v její vlastní složce');
   const pul = await pust(skript('pul.js', prohl('process.exit(0);')), [], null, 'h');
