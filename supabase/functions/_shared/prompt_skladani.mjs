@@ -1807,7 +1807,7 @@ const UI_TEXT = {
     atab_journal:         'JOURNAL',
     journal_gate_txt:     'You walk here as a <strong>{visitor}</strong>.<br>The journal keeps every reading, so none is lost.<br>It opens when you become a <strong>{tier}</strong> — {onboarding} when you join.',
     redeem_btn:           'REDEEM',
-    auth_consent_txt:     'By continuing, you agree to our <a href="runar-privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. We keep your readings and what you tell Rúnar, so he remembers them and his readings get better. No tracking, no ads.',   // 2026-10-10: „only what is needed“ zužovalo — ukládáme i pro rozbor kvality (zásady, oprávněný zájem); CODE-read (l)
+    auth_consent_txt:     'By continuing, you agree to our <a href="runar-privacy.html#lang=en" target="_blank" rel="noopener">Privacy Policy</a>. We keep your readings and what you tell Rúnar, so he remembers them and his readings get better. No tracking, no ads.',   // 2026-10-10: „only what is needed“ zužovalo — ukládáme i pro rozbor kvality (zásady, oprávněný zájem); CODE-read (l)
     auth_modal_title:     "ENTER RÚNAR'S WORLD",
     auth_google_lbl:      'CONTINUE WITH GOOGLE',
     // 2026-10-19 (DECISIONS 2026-10-19 (8)): záložky bez znaků ✧ ✦ ◌ ◈ — kreslenou ikonu přidá _zalozka (runar-app.js).
@@ -2407,7 +2407,7 @@ const UI_TEXT = {
     atab_journal:         'LESTRAR',
     journal_gate_txt:     'Þú ert hér <strong>{visitor}</strong>.<br>Dagbókin geymir hvern lestur svo enginn glatist.<br>Hún opnast þegar þú gerist <strong>{tier}</strong>, og skráningunni fylgir {onboarding}.',
     redeem_btn:           'INNLEYSA',
-    auth_consent_txt:     'Með því að halda áfram samþykkir þú <a href="runar-privacy.html" target="_blank" rel="noopener">persónuverndarstefnu okkar</a>. Við geymum lestrana þína og það sem þú segir Rúnari, svo að hann muni það og lestrarnir verði betri. Engin rakning, engar auglýsingar.',
+    auth_consent_txt:     'Með því að halda áfram samþykkir þú <a href="runar-privacy.html#lang=is" target="_blank" rel="noopener">persónuverndarstefnu okkar</a>. Við geymum lestrana þína og það sem þú segir Rúnari, svo að hann muni það og lestrarnir verði betri. Engin rakning, engar auglýsingar.',
     auth_modal_title:     'GAKKTU INN Í HEIM RÚNARS',
     auth_google_lbl:      'HALDA ÁFRAM MEÐ GOOGLE',
     atab_reading:         'SPÁ',

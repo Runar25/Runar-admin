@@ -9,7 +9,7 @@
 // (J) hlas bez signálu to řekne a po návratu signálu hraje · (K) zpět telefonu zavře okno i na hlavní obrazovce · (L) zaseknutá databáze skončí
 // hláškou · (M) ohlédnutí nepřepíše poznámku z jiného zařízení a rozepsaný text přežije nové načtení · (N) hlášení: text přežije zavření a druhé
 // klepnutí nic nepošle · (O) upozornění patří tomu, kdo je zapnul, a zaniklý odběr se obnoví · (P) ťuknuté upozornění běžící appku nenačte znovu ·
-// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px · (W) čekání mluví jazykem appky · (X) neuložené jméno se neztratí ·
+// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px · (W) čekání mluví jazykem appky · (X) neuložené jméno se neztratí · (Y) nápověda a zásady v jazyce appky ·
 // (U) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum ·
 // (V) prohlížeč, který ukládat nedovolí, i plné úložiště: appka nastartuje, jazyk i oslovení jdou přepnout.
 // Neumí: skutečné upozornění a gesto zpět na telefonu.
@@ -115,6 +115,13 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       b.spadni = false;
       const x2 = await beh(s, `await saveName(); return { okno: document.getElementById('name-overlay').classList.contains('open'), jmeno: profileName, stitek: txt('auth-user-label') };`);
       ok('(X) neuložené jméno: řekne to, okno i zadání zůstane a druhý pokus ho uloží', x.okno && x.pole === 'Sigga' && x.rekl && x.jmeno === 'Bjorn' && x.lze && !x2.okno && x2.jmeno === 'Sigga' && x2.stitek === 'Sigga' && b.d.name === 'Sigga', { x, x2, db: b.d.name });
+    }),
+    pust.bind(null, '(Y)', async () => {
+      const b = db({ lang: 'is' }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }), y = [];
+      await s.ev(`localStorage.removeItem('runar_lang'); 1`); b.d.lang = 'is'; await znovu(s);   // islandsky od začátku, jazyk nikdy nepřepnutý
+      const v = await beh(s, `var d = document.createElement('div'); d.innerHTML = t('auth_consent_txt'); return { lang: lang, volba: localStorage.getItem('runar_lang'), odkazy: [document.getElementById('sp-guide-link').href, document.getElementById('sp-privacy-link').href, d.querySelector('a').href] };`);
+      for (const u of v.odkazy) { await s.ev(`window.__stara = 1; location.href = ${JSON.stringify(u)}; 1`); await s.az(`!window.__stara && document.readyState === 'complete'`, 8000); y.push(await s.ev(`document.documentElement.lang + ' ' + (document.getElementById('back-btn') || {}).textContent`)); }
+      ok('(Y) nápověda i zásady se otevřou v jazyce appky, i když ho člověk nikdy nepřepnul', v.lang === 'is' && !v.volba && y.length === 3 && y.every((x) => /^is /.test(x) && !/BACK/.test(x)), { v, y });
     }),
     pust.bind(null, '(W)', async () => {
       const b = db({ is_tester: true }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.az('currentUser && profileLoaded && priznakyNacteny && !_rodHleda', 10000); await s.ev(POMOC);

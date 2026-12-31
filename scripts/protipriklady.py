@@ -837,6 +837,7 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '.redeem-input{flex:1;min-width:0;', '.redeem-input{flex:1;'),   # pole na kód přeteče
  ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '@media(max-width:359px){.hint-tgl', '@media(max-width:300px){.hint-tgl'),   # věta na místě „?“ přeteče
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "showToast(t('err_save_failed')); return; }   // okno i zadání", "showToast(t('err_save_failed')); }   // okno i zadání"),   # po nezdaru se okno zavře a jméno zmizí
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "a.hash = 'lang=' + lang;", 'void 0;'),   # islandská appka otevře anglickou nápovědu
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '  _cekaniJazyk();', ''),   # čekání zůstane v původním jazyce
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '_poz.textContent = _pozdrav();', 'void 0;'),   # pozdrav zůstane v původním jazyce
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', '  _rodPopisky();', ''),   # jméno runy zůstane v původním jazyce

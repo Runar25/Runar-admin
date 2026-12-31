@@ -1127,6 +1127,7 @@ function updateUIText() {
   document.documentElement.lang = lang;
   _syncPillLang();   // MUSI predchazet _askPlaceholder() nize — duvod u te funkce
   _cekaniJazyk();
+  ['sp-guide-link', 'sp-privacy-link'].forEach(function (i) { var a = document.getElementById(i); if (a) a.hash = 'lang=' + lang; });   // stránka se otevře v jazyce appky (2026-12-31)
   var _poz = document.getElementById('topbar-greeting'); if (_poz && _poz.textContent) _poz.textContent = _pozdrav();
   // 2026-10-21 (owner): značka RÚNAR → domovská stránka webu (RUNAR_HOME_URL); do té doby AGNDOFA → agndofa.is. V Play bez odkazu.
   var _hb = document.getElementById('hamburger-btn'); if (_hb) _hb.setAttribute('aria-label', t('nav_menu'));
