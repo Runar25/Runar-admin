@@ -120,6 +120,7 @@ not checked against a corpus; a blind reader passed all six, and the last small 
 Source sentences for every layer. They are not read out as the life rune.
 
 ### 8.1 Portrait, first version (the only one of these that carries Týr)
+*This earlier wording says “chain”; current texts say “binding” (sections 7.2 and 12).*
 > Tiwaz is an arrow. It stands straight and points one way — not because no other roads exist, but because a moment comes when it is no
 > longer possible to stand on every side at once.
 >

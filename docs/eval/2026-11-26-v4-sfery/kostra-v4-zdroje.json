@@ -4830,6 +4830,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H346": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-31, čtena celá.",
+   "otazka": "Is the material too large, and what is the check for?",
+   "vyklad": "A question about the goal: the writer should get little and understandable material.",
+   "jednorazove": "odpovězeno s měřením v labu kontroly systému, oddíl 11; návrh krátkého listu čeká (V-172)",
+   "puvod": {
+    "otisk": "622497d9761b",
+    "kde": [
+     "2026-12-31 09:51 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

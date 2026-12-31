@@ -305,3 +305,13 @@ s ukázkou výstupu; (4) další dávku sestavím až z opravených souborů.
 
 Dávky leží mimo repo (`Downloads/pro-gemini/2026-12-31-kontrola/`), jsou to jen snímky.
 
+**Dávka 1, část 2 (hesla Kenaz, Tiwaz, Isa; 2026-12-31).** Deset nálezů Gemini. Potvrzeno a opraveno: výčet schválených obrazů jmenoval
+K12 a K24, které v tabulce nejsou; úvod tabulky tvrdil, že zamítnuté obrazy v ní nejsou (K04, K62 jsou); vzorový řetěz konvice neříkal, co
+mu chybí; rozklad §6.1 neříkal, které významy chybí; slovo *chain* ve schválené definici Tiwaze bez upozornění. Ponecháno: stavy K49, K51,
+K62 (říkají platný stav), otevřená otázka 3.3d (vlastní ji karta sfér), hlavička Isy (není to chyba). Čeká na ownera: dva formáty rozkladu
+(otázka 171), Tiwaz jako vzor celého hesla, týdny narození v portrétu životní runy (při práci na životní runě). Část 1 (karty) zatím nedorazila.
+
+**Změřeno 2026-12-31 (balíček pisatele, `zdroje.js`, Kenaz):** jedno čtení o čtyřech větách dostává asi 4 900 slov (karta Rúnara 900,
+pravidla 530, karta čtení 610, karta sfér 650, heslo 1 750), ✦ asi 4 800. Balíček hlásí MISSING u čtení, ✦, Zrcadla, Lucerny, runy dne i
+životní runy (chybí schválený rozbor pod obrazem nebo řádek „Needed to write“); projde jen obraz.
+

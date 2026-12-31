@@ -134,7 +134,7 @@ Source: `docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md` section 2, re
 
 ## 6.1 What happens in a person: M1 and M6 🔶 (proposal; the source before any image)
 Label: rune entry · Kenaz · life situations · v1 (new) · V4 · proposal · package a6a3d0f13d
-Written from the meanings, not from an image. Only the two meanings under the kettle (tension 3.3c).
+Written from the meanings, not from an image. Only the two meanings under the kettle (tension 3.3c); M2–M5 and M7 are not broken down yet.
 
 | | M1 · it reaches only a little way | M6 · it lasts only while it is fed |
 |---|---|---|
@@ -152,7 +152,7 @@ Written from the meanings, not from an image. Only the two meanings under the ke
 **What the kettle takes from it:** the half-written page is what is being fed; the whistle is the call from outside.
 
 ## 7. Images — the one store (used only when a text is written; never a definition)
-Every image of Kenaz that exists anywhere, once, with where it lives and what state it is in. Rejected images are not here; they are in
+Every image of Kenaz that exists anywhere, once, with where it lives and what state it is in. Rejected images are not here (one the owner took out of use may stay as a row with ❌ and “v2: off”, as K04 and K62); they are in
 the record of tries `docs/runy/kenaz.zkouseno.md` with the owner's verdict (18 rows); K11, K12, K14, K15, K24, K36, K57 break the rule on technology (T11) and wait there too. A new image is added here first, then used; the bank in v2 and the
 V4 library are copies that follow this table. World: nature/physics · craft/work · everyday/home · people.
 Found in the v2 bank, V4 library, labs, proposals and conversations with Gemini and GPT; one row per sentence.
@@ -224,7 +224,7 @@ The boot is named by the owner; the other groups are ours. In v2 the boot motif 
 | K83 | The embers hold their low red under the ash while the forge stands cold around them, the lamp that burned the night now grey and spent on the bench. | — | (spread) | craft/work | same (#145) | CODE (Vegvísir) | nowhere | `KN/pochvalene-obrazy.json` |  |
 | K84 | You set a bowl under the drip and glance up at the loft hatch. | — | S1 | everyday/home | ✅ owner 2026-12-28 (H280: the whole reading it opens) · #257 | V4 lab (writer from approved rows) | nowhere; sentence 1 of the approved reading, section 14 | `docs/runy/kenaz.zkouseno.md` #257 | ✅ 3.1a |
 
-**Count:** 50 rows (ids run to K84; rows that are not valid live only in the record of tries). Owner ✅ (image or wording approved at least once): 22 — K04, K09, K12, K24, K26–K29, K49, K51, K58, K61 (the wet wood), K62–K64, K67, K69, K72, K81–K83 (as a set), K84.
+**Count:** 50 rows (ids run to K84; rows that are not valid live only in the record of tries). Owner ✅ (image or wording approved at least once): 20 in this table (K12 and K24, approved too, wait in the record of tries: technology) — K04, K09, K26–K29, K49, K51, K58, K61 (the wet wood), K62–K64, K67, K69, K72, K81–K83 (as a set), K84.
 Owner ❌: 20 — K62, K04, K05, K08, K23, K38, K41, K42, K47, K48, K55, K61 (the sentence), K65, K66, K70, K73, K74–K77. Dropped by the lab's own procedure or broken (record of tries only): K01, K02, K19, K20, K43, K44–K46, K54 (technology), K80 (wrong physics).
 🔶 no owner verdict: the rest. Some rows are in two groups (approved, later criticised or replaced); see section 13.
 In v2 today (`RUNE_IMAGES`, checked against the code 2026-12-23): 33 rows — on 9, only around Christmas 1, disabled 23. Eight of them are not in this table and live only in the record of tries: K41 and K42 (❌, “anvil out”), K23 (❌ for V4), K47 (❌, disabled 2026-12-23, H238), K12, K24 and K57 (wait under the technology rule T11), K55 (❌). In this table: on 9, Christmas 1, disabled 15, V4 library only 1, nowhere or replaced 24.
@@ -325,5 +325,5 @@ session reads the tries of the same part before the owner sees anything (H182). 
 Patterns for the writer: copy the craft, never the sentences.
 - **bowl** (sphere 3.1; H280): *You set a bowl under the drip and glance up at the loft hatch. As long as a trouble stays manageable, life arranges itself around it. Then a pot joins the bowl, then another, and you stop looking up. What else in the house has a pot under it?*
 - **spoon** (sphere 3.2; H238): *The spoon is half carved when the knife stops. Most plans look smoother from the beginning than from the middle. There is a knot right where the handle was meant to go. What spoon does the wood still leave room for?*
-- **kettle** (sphere 3.3; H238; **the sample of the whole chain for every rune**, H218: with ✦ #182, Mirror #171, Lantern 1 #274, Lantern 2 #179): *The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?*
+- **kettle** (sphere 3.3; H238; **the sample of the whole chain for every rune**, H218: with ✦ #182, Mirror #171, Lantern 1 #274, Lantern 2 #179; still missing: the rune of the day for 3.3c and the life rune): *The kettle whistles, but the page on the table is only half written. Two things can matter at once and still not fit into the same moment. The chair is pushed back, the whistle dies, and half a sentence stays on the page. When the pen returns to the page, what is left of the line that stopped halfway?*
 - **wet log** (sphere 3.3; H318, H319, H321; its image waits in reserve): *The fire is getting low, and the only log within reach is still wet. What is not ready can undo what is barely holding. While you turn the log over in your hands, another ember goes grey. What are the embers still strong enough to take on?*
