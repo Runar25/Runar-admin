@@ -24,6 +24,9 @@ const PROJDI = `(async () => { var spi = function (ms) { return new Promise(func
   for (var z of ['reading', 'liferune', 'collection', 'journal']) { zkus(z, function () { showAppTab(z); }); await spi(150); if (!document.getElementById('apane-' + z).getClientRects().length) v.pady.push(z + ' není vidět'); }
   for (var b of [].slice.call(document.querySelectorAll('#journal-list .j-row'))) { zkus('záznam', function () { otevriZaznam(b.getAttribute('data-k')); }); await spi(50); }
   v.radku = document.querySelectorAll('#journal-list .j-row').length;
+  // Účet se musí opravdu načíst a jazyk být známý: chybu při načítání profilu appka spolkne, sama o sobě by nebyla vidět.
+  for (var i = 0; i < 40 && !profileLoaded && !profileLoadFailed; i++) await spi(100);
+  v.ucet = profileLoaded && !profileLoadFailed && (lang === 'is' || lang === 'en') || { nacteno: profileLoaded, selhalo: profileLoadFailed, jazyk: lang };
   zkus('tah', function () { startReading(); }); await spi(100); zkus('jazyk', function () { setLang(lang === 'is' ? 'en' : 'is'); }); await spi(150);
   zkus('menu', function () { openSidePanel(); }); await spi(80); zkus('menu', function () { closeSidePanel(); });
   v.chyby = Array.from(new Set(window.__ch)); v.smeti = document.body.innerText.match(/undefined|NaN|\\[object|Invalid Date|\\bnull\\b/g); v.klicu = Object.keys(window.__cteno || {}).length; return v; })()`;
@@ -39,7 +42,7 @@ const PROJDI = `(async () => { var spi = function (ms) { return new Promise(func
     await s.ev('location.reload(); 1'); await sleep(700);
     try { await s.az(`typeof startHotov !== 'undefined' && startHotov && !document.querySelector('.uvod')`, 8000); } catch (e) { /* řekne v.start */ }
     const v = await s.ev(PROJDI);
-    return Object.assign(v, { dobre: v.start && !v.pady.length && !v.chyby.length && !v.smeti });
+    return Object.assign(v, { dobre: v.start && v.ucet === true && !v.pady.length && !v.chyby.length && !v.smeti });
   };
   const id = (n) => 'aaaaaaaa-0000-4000-8000-00000000000' + n, ted = new Date().toISOString(), D = { user_id: UID, note: null, note_later: null, deep_text: null, area: null, drawn_at: ted };
   const radky = [{ id: id(1), rune_name: null, rune_glyph: null, lang: null, short_text: null }, { id: id(2), rune_name: 'NEZNAMA', rune_glyph: '?', lang: 'cs', short_text: '', area: 'xyz' },
