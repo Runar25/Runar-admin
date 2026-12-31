@@ -46,6 +46,8 @@ async function confirmDeleteAccount() {
       method:  'POST', signal: casovyStrop(60000),
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
     });
+    // vypršelé přihlášení (2026-12-31): výzva přihlásit se znovu, ne obecná chyba; žádost o smazání se podá až po přihlášení
+    if (res.status === 401 && _prihlaseniVyprselo(401)) { confirmBtn.disabled = false; confirmBtn.textContent = t('delete_btn'); closeDeleteModal(); return; }
     const data = await res.json();
     if (!res.ok || !data.success) throw new Error(data.error || 'Unknown error');
 
@@ -435,6 +437,7 @@ async function redeemCode() {
         'rate_limited':          t('redeem_err_rate'),
       };
       setSt('st-redeem', msgs[data.error] || t('err_generic'), 'err');
+      _prihlaseniVyprselo(res.status);   // 2026-12-31: přihlášení se rovnou otevře, zadaný kód zůstane
       btn.disabled = false;
       return;
     }

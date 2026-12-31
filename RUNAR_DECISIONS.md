@@ -182,3 +182,14 @@
 - **Hranice:** iPhone smí hlas, který dorazil až po ťuknutí, odmítnout; pak zůstane pruh venku, světlo u noty blikne a stačí ťuknout. Skutečný telefon nezkoušen.
 - **Nosič:** `scripts/verify_svicka.js` (nota, pruh, čas, křížek), `verify_telefon.js`, `verify_vyznam_runy.js` (H), útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `docs/projekt-mapa.md`, `docs/stav/CODE-tune.md`, `docs/nahledy/2026-12-31-hlas-misto-a-podoba/README.md`.
+
+## 2026-12-31 (4) — Telefon na šířku, vypršelé přihlášení mimo čtení a falešné potvrzení registrace
+
+- **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Telefon na šířku:** citát ležel přes Rúnarovo jméno, z fotky zbyl pruh a u výkladu s hlasem zůstalo na text 9 až 83 px. Rúnar teď stojí vlevo a text vpravo, vše bez rolování; za hlasu drží nahoře jen Norny, ostatní tvary odjedou s textem (na výšku platí T-46 beze změny).
+- **Vypršelé přihlášení:** zpráva Rúnarovi, smazání účtu a dárkový kód řekly obecnou chybu a další pokusy byly marné. Teď otevřou přihlášení jako čtení; napsaná zpráva i kód zůstanou.
+- **Registrace na webu:** po dvou pokusech, které selhaly, třetí ukázal „potvrď e-mail“, ač žádný neodešel. Tichý úspěch dostane jen adresa, které potvrzení odešlo, jinak „zkus to později“.
+- **Účet bez profilu:** nepovedlo-li se ho kvůli síti založit při prvním přihlášení, appka ho dál brala jako prázdný účet (nula čtení, jméno ani datum se neuložily). Založí ho při dalším spuštění; nejde-li to, řekne to. V databázi takový účet není (9 z 9 má profil).
+- **Hranice:** na skutečném telefonu nezkoušeno. Jestli se na registraci takhle někdo ztratil, zjistit nejde (adresy se neukládají).
+- **Nosič:** `scripts/verify_na_sirku.js` (smoke ㊮), `scripts/verify_server_podvrh.js` (73 zkoušek), `scripts/verify_neztratit.js` (Z), 15 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`.

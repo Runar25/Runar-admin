@@ -11,6 +11,7 @@
 // klepnutí nic nepošle · (O) upozornění patří tomu, kdo je zapnul, a zaniklý odběr se obnoví · (P) ťuknuté upozornění běžící appku nenačte znovu ·
 // (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px · (W) čekání mluví jazykem appky · (X) neuložené jméno se neztratí · (Y) nápověda a zásady v jazyce appky ·
 // (U) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum ·
+// (Z) účet, kterému se při přihlášení nezaložil profil, ho dostane při dalším spuštění; nejde-li to, appka to řekne a datum nehlásí jako uložené ·
 // (V) prohlížeč, který ukládat nedovolí, i plné úložiště: appka nastartuje, jazyk i oslovení jdou přepnout.
 // Neumí: skutečné upozornění a gesto zpět na telefonu.
 //   node scripts/verify_neztratit.js
@@ -59,6 +60,15 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       const den = b.d.dob_day; await znovu(s);
       const c = await beh(s, `showAppTab('liferune'); await cekej(300); return { formular: vid('tree-no-dob'), text: txt('tree-reading-text'), tema: txt('tree-tema') };`);
       ok('(A) datum zadané před přihlášením se uloží před textem životní runy a po novém otevření je vše zpět', den === 5 && !b.bezData && /Text of/.test(a.text) && !c.formular && /Text of/.test(c.text), { a, den, bezData: b.bezData, c });
+    }),
+    pust.bind(null, '(Z)', async () => {
+      const bez = async (zalozit) => { const b = db({}), puv = b.odpoved; b.radek = false;
+        b.odpoved = (u, met, telo) => { if (/user_profiles/.test(u)) { if (met === 'POST') { if (zalozit) b.radek = true; return zalozit ? { telo: [] } : { kod: 503, telo: { message: 'x' } }; } if (!b.radek && met !== 'OPTIONS') return { telo: [] }; } return puv(u, met, telo); };
+        const s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.ev(POMOC); await s.az('profileLoaded || profileLoadFailed', 8000);
+        const v = await beh(s, `await cekejNa(function () { return profileLoaded || profileLoadFailed; }, 4000); var a = { nacteno: profileLoaded, selhalo: profileLoadFailed, volne: userFreeBalance };
+          readerUser.d = 5; readerUser.m = 5; _datumUlozeno = false; a.datum = await _ulozDatum(); return a;`); v.den = b.d.dob_day; return v; };
+      const [ano, ne] = await Promise.all([bez(true), bez(false)]);
+      ok('(Z) účet bez profilu ho při spuštění dostane; nejde-li založit, appka to řekne a datum nehlásí jako uložené', ano.nacteno && ano.volne === 1 && ano.datum && ano.den === 5 && !ne.nacteno && ne.selhalo && !ne.datum && ne.den === null, { ano, ne });
     }),
     pust.bind(null, '(B)', async () => {
       const b = db({ life_rune_text: 'Old text.', life_rune_lang: 'en', life_rune_number: 14 }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.ev(POMOC);

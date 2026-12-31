@@ -125,6 +125,9 @@ async function fetchUserProfile(userId, _pokus) {
       .eq('id', userId)
       .maybeSingle();
     if (error) throw error;   // 2026-10-12: dřív se chyba přešla jako prázdný profil (viz výš)
+    // Účet bez profilu (2026-12-31): zakládal se jen při přihlášení, a když to tehdy kvůli síti nevyšlo, nové spuštění appky ho bralo jako
+    // načtený a prázdný: nula čtení a jméno ani datum se neuložily. Založit a načíst znovu; nejde-li to ani podruhé, appka to řekne.
+    if (!data) { await upsertProfile(); throw new Error('profile row missing'); }
     if (data) {
       userTier    = data.tier            || 'rune_seeker';
       // Normalize legacy DB values → rune_seeker
@@ -936,6 +939,9 @@ async function sendLine() {
       body: JSON.stringify({ message: text, app_version: (typeof window._reportVersion === 'function' ? window._reportVersion() : ''), locale: lang }),
     });
     if (res.status === 429) { setSt('st-line', t('line_limit')); return; }
+    // 401 = přihlášení vypršelo (2026-12-31): do té doby „zkus to za chvíli“ a další pokusy marně. Okno se zavře (leželo by přes přihlášení),
+    // napsaný text v něm zůstane a po přihlášení čeká.
+    if (res.status === 401 && _prihlaseniVyprselo(401)) { closeLine(); return; }
     const d = await res.json().catch(function () { return {}; });
     if (!res.ok || !d.ok) throw new Error(d.error || ('http ' + res.status));
     if (ta) ta.value = '';

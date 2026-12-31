@@ -332,7 +332,9 @@ function _vtUkaz(i, posun) {
   if (s) s.classList.add('on');
   if (g) g.classList.add('seg-active');
   if (posun && s) {
-    var dole = lbl.getBoundingClientRect().bottom + 12, r = s.getBoundingClientRect();
+    // pod tvar, když drží nahoře; na nízké obrazovce odjíždí s textem (runar-reader.css), tam pod lištu s přehrávačem (2026-12-31)
+    var drzi = getComputedStyle(lbl).position === 'sticky';
+    var dole = (drzi ? lbl.getBoundingClientRect().bottom : _podListou()) + 12, r = s.getBoundingClientRect();
     if (r.top < dole || r.top > window.innerHeight * 0.62) window.scrollBy({ top: r.top - dole, behavior: 'smooth' });
   }
 }

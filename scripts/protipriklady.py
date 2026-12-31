@@ -863,12 +863,28 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '  _cekaniJazyk();', ''),   # čekání zůstane v původním jazyce
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', '_poz.textContent = _pozdrav();', 'void 0;'),   # pozdrav zůstane v původním jazyce
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', '  _rodPopisky();', ''),   # jméno runy zůstane v původním jazyce
+ ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "    if (!data) { await upsertProfile(); throw new Error('profile row missing'); }\n", ''),   # účet bez profilu se tváří jako prázdný
+ ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', "(r && r.data && r.data.length ? null : new Error('no row'))", 'null'),   # nula řádků projde jako uložené datum
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', 'box-shadow:0 calc(14px + env(safe-area-inset-bottom)) 0 var(--bg),0 -8px 0 var(--bg);', ''),
  # 2026-12-27: hlas se zase převádí přes fetch(), který ostrá adresa zakazuje — v každé ze tří cest
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-reading.js', 'replace', 'await hlasBlob(data.audio_url)', 'await fetch(data.audio_url).then(r => r.blob())'),
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-journal.js', 'replace', 'await hlasBlob(data.audio_url)', 'await fetch(data.audio_url).then(r => r.blob())'),
  ('chyti', 'verify_hlas_appka.js', 'v2/runar-runa-dne.js', 'replace', 'await hlasBlob(d.audio_url)', 'await fetch(d.audio_url).then(r => r.blob())'),
  ('nesmi', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'append', '', '\n// komentář navíc — správný kód\n'),
+ # telefon na šířku a vypršelé přihlášení mimo čtení (2026-12-31, DECISIONS 2026-12-31 (4))
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-reader.css', 'replace', '.appka .hero-mob-label,.appka .hero-quote.hero-quote-m{display:none;}', '.appka .hero-mob-label{display:none;}'),   # citát zase leží přes jméno
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-reader.css', 'replace', 'flex:1 1 0;min-width:0;margin-top:0;', 'margin-top:0;'),   # nejdelší věta roztáhne stránku přes displej
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-reader.css', 'replace', '  .hero-inner{flex:1 0 auto;width:100%;}', '  .hero-inner{flex:1 0 auto;}'),   # šířku fotky na tabletu určuje věta
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-reader.css', 'replace', '(max-width:999px) and (max-height:480px) and (orientation:landscape)', '(max-width:768px) and (max-height:480px) and (orientation:landscape)'),   # větší telefony se zase rolují
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-bezi:not(:has(.vt-norns)){position:relative;', '.vt-lepi.vt-bezi:not(:has(.vt-norns)){'),   # na šířku tvar zakryje text
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-reader.css', 'replace', '@media(max-height:480px){.vt-lepi.vt-bezi', '@media(max-height:4800px){.vt-lepi.vt-bezi'),   # tvar nedrží ani na výšku (T-46)
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-reading.js', 'replace', '(drzi ? lbl.getBoundingClientRect().bottom : _podListou())', 'lbl.getBoundingClientRect().bottom'),   # čtená část skončí pod lištou
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-app.js', 'replace', '_prihlaseniVyprselo(401)) { closeLine(); return; }', '_prihlaseniVyprselo(401)) { return; }'),   # okno zprávy leží přes přihlášení
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-app.js', 'replace', '    if (res.status === 401 && _prihlaseniVyprselo(401)) { closeLine(); return; }\n', ''),   # zpráva: „zkus to za chvíli“ dokola
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-auth.js', 'replace', "t('delete_btn'); closeDeleteModal(); return; }", "t('delete_btn'); return; }"),   # okno smazání leží přes přihlášení
+ ('chyti', 'verify_na_sirku.js', 'v2/runar-auth.js', 'replace', '      _prihlaseniVyprselo(res.status);', '      void 0;'),   # kód: přihlášení se neotevře
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', 'uz?.length ? json({ ok: true })', 'true ? json({ ok: true })'),   # pořadník: po výpadku falešné „potvrď e-mail“
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', '  if (res.ok) {\n    await zapamatuj();\n', '  if (res.ok) {\n'),   # pořadník: kdo potvrzení dostal, vidí chybu
  # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', '  window.scrollTo(0, _collY);', '  window.scrollTo(0, 0);'),   # ‹ BACK z runy vrátí na začátek mřížky
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'var runy = RUNES.filter(function (r) { return !_collZamcena(r); });', 'var runy = RUNES.slice();'),   # návštěvník se přes stojan dostane k zamčeným runám

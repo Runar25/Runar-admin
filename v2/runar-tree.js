@@ -845,8 +845,8 @@ async function _ulozDatum() {
   if (!currentUser || !readerUser.d || !readerUser.m) return false;
   var uid = currentUser.id, chyba = null;
   try {
-    var r = await sb.from('user_profiles').update({ dob_day: readerUser.d, dob_month: readerUser.m }).eq('id', uid);   // dob_year se nezapisuje (2026-10-09)
-    chyba = r && r.error;
+    var r = await sb.from('user_profiles').update({ dob_day: readerUser.d, dob_month: readerUser.m }).eq('id', uid).select('id');   // dob_year se nezapisuje (2026-10-09)
+    chyba = (r && r.error) || (r && r.data && r.data.length ? null : new Error('no row'));   // nula řádků není uloženo (2026-12-31)
   } catch (e) { chyba = e; }
   if (chyba) { console.error('persist DOB failed:', chyba.message); return false; }
   if (currentUser && currentUser.id === uid) _datumUlozeno = true;

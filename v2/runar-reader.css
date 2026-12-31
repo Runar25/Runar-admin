@@ -295,7 +295,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
   /* overflow:hidden 2026-10-22 (owner: při přepnutí záložky „na pozadí se na chvilku objeví Rúnarova fotka“): mobilní .hero má overflow
      visible → skryté (výška 0) dál kreslilo obrázek přes obsah po dobu zhasínání (0,45 s). */
   .hero.hidden{min-height:0;overflow:hidden;}
-  .hero-inner{flex:1 0 auto;}
+  .hero-inner{flex:1 0 auto;width:100%;}   /* width 2026-12-31: bez ní šířku určovala nejdelší věta a fotka byla u tabletu a na šířku pokaždé jinak široká */
   .hero-text-col{flex:1 0 auto;justify-content:center;padding-bottom:12px;}
   .hero-sub{margin-bottom:12px;}
 }
@@ -1293,6 +1293,8 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .vt-lepi.vt-drzi{background:var(--bg);box-shadow:0 -8px 0 var(--bg);}   /* stín zakryje škvíru pod lištou, kudy prokukoval text */
 .vt-lepi{padding:6px 0 4px;transition:padding .3s ease;}
 .vt-lepi.vt-bezi{position:sticky;z-index:30;}   /* jen když hlas hraje (owner 2026-12-30, T-46) */
+/* Na nízké obrazovce (telefon na šířku) by na text zbylo 9 až 83 px: tvar tam odjede s textem, drží jen Norny v jedné řadě (2026-12-31). */
+@media(max-height:480px){.vt-lepi.vt-bezi:not(:has(.vt-norns)){position:relative;z-index:auto;background:none;box-shadow:none;}}
 .vt-hned,.vt-hned .vt,.vt-hned .vt-p{transition:none;}
 /* --vt-r = výška řádku. Kámen je vyšší než širší (poměr 1,25–1,45); s řádkem vysokým jako sloupec se kameny pod sebou o 5–8 px překrývaly
    (hlášení 76737b42, 2026-12-29). */
@@ -1415,6 +1417,27 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
 @media(max-width:768px){   /* celá Rúnarova obrazovka se vejde bez rolování */
   .appka .hero-portrait-wrap{height:min(150vw,calc(100vh - 184px));height:min(150vw,calc(100svh - 184px));overflow:hidden;}   /* 184 = lišta, runa dne a tři řádky věty: i nejdelší se na 640 px vejde */
   .appka .hero-portrait-wrap img{height:100%;object-fit:cover;object-position:50% 0;}
+}
+/* Telefon na šířku (2026-12-31): Rúnar vlevo, text vpravo a celé bez rolování. Do té doby z fotky zbyl pruh a citát ležel přes jméno (do 768 px),
+   nebo se obrazovka rolovala (do 999 px). */
+@media(max-width:999px) and (max-height:480px) and (orientation:landscape){
+  .appka .hero{min-height:0;}
+  .appka .hero-inner{flex-direction:row;min-height:0;height:calc(100vh - 92px);height:calc(100svh - 92px);}
+  .appka .hero-portrait-col{flex:0 0 40%;width:40%;background:none;}
+  .appka .hero-portrait-wrap{position:absolute;inset:0;height:auto;}
+  .appka .hero-portrait-wrap::before,.appka .hero-portrait-wrap::after{display:none;}
+  .appka .hero-portrait-wrap img{height:100%;object-fit:cover;object-position:50% 14%;
+    -webkit-mask-image:linear-gradient(to right,transparent,black 13%,black 72%,transparent),linear-gradient(to bottom,transparent,black 11%,black 84%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,black 13%,black 72%,transparent),linear-gradient(to bottom,transparent,black 11%,black 84%,transparent);mask-composite:intersect;}
+  .appka .hero-mob-label,.appka .hero-quote.hero-quote-m{display:none;}
+  .appka .hero-text-col{flex:1 1 0;min-width:0;margin-top:0;padding:4px 24px;justify-content:center;text-align:center;background:none;}
+  .appka .hero-desk-only{display:block;}
+  .appka .hero-eyebrow{margin-bottom:2px;} .appka .hero-title{font-size:1.9em;margin-bottom:6px;}
+  .appka .hero .rod{margin:0 auto 8px;} .appka .hero-sub{margin-bottom:6px;line-height:1.4;}
+  .appka .hero-text-col .hero-quote{display:block;margin:0 auto;padding:6px 0 0;border-left:0;border-top:1px solid rgba(125,88,56,0.35);line-height:1.4;font-size:.95em;}
+}
+@media(max-width:999px) and (max-height:335px) and (orientation:landscape){   /* nejmenší telefony: s nejdelší větou by jméno zajelo pod lištu */
+  .appka .hero-title{font-size:1.5em;margin-bottom:4px;} .appka .hero .rod .btn-full{padding-top:9px;padding-bottom:9px;}
 }
 @media(min-width:1000px){
   .appka .hero{padding-top:26px;}

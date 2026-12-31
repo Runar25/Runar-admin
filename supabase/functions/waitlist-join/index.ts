@@ -75,7 +75,15 @@ Deno.serve(async (req) => {
   const { data: okEmail } = await sb.rpc("check_rate_limit", {
     p_key: `waitlist:email:${hash}`, p_window_seconds: 3600, p_max_requests: 2,
   });
-  if (okEmail === false) return json({ ok: true });
+  // Tichý úspěch jen tomu, komu potvrzení opravdu odešlo (2026-12-31): limit počítá i pokusy, které selhaly (Brevo nedostupné, plná hodina),
+  // a třetí pokus po výpadku do té doby ukázal „potvrď e-mail“, ač žádný neodešel a registrace nevznikla.
+  const odeslano = `waitlist:sent:${hash}`;
+  if (okEmail === false) {
+    const { data: uz } = await sb.from("rate_limits").select("count").eq("key", odeslano)
+      .gte("window_start", new Date(Math.floor(Date.now() / 3600000) * 3600000).toISOString()).limit(1);
+    return uz?.length ? json({ ok: true }) : json({ error: "rate_limited" }, 429);
+  }
+  const zapamatuj = () => sb.rpc("check_rate_limit", { p_key: odeslano, p_window_seconds: 3600, p_max_requests: 1 });
   // (b) celkem za hodinu: přes den víc, v noci míň (owner 2026-10-14: „přes den budou víc potřeba“; zatím testujeme, v produkci
   //     se to vyřeší jinak — tarif Brevo bez denního stropu). Island = UTC celý rok. Den 08–23 h: 12/h, noc 23–08 h: 3/h
   //     → nejvýš 15 × 12 + 9 × 3 = 207 e-mailů za den, z 300 tak zbude ≥ 93 na přihlašovací kódy.
@@ -105,13 +113,14 @@ Deno.serve(async (req) => {
   if (!res) return json({ error: "server_error" }, 502);
 
   if (res.ok) {
+    await zapamatuj();
     await Promise.allSettled([zapisUdalost(sb, z), oznam(sb, key, z)]);   // ani jedno nesmí registraci shodit
     return json({ ok: true });
   }
 
   const text = await res.text();
   // 2026-10-13: první zkouška vrátila 400 „An active DOI template does not exist“ — šablona #1 musí být v Brevu Active.
-  if (res.status === 400 && /duplicate/i.test(text)) return json({ ok: true });   // už registrovaný — neprozradit
+  if (res.status === 400 && /duplicate/i.test(text)) { await zapamatuj(); return json({ ok: true }); }   // už registrovaný — neprozradit
   console.error(`waitlist-join: Brevo ${res.status}: ${text.slice(0, 300)}`);
   return json({ error: "server_error" }, 502);
 });

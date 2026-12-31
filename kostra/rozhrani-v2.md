@@ -15,6 +15,7 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 | text in the middle | text under a rune or a heading that stands in the middle is in the middle too; what starts on the left (rows of the journal, the note, the guide, an answer under a question) stays on the left. While a reading is being written, its words are only uncovered, so no line moves | ✅ | D 2026-12-30 (13) |
 | golden line | at the months of the journal and in the Collection the same: 1 px, 264 px, in the middle, brightest in its middle | ✅ | D 2026-12-30 (13) |
 | start on Android | the icon on the home screen is Rúnar; while the app opens, the golden ᚱ on the dark background | ✅ | D 2026-12-30 (12) |
+| Rúnar's screen on a phone turned sideways | Rúnar on the left; name, button, line and quote on the right; everything fits without scrolling | ✅ | D 2026-12-31 (4) |
 | ‹ BACK | in the same row on the left, on every deeper screen, visible while scrolling; the phone's own back does the same and never closes the app; over an open window, the menu or a report it closes that first, on every screen | ✅ | D 2026-12-26 (7), 2026-12-27 (1), (2) |
 | a reading stays | leaving the screen erases neither a started nor a finished reading; a new one begins with START OVER | ✅ | D 2026-12-26 (2), (5) |
 | computer | from 1000 px the list is on the left and the text on the right (Journal, Runes Collection) | ✅ | D 2026-12-26 (3) |
@@ -36,7 +37,7 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 | chosen rune | it grows, the others darken; HEAR RÚNAR SPEAK stays at the edge of the screen | ✅ | D 2026-12-27 (11) · `2026-12-27-hlaseni` |
 | tap on a rune for its meaning | one scene everywhere the rune is the topic (reading, spread, Life Rune, Rune of the Day, open journal entry): the stone steps out and grows, its words stand beside it, never taller than the stone; in a spread the others fade and name and place stand under it. A second tap, ‹ BACK or the phone's back closes it. While the voice of a spread plays, a tap moves the voice instead | ✅ | D 2026-12-30 (5), (6) |
 | sign that a rune can be tapped | light passes over the stone and one line stands under the name, both only until the first tap anywhere; no "?" | ✅ | D 2026-12-30 (5), (6) |
-| shape of the spread above the text | stays at the top of the screen, smaller, only while the voice plays; without the voice and in a pause it scrolls away with the text | ✅ | owner 2026-12-30 (T-46) · D 2026-12-30 (9) |
+| shape of the spread above the text | stays at the top of the screen, smaller, only while the voice plays; without the voice and in a pause it scrolls away with the text. On a phone turned sideways only the Norns stay (one row); the other shapes scroll away, so that the text has room | ✅ | owner 2026-12-30 (T-46) · D 2026-12-30 (9) · D 2026-12-31 (4) |
 | Collection, opening | the stone lights up, flies to its place and returns to the grid on ‹ BACK | ✅ | D 2026-12-28 (7) |
 | Collection, open rune | neighbours stand beside the chosen stone and turn under the finger; the meanings are always visible | ✅ | D 2026-12-27 (5), (7) · `2026-12-27-stojan` |
 

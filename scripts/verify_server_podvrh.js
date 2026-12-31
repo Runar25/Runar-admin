@@ -77,7 +77,7 @@ function dotaz(tab) {
   return q;
 }
 const RPC = {
-  check_rate_limit: (p) => { limity[p.p_key] = (limity[p.p_key] || 0) + 1; return limity[p.p_key] <= p.p_max_requests; },
+  check_rate_limit: (p) => { limity[p.p_key] = (limity[p.p_key] || 0) + 1; if (T.rate_limits) T.rate_limits.push({ key: p.p_key, window_start: new Date().toISOString(), count: 1 }); return limity[p.p_key] <= p.p_max_requests; },
   acquire_reading_lock: (p) => { if (T.reading_locks.some((x) => x.user_id === p.p_user_id)) return false; T.reading_locks.push({ user_id: p.p_user_id, token: p.p_token }); return true; },
   release_reading_lock: (p) => { T.reading_locks = T.reading_locks.filter((x) => x.token !== p.p_token); return true; },
   use_credit: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); return r.credits_balance > 0 ? --r.credits_balance : -1; },
@@ -394,6 +394,14 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   vyp.push(await kd()); globalThis.__db.rpc = rpc;
   over('výpadek při počítání pokusů není „příliš mnoho pokusů“', vyp.every((x) => x.s === 503) && !predPrihlasenim && ['redeem_error', 'model_error', 'voice_error'].every((k) => T.ops_events.some((e) => e.kind === k))
     && model.length === 0 && hlasu === 0 && !T.gift_codes[0].used_at, vyp.map((x) => x.s + ' ' + x.d.error).join(', ') + ', události ' + T.ops_events.map((e) => e.kind).join());
+
+  // pořadník na webu (2026-12-31): „potvrď e-mail“ smí vidět jen ten, komu potvrzení odešlo. Do té doby ho dostal i třetí pokus po výpadku.
+  await import(F('waitlist-join/index.ts')); const poradnik = globalThis.__obsluha, sitWl = globalThis.fetch;
+  const wl = async (brevo, kolikrat) => { nacti({}); T.rate_limits = []; limity = {}; const o = []; globalThis.fetch = async (u, x) => (String(u).includes('doubleOptin') ? brevo() : String(u).includes('brevo') ? new Response('{}') : sitWl(u, x));
+    for (let i = 0; i < kolikrat; i++) { const q = await posli(poradnik, { email: 'nekdo@zkouska.test' }); o.push(q.s + (q.d.ok ? ' ok' : ' ' + q.d.error)); } globalThis.fetch = sitWl; return o.join(', '); };
+  const wlPad = await wl(async () => { throw new TypeError('network'); }, 3), wlDobre = await wl(async () => new Response('{}', { status: 201 }), 3), wlUz = await wl(async () => new Response('{"code":"duplicate_parameter"}', { status: 400 }), 3);
+  over('pořadník: po výpadku se třetí pokus netváří jako registrace', wlPad === '502 server_error, 502 server_error, 429 rate_limited', wlPad);
+  over('pořadník: kdo potvrzení dostal nebo už registrovaný je, vidí pořád totéž „ok“', wlDobre === '200 ok, 200 ok, 200 ok' && wlUz === wlDobre, wlDobre + ' · ' + wlUz);
 
   for (const c of chyby) console.log('FAIL  ' + c);
   console.log(chyby.length ? 'FAIL  podvržené požadavky: ' + chyby.length + ' z ' + (ok.length + chyby.length) + ' zkoušek neprošlo'

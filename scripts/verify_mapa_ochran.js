@@ -217,12 +217,13 @@ const MAPA = {
   },
   'waitlist-join': {
     kdo: 'kdokoli (veřejný formulář webu) — přihlášení z principu nemá', velikost: 'e-mail 254 znaků',
-    cetnost: '5 / 15 min na IP · táž adresa 2 / h (tichý úspěch) · celkem 12 / h ve dne, 3 / h v noci (503)',
+    cetnost: '5 / 15 min na IP · táž adresa 2 / h (tichý úspěch, jen když jí potvrzení odešlo; jinak 429) · celkem 12 / h ve dne, 3 / h v noci (503)',
     log: 'bez adresy i domény', pozn: 'u nás se nic neukládá (Brevo dvojí opt-in); IP limit fail-open při chybě RPC (allowed === false)',
     ochrany: {
       'if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);': POST,
       'if (!email || email.length > 254 || !EMAIL_RE.test(email)) return json({ error: "invalid_email" }, 400);': 'tvar a délka e-mailu',
       'if (allowed === false) return json({ error: "rate_limited" }, 429);': 'rate limit na IP',
+      'if (okEmail === false) {': 'rate limit na adresu; „ok“ jen po skutečném odeslání (2026-12-31)',
     },
   },
 };
