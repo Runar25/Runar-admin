@@ -39,7 +39,8 @@ const PROJDI = `(async () => { var spi = function (ms) { return new Promise(func
   const projdi = async (opts, hodnota) => {
     const s = await situace(Object.assign({ ulozena: 3600, profil: { tier: 'premium' } }, opts));
     await s.c('Page.enable'); await s.c('Page.addScriptToEvaluateOnNewDocument', { source: CHYBY + (hodnota ? PODVRH(hodnota) : '') });
-    await s.ev('location.reload(); 1'); await sleep(700);
+    // Jazyk z účtu appka převezme jen na zařízení, kde si ho člověk ještě nezvolil; zkušební stránka ho má zvolený předem.
+    await s.ev((opts.noveZarizeni ? `localStorage.removeItem('runar_lang'); ` : '') + 'location.reload(); 1'); await sleep(700);
     try { await s.az(`typeof startHotov !== 'undefined' && startHotov && !document.querySelector('.uvod')`, 8000); } catch (e) { /* řekne v.start */ }
     const v = await s.ev(PROJDI);
     return Object.assign(v, { dobre: v.start && v.ucet === true && !v.pady.length && !v.chyby.length && !v.smeti });
@@ -57,7 +58,7 @@ const PROJDI = `(async () => { var spi = function (ms) { return new Promise(func
   ], [
     pust.bind(null, '(B)', async () => {
       const prazdny = await projdi({ profil: { tier: null, credits_balance: null, free_balance: null, month_units: null, month_key: null, name: null, lang: null, address_pref: null, address_gender: null, dob_day: null, dob_month: null } });
-      const cizi = await projdi({ profil: { tier: 'neexistuje', lang: 'cs', address_pref: 'x', address_gender: 'x', dob_day: 31, dob_month: 2, month_key: 'x' } });
+      const cizi = await projdi({ noveZarizeni: true, profil: { tier: 'neexistuje', lang: 'cs', address_pref: 'x', address_gender: 'x', dob_day: 31, dob_month: 2, month_key: 'x' } });
       const denik = await projdi({ odpoved: (u, m) => /rest\/v1\/readings/.test(u) && m === 'GET' ? { telo: radky } : null });
       ok('(B) prázdný a neznámý profil i deník s chybějícími hodnotami: nic nespadne a „undefined“ nikde není', prazdny.dobre && cizi.dobre && denik.dobre && denik.radku === radky.length, { prazdny, cizi, denik });
     }),
