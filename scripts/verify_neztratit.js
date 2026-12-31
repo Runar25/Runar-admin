@@ -9,7 +9,7 @@
 // (J) hlas bez signálu to řekne a po návratu signálu hraje · (K) zpět telefonu zavře okno i na hlavní obrazovce · (L) zaseknutá databáze skončí
 // hláškou · (M) ohlédnutí nepřepíše poznámku z jiného zařízení a rozepsaný text přežije nové načtení · (N) hlášení: text přežije zavření a druhé
 // klepnutí nic nepošle · (O) upozornění patří tomu, kdo je zapnul, a zaniklý odběr se obnoví · (P) ťuknuté upozornění běžící appku nenačte znovu ·
-// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px · (W) čekání mluví jazykem appky ·
+// (Q) ztracená odpověď runy dne nenabídne nový tah · (R) runa dne se nepřepíše do jazyka, ve kterém appka jen startuje · (S) nic nepřeteče na 320 px · (W) čekání mluví jazykem appky · (X) neuložené jméno se neztratí ·
 // (U) překlep v datu narození jde opravit, dokud text životní runy nevznikl; neuložená změna nechá platit staré datum ·
 // (V) prohlížeč, který ukládat nedovolí, i plné úložiště: appka nastartuje, jazyk i oslovení jdou přepnout.
 // Neumí: skutečné upozornění a gesto zpět na telefonu.
@@ -107,6 +107,14 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
           if (h.getClientRects().length) o.napovedy.push(!!v && v.getBoundingClientRect().right <= 320.5); toggleFormHint(k); await cekej(20); } } return o;`);
       ok('(S) na 320 px nic nepřeteče: dlouhé jméno, pole na kód karty, dlouhý odkaz v otázce', p.jmeno === 320 && p.kod === 320 && p.poleKodu && p.otazka === 320, p);
       ok('(S) na 320 px se vejde i věta na místě „?“ u popisků formuláře, EN i IS', p.napovedy.length >= 6 && p.napovedy.every(Boolean), p.napovedy);
+    }),
+    pust.bind(null, '(X)', async () => {
+      const b = db({ name: 'Bjorn' }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.az('currentUser && profileLoaded && priznakyNacteny', 10000); await s.ev(POMOC);
+      b.spadni = true;
+      const x = await beh(s, `var ote = function () { return document.getElementById('name-overlay').classList.contains('open'); }; openNamesEdit(); await cekej(200); document.getElementById('name-prompt-input').value = 'Sigga'; toasty.length = 0; await saveName(); return { okno: ote(), pole: document.getElementById('name-prompt-input').value, rekl: toasty.indexOf(t('err_save_failed')) > -1, jmeno: profileName, lze: !document.getElementById('name-card-btn').disabled };`);
+      b.spadni = false;
+      const x2 = await beh(s, `await saveName(); return { okno: document.getElementById('name-overlay').classList.contains('open'), jmeno: profileName, stitek: txt('auth-user-label') };`);
+      ok('(X) neuložené jméno: řekne to, okno i zadání zůstane a druhý pokus ho uloží', x.okno && x.pole === 'Sigga' && x.rekl && x.jmeno === 'Bjorn' && x.lze && !x2.okno && x2.jmeno === 'Sigga' && x2.stitek === 'Sigga' && b.d.name === 'Sigga', { x, x2, db: b.d.name });
     }),
     pust.bind(null, '(W)', async () => {
       const b = db({ is_tester: true }), s = await situace({ ulozena: 3600, odpoved: b.odpoved }); await s.az('currentUser && profileLoaded && priznakyNacteny && !_rodHleda', 10000); await s.ev(POMOC);

@@ -656,19 +656,24 @@ async function saveName() {
   const pVal = pIn ? pIn.value.trim() : '';
   if (!nVal && !pVal) { (nIn || pIn) && (nIn || pIn).focus(); return; }
   const pref = (nVal && pVal) ? _namePrefDraft : (nVal ? 'norse' : 'name');
+  // Napřed uložit, pak ukázat (2026-12-30). Do té doby se okno zavřelo i po nezdaru, appka jméno chvíli ukazovala a po dalším otevření bylo pryč.
+  const tl = document.getElementById('name-card-btn'), uid = currentUser && currentUser.id;
+  if (!uid || (tl && tl.disabled)) return;
+  if (tl) tl.disabled = true;
+  let chyba = null;
+  try {
+    const r = await sb.from('user_profiles')
+      .update({ name: pVal || null, norse_name: nVal || null, address_pref: pref })
+      .eq('id', uid).select('id');
+    chyba = r.error || (r.data && r.data.length ? null : { message: 'no row' });
+  } catch (e) { chyba = e; }
+  finally { if (tl) tl.disabled = false; }
+  if (!currentUser || currentUser.id !== uid) return;   // mezitím odhlášení nebo jiný účet
+  if (chyba) { console.error('persist name failed:', chyba.message); showToast(t('err_save_failed')); return; }   // okno i zadání zůstanou
   profileName = pVal;
   norseName   = nVal;
   addressPref = pref;
   _resolveUserName();
-  try {
-    const _nameRes = await sb.from('user_profiles')
-      .update({ name: pVal || null, norse_name: nVal || null, address_pref: pref })
-      .eq('id', currentUser.id);
-    if (_nameRes && _nameRes.error) {
-      console.error('persist name failed:', _nameRes.error.message);
-      showToast(t('err_save_failed'));
-    }
-  } catch(e) { console.warn('saveName:', e.message); }
   document.getElementById('name-overlay').classList.remove('open');
   // Update label + greetings
   const lbl = document.getElementById('auth-user-label');
