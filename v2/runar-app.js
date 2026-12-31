@@ -222,7 +222,7 @@ async function fetchUserProfile(userId, _pokus) {
       // 2026-10-10: appka startuje v IS, sloupec lang má v DB výchozí 'en' → účet mladší 10 minut (právě založený, žádnou vlastní
       // volbu v DB ještě nemá) přebírá jazyk, ve kterém se člověk přihlásil. Jinak by nového islandského testera přepnul do angličtiny.
       const novyUcet = _novyUcet();
-      if (data.lang && data.lang !== lang) {
+      if (_jazykZnam(data.lang) && data.lang !== lang) {
         const localLang = localStorage.getItem('runar_lang');
         if ((localLang && localLang === lang) || novyUcet) {
           // User chose a language while logged out (or the account was just created) — persist to their profile, keep it
@@ -371,6 +371,7 @@ async function syncFreeBalance(userId) {
 }
 
 // ─── LANGUAGE ────────────────────────────────────────────
+function _jazykZnam(l) { return l === 'is' || l === 'en'; }   // z telefonu i z databáze může přijít cokoli
 function setLang(l) {
   if (typeof _cteniBezi !== 'undefined' && _cteniBezi) {   // čtení se právě tvoří: přepne se, až doběhne (_drzJazyk, runar-reading.js)
     _jazykPoCteni = l === lang ? null : l;
@@ -2614,7 +2615,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   _uklidStareKlice();   // klíče, které appka už nečte (STARE_KLICE výš)
   // Restore language from localStorage (before auth, so UI is correct immediately)
   const savedLang = localStorage.getItem('runar_lang');
-  if (savedLang && savedLang !== lang) {
+  if (_jazykZnam(savedLang) && savedLang !== lang) {   // neznámý jazyk (poškozený údaj v telefonu) appku nespustil vůbec (2026-12-31)
     lang = savedLang;
     applyLangToggle(lang);
     updateSidePanelLang();

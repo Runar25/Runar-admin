@@ -104,7 +104,10 @@ function _uuid() {
     var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
   });
 }
-function _pendGet(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } }
+// Jen seznam platných položek (2026-12-31): jediná poškozená by zastavila odeslání všech ostatních i uložení dalšího čtení. Čte ho i fronta hlášení.
+function _pendGet(key) {
+  try { var a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && typeof x === 'object'; }) : []; } catch (e) { return []; }
+}
 function _pendSet(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr.slice(-50))); } catch (e) {} }
 // 2026-10-12 (CODE-tune): položka nese účet, který ji vytvořil (`uid`), a _flushPending ji pošle jen pod týmž účtem. Do té doby
 // šlo všechno pod právě přihlášeným — resave v claude-proxy ukládá podle JWT, takže na sdíleném zařízení by se neuložené čtení

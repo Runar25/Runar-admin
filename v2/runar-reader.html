@@ -394,7 +394,7 @@
     <button class="redeem-close" onclick="toggleRedeem()">✕</button>
     <div class="redeem-lbl" id="redeem-lbl"></div>
     <div class="redeem-row">
-      <input class="redeem-input" id="redeem-input" type="text" placeholder="e.g. FEHU-7K3M-P9QX" maxlength="20" oninput="this.value=this.value.toUpperCase()">
+      <input class="redeem-input" id="redeem-input" type="text" placeholder="e.g. FEHU-7K3M-P9QX" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
       <button class="redeem-btn" id="redeem-btn" onclick="redeemCode()">REDEEM</button>
     </div>
     <div class="status" id="st-redeem" style="text-align:left;margin-top:10px;"></div>

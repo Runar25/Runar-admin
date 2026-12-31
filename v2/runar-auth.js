@@ -402,13 +402,21 @@ function toggleRedeem() {
   }
 }
 
+// Kód opsaný z karty bez pomlček, s mezerami nebo s jinou pomlčkou je pořád tentýž kód (2026-12-31): do té doby „kód neexistuje“ a po pěti
+// pokusech čtvrt hodiny čekání. Co tvar karty nemá, jde na server beze změny.
+function _kodZPole(v) {
+  var s = String(v || '').toUpperCase(), m = /^([A-Z]{3,12})([A-Z0-9]{4})([A-Z0-9]{4})$/.exec(s.replace(/[^A-Z0-9]/g, ''));
+  return m ? m[1] + '-' + m[2] + '-' + m[3] : s.trim();
+}
 async function redeemCode() {
   const input = document.getElementById('redeem-input');
-  const code  = input?.value.trim().toUpperCase();
+  const code  = _kodZPole(input?.value);
   if (!code) { setSt('st-redeem', t('redeem_err_empty'), 'err'); return; }   // 2026-10-19: dřív natvrdo „Enter a code.“ i v IS (§10)
   if (!currentUser) { openAuthModal(); return; }
 
   const btn = document.getElementById('redeem-btn');
+  if (btn.disabled) return;   // Enter podruhé, dokud první pokus běží
+  input.value = code;
   btn.disabled = true;
   setSt('st-redeem', t('redeem_checking'));
 
@@ -460,6 +468,7 @@ async function redeemCode() {
     if (typeof _updateAreaSeekLabels === 'function') _updateAreaSeekLabels();
     showToast(tp('redeem_toast_msg', { UNITS: vn('unit', data.credits_added, lang).toUpperCase() }));
     setTimeout(() => {
+      if (input.value) return;   // píše se další kód (víc karet): sekce se mu nesmí zavřít pod rukama (2026-12-31)
       document.getElementById('redeem-section').style.display = 'none';
       setSt('st-redeem', '');
     }, 4000);
@@ -601,6 +610,7 @@ document.addEventListener('keydown', function (e) {
   if (e.key !== 'Enter' || !e.target) return;
   if (e.target.id === 'auth-email') { e.preventDefault(); sendLoginCode(); }
   else if (e.target.id === 'auth-code') { e.preventDefault(); verifyLoginCode(); }
+  else if (e.target.id === 'redeem-input') { e.preventDefault(); redeemCode(); }
 });
 // QR na Rúnakortu (2026-10-19, CODE-web; DECISIONS 2026-10-19 (4) — karta s QR a kódem): QR vede na runar-reader.html#kort=<KÓD>.
 // Hash, ne ?code= — to je návrat z přihlášení Googlem (PKCE). Kód se jen PŘEDVYPLNÍ, uplatní ho člověk tlačítkem (žádné automatické

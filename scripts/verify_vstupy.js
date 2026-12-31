@@ -1,0 +1,83 @@
+// verify_vstupy.js — co do appky přijde zvenku, ji nesmí zastavit: poškozené údaje v telefonu, neúplné řádky z databáze, kód opsaný z karty (CODE-tune 2026-12-31).
+//
+// Proč: kolo hledání děr 2026-12-31 (owner „pokračuj v hledání dalších děr a oprav je“). Neznámý jazyk uložený v telefonu nespustil appku vůbec;
+// kód z karty bez pomlček byl „neexistuje“ a po pěti pokusech čtvrt hodiny čekání; pole pod 16 px iPhone při psaní přiblíží a stránku nevrátí.
+// Skutečná appka v prohlížeči, databáze a server podvržené (nic neodejde ven).
+// (A) každé čtení z úložiště telefonu vrátí poškozenou hodnotu (kromě přihlášení): appka nastartuje, všechny záložky, jazyk, menu i tah se otevřou
+//     bez výjimky a na obrazovce není „undefined“ ani „NaN“ · (B) totéž s prázdným a s neznámým profilem a s deníkem, kde řádkům chybí hodnoty ·
+// (C) kód opsaný bez pomlček, s mezerami, malými písmeny i s jinou pomlčkou odejde ve správném tvaru, i Enterem a jen jednou; rozepsaný další kód
+//     po úspěchu nezmizí · (D) žádné pole, kam člověk píše, nemá písmo pod 16 px a kód se vejde celý i na 320 px.
+// Neumí: skutečný iPhone (přiblížení se pozná jen podle velikosti písma, které ho spouští).
+//   node scripts/verify_vstupy.js
+'use strict';
+const path = require('path');
+const { spust } = require('./utils/appka_situace.js');
+// Hodnoty, které úložiště vydá místo skutečných: rozbitý JSON, jiný tvar, než appka čeká, i obyčejné slovo.
+const VADNE = ['{', 'null', '[null]', '{"x":null}', '123', '[{}]'];
+const CHYBY = `window.__ch = []; addEventListener('error', function (e) { __ch.push(String(e.message) + ' @' + String(e.filename).split('/').pop() + ':' + e.lineno); });
+  addEventListener('unhandledrejection', function (e) { __ch.push('slib: ' + String(e.reason && e.reason.message || e.reason)); });`;
+const PODVRH = (h) => `(function () { var psane = {}, g = Storage.prototype.getItem, s = Storage.prototype.setItem, m = window.__cteno = {};
+  Storage.prototype.setItem = function (k, v) { psane[k] = 1; return s.call(this, k, v); };
+  Storage.prototype.getItem = function (k) { if (/^sb-/.test(k) || psane[k]) return g.call(this, k); m[k] = 1; return ${JSON.stringify(h)}; }; })();`;
+const PROJDI = `(async () => { var spi = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, v = { pady: [] }, zkus = function (n, f) { try { f(); } catch (e) { v.pady.push(n + ': ' + e.message); } };
+  v.start = typeof startHotov !== 'undefined' && !!startHotov && !document.querySelector('.uvod');
+  for (var z of ['reading', 'liferune', 'collection', 'journal']) { zkus(z, function () { showAppTab(z); }); await spi(150); if (!document.getElementById('apane-' + z).getClientRects().length) v.pady.push(z + ' není vidět'); }
+  for (var b of [].slice.call(document.querySelectorAll('#journal-list .j-row'))) { zkus('záznam', function () { otevriZaznam(b.getAttribute('data-k')); }); await spi(50); }
+  v.radku = document.querySelectorAll('#journal-list .j-row').length;
+  zkus('tah', function () { startReading(); }); await spi(100); zkus('jazyk', function () { setLang(lang === 'is' ? 'en' : 'is'); }); await spi(150);
+  zkus('menu', function () { openSidePanel(); }); await spi(80); zkus('menu', function () { closeSidePanel(); });
+  v.chyby = Array.from(new Set(window.__ch)); v.smeti = document.body.innerText.match(/undefined|NaN|\\[object|Invalid Date|\\bnull\\b/g); v.klicu = Object.keys(window.__cteno || {}).length; return v; })()`;
+
+(async () => {
+  const { situace, konec, UID, sleep, zkousky } = await spust(120);
+  const res = [], ok = (n, c, i) => res.push((c ? 'OK    ' : 'FAIL  ') + n + (c ? '' : ' — ' + JSON.stringify(i)));
+  const pust = zkousky(ok);
+  const beh = (s, k) => s.ev('(async () => {' + k + '})()');
+  const projdi = async (opts, hodnota) => {
+    const s = await situace(Object.assign({ ulozena: 3600, profil: { tier: 'premium' } }, opts));
+    await s.c('Page.enable'); await s.c('Page.addScriptToEvaluateOnNewDocument', { source: CHYBY + (hodnota ? PODVRH(hodnota) : '') });
+    await s.ev('location.reload(); 1'); await sleep(700);
+    try { await s.az(`typeof startHotov !== 'undefined' && startHotov && !document.querySelector('.uvod')`, 8000); } catch (e) { /* řekne v.start */ }
+    const v = await s.ev(PROJDI);
+    return Object.assign(v, { dobre: v.start && !v.pady.length && !v.chyby.length && !v.smeti });
+  };
+  const id = (n) => 'aaaaaaaa-0000-4000-8000-00000000000' + n, ted = new Date().toISOString(), D = { user_id: UID, note: null, note_later: null, deep_text: null, area: null, drawn_at: ted };
+  const radky = [{ id: id(1), rune_name: null, rune_glyph: null, lang: null, short_text: null }, { id: id(2), rune_name: 'NEZNAMA', rune_glyph: '?', lang: 'cs', short_text: '', area: 'xyz' },
+    { id: id(3), rune_name: 'KRIZ', rune_glyph: '✦', lang: 'en', short_text: null, deep_text: 'x', area: 'spread' }, { id: id(4), rune_name: 'NORNS', rune_glyph: '✦', lang: 'is', short_text: '··· · ', area: 'spread', drawn_at: null },
+    { id: id(5), rune_name: 'Kenaz', rune_glyph: 'ᚲ', lang: 'en', short_text: 'Text.', drawn_at: 'nesmysl' }].map((r) => Object.assign({}, D, r));
+
+  const davky = [[
+    pust.bind(null, '(A)', async () => {
+      const v = {}; for (const h of VADNE) { const r = await projdi({}, h); v[h] = r.dobre && r.klicu >= 10 ? 1 : r; }
+      ok('(A) poškozené údaje v telefonu: appka nastartuje a všechno se otevře (' + VADNE.length + ' druhů)', Object.values(v).every((x) => x === 1), v);
+    }),
+  ], [
+    pust.bind(null, '(B)', async () => {
+      const prazdny = await projdi({ profil: { tier: null, credits_balance: null, free_balance: null, month_units: null, month_key: null, name: null, lang: null, address_pref: null, address_gender: null, dob_day: null, dob_month: null } });
+      const cizi = await projdi({ profil: { tier: 'neexistuje', lang: 'cs', address_pref: 'x', address_gender: 'x', dob_day: 31, dob_month: 2, month_key: 'x' } });
+      const denik = await projdi({ odpoved: (u, m) => /rest\/v1\/readings/.test(u) && m === 'GET' ? { telo: radky } : null });
+      ok('(B) prázdný a neznámý profil i deník s chybějícími hodnotami: nic nespadne a „undefined“ nikde není', prazdny.dobre && cizi.dobre && denik.dobre && denik.radku === radky.length, { prazdny, cizi, denik });
+    }),
+    pust.bind(null, '(C) (D)', async () => {
+      const kody = [], s = await situace({ ulozena: 3600, profil: { tier: 'premium' }, odpoved: (u, m, telo) => /functions\/v1\/redeem-code/.test(u) && m === 'POST' ? (kody.push(JSON.parse(telo).code), { telo: { success: true, credits_added: 5, new_balance: 5 } }) : null });
+      await s.az(`startHotov && !document.querySelector('.uvod')`, 10000);
+      await beh(s, `showAppTab('reading'); toggleRedeem(); await new Promise(function (r) { setTimeout(r, 300); });`);
+      for (const k of ['runar7k3mp9qx', ' RUNAR 7K3M P9QX ', 'runar–7k3m—p9qx', 'RUNAR-7K3M-P9QX', 'NECO-JINEHO'])
+        await beh(s, `document.getElementById('redeem-input').value = ${JSON.stringify(k)}; await redeemCode();`);
+      const tvary = kody.splice(0);
+      const e = await beh(s, `var i = document.getElementById('redeem-input'), en = function () { i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }; i.value = 'RUNAR-7K3M-P9QX'; en(); en();
+        await new Promise(function (r) { setTimeout(r, 600); }); i.value = 'RUNAR-2'; await new Promise(function (r) { setTimeout(r, 4200); }); return { videt: i.getClientRects().length > 0, text: i.value };`);
+      ok('(C) kód opsaný z karty odejde ve správném tvaru, Enterem jednou, a rozepsaný další kód nezmizí', tvary.slice(0, 4).every((k) => k === 'RUNAR-7K3M-P9QX') && tvary[4] === 'NECO-JINEHO' && kody.length === 1 && e.videt && e.text === 'RUNAR-2', { tvary, enter: kody, e });
+      await s.c('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
+      const d = await beh(s, `var i = document.getElementById('redeem-input'); i.value = 'HAGALAZ-MMMM-WWWW'; await new Promise(function (r) { setTimeout(r, 200); });
+        var pole = [].filter.call(document.querySelectorAll('input,textarea,select'), function (x) { return ['checkbox', 'radio', 'range', 'hidden', 'file', 'button'].indexOf(x.type) < 0 && !x.readOnly && !/^img-pin/.test(x.id); });
+        return { poli: pole.length, male: pole.filter(function (x) { return parseFloat(getComputedStyle(x).fontSize) < 16; }).map(function (x) { return x.id; }), hlaseni: !!document.getElementById('br-msg'), presah: i.scrollWidth - i.clientWidth };`);
+      ok('(D) každé pole má písmo aspoň 16 px a kód karty se na 320 px vejde celý', d.poli >= 12 && d.hlaseni && !d.male.length && d.presah <= 0, d);
+    }),
+  ]];
+  await Promise.all(davky.map(async (d) => { for (const f of d) await f(); }));
+  res.sort((a, b) => a.slice(6).localeCompare(b.slice(6))).forEach((r) => console.log(r));
+  const vad = res.filter((r) => r.startsWith('FAIL')).length;
+  console.log(vad ? 'FAIL  vstupy: ' + vad + ' z ' + res.length : 'OK    vstupy: ' + res.length + ' zkoušek, poškozené údaje, neúplné řádky ani opsaný kód appku nezastaví');
+  konec(vad || !res.length ? 1 : 0);
+})().catch((e) => { console.log('FAIL  vstupy: ' + (e && e.stack)); process.exit(1); });

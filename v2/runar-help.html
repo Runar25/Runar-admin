@@ -249,7 +249,7 @@
 <script>
 // Jazyk nese odkaz z appky (#lang=is). runar_lang je jen vlastní volba člověka: komu appka běžela islandsky od začátku, ten ho nemá a stránka
 // se mu otevřela anglicky (2026-12-31). Bez obojího anglicky jako dřív (odkaz zvenku).
-let lang = (/[#&]lang=(is|en)\b/.exec(location.hash) || [])[1] || localStorage.getItem('runar_lang') || 'en';
+let lang = (/[#&]lang=(is|en)\b/.exec(location.hash) || [])[1] || (localStorage.getItem('runar_lang') === 'is' ? 'is' : 'en');
 
 // ── CONTENT ──────────────────────────────────────────────
 const CONTENT = {

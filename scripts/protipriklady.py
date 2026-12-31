@@ -857,7 +857,7 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/sw.js', 'replace', '        if (await otevriVOkne(okno)) return okno.focus();', ''),   # upozornění načte appku znovu
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', "  if (!_rodMa && !_rodBezi) _rodNacteno = '';", ''),   # nový tah po ztracené odpovědi
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', ' || !_rodJazykZnam()) return;', ') return;'),   # přepis do startovního jazyka
- ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '.redeem-input{flex:1;min-width:0;', '.redeem-input{flex:1;'),   # pole na kód přeteče
+ ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '.redeem-input{flex:1 1 200px;min-width:0;', '.redeem-input{flex:1 0 320px;'),   # pole na kód přeteče (od 2026-12-31 se řádek zalamuje)
  ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '@media(max-width:359px){.hint-tgl', '@media(max-width:300px){.hint-tgl'),   # věta na místě „?“ přeteče
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "    showToast(t('err_save_failed')); return;\n  }\n  profileName", "    showToast(t('err_save_failed'));\n  }\n  profileName"),   # po nezdaru se okno zavře a jméno zmizí
  ('chyti', 'verify_neztratit.js', 'v2/runar-app.js', 'replace', "a.hash = 'lang=' + lang;", 'void 0;'),   # islandská appka otevře anglickou nápovědu
@@ -884,6 +884,16 @@ PRIPADY = [
  ('chyti', 'verify_na_sirku.js', 'v2/runar-app.js', 'replace', '    if (res.status === 401 && _prihlaseniVyprselo(401)) { closeLine(); return; }\n', ''),   # zpráva: „zkus to za chvíli“ dokola
  ('chyti', 'verify_na_sirku.js', 'v2/runar-auth.js', 'replace', "t('delete_btn'); closeDeleteModal(); return; }", "t('delete_btn'); return; }"),   # okno smazání leží přes přihlášení
  ('chyti', 'verify_na_sirku.js', 'v2/runar-auth.js', 'replace', '      _prihlaseniVyprselo(res.status);', '      void 0;'),   # kód: přihlášení se neotevře
+ ('chyti', 'verify_vstupy.js', 'v2/runar-app.js', 'replace', "if (_jazykZnam(savedLang) && savedLang !== lang)", "if (savedLang && savedLang !== lang)"),   # neznámý jazyk v telefonu appku nespustí
+ ('chyti', 'verify_vstupy.js', 'v2/runar-app.js', 'replace', "if (_jazykZnam(data.lang) && data.lang !== lang)", "if (data.lang && data.lang !== lang)"),   # neznámý jazyk z účtu shodí načtení profilu
+ ('chyti', 'verify_vstupy.js', 'v2/runar-utils.js', 'replace', "return Array.isArray(a) ? a.filter(function (x) { return x && typeof x === 'object'; }) : [];", "return a;"),   # poškozená položka zastaví frontu
+ ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "const code  = _kodZPole(input?.value);", "const code  = input?.value.trim().toUpperCase();"),   # kód bez pomlček „neexistuje“
+ ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "  else if (e.target.id === 'redeem-input') { e.preventDefault(); redeemCode(); }\n", ''),   # Enter u kódu nic neudělá
+ ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "  if (btn.disabled) return;   // Enter podruhé", "  // Enter podruhé"),   # Enter dvakrát = dva pokusy
+ ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "      if (input.value) return;   // píše se další kód", "      // píše se další kód"),   # druhá karta: sekce zmizí pod rukama
+ ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ".journey-pr,.redeem-input{font-size:var(--pole);}", ".journey-pr{font-size:var(--pole);}"),   # kód pod 16 px: iPhone přiblíží
+ ('chyti', 'verify_vstupy.js', 'v2/runar-reporter.js', 'replace', "'font-size:16px;margin-top:4px}'", "'font-size:14px;margin-top:4px}'"),   # hlášení pod 16 px
+ ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ".redeem-row{display:flex;flex-wrap:wrap;", ".redeem-row{display:flex;"),   # kód na úzkém telefonu není vidět celý
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', 'uz?.length ? json({ ok: true })', 'true ? json({ ok: true })'),   # pořadník: po výpadku falešné „potvrď e-mail“
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', '  if (res.ok) {\n    await zapamatuj();\n', '  if (res.ok) {\n'),   # pořadník: kdo potvrzení dostal, vidí chybu
  # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu

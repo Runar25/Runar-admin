@@ -34,7 +34,7 @@
 
   function L(k) { try { return (typeof t === 'function') ? t(k) : k; } catch (e) { return k; } }
   function uuid() { return _uuid(); }   // 2026-11-23: dřív vlastní kopie (§18), _uuid je v runar-utils.js
-  function readQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; } }
+  function readQueue() { return _pendGet(QUEUE_KEY); }   // runar-utils.js: jen platné položky
   function writeQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); return true; } catch (e) { return false; } }   // false = plné úložiště
 
   function activeTab() {
@@ -124,7 +124,7 @@
       '.br-type[data-type="keep"]{grid-column:1/-1}' +
       '#br-msg,#br-repl,#br-name{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);' +
       'border:1px solid #2a3a52;border-radius:8px;color:#e8ecf3;padding:9px 11px;font-family:inherit;' +
-      'font-size:14px;margin-top:4px}' +
+      'font-size:16px;margin-top:4px}' +   // pod 16 px iPhone při psaní stránku přiblíží (2026-12-31)
       '#br-msg{min-height:64px;resize:vertical}' +
       '.br-row{display:flex;gap:8px;margin-top:16px}' +
       '.br-send{flex:1;background:var(--gold,#FFBF00);color:#0e1622;border:none;border-radius:8px;' +

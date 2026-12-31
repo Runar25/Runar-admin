@@ -73,7 +73,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 /* ── SIDE PANEL ── */
 .side-overlay{position:fixed;inset:0;background:rgba(10,12,18,0.55);z-index:150;display:none;backdrop-filter:blur(3px);}
 .side-overlay.open{display:block;}
-.side-panel{position:fixed;top:0;right:-280px;width:260px;height:100dvh;background:var(--panel);border-left:1px solid rgba(46,74,112,0.5);z-index:151;transition:right 0.32s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;padding:0;overflow-y:auto;overscroll-behavior:contain;}
+.side-panel{position:fixed;top:0;right:-280px;width:260px;height:100vh;height:100dvh;background:var(--panel);border-left:1px solid rgba(46,74,112,0.5);z-index:151;transition:right 0.32s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;padding:0;overflow-y:auto;overscroll-behavior:contain;}
 /* 2026-12-06: overflow-y — menu vyšší než obrazovka se neposouvalo a DELETE ACCOUNT zůstalo pod okrajem (412 × 800, admin 849 px; s písmem 140 % 1007 px).
    Části se nesmršťují, posouvá se celek. */
 .side-panel > *{flex-shrink:0;}
@@ -1148,8 +1148,8 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 /* ── REDEEM SECTION ── */
 .redeem-section{position:relative;background:var(--card);border:1px solid var(--border);padding:20px 18px;margin-bottom:20px;animation:fadeUp 0.3s ease;}
 .redeem-lbl{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--gold);margin-bottom:12px;}
-.redeem-row{display:flex;gap:10px;align-items:flex-end;}
-.redeem-input{flex:1;min-width:0;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cinzel',serif;font-size:0.85em;letter-spacing:2px;padding:8px 0;text-transform:uppercase;}
+.redeem-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;}
+.redeem-input{flex:1 1 200px;min-width:0;background:transparent;border:none;border-bottom:1px solid var(--border2);color:var(--white);font-family:'Cinzel',serif;letter-spacing:1px;padding:8px 0;text-transform:uppercase;}
 .redeem-input::placeholder{color:var(--muted);text-transform:none;font-family:'Literata',serif;letter-spacing:0;}
 .redeem-input:focus{outline:none;border-bottom-color:var(--gold);}
 .redeem-btn{font-family:'Cinzel',serif;letter-spacing:1.5px;padding:9px 18px;background:var(--gold);color:#000;border:none;cursor:pointer;white-space:nowrap;transition:all 0.2s;flex-shrink:0;}
@@ -1341,7 +1341,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .note,.fine,.tree-intro,.tree-gate-text,.tree-reveal-intro,.modal-sub,.tn-text,.ask-hint,.pill,.rune-info,.journey-note,.journey-foot,.journey-gift,.sp-tier-desc,.sp-tier-detail,.ask-teaser,.auth-consent,.auth-code-note,.name-card-hint,.dd-email,.ask-question,.reading-loading-motto,#rod-about,.tema-vyklad,.odkud{font-size:var(--t);line-height:1.55;}
 .journey-here{font-size:var(--t);line-height:1.45;}
 /* 4 pole 16 px (menší by iPhone při klepnutí přiblížil) a věta pod Rúnarem */
-.txt,.num,.ask-input,.journey-pr{font-size:var(--pole);}
+.txt,.num,.ask-input,.journey-pr,.redeem-input{font-size:var(--pole);}
 .hero-sub{font-size:var(--pole);line-height:1.6;}
 /* 5 jméno runy: pod velkým kamenem (runa je téma) a vedle malého */
 .tema-jmeno{font-size:var(--tema);}

@@ -194,3 +194,15 @@
 - **Hranice:** na skutečném telefonu nezkoušeno. Jestli se na registraci takhle někdo ztratil, zjistit nejde (adresy se neukládají).
 - **Nosič:** `scripts/verify_na_sirku.js` (smoke ㊮), `scripts/verify_server_podvrh.js` (73 zkoušek), `scripts/verify_neztratit.js` (Z), 15 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): `kostra/rozhrani-v2.md`.
+
+## 2026-12-31 (5) — Poškozené údaje v telefonu appku nezastaví; kód z karty se smí opsat i bez pomlček
+
+- **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Neznámý jazyk** uložený v telefonu nebo v účtu appku nespustil vůbec. Platí jen `is` a `en`, jinak výchozí. V databázi má dnes každý účet jeden z nich.
+- **Fronty** (neuložená čtení, hlášení): jediná poškozená položka zastavila odeslání všech ostatních. Berou se jen platné.
+- **Kód z karty:** bez pomlček, s mezerami nebo s jinou pomlčkou byl „neexistuje“ a po pěti pokusech čtvrt hodiny čekání. Appka ho srovná sama, Enter ho odešle a rozepsaný druhý kód po úspěchu prvního nezmizí. Psaní uprostřed už nehází kurzor na konec.
+- **iPhone:** pole kódu a hlášení měla 13,6 a 14 px, takže Safari při psaní stránku přiblížilo. Každé pole má aspoň 16 px. Boční menu má výšku i na iOS pod 15.4.
+- **Prošlo bez nálezu:** novější zápisy v JS mají pojistku, velké písmo prohlížeče nic neuřízne, deník a profil s chybějícími hodnotami.
+- **Hranice:** přiblížení se pozná jen podle velikosti písma, na skutečném iPhonu nezkoušeno.
+- **Nosič:** `scripts/verify_vstupy.js` (smoke ㊯), 10 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): žádný.
