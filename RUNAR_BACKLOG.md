@@ -1269,5 +1269,6 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 ### Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tune)
 - [ ] **Limit 15 hlasů testera jde souběhem překročit:** počet se čte a zapisuje zvlášť, dvě klepnutí naráz projdou obě. Brzda kreditů platí dál, škoda je hlas nebo dva.
 - [ ] **Hlášení z appky smí vložit i nepřihlášený** (politika `bug_reports_insert`): jen zápis, nic se nepřečte. Zpřísnit spolu s další změnou databáze.
+- [ ] **Kde se díry ještě nehledaly** (2026-12-31, v záznamech o tom nic není): jeden účet na dvou zařízeních naráz · deník se stovkami čtení · ovládání se čtečkou obrazovky a klávesnicí · Firefox a prohlížeč Samsungu.
 - [ ] **PAYBACK po převodu repa na soukromé:** ceník se čte z veřejné adresy repa; tehdy dát funkci přístup nebo ceník uložit do databáze.
 - [x] ✅ **Neuložená poznámka v deníku** přežije obnovení stránky i novou verzi appky; na telefonu nezkoušeno. *(opraveno 2026-12-30 DECISIONS (10) · ověřeno 2026-12-30 verify_neztratit.js M)*

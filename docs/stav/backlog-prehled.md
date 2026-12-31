@@ -3,7 +3,7 @@
 Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede <lane>“, jinak první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.
 🟡 = bez data, nebo starší než 30 dní. Položku měň v BACKLOGu, tenhle soubor se přeskládá sám (pre-commit).
 
-**Celkem 94 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 43 · CODE-v4 12 · CODE-web 15 · Cowork 1 · — 8 · 🟡 21
+**Celkem 95 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 43 · CODE-v4 12 · CODE-web 15 · Cowork 1 · — 9 · 🟡 21
 
 ## Čeká na ownera (13)
 | lane | naposledy | dní | položka | oddíl | řádek |
@@ -120,13 +120,14 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 |---|---|---|---|---|---|
 | Cowork | 2026-08-18 | 135 🟡 | Dvě otázky na Cowork k memory/cowork-handoff-quality-bar.md (2026-08-18, obsah = jejich lane). | B — rozpory / duplikáty k rozhodnutí | 362 |
 
-## — (7, nejstarší nahoře)
+## — (8, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | — | — | ? 🟡 | 1de2683d — islandská vazba ve čtení (v974): | Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-2 | 1202 |
 | — | — | ? 🟡 | Limit 15 hlasů testera jde souběhem překročit: | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1270 |
 | — | — | ? 🟡 | Hlášení z appky smí vložit i nepřihlášený | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1271 |
-| — | — | ? 🟡 | PAYBACK po převodu repa na soukromé: | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1272 |
+| — | — | ? 🟡 | PAYBACK po převodu repa na soukromé: | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1273 |
 | — | 2026-12-26 | 5 | Strom v appce není | Co testerům napsat dopředu (ať to nehlásí jako chy | 868 |
 | — | 2026-12-28 | 3 | [owner] Asi 50 GB zamčených profilů v Temp | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 222 |
 | — | 2026-12-29 | 2 | Poznámka u čtení v ostrém provozu | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 228 |
+| — | 2026-12-31 | 0 | Kde se díry ještě nehledaly | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1272 |

@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-31 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-57
+**Poslední číslo otázky:** T-58
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -26,10 +26,9 @@
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
-- **T-57** (2026-12-31) Platí dvě pravidla pro každý text? V `kostra/runar.md` jsou 🔒 od 2026-12-20, v `kostra/pravidla-textu.json` chybí. Znění:
-  - T29 | The meaning is never bent back. | If the person says the reading does not fit, Rúnar does not call it resistance, denial or 'not yet ready'. The person is right about their own life. | Another image or angle may be offered; the first one is not defended.
-  - T30 | No fear, no urgency. | Never say or hint that ignoring the reading will cost something, bring bad luck or a crisis, and never push 'now or never'. |
+- **T-58** (2026-12-31) Sloučit deset pravidel zapsaných dvakrát (`kostra/runar.md` × `kostra/pravidla-textu.json`: T01–T03, T05–T08, T09–T11, T12, T13)? Znění by zůstalo v JSON, v kartě název a odkaz.
 
 ## Zodpovězeno
+- (2026-12-31) T-57 „ano“, u strachu s dotazem, zda už to není zapsané: je, obojí jen v `kostra/runar.md`, a balíček to pisateli dává → do JSON nepřidáno, byla by to druhá kopie.
 - (2026-12-31) T-56 „ano“, nota nemá mizet → postavené (DECISIONS 2026-12-31 (3)). Zeptat se po vyzkoušení na iPhonu, zda hlas začne sám.
 
