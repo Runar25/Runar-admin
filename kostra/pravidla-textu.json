@@ -87,8 +87,9 @@
       "understanding": "Situations are of today, but without phones, screens, cars, offices or household machines.",
       "allowed": "",
       "source": "4J14 · H79 · H130 · D 2026-12-02 (5)",
-      "patterns": ["\\b(phone|phones|screen|laptop|computer|email|message|car|cars|bus|train|engine|motor|office|plastic|power cut|power (goes|went|is) (out|off)|switch(es|ed)? (on|off)|(the|a) switch|light switch|bulb|socket|traffic|elevator|(the|a) lift|napkin|fridge|freezer|refrigerator|microwave|tv|television|wi-?fi|internet|app)\\b"],
-      "rejected_examples": ["The power goes out and the house goes quiet."]
+      "patterns": ["\\b(phone|phones|screen|laptop|computer|email|message|car|cars|tractors?|jackhammers?|bus|train|engine|motor|office|plastic|power cut|power (goes|went|is) (out|off)|switch(es|ed)? (on|off)|(the|a) switch|light switch|bulb|socket|traffic|elevator|(the|a) lift|napkin|fridge|freezer|refrigerator|microwave|tv|television|wi-?fi|internet|app)\\b"],
+      "rejected_examples": ["The power goes out and the house goes quiet.",
+    "A tractor waits at the edge of the field."]
     },
     {
       "id": "T12", "core": "4J7", "weight": "fixed", "applies_to": ["all"],
