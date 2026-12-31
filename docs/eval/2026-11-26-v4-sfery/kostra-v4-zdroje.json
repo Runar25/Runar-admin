@@ -4865,6 +4865,21 @@
     ]
    },
    "otazka": "The message asks how to get back on track and, in the same message, gives the direction: this makes the most sense to him, it should not be in several places, the conclusion should be one clear summary."
+  },
+  "H348": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-31, čtena celá.",
+   "otazka": "The message also asks where we are and what the result should be; the direction in it: images must be checked against sphere and tension before a reading, and new images are to be made.",
+   "vyklad": "Reading #276 is not good. Images must pass a check against sphere and tension; make new images instead of reusing his.",
+   "puvod": {
+    "otisk": "99bfb56cbf8d",
+    "kde": [
+     "2026-12-31 10:44 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

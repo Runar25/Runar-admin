@@ -332,3 +332,23 @@ kopie, ne platné místo.
 ne, a `zdroje.js` dá pisateli list místo balíčku. Nálezy Gemini k dávce 1 (část 1, 18) a k dávce 2 (10) jsou v rozhovoru OXvdf650QxsM a čekají
 na ověření; dva ověřené: T29/T30 v souboru pravidel chybí, řádek 4J8 je zastaralý (nové znění jen s ownerovým ano).
 
+## 13. Obraz se ověřuje před čtením (owner 2026-12-31, H348)
+
+**Zjištění.** Čtení #276 neprošlo. Obraz K64 nikdo neprověřil proti napětí: devět zkoušek v `docs/postup-obraz.md` 3 hlídá, jestli obraz ukazuje
+runu, žádná, jestli nese obě strany napětí; řádek karty „dynamics between the forces“ platí, ale nehlídá ho nic. List kázal pisateli vzít obraz
+doslova, takže nic nového vzniknout nemohlo. Moje chyby v listu: vypadlo „never theatrical, never sweet“ a „never dazzles“, záměr čtení měl
+pisatel dostat (H288), ne psát, a řádek „místo může být zabrané“ jsem si vymyslel — z něj vznikla věta 4.
+
+**Návrh cesty (🔶).** napětí (co se děje v člověku) → několik nových obrazů → soudce, který vidí jen větu → owner vybere → čtení → slepý
+čtenář a vlastní rozbor → vrstvy. Zkouška soudce: *co se děje · dvě věci, které tam člověk může udělat, a co stojí · která slova táhnou kam ·
+stává se to · co je divné.* Projde obraz, kde obě strany ukáže na slovech věty a odpovídají napětí. Pomůcka k psaní (ne pravidlo): v jedné větě
+jedna věc pro každou stranu — tak je stavěná miska, konvice i mokré poleno.
+
+**Zkouška 2026-12-31** (jeden soudce, bez API, osm obrazů: čtyři nové 3.3b #277–#280 a čtyři staré pro srovnání). Nové houpačka a kočka u
+kamen první a druhé, obě strany doložené slovy. Oheň na pláži sedmý a louč osmá: soudce našel jen jednu volbu. Konvice (schválená) až šestá:
+podle soudce se přes pískání stejně nepíše — zkouška tedy hlídá, jestli jsou strany vidět, nenahrazuje ownerův soud o obrazu.
+
+**Gemini** (rozhovor Sb7bYFXjex9C) se shoduje: K64 neunese napětí, čtení zamítnout, dva listy (obraz, čtení). Liší se: navrhuje, aby pisatel
+obraz sám obhájil jednou větou; to je ten, kdo se plete — proto soudce bez znalosti záměru. T21 říká, kde v obraze stojí čtenář, ne že každá
+postava musí mít oporu, jak Gemini píše.
+
