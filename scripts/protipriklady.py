@@ -1250,7 +1250,7 @@ def main():
                              % (sk, rel, proc))
                 if mode not in ('commit', 'commit_append'): vrat(W, rel, mode)   # nepovedený commit nic nevytvořil — reset by sebral skutečný HEAD kopie
                 continue
-            jen = '' if None in moje else zkouska_utoku(p)
+            jen = (umi_jen(sk) and typ != 'nesmi' and zkouska_utoku(p)) or ''
             k1, r1 = beh(W, sk, jen, sk in dobehl)
             if jen and not (k1 == 1 and r1.startswith('FAIL') and '(' + jen + ')' in r1):
                 k1, r1 = beh(W, sk)   # mířená zkouška nechytila → rozhodne celá kontrola
