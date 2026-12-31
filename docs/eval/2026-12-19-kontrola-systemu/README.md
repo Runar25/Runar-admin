@@ -315,3 +315,20 @@ K62 (říkají platný stav), otevřená otázka 3.3d (vlastní ji karta sfér),
 pravidla 530, karta čtení 610, karta sfér 650, heslo 1 750), ✦ asi 4 800. Balíček hlásí MISSING u čtení, ✦, Zrcadla, Lucerny, runy dne i
 životní runy (chybí schválený rozbor pod obrazem nebo řádek „Needed to write“); projde jen obraz.
 
+## 12. Krátký list pro pisatele a jeho zkouška (owner 2026-12-31, H347)
+
+List: [list pro Kenaz](list-kenaz-single.md) (v2, 🔶): část A společná pro všechny runy, část B jen Kenaz a jedno napětí, tři schválená
+čtení. Část pro pisatele má asi 800 slov proti 4 900 v balíčku. Text listu je souhrn schválených řádků; dokud ho owner neschválí, je to další
+kopie, ne platné místo.
+
+**Zkouška.** Dva pisatelé (subagenti, bez API), napětí 3.3b, obraz K64; čtení #275 a #276 v záznamu pokusů.
+- První kolo (list v1) nebylo čisté: pisatel měl v kontextu i pokyny projektu. Ukázalo ale chybu listu: rozklad vzatý od konvice patří
+  k jinému napětí. **Rozklad musí být pro každé napětí, ne pro runu.**
+- Druhé kolo (list v2): pisatel dostal jen list (agent bez pokynů projektu, žádný nástroj). Slepý čtenář bez chyby. Vlastní rozbor: věta 2
+  silná; věta 3 rozhoduje za čtenáře, že vstává (řádek H288 v listu je, nezabral); věta 4 vrací naplavené dřevo, které owner 30. 12. zrušil
+  (H302) a o němž pisatel neví.
+
+**Co dál, až owner řekne ano:** list se stane platným místem (karty jako důvody a historie), stroj ohlásí, když se zdrojový řádek změní a list
+ne, a `zdroje.js` dá pisateli list místo balíčku. Nálezy Gemini k dávce 1 (část 1, 18) a k dávce 2 (10) jsou v rozhovoru OXvdf650QxsM a čekají
+na ověření; dva ověřené: T29/T30 v souboru pravidel chybí, řádek 4J8 je zastaralý (nové znění jen s ownerovým ano).
+

@@ -4848,6 +4848,23 @@
      "otázka"
     ]
    }
+  },
+  "H347": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-31, čtena celá.",
+   "vyklad": "One short conclusion per thing in one place, with a way back to the talk; not dependent on session memory. Make the writer’s sheet for Kenaz and show a reading.",
+   "puvod": {
+    "otisk": "39445dafa3d3",
+    "kde": [
+     "2026-12-31 10:13 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   },
+   "otazka": "The message asks how to get back on track and, in the same message, gives the direction: this makes the most sense to him, it should not be in several places, the conclusion should be one clear summary."
   }
  }
 }

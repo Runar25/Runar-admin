@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-30 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-173
+**Poslední číslo otázky:** V-175
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -21,8 +21,8 @@
 
 ## Otázky ownerovi
 - **V-171** je heslo §6.1 (co se děje v člověku, M1 a M6) ten rozklad, který owner myslel? Po „ano“: kontrola v `zdroje.js` (dnes žádá schválený rozbor pod obrazem) přejde na tenhle rozklad, stejný pro další významy, a vzorový list bude skládat skript.
-- **V-172** má být dalším krokem krátký list pro pisatele (Kenaz) a jeho zkouška místo dávek 2 a 3? (H346, lab kontroly systému §11)
-- **V-173** přijde i část 1 dávky 1 od Gemini (karty)? Část 2 (hesla run) je vyřízená.
+- **V-174** je list `docs/eval/2026-12-19-kontrola-systemu/list-kenaz-single.md` ten jasný závěr, který owner myslel; má se stát platným místem?
+- **V-175** co na čtení #276 (oheň na pláži) sedí a co ne? Pak: ověřit 28 nálezů Gemini (rozhovor OXvdf650QxsM).
 - **Vzor celého řetězu je konvice K72** (H218; heslo §14), ne mokré poleno (to je v záloze). Otázky 166, 168 a 170 stažené.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?

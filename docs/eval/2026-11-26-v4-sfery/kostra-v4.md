@@ -99,6 +99,7 @@ Welcome lines and the "Where to start" window in today's app stay in first perso
 The figure „X does not Y; it only Z“ is allowed: only the same structure repeated in all texts is a problem, and a denial that comforts a heavy rune (H74, 4J5).
 
 ## How we work
+- **One conclusion in one place** (H347): for each thing one short, clear output that says where we ended, with a way back to the talk it came from; it does not depend on what a session remembers. First try: [the writer’s sheet for Kenaz](../2026-12-19-kontrola-systemu/list-kenaz-single.md), proposal.
 - **Order first, no rebuild** (H250): put what is already written into one core per rune, Kenaz first, from the upper layers down, so that anyone who opens it knows how each piece is made (life rune, rune of the day, reading, spreads, Mirror, Lantern) and what each rule came from. A change to one part starts from what is recorded, not from zero.
 - **Every sentence traceable** (H251, H252): for every written sentence it must be easy to find how it read, when, who came up with it and how each change shows in the text, with the best one and the definition on top (H251). A sentence by anyone is done only once it passes a test against the definition of its part; definitions must not drift apart unnoticed (H252).
 - **Definitions** (H253): a definition states how it should be and changes very rarely; a draft that misses it is told what stands in the way and worked on further; the steps form a hierarchy so none is skipped, and the model gets no sample sentence or counter-example (H253).
