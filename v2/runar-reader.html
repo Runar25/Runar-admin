@@ -364,7 +364,7 @@
 <div class="app">
 
   <!-- ═ RUNA DNE (2026-11-18, hlášení d9df437e) ═ popis, co runa dne je (owner: „popis … dáme do toho nového okna“), před tahem
-       tlačítko, po tahu kámen (ťuknutí = význam), jméno, hlas svislou svíčkou (zatím admin) a text. Kreslí runar-runa-dne.js. -->
+       tlačítko, po tahu kámen (ťuknutí = význam), jméno, hlas (zatím admin) a text. Kreslí runar-runa-dne.js. -->
   <div id="apane-runeday" style="display:none;">
     <div class="tree-life-rune-section">
       <div class="tree-intro" id="rod-about"></div>
@@ -929,8 +929,8 @@
       <div class="coll-rune-text" id="cd-rune-text"></div>
       <!-- hlas jako u čtení: tlačítko, po ťuknutí přehrávač a mluvený text -->
       <button type="button" class="btn-voice" id="cd-voice-btn" onclick="poslechKolekce()"></button>
-      <div class="hlas-svisle" id="cd-listen">
-        <div id="cd-audio-player"></div>
+      <div id="cd-listen">
+        <div class="hlas-nad" id="cd-audio-player"></div>
         <div class="coll-audio-text" id="cd-audio-text"></div>
       </div>
       </div>
@@ -1005,7 +1005,7 @@
 <script src="runar-runa-dne.js"></script>
 
 <!-- ═══ SIDE PANEL ═══ -->
-<!-- NÁVOD Z BOKU (2026-12-29): How a reading works a BEFORE WE BEGIN. Ovládá navod* v runar-app.js; hlas a svíčka runar-svicka.js. -->
+<!-- NÁVOD Z BOKU (2026-12-29): How a reading works a BEFORE WE BEGIN. Ovládá navod* v runar-app.js; hlas runar-svicka.js. -->
 <div class="navod" id="navod" role="dialog" aria-modal="true" aria-labelledby="navod-tab-guide" hidden>
   <div class="navod-clona" id="navod-clona" onclick="navodZavri()"></div>
   <div class="navod-list" id="navod-list">
@@ -1016,12 +1016,12 @@
       </div>
       <button type="button" class="side-panel-close" id="navod-zavrit" onclick="navodZavri()">✕</button>
     </div>
-    <div class="navod-text" id="navod-guide" role="tabpanel" aria-labelledby="navod-tab-guide"><div class="hlas-svisle" data-voice="1">
-      <span class="hlas-nota" id="guide-voice"></span><svg class="svp-svisla" id="nav-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
+    <div class="navod-text" id="navod-guide" role="tabpanel" aria-labelledby="navod-tab-guide"><div>
+      <div class="hlas-nad" id="guide-voice"></div>
       <div class="guide" id="read-guide" aria-live="polite"></div>
     </div></div>
-    <div class="navod-text" id="navod-ritual" role="tabpanel" aria-labelledby="navod-tab-ritual" hidden><div class="hlas-svisle" data-voice="1">
-      <span class="hlas-nota" id="ritual-voice"></span><svg class="svp-svisla" id="rit-sv" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></svg>
+    <div class="navod-text" id="navod-ritual" role="tabpanel" aria-labelledby="navod-tab-ritual" hidden><div>
+      <div class="hlas-nad" id="ritual-voice"></div>
       <div class="guide" id="ritual-box"></div>
     </div></div>
     <div class="navod-strany" id="navod-strany">

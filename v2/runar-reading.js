@@ -339,6 +339,7 @@ function _vtUkaz(i, posun) {
 function _vtKrok() {
   var a = document.getElementById('cap-a');
   if (!a || !_vtRezim() || !a.duration || !isFinite(a.duration)) return;
+  if (a.paused && !a.currentTime) return;   // po dohrání se zvuk vrátí na začátek: tvar už má být zase velký (do 2026-12-31 zůstal zmenšený)
   var lbl = document.getElementById(_hdr.lblId);
   if (lbl && !lbl.classList.contains('vt-hraje')) { if (lbl.querySelector('.vyz-ote')) vyznamZavri(); lbl.classList.add('vt-hraje'); }
   _vtBezi(!a.paused);
@@ -1568,7 +1569,7 @@ async function generateVoice() {
   const btn = document.getElementById('btn-generate-voice');
   btn.disabled = true; btn.textContent = t('voice_btn_loading');
   setSt('st-voice', '');
-  // 2026-10-30 (owner „10. ok“ k návrhu čekání): přehrávač se ukáže hned a svíčka se v něm tvoří, dokud hlas nedorazí (runar-svicka.js).
+  // 2026-10-30 (owner „10. ok“ k návrhu čekání): přehrávač se ukáže hned a světlo v něm u noty dýchá, dokud hlas nedorazí (runar-svicka.js).
   // Dřív se do příchodu hlasu změnil jen nápis tlačítka — owner: „po zmáčknutí… vlastně nejde poznat, jestli se něco děje“.
   var _apl = document.getElementById('audio-player');
   _capStop('cap'); _apl.classList.add('visible'); svickaTvor('cap');
@@ -1621,7 +1622,7 @@ async function generateVoice() {
     audio._vtCasy = Array.isArray(data.casy) ? data.casy : null;   // časy slov k TOMUHLE hlasu (2026-12-19); bez nich odhad (_vtZacatky)
     audio.src = URL.createObjectURL(blob);
     _vtNapoj(audio);   // výklad: tvar, svítící kámen a zlatý text jdou s hlasem (2026-12-19)
-    svickaHotovo('cap');   // svíčka se dotvoří a jiskra blikne (bez tvoření = jako dřív reset přehrávače)
+    svickaHotovo('cap');   // světlo dvakrát blikne: ťukni na notu (bez čekání = reset přehrávače)
     // název na zamčené obrazovce = nadpis čtení, který je vidět (jméno runy / výkladu), bez ozdob
     svickaNazev('cap', function () { var l = [].find.call(document.querySelectorAll('#reader-output .layer1-lbl'), function (e) { return e.offsetParent !== null; });
       if (!l) return '';

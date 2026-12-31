@@ -37,8 +37,8 @@ const UI_TEXT = {
     // 2026-10-28 (owner „2. ano“): „think about what is on your heart“ — ownerova věta s doplněným „is“ (Google Books: „what is on your heart“
     // doloženo; „in your heart“ 11× častější, ale znamená city, „on“ = co tě tíží, k tahu sedí). Namluvené: v2/audio/ritual_en.mp3.
     ritual_text: 'Find a quiet place before you draw. Light a candle or some incense if you like, or simply sit in silence. Breathe in deeply and think about what is on your heart. When your mind settles, draw a rune.',
-    player_listen: 'Listen to Rúnar',   // nota přehrávače-svíčky (aria-label) — hlas čtení, Kolekce, deník, rituál
-    player_seek: 'Recording',           // svíčka jako posuvník (aria-label; hodnotu čte čtečka jako „0:12 / 1:30“)
+    player_listen: 'Listen to Rúnar',   // nota přehrávače (aria-label) — hlas čtení, Kolekce, deník, rituál
+    player_seek: 'Recording',           // čára jako posuvník (aria-label; hodnotu čte čtečka jako „0:12 / 1:30“)
     reader_note:      'Tell me where to look. The rune speaks for itself.',
     name_lbl:         'YOUR NAME OR PREFERRED NAME',
     name_ph:          'How shall I address you?',
@@ -419,7 +419,7 @@ const UI_TEXT = {
     rune_meaning_aria: '{rune}: see its meaning',   // jméno tlačítka pro čtečku obrazovky
     lr_datum_btn:     'Change your birth date',   // dokud text životní runy nevznikl (zmenDatum)
     lr_origin_btn:    'Where this rune comes from',   // řádek se šipkou pod textem životní runy, rozbalí tree_lr_origin
-    helper_player:      'Tap the note to listen. The candle burns down as Rúnar speaks. Tap the candle to move back or forward.',   // 2026-11-19 (fa9cb3e2)
+    helper_player:      'Tap the note to listen. A light moves along the line as Rúnar speaks. Tap the line to move back or forward.',   // 2026-12-31: světlo místo svíčky
     // Navod pod statickou runou (Kolekce), KUKY 2026-09-23. Radky = odstavce, poradi = hierarchie z RUNAR_DESIGN.
     // Kolekce (2026-09-23, z runar-app.js kvuli §10)
     coll_no_audio:      'No recording available yet.',
@@ -1032,7 +1032,7 @@ const UI_TEXT = {
     rune_meaning_aria: '{rune}: sjá merkingu',
     lr_datum_btn:     'Breyta fæðingardegi',
     lr_origin_btn:    'Hvers vegna þessi rún?',
-    helper_player:      'Snertu nótuna til að hlusta. Kertið brennur niður á meðan Rúnar talar. Snertu kertið til að fara aftur á bak eða áfram.',   // 2026-11-19: Greynir OK; til að hlusta 11 164, kertið brennur 38, brennur niður 40, fara aftur á 2 578, bak eða áfram 38
+    helper_player:      'Snertu nótuna til að hlusta. Ljós færist eftir línunni á meðan Rúnar talar. Snertu línuna til að fara aftur á bak eða áfram.',   // 2026-12-31: Greynir OK; færist eftir 29, eftir línunni 150, fara aftur á 2 578, bak eða áfram 38
     coll_no_audio:      'Engin hljóðupptaka til.',
     coll_audio_missing: 'Hljóðskrá vantar.',
     // 2026-10-10: „dragðu eina“ → „veldu eina“ (korpus 0× / 16×) — v Safn rúna se runa vybírá, netáhne.

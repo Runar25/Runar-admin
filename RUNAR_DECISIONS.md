@@ -9,99 +9,6 @@
 
 ---
 
-## 2026-12-29 (1) — Návod v panelu z boku; okno runy bez kamene; Zrcadlo bez převrácené runy, Lucerna na vlastní obrazovce
-
-- **Rozhodl:** owner 2026-12-29 (rozhodnutí): *„je dobra. pouzijem“* (panel, T-37) · hlášení 76737b42, 3e976e7b, 38c393a0, fc8ab887 · k Lucerně *„ten kuzel vubec neni dobry … kolecko bylo OK … by si myslim mela take dostat svoje okno a nebyt soucasti mirror“* (směr, T-40).
-- **Panel:** jeden pro návod i rituál místo dvou papírů přes formulář. Návod se listuje po dvou větách a s hlasem se otáčí sám (`strany` v `RUNAR_NAVOD_HLAS`, z pomlk v nahrávce); nová nahrávka = změřit znovu. Zavře ho křížek, ťuknutí vedle, Esc, zpět v telefonu i odsunutí prstem.
-- **Okno runy:** kámen v okně neměl šířku a roztáhl se přes celé okno. Teď jen řádek: u velké runy pod jménem, ve výkladu pod tvarem, při mluvení zůstává malé okno. Řádky výkladů jsou vyšší než sloupce, protože kámen je vyšší než širší (překrývaly se o 5 až 8 px).
-- **Našla kontrola:** hlas zastavený dřív, než se svíčka zapálila, začal mluvit až po odchodu ze záložky (platilo všude, kde je svíčka) · tlačítko hlášení leželo přes šipku návodu.
-- **Zrcadlo (návrh, T-39):** převrácená runa se jinde čte jako obrácená runa; Rúnar je nepoužívá, takže odraz by říkal něco, co nemyslíme. Hladina s odrazem i dvojice vypadly.
-- **Hranice:** na skutečném telefonu nezkoušeno. Zrcadlo a Lucerna jsou jen v náhledu.
-- **Nosič:** `scripts/verify_telefon.js`, `scripts/verify_zpet.js` (skutečná ťuknutí, zpět, tah) a útoky v `scripts/protipriklady.py`.
-- Affected doc(s): `docs/nahledy/2026-12-28-prostredi-v4/README.md`, `docs/stav/CODE-tune.md`, `RUNAR_BACKLOG.md`.
-
-## 2026-12-29 (2) — Lucerna 1 se rozsvítí dotykem; hladina zpátky ve hře; oblast života u výkladu je táž lucerna
-
-- **Rozhodl:** owner 2026-12-29 (rozhodnutí): *„lucerna 1. rozsviti se dotykem“* (T-40) · pod kamenem *„by mel byt obecny vyznam run“*, dnešní věty patří sférám · (směr) *„hladina se mi libi asi nejvic“*, rub kamene *„nechal bych ho jako potencialni navrhr“* (T-39) · (směr) *„area of life mela byt lucerna 1“* (T-41).
-- **Mění (1):** hladina se vrací. Odraz je vidět jen na okamžik pádu a pak ho text překryje, takže se nečte jako obrácená runa.
-- **Výklady:** kameny dopadají podle tvaru výkladu, poslední a největší ten, který výklad nese; stejná data jako u myšlenky (`_THOUGHT_SOURCE`), žádný vlastní seznam vah.
-- **Hranice:** vše jen v náhledu, do karet V4 až po ownerově volbě. Na telefonu nezkoušeno.
-- **Nosič:** žádný — zatím jen náhled `docs/nahledy/2026-12-28-prostredi-v4/stranky.py`; kontrola přijde se stavbou v appce.
-- Affected doc(s): `docs/nahledy/2026-12-28-prostredi-v4/README.md`, `docs/stav/CODE-tune.md`.
-
-## 2026-12-29 (3) — V4: Zrcadlo je rub kamene, Lucerna 1 i výběr oblasti jsou kruh
-
-- **Rozhodl:** owner 2026-12-29 (rozhodnutí): *„rub kamen vyhrava. hladina v zaloze.“* (T-39) · *„lucerna kruh je nejlepsi, kolecko v zaloze“* · *„taky kruh“* u oblasti života (T-41) · k významu runy *„text by nemel byt vetsi nez runa“*.
-- **Mění (2):** Lucerna 1 už není seznam textů na dotyk, ale kruh s lucernou uprostřed; ťuknutí na místo zůstává. Hladina je záloha.
-- **Význam runy u výkladu:** owner nevěděl jak; návrh v náhledu je táž scéna jako u jedné runy (kámen vystoupí doprostřed, slova vedle něj).
-- **Hranice:** jen v náhledu. Rub má pevnou výšku: delší Zrcadlo nebo největší písmo řešit při stavbě.
-- **Nosič:** žádný — zatím jen náhled `docs/nahledy/2026-12-28-prostredi-v4/stranky.py`; zarovnání a výšku slov bude hlídat kontrola při stavbě v appce.
-- Affected doc(s): `docs/nahledy/2026-12-28-prostredi-v4/README.md`, `docs/stav/CODE-tune.md`.
-
-## 2026-12-29 (4) — V4: rub kamene bez vnitřního rámečku a s přiblížením; návrat z detailu runy; slova pod oblastí života
-
-- **Rozhodl:** owner 2026-12-29 (rozhodnutí): *„rub kamene bez vnitřního ramecku“* · význam runy u výkladu *„vypada to dobre“* (T-42) · oblast života jako kruh, uprostřed celý výklad, *„ano“* · (směr) přiblížení na Zrcadlo, drobné upozornění na návrat, pod oblastí pár slov, co všechno do ní patří.
-- **Rub:** jen vnější obrys kamene (vybírá se z kresby runy, žádná druhá kresba). Konečná velikost skoro na šířku obrazovky, takže se na něj vejde písmo čtení.
-- **Hladina (záloha):** kameny padají z jedné řady rovně dolů, ne do tvaru výkladu; mění (2).
-- **Slova pod oblastí:** jen ke čtení, nevybírají se. Dva kroky výběru (oblast, pak její kout) zrušilo H123, tohle je nevrací. Slova napíše až vlastník karty Lucerny, dnes pro ně není schválený řádek (T-43).
-- **Hranice:** jen v náhledu, na telefonu nezkoušeno.
-- **Nosič:** žádný — zatím jen náhled `docs/nahledy/2026-12-28-prostredi-v4/stranky.py`; kontrola přijde se stavbou v appce.
-- Affected doc(s): `docs/nahledy/2026-12-28-prostredi-v4/README.md`, `docs/stav/CODE-tune.md`.
-
-## 2026-12-29 (5) — V4: Zrcadlo nemá vlastní pozadí; slova pod oblastí života jen ke čtení
-
-- **Rozhodl:** owner 2026-12-29 (rozhodnutí): *„v zrcadle ma byt stejna barva jako na pozadi. zrcadlo ndela nove pozadi. originalni rub kamen take zustane jako zaloha.“* · T-43 *„ano“*.
-- **Mění (4):** rub kamene je jen čára obrysu, uvnitř je vidět pozadí obrazovky. Zálohy jsou dvě: původní rub s vnitřním rámečkem a hladina.
-- **Slova pod oblastí:** tři až čtyři, jen ke čtení, nic se z nich nevybírá; znění teprve vznikne podle karty Lucerny.
-- **Hranice:** jen v náhledu, na telefonu nezkoušeno.
-- **Nosič:** žádný — zatím jen náhled `docs/nahledy/2026-12-28-prostredi-v4/stranky.py`; kontrola přijde se stavbou v appce.
-- Affected doc(s): `docs/nahledy/2026-12-28-prostredi-v4/README.md`, `docs/stav/CODE-tune.md`.
-
-## 2026-12-29 (6) — Díry z dalšího kola: ztracená odpověď, souběh, němý hlas, mazání opuštěných účtů
-
-- **Rozhodl:** owner 2026-12-29 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
-- **Ztracená odpověď:** spadne-li spojení během tahu, server čtení strhne a uloží, appka ale hlásila chybu a druhý pokus platil znovu. Appka teď hotový text dohledá v databázi (čtení, výklad, Ask, životní runa). Čtení pro někoho jiného se neukládá, tam to nejde.
-- **Souběh:** životní runa, Norny, rozbor jména a Ask berou týž zámek jako čtení; dva požadavky naráz platily model dvakrát a obešly strop Asků.
-- **Co nikdo nehlásil:** selhaný hlas a pád serveru jdou do `ops_events` (hlas dvakrát za hodinu = e-mail), hlas, který dorazil a nehrál, hlásí appka; člověku se neukazuje text dodavatele. Prázdná zaplacená odpověď je v účtu; souhrn počítá cenu ze všech volání, ne jen z deníku.
-- **Opuštěné účty:** úklid četl nejvýš 1000 profilů (platícího za tisícím by smazal) a řídil se jen přihlášením, které se v trvale přihlášené appce neobnovuje. Čte po stránkách, počítá i poslední čtení a runu dne a před smazáním čte profil znovu. Nikoho se to nedotklo.
-- **Dál:** historie ElevenLabs se po selhaném smazání zkouší znovu každý den; deník se načte celý i přes 1000 čtení.
-- **Hranice:** kolik čtení se takhle ztratilo, z dat nejde poznat; na skutečném telefonu se ztráta spojení nezkoušela.
-- **Nosič:** `verify_server_podvrh.js`, `verify_fronta_ucet.js`, `verify_el_historie.js`, `verify_ops_souhrn.js`, `verify_denik.js` + útoky v `protipriklady.py`.
-- Affected doc(s): `RUNAR_BACKLOG.md`, `RUNAR_PRIVACY.md`, `docs/stav/CODE-tune.md`.
-
-## 2026-12-29 (7) — Dárkový kód: ztracená odpověď a pád před připsáním kreditů
-
-- **Rozhodl:** owner 2026-12-29 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
-- **Co:** druhý pokus téhož účtu se řídí účetní knihou (`credit_ledger`): připsáno → do 15 minut táž odpověď jako napoprvé, potom „už použitý“; nepřipsáno → kredity se připíšou teď, jen jednou. Výpadek databáze už netvrdí „kód neexistuje“. Každá porucha kódu pošle e-mail (stav `redeem`).
-- **Proč:** po ztracené odpovědi appka hlásila „už použitý“, i když kredity přišly; po pádu mezi označením a připsáním by zaplacená karta propadla.
-- **Hranice:** v provozu se to zatím nestalo (8 použitých kódů, poslední v říjnu). Kódů starších než účetní kniha se oprava netýká.
-- **Nosič:** `verify_server_podvrh.js`, `verify_ops_souhrn.js` + útoky v `protipriklady.py`.
-- Affected doc(s): žádný (kód a kontroly).
-
-## 2026-12-29 (8) — Odpověď Asku a hlas patří čtení, u kterého vznikly
-
-- **Rozhodl:** owner 2026-12-29 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
-- **Co:** odpověď Asku nebo hlas, které dorazí až po START OVER a dalším tahu, se do nového čtení nedostanou; uložené jsou u svého čtení v deníku. START OVER ve chvíli, kdy se čtení píše, ho jen odloží jako ‹ BACK a po dopsání se ukáže.
-- **Proč:** stará odpověď se vypsala do nového čtení a sebrala mu otázku, starý hlas mu sebral tlačítko; zaplacené čtení po START OVER zmizelo z obrazovky.
-- **Dál:** neuložené čtení, které server odmítne kvůli podpisu, se neposílá navždy (bez podpisu pryč hned, s podpisem po pátém odmítnutí; výpadek nezahodí nic). Když selže žádost o smazání účtu, jde záznam do `ops_events`.
-- **Hranice:** odpověď Asku ke čtení pro někoho jiného se neukládá, po START OVER je pryč.
-- **Nosič:** `verify_hlas_appka.js` (I), `verify_fronta_ucet.js` + útoky v `protipriklady.py`.
-- Affected doc(s): žádný (kód a kontroly).
-
-## 2026-12-29 (9) — Appka je po nové verzi celá z jedné verze a otevře se i bez signálu; odhlášení platí vždy
-
-- **Rozhodl:** owner 2026-12-29 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
-- **Co:** `v2/sw.js` podává stránky (čtení, návod, zásady) i skripty z cache téže verze; do té doby šla stránka ze sítě a skripty z cache. Verzi proto zvedá i změna HTML, ikon, písem a hlaviček hostingu (`hooks/pre-commit.py`). Nová verze převezme okno, až je načtené.
-- **Proč:** změřeno v prohlížeči: první otevření po nové verzi (vychází denně) jelo na nové stránce se starým kódem a po výměně verze se appka bez signálu neotevřela vůbec.
-- **Cena:** po nahrání jede první otevření celé na předchozí verzi a nabídne obnovení; skripty tak jely už dřív.
-- **Dál:** odhlášení platí i s vypršelou relací bez odpovědi serveru (do té doby tlačítko neudělalo nic) a odpojí upozornění na runu dne; odběr patřící jinému účtu se zruší · kód z QR karty se předvyplní i v už otevřené appce · runa dne po odhlášení se neukáže a po přepnutí jazyka skončí v novém · životní runa se uloží s jazykem, ve kterém vznikla, i když ho člověk během psaní přepne · jiný účet přihlášený v druhém okně začne na čisté stránce · zpráva Rúnarovi, která nedošla e-mailem, pošle upozornění (stav `line`) a člověku nehlásí chybu · volba o soukromí se nehlásí jako uložená, když se nezapsala.
-- **Časový strop:** každé volání ze serveru ven i z appky na server ho má (e-mail, hlas, upozornění, dárkový kód); do té doby jedno zaseknuté spojení zdrželo všechno za ním. Hlídá `verify_mapa_ochran.js`.
-- **Večerní verze:** GitHub běh z 28. 12. zdržel o 6 h 43 min a 29. 12. do 23:10 nespustil; plán je nově ve 20:17 UTC (mimo špičku) a noční kontrola čeká na zpožděný běh 10 h, pak pošle e-mail.
-- **Fronta kontrol s prohlížečem:** lístek po zabité kontrole platil 15 min, když její číslo procesu dostal jiný program; dvě nahrání tak narazila na strop 20 min. Kdo čeká nebo drží místo, se nově hlásí každých 5 s, po 30 s ticha o něj přijde (`scripts/utils/prohlizec_fronta.js`).
-- **Hranice:** zkoušeno v prohlížeči na počítači, ne na telefonu. Lidé s verzí před touhle ji poprvé dostanou ještě postaru.
-- **Nosič:** `verify_verze_hlaseni.js` (C), `verify_sw_shell.js`, `verify_odchod_uctu.js`, `verify_server_podvrh.js` (11), `verify_ops_souhrn.js` + útoky v `protipriklady.py`.
-- Affected doc(s): `docs/pravidla.md` §4, `docs/projekt-mapa.md`.
-
 ## 2026-12-30 (1) — Večerní verzi appky nahraje záložní plán, když GitHub první běh vynechá
 
 - **Rozhodl:** owner 2026-12-30 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
@@ -246,3 +153,12 @@
 - **Proč a co:** řádek platil, rozklad nevznikl a balíček říkal „write without it“; čtení V4 teď bere jen obraz se schváleným rozkladem v hesle (oddíl 7.1); ✦, Zrcadlo a Lucerna bez rozkladu hlásí MISSING.
 - **Nosič:** `scripts/utils/zdroje.js` (testy 32, 33) a `scripts/verify_zdroje.js`.
 - Affected doc(s): `docs/runy/kenaz.md` §7.1 · `docs/eval/2026-12-19-jadro-cteni/README.md` §96.
+
+## 2026-12-31 (1) — Hlas v dnešní appce je světlo na zlatém proužku; svíčka je v záloze
+
+- **Rozhodl:** owner 2026-12-31 (rozhodnutí): *„svetlo 1. jako hlas … oistatni v zaloze“* · *„ano, SEE THE REFLECTION a světlo i do dnešní appky“*. Uzavírá T-34 (svíčka svisle i do čtení a deníku).
+- **Co:** jeden přehrávač všude (čtení, runa dne, Kolekce, deník, návod): v klidu nota uprostřed čáry, za hlasu nota vlevo a po čáře jde světlo; text má celou šířku. Hlas začne hned, svíčka se napřed až 1,4 s zapalovala.
+- **Náš návrh, owner ho ještě neviděl:** čára zůstává za hlasu na očích (nad textem nahoře, pod čtením a v deníku dole), při čekání na hlas světlo u noty dýchá, čas a délka se nepíšou (T-51 až T-53).
+- **Záloha:** svíčka celá v gitu, `git show 87594fd:v2/runar-svicka.js` a `v2/runar-reader.css` tamtéž.
+- **Nosič:** `scripts/verify_svicka.js` (osa, místo, na očích), `scripts/verify_telefon.js` (čekání, posun, zamčená obrazovka), útoky v `scripts/protipriklady.py`. Skutečný telefon nezkoušen.
+- Affected doc(s): `docs/projekt-mapa.md`, `docs/stav/CODE-tune.md`.

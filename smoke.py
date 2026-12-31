@@ -1781,8 +1781,8 @@ r = vysledek('verify_neztratit.js')   # předspuštěno na začátku
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'kontrola neztratit probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')
 
-# 2026-12-30 (CODE-tune, owner „text muze pretekat svicku ale ne obracene“; DECISIONS 2026-12-30 (11)): svíčka vedle textu nesahá pod něj.
-print('\n' + chr(0x32AC) + ' SVÍČKA NESAHÁ POD TEXT (verify_svicka.js)')
+# 2026-12-31 (CODE-tune, owner „světlo i do dnešní appky“; DECISIONS 2026-12-31 (1)): svíčka vedle textu nesahá pod něj.
+print('\n' + chr(0x32AC) + ' PŘEHRÁVAČ NAD TEXTEM A NA JEHO OSE (verify_svicka.js)')
 r = vysledek('verify_svicka.js')   # předspuštěno na začátku
 radky = [l for l in (r.stdout + r.stderr).strip().split('\n') if l.strip()]
 check((radky[-1] if radky else 'kontrola svicky probehla').strip(), r.returncode == 0, '\n'.join(radky[:-1]) if r.returncode != 0 else '')

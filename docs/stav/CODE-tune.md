@@ -1,6 +1,6 @@
 # CODE-tune — stav
-**Aktualizováno:** 2026-12-30 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-50
+**Aktualizováno:** 2026-12-31 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
+**Poslední číslo otázky:** T-53
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -14,7 +14,6 @@
 - **Úklid týdně** (DECISIONS 2026-12-24 (4)): `udrzba.py --uklid`, lhůta 14 dní běží od údržby.
 - **Appka jednou denně** (DECISIONS 2026-12-27 (8), 2026-12-30 (1), (15)): plány GitHubu 29. a 30. 12. nenaběhly; od 21:47 dluh splatí kterýkoli push.
 - **Kola hledání děr** (DECISIONS 2026-12-30 (1) až (4), (10)): zbytek v BACKLOGu.
-- **Význam runy** (DECISIONS 2026-12-30 (6)): počkat, co owner řekne na telefonu.
 - **Hlas** (DECISIONS 2026-12-27 (10)): opravený ve v1004; po prvním novém hlasu zkontrolovat log `elevenlabs-proxy` („voice timing“). Selhání od 2026-12-29 (6) hlásí `ops_events` (`voice_error`, `client_error`).
 - **Prohlížeče kontrol** (owner 2026-12-27 „omez ty prohlizece hned“): fronta `scripts/utils/prohlizec_fronta.js`; selhání hlídačů teď hlásí stroj (DECISIONS 2026-12-28 (1)).
 
@@ -25,13 +24,15 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
 - **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
-- **T-50** (2026-12-30) Restartovat službu Lenovo sama každé 3 hodiny naplánovanou úlohou? Po restartu za 36 min zase 911 → 16 119 držených položek.
+- **T-50** (2026-12-30) Restartovat službu Lenovo sama každé 3 hodiny naplánovanou úlohou? 31. 12. 01:28 drží 41 335 položek.
+- **T-51** (2026-12-31) Má čára s hlasem zůstat na očích, i když člověk roluje?
+- **T-52** (2026-12-31) Stačí při čekání na hlas světlo, které u noty dýchá?
+- **T-53** (2026-12-31) Může zmizet čas a délka hlasu?
 
 ## Zodpovězeno
-- (2026-12-30) T-49 restart služby Lenovo owner provedl: v paměti 3 825 → 729 programů, za 30 s zase 1 149.
+- (2026-12-31) T-34: místo svíčky světlo na proužku, všude stejně (DECISIONS 2026-12-31 (1)).
 - (2026-12-30) T-45 „ano“ → složka smazaná; T-46 „ano“ → postavené (DECISIONS 2026-12-30 (9)).
 - (2026-12-29) T-43 „ano“ (jen ke čtení, DECISIONS 2026-12-29 (5)); T-42 „vypada to dobre“; T-39 rub kamene, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3), (4)).
 

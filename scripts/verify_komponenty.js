@@ -33,14 +33,14 @@
 // glyf runy         .rune-svg  (runeSvg v runar-utils.js, §5)             kámen = tahaná runa, holá = popisek
 // ikona položky     .sp-ik     (_spText v runar-app.js)                    značka / kreslená ikona položky menu, 1,35 × text (2026-10-28)
 // návod z boku     .navod .navod-clona .navod-list .navod-hlava           panel, který vyjede zprava: „How a reading works“ a BEFORE WE BEGIN jako dvě
-//                   .navod-zalozky .navod-text .navod-strany .navod-ote    záložky, text po stránkách, hlas se svislou svíčkou (owner 2026-12-29);
+//                   .navod-zalozky .navod-text .navod-strany .navod-ote    záložky, text po stránkách, nad textem přehrávač (owner 2026-12-29);
 //                   .navod-rada                                           .navod-rada = řádek s nadpisem na formuláři, .navod-ote = stav na body
 // čekání na model   .whispers-loading-inner .whispers-loading-star        KAŽDÉ čekání na text od modelu: pulzující značka ᚱ (znackaSvg), nápis
 //                   .whispers-loading-label .reading-loading-motto        „THE STONES SPEAK IN SILENCE…“, heslo zrcadla (_loadingMotto); čtení i runa
 //                                                                         dne. Pravidlo E. (2026-11-16: runa dne dostala nápis v .note — hlášení 64005ae3)
-// přehrávač         .svp .svp-nota .svp-cas .svp-svicka .svp-svisla (.hraje)  JEDINÝ přehrávač hlasu (runar-svicka.js, owner 2026-10-29): nota ·
-//                   .svp-lesk .svp-vosk .svp-plamen .svp-jadro .svp-jiskra   čas · svíčka (= posuvník) · délka; .svp-svisla = svíčka v okraji
-//                   .svp-kour .svp-telo                                   papíru (bez času); části kresby svíčky; .hraje = nota se houpe
+// přehrávač         .svp .svp-rada .svp-cara .svp-stopa .svp-nota (.jede   JEDINÝ přehrávač hlasu (runar-svicka.js): světlo na zlatém proužku, čára =
+//                   .stoji .tvori .hotov .drzi) .hlas-nad                 posuvník (owner 2026-12-31); stavy: hraje, pauza, čeká na hlas, hlas dorazil,
+//                                                                         přilepená nahoře; .hlas-nad = obal nad textem, který sám nic nekreslí
 // runa jako téma    .runa-tema .tema-kamen .tema-jmeno .tema-nad .tema-vyklad   velký kámen, jméno pod ním: Kolekce, Life Rune, runa dne; staví
 //                                                                         runaTemaHtml() v runar-utils.js. U textu čtení a v deníku menší kámen (.runa-tema-m)
 // mřížka 25 run     .rune-grid .rb  /  .coll-grid .coll-cell             pět v řadě, bez rámečků; dlaždici staví runaDlazdiceHtml() (2026-12-27)
@@ -53,7 +53,6 @@
 // VLASTNÍ .j-two .j-one .j-alone .j-left .j-open — deník: seznam a otevřený záznam (telefon jedno místo druhého, od 1000 px vedle sebe; owner 2026-12-26 „ano, schvaluju nový deník podle modelu.“)
 // VLASTNÍ .j-bar .j-tab .j-volba .j-rozbal .j-zrus .j-pick — výběr v deníku: přepínač bez rámečku, pod ním ALL RUNES se šipkou a křížek vybraného; rozbalí dlaždice Kolekce a pilulky (2026-12-28)
 // VLASTNÍ .j-month — měsíc mezi linkami (2026-12-26)
-// VLASTNÍ .hlas-svisle .hlas-nota — text, který Rúnar říká, a v jeho pravém okraji nota a svislá svíčka: runa dne, Kolekce (2026-12-28)
 // VLASTNÍ .j-row .j-pic .j-txt .j-head .j-line .j-mine .j-empty .j-none — záznam v seznamu: kámen nebo tvar výkladu, jméno, datum, věta; prázdný deník (2026-12-26)
 // VLASTNÍ .j-top .j-name .j-runes .j-next — hlava otevřeného záznamu, řada kamenů výkladu, předchozí a další (2026-12-26)
 // VLASTNÍ .j-ghost .j-veil — stíny starších čtení pod závojem Rune Seekera (2026-12-26)

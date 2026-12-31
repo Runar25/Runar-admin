@@ -594,26 +594,25 @@ PRIPADY = [
  # ㊔ appka na telefonu (2026-10-22, CODE-read; ㊓ = anatomie promptu): tlačítko širší než telefon (dřív slepé: oříznutí v kartě + innerWidth po oddálení)
  ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'append', '', '\n#begin-btn{min-width:520px}\n'),
  ('chyti', 'verify_telefon.js', 'v2/runar-privacy.html', 'replace', 'color:var(--white);width:32%;line-height:1.7;}', 'color:var(--white);white-space:nowrap;}'),   # tabulka zásad přetéká na počítači (2026-12-24)
- # přehrávač-svíčka (CODE-tune 2026-10-29): prázdné místo vlevo (jako náhled 2) = nesouměrné mezery · posun po svíčce nehne zvukem
- ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', 'yb = yt + vy, x0 = 6, x1, L;', 'yb = yt + vy, x0 = 30, x1, L;'),
+ # přehrávač, světlo na proužku (CODE-tune 2026-12-31): posun nehne zvukem · posun v pauze · ťuknutí v klidu · po dohrání se nevrátí do klidu
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', '    S.p = nq; a.currentTime = Math.min(nq * dl, Math.max(0, dl - 0.05));', '    S.p = nq;'),
- ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    if (max > 0 && fs > 0) ct.style.width = dr.style.width =", "    if (false) ct.style.width = dr.style.width ="),   # čas bez pevné šířky posouvá svíčku
- # svislá svíčka po dohrání nezmizí (útok „nevytáhne se“ by neviděl nikdo: start zvuku ji ukáže celou kvůli zamčené obrazovce)
- ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "function () { S.zrusAnim = null; celaZnovu(); a.currentTime = 0; kresli(); });", "function () { S.zrusAnim = null; svg.style.opacity = ''; a.currentTime = 0; kresli(); });"),
+ ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    ztlaceno = S.stav === 'klid';", "    ztlaceno = false;"),
+ ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "  function naTah(e) { if (S.tah) posun(qZBodu(e)); }", "  function naTah(e) {}"),
+ ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "  function naKonec() { stav('klid'); a.currentTime = 0; }", "  function naKonec() {}"),
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', '  if (activeAppTab !== tab) svickaZtisVse();', '  if (false) svickaZtisVse();'),   # hlas mluví dál po přepnutí záložky
- ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', 'ztisOstatni(); rozmer(); zamcena();', 'ztisOstatni(); rozmer();'),   # zamčená obrazovka bez názvu a ovládání
+ ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', 'ztisOstatni(); zamcena();', 'ztisOstatni();'),   # zamčená obrazovka bez názvu a ovládání
  # runa na zamčené obrazovce (owner 2026-10-30 „6. ok“) · papír (owner 2026-10-30): ťuknutí vedle ho nestáhne · nota ho nerozvine
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    var obr = runa ? _svickaObrazRuny(runa,", "    var obr = false ? _svickaObrazRuny(runa,"),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', ' .navod-ote #br-btn{display:none;}', ''),   # hlášení zase přes šipku návodu
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.html', 'replace', ' id="navod-clona" onclick="navodZavri()"', ' id="navod-clona"'),   # ťuknutí vedle panel návodu nezavře
- ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "      if (S.stav !== 'roste' && S.stav !== 'zapaluje') return;", "      return;"),   # hlas začne mluvit až po odchodu
+ ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    ztis: function () { if (!a.paused) a.pause(); },", "    ztis: function () { if (a.currentTime) a.pause(); },"),   # hlas začne mluvit až po odchodu
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "  if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);", ""),   # po přepnutí záložky hlas mluví dál
- # čekání na hlas (owner 2026-10-30 „10. ok“): svíčka se při čekání netvoří
- ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    if (S.stav === 'tvori') { if (svisla) S.delka = 1 - tvorP(performance.now() - S.tv0); else S.p = tvorP(performance.now() - S.tv0); }", "    if (false) { if (svisla) S.delka = 1 - tvorP(performance.now() - S.tv0); else S.p = tvorP(performance.now() - S.tv0); }"),
+ # čekání na hlas: světlo nedýchá · po příchodu hlasu neblikne
+ ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', '.svp.tvori .svp-rada::after{opacity:.35;animation:svpDech 2.4s ease-in-out infinite;}', ''),
+ ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    box.classList.add('hotov');", ""),
  # hlas návodu „How a reading works“ (owner 2026-10-30): nahrávka bez hostitele v appce · návod změněný bez nové nahrávky
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "{ prefix: 'nav', host: 'guide-voice',", "{ prefix: 'nav', host: 'guide-voice-x',"),
  ('chyti', 'verify_telefon.js', 'v2/runar-reading.js', 'replace', 'style="display:inline-block;vertical-align:.28em;margin-right:0.45em"', 'style="display:inline-block;vertical-align:0;margin-right:0.45em"'),   # kadidlo zase níž než písmena (2026-10-31)
- ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', '.hlas-nota{position:absolute;right:8px;', '.hlas-nota{position:absolute;right:0px;'),   # nota mimo osu svíčky
  ('chyti', 'verify_telefon.js', 'v2/runar-config.js', 'replace', 'strany: [0, 12.82, 25.06, 44.92, 63.64]', 'strany: [0, 12.82, 60.06, 61.92, 63.64]'),   # hlas neotočí stránku, kde má
  ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '_histSrovnej(h || !!_oknoZpet());', '_histSrovnej(h);'),   # zpět v telefonu odejde ze čtení místo zavření panelu
  ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'if (q.d > l.offsetWidth * .32 ||', 'if (q.d > 20 ||'),   # panel zavře i drobné odsunutí
@@ -797,19 +796,22 @@ PRIPADY = [
  # 2026-12-30 (CODE-tune, T-46): tvar výkladu nahoře jen za hlasu, text po hlasu neuskočí, ťuknutí nesvítí ve skrytém čtení
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-bezi{position:sticky;', '.vt-lepi{position:sticky;'),
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reading.js', 'replace', "_vtBezi(!a.paused);", "_vtBezi(true);"),
+ ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reading.js', 'replace', '  if (a.paused && !a.currentTime) return;', ''),   # tvar výkladu po dohrání zůstane zmenšený
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', '(rodic ? rodic.scrollTop > 2 :', '(rodic ? true :'),   # podklad v návodu svítí i bez rolování
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reading.js', 'replace', 'window.scrollBy(0, l.offsetHeight - v0);', ''),
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-rune-popup.js', 'replace', 'function (s) { return s.getClientRects().length; }', 'function (s) { return true; }'),
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-utils.js', 'replace', 'p.hidden = !o;', ''),   # původ životní runy se neotevře
  # 2026-12-30: panel zavřený těsně po obnovení krokem zpět zrušil načtení nové verze (nactiZnovu)
  ('chyti', 'verify_neztratit.js', 'v2/runar-pohyb.js', 'replace', '  if (_hist.uklid || _hist.odchod) return;', '  if (_hist.uklid) return;'),
- # 2026-12-30 (DECISIONS 2026-12-30 (11)): svíčka nikdy nesahá pod text
- ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'padding-right:50px;min-height:44px;}', 'padding-right:50px;min-height:280px;}'),   # pevná výška krabičky
- ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '#rod-cteni .tree-reading-text:last-child{padding-bottom:0;}', ''),   # mezera pod odstavcem natáhne svíčku pod poslední řádek
- ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'height:var(--svicka,min(230px,calc(100% - 46px)))', 'height:230px'),   # pevná výška svíčky
- ('chyti', 'verify_svicka.js', 'v2/runar-app.js', 'replace', "  k.style.setProperty('--svicka', Math.max(0, Math.min(230, min - 46)) + 'px');", ''),   # svíčka návodu s každou stránkou jiná
+ # 2026-12-31: čára nad textem, na jeho ose, a za hlasu na očích
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'max-width:100%;height:50px;margin:0 auto;}', 'max-width:100%;height:50px;}'),   # mimo osu textu
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'height:50px;margin:0 0 8px;color:var(--gold)', 'height:50px;margin:0 0 -20px;color:var(--gold)'),   # přes text
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.svp.jede{position:sticky;', '.svp.jede{'),   # nahoře se neudrží
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.audio-player:has(.jede),.jcard-audio-player:has(.jede){position:sticky;', '.audio-player:has(.jede){'),   # dole se neudrží
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', "    if (!S.tah && delka()) { S.p = Math.min(1, a.currentTime / delka()); kresli(); }", ""),   # světlo stojí
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.svp.jede .svp-nota{left:18px;}', ''),   # nota zůstane uprostřed čáry
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', '  if (_rodText.den !== _rodDnes()) return;', ''),   # jazyk po půlnoci spotřebuje dnešní tah
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', '  if (_rodText.den === _rodDnes()) _rodZnam(true);', '  _rodZnam(true);'),   # odpověď po půlnoci = dnes taženo
- ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', 'SH = Math.max(STOP + 66, 34 * r.height / r.width);', 'SH = 34 * r.height / r.width;'),   # přetečení u velmi krátkého textu
  # 2026-12-30 (DECISIONS 2026-12-30 (10)): co člověk zadal, mu zůstane a selhání se řekne
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  if (_datumUlozeno) return true;', '  return true;'),   # datum se neuloží před textem
  ('chyti', 'verify_neztratit.js', 'v2/runar-tree.js', 'replace', '  var rune = _lifeRuneHotova() || (hasDob', '  var rune = (hasDob'),   # účet s textem bez data

@@ -10,7 +10,7 @@
   --bg:#0a0c12; --card:#12161f; --card2:#171b26;
   --border:#2E4A70; --border2:#3a5a85;
   --gold:#FFBF00; --gold2:rgba(255,191,0,0.12); --gold-dim:#b38a00;
-  --flame-core:#fff3c4;   /* 2026-10-29: jádro plamene svíčky přehrávače (runar-svicka.js) */
+  --flame-core:#fff3c4;   /* jádro světla přehrávače (runar-svicka.js) */
   --kour:#cfc8b8;         /* 2026-10-30: kouř kadidla u BEFORE WE BEGIN — teplá šedá, světlejší než --muted (to je modré) */
   --gold-soft:#D6A85C;   /* 2026-10-20: zlatá kreseb run (RUNE_SVGS) a textu k nim — do té doby natvrdo #D6A85C (CODE-read, jednotný vzhled) */
   --white:#F2F5F7; --muted:#8ba5c0; --dim:#3a4a60;
@@ -206,7 +206,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
 #rod-push{display:flex;flex-direction:column;align-items:flex-start;gap:8px;}   /* upozornění na runu dne v menu (2026-11-18, db02d0e0) */
 #rod-push:empty{display:none;}
 #rod-push .note{margin:0;}
-/* záložka runy dne (2026-11-18, d9df437e): svislá svíčka v pravém okraji textu jako v papíru */
+/* záložka runy dne (2026-11-18, d9df437e) */
 #apane-runeday .tree-life-rune-section{max-width:560px;margin:0 auto;}
 #rod-pane-btn{max-width:420px;margin:0 auto;display:block;}
 #rod-random,#btn-random{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2;
@@ -220,11 +220,7 @@ body:has(#side-panel.open) #br-btn{display:none;}
 #rod-err{text-align:center;margin-top:14px;}
 #rod-result{text-align:center;}
 #rod-cteni{margin:8px 0 20px;}
-#rod-cteni .tree-reading-text:last-child{padding-bottom:0;}   /* mezera pod posledním odstavcem je vně krabičky, jinak o ni svíčka přesahuje poslední řádek (2026-12-30) */
-/* text, který Rúnar říká, a v pravém okraji nota se svislou svíčkou: runa dne a Kolekce (svickaSvisleHtml v runar-svicka.js) */
-/* Svíčka nikdy nesahá pod text (owner 2026-12-30: „text muze pretekat svicku ale ne obracene“): výšku krabičky dává jen text, ne pevných 280 px. */
-.hlas-svisle{position:relative;} .hlas-svisle[data-voice]{padding-right:50px;min-height:44px;}
-.hlas-nota{position:absolute;right:8px;top:0;width:34px;height:40px;display:flex;align-items:center;justify-content:center;}
+#rod-cteni .tree-reading-text:last-child{padding-bottom:0;}   /* mezera pod posledním odstavcem je vně krabičky (margin výš) */
 @media(max-width:768px){
   .rod{margin:0 auto 16px;}
 }
@@ -609,9 +605,6 @@ button.card-lbl:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
 .navod-strany button{width:44px;height:44px;background:none;border:0;color:var(--gold);font-size:22px;cursor:pointer;} .navod-strany button:disabled{opacity:.25;cursor:default;}
 .navod button:focus-visible{outline:1px solid var(--gold);outline-offset:-4px;}
 @media (prefers-reduced-motion:reduce){.navod .guide p{animation:none;}}
-/* svislá svíčka v pravém okraji textu (runar-svicka.js, .svp-svisla) */
-.svp-svisla{position:absolute;right:8px;top:44px;width:34px;height:var(--svicka,min(230px,calc(100% - 46px)));overflow:visible;   /* výška jako v náhledu (230 px), u krátkého textu menší; SVG se mezi top/bottom nenatáhne; --svicka = návod po stránkách (_navodSvicka) */
-  cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;}
 /* Kadidlo před BEFORE WE BEGIN (owner 2026-10-30: K1 „tyčinka šikmo v misce… bez těch čárek nad tyčkou“; kouř z náhledu „výborně“):
    v klidu jen miska a tyčinka; jednou za načtení appky, když nadpis dojede na obrazovku, tyčinka chytne žár a ~4 s z ní stoupá měkký kouř —
    délka roste rovnoměrně 3 s (pathLength=100), pořád vychází z konce tyčinky a vítr ho jen postupně víc ohýbá doprava přes první písmena. */
@@ -628,7 +621,6 @@ button.card-lbl:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
 @keyframes kadO2{0%,22%{opacity:0;}48%{opacity:.28;}75%{opacity:.22;}92%,100%{opacity:0;}}
 @keyframes kadO3{0%,48%{opacity:0;}72%{opacity:.28;}88%{opacity:.2;}100%{opacity:0;}}
 @media (prefers-reduced-motion:reduce){.kad-hori .kad-dym,.kad-hori .kad-zhava{animation:none;}}
-@keyframes notaHoupe{0%,100%{transform:rotate(-7deg) translateY(0);}50%{transform:rotate(7deg) translateY(-1.5px);}}
 .flbl{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--gold);display:block;margin:16px 0 6px;}
 .flbl:first-child{margin-top:0;}
 /* 2026-09-24: „THE SITUATION“ je první dítě #q-section → pravidlo výš mu vzalo horní mezeru a lepilo se
@@ -861,30 +853,34 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .audio-player{display:none;margin-top:14px;background:transparent;border:1px solid rgba(255,191,0,0.3);border-radius:0;padding:16px 18px;}
 .audio-player.visible{display:block;}
 .audio-player-lbl{font-family:'Cinzel',serif;letter-spacing:3px;color:var(--gold);margin-bottom:12px;opacity:0.9;}
-/* ── PŘEHRÁVAČ = SVÍČKA — jediný v appce (hlas čtení, Kolekce, deník, rituál); staví ho runar-svicka.js (owner 2026-10-29) ──
-   Owner: „zbytečně velké mezery mezi play, časovou osou… pruh stopy je tím asymetricky menší“ (dřív 20 / 36 / 21 px na 375 px).
-   Teď stejné viditelné mezery: nota má plochu pro prst 2,6em, ale glyf (1,9em) sedí na okraji řádku a u času — záporný okraj
-   o vnitřní odsazení glyfu (0,35em); časy jen na šířku textu; svíčka kreslí přes celou svou šířku (viewBox podle velikosti). */
-.svp{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-size:0.72em;letter-spacing:1px;color:var(--gold-soft);}
-.svp-nota{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.6em;height:2.6em;margin:0 -0.35em;padding:0;border:0;
-  background:none;color:var(--gold);font-size:1em;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-.svp-nota svg{width:1.9em;height:1.9em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 80%;}
-.svp-nota.hraje svg{animation:notaHoupe 1.4s ease-in-out infinite;filter:drop-shadow(0 0 2.5px rgba(255,191,0,0.55));}
-.svp-nota:focus-visible,.svp-svicka:focus-visible,.svp-svisla:focus-visible{outline:1px solid var(--gold);outline-offset:2px;}
-.svp-cas{flex:none;line-height:1;text-align:center;font-variant-numeric:tabular-nums;}   /* šířku (nejširší číslice) dává runar-svicka.js */
-.svp-svicka{flex:1;min-width:0;height:2.6em;overflow:visible;display:block;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;}
-.svp-svicka path,.svp-svisla path{fill:none;stroke:var(--gold-soft);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;}
-.svp-svicka .svp-lesk,.svp-svisla .svp-lesk{stroke-width:1;opacity:0.35;}
-.svp-svicka .svp-vosk{opacity:0.8;}
-.svp-svisla .svp-telo,.svp-svisla .svp-vosk{fill:var(--card);}   /* svislá: vosk a tělo zakryjí, co je za nimi (kaluž, podložku) */
-.svp-svisla .svp-vosk{stroke-width:1.2;}
-.svp-svicka .svp-plamen,.svp-svisla .svp-plamen{fill:var(--gold);stroke:none;filter:drop-shadow(0 0 4px rgba(255,191,0,0.75));transform-box:fill-box;transform-origin:50% 100%;
-  animation:svpMihot 0.9s ease-in-out infinite alternate;}
-.svp-svicka .svp-jadro,.svp-svisla .svp-jadro{fill:var(--flame-core);stroke:none;opacity:0.9;}
-@keyframes svpMihot{0%{transform:scale(1,1) rotate(-3deg);}50%{transform:scale(0.92,1.08) rotate(2deg);}100%{transform:scale(1.04,0.95) rotate(-1deg);}}
-.svp-svicka .svp-jiskra,.svp-svisla .svp-jiskra{fill:var(--gold);stroke:none;filter:drop-shadow(0 0 6px rgba(255,191,0,0.95));}
-.svp-svicka .svp-kour,.svp-svisla .svp-kour{stroke:var(--muted);stroke-width:1;opacity:0;}
-@media (prefers-reduced-motion:reduce){.svp-svicka .svp-plamen,.svp-svisla .svp-plamen,.svp-nota.hraje svg{animation:none;}}
+/* ── PŘEHRÁVAČ = SVĚTLO NA ZLATÉM PROUŽKU — jediný v appce; staví ho runar-svicka.js (owner 2026-12-31, náhled .hs v
+   docs/nahledy/2026-12-28-prostredi-v4/stranky.py). Čára = .coll-detail-sep. V klidu nota uprostřed, za hlasu (.jede) vlevo a po stopě jde světlo;
+   za ním zůstává rozsvícená. --p (0–1) nastavuje skript podle zvuku. */
+.svp{position:relative;height:50px;margin:0 0 8px;color:var(--gold);text-align:left;}
+.svp-rada{position:relative;width:264px;max-width:100%;height:50px;margin:0 auto;}
+.svp-cara{position:absolute;inset:0;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;}
+.svp-cara::before,.svp-stopa{position:absolute;top:27px;height:1px;transition:opacity .4s;}
+.svp-cara::before{content:'';left:0;right:0;background:linear-gradient(to right,transparent,rgba(255,191,0,.75) 42%,transparent 42.1%,transparent 57.9%,rgba(255,191,0,.75) 58%,transparent);}
+.svp-stopa{left:44px;right:8px;opacity:0;background:rgba(255,191,0,.24);}
+.svp-stopa::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(255,191,0,.3),rgba(255,191,0,.95));transform-origin:0 50%;transform:scaleX(var(--p,0));}
+.svp-stopa::after,.svp-rada::after{content:'';position:absolute;width:60px;height:19px;background:radial-gradient(closest-side,var(--flame-core),rgba(255,191,0,.4) 35%,transparent);pointer-events:none;}
+.svp-stopa::after{left:calc(var(--p,0)*100% - 30px);top:-9px;}
+.svp-nota{position:absolute;left:50%;top:5px;width:44px;height:44px;margin-left:-22px;padding:9px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:left .6s cubic-bezier(.3,0,.15,1);}
+.svp-nota svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.svp-nota:focus-visible,.svp-cara:focus-visible{outline:1px solid var(--gold);outline-offset:-2px;}
+.svp.jede .svp-nota{left:18px;} .svp.jede .svp-cara::before{opacity:0;} .svp.jede .svp-stopa{opacity:1;}
+.svp.stoji .svp-stopa::after{opacity:.55;}
+/* čekání na hlas: světlo pod notou dýchá, po příchodu dvakrát blikne */
+.svp-rada::after{left:50%;top:9px;width:96px;height:36px;margin-left:-48px;opacity:0;}
+.svp.tvori .svp-rada::after{opacity:.35;animation:svpDech 2.4s ease-in-out infinite;} .svp.hotov .svp-rada::after{animation:svpDech .8s ease-in-out 2;}
+@keyframes svpDech{0%,100%{opacity:.08;}50%{opacity:.6;}}
+/* dokud hlas hraje, zůstává čára na očích: nad textem přilepená nahoře, pod textem (čtení, deník) dole */
+.hlas-nad{display:contents;}
+.svp.jede{position:sticky;top:var(--pod-listou,76px);z-index:5;} .navod-text .svp.jede{top:0;}
+.svp.drzi::before{content:'';position:absolute;inset:-8px 0 -6px;z-index:-1;background:linear-gradient(var(--bg) 85%,transparent);pointer-events:none;}
+.audio-player .svp,.jcard-audio-player .svp{position:relative;top:auto;margin-bottom:0;}
+.audio-player:has(.jede),.jcard-audio-player:has(.jede){position:sticky;bottom:env(safe-area-inset-bottom);z-index:5;background:var(--bg);}
+@media (prefers-reduced-motion:reduce){.svp *,.svp *::before{transition:none!important;} .svp-rada::after{animation:none!important;}}
 /* Ovládání přehrávání růstu stromu (runar-tree.js): šipky .cap-btn a posuvník .cap-seek v řádku .cap — do 2026-10-29 i přehrávač hlasu. */
 .cap{display:flex;align-items:center;gap:12px;}
 /* 2026-10-11 pevná šířka: ▶ a ⏸ jsou různě široké, pruh přehrávání při přepnutí poskakoval (owner). */

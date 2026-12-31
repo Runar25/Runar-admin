@@ -370,11 +370,11 @@ async function syncFreeBalance(userId) {
 
 // ─── PŘEHRÁVAČ — JEDINÝ v appce (hlas čtení, kolekce, deník, rituál) ─────────────
 // 2026-10-10 (KUKY: „přehrávač je na více místech. Měl by se používat jen jeden typ.“): jeden tvar i jeden kód; hlas čtení má prefix 'cap'.
-// 2026-10-29 (owner, hlášení 9c7d57f1 + 63278a3a): přehrávač je svíčka — kód v runar-svicka.js; tady jen jména, která volají čtení,
+// 2026-10-29 (owner, hlášení 9c7d57f1 + 63278a3a): přehrávač má vlastní soubor runar-svicka.js; tady jen jména, která volají čtení,
 // Kolekce a deník (▶/⏸ a pruh .cap-seek do té doby; .cap-seek a .cap-btn dál nese přehrávání růstu stromu).
 // preload="metadata" (2026-10-10, KUKY: „není vidět, jak dlouhá je stopa hlasu“): délka se načte hned, celý zvuk se nestahuje.
 function _makeCapPlayer(prefix, src, autoplay) { return svickaHtml(prefix, src, { autoplay: autoplay }); }
-function _capWire(prefix) { svickaNapoj(prefix); }   // autoplay deníku spustí <audio autoplay>, svíčka se zapálí na jeho play
+function _capWire(prefix) { svickaNapoj(prefix); }   // autoplay deníku spustí <audio autoplay>, světlo se rozejde na jeho play
 function _capStop(p) { svickaStop(p); }
 
 // ─── LANGUAGE ────────────────────────────────────────────
@@ -1187,7 +1187,7 @@ function updateUIText() {
   setText('img-pin-lbl', t('img_pin_lbl'));     // staticky popisek volby obrazu (jen admin ji vidi, 2026-10-06)
   var _ipBox = document.getElementById('img-pin'); if (_ipBox) _ipBox.title = t('img_pin_title');
   _paintGuide();   // návod a rituál v panelu z boku — statický text (§14)
-  svickaPopisky();   // aria popisky přehrávačů (nota, svíčka) v jazyce appky — statický překlad
+  svickaPopisky();   // aria popisky přehrávačů (nota, čára) v jazyce appky — statický překlad
   _hlasyTextu();     // nahrávky rituálu a návodu v jazyce appky (staví se jen při změně jazyka)
   setText('audio-player-lbl', t('voice_player_lbl'));
   setText('ask-lbl', t('ask_lbl'));
@@ -1683,7 +1683,7 @@ function _navodPoPrvnimPrihlaseni() {
   if (activeAppTab === 'reading') _pokynyVeCteni();   // jinak až člověk na čtení přijde (2026-12-26)
 }
 // Hlas rituálu (owner 2026-10-28: ♪ za „+“, přehrát může každý i návštěvník; nahrávka = varianta F, RUNAR_RITUAL_HLAS v configu).
-// 2026-10-29 (owner: „svíčka pro rituál bude kratší… stejně vysoká jako text“): týž přehrávač jako čtení (runar-svicka.js), malý, bez času.
+// Týž přehrávač jako čtení (runar-svicka.js), nad textem.
 // Nahrávka = jazyk, ve kterém appka OPRAVDU běží (`lang`), a staví se jen při jeho změně — volá ji updateUIText, kterým projde každá změna
 // jazyka (uložená volba při startu, profil po přihlášení, přepínač, potvrzené okno „Speak again in …?“). Do 2026-10-29 večer ji stavěl
 // setLang z NOVÉHO jazyka hned na začátku a start appky z výchozího IS před načtením uložené volby → appka v EN, rituál islandsky
@@ -1700,7 +1700,7 @@ function _hlasyTextu() {
     if (_SVICKY[x.prefix]) svickaStop(x.prefix);
     var h = H[lang] || H.en;
     host.setAttribute('data-lang', lang);
-    host.innerHTML = svickaHtml(x.prefix, h.src, { svisla: true }); svickaNapoj(x.prefix);   // kresba = <svg id="<prefix>-sv"> v panelu návodu (HTML)
+    host.innerHTML = svickaHtml(x.prefix, h.src); svickaNapoj(x.prefix);
     svickaNazev(x.prefix, function () { var e = document.getElementById(x.nadpis); return e ? e.textContent.trim() : ''; });
   });
 }
@@ -1730,23 +1730,7 @@ function _navodKresli() {
   var a = document.getElementById('navod-pred'), b = document.getElementById('navod-dal');
   a.disabled = _navod.str === 0; b.disabled = _navod.str === n - 1;
   a.setAttribute('aria-label', t('navod_pred')); b.setAttribute('aria-label', t('navod_dal'));
-  _navodSvicka();
 }
-// Svíčka návodu má na všech stránkách výšku podle té nejkratší (owner 2026-12-30: svíčka nesmí pod text): hlas stránky otáčí sám a hořící
-// svíčka by jinak s každou z nich měnila velikost. Měří se jednou pro jazyk, šířku a velikost písma.
-var _navodSvKlic = '';
-function _navodSvicka() {
-  var b = document.getElementById('read-guide'), k = b.parentNode, vet = t('guide_lines') || [];
-  if (!b.getClientRects().length) return;
-  var klic = [lang, k.clientWidth, getComputedStyle(b).fontSize, getComputedStyle(b).lineHeight].join('|');
-  if (klic === _navodSvKlic) return;
-  var min = Infinity;
-  for (var i = 0; i < _navodStran(); i++) { _navodText('read-guide', vet.slice(i * NAVOD_VET, (i + 1) * NAVOD_VET)); min = Math.min(min, k.offsetHeight); }
-  _navodText('read-guide', vet.slice(_navod.str * NAVOD_VET, (_navod.str + 1) * NAVOD_VET));
-  k.style.setProperty('--svicka', Math.max(0, Math.min(230, min - 46)) + 'px');
-  _navodSvKlic = klic;
-}
-window.addEventListener('resize', function () { if (navodOtevreny()) _navodSvicka(); });
 function navodStrana(o) { _navod.str += o; _navodKresli(); document.getElementById('navod-guide').scrollTop = 0; }
 function navodZalozka(k) {
   if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);
@@ -1763,7 +1747,7 @@ function navodOtevri(k) {
   if (!n.hidden) { navodZalozka(k); return; }
   _navod.zal = k; _navod.str = 0; _navod.hlasStr = -1; _navod.odkud = document.activeElement;
   _navodKresli();
-  n.hidden = false; _navod.bezi = true; _navodSvicka();
+  n.hidden = false; _navod.bezi = true;
   document.body.classList.add('navod-ote');
   hloubkaSrovnej();   // zpět v telefonu panel zavře (krok v historii)
   document.getElementById('navod-zavrit').focus({ preventScroll: true });
@@ -1806,7 +1790,7 @@ function _navodNapoj() {
     }
   });
   l.addEventListener('pointerdown', function (e) {
-    p = _navod.bezi || e.target.closest('.svp-svisla') ? null : { x: e.clientX, y: e.clientY, t: performance.now(), d: 0, id: e.pointerId, jede: false };
+    p = _navod.bezi || e.target.closest('.svp') ? null : { x: e.clientX, y: e.clientY, t: performance.now(), d: 0, id: e.pointerId, jede: false };
   });
   l.addEventListener('pointermove', function (e) {
     if (!p || e.pointerId !== p.id) return;
@@ -1833,7 +1817,7 @@ function loadCollAudio(l) {
   document.getElementById('cd-voice-btn').style.display = je ? '' : 'none';
   document.getElementById('cd-audio-text').textContent = '';
   document.getElementById('cd-listen').removeAttribute('data-voice');
-  if (_SVICKY.coll) svickaStop('coll');   // zapalující se svíčka by po přepsání pustila hlas bez ovládání (2026-12-30)
+  if (_SVICKY.coll) svickaStop('coll');   // rozehrávající se hlas by po přepsání mluvil bez ovládání (2026-12-30)
   document.getElementById('cd-audio-player').innerHTML = je || !_collNacteno ? '' : `<div class="coll-no-audio">${t('coll_no_audio')}</div>`;   // §10, 2026-09-23
 }
 function poslechKolekce() {
@@ -1843,9 +1827,8 @@ function poslechKolekce() {
   document.getElementById('cd-voice-btn').style.display = 'none';
   document.getElementById('cd-audio-text').textContent = pick.text || '';
   if (!pick.audio_url) { playerEl.innerHTML = `<div class="coll-no-audio">${t('coll_audio_missing')}</div>`; return; }   // §10, 2026-09-23
-  // svislá svíčka vpravo od mluveného textu, jako u runy dne a na papíru (owner 2026-12-28: „uděláme stejně svisle“)
   document.getElementById('cd-listen').setAttribute('data-voice', '1');
-  playerEl.innerHTML = svickaSvisleHtml('coll', pick.audio_url);
+  playerEl.innerHTML = svickaHtml('coll', pick.audio_url);
   svickaNapoj('coll'); svickaNazev('coll', rnSplit(activeCollRune).name, activeCollRune);
   svickaPrepni('coll');
 }

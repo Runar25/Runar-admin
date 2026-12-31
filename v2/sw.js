@@ -1,4 +1,4 @@
-// Rúnar Service Worker — v1041
+// Rúnar Service Worker — v1042
 // Appka = jeden celek: stránky i JS/CSS/písma ze seznamu JS_SHELL jdou z cache TÉTO verze (2026-12-29). Ostatní HTML (shrine) ze sítě.
 // Do té doby šlo HTML ze sítě a JS z cache: první otevření po nové verzi (vychází denně) jelo na novém HTML se starým JS, a protože
 // výměna verze starou cache i s HTML smazala, appka se pak bez signálu neotevřela vůbec. Novou verzi stáhne worker na pozadí, appka ji
@@ -7,7 +7,7 @@
 
 // Text upozornění na runu dne píše appka (runar-runa-dne.js) do vlastní cache — activate ji nesmí smazat s ostatními (2026-11-18).
 const NOTIF = 'runar-notif';
-const CACHE = 'runar-v1041';
+const CACHE = 'runar-v1042';
 // Cesty relativní k sw.js (2026-12-22): tytéž soubory běží na runar25.github.io/Runar-admin/v2/ i na app.therunekeeper.com.
 const JS_SHELL = [
   './runar-reader.html',
@@ -17,7 +17,7 @@ const JS_SHELL = [
   './runar-utils.js',
   // 2026-10-10: supabase-js u nás (dřív cdn.jsdelivr.net, SW externí nechytal) — bez precache by offline appka nenaběhla.
   './vendor/supabase.min.js',
-  './runar-svicka.js',   // 2026-10-29: přehrávač-svíčka (čtení, Kolekce, deník, rituál)
+  './runar-svicka.js',   // přehrávač hlasu (čtení, runa dne, Kolekce, deník, návod)
   './runar-journal.js',
   './runar-tree.js',
   './runar-auth.js',

@@ -9,8 +9,8 @@
 // tlačítko nesahá přes levý / pravý okraj — kromě prvků uvnitř kontejneru, který posouvání do strany dovoluje (overflow-x auto/scroll; oříznutí hidden/clip je vada).
 // Prvek celý mimo obrazovku (zavřené boční menu čeká za pravým okrajem) se nepočítá — vada je přečuhování přes okraj.
 // Neumí: překryv dvou prvků přes sebe, velikost písma, výšku (posouvání dolů je v pořádku).
-// Přehrávač-svíčka (2026-10-29): stejné viditelné mezery nota → čas → svíčka → délka, svíčka přes většinu řádku, posun po svíčce
-// (události ukazatele) přesune zvuk i svíčku tam a zpět a vosk za místem zmizí; malá svíčka rituálu se v IS vejde vedle nadpisu.
+// Přehrávač (světlo na proužku, 2026-12-31): čekání na hlas dýchá, ťuknutí v klidu pustí hlas od začátku, posun po čáře (události ukazatele)
+// přesune zvuk i světlo; návod z boku se s hlasem otáčí a po dohrání se přehrávač vrátí do klidu.
 //   node scripts/verify_telefon.js
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), cp = require('child_process');
@@ -150,44 +150,36 @@ const MERENI = `(() => {
       if (!r || !new RegExp('navod_' + jaz + '\\.mp3').test(r.nav || '')) vady.push('návod po startu s uloženým jazykem ' + jaz + ': ' + JSON.stringify(r));
     }
     await nacti();
-    // 2026-10-29 (owner: „přehrávač na mobilu má zbytečně velké mezery mezi play, časovou osou… pruh stopy je tím asymetricky menší“;
-    // „když posunu na nějaké místo svíčky, tak by se tam měl vrátit i přehrávač“): přehrávač-svíčka (runar-svicka.js) na telefonu.
-    // Mezery = od konce viditelné věci k začátku další (glyf noty, text času, kresba svíčky); dřív pruh .cap-seek 20 / 36 / 21 px.
+    // Přehrávač (runar-svicka.js) na telefonu: čekání na hlas, posun po čáře („když posunu na nějaké místo…, tak by se tam měl vrátit i
+    // přehrávač“, owner 2026-10-29), zamčená obrazovka, záložky, panel návodu. Osu a místo u textu hlídá verify_svicka.js.
     const PREHRAVAC = `(async function(vnut){ var v = [], sl = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
       showAppTab('reading'); document.getElementById('reader-output').style.display = 'block';
       var ap = document.getElementById('audio-player'); ap.classList.add('visible');
-      // čekání na hlas (owner 2026-10-30 „10. ok“): svíčka se tvoří, sama se nedotvoří, bez vosku; po příchodu zvuku se dotvoří
-      _capStop('cap'); svickaTvor('cap'); await sl(1500); var t1 = _SVICKY.cap._stav(); await sl(1500); var t2 = _SVICKY.cap._stav();
-      if (t1.stav !== 'tvori' || !(t1.p < 0.95 && t2.p < t1.p && t2.p > 0.3)) v.push('svíčka při čekání na hlas se netvoří (' + t1.stav + ' ' + t1.p.toFixed(2) + ' → ' + t2.p.toFixed(2) + ')');
-      if (t2.vosk) v.push('svíčka při čekání na hlas má vosk (' + t2.vosk + ' rampouchů)');
-      var a = document.getElementById('cap-a'); a.muted = true; a.src = 'audio/ritual_en.mp3'; svickaHotovo('cap');
+      // čekání na hlas (owner 2026-10-29 „mělo by jít vidět, že se něco děje“): světlo u noty dýchá, po příchodu zvuku blikne a čeká na ťuknutí
+      var cap = document.getElementById('cap-svp'), dech = function () { return +getComputedStyle(cap.firstElementChild, '::after').opacity; }, a = document.getElementById('cap-a');
+      _capStop('cap'); if (dech() > 0.02) v.push('světlo u noty svítí i v klidu'); svickaTvor('cap'); if (vnut) cap.classList.remove('tvori');
+      var nej = 0, nejm = 1; for (var k0 = 0; k0 < 26; k0++) { await sl(100); nej = Math.max(nej, dech()); nejm = Math.min(nejm, dech()); }
+      if (nej < 0.4 || nej - nejm < 0.3) v.push('při čekání na hlas světlo nedýchá (' + nejm.toFixed(2) + '–' + nej.toFixed(2) + ')');
+      if (vnut) return v;
+      a.muted = true; a.src = 'audio/ritual_en.mp3'; svickaHotovo('cap');
       for (var k = 0; k < 50 && !(isFinite(a.duration) && a.duration > 0); k++) await sl(100);
-      await sl(2200); var t3 = _SVICKY.cap._stav();
-      if (t3.stav !== 'klid' || t3.p > 0.001) v.push('svíčka se po příchodu hlasu nedotvořila (' + t3.stav + ' ' + t3.p.toFixed(2) + ')');
+      if (!cap.classList.contains('hotov')) v.push('po příchodu hlasu světlo neblikne');
+      await sl(2000); if (_SVICKY.cap._stav().stav !== 'klid' || dech() > 0.02 || !a.paused) v.push('po příchodu hlasu se přehrávač nevrátil do klidu');
       if (!(isFinite(a.duration) && a.duration > 0)) return ['zvuk se nenačetl (délka ' + a.duration + ')'];
-      var sv = document.getElementById('cap-sv'); if (vnut) sv.style.marginLeft = '26px'; await sl(150);
-      var txt = function(e){ var r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
-      var kr = function(s){ var l = 1e9, p = -1e9; s.querySelectorAll('path').forEach(function(x){ if (!x.getAttribute('d') || x.closest('[opacity="0"]') || getComputedStyle(x).opacity === '0') return;
-        var b = x.getBoundingClientRect(); if (b.width || b.height) { l = Math.min(l, b.left); p = Math.max(p, b.right); } }); return { left: l, right: p }; };
-      var ng = document.querySelector('#cap-pb svg').getBoundingClientRect(), c1 = txt(document.getElementById('cap-ct')), k1 = kr(sv), c2 = txt(document.getElementById('cap-dr'));
-      var m = [c1.left - ng.right, k1.left - c1.right, c2.left - k1.right].map(Math.round), cs = getComputedStyle(ap);
-      var vnitr = ap.getBoundingClientRect().width - 2 * (parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth)), podil = (k1.right - k1.left) / vnitr;
-      if (Math.max.apply(null, m) - Math.min.apply(null, m) > 3 || Math.min.apply(null, m) < 6 || Math.max.apply(null, m) > 16)
-        v.push('mezery nota → čas · čas → svíčka · svíčka → délka ' + m.join(' · ') + ' px (mají být stejné ±3 px a 6–16 px)');
-      if (podil < 0.55) v.push('svíčka zabírá jen ' + Math.round(podil * 100) + ' % řádku');
-      if (vnut) { sv.style.marginLeft = ''; return v; }
-      var bod = function(q){ var r = sv.getBoundingClientRect(), st = _SVICKY.cap._stav(); return r.left + (st.x0 + (st.x1 - st.x0) * q) * r.width / st.W; };
-      var tah = function(q, typ){ sv.dispatchEvent(new PointerEvent(typ, { clientX: bod(q), clientY: sv.getBoundingClientRect().top + 10, pointerId: 1, bubbles: true })); };
-      var poloha = function(){ var b = function(id){ return Math.round(document.getElementById(id).getBoundingClientRect().left * 10) / 10; };
-        return [b('cap-ct'), b('cap-sv'), b('cap-dr'), document.getElementById('cap-ct').textContent]; }, p0 = poloha();
-      tah(0.7, 'pointerdown'); tah(0.7, 'pointerup'); await sl(150); var s1 = _SVICKY.cap._stav(), q1 = a.currentTime / a.duration, p1 = poloha();
-      // owner 2026-10-29: „čas stopy stále posouvá i sfouknutí a svíčku“ — jiné číslice nesmí pohnout svíčkou ani časem vpravo
-      if (p0[3] === p1[3]) v.push('posun nezměnil čas (' + p0[3] + ') — pohyb se nedá ověřit');
-      else if (Math.abs(p0[1] - p1[1]) > 0.5 || Math.abs(p0[2] - p1[2]) > 0.5) v.push('čas ' + p0[3] + ' → ' + p1[3] + ' posunul svíčku o ' + (p1[1] - p0[1]).toFixed(1) + ' px a délku o ' + (p1[2] - p0[2]).toFixed(1) + ' px');
-      tah(0.2, 'pointerdown'); tah(0.2, 'pointerup'); await sl(150); var s2 = _SVICKY.cap._stav(), q2 = a.currentTime / a.duration;
-      if (Math.abs(q1 - 0.7) > 0.03 || Math.abs(s1.p - 0.7) > 0.03) v.push('posun na 70 %: zvuk ' + q1.toFixed(2) + ', svíčka ' + s1.p.toFixed(2));
-      if (Math.abs(q2 - 0.2) > 0.03 || Math.abs(s2.p - 0.2) > 0.03) v.push('posun zpět na 20 %: zvuk ' + q2.toFixed(2) + ', svíčka ' + s2.p.toFixed(2));
-      if (!(s1.vosk > s2.vosk)) v.push('vosk za místem po posunu zpět nezmizel (' + s1.vosk + ' → ' + s2.vosk + ' rampouchů)');
+      // v klidu stojí nota uprostřed čáry: ťuknutí kamkoli na čáru pustí hlas od začátku, za hlasu přesune místo
+      var sv = document.getElementById('cap-sv'), stopa = sv.firstElementChild;
+      var bod = function(q){ var r = stopa.getBoundingClientRect(); return r.left + r.width * q; };
+      var tah = function(q, typ){ sv.dispatchEvent(new PointerEvent(typ, { clientX: bod(q), clientY: sv.getBoundingClientRect().top + 27, pointerId: 1, bubbles: true })); };
+      var svetlo = function(){ return parseFloat(getComputedStyle(stopa).getPropertyValue('--p')); };
+      tah(0.8, 'pointerdown'); tah(0.8, 'pointerup'); sv.click(); await sl(500);
+      if (a.paused || a.currentTime > 2) v.push('ťuknutí na čáru v klidu nepustilo hlas od začátku (' + a.currentTime.toFixed(1) + ' s)');
+      a.pause(); await sl(150); var cas0 = sv.getAttribute('aria-valuetext');
+      tah(0.7, 'pointerdown'); tah(0.7, 'pointerup'); sv.click(); await sl(200); var s1 = svetlo(), q1 = a.currentTime / a.duration;
+      if (!a.paused) v.push('posun v pauze pustil hlas');
+      if (cas0 === sv.getAttribute('aria-valuetext')) v.push('posun nezměnil čas pro čtečku obrazovky (' + cas0 + ')');
+      tah(0.9, 'pointerdown'); tah(0.5, 'pointermove'); tah(0.2, 'pointermove'); tah(0.2, 'pointerup'); await sl(200); var s2 = svetlo(), q2 = a.currentTime / a.duration;
+      if (Math.abs(q1 - 0.7) > 0.03 || Math.abs(s1 - 0.7) > 0.03) v.push('posun na 70 %: zvuk ' + q1.toFixed(2) + ', světlo ' + s1.toFixed(2));
+      if (Math.abs(q2 - 0.2) > 0.03 || Math.abs(s2 - 0.2) > 0.03) v.push('posun zpět na 20 %: zvuk ' + q2.toFixed(2) + ', světlo ' + s2.toFixed(2));
       // owner 2026-10-29: ovládání na zamčené obrazovce („zamčený ok“) a hlas se při přepnutí záložky zastaví („má se zastavit“)
       // owner 2026-10-30 „6. ok“: u jedné runy je na zamčené obrazovce tažená runa naší kresbou (PNG z runeSvg), ne ikona appky
       readerRune = RUNES[0]; _spreadMode = 'single'; svickaNazev('cap', 'Fehu', function () { return _spreadMode === 'single' ? readerRune : null; });
@@ -220,8 +212,8 @@ const MERENI = `(() => {
         [b.y, b.y + b.height].forEach(function (y) { var yy = M.d * y + M.f; kt = Math.min(kt, yy); kd = Math.max(kd, yy); }); });
       if (!(kd > kt)) v.push('kadidlo u BEFORE WE BEGIN chybí');
       else if (Math.abs((kt + kd) / 2 - kv) > 1) v.push('kadidlo u BEFORE WE BEGIN o ' + ((kt + kd) / 2 - kv).toFixed(1) + ' px mimo střed písmen (+ = níž)');
-      // návod z boku (2026-12-29, owner „je dobra. pouzijem“): obě záložky se vejdou (IS), nota v ose svíčky, svíčka se vytáhne a hraje, návod se
-      // s hlasem otočí na poslední stránku, po dohrání svíčka zmizí; přepnutí záložky a zavření hlas ztiší
+      // návod z boku (2026-12-29, owner „je dobra. pouzijem“): obě záložky se vejdou (IS), hlas hraje a světlo jde s ním, návod se
+      // s hlasem otočí na poslední stránku, po dohrání je čára zpátky v klidu; přepnutí záložky a zavření hlas ztiší
       var PAN = [['guide', 'nav'], ['ritual', 'rit']], lis = document.getElementById('navod-list');
       for (var pi = 0; pi < PAN.length; pi++) {
         var zal = PAN[pi][0], pre = PAN[pi][1];
@@ -230,14 +222,11 @@ const MERENI = `(() => {
         if (!navodOtevreny() || sek.hidden || Math.round(lb.right) !== ${SIRKA} || lb.left < 30) { v.push('panel návodu ' + zal + ' se neotevřel zprava (' + Math.round(lb.left) + '–' + Math.round(lb.right) + ')'); continue; }
         [].forEach.call(lis.querySelectorAll('button,p,span'), function (e) { var b = e.getBoundingClientRect(); if (b.width && (b.left < lb.left - 1 || b.right > lb.right + 1)) v.push('panel ' + zal + ' (IS): ' + (e.id || e.tagName) + ' přes okraj ' + Math.round(b.left) + '–' + Math.round(b.right)); });
         if (sek.scrollHeight > sek.clientHeight + 1) v.push('panel ' + zal + ' (IS): stránka se do panelu nevejde (' + sek.scrollHeight + ' z ' + sek.clientHeight + ' px)');
-        // 2026-10-31 (owner „nota musí být přímo nad svíčkou, zarovnat“): osa noty = osa svislé svíčky (kresba 7–27 px → osa 17 px od levé hrany SVG)
-        var ns = document.querySelector('#' + pre + '-pb svg').getBoundingClientRect(), sx = document.getElementById(pre + '-sv').getBoundingClientRect().left + 17;
-        if (Math.abs((ns.left + ns.right) / 2 - sx) > 1.5) v.push('nota panelu ' + pre + ' není nad svíčkou (o ' + ((ns.left + ns.right) / 2 - sx).toFixed(1) + ' px)');
         var au = document.getElementById(pre + '-a'); au.muted = true;
         for (var k6 = 0; k6 < 50 && !(isFinite(au.duration) && au.duration > 0); k6++) await sl(100);
         document.getElementById(pre + '-pb').click(); await sl(3000);
         var st = _SVICKY[pre]._stav();
-        if (st.delka < 1 || au.paused) v.push('panel ' + pre + ': svíčka se nevytáhla nebo hlas nehraje (' + JSON.stringify(st) + ', paused ' + au.paused + ')');
+        if (st.stav !== 'jede' || !(st.p > 0) || au.paused) v.push('panel ' + pre + ': hlas nehraje nebo světlo stojí (' + JSON.stringify(st) + ', paused ' + au.paused + ')');
         if (pre === 'nav') {   // stránky s hlasem: počet předělů = počet stránek, u třetího předělu stojí třetí stránka
           var pr = RUNAR_NAVOD_HLAS.is.strany, kde = document.getElementById('navod-kde');
           if (pr.length !== _navodStran() || RUNAR_NAVOD_HLAS.en.strany.length !== pr.length) v.push('návod má ' + _navodStran() + ' stránek, nahrávka ' + pr.length + ' předělů');
@@ -258,16 +247,17 @@ const MERENI = `(() => {
         }
         // 2026-12-27: na zatíženém počítači Chrome po skoku uvízl (8 s přesně na místě skoku, push neprošel, samotná kontrola 2× v pořádku)
         // → skok, po kterém se hlas nepohnul vůbec, jednou zopakovat; vada přehrávače se ukáže i podruhé.
-        for (var pokus = 0; pokus < 2 && !au.ended; pokus++) {
+        var konecH = false; au.addEventListener('ended', function () { konecH = true; }, { once: true });   // přehrávač se po konci hned vrátí na začátek, au.ended tím zmizí
+        for (var pokus = 0; pokus < 2 && !konecH; pokus++) {
           var cilS = Math.max(0, au.duration - 0.3 - pokus); if (pokus && au.currentTime > cilS + 1.05) break;
           au.currentTime = cilS;   // délku nenačtené MP3 prohlížeč jen odhadne → čekat na skutečný konec
-          for (var k7 = 0; k7 < 80 && !au.ended; k7++) await sl(100);
+          for (var k7 = 0; k7 < 80 && !konecH; k7++) await sl(100);
         }
-        var dohral = au.ended, kdeA = au.currentTime;   // po zmizení svíčky se zvuk vrátí na začátek → konec číst hned
-        await sl(3800);
+        var dohral = konecH, kdeA = au.currentTime;   // po dohrání se zvuk vrátí na začátek → konec číst hned
+        await sl(900);
         if (!dohral) v.push('panel ' + pre + ': hlas nedohrál (' + kdeA.toFixed(1) + ' z ' + au.duration.toFixed(1) + ' s)');
-        else if (_SVICKY[pre]._stav().delka !== 0) v.push('svíčka panelu ' + pre + ' po dohrání nezmizela');
-        document.getElementById(pre + '-pb').click(); await sl(pre === 'nav' ? 400 : 2800);   // návod: přepnout, než se svíčka zapálí (hlas pak nesmí začít); rituál: zavřít za řeči
+        else if (_SVICKY[pre]._stav().stav !== 'klid' || au.currentTime > 0.5) v.push('panel ' + pre + ' se po dohrání nevrátil do klidu');
+        document.getElementById(pre + '-pb').click(); await sl(pre === 'nav' ? 0 : 900);   // návod: přepnout hned po ťuknutí (hlas pak nesmí začít); rituál: zavřít za řeči
         if (pre === 'rit' && au.paused) v.push('panel rit: druhé přehrání nezačalo');
         if (pre === 'nav') navodZalozka('ritual'); else navodZavri();
         await sl(pre === 'nav' ? 2200 : 700); if (!au.paused) v.push('panel ' + pre + ': hlas hraje po ' + (pre === 'nav' ? 'přepnutí záložky' : 'zavření'));
@@ -275,8 +265,8 @@ const MERENI = `(() => {
         if (navodOtevreny()) v.push('panel návodu se nezavřel');
       }
       setLang('en'); return v; })`;
-    const vPs = await ev(PREHRAVAC + '(true)');   // samotest: svíčka odsunutá o 26 px (vyhrazené místo vlevo, jako náhled 2) se musí poznat
-    if (!vPs || !vPs.some((x) => /mezery/.test(x))) vady.push('SAMOTEST: odsunutou svíčku (nesouměrné mezery) kontrola nepoznala — ' + JSON.stringify(vPs));
+    const vPs = await ev(PREHRAVAC + '(true)');   // samotest: přehrávač, který při čekání nic neukazuje, se musí poznat
+    if (!vPs || !vPs.some((x) => /nedýchá/.test(x))) vady.push('SAMOTEST: čekání bez světla kontrola nepoznala — ' + JSON.stringify(vPs));
     const vP = await ev(PREHRAVAC + '(false)');
     if (!vP) vady.push('přehrávač: nešlo změřit'); else vP.forEach((x) => vady.push('přehrávač: ' + x));
     // 2026-10-28 (hlášení 8a6f3ff6): statické stránky — zásady a nápověda (EN i IS), týž telefon a táž měření.
@@ -299,7 +289,7 @@ const MERENI = `(() => {
       if (process.env.RUNAR_TEL_SNIMEK) { const sn = await cmd('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true }); fs.writeFileSync(path.join(process.env.RUNAR_TEL_SNIMEK, st.replace('.html', '') + '_' + jaz + '.png'), Buffer.from(sn.result.data, 'base64')); }
     }
     vady.forEach((v) => console.log('        ' + v));
-    rekni(!vady.length, 'telefon ' + SIRKA + ' px: v ' + STAVY.length + ' stavech appky a na zásadách i nápovědě (EN, IS) nic nepřetéká přes okraj a stránka se neposouvá do strany; lišta s krátkým i dlouhým jménem bez překryvu; přehrávač se stejnými mezerami a posunem po svíčce', vady.length + ' vad(a)');
+    rekni(!vady.length, 'telefon ' + SIRKA + ' px: v ' + STAVY.length + ' stavech appky a na zásadách i nápovědě (EN, IS) nic nepřetéká přes okraj a stránka se neposouvá do strany; lišta s krátkým i dlouhým jménem bez překryvu; přehrávač čeká, hraje a posouvá se po čáře', vady.length + ' vad(a)');
     rekni(!exc.length, 'bez chyb JS', exc.map((x) => (x.exception && x.exception.description || x.text || '').split('\n')[0]).join(' | ').slice(0, 300));
   } catch (e) { rekni(false, 'prohlížeč spadl', String(e && e.message || e).slice(0, 200)); }
   const dialogy = poj ? poj.hotovo() : [];
