@@ -352,3 +352,9 @@ podle soudce se přes pískání stejně nepíše — zkouška tedy hlídá, jes
 obraz sám obhájil jednou větou; to je ten, kdo se plete — proto soudce bez znalosti záměru. T21 říká, kde v obraze stojí čtenář, ne že každá
 postava musí mít oporu, jak Gemini píše.
 
+**Oprava téhož dne.** Obrazy proti napětí už jednou zkoušené byly: lab jádra čtení §78 (2026-12-29, slepý čtenář, dvanáct obrazů). K64 tam vyšel
+„jedna strana“, stejně jako dnes; před výběrem obrazu pro zkoušku jsem to nedohledal. Platí tedy: jednorázová zkouška byla, ale není krokem
+postupu (`docs/postup-obraz.md` 3) a tabulka obrazů ji neukazovala (teď ano, sloupec „tension“). Podle §78 drží obě strany sám obraz jen u
+3.1a (K27), 3.3c (K72) a 3.3e (K61); schválená čtení o lžíci a tužce druhou stranu dodávají až další větou. Síto, které by jednostranný obraz
+zahodilo, by tedy zahodilo i je — o tom rozhoduje owner (V-178).
+

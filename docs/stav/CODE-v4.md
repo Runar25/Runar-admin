@@ -1,12 +1,12 @@
 # CODE-v4 — stav
-**Aktualizováno:** 2026-12-30 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-177
+**Aktualizováno:** 2026-12-31 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
+**Poslední číslo otázky:** V-178
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Rozklad pod obrazem K61** (heslo §7.1) čeká na ownera (V-170); bez něj nástroj čtení ani ✦ nesloží (lab jádro §96). Pak ✦ do zásoby z rozkladu, pak Zrcadlo (napřed řádek „Needed to write — mirror“). U Lucerny posoudit #142 a #173. Ladění pisatele: lab §84–§95. Před ukázáním vlastní rozbor (H314).
+- **Obraz před čtením** (H348, lab kontroly §13): napětí → nové obrazy → soudce → owner vybere → čtení; čeká na V-176 až V-178. List pro pisatele: lab §12. Potom zásoba ✦ a Zrcadlo (řádek „Needed to write — mirror“). Před ukázáním vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil).
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
 - Po každém bloku a po zhuštění si sám projdi postup (owner 12-28). Do toho patří i **karta rozhraní** `kostra/rozhrani-v4.md` a ownerovy zprávy v jiných sessions z toho dne: rozhodnutí, která tam padla, srovnat s kartami V4 a napřed dohledat, jestli už zapsaná nejsou (owner 2026-12-30).
@@ -23,10 +23,10 @@
 - **V-171** je heslo §6.1 (co se děje v člověku, M1 a M6) ten rozklad, který owner myslel? Po „ano“: kontrola v `zdroje.js` (dnes žádá schválený rozbor pod obrazem) přejde na tenhle rozklad, stejný pro další významy, a vzorový list bude skládat skript.
 - **V-176** který z nových obrazů 3.3b (#277–#280) vezmeme pro čtení?
 - **V-177** je cesta „napětí → nové obrazy → soudce → owner vybere → čtení“ to, co owner myslel? Potom: ověřit 28 nálezů Gemini (rozhovor OXvdf650QxsM).
+- **V-178** musí obraz ukázat obě strany napětí sám (houpačka), nebo smí druhou dodat až třetí věta (lžíce)?
 - **Vzor celého řetězu je konvice K72** (H218; heslo §14), ne mokré poleno (to je v záloze). Otázky 166, 168 a 170 stažené.
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
-- CODE-read své návrhy z 27. 12. stáhl (neprovádět); bod 5 Zrcadla v kartě je nepotvrzený.
 
 ## Zodpovězeno
 - V-163 → H338 (obě ✦); V-169 stažena.
