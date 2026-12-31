@@ -257,7 +257,7 @@ const MERENI = `(() => {
         await sl(900);
         if (!dohral) v.push('panel ' + pre + ': hlas nedohrál (' + kdeA.toFixed(1) + ' z ' + au.duration.toFixed(1) + ' s)');
         else if (_SVICKY[pre]._stav().stav !== 'klid' || au.currentTime > 0.5) v.push('panel ' + pre + ' se po dohrání nevrátil do klidu');
-        document.getElementById(pre + '-pb').click(); await sl(pre === 'nav' ? 0 : 900);   // návod: přepnout hned po ťuknutí (hlas pak nesmí začít); rituál: zavřít za řeči
+        document.getElementById(pre + '-pb').click(); if (pre !== 'nav') await sl(900);   // návod: přepnout v témže tahu, dokud je čas hlasu 0 (i čekání 0 ms ho posunulo a kontrola pak neviděla hlas, který začne až po odchodu, 2026-12-31); rituál: zavřít za řeči
         if (pre === 'rit' && au.paused) v.push('panel rit: druhé přehrání nezačalo');
         if (pre === 'nav') navodZalozka('ritual'); else navodZavri();
         await sl(pre === 'nav' ? 2200 : 700); if (!au.paused) v.push('panel ' + pre + ': hlas hraje po ' + (pre === 'nav' ? 'přepnutí záložky' : 'zavření'));
