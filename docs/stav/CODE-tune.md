@@ -28,7 +28,7 @@
 - **T-34** (2026-12-28) Dát svíčku svisle i do čtení a do otevřeného záznamu deníku?
 - **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
-- **T-50** (2026-12-30) Restartovat službu Lenovo sama každou noc naplánovanou úlohou? Skončené programy drží v paměti a po restartu jí zase přibývají.
+- **T-50** (2026-12-30) Restartovat službu Lenovo sama každé 3 hodiny naplánovanou úlohou? Po restartu za 36 min zase 911 → 16 119 držených položek.
 
 ## Zodpovězeno
 - (2026-12-30) T-49 restart služby Lenovo owner provedl: v paměti 3 825 → 729 programů, za 30 s zase 1 149.
