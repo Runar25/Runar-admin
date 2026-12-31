@@ -1,4 +1,4 @@
-# Přehrávač hlasu: čtyři podoby — čeká na výběr (W-46)
+# Přehrávač hlasu: čtyři podoby — v záloze (owner 2026-12-31 vybral světlo na zlatém proužku, `../2026-12-30-prouzek-a-hladina/README.md`)
 
 Náhled: [`../2026-12-30-prehravac.html`](../2026-12-30-prehravac.html) · sestavení `python -X utf8 docs/nahledy/2026-12-30-prehravac/stranka.py`
 

@@ -25,14 +25,21 @@ h1{font-size:21px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:6
 .sd{display:block;height:9px;background:#1a2538;margin-top:10px;border-radius:2px}.pz{font:italic 12.5px/1.45 system-ui;color:#7f93a8;margin-top:8px}
 .ob{display:flex;flex-wrap:wrap;gap:2px 20px}.ap .ob button{color:#a9bdd1;font:15px Literata,serif;min-height:40px}.ap .ob button.on{color:#FFBF00;text-shadow:0 0 12px rgba(255,191,0,.7)}
 .km{display:flex;justify-content:center;gap:18px;margin:20px 0 12px}.km svg{display:block}
-.ct{position:relative;padding-right:44px;min-height:200px}.sv{position:absolute;right:4px;top:6px;width:26px}.sv i{display:block;width:4px;height:12px;margin:0 auto 3px;background:#FFBF00;border-radius:50% 50% 45% 45%;box-shadow:0 0 10px #FFBF00}.sv u{display:block;height:130px;border:1px solid #D6A85C;margin:0 5px}
+.ct{position:relative;min-height:200px}
+/* Hlas = světlo na zlatém proužku nad textem (owner 2026-12-31 „svetlo 1. jako hlas“, W-46; svíčka v záloze). Ťuknutí pustí a zastaví, 24 s bez zvuku.
+   Po odrolování zůstane proužek nahoře pod lištou (.drz), aby šel hlas u dlouhého textu zastavit. */
+.ap .hs{display:block;position:sticky;top:0;z-index:3;width:264px;max-width:100%;height:50px;margin:0 auto 8px;padding:0;background:none;border:0;color:#FFBF00;cursor:pointer}.ap .hs.drz::before{content:'';position:absolute;left:-60px;right:-60px;top:0;bottom:-6px;z-index:-1;background:linear-gradient(#0a0c12 82%,transparent)}
+.hs .no{position:absolute;left:50%;top:14px;width:26px;height:26px;margin-left:-13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:left .6s cubic-bezier(.3,0,.15,1)}
+.hs s,.hs u{position:absolute;top:27px;height:1px;left:0;right:0;transition:opacity .4s}.hs s{background:linear-gradient(to right,transparent,rgba(255,191,0,.75) 42%,transparent 42.1%,transparent 57.9%,rgba(255,191,0,.75) 58%,transparent)}
+.hs u{left:44px;right:8px;opacity:0;background:rgba(255,191,0,.24)}.hs u::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(255,191,0,.3),rgba(255,191,0,.95));transform-origin:0 50%;transform:scaleX(0)}
+.hs u::after{content:'';position:absolute;left:-30px;top:-9px;width:60px;height:19px;background:radial-gradient(closest-side,rgba(255,240,184,.95),rgba(255,191,0,.4) 35%,transparent)}
+.hs.jede .no{left:18px}.hs.jede s{opacity:0}.hs.jede u{opacity:1}.hs.jede u::before{animation:hsc 24s linear forwards}.hs.jede u::after{animation:hsb 24s linear forwards}.hs.stoji u::before,.hs.stoji u::after{animation-play-state:paused}
+@keyframes hsc{to{transform:scaleX(1)}}@keyframes hsb{to{left:calc(100% - 30px)}}
 /* Text pod vystředěnou runou nebo nadpisem je na střed (owner 2026-12-30). Vlevo zůstává, co má i nadpis vlevo: poznámka, řádky deníku, panel návodu.
-   Svíčka stojí vpravo, proto má text stejný okraj i vlevo, jinak by jeho osa ujela od osy runy. */
-.te .tx,.te .pvd{text-align:center;text-wrap:pretty}.te .sd{margin-left:auto;margin-right:auto}.te .ct{padding:0 40px}
-/* leží: svíčka nad textem, text na celou šířku */
-.okr .te .ct{padding:0 20px}.okr .te .sv{right:-14px}.okr .te .ct .nd{margin-left:auto}.appd .te .ct{padding:0 50px 0 0}
+   */
+.te .tx,.te .pvd{text-align:center;text-wrap:pretty}.te .sd{margin-left:auto;margin-right:auto}
 /* Proužek jako dělítko: se slovem (měsíc, The Mirror, The Lantern, runa ve výkladu) nebo bez něj (Kolekce). Bez záře, 264 px. (W-44) */
-.jm,.fl_,.ct .nd{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:26px auto 10px;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;white-space:nowrap}.jm{margin:14px auto 2px;letter-spacing:3px}.te .ct .nd{max-width:none;margin-left:-8px}
+.jm,.fl_,.ct .nd{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:26px auto 10px;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;white-space:nowrap}.jm{margin:14px auto 2px;letter-spacing:3px}
 .jm::before,.jm::after,.fl_::before,.fl_::after,.ct .nd::before,.ct .nd::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75))}.jm::after,.fl_::after,.ct .nd::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.75))}
 .cara{display:block;width:264px;height:1px;margin:22px auto;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent)}
 .pn{margin-top:20px;border-bottom:1px solid #3a5a85;padding-bottom:8px;color:#8ba5c0;font-size:15.5px}
@@ -200,10 +207,13 @@ var L2='What hurries and what matters often arrive in the same voice. What is pu
 var STAGES=['Relationships','Work & creating','Direction & decisions','Me & my habits','Body & energy'],CELE='The whole image';
 var CESTY=['What the Light Shows','Taking Shape','Keeping the Flame'];
 var UCTY=['Rune Seeker','Rune Walker','Rune Wanderer'];
-var DO_ZR='LOOK INTO THE MIRROR';/* jedno jméno pro rub kamene i hladinu (owner 2026-12-30, W-43) */
+var DO_ZR='SEE THE REFLECTION';/* co člověk uvidí, ne čím to uvidí (owner 2026-12-31 „see the reflexion? … on ma chtit videt odraz“, W-48, návrh; dřív LOOK INTO THE MIRROR, W-43) */
 var L1='One sign is which of the two keeps coming back to mind after it has been set aside.';
 function pruhy(n,p){var o='';for(var i=0;i<n;i++)o+='<span class="sd" style="width:'+[100,94,97,62][i%4]+'%"></span>';return o+(p?'<p class="pz">'+p+'</p>':'')}
-function svicka(){return '<div class="sv" aria-hidden="true"><i></i><u></u></div>'}
+function svicka(){return '<button class="hs" type="button" aria-label="Listen to Rúnar"><s></s><u></u><svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.6l10.5-2v12.2M9 9.1l10.5-2"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.9" cy="15.8" r="2.6"/></svg></button>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hs');if(!b)return;if(b.classList.contains('jede')){b.classList.toggle('stoji');return}[].forEach.call(document.querySelectorAll('.hs.jede'),function(x){x.classList.remove('jede','stoji')});b.classList.add('jede')});
+document.addEventListener('animationend',function(e){if(e.animationName==='hsb')e.target.classList.contains('hs')||e.target.parentNode.classList.remove('jede','stoji')});
+document.addEventListener('scroll',function(e){var t=e.target;if(!t.querySelector)return;var b=t.querySelector('.hs');if(b)b.classList.toggle('drz',t.scrollTop>4&&b.getBoundingClientRect().top-t.getBoundingClientRect().top<1)},true);
 function plam(w){return '<svg class="pl_" width="'+w+'" height="'+w*1.45+'" viewBox="0 0 16 23" aria-hidden="true"><path d="M8 0c1 5 7 8 7 14a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3C8 7 7 4 8 0z" fill="#FFBF00"/><path d="M8 11c1 3 3 4 3 6a3 3 0 0 1-6 0c0-2 2-3 3-6z" fill="#FFF0B8"/></svg>'}
 function jmeno(l){return l===10?'The whole spread':l===9?CELE:STAGES[l]}
 /* Zrcadlo: 1 hladina (vybraná, owner 2026-12-30), 2 rub kamene, 3 původní rub (obojí záloha). m = tvary výkladů (.vt-* v runar-reader.css: [sloupec, řada]); skup = co padá zároveň, poslední nese výklad (nej = _THOUGHT_SOURCE v runar-character.js).

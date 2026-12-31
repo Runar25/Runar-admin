@@ -1,6 +1,6 @@
 # CODE-web — stav
-**Aktualizováno:** 2026-12-30 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-47
+**Aktualizováno:** 2026-12-31 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
+**Poslední číslo otázky:** W-49
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -27,12 +27,11 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-46** (2026-12-30) Co má jít po zlatém proužku, když Rúnar mluví: světlo, runa, slunce, nebo vlny? Náhled `docs/nahledy/2026-12-30-prouzek-a-hladina.html`, doporučeny vlny. Pak předat CODE-tune.
-- **W-47** (2026-12-30) Mají se kameny převrátit pod čáru (C) a jmenovat se to LOOK INTO THE WATER → The Reflection? Mění W-42 a W-43.
+- **W-48** (2026-12-31) Tlačítko SEE THE REFLECTION a pod ním dál nadpis The Mirror? Mění W-43. V náhledech už je, islandsky SJÁÐU SPEGILMYNDINA (chybí korektor); po ano říct CODE-v4 (karta `myslenka.md`).
+- **W-49** (2026-12-31) Dát světlo na proužku místo svíčky i do dnešní appky (čtení, runa dne, Kolekce, deník, návod), naráz? Po ano předat CODE-tune.
 
 ## Zodpovězeno
+- (2026-12-31) W-46 „svetlo 1. jako hlas“ → světlo na zlatém proužku, svíčka v záloze · W-47 „co je dnes zatim nejlepsi. oistatni v zaloze“ → kameny padají do vody, převrácení v záloze.
 - (2026-12-30) W-45 „svicku chci vedle textu“ → ležící svíčka zamítnutá, `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-44 „ano, dej proužek na všechna tři místa a srovnej měsíc“; text pod vystředěnou runou nebo nadpisem na střed → `kostra/rozhrani-v4.md`; appka předaná CODE-tune.
 - (2026-12-30) „pouzijeme hladinu“ místo rubu kamene; proužek všude stejný → `kostra/rozhrani-v4.md`; IS popisky doplněné v `.is.md`.
-- (2026-12-30) W-43 „ano, změň tlačítko na LOOK INTO THE MIRROR a oprav náhledy“ → hotovo; oblasti Lucerny skryté, dokud nemají texty; IS popisky dodělat.
-- (2026-12-30) W-42 „nechame mirror“; jména se musí hodit i pro islandštinu → `kostra/rozhrani-v4.md`.

@@ -1,4 +1,8 @@
-# Zlatý proužek jako přehrávač a kameny převrácené pod čáru — čeká na výběr (W-46, W-47)
+# Zlatý proužek jako přehrávač a kameny převrácené pod čáru — vybráno (W-46, W-47)
+
+**Výsledek, owner 2026-12-31:** *„svetlo 1. jako hlas.“* · *„9. . co je dnes zatim nejlepsi. oistatni v zaloze.“* → po proužku jde světlo; kameny dál padají do vody (A), převrácení B a C jsou v záloze.
+Slova: *„look into the water nedava smylsl. see the reflexion? proc by si mel nekdo spojitvodu s necim co mu chcem ukazat? on ma chcit videt odraz ne?“* → voda ven z tlačítka i z věty, návrh SEE THE REFLECTION (W-48).
+Světlo v základu náhledů: `../2026-12-28-prostredi-v4/stranky.py`, vidět v oddílu 8 `../2026-12-30-sfery-a-lucerna2.html`. Níž je stav před rozhodnutím.
 
 Náhled: [`../2026-12-30-prouzek-a-hladina.html`](../2026-12-30-prouzek-a-hladina.html) · sestavení `python -X utf8 docs/nahledy/2026-12-30-prouzek-a-hladina/stranka.py`
 

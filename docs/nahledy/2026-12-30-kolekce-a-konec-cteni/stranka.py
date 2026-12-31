@@ -16,7 +16,7 @@ TELO = r'''<h1>Konec čtení pro Rune Seeker</h1>
 <div class="ov"><button id="znovuK">Přehrát znovu</button></div>
 <div class="telefony" id="p2"></div>
 '''
-SKRIPT = r'''var KN=telS('p2','Hladina s pozvánkou','Ťukni na LOOK INTO THE MIRROR.',{cesta:1,krok:'cteni',sf:0,ucet:0});
+SKRIPT = r'''var KN=telS('p2','Hladina s pozvánkou','Ťukni na SEE THE REFLECTION.',{cesta:1,krok:'cteni',sf:0,ucet:0});
 document.getElementById('znovuK').onclick=function(){KN.s.krok='zrcadlo';KN.kresli(false)};
 window._n={KN:KN};
 </script></body></html>'''

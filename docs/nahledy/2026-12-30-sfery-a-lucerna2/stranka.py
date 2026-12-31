@@ -134,8 +134,8 @@ __STYLV__
 <h2>7. Proužek jako dělítko</h2>
 <p class="uv">V deníku a ve výkladu má uprostřed slovo, v Kolekci je bez něj.</p>
 <div class="telefony" id="p7"></div>
-<h2>8. Svíčka vedle textu, text pod runou</h2>
-<p class="uv">Svíčka zůstává vedle textu. Stojí-li až u kraje obrazovky, vejde se text přesně pod runu a nemusí se zúžit.</p>
+<h2>8. Hlas: světlo na zlatém proužku</h2>
+<p class="uv">Ťukni na notu, světlo jde po čáře 24 sekund (bez zvuku). Druhé ťuknutí ho zastaví. Když text odroluješ, čára zůstane nahoře, takže hlas jde zastavit odkudkoli.</p>
 <div class="telefony" id="p8"></div>
 <script>__STROJ__
 __VEJDI____KUS__
@@ -216,7 +216,7 @@ var LU=[telS('p3','Lucerna 2 (vybráno)','Zhoupne se už cestou nahoru, zmizí a
 var DE=[telS('p4','Seznam','Zkus v ALL RUNES ⌄ vybrat The Lantern: u každého čtení se ukáže jen jeho otázka.',{misto:'zaznam',sez:1}),telS('p4','Otevřené čtení','Čtení, Zrcadlo, Lucerna a poznámka pod sebou.',{misto:'zaznam'})];
 var ZC=[telS('p5','Hladina (vybráno)','Kameny jsou od začátku vidět v řadě a do vody dopadnou ve tvaru výkladu.',{misto:'pred',rada:1}),telS('p5','Rub kamene (záloha)','Kámen se otočí, na okamžik zezadu prosvitne runa a zhasne před textem.',{misto:'pred',gl:1})];
 var PJ=[telS('p7','Otevřené čtení v deníku','Zrcadlo a Lucerna mají v deníku stejné znamení, pod kterým je člověk viděl.',{misto:'zaznam'}),telS('p7','Výklad','Jméno runy stojí v proužku nad svou částí.',{krok:'cteni',cesta:1,vyklad:true,tvar:1}),telS('p7','Kolekce','Proužek místo krátké čárky, text na střed. Celý text runy Kenaz z dnešní appky.',{misto:'kolekce',runa:'Kenaz'})];
-var SV=[telS('p8','Dnes v appce','Text je kvůli svíčce posunutý vlevo od runy.',{misto:'pred'}),telS('p8','Svíčka u kraje (doporučuju)','Text stojí pod runou a je stejně široký.',{misto:'pred'}),telS('p8','Výklad, svíčka u kraje','',{krok:'cteni',cesta:1,vyklad:true,tvar:1})];SV.forEach(function(a,i){a.z.parentNode.classList.add(i?'okr':'appd')});
+var SV=[telS('p8','Jedna runa','Text má celou šířku a stojí přesně pod runou.',{misto:'pred'}),telS('p8','Výklad','Odroluj text, čára zůstane na očích.',{krok:'cteni',cesta:1,vyklad:true,tvar:3})];
 DE[0].na('seznam');
 (function(){var el=document.getElementById('o5'),v=0;function kr(){el.innerHTML=['Jedna runa','Norns','The Cross','Horseshoe','Yggdrasil'].map(function(n,i){return '<button data-v="'+i+'" class="'+(v===i?'on':'')+'">'+n+'</button>'}).join('')+'<button data-v="z">Přehrát znovu</button>'}
  el.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v!=='z')v=+b.dataset.v;kr();ZC.forEach(function(a){a.s.tvar=v;a.na('zr')})};kr()})();

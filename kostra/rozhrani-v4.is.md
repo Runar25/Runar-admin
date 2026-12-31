@@ -17,7 +17,7 @@ Checked: GreynirCorrect (it only doubts *lukt*, a real word, and *Aftur í lestu
 | EN | IS | note |
 |---|---|---|
 | The Mirror | Spegillinn | |
-| LOOK INTO THE MIRROR | LÍTTU Í SPEGILINN | *líta í spegilinn* 77× in the corpus |
+| SEE THE REFLECTION | SJÁÐU SPEGILMYNDINA | *sjá spegilmyndina* 7×, *sjá spegilmynd sína* 14× in the corpus, GreynirCorrect clean; a blind proofreader after the owner confirms the EN name (W-48) |
 | The Lantern | Luktin | the everyday word; *ljósker* is more literary |
 | LIGHT THE LANTERN | KVEIKTU Á LUKTINNI | |
 | Where should it shine? | Hvert á hún að lýsa? | *hvar* would ask where the lantern stands |
