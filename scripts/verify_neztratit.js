@@ -170,16 +170,16 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       const s = await situace({ ulozena: 3600, profil: { tier: 'premium' }, odpoved: (u) => /runar_static_audio/.test(u) ? { telo: nahr } : null }); await s.ev(POMOC);
       const g = async (e) => { const r = await s.c('Runtime.evaluate', { expression: '(async () => {' + e + '})()', awaitPromise: true, returnByValue: true, userGesture: true }); return r.exceptionDetails ? { EXC: (r.exceptionDetails.exception || {}).description } : r.result && r.result.value; };
       const i = await g(`window.__a = []; var p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (__a.indexOf(this) < 0) __a.push(this); return p.call(this); };
-        showAppTab('collection'); await cekejNa(function () { return _collNacteno; }, 4000); openCollDetail(RUNES[0]); await cekej(800); document.getElementById('cd-voice-btn').click(); await cekej(500); document.getElementById('nav-back').click(); await cekej(1200);
+        showAppTab('collection'); await cekejNa(function () { return _collNacteno; }, 4000); openCollDetail(RUNES[0]); await cekej(800); document.getElementById('coll-misto').click(); await cekej(500); document.getElementById('nav-back').click(); await cekej(1200);
         if (_SVICKY.coll) svickaPrepni('coll'); await cekej(800);   // totéž co ▶ na zamčené obrazovce: opuštěný hlas nesmí jít pustit (samotné ticho hlídá i prohlížeč, 2026-12-31)
-        var poZpet = __a.filter(function (a) { return !a.paused; }).length; openCollDetail(RUNES[1]); await cekej(800); document.getElementById('cd-voice-btn').click(); var hraje = await cekejNa(function () { return __a.some(function (a) { return !a.paused; }); }, 5000);
+        var poZpet = __a.filter(function (a) { return !a.paused; }).length; openCollDetail(RUNES[1]); await cekej(800); document.getElementById('coll-misto').click(); var hraje = await cekejNa(function () { return __a.some(function (a) { return !a.paused; }); }, 5000);
         return { poZpet: poZpet, hraje: hraje, naraz: __a.filter(function (a) { return !a.paused; }).length };`);
       ok('(I) hlas v Kolekci: ‹ BACK rozehrávající se hlas zruší, ze zamčené obrazovky už nejde pustit a další runa mluví sama', i.poZpet === 0 && i.hraje && i.naraz === 1, i);
       await g(`__a.forEach(function (a) { a.pause(); }); closeCollDetail(); await cekej(300); openCollDetail(RUNES[2]); await cekej(800);`);
       await s.c('Network.enable'); await s.c('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
-      const j1 = await g(`toasty.length = 0; __a.length = 0; document.getElementById('cd-voice-btn').click(); await cekejNa(function () { return toasty.length; }, 6000); return toasty.slice();`);
+      const j1 = await g(`toasty.length = 0; __a.length = 0; document.getElementById('coll-misto').click(); await cekejNa(function () { return toasty.length; }, 6000); return toasty.slice();`);
       await s.c('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-      const j2 = await g(`await cekej(300); document.getElementById('coll-pb').click(); return await cekejNa(function () { var a = document.getElementById('coll-a'); return a && !a.paused && a.currentTime > 0; }, 6000);`);
+      const j2 = await g(`await cekej(300); document.getElementById('coll-misto').click(); return await cekejNa(function () { var a = document.getElementById('coll-a'); return a && !a.paused && a.currentTime > 0; }, 6000);`);
       ok('(J) hlas bez signálu to řekne a po návratu signálu na první klepnutí hraje', j1.length === 1 && j2 === true, { j1, j2 });
     }),
     pust.bind(null, '(K) (N)', async () => {

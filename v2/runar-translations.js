@@ -202,12 +202,11 @@ const UI_TEXT = {
 
     // Voice
     voice_btn:         'HEAR RÚNAR SPEAK',
-    voice_btn_loading: 'RÚNAR IS SPEAKING…',
+    voice_btn_loading: 'RÚNAR GATHERS HIS VOICE…',   // hlas se teprve tvoří (2026-12-31; do té doby „RÚNAR IS SPEAKING…“, i když ještě mlčel)
     voice_btn_regen:   'ᚢ REGENERATE VOICE',
-    voice_btn_done:    '♪ RÚNAR HAS SPOKEN',
+    voice_btn_done:    'RÚNAR HAS SPOKEN',
     aa_size: 'Text size', aa_line: 'Line spacing', aa_reset: 'Reset', aa_done: 'Done',   // „Aa“ (runar-pohyb.js, 2026-12-26)
     nav_menu: 'Menu', nav_prev: 'Previous screen', nav_next: 'Next screen', nav_pin: 'Pin the menu', nav_unpin: 'Unpin the menu',   // řádek se šipkou, jen pro čtečku a nápovědu myši
-    voice_player_lbl:  'RÚNAR SPEAKS',   // 2026-10-29 bez ♪ (owner „odeber notu“ — nota je hned pod nadpisem v přehrávači)
 
     spread3_mode_single:      "SINGLE RUNE",
     spread_mode_norns:        "NORNS",
@@ -818,12 +817,11 @@ const UI_TEXT = {
 
     // Voice
     voice_btn:         'HEYRA RÚNAR TALA',
-    voice_btn_loading: 'RÚNAR TALAR…',
+    voice_btn_loading: 'RÚNAR TEKUR TIL MÁLS…',   // „taka til máls“ = začít mluvit; korpus 1466×, Greynir čistý (2026-12-31)
     voice_btn_regen:   'ᚢ ENDURGERA RÖDD',
-    voice_btn_done:    '♪ RÚNAR HEFUR TALAÐ',
+    voice_btn_done:    'RÚNAR HEFUR TALAÐ',
     aa_size: 'Leturstærð', aa_line: 'Línubil', aa_reset: 'Endurstilla', aa_done: 'Lokið',   // korpus 139×, 424×, 600×
     nav_menu: 'Valmynd', nav_prev: 'Fyrri skjár', nav_next: 'Næsti skjár', nav_pin: 'Festa valmyndina', nav_unpin: 'Losa valmyndina',
-    voice_player_lbl:  'RÚNAR TALAR',
 
     // Ritual names — change here, reflects everywhere
     spread3_mode_single:      "EIN RÚN",

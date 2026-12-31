@@ -1,5 +1,10 @@
 // runar-svicka.js — JEDINÝ přehrávač appky: světlo na zlatém proužku. Čtení a výklad, runa dne, Kolekce, deník, návod.
 //
+// Kde stojí (owner 2026-12-31, T-55 a T-56, náhled docs/nahledy/2026-12-31-nota-pruh-z-listy.html): pod runou je MÍSTO HLASU — zlatá čára, nota
+// a slova, k čemu je (svickaMisto). Zůstává na místě pořád (owner „mizejici notu nechat kde je“). Ťuknutím se zpod horní lišty vysune PRUH
+// s přehrávačem: nota (pauza), čára, zbývající čas, úplně vpravo křížek; po dohrání se zasune sám. Zvuk i čára žijí v pruhu od startu
+// appky (svickaPruhPostav), na obrazovkách jsou jen místa. Jen panel návodu má vlastní křížek a krátký text: přehrávač stojí v něm.
+//
 // Proč (owner 2026-12-31 „svetlo 1. jako hlas … oistatni v zaloze“ a „ano, SEE THE REFLECTION a světlo i do dnešní appky“; zadání
 // docs/nahledy/2026-12-30-prouzek-a-hladina/README.md): v klidu stojí nota uprostřed zlaté čáry; když Rúnar mluví, nota přejede vlevo, po čáře
 // jde světlo a za ním zůstává rozsvícená. Vedle textu nic nestojí, takže text má celou šířku a osu runy. Do té doby (2026-10-29 až 2026-12-30)
@@ -10,15 +15,25 @@
 // (sedí i při autoplay v deníku a cizím pause()), hraje vždy jen jeden, přepnutí záložky hlas ztiší, na zamčené obrazovce je jméno a tažená runa.
 // Hlas začne hned při ťuknutí (svíčka se napřed až 1,4 s vytahovala a zapalovala).
 //
-// API (runar-app.js ho volá přes _makeCapPlayer / _capWire / _capStop):
-//   svickaHtml(prefix, src, {autoplay})        → markup: <audio id="<prefix>-a"> a .svp (čára <prefix>-sv, nota <prefix>-pb)
+// API:
+//   svickaMisto(prefix)                        → markup místa hlasu (tlačítko <prefix>-misto); ťuknutí = svickaTuk
+//   svickaHtml(prefix, src, {slova})           → markup přehrávače: <audio id="<prefix>-a"> a .svp (čára <prefix>-sv, nota <prefix>-pb, čas <prefix>-cas)
 //   svickaNapoj(prefix)                        → oživí přehrávač s tím prefixem (po vložení markupu do stránky)
 //   svickaPrepni(prefix) · svickaStop(prefix)
-//   svickaTvor(prefix) · svickaHotovo(prefix)   čekání na hlas: světlo u noty dýchá, po příchodu zvuku dvakrát blikne
+//   svickaTvor(prefix) · svickaHotovo(prefix)   čekání na hlas: světlo u noty dýchá; hotovo = zvuk dorazil (src nastavený) a začne hrát,
+//                                              pokud člověk pruh nezavřel, je na téže obrazovce a nehraje nic jiného
+//   svickaZaznelo(prefix)                      hlas podruhé nejde (neuložené čtení): místo to řekne a neťuká
 //   svickaZtis(prefix)                         tiché zastavení (zavřený panel návodu, jiná záložka)
 // Stavy (.svp): klid · tvori (čeká na hlas) · jede · jede + stoji (pauza, světlo zůstane na místě).
 
 var _SVICKY = {};   // prefix → instance; hraje nejvýš jedna
+// Místa s pruhem: čím se hlas získá, když ho ještě nemáme, a co je u noty napsané
+var SVICKA_MISTA = {
+  cap:  { slova: 'voice_btn',       vyrob: function () { return generateVoice(); } },      // čtení a výklady
+  rdv:  { slova: 'voice_btn',       vyrob: function () { return _rodHlas(); } },           // runa dne
+  coll: { slova: 'voice_btn',       vyrob: function () { return poslechKolekce(); } },     // Kolekce
+  jv:   { slova: 'jcard_voice_btn', vyrob: function () { return playReadingVoice(); } },   // deník
+};
 var _SVICKA_NOTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.6l10.5-2v12.2M9 9.1l10.5-2"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.9" cy="15.8" r="2.6"/></svg>';
 
 function _svickaEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
@@ -64,10 +79,12 @@ function _svickaObrazRuny(runy, hotovo) {
 
 function svickaHtml(prefix, src, o) {
   // bez src žádný atribut: src="" by prohlížeč načítal stránku jako zvuk
-  return '<audio id="' + prefix + '-a"' + (src ? ' src="' + _svickaEsc(src) + '"' : '') + ' preload="metadata"' + (o && o.autoplay ? ' autoplay' : '') + '></audio>'
+  return '<audio id="' + prefix + '-a"' + (src ? ' src="' + _svickaEsc(src) + '"' : '') + ' preload="metadata"></audio>'
     + '<div class="svp" id="' + prefix + '-svp"><div class="svp-rada"><div class="svp-cara" id="' + prefix + '-sv" role="slider" tabindex="0" aria-label="' + _svickaEsc(t('player_seek'))
     + '" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00"><span class="svp-stopa"></span></div>'
-    + '<button type="button" class="svp-nota" id="' + prefix + '-pb" aria-pressed="false" aria-label="' + _svickaEsc(t('player_listen')) + '" title="' + _svickaEsc(t('helper_player')) + '">' + _SVICKA_NOTA + '</button></div></div>';
+    + '<button type="button" class="svp-nota" id="' + prefix + '-pb" aria-pressed="false" aria-label="' + _svickaEsc(t('player_listen')) + '" title="' + _svickaEsc(t('helper_player')) + '">' + _SVICKA_NOTA + '</button>'
+    + '<span class="svp-cas" id="' + prefix + '-cas" aria-hidden="true"></span></div></div>'
+    + (o && o.slova ? '<div class="nota-slova svp-slova" data-slova="' + o.slova + '" onclick="svickaPrepni(\'' + prefix + '\')">' + _svickaEsc(t(o.slova)) + '</div>' : '');
 }
 
 function svickaNapoj(prefix) {
@@ -75,7 +92,8 @@ function svickaNapoj(prefix) {
   if (!a || !cara || !nota || !box) return null;
   if (_SVICKY[prefix]) _SVICKY[prefix].zrus();
   var stopa = cara.firstElementChild;
-  var S = { p: 0, stav: 'klid', tah: false, bezi: false, casovac: null, nazev: '', runa: null };
+  var S = { p: 0, stav: 'klid', tah: false, bezi: false, casovac: null, nazev: '', runa: null, zavreno: false, zaznelo: false };
+  var vPruhu = !!box.closest('.nota-pruh'), cas = document.getElementById(prefix + '-cas');
 
   // Zamčená obrazovka / notifikace (owner 2026-10-29 „zamčený ok“: dřív tam nebyl název ani pauza). Název dává volající (svickaNazev —
   // jméno runy, výkladu, nadpis rituálu; text i funkce, ať se vezme v chvíli přehrání). Ovládání patří přehrávači, který hrál naposled.
@@ -106,6 +124,8 @@ function svickaNapoj(prefix) {
     stopa.style.setProperty('--p', S.p.toFixed(4));
     cara.setAttribute('aria-valuenow', Math.round(c)); cara.setAttribute('aria-valuemax', Math.round(dl));
     cara.setAttribute('aria-valuetext', _svickaCas(c) + ' / ' + _svickaCas(dl));
+    var zb = dl ? _svickaCas(Math.ceil(dl - c)) : '';   // jen kolik zbývá (owner 2026-12-31, T-53)
+    if (cas && cas.textContent !== zb) cas.textContent = zb;
   }
   function stav(s) {
     clearTimeout(S.casovac); S.stav = s;
@@ -115,30 +135,36 @@ function svickaNapoj(prefix) {
     if (s === 'jede' && !S.bezi) { S.bezi = true; requestAnimationFrame(krok); }
     if (s === 'klid' || s === 'tvori') S.p = 0;
     kresli(); drzi();
+    if (vPruhu) { if (s !== 'klid') _pruhVezmi(prefix); _pruhSrovnej(); svickaMistoKresli(prefix); }
   }
   function krok() {
     if (S.stav !== 'jede') { S.bezi = false; return; }
     if (!S.tah && delka()) { S.p = Math.min(1, a.currentTime / delka()); kresli(); }
     requestAnimationFrame(krok);
   }
-  // Podklad jen, dokud je čára přilepená nahoře a text pod ní projíždí (stejně jako tvar výkladu, .vt-drzi)
+  // Podklad v panelu návodu jen, dokud je čára přilepená nahoře a text pod ní projíždí (stejně jako tvar výkladu, .vt-drzi)
   function drzi() {
-    var cs = S.stav === 'jede' || S.stav === 'stoji' ? getComputedStyle(box) : null, r = cs && cs.position === 'sticky' ? box.getBoundingClientRect() : null, rodic = box.closest('.navod-text');
-    box.classList.toggle('drzi', !!r && r.height > 0 && (rodic ? rodic.scrollTop > 2 : r.top <= (parseFloat(cs.top) || 0) + 1));
+    var rodic = box.closest('.navod-text');
+    if (rodic) box.classList.toggle('drzi', (S.stav === 'jede' || S.stav === 'stoji') && rodic.scrollTop > 2);
   }
   // Čekání na hlas (owner 2026-10-29 „při všech čekáních na model by mělo jít vidět, že se něco děje“): světlo u noty dýchá, protože appka
-  // neví, kolik zbývá (server pošle hlas až celý). Po příchodu dvakrát blikne — výzva „ťukni na notu“.
-  function hotovo() { var cekal = S.stav === 'tvori'; stav('klid'); if (cekal) blikni(); }
+  // neví, kolik zbývá (server pošle hlas až celý). Po příchodu začne hrát sám. Kdo mezitím pruh zavřel nebo odešel, pustí si ho notou.
+  function hotovo() {
+    var m = document.getElementById(prefix + '-misto'), jiny = false;
+    for (var k in _SVICKY) if (k !== prefix && !_SVICKY[k].a.paused) jiny = true;
+    if (S.zavreno || jiny || !m || !m.getClientRects().length || (typeof navodOtevreny === 'function' && navodOtevreny())) stav('klid'); else hraj();
+  }
   function blikni() { box.classList.add('hotov'); S.casovac = setTimeout(function () { box.classList.remove('hotov'); }, 1700); }
   function ztisOstatni() { for (var k in _SVICKY) { var o = _SVICKY[k]; if (o !== api) o.ztis(); } }
   function hraj() {
     if (!a.getAttribute('src')) return;
     if (a.error) a.load();   // minule nedorazila: zkusit znovu, prohlížeč si chybu jinak pamatuje i po návratu signálu
-    ztisOstatni(); stav('jede');
+    S.zavreno = false; ztisOstatni(); stav('jede');
     // prohlížeč přehrání odmítl (bez gesta, chyba zvuku) → zpátky do klidu
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () {
       if (a.error && a.getAttribute('src') && typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // nahrávka nedorazila (2026-12-30: do té doby bez slova)
-      if (a.paused && S.stav === 'jede') { stav(a.currentTime ? 'stoji' : 'klid'); if (!a.error) blikni(); }   // iPhone nepustí hlas, který dorazil až po ťuknutí: ukázat, že čeká na další
+      // iPhone nepustí hlas, který dorazil až po ťuknutí: pruh zůstane venku a světlo u noty blikne, že čeká na další
+      if (a.paused && S.stav === 'jede') { stav(a.currentTime || (vPruhu && !a.error) ? 'stoji' : 'klid'); if (!a.error) blikni(); }
     });
   }
   function posun(nq) {   // posun na místo čáry: zvuk i světlo tam
@@ -150,7 +176,7 @@ function svickaNapoj(prefix) {
   }
   function qZBodu(e) { var r = stopa.getBoundingClientRect(); return (e.clientX - r.left) / r.width; }
 
-  function naPlay() { if (a.paused) return; ztisOstatni(); zamcena(); zamcenaStav(true); zamcenaPoloha(); if (S.stav !== 'jede') stav('jede'); }   // i spuštění zvenku (autoplay deníku, zamčená obrazovka)
+  function naPlay() { if (a.paused) return; S.zavreno = false; ztisOstatni(); zamcena(); zamcenaStav(true); zamcenaPoloha(); if (S.stav !== 'jede') stav('jede'); }   // i spuštění zvenku (zamčená obrazovka)
   function naPause() { zamcenaStav(false); if (!a.ended && S.stav === 'jede' && a.paused) stav('stoji'); }
   function naCas() { if (!S.tah && S.stav === 'stoji' && delka()) { S.p = Math.min(1, a.currentTime / delka()); kresli(); } }
   function naPrazdno() { if (S.stav !== 'tvori' && a.paused && !box.classList.contains('hotov')) stav('klid'); }   // nový zvuk při čekání
@@ -180,25 +206,85 @@ function svickaNapoj(prefix) {
     a: a,
     prepni: naNotu,
     nazev: function (n, runa) { S.nazev = n || ''; S.runa = runa || null; },
-    reset: function () { stav('klid'); },
-    tvor: function () { stav('tvori'); },
+    reset: function () { S.zavreno = S.zaznelo = false; stav('klid'); },
+    tvor: function () { S.zavreno = S.zaznelo = false; stav('tvori'); },
     hotovo: hotovo,
+    zaznelo: function () { stav('klid'); S.zaznelo = true; svickaMistoKresli(prefix); },
+    ukaz: function () { S.zavreno = false; _pruhVezmi(prefix); _pruhSrovnej(); },
+    // křížek: hlas skončí. Vyžádaný hlas se dál tvoří (je zaplacený), jen sám nezačne hrát.
+    zavri: function () { S.zavreno = true; if (S.stav === 'tvori') { _pruhSrovnej(); return; } stav('klid'); a.pause(); if (a.currentTime) a.currentTime = 0; },
     ztis: function () { if (!a.paused) a.pause(); },
     zrus: function () { clearTimeout(S.casovac); if (S.stav === 'jede') S.stav = 'klid'; udalosti.forEach(function (u) { u[0].removeEventListener(u[1], u[2]); });
       window.removeEventListener('scroll', drzi, { capture: true }); if (_SVICKY[prefix] === api) delete _SVICKY[prefix]; },
-    _stav: function () { return { p: S.p, stav: S.stav }; }   // jen pro kontroly
+    _stav: function () { return { p: S.p, stav: S.stav, zavreno: S.zavreno, zaznelo: S.zaznelo }; }
   };
   _SVICKY[prefix] = api;
   kresli();
-  if (a.autoplay) S.casovac = setTimeout(function () { if (a.paused && !a.currentTime && S.stav === 'klid') blikni(); }, 900);   // totéž v deníku (autoplay)
   return api;
 }
+
+// ─── MÍSTO HLASU pod runou ───────────────────────────────
+function svickaMisto(prefix) {
+  return '<button type="button" class="nota-misto" id="' + prefix + '-misto" aria-pressed="false" onclick="svickaTuk(\'' + prefix + '\')"><span class="nota-cara">' + _SVICKA_NOTA + '</span>'
+    + '<span class="nota-slova">' + _svickaEsc(t(SVICKA_MISTA[prefix].slova)) + '</span></button>';
+}
+// Ťuknutí na notu u textu: hlas máme → hrát / pauza; tvoří se → jen znovu ukázat pruh (podruhé se nežádá); nemáme → získat ho.
+function svickaTuk(prefix) {
+  var s = _SVICKY[prefix]; if (!s) return;
+  if (s._stav().stav === 'tvori') s.ukaz(); else if (s.a.getAttribute('src')) s.prepni(); else SVICKA_MISTA[prefix].vyrob();
+}
+// Nota a čára se nemění, jen slova: při čekání řeknou, na co se čeká. Místo se může překreslit (deník), proto se hledá podle ID.
+function svickaMistoKresli(prefix) {
+  var m = document.getElementById(prefix + '-misto'), s = _SVICKY[prefix]; if (!m || !s) return;
+  var st = s._stav(), sl = m.querySelector('.nota-slova'), text = t(st.zaznelo ? 'voice_btn_done' : st.stav === 'tvori' ? 'voice_btn_loading' : SVICKA_MISTA[prefix].slova);
+  if (sl.textContent !== text) sl.textContent = text;
+  if (m.getAttribute('aria-pressed') !== String(st.stav === 'jede')) m.setAttribute('aria-pressed', String(st.stav === 'jede'));
+  var vyp = st.zaznelo || m.hasAttribute('data-ceka');   // data-ceka = text čtení se ještě píše
+  if (m.disabled !== vyp) m.disabled = vyp;
+}
+
+// ─── PRUH Z LIŠTY ────────────────────────────────────────
+var PRUH_VYSKA = 48;   // = .nota-pruh-in v runar-reader.css
+var _pruh = { p: '', ven: false, uklid: null };
+function pruhVyska() { return _pruh.ven ? PRUH_VYSKA : 0; }   // součást _podListou() (runar-pohyb.js)
+function svickaPruhPostav() {   // jednou při startu; zvuk pak nikdo nepřekresluje, takže neutichne s obrazovkou
+  var h = document.getElementById('nota-pruh-hraci'); if (!h) return;
+  h.innerHTML = Object.keys(SVICKA_MISTA).map(function (p) { return svickaHtml(p, ''); }).join('');
+  Object.keys(SVICKA_MISTA).forEach(svickaNapoj);
+}
+function _pruhVezmi(prefix) {
+  if (_pruh.p === prefix) return;
+  _pruh.p = prefix;
+  document.querySelectorAll('.nota-pruh .svp').forEach(function (e) { e.classList.toggle('aktiv', e.id === prefix + '-svp'); });
+}
+// Pruh je venku, dokud hlas hraje, stojí nebo se tvoří, člověk ho nezavřel a místo hlasu je na obrazovce (jiná záložka = schovaný, po návratu
+// zase tam, kde hlas stál). Volá ho každá změna stavu, showAppTab a hlídač obrazovky v runar-pohyb.js.
+// Obsah stránky se pod pruhem posune, jen když je nota u textu vidět; kdo čte níž, tomu řádek neuskočí (stránka se odroluje o totéž).
+function _pruhSrovnej() {
+  var l = document.querySelector('.topbar'), s = _SVICKY[_pruh.p]; if (!l || !s) return;
+  var m = document.getElementById(_pruh.p + '-misto'), videt = !!m && m.getClientRects().length > 0, st = s._stav();
+  svickaMistoKresli(_pruh.p);
+  var ven = videt && !st.zavreno && st.stav !== 'klid'; if (ven === _pruh.ven) return;
+  var k = document.documentElement, y = window.scrollY, el = document.getElementById('nota-pruh');
+  var plynule = videt && (ven ? m.getBoundingClientRect().bottom > _podListou() : y < PRUH_VYSKA);
+  if (!ven && videt && el.contains(document.activeElement)) m.focus({ preventScroll: true });
+  _pruh.ven = ven;
+  k.style.overflowAnchor = 'none'; k.classList.toggle('pruh-plynule', plynule); l.classList.toggle('nota-ven', ven);
+  k.style.setProperty('--pruh', pruhVyska() + 'px'); _navVyska();
+  if (videt && !plynule) window.scrollTo(0, Math.max(0, y + (ven ? PRUH_VYSKA : -PRUH_VYSKA)));
+  clearTimeout(_pruh.uklid); _pruh.uklid = setTimeout(function () { k.style.overflowAnchor = ''; k.classList.remove('pruh-plynule'); }, 420);
+}
+function pruhZavri() { var s = _SVICKY[_pruh.p]; if (s) s.zavri(); }
+
 function svickaPopisky() {   // aria popisky v jazyce appky (volá updateUIText — statický překlad, §14)
   for (var k in _SVICKY) {
     var n = document.getElementById(k + '-pb'), v = document.getElementById(k + '-sv');
     if (n) { n.setAttribute('aria-label', t('player_listen')); n.title = t('helper_player'); }
     if (v) v.setAttribute('aria-label', t('player_seek'));
+    svickaMistoKresli(k);
   }
+  document.querySelectorAll('.svp-slova').forEach(function (e) { e.textContent = t(e.getAttribute('data-slova')); });
+  var x = document.getElementById('nota-zavri'); if (x) x.setAttribute('aria-label', t('navod_zavrit'));
 }
 function svickaPrepni(prefix) { var s = _SVICKY[prefix]; if (s) s.prepni(); }
 function svickaNazev(prefix, nazev, runa) { var s = _SVICKY[prefix]; if (s) s.nazev(nazev, runa); }   // název (a runa) na zamčené obrazovce — text/objekt nebo funkce
@@ -207,6 +293,7 @@ function svickaZtisVse() { for (var k in _SVICKY) svickaZtis(k); }
 function svickaZtis(prefix) { var s = _SVICKY[prefix]; if (s) s.ztis(); }
 function svickaTvor(prefix) { var s = _SVICKY[prefix]; if (s) s.tvor(); }
 function svickaHotovo(prefix) { var s = _SVICKY[prefix]; if (s) s.hotovo(); }   // hlas dorazil (src nastavený)
+function svickaZaznelo(prefix) { var s = _SVICKY[prefix]; if (s) s.zaznelo(); }
 function svickaStop(prefix) {   // zastavit a vyprázdnit (nové čtení, jiný jazyk); removeAttribute + load(), ne src='' (viz svickaHtml)
   var a = document.getElementById(prefix + '-a'), s = _SVICKY[prefix];
   if (s && a && !a.paused) s.ztis();

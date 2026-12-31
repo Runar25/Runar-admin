@@ -295,6 +295,11 @@
       </button>
     </div>
   </div>
+  <!-- PŘEHRÁVAČ (2026-12-31, T-56): vysune se zpod lišty po ťuknutí na notu pod runou; uvnitř svickaPruhPostav, chování runar-svicka.js -->
+  <div class="nota-pruh" id="nota-pruh"><div class="nota-pruh-in"><div class="nota-pruh-rada">
+    <div id="nota-pruh-hraci"></div>
+    <button type="button" class="nota-zavri" id="nota-zavri" onclick="pruhZavri()"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+  </div></div></div>
   <!-- POHYB DO STRAN (2026-12-26, DECISIONS 2026-12-26 (2)): řádek se šipkou a názvem obrazovky, z něj nabídka; runar-pohyb.js.
        Ikony a jména položek plní _zalozka (runar-app.js), RUNE OF THE DAY ukazuje _rodPaint. K Rúnarovi vede posun a nápis RÚNAR. -->
   <nav class="nav" id="nav">
@@ -599,6 +604,8 @@
       <!-- Reading layers (single rune) -->
       <div class="layer1" id="single-layer1">
         <div class="layer1-lbl" id="layer1-lbl">✦ RÚNAR SPEAKS</div>
+        <!-- Místo hlasu: nota a slova pod runou, chyba hlasu pod ní. K výkladu ho pod jeho hlavičku přestěhuje _hlasMisto (runar-reading.js). -->
+        <div id="cap-host" hidden><div class="status" id="st-voice"></div></div>
         <div class="out-txt" id="out-short"></div>
       </div>
       <div class="layer2" id="single-layer2">
@@ -641,15 +648,6 @@
       <!-- Po zakládacích Nornách: do stromu až na klik (KUKY 2026-10-11 „až si to přečtu a jsem spokojený, kliknu na zobrazit strom“).
            Text = atab_tree; ukazuje _syncFoundingLock() v runar-reading.js. -->
       <button class="btn-full small" id="founding-to-tree" style="display:none;" onclick="showAppTab('tree')"></button>
-      <!-- Voice -->
-      <button class="btn-voice" id="btn-generate-voice" onclick="generateVoice()" disabled></button>
-      <div class="audio-player" id="audio-player">
-        <div class="audio-player-lbl" id="audio-player-lbl">RÚNAR SPEAKS</div>
-        <!-- 2026-10-10: přehrávač staví _makeCapPlayer('cap') v runar-app.js — jediný přehrávač appky (KUKY „jen jeden typ“);
-             do té doby tu stál vlastní (s ztlumením) a kolekce s deníkem měly jiný. -->
-        <div id="cap-host"></div>
-      </div>
-      <div class="status" id="st-voice"></div>
       <!-- Ask Rúnar — follow-up Q&A (Premium, one question per reading) -->
       <div id="ask-runar" style="display:none;">
         <button class="ask-lbl" id="ask-lbl" type="button" aria-expanded="false"
@@ -923,16 +921,13 @@
       <div class="rack" id="cd-rack" role="slider" tabindex="0"></div>
       <div class="runa-tema" id="cd-tema"></div>
       <div id="cd-body">
+      <!-- hlas jako u čtení: nota pod runou, po ťuknutí se pod ní rozvinou Rúnarova slova (jiná než popis níž) -->
+      <div id="cd-nota"></div>
+      <div id="cd-listen"><div><div class="coll-audio-text" id="cd-audio-text"></div></div></div>
       <div class="coll-detail-shape" id="cd-shape"></div>
       <div class="coll-detail-sep"></div>
       <!-- Text TEHLE runy (KUKY 2026-09-23) — UI_TEXT.coll_rune, maluje _paintCollRuneText() v runar-app.js. -->
       <div class="coll-rune-text" id="cd-rune-text"></div>
-      <!-- hlas jako u čtení: tlačítko, po ťuknutí přehrávač a mluvený text -->
-      <button type="button" class="btn-voice" id="cd-voice-btn" onclick="poslechKolekce()"></button>
-      <div id="cd-listen">
-        <div class="hlas-nad" id="cd-audio-player"></div>
-        <div class="coll-audio-text" id="cd-audio-text"></div>
-      </div>
       </div>
     </div>
     </div>

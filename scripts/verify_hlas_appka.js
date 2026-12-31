@@ -5,7 +5,7 @@
 // Kontrola pouští skutečnou appku z pracovního stromu v prohlížeči bez okna; proxy čtení i hlasu a databáze jsou podvržené jen v něm
 // (nic se neodesílá ani neúčtuje). Prochází: (A) uložené čtení → hlas posílá jeho reading_id, žádný podpis · (B) přepnutí jazyka =
 // nové čtení; po návratu hlas patří ke čtení NA OBRAZOVCE, ne k poslednímu · (C) čtení pro někoho jiného (neukládá se) → podpis
-// z claude-proxy, žádné reading_id · (D) „už zaznělo“ (409) → tlačítko „Rúnar promluvil“, žádná chyba · (E) deník: hlas u single
+// z claude-proxy, žádné reading_id · (D) „už zaznělo“ (409) → u noty stojí „Rúnar promluvil“, žádná chyba · (E) deník: hlas u single
 // i výkladu, zakládací Norny bez hlasu, ťuknutí pošle id své karty a pustí uložený hlas · (F) menu: počet hlasů jen testerovi ·
 // (G) přepnutí jazyka během tvorby výkladu počká, až výklad doběhne · (H) nahrávka se s hlavičkami ostré adresy opravdu dostane do
 // přehrávače ve čtení, v deníku i v runě dne.
@@ -81,12 +81,12 @@ const srv = http.createServer((req, res) => {
   const cteni = async (L, mode) => ev(`(async () => {
     lang = ${JSON.stringify(L)}; _readingMode = ${JSON.stringify(mode)};
     readerRune = RUNES.find(r => r.n === 'Fehu'); await _generateReading();
-    const b = document.getElementById('btn-generate-voice');
-    return { vis: b && b.style.display !== 'none', dis: b && b.disabled, short: (document.getElementById('out-short') || {}).innerText };
+    const b = document.getElementById('cap-misto');
+    return { vis: b && !document.getElementById('cap-host').hidden, dis: b && b.disabled, short: (document.getElementById('out-short') || {}).innerText };
   })()`);
-  const hlas = async () => ev(`(async () => { const n0 = window.__hlas.length; await generateVoice(); const b = document.getElementById('btn-generate-voice');
+  const hlas = async () => ev(`(async () => { const n0 = window.__hlas.length; await generateVoice(); const b = document.getElementById('cap-misto');
     window.__zdroj = (document.getElementById('cap-a') || { getAttribute() {} }).getAttribute('src') || '';
-    return { zdroj: window.__zdroj, body: window.__hlas.slice(n0)[0] || null, btn: b.textContent, dis: b.disabled, st: (document.getElementById('st-voice') || {}).textContent }; })()`);
+    return { zdroj: window.__zdroj, body: window.__hlas.slice(n0)[0] || null, btn: b.innerText, dis: b.disabled, st: (document.getElementById('st-voice') || {}).textContent }; })()`);
 
   // (A) uložené čtení EN
   const a = await cteni('en', 'mine');
@@ -120,14 +120,14 @@ const srv = http.createServer((req, res) => {
       { id: 'j-spread', rune_name: 'NORNS', rune_glyph: '', lang: 'is', short_text: 'ᚠ FEHU · ᚢ URUZ · ᚦ THURISAZ', deep_text: 'Výklad v deníku.', area: 'spread', drawn_at: new Date().toISOString() },
       { id: 'fnd1', rune_name: 'NORNS', rune_glyph: '', lang: 'en', short_text: 'ᚠ FEHU · ᚢ URUZ · ᚦ THURISAZ', deep_text: 'Zakládací Norny.', area: 'spread', drawn_at: new Date().toISOString() },
     ]);
-    const tl = ['cj-single', 'cj-spread', 'cfnd1'].map(k => { otevriZaznam(k); return !!document.getElementById('jvoice-btn'); });
+    const tl = ['cj-single', 'cj-spread', 'cfnd1'].map(k => { otevriZaznam(k); return !!document.getElementById('jv-misto'); });
     otevriZaznam('cj-single');
-    const kolekce = document.querySelectorAll('[id^="jaudio-btn-"]').length, popisek = (document.getElementById('jvoice-btn') || {}).textContent || '';
+    const kolekce = document.querySelectorAll('[id^="jaudio-btn-"]').length, popisek = (document.getElementById('jv-misto') || {}).innerText || '';
     window.__odpoved = { status: 200, body: { audio_url: 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA', stored: true } };
     otevriZaznam('cj-spread');
     const n0 = window.__hlas.length; await playReadingVoice(); window.__odpoved = null;
-    const body = window.__hlas.slice(n0)[0] || null, btn = document.getElementById('jvoice-btn');
-    const v = { zdroj: ((document.getElementById('jv-a') || { getAttribute() {} }).getAttribute('src') || ''), tl, body, btn: btn && btn.textContent, prehravac: !!(document.getElementById('jvoice') || {}).innerHTML, kolekce, popisek };
+    const body = window.__hlas.slice(n0)[0] || null, btn = document.getElementById('jv-misto');
+    const v = { zdroj: ((document.getElementById('jv-a') || { getAttribute() {} }).getAttribute('src') || ''), tl, body, btn: btn && btn.innerText, prehravac: _SVICKY.jv._stav().stav, pruh: pruhVyska(), kolekce, popisek };
     // odchod ze záznamu hlas ukončí: přehrávač bez zdroje, žádný zvuk dál (2026-12-26)
     const a = document.getElementById('jv-a'); otevriZaznam('cj-single'); v.konec = !!a && !a.getAttribute('src');
     return v;
@@ -137,13 +137,10 @@ const srv = http.createServer((req, res) => {
     const k = 'cnej', v = {};
     renderJournal([{ id: 'nej', rune_name: 'Fehu', rune_glyph: 'ᚠ', lang: 'en', short_text: 'Nejnovější.', deep_text: '', area: null, drawn_at: new Date(Date.now() + 1000).toISOString() }]);
     v.prvni = _jVidet[0].k === k; otevriZaznam(k);
-    // „ticho“ jako v čerstvě otevřené appce, kde v deníku ještě nic nehrálo: po prvním hlasu zavření záznam překreslí a hlas zastaví
-    // jiná pojistka, takže by kontrola chybu nepoznala (útok 2026-12-26 prošel)
-    delete _SVICKY.jv;
     const p = playReadingVoice(); zavriZaznam(); await p;
     v.ticho = !((document.getElementById('jv-a') || { getAttribute() { return ''; } }).getAttribute('src'));
     otevriZaznam(k); await playReadingVoice(); zavriZaznam(); otevriZaznam(k);
-    const b = document.getElementById('jvoice-btn'); v.znovu = !!b && !b.disabled;
+    const b = document.getElementById('jv-misto'); v.znovu = !!b && !b.disabled && _SVICKY.jv._stav().stav === 'klid';
     return v;
   })()`);
   ok('(E) deník: po zavření a novém otevření nejnovějšího záznamu jde hlas pustit znovu', e2 && e2.prvni && e2.znovu, JSON.stringify(e2));
@@ -173,7 +170,7 @@ const srv = http.createServer((req, res) => {
     _pendAdd = puvPend; callProxy = puv; _needsQuestionConsent = puvSouhlas;
     const f = window.fetch; window.fetch = async (u, o) => { if (String(u) === EL_PROXY) await ceka(400); return f(u, o); };
     const h2 = generateVoice(); resetReader(); await runa('Jera'); await h2; window.fetch = f;
-    const b = document.getElementById('btn-generate-voice'); v.hlasDalsi = !b.disabled && b.textContent.trim() === t('voice_btn').trim(); v.prehravac = document.getElementById('audio-player').classList.contains('visible');
+    const b = document.getElementById('cap-misto'); v.hlasDalsi = !b.disabled && b.innerText.trim() === t('voice_btn').trim(); v.prehravac = !!(document.getElementById('cap-a').getAttribute('src') || pruhVyska());
     callProxy = async function () { await ceka(300); return puv.apply(null, arguments); }; readerRune = RUNES.find((r) => r.n === 'Isa');
     const c = readRune(); await ceka(60); resetReader(); v.formular = document.getElementById('reader-output').style.display === 'none'; await c; callProxy = puv;
     v.vratilo = document.getElementById('reader-output').style.display !== 'none' && !!_rtNyni().short; return v;
@@ -185,7 +182,7 @@ const srv = http.createServer((req, res) => {
 
   ok('(E) deník: tlačítko hlasu u single i výkladu, u zakládacích Noren ne', e && e.tl && e.tl[0] && e.tl[1] && !e.tl[2], JSON.stringify(e && e.tl));
   ok('(E) deník: ťuknutí pošle id otevřeného čtení a jeho jazyk', e && e.body && e.body.reading_id === 'j-spread' && e.body.lang === 'is', JSON.stringify(e && e.body));
-  ok('(E) deník: uložený hlas se pustí (přehrávač, tlačítko „promluvil“)', e && e.prehravac && String(e.btn).trim() === String(done).trim(), JSON.stringify(e));
+  ok('(E) deník: uložený hlas se pustí v pruhu z lišty a nota u textu zůstane, jak byla', e && e.prehravac === 'jede' && e.pruh > 0 && String(e.btn).trim() === e.popisek.trim(), JSON.stringify(e));
   // owner 2026-10-11: „z kolekce? to je určitě špatně. ty mají být jen v kolekci“ · „něco ‚hear the reading‘ by znělo asi lépe“
   ok('(E) deník: Rúnarova slova o runě z Kolekce v deníku nejsou, tlačítko hlasu čtení zní „hear the reading“', e && e.kolekce === 0 && /HEAR THE READING/.test(e.popisek),
      JSON.stringify({ kolekce: e && e.kolekce, popisek: e && e.popisek }));

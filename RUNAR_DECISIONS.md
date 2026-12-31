@@ -172,3 +172,13 @@
 - **Přelom roku:** zkontrolovaný (měsíční čtení, runa dne, sváteční obrazy, večerní vydání), nic neopravováno. Hlídač smazaných zpráv by se spletl jen 31. srpna, opraveno.
 - **Nosič:** `scripts/verify_cesty_cteni.js` (M), (O), `scripts/verify_server_podvrh.js`, devět útoků v `scripts/protipriklady.py`.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `docs/stav/CODE-tune.md`, `RUNAR_BACKLOG.md`.
+
+## 2026-12-31 (3) — Přehrávač se vysouvá z lišty, nota pod runou stojí pořád
+
+- **Rozhodl:** owner 2026-12-31 (rozhodnutí, T-56): *„ano, postav pruh z lišty a notu pod runou. nevim jestli neni lepsi mizejici notu nechat kde je. prijde mi zbytecne aby mizela a zase se objevovala.“*
+- **Co:** ve čtení, výkladech, runě dne, Kolekci a deníku stojí nota a slova pod runou nad textem a za hlasu se nemění. Přehrávač vyjede pod lištou: nota (pauza), čára, zbývající čas, křížek úplně vpravo; po dohrání se zasune sám. Návod a BEFORE WE BEGIN mají přehrávač v panelu.
+- **Naše volby:** hlas po načtení začne sám (ve čtení do té doby čekal na druhé ťuknutí). Kdo při čekání dá křížek nebo odejde, tomu nezačne a pustí si ho notou. V Kolekci se Rúnarova slova rozvinou pod notou, popis runy zůstane pod nimi. Čtený řádek při zasunutí pruhu neuskočí.
+- **Slova při čekání:** *RÚNAR GATHERS HIS VOICE…* (stálo v náhledu) a *RÚNAR TEKUR TIL MÁLS…* místo „RÚNAR IS SPEAKING…“, které svítilo, i když ještě mlčel.
+- **Hranice:** iPhone smí hlas, který dorazil až po ťuknutí, odmítnout; pak zůstane pruh venku, světlo u noty blikne a stačí ťuknout. Skutečný telefon nezkoušen.
+- **Nosič:** `scripts/verify_svicka.js` (nota, pruh, čas, křížek), `verify_telefon.js`, `verify_vyznam_runy.js` (H), útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `docs/projekt-mapa.md`, `docs/stav/CODE-tune.md`, `docs/nahledy/2026-12-31-hlas-misto-a-podoba/README.md`.

@@ -480,7 +480,8 @@ body:has(#side-panel.open) #br-btn{display:none;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
 .coll-detail-shape{color:var(--read);line-height:var(--read-line);}   /* = .coll-audio-text (KUKY: „stejný jako ostatní písmo“) */
 .coll-detail-sep{width:264px;max-width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent);margin:20px auto;}
-.coll-detail .btn-voice{margin-top:28px;} #cd-listen[data-voice]{margin-top:28px;} .coll-audio-text:empty{display:none;}
+#cd-listen{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease,margin .5s ease;} #cd-listen>div{overflow:hidden;min-height:0;} #cd-listen.on{grid-template-rows:1fr;margin-bottom:26px;}
+@media (prefers-reduced-motion:reduce){#cd-listen{transition:none;}}
 .coll-audio-text{color:var(--read);line-height:var(--read-line);}
 /* Návod pod statickou runou (2026-09-23). Popisek = týž vzhled jako popisek Asku (malé kapitálky,
    +/−), ale vlastní třída: .ask-lbl dědí font a barvu z rodiče, v Kolekci by vypadal jinak. */
@@ -846,13 +847,10 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .layer1-lbl.pulsing,.layer2-lbl.pulsing{animation:pulse-fade 1.4s ease-in-out infinite;}
 
 /* ── VOICE ── */
-#btn-zpet{margin-top:22px;}   /* 2026-11-01: odstup od HEAR RÚNAR SPEAK, ať se netrefí omylem */
+#btn-zpet{margin-top:22px;}   
 .btn-voice{width:100%;padding:14px;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'Cinzel',serif;letter-spacing:1.5px;cursor:pointer;transition:all 0.25s;margin-top:4px;}
 .btn-voice:hover:not(:disabled){border-color:var(--blue);color:var(--blue);}
 .btn-voice:disabled{opacity:0.45;cursor:not-allowed;}
-.audio-player{display:none;margin-top:22px;}   /* bez rámečku (owner 2026-12-31 „nechci nikde zvuk v zvlastnim ramecku“) */
-.audio-player.visible{display:block;}
-.audio-player-lbl{font-family:'Cinzel',serif;letter-spacing:3px;color:var(--gold);margin-bottom:4px;opacity:0.9;text-align:center;}
 /* ── PŘEHRÁVAČ = SVĚTLO NA ZLATÉM PROUŽKU — jediný v appce; staví ho runar-svicka.js (owner 2026-12-31, náhled .hs v
    docs/nahledy/2026-12-28-prostredi-v4/stranky.py). Čára = .coll-detail-sep. V klidu nota uprostřed, za hlasu (.jede) vlevo a po stopě jde světlo;
    za ním zůstává rozsvícená. --p (0–1) nastavuje skript podle zvuku. */
@@ -861,7 +859,7 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .svp-cara{position:absolute;inset:0;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;}
 .svp-cara::before,.svp-stopa{position:absolute;top:27px;height:1px;transition:opacity .4s;}
 .svp-cara::before{content:'';left:0;right:0;background:linear-gradient(to right,transparent,rgba(255,191,0,.75) 42%,transparent 42.1%,transparent 57.9%,rgba(255,191,0,.75) 58%,transparent);}
-.svp-stopa{left:44px;right:8px;opacity:0;background:rgba(255,191,0,.24);}
+.svp-stopa{left:44px;right:44px;opacity:0;background:rgba(255,191,0,.24);}
 .svp-stopa::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(255,191,0,.3),rgba(255,191,0,.95));transform-origin:0 50%;transform:scaleX(var(--p,0));}
 .svp-stopa::after,.svp-rada::after{content:'';position:absolute;width:60px;height:19px;background:radial-gradient(closest-side,var(--flame-core),rgba(255,191,0,.4) 35%,transparent);pointer-events:none;}
 .svp-stopa::after{left:calc(var(--p,0)*100% - 30px);top:-9px;}
@@ -873,13 +871,34 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 /* čekání na hlas: světlo pod notou dýchá, po příchodu dvakrát blikne */
 .svp-rada::after{left:50%;top:9px;width:96px;height:36px;margin-left:-48px;opacity:0;}
 .svp.tvori .svp-rada::after{opacity:.35;animation:svpDech 2.4s ease-in-out infinite;} .svp.hotov .svp-rada::after{animation:svpDech .8s ease-in-out 2;}
+/* kolik zbývá: za čarou, střed číslic na čáře (owner 2026-12-31, T-53) */
+.svp-cas{position:absolute;right:6px;top:18.5px;width:32px;height:18px;font:500 var(--po)/18px 'Cinzel',serif;color:var(--gold-soft);opacity:0;transition:opacity .4s;pointer-events:none;} .svp.jede .svp-cas{opacity:1;}
 @keyframes svpDech{0%,100%{opacity:.08;}50%{opacity:.6;}}
-/* dokud hlas hraje, zůstává čára na očích: nad textem přilepená nahoře, pod textem (čtení, deník) dole */
+/* panel návodu: přehrávač stojí v něm a za hlasu drží nahoře */
 .hlas-nad{display:contents;}
-.svp.jede{position:sticky;top:var(--pod-listou,76px);z-index:5;} .navod-text .svp.jede{top:0;}
+.navod-text .svp{margin:0;} .navod-text .svp.jede{position:sticky;top:0;z-index:5;}
 .svp.drzi::before{content:'';position:absolute;inset:-8px 0 -6px;z-index:-1;background:linear-gradient(var(--bg) 85%,transparent);pointer-events:none;}
-.audio-player .svp,.jcard-audio-player .svp{position:relative;top:auto;margin-bottom:0;}
-.audio-player:has(.jede),.jcard-audio-player:has(.jede){position:sticky;bottom:env(safe-area-inset-bottom);z-index:5;background:var(--bg);}
+/* MÍSTO HLASU pod runou: čára, nota a slova, k čemu to je. Stojí pořád stejně, i když hlas hraje (owner 2026-12-31 „mizejici notu nechat kde je“). */
+.nota-misto{display:block;width:264px;max-width:100%;height:62px;margin:-8px auto 14px;padding:0;border:0;background:none;color:var(--gold);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s;}
+.nota-misto:disabled{opacity:.5;cursor:default;}
+.nota-cara{position:relative;display:block;height:40px;}
+.nota-cara::before{content:'';position:absolute;left:0;right:0;top:22px;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75) 42%,transparent 42.1%,transparent 57.9%,rgba(255,191,0,.75) 58%,transparent);}
+.nota-cara svg{position:absolute;left:50%;top:9px;width:26px;height:26px;margin-left:-13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.nota-slova{display:block;font:var(--dr)/18px 'Cinzel',serif;letter-spacing:2px;color:var(--gold-soft);text-align:center;white-space:nowrap;} .svp-slova{margin:-9px 0 14px;cursor:pointer;}
+.nota-misto:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:2px;}
+/* PRUH Z LIŠTY: vyjede zpod řádku se šipkou a má jeho barvu. Nota (pauza) vlevo pod ‹ BACK, křížek úplně vpravo pod „Aa“. Výška 48 = PRUH_VYSKA. */
+.nota-pruh{position:absolute;left:0;right:0;top:calc(100% + 26px);z-index:1;height:49px;overflow:hidden;visibility:hidden;pointer-events:none;transition:visibility 0s .34s;}
+.nota-ven .nota-pruh{visibility:visible;pointer-events:auto;transition:none;}
+.nota-pruh-in{height:48px;background:var(--bg);border-bottom:1px solid rgba(255,191,0,.16);transform:translateY(-100%);transition:transform .34s cubic-bezier(.2,.7,.2,1);}
+.nota-ven .nota-pruh-in{transform:none;}
+.nota-pruh-rada{position:relative;height:47px;max-width:640px;margin:0 auto;}
+.nota-pruh .svp{display:none;height:47px;margin:0;} .nota-pruh .svp.aktiv{display:block;} .nota-pruh .svp-rada{width:auto;top:-3px;}
+.nota-pruh .svp-nota,.nota-pruh .svp.jede .svp-nota{left:29px;transition:none;} .nota-pruh .svp-cara::before{display:none;}
+.nota-pruh .svp-stopa{left:50px;right:88px;opacity:1;} .nota-pruh .svp:not(.jede) .svp-stopa::after{opacity:0;} .nota-pruh .svp-rada::after{left:29px;} .nota-pruh .svp-cas{right:46px;}
+.nota-zavri{position:absolute;right:0;top:0;width:46px;height:47px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--gold-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.nota-zavri svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;} .nota-zavri:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:-6px;}
+.pruh-plynule .appka .app{transition:padding-top .34s cubic-bezier(.2,.7,.2,1);}
+@media (prefers-reduced-motion:reduce){.nota-pruh,.nota-pruh-in,.nota-misto,.pruh-plynule .appka .app{transition:none!important;}}
 @media (prefers-reduced-motion:reduce){.svp *,.svp *::before{transition:none!important;} .svp-rada::after{animation:none!important;}}
 /* Ovládání přehrávání růstu stromu (runar-tree.js): šipky .cap-btn a posuvník .cap-seek v řádku .cap — do 2026-10-29 i přehrávač hlasu. */
 .cap{display:flex;align-items:center;gap:12px;}
@@ -1090,7 +1109,6 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .jcard-text{color:var(--read);line-height:var(--read-line);} .jcard-text + .jcard-text{margin-top:12px;}
 .jcard-thought{line-height:1.55;font-style:italic;color:var(--gold);text-align:center;margin:18px 8px 0;}
 .jcard-life-rune{font-family:'Cinzel',serif;letter-spacing:1.5px;color:var(--muted);margin-top:14px;}
-.jcard-audio-player{margin-top:10px;}
 .j-open > .flbl{margin-top:22px;} .j-open .txt{display:block;resize:none;overflow:hidden;line-height:1.5;}   /* výšku podle textu dává _jVyska */ .j-open .txt ~ .btn-voice{margin-top:18px;}
 .j-next{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:12px;border-top:1px solid rgba(255,191,0,.18);}
 .j-next button{display:flex;align-items:center;gap:9px;padding:10px 0;letter-spacing:1.2px;text-transform:uppercase;} .j-next button:hover{color:var(--gold);}
@@ -1385,7 +1403,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .appka .hero{max-height:none;opacity:1;transition:none;border-bottom:0;}
 .appka:not(.jen-runar) .hero:not(.nav-vedle){display:none;}
 html:not(.nav-tah) .appka.jen-runar .app{display:none;}
-.appka .app{padding-top:38px;}
+.appka .app{padding-top:calc(38px + var(--pruh,0px));}   /* --pruh = přehrávač venku (runar-svicka.js) */
 .nav-tah{overflow-x:clip;}
 .nav-vedle{position:fixed;z-index:1;overflow:hidden;}
 .nav-jede{transition:transform .3s cubic-bezier(.25,.8,.3,1);}
@@ -1406,9 +1424,9 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
   .appka .hero-portrait-wrap img{object-fit:contain;object-position:50% 50%;width:auto;aspect-ratio:2/3;margin:0 auto;
     -webkit-mask-image:linear-gradient(to right,transparent,black 13%,black 72%,transparent),linear-gradient(to bottom,transparent,black 11%,black 84%,transparent);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(to right,transparent,black 13%,black 72%,transparent),linear-gradient(to bottom,transparent,black 11%,black 84%,transparent);mask-composite:intersect;}
-  .appka .app{padding-top:40px;}
+  .appka .app{padding-top:calc(40px + var(--pruh,0px));}
   /* řádek se šipkou má ‹ ›, nabídka je jeden řádek 46 px na jeho místě a dá se připnout */
-  .nav-rada{height:28px;gap:22px;}
+  .nav-rada{height:28px;gap:22px;} .nota-pruh{top:calc(100% + 28px);} .nav-pripnuto .nota-pruh{top:100%;}
   .nav-sipka{font-size:var(--po);letter-spacing:1.8px;gap:8px;}
   .nav-strana{display:block;padding:2px 12px 6px;background:none;border:0;cursor:pointer;color:var(--gold);font-family:'Cinzel',serif;font-size:24px;line-height:1;opacity:.85;}
   .nav-strana:hover{opacity:1;}
@@ -1429,7 +1447,7 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
   /* nabídka stojí na místě řádku: ‹ BACK je na jejím levém kraji */
   .nav-ote .nav-back,.nav-pripnuto .nav-back{visibility:visible;position:absolute;left:20px;top:0;height:46px;padding:0 12px;}
   .nav-pripnuto .nav-back{top:auto;bottom:100%;}
-  .appka:has(.nav-pripnuto) .hero{padding-top:0;} .appka:has(.nav-pripnuto) .app{padding-top:14px;}
+  .appka:has(.nav-pripnuto) .hero{padding-top:0;} .appka:has(.nav-pripnuto) .app{padding-top:calc(14px + var(--pruh,0px));}
 }
 /* Runes Collection na počítači: runy vlevo (drží při rolování), vysvětlení vpravo (owner 2026-12-26 „ano, … vedle sebe.“, DECISIONS 2026-12-26 (3));
    na telefonu buď mřížka, nebo otevřená runa přes celou obrazovku (2026-12-26 (7)) */

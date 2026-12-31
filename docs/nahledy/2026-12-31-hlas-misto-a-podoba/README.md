@@ -1,4 +1,4 @@
-# Hlas bez rámečku: kde stojí a jak vypadá (T-51 až T-53) — vybráno, čeká potvrzení pruhu z lišty (T-56)
+# Hlas bez rámečku: kde stojí a jak vypadá (T-51 až T-53) — vybráno a postavené (T-56 „ano“, DECISIONS 2026-12-31 (3))
 
 Náhled: [`../2026-12-31-hlas-misto-a-podoba.html`](../2026-12-31-hlas-misto-a-podoba.html) · sestavení `python -X utf8 docs/nahledy/2026-12-31-hlas-misto-a-podoba/stranka.py`
 
@@ -27,5 +27,5 @@ Náhled: [`../2026-12-31-hlas-misto-a-podoba.html`](../2026-12-31-hlas-misto-a-p
 
 Pruh: nota = pauza, křížek hlas ukončí a pruh zasune, po dohrání se zasune sám. Je-li člověk uprostřed textu, řádky zůstanou na místě (změřeno v náhledu, do 2 px). Počítač a skutečný telefon nezkoušené.
 
-*RÚNAR GATHERS HIS VOICE…* je návrh, ne schválený text; islandsky se napíše a ověří až po výběru.
+Rozdíl proti třetímu náhledu (owner): nota pod runou za hlasu nemizí. *RÚNAR GATHERS HIS VOICE…* je v appce, islandsky *RÚNAR TEKUR TIL MÁLS…*.
 **Hranice:** v náhledu není zvuk, čekání je zkrácené na 6 s (skutečné neměřeno). Na skutečném telefonu nezkoušeno.

@@ -339,7 +339,7 @@ function _vtUkaz(i, posun) {
 function _vtKrok() {
   var a = document.getElementById('cap-a');
   if (!a || !_vtRezim() || !a.duration || !isFinite(a.duration)) return;
-  if (a.paused && !a.currentTime) return;   // po dohrání se zvuk vrátí na začátek: tvar už má být zase velký (do 2026-12-31 zůstal zmenšený)
+  if (a.paused && !a.currentTime) { _vtKonec(); return; }   // zvuk stojí na začátku (dohrál, nebo ho zavřel křížek pruhu): tvar je zase velký
   var lbl = document.getElementById(_hdr.lblId);
   if (lbl && !lbl.classList.contains('vt-hraje')) { if (lbl.querySelector('.vyz-ote')) vyznamZavri(); lbl.classList.add('vt-hraje'); }
   _vtBezi(!a.paused);
@@ -469,10 +469,7 @@ async function _generateReading() {
   if (!currentUser) { _showVisitorJoin(); return; }   // návštěvník: výzva k registraci, ne volání proxy (2026-10-10, viz _showVisitorJoin)
   _hideAllSpreadOutputs();  // isolate: no stale spread pane lingers over a single reading
   setSt('st-reader', '');
-  const vBtn = document.getElementById('btn-generate-voice');
-  vBtn.disabled = true; vBtn.textContent = t('voice_btn');
-  document.getElementById('audio-player').classList.remove('visible');
-  _capStop('cap'); setSt('st-voice', '');
+  _hlasMisto(false); svickaStop('cap'); setSt('st-voice', '');
   document.getElementById('out-short').innerHTML = '';
   document.getElementById('out-deep').innerHTML  = '';
   _clearThought();
@@ -592,20 +589,15 @@ async function _generateReading() {
   if (_ul2) _ul2.style.display = 'none';
   _hdr = { lblId: 'layer1-lbl', runes: [drawn], single: true, cast: _castNow };
   if (_ul1lbl) _paintReadingHeader();
+  _hlasSmi = canUseVoice();   // hlas jen pokud ho tier dovoluje (runar-config.js TIERS)
+  _hlasMisto(_hlasSmi, true);
   await stream('out-short', reading);
   _renderSegments('out-short', _lastSegs);
   _paintThought('out-short', _th.thought);
   _showAsk();
   document.getElementById('out-deep').innerHTML = '';
 
-  // Hlas — povol jen pokud tier dovoluje (viz canUseVoice() + runar-config.js TIERS)
-  if (canUseVoice()) {
-    vBtn.disabled = false;
-    vBtn.style.display = '';
-  } else {
-    vBtn.disabled = true;
-    vBtn.style.display = 'none'; // skrýt úplně — žádný "disabled" button
-  }
+  _hlasMisto(_hlasSmi);   // text je dopsaný, nota ťuká
 }
 
 // ─── READER FLOW ─────────────────────────────────────────
@@ -617,7 +609,7 @@ async function _generateReading() {
 function _showVisitorJoin() {
   var ld = document.getElementById('reading-loading'); if (ld) ld.style.display = 'none';
   var os = document.getElementById('out-short'); if (os) os.innerHTML = '';
-  var vb = document.getElementById('btn-generate-voice'); if (vb) vb.style.display = 'none';
+  _hlasMisto(false);
   // 2026-10-10 (KUKY: „deeper reflection nevím, co tam dělá“): prázdný rámeček „~ DEEPER REFLECTION“. _hideAllSpreadOutputs ho při tahu
   // vrací a přihlášenému ho schová až _generateReading před voláním proxy — návštěvníkovi, který tam nedojde, ho nikdo neschoval.
   var l2 = document.getElementById('single-layer2'); if (l2) l2.style.display = 'none';
@@ -1527,10 +1519,19 @@ function resetReader() {
   buildPills();
 }
 
-// Přehrávač hlasu = _makeCapPlayer('cap') / _capWire / _capStop v runar-app.js — jediný přehrávač appky (2026-10-10,
-// KUKY „jen jeden typ“). Tady do té doby stál vlastní (capToggle/capSeek/capMute/_capTrack) a ztlumení bylo jen u čtení.
-
 // ─── VOICE ───────────────────────────────────────────────
+// Místo hlasu (nota a slova) stojí hned pod runou nebo tvarem výkladu a nad textem (owner 2026-12-31, T-55: „pokud chce hlas hned to vidi pokud
+// chce jen text scrooluje dolu“). Každý výklad má vlastní okno, místo je jedno a stěhuje se k hlavičce, která je na obrazovce. Zvuk
+// žije v pruhu lišty (runar-svicka.js), stěhování ho nezastaví. pise = text se teprve píše: místo už drží svou výšku, ale ještě neťuká.
+var _hlasSmi = false;   // smí mít poslední dopsané čtení hlas? (po návratu z druhého jazyka se podle toho místo ukáže zas)
+function _hlasMisto(ano, pise) {
+  var h = document.getElementById('cap-host'), m = document.getElementById('cap-misto'), l = _hdr && document.getElementById(_hdr.lblId);
+  if (!h || !m) return;
+  if (ano && l && l.nextElementSibling !== h) l.after(h);
+  h.hidden = !ano;
+  if (pise) m.setAttribute('data-ceka', ''); else m.removeAttribute('data-ceka');
+  svickaMistoKresli('cap');
+}
 // Hláška k chybě hlasu — JEDNO místo pro čtení i deník (§18; do 2026-10-11 stála jen v generateVoice). Měsíční strop a minutový rate
 // limit chodí oba jako 429 — rozlišuje je kód chyby; bez toho by tester, kterému došly hlasy, četl „počkej chvíli“ a čekal marně.
 // voice_quota_rest = brzda kreditů ElevenLabs (brzdaHlasu v _shared/voice_usage.ts, DECISIONS 2026-10-11 (48)). Strop hlasu má od
@@ -1547,21 +1548,18 @@ function _voiceErrMsg(data, status) {
 // v hlavičce webu) a přišlo se na to až z hlášení. Jde touž cestou jako chyby skriptů (runar-client-errors.js), bez textu čtení.
 function hlasNehraje(err) { if (typeof runarZaznam === 'function') runarZaznam('voice arrived but did not play: ' + ((err && err.message) || '')); }
 
-function _hlasDoPrehravace(btn, hlas) {
-  const audio = document.getElementById('cap-a');   // přehrávač hlasu = _makeCapPlayer('cap') (runar-app.js)
+function _hlasDoPrehravace(hlas) {
+  const audio = document.getElementById('cap-a');
   audio._vtCasy = Array.isArray(hlas.casy) ? hlas.casy : null;   // časy slov k TOMUHLE hlasu (2026-12-19); bez nich odhad (_vtZacatky)
   audio.src = URL.createObjectURL(hlas.blob);
   _vtNapoj(audio);   // výklad: tvar, svítící kámen a zlatý text jdou s hlasem (2026-12-19)
-  svickaHotovo('cap');   // světlo dvakrát blikne: ťukni na notu (bez čekání = reset přehrávače)
   // název na zamčené obrazovce = nadpis čtení, který je vidět (jméno runy / výkladu), bez ozdob
   svickaNazev('cap', function () { var l = [].find.call(document.querySelectorAll('#reader-output .layer1-lbl'), function (e) { return e.offsetParent !== null; });
     if (!l) return '';
     l = l.cloneNode(true); l.querySelectorAll('.vyz,.vyz-pod,.vt-misto,.runa-rada,.rlbl-tvar').forEach(function (x) { x.remove(); });   // jen jméno a volby, ne slova a rady
     return Array.prototype.map.call(l.querySelectorAll('.tema-jmeno,.rlbl-cast'), function (x) { return x.textContent; }).join(' · ') || l.textContent.replace(/[✦~]/g, '').trim(); },
     function () { return (_lastDrawn || []).filter(Boolean); });   // runy na zamčené obrazovce: jedna runa i všechny runy výkladu
-  document.getElementById('audio-player').classList.add('visible');
-  btn.textContent = t('voice_btn_done');
-  btn.disabled = true;
+  svickaHotovo('cap');   // začne hrát, pokud člověk mezitím neodešel nebo pruh nezavřel
 }
 
 async function generateVoice() {
@@ -1583,13 +1581,10 @@ async function generateVoice() {
   }
   if (!voiceText) return;
   const deepText = voiceText;
-  const btn = document.getElementById('btn-generate-voice');
-  btn.disabled = true; btn.textContent = t('voice_btn_loading');
   setSt('st-voice', '');
   // 2026-10-30 (owner „10. ok“ k návrhu čekání): přehrávač se ukáže hned a světlo v něm u noty dýchá, dokud hlas nedorazí (runar-svicka.js).
   // Dřív se do příchodu hlasu změnil jen nápis tlačítka — owner: „po zmáčknutí… vlastně nejde poznat, jestli se něco děje“.
-  var _apl = document.getElementById('audio-player');
-  _capStop('cap'); _apl.classList.add('visible'); svickaTvor('cap');
+  svickaStop('cap'); svickaTvor('cap');
   var _hlasPrisel = false;
   // Hlas, který dorazí až po START OVER, nezačne hrát v dalším čtení ani mu nesebere tlačítko (2026-12-29; deník to hlídal už dřív).
   // Zaplacený je uložený u svého čtení a pustí se z deníku.
@@ -1597,10 +1592,10 @@ async function generateVoice() {
   const _rt = _rtNyni();   // čtení, které je na obrazovce (po přepnutí jazyka to není _lastReadingId)
   const _jazykTextu = readerTexts[lang] === _rt ? lang : (Object.keys(readerTexts).find(function (k) { return readerTexts[k] === _rt; }) || lang);
   var _jine = function () { return _rtNyni() !== _rt; };
-  var _bezHlasu = function () { _capStop('cap'); _apl.classList.remove('visible'); };   // chyba / hlas už zazněl: přehrávač zase pryč
+  var _bezHlasu = function () { svickaStop('cap'); };   // chyba / hlas už zazněl: pruh se zasune
   // Hlas tohohle čtení už jednou dorazil (2026-12-31): po návratu z druhého jazyka se pustí ten. Neuložené čtení by server podruhé odmítl
   // („už zaznělo“), i když ho člověk neslyšel.
-  if (_rt.hlas) { _hlasDoPrehravace(btn, _rt.hlas); return; }
+  if (_rt.hlas) { _hlasDoPrehravace(_rt.hlas); return; }
   try {
     const { data: { session: elSession } } = await sb.auth.getSession();
     const elHeaders = { 'Content-Type': 'application/json' };
@@ -1621,23 +1616,21 @@ async function generateVoice() {
       if (_jine()) return;
       // Tohle čtení už jednou zaznělo (neuložené čtení, nebo druhé ťuknutí) — není to chyba, hlas se jen neopakuje.
       _bezHlasu();
-      if (data && data.error === 'voice_used') { btn.textContent = t('voice_btn_done'); btn.disabled = true; return; }
-      setSt('st-voice', _voiceErrMsg(data, res.status), 'err');
-      btn.textContent = t('voice_btn'); btn.disabled = false; return;
+      if (data && data.error === 'voice_used') { svickaZaznelo('cap'); return; }
+      setSt('st-voice', _voiceErrMsg(data, res.status), 'err'); return;
     }
     const data = await res.json();
     if (data.error) {
       if (_jine()) return;
       _bezHlasu();
-      setSt('st-voice', _voiceErrMsg(data, 0), 'err');
-      btn.textContent = t('voice_btn'); btn.disabled = false; return;
+      setSt('st-voice', _voiceErrMsg(data, 0), 'err'); return;
     }
     if (!data.audio_url) throw new Error('No audio_url');
     _hlasPrisel = true;
     if (currentUser && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // 2026-10-11: počítadlo hlasů v menu
     _rt.hlas = { blob: await hlasBlob(data.audio_url), casy: data.casy };   // zůstane u čtení i po přepnutí jazyka
     if (_jine()) return;
-    _hlasDoPrehravace(btn, _rt.hlas);
+    _hlasDoPrehravace(_rt.hlas);
     setSt('st-voice', '');
   } catch (err) {
     // 2026-10-11: dřív „Voice error: …“ natvrdo anglicky i v islandské appce (technická hláška, třeba výpadek sítě). Člověk dostane hlášku
@@ -1647,7 +1640,6 @@ async function generateVoice() {
     if (_jine()) return;
     _bezHlasu();
     setSt('st-voice', _voiceErrMsg(null, 0), 'err');
-    btn.textContent = t('voice_btn'); btn.disabled = false;
   }
 }
 
@@ -1660,10 +1652,7 @@ async function _generateSpreadReading(o) {
   _hideAllSpreadOutputs();  // isolate: clear any other spread's pane before this one
   if (o.runes.length < o.min) return;
 
-  var vBtn = document.getElementById('btn-generate-voice');
-  if (vBtn) { vBtn.disabled = true; vBtn.textContent = t('voice_btn'); }
-  document.getElementById('audio-player').classList.remove('visible');
-  _capStop('cap');
+  _hlasMisto(false); svickaStop('cap');
   setSt('st-voice', '');
 
   var s1 = document.getElementById('single-layer1');
@@ -1681,7 +1670,6 @@ async function _generateSpreadReading(o) {
   // 2026-10-22 (DECISIONS 2026-10-22 (4) bod 8b, owner „8. b“): návštěvník — runy výkladu v hlavičce a tatáž karta jako po jedné runě
   // (_visitorJoin: čtení je pro Rune Seekery). Proxy se nevolá. Do té doby ho readRune hláškou přepnul zpět na jednu runu.
   if (!currentUser) {
-    var _vb = document.getElementById('btn-generate-voice'); if (_vb) _vb.style.display = 'none';
     _hdr = { lblId: o.lblId, outId: o.outId, runes: o.runes.slice(), single: false, cast: _castIdx(readerUser) };
     _paintReadingHeader();
     _visitorJoin(true);
@@ -1779,19 +1767,17 @@ async function _generateSpreadReading(o) {
     await syncFreeBalance(currentUser.id);
   } else { updateAuthUI(); }
 
+  // U zalozeni se hlas NENABIZI — je to textovy ritual a jeho bezplatnost stoji
+  // prave na tom, ze se TTS nekona. (Skryte tlacitko neni ochrana, jen dusledna
+  // nabidka; EL proxy o typu cteni nevi — zapsano v RUNAR_DECISIONS.)
+  _hlasSmi = canUseVoice(o.credits) && !_isFounding;
+  _hlasMisto(_hlasSmi, true);
   await stream(o.outId, text);
   _renderSegments(o.outId, _lastSegs);
   _paintThought(o.outId, _thX.thought);
   _showAsk();
 
-  // U zalozeni se hlas NENABIZI — je to textovy ritual a jeho bezplatnost stoji
-  // prave na tom, ze se TTS nekona. (Skryte tlacitko neni ochrana, jen dusledna
-  // nabidka; EL proxy o typu cteni nevi — zapsano v RUNAR_DECISIONS.)
-  if (canUseVoice(o.credits) && !_isFounding) {
-    if (vBtn) { vBtn.disabled = false; vBtn.style.display = ''; }
-  } else {
-    if (vBtn) { vBtn.disabled = true; vBtn.style.display = 'none'; }
-  }
+  _hlasMisto(_hlasSmi);
   if (_isFounding && !res.error) {
     _foundingPending = false;
     userTreeFounded  = true;

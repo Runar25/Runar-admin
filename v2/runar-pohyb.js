@@ -16,12 +16,12 @@ function _navEl(tab) { return document.getElementById(tab === 'runar' ? 'reader-
 function _navLista() { return document.querySelector('.topbar'); }
 function _navSiroky() { return window.matchMedia('(min-width:1000px)').matches; }
 function _navKlid() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-// Výška všeho, co drží nahoře: lišta a řádek se šipkou (připnutá nabídka je součást lišty). Jedno místo pro posuny stránky (_posunPodListu) i
+// Výška všeho, co drží nahoře: lišta, řádek se šipkou (připnutá nabídka je součást lišty) a pruh s hlasem. Jedno místo pro posuny stránky (_posunPodListu) i
 // pro přilepenou řadu run ve výkladu (_vtLepi, přes --pod-listou).
 function _podListou() {
   var l = _navLista(); if (!l) return 0;
   var r = document.getElementById('nav-rada'), pin = l.classList.contains('nav-pripnuto') && _navSiroky();
-  return l.offsetHeight + (r && !pin ? r.offsetHeight : 0);
+  return l.offsetHeight + (r && !pin ? r.offsetHeight : 0) + pruhVyska();   // + přehrávač, když je venku (runar-svicka.js)
 }
 function _navVyska() { document.documentElement.style.setProperty('--pod-listou', _podListou() + 'px'); }
 
@@ -168,7 +168,7 @@ function _navPriprav(smer) {
   if (tab === 'runar') { vedle.style.left = '0'; vedle.style.width = '100%'; }
   else {
     var s = getComputedStyle(app), r = app.getBoundingClientRect(), pl = parseFloat(s.paddingLeft);
-    vrch += parseFloat(s.paddingTop);
+    vrch += parseFloat(s.paddingTop) - pruhVyska();   // po přepnutí se pruh s hlasem zasune
     vedle.style.display = 'block'; vedle.style.left = (r.left + pl) + 'px'; vedle.style.width = (r.width - pl - parseFloat(s.paddingRight)) + 'px';
   }
   vedle.style.top = vrch + 'px'; vedle.style.height = 'calc(100vh - ' + vrch + 'px)';
@@ -200,7 +200,7 @@ function _navPust(prejit) {   // dojet: na vedlejší obrazovku, nebo zpátky
 function _navDokonci() { if (_navHotovo) _navHotovo(); else if (_tah) _navUklid(); }
 
 // Na čem tah začít nesmí: posuvník hlasu a „Aa“, pole, okna a menu; a kde se už něco posouvá do stran samo.
-var NAV_NE = 'input,textarea,select,[contenteditable="true"],[role="slider"],canvas,.aa-okno,.modal-overlay,.side-panel,.auth-dropdown,.nav-okno';
+var NAV_NE = 'input,textarea,select,[contenteditable="true"],[role="slider"],canvas,.nota-pruh,.aa-okno,.modal-overlay,.side-panel,.auth-dropdown,.nav-okno';
 (function () {
   var p = null;   // dotyk: x, y, čas, osa ('' = ještě se neví, 'x' = jede obrazovka, 'y' = roluje stránka)
   // Tah poslouchá PRVEK, na kterém prst začal, ne dokument: překreslí-li appka formulář uprostřed tahu (doběhlo přihlášení), zmizelému prvku
@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', function () {
   try { history.scrollRestoration = 'manual'; _hist.krok = !!(history.state && history.state.hloub); } catch (e) {}   // místo na stránce vrací appka sama; po obnovení stránky v hloubce zůstal krok navíc
   navKresli(); _navVyska(); _navPoprve();
   var ceka = null;
-  new MutationObserver(function () { hloubkaSrovnej(); if (!ceka) ceka = setTimeout(function () { ceka = null; _aaStav(); }, 120); })
+  new MutationObserver(function () { hloubkaSrovnej(); _pruhSrovnej(); if (!ceka) ceka = setTimeout(function () { ceka = null; _aaStav(); }, 120); })
     .observe(document.querySelector('.app'), { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
   var okna = new MutationObserver(hloubkaSrovnej);   // okna a postranní panel leží mimo .app; panel hlášení ⚑ volá hloubkaSrovnej sám
   document.querySelectorAll('.modal-overlay,.side-panel').forEach(function (o) { okna.observe(o, { attributes: true, attributeFilter: ['class'] }); });

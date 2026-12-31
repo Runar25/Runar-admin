@@ -367,15 +367,6 @@ async function syncFreeBalance(userId) {
   } catch(e) { console.warn('syncFreeBalance:', e.message); }
 }
 
-// ─── PŘEHRÁVAČ — JEDINÝ v appce (hlas čtení, kolekce, deník, rituál) ─────────────
-// 2026-10-10 (KUKY: „přehrávač je na více místech. Měl by se používat jen jeden typ.“): jeden tvar i jeden kód; hlas čtení má prefix 'cap'.
-// 2026-10-29 (owner, hlášení 9c7d57f1 + 63278a3a): přehrávač má vlastní soubor runar-svicka.js; tady jen jména, která volají čtení,
-// Kolekce a deník (▶/⏸ a pruh .cap-seek do té doby; .cap-seek a .cap-btn dál nese přehrávání růstu stromu).
-// preload="metadata" (2026-10-10, KUKY: „není vidět, jak dlouhá je stopa hlasu“): délka se načte hned, celý zvuk se nestahuje.
-function _makeCapPlayer(prefix, src, autoplay) { return svickaHtml(prefix, src, { autoplay: autoplay }); }
-function _capWire(prefix) { svickaNapoj(prefix); }   // autoplay deníku spustí <audio autoplay>, světlo se rozejde na jeho play
-function _capStop(p) { svickaStop(p); }
-
 // ─── LANGUAGE ────────────────────────────────────────────
 function setLang(l) {
   if (typeof _cteniBezi !== 'undefined' && _cteniBezi) {   // čtení se právě tvoří: přepne se, až doběhne (_drzJazyk, runar-reading.js)
@@ -530,13 +521,11 @@ function showCachedReading(l) {
   if (cached.segs) { _lastSegs = cached.segs; _renderSegments(_outId, cached.segs); }
   _paintThought(_outId, cached.thought);
   _showAsk(); _askObnov(cached.log);
-  document.getElementById('audio-player').classList.remove('visible');
-  _capStop('cap');
+  svickaStop('cap');
   setSt('st-voice', '');
   // Hlas jde po návratu pustit znovu: který už dorazil, drží čtení samo (generateVoice). Do 2026-12-31 tu
   // zůstalo vypnuté „RÚNAR HAS SPOKEN“, i když hlas dorazil až po přepnutí jazyka a člověk ho neslyšel.
-  const vBtn = document.getElementById('btn-generate-voice');
-  vBtn.textContent = t('voice_btn'); vBtn.disabled = false;
+  _hlasMisto(_hlasSmi);
 }
 
 // ─── UI TEXT ─────────────────────────────────────────────
@@ -1166,7 +1155,6 @@ function updateUIText() {
   // begin-btn nastavuje _updateReadingForm (návštěvník má jiný text, 2026-10-10)
   setText('draw-lbl', t('draw_lbl'));   // 2026-12-27: runa v popiscích a tlačítkách pryč (4 až 6 px široká, nešla poznat)
   setText('btn-random', t('random_btn'));
-  setText('cd-voice-btn', t('voice_btn'));
   setText('mode-btn-single',    t('spread3_mode_single'));
   setText('mode-btn-norns',     t('spread_mode_norns'));
   setText('mode-btn-kriz',      t('spread_mode_kriz'));
@@ -1184,16 +1172,13 @@ function updateUIText() {
   setText('img-pin-lbl', t('img_pin_lbl'));     // staticky popisek volby obrazu (jen admin ji vidi, 2026-10-06)
   var _ipBox = document.getElementById('img-pin'); if (_ipBox) _ipBox.title = t('img_pin_title');
   _paintGuide();   // návod a rituál v panelu z boku — statický text (§14)
-  svickaPopisky();   // aria popisky přehrávačů (nota, čára) v jazyce appky — statický překlad
+  svickaPopisky();   // slova u noty a aria popisky přehrávačů v jazyce appky — statický překlad
   _hlasyTextu();     // nahrávky rituálu a návodu v jazyce appky (staví se jen při změně jazyka)
-  setText('audio-player-lbl', t('voice_player_lbl'));
   setText('ask-lbl', t('ask_lbl'));
   var _askInp = document.getElementById('ask-input'); if (_askInp && typeof _askPlaceholder === 'function') _askInp.placeholder = _askPlaceholder();
   var _askBtn = document.getElementById('ask-btn'); if (_askBtn && !_askBtn.disabled) _askBtn.textContent = t('ask_btn');
   if (typeof _paintAskHints === 'function') _paintAskHints();   // rozbalena napoveda do nove reci
   if (typeof _refreshAskTeaser === 'function') _refreshAskTeaser();
-  const vBtn = document.getElementById('btn-generate-voice');
-  if (vBtn && !vBtn.disabled) vBtn.textContent = t('voice_btn');
   // Re-render auth UI + side panel vždy — zajistí správné texty i pro odhlášeného uživatele při změně jazyka
   // IS „ᚠ SLÁÐU INN KÓÐANN Á {card}“ — určitý 3. pád (2026-10-11; dřív kalk „SLÁÐU INN RÚNAKORT KÓÐA“ z „ENTER {card} CODE“, CODE-read)
   setText('redeem-lbl', tp('redeem_card_code', { card: vl('card', lang, 'dat_def').toUpperCase() }));
@@ -1234,6 +1219,7 @@ function showAppTab(tab) {
     if (p) p.style.display = tab === k ? 'block' : 'none';
     if (z) { z.classList.toggle('active', tab === k); if (tab === k) z.setAttribute('aria-current', 'page'); else z.removeAttribute('aria-current'); }
   });
+  _pruhSrovnej();   // hlas zůstal na opuštěné obrazovce: pruh se zasune dřív, než se nová srovná
   nabidka(false); navKresli(); _aaStav();
   // Rozdělané i hotové čtení na obrazovce zůstává (owner 2026-12-26 „to je super!“): do té doby ho návrat do záložky smazal. Nové = START OVER.
   if (tab === 'reading') { if (typeof _updateReadingForm === 'function') _updateReadingForm(); _pokynyVeCteni(); }
@@ -1698,7 +1684,7 @@ function _hlasyTextu() {
     if (_SVICKY[x.prefix]) svickaStop(x.prefix);
     var h = H[lang] || H.en;
     host.setAttribute('data-lang', lang);
-    host.innerHTML = svickaHtml(x.prefix, h.src); svickaNapoj(x.prefix);
+    host.innerHTML = svickaHtml(x.prefix, h.src, { slova: 'voice_btn' }); svickaNapoj(x.prefix);
     svickaNazev(x.prefix, function () { var e = document.getElementById(x.nadpis); return e ? e.textContent.trim() : ''; });
   });
 }
@@ -1806,28 +1792,26 @@ function _navodNapoj() {
   l.addEventListener('click', function (e) { if (performance.now() - tah < 120) { e.preventDefault(); e.stopPropagation(); } }, true);   // konec tahu není ťuknutí
 }
 
-// Hlas runy: napřed jen tlačítko HEAR RÚNAR SPEAK jako u čtení, přehrávač a mluvený text až po ťuknutí (2026-12-27; do té doby stály nad
-// textem runy pod nadpisem RUNE READING, tedy jménem jiné obrazovky). Mluví vždy jazykem appky (KUKY 2026-09-23).
+// Hlas runy: nota pod jménem runy jako u čtení. Rúnar tu říká jiný text, než je napsaný, proto se jeho slova po ťuknutí rozvinou pod notou
+// a popis runy zůstane pod nimi (owner 2026-12-31, T-56; od 2026-12-27 stálo tlačítko až pod popisem). Mluví vždy jazykem appky (KUKY 2026-09-23).
 function _collNahravky(l) { return (activeCollRune && collAudioMap[activeCollRune.n]?.[l]) || []; }
 function loadCollAudio(l) {
   if (!activeCollRune) return;
   const je = _collNahravky(l).length > 0;
-  document.getElementById('cd-voice-btn').style.display = je ? '' : 'none';
+  svickaStop('coll');   // rozehrávající se hlas by po přepsání mluvil bez ovládání (2026-12-30)
+  document.getElementById('cd-nota').innerHTML = je ? svickaMisto('coll') : _collNacteno ? `<div class="coll-no-audio">${t('coll_no_audio')}</div>` : '';   // §10, 2026-09-23
+  document.getElementById('cd-listen').classList.remove('on');
   document.getElementById('cd-audio-text').textContent = '';
-  document.getElementById('cd-listen').removeAttribute('data-voice');
-  if (_SVICKY.coll) svickaStop('coll');   // rozehrávající se hlas by po přepsání mluvil bez ovládání (2026-12-30)
-  document.getElementById('cd-audio-player').innerHTML = je || !_collNacteno ? '' : `<div class="coll-no-audio">${t('coll_no_audio')}</div>`;   // §10, 2026-09-23
 }
 function poslechKolekce() {
-  const rows = _collNahravky(lang), playerEl = document.getElementById('cd-audio-player');
+  const rows = _collNahravky(lang), a = document.getElementById('coll-a');
   if (!rows.length) return;
   const pick = rows[Math.floor(Math.random() * rows.length)];   // víc nahrávek jedné runy: pokaždé jiná
-  document.getElementById('cd-voice-btn').style.display = 'none';
   document.getElementById('cd-audio-text').textContent = pick.text || '';
-  if (!pick.audio_url) { playerEl.innerHTML = `<div class="coll-no-audio">${t('coll_audio_missing')}</div>`; return; }   // §10, 2026-09-23
-  document.getElementById('cd-listen').setAttribute('data-voice', '1');
-  playerEl.innerHTML = svickaHtml('coll', pick.audio_url);
-  svickaNapoj('coll'); svickaNazev('coll', rnSplit(activeCollRune).name, activeCollRune);
+  document.getElementById('cd-listen').classList.toggle('on', !!pick.text);
+  if (!pick.audio_url) { document.getElementById('cd-nota').innerHTML = `<div class="coll-no-audio">${t('coll_audio_missing')}</div>`; return; }   // §10, 2026-09-23
+  a.src = pick.audio_url;
+  svickaNazev('coll', rnSplit(activeCollRune).name, activeCollRune);
   svickaPrepni('coll');
 }
 
@@ -2587,10 +2571,8 @@ function _renderYourPath() {
 }
 // Wire audio element events once DOM ready
 window.addEventListener('DOMContentLoaded', () => {
-  // Přehrávač hlasu čtení — týž jako v kolekci a deníku (2026-10-10, KUKY „jen jeden typ“). Do té doby tu byl vlastní drát
-  // na #runar-audio a `if (!a) return` by při chybějícím přehrávači přeskočil i zbytek téhle funkce.
-  const capHost = document.getElementById('cap-host');
-  if (capHost) { capHost.innerHTML = _makeCapPlayer('cap', '', false); _capWire('cap'); }
+  svickaPruhPostav();   // přehrávač v pruhu pod lištou: čtení, runa dne, Kolekce, deník (runar-svicka.js)
+  document.getElementById('cap-host').insertAdjacentHTML('afterbegin', svickaMisto('cap'));
   // 2026-10-13 (hlášení ownera 0681916e): runa v hlavičce okna je KÁMEN jako v Kolekci (runeSvg frame:true), ne holá linka
   // (setRuneText) — ta v okně „Where to start“ působila jako runa písmem. Holá linka zůstává jen u runy uvnitř textu (CLAUDE.md §5).
   document.querySelectorAll('[data-rune-glyph]').forEach(function (el) {

@@ -15,7 +15,7 @@
 // plné tlačítko     .btn-full  (.small = malé plné)                       hlavní akce obrazovky, nejvýš jedna velká
 // obrysové          .btn-upgrade .tn-btn .btn-half                        ostatní akce; jedna velikost; .btn-full.sec = totéž
 // tlačítko v řádku  .redeem-btn .ask-btn                                  vedle pole (kód karty, otázka)
-// široké vedlejší   .btn-voice                                            hlas, vedlejší široká akce
+// široké vedlejší   .btn-voice                                            vedlejší široká akce (START OVER, uložit poznámku)
 // řada tlačítek     .btn-row                                              dvě .btn-half vedle sebe
 // otazník           ::after u .hint-tgl a .guide-lbl                      „?“ ZA textem = je tu vysvětlení; u .hint-tgl se promění ve větu .hint-veta
 // šipka rozbalení   .xp-plus  (::after u .ask-lbl a #reader-card1-lbl)     rozbalí další obsah, otevřená míří nahoru; nositel tlačítko s aria-expanded
@@ -40,7 +40,12 @@
 //                                                                         dne. Pravidlo E. (2026-11-16: runa dne dostala nápis v .note — hlášení 64005ae3)
 // přehrávač         .svp .svp-rada .svp-cara .svp-stopa .svp-nota (.jede   JEDINÝ přehrávač hlasu (runar-svicka.js): světlo na zlatém proužku, čára =
 //                   .stoji .tvori .hotov .drzi) .hlas-nad                 posuvník (owner 2026-12-31); stavy: hraje, pauza, čeká na hlas, hlas dorazil,
-//                                                                         přilepená nahoře; .hlas-nad = obal nad textem, který sám nic nekreslí
+//                                                                         přilepená nahoře; .hlas-nad = obal nad textem, který sám nic nekreslí;
+//                   .svp-cas .svp-slova .aktiv                             zbývající čas za čarou, slova pod čárou v návodu, přehrávač, který je v pruhu
+// místo hlasu       .nota-misto .nota-cara .nota-slova                    čára, nota a slova pod runou, stojí pořád stejně (owner 2026-12-31, T-56);
+//                                                                         staví svickaMisto(), ťuknutí = svickaTuk()
+// pruh z lišty      .nota-pruh .nota-pruh-in .nota-pruh-rada .nota-zavri  přehrávač vysunutý zpod horní lišty, křížek úplně vpravo; .nota-ven na liště
+//                   .nota-ven .pruh-plynule                               = je venku, .pruh-plynule na <html> = stránka se pod ním posouvá plynule
 // runa jako téma    .runa-tema .tema-kamen .tema-jmeno .tema-nad .tema-vyklad   velký kámen, jméno pod ním: Kolekce, Life Rune, runa dne; staví
 //                                                                         runaTemaHtml() v runar-utils.js. U textu čtení a v deníku menší kámen (.runa-tema-m)
 // mřížka 25 run     .rune-grid .rb  /  .coll-grid .coll-cell             pět v řadě, bez rámečků; dlaždici staví runaDlazdiceHtml() (2026-12-27)

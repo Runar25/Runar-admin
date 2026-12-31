@@ -97,7 +97,7 @@ const rekni = (ok, co) => { if (!ok) fail++; console.log((ok ? 'OK    ' : 'FAIL 
         (rd.match(/readerTexts\[lang\] = \{ short: [a-z]+, deep: '', id: _lastReadingId, voice: _voiceTicket(?: \}|, segs: )/g) || []).length === 2,   /* jedna runa nese od 2026-12-30 i segmenty a myšlenku */
         'single i výklad si id a podpis uloží k textu svého jazyka');
   const jr = cti('v2/runar-journal.js');
-  rekni(/z\.den \? '' : _jHlas\(e\)/.test(jr) && /async function playReadingVoice\(\)/.test(jr), 'deník: hlas u každého čtení (single i výklad), u runy dne ne');
+  rekni(/if \(!z\.den\) h \+= _jHlas\(e\);/.test(jr) && /async function playReadingVoice\(\)/.test(jr), 'deník: hlas u každého čtení (single i výklad), u runy dne ne');
 
   // (5) smazání účtu + SQL
   // 2026-11-01: postup smazání je ve sdíleném _shared/smaz_ucet.ts (i pro opuštěné účty) — delete-account ho musí volat a on mazat hlas.

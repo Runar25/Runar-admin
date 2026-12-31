@@ -58,9 +58,9 @@ const VIDET = `window.vid = function (i) { var e = document.getElementById(i); r
       const m = await s.beh(`var puvodni = window.fetch, pust, telo, o2; window.fetch = function (u, o) { if (u !== EL_PROXY) return puvodni.apply(window, arguments); o2 = o; telo = telo || JSON.parse(o.body); return new Promise(function (r) { pust = r; }); };
         hlasBlob = async function () { return new Blob(['x']); }; var h = generateVoice(); for (var i = 0; i < 50 && !pust; i++) await new Promise(function (r) { setTimeout(r, 50); });
         setLang('is'); pust(new Response(JSON.stringify({ audio_url: 'https://x/y' }), { status: 200 })); await h; 
-        var po = { text: txt('out-short'), prehravac: vid('audio-player'), src: document.getElementById('cap-a').getAttribute('src') };
-        setLang('en'); var b = document.getElementById('btn-generate-voice'), lze = !b.disabled && b.textContent === t('voice_btn'); o2 = null; await Promise.race([generateVoice(), new Promise(function (r) { setTimeout(r, 1000); })]); window.fetch = puvodni;
-        return { lze: lze, podruhe: !!o2, znovu: vid('audio-player') && !!document.getElementById('cap-a').getAttribute('src'), jazyk: telo.lang, id: telo.reading_id, prehravac: po.prehravac, src: po.src, text: po.text };`);
+        var po = { text: txt('out-short'), prehravac: pruhVyska() > 0, src: document.getElementById('cap-a').getAttribute('src') };
+        setLang('en'); var b = document.getElementById('cap-misto'), lze = !b.disabled && vid('cap-misto') && b.innerText.trim() === t('voice_btn'); o2 = null; await Promise.race([generateVoice(), new Promise(function (r) { setTimeout(r, 1000); })]); window.fetch = puvodni;
+        return { lze: lze, podruhe: !!o2, znovu: !!document.getElementById('cap-a').getAttribute('src'), jazyk: telo.lang, id: telo.reading_id, prehravac: po.prehravac, src: po.src, text: po.text };`);
       ok('(M) hlas vyžádaný před přepnutím jazyka nehraje přes druhý text a po návratu k prvnímu jde pustit', m.jazyk === 'en' && m.id === 'id-en' && !m.prehravac && !m.src && m.text === 'Reading is.' && m.lze && !m.podruhe && m.znovu, m);
       const f = await s.beh(`var z = 0, p = svickaZtisVse; svickaZtisVse = function () { z++; p(); }; resetReader(); return { z: z, setup: vid('reader-setup') };`);
       ok('(F) START OVER zastaví hlas', f.z > 0 && f.setup, f);
@@ -85,11 +85,11 @@ const VIDET = `window.vid = function (i) { var e = document.getElementById(i); r
       const s = await nova({});
       const o = await s.beh(`var puvodni = window.fetch, pust = [], tela = [], hraje = 0; window.fetch = function (u, x) { if (u !== EL_PROXY) return puvodni.apply(window, arguments); tela.push(JSON.parse(x.body)); return new Promise(function (r) { pust.push(r); }); };
         var hlas = function () { return new Response(JSON.stringify({ audio_url: 'https://x/y' }), { status: 200 }); }, src = function () { return document.getElementById('rdv-a').getAttribute('src'); };
-        _rodAdmin = function () { return true; }; hlasBlob = async function () { return new Blob(['x']); }; svickaPrepni = function () { hraje++; }; showAppTab('runeday'); _rodUkaz('Fehu', 'Texti dagsins.', 'is');
+        _rodAdmin = function () { return true; }; hlasBlob = async function () { return new Blob(['x']); }; HTMLMediaElement.prototype.play = function () { hraje++; return Promise.resolve(); }; showAppTab('runeday'); _rodUkaz('Fehu', 'Texti dagsins.', 'is');
         var h = _rodHlas(); for (var i = 0; i < 40 && !pust[0]; i++) await new Promise(function (r) { setTimeout(r, 50); }); _rodUkaz('Fehu', 'Day text.', 'en'); pust[0](hlas()); await h; var cizi = src(), hralo = hraje;
-        h = _rodHlas(); for (i = 0; i < 40 && !pust[1]; i++) await new Promise(function (r) { setTimeout(r, 50); }); showAppTab('reading'); pust[1](hlas()); await h; window.fetch = puvodni;
-        return { cizi: cizi, hralo: hralo, jazyk: tela[1].lang, text: tela[1].text, svuj: !!src(), poOdchodu: hraje };`);
-      ok('(O) runa dne: hlas starého textu nehraje přes nový, po odchodu ze záložky nezačne sám', !o.cizi && o.hralo === 0 && o.jazyk === 'en' && o.text === 'Day text.' && o.svuj && o.poOdchodu === 0, o);
+        h = _rodHlas(); for (i = 0; i < 40 && !pust[1]; i++) await new Promise(function (r) { setTimeout(r, 50); }); showAppTab('reading'); pust[1](hlas()); await h; var poOdchodu = hraje; showAppTab('runeday'); svickaTuk('rdv'); window.fetch = puvodni;
+        return { naTuk: hraje - poOdchodu, cizi: cizi, hralo: hralo, jazyk: tela[1].lang, text: tela[1].text, svuj: !!src(), poOdchodu: poOdchodu };`);
+      ok('(O) runa dne: hlas starého textu nehraje přes nový, po odchodu ze záložky nezačne sám a po návratu ho nota pustí', o.naTuk === 1 && !o.cizi && o.hralo === 0 && o.jazyk === 'en' && o.text === 'Day text.' && o.svuj && o.poOdchodu === 0, o);
     }),
     pust('(H)', async () => {
       const s = await nova({});

@@ -3,7 +3,7 @@
 // Deník: čtení (tabulka readings) i runa dne (rune_day) v jednom seznamu podle data, výběr runy kamenem, otevřený záznam a jeho hlas.
 // Zadání: DECISIONS 2026-12-26 (4), docs/nahledy/2026-12-26-denik/README.md; vzhled = blok „JOURNAL“ v runar-reader.css.
 // Depends on globals: lang, currentUser, userTier, sb
-// Depends on functions: t(), _makeCapPlayer(), _capWire(); runa dne: _rodJ, rodDenikNacti() (runar-runa-dne.js)
+// Depends on functions: t(), svicka* (runar-svicka.js); runa dne: _rodJ, rodDenikNacti() (runar-runa-dne.js)
 // ═══════════════════════════════════════════════════════
 
 let _journalCache = [];                 // čtení z databáze, nejnovější první
@@ -320,10 +320,11 @@ function _jZaznamHtml(z) {
     + (z.den ? escapeHtml(t('rod_btn')) + ' · ' : '') + escapeHtml(datumUI(z.datum, lang)) + (volby ? ' · ' + volby : '') + _jJazyk(z) + '</span></div><div class="layer1">';
   h += _jHlava(z, jm);
   if (e.question) h += '<div class="ask-question">❝ ' + escapeHtml(e.question) + ' ❞</div>';
+  if (!z.den) h += _jHlas(e);   // pod runou a nad textem jako ve čtení (owner 2026-12-31, T-56)
   h += _jOdstavce(z.text);
   if (!z.vyklad && e.deep_text) h += '<div class="flbl">' + escapeHtml(t('layer2_lbl')) + '</div>' + _jOdstavce(e.deep_text);
   if (z.myslenka) h += '<div class="jcard-thought">' + myslenkaSvg() + escapeHtml(z.myslenka) + '</div>';   // pírko Huginna (2026-10-30)
-  h += '</div>' + (z.den ? '' : _jHlas(e) + _jDetail(e)) + _jPoznamkyHtml(z);
+  h += '</div>' + (z.den ? '' : _jDetail(e)) + _jPoznamkyHtml(z);
   var i = _jVidet.indexOf(z), soused = function (s, smer) {
     return s ? '<button type="button" data-k="' + escapeHtml(s.k) + '" onclick="otevriZaznam(this.getAttribute(\'data-k\'))">' + (smer < 0 ? '‹ ' : '') + (s.runy[0] && typeof runeSvg === 'function' ? runeSvg(s.runy[0], { frame: true }) : '')
       + escapeHtml(datumUI(s.datum, lang, 'den')) + (smer > 0 ? ' ›' : '') + '</button>' : '<span></span>';
@@ -440,17 +441,16 @@ function zavriZaznam() {
 // rituál, runar-reading.js; server je odmítne taky). Stavy a hláška chyby jako u čtení (_voiceErrMsg, runar-reading.js).
 function _jHlas(e) {
   if (!e || !e.id || (typeof _foundingReadingId !== 'undefined' && e.id === _foundingReadingId)) return '';
-  return '<button type="button" class="btn-voice" id="jvoice-btn" onclick="playReadingVoice()">' + escapeHtml(t('jcard_voice_btn')) + '</button><div class="jcard-audio-player" id="jvoice"></div>';
+  return svickaMisto('jv');
 }
-// Odchod ze záznamu: hlas skončí (vyměněný přehrávač by hrál dál bez ovládání).
-// Záznam s vyprázdněným přehrávačem se příště nakreslí znovu: do 2026-12-26 zůstalo po ‹ BACK a novém otevření „Rúnar promluvil“ a hlas nešel pustit.
-function _jHlasStop() { if (typeof _SVICKY !== 'undefined' && _SVICKY.jv && typeof svickaStop === 'function') { svickaStop('jv'); delete _jHtml['journal-open']; } }
+// Odchod ze záznamu: hlas skončí a nota je zase připravená. _jHlasKolik pozná hlas, který dorazí až po odchodu (nezačne hrát nad jiným záznamem).
+var _jHlasKolik = 0;
+function _jHlasStop() { _jHlasKolik++; if (typeof svickaStop === 'function') svickaStop('jv'); }
 async function playReadingVoice() {
   const z = _jOtevreny(), e = z && !z.den ? z.e : null;
-  const btn = document.getElementById('jvoice-btn'), player = document.getElementById('jvoice'), ote = _jStav.ote;
-  if (!e || !btn || !player || !currentUser) return;
-  const porad = function () { return btn.isConnected !== false && document.getElementById('jvoice') === player && (_jStav.ote === ote || _jSiroky()); };   // člověk mezitím záznam nezavřel ani neotevřel jiný
-  btn.disabled = true; btn.textContent = t('voice_btn_loading');
+  if (!e || !currentUser) return;
+  svickaStop('jv'); svickaTvor('jv');
+  const kolik = _jHlasKolik, porad = function () { return _jHlasKolik === kolik; };   // člověk mezitím záznam nezavřel ani neotevřel jiný
   var hlasPrisel = false;
   try {
     const { data: { session } } = await sb.auth.getSession();
@@ -462,24 +462,22 @@ async function playReadingVoice() {
     try { data = await res.json(); } catch (_e) {}
     if (!res.ok || !data.audio_url) {
       console.error('journal voice failed:', res.status, (data && data.error) || '');
-      if (data && data.error === 'voice_used') { btn.textContent = t('voice_btn_done'); return; }
-      btn.textContent = t('jcard_voice_btn'); btn.disabled = false;
+      if (porad()) { if (data && data.error === 'voice_used') { svickaZaznelo('jv'); return; } svickaStop('jv'); }
       if (typeof showToast === 'function') showToast(_voiceErrMsg(data, res.status));
       return;
     }
     hlasPrisel = true;
     const blob = await hlasBlob(data.audio_url);
-    if (porad() && (typeof activeAppTab === 'undefined' || activeAppTab === 'journal')) {
-      player.innerHTML = _makeCapPlayer('jv', URL.createObjectURL(blob), true);
-      _capWire('jv');
+    if (porad()) {   // jinak nic: hlas je uložený a příště se pustí hned
+      document.getElementById('jv-a').src = URL.createObjectURL(blob);
       svickaNazev('jv', _jJmeno(z), z.runy.length ? z.runy : null);   // název a runy na zamčené obrazovce
-      btn.textContent = t('voice_btn_done');
-    } else { btn.textContent = t('jcard_voice_btn'); btn.disabled = false; }   // hlas je uložený, příště se pustí hned
+      svickaHotovo('jv');
+    }
     if (!data.stored && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // menu testera: počet hlasů
   } catch (err) {
     console.error('journal voice error:', err && err.message);
     if (hlasPrisel) hlasNehraje(err);
-    btn.textContent = t('jcard_voice_btn'); btn.disabled = false;
+    if (porad()) svickaStop('jv');
     if (typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // 2026-12-27: do té doby se tlačítko jen vrátilo a člověk nevěděl proč
   }
 }

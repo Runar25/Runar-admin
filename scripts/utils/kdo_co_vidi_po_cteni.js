@@ -49,7 +49,7 @@ const SBER = `(() => { const out = [];
     const st = await ev(`(async function(){ ${nast} setLang('en'); ${PODVRH} profileLoaded = true; updateAuthUI(); updateBanners(); updateUIText(); showAppTab('reading'); resetReader(); _readingMode = 'mine';
       userCredits = 5; startReading(); readerRune = RUNES.find(function (r) { return r.n === 'Fehu'; }); await readRune(); return 'ok'; })()`);
     await sleep(1500);
-    vysl[u] = { stav: st, prvky: await ev(SBER), ask: await ev(`(function(){ var i = document.getElementById('ask-input'), b = document.getElementById('ask-btn'), t = document.getElementById('ask-teaser'), v = document.getElementById('btn-generate-voice');
+    vysl[u] = { stav: st, prvky: await ev(SBER), ask: await ev(`(function(){ var i = document.getElementById('ask-input'), b = document.getElementById('ask-btn'), t = document.getElementById('ask-teaser'), v = document.getElementById('cap-misto');
       return { askLimit: _askLimit(), askVidet: !!(document.getElementById('ask-runar') || {}).offsetParent, inputZamcene: i && i.disabled, teaser: t && t.style.display !== 'none' ? t.textContent : '', hlasVidet: !!(v && v.offsetParent), hlasZamceny: v && v.disabled }; })()`) };
   }
   fs.writeFileSync(path.join(require('os').tmpdir(), 'kdo_co_vidi_po_cteni.json'), JSON.stringify(vysl, null, 1));

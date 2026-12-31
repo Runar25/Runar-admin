@@ -100,40 +100,28 @@ function _rodPaint() {
 }
 
 // Kámen = glyf s popupem významu (runar-rune-popup.js: .rlbl-glyph + data-rune/data-kw, jako ve čtení). Hlas (zatím jen admin, owner
-// 2026-11-18 „zatím jen pro admina na vyzkoušení“): zlatá čára s notou mezi kamenem a textem
-// (runar-svicka.js, týž přehrávač jako všude); nahrávka se dělá až na ťuknutí na notu (_rodHlasNapoj).
+// 2026-11-18 „zatím jen pro admina na vyzkoušení“): nota pod kamenem a nad textem jako všude
+// (runar-svicka.js); nahrávka se dělá až na ťuknutí (_rodHlas).
 var _rodText = { runa: null, text: '', lang: '' };
 function _rodUkaz(runa, text, jazyk, den) {   // den = kterému dni text patří (nic = dnešku)
   var r = RUNES.find(function (x) { return x.n === runa; });
   if (!r || !text) return;
   var odst = String(text).split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
   var hlas = _rodAdmin();
-  if (typeof _SVICKY !== 'undefined' && _SVICKY.rdv) svickaStop('rdv');
+  svickaStop('rdv');
   _rodText = { runa: r, text: odst.join('\n\n'), lang: jazyk || lang, ui: lang, den: den || _rodDnes() };
   document.getElementById('rod-result').innerHTML =
     '<div class="runa-tema">' + runaTemaHtml(r) + '</div>'
+    + (hlas ? svickaMisto('rdv') : '')
     + '<div id="rod-cteni">'
-    + (hlas ? svickaHtml('rdv', '') : '')
     + odst.map(function (p) { return '<p class="tree-reading-text">' + escapeHtml(p) + '</p>'; }).join('')   // jako text životní runy
     + '</div>'
     + (hlas ? '<button type="button" class="tree-tester-btn" onclick="rodZnovu()">' + escapeHtml(t('rod_reset')) + '</button>' : '');
-  if (hlas) _rodHlasNapoj();
+  // název a runa na zamčené obrazovce
+  if (hlas) svickaNazev('rdv', function () { return t('rod_btn') + (_rodText.runa ? ' · ' + rn(_rodText.runa) : ''); }, function () { return _rodText.runa ? [_rodText.runa] : []; });
   _rodMa = true;
   if (_rodText.den === _rodDnes()) _rodZnam(true);   // taženo před půlnocí, odpověď po ní: dnešek zůstává volný
   _rodNaStav('text');
-}
-function _rodHlasNapoj() {
-  var host = document.getElementById('rdv-svp');
-  if (!host) return;
-  svickaNapoj('rdv');
-  svickaNazev('rdv', function () { return t('rod_btn') + (_rodText.runa ? ' · ' + rn(_rodText.runa) : ''); }, function () { return _rodText.runa ? [_rodText.runa] : []; });
-  // první ťuknutí na notu: napřed nahrávka (světlo u noty mezitím dýchá), pak hrát — zachyceno dřív, než notu uslyší přehrávač
-  host.addEventListener('click', function (e) {
-    var a = document.getElementById('rdv-a');
-    if (!a || a.getAttribute('src')) return;
-    e.stopPropagation(); e.preventDefault();
-    _rodHlas();
-  }, true);
 }
 var _rodHlasBezi = false;
 async function _rodHlas() {
@@ -153,8 +141,7 @@ async function _rodHlas() {
     var a = document.getElementById('rdv-a');
     if (!a || _rodText.text !== text) return;
     a.src = URL.createObjectURL(blob);
-    svickaHotovo('rdv');
-    if (activeAppTab === 'runeday') svickaPrepni('rdv');   // kdo mezitím odešel, pustí si ho notou, až se vrátí
+    svickaHotovo('rdv');   // kdo mezitím odešel, pustí si ho notou, až se vrátí
   } catch (e) {
     console.error('rod voice:', e && e.message);
     if (_rodText.text !== text) return;
