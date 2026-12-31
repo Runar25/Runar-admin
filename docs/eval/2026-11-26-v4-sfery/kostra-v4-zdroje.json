@@ -4815,6 +4815,21 @@
      "otázka"
     ]
    }
+  },
+  "H345": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-31 07:49 v jiné session, dohledaná v přepisu; znění otázky podle té session a karty rozhraní V4 (889508b).",
+   "otazka": "Shall the heading under the line be The Reflection too, one name everywhere?",
+   "vyklad": "Yes: every text a person reads says The Reflection; Mirror remains the working name in the cards.",
+   "puvod": {
+    "otisk": "11e8c701f708",
+    "kde": [
+     "2026-12-31 07:49 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
