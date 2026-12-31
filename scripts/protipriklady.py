@@ -287,7 +287,8 @@ PRIPADY = [
  ('chyti', 'verify_citelnost.js', 'v2/runar-auth.js', 'replace', "card: vl('card', lang, 'dat')", "card: vl('card', lang)"),
  ('chyti', 'verify_citelnost.js', 'v2/runar-translations.js', 'replace', "'SLÁÐU INN KÓÐANN Á {card}'", "'SLÁÐU INN {card} KÓÐA'"),
  # ㊽ (F) selhaný profil: chyba z databáze zase přejitá jako prázdný profil · pruh zase bez načteného profilu
- ('chyti', 'verify_citelnost.js', 'v2/runar-app.js', 'replace', "    if (error) throw error;   // 2026-10-12", "    if (false) throw error;   // 2026-10-12"),
+ # Od 2026-12-31 chytí spolknutou chybu i pojistka účtu bez profilu pod ní: „chyba = prázdný profil“ vznikne, jen když zmizí obě.
+ ('chyti', 'verify_citelnost.js', 'v2/runar-app.js', 'regex', r"    if \(error\) throw error;   // 2026-10-12[\s\S]*?profile row missing'\); \}\r?\n", ''),
  ('chyti', 'verify_citelnost.js', 'v2/runar-auth.js', 'replace', "    if (typeof profileLoaded !== 'undefined' && !profileLoaded) {", "    if (false) {"),
  # ㊽ (B) zástupný text e-mailu zase natvrdo (setPH pryč)
  ('chyti', 'verify_citelnost.js', 'v2/runar-app.js', 'replace', "  setPH('auth-email', t('auth_email_ph'));", "  // (útok: zástupný text e-mailu zůstane z HTML)"),
