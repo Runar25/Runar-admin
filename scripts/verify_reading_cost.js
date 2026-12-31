@@ -10,14 +10,14 @@
 const fs = require('fs'), vm = require('vm');
 const D = (process.env.RUNAR_ROOT || 'C:/Users/zkuku/Downloads/Runar-admin') + '/v2/';
 const prvky = {};
-const mk = (id) => (prvky[id] = prvky[id] || { id, style: {}, innerHTML: '', textContent: '', classList: { add() {}, remove() {}, toggle() {} } });
+const mk = (id) => (prvky[id] = prvky[id] || { id, style: {}, innerHTML: '', textContent: '', getAttribute: () => null, removeAttribute() {}, setAttribute() {}, pause() {}, load() {}, classList: { add() {}, remove() {}, toggle() {} } });
 const S = { console: { log() {}, warn() {}, error() {} },
   document: { getElementById: (id) => mk(id), querySelector: () => null, querySelectorAll: () => [] },
   localStorage: { getItem: () => null, setItem() {}, removeItem() {} } };
 S.window = S; S.globalThis = S;
 vm.createContext(S);
 let code = 'var currentUser={id:"u1",email:"x@y.z"}; var userTier="premium"; var sb=null; var lang="en"; var isTester=false;\n';
-for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', 'runar-utils.js', 'runar-svgs.js', 'runar-journal.js'])
+for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', 'runar-utils.js', 'runar-svgs.js', 'runar-svicka.js', 'runar-journal.js'])
   code += fs.readFileSync(D + f, 'utf8') + '\n;\n';
 vm.runInContext(code, S);
 const cena = vm.runInContext('readingCostUsd', S);

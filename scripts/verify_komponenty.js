@@ -110,7 +110,7 @@ const ROOT = path.join(__dirname, '..');
 const CSS = path.join(ROOT, 'v2', 'runar-reader.css');
 const ZAKLAD = path.join(__dirname, 'komponenty_zaklad.json');
 const JS_READERU = ['runar-utils.js', 'runar-journal.js', 'runar-tree.js', 'runar-auth.js', 'runar-reading.js', 'runar-app.js',
-  'runar-reporter.js', 'runar-rune-popup.js', 'runar-helper.js', 'runar-runa-dne.js', 'runar-pohyb.js'];
+  'runar-reporter.js', 'runar-rune-popup.js', 'runar-helper.js', 'runar-runa-dne.js', 'runar-pohyb.js', 'runar-svicka.js'];
 const CEKANI_OK = /whispers-loading-label|[Rr]dLoadTxt|reading-loading-txt/;
 // Pravidlo E — výjimky jen s důvodem ([soubor, kus řádku, důvod]). Prázdné od 2026-11-16: čekání stromu a rozboru jména sjednoceno
 // (_cekaniHtml v runar-reading.js — jediné místo, které komponentu skládá v JS).

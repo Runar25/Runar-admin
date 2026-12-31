@@ -12,7 +12,7 @@
 const fs = require('fs'), vm = require('vm');
 const D = (process.env.RUNAR_ROOT || 'C:/Users/zkuku/Downloads/Runar-admin') + '/v2/';
 const prvky = {};
-const mk = (id) => (prvky[id] = prvky[id] || { id, style: {}, innerHTML: '', textContent: '', classList: { add() {}, remove() {}, toggle() {} } });
+const mk = (id) => (prvky[id] = prvky[id] || { id, style: {}, innerHTML: '', textContent: '', getAttribute: () => null, removeAttribute() {}, setAttribute() {}, pause() {}, load() {}, classList: { add() {}, remove() {}, toggle() {} } });
 const S = {
   console: { log() {}, warn() {}, error() {} },
   document: { getElementById: (id) => mk(id), querySelector: () => null, querySelectorAll: () => [] },
@@ -21,7 +21,7 @@ const S = {
 S.window = S; S.globalThis = S;
 vm.createContext(S);
 let code = 'var currentUser={id:"u1",email:"a@b.cz"}; var userTier="premium"; var sb=null; var lang="en"; var isTester=false;\n';
-for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', 'runar-utils.js', 'runar-svgs.js', 'runar-journal.js'])
+for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', 'runar-utils.js', 'runar-svgs.js', 'runar-svicka.js', 'runar-journal.js'])
   code += fs.readFileSync(D + f, 'utf8') + '\n;\n';
 vm.runInContext(code, S);
 
@@ -35,10 +35,13 @@ vm.runInContext('renderJournal', S)([
 ]);
 // 2026-12-26: seznam nese tvar výkladu z kamenů, otevřený záznam řadu kamenů se jmény (v jazyce appky)
 const seznam = mk('journal-list').innerHTML.split('class="j-row"').slice(1);
-const otevri = (k, L) => { vm.runInContext('lang=' + JSON.stringify(L) + '; _jStav.ote=' + JSON.stringify(k) + '; renderJournal();', S); const h = mk('journal-open').innerHTML;
-  return h.slice(h.indexOf('class="j-runes"'), h.indexOf('<p class="jcard-text">')); };
+const noty = [], otevri = (k, L) => { vm.runInContext('lang=' + JSON.stringify(L) + '; _jStav.ote=' + JSON.stringify(k) + '; renderJournal();', S); const h = mk('journal-open').innerHTML;
+  // Mezi runami a textem stojí od 2026-12-31 nota hlasu (vlastní SVG, ne runa): počítá se zvlášť, do kamenů nepatří.
+  const usek = h.slice(h.indexOf('class="j-runes"'), h.indexOf('<p class="jcard-text">')), nota = /<button[^>]*class="nota-misto"[\s\S]*?<\/button>/g;
+  noty.push((usek.match(nota) || []).length); return usek.replace(nota, ''); };
 const radky = [otevri('ca', 'en'), otevri('cb', 'is'), otevri('cc', 'en')];
 rekni(seznam.length === 3, 'deník vykreslil 3 výklady (' + seznam.length + ')');
+rekni(noty.join() === '1,1,1', 'pod runami každého záznamu je právě jedna nota hlasu (' + noty.join() + ')');
 const svg = (s) => (s.match(/<svg/g) || []).length;
 const fontGlyf = (s) => /[\u16A0-\u16FF○]/.test(s.replace(/<svg[\s\S]*?<\/svg>/g, ''));
 rekni(svg(radky[0] || '') === 5 && !fontGlyf(radky[0] || ''), 'EN kříž: 5 run = 5 kamenů, žádný font glyf ani „○“ (Blank je kámen)');

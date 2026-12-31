@@ -26,11 +26,10 @@
 <!-- čeká: - **T-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
-- **T-50** (2026-12-30) Restartovat službu Lenovo sama každé 3 hodiny naplánovanou úlohou? 31. 12. 01:28 drží 41 335 položek.
 
 ## Zodpovězeno
 - (2026-12-31) T-56 „ano“, nota nemá mizet → postavené (DECISIONS 2026-12-31 (3)). Zeptat se po vyzkoušení na iPhonu, zda hlas začne sám.
-- (2026-12-31) T-54 „ano“: restart neprošel bez práv správce, ale audiodg mezitím skončil sám (kontroly už zvuk nepouštějí), netřeba.
+- (2026-12-31) T-50: owner založil hodinovou úlohu „Lenovo Dispatcher restart“; ověřeno podle startu služby LenovoProcessManagement (10:53).
 - (2026-12-31) T-34: místo svíčky světlo na proužku, všude stejně (DECISIONS 2026-12-31 (1)).
 - (2026-12-30) T-45 „ano“ → složka smazaná; T-46 „ano“ → postavené (DECISIONS 2026-12-30 (9)).
 

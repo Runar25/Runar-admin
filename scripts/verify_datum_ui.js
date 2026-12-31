@@ -71,14 +71,14 @@ if (process.argv.includes('--test')) {
 
 // ── (A) produkční deník a strom ve vm ─────────────────────────────────────────────
 const prvky = {};
-const mk = (id) => (prvky[id] = prvky[id] || { id, style: {}, innerHTML: '', textContent: '', classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } } });
+const mk = (id) => (prvky[id] = prvky[id] || { id, style: {}, innerHTML: '', textContent: '', getAttribute: () => null, removeAttribute() {}, setAttribute() {}, pause() {}, load() {}, classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } } });
 const S = { console: { log() {}, warn() {}, error() {} },
   document: { getElementById: (id) => mk(id), querySelector: () => null, querySelectorAll: () => [], addEventListener() {} },
   localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, addEventListener() {} };
 S.window = S; S.globalThis = S;
 vm.createContext(S);
 let code = 'var currentUser={id:"u1",email:"nekdo@example.com"}; var userTier="premium"; var sb=null; var lang="is"; var isTester=false;\n';
-for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', 'runar-utils.js', 'runar-svgs.js', 'runar-journal.js', 'runar-tree.js'])
+for (const f of ['runar-config.js', 'runar-runes.js', 'runar-translations.js', 'runar-utils.js', 'runar-svgs.js', 'runar-svicka.js', 'runar-journal.js', 'runar-tree.js'])
   code += fs.readFileSync(V2 + f, 'utf8') + '\n;\n';
 vm.runInContext(code, S);
 const v = (e) => vm.runInContext(e, S);
