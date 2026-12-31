@@ -609,7 +609,7 @@ PRIPADY = [
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "  if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);", ""),   # po přepnutí záložky hlas mluví dál
  # čekání na hlas: světlo nedýchá · po příchodu hlasu neblikne
  ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', '.svp.tvori .svp-rada::after{opacity:.35;animation:svpDech 2.4s ease-in-out infinite;}', ''),
- ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    box.classList.add('hotov');", ""),
+ ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', " if (cekal) blikni(); }", " }"),
  # hlas návodu „How a reading works“ (owner 2026-10-30): nahrávka bez hostitele v appce · návod změněný bez nové nahrávky
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "{ prefix: 'nav', host: 'guide-voice',", "{ prefix: 'nav', host: 'guide-voice-x',"),
  ('chyti', 'verify_telefon.js', 'v2/runar-reading.js', 'replace', 'style="display:inline-block;vertical-align:.28em;margin-right:0.45em"', 'style="display:inline-block;vertical-align:0;margin-right:0.45em"'),   # kadidlo zase níž než písmena (2026-10-31)
@@ -809,6 +809,8 @@ PRIPADY = [
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.svp.jede{position:sticky;', '.svp.jede{'),   # nahoře se neudrží
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.audio-player:has(.jede),.jcard-audio-player:has(.jede){position:sticky;', '.audio-player:has(.jede){'),   # dole se neudrží
  ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', "    if (!S.tah && delka()) { S.p = Math.min(1, a.currentTime / delka()); kresli(); }", ""),   # světlo stojí
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', " if (!a.error) blikni(); }", " }"),   # nepuštěný hlas po ťuknutí beze stopy
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', "S.stav === 'klid') blikni(); }, 900);", "false) blikni(); }, 900);"),   # nepuštěný hlas v deníku beze stopy
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.svp.jede .svp-nota{left:18px;}', ''),   # nota zůstane uprostřed čáry
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', '  if (_rodText.den !== _rodDnes()) return;', ''),   # jazyk po půlnoci spotřebuje dnešní tah
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', '  if (_rodText.den === _rodDnes()) _rodZnam(true);', '  _rodZnam(true);'),   # odpověď po půlnoci = dnes taženo

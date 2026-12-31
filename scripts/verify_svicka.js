@@ -5,6 +5,7 @@
 // Jak: skutečná appka v prohlížeči, EN i IS, písmo běžné, 15 a 21 px, telefon 390 a 320 px. Místa: návod, BEFORE WE BEGIN, runa dne, Kolekce
 // (čára nad textem) a čtení (pod textem). Každé v klidu i za hlasu: osa čáry = osa textu, nota v klidu uprostřed a za hlasu vlevo, nic přes okraj ani
 // přes text, světlo jde s hlasem, a když text odjede, je čára pořád vidět (nahoře pod lištou, u čtení dole).
+// Hlas, který prohlížeč bez dotyku nepustí, ukáže čára bliknutím.
 // Neumí: vzhled světla a skutečný telefon. Posun, čekání na hlas a zamčenou obrazovku zkouší verify_telefon.js.
 //   node scripts/verify_svicka.js
 'use strict';
@@ -43,6 +44,11 @@ const MERIC = `var cekej = function (ms) { return new Promise(function (r) { set
     const s = await situace({ ulozena: 3600, profil: { tier: 'premium', lang: jazyk },
       odpoved: (u) => /runar_static_audio/.test(u) ? { telo: [{ rune_name: 'Fehu', lang: jazyk, version: 1, text: DLOUHY, audio_url: '/audio/ritual_en.mp3', ready: true }] } : null });
     await s.c('Emulation.setDeviceMetricsOverride', { width: sirka, height: 700, deviceScaleFactor: 1, mobile: true });
+    // Bez dotyku prohlížeč zvuk nepustí, stejně jako iPhone hlas, který dorazil až po ťuknutí: čára to má ukázat bliknutím (2026-12-31)
+    const b = await s.ev(`(async () => { var ce = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, d = document.createElement('div'), o = {}; document.body.appendChild(d);
+      d.innerHTML = svickaHtml('zk', '/audio/ritual_en.mp3', { autoplay: true }); svickaNapoj('zk'); var x = document.getElementById('zk-svp'); await ce(1300); o.sam = x.classList.contains('hotov') && !x.classList.contains('jede');
+      await ce(1500); svickaPrepni('zk'); await ce(500); o.tuk = x.classList.contains('hotov') && !x.classList.contains('jede'); o.hral = !_SVICKY.zk.a.paused; _SVICKY.zk.zrus(); d.remove(); return o; })()`);
+    if (!b || b.hral || !b.sam || !b.tuk) vady.push(kde + 'hlas, který prohlížeč nepustil, čára neukázala ' + JSON.stringify(b));
     for (const type of ['mousePressed', 'mouseReleased']) await s.c('Input.dispatchMouseEvent', { type, x: 195, y: 2, button: 'left', clickCount: 1 });   // bez skutečného dotyku prohlížeč zvuk nepustí
     const r = await s.ev('(async () => {' + MERIC + `
       if (lang !== '${jazyk}') setLang('${jazyk}');

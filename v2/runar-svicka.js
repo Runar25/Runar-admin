@@ -128,11 +128,8 @@ function svickaNapoj(prefix) {
   }
   // Čekání na hlas (owner 2026-10-29 „při všech čekáních na model by mělo jít vidět, že se něco děje“): světlo u noty dýchá, protože appka
   // neví, kolik zbývá (server pošle hlas až celý). Po příchodu dvakrát blikne — výzva „ťukni na notu“.
-  function hotovo() {
-    var cekal = S.stav === 'tvori'; stav('klid');
-    if (!cekal) return;
-    box.classList.add('hotov'); S.casovac = setTimeout(function () { box.classList.remove('hotov'); }, 1700);
-  }
+  function hotovo() { var cekal = S.stav === 'tvori'; stav('klid'); if (cekal) blikni(); }
+  function blikni() { box.classList.add('hotov'); S.casovac = setTimeout(function () { box.classList.remove('hotov'); }, 1700); }
   function ztisOstatni() { for (var k in _SVICKY) { var o = _SVICKY[k]; if (o !== api) o.ztis(); } }
   function hraj() {
     if (!a.getAttribute('src')) return;
@@ -141,7 +138,7 @@ function svickaNapoj(prefix) {
     // prohlížeč přehrání odmítl (bez gesta, chyba zvuku) → zpátky do klidu
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () {
       if (a.error && a.getAttribute('src') && typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // nahrávka nedorazila (2026-12-30: do té doby bez slova)
-      if (a.paused && S.stav === 'jede') stav(a.currentTime ? 'stoji' : 'klid');
+      if (a.paused && S.stav === 'jede') { stav(a.currentTime ? 'stoji' : 'klid'); if (!a.error) blikni(); }   // iPhone nepustí hlas, který dorazil až po ťuknutí: ukázat, že čeká na další
     });
   }
   function posun(nq) {   // posun na místo čáry: zvuk i světlo tam
@@ -193,6 +190,7 @@ function svickaNapoj(prefix) {
   };
   _SVICKY[prefix] = api;
   kresli();
+  if (a.autoplay) S.casovac = setTimeout(function () { if (a.paused && !a.currentTime && S.stav === 'klid') blikni(); }, 900);   // totéž v deníku (autoplay)
   return api;
 }
 function svickaPopisky() {   // aria popisky v jazyce appky (volá updateUIText — statický překlad, §14)
