@@ -4586,7 +4586,10 @@
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []
-   }
+   },
+   "prekonano": [
+    "H344"
+   ]
   },
   "H331": {
    "typ": "přemýšlení",
@@ -4794,6 +4797,23 @@
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []
+   }
+  },
+  "H344": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera 2026-12-31 00:03 v jiné session, dohledaná v přepisu; potvrzení znění zapsané v kartě rozhraní V4 (844ed74).",
+   "otazka": "What is the button to the Mirror called?",
+   "vyklad": "SEE THE REFLECTION: the person should want to see the reflection, not to look into water.",
+   "puvod": {
+    "otisk": "c97d717cbe28",
+    "kde": [
+     "2026-12-31 00:03 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
    }
   }
  }
