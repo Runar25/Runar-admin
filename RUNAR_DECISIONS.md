@@ -206,3 +206,13 @@
 - **Hranice:** přiblížení se pozná jen podle velikosti písma, na skutečném iPhonu nezkoušeno.
 - **Nosič:** `scripts/verify_vstupy.js` (smoke ㊯), 10 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): žádný.
+
+## 2026-12-31 (6) — Jeden účet na dvou zařízeních: poznámka se nepřepíše a kredity přidané jinde appka po návratu zná
+
+- **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*, *„mas jeste kde hledat dalsi diry?“*.
+- **Poznámka v deníku:** deník otevřený na počítači neví, co člověk mezitím napsal v telefonu, a uložením to tiše přepsal. Appka se teď před uložením podívá do databáze. Změnil-li se text jinde, zůstanou oba pod sebou; smazání starého textu nový nesmaže. Platí u čtení i runy dne.
+- **Kredity a účet:** appka v telefonu zůstává otevřená celé dny a dál tvrdila nula čtení, i když kredity mezitím přibyly jinde. Při návratu si je přečte, nejvýš jednou za minutu.
+- **Prošlo bez nálezu:** runa dne, životní runa, rozbor jména a otázky k čtení (hlídá je server), jména prvků pro čtečku a klávesnice.
+- **Hranice:** dva zápisy v téže vteřině se pořád můžou minout. Na dvou skutečných zařízeních nezkoušeno.
+- **Nosič:** `scripts/verify_dve_zarizeni.js` (smoke ㊰), 7 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): `RUNAR_BACKLOG.md`.

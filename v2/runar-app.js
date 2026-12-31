@@ -354,12 +354,15 @@ function _uklidStareKlice() {
 // Název zachován kvůli stabilitě call-sites; už není měsíční.
 // 2026-10-11: čte i month_units/month_key — po čtení předplatitele tak počítadlo v menu (updateDropdown) ukáže nový zůstatek.
 async function syncFreeBalance(userId) {
+  _zustatekKdy = Date.now();
   try {
     const { data } = await sb.from('user_profiles')
-      .select('free_balance, month_units, month_key, voice_month_count, voice_month_key')
+      .select('tier, credits_balance, free_balance, month_units, month_key, voice_month_count, voice_month_key')
       .eq('id', userId)
       .maybeSingle();
-    if (data) {
+    if (data && currentUser && currentUser.id === userId) {
+      if (profileLoaded && !isAdmin(currentUser.email) && normalizeTier(data.tier || 'rune_seeker') !== userTier) { fetchUserProfile(userId); return; }   // jiný účet = celý profil
+      userCredits     = data.credits_balance || 0;
       userFreeBalance = data.free_balance != null ? data.free_balance : 0;
       userMonthUnits  = data.month_units || 0;
       userMonthKey    = data.month_key   || '';
@@ -369,6 +372,12 @@ async function syncFreeBalance(userId) {
     }
   } catch(e) { console.warn('syncFreeBalance:', e.message); }
 }
+// Appka v telefonu zůstává otevřená celé dny. Kredity nebo účet, které mezitím přibyly jinde (kód zadaný na počítači), po návratu neznala
+// a dál tvrdila, že čtení nejsou (2026-12-31). Nejvýš jednou za minutu; nejde-li to, zůstane poslední známý stav.
+var _zustatekKdy = 0;
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible' && currentUser && profileLoaded && Date.now() - _zustatekKdy > 60000) syncFreeBalance(currentUser.id);
+});
 
 // ─── LANGUAGE ────────────────────────────────────────────
 function _jazykZnam(l) { return l === 'is' || l === 'en'; }   // z telefonu i z databáze může přijít cokoli

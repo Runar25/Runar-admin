@@ -501,7 +501,7 @@ PRIPADY = [
  ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "  .coll-dve{display:grid;", "  .coll-dve{"),   # Kolekce na počítači zase pod sebou
  ('nesmi', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  # ㋁ deník (2026-12-26, CODE-tune, DECISIONS 2026-12-26 (4)): každý útok = jedna věc, která by se rozbila potichu
- ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "    var roz = (_jRozepsane[z.k] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');", "    var v = z.e[p[1]] || '';"),   # rozepsaná poznámka po návratu zmizí
+ ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "    var v = roz !== undefined ? roz : (z.e[p[1]] || '');", "    var v = z.e[p[1]] || '';"),   # rozepsaná poznámka po návratu zmizí
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', '  if (error || !data || !data.length) {', '  if (error) {'),   # nic se nezapsalo a appka hlásí uloženo
  ('chyti', 'verify_denik.js', 'v2/runar-journal.js', 'replace', "    if (error && error.code === '42703')", '    if (false)'),   # databáze bez sloupců poznámek = deník se nenačte
  ('chyti', 'verify_write_surface.js', 'v2/runar-journal.js', 'replace', "sb.from('readings').update({ note: zmena.note,", "sb.from('readings').update({ credits_used: true, note: zmena.note,"),   # klient píše cenu čtení
@@ -850,7 +850,7 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-auth.js', 'replace', ": _authVypadek(res.error) ? t('auth_offline')", ''),   # výpadek = špatný kód
  ('chyti', 'verify_neztratit.js', 'v2/runar-svicka.js', 'replace', '    if (a.error) a.load();', ''),   # hlas po návratu signálu nehraje
  ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', 'tl.disabled = ok || ulozeno;', 'tl.disabled = false;'),   # hlášení dvakrát
- ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', 'if (novy[c] !== (z.e[c] || null)) ', ''),   # obě pole naráz
+ ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', 'if (novy[c] !== puvod(c)) ', ''),   # obě pole naráz
  ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', '_jUcet = uid; _jRozNacti(uid);', '_jUcet = uid;'),   # rozepsané po obnovení
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', 'ci !== uid) { try { await sub.unsubscribe()', 'false) { try { await sub.unsubscribe()'),   # cizí upozornění
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', 'if (!sub && smi && ci === uid)', 'if (false)'),   # zaniklý odběr
@@ -894,6 +894,13 @@ PRIPADY = [
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ".journey-pr,.redeem-input{font-size:var(--pole);}", ".journey-pr{font-size:var(--pole);}"),   # kód pod 16 px: iPhone přiblíží
  ('chyti', 'verify_vstupy.js', 'v2/runar-reporter.js', 'replace', "'font-size:16px;margin-top:4px}'", "'font-size:14px;margin-top:4px}'"),   # hlášení pod 16 px
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ".redeem-row{display:flex;flex-wrap:wrap;", ".redeem-row{display:flex;"),   # kód na úzkém telefonu není vidět celý
+ ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-journal.js', 'replace', "if (!jinde || jinde === puvod(c) || jinde === muj) return;", "return;"),   # poznámka z telefonu se přepíše
+ ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-journal.js', 'replace', "if (z) roz['z_' + co] = z.e[co] || '';", ""),   # rozepsané před novým načtením přepíše novější text
+ ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-journal.js', 'replace', "!muj || jinde.indexOf(muj) >= 0 ? jinde", "!muj ? null : jinde.indexOf(muj) >= 0 ? jinde"),   # smazání starého textu smaže nový
+ ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-journal.js', 'replace', "(el === document.activeElement && roz !== undefined)", "el === document.activeElement"),   # aktivní pole ukazuje starý text a příště ho zapíše
+ ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-app.js', 'replace', "      userCredits     = data.credits_balance || 0;\n", ""),   # kredity přidané jinde appka nezná
+ ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-app.js', 'replace', "Date.now() - _zustatekKdy > 60000", "true"),   # každý návrat se ptá databáze
+ ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-app.js', 'replace', "!== userTier) { fetchUserProfile(userId); return; }", "!== userTier) { return; }"),   # vyšší účet se neprojeví
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', 'uz?.length ? json({ ok: true })', 'true ? json({ ok: true })'),   # pořadník: po výpadku falešné „potvrď e-mail“
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', '  if (res.ok) {\n    await zapamatuj();\n', '  if (res.ok) {\n'),   # pořadník: kdo potvrzení dostal, vidí chybu
  # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu

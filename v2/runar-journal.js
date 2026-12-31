@@ -361,18 +361,25 @@ function _jPoznamkyHtml(z) {
     + ((z.den || String(z.e.drawn_at).slice(0, 10)) < _rodDnes() ? '<label class="flbl" for="jl-' + k + '">' + escapeHtml(t('rod_j_later_lbl')) + '</label>' + pole('jl-', 'note_later', '') : '')
     + '<button type="button" class="btn-voice" data-k="' + k + '" onclick="denikUloz(this.getAttribute(\'data-k\'))">' + escapeHtml(t('save_btn')) + '</button>';
 }
-// Do polí patří rozepsaný text, jinak uložený. Do pole, ve kterém člověk právě píše, se nesahá.
+// Do polí patří rozepsaný text, jinak uložený. Do pole, ve kterém člověk právě píše, se nesahá; stojí-li v něm jen kurzor, novější text se ukáže
+// (2026-12-31: jinak by navázal na starý a uložením nový přepsal).
 function _jPoznamky(z) {
   [['jn-', 'note'], ['jl-', 'note_later']].forEach(function (p) {
-    var el = document.getElementById(p[0] + z.k); if (!el || el === document.activeElement) return;
-    var roz = (_jRozepsane[z.k] || {})[p[1]], v = roz !== undefined ? roz : (z.e[p[1]] || '');
+    var el = document.getElementById(p[0] + z.k), roz = (_jRozepsane[z.k] || {})[p[1]]; if (!el || (el === document.activeElement && roz !== undefined)) return;
+    var v = roz !== undefined ? roz : (z.e[p[1]] || '');
     if (el.value !== v) el.value = v;
     _jVyska(el);
   });
 }
 // Rozepsaný text žije v _jRozepsane, dokud se neuloží — nikdy tiše neztratit (zpět do seznamu, jiný záznam, překreslení).
 // Kopie v sessionStorage přežije nové načtení stránky (obnovení, nová verze appky; 2026-12-30): jen v téhle kartě, jen pro týž účet, smaže ji odhlášení.
-function denikPis(k, co, text) { (_jRozepsane[k] = _jRozepsane[k] || {})[co] = text; _jRozUloz(); }
+// S prvním písmenem se zapamatuje i text, na který člověk navazuje (z_note, z_note_later): podle něj uložení pozná, že poznámku mezitím změnilo
+// jiné zařízení (2026-12-31).
+function denikPis(k, co, text) {
+  var roz = _jRozepsane[k] = _jRozepsane[k] || {}, z = roz['z_' + co] === undefined && _jZaznamy().find(function (x) { return x.k === k; });
+  if (z) roz['z_' + co] = z.e[co] || '';
+  roz[co] = text; _jRozUloz();
+}
 function _jRozUloz() { try { sessionStorage.setItem('runar_rozepsane', JSON.stringify({ u: _jUcet, r: _jRozepsane })); } catch (e) {} }
 function _jRozNacti(uid) { try { var x = JSON.parse(sessionStorage.getItem('runar_rozepsane') || 'null'); if (x && x.u === uid && x.r) _jRozepsane = x.r; } catch (e) {} }
 // Klient smí v obou tabulkách psát JEN note a note_later a jen do svých řádků (sql/2026-11-17_rune_day_poznamky.sql,
@@ -386,14 +393,28 @@ async function denikUloz(k) {
   // Jen pole, která člověk změnil (2026-12-30; nezměněné je undefined a do zápisu se nedostane): obě naráz by prázdným polem přepsala poznámku mezitím napsanou na jiném zařízení.
   var novy = { note: psano.note.trim().slice(0, 2000) || null }, zmena = {};
   if (l) novy.note_later = psano.note_later.trim().slice(0, 2000) || null;
-  Object.keys(novy).forEach(function (c) { if (novy[c] !== (z.e[c] || null)) zmena[c] = novy[c]; });
+  var roz = _jRozepsane[k] || {}, puvod = function (c) { return (roz['z_' + c] === undefined ? z.e[c] : roz['z_' + c]) || null; }, spojeno = {};
+  Object.keys(novy).forEach(function (c) { if (novy[c] !== puvod(c)) zmena[c] = novy[c]; });
   if (Object.keys(zmena).length) {
     var tl = document.querySelector('#journal-open .btn-voice[data-k]'); if (tl) tl.disabled = true;
     let zapis;
     try {
+      // Deník otevřený od rána neví, co člověk mezitím napsal v telefonu (2026-12-31): do té doby to uložení tiše přepsalo. Změnil-li se text
+      // v databázi, zůstanou oba pod sebou; smazání starého textu nový nesmaže.
+      const ted = await (z.den ? sb.from('rune_day').select('den, note, note_later').eq('user_id', uid).eq('den', z.den)
+        : sb.from('readings').select('id, note, note_later').eq('user_id', uid).eq('id', z.e.id));
+      const radek = (ted.data || []).find(function (r) { return z.den ? String(r.den) === z.den : r.id === z.e.id; });
+      if (ted.error || !radek) throw ted.error || new Error('no row');
+      Object.keys(zmena).forEach(function (c) {
+        var jinde = radek[c] || null, muj = zmena[c];
+        if (!jinde || jinde === puvod(c) || jinde === muj) return;
+        zmena[c] = spojeno[c] = !muj || jinde.indexOf(muj) >= 0 ? jinde : muj.indexOf(jinde) >= 0 ? muj : jinde + '\n\n' + muj;
+        if (zmena[c].length > 2000) throw new Error('note too long after merge');
+      });
       if (z.den) zapis = await sb.from('rune_day').update({ note: zmena.note, note_later: zmena.note_later }).eq('user_id', uid).eq('den', z.den).select('den')
       else zapis = await sb.from('readings').update({ note: zmena.note, note_later: zmena.note_later }).eq('user_id', uid).eq('id', z.e.id).select('id');
-    } finally { if (tl) tl.disabled = false; }
+    } catch (e) { zapis = { data: null, error: e }; }
+    finally { if (tl) tl.disabled = false; }
     const { data, error } = zapis;
     if (error || !data || !data.length) {   // text zůstává v poli
       console.error('journal note save failed:', error ? error.message : 'no row');
@@ -403,8 +424,11 @@ async function denikUloz(k) {
   }
   if (_jUcet !== uid) return;   // mezitím odhlášení nebo jiný účet
   Object.assign(z.e, zmena);
-  var roz = _jRozepsane[k] || {};   // uložené už rozepsané není; co člověk mezitím připsal, zůstane
-  ['note', 'note_later'].forEach(function (c) { if (roz[c] === psano[c]) delete roz[c]; });
+  // Uložené už rozepsané není; co člověk mezitím připsal, zůstane a navazuje na to, co právě poslal.
+  ['note', 'note_later'].forEach(function (c) {
+    if (roz[c] !== undefined && roz[c] !== psano[c]) { if (!spojeno[c]) roz['z_' + c] = z.e[c] || ''; return; }
+    delete roz[c]; delete roz['z_' + c];
+  });
   _jRozUloz();
   renderJournal();
   showToast(t('st_saved'));
