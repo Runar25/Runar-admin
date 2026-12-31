@@ -23,3 +23,6 @@ Jak s ownerem stavíme V4 (H254, H258–H260, 2026-12-26/27); celé znění v ro
 **Pravidlo k potvrzení jen s ukázkou** (owner 2026-12-30: *„se me ptas jestli ten radek plati aniz by jsi mi ukazal jedine cteni“*): vedle řádku
 věta nebo celé čtení, na kterém je vidět, že drží, a protipříklad, který ho porušuje. Co se na textu ukázat nedá (vstupy pisatele, soubory), není otázka pro ownera.
 
+**Kontrola dokumentů po dávkách** (owner 2026-12-30: *„potrebuje mit system cisty … budes davat davky souboru ktere spolu souvisi“*): Gemini kontroluje,
+já chystám dávky (nejvýš 10 souborů + zadání pro Gemini se známými dírami), každý nález ověřím v souborech. Postup: lab kontroly systému §11.
+
