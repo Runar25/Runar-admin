@@ -85,14 +85,14 @@ var TVARY27=[{r:['Kenaz'],m:[[0,0]],w:64,d:0,dx:0,skup:[[0]],nej:0},
 function hladina(s){var t=TVARY27[s.tvar||0],jedna=!s.tvar,L=104,max=Math.max.apply(null,t.m.map(function(p){return p[1]}))||1;
  function text(od){return jedna?'<p class="tx zt" style="--od:'+od+'s">'+MIRROR.map(function(v,i){return '<span style="--i:'+i+'">'+v+' </span>'}).join('')+'</p>':'<div class="zt"><span style="--i:0;--od:'+od+'s;display:block">'+pruhy(4)+'</span></div>'}
  if(s.zr===2){var st=t.r[t.nej];return '<div class="rb_">'+(jedna?'':'<div class="ok_">'+t.r.map(function(n,i){return i===t.nej?'':'<span>'+k(n,40).replace('<svg ','<svg style="left:calc(50% + '+t.m[i][0]*64+'px);top:'+t.m[i][1]*62+'px" ')+'</span>'}).join('')+'</div>')
-   +'<div class="o" style="--sx:'+(jedna?0:t.m[t.nej][0]*64)+'px;--sy:'+(6+(jedna?0:t.m[t.nej][1]*62))+'px;--ss:'+(jedna?.196:.123)+'"><div class="f">'+k(st,326)+'</div><div class="b">'+rubS(st,326)+'<div class="i"><p class="zj" style="font-size:16px;margin-bottom:12px">The Mirror</p>'+text(1.35)+'</div></div></div></div>'}
+   +'<div class="o" style="--sx:'+(jedna?0:t.m[t.nej][0]*64)+'px;--sy:'+(6+(jedna?0:t.m[t.nej][1]*62))+'px;--ss:'+(jedna?.196:.123)+'"><div class="f">'+k(st,326)+'</div><div class="b">'+rubS(st,326)+'<div class="i"><p class="zj" style="font-size:16px;margin-bottom:12px">The Reflection</p>'+text(1.35)+'</div></div></div></div>'}
  var o='',kruhy='',posl=0;
  t.skup.forEach(function(sk,g){sk.forEach(function(i,j){var hl=i===t.nej&&!jedna,q=t.d?t.m[i][1]/max:0,w=t.w*(hl?1.22:1)*(t.d?.84+.3*q:1),v=VB[t.r[i]],h=w*v[3]/v[2],y=Math.round(L+q*t.d),x=180+t.m[i][0]*t.dx*(t.d?.86+.2*q:1),z=jedna?10:-h-12,od=(jedna?.4:.05)+(g*(t.krok||0)+j*35+(hl?70:0))/1000,dop=od+.44,r=w*(hl||jedna?3.4:2.5);
   if(s.rada){z=8+(88-h)/2;od=.3+(g*(t.krok||0)*1.6+j*45)/1000;dop=od+.7}var rx=s.rada?180+(i-(t.r.length-1)/2)*Math.min(98,330/t.r.length)-x:0;posl=Math.max(posl,dop);var X='left:'+(x-w/2).toFixed(1)+'px;width:'+w.toFixed(1)+'px;--rx:'+rx.toFixed(1)+'px;--t:'+od.toFixed(3)+'s;';
   o+='<div class="p" style="'+X+'height:'+y+'px;--z:'+z.toFixed(1)+'px;--k:'+(y+3)+'px">'+k(t.r[i],w)+'</div><div class="q" style="'+X+'top:'+y+'px;--g:'+(y-z-h).toFixed(1)+'px;--m:'+(-h-3).toFixed(1)+'px">'+k(t.r[i],w)+'</div>';
   for(var c=0;c<(hl||jedna?3:2);c++)kruhy+='<i class="k" style="left:'+(x-r/2).toFixed(1)+'px;top:'+(y-r*.09).toFixed(1)+'px;width:'+r.toFixed(1)+'px;height:'+(r*.18).toFixed(1)+'px;--t:'+(dop+c*.17).toFixed(3)+'s"></i>'})});
  var T=posl+.5,H=L+t.d+92;
- return '<div class="vo" style="--T:'+T.toFixed(2)+'s;--H:'+H+'px"><div class="vi"><div class="vm">'+o+kruhy+'</div><i class="h"></i></div></div><p class="zj">The Mirror</p>'+text((T+.45).toFixed(2))}
+ return '<div class="vo" style="--T:'+T.toFixed(2)+'s;--H:'+H+'px"><div class="vi"><div class="vm">'+o+kruhy+'</div><i class="h"></i></div></div><p class="zj">The Reflection</p>'+text((T+.45).toFixed(2))}
 
 var NS='http://www.w3.org/2000/svg';
 function el(t,a,r){var e=document.createElementNS(NS,t);for(var q in a)e.setAttribute(q,a[q]);if(r)r.appendChild(e);return e}
@@ -121,12 +121,12 @@ function pruh(d,ap){var a=ap.querySelector('u'),pr=ap.querySelector('.pr'),nt=ap
  a.addEventListener('play',function(){pr.classList.add('jede')});a.addEventListener('ended',function(){setTimeout(function(){if(a.paused){pr.classList.remove('jede');setTimeout(function(){if(a.paused)a.currentTime=0},500)}},1300)});
  tah(dr,a,function(){return pr.classList.contains('jede')},function(e){var r=dr.getBoundingClientRect();return mez((e.clientX-r.left)/r.width)})}
 /* ---- 2. hladina ---- */
-var SL=[['SEE THE REFLECTION','The Mirror'],['SEE THE REFLECTION','The Reflection'],['LOOK INTO THE MIRROR','The Mirror']],sl=0,veta=0,VETA='Still water shows what stands above it.';
+var SL=[['SEE THE REFLECTION','The Reflection'],['SEE THE REFLECTION','The Mirror'],['LOOK INTO THE MIRROR','The Mirror']],sl=0,veta=0,VETA='Still water shows what stands above it.';
 var Z=[['A. Spadnou do vody (platí)','Kameny spadnou do vody a zmizí.'],['B. Převrátí se a zůstanou (záloha)','Kameny se přetočí přes čáru a pod ní zůstane odraz ve tvaru výkladu. Text je až pod ním.'],['C. Převrátí se a stane se z nich text (záloha)','Odraz ve tvaru výkladu je chvíli vidět a na jeho místě se objeví text. Zůstane jen zlatá čára a slova.']];
 function cteni(i){var ap=document.querySelectorAll('#z .ap')[i];ap.innerHTML=lista('RUNE READING',1,1)+'<div class="te">'+hlava()+(v?pruhy(8):text())+'<button class="bt">'+SL[sl][0]+'</button></div>';ap.querySelector('.bt').onclick=function(){zrc(i)};ap.querySelector('.zp').onclick=function(){cteni(i)}}
 function an(e,kf,ms,od,kr){return e.animate(kf,{duration:KLID?1:ms,delay:KLID?0:od||0,easing:kr||'cubic-bezier(.3,0,.15,1)',fill:'both'})}
 function zrc(i){var ap=document.querySelectorAll('#z .ap')[i],te=ap.querySelector('.te');
- if(!i){te.innerHTML='<div class="hl27 zrad">'+hladina({zr:1,tvar:v===2?3:v,rada:1}).replace('>The Mirror<','>'+SL[sl][1]+'<')+'</div>';te.scrollTop=0;return}
+ if(!i){te.innerHTML='<div class="hl27 zrad">'+hladina({zr:1,tvar:v===2?3:v,rada:1}).replace('>The Reflection<','>'+SL[sl][1]+'<')+'</div>';te.scrollTop=0;return}
  var q=TVARY27[v===2?3:v],m=q.r.length,uz=Math.min(1,te.clientWidth/360),w=(m===1?64:m===3?56:40)*uz,dx=(m===3?98:47)*uz,KX=(m===7?84:98)*uz,KY=(m===7?52:0)*uz,vys=Math.max.apply(null,q.r.map(function(r){return vk(r,w)})),L=Math.round(vys+16),F=56,nej=Math.max.apply(null,q.m.map(function(b){return b[1]}))*KY;
  var h='<div class="zrc"><div class="bl">'+q.r.map(function(r,j){var x=(j-(m-1)/2)*dx-w/2,H=vk(r,w);return '<div class="kn" style="left:calc(50% + '+x.toFixed(1)+'px);top:'+(L-4-H).toFixed(1)+'px;height:'+(H+4).toFixed(1)+'px">'+k(r,w)+'</div><div class="od" style="left:calc(50% + '+x.toFixed(1)+'px);top:'+(L+4)+'px">'+k(r,w)+'</div><i class="kr" style="left:calc(50% + '+(x+w/2-w*1.1).toFixed(1)+'px);top:'+(L-w*.17).toFixed(1)+'px;width:'+(w*2.2)+'px;height:'+(w*.34).toFixed(1)+'px"></i>'}).join('')+'<i class="ca" style="top:'+L+'px"></i></div>'
   +(veta?'<p class="ve" style="top:'+(L+26)+'px">'+VETA+'</p>':'')+'<div class="pod"><p class="zj">'+SL[sl][1]+'</p>'+(v?'<div class="zt">'+pruhy(4)+'</div>':'<p class="tx zt">'+MIRROR.map(function(x){return '<span>'+x+' </span>'}).join('')+'</p>')+'</div></div>';

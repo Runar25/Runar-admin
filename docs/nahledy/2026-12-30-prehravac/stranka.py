@@ -13,7 +13,8 @@ exec(compile(zdroj[:zdroj.index("KOLEKCE = r'''")], VZOR, 'exec'), n)
 
 
 def git(f):
-    return subprocess.run(['git', 'show', 'HEAD:v2/' + f], cwd=REPO, capture_output=True, encoding='utf-8', check=True).stdout
+    # 87594fd = poslední appka se svíčkou; od 4b22537 je v ní světlo na proužku a svíčka v záloze (owner 2026-12-31)
+    return subprocess.run(['git', 'show', '87594fd:v2/' + f], cwd=REPO, capture_output=True, encoding='utf-8', check=True).stdout
 
 
 SVICKA = git('runar-svicka.js')

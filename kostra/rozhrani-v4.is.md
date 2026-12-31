@@ -16,7 +16,7 @@ repeated here: LET THE RUNES DECIDE, WHAT STAYED WITH YOU, SAVE, the price, *Tap
 Checked: GreynirCorrect (it only doubts *lukt*, a real word, and *Aftur í lesturinn*, not used), the corpus where it answered, a blind proofreader, twice, who found all four planted mistakes each time.
 | EN | IS | note |
 |---|---|---|
-| The Mirror | Spegillinn | if the owner takes The Reflection (W-50): *Spegilmyndin*; the proofreader: it fits the text under the line better, *Spegillinn* is the mirror as a thing; it carries the figurative sense too (*spegilmynd samfélagsins*) |
+| The Reflection | Spegilmyndin | owner 2026-12-31 (W-50); the proofreader: names exactly what appears in the water, and carries the figurative sense too (*spegilmynd samfélagsins*). *Hugleiðing*, the other sense of *reflection*, is a different word |
 | SEE THE REFLECTION | SJÁÐU SPEGILMYNDINA | *sjá spegilmyndina* 7×, *sjá spegilmynd sína* 14× in the corpus, GreynirCorrect clean, a blind proofreader found it natural (2026-12-31, both planted mistakes found) |
 | The Lantern | Luktin | the everyday word; *ljósker* is more literary |
 | LIGHT THE LANTERN | KVEIKTU Á LUKTINNI | |
@@ -29,7 +29,7 @@ Checked: GreynirCorrect (it only doubts *lukt*, a real word, and *Aftur í lestu
 | DRAW AGAIN, a spread | DRAGA NÝJAR RÚNIR | "draw new runes"; says more than *draga aftur* |
 | last read 12 November | síðast lesið 12. nóvember | |
 | read before | áður lesið | |
-| It opens with Rune Walker. | Hann opnast með {tier_dat}. | under the title Spegillinn |
+| It comes with Rune Walker. | Hún fylgir {tier_dat}. | under the title Spegilmyndin (feminine: *hún*); a reflection does not *open*, so *fylgir* (proofreader, GreynirCorrect clean) |
 | What the Light Shows | Það sem ljósið sýnir | names of the ways: `SFERY_JMENA` in `v2/runar-character.js` |
 | Taking Shape | Að taka á sig mynd | |
 | Keeping the Flame | Að halda loganum lifandi | |

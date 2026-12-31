@@ -35,6 +35,7 @@ VETY = ['Once seen, a thing can be spoken of, or lived with in silence.', 'One m
 # Zrcadlo, hladina ze čtvrtého kola (2026-12-29 11:21): kameny padají do tvaru výkladu. Bere se z historie, ne opisem (owner 2026-12-30 „najdi tu predchozi verzy“).
 _h = subprocess.run(['git', 'show', '27a29c6:docs/nahledy/2026-12-28-prostredi-v4/stranky.py'], cwd=REPO, capture_output=True, encoding='utf-8', check=True).stdout
 HLADINA = _h[_h.index("var TVARY=["):_h.index('function rubS(')] + _h[_h.index('function zrcadlo(s)'):_h.index('/* Lucerna: kruh s lucernou')]
+HLADINA = HLADINA.replace('>The Mirror<', '>The Reflection<')   # jméno pod čárou (owner 2026-12-31, W-50)
 for _a, _b in (('var TVARY=', 'var TVARY27='), ('function zrcadlo(s){var t=TVARY[', 'function hladina(s){var t=TVARY27['),
                # druhá podoba: od začátku v řadě nahoře, padá pomaleji a cestou se rozejde do tvaru
                (';posl=Math.max' if ';posl=Math.max' in _h else 'posl=Math.max(posl,dop);', 'if(s.rada){z=8+(88-h)/2;od=.3+(g*(t.krok||0)*1.6+j*45)/1000;dop=od+.7}var rx=s.rada?180+(i-(t.r.length-1)/2)*Math.min(98,330/t.r.length)-x:0;posl=Math.max(posl,dop);'),
@@ -122,7 +123,7 @@ __STYLV__
 <div class="ov"><button id="znovu">Přehrát znovu</button></div>
 <div class="telefony" id="p3"></div>
 <h2>4. Deník se Zrcadlem a Lucernou (vybráno)</h2>
-<p class="uv">Vlevo seznam: ALL RUNES ⌄ rozbalí výběr jako dnes, nové jsou v něm jen The Mirror a The Lantern. Vpravo otevřené čtení se vším, co k němu patří. Šedé pruhy jsou texty, které ještě nejsou napsané.</p>
+<p class="uv">Vlevo seznam: ALL RUNES ⌄ rozbalí výběr jako dnes, nové jsou v něm jen The Reflection a The Lantern. Vpravo otevřené čtení se vším, co k němu patří. Šedé pruhy jsou texty, které ještě nejsou napsané.</p>
 <div class="telefony" id="p4"></div>
 <h2>5. Zrcadlo: hladina, rub kamene v záloze</h2>
 <p class="uv">Přepínač přehraje obě podoby hned. Zlatý proužek hladiny je stejný a na stejném místě jako v Lucerně 2. U výkladů jsou místo textu pruhy, protože Zrcadla výkladů ještě nejsou napsaná.</p>
@@ -153,13 +154,13 @@ function pozn(od,uloz){return '<div class="pozn"'+(od?' style="--od:'+od+'s"':''
 var ZAZ=[{r:'Kenaz',d:'30 Dec',c:2,m:'',z:MIRROR[0],l:L2.split('. ')[1]},{r:'Isa',d:'29 Dec',m:'I did not call back. It was all right.'},{r:'Gebo',d:'27 Dec',l:null},{r:'Kenaz',d:'12 Nov',c:1,z:'While a thing is in motion, direction and shape are easy to change; once it sets, every change costs far more.',l:'What comes into view when you look just one step ahead?'}];
 function denikS(s){var f=s.filtr||'',o='',me='';ZAZ.forEach(function(q){var t=f==='z'?q.z:f==='l'?q.l:(q.m||(q.r==='Kenaz'?q.z:null)),me2=q.d.split(' ')[1]==='Dec'?'DECEMBER':'NOVEMBER';if(me2!==me){o+='<div class="jm">'+me2+'</div>';me=me2}
   o+='<button class="jr" data-x="zaznam">'+k(q.r,42)+'<span><u>'+q.r+'<em>'+q.d+'</em></u>'+(t?'<i'+(!f&&q.m?' class="mo"':'')+'>'+(!f&&q.m?'“'+t+'”':t)+'</i>':pruhy(2))+'</span></button>'});
- var J=['','The Mirror','The Lantern'][f==='z'?1:f==='l'?2:0];
+ var J=['','The Reflection','The Lantern'][f==='z'?1:f==='l'?2:0];
  return lista('JOURNAL')+'<div class="te"><div class="jb"><button class="jt on">ALL</button><button class="jt">READINGS</button><button class="jt">RUNE OF THE DAY</button></div><div class="jb" style="padding:0"><button class="jv'+(f?' on':'')+'" style="margin:0" data-x="vyb" aria-expanded="'+!!s.vyb+'">'+(J?J.toUpperCase():'ALL RUNES')+SIP+'</button>'+(f?'<button class="jv on" style="margin:0" data-x="filtr" data-f="" aria-label="All runes">✕</button>':'')+'</div>'
-  +(s.vyb?'<div class="jp">'+[['z','The Mirror'],['l','The Lantern']].map(function(q){return '<button class="pi'+(f===q[0]?' on':'')+'" data-x="filtr" data-f="'+q[0]+'">'+q[1]+'</button>'}).join('')+['Spreads','Relationships','Work & creating'].map(function(q){return '<button class="pi">'+q+'</button>'}).join('')+'</div>':'')+o+'</div>'}
-function denikZ(s){return lista('JOURNAL',1,1)+'<div class="te"><p class="dat">30 December 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Keeping the Flame</p><p class="tx">'+CT[2].join(' ')+'</p><span class="fl_">THE MIRROR</span><p class="tx">'+MIRROR.join(' ')+'</p><span class="fl_">THE LANTERN</span><p class="tx">'+L1+'</p><p class="tx">'+L2+'</p>'+pozn(0)+'</div>'}
+  +(s.vyb?'<div class="jp">'+[['z','The Reflection'],['l','The Lantern']].map(function(q){return '<button class="pi'+(f===q[0]?' on':'')+'" data-x="filtr" data-f="'+q[0]+'">'+q[1]+'</button>'}).join('')+['Spreads','Relationships','Work & creating'].map(function(q){return '<button class="pi">'+q+'</button>'}).join('')+'</div>':'')+o+'</div>'}
+function denikZ(s){return lista('JOURNAL',1,1)+'<div class="te"><p class="dat">30 December 2026</p>'+hlava(s,64)+'<p class="kw" style="margin:2px 0 14px">Keeping the Flame</p><p class="tx">'+CT[2].join(' ')+'</p><span class="fl_">THE REFLECTION</span><p class="tx">'+MIRROR.join(' ')+'</p><span class="fl_">THE LANTERN</span><p class="tx">'+L1+'</p><p class="tx">'+L2+'</p>'+pozn(0)+'</div>'}
 var ZT=/<p class="tx zt"[\s\S]*?<\/p>|<div class="zt">[\s\S]*?<\/div>/;
 function pozvanka(tvar,zr){var o=zr>1?zrcadlo({zr:2,tvar:tvar||0}):'<div class="hl27 zrad">'+hladina({zr:1,tvar:tvar||0,rada:1})+'</div>';if(!ZT.test(o))throw 'text Zrcadla nenalezen';
- return o.replace(ZT,function(q){return '<div class="zamc" style="'+(q.match(/--od:[^";]*/)||[''])[0]+'"><p>'+(zr>1?'This side of the stone opens':'It opens')+' with '+POZV.tier+'.</p><button class="tnb">'+POZV.krok+'</button></div>'})}
+ return o.replace(ZT,function(q){return '<div class="zamc" style="'+(q.match(/--od:[^";]*/)||[''])[0]+'"><p>'+(zr>1?'This side of the stone opens':'It comes')+' with '+POZV.tier+'.</p><button class="tnb">'+POZV.krok+'</button></div>'})}
 /* 1 hladina (vybraná), 2 rub kamene, 3 původní rub (zálohy) */
 function zrcadloS(s){var tv=s.vyklad||s.jenZr?s.tvar||0:0,o;
  if(s.zr===1)o='<div class="hl27 zrad">'+hladina({zr:1,tvar:tv,rada:1})+'</div>';else{o=zrcadlo({zr:s.zr,tvar:tv});if(s.zr===2)o=prosvit(o,tv)}

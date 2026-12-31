@@ -38,7 +38,7 @@ h1{font-size:21px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:6
 /* Text pod vystředěnou runou nebo nadpisem je na střed (owner 2026-12-30). Vlevo zůstává, co má i nadpis vlevo: poznámka, řádky deníku, panel návodu.
    */
 .te .tx,.te .pvd{text-align:center;text-wrap:pretty}.te .sd{margin-left:auto;margin-right:auto}
-/* Proužek jako dělítko: se slovem (měsíc, The Mirror, The Lantern, runa ve výkladu) nebo bez něj (Kolekce). Bez záře, 264 px. (W-44) */
+/* Proužek jako dělítko: se slovem (měsíc, The Reflection, The Lantern, runa ve výkladu) nebo bez něj (Kolekce). Bez záře, 264 px. (W-44) */
 .jm,.fl_,.ct .nd{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:26px auto 10px;font:11.5px Cinzel,serif;letter-spacing:2px;color:#FFBF00;white-space:nowrap}.jm{margin:14px auto 2px;letter-spacing:3px}
 .jm::before,.jm::after,.fl_::before,.fl_::after,.ct .nd::before,.ct .nd::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75))}.jm::after,.fl_::after,.ct .nd::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.75))}
 .cara{display:block;width:264px;height:1px;margin:22px auto;background:linear-gradient(to right,transparent,rgba(255,191,0,.75),transparent)}
@@ -153,14 +153,14 @@ function rubS(n,w,p){return k(n,w).replace('#r-',p?'#y-':'#z-')}
 function zrcadlo(s){var t=TVARY[s.tvar||0],jedna=!s.tvar,L=190;
  function text(od){return jedna?'<p class="tx zt" style="--od:'+od+'s">'+MIRROR.map(function(v,i){return '<span style="--i:'+i+'">'+v+' </span>'}).join('')+'</p>':'<div class="zt"><span style="--i:0;--od:'+od+'s;display:block">'+pruhy(4)+'</span></div>'}
  if(s.zr>1){var st=t.r[t.nej],pu=s.zr===3,W=pu?326:352;return '<div class="rb_'+(pu?' pu':'')+'">'+(jedna?'':'<div class="ok_">'+t.r.map(function(n,i){return i===t.nej?'':'<span>'+k(n,40).replace('<svg ','<svg style="left:calc(50% + '+t.m[i][0]*64+'px);top:'+t.m[i][1]*62+'px" ')+'</span>'}).join('')+'</div>')
-   +'<div class="o" style="--sx:'+(jedna?0:t.m[t.nej][0]*64)+'px;--sy:'+(6+(jedna?0:t.m[t.nej][1]*62))+'px;--ss:'+((jedna?64:40)/W).toFixed(3)+'"><div class="f">'+k(st,W)+'</div><div class="b">'+rubS(st,W,pu)+'<div class="i"><p class="zj" style="font-size:'+(pu?16:17)+'px;margin-bottom:12px">The Mirror</p>'+text(pu?1.35:1.75)+'</div></div></div></div>'}
+   +'<div class="o" style="--sx:'+(jedna?0:t.m[t.nej][0]*64)+'px;--sy:'+(6+(jedna?0:t.m[t.nej][1]*62))+'px;--ss:'+((jedna?64:40)/W).toFixed(3)+'"><div class="f">'+k(st,W)+'</div><div class="b">'+rubS(st,W,pu)+'<div class="i"><p class="zj" style="font-size:'+(pu?16:17)+'px;margin-bottom:12px">The Reflection</p>'+text(pu?1.35:1.75)+'</div></div></div></div>'}
  var o='',kruhy='',posl=0,sire=function(i){return t.w*(i===t.nej&&!jedna?1.12:1)},nejv=Math.max.apply(null,t.r.map(function(n,i){return vk(n,sire(i))}));
  t.skup.forEach(function(sk,g){sk.forEach(function(i,j){var hl=i===t.nej,w=sire(i),h=vk(t.r[i],w),y=L,x=180+(i-(t.r.length-1)/2)*t.dx,z=10+(nejv-h)/2,od=.3+(g*t.krok+j*45)/1000,dop=od+.7,r=Math.min(170,w*(hl?2.8:2.1));
   posl=Math.max(posl,dop);var X='left:'+(x-w/2).toFixed(1)+'px;width:'+w.toFixed(1)+'px;--t:'+od.toFixed(3)+'s;';
   o+='<div class="p" style="'+X+'height:'+y+'px;--z:'+z.toFixed(1)+'px;--k:'+(y+3)+'px">'+k(t.r[i],w)+'</div><div class="q" style="'+X+'top:'+y+'px;--g:'+(y-z-h).toFixed(1)+'px;--m:'+(-h-3).toFixed(1)+'px">'+k(t.r[i],w)+'</div>';
   for(var c=0;c<(hl?3:2);c++)kruhy+='<i class="k" style="left:'+(x-r/2).toFixed(1)+'px;top:'+(y-r*.09).toFixed(1)+'px;width:'+r.toFixed(1)+'px;height:'+(r*.18).toFixed(1)+'px;--t:'+(dop+c*.17).toFixed(3)+'s"></i>'})});
  var T=posl+.5,H=L+92;
- return '<div class="vo" data-dopad="'+posl.toFixed(2)+'" style="--T:'+T.toFixed(2)+'s;--H:'+H+'px;--L:'+L+'px"><div class="vi"><div class="vm">'+o+kruhy+'</div><i class="h"></i></div></div><p class="zj">The Mirror</p>'+text((T+.45).toFixed(2))}
+ return '<div class="vo" data-dopad="'+posl.toFixed(2)+'" style="--T:'+T.toFixed(2)+'s;--H:'+H+'px;--L:'+L+'px"><div class="vi"><div class="vm">'+o+kruhy+'</div><i class="h"></i></div></div><p class="zj">The Reflection</p>'+text((T+.45).toFixed(2))}
 /* Lucerna: kruh s lucernou uprostřed (owner 2026-12-29), v záloze kolečko. Střed = celý obraz / celý výklad. Tatáž podoba před tahem výkladu i po čtení. */
 var MISTA4=[[180,34],[284,112],[252,266],[108,266],[76,112]];
 function kresbaL(w){return '<div class="lu_"><svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/><path d="M9 4.4h6l1.4 2.2H7.6z"/><path d="M8.2 6.6h7.6v10.6H8.2z"/><path d="M8.2 9h7.6M8.2 14.8h7.6" stroke-width=".7"/><path d="M7.2 17.2h9.6l-1 2.6H8.2z"/><path class="fl" d="M12 9.8c1 1.2 1.4 2 1.4 2.8a1.4 1.4 0 0 1-2.8 0c0-.8.4-1.6 1.4-2.8z"/></svg></div>'}

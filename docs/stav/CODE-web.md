@@ -9,6 +9,8 @@
 - **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune.
 - **Text na střed a zlatý proužek** jsou naživo v appce (v1031) i na webu od 2026-12-30, oboje projité naživo v IS i EN (Kolekce, návod,
   rituál, význam 25 run, stránky run); čeká se, co owner řekne na telefonu. Svíčka runy dne u krátkého textu 20 px pod ním → předáno CODE-tune.
+- **Po vydání appky 31. 12. večer** projít naživo IS i EN: světlo na proužku (čtení, runa dne, Kolekce, deník, návod) a zásady soukromí
+  otevřené z webu (`#lang=`).
 - **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
   `supabase-pro-rozhodnuti` (2027-03-15).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
@@ -27,11 +29,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-50** (2026-12-31) Má nadpis pod čárou být taky The Reflection, takže jedno jméno všude (tlačítko, nadpis, deník, pozvánka)? Mění W-42; islandsky Spegilmyndin.
 
 ## Zodpovězeno
+- (2026-12-31) W-50 „w-50 ano“ → The Reflection / Spegilmyndin všude, kde jméno čte člověk; Mirror jen pracovní jméno kroku.
 - (2026-12-31) W-48, W-49 „ano, SEE THE REFLECTION a světlo i do dnešní appky“ → karta; popis pro appku v README náhledu `2026-12-30-prouzek-a-hladina`, staví CODE-tune.
 - (2026-12-31) W-46 „svetlo 1. jako hlas“ → světlo na zlatém proužku, svíčka v záloze · W-47 „co je dnes zatim nejlepsi. oistatni v zaloze“ → kameny padají do vody, převrácení v záloze.
 - (2026-12-30) W-45 „svicku chci vedle textu“ → ležící svíčka zamítnutá, `kostra/rozhrani-v4.md`.
 - (2026-12-30) W-44 „ano, dej proužek na všechna tři místa a srovnej měsíc“; text pod vystředěnou runou nebo nadpisem na střed → `kostra/rozhrani-v4.md`; appka předaná CODE-tune.
-- (2026-12-30) „pouzijeme hladinu“ místo rubu kamene; proužek všude stejný → `kostra/rozhrani-v4.md`; IS popisky doplněné v `.is.md`.
