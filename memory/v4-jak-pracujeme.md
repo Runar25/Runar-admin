@@ -26,3 +26,6 @@ věta nebo celé čtení, na kterém je vidět, že drží, a protipříklad, kt
 **Kontrola dokumentů po dávkách** (owner 2026-12-30: *„potrebuje mit system cisty … budes davat davky souboru ktere spolu souvisi“*): Gemini kontroluje,
 já chystám dávky (nejvýš 10 souborů + zadání pro Gemini se známými dírami), každý nález ověřím v souborech. Postup: lab kontroly systému §11.
 
+**Závěr na jednom místě** (owner 2026-12-31, H347: *„nemelo by to byt takhle na vice mistech … zaver by mel byt urcity souhrn“* · *„na tvoji pamet se neda spolehnout“*):
+k věci, o které se mluví, otevři napřed její list (Kenaz, jedno čtení: `docs/eval/2026-12-19-kontrola-systemu/list-kenaz-single.md`); po rozhodnutí ownera
+se v témže tahu změní list; každý řádek listu nese kód H, takže rozhovor se dohledá `citace_ownera.py --ukaz`.
