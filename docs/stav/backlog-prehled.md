@@ -90,7 +90,6 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-v4 | 2026-12-01 | 30 | Vady v2 z labu V4 — ověřeno na produkci (předávka Rúnar V4 2026-12-01 proti ef1a11c, owner „musí být nahláš… | Čtení a islandština — co zbývá (prompt prakticky h | 23 |
 | CODE-v4 | 2026-12-18 | 13 | „Art of communication“: pracovní věc, ne obsah runy | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1223 |
 | CODE-v4 | 2026-12-21 | 10 | Osobní runa dne se životní runou | Tree — pozastavené signály + vrstva významu (konso | 319 |
-| CODE-v4 | 2026-12-21 | 10 | Statický text o runě z dnešních textů runy dne | V4 — co si owner nechal na později (2026-12-08, CO | 1194 |
 | CODE-v4 | 2026-12-21 | 10 | Runa dne: konec dnešního textu × V4 ze sféry | Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-1 | 1214 |
 | CODE-v4 | 2026-12-21 | 10 | Hodnocení obrazu přímo v hlášení | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1245 |
 | CODE-v4 | 2026-12-21 | 10 | Hrnek: prasklina nic neříká | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1249 |
@@ -98,6 +97,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-v4 | 2026-12-26 | 5 | [v4] Tvé soubory: | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 231 |
 | CODE-v4 | 2026-12-28 | 3 | Obraz s tužkou (K51): islandská věta říká něco navíc | Čtení a islandština — co zbývá (prompt prakticky h | 11 |
 | CODE-v4 | 2026-12-28 | 3 | [v4] Životní runa | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 229 |
+| CODE-v4 | 2026-12-31 | 0 | Statický text o runě z dnešních textů runy dne | V4 — co si owner nechal na později (2026-12-08, CO | 1194 |
 
 ## CODE-web (12, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |

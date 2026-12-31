@@ -176,8 +176,9 @@ PRIPADY = [
  # 2026-12-23 (stálá čtení Kenazu, v5.60, H238): jen EN a jen bez otázky tazatele — stálé čtení i islandsky, i s otázkou musí spadnout
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', "  if (lang !== 'en' || hasQ || !drawn || !_imgPlan) return null;", "  if (hasQ || !drawn || !_imgPlan) return null;"),
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', "  if (lang !== 'en' || hasQ || !drawn || !_imgPlan) return null;", "  if (lang !== 'en' || !drawn || !_imgPlan) return null;"),
- # jméno runy ve větě 2 pokaždé místo jednou ze čtyř · věc z obrazu v ✦ (klec slovníku) · ✦ stálého čtení nedojde
- ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', '(i === 3 && x.jmeno)', '(x.jmeno)'),
+ # jméno runy zpátky ve větě 2 (H351) · druhá verze věty 2 nikdy nepadne · věc z obrazu v ✦ (klec slovníku) · ✦ stálého čtení nedojde
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', "v2: ['Much effort can go into", "v2: ['Kenaz shows how much effort can go into"),
+ ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'x.v2[i % x.v2.length]', 'x.v2[0]'),
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', 'What everyone enjoys is easily left to someone else.', 'A fire everyone enjoys is easily left to someone else.'),
  ('chyti', 'verify_image_pin.js', 'v2/runar-character.js', 'replace', '_vetyMysl(r, lng) || _sfera(r)', '_sfera(r)'),
  # 2026-12-07: sváteční obraz bez ročního stropu · bez okna
@@ -698,6 +699,8 @@ PRIPADY = [
  ('chyti', 'verify_fronta_ucet.js', 'v2/runar-utils.js', 'replace', 'model_text: r.model_text, podpis: r.podpis }', 'model_text: r.model_text }'),
  # 2026-12-27 zkouška odolnosti: každý útok otevře jednu z cest, které tehdy vedly kolem ochran serveru
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'sv = { chyba: "compose_failed" }; ', ''),
+ # 2026-12-31 (H351): text runy dne od modelu by šel k člověku i s popisem runy
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'text = cast.text;', ''),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', '.or(\'life_rune_text.is.null,life_rune_text.eq.""\')', '.is("life_rune_text", null)'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (uz) return json({ text', 'if (false) return json({ text'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'const journal = stropDeniku(journalVstup);', 'const journal = journalVstup;'),

@@ -1192,7 +1192,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 
 ### V4 — co si owner nechal na později (2026-12-08, CODE-read)
 - [ ] **Statický text o runě z dnešních textů runy dne** (owner *„statické, to je něco jiného. tam přemýšlím, že přesuneme to, co máme teď pro denní runu … ať na to nezapomenu“*). Runa dne se předělá podle V4 (jedna věta ze sféry);
-  dnešní delší texty (`supabase/functions/_shared/runa_dne_knihovna.mjs`) nemazat, přesunout jako statický text k runě. Ve čtení definice ani historický výklad nebude (kostra V4 H116).
+  dnešní delší texty (`supabase/functions/_shared/runa_dne_knihovna.mjs`) nemazat, přesunout jako statický text k runě. **2026-12-31 (H351):** popisy už jsou oddělené v poli `popis` a člověk je v runě dne nedostává; zbývá místo, kde se ukážou, a výběr. Ve čtení definice ani historický výklad nebude (kostra V4 H116).
   *(vede CODE-v4, prověřeno 2026-12-21: platí; spouštěč = karta runy dne znovu MOVING — nastal, karta je MOVING (H274))*
 - [x] ✅ *(opraveno 2026-12-28 d3fca9e, DECISIONS 2026-12-28 (7) · ověřeno 2026-12-30 `verify_denik.js`)* **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
   *(vede CODE-v4, prověřeno 2026-12-21: platí; patří ke kartě návratu `kostra-v4/navrat.md` (deník), spouštěč = V4 do produkce; samo pole v appce pak udělá CODE-tune)*

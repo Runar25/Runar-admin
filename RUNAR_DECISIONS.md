@@ -216,3 +216,12 @@
 - **Hranice:** dva zápisy v téže vteřině se pořád můžou minout. Na dvou skutečných zařízeních nezkoušeno.
 - **Nosič:** `scripts/verify_dve_zarizeni.js` (smoke ㊰), 7 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): `RUNAR_BACKLOG.md`.
+
+## 2026-12-31 (7) — Runa dne bez popisu runy na začátku; druhé věty Kenazu bez jména runy
+
+- **Rozhodl:** owner 2026-12-31 (rozhodnutí, H351): *„jen jsem chtel z dennich run  odstranit prvni cast kde je popis runy. ale ten popis je tak dobry ze bych ho chtel schovat a pouzit“*, *„udelej to bez kenaz“*.
+- **Runa dne:** všech 296 textů knihovny má popis zvlášť (pole `popis`), člověk dostane zbytek. 28 textů se na popis odkazovalo, ty mají upravené znění. Když text píše model, server popis oddělí a uloží do `rune_day.draws.popis`. Prompt se nezměnil.
+- **Druhá věta:** stálá čtení Kenazu už nelosují „Kenaz shows how …“ (5 vět), prompt v5.61.
+- **Hranice:** texty vytažené před nasazením zůstávají celé, i v deníku. Kde se popis použije, rozhodnuto není.
+- **Nosič:** `scripts/verify_server_podvrh.js` (runa dne na skutečném kódu serveru), `scripts/verify_image_pin.js`, útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`, `RUNAR_BACKLOG.md`.
