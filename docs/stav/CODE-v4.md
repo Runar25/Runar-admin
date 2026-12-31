@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-31 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-180
+**Poslední číslo otázky:** V-181
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -25,7 +25,7 @@
 - **V-177** je cesta „napětí → nové obrazy → soudce → owner vybere → čtení“ to, co owner myslel? 28 nálezů Gemini ověřeno (lab §15).
 - **V-179** má pisatel dostávat jen směr a zákazy zůstat v kontrole (lab §14, ukázka u Kenaze)? (V-178 nezodpovězena.)
 - **Vzor celého řetězu je konvice K72** (H218; heslo §14), ne mokré poleno (to je v záloze). Otázky 166, 168 a 170 stažené.
-- **V-180** platí nové znění 4J8 (věta 2 čtení; lab §15, nález 2-5)?
+- **V-181** smí druhá věta dál být „Kenaz shows how…“ (lab §16)? Na tom stojí **V-180** (nové znění 4J8).
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 

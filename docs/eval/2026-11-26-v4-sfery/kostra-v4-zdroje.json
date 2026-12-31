@@ -4888,18 +4888,28 @@
    "otazka": "The message asks which figures have entered the images, whether direction should replace prohibitions (he calls it open), and whether staying simpler is right.",
    "vyklad": "Images point to what happens in the reader, not in others; who appears in an image is judged by where it pulls attention; keep it simple.",
    "puvod": {
-    "otisk": "d42fabdad952",
+    "otisk": "c4a5632e6c43",
     "kde": [
      "2026-11-26 20:53 session 12b7cce8",
      "2026-12-17 22:35 session 12b7cce8",
-     "2026-12-31 12:43 session 009e0353"
+     "2026-12-31 12:43 session 009e0353",
+     "2026-12-31 17:59 session 009e0353"
     ],
     "nejnizsi_shoda": 0.42,
     "priznaky": [
+     "nejistota",
      "nenalezeno",
      "otázka"
     ]
    }
+  },
+  "H350": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session 009e0353, 2026-12-31, čtena celá; týká se toho, jak mu ukazovat věty, s kartou čtení se nebije.",
+   "otazka": "The message asks to see the exact image sentence above the second sentence when a sentence is put to the owner.",
+   "vyklad": "A sentence of a reading is shown together with the sentences above it, word for word.",
+   "jednorazove": "způsob práce, zapsaný v memory/always-show-reading-samples.md"
   }
  }
 }

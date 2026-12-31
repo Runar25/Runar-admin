@@ -434,3 +434,20 @@ jdou do balíčku celé, `kostra-v4.md` v žádném není.
 | 2-10 měřítka 4M1–4M6 bez stroje | pravda, už otevřené (č. 41) | nic |
 
 Hranice: ověřil jsem je sám, bez druhého čtenáře; u „není vada“ je to můj soud. Dávka 3 (vrstvy, výklady, obrazovky) se neposílala.
+
+## 16. Námitky Gemini k novým obrazům, opravám a řádku 4J8 (owner 2026-12-31, H350)
+
+Rozhovor eBDEozfNPOU9, ověřeno v souborech:
+
+| námitka | verdikt |
+|---|---|
+| koš je z nových obrazů nejsilnější, ale pořád u kamen a se stejnou dvoudílnou stavbou jako džbán | souhlas |
+| „light“ v ukázce směru pisatele zase táhne ke světlu | souhlas, slovo do ukázky nepatří |
+| §14, čtvrtý řádek: „druhý živý“ se překrývá s „you“ | souhlas (3 ze 4 vět měly obojí) |
+| 1-9 není drobnost | **má pravdu, můj verdikt byl špatně:** ✅ řádek `who is addressed` (single.md, H321) říká, že runa dne nikdy neříká „you“, a ✅ vzorová věta v runa-dne.md (H125) „you“ má. Vyřešit před psaním runy dne. |
+| 1-12: vzor T09 chytá „all winter“, „in December“ | chytá jen trvání a datum; samotné roční období nebo svátek projde (zkoušeno na vzorech) |
+| 2-9 je nedůsledné (č. 13 karty slov používám v §14) | není: č. 13 jsem použil na to, jak píšeme list; karta sama k pisateli V4 nejde |
+| 4J8: „never a thing or an actor in it“ se bije se schválenými „Kenaz shows how…“ | **pravda a podstatné:** ✅ řádek karty single (H288) to zakazuje, pět vět „Kenaz shows how…“ je ✅ (H234) a appka je má v losu (`SFERY_VETY`, pole `jmeno`). H275 vadu pojmenoval, o tom tvaru nerozhodl. Otázka V-181, V-180 čeká na ni. |
+| 4J8 nikdo nezkusil na čtenáři | pravda; zkouška má smysl až po V-181 |
+
+Oprava mé ukázky: *Kenaz points at the boot.* je zkratka z karty single. Skutečná zamítnutá věta (#180) zní *Kenaz keeps pointing at the boot, and no one has looked inside yet.*
