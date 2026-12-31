@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-31 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-53
+**Poslední číslo otázky:** T-54
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -30,9 +30,9 @@
 - **T-51** (2026-12-31) Má čára s hlasem zůstat na očích, i když člověk roluje?
 - **T-52** (2026-12-31) Stačí při čekání na hlas světlo, které u noty dýchá?
 - **T-53** (2026-12-31) Může zmizet čas a délka hlasu?
+- **T-54** (2026-12-31) Pustíš jednou restart zvuku Windows? (audiodg drží 273 tisíc položek; příčina opravená v `prohlizec_fronta.js`)
 
 ## Zodpovězeno
 - (2026-12-31) T-34: místo svíčky světlo na proužku, všude stejně (DECISIONS 2026-12-31 (1)).
 - (2026-12-30) T-45 „ano“ → složka smazaná; T-46 „ano“ → postavené (DECISIONS 2026-12-30 (9)).
-- (2026-12-29) T-43 „ano“ (jen ke čtení, DECISIONS 2026-12-29 (5)); T-42 „vypada to dobre“; T-39 rub kamene, T-40 a T-41 kruh (DECISIONS 2026-12-29 (3), (4)).
 
