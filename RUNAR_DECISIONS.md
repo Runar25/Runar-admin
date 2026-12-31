@@ -190,6 +190,7 @@
 - **Vypršelé přihlášení:** zpráva Rúnarovi, smazání účtu a dárkový kód řekly obecnou chybu a další pokusy byly marné. Teď otevřou přihlášení jako čtení; napsaná zpráva i kód zůstanou.
 - **Registrace na webu:** po dvou pokusech, které selhaly, třetí ukázal „potvrď e-mail“, ač žádný neodešel. Tichý úspěch dostane jen adresa, které potvrzení odešlo, jinak „zkus to později“.
 - **Účet bez profilu:** nepovedlo-li se ho kvůli síti založit při prvním přihlášení, appka ho dál brala jako prázdný účet (nula čtení, jméno ani datum se neuložily). Založí ho při dalším spuštění; nejde-li to, řekne to. V databázi takový účet není (9 z 9 má profil).
+- **Vydání:** verze 1047 (14 najednou) jde ven hned, ne až večer (owner 2026-12-31 *„nahraj ty opravy ted. pokud toho je uz hodne.“*).
 - **Hranice:** na skutečném telefonu nezkoušeno. Jestli se na registraci takhle někdo ztratil, zjistit nejde (adresy se neukládají).
 - **Nosič:** `scripts/verify_na_sirku.js` (smoke ㊮), `scripts/verify_server_podvrh.js` (73 zkoušek), `scripts/verify_neztratit.js` (Z), 15 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): `kostra/rozhrani-v2.md`.
