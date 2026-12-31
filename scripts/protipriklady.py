@@ -992,6 +992,8 @@ def podstrc(W, rel, mode, a, b):
             os.utime(p, (stare, stare))
         return ''
     s = io.open(p, encoding='utf-8', newline='').read()
+    if '\r\n' in s:   # čistá kopie z gitu má CRLF, víceřádkový cíl útoku je zapsaný s LF (2026-12-31)
+        a, b = (x if mode == 'regex' else x.replace('\r\n', '\n').replace('\n', '\r\n') for x in (a, b))
     if mode == 'append':
         t = s + b
     elif mode == 'replace':
@@ -1038,8 +1040,26 @@ def _zabij_strom(p):
         except Exception: p.kill()
 
 
-def beh(W, sk):
-    env = dict(ENV, RUNAR_ROOT=W)
+# Útok nemusí projet celou kontrolu (2026-12-31, owner „driv to nebylo.. proc ted?“): změna velké kontroly pustila 30 útoků po 27 s a pokaždé
+# běželo všech 27 zkoušek, ač útok míří na jednu. ZKOUSKY pamatuje, která zkouška útok naposled chytila; příště běží jen ona a CELÁ kontrola
+# teprve, když ho ona nechytí. Na čisté kopii musí táž zkouška projít. Celou kontrolu na čistém stromu pouští vždy smoke.
+# hned=True: skonči prvním FAIL; smí se až po útoku na tutéž kontrolu, který doběhl celý a ukázal, že po FAIL končí s kódem ≠ 0.
+ZKOUSKY = CACHE[:-5] + '-zkousky.json'
+
+
+def zkouska_utoku(p):
+    try:
+        return json.load(open(ZKOUSKY, encoding='utf-8')).get(h(json.dumps(p, ensure_ascii=False)))
+    except (OSError, ValueError):
+        return None
+
+
+def umi_jen(sk):
+    return b'zkousky(ok)' in cti_bin(ROOT + '/scripts/' + sk)
+
+
+def beh(W, sk, jen='', hned=False):
+    env = dict(ENV, RUNAR_ROOT=W, RUNAR_JEN=jen, RUNAR_PRVNI_FAIL='1' if hned else '')
     # 2026-10-14 (CODE-read): kontrola v Pythonu (㊄ verify_hooky_claude.py) se pouští Pythonem — do té doby vždy node a útok spadl na „už na
     # čisté kopii exit 1“ (node nerozumí .py).
     prikaz = [sys.executable, '-X', 'utf8'] if sk.endswith('.py') else ['node']
@@ -1063,7 +1083,8 @@ def beh(W, sk):
     return r.returncode, radek
 
 
-def uloz_cache(klice):
+def uloz_cache(klice, CACHE=None, hodnota='ok'):
+    CACHE = CACHE or globals()['CACHE']
     # 2026-12-28 (CODE-tune): zapisují se jen NOVÉ klíče a přidají se k tomu, co je na disku teď. Dřív každý běh přepsal soubor tím, co si
     # načetl na začátku: dva běhy naráz si výsledky mazaly (21 hotových útoků zmizelo) a další push je pouštěl znovu.
     # 2026-12-05 (CODE-read, owner „už nechci, aby se to opakovalo“): cache se dřív psala jen ve finally na konci běhu. Push, který
@@ -1084,7 +1105,7 @@ def uloz_cache(klice):
             cache = json.load(open(CACHE, encoding='utf-8'))
         except (OSError, ValueError):
             cache = {}
-        cache.update((k, 'ok') for k in klice)
+        cache.update((k, hodnota) for k in klice)
         tmp = CACHE + '.%d.tmp' % os.getpid()
         with open(tmp, 'w', encoding='utf-8') as f:
             json.dump(cache, f, ensure_ascii=False, indent=0)
@@ -1209,11 +1230,13 @@ def main():
         for f in os.listdir(ROOT + '/scripts'):
             if f.startswith('verify_') and f.endswith(('.js', '.py')):   # .py od 2026-10-15 — jinak útok na necommitnutou opravu .py kontroly běžel proti HEAD
                 shutil.copyfile(ROOT + '/scripts/' + f, W + '/scripts/' + f)
-        cista = {}
+        cista, dobehl = {}, set()
         for p in kspusteni:
             typ, sk, rel, mode, a, b = p
+            moje = [zkouska_utoku(x) if x[0] != 'nesmi' and umi_jen(sk) else None for x in kspusteni if x[1] == sk]
             if sk not in cista:
-                cista[sk] = beh(W, sk)
+                cista[sk] = beh(W, sk, '' if None in moje else ','.join(sorted(set(moje))))
+                if None not in moje and cista[sk][0] == 3: cista[sk] = (0, '')   # omezený běh bez nálezu
             k0, r0 = cista[sk]
             if k0 is None:
                 chyby.append('FAIL  %s: na čisté kopii %s — útok nemá smysl' % (sk, r0))
@@ -1227,7 +1250,11 @@ def main():
                              % (sk, rel, proc))
                 if mode not in ('commit', 'commit_append'): vrat(W, rel, mode)   # nepovedený commit nic nevytvořil — reset by sebral skutečný HEAD kopie
                 continue
-            k1, r1 = beh(W, sk)
+            jen = '' if None in moje else zkouska_utoku(p)
+            k1, r1 = beh(W, sk, jen, sk in dobehl)
+            if jen and not (k1 == 1 and r1.startswith('FAIL') and '(' + jen + ')' in r1):
+                k1, r1 = beh(W, sk)   # mířená zkouška nechytila → rozhodne celá kontrola
+            if k1 and r1.startswith('FAIL'): dobehl.add(sk)
             vrat(W, rel, mode)
             if k1 is None:
                 chyby.append('FAIL  %s [%s]: s podstrčenou chybou %s — nepočítá se jako chycený' % (sk, rel, r1))
@@ -1235,6 +1262,8 @@ def main():
             spravne = (k1 == 0) if typ == 'nesmi' else (k1 != 0)
             if spravne:
                 uloz_cache([klic(p, ja)])
+                pismeno = re.match(r'FAIL\s+\((\w)\)', r1 or '')
+                if pismeno and umi_jen(sk): uloz_cache([h(json.dumps(p, ensure_ascii=False))], ZKOUSKY, pismeno.group(1))
                 print('  ok   %-8s %s [%s]%s' % (typ, sk, rel, ('  | ' + r1[:90]) if r1 else ''))
             elif typ == 'nesmi':
                 chyby.append('FAIL  %s [%s]: FALEŠNĚ ČERVENÁ na správném kódu (%s)' % (sk, rel, r1[:90]))

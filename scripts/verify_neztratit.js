@@ -25,9 +25,9 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
  await cekejNa(function () { return currentUser && profileLoaded && priznakyNacteny; }, 8000); await cekej(300);`;
 
 (async () => {
-  const { situace, konec, relace, UCET, KLIC, sleep } = await spust(140);
+  const { situace, konec, relace, UCET, KLIC, sleep, zkousky } = await spust(140);
   const res = [], ok = (n, c, i) => res.push((c ? 'OK    ' : 'FAIL  ') + n + (c ? '' : ' — ' + JSON.stringify(i)));
-  const pust = (nazev, f) => f().catch((e) => ok(nazev + ' doběhla', false, String(e && e.message)));
+  const pust = zkousky(ok);
   // Profil v databázi i se zámkem životní runy (sql/2026-07-19_life_rune_immutable.sql) a výchozími hodnotami sloupců.
   const db = (init) => {
     const d = Object.assign({ id: UCET.id, tier: 'rune_seeker', credits_balance: 0, free_balance: 1, month_units: 0, name: 'Bjorn', norse_name: null, address_pref: 'name', lang: 'en', dob_day: null, dob_month: null,

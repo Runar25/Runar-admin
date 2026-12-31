@@ -20,12 +20,12 @@ const CTENI = `showAppTab('reading'); startReading(); document.querySelectorAll(
 const VIDET = `window.vid = function (i) { var e = document.getElementById(i); return !!e && e.getClientRects().length > 0; }; window.txt = function (i) { return (document.getElementById(i) || {}).textContent || ''; };`;
 
 (async () => {
-  const { situace, konec, sleep } = await spust(100);
+  const { situace, konec, sleep, zkousky } = await spust(100);
   const res = [], ok = (n, c, i) => res.push((c ? 'OK    ' : 'FAIL  ') + n + (c ? '' : ' — ' + JSON.stringify(i)));
   const SEEKER = { tier: 'rune_seeker', free_balance: 1, credits_balance: 0, is_tester: false };
   const nova = async (profil) => { const s = await situace({ ulozena: 3600, profil }); await s.ev(VIDET + PROXY + '1'); s.beh = (k) => s.ev('(async () => {' + k + '})()'); return s; };
   // Jedna spadlá situace je nález té situace, ne konec ostatních.
-  const pust = (nazev, f) => f().catch((e) => ok(nazev + ' doběhla', false, String(e && e.message)));
+  const pust = zkousky(ok);
 
   await Promise.all([
     pust('(A) (I)', async () => {

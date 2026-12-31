@@ -28,7 +28,7 @@ const CTENI = `showAppTab('reading'); startReading(); document.querySelectorAll(
 const RUNA = (id, rezim, kolik) => ({ id, rune_name: rezim, rune_glyph: '✦', lang: 'en', area: 'spread', short_text: ['ᚷ GEBO', 'ᛗ MANNAZ', 'ᛈ PERTH', '○ BLANK', 'ᚹ WUNJO'].slice(0, kolik).join(' · '), deep_text: 'Text.', drawn_at: new Date().toISOString() });
 
 (async () => {
-  const { situace, konec } = await spust(110);
+  const { situace, konec, zkousky } = await spust(110);
   const res = [], ok = (n, c, i) => res.push((c ? 'OK    ' : 'FAIL  ') + n + (c ? '' : ' — ' + JSON.stringify(i)));
   // klid = bez pohybu (omezený pohyb v systému): měří se konečné rozmístění hned po ťuknutí
   const nova = async (sirka, klid) => { const s = await situace({ ulozena: 3600, profil: { tier: 'standard' } });
@@ -38,7 +38,7 @@ const RUNA = (id, rezim, kolik) => ({ id, rune_name: rezim, rune_glyph: '✦', l
     await s.ev(POMOC + '1'); s.beh = (k) => s.ev('(async () => {' + k + '})()');
     s.foto = async (n) => { if (!FOTO) return; const r = await s.c('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(FOTO, n + '.png'), Buffer.from(r.data, 'base64')); };
     return s; };
-  const pust = (nazev, f) => f().catch((e) => ok(nazev + ' doběhla', false, String(e && e.message)));
+  const pust = zkousky(ok);
 
   await Promise.all([
     pust('(A)', async () => {

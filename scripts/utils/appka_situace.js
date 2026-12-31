@@ -4,7 +4,11 @@
 //   const s = await situace({ ulozena: 3600, profil: { tier: 'rune_seeker' } });   s.ev(kód) · s.az(podmínka, ms) · s.volani · s.c(příkaz prohlížeče)
 // Jiná stránka: stranka: '/runar-shrine.html', email, hotovo: 'podmínka'. odpoved(url, metoda, telo) smí vrátit { kod, telo } a přebije
 // podvrženou databázi. Stránky dostávají stejná pravidla obsahu (CSP) jako ostrá adresa, z hosting/_headers (2026-12-30: náhled hlasu tím neprošel).
+// Zkoušky: const pust = zkousky(ok);   await pust('(A)', async () => { … })   — spadlá zkouška je FAIL jen své zkoušky a karty, které si
+// otevřela, se po ní zavřou (2026-12-31: dřív zůstaly do konce, na konci kontroly běžela celá appka až v 70 kartách naráz).
+// RUNAR_JEN=A,J (jen útoky, protipriklady.py): pustí jen tyhle zkoušky. Takový běh nikdy nekončí zeleně, bez nálezu vrátí 3.
 'use strict';
+const { AsyncLocalStorage } = require('async_hooks');
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), cp = require('child_process');
 const V2 = path.join(path.resolve(process.env.RUNAR_ROOT || path.join(__dirname, '..', '..')), 'v2');
 const CSP = (fs.readFileSync(path.join(V2, '..', 'hosting', '_headers'), 'utf8').match(/Content-Security-Policy: (.+)/) || [])[1].trim();
@@ -25,6 +29,8 @@ const PROFIL = { tier: 'standard', credits_balance: 0, free_balance: 0, month_un
   dob_day: 5, dob_month: 5, address_gender: 'kk', is_tester: true, analytics_opt_out: false, tester_consent_at: '2026-01-01T00:00:00Z', question_consent_at: null };
 const HLAV = [{ name: 'Access-Control-Allow-Origin', value: '*' }, { name: 'Access-Control-Allow-Headers', value: '*' }, { name: 'Access-Control-Allow-Methods', value: '*' }, { name: 'Content-Type', value: 'application/json' }];
 
+const JEN = (process.env.RUNAR_JEN || '').split(',').filter(Boolean), mojeKarty = new AsyncLocalStorage();
+
 async function spust(strop) {
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
   const ZAKLAD = 'http://127.0.0.1:' + srv.address().port + '/runar-reader.html';
@@ -32,7 +38,7 @@ async function spust(strop) {
   if (!EXE) { console.log('FAIL  prohlížeč (Chrome/Edge) nenalezen'); process.exit(1); }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'situace-'));
   const proc = cp.spawn(EXE, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + dir, 'about:blank'], { stdio: 'ignore' });
-  const konec = (kod) => { try { proc.kill(); } catch (e) {} srv.close(); setTimeout(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {} process.exit(kod); }, 300); };
+  const konec = (kod) => { try { proc.kill(); } catch (e) {} srv.close(); setTimeout(() => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {} process.exit(kod || (JEN.length ? 3 : 0)); }, 300); };
   setTimeout(() => { console.log('FAIL  kontrola nedoběhla do ' + strop + ' s'); konec(1); }, strop * 1000).unref();
   let dp = null; for (let i = 0; i < 300 && !dp; i++) { await sleep(100); try { dp = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split(/\r?\n/); } catch (e) {} }
   if (!dp) { console.log('FAIL  prohlížeč nenaběhl do 30 s (vytížený počítač?)'); konec(1); return new Promise(() => {}); }
@@ -46,6 +52,7 @@ async function spust(strop) {
   async function situace({ ulozena, token503 = false, odber = [], profil = {}, stranka = '/runar-reader.html', email = '', hotovo = '', odpoved = null }) {
     const ucet = email ? Object.assign({}, UCET, { email }) : UCET, rel = (za) => Object.assign(relace(za), { user: ucet });
     const { browserContextId } = await cmd('Target.createBrowserContext');
+    const karty = mojeKarty.getStore(); if (karty) karty.push(browserContextId);
     const { targetId } = await cmd('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await cmd('Target.attachToTarget', { targetId, flatten: true });
     const c = (m, p) => cmd(m, p, sessionId), volani = [];
@@ -69,7 +76,13 @@ async function spust(strop) {
     await az(hotovo || `startHotov && currentUser && ${token503 ? 'true' : 'profileLoaded && priznakyNacteny'}`, 15000);
     return { ev, az, volani, c };
   }
+  const zkousky = (ok) => async (nazev, f) => {
+    if (JEN.length && !JEN.some((p) => nazev.includes('(' + p + ')'))) return;
+    const karty = [];
+    try { await mojeKarty.run(karty, f); } catch (e) { ok(nazev + ' doběhla', false, String(e && e.message)); }
+    for (const k of karty) await cmd('Target.disposeBrowserContext', { browserContextId: k });
+  };
   const KLIC = `localStorage.getItem('sb-${ref}-auth-token')`;
-  return { situace, konec, UID, UCET, relace, b64, sleep, ref, KLIC };
+  return { situace, konec, UID, UCET, relace, b64, sleep, ref, KLIC, zkousky };
 }
 module.exports = { spust };

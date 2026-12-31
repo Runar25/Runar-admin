@@ -13,6 +13,10 @@
 //   bez stahování — Chrome si do prázdného profilu při každém běhu stahoval rozšíření a modely Googlu (~60 MB).
 //   nedokončená kontrola = FAIL — kontrola svůj prohlížeč na konci sama ukončí; skončí-li s kódem 0 a neukončila ho, na konec nedošla
 //     (Chrome spadl a čekání se nikdy nesplnilo → node skončí tiše s kódem 0).
+// Kontrola se pozná i přes společný soubor (2026-12-31): od 2026-12-30 pouští 7 kontrol prohlížeč přes appka_situace.js, PRIZNAK v jejich textu
+// není, fronta je proto neviděla a útoky na ně jich pustily pět naráz (243 procesů Chrome, 17 GB, volný 1 GB). Hledá se i v souborech, které
+// kontrola načítá, a co projde i tak, na místo počká při spuštění prohlížeče.
+// RUNAR_PRVNI_FAIL=1 (jen útoky, protipriklady.py): kontrola skončí s kódem 1 hned po prvním řádku FAIL, zbytek už by nic nezměnil.
 // Hranice: kontrola puštěná ručně mimo smoke (node scripts/verify_x.js) frontou neprochází; ručně:
 //   node --require ./scripts/utils/prohlizec_fronta.js scripts/verify_x.js
 //   node scripts/utils/prohlizec_fronta.js --test
@@ -30,6 +34,21 @@ const STARE_MS = 15 * 60 * 1000;   // pid může dostat jiný program; žádná 
 const TEP_MS = (Number(process.env.RUNAR_PROHLIZEC_TEP_S) || 30) * 1000;
 const PRIZNAK = '--head' + 'less=new';
 
+function pousti(soubor, hloubka) {
+  let text = '';
+  try { text = fs.readFileSync(soubor, 'utf8'); } catch (e) { return false; }
+  if (text.includes(PRIZNAK)) return true;
+  return hloubka > 0 && [...text.matchAll(/require\(\s*['"](\.[^'"]+)['"]\s*\)/g)].some((m) => {
+    const f = path.resolve(path.dirname(soubor), m[1]); return pousti(/\.\w+$/.test(f) ? f : f + '.js', hloubka - 1); });
+}
+function prvniFail() {
+  const puv = process.stdout.write; let konec = false;
+  process.stdout.write = function (kus) {
+    if (konec) return true;
+    if (!/^\s*FAIL\b/m.test(String(kus))) return puv.apply(process.stdout, arguments);
+    konec = true; return puv.call(process.stdout, kus, () => process.exit(1));
+  };
+}
 const spi = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 function zije(soubor, pid, mez) {
   try { if (Date.now() - fs.statSync(soubor).mtimeMs > (mez || STARE_MS)) return false; } catch (e) { return false; }
@@ -114,12 +133,19 @@ function pockej() {
 // Načtený předem zůstane v paměti node a `node prohlizec_fronta.js --test` by pak neudělal nic (pre-push 2026-12-28: samotest bez výpisu).
 if (require.main !== module) delete require.cache[__filename];
 if (require.main !== module && !process.env.RUNAR_PROHLIZEC_MAM) {
-  let text = '';
-  try { text = fs.readFileSync(process.argv[1], 'utf8'); } catch (e) {}
-  if (text.includes(PRIZNAK)) {
+  const prevezmi = () => {
     try { pockej(); } catch (e) { process.stderr.write('[prohlizec_fronta] fronta nejde použít (' + e.message + '), kontrola běží bez ní\n'); }
     try { dohled(); } catch (e) { process.stderr.write('[prohlizec_fronta] dohled nejde zapnout (' + e.message + ')\n'); }
     process.env.RUNAR_PROHLIZEC_MAM = '1';   // node spuštěný z kontroly, která místo má, by čekal na ni samu
+    if (process.env.RUNAR_PRVNI_FAIL) prvniFail();
+  };
+  if (pousti(process.argv[1], 3)) prevezmi();
+  else {
+    const cp = require('child_process'), puvodni = cp.spawn;
+    cp.spawn = function (exe, args) {
+      if (!Array.isArray(args) || !args.includes(PRIZNAK)) return puvodni.apply(this, arguments);
+      cp.spawn = puvodni; prevezmi(); return cp.spawn.apply(this, arguments);
+    };
   }
 }
 
@@ -148,6 +174,17 @@ if (require.main === module && process.argv.includes('--test')) (async () => {
   rekni(malo.every((r) => r.kod === 0) && naraz(malo) === 1, 'při nedostatku paměti běží jen jedna (naráz ' + naraz(malo) + ')');
   const bez = await Promise.all([...Array(7)].map((_, i) => pust(kont, [String(i), '1500'], { NODE_OPTIONS: '' }, 'b')));
   rekni(naraz(bez) > 2, 'bez fronty jich běží víc (měřidlo souběh vidí: ' + naraz(bez) + ')');
+  // kontrola, která prohlížeč pouští přes společný soubor (o dva kroky dál), a kontrola, na které to z textu poznat nejde
+  skript('spolecny2.js', '// ' + PRIZNAK + '\nmodule.exports=1;'); skript('spolecny.js', 'require("./spolecny2");');
+  const pres = skript('pres.js', 'require("./spolecny.js");const t=Date.now();setTimeout(()=>console.log(process.argv[2]+" "+t+" "+Date.now()),+process.argv[3]);');
+  const sp = await Promise.all([...Array(6)].map((_, i) => pust(pres, [String(i), '400'], null, 'm')));
+  rekni(sp.every((r) => r.kod === 0) && naraz(sp) === 2, 'kontrola s prohlížečem ve společném souboru čeká na místo taky (naráz ' + naraz(sp) + ')');
+  const skryta = skript('skryta.js', 'const cp=require("child_process"),H="--head"+"less=new";const p=cp.spawn(process.execPath,["-e","setTimeout(()=>{},9000)","--",H]);const t=Date.now();setTimeout(()=>{console.log(process.argv[2]+" "+t+" "+Date.now());p.kill();process.exit(0);},+process.argv[3]);');
+  const sk = await Promise.all([...Array(5)].map((_, i) => pust(skryta, [String(i), '400'], null, 'n')));
+  rekni(sk.every((r) => r.kod === 0) && naraz(sk) === 2, 'i kontrola, na které prohlížeč z textu poznat nejde (naráz ' + naraz(sk) + ')');
+  const dva2 = skript('dva.js', '// ' + PRIZNAK + '\nconsole.log("OK a");console.log("FAIL b");console.log("FAIL c");setTimeout(()=>{console.log("OK d");process.exit(0);},3000);');
+  const pf = await pust(dva2, [], { RUNAR_PRVNI_FAIL: '1' }, 'o'), bezPf = await pust(dva2, [], null, 'o');
+  rekni(pf.kod === 1 && pf.out.replace(/\s+/g, ' ') === 'OK a FAIL b' && /OK d/.test(bezPf.out), 'útok skončí prvním FAIL, běžná kontrola doběhne celá');
   const zab = pust(kont, ['x', '60000', 'zabij'], { RUNAR_PROHLIZECU: '1' }, 'c');
   await new Promise((r) => setTimeout(r, 300));
   const po = await pust(kont, ['1', '10'], { RUNAR_PROHLIZECU: '1', RUNAR_PROHLIZEC_CEKEJ_S: '8' }, 'c'); await zab;
@@ -183,7 +220,7 @@ if (require.main === module && process.argv.includes('--test')) (async () => {
   const D2 = path.join(D, 'i', 't-999999'); fs.mkdirSync(D2, { recursive: true }); fs.writeFileSync(path.join(D2, 'zbytek'), 'x');
   await pust(kont, ['1', '10'], null, 'i');
   rekni(!fs.existsSync(D2), 'zbytek po zabité kontrole uklidí další');
-  rekni(['a', 'c', 'd', 'e', 'g', 'h', 'i', 'j', 'k', 'l'].every((f) => fs.readdirSync(path.join(D, f)).length === 0), 'po doběhnutí nezůstal lístek, obsazené místo ani profil prohlížeče');
+  rekni(['a', 'c', 'd', 'e', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o'].every((f) => fs.readdirSync(path.join(D, f)).length === 0), 'po doběhnutí nezůstal lístek, obsazené místo ani profil prohlížeče');
   try { fs.rmSync(D, { recursive: true, force: true }); } catch (e) {}
   process.exit(zle ? 1 : 0);
 })();
