@@ -76,7 +76,6 @@ let profileLoaded   = false;    // fetchUserProfile dobehl (data aplikovana) —
 let profileLoadFailed = false;  // načtení profilu selhalo i napodruhé — Životní runa a strom ukážou hlášku a „zkusit znovu“ (2026-10-12)
 let readerRune     = null;
 let readerTexts    = {};  // { en: {short,deep}, is: {short,deep} }
-let voiceGenerated = {};  // { en: bool, is: bool }
 let pendingLang    = null;
 let corrections    = [];
 
@@ -534,12 +533,10 @@ function showCachedReading(l) {
   document.getElementById('audio-player').classList.remove('visible');
   _capStop('cap');
   setSt('st-voice', '');
+  // Hlas jde po návratu pustit znovu: který už dorazil, drží čtení samo (generateVoice). Do 2026-12-31 tu
+  // zůstalo vypnuté „RÚNAR HAS SPOKEN“, i když hlas dorazil až po přepnutí jazyka a člověk ho neslyšel.
   const vBtn = document.getElementById('btn-generate-voice');
-  if (voiceGenerated[l]) {
-    vBtn.textContent = t('voice_btn_done'); vBtn.disabled = true;
-  } else {
-    vBtn.textContent = t('voice_btn'); vBtn.disabled = false;
-  }
+  vBtn.textContent = t('voice_btn'); vBtn.disabled = false;
 }
 
 // ─── UI TEXT ─────────────────────────────────────────────

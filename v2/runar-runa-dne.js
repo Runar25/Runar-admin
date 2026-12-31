@@ -139,23 +139,25 @@ var _rodHlasBezi = false;
 async function _rodHlas() {
   if (_rodHlasBezi || !_rodAdmin() || !_rodText.text) return;
   _rodHlasBezi = true;
+  var text = _rodText.text, jazyk = _rodText.lang;   // text, ke kterému hlas vzniká: přepnutí jazyka ho mezitím vymění (2026-12-31)
   svickaTvor('rdv');
   try {
     var s = await sb.auth.getSession();
     var tok = s && s.data && s.data.session ? s.data.session.access_token : '';
     // admin text bez čtení (elevenlabs-proxy, větev „admin“ — jako Teach ve shrine); nikomu jinému server text nevezme
     var res = await fetch(EL_PROXY, { method: 'POST', signal: casovyStrop(150000), headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
-      body: JSON.stringify({ text: _rodText.text, lang: lang }) });
+      body: JSON.stringify({ text: text, lang: jazyk }) });
     var d = await res.json().catch(function () { return {}; });
     if (!res.ok || !d.audio_url) throw new Error('voice ' + res.status + ' ' + ((d && d.error) || ''));
     var blob = await hlasBlob(d.audio_url);
     var a = document.getElementById('rdv-a');
-    if (!a) return;
+    if (!a || _rodText.text !== text) return;
     a.src = URL.createObjectURL(blob);
     svickaHotovo('rdv');
-    svickaPrepni('rdv');
+    if (activeAppTab === 'runeday') svickaPrepni('rdv');   // kdo mezitím odešel, pustí si ho notou, až se vrátí
   } catch (e) {
     console.error('rod voice:', e && e.message);
+    if (_rodText.text !== text) return;
     svickaStop('rdv');
     showToast(t('err_generic'));
   } finally { _rodHlasBezi = false; }

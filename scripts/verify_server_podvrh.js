@@ -379,6 +379,22 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   nacti({}); limity = {}; T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: A, used_at: pred(30) }]; T.credit_ledger = [{ id: 1, user_id: A, asset: 'credit', delta: 5, at: pred(20) }]; r = await kd();
   over('nepřipsaný kód se doplní, i když mezitím přišel jiný za stejnou částku', r.s === 200 && T.user_profiles[0].credits_balance === 5, r.s + ' ' + JSON.stringify(r.d));
 
+  // přihlašovací služba neodpovídá (2026-12-31): 503 u všeho, co volá čtenář, neplatné přihlášení dál 401
+  const gu = globalThis.__db.auth.getUser, vsem = async () => { const o = []; for (const f of [hlas, kod, zprava, smaz]) { limity = {}; o.push((await posli(f, { reading_id: CTENI, lang: 'en', code: 'dobry', message: 'Hi' })).s); } return o.join(); };
+  nacti({}); globalThis.__db.auth.getUser = async () => ({ data: { user: null }, error: { name: 'AuthRetryableFetchError', status: 0, message: 'fetch failed' } }); const nejde = await vsem();
+  globalThis.__db.auth.getUser = async () => ({ data: { user: null }, error: { status: 403, message: 'invalid JWT' } }); const neplati = await vsem(); globalThis.__db.auth.getUser = gu;
+  over('výpadek přihlašovací služby není „přihlášení vypršelo“ (hlas, kód, zpráva, smazání)', nejde === '503,503,503,503' && neplati === '401,401,401,401', nejde + ' · ' + neplati);
+  // brzda pokusů neodpověděla (2026-12-31): výpadek se řekne jako výpadek a provoz se ho dozví; model, hlas ani kód se nepoužije.
+  // Dárkový kód má brzdy dvě: před přihlášením se nic nezapisuje (jen log funkce), po něm ano.
+  nacti({}); T.gift_codes = [{ code: 'DOBRY', credits: 5, used_by: null, used_at: null }]; hlasu = 0;
+  rpcChyba = { check_rate_limit: { code: '57014', message: 'canceled' } };
+  const vyp = [await kd(), await posli(proxy, P({ stin: cteni() })), await posli(hlas, { reading_id: CTENI, lang: 'en' })]; rpcChyba = {};
+  const predPrihlasenim = T.ops_events.some((e) => e.kind === 'redeem_error'), rpc = globalThis.__db.rpc; limity = {};
+  globalThis.__db.rpc = async (j, p) => (j === 'check_rate_limit' && p.p_key.startsWith('redeem:user:') ? { data: null, error: { code: '57014', message: 'canceled' } } : rpc(j, p));
+  vyp.push(await kd()); globalThis.__db.rpc = rpc;
+  over('výpadek při počítání pokusů není „příliš mnoho pokusů“', vyp.every((x) => x.s === 503) && !predPrihlasenim && ['redeem_error', 'model_error', 'voice_error'].every((k) => T.ops_events.some((e) => e.kind === k))
+    && model.length === 0 && hlasu === 0 && !T.gift_codes[0].used_at, vyp.map((x) => x.s + ' ' + x.d.error).join(', ') + ', události ' + T.ops_events.map((e) => e.kind).join());
+
   for (const c of chyby) console.log('FAIL  ' + c);
   console.log(chyby.length ? 'FAIL  podvržené požadavky: ' + chyby.length + ' z ' + (ok.length + chyby.length) + ' zkoušek neprošlo'
     : 'OK    podvržené požadavky: všech ' + ok.length + ' zkoušek na skutečném kódu serveru');

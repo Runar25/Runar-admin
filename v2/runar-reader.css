@@ -850,9 +850,9 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .btn-voice{width:100%;padding:14px;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'Cinzel',serif;letter-spacing:1.5px;cursor:pointer;transition:all 0.25s;margin-top:4px;}
 .btn-voice:hover:not(:disabled){border-color:var(--blue);color:var(--blue);}
 .btn-voice:disabled{opacity:0.45;cursor:not-allowed;}
-.audio-player{display:none;margin-top:14px;background:transparent;border:1px solid rgba(255,191,0,0.3);border-radius:0;padding:16px 18px;}
+.audio-player{display:none;margin-top:22px;}   /* bez rámečku (owner 2026-12-31 „nechci nikde zvuk v zvlastnim ramecku“) */
 .audio-player.visible{display:block;}
-.audio-player-lbl{font-family:'Cinzel',serif;letter-spacing:3px;color:var(--gold);margin-bottom:12px;opacity:0.9;}
+.audio-player-lbl{font-family:'Cinzel',serif;letter-spacing:3px;color:var(--gold);margin-bottom:4px;opacity:0.9;text-align:center;}
 /* ── PŘEHRÁVAČ = SVĚTLO NA ZLATÉM PROUŽKU — jediný v appce; staví ho runar-svicka.js (owner 2026-12-31, náhled .hs v
    docs/nahledy/2026-12-28-prostredi-v4/stranky.py). Čára = .coll-detail-sep. V klidu nota uprostřed, za hlasu (.jede) vlevo a po stopě jde světlo;
    za ním zůstává rozsvícená. --p (0–1) nastavuje skript podle zvuku. */

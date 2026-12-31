@@ -220,7 +220,7 @@ hlídal jen V2 cestu.
   `_resetReadingTab` a `resetReader` dělají skoro totéž · zbývající čtení počítá `updateDropdown` vedle `_zbyvaCteni` · `.jcard-text` a `.jcard-thought`
   mají vzhled na dvou místech · `#name-lore-edit` v HTML není (měnit spolu s `verify_liferune_states.js`).
 - [ ] **[owner] Asi 50 GB zamčených profilů v Temp** (T-33, odloženo ownerem 2026-12-28): 938 složek `tel-`, `wts-` a `zpet-` v `C:\Users\zkuku\AppData\Local\Temp`
-  drží ESET („Enhanced data protection“ pustí k profilům jen prohlížeč), další už nepřibývají, na disku je přes 390 GB volných. Postup, nevyzkoušený: v ESETu Advanced setup ›
+  drží ESET („Enhanced data protection“ pustí k profilům jen prohlížeč), od 28. 12. jich přibývá asi 100 denně, když ESET zamkne profil dřív, než ho kontrola smaže (`runar-prohlizece\t-*`, 31. 12. 446 složek, 4,6 GB; kontroly nezdržují), na disku je přes 390 GB volných. Postup, nevyzkoušený: v ESETu Advanced setup ›
   Protections › Browser protection › Browser protection allowlist přidat `C:\Windows\explorer.exe`, složky smazat v Průzkumníku a výjimku hned odebrat.
   ESET nevypínat, `node.exe` ani Python do výjimek nedávat. Popis: hlavička `scripts/utils/uklid_temp.py`.
 - [ ] **[tune] Rozhraní V4** (hlášení 50122d0b, 6944b32b): co je vybrané, co je návrh a co ještě nikdo nenakreslil, drží jen karta

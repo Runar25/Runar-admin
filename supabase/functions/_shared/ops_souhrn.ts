@@ -126,7 +126,7 @@ export type Hlidka = {
   zaloha: Zaloha;
   mazani: Record<string, MazaniPosledni>;      // poslední záznam „purge“ každé úlohy z MAZANI
   behy?: Record<string, BehPosledni>;          // poslední záznam každé úlohy z BEHY
-  zpravyPoLhute: number;                        // zprávy čtenářů v DB déle než 6 měsíců + 2 dny po poslední odpovědi (nezávislá kontrola výsledku)
+  zpravyPoLhute: number;                        // zprávy čtenářů v DB déle než 6 měsíců + 5 dní po poslední odpovědi (nezávislá kontrola výsledku)
   kvoty?: Record<string, number | null>;       // bajty podle KVOTY (public.ops_kvoty); null = funkce ještě není / selhala
   chybAppky60?: number;                        // chyby JS u uživatelů za hodinu (ops_events client_error)
   nedostupne?: string[];                       // DOSTUPNOST.jmeno, které neodpověděly (2 pokusy); undefined = nekontrolováno

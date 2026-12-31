@@ -42,6 +42,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 import { textKHlasu, normalizuj, odvozId, textUlozeni } from "../_shared/voice_ticket.ts";
 import { SERVER_KLIC, podepisServer, overServer } from "../_shared/klic.ts";   // klíč a podpis hlasu z jednoho místa (2026-11-01)
+import { prihlaseniNejde } from "../_shared/prihlaseni.ts";
 import { ADMIN_EMAILS } from "../_shared/admini.ts";
 import { KNIHOVNA } from "../_shared/runa_dne_knihovna.mjs";   // texty runy dne (2026-11-17, scripts/runa_dne_knihovna.js)   // seznam adminů na jednom místě (2026-10-22, DECISIONS 2026-10-22 (5))
 
@@ -539,9 +540,8 @@ serve(async (req: Request) => {
 
     if (authHeader) {
       const { data: { user }, error: uErr } = await sb().auth.getUser(authHeader.replace("Bearer ", ""));
-      // Přihlašovací služba neodpověděla (bez stavu nebo 5xx) — člověk přihlášený je, jen to teď nejde ověřit (2026-12-30; dřív 401 „nepřihlášený“).
-      if (!user && uErr && !((uErr.status ?? 0) >= 400 && (uErr.status ?? 0) < 500)) {
-        console.error("auth unavailable:", uErr.message);
+      if (!user && prihlaseniNejde(uErr)) {
+        console.error("auth unavailable:", uErr?.message);
         return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 503);
       }
       if (user) {
@@ -575,9 +575,13 @@ serve(async (req: Request) => {
     kdo = userId;
     // ── Rate limiting ── (hned po přihlášení; do 2026-12-30 až za skládáním promptu, které stojí výpočet a čtyři dotazy do databáze)
     const rlKey = `claude:user:${userId}`;
-    const { data: allowed } = await sb().rpc("check_rate_limit", {
+    const { data: allowed, error: rlErr } = await sb().rpc("check_rate_limit", {
       p_key: rlKey, p_window_seconds: 60, p_max_requests: 10,
     });
+    if (rlErr) {   // výpadek databáze, ne spěch člověka (2026-12-31)
+      console.error("rate limit check failed:", rlErr.message); logOps("model_error", { stage: "rate_limit" });
+      return json({ error: "unavailable", message: "The runes are quiet. Try again shortly." }, 503);
+    }
     if (!allowed) {
       return json({ error: "rate_limited", message: "Too many requests. Please wait a moment." }, 429);
     }

@@ -98,13 +98,13 @@ async function behyPosledni(db: any): Promise<Record<string, BehPosledni>> {
   }));
   return o;
 }
-// Nezávislá kontrola výsledku mazání zpráv čtenářů: kolik jich v DB zůstalo déle než 6 měsíců (+ 2 dny rezerva) po poslední odpovědi,
+// Nezávislá kontrola výsledku mazání zpráv čtenářů: kolik jich v DB zůstalo déle než 6 měsíců (+ 5 dní rezerva: 31. 8. minus 6 měsíců je v JS 3. 3., v databázi 28. 2.) po poslední odpovědi,
 // bez odpovědi po přijetí — stejné pravidlo jako public.purge_reader_messages() (sql/2026-10-16_mazani_hlasi.sql). Má být vždy 0.
 // deno-lint-ignore no-explicit-any
 function zpravyPoLhute(db: any, ted: Date): Promise<number> {
   const h = new Date(ted.getTime());
   h.setUTCMonth(h.getUTCMonth() - 6);
-  h.setUTCDate(h.getUTCDate() - 2);
+  h.setUTCDate(h.getUTCDate() - 5);
   const iso = h.toISOString();
   return pocet(db.from("bug_reports").select("id", { count: "exact", head: true }).eq("type", "message")
     .or('resolved_at.lt."' + iso + '",and(resolved_at.is.null,created_at.lt."' + iso + '")'));

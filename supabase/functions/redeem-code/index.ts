@@ -6,6 +6,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 import { SERVER_KLIC } from "../_shared/klic.ts";   // serverový klíč Supabase z jednoho místa (2026-11-01, krok 9 plánu)
+import { prihlaseniNejde } from "../_shared/prihlaseni.ts";
 
 const cors = {
   "Access-Control-Allow-Origin":  "*",
@@ -62,11 +63,14 @@ serve(async (req) => {
     // ── Rate limit: 5 attempts / 15 min per IP ──
     const ip    = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
     const rlKey = `redeem:ip:${ip}`;
-    const { data: allowed } = await sb().rpc("check_rate_limit", {
+    // Výpadek databáze není „příliš mnoho pokusů“ (2026-12-31): majitel karty čekal 15 minut naprázdno. Do ops_events se zapisuje až po
+    // ověření přihlášení (verify_nic_pred_prihlasenim.js), tady jen do logu funkce.
+    const { data: allowed, error: rlErr } = await sb().rpc("check_rate_limit", {
       p_key:            rlKey,
       p_window_seconds: 900,   // 15 minutes
       p_max_requests:   5,
     });
+    if (rlErr) { console.error("rate limit check failed:", rlErr.message); return json({ error: "server_error" }, 503); }
     if (!allowed) {
       return json({ error: "rate_limited", message: "Too many attempts. Please wait 15 minutes." }, 429);
     }
@@ -78,11 +82,13 @@ serve(async (req) => {
     const { data: { user }, error: authErr } = await sb().auth.getUser(
       authHeader.replace("Bearer ", ""),
     );
+    if (prihlaseniNejde(authErr)) { console.error("auth unavailable:", authErr?.message); return json({ error: "server_error" }, 503); }
     if (authErr || !user) return json({ error: "Invalid session" }, 401);
 
     // Druhý strop na účet (2026-12-27, zkouška odolnosti): adresu výš bere funkce z hlavičky, kterou si klient může napsat sám, takže
     // hádání kódů s vymyšlenou adresou nic nezastavilo. Účet si vymyslet nejde.
-    const { data: ucetSmi } = await sb().rpc("check_rate_limit", { p_key: `redeem:user:${user.id}`, p_window_seconds: 900, p_max_requests: 5 });
+    const { data: ucetSmi, error: ucErr } = await sb().rpc("check_rate_limit", { p_key: `redeem:user:${user.id}`, p_window_seconds: 900, p_max_requests: 5 });
+    if (ucErr) { console.error("rate limit check failed:", ucErr.message); await kodChyba("rate_limit"); return json({ error: "server_error" }, 503); }
     if (!ucetSmi) return json({ error: "rate_limited", message: "Too many attempts. Please wait 15 minutes." }, 429);
 
     // ── Find code (code is the PK) ──

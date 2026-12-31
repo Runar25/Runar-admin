@@ -7,7 +7,8 @@
 // (E) kdo nemá na další čtení, přepne jazyk bez okna · (F) START OVER zastaví hlas · (G) odchod a návrat během psaní životní runy ·
 // (H) tah „Let the runes decide“ nejde přečíst dřív, než skončí, a klepnutí na kámen ho zruší · (I) plný výklad: další kámen nezablokuje HEAR ·
 // (J) volby jsou tlačítka se stavem · (K) přepínač upozornění po selhání ukáže vypnuto · (L) hlášení řekne „Sent“, až když je v databázi ·
-// (M) hlas vyžádaný před přepnutím jazyka nehraje přes jiný text · (N) včerejší runa dne po půlnoci zmizí i při ťuknutí na záložku.
+// (M) hlas vyžádaný před přepnutím jazyka nehraje přes jiný text a po návratu jde pustit · (N) včerejší runa dne po půlnoci zmizí i při ťuknutí na záložku ·
+// (O) runa dne: hlas starého textu nehraje přes nový ani po odchodu ze záložky.
 // Netvrdí nic o tom, co odpoví server, ani o vzhledu.
 //   node scripts/verify_cesty_cteni.js
 'use strict';
@@ -54,11 +55,13 @@ const VIDET = `window.vid = function (i) { var e = document.getElementById(i); r
         setLang('en'); return { is: is, text: txt('out-short'), m: txt('reading-thought'), id: _lastReadingId, ask: vid('ask-answer') && txt('ask-answer'), n: _askCount, lang: lang, ulozeno: localStorage.getItem('runar_lang') };`);
       ok('(D) přepnutí mezi dvěma jazyky vrátí čtení i s myšlenkou, Askem a jeho id', d.is && d.is.text === 'Reading is.' && /Thought is/.test(d.is.m) && d.is.id === 'id-is' && !d.is.ask && d.is.n === 0
         && d.text === 'Reading en.' && /Thought en/.test(d.m) && d.id === 'id-en' && d.ask === 'Answer en.' && d.n === 1 && d.ulozeno === 'en', d);
-      const m = await s.beh(`var puvodni = window.fetch, pust, telo; window.fetch = function (u, o) { if (u !== EL_PROXY) return puvodni.apply(window, arguments); telo = JSON.parse(o.body); return new Promise(function (r) { pust = r; }); };
+      const m = await s.beh(`var puvodni = window.fetch, pust, telo, o2; window.fetch = function (u, o) { if (u !== EL_PROXY) return puvodni.apply(window, arguments); o2 = o; telo = telo || JSON.parse(o.body); return new Promise(function (r) { pust = r; }); };
         hlasBlob = async function () { return new Blob(['x']); }; var h = generateVoice(); for (var i = 0; i < 50 && !pust; i++) await new Promise(function (r) { setTimeout(r, 50); });
-        setLang('is'); pust(new Response(JSON.stringify({ audio_url: 'https://x/y' }), { status: 200 })); await h; window.fetch = puvodni;
-        return { jazyk: telo.lang, id: telo.reading_id, prehravac: vid('audio-player'), src: document.getElementById('cap-a').getAttribute('src'), en: !!voiceGenerated.en, is: !!voiceGenerated.is, text: txt('out-short') };`);
-      ok('(M) hlas vyžádaný před přepnutím jazyka nehraje přes druhý text', m.jazyk === 'en' && m.id === 'id-en' && !m.prehravac && !m.src && m.en && !m.is && m.text === 'Reading is.', m);
+        setLang('is'); pust(new Response(JSON.stringify({ audio_url: 'https://x/y' }), { status: 200 })); await h; 
+        var po = { text: txt('out-short'), prehravac: vid('audio-player'), src: document.getElementById('cap-a').getAttribute('src') };
+        setLang('en'); var b = document.getElementById('btn-generate-voice'), lze = !b.disabled && b.textContent === t('voice_btn'); o2 = null; await Promise.race([generateVoice(), new Promise(function (r) { setTimeout(r, 1000); })]); window.fetch = puvodni;
+        return { lze: lze, podruhe: !!o2, znovu: vid('audio-player') && !!document.getElementById('cap-a').getAttribute('src'), jazyk: telo.lang, id: telo.reading_id, prehravac: po.prehravac, src: po.src, text: po.text };`);
+      ok('(M) hlas vyžádaný před přepnutím jazyka nehraje přes druhý text a po návratu k prvnímu jde pustit', m.jazyk === 'en' && m.id === 'id-en' && !m.prehravac && !m.src && m.text === 'Reading is.' && m.lze && !m.podruhe && m.znovu, m);
       const f = await s.beh(`var z = 0, p = svickaZtisVse; svickaZtisVse = function () { z++; p(); }; resetReader(); return { z: z, setup: vid('reader-setup') };`);
       ok('(F) START OVER zastaví hlas', f.z > 0 && f.setup, f);
     }),
@@ -77,6 +80,16 @@ const VIDET = `window.vid = function (i) { var e = document.getElementById(i); r
       ok('(G) odchod a návrat během psaní životní runy: dál se čeká, znovu se nenabízí', g.ceka && !g.nabidka && g.n === 1 && g.text === 'Life rune.' && g.bezi === null, g);
       const n = await s.beh(`_rodNacteno = currentUser.id + '|2020-01-01'; _rodMa = true; _rodStav = 'text'; showAppTab('reading'); showAppTab('runeday'); return { ma: _rodMa, den: _rodNacteno.indexOf('2020') < 0 };`);
       ok('(N) včerejší runa dne zmizí i při ťuknutí na záložku', n.ma === false && n.den, n);
+    }),
+    pust('(O)', async () => {
+      const s = await nova({});
+      const o = await s.beh(`var puvodni = window.fetch, pust = [], tela = [], hraje = 0; window.fetch = function (u, x) { if (u !== EL_PROXY) return puvodni.apply(window, arguments); tela.push(JSON.parse(x.body)); return new Promise(function (r) { pust.push(r); }); };
+        var hlas = function () { return new Response(JSON.stringify({ audio_url: 'https://x/y' }), { status: 200 }); }, src = function () { return document.getElementById('rdv-a').getAttribute('src'); };
+        _rodAdmin = function () { return true; }; hlasBlob = async function () { return new Blob(['x']); }; svickaPrepni = function () { hraje++; }; showAppTab('runeday'); _rodUkaz('Fehu', 'Texti dagsins.', 'is');
+        var h = _rodHlas(); for (var i = 0; i < 40 && !pust[0]; i++) await new Promise(function (r) { setTimeout(r, 50); }); _rodUkaz('Fehu', 'Day text.', 'en'); pust[0](hlas()); await h; var cizi = src(), hralo = hraje;
+        h = _rodHlas(); for (i = 0; i < 40 && !pust[1]; i++) await new Promise(function (r) { setTimeout(r, 50); }); showAppTab('reading'); pust[1](hlas()); await h; window.fetch = puvodni;
+        return { cizi: cizi, hralo: hralo, jazyk: tela[1].lang, text: tela[1].text, svuj: !!src(), poOdchodu: hraje };`);
+      ok('(O) runa dne: hlas starého textu nehraje přes nový, po odchodu ze záložky nezačne sám', !o.cizi && o.hralo === 0 && o.jazyk === 'en' && o.text === 'Day text.' && o.svuj && o.poOdchodu === 0, o);
     }),
     pust('(H)', async () => {
       const s = await nova({});

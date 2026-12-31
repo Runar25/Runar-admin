@@ -221,9 +221,11 @@
 
   // Jméno z účtu; ptá se jen toho, kdo ho v účtu nemá (2026-12-25, hlášení 659b3fef: „Proč se mě report ptá na jméno? Neměl by to vědět
   // podle účtu z kterého píšu?“). Do té doby jen z prohlížeče — na nové adrese se ptal znovu.
+  var _jmeno = '';
   function jmenoHlasitele() {
     var u = (typeof currentUser !== 'undefined' && currentUser && typeof userName === 'string') ? userName : '';
-    return String(u || localStorage.getItem(TESTER_KEY) || '').trim().slice(0, 40);
+    if (!u && !_jmeno) try { _jmeno = localStorage.getItem(TESTER_KEY) || ''; } catch (e) {}
+    return String(u || _jmeno).trim().slice(0, 40);
   }
   function openPanel() {
     applyText();
@@ -242,8 +244,7 @@
     document.getElementById('br-repl-wrap').classList.add('br-hide');
     panel.classList.add('on');
     if (typeof hloubkaSrovnej === 'function') hloubkaSrovnej();
-    if (hasName) { var m = document.getElementById('br-msg'); }
-    else { document.getElementById('br-name').value = ''; document.getElementById('br-name').focus(); }
+    if (!hasName) { document.getElementById('br-name').value = ''; document.getElementById('br-name').focus(); }
   }
   // Rozepsaný text přežije zavření (ťuknutí vedle, zpět telefonu); smaže ho až odeslání nebo Cancel (2026-12-30).
   function closePanel() { panel.classList.remove('on'); if (typeof hloubkaSrovnej === 'function') hloubkaSrovnej(); }
@@ -253,7 +254,8 @@
   function saveName() {
     var v = (document.getElementById('br-name').value || '').trim().slice(0, 40);
     if (!v) { document.getElementById('br-name').focus(); return; }
-    localStorage.setItem(TESTER_KEY, v);
+    _jmeno = v;
+    try { localStorage.setItem(TESTER_KEY, v); } catch (e) {}   // plné úložiště: do 2026-12-31 se formulář neotevřel a hlášení nešlo napsat
     document.getElementById('br-name-step').classList.add('br-hide');
     document.getElementById('br-form').classList.remove('br-hide');
   }

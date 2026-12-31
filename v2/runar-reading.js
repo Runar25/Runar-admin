@@ -924,7 +924,7 @@ async function readRune() {
     // Návštěvník táhne jako přihlášený; kartu po tahu dá _generateSpreadReading (2026-10-22, DECISIONS 2026-10-22 (4) bod 8b).
     if (_spreadCount(_spread5Runes) === _spreadN() && !readerRune) {
       _ukazVyklad();
-      readerTexts = {}; voiceGenerated = {};
+      readerTexts = {};
       await _drzJazyk(_generateSpread5Reading);
       return;
     }
@@ -939,7 +939,7 @@ async function readRune() {
     // Návštěvník táhne jako přihlášený; kartu po tahu dá _generateSpreadReading (2026-10-22, DECISIONS 2026-10-22 (4) bod 8b).
     if (_spreadCount(_spread7Runes) === _spreadN() && !readerRune) {
       _ukazVyklad();
-      readerTexts = {}; voiceGenerated = {};
+      readerTexts = {};
       await _drzJazyk(_generateHorseshoeReading);
       return;
     }
@@ -956,7 +956,7 @@ async function readRune() {
     // kód nemá (prompt ani strom datum nečtou), hláška slibovala, co není. Vrátit jen s postavenou silou (RUNAR_SPREADY.md, Yggdrasil „Slunovrat sem nepatří“).
     if (_spreadCount(_spread9Runes) === _spreadN() && !readerRune) {
       _ukazVyklad();
-      readerTexts = {}; voiceGenerated = {};
+      readerTexts = {};
       await _drzJazyk(_generateYggdrasilReading);
       return;
     }
@@ -971,7 +971,7 @@ async function readRune() {
     // Návštěvník táhne jako přihlášený; kartu po tahu dá _generateSpreadReading (2026-10-22, DECISIONS 2026-10-22 (4) bod 8b).
     if (_spreadCount(_spread3Runes) === _spreadN() && !readerRune) {
       _ukazVyklad();
-      readerTexts = {}; voiceGenerated = {};
+      readerTexts = {};
       await _drzJazyk(_generateNornsReading);
       return;
     }
@@ -986,7 +986,7 @@ async function readRune() {
   if (!readerRune) return;
   // Rámeček životní runy nad čtením (jedna runa i výklady) pryč 2026-12-27, owner: „Rámeček s zivotni runou můžeme schovat. Nebude potřeba.“
   _ukazVyklad();
-  readerTexts = {}; voiceGenerated = {};
+  readerTexts = {};
   await _drzJazyk(_generateReading);
 }
 
@@ -1493,7 +1493,7 @@ function _naJednuRunu() {
 function _resetReadingTab() {
   _konecZalozeni();
   _naJednuRunu();
-  readerTexts = {}; voiceGenerated = {};
+  readerTexts = {};
   _hdr = null;
   _hideAllSpreadOutputs();
   var _ro = document.getElementById('reader-output'); if (_ro) _ro.style.display = 'none';
@@ -1510,7 +1510,7 @@ function resetReader() {
   _naJednuRunu();
   _hideAllSpreadOutputs();
   readerUser = { d: readerUser.d, m: readerUser.m, y: readerUser.y };   // datum narození zůstává (viz startReading, 2026-10-11)
-  readerTexts = {}; voiceGenerated = {};
+  readerTexts = {};
   _konecZalozeni();
   document.getElementById('reader-output').style.display = 'none';
   document.getElementById('reader-rune-card').style.display = 'none';
@@ -1547,6 +1547,23 @@ function _voiceErrMsg(data, status) {
 // v hlavičce webu) a přišlo se na to až z hlášení. Jde touž cestou jako chyby skriptů (runar-client-errors.js), bez textu čtení.
 function hlasNehraje(err) { if (typeof runarZaznam === 'function') runarZaznam('voice arrived but did not play: ' + ((err && err.message) || '')); }
 
+function _hlasDoPrehravace(btn, hlas) {
+  const audio = document.getElementById('cap-a');   // přehrávač hlasu = _makeCapPlayer('cap') (runar-app.js)
+  audio._vtCasy = Array.isArray(hlas.casy) ? hlas.casy : null;   // časy slov k TOMUHLE hlasu (2026-12-19); bez nich odhad (_vtZacatky)
+  audio.src = URL.createObjectURL(hlas.blob);
+  _vtNapoj(audio);   // výklad: tvar, svítící kámen a zlatý text jdou s hlasem (2026-12-19)
+  svickaHotovo('cap');   // světlo dvakrát blikne: ťukni na notu (bez čekání = reset přehrávače)
+  // název na zamčené obrazovce = nadpis čtení, který je vidět (jméno runy / výkladu), bez ozdob
+  svickaNazev('cap', function () { var l = [].find.call(document.querySelectorAll('#reader-output .layer1-lbl'), function (e) { return e.offsetParent !== null; });
+    if (!l) return '';
+    l = l.cloneNode(true); l.querySelectorAll('.vyz,.vyz-pod,.vt-misto,.runa-rada,.rlbl-tvar').forEach(function (x) { x.remove(); });   // jen jméno a volby, ne slova a rady
+    return Array.prototype.map.call(l.querySelectorAll('.tema-jmeno,.rlbl-cast'), function (x) { return x.textContent; }).join(' · ') || l.textContent.replace(/[✦~]/g, '').trim(); },
+    function () { return (_lastDrawn || []).filter(Boolean); });   // runy na zamčené obrazovce: jedna runa i všechny runy výkladu
+  document.getElementById('audio-player').classList.add('visible');
+  btn.textContent = t('voice_btn_done');
+  btn.disabled = true;
+}
+
 async function generateVoice() {
   var voiceText;
   if (_spreadMode === 'kriz') {
@@ -1581,6 +1598,9 @@ async function generateVoice() {
   const _jazykTextu = readerTexts[lang] === _rt ? lang : (Object.keys(readerTexts).find(function (k) { return readerTexts[k] === _rt; }) || lang);
   var _jine = function () { return _rtNyni() !== _rt; };
   var _bezHlasu = function () { _capStop('cap'); _apl.classList.remove('visible'); };   // chyba / hlas už zazněl: přehrávač zase pryč
+  // Hlas tohohle čtení už jednou dorazil (2026-12-31): po návratu z druhého jazyka se pustí ten. Neuložené čtení by server podruhé odmítl
+  // („už zaznělo“), i když ho člověk neslyšel.
+  if (_rt.hlas) { _hlasDoPrehravace(btn, _rt.hlas); return; }
   try {
     const { data: { session: elSession } } = await sb.auth.getSession();
     const elHeaders = { 'Content-Type': 'application/json' };
@@ -1614,24 +1634,10 @@ async function generateVoice() {
     }
     if (!data.audio_url) throw new Error('No audio_url');
     _hlasPrisel = true;
-    voiceGenerated[_jazykTextu] = true;
     if (currentUser && typeof syncFreeBalance === 'function') syncFreeBalance(currentUser.id);   // 2026-10-11: počítadlo hlasů v menu
-    const blob = await hlasBlob(data.audio_url);
+    _rt.hlas = { blob: await hlasBlob(data.audio_url), casy: data.casy };   // zůstane u čtení i po přepnutí jazyka
     if (_jine()) return;
-    const audio = document.getElementById('cap-a');   // přehrávač hlasu = _makeCapPlayer('cap') (runar-app.js)
-    audio._vtCasy = Array.isArray(data.casy) ? data.casy : null;   // časy slov k TOMUHLE hlasu (2026-12-19); bez nich odhad (_vtZacatky)
-    audio.src = URL.createObjectURL(blob);
-    _vtNapoj(audio);   // výklad: tvar, svítící kámen a zlatý text jdou s hlasem (2026-12-19)
-    svickaHotovo('cap');   // světlo dvakrát blikne: ťukni na notu (bez čekání = reset přehrávače)
-    // název na zamčené obrazovce = nadpis čtení, který je vidět (jméno runy / výkladu), bez ozdob
-    svickaNazev('cap', function () { var l = [].find.call(document.querySelectorAll('#reader-output .layer1-lbl'), function (e) { return e.offsetParent !== null; });
-      if (!l) return '';
-      l = l.cloneNode(true); l.querySelectorAll('.vyz,.vyz-pod,.vt-misto,.runa-rada,.rlbl-tvar').forEach(function (x) { x.remove(); });   // jen jméno a volby, ne slova a rady
-      return Array.prototype.map.call(l.querySelectorAll('.tema-jmeno,.rlbl-cast'), function (x) { return x.textContent; }).join(' · ') || l.textContent.replace(/[✦~]/g, '').trim(); },
-      function () { return (_lastDrawn || []).filter(Boolean); });   // runy na zamčené obrazovce: jedna runa i všechny runy výkladu
-    document.getElementById('audio-player').classList.add('visible');
-    btn.textContent = t('voice_btn_done');
-    btn.disabled = true;
+    _hlasDoPrehravace(btn, _rt.hlas);
     setSt('st-voice', '');
   } catch (err) {
     // 2026-10-11: dřív „Voice error: …“ natvrdo anglicky i v islandské appce (technická hláška, třeba výpadek sítě). Člověk dostane hlášku

@@ -13,6 +13,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 import { SERVER_KLIC } from "../_shared/klic.ts";   // serverový klíč Supabase z jednoho místa (2026-11-01, krok 9 plánu)
+import { prihlaseniNejde } from "../_shared/prihlaseni.ts";
 
 const PRIJEMCE = "runar@therunekeeper.com";
 const ODESILATEL = { name: "Rúnar", email: "noreply@therunekeeper.com" };   // ověřený odesílatel v Brevu (jako přihlašovací kód)
@@ -47,7 +48,8 @@ serve(async (req) => {
 
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, SERVER_KLIC, { auth: { persistSession: false } });
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  const { data: { user } } = token ? await sb.auth.getUser(token) : { data: { user: null } };
+  const { data: { user }, error: uErr } = token ? await sb.auth.getUser(token) : { data: { user: null }, error: null };
+  if (!user && prihlaseniNejde(uErr)) { console.error("send-line: auth unavailable: " + uErr?.message); return json({ error: "failed" }, 503); }
   if (!user || !user.email) return json({ error: "not_authenticated" }, 401);
 
   // deno-lint-ignore no-explicit-any

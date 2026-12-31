@@ -736,13 +736,19 @@ PRIPADY = [
  # 2026-12-30 (CODE-tune): výpadek databáze, ztracená odpověď, useknutý model a hlídač, který přestal běžet — každá oprava zvlášť zrušená
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/redeem-code/index.ts', 'replace', '.lte("at", new Date(kdy + BEH_MS).toISOString())', ''),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/redeem-code/index.ts', 'replace', 'if (creditErr && !creditErr.code) {', 'if (false) {'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/redeem-code/index.ts', 'replace', 'if (rlErr) {', 'if (false) {'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/redeem-code/index.ts', 'replace', 'if (ucErr) {', 'if (false) {'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (rlErr) {', 'if (false) {'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', 'if (rlErr) {', 'if (false) {'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/_shared/prihlaseni.ts', 'replace', 'return !!e && ', 'return false && '),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/send-line/index.ts', 'replace', 'if (!user && prihlaseniNejde(uErr))', 'if (false)'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/delete-account/index.ts', 'replace', 'await sb.from("push_subscriptions").delete().eq("user_id", user.id);', 'await Promise.resolve({ error: null as any });'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/_shared/smaz_ucet.ts', 'replace', '.update({ reading_id: null }).eq("user_id", id);', '.update({ reading_id: null }).eq("user_id", "");'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/list-readings/index.ts', 'replace', 'who[r.user_id] && !who[r.user_id].opt_out', '!who[r.user_id]?.opt_out'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/list-readings/index.ts', 'replace', 'if (pErr) return', 'if (false) return'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/list-reports/index.ts', 'replace', 'total: count ?? (data || []).length', 'total: (data || []).length'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/_shared/stranky.ts', 'replace', '    data.push(...r.data);', '    data.push(...r.data); return { data, error: null };'),
- ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (!user && uErr &&', 'if (false && uErr &&'),
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (!user && prihlaseniNejde(uErr))', 'if (false)'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', '    if (profilNejde) {', '    if (false) {'),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (error) { selhal("credit", error); return null; }', ''),
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/claude-proxy/index.ts', 'replace', 'if (error) selhal("free", error);', ''),
@@ -779,6 +785,9 @@ PRIPADY = [
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', "  if (tab === 'runeday') _rodNovyDen();", '  '),
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reporter.js', 'replace', '    tl.disabled = true;', ''),
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', '  var _jine = function () { return _rtNyni() !== _rt; };', '  var _jine = function () { return false; };'),
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', "  vBtn.textContent = t('voice_btn'); vBtn.disabled = false;", "  vBtn.disabled = true;"),   # po návratu k jazyku hlas nejde pustit
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', "  if (_rt.hlas) {", "  if (false) {"),   # hlas, který dorazil po přepnutí jazyka, se po návratu žádá znovu
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-runa-dne.js', 'replace', "if (!a || _rodText.text !== text) return;", "if (!a) return;"),   # hlas runy dne přes text v druhém jazyce
  ('nesmi', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'pol.find((p) => p?.request_id === req)', 'pol[0]'),
  ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'if (!r.ok) {', 'if (false) {'),

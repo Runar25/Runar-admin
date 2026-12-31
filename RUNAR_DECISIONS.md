@@ -162,3 +162,13 @@
 - **Záloha:** svíčka celá v gitu, `git show 87594fd:v2/runar-svicka.js` a `v2/runar-reader.css` tamtéž.
 - **Nosič:** `scripts/verify_svicka.js` (osa, místo, na očích), `scripts/verify_telefon.js` (čekání, posun, zamčená obrazovka), útoky v `scripts/protipriklady.py`. Skutečný telefon nezkoušen.
 - Affected doc(s): `docs/projekt-mapa.md`, `docs/stav/CODE-tune.md`.
+
+## 2026-12-31 (2) — Hlas nikde v rámečku; hlas se po návratu z druhého jazyka neztratí; výpadek není „přihlášení vypršelo“
+
+- **Rozhodl:** owner 2026-12-31 (pokyn): *„nechci nikde zvuk v zvlastnim ramecku. ani poziice neni dobre zvola. nevidim poradne pro co to je.“* a *„pokračuj v hledání dalších děr a oprav je“*.
+- **Hlas:** přehrávač ve čtení je bez rámečku. Nové místo (nad textem, slova pod čárou) a podoba rolování, čekání a času čekají na výběr z náhledu `docs/nahledy/2026-12-31-hlas-misto-a-podoba.html` (T-51 až T-53) a postaví se naráz.
+- **Návrat k hlasu:** kdo během čekání přepnul jazyk a vrátil se, viděl vypnuté „RÚNAR HAS SPOKEN“, i když hlas neslyšel. Hlas teď zůstává u svého čtení. V runě dne (admin) hlas starého textu nehraje přes nový.
+- **Výpadky:** když neodpoví databáze nebo přihlašovací služba, hlas, dárkový kód, zpráva Rúnarovi a smazání účtu to řeknou jako výpadek (503), ne „příliš mnoho pokusů“ nebo „přihlášení vypršelo“. Společné pravidlo `_shared/prihlaseni.ts`; čtení to umělo od 2026-12-30 (3).
+- **Přelom roku:** zkontrolovaný (měsíční čtení, runa dne, sváteční obrazy, večerní vydání), nic neopravováno. Hlídač smazaných zpráv by se spletl jen 31. srpna, opraveno.
+- **Nosič:** `scripts/verify_cesty_cteni.js` (M), (O), `scripts/verify_server_podvrh.js`, devět útoků v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `docs/stav/CODE-tune.md`, `RUNAR_BACKLOG.md`.

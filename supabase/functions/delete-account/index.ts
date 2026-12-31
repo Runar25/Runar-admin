@@ -7,6 +7,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 import { SERVER_KLIC } from "../_shared/klic.ts";   // serverový klíč Supabase z jednoho místa (2026-11-01, krok 9 plánu)
+import { prihlaseniNejde } from "../_shared/prihlaseni.ts";
 import { ZADOST_DNI } from "../_shared/necinne_ucty.ts";   // lhůta měkkého smazání (2026-11-23)
 
 const cors = {
@@ -35,6 +36,7 @@ serve(async (req) => {
     const { data: { user }, error: authErr } = await sb.auth.getUser(
       authHeader.replace("Bearer ", ""),
     );
+    if (prihlaseniNejde(authErr)) { console.error("auth unavailable:", authErr?.message); return json({ error: "server_error" }, 503); }
     if (authErr || !user) return json({ error: "Invalid session" }, 401);
 
     // Měkké smazání (2026-11-23): žádost (čas = teď; opakovaná žádost lhůtu začne znovu) a odhlášení všude — další relace pak znamená

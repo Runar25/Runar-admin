@@ -12,6 +12,7 @@ import { logVoice, denniSnimek, fetchQuota, saveQuota, brzdaHlasu } from "../_sh
 import { EL_VOICE_ID, EL_VOICE_SETTINGS, elModel, kredityHlasu } from "../_shared/el_voice.ts";
 import { textKHlasu, normalizuj } from "../_shared/voice_ticket.ts";
 import { SERVER_KLIC, overServer } from "../_shared/klic.ts";   // klíč a podpis hlasu z jednoho místa (2026-11-01)
+import { prihlaseniNejde } from "../_shared/prihlaseni.ts";
 import { hlasovyText, HLAS_REZIE_MODEL } from "../_shared/voice_direction.ts";   // recept hlasu výkladu (2026-10-29, owner „R3 zní dobře pro výklad“)
 import { ADMIN_EMAILS } from "../_shared/admini.ts";   // seznam adminů na jednom místě (2026-10-22, DECISIONS 2026-10-22 (5))
 import { casySlov, bajtyZBase64 } from "../_shared/voice_casy.ts";   // časy slov hlasu pro výklad (2026-12-19, owner „ano, zapni ukládání časů“)
@@ -124,7 +125,8 @@ serve(async (req) => {
     let email = "";
 
     if (authHeader) {
-      const { data: { user } } = await sb().auth.getUser(authHeader.replace("Bearer ", ""));
+      const { data: { user }, error: uErr } = await sb().auth.getUser(authHeader.replace("Bearer ", ""));
+      if (!user && prihlaseniNejde(uErr)) { console.error("auth unavailable:", uErr?.message); return json({ error: "voice_unavailable" }, 503); }
       if (user) { userId = user.id; email = (user.email ?? "").toLowerCase(); }
     }
 
@@ -135,11 +137,15 @@ serve(async (req) => {
 
     // ── Rate limit: 5 req/60s per user ──
     const rlKey = `elevenlabs:user:${userId}`;
-    const { data: allowed } = await sb().rpc("check_rate_limit", {
+    const { data: allowed, error: rlErr } = await sb().rpc("check_rate_limit", {
       p_key:            rlKey,
       p_window_seconds: 60,
       p_max_requests:   5,
     });
+    if (rlErr) {   // výpadek databáze, ne spěch člověka (2026-12-31)
+      console.error("rate limit check failed:", rlErr.message); hlasChyba("rate_limit");
+      return json({ error: "voice_unavailable" }, 503);
+    }
     if (!allowed) {
       return json({ error: "rate_limited", message: "Too many requests. Please wait a moment." }, 429);
     }
