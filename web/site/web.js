@@ -23,12 +23,15 @@ function webInstagram(el) {
   if (odd && odd.nodeType === 3) odd.textContent = u ? ' · ' : '';
   if (u) { el.href = u; el.target = '_blank'; el.rel = 'noopener'; }
 }
+// Zásady soukromí bydlí v appce na jiné doméně, volbu jazyka z webu nevidí → jazyk nese odkaz (#lang=is; 2026-12-31, dřív se z islandského
+// webu otevřely anglicky). Čte ho v2/runar-privacy.html. Statické stránky run mají totéž ve scripts/web_runy.py (paticka).
+function webSoukromi(lang) { return RUNAR_APP_URL.replace(/[^/]*$/, '') + 'runar-privacy.html#lang=' + lang; }
 // Patička webu na jednom místě (2026-12-24): /kort/, /ferdin/ a /skilmalar/ ji do té doby neměly. Vzhled .w-foot = web.css.
 // el = prázdný <footer class="w-foot">; název zásad soukromí z UI_TEXT appky.
 function webPaticka(el, lang) {
   if (!el) return;
   el.innerHTML = '© 2026 AGNDOFA EHF. · <a href="mailto:runar@therunekeeper.com">RUNAR@THERUNEKEEPER.COM</a> · <a href="'
-    + RUNAR_APP_URL.replace(/[^/]*$/, '') + 'runar-privacy.html">' + UI_TEXT[lang].sp_privacy_link + '</a> · <a style="display:none">INSTAGRAM</a>';
+    + webSoukromi(lang) + '">' + UI_TEXT[lang].sp_privacy_link + '</a> · <a style="display:none">INSTAGRAM</a>';
   webInstagram(el.lastElementChild);
 }
 function webUvozovky(v, lang) {

@@ -157,7 +157,7 @@ a.btn-upgrade{display:inline-block;text-decoration:none;margin-top:6px}
 <script src="https://app.therunekeeper.com/runar-translations.js"></script>
 <script src="https://app.therunekeeper.com/runar-svgs.js"></script>
 <script src="https://app.therunekeeper.com/runar-utils.js"></script>
-<script src="../web.js?v=ca8acb0600"></script>
+<script src="../web.js?v=80c05f1f8a"></script>
 <script src="https://app.therunekeeper.com/runar-runakort.js"></script>
 <script>
 // plans (owner 2026-10-21 „ano, see plans“: dřív tlačítko opakovalo nadpis WALK WITH RÚNAR a „nic neříká“; rešerše Spotify „View all plans“).
@@ -193,7 +193,7 @@ function render() {
   document.getElementById('w-card').innerHTML = rkFront({ design: 'o', lang: LANG, credits: CARD_PACKS[1].credits });
   document.getElementById('w-card-note').textContent = RK_TXT.note[LANG];
   document.getElementById('w-card-go').textContent = vl('card', LANG).toUpperCase() + ' →';
-  document.getElementById('w-privacy').href = RUNAR_APP_URL.replace(/[^/]*$/, '') + 'runar-privacy.html';
+  document.getElementById('w-privacy').href = webSoukromi(LANG);
   webInstagram(document.getElementById('w-ig'));
 }
 // Malá cesta: čtyři účty v pořadí okna appky; ceny z TIERS.price_isk_month, texty zdarma z UI_TEXT (journey_free / _free_join)

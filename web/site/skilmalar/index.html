@@ -282,7 +282,7 @@
 
 <script src="https://app.therunekeeper.com/runar-config.js"></script>
 <script src="https://app.therunekeeper.com/runar-translations.js"></script>
-<script src="../web.js?v=ca8acb0600"></script>
+<script src="../web.js?v=80c05f1f8a"></script>
 <script>
 // Jména a štítky z appky (§10): účty z TIERS, název karty z VOCAB, poznámka o AI a „Send Rúnar a line“ z UI_TEXT.
 // Jazyk textu = lang článku, ve kterém prvek stojí (IS i EN se plní naráz; přepínač jen ukáže jeden).
@@ -298,7 +298,7 @@ document.querySelectorAll('article').forEach(function (a) {
     el.textContent = f === 'up' ? v.toUpperCase() : v;
   });
   a.querySelectorAll('[data-k]').forEach(function (el) { el.textContent = UI_TEXT[l][el.getAttribute('data-k')]; });
-  a.querySelectorAll('.s-privacy').forEach(function (el) { el.href = RUNAR_APP_URL.replace(/[^/]*$/, '') + 'runar-privacy.html'; });
+  a.querySelectorAll('.s-privacy').forEach(function (el) { el.href = webSoukromi(l); });
 });
 var LANG = webJazyk();   // jazyk napříč stránkami webu (web.js)
 function render() {

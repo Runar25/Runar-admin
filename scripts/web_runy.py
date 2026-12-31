@@ -213,7 +213,7 @@ def lista(l, k, href_is, href_en):
 
 def paticka(ui, l):
     return ['<footer class="w-foot">© 2026 AGNDOFA EHF. · <a href="mailto:runar@therunekeeper.com">RUNAR@THERUNEKEEPER.COM</a> · '
-            '<a href="%srunar-privacy.html">%s</a> · <a id="w-ig" style="display:none">INSTAGRAM</a></footer>' % (APP, esc(ui[l]['sp_privacy_link']))]
+            '<a href="%srunar-privacy.html#lang=%s">%s</a> · <a id="w-ig" style="display:none">INSTAGRAM</a></footer>' % (APP, l, esc(ui[l]['sp_privacy_link']))]   # jazyk nese odkaz (web.js webSoukromi, 2026-12-31)
 
 def skripty(k, extra, verze):
     return ['<script src="%srunar-config.js"></script>' % APP] + extra + [
