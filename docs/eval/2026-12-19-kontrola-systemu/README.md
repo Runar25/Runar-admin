@@ -396,3 +396,41 @@ do with it.* Meze, kde by porušení člověku ublížilo (věštba, tvrzení o 
 **Jednoduchost a dokumenty.** Nesrovnávat všechny dokumenty mezi sebou, ale to, co z nich dojde k pisateli a ke kontrole: každá věta v listu má
 jeden zdrojový řádek, všechno ostatní pisatel nevidí. 28 nálezů Gemini (rozhovor OXvdf650QxsM) zůstává neověřených.
 
+## 15. Ověření 28 nálezů Gemini z dávek 1 a 2 (owner 2026-12-31 „tak je over“)
+
+Dávka 1 část 1 (karty) 18 nálezů, dávka 2 (mapa a pravidla) 10. Každý porovnán s řádkem v souboru, sporné s registrem. Navíc postaveny
+balíčky pisatele Kenaze (`zdroje.js`), aby bylo vidět, co se k němu opravdu dostane: `docs/postup-obraz.md` a `docs/postup-zivotni-runa.md`
+jdou do balíčku celé, `kostra-v4.md` v žádném není.
+
+| nález | verdikt | co s ním |
+|---|---|---|
+| 1-1 rozbor pod obrazem (✅ H288) proti novému pořadí | pravda, známé | čeká na otázku 171 |
+| 1-2 hotová runa bez runy dne a životní runy | pravda | opraveno (řádek 🔶 `finished rune`) |
+| 1-3 v pravidlech chybí „neohýbat význam zpět“ a „žádný strach“ | pravda | CODE-tune |
+| 1-4 islandština „od začátku“ proti „po schválení EN“ | není rozpor (jazyk psaní × pořadí) | nic |
+| 1-5 T06 má starou výjimku pro první osobu | pravda, dostane ji každý pisatel | CODE-tune |
+| 1-6 postup: vzor hesla a čísla oddílů | pravda | opraveno |
+| 1-7 životní runa bez šablony pro runu bez mýtu | pravda, už otevřené (karta č. 65) | nic |
+| 1-8 T04 nejmenuje životní runu | není vada (T04 je jen čtení, životní runa má postup §4) | nic |
+| 1-9 vzorová ranní věta s „you“, chválená věta se slovem light | drobnost v ✅ řádku | nechat |
+| 1-10 čtyři zastaralá tvrzení v postupu | pravda, všechna čtyři | opraveno |
+| 1-11 runa dne: 3–5 na co, co po vyčerpání, z čeho věta o runě | pravda | zapsáno jako otevřené v kartě |
+| 1-12 T09 bez svátků a ročních období | není vada (období není datum ani délka) | nic |
+| 1-13 nedefinované „sphere card“ a „stage“ | pravda, ✅ řádek | nechat do příští úpravy řádku |
+| 1-14 metry, „kolem 10 slov“, traktor | pravda; první dvě pisatel obrazu dostává z karty sfér | traktor CODE-tune, zbytek nic |
+| 1-15 zdvojená pravidla životní runy s rozdílným stavem | zčásti | závěrečná otázka upřesněna |
+| 1-16 postup: portrét „asi 170 slov“ (vzor má asi 125) | pravda | opraveno; „runa narození“ a trojice beze změny |
+| 1-17 T28 a zdvojené údaje v runě dne | T28 sedí s kartou lucerny; 7 dní zdvojeno | opraveno |
+| 1-18 dva řádky o H137 si odporují | není rozpor (gradace jako kruh, stavba jiná) | nic |
+| 2-1 postup obrazu zdvojuje T14–T25 | pravda, soubor sám čeká, až owner řádky přečte | otevřené |
+| 2-2 kroky 3.4(b) a 3.6 | není vada (označené) | nic |
+| 2-3 český překlad pro ownera | pravda, dostane to pisatel obrazu | opraveno |
+| 2-4 rozcestník V4 nejmenuje Kenaze | pravda | opraveno |
+| 2-5 4J8: věta 2 jmenuje runu | pravda (proti ✅ řádku karty single) | ✅ řádek, čeká na ownerovo ano |
+| 2-6 kontrola obrazu nemá zkušební sadu | pravda (proti `postup-agenti.md` §4.4) | úkol: sada ze schválených a zamítnutých obrazů |
+| 2-7 čtenář bez islandské sady | pravda, soubor to říká sám | nic |
+| 2-8 KOSTRA bez zdrojů v2 pro životní runu a runu dne | pravda, drobné (v2 se nepíše) | CODE-tune |
+| 2-9 slova pro model bez označení pro V4 | k pisateli V4 nejde | nic |
+| 2-10 měřítka 4M1–4M6 bez stroje | pravda, už otevřené (č. 41) | nic |
+
+Hranice: ověřil jsem je sám, bez druhého čtenáře; u „není vada“ je to můj soud. Dávka 3 (vrstvy, výklady, obrazovky) se neposílala.

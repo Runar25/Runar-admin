@@ -26,6 +26,7 @@
 ## Gaps and open
 | # | open | from |
 |---|---|---|
+| — | the library: whether the 3–5 sentences are per rune or per sphere, what happens when a person has seen them all (the row "length and source" says never repeated), and what the sentence about the rune itself is written from (the row "source" names only the sphere) | batch check 2026-12-31 (H343) |
 | — | the Gemini and GPT rules for selection and their conflicts (a template from one sentence would grow stale over time) | [`../runa-dne.md`](../runa-dne.md) section 0 |
 | — | the 14 sentences for Kenaz were written before the rule "the person recognises themselves in it" and need to be gone through again | [`../runa-dne.md`](../runa-dne.md) sections 2b, 2c |
 | — | sentence #127 (*The fire everyone gathers at is the easiest one to leave unfed.*) and the ✦ of the beach fire reading (*What everyone enjoys is easily left to someone else.*) say nearly the same, so the reading behind that sentence would end on the morning thought (row "it is not"); one of the two changes before the sentence goes into a library | [record of tries](../../../runy/kenaz.zkouseno.md) #127 |
@@ -38,7 +39,7 @@
 | N13 | **every sentence has a point of friction**, otherwise it reads like a toxically positive diary | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | blind reader: what pulls against what in this sentence? |
 
 ## In the app today
-Older rune-of-the-day texts run (`supabase/functions/_shared/runa_dne_knihovna.mjs`), not V4. The app's journal keeps the rune of the day and readings in one list ([navrat.md](navrat.md)). "Let the runes decide" leaves out the runes of the last 7 days (H305).
+Older rune-of-the-day texts run (`supabase/functions/_shared/runa_dne_knihovna.mjs`), not V4. The app's journal keeps the rune of the day and readings in one list ([navrat.md](navrat.md)).
 
 ## Sources
 [`../runa-dne.md`](../runa-dne.md) (selection rules with their source, sentences for Kenaz, older drafts) · [lab 2026-11-14](../../2026-11-14-runa-dne/README.md) (the library that runs in the app)

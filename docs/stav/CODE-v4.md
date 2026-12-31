@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2026-12-31 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-179
+**Poslední číslo otázky:** V-180
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -17,14 +17,15 @@
 ## Pozor na
 - Verze textu vychází z poslední povedené a mění jednu věc; před psaním registr k vrstvě (H219, H244).
 - Výklady: žádný text není schválený. Isa a Tiwaz nemají schválené sféry: obrazy ani čtení až po nich.
-- **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost, do které si člověk dosadí své (4. věta).
+- **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
 - **V-171** je heslo §6.1 (co se děje v člověku, M1 a M6) ten rozklad, který owner myslel? Po „ano“: kontrola v `zdroje.js` (dnes žádá schválený rozbor pod obrazem) přejde na tenhle rozklad, stejný pro další významy, a vzorový list bude skládat skript.
 - **V-176** který obraz 3.3b vezmeme pro čtení (#281 džbán, #283 koš u kamen, kočka #277)?
-- **V-177** je cesta „napětí → nové obrazy → soudce → owner vybere → čtení“ to, co owner myslel? Potom: ověřit 28 nálezů Gemini (rozhovor OXvdf650QxsM).
+- **V-177** je cesta „napětí → nové obrazy → soudce → owner vybere → čtení“ to, co owner myslel? 28 nálezů Gemini ověřeno (lab §15).
 - **V-179** má pisatel dostávat jen směr a zákazy zůstat v kontrole (lab §14, ukázka u Kenaze)? (V-178 nezodpovězena.)
 - **Vzor celého řetězu je konvice K72** (H218; heslo §14), ne mokré poleno (to je v záloze). Otázky 166, 168 a 170 stažené.
+- **V-180** platí nové znění 4J8 (věta 2 čtení; lab §15, nález 2-5)?
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 

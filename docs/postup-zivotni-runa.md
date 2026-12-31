@@ -2,13 +2,15 @@
 Converted from Czech to English on 2026-12-16 (owner, H169); meaning unchanged.
 
 **This file alone owns:** how an encyclopedia entry and the life-rune texts are made for a rune, so that any session does the same
-work. What holds about the life rune is owned by the card `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`; the model entry is
-`docs/runy/tiwaz.md`; rejected attempts and analyses are in the work sheet `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
+work. What holds about the life rune is owned by the card `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md`; the complete pattern of an entry is
+`docs/runy/kenaz.md` (H176, H179), the model of the life-rune texts is `docs/runy/tiwaz.md` sections 7 and 8; rejected attempts and analyses are in the work sheet `docs/eval/2026-12-14-encyklopedie-run/zivotni-runa.md`.
 *Changelog: 2026-12-14 founded (Rúnar V4) after the owner said that whatever we approve, you know how you made it, and every session should be able
 to do the same work as you; this holds everywhere and for everyone. Rewritten clean the same day: gone is the search for breadth in further sources
 (owner: these further poems and so on only make it harder for us), breadth comes from the rune's meaning (owner on the new set of pages: the right way).
 2026-12-15: first person and the "landscape" frame gone, meaning without images before images, fixed point and turn, entry only in EN and IS (owner, H156–H158); the EN and IS files are founded
-together (owner, DECISIONS 2026-12-15 (3)); the whole core mandatory and the blind reader before the owner (H161).*
+together (owner, DECISIONS 2026-12-15 (3)); the whole core mandatory and the blind reader before the owner (H161).
+2026-12-31 (Rúnar V4, batch check of the documents, H343): stale pointers corrected (model entry, section numbers, rules file, record of tries, the
+binding sentence, the length of the portrait, the Isa example).*
 
 **Step state:** ✅ stands on the owner's word · 🔶 proposal (tried only on Tiwaz, the owner has not seen the result or has not decided).
 
@@ -27,8 +29,8 @@ The owner specified: that a person recognises themselves in the text is not wron
 1. Read the owner's whole rune description in `RUNAR_POPISY_RUN.md` (for Tiwaz and Ehwaz both versions) and write its main axis in one sentence.
 2. Read the analyses of the rune that the owner brought (index `docs/eval/2026-11-26-v4-sfery/konzultace/README.md`). The thought is taken from them,
    not the language: therapy vocabulary, exercises and advice are not taken over (4J9, 4J3).
-3. Read the life-rune card and the **whole** core of the kostra (`kostra-v4.md`, 4J1–4J14). Everything applies to the life rune, including what was said
-   about images: no time reference (4J12), no invented history of people (4J13), no technology (4J14).
+3. Read the life-rune card and the rules for every text (`kostra/pravidla-textu.json`). Everything there applies to the life rune, including what holds
+   for images too: no time reference (T09), no invented history of people (T10), no technology (T11).
 4. Look into `docs/zasobnik.md` to see whether something that fits is waiting there.
 5. Found the entry `docs/runy/<runa>.md` in the structure of the Isa entry (section 9), **in English**, and in the same commit an empty
    `docs/runy/<runa>.is.md` with the same headings (model `docs/runy/isa.is.md`); the Icelandic text is written into it once the owner approves the English.
@@ -43,7 +45,7 @@ situations, otherwise we offer nothing new.
    in Jera everything changes, only it cannot be seen).
 
 ## 3. Breadth: eight questions to the rune's meaning ✅ direction · 🔶 questions
-Breadth does not come from further sources but from the rune's meaning. Eight questions are put to the meaning; the answers are written into the entry (section 3 of the entry).
+Breadth does not come from further sources but from the rune's meaning. Eight questions are put to the meaning; the answers are written into the entry, each into the section it belongs to (section 9).
 | # | question | for Tiwaz |
 |---|---|---|
 | 1 | what the rune is | arrow: a direction that costs something |
@@ -63,7 +65,7 @@ Breadth does not come from further sources but from the rune's meaning. Eight qu
 2. **The whole in brief:** each thought of the owner's description gets one or two sentences, none is exhausted.
 3. **Content from the owner's description.** Myth is allowed even if it is not in the description (for Isa the owner wanted it, H162; then section 4b applies) — it is heard in the portrait and in at most one other part that stands wholly on it (for Tiwaz "the price", owner 2026-12-15), nowhere else (the owner: they
    must be rewritten so that it is no longer a hand at all).
-4. Length according to Tiwaz: five short paragraphs, around 170 words. The working language is English.
+4. Length according to Tiwaz: five short paragraphs, around 125 words (`docs/runy/tiwaz.md` section 7.1). The working language is English.
 5. ✅ **Fixed point** (owner: as soon as a reading has a fixed point it can move around, a good reading arises): one thing everyone can picture.
 6. 🔶 **Turn:** one sentence about that thing that the reader would not say about it themselves (arrow: choosing one direction means letting the others be). Without it, it is a textbook —
    Isa had a fixed point and the owner still rejected it as typical. Analysis: work sheet section 18.2.
@@ -86,9 +88,9 @@ about choosing how it should speak.
 Owner 2026-12-15: the Tiwaz version with the wolf and Týr sounded good; try to do something similar for ISA (H162). The recipe is read off one
 approved text and **is not enough on its own**: the owner rejected two Isa stories made by it (neither of them, H163; work sheet section 18.7).
 1. **A story in which something is at stake,** from myth, not invented about people (4J13). It is chosen by meaning: the story **is** one of the principles of the entry
-   (section 2), it does not illustrate the rune's name. For Isa not "somewhere there is ice", but "the harder it pulls, the tighter it holds".
+   (section 2), it does not illustrate the rune's name. For Isa not "somewhere there is ice", but "pushing harder changes nothing, or damages the thing it meant to free" (Isa M2).
 2. **Verify in the original text** and write into the backstage of the entry where it stands and that the link to the rune is ours. In the text the source is not named.
-3. **Scene** in two or three sentences · **impact** in two short ones (*The chain held. The hand was gone.*).
+3. **Scene** in two or three sentences · **impact** in two short ones (*The binding held. The hand was gone.*).
 4. **What is overlooked in the story** (the price was known in advance · the wolf did not lack strength, the strength itself tightened the ribbon). Without this sentence it is a retelling.
 5. **The end returns to a thing from the scene** (hand, pulling, spring) and stays open; for a heavy rune without comfort. Around 90 words.
 6. ⚠ The ending "it does not ask about X, it asks about Y" is good once. Across runes it must vary, otherwise a template arises (blind reader's note).
@@ -130,9 +132,10 @@ Owner 2026-12-15: the reading fits together; above all it is still the best (H16
 ## 6. Tension and ending
 1. ✅ Owner: each further part should build up and bring something new, a different view; a person should want to see what comes next, until the end.
 2. 🔶 The order goes from what can be seen on the rune, to what is hardest about it, and ends with where the rune leads. How this comes out for Tiwaz is
-   in the entry (section 4); it is not verified.
+   in the entry (section 7); it is not verified.
 3. ✅ **The rune's question stands only at the end** (owner: only at the end), from the owner's description, without time (the life-rune reading is permanent,
    `RUNAR_DECISIONS.md` 2026-09-27 (8)). 🔶 It closes the last page, it does not have its own.
+   This holds only if the life rune carries a question at all (point 6, open).
 
 4. ✅ **Pages have no ending of their own** (owner 2026-12-14: without it — no observation in the style of Lantern 2 after every page).
 5. ❌ The shared frame "the landscape a person lives in" does not hold (owner 2026-12-15: this definition does not fit at all). Proposed definition of the life rune:
@@ -140,7 +143,7 @@ Owner 2026-12-15: the reading fits together; above all it is still the best (H16
 6. ❓ Whether the rune's question should be in the life rune at all, the owner does not know (hard to say, card q. 82).
 
 ## 7. Before the owner sees the text
-0. Go through the core 4J1–4J14 point by point and run the blind reader, part B (`docs/slepy-ctenar.md`); `docs/postup-obraz.md` 3.8 requires this for every sample.
+0. Go through the rules for every text (`kostra/pravidla-textu.json`) point by point and run the blind reader, part B (`docs/slepy-ctenar.md`); `docs/postup-obraz.md` 3.8 requires this for every sample.
    Praise from Gemini is not evidence, it does not know our bans (it praised the story about the sisters).
 1. Read each sentence on its own: does it make sense alone? Does it claim something about the reader? Is it an instruction? Does it comfort?
 2. Lay the pages side by side and beside the portrait: is a thought or a motif repeated (for Tiwaz the hand)? It goes.
@@ -166,7 +169,8 @@ Owner: everything is written into the encyclopedia and that is our source of tru
    happens; Isa: a waterfall held as a wall of ice); the other meanings get other examples. Where the rune's keywords name no thing (11 of 25: Uruz, Ansuz, Gebo, Wunjo, Nauthiz,
    Perth, Algiz, Tiwaz, Mannaz, Othila, the Blank rune) the strong image is found, not given by the name. The Blank rune, which has no sign: its own thing is an empty place where something would be written (the owner's description, in English: "the page is open, and this time nothing is written on it"); proposal, `docs/eval/2026-12-17-hranice-pravidel/README.md` section 11.
    Why and how this was checked: `docs/eval/2026-12-17-hranice-pravidel/README.md` section 10.
-2. **A rejected text does not belong in the entry** — it stays in the lab's work sheet. When a text falls, it is deleted from the entry in the same commit.
+2. **A rejected text does not belong in the entry** — it goes to the rune's record of tries (`docs/runy/<rune>.zkouseno.md`, section 4c point 0a).
+   When a text falls, it is deleted from the entry in the same commit.
 3. Every item has an origin (owner · source · our interpretation · unverified) and a state (approved · proposal · store).
 4. **Backstage (sources)** is for 1:1 interpretation and for honesty: we do not pass off a new meaning as attested. Claims from memory or from Gemini are
    verified in the source text before they are written down (for Tiwaz two of three turned out differently). Life-rune pages are not written from the backstage.
