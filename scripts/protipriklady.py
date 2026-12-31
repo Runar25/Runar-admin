@@ -793,6 +793,7 @@ PRIPADY = [
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.lze-cist ~ #btn-speak{position:sticky;', '.lze-cist ~ #btn-speak{'),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.layer1{margin-bottom:16px;}', '.layer1{background:#0a0e18;margin-bottom:16px;}'),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-drzi{', '.vt-lepi{'),
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "cell.setAttribute('aria-disabled', 'true'); ", ''),   # zamčená runa bez stavu pro čtečku
  # 2026-12-30 (CODE-tune, T-46): tvar výkladu nahoře jen za hlasu, text po hlasu neuskočí, ťuknutí nesvítí ve skrytém čtení
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reader.css', 'replace', '.vt-lepi.vt-bezi{position:sticky;', '.vt-lepi{position:sticky;'),
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reading.js', 'replace', "_vtBezi(!a.paused);", "_vtBezi(true);"),

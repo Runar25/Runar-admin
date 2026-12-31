@@ -1314,6 +1314,7 @@ function _kresliKolekci() {
     cell.innerHTML = runaDlazdiceHtml(r, 'coll');
 
     cell.dataset.rune = r.n;
+    if (locked) { cell.setAttribute('aria-disabled', 'true'); cell.setAttribute('aria-describedby', 'vcn-text'); }   // 2026-12-31: čtečka obrazovky zamčenou runu nerozeznala od volné
     // 2026-10-12 (owner „ano“, BACKLOG „Procházka appky“): klepnutí na zamčenou runu nedělalo nic — návštěvník měl dojem, že appka
     // nefunguje. Teď krátká hláška, co runu odemkne (CSS .locked už nemá pointer-events:none).
     // 2026-10-22 (DECISIONS 2026-10-22 (4) bod 9): zamčená runa rozsvítí pozvánku nad mřížkou (jako zamčené pilulky) — dřív hláška.

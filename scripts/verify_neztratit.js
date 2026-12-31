@@ -173,7 +173,7 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
         showAppTab('collection'); await cekejNa(function () { return _collNacteno; }, 4000); openCollDetail(RUNES[0]); await cekej(800); document.getElementById('cd-voice-btn').click(); await cekej(500); document.getElementById('nav-back').click(); await cekej(2000);
         var poZpet = __a.filter(function (a) { return !a.paused; }).length; openCollDetail(RUNES[1]); await cekej(800); document.getElementById('cd-voice-btn').click(); var hraje = await cekejNa(function () { return __a.some(function (a) { return !a.paused; }); }, 5000);
         return { poZpet: poZpet, hraje: hraje, naraz: __a.filter(function (a) { return !a.paused; }).length };`);
-      ok('(I) hlas v Kolekci: ‹ BACK zapalující se svíčku zruší a další runa mluví sama', i.poZpet === 0 && i.hraje && i.naraz === 1, i);
+      ok('(I) hlas v Kolekci: ‹ BACK rozehrávající se hlas zruší a další runa mluví sama', i.poZpet === 0 && i.hraje && i.naraz === 1, i);
       await g(`__a.forEach(function (a) { a.pause(); }); closeCollDetail(); await cekej(300); openCollDetail(RUNES[2]); await cekej(800);`);
       await s.c('Network.enable'); await s.c('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
       const j1 = await g(`toasty.length = 0; __a.length = 0; document.getElementById('cd-voice-btn').click(); await cekejNa(function () { return toasty.length; }, 6000); return toasty.slice();`);
