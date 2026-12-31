@@ -232,8 +232,7 @@
 - **Appka přes Nový rok:** s posunutým datem bez vady (nový měsíc, runa dne, deník s rokem u loňských zápisů). Bez vady i v prohlížeči bez úložiště, upozornění a dalších funkcí.
 - **Od 1. 3. by neprošlo žádné nahrání:** vzorky promptu závisejí na ročním období a byly uložené v prosinci. Mají pevné datum a server se s prohlížečem porovnává ve všech šesti obdobích.
 - **Od 19. 1. by neprošlo žádné nahrání:** vypršel by odklad tří dlouhých doců. Zkrácené (BACKLOG, PRICING, EVAL_LOG), odklad obnoven a kontrola varuje 12 dní předem.
-- **Uspaný počítač:** podstrčené chyby měřily čas i ve spánku, zavřené víko 31. 12. shodilo pět správných zkoušek a nahrání se nekonalo. Spánek se teď pozná a zkouška se opakuje.
 - **Spotřeba hlasu ve shrine:** období končící 29. až 31. dne začínalo o pár dní později, než mělo.
 - **Hranice:** kontroly v prohlížeči se s jiným datem nepouštěly. Firefox a Safari naživo nezkoušeny.
-- **Nosič:** `scripts/verify_prompt_skladani.js` (smoke ㊌), `scripts/verify_doc_length.js` (smoke ㉝), `scripts/protipriklady.py --test-cache`.
+- **Nosič:** `scripts/verify_prompt_skladani.js` (smoke ㊌), `scripts/verify_doc_length.js` (smoke ㉝).
 - Affected doc(s): `RUNAR_BACKLOG.md`, `RUNAR_PRICING.md`, `RUNAR_EVAL_LOG.md`.
