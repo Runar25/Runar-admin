@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-31 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-54
+**Poslední číslo otázky:** T-55
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -27,7 +27,7 @@
 - **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
 - **T-50** (2026-12-30) Restartovat službu Lenovo sama každé 3 hodiny naplánovanou úlohou? 31. 12. 01:28 drží 41 335 položek.
-- **T-51, T-52, T-53** (2026-12-31) Která podoba: rolování, čekání na hlas, čas? Náhled `docs/nahledy/2026-12-31-hlas-misto-a-podoba.html`; po výběru postavit naráz i místo nad textem a slova pod čárou.
+- **T-55** (2026-12-31) HEAR RÚNAR SPEAK dole pod textem (doporučeno), nebo nota a slova nahoře? Náhled `docs/nahledy/2026-12-31-hlas-nahore.html`; pak postavit celé (T-51 až T-53 rozhodnuté, DECISIONS 2026-12-31 (2)).
 
 ## Zodpovězeno
 - (2026-12-31) T-54 „ano“: restart neprošel bez práv správce, ale audiodg mezitím skončil sám (kontroly už zvuk nepouštějí), netřeba.
