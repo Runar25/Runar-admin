@@ -15,6 +15,8 @@ spoust_soubor: docs/eval/**/README.md
 
 **Stavbu nebo pravidlo mu ukazuj na skutečných čteních, která hodnotil, větu po větě. Jeho starší slova vždy spolu s tím, na co je říkal** (owner 2026-12-26: „bez toho na co jsem to rekl … vubec nevim co ta moje poznamka znamena“, „nemam nic hmatatelneho“). Řádky karty pod vlastními názvy bez příkladu jsou pro něj abstraktní.
 
+**Větu čtení k rozhodnutí ukazuj vždy s větami nad ní, doslova a pod sebou** — u druhé věty i obraz (věta 1), také u ukázek „projde / neprojde“ (owner 2026-12-31, H350: „asi by jsi me musel ukazat presne ten obraz. 1 vetu at to muzu videt pod sebou“). Samotná věta ho nutí obraz si domýšlet a návaznost nepozná.
+
 Když se generují nebo měří čtení, ukaž ownerovi v chatu i samotné texty (celá čtení), ne jen tabulky, počty a verdikty soudců — hned, ne na vyžádání. Text čtení **jen anglicky**, česky se nepřekládá (owner 2026-12-22).
 - K textu vždy i instrukce, které do čtení vstoupily: user message, nebo aspoň losy (obraz, focus, úhel, délka, konec); u srovnání přesně ty řádky, které se liší.
 - Ve vzorku nic o uživateli — ani jméno, ani jeho otázku (`najdi_cteni.js` jméno maskuje; ručně zadané jméno přepiš sám).
