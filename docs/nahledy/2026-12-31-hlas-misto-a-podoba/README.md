@@ -1,4 +1,4 @@
-# Hlas bez rámečku: kde stojí a jak vypadá (T-51 až T-53) — vybráno, čeká jen místo tlačítka (T-55)
+# Hlas bez rámečku: kde stojí a jak vypadá (T-51 až T-53) — vybráno, čeká potvrzení pruhu z lišty (T-56)
 
 Náhled: [`../2026-12-31-hlas-misto-a-podoba.html`](../2026-12-31-hlas-misto-a-podoba.html) · sestavení `python -X utf8 docs/nahledy/2026-12-31-hlas-misto-a-podoba/stranka.py`
 
@@ -14,6 +14,18 @@ Náhled: [`../2026-12-31-hlas-misto-a-podoba.html`](../2026-12-31-hlas-misto-a-p
 **Owner 2026-12-31:** T-51 A (*„mit svoje vyhranene misto na ktere se pripne … nebume byt prusvitne“*, bez slov) · T-52 A · T-53 C (*„jen kolik zbyva ale presne za carou. vycetrovane stred cisel na caru“*).
 
 **Druhý náhled:** [`../2026-12-31-hlas-nahore.html`](../2026-12-31-hlas-nahore.html), `stranka2.py`: přehrávač podle výběru a T-55, kde stojí HEAR RÚNAR SPEAK: A dole pod textem (doporučeno: nahoře zůstane jen runa, jméno a čára) · B nota a slova nahoře. U výkladu drží kameny a přehrávač spolu; pět řad Yggdrasilu v náhledu není, výška se ověří při stavbě.
+
+**Třetí náhled:** [`../2026-12-31-hlas-pruh-z-listy.html`](../2026-12-31-hlas-pruh-z-listy.html), `stranka3.py`. Owner k T-55: *„me se libi B ale nevim jak to bude vypadat jinde“* a nápad *„prehravac mohli udelat prave jako vysuvny z listy“*.
+
+| kde Rúnar mluví | hlas vzniká | v náhledu |
+|---|---|---|
+| čtení jedné runy, výklady | po ťuknutí | nota pod runou / kameny, pruh z lišty |
+| runa dne (zatím jen admin) | po ťuknutí | totéž |
+| deník | po ťuknutí, jen dokud čtení namluvené není | totéž; dnes tlačítko pod textem |
+| Runes Collection | hotová nahrávka | totéž; mluvený text se rozvine pod notou (dnes dole pod popisem) |
+| návod, BEFORE WE BEGIN | hotová nahrávka | bez pruhu: panel má vlastní křížek a krátký text |
+
+Pruh: nota = pauza, křížek hlas ukončí a pruh zasune, po dohrání se zasune sám. Je-li člověk uprostřed textu, řádky zůstanou na místě (změřeno v náhledu, do 2 px). Počítač a skutečný telefon nezkoušené.
 
 *RÚNAR GATHERS HIS VOICE…* je návrh, ne schválený text; islandsky se napíše a ověří až po výběru.
 **Hranice:** v náhledu není zvuk, čekání je zkrácené na 6 s (skutečné neměřeno). Na skutečném telefonu nezkoušeno.
