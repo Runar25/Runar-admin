@@ -88,7 +88,9 @@ async function kontrola(soubory) {
   ne(/stored: true, casy:/.test(px), '(4) uložený hlas nevrací casy');
   ne(/from\("voice_tickets"\)\.select\("\*"\)\.eq\("id", zamek\)/.test(px), '(4) uložený hlas nečte select("*") — bez sloupce casy by přehrání padlo');
   ne(/update\(\{ path: ulozit \}\)/.test(px) && /update\(\{ casy \}\)/.test(px), '(4) casy se nepíšou zvlášť od cesty k hlasu');
-  ne(/audio\._vtCasy = Array\.isArray\(data\.casy\) \? data\.casy : null;[^\n]*\n\s*audio\.src = /.test(src), '(4) appka nepřiřadí casy k hlasu před jeho načtením');
+  // od 2026-12-31 zůstává hlas i s časy u svého čtení (_rt.hlas) a do přehrávače ho dává _hlasDoPrehravace, i po návratu z druhého jazyka
+  ne(/_rt\.hlas = \{ blob: await hlasBlob\(data\.audio_url\), casy: data\.casy \};/.test(src), '(4) appka neuloží casy ke hlasu čtení');
+  ne(/audio\._vtCasy = Array\.isArray\(hlas\.casy\) \? hlas\.casy : null;[^\n]*\n\s*audio\.src = /.test(src), '(4) appka nepřiřadí casy k hlasu před jeho načtením');
   return vady;
 }
 
@@ -105,6 +107,8 @@ function soubory() {
       ['značky se čtou jako slova', 'casy', (s) => s.replace('if (c === "[") { zavri(); vZnacce = true; continue; }', '')],
       ['slovo navíc projde', 'casy', (s) => s.replace('if (h !== hlas.length) return null;', '')],
       ['appka bere časy bez kontroly počtu', 'reading', (s) => s.replace('if (n === c.length) return', 'return')],
+      ['hlas u čtení ztratí časy', 'reading', (s) => s.replace('casy: data.casy };', 'casy: null };')],
+      ['časy až po načtení hlasu', 'reading', (s) => s.replace(/(  audio\._vtCasy = Array[^\n]*\n)(  audio\.src = [^\n]*\n)/, '$2$1')],
       ['proxy zpátky na /stream', 'proxy', (s) => s.replace('}/with-timestamps`', '}/stream`')],
       ['uložený hlas čte jen path a casy', 'proxy', (s) => s.replace('.select("*").eq("id", zamek)', '.select("path, casy").eq("id", zamek)')],
     ];
