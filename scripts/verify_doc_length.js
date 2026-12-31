@@ -13,6 +13,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const LIMIT = 250;          // doc-owner pravidlo: ~200, 250 jeste OK
 const DLUH_DNI = 30;        // dluh starsi nez tohle uz neni dluh, ale stav
+const VAROVAT_DNI = 12;     // 2026-12-31: tolik dní předem varuje (týdenní úklid ho stihne vidět); do té doby vypršení čtyřikrát zastavilo push všem bez ohlášení
 
 // CLAUDE.md (2026-10-21, owner „11. ano 12. ano“, DECISIONS 2026-10-21 (4)): z limitu řádků je vyňatý, a proto rostl bez zábrany
 // (12,8 KB 2026-07-01 → 59 KB 2026-10-21, zkráceno na 27 KB). Drží ho strop v bajtech a zákaz historie — „do X tu stálo“, „Doloženo“,
@@ -70,9 +71,9 @@ const VYJIMKY = {
   // RUNAR_DECISIONS.md: výjimka „trvalá“ zrušena 2026-12-16 (owner „decision přece nemůže mít 15 000!!“) — soubor drží 7 dní,
   // starší záznamy přesouvá scripts/utils/rozhodnuti.py --archivuj do docs/archive/RUNAR_DECISIONS-RRRR-MM.md; přeteče-li strop, pusť ho.  // doc-links:ok 2026-12-16 záměrně: vzor jména archivu, ne soubor
   'RUNAR_DESIGN.md': { typ: 'trvala', duvod: 'Od 2026-12-16 (owner H169) PŮVOD a doklady, ne živý doc: co platí, drží karty kostry (kostra/runar.md, kostra/cteni-v2.md, kostra/slova-pro-model.md) a nové pravidlo se píše do karty, ne sem (hlavička docu). Neroste, jen se z něj čte původ — jako RUNAR_POPISY_RUN.md. Do 2026-12-19 dluh (970 řádků); dělit by znamenalo rozbít odkazy karet na jeho oddíly.' },
-  'RUNAR_BACKLOG.md': { typ: 'dluh', datum: '2026-12-19', duvod: 'Roste s otevřenými úkoly. Zkrátí se uzavíráním položek, ne rozdělením. Obnoveno 2026-12-19 se zkrácením (backlog_uklid.py, 1296 → 1185; 2026-11-19 1341 → 1143) — další obnova jen se zkrácením.' },
-  'RUNAR_PRICING.md': { typ: 'dluh', datum: '2026-12-19', duvod: 'Business model. Fyzické produkty odešly 2026-11-19 a obchody s PWA × nativní appkou 2026-12-19 do RUNAR_PRODUKTY.md (575 → 458 → 431). Obnoveno 2026-12-19 se zkrácením — další obnova jen se zkrácením.' },
-  'RUNAR_EVAL_LOG.md': { typ: 'dluh', datum: '2026-12-19', duvod: 'Měření se odsouvají do archivu po obdobích: 08-06→08-17 (2026-08-21), 08-18→09-30 (2026-11-19, 6584 → 1283), 10-01→10-31 (2026-12-19, 1284 → 472). Trvalé závěry drží Rejstřík pák. Obnoveno 2026-12-19 se zkrácením — další obnova jen se zkrácením.' },
+  'RUNAR_BACKLOG.md': { typ: 'dluh', datum: '2026-12-31', duvod: 'Roste s otevřenými úkoly. Zkrátí se uzavíráním položek, ne rozdělením. Obnoveno 2026-12-31 se zkrácením (backlog_uklid.py, 1274 → 1083; 2026-12-19 1296 → 1185) — další obnova jen se zkrácením.' },
+  'RUNAR_PRICING.md': { typ: 'dluh', datum: '2026-12-31', duvod: 'Business model. Fyzické produkty odešly 2026-11-19 a obchody s PWA × nativní appkou 2026-12-19 do RUNAR_PRODUKTY.md, měření modelů z 2026-08-17 do archivu 2026-12-31 (575 → 458 → 431 → 402). Obnoveno 2026-12-31 se zkrácením — další obnova jen se zkrácením.' },
+  'RUNAR_EVAL_LOG.md': { typ: 'dluh', datum: '2026-12-31', duvod: 'Měření se odsouvají do archivu po obdobích: 08-06→08-17 (2026-08-21), 08-18→09-30 (2026-11-19, 6584 → 1283), 10-01→10-31 (2026-12-19, 1284 → 472), zbytek 08-21 (2026-12-31, 472 → 410). Trvalé závěry drží Rejstřík pák. Obnoveno 2026-12-31 se zkrácením — další obnova jen se zkrácením.' },
   'RUNAR_POPISY_RUN.md': { typ: 'trvala', duvod: 'Sbirka 25+ samostatnych ownerovych popisu run (jeden na runu). Roste s poctem run, ne s driftem; rozdelenim by jedno misto (§20) zdedilo 25 mist. Delka neni znak toho, ze se doc rozjel.' },
 };
 
@@ -91,7 +92,7 @@ const dnes = new Date();
 const stari = (d) => Math.round((dnes - new Date(d)) / 86400000);
 
 let fail = 0;
-const pres = [];
+const pres = [], brzy = [];
 for (const rel of zivedocs()) {
   const n = fs.readFileSync(path.join(ROOT, rel), 'utf8').split('\n').length;
   if (n <= LIMIT) continue;
@@ -101,7 +102,8 @@ for (const rel of zivedocs()) {
   if (!v.datum) { fail++; pres.push({ rel, n, stav: 'DLUH BEZ DATA' }); continue; }
   const dni = stari(v.datum);
   if (dni > DLUH_DNI) { fail++; pres.push({ rel, n, stav: 'DLUH VYPRŠEL (' + dni + ' dní)', duvod: v.duvod }); }
-  else pres.push({ rel, n, stav: 'dluh, ' + dni + ' dní z ' + DLUH_DNI, duvod: v.duvod });
+  else if (DLUH_DNI - dni < VAROVAT_DNI) brzy.push(rel + ' (za ' + (DLUH_DNI - dni + 1) + ' dní)');
+  if (dni <= DLUH_DNI) pres.push({ rel, n, stav: 'dluh, ' + dni + ' dní z ' + DLUH_DNI, duvod: v.duvod });
 }
 
 const vadyClaude = kontrolaClaude();
@@ -113,6 +115,7 @@ if (vadyClaude.length) {
 if (!fail) {
   console.log('  OK    živé docy: nic bez výjimky nepřesahuje ' + LIMIT + ' řádků; CLAUDE.md do ' + CLAUDE_STROP_RADKY + ' řádků, pod ' + CLAUDE_STROP_B + ' B a bez historie');
   pres.forEach((p) => console.log('       ℹ  ' + String(p.n).padStart(5) + '  ' + p.rel + '  — ' + p.stav));
+  if (brzy.length) console.log('  ⚠ brzy zastaví push všem: ' + brzy.join(' · ') + ' — zkrať a obnov datum ve VYJIMKY');
   process.exit(0);
 }
 console.log('  ' + fail + ' doc(ů) přes ' + LIMIT + ' řádků bez platné výjimky:');

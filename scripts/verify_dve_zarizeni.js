@@ -48,9 +48,9 @@ const { spust } = require('./utils/appka_situace.js');
     // 4. rozepsáno, telefon zapíše, deník se načte znovu, teprve pak uloženo
     db[r].note = null; await beh(s, 'await loadJournal(); await cekej(80);' + pis(k, 'draft here')); db[r].note = 'phone second'; await beh(s, 'await loadJournal(); await cekej(80);' + uloz(k)); v.poNacteni = cekam();
     // 5. na počítači smaže starý text, v telefonu mezitím nový
-    db[r].note = 'old'; await beh(s, 'document.activeElement.blur(); await loadJournal(); await cekej(80);'); db[r].note = 'new from the phone'; await beh(s, pis(k, '') + uloz(k)); v.smazani = cekam();
+    db[r].note = 'old'; await beh(s, 'document.activeElement.blur(); await loadJournal(); await cekej(80);'); db[r].note = 'new from the phone'; v.pole5 = await beh(s, pis(k, '') + uloz(k)); v.smazani = cekam();
     v.dobre = v.bez === 'mine' && v.pole1 === 'mine' && /from the phone/.test(v.oba) && /from the computer/.test(v.oba) && v.pole2 === v.oba && v.znovu === v.oba
-      && /phone second/.test(v.poNacteni) && /draft here/.test(v.poNacteni) && v.smazani === 'new from the phone';
+      && /phone second/.test(v.poNacteni) && /draft here/.test(v.poNacteni) && v.smazani === 'new from the phone' && v.pole5 === v.smazani;
     return v;
   };
   const davky = [[

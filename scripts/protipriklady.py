@@ -539,6 +539,7 @@ PRIPADY = [
  # ㊌ skládání promptu na serveru (2026-10-21, CODE-tune): změna builderu bez přegenerovaného balíčku · balíček s jinou náhodou
  ('chyti', 'verify_prompt_skladani.js', 'v2/runar-character.js', 'replace', 'Lestu allar sjö sem eina samfellda frásögn', 'Lestu allar sjö sem eina frásögn'),
  ('chyti', 'verify_prompt_skladani.js', 'supabase/functions/_shared/prompt_skladani.mjs', 'replace', 'Math.random = P.random || globalThis.Math.random;', 'Math.random = globalThis.Math.random;'),
+ ('chyti', 'verify_prompt_skladani.js', 'scripts/golden/golden_dump.js', 'replace', "process.env.GOLDEN_DATUM || ", ''),   # 2026-12-31: období roku se neporovnávají
  # ㊍ stín skládání promptu (2026-10-21, CODE-tune): záznamník nepošle sáček obrazů · nezapíše náhodu
  ('chyti', 'verify_prompt_stin.js', 'v2/runar-app.js', 'replace', '    if (/^season(bag|motif|last)_/.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {}', '    } } catch (e) {}'),
  ('chyti', 'verify_prompt_stin.js', 'v2/runar-app.js', 'replace', 'Math.random = function () { var x = puv(); los.push(x); return x; };', 'Math.random = function () { return puv(); };'),
@@ -1117,21 +1118,47 @@ def umi_jen(sk):
     return b'zkousky(ok)' in cti_bin(ROOT + '/scripts/' + sk)
 
 
+# Uspaný počítač (2026-12-31): víko zavřené na dvě a půl hodiny a pět správných útoků z 140 spadlo — strop 840 s běžel i ve spánku a Chrome se
+# mezitím odpojil; push se nekonal a útoky se pouštěly znovu. Čeká se po TLUK_S; trvá-li jeden tluk přes SPANEK_S, počítač spal: ten čas se do
+# stropu nepočítá a kontrola se pustí znovu, protože výsledek ze spánku nic neříká (nejvýš dvakrát).
+TLUK_S, SPANEK_S = 5, 60
+
+
+def _cekej(p):
+    """Výstup kontroly (None = přes strop) a jestli počítač mezitím spal."""
+    bdel, spal = 0.0, False
+    while True:
+        t = time.time()
+        try:
+            out, _ = p.communicate(timeout=max(0.1, min(TLUK_S, LIMIT_S - bdel)))
+            return out or '', spal or time.time() - t > SPANEK_S
+        except subprocess.TimeoutExpired:
+            d = time.time() - t
+            if d > SPANEK_S: spal = True
+            else: bdel += d
+            if bdel >= LIMIT_S: return None, spal
+
+
 def beh(W, sk, jen='', hned=False):
+    for _ in range(3):
+        v, spal = _beh1(W, sk, jen, hned)
+        if not spal: break
+    return v
+
+
+def _beh1(W, sk, jen, hned):
     env = dict(ENV, RUNAR_ROOT=W, RUNAR_JEN=jen, RUNAR_PRVNI_FAIL='1' if hned else '')
     # 2026-10-14 (CODE-read): kontrola v Pythonu (㊄ verify_hooky_claude.py) se pouští Pythonem — do té doby vždy node a útok spadl na „už na
     # čisté kopii exit 1“ (node nerozumí .py).
     prikaz = [sys.executable, '-X', 'utf8'] if sk.endswith('.py') else ['node']
     p = subprocess.Popen(prikaz + [W + '/scripts/' + sk], cwd=W, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          text=True, encoding='utf-8', **({} if os.name == 'nt' else {'start_new_session': True}))
-    try:
-        out, _ = p.communicate(timeout=LIMIT_S)
-    except subprocess.TimeoutExpired:
+    out, spal = _cekej(p)
+    if out is None:
         _zabij_strom(p)
         try: p.communicate(timeout=10)
         except Exception: pass
-        return None, 'visí — bez výsledku po ' + str(LIMIT_S) + ' s, proces zabit'
-    out = out or ''
+        return (None, 'visí — bez výsledku po ' + str(LIMIT_S) + ' s, proces zabit'), spal
     global POSLEDNI_VYSTUP
     POSLEDNI_VYSTUP = out   # celý výstup posledního běhu — při propuštěném útoku se uloží (main)
     class _V: pass
@@ -1139,7 +1166,7 @@ def beh(W, sk, jen='', hned=False):
     neprazdne = [l.strip() for l in out.split('\n') if l.strip()]
     # řádek s důvodem: FAIL/CHYBA/✗, jinak poslední neprázdný (některé kontroly hlásí chybu jinak — fresh_dates, commit_identity)
     radek = next((l for l in neprazdne if re.match(r'(FAIL|CHYBA|✗)', l)), neprazdne[-1] if neprazdne and r.returncode else '')
-    return r.returncode, radek
+    return (r.returncode, radek), spal
 
 
 def uloz_cache(klice, CACHE=None, hodnota='ok'):
@@ -1186,7 +1213,30 @@ def _samotest_cache():
     shutil.rmtree(d, ignore_errors=True)
     ok = n == 60 and zbyl == ['c.json']
     print(('OK    ' if ok else 'FAIL  ') + 'protipříklady: čtyři souběžné zápisy výsledků, zůstalo %d ze 60, soubory %s' % (n, zbyl))
-    return 0 if ok else 1
+    return 0 if ok and _samotest_spanek() else 1
+
+
+def _samotest_spanek():
+    """Podvržené hodiny: spánek uprostřed běhu se do stropu nepočítá a běh se opakuje, skutečně zaseknutá kontrola strop dostane."""
+    global _beh1
+    class P:   # tluky = o kolik se při každém čekání pohnou hodiny; po posledním kontrola doběhne (konec=False: nedoběhne nikdy)
+        def __init__(s, tluky, konec=True): s.t, s.konec = list(tluky), konec
+        def communicate(s, timeout):
+            if not s.t and s.konec: return 'OK', None
+            hodiny[0] += s.t.pop(0) if s.t else timeout
+            raise subprocess.TimeoutExpired('x', timeout)
+    hodiny, cas, puvodni = [0.0], time.time, _beh1
+    time.time = lambda: hodiny[0]
+    try:
+        klid, spanek, visi = _cekej(P([5, 5])), _cekej(P([5, 9000, 5])), _cekej(P([], False))
+        behy = []
+        _beh1 = lambda *a: (behy.append(1), ((0, 'po probuzení') if len(behy) > 1 else (None, 'visí'), len(behy) == 1))[1]
+        znovu = beh('', '')
+    finally:
+        time.time, _beh1 = cas, puvodni
+    ok = klid == ('OK', False) and spanek == ('OK', True) and visi == (None, False) and znovu == (0, 'po probuzení') and len(behy) == 2
+    print(('OK    ' if ok else 'FAIL  ') + 'protipříklady: uspaný počítač není zaseknutá kontrola' + ('' if ok else ' — %r' % ([klid, spanek, visi, znovu, len(behy)],)))
+    return ok
 
 
 def souberne(ids):

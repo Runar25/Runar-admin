@@ -95,7 +95,7 @@ else {
   const used = Number(sn.character_count), lim = Number(sn.character_limit), tarif = TARIFY[String(sn.tier || '').toLowerCase()];
   const hladina = lim - DOBITI, zbyva = hladina - used, prevod = tarif != null ? Math.max(0, lim - tarif - DOBITI) : null;
   const reset = sn.next_reset_at ? new Date(sn.next_reset_at) : null, zacatek = reset ? new Date(reset) : null;
-  if (zacatek) zacatek.setUTCMonth(zacatek.getUTCMonth() - 1);
+  if (zacatek) { const den = zacatek.getUTCDate(); zacatek.setUTCMonth(zacatek.getUTCMonth() - 1); if (zacatek.getUTCDate() !== den) zacatek.setUTCDate(0); }   // jako voice-usage (2026-12-31)
   const stari = (Date.now() - Date.parse(sn.taken_at)) / 864e5;
   // Odhad spotřeby celého cyklu z dosavadní (lineárně od začátku cyklu ke snímku). Méně než den dat = bez odhadu.
   const ubehlo = zacatek ? (Date.parse(sn.taken_at) - zacatek.getTime()) / 864e5 : 0, cyklus = zacatek ? (reset - zacatek) / 864e5 : 30;

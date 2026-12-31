@@ -151,69 +151,6 @@ nepozná se, která zabrala (proto se bumpuje `RUNAR_PROMPT_VERSION`, ať nová 
 
 ---
 
-## 2026-08-21 — MYND definována ownerem · dvě vlastní tvrzení stažena · meze soudců přeměřeny
-
-**MYND (potvrzeno ownerem, jeho slovy):** *„jeden svět, ve kterém runa a obraz splývají."*
-Sedí doslova na blok [11] charakteristiky („one image per reading… two unrelated pictures side
-by side say nothing"). Pojmenování runy k MYND **patří** — owner výslovně žádal „zachovat obraz,
-ale i vysvětlit runu" — ale splývá s obrazem, nestojí vedle něj.
-
-**Stažená tvrzení (ověřeno na výzvu ownera):**
-1. *„Čtyři chválená čtení se liší od zbytku dávky"* — p = 0,18 na obou měřítkách (n=4 vs 12).
-   Rozdíl je směr, ne nález. Navíc provenience: „je to co jsem hledal" padlo na dávku z 20. 8.
-   (ramena most3/most4 z artifactu), první čtyři z domobraz dávky 21. 8. owner takto výslovně
-   nechválil — dva okamžiky chvály jsem slil do jednoho.
-2. *„Owner nechtěl definici runy (smysl jen 1/4)"* — DVAKRÁT špatně: owner definici výslovně
-   žádal, a soudce „řekne smysl" je na MYND-textech nespolehlivý (viz níž).
-
-**Meze soudců — přeměřeno, horší než dřív tvrzené ±1:**
-- Soudce **smysl** na větách, kde pojmenování splývá s obrazem („Berkana is early growth, the
-  new thing pushing up"), kolísá 0/3–3/3 na TÉMŽE textu. Trestá přesně tu fúzi, kterou MYND
-  chce — čím lepší splynutí, tím spíš řekne „jen obraz". **Pro MYND nepoužitelný.**
-- Soudce **soulad** dává na témže souboru 15/16 (znění s příklady+SKIP) vs 9–11/16 (bez nich).
-  Drift mezi zněními ±4, uvnitř znění ±2. Používat jen znění S PŘÍKLADY a n≥16.
-- **Měřicí pár MYND: počet světů (nejstabilnější) + soulad s příklady.** Smysl pro MYND-styl
-  vyřadit, dokud nemá znění, které fúzi nepovažuje za „jen obraz".
-
----
-
-## 2026-08-21 — migrace do produkce: naměřeno PO zásahu (baseline k příštímu srovnání)
-
-Produkce po pěti změnách (n=16 na jazyk, dva běhy soudce): studené čtení **EN 9–10/16 → 3–4/16**,
-**IS 11/16 → 1–4/16** · „řekne smysl runy" **EN 0/8 → 9/16** · oblast jde ze čtení poznat stejně
-dobře jako předtím (EN 7/16, IS 11/16; náhoda 2/16) · délka kolísá 3 věty ×6 / 4 věty ×10.
-
-⚠️ **Islandské „řekne smysl runy" zůstává 2/16.** Pravidlo tam dochází (ověřeno ⑧), ale model ho
-plní řádově méně než anglický. Nevzniklo migrací — bylo to tak už u kandidáta. Otevřené.
-
-⚠️ **Číslo, které málem prošlo jako regrese:** první měření dalo EN 3/16 a vypadalo to na propad.
-Byl to můj soudce — v přegenerované verzi mu vypadlo „Rune drawn: X" z user promptu. Se správným
-zněním 9/16. Texty samy naming nesly, jen se ho soudce neptal na tom, co má.
-
-Rozhodnutí a co přesně se změnilo → `RUNAR_DECISIONS.md` 2026-08-21.
-
----
-
-## 2026-08-21 — přisouzení studeného čtení jednotlivým pákám (data: `docs/eval/2026-08-21-attribution/`)
-
-**Metoda:** každé páce vlastní dávka se zamčeným zbytkem zadání (20 pák × 2 jazyky × n=8),
-soudce nad hotovým čtením. Textový průchod po dvojicích pravidel byl zkoušen jako první a
-**neprošel kalibrací** — minul jeden ze dvou rozporů doložených měřením, ověřovatel v přísném
-znění nepotvrdil nic a v mírném hlásil i nevinné dvojice. Prompt je na tuhle otázku špatná
-plocha: každá řádka zní sama o sobě rozumně.
-
-**Co z toho plyne:** studené čtení **není rovnoměrné** — kdyby šlo jen o povahu modelu, seděly
-by všechny páky kolem průměru. Nesedí: v angličtině `zakonceni_heavy` „one hard question that
-asks for honesty" 8/8 a oblast Inner Growth 8/8 proti Career & Creativity 2/8. **Pořadí pák se
-ale mezi jazyky nepřenáší** — úhel „the one thing that stays fixed" je v EN nejčistší (3/8)
-a v IS nejhorší (5/8). Opravit jednu řeč tedy neopraví druhou.
-
-**Meze:** n=8 na páku (rozdíl 1–2 je šum, čte se odchylka od průměru poolu) · soudce kolísá
-o ±1 z 16 · mezijazyčné srovnání není čisté (EN čtení jsou o 6 slov delší). Celý výčet mezí
-i způsob vzniku → `README.md` v tom adresáři.
-
----
-
 ## Baseline — naměřený stav výstupu (s čím příště srovnávat)
 
 **Čísla se dají srovnat jen tehdy, když se měří TOUTÉŽ metodou.** Do 2026-08-09 se počítala
@@ -438,6 +375,7 @@ Odsunuto 2026-08-21 do `docs/archive/RUNAR_EVAL_LOG-2026-08-06_08-17.md` — byl
 
 Odsunuto 2026-11-19 do `docs/archive/RUNAR_EVAL_LOG-2026-08-18_09-30.md` (odklad délky vypršel a zastavil push všem lanům).
 Odkazy „RUNAR_EVAL_LOG 2026-08-18 … 2026-09-30“ v kódu a docích míří tam; **trvalé závěry drží „Rejstřík pák“ výš.**
+Tři měření z 2026-08-21 tam přibyla 2026-12-31 (do té doby omylem zůstala v živém docu).
 `uz_vime.js` archiv prohledává.
 
 ---

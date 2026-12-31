@@ -40,147 +40,11 @@
     půlnoční slunce v Reykjavíku, trnité keře na Islandu, nový obraz Kenaz s hlínou). Doslova `docs/zdroje/2026-12-01-subagent-pravdivost-obrazu.md`.
     ✅ 2 nepravdivé + Kenaz hlína opraveny 2026-12-02 (DECISIONS 2026-12-02 (1)); ✅ 18 pochybných + 2 EN po slepém čtení zapsány
     2026-12-02 (DECISIONS 2026-12-02 (4), v5.29). Zbývá: nasadit claude-proxy (owner) a po nasazení sledovat, jestli čtení obraz pochopí.
-- ✖ **Výklad run z V3 do v2 (CODE-read lab → CODE-tune, owner 2026-11-09, DECISIONS 2026-11-09 (1)):** druhá strana významu, moderní významy,
-  otázka z významu, oblast jako úhel významu, humor, fáze — po jedné, seznam a výsledky `docs/eval/2026-11-09-v2-vyklad-z-v3/README.md`.
-  *(úklid 2026-12-21, CODE-tune: zastaralé — lab `docs/eval/2026-11-09-v2-vyklad-z-v3/` je uzavřený od 2026-12-16 (přestavba kostry); co z něj platí, je v kartách `kostra/` a `kostra-v4/`)*
-- ✖ ⏸ **V3 k ledu (owner 2026-11-09):** návrat od `docs/eval/2026-10-23-v3-charakter/v3-k-ledu.md` (stav, otevřené věci, první kroky).
-  *(úklid 2026-12-21, CODE-tune: zastaralé — lab V3 je uzavřený od 2026-12-16 (přestavba kostry), co z něj platí, je v kartách; `v3-k-ledu.md` zůstává jako historie)*
-- ✖ **Kontrola promptu tvorby čtení před spuštěním — 2026-10-16 (CODE-read)** (owner: *„jakákoliv další velká kontrola je vítána…
-  chceme vychytat všechny mouchy“*). Celé nálezy s řádky a hotovými ověřenými IS opravami: `docs/zdroje/2026-10-16-kontrola-promptu.md`.
-  - ✅ *(CODE-tune 2026-10-16: krize v Asku hotová — v5.10, výjimka v pravidle „mimo téma“, EN + IS.)*
-  - ✅ *(CODE-tune 2026-10-16: A2 hotovo — islandský systém v5.12 (blok never bez kalků, pravidlo 2. osoby, množné číslo, ÁVARP,
-    pravopis) a buildery v5.13 („Slepptu“, „rún“ místo „rúna“, Kříž „flæði“, „til Heljar“, štítky Podkovy a Yggdrasilu, „í textanum“,
-    „SJÓNARHORN“, kveðjuorð v Asku). Vědomě vynecháno: „Verðu → Vertu“ („verðu“ je správný rozkaz od „verða“ = EN „become“), „dregnar“
-    a „öðru hvoru“ (podklad sám: odložené / vědomý duál), štítek „hvað er inni í þér“ (část B). Zbývá: A2.19 (do HOW YOU SPEAK IS
-    přibývají pravidla = změna chování, změřit) a A3. Žlutě, beze změny (§19.2): v IS Asku pokračování věty o rozloučení za pomlčkou
-    (výčet bez slovesa — Greynir E005, P_NT_ÍTölu) a v neaktivním profilu „lyrical“ výčet za „eins og“ (P_NT_ÍTölu).)*
-  *(úklid 2026-12-21, CODE-tune: zbytek nese málo — A3 jsou podržené body, ne vady; A2.19 (změřit, zda přibývající pravidla v HOW YOU SPEAK IS škodí) od 2026-10-16 nikdo nepotřeboval a kvalitu čtení dnes měří kostra V4 (`kostra-v4/mereni.md`))*
-  - [x] ✅ *(úklid 2026-10-31, owner „12. ano“, CODE-tune: A1 a A2 výš; A3 v 8e5ac52 (v5.16) a adbab95 (v5.17). Zbývá jen `SOL_EFFORTS` → připsáno k F3.)* **CODE-tune — opravy (A):** krize v Asku: pravidlo „mimo téma neodpovídej“ přebije větu o 112 (vysoká) · 19 islandských chyb
-    v živých promptech (mj. „Sleppu“ → „Slepptu“ v každém IS single, chybné pravidlo 2. osoby v IS systému, „rúna“ × „rún“, Kříž „einum
-    flæði“, Yggdrasil „til Heljar“, kalky v bloku „never“) · Ask v IS povoluje přesah 90 slov (useká se) · „pro někoho“ oslovuje rodem
-    majitele účtu · single „Let X answer“ zve k předpovědi · životní runa a jméno dostávají „popiš obraz“ bez obrazu · EN esence × „Mention
-    by name once“ · technické (dvojité mezery, „PERSON: you“, korekce za pokynem JSON, ✦ nový řádek × „no breaks“) · proxy `SOL_EFFORTS`
-    `minimal` neexistuje (ověřeno) · známé duplikáty „Respond in English.“.
-  - [x] ✅ *(CODE-tune 2026-10-16, v5.14: všech 12 oprav, Greynir znovu bez nálezu; 15 podezření beze změny.)*
-    **CODE-tune — islandské obrazy (A4, owner *„zkontrolovat všechny IS obrazy“*):** 189 obrazů + 12 míst prošlo; 12 skutečných chyb
-    (mj. Uruz „hráur kraftur“ → „hrár“ i v `k_is` a ve zlatém snímku, Sowilo „brýst“, Kenaz „kveikt á eldspýtu“, Isa „ísi lögð“, Jera
-    „daginn lengir“) a 15 podezření; opravy hotové a ověřené v podkladu, část A4.
-  - **Owner 2026-10-16 k části B** (DECISIONS 2026-10-16 (3)):
-    - [x] ✅ **Studené čtení — definice** schválená ownerem 2026-10-16 (*„10. ano“*) → `RUNAR_DESIGN.md`, sekce „Cold reading“.
-    - ℹ **Data 2026-10-20 (CODE-read, produkce od 2026-09-24, bez odhlášených): jen 2 Horseshoe + 2 Áttaviti.** (e) ve v5.08 (11. 10.) 0/2 —
-      „Inner state“ vyšlo obrazem (ryba z ruky do ruky), „subconscious“ otázkou ve scéně; IS Áttaviti 16. 10. čistý obraz; tvrzení o nitru jen
-      ve starém Horseshoe v4.77 (29. 9.). (a) 1/4 — Áttaviti 11. 10. začíná vymyšlenou scénou ze života („At the meeting, an empty chair…
-      You stand up for…“). Bez srovnání (věta (a) je ve všech promptech) nerozhodne; owner sleduje v čteních testerů, API pokus nenavržen.
-    - [ ] **Potenciální vada (sledovat v testování) — štítky pozic žádají nitro:** Podkova pozice 6 „Inner state (what lives inside)“ /
-      „Innri staða (hvað er inni í þér)“ (`runar-character.js:2458`, `:2443`), Kříž „what lies in the subconscious“ (`:2273`, `:2255`).
-      Owner 2026-10-16: *„záleží na tom, jak to zní ve čtení… nemůžeme měnit všechno jen kvůli tomu, že to jako nevypadá dobře. musí to potvrdit
-      čtení… zapiš to jako potenciální vadu. buď se objeví, nebo ne.“* Měnit jen, když čtení ukáže tvrzení o člověku podle definice v DESIGN.
-    - [x] ✅ *(CODE-tune 2026-10-16, v5.11: `_intentionContext` jen v single, ve čtyřech spreadech pryč; nápověda „+“ u „This reading is
-      for“ EN + IS „jen pro jednu runu, spready mají svůj čas“ — IS Greynir OK.)* **CODE-tune — spready bez časového rámce** (owner: *„celkově u spreadů vynechat… všechny časové tvary pro spready ignorovat, jelikož
-      mají svůj tvar. a pro „this reading is for“ dopsat poznámku, že platí jen pro single čtení“*): `_intentionContext` (a jiné časové
-      rámce) ve spreadech nevkládat; u `intention_lbl` / IS v UI poznámka „jen pro jednu runu“ (EN + IS, §2, §31).
-    - [ ] **Otázka ve spreadu** (owner: *„to by měla a je potřeba to testovat“*): spread ji má jen v hlavičce bez pokynu. CODE-read napřed
-      lab (pokyn + malý vzorek), pak CODE-tune. ⏸ *Odloženo (owner 2026-11-01 „odkládáme“): pole s otázkou vidí jen admin.*
-    - [x] ✅ *(CODE-tune 2026-10-16: updateQuestionGate = isAdmin; ověřeno v prohlížeči — admin pole vidí v každém tarifu, Premium,
-      Standard, Rune Seeker ani návštěvník ne; čitelnost ㊽ a základ produkce ㉼ OK.)* **CODE-tune — pole s otázkou jen pro admina** (owner 2026-10-16: *„pole s otázkou jen pro adminy. nikdo jiný. není to vyladěné.
-      je to featura do budoucna“*; DECISIONS 2026-10-16 (5)). Dnes ho vidí Standard a Premium, tedy i testeři (`updateQuestionGate`,
-      `runar-auth.js`: `canAsk = standard || premium`). Pozor na základ produkce (§32) a souhlas s otázkou (㊽).
-    - [x] ✅ **Test „pravidlo v systému × v user promptu“, EN** — 2026-10-16: systém 5/5 = user 5/5, kontrola 0/5 (RUNAR_EVAL_LOG
-      2026-10-16 (1)); CLAUDE.md opraven. IS a pravidlo proti protichůdnému pokynu zatím neměřeno.
-    - [ ] **Pravidlo v systému × PROTICHŮDNÝ pokyn v user promptu — testuje OWNER v reálných čteních, ne lab přes API** (owner 2026-10-20:
-      *„to zkoušet nebudeme … čtení teď prochází přes testery u reálných čtení, takže to budeme kontrolovat tak“*). Owner dostal otázky
-      (budoucnost ano/ne do pole s otázkou a do Asku, EN i IS); znak vady = předpověď („it will“, ano/ne, časový slib, záruka). Výsledek
-      → hlášení z appky / zpráva ownera; teprve s vadou v ruce oprava `qBranch` („Let <runa> answer“, runar-character.js) nebo Ask pravidla.
-      Původní zadání: (owner 2026-10-16: *„zapsat. teď to funguje, tak neměním, ale
-      otestujeme to“*). Co to je: test 2026-10-16 měřil pravidlo, kterému nic neodporovalo. V promptu ale jsou místa, kde systém říká jedno
-      a user prompt pod ním něco, co táhne jinam — tam rozhodne, který z nich model poslechne (výklad červnového nálezu: vyhrál konkrétní
-      pokyn na konci). Test: na jednom takovém místě dvě ramena (dnešní znění × user pokyn sladěný se systémem), malý vzorek, měřit, které
-      pravidlo vyhrálo. Kandidáti (z aktuálního EN single promptu 2026-10-16):
-      1. Systém „Rúnar never predicts fate / does not guarantee outcomes“ × user „Let Kenaz answer: <otázka>“ — u otázky typu „Will it
-         work out?“ zve k předpovědi; vedle stojí „Neither confirm nor refute.“ (oprava v A3.3 u CODE-tune — test napřed, nebo na jiném místě).
-      2. Systém „Never hand the seeker a conclusion“ × user konec „End on one line that holds out two things this may be in a slow change in the
-         seeker“ a u oblasti „Do not tell them how they have changed — except in the closing line“ — povolená výjimka (změřeno, owner
-         potvrdil „most may be“); test jen ověří, že výjimka nepřetéká do vět před koncem.
-      3. Systém „LANGUAGE & STYLE — check every sentence before returning“ × user „return ONLY this JSON array, nothing before or after“ —
-         kontrola nemá kde proběhnout (sol bez přemýšlení; V3 bod 3).
-    - [x] ✅ *(CODE-read 2026-11-02, owner „pokud se nemýlím, testovali jsme je“ — ověřeno: (a) EVAL_LOG „Test 3 — where this person is standing“, (b) `docs/eval/2026-09-20-rejstrik-ven/`, (c) EVAL_LOG „Znění … one detail the sentence does not name“, (d) z Asku pryč v DECISIONS 2026-09-23, v single jen v poli s otázkou (admin). V3 je píše znovu.)* **Místa v promptu k pozornosti (žádný změřený přínos, nebo dvojznačné; owner: *„zjistit další místa, která by si zasloužila
-      pozornost“*):** (a) „The image must connect to where this person is standing right now“ — nikdy netestováno, LAB 2026-10-05 doporučil
-      vyndat (bod 8; podezřelá z přenosu do života ve větě 3) · (b) „Neither confirm nor refute.“ u hledání Confirmation proti otázce ano/ne —
-      co model udělá, když člověk potvrzení výslovně chce · (c) „down to one detail the sentence does not name“ — „the sentence“ je
-      dvojznačné (věta obrazu, nebo věta čtení?) · (d) „through image and symbol“ u otázky — „symbol“ zve k mystice, kterou systém zakazuje
-      („Avoid abstract, mystical-sounding lines“) · (e) délka stojí v promptu dvakrát (uprostřed a na konci) — záměr (připomínka, Opus −8 slov),
-      nechat · (f) štítky pozic „what lives inside“ / „subconscious“ — potenciální vada výš. Každé až s měřením, ne přepisem naslepo.
-    - ✅ *(CODE-tune 2026-10-31, owner „kříž udělej“, DECISIONS 2026-10-31 (6), v5.21)* IS osy Kříže „verdandi/skuld/urd“ → nútíð / framtíð /
-      dulið / fortíð jako EN. Uzávěr EN „complete and whole“ × IS „Vertu hnitmiðaður“ (týž bod kontroly 2026-10-16) zůstává — není to osa.
-    - [ ] **Pro V3 — rozpracováno níž** (owner: *„dobré zkusit pro V3, kterou máme už mírně rozpracovanou. zapsat to. celé to rozpracuj, ať je
-      čeho se chytit, ale řešit to budeme později“*).
-  - **V3 = přestavba promptu s méně zákazy** (owner 2026-10-16: *„měla to být verze s méně zákazy podle definice, jak se tvoří takový
-    charakter. hledali jsme o tom hodně informací a asi je to zase ztracené“*). Dohledáno 2026-10-16 pod jinými názvy: **„LAB přestavby
-    promptu“** — výtah změřeného + 7 závěrů + metodika: `memory/snapshots/2026-10-05-lab-co-uz-vime.md` (owner 2026-10-05 *„to budeme celé
-    předělávat“*; připraveno, nezačato) · **„Prompt × návody výrobců“ 2026-10-04** (Anthropic Opus 5, OpenAI GPT-6): `docs/archive/RUNAR_BACKLOG_odlozene.md`
-    (body 2, 4–8) a `docs/archive/RUNAR_BACKLOG_hotovo.md` (1, 3) · dnešní kontrola: `docs/zdroje/2026-10-16-kontrola-promptu.md` (B6).
-    Jinou rešerši „jak se tvoří charakter“ jsem v konverzacích ani docs nenašel (hledáno: méně zákazů, charakter, persona, přestavba,
-    kladné pokyny, V3) — pokud existovala v Cowork, je ztracená.
-  - **Nápady pro V3 z návodů výrobců (2026-10-16, CODE-read; řeší se později, v labu, ne v produkci).** Každý: co · proč (zdroj) · jak
-    změřit · riziko. Podklad s citacemi a URL: `docs/zdroje/2026-10-16-kontrola-promptu.md` (B6).
-    1. **Role `developer` místo `system` pro sol** (`claude-proxy/index.ts:188`) · OpenAI API reference: pro novější modely „use developer
-       messages“, Model Spec vyhrazuje „System“ pravidlům OpenAI · malý vzorek, totéž čtení s rolí system × developer, porovnat dodržení
-       pravidel ze systému (zakázaná slova, délka) · riziko: jiné chování modelu u celého promptu → jen lab.
-    2. **Vynucený formát výstupu (Structured Outputs)** místo „return ONLY this JSON array“ · OpenAI doporučuje Structured Outputs, gpt-6-sol
-       je podporuje; kořen schématu musí být objekt → obal `{segments:[…]}`, úprava `_parseSegments` a zrcadla `composeReading` v proxy ·
-       napřed změřit, kolik čtení se dnes nerozparsuje (DB / logy) · riziko: změna formátu na dvou místech (§18, smoke ⑦).
-    3. **„Check every sentence before returning“ bez přemýšlení** (`runar-character.js:55`, IS `:87`, `:94`) · sol běží s `reasoning_effort:
-       none`, kontrola nemá kde proběhnout; OpenAI: u minimálního přemýšlení je důležité výslovné plánování · lab: systém bez kontrolního
-       seznamu × s ním, chyby IS nástroji z §2 · riziko: IS seznam možná pomáhá jako připomínka pravidel — měřit, ne hádat.
-    4. **Méně velkých písmen v IS systému** (SKYLDA, HVERJA, ALDREI… proti jednomu v EN) · Anthropic: novější modely „may overtrigger“,
-       radí zmírnit · lab: IS bez zdůraznění × se zdůrazněním · riziko: OpenAI se k tomu nevyjadřuje, efekt na solu neznámý.
-    5. **Konkrétní volby místo obecných štítků povahy** (PERSONALITY/IDENTITY „calm, compassionate“) · OpenAI: obecné štítky jsou dvojznačné,
-       popsat konkrétní volby ve psaní (HOW YOU SPEAK to už dělá) · obsah = owner + Cowork · riziko: hlas Rúnara je kánon (📜).
-    6. **Příprava na gpt-6.1-sol** · stránka gpt-6-sol odkazuje na 6.1 jako novější; 6.1 nemá `none`, jen `low` a výš; 2026-10-05 6.1 `low`
-       čtení zhoršil (DECISIONS 2026-10-05 (3)) · v labu připravit variantu promptu pro `low` dřív, než gpt-6-sol skončí · riziko: přemýšlející
-       model chce méně předepsaný postup (návody 2026-10-04 bod 6).
-    7. **Data odděleně od pokynů** (obraz, podoba oblasti, otázka ve vlastních značkách místo uvnitř vět) · OpenAI/Anthropic: oddělit vstupy
-       od instrukcí; návody 2026-10-04 bod 5 · lab, měřit opisování obrazu · riziko: známé „pokyn ‚použij tenhle text‘ = opisování“.
-    8. **Poměr zákazů a kladných pokynů** (systém ~62 % vět se zákazem) · Anthropic radí říkat, co dělat; OpenAI varuje jen před opakováním ·
-       přepis po blocích s měřením · riziko: zákazy drží kánon (NO COLD READING) — přepsat znění, ne obsah.
-    9. **Výsledek testu „systém × user“** (výš) rozhodne, kam v V3 patří stálá pravidla a kam per-čtení pokyny.
-    10. **Nová volba vedle AREA: „How I feel“** (owner 2026-10-26, hypotéza: *„jako máme AREA, tak by bylo how I feel — pod ním by byli třeba tired, lonely atd. … impuls pro Rúnara tomu přizpůsobit výklad“*; zapsat: *„12. ano“*). Co: člověk vybere, jak se teď cítí, a Rúnar podle toho upraví podání čtení · proč: materiál tazatele projekci poctivě kotví a co člověk sám zadal, smí Rúnar říct (DESIGN „zrcadlo“, „Cold reading“ definice bod 3) · jak: lab, až bude stát stavba v3; měřit, co volba ve čtení změní · rizika: přitakávání (Ask „Do not mirror the seeker“, tip „Does this confirm what I already feel?“ odstraněn DECISIONS 2026-10-06 (13)) · smutek a osamění blízko krize (pravidlo 112 v charakteru) · překryv se SEEKS (co člověk hledá) — rozhodnout, jestli vedle sebe, nebo místo. **Doplněno 2026-11-23** (rozbor GPT a Gemini, vložil owner): otázka „What feels closest to you right now?“ s volbami (Uncertainty · Pressure · Conflict · Loss · Frustration · Hope · Relief · Something is changing · I don’t know) — pocit NEMĚNÍ význam runy, jen vybere, kterou její stránku dostane věta 3 (kostra: `docs/eval/2026-11-23-kostra-cteni/README.md` 8b). Gemini: vyzkoušet zrcadlení (pocit vybere shodnou stránku) proti kontrastu (vybere přehlíženou nebo klidnou stránku), ať Rúnar jen neopakuje, v čem člověk sedí. Owner k rizikům: *„za mě nejde o nic velkého … zbytečně to přeháníš“*. Nezkoušet v téže zkoušce jako data věty 3.
-    11. **Ask: „další významy runy“** (owner 2026-10-30 nad V3 lab krokem 35: *„runa má více významů… možnost se zeptat na další významy runy. tím má prémiový účet větší výhodu než seeker“*). Co: čtení v3 dá jeden pohled na význam runy; v Asku se člověk zeptá na další · proč: v3 čtení popisuje runu samotnou a jeden úhel (`docs/eval/2026-10-23-v3-charakter/krok35-vyznam-do-obrazu.md`) · jak: až bude stát stavba v3; hlídat, ať další význam neopakuje první a stojí v kánonu (`RUNAR_POPISY_RUN.md`) · rizika: přístup podle tieru = `TIERS`/`TIER_LIMITS`, ne natvrdo (§10).
-    12. **Napětí a cesta z významu runy, ne z obrazu** (owner 2026-11-17 nad výkladem Gebo od Gemini podle ownerova zadání: *„toho napětí je tam víc … runar by si měl jedno dvě vylosovat nebo může i vycházet z otázek … cesty. jsou ve skutečnosti jen tři, nebo jich je pro gebo víc?“*; *„zapsal bych to“*). Co: každá runa má víc napětí a víc cest (Gebo: 7 dynamik v `docs/eval/2026-10-23-v3-charakter/krok30-gebo-katalog.md` + tři cesty Gemini: dát bez očekávání · zastavit nerovnou výměnu · dovolit si přijmout); čtení nese jedno napětí a jednu cestu (losem, nebo podle oblasti) a otázku · proč: statické texty Kolekce (`UI_TEXT.coll_rune`) napětí a otázku mají, jen jinak podané; Rúnar dnes cestu nenabízí · jak: data per runa (jako `RUNE_IMAGES`), ověřená proti `RUNAR_POPISY_RUN.md`; lab v3 bez obrazu · rizika: cesta podaná jako rada („můžeš zkusit…“) — pojmenovat, co cesta je a co stojí, ne co má člověk udělat; výmysl mimo kánon (§23).
-    13. **Oblast „Crossroads & Decisions“: Rúnar nabídne rozcestník podle runy** (owner 2026-11-17: *„takže je asi potřeba opravit, jak o tom má runar mluvit“* · *„podle toho, o jakou jde runu, mu snad může runar nabídnout rozcestník … to, že si má vybrat sám, mu říkat nemusíme, stačí, že mu dáme možnosti“*). Dnes: obraz jen dosedne na podobu z `AREA_FACES` (volba ještě otevřená · co by která možnost žádala · čekání před volbou) a `_domainContext` zakazuje říct, kterou cestou půjde, leda v poslední větě jako možnost (`v2/runar-character.js` `_domainContext`). Rozcestí zadal člověk sám → Rúnar ho smí pojmenovat; hádat nesmí, co v něm cítí. Co: u rozcestí runa nabídne dvě nebo tři své cesty (z položky 12), bez doporučení a bez „vyber si sám“ · jak: lab napřed (CODE-read), pak CODE-tune · rizika: rada v přestrojení; 2026-09-23 (12) — popis rozcestí jako místa stavěl do čtení cesty, které v obrazu nebyly (9/12 → 2/12 po opravě), rozcestník musí být z významu runy, ne z krajiny.
-    14. ✅ *(CODE-tune 2026-11-23, DECISIONS 2026-11-23 (2))* **Ask: dva nové tipy k větám 3 a 4 čtení → CODE-tune** (owner 2026-11-18 k návrhu CODE-read: *„3. dej to tam“*; zadání *„v ASK budou 3 nové otázky, pokud tam nějaká z nich už není, která se bude ptát na hlubší výklad vět 2, 3, 4, jelikož věta 1 je čistě obraz. všechno ale zkontroluj“*). Kontrola (CODE-read, `v2/runar-reading.js` výběr tipů, `UI_TEXT.*.ask_h_*`): věta 2 (význam) tip už má — `ask_h_rune` *„What does {rune} mean in this reading?“* a `ask_h_explain`; věta 3 jen obecně (`ask_h_me`, `ask_h_image_area`); věta 4 žádný. Co: (a) *„Tell me more about the two sides.“* — jen když čtení končí dvěma možnostmi; (b) *„Why that question?“* — jen když čtení končí otázkou; Rúnar řekne, odkud otázka v runě vychází, za člověka neodpoví. Kde: tvar konce je v `prompt_draws.ending` (`_endingShape`, `ENDING_OPEN` / `ENDING_HEAVY`) — tip se musí řídit tím, co čtení opravdu má · pozor: nabídka má strop 7 tipů (komentář KUKY 2026-09-25 u osobního slotu), dva nové musí něco vytlačit nebo se vejít · dřív vyřazené a NEvracet: „Why is this showing up now?“, „Does this confirm what I already feel?“ (DECISIONS 2026-10-06 (12), (13)) · IS znění psát islandsky a ověřit nástroji §2 · změřit jako 2026-10-06 (`docs/eval/2026-10-06-ask-otazky`): ozvěna tipu v odpovědi, odmítnutí. Lab, ze kterého to přišlo: `docs/eval/2026-11-09-v2-vyklad-z-v3/gemini-gpt-4vety/README.md`.
-    15. **Obrazy z 2026-11-19 (4) jdou proti ownerovu „chléb ne“ → CODE-read** (nález údržby CODE-tune 2026-11-23; owner téhož dne
-      *„čtení neměň … s code read děláme na čteních“* — CODE-tune jen předává). Owner 2026-09-23 u Jery *„chleba, hlavně jeho pěstování či
-      setí, se mi nelíbí“* a téhož dne nevzato žitné těsto u Ingwaz („zase chléb“, `docs/archive/2026-09-23-brana-s-popisy.md` kolo 4).
-      V produkci od 2026-11-19 přesto Jera *„You take the bread out of the oven at just the right moment…“* a Ingwaz *„The dough rises
-      under the cloth…“* (CODE-tune; `uz_vime` na „chléb“ se nepustil). Připravené náhrady (brána 3 slepí soudci, IS Greynir OK + korpus):
-      Jera *„You take the jam off the stove just as it thickens.“* / *„Þú tekur sultuna af hellunni um leið og hún þykknar.“* 3/3 ·
-      Ingwaz *„You hold a closed seed pod in your palm; everything is already inside it.“* / *„Þú heldur á lokuðu fræhylki í lófanum
-      og það geymir þegar allt.“* 3/3 (též semínko v teplé půdě 3/3; brambora s klíčkem 2/3). Zápis byl v 581a8dd, vrácen c13c60a.
-    16. **Věty bez funkce a definice runy → CODE-read, doklad k pokusu P05** (hlášení cefeec76, owner 2026-11-19 s rozborem od GPT ke
-      čtení e4a5e96b Berkana): věta 2 je slovníková definice, věta 3 ji opakuje parafrází obrazu, „beyond the rim“ přidává věc bez funkce,
-      osobní věta jen přebírá slova oblasti. Návrh GPT: každá věta vlastní funkci, význam nevysvětlovat dvakrát. Rejstřík `docs/kostra/pokusy.json`.
-    17. **Slova obrazu, která model použije, a čtení, ze kterého není jasné, co obraz znázorňuje → CODE-read, k P18** (hlášení 426570dc ke
-      čtení 75b6e569 Eihwaz: obraz „roots in the dark“ — myšleno v zemi; „každé slovo, které je modelu dáno, si musí zasloužit místo …
-      použil ho model správně?“ · hlášení af3970a4 ke čtení 1bee90df Sowilo: obraz v pořádku, čtení hůř říká, co znázorňuje; ve druhém Asku
-      otázka „co se stane, když šlápnu na zmrzlou kaluž“ — od obrazu, který něco znázorňuje, čeká owner lepší odpověď).
-    18. **Runa dne: jedna kratší věta, pět různých obrazů → CODE-read návrh, texty CODE-tune** (hlášení d1dce7ef, owner 2026-11-21 s příklady
-      „Something unexpected may reveal what was never as firmly in place as it seemed.“ · Berkana „Today, pay attention to something small
-      that is quietly beginning to take shape.“ · Ansuz „A few words, spoken or heard, may stay with you longer than you expect.“; zaměření:
-      jeden symbol k zamyšlení místo odpovědi na otázku). K tomu hlášení fa0d9c40: odpověď na častý dotaz „Is the rune of the day accurate?“
-      (reflexe, ne předpověď) — kandidát do nápovědy; zdroj wayoftherunes.com (blog, rune of the day) — vlastními slovy, neopisovat.
-    19. **Motivační obrazy ze života → nápad, napřed promyslet** (hlášení a18699b4, owner 2026-11-21: „když člověk udělá něco navíc, může se
-      mu to vrátit … bude potřeba to napřed probrat a vymyslet, jestli něco podobného už nemáme a kam to umístit“). CODE-read s ownerem.
 Owner 2026-10-12: *„prompt už je prakticky hotovo. takže pozor na to, co tam leží.“* Výzkum a nápady k promptu, obrazům, Asku a Vegvísiru
 (dřív „Reading quality“, nálady, HANDOFF57, audity obrazů, Vegvísir, testy „obrazy se potkávají“ a prompt z „Nálezů z workflow“) leží doslova
 v `docs/archive/RUNAR_BACKLOG_odlozene.md` jako ⏸ — nejsou to úkoly. Vrací se, až se vada objeví v nových čteních a owner na ni upozorní
 (CLAUDE.md §30); `uz_vime.js` je najde.
 
-- ✖ **IS prompty: malé písmeno po dvojtečce před celou větou** (CODE-tune 2026-10-14, nález při kontrole ByT5). Ritreglur
-  § 29.4 chce velké, když za dvojtečkou stojí celá samostatná věta — např. `v2/runar-character.js` landing Norn: *„síðasta setningin
-  tilheyrir Skuld: hún nefnir tvennt…“*. Projít IS řetězce promptu (výčty a fragmenty zůstávají malé), opravit a bumpnout verzi
-  promptu. Nízká priorita: jsou to pokyny modelu, uživatel je nevidí; čtení GPT-6 sol tuhle chybu ve 109 větách nemá (0 ze 3).
-  *(úklid 2026-12-21, CODE-tune: pokyn modelu, uživatel ho nevidí; čtení sol tu chybu nemá (0 ze 109 vět) a příklad z položky („tilheyrir Skuld:“) už v kódu není (grep))*
 - [ ] **Blok korekcí roste do KAŽDÉHO IS promptu** — změřeno 2026-09-23 (`count_tokens`, Opus 4.8): IS 27 řádků
   ⭐ **2026-10-15 pokus „bez korekcí“ (sol, RUNAR_EVAL_LOG 2026-10-15 (1)):** blok ≈ 900 tokenů (~43 % vstupu); bez něj 0 chybných
   tvarů ze seznamu (n = 8); 28 z 29 korekcí je z doby Opusu. Návrh čeká na ownera: zúžit na korekce, které sol dělá.
@@ -362,11 +226,6 @@ hlídal jen V2 cestu.
 - [ ] **Dvě otázky na Cowork k `memory/cowork-handoff-quality-bar.md` (2026-08-18, obsah = jejich lane).** (a) **Bod 12** („shrnutí + změněno: nic") říká totéž co `CLAUDE.md:435` *„Handoff má sekci `ZMĚNĚNO:`, i prázdnou"* — jedna informace na dvou místech (§20); má zůstat v obou, nebo odkázat? (b) **Bod 2** předepisuje ≥20–25 vzorků na tvrzení o vzorci a přiznat malé `n` nahlas; ten standard sám stojí na **dvou** handoffech. Doplnit tu větu o sobě? CODE do obsahu nesahá.
 - [ ] **Config hodnoty opsané do docí** (jména tierů: DESIGN, BACKLOG · 50/75: DESIGN · Yggdrasil timing 4+ míst; PRICING → položka „`RUNAR_PRICING.md` opisuje ceny“) — §20. Nahradit odkazem na config / DECISIONS.
   *(úklid 2026-12-21: platí — jména tierů stojí v `RUNAR_DESIGN.md` 7×; vede CODE-tune)*
-- ✅ **Další §20 duplikáty:** IS pravidla verbatim v DESIGN · element/Shadow v TREE+DESIGN (PRICING → položka „`RUNAR_PRICING.md` opisuje ceny“). Nechat u vlastníka + odkaz.
-  - **Změřeno 2026-08-17** (`node scripts/verify_new_duplicates.js` — od té doby smoke ㉘). Pět tvrzení stojí v kánonu dvakrát; kontrola je vypisuje jako ℹ a neblokuje, aby se nezametla, ale samy nezmizí:
-    `při sporu vyhrává PRODUKCE` CLAUDE.md+working-style · `skuld = záměr` TREE+working-style · `první dva, kdo práh překročil` BACKLOG+TREE · `druhá úplná kopie popisu Rúnara` BACKLOG+memory · `IS (ověřené…)` 2× uvnitř PRIVACY.
-    U každého platí totéž: nechat u vlastníka dle rozcestníku, na druhém místě odkaz.
-  *(úklid 2026-12-21, CODE-tune: hotové — `node scripts/verify_new_duplicates.js` dnes: „žádné tvrzení v kánonu nestojí dvakrát“)*
 
 ### C — profi / SRE mezery (OWNER: vysvětlit podrobně před realizací)
 - [ ] **Runtime testy peníze-kritických edge funkcí** (deno test: deduct až po úspěchu · hranice měsíčního stropu · idempotence · anonymous nedostane placené). Dnes 0 runtime testů, jen 24 statických.
@@ -386,16 +245,9 @@ hlídal jen V2 cestu.
   skriptu projekt probouzí denní úloha runar-schranka (`scripts/ulohy/schranka.md`).
   ✅ *(CODE-tune 2026-12-26, údržba)* `--mesicni` si projekt napřed probudí a počká, až databáze přijme spojení; neprobudí-li se, hlásí
   „test project paused“ a filtr chyb pouští i `FATAL` a `psql: error:`. Běh 2026-12-14 ráno na tom spadl podruhé (odpoledne ručně OK).
-- [x] ✅ *(opraveno 2026-12-27 `scripts/utils/sedmz.js` · ověřeno 2026-12-27 na skutečných archivech i bez konzole)* **Heslo záloh v příkazové řádce** *(CODE-web 2026-11-23)*: `zaloha_db.js`, `zaloha_konverzaci.js` a `obnova_db.js` dávají
-  7z heslo jako argument `-p<heslo>` — vidí ho každý proces téhož uživatele a 2026-11-23 se tak dostalo do přepisu session CODE-web
-  (výpis běžících procesů při kontrole zálohy). Riziko je místní, archivy na Drivu zůstávají šifrované. Oprava jde
-  (zkouška 2026-12-27 s vymyšleným heslem): 7z ho vezme ze vstupu, `a … -p` čeká heslo 2×, `t` a `x` bez `-p` 1×; staré archivy se tak
-  otevřou také, špatné heslo selže. Kontroly procesů vypisovat bez CommandLine. Heslo se nemění (owner, W-20, DECISIONS 2026-12-27 (13)).
 - [ ] **`deno.lock` + Dependabot pro edge funkce** — přesné verze importů už hlídá smoke (`verify_edge_imports.js`, 2026-10-11);
   chybí zámek závislostí a automatické upozornění na nové verze.
   *(úklid 2026-12-21: platí, s přechodem na soukromé repo (T-6); vede CODE-tune)*
-- ✅ **Proxy Fáze 2 — zbývající díry z auditu 2026-08-02** *(úklid 2026-10-31, owner „12. ano“, CODE-tune: #3 a #4 → F3 v „Plán infrastruktury“; #6 a #7 zastaralé, `tree-update` smazán v 4e732aa)* (visitor už zavřen; tyhle jsou pro PŘIHLÁŠENÉ): **#2b** hlas na zaplacené čtení — ✅ *(CODE-tune 2026-10-11, DECISIONS 2026-10-11 (61): očištěný návrat — hlas k `reading_id` / podpisu neuloženého čtení, všechny cesty zmapované a proklikané v prohlížeči, smoke ㊸ ㊹)* ⚠️ POKUS 2026-08-03 **VRÁCEN** (voice gate rozbil hlas u tree/life-rune čtení — ta nenastavují `_lastReadingId`; proxy zpět na Fázi 1, klient zpět na `{text,lang}`). `readings`→SELECT-only ZŮSTALO (samostatný reálný fix). Znovu JEN po zmapování VŠECH voice cest (reader · tree/life-rune · someone) + reálném E2E testu na živém toku · **#3** `mode=life_rune` gate čte sloupec, který server nikdy nezapíše → replay = free Opus; zrcadlit founding CAS · **#4** ⚠️ POKUS 2026-08-03 (server oceňuje podle slugu) **VRÁCEN** — cena/metering NEJDE postavit na klientem deklarovaných metadatech (`spread_cost`/slug), dokud prompt staví KLIENT a server ho nekontroluje (server nezná pravý spread). Spoof se jen přesunul číslo→slug + přidal regresi (nový RS s `free_balance` → 402 na spread). Skutečný fix = server staví prompt ze strukturovaných vstupů (runy+typ) nebo metering na server-vlastněném signálu → architektonické, owner (§21). Report: `tasks/wqxu3uuar.output` · **#6/#7** `tree-update` věří `credits_used` + `short_text/deep_text` od klienta (neměřené Haiku) → odvodit ze saved readings row.
-  *(úklid 2026-12-21, CODE-tune: nic nezbývá — #2b hotové 2026-10-11, #3 a #4 jsou krok F3 v „Plán infrastruktury“, #6 a #7 zastaralé (úklid 2026-10-31))*
 - [ ] **#2b navazující flagy** (2026-08-03): ✅ *(první flag — čtení pro někoho jiného bez hlasu — vyřešen 2026-10-11 podpisem z claude-proxy, DECISIONS 2026-10-11 (61))* „someone" čtení se neukládá → nemá `reading_id` → hlas zablokován (rozhodnout: přijmout, nebo claude-proxy vytvoří voice-gate řádek) · premium „question gate" (THE SITUATION) je jen KLIENTSKY — server otázku od nižšího tieru neodmítne (ne money-díra, jen produktová brána) · až bude tester tier: voice gate musí navíc kontrolovat `is_tester`+redeem (dnes hlas na každé zaplacené čtení = OK pro současné tiery).
   *(úklid 2026-12-21: platí — otázková brána jen v klientu, hlas u budoucího tieru testera; vede CODE-tune)*
 - [ ] **Proxy defense-in-depth** (audit 2026-08-02, ne urgentní): bound fail-open větve (měsíční strop u `countsAsCast`, precheck rituálu u `isRitual`) · legitAsk concurrency race (1 extra free ask) · ~~ověřit tělo `check_rate_limit` RPC (audit nečetl)~~ ✅ ověřeno 2026-10-09 (kontrola architektury, živá definice): pevné okno,
@@ -416,17 +268,8 @@ atomický upsert, úklid starších než hodina; stejně tak `use_credit` (atomi
       ➕ **2026-10-12:** owner „udělej ten posudek“ → technická kontrola GDPR hotová (`docs/archive/2026-10-12-gdpr-kontrola.md`, není to právní posudek);
       úkoly z ní v sekci „Soukromí — kontrola GDPR 2026-10-12“. Právník zůstává volitelný — podklad pro něj je ta kontrola.
       ⚠️ **Na seznam k posouzeni patri i `credit_ledger`:** radky prezivaji smazani uctu. Muj zaver „je to v poradku, protoze klic je znicen" je TECHNICKY ROZBOR (delete-account nuluje `gift_codes.used_by` a kaskadou maze `user_profiles` i `readings`, takze UUID uz nejde spojit s osobou), NE pravni posudek.
-- ✖ **Shopify webhook + checkout** — owner: webhook v Shopify admin + secret + mapa produkt→tier. ➕ *Owner 2026-10-12: „dodělame. potřebuju to pak mít všechno souhrnně“* → až přijde na řadu, připravit ownerovi JEDEN souhrnný postup (všechny kroky v jeho účtech v pořadí), ne po kouskách. CODE: edge fce (HMAC verify → `user_profiles.tier`) + odpojit „coming soon" stuby (`runar-auth.js:317-323`, `runar-app.js:1207-1208`, `runar-help.html:180`). Platby na webu (EEA/DMA).
-      ⚠️ **SPOUSTEC pro GDPR prezkum:** objednavka nese e-mail I `user_id`, cimz OBNOVI mapovani UUID -> osoba. Zaver „radky v `credit_ledger` smi prezit smazani uctu" (RUNAR_PRIVACY.md, 2026-07-19) stoji prave na tom, ze po smazani uctu zadne mapovani nezbyde. Az bude Shopify, musi se ten zaver prezkoumat ZNOVU.
-  *(úklid 2026-12-21, CODE-tune: platby půjdou přes Rapyd, ne Shopify (DECISIONS 2026-12-20 (7)); spouštěč GDPR přezkumu (objednávka nese e-mail i `user_id`) platí i pro Rapyd — přenesený k bodu „Platby“ v oddílu, co musí být hotové před prvním cizím přihlášením)*
 
 ### 🟠 CODE — odblokované, v pořadí
-- ✖ **Obohatit řádek: pořadí tažených run + char_count** — ALTER už NEPOTŘEBUJE (2026-08-10). Řádek `readings` má sloupec `prompt_draws jsonb`, do kterého se dá přidat cokoli bez migrace; dnes v něm jede úhel, obraz, klíčová slova, tvar konce a umístění jména. Pořadí run je navíc jediné, co ještě chybí — model může sloty přeskládat, takže se musí ukládat strukturovaně.
-  *(vede CODE-read — přiřazeno při úklidu BACKLOGu 21. 12., platnost posoudí CODE-read)*
-  *(2026-12-21, CODE-read: zavřeno — obojí už v řádku je: u výkladu `short_text` = `rune_display`, runy v pořadí míst (`v2/runar-reading.js` `_journalS`, `claude-proxy` ř. 395), a `deep_text` = celé čtení, takže počet znaků je jeho délka; druhá kopie by porušila §20. Strukturované pořadí jako pole přijde, až ho budou potřebovat výklady V4.)*
-- ✖ **Readings viewer: flag/annotate** — prohlížeč čtení ve shrine je hotový (`runar-readings-admin.js`, edge fn `list-readings`);
-  chybí jen označit / okomentovat čtení — potřebuje review tabulku (owner ALTER). *(Úklid 2026-10-24: „prázdný stub“ už neplatilo.)*
-  *(úklid 2026-12-21, CODE-tune: nahrazeno — čtení se označuje hlášením z appky (reportér nese id čtení, ✦ Keep this) a čte se `node scripts/nacti_cteni.js`; review tabulka netřeba)*
 
 ### 🟡 OWNER rozhodnutí
 - [ ] **Návrat stromu do appky** — od 2026-12-26 ho nevidí nikdo (`treeVisibleFor()` v `runar-tree.js`, DECISIONS 2026-12-26 (1)); kód zůstává, čeká na ownera.
@@ -440,11 +283,7 @@ atomický upsert, úklid starších než hodina; stejně tak `use_credit` (atomi
   obsah). (b) ✅ Ukládání vybraných čtení/vět pro vizuály — HOTOVO 2026-09-30: „✦ Keep this“ v reportéru (text + id čtení),
   DECISIONS 2026-09-30 (4); výpis = SQL v hlavičce `sql/2026-09-30_bug_reports_keep_a_limity.sql`.
   *(úklid 2026-12-21 (provoz webu): (a) zbývá SEO a AI vyhledávání, z velké části ho nesou stránky run (položka „Veřejné stránky run“); vede CODE-web)*
-- ✅ Eval pipeline: pseudonymizace (opt-out exkluze HOTOVÁ).
-  *(úklid 2026-12-21, CODE-tune: hotové — `scripts/utils/export_readings.js` exportuje místo user_id jen pseudonym md5 (ř. 8 a 74))*
 - [~] **Segmentace Faze B — zbytek** — B1 (tap -> segment zezlatne) HOTOVO a v produkci. B2 (deeper_meaning) ZRUSENO ownerem 2026-07-10. NEHOTOVO a nikde jinde nedrzene: „tap odhali VYZNAM POZICE" (popup dnes ukazuje jen jmeno runy + keywords, zadny nazev pozice ze SPREAD_CONFIG) a „geometrie per spread". Zadne datovane rozhodnuti to nerusi -> nemazat bez rozhodnuti ownera.
-- ✖ sigil cut-out export · smoke shorthand-check (chybí blocklist). *(2026-10-12: A/B/C a Fáze 4 z téhož řádku jsou v archivu odložených — prompt hotový.)*
-  *(úklid 2026-12-21, CODE-tune: sigil patří k Vegvísíru, který je odložený (`RUNAR_VEGVISIR.md`); shorthand-check k §16 je návrh z 2026-07-04, který od té doby nikdo nepotřeboval)*
 Runa — klíče; inline větev _spreadBlock odstraněna, golden = jen 4 kříž buildery). Původně: (`label: Runa\nklíčová slova` vs `label\nRuna — klíčová slova`). Vzniklo při unifikaci builderu (`70cc33c`), nikde není zdůvodněno. Dedup na `_spreadBlock` (character.js) rozdíl DRŽÍ přes parametr `inlineLabel`, aby refaktor nezměnil prompt (§18.3). Sjednotit = změna promptu → vlastní tag + eval, ne tichý tune.
 - [~] **IS tvary, které dozrají samy (KUKY 2026-08-09: „netlačit na sílu") — `hlénu`→`hléinu`** — nalezeno v IS dávce 2026-08-09 (`Hvað í þér heldur enn fast í hlénu?`). Slovník uvádí vlastní kolokaci `í hléinu` (hlé = hk), takže `hlénu` je skutečná chyba, ne false-pos. Nevkládat teď: obojí se potvrdí (nebo vyvrátí) samo, až na tvar narazíme v dalším čtení. Sbírat, ne honit.
 - [~] **IS: `kvíslir` → pravděpodobně `kvíslar`** (tentýž režim — potvrdit, až se objeví znovu) (`jökuláin greinist í kvíslir yfir sandinn`, reálné čtení). `kvísl` je kvk (ověřeno), ale **množné číslo žádný náš nástroj nepotvrdí** — slovník má jen hesla, GreynirCorrect u IS dělá falešné poplachy. Nevymýšlet; potvrdit u Coworku/rodilého mluvčího, pak teprve korekce.
@@ -525,8 +364,7 @@ Do 2026-10-15 tu stály podklady z 2026-10-10 a Cloudflare Pages jen „z obecn�
    ceník docs.hetzner.com 2026-10-10 CX23 5,49 €, CX33 8,49 € měsíčně; 2026-10-15 na hetzner.com obojí „currently unavailable“.
    Znamená postavit znovu backend (přihlášení Google + kód + hook uzavřeného testu, RLS, 10 edge funkcí, úložiště) nebo vlastní Supabase
    v Dockeru, a provoz (OS, TLS, zálohy, DDoS) na nás; úspora proti Supabase Pro ~15 € měsíčně — pro desítky uživatelů nepoměr (úsudek).
-8. ⚠️ **Supabase ruší staré klíče `anon` a `service_role` do konce roku 2026** (docs „API keys“, ověřeno přímo) → přechod na
-   `sb_publishable_` / `sb_secret_` (appka, edge funkce, skripty; edge funkce pak autorizují klíč v kódu, ne `verify_jwt`).
+8. ✅ Staré klíče Supabase (`anon`, `service_role`, konec 2026) už nic nepoužívá: vypnuté 2026-11-23 (DECISIONS 2026-11-23 (1)), ověřeno v appce, na webu, na serveru i ve skriptech 2026-12-31.
 
 9. **Víc postav (charakterů):** jakmile se prompt skládá na serveru, postava může být data v DB (tabulka `runar_character` existuje,
    je prázdná) — nová postava bez nového kódu appky. Na hostingu nezávisí.
@@ -670,8 +508,6 @@ na Cloudflare a placenou Supabase:
   *(úklid 2026-12-21: platí, s přechodem na Cloudflare (T-6); vede CODE-tune)*
 - [ ] **Placená Supabase = černá díra se projeví fakturou, ne výpadkem** → při přechodu nastavit strop útraty a upozornění na rozpočet (owner v konzoli).
   *(úklid 2026-12-21: platí, při přechodu na placený plán; vede CODE-tune)*
-- [x] ✅ **Limit 500 sestavení Cloudflare Pages** *(opraveno 2026-12-23 · ověřeno 2026-12-23)*: netýká se nás, Pages nepoužíváme (DECISIONS 2026-12-22 (1))
-  a sestavuje GitHub Actions, jen při změně appky (DECISIONS 2026-12-23 (1)).
 - [ ] **Registr kvót — POSTAVENO 2026-10-22 kromě Brevo** (`KVOTY` v `_shared/ops_souhrn.ts`: databáze a soubory Supabase z `public.ops_kvoty()`,
   `sql/2026-10-22_kvoty.sql` — pouští owner; pondělní připomínka egressu; odpočet starých klíčů Supabase `KLICE_SUPABASE`, po kroku 9 `vymeneno: true`).
   **Zbývá:** Brevo `GET /v3/account` — pole ověřit naživo, pak řádek do `KVOTY`. Původní zadání:
@@ -918,9 +754,6 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
    u Rune Seekera: funkce vidět celá, zamčená, pod ní řádek „opens with {tier}“) + výzva k registraci.
 
 ## Web therunekeeper.com (CODE-web, od 2026-10-12)
-- [x] ✅ *(opraveno 2026-12-26 35efe94, web e5d565f · ověřeno 2026-12-26 naživo)* **Nová podoba appky naráz: písmo, „Aa“, pohyb do stran, runa dne bez tlačítka po vytažení, strom pryč (hlášení 68d0ea5b, 2026-12-26).**
-  Schváleno (DECISIONS 2026-12-26 (1) a (2)), staví CODE-tune podle `docs/nahledy/2026-12-26-pohyb-do-stran/README.md`; hned po ní web (CODE-web).
-  *(appka i s deníkem: opraveno 2026-12-26 35efe94 · ověřeno 2026-12-26: živá v995, 71 z 71 souborů shodných, otevřená v prohlížeči; web: opraveno i ověřeno 2026-12-26, EN i IS na 360 a 1280 px)*
 - [ ] **Stránka „The journey with Rúnar“ + nákup na webu (owner 2026-10-19, DECISIONS 2026-10-19 (7)):** všechny účty s cenami
   (měsíčně / ročně) a Rúnakort na therunekeeper.com; nákup (Rapyd / Shopify) jen tady, appka sem z prohlížeče odkazuje, z Google Play ne.
   Po zaplacení zpět do appky se stejným účtem (e-mail). Ceny ze stejného zdroje jako okno v appce (config), ne opsané.
@@ -1082,16 +915,9 @@ Od v4.35 se **délka nelosuje** — `LENGTH_BUDGETS` má jednu položku (4 věty
 - [ ] Ownerova diskuse D–H (uvítání Visitora v menu, statický „Rúnar's welcome“, vysvětlení v Journalu, blok jako „How a reading works“,
   jeden text o tom, co je zdarma) — owner: „ještě to doplníme“; nestavět.
   *(úklid 2026-12-21: čeká na ownera, nestavět; vede CODE-tune)*
-### Délka živých doců (smoke ㉝, obnoveno potřetí 2026-10-20, CODE-tune)
-- [ ] Odklady délky v `scripts/verify_doc_length.js` pro `RUNAR_BACKLOG.md`, `RUNAR_DESIGN.md`, `RUNAR_EVAL_LOG.md`,
-  `RUNAR_PRICING.md` a `memory/working-style.md` (délky dnes: `node scripts/verify_doc_length.js`) vypršely 2026-10-20 a zastavily push všem; obnoveny potřetí
-  (2026-09-20, 09-21, 10-20). Zkrátit: BACKLOG — odsunout hotové (`[x]`) do `docs/archive/RUNAR_BACKLOG_hotovo.md` (CODE-tune / CODE-read);
-  EVAL_LOG — starší baseline do archivu (CODE-read); DESIGN a PRICING — rozdělení je obsahové rozhodnutí ownera; working-style — část do
-  samostatných memory souborů. Další obnova bez zkrácení ne.
-  *(CODE-tune 2026-11-19)* Odklad BACKLOGu vypršel podruhé a zastavil push; `backlog_uklid.py` přesunul 48 hotových a zamítnutých
-  položek (1 341 → 1 143 ř.), odklad obnoven 2026-11-19 se zkrácením. Týž den zkráceny i ostatní (DECISIONS 2026-11-19 (3)): DESIGN
-  1 012 → 902 (Vegvísir do `RUNAR_VEGVISIR.md`), PRICING 575 → 458 (`RUNAR_PRODUKTY.md`), EVAL_LOG 6 584 → 1 283 (archiv 08-18→09-30),
-  working-style 364 → 247. Další odklad zase jen se zkrácením (`node scripts/verify_doc_length.js`).
+### Délka živých doců (smoke ㉝, CODE-tune)
+- [ ] Dlouhé docy (`RUNAR_BACKLOG.md`, `RUNAR_PRICING.md`, `RUNAR_EVAL_LOG.md`) mají odklad na 30 dní, důvody a historii drží `VYJIMKY` v `scripts/verify_doc_length.js`.
+  Obnova jen se zkrácením; 12 dní předem varuje kontrola i týdenní úklid. Naposledy 2026-12-31 (DECISIONS 2026-12-31 (8)).
 
 ### Hlášení z appky 2026-10-19 / 20 (načtena 2026-10-20, CODE-tune; hotové: df67acda, 62283c8c — a56aa46)
 - [ ] **Jednotný vzhled — co ㊋ zatím nehlídá (zbytek po kroku 3, DECISIONS 2026-10-20 (3)):** (a) ~20 velikostí kurzívy textu karet
@@ -1163,9 +989,6 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] **Před spuštěním projít, že všechno sedí (owner 2026-10-28: „bude se to muset projít, že všechno sedí před spuštěním!“):** zásady, nápověda,
   texty a jazyky (EN i IS), menu, okna — celá appka očima uživatele na telefonu i počítači; nález = oprava nebo položka sem.
   *(úklid 2026-12-21: platí, spouštěč = spuštění; vede CODE-tune)*
-- ✅ **Animace symbolů (owner 2026-10-28):** *„budeme hledat animace pro skoro všechny naše symboly“* — tužka u jména v liště hotová (DECISIONS 2026-10-28 (2)); nota u hlasu rituálu
-  hotová (DECISIONS 2026-10-28 (3)). Ikony menu zatím bez animace — owner 2026-10-28: *„jen tužka a nota“*.
-  *(úklid 2026-12-21, CODE-tune: hotové, co owner chtěl — tužka a nota (owner 2026-10-28 „jen tužka a nota“); další animace jen na nový pokyn)*
 - [ ] **Menu — co přibude, až bude co ukázat (b026bd00, návrh 2026-10-28 schválen):** podmínky užití · o Rúnarovi / o nás · sdílet a pozvat
   přítele · v Google Play ohodnotit appku · verze appky drobně dole · upozornění. Dnes pro ně chybí obsah.
   *(úklid 2026-12-21: platí — podmínky užití přijdou s platbami; vede CODE-tune)*
@@ -1198,37 +1021,20 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   *(vede CODE-v4, prověřeno 2026-12-21: platí; patří ke kartě návratu `kostra-v4/navrat.md` (deník), spouštěč = V4 do produkce; samo pole v appce pak udělá CODE-tune)*
 
 ### Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-25, CODE-tune; hotové: 77788a21)
-- [x] ✅ *(opraveno 2026-12-25 · ověřeno 2026-12-25, `verify_prihlaseni_drzi.js` A–K a nahrávky)* **b4e7e933 — start appky postupně, jako by mluvil Rúnar** (DECISIONS 2026-12-25 (4)).
 - [ ] **1de2683d — islandská vazba ve čtení (v974):** „þess að sjást enn?“ → „þess að það sjáist enn?“; věta od modelu, sledovat, jestli se vrací.
 - [ ] **322156bc, 1e9ecdd1 — Kenaz (v974), Pro CODE-v4:** dráždění, které se neřeší, narůstá; konvice jako symbol naléhavosti a směr pro 4. větu (rozhodnout se ve chvíli naléhavosti není samozřejmé). Jeho slova v bug_reports.
 
 ### Hlášení z appky 2026-12-12 / 17 (načtena 2026-12-17, CODE-read V4; hotové: a90168bb)
-- [x] ✅ *(opraveno 2026-12-17 54f8ddf — e-mail a čas žádosti v zařízení na dobu platnosti kódu, po načtení okno u políčka, políčko i při čekání, „kód vypršel“ z času, věta o spamu EN + IS · ověřeno 2026-12-17: prohlížeč lokálně s podvrženým odesláním (nové načtení → políčko s fokusem, špatný / prošlý kód, zpět, prošlý po startu) a `verify_prihlaseni_kodem.js` 9 stavů)* **Přihlášení kódem: tester se nedostal dovnitř** (8a780beb, 2026-12-17 12:56). Ověřeno v DB: účet ze seznamu testerů si v 12:48:23 vyžádal kód, kód zůstal
-  nepoužitý a žádné přihlášení nevzniklo. Poslední úspěšné přihlášení kódem kohokoli je z týdne 2026-11-09, takže nic novějšího nedokládá, že cesta
-  funguje. Owner 2026-12-17: e-mail dostala, ale kód neměla kam vložit.
-  **Příčina zopakovaná na živé stránce** (odeslání jen napodobené): po žádosti o kód a novém načtení stránky se okno samo neotevře a po otevření
-  nabízí jen e-mail; adresa čekajícího kódu žije jen v paměti (`_authCodeEmail`, `v2/runar-auth.js`). Zavření a otevření okna bez načtení políčko nechá.
-  Druhá past (z kódu): nová žádost do minuty skončí hláškou `auth_code_wait` a políčko se taky neukáže. **Oprava:** adresu a čas žádosti uložit
-  v zařízení na dobu platnosti kódu, po načtení otevřít okno rovnou u políčka, totéž při `auth_code_wait`; po přihlášení nebo „Use a different email“
-  smazat. K tomu věta o spamu (`auth_code_sent`) a vlastní hláška pro prošlý kód (`auth_code_bad`). CODE-tune.
 - [ ] **Runa dne: konec dnešního textu × V4 ze sféry** (11237845, vzor *„On a day like this, the space between hearing something and deciding what it
   means is worth your attention.“*, Ansuz varianta 3). Rozpor: karta `runa-dne.md` zakazuje „today, notice…“, owner chválí větu s rámem dne. Návrh čeká na
   ownera: táž věta vzniká z napětí sféry, rám dne smí, pokyn ne; runy bez schválených sfér dostanou větu o runě samé. Rúnar V4.
   *(vede CODE-v4, prověřeno 2026-12-21: platí; spouštěč = karta runy dne znovu MOVING)*
-- [x] ✅ *(opraveno 2026-12-19 5260af7 · ověřeno 2026-12-19: `verify_casy_hlasu.js` na skutečné odpovědi ElevenLabs EN+IS a živá stránka v966 s tichou
-  nahrávkou — elevenlabs-proxy v54 volá /with-timestamps a vrací začátky slov čtení, appka podle nich zlatí čtenou část, nesoulad nebo starý hlas → odhad)* **Výklad: časy hlasu místo odhadu** (7a9be37d), owner „ano, zapni ukládání časů“ (DECISIONS 2026-12-19 (3)). Zbývá: sloupec
-  `voice_tickets.casy` (`sql/2026-12-19_casy_hlasu.sql`), bez něj opakované přehrání uloženého hlasu odhaduje. CODE-tune.
 - [ ] **V4: výklad při hlasu ve variantě C** (owner 2026-12-19 *„C v zaloze, je mozne ze ho pouzijeme pro V4“*): jen čtená runa, velká, s místem a jen
   svým textem. Náhled `docs/nahledy/2026-12-17-vyklad-hlas-tvar.html`. Rozhodne se při stavbě výkladů V4. Runar-read.
 - [ ] **„Art of communication“: pracovní věc, ne obsah runy** (f18617ba; owner 2026-12-18 *„je interni vec, pracovni“*, H189). Cesta myšlenky: co bylo míněno →
   jak to bylo dáno do slov → jak to posluchač přečetl → co si z toho v hlavě udělal. Zařazení k Ansuz byla domněnka (v hlášení Ansuz není). Čeká na ownerovo potvrzení výkladu. Rúnar V4.
 
 ### Hlášení z appky 2026-12-11 (načtena 2026-12-11, CODE-read)
-- ✖ **Konvice: druhá věta o jedné věci naráz nesedí** (188461b1 owner *„proč být takhle konkrétní. Někdo jich může dělat víc zaráz, proč prostě neříká, co je podstatné“*; čtení cb343ebb, totéž b25dbbbf). Session Rúnar V4.
-  *(prověřeno 2026-12-21, CODE-v4: překonáno — 2026-12-11 owner k větě 2 konvice „super“ (záznam Kenazu #109, V29) a celé čtení na konvici je schválený vzor první vlny (H218, #165))*
-  *(oprava 2026-12-22, CODE-v4: zavřeno předčasně — zdroj „Attention reaches one thing at a time“ v appce zůstal a věta se vrátila; pryč až ve v5.58, H224)*
-- ✖ **Písek v botě neodpovídá tomu, co owner řešil s Gemini** (9151a615 owner *„najít přesně moji konverzaci s Gemini na tento obraz a předložit mi ji, projedeme ji znovu celou“*; čtení 5ada5951). Session Rúnar V4.
-  *(prověřeno 2026-12-21, CODE-v4: překonáno — obraz písku owner prošel znovu v dávce A/B (H205) a schválil nové znění a pokračování I (H213, H217, záznam #166, #175); všechny jeho konverzace s Gemini má rejstřík `docs/eval/2026-11-26-v4-sfery/konzultace/gemini-rejstrik.md`)*
 - ✖ **Ranní upozornění nepřišlo, po admin testu ano** (45318a78, b3f922c0, 2026-12-08): sloučeno s 5b0c7375 níž. CODE-tune.
 
 ### Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 2026-12-08, CODE-read)
@@ -1244,8 +1050,6 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   některá session dokument o V4 mimo karty, nebo zapomněla stav V POHYBU? (`node scripts/verify_kostra_v4.js --cidlo`, git log). CODE-tune.
 - [ ] **Hodnocení obrazu přímo v hlášení** (2677104d owner *„pořád nevidím, kde je hodnocení obrazu. potřebuju je mít třeba tady v reportech, kde kliknu“*). Známka má jít k obrazu do dat (kostra V4 H39), ne jen do textu hlášení.
   *(vede CODE-v4, prověřeno 2026-12-21: platí napůl — známka obrazu už je v datech (heslo runy, sloupec stavu u každého obrazu, záznam pokusů); chybí ji ukázat v hlášení, kde owner klikne → to je reporter, CODE-tune, až V4 půjde do produkce)*
-- ✖ **Kovadlina s otevřeným začátkem** (Gemini výměna 103; obraz owner chválil v 2677104d): jednou se tvar povede, jindy se buší do studeného. Napsat podle návodu tak, aby žádná cesta netrestala.
-  *(úklid 2026-12-21, CODE-tune: obrazy kovadliny z Kenazu owner vyřadil (V-5, H209; DECISIONS 2026-12-20 (11), prompt v5.54))*
 - [ ] **Hrnek: prasklina nic neříká** (ce7f1a88). Obraz nemá podtext; owner popsal tři pokračování (používat opatrně · dát na poličku · praskne úplně) a chce, aby hrnek byl oblíbený. Podklad pro S1 s otevřeným začátkem (kostra V4 H100).
   *(vede CODE-v4, prověřeno 2026-12-21: platí — K21 v appce pořád „Under the lamp, a hairline crack shows in the cup.“, bez oblíbeného hrnku a pokračování; přijde na řadu se Zrcadlem sféry 1, což je další krok Kenazu podle stavu run)*
 
@@ -1262,13 +1066,10 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [ ] *(kontrola 2026-12-06: ranní běh 09:00:11 UTC na ownerův Android odešel, FCM přijal (last_sent v DB), na telefonu se neukázal ani po otevření appky; admin test se zamčeným telefonem došel se zpožděním několika minut → doručení drží Android (úspora baterie u Chrome), server má Urgency high, víc se na serveru udělat nedá. Další krok na telefonu: Chrome → Baterie → Bez omezení. iPhone (Sigrún) dostal upozornění 2026-12-06.)* - [ ] *(kontrola 2026-12-05: owner „nepřišlo“ — týkalo se ranního běhu 09:00 UTC, ještě před nasazením opravy; první běh s high zítra. iPhone z plochy zapnut 2026-12-05, DECISIONS 2026-12-05 (15), zkouší Sigrún)* - [ ] *(opraveno 2026-12-05 d598824 — rune-day-push posílá Urgency high místo normal (normal Android ve spánku drží, dokud appka nebo Chrome neběží) · ověření: další ranní upozornění na ownerově Androidu se zavřenou appkou; iPhone dál čeká)* **5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí:** owner se ptá, jaké jsou další možnosti, aby chodilo vždy. → CODE-tune (push v PWA).
 - [ ] **fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“:** čeká na ownera, jestli text vypustit.
   *(úklid 2026-12-21: čeká na ownera; s runou dne V4 se dnešní texty přesunou k runě (položka „Statický text o runě…“); vede CODE-tune)*
-- ✖ **8a22120d, 4c83224d, e1d7fd32 — detail navíc a úhel × obraz:** vady VD23 a VD24 v kostře (příčina u VD23 doložena složeným zadáním:
-  pokyn obrazu „down to one detail the sentence does not name“); úhly podle obrazu a skupin run → pokus P21 a lab V4.
-  *(prověřeno 2026-12-21, CODE-v4: u obrazů se sférou (Kenaz V4) je doplněk „one detail“ vypnutý (`v2/runar-character.js` ř. 918); u ostatních run se v2 neopravuje, nahradí ji V4; úhly × obraz žijí jako pokus P21 v `docs/kostra/pokusy.json`)*
 
 ### Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tune)
 - [ ] **Limit 15 hlasů testera jde souběhem překročit:** počet se čte a zapisuje zvlášť, dvě klepnutí naráz projdou obě. Brzda kreditů platí dál, škoda je hlas nebo dva.
 - [ ] **Hlášení z appky smí vložit i nepřihlášený** (politika `bug_reports_insert`): jen zápis, nic se nepřečte. Zpřísnit spolu s další změnou databáze.
-- [ ] **Kde se díry ještě nehledaly** (2026-12-31): Firefox, Safari a prohlížeč Samsungu (stroj zkouší jen Chrome) · skutečné ovládání se čtečkou v telefonu (jména prvků a klávesnice změřené, bez vady). Dvě zařízení: DECISIONS 2026-12-31 (6); dlouhý deník: 2026-12-29.
+- [ ] **Kde se díry ještě nehledaly** (2026-12-31): Firefox, Safari a prohlížeč Samsungu naživo (stroj zkouší jen Chrome; kód prošlý a appka vyzkoušená bez funkcí, které jim chybějí, 2026-12-31 bez vady; T-59) · skutečné ovládání se čtečkou v telefonu (jména prvků a klávesnice změřené, bez vady). Dvě zařízení: DECISIONS 2026-12-31 (6); dlouhý deník: 2026-12-29.
 - [ ] **PAYBACK po převodu repa na soukromé:** ceník se čte z veřejné adresy repa; tehdy dát funkci přístup nebo ceník uložit do databáze.
 - [x] ✅ **Neuložená poznámka v deníku** přežije obnovení stránky i novou verzi appky; na telefonu nezkoušeno. *(opraveno 2026-12-30 DECISIONS (10) · ověřeno 2026-12-30 verify_neztratit.js M)*

@@ -46,7 +46,10 @@ serve(async (req) => {
 
   // Začátek aktuálního období EL = reset o měsíc zpět (EL nuluje čítač měsíčně). Bez data resetu posledních 30 dní.
   const since = nextReset ? new Date(nextReset) : new Date(Date.now() - 30 * 24 * 3600 * 1000);
-  if (nextReset) since.setUTCMonth(since.getUTCMonth() - 1);
+  if (nextReset) {   // 31. 3. minus měsíc je v JS 3. 3.: poslední den kratšího měsíce (2026-12-31)
+    since.setUTCMonth(since.getUTCMonth() - 1);
+    if (since.getUTCDate() !== nextReset.getUTCDate()) since.setUTCDate(0);
+  }
 
   // Kredity (2026-10-11, DECISIONS (43), (48)): počítadlo EL je v KREDITECH. Rozpad limitu na tarif / převod / dobití a hladina brzdy
   // (brzdaHlasu v _shared/voice_usage.ts: limit − dobití). Owner: „potřebuju to hlídat!“

@@ -21,9 +21,14 @@ M.random = () => 0.5;
 
 // 2026-12-08: sváteční obrazy (IMG_SVATKY) letos už „padly“ — jinak by vzorky od 17. do 31. 12. vyšly jinak než po zbytek roku a smoke by zastavil
 // push všem (ověřeno podstrčeným datem 18. a 24. 12.). Svátky samy hlídá verify_image_pin.js oddíl 8.
-const bag = { seasonlast_svatek_jol: String(new Date().getFullYear()), seasonlast_svatek_solstice: String(new Date().getFullYear()) };
+// 2026-12-31: datum je pevné. Obrazy se vybírají podle ročního období (_seasonBucket), takže vzorky uložené v prosinci by se 1. 3. rozešly
+// v 19 ze 40 a smoke by zastavil push všem (ověřeno podstrčeným datem). GOLDEN_DATUM = jiné období, používá ho verify_prompt_skladani.js.
+const TED = Date.parse(process.env.GOLDEN_DATUM || '2026-12-30T12:00:00Z');
+class PevneDatum extends Date { constructor(...a) { if (a.length) super(...a); else super(TED); } static now() { return TED; } }
+const ROK = String(new PevneDatum().getFullYear());
+const bag = { seasonlast_svatek_jol: ROK, seasonlast_svatek_solstice: ROK };
 const sandbox = {
-  Math: M, JSON: JSON, Date: Date, console: console,
+  Math: M, JSON: JSON, Date: PevneDatum, console: console,
   setTimeout: () => 0, clearTimeout: () => {},
   localStorage: {
     getItem: (k) => (k in bag ? bag[k] : null),

@@ -1,6 +1,6 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-31 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-58
+**Poslední číslo otázky:** T-59
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
@@ -27,6 +27,7 @@
 - **T-44** (2026-12-29) Má odhlášení platit jen na zařízení, kde člověk klepne? Dnes odhlásí všechna.
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
 - **T-58** (2026-12-31) Sloučit deset pravidel zapsaných dvakrát (`kostra/runar.md` × `kostra/pravidla-textu.json`: T01–T03, T05–T08, T09–T11, T12, T13)? Znění by zůstalo v JSON, v kartě název a odkaz.
+- **T-59** (2026-12-31) Stáhnout zkušební Firefox a WebKit (Playwright)?
 
 ## Zodpovězeno
 - (2026-12-31) T-57 „ano“, u strachu s dotazem, zda už to není zapsané: je, obojí jen v `kostra/runar.md`, a balíček to pisateli dává → do JSON nepřidáno, byla by to druhá kopie.

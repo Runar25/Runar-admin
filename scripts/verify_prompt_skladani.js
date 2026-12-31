@@ -10,7 +10,9 @@
 //   node scripts/verify_prompt_skladani.js
 'use strict';
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFile } = require('child_process');
 const { pathToFileURL } = require('url');
 const ROOT = path.join(__dirname, '..');
 const { vyrob, CIL } = require('./build_prompt_skladani.js');
@@ -23,9 +25,15 @@ const { vyrob, CIL } = require('./build_prompt_skladani.js');
     process.exit(1);
   }
   const { vytvorSkladani } = await import(pathToFileURL(CIL).href);
-  const zaklad = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'golden', 'golden_baseline.json'), 'utf8'));
+  // Datum je pevné na obou stranách (2026-12-31): prompt závisí na ročním období, takže vzorky z prosince by se 1. 3. rozešly a kontrola by
+  // zastavila push všem s hláškou o serveru. Proto B) uložené vzorky ke dni golden_dump.js a C) každé období: prohlížeč (golden_dump.js
+  // s GOLDEN_DATUM) proti serveru k témuž dni — do té doby se server s prohlížečem porovnával jen v období, kdy vzorky vznikly.
+  const SkutecneDatum = Date;
+  const nastavDen = (iso) => { const T = SkutecneDatum.parse(iso); global.Date = class extends SkutecneDatum { constructor(...a) { if (a.length) super(...a); else super(T); } static now() { return T; } }; };
+  const slozServer = (den) => {
+  nastavDen(den);
   // svátky jako v golden_dump.js (2026-12-08)
-  const bag = { seasonlast_svatek_jol: String(new Date().getFullYear()), seasonlast_svatek_solstice: String(new Date().getFullYear()) };
+  const rok = String(new Date().getFullYear()), bag = { seasonlast_svatek_jol: rok, seasonlast_svatek_solstice: rok };
   const uloziste = { getItem: (k) => (k in bag ? bag[k] : null), setItem: (k, v) => { bag[k] = String(v); }, removeItem: (k) => { delete bag[k]; } };
   const save = () => JSON.stringify(bag), load = (x) => { Object.keys(bag).forEach((k) => delete bag[k]); Object.assign(bag, JSON.parse(x)); };
   const S = vytvorSkladani({ random: () => 0.5, uloziste, lang: 'en', userGender: 'hk' });
@@ -68,19 +76,37 @@ const { vyrob, CIL } = require('./build_prompt_skladani.js');
       [{ q: 'what does it mean for me', a: 'SAMPLE ANSWER' }]));
     grab('namelore_' + L, () => S.buildNameLorePrompt('Sigrún', jmeno, L, []));
   }
+  global.Date = SkutecneDatum;
+  return OUT;
+  };
+  const vzorkyProhlizece = (den) => new Promise((ok, ne) => {
+    const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'runar-golden-')), 'g.json');
+    execFile(process.execPath, [path.join(ROOT, 'scripts', 'golden', 'golden_dump.js'), f], { env: Object.assign({}, process.env, { RUNAR_ROOT: ROOT, GOLDEN_DATUM: den }), timeout: 60000 },
+      (e) => { try { if (e) throw e; ok(JSON.parse(fs.readFileSync(f, 'utf8'))); } catch (x) { ne(x); } finally { fs.rmSync(path.dirname(f), { recursive: true, force: true }); } });
+  });
+  const porovnej = (zaklad, OUT, kdy) => {
   const klice = Object.keys(zaklad);
   for (const k of klice) {
-    if (!(k in OUT)) { vady.push(k + ': chybí vzorek (golden_dump.js má nový — dopiš ho sem)'); continue; }
+    if (!(k in OUT)) { vady.push(kdy + k + ': chybí vzorek (golden_dump.js má nový — dopiš ho sem)'); continue; }
     if (OUT[k] !== zaklad[k]) {
       const a = String(zaklad[k]), b = String(OUT[k]); let i = 0; while (i < a.length && a[i] === b[i]) i++;
-      vady.push(k + ': liší se od znaku ' + i + ' — prohlížeč „' + a.slice(i, i + 50).replace(/\n/g, '⏎') + '“ × server „' + b.slice(i, i + 50).replace(/\n/g, '⏎') + '“');
+      vady.push(kdy + k + ': liší se od znaku ' + i + ' — prohlížeč „' + a.slice(i, i + 50).replace(/\n/g, '⏎') + '“ × server „' + b.slice(i, i + 50).replace(/\n/g, '⏎') + '“');
     }
   }
-  for (const k of Object.keys(OUT)) if (!(k in zaklad)) vady.push(k + ': vzorek navíc (golden_dump.js ho nemá)');
+  for (const k of Object.keys(OUT)) if (!(k in zaklad)) vady.push(kdy + k + ': vzorek navíc (golden_dump.js ho nemá)');
+  return klice.length;
+  };
+  const DEN = '2026-12-30T12:00:00Z', OBDOBI = ['2027-01-15', '2027-03-15', '2027-05-15', '2027-07-15', '2027-09-15', '2027-11-15'].map((d) => d + 'T12:00:00Z');
+  const ulozene = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'golden', 'golden_baseline.json'), 'utf8'));
+  const pocet = porovnej(ulozene, slozServer(DEN), '');
+  const prohlizec = await Promise.all(OBDOBI.map(vzorkyProhlizece));
+  OBDOBI.forEach((d, i) => porovnej(prohlizec[i], slozServer(d), d.slice(0, 7) + ' '));
+  // obrana kontroly: vzorky mají dvě podoby (listopad až únor × zbytek roku); kdyby datum nepůsobilo, byla by jedna
+  if (new Set(prohlizec.map((x) => JSON.stringify(x))).size < 2) vady.push('období se od sebe neliší — GOLDEN_DATUM nepůsobí, kontrola nic neměří');
   if (vady.length) {
     vady.slice(0, 12).forEach((v) => console.log('  ' + v));
-    console.log('FAIL  skládání promptu na serveru se liší od prohlížeče v ' + vady.length + ' z ' + klice.length + ' vzorků');
+    console.log('FAIL  skládání promptu na serveru se liší od prohlížeče v ' + vady.length + ' z ' + pocet * (1 + OBDOBI.length) + ' vzorků');
     process.exit(1);
   }
-  console.log('OK    skládání promptu na serveru = prohlížeč: ' + klice.length + '/' + klice.length + ' golden vzorků bajt po bajtu, balíček aktuální');
+  console.log('OK    skládání promptu na serveru = prohlížeč: ' + pocet + '/' + pocet + ' uložených vzorků a ' + OBDOBI.length + ' období roku bajt po bajtu, balíček aktuální');
 })();
