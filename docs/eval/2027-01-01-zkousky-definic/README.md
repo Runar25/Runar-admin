@@ -4,7 +4,7 @@
 **Zadání (owner 2027-01-01, H370):** *„ktere dalsi definice nebyli vubec vyzkousene a tim padem vubec nevime co budou delat? pokud neni definice vyznousena jak muze obstat jako definice?“*
 
 **Otázka:** které definice V4 nikdo nevyzkoušel a co z nich vyjde, když se podle nich opravdu píše?
-**Výsledek:** platné znění neměla vyzkoušené žádná vrstva kromě runy dne. Po opravě obstálo Zrcadlo; runa dne, Lucerna 2 a ✦ skoro, Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají.
+**Výsledek:** platné znění neměla vyzkoušené jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Po opravě obstálo Zrcadlo; runa dne, Lucerna 2 a ✦ skoro, Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají.
 
 **Jak se zkouší.** *Dopředu:* pisatel bez znalosti projektu dostane jen znění, čtení a smysl runy a píše; slepý čtenář s pevným pokynem z `docs/slepy-ctenar.md` čte.
 *Zpětně:* soudce třídí podle doslovného znění texty, o kterých už owner rozhodl, a verdikty nevidí. Definice je dobrá, když pustí schválené a zastaví odmítnuté.

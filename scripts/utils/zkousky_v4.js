@@ -1,7 +1,7 @@
 // zkousky_v4.js — byla definice vrstvy V4 opravdu použita? Zdroj kostra/zkousky-v4.json, zobrazuje stránka kostra/vrstvy-v4.md (sloupec „tried“).
 //
 // Proč (owner 2027-01-01, H370): „pokud neni definice vyzkousena jak muze obstat jako definice? za me je to cerna dira“. Měření téhož dne:
-// z osmi druhů textu měl zkoušku na platném znění jeden (runa dne) a ten neobstál; platná slova o Lucerně 2 dala dechové cvičení a u ✦
+// z osmi druhů textu měly zkoušku na platném znění dva: runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu; platná slova o Lucerně 2 dala dechové cvičení a u ✦
 // prošly všechny tři texty, které owner odmítl. Na papíře nebylo vidět nic z toho.
 //
 // Zkouška má dvě strany, obě na přesném znění:
