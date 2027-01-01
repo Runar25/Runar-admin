@@ -82,7 +82,9 @@ __ZAKLAD__
 .v4 .tuk .ob{animation:obk .8s ease-in-out}.hraje.v4 .nt svg:not(.tuk) .ob{animation:obk 2.8s linear infinite}.ceka.v4 .nt svg:not(.tuk) .ob{animation:obk 1.3s linear infinite}
 body.dycha .ap:not(.hraje):not(.ceka) .mi .nt svg:not(.tuk){animation:dech 3.6s ease-in-out infinite}
 /* runa dne */
-.nz{text-align:center;font:11px/18px Cinzel,serif;letter-spacing:2.5px;color:#D6A85C;margin:0 0 8px}
+/* nadpis v čáře jako měsíc v deníku, .j-month (owner 2027-01-01) */
+.mes{display:flex;align-items:center;gap:14px;width:264px;max-width:100%;margin:22px auto 12px;font:11.5px/18px Cinzel,serif;letter-spacing:3px;color:#FFBF00;text-transform:uppercase;white-space:nowrap}
+.mes::before,.mes::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75))}.mes::after{background:linear-gradient(to left,transparent,rgba(255,191,0,.75))}
 .zl{text-align:center;font:19px/1.55 Literata,serif;color:#FFBF00;text-wrap:balance;padding:0 6px}
 .zl.fa{-webkit-mask-image:linear-gradient(to right,#000 20%,transparent 88%);mask-image:linear-gradient(to right,#000 20%,transparent 88%);white-space:nowrap;overflow:hidden;text-align:left}
 .pz{text-align:center;font-size:15px;line-height:1.5;color:#a9bdd1;text-wrap:balance;margin:16px 6px 0}.uk{text-align:center;font-size:14px;line-height:1.45;color:#a9bdd1;margin:12px 6px 0;text-wrap:balance}
@@ -141,7 +143,7 @@ document.addEventListener('click',function(x){var b=x.target.closest('[data-u]')
 /* ---- 2. a 3. runa dne ---- */
 var S={r:'Othila',n:0,p:0,o:'Tiwaz'},NAD=['FOR TODAY','TO CARRY TODAY','THOUGHT OF THE DAY',''];
 function odst(t){return '<p class="tx" style="margin-top:10px">'+t+'</p>'}
-function zlata(t,fa){var q=NAD[S.n];return '<span class="cara"></span>'+(q?'<p class="nz">'+q+'</p>':'')+'<p class="zl'+(fa?' fa':'')+'">'+t+'</p>'}
+function zlata(t,fa){var q=NAD[S.n];return (q?'<div class="mes">'+q+'</div>':'<span class="cara"></span>')+'<p class="zl'+(fa?' fa':'')+'">'+t+'</p>'}
 function ram(o,bn){var li=lista('RUNE OF THE DAY',0,1);if(bn)li=li.replace('KUKY ▾','SIGN IN').replace('<span class="kr">10</span>','');return li+'<div class="te">'+hlava(S.r)+(bn?'':'<p class="po">Tap the rune for its meaning.</p>')+o+'</div>'}
 function kresli(){var d=DNY[S.r],L=d.d;
  e('v1').innerHTML=Object.keys(DNY).map(function(x){return '<button data-k="r" data-h="'+x+'"'+(S.r===x?' class="on"':'')+'>'+x+'</button>'}).join('');
@@ -162,9 +164,9 @@ function kresli(){var d=DNY[S.r],L=d.d;
 /* ---- 4. otázka runy ---- */
 function kolekce(){var t=R[S.o].t,m=t[3].match(/^(.*?:\s*)(.*)$/),q=m?m[2]:t[3],Q=q.charAt(0).toUpperCase()+q.slice(1),z=lista('RUNES COLLECTION',1,1)+'<div class="te"><p class="tx">'+t[1]+'</p><p class="tx">'+t[2]+'</p>',J=S.o.toUpperCase();
  e('t4').innerHTML=tel('1. Dnes','Stejná zlatá kurzíva jako myšlenka pod čtením, proto vypadá jako ona.',z+'<p class="ot">'+t[3]+'</p></div>')
-  +tel('2. Runa se ptá (doporučuju)','Malý nadpis se jménem runy, otázka světlá a rovná. Zlatá zůstane jen tomu, co si člověk odnáší.',z+'<span class="cara"></span><p class="nz">'+J+' ASKS</p><p class="ot2">'+Q+'</p></div>','',1)
+  +tel('2. Runa se ptá (doporučuju)','Malý nadpis se jménem runy, otázka světlá a rovná. Zlatá zůstane jen tomu, co si člověk odnáší.',z+'<div class="mes">'+J+' ASKS</div><p class="ot2">'+Q+'</p></div>','',1)
   +tel('3. Jen čára','Bez úvodu i nadpisu. Nejklidnější, ale není řečeno, kdo se ptá.',z+'<span class="cara"></span><p class="ot2">'+Q+'</p></div>')
-  +tel('4. Otázka k odnesení','Jiná slova a zlatá zůstává. Od myšlenky ji odliší jen nadpis.',z+'<span class="cara"></span><p class="nz">A QUESTION TO KEEP</p><p class="ot" style="margin-top:0">'+Q+'</p></div>')
+  +tel('4. Otázka k odnesení','Jiná slova a zlatá zůstává. Od myšlenky ji odliší jen nadpis.',z+'<div class="mes">A QUESTION TO KEEP</div><p class="ot" style="margin-top:0">'+Q+'</p></div>')
  ;[].forEach.call(document.querySelectorAll('#t4 .te'),function(x){x.scrollTop=9999})}
 document.addEventListener('click',function(x){var b=x.target.closest('[data-k]');if(!b)return;S[b.dataset.k]=b.dataset.h;if(b.dataset.k==='o'){kresli()}else kresli()});
 kresli();
