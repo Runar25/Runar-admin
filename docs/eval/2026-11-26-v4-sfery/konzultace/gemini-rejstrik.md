@@ -107,3 +107,6 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2027-01-01 | https://share.gemini.google/23PU8Rb7xzpx | rozbor pravidla „kde se Rúnar ptá“: Lucerna 2 špatně („další krok“), Lucerna 1, životní runa a výklady chybí; příčina a uzavření auditů; H365, H366, lab kontroly systému §17 |
 | 2027-01-01 | https://share.gemini.google/kB3dKX9U7YrC | kontrola stránky vrstev a auditů: společná pravidla × jen pro čtení, chybějící V-čísla, Lucerna 2 dvěma pohyby, životní runa, *A, or B?*, zhušťování paměti; H367, H368 |
 | 2027-01-01 | https://share.gemini.google/NBWCIbPkryGX | kontrola znění 191–193 a 182: věc vedle obrazu, nejasné „own word“, `who is addressed`, slova symbolu, ukázka Isy; H369 |
+| 2027-01-01 | https://share.gemini.google/nsliNV46V19q | kontrola otázek 182 a 191–195 s výstupy: malý vzorek, výjimka pro slovo symbolu, „you“ u výkladů, návštěvník bez ✦ proti řádku „Who gets what“; H370, lab zkoušek definic |
+| 2026-12-30 | https://share.gemini.google/Gmz7vp2QrjC0 | napřed rozklad toho, co runa znamená v životě, teprve potom obraz; H342 (dopsáno 2027-01-01) |
+| 2027-01-01 | https://share.gemini.google/0NSxuQPjJDfY | runa dne: jedna otázka z podstaty runy, nezamykat do sféry, pohledy na význam; H355, H356, podklady `runa-dne.md` (dopsáno 2027-01-01) |

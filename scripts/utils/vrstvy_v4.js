@@ -22,6 +22,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..', '..')).replace(/\\/g, '/');
 const ZDROJ = 'kostra/vrstvy-v4.json', STRANKA = 'kostra/vrstvy-v4.md', STAV = 'docs/stav/CODE-v4.md';
 const SLOUPCE = ['does', 'speaks', 'you', 'image', 'length'];
+const zkousky = require('./zkousky_v4.js');   // 2027-01-01 (H370): sloupec „tried“ — stav se počítá ze záznamu zkoušek, do mapy ho nikdo nepíše
 const cti = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r/g, ''); } catch (e) { return null; } };
 const holy = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 
@@ -44,7 +45,9 @@ function radek(odkud, soubory, ctiF) {
 }
 
 function slozit(data, ctiF, stav) {
-  const v = [], out = { radky: [], citace: [] };
+  const v = [], out = { radky: [], citace: [] }, zk = zkousky.prehled(ctiF);
+  v.push(...zk.v);
+  const mimo = Object.entries(zk.stavy).filter(([k]) => !(data.layers || []).some((l) => l.writes === k)).map(([k, s]) => '**' + k + '** ' + s.text);   // druh bez vlastní vrstvy (obraz) nesmí zmizet
   for (const l of data.layers || []) {
     const bunky = [], cit = [];
     for (const s of SLOUPCE) {
@@ -59,7 +62,9 @@ function slozit(data, ctiF, stav) {
       cit.push('- ' + data.columns[s] + ' ' + z + ' “' + b.quote + '” — `' + r.soubor.split('/').pop() + '`, ' + b.from.split('#')[1]);
     }
     for (const q of l.waits || []) if (stav == null || !new RegExp('\\*\\*' + q + '\\*\\*').test(stav)) v.push(ZDROJ + ': ' + l.name + ' čeká na ' + q + ', ale ' + STAV + ' ji nevede — otázka je zodpovězená, nebo chybí');
-    out.radky.push('| **' + l.name + '** | ' + bunky.join(' | ') + ' | ' + ((l.waits || []).join(', ') || '—') + ' |');
+    if (l.writes && !zk.stavy[l.writes]) v.push(ZDROJ + ': ' + l.name + ' — druh „' + l.writes + '“ žádná karta nemá');
+    const zs = l.writes ? ((l.row ? zk.radky[l.writes + '#' + l.row] : zk.stavy[l.writes]) || {}).text : '⛔ no definition to try';
+    out.radky.push('| **' + l.name + '** | ' + bunky.join(' | ') + ' | ' + zs + ' | ' + ((l.waits || []).join(', ') || '—') + ' |');
     out.citace.push('**' + l.name + '**\n' + cit.join('\n'));
   }
   if (!(data.layers || []).length) v.push(ZDROJ + ': žádná vrstva');
@@ -85,10 +90,11 @@ function slozit(data, ctiF, stav) {
     '**Generated** from `' + ZDROJ + '` by `scripts/utils/vrstvy_v4.js`; do not edit by hand. **Read this page whole before proposing anything about a layer.**\n' +
     'It holds no rule of its own: each cell is a short word for a sentence that stands in the row named below it.\n' +
     '✅ the row is valid · 🔶 the row is only a proposal · ❓ nobody has decided it. Full rows of one layer: `node scripts/utils/vrstvy_v4.js "Lantern 2"`.\n' +
+    '*Tried* = a writer who knows nothing else wrote from exactly this wording, a blind reader read it, and the wording sorted texts the owner had already judged. Counted from `kostra/zkousky-v4.json`; one changed word and the trial no longer counts. Without ✅ here a layer may be written only as a trial, never as a library.\n' +
     '*Waits for* = a question the owner has not answered yet; after his answer the cells of that layer may still change, also a ✅ one. H and T numbers say where a row comes from.\n' +
     'Who gets which layer: the definition *Who gets what* in `' + data.files.map + '`.\n\n' +
-    '<!-- definice:layers — generated; uz_vime.js prints it first -->\n| layer | ' + SLOUPCE.map((s) => data.columns[s]).join(' | ') + ' | waits for |\n|' + '---|'.repeat(SLOUPCE.length + 2) + '\n' + out.radky.join('\n') +
-    '\n\nIn every layer:\n' + vsude + '\n\nOnly in a reading:\n' + cteni + '\n\nWhat the questions are: ' + ceka.map((x) => '**' + x + '** ' + q[x]).join(' · ') + '.\n<!-- /definice -->\n\n## Where each cell comes from, word for word\n' + out.citace.join('\n\n') + '\n';
+    '<!-- definice:layers — generated; uz_vime.js prints it first -->\n| layer | ' + SLOUPCE.map((s) => data.columns[s]).join(' | ') + ' | tried | waits for |\n|' + '---|'.repeat(SLOUPCE.length + 3) + '\n' + out.radky.join('\n') +
+    (mimo.length ? '\n\nTried, written outside these layers: ' + mimo.join(' · ') : '') + '\n\nIn every layer:\n' + vsude + '\n\nOnly in a reading:\n' + cteni + '\n\nWhat the questions are: ' + ceka.map((x) => '**' + x + '** ' + q[x]).join(' · ') + '.\n<!-- /definice -->\n\n## Where each cell comes from, word for word\n' + out.citace.join('\n\n') + '\n';
   return { v, text };
 }
 

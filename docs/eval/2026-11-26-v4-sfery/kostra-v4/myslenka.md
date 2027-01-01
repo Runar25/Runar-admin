@@ -3,7 +3,7 @@
 **State:** STABLE — the direction holds; the principles of the spheres are written only for Kenaz (entry section 2, M1–M7, H182) and there is no test of ✦ from a principle.
 **What it is:** one sentence under the reading that the person takes away (H66). The deeper meaning of the reading without the image.
 **Before it:** single reading ([single.md](single.md)) · **after it:** in the app today Ask and the journal; in V4 the stone falls into the water, and for Rune Seeker an invitation stands under the golden line (H337) · **counterpart:** rune of the day ([runa-dne.md](runa-dne.md)). 🔶
-**Needed to write — thought:** what it is · content · pattern — while any of them is not approved, the writer's package says MISSING and no ✦ is written. 🔶
+**Needed to write — thought:** definition — while it is not approved, the writer's package says MISSING and no ✦ is written. The valid rows alone let through every ✦ the owner rejected (H370). 🔶
 
 ## In the app today (from the code — written by a machine, do not edit by hand)
 <!-- kod:myslenka -->
@@ -35,14 +35,14 @@ What ✦ in spreads is today is defined by `RUNAR_SPREADY.md` (block `myslenka-v
 | the step up | for Rune Seeker ✦ also makes a person want to go on to Standard or Premium (H324): the sentence stays whole; under it the same button as the others have (SEE THE REFLECTION, H344), the stone falls into the water the same way and an invitation stands under the golden line where the others get the Mirror (H337). Screen and order: `kostra/rozhrani-v4.md`, step 3 — end of it | 🔶 wording of the invitation open |
 | source | each sphere gets a written **principle** — how to look at the matter one step further than the action of the image shows (with the grain in the shoe: look one step ahead, not only at the pain under the heel). The rune of the day is written in advance from the principle. **✦ is written in advance for each tension, as the short form of its Mirror; the model does not compose it** (H214; the model-composed ✦ is defect VD33). The source is the principle of the sphere, not the Collection (H66) | 🔶 proposal |
 | stock | one reading may keep several approved ✦ and show one at a time, in turn; each takes the reading into another situation of life. They are drawn from the breakdown under the image ([card of images](sfery-a-obrazy.md)). (H338) | 🔶 owner decided, wording not shown |
-| how it is written | **three questions, in this order (H228):** what do the things of the image stand for in a life (the knife: a plan; the knot: something no one expected) · what else may hide under that word (what threw us off) · what does a person take from it. ✦ is the answer to the third. Wrong: the first answer with the things renamed (*Where does a plan end and the thing itself begin?*). Test: a blind reader names two different situations from ordinary life, and ✦ goes a step further than sentence 2 | 🔶 proposal · way of writing |
-| shape | **one line of up to 12 words**, one short sentence, never a command (4J3, H167). Without a tag stuck on for the reader ("…including you"), the reader draws the conclusion alone (H93). A statement (H210); the trial of a question half the time (H226) ends with V-190, and every ✦ of Kenaz is a statement already (H238) | 🔶 proposal · waits for V-190 |
+| how it is written | **three questions, in this order (H228):** what do the things of the image stand for in a life (the knife: a plan; the knot: something no one expected) · what else may hide under that word (what threw us off) · what does a person take from it. ✦ is the answer to the third. Wrong: the first answer with the things renamed (*Where does a plan end and the thing itself begin?*). Test: a blind reader names two different situations from ordinary life, and ✦ goes a step further than sentence 2. The trial of a question half of the time (H226) is over (H238, H368) | 🔶 proposal · way of writing |
+| definition | One statement in one short sentence of up to 12 words, never a question. It is what the person takes away: what happened in the image, said one step further and without the things of the scene. It names no area of life and never says "you"; anyone can put their own trouble into it. (H66, H93, H167, H210, H228) | 🔶 proposal · V-196 |
 | spreads | V4 for spreads only after single; the same layers hold there (H183, card [vyklady.md](vyklady.md)) | 🔶 proposal · postponed |
 
 ## Gaps and open
 | # | open | from |
 |---|---|---|
-| — | **the principles of the spheres are written only for Kenaz** (`docs/runy/kenaz.md` section 2, H182); other runes have none, and there is no test of ✦ from a principle | this card |
+| — | **the principles of the spheres are written only for Kenaz** (`docs/runy/kenaz.md` section 2, H182); other runes have none; ✦ written from its definition and the reading was tried on Kenaz, Isa and Gebo ([lab](../../2027-01-01-zkousky-definic/README.md)) | this card |
 | — | defect VD33 open: ✦ does not come from the rune or the reading (7 reports) | `docs/kostra/kostra.json`, `node scripts/verify_kostra.js --vady` |
 | 88 | **✦ per tension, or per reading like the Mirror?** ✦ is the short form of its Mirror, written in advance for each tension (H214); since 2026-12-26 every reading has its own Mirror (H257) | H257 |
 

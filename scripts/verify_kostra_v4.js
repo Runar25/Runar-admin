@@ -499,8 +499,8 @@ function test() {
     u('uzavřený řádek v otevřených', '| 1 | otázka |', '| 1 | ✔ hotovo |');
     u('dvakrát stejné číslo nápadu', 'x', 'x', { [KB]: ok[KA] });
     u('platná část přes strop', '| x | y | ✅ |', '| x | y | ✅ |\n'.repeat(MAX_PLATNE)); }
-  { const t = require('child_process').spawnSync('node', [path.join(__dirname, 'utils', 'vrstvy_v4.js'), '--test'], { encoding: 'utf8' });
-    n++; if (t.status !== 0) sel.push('vrstvy_v4.js --test: ' + (t.stdout || t.stderr || '').trim().slice(0, 300)); }
+  for (const nastroj of ['vrstvy_v4.js', 'zkousky_v4.js']) { const t = require('child_process').spawnSync('node', [path.join(__dirname, 'utils', nastroj), '--test'], { encoding: 'utf8' });
+    n++; if (t.status !== 0) sel.push(nastroj + ' --test: ' + (t.stdout || t.stderr || '').trim().slice(0, 300)); }
   // bloky z kódu
   { const g = { zdroje: ['v2/x.js'], text: () => 'A' }; KOD.__test = g;
     const ok = { [KA]: 'x\n<!-- kod:__test -->\nA\n<!-- /kod -->\n' };

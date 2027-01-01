@@ -3,7 +3,7 @@
 **State:** STABLE — the direction and the form hold; nothing is in the app.
 **What it is:** after the reading the stones fall into the water (H337) and the person sees **one general human situation** (H122), its own for every reading and drawn from it (H257): the deeper thought of the reading (H210). 🔶
 **Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, in place of ✦: it is the thought of the reading turned into a human situation ([Who gets what](../kostra-v4.md), H188).
-**Needed to write — mirror:** content · no scene · what it adds · no area · shape — while any of them is not approved, no Mirror is written. 🔶
+**Needed to write — mirror:** definition — while it is not approved, no Mirror is written. 🔶
 
 ## Valid in V4
 | what | rule and why | state |
@@ -19,7 +19,7 @@
 |---|---|---|
 | two sides | **first a point of support**, that is, what the force serves or what it holds, then where it chafes. It is neither comfort nor praise (H128) | 🔶 proposal |
 | what it adds | **not a translation of the reading** (H243), and not a new subject either: **the same movement as in the reading, no step left out, and one quiet cost inside what works** (*it works, and the quieter things become harder to say*). Both sides stay standing; it does not close on a loss and does not judge. Model: the pencil Mirror #220 (H244). Its essence is copied, **not its turns of phrase**: four texts with *Sometimes… Sometimes…* side by side read as one template. **A new version starts from the last one that worked and changes one thing** ([core lab](../../2026-12-19-jadro-cteni/README.md) §36) | 🔶 proposal · direction |
-| shape | without the image, without advice and without a claim about what the person does; **statements, never a question** (the one question of a reading is sentence 4, H210); longer than the thought: **about three movements of the thought, measured by intonation, not by a count of sentences** (`pravidla-textu.json` T28, H217; the kettle Mirror is three sentences, H211); it does not exhaust everything and lays the ground for the Lantern (H122, H167) | 🔶 proposal |
+| definition | The action of the image translated into what happens to people, with an empty place where everyone puts in their own theme. Statements, never a question, in about three movements. What happens to people in general, never a small story: nobody becomes a character ("somebody gets tired", "somebody new at the table") and nothing happens in a particular place or on a particular day; "someone", "the one who" or "two people" may stand in a sentence that is true of anyone. It names no area of life and has no thing from the image. Every reading has its own Mirror, drawn from that reading. (H122, H210, H211, H219, H257) | 🔶 V-197 |
 | who writes | **from the text of the reading** (direction, H241): the model gets the reading and one well-put question, the way Ask works, not the tension alone. A first trial ([core lab](../../2026-12-19-jadro-cteni/README.md) §34, not on the app's model): made from the reading it belongs to that reading, written from the tension it could stand behind any text. Until the app's model is tried, Mirrors are written beforehand (H122) and **from the reading**. A new one comes from the definition and the reading (when tuning, also from that sentence and what stands in its way); finished ones serve the app and the check (H254) | 🔶 proposal · direction |
 | voice in the trials | the first trial left out Rúnar's character from the app, so the voice was missing; with it the texts speak plainly, but the question *the way he would say it across a table* turned them into scenes, which a Mirror may not be ([core lab](../../2026-12-19-jadro-cteni/README.md) §35, §36; still not the app's model) | 🔶 proposal · direction |
 | openings | **the Mirrors of one rune must not open the same way**, and none opens with an abstract *… a thing* (*Putting up with a thing*, *Caring about a thing*): it sounds alike and not like Rúnar (H238). Start from something concrete that people do or know; read the first sentences of the whole set side by side before the owner sees them | 🔶 proposal · way of writing |
@@ -29,7 +29,7 @@
 ## Gaps and open
 | # | open | from |
 |---|---|---|
-| 60 | **trials of the Mirror and the Lantern exist only for Kenaz** (`docs/runy/kenaz.zkouseno.md`, Mirror and Lantern; approved texts in the entry section 8.4); none for other runes, nor for the Icelandic of the new chain | [`../retezec-gemini.md`](../podklady/retezec-gemini.md) section 13 |
+| 60 | **approved Mirrors and Lanterns exist only for Kenaz** (entry section 8.4); Isa and Gebo have trials of the definition ([lab](../../2027-01-01-zkousky-definic/README.md)); nothing for the Icelandic of the new chain | [`../retezec-gemini.md`](../podklady/retezec-gemini.md) section 13 |
 | — | **words for the water surface:** whether and how the Mirror can be made interesting in words too, now that it is the water; today it is written without the image and in statements only | H339, the owner’s open question |
 
 ### Waiting ideas

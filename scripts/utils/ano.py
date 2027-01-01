@@ -374,6 +374,12 @@ def main():
     chybi = bez_ukazky(casti(radek['text']), int(cislo), soubory)
     if chybi:
         print('STOP: u čísla %s chybí ukázka (%s). Znění bez výstupu se ownerovi ke schválení nedává (H341, H369): ukaž pod číslem „Vyjde:“ a „Neprojde:“ a zeptej se znovu.' % (cislo, ' a '.join(chybi))); sys.exit(1)
+    # H370: definice, podle které se píše text, napřed potřebuje zkoušku téhož znění (pravidlo i důvod v zkousky_v4.js)
+    karta = radek['kde'].split('/')[-1]
+    if karta.endswith('.md'):
+        z = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'utils', 'zkousky_v4.js'), '--pro', karta, radek['radek']], capture_output=True, text=True, encoding='utf-8')
+        if z.returncode:
+            print('STOP: ' + ((z.stdout or z.stderr).strip() or 'zkousky_v4.js spadl bez hlášky')); sys.exit(1)
     d = nacti()
     d.setdefault('ano', {})[otisk] = {'karta': radek['kde'].split('/')[-1], 'radek': radek['radek'], 'veta': veta, 'cislo': int(cislo), 'odpoved': n[1], 'kde': n[2]}
     io.open(ANO, 'w', encoding='utf-8', newline='\n').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')

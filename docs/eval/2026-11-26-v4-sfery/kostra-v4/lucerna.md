@@ -3,7 +3,7 @@
 **State:** MOVING → [`../retezec-gemini.md`](../podklady/retezec-gemini.md) (sections 3 and 14; comes after the Mirror, H250).
 **What it is:** two steps after the Mirror. Lantern 1 shines into a part of life the person chooses, Lantern 2 offers distance (H123).
 **Before it:** Mirror ([zrcadlo.md](zrcadlo.md)) · **after it:** journal ([navrat.md](navrat.md)) · **who has it:** Lantern 1 from Standard up, Lantern 2 in Premium (H126, H183, H188).
-**Needed to write — lantern:** Lantern 1 · Lantern 2 · shape · who writes — while any of them is not approved, no Lantern is written. 🔶
+**Needed to write — lantern:** Lantern 1 · Lantern 2 — while any of them is not approved, no Lantern is written. From the valid rows alone a writer made a menu of questions and a breathing exercise (H370). 🔶
 
 ## Valid in V4
 | what | rule and why | state |
@@ -20,11 +20,12 @@
 ## Proposals — not valid
 | what | proposed rule | state |
 |---|---|---|
-| Lantern 1 | the person clicks a stage (relationships · work and creating · direction and decisions · me and my habits · body and energy, H118; a working list, H333) or the whole image without an area, and sees what tells them there which side the matter is on; it ends with a full stop (H123). An area that has no text yet is not shown (H332). Under a spread it does not ask: it takes over the area chosen before the draw ([vyklady.md](vyklady.md), H227) | 🔶 proposal · direction |
+| Lantern 1 | One sign by which it can be noticed on which side the matter is. It may say what the sign shows, or only name it and leave that to the person. A statement in one or two movements, up to 25 words. The sign is something that can be seen or caught, in a person or around them, and most people would recognise it as true. It does not say which side is right, does not advise, names no area of life and no thing from the image, and does not repeat the Mirror. (H123, H218, H243) | 🔶 proposal · not ready, 3 of 6 (H370) |
+| Lantern 1 — areas | the person clicks a stage (relationships · work and creating · direction and decisions · me and my habits · body and energy, H118; a working list, H333) or the whole image without an area (H123). An area that has no text yet is not shown (H332). Under a spread it does not ask: it takes over the area chosen before the draw ([vyklady.md](vyklady.md), H227) | 🔶 proposal · direction |
 | Lantern 1 beside the Mirror | the Mirror shows **where the force turns**, Lantern 1 **what tells a person on which side of the turn the matter is** (H123, H243); the two must not say the same. Tried on two pairs, a blind reader heard something new in both ([core lab](../../2026-12-19-jadro-cteni/README.md) §35; one of the two Mirrors was a scene and is rejected, so the pair is to be tried again) | 🔶 proposal · direction |
-| Lantern 2 | mindfulness hidden in the sentence: a distance that fits both an enthusiastic person and a person under pressure, then one question that leads only to noticing what is here now (H123, H217); **mindfulness, not the richest content of the rune** (H214). The test: `pravidla-textu.json` T27. **It never asks about a next step, a task or a decision.** In his liked *What comes into view when you look just one step ahead?* (H214) one step ahead is where the eye looks. It may address the reader as "you" (H136); approved (H220): *What hurries and what matters often arrive in the same voice. What is pulling at you right now, before anything is done about it?* | 🔶 proposal · direction |
+| Lantern 2 | A short pause of noticing in two movements, up to 25 words. First a plain observation of what this tension does to attention, true for someone full of energy and for someone under pressure alike, without the things of the image. Then one question that leads only to noticing what is here now; it may say "you". It is not an instruction (breathe, pause), not a next step, a task, a choice or a cost, and it favours neither side. (H123, H136, H217, H368) | 🔶 proposal · V-198 |
+| Lantern 2 — model | 💡 approved (H220): *What hurries and what matters often arrive in the same voice. What is pulling at you right now, before anything is done about it?* **Mindfulness, not the richest content of the rune** (H214); the test is `pravidla-textu.json` T27. In his liked *What comes into view when you look just one step ahead?* (H214) one step ahead is where the eye looks; it is older than the two movements (H368) and has no first one | 🔶 proposal · direction |
 | how Lantern 2 looks | it stands out visually from the other layers, because it is mindfulness (H307); how is drawn in [the V4 interface](../../../../kostra/rozhrani-v4.md) | 🔶 proposal · direction |
-| shape | about two movements each, up to 25 words, measured by intonation, not by a count of sentences (T28, H217), without the image, not assuming a difficulty (H123, H119) | 🔶 proposal |
 | on screen | how it looks and follows: [the V4 interface card](../../../../kostra/rozhrani-v4.md), step 5 | 🔶 not in the app |
 | words under an area of life | under the chosen area a few words show what can be meant by it, so that it is not one narrow box and the mind gets somewhere to go (H289); they are only read, nothing more is chosen there (H291) | 🔶 direction; form decided, words not written |
 
@@ -33,10 +34,11 @@
 |---|---|---|
 | 16 | questions for self-knowledge — order of the tests of the three ways | H16 |
 | 48 | whether the "what you seek" choice stays in the Lantern; to be solved once what comes before it is done | H19, H118 |
+| — | **Lantern 1 is the weakest definition (H370):** of six texts three passed the blind reader. *One sign is…* works when the Mirror before it leaves two possibilities open and fails when the reader has to guess what the sign shows (*One sign is which of the two keeps hearing "not now".*). Next: say that in the definition, write on three runes, read it straight after its Mirror | [lab](../../2027-01-01-zkousky-definic/README.md) |
 | 53 | **Lantern 1:** Gemini's style "from outside × from inside" against the lab's correction "what tells you"; each sample gets both, the owner compares | [`../retezec-gemini.md`](../podklady/retezec-gemini.md) section 3 point 2 |
 | 56 | **one Lantern 2 per sphere, or one for each choice** (who writes it is decided: finished texts, H216) | [`../retezec-gemini.md`](../podklady/retezec-gemini.md) section 3 point 11 |
 | 57 | **how the layer ends:** whoever stops at ✦ or Lantern 1 will not see the end of Lantern 2; proposal: a question that does not ask about what weighs on them | H128, [`../retezec-gemini.md`](../podklady/retezec-gemini.md) sections 10 and 14 |
-| 60 | trials of the Mirror and the Lantern exist only for Kenaz | card [zrcadlo.md](zrcadlo.md) |
+| 60 | approved Mirrors and Lanterns exist only for Kenaz | card [zrcadlo.md](zrcadlo.md) |
 | — | **one list of areas of life** (H225): this card owns it, spreads take it over. Today there are two: five here (H118) and eight in the app (`AREAS` in `v2/runar-runes.js`; the tree and the Norns read them **by position**, so the order must not move). Open: how many (reduce to an acceptable number, H107; it depends on what a rune offers, H219, H333), whether *home and what one has* is a sixth (the app has *Family & Home*, money and belongings are nowhere), and a catchier name than *Home and resources*. Not before the 25 runes are done (H213) | H219, H225, taken over from CODE-read (R-21) |
 
 ### Waiting ideas

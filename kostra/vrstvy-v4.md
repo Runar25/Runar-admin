@@ -3,24 +3,27 @@
 **Generated** from `kostra/vrstvy-v4.json` by `scripts/utils/vrstvy_v4.js`; do not edit by hand. **Read this page whole before proposing anything about a layer.**
 It holds no rule of its own: each cell is a short word for a sentence that stands in the row named below it.
 ✅ the row is valid · 🔶 the row is only a proposal · ❓ nobody has decided it. Full rows of one layer: `node scripts/utils/vrstvy_v4.js "Lantern 2"`.
+*Tried* = a writer who knows nothing else wrote from exactly this wording, a blind reader read it, and the wording sorted texts the owner had already judged. Counted from `kostra/zkousky-v4.json`; one changed word and the trial no longer counts. Without ✅ here a layer may be written only as a trial, never as a library.
 *Waits for* = a question the owner has not answered yet; after his answer the cells of that layer may still change, also a ✅ one. H and T numbers say where a row comes from.
 Who gets which layer: the definition *Who gets what* in `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`.
 
 <!-- definice:layers — generated; uz_vime.js prints it first -->
-| layer | what it is for | asks or says | may say “you” | image | length | waits for |
-|---|---|---|---|---|---|---|
-| **Rune of the day** | ✅ one question (or a line that makes one ask it) from the core of the rune | 🔶 mostly asks, about a life | ✅ no; whether “anyone” is allowed is V-182 | ✅ no | ✅ one breath, at most around 20 words | V-182, V-187, V-188, V-189, V-191, V-192, V-194, V-195 |
-| **Runes Collection** | 🔶 tells what the rune means | 🔶 says | ❓ decided when the Collection is rewritten (BACKLOG, H360) | ❓ decided when the Collection is rewritten (BACKLOG, H360) | ❓ decided when the Collection is rewritten (BACKLOG, H360) | V-188, V-191 |
-| **Reading — sentence 1** | ✅ an image that sets the event in a known place | 🔶 says | ✅ yes | ✅ yes | ✅ at most 16 words | V-171, V-176, V-177, V-178, V-179, V-191 |
-| **Reading — sentence 2** | ✅ how such a thing goes in a life | 🔶 says | ✅ no | ✅ does not retell the scene | ❓ no row gives a length for sentences 2–4 | V-180, V-183, V-191 |
-| **Reading — sentence 3** | ✅ something shifts in the scene | 🔶 says | ✅ yes, if it decides nothing for the reader | ✅ yes | ❓ no row gives a length for sentences 2–4 | V-191 |
-| **Reading — sentence 4** | ✅ an open question inside the image | ✅ asks, about a thing in the image or right beside it | ✅ no | ✅ yes | ❓ no row gives a length for sentences 2–4 | V-193 |
-| **Thought ✦** | ✅ what the person takes away | 🔶 says | ✅ no | ✅ no | 🔶 one line, up to 12 words | V-49, V-191 |
-| **Mirror (on screen: The Reflection)** | ✅ what happens in the image, said about people | 🔶 says | ✅ no | ✅ no | ✅ about three movements | — |
-| **Lantern 1** | 🔶 in the area of life the person chose, what shows which side the matter is on | 🔶 says | ✅ no | ✅ no | 🔶 two movements, up to 25 words | V-191 |
-| **Lantern 2** | ✅ mindfulness: a short pause of noticing | ✅ first notices plainly, then asks what is here now | ✅ yes | ✅ no | 🔶 two movements, up to 25 words | — |
-| **Life rune** | ✅ a discovery that begins with a portrait | ❓ the text says; whether one question stands at the end is open (82) | ✅ never “you are”; the text is about the rune | 🔶 none of its own; a thing or a person may pass through one part | 🔶 six parts, like the model Tiwaz (the model is ✅, its marks are not) | — |
-| **Spread** | 🔶 one centre, the other runes shape it | ❓ not decided; comes after the single reading (H6, H26) | 🔶 only with a chosen area; the row on who is addressed does not know it (V-182) | ✅ no | ❓ not decided; comes after the single reading (H6, H26) | V-182 |
+| layer | what it is for | asks or says | may say “you” | image | length | tried | waits for |
+|---|---|---|---|---|---|---|---|
+| **Rune of the day** | ✅ one question (or a line that makes one ask it) from the core of the rune | 🔶 mostly asks, about a life | ✅ no; whether “anyone” is allowed is V-182 | ✅ no | ✅ one breath, at most around 20 words | ⚠ passed 8 of 9 on Kenaz, Isa, Gebo; lets through 3 of 4 approved, stops 3 of 3 rejected | V-182, V-187, V-188, V-189, V-191, V-192, V-194, V-195 |
+| **Runes Collection** | 🔶 tells what the rune means | 🔶 says | ❓ decided when the Collection is rewritten (BACKLOG, H360) | ❓ decided when the Collection is rewritten (BACKLOG, H360) | ❓ decided when the Collection is rewritten (BACKLOG, H360) | ⛔ no definition to try | V-188, V-191 |
+| **Reading — sentence 1** | ✅ an image that sets the event in a known place | 🔶 says | ✅ yes | ✅ yes | ✅ at most 16 words | ⚠ passed 3 of 6 on Isa, Gebo; lets through 6 of 9 approved, stops 3 of 6 rejected | V-171, V-176, V-177, V-178, V-179, V-191 |
+| **Reading — sentence 2** | ✅ how such a thing goes in a life | 🔶 says | ✅ no | ✅ does not retell the scene | ❓ no row gives a length for sentences 2–4 | ⚠ passed 3 of 6 on Isa, Gebo; lets through 6 of 9 approved, stops 3 of 6 rejected | V-180, V-183, V-191 |
+| **Reading — sentence 3** | ✅ something shifts in the scene | 🔶 says | ✅ yes, if it decides nothing for the reader | ✅ yes | ❓ no row gives a length for sentences 2–4 | ⚠ passed 3 of 6 on Isa, Gebo; lets through 6 of 9 approved, stops 3 of 6 rejected | V-191 |
+| **Reading — sentence 4** | ✅ an open question inside the image | ✅ asks, about a thing in the image or right beside it | ✅ no | ✅ yes | ❓ no row gives a length for sentences 2–4 | ⚠ passed 3 of 6 on Isa, Gebo; lets through 6 of 9 approved, stops 3 of 6 rejected | V-193 |
+| **Thought ✦** | ✅ what the person takes away | 🔶 says | ✅ no | ✅ no | 🔶 one short sentence, up to 12 words | ⚠ passed 6 of 9 on Kenaz, Isa, Gebo; lets through 6 of 7 approved, stops 3 of 3 rejected | V-49, V-191, V-196, V-199 |
+| **Mirror (on screen: The Reflection)** | ✅ what happens in the image, said about people | 🔶 says | ✅ no | ✅ no | ✅ about three movements | ✅ passed 5 of 6 on Kenaz, Isa, Gebo; lets through 4 of 4 approved, stops 2 of 2 rejected | V-197 |
+| **Lantern 1** | 🔶 one sign that shows which side the matter is on | 🔶 says | ✅ no | ✅ no | 🔶 one or two movements, up to 25 words | ⚠ passed 3 of 6 on Kenaz, Isa, Gebo; lets through 1 of 1 approved, stops 1 of 1 rejected | V-191 |
+| **Lantern 2** | ✅ mindfulness: a short pause of noticing | ✅ first notices plainly, then asks what is here now | ✅ yes | ✅ no | 🔶 two movements, up to 25 words | ⚠ passed 5 of 6 on Kenaz, Isa, Gebo; lets through 1 of 1 approved, stops 0 of 1 rejected | V-198 |
+| **Life rune** | ✅ a discovery that begins with a portrait | ❓ the text says; whether one question stands at the end is open (82) | ✅ never “you are”; the text is about the rune | 🔶 none of its own; a thing or a person may pass through one part | 🔶 six parts, like the model Tiwaz (the model is ✅, its marks are not) | ⛔ never | — |
+| **Spread** | 🔶 one centre, the other runes shape it | ❓ not decided; comes after the single reading (H6, H26) | 🔶 only with a chosen area; the row on who is addressed does not know it (V-182) | ✅ no | ❓ not decided; comes after the single reading (H6, H26) | ⛔ never | V-182 |
+
+Tried, written outside these layers: **image** ⛔ never
 
 In every layer:
 - ✅ predicts nothing — “nothing is predicted” (`pravidla-textu.json`, T01)
@@ -42,7 +45,7 @@ Only in a reading:
 - 🔶 the name of the rune does not stand in sentence 2 — “The rune's name does not stand in sentence 2” (`single.md`, 2 — shapes and the name)
 - 🔶 sentence 4 never offers its own answers (“A, or B?”) — “never offers its own answers” (`single.md`, 4 — no offered answers)
 
-What the questions are: **V-49** does every reading get a ✦ of its own, as it gets a Mirror of its own · **V-171** is the breakdown under an image (Kenaz entry 6.1) the one the writer works from · **V-176** which of the three images of sphere 3.3b goes into a reading · **V-177** is this the way to an image: tension, several new images, a judge, the owner picks, then a reading · **V-178** may an approved reading stand on an image that shows only one side (the spoon, the pencil) · **V-179** does the writer get only the direction, and the bans stay in the check · **V-180** core row 4J8, without the name of the rune in sentence 2 · **V-182** “you” in the rune of the day means anyone, never the reader; and “you” in a spread · **V-183** do the two second sentences of the boot take turns · **V-187** is the whole question free for everyone registered · **V-188** is anything missing in the views of a meaning · **V-189** the heading FOR TODAY · **V-191** the English of the row “Where Rúnar asks” · **V-192** the English of the row “named and unnamed” · **V-193** the English of the row “no offered answers” · **V-194** the sharper definition of the rune of the day · **V-195** the word of the symbol in the rune of the day.
+What the questions are: **V-49** does every reading get a ✦ of its own, as it gets a Mirror of its own · **V-171** is the breakdown under an image (Kenaz entry 6.1) the one the writer works from · **V-176** which of the three images of sphere 3.3b goes into a reading · **V-177** is this the way to an image: tension, several new images, a judge, the owner picks, then a reading · **V-178** may an approved reading stand on an image that shows only one side (the spoon, the pencil) · **V-179** does the writer get only the direction, and the bans stay in the check · **V-180** core row 4J8, without the name of the rune in sentence 2 · **V-182** “you” in the rune of the day means anyone, never the reader; and “you” in a spread · **V-183** do the two second sentences of the boot take turns · **V-187** is the whole question free for everyone registered · **V-188** is anything missing in the views of a meaning · **V-189** the heading FOR TODAY · **V-191** the English of the row “Where Rúnar asks” · **V-192** the English of the row “named and unnamed” · **V-193** the English of the row “no offered answers” · **V-194** the sharper definition of the rune of the day · **V-195** the word of the symbol in the rune of the day · **V-196** the definition of ✦ · **V-197** the definition of the Mirror · **V-198** the definition of Lantern 2 · **V-199** does a visitor without an account get ✦ under the reading.
 <!-- /definice -->
 
 ## Where each cell comes from, word for word
@@ -87,28 +90,28 @@ What the questions are: **V-49** does every reading get a ✦ of its own, as it 
 - asks or says 🔶 “Everything else only says: the Runes Collection, sentences 1 to 3, ✦, the Mirror and Lantern 1” — `kostra-v4.md`, Where Rúnar asks
 - may say “you” ✅ “the thought, the Mirror and the rune of the day never say "you"” — `single.md`, who is addressed
 - image ✅ “the deeper meaning without the image” — `myslenka.md`, content
-- length 🔶 “one line of up to 12 words” — `myslenka.md`, shape
+- length 🔶 “one short sentence of up to 12 words” — `myslenka.md`, definition
 
 **Mirror (on screen: The Reflection)**
 - what it is for ✅ “the action of the image translated into what happens to people, with an empty place where everyone puts in their own theme” — `zrcadlo.md`, content
-- asks or says 🔶 “statements, never a question” — `zrcadlo.md`, shape
+- asks or says 🔶 “Statements, never a question, in about three movements” — `zrcadlo.md`, definition
 - may say “you” ✅ “the thought, the Mirror and the rune of the day never say "you"” — `single.md`, who is addressed
 - image ✅ “Rune of the day, ✦, Mirror and Lantern have no image” — `kostra-v4.md`, 4J4
 - length ✅ “The Mirror has about three movements” — `pravidla-textu.json`, T28
 
 **Lantern 1**
-- what it is for 🔶 “sees what tells them there which side the matter is on” — `lucerna.md`, Lantern 1
-- asks or says 🔶 “it ends with a full stop” — `lucerna.md`, Lantern 1
+- what it is for 🔶 “One sign by which it can be noticed on which side the matter is” — `lucerna.md`, Lantern 1
+- asks or says 🔶 “A statement in one or two movements” — `lucerna.md`, Lantern 1
 - may say “you” ✅ “"You" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question” — `single.md`, who is addressed
 - image ✅ “Rune of the day, ✦, Mirror and Lantern have no image” — `kostra-v4.md`, 4J4
-- length 🔶 “about two movements each, up to 25 words” — `lucerna.md`, shape
+- length 🔶 “one or two movements, up to 25 words” — `lucerna.md`, Lantern 1
 
 **Lantern 2**
 - what it is for ✅ “Lantern 2 is mindfulness: a short pause of noticing, hidden in the sentence” — `pravidla-textu.json`, T27
 - asks or says ✅ “first a plain observation of how the tension of the sphere works on attention (no judging, no claim about the person), then one question for the road that leads only to noticing what is here now” — `pravidla-textu.json`, T27
 - may say “you” ✅ “"You" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question” — `single.md`, who is addressed
 - image ✅ “Rune of the day, ✦, Mirror and Lantern have no image” — `kostra-v4.md`, 4J4
-- length 🔶 “about two movements each, up to 25 words” — `lucerna.md`, shape
+- length 🔶 “in two movements, up to 25 words” — `lucerna.md`, Lantern 2
 
 **Life rune**
 - what it is for ✅ “it is a discovery of the life rune: it begins with a portrait” — `zivotni-runa.md`, discovery

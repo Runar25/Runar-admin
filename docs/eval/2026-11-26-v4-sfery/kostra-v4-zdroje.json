@@ -5234,6 +5234,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H370": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session 2027-01-01; rozbor Gemini nsliNV46V19q přečtený celý.",
+   "otazka": "Which other definitions has nobody tried, and how can an untried definition hold?",
+   "vyklad": "A definition holds only once texts were really written from it and passed. The state of the trial is visible at every layer, and a wording that changes is tried again.",
+   "puvod": {
+    "otisk": "5f82456c261d",
+    "kde": [
+     "2027-01-01 18:17 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

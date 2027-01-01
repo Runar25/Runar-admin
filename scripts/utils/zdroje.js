@@ -322,9 +322,12 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
   // session četla výpis přes head a grep a konec neviděla, návrh obrazů Isy napsala bez schválených sfér. Teď stojí na prvním řádku a štítek
   // nese BLOCKED místo proposal, takže ho nese i každý zápis návrhu (kontrola verify_zdroje.js ho pak nepustí do commitu).
   const stop = chybi.length ? '⛔ MISSING APPROVED SOURCE — DO NOT WRITE THIS TEXT. Missing: ' + chybi.join(' · ') + '\n' : '';
+  // 2027-01-01 (H370): schválená definice ještě není vyzkoušená. Nezastaví (i zkouška se píše z balíčku), ale pisatel i owner to vidí v hlavičce.
+  const zk = verze === 'V4' ? (require('./zkousky_v4.js').prehled().stavy[druh] || null) : null;
+  const zkouseno = zk && zk.kod !== 'works' ? '⚠ DEFINITION NOT PROVEN: ' + zk.text.replace(/^\S+ /, '') + ' — write only a trial of a few texts, never a library.\n' : '';
   const hlava = stop + '<!-- balicek: kind=' + druh + ' version=' + verze + ' runes=' + runy.join(',') + ' fingerprint=' + otisk + ' -->\n' + label + '\n' +
     'Purpose: ' + (ucel || '<fill in: what is tested — a change, a spread, a new text>') + ' · Runes: ' +
-    (runy.map((r) => r + (interim.includes(r) ? ' (INTERIM: Collection text)' : ' (entry)')).join(', ') || '—') + '\n' +
+    (runy.map((r) => r + (interim.includes(r) ? ' (INTERIM: Collection text)' : ' (entry)')).join(', ') || '—') + '\n' + zkouseno +
     (pojmenovana ? '' : '⚠ The part „' + cast + '“ is not named in the card or the entry — use their word for it, or add the part to the card first (H180).\n') + '\n' +
     '**Use only what is below.** Labs, Czech origins, talks with Gemini and memory are not sources. If the package lists MISSING APPROVED SOURCE,\n' +
     'do not write the text: report what is missing. Copy the three lines above to the top of your draft; in the owner\'s message the Label line\n' +
