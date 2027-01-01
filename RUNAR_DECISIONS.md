@@ -185,7 +185,7 @@
 ## 2027-01-01 (10) — V4: definice platí, až když se z ní psalo a výsledek obstál
 
 - **Rozhodl:** owner 2027-01-01 (pokyn, H370): *„pokud neni definice vyznousena jak muze obstat jako definice? za me je to cerna dira ktera nas vtahuje do problemu.“* Jak to postavit, je naše volba.
-- **Proč:** z osmi druhů textu měl zkoušku platného znění jediný (runa dne) a neobstál. Z platných řádků o Lucerně 1 vzniklo menu otázek, o Lucerně 2 dechové cvičení a u ✦ prošly všechny tři texty, které owner odmítl.
+- **Proč:** z osmi druhů textu měly zkoušku platného znění dva: runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Z platných řádků o Lucerně 1 vzniklo menu otázek, o Lucerně 2 dechové cvičení a u ✦ prošly všechny tři texty, které owner odmítl.
 - **Co:** zkouška má dvě strany: pisatel bez znalosti projektu píše jen ze znění a slepý čtenář čte; soudce podle znění třídí texty, o kterých owner už rozhodl. Výsledek patří k otisku znění: změněné slovo ho ruší. „Obstála“ = aspoň 6 textů na 3 runách, projdou dvě třetiny, pustí všechny schválené a zastaví všechny odmítnuté; čísla jsou návrh.
 - **Platná znění:** žádné nové. Opravené definice runy dne, ✦, Zrcadla a Lucerny jsou návrhy V-194, V-196 až V-198; Lucerna 1 neobstála. Než owner řekne ano, balíček pro ✦, Zrcadlo, Lucernu a runu dne hlásí MISSING.
 - **Hranice:** malý vzorek, čtenář je táž rodina modelů, jen EN. Životní runa, výklady a obraz zkoušku nemají.
