@@ -1020,6 +1020,15 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [x] ✅ *(opraveno 2026-12-28 d3fca9e, DECISIONS 2026-12-28 (7) · ověřeno 2026-12-30 `verify_denik.js`)* **Poznámka u čtení v deníku** (owner *„ok. do backlogu“*): stejné pole jako u runy dne, *What stayed with you*.
   *(vede CODE-v4, prověřeno 2026-12-21: platí; patří ke kartě návratu `kostra-v4/navrat.md` (deník), spouštěč = V4 do produkce; samo pole v appce pak udělá CODE-tune)*
 
+### Hlášení z appky 2026-12-31 / 2027-01-01 (načtena 2027-01-01, CODE-web)
+- [ ] **Nota u hlasu při ťuknutí zlatě blikne** (c2eccded, v1047, runa dne; owner: *„bylo by hezké kdyby problikla. Zlaté. Zapnout, vypnout zvuk“*) → CODE-tune.
+  Při zapnutí i vypnutí, na všech místech s notou (`.nota-misto`, `.svp-nota`). Rozsvítí se jen nota, ne celý řádek: bliknutí celého prvku owner
+  vytkl 2026-10-11 a 2026-10-20 (runar-reader.css, `-webkit-tap-highlight-color`). Světlo už v CSS je (`svpDech`); při omezeném pohybu bez animace.
+- [ ] **Otázka runy v Kolekci vypadá jako myšlenka ✦** (dc6fc4b8, v1050, Tiwaz) → text CODE-v4, čeká na ownera (W-51 v `docs/stav/CODE-web.md`).
+  Je to otázka runy (4. odstavec `coll_rune`), od 2026-12-27 schválně ve stejném vzhledu jako ✦. Změřeno 2027-01-01 v EN: otázka má 11–24 slov
+  (✦ smí mít 12), do 12 se vejdou 3 z 25, 15 z 25 jsou dvě otázky spojené pomlčkou. Týž odstavec je zdroj konce čtení (`_runeQuestion`), takže jeho
+  změna mění i čtení.
+
 ### Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-25, CODE-tune; hotové: 77788a21)
 - [ ] **1de2683d — islandská vazba ve čtení (v974):** „þess að sjást enn?“ → „þess að það sjáist enn?“; věta od modelu, sledovat, jestli se vrací.
 - [ ] **322156bc, 1e9ecdd1 — Kenaz (v974), Pro CODE-v4:** dráždění, které se neřeší, narůstá; konvice jako symbol naléhavosti a směr pro 4. větu (rozhodnout se ve chvíli naléhavosti není samozřejmé). Jeho slova v bug_reports.
