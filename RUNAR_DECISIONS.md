@@ -201,3 +201,13 @@
 - **Hranice:** písmo zvětšuje v Chrome táž vlastnost jako na Androidu, skutečný telefon ani skutečný překladač nezkoušen. iPhone písmo stránek sám nezvětšuje, tam slouží „Aa“.
 - **Nosič:** `scripts/verify_jine_zobrazeni.js` (smoke), 8 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `RUNAR_BACKLOG.md`.
+
+## 2027-01-01 (12) — V4: každé pravidlo se porovná se všemi ostatními, dřív než na něj owner řekne ano
+
+- **Rozhodl:** owner 2027-01-01 (pokyn, H371): *„bohuzel tvuj audit vynechal zavazne chyby. cerne diry jak hluboky vesmir.“* · ke Gemini *„musi overit ze nemaji duplikaty, odporuji si atd.“* Jak to postavit, je naše volba.
+- **Proč:** inventura 24. 12. porovnávala řádky s ownerovými slovy a zkoušky (10) každou definici zvlášť; mezi sebou se řádky neporovnaly nikdy. Dva čistí čtenáři pak našli 26 rozporů a 10 duplikátů.
+- **Co:** zkouška má třetí stranu, křížem. Porovnané znění drží otisk v `cross.rows`; nový nebo změněný řádek je neporovnaný. Rozpor, který čeká na ownera, stojí v `cross.disagree` s číslem otázky a je vidět na stránce vrstev.
+- **Bez otázky opraveno:** rozsah T04 (platí pro všechny vrstvy, říká to samo) a dvě zastaralé věty. Platné znění se jinak neměnilo: rozpory čekají pod V-177, V-179, V-180, V-182, V-194 až V-199, V-201 a V-202.
+- **Hranice:** rozpor hledá model, ne stroj; co oba čtenáři přehlédli, se nepozná. Stroj hlídá jen to, že se porovnávalo. Duplikáty se neslučují samy, pokaždé by zmizelo jedno platné znění.
+- **Nosič:** `scripts/utils/zkousky_v4.js` (`--tabulka`, `--krizem`, útoky v `--test`, volá ho `scripts/verify_kostra_v4.js`), `scripts/utils/ano.py` (k neporovnanému řádku „ano“ nezapíše, ani v `kostra/pravidla-textu.json`), `scripts/utils/vrstvy_v4.js` (rozpory na stránce).
+- Affected doc(s): `kostra/zkousky-v4.json`, `kostra/vrstvy-v4.md`, `kostra/pravidla-textu.json`, karty V4, `docs/eval/2027-01-01-zkousky-definic/README.md`, `docs/eval/2026-12-19-kontrola-systemu/README.md`, `docs/stav/CODE-v4.md`.
