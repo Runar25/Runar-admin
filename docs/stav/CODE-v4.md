@@ -11,7 +11,7 @@
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
 - Po každém bloku a po zhuštění si sám projdi postup (owner 12-28). Do toho patří i **karta rozhraní** `kostra/rozhrani-v4.md` a ownerovy zprávy v jiných sessions z toho dne: rozhodnutí, která tam padla, srovnat s kartami V4 a napřed dohledat, jestli už zapsaná nejsou (owner 2026-12-30).
 - Když `--cidlo` hlásí změnu `kostra/rozhrani-v4.md`: přečíst, srovnat karty V4, `node scripts/verify_kostra_v4.js --srovnano`.
-- **Náprava (H245):** `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; šest vět do CLAUDE.md až po týdnu (DECISIONS 2026-12-25 (1)). Krok 1 změřit 2027-01-01: `python -X utf8 docs/eval/2026-12-19-kontrola-systemu/mereni_napravy.py 2026-12-26` a předložit ownerovi. Měření z 20. 12. (oddíl 8.3, termín 27. 12.) neověřeno.
+- **Náprava (H245):** `docs/eval/2026-12-19-kontrola-systemu/naprava.md`; týden změřen 2027-01-01, výsledek a otázku (T-60) vede CODE-tune. Měření z 20. 12. (oddíl 8.3, termín 27. 12.) neověřeno.
 - Karty: 74 řádků bez jeho slov je 🔶 (93e8993), 82 z jeho slov zůstává ✅.
 
 ## Pozor na
