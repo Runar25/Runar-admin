@@ -5,6 +5,47 @@
 and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are English until then.
 
 ## First opening, choosing a reading, help
+🔶 Proposal 2027-01-01, the owner saw it only as part of the preview `docs/nahledy/2027-01-01-v4-na-zkousku.html`; the English is a proposal too. Labels the app already has are not repeated.
+Checked: GreynirCorrect clean; a blind proofreader found all three planted mistakes and one real one (*Allt í einu* = "suddenly", now *Rúnirnar saman*). The corpus did not answer for
+*lestur um rúnina*, *láta hér við sitja* and *á fleiri en einn veg*: those stand on the proofreader and Greynir only.
+| EN | IS |
+|---|---|
+| YOU ▾ | ÞÚ ▾ |
+| FIRST TIME HERE? | ERTU HÉR Í FYRSTA SINN? |
+| YES, SHOW ME HOW | JÁ, SÝNDU MÉR |
+| Draw your first rune with help. | Dragðu fyrstu rúnina með leiðsögn. |
+| I KNOW MY WAY | ÉG RATA |
+| Go straight to the runes. | Farðu beint í rúnirnar. |
+| Whenever you need help again, tap | Ef þú þarft hjálp seinna skaltu ýta á |
+| at the top of the screen. | efst á skjánum. |
+| Each stone carries a rune. Tap the button and one of them will be yours for today. | Á hverjum steini er rún. Ýttu á hnappinn og ein rún fylgir þér í dag. |
+| This is a sentence for your day. It does not tell the future. Keep it with you, or let it go. | Þetta er setning fyrir daginn. Hún spáir ekki fyrir um framtíðina. Hafðu hana með þér eða slepptu henni. |
+| If you want to know more, the rune has a whole reading for you. You can also stop here. | Ef þú vilt vita meira bíður þín heill lestur um rúnina. Þú mátt líka láta hér við sitja. |
+| A rune can be read in more than one way. Choose the one that draws you, or let the runes decide. | Rún má lesa á fleiri en einn veg. Veldu þann sem kallar á þig eða láttu rúnirnar velja. |
+| Tap the note if you want to listen. Read slowly and notice what stays with you. | Ýttu á nótuna ef þú vilt hlusta. Lestu hægt og taktu eftir því sem situr eftir. |
+| NEXT | ÁFRAM |
+| GOT IT | ÉG SKIL |
+| DONE | LOKIÐ |
+| Your rune for today, | Rúnin þín í dag, |
+| A new rune waits for you tomorrow. | Á morgun bíður þín ný rún. |
+| your sentence for today comes from here | setning dagsins kemur héðan |
+| CHOOSE YOUR READING | VELDU LESTUR |
+| One rune for today | Ein rún fyrir daginn |
+| One rune, one image | Ein rún, ein mynd |
+| How it came to this | Hvernig leiðin lá hingað |
+| One matter from all sides | Eitt mál frá öllum hliðum |
+| Where it is moving | Hvert stefnir |
+| The whole picture | Heildarmyndin |
+| Choose what you want explained. | Hvað viltu fá útskýrt? |
+| All together | Rúnirnar saman |
+| First time with the Norns? | Nornirnar í fyrsta sinn? |
+| First time with the Compass? | Áttavitinn í fyrsta sinn? |
+| First time with the Horseshoe? | Skeifan í fyrsta sinn? |
+| First time with Yggdrasil? | Yggdrasill í fyrsta sinn? |
+| SHOW ME | SÝNDU MÉR |
+| I KNOW HOW | ÉG KANN ÞETTA |
+| Twenty-five runes, each with a meaning of its own. | Tuttugu og fimm rúnir, hver með sína merkingu. |
+| SAVED ✓ | VISTAÐ ✓ |
 
 ## Rune of the day
 
