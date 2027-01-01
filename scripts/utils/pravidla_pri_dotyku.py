@@ -456,9 +456,11 @@ _KARTA_V_PRIKAZU = re.compile(r'(?<![\w-])kostra/(?:[\w*.-]+\.md|pravidla-textu\
 
 def pasti(cmd):
     out = []
-    m = re.search(r"<<-?\s*['\"]?([A-Za-z_]\w*)['\"]?", cmd)
-    telo = cmd[cmd.find('\n', m.end()) + 1:] if (m and '\n' in cmd[m.end():]) else ''
-    if telo and chr(92) in telo:
+    # tělo končí řádkem se značkou: zpětné lomítko v dalším příkazu za ní není vada (falešný poplach 2027-01-01)
+    def tela():
+        for m in re.finditer(r"<<-?\s*['\"]?([A-Za-z_]\w*)['\"]?", cmd):
+            if '\n' in cmd[m.end():]: yield re.split(r'(?m)^[ \t]*' + m.group(1) + r'[ \t]*\r?$', cmd[cmd.find('\n', m.end()) + 1:], maxsplit=1)[0]
+    if any(chr(92) in telo for telo in tela()):
         out.append('⛔ PAST: heredoc se zpětným lomítkem v těle — tady se z \\n stane konec řádku a escapování se rozbije (memory '
                    'CLAUDE.md §30 „Pasti v příkazech“; 2026-10-11 se to stalo 2×). Skript napiš nástrojem Write do scratchpadu a spusť ho.')
     # `cat` bez souboru čte vstup, který v neinteraktivním příkazu nikdy nepřijde → příkaz visí do vypršení (2026-10-11: zablokovalo
@@ -950,6 +952,8 @@ def samotest():
     chk('27c. cut nad git logem, kontrolou a kódem i grep karty bez cut projdou', all(V('Bash', sid='d%d' % i, command=c) is None for i, c in enumerate((
         'git log --oneline -3 -- kostra/runar.md | cut -c1-200', 'node scripts/verify_kostra_v4.js | cut -c1-200', 'grep -n x v2/runar-app.js | cut -c1-200',
         'grep -n "voice" kostra/runar.md', 'grep -n "voice" kostra/runar.md; git log -2 | cut -c1-90'))))
+    chk('26b. zpětné lomítko až za koncem heredocu projde', V('Bash', sid='p1b', command='python - <<' + chr(39) + 'EOF' + chr(39) + chr(10) + 'print(1)' + chr(10) + 'EOF' + chr(10) + 'grep -n "a' + chr(92) + '.b" soubor.txt') is None)
+    chk('26c. druhý heredoc s \\n v těle → past', V('Bash', sid='p1c', command='python - <<EOF' + chr(10) + 'print(1)' + chr(10) + 'EOF' + chr(10) + 'python - <<KONEC' + chr(10) + 'print("a' + chr(92) + 'nb")' + chr(10) + 'KONEC') is not None)
     chk('27. heredoc bez zpětného lomítka projde', V('Bash', sid='p2', command='cat <<EOF' + chr(10) + 'ahoj' + chr(10) + 'EOF') is None)
     chk('67. cd <repo> && příkaz → past', V('Bash', sid='p67', command='cd /c/x/repo && git status') is not None)
     chk('68. cd "<repo>"; příkaz → past', V('Bash', sid='p68', command='cd "C:/x/repo"; git log -1') is not None)

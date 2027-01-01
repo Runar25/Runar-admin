@@ -191,3 +191,13 @@
 - **Hranice:** malý vzorek, čtenář je táž rodina modelů, jen EN. Životní runa, výklady a obraz zkoušku nemají.
 - **Nosič:** `scripts/utils/zkousky_v4.js` s útoky v `--test` (volá ho `scripts/utils/vrstvy_v4.js`, a tím `scripts/verify_kostra_v4.js`), `scripts/utils/ano.py` (ano bez zkoušky nezapíše), `scripts/utils/zdroje.js` (varování pisateli).
 - Affected doc(s): `kostra/zkousky-v4.json`, `kostra/vrstvy-v4.md`, karty V4, `docs/eval/2027-01-01-zkousky-definic/README.md`, `docs/stav/CODE-v4.md`.
+
+## 2027-01-01 (11) — Větší písmo telefonu, vysoký kontrast, tisk a překladač
+
+- **Rozhodl:** owner 2027-01-01 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Nález:** při větším písmu telefonu se uřízla rada pod jménem runy (islandsky už při 130 %), při 160 až 200 % i nabídka, přepínač jazyka, záložky cesty, zásady soukromí a tlačítka výkladů. Vysoký kontrast smazal tlačítko nabídky, šipku u jména a čáry u noty. Vytištěné čtení bylo žluté a světle šedé na bílém. Překladač v prohlížeči dostával nově vypisovaný text po jednom slově.
+- **Co:** co se nevejde, se zalomí; při běžném písmu se nic nezměnilo (rozměry před a po na šířkách 320 až 1200). Překládá-li stránku prohlížeč, ukáže se text najednou. Tisk je černě na bílém, jen kámen a text, bez lišt a tlačítek.
+- **Past:** `runar-reader.css` načítá i web a tiskne s ním kartu Rúnakort v barvách → tisková pravidla platí jen pod `.appka` a `.strana`.
+- **Hranice:** písmo zvětšuje v Chrome táž vlastnost jako na Androidu, skutečný telefon ani skutečný překladač nezkoušen. iPhone písmo stránek sám nezvětšuje, tam slouží „Aa“.
+- **Nosič:** `scripts/verify_jine_zobrazeni.js` (smoke), 8 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `RUNAR_BACKLOG.md`.

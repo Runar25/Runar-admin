@@ -492,12 +492,20 @@ PRIPADY = [
  ('chyti', 'verify_cekani.js', 'v2/runar-reader.css', 'replace', ".word.on{color:var(--gold);", ".word.on{color:inherit;"),   # slovo nezačne zlaté
  ('chyti', 'verify_cekani.js', 'v2/runar-reader.css', 'replace', ".word.on.done{color:inherit;", ".word.on.done{"),   # text zůstane zlatý
  ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', "slova.forEach(s => s.replaceWith(s.textContent));", ""),   # po dopsání zůstanou stovky prvků
- ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', "if (bezPohybu()) { resolve(true); return; }", ""),   # omezený pohyb: text se stejně vypisuje
+ ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', "if (bezPohybu() || _prekladaSe()) { resolve(true); return; }", ""),   # omezený pohyb: text se stejně vypisuje
  ('chyti', 'verify_cekani.js', 'v2/runar-config.js', 'replace', "stream_max_ms: 15000,", "stream_max_ms: 60000,"),   # dlouhý výklad se píše přes půl minuty
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _pustZamek(_cteniBezi);\n", ""),   # START OVER při psaní čeká na dopsání
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "return cele && _rtNyni() === _rt;", "return true;"),   # Ask starého čtení se ukáže po START OVER
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _renderSegments(outId, _lastSegs);\n", ""),   # hlas při psaní nemá co zlatit
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _hlasMisto(_hlasSmi);\n  var psani", "  var psani"),   # nota při psaní chybí
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ".runa-rada{display:block;min-height:34px;", ".runa-rada{display:block;height:34px;"),   # rada pod jménem runy se při větším písmu uřízne
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', "gap:7px;min-height:44px;padding:0 4px;", "gap:7px;min-height:44px;white-space:nowrap;padding:0 4px;"),   # nabídka při větším písmu přeteče
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', "#sp-lang-sec .lang-toggle{flex:1 0 auto;width:auto;}", "#sp-lang-sec .lang-toggle{flex:1;}"),   # přepínač jazyka se v menu uřízne
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ".journey-per{display:flex;flex-wrap:wrap;", ".journey-per{display:flex;"),   # záložky cesty přetečou
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ".hamburger-btn span,.auth-user::after{background:ButtonText;", ".auth-user::after{background:ButtonText;"),   # vysoký kontrast: tlačítko nabídky zmizí
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ":is(.appka,.strana) *{color:#000!important;", ":is(.appka,.strana) *{"),   # tisk: světlý text na bílém
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ":is(.appka,.strana) *{color:#000!important;", "body *{color:#000!important;"),   # tisk karty Rúnakort na webu zčerná
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-utils.js', 'replace', "if (bezPohybu() || _prekladaSe())", "if (bezPohybu())"),   # překladač dostane text po slovech
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "setInterval(_rodHlidejDen, 30000);", ""),   # další den se nevrátí v appce, která je celou dobu na očích
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "localStorage.setItem('runar_rod_den', _rodTazeno);", ";"),   # po znovuotevření bez signálu zase visí
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "el.style.visibility = _rodVi === klic ? '' : 'hidden';", ""),   # taženo jinde: tlačítko problikne

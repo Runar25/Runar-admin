@@ -81,7 +81,7 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
       ok('(J) při psaní jde pustit hlas s celým textem, Ask přijde až po dopsání', i.hlas && i.cely && !i.zamek && !i.ask && i.askPo === 1, i);
       const j = await s.beh(JEDNA + `pust_({ text: ${JSON.stringify(DLOUHY)} }); await cekej(1200); resetReader(); await cekej(100);
         var o = { formular: document.getElementById('reader-setup').style.display, ven: document.getElementById('reader-output').style.display }; await cte; await cekej(200);
-        o.zpet = document.getElementById('reader-output').style.display; o.ask = videt('#ask-runar').length; return o;`);
+        o.zpet = document.getElementById('reader-output').style.display; o.ask = document.getElementById('ask-runar').style.display !== 'none'; return o;`);   // zapnutý, ne viditelný: celé čtení je po START OVER skryté a zkouška by nic neviděla (útok prošel 2027-01-01)
       ok('(J) START OVER při psaní platí hned a staré čtení se nevrátí', j.formular === 'block' && j.ven === 'none' && j.zpet === 'none' && !j.ask, j);
       const k = await s.beh(TAH + `_setSpreadMode('norns'); var g = document.querySelectorAll('#reader-grid .rb'); for (var x = 0; x < 3; x++) { g[x].click(); await readRune(); } var cte = readRune(); await cekej(200);
         pust_({ text: JSON.stringify({ reading: 'x', segments: [0, 1, 2].map(function (n) { return { rune: RUNES[n].n, text: 'Part ' + n + ' ' + ${JSON.stringify(DLOUHY)} }; }) }) }); await cekej(1300);

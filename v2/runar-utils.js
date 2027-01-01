@@ -1284,11 +1284,13 @@ function showToast(msg, opt) {
 // posouvala rozepsaný řádek do stran (2026-12-30). text chybí = odkryje se, co v prvku už je, i s částmi výkladu (.rseg), takže hlas puštěný při
 // psaní má co zlatit. Řídí se časem, ne počtem tiků: na schované záložce prohlížeč tiky zpomalí a text by se po návratu teprve psal.
 // Slib vrátí false, když text mezitím nahradil jiný. Při omezeném pohybu je text vidět hned.
+// Překládá stránku prohlížeč? Chrome značí <html>, Edge přeložené prvky. Text po slovech by překládal po jednom slově (2027-01-01).
+function _prekladaSe() { return /\btranslated-(ltr|rtl)\b/.test(document.documentElement.className) || !!document.querySelector('[_msttexthash]'); }
 function stream(id, text) {
   return new Promise(resolve => {
     const el = document.getElementById(id); if (!el) { resolve(false); return; }
     if (text != null) el.textContent = text;
-    if (bezPohybu()) { resolve(true); return; }
+    if (bezPohybu() || _prekladaSe()) { resolve(true); return; }
     const uzly = [], slova = [], kdy = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) uzly.push(w.currentNode);
     let cas = 0;
