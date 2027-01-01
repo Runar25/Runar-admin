@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-65
+**Poslední číslo otázky:** W-67
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -29,7 +29,8 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- žádná
+- **W-66** (2027-01-01) IS název návodu „Hvernig lestur verður til“ zkrátit na „Svona les Rúnar“?
+- **W-67** (2027-01-01) EN „How a reading works“ stejně na „How Rúnar reads“? (README náhledů 2027-01-01, „Kratší názvy návodů“)
 
 ## Zodpovězeno
 - (2027-01-01) W-65, W-62 „ano, kameny počkají na V4, návody přesuň do lišty“ → kameny u jmen: README náhledů 2027-01-01; návody předané CODE-tune.

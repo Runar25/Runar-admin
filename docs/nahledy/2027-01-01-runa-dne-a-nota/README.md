@@ -115,6 +115,21 @@ Owner: *„ano, kameny počkají na V4, návody přesuň do lišty“*
 - **Návody v liště** (`stranka6.py`, část 2): do dnešní appky. Oba názvy v jednom řádku pod názvem obrazovky, každý přesně půl šířky, výška 44 px, text na střed a smí se zalomit na dva řádky (15 px na řádek, `text-wrap:balance`).
   Změřeno při 10,5 px: EN i IS se vejdou na 360 px, IS i na 320 px, nejvýš dva řádky. Oprava řádku „Hranice“ u W-62: užší rozpal ani menší písmo není potřeba.
 
+## Kratší názvy návodů (W-66, W-67)
+Owner: *„muzeme IS verze udelat jinak lepe kratsi?“* Šířka na jeden řádek při 10,5 px; na 360 px telefonu má každý název 164 px.
+
+| název | šířka | kontrola |
+|---|---|---|
+| Hvernig lestur verður til (dnes) | 207 | dva řádky |
+| **Svona les Rúnar** | 133 | Greynir čisté · korpus „svona les“ 26 · slepý korektor 4/5 · sedí i do věty `wts_note` |
+| Um lesturinn | 111 | korpus 73 · 4/5, ale vede čtenáře k tomuhle jednomu čtení |
+| Svona virkar lestur | — | 2/5, „lestur“ bez členu zní jako čtení knih → ne |
+| **Áður en við byrjum** (dnes) | 155 | 5/5, vejde se → neměnit |
+| Fyrir lesturinn | 128 | korpus 556 · 3/5, dvojznačné („před čtením“ i „pro čtení“) → ne |
+| How a reading works (dnes) | 171 | dva řádky |
+
+Korektor (podagent, bez původu vět) našel obě nastražené chyby a správnou větu nechal. Korpus na obraty o čtyřech a více slovech neodpovídá (chyba 500).
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|
