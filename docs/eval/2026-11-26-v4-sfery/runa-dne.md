@@ -170,3 +170,18 @@ balíček `zdroje.js` (otisk 02a4810dd3) psaní runy dne zatím zastavuje, proto
 
 **Čistý test druhé věty u boty** (čtenář dostal jen začátek, n = 1 na variantu): že v botě bude něco menšího, čekal na 58 % po samotné první větě, na 55 % s #284 a na 77 % s #235. Napovídá tedy hlavně *like a stone* v první větě;
 #235 velikost neřekne, ale říct „keeps the size it feels“ napoví, že se změní. Všichni tři čtenáři jmenovali tytéž dvě situace: neotevřený dopis a nevyslovenou věc mezi dvěma lidmi.
+
+## 14. Kde všude se Rúnar ptá (lab, 2027-01-01, H363)
+Počty ověřené v kódu: Kolekce končí otázkou u 25 z 25 run (EN i IS) · věta 4 pevných čtení Kenazu 10 z 10 · jejich ✦ 0 z 10.
+
+| krok | dnes nebo v návrhu | návrh | na co se ptá |
+|---|---|---|---|
+| runa dne | otázka (H355) | ptá se | na život |
+| Kolekce | otázka vždy | **říká** | — |
+| čtení, věta 4 | otázka vždy | ptá se | na věc v obraze |
+| ✦ | V4 zkouška napůl (H226) | **říká** | — |
+| Zrcadlo | výrok (H210) | říká | — |
+| Lucerna 2 | otázka na cestu (H123) | ptá se | na další krok |
+
+**Proč:** runa dne a Kolekce čerpají z téhož jádra a z jedné vede okno na druhou, takže by se člověk ptal dvakrát na totéž. ✦ stojí hned za otázkou věty 4 a dvě otázky po sobě se ruší. Nejdelší cesta má tři otázky, cesta Rune Seekera dvě.
+**Pozor:** dnešní čtení v2 bere otázku z Kolekce jako zdroj konce (`_runeQuestion`), takže mizí z obrazovky, ne z dat; její obsah je zároveň zásoba pro runu dne. Nezměřeno, jak to působí na člověka.

@@ -5123,6 +5123,21 @@
      "nenalezeno"
     ]
    }
+  },
+  "H363": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session CODE-web 2027-01-01 16:25, dohledána v přepisu.",
+   "otazka": "How does the question in the Runes Collection fit the whole system?",
+   "vyklad": "Rúnar asks in many places and it must not be too much; every question needs its own reason along the whole way of a person.",
+   "puvod": {
+    "otisk": "962c0b658a51",
+    "kde": [
+     "2027-01-01 16:25 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

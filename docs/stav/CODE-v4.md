@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-189
+**Poslední číslo otázky:** V-190
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -20,7 +20,7 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- **V-186** definice runy dne (řádek `one question`)? · **V-187** zdarma pro registrované? · **V-188** chybí něco v pohledech (karta sfér)? · **V-189** nadpis FOR TODAY? Po „ano“: řádek „Needed to write“, pak celá knihovna a Kolekce (BACKLOG, H360).
+- **V-186** definice runy dne (řádek `one question`)? · **V-187** zdarma pro registrované? · **V-188** chybí něco v pohledech (karta sfér)? · **V-189** nadpis FOR TODAY? · **V-190** po otázce vždy výrok, Kolekce bez otázky? Po „ano“: řádek „Needed to write“, pak celá knihovna a Kolekce (BACKLOG, H360).
 - **V-171** je heslo §6.1 (M1 a M6) ten rozklad, který owner myslel? Po „ano“ přejde na něj kontrola v `zdroje.js` a vzorový list skládá skript.
 - **V-176** který obraz 3.3b vezmeme pro čtení (#281 džbán, #283 koš u kamen, kočka #277)?
 - **V-177** je cesta „napětí → nové obrazy → soudce → owner vybere → čtení“ to, co owner myslel?
