@@ -237,3 +237,12 @@
 - **Hranice:** kontroly v prohlížeči se s jiným datem nepouštěly. Firefox a Safari naživo nezkoušeny.
 - **Nosič:** `scripts/verify_prompt_skladani.js` (smoke ㊌), `scripts/verify_doc_length.js` (smoke ㉝), `scripts/utils/backlog_prehled.js --test` (smoke ㊢).
 - Affected doc(s): `RUNAR_BACKLOG.md`, `RUNAR_PRICING.md`, `RUNAR_EVAL_LOG.md`.
+
+## 2027-01-01 (1) — Uspaný počítač není zaseknutá kontrola
+
+- **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Vada:** strop 840 s běžel i ve spánku. 2026-12-31 po zavření víka spadlo pět správných útoků, push se nekonal a útoky se pouštěly znovu.
+- **Co:** trvá-li jedno pětivteřinové čekání přes minutu, počítač spal. Ten čas se do stropu nepočítá a kontrola se zopakuje, nejvýš dvakrát.
+- **Hranice:** ověřeno podvrženými hodinami, skutečným zavřením víka ne. Jen pro útoky; smoke při pushi spánek nepozná.
+- **Postup:** změna spouštěče zneplatní všech 673 útoků (přes hodinu). Napřed celá v odděleném worktree se sdílenou mezipamětí, teprve pak commit.
+- **Nosič:** `scripts/protipriklady.py --test-cache` (pouští `scripts/verify_samotesty.py`). Affected doc(s): žádný.
