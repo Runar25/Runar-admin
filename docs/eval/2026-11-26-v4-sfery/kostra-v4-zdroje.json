@@ -5284,6 +5284,42 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H373": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "ownerovy výměny 32 a 33 v rozhovoru Gemini RNw9Txkv8FnD, přečtené celé 2027-01-01; odkaz poslal do této session.",
+   "otazka": "Is a system built on definitions the right one for 25 runes?",
+   "vyklad": "He asks whether 25 finished runes will really come out of it. Tried in the lab of definition tests, section 8.",
+   "puvod": {
+    "otisk": "e7e823716c19",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179"
+    ],
+    "nejnizsi_shoda": 0.4,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
+  },
+  "H374": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "ownerovy výměny 32 a 33 v rozhovoru Gemini RNw9Txkv8FnD, přečtené celé 2027-01-01; odkaz poslal do této session.",
+   "otazka": "Can the system be simpler and, above all, better without throwing the work away?",
+   "vyklad": "Simplify first of all what we ask of him; the measure is a better text, not a shorter list. If something is not clear, ask. Our answer waits for him as V-204.",
+   "puvod": {
+    "otisk": "21dceabb1069",
+    "kde": [
+     "2026-12-13 17:13 session 12b7cce8",
+     "2026-12-17 18:53 session 19d97179",
+     "2027-01-01 21:20 session 009e0353"
+    ],
+    "nejnizsi_shoda": 0.38,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }

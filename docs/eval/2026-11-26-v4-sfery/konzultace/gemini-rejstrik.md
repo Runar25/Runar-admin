@@ -112,3 +112,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2027-01-01 | https://share.gemini.google/0NSxuQPjJDfY | runa dne: jedna otázka z podstaty runy, nezamykat do sféry, pohledy na význam; H355, H356, podklady `runa-dne.md` (dopsáno 2027-01-01) |
 | 2027-01-01 | https://share.gemini.google/0Uuh5sNCguHT | co audit V4 vynechal: rozpory a duplikáty mezi definicemi, nejasné rozsahy, slabé protipříklady, třetí zkouška křížem; H371, lab zkoušek definic §5 |
 | 2027-01-01 | https://share.gemini.google/0XsjAL4270yO | kontrola otázek 182, 194, 196, 198, 199, 201 a pak vlastních výtek: předčasná ✅ u ✦, oheň v 194 proti 195, rozsah 199, dvě díry v pravidle přednosti; lab zkoušek definic §7 |
+| 2027-01-01 | https://share.gemini.google/RNw9Txkv8FnD | je systém definic správný pro 25 run a nejde to jednodušeji; Gemini: jedna stránka a vzory místo definic, dávky a výběr; H373, H374, zkouška v labu zkoušek definic §8 (vzory nevyhrály, dávky a výběr ano) |
