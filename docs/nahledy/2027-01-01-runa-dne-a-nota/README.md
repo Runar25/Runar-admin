@@ -130,6 +130,20 @@ Owner: *„muzeme IS verze udelat jinak lepe kratsi?“* Šířka na jeden řád
 
 Korektor (podagent, bez původu vět) našel obě nastražené chyby a správnou větu nechal. Korpus na obraty o čtyřech a více slovech neodpovídá (chyba 500).
 
+## Kolik místa berou návody (W-68, `stranka9.py` → [`../2027-01-01-navody-kolik-mista.html`](../2027-01-01-navody-kolik-mista.html))
+Owner: *„popripade font tvochu mensi, ale lista stejne velka. / me spis jde o to aby to nezabiralo moc mista pro neco co muze byt dulezitejsi. kde se ted vsude na zacatku objevuji tyto dve vety? porovnej pro v4 sedign.“*
+
+**Kde dnes jsou** (appka v1050): oba názvy jen na obrazovce čtení, ve formuláři nad kameny, i pro návštěvníka. Okno WHERE TO START na první návod odkáže větou (`wts_note`). Novému účtu se po prvním přihlášení otevře sám, jednou (`_navodPoPrvnimPrihlaseni`).
+
+| podoba | posune stránku o | stav |
+|---|---|---|
+| dnes: dva řádky | 116 px (změřeno v appce na 360 px) | — |
+| lišta s oběma názvy, písmo 9,5 px | 34 px | 🔶 |
+| jedno slovo na řádku s názvem obrazovky, oba návody jako záložky v panelu | 0 | 🔶 W-68, doporučeno |
+| návrh V4: HOW IT WORKS na řádku s volbami SINGLE RUNE a FOR ME, oba návody jako záložky | 0 | `rozhrani-v4.md` krok 1, rozmístění 🔶 |
+
+Vpravo na řádku s názvem dnes nic není; vlevo bývá ‹ BACK. Na počítači řádek nese šipky ‹ ›, tam se místo musí ověřit při stavbě.
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|
