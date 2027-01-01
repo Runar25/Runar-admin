@@ -1,14 +1,14 @@
 # CODE-web — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-76
+**Poslední číslo otázky:** W-77
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
 - **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune.
-- **Až bude naživo v1059 nebo novější** (owner 2027-01-01 „zkontroluj appku naživo, až vyjde“): projít IS i EN: čekání na text a los runy dne, nota,
-  text ze zlaté do bílé, světlo na proužku, HOW IT WORKS u názvu (i u hotového čtení), zásady soukromí z webu (`#lang=`). 1. 1. ve 21:21 UTC byla naživo v1050.
+- **Appka v1060 prošlá naživo 2027-01-01** (IS i EN, 390 px; HOW IT WORKS 320 až 1280 px): čekání, los runy dne, nota, zlatý text, světlo na proužku
+  a zásady z webu sedí. Čtení se zástupným textem bez přihlášení; neověřeno: skutečné čtení a jeho hlas, deník, nota u runy dne, skutečný telefon.
 - **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
   `supabase-pro-rozhodnuti` (2027-03-15).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
@@ -29,6 +29,7 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-77** (2027-01-01) Má se v dnešní appce i text runy dne objevovat po slovech ze zlaté do bílé jako čtení?
 
 ## Zodpovězeno
 - (2027-01-01) W-75, W-76 „ano, druhá Lucerna bez hlasu a Aa do menu“ → V4, zkušební verze to tak už má; předáno CODE-tune a CODE-v4.
