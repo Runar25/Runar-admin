@@ -47,6 +47,14 @@ function tabulka(kostra) {
   return radky;
 }
 
+// 2027-01-01 (owner H378: „ja tam jaksi nevidim ze by to bylo vytvorene ze sfere“): hlášení „nemá schválené sféry“ mlčelo o tom, že návrh sfér leží
+// v knihovně, a session pak napsala plán pěti run bez nich. Návrh není zdroj textu, ale kdo sféry hledá, má vědět, kde jsou.
+const NAVRH_SFER = 'docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json';
+function navrhSfer(runa, cteni) {
+  try { const s = JSON.parse(cteni(NAVRH_SFER)).runy[runa].sfery, k = Object.keys(s).length; return k ? ' (návrh, není zdroj: ' + k + '× v ' + NAVRH_SFER + ')' : ''; }
+  catch (e) { return ''; }
+}
+
 // ---------- karta: jen platné ----------
 const NEZDROJ_ODDIL = /^#{2,3} (Gaps and open|Open and waiting|Waiting ideas|Sources|Not on this card)/;
 function karta(text) {
@@ -265,7 +273,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     if (/^collection/.test(radek.vyznam) || !h) {
       const kol = (io.kolekce || kolekce)(runa);
       if (!kol) { chybi.push('význam runy ' + runa + ': heslo ani text v Kolekci'); continue; }
-      if (/spheres/.test(radek.vyznam)) chybi.push('sféry runy ' + runa + ': runa nemá heslo, tedy ani schválené sféry');
+      if (/spheres/.test(radek.vyznam)) chybi.push('sféry runy ' + runa + ': runa nemá heslo, tedy ani schválené sféry' + navrhSfer(runa, io.cti));
       if (/^collection/.test(radek.vyznam)) casti.push('## ' + runa + ' — Collection text (source for today\'s app)\n' + kol);
       else { interim.push(runa); casti.push('## ' + runa + ' — INTERIM: Collection text (the rune has no entry yet, H179; say so in the draft)\n' + kol); }
       if (druh === 'rune entry') { const o = io.cti('RUNAR_POPISY_RUN.md'); if (o) casti.push('## ' + runa + ' — origin (RUNAR_POPISY_RUN.md, only for writing the entry; never quoted as approved)\n(see the section of ' + runa + ' in RUNAR_POPISY_RUN.md)'); }
@@ -275,7 +283,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     jmenaCasti.push(h);
     if (!e.zdroj.length) chybi.push('heslo ' + runa + ': žádný schválený oddíl');
     // sféry (KOSTRA „entry + spheres“): Zrcadlo, obraz i čtení se píšou ke sféře — bez schválených sfér je to díra, ne volnost (měření 2026-12-16 B: neschválené sféry Isy z labu)
-    if (/spheres/.test(radek.vyznam) && !e.zdroj.some((o) => /^## .*spheres?/im.test(o))) chybi.push('sféry runy ' + runa + ': heslo nemá schválený oddíl se sférami');
+    if (/spheres/.test(radek.vyznam) && !e.zdroj.some((o) => /^## .*spheres?/im.test(o))) chybi.push('sféry runy ' + runa + ': heslo nemá schválený oddíl se sférami' + navrhSfer(runa, io.cti));
     casti.push('## ' + runa + ' — rune entry, approved sections\n' + e.zdroj.join('\n\n'));
     const roz = rozklady(h);
     const bezRozkladu = (co) => 'rozklad pod obrazem runy ' + runa + ' (heslo oddíl 7.1, ✅ H288 „before any sentence is written“): ' + co;

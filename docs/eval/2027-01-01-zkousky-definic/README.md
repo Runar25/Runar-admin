@@ -293,42 +293,61 @@ Neplatí: že §9 je první návrh tohoto druhu. Je to nejmíň čtvrtý; to vid
 **Kdy přestat:** když owner z pěti run nevezme aspoň tři čtení, cesta do šířky nefunguje a další runy se nepíšou. Když Zrcadlo modelu neprojde aspoň v 7 z 10, zůstává psané.
 **Riziko:** bez schválených sfér se část textů možná přepíše; proto jedno čtení na runu, ne tři.
 
-## 11. Plán zkoušek A a B (H377)
-**Rozhodnutí ownera:** k V-206 ano, obojí; napřed přesný plán. **Nic z toho neběží, dokud owner neřekne ano k plánu (V-207).**
+## 11. Plán zkoušek A a B, druhé znění: ze sfér (H377, H378)
+**Rozhodnutí ownera:** k V-206 ano, obojí; napřed přesný plán. K prvnímu znění plánu: nevidí v něm sféry a plán má podle něj díry. **Nic z toho neběží, dokud owner neřekne ano (V-208).**
 
-**A. Co se vkládá pod čtení: význam a tři napětí na runu.** Vše je pracovní, psané pro pisatele, ne text pro lidi.
-| runa | význam jednou větou | odkud | tři napětí |
+**Kde byla chyba.** První znění vzalo význam z Kolekce a napětí ze semínek runy dne. Přitom od 12-03 leží v `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json` po třech sférách pro Isu, Gebo, Raidho a Hagalaz a jedna pro Jeru, s citacemi z ownerových popisů, životní situací a stínem,
+a mapa sfér 25 run, kterou owner označil za dobrý základ (H124). `zdroje.js` hlásil jen „runa nemá heslo“ a já dál nehledal. Nástroj teď na návrh sfér ukáže.
+
+**A. Pracovní sféry.** Sféra = událost a napětí z podstaty runy (H269). Zdroj: ownerovy popisy run (`RUNAR_POPISY_RUN.md`), sféry z knihovny, mapa H124. Jména jsou pracovní, teď se neladí.
+| runa a význam | sféra | co se děje | jedna strana × druhá strana |
 |---|---|---|---|
-| Isa | *Something stops midway and stays as it was; pushing does not free it, and what the movement was covering comes into view.* | heslo §2 ✅ H174 | 1 *pushing once more × leaving it as it is* · 2 *staying with the one thing now in view × finding something to do meanwhile* · 3 *it is kept whole × it cannot go on* |
-| Gebo | *Something passes between two sides and begins to belong to both; nobody keeps count, and a forced gift is no gift.* | Kolekce, prozatímní | 1 *giving without knowing what comes back × wanting to see it answered* · 2 *taking what is given × paying it back at once* · 3 *giving gladly × giving away what one needed* |
-| Raidho | *A road already begun: each step changes the next, no route is set in advance, and the road is seen only looking back.* | Kolekce, prozatímní | 1 *a direction once chosen × going on because one has set out* · 2 *keeping to the plan × finding the way by walking* · 3 *going on through a bend one does not understand × going back to the last sure place* |
-| Hagalaz | *Something nobody asked for comes without warning and breaks what looked solid; some things still stand afterwards, and it is no punishment.* | Kolekce, prozatímní | 1 *protecting what one can × a force nobody steers* · 2 *counting on things staying × knowing they can break* · 3 *putting it back as it was × beginning from what still stands* |
-| Jera | *Time does its work: what was tended ripens slowly and out of sight, and neglect shows too, without being a punishment.* | Kolekce, prozatímní | 1 *waiting that tends × waiting that only hopes* (H199) · 2 *the work already given × nothing to see yet* (H199) · 3 *taking it too early × leaving it past its time* |
-Napětí jsou ze záznamů run (semínka runy dne) a z textu Kolekce; nová je třetí u Raidha a Hagalazu, u Isy vychází z hesla.
+| **Isa** *Something stops midway and stays as it was; pushing does not free it, and what the movement was covering comes into view.* | Standing Still | *Something that was moving stands still, and nobody can say whether it has ended.* | *giving its place to something else × keeping its place open* |
+| | It Will Not Give | *Something has stopped giving way to effort.* | *one more try, before it sets for good × hands off, before it breaks* |
+| | Easy to Overlook | *Most things around have stopped, and one that was easy to overlook is in view.* | *staying with it × getting on with the rest* |
+| **Gebo** *One hand gives, another receives, and between them something begins that neither can own; it is not a trade, and a forced gift is no gift.* | The Open Hand | *Somebody has something of their own that another could use.* | *giving it while it is still wanted × keeping what one may need oneself* |
+| | Unasked For | *Something arrives that nobody asked for.* | *keeping it as it is × giving something back* |
+| | Made by Two | *Something has come about that neither side could have made alone.* | *leaving it whole × dividing it* |
+| **Raidho** *A road already begun: each step changes the next, its rhythm is found only by walking, and the way of going may or may not fit where one is headed.* | Finding the Pace | *The road turns out different from what the pace was set for.* | *keeping the pace × letting the road set it* |
+| | The Next Step | *Somebody is in the middle; the end cannot be seen, the next step can.* | *taking the step that shows × stopping until more of the way shows* |
+| | Where It Leads | *There is another way to go, and a good deal of this one is already behind.* | *keeping to the way already begun × turning off while it can still be done* |
+| **Hagalaz** *Something nobody called for and nobody can steer changes in moments what looked solid; afterwards some of it is gone, some has come to light, some still stands. It is no punishment.* | Out of Nowhere | *Something one counted on changes at once, from outside.* | *saving what is nearest × getting out of its way* |
+| | What Still Stands | *When it is over, somebody goes round: some of it is gone, some of it stands.* | *looking for what is gone × seeing to what is still there* |
+| | Not Like Before | *What used to hold is not there any more.* | *putting it back the way it was × doing without it for now* |
+| **Jera** *Time does its work out of sight; in the end it shows what really grew, what was tended and what was not. It is no punishment.* | Under Way, Unseen | *Something is under way, and nothing of it shows.* | *leaving it covered × lifting the cover to look* |
+| | What Was Sown | *The result is in: some of it turned out, some did not.* | *taking what came of it × working on the rest again* |
+| | The Right Moment | *Something is nearly ready, and it will not stay that way.* | *taking it now × leaving it a little longer* |
+Z mapy H124 jsou jména *The Open Hand*, *Finding the Pace* a v jiném tvaru *What Still Stands*, *What Was Sown*; *Turning the Wheel* (Jera) je nahrazené pravým okamžikem podle skupiny času (H212).
+
+**Zkouška sfér** (dva slepí soudci po sobě, bez API; 15 řádků, v každém kole dva nebo tři kontrolní). Stará napětí Hagalaz 1 a Jera 2, která vytkl Gemini, skončila v prvním kole jako dvě nejslabší z 18, soudce o výtce nevěděl.
+První kolo: dovětky *so that…* nadržují jedné straně; Raidho 1 a 2 se ptaly na totéž → přepsáno. Druhé kolo: nejsilnější pravý okamžik, *Where It Leads*, *Not Like Before*; výtky hlavně ke jménům → osm drobných oprav, které už nikdo nečetl. Soudce shodil i střet ze schváleného napětí Kenazu 3.3c, je tedy přísnější než owner; třetí kolo není, rozhodnou obrazy.
+Zbývá hlídat: *What Still Stands* a *Not Like Before* jsou si blízko; *Finding the Pace* a *Where It Leads* taky; u *Out of Nowhere* nesmí jít o život.
 
 **A. Kroky.**
 | # | co | kdo | kdy zastavit |
 |---|---|---|---|
-| 1 | ke každému napětí dva nové obrazy, k tomu obrazy, které owner už pochválil (sušenka, cesta přes trávu, strom s kořeny, ledopád) | já | obraz ukazuje jen jednu stranu |
-| 2 | soudce vidí jen větu: co se děje, jaké dvě věci tam člověk může udělat a co která stojí (H348) | slepý soudce | obě strany nenajde na slovech věty |
-| 3 | **owner vidí tři obrazy na runu, celkem 15 vět, a škrtá** | owner | u runy nezbude žádný → nové obrazy, ne čtení |
-| 4 | ke každému obrazu čtyři věty a ✦ podle celého systému (§8, 13 : 5); Zrcadlo až potom, z hotového čtení (H241) | dva pisatelé bez znalosti projektu | — |
-| 5 | můj rozbor: drží obě strany, stupňuje se, je otázka otevřená (H314); hranice textů; u Hagalazu a Isy zkouška útěchy (T05) | já | jedna oprava na text, pak jde dál se značkou |
-| 6 | čtenář A čtyři věty, čtenář B ✦ a Zrcadla; PASS, nebo REWRITE s důvodem | dva slepí čtenáři | nic se nezahazuje potichu: vrácené texty zůstanou v labu s důvodem |
-| 7 | **owner dostane Isu a Gebo (6 sad), pak Raidho, Hagalaz a Jeru (9 sad)** | owner | z Isy a Geba nevezme nic → další tři neposílám, napřed se řekne proč |
-| 8 | první vybrané čtení islandsky: psané islandsky ze stejného obrazu a napětí, ne přeložené; měří se délka vět, neosobní tvar a vazby | já + nástroje §2 | nejde napsat bez změny děje → změní se způsob psaní dřív, než přibudou další runy |
-Podagentů celkem pět (soudce, dva pisatelé, dva čtenáři). Do záznamů run jdou texty se štítkem „package MISSING, trial V-206“: výjimka, kterou kontrola `verify_zdroje.js` už zná, nic se kvůli tomu nepřestavuje. Do knihovny a do appky nejde nic bez dalšího ano.
+| 1 | owner škrtá ve sférách výš | owner | runa bez sféry → nejde dál |
+| 2 | ke každé sféře dva nové obrazy; pochválené jen tam, kam patří: sušenka a most dvou břehů (*The Open Hand*, *Made by Two*), cesta přes trávu (*Finding the Pace*), strom s kořeny (*What Still Stands*), ledopád (*Standing Still*) | já | obraz ukazuje jen jednu stranu |
+| 3 | soudce vidí jen větu a řekne, jaké dvě věci tam člověk může udělat a co která stojí (H348). Na sféru postoupí **jeden** obraz: obě strany musí doložit slovy věty, při shodě ten, který se lidem stává častěji. Ostatní zůstanou v labu i s důvodem | slepý soudce | neprojde žádný → sféra jde zpět, ne dál |
+| 4 | **owner vidí jeden obraz na sféru, 15 vět, a škrtá** | owner | u runy nezbude žádný → nové obrazy, ne čtení |
+| 5 | čtyři věty a ✦ podle celého systému (§8, 13 : 5); **Zrcadlo zvlášť a jinak než v §8**: z hotového čtení, stejnou otázkou jako model v B (rameno, které vyjde líp) | dva pisatelé bez znalosti projektu | — |
+| 6 | můj rozbor (H314) a dva slepí čtenáři nad **původním zněním**, bez zásahu; u Isy a Hagalazu zkouška útěchy (T05) | já, čtenář A, čtenář B | nic se nezahazuje potichu |
+| 7 | vrácený text smí dostat jednu opravu; owner vidí původní i opravené znění. Počítá se, kolik prošlo **bez opravy** | já | druhá oprava není |
+| 8 | **owner dostane napřed Hagalaz a Jeru, pak Isu, Gebo a Raidho; všech pět v každém případě** | owner | — |
+| 9 | první vybrané čtení islandsky, psané islandsky ze stejného obrazu a napětí, ne přeložené; nástroje §2 a slepý čtenář | já + čtenář | nejde napsat bez změny děje → změní se způsob psaní |
+Mimo zkoušku zůstává Lucerna 1, Lucerna 2, runa dne a životní runa: zkouší se, jestli cesta do šířky nese, ne celá runa. Podagentů ještě pět. Štítek „package MISSING, trial V-206“, výjimka, kterou `verify_zdroje.js` už zná. Do knihovny a do appky nejde nic bez dalšího ano.
 
-**B. Zrcadlo od modelu appky (P26).** Zadání a čtení: `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zadani_zrcadlo.js` (jen vypisuje), volání `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zkouska_zrcadlo.js`, očekávání předem `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/ocekavani.md`.
-Čtení: konvice, tužka, oheň na pláži, pochodeň (psaná Zrcadla ✅ #171, #220, #209, #206) a lžíce (psané #230 🔶, owner ho neschválil). Bota ani písek schválené Zrcadlo nemají, proto v sadě nejsou.
-Ke každému čtení tři Zrcadla bez označení: jedno psané, dvě od modelu. Owner řekne u každého, jestli by ho pustil; čtenář B jde vedle.
+**B. Zrcadlo od modelu appky (P26).** Zadání: `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zadani_zrcadlo.js` (jen vypisuje), volání `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zkouska_zrcadlo.js`, očekávání předem `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/ocekavani.md`.
+Čtení: konvice, tužka, oheň na pláži, pochodeň (psaná Zrcadla ✅ #171, #220, #209, #206) a lžíce (psané #230 🔶). Skript ověřuje, že Zrcadlo patří k napětí svého čtení: pochodeň je v kódu `vrchol`, napětí 3.1b, #206. Věta 2 je první znění z appky; druhé má jen lžíce.
+**Dvě ramena** místo dvou stejných běhů: A jen otázka, B otázka a řádek o ceně. Pět čtení × dvě ramena = 10 volání.
+Postava z appky nařizovala „second person“, Zrcadlo je bez „you“ (H288): tenhle jeden řádek je vyměněný, zbytek je slovo od slova.
+Owner dostane u každého čtení tři Zrcadla bez označení a řekne, která by pustil; čtenář B jde vedle. Napíše se, kolik z deseti textů je opravdu různých.
 
-**Co je úspěch.** Čtení: owner vezme aspoň u tří z pěti run jedno čtení s ✦, beze změny nebo s jednou malou. Zrcadlo se v A počítá zvlášť a čtení neshodí (v §8 neprošlo ani jedno ze šesti). B: aspoň 7 z 10 od modelu.
-**Co potom.** A vyjde → dalších pět run stejně. A nevyjde → další runy se nepíšou. B vyjde → další kolo ladění, ne appka. B nevyjde → Zrcadla zůstanou psaná.
+**Co je úspěch.** Čtení: owner vezme aspoň u tří z pěti run jedno čtení s ✦, beze změny nebo s jednou malou. Zrcadlo se v A počítá zvlášť. B: aspoň 7 z 10.
+**Co potom.** A vyjde → dalších pět run stejně. A nevyjde → další runy se nepíšou. B vyjde → další kolo ladění, ne appka. B nevyjde → Zrcadla zůstanou psaná; padne-li A na chybějící ceně nebo jmenované oblasti, je to mez zadání, ne důkaz o modelu.
 
-**Slabá místa.** (1) U čtyř run stojí význam na textu Kolekce, který owner dřív označil za nedobrý; proto je nad návrhy vypsaný a dá se škrtnout dřív, než se píše. (2) Napětí jsou moje; schválené sféry je můžou změnit a čtení se pak přepíše.
-(3) Isa, Gebo a Raidho už jednu zkoušku měly (§8); čistou odpověď dají hlavně Hagalaz a Jera. (4) Pisatelé, soudce i čtenáři jsou jedna rodina modelu. (5) Owner psaná Zrcadla zná, naslepo je tedy čte jen čtenář.
-(6) 7 z 10 naživo znamená tři slabé texty z deseti, které před člověkem nikdo nečte. (7) Jedno čtení na runu není knihovna; zkouška říká jen, jestli cesta do šířky funguje.
+**Slabá místa.** (1) Sféry jsou pracovní; co owner škrtne později, s tím padne i čtení. (2) Pisatelé, soudce i čtenáři jsou jedna rodina modelu. (3) Owner čtyři psaná Zrcadla zná, naslepo je čte jen čtenář.
+(4) 7 z 10 naživo znamená tři slabé texty z deseti, které před člověkem nikdo nečte. (5) Islandštinu nečte rodilý mluvčí; zkouška řekne jen, jestli to jde napsat. (6) Jedno čtení na sféru není knihovna.
 
-**Pět bodů od Gemini k plánu.** Význam nad návrhy: ano, tabulka výš. Tři celá čtení na runu, ✦ se čtením a Zrcadlo zvlášť, nic nezahodit potichu: ano, kroky 4–6. Islandština po první vybrané runě: ano, ale psaná, ne převod (CLAUDE.md §2).
-Výpis čtení a promptu pro B, 7 z 10 hodnotí owner: ano. Zkoušky kontrol na GitHubu: stav nejde přečíst (HTTP 403, limit dotazů), A ani B na tom nestojí. Navíc oproti Gemini: owner vidí obrazy dřív než čtení (H348).
+**Gemini (GoCX8g71ELlC) k prvnímu znění.** Platí a je zapracované: strany, které nejsou lidský čin; překryv u Raidha; nejasné síto obrazů; Zrcadlo bez nového postupu; oprava před čtenáři; zastavení po Ise a Gebu; rozpor „second person“; dva stejné běhy; meze islandštiny.
+Nestačí: rada „nečekejme celé sféry, jen přepiš napětí“. Sféry už napsané byly, stačilo je vzít. Zkoušky kontrol na GitHubu: poslední čtyři běhy skončily chybou nebo zrušením; A ani B na nich nestojí.

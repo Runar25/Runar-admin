@@ -22,10 +22,10 @@ async function sol(system, user, key) {   // jako claude-proxy: gpt-6-sol, reaso
   if (fs.existsSync(soubor)) throw new Error('vysledky.json už je — druhý běh by byl další volání, než kolik bylo schváleno');
   const key = fs.readFileSync(path.join(os.homedir(), '.claude', 'runar-openai-key.txt'), 'utf8').trim();
   const out = { kdy: new Date().toISOString(), pokus: 'P26', model: 'gpt-6-sol', effort: 'none', system, radky: [] };
-  for (const klic of Object.keys(Z.CTENI)) for (let beh = 1; beh <= Z.BEHU; beh++) {
-    const p = Z.zadani(Z.cteni(c, klic)), r = await sol(system, p, key);
-    out.radky.push({ klic, beh, psane: Z.CTENI[klic], prompt: p, text: r.text, usage: r.usage });
+  for (const klic of Object.keys(Z.CTENI)) for (const rameno of Z.RAMENA) {
+    const p = Z.zadani(Z.cteni(c, klic), rameno), r = await sol(system, p, key);
+    out.radky.push({ klic, rameno, psane: Z.CTENI[klic], prompt: p, text: r.text, usage: r.usage });
     fs.writeFileSync(soubor, JSON.stringify(out, null, 1), 'utf8');
-    console.log('\n== ' + klic + ' · ' + beh + ' ==\n' + r.text);
+    console.log('\n== ' + klic + ' · ' + rameno + ' ==\n' + r.text);
   }
 })().catch((e) => { console.error('CHYBA', e.message); process.exit(1); });

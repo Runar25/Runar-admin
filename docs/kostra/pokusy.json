@@ -501,14 +501,14 @@
    "sloty": [
     "K6"
    ],
-   "hypoteza": "vím: tři věty 10/10 · očekávám: věc z obrazu chybí aspoň v 8 z 10, slova otázky doslova aspoň ve 3 · tuším: dva běhy téhož čtení skoro stejné u 3 z 5 · nevím: kolik jich owner vezme (práh 7 z 10); celé očekávání je v zrcadlo-sol/ocekavani.md",
+   "hypoteza": "vím: tři věty 10/10 · očekávám: věc z obrazu chybí aspoň v 8 z 10, slova otázky doslova aspoň ve 3 · tuším: rameno s cenou ji ukáže aspoň u 4 z 5, ale častěji soudí · nevím: kolik jich owner vezme (práh 7 z 10); celé očekávání je v zrcadlo-sol/ocekavani.md",
    "stav": "připraveno",
    "slozka": "docs/eval/2027-01-01-zkousky-definic",
-   "prompt": "postava z appky (buildSysPrompt) + celé čtení + jedna otázka (zrcadlo-sol/zadani_zrcadlo.js)",
-   "n": "5 čtení × 2 běhy = 10 volání",
+   "prompt": "postava z appky (buildSysPrompt, řádek o osobě vyměněný) + celé čtení + jedna otázka (zrcadlo-sol/zadani_zrcadlo.js)",
+   "n": "5 čtení × 2 ramena (jen otázka · otázka a řádek o ceně) = 10 volání",
    "vysledek": "",
    "owner": "2027-01-01: „ano, pusť obojí, pět run i živá Zrcadla. napred mi ale rekni jak chces presne zacit!“",
-   "dalsi": "pustit až po ano k plánu (V-207, lab §11)",
+   "dalsi": "pustit až po ano k plánu (V-208, lab §11)",
    "souvisi": [
     "P25"
    ],

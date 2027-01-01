@@ -5367,6 +5367,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H378": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "rozhovor GoCX8g71ELlC, poslední výměna, přečteno 2027-01-01.",
+   "otazka": "Why is the plan for the five runes not built from spheres?",
+   "vyklad": "The order meaning, sphere, tension, image, reading holds for a trial too. Spheres for the five runes already existed; the plan now starts from them (lab of definition trials, section 11).",
+   "puvod": {
+    "otisk": "695fb5b1720c",
+    "kde": [
+     "2026-12-02 19:12 session 19d97179"
+    ],
+    "nejnizsi_shoda": 0.39,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }
