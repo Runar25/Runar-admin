@@ -5027,6 +5027,21 @@
      "nenalezeno"
     ]
    }
+  },
+  "H357": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v session CODE-web 2027-01-01 15:58, dohledána v přepisu; upřesňuje H352.",
+   "otazka": "Where does the heading of the rune of the day stand?",
+   "vyklad": "Inside the golden line, like the month in the journal; the same style everywhere. He speaks of the look, the word itself is not approved.",
+   "puvod": {
+    "otisk": "7e694d5ee736",
+    "kde": [
+     "2027-01-01 15:58 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
