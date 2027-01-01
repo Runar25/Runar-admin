@@ -161,3 +161,13 @@
 - **Hranice:** na skutečném telefonu nezkoušeno. Dýchání kamenů, vlákna mezi runami a proměna kamene v text se nestaví (vybírá se z náhledů).
 - **Nosič:** `scripts/verify_cekani.js` (14 zkoušek), 14 útoků v `scripts/protipriklady.py`.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`.
+
+## 2027-01-01 (8) — V4: jedna stránka všech vrstev, návrhy oddělené od platného, pracovní soubory stranou
+
+- **Rozhodl:** owner 2027-01-01 (pokyn, H364–H366): *„chci napred zavrit diry … rad bych videl cistou V4 pripravenou na dalsi praci.“* Jak to postavit, je naše volba.
+- **Proč:** v návrhu o otázkách (H363) stálo, že Lucerna 2 se ptá na další krok, a Lucerna 1 chyběla; karta i T27 říkaly správně. Změřeno: 733 z 886 čtení karet v příkazové řádce mělo řádky uříznuté.
+- **Co:** (1) `kostra/vrstvy-v4.md` (ze `vrstvy-v4.json`): u každé vrstvy co dělá, jestli se ptá, „you“, obraz, délka; každá buňka je doslovná citace řádku, který ji vlastní, a platnost se čte z něj. (2) V kartách V4 jsou návrhy ve vlastním oddílu. (3) 220 souborů rozborů a testů je v `podklady/` labu V4, nic se nesmazalo. (4) Audity jsou uzavřené tabulkou v labu kontroly systému §17.
+- **Platná znění:** žádné nové; řádky se jen přesunuly, sloučily nebo označily jako návrh.
+- **Hranice:** stroj nepozná rozpor napsaný jinými slovy ani špatné shrnutí citace. Čtení uříznutého výpisu zatím nezastavuje nic; návrh zarážky dostala CODE-tune.
+- **Nosič:** `scripts/utils/vrstvy_v4.js` (volá ji `scripts/verify_kostra_v4.js`, oba s útoky v `--test`), `scripts/utils/pojmy.json` „layers“ (`uz_vime.js` stránku vytiskne před návrhem).
+- Affected doc(s): `kostra/KOSTRA.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` a karty, `docs/eval/2026-12-19-kontrola-systemu/README.md`, `docs/stav/CODE-v4.md`.
