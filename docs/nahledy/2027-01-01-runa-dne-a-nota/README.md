@@ -216,6 +216,10 @@ Domovská obrazovka mezerou není: V4 drží dnešní vzhled, takže appka zač�
 | konec čtení | pořadí W-41: ✦, SEE THE REFLECTION, poznámka, DRAW AGAIN; ze čtení otevřeného z runy dne DRAW AGAIN není | 🔶 |
 | islandsky | popisky z appky, z `kostra/rozhrani-v4.is.md` a nové v `popisky13.json`; co v IS není napsané, je šedý pruh | 🔶 |
 
+**Ohlas ownera 2027-01-01:** *„uplne to neodpovida tomu jak ted apka funguje. takze porad vidim jen utrzky. nerikam delat celou stavbu. to jen aby jsi vedel.“*
+Jak tomu rozumíme: zkušební verze ukazuje jednotlivé obrazovky, chování celku se z ní posoudit nedá. Celá stavba se teď nedělá. Jeho „ano“ k obrazovce
+proto platí pro tu obrazovku, ne pro to, jak V4 drží pohromadě.
+
 **Islandština ověřená 2027-01-01:** GreynirCorrect bez skutečného nálezu; slepý korektor našel všechny tři nastražené chyby a jednu skutečnou (*Allt í einu* = „najednou“, opraveno na *Rúnirnar saman*);
 korpus u části obratů neodpověděl (chyba 500: *lestur um rúnina*, *láta hér við sitja*, *á fleiri en einn veg*), ty drží jen korektor a Greynir.
 
