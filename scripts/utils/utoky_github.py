@@ -29,7 +29,8 @@ STROJU, NARAZ = 16, 2        # z 20 strojů účtu zbývají 4 na vydání appky
 PROHLIZEC = re.compile(r'chrome|appka_situace|prohlizec', re.I)
 VAHA_P, VAHA_B, VAHA_START = 25, 2, 45   # s: útok s prohlížečem, bez něj, první běh kontroly na čisté kopii
 DLUH_H = 24
-JEN_DOMA = {'verify_samotesty.py': 'pouští i GreynirCorrect (islandština), který je jen tady'}
+JEN_DOMA = {'verify_samotesty.py': 'pouští i GreynirCorrect (islandština), který je jen tady',
+            'verify_doc_links.js': 'docy smí odkazovat i na soubory, které v gitu schválně nejsou (nastavení, rozdělané skripty)'}
 
 
 def git(*a, **kw):

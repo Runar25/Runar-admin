@@ -36,9 +36,13 @@ def py(d, jm, vstup, env=None):
                           text=True, encoding='utf-8', env=env, timeout=60)
 
 
+# Podle PATH, ne holé jméno: Windows jinak vezmou napřed System32\bash.exe (WSL; stroje GitHubu, 2027-01-01) a hook se vůbec nespustí.
+BASH = shutil.which('bash') or 'bash'
+
+
 def sh(d, arg, vstup):
     env = dict(os.environ, TREE_GUARD_REPO=R)
-    return subprocess.run(['bash', d + '/tree-guard.sh', arg], input=json.dumps(vstup, ensure_ascii=False), capture_output=True,
+    return subprocess.run([BASH, d + '/tree-guard.sh', arg], input=json.dumps(vstup, ensure_ascii=False), capture_output=True,
                           text=True, encoding='utf-8', env=env, timeout=60)
 
 
@@ -448,7 +452,7 @@ def over(d):
         rozb = os.path.join(tmpb, 'h'); shutil.copytree(d, rozb, ignore=shutil.ignore_patterns('__pycache__'))
         zp = os.path.join(rozb, 'runar-zprava-check.py'); sz = open(zp, encoding='utf-8').read()
         open(zp, 'w', encoding='utf-8').write(sz.replace('def main():', 'def main():\n    raise RuntimeError("zkouska padu")', 1))
-        st = subprocess.run(['bash', rozb.replace(chr(92), '/') + '/tree-guard.sh', 'stop'], input=json.dumps({'session_id': SID + 'bk3'}), capture_output=True, text=True,
+        st = subprocess.run([BASH, rozb.replace(chr(92), '/') + '/tree-guard.sh', 'stop'], input=json.dumps({'session_id': SID + 'bk3'}), capture_output=True, text=True,
                             encoding='utf-8', env=dict(benv, TREE_GUARD_REPO=R), timeout=60)
         x = bk([], 'bk3')
         ok('spadlá kontrola zprávy se neztratí', st.returncode == 0 and 'spadlo 1×' in x and 'zkouska padu' in x, x[:250] + st.stderr[-120:])
