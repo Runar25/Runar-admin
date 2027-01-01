@@ -17,7 +17,8 @@ def git(f):
     return subprocess.run(['git', 'show', 'HEAD:' + f], cwd=REPO, capture_output=True, encoding='utf-8', check=True).stdout
 
 
-NOTA = re.search(r"var _SVICKA_NOTA = '(.*?)';", git('v2/runar-svicka.js')).group(1)
+# od cffe2e9 má nota v appce i dráhu světla na druhém řádku; náhledy si ji přidávají samy, proto jen první řádek (holá nota)
+NOTA = re.search(r"var _SVICKA_NOTA = '(.*?)'", git('v2/runar-svicka.js')).group(1).replace('</svg>', '') + '</svg>'
 KNIH = git('supabase/functions/_shared/runa_dne_knihovna.mjs')
 # [první část, druhá část] = dnešní text · kratka = první část bez výplňové věty · zl = zlatá věta jako otázka · jm = zlatá věta se jménem runy
 DNY = {

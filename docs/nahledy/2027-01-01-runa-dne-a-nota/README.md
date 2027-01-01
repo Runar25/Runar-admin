@@ -15,7 +15,34 @@ Druhý náhled: [`../2027-01-01-nota-a-nadpis-v-care.html`](../2027-01-01-nota-a
 | nota v klidu, při pauze, při omezeném pohybu | stojí | ✅ klid · 🔶 ostatní |
 | světlo | jedna dráha přes celou notu (`.ob` ve `stranka2.py`), ne tři zvlášť, jinak to vypadá jako blikání | 🔶 |
 | nadpis nad oddělenou částí textu | stojí v zlaté čáře jako měsíc v deníku (`.j-month`), všude stejně | ✅ styl · slova a texty vede CODE-v4 |
-| světlo po obrysu jinde | vybraný kámen při tahu (jednou), tažený kámen při čekání na text (dokola) | čeká na ownera, W-57 |
+| světlo po obrysu jinde | vybraný kámen při tahu (jednou), tažený kámen při čekání na text (dokola) | ✅ W-57 |
+
+## Čekání na text (W-58, `stranka3.py` → [`../2027-01-01-cekani-na-text.html`](../2027-01-01-cekani-na-text.html))
+Owner k W-57: *„ano. to je moc povedene. tim se nam meni nacitani runy ci spreadu? podivej se na to kdyz se objevi runarovo R pri nacitani nebo to je prave ten cekajici text? na kolika mistech to mame?“*
+Dýchající ᚱ s textem je jedna komponenta (`_cekaniHtml`, ve čtení `#reading-loading`), v kódu v2 na šesti místech:
+
+| místo | kámen při čekání dnes | nově | stav |
+|---|---|---|---|
+| čtení jedné runy | není (hlavička se kreslí až s textem) | kámen zůstane, světlo ho obíhá | ✅ W-57 |
+| runa dne | je, ᚱ pod ním | ᚱ pryč, světlo na kameni | ✅ W-57 |
+| životní runa | je, ᚱ pod ním | totéž | ✅ W-57 |
+| výklady | nejsou | kameny ve tvaru výkladu (`.vt-*`), světlo od jednoho k druhému v pořadí tahu, 1,5 s na kámen | 🔶 W-58 |
+| Ask | není | ᚱ zůstane, světlo projde jeho tahem | 🔶 W-58 |
+| význam jména | není | jako Ask | 🔶 W-58 |
+
+Načítání profilu u životní runy (`_treeCekani('')`) kámen nemá, platí pro ně totéž co pro Ask. Text a heslo pod kamenem se nemění.
+
+## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
+| místo | dnes | V4 |
+|---|---|---|
+| runa dne | výjimečně, většinou věta | návrh: vždy jedna otázka runy (H355) |
+| čtení | konec je někdy otázka | poslední věta se ptá vždy (Kenaz 10 z 10) |
+| myšlenka ✦ | smí se ptát, u Kompasu EN vždy | asi napůl (H226, zkouška); Kenaz 0 z 10 |
+| Zrcadlo | nemá | nikdy |
+| Lucerna 2 | nemá | jedna otázka na cestu |
+| Kolekce | 25 z 25 run | otevřené (H353) |
+
+Souběh: otázka runy dne i otázka v Kolekci mají být z téhož, z jádra runy, a z runy dne vede okno rovnou do Kolekce. Předáno CODE-v4, obsah vede on.
 
 **Proč:** owner 2027-01-01 (k hlášením c2eccded, dc6fc4b8 a ke screenshotu runy dne Othila): *„vsude ma jit stejny efekt … muze mirne pulsoval. zvetsit se a zmensit se.“* ·
 *„pro denni runu musi byt uzivatel registrovany, ale pro neregitronave by to chtelo udelat teaser v podobe cele deni runy jak bude vypadat kdyz se registruje“* ·
