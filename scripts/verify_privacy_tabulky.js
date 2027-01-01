@@ -52,7 +52,7 @@ function klice(texty) {
   return [...k].sort();
 }
 function kliceChyby(texty, zasady, mapa) {
-  return klice(texty).filter((k) => !mapa[k] || (mapa[k][0] !== '—' && zasady.indexOf(mapa[k]) === -1));
+  return klice(texty).filter((k) => !mapa[k] || (mapa[k][0] !== '—' && zasady.some((z) => z.indexOf(mapa[k]) === -1)));
 }
 
 function tabulky(sqlTexty) {
@@ -80,7 +80,7 @@ if (process.argv.includes('--test')) {
     if (n !== cek) { spatne++; console.log('FAIL  samotest: ' + popis + ' — ' + n + ', čekáno ' + cek); }
   }
   const kod = ["localStorage.setItem('runar_lang', l)", "var A_KLIC = 'runar_novy';", "// sessionStorage.setItem('runar_stary', 1)"];
-  const kCh = (z, m) => kliceChyby(kod, z, m).join();
+  const kCh = (z, m) => kliceChyby(kod, ['your language', z], m).join();
   for (const [popis, dal, cek] of [['nový klíč bez řádku', kCh('your language', { runar_lang: 'your language' }), 'runar_novy'],
     ['popis klíče ze zásad zmizel', kCh('', { runar_lang: 'your language', runar_novy: '— x' }), 'runar_lang'],
     ['všechny popsané', kCh('your language', { runar_lang: 'your language', runar_novy: '— x' }), '']]) {
@@ -99,7 +99,8 @@ const chybi = kontrola(sqlTexty, privacy, BEZ_OSOBNICH);
 const mrtveBez = Object.keys(BEZ_OSOBNICH).filter((t) => vse.indexOf(t) === -1);
 const v2 = path.join(ROOT, 'v2');
 const appka = fs.readdirSync(v2).filter((f) => /^runar-.*\.js$/.test(f) && !/^runar-tree/.test(f)).concat('runar-reader.html').map((f) => fs.readFileSync(path.join(v2, f), 'utf8'));
-const verejne = fs.readFileSync(path.join(v2, 'runar-privacy.html'), 'utf8');
+// anglický text stojí na stránce dvakrát (záloha v HTML a slovník); popis musí být v obou
+const verejne = fs.readFileSync(path.join(v2, 'runar-privacy.html'), 'utf8').split(/\ben: \{/);
 const bezPopisu = kliceChyby(appka, verejne, KLICE);
 if (bezPopisu.length) {
   console.log('FAIL  appka si v zařízení pamatuje něco, co zásady soukromí (runar-privacy.html, odd. 6) nejmenují: ' + bezPopisu.join(', ') + ' — doplň zásady EN i IS a úryvek do KLICE');
