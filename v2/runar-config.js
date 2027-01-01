@@ -323,7 +323,8 @@ const AUTH_CODE_VALID_MIN = 60;
 const APP = {
   default_lang:    'is',   // 2026-10-10 KUKY „nastavit mutaci apky primárně na IS, jako první“ — do té doby 'en'
   supported_langs: ['en', 'is'],
-  stream_delay_ms: 25,        // word-by-word stream speed
+  stream_delay_ms: 55,        // mezi slovy, za interpunkcí trojnásobek (2027-01-01, W-59; do té doby 25)
+  stream_max_ms: 15000,       // celý text nejvýš za tohle: dlouhý výklad se píše rychleji, jinak by trval přes půl minuty
   version:         '0.1.0',  // increment on significant changes
 };
 

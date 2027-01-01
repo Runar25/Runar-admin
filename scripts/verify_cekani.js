@@ -7,7 +7,9 @@
 // (D) výběr v mřížce: světlo jednou oběhne vybraný kámen a leží přesně na něm · (E) runa dne losuje během světel a padne jen runa, která smí;
 // ťuknutí na kámen los zruší · (F) runa dne a životní runa čekají s kamenem, Ask, význam jména a načítání profilu se značkou, kterou jde světlo ·
 // (G) jazyk přepnutý při čekání světlo nezhasne · (H) při omezeném pohybu nic nesvítí ani neběží a runa dne padne hned.
-// Netvrdí nic o časech (návrh, jde je měnit) ani o tom, zda se pohyb líbí.
+// (I) text se píše po slovech, každé začne zlaté a přejde do barvy textu, světlo předtím dohasne (W-59) · (J) při psaní jde pustit hlas, START OVER platí
+// hned a Ask přijde až po dopsání · (K) výklad: hlas zlatí svou část už při psaní, dlouhý text se dopíše do 15 s.
+// Netvrdí nic o ostatních časech (návrh, jde je měnit) ani o tom, zda se pohyb líbí.
 //   node scripts/verify_cekani.js
 'use strict';
 const { spust } = require('./utils/appka_situace.js');
@@ -24,7 +26,7 @@ const ZAKLAD = `callProxy = function () { return new Promise(function (ok) { win
 const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
 
 (async () => {
-  const { situace, konec, zkousky } = await spust(100);
+  const { situace, konec, zkousky } = await spust(140);
   const res = [], ok = (n, c, i) => res.push((c ? 'OK    ' : 'FAIL  ') + n + (c ? '' : ' — ' + JSON.stringify(i)));
   const nova = async () => { const s = await situace({ ulozena: 3600, profil: { tier: 'premium', credits_balance: 50 } }); await s.ev(ZAKLAD + '1'); s.beh = (k) => s.ev('(async () => {' + k + '})()'); return s; };
   const pust = zkousky(ok);
@@ -45,7 +47,7 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
         var o = { svetel: svetla('#layer1-lbl'), bezi: pohyb(/^obeh/).length, hvezd: hvezdy('#reader-output'), napis: document.getElementById('reading-loading-txt').textContent === t('reading_loading'),
           pod: document.getElementById('reading-loading').getBoundingClientRect().top >= document.querySelector('#layer1-lbl .tema-jmeno').getBoundingClientRect().bottom, a: kde('#layer1-lbl .tema-kamen') };
         _hdr && updateUIText(); await cekej(50); o.poJazyku = svetla('#layer1-lbl');
-        pust_(); await cekej(900); o.b = kde('#layer1-lbl .tema-kamen'); o.pak = svetla('body'); o.ceka = document.getElementById('reading-loading').getClientRects().length; o.text = document.getElementById('out-short').textContent; return o;`);
+        pust_(); await cekej(1300); o.b = kde('#layer1-lbl .tema-kamen'); o.pak = svetla('body'); o.ceka = document.getElementById('reading-loading').getClientRects().length; o.text = document.getElementById('out-short').textContent; return o;`);
       ok('(B) jedna runa: kámen se světlem stojí nad čekáním a s textem se nehne', b.svetel === 1 && b.bezi === 1 && !b.hvezd && b.napis && b.pod && b.a === b.b && b.a !== '[]' && !b.pak && !b.ceka && /gate/.test(b.text), b);
       ok('(G) překreslení hlavičky při čekání světlo nezhasne', b.poJazyku === 1, b.poJazyku);
       const e = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); readRune(); await cekej(200); pust_({ error: 'overloaded', text: '' }); await cekej(200);
@@ -59,10 +61,37 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
           var o = { rada: [], naraz: 0, a: kde('.vt .rlbl-stone'), hvezd: hvezdy('#reader-output') };
           for (var i = 0; i <= ${n}; i++) { o.rada.push(videt('.vt .rlbl-glyph').findIndex(function (g) { return !!g.querySelector('.obeh'); })); o.naraz = Math.max(o.naraz, svetla('.vt'));
             pohyb(/^obeh/).forEach(function (a) { a.finish(); }); await cekej(60); }
-          pust_(); await cekej(700); o.b = kde('.vt .rlbl-stone'); o.pak = svetla('body'); return o;`);
+          pust_(); await cekej(1300); o.b = kde('.vt .rlbl-stone'); o.pak = svetla('body'); return o;`);
         const rada = [...Array(n).keys(), 0].join();
         ok('(C) ' + m + ': kameny stojí ve tvaru výkladu, světlo jde po řadě a s textem se nic nehne', c.rada.join() === rada && c.naraz === 1 && c.a === c.b && JSON.parse(c.a).length === n && !c.hvezd && !c.pak, c);
       }
+    }),
+    pust('(I) (J) (K)', async () => {
+      const s = await nova();
+      const DLOUHY = 'The gate stands open, and the road waits beyond it. '.repeat(14).trim();
+      const JEDNA = TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); window.cte = readRune(); await cekej(250); `;
+      const i = await s.beh(JEDNA + `var k0 = document.querySelector('#layer1-lbl .obeh'); pust_({ text: ${JSON.stringify(DLOUHY)} });
+        for (var n = 0; n < 60 && !document.querySelector('#layer1-lbl.wait-out'); n++) await cekej(10);
+        var o = { tyz: document.querySelector('#layer1-lbl .obeh') === k0, slov: 0 }; await cekej(1100);
+        var w = [].slice.call(document.querySelectorAll('#out-short .word')), on = w.filter(function (e) { return e.classList.contains('on'); }), b = function (e) { return getComputedStyle(e).color; }, text = b(document.getElementById('out-short'));
+        o.slov = w.length; o.psano = on.length; o.text = text; o.skryte = b(w[w.length - 1]); for (var n = 0; n < 60 && !o.zlata; n++) { o.zlata = [].some.call(document.querySelectorAll('#out-short .word.on'), function (e) { return b(e) === 'rgb(255, 191, 0)'; }); await cekej(15); } o.vyska = document.getElementById('out-short').offsetHeight; await cekej(1900); o.prvni = b(on[0]);
+        o.hlas = !document.getElementById('cap-misto').disabled && !document.getElementById('cap-host').hidden; o.cely = document.getElementById('out-short').innerText.trim() === ${JSON.stringify(DLOUHY)}; o.zamek = !!_cteniBezi; o.ask = videt('#ask-runar').length;
+        await cte; o.askPo = videt('#ask-runar').length; await cekej(2000); o.zbylo = document.querySelectorAll('#out-short .word').length; o.vyska2 = document.getElementById('out-short').offsetHeight; o.po = document.getElementById('out-short').textContent === ${JSON.stringify(DLOUHY)}; return o;`);
+      ok('(I) text se píše po slovech: nové slovo je zlaté, za chvíli má barvu textu a řádky se nehýbou', i.tyz && i.psano > 3 && i.psano < i.slov && i.skryte === 'rgba(0, 0, 0, 0)' && i.zlata && i.prvni === i.text && i.text !== 'rgb(255, 191, 0)' && i.vyska === i.vyska2 && i.zbylo === 0 && i.po, i);
+      ok('(J) při psaní jde pustit hlas s celým textem, Ask přijde až po dopsání', i.hlas && i.cely && !i.zamek && !i.ask && i.askPo === 1, i);
+      const j = await s.beh(JEDNA + `pust_({ text: ${JSON.stringify(DLOUHY)} }); await cekej(1200); resetReader(); await cekej(100);
+        var o = { formular: document.getElementById('reader-setup').style.display, ven: document.getElementById('reader-output').style.display }; await cte; await cekej(200);
+        o.zpet = document.getElementById('reader-output').style.display; o.ask = videt('#ask-runar').length; return o;`);
+      ok('(J) START OVER při psaní platí hned a staré čtení se nevrátí', j.formular === 'block' && j.ven === 'none' && j.zpet === 'none' && !j.ask, j);
+      const k = await s.beh(TAH + `_setSpreadMode('norns'); var g = document.querySelectorAll('#reader-grid .rb'); for (var x = 0; x < 3; x++) { g[x].click(); await readRune(); } var cte = readRune(); await cekej(200);
+        pust_({ text: JSON.stringify({ reading: 'x', segments: [0, 1, 2].map(function (n) { return { rune: RUNES[n].n, text: 'Part ' + n + ' ' + ${JSON.stringify(DLOUHY)} }; }) }) }); await cekej(1300);
+        var out = document.getElementById('s3-out'), casti = out.querySelectorAll('.rseg'), o = { casti: casti.length, pise: out.querySelectorAll('.word:not(.on)').length }; _vtUkaz(0); await cekej(2200);
+        o.zlata = getComputedStyle(casti[0].querySelector('.word')).color; var t0 = performance.now(); await cte; o.trvalo = performance.now() - t0 + 3500; await cekej(2000);
+        o.drzi = casti[0].isConnected && casti[0].classList.contains('on'); o.zbylo = out.querySelectorAll('.word').length; return o;`);
+      ok('(K) výklad: hlas zlatí svou část už při psaní a dlouhý text se dopíše do 15 s', k.casti === 3 && k.pise > 50 && k.zlata === 'rgb(255, 191, 0)' && k.drzi && !k.zbylo && k.trvalo < 17000, k);
+      await s.c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      const h = await s.beh(JEDNA + `pust_({ text: ${JSON.stringify(DLOUHY)} }); await cekej(250); return { slov: document.querySelectorAll('#out-short .word').length, text: document.getElementById('out-short').textContent.length, ask: videt('#ask-runar').length };`);
+      ok('(H) omezený pohyb: text stojí hned celý', !h.slov && h.text === DLOUHY.length && h.ask === 1, h);
     }),
     pust('(E) (F) (H)', async () => {
       const s = await nova();
@@ -82,7 +111,7 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
       const l = await s.beh(`showAppTab('liferune'); _lifeRuneText = ''; generateLifeRuneReading(); await cekej(300); var o = { kamen: svetla('#tree-loading'), znacek: hvezdy('#tree-loading') };
         pust_(); await cekej(300); _treeCekani(''); o.profil = znacky('#tree-loading'); document.getElementById('tree-loading').style.display = 'none';
         o.jmeno = (_cekaniHtml().match(/znacka-svetlo/g) || []).length; return o;`);
-      const q = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); readRune(); await cekej(150); pust_(); await cekej(700); document.getElementById('ask-runar').style.display = 'block';
+      const q = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); readRune(); await cekej(150); pust_(); await cekej(1300); document.getElementById('ask-runar').style.display = 'block';
         document.getElementById('ask-input').value = 'What now?'; _needsQuestionConsent = function () { return false; }; askRunar(); await cekej(150); var n = znacky('#ask-runar'); pust_(); await cekej(400); return { n: n, pak: znacky('#ask-runar') };`);
       ok('(F) životní runa čeká s kamenem, kde kámen není, jde světlo značkou', l.kamen === 1 && !l.znacek && l.profil === 1 && l.jmeno === 1 && q.n === 1 && !q.pak, { l, q });
       await s.c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });

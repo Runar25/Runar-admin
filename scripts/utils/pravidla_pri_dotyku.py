@@ -451,6 +451,9 @@ def projdi_prepis(tp, s):
 # Proč (KUKY 2026-10-11): „kritika musí být vyřešena. proto se necháváš kontrolovat, aby se ti nestávalo.“ Obě pasti stály jen v paměti
 # a padly znovu týž den: heredoc s \\n / \\\\ 2× (paměť zrušena 2026-11-25 — past drží tenhle hook, CLAUDE.md §30) a grep na OK|FAIL jako podmínka commitu
 # (od 2026-12-03 jen tady — paměť read-the-check-before-push zrušena; commit prošel i při FAIL).
+_KARTA_V_PRIKAZU = re.compile(r'(?<![\w-])kostra/(?:[\w*.-]+\.md|pravidla-textu\.json)|kostra-v4(?:-historie)?\.md|kostra-v4/[\w*.-]+\.md|docs/runy/[\w*.-]+\.md')
+
+
 def pasti(cmd):
     out = []
     m = re.search(r"<<-?\s*['\"]?([A-Za-z_]\w*)['\"]?", cmd)
@@ -475,6 +478,14 @@ def pasti(cmd):
         out.append('⛔ PAST: `cd <složka> && …` / `cd …; …` před příkazem — povolené příkazy v nastavení se pak neshodují a owner kliká „Allow“. '
                    'Pusť `cd "' + KANON + '"` jako SAMOSTATNÝ první příkaz tahu (složka v tahu drží) a pak příkazy '
                    'holé, bez cd (memory bash-no-cd-prefix).')
+    # 2027-01-01 (owner, H366: „to kde se cast urizne musi byt napraveno. zaprve by to nemel ani brat v potaz“; změřil CODE-v4: 733 z 886 čtení
+    # karet a pravidel v shellu mělo uříznuté řádky). Řádek karty je celá definice: z půlky si session zbytek domyslí. Hlídá jen čtení karty,
+    # pravidel textů, rejstříku a hesel run příkazem; cut nad git logem, nad výpisem kontroly a nad kódem projde. Nepozná cestu v proměnné.
+    for kus in re.split(r'\n|;|&&|\|\|', cmd):
+        if re.search(r'\bcut\s+-c', kus) and _KARTA_V_PRIKAZU.search(kus) and not re.match(r'\s*(git\s+(log|status|diff|blame)|node|python\S*)\b', kus):
+            out.append('⛔ PAST: `cut` uřízne řádek karty nebo pravidla a zbytek by sis domyslel. Přečti ho celý: nástrojem Read, `grep -n` bez cut, '
+                       'nebo vrstvu V4: node scripts/utils/vrstvy_v4.js "Lantern 2"')
+            break
     return out
 
 
@@ -933,6 +944,12 @@ def samotest():
     chk('39. skript za proměnnou (S=…; python $S/x.py) hook vidí taky', V('Bash', sid='s11', command='S=' + sd + '; python -X utf8 $S/' + sn + ' C:/x') is not None)
     chk('40. ${S} a S="…" taky', V('Bash', sid='s12', command='S="' + sd + '"; python -X utf8 ${S}/' + sn) is not None)
     chk('26. heredoc s \\n v těle → past', V('Bash', sid='p1', command='python - <<' + chr(39) + 'EOF' + chr(39) + chr(10) + 'print("a' + chr(92) + 'nb")' + chr(10) + 'EOF') is not None)
+    chk('27b. cut nad kartou, pravidly textů, rejstříkem a heslem runy → past', all(V('Bash', sid='c%d' % i, command=c) is not None for i, c in enumerate((
+        'grep -n "voice" kostra/runar.md | cut -c1-300', 'sed -n 1,9p kostra/pravidla-textu.json | cut -c 1-200', 'echo a; cat docs/runy/kenaz.md | cut -c1-99',
+        'grep -n H3 docs/eval/2026-11-26-v4-sfery/kostra-v4-historie.md | cut -c1-250', 'cat docs/eval/2026-11-26-v4-sfery/kostra-v4/lucerna.md | cut -c1-400'))))
+    chk('27c. cut nad git logem, kontrolou a kódem i grep karty bez cut projdou', all(V('Bash', sid='d%d' % i, command=c) is None for i, c in enumerate((
+        'git log --oneline -3 -- kostra/runar.md | cut -c1-200', 'node scripts/verify_kostra_v4.js | cut -c1-200', 'grep -n x v2/runar-app.js | cut -c1-200',
+        'grep -n "voice" kostra/runar.md', 'grep -n "voice" kostra/runar.md; git log -2 | cut -c1-90'))))
     chk('27. heredoc bez zpětného lomítka projde', V('Bash', sid='p2', command='cat <<EOF' + chr(10) + 'ahoj' + chr(10) + 'EOF') is None)
     chk('67. cd <repo> && příkaz → past', V('Bash', sid='p67', command='cd /c/x/repo && git status') is not None)
     chk('68. cd "<repo>"; příkaz → past', V('Bash', sid='p68', command='cd "C:/x/repo"; git log -1') is not None)

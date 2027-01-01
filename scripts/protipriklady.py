@@ -402,6 +402,7 @@ PRIPADY = [
  # 2026-12-25 (CODE-tune): vypínač „méně textu“ — hook, který ho přestane číst, musí shodit kontrolu (zpráva by se zase vracela / text přidával)
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', "    if not mene:", "    if True:"),
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "    if mene_textu():   # paměť", "    if False:   # paměť"),
+ ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_pri_dotyku.py', 'replace', "re.search(r'\\bcut\\s+-c', kus) and ", 'False and '),   # uříznutý řádek karty projde (H366)
  ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_pri_dotyku.py', 'replace', "        t = jen_odkazy(hit, s)", "        t = None"),
  # karta nezapíše „viděno“ → obnovená session dostane stovky starých commitů (stalo se 2026-11-26) — musí spadnout
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "    if SID:   # „viděno“", "    if False:   # „viděno“"),
@@ -487,7 +488,16 @@ PRIPADY = [
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "_rodVid('rod', _rodTazeno !== klic);", "_rodVid('rod', true);"),   # visí i po vytažení (owner 2026-12-30)
  ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', "#rod-cteni,.layer1 .jcard-text{text-align:center;}", "#rod-cteni,.layer1 .jcard-text{}"),   # text pod runou zase vlevo (owner 2026-12-30, W-44)
  ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', ".coll-detail-sep{width:264px;", ".coll-detail-sep{width:34px;"),   # linka v Kolekci zase krátká
- ('chyti', 'verify_pohyb.js', 'v2/runar-utils.js', 'replace', "span.style.visibility = 'hidden';", "span.style.display = 'none';"),   # psaný text na střed cuká do stran
+ ('chyti', 'verify_pohyb.js', 'v2/runar-reader.css', 'replace', ".word{color:transparent;}", ".word:not(.on){display:none;}"),   # psaný text na střed cuká do stran
+ ('chyti', 'verify_cekani.js', 'v2/runar-reader.css', 'replace', ".word.on{color:var(--gold);", ".word.on{color:inherit;"),   # slovo nezačne zlaté
+ ('chyti', 'verify_cekani.js', 'v2/runar-reader.css', 'replace', ".word.on.done{color:inherit;", ".word.on.done{"),   # text zůstane zlatý
+ ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', "slova.forEach(s => s.replaceWith(s.textContent));", ""),   # po dopsání zůstanou stovky prvků
+ ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', "if (bezPohybu()) { resolve(true); return; }", ""),   # omezený pohyb: text se stejně vypisuje
+ ('chyti', 'verify_cekani.js', 'v2/runar-config.js', 'replace', "stream_max_ms: 15000,", "stream_max_ms: 60000,"),   # dlouhý výklad se píše přes půl minuty
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _pustZamek(_cteniBezi);\n", ""),   # START OVER při psaní čeká na dopsání
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "return cele && _rtNyni() === _rt;", "return true;"),   # Ask starého čtení se ukáže po START OVER
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _renderSegments(outId, _lastSegs);\n", ""),   # hlas při psaní nemá co zlatit
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _hlasMisto(_hlasSmi);\n  var psani", "  var psani"),   # nota při psaní chybí
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "setInterval(_rodHlidejDen, 30000);", ""),   # další den se nevrátí v appce, která je celou dobu na očích
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "localStorage.setItem('runar_rod_den', _rodTazeno);", ";"),   # po znovuotevření bez signálu zase visí
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "el.style.visibility = _rodVi === klic ? '' : 'hidden';", ""),   # taženo jinde: tlačítko problikne
@@ -824,7 +834,7 @@ PRIPADY = [
  ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', '/^[a-z]$/i.test(k)', '/[a-z]/i.test(k)'),   # u pěti run jde světlo po vnitřní čáře rámu
  ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', "(o.ceka ? obehHtml(r) : ", "("),   # kámen bez světla
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  if (l && c) { l.after(c); c.style.display = 'block'; }", "  if (l && c) { l.before(c); c.style.display = 'block'; }"),   # čekání nad kamenem: s textem poskočí
- ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _hdr = { lblId: 'layer1-lbl', runes: [drawn], single: true, cast: _castNow };\n", ''),   # text je tu a světlo dál obíhá
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  if (_hdr) _hdr.ceka = false;\n", ''),   # text je tu a světlo dál obíhá
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  if (l) { l.innerHTML = ''; l.classList.remove('vt-lepi'); }", ''),   # text nepřišel a kámen zůstal
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', 'horseshoe: [0, 1, 2, 3, 4, 5, 6]', 'horseshoe: [0, 1, 2, 3, 4, 5, 5]'),   # jeden kámen světlo vynechá
  ('chyti', 'verify_cekani.js', 'v2/runar-app.js', 'replace', "function () { o.remove(); });", "function () {});"),   # světlo v mřížce zůstane

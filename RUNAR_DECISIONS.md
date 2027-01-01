@@ -171,3 +171,13 @@
 - **Hranice:** stroj nepozná rozpor napsaný jinými slovy ani špatné shrnutí citace. Čtení uříznutého výpisu zatím nezastavuje nic; návrh zarážky dostala CODE-tune.
 - **Nosič:** `scripts/utils/vrstvy_v4.js` (volá ji `scripts/verify_kostra_v4.js`, oba s útoky v `--test`), `scripts/utils/pojmy.json` „layers“ (`uz_vime.js` stránku vytiskne před návrhem).
 - Affected doc(s): `kostra/KOSTRA.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4.md` a karty, `docs/eval/2026-12-19-kontrola-systemu/README.md`, `docs/stav/CODE-v4.md`.
+
+## 2027-01-01 (9) — Text čtení naskakuje zlatý a zbělá; při psaní nic nečeká
+
+- **Rozhodl:** owner 2027-01-01 (rozhodnutí, W-59): *„svetlo se nepresune k textu, ale zmizi z runy a objevi se a pise text. ale nebude to ta vodorovna cara. nechame jen text text. postupne se objevovanat to ze zacina ze zlate a prechazi na bilou se mi libi.“*
+- **Co:** světlo na kameni dohasne (0,45 s) a slova naskakují jedno po druhém, každé zlaté, do 1,6 s v barvě textu. 55 ms na slovo, za interpunkcí trojnásobek (`APP.stream_delay_ms`), celý text nejvýš 15 s (`stream_max_ms`); časy jsou návrh.
+- **Proč se změnil i zámek čtení:** psaní trvá déle než dřív a START OVER, ‹ BACK i přepnutí jazyka čekaly na jeho konec, nota taky. Zámek se teď pouští, sotva text přijde (`_pustZamek`), a hlas jde pustit hned; myšlenka a Ask přijdou po posledním slově.
+- **Jen barvou, ne průhledností:** s `opacity` u 600 slov spadl výklad na 4× zpomaleném procesoru na 37 až 46 snímků za sekundu, barvou drží 61.
+- **Hranice:** na skutečném telefonu nezkoušeno. Runa dne a životní runa ukazují text hned celý.
+- **Nosič:** `scripts/verify_cekani.js` (I, J, K, H), 9 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`.

@@ -10,7 +10,7 @@
 //   rk(), rn(), rworld()  — rune data helpers (jazyk z 2. parametru, bez něj globální lang — 2026-10-12); relements() pryč 2026-10-10 (element do čtení nejde)
 //   setText(), setPH(), setSt()        — DOM helpers
 //   showToast()                        — toast notification
-//   stream(id, text)                   — word-by-word streaming display
+//   stream(id, text)                   — slova naskakují zlatá a přejdou do barvy textu
 // ═══════════════════════════════════════════════════════
 
 // 2026-10-20 (jednotný vzhled, rozbalovač): prvek s role="button" a tabindex (hlavička karty deníku, počet čtení, založení stromu,
@@ -1279,17 +1279,40 @@ function showToast(msg, opt) {
 }
 
 // ─── stream() ─────────────────────────────────────────
+// Slovo po slovu, každé se objeví zlaté a přejde do barvy textu (owner 2027-01-01, W-59: „postupne se objevovanat to ze zacina ze zlate a prechazi
+// na bilou se mi libi“; vzhled .word v runar-reader.css). Celý text leží na místě hned a slova se jen odkrývají: přidávaná slova by u textu na střed
+// posouvala rozepsaný řádek do stran (2026-12-30). text chybí = odkryje se, co v prvku už je, i s částmi výkladu (.rseg), takže hlas puštěný při
+// psaní má co zlatit. Řídí se časem, ne počtem tiků: na schované záložce prohlížeč tiky zpomalí a text by se po návratu teprve psal.
+// Slib vrátí false, když text mezitím nahradil jiný. Při omezeném pohybu je text vidět hned.
 function stream(id, text) {
   return new Promise(resolve => {
-    const el = document.getElementById(id); if (!el) { resolve(); return; }
-    el.innerHTML = '';
-    // celý text leží na místě hned a slova se jen odkrývají: přidávaná slova by u textu na střed posouvala rozepsaný řádek do stran (2026-12-30)
-    const slova = text.split(' ').map((w, n) => { const span = document.createElement('span'); span.textContent = (n > 0 ? ' ' : '') + w; span.style.visibility = 'hidden'; el.appendChild(span); return span; });
-    let i = 0;
-    const tick = setInterval(() => {
-      if (i >= slova.length) { clearInterval(tick); resolve(); return; }
-      slova[i++].removeAttribute('style');
-    }, APP.stream_delay_ms);
+    const el = document.getElementById(id); if (!el) { resolve(false); return; }
+    if (text != null) el.textContent = text;
+    if (bezPohybu()) { resolve(true); return; }
+    const uzly = [], slova = [], kdy = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) uzly.push(w.currentNode);
+    let cas = 0;
+    uzly.forEach(u => {
+      const kus = document.createDocumentFragment();
+      (u.data.match(/\s*\S+|\s+$/g) || []).forEach(s => {
+        const span = document.createElement('span'); span.className = 'word'; span.textContent = s; kus.appendChild(span);
+        slova.push(span); kdy.push(cas); cas += APP.stream_delay_ms * (/[.,;:?!…]$/.test(s) ? 3 : 1);
+      });
+      u.replaceWith(kus);
+    });
+    const rychlost = Math.max(1, cas / APP.stream_max_ms), zacatek = performance.now();
+    let i = 0, j = 0;   // j = slova, která už ze zlaté přecházejí do barvy textu
+    const tik = setInterval(() => {
+      const t = performance.now() - zacatek, ted = t * rychlost;
+      while (i < slova.length && kdy[i] <= ted) slova[i++].classList.add('on');
+      while (j < i && kdy[j] / rychlost + 300 <= t) slova[j++].classList.add('done');
+      if (slova.length && !slova[0].isConnected) { clearInterval(tik); resolve(false); return; }
+      if (i === slova.length) resolve(true);
+      if (j < slova.length) return;
+      clearInterval(tik);
+      // až doběhne i poslední slovo, zůstane z textu zase prostý text
+      setTimeout(() => { slova.forEach(s => s.replaceWith(s.textContent)); el.querySelectorAll('.rseg').forEach(s => s.normalize()); el.normalize(); }, 1400);
+    }, 25);
   });
 }
 

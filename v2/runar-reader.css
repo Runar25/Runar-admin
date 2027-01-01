@@ -1148,6 +1148,11 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 .rb .obeh{inset:2px 0 auto;margin:0 auto;width:var(--kamen,50px);height:auto;aspect-ratio:72/88;transform:scale(1.32);}   /* leží na .rb.on .rb-svg */
 @media(min-width:1000px){.rb .obeh{width:var(--kamen,56px);}}
 @keyframes obeh{0%{stroke-dashoffset:14;opacity:1;}99%{opacity:1;}100%{stroke-dashoffset:-100;opacity:0;}}
+/* Text přišel (2027-01-01, W-59): světlo i slova čekání dohasnou (.wait-out) a slova čtení naskakují zlatá a přejdou do barvy textu (stream) */
+.wait-out .obeh,#reading-loading.wait-out{opacity:0;transition:opacity .4s;}
+.word{color:transparent;}   /* jen barvou: opacity u stovek slov je pro prohlížeč stovky vrstev a starší telefon to nestíhá */
+.word.on{color:var(--gold);text-shadow:0 0 9px rgba(255,191,0,.75);transition:color .28s ease-out;}
+.word.on.done{color:inherit;text-shadow:none;transition:color 1.3s ease-in;}
 @media (prefers-reduced-motion:reduce){.obeh,.znacka-svetlo{display:none;}.whispers-loading-label{animation:none!important;}}
 /* Tester bar — viditelny jen tester uctum, drzeny stranou (mala, ztlumena). */
 .tree-tester-btn{font-family:'Cinzel',serif;font-size:0.55em;letter-spacing:2px;padding:6px 14px;background:transparent;border:1px solid rgba(255,191,0,0.35);color:var(--gold);opacity:0.55;cursor:pointer;transition:opacity 0.2s;}

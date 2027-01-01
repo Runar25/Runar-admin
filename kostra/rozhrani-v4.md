@@ -14,7 +14,7 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 |---|---|---|---|
 | morning | the 25 stones at once, one line above them, LET THE RUNES DECIDE | 🔶 | preview 2026-12-29 |
 | the sentence | large stone, name, one sentence in large type and OPEN THE READING; a tap on the stone shows its general words, as in step 2 below | 🔶 | H125 · preview |
-| where the button leads | a sentence about one way opens the reading of that way at once; a sentence about the rune itself leads to the choice of ways | 🔶 | H68, H121 |
+| ways on | two windows, both only offered: **the single reading** and **the Runes Collection**, where the description of the rune is. The reading always opens with the choice of ways and all ways of the rune are shown; when the sentence touches one of them, that way carries a quiet mark. Nothing is chosen for the person and nothing says where to go | ✅ two windows, all ways, quiet mark · 🔶 exact wording and look | H361 (makes H68 more exact) · H121, H355 |
 | the transition | the stone shrinks to its place in the reading, the sentence fades and the text lights up sentence by sentence | ✅ | owner 2026-12-30 (W-23) |
 | price | the reading opened from here costs one rune reading like any other, the price is seen before the tap; the rune of the day itself stays free | ✅ | owner 2026-12-30 (W-24) |
 | note | the same sentence, a line for a note, and BACK TO THE READING once it was opened. The line for the note is there from the morning and can be used at any time; it is not an evening step and nothing on the screen says so. Today's app has it only in the journal | ✅ any time · 🔶 screen | H106 · owner 2026-12-30 · preview |

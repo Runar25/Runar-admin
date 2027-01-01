@@ -446,18 +446,41 @@ function _cekejNaText(h) {
   _paintLoadingMotto();   // heslo zrcadla se losuje při každém čekání (reporty #5/#6 2026-09-21)
   if (l && c) { l.after(c); c.style.display = 'block'; }
 }
-// Text přišel (hlavičku hned nato kreslí volající), nebo nepřišel: pak kameny zmizí s čekáním.
-function _konecCekani(nevyslo) {
+// Text nepřišel: kameny zmizí s čekáním.
+function _konecCekani() {
   var c = document.getElementById('reading-loading'); if (c) c.style.display = 'none';
-  if (!nevyslo || !_hdr || !_hdr.ceka) return;
+  if (!_hdr || !_hdr.ceka) return;
   var l = document.getElementById(_hdr.lblId); _hdr = null;
   if (l) { l.innerHTML = ''; l.classList.remove('vt-lepi'); }
+}
+// Text přišel (owner 2027-01-01, W-59: „svetlo se nepresune k textu, ale zmizi z runy“): světlo i slova čekání dohasnou, kameny zůstanou stát.
+// Hlavička se překreslí až potom, jinak by světlo před zhasnutím skočilo na začátek.
+async function _dosvit() {
+  var c = document.getElementById('reading-loading'), l = _hdr && document.getElementById(_hdr.lblId), oba = [c, l].filter(Boolean);
+  if (_hdr) _hdr.ceka = false;
+  oba.forEach(function (e) { e.classList.add('wait-out'); });
+  if (!bezPohybu()) await new Promise(function (r) { setTimeout(r, 450); });
+  oba.forEach(function (e) { e.classList.remove('wait-out'); });
+  if (l) _paintReadingHeader();   // teprve teď: kámen bez světla, s leskem pro toho, kdo na runu ještě neťukl
+  if (c) c.style.display = 'none';
+}
+// Vypíše text čtení. Zámek čtení pustí, sotva text stojí na obrazovce: psaní trvá až 15 s a START OVER, ‹ BACK ani přepnutí jazyka na ně čekat
+// nemají (2027-01-01; do té doby se odkládaly, dokud se text nedopsal). Vrátí true, když je pořád vidět tohle čtení: teprve pak k němu patří
+// myšlenka a Ask. Hlas jde pustit hned, text pro něj je celý.
+function _vypisCteni(outId, text) {
+  var _rt = _rtNyni();
+  document.getElementById(outId).textContent = text;
+  _renderSegments(outId, _lastSegs);
+  _hlasMisto(_hlasSmi);
+  var psani = stream(outId);
+  _pustZamek(_cteniBezi);
+  return psani.then(function (cele) { return cele && _rtNyni() === _rt; });
 }
 function _svetloVykladu(el) {
   var m = _vtRezim(), h = _hdr, i = -1, k = el.querySelectorAll('.rlbl-glyph');
   if (!m || !k.length) return;
   var dal = function () {
-    if (_hdr !== h || !k[0].isConnected) return;   // text přišel, nebo se hlavička překreslila do druhého jazyka
+    if (_hdr !== h || !h.ceka || !k[0].isConnected) return;   // text přišel, nebo se hlavička překreslila do druhého jazyka
     var n = _SVETLO_PORADI[m][++i % k.length];
     k[n].insertAdjacentHTML('beforeend', obehHtml(h.runes[n], 'obeh-step'));
     k[n].lastElementChild.addEventListener('animationend', function () { this.remove(); dal(); });
@@ -548,12 +571,12 @@ async function _generateReading() {
   if (_journal && res && !res.error && res.text && !res.reading_id) _pendAdd('pendingReadings', { id: _journal.id, journal: _journal, model_text: res.text, podpis: res.ulozeni });
   _flushPending();
   if (res.error === 'rate_limited') {
-    _konecCekani(true);
+    _konecCekani();
     setSt('st-reader', _readingErrMsg('rate_limited'), 'err');
     return res.error;   // confirmLangSwitch podle toho vrátí předchozí čtení (2026-12-30)
   }
   if (res.error === 'no_credits') {
-    _konecCekani(true);
+    _konecCekani();
     document.getElementById('out-short').innerHTML = '';
     document.getElementById('out-deep').innerHTML  = '';
     setSt('st-reader', _readingErrMsg('no_credits'), 'err');
@@ -561,7 +584,7 @@ async function _generateReading() {
     return res.error;
   }
   if (res.error) {
-    _konecCekani(true);
+    _konecCekani();
     console.error('reading failed:', res.error, res.status || '');
     setSt('st-reader', _readingErrMsg(res.error), 'err');
     if (currentUser) { syncFreeBalance(currentUser.id); await fetchUserProfile(currentUser.id); }
@@ -594,22 +617,14 @@ async function _generateReading() {
     await syncFreeBalance(currentUser.id);
   }
 
-  _konecCekani();
-  // Show drawn rune as label, stream unified text
+  await _dosvit();
   var _ul2 = document.getElementById('single-layer2');
-  var _ul1lbl = document.getElementById('layer1-lbl');
   if (_ul2) _ul2.style.display = 'none';
-  _hdr = { lblId: 'layer1-lbl', runes: [drawn], single: true, cast: _castNow };
-  if (_ul1lbl) _paintReadingHeader();
+  document.getElementById('out-deep').innerHTML = '';
   _hlasSmi = canUseVoice();   // hlas jen pokud ho tier dovoluje (runar-config.js TIERS)
-  _hlasMisto(_hlasSmi, true);
-  await stream('out-short', reading);
-  _renderSegments('out-short', _lastSegs);
+  if (!await _vypisCteni('out-short', reading)) return;
   _paintThought('out-short', _th.thought);
   _showAsk();
-  document.getElementById('out-deep').innerHTML = '';
-
-  _hlasMisto(_hlasSmi);   // text je dopsaný, nota ťuká
 }
 
 // ─── READER FLOW ─────────────────────────────────────────
@@ -909,16 +924,19 @@ function _vratCteni() {
 }
 // Přepnutí jazyka počká, až čtení doběhne (2026-12-26): text by se jinak uložil pod jazyk, do kterého člověk mezitím přepnul, a hlas i Ask
 // by pracovaly s textem v jiném jazyce. setLang (runar-app.js) si volbu odloží do _jazykPoCteni a řekne to.
+// _cteniBezi = zámek běžícího čtení (každé má vlastní), nebo false. Pouští ho _vypisCteni, sotva text přijde, jinak konec _drzJazyk.
 var _cteniBezi = false, _jazykPoCteni = null;
 async function _drzJazyk(tvor) {
-  _cteniBezi = true;
+  var zamek = _cteniBezi = {};
   try { return await tvor(); }
-  finally {
-    _cteniBezi = false;
-    if (_cteniStranou) { if (_rtNyni().short) _vratCteni(); else { _cteniStranou = false; _resetReadingTab(); } }   // nepovedlo se → formulář zůstane, chybu píše st-reader
-    var l = _jazykPoCteni; _jazykPoCteni = null;
-    if (l && l !== lang) setLang(l);
-  }
+  finally { _pustZamek(zamek); }
+}
+function _pustZamek(zamek) {
+  if (!zamek || _cteniBezi !== zamek) return;   // už puštěný, nebo mezitím běží další čtení
+  _cteniBezi = false;
+  if (_cteniStranou) { if (_rtNyni().short) _vratCteni(); else { _cteniStranou = false; _resetReadingTab(); } }   // nepovedlo se → formulář zůstane, chybu píše st-reader
+  var l = _jazykPoCteni; _jazykPoCteni = null;
+  if (l && l !== lang) setLang(l);
 }
 // Text čtení, které je na obrazovce. Výklad po přepnutí jazyka zůstává v tom, ve kterém vznikl, a hlas i Ask patří k němu.
 function _rtNyni() { return readerTexts[lang] || readerTexts[lang === 'is' ? 'en' : 'is'] || {}; }
@@ -1534,14 +1552,13 @@ function resetReader() {
 // ─── VOICE ───────────────────────────────────────────────
 // Místo hlasu (nota a slova) stojí hned pod runou nebo tvarem výkladu a nad textem (owner 2026-12-31, T-55: „pokud chce hlas hned to vidi pokud
 // chce jen text scrooluje dolu“). Každý výklad má vlastní okno, místo je jedno a stěhuje se k hlavičce, která je na obrazovce. Zvuk
-// žije v pruhu lišty (runar-svicka.js), stěhování ho nezastaví. pise = text se teprve píše: místo už drží svou výšku, ale ještě neťuká.
+// žije v pruhu lišty (runar-svicka.js), stěhování ho nezastaví. Ťuká od chvíle, kdy text přišel, i když se ještě píše (2027-01-01).
 var _hlasSmi = false;   // smí mít poslední dopsané čtení hlas? (po návratu z druhého jazyka se podle toho místo ukáže zas)
-function _hlasMisto(ano, pise) {
+function _hlasMisto(ano) {
   var h = document.getElementById('cap-host'), m = document.getElementById('cap-misto'), l = _hdr && document.getElementById(_hdr.lblId);
   if (!h || !m) return;
   if (ano && l && l.nextElementSibling !== h) l.after(h);
   h.hidden = !ano;
-  if (pise) m.setAttribute('data-ceka', ''); else m.removeAttribute('data-ceka');
   svickaMistoKresli('cap');
 }
 // Hláška k chybě hlasu — JEDNO místo pro čtení i deník (§18; do 2026-10-11 stála jen v generateVoice). Měsíční strop a minutový rate
@@ -1732,7 +1749,7 @@ async function _generateSpreadReading(o) {
   if (_journalS && res && !res.error && res.text && !res.reading_id) _pendAdd('pendingReadings', { id: _journalS.id, journal: _journalS, model_text: res.text, podpis: res.ulozeni });
   _flushPending();
 
-  _konecCekani(!!res.error);
+  if (res.error) _konecCekani();
 
   if (res.error === 'rate_limited') {
     setSt('st-reader', _readingErrMsg('rate_limited'), 'err');
@@ -1757,10 +1774,6 @@ async function _generateSpreadReading(o) {
   _lastDrawn = (o.runes || []).slice();
   readerTexts[lang] = { short: text, deep: '', id: _lastReadingId, voice: _voiceTicket };   // hlas k tomuhle textu (viz single)
 
-  var lbl = document.getElementById(o.lblId);
-  _hdr = { lblId: o.lblId, outId: o.outId, runes: o.runes.slice(), single: false, cast: _castNowS };
-  if (lbl) _paintReadingHeader();
-
   if (currentUser) {
     // Journal saved SERVER-SIDE by the proxy (right after the deduction). Refresh local views.
     if (_readingMode === 'mine') { loadJournal(); }   // 2026-10-12: bez treeLog (STARE_KLICE v runar-app.js)
@@ -1771,13 +1784,8 @@ async function _generateSpreadReading(o) {
   // prave na tom, ze se TTS nekona. (Skryte tlacitko neni ochrana, jen dusledna
   // nabidka; EL proxy o typu cteni nevi — zapsano v RUNAR_DECISIONS.)
   _hlasSmi = canUseVoice(o.credits) && !_isFounding;
-  _hlasMisto(_hlasSmi, true);
-  await stream(o.outId, text);
-  _renderSegments(o.outId, _lastSegs);
-  _paintThought(o.outId, _thX.thought);
-  _showAsk();
-
-  _hlasMisto(_hlasSmi);
+  await _dosvit();
+  var _psani = _vypisCteni(o.outId, text);
   if (_isFounding && !res.error) {
     _foundingPending = false;
     userTreeFounded  = true;
@@ -1790,6 +1798,9 @@ async function _generateSpreadReading(o) {
       await _loadFoundingReading(res.reading_id);
     }
   }
+  if (!await _psani) return;
+  _paintThought(o.outId, _thX.thought);
+  _showAsk();
 }
 
 function _spreadTokens(key, fallback) {

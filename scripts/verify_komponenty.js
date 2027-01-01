@@ -38,6 +38,8 @@
 // světlo čekání     .obeh .obeh-step .obeh-once .znacka-svetlo            světlo po obrysu kamene (obehHtml): dokola = čeká se na text, step = výklad
 //                                                                         kámen po kameni, once = jednou po vybraném v mřížce; kde kámen není (Ask,
 //                                                                         význam jména, profil), jde tahem značky ᚱ (owner 2027-01-01, verify_cekani.js)
+// příchod textu     .word .done .wait-out                                slovo čtení, které naskočí zlaté a přejde do barvy textu (stream), a dohasnutí
+//                                                                         světla a slov čekání předtím (owner 2027-01-01, verify_cekani.js)
 // čekání na model   .whispers-loading-inner .whispers-loading-star        KAŽDÉ čekání na text od modelu: tažený kámen se světlem, pod ním nápis
 //                   .whispers-loading-label .reading-loading-motto        „THE STONES SPEAK IN SILENCE…“, heslo zrcadla (_loadingMotto); čtení i runa
 //                                                                         dne. Pravidlo E. (2026-11-16: runa dne dostala nápis v .note — hlášení 64005ae3)

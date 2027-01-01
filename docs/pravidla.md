@@ -136,7 +136,7 @@ Co se má dít pokaždé, udělá skript, nebo zastaví práci, když se vynech�
   `commit_vlastni.py uprav <lane> <soubor> <stary.txt> <novy.txt>` nebo `cv.zapis`. Mazání cizích řádků z posledních 24 h jen s `RUNAR_CIZI_OK`.
 - **Pravidla při dotyku** (hook): první sáhnutí na soubor z `scripts/utils/pravidla_mapa.json` připomene živá pravidla (nezastaví);
   před zápisem do docs a paměti pusť `uz_vime.js`. Nové pravidlo k souborům → řádek do mapy.
-- **Pasti v příkazech** (hook): heredoc se zpětným lomítkem, `grep … OK|FAIL … &&` jako podmínka, neviditelný znak v Edit/Write.
+- **Pasti v příkazech** (hook): heredoc se zpětným lomítkem, `grep … OK|FAIL … &&` jako podmínka, neviditelný znak v Edit/Write, `cut -c` nad kartou, pravidly textů, rejstříkem nebo heslem runy (H366).
 - **Kontroly:** pre-commit pustí rychlé kontroly na staged soubory; pre-push celý smoke v čisté kopii. Nová kontrola = útok v
   `scripts/protipriklady.py` (`PRIPADY`) nebo důvod v `BEZ_UTOKU` (smoke ㊵).
 - **Automatické mazání** → registr `MAZANI` (`supabase/functions/_shared/ops_souhrn.ts`) + `ops_events` purge; neviditelné běhy → `BEHY`, selhání e-mailem.

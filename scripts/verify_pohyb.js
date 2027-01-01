@@ -167,7 +167,7 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
 
     poj.krok('čtení zůstává');
     await ev(`(async () => { showAppTab('reading'); resetReader(); _readingMode = 'mine'; startReading(); readerRune = RUNES[0]; window.__cteni = readRune(); return 1; })()`);
-    await ev(`window.__psano = () => [...document.querySelectorAll('#out-short span')].filter((x) => x.style.visibility !== 'hidden' && x.style.display !== 'none').map((x) => x.textContent).join('').length; window.__skryto = () => [...document.querySelectorAll('#out-short span')].some((x) => x.style.visibility === 'hidden'); 1`);
+    await ev(`window.__psano = () => [...document.querySelectorAll('#out-short span')].filter((x) => x.matches('.word.on')).map((x) => x.textContent).join('').length; window.__skryto = () => !!document.querySelector('#out-short .word:not(.on)'); 1`);
     await az(`__psano() > 20`, 6000);
     const rozepsano = await ev(`__psano()`);
     // text na střed: rozepsaný řádek se s dalším slovem nesmí posunout do stran

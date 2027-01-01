@@ -252,8 +252,7 @@ function svickaMistoKresli(prefix) {
   if (sl.textContent !== text) sl.textContent = text;
   m.classList.toggle('tvori', st.stav === 'tvori');
   if (m.getAttribute('aria-pressed') !== String(st.stav === 'jede')) m.setAttribute('aria-pressed', String(st.stav === 'jede'));
-  var vyp = st.zaznelo || m.hasAttribute('data-ceka');   // data-ceka = text čtení se ještě píše
-  if (m.disabled !== vyp) m.disabled = vyp;
+  if (m.disabled !== !!st.zaznelo) m.disabled = !!st.zaznelo;
 }
 
 // ─── PRUH Z LIŠTY ────────────────────────────────────────
