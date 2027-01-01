@@ -50,6 +50,22 @@ Owner: *„jak by to mohlo vypadat kdyby se runa jako kamen po nacteni textu roz
 - Navazuje na H297 (přechod z runy dne do čtení, text po větách): zmenšení kamene platí, mění se jen to, jak se text objeví.
 - Text jedné runy v náhledu je hotové čtení Kenazu z appky, texty výkladů jsou výplň z popisů v Kolekci.
 
+## Text se vypíše, kameny a návody čekají v liště (W-61, W-62, `stranka5.py` → [`../2027-01-01-kameny-a-navody-v-liste.html`](../2027-01-01-kameny-a-navody-v-liste.html))
+Owner k W-59 a W-60: *„1. svetlo se nepresune k textu, ale zmizi z runy a objevi se a pise text. ale nebude to ta vodorovna cara. nechame jen text text. postupne se objevovanat to ze zacina ze zlate a prechazi na bilou se mi libi. neco na zpusob co mame ted. / 2. . libi se mi jak se runy posunou do svych pozic. to je dobre. pak by jen meli zmizet a text vypat jako u single. myslim, ze kameny by pak meli zmizet a zustat jen text. je tam jasne popsane kde je jejich pozice. kamney by se mohli zasunout do panelu nahoru. tak jak mame hlas a zustane jen popis ze se sipkou na rozbaleni pokud se chce clovek znova podivat na pozice kamenu, ale text se neposouva. kamney vysuvou a zasunout s krizkem jak u hlasu na vyponuti. tak by jsm emohli resit to co potrebujem nejam uklidit, ale tak aby k tomu byl pristup. tak by jsme mohli udelat i how a reading works a before we begin. krasne viditelne. pripravene pro vysunuti. jak to mame ted?“*
+A řádky a B prach z předchozího náhledu tím odpadly.
+
+| co | jak | stav |
+|---|---|---|
+| text | slovo po slovu po 55 ms (za tečkou a čárkou 165), každé se objeví zlaté se září a za 1,5 s zbělá; světlo na kameni předtím dohasne (0,45 s) | ✅ podoba · 🔶 časy |
+| kámen jedné runy | zůstává nahoře | 🔶 mluvil o kamenech výkladu |
+| kameny výkladu | dojdou ke svým částem (1 s, další po 130 ms), nad každou svítí jméno a místo; když na část přijde řada, kámen zmizí a text se vypíše | ✅ |
+| místo nahoře | při čekání leží tvar přes prázdnou stránku, text začíná hned nahoře a po kamenech nezůstane díra | 🔶 |
+| lišta | pod názvem obrazovky řádek 34 px s popiskem a šipkou, panel vyjede zpod něj přes text, text stojí; zavře ho křížek, šipka i ťuknutí vedle | 🔶 W-61 |
+| lišta a hlas | pruh hlasu vyjede nad ni, popisek se posune pod něj. Dnes je při hlasu přilepený celý tvar (varianta D, D 2026-12-19 (1)); nově by zlatil jen text a kdo chce vidět čtený kámen, vysune si panel, kde svítí | 🔶 W-61 |
+| návody | dnes dva řádky ve formuláři a panel z boku (D 2026-12-29 (1)); nově oba popisky v téže liště, text, hlas a listování v panelu shora | 🔶 W-62 |
+
+Hranice: rozestup kamenů potřebuje text rozdělený po runách, dnešní výklad je jeden souvislý text (jen V4). Islandské názvy návodů se vedle sebe nevejdou: 215 + 163 px proti 360 px telefonu, musely by dostat užší rozpal nebo menší písmo. Popisek SHOW THE RUNES je nový, IS znění chybí.
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|
