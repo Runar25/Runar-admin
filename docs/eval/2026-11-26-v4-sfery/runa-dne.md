@@ -128,3 +128,24 @@ carrying.* Ráno tedy postřeh o tmě, ve čtení situace, za kterou se skrýval
 - **Řádek Kenazu v tabulce Gemini** (uhýbání před trhlinou · nasvícení · přímý pohled) popisuje to, co už nesou sféry S4, S5 a S1, a na konci S2. Nové v něm není
   nic; sféry S2, S6 a S7 v něm chybí. Jeden řádek na celou runu je málo — napětí patří sféře.
 - **Hranice:** bez islandštiny, bez korpusu, soudce neběžel; posoudí owner.
+
+## 12. Z čeho je dnešní text složený a otázka místo něj (lab, 2027-01-01, H354–H356)
+**Složení** (`buildDayRunePrompt`, knihovna 75 EN textů): popis runy (od H351 schovaný) · „You may…“ podle losu *chybí / nevidíš / je toho moc* · dnešek s losovaným začátkem. Změřeno:
+první část začíná možností 75/75, druhá dneškem 75/75. Jméno runy je v první části u 14 textů a ve 13 z nich jen nahlas opakuje pravidlo ze zadání („nic netvrď jako fakt“): *Kenaz brings that possibility into view
+without telling you what it means*. Odtud „zase něco přináší Kenaz“. Druhá část stojí u 48 ze 75 na rozlišení dvou věcí (39× doslova *difference* nebo *distinction*), a to je síla, která se ownerovi líbí.
+**Přebývá:** začátek dne, pokyn *notice / consider*, věta se jménem. **Chybí:** otázka. **Cesta:** z druhé části vzít rozlišení a položit ho jako jednu otázku.
+
+| odkud může otázka vycházet | otevírá | zavírá |
+|---|---|---|
+| ze sféry | nejplynulejší cesta do čtení | schválené sféry má jen Kenaz, 1 z 25 run; kdo se ve sféře nenajde, nemá kam |
+| z jádra runy | jde u každé runy hned; sféru si člověk vybere | bez ostrosti sklouzne k obecnému |
+| ze ✦ nebo Zrcadla | silné věty už existují | řekne předem, s čím má člověk ze čtení odejít (H121: opačná strana) |
+| ze životní situace | člověk se pozná hned | to je místo Lucerny 1; mimo jeho situaci se otázka mine |
+
+**Závěr:** zdroj je jádro runy, sféra jen značka, když se jí otázka dotkne. ✦ a Zrcadlo smí být zásobárna nápadů, ne zdroj.
+**Pohledy:** osm otázek k významu runy (`docs/postup-zivotni-runa.md` oddíl 3). U Kenazu už mají odpověď: moc a chybí (heslo §5), čím není (§5.1), otázka runy (M7).
+
+**Porovnání s Gemini** (0NSxuQPjJDfY, čteno až po vlastní odpovědi). *Shoda:* „Kenaz brings“ a „For today, notice“ pryč, z textů brát jen napětí, nezamykat do sféry, popisy do Kolekce až po očištění od dvojího obsahu.
+*Jeho přínos:* #235 napřed přečíst naslepo (potvrdilo se, prozrazuje třetí větu). *Kde se liší:* obecné „you“ jako jediné povolené nesedí s H351 („you“ v runě dne je v pořádku) ·
+nové menu pěti pohledů by bylo třetí seznam vedle osmi otázek a §6.1 · hybrid se dvěma druhy vět a odkazem „jiná sféra“ je zbytečný, když se sféry ukážou vždy všechny.
+**Slepé čtení** (pokyn `docs/slepy-ctenar.md`, tři čtenáři, každý text jeden): věty a výsledky jsou v záznamech pokusů run. Hranice: n = 1, čtenáři viděli celý text naráz, EN, IS zatím není; šablona „When does X become Y“ se při 75 otázkách omrzí, tvary se musí střídat.

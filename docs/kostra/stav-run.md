@@ -10,6 +10,7 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #19 · 2026-12-19 · image · Isa · M1 · v1 (new) · V4 · proposal · package eee87d29e6 — *The knitting lies on the chair, mid-row, t
 - #21 · 2026-12-19 · image · Isa · M3 · v1 (new) · V4 · proposal · package eee87d29e6 — *The bread is in the oven. You open the ove
 - #26 · 2026-12-19 · image · Isa · M5 · v2 (tunes v1) · V4 · proposal · package eee87d29e6 — the same beginning *Grass has grown ar
+- #32 · 2027-01-01 · rune of the day · Isa · question from the rune · v1 (new) · V4 · proposal — *When does waiting stop giving som
 
 ## Kenaz
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
@@ -31,6 +32,9 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #282 · 2026-12-31 · image · Kenaz · S3 tension 3.3b · v2 (new) · V4 · proposal · package 321c032b12 — *The plant on the sill is dr
 - #283 · 2026-12-31 · image · Kenaz · S3 tension 3.3b · v2 (new) · V4 · proposal · package 321c032b12 — *The basket by the stove is 
 - #276 · 2026-12-31 · single · Kenaz · S3 beach fire whole · v2 from the short sheet (replaces #275) · V4 · proposal · sheet v2 — *T
+- #284 · 2027-01-01 · single · Kenaz · sentence 2 on the boot · v1 (tunes #234, without the name) · V4 · proposal — *More effort can
+- #285 · 2027-01-01 · rune of the day · Kenaz · question from the rune · v1 (new) · V4 · proposal — *When does wanting to see everyt
+- #286 · 2027-01-01 · rune of the day · Kenaz · question from the rune · v1 (new) · V4 · proposal — *How clear does an idea have to 
 
 ## Tiwaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).
@@ -39,4 +43,4 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #4 · 2026-12-15 · life rune · Tiwaz · whole reading · v2 (tunes v1) · V4 — weak points mended, part 3 is two people arguing acro
 
 ## Runy bez hesla
-Algiz (2) · Ansuz (4) · Berkana (4) · Blank (2) · Dagaz (4) · Ehwaz (3) · Eihwaz (3) · Fehu (3) · Gebo (3) · Hagalaz (4) · Ingwaz (3) · Jera (6) · Laguz (3) · Mannaz (4) · Nauthiz (4) · Othila (2) · Perth (3) · Raidho (5) · Sowilo (3) · Thurisaz (4) · Uruz (2) · Wunjo (3)
+Algiz (2) · Ansuz (4) · Berkana (4) · Blank (2) · Dagaz (4) · Ehwaz (3) · Eihwaz (3) · Fehu (3) · Gebo (4) · Hagalaz (4) · Ingwaz (3) · Jera (7) · Laguz (3) · Mannaz (4) · Nauthiz (4) · Othila (3) · Perth (3) · Raidho (5) · Sowilo (3) · Thurisaz (4) · Uruz (2) · Wunjo (3)

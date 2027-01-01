@@ -9,7 +9,7 @@
 | what | rule and why | state |
 |---|---|---|
 | flow | draw (an emotion before it only if it is used at all, H331) → choice of **sphere**, or none, or leave it to Rúnar → image of the sphere → reading → ✦ (Rune Seeker) or the Mirror in its place (Standard, Premium) · Lantern 1 from Standard up · Lantern 2 in Premium (H126, H183, H188) → save | 🔶 flow |
-| sphere and image | the person chooses the sphere, Rúnar the image under it (H13); from the rune of the day the choice is skipped: the reading of its sphere opens at once, even if the person has read it already (H68) | 🔶 proposal |
+| sphere and image | the person chooses the sphere, Rúnar the image under it (H13); from the rune of the day all spheres show as always, and the one its question touches carries a quiet mark (H355; H68 opened it at once) | 🔶 proposal |
 | inputs | there will be no inputs before the reading other than emotion (H103); the "what you seek" choice was to go into Ask (H19), whether it will still exist is open (48, Lantern card) | ✅ |
 | choice of sphere | one sphere per reading, another next time; the rune shows what the person has already opened (H10, H12) | ✅ direction |
 | name of the sphere | should draw the person in: 2–4 words, a living state or action, natural English, and the words must work in Icelandic too (H335); **under it one sentence that shows both sides of the sphere**, without things from the image and without an area of life; it holds tension, bears the different images and tensions of the sphere (not one of them), makes the person want to open it, and passes a test before use (H313). The axis of two forces stays only with us (H124). Test T8 decides the form of the name (H37) | 🔶 proposal · direction |

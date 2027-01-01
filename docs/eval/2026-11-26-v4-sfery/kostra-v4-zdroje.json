@@ -4952,7 +4952,8 @@
     ]
    }
   },
-  "H353": {"jednorazove": "úkol, vede ho RUNAR_BACKLOG.md (hlášení dc6fc4b8)", 
+  "H353": {
+   "jednorazove": "úkol, vede ho RUNAR_BACKLOG.md (hlášení dc6fc4b8)",
    "typ": "pokyn",
    "vaha": "direction",
    "overeno": "obě zprávy ownera v session ffc81eb4, 2027-01-01, čteny celé.",
@@ -4967,6 +4968,63 @@
     "priznaky": [
      "nejistota",
      "otázka"
+    ]
+   }
+  },
+  "H354": {
+   "typ": "hodnocení",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v této session, 2027-01-01, čtena celá; znění výslovně nedává.",
+   "otazka": "Should sentence 2 on the boot say how much effort goes into a thing that was never properly looked at?",
+   "vyklad": "He describes what the two sentences call up, not their wording.",
+   "puvod": {
+    "otisk": "115a29034280",
+    "kde": [
+     "2027-01-01 14:58 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
+  },
+  "H355": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v této session a jeho vlastní slova v rozhovoru s Gemini, 2027-01-01, čteno celé; zpřesňuje H68, mění H352.",
+   "otazka": "How far should the rune of the day be tied to a sphere? He asks for views from several sides.",
+   "vyklad": "One question the rune itself asks, from the core of the rune, in an ordinary life. From it a window into the single reading, where all spheres show and one is marked as linked; the choice stays with the person. A link to the Runes Collection, and the description kept since H351 belongs there.",
+   "puvod": {
+    "otisk": "698efe6c4bac",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179",
+     "2026-12-29 13:07 session 009e0353",
+     "2027-01-01 14:58 session 009e0353",
+     "2027-01-01 15:42 session 009e0353"
+    ],
+    "nejnizsi_shoda": 0.37,
+    "priznaky": [
+     "nejistota",
+     "nenalezeno"
+    ]
+   }
+  },
+  "H356": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "jeho vlastní slova v rozhovoru s Gemini, 2027-01-01, čteno celé; výslovně nechce souhlas, ale usměrnění.",
+   "otazka": "He asks for his thoughts to be steered, not confirmed.",
+   "vyklad": "Views start from the meaning of a rune, not from each word of a text; one place, and wide enough for different runes.",
+   "puvod": {
+    "otisk": "171c2c03a84e",
+    "kde": [
+     "2026-12-27 20:25 session 009e0353",
+     "2026-12-30 15:09 session 009e0353",
+     "Gemini „Sféry runového výkladu“ výměna 26"
+    ],
+    "nejnizsi_shoda": 0.38,
+    "priznaky": [
+     "nenalezeno"
     ]
    }
   }

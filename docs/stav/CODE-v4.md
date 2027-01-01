@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-185
+**Poslední číslo otázky:** V-187
 
 ## Cíl
 - Napřed náprava; potom Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
@@ -20,13 +20,13 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- **V-184** runa dne: dvě kratší věty, druhá zlatá pod FOR TODAY? · **V-185** zlatá až od Rune Walkera (H352)? Po „ano“: zkrátit 75 EN, pak IS; placenou větu drží server. Potom otázky run v Kolekci (H353).
+- **V-186** runa dne = jedna otázka z jádra runy (přesné znění řádku `what it is`)? · **V-187** celá zdarma pro registrované? (V-184, V-185 padly, H355.) Po „ano“: otázky z 75 EN textů, pak IS. Potom popisy do Kolekce (H355) a otázky run v Kolekci (H353).
 - **V-171** je heslo §6.1 (M1 a M6) ten rozklad, který owner myslel? Po „ano“ přejde na něj kontrola v `zdroje.js` a vzorový list skládá skript.
 - **V-176** který obraz 3.3b vezmeme pro čtení (#281 džbán, #283 koš u kamen, kočka #277)?
 - **V-177** je cesta „napětí → nové obrazy → soudce → owner vybere → čtení“ to, co owner myslel?
 - **V-179** má pisatel dostávat jen směr a zákazy zůstat v kontrole (lab §14, ukázka u Kenaze)? (V-178 nezodpovězena.)
 - **Vzor celého řetězu je konvice K72** (H218; heslo §14), ne mokré poleno (to je v záloze).
-- **V-182** řádek `who is addressed` bez runy dne (H351)? · **V-183** bota v appce s větou #235? · **V-180** 4J8 znovu předložit (bez jména runy, H351).
+- **V-182** řádek `who is addressed` bez runy dne (H351)? · **V-183** bota: #284, nebo #235? · **V-180** 4J8 znovu předložit (bez jména runy, H351).
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 
