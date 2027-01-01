@@ -7,7 +7,16 @@ Rune of the day and the way from it into its reading: `docs/nahledy/2026-12-29-r
 Icelandic version: `kostra/rozhrani-v4.is.md` (filled after the owner approves EN).
 
 Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not picked · ❓ nobody has designed it. **D** = `RUNAR_DECISIONS.md` or its archive · **H** = the register.
-**Nothing below is in the app** except the guide panel. None of it has been tried on a real phone.
+**Nothing below is in the app**, except that today's app already has the word HOW IT WORKS and its panel from the top. None of it has been tried on a real phone.
+
+## First opening, choosing a reading, help
+Previews: `docs/nahledy/2027-01-01-prvni-otevreni-a-vyber.html`, `docs/nahledy/2027-01-01-napoveda-vyklady.html`, the whole way `docs/nahledy/2027-01-01-cela-cesta.html`.
+| what | what is on the screen | state | source |
+|---|---|---|---|
+| first opening of the app | a calm screen instead of WHERE TO START: FIRST TIME HERE?, two choices (YES, SHOW ME HOW · I KNOW MY WAY) and the size of the text. Whoever wants help draws the rune of the day at once, with one sentence at the bottom of each of its three steps, and right after it the reading of one rune is explained the same way. The screen also says where help is found later | ✅ the two choices, the rune of the day and then one rune, that it says where help is · 🔶 wording | owner 2027-01-01 (W-69, W-72) |
+| choosing a reading | one button over the stones with what is set, SINGLE RUNE · FOR ME ⌄. A tap opens a panel from the top, CHOOSE YOUR READING: shape, name, one sentence and price of each, FOR ME / FOR SOMEONE at the bottom. Set beforehand is what the person does most often, at the start SINGLE RUNE; FOR SOMEONE holds for one reading only. From the rune of the day the way always leads to the reading of that one rune and nothing is chosen | ✅ · 🔶 sentences | owner 2027-01-01 (W-70) |
+| HOW IT WORKS | the same list as in choosing a reading: rune of the day, one rune, the four spreads, BEFORE WE BEGIN at the bottom. A tap on one: what it is for, then place by place (its stone is lit, the others dimmed: what the place shows and why it is there), at the end how to read the whole | ✅ · 🔶 where the word stands (proposal: at the name of the screen, also at the rune of the day) · 🔶 sentences, they wait for the spreads of V4 | owner 2027-01-01 (W-71, W-72) |
+| first opening of a spread | a question from the bottom, *First time with the Norns?*, SHOW ME / I KNOW HOW; once for each spread, after the explanation back to the stones | ✅ · 🔶 wording | owner 2027-01-01 (W-71) |
 
 ## Rune of the day
 | step | what is on the screen | state | source |
@@ -22,7 +31,7 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 ## The way through one rune
 | step | what is on the screen | state | source |
 |---|---|---|---|
-| 1 Draw | no form: 25 stones and LET THE RUNES DECIDE; above them two words to tap (what is drawn, for whom) and HOW IT WORKS | ✅ no form · 🔶 layout | H103, H292 · preview |
+| 1 Draw | no form: 25 stones and LET THE RUNES DECIDE; above them the one button of choosing a reading (section above) | ✅ | H103, H292 · owner 2027-01-01 (W-70) |
 | 2 Ways of the rune | the stone, below it the names of its ways (spheres), one sentence under each, words only. A tap marks a way: it stays bright, the others dim. Below them the buttons the app already has: LET THE RUNES DECIDE, and OPEN THE READING, locked until a way is marked. *read before* at a way already read, for Rune Wanderer the exact date of the last reading of that way | ✅ look, buttons, exact date · 🔶 sentences | H10, H124 · owner 2026-12-30 (W-30) · preview `docs/nahledy/2026-12-30-sfery-a-lucerna2.html` |
 | 2 — price | the reading is paid when a way is chosen, not at the draw; the price is seen before the tap | ✅ | owner 2026-12-30 (W-29) |
 | 2 — tap on the stone | the stone moves aside and the general words of the rune appear beside it; stone and words are one group in the middle, the words never taller than the stone; it closes by the stone, the name with ×, or ‹ BACK | ✅ the scene · 🔶 how it closes (he asked for a small hint, the form is ours) | D 2026-12-29 (2), (3), (4) |
@@ -51,7 +60,7 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 | words beside the stone | never taller than the stone: first the stone grows a little, then the type gets smaller with its line height; holds for every size of the text | ✅ never taller · 🔧 how | owner 2026-12-29, 2026-12-30 |
 | the same scene in a spread | the tapped stone steps out of the shape to the middle and grows, the others step back, the words stand beside it, name and place under it; a second tap returns it | ✅ | owner 2026-12-29 (T-42), 2026-12-30 · preview `docs/nahledy/2026-12-28-prostredi-v4.html` |
 | sign that a rune can be tapped | light passes over the stone and one line stands under the name, both only until the first tap; no "?" behind the name | ✅ | owner 2026-12-30 (W-26) · preview `docs/nahledy/2026-12-30-vyznam-runy.html` |
-| guide | one panel from under the top bar with HOW IT WORKS and BEFORE WE BEGIN, in pages, text in the middle. Built. Four of its ten sentences speak about the form and go together with it | ✅ | owner 2027-01-01 (W-68) · D 2026-12-29 (1), 2027-01-01 (16) |
+| guide | content: HOW IT WORKS in the first section. Look: a panel from under the top bar, text in the middle, as in today's app. Four of the ten sentences of today's guide speak about the form and go together with it | ✅ | owner 2027-01-01 (W-68, W-71) · D 2027-01-01 (16) |
 | not in the first version of V4 | THE SITUATION before a reading: postponed, it may return once a model can pick the key words · the question typed after a reading (Ask) | ✅ | H292, H296 |
 | gone in V4 | the rest of the form before a reading (area, what you seek, time) | ✅ | H103 |
 | golden line | one line everywhere: 1 px, 264 px long (80 % of the text on a phone), brightest in the middle (gold at .75), fading to both ends. In the Mirror and Lantern 2 it has a soft glow and stands 130 px from the top. As a divider it has no glow: with a word in the middle at the months of the journal (today's app has them longer, 328, and weaker, .55), at The Reflection and The Lantern in an open journal entry and at the name of each rune in a spread; without a word in the Collection, instead of the short line. Never on buttons or panels | ✅ the same everywhere, all the places named (owner 2026-12-30, W-44) · 🔶 numbers | preview `docs/nahledy/2026-12-30-sfery-a-lucerna2.html` parts 6, 7 |
@@ -79,10 +88,12 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 |---|---|---|
 | 1b | **reserve for step 2:** chapters, names only. The sentence of the marked way appears in its own fixed place under the names, so nothing on the screen moves; the two buttons and the price stand where they stand in the chosen look (owner 2026-12-30). Drawings for the ways may be added later; material on record: the names reminded him of tarot cards (`docs/eval/2026-11-26-v4-sfery/konzultace/zdroj-gemini-sfery-vykladu-2026-12-10.md` exchange 14). Against frames: D 2026-12-26 (7) | reserve |
 | 1c | ❓ sentences under the ways: they must pass a test: no hint of the image, tension, room for different images of the same way, and make a person want to open it (owner 2026-12-30, W-32). First draft for Kenaz in the preview, not approved | CODE-v4 |
-| 2 | ❓ Blank, which has no ways (70): what follows the draw. Decided owner 2026-12-30: a reading for someone else (71) is like one for oneself, without a name and with no name to enter · a visitor without an account (73) has the same as today | owner: not now, Blank comes later (2026-12-30, W-34) |
+| 2 | ❓ Blank, which has no ways (70): what follows the draw. Decided owner 2026-12-30: a reading for someone else (71) is like one for oneself, without a name and with no name to enter | owner: not now, Blank comes later (2026-12-30, W-34) |
 | 3 | which parts are read aloud, so where the line with the voice stands (72); today only the reading itself. Owner 2026-12-30 (W-35): yes for texts that are fixed, otherwise count first. Counted from the Kenaz texts (Mirror 195 characters, Lantern 1 84, Lantern 2 128; rates `RUNAR_PRICING.md`): **fixed texts** recorded once cost about $0.08 per reading text in both languages (Mirror, six places of Lantern 1, Lantern 2), about $6 for 68 ways with one image each; **generated** for every reading about $0.02 more per reading, as much as the voice of the reading itself. ❓ whether the Mirror stays written beforehand (card `zrcadlo.md`, who writes) | CODE-v4 |
 | 6 | Icelandic labels: `kostra/rozhrani-v4.is.md`. EN and IS need not match word for word, better if they do (owner 2026-12-30). Computer: today's layout stays the base (owner 2026-12-30); proposal: the three ways side by side, drawn in the preview of the ways | CODE-tune |
 | 7 | texts: Lantern 1 for the areas, words under the areas, sentences under the ways of the other runes, all spreads | CODE-v4 |
+| 8 | ❓ a visitor without an account (73): has the same as today (owner 2026-12-30), but in V4 the rune of the day leads to OPEN THE READING and the server gives a reading only to someone signed in. The moment of signing in is not drawn | owner (W-73) |
+| 9 | ❓ the month's readings are used up: what stands instead of OPEN THE READING and at the price in choosing a reading · the rune of the day already drawn and the person comes back the same day: only the row *note* above, no screen picked | owner (W-74) |
 
 ## Order of building
 🔶 Our proposal except the last sentence (✅ H6, H26). Behind a switch for admin only, first Kenaz (the only rune with approved ways). Today's form stays for everyone until the other runes have their texts,

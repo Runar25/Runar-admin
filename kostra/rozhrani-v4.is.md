@@ -4,6 +4,8 @@
 **State:** the labels below are a proposal 🔶; the rest of the card is not written yet. The Icelandic is filled in once the owner has approved the English, section by section,
 and is written anew in Icelandic, not translated (`CLAUDE.md` §2). Headings are English until then.
 
+## First opening, choosing a reading, help
+
 ## Rune of the day
 
 ## The way through one rune

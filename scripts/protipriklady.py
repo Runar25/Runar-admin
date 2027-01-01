@@ -407,6 +407,7 @@ PRIPADY = [
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-oznameni.py', 'replace', "    if mene_textu():   # paměť", "    if False:   # paměť"),
  ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_pri_dotyku.py', 'replace', "re.search(r'\\bcut\\s+-c', kus) and ", 'False and '),   # uříznutý řádek karty projde (H366)
  ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_pri_dotyku.py', 'replace', "        t = jen_odkazy(hit, s)", "        t = None"),
+    ('chyti', 'verify_pravidla_mapa.js', 'scripts/utils/pravidla_pri_dotyku.py', 'replace', "            if m.group(1): continue", "            continue"),   # heredoc bez uvozovek by prošel taky (T-61)
  # karta nezapíše „viděno“ → obnovená session dostane stovky starých commitů (stalo se 2026-11-26) — musí spadnout
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-context.py', 'replace', "    if SID:   # „viděno“", "    if False:   # „viděno“"),
  # 2026-11-26 (CODE-read): odkaz [[paměť]] na zrušenou paměť v živém docu (zkrácení CLAUDE.md jich vrátilo 6) musí spadnout

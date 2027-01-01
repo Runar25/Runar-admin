@@ -457,12 +457,15 @@ _KARTA_V_PRIKAZU = re.compile(r'(?<![\w-])kostra/(?:[\w*.-]+\.md|pravidla-textu\
 def pasti(cmd):
     out = []
     # tělo končí řádkem se značkou: zpětné lomítko v dalším příkazu za ní není vada (falešný poplach 2027-01-01)
+    # NA ZKOUŠKU od 2027-01-01 (T-61, owner: „t-61. ano“): značka v uvozovkách (<<'E') projde, shell v takovém těle nic nemění. Bez uvozovek
+    # past platí dál. Kdyby se skripty zase kazily, vrátit: smazat řádek „if m.group(1): continue“ a zkoušku 26d (BACKLOG, vyhodnotit 2027-01-08).
     def tela():
-        for m in re.finditer(r"<<-?\s*['\"]?([A-Za-z_]\w*)['\"]?", cmd):
-            if '\n' in cmd[m.end():]: yield re.split(r'(?m)^[ \t]*' + m.group(1) + r'[ \t]*\r?$', cmd[cmd.find('\n', m.end()) + 1:], maxsplit=1)[0]
+        for m in re.finditer(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)['\"]?", cmd):
+            if m.group(1): continue
+            if '\n' in cmd[m.end():]: yield re.split(r'(?m)^[ \t]*' + m.group(2) + r'[ \t]*\r?$', cmd[cmd.find('\n', m.end()) + 1:], maxsplit=1)[0]
     if any(chr(92) in telo for telo in tela()):
-        out.append('⛔ PAST: heredoc se zpětným lomítkem v těle — tady se z \\n stane konec řádku a escapování se rozbije (memory '
-                   'CLAUDE.md §30 „Pasti v příkazech“; 2026-10-11 se to stalo 2×). Skript napiš nástrojem Write do scratchpadu a spusť ho.')
+        out.append('⛔ PAST: heredoc bez uvozovek kolem značky a se zpětným lomítkem v těle — shell ho změní a escapování se rozbije '
+                   '(CLAUDE.md §30 „Pasti v příkazech“; 2026-10-11 se to stalo 2×). Dej značku do uvozovek (<<\'E\'), nebo skript napiš nástrojem Write.')
     # `cat` bez souboru čte vstup, který v neinteraktivním příkazu nikdy nepřijde → příkaz visí do vypršení (2026-10-11: zablokovalo
     # zápis i commit na 10 minut). Heredoc (`cat <<EOF`) je v pořádku — i za přesměrováním výstupu (`cat > f <<'EOF'`, falešný poplach
     # 2026-10-11): vstup v témže kusu příkazu (`<`, `<<`) cat nakrmí.
@@ -945,7 +948,8 @@ def samotest():
     sd, sn = os.path.split(sc4.replace(chr(92), '/'))
     chk('39. skript za proměnnou (S=…; python $S/x.py) hook vidí taky', V('Bash', sid='s11', command='S=' + sd + '; python -X utf8 $S/' + sn + ' C:/x') is not None)
     chk('40. ${S} a S="…" taky', V('Bash', sid='s12', command='S="' + sd + '"; python -X utf8 ${S}/' + sn) is not None)
-    chk('26. heredoc s \\n v těle → past', V('Bash', sid='p1', command='python - <<' + chr(39) + 'EOF' + chr(39) + chr(10) + 'print("a' + chr(92) + 'nb")' + chr(10) + 'EOF') is not None)
+    chk('26. heredoc s \\n v těle → past', V('Bash', sid='p1', command='python - <<EOF' + chr(10) + 'print("a' + chr(92) + 'nb")' + chr(10) + 'EOF') is not None)
+    chk('26d. značka v uvozovkách (i dvojitých) se zpětným lomítkem projde (T-61, na zkoušku)', all(V('Bash', sid='p1d%d' % i, command='python - <<' + u + 'EOF' + u + chr(10) + 'print("a' + chr(92) + 'nb")' + chr(10) + 'EOF') is None for i, u in enumerate((chr(39), chr(34)))))
     chk('27b. cut nad kartou, pravidly textů, rejstříkem a heslem runy → past', all(V('Bash', sid='c%d' % i, command=c) is not None for i, c in enumerate((
         'grep -n "voice" kostra/runar.md | cut -c1-300', 'sed -n 1,9p kostra/pravidla-textu.json | cut -c 1-200', 'echo a; cat docs/runy/kenaz.md | cut -c1-99',
         'grep -n H3 docs/eval/2026-11-26-v4-sfery/kostra-v4-historie.md | cut -c1-250', 'cat docs/eval/2026-11-26-v4-sfery/kostra-v4/lucerna.md | cut -c1-400'))))

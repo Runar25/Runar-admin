@@ -79,6 +79,8 @@ tři srovnávací skripty `compare_*` (nefunkční, 401), šly pryč s nimi. Pro
 hlídal jen V2 cestu.
 
 ## Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; postup `RUNAR_UDRZBA.md`, zpráva `docs/udrzba/2026-12.md`)
+- [ ] **Vyhodnotit 2027-01-08: uvolněná past na heredoc** (T-61, owner 2027-01-01 „t-61. ano“; vede CODE-tune) — `<<'E'` se zpětným lomítkem od 2027-01-01 projde
+  (`pasti()` v `scripts/utils/pravidla_pri_dotyku.py`). Projít přepisy, jestli se nějaký skript zase zkazil; ano → vrátit podle komentáře u pasti, ne → nechat a smazat „na zkoušku“.
 - [ ] **[tune] Úklid kódu appky, na uživatele bez vlivu:** `#sp-path-body` a třídy `.sp-tier-*` se skládají do skryté sekce (i `komponenty_zaklad.json`) ·
   `toggleTierDesc` bez účinku · `_randomAspect`, `_randomImagery`, `_randomRegister`, `_randomPlacement` v `runar-utils.js` nikdo nevolá ·
   `_resetReadingTab` a `resetReader` dělají skoro totéž · zbývající čtení počítá `updateDropdown` vedle `_zbyvaCteni` · `.jcard-text` a `.jcard-thought`
