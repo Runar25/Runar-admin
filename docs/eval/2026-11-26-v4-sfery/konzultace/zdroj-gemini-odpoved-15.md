@@ -1,7 +1,7 @@
 # Gemini — rozbor soudců nad chatou (2026-12-04), doslova
 
 **Vlastní jen:** text, který owner vložil 2026-12-04 se slovy *„rozbor od gemini“*: Gemini hodnotí oddíl 8 průchodu chatou
-([../pruchod-chata.md](../pruchod-chata.md)). Gemini výsledky soudců a můj rozbor viděl, slepý tedy není. **Zdroj:** zpráva ownera v session
+([../pruchod-chata.md](../podklady/pruchod-chata.md)). Gemini výsledky soudců a můj rozbor viděl, slepý tedy není. **Zdroj:** zpráva ownera v session
 1eb06694. **Datum:** 2026-12-04. **Využito:** pruchod-chata.md oddíl 8.5 (ověření každého tvrzení) a 8.6 (nové čtení S2, H bez přikládání).
 
 ---

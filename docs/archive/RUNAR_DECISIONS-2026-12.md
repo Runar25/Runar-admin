@@ -476,7 +476,7 @@
   na význam (sada napětí na sféru, los jednoho na čtení). Řádek ✦ přepsán z ownerových slov na to, co znamená v systému (princip sféry jako
   zdroj runy dne i ✦; ✦ přidá směr, který v obraze není). Kruh, runa dne a proklik (owner „13. ano“) beze změny.
 - **Ověřeno:** `node scripts/verify_kostra_v4.js` OK. Proč to stroj nechytil: typ ownerovy věty zapisuje lab sám (kostra-v4-zdroje.json)
-  a stroj mu věří — rozbor `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 11.
+  a stroj mu věří — rozbor `docs/eval/2026-11-26-v4-sfery/podklady/kruh-rozbor.md` oddíl 11.
 - **Nosič:** `scripts/verify_kostra_v4.js` (H70 typ přemýšlení → nesmí stát v platném řádku).
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `kostra-v4-zdroje.json`, `kruh-rozbor.md`.
 
@@ -521,7 +521,7 @@
   vyzkouší. Každá sféra v `knihovna/sfery-vrstvy.json` nese zápis `souboj` (A/B/C + proč). Věta 4: základ aspoň jedno napětí na sféru (H72).
   Emoce u věty 4 a ✦ až po čtení bez emocí (H73). Figura „X does not Y; it only Z“ není zakázaná, vadí opakování a útěcha (H74); audit všech
   zákazů dostala Runar-read, místa, kde se počítá a nikdo to nečte, Runar-tune.
-- **Ověřeno:** slepý soudce + lab (shoda 9/13), `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíl 14; figura: `najdi_cteni.js` — produkce
+- **Ověřeno:** slepý soudce + lab (shoda 9/13), `docs/eval/2026-11-26-v4-sfery/podklady/kruh-rozbor.md` oddíl 14; figura: `najdi_cteni.js` — produkce
   5/277 EN, v5.x 0 (oddíl 12). Hranice: jeden soudce, třídění popisů sfér, ne čtení.
 - **Nosič:** `scripts/verify_obrazy_navrh.js` (sféra bez `souboj` neprojde; útoky „sféra bez ověřeného souboje“, „souboj bez důvodu“) +
   `scripts/verify_kostra_v4.js` (H71–H74).
@@ -757,7 +757,7 @@
   starého pravidla, zůstává jen jako podklad. Pole „tichý předpoklad“ se nezavádí: jeho práci dělá napětí sféry.
 - **Nosič:** kostra V4 oddíly 1, 2, 4 a 5 (H77–H80); k ownerově zprávě o runě dne, ✦, sféře nebo obrazu vypíše `hooks/claude/runar-oznameni.py`
   živé řádky kostry (testy `scripts/verify_hooky_claude.py`).
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 11 — týž den.
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md` oddíl 11 — týž den.
 
 ## 2026-12-06 (9) — Kenaz B a G: obraz s otevřeným začátkem, pokračování ve větě 3, ✦ ze sféry — jen angličtina, test v produkci (v5.45)
 
@@ -877,7 +877,7 @@
 
 - **Rozhodl:** owner 2026-12-09 (rozhodnutí) k přehledu, jak se runa dne vyvíjela: *„denní runa by neměla mít žádný obraz, ale popisovat to, co runa nebo pak sféra vyjadřují … ne obrazu ve sféře“*, *„nadpis spot on přesně na téma,
   nad kterým jsem přemýšlel“*, *„denní runa má zaujmout a nepustit … myšlenka je … výtažek“*; (pokyn) k pravidlům Gemini *„přidat. já z toho budu vyzobávat … je potřeba, aby bylo zaznamenáno, co děláme, proč a odkud to bereme“*.
-- **Co:** kostra H121 a řádek runy dne; `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0 = definice a tabulka pravidel Gemini a GPT se zdrojem a stavem. Rozhovor s GPT z 2026-11-25, který v repu chyběl, uložen jako výtah s citacemi.
+- **Co:** kostra H121 a řádek runy dne; `docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md` oddíl 0 = definice a tabulka pravidel Gemini a GPT se zdrojem a stavem. Rozhovor s GPT z 2026-11-25, který v repu chyběl, uložen jako výtah s citacemi.
   Otevřené: jedna nebo dvě věty (runa + sféra), znak runy (pochodeň) ve větě, délka (vzor 19 slov, kostra 10–16), počet vět na sféru.
 - **Nosič:** scripts/verify_kostra_v4.js (H121 v kostře, rozhovor s řádkem v rejstříku)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `runa-dne.md` — v témže commitu.
@@ -887,7 +887,7 @@
 - **Rozhodl:** owner 2026-12-10 (rozhodnutí): *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*; (pokyn) *„budou tam asi i chyby, tak pokud je najdeš, navrhni řešení“*.
   K částem v rozhovorech s Gemini: *„Zrcadlo jako univerzální průsečík je myslím přesně to, co potřebujeme“*, *„v denní runě se člověk musí poznat“*, k mapě sfér (směr) *„dobrý základ pro další práci“*.
 - **Co:** kostra H122–H125. Zrcadlo jedno na sféru bez oblasti života (mění 2026-12-08 (4) v tom, kde se jeviště vybírá); Lucerna má dva kroky, první s připravenými volbami a s celým obrazem bez oblasti, druhý mindfulness skrytě ve větě.
-  Jména sfér 2–4 slova a pod nimi věta, která ukáže obě strany. Rozbor, chyby, opravy a ukázka Gebo: `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`. Oba rozhovory uložené doslova.
+  Jména sfér 2–4 slova a pod nimi věta, která ukáže obě strany. Rozbor, chyby, opravy a ukázka Gebo: `docs/eval/2026-11-26-v4-sfery/podklady/retezec-gemini.md`. Oba rozhovory uložené doslova.
 - **Otevřené:** tarify vrstev (owner: rychlý náčrt); zůstane-li čtení celé v obraze a kdo ho píše; opravy labu k textům Gemini. V appce se nic nezměnilo.
 - **Nosič:** scripts/verify_kostra_v4.js (H122–H125 v kostře, každá výměna rozhovoru s řádkem, co s ní)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md`, `zrcadlo-lucerna.md`, `zrcadleni-psychologie.md` — týž den.
@@ -897,7 +897,7 @@
 - **Rozhodl:** owner 2026-12-11 (rozhodnutí) k otázkám labu *„1. ano 2. ano 3. ano“*; k Lucerně 1 (pokyn) *„budeme porovnávat jeho variantu a tvoji novou, než to rozhřešíme“*. V rozhovoru s Gemini (rozhodnutí): otázka *„musí být vždy přítomna ve čtení,
   jelikož je to základ pro všechny“*; termoska, spacák, teplá bunda *„jsou v pořádku“*; ke vzorcům v pozadí *„souhlasím, použijeme“*. (Směr) opěrný bod *„mi přijde důležité“*; břemeno si *„identifikovat musí on sám a sundat ho musí taky on sám“*.
 - **Co:** kostra H126–H131. Rune Seeker čtení a ✦, Standard čtení, Zrcadlo a Lucerna 1, Premium navíc Lucerna 2 (od Standardu Zrcadlo ✦ nahrazuje). Věta 2 pojmenuje runu uvnitř děje, na lidi ji překládá až Zrcadlo (mění H57). Věty 2–4 píše model.
-  Rozbor, chyby, opravy a celý řetěz na Kenazu: `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md` oddíly 8–13.
+  Rozbor, chyby, opravy a celý řetěz na Kenazu: `docs/eval/2026-11-26-v4-sfery/podklady/retezec-gemini.md` oddíly 8–13.
 - **Zjištěno:** větve, které Gemini navrhuje jako „posun“, jsou v kódu od 2026-12-06 (`SFERY_VETY.pokr`). Pokyn pro větu 2 v appce říká opak nového rozhodnutí. V appce se nic nezměnilo.
 - **Nosič:** scripts/verify_kostra_v4.js (H126–H131 v kostře, výměny 25–31 s řádkem, co s nimi)
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4.md`, `kostra-v4-historie.md`, `retezec-gemini.md` — týž den.
@@ -922,7 +922,7 @@
 
 ## 2026-12-13 (3) — Kostra V4 je rozcestník a karty pojmů se stavem; stroj hlídá stav, blok z kódu a ukáže, kde se pracuje
 
-- **Rozhodl:** owner 2026-12-13 (pokyn) *„sesions ted na nicem nepracjuji. aktualizuj kostru.“* — nad shrnutím verze 3 návrhu, které vložil od Gemini (`docs/eval/2026-11-26-v4-sfery/kostra-stavba-navrh.md` oddíl 11); zadání téhož dne *„každá session bude vždy vědět, že pokud něco děláme k V4, tak to má být zapsané do kostry … code read teď vytvořil spready mimo kostru“*; (pokyn) *„pak jim řekni, co se udělalo, aby věděli, kde mají navázat, kam zapisovat“*.
+- **Rozhodl:** owner 2026-12-13 (pokyn) *„sesions ted na nicem nepracjuji. aktualizuj kostru.“* — nad shrnutím verze 3 návrhu, které vložil od Gemini (`docs/eval/2026-11-26-v4-sfery/podklady/kostra-stavba-navrh.md` oddíl 11); zadání téhož dne *„každá session bude vždy vědět, že pokud něco děláme k V4, tak to má být zapsané do kostry … code read teď vytvořil spready mimo kostru“*; (pokyn) *„pak jim řekni, co se udělalo, aby věděli, kde mají navázat, kam zapisovat“*.
 - **Co:** `kostra-v4.md` je rozcestník (cíl a kruh, karty se stavem, jádro, Na stole, otevřené napříč, Mapa); deset karet v `kostra-v4/` (runa dne, single, ✦, Zrcadlo, Lucerna, návrat, výklady, síly sféry a obrazy, emoce, měření). Karta má stav STABILNÍ / V POHYBU → lab / ODLOŽENO, co to je, co je v appce dnes, co platí ve V4 a hluchá místa (otevřené otázky pod svými čísly z dřívějšího oddílu 8). Karta ✦ má blok z kódu (tarify, Asky, zdrojová runa výkladů), který kontrola porovnává s kódem.
 - **Zjištěno:** výklady žily 11.–13. 12. jen v labu a kontrola byla zelená (hlídala jen řádek v mapě); kostra měla 37 tisíc znaků a řádky přes 1 300 znaků, strop v řádcích se tím obcházel. Přenos: všech 117 bodů H, které kostra citovala, je v rozcestníku nebo kartách; nic se nepřepisovalo věcně, dlouhé řádky se jen rozdělily. Inbox s úklidem „jednou za čas“ (návrh Gemini) se nezavádí: `docs/inbox/` čekal na úklid 2026-07-30 až 2026-11-28.
 - **Hranice:** stroj nepozná, že je pravidlo v kartě zapsané špatně — jen že stojí na ownerově rozhodnutí; čidlo (lab se hýbe a není na kartě ani na stole) nepozná, kdy práce skončila, proto jen upozorní; H na konec řádku mají jen nově psané řádky, přenesené ne.

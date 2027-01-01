@@ -1,6 +1,6 @@
 # Jádro: jak se staví čtení — rozbor, z čeho se dnes čerpá, a návrh jednoho místa
 
-**Stav labu:** otevřeno — čeká na ownera (otázky ve zprávě 2026-12-19). Platné bude jen to, co owner schválí, a to se přesune jako řádky do `kostra/pravidla-textu.json`.
+**Stav labu:** uzavřeno 2027-01-01 (H364) — co platí, je v kartách V4 a v `kostra/pravidla-textu.json`; co čeká na ownera, má číslo V- v `docs/stav/CODE-v4.md`. Tady zůstává cesta. Další práce dostane vlastní krátký lab, sem se nepřipisuje.
 **Vlastní jen:** rozbor 2026-12-19 (kde je co zapsané, co si odporuje, proč se to děje) a návrh jádra. Pravidla sama tu nejsou: platí řádky T01–T25.
 
 ## 0. Zadání (owner 2026-12-19, doslova)

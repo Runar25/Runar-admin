@@ -173,7 +173,7 @@ const VYNECHAT = {
       'kostra/runar.md': ['everyone has their own Rúnar', 'appearance', 'not a fortune teller', 'never all at once', 'no claim about the person',
         'never bends the meaning back', 'no instruction, no verdict', 'heavy runes', 'no time, no invented lives, no technology', 'self-harm',
         'content only in EN and IS'],
-      [V4 + 'single.md']: ['inputs', 'choice of sphere', 'number of spheres', 'meaning of the rune, static', 'vocabulary cage',
+      [V4 + 'single.md']: ['inputs', 'choice of sphere', 'meaning of the rune, static', 'vocabulary cage',
         'input of each sentence', 'writer inputs'],
       [V4 + 'sfery-a-obrazy.md']: ['number of spheres', 'breakdown under the image', 'same beginning', 'subgroup of an image',
         'recognising oneself', 'length', 'models', 'one place for the rules of an image'],

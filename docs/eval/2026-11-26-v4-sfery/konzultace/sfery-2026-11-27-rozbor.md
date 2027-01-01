@@ -23,9 +23,9 @@ Všechno níž je **návrh labu** 🔶, ne rozhodnutí.
 ## 2. Co je silné a lab by to držel
 1. **Oddělení sféry od obrazu** je nejlepší krok celého rozhovoru. Řeší dvě věci najednou: nováček rozumí směru, znalec dostane silný obraz;
    a do jedné sféry se dá vracet pro nový obraz (návrat bez opakování).
-2. **Člověk volí sféru, Rúnar obraz** — sedí na ownerovo „nenabídnout všechno naráz“ ([zasady-pusobeni.md](../zasady-pusobeni.md) 1.2).
+2. **Člověk volí sféru, Rúnar obraz** — sedí na ownerovo „nenabídnout všechno naráz“ ([zasady-pusobeni.md](../podklady/zasady-pusobeni.md) 1.2).
 3. **Od napětí k obrazu, ne od hezkého názvu.** Dnešní test záměny tomu odpovídá: věty psané z ownerových popisů prošly 9/9, hezký název bez
-   popisu propadl (*Clean Joint* → Gebo/Ehwaz) ([test-zameny/](../test-zameny/README.md); hranice tam: shoda slov s popisem, n = 4 soudci).
+   popisu propadl (*Clean Joint* → Gebo/Ehwaz) ([test-zameny/](../podklady/testy/test-zameny/README.md); hranice tam: shoda slov s popisem, n = 4 soudci).
 4. **Sedm podob napětí** jako kompas při psaní (ne škatulky).
 5. **Ownerova oprava „je to směr, ne pravidla“** — stejně to drží kostra (✅ / 🔶 / ❓).
 

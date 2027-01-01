@@ -45,6 +45,11 @@
 //   - ROZHRANÍ (2026-12-30, owner: „jak je mozne ze tyhle podstatne veci mines“): rozhodnutí padají i při práci na vzhledu v kartě
 //     kostra/rozhrani-v4.md, kterou vede jiná session. Změnila-li se od posledního srovnání s kartami V4, --cidlo to ukáže prvním
 //     řádkem; po srovnání --srovnano zapíše otisk. Nezastaví commit (kartu mění jiná lane).
+//   - PLATNÉ ZVLÁŠŤ, NÁVRHY ZVLÁŠŤ (2027-01-01, owner H364: „rad bych videl cistou V4“): v oddílu „## Valid in V4“ stojí jen platné řádky,
+//     návrhy v „## Proposals — not valid“. Do té doby byly namíchané (v kartách 97 řádků 🔶 mezi platnými) a dva řádky o téže věci si v kartě
+//     runy dne odporovaly. Platná část karty má vlastní strop MAX_PLATNE. Uzavřený řádek (✔, ~~) v „Gaps and open“ nezůstává a číslo nápadu N
+//     je v celé kostře jen jednou (N8 a N30 byly dvakrát).
+//   - MAPA VRSTEV kostra/vrstvy-v4.json: každá citace stojí v řádku, který ji vlastní (scripts/utils/vrstvy_v4.js).
 //   node scripts/verify_kostra_v4.js --srovnano  karta rozhraní srovnána s kartami V4 (zapíše otisk)
 //   node scripts/verify_kostra_v4.js          kontrola
 //   node scripts/verify_kostra_v4.js --kod    přepíše bloky z kódu v kartách
@@ -57,7 +62,8 @@ const K = DIR + 'kostra-v4.md', KARTY = DIR + 'kostra-v4/';
 // typ „pokyn“ (2026-12-03): paměť ownerovo-slovo-neni-spec ho po zkrácení (CODE-tune) počítá mezi typy, které smí do pravidel
 const PLATNE_TYPY = ['rozhodnutí', 'pokyn', 'směr'];
 const MAX_CITACE = 10;
-const MAX_ROZCESTNIK = 90, MAX_KARTA = 70, MAX_ZNAKU = 700;
+// 2027-01-01: celek 70 → 75 (hlavička oddílu návrhů jsou čtyři řádky navíc); co se čte napřed, hlídá nový strop platné části
+const MAX_ROZCESTNIK = 90, MAX_KARTA = 75, MAX_PLATNE = 45, MAX_ZNAKU = 700;
 // 2026-12-16 (CODE-tune, owner H169 „všechno, z čeho se čerpá“ do EN a IS): karty a rozcestník jsou anglicky, nadpisy a stavy taky
 const STAVY = ['STABLE', 'MOVING', 'POSTPONED'];
 const TYPY = ['rozhodnutí', 'pokyn', 'směr', 'otázka', 'pochybnost', 'přemýšlení', 'příklad', 'hodnocení'];
@@ -195,6 +201,31 @@ function zkontrolujKostru(soubory, hist, rej, je) {
         if (pk.length && (nast.length ? !nast.some((p) => cit.includes(p)) : !/\bD\b/.test(radek))) v.push(kde + '  ' + h + ' je přebité (' + pk.join(', ') + ') — cituj to, co platí teď');
       }
     });
+  }
+  return v;
+}
+
+// ---------- platné zvlášť, návrhy zvlášť ----------
+const jeNavrh = (r) => /🔶/.test(r) || (/❓/.test(r) && !/✅|🔒|➜/.test(r));
+function zkontrolujOddeleni(soubory) {
+  const v = [], napady = {};
+  for (const c of Object.keys(soubory)) {
+    if (c === K) continue;
+    let odd = '', platnych = 0;
+    const ls = soubory[c].split('\n'), prvni = ls.findIndex((r) => /^## Proposals/.test(r)), posledni = ls.findIndex((r) => /^## Gaps and open/.test(r));
+    platnych = prvni >= 0 ? prvni : posledni >= 0 ? posledni : ls.length;
+    if (platnych > MAX_PLATNE) v.push(c + ': platná část má ' + platnych + ' řádků (strop ' + MAX_PLATNE + ') — co se dá říct jedním řádkem, nemá stát ve dvou');
+    for (let i = 0; i < ls.length; i++) {
+      const r = ls[i];
+      if (/^#{2,3} /.test(r)) odd = r;
+      if (!/^\|/.test(r) || /^\|\s*:?-/.test(r) || /^\|\s*:?-/.test(ls[i + 1] || '')) continue;
+      const kde = c + '  „' + r.slice(0, 40) + '…“';
+      if (/^## Valid in V4/.test(odd) && jeNavrh(r)) v.push(kde + '  návrh stojí mezi platnými řádky — patří do „## Proposals — not valid“');
+      if (/^## Proposals/.test(odd) && !jeNavrh(r)) v.push(kde + '  řádek v „## Proposals“ bez 🔶 — platný patří do „## Valid in V4“ (jen s ownerovým „ano“)');
+      if (/^## Gaps and open/.test(odd) && /✔|^\|[^|]*\|\s*~~/.test(r)) v.push(kde + '  uzavřený řádek mezi otevřenými — výsledek do karty, řádek smazat');
+      const n = /^### Waiting ideas/.test(odd) && r.match(/^\|\s*(N\d+)\s*\|/);
+      if (n) { if (napady[n[1]]) v.push(kde + '  číslo nápadu ' + n[1] + ' už má ' + napady[n[1]] + ' — vezmi další volné'); else napady[n[1]] = c; }
+    }
   }
   return v;
 }
@@ -458,6 +489,18 @@ function test() {
   utok('rozcestník bez Na stole', S((s) => { s[K] = s[K].replace('## On the table\n', ''); }));
   utok('žádná karta', { [K]: roz0 });
   utok('platná část karty stojí na archivu', S((s) => { s[KA] = s[KA].replace('- nic', '- nic').replace('## Platí ve V4\n', '## Platí ve V4\n- viz [x](../../../archive/v4/x' + X + ')\n'); }));
+  { // platné zvlášť, návrhy zvlášť
+    const H = '| what | rule | state |\n|---|---|---|\n';
+    const ok = { [KA]: '# a\n## Valid in V4\n' + H + '| x | y | ✅ |\n## Proposals — not valid\n' + H + '| z | y | 🔶 |\n## Gaps and open\n| # | o |\n|---|---|\n| 1 | otázka |\n### Waiting ideas\n| no. | i |\n|---|---|\n| N1 | i |\n' };
+    if (zkontrolujOddeleni(ok).length) sel.push('oddělená karta neprošla: ' + zkontrolujOddeleni(ok).join(' · '));
+    const u = (jm, a, b, dalsi) => { n++; if (!zkontrolujOddeleni(Object.assign({ [KA]: ok[KA].replace(a, b) }, dalsi || {})).length) sel.push(jm); };
+    u('návrh mezi platnými', '| x | y | ✅ |', '| x | y | ✅ |\n| w | y | 🔶 |');
+    u('platný řádek mezi návrhy', '| z | y | 🔶 |', '| z | y | ✅ |');
+    u('uzavřený řádek v otevřených', '| 1 | otázka |', '| 1 | ✔ hotovo |');
+    u('dvakrát stejné číslo nápadu', 'x', 'x', { [KB]: ok[KA] });
+    u('platná část přes strop', '| x | y | ✅ |', '| x | y | ✅ |\n'.repeat(MAX_PLATNE)); }
+  { const t = require('child_process').spawnSync('node', [path.join(__dirname, 'utils', 'vrstvy_v4.js'), '--test'], { encoding: 'utf8' });
+    n++; if (t.status !== 0) sel.push('vrstvy_v4.js --test: ' + (t.stdout || t.stderr || '').trim().slice(0, 300)); }
   // bloky z kódu
   { const g = { zdroje: ['v2/x.js'], text: () => 'A' }; KOD.__test = g;
     const ok = { [KA]: 'x\n<!-- kod:__test -->\nA\n<!-- /kod -->\n' };
@@ -581,7 +624,7 @@ else if (arg === '--kod') {
   if (rejT === null) v.push(DIR + 'kostra-v4-zdroje.json: chybí — rejstřík, čím který ownerův bod je a proti čemu byl ověřen');
   else { try { rej = JSON.parse(rejT); } catch (e) { v.push(DIR + 'kostra-v4-zdroje.json: není platný JSON'); } }
   if (!v.length) v.push(...zkontrolujHistorii(hist, rej), ...zkontrolujKostru(s, hist, rej, (p) => fs.existsSync(path.join(ROOT, p))));
-  v.push(...zkontrolujKod(s, ROOT, false).v);
+  v.push(...zkontrolujKod(s, ROOT, false).v, ...zkontrolujOddeleni(s), ...require('./utils/vrstvy_v4.js').zkontroluj());
   { let reg = null; try { reg = JSON.parse(cti(ANO)); } catch (e) {}
     v.push(...zkontrolujAno(platneRadky(s, cti(PRAVIDLA)), reg, ZAKLAD_PIN));
     // uložené záznamy se ověří proti přepisům; kde přepis není (jiný stroj), ověřil je nástroj při zápisu

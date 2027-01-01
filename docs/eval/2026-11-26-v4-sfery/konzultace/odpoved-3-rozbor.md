@@ -68,7 +68,7 @@ Wunjo Slack String). U Isy, Nauthiz a Ansuz chybí stránka, kterou owner v popi
   - Clear Sight: *„A small light carried into the dark gives shape to what was there all along.“* (15) — popis: *„něco, co tam bylo celou
     dobu, ale ve tmě to nemělo tvar“*
   - Kindling: *„A new flame stays alive only as long as someone keeps feeding it.“* (13) — popis: *„oheň potřebuje potravu“*
-  - Shaping v režimu Land: nepodařilo se mi napsat — tvarování je práce ruky, tedy režim Craft (výhrada j z [runa-dne.md](../runa-dne.md)).
+  - Shaping v režimu Land: nepodařilo se mi napsat — tvarování je práce ruky, tedy režim Craft (výhrada j z [runa-dne.md](../podklady/runa-dne.md)).
     Možná je Shaping sféra jen pro Craft; rozhodnutí patří ownerovi.
 
 ## 5. Pravidla variant (9.3)

@@ -1,7 +1,7 @@
 # Gemini — dvě odpovědi z 2026-11-28 (na pokracovani-obrazu.md a na rozhodnutí o záměně), doslova
 
 **Vlastní jen:** doslovný text, který owner přinesl 2026-11-28 (*„od gemini“*). Neupravováno. Rozbor: [odpoved-5-rozbor.md](odpoved-5-rozbor.md).
-Část A odpovídá na [../pokracovani-obrazu.md](../pokracovani-obrazu.md), část B na rozhodnutí `RUNAR_DECISIONS.md` 2026-11-28 (1).
+Část A odpovídá na [../pokracovani-obrazu.md](../podklady/pokracovani-obrazu.md), část B na rozhodnutí `RUNAR_DECISIONS.md` 2026-11-28 (1).
 
 ---
 

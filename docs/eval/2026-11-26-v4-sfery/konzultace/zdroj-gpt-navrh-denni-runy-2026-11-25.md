@@ -3,7 +3,7 @@
 **Zdroj:** ownerův sdílený rozhovor s ChatGPT https://chatgpt.com/share/6b082dd4-0a10-83eb-b42f-248d22acf09a (owner ho 2026-11-26 dal Gemini v rozhovoru
 „Denní výzvy a zamyšlení pro runu Kenaz“, Gemini ho nepřečetl a hodnotil ze screenshotů: [zdroj-gemini-kenaz-oblasti.txt](zdroj-gemini-kenaz-oblasti.txt)). Přečetl CODE-tune
 2026-12-09 v prohlížeči. Stránka ukazuje odpovědi GPT, ownerovy zprávy jen tam, kde přiložil obrázek. Tvrzení jiného modelu, ne rozhodnutí ownera.
-**Zpracováno:** [../runa-dne.md](../runa-dne.md) oddíl 0. Celé znění je jen v odkazu; tady je výtah po částech, citace doslova.
+**Zpracováno:** [../runa-dne.md](../podklady/runa-dne.md) oddíl 0. Celé znění je jen v odkazu; tady je výtah po částech, citace doslova.
 
 ## 1. Původní koncept z 21. 11. (GPT si ho připomíná)
 *„Jedna krátká věta v angličtině. Hlas Rúnara. Vychází z obrazů a popisu konkrétní runy, nikoliv z tradičního slovníkového významu. Nabízí jeden obraz dne … Bez předpovídání

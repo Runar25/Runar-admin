@@ -35,7 +35,7 @@ Denní věta se píše z napětí, ne z obrazu, a proklik otevře obraz téhož 
 - **Hranice:** jen anglicky (owner: zkouší se EN), islandsky se napíše zvlášť po výběru. n = 1 posuzovatel.
 
 ## 2b. Denní věty podle pravidel z 2026-12-09 (přebito oddílem 2c: světlo všude)
-Pravidla: `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0. Dva druhy, každý den jedna věta. Bez scény z obrazu sféry; znak runy (pochodeň, oheň, světlo) smí. Neosobní aforismus ve třetí
+Pravidla: `docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md` oddíl 0. Dva druhy, každý den jedna věta. Bez scény z obrazu sféry; znak runy (pochodeň, oheň, světlo) smí. Neosobní aforismus ve třetí
 osobě, nejvýš kolem 20 slov, 3–5 vět na druh. Figura „X does not Y, only Z“ jen jednou (pochodeň).
 
 **O runě samé** (proklik: čtení Kenazu, sféru si člověk vybere)
@@ -107,7 +107,7 @@ podruhé, tentokrát v runě dne.
 
 Nikdo je zatím neposuzoval; islandsky až po výběru. Oddíl 2b je tím přebitý.
 
-**2026-12-10:** sada vznikla před ownerovým *„v denní runě se člověk musí poznat“* (`docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 0 bod 9). Až se k ní owner vrátí, napřed každou větu zkusit proti bodům 9 a 10;
+**2026-12-10:** sada vznikla před ownerovým *„v denní runě se člověk musí poznat“* (`docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md` oddíl 0 bod 9). Až se k ní owner vrátí, napřed každou větu zkusit proti bodům 9 a 10;
 hned vidět: *„… from then on, the material has a say“* a *„To become one thing …“* jsou spíš postřeh než věta, ve které by se člověk poznal.
 
 ## 3. Zrcadlo, jeviště, Lucerna — kontrola proti ownerovým slovům

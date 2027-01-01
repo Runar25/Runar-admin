@@ -339,7 +339,7 @@ Ownerova slova jsou tu oddělená od Gemini. Pasáž Gemini „co odpovědět Cl
 - Že stačí jedno rozložení: druh výkladu má mít svou tvář. Ověřeno ale na tabulce Gemini: Most, Tvoření i Kruh jsou dál kříž (střed a čtyři místa kolem) a liší se pořadím čtení a významem míst. Jiný tvar má jen Rozcestí (V). Na obrazovce to znamená jen jiné souřadnice u Rozcestí.
 
 **Kde se plete Gemini (ověřeno proti datům a kódu):**
-1. **Ukázky Lucerny 1 si vymyslel**, sám píše, že texty nemá. Všechny čtyři navíc předpokládají potíž: *„nedotažená místa, která nikdo nechce převzít“*, *„cenu, kterou zatím nikdo nechce zaplatit“*, *„signál přijde až ve chvíli vyčerpání“*. Kostra říká, že Lucerna potíž *„nepředpokládá“*, a lab tuhle vadu u Gemini našel už 2026-12-10 ([retezec-gemini.md](../2026-11-26-v4-sfery/retezec-gemini.md) oddíl 3 bod 2, „Lucerna 1 potichu obviňuje“). Hotové texty Lucerny 1 jsou tamtéž (Gebo · vztahy, Kenaz · práce).
+1. **Ukázky Lucerny 1 si vymyslel**, sám píše, že texty nemá. Všechny čtyři navíc předpokládají potíž: *„nedotažená místa, která nikdo nechce převzít“*, *„cenu, kterou zatím nikdo nechce zaplatit“*, *„signál přijde až ve chvíli vyčerpání“*. Kostra říká, že Lucerna potíž *„nepředpokládá“*, a lab tuhle vadu u Gemini našel už 2026-12-10 ([retezec-gemini.md](../2026-11-26-v4-sfery/podklady/retezec-gemini.md) oddíl 3 bod 2, „Lucerna 1 potichu obviňuje“). Hotové texty Lucerny 1 jsou tamtéž (Gebo · vztahy, Kenaz · práce).
 2. **Pravidlo „výklad nesmí říct partner, práce, peníze, tělo, mluví jen o dvou stranách, spojení, váze, tahu a tření“** vrací výklad k mechanice sil. Owner takový výklad odmítl: *„dlouhý a nic nerekne“*. Výklad má dál říkat, co runy na svých místech znamenají pro lidi (oddíl 8). Nejmenuje jen oblast člověka.
 3. **✦ proti Zrcadlu není volba mezi verzemi, ale tarif** (kostra H126: Rune Seeker ✦, od Standardu Zrcadlo). Zkouška se tedy ptá, jestli Zrcadlo po výkladu přidá něco, co ve výkladu není. Měří se zkouškou jedné myšlenky: co nového říká každá vrstva, nejvýš šesti slovy (retezec-gemini.md oddíl 3 bod 1).
 4. **Tradice bez zdroje:** *„jeden z nejstarších 5-prvkových spreadů v tarotu i runové tradici“*, *„Raidho-Eihwaz dynamika“*, čtyři živly. Živly nejsou severské. Druhy jsou náš návrh, ne tradice, a do lore ani do textu pro člověka nepatří (§23).
@@ -386,7 +386,7 @@ Změny proti Gemini: Rozcestí „společná cena“ → „co zůstane, ať ved
 ## 12. Ownerovy odpovědi k oddílu 11 a co z nich plyne (2026-12-13) — čeká na ownera
 
 **Opravy mých chyb:**
-- Ukázku Lucerny 1 u Kenazu („odložená věc … hlava se vrací“) jsem ownerovi poslal z oddílu, který lab 2026-12-11 vyřadil (⛔, [retezec-gemini.md](../2026-11-26-v4-sfery/retezec-gemini.md) oddíl 12 → 14). Platná je *„V práci bývá tichá péče vidět, až když ji jednou nikdo neudělá.“* Nástroj teď ⛔ ukazuje (DECISIONS 2026-12-13 (1)).
+- Ukázku Lucerny 1 u Kenazu („odložená věc … hlava se vrací“) jsem ownerovi poslal z oddílu, který lab 2026-12-11 vyřadil (⛔, [retezec-gemini.md](../2026-11-26-v4-sfery/podklady/retezec-gemini.md) oddíl 12 → 14). Platná je *„V práci bývá tichá péče vidět, až když ji jednou nikdo neudělá.“* Nástroj teď ⛔ ukazuje (DECISIONS 2026-12-13 (1)).
 - „THIS READING IS FOR“ je v v2 čas (Right now · Decision ahead · Understanding the past, `INTENTIONS` ve `v2/runar-runes.js`), ne „pro koho“. Řady před čtením jsem popsal z v2 a pletl je do návrhu V4. Ve V4 má single: emoce (volitelná) → tah → sféra (kostra, řádek single). Pro výklady vstup ve V4 navržený není.
 - Strom do návrhů výkladů nepatří (owner bod 12). Podnět je v BACKLOGu pro CODE-tree.
 
@@ -1040,7 +1040,7 @@ ne jako rozhodnutí (karta výkladů, řádek *staged testing*).
 
 **Pravidlo vím / očekávám / tuším / nevím — kritika a lepší tvar:**
 1. Smysl dává: je to předpověď zapsaná před zkouškou. Po zkoušce se porovná, co vyšlo; tím se pozná, jestli autor ví, co dělá, a co je potřeba
-   testovat (všechno „nevím“). Totéž platí pro model: kdo umí odhadnout, co model napíše, rozumí zadání. Labu to není cizí — `docs/eval/2026-11-26-v4-sfery/t3/README.md`
+   testovat (všechno „nevím“). Totéž platí pro model: kdo umí odhadnout, co model napíše, rozumí zadání. Labu to není cizí — `docs/eval/2026-11-26-v4-sfery/podklady/testy/t3/README.md`
    má „předpověď zapsanou před během“, obraz má pole `model_odhad`; chybí to jako pravidlo a chybí porovnání po zkoušce.
 2. **Slabina 1 — slova bez obsahu:** „tuším“ a „očekávám“ splývají. Lepší: každá položka nese **důvod**: *vím* = doloženo (odkaz na měření
    nebo ownerovo slovo) · *očekávám* = plyne z něčeho, co vím (napsat z čeho) · *tuším* = dojem, důvod neumím říct · *nevím* = nemám podklad.

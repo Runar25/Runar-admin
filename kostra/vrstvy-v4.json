@@ -1,0 +1,122 @@
+{
+  "_what": "All layers of V4 on one page, so that nobody proposes anything about them from memory or from a cut output (H364). This file holds no rule of its own: every cell is a short word and a sentence copied word for word from the row that owns it (from = file#row). scripts/utils/vrstvy_v4.js checks that the sentence still stands in that row, reads from the row whether it is valid or only a proposal, and writes kostra/vrstvy-v4.md. Change the row first, then the cell. A cell nobody has decided says so in 'open'; it is a hole, not a licence.",
+  "columns": {"does": "what it is for", "speaks": "asks or says", "you": "may say “you”", "image": "image", "length": "length"},
+  "files": {
+    "map": "docs/eval/2026-11-26-v4-sfery/kostra-v4.md",
+    "day": "docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md",
+    "single": "docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md",
+    "thought": "docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md",
+    "mirror": "docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md",
+    "lantern": "docs/eval/2026-11-26-v4-sfery/kostra-v4/lucerna.md",
+    "life": "docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md",
+    "spread": "docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md",
+    "images": "docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md",
+    "rules": "kostra/pravidla-textu.json"
+  },
+  "everywhere": [
+    {"short": "never tells the person what to do in life", "quote": "no instruction on what the person should do in life", "from": "map#4J3"},
+    {"short": "never claims anything about the person", "quote": "no claim about the person", "from": "map#4J2"},
+    {"short": "a heavy rune gets no comfort", "quote": "without comfort — no softening, promise or false hope", "from": "map#4J5"},
+    {"short": "a reading holds no definition of the rune", "quote": "there will be no definition or historical interpretation of the rune in the reading", "from": "single#meaning of the rune, static"},
+    {"short": "the name of the rune does not stand in sentence 2", "quote": "The rune's name does not stand in sentence 2", "from": "single#2 — shapes and the name"},
+    {"short": "no layer repeats the one before it", "quote": "none repeats the previous one", "from": "map#Each part adds something new and goes deeper"}
+  ],
+  "layers": [
+    {
+      "name": "Rune of the day", "waits": ["V-182", "V-186", "V-187", "V-189", "V-190"],
+      "does": {"short": "one question (or a line that makes one ask it) from the core of the rune", "quote": "One question the rune itself asks, taken from its core and met in an ordinary day", "from": "day#one question"},
+      "speaks": {"short": "mostly asks, about a life", "quote": "the rune of the day mostly asks, about a life", "from": "map#Where Rúnar asks"},
+      "you": {"short": "no; whether “anyone” is allowed is V-182", "quote": "the thought, the Mirror and the rune of the day never say \"you\"", "from": "single#who is addressed"},
+      "image": {"short": "no", "quote": "Rune of the day, ✦, Mirror and Lantern have no image", "from": "map#4J4"},
+      "length": {"short": "one breath, at most around 20 words", "quote": "one breath, at most around 20 words", "from": "day#one question"}
+    },
+    {
+      "name": "Runes Collection", "waits": ["V-190"],
+      "does": {"short": "tells what the rune means", "quote": "it only tells what a rune means, no spheres there", "from": "images#Runes Collection"},
+      "speaks": {"short": "says", "quote": "Everything else says: Runes Collection, sentences 1–3, ✦, Mirror, Lantern 1", "from": "map#Where Rúnar asks"},
+      "you": {"open": "decided when the Collection is rewritten (BACKLOG, H360)"},
+      "image": {"open": "decided when the Collection is rewritten (BACKLOG, H360)"},
+      "length": {"open": "decided when the Collection is rewritten (BACKLOG, H360)"}
+    },
+    {
+      "name": "Reading — sentence 1", "waits": ["V-176", "V-177", "V-179"],
+      "does": {"short": "an image that sets the event in a known place", "quote": "an image that sets the event of the sphere in a place the person knows", "from": "single#1 entry gate"},
+      "speaks": {"short": "says", "quote": "Everything else says: Runes Collection, sentences 1–3, ✦, Mirror, Lantern 1", "from": "map#Where Rúnar asks"},
+      "you": {"short": "yes", "quote": "\"You\" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question", "from": "single#who is addressed"},
+      "image": {"short": "yes", "quote": "a reading stands on a material image of the rune", "from": "map#4J4"},
+      "length": {"short": "at most 16 words", "quote": "at most 16 words", "from": "images#length"}
+    },
+    {
+      "name": "Reading — sentence 2", "waits": ["V-183"],
+      "does": {"short": "how such a thing goes in a life", "quote": "Sentence 2 says how such a thing goes in a life, not what it is called", "from": "single#2 what the image holds"},
+      "speaks": {"short": "says", "quote": "Everything else says: Runes Collection, sentences 1–3, ✦, Mirror, Lantern 1", "from": "map#Where Rúnar asks"},
+      "you": {"short": "no", "quote": "Sentence 2, the question of sentence 4, the thought, the Mirror and the rune of the day never say \"you\"", "from": "single#who is addressed"},
+      "image": {"short": "does not retell the scene", "quote": "does not retell the scene", "from": "single#2 what the image holds"},
+      "length": {"open": "no row gives a length for sentences 2–4"}
+    },
+    {
+      "name": "Reading — sentence 3", "waits": [],
+      "does": {"short": "something shifts in the scene", "quote": "something shifts in the scene and another force comes in, without repeating sentence 1", "from": "single#3 shift"},
+      "speaks": {"short": "says", "quote": "Everything else says: Runes Collection, sentences 1–3, ✦, Mirror, Lantern 1", "from": "map#Where Rúnar asks"},
+      "you": {"short": "yes, if it decides nothing for the reader", "quote": "in sentence 3 it may also enter for the first time, as long as it decides nothing for the reader", "from": "single#who is addressed"},
+      "image": {"short": "yes", "quote": "something shifts in the scene", "from": "single#3 shift"},
+      "length": {"open": "no row gives a length for sentences 2–4"}
+    },
+    {
+      "name": "Reading — sentence 4", "waits": ["V-190"],
+      "does": {"short": "an open question inside the image", "quote": "an open, impersonal question inside the image that grows out of sentence 3", "from": "single#4 closing point"},
+      "speaks": {"short": "asks, about a thing in the image or right beside it", "quote": "Sentence 4 asks about a thing one can picture in the scene or right beside it", "from": "single#4 — what it asks about"},
+      "you": {"short": "no", "quote": "Sentence 2, the question of sentence 4, the thought, the Mirror and the rune of the day never say \"you\"", "from": "single#who is addressed"},
+      "image": {"short": "yes", "quote": "question inside the image", "from": "single#4 closing point"},
+      "length": {"open": "no row gives a length for sentences 2–4"}
+    },
+    {
+      "name": "Thought ✦", "waits": ["V-49", "V-190"],
+      "does": {"short": "what the person takes away", "quote": "what the person takes away from the reading", "from": "thought#what it is"},
+      "speaks": {"short": "says", "quote": "Everything else says: Runes Collection, sentences 1–3, ✦, Mirror, Lantern 1", "from": "map#Where Rúnar asks"},
+      "you": {"short": "no", "quote": "the thought, the Mirror and the rune of the day never say \"you\"", "from": "single#who is addressed"},
+      "image": {"short": "no", "quote": "the deeper meaning without the image", "from": "thought#content"},
+      "length": {"short": "one line, up to 12 words", "quote": "one line of up to 12 words", "from": "thought#shape"}
+    },
+    {
+      "name": "Mirror (on screen: The Reflection)", "waits": [],
+      "does": {"short": "what happens in the image, said about people", "quote": "the action of the image translated into what happens to people, with an empty place where everyone puts in their own theme", "from": "mirror#content"},
+      "speaks": {"short": "says", "quote": "statements, never a question", "from": "mirror#shape"},
+      "you": {"short": "no", "quote": "the thought, the Mirror and the rune of the day never say \"you\"", "from": "single#who is addressed"},
+      "image": {"short": "no", "quote": "Rune of the day, ✦, Mirror and Lantern have no image", "from": "map#4J4"},
+      "length": {"short": "about three movements", "quote": "The Mirror has about three movements", "from": "rules#T28"}
+    },
+    {
+      "name": "Lantern 1", "waits": [],
+      "does": {"short": "in the area of life the person chose, what shows which side the matter is on", "quote": "sees what tells them there which side the matter is on", "from": "lantern#Lantern 1"},
+      "speaks": {"short": "says", "quote": "it ends with a full stop", "from": "lantern#Lantern 1"},
+      "you": {"short": "no", "quote": "\"You\" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question", "from": "single#who is addressed"},
+      "image": {"short": "no", "quote": "Rune of the day, ✦, Mirror and Lantern have no image", "from": "map#4J4"},
+      "length": {"short": "two movements, up to 25 words", "quote": "about two movements each, up to 25 words", "from": "lantern#shape"}
+    },
+    {
+      "name": "Lantern 2", "waits": ["V-190"],
+      "does": {"short": "mindfulness: a short pause of noticing", "quote": "Lantern 2 is mindfulness: a short pause of noticing, hidden in the sentence", "from": "rules#T27"},
+      "speaks": {"short": "asks, about what is here now", "quote": "one question for the road that leads only to noticing what is here now", "from": "rules#T27"},
+      "you": {"short": "yes", "quote": "\"You\" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question", "from": "single#who is addressed"},
+      "image": {"short": "no", "quote": "Rune of the day, ✦, Mirror and Lantern have no image", "from": "map#4J4"},
+      "length": {"short": "two movements, up to 25 words", "quote": "about two movements each, up to 25 words", "from": "lantern#shape"}
+    },
+    {
+      "name": "Life rune", "waits": [],
+      "does": {"short": "a discovery that begins with a portrait", "quote": "it is a discovery of the life rune: it begins with a portrait", "from": "life#discovery"},
+      "speaks": {"open": "the text says; whether one question stands at the end is open (82)"},
+      "you": {"short": "no word about it yet; the text is about the rune", "quote": "the text describes the rune itself as a character (how it acts, what it gives up, how far it goes), not a kind of person", "from": "life#about the rune, not the person"},
+      "image": {"short": "none of its own; a thing or a person may pass through one part", "quote": "a thing or a person may pass through one part and does not return", "from": "life#second part"},
+      "length": {"short": "six parts", "quote": "the model is the six-part reading of Tiwaz", "from": "life#whole reading"}
+    },
+    {
+      "name": "Spread", "waits": ["V-182"],
+      "does": {"short": "one centre, the other runes shape it", "quote": "A spread has one centre: the force of the centre rune", "from": "spread#centre of a spread"},
+      "speaks": {"open": "not decided; comes after the single reading (H6, H26)"},
+      "you": {"short": "only with a chosen area; the row on who is addressed does not know it (V-182)", "quote": "With a chosen area: the same in that area, \"you\" is possible", "from": "spread#who the sentence is about"},
+      "image": {"short": "no", "quote": "A spread has no image", "from": "spread#no image in a spread"},
+      "length": {"open": "not decided; comes after the single reading (H6, H26)"}
+    }
+  ]
+}

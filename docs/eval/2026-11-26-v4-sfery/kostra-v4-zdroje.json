@@ -163,7 +163,7 @@
     "H87"
    ],
    "puvod": {
-    "otisk": "bc7cc51462e6",
+    "otisk": "fdd5a841a468",
     "kde": [
      "2026-11-28 13:49 session 1eb06694"
     ],
@@ -242,7 +242,7 @@
    "typ": "rozhodnutí",
    "overeno": "jádro 4J1–4J10 bez rozporu",
    "puvod": {
-    "otisk": "a2b310793d6d",
+    "otisk": "38bb97125ca6",
     "kde": [
      "2026-11-28 15:21 session 1eb06694"
     ],
@@ -358,7 +358,7 @@
     "H58"
    ],
    "puvod": {
-    "otisk": "8d512775490a",
+    "otisk": "93af543436dd",
     "kde": [
      "2026-12-06 20:12 session 12b7cce8"
     ],
@@ -5137,6 +5137,59 @@
     ],
     "nejnizsi_shoda": 1.0,
     "priznaky": []
+   }
+  },
+  "H364": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session 2027-01-01, přečtená celá.",
+   "otazka": "How can V4 be made clean and ready for further work?",
+   "vyklad": "Close the holes before any new content: one place shows what every layer is, what is not valid does not stand among what is, and the audits are closed.",
+   "puvod": {
+    "otisk": "d8219f3f21cd",
+    "kde": [
+     "2027-01-01 17:02 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
+  },
+  "H365": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "rozhovor ownera s Gemini 23PU8Rb7xzpx, přečtený celý 2027-01-01.",
+   "otazka": "Read whole in the shared Gemini conversation 23PU8Rb7xzpx on 2027-01-01; that conversation is not stored in the repo, so the search of transcripts cannot find the sentence.",
+   "vyklad": "Lantern 2 is mindfulness. For every layer one definition must be at hand at once, with the place it comes from; the circle of wrong definitions has to stop.",
+   "puvod": {
+    "otisk": "b5460b36d22c",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179",
+     "Gemini „Sféry runového výkladu“ výměna 26"
+    ],
+    "nejnizsi_shoda": 0.42,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
+  },
+  "H366": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "rozhovor ownera s Gemini 23PU8Rb7xzpx, přečtený celý 2027-01-01.",
+   "otazka": "Read whole in the shared Gemini conversation 23PU8Rb7xzpx on 2027-01-01; that conversation is not stored in the repo, so the search of transcripts cannot find the sentence.",
+   "vyklad": "Nothing may be claimed or proposed from a cut output: either the text is read whole, or it is said that it was not read.",
+   "puvod": {
+    "otisk": "f3de24d060c1",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179",
+     "Gemini „Sféry runového výkladu“ výměna 26"
+    ],
+    "nejnizsi_shoda": 0.35,
+    "priznaky": [
+     "nenalezeno"
+    ]
    }
   }
  }

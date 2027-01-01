@@ -5,6 +5,8 @@ Nothing is written here yet. The Icelandic is filled in once the owner has appro
 
 ## Valid in V4
 
+## Proposals — not valid
+
 ## Gaps and open
 
 ## In the app today

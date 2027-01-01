@@ -75,7 +75,7 @@ souboru → seznam povolených cest na jednom místě v kontrole, výjimka jen s
 jeden řádek karty (méně povinností, ne víc). Kontrola je jen pojistka. **Stavba = K1.**
 
 ## 4. Kroky (v tomto pořadí; po každém commit + push; průběh v oddílu 6)
-- **K0 Příprava.** `git pull`; přečíst CLAUDE.md, MEMORY.md, tento plán, `docs/eval/2026-11-26-v4-sfery/kostra-stavba-navrh.md` (stavba kostry V4,
+- **K0 Příprava.** `git pull`; přečíst CLAUDE.md, MEMORY.md, tento plán, `docs/eval/2026-11-26-v4-sfery/podklady/kostra-stavba-navrh.md` (stavba kostry V4,
   kritika Gemini „hookové peklo“ — žádné nové Stop-hooky), `scripts/verify_kostra_v4.js` (vzor kontroly). `git log --since=6.hours` — kdo na čem dělá.
 - **K1 Povolená místa pro nové .md** (oddíl 3): rozšířit existující kontrolu, ne novou paralelní (§18; kandidát `verify_kostra_v4.js` nebo
   `verify_doc_length.js`), útok do `scripts/protipriklady.py`, napřed žlutě.

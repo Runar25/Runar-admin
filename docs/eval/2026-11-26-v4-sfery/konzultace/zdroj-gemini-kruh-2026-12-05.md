@@ -6,7 +6,7 @@
 hodně to ukazuje směr, kterým bych chtěl jít. ber v potaz moje otázky a Gemini odpovědi. občas ti radí, jak to udělat, ale to ty víš sám.“*
 **Zdroj:** stránka načtená v prohlížeči appky (cookies odmítnuty); vyjmut text stránky, odstraněny jen značky přílohy `1000033379.jpg`
 (snímek čtení, který Gemini viděl a já ne) a ovládací prvky stránky. **Datum:** 2026-12-05. **Využito:** rozbor proti kostře
-[../kruh-rozbor.md](../kruh-rozbor.md).
+[../kruh-rozbor.md](../podklady/kruh-rozbor.md).
 
 Čtení, o kterém se mluví (test V4 nad produkcí v5.40, Kenaz, sféra „the true size of things“; text složený z citací Gemini — snímek
 sám nemám): *You shake out a grain of sand that felt like a stone. Kenaz shows how a thing takes its true size when you look at it, Kuky,

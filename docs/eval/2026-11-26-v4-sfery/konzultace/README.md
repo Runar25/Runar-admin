@@ -5,12 +5,12 @@
 
 | soubor | téma | zpracováno v |
 |---|---|---|
-| [zdroj-gemini-architektura.txt](zdroj-gemini-architektura.txt) | výchozí rozhovor o V4 (i PDF) | [zasady-pusobeni](../zasady-pusobeni.md), [emoce](../emoce.md) |
+| [zdroj-gemini-architektura.txt](zdroj-gemini-architektura.txt) | výchozí rozhovor o V4 (i PDF) | [zasady-pusobeni](../podklady/zasady-pusobeni.md), [emoce](../podklady/emoce.md) |
 | [pro-gemini-1.md](pro-gemini-1.md) | náš podklad pro Gemini | odpověď 1 |
 | [zdroj-gemini-odpoved-1.md](zdroj-gemini-odpoved-1.md) | odpověď na podklad | [odpoved-1-rozbor](odpoved-1-rozbor.md) |
 | [zdroj-gemini-odpoved-2.md](zdroj-gemini-odpoved-2.md) | věty runy dne Kenaz, reakce na rozbor 1 | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`) |
-| [zdroj-gemini-runa-dne-architektura.md](zdroj-gemini-runa-dne-architektura.md) | pravidla runy dne podle Gemini | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`); pravidla v [runa-dne](../runa-dne.md) oddíl 0 |
-| [zdroj-gpt-navrh-denni-runy-2026-11-25.md](zdroj-gpt-navrh-denni-runy-2026-11-25.md) | GPT: denní runa jedna věta, kritika „notice“, sedm významů Kenazu | [runa-dne](../runa-dne.md) oddíl 0 |
+| [zdroj-gemini-runa-dne-architektura.md](zdroj-gemini-runa-dne-architektura.md) | pravidla runy dne podle Gemini | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`); pravidla v [runa-dne](../podklady/runa-dne.md) oddíl 0 |
+| [zdroj-gpt-navrh-denni-runy-2026-11-25.md](zdroj-gpt-navrh-denni-runy-2026-11-25.md) | GPT: denní runa jedna věta, kritika „notice“, sedm významů Kenazu | [runa-dne](../podklady/runa-dne.md) oddíl 0 |
 | [zdroj-gemini-kenaz-oblasti.txt](zdroj-gemini-kenaz-oblasti.txt) | předchůdce rozhovoru o sférách (i PDF) | [sfery-2026-11-27-rozbor](sfery-2026-11-27-rozbor.md) |
 | [zdroj-gemini-gpt-sfery.txt](zdroj-gemini-gpt-sfery.txt) | co je sféra: owner × Gemini × GPT (i PDF) | [sfery-2026-11-27-rozbor](sfery-2026-11-27-rozbor.md) |
 | [zdroj-gemini-odpoved-3.md](zdroj-gemini-odpoved-3.md) | na kostru | [odpoved-3-rozbor](odpoved-3-rozbor.md) |
@@ -22,15 +22,15 @@
 | [zdroj-gemini-odpoved-9.md](zdroj-gemini-odpoved-9.md) | známkování obrazů | [knihovna](../knihovna/README.md) |
 | [zdroj-gemini-odpoved-10.md](zdroj-gemini-odpoved-10.md) | „you“ jako pozorovatel, T1, T2 | [odpoved-10-rozbor](odpoved-10-rozbor.md) |
 | [zdroj-gemini-odpoved-11.md](zdroj-gemini-odpoved-11.md) | reakce na rozbor 10 | [odpoved-10-rozbor](odpoved-10-rozbor.md), samostatný rozbor není |
-| [zdroj-gemini-odpoved-12.md](zdroj-gemini-odpoved-12.md) | na výsledek T3 | [T3](../t3/README.md) |
-| [zdroj-gemini-odpoved-13.md](zdroj-gemini-odpoved-13.md) | na výsledek T4 | [T4](../t4/README.md) |
-| [zdroj-gemini-odpoved-14.md](zdroj-gemini-odpoved-14.md) | emoce řídí poslední větu | kostra oddíl 6, [T4b](../t4b/README.md) |
-| [zdroj-gemini-odpoved-15.md](zdroj-gemini-odpoved-15.md) | soudci nad chatou | [pruchod-chata](../pruchod-chata.md) oddíl 8.5 |
-| [zdroj-gemini-kruh-2026-12-05.md](zdroj-gemini-kruh-2026-12-05.md) | **kruh: runa dne → čtení → ✦** (ownerovy zprávy O1–O9) | [kruh-rozbor](../kruh-rozbor.md), kostra H66–H70 |
-| [zdroj-gemini-mysl-zdroj-2026-12-05.md](zdroj-gemini-mysl-zdroj-2026-12-05.md) | odkud bere ✦ zdroj | [kruh-rozbor](../kruh-rozbor.md) oddíl 10 |
-| [zdroj-gemini-kontrola-kostry-2026-12-05.md](zdroj-gemini-kontrola-kostry-2026-12-05.md) | kontrola kostry | [kruh-rozbor](../kruh-rozbor.md) oddíl 13 |
-| [zdroj-gemini-krok-dal-2026-12-05.md](zdroj-gemini-krok-dal-2026-12-05.md) | co znamená „o krok dál“ | [kruh-rozbor](../kruh-rozbor.md) oddíl 15 |
-| [zdroj-gemini-hagalaz-2026-12-05.md](zdroj-gemini-hagalaz-2026-12-05.md) | Hagalaz bez útěchy | [kruh-rozbor](../kruh-rozbor.md) oddíl 16 |
+| [zdroj-gemini-odpoved-12.md](zdroj-gemini-odpoved-12.md) | na výsledek T3 | [T3](../podklady/testy/t3/README.md) |
+| [zdroj-gemini-odpoved-13.md](zdroj-gemini-odpoved-13.md) | na výsledek T4 | [T4](../podklady/testy/t4/README.md) |
+| [zdroj-gemini-odpoved-14.md](zdroj-gemini-odpoved-14.md) | emoce řídí poslední větu | kostra oddíl 6, [T4b](../podklady/testy/t4b/README.md) |
+| [zdroj-gemini-odpoved-15.md](zdroj-gemini-odpoved-15.md) | soudci nad chatou | [pruchod-chata](../podklady/pruchod-chata.md) oddíl 8.5 |
+| [zdroj-gemini-kruh-2026-12-05.md](zdroj-gemini-kruh-2026-12-05.md) | **kruh: runa dne → čtení → ✦** (ownerovy zprávy O1–O9) | [kruh-rozbor](../podklady/kruh-rozbor.md), kostra H66–H70 |
+| [zdroj-gemini-mysl-zdroj-2026-12-05.md](zdroj-gemini-mysl-zdroj-2026-12-05.md) | odkud bere ✦ zdroj | [kruh-rozbor](../podklady/kruh-rozbor.md) oddíl 10 |
+| [zdroj-gemini-kontrola-kostry-2026-12-05.md](zdroj-gemini-kontrola-kostry-2026-12-05.md) | kontrola kostry | [kruh-rozbor](../podklady/kruh-rozbor.md) oddíl 13 |
+| [zdroj-gemini-krok-dal-2026-12-05.md](zdroj-gemini-krok-dal-2026-12-05.md) | co znamená „o krok dál“ | [kruh-rozbor](../podklady/kruh-rozbor.md) oddíl 15 |
+| [zdroj-gemini-hagalaz-2026-12-05.md](zdroj-gemini-hagalaz-2026-12-05.md) | Hagalaz bez útěchy | [kruh-rozbor](../podklady/kruh-rozbor.md) oddíl 16 |
 | [zdroj-gemini-runa-dne-25-2026-12-06.md](zdroj-gemini-runa-dne-25-2026-12-06.md) | hodnocení 25 vět runy dne | archiv (`docs/archive/v4/runa-dne-oddily-2-9.md`) |
 | [zdroj-gemini-tri-poly-2026-12-06.md](zdroj-gemini-tri-poly-2026-12-06.md) | tři póly každé runy (tabulka 25 run) | [tichy-predpoklad](../../../archive/v4/tichy-predpoklad.md) oddíl 6 |
 | [zdroj-gemini-predpoklad-vyhrady-2026-12-06.md](zdroj-gemini-predpoklad-vyhrady-2026-12-06.md) | výhrady k tichému předpokladu | [tichy-predpoklad](../../../archive/v4/tichy-predpoklad.md) oddíl 7 |
@@ -40,10 +40,10 @@
 | [zdroj-gemini-katalog-situaci-2026-12-06.md](zdroj-gemini-katalog-situaci-2026-12-06.md) | kontrola katalogu situací, trojice na sféru, Ask | [lidske-situace](../knihovna/lidske-situace.md) oddíl 4, kostra otevřené 40 |
 | [zdroj-gemini-klec-slovniku-2026-12-06.md](zdroj-gemini-klec-slovniku-2026-12-06.md) | rozdělený obraz, náplň věty 4, **klec slovníku** | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 7, kostra H89, H90 |
 | [zdroj-gemini-otevreny-cyklus-2026-12-07.md](zdroj-gemini-otevreny-cyklus-2026-12-07.md) | moc × málo, počty, fyzika, **otevřený cyklus, nenásilné učení**, sdílený obraz | [kenaz-vety-navrh](../../2026-12-01-kenaz-sfery/kenaz-vety-navrh.md) oddíl 8, [system-obrazu](../system-obrazu.md) oddíl 9, kostra H91–H94 |
-| [zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](zdroj-gemini-zrcadlo-lucerna-2026-12-08.md) | podtext hrnku, stavy mysli, věta 4 × ✦, **Zrcadlo a Lucerna** | [zrcadlo-lucerna](../zrcadlo-lucerna.md), kostra H100–H107 |
-| [zdroj-gemini-psychologie-zrcadleni-2026-12-09.md](zdroj-gemini-psychologie-zrcadleni-2026-12-09.md) | **psychologie runového zrcadlení**: roviny, tři vrstvy hloubky, co z výkladu chceme dostat (vlastní konverzace, výměny 0–7; 8–12 z 10. 12.: jedno obecné Zrcadlo, Lucerna 1 a 2) | [zrcadleni-psychologie](../zrcadleni-psychologie.md); výměny 8–12 v [retezec-gemini](../retezec-gemini.md), kostra H122, H123 |
-| [zdroj-gemini-sfery-vykladu-2026-12-10.md](zdroj-gemini-sfery-vykladu-2026-12-10.md) | **celý řetěz od runy dne po Lucernu 2**, jména sfér, mapa 68 sfér pro 25 run, kamery obrazu, ukázka Gebo; 25–31 z 11. 12.: čtyři věty čtení, opěrný bod, vzorce, posun | [retezec-gemini](../retezec-gemini.md), kostra H122–H131 |
-| [zdroj-gemini-kritika-stavby-kostry-2026-12-13.md](zdroj-gemini-kritika-stavby-kostry-2026-12-13.md) | kritika návrhu stavby kostry: karta se stavem, rozcestník Kruh + Jádro, inbox | [kostra-stavba-navrh](../kostra-stavba-navrh.md) oddíl 10 |
+| [zdroj-gemini-zrcadlo-lucerna-2026-12-08.md](zdroj-gemini-zrcadlo-lucerna-2026-12-08.md) | podtext hrnku, stavy mysli, věta 4 × ✦, **Zrcadlo a Lucerna** | [zrcadlo-lucerna](../podklady/zrcadlo-lucerna.md), kostra H100–H107 |
+| [zdroj-gemini-psychologie-zrcadleni-2026-12-09.md](zdroj-gemini-psychologie-zrcadleni-2026-12-09.md) | **psychologie runového zrcadlení**: roviny, tři vrstvy hloubky, co z výkladu chceme dostat (vlastní konverzace, výměny 0–7; 8–12 z 10. 12.: jedno obecné Zrcadlo, Lucerna 1 a 2) | [zrcadleni-psychologie](../podklady/zrcadleni-psychologie.md); výměny 8–12 v [retezec-gemini](../podklady/retezec-gemini.md), kostra H122, H123 |
+| [zdroj-gemini-sfery-vykladu-2026-12-10.md](zdroj-gemini-sfery-vykladu-2026-12-10.md) | **celý řetěz od runy dne po Lucernu 2**, jména sfér, mapa 68 sfér pro 25 run, kamery obrazu, ukázka Gebo; 25–31 z 11. 12.: čtyři věty čtení, opěrný bod, vzorce, posun | [retezec-gemini](../podklady/retezec-gemini.md), kostra H122–H131 |
+| [zdroj-gemini-kritika-stavby-kostry-2026-12-13.md](zdroj-gemini-kritika-stavby-kostry-2026-12-13.md) | kritika návrhu stavby kostry: karta se stavem, rozcestník Kruh + Jádro, inbox | [kostra-stavba-navrh](../podklady/kostra-stavba-navrh.md) oddíl 10 |
 
 **Ownerova slova ke Gemini zvlášť** (výměny 0–124 a obě konverzace z 9.–10. 12., bez odpovědí Gemini): [owner-slova-gemini.json](owner-slova-gemini.json) — čte je kontrola citací.
 

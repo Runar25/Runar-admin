@@ -1,6 +1,6 @@
 # Hranice pravidel: co je útěcha a kde v dalších pravidlech přeháníme (CODE-read 2026-12-17)
 
-**Stav labu:** předáno 2026-12-19 session Rúnar V4 — pravidla pro texty, hesla run a obrazy vede ona (CLAUDE.md, lanes: „obrazy a celé V4“); pokračuje v [`../2026-12-19-jadro-cteni/README.md`](../2026-12-19-jadro-cteni/README.md). Otevřené: zkušební sada a test útěchy (10.4), obrazy Prázdné runy (11.2), Isa 8.2 (11.4). Runar-read sem dál nepíše; pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
+**Stav labu:** uzavřeno 2027-01-01 (zbytky v `../2026-12-19-kontrola-systemu/README.md` §17); předáno 2026-12-19 session Rúnar V4 — pravidla pro texty, hesla run a obrazy vede ona (CLAUDE.md, lanes: „obrazy a celé V4“); pokračuje v [`../2026-12-19-jadro-cteni/README.md`](../2026-12-19-jadro-cteni/README.md). Otevřené: zkušební sada a test útěchy (10.4), obrazy Prázdné runy (11.2), Isa 8.2 (11.4). Runar-read sem dál nepíše; pravidla textu vlastní `kostra/pravidla-textu.json`, sem patří rozbor.
 
 **Otázka:** co přesně je útěcha; je věta *„Stillness on the surface is not failure when the current still moves beneath.“* (Isa) útěcha,
 nebo dělá i něco jiného; čtou ji všichni lidé stejně; a jak definovat ostatní sporná místa, kde pravidlo opakovaně přeháníme.
@@ -76,7 +76,7 @@ láká. Tvůj kánon ale tytéž tvary používá: *„Hagalaz ale není trest.�
 
 | # | co jsem udělal | co platilo | kde |
 |---|---|---|---|
-| 1 | „is not failure“ = útěcha (od 2026-12-05 opakovaně, dnes do pravidla T05 se vzorem pro stroj) | tvůj popis Isy dělá totéž | `docs/eval/2026-11-26-v4-sfery/kruh-rozbor.md` oddíly 2, 10, 12 · T05 (5dbe9fc) |
+| 1 | „is not failure“ = útěcha (od 2026-12-05 opakovaně, dnes do pravidla T05 se vzorem pro stroj) | tvůj popis Isy dělá totéž | `docs/eval/2026-11-26-v4-sfery/podklady/kruh-rozbor.md` oddíly 2, 10, 12 · T05 (5dbe9fc) |
 | 2 | odmítnuté příklady v T05 zapsány dřív, než jsi odpověděl na otázku 8 | otázka byla otevřená | T05 `rejected_examples` |
 | 3 | dvě otázky za sebou = vada (VD39) | karta ✦ otázku dovoluje | `docs/audit/selhani/2026-12-02-174013-19d97179.json` |
 | 4 | poučka ve skládačce Kenazu = riziko | „dodává něco do čtení“ (2026-12-04) | `docs/eval/2026-12-05-zakazy-audit/README.md` T10 |

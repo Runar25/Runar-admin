@@ -993,7 +993,7 @@
   Code V4, ať ho má, když s ním má stejně pracovat. Zatím ti sem budu vkládat, co řešíme kolem denní runy s Gemini. Budeš to předávat Code V4“*.
 - **Co:** varianty obrazu = sféra × režim; **Land** = islandská příroda, **Craft** = práce rukou a tradiční materiál (výheň, dřevo, vlna, nůž,
   loď, provaz — Gemini Craft předefinoval proti PDF, kde byl ocel a beton). **Current** (město, technologie) zatím ne. Obsah runy dne
-  (sféry, varianty) navrhuje a kontroluje lab V4 (`docs/eval/2026-11-26-v4-sfery/runa-dne.md`), CODE-tune ho nasadí do knihovny
+  (sféry, varianty) navrhuje a kontroluje lab V4 (`docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md`), CODE-tune ho nasadí do knihovny
   (`runa_dne_knihovna.mjs`, DECISIONS 2026-11-17 (1) platí dál).
 - **Neodsouhlaseno:** sféry V4 jako jediný zdroj významů runy dne — řekl Gemini, owner vlastním slovem ne.
 - Affected doc(s): `docs/eval/2026-11-26-v4-sfery/` (README, kostra-v4 4V7 a 4R7, runa-dne.md) — v témže commitu.
@@ -1004,8 +1004,8 @@
 - **Proč:** věta runy dne stojí sama, nic pod ní význam nevysvětlí; owner u Sowilo (hlášení af3970a4, 2026-11-24): *„obraz je v pohodě, ale čtení
   je takové, že se hůř chápe, co má znázorňovat“*. Vzor ownera d1dce7ef (2026-11-21) je kratší věta s významem; BACKLOG čtení bod 18.
 - **Co:** návrhy Gemini pro Kenaz Land (čistý obraz, 19–20 slov) v té podobě neprojdou; přepisují se na obraz + význam, kratší.
-  Lab: `docs/eval/2026-11-26-v4-sfery/runa-dne.md`. Otevřené: kdo věty píše a kontroluje (V4, nebo CODE-tune).
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/runa-dne.md` — v témže commitu.
+  Lab: `docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md`. Otevřené: kdo věty píše a kontroluje (V4, nebo CODE-tune).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md` — v témže commitu.
 
 ## 2026-11-26 (8) — Věty runy dne píše a kontroluje CODE-tune; lab V4 drží kostru V4
 
@@ -1015,13 +1015,13 @@
   dělá CODE-tune ve svém labu runy dne (`docs/eval/2026-11-14-runa-dne/`) a nasadí je do `runa_dne_knihovna.mjs`. Rozhovor ownera s Gemini
   o runě dne už se do V4 nepřeposílá. Lab V4 dělá kostru a test čtení; z runy dne dostane jen to, co se kostry týká (sféry runy, které
   owner určí, a rozhodnutí o podobě věty). Platí dál: Land + Craft, Current zatím ne (6); obraz i význam v jedné kratší větě (7).
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/runa-dne.md` — upraví lab V4 (předáno zprávou; jeho doména, aktivně v něm pracuje).
+- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md` — upraví lab V4 (předáno zprávou; jeho doména, aktivně v něm pracuje).
 
 ## 2026-11-26 (9) — Runa dne celá v labu V4; (8) neplatí
 
 - **Rozhodl:** owner 2026-11-26, chvíli po (8): *„sorry. změna. bude to řešit V4. všechno.“*
 - **Co:** ruší (8), platí dělba z (6). Obsah runy dne (věty, překryv s jinými runami, IS od základu, fakta) navrhuje a kontroluje lab V4
-  (`docs/eval/2026-11-26-v4-sfery/runa-dne.md`); rozhovor ownera s Gemini o runě dne přeposílá CODE-tune do V4; CODE-tune hotové věty
+  (`docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md`); rozhovor ownera s Gemini o runě dne přeposílá CODE-tune do V4; CODE-tune hotové věty
   nasadí do `runa_dne_knihovna.mjs`. Ukázku Kenaz podle (7) a poznámku k *kaun* (neověřeno) dostal lab V4 zprávou.
 - Affected doc(s): žádný další — runa-dne.md v labu V4 podle (8) neměl být měněn; byl-li, vrátí ho V4 (předáno zprávou).
 

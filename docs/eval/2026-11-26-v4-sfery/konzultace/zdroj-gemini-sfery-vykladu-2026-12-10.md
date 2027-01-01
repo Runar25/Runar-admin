@@ -1,6 +1,6 @@
 # Gemini: sféry runového výkladu, od denní runy po Lucernu 2 (doslova)
 
-**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11); výměny 32–35 z https://share.gemini.google/Nv7NjvCeFBZi (2026-12-13 14:26); 36–39 z https://share.gemini.google/h3fBvObYleVD (2026-12-13 odpoledne); 40–41 z https://share.gemini.google/qcwuJmy8KAuI (2026-12-13 večer) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/retezec-gemini.md`
+**Zdroj:** sdílená konverzace ownera s Gemini „Sféry runového výkladu“ https://share.gemini.google/X2oBAaq2kpLt (vytvořeno 2026-12-09 17:22, zveřejněno 2026-12-10 21:55), 25 výměn; text stránky v prohlížeči appky. Výměny 25–31 z pokračování https://share.gemini.google/69Kyrtv2h4f6 (zveřejněno 2026-12-11 17:11); výměny 32–35 z https://share.gemini.google/Nv7NjvCeFBZi (2026-12-13 14:26); 36–39 z https://share.gemini.google/h3fBvObYleVD (2026-12-13 odpoledne); 40–41 z https://share.gemini.google/qcwuJmy8KAuI (2026-12-13 večer) · **Datum:** 2026-12-10 · **Využito:** `docs/eval/2026-11-26-v4-sfery/podklady/retezec-gemini.md`
 **Jak číst:** owner 2026-12-10: *„dám ti teď verzi od Gemini, co bude ta správná … to, co je jako poslední, je většinou to, co vyšlo nejlépe“*. Dřívější výměny proto přebíjí pozdější. Vynechané jsou jen čipy s odkazy na soubory (jména souborů a „+ 1“); tabulky jsou text stránky, slova se neměnila.
 
 ---
@@ -1210,7 +1210,7 @@ Vyjasnění hranice mezi větami 2–4 čtení a Zrcadlem (52): Rozhodnout, zda 
 
 kde claude nasel par chyb.
 
-*(následuje vložená zpráva CODE-read z 2026-12-10 večer o chybách a opravách; celá je v přepisu session, obsah v [retezec-gemini.md](../retezec-gemini.md) oddíl 3–5)*
+*(následuje vložená zpráva CODE-read z 2026-12-10 večer o chybách a opravách; celá je v přepisu session, obsah v [retezec-gemini.md](../podklady/retezec-gemini.md) oddíl 3–5)*
 
 ### Gemini
 
@@ -1645,7 +1645,7 @@ Výsledek: Jeden jediný prompt pro všechny typy obrazů. Rozdíl mezi akcí, s
 
 vidim ta chyby. identifikuj a celkove me dej svuj pohled na to co claude vymysle.
 
-*(nad tím owner vložil celou zprávu CODE-read; její obsah je v [retezec-gemini.md](../retezec-gemini.md))*
+*(nad tím owner vložil celou zprávu CODE-read; její obsah je v [retezec-gemini.md](../podklady/retezec-gemini.md))*
 
 ### Gemini
 
@@ -1730,7 +1730,7 @@ moje oprava.
 
 Mezi jednou věcí a druhou bývá krátká chvíle, kdy ruce nedrží nic. Co je v ní slyšet? co ma jit slyset v ruckach? porad ten stejnej problem. nechaputo. ruka nemluvi.
 
-*(nad tím owner vložil celou zprávu CODE-read; její obsah je v [retezec-gemini.md](../retezec-gemini.md))*
+*(nad tím owner vložil celou zprávu CODE-read; její obsah je v [retezec-gemini.md](../podklady/retezec-gemini.md))*
 
 ### Gemini
 

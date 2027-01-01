@@ -1,6 +1,6 @@
 # Gemini: podtext hrnku, stavy mysli, věta 4 × myšlenka, Zrcadlo a Lucerna (doslova)
 
-**Zdroj:** sdílená konverzace ownera s Gemini https://share.gemini.google/Pum2K2L0zbxH, výměny 97–124 (starší jsou v dřívějších souborech); text stránky v prohlížeči appky · **Datum:** 2026-12-08 · **Využito:** `docs/eval/2026-11-26-v4-sfery/zrcadlo-lucerna.md`, kostra H100–H106.
+**Zdroj:** sdílená konverzace ownera s Gemini https://share.gemini.google/Pum2K2L0zbxH, výměny 97–124 (starší jsou v dřívějších souborech); text stránky v prohlížeči appky · **Datum:** 2026-12-08 · **Využito:** `docs/eval/2026-11-26-v4-sfery/podklady/zrcadlo-lucerna.md`, kostra H100–H106.
 **Jak číst:** u každé výměny je zvlášť, co psal owner a co Gemini. Gemini ke konci ztratil nit (owner: *„na konci byl hodně zmatený“*); jeho texty a tabulky nejsou rozhodnutí.
 
 ---

@@ -1,6 +1,6 @@
 # Kontrola systému: co mě brzdí, co má obsahovat jádro, co změnit (CODE-read, Runar-read, 2026-12-19)
 
-**Stav labu:** otevřeno — řešení v oddílu 7 čekají na ownera (otázky ve zprávě 2026-12-20). Vlastní jen tuhle kontrolu a návrh; pravidla, hooky a CLAUDE.md vlastní CODE-tune,
+**Stav labu:** uzavřeno 2027-01-01 — výsledek každé položky v oddílu 17; co čeká na ownera, je v `docs/stav/CODE-v4.md`. Vlastní jen tuhle kontrolu a návrh; pravidla, hooky a CLAUDE.md vlastní CODE-tune,
 jádro čtení (`kostra/pravidla-textu.json`, řádky pro čtení) vede session pro jednu runu (`kostra/KOSTRA.md` ř. 28).
 **Otázka:** co v systému brzdí práci session, co má obsahovat jádro čtení a jak toho docílit, co změnit.
 **Výsledek:** smoke 125/125; brzdí hlavně jedna session na měsíce (48 compactů), 55 kB vždy načteného textu, 6 % volání zastavených kontrolou a sdílený pracovní strom; jádro je úplné jen pro obraz a balík zdrojů jinde hlásí tichou zelenou; návrh změn v oddílu 5.
@@ -453,3 +453,46 @@ Rozhovor eBDEozfNPOU9, ověřeno v souborech:
 Oprava mé ukázky: *Kenaz points at the boot.* je zkratka z karty single. Skutečná zamítnutá věta (#180) zní *Kenaz keeps pointing at the boot, and no one has looked inside yet.*
 
 **Odpověď (H351, 2026-12-31):** V-181 — druhá věta bez jména runy; pět vět „Kenaz shows how…“ je z appky pryč. Řádek 1-9: „you“ v runě dne je v pořádku, mění se tedy karta single (`who is addressed`), ne vzorová věta; přesné znění čeká jako V-182. Pro botu bez jména už schválená věta je (#235, H260), do appky čeká jako V-183.
+
+## 17. Uzavření: každá otevřená položka všech auditů (2027-01-01, H364–H366)
+
+**Proč díry vznikaly (změřeno v přepisu této session od 24. 12.).** 886 příkazů četlo karty nebo pravidla, 733 z nich (83 %) s řádky uříznutými (`cut -c`, nejčastěji na 300 znaků);
+nástrojem, který čte celé, jen 69. Řádky karet mají až 700 znaků, takže se ztrácela druhá polovina pravidla, a tu session domyslela. Lab jádra §21 totéž našel 19. 12. a rozhodl
+to nehlídat při čtení, ale až na výstupu; výstup to nechytil. Druhá příčina: v kartách stálo 97 návrhů (🔶) mezi platnými řádky, v jedné složce s rozcestníkem 220 souborů rozborů a testů.
+
+| audit | položka | výsledek |
+|---|---|---|
+| tento, §4 a §12 | nejmenší úplná sada pro čtení, krátký list | řádek „Needed to write“ má teď každá karta vrstvy; list čeká na V-171 |
+| tento, §7–8 | jméno lane, mapa vlastníků, soubor stavu, hook bez zastavení | hotovo (4771969, `lane_mapa.json`, `docs/stav/`) |
+| tento, §7–8 | kratší CLAUDE.md | hotovo (80579f3) |
+| tento, §10.2 | 21 pádů kontroly na 10 s | hotovo 17. a 28. 12. |
+| tento, §10.2 | rozpory (a)–(e), osm vět jádra (R-48) | nahradilo je šest vět z `naprava.md`; rozhoduje se v T-60, zvlášť se neptáme |
+| tento, §11 | dávka 3 pro Gemini (vrstvy, výklady, obrazovky) | zrušena: karty vrstev prošly celé teď; nová dávka až z čistých karet |
+| tento, §13–14, §16 | obraz před čtením, zákazy, 4J8, „you“, bota | u ownera: V-176 až V-180, V-182, V-183 |
+| tento, §15 | 1-3, 1-14 | hotovo (298548a, 7f6fec1) |
+| tento, §15 | 1-5 T06, 2-1 dvojí pravidla obrazu, 2-8 | otevřené, drobné: T06 a 2-8 CODE-tune (T-58), 2-1 CODE-v4 při práci na obrazech |
+| tento, §15 | 2-6 zkušební sada pro kontrolu obrazu | otevřené, CODE-v4, po V-177 |
+| `naprava.md` | krok 1, týden s méně textem | změřeno: přidaný text 15 800 → 3 400 znaků na ownerovu zprávu. Vracení zpráv 0, protože bylo vypnuté; vady se našly dál zhruba stejně často. Zhuštění přibylo (24 → 51 na 100 zpráv) |
+| `naprava.md` | krok 2, šest vět | u ownera (T-60) |
+| `naprava.md` | krok 3, nová konverzace napíše jedno čtení | otevřené, až platí rozklad pod obrazem (V-171, V-176) |
+| `2026-12-24-inventura-v4` | 20 rozporů, 35 řádků bez jeho slov | uzavřeno, každý rozpor má výsledek v tom labu |
+| `2026-12-19-jadro-cteni` | deset rozporů, otevřené otázky | uzavřeno; co platí, je v kartách, co čeká, pod čísly V- |
+| `2026-12-17-hranice-pravidel` | test útěchy · Prázdná runa · Isa 8.2 | test patří do zkušební sady (2-6) · Prázdná runa později (H336) · Isa až po Kenazu |
+| 87 labů zavřených hromadně 16. 12. (c938f54) | ověření, že nic platného nezapadlo | **neprošly se celé.** Strojem: na 79 ukazuje karta, heslo, kód nebo záznam rozhodnutí; zbylých 8 přečteno: všech 8 je o promptu v2, pět nemá zapsaný výsledek, tři ano (dvě srovnání modelů, jedno ověření mostu). Odkaz nedokazuje, že se přepsalo všechno. Pro V4 to nic neblokuje: platí jen karty |
+| `2026-10-05-bez-duplicit`, `2026-12-15-kostra-runara`, `2026-12-24-proc-to-brzdi` | — | uzavřené už dřív |
+
+**Co se při zavírání opravilo v kartách:** Lucerna 2 a chybějící Lucerna 1 · runa dne měla v kartě tři definice téže věci, teď jednu (čeká na V-186) · zdroj runy dne už není sféra ·
+✦ dvě znění téhož · čtení „bez sféry“, které rozhraní nezná · ukládání Zrcadla a Lucerny rozhodnuté v rozhraní a v kartě otevřené · nápad N8 a N30 dvakrát pod stejným číslem ·
+druhy otázek Lucerny 2 proti T27 · v Mapě sedm překonaných rozborů vedených jako platné.
+
+**Co to hlídá teď:** `scripts/utils/vrstvy_v4.js` (stránka všech vrstev, každá buňka doslovná citace řádku, který ji vlastní) · `scripts/verify_kostra_v4.js` (návrh nesmí stát mezi platnými,
+strop platné části, číslo nápadu jen jednou, uzavřené nezůstává mezi otevřenými) · `uz_vime.js` tiskne stránku vrstev celou před každým návrhem.
+**Hranice:** stroj nepozná, že krátké slovo na stránce citaci špatně shrnuje, ani rozpor dvou řádků napsaný jinými slovy. Zkouška na čistém čtenáři je v oddílu 18.
+
+## 18. Zkouška stránky vrstev na čistém čtenáři (2027-01-01)
+Podagent, který o projektu nic nevěděl a směl číst jen `kostra/vrstvy-v4.md`, dostal 12 otázek (ptá se Lucerna 2 na další krok? smí ✦ nést otázku? smí Zrcadlo oslovit čtenáře?
+hodí se ranní text, který runu vysvětlí a poradí?…). **Správně 12 z 12**, u každé poznal i to, co platí, co je návrh a co nikdo nerozhodl.
+**Našel a je opravené:** osm krátkých slov říkalo víc než citace · chybělo, co platí všude (nic neradit, nic netvrdit, jméno runy) · nebylo vysvětlené „waits for“.
+**Našel a je to skutečná díra v kartách:** řádek `who is addressed` říká, že „you“ stojí *jen* ve větách 1 a 3 a v otázce Lucerny, kdežto návrh pro výklady ho s vybranou oblastí
+dovoluje (přidáno k V-182) · žádný řádek neurčuje délku vět 2–4.
+**Hranice:** jeden čtenář, jedna rodina modelu, otázky jsem psal já. Zkouška říká, že stránka jde správně přečíst, ne že session podle ní bude psát dobře.

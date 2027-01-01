@@ -3,7 +3,7 @@
 ❌ **Archiv od 2026-12-06 — neplatí, nebrat odsud.** Katalog situací: `docs/eval/2026-11-26-v4-sfery/knihovna/lidske-situace.md`.
 
 **Vlastní jen:** rozbor principu, který owner našel ve větě Wunja, návrh předpokladu pro 25 run a první zkoušku na pěti z nich. Větu samu
-rozebírá [runa-dne.md](../../eval/2026-11-26-v4-sfery/runa-dne.md) oddíl 10.
+rozebírá [runa-dne.md](../../eval/2026-11-26-v4-sfery/podklady/runa-dne.md) oddíl 10.
 
 > ❌ **Jako součást systému zrušeno 2026-12-06** (owner: *„za mě je to špatně“*, H81). Pole `predpoklad`, jeho cesta runou dne, větou 3 a ✦ (oddíly 5–8) ani
 > „další krok“ neplatí. **Proč (lab):** owner přinesl rozšíření — co dnešní lidé prožívají. Lab z něj udělal povinné pole, protáhl jednu myšlenku celým

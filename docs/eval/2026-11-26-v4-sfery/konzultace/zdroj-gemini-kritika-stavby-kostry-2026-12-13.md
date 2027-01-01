@@ -1,8 +1,8 @@
 # Gemini — kritika návrhu stavby kostry V4 (2026-12-13), doslova
 
 **Zdroj:** owner vložil do chatu CODE-tune 2026-12-13 večer jen se slovy *„od gemini.“* Gemini dostal návrh
-[../kostra-stavba-navrh.md](../kostra-stavba-navrh.md) (`[cite: 2]`) a kostru (`[cite: 1]`). Je to tvrzení jiného modelu, ne rozhodnutí ownera.
-**Zpracováno:** [../kostra-stavba-navrh.md](../kostra-stavba-navrh.md) oddíl 10 (první odpověď) a oddíl 11 (druhá odpověď, na verzi 2;
+[../kostra-stavba-navrh.md](../podklady/kostra-stavba-navrh.md) (`[cite: 2]`) a kostru (`[cite: 1]`). Je to tvrzení jiného modelu, ne rozhodnutí ownera.
+**Zpracováno:** [../kostra-stavba-navrh.md](../podklady/kostra-stavba-navrh.md) oddíl 10 (první odpověď) a oddíl 11 (druhá odpověď, na verzi 2;
 owner ji vložil bez vlastních slov, `[cite: 3]` = verze 2 návrhu).
 
 ---

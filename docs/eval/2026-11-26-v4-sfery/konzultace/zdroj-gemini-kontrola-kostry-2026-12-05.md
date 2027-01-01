@@ -1,7 +1,7 @@
 # Gemini — kontrola kostra-v4.md po zápisu kruhu (2026-12-05), doslova
 
 **Vlastní jen:** text, který owner vložil 2026-12-05 se slovy *„od gemini“*: Gemini prošel kostra-v4.md ve stavu po commitu 22b68f3
-(kruh, H66–H70). **Zdroj:** zpráva ownera v session 1eb06694. **Datum:** 2026-12-05. **Využito:** [../kruh-rozbor.md](../kruh-rozbor.md)
+(kruh, H66–H70). **Zdroj:** zpráva ownera v session 1eb06694. **Datum:** 2026-12-05. **Využito:** [../kruh-rozbor.md](../podklady/kruh-rozbor.md)
 oddíl 11 (ověření každého bodu). Owner ve stejné zprávě: Gemini *„nemá nejvíc aktuální informace“*.
 
 ---

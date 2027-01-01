@@ -20,7 +20,7 @@ cílem, jaký je stín, prostě všechno do posledního detailu. hledej na inter
 | Naše jméno v appce | *Kenaz (Kyndill)* = pochodeň; klíče: torch, inner light, creativity, knowledge, fire (`v2/runar-runes.js`) | data appky |
 
 Pozn. (§23): stínová stránka „vřed / horečka“ je doložená jen v historii; do kánonu ji pustí jen owner. V inventuře V4 je zapsaná jako
-„návrh Gemini, neověřeno“ (`docs/eval/2026-11-26-v4-sfery/inventura-aspekty-sfery.md` ř. 64).
+„návrh Gemini, neověřeno“ (`docs/eval/2026-11-26-v4-sfery/podklady/inventura-aspekty-sfery.md` ř. 64).
 
 ## 2. Jádro jednou větou (mechanismus se slovesem)
 **Malé světlo dá obrys tomu, co bylo ve tmě, a co jednou vidíš, už nevidíš jinak; světlo žije, jen dokud ho živíš, a z toho, co dostalo

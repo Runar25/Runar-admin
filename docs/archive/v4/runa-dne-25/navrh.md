@@ -2,7 +2,7 @@
 **Výsledek:** Ano jako návrh: 25 vět EN (14–16 slov) a IS, IS prošla Greynirem bez nálezu a každá vazba má v korpusu výskyt; sféry 20 run navrhl lab, ani zbylých 5 owner neschválil (jen směr).
 
 > ⚠️ **2026-12-06: psáno podle pravidla „obraz i význam v jedné větě“, které už neplatí** — runa dne není obraz, ale věta jako myšlenka ✦ z napětí sféry
-> (RUNAR_DECISIONS.md 2026-12-06 (8)). Návrh je jen podklad; nové věty: `docs/eval/2026-11-26-v4-sfery/runa-dne.md` oddíl 11.
+> (RUNAR_DECISIONS.md 2026-12-06 (8)). Návrh je jen podklad; nové věty: `docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md` oddíl 11.
 
 Návrh věty runy dne pro všech 25 run, pro ownera k posouzení (nic z toho není v produkci ani v knihovně). Pravidla: kostra-v4.md oddíl 2
 (řádek runa dne, H7, H67), runa-dne.md, docs/postup-obraz.md oddíly 2 a 5, jádro 4J1–4J11. Zdroj významu = ownerův popis v RUNAR_POPISY_RUN.md

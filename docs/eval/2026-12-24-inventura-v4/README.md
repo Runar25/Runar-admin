@@ -1,6 +1,6 @@
 # Inventura V4: co z toho, co se tváří jako platné, je opravdu tvoje
 
-**Stav labu:** otevřeno — čeká na ownera (projít po částech).
+**Stav labu:** uzavřeno 2027-01-01 — výsledek každého rozporu v oddílu „Uzavření“ na konci; řádky bez ownerových slov jsou od 93e8993 návrhy (🔶).
 
 **Vzniklo:** 2026-12-24 na ownerův pokyn *„hloubkova kontola! inventura. logicky krok po kroku zjistit co je vubec platne“*. Žádné pravidlo se při tom neměnilo.
 
@@ -536,3 +536,22 @@ Tohle můžeme brát jako základ.
 228. Kontrola stránek runy se závěrem, že Kenaz má mít tři, se vede jako platná (znění zatím ne).
 229. Kostra je rozcestník a karty pojmů a návrh, proč to tak je, se vede jako hotový.
 230. Jeho slova se uchovávají doslova i s druhem a ověřením jako původ pravidel.
+
+## Uzavření (2027-01-01, H364)
+Porovnáno s dnešními kartami, čísla odpovídají rozporům nahoře.
+
+| č. | výsledek |
+|---|---|
+| 1 | střed výkladu je návrh (🔶), zkouší se po krocích |
+| 2 | opraveno: vzorové heslo je Kenaz |
+| 3 | vyřešeno H355, H361: nic se nevybírá za člověka, dotčená sféra má jen tichou značku |
+| 4 | opraveno: u Geba může být druhou stranou i práce nebo věc (H239); řádek je návrh |
+| 5, 7 | vyřešeno H288: obecná situace patří Zrcadlu, konkrétní Lucerně 1 |
+| 6 | opraveno: všech devět napětí je schválených |
+| 8 | výklady až po jednom čtení; řádek je návrh |
+| 9, 10 | runa dne je jedna otázka z podstaty runy; definice, délka a počet čekají na V-186 |
+| 11 | emoce je jediný vstup u čtení jedné runy; oblast u výkladů je zvláštní řádek. Jestli emoce vůbec bude, rozhodne test po 25 runách |
+| 12 | vyřešeno: uvítací texty smějí v první osobě (karta `kostra/runar.md`); starou poznámku v T06 opraví CODE-tune |
+| 13–19 | opraveno v Mapě: souhrn Gemini, řetěz s 68 sférami, rozbory Kenazu, zkušební nasazení, plán testů a lab výkladů jsou podklad, ne platné |
+| 20 | opraveno: platí postup a schválené oddíly hesel, vzor je Kenaz |
+| 21–60 | řádky bez ownerových slov nebo z otázky jsou návrhy (93e8993) |

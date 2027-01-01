@@ -1,7 +1,7 @@
 # Runa dne V4 — oddíly 2–9 do 2026-12-06 (archiv)
 
 ❌ **Neplatí.** Stály na pravidle „obraz i význam v jedné větě“ (zrušeno D 2026-12-06 (8)) a jen na doménách Land a Craft (od 2026-12-02 je jich pět). Platí
-`docs/eval/2026-11-26-v4-sfery/runa-dne.md`.
+`docs/eval/2026-11-26-v4-sfery/podklady/runa-dne.md`.
 
 ## 2. Craft předefinovaný (Gemini, po PDF)
 V PDF byl Craft „ocel, beton, ložisko, akustika“. Teď: **kovářská výheň, dřevo, vlna, nůž, loď, provaz** — tradiční materiál a práce rukou.

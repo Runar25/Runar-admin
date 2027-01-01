@@ -1,7 +1,7 @@
 # Gemini — odpověď na v2-v4-rozbor.md (2026-11-28), doslova
 
 **Vlastní jen:** doslovný text, který owner přinesl 2026-11-28 (*„od gemini“*). Neupravováno. Rozbor: [odpoved-4-rozbor.md](odpoved-4-rozbor.md).
-Na co Gemini odpovídá: [../v2-v4-rozbor.md](../v2-v4-rozbor.md) (commit 8cf1b24).
+Na co Gemini odpovídá: [../v2-v4-rozbor.md](../podklady/v2-v4-rozbor.md) (commit 8cf1b24).
 
 ---
 

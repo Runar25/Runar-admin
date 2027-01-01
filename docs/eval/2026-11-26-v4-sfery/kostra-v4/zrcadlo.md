@@ -3,28 +3,33 @@
 **State:** STABLE — the direction and the form hold; nothing is in the app.
 **What it is:** after the reading the stones fall into the water (H337) and the person sees **one general human situation** (H122), its own for every reading and drawn from it (H257): the deeper thought of the reading (H210). 🔶
 **Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, in place of ✦: it is the thought of the reading turned into a human situation ([Who gets what](../kostra-v4.md), H188).
+**Needed to write — mirror:** content · no scene · what it adds · no area · shape — while any of them is not approved, no Mirror is written. 🔶
 
 ## Valid in V4
 | what | rule and why | state |
 |---|---|---|
 | content | the action of the image translated into what happens to people, with an empty place where everyone puts in their own theme (H122) | ✅ |
-| two sides | **first a point of support**, that is, what the force serves or what it holds, then where it chafes. It is neither comfort nor praise (H128) | 🔶 proposal |
 | no scene | **what happens to people in general, never a small story**: no cast (*two people*, *somebody new at the table*), no stage. A concrete situation belongs to the Lantern, otherwise the Mirror takes its stage (H219, H122). Two Mirrors told as a scene were rejected (#225, #226, H244) | ✅ |
-| what it adds | **not a translation of the reading** (H243), and not a new subject either: **the same movement as in the reading, no step left out, and one quiet cost inside what works** (*it works, and the quieter things become harder to say*). Both sides stay standing; it does not close on a loss and does not judge. Model: the pencil Mirror #220 (H244). Its essence is copied, **not its turns of phrase**: four texts with *Sometimes… Sometimes…* side by side read as one template. **A new version starts from the last one that worked and changes one thing** ([core lab](../../2026-12-19-jadro-cteni/README.md) §36) | 🔶 proposal · direction |
 | no area | **it does not name an area of life**; the stage is chosen only in Lantern 1 (H122; changes H101, H107 and H118: it used to be chosen here and the number depended on the tier) | ✅ |
+| its own Mirror | **Every reading has its own Mirror, drawn from that reading** (H257) | ✅ |
+| in spreads | the Mirror of a spread will be tried both generated and written in advance for the central rune (H134, card [vyklady.md](vyklady.md)) | ✅ direction |
+
+## Proposals — not valid
+| what | proposed rule | state |
+|---|---|---|
+| two sides | **first a point of support**, that is, what the force serves or what it holds, then where it chafes. It is neither comfort nor praise (H128) | 🔶 proposal |
+| what it adds | **not a translation of the reading** (H243), and not a new subject either: **the same movement as in the reading, no step left out, and one quiet cost inside what works** (*it works, and the quieter things become harder to say*). Both sides stay standing; it does not close on a loss and does not judge. Model: the pencil Mirror #220 (H244). Its essence is copied, **not its turns of phrase**: four texts with *Sometimes… Sometimes…* side by side read as one template. **A new version starts from the last one that worked and changes one thing** ([core lab](../../2026-12-19-jadro-cteni/README.md) §36) | 🔶 proposal · direction |
 | shape | without the image, without advice and without a claim about what the person does; **statements, never a question** (the one question of a reading is sentence 4, H210); longer than the thought: **about three movements of the thought, measured by intonation, not by a count of sentences** (`pravidla-textu.json` T28, H217; the kettle Mirror is three sentences, H211); it does not exhaust everything and lays the ground for the Lantern (H122, H167) | 🔶 proposal |
 | who writes | **from the text of the reading** (direction, H241): the model gets the reading and one well-put question, the way Ask works, not the tension alone. A first trial ([core lab](../../2026-12-19-jadro-cteni/README.md) §34, not on the app's model): made from the reading it belongs to that reading, written from the tension it could stand behind any text. Until the app's model is tried, Mirrors are written beforehand (H122) and **from the reading**. A new one comes from the definition and the reading (when tuning, also from that sentence and what stands in its way); finished ones serve the app and the check (H254) | 🔶 proposal · direction |
 | voice in the trials | the first trial left out Rúnar's character from the app, so the voice was missing; with it the texts speak plainly, but the question *the way he would say it across a table* turned them into scenes, which a Mirror may not be ([core lab](../../2026-12-19-jadro-cteni/README.md) §35, §36; still not the app's model) | 🔶 proposal · direction |
 | openings | **the Mirrors of one rune must not open the same way**, and none opens with an abstract *… a thing* (*Putting up with a thing*, *Caring about a thing*): it sounds alike and not like Rúnar (H238). Start from something concrete that people do or know; read the first sentences of the whole set side by side before the owner sees them | 🔶 proposal · way of writing |
-| its own Mirror | **Every reading has its own Mirror, drawn from that reading** (H257) | ✅ |
 | human situation | its place is the Mirror (H101); catalogue [`../knihovna/lidske-situace.md`](../knihovna/lidske-situace.md) | 🔶 proposal |
-| in spreads | the Mirror of a spread will be tried both generated and written in advance for the central rune (H134, card [vyklady.md](vyklady.md)) | ✅ direction |
 | on screen | how it looks and follows: [the V4 interface card](../../../../kostra/rozhrani-v4.md), step 4; the Mirror is the water surface, the text rises under the golden line; the back of the stone is in reserve (H337). The name a person reads is **The Reflection** everywhere; “Mirror” stays our working name for the step (H345) | 🔶 not in the app |
 
 ## Gaps and open
 | # | open | from |
 |---|---|---|
-| 60 | **trials of the Mirror and the Lantern exist only for Kenaz** (`docs/runy/kenaz.zkouseno.md`, Mirror and Lantern; approved texts in the entry section 8.4); none for other runes, nor for the Icelandic of the new chain | [`../retezec-gemini.md`](../retezec-gemini.md) section 13 |
+| 60 | **trials of the Mirror and the Lantern exist only for Kenaz** (`docs/runy/kenaz.zkouseno.md`, Mirror and Lantern; approved texts in the entry section 8.4); none for other runes, nor for the Icelandic of the new chain | [`../retezec-gemini.md`](../podklady/retezec-gemini.md) section 13 |
 | — | **words for the water surface:** whether and how the Mirror can be made interesting in words too, now that it is the water; today it is written without the image and in statements only | H339, the owner’s open question |
 
 ### Waiting ideas
@@ -36,4 +41,4 @@
 | N23 | **seven forms of mirroring**, among them *confirming a process already under way* and *a question put the wrong way*, so that a rune's Mirrors do not all end on a problem | Gemini ([summary lab](../../2026-12-17-gemini-v4-souhrn/README.md) §1) | sorted 2026-12-23 (same lab, §32): the two forms named here are missing; for a second Mirror of the same tension, not for the first wave |
 
 ## Sources
-[`../retezec-gemini.md`](../retezec-gemini.md) (the whole chain, errors, a sample) · [`../zrcadlo-lucerna.md`](../zrcadlo-lucerna.md) (📦 older step) · [`../zrcadleni-psychologie.md`](../zrcadleni-psychologie.md) (📦 research)
+[`../retezec-gemini.md`](../podklady/retezec-gemini.md) (the whole chain, errors, a sample) · [`../zrcadlo-lucerna.md`](../podklady/zrcadlo-lucerna.md) (📦 older step) · [`../zrcadleni-psychologie.md`](../podklady/zrcadleni-psychologie.md) (📦 research)

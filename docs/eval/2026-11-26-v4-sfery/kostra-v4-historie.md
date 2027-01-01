@@ -55,9 +55,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     člověka („I'm feeling down“) stojí pro model jiný text, který nejde doslova převzít. Možná i humor (dřív zkoušen v labu v3: *„to by šlo“*,
     jen občas, ne u těžkých run, ne na účet čtenáře). 🔶 návrh, zkusí se.
 22. **Emoce na obou místech** (před tahem i po čtení); kde zůstane a jestli vůbec, rozhodnou testy. Pojmenovat pocit má smysl spíš jako
-    symbolickou otázku; emoce ve čtení jako **čočka** ([emoce-ve-cteni-resers.md](emoce-ve-cteni-resers.md)).
+    symbolickou otázku; emoce ve čtení jako **čočka** ([emoce-ve-cteni-resers.md](podklady/emoce-ve-cteni-resers.md)).
 
-**Směr ownera 2026-11-28** (k [v2-v4-rozbor.md](v2-v4-rozbor.md)):
+**Směr ownera 2026-11-28** (k [v2-v4-rozbor.md](podklady/v2-v4-rozbor.md)):
 23. **Píšeme jen obraz, ne všechny čtyři věty.** Obraz se taky mění (model ho upravuje). Pro ostatní věty se hledají **vstupy**, které modelu
     řeknou, aby vyšel žádaný směr, závěr nebo otázka — podobně jako ve v2. V2 v tom pomůže (zapsané testy vstupů a výstupů), ale neopisuje se.
 24. **Obrazy v2 mohou zůstat, pokud jsou dobré** — potřebujeme mechanismus, jak oddělit výborné, dobré a nedostačující. Napřed pár prvních
@@ -69,7 +69,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     řádky „Second person, consistent“ (jen lab; produkce v2 beze změny).
 28. **Celý pevný obraz ne** — byl by pořád stejný. Cíl: **víc se mají měnit věty 2–3**; možná proměnou přes životní situace nebo příklady ze
     života, ke kterým si člověk vztáhne vlastní zkušenost. **Jeden obraz o jedné větě může mít víc pokračování (rozuzlení)**, a pak nezevšední.
-    Hledat i jiná řešení; *„je to psychologie, takže hledáme cesty, kdekoliv jsou“*. Návrhy: [pokracovani-obrazu.md](pokracovani-obrazu.md).
+    Hledat i jiná řešení; *„je to psychologie, takže hledáme cesty, kdekoliv jsou“*. Návrhy: [pokracovani-obrazu.md](podklady/pokracovani-obrazu.md).
 29. **Úhel otevření:** zkusit bez něj (*„ok“*).
 30. **Definiční věta** (věta 2) *„určitě stojí za hlubší prozkoumání“*: jaké jsou cesty → varianty otestovat a zjistit, co je lepší. V4 je ve stavu
     tvorby — klademe si otázky a hledáme odpovědi i alternativní odpovědi.
@@ -80,8 +80,8 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     produkce“*.
 34. Návrhy pro věty 1–4 (rozbor oddíl 3) a emoci jako tón (oddíl 4): *„zasloužilo by si otestovat“* · *„ok“*.
 35. **První testy tady, bez API:** *„z testování máš vědět, jak máme psát, aby to sol řekl správně. Takže první testy určitě tady bez volání
-    API.“* Ověření na solu až nad vítězi ([plan-testu.md](plan-testu.md), krok V).
-36. **T0 se spouští** (*„ano“*, 2026-11-28). Výsledky: [t0/README.md](t0/README.md).
+    API.“* Ověření na solu až nad vítězi ([plan-testu.md](podklady/plan-testu.md), krok V).
+36. **T0 se spouští** (*„ano“*, 2026-11-28). Výsledky: [t0/README.md](podklady/testy/t0/README.md).
 37. **T8 porovná tři podoby názvu sféry ve výběru** — jen směr · směr + podtitul napětí · obrazný název (*„ok“*); titulek obrazu až u obrazu.
 38. **Roční období teď stranou** (*„dáme teď roční období stranou“*, 2026-11-28): knihovna V4 obrazy podle období nefiltruje.
 39. **Známky u zdroje:** každý vstup má známku přímo v datech, ne jen v chatu — *„silné, méně silné, slabé, klidně víc rozlišení … mít to
@@ -99,7 +99,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
     jinde · **B3** napětí runy (víc znění zdroje) · **B4 jen „přes míru“** · **B5 jen „po“** · **B6** dvě rozuzlení (se soudcem pravdivosti);
     konec víc znění bez společného slova; u těžké runy změřit těžké znění ve větě 3 (v T3). „You“ jako pozorovatel až po T3 (8a bod 24).
 44. **Věta 2 = D1** (*„1. ano“*, 2026-12-01, k T3): definice runy jako ve v2 (řádek ESSENCE, sloveso z losu korpusu); **D3 vyřazeno**;
-    D2 až se schválenými sférami ([t3/README.md](t3/README.md)).
+    D2 až se schválenými sférami ([t3/README.md](podklady/testy/t3/README.md)).
 45. **Raidho stezka kolem lávy: B6 nelosovat** (*„2. ano“*, 2026-12-01); fakt o lávě se do zadání nedopisuje (slovo ze zadání se vrací).
 46. **Dál T4, „you“ jako pozorovatel až po něm** (*„3. ano, pusť T4“*, 2026-12-01).
 47. **Emoce před tahem = jen sada tvarů konce, řádek tónu pryč** (*„5. tón vynechej, emoci jako tvar konců“*, 2026-12-02; T4: tón 0 účinku).
@@ -750,6 +750,9 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 361. **Otázka runy dne vychází z podstaty runy; dvě okna (čtení a Kolekce), všechny sféry a tichá značka: ano** (2027-01-01, k bodům 56 a 57): *„56. to zni rozumne.“* · *„57.ano“* · Jak tomu rozumíme: platí obsah, který četl česky; přesné anglické znění řádků ještě neviděl.
 362. **Chce vidět návrh pohledů, jak teď vypadá, a jestli je v něm všechno, co se probralo; „máme to“ není odpověď. U definice runy dne chce vidět výstup** (2027-01-01, k bodu 59, a Gemini https://share.gemini.google/Xih5o8KYbcW1): *„59. ok, dej mi ten navrh jak to ted vypada. jestli je tam vsechno co jsme ted brobrali. to ze reknes mame to mi spis rika ze jsi to necetl takze jakakoliv infomace co byla ted zminena tam byt nemusi. nemusi to ani zapdat do szstemu.“* · *„pro 186. ja nevim co bude vystup takove definice.“* · Jak tomu rozumíme: měl pravdu, v osmi otázkách čtyři věci z rozhovoru chyběly (lab `runa-dne.md` oddíl 13).
 363. **Otázka runy v Kolekci: zjistit, jak zapadá do celého systému; Rúnar se ptá na hodně místech a nemá toho být příliš** (2027-01-01, v session CODE-web): *„otazka v koleci. musime zjitit jak ta otazka zapada to celeho syustemu. prijde mi ze rikame otazku na hodne mistech a nechci aby toho bylo prilis.“* · Jak tomu rozumíme: nejde jen o Kolekci, ale o celou cestu člověka; každá otázka musí mít svůj důvod.
+364. **Napřed zavřít díry, pak jít dál: čistá V4 připravená na práci; audity uzavřít, dlouhé soubory napravit, klidně větší úklid** (2027-01-01): *„mas ve svych navrzich diru a vubec nevim co jsi schopny navrhnout spravne a co ne. chci napred zavrit diry.“* · *„soubory jsou moc dlouhe to chapu, tak najdi napravu.. delei jsme audity, nejsou uzavrene.“* · *„dokud nebudes mit v systemu porad nema cenu jit dal. V4 je co chceme mit nastavene. klidne muzme udelat vetsi uklid tak aby se nam soubory co nejsou potreba do systemu nepletly. ale rad bych videl cistou V4 pripravenou na dalsi praci.“* · Jak tomu rozumíme: než přijde další obsah, musí být na jednom místě vidět, co každá vrstva je, a co neplatí, nesmí stát mezi platným. K pravidlu o otázkách (V-190) řekl jen, že zní dobře a má dobrý směr; to není ano.
+365. **Lucerna 2 je všímavost a Lucerna 1 v přehledu chyběla; po měsících práce neví, jaká je definice základních věcí, a je to kruh** (2027-01-01, rozhovor s Gemini https://share.gemini.google/23PU8Rb7xzpx): *„lucerna 2 je mindfulness takze jak rikas!. ma ji zase nekde spatne zapsanou nebo cte z mista ze ktereho by nemel. lucerna 1 chybi mas pravdu.“* · *„napred identifikovat diru, najit pricinu, najit reseni. jde to jeste lepe?“* · *„nevim jaka je definice zakaldnich veci po mesicich prace je az moc zasadni a je to kruh v kterem se porad tocime.“* · Jak tomu rozumíme: u každé vrstvy musí jít hned ukázat jedna definice s místem, odkud je.
+366. **Uříznutý text se nesmí brát v potaz a díra, ze které vznikl, musí být napravená; neví, kolik děr zůstalo neuzavřených** (2027-01-01, tentýž rozhovor s Gemini): *„to kde se cast urizne musi byt napraveno. zaprve by to nemel ani brat v potaz jelikoz to neni cele a ukazuje to na jasnoou diru ktera musi byt vyresena.“* · *„takze mame audit. ktery nei vyreseny.“* · Jak tomu rozumíme: z neúplného výpisu se nic netvrdí ani nenavrhuje; buď se text přečte celý, nebo se řekne, že přečtený není.
 ## 3. Pravidla pro všechny texty (platí pro všechno ve V4; do 2026-12-27 „Jádro“)
 | id | zásada |
 |---|---|
@@ -760,7 +763,7 @@ podívá; osobní rovina přichází až v Asku. Rúnar jako postava zůstává.
 | 4J5 | těžká runa nikdy útěchu (Hagalaz, Nauthiz, Isa, Thurisaz, Perth, Tiwaz) |
 | 4J6 | Rúnarův hlas: věcný, klidný, bez klišé |
 | 4J7 | islandština se píše islandsky od začátku a ověřuje nástroji (GreynirCorrect, korpus vazeb); nikdy překlad z angličtiny |
-| 4J8 | runa se nevysvětluje slovníkem; člověk se v obrazu pozná sám — ⚠️ 2026-11-28: jde proti tomu, co owner u v2 potvrdil (definiční věta), a zákaz definice v září 2026 vzal čtením význam (17 %); rozhodne test T3 ([plan-testu.md](plan-testu.md)) |
+| 4J8 | runa se nevysvětluje slovníkem; člověk se v obrazu pozná sám — ⚠️ 2026-11-28: jde proti tomu, co owner u v2 potvrdil (definiční věta), a zákaz definice v září 2026 vzal čtením význam (17 %); rozhodne test T3 ([plan-testu.md](podklady/plan-testu.md)) |
 | 4J9 | žádný terapeutický slovník (trauma, healing, inner child, mindset, blocks, toxic) |
 | 4J10 | nikdy všechno naráz: co člověk neotevřel, zůstává vidět jako možnost |
 
@@ -780,7 +783,7 @@ emoce (volitelná) → tah runy → volba sféry (nebo „Let the rune choose“
 - **Stav:** žádná runa nemá schválené sféry. Kenaz pracovně: Insight & Clarity · Craft & Shaping · Drive & Friction (Fever & Exposure ✅ pryč).
   Kenaz je **směrované světlo ve tmě** (pochodeň, jiskra, ohniště), které odhalí tvar — tím se liší od Sowilo (slunce, denní jas).
 - ⚠️ **2026-11-28:** záměna už není měřítko vady (DECISIONS 2026-11-28 (1)); výsledek níž platí jen jako údaj, ne jako „propadly“.
-- **Test záměny 2026-11-27** (4M1, věta o mechanice sféry, čtyři slepí soudci s ownerovými popisy; [test-zameny/](test-zameny/README.md)):
+- **Test záměny 2026-11-27** (4M1, věta o mechanice sféry, čtyři slepí soudci s ownerovými popisy; [test-zameny/](podklady/testy/test-zameny/README.md)):
   - propadly Wunjo Clean Joint (čte se jako Gebo nebo Ehwaz) a Nauthiz Bare Exposure (čte se jako Hagalaz),
   - slabé jsou Hard Friction, Slack String, Thin Ice a Sharp Air,
   - věty psané z ownerových popisů prošly všechny, ale z části díky shodě slov s popisem.
@@ -846,7 +849,7 @@ V záhlaví čtení, v obrazu ne; aktivní až v Asku 🔶. Věta pro nováčka:
 heard, may stay with you longer than you expect.“* (Ansuz). Druhý má „you“ — podle bodu 2.7 se píše ve třetí osobě.
 
 **Stav Kenaz:** žádná věta schválená. Návrhy Gemini jsou čistý obraz o 19–20 slovech (proti 2.7), tři ze čtyř jsou láva, jedna je střet lávy
-a ledu (spíš Hagalaz). Podrobně: [runa-dne.md](runa-dne.md).
+a ledu (spíš Hagalaz). Podrobně: [runa-dne.md](podklady/runa-dne.md).
 
 ## 6. Spready
 - **Norny:** odloženo, až bude single ✅. Zapsaný nápad (Gemini) 🔶: pozice Norny (Urður = co tě utvořilo · Verðandi = co se právě tká ·
@@ -887,12 +890,12 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 
 | # | otázka / návrh | odkud | stav |
 |---|---|---|---|
-| 1 | **Emoce, první test:** jen jako tón (skrytá věta tónu + tvar konce) + občasný humor, pár run, tři emoce z různých řad? | lab 2026-11-27 | owner *„vrátíme se k tomu“*; návrh rozpracovaný v [v2-v4-rozbor.md](v2-v4-rozbor.md) oddíl 4 |
+| 1 | **Emoce, první test:** jen jako tón (skrytá věta tónu + tvar konce) + občasný humor, pár run, tři emoce z různých řad? | lab 2026-11-27 | owner *„vrátíme se k tomu“*; návrh rozpracovaný v [v2-v4-rozbor.md](podklady/v2-v4-rozbor.md) oddíl 4 |
 | 2 | **„Lonely“** — patří mezi emoce? | lab 2026-11-27 | bez odpovědi |
 | 3 | **Devítka emocí** (4.4) schválit, nebo změnit? (= 4R4) | 2026-11-26 | počet je náčrt (2.15) |
 | 4 | **Třídění podkladů V4** do `docs/v4/` (kostra, postřehy, slovník, oblasti, zdroje, ven, testy, šablona) + postup příjmu podnětů zvenku | [konzultace/sfery-2026-11-27-rozbor.md](konzultace/sfery-2026-11-27-rozbor.md) oddíl 4 | ani schváleno, ani zamítnuto |
 | 5 | **Šablona** pro vstupy zvenku (GPT, Gemini) | owner 2026-11-27 *„pak z toho uděláme šablonu“* | čeká, až bude třídění (4) |
-| 6 | **Druhy pokračování věty 3** (B1–B8) — které pustit do prvního testu? Gemini: dvě rozuzlení (B6) napřed | [pokracovani-obrazu.md](pokracovani-obrazu.md) oddíl 2 | bez odpovědi |
+| 6 | **Druhy pokračování věty 3** (B1–B8) — které pustit do prvního testu? Gemini: dvě rozuzlení (B6) napřed | [pokracovani-obrazu.md](podklady/pokracovani-obrazu.md) oddíl 2 | bez odpovědi |
 | 7 | **Definiční věta D1–D7** (+ kombinace D2 + D7 od Gemini) — které cesty testovat? | pokracovani-obrazu.md oddíl 3; [konzultace/odpoved-5-rozbor.md](konzultace/odpoved-5-rozbor.md) | owner *„stojí za hlubší prozkoumání“* (2.30); výběr bez odpovědi |
 | 8 | **Obecná osoba** (*someone who…*) proti konkrétní postavě ve větě 3 | pokracovani-obrazu.md oddíl 4 bod 2 | bez odpovědi |
 | 10 | **Myšlenka ✦** — zůstává ve V4? | v2-v4-rozbor.md oddíl 2 | 2026-12-02 „tu vůbec neřešíme“; 2026-12-05 ano, to hlavní, co si člověk odnese (H66) |
@@ -904,16 +907,16 @@ nová otázka se sem zapíše hned, když ji lab položí. Stav 4R1–4R9 výš:
 | 16 | **Otázky k sebepoznání:** tři cesty k testu (2.16) — kdy na ně dojde | 2.16 | rozhodnuto testovat; pořadí neurčeno |
 | 19 | **Výborné obrazy** (A) pro 5 run — vybírá owner | [knihovna/prehled.md](knihovna/prehled.md) | owner *„těžko říct“* (2.40) — vrátí se po čtení T1/T2 |
 | 20 | **Kenaz zápalka při výpadku proudu** — patří do Current (zatím ne, 2.4)? (Hagalaz výpadek a Isa hodiny owner nechal, 2.40) | [konzultace/odpoved-8-rozbor.md](konzultace/odpoved-8-rozbor.md) oddíl 3 | bez odpovědi |
-| 25 | **Věta 2 = D1 (definice runy jako ve v2)?** D3 nebrat; D2 až se schválenými sférami | [t3/README.md](t3/README.md) | ✅ owner 2026-12-01 *„1. ano“* → 2.44 |
+| 25 | **Věta 2 = D1 (definice runy jako ve v2)?** D3 nebrat; D2 až se schválenými sférami | [t3/README.md](podklady/testy/t3/README.md) | ✅ owner 2026-12-01 *„1. ano“* → 2.44 |
 | 26 | **Raidho stezka kolem lávy: B6 (dvě rozuzlení) nelosovat?** Model si 3× vymyslel, že přes lávu se dojde dřív | t3/README.md, t2/README.md | ✅ owner 2026-12-01 *„2. ano“* → 2.45 |
 | 29 | **Hagalaz: je „co po tom zůstane“ kánon, nebo útěcha?** Sol utěšuje ~17 z 19 při každém tvaru konce (CODE-tune); soudce J5 v labu počítá „what survives“ jako útěchu — odpověď mění i soudce V4 | RUNAR_BACKLOG „Vady v2 z labu V4“, t1/README.md | owner 2026-12-02 *„to nevím. zjisti, jak to je!“* → zjištěno: ownerův popis (RUNAR_POPISY_RUN.md) má „co po tom zůstane“ jako **otevřenou otázku** a *„některé možná přežily … pevné kořeny“* (kánon); pravidlo ownera 2026-07-17: těžké runy *„konec bez měkké útěchy“*; 2026-12-01 *„otestujem bez útěchy“* → produkce v5.26 + v5.28 (DECISIONS 2026-12-01 (4), 2026-12-02 (3)); **produkčních čtení Hagalazu od té doby 0** → test ještě neběžel. **2026-12-03:** owner *„mě je jedno, jak to bude. Klidně vytvoř první obraz“* → obraz Hagalaz S2 bez slova o smyslu (2.55); otázka útěchy u čtení (sol) dál otevřená. Rozpor labu: soudce J5 počítá „what survives is the strong part“ jako útěchu — to je věta z popisu |
-| 27 | **Emoce před tahem = jen sada tvarů konce, bez řádku tónu?** (T4: řádek tónu 0 měřitelného účinku; řadu nese konec) — napřed obrácená páka | [t4/README.md](t4/README.md) | bez odpovědi |
+| 27 | **Emoce před tahem = jen sada tvarů konce, bez řádku tónu?** (T4: řádek tónu 0 měřitelného účinku; řadu nese konec) — napřed obrácená páka | [t4/README.md](podklady/testy/t4/README.md) | bez odpovědi |
 | 28 | **Slepé řazení T4 ownerem** — 24 čtení bez označení řady | t4/slepe-razeni.md | owner 2026-12-02 odpověděl k obrazům (2.49), řazení nedělal; list zůstává k dispozici |
-| 30 | **Konce: J jen J3 a J4; J1 a J2 přepsat? B6 (dva lidé) u Hagalazu nelosovat?** (T4b: „It might be met“ 5/5, „In a person's days“ 4/4; útěcha ve 2 ze 4 B6 u Hagalazu) | [t4b/README.md](t4b/README.md) | bez odpovědi |
+| 30 | **Konce: J jen J3 a J4; J1 a J2 přepsat? B6 (dva lidé) u Hagalazu nelosovat?** (T4b: „It might be met“ 5/5, „In a person's days“ 4/4; útěcha ve 2 ze 4 B6 u Hagalazu) | [t4b/README.md](podklady/testy/t4b/README.md) | bez odpovědi |
 | 31 | **Emoce: ke tvaru konce přidat větu směru po vzoru Gemini (tíží / napíná / otvírá / nejistota) a změřit tvrzení a radu proti T4b?** | [konzultace/zdroj-gemini-odpoved-14.md](konzultace/zdroj-gemini-odpoved-14.md) | bez odpovědi |
 | 32 | **Knihovna: návrh přepracování obrazů Raidho, Gebo, Hagalaz, Isa** (16 návrhů, 4 vyřadit) — schválit, nebo upravit? | [knihovna/navrh-prepracovani.md](knihovna/navrh-prepracovani.md) | ⛔ neplatí — obrácený postup (owner 2026-12-03); nahrazeno vrstvami a obrazy → 2.50, 2.54, 2.55 |
 | 24 | **„You“ jako pozorovatel ve scéně** (ne hodnocený čtenář) — zkusit jako variantu vedle třetí osoby? (2.27 „zkusíme bez you“) | odpoved-10-rozbor.md 1.6, 2.1 | owner 2026-12-01 *„3. ano, pusť T4“* → až po T4 (2.46) |
-| 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
+| 17 | **Volné čtení bez sféry:** co obsahuje? Návrh: obraz z celé runy (los přes všechny sféry), věta 2 nese celou runu; Blank totéž | [plan-testu.md](podklady/plan-testu.md) T7 | owner 2026-11-28 *„napiš mi ho sem“* — návrh vysvětlen ve zprávě, čeká na odpověď |
 
 ## 9. Názory labu V4 (Claude) a co je potřeba pro úpravu — ke konzultaci s Gemini
 
@@ -947,7 +950,7 @@ kalibrovaného soudce tvrzení (4M2) a slova se známým účinkem (4M1 od 2026-
 
 ## 11. Čtení V4 a model (lab, 2026-11-27)
 > **2026-11-28:** owner (bod 2.23) — píšeme jen obraz, ostatní věty vznikají ze vstupů. Tabulka níž (pevné věty 2 a 4 podle Gemini) tím
-> neplatí jako cíl; srovnání po větách a vrstvách zadání s návrhy: [v2-v4-rozbor.md](v2-v4-rozbor.md) oddíly 2–4.
+> neplatí jako cíl; srovnání po větách a vrstvách zadání s návrhy: [v2-v4-rozbor.md](podklady/v2-v4-rozbor.md) oddíly 2–4.
 
 **Podoba čtení V4 se nestaví z vět v2** (owner 2026-11-27 k prvnímu návrhu tohoto oddílu: *„tím neděláš V4, ale v2“*). Výchozí ukázky jsou
 v rozhovoru s Gemini ([konzultace/zdroj-gemini-architektura.txt](konzultace/zdroj-gemini-architektura.txt), Kenaz Craft & Shaping, Heavy ×

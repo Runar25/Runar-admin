@@ -2,7 +2,7 @@
 
 **Vlastní jen:** text, který owner vložil 2026-12-05 jako odpověď Gemini na otázku labu 15 (*„Z čeho má myšlenka ✦ vycházet: z textu runy
 v Kolekci, z principu sféry, nebo z obrazu?“*), se slovy *„potřebuju od tebe potvrdit, že to už chápeš!“*. **Zdroj:** zpráva ownera
-v session 1eb06694. **Datum:** 2026-12-05. **Využito:** [../kruh-rozbor.md](../kruh-rozbor.md) oddíl 10, kostra-v4.md (H66–H70).
+v session 1eb06694. **Datum:** 2026-12-05. **Využito:** [../kruh-rozbor.md](../podklady/kruh-rozbor.md) oddíl 10, kostra-v4.md (H66–H70).
 **Ověřeno proti kostře:** „každá runa má 3 různé sféry“ neplatí — runa má tolik sfér, kolik jí význam dovolí (kostra H3; Kenaz jich
 v testu má osm, A–H). Ostatní sedí s ownerovými zprávami O6–O9 a odpověďmi 9, 15, 16, 17.
 

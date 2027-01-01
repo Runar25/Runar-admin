@@ -1,6 +1,6 @@
 # Gemini: psychologie runového zrcadlení (doslova)
 
-**Zdroj:** sdílená konverzace ownera s Gemini „Psychologie runového zrcadlení“ https://share.gemini.google/4oy1GLu6QBpU (vytvořeno 2026-12-09 09:44, zveřejněno 19:49), osm výměn; text stránky v prohlížeči appky. Výměny 8–12 z pokračování téže konverzace https://share.gemini.google/liP2B0RlUlae (zveřejněno 2026-12-10 21:55) · **Datum:** 2026-12-09 · **Využito:** `docs/eval/2026-11-26-v4-sfery/zrcadleni-psychologie.md`
+**Zdroj:** sdílená konverzace ownera s Gemini „Psychologie runového zrcadlení“ https://share.gemini.google/4oy1GLu6QBpU (vytvořeno 2026-12-09 09:44, zveřejněno 19:49), osm výměn; text stránky v prohlížeči appky. Výměny 8–12 z pokračování téže konverzace https://share.gemini.google/liP2B0RlUlae (zveřejněno 2026-12-10 21:55) · **Datum:** 2026-12-09 · **Využito:** `docs/eval/2026-11-26-v4-sfery/podklady/zrcadleni-psychologie.md`
 **Jak číst:** u každé výměny je zvlášť, co psal owner a co Gemini. Výměny 6 a 7 owner nepsal sám: jsou to doslova nabídky, kterými Gemini končil výměny 5 a 6 („Definovat základní moduly 3. vrstvy“, „Rozřadit všech 25 run do 5 dynamických rodin“), owner je jen vybral. Texty a tabulky Gemini nejsou rozhodnutí. Tabulky jsou převedené do markdownu, slova se neměnila.
 
 ---

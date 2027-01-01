@@ -2,7 +2,7 @@
 
 **Vlastní jen:** text, který owner vložil 2026-12-05 se slovy *„co znamená jít o krok dál. odpověď od Gemini tak podrobná, že ji snad
 pochopíš … shoduje se to s tím, co jsi ty řekl?“*. **Zdroj:** zpráva ownera v session 1eb06694. **Datum:** 2026-12-05. **Využito:**
-[../kruh-rozbor.md](../kruh-rozbor.md) oddíl 15 (srovnání s výkladem labu).
+[../kruh-rozbor.md](../podklady/kruh-rozbor.md) oddíl 15 (srovnání s výkladem labu).
 
 ---
 

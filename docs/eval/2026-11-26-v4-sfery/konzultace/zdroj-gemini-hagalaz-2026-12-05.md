@@ -2,7 +2,7 @@
 
 **Vlastní jen:** text, který owner vložil 2026-12-05 se slovy *„hagalaz od gemini, podle kostry ne podle toho, jak se má tvořit obraz. což si
 nejsem jistý, jestli ty sám jsi udělal.“* **Zdroj:** zpráva ownera v session 1eb06694. **Datum:** 2026-12-05. **Využito:**
-[../kruh-rozbor.md](../kruh-rozbor.md) oddíl 16 (kontrola proti postupu obrazu a kostře).
+[../kruh-rozbor.md](../podklady/kruh-rozbor.md) oddíl 16 (kontrola proti postupu obrazu a kostře).
 
 ---
 
