@@ -28,6 +28,7 @@
 ## Gaps and open
 | # | open | from |
 |---|---|---|
+| — | row "who sees what": does someone without a paid account, but with readings left on a Rúnakort, see line 2? To be asked after V-185 | preview `docs/nahledy/2027-01-01-runa-dne-a-nota/README.md` |
 | — | the library: whether the 3–5 sentences are per rune or per sphere, what happens when a person has seen them all (the row "length and source" says never repeated), and what the sentence about the rune itself is written from (the row "source" names only the sphere) | batch check 2026-12-31 (H343) |
 | — | the Gemini and GPT rules for selection and their conflicts (a template from one sentence would grow stale over time) | [`../runa-dne.md`](../runa-dne.md) section 0 |
 | — | the 14 sentences for Kenaz were written before the rule "the person recognises themselves in it" and need to be gone through again | [`../runa-dne.md`](../runa-dne.md) sections 2b, 2c |
