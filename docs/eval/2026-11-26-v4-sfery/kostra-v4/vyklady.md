@@ -55,6 +55,7 @@ v2 runs: places, conclusions and ✦ under each spread. Owned by `RUNAR_SPREADY.
 | — | rune links live in the rune entry (encyclopedia, section "Beside other runes") and the recipe in `docs/postup-zivotni-runa.md` section 11; the lab is only a trial | owner 2026-12-15 (H159) |
 | — | how spreads will draw from the rune encyclopedia and how runes react to each other in them — not clear (H148); so far an entry only for [Tiwaz](../../../runy/tiwaz.md) | owner 2026-12-14 |
 | — | trials 2–4 (Mirror of a spread; 249 real questions; Crossroads with a stage) wait until it is clear what a spread looks like | spreads lab section 0 C |
+| — | **guide to each spread, place by place** (what each place describes and why), offered when a spread is opened for the first time: how it looks is settled by CODE-web with the owner; the sentences in the preview `docs/nahledy/2027-01-01-napoveda-vyklady.html` are samples from today's places, the final wording is written with the V4 spreads. When a place of a spread changes, the guide changes too: tell CODE-web | owner 2027-01-01, through CODE-web |
 | 64 | Postpone Bridge until the reading has the input "who are the two sides" (H133), and keep trying only Compass and Crossroads? | spreads lab section 18 |
 
 ### Waiting ideas
