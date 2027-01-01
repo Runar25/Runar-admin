@@ -7,8 +7,8 @@
 
 ## Další krok
 - **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune.
-- **Po vydání appky 31. 12. večer** projít naživo IS i EN: světlo na proužku (čtení, runa dne, Kolekce, deník, návod) a zásady soukromí
-  otevřené z webu (`#lang=`).
+- **Až bude naživo v1059 nebo novější** (owner 2027-01-01 „zkontroluj appku naživo, až vyjde“): projít IS i EN: čekání na text a los runy dne, nota,
+  text ze zlaté do bílé, světlo na proužku, HOW IT WORKS u názvu (i u hotového čtení), zásady soukromí z webu (`#lang=`). 1. 1. ve 21:21 UTC byla naživo v1050.
 - **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
   `supabase-pro-rozhodnuti` (2027-03-15).
 - Po každém pondělním přehledu zapsat čísla do `docs/monitor/site-a-web.md` (úloha jen čte).
