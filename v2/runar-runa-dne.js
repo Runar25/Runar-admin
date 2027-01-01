@@ -165,7 +165,7 @@ function rodPoProfilu() {
 }
 // Jméno runy a popisky kolem ní v jazyce appky hned, text až ze serveru (2026-12-30). Do té doby zůstaly v původním jazyce, dokud nepřišla odpověď.
 function _rodPopisky() {
-  if (_rodStav === 'ceka' && _rodCteRunu) document.querySelector('#rod-state .runa-tema').innerHTML = runaTemaHtml(_rodCteRunu);
+  if (_rodStav === 'ceka' && _rodCteRunu) document.querySelector('#rod-state .runa-tema').innerHTML = runaTemaHtml(_rodCteRunu, { ceka: true });
   else if (_rodStav === 'text' && _rodText.runa && _rodText.ui !== lang) _rodUkaz(_rodText.runa.n, _rodText.text, _rodText.lang, _rodText.den);
 }
 async function _rodJazyk() {
@@ -217,7 +217,7 @@ function rodZnovu() {
 // Mřížka 25 run, táž jako v tahu čtení (runaDlazdiceHtml)
 function rodMrizka() {
   var g = document.getElementById('rod-grid');
-  g.innerHTML = '';
+  g.innerHTML = ''; g.classList.remove('vybrano');
   RUNES.forEach(function (r) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'rb'; b.innerHTML = runaDlazdiceHtml(r, 'rb');
@@ -226,7 +226,8 @@ function rodMrizka() {
   });
 }
 function rodJazykMrizky() { if (_rodStav === 'tah') rodMrizka(); }   // přepnutí jazyka uprostřed tahu (setLang)
-// „Let the runes decide“ — runa hned. 2026-12-30 (owner H305, D 2026-12-30): runa, která padla v posledních RUNE_OF_DAY.no_repeat_days dnech,
+// „Let the runes decide“ — světlo běží po kamenech jako u čtení (losBeh v runar-app.js) a pak jednou oběhne kámen, na kterém zůstalo; do
+// 2027-01-01 přišla runa hned (owner, W-58). 2026-12-30 (owner H305, D 2026-12-30): runa, která padla v posledních RUNE_OF_DAY.no_repeat_days dnech,
 // se nelosuje — tester dostal za pár dní třikrát tutéž. Z 25 jich zbývá aspoň 18, takže se na konci nedá uhodnout, co přijde (balíček bez vracení
 // by to dovolil). Ruční výběr z mřížky se neomezuje. Když se poslední dny nepodaří přečíst, losuje se ze všech: tah nesmí stát na databázi.
 function _rodNedavne() {
@@ -236,17 +237,19 @@ function _rodNedavne() {
     .catch(function (e) { console.error('rune day recent read failed:', e && e.message); return []; });
   return Promise.race([dotaz, new Promise(function (hotovo) { setTimeout(function () { hotovo([]); }, 2500); })]);
 }
-var _rodLosuje = false;
-async function rodNahoda() {
-  if (_rodBezi || _rodLosuje) return;
-  _rodLosuje = true;
-  try {
-    var nedavne = await _rodNedavne();
-    if (_rodStav !== 'tah') return;   // mezitím zpět, odhlášení nebo runa vybraná z mřížky
-    var volne = RUNES.filter(function (r) { return nedavne.indexOf(r.n) === -1; });
-    var z = volne.length ? volne : RUNES;
-    _rodCti(z[Math.floor(Math.random() * z.length)]);
-  } finally { _rodLosuje = false; }
+function rodNahoda() {
+  var kameny = Array.from(document.querySelectorAll('#rod-grid .rb')), tl = document.getElementById('rod-random');
+  if (_rodBezi || tl.disabled || !kameny.length) return;
+  tl.disabled = true;
+  var plati = function () { return _rodStav === 'tah' && !_rodBezi && kameny[0].isConnected; };   // mezitím zpět, odhlášení, jiný jazyk nebo runa vybraná z mřížky
+  losBeh(kameny, plati, _rodNedavne().then(function (n) {
+    var volne = kameny.filter(function (b, i) { return n.indexOf(RUNES[i].n) === -1; });
+    return volne.length ? volne : kameny;
+  }), function (b) {
+    var r = b && RUNES[kameny.indexOf(b)];
+    if (b) { b.parentNode.classList.add('vybrano'); b.classList.add('on'); obehniKamen(b, r); }
+    setTimeout(function () { tl.disabled = false; if (b && plati()) _rodCti(r); }, b && !bezPohybu() ? 1200 : 0);
+  });
 }
 
 var _rodBezi = false;
@@ -257,7 +260,7 @@ async function _rodCti(r) {
   var uid = currentUser && currentUser.id, L = lang, den = _rodDnes();   // čí, v jakém jazyce a pro který den runa vznikla (2026-12-29)
   var jiny = function () { return !currentUser || currentUser.id !== uid; };   // odhlášení nebo jiný účet během čekání: text mu nepatří
   try {   // celé uvnitř try: výjimka kdekoli níž nesmí nechat _rodBezi zamčené (pak by runa dne do obnovení stránky nereagovala)
-  document.getElementById('rod-state').innerHTML = '<div class="runa-tema">' + runaTemaHtml(r) + '</div>' + _cekaniHtml();   // komponenta čekání jako u čtení (hlášení 64005ae3; runar-utils.js)
+  document.getElementById('rod-state').innerHTML = '<div class="runa-tema">' + runaTemaHtml(r, { ceka: true }) + '</div>' + _cekaniHtml(true);   // komponenta čekání jako u čtení (hlášení 64005ae3; runar-utils.js)
   _rodNaStav('ceka');
   window.scrollTo(0, 0);
     var mode = RUNAR_MODES.rune_day;

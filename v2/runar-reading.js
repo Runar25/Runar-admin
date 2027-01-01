@@ -249,7 +249,7 @@ function _slozeniCteni() {
 // Hlavičku kreslí JEN _paintReadingHeader(). Do 2026-09-23 ji updateUIText() při přepnutí jazyka
 // přepsal na „✦ RÚNAR SPEAKS“ (single) nebo na jméno výkladu (Kriz/Horseshoe/Yggdrasil) a glyf tažené
 // runy zmizel — porušení §14 (updateUIText smí jen statické texty), nalezeno při této práci.
-var _hdr = null;   // null = žádné hotové čtení · {lblId, runes, single, cast:{area,seeking,intention}}
+var _hdr = null;   // null = žádné čtení · {lblId, runes, single, cast:{area,seeking,intention}, ceka: text se teprve píše}
 var _SPREAD_LBL = { norns: 's3-norns-lbl', kriz: 's5-kriz-lbl', horseshoe: 's7-horseshoe-lbl', yggdrasil: 's9-yggdrasil-lbl' };
 function _castIdx(u) {
   var c = {};
@@ -425,13 +425,44 @@ function _paintReadingHeader() {
   // Jedna runa má od 2026-12-30 hlavičku jako Life Rune a runa dne, jen s menším kamenem (DECISIONS 2026-12-30 (5)); tvar pro návštěvníka stojí
   // pod ní jako v Kolekci.
   el.innerHTML = _hdr.single
-    ? '<div class="runa-tema runa-tema-m">' + runaTemaHtml(_hdr.runes[0]) + '</div>' + (tvar ? '<p class="rlbl-tvar">' + escapeHtml(tvar) + '</p>' : '') + _castLineHtml(_hdr.cast)
+    ? '<div class="runa-tema runa-tema-m">' + runaTemaHtml(_hdr.runes[0], { ceka: _hdr.ceka }) + '</div>' + (tvar ? '<p class="rlbl-tvar">' + escapeHtml(tvar) + '</p>' : '') + _castLineHtml(_hdr.cast)
     : _vtHtml(runy) + _castLineHtml(_hdr.cast);
   el.classList.toggle('vt-lepi', !_hdr.single && !!_vtRezim());   // varianta D (2026-12-19): tvar výkladu přilepený při hlasu
   el.classList.remove('vt-hraje', 'vt-bezi', 'vt-drzi');
   if (!_hdr.single) _vtLepi(el);
-  el.classList.remove('pulsing');
+  if (_hdr.ceka && !_hdr.single) _svetloVykladu(el);
   if (!_hdr.single && l1) l1.textContent = t('layer1_lbl');
+}
+// ─── ČEKÁNÍ NA TEXT (2027-01-01, DECISIONS 2027-01-01 (7)) ───
+// Tažené kameny stojí od začátku tam, kde budou nad hotovým textem, takže při jeho příchodu neposkočí. U jedné runy světlo obíhá kámen, u výkladu
+// jde od kamene ke kameni v pořadí _SVETLO_PORADI (místa výkladu od nuly; pořadí jde vyměnit tady). Do té doby tu dýchala značka ᚱ a co
+// člověk vytáhl, viděl až s textem.
+var _SVETLO_PORADI = { norns: [0, 1, 2], kriz: [0, 1, 2, 3, 4], horseshoe: [0, 1, 2, 3, 4, 5, 6], yggdrasil: [0, 1, 2, 3, 4, 5, 6, 7, 8] };
+function _cekejNaText(h) {
+  h.ceka = true; _hdr = h;
+  _paintReadingHeader();
+  var l = document.getElementById(h.lblId), c = document.getElementById('reading-loading');
+  setText('reading-loading-txt', t('reading_loading'));
+  _paintLoadingMotto();   // heslo zrcadla se losuje při každém čekání (reporty #5/#6 2026-09-21)
+  if (l && c) { l.after(c); c.style.display = 'block'; }
+}
+// Text přišel (hlavičku hned nato kreslí volající), nebo nepřišel: pak kameny zmizí s čekáním.
+function _konecCekani(nevyslo) {
+  var c = document.getElementById('reading-loading'); if (c) c.style.display = 'none';
+  if (!nevyslo || !_hdr || !_hdr.ceka) return;
+  var l = document.getElementById(_hdr.lblId); _hdr = null;
+  if (l) { l.innerHTML = ''; l.classList.remove('vt-lepi'); }
+}
+function _svetloVykladu(el) {
+  var m = _vtRezim(), h = _hdr, i = -1, k = el.querySelectorAll('.rlbl-glyph');
+  if (!m || !k.length) return;
+  var dal = function () {
+    if (_hdr !== h || !k[0].isConnected) return;   // text přišel, nebo se hlavička překreslila do druhého jazyka
+    var n = _SVETLO_PORADI[m][++i % k.length];
+    k[n].insertAdjacentHTML('beforeend', obehHtml(h.runes[n], 'obeh-step'));
+    k[n].lastElementChild.addEventListener('animationend', function () { this.remove(); dal(); });
+  };
+  dal();
 }
 // _parseSegments lives in runar-character.js now (shared reader+shrine, §18/§20 —
 // same reason the reading-prompt builders do). character.js loads before this file,
@@ -475,25 +506,12 @@ async function _generateReading() {
   document.getElementById('out-short').innerHTML = '';
   document.getElementById('out-deep').innerHTML  = '';
   _clearThought();
-  const _rdLoadEl = document.getElementById('reading-loading');
-  const _rdLoadTxt = document.getElementById('reading-loading-txt');
-  if (_rdLoadTxt) _rdLoadTxt.textContent = t('reading_loading');
-  // Heslo zrcadla pod labelem — losuje se pri KAZDEM startu cteni (reporty #5/#6 2026-09-21:
-  // "rict mu, ze cteni je obraz, zrcadlo… nejlepe pred tim nez runar vytvori cteni").
-  _paintLoadingMotto();
-  if (_rdLoadEl) _rdLoadEl.style.display = 'block';
   var _aqS = document.getElementById('ask-runar'); if (_aqS) _aqS.style.display = 'none';
-  var _pL1 = document.getElementById('layer1-lbl');
-  var _pL2 = document.getElementById('layer2-lbl');
-  // Unified: hide layer2 + clear label before API call
   var _preL2 = document.getElementById('single-layer2');
   if (_preL2) _preL2.style.display = 'none';
-  _hdr = null;
-  if (_pL1) { _pL1.textContent = ''; _pL1.classList.add('pulsing'); }
-  if (_pL2) _pL2.classList.add('pulsing');
-
   const u = readerUser, drawn = readerRune;
   var _castNow = _castIdx(u);
+  _cekejNaText({ lblId: 'layer1-lbl', runes: [drawn], single: true, cast: _castNow });
   const sys = buildSysPrompt(activeChar, lang);
   await _loadServerLastImage(drawn);   // 2026-09-27: obraz z posledního čtení téže runy (jakékoli zařízení) → los ho vyřadí
   // 2026-10-23 recept čtení (krok 4, owner „10. ano 11. ano“): skládání v _skladba → kusy promptu v pořadí do prompt_draws.kusy; text beze změny.
@@ -530,16 +548,12 @@ async function _generateReading() {
   if (_journal && res && !res.error && res.text && !res.reading_id) _pendAdd('pendingReadings', { id: _journal.id, journal: _journal, model_text: res.text, podpis: res.ulozeni });
   _flushPending();
   if (res.error === 'rate_limited') {
-    if (_rdLoadEl) _rdLoadEl.style.display = 'none';
-    if (_pL1) _pL1.classList.remove('pulsing');
-    if (_pL2) _pL2.classList.remove('pulsing');
+    _konecCekani(true);
     setSt('st-reader', _readingErrMsg('rate_limited'), 'err');
     return res.error;   // confirmLangSwitch podle toho vrátí předchozí čtení (2026-12-30)
   }
   if (res.error === 'no_credits') {
-    if (_rdLoadEl) _rdLoadEl.style.display = 'none';
-    if (_pL1) _pL1.classList.remove('pulsing');
-    if (_pL2) _pL2.classList.remove('pulsing');
+    _konecCekani(true);
     document.getElementById('out-short').innerHTML = '';
     document.getElementById('out-deep').innerHTML  = '';
     setSt('st-reader', _readingErrMsg('no_credits'), 'err');
@@ -547,9 +561,7 @@ async function _generateReading() {
     return res.error;
   }
   if (res.error) {
-    if (_rdLoadEl) _rdLoadEl.style.display = 'none';
-    if (_pL1) _pL1.classList.remove('pulsing');
-    if (_pL2) _pL2.classList.remove('pulsing');
+    _konecCekani(true);
     console.error('reading failed:', res.error, res.status || '');
     setSt('st-reader', _readingErrMsg(res.error), 'err');
     if (currentUser) { syncFreeBalance(currentUser.id); await fetchUserProfile(currentUser.id); }
@@ -582,9 +594,7 @@ async function _generateReading() {
     await syncFreeBalance(currentUser.id);
   }
 
-  if (_rdLoadEl) _rdLoadEl.style.display = 'none';
-  if (_pL1) _pL1.classList.remove('pulsing');
-  if (_pL2) _pL2.classList.remove('pulsing');
+  _konecCekani();
   // Show drawn rune as label, stream unified text
   var _ul2 = document.getElementById('single-layer2');
   var _ul1lbl = document.getElementById('layer1-lbl');
@@ -1413,12 +1423,12 @@ async function askRunar() {
   setSt('ask-status', '');
   // 2026-09-28 (KUKY k pomalému Asku: „ať je to pro uživatele vizuálně zřetelné“): otázka a „Rúnar listens…“ se ukážou HNED,
   // ne až s odpovědí. Dřív se během čekání změnil jen nápis tlačítka — netrpělivý člověk nevěděl, jestli se něco děje.
-  // Vizuál = týž dech jako načítání čtení (.whispers-loading-*), text = existující ask_thinking; nic nového.
+  // Kámen tu není, světlo jde tahem značky ᚱ (2027-01-01).
   var cislo = _askCount + 1;
   var wrap = document.getElementById('ask-input-wrap');
   var misto = _askMisto(cislo, q), qEl = misto.q, ans = misto.ans, ansId = misto.id;
   if (ans) {
-    ans.innerHTML = '<div class="whispers-loading-inner"><span class="whispers-loading-star">' + znackaSvg() + '</span>'
+    ans.innerHTML = '<div class="whispers-loading-inner"><span class="whispers-loading-star">' + znackaSvg({ svetlo: true }) + '</span>'
       + '<div class="whispers-loading-label">' + escapeHtml(t('ask_thinking')) + '</div></div>';
   }
   if (wrap) wrap.style.display = 'none';   // pole se vrátí pod odpověď, až přijde
@@ -1493,7 +1503,7 @@ function _resetReadingTab() {
   var _ro = document.getElementById('reader-output'); if (_ro) _ro.style.display = 'none';
   _visitorJoin(false);   // karta po tahu návštěvníka pryč, horní pruh zpět (2026-10-10)
   _hdr = null;
-  var _l1 = document.getElementById('layer1-lbl'); if (_l1) { _l1.textContent = t('layer1_lbl'); _l1.classList.remove('pulsing'); }
+  var _l1 = document.getElementById('layer1-lbl'); if (_l1) { _l1.textContent = t('layer1_lbl'); }
   _syncNornsGate();
 }
 
@@ -1678,20 +1688,10 @@ async function _generateSpreadReading(o) {
     return;
   }
 
-  var rdLoad = document.getElementById('reading-loading');
-  var rdLoadTxt = document.getElementById('reading-loading-txt');
-  if (rdLoadTxt) rdLoadTxt.textContent = t('reading_loading');
-  _paintLoadingMotto(); // tyz duvod jako u prvniho mista (reporty #5/#6)
-  if (rdLoad) rdLoad.style.display = 'block';
   var _aqP = document.getElementById('ask-runar'); if (_aqP) _aqP.style.display = 'none';
-  _hdr = null;
-  var pL1 = document.getElementById('layer1-lbl');
-  var pL2 = document.getElementById('layer2-lbl');
-  if (pL1) pL1.classList.add('pulsing');
-  if (pL2) pL2.classList.add('pulsing');
-
   var u = readerUser;
   var _castNowS = _castIdx(u);
+  _cekejNaText({ lblId: o.lblId, outId: o.outId, runes: o.runes.slice(), single: false, cast: _castNowS });
   var sys = buildSysPrompt(activeChar, lang);
   // 2026-10-23 recept čtení (krok 4): jako u jedné runy — kusy promptu do prompt_draws.kusy, text beze změny.
   var _ss = _skladba(function () {
@@ -1732,9 +1732,7 @@ async function _generateSpreadReading(o) {
   if (_journalS && res && !res.error && res.text && !res.reading_id) _pendAdd('pendingReadings', { id: _journalS.id, journal: _journalS, model_text: res.text, podpis: res.ulozeni });
   _flushPending();
 
-  if (rdLoad) rdLoad.style.display = 'none';
-  if (pL1) pL1.classList.remove('pulsing');
-  if (pL2) pL2.classList.remove('pulsing');
+  _konecCekani(!!res.error);
 
   if (res.error === 'rate_limited') {
     setSt('st-reader', _readingErrMsg('rate_limited'), 'err');

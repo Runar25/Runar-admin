@@ -19,6 +19,7 @@
   --read:#E6E2D8; --read-size:clamp(17px,4.6vw,18px); --read-line:1.7;   /* Rúnarův text (Literata rovně); velikost a řádkování mění „Aa“ (runar-pohyb.js) */
   --sipka:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l5 4 5-4'/%3E%3C/svg%3E");
   --t:14px; --pole:16px; --tema:24px; --jm:20px; --hl:14px; --tl:12.5px; --po:11.5px; --dr:10.5px;   /* stupně textu: vysvětlení, pole, runa jako téma, jméno runy vedle kamene, hlavní tlačítko, tlačítko, popisek, drobné */
+  --svetlo:#FFF0B8; --znacka-klid:#B98F4C;   /* světlo, které obíhá kámen a jde tahem ᚱ, a barva ᚱ pod ním (2027-01-01) */
   --hearthwood:#7D5838; --obsidian:#1E1E1E;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -844,8 +845,6 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .reading-thought{line-height:1.55;font-style:italic;color:var(--gold);text-align:center;margin:22px 8px 6px;}
 .stream-cur{display:none;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes pulse-fade{0%,100%{opacity:0.35}50%{opacity:1}}
-.layer1-lbl.pulsing,.layer2-lbl.pulsing{animation:pulse-fade 1.4s ease-in-out infinite;}
 
 /* ── VOICE ── */
 #btn-zpet{margin-top:22px;}   
@@ -1141,12 +1140,22 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 
 /* Loading pulse */
 @keyframes runar-breathe{0%,100%{opacity:0.4;}50%{opacity:1;}}
+/* Světlo po obrysu kamene (obehHtml, 2027-01-01): dokola = čeká se na text · .obeh-step = výklad, kámen po kameni · .obeh-once = jednou po kameni v mřížce */
+.obeh{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--svetlo);stroke-width:.3;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--gold));pointer-events:none;}
+.obeh path{stroke-dasharray:14 200;stroke-dashoffset:14;opacity:0;animation:obeh 3.2s linear infinite;}
+.obeh-step{stroke-width:.45;} .obeh-step path{animation:obeh 1.5s ease-in-out both;}
+.obeh-once{stroke-width:.6;} .obeh-once path{animation:obeh 1.1s .1s ease-in-out both;}
+.rb .obeh{inset:2px 0 auto;margin:0 auto;width:var(--kamen,50px);height:auto;aspect-ratio:72/88;transform:scale(1.32);}   /* leží na .rb.on .rb-svg */
+@media(min-width:1000px){.rb .obeh{width:var(--kamen,56px);}}
+@keyframes obeh{0%{stroke-dashoffset:14;opacity:1;}99%{opacity:1;}100%{stroke-dashoffset:-100;opacity:0;}}
+@media (prefers-reduced-motion:reduce){.obeh,.znacka-svetlo{display:none;}.whispers-loading-label{animation:none!important;}}
 /* Tester bar — viditelny jen tester uctum, drzeny stranou (mala, ztlumena). */
 .tree-tester-btn{font-family:'Cinzel',serif;font-size:0.55em;letter-spacing:2px;padding:6px 14px;background:transparent;border:1px solid rgba(255,191,0,0.35);color:var(--gold);opacity:0.55;cursor:pointer;transition:opacity 0.2s;}
 .tree-tester-btn:hover{opacity:1;}
 #tree-tester-bar{text-align:center;margin:28px 0 8px;}   /* dole pod stromem (KUKY 2026-10-11 „tlačítko reset může být někde dole“) */
 .whispers-loading-inner{text-align:center;padding:22px 0 10px;}
-.whispers-loading-star{font-size:1.6em;color:var(--gold);display:block;margin-bottom:10px;animation:runar-breathe 2.4s ease-in-out infinite;}
+.whispers-loading-star{font-size:58px;line-height:1;color:var(--znacka-klid);display:block;margin-bottom:10px;}   /* jen kde není kámen: Ask, význam jména, načítání profilu */
+.whispers-loading-star .znacka{overflow:visible;} .znacka-svetlo{fill:none;stroke:var(--svetlo);stroke-width:9;stroke-dasharray:16 200;stroke-dashoffset:14;animation:obeh 2.6s linear infinite;filter:drop-shadow(0 0 5px var(--gold));}
 .whispers-loading-label{font-family:'Cinzel',serif;font-size:0.65em;letter-spacing:2.5px;color:var(--gold);animation:runar-breathe 2.4s ease-in-out infinite;animation-delay:0.3s;}
 /* Heslo zrcadla pod loading labelem — klidné (bez dechu), --muted je pro text povolené (§5 zakazuje jen --dim) */
 .reading-loading-motto{font-style:italic;line-height:1.55;color:var(--muted);max-width:340px;margin:12px auto 0;}

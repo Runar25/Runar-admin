@@ -71,6 +71,7 @@ Weights: ✅ picked by the owner · 🔶 proposal, seen in the preview, not pick
 | the stones turn over the golden line and appear under it as a reflection, which stays or gives way to the text (`docs/nahledy/2026-12-30-prouzek-a-hladina.html` part 2) | stones falling into the water |
 | the drawn rune, the sun over the horizon or ripples on the golden line (same preview, part 1) · the candle: beside the rune, sliding in from the edge; the rune itself lighting up (`docs/nahledy/2026-12-30-prehravac.html`) | light on the golden line |
 | small wheel of names turned by a finger | circle of the Lantern |
+| a large ᚱ that stands still while the light runs along its stroke: waiting where there is no stone to carry the light. Today it waits in Ask, which is to be removed one day; the owner wants to keep the design and use it elsewhere (2027-01-01) | nothing yet, free to use |
 | variant C of a spread read aloud: only the rune being read, large, with its place and text (`docs/nahledy/2026-12-17-vyklad-hlas-tvar.html`, D 2026-12-19 (1)) | today's variant D |
 
 ## Missing

@@ -256,8 +256,8 @@ PRIPADY = [
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-help.html', 'replace', '</body>', '<p>ᚠ</p></body>'),
  # 2026-11-02: značka ᚱ je kresba (runar-znacka.js) — písmem ani HTML entitou (tak se schovávala v čekání) už neprojde
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-help.html', 'replace', '<div class="help-rune" data-znacka></div>', '<div class="help-rune">ᚱ</div>'),
- ('chyti', 'verify_rune_glyphs.js', 'v2/runar-reader.html', 'replace', '<span class="whispers-loading-star" data-znacka></span>', '<span class="whispers-loading-star">&#x16b1;</span>'),
- ('chyti', 'verify_rune_glyphs.js', 'v2/runar-reading.js', 'replace', "<span class=\"whispers-loading-star\">' + znackaSvg() + '</span>'", "<span class=\"whispers-loading-star\">&#x16b1;</span>'"),
+ ('chyti', 'verify_rune_glyphs.js', 'v2/runar-reader.html', 'replace', '<div class="whispers-loading-inner">', '<div class="whispers-loading-inner">&#x16b1;'),
+ ('chyti', 'verify_rune_glyphs.js', 'v2/runar-reading.js', 'replace', "<span class=\"whispers-loading-star\">' + znackaSvg({ svetlo: true }) + '</span>'", "<span class=\"whispers-loading-star\">&#x16b1;</span>'"),
  # ㉻ hlídá od 2026-10-11 i shrine a runu z DB (CODE-tune, owner „jeď ty tři chyby“): návrat každé ze tří opravených vad musí shodit
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-shrine.html', 'replace', '<span data-rune-glyph="Fehu"></span>GENERATE GIFT CODES', 'ᚠ GENERATE GIFT CODES'),
  ('chyti', 'verify_rune_glyphs.js', 'v2/runar-shrine.html', 'replace', "setRuneText(btn, tUI('voice_btn_regen'));", "btn.textContent = tUI('voice_btn_regen');"),
@@ -820,6 +820,21 @@ PRIPADY = [
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-utils.js', 'replace', 'p.hidden = !o;', ''),   # původ životní runy se neotevře
  # 2026-12-30: panel zavřený těsně po obnovení krokem zpět zrušil načtení nové verze (nactiZnovu)
  ('chyti', 'verify_neztratit.js', 'v2/runar-pohyb.js', 'replace', '  if (_hist.uklid || _hist.odchod) return;', '  if (_hist.uklid) return;'),
+ # 2027-01-01: čekání na text s taženým kamenem a los runy dne (W-57, W-58)
+ ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', '/^[a-z]$/i.test(k)', '/[a-z]/i.test(k)'),   # u pěti run jde světlo po vnitřní čáře rámu
+ ('chyti', 'verify_cekani.js', 'v2/runar-utils.js', 'replace', "(o.ceka ? obehHtml(r) : ", "("),   # kámen bez světla
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  if (l && c) { l.after(c); c.style.display = 'block'; }", "  if (l && c) { l.before(c); c.style.display = 'block'; }"),   # čekání nad kamenem: s textem poskočí
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _hdr = { lblId: 'layer1-lbl', runes: [drawn], single: true, cast: _castNow };\n", ''),   # text je tu a světlo dál obíhá
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  if (l) { l.innerHTML = ''; l.classList.remove('vt-lepi'); }", ''),   # text nepřišel a kámen zůstal
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', 'horseshoe: [0, 1, 2, 3, 4, 5, 6]', 'horseshoe: [0, 1, 2, 3, 4, 5, 5]'),   # jeden kámen světlo vynechá
+ ('chyti', 'verify_cekani.js', 'v2/runar-app.js', 'replace', "function () { o.remove(); });", "function () {});"),   # světlo v mřížce zůstane
+ ('chyti', 'verify_cekani.js', 'v2/runar-reader.css', 'replace', 'aspect-ratio:72/88;transform:scale(1.32);}   /* leží', 'aspect-ratio:72/88;}   /* leží'),   # světlo vedle zvětšeného kamene
+ ('chyti', 'verify_cekani.js', 'v2/runar-runa-dne.js', 'replace', "return volne.length ? volne : kameny;", "return kameny;"),   # padne i nedávná runa
+ ('chyti', 'verify_cekani.js', 'v2/runar-runa-dne.js', 'replace', "return _rodStav === 'tah' && !_rodBezi && kameny[0].isConnected;", "return kameny[0].isConnected;"),   # ťuknutí los nezruší
+ ('chyti', 'verify_cekani.js', 'v2/runar-runa-dne.js', 'replace', "runaTemaHtml(_rodCteRunu, { ceka: true })", "runaTemaHtml(_rodCteRunu)"),   # přepnutí jazyka světlo zhasne
+ ('chyti', 'verify_cekani.js', 'v2/runar-app.js', 'replace', "  if (bezPohybu()) cekej = [0];\n", ''),   # omezený pohyb: světla běží dál
+ ('chyti', 'verify_cekani.js', 'v2/runar-znacka.js', 'replace', "(opts.svetlo ? ", "(false ? "),   # značka bez světla
+ ('nesmi', 'verify_cekani.js', 'v2/runar-reader.css', 'replace', '.obeh path{stroke-dasharray:14 200;', '.obeh path{stroke-dasharray:18 200;'),   # délka světla je věc vzhledu
  # 2026-12-31: čára nad textem, na jeho ose, a za hlasu na očích
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'max-width:100%;height:50px;margin:0 auto;}', 'max-width:100%;height:50px;}'),   # mimo osu textu
  ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', 'function () { _notaBlikni(prefix); naNotu(); }', 'naNotu'),   # nota v pruhu po ťuknutí neblikne

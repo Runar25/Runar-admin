@@ -35,7 +35,10 @@
 // návod z boku     .navod .navod-clona .navod-list .navod-hlava           panel, který vyjede zprava: „How a reading works“ a BEFORE WE BEGIN jako dvě
 //                   .navod-zalozky .navod-text .navod-strany .navod-ote    záložky, text po stránkách, nad textem přehrávač (owner 2026-12-29);
 //                   .navod-rada                                           .navod-rada = řádek s nadpisem na formuláři, .navod-ote = stav na body
-// čekání na model   .whispers-loading-inner .whispers-loading-star        KAŽDÉ čekání na text od modelu: pulzující značka ᚱ (znackaSvg), nápis
+// světlo čekání     .obeh .obeh-step .obeh-once .znacka-svetlo            světlo po obrysu kamene (obehHtml): dokola = čeká se na text, step = výklad
+//                                                                         kámen po kameni, once = jednou po vybraném v mřížce; kde kámen není (Ask,
+//                                                                         význam jména, profil), jde tahem značky ᚱ (owner 2027-01-01, verify_cekani.js)
+// čekání na model   .whispers-loading-inner .whispers-loading-star        KAŽDÉ čekání na text od modelu: tažený kámen se světlem, pod ním nápis
 //                   .whispers-loading-label .reading-loading-motto        „THE STONES SPEAK IN SILENCE…“, heslo zrcadla (_loadingMotto); čtení i runa
 //                                                                         dne. Pravidlo E. (2026-11-16: runa dne dostala nápis v .note — hlášení 64005ae3)
 // přehrávač         .svp .svp-rada .svp-cara .svp-stopa .svp-nota (.jede   JEDINÝ přehrávač hlasu (runar-svicka.js): světlo na zlatém proužku, čára =
@@ -52,6 +55,7 @@
 // ‹ BACK            .nav-back                                             v řádku se šipkou všude, kde je člověk hlouběji; kam vede: _hloubka() v runar-pohyb.js
 //
 // VLASTNÍ (třída mimo komponenty, s důvodem):
+// VLASTNÍ .znacka — jen pravidlo přesahu u ᚱ v čekání (záře světla nesmí být uříznutá); kresbu a velikost má znackaSvg (2027-01-01)
 // VLASTNÍ .xp-plus — sám je komponenta rozbalovače (span tam, kde text plní JS a ::after nejde)
 // VLASTNÍ .rack .drag .swap — stojan run nad otevřenou runou v Kolekci, stav tahu a prolnutí textu po ustálení (owner W-16, 2026-12-27)
 // VLASTNÍ .hint-veta .knows-rune .names-only — pár slov na místě „?“ v popisku; stav na body: rada u runy už není třeba; mřížka na nízké obrazovce bez islandského výkladu pod jmény (2026-12-27)

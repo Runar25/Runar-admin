@@ -1909,35 +1909,34 @@ function drawRandomRune() {
   var muj = ++_losTah;
   var plati = function () { return muj === _losTah && buttons[0].isConnected; };
 
-  // Timing: fast start, then slow down to final stop
-  var delays = [];
-  for (var i = 0; i < 15; i++) delays.push(60);
-  for (var i = 0; i < 8; i++) delays.push(80 + i * 25);
-  delays.push(300); delays.push(450); delays.push(600);
-
-  var step = 0;
-  var lastBtn = null;
-
+  losBeh(buttons, plati, buttons, function (b) { if (b) b.click(); if (randomBtn) randomBtn.disabled = false; });
+}
+function bezPohybu() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+// Světlo běží po kamenech, zpomaluje a na jednom zůstane (tah čtení i runa dne). padne = kameny, ze kterých smí padnout poslední (pole, nebo slib
+// pole). hotovo(kámen) se volá vždy; kámen chybí, když tah mezitím přestal platit. Při omezeném pohybu nic neběží, runa padne hned.
+function losBeh(kameny, plati, padne, hotovo) {
+  var cekej = [], i, krok = 0, sviti = null, z = function (p) { return p[Math.floor(Math.random() * p.length)]; };
+  for (i = 0; i < 15; i++) cekej.push(60);
+  for (i = 0; i < 8; i++) cekej.push(80 + i * 25);
+  cekej.push(300, 450, 600);
+  if (bezPohybu()) cekej = [0];
+  function rozsvit(b) { if (sviti) sviti.classList.remove('flashing'); sviti = b; if (b) b.classList.add('flashing'); }
   function tick() {
-    if (lastBtn) lastBtn.classList.remove('flashing');
-    if (!plati()) { if (randomBtn) randomBtn.disabled = false; return; }
-    var idx = Math.floor(Math.random() * buttons.length);
-    lastBtn = buttons[idx];
-    lastBtn.classList.add('flashing');
-    step++;
-    if (step < delays.length) {
-      setTimeout(tick, delays[step]);
-    } else {
-      setTimeout(function() {
-        if (lastBtn) {
-          lastBtn.classList.remove('flashing');
-          if (plati()) lastBtn.click();
-        }
-        if (randomBtn) randomBtn.disabled = false;
-      }, 250);
-    }
+    if (!plati()) { rozsvit(null); hotovo(null); return; }
+    if (++krok < cekej.length) { rozsvit(z(kameny)); setTimeout(tick, cekej[krok]); return; }
+    Promise.resolve(padne).then(function (p) {
+      rozsvit(plati() ? z(p) : null);
+      var b = sviti;
+      setTimeout(function () { rozsvit(null); hotovo(b && plati() ? b : null); }, 250);
+    });
   }
   tick();
+}
+// Světlo jednou oběhne vybraný kámen v mřížce (1,1 s)
+function obehniKamen(b, r) {
+  document.querySelectorAll('.rb .obeh').forEach(function (e) { e.remove(); });
+  b.insertAdjacentHTML('beforeend', obehHtml(r, 'obeh-once'));
+  var o = b.querySelector('.obeh'); if (o) o.addEventListener('animationend', function () { o.remove(); });
 }
 
 // ─── RUNE GRID ───────────────────────────────────────────
@@ -1961,7 +1960,7 @@ function buildGrid() {
       _losTah++;
       if (_spreadPlny()) return;   // výklad má všechny runy: další kámen by jen zablokoval HEAR (první klepnutí na něj nic neudělalo, 2026-12-30)
       grid.querySelectorAll('.rb').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
-      btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); obehniKamen(btn, r);
       readerRune = r;
       if (typeof _paintImgPin === 'function') _paintImgPin();   // 2026-10-06: volba obrazu pro admina patří k vybrané runě
       document.getElementById('reader-rune-info').innerHTML = runeSvg(r, { frame: false, cls: 'rune-svg-fl' }) + ' ' + escapeHtml(rn(r)) + ' — ' + escapeHtml(rk(r));

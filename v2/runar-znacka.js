@@ -12,7 +12,9 @@
 var ZNACKA_R = {
   vb: '-0.5 -0.5 59.6 101',
   orez: 'M0 0 H58.6 V100 H20.3 V30 H11.7 V100 H0 Z',
-  tahy: [['M5.85 -2 V102', 11.7], ['M4.12 2.14 L50.1 25.7 L25.3 49.3 L53.8 104', 11]]
+  tahy: [['M5.85 -2 V102', 11.7], ['M4.12 2.14 L50.1 25.7 L25.3 49.3 L53.8 104', 11]],
+  // jeden tah celou značkou: tudy jde světlo, když se čeká na text a není kámen, který by ho nesl (opts.svetlo; DECISIONS 2027-01-01 (7))
+  cesta: 'M5.85 100 V2.5 L50.1 25.7 L25.3 49.3 L52 99'
 };
 var _znackaN = 0;
 function znackaSvg(opts) {
@@ -23,7 +25,7 @@ function znackaSvg(opts) {
     + ' style="height:0.72em;width:0.425em;vertical-align:baseline" xmlns="http://www.w3.org/2000/svg">'
     + '<defs><clipPath id="' + id + '"><path d="' + ZNACKA_R.orez + '"/></clipPath></defs>'
     + '<g clip-path="url(#' + id + ')" fill="none" stroke="' + (opts.barva || 'currentColor') + '" stroke-linejoin="miter" stroke-miterlimit="8">'
-    + tahy + '</g></svg>';
+    + tahy + '</g>' + (opts.svetlo ? '<path class="znacka-svetlo" pathLength="100" d="' + ZNACKA_R.cesta + '"/>' : '') + '</svg>';
 }
 // Prvky s atributem data-znacka dostanou kresbu při startu stránky (reader, nápověda, soukromí); kód, který značku skládá sám
 // (čekání v Asku), volá znackaSvg().

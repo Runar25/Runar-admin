@@ -670,7 +670,7 @@ function updateTreeTab() {
 
   renderLivingTree(rune);
 
-  if (_lifeRuneBezi === currentUser.id && !_lifeRuneText) { _treeCekani(runaTemaHtml(rune, { nad: t('life_rune_lbl') })); return; }
+  if (_lifeRuneBezi === currentUser.id && !_lifeRuneText) { _treeCekani(runaTemaHtml(rune, { nad: t('life_rune_lbl'), ceka: true })); return; }
   // Hotove cteni se ukazuje VSEM tierum. Do 2026-07-19 tenhle test zil az ZA
   // `return` z RS vetve, takze Rune Seeker svou zivotni runu nikdy neuvidel:
   // vygenerovala se, jednou zobrazila, a pri prvnim prekresleni tabu se vratil
@@ -1135,7 +1135,7 @@ async function generateNameLore() {
 function _treeCekani(kamen) {
   var el = document.getElementById('tree-loading'); if (el) el.style.display = 'block';
   var g = document.getElementById('tree-loading-glyph'); if (g) g.innerHTML = kamen || '';
-  var w = document.getElementById('tree-loading-wait'); if (w) { w.innerHTML = _cekaniHtml(); w.style.display = ''; }
+  var w = document.getElementById('tree-loading-wait'); if (w) { w.innerHTML = _cekaniHtml(!!kamen); w.style.display = ''; }
   var e = document.getElementById('tree-loading-text'); if (e) e.style.display = 'none';
 }
 function _treeCekaniChyba(text) {
@@ -1177,7 +1177,7 @@ async function _napisZivotniRunu() {
   ['tree-reveal-cta','tree-rs-teaser','tree-reading-exists'].forEach(function(id){
     var el=document.getElementById(id); if(el) el.style.display='none';
   });
-  _treeCekani(runaTemaHtml(rune, { nad: t('life_rune_lbl') }));
+  _treeCekani(runaTemaHtml(rune, { nad: t('life_rune_lbl'), ceka: true }));
 
   var name = _lifeRuneName();
   // 2026-10-11: jeden režim pro všechny. Premium a admin měli strop 2000 místo 1200 tokenů, ale týž prompt a strop se nikdy

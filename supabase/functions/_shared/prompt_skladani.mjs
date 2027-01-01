@@ -2534,6 +2534,38 @@ function runeSvg(rune, opts) {
   return '<svg aria-hidden="true" class="rune-svg ' + cls + '" viewBox="' + sd.vb + '" fill="none" xmlns="http://www.w3.org/2000/svg">' + paths + '</svg>';
 }
 
+// ─── SVĚTLO PO OBRYSU KAMENE (2027-01-01, DECISIONS 2027-01-01 (7)) ───
+// Obíhá tažený kámen, dokud se čeká na text, a jednou oběhne kámen vybraný v mřížce. Rám kamene je v kresbě prstenec z více čar: bere se
+// jen vnější, ta s největším rozsahem. Kresba rámu zná jen m, c, l, h, v (hlídá scripts/verify_cekani.js).
+var _obrysy = {};
+function obrysKamene(key) {
+  if (_obrysy[key] !== undefined) return _obrysy[key];
+  var sd = typeof RUNE_SVGS !== 'undefined' && RUNE_SVGS[key], d = sd && (/ d="([^"]*)"/.exec(sd.paths) || [])[1], x = 0, y = 0, nej = -1, out = '';
+  ((d && d.match(/[mM][^mM]*/g)) || []).forEach(function (cast, i) {
+    var z = cast.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g), abs = z[0] === 'M' || !i, pr = 'l', c = [];
+    x = (abs ? 0 : x) + +z[1]; y = (abs ? 0 : y) + +z[2];
+    var x0 = x, y0 = y, ax = x, bx = x, ay = y, by = y;
+    z.slice(3).forEach(function (k) {
+      if (/^[a-z]$/i.test(k)) { pr = k; return; }   // „10e-4“ je číslo, ne příkaz
+      c.push(+k);
+      if (c.length < ({ c: 6, h: 1, v: 1 }[pr] || 2)) return;
+      if (pr !== 'v') x += c[pr === 'h' ? 0 : c.length - 2];
+      if (pr !== 'h') y += c[c.length - 1];
+      c = []; ax = Math.min(ax, x); bx = Math.max(bx, x); ay = Math.min(ay, y); by = Math.max(by, y);
+    });
+    if ((bx - ax) * (by - ay) <= nej) return;
+    nej = (bx - ax) * (by - ay);
+    var zbytek = cast.replace(/^[mM]\s*[-\d.e]+[\s,]+[-\d.e]+\s*/, '');
+    out = 'M' + x0.toFixed(3) + ',' + y0.toFixed(3) + ' ' + (/^[clhv]/.test(zbytek) ? '' : 'l ') + zbytek + ' z';
+  });
+  return (_obrysy[key] = out);
+}
+// cls: nic = obíhá dokola (čekání) · 'obeh-step' = jednou, pak jde světlo na další kámen výkladu · 'obeh-once' = jednou po vybraném kameni v mřížce
+function obehHtml(r, cls) {
+  var d = r && obrysKamene(r.svg);
+  return d ? '<svg class="obeh' + (cls ? ' ' + cls : '') + '" aria-hidden="true" viewBox="' + RUNE_SVGS[r.svg].vb + '" xmlns="http://www.w3.org/2000/svg"><path pathLength="100" d="' + d + '"/></svg>' : '';
+}
+
 // Pírko Huginna před myšlenkou na konci čtení (owner 2026-10-30 „12. huginn je moc dobrý nápad. udělej pírko“; náhled
 // docs/nahledy/2026-10-29-symbol-myslenky.html, varianta 1). Huginn = Myšlenka v našem kánonu (RUNAR_DESIGN.md, „Huginn a Muninn“).
 // Do té doby ✦ z písma. Model dál píše ✦ jako značku v textu (prompt beze změny) — kresbu dává jen appka: čtení i deník odsud.
@@ -3548,13 +3580,13 @@ function runaDlazdiceHtml(r, p, bezVykladu) {
 // obojí jen do prvního ťuknutí kdekoli. Pak se otisk ani nekreslí.
 function _umiRunu() { return typeof document === 'undefined' || !document.body || !document.body.classList || document.body.classList.contains('knows-rune'); }
 // o: cls = třída kresby · jazyk = jazyk slov, když je jiný než jazyk appky · lore = id textu, ve kterém slovo rozsvítí místo · seg = pořadí části
-// výkladu · misto = místo ve výkladu, stojí pod jménem vystouplé runy
+// výkladu · misto = místo ve výkladu, stojí pod jménem vystouplé runy · ceka = text se teprve píše, kámen obíhá světlo
 function runaKamenHtml(r, o) {
   o = o || {};
   var a = function (k, v) { return v === undefined || v === null || v === '' ? '' : ' data-' + k + '="' + escapeHtml(String(v)) + '"'; };
   return '<button type="button" class="rlbl-glyph" aria-expanded="false" aria-label="' + escapeHtml(tp('rune_meaning_aria', { rune: rnSplit(r).name })) + '"'
     + a('rune', rnSplit(r).name) + a('kw', rk(r, o.jazyk)) + a('lore', o.lore) + a('seg', o.seg) + a('misto', o.misto) + '>'
-    + runeSvg(r, { frame: true, cls: o.cls || '' }) + (_umiRunu() ? '' : '<span class="lesk" style="--d:' + (o.seg || 0) * 0.28 + 's">' + runeSvg(r, { frame: true }) + '</span>') + '</button>';
+    + runeSvg(r, { frame: true, cls: o.cls || '' }) + (o.ceka ? obehHtml(r) : _umiRunu() ? '' : '<span class="lesk" style="--d:' + (o.seg || 0) * 0.28 + 's">' + runeSvg(r, { frame: true }) + '</span>') + '</button>';
 }
 function runaRadaHtml(vice) { return _umiRunu() ? '' : '<span class="note runa-rada">' + escapeHtml(t(vice ? 'helper_glyph' : 'helper_glyph_one')) + '</span>'; }
 // Scéna: kameny v jakémkoli rozmístění a místo pro slova. Výklad má pod sebou ještě řádek, kde vystouplá runa řekne jméno a místo.
@@ -3564,11 +3596,11 @@ function vyzHtml(kameny, vice) {
 }
 // Hlavička obrazovky, jejímž tématem je runa sama (Kolekce, Life Rune, runa dne, čtení jedné runy a jeho záznam v deníku): kámen, pod ním jméno,
 // islandsky i výklad jména. Menší kámen u čtení a v deníku dělá .runa-tema-m.
-// o: nad = řádek nad kamenem · vyznamy = významy pod jménem (jen Kolekce, jinde je ukáže ťuknutí na kámen) · lore a jazyk viz runaKamenHtml.
+// o: nad = řádek nad kamenem · ceka = čeká se na text (světlo po obrysu) · vyznamy = významy pod jménem (jen Kolekce, jinde je ukáže ťuknutí na kámen) · lore a jazyk viz runaKamenHtml.
 function runaTemaHtml(r, o) {
   o = o || {};
   var d = rnSplit(r), kamen = o.bezKamene ? '' : o.vyznamy ? runeSvg(r, { frame: true, cls: 'tema-kamen' })
-    : vyzHtml(runaKamenHtml(r, { cls: 'tema-kamen', lore: o.lore, jazyk: o.jazyk }));
+    : vyzHtml(runaKamenHtml(r, { cls: 'tema-kamen', lore: o.lore, jazyk: o.jazyk, ceka: o.ceka }));
   if (o.vyznamy && d.tr && rk(r).split(',')[0].trim().toLowerCase() === d.tr.toLowerCase()) d = { name: d.name, tr: '' };   // „Kyndill“ a hned pod ním „kyndill, innra ljós…“: jednou stačí
   return (o.nad ? '<div class="tema-nad">' + escapeHtml(o.nad) + '</div>' : '') + kamen
     + '<div class="tema-jmeno">' + escapeHtml(d.name) + '</div>' + (d.tr ? '<div class="tema-vyklad">' + escapeHtml(d.tr) + '</div>' : '')
@@ -3888,8 +3920,9 @@ function _cekaniJazyk() {
     if (m && m.textContent && !MOTTA_CEKANI.some(function (k) { return t(k) === m.textContent; })) m.textContent = _loadingMotto();   // updateUIText chodí i beze změny jazyka
   });
 }
-function _cekaniHtml() {
-  return '<div class="whispers-loading-inner"><span class="whispers-loading-star">' + znackaSvg() + '</span>'
+// sKamenem = nad čekáním stojí tažená runa a světlo nese ona (runaTemaHtml, ceka); bez ní nese světlo značka ᚱ (owner 2027-01-01, W-57)
+function _cekaniHtml(sKamenem) {
+  return '<div class="whispers-loading-inner">' + (sKamenem ? '' : '<span class="whispers-loading-star">' + znackaSvg({ svetlo: true }) + '</span>')
     + '<div class="whispers-loading-label">' + escapeHtml(t('reading_loading')) + '</div>'
     + '<div class="reading-loading-motto">' + escapeHtml(_loadingMotto()) + '</div></div>';
 }

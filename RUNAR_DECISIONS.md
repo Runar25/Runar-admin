@@ -151,3 +151,13 @@
 - **Hranice:** na skutečném telefonu nezkoušeno; v prohlížeči za hlasu 60 snímků/s a 8 % práce.
 - **Nosič:** `scripts/verify_svicka.js`, `scripts/verify_telefon.js`, 4 nové útoky.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`.
+
+## 2027-01-01 (7) — Při čekání na text stojí tažený kámen se světlem; runa dne losuje jako čtení
+
+- **Rozhodl:** owner 2027-01-01 (rozhodnutí, W-57, W-58): *„ano, udělej čekání všude jako v náhledu“*, *„pro runu dne by mohlo byt nahodne losovani jako je v single nez hned primo nahodne vybrana runa“* a o ᚱ v Asku *„o tenhle navrh nechci prijit“*.
+- **Co:** dýchající ᚱ při čekání skončilo. Kámen stojí od začátku tam, kde zůstane nad textem, a světlo jde po jeho vnějším obrysu; ve výkladu od kamene ke kameni (pořadí `_SVETLO_PORADI` v `v2/runar-reading.js`). Kde kámen není, jde světlo značkou ᚱ.
+- **Jinak než náhled:** kameny výkladu mají při čekání velikost, kterou mají nad hotovým textem (40 px, v náhledu 54 a 42), jinak by s příchodem textu poskočily. Časy jsou návrh.
+- **Runa dne:** los trvá asi 5 s místo okamžiku. Při omezeném pohybu padne runa hned, to platí nově i u čtení.
+- **Hranice:** na skutečném telefonu nezkoušeno. Dýchání kamenů, vlákna mezi runami a proměna kamene v text se nestaví (vybírá se z náhledů).
+- **Nosič:** `scripts/verify_cekani.js` (14 zkoušek), 14 útoků v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`.
