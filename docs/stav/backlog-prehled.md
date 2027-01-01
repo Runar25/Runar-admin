@@ -5,7 +5,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 
 **Celkem 96 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 42 · CODE-v4 13 · CODE-web 15 · Cowork 1 · — 10 · 🟡 21
 
-## Čeká na ownera (14)
+## Čeká na ownera (13)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | 2026-12-04 | 28 | Kenaz se sférou: věta 2 o sféře neví, věta 3 jen pokračuje obrazem (hlášení 4f2fb126, čtení ca12831e, S3; C… | Čtení a islandština — co zbývá (prompt prakticky h | 17 |
@@ -19,7 +19,6 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 11 | Ownerova diskuse D–H (uvítání Visitora v menu, statický „Rúnar's welcome“, vysvětlení v Journalu, blok jako… | Účty vypadají a ovládají se stejně — HANDOFF66 (ow | 915 |
 | CODE-tune | 2026-12-21 | 11 | Owner: název · zadní strana (AGNDOFA) · 24 textů (rady proti RUNAR_POPISY_RUN.md) · kde vyhodit dvojí citát… | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 934 |
 | CODE-tune | 2026-12-21 | 11 | The Grid of Fortune | Karty run ke stažení — HANDOFF67, 68 (soubory od 2 | 940 |
-| CODE-v4 | 2027-01-01 | 0 | Otázka runy v Kolekci vypadá jako myšlenka ✦ | Hlášení z appky 2026-12-31 / 2027-01-01 (načtena 2 | 1027 |
 | CODE-tune | 2026-12-28 | 4 | Runa dne V4 pro Kenaz do appky | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1050 |
 | CODE-tune | 2026-12-21 | 11 | fa6b02e7 — úvodní text o runě dne (IS) „má alveg sleppa“: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1076 |
 
@@ -83,7 +82,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tune | 2026-12-21 | 11 | Hlas runy dne — doplněk k 5006ae34 | Hlášení z appky 2026-11-19 — co v tahu nezůstalo h | 1068 |
 | CODE-tune | 2026-12-26 | 6 | Deník runy dne — vlastní zápis | Tree — pozastavené signály + vrstva významu (konso | 150 |
 
-## CODE-v4 (12, nejstarší nahoře)
+## CODE-v4 (13, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-v4 | — | ? 🟡 | 322156bc, 1e9ecdd1 — Kenaz (v974), Pro CODE-v4: | Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-2 | 1034 |
@@ -98,6 +97,7 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-v4 | 2026-12-28 | 4 | Obraz s tužkou (K51): islandská věta říká něco navíc | Čtení a islandština — co zbývá (prompt prakticky h | 11 |
 | CODE-v4 | 2026-12-28 | 4 | [v4] Životní runa | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 93 |
 | CODE-v4 | 2026-12-31 | 1 | Statický text o runě z dnešních textů runy dne | V4 — co si owner nechal na později (2026-12-08, CO | 1017 |
+| CODE-v4 | 2027-01-01 | 0 | Otázka runy v Kolekci vypadá jako myšlenka ✦ | Hlášení z appky 2026-12-31 / 2027-01-01 (načtena 2 | 1027 |
 
 ## CODE-web (12, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |

@@ -1024,7 +1024,7 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
 - [x] ✅ *(opraveno 2027-01-01, `_notaBlikni` v `v2/runar-svicka.js` · ověřeno 2027-01-01 `verify_svicka.js`)* **Nota u hlasu při ťuknutí zlatě blikne** (c2eccded, v1047, runa dne; owner: *„bylo by hezké kdyby problikla. Zlaté. Zapnout, vypnout zvuk“*) → CODE-tune.
   Při zapnutí i vypnutí, na všech místech s notou (`.nota-misto`, `.svp-nota`). Rozsvítí se jen nota, ne celý řádek: bliknutí celého prvku owner
   vytkl 2026-10-11 a 2026-10-20 (runar-reader.css, `-webkit-tap-highlight-color`). Světlo už v CSS je (`svpDech`); při omezeném pohybu bez animace.
-- [ ] **Otázka runy v Kolekci vypadá jako myšlenka ✦** (dc6fc4b8, v1050, Tiwaz) → text CODE-v4, čeká na ownera (W-51 v `docs/stav/CODE-web.md`).
+- [ ] **Otázka runy v Kolekci vypadá jako myšlenka ✦** (dc6fc4b8, v1050, Tiwaz) → vede CODE-v4: podoba i slova (owner 2027-01-01, H353), po runě dne (V-184).
   Je to otázka runy (4. odstavec `coll_rune`), od 2026-12-27 schválně ve stejném vzhledu jako ✦. Změřeno 2027-01-01 v EN: otázka má 11–24 slov
   (✦ smí mít 12), do 12 se vejdou 3 z 25, 15 z 25 jsou dvě otázky spojené pomlčkou. Týž odstavec je zdroj konce čtení (`_runeQuestion`), takže jeho
   změna mění i čtení.
