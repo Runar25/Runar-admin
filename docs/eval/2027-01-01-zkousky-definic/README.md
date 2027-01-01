@@ -294,7 +294,7 @@ Neplatí: že §9 je první návrh tohoto druhu. Je to nejmíň čtvrtý; to vid
 **Riziko:** bez schválených sfér se část textů možná přepíše; proto jedno čtení na runu, ne tři.
 
 ## 11. Plán zkoušek A a B, druhé znění: ze sfér (H377, H378)
-**Rozhodnutí ownera:** k V-206 ano, obojí; napřed přesný plán. K prvnímu znění plánu: nevidí v něm sféry a plán má podle něj díry. **Nic z toho neběží, dokud owner neřekne ano (V-208).**
+**Rozhodnutí ownera:** k V-206 ano, obojí; napřed přesný plán. K prvnímu znění plánu: nevidí v něm sféry a plán má podle něj díry. **Nic z toho neběží.** Kroky a pořadí vlastní `docs/postup-v4.md`: napřed owner schválí význam, sféry a napětí, runu po runě od Hagalazu, ty se zapíšou do hesel run, teprve potom obrazy. Významu v tabulce chybí druhá strana runy a čím není (karta sfér, řádek *core of a rune*), proto se sféry zatím neschvalují. Krok bez schváleného předchozího není ani zkouška (H379).
 
 **Kde byla chyba.** První znění vzalo význam z Kolekce a napětí ze semínek runy dne. Přitom od 12-03 leží v `docs/eval/2026-11-26-v4-sfery/knihovna/sfery-vrstvy.json` po třech sférách pro Isu, Gebo, Raidho a Hagalaz a jedna pro Jeru, s citacemi z ownerových popisů, životní situací a stínem,
 a mapa sfér 25 run, kterou owner označil za dobrý základ (H124). `zdroje.js` hlásil jen „runa nemá heslo“ a já dál nehledal. Nástroj teď na návrh sfér ukáže.
@@ -326,7 +326,7 @@ Zbývá hlídat: *What Still Stands* a *Not Like Before* jsou si blízko; *Findi
 **A. Kroky.**
 | # | co | kdo | kdy zastavit |
 |---|---|---|---|
-| 1 | owner škrtá ve sférách výš | owner | runa bez sféry → nejde dál |
+| 1 | owner schválí význam, tři sféry a napětí každé runy; zapíšou se do `docs/runy/` | owner | runa bez schválených sfér → nejde dál |
 | 2 | ke každé sféře dva nové obrazy; pochválené jen tam, kam patří: sušenka a most dvou břehů (*The Open Hand*, *Made by Two*), cesta přes trávu (*Finding the Pace*), strom s kořeny (*What Still Stands*), ledopád (*Standing Still*) | já | obraz ukazuje jen jednu stranu |
 | 3 | soudce vidí jen větu a řekne, jaké dvě věci tam člověk může udělat a co která stojí (H348). Na sféru postoupí **jeden** obraz: obě strany musí doložit slovy věty, při shodě ten, který se lidem stává častěji. Ostatní zůstanou v labu i s důvodem | slepý soudce | neprojde žádný → sféra jde zpět, ne dál |
 | 4 | **owner vidí jeden obraz na sféru, 15 vět, a škrtá** | owner | u runy nezbude žádný → nové obrazy, ne čtení |
@@ -335,9 +335,9 @@ Zbývá hlídat: *What Still Stands* a *Not Like Before* jsou si blízko; *Findi
 | 7 | vrácený text smí dostat jednu opravu; owner vidí původní i opravené znění. Počítá se, kolik prošlo **bez opravy** | já | druhá oprava není |
 | 8 | **owner dostane napřed Hagalaz a Jeru, pak Isu, Gebo a Raidho; všech pět v každém případě** | owner | — |
 | 9 | první vybrané čtení islandsky, psané islandsky ze stejného obrazu a napětí, ne přeložené; nástroje §2 a slepý čtenář | já + čtenář | nejde napsat bez změny děje → změní se způsob psaní |
-Mimo zkoušku zůstává Lucerna 1, Lucerna 2, runa dne a životní runa: zkouší se, jestli cesta do šířky nese, ne celá runa. Podagentů ještě pět. Štítek „package MISSING, trial V-206“, výjimka, kterou `verify_zdroje.js` už zná. Do knihovny a do appky nejde nic bez dalšího ano.
+Mimo zkoušku zůstává Lucerna 1, Lucerna 2, runa dne a životní runa: zkouší se, jestli cesta do šířky nese, ne celá runa. Podagentů ještě pět. Výjimka „package MISSING, trial“ padá: text ke sféře runy bez schválených sfér `verify_zdroje.js` nepustí. Do knihovny a do appky nejde nic bez dalšího ano.
 
-**B. Zrcadlo od modelu appky (P26).** Zadání: `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zadani_zrcadlo.js` (jen vypisuje), volání `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zkouska_zrcadlo.js`, očekávání předem `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/ocekavani.md`.
+**B. Zrcadlo od modelu appky (P26).** Přijde na řadu až v kroku Zrcadlo, ne souběžně s obrazy. Zadání: `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zadani_zrcadlo.js` (jen vypisuje), volání `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zkouska_zrcadlo.js`, očekávání předem `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/ocekavani.md`.
 Čtení: konvice, tužka, oheň na pláži, pochodeň (psaná Zrcadla ✅ #171, #220, #209, #206) a lžíce (psané #230 🔶). Skript ověřuje, že Zrcadlo patří k napětí svého čtení: pochodeň je v kódu `vrchol`, napětí 3.1b, #206. Věta 2 je první znění z appky; druhé má jen lžíce.
 **Dvě ramena** místo dvou stejných běhů: A jen otázka, B otázka a řádek o ceně. Pět čtení × dvě ramena = 10 volání.
 Postava z appky nařizovala „second person“, Zrcadlo je bez „you“ (H288): tenhle jeden řádek je vyměněný, zbytek je slovo od slova.

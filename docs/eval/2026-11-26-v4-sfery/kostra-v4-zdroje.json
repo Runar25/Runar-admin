@@ -5384,6 +5384,23 @@
      "nenalezeno"
     ]
    }
+  },
+  "H379": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "chat 2027-01-01 22:48.",
+   "otazka": "Why is there no exact description of what we make in V4 and from what?",
+   "vyklad": "One short page with the order of work and the only source for each step. No step starts before the owner approved the one before it, and every proposal says what it was made from and what is missing in it (docs/postup-v4.md).",
+   "puvod": {
+    "otisk": "7fe0ac381977",
+    "kde": [
+     "2027-01-01 22:48 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }

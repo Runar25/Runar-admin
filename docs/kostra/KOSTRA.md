@@ -328,7 +328,7 @@ Jak s kterým vstupem model pracuje (kolik převezme, do které věty, co si v o
 |---|---|---|---|---|---|---|---|
 | P09 | 2026-11-23 | Úhly pohledu ve větě 3 (dvě strany, bod zlomu, přehlížená stránka …) | K3 | — | data pro 5 run; úhly podle Gemini jako druhy, obsah z ownerových popisů | 2026-11-23 „ano, přesně tak“ | až po krocích 1–3 plánu |
 | P22 | 2026-12-01 | Kenaz se sférami ve v2 (sféra = obraz ze sféry + slovo významu sféry) | K1 K2 | — | tabulka obraz × sféra: každý obraz unese právě jednu sféru (slepý soudce); 6 nových obrazů, IS ověřeno | 2026-12-01 „udělej mi to na Kenaz a já ho budu testovat na produkci“ | CODE-tune zapíše řádky do RUNE_IMAGES; owner testuje a pošle rozbor |
-| P26 | 2027-01-01 | Živé Zrcadlo V4: sol 6 bez přemýšlení píše Zrcadlo k hotovému čtení (Kenaz) | K6 | — | — | 2027-01-01: „ano, pusť obojí, pět run i živá Zrcadla. napred mi ale rekni jak chces presne zacit!“ | pustit až po ano k plánu (V-208, lab §11) |
+| P26 | 2027-01-01 | Živé Zrcadlo V4: sol 6 bez přemýšlení píše Zrcadlo k hotovému čtení (Kenaz) | K6 | — | — | 2027-01-01: „ano, pusť obojí, pět run i živá Zrcadla. napred mi ale rekni jak chces presne zacit!“ | pustit až v kroku Zrcadlo (docs/postup-v4.md, lab §11) |
 
 ## Pokusy: nápad
 

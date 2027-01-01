@@ -1,13 +1,14 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-208
+**Poslední číslo otázky:** V-209
 
 ## Cíl
-- V4 uklizená 2027-01-01 (H364); teď Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
+- **Schválené texty pro 25 run, EN a IS.** Kenaz je vzor. „Dokončit Kenaz“ znovu nenavrhovat (H376).
 
 ## Další krok
-- **Před každým návrhem o vrstvě celá stránka `kostra/vrstvy-v4.md`**; z uříznutého výpisu nic netvrdit (H366). **Nejdřív V-208**: plán A a B ze sfér, lab zkoušek §11; po ano obrazy a P26. Cíl = texty pro 25 run. „Dokončit Kenaz“ znovu nenavrhovat. Do odpovědi neladit definice a neptat se na V-182, V-191 až V-203.
-- **Obraz před čtením** (H348, lab kontroly §13): napětí → nové obrazy → soudce → owner vybere → čtení; postavy a zákazy lab §14; čeká na V-176, V-177, V-179. List: lab §12. Potom zásoba ✦ a Zrcadlo („Needed to write“). Napřed vlastní rozbor (H314).
+- **V4 se dělá jen v tomhle pořadí: význam runy → tři sféry → napětí → obraz → čtyři věty → ✦ → Zrcadlo → Lucerna.** Krok nezačne, dokud owner neschválil předchozí, ani na zkoušku. Z čeho se co bere: `docs/postup-v4.md`, přečíst celý před každým návrhem. **Teď V-209**; po ano list Hagalazu (kroky 1 až 3: význam i s druhou stranou a čím není, sféry, napětí), pak Gebo, Jera, Isa, Raidho. Sféry v labu zkoušek §11 jsou podklad. P26 až v kroku Zrcadlo.
+- Před návrhem o vrstvě i celá `kostra/vrstvy-v4.md` (H366). Neptat se na V-182, V-191 až V-203.
+- **Obraz před čtením** (H348, lab kontroly §13): napětí → nové obrazy → soudce → owner vybere → čtení; postavy a zákazy lab §14; čeká na V-176, V-177, V-179. List: lab §12. Napřed vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje.
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
 - Po bloku a po zhuštění projdi postup, kartu rozhraní a zprávy ownera jinde.
@@ -16,11 +17,11 @@
 
 ## Pozor na
 - Verze textu vychází z poslední povedené a mění jednu věc; před psaním registr k vrstvě (H219, H244).
-- Výklady: žádný text není schválený. Isa a Tiwaz nemají schválené sféry: obrazy ani čtení až po nich.
+- Výklady: žádný text není schválený.
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- **V-208** začít podle plánu §11 ze sfér? (V-206 → ano, H377; V-207 nahrazena, H378)
+- **V-209** sedí pořadí v `docs/postup-v4.md`? (V-208 nahrazena, H379)
 - Čekají na výsledek zkoušek, texty ve `vrstvy-v4.json`: **V-191** · **V-192** · **V-193** · **V-194** · **V-195** · **V-196** · **V-197** · **V-198** · **V-199** návštěvník · **V-201** · **V-202** · **V-203** hlas. **V-200** méně přidávaného textu natrvalo?
 - **V-187** zdarma pro registrované? · **V-188** chybí něco v pohledech (karta sfér)? · **V-189** nadpis FOR TODAY?
 - **V-171** je heslo §6.1 (M1 a M6) ten rozklad, který owner myslel? Po „ano“ přejde na něj kontrola v `zdroje.js` a vzorový list skládá skript.

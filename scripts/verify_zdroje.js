@@ -52,6 +52,11 @@ function kontrola(cti, existuje, hesla, staged, pridane) {
     // opravit?“): štítek návrhu v záznamu pokusů nebo v labu (… · V4 · proposal · package <otisk>) se přepočítá; hlásí-li balíček pro ten druh
     // a runu MISSING, zápis neprojde. Výjimka jen se značkou „package MISSING“ a důvodem v témže řádku (návrh vznikl dřív, owner ho přesto chce vidět).
     for (const r of (pridane ? pridane(s) : t).split('\n')) {
+      // 2027-01-01 (H379): bez schválených sfér se text ke sféře nepíše ani na zkoušku. Výjimka „package MISSING“ i štítek bez otisku balíčku
+      // tudy pustily plán pěti run, který začínal obrazy. Pořadí kroků: docs/postup-v4.md.
+      const q = r.match(/(?:^|[|*\s])(single|image|mirror|lantern|thought) · ([A-Z][a-z]+)(?:, [A-Z][a-z]+)* · [^|]*?· V4 · proposal/);
+      const bezSfer = q ? Z.balicek(q[1], 'V4', [q[2]], null, { cti: (x) => cti(x) }).chybi.filter((x) => /^sféry runy/.test(x)) : [];
+      if (bezSfer.length) { v.push(s + ': návrh „' + q[1] + ' · ' + q[2] + '“, ale runa nemá schválené sféry — napřed sféry ownerovi (docs/postup-v4.md), výjimka není'); continue; }
       const m = r.match(/(?:^|[|*\s])([a-z][a-z ]*?) · ([A-Z][a-z]+)(?:, [A-Z][a-z]+)* · [^|]*?· (V4|v2) · (?:proposal|BLOCKED) · package ([0-9a-f]{10})/);
       if (!m || /package MISSING/.test(r)) continue;
       const b = Z.balicek(m[1].trim(), m[3], [m[2]], null, { cti: (x) => cti(x) });
@@ -87,8 +92,14 @@ function test() {
   chk('7. nestaged návrh se nehlídá', R({ [NV]: '<!-- balicek: kind=mirror version=V4 runes= fingerprint=0000000000 -->\n' }, []).length === 0);
   // 2026-12-19: štítek návrhu u runy, jejíž balíček hlásí MISSING (Isa bez hesla v sadě → chybí záznam pokusů i oddíl) → FAIL; se značkou projde
   const ZK = 'docs/runy/isa.zkouseno' + '.md';
-  chk('8. štítek návrhu s balíčkem MISSING → FAIL', R({ 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package eee87d29e6 — x |\n' }, [ZK]).some((x) => /MISSING/.test(x)));
-  chk('9. týž štítek se značkou „package MISSING“ a důvodem projde', !R({ 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package eee87d29e6 — x | ⚠ package MISSING: written before, H198 |\n' }, [ZK]).some((x) => /MISSING/.test(x)));
+  chk('8. štítek návrhu bez schválených sfér → FAIL', R({ 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package eee87d29e6 — x |\n' }, [ZK]).some((x) => /nemá schválené sféry/.test(x)));
+  const KS = K.replace('| entry |', '| entry + spheres |'), L19 = (konec) => '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal' + konec + ' |\n';
+  const SE = S['docs/runy/isa.md'] + '## 4. Spheres ✅ (owner 2026-12-08, H120)\n', KN = KS.replace('`kostra/runar.md`', '`kostra/neni' + '.md`');
+  chk('9. sféry jsou, chybí něco jiného: se značkou „package MISSING“ a důvodem projde, bez ní ne', !R({ 'kostra/KOSTRA.md': KN, 'docs/runy/isa.md': SE, [ZK]: L19(' · package eee87d29e6 — x | package MISSING: written before') }, [ZK]).some((x) => /MISSING/.test(x))
+    && R({ 'kostra/KOSTRA.md': KN, 'docs/runy/isa.md': SE, [ZK]: L19(' · package eee87d29e6 — x') }, [ZK]).some((x) => /MISSING/.test(x)));
+  chk('15. bez schválených sfér výjimka „package MISSING“ nepomůže → FAIL', R({ 'kostra/KOSTRA.md': KS, [ZK]: L19(' · package eee87d29e6 — x | package MISSING, trial') }, [ZK]).some((x) => /nemá schválené sféry/.test(x)));
+  chk('16. bez schválených sfér neprojde ani štítek bez otisku balíčku → FAIL', R({ 'kostra/KOSTRA.md': KS, [ZK]: L19(' — x') }, [ZK]).some((x) => /nemá schválené sféry/.test(x)));
+  chk('17. se schválenými sférami štítek bez otisku projde', !R({ 'kostra/KOSTRA.md': KS, 'docs/runy/isa.md': SE, [ZK]: L19(' — x') }, [ZK]).some((x) => /sféry/.test(x)));
   { const zm = { 'kostra/KOSTRA.md': K.replace('| entry |', '| entry + spheres |'), [ZK]: '| 19 | mirror · Isa · M1 · v1 (new) · V4 · proposal · package 0000000000 — x | 2026-12-19 | 🔶 | x |\n' };
     const s = Object.assign({}, S, zm), c = (p) => (p in s ? s[p] : null);
     chk('10. starý návrh v záznamu (commit ho nepřidává) další zápis neblokuje', kontrola(c, (p) => p in s, ['docs/runy/isa.md'], [ZK], () => '| 20 | poznámka |').length === 0);

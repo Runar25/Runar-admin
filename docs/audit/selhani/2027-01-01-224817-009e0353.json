@@ -1,0 +1,11 @@
+{
+ "cas": "2027-01-01 22:48:17",
+ "session": "009e0353-0042-4269-aa26-9eb8b84a51d4",
+ "lane": "CODE-v4",
+ "citace": "ja uprimne vubec nevim z ceho porad neber ty nepresny data. ani m=nevis ze v4 delame ze sfera a ja se kurva tak snazil aby jsi v tom udelal porad a vedel presne co delame. pak zase zjistim ze to nevis! jak je tohle mozne? jakto, ze nemas presny popis co delame a z ceho? jak to, ze te musime opravovat? jak to ze to kurva nemas zapsane. do pice tohle je porad dokola. presne kvuli tomu jhsme zasekli ",
+ "co": "Plán pro pět run (91ceb5d) začínal obrazy, ačkoli runy neměly schválené sféry, a významy bral z Kolekce. I opravené znění (ca8eb60) nechalo výjimku „package MISSING, trial“. Totéž se stalo 2026-12-19 u obrazů Isy.",
+ "kde_bydlelo": "docs/kostra/stav-run.md (Isa: „další krok sféry, obrazy ani čtení se nepíšou“) · docs/stav/CODE-v4.md „Pozor na“ · zdroje.js hlásil MISSING · návrhy sfér v knihovna/sfery-vrstvy.json. Celé pořadí od významu po Lucernu nestálo nikde pohromadě a stránka vrstev krok sféra nemá.",
+ "trida": "ukázáno-přejito",
+ "zabrani": "scripts/verify_zdroje.js: návrh obrazu, čtení, ✦, Zrcadla a Lucerny u runy bez schválených sfér neprojde commitem, výjimka ani štítek bez balíčku nepomůžou (testy 15–17). docs/postup-v4.md = pořadí a zdroje na jednom listu, řádek v kostra/KOSTRA.md se načte každé session a první věta dalšího kroku ve stavu po každém zhuštění. Hranice: návrh napsaný jen do zprávy ownerovi stroj nevidí.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}

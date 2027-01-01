@@ -1,0 +1,30 @@
+# Co děláme ve V4 a z čeho
+
+**Vlastní jen:** pořadí práce na runě a u každého kroku jediné místo, odkud se bere. Pravidla sama tu nejsou, stojí v jmenovaném souboru.
+**Cíl:** schválené texty pro 25 run, anglicky a islandsky. Kenaz je vzor, další runy se dělají stejně (H208, H375).
+**Proč tenhle list je (H379):** pořadí nikde nestálo celé a plán pro pět run začal obrazy, ačkoli runy neměly schválené sféry.
+
+## Pořadí: každý krok vzniká z předchozího
+| # | krok | vzniká z | jediné místo pravidel | dál pustí |
+|---|---|---|---|---|
+| 1 | **význam runy**: co v životě dělá, jaká je její druhá strana a čím není | ownerův popis runy, `RUNAR_POPISY_RUN.md` | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`, řádek *core of a rune*; vzor `docs/runy/kenaz.md` oddíly 2, 5 a 5.1 | owner |
+| 2 | **tři sféry**: která událost z podstaty runy se v životě děje, jméno a stín | význam | tamtéž, řádky *sphere* a *name of a sphere* | owner |
+| 3 | **napětí**: jedno až dvě na sféru, dvě poctivé strany | sféra | tamtéž, řádek *tension* | owner |
+| 4 | **obraz**, který tu událost ukáže na známém místě, a pod ním rozklad | napětí | `docs/postup-obraz.md`; rozklad: karta sfér, řádek *breakdown under the image* | slepý soudce (oddíl 3 postupu), pak owner |
+| 5 | **čtení**: čtyři věty | obraz a napětí | `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` | slepý čtenář, pak owner |
+| 6 | **myšlenka ✦** (Rune Seeker) | hotové čtení | `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` | owner |
+| 7 | **Zrcadlo** (Standard, Premium; místo ✦, nečeká na ni) | hotové čtení | `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md` | owner |
+| 8 | **Lucerna 1 a 2** | Zrcadlo | `docs/eval/2026-11-26-v4-sfery/kostra-v4/lucerna.md` | owner |
+| 9 | **islandsky** | stejný obraz a napětí, nepřekládá se | `docs/pravidla.md` §2 | nástroje, owner |
+
+Vedle toho: **runa dne** jde z významu runy, na sféry čekat nemusí (`docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md`). **Životní runa** jde z hesla runy a má vlastní stavbu
+(`docs/postup-zivotni-runa.md`). **Výklady** přijdou až po jednotlivém čtení (`docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`).
+Pro každý text navíc platí `kostra/runar.md` a `kostra/pravidla-textu.json`. Kde která runa je: `docs/kostra/stav-run.md` (skládá stroj).
+
+## Pravidla
+1. **Krok nezačne, dokud owner neschválil ten před ním.** Ani „jen na zkoušku“. Jen kroky 1 až 3 jedné runy se ukazují společně na jednom listu. Schválené stojí v hesle `docs/runy/<runa>.md`; runa bez hesla je na kroku 1.
+2. **Napřed se podívat, co už je:** heslo runy a její záznam pokusů `docs/runy/<runa>.zkouseno.md`. Schválený text se ukáže, nepíše se znovu.
+3. **Před psaním** `node scripts/utils/zdroje.js "<druh>" V4 --rune <Runa>`. Řekne-li MISSING, nepíše se. Stopkou je i neschválená definice vrstvy: dnes Zrcadlo (V-197), Lucerna 2 (V-198) a runa dne (V-194).
+4. **Z ničeho jiného se nebere.** Laby, archiv, rozhovory s Gemini, texty dnešní appky ani semínka runy dne nejsou zdroj, ani když na ně některý postup odkazuje. Co je v nich dobré, jde ownerovi jako návrh do kroku, kam patří. Text Kolekce místo chybějícího hesla (H179) se pro sféry a texty V4 nepoužije.
+5. **Návrh ownerovi začíná řádkem:** krok · runa a sféra · z čeho vznikl · co v něm chybí. Pak štítek podle `kostra/KOSTRA.md` „Label of a draft“; text jen anglicky.
+6. **Chybí-li něco, je to krok zpátky,** ne výjimka.
