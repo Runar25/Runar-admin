@@ -95,6 +95,13 @@ const spatneIkony = [1.5, 2, 2.25, 2.625, 2.75, 3, 3.5, 4].filter((h) => !/runar
 rekni(!spatneIkony.length, 'na ploše je Rúnar, při startu zlaté ᚱ' + (spatneIkony.length ? ' — NE na displeji ' + spatneIkony.join(', ') + '×' : ''));
 
 (async () => {
+  // Hostování na Cloudflare (hosting/src/index.ts, 2027-01-01): adresa, která neexistuje, otevře člověku appku; chybějící soubor zůstane 404.
+  const host = (await import(require('url').pathToFileURL(D + '../hosting/src/index.ts').href)).default;
+  const odp = (cesta, rezim) => host.fetch({ url: 'https://app.therunekeeper.com' + cesta, method: 'GET', headers: new Headers(rezim ? { 'Sec-Fetch-Mode': rezim } : {}) },
+  { ASSETS: { fetch: async () => new Response(null, { status: 404 }) } });
+  const str = await odp('/index.html', 'navigate'), obr = await odp('/icons/neni.png', 'no-cors'), kon = await odp('/neni.html', '');
+  rekni(str.status === 302 && str.headers.get('Location') === 'https://app.therunekeeper.com/runar-reader.html' && obr.status === 404 && kon.status === 404,
+    'neexistující adresa otevře appku, chybějící soubor je dál 404 (' + [str.status, obr.status, kon.status].join(', ') + ')');
   const ano = await prevzeti(true), ne = await prevzeti(false);
   rekni(!!ano && ano.odpovedelo === true, 'nová verze převezme okno, až ohlásí, že je načtené');
   rekni(!!ne && ne.cekalo[0] === 5000, 'okno, které neodpoví, novou verzi zdrží nejvýš 5 s', JSON.stringify(ne));

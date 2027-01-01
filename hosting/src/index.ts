@@ -24,6 +24,11 @@ export default {
 		hlavicky.delete("Range");
 		hlavicky.delete("If-Range");
 		const cely = await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers: hlavicky }));
+		// Překlep v adrese nebo /index.html: člověk dostal prázdnou bílou stránku (2027-01-01). Kdo otevírá stránku, jde do appky; chybějící
+		// soubor (obrázek, skript, kontrola appka_nasad.py --over) dostane dál 404, ať se chyba pozná.
+		if (cely.status === 404 && request.method === "GET" && request.headers.get("Sec-Fetch-Mode") === "navigate") {
+			return new Response(null, { status: 302, headers: { Location: new URL("/runar-reader.html", request.url).href, "Cache-Control": "no-store" } });
+		}
 		if (cely.status !== 200 || !new URL(request.url).pathname.includes("/audio/")) return cely;
 
 		const h = new Headers(cely.headers);

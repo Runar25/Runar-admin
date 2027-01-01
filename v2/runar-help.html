@@ -73,8 +73,9 @@
         <p>You come with a question — or without one. Both are welcome.</p>
         <p>Before the stones speak, Rúnar asks a few things: your name, the area of life you are moving through, and what you are seeking. Not to judge. To listen more precisely.</p>
         <p>Then you draw. One rune from twenty-five — the Blank among them, the rune of the unknown. What follows is one reading, in a single flow: what the rune carries for you today, told through one image.</p>
-        <p><em>The runes do not decide your path. They help you remember it.</em></p>
       </div>
+      <!-- motto plní applyContent z UI_TEXT.hero_quote, tady jen záloha bez JS; do 2027-01-01 tu zůstala věta, kterou owner 2026-12-16 v appce nahradil -->
+      <div class="help-block-body"><p><em id="motto">The runes do not predict your fate. They show where to look.</em></p></div>
     </div>
   </div>
 
@@ -263,8 +264,7 @@ const CONTENT = {
     // Blank se nepočítá dvakrát (25 run včetně něj) a kolekce = Rúnarův text a hlas, ne „tón“. Statické HTML výš nese totéž.
     's1-body':       `<p>You come with a question — or without one. Both are welcome.</p>
       <p>Before the stones speak, Rúnar asks a few things: your name, the area of life you are moving through, and what you are seeking. Not to judge. To listen more precisely.</p>
-      <p>Then you draw. One rune from twenty-five — the Blank among them, the rune of the unknown. What follows is one reading, in a single flow: what the rune carries for you today, told through one image.</p>
-      <p><em>The runes do not decide your path. They help you remember it.</em></p>`,
+      <p>Then you draw. One rune from twenty-five — the Blank among them, the rune of the unknown. What follows is one reading, in a single flow: what the rune carries for you today, told through one image.</p>`,
     // 2026-10-21 (owner „7. ano“): výklady a Ask; strom ne — vidí ho jen admin (treeVisibleFor). Tabulky plní applyContent z configu.
     's9-lbl':        'SPREADS',
     's9-body':       `<p>Besides a single rune, Rúnar lays out spreads: several runes at once, each in its own place, read together as one story. You choose the spread before you draw.</p><p>Every spread is open to everyone who walks with Rúnar, at any time of the year. The free reading you get when you join is for a single rune; a spread costs more {casts}, as listed below.</p>`,
@@ -325,8 +325,7 @@ const CONTENT = {
     's1-lbl':        'HVERNIG LESTUR VIRKAR',
     's1-body':       `<p>Þú mátt koma með spurningu — eða koma án hennar. Hvort tveggja er velkomið.</p>
       <p>Áður en steinarnir tala spyr Rúnar þig nokkurra spurninga. Hann spyr um nafnið þitt, um það svið lífsins sem þú ert að fást við og um það sem þú leitar að. Ekki til að dæma, heldur til að hlusta betur.</p>
-      <p>Síðan dregurðu. Ein rún af tuttugu og fimm — Auða rúnin, rún hins óþekkta, er ein þeirra. Það sem kemur á eftir er einn samfelldur lestur: það sem rúnin ber þér í dag, sagt í gegnum eina mynd.</p>
-      <p><em>Rúnirnar ákveða ekki leið þína. Þær hjálpa þér að muna hana.</em></p>`,
+      <p>Síðan dregurðu. Ein rún af tuttugu og fimm — Auða rúnin, rún hins óþekkta, er ein þeirra. Það sem kemur á eftir er einn samfelldur lestur: það sem rúnin ber þér í dag, sagt í gegnum eina mynd.</p>`,
     // 2026-10-21: Greynir OK; korpus „leggur út“ 745×, „spurt út í“ 1361×, „út frá lestrinum“ 13×, „í boði með“ 1221×, „með áskrift“ 2052×.
     's9-lbl':        'LAGNIR',
     's9-body':       `<p>Auk einnar rúnar leggur Rúnar út lagnir, nokkrar rúnir í einu, hverja á sínum stað, og les þær saman sem eina sögu. Þú velur lögnina áður en þú dregur.</p><p>Allar lagnir standa öllum opnar sem ganga með Rúnari, hvenær sem er ársins. Ókeypis lesturinn sem þú færð við skráningu er fyrir eina rún, en lögn kostar fleiri {casts}, eins og sést hér fyrir neðan.</p>`,
@@ -410,6 +409,8 @@ function applyContent() {
       el.textContent = c[id];
     }
   });
+  var _mo = document.getElementById('motto');
+  if (_mo) _mo.textContent = UI_TEXT[lang].hero_quote.replace(/<br[^>]*>/g, ' ').replace(/^"|"$/g, '');
   // Řádky tabulky tierů: jména z TIERS, karta z VOCAB jako položka menu appky ('+ ' + vl('card')), štítek „soon“ ze slovníku (§10).
   // Do 2026-10-11 měly id jen předplatné; VISITOR, RUNE SEEKER, „+ READING CARD“ (VOCAB říká Rune Reading Card) a „soon“ zůstávaly
   // v islandské nápovědě anglicky (procházka CODE-read). Zaseklou angličtinu hlídá smoke ㊽.

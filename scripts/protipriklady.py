@@ -310,6 +310,9 @@ PRIPADY = [
  ('chyti', 'verify_code_doc_refs.js', 'v2/runar-app.js', 'append', '', '\n// podrobnosti viz docs/neexistuje-protipriklad-xyz' + '.md\n'),
  ('chyti', 'verify_contract_wiring.js', 'v2/runar-character.js', 'replace', 'function _registerContext(seeking, lang) {', "function _registerContext(seeking, lang) { return '';"),
  ('chyti', 'verify_page_copies.js', 'v2/runar-help.html', 'replace', 'id="s1-lbl">HOW A READING WORKS', 'id="s1-lbl">HOW A READING WORKED'),
+ ('chyti', 'verify_page_copies.js', 'v2/runar-help.html', 'replace', 'They show where to look.</em>', 'They help you remember it.</em>'),   # stará věta z doby před 2026-12-16
+ ('chyti', 'verify_privacy_tabulky.js', 'v2/runar-journal.js', 'replace', "sessionStorage.setItem('runar_rozepsane',", "sessionStorage.setItem('runar_neco_noveho',"),   # klíč, o kterém zásady mlčí
+ ('chyti', 'verify_privacy_tabulky.js', 'v2/runar-privacy.html', 'regex', 'what you wrote in the journal but have not saved, ', ''),
  ('chyti', 'verify_ui_text_used.js', 'v2/runar-translations.js', 'replace', "    opus_toggle:      'Read with Opus 5 (test)',", "    opus_toggle:      'Read with Opus 5 (test)',\n    zz_protipriklad_mrtvy: 'dead key',"),
  ('chyti', 'verify_runar_root.js', 'scripts/utils/stats.js', 'append', '', "\nconst _protiCesta = 'C:/Users/zkuku/Downloads/" + "Runar-admin/v2';\n"),
  ('obchazka', 'verify_runar_root.js', 'scripts/utils/stats.js', 'append', '', "\nconst _protiCesta2 = 'C:" + chr(92) * 2 + "Users" + chr(92) * 2 + "zkuku" + chr(92) * 2 + "Downloads" + chr(92) * 2 + "Runar-admin';\n"),
@@ -757,6 +760,8 @@ PRIPADY = [
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/send-line/index.ts', 'replace', '  if (!poslano) {', '  if (false) {'),
  # 2026-12-29: nová verze appky (jeden celek, bez signálu, převzetí okna) a odchod účtu (odhlášení, upozornění, QR karta, runa dne)
  ('chyti', 'verify_sw_shell.js', 'v2/sw.js', 'replace', "  './runar-help.html',", ''),
+ ('chyti', 'verify_sw_shell.js', 'hosting/src/index.ts', 'replace', 'cely.status === 404 && request.method', 'false && request.method'),   # překlep v adrese = prázdná stránka
+ ('chyti', 'verify_sw_shell.js', 'hosting/src/index.ts', 'replace', ' && request.headers.get("Sec-Fetch-Mode") === "navigate"', ''),   # chybějící soubor by se tvářil jako stránka
  ('chyti', 'verify_sw_shell.js', 'v2/sw.js', 'replace', '.then(oknaNactena)', ''),
  ('chyti', 'verify_sw_shell.js', 'v2/sw.js', 'replace', '  setTimeout(hotovo, 5000);', ''),
  ('chyti', 'verify_verze_hlaseni.js', 'v2/sw.js', 'replace', 'JS_SHELL.includes(soubor)', "JS_SHELL.includes(soubor) && !soubor.endsWith('.html')"),   # HTML zase ze sítě
@@ -906,6 +911,8 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-auth.js', 'replace', ": _authVypadek(res.error) ? t('auth_offline')", ''),   # výpadek = špatný kód
  ('chyti', 'verify_neztratit.js', 'v2/runar-svicka.js', 'replace', '    if (a.error) a.load();', ''),   # hlas po návratu signálu nehraje
  ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', 'tl.disabled = ok || ulozeno;', 'tl.disabled = false;'),   # hlášení dvakrát
+ ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', "if (kod !== '23505' && /^2[23]/.test(kod))", "if (false)"),   # odmítnuté hlášení se tváří jako uložené
+ ('chyti', 'verify_neztratit.js', 'v2/runar-reporter.js', 'replace', "if (!zachyceno) captureContext();", ""),   # klávesnice pošle text z jiné obrazovky
  ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', 'if (novy[c] !== puvod(c)) ', ''),   # obě pole naráz
  ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', '_jUcet = uid; _jRozNacti(uid);', '_jUcet = uid;'),   # rozepsané po obnovení
  ('chyti', 'verify_neztratit.js', 'v2/runar-runa-dne.js', 'replace', 'ci !== uid) { try { await sub.unsubscribe()', 'false) { try { await sub.unsubscribe()'),   # cizí upozornění

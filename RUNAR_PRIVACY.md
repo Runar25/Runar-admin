@@ -128,7 +128,7 @@ a souhlasí na pravdivém textu. Detail → `RUNAR_DECISIONS.md` 2026-09-11 (8).
   s účtem kaskádou. V zásadách (EN/IS) od 2026-12-26. Migrace: `sql/2026-11-02_prompt_state.sql`.
 - **Hlášení testerů (`bug_reports`, zapsáno 2026-10-09 kontrolou architektury — do té doby tu nestálo nic):** typ, zpráva, označený
   výřez textu (u čtení začátek čtení, může nést jméno), kontext obrazovky, jazyk, verze appky, `user_agent` a pole `tester` =
-  jméno, které si tester sám napsal, od 2026-12-25 jeho jméno z účtu v appce (2026-10-09: 0 e-mailů z 241). **Žádná vazba na účet** (`user_id` tabulka nemá) → smazání účtu
+  jméno, které si tester sám napsal, od 2026-12-25 jeho jméno z účtu v appce (2026-10-09: 0 e-mailů z 241). Když nic neoznačí, jde s hlášením text obrazovky (čtení i Ask) a v kontextu číslo čtení; zásady to říkají od 2027-01-01. **Žádná vazba na účet** (`user_id` tabulka nemá) → smazání účtu
   hlášení nesmaže. Číst je smí jen admin přes `list-reports` (RLS bez SELECT politiky); do Slacku nejde nic (upozornění `notify-report`
   zrušeno 2026-10-14). Vložit hlášení smí od 2026-10-10 jen přihlášený (do té doby i nepřihlášený;
   politika `bug_reports_insert` → `authenticated`, `RUNAR_BACKLOG.md` „Kontrola architektury“, bod 9). **Doba uchování: 12 měsíců po vyřešení**
@@ -180,7 +180,7 @@ není příležitostné a může zahrnovat zvláštní kategorie). Správce: Agn
 tabulka „What is held“ v `v2/runar-privacy.html` (EN i IS) — tady se neopisuje; tady jen účel → základ → příjemci → přenos.
 | účel | údaje (druh) | základ | příjemci (zpracovatelé) | přenos mimo EHP |
 |---|---|---|---|---|
-| účet a přihlášení | e-mail, jméno a fotka z Google (`auth.users`), kód · e-mail a čas žádosti o kód v prohlížeči zařízení nejvýš po dobu platnosti kódu (`runar_auth_code`, od 2026-12-17; veřejně „your sign-in“ v odd. 6) · jméno, tarif, počet čtení a příznak testera v prohlížeči zařízení do odhlášení (`runar_ucet`, od 2026-12-25; veřejně v odd. 6) | smlouva | Supabase · Brevo · Google (přihlášení, spíš samostatný správce) | — / DPF |
+| účet a přihlášení | e-mail, jméno a fotka z Google (`auth.users`), kód · e-mail a čas žádosti o kód v prohlížeči zařízení nejvýš po dobu platnosti kódu (`runar_auth_code`, od 2026-12-17; veřejně „your sign-in“ v odd. 6) · jméno, tarif, počet čtení a příznak testera v prohlížeči zařízení do odhlášení (`runar_ucet`, od 2026-12-25; veřejně v odd. 6) · ostatní klíče prohlížeče a kde je zásady popisují: seznam `KLICE` v `scripts/verify_privacy_tabulky.js` (nový klíč bez popisu zastaví nahrání, 2027-01-01) | smlouva | Supabase · Brevo · Google (přihlášení, spíš samostatný správce) | — / DPF |
 | čtení, deník, Ask | jméno (volitelné), volby, volná otázka (⚠️ může být čl. 9), den + měsíc narození, text čtení | smlouva · otázka jen s výslovným souhlasem (čl. 9 odst. 2 a, od 2026-10-12; do té doby tu stálo „čl. 9 nevyřešen“) | OpenAI · Anthropic (záloha) · Supabase | SCC (OpenAI, Anthropic) |
 | hlas | text čtení, uložené audio | smlouva | ElevenLabs · Supabase | DPF + SCC |
 | kredity a limity | zůstatky, měsíční jednotky, `credit_ledger`, `voice_usage`, `model_usage` · IP adresa krátce při uplatnění kódu karty (`rate_limits`, od 2026-10-13 v zásadách) | smlouva · oprávněný zájem (účetnictví, prevence zneužití) | Supabase | — |

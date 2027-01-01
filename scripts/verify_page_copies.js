@@ -48,6 +48,12 @@ for (const pg of STRANKY) {
     console.log('FAIL  ' + pg + ' „' + d.k + '“: HTML „…' + d.html.slice(Math.max(0, i - 20), i + 50) + '…“ × JS „…' + d.js.slice(Math.max(0, i - 20), i + 50) + '…“');
   }
 }
+// motto nápovědy (2027-01-01): záloha v HTML = UI_TEXT.en.hero_quote; do té doby tu přežila věta, kterou owner 2026-12-16 v appce nahradil
+{
+  const mot = (/id="motto">([^<]*)</.exec(fs.readFileSync(path.join(V2, 'runar-help.html'), 'utf8')) || [])[1];
+  const hq = (/hero_quote:\s*'"([^']*)"'/.exec(fs.readFileSync(path.join(V2, 'runar-translations.js'), 'utf8')) || [])[1];
+  if (!mot || !hq || norm(mot) !== norm(hq)) { fail++; console.log('FAIL  motto v nápovědě „' + mot + '“ × hero_quote „' + hq + '“'); }
+}
 console.log(fail ? 'FAIL  ' + fail + ' rozešlých kopií textu (statické HTML × slovník v JS) — oprav obě na totéž'
   : 'OK    statické HTML a slovník v JS nesou tentýž text (' + celkem + ' prvků v ' + STRANKY.length + ' stránkách)');
 process.exit(fail ? 1 : 0);

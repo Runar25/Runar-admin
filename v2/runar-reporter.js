@@ -33,6 +33,8 @@
   var btn, panel;
 
   function L(k) { try { return (typeof t === 'function') ? t(k) : k; } catch (e) { return k; } }
+  // Strop databáze; znak ze dvou půlek (emoji) se neřízne uprostřed, půlku databáze odmítne (2027-01-01).
+  function rez(t) { return String(t || '').slice(0, 5000).replace(/[\uD800-\uDBFF]$/, ''); }
   function uuid() { return _uuid(); }   // 2026-11-23: dřív vlastní kopie (§18), _uuid je v runar-utils.js
   function readQueue() { return _pendGet(QUEUE_KEY); }   // runar-utils.js: jen platné položky
   function writeQueue(q) { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); return true; } catch (e) { return false; } }   // false = plné úložiště
@@ -48,7 +50,7 @@
     cap.ask = null;
     var tab = activeTab();
     if (txt) {
-      cap.text = txt.slice(0, 5000); cap.source = 'selection';
+      cap.text = rez(txt); cap.source = 'selection';
       var node = sel.anchorNode, el = node && (node.nodeType === 1 ? node : node.parentElement);
       var keyed = el && el.closest ? el.closest('[data-i18n]') : null;
       cap.key = keyed ? keyed.getAttribute('data-i18n') : '';
@@ -95,7 +97,7 @@
           cap.text = cap.text.slice(0, zbytek).trim() + askBlok;
         }
       }
-      cap.text = cap.text.slice(0, MAX) + (slozeni ? '\n\n' + slozeni : '');
+      cap.text = rez(cap.text.slice(0, Math.max(0, MAX)) + (slozeni ? '\n\n' + slozeni : ''));
     }
   }
 
@@ -141,8 +143,10 @@
     btn.id = 'br-btn'; btn.type = 'button'; btn.innerHTML = '⚑';
     btn.title = L('report_btn'); btn.setAttribute('aria-label', L('report_btn'));
     // capture selection on pointerdown (before focus clears it), open on click
-    btn.addEventListener('pointerdown', captureContext);
-    btn.addEventListener('click', function () { if (typeof currentUser !== 'undefined' && currentUser) openPanel(); });
+    // Klávesnice a čtečka obrazovky pointerdown neposílají: do 2027-01-01 by hlášení neslo text zachycený naposled, tedy klidně z jiného čtení.
+    var zachyceno = false;
+    btn.addEventListener('pointerdown', function () { captureContext(); zachyceno = true; });
+    btn.addEventListener('click', function () { if (!zachyceno) captureContext(); zachyceno = false; if (typeof currentUser !== 'undefined' && currentUser) openPanel(); });
     document.body.appendChild(btn);
 
     var ov = document.createElement('div');
@@ -270,8 +274,8 @@
       // se urizlo presne na 1000 vcetne zaverecne otazky; 5000 = tyz rad jako cap.text vyse.
       // ⚠️ 2026-09-30: „DB limit nemá“ byl OMYL — DB měla check <= 1000, delší hlášení odmítla a fronta ho držela
       // navždy (flush níž maže jen úspěch). Strop v DB zvednut na 5000: sql/2026-09-30_bug_reports_keep_a_limity.sql.
-      message: (document.getElementById('br-msg').value || '').slice(0, 5000),
-      suggested_replacement: curType === 'replace' ? (document.getElementById('br-repl').value || '').slice(0, 5000) : null,
+      message: rez(document.getElementById('br-msg').value),
+      suggested_replacement: curType === 'replace' ? rez(document.getElementById('br-repl').value) : null,
       flagged_text: cap.text || null,
       flagged_source: cap.source,
       i18n_key: cap.key || null,
@@ -288,15 +292,21 @@
     q.push(rep); ulozeno = writeQueue(q);
     tl.disabled = true;
     (navigator.onLine ? posli(rep) : Promise.resolve(false)).then(function (ok) {
+      if (ok === null) { writeQueue(readQueue().filter(function (x) { return x.client_uuid !== rep.client_uuid; })); ulozeno = false; }   // odmítnuté: text zůstává v okně
       tl.disabled = ok || ulozeno;   // odesláno: tlačítko zůstane vypnuté, než se panel zavře (druhé klepnutí poslalo totéž znovu)
       setStatus(L(ok ? 'report_sent' : ulozeno ? 'report_saved' : 'err_save_failed'));
       if (ok || ulozeno) { smazText(); setTimeout(closePanel, 1200); }
     });
   }
-  // Jedno hlášení do databáze; true = je tam (23505 = duplicitni client_uuid, uz odeslano) a z fronty zmizí.
+  // Jedno hlášení do databáze; true = je tam (23505 = duplicitni client_uuid, uz odeslano) a z fronty zmizí; null = databáze ho odmítla kvůli
+  // obsahu (třída 22 a 23): čekat nemá smysl. Do 2027-01-01 appka řekla „uloženo, odejde později“ a zkoušela ho marně při každém startu;
+  // starší z fronty zůstane v telefonu (text je člověka) a my se o něm dozvíme.
   function posli(rep) {
     if (typeof sb === 'undefined' || !sb) return Promise.resolve(false);
-    return Promise.race([sb.from('bug_reports').insert(rep).then(function (res) { return !!res && (!res.error || res.error.code === '23505'); }),
+    return Promise.race([sb.from('bug_reports').insert(rep).then(function (res) {
+      var kod = String((res && res.error && res.error.code) || '');
+      if (kod !== '23505' && /^2[23]/.test(kod)) { if (typeof runarZaznam === 'function') runarZaznam('report refused ' + kod); return null; }
+      return !!res && (!res.error || kod === '23505'); }),
       new Promise(function (r) { setTimeout(function () { r(false); }, 10000); })])
       .catch(function () { return false; })
       .then(function (ok) { if (ok) writeQueue(readQueue().filter(function (x) { return x.client_uuid !== rep.client_uuid; })); return ok; });
