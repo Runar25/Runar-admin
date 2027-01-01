@@ -132,4 +132,4 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | — | 2026-12-28 | 4 | [owner] Asi 50 GB zamčených profilů v Temp | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 86 |
 | — | 2026-12-29 | 3 | Poznámka u čtení v ostrém provozu | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 92 |
 | — | 2026-12-31 | 1 | Dlouhé docy (RUNAR_BACKLOG.md, RUNAR_PRICING.md, RUNAR_EVAL_LOG.md) mají odklad na 30 dní, důvody a histori… | Délka živých doců (smoke ㉝, CODE-tune) | 919 |
-| — | 2026-12-31 | 1 | Kde se díry ještě nehledaly | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1082 |
+| — | 2027-01-01 | 0 | Kde se díry ještě nehledaly | Kolo hledání děr 2026-12-30 — co zůstalo (CODE-tun | 1082 |

@@ -118,6 +118,7 @@ def pridej(path, lane, R=None):
     if git(['ls-files', '--error-unmatch', '--', rel], R, check=False).returncode == 0:
         raise SystemExit('❌ ' + rel + ': je v gitu — pridej je jen pro nové soubory; změny trackovaného souboru zapiš přes zapis()')
     d = _store(R, lane); z = _load(d); i = (max([e['i'] for e in z]) + 1) if z else 0
+    z = [e for e in z if e['path'] != rel]   # dřívější zápisy téhož nového souboru nahrazuje celý obsah; dvakrát se srazily jako „cizí změna“ (2027-01-01)
     io.open(os.path.join(d, '%03d.po' % i), 'wb').write(io.open(os.path.join(R, rel), 'rb').read())
     z.append({ 'path': rel, 'i': i, 'novy': True }); _save(d, z)
 
@@ -232,6 +233,10 @@ def _test():
             pridej('a.md', 'T', R); check(False, 'pridej měl trackovaný soubor odmítnout')
         except SystemExit as e:
             check('je v gitu' in str(e), 'pridej: trackovaný soubor odmítnut')
+        # 5a) nový soubor upravený přes zapis() ještě před pridej, a pridej podruhé po další úpravě: commit projde a nese poslední stav
+        wt('w2.md', 'od Write' + NL_); zapis('w2.md', cti('w2.md', R) + 'úprava' + NL_, 'T', R); pridej('w2.md', 'T', R)
+        wt('w2.md', 'od Write' + NL_ + 'úprava' + NL_ + 'druhá' + NL_); pridej('w2.md', 'T', R); commit('T', msg, R)
+        check(head('w2.md') == 'od Write' + NL_ + 'úprava' + NL_ + 'druhá' + NL_, 'pridej po zapis() a podruhé: nový soubor commitnut v posledním stavu')
         # 5b) pridej binárního souboru s bajty CR LF uvnitř: do gitu bajt po bajtu (2026-10-22, poškozený WebP v 9335d57)
         bdata = b'RIFF\0\1\r\n\2\r\n\0WEBP'
         io.open(os.path.join(R, 'obr.webp'), 'wb').write(bdata); pridej('obr.webp', 'T', R); commit('T', msg, R)

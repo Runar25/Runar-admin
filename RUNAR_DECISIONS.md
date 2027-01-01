@@ -102,3 +102,23 @@
 - **Postup:** změna spouštěče zneplatní všech 673 útoků (přes hodinu). Napřed celá v odděleném worktree se sdílenou mezipamětí, teprve pak commit.
 - **Nosič:** `scripts/protipriklady.py --test-cache` (pouští `scripts/verify_samotesty.py`).
 - Affected doc(s): žádný.
+
+## 2027-01-01 (2) — Appku jde ovládat klávesnicí a čtečkou obrazovky; ovladatelné je jen to, co je navrchu
+
+- **Rozhodl:** owner 2027-01-01 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Vada:** Tab procházel zavřenou nabídkou za okrajem obrazovky (až k „Delete account“) a z otevřeného okna utekl na stránku pod ním. Escape nabídku nezavřel. Křížky oken a popisky formuláře čtečka četla beze jména a neřekla, co je vybrané.
+- **Oprava záznamu 2026-12-31 (6):** ten tvrdil, že jména prvků a klávesnice jsou bez nálezu. Nebyla to pravda.
+- **Co:** je-li otevřené okno nebo nabídka, zbytek stránky je mimo ovládání, zaostření jde dovnitř a po zavření zpátky na tlačítko. Jedno místo pro všechna okna (`_oknaSrovnej`). Vzhled se nemění.
+- **Hranice:** jména bere kontrola ze stromu přístupnosti v Chrome, skutečná čtečka v telefonu nezkoušená. Hlášení a administrace mimo.
+- **Nosič:** `scripts/verify_klavesnice.js` (smoke ㊱), 8 útoků.
+- Affected doc(s): `RUNAR_BACKLOG.md`.
+
+## 2027-01-01 (3) — Špatné hodiny v telefonu appku nezastaví
+
+- **Rozhodl:** owner 2027-01-01 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Vada:** konec přihlášení píše server, appka ho měřila hodinami telefonu. Telefon napřed o víc než hodinu obnovoval přihlášení pořád dokola (712× za sedm vteřin proti podvrženému serveru). Telefon pozadu ho držel za platné, i když ho server odmítal. Runa dne se hledala pod jiným dnem.
+- **Co:** konec platnosti se přepočítá na hodiny telefonu, den a měsíc bere appka podle serveru (`denServeru`). Přihlášení uložené se špatným časem se při otevření hned obnoví. Rozdíl do pěti minut nic nemění.
+- **Prošlo bez nálezu:** jiná časová pásma, deník s 2 500 čteními, nejdelší jméno a cizí značky v textu na telefonu 320 px, trojí rychlé ťuknutí na pomalé síti (odejde jedno placené čtení).
+- **Hranice:** jen appka, administrace ne. Kolik lidí má hodiny špatně, nevíme.
+- **Nosič:** `scripts/verify_hodiny.js` (smoke ㊲), 5 útoků.
+- Affected doc(s): žádný.

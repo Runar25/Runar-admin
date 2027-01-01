@@ -6,7 +6,7 @@
 // Prompt: buildDayRunePrompt (runar-character.js) — páky a výjimky run tam. Text dne drží tabulka rune_day (sql/2026-11-15_rune_day.sql):
 // appka ho jen čte (RLS: své řádky), zapisuje claude-proxy.
 
-function _rodDnes() { return new Date().toISOString().slice(0, 10); }   // islandský den = UTC, týž klíč jako claude-proxy (denDnes)
+function _rodDnes() { return denServeru(); }   // islandský den = UTC, týž klíč jako claude-proxy (denDnes)
 function _rodSmi() {   // smí se na ni ptát serveru
   if (!_rodVidet()) return false;
   if (typeof relaceCeka !== 'undefined' && relaceCeka) return false;   // bez relace by dotaz vrátil prázdno a den by zůstal označený jako načtený (2026-12-25)
@@ -230,7 +230,7 @@ function rodJazykMrizky() { if (_rodStav === 'tah') rodMrizka(); }   // přepnut
 // se nelosuje — tester dostal za pár dní třikrát tutéž. Z 25 jich zbývá aspoň 18, takže se na konci nedá uhodnout, co přijde (balíček bez vracení
 // by to dovolil). Ruční výběr z mřížky se neomezuje. Když se poslední dny nepodaří přečíst, losuje se ze všech: tah nesmí stát na databázi.
 function _rodNedavne() {
-  var od = new Date(Date.now() - RUNE_OF_DAY.no_repeat_days * 86400000).toISOString().slice(0, 10);   // den = UTC, jako _rodDnes
+  var od = new Date(Date.parse(_rodDnes()) - RUNE_OF_DAY.no_repeat_days * 86400000).toISOString().slice(0, 10);   // den = UTC, jako _rodDnes
   var dotaz = Promise.resolve().then(function () { return sb.from('rune_day').select('rune').eq('user_id', currentUser.id).gte('den', od); })
     .then(function (r) { if (r && r.error) throw new Error(r.error.message); return ((r && r.data) || []).map(function (x) { return x.rune; }); })
     .catch(function (e) { console.error('rune day recent read failed:', e && e.message); return []; });

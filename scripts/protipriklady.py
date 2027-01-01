@@ -905,6 +905,19 @@ PRIPADY = [
  ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-app.js', 'replace', "      userCredits     = data.credits_balance || 0;\n", ""),   # kredity přidané jinde appka nezná
  ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-app.js', 'replace', "Date.now() - _zustatekKdy > 60000", "true"),   # každý návrat se ptá databáze
  ('chyti', 'verify_dve_zarizeni.js', 'v2/runar-app.js', 'replace', "!== userTier) { fetchUserProfile(userId); return; }", "!== userTier) { return; }"),   # vyšší účet se neprojeví
+ ('chyti', 'verify_klavesnice.js', 'v2/runar-app.js', 'replace', '    if (!!e.inert !== mimo) e.inert = mimo;\n', ''),   # stránka pod oknem a zavřená nabídka zůstanou na klávesnici
+ ('chyti', 'verify_klavesnice.js', 'v2/runar-app.js', 'replace', "  else if (document.getElementById('side-panel').classList.contains('open')) closeSidePanel();\n", ''),   # Escape nabídku nezavře
+ ('chyti', 'verify_klavesnice.js', 'v2/runar-app.js', 'replace', 'k.tabIndex = -1; k.focus({ preventScroll: true });', ''),   # zaostření zůstane pod oknem
+ ('chyti', 'verify_klavesnice.js', 'v2/runar-app.js', 'replace', '|| byl.contains(a))) o.focus({ preventScroll: true });', '|| byl.contains(a))) return;'),   # po zavření se zaostření ztratí
+ ('chyti', 'verify_klavesnice.js', 'v2/runar-app.js', 'replace', "document.querySelectorAll('.modal-close,.redeem-close,.side-panel-close')", "document.querySelectorAll('#navod-zavrit')"),   # křížky beze jména
+ ('chyti', 'verify_klavesnice.js', 'v2/runar-utils.js', 'replace', " el.setAttribute('aria-pressed', String(!!on)); }", ' }'),   # čtečka neřekne, co je vybrané
+ ('chyti', 'verify_klavesnice.js', 'v2/runar-utils.js', 'replace', 'return \'<svg aria-hidden="true" class="rune-svg \'', 'return \'<svg class="rune-svg \''),   # kresba runy jako obrázek beze jména
+ ('chyti', 'verify_klavesnice.js', 'v2/runar-reader.html', 'replace', '<div class="flbl" id="area-lbl" data-i18n="area_lbl">AREA OF LIFE <span class="opt">(OPTIONAL)</span></div>', '<label class="flbl" id="area-lbl" data-i18n="area_lbl">AREA OF LIFE <span class="opt">(OPTIONAL)</span></label>'),   # popisek formuláře beze jména
+ ('chyti', 'verify_hodiny.js', 'v2/runar-app.js', 'replace', '    j.expires_at = Math.floor(Date.now() / 1000) + j.expires_in;\n', ''),   # telefon napřed obnovuje přihlášení pořád dokola
+ ('chyti', 'verify_hodiny.js', 'v2/runar-app.js', 'replace', '    if (s.expires_at - Date.now() / 1000 > s.expires_in + HODINY_MS / 1000) {', '    if (false) {'),   # přihlášení uložené se špatným časem platí dny
+ ('chyti', 'verify_hodiny.js', 'v2/runar-runa-dne.js', 'replace', 'function _rodDnes() { return denServeru(); }', 'function _rodDnes() { return new Date().toISOString().slice(0, 10); }'),   # runa dne podle hodin telefonu
+ ('chyti', 'verify_hodiny.js', 'v2/runar-app.js', 'replace', '    _posunHodin = Math.abs(d) > HODINY_MS ? d : 0;', '    _posunHodin = 0;'),   # rozdíl hodin se nepozná
+ ('chyti', 'verify_hodiny.js', 'v2/runar-journal.js', 'replace', "datum: den + 'T12:00:00'", 'datum: den'),   # deník v Americe o den zpátky
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', 'uz?.length ? json({ ok: true })', 'true ? json({ ok: true })'),   # pořadník: po výpadku falešné „potvrď e-mail“
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', '  if (res.ok) {\n    await zapamatuj();\n', '  if (res.ok) {\n'),   # pořadník: kdo potvrzení dostal, vidí chybu
  # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu

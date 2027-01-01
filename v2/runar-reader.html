@@ -127,14 +127,14 @@
 <!-- green showToast notification removed per owner (showToast becomes a no-op in reader; shrine keeps its own) -->
 
 <!-- ═══ AUTH MODAL ═══ -->
-<div class="modal-overlay" id="auth-modal">
+<div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
   <div class="modal">
     <button class="modal-close" onclick="closeAuthModal()">✕</button>
     <div class="modal-title" id="auth-modal-title">ENTER RÚNAR'S WORLD</div>
     <div class="modal-sub" id="auth-modal-sub">No password needed — you will get a code by email.</div>
     <div id="auth-modal-body">
       <button class="btn-google" onclick="signInWithGoogle()">
-        <svg width="18" height="18" viewBox="0 0 18 18" style="margin-right:10px;flex-shrink:0;"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" style="margin-right:10px;flex-shrink:0;"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/></svg>
         <span id="auth-google-lbl">CONTINUE WITH GOOGLE</span>
       </button>
       <!-- E-mailova cast: skryta, dokud AUTH_EMAIL_ENABLED = false (runar-config.js). 2026-10-09: šestimístný kód místo odkazu
@@ -154,7 +154,7 @@
         <button type="button" class="auth-code-back" id="auth-code-back" onclick="authCodeBack()">Use a different email</button>
       </div>
       </div>
-      <div class="status" id="st-auth"></div>
+      <div class="status" role="status" id="st-auth"></div>
       <!-- text = UI_TEXT auth_consent_txt (updateUIText) — 2026-10-10 bez statické kopie: okno se otevře až po JS a kopie se rozešla se zásadami -->
       <p class="auth-consent" id="auth-consent-txt"></p>
     </div>
@@ -197,7 +197,7 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="tester-consent-modal">
+<div class="modal-overlay" id="tester-consent-modal" role="dialog" aria-modal="true" aria-labelledby="tcm-title">
   <div class="modal" style="max-width:420px;">
     <button class="modal-close" onclick="closeTesterConsent()">✕</button>
     <div class="modal-rune" data-rune-glyph="Tiwaz" style="font-size:2em;color:var(--gold);margin-bottom:12px;"></div>
@@ -233,7 +233,7 @@
     <textarea class="txt line-ta" id="line-text" rows="5" maxlength="2000"></textarea>
     <p class="line-note fine" id="line-note"></p>
     <button class="btn-full" type="button" id="line-send" onclick="sendLine()"></button>
-    <div class="status" id="st-line"></div>
+    <div class="status" role="status" id="st-line"></div>
   </div>
 </div>
 
@@ -253,7 +253,7 @@
 </div>
 
 <!-- ═══ INSTALL MODAL (iOS / fallback) ═══ -->
-<div class="modal-overlay" id="install-modal">
+<div class="modal-overlay" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
   <div class="modal">
     <button class="modal-close" onclick="closeInstallModal()">✕</button>
     <div class="modal-rune" data-znacka style="font-size:2em;color:var(--gold);margin-bottom:16px;opacity:0.7;"></div>
@@ -274,7 +274,7 @@
         <div class="auth-dropdown-wrap" id="auth-dropdown-wrap">
           <!-- 2026-10-28 (owner): tužka v liště vlevo od jména (owner „vlevo, ne vpravo“), jen při otevřené nabídce — krátce „podepíše“ dvě písmena; ťuknutí = úprava jména -->
           <button type="button" class="topbar-tuzka" id="topbar-tuzka" onclick="toggleDropdown();openNamesEdit()"><svg class="tz-cara" viewBox="0 0 30 14" aria-hidden="true"><path d="M1 11 C3 3,6 2,6 11 M6 7 C9 3,11 4,10 11 C12 6,14 5,16 9 C18 12,21 6,24 5"/></svg><svg class="tz-pero" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3.5-.8L19 7.7a1.8 1.8 0 0 0 0-2.5l-.2-.2a1.8 1.8 0 0 0-2.5 0L4.8 16.5z"/><path d="M14.5 6.5l3 3"/></svg></button>
-          <span class="auth-user" id="auth-user-label" style="display:none;" onclick="toggleDropdown()"></span>
+          <span class="auth-user" id="auth-user-label" role="button" tabindex="0" aria-expanded="false" aria-controls="auth-dropdown" style="display:none;" onclick="toggleDropdown()"></span>
           <div class="auth-dropdown" id="auth-dropdown">
             <div class="dd-tier" id="dd-tier"></div>
             <div class="dd-email" id="dd-email"></div>
@@ -397,7 +397,7 @@
       <input class="redeem-input" id="redeem-input" type="text" placeholder="e.g. FEHU-7K3M-P9QX" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
       <button class="redeem-btn" id="redeem-btn" onclick="redeemCode()">REDEEM</button>
     </div>
-    <div class="status" id="st-redeem" style="text-align:left;margin-top:10px;"></div>
+    <div class="status" role="status" id="st-redeem" style="text-align:left;margin-top:10px;"></div>
     <div class="redeem-shop-link" id="redeem-shop-link-wrap">
       <a href="#" id="redeem-shop-link" onclick="return _kartaVOkne()">→ Rune Reading Cards</a>
     </div>
@@ -458,7 +458,7 @@
       <p class="note" id="reader-note"></p><!-- text z UI_TEXT (reader_note / setup_someone_note) dává _updateReadingForm; do 2026-10-12 tu stála anglická výchozí věta, kterou nikdo neviděl -->
       <!-- NAME ROW — hidden in 'mine' mode when name + life rune known -->
       <div id="setup-name-row">
-        <label class="flbl" id="name-lbl" data-i18n="name_lbl">YOUR NAME OR PREFERRED NAME</label>
+        <label class="flbl" id="name-lbl" for="r-name" data-i18n="name_lbl">YOUR NAME OR PREFERRED NAME</label>
         <input class="txt" id="r-name" type="text" autocomplete="off" placeholder="How shall I address you?">
       </div>
       <!-- ADDRESS GENDER (Icelandic) — how Rúnar addresses you; shown only in IS -->
@@ -470,15 +470,15 @@
           <button class="lang-btn active" id="fg-hk"  type="button" onclick="setGender('hk')">Hán</button>
         </div>
       </div>
-      <label class="flbl" id="area-lbl" data-i18n="area_lbl">AREA OF LIFE <span class="opt">(OPTIONAL)</span></label>
+      <div class="flbl" id="area-lbl" data-i18n="area_lbl">AREA OF LIFE <span class="opt">(OPTIONAL)</span></div>
       <div class="pills" id="area-pills"></div>
-      <label class="flbl" id="seek-lbl" data-i18n="seek_lbl">WHAT ARE YOU SEEKING? <span class="opt">(OPTIONAL)</span></label>
+      <div class="flbl" id="seek-lbl" data-i18n="seek_lbl">WHAT ARE YOU SEEKING? <span class="opt">(OPTIONAL)</span></div>
       <div class="pills" id="seek-pills"></div>
-      <label class="flbl" id="intention-lbl" data-i18n="intention_lbl">THIS READING IS FOR <span class="opt">(OPTIONAL)</span></label>
+      <div class="flbl" id="intention-lbl" data-i18n="intention_lbl">THIS READING IS FOR <span class="opt">(OPTIONAL)</span></div>
       <div class="pills" id="intention-pills"></div>
       <!-- THE SITUATION — Rune Walker/Rune Wanderer only -->
       <div id="q-section" style="display:none;">
-        <label class="flbl" id="q-lbl" data-i18n="q_lbl">SPECIFIC QUESTION <span class="opt">(OPTIONAL)</span></label>
+        <div class="flbl" id="q-lbl" data-i18n="q_lbl">SPECIFIC QUESTION <span class="opt">(OPTIONAL)</span></div>
         <!-- Text plní setText('q-hint') v _updateAreaSeekLabels(); `data-i18n` překlad NEDĚLÁ
              (čte ho jen runar-reporter.js). Měřeno 2026-08-16: volný text ukotví čtení
              +8,8 b., kdežto výběr z nabídky +2,7 b. — proto se vyplatí navést, jak psát. -->
@@ -491,7 +491,7 @@
              řádek `angle` — a tenhle komentář je záměrně NEOPISUJE (§20).
              Do 2026-08-16 tu limit nebyl žádný. Není to bezpečnostní hranice — prompt se staví
              v klientovi — ale drží UI cestu v rozumné délce. Strop je v proxy (8000 znaků). -->
-        <input class="txt" id="r-question" type="text" maxlength="160" placeholder="e.g. I am deciding whether to take on more work"
+        <input class="txt" id="r-question" aria-labelledby="q-lbl" type="text" maxlength="160" placeholder="e.g. I am deciding whether to take on more work"
                oninput="_qConsentOnInput(this)">
         <!-- 2026-10-12 (DECISIONS 2026-10-12 (7), krok 2): výslovný souhlas s odesláním otázky (+ věk 13+). Jeden prvek pro otázku
              i Ask — _showQuestionConsent (runar-app.js) ho přesune pod pole, do kterého člověk píše. Text z UI_TEXT qconsent_lbl. -->
@@ -512,7 +512,7 @@
         <input type="checkbox" id="opus-toggle-cb" onchange="toggleOpus(this.checked)">
         <span id="opus-toggle-lbl">Read with Opus 5 (test)</span>
       </label>
-      <div class="status" id="st-setup"></div>
+      <div class="status" role="status" id="st-setup"></div>
     </div>
 
     <!-- RUNE DRAW CARD -->
@@ -605,7 +605,7 @@
       <div class="layer1" id="single-layer1">
         <div class="layer1-lbl" id="layer1-lbl">✦ RÚNAR SPEAKS</div>
         <!-- Místo hlasu: nota a slova pod runou, chyba hlasu pod ní. K výkladu ho pod jeho hlavičku přestěhuje _hlasMisto (runar-reading.js). -->
-        <div id="cap-host" hidden><div class="status" id="st-voice"></div></div>
+        <div id="cap-host" hidden><div class="status" role="status" id="st-voice"></div></div>
         <div class="out-txt" id="out-short"></div>
       </div>
       <div class="layer2" id="single-layer2">
@@ -670,7 +670,7 @@
       </div>
     </div>
 
-    <div class="status" id="st-reader"></div>
+    <div class="status" role="status" id="st-reader"></div>
   </div><!-- /reader-content -->
 
   </div><!-- /apane-reading -->
@@ -1025,7 +1025,7 @@
   </div>
 </div>
 <div class="side-overlay" id="side-overlay" onclick="closeSidePanel()"></div>
-<nav class="side-panel" id="side-panel">
+<nav class="side-panel" id="side-panel" aria-labelledby="sp-tier-header">
 
   <!-- Header: tier name -->
   <div class="side-panel-head">

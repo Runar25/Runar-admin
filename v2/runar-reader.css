@@ -78,6 +78,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
    Části se nesmršťují, posouvá se celek. */
 .side-panel > *{flex-shrink:0;}
 .side-panel.open{right:0;}
+.side-panel:focus,.modal:focus{outline:none;}   /* zaostřuje je appka při otevření (_oknaSrovnej), ne člověk */
 /* 2026-10-12 (owner „ano“, BACKLOG „Procházka appky“): vlajka hlášení a „?“ (z-index 99998) ležely na telefonu přes otevřený panel
    (151), vlajka v řádku „× DELETE ACCOUNT“. Stav se bere z třídy panelu samého, takže ho neobejde žádná cesta zavření. */
 body:has(#side-panel.open) #br-btn{display:none;}

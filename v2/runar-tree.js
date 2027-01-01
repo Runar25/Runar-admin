@@ -1255,8 +1255,8 @@ function updateSidePanelLang() {
   const isIs = lang === 'is';
   const spEn = document.getElementById('sp-btn-en');
   const spIs = document.getElementById('sp-btn-is');
-  if (spEn) { spEn.classList.toggle('active', !isIs); }
-  if (spIs) { spIs.classList.toggle('active',  isIs); }
+  if (spEn) { _vyber(spEn, !isIs); }
+  if (spIs) { _vyber(spIs, isIs); }
   const lbl = document.getElementById('sp-lang-lbl');
   if (lbl) lbl.textContent = t('language_lbl');
 }

@@ -23,9 +23,34 @@ function _sbFetch(u, o) {
   }
   return fetch(u, o).then(function (r) {
     if ((r.status === 429 || r.status === 402) && /\/auth\/v1\/token\?grant_type=refresh_token/.test(String((u && u.url) || u))) throw new TypeError('refresh ' + r.status);
-    return r;
+    return r.ok && /\/auth\/v1\/(token|verify)\b/.test(String((u && u.url) || u)) ? _podleTelefonu(r) : r;
   });
 }
+// Hodiny v telefonu (2027-01-01): konec platnosti přihlášení posílá server podle svých hodin, knihovna ho měří hodinami telefonu. Telefon
+// o víc než hodinu napřed (ručně nastavený čas) viděl každé čerstvé přihlášení jako prošlé a obnovoval ho pořád dokola, změřeno 712× za
+// sedm vteřin, a účet se načetl pozdě nebo vůbec. Telefon pozadu ho naopak měl za platné, i když ho server už odmítal. Konec se proto přepočítá na
+// hodiny telefonu a zbylý rozdíl zná denServeru() (runa dne, měsíc).
+var HODINY_MS = 300000;
+function _podleTelefonu(r) {
+  return r.clone().json().then(function (j) {
+    if (!j || !j.expires_in || !j.expires_at) return r;
+    var d = (j.expires_at - j.expires_in) * 1000 - Date.now();
+    _posunHodin = Math.abs(d) > HODINY_MS ? d : 0;
+    if (!_posunHodin) return r;
+    j.expires_at = Math.floor(Date.now() / 1000) + j.expires_in;
+    return new Response(JSON.stringify(j), { status: r.status, headers: { 'Content-Type': 'application/json' } });
+  }).catch(function () { return r; });
+}
+// Uložené přihlášení z doby, kdy telefon ukazoval jiný čas: platnost delší, než server vůbec dává, není pravda → obnoví se hned.
+(function () {
+  try {
+    var k = 'sb-' + new URL(SB_URL).hostname.split('.')[0] + '-auth-token', s = JSON.parse(localStorage.getItem(k) || 'null');
+    if (!s || !s.expires_at || !s.expires_in || !s.access_token) return;
+    if (s.expires_at - Date.now() / 1000 > s.expires_in + HODINY_MS / 1000) { s.expires_at = Math.floor(Date.now() / 1000) - 1; localStorage.setItem(k, JSON.stringify(s)); return; }
+    var d = (JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp - s.expires_at) * 1000;
+    if (Math.abs(d) > HODINY_MS) _posunHodin = d;
+  } catch (e) {}
+})();
 const sb = supabase.createClient(SB_URL, SB_KEY, { global: { fetch: _sbFetch } });
 // Účet z relace uložené v prohlížeči, i když ji server ještě neobnovil. Do 2026-12-25 appka po dobu obnovy (pomalá síť i desítky vteřin)
 // a po jejím nezdaru ukazovala SIGN IN, i když přihlášení v telefonu bylo — člověk se přihlašoval znovu.
@@ -278,7 +303,7 @@ window.addEventListener('online', function () { if (profileLoadFailed && current
 function _renewalNotice() {
   var T = TIERS[userTier];
   if (!currentUser || !T || !(T.monthly_readings > 0)) return;
-  var k = 'runar_renew_' + currentUser.id, m = new Date().toISOString().slice(0, 7);
+  var k = 'runar_renew_' + currentUser.id, m = denServeru().slice(0, 7);
   try {
     var pred = localStorage.getItem(k);
     if (pred === m) return;
@@ -442,8 +467,8 @@ function _nastavJazyk(l) {
 function applyLangToggle(l) {
   const enBtn = document.getElementById('sp-btn-en');
   const isBtn = document.getElementById('sp-btn-is');
-  if (enBtn) enBtn.classList.toggle('active', l === 'en');
-  if (isBtn) isBtn.classList.toggle('active', l === 'is');
+  if (enBtn) _vyber(enBtn, l === 'en');
+  if (isBtn) _vyber(isBtn, l === 'is');
 }
 
 // Jazyk účtu — JEDINÉ místo zápisu. Zdroj pravdy je user_profiles.lang; user_metadata.lang je jeho kopie JEN pro šablonu e-mailu
@@ -475,7 +500,7 @@ function _updateGenderPills() {
   Object.keys(sets).forEach(function (k) {
     sets[k].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.classList.toggle('active', userGender === k);
+      if (el) _vyber(el, userGender === k);
     });
   });
 }
@@ -636,8 +661,8 @@ function setNamePref(p) {
   _namePrefDraft = (p === 'norse') ? 'norse' : 'name';
   const a = document.getElementById('name-call-norse');
   const b = document.getElementById('name-call-name');
-  if (a) a.classList.toggle('active', _namePrefDraft === 'norse');
-  if (b) b.classList.toggle('active', _namePrefDraft === 'name');
+  if (a) _vyber(a, _namePrefDraft === 'norse');
+  if (b) _vyber(b, _namePrefDraft === 'name');
 }
 
 // Volba osloveni se ukaze, az kdyz jsou vyplnena OBE jmena — s jednim neni z ceho vybirat.
@@ -1556,7 +1581,8 @@ function _paintCollRuneText(r) {
 function _paintGuide() {
   setText('read-guide-txt', t('guide_title')); setText('navod-tab-guide', t('guide_title')); setText('navod-tab-ritual', t('reader_card1_lbl'));
   _navodText('ritual-box', [t('ritual_text')]);
-  var z = document.getElementById('navod-zavrit'); if (z) z.setAttribute('aria-label', t('navod_zavrit'));
+  // křížek každého okna má jméno pro čtečku (2027-01-01: do té doby jen v návodu, jinde četla „multiplication x“ nebo nic)
+  document.querySelectorAll('.modal-close,.redeem-close,.side-panel-close').forEach(function (z) { z.setAttribute('aria-label', t('navod_zavrit')); });
   _navodKresli();
 }
 function _navodText(id, radky) {
@@ -1934,8 +1960,8 @@ function buildGrid() {
     btn.onclick = () => {
       _losTah++;
       if (_spreadPlny()) return;   // výklad má všechny runy: další kámen by jen zablokoval HEAR (první klepnutí na něj nic neudělalo, 2026-12-30)
-      grid.querySelectorAll('.rb').forEach(b => b.classList.remove('on'));
-      btn.classList.add('on');
+      grid.querySelectorAll('.rb').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
       readerRune = r;
       if (typeof _paintImgPin === 'function') _paintImgPin();   // 2026-10-06: volba obrazu pro admina patří k vybrané runě
       document.getElementById('reader-rune-info').innerHTML = runeSvg(r, { frame: false, cls: 'rune-svg-fl' }) + ' ' + escapeHtml(rn(r)) + ' — ' + escapeHtml(rk(r));
@@ -2259,7 +2285,7 @@ function _journeyPaint() {
     per.querySelectorAll('button').forEach(function (b) {
       var p = b.getAttribute('data-p');
       b.textContent = p === 'c' ? vl('card', lang).toUpperCase() : t(p === 'y' ? 'journey_yearly' : 'journey_monthly');
-      b.classList.toggle('on', _journeyP === p);
+      b.classList.toggle('on', _journeyP === p); b.setAttribute('aria-pressed', String(_journeyP === p));
     });
   }
   var h = '';
@@ -2372,8 +2398,42 @@ var OKNA_ZAVRI = {
 function _oknoNavrchu() { var o = document.querySelectorAll('.modal-overlay.open'); return o.length ? o[o.length - 1] : null; }
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape') return;
-  var m = _oknoNavrchu(); if (m && OKNA_ZAVRI[m.id]) OKNA_ZAVRI[m.id]();
+  var m = _oknoNavrchu(), dd = document.getElementById('auth-dropdown');
+  if (m) { if (OKNA_ZAVRI[m.id]) OKNA_ZAVRI[m.id](); }
+  else if (document.getElementById('side-panel').classList.contains('open')) closeSidePanel();
+  else if (dd && dd.classList.contains('open')) { toggleDropdown(); document.getElementById('auth-user-label').focus(); }
 });
+// ── OKNA A KLÁVESNICE (2027-01-01) ── Kdo appku ovládá klávesnicí nebo čtečkou, šel Tabem i zavřenou nabídkou za okrajem (až k „Delete
+// account“) a z otevřeného okna utekl na stránku pod ním. Teď je ovladatelné jen to, co je navrchu: zbytek stránky má inert, zaostření jde
+// do okna a po zavření zpátky na tlačítko, které ho otevřelo. Jedno místo pro všechna okna: hlídá se jejich třída open, ne deset volání.
+// Mimo: návod (drží si klávesnici sám), hlášení (#br-…, musí jít poslat i nad oknem), toast a závoj nabídky (ťuknutím zavírá).
+var _oknoTed = null, _oknoOdkud = null;
+function _oknaSrovnej() {
+  var nab = document.getElementById('side-panel'), m = _oknoNavrchu() || (nab.classList.contains('open') ? nab : null), byl = _oknoTed;
+  if (m && !byl) _oknoOdkud = document.activeElement;   // dřív než inert: ten zaostření sebere
+  [].forEach.call(document.body.children, function (e) {
+    if (/^(br-|toast$|navod$|side-overlay$)/.test(e.id) || /^(SCRIPT|STYLE)$/.test(e.tagName) || e.classList.contains('coll-otisk')) return;
+    var mimo = e === nab ? m !== nab : !!m && e !== m;
+    if (!!e.inert !== mimo) e.inert = mimo;
+  });
+  if (m === byl) return;
+  _oknoTed = m;
+  var a = document.activeElement;
+  if (m) {
+    if (m.contains(a)) return;   // okno si už zaostřilo vlastní pole
+    var k = m.querySelector('.modal') || m; k.tabIndex = -1; k.focus({ preventScroll: true });
+  } else {
+    // zpátky jen na tlačítko: pole by na telefonu vysunulo klávesnici
+    var o = _oknoOdkud; _oknoOdkud = null;
+    if (o && o.isConnected && o.getClientRects().length && !/^(INPUT|TEXTAREA|BODY)$/.test(o.tagName) && (!a || a === document.body || byl.contains(a))) o.focus({ preventScroll: true });
+  }
+}
+function _oknaNapoj() {
+  if (typeof MutationObserver !== 'function') return;
+  var mo = new MutationObserver(_oknaSrovnej);
+  document.querySelectorAll('.modal-overlay,#side-panel').forEach(function (o) { mo.observe(o, { attributes: true, attributeFilter: ['class'] }); });
+  _oknaSrovnej();
+}
 document.addEventListener('click', function (e) {   // klik na závoj (ne do okna)
   var m = e.target;
   if (m && m.classList && m.classList.contains('modal-overlay') && m.classList.contains('open') && OKNA_ZAVRI[m.id]) OKNA_ZAVRI[m.id]();
@@ -2433,7 +2493,7 @@ function _zbyvaCteni() {
   if (!currentUser || !(profileLoaded || ucetZnam)) return null;
   if (normalizeTier(userTier) === 'rune_seeker') return Math.max(0, userFreeBalance) + Math.max(0, userCredits);
   if (TIERS[userTier] && TIERS[userTier].monthly_readings > 0) {
-    var mesic = new Date().toISOString().slice(0, 7), pouzito = userMonthKey === mesic ? Math.max(0, userMonthUnits) : 0;
+    var mesic = denServeru().slice(0, 7), pouzito = userMonthKey === mesic ? Math.max(0, userMonthUnits) : 0;
     return Math.max(0, TIERS[userTier].monthly_readings - pouzito);
   }
   return null;
@@ -2459,6 +2519,7 @@ function toggleDropdown() {
   const dd = document.getElementById('auth-dropdown');
   if (!dd || !currentUser) return;
   dd.classList.toggle('open');
+  document.getElementById('auth-user-label').setAttribute('aria-expanded', String(dd.classList.contains('open')));
   // Tužka stojí na místě pozdravu: otevřená nabídka ho schová HNED — doznívání (0,7 s) by běželo pod tužkou (㊎, 2026-10-28).
   var g = document.getElementById('topbar-greeting');
   if (g && dd.classList.contains('open') && g.classList.contains('show')) { g.style.transition = 'none'; g.classList.remove('show'); void g.offsetWidth; g.style.transition = ''; }
@@ -2508,7 +2569,7 @@ function updateDropdown() {
       // (a admin, který se počítá jako premium) vidí, kolik jednotek mu v tomto měsíci zbývá — do té doby nic a o stropu se dozvěděl až
       // hláškou err_monthly_limit. Strop z TIERS (§10), spotřebu píše server; jiný měsíc než month_key = nic nespotřebováno (server
       // počítadlo v novém měsíci začne znovu, claude-proxy). Text je týž jako u Rune Seekera — rs_credits_counter, žádná druhá kopie.
-      const mesic  = new Date().toISOString().slice(0, 7);
+      const mesic  = denServeru().slice(0, 7);
       const pouzito = userMonthKey === mesic ? Math.max(0, userMonthUnits) : 0;
       const zbyva  = Math.max(0, TIERS[userTier].monthly_readings - pouzito);
       // 2026-10-11 (owner: „říkáme testerům, že mají jenom 15 možností Rúnarova hlasu? měli bychom!“): druhý řádek = kolik čtení Rúnar
@@ -2597,12 +2658,13 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   setTimeout(maybeShowWhereToStart, 1800);   // „Where to start“ — jednou, až se appka usadí (DECISIONS 2026-10-11 (65))
   _svickaPriOtevreni();   // kadidlo u BEFORE WE BEGIN jednou vypustí kouř, až nadpis poprvé dojede na obrazovku (2026-10-30)
+  _oknaNapoj();           // klávesnice a čtečka jen v tom, co je navrchu (2027-01-01)
   _navodNapoj();          // panel návodu: odsunutí prstem, klávesy, hlas otáčí stránky (2026-12-29)
   // ── Close topbar dropdown on outside click ──
   document.addEventListener('click', function(e) {
     const wrap = document.getElementById('auth-dropdown-wrap');
     const dd   = document.getElementById('auth-dropdown');
-    if (wrap && dd && !wrap.contains(e.target)) dd.classList.remove('open');
+    if (wrap && dd && !wrap.contains(e.target) && dd.classList.contains('open')) toggleDropdown();
   });
 
 });

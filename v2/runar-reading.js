@@ -695,15 +695,15 @@ function _setSpreadMode(mode) {
   readerRune    = null;
   // Toggle mode buttons
   var btnSingle  = document.getElementById('mode-btn-single');
-  if (btnSingle)  btnSingle.classList.toggle('active', mode === 'single');
+  if (btnSingle)  _vyber(btnSingle, mode === 'single');
   var btnKriz  = document.getElementById('mode-btn-kriz');
   var btnNorns = document.getElementById('mode-btn-norns');
-  if (btnKriz)  btnKriz.classList.toggle('active', mode === 'kriz');
-  if (btnNorns) btnNorns.classList.toggle('active', mode === 'norns');
+  if (btnKriz)  _vyber(btnKriz, mode === 'kriz');
+  if (btnNorns) _vyber(btnNorns, mode === 'norns');
   var btnHorseshoe = document.getElementById('mode-btn-horseshoe');
   var btnYggdrasil = document.getElementById('mode-btn-yggdrasil');
-  if (btnHorseshoe) btnHorseshoe.classList.toggle('active', mode === 'horseshoe');
-  if (btnYggdrasil) btnYggdrasil.classList.toggle('active', mode === 'yggdrasil');
+  if (btnHorseshoe) _vyber(btnHorseshoe, mode === 'horseshoe');
+  if (btnYggdrasil) _vyber(btnYggdrasil, mode === 'yggdrasil');
   // Reset output
   _hideAllSpreadOutputs();
   document.getElementById('reader-rune-card').style.display = 'block';
@@ -794,7 +794,7 @@ function _syncGridUsed() {
   document.querySelectorAll('#reader-grid .rb').forEach(function(b){
     var used = names.indexOf(b.dataset.rune) !== -1;
     b.classList.toggle('used', used);
-    if (used) b.classList.remove('on');   // položená runa už není vybraná
+    if (used) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }   // položená runa už není vybraná
     b.disabled = used;
   });
 }
@@ -1479,7 +1479,7 @@ function _naJednuRunu() {
   _spreadMode = 'single';
   _spread3Runes = []; _spread5Runes = []; _spread7Runes = []; _spread9Runes = [];
   readerRune = null;
-  ['single','kriz','norns','horseshoe','yggdrasil'].forEach(function (m) { var b = document.getElementById('mode-btn-' + m); if (b) b.classList.toggle('active', m === 'single'); });
+  ['single','kriz','norns','horseshoe','yggdrasil'].forEach(function (m) { var b = document.getElementById('mode-btn-' + m); if (b) _vyber(b, m === 'single'); });
   _updateSpread3Slots(); _updateSpread5Slots(); _updateSpread7Slots(); _updateSpread9Slots();
 }
 // Smaže výklad z obrazovky čtení bez zásahu do formuláře. Do 2026-12-26 ji volal každý návrat na záložku čtení; teď čtení zůstává (DECISIONS
@@ -1854,8 +1854,8 @@ function _updateReadingForm() {
   // Mode button labels + active state
   var btnMine = document.getElementById('rmode-btn-mine');
   var btnSom  = document.getElementById('rmode-btn-someone');
-  if (btnMine) { btnMine.classList.toggle('active', isMine); btnMine.textContent = t('reading_mode_mine'); }
-  if (btnSom)  { btnSom.classList.toggle('active', !isMine); btnSom.textContent = t('reading_mode_someone'); }
+  if (btnMine) { _vyber(btnMine, isMine); btnMine.textContent = t('reading_mode_mine'); }
+  if (btnSom)  { _vyber(btnSom, !isMine); btnSom.textContent = t('reading_mode_someone'); }
 
   // Card title — always BEFORE WE BEGIN; append name when user is fully known (MY READING mode)
   // 2026-10-21 (owner „A“ — svíčka z náhledu docs/nahledy/2026-10-21-svicka-lucerna-nahled.html): svíčka místo ✦, tenká linka jako ikony

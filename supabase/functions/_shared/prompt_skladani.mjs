@@ -2469,6 +2469,13 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
   }
 });
 
+// Vybraná volba: barvou (.active) i pro čtečku (aria-pressed). 2027-01-01: do té doby čtečka u jazyka, rodu, druhu čtení a výkladu neřekla, co je vybrané.
+function _vyber(el, on) { el.classList.toggle('active', !!on); el.setAttribute('aria-pressed', String(!!on)); }
+
+// Den podle serveru (UTC = islandský den), i když má telefon špatně hodiny (2027-01-01). O kolik se mýlí, pozná runar-app.js při přihlášení.
+var _posunHodin = 0;   // ms: server − telefon; 0 = hodiny sedí (rozdíl do pěti minut se nepočítá)
+function denServeru() { return new Date(Date.now() + _posunHodin).toISOString().slice(0, 10); }
+
 // Index štítku v jazykovém balíčku {en: [...], is: [...]} — štítek může přijít v kterémkoli jazyce (DB má IS čtení s EN štítkem).
 // 2026-11-23: jediné místo (dřív 4 kopie: _seekIdx, _intentIdx, _areaIdx, _labelIndex v runar-tree.js). Chybí-li balíček → -1.
 function _labelIndex(label, pack) {
@@ -2524,7 +2531,7 @@ function runeSvg(rune, opts) {
       paths = sd.paths.replace(new RegExp('fill="#1e2535"', 'g'), 'fill="none"');
     }
   }
-  return '<svg class="rune-svg ' + cls + '" viewBox="' + sd.vb + '" fill="none" xmlns="http://www.w3.org/2000/svg">' + paths + '</svg>';
+  return '<svg aria-hidden="true" class="rune-svg ' + cls + '" viewBox="' + sd.vb + '" fill="none" xmlns="http://www.w3.org/2000/svg">' + paths + '</svg>';
 }
 
 // Pírko Huginna před myšlenkou na konci čtení (owner 2026-10-30 „12. huginn je moc dobrý nápad. udělej pírko“; náhled
