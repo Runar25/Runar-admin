@@ -5320,6 +5320,21 @@
      "nenalezeno"
     ]
    }
+  },
+  "H375": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v této session 2027-01-01; časová osa dohledaná v registru, labech a gitu.",
+   "otazka": "How did we get here, and is the path to the texts for 25 runes the right one?",
+   "vyklad": "The goal is confirmed: finished texts for 25 runes. The way is to take a good text apart, see why it works and carry that over. The path itself waits for him as V-204.",
+   "puvod": {
+    "otisk": "b4274943679e",
+    "kde": [
+     "2027-01-01 21:44 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

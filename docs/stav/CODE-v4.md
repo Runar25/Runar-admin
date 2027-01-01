@@ -6,7 +6,7 @@
 - V4 uklizená 2027-01-01 (H364); teď Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Před každým návrhem o vrstvě celá stránka `kostra/vrstvy-v4.md`**; z uříznutého výpisu nic netvrdit (H366). **Nejdřív V-204** (H373, H374, lab zkoušek §8): do odpovědi neladit definice a neptat se na V-182, V-191 až V-203. Ano = zarážka ve `zdroje.js` pustí návrh, Kenaz, Isa a Gebo celé (dávka → čtenář → owner). Zrcadlo neprošlo 6 z 6: napřed to.
+- **Před každým návrhem o vrstvě celá stránka `kostra/vrstvy-v4.md`**; z uříznutého výpisu nic netvrdit (H366). **Nejdřív V-204** (H373–H375, lab zkoušek §8, §9): cíl = texty pro 25 run. Do odpovědi neladit definice a neptat se na V-182, V-191 až V-203. Ano = zarážka ve `zdroje.js` pustí návrh, dopsat 6 textů Kenazu, rozebrat, přenést na Isu a Gebo.
 - **Obraz před čtením** (H348, lab kontroly §13): napětí → nové obrazy → soudce → owner vybere → čtení; postavy a zákazy lab §14; čeká na V-176, V-177, V-179. List: lab §12. Potom zásoba ✦ a Zrcadlo („Needed to write“). Napřed vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje.
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
@@ -20,7 +20,7 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- **V-204** psát z pracovních definic a schvalovat jen hotové texty, napřed Kenaz, Isa, Gebo? · **V-205** které čtení Geba je lepší (první = A celý systém, druhé = B stránka)?
+- **V-204** dopsat 6 textů Kenazu, pak Isa a Gebo, schvalovat jen texty? · **V-205** které čtení Geba je lepší (první = A celý systém, druhé = B stránka)?
 - Čekají na V-204, texty ve `vrstvy-v4.json`: **V-191** · **V-192** · **V-193** · **V-194** · **V-195** · **V-196** · **V-197** · **V-198** · **V-199** návštěvník · **V-201** · **V-202** · **V-203** hlas. **V-200** méně přidávaného textu natrvalo?
 - **V-187** zdarma pro registrované? · **V-188** chybí něco v pohledech (karta sfér)? · **V-189** nadpis FOR TODAY?
 - **V-171** je heslo §6.1 (M1 a M6) ten rozklad, který owner myslel? Po „ano“ přejde na něj kontrola v `zdroje.js` a vzorový list skládá skript.

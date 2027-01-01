@@ -4,7 +4,7 @@
 **Zadání (owner 2027-01-01, H370):** *„ktere dalsi definice nebyli vubec vyzkousene a tim padem vubec nevime co budou delat? pokud neni definice vyznousena jak muze obstat jako definice?“*
 
 **Otázka:** které definice V4 nikdo nevyzkoušel a co z nich vyjde, když se podle nich opravdu píše?
-**Výsledek:** vyzkoušenou měla platné znění jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Třetí zkouška, porovnání všech pravidel mezi sebou, našla 26 rozporů (§5). Po třetí opravě (§7) obstála runa dne; Lucerna 2 skoro (jedna schválená otázka je na hraně); ✦, Zrcadlo a Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají. Celý systém definic obstál proti jedné stránce se vzory 13 : 5, ale chyb dělá stejně; brzdí zarážka, která dnes nepustí psát nic (§8).
+**Výsledek:** vyzkoušenou měla platné znění jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Třetí zkouška, porovnání všech pravidel mezi sebou, našla 26 rozporů (§5). Po třetí opravě (§7) obstála runa dne; Lucerna 2 skoro (jedna schválená otázka je na hraně); ✦, Zrcadlo a Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají. Celý systém definic obstál proti jedné stránce se vzory 13 : 5, ale chyb dělá stejně; brzdí zarážka, která dnes nepustí psát nic (§8). Kde práce uhnula od textů k pravidlům a že Kenazu chybí šest textů: §9.
 
 **Jak se zkouší.** *Dopředu:* pisatel bez znalosti projektu dostane jen znění, čtení a smysl runy a píše; slepý čtenář s pevným pokynem z `docs/slepy-ctenar.md` čte.
 *Zpětně:* soudce třídí podle doslovného znění texty, o kterých už owner rozhodl, a verdikty nevidí. Definice je dobrá, když pustí schválené a zastaví odmítnuté.
@@ -207,3 +207,45 @@ Raidho — S2 *When a plan gives way, a person often keeps the same pace, so nob
 Gebo — S2 *A gift nobody asked for lands before anyone knows what to say.* · S3 *She breaks it in two, and for a moment both halves lie between them.* · S4 *Whose is the biscuit while it lies in the middle of the table?* · ✦ *A gift is also made by the one who takes it.* · Mirror *Much of what holds people together was never asked for and never counted. It works because nobody mentions it. And because nobody mentions it, it is hard to say when it has become too much, or too little.* · Lantern 1 *It shows in the first moment after receiving something: whether the thing is still being looked at, or the mind is already searching for what to give back.* · Lantern 2 *Some things are handed over so quietly that no one calls them a gift. What is within reach right now that came from someone else's hand?* · rune of the day *From a distance, a hand that gives and a hand that takes look alike.*
 Raidho — S2 *A way already begun is seldom questioned while the feet are still moving.* · S3 *On the far side someone stops and looks back, and the bend is the clearest part of the track.* · S4 *Back on its old line, where does the track seem to be going now?* · ✦ *Every step is taken from a place the last one chose.* · Mirror *Going on is often easier than asking, and it gets a lot done. Days line up, and from behind they look like a plan. The reason for setting out can fall away somewhere along the road, and the walking does not notice.* · Lantern 1 *It shows in the answer to a plain question, why this way: whether it speaks of what lies ahead, or of how far it has already come.* · Lantern 2 *Some turns are so slow that they do not feel like turns. What lies straight ahead right now, before the next step?* · rune of the day *A road looks straight mostly to those who have not walked it.*
 **Vrácené čtenářem:** A — Isa věty 2 a 4, Zrcadlo, Lucerna 2; Gebo Zrcadlo, Lucerna 2, runa dne; Raidho Zrcadlo, runa dne. B — Gebo věty 2 a 4, ✦, Zrcadlo; Isa Zrcadlo; Raidho Zrcadlo, Lucerna 1. Obraz Raidha vrátil také: cesta se v něm už vrátila, nic není nerozhodnuté.
+
+## 9. Jak jsme k tomu došli, kde to uhnulo a co Kenazu chybí (H375)
+**Otázka ownera:** rozkládali jsme čtení, aby bylo vidět, co je na něm dobré a proč, a přenášeli to dál? Proč z toho je tolik definic? Je cesta nastavená správně?
+
+**Časová osa (ze záznamů a gitu).** 12-02 napřed co se děje v životě, pak obraz · 12-04 první rozklad čtení větu po větě (`docs/eval/2026-12-04-rozklad-ca12831e/README.md`; to čtení bylo špatné) a rozklad, co nese obraz se sušenkou (`pruchod-chata.md` 8.9) · 12-06 jedna tabulka: co od které části chceme, proč, dva příklady, jak poznáš, že je špatně (`kenaz-vety-navrh.md` 6; H88 „hlavně proč“) · 12-08 tři sféry Kenazu (H120) · 12-15 životní runa Tiwaz jako vzor k rozebrání (H164) · 12-17 až 12-23 jádro, napětí, čtení, ✦, Zrcadla a Lucerny Kenazu ·
+12-23 závěr labu jádra §38: malé kroky, žádná nová kontrola · 12-24 inventura, 74 nepotvrzených řádků zpět na návrh · 12-25 zarážka pro pisatele (H246) a kontrola „ano“ k přesnému znění (H247) · 12-26 jedna definice nade vším (H253, H254) · 12-28 až 01-01 skládání, audity a zkoušky definic.
+
+| období | commity CODE-read a CODE-v4 | nové řádky Kenazu s ✅: čtení · ✦ · Zrcadlo · Lucerna | slov v kartách V4 |
+|---|---|---|---|
+| 12-18 až 12-25 | 209 | 10 · 4 · 4 · 3 | 15 026 → 20 256 |
+| 12-26 až 01-01 | 188 | 5 · 1 · 0 · 0 | 20 256 → 24 063 |
+
+Datum je den prvního pokusu. Řádek není celé čtení, někdy jen věta nebo oprava. Jde o souběh, ne o důkaz příčiny.
+
+**Kde to uhnulo.** Ownerova věta o jedné definici měla jednu větu nade vzorem. Já z ní udělal znění ke schválení pro každou část, s výjimkami a zkouškami, a zarážka (§8) k tomu zastavila psaní. Tabulku z 12-06, která už to říkala na šesti řádcích, jsem přitom nedoplňoval.
+**Co se nestalo nikdy:** rozklad dobrého schváleného řetězu a jeho přenos. Mimo Kenaz nemá žádná runa schválené čtení.
+
+**Kenaz: jeden řetěz na sféru.**
+| část | What the Light Shows (bota) | Taking Shape (tužka) | Keeping the Flame (konvice) |
+|---|---|---|---|
+| čtyři věty | ✅ #245 | ✅ #215 | ✅ #165 |
+| ✦ | ✅ #191 | ✅ #200 | ✅ #182 |
+| Zrcadlo | chybí; návrh #231 | ✅ #220 | ✅ #171 |
+| Lucerna 1 | chybí | chybí; návrh #227 | ✅ #274 |
+| Lucerna 2 | ✅ #173, na hraně | chybí | ✅ #179 |
+| runa dne | ✅ #126 | chybí | ✅ #127, #128 (ne přímo ke konvici) |
+Životní runa Kenazu není, vzor je Tiwaz. Chybí tedy šest textů, dva mají návrh, který prošel slepým čtenářem. Islandsky není hotové nic z V4. Hotové navíc: miska, lžíce, mokré poleno, Zrcadla #206 a #209.
+
+**Rozklad konvice: proč drží.** Pořád týž pohyb (dvě věci chtějí člověka naráz), každá část k němu přidá jednu novou odpověď:
+| část | na co odpovídá | čím to dělá |
+|---|---|---|
+| věta 1 | co se děje | dvě volání, obě oprávněná, nic není rozhodnuté |
+| věta 2 | jak to v životě chodí | neříká, které dvě věci, a nikoho neviní |
+| věta 3 | co se pohne | jedno volání se vyřídí a na papíře je vidět, co to stálo |
+| věta 4 | co zbylo | ptá se na čáru, ne na pocit; dá se odpovědět „všechno“ i „nic“ |
+| ✦ | co si odnést | odložené dál zabírá místo; to čtení neřeklo |
+| Zrcadlo | jak to dělají lidé | setrvat je dobré, jiné věci počkat nemohou, a myšlenka se nevrátí stejná |
+| Lucerna 1 | podle čeho to poznat | jeden znak: co se pořád vrací |
+| Lucerna 2 | co je teď | napřed postřeh, pak otázka na tuhle chvíli |
+**Co se přenáší:** těch osm otázek v tomhle pořadí, ne věty ani tvary. Rozklad je můj, owner ho neviděl; na jiné runě nezkoušený.
+
+**Návrh cesty (🔶, V-204).** Dopsat šest textů Kenazu → rozebrat tři řetězy stejně jako konvici → přenést na Isu a Gebo → teprve pak ostatní runy. Definice se do té doby nemění ani neschvalují.
