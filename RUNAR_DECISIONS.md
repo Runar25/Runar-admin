@@ -100,4 +100,5 @@
 - **Co:** trvá-li jedno pětivteřinové čekání přes minutu, počítač spal. Ten čas se do stropu nepočítá a kontrola se zopakuje, nejvýš dvakrát.
 - **Hranice:** ověřeno podvrženými hodinami, skutečným zavřením víka ne. Jen pro útoky; smoke při pushi spánek nepozná.
 - **Postup:** změna spouštěče zneplatní všech 673 útoků (přes hodinu). Napřed celá v odděleném worktree se sdílenou mezipamětí, teprve pak commit.
-- **Nosič:** `scripts/protipriklady.py --test-cache` (pouští `scripts/verify_samotesty.py`). Affected doc(s): žádný.
+- **Nosič:** `scripts/protipriklady.py --test-cache` (pouští `scripts/verify_samotesty.py`).
+- Affected doc(s): žádný.
