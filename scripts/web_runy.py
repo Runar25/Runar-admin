@@ -7,7 +7,8 @@
 # doplňovat skriptem. Zdroj je appka (UI_TEXT.coll_rune / coll_shape, runeSvg, lifeRuneSpan, rnSplit) přes
 # scripts/utils/web_runy_data.js; stránky jsou GENEROVANÉ — needitovat ručně: změna textu = změna v appce + znovu pustit tenhle skript
 # (dělá to sám scripts/web_nasad.py před každým nasazením). Každá stránka nese otisk zdroje (meta generator): smoke ㊙
-# (verify_web_runy.py) podle něj pozná změněný text v appce (jen ⚠ — srovná příští nasazení) od ruční úpravy stránky (FAIL).
+# (verify_web_runy.py) podle něj pozná změněný text v appce (jen ⚠ — srovná příští nasazení) od ruční úpravy stránky (FAIL); druhý
+# otisk je z obsahu stránky samé, aby se ruční úprava poznala i na stránce, která je zrovna zastaralá.
 # Obsah (owner 2026-11-02 k návrhu): z každé runy popis tvaru, první a poslední odstavec Kolekce; prostřední dva odstavce a Rúnarův
 # hlas zůstávají v appce. Runa půlměsíce (owner „zatím runa půlměsíce“) = calcLifeRune s dnešním datem — počítá prohlížeč, statická
 # stránka dnešek nezná. Životní runa z data narození jen v prohlížeči, nic se neposílá.
@@ -41,8 +42,17 @@ WEB_TXT = {
 }
 CESTA = {'is': 'runir/', 'en': 'en/runes/'}          # rejstřík; runa = CESTA + slug + '/'
 LOCALE = {'is': 'is_IS', 'en': 'en_US'}
-GEN = '<meta name="generator" content="scripts/web_runy.py · zdroj %s">'
-GEN_RE = re.compile(r'<meta name="generator" content="scripts/web_runy\.py · zdroj ([0-9a-f]+)">')
+GEN = '<meta name="generator" content="scripts/web_runy.py · zdroj %s · obsah 000000000000">'
+GEN_RE = re.compile(r'<meta name="generator" content="scripts/web_runy\.py · zdroj ([0-9a-f]+) · obsah ([0-9a-f]{12})">')
+OBSAH_RE = re.compile(r'((?: · obsah | data-obsah="))[0-9a-f]{12}')
+
+# Otisk vlastního obsahu (2027-01-01, nález zkoušek kontrol přes CODE-tune): otisk zdroje sám nestačil. Jakmile appka změnila text run,
+# byly všechny stránky zastaralé a ruční úprava kterékoli z nich prošla jako ⚠. Otisk obsahu na appce nezávisí, úpravu pozná vždycky.
+def otisk_obsahu(s):
+    return hashlib.sha256(OBSAH_RE.sub(r'\g<1>000000000000', s, count=1).encode('utf-8')).hexdigest()[:12]
+
+def zapecet(s):
+    return OBSAH_RE.sub(lambda m: m.group(1) + otisk_obsahu(s), s, count=1)
 
 def esc(s):
     return html.escape(s or '', quote=True)
@@ -77,7 +87,7 @@ def otisk(d):
 # úvodní stránkou /heim/ (BACKLOG „Domovská stránka“), blok tam musí být taky — bez něj spadne kontrola.
 PROFILY = ['https://www.tiktok.com/@runartherunekeeper', 'https://www.youtube.com/@RunartheRuneKeeper']
 ZNACKA = 'Rúnar · The Rune Keeper'
-LD_BLOK = re.compile(r'<script type="application/ld\+json" data-zdroj="([0-9a-f]*)">.*?</script>', re.S)
+LD_BLOK = re.compile(r'<script type="application/ld\+json" data-zdroj="([0-9a-f]*)"(?: data-obsah="([0-9a-f]{12})")?>.*?</script>', re.S)
 
 def ld_skript(uzly, atribut=''):
     # „<“ jako \u003c, ať text nikdy neukončí <script> dřív
@@ -86,14 +96,14 @@ def ld_skript(uzly, atribut=''):
 
 def ld_uvod(d):
     zdroj = hashlib.sha256(json.dumps([d['instagram'], PROFILY]).encode('utf-8')).hexdigest()[:12]
-    return ld_skript([
+    return zapecet(ld_skript([
         {'@type': 'Organization', '@id': WEB + '#runar', 'name': ZNACKA, 'alternateName': 'Rúnar', 'url': WEB,
          'logo': APP + 'icons/web-app-manifest-512x512.png', 'image': WEB + 'img/og.jpg', 'email': 'runar@therunekeeper.com',
          'sameAs': [d['instagram']] + PROFILY,
          'parentOrganization': {'@type': 'Organization', 'name': 'Agndofa ehf.', 'url': 'https://agndofa.is/'}},
         {'@type': 'WebSite', '@id': WEB + '#web', 'name': ZNACKA, 'alternateName': 'Rúnar', 'url': WEB,
          'inLanguage': ['is', 'en'], 'publisher': {'@id': WEB + '#runar'}},
-    ], ' data-zdroj="%s"' % zdroj), zdroj
+    ], ' data-zdroj="%s" data-obsah="000000000000"' % zdroj)), zdroj
 
 def ld_drobky(url, polozky):
     return {'@type': 'BreadcrumbList', '@id': url + '#cesta', 'itemListElement': [
@@ -340,6 +350,7 @@ def vystupy(d, nahled):
         out[CESTA[l] + 'index.html'] = rejstrik(d, l, nahled, zdroj, verze)
         for i, x in enumerate(d['runy']):
             out[CESTA[l] + x['slug'] + '/index.html'] = stranka_runy(d, i, l, nahled, zdroj, verze)
+    out = {k: zapecet(s) for k, s in out.items()}
     if not nahled:
         out['sitemap.xml'] = sitemapa(d)
     return out
@@ -394,7 +405,8 @@ def zapis(p, s):
 
 def kontrola():
     """Porovná web/site s tím, co by generátor napsal teď. Vrací (fail, zastarale, pocet). FAIL = chybí soubor, je navíc, nebo se liší
-    při stejném otisku zdroje (ruční úprava / šablona změněná bez přegenerování). Jiný otisk = zastaralé (text v appce se změnil)."""
+    při stejném otisku zdroje (ruční úprava / šablona změněná bez přegenerování), nebo nesedí otisk jeho vlastního obsahu (ruční úprava
+    i u zastaralé stránky). Jiný otisk zdroje a sedící obsah = zastaralé (text v appce se změnil)."""
     d = data(); zdroj = otisk(d); ocek = vystupy(d, False)
     fail, zastarale = [], []
     for rel, obsah in ocek.items():
@@ -405,7 +417,9 @@ def kontrola():
         if s == obsah:
             continue
         m = GEN_RE.search(s)
-        if m and m.group(1) != zdroj:
+        if GEN_RE.search(obsah) and (not m or m.group(2) != otisk_obsahu(s)):
+            fail.append(rel + ' má jiný obsah, než s jakým ho generátor zapsal (ruční úprava)')
+        elif m and m.group(1) != zdroj:
             zastarale.append(rel)
         else:
             fail.append(rel + ' se liší od generátoru (ruční úprava, nebo změna generátoru bez přegenerování)')
@@ -413,7 +427,10 @@ def kontrola():
     if na_strance is None:
         fail.append('index.html nemá strukturovaná data (<script type="application/ld+json" data-zdroj=""></script> v <head>)')
     elif s != novy:
-        if na_strance != zdroj_ld:
+        m = LD_BLOK.search(s)
+        if m.group(2) != otisk_obsahu(m.group(0)):
+            fail.append('index.html: strukturovaná data mají jiný obsah, než s jakým je generátor zapsal (ruční úprava)')
+        elif na_strance != zdroj_ld:
             zastarale.append('index.html (strukturovaná data)')
         else:
             fail.append('index.html: strukturovaná data se liší od generátoru (ruční úprava)')
