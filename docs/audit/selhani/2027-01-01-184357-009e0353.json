@@ -1,0 +1,11 @@
+{
+ "cas": "2027-01-01 18:43:57",
+ "session": "009e0353-0042-4269-aa26-9eb8b84a51d4",
+ "lane": "CODE-v4",
+ "citace": "https://share.gemini.google/0Uuh5sNCguHT\ndal jsem jednoducho otazku gemini. uz jsme delali audit a bohuzel tvuj audit vynechal zavazne chyby. cerne diry jak hluboky vesmir. \n\ngemini dostal tvoje dve posledni zpravy takz eje to torchu delsi.",
+ "co": "Owner dostal 2027-01-01 větu „Další dlouhý audit není potřeba“, i když se pravidla V4 nikdy neporovnala všechna mezi sebou. Gemini pak našel rozpory a duplikáty, které v platných řádcích opravdu stojí (T25 × H315, rozsah T04, otevřená výjimka v T06 proti kartě Rúnara).",
+ "kde_bydlelo": "docs/eval/2026-12-19-kontrola-systemu/README.md §17 „Hranice“ (stroj nepozná rozpor dvou řádků napsaný jinými slovy; T06 a dvojí pravidla obrazu vedené jako otevřené) · docs/eval/2026-12-24-inventura-v4/README.md (porovnávala řádky s ownerovými slovy, ne řádky mezi sebou)",
+ "trida": "ukázáno-přejito",
+ "zabrani": "Křížová zkouška: každý platný řádek i návrh se porovná se všemi ostatními a výsledek se zapíše k otisku znění do kostra/zkousky-v4.json; řádek bez ní scripts/utils/zkousky_v4.js ukáže a ano.py k němu „ano“ nezapíše. Stav 2027-01-01 v době zápisu: staví se v tomtéž tahu, ještě nehlídá.",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
