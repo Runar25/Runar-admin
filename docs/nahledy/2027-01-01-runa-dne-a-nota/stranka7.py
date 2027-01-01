@@ -76,6 +76,7 @@ function prijd(ap){var b=BEH,te=ap.querySelector('.te'),ws=[].slice.call(te.quer
   else{ks.forEach(function(d,i){d.animate([{transform:'none',opacity:1},{transform:'translate('+(stred-d.offsetWidth/2-d.offsetLeft)*.8+'px,'+(96-d.offsetTop)+'px) scale(.25)',opacity:0}],{duration:750,delay:i*70,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'}).onfinish=function(){d.remove()}});slovaV(te,700)}
  },1500)}
 e('hraj').onclick=function(){BEH++;prijd(e('a1'));prijd(e('a2'))};
+document.addEventListener('animationend',function(x){if(x.animationName==='slovo')x.target.classList.remove('nova')});
 /* ---- ovládání ---- */
 function zavri(ap){[].forEach.call(ap.querySelectorAll('.pan'),function(x){x.classList.remove('ven')});[].forEach.call(ap.querySelectorAll('[data-p]'),function(x){x.setAttribute('aria-expanded','false')})}
 function otevri(ap,id){zavri(ap);ap.querySelector('[data-p='+id+']').setAttribute('aria-expanded','true');ap.querySelector('[data-pan='+id+']').classList.add('ven')}

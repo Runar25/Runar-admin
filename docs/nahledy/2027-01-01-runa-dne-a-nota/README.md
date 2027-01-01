@@ -95,6 +95,19 @@ Owner k W-63: *„A. tohle uz muzeme dat do apky ne? je to vlastne stejne jako p
 Proč vpravo pro dnešek: text je psaný jako jeden obraz a jména nad ním by ho rozsekala; výklad, který zní jako čtení každé runy zvlášť, je vada, kvůli které stojí práce na Compassu (H144, karta `vyklady.md`).
 Text v náhledu: skutečné čtení z promptu v4.9 (`docs/eval/2026-08-23-spready-v49/kriz-en.jsonl`), na části rozdělené tady po větách.
 
+## Kameny výkladu se usadí u svých jmen (W-65, `stranka8.py` → [`../2027-01-01-kameny-u-jmen.html`](../2027-01-01-kameny-u-jmen.html))
+Owner k W-64: *„Jména run s místem / Jméno a hned vedle něj místo, bez čar. Kameny dojdou ke svým částem a zmizí.. / plus kamen runy vlevo od jmena runy. / takze rozlozeni run a tedy jejich kameny by se napriklad jako compass zmensili a a pripnuli prave ke svym radkum. snad si rozumime. jak to chapes co rikam. nebo chces jeste neco dovysvetlit?“*
+
+| co | jak | stav |
+|---|---|---|
+| řádek nad částí | malý kámen (30 px), jméno runy, místo; bez čar, na střed | ✅ |
+| příchod textu | při čekání stojí kameny ve tvaru výkladu, pak se každý zmenší, sjede do svého řádku a zůstane tam (0,95 s, další po 90 ms); text se píše odshora | ✅ pohyb · 🔶 časy |
+| ťuknutí na kámen nebo jméno | vysune panel s významem, text stojí | 🔶 |
+| hlas | svítí kámen u jména čtené runy a její text se zlatí; tvar výkladu už nahoře stát nemusí (řeší W-61) | 🔶 |
+| lišta COMPASS · SHOW THE RUNES | zůstává, ukáže celý tvar s místy | 🔶 |
+
+Hranice: dnešní text je psaný jako jeden plynulý celek, jména ho rozdělí na části po jedné až dvou větách. Zlatý přechod slov dělat jen barvou, bez průhlednosti (CODE-tune změřil u Yggdrasilu pokles snímků).
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|
