@@ -4,7 +4,7 @@
 **Zadání (owner 2027-01-01, H370):** *„ktere dalsi definice nebyli vubec vyzkousene a tim padem vubec nevime co budou delat? pokud neni definice vyznousena jak muze obstat jako definice?“*
 
 **Otázka:** které definice V4 nikdo nevyzkoušel a co z nich vyjde, když se podle nich opravdu píše?
-**Výsledek:** vyzkoušenou měla platné znění jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Třetí zkouška, porovnání všech pravidel mezi sebou, našla 26 rozporů (§5). Po třetí opravě (§7) obstála runa dne; Lucerna 2 skoro (jedna schválená otázka je na hraně); ✦, Zrcadlo a Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají. Celý systém definic obstál proti jedné stránce se vzory 13 : 5, ale chyb dělá stejně; brzdí zarážka, která dnes nepustí psát nic (§8). Kde práce uhnula od textů k pravidlům a že Kenazu chybí šest textů: §9.
+**Výsledek:** vyzkoušenou měla platné znění jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Třetí zkouška, porovnání všech pravidel mezi sebou, našla 26 rozporů (§5). Po třetí opravě (§7) obstála runa dne; Lucerna 2 skoro (jedna schválená otázka je na hraně); ✦, Zrcadlo a Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají. Celý systém definic obstál proti jedné stránce se vzory 13 : 5, ale chyb dělá stejně; brzdí zarážka, která dnes nepustí psát nic (§8). Kde práce uhnula od textů k pravidlům a že Kenazu chybí šest textů: §9 (po opravě pět). Deset zkoušených cest, co zbývá a co musí přes API: §10.
 
 **Jak se zkouší.** *Dopředu:* pisatel bez znalosti projektu dostane jen znění, čtení a smysl runy a píše; slepý čtenář s pevným pokynem z `docs/slepy-ctenar.md` čte.
 *Zpětně:* soudce třídí podle doslovného znění texty, o kterých už owner rozhodl, a verdikty nevidí. Definice je dobrá, když pustí schválené a zastaví odmítnuté.
@@ -248,4 +248,47 @@ Datum je den prvního pokusu. Řádek není celé čtení, někdy jen věta nebo
 | Lucerna 2 | co je teď | napřed postřeh, pak otázka na tuhle chvíli |
 **Co se přenáší:** těch osm otázek v tomhle pořadí, ne věty ani tvary. Rozklad je můj, owner ho neviděl; na jiné runě nezkoušený.
 
-**Návrh cesty (🔶, V-204).** Dopsat šest textů Kenazu → rozebrat tři řetězy stejně jako konvici → přenést na Isu a Gebo → teprve pak ostatní runy. Definice se do té doby nemění ani neschvalují.
+**Návrh cesty (🔶, V-204).** *(Nahrazeno §10: tohle už tu bylo.)* Dopsat šest textů Kenazu → rozebrat tři řetězy stejně jako konvici → přenést na Isu a Gebo → teprve pak ostatní runy. Definice se do té doby nemění ani neschvalují.
+
+## 10. Všechny cesty, které jsme zkusili, a co zbývá (H376)
+**Otázka ownera:** můj návrh z §9 (dokončit Kenaz, pak přenést) už tu byl. Kolik cest jsme zkusili, jaké zbývají, šla by kombinace, když něco je statické a něco musí přes API?
+**Má pravdu:** „napřed dokončit Kenaz“ padlo 12-06 (H80), 12-16 (H176), 12-19 (H197, H198) a 01-01 (§9). Kenaz má 24 schválených řádků čtení, ostatní runy žádný.
+
+| # | cesta | kdy | co vyšlo |
+|---|---|---|---|
+| 1 | model píše celé čtení podle promptu (v2) | od jara, v appce | běží, ale vrací formule a přidává věci navíc |
+| 2 | model bez obrazu nebo jen ze slov (P03, P04, P13) | 11-14 až 11-18 | odloženo; model si udělal vlastní šablony |
+| 3 | náš obraz, model píše věty 2–4 (T1–T4b bez API, pak P25 na solu) | 11-28 až 12-29 | sol: žádné z 10 neprošlo; věta 2 je vždy jen přeformulovaný náš řádek |
+| 4 | model píše výklad tří run (P23, P24) | 12-16 | poučení; texty tohoto rodu owner 12-22 odmítl („jen placani“) |
+| 5 | text po textu s ownerem | 12-06 až dnes | nejlepší texty, ale jedna runa za měsíc |
+| 6 | čistý pisatel a slepý čtenář (lab jádra §62, §82, #276) | 12-28 až 12-31 | čtenář pouští, owner v tom napětí nevidí |
+| 7 | napřed pravidla a definice | 12-24 až 01-01 | pravidel přibylo, textů ne (§9) |
+| 8 | Zrcadlo z hotového čtení (lab jádra §34) | 12-23 | povedlo se: 4 z 5 patřily ke svému čtení a z toho vznikla #220; zkoušeno jen mimo model appky |
+| 9 | odpověď modelu nad hotovým čtením (Ask) | v appce | podle ownera většinou lepší (H290); ve 25 z 56 vložená pojistka „does not say“ |
+| 10 | jedna stránka vzorů proti celému systému (§8) | 01-01 | lepší byl celý systém, 13 : 5 |
+
+**Co z toho plyne.** Model selhává tam, kde si má něco vymyslet (2, 3, 4), a daří se mu, když má hotový text a dobrou otázku (8, 9). Psaní podle celého systému funguje (10), ale zkoušelo se skoro jen na Kenazu (5, 6, 7).
+
+**Co jsme nezkusili.**
+1. **Do šířky a tence:** málo textů, ale pro všechny runy, a nabalovat. Owner to řekl 12-20 (H208), potom se dál dělal jen Kenaz.
+2. **Model appky nad schváleným čtením** (Zrcadlo): připravené dvakrát (V-35, V-133), nikdy nepuštěné.
+3. **Hotové texty z archivu:** 8 387 anglických záznamů. Změřeno dnes na Ise (250 textů) a Raidhu (300), jen ze zkoušek, bez čtení uživatelů: čtyři věty, otázku na konci, bez jména runy a bez „you“ ve větách 2 a 4 nesplnil **žádný**; když se jméno povolí, u Isy pět, a ty říkají pointu nahlas. Protipříklad: tři schválená čtení Kenazu sítem projdou. **Cesta zavřená** (dvě runy; Gebo nástroj nevypsal).
+4. **Kombinace 1 a 2.**
+
+**Co je statické a co musí přes API.**
+| část | jak | proč |
+|---|---|---|
+| runa dne, obraz, čtyři věty, ✦, Lucerna 2, životní runa | psané | nezávisí na volbě člověka; musí sedět přesně |
+| Zrcadlo, Lucerna 1 bez oblasti | psané; u Zrcadla rozhodne zkouška 2 | první vlna obecná (H213, H216) |
+| Lucerna 1 s oblastí | později, kandidát na model | čtení × oblast, až po 25 runách (H213) |
+| výklady | model | jen u tří run je 25 × 24 × 23 = 13 800 pořadí; předem to napsat nejde |
+| vlastní otázka | model, později | ve V4 zatím není (H296) |
+Single tedy API vůbec nepotřebuje; model mu může přidat jen pestrost.
+
+**Gemini (xgZEfQmrrNXX) k §9.** Platí: runa dne nepatří ke sférám, takže tužce nechybí a Kenazu chybí **pět** textů, ne šest; Lucerna 2 k botě (#173) nemá první pohyb, není hotová bez výhrady; „co zbylo“ u věty 4 je úzké, obecně je to otevřená otázka na věc v obraze nebo vedle ní; islandštinu zkusit hned na jednom řetězu; tvrdé pojistky nechat zapnuté.
+Neplatí: že §9 je první návrh tohoto druhu. Je to nejmíň čtvrtý; to viděl jen owner.
+
+**Návrh (🔶, V-206; nahrazuje V-204, V-205 stažena).** (A) Pět run naráz: Isa, Gebo, Raidho, Hagalaz, Jera, ke každé jedno celé čtení s ✦ a Zrcadlem ve třech verzích, slepý čtenář vyřadí chyby, owner vybere. Význam z textu v Kolekci (H179, prozatímní), sféry se nečeká. Bez API.
+(B) Model appky napíše Zrcadlo k pěti schváleným čtením Kenazu, dvakrát, tedy 10 volání; naslepo proti psaným.
+**Kdy přestat:** když owner z pěti run nevezme aspoň tři čtení, cesta do šířky nefunguje a další runy se nepíšou. Když Zrcadlo modelu neprojde aspoň v 7 z 10, zůstává psané.
+**Riziko:** bez schválených sfér se část textů možná přepíše; proto jedno čtení na runu, ne tři.

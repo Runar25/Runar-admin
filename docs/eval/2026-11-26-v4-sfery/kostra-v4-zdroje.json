@@ -5335,6 +5335,23 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H376": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v této session 2027-01-01; cesty dohledané v labech, pokusech P01–P25 a registru.",
+   "otazka": "Which paths have been tried, which are left, and could they be combined: some texts static, some through the API?",
+   "vyklad": "Finishing Kenaz first has been proposed at least four times; he wants a path that is really different. What is tried and what is left is in the lab of definition trials, section 10.",
+   "puvod": {
+    "otisk": "ab32ff73fb15",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179"
+    ],
+    "nejnizsi_shoda": 0.51,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }
