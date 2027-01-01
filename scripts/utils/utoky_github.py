@@ -239,7 +239,9 @@ def obsahuje(head, sha):
 
 
 def stav():
-    b = behy()
+    try: b = behy()
+    except (OSError, ValueError, KeyError) as e:
+        pis('❔ GitHub teď neodpoví (%s). Bez přihlášení pustí 60 dotazů za hodinu z celého počítače; zkus to později.' % str(e)[:80]); return 3
     for x in b[:10]:
         d = lambda k: datetime.datetime.strptime(x[k], '%Y-%m-%dT%H:%M:%SZ')
         pis(x['created_at'][:16].replace('T', ' '), x['head_sha'][:7], x['event'], x['conclusion'] or x['status'], '%d min' % ((d('updated_at') - d('created_at')).total_seconds() / 60))

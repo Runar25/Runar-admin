@@ -676,6 +676,7 @@ PRIPADY = [
  # ㊙ stránky run na webu (CODE-web 2026-11-02): ruční úprava vygenerované stránky · špatná adresa v sitemapě → FAIL; změněný text runy
  # v appce → jen ⚠, exit 0 (text mění tune, web nasazuje web — kontrola nesmí zastavit cizí push)
  ('chyti', 'verify_web_runy.py', 'web/site/runir/fehu/index.html', 'replace', '<h1 class="w-h1">FEHU</h1>', '<h1 class="w-h1">FEHU!</h1>'),
+ ('chyti', 'verify_web_runy.py', 'web/site/runir/fehu/index.html', 'replace', '· zdroj ', '· zdroj 0'),   # ruční úprava na zastaralé stránce (2027-01-01 prošla jako ⚠)
  ('chyti', 'verify_web_runy.py', 'web/site/sitemap.xml', 'replace', '<loc>https://therunekeeper.com/runir/fehu/</loc>', '<loc>https://therunekeeper.com/runir/fehuX/</loc>'),
  ('nesmi', 'verify_web_runy.py', 'v2/runar-translations.js', 'replace', 'Fehu is value that moves.', 'Fehu is value that flows.'),
  # strukturovaná data úvodní stránky (CODE-web 2026-12-22): ruční úprava · blok zmizel → FAIL; jiný Instagram v configu → jen ⚠
