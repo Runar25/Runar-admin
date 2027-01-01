@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-58
+**Poslední číslo otázky:** W-60
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -30,11 +30,11 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 Náhled `docs/nahledy/2027-01-01-runa-dne-a-nota/`:
-- **W-58** (2027-01-01) Čekání u výkladů (světlo od kamene ke kameni) a světlo po R tam, kde kámen není? (`stranka3.py`)
+- **W-59** (2027-01-01) Jak se má kámen proměnit v text: A řádky, B prach, C světlo text napíše? (`stranka4.py`)
+- **W-60** (2027-01-01) Výklady: světlo mezi runami podle tvaru a kameny, které se rozejdou ke svým částem? (`stranka4.py`, část 2)
 
 ## Zodpovězeno
-- (2027-01-01) W-57 „ano … moc povedene“; předat CODE-tune naráz s W-58.
+- (2027-01-01) W-57, W-58 „ano, udělej čekání všude jako v náhledu“ + losování u runy dne jako u čtení → předáno CODE-tune; světlo po R si nechat i po zrušení Ask.
 - (2027-01-01) W-52 „nota ať všude dýchá a jeste ji svetlo obteka, v klidu stojí“ → předáno CODE-tune; nadpis v čáře jako měsíc v deníku všude.
 - (2027-01-01) W-53 až W-56 „navrhy nechame na code v4“ → texty runy dne, kdo co uvidí a otázky run vede CODE-v4.
 - (2027-01-01) W-51 „bude to resit code V4“ → zkrácení otázek run patří CODE-v4.
-- (2026-12-31) W-50 „w-50 ano“ → The Reflection / Spegilmyndin všude, kde jméno čte člověk; Mirror jen pracovní jméno kroku.

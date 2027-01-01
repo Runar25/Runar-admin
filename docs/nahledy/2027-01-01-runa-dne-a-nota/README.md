@@ -17,7 +17,7 @@ Druhý náhled: [`../2027-01-01-nota-a-nadpis-v-care.html`](../2027-01-01-nota-a
 | nadpis nad oddělenou částí textu | stojí v zlaté čáře jako měsíc v deníku (`.j-month`), všude stejně | ✅ styl · slova a texty vede CODE-v4 |
 | světlo po obrysu jinde | vybraný kámen při tahu (jednou), tažený kámen při čekání na text (dokola) | ✅ W-57 |
 
-## Čekání na text (W-58, `stranka3.py` → [`../2027-01-01-cekani-na-text.html`](../2027-01-01-cekani-na-text.html))
+## Čekání na text (✅ W-57, W-58, `stranka3.py` → [`../2027-01-01-cekani-na-text.html`](../2027-01-01-cekani-na-text.html))
 Owner k W-57: *„ano. to je moc povedene. tim se nam meni nacitani runy ci spreadu? podivej se na to kdyz se objevi runarovo R pri nacitani nebo to je prave ten cekajici text? na kolika mistech to mame?“*
 Dýchající ᚱ s textem je jedna komponenta (`_cekaniHtml`, ve čtení `#reading-loading`), v kódu v2 na šesti místech:
 
@@ -26,11 +26,29 @@ Dýchající ᚱ s textem je jedna komponenta (`_cekaniHtml`, ve čtení `#readi
 | čtení jedné runy | není (hlavička se kreslí až s textem) | kámen zůstane, světlo ho obíhá | ✅ W-57 |
 | runa dne | je, ᚱ pod ním | ᚱ pryč, světlo na kameni | ✅ W-57 |
 | životní runa | je, ᚱ pod ním | totéž | ✅ W-57 |
-| výklady | nejsou | kameny ve tvaru výkladu (`.vt-*`), světlo od jednoho k druhému v pořadí tahu, 1,5 s na kámen | 🔶 W-58 |
-| Ask | není | ᚱ zůstane, světlo projde jeho tahem | 🔶 W-58 |
-| význam jména | není | jako Ask | 🔶 W-58 |
+| výklady | nejsou | kameny ve tvaru výkladu (`.vt-*`), světlo od jednoho k druhému v pořadí tahu, 1,5 s na kámen | ✅ W-58 |
+| Ask | není | ᚱ zůstane, světlo projde jeho tahem | ✅ W-58 |
+| význam jména | není | jako Ask | ✅ W-58 |
 
 Načítání profilu u životní runy (`_treeCekani('')`) kámen nemá, platí pro ně totéž co pro Ask. Text a heslo pod kamenem se nemění.
+
+Owner k W-58: *„ano, udělej čekání všude jako v náhledu / single ceka na jeden kamen! stejne pro runu dne a zivotni runu. pro runu dne by mohlo byt nahodne losovani jako je v single nez hned primo nahodne vybrana runa.“* · *„to ASK a runarovo R vypada moc dobre! ale ask budeme do budoucna rusit. ale o tenhle navrh nechci prijit.“* Předáno CODE-tune ke stavbě.
+
+## Kámen se promění v text (W-59, W-60, `stranka4.py` → [`../2027-01-01-kamen-se-promeni-v-text.html`](../2027-01-01-kamen-se-promeni-v-text.html))
+Owner: *„jak by to mohlo vypadat kdyby se runa jako kamen po nacteni textu rozlozila na text toho cteni? jake jsou moznosti. pro spredy kdyby kazdy kamen runy sel na svoje misto kde je v textu a taky se zmenil na text. jako by se runy rozlosili, rozestoupili do svych pozic a premenili na text. / asi by runy mohli taky mirne dychat. / u spreadu by ta probihajici carakolem kamene kohla byt jako komunikace mezi runami. jejich pojistko jedna na druhou podle vazeb ve cteni.“*
+
+| podoba | jak | pro a proti |
+|---|---|---|
+| A řádky (doporučeno) | obrys kamene se rozdělí na tolik dílů, kolik má text řádků; každý se narovná pod svůj řádek (0,95 s, další po 75 ms) a z čáry vystoupí slova | drží řeč zlaté čáry; u textu 8 řádků hotovo asi za 2 s |
+| B prach | tečky z obrysu a plochy kamene doletí na místa slov, 2,6 s | nejdoslovnější rozklad; nejvíc efekt, pomalejší telefon ho pozná |
+| C světlo píše | světlo seběhne z kamene a jede po řádcích, 0,34 s na řádek | nejklidnější, ale kámen se nerozloží; podobá se hlasu (zlacení textu) |
+
+- Kámen nahoře po proměně zase stojí: ťuká se na něj pro význam a za hlasu svítí. Text se jen odkrývá, řádky se nehýbou. Při omezeném pohybu se text prostě objeví.
+- Dech: 1 až 1,045×, 3,4 s, kameny ve výkladu každý jindy; jen při čekání, v klidu stojí jako nota.
+- **Světlo mezi runami** jde při čekání podle tvaru výkladu (`VYK.*.c`), protože čtení v tu chvíli ještě není. Vazby přímo ze čtení jdou ukázat až po něm a jen budou-li u textu zapsané (V4 má vazby run jako návrh, `kostra-v4/vyklady.md` N30, H155).
+- **Rozestup kamenů** potřebuje text rozdělený po runách. V4 to má (jméno runy nad její částí), dnešní výklad je jeden souvislý text, tam by kámen neměl kam jít. Části pod okrajem obrazovky se promění, až k nim člověk dojede.
+- Navazuje na H297 (přechod z runy dne do čtení, text po větách): zmenšení kamene platí, mění se jen to, jak se text objeví.
+- Text jedné runy v náhledu je hotové čtení Kenazu z appky, texty výkladů jsou výplň z popisů v Kolekci.
 
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
