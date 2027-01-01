@@ -40,11 +40,12 @@ print((r.stdout or '').strip() or ('FAIL  rychlé kontroly: samotest nic nevypsa
 if r.returncode != 0:
     sys.exit(r.returncode)
 
-# Nahrávání na server (scripts/utils/nahraj.py, CODE-tune 2027-01-01): pořadí, zastavení první chybou, výsledek podle serveru — ~2 s, vždy.
-r = subprocess.run([sys.executable, '-X', 'utf8', R + '/scripts/utils/nahraj.py', '--test'], capture_output=True, text=True, encoding='utf-8', timeout=120)
-if r.returncode != 0:
-    print((r.stdout or '').strip() or ('FAIL  nahraj.py: samotest nic nevypsal — ' + (r.stderr or '').strip()[-200:]))
-    sys.exit(r.returncode)
+# Nahrávání na server (CODE-tune 2027-01-01): výsledek podle serveru (nahraj.py) a výběr a vyhodnocení zkoušek na GitHubu (utoky_github.py) — ~2 s, vždy.
+for _n in ('nahraj.py', 'utoky_github.py'):
+    r = subprocess.run([sys.executable, '-X', 'utf8', R + '/scripts/utils/' + _n, '--test'], capture_output=True, text=True, encoding='utf-8', timeout=120)
+    if r.returncode != 0:
+        print((r.stdout or '').strip() or ('FAIL  ' + _n + ': samotest nic nevypsal — ' + (r.stderr or '').strip()[-200:]))
+        sys.exit(r.returncode)
 
 # ── útok: skutečná vada → skutečný výstup kontroly → rozhodni() ─────────────────────────────────────────────────────────────────
 # Texty vad složené z kousků, ať je kontroly nevidí přímo v tomhle souboru (jako v scripts/protipriklady.py).

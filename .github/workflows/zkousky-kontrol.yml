@@ -1,0 +1,73 @@
+# Zkoušky kontrol: do kopie repa se podstrčí chyba a kontrola ji musí najít (scripts/protipriklady.py). Od 2027-01-01 až po nahrání a na
+# strojích GitHubu (owner „přesuň zkoušení kontrol až za nahrání“, T-62). Proč, co se vybírá a jak se čte výsledek → scripts/utils/utoky_github.py.
+# Appku před nahráním dál hlídá smoke v pre-push; tenhle běh nikdy nic nenahrává a žádný klíč nedostane.
+name: Zkoušky kontrol
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * *'   # všechny útoky, po posledním záložním plánu appky
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read   # poslední zelený běh = základ výběru
+
+# Další push nečeká ve frontě vícekrát: rozběhnutý doběhne a z čekajících zůstane nejnovější, který v sobě má i ty před ním.
+concurrency:
+  group: zkousky-kontrol
+  cancel-in-progress: false
+
+jobs:
+  vyber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      pocet: ${{ steps.v.outputs.pocet }}
+      skupiny: ${{ steps.v.outputs.skupiny }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: v
+        env:
+          UDALOST: ${{ github.event_name }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -X utf8 scripts/utils/utoky_github.py --vyber
+
+  utoky:
+    needs: vyber
+    if: needs.vyber.outputs.pocet != '0'
+    name: stroj ${{ matrix.s.n }}
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        s: ${{ fromJSON(needs.vyber.outputs.skupiny) }}
+    # Windows a tatáž cesta jako na počítači ownera: kontroly hledají Chrome ve Windows a výchozí kořen repa mají zapsaný.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Kopie repa
+        run: |
+          git config --global core.autocrlf true
+          git config --global core.longpaths true
+          mkdir -p /c/Users/zkuku/Downloads
+          git clone -q "https://github.com/$GITHUB_REPOSITORY.git" /c/Users/zkuku/Downloads/Runar-admin
+          git -C /c/Users/zkuku/Downloads/Runar-admin checkout -q -B main "$GITHUB_SHA"
+      - name: Útoky
+        working-directory: C:/Users/zkuku/Downloads/Runar-admin
+        env:
+          UTOKY: ${{ matrix.s.utoky }}
+        run: python -X utf8 scripts/utils/utoky_github.py --pust "$UTOKY"

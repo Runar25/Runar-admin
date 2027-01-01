@@ -14,7 +14,8 @@
 #                commit_append (text na konec a commit toho souboru v kopii — pro kontroly, které vidí jen commitnuté řádky, ⑮)
 # Sdílený strom se nemění; do worktree se nakopírují kontroly z pracovního stromu (ať jde ověřit i necommitnutou opravu kontroly).
 #
-#   python -X utf8 scripts/protipriklady.py            jen změněné případy (jak ho volá smoke)
+#   python -X utf8 scripts/protipriklady.py            jen změněné případy (tady; po každém nahrání je pouští GitHub, scripts/utils/utoky_github.py)
+#   python -X utf8 scripts/protipriklady.py --pokryti  nic nepouští: má každá kontrola ze smoke aspoň jeden útok? (smoke ㊵)
 #   python -X utf8 scripts/protipriklady.py --vse      všechny
 #   python -X utf8 scripts/protipriklady.py verify_x.js   jen případy té kontroly
 # Podstrčení se neprojevilo (cílový text se změnil) → FAIL s pokynem: uprav případ tady, ne kontrolu.
@@ -81,7 +82,8 @@ PRIPADY = [
  ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/rychle_kontroly.py', 'replace', '            (blok if je_staged(c, st) else cizi).append((k, l.strip()))', '            blok.append((k, l.strip()))'),
  # ㊆ nahrávání na server (CODE-tune 2027-01-01): výsledek podle návratového kódu místo podle serveru · po první chybě jede dál
  ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/nahraj.py', 'replace', '    je = na_serveru(koren, cil)\n    if je: return True', '    je = r.returncode == 0\n    if je: return True'),
- ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/nahraj.py', 'replace', '            stop.set()', '            pass'),
+ ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/utoky_github.py', 'replace', " or jiny('scripts/' + p[1]) or jiny(p[2])", ''),   # změněná kontrola by se nezkoušela
+ ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/utoky_github.py', 'replace', 'if len(ok) + len(zle) != len(cisla) or', 'if'),   # dávka bez výsledku by prošla
  # ㊄ pravidlo 6 kontroly zpráv (CODE-tune 2026-10-14): schovaná otázka projde, když je podmínka vypnutá
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', '        ceka = CEKA.search(bod)', '        ceka = None'),
  # ㊄ pravidlo 7 kontroly zpráv (CODE-read 2026-11-28): ověřitelné „neověřeno“ projde, když kontrola přestane poznat data
@@ -1369,7 +1371,7 @@ def uklid_opustenych():
 def main():
     if '--test-cache' in sys.argv: return _samotest_cache()
     # 2026-12-28: `--help` nástroj neznal a místo nápovědy pustil všechny změněné útoky (minuty prohlížečů naprázdno)
-    cizi = [x for x in sys.argv[1:] if x.startswith('--') and x != '--vse' and not x.startswith('--davka=')]
+    cizi = [x for x in sys.argv[1:] if x.startswith('--') and x not in ('--vse', '--pokryti') and not x.startswith('--davka=')]
     if cizi: print('protipriklady.py: neznámý přepínač ' + ' '.join(cizi) + '; umí: (nic) = změněné · --vse · verify_x.js · --test-cache'); return 2
     davka = next((x[8:] for x in sys.argv[1:] if x.startswith('--davka=')), None)
     argy = [x for x in sys.argv[1:] if not x.startswith('--')]
@@ -1392,6 +1394,10 @@ def main():
             pokr.append('FAIL  %s je ve smoke bez útoku — přidej útok do PRIPADY, nebo ji s důvodem do BEZ_UTOKU (§30)' % k)
         if navic:
             print('ℹ  BEZ_UTOKU: už má útok nebo není ve smoke — vyškrtni: ' + ' · '.join(navic))
+    if '--pokryti' in sys.argv:
+        for c in pokr: print(c)
+        print('FAIL  protipříklady: pokrytí kontrol útoky' if pokr else 'OK    protipříklady: každá kontrola má útok (%d útoků na %d kontrol), pouští je GitHub po nahrání' % (len(PRIPADY), len({p[1] for p in PRIPADY})))
+        return 1 if pokr else 0
     vybrane = [p for p in PRIPADY if not argy or p[1] in argy]
     kspusteni = [p for p in vybrane if vse or argy or cache.get(klic(p, ja)) != 'ok']
     if davka is not None: kspusteni = [PRIPADY[int(i)] for i in davka.split(',')]
