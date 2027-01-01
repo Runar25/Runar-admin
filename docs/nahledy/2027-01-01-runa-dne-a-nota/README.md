@@ -106,7 +106,8 @@ Owner k W-64: *„Jména run s místem / Jméno a hned vedle něj místo, bez č
 | hlas | svítí kámen u jména čtené runy a její text se zlatí; tvar výkladu už nahoře stát nemusí (řeší W-61) | 🔶 |
 | lišta COMPASS · SHOW THE RUNES | zůstává, ukáže celý tvar s místy | 🔶 |
 
-Hranice: dnešní text je psaný jako jeden plynulý celek, jména ho rozdělí na části po jedné až dvou větách. Zlatý přechod slov dělat jen barvou, bez průhlednosti (CODE-tune změřil u Yggdrasilu pokles snímků).
+Hranice: dnešní text je psaný jako jeden plynulý celek, jména ho rozdělí na části po jedné až dvou větách. Owner k tomu: *„to je nejvetsi otazka na kterou ted nemam odpoved. bud to mame zapsane tady pro v4 nebo se to bude vymyslet.“*
+Zapsané to je: tvar „jméno runy, pod ním výklad, další jméno a pokračování“ řekl owner 2026-12-23 (H237, `vyklady.md` řádky „name of the rune“ a „parts act on each other“, obojí návrh; lab výkladů oddíl 44). Chybí schválený způsob psaní; texty výkladů stojí, dokud není hotové čtení jedné runy (H6, H26). Doporučení: podobu nechat na V4. Zlatý přechod slov dělat jen barvou, bez průhlednosti (CODE-tune změřil u Yggdrasilu pokles snímků).
 
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |

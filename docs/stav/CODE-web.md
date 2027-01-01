@@ -31,7 +31,7 @@
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 Náhled `docs/nahledy/2027-01-01-runa-dne-a-nota/`:
 - **W-62** (2027-01-01) Oba návody do lišty místo panelu z boku? (`stranka5.py`, část 2)
-- **W-65** (2027-01-01) Kameny výkladu zmenšené u jmen run: postavit už do dnešní appky? (`stranka8.py`)
+- **W-65** (2027-01-01) Kameny výkladu u jmen run nechat na V4 a dnešní výklad neměnit? (`stranka8.py`)
 
 ## Zodpovězeno
 - (2027-01-01) W-63 stavba A (hlas nad textem), bez názvu výkladu ve čtení a bez čar u jmen run. W-64: ne souvislý text, ale jméno s místem a kámen vlevo od něj.
