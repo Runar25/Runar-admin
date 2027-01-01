@@ -206,15 +206,17 @@ Domovská obrazovka mezerou není: V4 drží dnešní vzhled, takže appka zač�
 | část | jak je to nakreslené | stav |
 |---|---|---|
 | HOW IT WORKS | na každé obrazovce totéž místo vpravo u názvu; v nápovědě svítí a zavře ji | ✅ W-72 |
-| *Aa* | do lišty se vedle HOW IT WORKS nevejde, je v menu a v prvním okně | 🔶 W-76 |
+| *Aa* | do lišty se vedle HOW IT WORKS nevejde, je v menu a v prvním okně | ✅ W-76 |
 | návštěvník | celá runa dne; OPEN THE READING vede na obrazovku s jeho runou, větou z appky (`visitor_join_note`) a SIGN IN; po přihlášení se otevře čtení téže runy | ✅ W-73 · 🔶 podoba |
 | došlá čtení | místo OPEN THE READING věta `err_no_credits`, tlačítko na Rúnakort a na kód; runa dne i věta zůstávají. V CHOOSE YOUR READING je cena dál vidět, řádek je ztlumený. Kameny se před nedostupným čtením nedají táhnout, aby nikdo netáhl runu, kterou neotevře | 🔶 |
 | návrat k runě dne | datum, táž runa a věta bez postupného objevování, BACK TO THE READING po otevřeném čtení, poznámka, dole že zítra čeká nová | 🔶 |
 | pomoc při prvním průchodu | pět kroků: tři u runy dne, dva u čtení (cesty runy, samotné čtení) | 🔶 znění |
 | první Lucerna | svítí na celý obraz a neptá se, oblast bez textu se neukazuje (H213, H332); podoba s pěti oblastmi je v menu | podle karty |
-| hlas | nota u čtení, u odrazu a u první Lucerny (pevné texty, W-35); druhá Lucerna je ticho | 🔶 W-75 |
+| hlas | nota u čtení, u odrazu a u první Lucerny (pevné texty, W-35); druhá Lucerna je ticho | ✅ W-75 |
 | konec čtení | pořadí W-41: ✦, SEE THE REFLECTION, poznámka, DRAW AGAIN; ze čtení otevřeného z runy dne DRAW AGAIN není | 🔶 |
 | islandsky | popisky z appky, z `kostra/rozhrani-v4.is.md` a nové v `popisky13.json`; co v IS není napsané, je šedý pruh | 🔶 |
+
+Owner 2027-01-01 k W-75 a W-76: *„ano, druhá Lucerna bez hlasu a Aa do menu“*.
 
 **Ohlas ownera 2027-01-01:** *„uplne to neodpovida tomu jak ted apka funguje. takze porad vidim jen utrzky. nerikam delat celou stavbu. to jen aby jsi vedel.“*
 Jak tomu rozumíme: zkušební verze ukazuje jednotlivé obrazovky, chování celku se z ní posoudit nedá. Celá stavba se teď nedělá. Jeho „ano“ k obrazovce

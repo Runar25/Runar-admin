@@ -29,12 +29,10 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-75** (2027-01-01) V4: druhá Lucerna zůstane bez hlasu, Rúnar přečte odraz a první Lucernu?
-- **W-76** (2027-01-01) V4: velikost textu (Aa) se přesune do menu, aby vpravo mohlo stát HOW IT WORKS?
 
 ## Zodpovězeno
+- (2027-01-01) W-75, W-76 „ano, druhá Lucerna bez hlasu a Aa do menu“ → V4, zkušební verze to tak už má; předáno CODE-tune a CODE-v4.
 - (2027-01-01) W-72, W-73, W-74 „ano“ → V4, zkušební verze `stranka13.py`, soukromý odkaz claude.ai/artifact/BAha6uhFTyVmkvLD5Gm6sN.
 - (2027-01-01) W-70, W-71 „ano, průchod výkladem i předem nastavený výběr sedí“ → V4, materiál pro kartu rozhraní u CODE-tune.
 - (2027-01-01) W-68 „ano, dej do dnešní appky jen HOW IT WORKS“ → předané CODE-tune (ruší W-62) · W-69 první okno „tohle je vyborne. urcite novy navrh“ → V4.
 - (2027-01-01) W-65 „ano, kameny počkají na V4“.
-- (2027-01-01) W-63 stavba A (hlas nad textem), bez názvu výkladu. W-64 jméno s místem, kámen vlevo.
