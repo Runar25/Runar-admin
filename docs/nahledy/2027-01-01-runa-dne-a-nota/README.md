@@ -171,7 +171,7 @@ Owner k náhledu 10: *„tohle je vyborne. urcite novy navrh. takze vysvetli den
 | po prvním okně | průvodce runou dne a hned za ní čtením jedné runy | ✅ |
 | nový výklad | jeden řádek dat v `NAP`, seznam i průchod z něj vzniknou samy | 🔶 |
 
-**Odkud jsou věty:** co které místo ukazuje je zkrácené z pozic, podle kterých dnes appka čte (`RP_NORNS`, `RP_KRIZ`, `RP_HORSESHOE`, `RP_YGGDRASIL`), jména míst ze `SPREAD_CONFIG`; „proč tam je“ a „jak číst celek“ je ukázka. Čtení výkladů ve V4 ještě není hotové (H6, H26), takže konečné znění nápovědy až po něm. Při té práci nalezeno: `RUNAR_SPREADY.md` popisoval místa 3, 5, 6 a 7 Podkovy jinak než appka, opraveno.
+**Odkud jsou věty:** co které místo ukazuje je zkrácené z pozic, podle kterých dnes appka čte (`RP_NORNS`, `RP_KRIZ`, `RP_HORSESHOE`, `RP_YGGDRASIL`), jména míst ze `SPREAD_CONFIG`; „proč tam je“ a „jak číst celek“ je ukázka. Čtení výkladů ve V4 ještě není hotové (H6, H26), takže konečné znění nápovědy až po něm. Při té práci nalezeno: `RUNAR_SPREADY.md` popisuje místa 3, 5, 6 a 7 Podkovy jinak než appka, předáno CODE-v4 (vlastník dokumentu).
 
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
