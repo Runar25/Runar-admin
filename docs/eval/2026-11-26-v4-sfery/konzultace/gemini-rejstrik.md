@@ -111,3 +111,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-30 | https://share.gemini.google/Gmz7vp2QrjC0 | napřed rozklad toho, co runa znamená v životě, teprve potom obraz; H342 (dopsáno 2027-01-01) |
 | 2027-01-01 | https://share.gemini.google/0NSxuQPjJDfY | runa dne: jedna otázka z podstaty runy, nezamykat do sféry, pohledy na význam; H355, H356, podklady `runa-dne.md` (dopsáno 2027-01-01) |
 | 2027-01-01 | https://share.gemini.google/0Uuh5sNCguHT | co audit V4 vynechal: rozpory a duplikáty mezi definicemi, nejasné rozsahy, slabé protipříklady, třetí zkouška křížem; H371, lab zkoušek definic §5 |
+| 2027-01-01 | https://share.gemini.google/0XsjAL4270yO | kontrola otázek 182, 194, 196, 198, 199, 201 a pak vlastních výtek: předčasná ✅ u ✦, oheň v 194 proti 195, rozsah 199, dvě díry v pravidle přednosti; lab zkoušek definic §7 |

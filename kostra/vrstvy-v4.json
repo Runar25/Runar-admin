@@ -53,13 +53,13 @@
     "V-193": "the English of the row “no offered answers”",
     "V-196": "the definition of ✦", "V-197": "the definition of the Mirror", "V-198": "the definition of Lantern 2",
     "V-199": "does a visitor without an account get ✦ under the reading",
-    "V-201": "which row wins when a rule for every text allows something and the card of a layer forbids it", "V-202": "older rows that fell behind what the owner has decided since; corrected wordings are shown together"
+    "V-201": "which row wins when two rules differ, and where an exception may stand", "V-202": "older rows that fell behind what the owner has decided since; corrected wordings are shown together"
   },
   "layers": [
     {
       "name": "Rune of the day", "writes": "rune of the day", "waits": ["V-182", "V-187", "V-188", "V-189", "V-191", "V-192", "V-194", "V-195"],
       "does": {"short": "one question (or a line that makes one ask it) from the core of the rune", "quote": "One question the rune itself asks, taken from its core and met in an ordinary day", "from": "day#one question"},
-      "speaks": {"short": "mostly asks, about a life", "quote": "The rune of the day mostly asks about a life", "from": "map#Where Rúnar asks"},
+      "speaks": {"short": "asks about a life; some lines of a rune are statements", "quote": "most of a rune's lines are questions, some are plain statements", "from": "map#Where Rúnar asks"},
       "you": {"short": "no; whether “anyone” is allowed is V-182", "quote": "the thought, the Mirror and the rune of the day never say \"you\"", "from": "single#who is addressed"},
       "image": {"short": "no", "quote": "Rune of the day, ✦, Mirror and Lantern have no image", "from": "map#4J4"},
       "length": {"short": "one breath, at most around 20 words", "quote": "one breath, at most around 20 words", "from": "day#one question"}
@@ -132,7 +132,7 @@
       "name": "Lantern 2", "writes": "lantern", "row": "Lantern 2", "waits": ["V-198"],
       "does": {"short": "mindfulness: a short pause of noticing", "quote": "Lantern 2 is mindfulness: a short pause of noticing, hidden in the sentence", "from": "rules#T27"},
       "speaks": {"short": "first notices plainly, then asks what is here now", "quote": "first a plain observation of how the tension of the sphere works on attention (no judging, no claim about the person), then one question for the road that leads only to noticing what is here now", "from": "rules#T27"},
-      "you": {"short": "yes", "quote": "\"You\" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question", "from": "single#who is addressed"},
+      "you": {"short": "yes, only in its question", "quote": "\"You\" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question", "from": "single#who is addressed"},
       "image": {"short": "no", "quote": "Rune of the day, ✦, Mirror and Lantern have no image", "from": "map#4J4"},
       "length": {"short": "two movements, up to 25 words", "quote": "in two movements, up to 25 words", "from": "lantern#Lantern 2"}
     },

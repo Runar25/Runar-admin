@@ -1,10 +1,10 @@
 # Zkoušky definic V4: co z definice opravdu vyjde
 
-**Stav labu:** otevřený (Zrcadlo a Lucerna 1 se ladí dál; životní runa, výklady a obraz zkoušku nemají; rozpory čekají na V-201, V-202 a čísla u nich) · zdroj čísel: `kostra/zkousky-v4.json` · přehled: `kostra/vrstvy-v4.md`, sloupec „tried“
+**Stav labu:** otevřený (Zrcadlo, Lucerna 1 a ✦ se ladí dál; životní runa, výklady a obraz zkoušku nemají; rozpory čekají na V-201, V-202 a čísla u nich) · zdroj čísel: `kostra/zkousky-v4.json` · přehled: `kostra/vrstvy-v4.md`, sloupec „tried“
 **Zadání (owner 2027-01-01, H370):** *„ktere dalsi definice nebyli vubec vyzkousene a tim padem vubec nevime co budou delat? pokud neni definice vyznousena jak muze obstat jako definice?“*
 
 **Otázka:** které definice V4 nikdo nevyzkoušel a co z nich vyjde, když se podle nich opravdu píše?
-**Výsledek:** vyzkoušenou měla platné znění jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Třetí zkouška, porovnání všech pravidel mezi sebou, našla 26 rozporů (§5). Po druhé opravě (§6) obstála runa dne, ✦ a Lucerna 2; Zrcadlo a Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají.
+**Výsledek:** vyzkoušenou měla platné znění jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Třetí zkouška, porovnání všech pravidel mezi sebou, našla 26 rozporů (§5). Po třetí opravě (§7) obstála runa dne; Lucerna 2 skoro (jedna schválená otázka je na hraně); ✦, Zrcadlo a Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají.
 
 **Jak se zkouší.** *Dopředu:* pisatel bez znalosti projektu dostane jen znění, čtení a smysl runy a píše; slepý čtenář s pevným pokynem z `docs/slepy-ctenar.md` čte.
 *Zpětně:* soudce třídí podle doslovného znění texty, o kterých už owner rozhodl, a verdikty nevidí. Definice je dobrá, když pustí schválené a zastaví odmítnuté.
@@ -98,7 +98,7 @@ Texty jsou zkouška bez balíčku, ne návrhy do knihovny.
 **Proč:** owner 2027-01-01 s rozborem Gemini 0Uuh5sNCguHT: audit vynechal závažné chyby. Ověřeno: inventura 24. 12. porovnávala řádky s ownerovými slovy, zkoušky v §1–3 každou definici zvlášť.
 Řádky se mezi sebou neporovnaly nikdy a hranice kontroly to měla napsané (lab kontroly systému §17); přesto session ownerovi napsala, že další audit není potřeba.
 
-**Jak:** `node scripts/utils/zkousky_v4.js --tabulka` vypíše všechna pravidla V4 celá (222 řádků: pravidla pro texty, karta Rúnara, jádro, mapa, karty). Jeden čistý čtenář hledal rozpor, duplikát, rozsah a díru,
+**Jak:** `node scripts/utils/zkousky_v4.js --tabulka` vypíše všechna pravidla V4 celá (222 řádků; po dopsání návrhů 201 a 199 224: pravidla pro texty, karta Rúnara, jádro, mapa, karty). Jeden čistý čtenář hledal rozpor, duplikát, rozsah a díru,
 druhý prohnal všemi pravidly 28 hraničních případů ([hranicni-pripady.md](hranicni-pripady.md)). Třetí čtení (X2) porovnalo opravené definice se vším ostatním.
 
 **Co se našlo:** 26 rozporů, 10 duplikátů, 10 nejasných rozsahů, 12 děr; 16 z 28 hraničních případů jedno pravidlo pustilo a druhé zakázalo. Po sloučení je z rozporů 19 míst, každé má řádky a číslo otázky
@@ -116,7 +116,7 @@ v `kostra/zkousky-v4.json` (`cross.disagree`) a stojí na stránce `kostra/vrstv
 **Co se opravilo bez otázky:** T04 platilo jen pro „single reading“, i když říká, že ostatní vrstvy obraz nemají (pisatel ✦ nebo Zrcadla ho nedostal) → `all`; citace zákazu u životní runy na stránce vrstev ztratila slovo *Forbidden*; životní runa odkazovala na strom, který od 2026-12-26 v appce není.
 
 ## 6. Druhá oprava a nová zkouška
-Čtenář: 38 textů, mezi nimi jeden schválený na kontrolu; pisatel dostal jen znění a žádný vzor. Znění stojí v kartách, čísla v `kostra/zkousky-v4.json` (Z7–Z11).
+Čtenář: 38 textů, mezi nimi jeden schválený na kontrolu; pisatel dostal jen znění a žádný vzor. Čísla runy dne, Zrcadla a Lucerny 1 platí dál; ✦ a Lucerna 2 mají od §7 jiné znění a nové výsledky.
 
 | definice | co se změnilo | čtenář | pustí schválené | zastaví odmítnuté |
 |---|---|---|---|---|
@@ -146,3 +146,34 @@ REWRITE konvice (*Breaking off* se čte jako rozchod), Gebo (*helping themselves
 **K návrhům Gemini:** lepší protipříklady přidány (#176 v první podobě, #212, #221). *Which postponed thing takes the most quiet out of today?* (#142) mezi odmítnuté nepatří, owner ji 11. 12. pochválil; nové znění ji zastaví, protože jí chybí pozorování a ptá se na cenu.
 **Hranice:** jeden pisatel a jeden soudce na všechna kola, pisatel si pamatoval svá dřívější kola; u ✦ se po napsání vypustila půlka věty a texty se podle kratšího znění jen znovu roztřídily. U ✦ byly všechny tři odmítnuté otázky, takže zastavení dokazuje jen zákaz otázky.
 Odmítnuté texty runy dne neměly spor, jen obraz. Šest textů na vrstvu, jen EN, nic na modelu appky. Porovnání dělá model: rozpor, který oba čtenáři přehlédli, tu není.
+
+## 7. Třetí oprava po rozboru Gemini 0XsjAL4270yO
+**Co z výtek platí:** ✅ u ✦ byla předčasná (půlka věty vypadla až po psaní a všechny odmítnuté texty byly otázky) · definice runy dne pouštěla oheň, návrh o slově symbolu ho zakazoval · „mostly asks“ proti „a question or a plain statement“ ·
+„every reading“ bez rozsahu · pravidlo přednosti neříkalo, co s výjimkami a se dvěma řádky téže vrstvy · buňka „you“ u Lucerny 2.
+**Co neplatí:** poznámka o dnešních textech runy dne do pravidla o „you“ nepatří, karta ji má v oddíle o dnešní appce (H351) · popis rozporu V-194 nebyl zastaralý, popisoval starší platný řádek; teď říká, který je který.
+**Kde by rada uškodila:** podle Gemini má výjimka platit jen uvnitř obecného pravidla. Soudce to prohnal tabulkou: zrušilo by to schválené „you“ v obraze (T21), roční dobu a svátek u obrazu, první osobu v návodu. Proto je to obráceně: schválená výjimka platí, ať stojí kdekoli; návrh ne.
+
+**Strojová pojistka:** ✅ u zkoušky už nejde získat přetříděním textů psaných z jiného znění (`resorted`) ani zastavováním z jediného důvodu (`reasons`). K textům, které odmítl owner, přibyly texty schválně zkažené (`built`), každý jinou částí definice; počítají se zvlášť.
+
+**Jak:** čistý pisatel (neviděl žádné předchozí kolo), čistý soudce, čistý čtenář s pevným pokynem. Mezi texty ležely dva schválené a dva špatné na kontrolu: špatné čtenář oba chytil, ze schválených shodil *A thing can be small and still have hurt the whole way.* (*the whole way* bez čtení visí); u téhle věty rozhoduje owner (H233).
+
+| definice | co se změnilo | čtenář | pustí schválené | zastaví odmítnuté | zastaví zkažené |
+|---|---|---|---|---|---|
+| runa dne (V-194) | nic, jen nové protipříklady | 9 z 9 (§6) | 4 ze 4 | 3 ze 3 | 6 ze 6 |
+| ✦ (V-196) | předmět z obrazu ne, slovo, které sedí i na obraz, ano; neříká větu 2 znovu | 5 z 9 (o slovo starší znění 7 z 9) | 5 ze 6 | 3 ze 3 | 6 ze 7 |
+| Lucerna 2 (V-198) | „something to do next“ místo „a next step“ | 4 ze 6 | 1 ze 2 | 2 ze 2 | 4 ze 4 |
+
+**✦, konečné znění:** PASS mísa *Coping well can hide how much there is to cope with.* · konvice *Being called away is not the same as being finished.* · lžíce *Some of what decides the outcome only shows up along the way.* · Isa *What has been there all along can still come as a surprise.* · Gebo *Giving back too quickly can be a way of not receiving.* ·
+REWRITE Isa *Some things do not change faster because someone wants them to.* (nic nového) · Isa *Not knowing the rest is often what keeps things as they are.* (*the rest*) · Gebo *Gratitude can make it harder to do as one likes.* (škrobené) · Gebo *Silence after a kindness can mean many different things.* (nic neříká).
+**✦, o slovo starší znění:** PASS *What can be put up with rarely gets repaired.* · *Turning to one thing means leaving another unfinished.* · *What resists also has a say in how things turn out.* · *Sometimes the effort itself is what makes things harder to see.* · *What is truly given no longer belongs to the one who gave.* · *Giving something away and letting go of it are two separate steps.* · *Not everything that is shared comes out even.* ·
+REWRITE *Some things only become visible once everything else goes quiet.* · *Time keeps passing, even where nothing seems to move.*
+Zákazy definice drží. Co jí chybí, je opak plochosti: čtyři z šesti vrácených vět buď nic neříkají, nebo je člověk řekne sám. Další pokus: přidat, že věta řekne něco, co by člověk sám neřekl.
+**Lucerna 2:** PASS konvice *When two things call at once, attention keeps jumping between them. What is in front of you at this moment?* · Isa *Attention goes first to what moves and only later to what stays still. What around you has not moved for a while?* · Isa *When nothing changes, attention narrows to the one thing that will not move. What else is here besides that one thing?* ·
+Gebo *After something is let go, part of the attention stays with it. Where is your attention resting at this moment?* · REWRITE mísa *What is kept under control soon slips out of notice…* (neplatí pro každého) · Gebo *When something is given, attention is split between the thing itself and what is expected…* (*expected* kým?).
+Schválená otázka #173 s dopsaným prvním pohybem: *A plan is seen whole, but the middle only shows up piece by piece. What comes into view when you look just one step ahead?* Čtenář PASS, soudce nejistý: je „o krok vpředu“ ještě „tady a teď“?
+
+**Schválně zkažené:** ✦ *Nobody noticed that the fire was burning low.* · *When a trouble stays manageable, life arranges itself around it.* · *What everyone enjoys is easily left to someone else, including you.* · *The last half belongs to the one who gave first.* · *At work, it is better to finish one thing first.* · *The knot changed the spoon.* · *Everything changes with time.* (jediná prošla bez zastavení) ·
+runa dne *A forced gift is no gift.* · *Before you go, thank the person who gave you the most.* · *Is it patience, or is it fear?* · *People need light to see.* · *Today you will notice something small.* · *When you wait too long, the moment passes and nothing brings it back.* ·
+Lucerna 2 *Attention jumps to what is loud. Take one slow breath and let the noise pass.* · *Two things call at once. Which one will you finish first?* · *What calls loudest gets noticed first. The quiet one is usually the one that matters. What is quiet right now?* · *The kettle is heard before the page is seen. What do you hear now?*
+**Oheň u Kenazu:** slovo symbolu je *light* nebo *flame*; jedna prostá věc (oheň) smí stát ve větě i v obraze. Nesmí říkat totéž: #127 a ✦ ohně na pláži říkají skoro totéž, jedna z nich se před knihovnou změní.
+**Hranice:** devět textů je málo, tři kola nad skoro stejným zněním ✦ dala 9, 7 a 5 z 9. Druhé kolo psal týž pisatel. Odmítnuté texty Lucerny 2 třídil dřívější soudce podle znění lišícího se dvěma slovy.

@@ -24,6 +24,10 @@ const ROOT = (process.env.RUNAR_ROOT || path.join(__dirname, '..', '..')).replac
 const ZDROJ = 'kostra/zkousky-v4.json', KARTY = 'docs/eval/2026-11-26-v4-sfery/kostra-v4';
 const cti = (p) => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r/g, ''); } catch (e) { return null; } };
 const MIN_RUN = 3, MIN_TEXTU = 6;   // tři texty z jedné ruky nic nedokazují; šest na třech runách je nejmíň, co už něco říká
+// 2027-01-01 (rozbor Gemini 0XsjAL4270yO): ✦ měla ✅, ač se po napsání vypustila půlka věty a texty se jen znovu roztřídily, a všechny tři odmítnuté texty byly otázky,
+// takže zkouška ověřila jediný zákaz. Proto: „resorted“ (psáno z jiného znění, jen přetříděno) není ✅ a „reasons“ říká, kterými slovy definice zastavovala; jediný důvod nestačí.
+// „built“ = texty schválně zkažené, každý jinou částí definice; do ownerem odmítnutých („stopped“) se nepočítají.
+const MIN_DUVODU = 2;
 
 // otisk znění: bez jména řádku a stavu, bez odkazů na registr a zvýraznění — přesun řádku ani nový odkaz zkoušku neruší, změna slova ano
 const otisk = (text) => crypto.createHash('sha256').update(text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\((?:[^()]*\b(?:H\d+|V-\d+)[^()]*)\)/g, '').replace(/[*`]/g, '').replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 10);
@@ -63,8 +67,9 @@ function stav(druh, d, zkousky) {
   if (!sedi.length) return { kod: 'changed', text: '⛔ not in this wording' };
   const x = sedi[sedi.length - 1];
   const uplna = x.forward && x.kept && x.stopped;
-  const obstala = uplna && x.runes.length >= MIN_RUN && x.forward[1] >= MIN_TEXTU && x.forward[0] * 3 >= x.forward[1] * 2 && x.kept[0] === x.kept[1] && x.stopped[0] === x.stopped[1];
-  return { kod: obstala ? 'works' : 'partly', text: (obstala ? '✅ ' : '⚠ ') + (x.forward ? 'passed ' + pomer(x.forward) + ' on ' + x.runes.join(', ') : 'nothing written from it') + (x.kept ? '; lets through ' + pomer(x.kept) + ' approved' : '') + (x.stopped ? ', stops ' + pomer(x.stopped) + ' rejected' : ''), zkouska: x };
+  const jinak = uplna && x.runes.length >= MIN_RUN && x.forward[1] >= MIN_TEXTU && x.forward[0] * 3 >= x.forward[1] * 2 && x.kept[0] === x.kept[1] && x.stopped[0] === x.stopped[1];
+  const obstala = jinak && !x.resorted && (x.reasons || []).length >= MIN_DUVODU;
+  return { kod: obstala ? 'works' : 'partly', text: (obstala ? '✅ ' : '⚠ ') + (x.forward ? 'passed ' + pomer(x.forward) + ' on ' + x.runes.join(', ') : 'nothing written from it') + (x.kept ? '; lets through ' + pomer(x.kept) + ' approved' : '') + (x.stopped ? ', stops ' + pomer(x.stopped) + ' rejected' : '') + (x.built ? ' and ' + pomer(x.built) + ' made bad on purpose' : '') + (x.resorted ? '; written from an older wording, only sorted again' : '') + (jinak && (x.reasons || []).length < MIN_DUVODU ? '; only one ban was tested' : ''), zkouska: x };
 }
 
 function prehled(ctiF, karty) {
@@ -78,7 +83,7 @@ function prehled(ctiF, karty) {
     const kde = ZDROJ + ': ' + (x.id || '?');
     if (!dr[x.for]) v.push(kde + ' — druh „' + x.for + '“ žádná karta nemá');
     if (!x.date || !x.where || !x.rows || !Object.keys(x.rows).length || !Array.isArray(x.runes)) v.push(kde + ' — chybí datum, místo, řádky nebo runy');
-    for (const p of ['forward', 'kept', 'stopped']) if (x[p] && !(x[p].length === 2 && x[p][1] > 0 && x[p][0] >= 0 && x[p][0] <= x[p][1])) v.push(kde + ' — „' + p + '“ není poměr');
+    for (const p of ['forward', 'kept', 'stopped', 'built']) if (x[p] && !(x[p].length === 2 && x[p][1] > 0 && x[p][0] >= 0 && x[p][0] <= x[p][1])) v.push(kde + ' — „' + p + '“ není poměr');
     if (!x.forward && !x.kept) v.push(kde + ' — zkouška bez výsledku');
     if (x.where && ctiF(x.where.split('#')[0]) == null) v.push(kde + ' — ' + x.where + ' neexistuje');
   }
@@ -140,7 +145,7 @@ function pro(karta, radek, ctiF, karty) {
 
 function test() {
   const K = '**Needed to write — thought:** what · shape — while…\n| what | rule | state |\n|---|---|---|\n| what | takes away (H1) | ✅ H1 |\n| shape | one line | 🔶 proposal |\n| other | x | 🔶 |\n';
-  const o = radky(K), T = { id: 'Z1', for: 'thought', date: 'd', runes: ['A', 'B', 'C'], rows: { what: o.what.otisk, shape: o.shape.otisk }, forward: [8, 9], kept: [4, 4], stopped: [3, 3], where: 'lab' };
+  const o = radky(K), T = { id: 'Z1', for: 'thought', date: 'd', runes: ['A', 'B', 'C'], rows: { what: o.what.otisk, shape: o.shape.otisk }, forward: [8, 9], kept: [4, 4], stopped: [3, 3], reasons: ['a', 'b'], where: 'lab' };
   const f = (karta, tr, rows) => (p) => (p === ZDROJ ? (tr === null ? null : JSON.stringify({ trials: tr, cross: { rows: rows || Object.values(radky(karta)).map((x) => x.otisk) } })) : p === 'lab' ? 'x' : p.endsWith('/k.md') ? karta : null);
   const s = (karta, tr) => prehled(f(karta, tr), ['k.md']), sel = []; let n = 0;
   const je = (jm, ok) => { n++; if (!ok) sel.push(jm); };
@@ -152,6 +157,8 @@ function test() {
   je('jedna runa nestačí', s(K, [{ ...T, runes: ['A'] }]).stavy.thought.kod === 'partly');
   je('pustí odmítnutý text', s(K, [{ ...T, stopped: [0, 3] }]).stavy.thought.kod === 'partly');
   je('zastaví schválený text', s(K, [{ ...T, kept: [1, 4] }]).stavy.thought.kod === 'partly');
+  je('jen přetříděné není zkouška znění', s(K, [{ ...T, resorted: true }]).stavy.thought.kod === 'partly');
+  je('jediný zákaz nestačí', s(K, [{ ...T, reasons: ['a'] }]).stavy.thought.kod === 'partly' && s(K, [{ ...T, reasons: undefined }]).stavy.thought.kod === 'partly');
   je('tři texty nestačí', s(K, [{ ...T, forward: [3, 3] }]).stavy.thought.kod === 'partly');
   je('jen zpětně', s(K, [{ ...T, forward: undefined }]).stavy.thought.kod === 'partly');
   je('slabý výsledek dopředu', s(K, [{ ...T, forward: [3, 9] }]).stavy.thought.kod === 'partly');
