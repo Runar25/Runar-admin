@@ -156,6 +156,10 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     poj.krok('návod');
     const pan = 'navodOtevreny()', cekPan = async (o) => { await az(`navodOtevreny() === ${o} && !_navod.bezi`, 2500); await sleep(60); return await ev(pan) === o; };
     await klik('#jak-btn'); const p1 = await cekPan(true); await klik('#navod-dal'); const p2 = await ev(`document.getElementById('navod-kde').textContent`);
+    // tlačítko hlášení pod otevřeným návodem není: panel jde od 2027-01-01 shora a krátký ho míjí, dlouhý by měl šipku zase pod ním
+    const pHlas = await ev(`(() => { let b = document.getElementById('br-btn'); const muj = !b; if (muj) { b = document.createElement('button'); b.id = 'br-btn'; b.textContent = 'x'; document.body.appendChild(b); }
+      const o = b.offsetParent !== null || b.getClientRects().length > 0; if (muj) b.remove(); return o; })()`);
+    rekni(pHlas === false, 'tlačítko hlášení je při otevřeném návodu schované');
     await zpetTelefonu(); const p3 = await cekPan(false) && await vidim('#reader-setup') && await ev(`activeAppTab`) === 'reading';
     rekni(p1 && p2.indexOf('2 /') === 0 && p3, 'HOW IT WORKS otevře panel, šipka listuje a tlačítko zpět telefonu panel zavře a zůstane ve čtení', JSON.stringify([p1, p2, p3]));
     await klid(); await klik('#jak-btn'); await cekPan(true); await klik('#navod-tab-ritual'); const p4 = await ev(`!document.getElementById('navod-ritual').hidden && document.getElementById('ritual-box').textContent.length > 50`);
