@@ -75,10 +75,14 @@ def zmenene(nove, ja, soubory, stare, ja_s, soubory_s):
     return [i for i, p in enumerate(nove) if p not in znam or jiny('scripts/' + p[1]) or jiny(p[2])]
 
 
+# Vteřin na jeden útok změřeno na strojích GitHubu (2027-01-01, běh 53207009356): bez toho měl jeden stroj práci na 2 minuty a jiný přes 18.
+TEZKE = {'verify_neztratit.js': 80, 'verify_cekani.js': 75, 'verify_telefon.js': 55, 'verify_citelnost.js': 55, 'verify_pohyb.js': 45}
+
+
 def rozdel(utoky, prohlizec, stroju):
     """[(číslo, kontrola)] → skupiny pro stroje. Útoky na tutéž kontrolu drží u sebe (první běh na čisté kopii je jen jednou), velkou kontrolu rozdělí."""
-    vaha = lambda k: VAHA_P if prohlizec(k) else VAHA_B
-    start = lambda k: VAHA_START if prohlizec(k) else VAHA_B
+    vaha = lambda k: TEZKE[k] if k in TEZKE else VAHA_P if prohlizec(k) else VAHA_B
+    start = lambda k: TEZKE[k] if k in TEZKE else VAHA_START if prohlizec(k) else VAHA_B
     podle = {}
     for i, k in utoky: podle.setdefault(k, []).append(i)
     cil = max(180, sum(start(k) + len(v) * vaha(k) for k, v in podle.items()) / max(1, stroju) * 1.1)
