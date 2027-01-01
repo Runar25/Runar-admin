@@ -3946,6 +3946,14 @@ function _cekaniJazyk() {
     if (m && m.textContent && !MOTTA_CEKANI.some(function (k) { return t(k) === m.textContent; })) m.textContent = _loadingMotto();   // updateUIText chodí i beze změny jazyka
   });
 }
+// Čtečka obrazovky (2027-01-01): řekne, že se čeká, a přečte text, který se na obrazovce objevil sám. Do té doby mlčela a kdo nevidí, nevěděl, že
+// čtení dorazilo. Místo stojí v runar-reader.html od začátku (přidané až s textem by čtečka přešla); pauza, ať ohlásí i tentýž text podruhé.
+var _ohlasT = 0;
+function ohlas(text) {
+  var e = document.getElementById('sr-say'); if (!e) return;
+  clearTimeout(_ohlasT); e.textContent = '';
+  _ohlasT = setTimeout(function () { e.textContent = text || ''; }, 120);
+}
 // sKamenem = nad čekáním stojí tažená runa a světlo nese ona (runaTemaHtml, ceka); bez ní nese světlo značka ᚱ (owner 2027-01-01, W-57)
 function _cekaniHtml(sKamenem) {
   return '<div class="whispers-loading-inner">' + (sKamenem ? '' : '<span class="whispers-loading-star">' + znackaSvg({ svetlo: true }) + '</span>')

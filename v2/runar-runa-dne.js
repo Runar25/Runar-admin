@@ -261,6 +261,7 @@ async function _rodCti(r) {
   var jiny = function () { return !currentUser || currentUser.id !== uid; };   // odhlášení nebo jiný účet během čekání: text mu nepatří
   try {   // celé uvnitř try: výjimka kdekoli níž nesmí nechat _rodBezi zamčené (pak by runa dne do obnovení stránky nereagovala)
   document.getElementById('rod-state').innerHTML = '<div class="runa-tema">' + runaTemaHtml(r, { ceka: true }) + '</div>' + _cekaniHtml(true);   // komponenta čekání jako u čtení (hlášení 64005ae3; runar-utils.js)
+  ohlas(t('reading_loading'));
   _rodNaStav('ceka');
   window.scrollTo(0, 0);
     var mode = RUNAR_MODES.rune_day;
@@ -272,7 +273,7 @@ async function _rodCti(r) {
     if (res.error || !res.text) { _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic')); return; }
     // Server mohl vrátit dnešní text z jiného zařízení — pak platí jeho runa, ne ta, kterou člověk právě zvolil.
     _rodZnovu = false;
-    _rodUkaz(res.rune || r.n, res.text, L, den); _rodJazyk();   // jazyk přepnutý během čekání: táž runa v něm; kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
+    _rodUkaz(res.rune || r.n, res.text, L, den); _rodJazyk(); ohlas(res.text);   // jazyk přepnutý během čekání: táž runa v něm; kdo mezitím odešel jinam, toho runa dne z obrazovky nevytrhne (2026-12-26)
   } catch (e) {
     console.error('rune day:', e && e.message);
     if (!jiny()) _rodNaStav(_rodMa ? 'text' : 'uvod', t('err_generic'));   // obrazovka nesmí zůstat viset na čekání

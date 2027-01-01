@@ -498,6 +498,9 @@ PRIPADY = [
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "return cele && _rtNyni() === _rt;", "return true;"),   # Ask starého čtení se ukáže po START OVER
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _renderSegments(outId, _lastSegs);\n", ""),   # hlas při psaní nemá co zlatit
  ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  _hlasMisto(_hlasSmi);\n  var psani", "  var psani"),   # nota při psaní chybí
+ ('chyti', 'verify_cekani.js', 'v2/runar-reading.js', 'replace', "  ohlas(text);\n", ""),   # čtečka se nedozví, že čtení přišlo
+ ('chyti', 'verify_cekani.js', 'v2/runar-runa-dne.js', 'replace', " _rodJazyk(); ohlas(res.text);", " _rodJazyk();"),   # čtečka se nedozví, že přišla runa dne
+ ('chyti', 'verify_cekani.js', 'v2/runar-reader.css', 'replace', ".sr-say{position:absolute;", ".sr-say{display:none;position:absolute;"),   # schované i čtečce
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ".runa-rada{display:block;min-height:34px;", ".runa-rada{display:block;height:34px;"),   # rada pod jménem runy se při větším písmu uřízne
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', "gap:7px;min-height:44px;padding:0 4px;", "gap:7px;min-height:44px;white-space:nowrap;padding:0 4px;"),   # nabídka při větším písmu přeteče
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', "#sp-lang-sec .lang-toggle{flex:1 0 auto;width:auto;}", "#sp-lang-sec .lang-toggle{flex:1;}"),   # přepínač jazyka se v menu uřízne

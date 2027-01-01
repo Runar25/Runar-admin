@@ -38,6 +38,7 @@
 // světlo čekání     .obeh .obeh-step .obeh-once .znacka-svetlo            světlo po obrysu kamene (obehHtml): dokola = čeká se na text, step = výklad
 //                                                                         kámen po kameni, once = jednou po vybraném v mřížce; kde kámen není (Ask,
 //                                                                         význam jména, profil), jde tahem značky ᚱ (owner 2027-01-01, verify_cekani.js)
+// čtečka obrazovky  .sr-say                                               skryté místo, přes které appka mluví jen ke čtečce (ohlas)
 // příchod textu     .word .done .wait-out                                slovo čtení, které naskočí zlaté a přejde do barvy textu (stream), a dohasnutí
 //                                                                         světla a slov čekání předtím (owner 2027-01-01, verify_cekani.js)
 // čekání na model   .whispers-loading-inner .whispers-loading-star        KAŽDÉ čekání na text od modelu: tažený kámen se světlem, pod ním nápis
@@ -118,7 +119,7 @@ const CSS = path.join(ROOT, 'v2', 'runar-reader.css');
 const ZAKLAD = path.join(__dirname, 'komponenty_zaklad.json');
 const JS_READERU = ['runar-utils.js', 'runar-journal.js', 'runar-tree.js', 'runar-auth.js', 'runar-reading.js', 'runar-app.js',
   'runar-reporter.js', 'runar-rune-popup.js', 'runar-helper.js', 'runar-runa-dne.js', 'runar-pohyb.js', 'runar-svicka.js'];
-const CEKANI_OK = /whispers-loading-label|[Rr]dLoadTxt|reading-loading-txt/;
+const CEKANI_OK = /whispers-loading-label|[Rr]dLoadTxt|reading-loading-txt|ohlas\(t\(/;   // ohlas = čtečka obrazovky, na obrazovce nic není
 // Pravidlo E — výjimky jen s důvodem ([soubor, kus řádku, důvod]). Prázdné od 2026-11-16: čekání stromu a rozboru jména sjednoceno
 // (_cekaniHtml v runar-reading.js — jediné místo, které komponentu skládá v JS).
 const CEKANI_VYJIMKY = [];

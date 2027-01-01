@@ -445,6 +445,7 @@ function _cekejNaText(h) {
   setText('reading-loading-txt', t('reading_loading'));
   _paintLoadingMotto();   // heslo zrcadla se losuje při každém čekání (reporty #5/#6 2026-09-21)
   if (l && c) { l.after(c); c.style.display = 'block'; }
+  ohlas(t('reading_loading'));
 }
 // Text nepřišel: kameny zmizí s čekáním.
 function _konecCekani() {
@@ -471,6 +472,7 @@ function _vypisCteni(outId, text) {
   var _rt = _rtNyni();
   document.getElementById(outId).textContent = text;
   _renderSegments(outId, _lastSegs);
+  ohlas(text);
   _hlasMisto(_hlasSmi);
   var psani = stream(outId);
   _pustZamek(_cteniBezi);
@@ -1450,6 +1452,7 @@ async function askRunar() {
       + '<div class="whispers-loading-label">' + escapeHtml(t('ask_thinking')) + '</div></div>';
   }
   if (wrap) wrap.style.display = 'none';   // pole se vrátí pod odpověď, až přijde
+  ohlas(t('ask_thinking'));
   var sys = buildSysPrompt(activeChar, lang);
   var prompt = _askBuild(reading, q, runes);
   // Attach the follow-up whenever the reading was actually stored — _lastReadingId is set
@@ -1491,6 +1494,7 @@ async function askRunar() {
   _askCeka('pryc');   // otázka odešla — čekající ze závoje už nepatří nikam
   if (ans) ans.textContent = '';   // pryč „Rúnar listens…“, přichází odpověď
   var pole = _askPole(ans);
+  ohlas(answer);
   await stream(ansId, answer);
   if (_rtNyni() !== _rtA) return;   // během vypisování začalo jiné čtení — jeho pole nemazat
   if (pole) {

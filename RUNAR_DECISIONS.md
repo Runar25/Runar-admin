@@ -211,3 +211,12 @@
 - **Hranice:** rozpor hledá model, ne stroj; co oba čtenáři přehlédli, se nepozná. Stroj hlídá jen to, že se porovnávalo. Duplikáty se neslučují samy, pokaždé by zmizelo jedno platné znění.
 - **Nosič:** `scripts/utils/zkousky_v4.js` (`--tabulka`, `--krizem`, útoky v `--test`, volá ho `scripts/verify_kostra_v4.js`), `scripts/utils/ano.py` (k neporovnanému řádku „ano“ nezapíše, ani v `kostra/pravidla-textu.json`), `scripts/utils/vrstvy_v4.js` (rozpory na stránce).
 - Affected doc(s): `kostra/zkousky-v4.json`, `kostra/vrstvy-v4.md`, `kostra/pravidla-textu.json`, karty V4, `docs/eval/2027-01-01-zkousky-definic/README.md`, `docs/eval/2026-12-19-kontrola-systemu/README.md`, `docs/stav/CODE-v4.md`.
+
+## 2027-01-01 (13) — Čtečka obrazovky řekne, že se čeká, a přečte došlý text
+
+- **Rozhodl:** owner 2027-01-01 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Nález:** při čekání na text i po jeho příchodu appka čtečce nic neřekla, ohlašovaly se jen chyby. Kdo nevidí, nevěděl, že čtení dorazilo.
+- **Co:** skryté místo `#sr-say` a `ohlas()` v `v2/runar-utils.js`: čtení, výklad, Ask, runa dne, životní runa a rozbor jména. Používá texty, které v appce už jsou.
+- **Hranice:** ve skutečné čtečce v telefonu nezkoušeno. Rozbor jména zkoušku nemá.
+- **Nosič:** `scripts/verify_cekani.js` (L), 3 útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `kostra/rozhrani-v2.md`.

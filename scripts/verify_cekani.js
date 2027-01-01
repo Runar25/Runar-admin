@@ -9,6 +9,7 @@
 // (G) jazyk přepnutý při čekání světlo nezhasne · (H) při omezeném pohybu nic nesvítí ani neběží a runa dne padne hned.
 // (I) text se píše po slovech, každé začne zlaté a přejde do barvy textu, světlo předtím dohasne (W-59) · (J) při psaní jde pustit hlas, START OVER platí
 // hned a Ask přijde až po dopsání · (K) výklad: hlas zlatí svou část už při psaní, dlouhý text se dopíše do 15 s.
+// (L) čtečka obrazovky se dozví, že se čeká, a přečte došlý text (2027-01-01; do té doby mlčela).
 // Netvrdí nic o ostatních časech (návrh, jde je měnit) ani o tom, zda se pohyb líbí.
 //   node scripts/verify_cekani.js
 'use strict';
@@ -26,7 +27,7 @@ const ZAKLAD = `callProxy = function () { return new Promise(function (ok) { win
 const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
 
 (async () => {
-  const { situace, konec, zkousky } = await spust(140);
+  const { situace, konec, zkousky } = await spust(150);
   const res = [], ok = (n, c, i) => res.push((c ? 'OK    ' : 'FAIL  ') + n + (c ? '' : ' — ' + JSON.stringify(i)));
   const nova = async () => { const s = await situace({ ulozena: 3600, profil: { tier: 'premium', credits_balance: 50 } }); await s.ev(ZAKLAD + '1'); s.beh = (k) => s.ev('(async () => {' + k + '})()'); return s; };
   const pust = zkousky(ok);
@@ -92,6 +93,20 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
       await s.c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       const h = await s.beh(JEDNA + `pust_({ text: ${JSON.stringify(DLOUHY)} }); await cekej(250); return { slov: document.querySelectorAll('#out-short .word').length, text: document.getElementById('out-short').textContent.length, ask: videt('#ask-runar').length };`);
       ok('(H) omezený pohyb: text stojí hned celý', !h.slov && h.text === DLOUHY.length && h.ask === 1, h);
+    }),
+    pust('(L)', async () => {
+      const s = await nova();
+      const r = await s.beh(`var e = document.getElementById('sr-say'), rekla = [], c = getComputedStyle(e), o = { role: e.getAttribute('role'), ve: e.getClientRects().length, sirka: e.offsetWidth, skryte: c.display === 'none' || c.visibility !== 'visible' };
+        new MutationObserver(function () { if (e.textContent) rekla.push(e.textContent); }).observe(e, { childList: true, characterData: true, subtree: true });
+        var ber = function () { var x = rekla.join(' | '); rekla.length = 0; return x; }, runa = function (n) { document.querySelectorAll('#reader-grid .rb')[n].click(); };
+        ${TAH} runa(6); readRune(); await cekej(250); pust_({ text: 'One.' }); await cekej(1100); o.jedna = ber();
+        document.getElementById('ask-runar').style.display = 'block'; document.getElementById('ask-input').value = 'What now?'; _needsQuestionConsent = function () { return false; }; askRunar(); await cekej(250); pust_({ text: 'Two.' }); await cekej(400); o.ask = ber();
+        ${TAH} _setSpreadMode('norns'); for (var x = 0; x < 3; x++) { runa(x); await readRune(); } readRune(); await cekej(250); pust_({ text: 'Three.' }); await cekej(1100); o.vyklad = ber();
+        pust_ = null; showAppTab('runeday'); _rodMa = false; _rodHleda = false; rodMrizka(); _rodNaStav('tah'); document.querySelectorAll('#rod-grid .rb')[2].click(); for (var i = 0; i < 30 && !pust_; i++) await cekej(100); await cekej(250); pust_({ text: 'Four.' }); await cekej(500); o.den = ber();
+        showAppTab('liferune'); _lifeRuneText = ''; generateLifeRuneReading(); await cekej(250); pust_({ text: 'Five.' }); await cekej(500); o.zivotni = ber(); o.ceka = t('reading_loading'); o.posloucha = t('ask_thinking'); return o;`);
+      const ma = (x, a, b) => x === a + ' | ' + b;
+      ok('(L) čtečce appka řekne, že se čeká, a přečte došlý text: jedna runa, výklad, Ask, runa dne, životní runa', r.role === 'status' && r.ve && r.sirka <= 1 && !r.skryte
+        && ma(r.jedna, r.ceka, 'One.') && ma(r.ask, r.posloucha, 'Two.') && ma(r.vyklad, r.ceka, 'Three.') && ma(r.den, r.ceka, 'Four.') && ma(r.zivotni, r.ceka, 'Five.'), r);
     }),
     pust('(E) (F) (H)', async () => {
       const s = await nova();

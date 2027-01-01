@@ -1606,6 +1606,8 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
   .strana .app{padding-top:28px;}
 }
 
+/* text jen pro čtečku obrazovky: ohlas() v runar-utils.js */
+.sr-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 /* Vysoký kontrast systému (2027-01-01) maže pozadí prvků a s ním vše, co je z něj nakreslené: tlačítko nabídky, šipku u jména a čáry u noty. */
 @media (forced-colors:active){
   .hamburger-btn span,.auth-user::after{background:ButtonText;forced-color-adjust:none;}

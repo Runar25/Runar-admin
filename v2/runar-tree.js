@@ -1107,7 +1107,7 @@ async function generateNameLore() {
   var btn = document.getElementById('name-lore-btn');
   if (btn) btn.disabled = true;
   var nlCta = document.getElementById('name-lore-cta'); if (nlCta) nlCta.style.display = 'none';
-  var nlWait = document.getElementById('name-lore-wait'); if (nlWait) { nlWait.innerHTML = _cekaniHtml(); nlWait.style.display = ''; }
+  var nlWait = document.getElementById('name-lore-wait'); if (nlWait) { nlWait.innerHTML = _cekaniHtml(); nlWait.style.display = ''; ohlas(t('reading_loading')); }
   var mode = RUNAR_MODES.name_lore;
   var prompt = buildNameLorePrompt(_nameProRozbor(jm), _nameLookup(jm), lang, corrections);   // víc jmen → to jedno severské (2026-11-17)
   var sys = buildSysPrompt(activeChar, lang);
@@ -1128,7 +1128,7 @@ async function generateNameLore() {
   _nameLoreFor   = res.name_lore_for || jm;
   _nameLoreCount = (typeof res.name_lore_count === 'number') ? res.name_lore_count : (_nameLoreCount + 1);
   if (res.name_lore_saved === false) console.warn('name lore: the server returned the text, but saving it failed');   // 2026-10-10 §31: do té doby česky bez diakritiky
-  _renderNameLore();
+  _renderNameLore(); ohlas(res.text);
 }
 
 // Čekání ve stromu (2026-11-16): komponenta čekání jako u čtení (_cekaniHtml) s kamenem runy nad ní, nebo chybová hláška místo ní.
@@ -1178,6 +1178,7 @@ async function _napisZivotniRunu() {
     var el=document.getElementById(id); if(el) el.style.display='none';
   });
   _treeCekani(runaTemaHtml(rune, { nad: t('life_rune_lbl'), ceka: true }));
+  ohlas(t('reading_loading'));
 
   var name = _lifeRuneName();
   // 2026-10-11: jeden režim pro všechny. Premium a admin měli strop 2000 místo 1200 tokenů, ale týž prompt a strop se nikdy
@@ -1224,6 +1225,7 @@ async function _napisZivotniRunu() {
   }
 
   _showTreeReading(rune, isIs);
+  ohlas(text);
 }
 
 // Load life rune reading from DB (called after fetchUserProfile)
