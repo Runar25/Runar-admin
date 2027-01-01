@@ -2673,6 +2673,18 @@
    "datum": "2026-12-29",
    "verze": "v1010",
    "mimo": "runa dne"
+  },
+  {
+   "id": "c2eccded",
+   "datum": "2026-12-31",
+   "verze": "v1047",
+   "mimo": "UI"
+  },
+  {
+   "id": "dc6fc4b8",
+   "datum": "2027-01-01",
+   "verze": "v1050",
+   "mimo": "Kolekce"
   }
  ]
 }
