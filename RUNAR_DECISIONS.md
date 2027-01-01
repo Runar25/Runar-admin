@@ -245,4 +245,4 @@
 - **Rozhodl:** owner 2027-01-01 (rozhodnutí, W-68): *„ano, dej do dnešní appky jen HOW IT WORKS“*. Důvod: *„aby to nezabiralo moc mista pro neco co muze byt dulezitejsi“*. Mění 2026-12-29 (1), panel z boku.
 - **Co:** oba řádky nad formulářem pryč (116 px), HOW IT WORKS / SVONA LES RÚNAR vpravo u názvu obrazovky čtení, oba návody jako záložky panelu zpod lišty, text na střed. Kde se slova nevejdou, stojí „?“. **Naše volba, owner ji ještě neviděl:** kadidlo přešlo z nadpisu do záložky BEFORE WE BEGIN; jméno člověka za nadpisem zaniklo s ním; u hotového čtení stojí na tom místě „Aa“.
 - **Nosič:** `verify_zpet.js`, `verify_telefon.js`, `verify_jine_zobrazeni.js` (E), `verify_wts.js`, šest útoků. Skutečný telefon nezkoušen.
-- Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`, `RUNAR_DESIGN.md`; řádek „heading“ v `kostra/cteni-v2.md` předán CODE-v4.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`, `RUNAR_DESIGN.md`.
