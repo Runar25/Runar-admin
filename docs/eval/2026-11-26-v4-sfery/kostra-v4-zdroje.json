@@ -4933,6 +4933,42 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H352": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "obě zprávy ownera v session ffc81eb4, 2027-01-01, čteny celé i s tím, na co odpovídal; hranice placeného a zkrácení říká s „asi“ a s otazníkem.",
+   "otazka": "Should the texts be shortened, what is the second part called, and does the thought for the day belong only to a paid account?",
+   "vyklad": "The rune of the day has two parts: a first sentence and, under a golden line, a golden second one that says what the rune does and ties it to the reading. The second part probably from Rune Walker; someone not registered sees one whole sample.",
+   "puvod": {
+    "otisk": "ccde60696409",
+    "kde": [
+     "2027-01-01 14:48 session ffc81eb4",
+     "2027-01-01 14:55 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
+  },
+  "H353": {"jednorazove": "úkol, vede ho RUNAR_BACKLOG.md (hlášení dc6fc4b8)", 
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "obě zprávy ownera v session ffc81eb4, 2027-01-01, čteny celé.",
+   "otazka": "Should the question of a rune in the Collection look different from the thought, and be worded differently?",
+   "vyklad": "The look and the wording of the rune questions in the Collection are V4's task; shortening itself is not approved.",
+   "puvod": {
+    "otisk": "19466e7ed8be",
+    "kde": [
+     "2027-01-01 14:48 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota",
+     "otázka"
+    ]
+   }
   }
  }
 }
