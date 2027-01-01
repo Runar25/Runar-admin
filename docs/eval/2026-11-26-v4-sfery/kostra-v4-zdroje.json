@@ -5401,6 +5401,21 @@
      "otázka"
     ]
    }
+  },
+  "H380": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "chat 2027-01-01 23:01.",
+   "otazka": "What is our beginning and our end, why did every earlier system fail, and what would make the cause smaller?",
+   "vyklad": "Cut the system around the texts, not the work that came out of it; nothing is thrown away. The analysis and the cut version wait for him as V-210 (lab of definition trials, section 12).",
+   "puvod": {
+    "otisk": "d83b5161020e",
+    "kde": [
+     "2027-01-01 23:01 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

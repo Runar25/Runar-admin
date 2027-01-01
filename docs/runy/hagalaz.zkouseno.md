@@ -19,3 +19,8 @@ A seed is a tension hidden in a rune-of-the-day sentence we already made (two fo
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
 | 4 | image · Hagalaz · idea · v1 (new) · V4 · proposal — storm left behind (owner's memory, H316; basic words: ridge, storm cloud, path, sunlight, across the valley; direction not important). Gemini draft: *Across the valley, storm cloud closes over the ridge and rain sweeps down.* (no promise of clearing) | 2026-12-30 | 🔶 idea in store, not judged; to be worked out when the rune is built | `docs/eval/2026-12-19-jadro-cteni/README.md` §85 |
+
+### First sheet of the rune (2027-01-01)
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 5 | rune entry · Hagalaz · core and spheres · v2 (tunes v1) · V4 · proposal · package c1ad41a9b7 — The Uninvited Change · Not Like Before · Gone and Still Here | 2027-01-01 | 🔶 open, the owner has not seen it; v1 was preferred by a blind judge to the spheres of lab §11 | `docs/eval/2027-01-01-zkousky-definic/README.md` §12 |

@@ -43,4 +43,4 @@ Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sf�
 - #4 · 2026-12-15 · life rune · Tiwaz · whole reading · v2 (tunes v1) · V4 — weak points mended, part 3 is two people arguing acro
 
 ## Runy bez hesla
-Algiz (2) · Ansuz (4) · Berkana (4) · Blank (2) · Dagaz (4) · Ehwaz (3) · Eihwaz (3) · Fehu (3) · Gebo (9) · Hagalaz (4) · Ingwaz (3) · Jera (7) · Laguz (3) · Mannaz (4) · Nauthiz (4) · Othila (3) · Perth (3) · Raidho (5) · Sowilo (3) · Thurisaz (4) · Uruz (2) · Wunjo (3)
+Algiz (2) · Ansuz (4) · Berkana (4) · Blank (2) · Dagaz (4) · Ehwaz (3) · Eihwaz (3) · Fehu (3) · Gebo (9) · Hagalaz (5) · Ingwaz (3) · Jera (7) · Laguz (3) · Mannaz (4) · Nauthiz (4) · Othila (3) · Perth (3) · Raidho (5) · Sowilo (3) · Thurisaz (4) · Uruz (2) · Wunjo (3)

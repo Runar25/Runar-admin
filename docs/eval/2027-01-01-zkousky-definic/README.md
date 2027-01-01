@@ -351,3 +351,67 @@ Owner dostane u každého čtení tři Zrcadla bez označení a řekne, která b
 
 **Gemini (GoCX8g71ELlC) k prvnímu znění.** Platí a je zapracované: strany, které nejsou lidský čin; překryv u Raidha; nejasné síto obrazů; Zrcadlo bez nového postupu; oprava před čtenáři; zastavení po Ise a Gebu; rozpor „second person“; dva stejné běhy; meze islandštiny.
 Nestačí: rada „nečekejme celé sféry, jen přepiš napětí“. Sféry už napsané byly, stačilo je vzít. Zkoušky kontrol na GitHubu: poslední čtyři běhy skončily chybou nebo zrušením; A ani B na nich nestojí.
+
+## 12. Proč všechny systémy V4 selhaly a co z nich stačí (H380)
+**Otázka ownera:** co je začátek a konec, jaké měly dosavadní systémy silné a slabé stránky, proč selhaly a co příčinu zmenší.
+
+**Čísla od 2026-12-20** (toho dne owner řekl: všechny runy tence, ne jednu k dokonalosti, H208):
+| co | kolik |
+|---|---|
+| commity CODE-v4 | 268, z toho jen k jiné runě než Kenaz 3 |
+| schválené záznamy v záznamech run | 102, z toho Kenaz 98, Tiwaz 3, Isa 1, ostatních 22 run 0 |
+| otázky ownerovi | 209, otevřených 28 |
+| řádky karet V4 | 84 platných, 108 návrhů |
+| druhy textu, které `zdroje.js` dovolí psát u Kenazu | 1 ze 6 (jen obraz) |
+| zhuštění paměti v této session (od 12-23) | 56 |
+
+| systém | silné | proč selhal |
+|---|---|---|
+| jedna velká kostra (do 12-13) | vše na jednom místě | přerostla, nedala se číst |
+| mapa a karty (od 12-13) | každá věc má domov | návrhy a platné vedle sebe, pořadí mezi kartami nikde |
+| heslo runy a záznam pokusů (od 12-16) | nejlepší část: u Kenazu je vidět, co platí a proč | zůstalo u jedné runy |
+| text po textu s ownerem (12-20 až 12-23) | za čtyři dny třetina všech schválených záznamů (35 ze 102) | jen Kenaz |
+| schvalování přesných vět a zarážka (od 12-25) | nic neplatí bez ownera | začalo se schvalovat znění pravidel; psaní se zastavilo |
+| krátký list (12-31) | jednoduchý | moc krátký; owner v čtení #276 neviděl napětí; stránka vzorů prohrála 13 : 5 (§8) |
+| stránka vrstev a zkoušky definic (01-01) | rozpory jsou vidět | dalších 26 rozporů k řešení, žádný text |
+| list pořadí (H379) | pořadí a zdroj kroku poprvé pohromadě | další soubor; zarážku definic nechal a kroky 6 až 8 by stály |
+
+**Příčina.** Každou chybu v textu jsem opravil pravidlem, kontrolou nebo dokumentem, ne dalším textem. Přibylo čtení, paměť přetekla, něco jsem přehlédl, owner našel chybu a vzniklo další pravidlo. Druhá runa proto nikdy nezačala.
+Tutéž věc říkají §8 a §9 z téhož dne i závěr labu jádra z 12-23; pokaždé zůstalo u zápisu. Druhá příčina: owner schvaloval definice místo textů. O textu rozhodne hned, definice se schválit nedá, dokud z ní nic nevzniklo.
+
+**Zkouška osekané sady (Hagalaz, první list).** Cizí pisatel dostal 4 400 slov: pravidla, ownerův popis, definici sféry a napětí a vzor Kenazu. Za 65 vteřin vrátil celý význam a tři sféry, řádky z popisu s citací, a sám řekl, co si domyslel.
+Slepý soudce je srovnal se sférami z §11, které jsem skládal ze všech podkladů: stavěl by z malé sady. Její tři sféry se ptají každá na něco jiného a cena je pojmenovaná; z mých tří dvě splývají a jedna není volba.
+*Hranice:* jedna runa, jeden pisatel, jeden soudce, tatáž rodina modelu; zkoušený je jen první list. Zkouška našla díru: `zdroje.js` u hesla runy hlásí „nic nechybí“, ale místo ownerova popisu dá jen odkaz.
+
+**Osekaná verze (🔶, V-210).** Začátek = ownerův popis runy. Konec = schválené texty runy v jejím hesle, EN a IS. Mezi tím tři listy, owner schvaluje jen je:
+| list | obsah |
+|---|---|
+| 1 | význam, tři sféry, napětí |
+| 2 | obrazy |
+| 3 | čtení, ✦, Zrcadlo, Lucerny, runa dne |
+- **Pracuje se jen ze tří věcí:** `docs/postup-v4.md`, heslo runy se záznamem pokusů, balíček k právě psanému listu. Pisatel dostává pravidla celá, zkracovat je zhoršuje text (§8).
+- **Definice se neschvalují.** Zarážka hlídá jen schválený předchozí list runy. Otázky k definicím se zavřou, otázky k appce odloží.
+- **Zmrazeno, dokud nejsou hotové Hagalaz, Gebo a Jera:** žádné nové pravidlo, karta, kontrola ani lab. Chyba jde do záznamu runy; pravidlo se mění, až když se táž chyba objeví u všech tří. Zmrazení drží stávající kontrola karet, ne slib.
+- **Nic se nemaže.** Ostatní zůstane, kde je, a otevře se jen kvůli konkrétní otázce.
+- **Kdy přestat:** neprojde-li list ani ve třetí verzi, je chyba v cestě; zastavit a říct to, nepsat pravidlo.
+
+**Slabá místa.** Zrcadlo neprošlo v §8 ani jednou ze šesti a osekání to nespraví. Slepý čtenář pustí i text, ve kterém owner nic nevidí. Co se změní u třetí runy, může znamenat opravu první. Islandština nezkoušená.
+
+**List 1 Hagalazu, v2** (po výtkách soudce; owner neviděl). Label: rune entry · Hagalaz · core and spheres · v2 (tunes v1) · V4 · proposal · package c1ad41a9b7
+| # | principle | in a life | origin |
+|---|---|---|---|
+| M1 | It comes uncalled. | Something happens that no one chose or asked for. The first thought may only be: why now? | „narušení, které nepřišlo na zavolání“ |
+| M2 | What was relied on stops working. | A plan falls apart, or something counted on no longer does its part. It happens quickly, and a moment before it still looked firm. | „něco, na co ses spoléhal, přestane fungovat“ |
+| M3 | It cannot be steered. | No one directs it, neither its coming nor what it reaches. It is not a punishment for anything. | „síla, kterou člověk nemůže řídit“ · „není trest“ |
+| M4 | Going on exactly as before is no longer possible. | Something may go on, but not in the same way. | „už není možné pokračovat přesně tak jako předtím“ |
+| M5 | It does not take everything. | Some things are gone, some have come into view, some are still there. One does not make up for another. | „některé věci jsou pryč. Některé se ukázaly“ · last sentence ours |
+| M6 | It asks: what is giving way, and what is left after it? | How to stop it may not be the most important question. | „co po tom zůstane“ |
+
+Too much: *One break stands for everything, and what is still there is treated as lost too.* Missing: *What has stopped working is passed over, and everything is carried on exactly as before.* (ours)
+What it is not (second halves ours): *It is not punishment; it does not answer anything someone did.* · *It breaks in uncalled; it is not an ending someone decided on.* · *It changes things at once; it does not wear them down slowly or bring them to a standstill.*
+| sphere | from | shadow | one side × other side |
+|---|---|---|---|
+| The Uninvited Change | M1, M4 | ask only why it came; or hold to the old plan at any price | *going ahead with a piece missing, where everyone can see it × calling it off, and losing what could still have been done* |
+| Not Like Before | M2, M3 | rely on nothing any more; or go on relying on what has already given way | *leaning on it again, not knowing whether it will hold × keeping one's weight off it, and doing without it* |
+| Gone and Still Here | M5, M6 | see only what is gone; or count what is left so that the loss cannot be mentioned | *gathering the broken pieces, while what is whole goes unused × using what is whole, while the pieces are swept away* |
+Vynecháno z ownerova popisu, protože by to znělo jako útěcha nebo vina (rozhodne owner): „může být něco důležitého“, „něco, co čekalo na změnu už dávno“, „skutečně pevné kořeny“.

@@ -1,12 +1,12 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-209
+**Poslední číslo otázky:** V-210
 
 ## Cíl
 - **Schválené texty pro 25 run, EN a IS.** Kenaz je vzor. „Dokončit Kenaz“ znovu nenavrhovat (H376).
 
 ## Další krok
-- **V4 se dělá jen v tomhle pořadí: význam runy → tři sféry → napětí → obraz → čtyři věty → ✦ → Zrcadlo → Lucerna.** Krok nezačne, dokud owner neschválil předchozí, ani na zkoušku. Z čeho se co bere: `docs/postup-v4.md`, přečíst celý před každým návrhem. **Teď V-209**; po ano list Hagalazu (kroky 1 až 3: význam i s druhou stranou a čím není, sféry, napětí), pak Gebo, Jera, Isa, Raidho. Sféry v labu zkoušek §11 jsou podklad. P26 až v kroku Zrcadlo.
+- **V4 se dělá jen v tomhle pořadí: význam runy → tři sféry → napětí → obraz → čtyři věty → ✦ → Zrcadlo → Lucerna.** Krok nezačne, dokud owner neschválil předchozí, ani na zkoušku. Z čeho se co bere: `docs/postup-v4.md`, přečíst celý před každým návrhem. **Teď V-210** (osekaná verze, lab zkoušek §12); po ano zarážku definic vypnout, otázky k definicím zavřít a ukázat list 1 Hagalazu (§12, v2), pak Gebo a Jera.
 - Před návrhem o vrstvě i celá `kostra/vrstvy-v4.md` (H366). Neptat se na V-182, V-191 až V-203.
 - **Obraz před čtením** (H348, lab kontroly §13): napětí → nové obrazy → soudce → owner vybere → čtení; postavy a zákazy lab §14; čeká na V-176, V-177, V-179. List: lab §12. Napřed vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje.
@@ -21,7 +21,7 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- **V-209** sedí pořadí v `docs/postup-v4.md`? (V-208 nahrazena, H379)
+- **V-210** jet podle osekané verze (lab zkoušek §12)? (V-209 nahrazena, H380)
 - Čekají na výsledek zkoušek, texty ve `vrstvy-v4.json`: **V-191** · **V-192** · **V-193** · **V-194** · **V-195** · **V-196** · **V-197** · **V-198** · **V-199** návštěvník · **V-201** · **V-202** · **V-203** hlas. **V-200** méně přidávaného textu natrvalo?
 - **V-187** zdarma pro registrované? · **V-188** chybí něco v pohledech (karta sfér)? · **V-189** nadpis FOR TODAY?
 - **V-171** je heslo §6.1 (M1 a M6) ten rozklad, který owner myslel? Po „ano“ přejde na něj kontrola v `zdroje.js` a vzorový list skládá skript.
