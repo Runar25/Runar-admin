@@ -20,7 +20,7 @@
 //   svickaHtml(prefix, src, {slova})           → markup přehrávače: <audio id="<prefix>-a"> a .svp (čára <prefix>-sv, nota <prefix>-pb, čas <prefix>-cas)
 //   svickaNapoj(prefix)                        → oživí přehrávač s tím prefixem (po vložení markupu do stránky)
 //   svickaPrepni(prefix) · svickaStop(prefix)
-//   svickaTvor(prefix) · svickaHotovo(prefix)   čekání na hlas: světlo u noty dýchá; hotovo = zvuk dorazil (src nastavený) a začne hrát,
+//   svickaTvor(prefix) · svickaHotovo(prefix)   čekání na hlas: nota dýchá rychleji a tlumeně; hotovo = zvuk dorazil (src nastavený) a začne hrát,
 //                                              pokud člověk pruh nezavřel, je na téže obrazovce a nehraje nic jiného
 //   svickaZaznelo(prefix)                      hlas podruhé nejde (neuložené čtení): místo to řekne a neťuká
 //   svickaZtis(prefix)                         tiché zastavení (zavřený panel návodu, jiná záložka)
@@ -34,7 +34,8 @@ var SVICKA_MISTA = {
   coll: { slova: 'voice_btn',       vyrob: function () { return poslechKolekce(); } },     // Kolekce
   jv:   { slova: 'jcard_voice_btn', vyrob: function () { return playReadingVoice(); } },   // deník
 };
-var _SVICKA_NOTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.6l10.5-2v12.2M9 9.1l10.5-2"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.9" cy="15.8" r="2.6"/></svg>';
+var _SVICKA_NOTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.6l10.5-2v12.2M9 9.1l10.5-2"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.9" cy="15.8" r="2.6"/>'
+  + '<path class="ob" pathLength="100" d="M9 18a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0V5.6l10.5-2V15.8a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0"/></svg>';   // .ob = světlo: jedna dráha přes celou notu, tři zvlášť by blikaly
 
 function _svickaEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 function _svickaCas(s) { s = Math.max(0, Math.floor(isFinite(s) ? s : 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
@@ -77,12 +78,14 @@ function _svickaObrazRuny(runy, hotovo) {
   return null;
 }
 
-// Ťuknutá nota zlatě blikne, při zapnutí i vypnutí hlasu (owner 2027-01-01, hlášení c2eccded: „bylo by hezké kdyby problikla. Zlaté.
-// Zapnout, vypnout zvuk“). Jen kresba noty, ne celý řádek (to vytkl 2026-10-20). Třída po chvíli zmizí, jinak by nota blikla i při návratu na záložku.
-function _notaBlikni(e) {
-  var n = e && e.querySelector('svg'); if (!n) return;
-  clearTimeout(n._blik); n.classList.remove('blik'); n.getBoundingClientRect(); n.classList.add('blik');
-  n._blik = setTimeout(function () { n.classList.remove('blik'); }, 900);
+// Nota všude stejně (owner 2027-01-01, W-52 „ano, nota ať všude dýchá a jeste ji svetlo obteka, v klidu stojí“, hlášení c2eccded): ťuknutí při
+// zapnutí i vypnutí = stáhne se, zvětší, rozsvítí a světlo ji jednou obteče; za hlasu dýchá a světlo jde dokola; při čekání rychleji a tlumeně.
+// Nota pod runou i v pruhu naráz, ať dýchají spolu. Jen kresba, ne celý řádek (to vytkl 2026-10-20). Pohyb je v CSS (.blik, aria-pressed, .tvori);
+// třída po chvíli zmizí, jinak by nota blikla i při návratu na záložku.
+function _notaBlikni(prefix) {
+  var noty = [prefix + '-misto', prefix + '-pb'].map(function (id) { var e = document.getElementById(id); return e && e.querySelector('svg'); }).filter(Boolean);
+  noty.forEach(function (n) { clearTimeout(n._blik); n.classList.remove('blik'); n.getBoundingClientRect(); });
+  noty.forEach(function (n) { n.classList.add('blik'); n._blik = setTimeout(function () { n.classList.remove('blik'); }, 850); });
 }
 
 function svickaHtml(prefix, src, o) {
@@ -155,7 +158,7 @@ function svickaNapoj(prefix) {
     var rodic = box.closest('.navod-text');
     if (rodic) box.classList.toggle('drzi', (S.stav === 'jede' || S.stav === 'stoji') && rodic.scrollTop > 2);
   }
-  // Čekání na hlas (owner 2026-10-29 „při všech čekáních na model by mělo jít vidět, že se něco děje“): světlo u noty dýchá, protože appka
+  // Čekání na hlas (owner 2026-10-29 „při všech čekáních na model by mělo jít vidět, že se něco děje“): nota dýchá, protože appka
   // neví, kolik zbývá (server pošle hlas až celý). Po příchodu začne hrát sám. Kdo mezitím pruh zavřel nebo odešel, pustí si ho notou.
   function hotovo() {
     var m = document.getElementById(prefix + '-misto'), jiny = false;
@@ -171,7 +174,7 @@ function svickaNapoj(prefix) {
     // prohlížeč přehrání odmítl (bez gesta, chyba zvuku) → zpátky do klidu
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () {
       if (a.error && a.getAttribute('src') && typeof showToast === 'function') showToast(_voiceErrMsg(null, 0));   // nahrávka nedorazila (2026-12-30: do té doby bez slova)
-      // iPhone nepustí hlas, který dorazil až po ťuknutí: pruh zůstane venku a světlo u noty blikne, že čeká na další
+      // iPhone nepustí hlas, který dorazil až po ťuknutí: pruh zůstane venku a nota dvakrát blikne, že čeká na další
       if (a.paused && S.stav === 'jede') { stav(a.currentTime || (vPruhu && !a.error) ? 'stoji' : 'klid'); if (!a.error) blikni(); }
     });
   }
@@ -195,7 +198,7 @@ function svickaNapoj(prefix) {
     ztlaceno = S.stav === 'klid';   // v klidu je nota uprostřed čáry a ťuknutí kamkoli na ni pustí hlas
     if (ztlaceno || !delka() || S.stav === 'tvori') return;
     S.tah = true; try { cara.setPointerCapture(e.pointerId); } catch (x) {} posun(qZBodu(e)); e.preventDefault(); }
-  function naTuk() { if (ztlaceno && S.stav === 'klid') { _notaBlikni(nota); hraj(); } ztlaceno = false; }
+  function naTuk() { if (ztlaceno && S.stav === 'klid') { _notaBlikni(prefix); hraj(); } ztlaceno = false; }
   function naTah(e) { if (S.tah) posun(qZBodu(e)); }
   function naNahoru() { S.tah = false; }
   function naKlavesu(e) {
@@ -205,7 +208,7 @@ function svickaNapoj(prefix) {
     e.preventDefault();
   }
   var udalosti = [[a, 'play', naPlay], [a, 'pause', naPause], [a, 'timeupdate', naCas], [a, 'seeked', naCas], [a, 'seeked', zamcenaPoloha], [a, 'loadedmetadata', kresli],
-    [a, 'durationchange', kresli], [a, 'emptied', naPrazdno], [a, 'ended', naKonec], [nota, 'click', function () { _notaBlikni(nota); naNotu(); }], [cara, 'pointerdown', naDolu], [cara, 'click', naTuk],
+    [a, 'durationchange', kresli], [a, 'emptied', naPrazdno], [a, 'ended', naKonec], [nota, 'click', function () { _notaBlikni(prefix); naNotu(); }], [cara, 'pointerdown', naDolu], [cara, 'click', naTuk],
     [cara, 'pointermove', naTah], [cara, 'pointerup', naNahoru], [cara, 'pointercancel', naNahoru], [cara, 'keydown', naKlavesu]];
   udalosti.forEach(function (u) { u[0].addEventListener(u[1], u[2]); });
   window.addEventListener('scroll', drzi, { passive: true, capture: true });
@@ -239,14 +242,15 @@ function svickaMisto(prefix) {
 // Ťuknutí na notu u textu: hlas máme → hrát / pauza; tvoří se → jen znovu ukázat pruh (podruhé se nežádá); nemáme → získat ho.
 function svickaTuk(prefix) {
   var s = _SVICKY[prefix]; if (!s) return;
-  _notaBlikni(document.getElementById(prefix + '-misto'));
+  _notaBlikni(prefix);
   if (s._stav().stav === 'tvori') s.ukaz(); else if (s.a.getAttribute('src')) s.prepni(); else SVICKA_MISTA[prefix].vyrob();
 }
-// Nota a čára se nemění, jen slova: při čekání řeknou, na co se čeká. Místo se může překreslit (deník), proto se hledá podle ID.
+// Čára se nemění; slova při čekání řeknou, na co se čeká, a nota dýchá podle stavu. Místo se může překreslit (deník), proto se hledá podle ID.
 function svickaMistoKresli(prefix) {
   var m = document.getElementById(prefix + '-misto'), s = _SVICKY[prefix]; if (!m || !s) return;
   var st = s._stav(), sl = m.querySelector('.nota-slova'), text = t(st.zaznelo ? 'voice_btn_done' : st.stav === 'tvori' ? 'voice_btn_loading' : SVICKA_MISTA[prefix].slova);
   if (sl.textContent !== text) sl.textContent = text;
+  m.classList.toggle('tvori', st.stav === 'tvori');
   if (m.getAttribute('aria-pressed') !== String(st.stav === 'jede')) m.setAttribute('aria-pressed', String(st.stav === 'jede'));
   var vyp = st.zaznelo || m.hasAttribute('data-ceka');   // data-ceka = text čtení se ještě píše
   if (m.disabled !== vyp) m.disabled = vyp;

@@ -132,3 +132,22 @@
 - **Hranice:** prohlížeč se pozná jen podle jména, skutečný Instagram nezkoušený. Hláška o příliš mnoha pokusech tam dál zmiňuje Google.
 - **Nosič:** `scripts/verify_vstupy.js` (E), 3 útoky.
 - Affected doc(s): `RUNAR_BACKLOG.md`.
+
+## 2027-01-01 (5) — Ztracený hlas čtení se vyrobí znovu
+
+- **Rozhodl:** owner 2027-01-01 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Vada:** čtení smí zaznít jednou, pak se pouští uložený zvuk. Když soubor chyběl nebo server práci utnul před vznikem hlasu, appka navždy tvrdila, že už zazněl. Noční záloha zvuky čtení neobsahuje, po obnově databáze by tak oněměla všechna čtení s hlasem. V produkci teď takový případ není (22 hlasů, 22 souborů).
+- **Co:** chybí-li soubor, nebo zůstal jen zámek starší než 10 minut a hlas není v evidenci, vyrobí se znovu. Výpadek úložiště hlásí chybu a neplatí se podruhé.
+- **Hranice:** nový hlas zní trochu jinak než původní a počítá se do měsíčního stropu testera.
+- **Prošlo bez nálezu:** práva v databázi, zbytky po smazaných účtech, noční úlohy, zkouška obnovy (26. 12. celá), růst databáze, kód z karty při uříznutí.
+- **Nosič:** `scripts/verify_server_podvrh.js`, 3 útoky.
+- Affected doc(s): žádný.
+
+## 2027-01-01 (6) — Nota u hlasu dýchá a obtéká ji světlo
+
+- **Rozhodl:** owner 2027-01-01 (rozhodnutí, W-52): *„ano, nota ať všude dýchá a a jeste ji svetlo obtekav klidu stojí. to obkresleni se mi libi.“* a *„chtel bych drzet stejny styl vsude“* (nadpis v čáře).
+- **Co:** nota pod runou, v pruhu z lišty i v návodu se hýbe stejně a naráz: ťuknutí, hlas, čekání; v klidu, při pauze a při omezeném pohybu stojí. Světlo za notou při čekání zmizelo. Čísla (1,34× a 0,7 s; 1,15× a 2,8 s; 1,5 s) jsou návrh.
+- **Zatím nestavíme:** nadpis FOR TODAY u runy dne, otázku runy v Kolekci a světlo po obrysu kamene.
+- **Hranice:** na skutečném telefonu nezkoušeno; v prohlížeči za hlasu 60 snímků/s a 8 % práce.
+- **Nosič:** `scripts/verify_svicka.js`, `scripts/verify_telefon.js`, 4 nové útoky.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`.

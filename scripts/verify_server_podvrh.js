@@ -87,8 +87,8 @@ const RPC = {
     if (p.p_entry.id != null && (r.follow_up || []).some((e) => e.id === p.p_entry.id)) return 'duplicate'; r.follow_up = (r.follow_up || []).concat(p.p_entry); return 'appended'; },
   add_credits: (p) => { const r = T.user_profiles.find((x) => x.id === p.p_user_id); (T.credit_ledger = T.credit_ledger || []).push({ id: 1, user_id: p.p_user_id, asset: 'credit', delta: p.p_amount, at: new Date().toISOString() }); return (r.credits_balance += p.p_amount); },
 };
-let audio = [], vypadek = {}, rpcChyba = {}, rpcPresto = false;   // vypadek[tabulka] = kolikátý dotaz selže · rpcPresto = databáze to provedla, jen odpověď nedošla
-globalThis.__db = { storage: { from: () => ({ upload: async (c) => { audio.push(c); return { error: null }; }, createSignedUrl: async (c) => ({ data: { signedUrl: 'http://u/' + c } }) }) }, from: dotaz, rpc: async (j, p) => { if (!RPC[j]) throw new Error('falešná DB nezná funkci ' + j); if (rpcChyba[j]) { if (rpcPresto) RPC[j](p); return { data: null, error: rpcChyba[j] }; } return { data: RPC[j](p), error: null }; },
+let podpisChyba = '', audio = [], vypadek = {}, rpcChyba = {}, rpcPresto = false;   // vypadek[tabulka] = kolikátý dotaz selže · rpcPresto = databáze to provedla, jen odpověď nedošla
+globalThis.__db = { storage: { from: () => ({ upload: async (c) => { audio.push(c); return { error: null }; }, createSignedUrl: async (c) => podpisChyba ? { data: null, error: { message: podpisChyba } } : { data: { signedUrl: 'http://u/' + c } } }) }, from: dotaz, rpc: async (j, p) => { if (!RPC[j]) throw new Error('falešná DB nezná funkci ' + j); if (rpcChyba[j]) { if (rpcPresto) RPC[j](p); return { data: null, error: rpcChyba[j] }; } return { data: RPC[j](p), error: null }; },
   auth: { getUser: async (t) => ({ data: { user: t === 'A' ? { id: A, email: 'a@zkouska.test' } : null }, error: null }) } };
 let solPrazdny = false, solText = null, claudeText = null, hlasStav = 200, hlasu = 0;
 // Čekání funkcí mezi pokusy (mazání nahrávky na pozadí 2–20 s) se zkrátí tisíckrát: zkouška jím stála 50 z 51 s a běží jednou na každý útok
@@ -206,6 +206,17 @@ const ask = () => zapis('buildAskPrompt', ['A gate stands open in the rain.', 'W
   nacti({}); hTab(); delete T.model_usage; hlasu = 0; r = await posli(hlas, hp()); await new Promise((o2) => setTimeout(o2, 5));
   over('pád mezi zámkem a hlasem čtení o hlas nepřipraví', r.s === 500 && hlasu === 0 && !T.voice_tickets.length && T.ops_events.some((e) => e.kind === 'voice_error'), r.s + ', zámků ' + T.voice_tickets.length);
   nacti({}); hTab(); hlasu = 0; r = await posli(hlas, hp()); const r2 = await posli(hlas, hp());
+  // Ztracený hlas (2027-01-01): soubor chybí, nebo výrobu utnula platforma a zůstal jen zámek → vyrobí se znovu; výpadek úložiště ani hlas,
+  // který zazněl, se neplatí podruhé.
+  const r0 = { s: r.s, n: hlasu }, hod = new Date(Date.now() - 36e5).toISOString(), zamek = (o) => { nacti({}); hTab(); hlasu = 0; T.voice_tickets = [Object.assign({ id: 'r:' + CTENI, user_id: A, path: null, created_at: hod }, o)]; };
+  const ztr = {};
+  for (const [jm, o, chyba, pouzito] of [['soubor chybí', { path: A + '/x.mp3' }, 'Object not found', 0], ['úložiště neodpovídá', { path: A + '/x.mp3' }, 'upstream timeout', 0], ['visící zámek', {}, '', 0],
+    ['zaznělo, neuložilo se', {}, '', 1], ['hlas se právě tvoří', { created_at: new Date().toISOString() }, '', 0]]) {
+    zamek(o); podpisChyba = chyba; if (pouzito) T.voice_usage.push({ id: 1, user_id: A, created_at: new Date(Date.parse(hod) + 3e4).toISOString() });
+    const x = await posli(hlas, hp()); podpisChyba = ''; ztr[jm] = x.s + '/' + hlasu + '/' + T.voice_tickets.length + (T.voice_tickets[0]?.path ? 's' : '');
+  }
+  over('ztracený hlas se vyrobí znovu, zazněný a výpadek ne', JSON.stringify(Object.values(ztr)) === '["200/1/1s","503/0/1s","200/1/1s","409/0/1","409/0/1"]', JSON.stringify(ztr));
+  hlasu = r0.n;
   over('hlas se zaplatí jednou a podruhé se pustí uložený', r.s === 200 && r2.s === 200 && r2.d.stored === true && hlasu === 1, [r.s, r2.s, hlasu].join() + ' ' + JSON.stringify(r2.d).slice(0, 80));
 
   // (9) mazání opuštěných účtů (2026-12-29): víc než tisíc účtů, platící až za tisícím, a člověk, který appku používá bez nového přihlášení

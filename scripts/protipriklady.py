@@ -610,8 +610,8 @@ PRIPADY = [
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.html', 'replace', ' id="navod-clona" onclick="navodZavri()"', ' id="navod-clona"'),   # ťuknutí vedle panel návodu nezavře
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    ztis: function () { if (!a.paused) a.pause(); },", "    ztis: function () { if (a.currentTime) a.pause(); },"),   # hlas začne mluvit až po odchodu
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "  if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);", ""),   # po přepnutí záložky hlas mluví dál
- # čekání na hlas: světlo nedýchá · po příchodu hlasu neblikne
- ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', '.svp.tvori .svp-rada::after{opacity:.35;animation:svpDech 2.4s ease-in-out infinite;}', ''),
+ # čekání na hlas: nota nedýchá · po příchodu hlasu nezačne
+ ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', '.svp.tvori .svp-nota svg,.nota-misto.tvori .nota-cara svg{animation:notaCeka 1.5s ease-in-out infinite;}', ''),
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "navodOtevreny())) stav('klid'); else hraj();", "navodOtevreny())) stav('klid'); else stav('klid');"),   # hlas po příchodu nezačne
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    if (S.zavreno || jiny", "    if (jiny"),   # křížek při čekání: hlas stejně začne
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "stav('klid'); a.pause(); if (a.currentTime)", "stav('klid'); if (a.currentTime)"),   # křížek hlas nezastaví
@@ -822,8 +822,12 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-pohyb.js', 'replace', '  if (_hist.uklid || _hist.odchod) return;', '  if (_hist.uklid) return;'),
  # 2026-12-31: čára nad textem, na jeho ose, a za hlasu na očích
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'max-width:100%;height:50px;margin:0 auto;}', 'max-width:100%;height:50px;}'),   # mimo osu textu
- ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', 'function () { _notaBlikni(nota); naNotu(); }', 'naNotu'),   # nota v pruhu po ťuknutí neblikne
- ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', "  _notaBlikni(document.getElementById(prefix + '-misto'));\n", ''),   # nota pod runou po ťuknutí neblikne
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', 'function () { _notaBlikni(prefix); naNotu(); }', 'naNotu'),   # nota v pruhu po ťuknutí neblikne
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', "  _notaBlikni(prefix);\n", ''),   # nota pod runou po ťuknutí neblikne
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', "  m.classList.toggle('tvori', st.stav === 'tvori');\n", ''),   # nota pod runou při čekání stojí
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.blik .ob{animation:notaObtec', '.blik .ob{animation:notaSvetlo'),   # po vypnutí hlasu světlo notu neobteče
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.nota-misto[aria-pressed=true] svg{animation:notaDech', '.nota-misto.nikdy svg{animation:notaDech'),   # za hlasu dýchá jen nota v pruhu
+ ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.svp.hotov .svp-nota svg{animation:notaBlik .8s ease-out 2;}', ''),   # iPhone hlas nepustí a nota neřekne „ťukni znovu“
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.svp-slova{margin:-9px 0 14px;', '.svp-slova{margin:-9px 0 -20px;'),   # slova v návodu přes text
  # 2026-12-31 (T-56): nota pod runou stojí pořád, přehrávač v pruhu z lišty
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'append', '', '\nhtml[style*="--pruh: 48px"] .nota-misto{visibility:hidden}\n'),   # nota za hlasu zmizí
@@ -923,6 +927,9 @@ PRIPADY = [
  ('chyti', 'verify_hodiny.js', 'v2/runar-runa-dne.js', 'replace', 'function _rodDnes() { return denServeru(); }', 'function _rodDnes() { return new Date().toISOString().slice(0, 10); }'),   # runa dne podle hodin telefonu
  ('chyti', 'verify_hodiny.js', 'v2/runar-app.js', 'replace', '    _posunHodin = Math.abs(d) > HODINY_MS ? d : 0;', '    _posunHodin = 0;'),   # rozdíl hodin se nepozná
  ('chyti', 'verify_hodiny.js', 'v2/runar-journal.js', 'replace', "datum: den + 'T12:00:00'", 'datum: den'),   # deník v Americe o den zpátky
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '            ztraceny = /not.?found/i.test(sErr?.message || "");\n', ''),   # smazaný soubor hlasu = navždy bez hlasu
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '            ztraceny = !zazErr && !zazneni?.length;', '            ztraceny = true;'),   # hlas, který zazněl a neuložil se, se zaplatí podruhé
+ ('chyti', 'verify_server_podvrh.js', 'supabase/functions/elevenlabs-proxy/index.ts', 'replace', '} else if (Date.now() - Date.parse(uz.created_at) > ZAMEK_VISI_MS) {', '} else {'),   # zámek právě tvořeného hlasu se zruší, platí se dvakrát
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', 'uz?.length ? json({ ok: true })', 'true ? json({ ok: true })'),   # pořadník: po výpadku falešné „potvrď e-mail“
  ('chyti', 'verify_server_podvrh.js', 'supabase/functions/waitlist-join/index.ts', 'replace', '  if (res.ok) {\n    await zapamatuj();\n', '  if (res.ok) {\n'),   # pořadník: kdo potvrzení dostal, vidí chybu
  # ㋂ ‹ BACK, krok zpět telefonu, jednotné runy (2026-12-27, CODE-tune, DECISIONS 2026-12-26 (7), 2026-12-27 (1)): každý útok = jedna věc, která by se rozbila potichu

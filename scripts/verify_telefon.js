@@ -155,17 +155,17 @@ const MERENI = `(() => {
     const PREHRAVAC = `(async function(vnut){ var v = [], sl = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
       showAppTab('reading'); document.getElementById('reader-output').style.display = 'block';
       document.getElementById('single-layer1').style.display = 'block'; _hdr = { lblId: 'layer1-lbl', runes: [RUNES[0]], single: true }; _hlasMisto(true); window.scrollTo(0, 0);
-      // čekání na hlas (owner 2026-10-29 „mělo by jít vidět, že se něco děje“): světlo u noty dýchá, po příchodu hlas začne sám
+      // čekání na hlas (owner 2026-10-29 „mělo by jít vidět, že se něco děje“): nota dýchá, po příchodu hlas začne sám
       // (pruh z lišty, 2026-12-31); kdo při čekání pruh zavře křížkem, tomu sám nezačne
-      var cap = document.getElementById('cap-svp'), dech = function () { return +getComputedStyle(cap.firstElementChild, '::after').opacity; }, a = document.getElementById('cap-a');
-      svickaStop('cap'); if (dech() > 0.02) v.push('světlo u noty svítí i v klidu'); svickaTvor('cap'); if (vnut) cap.classList.remove('tvori');
+      var cap = document.getElementById('cap-svp'), nota = cap.querySelector('.svp-nota svg'), dech = function () { return +getComputedStyle(nota).opacity; }, stoji = function () { return getComputedStyle(nota).animationName === 'none' && dech() > 0.98; }, a = document.getElementById('cap-a');
+      svickaStop('cap'); if (!stoji()) v.push('nota se hýbe i v klidu'); svickaTvor('cap'); if (vnut) cap.classList.remove('tvori');
       var nej = 0, nejm = 1; for (var k0 = 0; k0 < 26; k0++) { await sl(100); nej = Math.max(nej, dech()); nejm = Math.min(nejm, dech()); }
-      if (nej < 0.4 || nej - nejm < 0.3) v.push('při čekání na hlas světlo nedýchá (' + nejm.toFixed(2) + '–' + nej.toFixed(2) + ')');
+      if (nej < 0.9 || nej - nejm < 0.3) v.push('při čekání na hlas nota nedýchá (' + nejm.toFixed(2) + '–' + nej.toFixed(2) + ')');
       if (vnut) return v;
       a.muted = true; a.src = 'audio/ritual_en.mp3'; svickaHotovo('cap');
       for (var k = 0; k < 50 && !(isFinite(a.duration) && a.duration > 0); k++) await sl(100);
       await sl(700); if (a.paused || _SVICKY.cap._stav().stav !== 'jede' || !pruhVyska()) v.push('po příchodu hlas nezačal sám nebo pruh není venku');
-      pruhZavri(); await sl(500); if (_SVICKY.cap._stav().stav !== 'klid' || !a.paused || a.currentTime > 0.1 || pruhVyska() || dech() > 0.02) v.push('křížek hlas nezastavil nebo pruh nezasunul');
+      pruhZavri(); await sl(500); if (_SVICKY.cap._stav().stav !== 'klid' || !a.paused || a.currentTime > 0.1 || pruhVyska() || !stoji()) v.push('křížek hlas nezastavil nebo pruh nezasunul');
       svickaTvor('cap'); pruhZavri(); var schoval = !pruhVyska(); svickaHotovo('cap'); await sl(500);
       if (!schoval || !a.paused || _SVICKY.cap._stav().stav !== 'klid') v.push('hlas, při jehož čekání člověk pruh zavřel, začal hrát sám');
       if (!(isFinite(a.duration) && a.duration > 0)) return ['zvuk se nenačetl (délka ' + a.duration + ')'];

@@ -862,19 +862,15 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .svp-cara::before{content:'';left:0;right:0;background:linear-gradient(to right,transparent,rgba(255,191,0,.75) 42%,transparent 42.1%,transparent 57.9%,rgba(255,191,0,.75) 58%,transparent);}
 .svp-stopa{left:44px;right:44px;opacity:0;background:rgba(255,191,0,.24);}
 .svp-stopa::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(255,191,0,.3),rgba(255,191,0,.95));transform-origin:0 50%;transform:scaleX(var(--p,0));}
-.svp-stopa::after,.svp-rada::after{content:'';position:absolute;width:60px;height:19px;background:radial-gradient(closest-side,var(--flame-core),rgba(255,191,0,.4) 35%,transparent);pointer-events:none;}
+.svp-stopa::after{content:'';position:absolute;width:60px;height:19px;background:radial-gradient(closest-side,var(--flame-core),rgba(255,191,0,.4) 35%,transparent);pointer-events:none;}
 .svp-stopa::after{left:calc(var(--p,0)*100% - 30px);top:-9px;}
 .svp-nota{position:absolute;left:50%;top:5px;width:44px;height:44px;margin-left:-22px;padding:9px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:left .6s cubic-bezier(.3,0,.15,1);}
-.svp-nota svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.svp-nota svg{display:block;overflow:visible;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
 .svp-nota:focus-visible,.svp-cara:focus-visible{outline:1px solid var(--gold);outline-offset:-2px;}
 .svp.jede .svp-nota{left:18px;} .svp.jede .svp-cara::before{opacity:0;} .svp.jede .svp-stopa{opacity:1;}
 .svp.stoji .svp-stopa::after{opacity:.55;}
-/* čekání na hlas: světlo pod notou dýchá, po příchodu dvakrát blikne */
-.svp-rada::after{left:50%;top:9px;width:96px;height:36px;margin-left:-48px;opacity:0;}
-.svp.tvori .svp-rada::after{opacity:.35;animation:svpDech 2.4s ease-in-out infinite;} .svp.hotov .svp-rada::after{animation:svpDech .8s ease-in-out 2;}
 /* kolik zbývá: za čarou, střed číslic na čáře (owner 2026-12-31, T-53) */
 .svp-cas{position:absolute;right:6px;top:18.5px;width:32px;height:18px;font:500 var(--po)/18px 'Cinzel',serif;color:var(--gold-soft);opacity:0;transition:opacity .4s;pointer-events:none;} .svp.jede .svp-cas{opacity:1;}
-@keyframes svpDech{0%,100%{opacity:.08;}50%{opacity:.6;}}
 /* panel návodu: přehrávač stojí v něm a za hlasu drží nahoře */
 .hlas-nad{display:contents;}
 .navod-text .svp{margin:0;} .navod-text .svp.jede{position:sticky;top:0;z-index:5;}
@@ -884,11 +880,24 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .nota-misto:disabled{opacity:.5;cursor:default;}
 .nota-cara{position:relative;display:block;height:40px;}
 .nota-cara::before{content:'';position:absolute;left:0;right:0;top:22px;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75) 42%,transparent 42.1%,transparent 57.9%,rgba(255,191,0,.75) 58%,transparent);}
-.nota-cara svg{position:absolute;left:50%;top:9px;width:26px;height:26px;margin-left:-13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.nota-cara svg{overflow:visible;position:absolute;left:50%;top:9px;width:26px;height:26px;margin-left:-13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
 .nota-slova{display:block;font:var(--dr)/18px 'Cinzel',serif;letter-spacing:2px;color:var(--gold-soft);text-align:center;white-space:nowrap;} .svp-slova{margin:-9px 0 14px;cursor:pointer;}
-.svp-nota svg.blik,.nota-cara svg.blik{animation:notaBlik .8s ease-out;}   /* ťuknutá nota: jen kresba, ne řádek (_notaBlikni, hlášení c2eccded) */
-@keyframes notaBlik{0%{color:var(--gold);filter:drop-shadow(0 0 0 rgba(255,191,0,0));}25%{color:var(--flame-core);filter:drop-shadow(0 0 3px rgba(255,191,0,1)) drop-shadow(0 0 9px rgba(255,191,0,.9));}100%{color:var(--gold);filter:drop-shadow(0 0 0 rgba(255,191,0,0));}}
-@media (prefers-reduced-motion:reduce){.svp-nota svg.blik,.nota-cara svg.blik{animation:none;}}
+/* NOTA DÝCHÁ A OBTÉKÁ JI SVĚTLO (owner 2027-01-01, W-52; náhled docs/nahledy/2027-01-01-nota-a-nadpis-v-care.html): pod runou, v pruhu i v návodu
+   stejně. Hraje = [aria-pressed=true], čeká na hlas = .tvori, ťuknutí = .blik (_notaBlikni), hlas čeká na další ťuknutí = .hotov; jinak stojí. */
+.svp-nota .ob,.nota-cara .ob{stroke:var(--flame-core);stroke-width:2;stroke-dasharray:17 200;stroke-dashoffset:17;opacity:0;filter:drop-shadow(0 0 2px var(--gold));}
+.svp-nota[aria-pressed=true] svg,.nota-misto[aria-pressed=true] svg{animation:notaDech 2.8s ease-in-out infinite;}
+.svp-nota[aria-pressed=true] .ob,.nota-misto[aria-pressed=true] .ob{animation:notaSvetlo 2.8s linear infinite;}
+.svp.tvori .svp-nota svg,.nota-misto.tvori .nota-cara svg{animation:notaCeka 1.5s ease-in-out infinite;}
+.svp.tvori .svp-nota .ob,.nota-misto.tvori .nota-cara .ob{animation:notaSvetlo 1.5s linear infinite;}
+.svp.hotov .svp-nota svg{animation:notaBlik .8s ease-out 2;}
+.svp .svp-nota svg.blik,.nota-misto .nota-cara svg.blik{animation:notaBlik .7s ease-out;}
+.svp .svp-nota .blik .ob,.nota-misto .nota-cara .blik .ob{animation:notaObtec .8s ease-in-out;}
+@keyframes notaDech{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,191,0,0));}50%{transform:scale(1.15);filter:drop-shadow(0 0 5px rgba(255,191,0,.6));}}
+@keyframes notaCeka{0%,100%{transform:scale(.94);opacity:.45;}50%{transform:scale(1.06);opacity:1;}}
+@keyframes notaSvetlo{0%{stroke-dashoffset:17;opacity:1;}100%{stroke-dashoffset:-100;opacity:1;}}
+@keyframes notaObtec{0%{stroke-dashoffset:17;opacity:1;}100%{stroke-dashoffset:-100;opacity:1;}}   /* vlastní jméno: se stejným by prohlížeč po vypnutí hlasu pokračoval v doběhlém pohybu a světlo by neproběhlo */
+@keyframes notaBlik{0%{transform:scale(1);color:var(--gold);filter:drop-shadow(0 0 0 rgba(255,191,0,0));}18%{transform:scale(.86);}48%{transform:scale(1.34);color:var(--flame-core);filter:drop-shadow(0 0 7px rgba(255,191,0,.9));}100%{transform:scale(1);color:var(--gold);filter:drop-shadow(0 0 0 rgba(255,191,0,0));}}
+@media (prefers-reduced-motion:reduce){.svp-nota svg,.nota-cara svg,.svp-nota .ob,.nota-cara .ob{animation:none!important;}}
 .nota-misto:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:2px;}
 /* PRUH Z LIŠTY: vyjede zpod řádku se šipkou a má jeho barvu. Nota (pauza) vlevo pod ‹ BACK, křížek úplně vpravo pod „Aa“. Výška 48 = PRUH_VYSKA. */
 .nota-pruh{position:absolute;left:0;right:0;top:calc(100% + 26px);z-index:1;height:49px;overflow:hidden;visibility:hidden;pointer-events:none;transition:visibility 0s .34s;}
@@ -898,12 +907,12 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .nota-pruh-rada{position:relative;height:47px;max-width:640px;margin:0 auto;}
 .nota-pruh .svp{display:none;height:47px;margin:0;} .nota-pruh .svp.aktiv{display:block;} .nota-pruh .svp-rada{width:auto;top:-3px;}
 .nota-pruh .svp-nota,.nota-pruh .svp.jede .svp-nota{left:29px;transition:none;} .nota-pruh .svp-cara::before{display:none;}
-.nota-pruh .svp-stopa{left:50px;right:88px;opacity:1;} .nota-pruh .svp:not(.jede) .svp-stopa::after{opacity:0;} .nota-pruh .svp-rada::after{left:29px;} .nota-pruh .svp-cas{right:46px;}
+.nota-pruh .svp-stopa{left:50px;right:88px;opacity:1;} .nota-pruh .svp:not(.jede) .svp-stopa::after{opacity:0;} .nota-pruh .svp-cas{right:46px;}
 .nota-zavri{position:absolute;right:0;top:0;width:46px;height:47px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--gold-soft);cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .nota-zavri svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;} .nota-zavri:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:-6px;}
 .pruh-plynule .appka .app{transition:padding-top .34s cubic-bezier(.2,.7,.2,1);}
 @media (prefers-reduced-motion:reduce){.nota-pruh,.nota-pruh-in,.nota-misto,.pruh-plynule .appka .app{transition:none!important;}}
-@media (prefers-reduced-motion:reduce){.svp *,.svp *::before{transition:none!important;} .svp-rada::after{animation:none!important;}}
+@media (prefers-reduced-motion:reduce){.svp *,.svp *::before{transition:none!important;}}
 /* Ovládání přehrávání růstu stromu (runar-tree.js): šipky .cap-btn a posuvník .cap-seek v řádku .cap — do 2026-10-29 i přehrávač hlasu. */
 .cap{display:flex;align-items:center;gap:12px;}
 /* 2026-10-11 pevná šířka: ▶ a ⏸ jsou různě široké, pruh přehrávání při přepnutí poskakoval (owner). */

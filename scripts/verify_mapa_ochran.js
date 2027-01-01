@@ -93,7 +93,7 @@ const MAPA = {
       'if (!userId) return json({ error: "unauthorized" }, 401);': PRIHL,
       'if (!allowed) {': 'rate limit 5/min na účet',
       'if (pf?.founding_reading_id === r.id) return json({ error: "voice_not_offered" }, 403);': 'zakládací Norny se nečtou nahlas',
-      'if (uz) {': 'čtení už jednou zaznělo → uložené audio, jinak 409',
+      'if (!ztraceny) return json({ error: "voice_used" }, 409);': 'čtení už jednou zaznělo → uložené audio, jinak 409; ztracený hlas (soubor chybí, visící zámek) se vyrobí znovu',
       'if (!nonce) return json({ error: "voice_unbound" }, 403);': 'podpis lístku nesedí na účet a text',
       'if (text === null) return json({ error: "voice_unbound" }, 403);': 'text bez vazby na čtení (ne admin)',
       'if (!text) return json({ error: "text is required" }, 400);': 'prázdný text',

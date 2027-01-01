@@ -107,6 +107,8 @@ async function smazHistorii(text: string, odUnix: number, reqId: string | null):
   }
 }
 
+const ZAMEK_VISI_MS = 600000;   // zámek hlasu bez souboru starší než tohle už nikdo nedodělá (funkce běží nejvýš minuty)
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST")    return json({ error: "Method not allowed" }, 405);
@@ -182,11 +184,23 @@ serve(async (req) => {
         const { data: uz } = await sb().from("voice_tickets").select("*").eq("id", zamek).maybeSingle();
         if (uz) {
           // Už jednou zaznělo → pustit uložené (ElevenLabs nic nestojí, nic se nepočítá). Časy slov jdou s ním, jsou-li uložené.
+          // Ztracený hlas (2027-01-01) se vyrobí znovu: soubor v úložišti chybí (třeba po obnově databáze ze zálohy, zvuky v ní nejsou),
+          // nebo platforma funkci utnula mezi zámkem a hlasem. Do té doby navždy „už zaznělo“, i když ho člověk neslyšel.
+          let ztraceny = false;
           if (uz.path) {
-            const { data: u } = await sb().storage.from(BUCKET).createSignedUrl(uz.path, 3600);
+            const { data: u, error: sErr } = await sb().storage.from(BUCKET).createSignedUrl(uz.path, 3600);
             if (u?.signedUrl) return json({ audio_url: u.signedUrl, stored: true, casy: Array.isArray(uz.casy) ? uz.casy : undefined });
+            ztraceny = /not.?found/i.test(sErr?.message || "");
+            if (!ztraceny) { console.error("voice sign failed:", sErr?.message); hlasChyba("store"); return json({ error: "voice_failed" }, 503); }   // výpadek úložiště, hlas tam je
+          } else if (Date.now() - Date.parse(uz.created_at) > ZAMEK_VISI_MS) {
+            // Zámek bez souboru: hlas zazněl a jen se neuložil (je v evidenci voice_usage), nebo nikdy nevznikl.
+            const { data: zazneni, error: zazErr } = await sb().from("voice_usage").select("id").eq("user_id", userId)
+              .gte("created_at", uz.created_at).lte("created_at", new Date(Date.parse(uz.created_at) + ZAMEK_VISI_MS).toISOString()).limit(1);
+            ztraceny = !zazErr && !zazneni?.length;
           }
-          return json({ error: "voice_used" }, 409);
+          if (!ztraceny) return json({ error: "voice_used" }, 409);
+          // created_at: dvě ťuknutí naráz — druhé už nesmaže nový zámek prvního
+          await sb().from("voice_tickets").delete().eq("id", zamek).eq("created_at", uz.created_at);
         }
       }
     }
