@@ -6,6 +6,6 @@
  "co": "Owner dostal 2027-01-01 větu „Další dlouhý audit není potřeba“, i když se pravidla V4 nikdy neporovnala všechna mezi sebou. Gemini pak našel rozpory a duplikáty, které v platných řádcích opravdu stojí (T25 × H315, rozsah T04, otevřená výjimka v T06 proti kartě Rúnara).",
  "kde_bydlelo": "docs/eval/2026-12-19-kontrola-systemu/README.md §17 „Hranice“ (stroj nepozná rozpor dvou řádků napsaný jinými slovy; T06 a dvojí pravidla obrazu vedené jako otevřené) · docs/eval/2026-12-24-inventura-v4/README.md (porovnávala řádky s ownerovými slovy, ne řádky mezi sebou)",
  "trida": "ukázáno-přejito",
- "zabrani": "Křížová zkouška: každý platný řádek i návrh se porovná se všemi ostatními a výsledek se zapíše k otisku znění do kostra/zkousky-v4.json; řádek bez ní scripts/utils/zkousky_v4.js ukáže a ano.py k němu „ano“ nezapíše. Stav 2027-01-01 v době zápisu: staví se v tomtéž tahu, ještě nehlídá.",
+ "zabrani": "Křížová zkouška: každý platný řádek i návrh se porovná se všemi ostatními a výsledek se zapíše k otisku znění do kostra/zkousky-v4.json; řádek bez ní scripts/utils/zkousky_v4.js ukáže a ano.py k němu „ano“ nezapíše. Hlídá od 2027-01-01 (DECISIONS 2027-01-01 (12)). Nezabrání tomu, aby rozpor přehlédl model, který porovnává.",
  "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
 }

@@ -375,8 +375,9 @@ def main():
     if chybi:
         print('STOP: u čísla %s chybí ukázka (%s). Znění bez výstupu se ownerovi ke schválení nedává (H341, H369): ukaž pod číslem „Vyjde:“ a „Neprojde:“ a zeptej se znovu.' % (cislo, ' a '.join(chybi))); sys.exit(1)
     # H370: definice, podle které se píše text, napřed potřebuje zkoušku téhož znění (pravidlo i důvod v zkousky_v4.js)
-    karta = radek['kde'].split('/')[-1]
-    if karta.endswith('.md'):
+    # H371: a každý řádek, i v pravidla-textu.json, napřed porovnat s ostatními pravidly
+    karta = radek['kde'].split('/')[-1].split('#')[0]
+    if karta.endswith(('.md', '.json')):
         z = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'utils', 'zkousky_v4.js'), '--pro', karta, radek['radek']], capture_output=True, text=True, encoding='utf-8')
         if z.returncode:
             print('STOP: ' + ((z.stdout or z.stderr).strip() or 'zkousky_v4.js spadl bez hlášky')); sys.exit(1)

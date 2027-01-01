@@ -83,7 +83,10 @@ function slozit(data, ctiF, stav) {
   };
   const vsude = seznam('everywhere'), cteni = seznam('reading');
   // číslo otázky bez vysvětlení nikomu nic neřekne: každá čekající otázka má na stránce jednu větu, a žádná věta nezbývá po zodpovězené
-  const ceka = [...new Set((data.layers || []).flatMap((l) => l.waits || []))].sort((x, y) => x.slice(2) - y.slice(2)), q = data.questions || {};
+  // 2027-01-01 (H371): pravidla, která si odporují, stojí na stránce, dokud je owner nerozhodne — do té doby je nikdo neviděl, protože se řádky nikdy neporovnaly mezi sebou
+  const kr = zkousky.krizem(ctiF); v.push(...kr.v);
+  const rozpory = kr.disagree.map((x) => '- **' + x.waits + '** ' + x.what).join('\n') || '- none known';
+  const ceka = [...new Set((data.layers || []).flatMap((l) => l.waits || []).concat(kr.disagree.map((x) => x.waits)))].sort((x, y) => x.slice(2) - y.slice(2)), q = data.questions || {};
   for (const x of ceka) if (!q[x]) v.push(ZDROJ + ': questions — ' + x + ' nemá vysvětlení');
   for (const x of Object.keys(q)) if (!ceka.includes(x)) v.push(ZDROJ + ': questions — na ' + x + ' už žádná vrstva nečeká');
   const text = '# All layers of V4 on one page\n\n' +
@@ -94,7 +97,7 @@ function slozit(data, ctiF, stav) {
     '*Waits for* = a question the owner has not answered yet; after his answer the cells of that layer may still change, also a ✅ one. H and T numbers say where a row comes from.\n' +
     'Who gets which layer: the definition *Who gets what* in `' + data.files.map + '`.\n\n' +
     '<!-- definice:layers — generated; uz_vime.js prints it first -->\n| layer | ' + SLOUPCE.map((s) => data.columns[s]).join(' | ') + ' | tried | waits for |\n|' + '---|'.repeat(SLOUPCE.length + 3) + '\n' + out.radky.join('\n') +
-    (mimo.length ? '\n\nTried, written outside these layers: ' + mimo.join(' · ') : '') + '\n\nIn every layer:\n' + vsude + '\n\nOnly in a reading:\n' + cteni + '\n\nWhat the questions are: ' + ceka.map((x) => '**' + x + '** ' + q[x]).join(' · ') + '.\n<!-- /definice -->\n\n## Where each cell comes from, word for word\n' + out.citace.join('\n\n') + '\n';
+    (mimo.length ? '\n\nTried, written outside these layers: ' + mimo.join(' · ') : '') + '\n\nIn every layer:\n' + vsude + '\n\nOnly in a reading:\n' + cteni + '\n\nWhat the questions are: ' + ceka.map((x) => '**' + x + '** ' + q[x]).join(' · ') + '.\n\nRules that still disagree with each other (found by comparing every rule of V4 with every other; until the owner decides, ask, do not pick one):\n' + rozpory + '\nRows changed since that comparison: `node scripts/utils/zkousky_v4.js --krizem`.\n<!-- /definice -->\n\n## Where each cell comes from, word for word\n' + out.citace.join('\n\n') + '\n';
   return { v, text };
 }
 

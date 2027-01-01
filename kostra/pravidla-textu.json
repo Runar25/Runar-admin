@@ -25,7 +25,7 @@
       "source": "4J3 · 4J11 · D 2026-12-05 (12) · DEF_CHAR_EN.philosophy"
     },
     {
-      "id": "T04", "core": "4J4", "weight": "decision", "applies_to": ["single reading"],
+      "id": "T04", "core": "4J4", "weight": "decision", "applies_to": ["all"],
       "rule": "A single reading stands on a physical image of the rune.",
       "understanding": "Only the single reading. Rune of the day, thought ✦, Mirror, Lantern and spreads have no image; in a spread a rune may only be what it is itself (light or flame for Kenaz, H236).",
       "allowed": "",

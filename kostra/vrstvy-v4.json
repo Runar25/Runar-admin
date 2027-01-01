@@ -47,12 +47,13 @@
     "V-183": "do the two second sentences of the boot take turns",
     "V-187": "is the whole question free for everyone registered",
     "V-188": "is anything missing in the views of a meaning",
-    "V-189": "the heading FOR TODAY", "V-194": "the sharper definition of the rune of the day", "V-195": "the word of the symbol in the rune of the day",
+    "V-189": "the heading FOR TODAY", "V-194": "the definition of the rune of the day", "V-195": "the word of the symbol in the rune of the day",
     "V-191": "the English of the row “Where Rúnar asks”",
     "V-192": "the English of the row “named and unnamed”",
     "V-193": "the English of the row “no offered answers”",
     "V-196": "the definition of ✦", "V-197": "the definition of the Mirror", "V-198": "the definition of Lantern 2",
-    "V-199": "does a visitor without an account get ✦ under the reading"
+    "V-199": "does a visitor without an account get ✦ under the reading",
+    "V-201": "which row wins when a rule for every text allows something and the card of a layer forbids it", "V-202": "older rows that fell behind what the owner has decided since; corrected wordings are shown together"
   },
   "layers": [
     {
@@ -117,11 +118,11 @@
       "speaks": {"short": "says", "quote": "Statements, never a question, in about three movements", "from": "mirror#definition"},
       "you": {"short": "no", "quote": "the thought, the Mirror and the rune of the day never say \"you\"", "from": "single#who is addressed"},
       "image": {"short": "no", "quote": "Rune of the day, ✦, Mirror and Lantern have no image", "from": "map#4J4"},
-      "length": {"short": "about three movements", "quote": "The Mirror has about three movements", "from": "rules#T28"}
+      "length": {"short": "about three movements, up to 45 words", "quote": "in about three movements and up to 45 words", "from": "mirror#definition"}
     },
     {
       "name": "Lantern 1", "writes": "lantern", "row": "Lantern 1", "waits": ["V-191"],
-      "does": {"short": "one sign that shows which side the matter is on", "quote": "One sign by which it can be noticed on which side the matter is", "from": "lantern#Lantern 1"},
+      "does": {"short": "one thing by which a person notices which side of the Mirror is there", "quote": "Lantern 1 names one thing by which a person can notice which of them is there", "from": "lantern#Lantern 1"},
       "speaks": {"short": "says", "quote": "A statement in one or two movements", "from": "lantern#Lantern 1"},
       "you": {"short": "no", "quote": "\"You\" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question", "from": "single#who is addressed"},
       "image": {"short": "no", "quote": "Rune of the day, ✦, Mirror and Lantern have no image", "from": "map#4J4"},
@@ -139,7 +140,7 @@
       "name": "Life rune", "writes": "life rune", "waits": [],
       "does": {"short": "a discovery that begins with a portrait", "quote": "it is a discovery of the life rune: it begins with a portrait", "from": "life#discovery"},
       "speaks": {"open": "the text says; whether one question stands at the end is open (82)"},
-      "you": {"short": "never “you are”; the text is about the rune", "quote": "\"where others…\", \"you are\"", "from": "lifeway#Forbidden constructions"},
+      "you": {"short": "never “you are”; the text is about the rune", "quote": "Forbidden constructions: \"type\", \"people with this rune\", \"imprint\", \"where others…\", \"you are\"", "from": "lifeway#Forbidden constructions"},
       "image": {"short": "none of its own; a thing or a person may pass through one part", "quote": "a thing or a person may pass through one part and does not return", "from": "life#second part"},
       "length": {"short": "six parts, like the model Tiwaz (the model is ✅, its marks are not)", "quote": "the model is the six-part reading of Tiwaz", "from": "life#whole reading"}
     },

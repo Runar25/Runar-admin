@@ -475,7 +475,7 @@ to nehlídat při čtení, ale až na výstupu; výstup to nechytil. Druhá př�
 | `naprava.md` | krok 1, týden s méně textem | změřeno: přidaný text 15 800 → 3 400 znaků na ownerovu zprávu. Vracení zpráv 0, protože bylo vypnuté; vady se našly dál zhruba stejně často. Zhuštění přibylo (24 → 51 na 100 zpráv), příčina v oddílu 19 |
 | `naprava.md` | krok 2, šest vět | u ownera (T-60) |
 | `naprava.md` | krok 3, nová konverzace napíše jedno čtení | otevřené, až platí rozklad pod obrazem (V-171, V-176) |
-| `2026-12-24-inventura-v4` | 20 rozporů, 35 řádků bez jeho slov | uzavřeno, každý rozpor má výsledek v tom labu |
+| `2026-12-24-inventura-v4` | 20 rozporů, 35 řádků bez jeho slov | uzavřeno, každý rozpor má výsledek v tom labu. **Nestačilo:** porovnávala řádky s ownerovými slovy, ne mezi sebou; to udělala až křížová zkouška 2027-01-01 (26 rozporů, `docs/eval/2027-01-01-zkousky-definic/README.md` §5, H371) |
 | `2026-12-19-jadro-cteni` | deset rozporů, otevřené otázky | uzavřeno; co platí, je v kartách, co čeká, pod čísly V- |
 | `2026-12-17-hranice-pravidel` | test útěchy · Prázdná runa · Isa 8.2 | test patří do zkušební sady (2-6) · Prázdná runa později (H336) · Isa až po Kenazu |
 | 87 labů zavřených hromadně 16. 12. (c938f54) | ověření, že nic platného nezapadlo | **neprošly se celé.** Strojem: na 79 ukazuje karta, heslo, kód nebo záznam rozhodnutí; zbylých 8 přečteno: všech 8 je o promptu v2, pět nemá zapsaný výsledek, tři ano (dvě srovnání modelů, jedno ověření mostu). Odkaz nedokazuje, že se přepsalo všechno. Pro V4 to nic neblokuje: platí jen karty |

@@ -5251,6 +5251,24 @@
      "otázka"
     ]
    }
+  },
+  "H371": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session 2027-01-01 18:43; rozbor Gemini 0Uuh5sNCguHT přečtený celý, věta o duplikátech je jeho zpráva v tom rozhovoru.",
+   "otazka": "Do any two definitions say the same thing twice or contradict each other?",
+   "vyklad": "Every wording is also compared with all the other rules of V4. A contradiction is solved, or waits for the owner under a number, and is visible on the page of layers.",
+   "puvod": {
+    "otisk": "5c4a377beb4a",
+    "kde": [
+     "2026-12-29 10:55 session 009e0353",
+     "2027-01-01 18:43 session 009e0353"
+    ],
+    "nejnizsi_shoda": 0.4,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }

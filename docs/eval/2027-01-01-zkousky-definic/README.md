@@ -1,10 +1,10 @@
 # Zkoušky definic V4: co z definice opravdu vyjde
 
-**Stav labu:** otevřený (Lucerna 1 se ladí dál; životní runa, výklady a obraz zkoušku nemají) · zdroj čísel: `kostra/zkousky-v4.json` · přehled: `kostra/vrstvy-v4.md`, sloupec „tried“
+**Stav labu:** otevřený (Zrcadlo a Lucerna 1 se ladí dál; životní runa, výklady a obraz zkoušku nemají; rozpory čekají na V-201, V-202 a čísla u nich) · zdroj čísel: `kostra/zkousky-v4.json` · přehled: `kostra/vrstvy-v4.md`, sloupec „tried“
 **Zadání (owner 2027-01-01, H370):** *„ktere dalsi definice nebyli vubec vyzkousene a tim padem vubec nevime co budou delat? pokud neni definice vyznousena jak muze obstat jako definice?“*
 
 **Otázka:** které definice V4 nikdo nevyzkoušel a co z nich vyjde, když se podle nich opravdu píše?
-**Výsledek:** platné znění neměla vyzkoušené jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Po opravě obstálo Zrcadlo; runa dne, Lucerna 2 a ✦ skoro, Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají.
+**Výsledek:** vyzkoušenou měla platné znění jen runa dne (neobstála) a čtyři věty čtení, ty jen na Kenazu. Třetí zkouška, porovnání všech pravidel mezi sebou, našla 26 rozporů (§5). Po druhé opravě (§6) obstála runa dne, ✦ a Lucerna 2; Zrcadlo a Lucerna 1 ne. Životní runa, výklady a obraz zkoušku nemají.
 
 **Jak se zkouší.** *Dopředu:* pisatel bez znalosti projektu dostane jen znění, čtení a smysl runy a píše; slepý čtenář s pevným pokynem z `docs/slepy-ctenar.md` čte.
 *Zpětně:* soudce třídí podle doslovného znění texty, o kterých už owner rozhodl, a verdikty nevidí. Definice je dobrá, když pustí schválené a zastaví odmítnuté.
@@ -91,5 +91,58 @@ Dechové cvičení, vložené pro kontrolu, čtenář odmítl; u člověka, kter
 | Kolekce | žádnou definici nemá; přepíše se až po runě dne (H360) |
 | zákazy a rozhodnutí (kdo co dostane, pořadí) | nepíše se z nich text; zákaz se zkouší protipříkladem, rozhodnutí na obrazovce |
 
-**Hranice:** jeden pisatel a jeden soudce na všechna kola; pisatel se po každém kole učil a soudce viděl předchozí znění. Čtenář je táž rodina modelů a jeho vkus není ownerův. Vzorek je malý (6 až 9 textů). Jen EN, nic na modelu appky (Sol).
+**Hranice (§1–3):** jeden pisatel a jeden soudce na všechna kola; pisatel se po každém kole učil a soudce viděl předchozí znění. Čtenář je táž rodina modelů a jeho vkus není ownerův. Vzorek je malý (6 až 9 textů). Jen EN, nic na modelu appky (Sol).
 Texty jsou zkouška bez balíčku, ne návrhy do knihovny.
+
+## 5. Třetí zkouška: každé pravidlo proti všem ostatním (H371)
+**Proč:** owner 2027-01-01 s rozborem Gemini 0Uuh5sNCguHT: audit vynechal závažné chyby. Ověřeno: inventura 24. 12. porovnávala řádky s ownerovými slovy, zkoušky v §1–3 každou definici zvlášť.
+Řádky se mezi sebou neporovnaly nikdy a hranice kontroly to měla napsané (lab kontroly systému §17); přesto session ownerovi napsala, že další audit není potřeba.
+
+**Jak:** `node scripts/utils/zkousky_v4.js --tabulka` vypíše všechna pravidla V4 celá (222 řádků: pravidla pro texty, karta Rúnara, jádro, mapa, karty). Jeden čistý čtenář hledal rozpor, duplikát, rozsah a díru,
+druhý prohnal všemi pravidly 28 hraničních případů ([hranicni-pripady.md](hranicni-pripady.md)). Třetí čtení (X2) porovnalo opravené definice se vším ostatním.
+
+**Co se našlo:** 26 rozporů, 10 duplikátů, 10 nejasných rozsahů, 12 děr; 16 z 28 hraničních případů jedno pravidlo pustilo a druhé zakázalo. Po sloučení je z rozporů 19 míst, každé má řádky a číslo otázky
+v `kostra/zkousky-v4.json` (`cross.disagree`) a stojí na stránce `kostra/vrstvy-v4.md`, dokud je owner nerozhodne.
+
+| druh | příklad | kam to jde |
+|---|---|---|
+| starší řádek zaostal za ownerovým rozhodnutím | T25 chce ve větě 3 vítěze, H315 nechává volbu otevřenou; pět řádků pošle Lucernu 1 do oblasti života, první vlna oblast nemá | V-202, opravená znění společně |
+| obecné pravidlo dovolí, co vrstva zakazuje | *A boy passes the last biscuit to his sister.* (T10 ano, runa dne ne) | V-201, které pravidlo má přednost |
+| stará definice proti nové | „no cast (two people)“ proti schválenému Zrcadlu #206 | zmizí, až nová znění dostanou „ano“ |
+| pravidla obrazu dvakrát | T14–T25 a karta obrazů | V-177, jedním průchodem při práci na obrazech |
+
+**Duplikáty:** jádro stojí na třech místech (pravidla pro texty, karta Rúnara, 4J) a liší se ve výjimkách; „you“ na pěti; Lucerna 2 v T27 a v kartě; pravidla obrazu v T a v kartě obrazů. Neslučují se bez ownera, protože pokaždé zmizí jedno znění platného řádku.
+**Díry, které nikdo nerozhodl:** Kolekce nemá definici · věty 2–4 nemají délku · kde smí stát jméno runy · co dělá nálada a kdo volí sféru · životní runa · výklady · Prázdná runa (H336, později) · jestli limity slov platí i pro islandštinu a jak v ní říct „you = kdokoli“ · kde se člověk ptá Rúnara a dostane 112.
+**Co se opravilo bez otázky:** T04 platilo jen pro „single reading“, i když říká, že ostatní vrstvy obraz nemají (pisatel ✦ nebo Zrcadla ho nedostal) → `all`; citace zákazu u životní runy na stránce vrstev ztratila slovo *Forbidden*; životní runa odkazovala na strom, který od 2026-12-26 v appce není.
+
+## 6. Druhá oprava a nová zkouška
+Čtenář: 38 textů, mezi nimi jeden schválený na kontrolu; pisatel dostal jen znění a žádný vzor. Znění stojí v kartách, čísla v `kostra/zkousky-v4.json` (Z7–Z11).
+
+| definice | co se změnilo | čtenář | pustí schválené | zastaví odmítnuté |
+|---|---|---|---|---|
+| runa dne (V-194) | „neukazuje jednu chvíli ani jedno místo“ místo „nikdo nic nedělá“; patří do ní i odvrácená strana runy | 9 z 9 | 4 ze 4 | 3 ze 3 |
+| ✦ (V-196) | „něco obecně pravdivého, k čemu čtení vede“ místo „o krok dál“; smí i to, co netíží | 9 z 9 | 6 z 6 | 3 ze 3 |
+| Lucerna 2 (V-198) | jak napětí k pozornosti přijde, nebo co s ním udělá | 4 ze 6 | 1 z 1 | 2 ze 2 |
+| Zrcadlo (V-197) | délka; co funguje, zůstane řečené; aspoň jeden pohyb říká, co čtení neřeklo | 3 ze 6 | 4 ze 4 | 2 ze 4 |
+| Lucerna 1 | čte se hned po svém Zrcadle a jmenuje, podle čeho se pozná strana | 3 ze 6 | 0 z 1 | 1 z 1 |
+
+**Runa dne:** Kenaz *What have you seen that nobody else seems to have noticed?* · *What did you only understand while explaining it to someone else?* · *The dark makes small things large and large things easy to miss.* ·
+Isa *Standing still can be as tiring as walking, though nothing seems to have been done.* · *What do you still call a break, long after it stopped being one?* · *When does being patient become the same as doing nothing?* ·
+Gebo *Which gift did you only recognise as one much later?* · *How do you tell that you have given more than you had?* · *"It was nothing" is what people say when it was something.*
+**✦:** mísa *What grows slowly is noticed last by those closest to it.* · konvice *Quiet things have no way of asking for their turn.* · lžíce *What is being made changes the idea it came from.* ·
+Isa *Much that looks finished has only dropped out of sight.* · *The urge to act says little about whether acting will help.* · *A pause and an ending can feel the same from inside.* ·
+Gebo *Receiving something can be harder than doing without it.* · *Whoever offers something puts a little of themselves at risk.* · *Gratitude and settling up are easily confused.*
+**Lucerna 2:** PASS konvice *Attention seldom moves all at once; part of it arrives later. How much of yours has arrived by now?* · Isa *What stands apart gets noticed before what surrounds it. What stands out for you right now?* ·
+Isa *The urge to act often reaches the body before it becomes a thought. What do you notice in your body just now?* · Gebo *An offer is noticed at once, the feeling that comes with it often a little later. What is only now reaching you?* ·
+REWRITE mísa *Small changes slip by attention one at a time…* (*slip by attention* není angličtina) · Gebo *…attention keeps going to the other side. What are you listening for now?* (*the other side* slyší truchlící jako záhrobí).
+**Zrcadlo:** PASS mísa *People adjust, and adjusting is what lets them live with nearly anything. Each adjustment becomes a habit, and habits no longer look like an answer to something. What is given up for it is so little each time that it never comes up.* ·
+Isa *When almost everything drops away, the one thing that is left gets looked at properly. Details come out that nobody had time for. With nothing beside it to compare, it also becomes hard to say how much it matters.* ·
+Isa *It takes stubbornness to keep trying where nothing moves. Stubbornness has carried people through a great deal, and it does not let go easily. It cannot tell whether this time is like the others.* ·
+REWRITE konvice (*Breaking off* se čte jako rozchod), Gebo (*helping themselves to one another*; *Interest* jako úrok).
+**Lucerna 1** (po svém Zrcadle): PASS *Someone who still counts knows what was added last. Where the counting has stopped, it all goes by the name of "the usual".* · *Something left knowingly comes with a reason. Something merely left comes with "I keep meaning to".* ·
+*What landed lightly can slip the mind. What weighs like a promise comes to mind whenever the giver does.* · REWRITE třikrát kvůli slovu *it*, u kterého čtenář neví, co znamená.
+
+**Co slova nezachytí:** překlad čtení. #212 a #221 owner vrátil jako „nic nového“, znění je ale pustí, protože jeden jejich pohyb opravdu přidává; pozná to jen čtenář, který má čtení před sebou.
+**K návrhům Gemini:** lepší protipříklady přidány (#176 v první podobě, #212, #221). *Which postponed thing takes the most quiet out of today?* (#142) mezi odmítnuté nepatří, owner ji 11. 12. pochválil; nové znění ji zastaví, protože jí chybí pozorování a ptá se na cenu.
+**Hranice:** jeden pisatel a jeden soudce na všechna kola, pisatel si pamatoval svá dřívější kola; u ✦ se po napsání vypustila půlka věty a texty se podle kratšího znění jen znovu roztřídily. U ✦ byly všechny tři odmítnuté otázky, takže zastavení dokazuje jen zákaz otázky.
+Odmítnuté texty runy dne neměly spor, jen obraz. Šest textů na vrstvu, jen EN, nic na modelu appky. Porovnání dělá model: rozpor, který oba čtenáři přehlédli, tu není.

@@ -2,7 +2,6 @@
 
 **State:** MOVING → [Isa's entry](../../../runy/isa.md) (Rúnar V4: a new structure of the entry with meaning without images; the six-part Isa about a boat was rejected; so were a text of small scenes and one about the stroke; version 3 of the accepted portrait and the corrected Tiwaz wait for the owner).
 **What it is:** the rune of the half-month of the year in which the person was born (24 half-months, never Blank). It is calculated from the date of birth, is fixed and does not change.
-In the app it has its own tab (Life Rune / Lífsrúnin) and is the way into the tree of life.
 **Before it:** the date of birth when the tree is founded · **after it:** the tree of life ([tree skeleton](../../../strom/kostra-strom.md), CODE-tree); the V4 circle does not know it today.
 **Needed to write — life rune:** about the rune, not the person · whole reading · shared bans · definitions and reading · second part — while any of them is not approved, no life rune is written. 🔶
 
@@ -63,7 +62,7 @@ In the app it has its own tab (Life Rune / Lífsrúnin) and is the way into the 
 ## In the app today
 - Calculation from the date of birth (`calcLifeRune`, `v2/runar-runes.js`): a runic half-month with fixed dates (D 2026-09-27 (5)). A visitor sees only the calculation.
 - The text is generated once and stays the same forever (`buildLifeRunePrompt`, `v2/runar-character.js`): the date and the Icelandic month, then the rune
-  (shape, mythology, gift, shadow). No voice, free, the way into the tree (`RUNAR_PRICING.md`, `RUNAR_DESIGN.md` `Life Rune výklad`).
+  (shape, mythology, gift, shadow). Its own tab (Life Rune / Lífsrúnin), no voice, free (`RUNAR_PRICING.md`, `RUNAR_DESIGN.md` `Life Rune výklad`). The tree of life has not been in the app since 2026-12-26 (D 2026-12-26 (1)), so the rune leads nowhere further today.
 - It does not enter the reading; Ask knows it only when asked (`_askLifeContext`, D 2026-09-25 (7)).
 
 ## Sources

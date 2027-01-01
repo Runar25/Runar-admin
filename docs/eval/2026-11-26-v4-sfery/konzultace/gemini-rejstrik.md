@@ -110,3 +110,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2027-01-01 | https://share.gemini.google/nsliNV46V19q | kontrola otázek 182 a 191–195 s výstupy: malý vzorek, výjimka pro slovo symbolu, „you“ u výkladů, návštěvník bez ✦ proti řádku „Who gets what“; H370, lab zkoušek definic |
 | 2026-12-30 | https://share.gemini.google/Gmz7vp2QrjC0 | napřed rozklad toho, co runa znamená v životě, teprve potom obraz; H342 (dopsáno 2027-01-01) |
 | 2027-01-01 | https://share.gemini.google/0NSxuQPjJDfY | runa dne: jedna otázka z podstaty runy, nezamykat do sféry, pohledy na význam; H355, H356, podklady `runa-dne.md` (dopsáno 2027-01-01) |
+| 2027-01-01 | https://share.gemini.google/0Uuh5sNCguHT | co audit V4 vynechal: rozpory a duplikáty mezi definicemi, nejasné rozsahy, slabé protipříklady, třetí zkouška křížem; H371, lab zkoušek definic §5 |
