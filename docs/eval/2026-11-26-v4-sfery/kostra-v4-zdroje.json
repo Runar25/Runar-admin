@@ -5436,6 +5436,20 @@
      "nenalezeno"
     ]
    }
+  },
+  "H382": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "chat 2027-01-01, his answer to questions 210 and 211, both put to him in the message before.",
+   "vyklad": "The cut version holds: the owner approves three sheets per rune, not definitions. The package gives an unapproved definition of a layer as a working one instead of stopping. Until Hagalaz, Gebo and Jera are finished no rule, card, check or lab is added. The first sheet of Hagalaz (meaning, three spheres, tensions) is approved and stands in its entry.",
+   "puvod": {
+    "otisk": "3c69086023bb",
+    "kde": [
+     "2027-01-01 23:29 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

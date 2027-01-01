@@ -3,7 +3,7 @@
 **State:** MOVING → [`../runa-dne.md`](../podklady/runa-dne.md) — the layer is not postponed (H274); what was put aside on 2026-12-10 was putting the Kenaz sentences into the app, in that session (BACKLOG `Runa dne V4 pro Kenaz`).
 **What it is:** a short text the person sees in the morning with the rune of the day. It should catch them and invite them into a reading; it does not replace the reading.
 **Before it:** nothing (start of the circle) · **after it:** click through to a single reading ([single.md](single.md)) · **counterpart:** thought ✦ at the end of the reading ([myslenka.md](myslenka.md)).
-**Needed to write — rune of the day:** definition — while it is not approved, no rune of the day is written. What it is for: rows "in one look" and "task"; "named and unnamed" holds for the whole set of a rune. 🔶
+**Needed to write — rune of the day:** definition — a row here that is not approved reaches the writer as a working definition, and the owner judges the text, not the row (H382). What it is for: rows "in one look" and "task"; "named and unnamed" holds for the whole set of a rune. 🔶
 
 ## Valid in V4
 | what | rule and why | state |

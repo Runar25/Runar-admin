@@ -3,7 +3,7 @@
 **State:** MOVING → [Isa's entry](../../../runy/isa.md) (Rúnar V4: a new structure of the entry with meaning without images; the six-part Isa about a boat was rejected; so were a text of small scenes and one about the stroke; version 3 of the accepted portrait and the corrected Tiwaz wait for the owner).
 **What it is:** the rune of the half-month of the year in which the person was born (24 half-months, never Blank). It is calculated from the date of birth, is fixed and does not change.
 **Before it:** the date of birth when the tree is founded · **after it:** the tree of life ([tree skeleton](../../../strom/kostra-strom.md), CODE-tree); the V4 circle does not know it today.
-**Needed to write — life rune:** about the rune, not the person · whole reading · shared bans · definitions and reading · second part — while any of them is not approved, no life rune is written. 🔶
+**Needed to write — life rune:** about the rune, not the person · whole reading · shared bans · definitions and reading · second part — a row here that is not approved reaches the writer as a working definition, and the owner judges the text, not the row (H382). 🔶
 
 ## Valid in V4
 | what | rule and why | state |

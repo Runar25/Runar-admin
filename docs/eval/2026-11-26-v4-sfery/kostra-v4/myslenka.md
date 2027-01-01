@@ -3,7 +3,7 @@
 **State:** STABLE — the direction holds; the principles of the spheres are written only for Kenaz (entry section 2, M1–M7, H182) and there is no test of ✦ from a principle.
 **What it is:** one sentence under the reading that the person takes away (H66). The deeper meaning of the reading without the image.
 **Before it:** single reading ([single.md](single.md)) · **after it:** in the app today Ask and the journal; in V4 the stone falls into the water, and for Rune Seeker an invitation stands under the golden line (H337) · **counterpart:** rune of the day ([runa-dne.md](runa-dne.md)). 🔶
-**Needed to write — thought:** definition — while it is not approved, the writer's package says MISSING and no ✦ is written. The valid rows alone let through every ✦ the owner rejected (H370). 🔶
+**Needed to write — thought:** definition — a row here that is not approved reaches the writer as a working definition, and the owner judges the text, not the row (H382). The valid rows alone let through every ✦ the owner rejected (H370). 🔶
 
 ## In the app today (from the code — written by a machine, do not edit by hand)
 <!-- kod:myslenka -->

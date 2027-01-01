@@ -3,7 +3,7 @@
 **State:** MOVING → [`../retezec-gemini.md`](../podklady/retezec-gemini.md) (sections 3 and 14; comes after the Mirror, H250).
 **What it is:** two steps after the Mirror. Lantern 1 shines into a part of life the person chooses, Lantern 2 offers distance (H123).
 **Before it:** Mirror ([zrcadlo.md](zrcadlo.md)) · **after it:** journal ([navrat.md](navrat.md)) · **who has it:** Lantern 1 from Standard up, Lantern 2 in Premium (H126, H183, H188).
-**Needed to write — lantern:** Lantern 1 · Lantern 2 — while any of them is not approved, no Lantern is written. From the valid rows alone a writer made a menu of questions and a breathing exercise (H370). 🔶
+**Needed to write — lantern:** Lantern 1 · Lantern 2 — a row here that is not approved reaches the writer as a working definition, and the owner judges the text, not the row (H382). From the valid rows alone a writer made a menu of questions and a breathing exercise (H370). 🔶
 
 ## Valid in V4
 | what | rule and why | state |

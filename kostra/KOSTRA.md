@@ -54,7 +54,7 @@ Icelandic version: `kostra/KOSTRA.is.md`. Why it is built like this: `docs/eval/
 ## Sources by kind of work
 **The only place that says where a writer may look** (H172, H175, H179). Whoever drafts a text (session, agent, Gemini, GPT) takes it from the
 package `node scripts/utils/zdroje.js "<kind>" <version> --rune <Rune,…> --part <part> --purpose "<what is tested>"`, never from labs, origins, talks with Gemini or memory. The package holds
-only approved rows; proposals are listed as not a source. If something is missing, the package says MISSING APPROVED SOURCE and the writer
+approved rows; a waiting definition comes marked working. If something is missing, the package says MISSING APPROVED SOURCE and the writer
 stops. Every draft starts with the package header (purpose, v2 or V4, rune, fingerprint).
 | kind | version | sources | rune meaning |
 |---|---|---|---|

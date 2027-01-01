@@ -383,7 +383,7 @@ Tutéž věc říkají §8 a §9 z téhož dne i závěr labu jádra z 12-23; po
 Slepý soudce je srovnal se sférami z §11, které jsem skládal ze všech podkladů: stavěl by z malé sady. Její tři sféry se ptají každá na něco jiného a cena je pojmenovaná; z mých tří dvě splývají a jedna není volba.
 *Hranice:* jedna runa, jeden pisatel, jeden soudce, tatáž rodina modelu; zkoušený je jen první list. Zkouška našla díru: `zdroje.js` u hesla runy hlásí „nic nechybí“, ale místo ownerova popisu dá jen odkaz.
 
-**Osekaná verze (🔶, V-210).** Začátek = ownerův popis runy. Konec = schválené texty runy v jejím hesle, EN a IS. Mezi tím tři listy, owner schvaluje jen je:
+**Osekaná verze (✅ H382, pracuje se podle ní: `docs/postup-v4.md`).** Začátek = ownerův popis runy. Konec = schválené texty runy v jejím hesle, EN a IS. Mezi tím tři listy, owner schvaluje jen je:
 | list | obsah |
 |---|---|
 | 1 | význam, tři sféry, napětí |
@@ -397,7 +397,7 @@ Slepý soudce je srovnal se sférami z §11, které jsem skládal ze všech podk
 
 **Slabá místa.** Zrcadlo neprošlo v §8 ani jednou ze šesti a osekání to nespraví. Slepý čtenář pustí i text, ve kterém owner nic nevidí. Co se změní u třetí runy, může znamenat opravu první. Islandština nezkoušená.
 
-**List 1 Hagalazu, v3** (owner ho dostává s V-211). Label: rune entry · Hagalaz · core and spheres · v3 (tunes v2) · V4 · proposal · package c1ad41a9b7
+**List 1 Hagalazu, v3** (✅ H382; platné znění vlastní heslo `docs/runy/hagalaz.md`). Label: rune entry · Hagalaz · core and spheres · v3 (tunes v2) · V4 · proposal · package c1ad41a9b7
 | part | text | origin |
 |---|---|---|
 | core | *Something nobody called for and nobody can steer breaks what was relied on, and going on exactly as before is no longer possible.* | „nepřišlo na zavolání“ · „síla, kterou člověk nemůže řídit“ · „přestane fungovat“ · „už není možné pokračovat přesně tak jako předtím“ |

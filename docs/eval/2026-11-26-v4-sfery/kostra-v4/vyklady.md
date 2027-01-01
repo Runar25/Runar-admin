@@ -3,7 +3,7 @@
 **State:** MOVING → [spreads lab](../../2026-12-06-vyklady-myslenka/README.md) (sections 49–50: all spread texts are stopped until the single reading is done, H6, H26).
 **What it is:** a reading of several runes in places (Norns, Cross, Horseshoe, Yggdrasil and new kinds). V4 comes to them once the single reading is done (H6, H26).
 **Who has it:** in production by `SPREAD_COSTS` and the tier (`RUNAR_PRICING.md`); in V4 the same split of layers holds as for the single reading (H126, H183).
-**Needed to write — spread:** centre of a spread · weight of the runes · no image in a spread · how a spread is told · who the sentence is about · parts act on each other — while any of them is not approved, no spread is written. 🔶
+**Needed to write — spread:** centre of a spread · weight of the runes · no image in a spread · how a spread is told · who the sentence is about · parts act on each other — a row here that is not approved reaches the writer as a working definition, and the owner judges the text, not the row (H382). 🔶
 
 ## Valid in V4
 | what | rule and why | state |

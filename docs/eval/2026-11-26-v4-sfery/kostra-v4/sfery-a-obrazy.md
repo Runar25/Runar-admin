@@ -1,6 +1,6 @@
 # V4 card: forces, spheres and images (the content of a rune)
 
-**State:** STABLE — the system holds, the forces of a rune stand under its core (H56, H57); Kenaz has 3 spheres, the spheres of the other runes wait for the owner (37). How an image is made: [`../system-obrazu.md`](../system-obrazu.md).
+**State:** STABLE — the system holds, the forces of a rune stand under its core (H56, H57); Kenaz and Hagalaz (H382) have 3 spheres, the spheres of the other runes wait for the owner (37). How an image is made: [`../system-obrazu.md`](../system-obrazu.md).
 **What it is:** what a reading stands on: the **forces** of a rune, its **spheres** and its **images**.
 **Where it is used:** the choice of sphere and sentence 1 ([single.md](single.md)); the sphere ties the whole circle together (rune of the day, ✦, Mirror, Lantern).
 **Needed to write — image:** image

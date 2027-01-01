@@ -4,6 +4,14 @@
 **Cíl:** schválené texty pro 25 run, anglicky a islandsky. Kenaz je vzor, další runy se dělají stejně (H208, H375).
 **Proč tenhle list je (H379):** pořadí nikde nestálo celé a plán pro pět run začal obrazy, ačkoli runy neměly schválené sféry.
 
+## Tři listy: owner schvaluje jen je (H382)
+| list | kroky | kam po schválení |
+|---|---|---|
+| 1 | 1 až 3: význam, tři sféry, napětí | heslo runy, oddíly 2, 3 a 5 |
+| 2 | 4: obrazy a co je pod nimi | heslo runy, oddíl 7 a 7.1 |
+| 3 | 5 až 8 a runa dne: čtení, ✦, Zrcadlo, Lucerny | heslo runy, oddíl 14; potom islandsky (krok 9) |
+Uvnitř listu se kroky píšou za sebou bez čekání; další list čeká na schválený předchozí.
+
 ## Pořadí: každý krok vzniká z předchozího
 | # | krok | vzniká z | jediné místo pravidel | dál pustí |
 |---|---|---|---|---|
@@ -22,9 +30,11 @@ Vedle toho: **runa dne** jde z významu runy, na sféry čekat nemusí (`docs/ev
 Pro každý text navíc platí `kostra/runar.md` a `kostra/pravidla-textu.json`. Kde která runa je: `docs/kostra/stav-run.md` (skládá stroj).
 
 ## Pravidla
-1. **Krok nezačne, dokud owner neschválil ten před ním.** Ani „jen na zkoušku“. Jen kroky 1 až 3 jedné runy se ukazují společně na jednom listu. Schválené stojí v hesle `docs/runy/<runa>.md`; runa bez hesla je na kroku 1.
+1. **List nezačne, dokud owner neschválil ten před ním.** Ani „jen na zkoušku“. Schválené stojí v hesle `docs/runy/<runa>.md`; runa bez hesla je na listu 1.
 2. **Napřed se podívat, co už je:** heslo runy a její záznam pokusů `docs/runy/<runa>.zkouseno.md`. Schválený text se ukáže, nepíše se znovu.
-3. **Před psaním** `node scripts/utils/zdroje.js "<druh>" V4 --rune <Runa>`. Řekne-li MISSING, nepíše se. Stopkou je i neschválená definice vrstvy: dnes Zrcadlo (V-197), Lucerna 2 (V-198) a runa dne (V-194).
+3. **Před psaním** `node scripts/utils/zdroje.js "<druh>" V4 --rune <Runa>`. Řekne-li MISSING, nepíše se. Definice vrstvy, kterou owner neschválil, nezastaví: balíček ji dá jako *working definition* a owner soudí text, ne definici (H382).
 4. **Z ničeho jiného se nebere.** Laby, archiv, rozhovory s Gemini, texty dnešní appky ani semínka runy dne nejsou zdroj, ani když na ně některý postup odkazuje. Co je v nich dobré, jde ownerovi jako návrh do kroku, kam patří. Text Kolekce místo chybějícího hesla (H179) se pro sféry a texty V4 nepoužije.
 5. **Návrh ownerovi začíná řádkem:** krok · runa a sféra · z čeho vznikl · co v něm chybí. Pak štítek podle `kostra/KOSTRA.md` „Label of a draft“; text jen anglicky.
 6. **Chybí-li něco, je to krok zpátky,** ne výjimka.
+7. **Dokud nejsou hotové Hagalaz, Gebo a Jera, nepřibývá pravidlo, karta, kontrola ani lab** (H382). Chyba jde do záznamu pokusů té runy; pravidlo se mění, až když se táž chyba objeví u všech tří. Platný řádek karty bez ownerova „ano“ nepustí `scripts/verify_kostra_v4.js`.
+8. **Neprojde-li list ani ve třetí verzi,** je chyba v cestě: zastavit a říct to ownerovi.

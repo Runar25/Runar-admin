@@ -3,7 +3,7 @@
 **State:** STABLE — the direction and the form hold; nothing is in the app.
 **What it is:** after the reading the stones fall into the water (H337) and the person sees **one general human situation** (H122), its own for every reading and drawn from it (H257): the deeper thought of the reading (H210). 🔶
 **Before it:** single reading ([single.md](single.md)) · **after it:** Lantern 1 and 2 ([lucerna.md](lucerna.md)) · **who has it:** from Standard up, in place of ✦: it is the thought of the reading turned into a human situation ([Who gets what](../kostra-v4.md), H188).
-**Needed to write — mirror:** definition · never a small story — while it is not approved, no Mirror is written. 🔶
+**Needed to write — mirror:** definition · never a small story — a row here that is not approved reaches the writer as a working definition, and the owner judges the text, not the row (H382). 🔶
 
 ## Valid in V4
 | what | rule and why | state |

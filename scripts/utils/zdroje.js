@@ -55,6 +55,9 @@ function navrhSfer(runa, cteni) {
   catch (e) { return ''; }
 }
 
+// 2027-01-01: celý popis runy; do té doby dostal pisatel hesla jen odkaz „see the section of …“ a balíček přitom hlásil, že nic nechybí
+const popis = (text, runa) => { const o = text.replace(/\r/g, '').split(/\n(?=## )/).find((x) => x.split('\n')[0].trim() === '## ' + runa); return o ? o.split('\n').slice(1).join('\n').replace(/\n-{3,}\s*$/, '').trim() : ''; };
+
 // ---------- karta: jen platné ----------
 const NEZDROJ_ODDIL = /^#{2,3} (Gaps and open|Open and waiting|Waiting ideas|Sources|Not on this card)/;
 function karta(text) {
@@ -81,10 +84,13 @@ function bezPrazdnych(text) {
 // 2026-12-25 (Rúnar V4, owner V-42 „ano, platí, začni opravou té chyby“): balíček vyřadil neschválené řádky stavby čtení a přitom hlásil
 // „nothing missing“ — pisatel by psal bez stavby. Které řádky jsou bez výjimky potřeba, říká karta sama (jedno místo, §18):
 // „**Needed to write — <druh>:** řádek · řádek“. Karta V4 bez takové věty pro daný druh = díra také (fail-closed, žádná tichá zelená).
+// 2027-01-01 (owner H382 „ano, prejdi na osekanou verzi“): řádek, který v kartě JE, ale owner ho neschválil, už nezastaví. Zarážka držela 5 ze 6 druhů
+// textu i u hotového Kenazu a owner místo textů schvaloval znění pravidel (lab 2027-01-01-zkousky-definic §12). Kdyby jen zmizela, pisatel by psal bez
+// stavby (vada z 2026-12-25) — proto řádek dostane označený jako pracovní a owner soudí text. Chybí-li řádek v kartě úplně, je to díra dál.
 function stavba(druh, karty) {
-  if (!karty.length) return [];
+  if (!karty.length) return { chybi: [], pracovni: [] };
   const uvod = '**Needed to write — ' + druh + ':**';
-  const chybi = [];
+  const chybi = [], pracovni = [];
   let vet = 0;
   for (const k of karty) {
     const radek = k.text.split('\n').find((r) => r.startsWith(uvod));
@@ -92,11 +98,14 @@ function stavba(druh, karty) {
     vet++;
     const platne = new Set(karta(k.text).platne.split('\n').filter((r) => r.startsWith('|')).map((r) => r.split('|')[1].trim().replace(/\*\*/g, '')));
     for (const jm of radek.slice(uvod.length).split(' — ')[0].split('·').map((x) => x.trim()).filter(Boolean)) {
-      if (!platne.has(jm)) chybi.push('stavba textu: řádek „' + jm + '“ v ' + k.cesta + ' není schválený');
+      if (platne.has(jm)) continue;
+      const navrh = karta(k.text).navrhy.includes(jm) && k.text.split('\n').find((r) => r.startsWith('|') && bunka(r) === jm);
+      if (navrh) pracovni.push({ jm, cesta: k.cesta, radek: navrh.trim() });
+      else chybi.push('stavba textu: řádek „' + jm + '“ v ' + k.cesta + ' není');
     }
   }
   if (!vet) chybi.push('stavba textu: žádná karta neříká, bez kterých řádků se „' + druh + '“ nepíše (věta „' + uvod + ' …“ chybí v ' + karty.map((k) => k.cesta).join(', ') + ')');
-  return chybi;
+  return { chybi, pracovni };
 }
 
 // ---------- heslo runy ----------
@@ -267,7 +276,17 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
     casti.push('## ' + z + '\n' + bezPrazdnych(platne.replace(/^\*\*State:\*\*.*\r?\n?/m, '')));
     if (k.navrhy.length) neZdroj.push(z + ': ' + k.navrhy.join(' · '));
   }
-  chybi.push(...stavba(druh, kartyV4));
+  const st = stavba(druh, kartyV4);
+  chybi.push(...st.chybi);
+  if (st.pracovni.length) {
+    casti.push('## Working definitions — not approved; write by them, the owner judges the text, not the definition (H382)\n' + st.pracovni.map((x) => x.radek).join('\n'));
+    for (const x of st.pracovni) {   // týž řádek nesmí níž stát mezi „not a source“
+      const i = neZdroj.findIndex((r) => r.startsWith(x.cesta + ': '));
+      if (i < 0) continue;
+      const zb = neZdroj[i].slice(x.cesta.length + 2).split(' · ').filter((j) => j !== x.jm);
+      if (zb.length) neZdroj[i] = x.cesta + ': ' + zb.join(' · '); else neZdroj.splice(i, 1);
+    }
+  }
   for (const runa of runy) {
     const h = io.cti('docs/runy/' + runa.toLowerCase() + '.md');
     if (/^collection/.test(radek.vyznam) || !h) {
@@ -276,7 +295,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
       if (/spheres/.test(radek.vyznam)) chybi.push('sféry runy ' + runa + ': runa nemá heslo, tedy ani schválené sféry' + navrhSfer(runa, io.cti));
       if (/^collection/.test(radek.vyznam)) casti.push('## ' + runa + ' — Collection text (source for today\'s app)\n' + kol);
       else { interim.push(runa); casti.push('## ' + runa + ' — INTERIM: Collection text (the rune has no entry yet, H179; say so in the draft)\n' + kol); }
-      if (druh === 'rune entry') { const o = io.cti('RUNAR_POPISY_RUN.md'); if (o) casti.push('## ' + runa + ' — origin (RUNAR_POPISY_RUN.md, only for writing the entry; never quoted as approved)\n(see the section of ' + runa + ' in RUNAR_POPISY_RUN.md)'); }
+      if (druh === 'rune entry') { const o = io.cti('RUNAR_POPISY_RUN.md'); if (o) casti.push('## ' + runa + ' — origin (RUNAR_POPISY_RUN.md, only for writing the entry; never quoted as approved)\n' + popis(o, runa)); if (!o || !popis(o, runa)) chybi.push('popis runy ' + runa + ' v RUNAR_POPISY_RUN.md'); }
       continue;
     }
     const e = heslo(h);
@@ -490,8 +509,10 @@ function test() {
     const s1 = balicek('single', 'V4', ['Isa'], 'x', io({ [KARTA]: SOUB[KARTA].replace(':** s1', ':** s1 · s3') }), { cast: 'scene' });
     const s2 = balicek('single', 'V4', ['Isa'], 'x', io({ [KARTA]: SOUB[KARTA].replace(':** s1', ':** s9') }), { cast: 'scene' });
     const s3 = balicek('single', 'V4', ['Isa'], 'x', io({ [KARTA]: SOUB[KARTA].replace('**Needed to write — single:** s1', '') }), { cast: 'scene' });
-    chk('22. potřebný řádek je jen návrh → MISSING a BLOCKED na prvním řádku', s1.kod === 2 && /^⛔ MISSING/.test(s1.text) && /„s3“/.test(s1.text) && /· BLOCKED ·/.test(s1.text));
-    chk('23. potřebný řádek v kartě vůbec není → MISSING', s2.kod === 2 && /„s9“/.test(s2.text));
+    chk('22. potřebný řádek je jen návrh → pisatel ho dostane jako pracovní, nezastaví a nestojí mezi „not a source“ (H382)', s1.kod === 0 && /## Working definitions[^\n]*\n\| s3 \| twist/.test(s1.text) &&
+      !/## Not a source[\s\S]*single\.md: [^\n]*\bs3\b/.test(s1.text) && !/Working definitions/.test(b.text));
+    chk('23. potřebný řádek v kartě vůbec není → MISSING a BLOCKED na prvním řádku', s2.kod === 2 && /^⛔ MISSING/.test(s2.text) && /„s9“/.test(s2.text) && /· BLOCKED ·/.test(s2.text));
+    chk('34. popis runy jde do balíčku celý a jen té runy', popis('# X\n\n## Gebo\n\nGIFT one.\n\ntwo.\n\n---\n\n## Jera\nYEAR\n', 'Gebo') === 'GIFT one.\n\ntwo.' && popis('## Jera\nYEAR\n', 'Gebo') === '');
     chk('24. karta neříká, co je potřeba → MISSING, ne tichá zelená', s3.kod === 2 && /bez kterých řádků/.test(s3.text)); }
   { const bez = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': SOUB['docs/runy/isa.md'].replace('✅ H1', '🔶') }), { cast: 'scene' });
     chk('27. jedno čtení dostane jen obrazy se stavem ✅; bez nich MISSING', /Ice closes the well/.test(b.text) && !/BADIMAGE/.test(b.text) && bez.kod === 2 && /obraz runy Isa/.test(bez.text)); }

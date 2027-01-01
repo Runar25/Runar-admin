@@ -1,7 +1,7 @@
 # Record of tries: Hagalaz — everything thought and tried, from birth to the owner's verdict
 
 **This file alone owns:** the history of Hagalaz: every thought, image and text that came up anywhere, with what became of it.
-The rune has no entry yet; when its entry is founded, what is valid goes there and this record stays. This file is never a source for a text (why: the head of `docs/runy/kenaz.zkouseno.md`, H178, H182). A session that names the rune is shown this record by the hooks (DECISIONS 2026-12-20 (1)).
+What is valid stands in the entry `docs/runy/hagalaz.md`. This file is never a source for a text (why: the head of `docs/runy/kenaz.zkouseno.md`, H178, H182). A session that names the rune is shown this record by the hooks (DECISIONS 2026-12-20 (1)).
 *Changelog: 2026-12-20 founded with the tension seeds from the rune-of-the-day texts (CODE-tune).*
 
 ## Already thought and tried
@@ -23,5 +23,5 @@ A seed is a tension hidden in a rune-of-the-day sentence we already made (two fo
 ### First sheet of the rune (2027-01-01)
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
-| 5 | rune entry · Hagalaz · core and spheres · v2 (tunes v1) · V4 · proposal · package c1ad41a9b7 — The Uninvited Change · Not Like Before · Gone and Still Here | 2027-01-01 | 🔶 open, the owner has not seen it; v1 was preferred by a blind judge to the spheres of lab §11 | `docs/eval/2027-01-01-zkousky-definic/README.md` §12 |
-| 6 | rune entry · Hagalaz · core and spheres · v3 (tunes v2) · V4 · proposal · package c1ad41a9b7 — core in one sentence, “uninvited”, when each sphere happens, shadows without repeating | 2027-01-01 | 🔶 shown to the owner (V-211) | `docs/eval/2027-01-01-zkousky-definic/README.md` §12 |
+| 5 | rune entry · Hagalaz · core and spheres · v2 (tunes v1) · V4 · proposal · package c1ad41a9b7 — The Uninvited Change · Not Like Before · Gone and Still Here | 2027-01-01 | replaced by v3 (#6); v1 was preferred by a blind judge to the spheres of lab §11 | `docs/eval/2027-01-01-zkousky-definic/README.md` §12 |
+| 6 | rune entry · Hagalaz · core and spheres · v3 (tunes v2) · V4 · proposal · package c1ad41a9b7 — core in one sentence, “uninvited”, when each sphere happens, shadows without repeating | 2027-01-01 | ✅ H382, approved whole; stands in `docs/runy/hagalaz.md` sections 2, 3 and 5 | `docs/eval/2027-01-01-zkousky-definic/README.md` §12 |
