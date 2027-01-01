@@ -51,7 +51,7 @@
     "V-191": "the English of the row “Where Rúnar asks”",
     "V-192": "the English of the row “named and unnamed”",
     "V-193": "the English of the row “no offered answers”",
-    "V-196": "the definition of ✦", "V-197": "the definition of the Mirror", "V-198": "the definition of Lantern 2",
+    "V-196": "the definition of ✦", "V-197": "the definition of the Mirror", "V-198": "the definition of Lantern 2", "V-203": "the English wording of what Rúnar reads aloud",
     "V-199": "does a visitor without an account get ✦ under the reading",
     "V-201": "which row wins when two rules differ, and where an exception may stand", "V-202": "older rows that fell behind what the owner has decided since; corrected wordings are shown together"
   },
@@ -129,7 +129,7 @@
       "length": {"short": "one or two movements, up to 25 words", "quote": "one or two movements, up to 25 words", "from": "lantern#Lantern 1"}
     },
     {
-      "name": "Lantern 2", "writes": "lantern", "row": "Lantern 2", "waits": ["V-198"],
+      "name": "Lantern 2", "writes": "lantern", "row": "Lantern 2", "waits": ["V-198", "V-203"],
       "does": {"short": "mindfulness: a short pause of noticing", "quote": "Lantern 2 is mindfulness: a short pause of noticing, hidden in the sentence", "from": "rules#T27"},
       "speaks": {"short": "first notices plainly, then asks what is here now", "quote": "first a plain observation of how the tension of the sphere works on attention (no judging, no claim about the person), then one question for the road that leads only to noticing what is here now", "from": "rules#T27"},
       "you": {"short": "yes, only in its question", "quote": "\"You\" stands only in the scene of a reading (sentences 1 and 3) and in a Lantern question", "from": "single#who is addressed"},

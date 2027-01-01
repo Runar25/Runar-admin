@@ -5269,6 +5269,21 @@
      "nenalezeno"
     ]
    }
+  },
+  "H372": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v session Runar-web 2027-01-01 20:25, dohledaná nástrojem najdi_v_konverzacich.js i s otázkou W-75, na kterou odpovídá.",
+   "otazka": "Does Lantern 2 have a voice, and what does Rúnar read aloud?",
+   "vyklad": "Lantern 2 has no voice: it is silence. Rúnar reads aloud the reading, the Mirror and Lantern 1.",
+   "puvod": {
+    "otisk": "33c98bc4062c",
+    "kde": [
+     "2027-01-01 20:25 session ffc81eb4"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
