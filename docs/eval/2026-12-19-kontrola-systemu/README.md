@@ -472,7 +472,7 @@ to nehlídat při čtení, ale až na výstupu; výstup to nechytil. Druhá př�
 | tento, §15 | 1-3, 1-14 | hotovo (298548a, 7f6fec1) |
 | tento, §15 | 1-5 T06, 2-1 dvojí pravidla obrazu, 2-8 | otevřené, drobné: T06 a 2-8 CODE-tune (T-58), 2-1 CODE-v4 při práci na obrazech |
 | tento, §15 | 2-6 zkušební sada pro kontrolu obrazu | otevřené, CODE-v4, po V-177 |
-| `naprava.md` | krok 1, týden s méně textem | změřeno: přidaný text 15 800 → 3 400 znaků na ownerovu zprávu. Vracení zpráv 0, protože bylo vypnuté; vady se našly dál zhruba stejně často. Zhuštění přibylo (24 → 51 na 100 zpráv) |
+| `naprava.md` | krok 1, týden s méně textem | změřeno: přidaný text 15 800 → 3 400 znaků na ownerovu zprávu. Vracení zpráv 0, protože bylo vypnuté; vady se našly dál zhruba stejně často. Zhuštění přibylo (24 → 51 na 100 zpráv), příčina v oddílu 19 |
 | `naprava.md` | krok 2, šest vět | u ownera (T-60) |
 | `naprava.md` | krok 3, nová konverzace napíše jedno čtení | otevřené, až platí rozklad pod obrazem (V-171, V-176) |
 | `2026-12-24-inventura-v4` | 20 rozporů, 35 řádků bez jeho slov | uzavřeno, každý rozpor má výsledek v tom labu |
@@ -496,3 +496,18 @@ hodí se ranní text, který runu vysvětlí a poradí?…). **Správně 12 z 12
 **Našel a je to skutečná díra v kartách:** řádek `who is addressed` říká, že „you“ stojí *jen* ve větách 1 a 3 a v otázce Lucerny, kdežto návrh pro výklady ho s vybranou oblastí
 dovoluje (přidáno k V-182) · žádný řádek neurčuje délku vět 2–4.
 **Hranice:** jeden čtenář, jedna rodina modelu, otázky jsem psal já. Zkouška říká, že stránka jde správně přečíst, ne že session podle ní bude psát dobře.
+
+## 19. Proč paměť přetéká častěji, i když hooky přidávají méně (2027-01-01, otázka Gemini)
+Změřeno z přepisů všech sessions: 18.–24. 12. proti 25. 12.–1. 1. (177 a 249 ownerových zpráv), znaky na jednu jeho zprávu.
+
+| co plní okno | před | po |
+|---|---|---|
+| výpisy příkazů | 46 100 (42 %) | 104 000 (56 %) |
+| moje příkazy a skripty | 22 600 | 36 800 |
+| text z hooků | 17 400 (15 %) | 3 600 (1 %) |
+| čtení celých souborů nástrojem Read | 5 400 (4 %) | 12 300 (6 %) |
+| kroků na jednu ownerovu zprávu | 32 | 46 |
+
+Gemini hádala delší čtení celých souborů nebo víc podagentů. Celé soubory jsou jen 6 %. Hlavní příčina jsou výpisy příkazů, kterých je na zprávu víc než dvakrát tolik, a delší práce na
+jednu zprávu. Polovina zhuštění (71 ze 136) je z jedné session. **Co z toho:** zarážka proti uříznutému čtení paměť nezhorší, když se čte stránka vrstev (11 kB) místo všech karet (92 kB).
+Pomůže, když příkazy vypíšou jen výsledek a dlouhý výpis jde do souboru. **Hranice:** znaky, ne tokeny; obrázky se nepočítají.

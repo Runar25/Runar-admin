@@ -36,10 +36,10 @@ function radek(odkud, soubory, ctiF) {
     return r.length === 1 ? { soubor, text: r[0].rule + ' ' + r[0].understanding, platny: true } : { chyba: jmeno + ' v ' + soubor + ' není' };
   }
   const ls = t.split('\n');
-  const shoda = ls.map((l, k) => [l, k]).filter(([l]) => (l.startsWith('|') ? l.split('|')[1].trim().replace(/\*\*/g, '') === jmeno : l.startsWith('- **' + jmeno + '**')));
+  const shoda = ls.map((l, k) => [l, k]).filter(([l]) => (l.startsWith('|') ? l.split('|')[1].trim().replace(/\*\*/g, '') === jmeno : l.startsWith('- **' + jmeno + '**') || (/^\d+\. /.test(l) && l.includes('**' + jmeno + ':**'))));
   if (shoda.length !== 1) return { chyba: 'řádek „' + jmeno + '“ je v ' + soubor + ' ' + shoda.length + '× (má být jednou)' };
   let [text, k] = shoda[0];
-  if (text.startsWith('- ')) while (/^ {2}\S/.test(ls[k + 1] || '')) text += ' ' + ls[++k].trim();
+  if (!text.startsWith('|')) while (/^ {2}\S/.test(ls[k + 1] || '')) text += ' ' + ls[++k].trim();
   return { soubor, text, platny: !/🔶/.test(text) && !(/❓/.test(text) && !/✅|🔒|➜/.test(text)) };
 }
 
@@ -64,14 +64,23 @@ function slozit(data, ctiF, stav) {
   }
   if (!(data.layers || []).length) v.push(ZDROJ + ': žádná vrstva');
   // co platí ve všech vrstvách — čistý čtenář stránky (2027-01-01) nepoznal, jestli smí vrstva radit a kde smí stát jméno runy
-  const vsude = [];
-  for (const b of data.everywhere || []) {
-    const r = radek(b.from, data.files, ctiF);
-    if (r.chyba) v.push(ZDROJ + ': everywhere — ' + r.chyba);
-    else if (!holy(r.text).includes(holy(b.quote))) v.push(ZDROJ + ': everywhere — citace „' + b.quote.slice(0, 60) + '…“ v řádku ' + b.from + ' nestojí');
-    else vsude.push('- ' + (r.platny ? '✅' : '🔶') + ' ' + b.short + ' — “' + b.quote + '” (`' + r.soubor.split('/').pop() + '`, ' + b.from.split('#')[1] + ')');
-  }
-  if (!vsude.length) v.push(ZDROJ + ': chybí „everywhere“ (co platí ve všech vrstvách)');
+  // 2027-01-01 Gemini: pravidla jen pro čtení stála mezi společnými a zamčená společná chyběla → dva seznamy
+  const seznam = (klic) => {
+    const s = [];
+    for (const b of data[klic] || []) {
+      const r = radek(b.from, data.files, ctiF);
+      if (r.chyba) v.push(ZDROJ + ': ' + klic + ' — ' + r.chyba);
+      else if (!holy(r.text).includes(holy(b.quote))) v.push(ZDROJ + ': ' + klic + ' — citace „' + b.quote.slice(0, 60) + '…“ v řádku ' + b.from + ' nestojí');
+      else s.push('- ' + (r.platny ? '✅' : '🔶') + ' ' + b.short + ' — “' + b.quote + '” (`' + r.soubor.split('/').pop() + '`, ' + b.from.split('#')[1] + ')');
+    }
+    if (!s.length) v.push(ZDROJ + ': chybí „' + klic + '“');
+    return s.join('\n');
+  };
+  const vsude = seznam('everywhere'), cteni = seznam('reading');
+  // číslo otázky bez vysvětlení nikomu nic neřekne: každá čekající otázka má na stránce jednu větu, a žádná věta nezbývá po zodpovězené
+  const ceka = [...new Set((data.layers || []).flatMap((l) => l.waits || []))].sort((x, y) => x.slice(2) - y.slice(2)), q = data.questions || {};
+  for (const x of ceka) if (!q[x]) v.push(ZDROJ + ': questions — ' + x + ' nemá vysvětlení');
+  for (const x of Object.keys(q)) if (!ceka.includes(x)) v.push(ZDROJ + ': questions — na ' + x + ' už žádná vrstva nečeká');
   const text = '# All layers of V4 on one page\n\n' +
     '**Generated** from `' + ZDROJ + '` by `scripts/utils/vrstvy_v4.js`; do not edit by hand. **Read this page whole before proposing anything about a layer.**\n' +
     'It holds no rule of its own: each cell is a short word for a sentence that stands in the row named below it.\n' +
@@ -79,7 +88,7 @@ function slozit(data, ctiF, stav) {
     '*Waits for* = a question the owner has not answered yet; after his answer the cells of that layer may still change, also a ✅ one. H and T numbers say where a row comes from.\n' +
     'Who gets which layer: the definition *Who gets what* in `' + data.files.map + '`.\n\n' +
     '<!-- definice:layers — generated; uz_vime.js prints it first -->\n| layer | ' + SLOUPCE.map((s) => data.columns[s]).join(' | ') + ' | waits for |\n|' + '---|'.repeat(SLOUPCE.length + 2) + '\n' + out.radky.join('\n') +
-    '\n\nIn every layer:\n' + vsude.join('\n') + '\n<!-- /definice -->\n\n## Where each cell comes from, word for word\n' + out.citace.join('\n\n') + '\n';
+    '\n\nIn every layer:\n' + vsude + '\n\nOnly in a reading:\n' + cteni + '\n\nWhat the questions are: ' + ceka.map((x) => '**' + x + '** ' + q[x]).join(' · ') + '.\n<!-- /definice -->\n\n## Where each cell comes from, word for word\n' + out.citace.join('\n\n') + '\n';
   return { v, text };
 }
 
@@ -108,6 +117,8 @@ function test() {
   utok('ručně upravená stránka', { [STRANKA]: S[STRANKA].replace('mindfulness', 'next step') }, /neodpovídá zdroji/);
   utok('prázdná mapa', J((d) => { d.layers = []; }), /žádná vrstva/);
   utok('pravidlo pro všechny vrstvy, které nikde nestojí', J((d) => { d.everywhere[0].quote = 'the person should act today'; }), /everywhere/);
+  utok('otázka bez vysvětlení', J((d) => { delete d.questions['V-49']; }), /V-49 nemá/);
+  utok('vysvětlení zodpovězené otázky', J((d) => { d.questions['V-1'] = 'x'; }), /V-1 už žádná/);
   utok('mapa chybí', { [ZDROJ]: null }, /chybí/);
   { const d = JSON.parse(S[ZDROJ]), karta = d.files.lantern, t = cti(karta);
     utok('karta se změnila, mapa ne', { [karta]: t.replace('up to 25 words', 'up to 40 words') }, /nestojí/); }

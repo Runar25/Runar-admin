@@ -325,7 +325,7 @@
    "life rune"
   ],
   "nesmi": [
-   "(Lantern 2|Lucern\\p{L}* 2)[^\\n]{0,60}(asks|ptá)[^\\n]{0,40}(next step|další krok)"
+   "(?<!jestli se )(?<!Does )(Lantern 2|Lucern\\p{L}* 2)[^\\n]{0,60}(asks|ptá)[^\\n]{0,40}(next step|další krok)"
   ],
   "proc": "owner 2027-01-01 (H364–H366): u pravidla „kde se Rúnar ptá“ session napsala, že Lucerna 2 se ptá na další krok, a Lucernu 1 vynechala; karta i T27 říkaly správně, že je to všímavost. Totéž se stalo 2026-12-11. Generuje scripts/utils/vrstvy_v4.js."
  }

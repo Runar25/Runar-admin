@@ -5191,6 +5191,34 @@
      "nenalezeno"
     ]
    }
+  },
+  "H367": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session 2027-01-01; rozbor Gemini kB3dKX9U7YrC přečtený celý.",
+   "vyklad": "The definition of the rune of the day is valid as shown; beside it stands the rule that a rune has a question with its own word and one without.",
+   "puvod": {
+    "otisk": "f2250b760f19",
+    "kde": [
+     "2027-01-01 17:29 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H368": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session 2027-01-01; rozbor Gemini kB3dKX9U7YrC přečtený celý.",
+   "vyklad": "Rúnar asks in three places. Lantern 2 has two movements, noticing first and then the question. Questions from the Collection are rewritten for the rune of the day, not copied.",
+   "puvod": {
+    "otisk": "37c9fb209760",
+    "kde": [
+     "2027-01-01 17:29 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
