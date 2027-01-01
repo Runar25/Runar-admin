@@ -29,13 +29,11 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-Náhled `docs/nahledy/2027-01-01-runa-dne-a-nota/`:
-- **W-62** (2027-01-01) Oba návody do lišty místo panelu z boku? (`stranka5.py`, část 2)
-- **W-65** (2027-01-01) Kameny výkladu u jmen run nechat na V4 a dnešní výklad neměnit? (`stranka8.py`)
+- žádná
 
 ## Zodpovězeno
+- (2027-01-01) W-65, W-62 „ano, kameny počkají na V4, návody přesuň do lišty“ → kameny u jmen: README náhledů 2027-01-01; návody předané CODE-tune.
 - (2027-01-01) W-63 stavba A (hlas nad textem), bez názvu výkladu ve čtení a bez čar u jmen run. W-64: ne souvislý text, ale jméno s místem a kámen vlevo od něj.
 - (2027-01-01) W-59 světlo zmizí z runy, text se vypisuje ze zlaté do bílé, bez čáry → CODE-tune · W-60 kameny dojdou na svá místa a zmizí, pak v liště.
 - (2027-01-01) W-57, W-58 „ano, udělej čekání všude jako v náhledu“ + losování u runy dne jako u čtení → předáno CODE-tune.
 - (2027-01-01) W-52 „nota ať všude dýchá a jeste ji svetlo obteka, v klidu stojí“ → předáno CODE-tune; nadpis v čáře jako měsíc v deníku všude.
-- (2027-01-01) W-53 až W-56 „navrhy nechame na code v4“ → texty runy dne, kdo co uvidí a otázky run vede CODE-v4.

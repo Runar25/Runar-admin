@@ -109,6 +109,12 @@ Owner k W-64: *„Jména run s místem / Jméno a hned vedle něj místo, bez č
 Hranice: dnešní text je psaný jako jeden plynulý celek, jména ho rozdělí na části po jedné až dvou větách. Owner k tomu: *„to je nejvetsi otazka na kterou ted nemam odpoved. bud to mame zapsane tady pro v4 nebo se to bude vymyslet.“*
 Zapsané to je: tvar „jméno runy, pod ním výklad, další jméno a pokračování“ řekl owner 2026-12-23 (H237, `vyklady.md` řádky „name of the rune“ a „parts act on each other“, obojí návrh; lab výkladů oddíl 44). Chybí schválený způsob psaní; texty výkladů stojí, dokud není hotové čtení jedné runy (H6, H26). Doporučení: podobu nechat na V4. Zlatý přechod slov dělat jen barvou, bez průhlednosti (CODE-tune změřil u Yggdrasilu pokles snímků).
 
+## Rozhodnuto (W-62, W-65)
+Owner: *„ano, kameny počkají na V4, návody přesuň do lišty“*
+- **Kameny u jmen run** (`stranka8.py`): podoba pro výklady V4; dnešní výklad zůstává, tvar nahoře i za hlasu. Tím padá i lišta SHOW THE RUNES pro dnešní appku (W-61, W-64).
+- **Návody v liště** (`stranka6.py`, část 2): do dnešní appky. Oba názvy v jednom řádku pod názvem obrazovky, každý přesně půl šířky, výška 44 px, text na střed a smí se zalomit na dva řádky (15 px na řádek, `text-wrap:balance`).
+  Změřeno při 10,5 px: EN i IS se vejdou na 360 px, IS i na 320 px, nejvýš dva řádky. Oprava řádku „Hranice“ u W-62: užší rozpal ani menší písmo není potřeba.
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|
