@@ -220,3 +220,15 @@
 - **Hranice:** ve skutečné čtečce v telefonu nezkoušeno. Rozbor jména zkoušku nemá.
 - **Nosič:** `scripts/verify_cekani.js` (L), 3 útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `kostra/rozhrani-v2.md`.
+
+## 2027-01-01 (14) — Nahrávání končí první chybou a výsledek bere ze serveru; pády se procházejí každý týden
+
+- **Rozhodl:** owner 2027-01-01 (pokyn): *„projdi ty ukoly ktere ti spadly, nedokoncili se nebo meli jiny problem“*.
+- **Nález:** od 2026-12-30 skončilo 17 úloh CODE-tune jako „failed“. Pět jich nahrálo (pre-push pošle commit sám a původní push vrátí chybu),
+  sedm zastavila zkouška, o které se vědělo až po doběhnutí všech (34 minut až 3 hodiny), tři zastavil smoke, jedna měla chybný příkaz,
+  jedna vypršela. Nic se neztratilo a žádná nezůstala nedodělaná.
+- **Co:** `scripts/utils/nahraj.py` (rychlé kontroly → útoky, změněné kontroly první → push) skončí první chybou a běží z kopie commitu, takže
+  mezitím jde pracovat. `scripts/utils/pady.py` vypíše, co v konverzacích spadlo; krok 3 týdenního úklidu.
+- **Hranice:** smoke v pre-push zůstává celý a rozhoduje. Rozběhnuté útoky po chybě doběhnou. Proč úloha spadla, pady.py neříká.
+- **Nosič:** smoke ㊆ (`verify_rychle_kontroly.py` pouští samotest), dva útoky v `scripts/protipriklady.py`.
+- Affected doc(s): `RUNAR_UDRZBA.md`, `docs/pravidla.md`, `memory/push-jednou-na-ukol.md`

@@ -79,6 +79,9 @@ PRIPADY = [
  # ㊆ rychlé kontroly při commitu (CODE-tune 2026-10-14): vada na staged souboru commit nezastaví · cizí vada commit zastaví
  ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/rychle_kontroly.py', 'replace', '            (blok if je_staged(c, st) else cizi).append((k, l.strip()))', '            cizi.append((k, l.strip()))'),
  ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/rychle_kontroly.py', 'replace', '            (blok if je_staged(c, st) else cizi).append((k, l.strip()))', '            blok.append((k, l.strip()))'),
+ # ㊆ nahrávání na server (CODE-tune 2027-01-01): výsledek podle návratového kódu místo podle serveru · po první chybě jede dál
+ ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/nahraj.py', 'replace', '    je = na_serveru(koren, cil)\n    if je: return True', '    je = r.returncode == 0\n    if je: return True'),
+ ('chyti', 'verify_rychle_kontroly.py', 'scripts/utils/nahraj.py', 'replace', '            stop.set()', '            pass'),
  # ㊄ pravidlo 6 kontroly zpráv (CODE-tune 2026-10-14): schovaná otázka projde, když je podmínka vypnutá
  ('chyti', 'verify_hooky_claude.py', 'hooks/claude/runar-zprava-check.py', 'replace', '        ceka = CEKA.search(bod)', '        ceka = None'),
  # ㊄ pravidlo 7 kontroly zpráv (CODE-read 2026-11-28): ověřitelné „neověřeno“ projde, když kontrola přestane poznat data

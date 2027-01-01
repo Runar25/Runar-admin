@@ -26,7 +26,9 @@ celá údržba, je v ní obsažený (`--hotovo` zapíše obojí).
 1. `python -X utf8 scripts/utils/udrzba.py --uklid` — která pravidla se od minula změnila, a rychlé kontroly.
 2. U změněných souborů: neříká totéž už jiné místo (§20)? Neodporuje si to s jiným pravidlem? Neplatí to už jen napůl? Dvojici slouč,
    starou věc vyřaď; soubor jiné lane předej jejímu vlastníkovi. Změna významu pravidla = otázka ownerovi, ne úklid.
-3. `python -X utf8 scripts/utils/udrzba.py --uklid-hotovo "<shrnutí>"`; ownerovi nanejvýš tři věty: co zmizelo a co si odporovalo.
+3. `python -X utf8 scripts/utils/pady.py` a `python -X utf8 scripts/utils/nahraj.py --historie` — co ve všech konverzacích spadlo nebo se
+   nedokončilo (owner 2027-01-01). Nedokončené dodělej; co spadlo podruhé ze stejné příčiny, oprav v nástroji nebo hooku.
+4. `python -X utf8 scripts/utils/udrzba.py --uklid-hotovo "<shrnutí>"`; ownerovi nanejvýš tři věty: co zmizelo a co si odporovalo.
 
 ## Zásady
 1. **Napřed co se změnilo od minula** (`git log` od posledního záznamu údržby) — tam je vada nejpravděpodobnější.
