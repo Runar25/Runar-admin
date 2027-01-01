@@ -80,6 +80,21 @@ Owner k předchozímu náhledu: *„v how a reading works a before we begin nema
 
 Hranice: hlas v návodu je v tomhle náhledu jen nakreslený. Jméno runy v čáře potřebuje text rozdělený po runách (V4).
 
+## Výklad: jména run s místem, nebo souvislý text (W-64, `stranka7.py` → [`../2027-01-01-vyklad-jmena-nebo-souvisly.html`](../2027-01-01-vyklad-jmena-nebo-souvisly.html))
+Owner k W-63: *„A. tohle uz muzeme dat do apky ne? je to vlastne stejne jako pro v2 nebo ne? / nmavrh B neni spatny, jen si nejsem jisty je jde jednoznacne poznat ze ma cteni hlas. / A. mozna jmena run a hned vedle jeji pozici? / mozna show the runes of compass? bez compass ve cteni / zadne jmena run myslim nejsou mezi carami. nevim jestli je to dobry smer. ale otazka je jak bude cely sread presne udealny. zatim jsme ho moc neresili. takze sam nevim.“*
+
+**Oprava:** výš u W-61 a W-63 stojí, že dnešní výklad je jeden text bez částí. Není to pravda: model vrací část ke každé runě (pole `rune`/`text`, `_parseSegments` v `v2/runar-character.js`, na obrazovce `.rseg`). Pokyn ale zároveň chce, aby se části četly jako jeden plynulý celek, a proto je appka spojuje.
+
+| co | jak | stav |
+|---|---|---|
+| A, hlas nad textem | platí pro jednu runu i výklad | ✅ W-63 |
+| název výkladu ve čtení | není, stojí v liště: COMPASS · SHOW THE RUNES (tečka místo „of“, ať se islandsky nemusí skloňovat čtyři jména) | ✅ že není ve čtení · 🔶 znění |
+| vlevo: jména run | jméno a hned vedle něj místo, bez čar; kameny dojdou ke svým částem; ťuknutí na jméno otevře význam | 🔶 až s výkladem V4 (H237) |
+| vpravo: souvislý text | text jako dnes, kameny odejdou do lišty; ťuknutí na kámen v panelu ukáže význam a jeho část textu zezlátne, po zavření panelu svítí ještě 5 s | 🔶 W-64, doporučeno pro dnešní appku |
+
+Proč vpravo pro dnešek: text je psaný jako jeden obraz a jména nad ním by ho rozsekala; výklad, který zní jako čtení každé runy zvlášť, je vada, kvůli které stojí práce na Compassu (H144, karta `vyklady.md`).
+Text v náhledu: skutečné čtení z promptu v4.9 (`docs/eval/2026-08-23-spready-v49/kriz-en.jsonl`), na části rozdělené tady po větách.
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|

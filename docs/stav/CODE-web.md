@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-63
+**Poslední číslo otázky:** W-64
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -30,11 +30,11 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 Náhled `docs/nahledy/2027-01-01-runa-dne-a-nota/`:
-- **W-61** (2027-01-01) Kameny výkladu po proměně schované v liště (SHOW THE RUNES), i když Rúnar mluví? (`stranka5.py`, část 1)
 - **W-62** (2027-01-01) Oba návody do lišty místo panelu z boku? (`stranka5.py`, část 2)
-- **W-63** (2027-01-01) Stejná stavba čtení i výkladu: A nadpis, hlas, text, nebo B hlas v liště? (`stranka6.py`)
+- **W-64** (2027-01-01) Dnešní výklad do appky jako souvislý text s kameny v liště, i za hlasu (pojme W-61)? (`stranka7.py` vpravo)
 
 ## Zodpovězeno
+- (2027-01-01) W-63 stavba A (hlas nad textem), bez názvu výkladu ve čtení a bez čar u jmen run; jak bude výklad stavěný, owner zatím neví.
 - (2027-01-01) W-59 světlo zmizí z runy, text se vypisuje ze zlaté do bílé, bez čáry → CODE-tune · W-60 kameny dojdou na svá místa a zmizí, pak v liště.
 - (2027-01-01) W-57, W-58 „ano, udělej čekání všude jako v náhledu“ + losování u runy dne jako u čtení → předáno CODE-tune.
 - (2027-01-01) W-52 „nota ať všude dýchá a jeste ji svetlo obteka, v klidu stojí“ → předáno CODE-tune; nadpis v čáře jako měsíc v deníku všude.
