@@ -153,21 +153,23 @@ Dnešní okno WHERE TO START má na telefonu 375 × 740 výšku 498 px (změřen
 |---|---|---|
 | první okno | dvě volby, YES, SHOW ME HOW a I KNOW MY WAY, bez rámečku a plného tlačítka; dole velikost textu | ✅ owner „tohle je vyborne. urcite novy navrh“ · 🔶 znění |
 | pomoc | žádný zvláštní návod: člověk si vytáhne první runu dne a u tří kroků má dole jednu větu. Navazuje na ownerovo „Denni runa ma byt onboarding pro cele cteni jedne runy“ (2026-12-10) | 🔶 W-69 |
-| z runy dne | vždy čtení té jedné runy, nic se nevybírá | 🔶 W-70 |
-| mimo runu dne | řádek SINGLE RUNE · FOR ME ⌄ nad kameny, panel CHOOSE YOUR READING s tvarem, jednou větou a cenou (varianta A) | 🔶 W-70, doporučeno |
-| co je nastavené | na začátku SINGLE RUNE, potom to, co člověk dělá nejčastěji; FOR SOMEONE platí jen pro jedno čtení, protože se neukládá do deníku (`setup_someone_note`) | 🔶 W-70 |
+| z runy dne | vždy čtení té jedné runy, nic se nevybírá | ✅ W-70 |
+| mimo runu dne | řádek SINGLE RUNE · FOR ME ⌄ nad kameny, panel CHOOSE YOUR READING s tvarem, jednou větou a cenou (varianta A) | ✅ W-70 |
+| co je nastavené | na začátku SINGLE RUNE, potom to, co člověk dělá nejčastěji; FOR SOMEONE platí jen pro jedno čtení, protože se neukládá do deníku (`setup_someone_note`) | ✅ W-70 |
 | výběr pokaždé (varianta B) | o krok víc u každého čtení | 🔶 nedoporučeno |
 
 Jednoslovné volby co a pro koho ze dřívějšího návrhu V4 (`2026-12-28-prostredi-v4.html`) jsou tu spojené do jednoho panelu. Věty u výkladů vycházejí ze záměru v `RUNAR_SPREADY.md` (What the user should feel at the end), znění je ukázka. U výkladů V4 stojí před kameny ještě volba oblasti života (H227), náhled ji nekreslí.
+
+Owner 2027-01-01 k W-70 a W-71: *„ano, průchod výkladem i předem nastavený výběr sedí“*. Znění vět tím schválené není.
 
 ## Nápověda ke každému výkladu (W-71, `stranka11.py` → [`../2027-01-01-napoveda-vyklady.html`](../2027-01-01-napoveda-vyklady.html))
 Owner k náhledu 10: *„tohle je vyborne. urcite novy navrh. takze vysvetli denni runu a hned za nim single cteni. pokud uzivatel pozdeji rozklikne poprve jakykoliv sread mela by se mu objevit take napoveda jestli vi jak na to nebo si chce nechat nejaky spread vysvetlit. … how a reading works by vlastne melo mit tuhle nabidku asi ze? asi by se mi libilo udelat quiide ktery dokazal projit kazdy sread a popsat jednotlive kroky, u kazde runy ve spreadu co popisuje a proc. tak aby to pochcopil fakt kazdy. … a je to stejne jako pro vyber vykladu takze clovek bude mit presnou verzi napovedy ajko je samotna apka. sready se mozna budou v budoucnu taky rosirovat.“*
 
 | věc | návrh | stav |
 |---|---|---|
-| podoba | HOW IT WORKS je stejný seznam jako CHOOSE YOUR READING: runa dne, jedna runa a čtyři výklady; místo ceny šipka. BEFORE WE BEGIN dole pod seznamem | ✅ směr · 🔶 W-71 vzhled |
-| průchod | k čemu výklad je → místo po místu (jeho kámen svítí, ostatní ztlumené): jméno místa, co ukazuje, proč tam je → jak číst celek. Na kámen jde ťuknout | ✅ směr · 🔶 W-71 vzhled |
-| první otevření výkladu | nad kameny se zdola ukáže „First time with the Norns?“ SHOW ME / I KNOW HOW; u každého výkladu jednou, po vysvětlení se vrátí ke kamenům | ✅ směr · 🔶 W-71 vzhled |
+| podoba | HOW IT WORKS je stejný seznam jako CHOOSE YOUR READING: runa dne, jedna runa a čtyři výklady; místo ceny šipka. BEFORE WE BEGIN dole pod seznamem | ✅ W-71 |
+| průchod | k čemu výklad je → místo po místu (jeho kámen svítí, ostatní ztlumené): jméno místa, co ukazuje, proč tam je → jak číst celek. Na kámen jde ťuknout | ✅ W-71 |
+| první otevření výkladu | nad kameny se zdola ukáže „First time with the Norns?“ SHOW ME / I KNOW HOW; u každého výkladu jednou, po vysvětlení se vrátí ke kamenům | ✅ W-71 |
 | po prvním okně | průvodce runou dne a hned za ní čtením jedné runy | ✅ |
 | nový výklad | jeden řádek dat v `NAP`, seznam i průchod z něj vzniknou samy | 🔶 |
 

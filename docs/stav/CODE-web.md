@@ -29,10 +29,9 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-71** (2027-01-01) V4: nápověda jako stejný seznam, výklad místo po místu, otázka při prvním otevření? (`stranka11.py`)
-- **W-70** (2027-01-01) V4: výklad nastavený předem podle toho, co člověk dělá nejčastěji, změna v panelu CHOOSE YOUR READING? (tamtéž, A)
 
 ## Zodpovězeno
+- (2027-01-01) W-70, W-71 „ano, průchod výkladem i předem nastavený výběr sedí“ → V4, materiál pro kartu rozhraní u CODE-tune.
 - (2027-01-01) W-68 „ano, dej do dnešní appky jen HOW IT WORKS“ → předané CODE-tune (ruší W-62) · W-69 první okno „tohle je vyborne. urcite novy navrh“ → V4.
 - (2027-01-01) W-65 „ano, kameny počkají na V4“.
 - (2027-01-01) W-63 stavba A (hlas nad textem), bez názvu výkladu. W-64 jméno s místem, kámen vlevo.
