@@ -5042,6 +5042,87 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H358": {
+   "typ": "hodnocení",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v této session, 2027-01-01, čtena celá.",
+   "otazka": "Does #235 tell how big the problem is, or is it strong because it does not?",
+   "vyklad": "A strong sentence makes the person ask a question about their own life. On #235 he repeats H260.",
+   "puvod": {
+    "otisk": "a9db317a278d",
+    "kde": [
+     "2027-01-01 16:27 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
+  },
+  "H359": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session, 2027-01-01, čtena celá.",
+   "otazka": "Should every rune have a variant that names its meaning and one that does not?",
+   "vyklad": "Yes, always both, so that one word does not look like the only way.",
+   "puvod": {
+    "otisk": "c11a6aa5bef9",
+    "kde": [
+     "2027-01-01 16:27 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H360": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session, 2027-01-01, čtena celá.",
+   "jednorazove": true,
+   "otazka": "What about the whole library of these texts, and the Runes Collection?",
+   "vyklad": "The solution is for all of them, not necessarily now, and must not get lost; the Collection is to be reworked later, proposals kept. Both stand in the backlog.",
+   "puvod": {
+    "otisk": "b9b589c4fd19",
+    "kde": [
+     "2027-01-01 16:27 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H361": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session, 2027-01-01, čtena celá.",
+   "otazka": "Is the source the core of the rune, with two windows, all spheres and one quiet mark?",
+   "vyklad": "Yes to the content (read in Czech); the English wording of the rows has not been shown.",
+   "puvod": {
+    "otisk": "5a5ff37b123a",
+    "kde": [
+     "2027-01-01 16:27 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H362": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session, 2027-01-01, čtena celá. Druhá citace je z jeho zprávy Gemini, čteno celé.",
+   "otazka": "Is everything discussed really in the proposal?",
+   "vyklad": "Show the proposal as it stands and what of the talk it holds; \"we have it\" is no answer. A definition is shown with its output.",
+   "puvod": {
+    "otisk": "7a7fa524fde1",
+    "kde": [
+     "2026-11-27 16:20 session 19d97179",
+     "2027-01-01 16:27 session 009e0353"
+    ],
+    "nejnizsi_shoda": 0.47,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   }
   }
  }
 }

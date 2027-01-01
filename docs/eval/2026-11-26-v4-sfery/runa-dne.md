@@ -149,3 +149,24 @@ without telling you what it means*. Odtud „zase něco přináší Kenaz“. Dr
 *Jeho přínos:* #235 napřed přečíst naslepo (potvrdilo se, prozrazuje třetí větu). *Kde se liší:* obecné „you“ jako jediné povolené nesedí s H351 („you“ v runě dne je v pořádku) ·
 nové menu pěti pohledů by bylo třetí seznam vedle osmi otázek a §6.1 · hybrid se dvěma druhy vět a odkazem „jiná sféra“ je zbytečný, když se sféry ukážou vždy všechny.
 **Slepé čtení** (pokyn `docs/slepy-ctenar.md`, tři čtenáři, každý text jeden): věty a výsledky jsou v záznamech pokusů run. Hranice: n = 1, čtenáři viděli celý text naráz, EN, IS zatím není; šablona „When does X become Y“ se při 75 otázkách omrzí, tvary se musí střídat.
+
+## 13. Pohledy na význam: co v osmi otázkách chybělo (lab, 2027-01-01, H358–H362)
+V oddílu 12 jsem napsal, že pohledy už máme jako osm otázek k významu runy. **Nebyla to pravda.** Otázky samy jsou 🔶 (✅ je jen směr), jsou psané pro životní runu a z toho, co se probíralo, v nich chybí čtyři věci:
+kdy význam slouží · co zůstává mimo pohled · mezi lidmi · kdy se to láme. Zjistil jsem to porovnáním po řádcích, Gemini došel nezávisle k témuž.
+
+| co se probíralo | v osmi otázkách | v návrhu teď |
+|---|---|---|
+| od významu dolů, ne od slova (H356) | ano | ano |
+| runy jsou různé | jen „co nemá odpověď, vynech“ | ano: 2–3 pohledy, které runa opravdu má |
+| cena, moc, chybí | ano (4, 5, 6) | ano, jeden pohled |
+| kdy to slouží | ne | ano; u těžkých run ne jako útěcha (T05) |
+| mezi lidmi · mimo pohled · kdy se to láme | ne | ano, tři pohledy |
+| kde se to v životě děje | ne, jen Kenaz §6.1 (návrh) | ano, druhý krok |
+| s názvem významu i bez něj (H359) | ne | ano, v kartě runy dne |
+| věta má v člověku vyvolat otázku (H358) | ne | ano, v definici runy dne |
+
+**Zkouška na třech runách z různých skupin:** Kenaz M1 (volba), Isa M1 a M3 (síla zvenku), Gebo (dvě strany; heslo nemá, zdroj je text Kolekce). U Isy pohled „kdy to slouží“ vynechán. Otázky jsou ty z oddílu 12, nic nového se nepsalo:
+balíček `zdroje.js` (otisk 02a4810dd3) psaní runy dne zatím zastavuje, protože karta nemá řádek „Needed to write“ a Gebo a Jera nemají sféry. Po schválení V-186 řádek doplnit a sféru z podmínky vyndat (H361).
+
+**Čistý test druhé věty u boty** (čtenář dostal jen začátek, n = 1 na variantu): že v botě bude něco menšího, čekal na 58 % po samotné první větě, na 55 % s #284 a na 77 % s #235. Napovídá tedy hlavně *like a stone* v první větě;
+#235 velikost neřekne, ale říct „keeps the size it feels“ napoví, že se změní. Všichni tři čtenáři jmenovali tytéž dvě situace: neotevřený dopis a nevyslovenou věc mezi dvěma lidmi.
