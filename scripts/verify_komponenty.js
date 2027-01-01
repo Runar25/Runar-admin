@@ -57,6 +57,7 @@
 // VLASTNÍ .hint-veta .knows-rune .names-only — pár slov na místě „?“ v popisku; stav na body: rada u runy už není třeba; mřížka na nízké obrazovce bez islandského výkladu pod jmény (2026-12-27)
 // VLASTNÍ .j-two .j-one .j-alone .j-left .j-open — deník: seznam a otevřený záznam (telefon jedno místo druhého, od 1000 px vedle sebe; owner 2026-12-26 „ano, schvaluju nový deník podle modelu.“)
 // VLASTNÍ .j-bar .j-tab .j-volba .j-rozbal .j-zrus .j-pick — výběr v deníku: přepínač bez rámečku, pod ním ALL RUNES se šipkou a křížek vybraného; rozbalí dlaždice Kolekce a pilulky (2026-12-28)
+// VLASTNÍ .blik — stav noty přehrávače po ťuknutí: kresba na 0,8 s zlatě blikne (owner 2027-01-01, hlášení c2eccded)
 // VLASTNÍ .j-month — měsíc mezi linkami (2026-12-26)
 // VLASTNÍ .j-row .j-pic .j-txt .j-head .j-line .j-mine .j-empty .j-none — záznam v seznamu: kámen nebo tvar výkladu, jméno, datum, věta; prázdný deník (2026-12-26)
 // VLASTNÍ .j-top .j-name .j-runes .j-next — hlava otevřeného záznamu, řada kamenů výkladu, předchozí a další (2026-12-26)

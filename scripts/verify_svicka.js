@@ -16,6 +16,9 @@ const MERIC = `var cekej = function (ms) { return new Promise(function (r) { set
  var ram = function (e) { var r = document.createRange(); r.selectNodeContents(e); var q = [].filter.call(r.getClientRects(), function (x) { return x.width && x.height; });
    return { top: Math.min.apply(null, q.map(function (x) { return x.top; })), bottom: Math.max.apply(null, q.map(function (x) { return x.bottom; })), l: e.getBoundingClientRect().left, r: e.getBoundingClientRect().right }; };
  var osa = function (e) { var b = e.getBoundingClientRect(); return b.left + b.width / 2; }, stred = function (e) { var b = e.getBoundingClientRect(); return b.top + b.height / 2; };
+ // ťuknutá nota zlatě blikne (owner 2027-01-01, hlášení c2eccded): jen její kresba, při zapnutí i vypnutí
+ var tukni = function (e, jmeno, v, kdy) { e.click(); var n = e.querySelector('svg'), jde = [].concat.apply([], [document.body].map(function (x) { return x.getAnimations({ subtree: true }); })).filter(function (x) { return x.animationName === 'notaBlik'; });
+   if (jde.length !== 1 || jde[0].effect.target !== n) v.push(jmeno + ': ťuknutá nota při ' + kdy + ' neblikla sama (' + jde.length + ')'); };
  // společné za hlasu: hraje, světlo je tam, kde hlas, čas stojí za čarou a v její výšce
  var zaHlasu = async function (jmeno, p, v) { var a = document.getElementById(p + '-a'), stopa = document.querySelector('#' + p + '-sv .svp-stopa'), cas = document.getElementById(p + '-cas');
    for (var i = 0; i < 60 && !(a.currentTime > 0.5); i++) await cekej(100);
@@ -35,11 +38,11 @@ const MERIC = `var cekej = function (ms) { return new Promise(function (r) { set
      if (!slova.textContent || w.bottom > t.top + 1) v.push(jmeno + ' ' + kdy + ': slova u noty leží přes text (' + Math.round(w.bottom - t.top) + ' px)');
      if (Math.min(b.left, n.left) < 0 || Math.max(b.right, n.right) > innerWidth) v.push(jmeno + ' ' + kdy + ': přes okraj obrazovky'); };
    geo('v klidu'); if (Math.abs(osa(nota) - osa(box)) > 1.5) v.push(jmeno + ': nota v klidu není uprostřed (' + (osa(nota) - osa(box)).toFixed(1) + ' px)');
-   a.muted = true; nota.click(); if (!await zaHlasu(jmeno, p, v)) return v;
+   a.muted = true; tukni(nota, jmeno, v, 'zapnutí'); if (!await zaHlasu(jmeno, p, v)) return v;
    for (var j = 0; j < 20 && osa(nota) - cara.getBoundingClientRect().left > 22; j++) await cekej(100);
    if (osa(nota) - cara.getBoundingClientRect().left > 22) v.push(jmeno + ': nota za hlasu neodjela doleva');
    geo('za hlasu'); if (box.classList.contains('drzi')) v.push(jmeno + ': podklad čáry svítí, i když text nestojí pod ní'); if (pruhVyska()) v.push(jmeno + ': vysunul se i pruh z lišty');
-   a.pause(); return v; };
+   tukni(nota, jmeno, v, 'vypnutí'); if (!a.paused) v.push(jmeno + ': druhé ťuknutí hlas nezastavilo'); return v; };
  // místo hlasu pod runou a pruh z lišty; konec = dohraje, když člověk čte níž
  var misto = async function (jmeno, p, text, konec) { var v = [], m = document.getElementById(p + '-misto'), a = document.getElementById(p + '-a'), nad = m && m.querySelector('svg'), sl = m && m.querySelector('.nota-slova'), pruh = document.querySelector('.nota-pruh-in'), lista = document.querySelector('.nav-rada') || document.querySelector('.topbar');
    if (!m || !_SVICKY[p]) return [jmeno + ': nota pod runou chybí']; window.scrollTo(0, 0); await cekej(120);
@@ -50,12 +53,13 @@ const MERIC = `var cekej = function (ms) { return new Promise(function (r) { set
      if (sl.scrollWidth > sl.clientWidth + 1 || b.left < 0 || b.right > innerWidth) v.push(jmeno + ' ' + kdy + ': slova u noty se nevejdou (' + sl.scrollWidth + ' z ' + sl.clientWidth + ')');
      if (document.documentElement.scrollWidth > innerWidth) v.push(jmeno + ' ' + kdy + ': stránka přetéká do strany'); return b.top; };
    var y0 = geo('v klidu'); if (pruhVyska() || getComputedStyle(pruh.parentElement).visibility !== 'hidden') v.push(jmeno + ': pruh je venku, i když nic nehraje');
-   a.muted = true; m.click(); if (!await zaHlasu(jmeno, p, v)) return v; await cekej(250);
+   a.muted = true; tukni(m, jmeno, v, 'zapnutí'); if (!await zaHlasu(jmeno, p, v)) return v; await cekej(250);
    var y1 = geo('za hlasu'), r = pruh.getBoundingClientRect(), n = document.getElementById(p + '-pb'), k = document.getElementById('nota-zavri'), kr = k.getBoundingClientRect(), naMiste = function (e) { var x = document.elementFromPoint(osa(e), stred(e)); return !!x && e.contains(x); };
    if (Math.abs(y1 - y0 - 48) > 1.5) v.push(jmeno + ': nota se za hlasu posunula o ' + (y1 - y0).toFixed(1) + ' px místo o výšku pruhu');
    if (Math.abs(r.bottom - _podListou()) > 2 || Math.abs(r.height - 48) > 1) v.push(jmeno + ': pruh nestojí pod lištou (' + Math.round(r.top) + '–' + Math.round(r.bottom) + ', lišta s pruhem ' + _podListou() + ')');
    if (!naMiste(n) || !naMiste(k)) v.push(jmeno + ': v pruhu nejde ťuknout na notu nebo na křížek'); if (/rgba\\(.*, ?0(\\.\\d+)?\\)|transparent/.test(getComputedStyle(pruh).backgroundColor)) v.push(jmeno + ': pruh je průsvitný');
    if (kr.width < 44 || kr.height < 44 || (innerWidth < 700 && innerWidth - kr.right > 1) || kr.left < document.getElementById(p + '-cas').getBoundingClientRect().right - 1) v.push(jmeno + ': křížek nestojí úplně vpravo (' + Math.round(kr.left) + '–' + Math.round(kr.right) + ')');
+   await cekej(700); tukni(n, jmeno + ' v pruhu', v, 'vypnutí'); await cekej(1000); tukni(n, jmeno + ' v pruhu', v, 'zapnutí'); await cekej(1000); tukni(m, jmeno, v, 'vypnutí'); await cekej(1000); tukni(m, jmeno, v, 'zapnutí'); await cekej(300);
    window.scrollTo(0, 400); await cekej(250); if (ram(text).top >= y1) v.push(jmeno + ': text se neodroloval, přilepení nezměřeno'); else if (!naMiste(n)) v.push(jmeno + ': po odrolování není pruh vidět');
    if (konec) { var t0 = ram(text).top; a.dispatchEvent(new Event('ended')); a.pause(); for (var i = 0; i < 60 && pruhVyska(); i++) await cekej(50); var hned = ram(text).top - t0; await cekej(500); var pak = ram(text).top - t0;
      if (pruhVyska()) v.push(jmeno + ': pruh se po dohrání nezasunul'); if (Math.abs(hned) > 2 || Math.abs(pak) > 2) v.push(jmeno + ': čtený řádek po dohrání uskočil (' + hned.toFixed(1) + ', pak ' + pak.toFixed(1) + ' px)');

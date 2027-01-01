@@ -886,6 +886,9 @@ button.vyz-slovo{cursor:pointer;transition:color .3s;} .vyz-ote button.vyz-slovo
 .nota-cara::before{content:'';position:absolute;left:0;right:0;top:22px;height:1px;background:linear-gradient(to right,transparent,rgba(255,191,0,.75) 42%,transparent 42.1%,transparent 57.9%,rgba(255,191,0,.75) 58%,transparent);}
 .nota-cara svg{position:absolute;left:50%;top:9px;width:26px;height:26px;margin-left:-13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
 .nota-slova{display:block;font:var(--dr)/18px 'Cinzel',serif;letter-spacing:2px;color:var(--gold-soft);text-align:center;white-space:nowrap;} .svp-slova{margin:-9px 0 14px;cursor:pointer;}
+.svp-nota svg.blik,.nota-cara svg.blik{animation:notaBlik .8s ease-out;}   /* ťuknutá nota: jen kresba, ne řádek (_notaBlikni, hlášení c2eccded) */
+@keyframes notaBlik{0%{color:var(--gold);filter:drop-shadow(0 0 0 rgba(255,191,0,0));}25%{color:var(--flame-core);filter:drop-shadow(0 0 3px rgba(255,191,0,1)) drop-shadow(0 0 9px rgba(255,191,0,.9));}100%{color:var(--gold);filter:drop-shadow(0 0 0 rgba(255,191,0,0));}}
+@media (prefers-reduced-motion:reduce){.svp-nota svg.blik,.nota-cara svg.blik{animation:none;}}
 .nota-misto:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:2px;}
 /* PRUH Z LIŠTY: vyjede zpod řádku se šipkou a má jeho barvu. Nota (pauza) vlevo pod ‹ BACK, křížek úplně vpravo pod „Aa“. Výška 48 = PRUH_VYSKA. */
 .nota-pruh{position:absolute;left:0;right:0;top:calc(100% + 26px);z-index:1;height:49px;overflow:hidden;visibility:hidden;pointer-events:none;transition:visibility 0s .34s;}

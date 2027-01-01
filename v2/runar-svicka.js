@@ -77,6 +77,14 @@ function _svickaObrazRuny(runy, hotovo) {
   return null;
 }
 
+// Ťuknutá nota zlatě blikne, při zapnutí i vypnutí hlasu (owner 2027-01-01, hlášení c2eccded: „bylo by hezké kdyby problikla. Zlaté.
+// Zapnout, vypnout zvuk“). Jen kresba noty, ne celý řádek (to vytkl 2026-10-20). Třída po chvíli zmizí, jinak by nota blikla i při návratu na záložku.
+function _notaBlikni(e) {
+  var n = e && e.querySelector('svg'); if (!n) return;
+  clearTimeout(n._blik); n.classList.remove('blik'); n.getBoundingClientRect(); n.classList.add('blik');
+  n._blik = setTimeout(function () { n.classList.remove('blik'); }, 900);
+}
+
 function svickaHtml(prefix, src, o) {
   // bez src žádný atribut: src="" by prohlížeč načítal stránku jako zvuk
   return '<audio id="' + prefix + '-a"' + (src ? ' src="' + _svickaEsc(src) + '"' : '') + ' preload="metadata"></audio>'
@@ -84,7 +92,7 @@ function svickaHtml(prefix, src, o) {
     + '" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00"><span class="svp-stopa"></span></div>'
     + '<button type="button" class="svp-nota" id="' + prefix + '-pb" aria-pressed="false" aria-label="' + _svickaEsc(t('player_listen')) + '" title="' + _svickaEsc(t('helper_player')) + '">' + _SVICKA_NOTA + '</button>'
     + '<span class="svp-cas" id="' + prefix + '-cas" aria-hidden="true"></span></div></div>'
-    + (o && o.slova ? '<div class="nota-slova svp-slova" data-slova="' + o.slova + '" onclick="svickaPrepni(\'' + prefix + '\')">' + _svickaEsc(t(o.slova)) + '</div>' : '');
+    + (o && o.slova ? '<div class="nota-slova svp-slova" data-slova="' + o.slova + '" onclick="document.getElementById(\'' + prefix + '-pb\').click()">' + _svickaEsc(t(o.slova)) + '</div>' : '');
 }
 
 function svickaNapoj(prefix) {
@@ -187,7 +195,7 @@ function svickaNapoj(prefix) {
     ztlaceno = S.stav === 'klid';   // v klidu je nota uprostřed čáry a ťuknutí kamkoli na ni pustí hlas
     if (ztlaceno || !delka() || S.stav === 'tvori') return;
     S.tah = true; try { cara.setPointerCapture(e.pointerId); } catch (x) {} posun(qZBodu(e)); e.preventDefault(); }
-  function naTuk() { if (ztlaceno && S.stav === 'klid') hraj(); ztlaceno = false; }
+  function naTuk() { if (ztlaceno && S.stav === 'klid') { _notaBlikni(nota); hraj(); } ztlaceno = false; }
   function naTah(e) { if (S.tah) posun(qZBodu(e)); }
   function naNahoru() { S.tah = false; }
   function naKlavesu(e) {
@@ -197,7 +205,7 @@ function svickaNapoj(prefix) {
     e.preventDefault();
   }
   var udalosti = [[a, 'play', naPlay], [a, 'pause', naPause], [a, 'timeupdate', naCas], [a, 'seeked', naCas], [a, 'seeked', zamcenaPoloha], [a, 'loadedmetadata', kresli],
-    [a, 'durationchange', kresli], [a, 'emptied', naPrazdno], [a, 'ended', naKonec], [nota, 'click', naNotu], [cara, 'pointerdown', naDolu], [cara, 'click', naTuk],
+    [a, 'durationchange', kresli], [a, 'emptied', naPrazdno], [a, 'ended', naKonec], [nota, 'click', function () { _notaBlikni(nota); naNotu(); }], [cara, 'pointerdown', naDolu], [cara, 'click', naTuk],
     [cara, 'pointermove', naTah], [cara, 'pointerup', naNahoru], [cara, 'pointercancel', naNahoru], [cara, 'keydown', naKlavesu]];
   udalosti.forEach(function (u) { u[0].addEventListener(u[1], u[2]); });
   window.addEventListener('scroll', drzi, { passive: true, capture: true });
@@ -231,6 +239,7 @@ function svickaMisto(prefix) {
 // Ťuknutí na notu u textu: hlas máme → hrát / pauza; tvoří se → jen znovu ukázat pruh (podruhé se nežádá); nemáme → získat ho.
 function svickaTuk(prefix) {
   var s = _SVICKY[prefix]; if (!s) return;
+  _notaBlikni(document.getElementById(prefix + '-misto'));
   if (s._stav().stav === 'tvori') s.ukaz(); else if (s.a.getAttribute('src')) s.prepni(); else SVICKA_MISTA[prefix].vyrob();
 }
 // Nota a čára se nemění, jen slova: při čekání řeknou, na co se čeká. Místo se může překreslit (deník), proto se hledá podle ID.

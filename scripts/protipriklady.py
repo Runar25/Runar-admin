@@ -822,6 +822,8 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-pohyb.js', 'replace', '  if (_hist.uklid || _hist.odchod) return;', '  if (_hist.uklid) return;'),
  # 2026-12-31: čára nad textem, na jeho ose, a za hlasu na očích
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', 'max-width:100%;height:50px;margin:0 auto;}', 'max-width:100%;height:50px;}'),   # mimo osu textu
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', 'function () { _notaBlikni(nota); naNotu(); }', 'naNotu'),   # nota v pruhu po ťuknutí neblikne
+ ('chyti', 'verify_svicka.js', 'v2/runar-svicka.js', 'replace', "  _notaBlikni(document.getElementById(prefix + '-misto'));\n", ''),   # nota pod runou po ťuknutí neblikne
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'replace', '.svp-slova{margin:-9px 0 14px;', '.svp-slova{margin:-9px 0 -20px;'),   # slova v návodu přes text
  # 2026-12-31 (T-56): nota pod runou stojí pořád, přehrávač v pruhu z lišty
  ('chyti', 'verify_svicka.js', 'v2/runar-reader.css', 'append', '', '\nhtml[style*="--pruh: 48px"] .nota-misto{visibility:hidden}\n'),   # nota za hlasu zmizí

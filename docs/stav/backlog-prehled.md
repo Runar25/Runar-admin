@@ -3,7 +3,7 @@
 Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede <lane>“, jinak první session jmenovaná v položce („—“ = nikdo ji nevede). Datum = nejnovější datum v položce.
 🟡 = bez data, nebo starší než 30 dní. Položku měň v BACKLOGu, tenhle soubor se přeskládá sám (pre-commit).
 
-**Celkem 97 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 43 · CODE-v4 13 · CODE-web 15 · Cowork 1 · — 10 · 🟡 22
+**Celkem 96 otevřených** · CODE-read 4 · CODE-tree 11 · CODE-tune 42 · CODE-v4 13 · CODE-web 15 · Cowork 1 · — 10 · 🟡 21
 
 ## Čeká na ownera (14)
 | lane | naposledy | dní | položka | oddíl | řádek |
@@ -46,12 +46,11 @@ Skládá se z `RUNAR_BACKLOG.md` (otevřené `- [ ]`). Lane = výslovné „vede
 | CODE-tree | 2026-10-14 | 79 🟡 | [tree] Tvé soubory: | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 97 |
 | CODE-tree | 2026-11-14 | 48 🟡 | Strom: popis větve Rúnarovým hlasem — směr schválen, zatím koncept | Tree — pozastavené signály + vrstva významu (konso | 130 |
 
-## CODE-tune (34, nejstarší nahoře)
+## CODE-tune (33, nejstarší nahoře)
 | lane | naposledy | dní | položka | oddíl | řádek |
 |---|---|---|---|---|---|
 | CODE-tune | — | ? 🟡 | [tune] Úklid kódu appky, na uživatele bez vlivu: | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 82 |
 | CODE-tune | — | ? 🟡 | [tune] Rozhraní V4 | Údržba 2026-12 — co zbylo (CODE-tune 2026-12-26; p | 90 |
-| CODE-tune | 2026-10-20 | 73 🟡 | Nota u hlasu při ťuknutí zlatě blikne | Hlášení z appky 2026-12-31 / 2027-01-01 (načtena 2 | 1024 |
 | CODE-tune | 2026-12-06 | 26 | 5b0c7375 — upozornění na runu dne chodí jen s appkou v pozadí: | Hlášení z appky 2026-11-25 / 12-01 (načtena 2026-1 | 1075 |
 | CODE-tune | 2026-12-17 | 15 | Změřit, jestli se v kartách kostry V4 hledá líp než ve staré kostře | Hlášení z appky 2026-12-08 — Kenaz V4 (načtena 202 | 1054 |
 | CODE-tune | 2026-12-21 | 11 | SEASON_POOLS — 133 obrazů v kódu, do čtení se nedostanou | Čtení a islandština — co zbývá (prompt prakticky h | 70 |
