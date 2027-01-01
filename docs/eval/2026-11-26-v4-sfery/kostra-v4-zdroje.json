@@ -5352,6 +5352,21 @@
      "nenalezeno"
     ]
    }
+  },
+  "H377": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "zpráva ownera v této session 2027-01-01.",
+   "otazka": "Both trials yes, but how exactly will it start?",
+   "vyklad": "Yes to the five runes and to ten calls for the live Mirrors; nothing runs until he has seen a worked-out plan. The plan is in the lab of definition trials, section 11.",
+   "puvod": {
+    "otisk": "d0c50fbf0522",
+    "kde": [
+     "2027-01-01 22:16 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

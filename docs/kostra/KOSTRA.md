@@ -166,7 +166,7 @@ Známé vady a jejich příčina (otevřené a poučení; vyřešené v oddílu 
 - **VD37** Ask končí pojistkou („…, or not“, „does not say“) ← tvar vstupu × zákazy v pokynech (RUNAR_DESIGN „Slova…“ bod 6) (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: ask · hlášení 1 (posl. 2026-10-08)
 - **VD38** odpověď Asku useknutá nebo příliš dlouhá ← limit délky odpovědi (roztřídění hlášení 2026-12-01 (docs/kostra/hlaseni.json)) · otevřené · vzniká: ask · hlášení 3 (posl. 2026-07-20)
 
-Pokusy na této části: P07 (v produkci)
+Pokusy na této části: P07 (v produkci) · P26 (připraveno)
 
 ## Registr vad (hlášení → vada: docs/kostra/hlaseni.json; `node scripts/verify_kostra.js --vady`)
 
@@ -237,6 +237,7 @@ Hlášení celkem 411: k vadě čtení 100, mimo čtení 311 (UI 100, chvála 76
 
 - **ověřeno** · docs/runy/kenaz.md — heslo Kenazu — jen oddíly a řádky se značkou ✅ (schváleno ownerem (H182, H206, H280))
 - **ověřeno** · docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md — karta jednoho čtení V4 — jen platné řádky (schváleno ownerem (H273, H288))
+- **ověřeno** · docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md — karta Zrcadla V4 — jen platné řádky (obsah, žádná scéna, žádná oblast, vlastní Zrcadlo) (schváleno ownerem (H122, H219, H257); definice V-197 je návrh a do pokusu P26 nejde)
 - **neověřeno** · docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md — moderní významy 25 run (tabulka GPT: základní téma, další významy, stín) (intake od GPT (2026-11-02), nesrovnáno s ownerovými popisy ani s anglickými texty o runách)
 - **ověřeno** · RUNAR_POPISY_RUN.md — ownerovy popisy run (kánon (owner))
 - **ověřeno** · v2/runar-runes.js — klíčová slova a data run v produkci (produkce)
@@ -327,6 +328,7 @@ Jak s kterým vstupem model pracuje (kolik převezme, do které věty, co si v o
 |---|---|---|---|---|---|---|---|
 | P09 | 2026-11-23 | Úhly pohledu ve větě 3 (dvě strany, bod zlomu, přehlížená stránka …) | K3 | — | data pro 5 run; úhly podle Gemini jako druhy, obsah z ownerových popisů | 2026-11-23 „ano, přesně tak“ | až po krocích 1–3 plánu |
 | P22 | 2026-12-01 | Kenaz se sférami ve v2 (sféra = obraz ze sféry + slovo významu sféry) | K1 K2 | — | tabulka obraz × sféra: každý obraz unese právě jednu sféru (slepý soudce); 6 nových obrazů, IS ověřeno | 2026-12-01 „udělej mi to na Kenaz a já ho budu testovat na produkci“ | CODE-tune zapíše řádky do RUNE_IMAGES; owner testuje a pošle rozbor |
+| P26 | 2027-01-01 | Živé Zrcadlo V4: sol 6 bez přemýšlení píše Zrcadlo k hotovému čtení (Kenaz) | K6 | — | — | 2027-01-01: „ano, pusť obojí, pět run i živá Zrcadla. napred mi ale rekni jak chces presne zacit!“ | pustit až po ano k plánu (V-207, lab §11) |
 
 ## Pokusy: nápad
 

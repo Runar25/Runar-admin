@@ -1280,6 +1280,12 @@
    "proc": "schváleno ownerem (H273, H288)"
   },
   {
+   "cesta": "docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md",
+   "stav": "ověřeno",
+   "co": "karta Zrcadla V4 — jen platné řádky (obsah, žádná scéna, žádná oblast, vlastní Zrcadlo)",
+   "proc": "schváleno ownerem (H122, H219, H257); definice V-197 je návrh a do pokusu P26 nejde"
+  },
+  {
    "cesta": "docs/eval/2026-10-23-v3-charakter/moderni-vyznamy-25-zdroj.md",
    "stav": "neověřeno",
    "co": "moderní významy 25 run (tabulka GPT: základní téma, další významy, stín)",

@@ -292,3 +292,43 @@ Neplatí: že §9 je první návrh tohoto druhu. Je to nejmíň čtvrtý; to vid
 (B) Model appky napíše Zrcadlo k pěti schváleným čtením Kenazu, dvakrát, tedy 10 volání; naslepo proti psaným.
 **Kdy přestat:** když owner z pěti run nevezme aspoň tři čtení, cesta do šířky nefunguje a další runy se nepíšou. Když Zrcadlo modelu neprojde aspoň v 7 z 10, zůstává psané.
 **Riziko:** bez schválených sfér se část textů možná přepíše; proto jedno čtení na runu, ne tři.
+
+## 11. Plán zkoušek A a B (H377)
+**Rozhodnutí ownera:** k V-206 ano, obojí; napřed přesný plán. **Nic z toho neběží, dokud owner neřekne ano k plánu (V-207).**
+
+**A. Co se vkládá pod čtení: význam a tři napětí na runu.** Vše je pracovní, psané pro pisatele, ne text pro lidi.
+| runa | význam jednou větou | odkud | tři napětí |
+|---|---|---|---|
+| Isa | *Something stops midway and stays as it was; pushing does not free it, and what the movement was covering comes into view.* | heslo §2 ✅ H174 | 1 *pushing once more × leaving it as it is* · 2 *staying with the one thing now in view × finding something to do meanwhile* · 3 *it is kept whole × it cannot go on* |
+| Gebo | *Something passes between two sides and begins to belong to both; nobody keeps count, and a forced gift is no gift.* | Kolekce, prozatímní | 1 *giving without knowing what comes back × wanting to see it answered* · 2 *taking what is given × paying it back at once* · 3 *giving gladly × giving away what one needed* |
+| Raidho | *A road already begun: each step changes the next, no route is set in advance, and the road is seen only looking back.* | Kolekce, prozatímní | 1 *a direction once chosen × going on because one has set out* · 2 *keeping to the plan × finding the way by walking* · 3 *going on through a bend one does not understand × going back to the last sure place* |
+| Hagalaz | *Something nobody asked for comes without warning and breaks what looked solid; some things still stand afterwards, and it is no punishment.* | Kolekce, prozatímní | 1 *protecting what one can × a force nobody steers* · 2 *counting on things staying × knowing they can break* · 3 *putting it back as it was × beginning from what still stands* |
+| Jera | *Time does its work: what was tended ripens slowly and out of sight, and neglect shows too, without being a punishment.* | Kolekce, prozatímní | 1 *waiting that tends × waiting that only hopes* (H199) · 2 *the work already given × nothing to see yet* (H199) · 3 *taking it too early × leaving it past its time* |
+Napětí jsou ze záznamů run (semínka runy dne) a z textu Kolekce; nová je třetí u Raidha a Hagalazu, u Isy vychází z hesla.
+
+**A. Kroky.**
+| # | co | kdo | kdy zastavit |
+|---|---|---|---|
+| 1 | ke každému napětí dva nové obrazy, k tomu obrazy, které owner už pochválil (sušenka, cesta přes trávu, strom s kořeny, ledopád) | já | obraz ukazuje jen jednu stranu |
+| 2 | soudce vidí jen větu: co se děje, jaké dvě věci tam člověk může udělat a co která stojí (H348) | slepý soudce | obě strany nenajde na slovech věty |
+| 3 | **owner vidí tři obrazy na runu, celkem 15 vět, a škrtá** | owner | u runy nezbude žádný → nové obrazy, ne čtení |
+| 4 | ke každému obrazu čtyři věty a ✦ podle celého systému (§8, 13 : 5); Zrcadlo až potom, z hotového čtení (H241) | dva pisatelé bez znalosti projektu | — |
+| 5 | můj rozbor: drží obě strany, stupňuje se, je otázka otevřená (H314); hranice textů; u Hagalazu a Isy zkouška útěchy (T05) | já | jedna oprava na text, pak jde dál se značkou |
+| 6 | čtenář A čtyři věty, čtenář B ✦ a Zrcadla; PASS, nebo REWRITE s důvodem | dva slepí čtenáři | nic se nezahazuje potichu: vrácené texty zůstanou v labu s důvodem |
+| 7 | **owner dostane Isu a Gebo (6 sad), pak Raidho, Hagalaz a Jeru (9 sad)** | owner | z Isy a Geba nevezme nic → další tři neposílám, napřed se řekne proč |
+| 8 | první vybrané čtení islandsky: psané islandsky ze stejného obrazu a napětí, ne přeložené; měří se délka vět, neosobní tvar a vazby | já + nástroje §2 | nejde napsat bez změny děje → změní se způsob psaní dřív, než přibudou další runy |
+Podagentů celkem pět (soudce, dva pisatelé, dva čtenáři). Do záznamů run jdou texty se štítkem „package MISSING, trial V-206“: výjimka, kterou kontrola `verify_zdroje.js` už zná, nic se kvůli tomu nepřestavuje. Do knihovny a do appky nejde nic bez dalšího ano.
+
+**B. Zrcadlo od modelu appky (P26).** Zadání a čtení: `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zadani_zrcadlo.js` (jen vypisuje), volání `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/zkouska_zrcadlo.js`, očekávání předem `docs/eval/2027-01-01-zkousky-definic/zrcadlo-sol/ocekavani.md`.
+Čtení: konvice, tužka, oheň na pláži, pochodeň (psaná Zrcadla ✅ #171, #220, #209, #206) a lžíce (psané #230 🔶, owner ho neschválil). Bota ani písek schválené Zrcadlo nemají, proto v sadě nejsou.
+Ke každému čtení tři Zrcadla bez označení: jedno psané, dvě od modelu. Owner řekne u každého, jestli by ho pustil; čtenář B jde vedle.
+
+**Co je úspěch.** Čtení: owner vezme aspoň u tří z pěti run jedno čtení s ✦, beze změny nebo s jednou malou. Zrcadlo se v A počítá zvlášť a čtení neshodí (v §8 neprošlo ani jedno ze šesti). B: aspoň 7 z 10 od modelu.
+**Co potom.** A vyjde → dalších pět run stejně. A nevyjde → další runy se nepíšou. B vyjde → další kolo ladění, ne appka. B nevyjde → Zrcadla zůstanou psaná.
+
+**Slabá místa.** (1) U čtyř run stojí význam na textu Kolekce, který owner dřív označil za nedobrý; proto je nad návrhy vypsaný a dá se škrtnout dřív, než se píše. (2) Napětí jsou moje; schválené sféry je můžou změnit a čtení se pak přepíše.
+(3) Isa, Gebo a Raidho už jednu zkoušku měly (§8); čistou odpověď dají hlavně Hagalaz a Jera. (4) Pisatelé, soudce i čtenáři jsou jedna rodina modelu. (5) Owner psaná Zrcadla zná, naslepo je tedy čte jen čtenář.
+(6) 7 z 10 naživo znamená tři slabé texty z deseti, které před člověkem nikdo nečte. (7) Jedno čtení na runu není knihovna; zkouška říká jen, jestli cesta do šířky funguje.
+
+**Pět bodů od Gemini k plánu.** Význam nad návrhy: ano, tabulka výš. Tři celá čtení na runu, ✦ se čtením a Zrcadlo zvlášť, nic nezahodit potichu: ano, kroky 4–6. Islandština po první vybrané runě: ano, ale psaná, ne převod (CLAUDE.md §2).
+Výpis čtení a promptu pro B, 7 z 10 hodnotí owner: ano. Zkoušky kontrol na GitHubu: stav nejde přečíst (HTTP 403, limit dotazů), A ani B na tom nestojí. Navíc oproti Gemini: owner vidí obrazy dřív než čtení (H348).

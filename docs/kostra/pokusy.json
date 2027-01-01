@@ -494,6 +494,28 @@
     "docs/runy/kenaz.md",
     "docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md"
    ]
+  },
+  {
+   "id": "P26",
+   "nazev": "Živé Zrcadlo V4: sol 6 bez přemýšlení píše Zrcadlo k hotovému čtení (Kenaz)",
+   "sloty": [
+    "K6"
+   ],
+   "hypoteza": "vím: tři věty 10/10 · očekávám: věc z obrazu chybí aspoň v 8 z 10, slova otázky doslova aspoň ve 3 · tuším: dva běhy téhož čtení skoro stejné u 3 z 5 · nevím: kolik jich owner vezme (práh 7 z 10); celé očekávání je v zrcadlo-sol/ocekavani.md",
+   "stav": "připraveno",
+   "slozka": "docs/eval/2027-01-01-zkousky-definic",
+   "prompt": "postava z appky (buildSysPrompt) + celé čtení + jedna otázka (zrcadlo-sol/zadani_zrcadlo.js)",
+   "n": "5 čtení × 2 běhy = 10 volání",
+   "vysledek": "",
+   "owner": "2027-01-01: „ano, pusť obojí, pět run i živá Zrcadla. napred mi ale rekni jak chces presne zacit!“",
+   "dalsi": "pustit až po ano k plánu (V-207, lab §11)",
+   "souvisi": [
+    "P25"
+   ],
+   "datum": "2027-01-01",
+   "zdroje": [
+    "docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md"
+  ]
   }
  ],
  "_zdroje": "Pole zdroje (od 2026-11-25): cesty k souborům, ze kterých pokus bere obsah vstupu (významy, popisy, obrazy). Stav zdroje vlastní kostra.json „zdroje_stav“. Povinné pro pokusy vzniklé od 2026-11-25; prázdný seznam = pokus nebere obsah z žádného zdroje mimo produkci."
