@@ -18,7 +18,7 @@ Uvnitř listu se kroky píšou za sebou bez čekání; další list čeká na sc
 | 1 | **význam runy**: co v životě dělá, jaká je její druhá strana a čím není | ownerův popis runy, `RUNAR_POPISY_RUN.md` | `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md`, řádek *core of a rune*; vzor `docs/runy/kenaz.md` oddíly 2, 5 a 5.1 | owner |
 | 2 | **tři sféry**: která událost z podstaty runy se v životě děje, jméno a stín | význam | tamtéž, řádky *sphere* a *name of a sphere* | owner |
 | 3 | **napětí**: jedno až dvě na sféru, dvě poctivé strany | sféra | tamtéž, řádek *tension* | owner |
-| 4 | **obraz**, který tu událost ukáže na známém místě, a pod ním rozklad | napětí | `docs/postup-obraz.md`; rozklad: karta sfér, řádek *breakdown under the image* | slepý soudce (oddíl 3 postupu), pak owner |
+| 4 | **napřed čím je to napětí v životě** (vztah, práce, rozhodnutí, zvyk, síla; H342), **potom obraz**, který se v tom zastaví dřív, než je rozhodnuto | napětí; jako vzor řemesla i schválená čtení Kenazu, `docs/runy/kenaz.md` oddíl 14 | `docs/postup-obraz.md`; rozklad: karta sfér, řádek *breakdown under the image* | slepý čtenář boduje nový obraz zamíchaný mezi ty, které owner schválil a zamítl (H383; otázky a čísla: `docs/runy/hagalaz.zkouseno.md`), pak owner |
 | 5 | **čtení**: čtyři věty | obraz a napětí | `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md` | slepý čtenář, pak owner |
 | 6 | **myšlenka ✦** (Rune Seeker) | hotové čtení | `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` | owner |
 | 7 | **Zrcadlo** (Standard, Premium; místo ✦, nečeká na ni) | hotové čtení | `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md` | owner |

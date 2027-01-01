@@ -5,13 +5,7 @@ Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá n
 
 ## Hagalaz
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).
-**Čeká na ownera** (ukázané, bez verdiktu): 
-- #7 · 2027-01-01 · image · Hagalaz · 3.1a · v1 (new) · V4 · proposal · package a07a79f4da — *The last page of the speech blows in
-- #8 · 2027-01-01 · image · Hagalaz · 3.1a · v1 (new) · V4 · proposal · package a07a79f4da — *A tent pole snaps, and the others ar
-- #9 · 2027-01-01 · image · Hagalaz · 3.2a · v1 (new) · V4 · proposal · package a07a79f4da — *The clothesline is knotted where it 
-- #10 · 2027-01-01 · image · Hagalaz · 3.2a · v1 (new) · V4 · proposal · package a07a79f4da — *The glued chair is back at the table
-- #11 · 2027-01-01 · image · Hagalaz · 3.3, new tension · v1 (new) · V4 · proposal · package a07a79f4da — *The bag splits on the sl
-- #12 · 2027-01-01 · image · Hagalaz · 3.3a · v1 (new) · V4 · proposal · package a07a79f4da — *The teapot lies in pieces on the flo
+**Čeká na ownera** (ukázané, bez verdiktu): nic
 
 ## Isa
 Heslo nemá schválený oddíl se sférami → podle vzoru je další krok **sféry** (obrazy, čtení, Zrcadlo ani Lucerna se nepíšou).
