@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-71
+**Poslední číslo otázky:** W-74
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -29,6 +29,9 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
+- **W-72** (2027-01-01) V4: HOW IT WORKS stále na jednom místě, vpravo u názvu obrazovky, u runy dne i čtení? (`stranka12.py`)
+- **W-73** (2027-01-01) V4: návštěvník bez účtu vidí celou runu dne, přihlášení až u OPEN THE READING?
+- **W-74** (2027-01-01) Dokreslit tři chybějící obrazovky (návštěvník, došlá čtení, runa dne už vytažená)?
 
 ## Zodpovězeno
 - (2027-01-01) W-70, W-71 „ano, průchod výkladem i předem nastavený výběr sedí“ → V4, materiál pro kartu rozhraní u CODE-tune.
@@ -36,4 +39,3 @@
 - (2027-01-01) W-65 „ano, kameny počkají na V4“.
 - (2027-01-01) W-63 stavba A (hlas nad textem), bez názvu výkladu. W-64 jméno s místem, kámen vlevo.
 - (2027-01-01) W-57, W-58 „ano, udělej čekání všude jako v náhledu“ + losování u runy dne jako u čtení → předáno CODE-tune.
-- (2027-01-01) W-52 „nota ať všude dýchá a jeste ji svetlo obteka, v klidu stojí“ → předáno CODE-tune; nadpis v čáře jako měsíc v deníku všude.

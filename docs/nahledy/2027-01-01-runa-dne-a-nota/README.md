@@ -175,6 +175,26 @@ Owner k náhledu 10: *„tohle je vyborne. urcite novy navrh. takze vysvetli den
 
 **Odkud jsou věty:** co které místo ukazuje je zkrácené z pozic, podle kterých dnes appka čte (`RP_NORNS`, `RP_KRIZ`, `RP_HORSESHOE`, `RP_YGGDRASIL`), jména míst ze `SPREAD_CONFIG`; „proč tam je“ a „jak číst celek“ je ukázka. Čtení výkladů ve V4 ještě není hotové (H6, H26), takže konečné znění nápovědy až po něm. Při té práci nalezeno: `RUNAR_SPREADY.md` popisuje místa 3, 5, 6 a 7 Podkovy jinak než appka, předáno CODE-v4 (vlastník dokumentu).
 
+## Celá cesta a co V4 ještě chybí (W-72 až W-74, `stranka12.py` → [`../2027-01-01-cela-cesta.html`](../2027-01-01-cela-cesta.html))
+Owner: *„prvni okno by melo rict kde muze priste najit pomoc. co jeste nam chybi pro navrh v4? kde jsou mezery? co neni rozhodnuto?“*
+
+První okno teď říká: pomoc je příště pod HOW IT WORKS nahoře na obrazovce; slovo se po zavření okna dvakrát rozsvítí. Aby to platilo, stojí HOW IT WORKS na jednom místě, vpravo u názvu obrazovky, u runy dne i u čtení (do té doby bylo ve V4 na řádku s výběrem výkladu). 🔶 W-72
+
+| mezera v obrazovkách V4 | stav |
+|---|---|
+| návštěvník bez účtu: runu dne vidí, ale čtení mu server nedá (401); chvíle, kdy se má přihlásit, není nakreslená | ❓ W-73; souvisí V-187 |
+| čtení došla: co stojí místo OPEN THE READING a u ceny výkladu | ❓ W-74 |
+| runa dne už je vytažená a člověk se ten den vrátí | 🔶 návrh jen v kartě (řádek note) · W-74 |
+| celý výklad: volba oblasti před tahem (✅ H227), nový panel výběru a čtení výkladu nejsou spojené do jedné cesty | čeká na čtení jedné runy (H6, H26) |
+| které části se čtou nahlas | ❓ karta, Missing 3 |
+| konec čtení: pořadí a znění pozvánky pro Rune Seekera | 🔶 |
+| Lantern 1: kolik oblastí a slov pod nimi | ❓ |
+| Blank | owner 2026-12-30: později |
+| počítač, skutečný telefon, islandské popisky | počítač podle dneška; na telefonu nezkoušeno nic |
+| přechod z dnešní appky | pořadí stavby 🔶; pro všechny až s texty všech run |
+
+Domovská obrazovka mezerou není: V4 drží dnešní vzhled, takže appka začíná Rúnarem a tlačítkem runy dne. Mezery v obsahu (definice vrstev, schválené cesty má jen Kenaz) vlastní `kostra/vrstvy-v4.md`.
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|
