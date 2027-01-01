@@ -397,21 +397,30 @@ Slepý soudce je srovnal se sférami z §11, které jsem skládal ze všech podk
 
 **Slabá místa.** Zrcadlo neprošlo v §8 ani jednou ze šesti a osekání to nespraví. Slepý čtenář pustí i text, ve kterém owner nic nevidí. Co se změní u třetí runy, může znamenat opravu první. Islandština nezkoušená.
 
-**List 1 Hagalazu, v2** (po výtkách soudce; owner neviděl). Label: rune entry · Hagalaz · core and spheres · v2 (tunes v1) · V4 · proposal · package c1ad41a9b7
-| # | principle | in a life | origin |
-|---|---|---|---|
-| M1 | It comes uncalled. | Something happens that no one chose or asked for. The first thought may only be: why now? | „narušení, které nepřišlo na zavolání“ |
-| M2 | What was relied on stops working. | A plan falls apart, or something counted on no longer does its part. It happens quickly, and a moment before it still looked firm. | „něco, na co ses spoléhal, přestane fungovat“ |
-| M3 | It cannot be steered. | No one directs it, neither its coming nor what it reaches. It is not a punishment for anything. | „síla, kterou člověk nemůže řídit“ · „není trest“ |
-| M4 | Going on exactly as before is no longer possible. | Something may go on, but not in the same way. | „už není možné pokračovat přesně tak jako předtím“ |
-| M5 | It does not take everything. | Some things are gone, some have come into view, some are still there. One does not make up for another. | „některé věci jsou pryč. Některé se ukázaly“ · last sentence ours |
-| M6 | It asks: what is giving way, and what is left after it? | How to stop it may not be the most important question. | „co po tom zůstane“ |
+**List 1 Hagalazu, v3** (owner ho dostává s V-211). Label: rune entry · Hagalaz · core and spheres · v3 (tunes v2) · V4 · proposal · package c1ad41a9b7
+| part | text | origin |
+|---|---|---|
+| core | *Something nobody called for and nobody can steer breaks what was relied on, and going on exactly as before is no longer possible.* | „nepřišlo na zavolání“ · „síla, kterou člověk nemůže řídit“ · „přestane fungovat“ · „už není možné pokračovat přesně tak jako předtím“ |
+| 1 | *It comes uninvited. Something happens that no one chose or asked for. The first thought may only be: why now?* | „proč právě teď?“ |
+| 2 | *What was relied on stops working. A plan falls apart, or something counted on no longer does its part. A moment before, it still looked firm.* | „Plán se rozpadne“ · „ještě před chvílí vypadalo pevně“ |
+| 3 | *It cannot be steered. No one directs whether it comes or what it hits.* | „nemůže řídit“ · second sentence ours |
+| 4 | *It does not take everything. Some things are gone, some have come into view, some are still there. One does not make up for another.* | „Některé věci jsou pryč. Některé se ukázaly. A některé možná přežily“ · last sentence ours |
+| size | *It need not be a disaster; an ordinary day is enough.* | ours |
+| too much | *One break stands for everything, and what is still there is treated as lost too.* | ours |
+| missing | *What has stopped working is passed over, and everything is carried on exactly as before.* | ours |
+| not 1 | *It is not punishment and not a hidden favour; it does not answer anything someone did.* | „není trest“ · the rest ours |
+| not 2 | *It breaks in uninvited; it is not an ending someone chose.* | ours |
+| not 3 | *It happens at once; it does not wear things down slowly or bring them to a standstill.* | „během několika okamžiků“ · the rest ours |
 
-Too much: *One break stands for everything, and what is still there is treated as lost too.* Missing: *What has stopped working is passed over, and everything is carried on exactly as before.* (ours)
-What it is not (second halves ours): *It is not punishment; it does not answer anything someone did.* · *It breaks in uncalled; it is not an ending someone decided on.* · *It changes things at once; it does not wear them down slowly or bring them to a standstill.*
-| sphere | from | shadow | one side × other side |
+| sphere | when | shadow | one side × other side |
 |---|---|---|---|
-| The Uninvited Change | M1, M4 | ask only why it came; or hold to the old plan at any price | *going ahead with a piece missing, where everyone can see it × calling it off, and losing what could still have been done* |
-| Not Like Before | M2, M3 | rely on nothing any more; or go on relying on what has already given way | *leaning on it again, not knowing whether it will hold × keeping one's weight off it, and doing without it* |
-| Gone and Still Here | M5, M6 | see only what is gone; or count what is left so that the loss cannot be mentioned | *gathering the broken pieces, while what is whole goes unused × using what is whole, while the pieces are swept away* |
-Vynecháno z ownerova popisu, protože by to znělo jako útěcha nebo vina (rozhodne owner): „může být něco důležitého“, „něco, co čekalo na změnu už dávno“, „skutečně pevné kořeny“.
+| The Uninvited Change (core, 1) | while the thing is still under way | holding to the old plan at any price; or dropping everything at once | *going ahead with a piece missing, where everyone can see it × calling it off, and losing what could still have been done* |
+| Not Like Before (2, 3) | later, when it is needed again | relying on nothing any more; or using it as if nothing had happened | *leaning on it again, not knowing whether it will hold × doing without it, though it is missed* |
+| Gone and Still Here (4) | right after | seeing only what is gone; or listing what is left, so that nobody can mention the loss | *gathering the broken pieces, while what is whole goes unused × using what is whole, while the pieces are swept away* |
+
+**Vynecháno z popisu** (útěcha, skrytý přínos nebo vina): „může být něco důležitého“ · „čekalo na změnu už dávno“ · „skutečně pevné kořeny“ · obraz „pod ledem“. Z otázky popisu se bere jen první půlka (co padá); druhá, co zůstane, vedla v appce k útěše (D 2026-12-01 (4)).
+**Zkouška v3:** slepý soudce dostal list se dvěma schválně pokaženými řádky (kořeny jako zásluha, odvaha proti troskám) a označil oba. Z jeho výtek jsou jméno řádku 1, věta o velikosti, kdy se sféra děje a stíny; po těchto opravách list nikdo nečetl.
+
+**Gemini (ygr1L5WNE8Bd) k popisům tří run.** Platí: popisy jsou surovina, ne vzor hlasu; jádro jednou větou; u každého řádku, co je z popisu a co naše; u Hagalazu vadí i „může být něco důležitého“; otázku na osekanou verzi oddělit od otázky na runu.
+Neplatí: „neříká, že všechno musí být zničeno“ není útěcha, co zůstalo se u těžké runy říct smí (4J5). Jeho kostře o pěti řádcích chybí sféry a napětí, tedy to, na čem stál minulý plán. Jeho moc a málo Hagalazu popisuje, co dělá člověk, ne runa; patří do stínu sféry.
+Do listů Gebo a Jera: Gebo nevyslovené očekávání a neschopnost přijmout; Jera bez uklidnění a bez soudu, propásnutá chvíle a výsledek mimo lidskou kontrolu.

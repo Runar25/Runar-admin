@@ -5416,6 +5416,26 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H381": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "chat 2027-01-01 and the talk ygr1L5WNE8Bd, last two turns, read 2027-01-01.",
+   "otazka": "What is in the descriptions of the runes, and how should they be made over?",
+   "vyklad": "He moves to the cut version once he sees that the base is good. The descriptions stay as they are; the first sheet of a rune is made from them, and every line says what comes from the description and what we added (lab of definition trials, section 12).",
+   "puvod": {
+    "otisk": "1aae1cb1c806",
+    "kde": [
+     "2026-12-13 11:43 session 19d97179",
+     "2026-12-17 18:53 session 19d97179",
+     "2027-01-01 23:14 session 009e0353"
+    ],
+    "nejnizsi_shoda": 0.56,
+    "priznaky": [
+     "nejistota",
+     "nenalezeno"
+    ]
+   }
   }
  }
 }
