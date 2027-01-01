@@ -100,17 +100,9 @@ Tree: a branch with a central node and four shoots.
 [2]       [6]
 [3]       [5]
     [4]
-
-1  past
-2  present
-3  hidden influences
-4  obstacles
-5  surroundings and others
-6  what to do
-7  likely direction
 ```
-IS positions: done in production — source of truth `RP_HORSESHOE.is.positions` (`v2/runar-character.js`),
-the doc does NOT copy them (§20).
+**Position meanings (EN and IS) are owned by `RP_HORSESHOE` in `v2/runar-character.js`, their short names by `SPREAD_CONFIG.horseshoe.positions` in `v2/runar-config.js`
+— the doc does NOT copy them** (§20; the list that stood here until 2027-01-01 had drifted from the app in places 3, 5, 6 and 7).
 Shape of the horseshoe: an oval U — left arm 1-2-3, right arm 5-6-7, 2 and 6 half a step further out to the sides (the widest row), the four at the bottom in the middle between
 3 and 5, half a circle lower. Owner 2026-10-27: 2 and 6 further to the outer sides, a rounded U but more oval, like an O (`RUNAR_DECISIONS.md`
 2026-10-27 (2)); the bottom and the four from 2026-10-11 (31), (37).
