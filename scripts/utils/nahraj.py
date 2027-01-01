@@ -106,7 +106,13 @@ def nahraj():
     ok, duvod, vypis = push(ROOT, cil)
     if ok is None: duvod = 'server teď nejde přečíst, nevím, jestli tam commit je: ' + duvod
     kod = konec(bool(ok), 'push', duvod)
-    return U.cekej(cil) if ok else kod
+    if not ok: return kod
+    doma = [x for x in U.JEN_DOMA if git(ROOT, 'diff', '--quiet', zaklad, cil, '--', 'scripts', 'supabase', 'hooks').returncode]   # něco, na čem stojí, se změnilo
+    kod = 0
+    if doma:
+        r = subprocess.run([sys.executable, '-X', 'utf8', 'scripts/protipriklady.py'] + doma, cwd=ROOT, env=ENV, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        pis('\n'.join([l for l in r.stdout.split('\n') if l.startswith(('FAIL', 'OK'))][-6:])); kod = 1 if r.returncode else 0
+    return U.cekej(cil) or kod
 
 
 def _samotest():

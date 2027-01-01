@@ -8,12 +8,14 @@
 #  · Pouští se útoky, u kterých se od posledního zeleného běhu změnila kontrola, cílový soubor, útok sám nebo nástroj (totéž pravidlo jako
 #    klic() v protipriklady.py); jednou denně v noci všechny, i ty, jejichž kontrola stojí na souboru, který klíč nevidí.
 #  · Červený běh neutvoří nový základ: co nesedělo, pustí se znovu s dalším nahráním, dokud neprojde.
+#  · JEN_DOMA: kontroly, které potřebují něco z tohohle počítače; pustí je nahraj.py po nahrání.
 #  · Kdo nahrává přes nahraj.py, dočká se výsledku tam. Ostatním ho řekne smoke; nález starší než DLUH_H hodin nahrávání zastaví.
-# Zásady: stroj dostane jen veřejný obsah repa a žádný klíč. Výsledek se čte z veřejného API (60 dotazů za hodinu), chyby z ::error::.
+# Zásady: stroj dostane jen veřejný obsah repa a žádný klíč. Výsledek se čte z veřejného API (60 dotazů za hodinu pro celý počítač, první běh
+# je vyčerpal): proto jeden souhrn všech strojů (--souhrn) a řídké dotazy.
 #   python -X utf8 scripts/utils/utoky_github.py --stav            poslední běhy a co nesedí
 #   python -X utf8 scripts/utils/utoky_github.py --cekej <sha>     počká na běh, ve kterém commit je (nahraj.py)
 #   python -X utf8 scripts/utils/utoky_github.py --dluh            pro smoke
-#   python -X utf8 scripts/utils/utoky_github.py --vyber | --pust 1,2,3     jen na GitHubu (.github/workflows/zkousky-kontrol.yml)
+#   python -X utf8 scripts/utils/utoky_github.py --vyber | --pust 1,2,3 | --souhrn     jen na GitHubu (.github/workflows/zkousky-kontrol.yml)
 #   python -X utf8 scripts/utils/utoky_github.py --test            samotest (smoke přes verify_rychle_kontroly.py)
 # Kdyby GitHub nešel: python -X utf8 scripts/protipriklady.py pustí změněné útoky tady jako dřív.
 import datetime, hashlib, importlib.util, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
@@ -27,6 +29,7 @@ STROJU, NARAZ = 16, 2        # z 20 strojů účtu zbývají 4 na vydání appky
 PROHLIZEC = re.compile(r'chrome|appka_situace|prohlizec', re.I)
 VAHA_P, VAHA_B, VAHA_START = 25, 2, 45   # s: útok s prohlížečem, bez něj, první běh kontroly na čisté kopii
 DLUH_H = 24
+JEN_DOMA = {'verify_samotesty.py': 'pouští i GreynirCorrect (islandština), který je jen tady'}
 
 
 def git(*a, **kw):
@@ -102,6 +105,7 @@ def vyber():
     co = zmenene(nove, ja, strom('HEAD'), stare, ja_s, soubory_s)
     def prohlizec(k):
         with open(ROOT + '/scripts/' + k, encoding='utf-8') as f: return bool(PROHLIZEC.search(f.read()))
+    co = [i for i in co if nove[i][1] not in JEN_DOMA]
     skupiny = rozdel([(i, nove[i][1]) for i in co], prohlizec, STROJU)
     pis('::notice::zkoušky kontrol: %d z %d útoků na %d strojích, základ %s' % (len(co), len(nove), len(skupiny), (zaklad or 'žádný')[:7]))
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
@@ -115,17 +119,50 @@ def pust(seznam):
     import protipriklady as P
     cisla = [int(x) for x in seznam.split(',')]
     davky = rozdel([(i, P.PRIPADY[i][1]) for i in cisla], lambda k: bool(PROHLIZEC.search(open(ROOT + '/scripts/' + k, encoding='utf-8').read())), NARAZ)
+    def davka(c):
+        r = subprocess.run([sys.executable, '-X', 'utf8', ROOT + '/scripts/protipriklady.py', '--davka=' + ','.join(map(str, c))],
+                           capture_output=True, text=True, encoding='utf-8', errors='replace')
+        pis(r.stdout, r.stderr[-2000:]); return zhodnot(c, r.stdout, r.returncode, r.stderr)
     def jedna(x):
         time.sleep(x[0] * 2)   # git worktree add ne ve stejnou chvíli
-        t = time.time()
-        r = subprocess.run([sys.executable, '-X', 'utf8', ROOT + '/scripts/protipriklady.py', '--davka=' + ','.join(map(str, x[1]))],
-                           capture_output=True, text=True, encoding='utf-8', errors='replace')
-        pis(r.stdout, r.stderr[-2000:]); return zhodnot(x[1], r.stdout, r.returncode, r.stderr), time.time() - t
+        t = time.time(); return x[1], davka(x[1]), time.time() - t
     with ThreadPoolExecutor(NARAZ) as ex: v = list(ex.map(jedna, enumerate(davky)))
-    zle = [z for x, _ in v for z in x]
-    for z in zle: pis('::error::' + z[:900].replace('%', '%25'))
-    pis('::notice::%d útoků, chyb %d · %s' % (len(cisla), len(zle), ' + '.join('%d s' % s for _, s in v)))
+    # Cizí stroj je jednou rychlejší, jednou pomalejší (první běh: probliknutí tlačítka zkouška nestihla zahlédnout). Co nesedělo, zkusí se ještě
+    # jednou o samotě; teprve druhá chyba platí. Kolik se jich opravilo samo, je v hlášce.
+    zle, podruhe = [], 0
+    for c, chyb, _ in v:
+        if not chyb: continue
+        kont = {m.group(1) for m in (re.match(r'FAIL  (verify_[a-z0-9_]+\.(?:js|py))', z) for z in chyb) if m}
+        znovu = [i for i in c if P.PRIPADY[i][1] in kont] or c
+        z2 = davka(znovu); zle += z2; podruhe += len(chyb) - min(len(chyb), len(z2))
+    chyba_ven(zle)
+    pis('::notice::%d útoků, chyb %d, na druhý pokus %d · %s' % (len(cisla), len(zle), podruhe, ' + '.join('%d s' % s for _, _, s in v)))
     return 1 if zle else 0
+
+
+def chyba_ven(zle):
+    """Všechno jednou hláškou: GitHub ukáže z jednoho kroku nejvýš deset."""
+    if zle: pis('::error::' + '\n'.join(slouc(zle)).replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
+
+
+def slouc(zle):
+    ven = {}
+    for z in zle: ven[z[:900]] = ven.get(z[:900], 0) + 1
+    return [z + (' (%d útoků)' % n if n > 1 else '') for z, n in ven.items()]
+
+
+def hlasky(job):
+    return [x['message'] for x in api(job['check_run_url'] + '/annotations') if x['annotation_level'] == 'failure']
+
+
+def souhrn():
+    """Poslední krok běhu: chyby všech strojů do jedné hlášky, kterou si počítače přečtou jedním dotazem."""
+    ven = []
+    for j in api('runs/%s/jobs?per_page=100' % os.environ['GITHUB_RUN_ID'])['jobs']:
+        if not j['name'].startswith('stroj') or j['conclusion'] == 'success': continue
+        moje = [l for m in hlasky(j) for l in m.split('\n') if l.startswith('FAIL')]
+        ven += moje or ['FAIL  %s skončil bez výsledku (%s)' % (j['name'], j['conclusion'])]
+    chyba_ven(ven); return 1 if ven else 0
 
 
 def zhodnot(cisla, vypis, kod, chyba=''):
@@ -139,15 +176,9 @@ def zhodnot(cisla, vypis, kod, chyba=''):
 
 # ── výsledek (tady) ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def chyby(beh):
-    ven = []
-    for j in api('runs/%d/jobs?per_page=100' % beh['id'])['jobs']:
-        if j['conclusion'] in ('success', 'skipped', None): continue
-        try:
-            a = [x['message'] for x in api(j['check_run_url'] + '/annotations') if x['annotation_level'] == 'failure']
-        except (OSError, ValueError): a = []
-        moje = [x for x in a if x.startswith('FAIL')]
-        ven += moje or [j['name'] + ': ' + (a[0][:200] if a else str(j['conclusion']))]
-    return ven
+    prac = [j for j in api('runs/%d/jobs?per_page=100' % beh['id'])['jobs'] if j['conclusion'] not in ('success', 'skipped', None)]
+    s = next((j for j in prac if j['name'] == 'souhrn'), None)
+    return [l for m in hlasky(s) for l in m.split('\n') if l.startswith('FAIL')] if s else [j['name'] + ': ' + j['conclusion'] for j in prac]
 
 
 def stari_dluhu(b, ted):
@@ -175,7 +206,7 @@ def dluh():
         pis('OK    zkoušky kontrol na GitHubu: teď nejde zjistit (%s)' % str(e)[:80]); return 0
 
 
-def cekej(sha, minut=60, start=12):
+def cekej(sha, minut=60, start=15, kazdych=120):
     """0 = prošly, 1 = nesedí, 3 = nevím (běh nezačal, GitHub nejde)."""
     t0 = time.time(); videl = False
     while time.time() - t0 < minut * 60:
@@ -191,7 +222,7 @@ def cekej(sha, minut=60, start=12):
                     return 1 if zle else 0
         except (OSError, ValueError, KeyError): pass   # výpadek sítě nebo vyčerpané dotazy: zkusit za chvíli
         if not videl and time.time() - t0 > start * 60: break
-        time.sleep(75)
+        time.sleep(kazdych)
     pis('❔ ZKOUŠKY KONTROL: %s. Stav: utoky_github.py --stav; tady je pustí scripts/protipriklady.py' % ('nedoběhly do %d min' % minut if videl else 'GitHub je nespustil'))
     return 3
 
@@ -231,6 +262,7 @@ def samotest():
     chci('dávka bez výsledku je chyba', len(zhodnot([1, 2], '  ok   x\n', 0)) == 1 and zhodnot([1], '  ok   x\n', 0) == [] and len(zhodnot([1], 'FAIL  y\n', 1)) == 1)
     ted = datetime.datetime(2027, 1, 3, tzinfo=datetime.timezone.utc)
     b = lambda c, kdy, st='completed': {'status': st, 'conclusion': c, 'created_at': kdy + 'T00:00:00Z'}
+    chci('stejná chyba jednou s počtem', slouc(['FAIL a', 'FAIL a', 'FAIL b']) == ['FAIL a (2 útoků)', 'FAIL b'])
     chci('zelený poslední běh = bez dluhu', stari_dluhu([b('success', '2027-01-02'), b('failure', '2027-01-01')], ted) is None)
     chci('dluh se počítá od prvního červeného', stari_dluhu([b(None, '2027-01-03', 'in_progress'), b('failure', '2027-01-02'), b('failure', '2027-01-01'), b('success', '2026-12-31')], ted) == 48)
     for x in zle: pis('FAIL  utoky_github.py: ' + x)
@@ -243,7 +275,8 @@ if __name__ == '__main__':
     if a == ['--test']: sys.exit(samotest())
     if a == ['--vyber']: sys.exit(vyber())
     if a == ['--dluh']: sys.exit(dluh())
+    if a == ['--souhrn']: sys.exit(souhrn())
     if a == ['--stav']: sys.exit(stav())
     if len(a) == 2 and a[0] == '--pust': sys.exit(pust(a[1]))
     if len(a) == 2 and a[0] == '--cekej': sys.exit(cekej(git('rev-parse', a[1]).stdout.strip()))
-    pis('utoky_github.py umí: --stav · --cekej <sha> · --dluh · --vyber · --pust 1,2 · --test'); sys.exit(2)
+    pis('utoky_github.py umí: --stav · --cekej <sha> · --dluh · --vyber · --pust 1,2 · --souhrn · --test'); sys.exit(2)

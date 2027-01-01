@@ -56,7 +56,9 @@ function zije(soubor, pid, mez) {
   try { if (Date.now() - fs.statSync(soubor).mtimeMs > (mez || STARE_MS)) return false; } catch (e) { return false; }
   try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
 }
-const PREPINACE = ['--disable-audio-output', '--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-default-apps', '--disable-sync',
+// Animace vždy zapnuté (2027-01-01): stroje GitHubu je mají ve Windows vypnuté, appka pak správně nic nehýbe a zkoušky pohybu padaly. Omezený pohyb si
+// zkouška zapíná sama (Emulation.setEmulatedMedia), to má přednost.
+const PREPINACE = ['--force-prefers-no-reduced-motion', '--disable-audio-output', '--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-default-apps', '--disable-sync',
   '--disable-component-extensions-with-background-pages', '--disable-features=OptimizationHints,OptimizationGuideModelDownloading,Translate,MediaRouter'];
 // Opakování vlastní: rmSync s maxRetries skončil po prvním zamčeném souboru a 3 profily z 15 zůstaly (pre-push 2026-12-28).
 function uklid(d, pokusu) {

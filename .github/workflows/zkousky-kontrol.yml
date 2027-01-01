@@ -13,6 +13,7 @@ on:
 permissions:
   contents: read
   actions: read   # poslední zelený běh = základ výběru
+  checks: read    # souhrn čte chyby strojů
 
 # Další push nečeká ve frontě vícekrát: rozběhnutý doběhne a z čekajících zůstane nejnovější, který v sobě má i ty před ním.
 concurrency:
@@ -71,3 +72,16 @@ jobs:
         env:
           UTOKY: ${{ matrix.s.utoky }}
         run: python -X utf8 scripts/utils/utoky_github.py --pust "$UTOKY"
+
+  souhrn:
+    needs: utoky
+    if: ${{ always() && needs.utoky.result == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -X utf8 scripts/utils/utoky_github.py --souhrn
