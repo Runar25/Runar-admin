@@ -224,11 +224,8 @@
 ## 2027-01-01 (14) — Nahrávání končí první chybou a výsledek bere ze serveru; pády se procházejí každý týden
 
 - **Rozhodl:** owner 2027-01-01 (pokyn): *„projdi ty ukoly ktere ti spadly, nedokoncili se nebo meli jiny problem“*.
-- **Nález:** od 2026-12-30 skončilo 17 úloh CODE-tune jako „failed“. Pět jich nahrálo (pre-push pošle commit sám a původní push vrátí chybu),
-  sedm zastavila zkouška, o které se vědělo až po doběhnutí všech (34 minut až 3 hodiny), tři zastavil smoke, jedna měla chybný příkaz,
-  jedna vypršela. Nic se neztratilo a žádná nezůstala nedodělaná.
-- **Co:** `scripts/utils/nahraj.py` (rychlé kontroly → útoky, změněné kontroly první → push) skončí první chybou a běží z kopie commitu, takže
-  mezitím jde pracovat. `scripts/utils/pady.py` vypíše, co v konverzacích spadlo; krok 3 týdenního úklidu.
+- **Nález:** od 2026-12-30 skončilo 17 úloh CODE-tune jako „failed“. Pět jich nahrálo (pre-push pošle commit sám a původní push vrátí chybu), sedm zastavila zkouška, o které se vědělo až po doběhnutí všech (34 minut až 3 hodiny), tři zastavil smoke, jedna měla chybný příkaz, jedna vypršela. Nic se neztratilo a žádná nezůstala nedodělaná.
+- **Co:** `scripts/utils/nahraj.py` (rychlé kontroly → útoky, změněné kontroly první → push) skončí první chybou a běží z kopie commitu, takže mezitím jde pracovat. `scripts/utils/pady.py` vypíše, co v konverzacích spadlo; krok 3 týdenního úklidu.
 - **Hranice:** smoke v pre-push zůstává celý a rozhoduje. Rozběhnuté útoky po chybě doběhnou. Proč úloha spadla, pady.py neříká.
 - **Nosič:** smoke ㊆ (`verify_rychle_kontroly.py` pouští samotest), dva útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `RUNAR_UDRZBA.md`, `docs/pravidla.md`, `memory/push-jednou-na-ukol.md`
@@ -242,3 +239,10 @@
 - **Hranice:** důvody zapisuje člověk nebo session, stroj jen počítá, že jsou aspoň dva. Devět textů je malý vzorek.
 - **Nosič:** `scripts/utils/zkousky_v4.js` (`MIN_DUVODU`, útoky v `--test`, volá ho `scripts/verify_kostra_v4.js`).
 - Affected doc(s): `kostra/zkousky-v4.json`, `kostra/vrstvy-v4.md`, `docs/eval/2027-01-01-zkousky-definic/README.md`, karty V4, `docs/stav/CODE-v4.md`.
+
+## 2027-01-01 (16) — Návody jsou jedno slovo u názvu obrazovky a panel shora
+
+- **Rozhodl:** owner 2027-01-01 (rozhodnutí, W-68): *„ano, dej do dnešní appky jen HOW IT WORKS“*. Důvod: *„aby to nezabiralo moc mista pro neco co muze byt dulezitejsi“*. Mění 2026-12-29 (1), panel z boku.
+- **Co:** oba řádky nad formulářem pryč (116 px), HOW IT WORKS / SVONA LES RÚNAR vpravo u názvu obrazovky čtení, oba návody jako záložky panelu zpod lišty, text na střed. Kde se slova nevejdou, stojí „?“. **Naše volba, owner ji ještě neviděl:** kadidlo přešlo z nadpisu do záložky BEFORE WE BEGIN; jméno člověka za nadpisem zaniklo s ním; u hotového čtení stojí na tom místě „Aa“.
+- **Nosič:** `verify_zpet.js`, `verify_telefon.js`, `verify_jine_zobrazeni.js` (E), `verify_wts.js`, šest útoků. Skutečný telefon nezkoušen.
+- Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`, `RUNAR_DESIGN.md`; řádek „heading“ v `kostra/cteni-v2.md` předán CODE-v4.

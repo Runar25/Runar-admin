@@ -153,16 +153,23 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
     await klik('#nav-back'); await klid();
     rekni(await vidim('#reader-setup') && !await vidim('#reader-output') && !await vidim('#nav-back'), '‹ BACK z hotového čtení vede na formulář');
 
-    poj.krok('návod z boku');
+    poj.krok('návod');
     const pan = 'navodOtevreny()', cekPan = async (o) => { await az(`navodOtevreny() === ${o} && !_navod.bezi`, 2500); await sleep(60); return await ev(pan) === o; };
-    await klik('#read-guide-lbl'); const p1 = await cekPan(true); await klik('#navod-dal'); const p2 = await ev(`document.getElementById('navod-kde').textContent`);
+    await klik('#jak-btn'); const p1 = await cekPan(true); await klik('#navod-dal'); const p2 = await ev(`document.getElementById('navod-kde').textContent`);
     await zpetTelefonu(); const p3 = await cekPan(false) && await vidim('#reader-setup') && await ev(`activeAppTab`) === 'reading';
-    rekni(p1 && p2.indexOf('2 /') === 0 && p3, 'nadpis návodu otevře panel, šipka listuje a tlačítko zpět telefonu panel zavře a zůstane ve čtení', JSON.stringify([p1, p2, p3]));
-    await klid(); await klik('#reader-card1-lbl'); await cekPan(true); const p4 = await ev(`!document.getElementById('navod-ritual').hidden && document.getElementById('ritual-box').textContent.length > 50`);
-    await ev(`window.__cl = document.elementFromPoint(10, 400); window.__cl.click(); 1`); const p5 = await ev(`window.__cl.id === 'navod-clona'`) && await cekPan(false);
-    rekni(p4 && p5, 'BEFORE WE BEGIN otevře druhou záložku a ťuknutí vedle panel zavře', JSON.stringify([p4, p5]));
+    rekni(p1 && p2.indexOf('2 /') === 0 && p3, 'HOW IT WORKS otevře panel, šipka listuje a tlačítko zpět telefonu panel zavře a zůstane ve čtení', JSON.stringify([p1, p2, p3]));
+    await klid(); await klik('#jak-btn'); await cekPan(true); await klik('#navod-tab-ritual'); const p4 = await ev(`!document.getElementById('navod-ritual').hidden && document.getElementById('ritual-box').textContent.length > 50`);
+    await ev(`window.__cl = document.elementFromPoint(innerWidth / 2, innerHeight - 12); window.__cl.click(); 1`); const p5 = await ev(`window.__cl.id === 'navod-clona'`) && await cekPan(false);
+    rekni(p4 && p5, 'BEFORE WE BEGIN je druhá záložka a ťuknutí vedle panel zavře', JSON.stringify([p4, p5]));
+    // 2027-01-01: lišta zůstává nad panelem → totéž slovo ho zavře a ťuknutí do lišty také, ale nic jiného neudělá; šipky při listování neuskakují
+    await klid(); await klik('#jak-btn'); await cekPan(true); const w1 = await ev(`document.getElementById('jak-btn').getAttribute('aria-expanded')`);
+    const kdeS = []; for (let i = 0; i < 5; i++) { kdeS.push(await ev(`Math.round(document.getElementById('navod-dal').getBoundingClientRect().top)`)); await klik('#navod-dal'); }
+    await klik('#jak-btn'); const w2 = await cekPan(false); await klid(); await klik('#jak-btn'); await cekPan(true);
+    await klik('#nav-sipka'); const w3 = await cekPan(false) && !await ev('_navOte()');
+    rekni(w1 === 'true' && w2 && w3, 'týmž slovem se panel zavře; ťuknutí do lišty ho zavře a nic jiného neotevře', JSON.stringify([w1, w2, w3]));
+    rekni(new Set(kdeS).size === 1, 'šipka na další stránku stojí na všech stránkách návodu na stejném místě', JSON.stringify(kdeS));
     await klid(); await ev(`navodOtevri('guide'); 1`); await cekPan(true);
-    const tahni = (d) => ev(`(async () => { const l = document.getElementById('navod-list'), p = document.querySelector('#read-guide p'), u = (t, x) => p.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 1, clientX: x, clientY: 300 }));
+    const tahni = (d) => ev(`(async () => { const l = document.getElementById('navod-list'), p = document.querySelector('#read-guide p'), u = (t, x) => p.dispatchEvent(new PointerEvent(t, { bubbles: true, pointerId: 1, clientX: 200, clientY: 420 - x }));
       l.setPointerCapture = () => {}; u('pointerdown', 120); for (let i = 1; i <= 8; i++) { u('pointermove', 120 + ${d} * i / 8); await new Promise((r) => setTimeout(r, 40)); } u('pointerup', 120 + ${d}); return 1; })()`);
     await tahni(50); await sleep(350); const p6 = await ev(pan); await tahni(190); const p7 = await cekPan(false);
     rekni(p6 && p7, 'krátké odsunutí prstem panel vrátí, delší ho zavře', JSON.stringify([p6, p7])); await klid();

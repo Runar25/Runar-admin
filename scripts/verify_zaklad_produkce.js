@@ -98,7 +98,7 @@ const ZAKLAD = String.raw`(function (stav) {
   // 2026-12-27 (DECISIONS 2026-12-27 (4)): „?“ = vysvětlení, 1,35 × svého textu; šipka = rozbalí další obsah, kreslená 12 × 6 px. „+“ nikde.
   // (Do té doby „+“ 1,35 × textu; owner 2026-10-27 „jak to, že jsi nenačetl, jak má být velké plus?“ — §30, proto to hlídá stroj.)
   // ▾ u jména kreslená (clip-path), ne znak písma — znak má střed inkoustu jinde než střed boxu a při otočení poskočí.
-  document.querySelectorAll('[aria-expanded],#read-guide-lbl').forEach(function (el) {   // nadpis návodu od 2026-12-29 otevírá panel, „?“ má dál
+  document.querySelectorAll('[aria-expanded]').forEach(function (el) {
     if (!vid(el)) return;
     var a = getComputedStyle(el, '::after'), x = el.querySelector('.xp-plus'), kdo = '#' + (el.id || el.getAttribute('data-hint') || el.className);
     if (a.content === '"+"' || (x && x.textContent.trim())) ch.push(stav + ': ' + kdo + ' má „+“ místo „?“ nebo šipky');
@@ -195,12 +195,12 @@ async function main() {
     st.push(...await ev(ZAKLAD + '("samotest")'));
     await ev("document.querySelector('#reader-hero img[src*=\"runar-portrait\"]').style.display = ''; showAppTab('reading'); 1");
     if (!sabot || !st.some((c) => /mode-btn-norns/.test(c)) || !st.some((c) => /fotka skrytá/.test(c))) chyby.push('SAMOTEST: kontrola nepoznala skryté Norny nebo fotku — ' + JSON.stringify(st));
-    // Samotest rozbalovačů (2026-10-27): zmenšené „?“ u How a reading works a ▾ jako znak písma musí kontrola poznat.
-    await ev("(function(){ resetReader(); var st = document.createElement('style'); st.id = '__rozbSab'; st.textContent = '.guide-lbl::after{font-size:1em !important}.auth-user::after{clip-path:none !important}'; document.head.appendChild(st); var l = document.getElementById('auth-user-label'); if (l) l.style.display = 'block'; return 1; })()");
+    // Samotest rozbalovačů (2026-10-27): zmenšené „?“ u popisku formuláře a ▾ jako znak písma musí kontrola poznat.
+    await ev("(function(){ resetReader(); var st = document.createElement('style'); st.id = '__rozbSab'; st.textContent = '.hint-tgl::after{font-size:1em !important}.auth-user::after{clip-path:none !important}'; document.head.appendChild(st); var l = document.getElementById('auth-user-label'); if (l) l.style.display = 'block'; return 1; })()");
     await cekej(300);
     const sr = await ev(ZAKLAD + '("samotest rozbalovačů")');
     await ev("(function(){ var st = document.getElementById('__rozbSab'); if (st) st.remove(); return 1; })()");
-    if (!sr.some((c) => /„\?“ u #read-guide-lbl/.test(c)) || !sr.some((c) => /▾ u jména/.test(c))) chyby.push('SAMOTEST: kontrola nepoznala zmenšené „?“ nebo ▾ jako znak písma — ' + JSON.stringify(sr));
+    if (!sr.some((c) => /„\?“ u #\S+ je 1\.00/.test(c)) || !sr.some((c) => /▾ u jména/.test(c))) chyby.push('SAMOTEST: kontrola nepoznala zmenšené „?“ nebo ▾ jako znak písma — ' + JSON.stringify(sr));
     // Samotest chyb za běhu: volání funkce, která neexistuje, mimo ev() (v setTimeout) — musí ho zachytit Runtime.exceptionThrown
     await ev("setTimeout(function () { __zakladSamotestNeexistuje(); }, 0); 1");
     await cekej(400);

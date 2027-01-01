@@ -485,35 +485,25 @@ body:has(#side-panel.open) #br-btn{display:none;}
 #cd-listen{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease,margin .5s ease;} #cd-listen>div{overflow:hidden;min-height:0;} #cd-listen.on{grid-template-rows:1fr;margin-bottom:26px;}
 @media (prefers-reduced-motion:reduce){#cd-listen{transition:none;}}
 .coll-audio-text{color:var(--read);line-height:var(--read-line);}
-/* Návod pod statickou runou (2026-09-23). Popisek = týž vzhled jako popisek Asku (malé kapitálky,
-   +/−), ale vlastní třída: .ask-lbl dědí font a barvu z rodiče, v Kolekci by vypadal jinak. */
-/* 2026-09-24 (KUKY: „vypadá jako úplně nový font… nemá pod sebou mezeru, je nalepené na rámečku“):
-   tlačítko nedědí písmo rodiče, takže bez font-family kreslilo systémové bezpatkové. Teď týž vzhled
-   jako „✦ HOW RÚNAR SEES THE RUNE“ v Kolekci (Cinzel, zlatá) a mezera pod ním. */
-.guide-lbl{background:none;border:0;padding:0;cursor:pointer;display:block;width:100%;text-align:center;
-  font-family:'Cinzel',serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
-  margin:4px 0 14px;}   /* 2026-10-15: 20 → 14 px (bod 3 návrhu mezer; týž štítek v Kolekci) */
-.guide-lbl:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
 /* Tlačítkem je celý popisek i s „?“ (owner 2026-10-20) — proto dědí rozestup a velká písmena; výplň zvětší plochu pro prst, řádek neposune. */
 .hint-tgl{background:none;border:0;padding:8px 0;margin:-8px 0;font:inherit;line-height:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:pointer;}
 .hint-tgl:focus-visible{outline:1px solid var(--gold);outline-offset:3px;}
 /* ── OTAZNÍK A ŠIPKA (2026-12-27, DECISIONS 2026-12-27 (4); do té doby „+“ na obojí, owner: „možná plus by měl být otazník“) ──
-   „?“ za textem = je tu vysvětlení: u popisků formuláře (.hint-tgl) se promění v pár slov (.hint-veta) v tomtéž řádku, u „How a reading
-   works“ otevře panel z boku. Šipka = rozbalí se další obsah, táž jako u názvu obrazovky (.nav-sipka); otevřená míří nahoru. Obojí v barvě svého
+   „?“ za textem = je tu vysvětlení: u popisků formuláře (.hint-tgl) se promění v pár slov (.hint-veta) v tomtéž řádku, 
+   u slova HOW IT WORKS stojí samo, když se slova vedle názvu nevejdou. Šipka = rozbalí se další obsah, táž jako u názvu obrazovky (.nav-sipka); otevřená míří nahoru. Obojí v barvě svého
    textu; nositel je vždy tlačítko s aria-expanded. Dvě podoby šipky: ::after a <span class="xp-plus"> tam, kde text plní JS. */
-.hint-tgl::after,.guide-lbl::after{content:"?";display:inline-block;margin-left:.6em;font-family:'Cinzel',serif;font-size:1.35em;line-height:1;color:inherit;}
+.hint-tgl::after,.jak-uzko::after{content:"?";display:inline-block;margin-left:.6em;font-family:'Cinzel',serif;font-size:1.35em;line-height:1;color:inherit;}
 .hint-tgl[aria-expanded="true"]::after{content:none;}
 .hint-tgl[aria-expanded="true"]{white-space:nowrap;}
 @media(max-width:359px){.hint-tgl[aria-expanded="true"]{white-space:normal;}}   /* 2026-12-30: na 320 px věta přetékala a stránka se posouvala do stran */
 .hint-veta{margin-left:.5em;font-family:'Literata',serif;font-size:var(--t);line-height:1;letter-spacing:0;text-transform:none;color:var(--muted);}
-.ask-lbl::after,#reader-card1-lbl::after,.xp-plus{content:"";display:inline-block;flex-shrink:0;width:12px;height:6px;margin-left:.75em;vertical-align:middle;position:relative;top:-1px;
+.ask-lbl::after,.xp-plus{content:"";display:inline-block;flex-shrink:0;width:12px;height:6px;margin-left:.75em;vertical-align:middle;position:relative;top:-1px;
   background:currentColor;transition:transform .25s ease;-webkit-mask:var(--sipka) center/contain no-repeat;mask:var(--sipka) center/contain no-repeat;}
 .xp-plus{margin-left:0;align-self:center;color:var(--gold);}   /* stojí vedle textu v řádku s mezerou */
 .ask-lbl[aria-expanded="true"]::after,[aria-expanded="true"] .xp-plus{transform:rotate(180deg);}
-#reader-card1-lbl::after{transform:rotate(-90deg);}   /* míří doprava: otevře panel z boku (2026-12-29) */
 [role="button"][aria-expanded]:focus-visible{outline:1px solid var(--gold);outline-offset:3px;}
 [aria-expanded]{-webkit-tap-highlight-color:transparent;}   /* ťuknutí na rozbalovač „+“ nebliká celým řádkem (hlášení 0c56a131, 2026-11-19); klávesnici zůstává focus-visible */
-@media (prefers-reduced-motion:reduce){.ask-lbl::after,#reader-card1-lbl::after,.xp-plus{transition:none;}}
+@media (prefers-reduced-motion:reduce){.ask-lbl::after,.xp-plus{transition:none;}}
 .guide{margin-top:14px;}
 /* „Where to start“ (2026-10-11, DECISIONS (65)) — okno appky (.modal); zavření ho zmenší a zasune do „How a reading works“
    (transform z closeWhereToStart v runar-app.js), závoj zmizí a popisek se dvakrát rozzáří. Bez animací (prefers-reduced-motion) jen rozzáření. */
@@ -581,36 +571,32 @@ body:has(#side-panel.open) #br-btn{display:none;}
    tady zůstalo“. Desktop si oba rámečky nechává. */
 @media(max-width:480px){#reader-setup,#reader-rune-card{background:none;border:none;padding:0;}}
 .card-lbl{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--gold);margin-bottom:16px;}
-/* 2026-10-27: BEFORE WE BEGIN je rozbalovač rituálu — tlačítko bez vlastního vzhledu, vypadá jako dřív (vzor .guide-lbl). */
-button.card-lbl{background:none;border:0;padding:0;cursor:pointer;display:block;text-align:left;}
-button.card-lbl:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
-/* ── NÁVOD Z BOKU (2026-12-29, owner k náhledu docs/nahledy/2026-12-28-prostredi-v4.html: „je dobra. pouzijem“) ── „How a reading works“
-   a BEFORE WE BEGIN: na formuláři jen řádek s nadpisem, text v panelu, který vyjede zprava (navod* v runar-app.js). Do té doby dva papíry
-   rozvíjené přes formulář. Vlevo zůstává pruh stránky, ať je vidět, že panel jde zavřít ťuknutím vedle. */
-.navod-rada{display:flex;align-items:center;min-height:44px;margin:4px 0 14px;}
-.navod-rada > button{margin:0;min-height:44px;} .navod-rada > .guide-lbl{font-size:var(--po);}
-.navod{position:fixed;inset:0;z-index:160;} .navod[hidden]{display:none;}
+/* ── NÁVOD (2026-12-29 z boku; od 2027-01-01 shora, W-68) ── HOW IT WORKS a BEFORE WE BEGIN: panel vyjede zpod lišty (navod* v runar-app.js),
+   text na střed (owner 2027-01-01 „na byt na stred“). Lišta zůstává nad ním, aby šlo panel zavřít týmž slovem; dole zůstává pruh stránky. ── */
+.navod{position:fixed;left:0;right:0;top:var(--pod-listou,76px);bottom:0;z-index:49;overflow:hidden;} .navod[hidden]{display:none;}
 .navod-ote{overflow:hidden;} .navod-ote #br-btn{display:none;}   /* tlačítko hlášení leželo přes šipku na další stránku (jako u menu) */
 .navod-clona{position:absolute;inset:0;background:rgba(3,5,9,.62);}
-.navod-list{position:absolute;top:0;right:0;bottom:0;width:min(86%,440px);display:flex;flex-direction:column;padding:10px 20px calc(14px + env(safe-area-inset-bottom));
-  background:radial-gradient(ellipse 120% 55% at 50% 0%,rgba(46,74,112,.4) 0%,transparent 55%),var(--bg);border-left:1px solid var(--gold-soft);box-shadow:-18px 0 40px rgba(0,0,0,.6);touch-action:pan-y;}
-.navod-hlava{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);margin-bottom:20px;flex:none;}
+.navod-list{position:absolute;top:0;left:0;right:0;max-width:640px;max-height:calc(100% - 28px);margin:0 auto;display:flex;flex-direction:column;padding:2px 20px 10px;text-align:center;
+  background:radial-gradient(ellipse 120% 55% at 50% 0%,rgba(46,74,112,.4) 0%,transparent 55%),var(--bg);border-bottom:1px solid var(--gold-soft);box-shadow:0 18px 40px rgba(0,0,0,.6);touch-action:none;}
+@media(min-width:641px){.navod-list{border:1px solid var(--gold-soft);border-top:0;}}
+.navod-hlava{display:flex;align-items:center;gap:6px;margin:4px 0 8px -8px;flex:none;}
 .navod-hlava .side-panel-close{margin-right:-12px;}
-.navod-zalozky{display:flex;gap:18px;min-width:0;}
-.navod-zalozky button{min-height:52px;padding:6px 0;background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;cursor:pointer;text-align:left;
-  font-family:'Cinzel',serif;font-size:var(--po);letter-spacing:1px;line-height:1.35;text-transform:uppercase;color:var(--muted);}
+.navod-zalozky{flex:1;display:flex;justify-content:center;gap:12px;min-width:0;padding-left:14px;}
+.navod-zalozky button{min-height:44px;padding:6px 0;background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;
+  font-family:'Cinzel',serif;font-size:var(--po);letter-spacing:.6px;line-height:1.35;text-transform:uppercase;color:var(--muted);}
 .navod-zalozky button[aria-selected="true"]{color:var(--gold);border-bottom-color:var(--gold);}
-.navod-text{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;} .navod-text[hidden]{display:none;}
+.navod-text{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;} .navod-text.roluje{touch-action:pan-y;} .navod-text[hidden]{display:none;}
 .navod-text::-webkit-scrollbar{display:none;}
 .navod .guide{margin:0;} .navod .guide p{margin:0 0 1em;animation:temaVyznam .3s ease both;} .navod .guide p:last-child{margin-bottom:0;}
-.navod-strany{flex:none;display:flex;align-items:center;justify-content:space-between;margin:0 -12px;color:var(--gold-soft);font-family:'Cinzel',serif;font-size:var(--po);letter-spacing:1px;}
+.navod-strany{flex:none;display:flex;align-items:center;justify-content:center;gap:26px;margin-top:4px;color:var(--gold-soft);font-family:'Cinzel',serif;font-size:var(--po);letter-spacing:1px;}
 .navod-strany[hidden]{display:none;}
 .navod-strany button{width:44px;height:44px;background:none;border:0;color:var(--gold);font-size:22px;cursor:pointer;} .navod-strany button:disabled{opacity:.25;cursor:default;}
 .navod button:focus-visible{outline:1px solid var(--gold);outline-offset:-4px;}
 @media (prefers-reduced-motion:reduce){.navod .guide p{animation:none;}}
-/* Kadidlo před BEFORE WE BEGIN (owner 2026-10-30: K1 „tyčinka šikmo v misce… bez těch čárek nad tyčkou“; kouř z náhledu „výborně“):
-   v klidu jen miska a tyčinka; jednou za načtení appky, když nadpis dojede na obrazovku, tyčinka chytne žár a ~4 s z ní stoupá měkký kouř —
-   délka roste rovnoměrně 3 s (pathLength=100), pořád vychází z konce tyčinky a vítr ho jen postupně víc ohýbá doprava přes první písmena. */
+/* Kadidlo v záložce BEFORE WE BEGIN (owner 2026-10-30: K1 „tyčinka šikmo v misce… bez těch čárek nad tyčkou“; kouř z náhledu „výborně“):
+   v klidu jen miska a tyčinka; po otevření záložky tyčinka chytne žár a ~4 s z ní stoupá měkký kouř —
+   délka roste rovnoměrně 3 s (pathLength=100), pořád vychází z konce tyčinky a vítr ho jen postupně víc ohýbá doprava. */
+.kadidlo{height:34px;margin:14px 0 12px;color:var(--gold);} .kadidlo svg{width:34px;height:34px;overflow:visible;filter:drop-shadow(0 0 2.5px rgba(255,191,0,.55));}
 .kad-zhava{fill:var(--gold);stroke:none;opacity:0;}
 .kad-dym{fill:none;stroke:var(--kour);stroke-linecap:round;opacity:0;stroke-dasharray:100;stroke-dashoffset:100;}
 .kad-d1{stroke-width:3.2;}.kad-d2{stroke-width:4.6;}.kad-d3{stroke-width:2.6;}
@@ -1354,7 +1340,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
    docs/nahledy/2026-12-26-cela-appka/). Dvě hustoty: ČTENÍ = jeden text je důvod obrazovky (mění ho „Aa“), PŘEHLED = víc věcí naráz.
    Hodnoty stupňů vlastní :root (--t, --pole, --jm, --hl, --tl, --po, --dr). Nový text = přidat sem selektor, ne psát font-size k pravidlu. ── */
 /* 1 čtení */
-/* Pod runou nebo nadpisem uprostřed stojí uprostřed i text; co začíná vlevo, zůstává vlevo: řádky deníku, poznámka, návod, odpověď pod otázkou
+/* Pod runou nebo nadpisem uprostřed stojí uprostřed i text; co začíná vlevo, zůstává vlevo: řádky deníku, poznámka, odpověď pod otázkou
    s čárou (owner 2026-12-30: „kde je nadpis, centrovat doprostřed… v deníku je runa zarovnaná vlevo, také text zůstane vlevo“) */
 .out-txt,#tree-reading-body,.coll-rune-text p,.coll-detail-shape,.coll-audio-text,.rlbl-tvar,#rod-cteni,.layer1 .jcard-text{text-align:center;}
 .out-txt.ask-answer{text-align:left;}
@@ -1378,7 +1364,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 /* 7 tlačítko */
 .btn-voice,.btn-random,.btn-upgrade,.btn-half,.ask-btn,.redeem-btn,.journey-nm{font-size:var(--tl);letter-spacing:1.5px;}
 /* 8 popisek */
-.flbl,.card-lbl,.guide-lbl,.auth-lbl,.redeem-lbl,.side-panel-lbl,.sp-item,.reading-mode-btn,.mode-btn,.lang-btn,.journey-per button,.tree-rune-label,.layer1-lbl,.layer2-lbl,.name-card-lbl,.side-panel-brand,.auth-user,.brand,.coll-no-audio,.journal-empty,.j-month,.tema-nad,.tree-intro-title,.nav-back{font-size:var(--po);}
+.flbl,.card-lbl,.auth-lbl,.redeem-lbl,.side-panel-lbl,.sp-item,.reading-mode-btn,.mode-btn,.lang-btn,.journey-per button,.tree-rune-label,.layer1-lbl,.layer2-lbl,.name-card-lbl,.side-panel-brand,.auth-user,.brand,.coll-no-audio,.journal-empty,.j-month,.tema-nad,.tree-intro-title,.nav-back{font-size:var(--po);}
 .flbl,.auth-lbl,.side-panel-lbl,.sp-item,.name-card-lbl{letter-spacing:1.5px;}
 /* 9 drobné: nic menšího v appce není */
 .jcard-date,.jcard-srune,.jcard-life-rune,.vyz-misto,.j-tab,.j-rozbal,.j-next button,.journal-filter-select,.auth-divider,.rlbl-cast,.dd-tier,.dd-balance,#sp-pata #sp-privacy-link,.sp-delete-btn,.audio-player-lbl,.sp-toggle,.opus-toggle,.img-pin-lbl,.rb-n,.coll-name,.rb-t,.coll-tr,.opt,#sp-higher-lbl,#wts-later,.pocet-cteni{font-size:var(--dr);}
@@ -1424,7 +1410,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 #atab-collection{grid-column:1/3;}
 .nav-no-day #atab-collection{grid-column:auto;}   /* nepřihlášený nemá runu dne: čtyři položky po dvou, vlevo co leží vlevo od Rúnara */
 .nav-no-day #atab-liferune{order:-1;} .nav-no-day #atab-journal{order:1;}
-.nav-back:focus-visible,.nav-sipka:focus-visible,.nav-polozka:focus-visible,.nav-strana:focus-visible,.nav-pin:focus-visible,.aa-btn:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:-6px;}
+.nav-back:focus-visible,.nav-sipka:focus-visible,.nav-polozka:focus-visible,.nav-strana:focus-visible,.nav-pin:focus-visible,.aa-btn:focus-visible,.jak-btn:focus-visible{outline:1px solid rgba(255,191,0,.55);outline-offset:-6px;}
 @media(min-width:561px) and (max-width:999px){.nav-nab{padding-left:calc(50% - 260px);padding-right:calc(50% - 260px);}}
 
 /* obrazovky */
@@ -1561,8 +1547,14 @@ html:not(.nav-tah) .appka.jen-runar .app{display:none;}
 .aa-btn{display:none;position:absolute;right:4px;top:100%;z-index:3;width:44px;height:44px;margin-top:-9px;background:none;border:0;cursor:pointer;
   font-family:'Cinzel',serif;font-size:14px;line-height:1;color:var(--gold);-webkit-tap-highlight-color:transparent;}
 .ma-text .aa-btn{display:block;}
+/* HOW IT WORKS: na témže místě jako „Aa“, které stojí až u textu ke čtení; nikdy oboje naráz. Menší a tlumenější než název obrazovky. */
+.jak-btn{position:absolute;right:0;top:100%;z-index:3;height:44px;margin-top:-9px;padding:0 12px 0 6px;background:none;border:0;cursor:pointer;white-space:nowrap;text-transform:uppercase;
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:.5px;line-height:1;color:var(--muted);-webkit-tap-highlight-color:transparent;}
+.jak-btn[hidden],.ma-text .jak-btn{display:none;} .jak-btn:hover,.jak-btn[aria-expanded="true"]{color:var(--gold);}
+.jak-uzko{min-width:44px;} .jak-uzko span{position:absolute;right:12px;top:0;visibility:hidden;} .jak-uzko::after{margin-left:0;}
 @media(min-width:1000px){
-  .aa-btn{right:98px;margin-top:-8px;} .nav-ote .aa-btn{right:64px;margin-top:1px;} .nav-pripnuto .aa-btn{right:64px;top:auto;bottom:1px;margin:0;}
+  .aa-btn,.jak-btn{right:98px;margin-top:-8px;} .nav-ote .aa-btn,.nav-ote .jak-btn{right:64px;margin-top:1px;} .nav-pripnuto .aa-btn,.nav-pripnuto .jak-btn{right:64px;top:auto;bottom:1px;margin:0;}
+  .jak-btn{font-size:var(--dr);letter-spacing:1px;}
 }
 .aa-okno{text-transform:uppercase;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:14px 16px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--gold-dim);box-shadow:0 -10px 30px rgba(0,0,0,.6);}
 .aa-okno > div{display:flex;gap:18px;max-width:560px;margin:0 auto;}

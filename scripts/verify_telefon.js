@@ -204,25 +204,20 @@ const MERENI = `(() => {
       showAppTab('journal'); await sl(150); if (!a.paused) v.push('hlas hraje dál po přepnutí záložky'); showAppTab('reading');
       svickaStop('cap'); _hlasMisto(false); _hdr = null;
       setLang('is'); await sl(300);
-      // 2026-10-31 (owner „kadidlo níž než text, znova, tohle už tu bylo“ — podruhé, proto kontrola): střed kresby kadidla (bez kouře)
-      // = střed verzálek nadpisu ±1 px; měří inkoust, ne rámeček (rámeček ikony je čtverec, kresba K1 v něm sedí níž)
-      var kl = document.getElementById('reader-card1-lbl'), kz = document.createElement('span');
-      kz.style.cssText = 'display:inline-block;width:1px;height:0;vertical-align:baseline'; kl.appendChild(kz);
-      var kb = kz.getBoundingClientRect().bottom; kl.removeChild(kz);
-      var kcs = getComputedStyle(kl), kc = document.createElement('canvas').getContext('2d'); kc.font = kcs.fontWeight + ' ' + kcs.fontSize + ' ' + kcs.fontFamily;
-      var kv = kb - kc.measureText('B').actualBoundingBoxAscent / 2, kt = 1e9, kd = -1e9;
-      [].forEach.call(document.querySelectorAll('#card1-ikona svg > path'), function (p) { var b = p.getBBox(), M = p.getScreenCTM();
-        [b.y, b.y + b.height].forEach(function (y) { var yy = M.d * y + M.f; kt = Math.min(kt, yy); kd = Math.max(kd, yy); }); });
-      if (!(kd > kt)) v.push('kadidlo u BEFORE WE BEGIN chybí');
-      else if (Math.abs((kt + kd) / 2 - kv) > 1) v.push('kadidlo u BEFORE WE BEGIN o ' + ((kt + kd) / 2 - kv).toFixed(1) + ' px mimo střed písmen (+ = níž)');
-      // návod z boku (2026-12-29, owner „je dobra. pouzijem“): obě záložky se vejdou (IS), hlas hraje a světlo jde s ním, návod se
+      // návod (2026-12-29, od 2027-01-01 shora): obě záložky se vejdou (IS), hlas hraje a světlo jde s ním, návod se
       // s hlasem otočí na poslední stránku, po dohrání je čára zpátky v klidu; přepnutí záložky a zavření hlas ztiší
       var PAN = [['guide', 'nav'], ['ritual', 'rit']], lis = document.getElementById('navod-list');
       for (var pi = 0; pi < PAN.length; pi++) {
         var zal = PAN[pi][0], pre = PAN[pi][1];
         navodOtevri(zal); await sl(700);
         var lb = lis.getBoundingClientRect(), sek = document.getElementById('navod-' + zal);
-        if (!navodOtevreny() || sek.hidden || Math.round(lb.right) !== ${SIRKA} || lb.left < 30) { v.push('panel návodu ' + zal + ' se neotevřel zprava (' + Math.round(lb.left) + '–' + Math.round(lb.right) + ')'); continue; }
+        if (!navodOtevreny() || sek.hidden || Math.round(lb.width) !== ${SIRKA} || Math.abs(lb.top - _podListou()) > 1 || lb.bottom > innerHeight - 20) { v.push('panel návodu ' + zal + ' nestojí pod lištou (' + Math.round(lb.top) + '–' + Math.round(lb.bottom) + ', lišta ' + _podListou() + ')'); continue; }
+        if (getComputedStyle(sek.querySelector('p')).textAlign !== 'center') v.push('panel ' + zal + ': text není na střed');
+        if (zal === 'ritual') {   // kadidlo (owner 2026-10-30) stojí uprostřed nad textem a po otevření záložky kouří
+          var ks = document.querySelector('#kadidlo svg'), kr = ks.getBoundingClientRect();
+          if (!kr.width || Math.abs(kr.left + kr.width / 2 - ${SIRKA} / 2) > 1.5 || kr.bottom > sek.querySelector('p').getBoundingClientRect().top) v.push('kadidlo v záložce BEFORE WE BEGIN chybí nebo nestojí uprostřed nad textem');
+          if (!ks.classList.contains('kad-hori')) v.push('kadidlo po otevření záložky nekouří');
+        }
         [].forEach.call(lis.querySelectorAll('button,p,span'), function (e) { var b = e.getBoundingClientRect(); if (b.width && (b.left < lb.left - 1 || b.right > lb.right + 1)) v.push('panel ' + zal + ' (IS): ' + (e.id || e.tagName) + ' přes okraj ' + Math.round(b.left) + '–' + Math.round(b.right)); });
         if (sek.scrollHeight > sek.clientHeight + 1) v.push('panel ' + zal + ' (IS): stránka se do panelu nevejde (' + sek.scrollHeight + ' z ' + sek.clientHeight + ' px)');
         var au = document.getElementById(pre + '-a'); au.muted = true;
@@ -262,7 +257,7 @@ const MERENI = `(() => {
         else if (_SVICKY[pre]._stav().stav !== 'klid' || au.currentTime > 0.5) v.push('panel ' + pre + ' se po dohrání nevrátil do klidu');
         document.getElementById(pre + '-pb').click(); if (pre !== 'nav') await sl(900);   // návod: přepnout v témže tahu, dokud je čas hlasu 0 (i čekání 0 ms ho posunulo a kontrola pak neviděla hlas, který začne až po odchodu, 2026-12-31); rituál: zavřít za řeči
         if (pre === 'rit' && au.paused) v.push('panel rit: druhé přehrání nezačalo');
-        if (pre === 'nav') navodZalozka('ritual'); else navodZavri();
+        if (pre === 'nav') { navodZalozka('ritual'); if (!document.querySelector('#kadidlo svg').classList.contains('kad-hori')) v.push('kadidlo po přepnutí na BEFORE WE BEGIN nekouří'); } else navodZavri();
         await sl(pre === 'nav' ? 2200 : 700); if (!au.paused) v.push('panel ' + pre + ': hlas hraje po ' + (pre === 'nav' ? 'přepnutí záložky' : 'zavření'));
         if (navodOtevreny()) { navodZavri(); await sl(600); }
         if (navodOtevreny()) v.push('panel návodu se nezavřel');

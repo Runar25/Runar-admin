@@ -83,9 +83,10 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
 
     poj.krok('kruh nepřihlášeného');
     await nacti(VI);
-    const cesta = []; for (let i = 0; i < 5; i++) { await tah(290, 420, 90, 425); cesta.push(await kde()); }
+    // výška 480: na 420 leží od 2027-01-01 (formulář bez řádků návodů) pole jména a tah v poli obrazovku měnit nemá
+    const cesta = []; for (let i = 0; i < 5; i++) { await tah(290, 480, 90, 485); cesta.push(await kde()); }
     rekni(cesta.join() === 'reading,journal,collection,liferune,runar', 'posun doleva jde kruhem (nepřihlášený pět míst)', cesta.join());
-    await tah(90, 420, 290, 425); rekni(await kde() === 'liferune' && await ev(cisto), 'posun doprava jde zpátky a po sobě uklidí', await kde());
+    await tah(90, 480, 290, 485); rekni(await kde() === 'liferune' && await ev(cisto), 'posun doprava jde zpátky a po sobě uklidí', await kde());
     await ev(PRIHLAS); await ev("showAppTab('reading'); 1"); await stoji(); await sleep(300);
     // Appka překreslí formulář uprostřed tahu (doběhlo přihlášení): prvek pod prstem zmizí, posun musí dojet
     const pil = await ev(`(() => { const e = [...document.querySelectorAll('#apane-reading .pill')].find((x) => { const r = x.getBoundingClientRect(); return r.width; }); if (!e) return null; e.scrollIntoView({ block: 'center', behavior: 'instant' }); e.id = 'pod-prstem'; const r = e.getBoundingClientRect(); return [Math.max(120, Math.min(330, r.right - 12)), r.top + r.height / 2]; })()`);
@@ -160,9 +161,9 @@ const TEXT = 'The kettle whistles, but the page on the table is only half writte
 
     poj.krok('text na střed a zlatá linka');   // owner 2026-12-30 (W-44): pod runou nebo nadpisem uprostřed je i text uprostřed, co začíná vlevo, zůstává vlevo
     const osa = await ev(`(() => { const d = document.createElement('div'); d.style.width = '328px'; d.innerHTML = '<div class="layer1"><p class="jcard-text">a</p></div><p class="jcard-text">a</p><div class="j-month">MAY</div><div class="coll-detail-sep"></div><div class="coll-rune-text"><p>a</p></div><button class="j-row">a</button>'; document.body.appendChild(d);
-      const z = (e) => getComputedStyle(e).textAlign, q = (s) => d.querySelector(s), i = (x) => document.getElementById(x), stred = [q('.layer1 .jcard-text'), q('.coll-rune-text p'), i('out-short'), i('s3-out'), i('s9-out'), i('cd-shape'), i('cd-audio-text'), i('tree-reading-text')].map(z), vlevo = [q(':scope > .jcard-text'), q('.j-row'), i('ask-answer'), i('read-guide')].map(z);
+      const z = (e) => getComputedStyle(e).textAlign, q = (s) => d.querySelector(s), i = (x) => document.getElementById(x), stred = [q('.layer1 .jcard-text'), q('.coll-rune-text p'), i('out-short'), i('s3-out'), i('s9-out'), i('cd-shape'), i('cd-audio-text'), i('tree-reading-text'), i('read-guide').querySelector('p')].map(z), vlevo = [q(':scope > .jcard-text'), q('.j-row'), i('ask-answer')].map(z);
       const linky = [q('.j-month'), q('.coll-detail-sep')].map((e) => { const r = e.getBoundingClientRect(), o = d.getBoundingClientRect(); return [Math.round(r.width), Math.round((r.left + r.right) / 2 - (o.left + o.right) / 2)]; }); d.remove(); return [stred.every((x) => x === 'center'), !vlevo.includes('center'), linky.every((x) => x[0] === 264 && Math.abs(x[1]) <= 1), stred, vlevo, linky]; })()`);
-    rekni(osa[0] && osa[1], 'text pod runou uprostřed stojí na střed, řádky deníku, odpověď Asku a návod vlevo', JSON.stringify(osa));
+    rekni(osa[0] && osa[1], 'text pod runou uprostřed stojí na střed, i návod; řádky deníku a odpověď Asku vlevo', JSON.stringify(osa));
     rekni(osa[2], 'zlatá linka u měsíce a v Kolekci: 264 px a uprostřed', JSON.stringify(osa[5]));
 
     poj.krok('čtení zůstává');

@@ -12,7 +12,7 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 | six screens | Rúnar, Rune Reading, Rune of the Day, Life Rune, Runes Collection, Journal; in a circle without an end, moved sideways by a finger, on a computer by ‹ › | ✅ | D 2026-12-26 (2) · `2026-12-26-pohyb-do-stran` |
 | arrow and menu | the row under the top bar holds the name of the screen with a small arrow; it opens the menu of five screens. To Rúnar leads the sideways move and the word RÚNAR in the bar. On a computer the menu can be pinned | ✅ | D 2026-12-26 (2) |
 | Rune of the Day | has its own screen. The button on Rúnar's screen leads there only until the day's rune is drawn; then it is gone and returns the next day. The menu, the sideways move and a notification lead there always | ✅ | D 2026-12-30 (12) |
-| text in the middle | text under a rune or a heading that stands in the middle is in the middle too; what starts on the left (rows of the journal, the note, the guide, an answer under a question) stays on the left. While a reading is being written, its words are only uncovered, so no line moves | ✅ | D 2026-12-30 (13) |
+| text in the middle | text under a rune or a heading that stands in the middle is in the middle too; what starts on the left (rows of the journal, the note, an answer under a question) stays on the left. While a reading is being written, its words are only uncovered, so no line moves | ✅ | D 2026-12-30 (13) |
 | golden line | at the months of the journal and in the Collection the same: 1 px, 264 px, in the middle, brightest in its middle | ✅ | D 2026-12-30 (13) |
 | heading over a separate part of a text | stands in the golden line like the month in the journal (`.j-month`), everywhere the same | ✅ | owner 2027-01-01 (W-52) · `2027-01-01-nota-a-nadpis-v-care` |
 | start on Android | the icon on the home screen is Rúnar; while the app opens, the golden ᚱ on the dark background | ✅ | D 2026-12-30 (12) |
@@ -47,7 +47,8 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 |---|---|---|---|
 | "?" | stands behind a label that has an explanation; after a tap a few words appear in its place, one at a time | ✅ | D 2026-12-27 (4) · `2026-12-27-napoveda` |
 | arrow | more content opens here; the same arrow as at the name of the screen | ✅ | D 2026-12-27 (4) |
-| guide | one panel from the side, in pages; closes by the cross, a tap beside it, the phone's back or a finger | ✅ | D 2026-12-29 (1) |
+| HOW IT WORKS | one word at the right end of the row with the name of the screen, only on Rune Reading, smaller and quieter than the name; it takes no room on the page. Where the words do not fit beside the name (a very narrow phone, enlarged letters, a pinned menu on a small window), "?" stands there. Once a reading is on the screen, "Aa" stands in its place | ✅ · 🔧 "?" and "Aa" | owner 2027-01-01 (W-68) · `docs/nahledy/2027-01-01-navody-kolik-mista.html` · D 2027-01-01 (16) |
+| guide | one panel that slides out from under the top bar, with HOW IT WORKS and BEFORE WE BEGIN as two tabs, in pages, text in the middle; closes by the cross, the same word, a tap beside it or on the bar, the phone's back or a finger upwards. The incense stands above BEFORE WE BEGIN and smokes when the tab opens | ✅ · 🔧 place of the incense | owner 2027-01-01 (W-68) · D 2026-12-29 (1), 2027-01-01 (16) |
 
 ## Single screens
 | screen | rule | weight | source |

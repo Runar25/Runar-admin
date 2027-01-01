@@ -17,8 +17,8 @@
 // tlačítko v řádku  .redeem-btn .ask-btn                                  vedle pole (kód karty, otázka)
 // široké vedlejší   .btn-voice                                            vedlejší široká akce (START OVER, uložit poznámku)
 // řada tlačítek     .btn-row                                              dvě .btn-half vedle sebe
-// otazník           ::after u .hint-tgl a .guide-lbl                      „?“ ZA textem = je tu vysvětlení; u .hint-tgl se promění ve větu .hint-veta
-// šipka rozbalení   .xp-plus  (::after u .ask-lbl a #reader-card1-lbl)     rozbalí další obsah, otevřená míří nahoru; nositel tlačítko s aria-expanded
+// otazník           ::after u .hint-tgl a .jak-uzko                       „?“ ZA textem = je tu vysvětlení; u .hint-tgl se promění ve větu .hint-veta
+// šipka rozbalení   .xp-plus  (::after u .ask-lbl)                         rozbalí další obsah, otevřená míří nahoru; nositel tlačítko s aria-expanded
 // šipka „→“         v textu tlačítka/odkazu                              VEDE JINAM (okno, obrazovka, web); jinde nikdy
 // nabídka „▾“       .auth-user                                            jen nabídka pod jménem
 // přepínač          .lang-toggle .lang-btn                                dvě až tři volby vedle sebe
@@ -32,9 +32,10 @@
 // drobná poznámka   .fine                                                 upozornění, poznámka v okně
 // glyf runy         .rune-svg  (runeSvg v runar-utils.js, §5)             kámen = tahaná runa, holá = popisek
 // ikona položky     .sp-ik     (_spText v runar-app.js)                    značka / kreslená ikona položky menu, 1,35 × text (2026-10-28)
-// návod z boku     .navod .navod-clona .navod-list .navod-hlava           panel, který vyjede zprava: „How a reading works“ a BEFORE WE BEGIN jako dvě
-//                   .navod-zalozky .navod-text .navod-strany .navod-ote    záložky, text po stránkách, nad textem přehrávač (owner 2026-12-29);
-//                   .navod-rada                                           .navod-rada = řádek s nadpisem na formuláři, .navod-ote = stav na body
+// návod             .navod .navod-clona .navod-list .navod-hlava           panel, který vyjede shora zpod lišty: HOW IT WORKS a BEFORE WE BEGIN jako dvě
+//                   .navod-zalozky .navod-text .navod-strany .navod-ote    záložky, text po stránkách na střed, nad textem přehrávač (owner 2026-12-29,
+//                   .roluje                                                2027-01-01); .navod-ote = stav na body, .roluje = text se nevejde a roluje
+// slovo návodu      .jak-btn  (.jak-uzko = jen „?“)                        HOW IT WORKS vpravo u názvu obrazovky čtení (owner 2027-01-01, W-68)
 // světlo čekání     .obeh .obeh-step .obeh-once .znacka-svetlo            světlo po obrysu kamene (obehHtml): dokola = čeká se na text, step = výklad
 //                                                                         kámen po kameni, once = jednou po vybraném v mřížce; kde kámen není (Ask,
 //                                                                         význam jména, profil), jde tahem značky ᚱ (owner 2027-01-01, verify_cekani.js)
@@ -74,7 +75,7 @@
 // VLASTNÍ .topbar-tuzka .tz-cara .tz-pero — tužka u jména v liště: jen při otevřené nabídce, „podepíše“ dvě písmena (owner 2026-10-28)
 // VLASTNÍ .pocet-cteni .rozzar — počet čtení v kolečku za jménem; po dobití se rozzáří a doběhne (owner 2026-10-28, hlášení 85d5ea31)
 // VLASTNÍ .myslenka-pero — pírko Huginna před myšlenkou na konci čtení a v deníku (owner 2026-10-30), jediná kresba myšlenky
-// VLASTNÍ .kad-zhava .kad-dym .kad-d1 .kad-d2 .kad-d3 .kad-hori — kadidlo u BEFORE WE BEGIN a jeho kouř (owner 2026-10-30), jediná ikona, která kouří
+// VLASTNÍ .kadidlo .kad-zhava .kad-dym .kad-d1 .kad-d2 .kad-d3 .kad-hori — kadidlo v záložce BEFORE WE BEGIN a jeho kouř (owner 2026-10-30), jediná ikona, která kouří
 // VLASTNÍ .appka .jen-runar .ma-text .aa-ote — stavy na <body>: styly jen pro appku (soubor načítá i web), Rúnarova obrazovka, na obrazovce je text ke čtení, otevřené „Aa“ (2026-12-26)
 // VLASTNÍ .nav .nav-rada .nav-sipka .nav-strana .nav-okno .nav-nab .nav-polozka .nav-pin — řádek se šipkou a nabídka obrazovek pod lištou, jediná navigace appky (owner 2026-12-26 „10. ano.“)
 // VLASTNÍ .nav-ote .nav-pripnuto .nav-no-day .nav-tah .nav-vedle .nav-jede — stavy nabídky a rozjetého posunu do stran (runar-pohyb.js, 2026-12-26)

@@ -477,7 +477,7 @@ PRIPADY = [
  # nepamatuje, že okno viděl, okno se při startu vůbec neukáže → musí spadnout; komentář navíc nesmí
  # 2026-12-26: okno je na Rúnarově obrazovce a letí do šipky (dřív k popisku, který tam není) → let bez cíle musí spadnout
  ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "cil = uRunara ? document.querySelector('#nav-sipka svg') : ", "cil = "),
- ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "function _pokynyVeCteni() {", "function _pokynyVeCteni() { window.rozsvit(document.getElementById('read-guide-lbl'));"),   # text zase zlatě bliká (owner 2026-12-27)
+ ('chyti', 'verify_wts.js', 'v2/runar-app.js', 'replace', "function _pokynyVeCteni() {", "function _pokynyVeCteni() { window.rozsvit(document.getElementById('jak-btn'));"),   # text zase zlatě bliká (owner 2026-12-27)
  # ㋀ pohyb do stran (2026-12-26, CODE-tune): každý útok = jedna věc, kterou zadání zakázalo rozbít
  ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "    if (c.clientX < 20 || c.clientX > w - 20) return;", "    if (false) return;"),   # tah od okraje (krok zpět telefonu)
  ('chyti', 'verify_pohyb.js', 'v2/runar-pohyb.js', 'replace', "var NAV_NE = 'input,textarea,select,", "var NAV_NE = '"),   # posun z pole a z posuvníku „Aa“
@@ -512,6 +512,8 @@ PRIPADY = [
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ":is(.appka,.strana) *{color:#000!important;", ":is(.appka,.strana) *{"),   # tisk: světlý text na bílém
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-reader.css', 'replace', ":is(.appka,.strana) *{color:#000!important;", "body *{color:#000!important;"),   # tisk karty Rúnakort na webu zčerná
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-utils.js', 'replace', "if (bezPohybu() || _prekladaSe())", "if (bezPohybu())"),   # překladač dostane text po slovech
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-pohyb.js', 'replace', "b.classList.toggle('jak-uzko',", "b.classList.toggle('jak-uzko', false &&"),   # HOW IT WORKS leží na názvu obrazovky
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-pohyb.js', 'replace', "querySelectorAll(nab ? '.nav-polozka' : '#nav-sipka svg,#nav-dal')", "querySelectorAll('#nav-sipka svg,#nav-dal')"),   # leží na připnuté nabídce
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "setInterval(_rodHlidejDen, 30000);", ""),   # další den se nevrátí v appce, která je celou dobu na očích
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "localStorage.setItem('runar_rod_den', _rodTazeno);", ";"),   # po znovuotevření bez signálu zase visí
  ('chyti', 'verify_tlacitko_runy.js', 'v2/runar-runa-dne.js', 'replace', "el.style.visibility = _rodVi === klic ? '' : 'hidden';", ""),   # taženo jinde: tlačítko problikne
@@ -632,6 +634,10 @@ PRIPADY = [
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    var obr = runa ? _svickaObrazRuny(runa,", "    var obr = false ? _svickaObrazRuny(runa,"),
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.css', 'replace', ' .navod-ote #br-btn{display:none;}', ''),   # hlášení zase přes šipku návodu
  ('chyti', 'verify_zpet.js', 'v2/runar-reader.html', 'replace', ' id="navod-clona" onclick="navodZavri()"', ' id="navod-clona"'),   # ťuknutí vedle panel návodu nezavře
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "function navodSlovo() { if (navodOtevreny()) navodZavri(); else navodOtevri('guide'); }", "function navodSlovo() { navodOtevri('guide'); }"),   # slovo panel nezavře
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "    e.preventDefault(); e.stopPropagation(); navodZavri();\n", "    navodZavri();\n"),   # ťuknutí do lišty zároveň otevře nabídku
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', "box.style.minHeight = v + 'px';", ""),   # šipky při listování uskakují
+ ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "  if (k === 'ritual' && k !== _navod.zal) _kadidlo();", ""),   # kadidlo nekouří
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "    ztis: function () { if (!a.paused) a.pause(); },", "    ztis: function () { if (a.currentTime) a.pause(); },"),   # hlas začne mluvit až po odchodu
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "  if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);", ""),   # po přepnutí záložky hlas mluví dál
  # čekání na hlas: nota nedýchá · po příchodu hlasu nezačne
@@ -641,10 +647,10 @@ PRIPADY = [
  ('chyti', 'verify_telefon.js', 'v2/runar-svicka.js', 'replace', "stav('klid'); a.pause(); if (a.currentTime)", "stav('klid'); if (a.currentTime)"),   # křížek hlas nezastaví
  # hlas návodu „How a reading works“ (owner 2026-10-30): nahrávka bez hostitele v appce · návod změněný bez nové nahrávky
  ('chyti', 'verify_telefon.js', 'v2/runar-app.js', 'replace', "{ prefix: 'nav', host: 'guide-voice',", "{ prefix: 'nav', host: 'guide-voice-x',"),
- ('chyti', 'verify_telefon.js', 'v2/runar-reading.js', 'replace', 'style="display:inline-block;vertical-align:.28em;margin-right:0.45em"', 'style="display:inline-block;vertical-align:0;margin-right:0.45em"'),   # kadidlo zase níž než písmena (2026-10-31)
+ ('chyti', 'verify_telefon.js', 'v2/runar-reader.css', 'replace', ".kadidlo{height:34px;", ".kadidlo{height:34px;text-align:left;"),   # kadidlo nestojí uprostřed nad textem
  ('chyti', 'verify_telefon.js', 'v2/runar-config.js', 'replace', 'strany: [0, 12.82, 25.06, 44.92, 63.64]', 'strany: [0, 12.82, 60.06, 61.92, 63.64]'),   # hlas neotočí stránku, kde má
  ('chyti', 'verify_zpet.js', 'v2/runar-pohyb.js', 'replace', '_histSrovnej(h || !!_oknoZpet());', '_histSrovnej(h);'),   # zpět v telefonu odejde ze čtení místo zavření panelu
- ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'if (q.d > l.offsetWidth * .32 ||', 'if (q.d > 20 ||'),   # panel zavře i drobné odsunutí
+ ('chyti', 'verify_zpet.js', 'v2/runar-app.js', 'replace', 'if (q.d > l.offsetHeight * .32 ||', 'if (q.d > 20 ||'),   # panel zavře i drobné odsunutí
  # 2026-12-30 (CODE-tune): význam runy — jedna scéna všude, slova se vejdou
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-rune-popup.js', 'replace', '      if (m > 0.999) break;', '      break;'),   # písmo se nezmenší a slova přetečou
  ('chyti', 'verify_vyznam_runy.js', 'v2/runar-reader.css', 'replace', 'font-size:calc(var(--read-size) * .94);line-height:1.4;', 'font-size:calc(var(--read-size) * .94);line-height:1.7;'),   # řádkování jiné, než s jakým počítá výpočet

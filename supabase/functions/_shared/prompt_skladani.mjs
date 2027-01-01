@@ -1248,7 +1248,7 @@ const UI_TEXT = {
     teach_voice_saving: 'Saving to memory…',
 
     // Reader tab
-    reader_card1_lbl: 'BEFORE WE BEGIN',   // 2026-10-21: ✦ → svíčka (kreslí _updateReadingForm v runar-reading.js)
+    reader_card1_lbl: 'BEFORE WE BEGIN',   // záložka panelu návodu (2027-01-01)
     // 2026-10-27 (owner, hlášení 5439bcc1 / 36f14a03): rituál pod BEFORE WE BEGIN, rozbalí se šipkou.
     // 2026-10-28 (owner „2. ano“): „think about what is on your heart“ — ownerova věta s doplněným „is“ (Google Books: „what is on your heart“
     // doloženo; „in your heart“ 11× častější, ale znamená city, „on“ = co tě tíží, k tahu sedí). Namluvené: v2/audio/ritual_en.mp3.
@@ -1649,8 +1649,8 @@ const UI_TEXT = {
     wts_note:           'You will find this again under “{guide}”.',
     wts_open:           'OPEN THE RUNES COLLECTION',
     wts_later:          'LATER',
-    navod_pred: 'Previous page', navod_dal: 'Next page', navod_zavrit: 'Close',   // panel návodu z boku, jen pro čtečku (aria-label, 2026-12-29)
-    guide_title:        'How a reading works',
+    navod_pred: 'Previous page', navod_dal: 'Next page', navod_zavrit: 'Close',   // panel návodu, jen pro čtečku (aria-label, 2026-12-29)
+    guide_title:        'How it works',   // 2027-01-01 (W-68): slovo u názvu obrazovky, záložka panelu i {guide} ve wts_note; do té doby „How a reading works“
     // 2026-09-29 (report KUKY 10:04 „mělo by být: you bring the question… in area of life, pak pojmenovat seeking a intention“):
     // první řádek nahrazen čtyřmi o tom, co člověk volí a co to ve čtení dělá (oblast · tón · čas · volitelné).
     // 2026-10-30 (owner „5. B“): mluví Rúnar sám, 1. osoba, krátké věty pro poslech (návod má i hlas, RUNAR_NAVOD_HLAS v configu);
@@ -2262,7 +2262,7 @@ const UI_TEXT = {
     wts_open:           'OPNAÐU SAFN RÚNA',
     wts_later:          'SEINNA',
     navod_pred: 'Fyrri síða', navod_dal: 'Næsta síða', navod_zavrit: 'Loka',
-    guide_title:        'Hvernig lestur verður til',
+    guide_title:        'Svona les Rúnar',
     // 2026-09-29 viz EN; psáno islandsky, is-grammar-qa čisté.
     // 2026-10-30 viz EN (Rúnar v 1. osobě). Greynir čisté; korpus: „hluta lífs þíns“ 24 · „á að líta“ 3860 · „hvað þú leitar“ 9 ·
     // „til hvaða tíma“ 33 („hvar/hvert í tímanum“ 0 → pryč) · „lætur það vera“ 112 · „leiðir þig“ 430 · „gefa rödd“ 22 · „ber ljósið“ 7.

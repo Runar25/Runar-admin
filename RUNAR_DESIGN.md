@@ -624,14 +624,14 @@ Záměr, účel a čas Vegvísiru (odložený, NENÍ spread) vlastní od 2026-11
 ## Formulář a faktory čtení
 → platí `kostra/cteni-v2.md`
 
-### Reading form — BEFORE WE BEGIN (2026-06-07)
+### Reading form (2026-06-07)
 
-Nadpis, poznámka a okno „Where to start“: karta `kostra/cteni-v2.md` (oddíl o formuláři) a `_updateReadingForm` v `runar-reading.js`.
+Poznámka a okno „Where to start“: karta `kostra/cteni-v2.md` (oddíl o formuláři) a `_updateReadingForm` v `runar-reading.js`.
 
 Name field label: "NAME" (ne "THEIR NAME") — platí pro oba módy.
 SIGNED_IN toast odstraněn — žádné uvítací okno při přihlášení.
 
-⚠️ Heading a note řídí výhradně `_updateReadingForm()`. `updateUIText()` tyto prvky NESMÍ nastavovat.
+⚠️ Poznámku (`reader-note`) řídí výhradně `_updateReadingForm()`, ne `updateUIText()`.
 
 ### Reading contract — faktory tvarují výklad (2026-07-09)
 

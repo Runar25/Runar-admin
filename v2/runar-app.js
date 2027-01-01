@@ -1062,7 +1062,7 @@ function _updateAreaSeekLabels() {
   const _optSpan = _isVisitor ? '' : ' <span class="opt">'+t('opt')+'</span>';
   // „?“ za popiskem se ťuknutím promění v pár slov, co volba ve čtení dělá; věta stojí na místě „?“ i „(optional)“ (owner 2026-12-27:
   // „text by se objevil v místě otazníku … ten text může překrýt optional“, DECISIONS 2026-12-27 (4)). Do té doby „+“ a papír přes formulář.
-  // Tlačítkem je CELÝ popisek (owner 2026-10-20), jako u „How a reading works“.
+  // Tlačítkem je CELÝ popisek (owner 2026-10-20), jako u nadpisu návodu.
   const _tgl = function (k, popisek, opt) { const o = _hintOtevrena === k;
     return '<button class="hint-tgl" type="button" data-hint="' + k + '" aria-expanded="' + o + '" onclick="toggleFormHint(\'' + k + '\')">' + popisek
       + (o ? ' <span class="hint-veta">' + t(k + '_hint') + '</span>' : opt) + '</button>'; };
@@ -1190,7 +1190,7 @@ function updateUIText() {
   var heroQ = document.getElementById('hero-quote'), heroQm = document.getElementById('hero-quote-m');
   if (heroQ) heroQ.innerHTML = t('hero_quote');
   if (heroQm) heroQm.innerHTML = t('hero_quote').replace(/<br\s*\/?>/gi, ' ');
-  // reader-card1-lbl and reader-note are set by _updateReadingForm() — not here
+  // reader-note is set by _updateReadingForm() — not here
   _updateDobLabel();
   _updateAreaSeekLabels();
   // begin-btn nastavuje _updateReadingForm (návštěvník má jiný text, 2026-10-10)
@@ -1576,10 +1576,10 @@ function _paintCollRuneText(r) {
   });
   box.style.display = odst.length ? '' : 'none';
 }
-// Návod „jak čtení funguje“ — od 2026-09-23 v záložce čtení nad „My reading / For someone“ (KUKY: „obecný návod
-// patří do záložky čtení“). Od 2026-12-29 v panelu z boku (navodOtevri níž); nadpis = statický překlad.
+// Návod HOW IT WORKS a BEFORE WE BEGIN: slovo u názvu obrazovky čtení a panel (navodOtevri níž). Do 2027-01-01 dva řádky ve formuláři,
+// zabíraly 116 px nad kameny (owner: „aby to nezabiralo moc mista pro neco co muze byt dulezitejsi“, W-68).
 function _paintGuide() {
-  setText('read-guide-txt', t('guide_title')); setText('navod-tab-guide', t('guide_title')); setText('navod-tab-ritual', t('reader_card1_lbl'));
+  setText('jak-txt', t('guide_title')); document.getElementById('jak-btn').setAttribute('aria-label', t('guide_title')); setText('navod-tab-guide', t('guide_title')); setText('navod-tab-ritual', t('reader_card1_lbl'));
   _navodText('ritual-box', [t('ritual_text')]);
   // křížek každého okna má jméno pro čtečku (2027-01-01: do té doby jen v návodu, jinde četla „multiplication x“ nebo nic)
   document.querySelectorAll('.modal-close,.redeem-close,.side-panel-close').forEach(function (z) { z.setAttribute('aria-label', t('navod_zavrit')); });
@@ -1599,9 +1599,9 @@ function toggleFormHint(k) {
 }
 // ─── „WHERE TO START“ — jednou pro každého, i návštěvníka (KUKY 2026-10-11, DECISIONS 2026-10-11 (65)) ───────────────────────────
 // Proč: číst runy, a hlavně to, co Rúnar říká, není napoprvé samozřejmé; vysvětlení stojí v Kolekci pod každou runou („How Rúnar sees the
-// rune“) a v „How a reading works“. Okno se ukáže jednou (pamatuje si prohlížeč, ne účet — owner schválil), jen na obrazovce čtení a nikdy
-// přes jiné okno; zavření ho zasune do „How a reading works“, ať je vidět, kde to příště najít (owner: „viditelně se tam musí nějakým hezkým
-// efektem zasunout, zajet“). Není to pozdrav při přihlášení — RUNAR_DESIGN.md „žádné uvítací okno při přihlášení“ platí dál.
+// rune“) a v HOW IT WORKS. Okno se ukáže jednou (pamatuje si prohlížeč, ne účet — owner schválil) a nikdy přes jiné okno; zavření ho zasune
+// tam, kde ho člověk příště najde (owner: „viditelně se tam musí nějakým hezkým efektem zasunout, zajet“): na čtení do slova HOW IT WORKS,
+// u Rúnara do šipky. Není to pozdrav při přihlášení — RUNAR_DESIGN.md „žádné uvítací okno při přihlášení“ platí dál.
 var WTS_KLIC = 'runar_wts_seen', _wtsPokusu = 0;
 function _wtsVidel() { try { return localStorage.getItem(WTS_KLIC) === '1'; } catch (e) { return true; } }   // bez úložiště radši nikdy než pokaždé
 function _wtsPaint() {
@@ -1610,24 +1610,14 @@ function _wtsPaint() {
   setText('wts-note', tp('wts_note', { guide: t('guide_title') }));
   setText('wts-open', t('wts_open')); setText('wts-later', t('wts_later'));
 }
-// Ikona u BEFORE WE BEGIN (2026-10-21 svíčka rozzářená jednou za načtení appky; od 2026-10-30 kadidlo, které místo rozzáření jednou
-// vypustí kouř — owner nad náhledem docs/nahledy/2026-10-30-papir.html: „insent kouř výborně“, „K1 … dej to do appky“). Formulář je pod
-// Rúnarovou fotkou, proto až ve chvíli, kdy nadpis poprvé dojede na obrazovku (jinak by kouř proběhl mimo dohled). Když je otevřené okno
-// (typicky „Where to start“, které samo rozsvěcí „How a reading works“), kadidlo nehoří — dvě věci naráz by se pletly.
-function _svickaPriOtevreni() {
-  var lbl = document.getElementById('reader-card1-lbl');
-  if (!lbl || typeof IntersectionObserver === 'undefined') return;
-  var io = new IntersectionObserver(function (zaznamy) {
-    if (!zaznamy.some(function (z) { return z.isIntersecting; })) return;
-    io.disconnect();
-    setTimeout(function () {
-      var s = document.querySelector('#card1-ikona svg');
-      if (!s || document.querySelector('.modal-overlay.open')) return;
-      s.classList.add('kad-hori');   // ~4 s kouř (runar-reader.css), pak zpátky klidná ikona
-      setTimeout(function () { s.classList.remove('kad-hori'); }, 4200);
-    }, 400);
-  }, { threshold: 0.9 });
-  io.observe(lbl);
+// Kadidlo v záložce BEFORE WE BEGIN (owner 2026-10-30: „insent kouř výborně“, „K1 … dej to do appky“): po otevření záložky z něj ~4 s stoupá
+// kouř, pak klidná ikona. Do 2027-01-01 stálo u nadpisu ve formuláři a kouřilo jednou za načtení appky.
+var _kadCas = null;
+function _kadidlo() {
+  var s = document.querySelector('#kadidlo svg'); if (!s) return;
+  clearTimeout(_kadCas); s.classList.remove('kad-hori'); void s.getBoundingClientRect();
+  s.classList.add('kad-hori');
+  _kadCas = setTimeout(function () { s.classList.remove('kad-hori'); }, 4200);
 }
 function maybeShowWhereToStart() {
   var m = document.getElementById('wts-modal');
@@ -1643,15 +1633,16 @@ function maybeShowWhereToStart() {
   var b = document.getElementById('wts-open'); if (b) b.focus();
 }
 var _navodCeka = false, _wtsOdchod = false;
-// Návod po prvním přihlášení čeká, než člověk na čtení poprvé přijde. (Do 2026-12-27 se tu i rozsvěcel text „How a reading works“ a „?“;
+// Návod po prvním přihlášení čeká, než člověk na čtení poprvé přijde. (Do 2026-12-27 se tu i rozsvěcel nadpis návodu;
 // owner: „text asi už nemusí zlatě blikat“.)
 function _pokynyVeCteni() {
   if (_navodCeka) { _navodCeka = false; setTimeout(function () { navodOtevri('guide'); }, 350); }
 }
 function closeWhereToStart(doKolekce) {
   var m = document.getElementById('wts-modal'), card = document.getElementById('wts-card');
-  // 2026-12-26: na Rúnarově obrazovce letí okno do šipky pod lištou (hned nato se z ní poprvé rozbalí nabídka), ve čtení k „How a reading works“
-  var uRunara = activeAppTab === 'runar', cil = uRunara ? document.querySelector('#nav-sipka svg') : document.getElementById('read-guide-lbl');
+  // 2026-12-26: na Rúnarově obrazovce letí okno do šipky pod lištou (hned nato se z ní poprvé rozbalí nabídka), ve čtení do HOW IT WORKS. Obojí stojí
+  // v liště, takže je vidět vždy a stránka se neposouvá (do 2027-01-01 byl cíl ve formuláři pod okrajem)
+  var uRunara = activeAppTab === 'runar', cil = uRunara ? document.querySelector('#nav-sipka svg') : document.getElementById('jak-txt');
   try { localStorage.setItem(WTS_KLIC, '1'); } catch (e) {}
   if (!m || !m.classList.contains('open')) return;
   var hotovo = false;
@@ -1664,18 +1655,9 @@ function closeWhereToStart(doKolekce) {
   };
   var klid = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!card || !cil || !cil.getBoundingClientRect().width) { dokonci(); return; }
-  if (klid) {   // bez animací: žádný let ani plynulý posun — jen skok k popisku, ať je rozzáření vidět
-    var rk = cil.getBoundingClientRect();
-    if (!uRunara && (rk.top < _podListou() || rk.bottom > (window.innerHeight || 0) - 40)) window.scrollTo(0, Math.max(0, window.scrollY + rk.top - (window.innerHeight || 0) * 0.2));
-    dokonci(); return;
-  }
-  // Cíl = TEXT popisku, ne tlačítko přes celou šířku karty (s ním by měřítko vyšlo 1 a okno by se nezmenšilo).
-  var cilText = function () {
-    try { var rg = document.createRange(); if (uRunara) return cil.getBoundingClientRect(); rg.selectNodeContents(cil); var tr = rg.getBoundingClientRect(); if (tr.width) return tr; } catch (e) {}
-    return cil.getBoundingClientRect();
-  };
+  if (klid) { dokonci(); return; }   // bez animací žádný let
   var zasun = function () {
-    var c = card.getBoundingClientRect(), r = cilText();
+    var c = card.getBoundingClientRect(), r = cil.getBoundingClientRect();
     var dx = (r.left + r.width / 2) - (c.left + c.width / 2), dy = (r.top + r.height / 2) - (c.top + c.height / 2);
     var sk = Math.max(0.06, Math.min(1, r.width / c.width));
     m.classList.add('wts-out');
@@ -1684,16 +1666,10 @@ function closeWhereToStart(doKolekce) {
     card.addEventListener('transitionend', dokonci, { once: true });
     setTimeout(dokonci, 900);   // pojistka, kdyby transitionend nepřišel
   };
-  // Cíl musí být vidět, jinak by zasunutí nikdo neviděl — na telefonu je „How a reading works“ pod Rúnarovou fotkou. A nesmí stát uprostřed
-  // obrazovky: tam stojí okno, nebylo by kam letět (ověřeno v prohlížeči 2026-10-11) → popisek do horní třetiny.
-  var r0 = cil.getBoundingClientRect(), vyska = window.innerHeight || 0, chci = vyska * 0.2;
-  if (!uRunara && (r0.top < _podListou() || r0.top > vyska * 0.35)) {
-    window.scrollTo({ top: Math.max(0, window.scrollY + r0.top - chci), behavior: 'smooth' });
-    setTimeout(zasun, 550);
-  } else zasun();
+  zasun();
 }
 
-// „How a reading works“ po PRVNÍM přihlášení rozbalené — owner 2026-10-21 přes CODE-web: „možná by to mělo být automaticky rozbalené
+// HOW IT WORKS po PRVNÍM přihlášení otevřené — owner 2026-10-21 přes CODE-web: „možná by to mělo být automaticky rozbalené
 // po prvním přihlášení s emailem a pak, jak to máme, zůstat zabalené“; na otázku s kolizemi „8. ano“ (DECISIONS 2026-10-21 (6)).
 // První přihlášení = účet založený před méně než dnem (přihlášení kódem účet zakládá) — na novém zařízení se starým účtem nic.
 // Jednou na účet a prohlížeč (klíč s id účtu). Ne, když „Where to start“ ještě nikdo neviděl: to se teď ukáže a na návod ukáže samo.
@@ -1716,8 +1692,8 @@ function _navodPoPrvnimPrihlaseni() {
 // (owner: „mám nastavenou appku na EN, ale dostanu IS rituál?“): po zrušeném okně přepnutí u čtení i po každém otevření appky.
 // 2026-10-30 (owner „How a reading works … chci taky s hlasem“): týmž způsobem i návod — nahrávky textů jsou data, cesta jedna.
 var _HLASY_TEXTU = [
-  { prefix: 'rit', host: 'ritual-voice', nadpis: 'reader-card1-lbl', hlas: function () { return typeof RUNAR_RITUAL_HLAS === 'undefined' ? null : RUNAR_RITUAL_HLAS; } },
-  { prefix: 'nav', host: 'guide-voice', nadpis: 'read-guide-lbl', hlas: function () { return typeof RUNAR_NAVOD_HLAS === 'undefined' ? null : RUNAR_NAVOD_HLAS; } },
+  { prefix: 'rit', host: 'ritual-voice', nadpis: 'navod-tab-ritual', hlas: function () { return typeof RUNAR_RITUAL_HLAS === 'undefined' ? null : RUNAR_RITUAL_HLAS; } },
+  { prefix: 'nav', host: 'guide-voice', nadpis: 'navod-tab-guide', hlas: function () { return typeof RUNAR_NAVOD_HLAS === 'undefined' ? null : RUNAR_NAVOD_HLAS; } },
 ];
 function _hlasyTextu() {
   _HLASY_TEXTU.forEach(function (x) {
@@ -1730,14 +1706,15 @@ function _hlasyTextu() {
     svickaNazev(x.prefix, function () { var e = document.getElementById(x.nadpis); return e ? e.textContent.trim() : ''; });
   });
 }
-// ─── NÁVOD Z BOKU ─────────────────────────────────────
-// „How a reading works“ a BEFORE WE BEGIN v jednom panelu zprava (owner 2026-12-28 „jak bude vyjíždět a zajíždět?“, 2026-12-29 k náhledu
-// docs/nahledy/2026-12-28-prostredi-v4.html: „je dobra. pouzijem“). Do té doby dva papíry, které se rozvíjely přes formulář. Vyjede za
-// 0,34 s, zavře se za 0,26 s křížkem, ťuknutím vedle, Esc, tlačítkem zpět telefonu (runar-pohyb.js) nebo odsunutím prstem doprava; krátké
-// odsunutí se vrátí. Zavřením i přepnutím záložky hlas utichne. Návod se listuje po dvou větách; když ho Rúnar čte, otočí stránku sám
+// ─── NÁVOD ───────────────────────────────────────────
+// HOW IT WORKS a BEFORE WE BEGIN v jednom panelu. Od 2026-12-29 vyjížděl zprava, od 2027-01-01 shora zpod lišty (W-68, owner k náhledu
+// docs/nahledy/2027-01-01-navody-kolik-mista.html: „ano, dej do dnešní appky jen HOW IT WORKS“). Vyjede za 0,34 s, zavře se za 0,26 s: křížkem,
+// týmž slovem v liště, ťuknutím vedle, Esc, tlačítkem zpět telefonu (runar-pohyb.js) nebo odsunutím prstem nahoru; krátké odsunutí se vrátí.
+// Zavřením i přepnutím záložky hlas utichne. Návod se listuje po dvou větách; když ho Rúnar čte, otočí stránku sám
 // (RUNAR_NAVOD_HLAS.*.strany = vteřiny, kdy stránka začíná). Kdo mezitím listuje sám, tomu se stránka vrátí až na dalším předělu.
+// Panel je tak vysoký jako nejdelší stránka, jinak by šipky při listování uskakovaly pod prstem.
 var NAVOD_VET = 2;   // vět na stránku
-var _navod = { zal: 'guide', str: 0, hlasStr: -1, bezi: false, odkud: null };
+var _navod = { zal: 'guide', str: 0, hlasStr: -1, bezi: false, odkud: null, mira: '' };
 var _NAVOD_HLAS = { guide: 'nav', ritual: 'rit' };
 function navodOtevreny() { var n = document.getElementById('navod'); return !!n && !n.hidden; }
 function _navodStran() { return Math.ceil((t('guide_lines') || []).length / NAVOD_VET); }
@@ -1745,11 +1722,18 @@ function _navodKresli() {
   if (!document.getElementById('navod')) return;
   var g = _navod.zal === 'guide', n = _navodStran();
   _navod.str = Math.max(0, Math.min(n - 1, _navod.str));
-  _navodText('read-guide', (t('guide_lines') || []).slice(_navod.str * NAVOD_VET, (_navod.str + 1) * NAVOD_VET));
   ['guide', 'ritual'].forEach(function (k) {
     document.getElementById('navod-' + k).hidden = k !== _navod.zal;
     document.getElementById('navod-tab-' + k).setAttribute('aria-selected', String(k === _navod.zal));
   });
+  var box = document.getElementById('read-guide'), str = function (i) { _navodText('read-guide', (t('guide_lines') || []).slice(i * NAVOD_VET, (i + 1) * NAVOD_VET)); };
+  var mira = lang + box.offsetWidth;   // změří se jednou pro jazyk a šířku
+  if (box.offsetWidth && mira !== _navod.mira) {
+    _navod.mira = mira; box.style.minHeight = '';
+    for (var i = 0, v = 0; i < n; i++) { str(i); v = Math.max(v, box.offsetHeight); }
+    box.style.minHeight = v + 'px';
+  }
+  str(_navod.str);
   document.getElementById('navod').setAttribute('aria-labelledby', 'navod-tab-' + _navod.zal);
   document.getElementById('navod-strany').hidden = !g || n < 2;
   document.getElementById('navod-kde').textContent = (_navod.str + 1) + ' / ' + n;
@@ -1760,8 +1744,14 @@ function _navodKresli() {
 function navodStrana(o) { _navod.str += o; _navodKresli(); document.getElementById('navod-guide').scrollTop = 0; }
 function navodZalozka(k) {
   if (k !== _navod.zal) svickaZtis(_NAVOD_HLAS[_navod.zal]);
-  _navod.zal = k; _navodKresli();
+  if (k === 'ritual' && k !== _navod.zal) _kadidlo();
+  _navod.zal = k; _navodKresli(); _navodRoluje();
 }
+// Text, který se do panelu nevejde, roluje prst; jinak prst panel odsouvá.
+function _navodRoluje() {
+  ['guide', 'ritual'].forEach(function (k) { var e = document.getElementById('navod-' + k); e.classList.toggle('roluje', e.scrollHeight > e.clientHeight + 1); });
+}
+function navodSlovo() { if (navodOtevreny()) navodZavri(); else navodOtevri('guide'); }
 function _navodPohyb(el, kf, ms, krivka) {
   if (document.hidden || !el.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) ms = 1;
   var a = el.animate(kf, { duration: ms, easing: krivka || 'cubic-bezier(.2,0,.1,1)' });
@@ -1772,13 +1762,15 @@ function navodOtevri(k) {
   if (_navod.bezi) return;
   if (!n.hidden) { navodZalozka(k); return; }
   _navod.zal = k; _navod.str = 0; _navod.hlasStr = -1; _navod.odkud = document.activeElement;
-  _navodKresli();
-  n.hidden = false; _navod.bezi = true;
-  document.body.classList.add('navod-ote');
+  // posuvník na počítači zmizí; bez náhrady by lišta i se slovem, na které člověk právě klepl, poskočila doprava
+  document.body.style.paddingRight = Math.max(0, window.innerWidth - document.documentElement.clientWidth) + 'px';
+  n.hidden = false; _navod.bezi = true; _navod.mira = '';
+  document.body.classList.add('navod-ote'); document.getElementById('jak-btn').setAttribute('aria-expanded', 'true');
+  _navodKresli(); _navodRoluje(); if (k === 'ritual') _kadidlo();
   hloubkaSrovnej();   // zpět v telefonu panel zavře (krok v historii)
   document.getElementById('navod-zavrit').focus({ preventScroll: true });
   _navodPohyb(document.getElementById('navod-clona'), [{ opacity: 0 }, { opacity: 1 }], 340);
-  _navodPohyb(document.getElementById('navod-list'), [{ transform: 'translateX(104%)' }, { transform: 'none' }], 340).then(function () { _navod.bezi = false; });
+  _navodPohyb(document.getElementById('navod-list'), [{ transform: 'translateY(-104%)' }, { transform: 'none' }], 340).then(function () { _navod.bezi = false; });
 }
 function navodZavri() {
   var n = document.getElementById('navod'), l = document.getElementById('navod-list'), c = document.getElementById('navod-clona');
@@ -1787,9 +1779,9 @@ function navodZavri() {
   svickaZtis('nav'); svickaZtis('rit');
   var od = l.style.transform || 'none', op = c.style.opacity || 1;   // odsouvá-li ho prst, pokračuje odtud
   _navodPohyb(c, [{ opacity: op }, { opacity: 0 }], 260);
-  _navodPohyb(l, [{ transform: od }, { transform: 'translateX(104%)' }], 260, 'cubic-bezier(.4,0,.9,.6)').then(function () {
+  _navodPohyb(l, [{ transform: od }, { transform: 'translateY(-104%)' }], 260, 'cubic-bezier(.4,0,.9,.6)').then(function () {
     _navod.bezi = false; n.hidden = true; l.style.transform = ''; c.style.opacity = '';
-    document.body.classList.remove('navod-ote'); hloubkaSrovnej();
+    document.body.classList.remove('navod-ote'); document.body.style.paddingRight = ''; document.getElementById('jak-btn').setAttribute('aria-expanded', 'false'); hloubkaSrovnej();
     if (_navod.odkud && _navod.odkud.focus && _navod.odkud !== document.body) _navod.odkud.focus({ preventScroll: true });
   });
 }
@@ -1816,22 +1808,28 @@ function _navodNapoj() {
     }
   });
   l.addEventListener('pointerdown', function (e) {
-    p = _navod.bezi || e.target.closest('.svp') ? null : { x: e.clientX, y: e.clientY, t: performance.now(), d: 0, id: e.pointerId, jede: false };
+    p = _navod.bezi || e.target.closest('.svp,.roluje') ? null : { x: e.clientX, y: e.clientY, t: performance.now(), d: 0, id: e.pointerId, jede: false };
   });
   l.addEventListener('pointermove', function (e) {
     if (!p || e.pointerId !== p.id) return;
-    var d = e.clientX - p.x;
-    if (!p.jede) { if (Math.abs(d) < 8 || Math.abs(e.clientY - p.y) > Math.abs(d)) return; p.jede = true; l.setPointerCapture(e.pointerId); }
-    p.d = Math.max(0, d); l.style.transform = 'translateX(' + p.d + 'px)'; c.style.opacity = 1 - p.d / l.offsetWidth;
+    var d = p.y - e.clientY;   // nahoru
+    if (!p.jede) { if (Math.abs(d) < 8 || Math.abs(e.clientX - p.x) > Math.abs(d)) return; p.jede = true; l.setPointerCapture(e.pointerId); }
+    p.d = Math.max(0, d); l.style.transform = 'translateY(' + -p.d + 'px)'; c.style.opacity = 1 - p.d / l.offsetHeight;
   });
   var pust = function () {
     var q = p; p = null; if (!q || !q.jede) return;
     tah = performance.now();
-    if (q.d > l.offsetWidth * .32 || q.d / (performance.now() - q.t) > .5) { navodZavri(); return; }
-    _navodPohyb(l, [{ transform: 'translateX(' + q.d + 'px)' }, { transform: 'none' }], 200); l.style.transform = ''; c.style.opacity = '';
+    if (q.d > l.offsetHeight * .32 || q.d / (performance.now() - q.t) > .5) { navodZavri(); return; }
+    _navodPohyb(l, [{ transform: 'translateY(' + -q.d + 'px)' }, { transform: 'none' }], 200); l.style.transform = ''; c.style.opacity = '';
   };
   l.addEventListener('pointerup', pust); l.addEventListener('pointercancel', pust);
   l.addEventListener('click', function (e) { if (performance.now() - tah < 120) { e.preventDefault(); e.stopPropagation(); } }, true);   // konec tahu není ťuknutí
+  // Lišta zůstává nad panelem na očích. Ťuknutí kamkoli do ní (mimo slovo) je ťuknutí vedle: panel zavře a nic jiného neudělá.
+  document.addEventListener('click', function (e) {
+    if (!navodOtevreny() || !e.target.closest || !e.target.closest('.topbar') || e.target.closest('#jak-btn')) return;
+    e.preventDefault(); e.stopPropagation(); navodZavri();
+  }, true);
+  window.addEventListener('resize', function () { if (navodOtevreny()) { _navodKresli(); _navodRoluje(); } });
 }
 
 // Hlas runy: nota pod jménem runy jako u čtení. Rúnar tu říká jiný text, než je napsaný, proto se jeho slova po ťuknutí rozvinou pod notou
@@ -2656,7 +2654,6 @@ window.addEventListener('DOMContentLoaded', () => {
     if (r) el.innerHTML = runeSvg(r, { frame: true, cls: 'modal-rune-svg' });
   });
   setTimeout(maybeShowWhereToStart, 1800);   // „Where to start“ — jednou, až se appka usadí (DECISIONS 2026-10-11 (65))
-  _svickaPriOtevreni();   // kadidlo u BEFORE WE BEGIN jednou vypustí kouř, až nadpis poprvé dojede na obrazovku (2026-10-30)
   _oknaNapoj();           // klávesnice a čtečka jen v tom, co je navrchu (2027-01-01)
   _navodNapoj();          // panel návodu: odsunutí prstem, klávesy, hlas otáčí stránky (2026-12-29)
   // ── Close topbar dropdown on outside click ──

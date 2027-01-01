@@ -5,7 +5,8 @@
 // (A) písmo 130 a 200 % (víc Android nedovolí), EN i IS: na žádné obrazovce ani v okně se neuřízne, nepřeteče z vlastního prvku ani nezačne jezdit do stran nic, co je při 100 % celé (text zkrácený třemi tečkami smí) ·
 // (B) vysoký kontrast: tlačítko nabídky, šipka u jména a čáry u noty jsou vidět · (C) tisk: čtení černě, bez lišt a tlačítek ·
 // (D) překladač v prohlížeči, který každý text obalí vlastním prvkem: čtení (celé věty, ne po slovech), význam runy, deník i přepnutí jazyka fungují.
-// Neumí: skutečný telefon a skutečný překladač; písmo zvětšuje vlastností, kterou používá Chrome na Androidu.
+// (E) HOW IT WORKS u názvu obrazovky (2027-01-01): na 320–1280 px, EN i IS, při písmu 100–200 % i s připnutou nabídkou nesedí na názvu ani na nabídce;
+// kde se slova nevejdou, stojí „?“; plocha pro prst aspoň 44 px · Neumí: skutečný telefon a skutečný překladač; písmo zvětšuje vlastností, kterou používá Chrome na Androidu.
 //   node scripts/verify_jine_zobrazeni.js
 'use strict';
 const { spust } = require('./utils/appka_situace.js');
@@ -70,6 +71,22 @@ const OKNA = {
         renderJournal([zaznam(1), zaznam(2)]); showAppTab('journal'); otevriZaznam('cd1'); await cekej(200); o.denik = /light holds/.test(document.getElementById('journal-open').textContent);
         resetReader(); setLang('is'); await cekej(200); o.is = document.getElementById('nav-nazev').textContent; setLang('en'); await cekej(200); o.en = document.getElementById('nav-nazev').textContent; o.obaleno = document.querySelectorAll('font').length; o.chyby = __chyby; return o;`);
       ok('(D) překladač v prohlížeči appku nerozbije', /gate stands open,/.test(d.cteni) && d.ask && !d.slov && d.vyznam && d.denik && d.is !== d.en && /^journal~/i.test(d.en) && d.obaleno > 100 && !d.chyby.length, d);
+    }),
+    pust('(E)', async () => {
+      const s = await nova('en'), vady = [], slova = {};
+      for (const [w, pin] of [[320], [360], [390], [1000], [1000, 1], [1280, 1]]) {
+        await s.c('Emulation.setDeviceMetricsOverride', { width: w, height: 800, deviceScaleFactor: 1, mobile: w < 1000 });
+        for (const j of ['en', 'is']) for (const p of w < 1000 ? [100, 130, 200] : [100]) {
+          const r = await s.beh(`if (lang !== '${j}') setLang('${j}'); resetReader(); showAppTab('reading'); if (_navLista().classList.contains('nav-pripnuto') !== ${!!pin}) navPripni(); await pismo(${p}); await cekej(120);
+            var b = document.getElementById('jak-btn'), x = document.getElementById('jak-txt'), u = b.classList.contains('jak-uzko'), rb = b.getBoundingClientRect(), g = document.createRange(), vlevo = 0;
+            document.querySelectorAll('#nav-nazev,#nav-sipka svg,#nav-dal,.nav-polozka').forEach(function (e) { if (!e.getClientRects().length || getComputedStyle(e).visibility !== 'visible') return; if (e.lastChild && !e.matches('svg')) { g.selectNodeContents(e); } else g.selectNode(e); vlevo = Math.max(vlevo, g.getBoundingClientRect().right); });
+            return { uzko: u, mezera: Math.round((u ? rb.left + 10 : x.getBoundingClientRect().left) - vlevo), vyska: rb.height, sirka: rb.width, zprava: innerWidth - rb.right, jmeno: b.getAttribute('aria-label'), text: x.textContent, otaznik: getComputedStyle(b, '::after').content };`);
+          const kde = j + ' ' + w + (pin ? ' připnuto' : '') + ' ' + p + ' %'; slova[kde] = r.uzko;
+          if (r.EXC || r.mezera < 4 || r.vyska < 44 || r.sirka < 44 || r.zprava < 0 || !r.jmeno || r.jmeno !== r.text || r.uzko !== (r.otaznik === '"?"')) vady.push([kde, r]);
+        }
+      }
+      ok('(E) HOW IT WORKS nesedí na názvu obrazovky ani na nabídce; kde se nevejde, je tam „?“', !vady.length, vady);
+      ok('(E) na 360 a 390 px při běžném písmu a na počítači stojí celá slova', ['en 360 100 %', 'is 360 100 %', 'en 390 100 %', 'is 390 100 %', 'en 1000 100 %', 'en 1280 připnuto 100 %'].every((k) => slova[k] === false), slova);
     }),
   ]);
   res.forEach((r) => console.log(r));

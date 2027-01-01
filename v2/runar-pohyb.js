@@ -37,8 +37,19 @@ function navKresli() {
   _navLista().classList.toggle('nav-no-day', _navKruh().indexOf('runeday') < 0);
   setText('aa-lbl-f', t('aa_size')); setText('aa-lbl-l', t('aa_line')); setText('aa-reset', t('aa_reset')); setText('aa-done', t('aa_done'));
   document.getElementById('aa-btn').setAttribute('aria-label', t('aa_size'));
+  document.getElementById('jak-btn').hidden = activeAppTab !== 'reading'; _jakSrovnej();
   setText('nav-back-txt', t('j_back'));
   hloubkaSrovnej();
+}
+
+// HOW IT WORKS stojí v témže řádku vpravo (2027-01-01, W-68). Nevejde-li se vedle názvu (telefon 320 px, písmo telefonu na 130 % a víc), stojí
+// tam „?“ a jméno zůstává pro čtečku. Slova zůstávají v rozvržení i schovaná, aby šlo měřit, kdy se zase vejdou.
+function _jakSrovnej() {
+  var b = document.getElementById('jak-btn'), l = _navLista();
+  if (!b || !b.getClientRects().length) return;
+  var nab = _navSiroky() && (_navOte() || l.classList.contains('nav-pripnuto'));   // na počítači stojí na místě řádku celá nabídka
+  var vlevo = Math.max.apply(null, [].map.call(l.querySelectorAll(nab ? '.nav-polozka' : '#nav-sipka svg,#nav-dal'), function (e) { return e.getBoundingClientRect().right; }));
+  b.classList.toggle('jak-uzko', document.getElementById('jak-txt').getBoundingClientRect().left < vlevo + 8);
 }
 
 // ─── ‹ BACK A TLAČÍTKO ZPĚT TELEFONU ─────────────────────
@@ -113,6 +124,7 @@ function nabidka(otevrit) {
   l.classList.toggle('nav-ote', o);
   document.getElementById('nav-sipka').setAttribute('aria-expanded', String(o));
   if (o) { _navOdkud = window.scrollY; aaPrepni(true); }
+  _jakSrovnej();
 }
 function navPripni() {
   var l = _navLista(), pin = l.classList.toggle('nav-pripnuto');
@@ -319,6 +331,9 @@ document.addEventListener('DOMContentLoaded', function () {
   try { if (localStorage.getItem(NAV_PIN) === '1') _navLista().classList.add('nav-pripnuto'); } catch (e) {}
   try { history.scrollRestoration = 'manual'; _hist.krok = !!(history.state && history.state.hloub); } catch (e) {}   // místo na stránce vrací appka sama; po obnovení stránky v hloubce zůstal krok navíc
   navKresli(); _navVyska(); _navPoprve();
+  if (typeof ResizeObserver !== 'undefined') {   // dojelo písmo, jiný jazyk, větší písmo telefonu
+    var m = new ResizeObserver(_jakSrovnej); ['nav', 'nav-sipka', 'jak-txt'].forEach(function (i) { m.observe(document.getElementById(i)); });
+  }
   var ceka = null;
   new MutationObserver(function () { hloubkaSrovnej(); _pruhSrovnej(); if (!ceka) ceka = setTimeout(function () { ceka = null; _aaStav(); }, 120); })
     .observe(document.querySelector('.app'), { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });

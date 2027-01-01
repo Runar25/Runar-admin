@@ -48,7 +48,7 @@ const srv = http.createServer((req, res) => {
   // Let karty: vzorky středu a šířky (setTimeout, ne rAF — ten v pozadí stojí) a text popisku na konci.
   const zavri = (doKolekce) => ev(`(async () => {
     // 2026-12-26: okno je na Rúnarově obrazovce → letí do šipky pod lištou; text se od 2026-12-27 nerozsvěcí (owner: „nemusí zlatě blikat“)
-    const card = document.getElementById('wts-card'), lbl = document.getElementById('read-guide-lbl'), sip = document.querySelector('#nav-sipka svg'), m = document.getElementById('wts-modal');
+    const card = document.getElementById('wts-card'), lbl = document.getElementById('jak-txt'), sip = document.querySelector('#nav-sipka svg'), m = document.getElementById('wts-modal');
     const b0 = card.getBoundingClientRect(), vz = [];
     closeWhereToStart(${doKolekce ? 'true' : 'false'});
     for (let i = 0; i < 30; i++) { await new Promise(r => setTimeout(r, 50)); const b = card.getBoundingClientRect();
@@ -87,7 +87,7 @@ const srv = http.createServer((req, res) => {
     const b = await zavri(false);
     ok(jm + ' (B) karta letí do šipky pod lištou a zmenšuje se', b && b.dMin !== null && b.dMin < b.d0 * 0.5 && b.wMin < b.w0 * 0.7 && b.d0 > 80 && b.dy0 > 50,
        JSON.stringify({ d0: b && b.d0, dy0: b && b.dy0, dMin: b && b.dMin, w0: b && b.w0, wMin: b && b.wMin }));
-    ok(jm + ' (B) okno zmizí, na čtení je „How a reading works“ vidět a žádný text nebliká, appka si to pamatuje', b && b.zavreno && b.klid && b.cilVidet && b.seen === '1', JSON.stringify(b));
+    ok(jm + ' (B) okno zmizí, na čtení je HOW IT WORKS vidět a žádný text nebliká, appka si to pamatuje', b && b.zavreno && b.klid && b.cilVidet && b.seen === '1', JSON.stringify(b));
     // (C) další načtení — okno už není
     await nacti(); await sleep(2600);
     const c = await ev(`document.getElementById('wts-modal').classList.contains('open')`);
@@ -103,7 +103,7 @@ const srv = http.createServer((req, res) => {
   await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await ev(`(() => { try { localStorage.removeItem('runar_wts_seen'); } catch (e) {} })()`); await nacti(); await sleep(2600);
   const e = await zavri(false);
-  ok('(E) vypnuté animace: okno zmizí hned, bez letu, na čtení je „How a reading works“ vidět a žádný text nebliká', e && e.zavreno && e.klid && e.cilVidet && (e.dMin === null || e.dMin >= e.d0 * 0.9), JSON.stringify(e));
+  ok('(E) vypnuté animace: okno zmizí hned, bez letu, na čtení je HOW IT WORKS vidět a žádný text nebliká', e && e.zavreno && e.klid && e.cilVidet && (e.dMin === null || e.dMin >= e.d0 * 0.9), JSON.stringify(e));
   ok('bez výjimek v appce', !exc.length, exc.map(x => (x.exception && x.exception.description || x.text || '').split('\n')[0]).join(' | ').slice(0, 300));
 
   const dialogy = poj.hotovo();
