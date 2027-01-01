@@ -232,3 +232,13 @@
 - **Hranice:** smoke v pre-push zůstává celý a rozhoduje. Rozběhnuté útoky po chybě doběhnou. Proč úloha spadla, pady.py neříká.
 - **Nosič:** smoke ㊆ (`verify_rychle_kontroly.py` pouští samotest), dva útoky v `scripts/protipriklady.py`.
 - Affected doc(s): `RUNAR_UDRZBA.md`, `docs/pravidla.md`, `memory/push-jednou-na-ukol.md`
+
+## 2027-01-01 (15) — V4: zkouška definice se zelenou nezíská přetříděním ani jedním zákazem
+
+- **Rozhodl:** naše volba, po ownerově pokynu H370 a H371 a rozboru Gemini 0XsjAL4270yO (oprávněná výtka).
+- **Proč:** ✦ dostala ✅, přestože její znění se po psaní změnilo a texty se jen znovu třídily; všechny odmítnuté texty byly navíc otázky, takže se zkoušel jediný zákaz.
+- **Co:** ✅ jen když se psalo z téhož znění (`resorted` ji ruší) a zastavovaly aspoň dvě různé části definice (`reasons`). Texty schválně zkažené se počítají zvlášť (`built`), za ownerův verdikt se nevydávají.
+- **Výsledek:** ✅ má jen runa dne. ✦ klesla na 5 z 9, Lucerna 2 čeká na jednu hraniční otázku.
+- **Hranice:** důvody zapisuje člověk nebo session, stroj jen počítá, že jsou aspoň dva. Devět textů je malý vzorek.
+- **Nosič:** `scripts/utils/zkousky_v4.js` (`MIN_DUVODU`, útoky v `--test`, volá ho `scripts/verify_kostra_v4.js`).
+- Affected doc(s): `kostra/zkousky-v4.json`, `kostra/vrstvy-v4.md`, `docs/eval/2027-01-01-zkousky-definic/README.md`, karty V4, `docs/stav/CODE-v4.md`.
