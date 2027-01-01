@@ -1,12 +1,13 @@
 # CODE-tune — stav
 **Aktualizováno:** 2026-12-31 · **Téma:** appka v2 a provoz (reader, překlady, config, přihlášení, hlas, hlášení) a pravidla, hooky a kontroly všech session
-**Poslední číslo otázky:** T-59
+**Poslední číslo otázky:** T-60
 
 ## Cíl
 - Appka hotová hned při otevření (úvodní obrazovka s Rúnarem) a odolná před spuštěním plateb.
 
 ## Další krok
-- **Náprava systému:** krok 1 běží od 2026-12-25 (DECISIONS 2026-12-25 (1), vypínač `hooks/claude/mene-textu.json`). Po 2027-01-01 změřit `mereni_napravy.py 2026-12-26` (proti 18 200 znaků, 63 vrácených a 22 zhuštění na 100 zpráv), výsledek ownerovi; pak šest vět do CLAUDE.md podle `docs/eval/2026-12-19-kontrola-systemu/naprava.md` krok 2, zároveň smazat, co nahrazují. Do té doby CLAUDE.md neměnit.
+- **Náprava systému:** týden změřen 2027-01-01 (26.–31. 12. proti 20.–24. 12.): textu 18 200 → 3 334 znaků na zprávu, zhuštění 22 → 51 na 100 zpráv (horší),
+  vracení 63 → 0, protože bylo vypnuté; vada se našla dál zhruba ve stejném podílu zpráv. Vypínač zůstává. Dál podle odpovědi na T-60: šest vět z `docs/eval/2026-12-19-kontrola-systemu/naprava.md` krok 2 do CLAUDE.md a zároveň smazat, co nahrazují.
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Přihlášení a start appky** (DECISIONS 2026-12-25 (2)): po dalších dnech se podívat do `ops_events` na `repeat sign-in` (prázdné úložiště = maže ho telefon, plné = zmizela relace).
 - **Nový vzhled** (DECISIONS 2026-12-26 (4), (5), 2026-12-27 (2), (7)): počkat, co owner řekne po vyzkoušení v telefonu (start, posun, ‹ BACK a krok zpět na iPhonu, „Aa“, deník, Kolekce a stojan run).
@@ -28,6 +29,7 @@
 - **T-48** (2026-12-30) Platí nové znění výjimky u pravidla T06 (kdy smí Rúnar mluvit v první osobě)? Owner: „ano, ale podivame se na to pozdeji“ → odložené, sám se nepřipomínat.
 - **T-58** (2026-12-31) Sloučit deset pravidel zapsaných dvakrát (`kostra/runar.md` × `kostra/pravidla-textu.json`: T01–T03, T05–T08, T09–T11, T12, T13)? Znění by zůstalo v JSON, v kartě název a odkaz.
 - **T-59** (2026-12-31) Stáhnout zkušební Firefox a WebKit (Playwright)?
+- **T-60** (2027-01-01) Dát šest vět do CLAUDE.md místo toho, co nahrazují?
 
 ## Zodpovězeno
 - (2026-12-31) T-57 „ano“, u strachu s dotazem, zda už to není zapsané: je, obojí jen v `kostra/runar.md`, a balíček to pisateli dává → do JSON nepřidáno, byla by to druhá kopie.
