@@ -178,3 +178,49 @@ Počty ověřené v kódu: Kolekce končí otázkou u 25 z 25 run (EN i IS) · v
 
 **Proč:** runa dne a Kolekce čerpají z téhož jádra a z jedné vede okno na druhou, takže by se člověk ptal dvakrát na totéž. ✦ stojí hned za otázkou věty 4 a dvě otázky po sobě se ruší. Nejdelší cesta má tři otázky, cesta Rune Seekera dvě.
 **Pozor:** dnešní čtení v2 bere otázku z Kolekce jako zdroj konce (`_runeQuestion`), takže mizí z obrazovky, ne z dat; její obsah je zároveň zásoba pro runu dne. Nezměřeno, jak to působí na člověka.
+
+## 15. Co z definice opravdu vyjde (zkouška, 2027-01-01, H369)
+Owner: *„pokud mi das zneni definice mas vedet jaky zni bude vystup.“* Pisatel bez znalosti projektu dostal jen znění pravidel a význam tří run (Kenaz a Isa z hesel, Gebo z textu Kolekce) a napsal dvanáct vět.
+Napřed podle definice, která dnes dostala „platí“ (H367), pak podle zpřesněné. Čtenář, který nevěděl, co je odkud, přečetl všech 24 vět a k nim tři, které owner chválil.
+
+**Podle definice z H367:**
+
+| runa | se slovem významu | bez něj | zůstane v hlavě (1–5) |
+|---|---|---|---|
+| Kenaz | *Light falls on one thing. What is standing just outside it?* / *How long can a thing be in plain view before it is seen?* | *The noise in the cellar: how big is it before anyone goes down to look?* / *Once the stain on the ceiling has been noticed, the rest of the ceiling is gone.* | 3 · 3 · 4 · 5 |
+| Isa | *Everything around has stopped. What can be heard now that the movement was covering?* / *How much of what gets done while waiting is done only because waiting is harder?* | *A sentence broken off halfway: is it still being said?* / *A key stuck in a lock, and a hand already turning harder. Which of them gives first?* | 4 · 3 · 2 · 3 |
+| Gebo | *A gift has left one hand and not yet reached the other. Whose is it?* / *Can something be given if it cannot be refused?* | *Two people carry a wardrobe up the stairs. Which of them is carrying it?* / *What does the wood bring to the table that the carpenter did not put there?* | 2 · 1 · 2 · 3 |
+
+**Podle zpřesněné (V-194, ještě bez dvou posledních zákazů):**
+
+| runa | se slovem významu | bez něj | zůstane v hlavě (1–5) |
+|---|---|---|---|
+| Kenaz | *How much of what people call not knowing is having seen and looked away?* / *Why does a thing seem to begin on the day someone sees it?* | *Does a fear shrink once it has a name, or does it only stop growing?* / *Who goes without attention because they never seem to need it?* | 3 · 2 · 2 · 5 |
+| Isa | *Of the things that stand still between two people, which are finished and which only look it?* / *Whom does it help when someone does something only because standing still is unbearable?* | *How many apologies does it take before the apology is the problem?* / *From the inside, how does patience differ from being afraid to decide?* | 2 · 2 · 4 · 4 |
+| Gebo | *If a gift cannot be refused, what is it?* / *After a gift, whose is whatever has started between the two?* | *Between people who are close, who first notices that someone has started counting?* / *Can work give something back, or does it only feel that way to the one who loves it?* | 2 · 2 · 5 · 3 |
+
+| | H367 | zpřesněná |
+|---|---|---|
+| připomene vlastní život | 2 z 12 | 7 z 12 |
+| scéna, u které se zůstane stát | 6 z 12 | 0 z 12 |
+| hádanka | 4 z 12 | 5 z 12 |
+| zůstane v hlavě, průměr | 2,9 | 3,0 |
+
+**Co z toho plyne.** (1) Zpřesnění otočí otázku k životu, samo ale nedělá věty silnější. (2) Nejslabší jsou věty se slovem významu (průměr 2,4, bez něj 3,5): vznikají tak, že se k větě významu přidá otazník.
+Jde to i dobře, *When does a gift start to feel like a debt?* si čtenář dřív pamatoval do poledne. Proto zákaz „věta významu s otazníkem“. (3) Dvě věty nabídly odpovědi na výběr a čtenář to slyšel jako vadu; proto druhý zákaz.
+(4) Čtenáři se nejvíc líbila scéna (skvrna na stropě). Scénu ale runa dne mít nemá (4J4, platí), je to místo první věty čtení; věta se hodí tam, ne sem.
+**Hranice:** jeden pisatel, jeden čtenář, táž rodina modelů, jen EN. V první zkoušce jsem pisateli nedal zákaz obrazu (4J4), který v balíčku bude; definice sama ho neříkala. Čtenář dal ownerově vzorové větě (*Generosity stops…*) jen 2
+a slyšel v ní radu, takže jeho vkus není ownerův. 
+
+**Třetí zkouška: konečné znění V-194 i s oběma zákazy.** Nový pisatel, nový čtenář; mezi dvanáct vět jsem mu přidal čtyři známé pro srovnání.
+
+| runa | se slovem významu | bez něj | zůstane v hlavě (1–5) |
+|---|---|---|---|
+| Kenaz | *When does seeing one fault in someone turn into seeing nothing else?* / *How long can a person see something before admitting that they have seen it?* | *How big is a worry that nobody has put into words yet?* / *At what point does coping well become the reason nobody asks how you are?* | 4 · 4 · 3 · 4 |
+| Isa | *Why does standing still need an explanation when pointless activity does not?* / *How do you tell standing still from having given up, when both look the same from outside?* | *After how many times does asking again make an answer less likely?* / *What do two people notice about each other once there is nothing left to arrange?* | 3 · 3 · 3 · 5 |
+| Gebo | *How does a gift come to feel like a debt when nobody asked for anything back?* / *Is it still a gift if saying no to it was never possible?* | *Why does being helped sometimes ask more of a person than helping does?* / *Nobody can name the moment when two people stopped being strangers.* | 3 · 2 · 4 · 5 |
+
+Vlastní život připomnělo **9 z 12** (předtím 7 a 2), scéna 1, hádanka 2; průměr 3,6 (předtím 3,0 a 2,9). Čtenář nebyl mírnější: tři věty z minulých zkoušek dostaly 5, 1 a 1, minule 5, 2 a 1.
+**Co definice nezastavila:** *Is it still a gift if saying no to it was never possible?* je věta významu s otazníkem, pisatel ji přesto napsal (čtenář: hádanka, vyřadit); *How do you tell standing still from having given up…* čtenář slyšel jako nabídku odpovědí.
+Definice tedy vede pisatele správně, hotové věty ale musí dál číst slepý čtenář a vybírá se z víc pokusů. Isa se slovem „standing still“ je zatím jen průměrná (3 a 3).
+**Hranice:** jeden pisatel a jeden čtenář na zkoušku, čtenáři se mezi zkouškami lišili, táž rodina modelů, jen EN.

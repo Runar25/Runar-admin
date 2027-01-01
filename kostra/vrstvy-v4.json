@@ -47,14 +47,14 @@
     "V-183": "do the two second sentences of the boot take turns",
     "V-187": "is the whole question free for everyone registered",
     "V-188": "is anything missing in the views of a meaning",
-    "V-189": "the heading FOR TODAY",
+    "V-189": "the heading FOR TODAY", "V-194": "the sharper definition of the rune of the day", "V-195": "the word of the symbol in the rune of the day",
     "V-191": "the English of the row “Where Rúnar asks”",
     "V-192": "the English of the row “named and unnamed”",
     "V-193": "the English of the row “no offered answers”"
   },
   "layers": [
     {
-      "name": "Rune of the day", "waits": ["V-182", "V-187", "V-188", "V-189", "V-191", "V-192"],
+      "name": "Rune of the day", "waits": ["V-182", "V-187", "V-188", "V-189", "V-191", "V-192", "V-194", "V-195"],
       "does": {"short": "one question (or a line that makes one ask it) from the core of the rune", "quote": "One question the rune itself asks, taken from its core and met in an ordinary day", "from": "day#one question"},
       "speaks": {"short": "mostly asks, about a life", "quote": "The rune of the day mostly asks about a life", "from": "map#Where Rúnar asks"},
       "you": {"short": "no; whether “anyone” is allowed is V-182", "quote": "the thought, the Mirror and the rune of the day never say \"you\"", "from": "single#who is addressed"},

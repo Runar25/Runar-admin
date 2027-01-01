@@ -106,3 +106,4 @@ je skoro všechno už zapsané jinými slovy, jeden nález owner zamítl. **Do k
 | 2026-12-31 | https://share.gemini.google/eBDEozfNPOU9 | námitky k novým obrazům, k opravám 28 nálezů a k řádku 4J8: „Kenaz shows how…“ proti „the rune is never a thing or an actor“; lab kontroly systému §16 |
 | 2027-01-01 | https://share.gemini.google/23PU8Rb7xzpx | rozbor pravidla „kde se Rúnar ptá“: Lucerna 2 špatně („další krok“), Lucerna 1, životní runa a výklady chybí; příčina a uzavření auditů; H365, H366, lab kontroly systému §17 |
 | 2027-01-01 | https://share.gemini.google/kB3dKX9U7YrC | kontrola stránky vrstev a auditů: společná pravidla × jen pro čtení, chybějící V-čísla, Lucerna 2 dvěma pohyby, životní runa, *A, or B?*, zhušťování paměti; H367, H368 |
+| 2027-01-01 | https://share.gemini.google/NBWCIbPkryGX | kontrola znění 191–193 a 182: věc vedle obrazu, nejasné „own word“, `who is addressed`, slova symbolu, ukázka Isy; H369 |

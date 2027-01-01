@@ -511,3 +511,7 @@ Změřeno z přepisů všech sessions: 18.–24. 12. proti 25. 12.–1. 1. (177 
 Gemini hádala delší čtení celých souborů nebo víc podagentů. Celé soubory jsou jen 6 %. Hlavní příčina jsou výpisy příkazů, kterých je na zprávu víc než dvakrát tolik, a delší práce na
 jednu zprávu. Polovina zhuštění (71 ze 136) je z jedné session. **Co z toho:** zarážka proti uříznutému čtení paměť nezhorší, když se čte stránka vrstev (11 kB) místo všech karet (92 kB).
 Pomůže, když příkazy vypíšou jen výsledek a dlouhý výpis jde do souboru. **Hranice:** znaky, ne tokeny; obrázky se nepočítají.
+
+**Jde to lépe? (owner, H369)** Rozebráno podle druhu příkazu, všechny sessions od 25. 12.: 56 % výpisů je čtení souborů v příkazové řádce, 26 % kontroly, 8 % git, 5 % hledání v zápisech. Víc než polovina objemu (54 %) přišla ve výpisech delších
+než 8 000 znaků. Příčina tedy není počet příkazů, ale kusy souborů tažené dokola. **Co s tím:** před návrhem jedna stránka vrstev místo všech karet; celý řádek jedné vrstvy `node scripts/utils/vrstvy_v4.js "Lantern 2"`;
+dlouhý výsledek do souboru a z něj jen závěr. Nezměřeno, jestli to pomůže: totéž měření zopakovat po týdnu.

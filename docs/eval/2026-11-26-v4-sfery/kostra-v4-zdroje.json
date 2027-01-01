@@ -5219,6 +5219,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H369": {
+   "typ": "pokyn",
+   "vaha": "decision",
+   "overeno": "zpráva ownera v této session 2027-01-01; rozbor Gemini NBWCIbPkryGX přečtený celý.",
+   "otazka": "How can more be done about the memory that fills up with command outputs?",
+   "vyklad": "A definition is used first and shown with what comes out of it and what it rejects; only then is the owner asked. The same as H341, said for the second time.",
+   "puvod": {
+    "otisk": "00b6ed06385c",
+    "kde": [
+     "2027-01-01 17:43 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }

@@ -9,6 +9,10 @@
 # zamčený otiskem) nebo má v témže souboru záznam „ano“. Záznam píše JEN tenhle nástroj: v přepisu najde moji zprávu, kde anglický text řádku
 # stojí pod číslem, a ownerovu nejbližší odpověď, která to číslo potvrzuje. Jiná session, úloha na pozadí ani vložený text se za ownera nepočítají.
 #
+# Ukázka (owner 2026-12-30 H341, znovu 2027-01-01 H369: „pokud mi das zneni definice mas vedet jaky zni bude vystup. to ze mi das schvalit text je proste malo“):
+# pod týmž číslem musí stát i to, co ze znění vyjde, a protipříklad, který ho porušuje — řádky „Vyjde:“ a „Neprojde:“. Bez nich se „ano“ nezapíše.
+# Pravidlo samo (paměť v4-jak-pracujeme) nestačilo: 1. 1. 2027 šla čtyři znění ke schválení, z toho dvě úplně bez ukázky.
+#
 #   python -X utf8 scripts/utils/ano.py zapis --otisk <otisk řádku> --cislo 3
 #   python -X utf8 scripts/utils/ano.py --over      znovu ověří uložené záznamy proti přepisům (kontrola kostry to pouští sama)
 #   python -X utf8 scripts/utils/ano.py --test      samotest
@@ -214,6 +218,34 @@ def vyskyty(dily, cislo, soubory):
     return sorted(nalez, key=lambda x: x[3])
 
 
+def usek(text, cislo):
+    """Všechno, co v mé zprávě patří k číslu: od jeho řádku po další číslo nebo nadpis (i přes prázdné řádky)."""
+    out, bere = [], False
+    for r in text.split('\n'):
+        m = re.match(r'^\s*(?:\*\*)?(\d{1,3})[.)](?:\*\*)?\s', r) or re.match(r'^\s*\|\s*(\d{1,3})\s*\|', r)
+        if m or r.startswith('#'):
+            bere = bool(m) and int(m.group(1)) == cislo
+        if bere:
+            out.append(r)
+    return '\n'.join(out)
+
+
+def ukazka(text, cislo):
+    """Chybějící části ukázky: „Vyjde:“ (co ze znění vznikne) a „Neprojde:“ (co ho porušuje), obojí s textem na témž nebo dalším řádku."""
+    u = bez_hacku(usek(text, cislo)).replace('*', '')
+    return [jm for jm, slova in (('Vyjde:', 'vyjde'), ('Neprojde:', 'neprojde')) if not re.search(r'(?m)^[\s>-]*' + slova + r'\b[^\n:]*:(?:[ \t]*\n){0,2}[ \t>-]*(?!vyjde|neprojde|podle|label)[^\s>-]', u)]
+
+
+def bez_ukazky(dily, cislo, soubory):
+    """Co chybí v mé poslední zprávě, kde to znění pod číslem stojí."""
+    cile, posl = [cisty(x) for x in dily if cisty(x)], None
+    for f in soubory:
+        for kdo, text, cas in zpravy(f):
+            if kdo == 'ja' and any(all(c in cisty(b) for c in cile) for b in pod_cisly(text).get(cislo, [])) and (not posl or cas >= posl[0]):
+                posl = (cas, text)
+    return ukazka(posl[1], cislo) if posl else ['Vyjde:', 'Neprojde:']
+
+
 def hledej(dily, cislo, soubory):
     """Jeho poslední slovo k tomu textu pod tím číslem (odpovědi, které se čísla netýkají, se nepočítají) — pozdější „uprav“ ruší dřívější „platí“."""
     v = vyskyty(dily, cislo, soubory)
@@ -299,9 +331,18 @@ def test():
         sel.append('--over: poctivý záznam projde, cizí text pod jeho záznamem ne')
     if casti('| person | x | ✅ also never ask twice |') != ['person', 'x', '✅ also never ask twice']:
         sel.append('pravidlo schované v buňce stavu')
+    X = '2. **person** — ' + T + '\n\n   **Vyjde:** *You hold the log.*\n\n   **Neprojde:** *You are tired.*\n\n3. jiné'
+    U = [('ukázka celá', X, []), ('bez ukázky', '2. ' + T, ['Vyjde:', 'Neprojde:']), ('bez protipříkladu', X.replace('**Neprojde:** *You are tired.*', ''), ['Neprojde:']),
+         ('prázdné „Vyjde:“', X.replace(' *You hold the log.*', ''), ['Vyjde:']), ('ukázka u jiného čísla', '2. ' + T + '\n3. x\n\n   Vyjde: a\n   Neprojde: b', ['Vyjde:', 'Neprojde:'])]
+    for jm, tx, cekano in U:
+        if ukazka(tx, 2) != cekano:
+            sel.append(jm + ' → ' + str(ukazka(tx, 2)))
+    pis([('ja', X), ('owner', '2 platí')])
+    if bez_ukazky(casti('| person | ' + T + ' | ✅ |'), 2, [f]):
+        sel.append('ukázka v přepisu nenalezena')
     if sel:
         print('FAIL  ano.py --test: ' + ' · '.join(sel)); sys.exit(1)
-    print('OK    ano.py --test: %d případů' % (len(P) + 2))
+    print('OK    ano.py --test: %d případů' % (len(P) + 3 + len(U)))
 
 
 def main():
@@ -330,6 +371,9 @@ def main():
         print('STOP: v žádné mé zprávě nestojí pod číslem %s anglický text řádku (s ownerovou odpovědí za ním):\n%s' % (cislo, veta)); sys.exit(1)
     if not n[0]:
         print('STOP: owner číslo %s nepotvrdil. Jeho odpověď (%s):\n%s' % (cislo, n[2], n[1])); sys.exit(1)
+    chybi = bez_ukazky(casti(radek['text']), int(cislo), soubory)
+    if chybi:
+        print('STOP: u čísla %s chybí ukázka (%s). Znění bez výstupu se ownerovi ke schválení nedává (H341, H369): ukaž pod číslem „Vyjde:“ a „Neprojde:“ a zeptej se znovu.' % (cislo, ' a '.join(chybi))); sys.exit(1)
     d = nacti()
     d.setdefault('ano', {})[otisk] = {'karta': radek['kde'].split('/')[-1], 'radek': radek['radek'], 'veta': veta, 'cislo': int(cislo), 'odpoved': n[1], 'kde': n[2]}
     io.open(ANO, 'w', encoding='utf-8', newline='\n').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')

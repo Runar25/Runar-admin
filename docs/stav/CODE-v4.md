@@ -1,12 +1,12 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-193
+**Poslední číslo otázky:** V-195
 
 ## Cíl
 - V4 uklizená 2027-01-01 (H364); teď Kenaz jako vzor (u tří sfér napětí, obraz, věty, ✦, Zrcadlo, Lucerna a jedno celé čtení; H197, H198, H203).
 
 ## Další krok
-- **Před každým návrhem o vrstvě celá stránka `kostra/vrstvy-v4.md`**; z uříznutého výpisu nic netvrdit (H366). Nejdřív V-182, V-191 až V-193 (jen anglické znění), pak knihovna runy dne (BACKLOG, H360).
+- **Před každým návrhem o vrstvě celá stránka `kostra/vrstvy-v4.md`**; z uříznutého výpisu nic netvrdit (H366). Nejdřív V-182, V-191 až V-195, pak knihovna runy dne (BACKLOG, H360). Znění se ukazuje jen s výstupem (H369).
 - **Obraz před čtením** (H348, lab kontroly §13): napětí → nové obrazy → soudce → owner vybere → čtení; postavy a zákazy lab §14; čeká na V-176, V-177, V-179. List: lab §12. Potom zásoba ✦ a Zrcadlo (řádek „Needed to write — mirror“). Před ukázáním vlastní rozbor (H314).
 - **H250–H256:** nic od nuly; od horních vrstev (čtyři věty → ✦ → Zrcadlo → Lucerna → runa dne → výklady, životní runa); hotovo = `zdroje.js` u Kenazu nic neblokuje (způsob neschválil).
 - **Postup (H246):** po pěti větách pod čísly; platí · uprav · později · pryč; po zápisu účtenka; do appky až po druhém ano. Řádek z 🔶 jen přes `scripts/utils/ano.py` (H247).
@@ -20,14 +20,14 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- Anglické znění: **V-191** kde se Rúnar ptá (H368) · **V-192** s významem i bez něj (H359) · **V-193** věta 4 nenabízí odpovědi (H208).
+- Anglické znění: **V-191** kde se Rúnar ptá (H368) · **V-192** s významem i bez něj (H359) · **V-193** věta 4 nenabízí odpovědi (H208) · **V-194** ostřejší definice runy dne · **V-195** slovo symbolu.
 - **V-187** zdarma pro registrované? · **V-188** chybí něco v pohledech (karta sfér)? · **V-189** nadpis FOR TODAY?
 - **V-171** je heslo §6.1 (M1 a M6) ten rozklad, který owner myslel? Po „ano“ přejde na něj kontrola v `zdroje.js` a vzorový list skládá skript.
 - **V-176** který obraz 3.3b vezmeme pro čtení (#281 džbán, #283 koš u kamen, kočka #277)?
 - **V-177** je cesta „napětí → nové obrazy → soudce → owner vybere → čtení“ to, co owner myslel?
 - **V-179** má pisatel dostávat jen směr a zákazy zůstat v kontrole (lab §14, ukázka u Kenaze)? · **V-178** smí čtení stát na jednostranném obrazu (lab §13)?
 - **Vzor celého řetězu je konvice K72** (H218; heslo §14), ne mokré poleno (to je v záloze).
-- **V-182** řádek `who is addressed` bez runy dne (H351); a výklady? · **V-183** bota: střídat #284 a #235? · **V-180** 4J8 znovu předložit (bez jména runy, H351).
+- **V-182** „you“ v runě dne (H351); a výklady? · **V-183** bota: střídat #284 a #235? · **V-180** 4J8 znovu předložit (bez jména runy, H351).
 - **V-45** Která čtení, která se ti líbila a dodal jsi je, máš na mysli?
 - **V-49** Má mít i ✦ každé čtení vlastní?
 
