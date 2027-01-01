@@ -5,9 +5,10 @@
 # z 39 minut nahrávání bylo 32 zkoušení kontrol na ownerově počítači, po dvou prohlížečích. Zkouší se tím kontroly, ne appka; appku před
 # nahráním dál hlídá celý smoke. Repo je veřejné, stroje GitHubu jsou pro něj zdarma a běží jich až 20 naráz. Po převodu repa na soukromé
 # (BACKLOG) je zdarma 2 000 minut měsíčně a stroj s Windows se počítá dvakrát: tehdy to přepočítat, nebo pouštět zkoušky zase tady.
-#  · Pouští se útoky, u kterých se od posledního zeleného běhu změnila kontrola, cílový soubor, útok sám nebo nástroj (totéž pravidlo jako
+#  · Pouští se útoky, u kterých se od posledního dokončeného běhu změnila kontrola, cílový soubor, útok sám nebo nástroj (totéž pravidlo jako
 #    klic() v protipriklady.py); jednou denně v noci všechny, i ty, jejichž kontrola stojí na souboru, který klíč nevidí.
-#  · Červený běh neutvoří nový základ: co nesedělo, pustí se znovu s dalším nahráním, dokud neprojde.
+#  · Kontroly, které v tom běhu nesedely, se pustí znovu s každým dalším nahráním, dokud neprojdou. Do 2027-01-01 večer platil za základ jen
+#    zelený běh: jedna nestálá zkouška pak pouštěla všech 742 i po změně jediného dokumentu. Nejde-li z běhu poznat, co nesedělo, základ to není.
 #  · JEN_DOMA: kontroly, které potřebují něco z tohohle počítače; pustí je nahraj.py po nahrání.
 #  · Kdo nahrává přes nahraj.py, dočká se výsledku tam. Ostatním ho řekne smoke; nález starší než DLUH_H hodin nahrávání zastaví.
 # Zásady: stroj dostane jen veřejný obsah repa a žádný klíč. Výsledek se čte z veřejného API (60 dotazů za hodinu pro celý počítač, první běh
@@ -96,23 +97,39 @@ def rozdel(utoky, prohlizec, stroju):
     return [s[1] for s in stroje if s[1]]
 
 
+def nesedly(radky):
+    """Jména kontrol z chyb běhu; None = aspoň jedna chyba jméno nemá (stroj bez výsledku), běh nemůže být základ."""
+    m = [re.match(r'FAIL  (verify_[a-z0-9_]+\.(?:js|py))', r) for r in radky]
+    return {x.group(1) for x in m} if m and all(m) else None
+
+
+def najdi_zaklad(b, predek, chyby_behu):
+    """(commit, kontroly k opakování) nejnovějšího dokončeného běhu, který jde použít; (None, set()) = pustit všechny."""
+    for x in b:
+        if x['status'] != 'completed' or x['conclusion'] not in ('success', 'failure') or not predek(x['head_sha']): continue
+        if x['conclusion'] == 'success': return x['head_sha'], set()
+        n = nesedly(chyby_behu(x))
+        if n: return x['head_sha'], n
+    return None, set()
+
+
 def vyber():
     cti = lambda rev: git('show', rev + ':scripts/protipriklady.py').stdout
-    nove, ja = nacti(cti('HEAD')); zaklad = None
+    nove, ja = nacti(cti('HEAD')); zaklad, znovu = None, set()
     if os.environ.get('UDALOST') == 'push':
         try:
-            zaklad = next((b['head_sha'] for b in behy() if b['conclusion'] == 'success' and git('merge-base', '--is-ancestor', b['head_sha'], 'HEAD').returncode == 0), None)
+            zaklad, znovu = najdi_zaklad(behy(), lambda h: git('merge-base', '--is-ancestor', h, 'HEAD').returncode == 0, chyby)
         except (OSError, ValueError, KeyError) as e:
             pis('::notice::základ nezjištěn (%s), pouštím všechny' % e)
     stare, ja_s, soubory_s = [], '', None
     if zaklad:
         stare, ja_s = nacti(cti(zaklad)); soubory_s = strom(zaklad)
-    co = zmenene(nove, ja, strom('HEAD'), stare, ja_s, soubory_s)
+    co = sorted(set(zmenene(nove, ja, strom('HEAD'), stare, ja_s, soubory_s)) | {i for i, p in enumerate(nove) if p[1] in znovu})
     def prohlizec(k):
         with open(ROOT + '/scripts/' + k, encoding='utf-8') as f: return bool(PROHLIZEC.search(f.read()))
     co = [i for i in co if nove[i][1] not in JEN_DOMA]
     skupiny = rozdel([(i, nove[i][1]) for i in co], prohlizec, STROJU)
-    pis('::notice::zkoušky kontrol: %d z %d útoků na %d strojích, základ %s' % (len(co), len(nove), len(skupiny), (zaklad or 'žádný')[:7]))
+    pis('::notice::zkoušky kontrol: %d z %d útoků na %d strojích, základ %s%s' % (len(co), len(nove), len(skupiny), (zaklad or 'žádný')[:7], ', znovu ' + ', '.join(sorted(znovu)) if znovu else ''))
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
         f.write('pocet=%d\nskupiny=%s\n' % (len(co), json.dumps([{'n': n + 1, 'utoky': ','.join(map(str, s))} for n, s in enumerate(skupiny)])))
     return 0
@@ -269,6 +286,12 @@ def samotest():
     chci('dávka bez výsledku je chyba', len(zhodnot([1, 2], '  ok   x\n', 0)) == 1 and zhodnot([1], '  ok   x\n', 0) == [] and len(zhodnot([1], 'FAIL  y\n', 1)) == 1)
     ted = datetime.datetime(2027, 1, 3, tzinfo=datetime.timezone.utc)
     b = lambda c, kdy, st='completed': {'status': st, 'conclusion': c, 'created_at': kdy + 'T00:00:00Z'}
+    f = lambda c, sha: dict(b(c, '2027-01-02'), head_sha=sha)
+    L = {'c1': ['FAIL  verify_x.js: už na čisté kopii'], 'c2': ['FAIL  stroj 3 skončil bez výsledku (failure)'], 'c3': []}
+    zk = lambda behu: najdi_zaklad(behu, lambda h: h != 'cizi', lambda x: L[x['head_sha']])
+    chci('červený běh je základ a jeho kontroly se opakují', zk([f('cancelled', 'z'), f('failure', 'c1'), f('success', 'z1')]) == ('c1', {'verify_x.js'}))
+    chci('červený běh bez jmen kontrol se přeskočí', zk([f('failure', 'c2'), f('failure', 'c3'), f('success', 'z1')]) == ('z1', set()) and zk([f('failure', 'c2')]) == (None, set()))
+    chci('cizí větev není základ', zk([f('success', 'cizi')]) == (None, set()))
     chci('stejná chyba jednou s počtem', slouc(['FAIL a', 'FAIL a', 'FAIL b']) == ['FAIL a (2 útoků)', 'FAIL b'])
     chci('zelený poslední běh = bez dluhu', stari_dluhu([b('success', '2027-01-02'), b('failure', '2027-01-01')], ted) is None)
     chci('dluh se počítá od prvního červeného', stari_dluhu([b(None, '2027-01-03', 'in_progress'), b('failure', '2027-01-02'), b('failure', '2027-01-01'), b('success', '2026-12-31')], ted) == 48)

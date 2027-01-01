@@ -167,13 +167,13 @@ PRIPADY = [
  ('nesmi', 'verify_canonical_files.js', 'RUNAR_PROTI_CERSTVY.md', 'create_cerstvy', '', '# právě rozepsaný doc (rozdělaná práce)\n'),
  ('chyti', 'verify_doc_length.js', 'RUNAR_PRIVACY.md', 'append', '', ''.join('\nřádek %d navíc' % i for i in range(300))),
  # 2026-10-21 (DECISIONS 2026-10-21 (4)): CLAUDE.md — historie a strop v bajtech; odkaz na záznam s datem historie není
- ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', '\nZ historie: do 2026-01-01 tu st' + 'álo něco jiného.\n'),
+ ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'replace', '# Přečíst na začátku KAŽDÉ session.', '# do 2026-01-01 tu st' + 'álo jinak.'),   # záměna, ne přidání: jinak ho chytí strop a pravidlo nikdo nezkouší
  ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', '\nPravidlo: ' + 'x' * 10000 + '\n'),
  # 2026-12-20 (CODE-tune, DECISIONS 2026-12-20 (8)): rozpočet vždy načteného textu — nabobtnalý index paměti musí padnout, i když CLAUDE.md drží
  ('chyti', 'verify_doc_length.js', 'memory/MEMORY.md', 'append', '', '\n- [x](x.md) — ' + 'y' * 3000 + '\n'),   # 2026-11-26: CLAUDE.md ~23 KB, 6000 už strop nepřelezlo
  ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', ''.join('\nřádek pravidla %d' % i for i in range(100))),   # 2026-11-26: strop 200 řádků; 2026-12-20 25 → 100 (CLAUDE.md má po zkrácení ~104 řádků)
- ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', '\nJak řekl KUKY 2026' + '-01-01: tohle.\n'),
- ('nesmi', 'verify_doc_length.js', 'CLAUDE.md', 'append', '', '\nDůvod → RUNAR_DECISIONS.md 2026-10-21 (4).\n'),
+ ('chyti', 'verify_doc_length.js', 'CLAUDE.md', 'replace', '# Přečíst na začátku KAŽDÉ session.', '# Jak řekl KUKY 2026' + '-01-01.'),
+ ('nesmi', 'verify_doc_length.js', 'CLAUDE.md', 'replace', '# Přečíst na začátku KAŽDÉ session.', '# Důvod → DECISIONS 2026-10-21 (4).'),   # záměna, ne přidání: u stropu by spadl strop
  # kolo 3 / 4c (2026-10-11): jednorázové mutace z hlaviček kontrol převedené na opakované útoky (oprava (45))
  ('chyti', 'verify_image_pin.js', 'v2/runar-reading.js', 'replace', 'IMG_PIN = admin ? _imgPinMapa() : null;', 'IMG_PIN = _imgPinMapa();'),
  # zvolený obraz začne čerpat sáček (pin se uplatňuje dvakrát — `cand = [pin.row]` i `hit = pin.row`; mutace jen `cand` chování nemění)
@@ -1437,7 +1437,7 @@ def main():
                 chyby.append('FAIL  %s: na čisté kopii %s — útok nemá smysl' % (sk, r0))
                 continue
             if k0 != 0:
-                chyby.append('FAIL  %s: už na čisté kopii exit %d (%s) — útok nemá smysl, nejdřív oprav strom' % (sk, k0, r0[:90]))
+                chyby.append('FAIL  %s: už na čisté kopii exit %d (%s) — útok nemá smysl, nejdřív oprav strom' % (sk, k0, r0[:500]))
                 continue
             proc = podstrc(W, rel, mode, a, b)
             if proc:

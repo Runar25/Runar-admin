@@ -67,15 +67,17 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
         ok('(C) ' + m + ': kameny stojí ve tvaru výkladu, světlo jde po řadě a s textem se nic nehne', c.rada.join() === rada && c.naraz === 1 && c.a === c.b && JSON.parse(c.a).length === n && !c.hvezd && !c.pak, c);
       }
     }),
+    // Čeká se na stav, ne na čas (2027-01-01): stroje GitHubu kreslí bez grafické karty málo snímků a přesně zlatý okamžik mezi nimi propadl.
+    // Zlaté = skoro bez modré; barva textu ji má, průhledné slovo nemá nic.
     pust('(I) (J) (K)', async () => {
       const s = await nova();
       const DLOUHY = 'The gate stands open, and the road waits beyond it. '.repeat(14).trim();
       const JEDNA = TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); window.cte = readRune(); await cekej(250); `;
       const i = await s.beh(JEDNA + `var k0 = document.querySelector('#layer1-lbl .obeh'); pust_({ text: ${JSON.stringify(DLOUHY)} });
         for (var n = 0; n < 60 && !document.querySelector('#layer1-lbl.wait-out'); n++) await cekej(10);
-        var o = { tyz: document.querySelector('#layer1-lbl .obeh') === k0, slov: 0 }; await cekej(1100);
+        var o = { tyz: document.querySelector('#layer1-lbl .obeh') === k0, slov: 0 }; for (var n = 0; n < 200 && document.querySelectorAll('#out-short .word.on').length < 4; n++) await cekej(20);
         var w = [].slice.call(document.querySelectorAll('#out-short .word')), on = w.filter(function (e) { return e.classList.contains('on'); }), b = function (e) { return getComputedStyle(e).color; }, text = b(document.getElementById('out-short'));
-        o.slov = w.length; o.psano = on.length; o.text = text; o.skryte = b(w[w.length - 1]); for (var n = 0; n < 60 && !o.zlata; n++) { o.zlata = [].some.call(document.querySelectorAll('#out-short .word.on'), function (e) { return b(e) === 'rgb(255, 191, 0)'; }); await cekej(15); } o.vyska = document.getElementById('out-short').offsetHeight; await cekej(1900); o.prvni = b(on[0]);
+        o.slov = w.length; o.psano = on.length; o.text = text; o.skryte = b(w[w.length - 1]); for (var n = 0; n < 60 && !o.zlata; n++) { o.zlata = [].some.call(document.querySelectorAll('#out-short .word.on'), function (e) { var c = b(e).match(/[\\d.]+/g).map(Number); return c[0] > 150 && c[2] < c[0] * .4; }); await cekej(15); } o.vyska = document.getElementById('out-short').offsetHeight; for (var n = 0; n < 100 && b(on[0]) !== text; n++) await cekej(40); o.prvni = b(on[0]);
         o.hlas = !document.getElementById('cap-misto').disabled && !document.getElementById('cap-host').hidden; o.cely = document.getElementById('out-short').innerText.trim() === ${JSON.stringify(DLOUHY)}; o.zamek = !!_cteniBezi; o.ask = videt('#ask-runar').length;
         await cte; o.askPo = videt('#ask-runar').length; await cekej(2000); o.zbylo = document.querySelectorAll('#out-short .word').length; o.vyska2 = document.getElementById('out-short').offsetHeight; o.po = document.getElementById('out-short').textContent === ${JSON.stringify(DLOUHY)}; return o;`);
       ok('(I) text se píše po slovech: nové slovo je zlaté, za chvíli má barvu textu a řádky se nehýbou', i.tyz && i.psano > 3 && i.psano < i.slov && i.skryte === 'rgba(0, 0, 0, 0)' && i.zlata && i.prvni === i.text && i.text !== 'rgb(255, 191, 0)' && i.vyska === i.vyska2 && i.zbylo === 0 && i.po, i);

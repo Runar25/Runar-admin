@@ -76,7 +76,8 @@ const VIDET = `window.vid = function (i) { var e = document.getElementById(i); r
     pust('(G) (N)', async () => {
       const s = await nova({});
       const g = await s.beh(`var pust; callProxy = function () { window.__n++; return new Promise(function (r) { pust = r; }); }; showAppTab('liferune'); generateLifeRuneReading(); generateLifeRuneReading(); showAppTab('reading'); showAppTab('liferune');
-        var a = { ceka: vid('tree-loading'), nabidka: vid('tree-reveal-cta'), n: window.__n }; pust({ text: 'Life rune.' }); await new Promise(function (r) { setTimeout(r, 400); }); a.text = txt('tree-reading-text'); a.bezi = _lifeRuneBezi; return a;`);
+        var a = { ceka: vid('tree-loading'), nabidka: vid('tree-reveal-cta'), n: window.__n }; pust({ text: 'Life rune.' }); for (var k = 0; k < 100 && !(txt('tree-reading-text') && _lifeRuneBezi === null); k++) await new Promise(function (r) { setTimeout(r, 50); });   // na výsledek, ne na čas: 0,4 s na strojích GitHubu nestačilo (2027-01-01)
+        a.text = txt('tree-reading-text'); a.bezi = _lifeRuneBezi; return a;`);
       ok('(G) odchod a návrat během psaní životní runy: dál se čeká, znovu se nenabízí', g.ceka && !g.nabidka && g.n === 1 && g.text === 'Life rune.' && g.bezi === null, g);
       const n = await s.beh(`_rodNacteno = currentUser.id + '|2020-01-01'; _rodMa = true; _rodStav = 'text'; showAppTab('reading'); showAppTab('runeday'); return { ma: _rodMa, den: _rodNacteno.indexOf('2020') < 0 };`);
       ok('(N) včerejší runa dne zmizí i při ťuknutí na záložku', n.ma === false && n.den, n);
