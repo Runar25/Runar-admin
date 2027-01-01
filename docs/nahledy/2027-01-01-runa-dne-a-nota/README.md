@@ -139,7 +139,7 @@ Owner: *„popripade font tvochu mensi, ale lista stejne velka. / me spis jde o 
 |---|---|---|
 | dnes: dva řádky | 116 px (změřeno v appce na 360 px) | — |
 | lišta s oběma názvy, písmo 9,5 px | 34 px | 🔶 |
-| jedno slovo na řádku s názvem obrazovky, oba návody jako záložky v panelu | 0 | 🔶 W-68, doporučeno |
+| jedno slovo na řádku s názvem obrazovky, oba návody jako záložky v panelu | 0 | ✅ W-68 „ano, dej do dnešní appky jen HOW IT WORKS“ → CODE-tune |
 | návrh V4: HOW IT WORKS na řádku s volbami SINGLE RUNE a FOR ME, oba návody jako záložky | 0 | `rozhrani-v4.md` krok 1, rozmístění 🔶 |
 
 Vpravo na řádku s názvem dnes nic není; vlevo bývá ‹ BACK. Na počítači řádek nese šipky ‹ ›, tam se místo musí ověřit při stavbě.
@@ -151,7 +151,7 @@ Dnešní okno WHERE TO START má na telefonu 375 × 740 výšku 498 px (změřen
 
 | věc | návrh | stav |
 |---|---|---|
-| první okno | dvě volby, YES, SHOW ME HOW a I KNOW MY WAY, bez rámečku a plného tlačítka; dole velikost textu | 🔶 W-69 |
+| první okno | dvě volby, YES, SHOW ME HOW a I KNOW MY WAY, bez rámečku a plného tlačítka; dole velikost textu | ✅ owner „tohle je vyborne. urcite novy navrh“ · 🔶 znění |
 | pomoc | žádný zvláštní návod: člověk si vytáhne první runu dne a u tří kroků má dole jednu větu. Navazuje na ownerovo „Denni runa ma byt onboarding pro cele cteni jedne runy“ (2026-12-10) | 🔶 W-69 |
 | z runy dne | vždy čtení té jedné runy, nic se nevybírá | 🔶 W-70 |
 | mimo runu dne | řádek SINGLE RUNE · FOR ME ⌄ nad kameny, panel CHOOSE YOUR READING s tvarem, jednou větou a cenou (varianta A) | 🔶 W-70, doporučeno |
@@ -159,6 +159,19 @@ Dnešní okno WHERE TO START má na telefonu 375 × 740 výšku 498 px (změřen
 | výběr pokaždé (varianta B) | o krok víc u každého čtení | 🔶 nedoporučeno |
 
 Jednoslovné volby co a pro koho ze dřívějšího návrhu V4 (`2026-12-28-prostredi-v4.html`) jsou tu spojené do jednoho panelu. Věty u výkladů vycházejí ze záměru v `RUNAR_SPREADY.md` (What the user should feel at the end), znění je ukázka. U výkladů V4 stojí před kameny ještě volba oblasti života (H227), náhled ji nekreslí.
+
+## Nápověda ke každému výkladu (W-71, `stranka11.py` → [`../2027-01-01-napoveda-vyklady.html`](../2027-01-01-napoveda-vyklady.html))
+Owner k náhledu 10: *„tohle je vyborne. urcite novy navrh. takze vysvetli denni runu a hned za nim single cteni. pokud uzivatel pozdeji rozklikne poprve jakykoliv sread mela by se mu objevit take napoveda jestli vi jak na to nebo si chce nechat nejaky spread vysvetlit. … how a reading works by vlastne melo mit tuhle nabidku asi ze? asi by se mi libilo udelat quiide ktery dokazal projit kazdy sread a popsat jednotlive kroky, u kazde runy ve spreadu co popisuje a proc. tak aby to pochcopil fakt kazdy. … a je to stejne jako pro vyber vykladu takze clovek bude mit presnou verzi napovedy ajko je samotna apka. sready se mozna budou v budoucnu taky rosirovat.“*
+
+| věc | návrh | stav |
+|---|---|---|
+| podoba | HOW IT WORKS je stejný seznam jako CHOOSE YOUR READING: runa dne, jedna runa a čtyři výklady; místo ceny šipka. BEFORE WE BEGIN dole pod seznamem | ✅ směr · 🔶 W-71 vzhled |
+| průchod | k čemu výklad je → místo po místu (jeho kámen svítí, ostatní ztlumené): jméno místa, co ukazuje, proč tam je → jak číst celek. Na kámen jde ťuknout | ✅ směr · 🔶 W-71 vzhled |
+| první otevření výkladu | nad kameny se zdola ukáže „First time with the Norns?“ SHOW ME / I KNOW HOW; u každého výkladu jednou, po vysvětlení se vrátí ke kamenům | ✅ směr · 🔶 W-71 vzhled |
+| po prvním okně | průvodce runou dne a hned za ní čtením jedné runy | ✅ |
+| nový výklad | jeden řádek dat v `NAP`, seznam i průchod z něj vzniknou samy | 🔶 |
+
+**Odkud jsou věty:** co které místo ukazuje je zkrácené z pozic, podle kterých dnes appka čte (`RP_NORNS`, `RP_KRIZ`, `RP_HORSESHOE`, `RP_YGGDRASIL`), jména míst ze `SPREAD_CONFIG`; „proč tam je“ a „jak číst celek“ je ukázka. Čtení výkladů ve V4 ještě není hotové (H6, H26), takže konečné znění nápovědy až po něm. Při té práci nalezeno: `RUNAR_SPREADY.md` popisoval místa 3, 5, 6 a 7 Podkovy jinak než appka, opraveno.
 
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
