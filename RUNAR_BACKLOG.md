@@ -1029,10 +1029,10 @@ Opraveno hned: cec2cf1 (nápověda), 368fe85 (odkaz na Agndofa.is), 701a713 (zá
   (✦ smí mít 12), do 12 se vejdou 3 z 25, 15 z 25 jsou dvě otázky spojené pomlčkou. Týž odstavec je zdroj konce čtení (`_runeQuestion`), takže jeho
   změna mění i čtení.
 - [ ] **Runa dne: přepsat celou knihovnu na otázky runy, ne jen Kenaz** (owner 2027-01-01, H360: *„potrebuje reseni pro veschny“*) → vede CODE-v4.
-  296 záznamů EN + IS. U každé runy aspoň jedna otázka, která její význam jmenuje, a jedna, která ne (H359). Spouštěč: ano k definici (V-186).
+  296 záznamů EN + IS. U každé runy aspoň jedna otázka, která její význam jmenuje, a jedna, která ne (H359). Definice platí (H367); čeká jen na anglické znění V-182 a V-192.
 - [ ] **Kolekce run potřebuje úpravu** (owner 2027-01-01, H360: *„ted neni dobra“*, návrhy uložit, udělat později) → vede CODE-v4. Spouštěč: hotová runa dne.
   Uložené návrhy: schované popisy z runy dne (pole `popis`) sloučit s `coll_rune`, ne přidat vedle (H355) · podoba a délka otázky runy (H353, dc6fc4b8) ·
-  okno z runy dne do Kolekce (H361) · nadpis otázky v zlaté čáře (H357) · konec popisu větou místo otázky (H363, V-190) · pozor: 4. odstavec je i zdroj konce čtení.
+  okno z runy dne do Kolekce (H361) · nadpis otázky v zlaté čáře (H357) · konec popisu větou místo otázky (H368); otázky z Kolekce se pro runu dne přepíšou podle její definice, neopisují · pozor: 4. odstavec je i zdroj konce čtení.
 
 ### Hlášení z appky 2026-12-22 / 25 (načtena 2026-12-25, CODE-tune; hotové: 77788a21)
 - [ ] **1de2683d — islandská vazba ve čtení (v974):** „þess að sjást enn?“ → „þess að það sjáist enn?“; věta od modelu, sledovat, jestli se vrací.
