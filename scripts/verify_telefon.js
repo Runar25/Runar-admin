@@ -269,13 +269,16 @@ const MERENI = `(() => {
     if (!vP) vady.push('přehrávač: nešlo změřit'); else vP.forEach((x) => vady.push('přehrávač: ' + x));
     // 2026-10-28 (hlášení 8a6f3ff6): statické stránky — zásady a nápověda (EN i IS), týž telefon a táž měření.
     const STRANKY = ['runar-privacy.html', 'runar-help.html'];
+    const nazvy = {};   // název karty prohlížeče je v jazyce stránky (2027-01-01)
     for (const st of STRANKY) for (const jaz of ['en', 'is']) {
       await ev(`localStorage.setItem('runar_lang', '${jaz}'); 1`);   // stránka je v jazyce appky (přepínač na ní od 2026-10-28 není)
       await cmd('Page.navigate', { url: URL.replace('runar-reader.html', st) });
       for (let k = 0; k < 60; k++) { await sleep(150); if (await ev(`document.readyState === 'complete'`)) break; }
       await sleep(500);
       const m = await ev(MERENI);
-      const jm = st + ' (' + jaz + ')';
+      const jm = st + ' (' + jaz + ')', nazev = await ev('document.title');
+      if (!nazev || nazvy[st] === nazev) vady.push(jm + ': název karty prohlížeče je v obou jazycích „' + nazev + '“');
+      nazvy[st] = nazev;
       if (!m) { vady.push(jm + ': nešlo změřit'); continue; }
       if (m.docW > m.W + 1) vady.push(jm + ': stránka je širší než telefon (' + m.docW + ' > ' + m.W + ' px) — posouvá se do strany');
       if (m.pocet) vady.push(jm + ': ' + m.pocet + ' prvků přes okraj — ' + m.mimo.join(' · '));

@@ -15,8 +15,8 @@ na push“: *„10. ano“*. Pravidlo „push ihned“ (CLAUDE.md §7, §17) pla
 
 **How to apply:**
 - Úkol z několika commitů (oprava + BACKLOG + DECISIONS): commituj průběžně, `git push` jednou po posledním, na pozadí.
-- **Nahrávej přes `python -X utf8 scripts/utils/nahraj.py`** (na pozadí; od 2027-01-01): rychlé kontroly napřed, pak útoky, konec první
-  chybou, výsledek podle serveru. Běží z kopie commitu, takže mezitím jde psát i commitovat. Holý `git push` vrací chybu, i když nahrál.
+- **Nahrávej přes `python -X utf8 scripts/utils/nahraj.py`** (na pozadí; od 2027-01-01): rychlé kontroly, push se smoke (asi 6 min)
+  a potom čekání na zkoušky kontrol na GitHubu (`utoky_github.py --stav`). „NAHRÁNO“ = je to na serveru; co na GitHubu nesedí, oprav hned, po dni zastaví další push. Běží z kopie commitu, takže mezitím jde psát i commitovat. Holý `git push` vrací chybu, i když nahrál.
 - Hlášení pre-push „✅ HOTOVO … Push NEOPAKUJ“ (DECISIONS 2026-11-28 (4)): push je hotový, druhý by testoval cizí commit — neopakuj.
 - „nic nového k odeslání“ = moje commity odnesl push jiné session; ověř `git branch -r --contains <sha>` a jdi dál.
 - **Appka jde ven jednou denně večer po 20:00 UTC, GitHub ji umí zdržet i do rána; vynechaný večer nahrají záložní plány** (owner 2026-12-27, T-28; `.github/workflows/appka-cloudflare.yml`), ne po pushi: ownerovi řekni „večer“, ne „je to venku“.

@@ -255,6 +255,7 @@ let lang = (/[#&]lang=(is|en)\b/.exec(location.hash) || [])[1] || (localStorage.
 // ── CONTENT ──────────────────────────────────────────────
 const CONTENT = {
   en: {
+    titul:           'Guide & FAQ',   // název karty prohlížeče; do 2027-01-01 zůstával i v islandštině anglicky
     'tp-sub':        'GUIDE & FAQ',
     'back-btn':      'BACK',
     'h-title':       'WELCOME TO RÚNAR\'S CIRCLE',
@@ -318,6 +319,7 @@ const CONTENT = {
     ],
   },
   is: {
+    titul:           'Leiðarvísir & spurningar',
     'tp-sub':        'LEIÐARVÍSIR & SPURNINGAR',
     'back-btn':      'TIL BAKA',
     'h-title':       'VELKOMIN Í HRING RÚNARS',
@@ -387,6 +389,7 @@ function setLang(l) {
 
 function applyContent() {
   const c = CONTENT[lang] || CONTENT.en;
+  document.title = 'RÚNAR · ' + c.titul;
   // Hodnoty z configu do textů nápovědy (§8, §15). 2026-10-10: k počtu hlasů přibyla jména tierů a deník Rune Seekera — oddíl o deníku
   // je do té doby měl napsané rukou (jméno tieru, počet čtení; v islandštině navíc tier v 1. pádě po „yfir í“). 2026-10-11: počet hlasů
   // pryč — Rúnar přečte každé čtení (DECISIONS 2026-10-11 (61)).

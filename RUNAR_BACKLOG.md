@@ -485,7 +485,8 @@ promptu v `claude-proxy` (už ověřuje přihlášení a odečítá kredity; pro
   data přes `psql --single-transaction`; ověřit počty, součet kreditů, UUID účtů proti profilům, RLS, granty, triggery, přihlášení
   kódem. Kopie nese skutečné osobní údaje → po zkoušce smazat, žádné živé klíče (cron, webhooky). Opakovat měsíčně a po změně schématu.
   Že účty zůstanou se stejným ID, docs netvrdí — ověří až zkouška.
-- **Kontrola na GitHubu:** Actions pro soukromé repo 2 000 min/měs. zdarma (kolik spotřebuje smoke, neměřeno). Vynutit prošlé
+- **Kontrola na GitHubu:** Actions pro soukromé repo 2 000 min/měs. zdarma (kolik spotřebuje smoke, neměřeno; zkoušky kontrol
+  `zkousky-kontrol.yml` běží od 2027-01-01 na strojích Windows, ty se počítají dvojnásob: před převodem spočítat a noční běh omezit). Vynutit prošlé
   kontroly (ochrana větve) jde u soukromého repa až s GitHub Pro (cena ~4 $ jen ze sekundárních zdrojů) a znamená práci přes pull
   requesty — pro 4 session velká změna. Mezikrok: Actions při každém pushi jen hlásí (chytí i `--no-verify`).
 - **Návrat edge funkce:** Supabase staré verze nedrží (oficiálně nepopsáno, komunita potvrzuje) → před nasazením

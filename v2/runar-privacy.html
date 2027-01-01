@@ -207,6 +207,7 @@
 
 const C = {
   en: {
+    titul:    'Privacy Policy',   // název karty prohlížeče; do 2027-01-01 zůstával i v islandštině anglicky
     tpSub:    'PRIVACY POLICY',
     backBtn:  'BACK',
     hTitle:   'WHAT RÚNAR REMEMBERS',
@@ -344,6 +345,7 @@ const C = {
   },
 
   is: {
+    titul:    'Persónuverndarstefna',
     tpSub:    'PERSÓNUVERNDARSTEFNA',
     backBtn:  'TIL BAKA',
     hTitle:   'HVAÐ RÚNAR MAN',
@@ -466,7 +468,7 @@ function setLang(l) {
 function applyContent() {
   const t = C[lang] || C.en;
 
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang; document.title = 'RÚNAR · ' + t.titul;
   document.getElementById('tp-sub').textContent    = t.tpSub;
   document.getElementById('back-btn').textContent  = t.backBtn;
   document.getElementById('h-title').textContent   = t.hTitle;

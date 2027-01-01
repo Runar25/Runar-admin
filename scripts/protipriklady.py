@@ -4,7 +4,7 @@
 # Proč (2026-10-11, CODE-read, kolo 3 kontroly architektury): ve smoke je 61 kontrol a samotest (--test) má jen 11. Kontrola, která
 # prošla jen tím, kvůli čemu vznikla, není ověřená (CLAUDE.md §25 B). Naostro: 18 podstrčených chyb → 16 chyceno, ale dvě kontroly
 # zápisů do DB propustily tutéž vadu v jiném tvaru (alias `_db = sb`, from("user_profiles"), update(p)) — opraveno týž den.
-# A protože kontrolu může kdokoli později upravit (rozšířit regex, přepsat), útoky se pouštějí znovu SAMY: smoke ㊵ spustí ty případy,
+# A protože kontrolu může kdokoli později upravit (rozšířit regex, přepsat), útoky se pouštějí znovu SAMY: po nahrání GitHub (utoky_github.py) spustí ty případy,
 # u kterých se od posledního úspěchu změnila kontrola, cílový soubor, případ nebo tenhle nástroj (cache .git/runar-protipriklady.json).
 #
 # Typy případů:  chyti    = kontrola MUSÍ spadnout (exit ≠ 0)
@@ -312,6 +312,7 @@ PRIPADY = [
  ('chyti', 'verify_code_doc_refs.js', 'v2/runar-app.js', 'append', '', '\n// podrobnosti viz docs/neexistuje-protipriklad-xyz' + '.md\n'),
  ('chyti', 'verify_contract_wiring.js', 'v2/runar-character.js', 'replace', 'function _registerContext(seeking, lang) {', "function _registerContext(seeking, lang) { return '';"),
  ('chyti', 'verify_page_copies.js', 'v2/runar-help.html', 'replace', 'id="s1-lbl">HOW A READING WORKS', 'id="s1-lbl">HOW A READING WORKED'),
+ ('chyti', 'verify_telefon.js', 'v2/runar-privacy.html', 'replace', "document.title = 'RÚNAR · ' + t.titul;", ''),   # islandská stránka s anglickým názvem karty
  ('chyti', 'verify_page_copies.js', 'v2/runar-help.html', 'replace', 'They show where to look.</em>', 'They help you remember it.</em>'),   # stará věta z doby před 2026-12-16
  ('chyti', 'verify_privacy_tabulky.js', 'v2/runar-journal.js', 'replace', "sessionStorage.setItem('runar_rozepsane',", "sessionStorage.setItem('runar_neco_noveho',"),   # klíč, o kterém zásady mlčí
  ('chyti', 'verify_privacy_tabulky.js', 'v2/runar-privacy.html', 'regex', 'what you wrote in the journal but have not saved, ', ''),

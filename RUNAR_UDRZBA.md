@@ -49,7 +49,7 @@ v DECISIONS? Není to duplikát jiného souboru nebo §? `MEMORY.md` = soubory (
 Skilly (`~/.claude/skills`) a mapa pravidel hooků (`scripts/utils/pravidla_mapa.json`): odkazují na živé věci?
 **D. Kanonické docy (`RUNAR_*.md`)** — tvrzení × kód (Reconciliation §16): opsaná čísla, stav v docu, zastaralé „dnes / zatím / čeká“,
 délka a odklady (`verify_doc_length.js`), odkazy, opakování (`verify_new_duplicates.js` ℹ). BACKLOG: hotové bez ✅, `backlog_uklid.py`.
-**E. Kontroly a stroje** — celý smoke; **všechny** útoky `python -X utf8 scripts/protipriklady.py --vse` (ne jen změněné); kontroly
+**E. Kontroly a stroje** — celý smoke; **všechny** útoky: poslední noční běh na GitHubu `python -X utf8 scripts/utils/utoky_github.py --stav` (`JEN_DOMA` tady); kontroly
 bez útoku; hooky (`verify_hooky_claude.py`); rychlé kontroly při commitu; kontrola, která hlídá věc, co už neexistuje (vždy zelená).
 **F. Kód appky (`v2/`)** — nedefinovaná jména (㊚), mrtvé funkce, soubory a styly (postup kola 2 / 14), tatáž logika dvakrát, `UI_TEXT`
 (nepoužité klíče, EN bez IS, natvrdo), §5 invarianty; každá chyba JS u uživatele dohledaná k commitu, který ji způsobil.
@@ -60,7 +60,7 @@ načítají; co smí přihlášený doopravdy: `node scripts/utils/zkouska_odoln
 
 ## Postup
 0. `python -X utf8 scripts/utils/udrzba.py` — automatická část (provoz, nasazení, rychlé kontroly, paměť, docy) a kostra zprávy
-   složka `docs/udrzba/` (soubor na měsíc) s oblastmi A–I k odškrtnutí. Celý smoke a `protipriklady.py --vse` pustit hned na pozadí (dlouhé).
+   složka `docs/udrzba/` (soubor na měsíc) s oblastmi A–I k odškrtnutí. Celý smoke pustit hned na pozadí (dlouhý).
 1. A sám; B, C, D, F a G + H + I agenti souběžně (pět); E z běhů na pozadí.
 2. Nálezy ověřit, opravit po jedné věci (commit, push, nasadit dotčené funkce, `nasazene_vs_repo.py`).
 3. Uzavřít: DECISIONS „Údržba RRRR-MM“ (co našla, příčiny, nové stroje) · zpráva doplněná · neprošlé do BACKLOGu ·
