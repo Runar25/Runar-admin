@@ -144,6 +144,22 @@ Owner: *„popripade font tvochu mensi, ale lista stejne velka. / me spis jde o 
 
 Vpravo na řádku s názvem dnes nic není; vlevo bývá ‹ BACK. Na počítači řádek nese šipky ‹ ›, tam se místo musí ověřit při stavbě.
 
+## První otevření a výběr výkladu ve V4 (W-69, W-70, `stranka10.py` → [`../2027-01-01-prvni-otevreni-a-vyber.html`](../2027-01-01-prvni-otevreni-a-vyber.html))
+Owner: *„to okno na zactku bude potreba pro V4 opravit aby zapadalo do stylu. prijde mi ze je hodne agresivni. mozna jen okno s vyberem. nejaky jednoduchy navod pro nekoho kdo nikdy nedelal s runami nebo ma problme s mobily a potrebuje porozumnet co pred nim je.“* · *„musime rozhodnout jka se dostat do spreadu. moje predbezne ocekavani je ze spis lidi pujdou do single cteni primo z denni runy, pak ze do nej pujdou jako prvni volba mimo denni runu. panel. okno, choose your reading? / mozna navrh V4 0px minimalisticke, trochu by sedelo na to co uzivatel pouziva nejvic ma hned nastavene. pokud chce pro nekoho jineho musi zmenit a nastavi spread.“*
+
+Dnešní okno WHERE TO START má na telefonu 375 × 740 výšku 498 px (změřeno v appce v1050) a hlavní tlačítko vede do Kolekce, ne k runě.
+
+| věc | návrh | stav |
+|---|---|---|
+| první okno | dvě volby, YES, SHOW ME HOW a I KNOW MY WAY, bez rámečku a plného tlačítka; dole velikost textu | 🔶 W-69 |
+| pomoc | žádný zvláštní návod: člověk si vytáhne první runu dne a u tří kroků má dole jednu větu. Navazuje na ownerovo „Denni runa ma byt onboarding pro cele cteni jedne runy“ (2026-12-10) | 🔶 W-69 |
+| z runy dne | vždy čtení té jedné runy, nic se nevybírá | 🔶 W-70 |
+| mimo runu dne | řádek SINGLE RUNE · FOR ME ⌄ nad kameny, panel CHOOSE YOUR READING s tvarem, jednou větou a cenou (varianta A) | 🔶 W-70, doporučeno |
+| co je nastavené | na začátku SINGLE RUNE, potom to, co člověk dělá nejčastěji; FOR SOMEONE platí jen pro jedno čtení, protože se neukládá do deníku (`setup_someone_note`) | 🔶 W-70 |
+| výběr pokaždé (varianta B) | o krok víc u každého čtení | 🔶 nedoporučeno |
+
+Jednoslovné volby co a pro koho ze dřívějšího návrhu V4 (`2026-12-28-prostredi-v4.html`) jsou tu spojené do jednoho panelu. Věty u výkladů vycházejí ze záměru v `RUNAR_SPREADY.md` (What the user should feel at the end), znění je ukázka. U výkladů V4 stojí před kameny ještě volba oblasti života (H227), náhled ji nekreslí.
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|

@@ -1,6 +1,6 @@
 # CODE-web — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-68
+**Poslední číslo otázky:** W-70
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
@@ -30,10 +30,11 @@
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 - **W-68** (2027-01-01) Návody jen jako jedno slovo HOW IT WORKS / SVONA LES RÚNAR u názvu obrazovky, druhý uvnitř panelu? (`stranka9.py`; pojme W-66, W-67; stavba pozdržená)
+- **W-69** (2027-01-01) V4: první okno jako dvě volby a první runa dne s pomocí? (`stranka10.py`)
+- **W-70** (2027-01-01) V4: výklad nastavený předem podle toho, co člověk dělá nejčastěji, změna v panelu CHOOSE YOUR READING? (tamtéž, A)
 
 ## Zodpovězeno
 - (2027-01-01) W-65, W-62 „ano, kameny počkají na V4, návody přesuň do lišty“ → kameny u jmen: README náhledů 2027-01-01; návody předané CODE-tune.
 - (2027-01-01) W-63 stavba A (hlas nad textem), bez názvu výkladu ve čtení a bez čar u jmen run. W-64: ne souvislý text, ale jméno s místem a kámen vlevo od něj.
-- (2027-01-01) W-59 světlo zmizí z runy, text se vypisuje ze zlaté do bílé, bez čáry → CODE-tune · W-60 kameny dojdou na svá místa a zmizí, pak v liště.
 - (2027-01-01) W-57, W-58 „ano, udělej čekání všude jako v náhledu“ + losování u runy dne jako u čtení → předáno CODE-tune.
 - (2027-01-01) W-52 „nota ať všude dýchá a jeste ji svetlo obteka, v klidu stojí“ → předáno CODE-tune; nadpis v čáře jako měsíc v deníku všude.
