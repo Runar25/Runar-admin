@@ -1053,7 +1053,7 @@ audio::-webkit-media-controls-volume-slider{accent-color:var(--gold);}
 
 /* ── GOOGLE SIGN IN ── */
 .btn-google{width:100%;padding:13px 16px;background:#fff;color:#3c3c3c;border:none;font-family:'Cinzel',serif;font-size:0.78em;letter-spacing:1.5px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;margin-bottom:4px;}
-.btn-google:hover{background:#f0f0f0;}
+.btn-google:hover{background:#f0f0f0;} .btn-google[hidden],.auth-divider[hidden]{display:none;}   /* prohlížeč uvnitř jiné appky, _vCiziAppce */
 .auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--muted);font-family:'Cinzel',serif;letter-spacing:2px;}
 .auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
 

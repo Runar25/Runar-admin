@@ -122,3 +122,13 @@
 - **Hranice:** jen appka, administrace ne. Kolik lidí má hodiny špatně, nevíme.
 - **Nosič:** `scripts/verify_hodiny.js` (smoke ㊲), 5 útoků.
 - Affected doc(s): žádný.
+
+## 2027-01-01 (4) — Uvnitř Instagramu a podobných appek nabídne přihlášení jen kód na e-mail
+
+- **Rozhodl:** owner 2027-01-01 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
+- **Vada:** odkaz ťuknutý v Instagramu nebo Facebooku se otevře v prohlížeči uvnitř té appky. Google v něm přihlášení odmítá stránkou „403: disallowed_useragent“, a naše tlačítko Google tam člověka poslalo.
+- **Co:** v takovém prohlížeči je tlačítko Google skryté a zůstane kód na e-mail (`_vCiziAppce`). Stejný e-mail vede do téhož účtu. Jinde se nic nemění.
+- **Prošlo bez nálezu:** zakázané a plné úložiště telefonu, překladač prohlížeče, soulad dat v databázi, 80 kol po všech obrazovkách (nic nenarůstá), v klidu appka nekreslí.
+- **Hranice:** prohlížeč se pozná jen podle jména, skutečný Instagram nezkoušený. Hláška o příliš mnoha pokusech tam dál zmiňuje Google.
+- **Nosič:** `scripts/verify_vstupy.js` (E), 3 útoky.
+- Affected doc(s): `RUNAR_BACKLOG.md`.

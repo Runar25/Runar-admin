@@ -7,6 +7,8 @@
 //     bez výjimky a na obrazovce není „undefined“ ani „NaN“ · (B) totéž s prázdným a s neznámým profilem a s deníkem, kde řádkům chybí hodnoty ·
 // (C) kód opsaný bez pomlček, s mezerami, malými písmeny i s jinou pomlčkou odejde ve správném tvaru, i Enterem a jen jednou; rozepsaný další kód
 //     po úspěchu nezmizí · (D) žádné pole, kam člověk píše, nemá písmo pod 16 px a kód se vejde celý i na 320 px.
+// (E) odkaz otevřený uvnitř Instagramu, Facebooku a podobných appek: přihlášení nabídne jen kód na e-mail, Google tam končí chybou 403
+//     (2027-01-01); v běžném prohlížeči a v appce z plochy je obojí.
 // Neumí: skutečný iPhone (přiblížení se pozná jen podle velikosti písma, které ho spouští).
 //   node scripts/verify_vstupy.js
 'use strict';
@@ -78,10 +80,25 @@ const PROJDI = `(async () => { var spi = function (ms) { return new Promise(func
         return { poli: pole.length, male: pole.filter(function (x) { return parseFloat(getComputedStyle(x).fontSize) < 16; }).map(function (x) { return x.id; }), hlaseni: !!document.getElementById('br-msg'), presah: i.scrollWidth - i.clientWidth };`);
       ok('(D) každé pole má písmo aspoň 16 px a kód karty se na 320 px vejde celý', d.poli >= 12 && d.hlaseni && !d.male.length && d.presah <= 0, d);
     }),
+  ], [
+    pust.bind(null, '(E)', async () => {
+      const A = 'Mozilla/5.0 (Linux; Android 15; SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) ', I = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ';
+      const uvnitr = { instagramIphone: I + 'Mobile/15E148 Instagram 380.0.0.28.84 (iPhone15,2; iOS 18_5; en_IS)', facebookIphone: I + 'Mobile/15E148 [FBAN/FBIOS;FBAV/512.0.0.40.99;FBDV/iPhone15,2]',
+        instagramAndroid: A.replace('SM-S921B', 'SM-S921B; wv') + 'Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 Instagram 380.0.0.40.109 Android', jinaAndroid: A.replace('SM-S921B', 'SM-S921B; wv') + 'Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36' };
+      const venku = { chrome: A + 'Chrome/140.0.0.0 Mobile Safari/537.36', samsung: A + 'SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36', safari: I + 'Version/18.5 Mobile/15E148 Safari/604.1', zPlochy: I + 'Mobile/15E148' };
+      const s = await situace({ ulozena: 3600 }), vady = {};
+      for (const [jm, ua] of Object.entries(Object.assign({}, uvnitr, venku))) {
+        await s.c('Emulation.setUserAgentOverride', { userAgent: ua });
+        const v = await beh(s, `closeAuthModal(); openAuthModal(); await new Promise(function (r) { setTimeout(r, 60); }); var je = function (q) { var e = document.querySelector(q); return !!e && e.getClientRects().length > 0; };
+          return { ua: navigator.userAgent, google: je('#auth-modal .btn-google'), nebo: je('#auth-modal .auth-divider'), email: je('#auth-email') && je('#auth-magic-btn') };`);
+        const ma = !uvnitr[jm]; if (v.ua !== ua || v.google !== ma || v.nebo !== ma || !v.email) vady[jm] = v;
+      }
+      ok('(E) uvnitř Instagramu a Facebooku se nabídne jen kód na e-mail, v běžném prohlížeči i Google', !Object.keys(vady).length, vady);
+    }),
   ]];
   await Promise.all(davky.map(async (d) => { for (const f of d) await f(); }));
   res.sort((a, b) => a.slice(6).localeCompare(b.slice(6))).forEach((r) => console.log(r));
   const vad = res.filter((r) => r.startsWith('FAIL')).length;
-  console.log(vad ? 'FAIL  vstupy: ' + vad + ' z ' + res.length : 'OK    vstupy: ' + res.length + ' zkoušek, poškozené údaje, neúplné řádky ani opsaný kód appku nezastaví');
+  console.log(vad ? 'FAIL  vstupy: ' + vad + ' z ' + res.length : 'OK    vstupy: ' + res.length + ' zkoušek, poškozené údaje, neúplné řádky, opsaný kód ani prohlížeč uvnitř jiné appky nikoho nezastaví');
   konec(vad || !res.length ? 1 : 0);
 })().catch((e) => { console.log('FAIL  vstupy: ' + (e && e.stack)); process.exit(1); });

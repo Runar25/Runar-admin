@@ -371,6 +371,11 @@ function _swNabidniObnovu() {
 
 // (openUpgradeModal pryč 2026-10-10 — nikdo ho nevolal a text měl natvrdo podle jazyka; nález ráčny ㉸, CODE-read)
 
+// Prohlížeč uvnitř jiné appky (odkaz ťuknutý v Instagramu, Facebooku, Messengeru, TikToku…): Google v něm přihlášení od roku 2021 odmítá
+// stránkou „Error 403: disallowed_useragent“ a člověk se do appky nevrátí (2027-01-01). Kód na e-mail tam funguje a vede do téhož účtu.
+// Poznat jdou jen podle jména appky a androidího „wv“; appka z plochy a z Google Play ho nemá.
+function _vCiziAppce() { return /FBAN|FBAV|FB_IAB|Instagram|Messenger|musical_ly|BytedanceWebview|TikTok|Snapchat|LinkedInApp|Pinterest\/|Twitter for|Line\/|MicroMessenger|; wv\)/.test(navigator.userAgent || ''); }
+
 function openAuthModal() {
   document.getElementById('auth-modal').classList.add('open');
   document.getElementById('auth-modal-body').style.display = 'block';
@@ -380,6 +385,8 @@ function openAuthModal() {
   const emailOn = typeof AUTH_EMAIL_ENABLED === 'undefined' || !!AUTH_EMAIL_ENABLED;
   const emailBlock = document.getElementById('auth-email-block');
   if (emailBlock) emailBlock.hidden = !emailOn;
+  const bezGooglu = emailOn && _vCiziAppce();
+  document.getElementById('auth-google-btn').hidden = document.getElementById('auth-divider').hidden = bezGooglu;
   // V kroku s kódem fokus na kód (dává _authCodeStep); do 2026-12-17 sem šel i tehdy a klávesnice mířila do skrytého pole e-mailu.
   if (emailOn && !_authCodeEmail) setTimeout(() => document.getElementById('auth-email')?.focus(), DELAY_FOCUS);
 }

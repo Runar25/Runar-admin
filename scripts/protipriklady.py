@@ -890,6 +890,9 @@ PRIPADY = [
  ('chyti', 'verify_na_sirku.js', 'v2/runar-app.js', 'replace', '    if (res.status === 401 && _prihlaseniVyprselo(401)) { closeLine(); return; }\n', ''),   # zpráva: „zkus to za chvíli“ dokola
  ('chyti', 'verify_na_sirku.js', 'v2/runar-auth.js', 'replace', "t('delete_btn'); closeDeleteModal(); return; }", "t('delete_btn'); return; }"),   # okno smazání leží přes přihlášení
  ('chyti', 'verify_na_sirku.js', 'v2/runar-auth.js', 'replace', '      _prihlaseniVyprselo(res.status);', '      void 0;'),   # kód: přihlášení se neotevře
+ ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', 'const bezGooglu = emailOn && _vCiziAppce();', 'const bezGooglu = false;'),   # Google nabídnutý uvnitř Instagramu (chyba 403)
+ ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ' .btn-google[hidden],.auth-divider[hidden]{display:none;}', ''),   # tlačítko Google zůstane vidět, i když je skryté
+ ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', 'return /FBAN|FBAV|', 'return /Mobile|FBAN|FBAV|'),   # Google zmizí i v běžném prohlížeči
  ('chyti', 'verify_vstupy.js', 'v2/runar-app.js', 'replace', "if (_jazykZnam(savedLang) && savedLang !== lang)", "if (savedLang && savedLang !== lang)"),   # neznámý jazyk v telefonu appku nespustí
  ('chyti', 'verify_vstupy.js', 'v2/runar-app.js', 'replace', "if (_jazykZnam(data.lang) && data.lang !== lang)", "if (data.lang && data.lang !== lang)"),   # neznámý jazyk z účtu shodí načtení profilu
  ('chyti', 'verify_vstupy.js', 'v2/runar-utils.js', 'replace', "return Array.isArray(a) ? a.filter(function (x) { return x && typeof x === 'object'; }) : [];", "return a;"),   # poškozená položka zastaví frontu
