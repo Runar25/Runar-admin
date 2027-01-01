@@ -66,6 +66,20 @@ A řádky a B prach z předchozího náhledu tím odpadly.
 
 Hranice: rozestup kamenů potřebuje text rozdělený po runách, dnešní výklad je jeden souvislý text (jen V4). Islandské názvy návodů se vedle sebe nevejdou: 215 + 163 px proti 360 px telefonu, musely by dostat užší rozpal nebo menší písmo. Popisek SHOW THE RUNES je nový, IS znění chybí.
 
+## Jedna runa a výklad stejně, význam runy, návody na střed (W-63, `stranka6.py` → [`../2027-01-01-stejna-stavba-a-vyznam.html`](../2027-01-01-stejna-stavba-a-vyznam.html))
+Owner k předchozímu náhledu: *„v how a reading works a before we begin nemas dobre zarovnany text. na byt na stred. / rozdil mezi single kde je runa a spread kde je nazev runy v care a hlavne nad ni je hlas nesedi. / a mizi nam tim rozkliknuti runy pro jeji definici, vznamy ze?“*
+
+| co | jak | stav |
+|---|---|---|
+| A: nadpis, hlas, text | jedna runa jako dnes (kámen, jméno, hlas); výklad má nahoře své jméno stejně velké jako jméno runy, pod ním hlas; jména run v čáře jsou až pod tím | 🔶 W-63, doporučeno |
+| B: hlas v liště | HEAR RÚNAR SPEAK stojí v liště (u výkladu vedle SHOW THE RUNES), pod kamenem hned text, výklad začíná první runou | 🔶 W-63 |
+| název obrazovky | u A i B je v horní liště RUNE READING, ať jméno výkladu nestojí dvakrát | 🔶 |
+| význam runy ve výkladu | dvě cesty ke stejné scéně jako v appce (`.vyz`): ťuknutí na jméno runy v textu vysune panel rovnou s ní, nebo SHOW THE RUNES a ťuknutí na kámen; zpět ke všem ťuknutím na runu | 🔶 |
+| význam u jedné runy | ťuknutí na kámen jako dnes | beze změny |
+| návody | text na střed | ✅ |
+
+Hranice: hlas v návodu je v tomhle náhledu jen nakreslený. Jméno runy v čáře potřebuje text rozdělený po runách (V4).
+
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |
 |---|---|---|
