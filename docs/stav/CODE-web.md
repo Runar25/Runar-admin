@@ -17,6 +17,7 @@
 - Platby přes Rapyd (2026-12-26 owner od Sigrún odpověď ještě nemá): až bude jasné, že Agndofa smí prodávat digitální zboží, připravit nákup na `/ferdin/` (BACKLOG „Pro OWNERA — Rapyd“).
 
 ## Pozor na
+- **Tady jen design, web a appka** (owner 2027-01-01): návrhy textů a obsahu runy dne, čtení a Kolekce patří CODE-v4, nenavrhovat je.
 - Vzhled, který se liší schválně, neměnit: bronzový nápis a obraz na úvodní stránce, zaoblení a bílé QR na kartě, světlý e-mail s kódem.
 - **Čeká, ownerovi nenabízet** (2026-12-22): odkaz z agndofa.is a e-mail o něm pro Sigrún *„pocka“* · sítě a video *„vubec na tom nedelame“* ·
   spuštění (skryté stránky, nákup) *„zatim cekame na zpusteni. to bude trvat“* · Bing Webmaster Tools
@@ -30,12 +31,9 @@
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
 Náhled `docs/nahledy/2027-01-01-runa-dne-a-nota/`:
 - **W-52** (2027-01-01) Nota všude jako B (dech), v klidu bez pohybu?
-- **W-53** (2027-01-01) Runa dne jako 3: zlatá čára, FOR TODAY, zkrácená zlatá věta se jménem runy?
-- **W-54** (2027-01-01) Rune Seeker první den celá, pak zlatá věta od Rune Walkera?
-- **W-55** (2027-01-01) Zlatá věta i pro Rúnakort, dokud na něm zbývají čtení?
-- **W-56** (2027-01-01) Otázka runy v Kolekci jako 2 (TIWAZ ASKS, světlá)?
 
 ## Zodpovězeno
+- (2027-01-01) W-53 až W-56 „navrhy nechame na code v4“ → texty runy dne, kdo co uvidí a otázky run vede CODE-v4.
 - (2027-01-01) W-51 „bude to resit code V4“ → zkrácení otázek run patří CODE-v4.
 - (2026-12-31) W-50 „w-50 ano“ → The Reflection / Spegilmyndin všude, kde jméno čte člověk; Mirror jen pracovní jméno kroku.
 - (2026-12-31) W-48, W-49 „ano, SEE THE REFLECTION a světlo i do dnešní appky“ → karta; popis pro appku v README náhledu `2026-12-30-prouzek-a-hladina`, staví CODE-tune.

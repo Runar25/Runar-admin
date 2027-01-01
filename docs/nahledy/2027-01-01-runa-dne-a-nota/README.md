@@ -2,6 +2,8 @@
 
 Náhled: [`../2027-01-01-runa-dne-a-nota.html`](../2027-01-01-runa-dne-a-nota.html) · sestavení `python -X utf8 docs/nahledy/2027-01-01-runa-dne-a-nota/stranka.py`
 
+**Stav:** část 1 (nota, W-52) čeká na ownera; části 2 až 4 předané CODE-v4 (owner 2027-01-01: *„tady delame spis design, web, apka. navrhy nechame na code v4“*), nic z nich neschválil.
+
 **Proč:** owner 2027-01-01 (k hlášením c2eccded, dc6fc4b8 a ke screenshotu runy dne Othila): *„vsude ma jit stejny efekt … muze mirne pulsoval. zvetsit se a zmensit se.“* ·
 *„pro denni runu musi byt uzivatel registrovany, ale pro neregitronave by to chtelo udelat teaser v podobe cele deni runy jak bude vypadat kdyz se registruje“* ·
 *„[zamyšlení na den] asi az od standard uctu“* · *„druha muze byt zlate. mezi nema zlata cara. mela by dostat nejaky nazev?“* ·
