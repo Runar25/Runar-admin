@@ -182,9 +182,9 @@ První okno teď říká: pomoc je příště pod HOW IT WORKS nahoře na obrazo
 
 | mezera v obrazovkách V4 | stav |
 |---|---|
-| návštěvník bez účtu: runu dne vidí, ale čtení mu server nedá (401); chvíle, kdy se má přihlásit, není nakreslená | ❓ W-73; souvisí V-187 |
-| čtení došla: co stojí místo OPEN THE READING a u ceny výkladu | ❓ W-74 |
-| runa dne už je vytažená a člověk se ten den vrátí | 🔶 návrh jen v kartě (řádek note) · W-74 |
+| návštěvník bez účtu: runu dne vidí, ale čtení mu server nedá (401); chvíle, kdy se má přihlásit, není nakreslená | ✅ W-73, nakreslené v `stranka13.py`; souvisí V-187 |
+| čtení došla: co stojí místo OPEN THE READING a u ceny výkladu | ✅ dokreslit (W-74), podoba 🔶 `stranka13.py` |
+| runa dne už je vytažená a člověk se ten den vrátí | 🔶 nakreslené v `stranka13.py` (W-74) |
 | celý výklad: volba oblasti před tahem (✅ H227), nový panel výběru a čtení výkladu nejsou spojené do jedné cesty | čeká na čtení jedné runy (H6, H26) |
 | které části se čtou nahlas | ❓ karta, Missing 3 |
 | konec čtení: pořadí a znění pozvánky pro Rune Seekera | 🔶 |
@@ -194,6 +194,33 @@ První okno teď říká: pomoc je příště pod HOW IT WORKS nahoře na obrazo
 | přechod z dnešní appky | pořadí stavby 🔶; pro všechny až s texty všech run |
 
 Domovská obrazovka mezerou není: V4 drží dnešní vzhled, takže appka začíná Rúnarem a tlačítkem runy dne. Mezery v obsahu (definice vrstev, schválené cesty má jen Kenaz) vlastní `kostra/vrstvy-v4.md`.
+
+## Zkušební V4 na celou obrazovku (W-72 až W-76, `stranka13.py` → [`../2027-01-01-v4-na-zkousku.html`](../2027-01-01-v4-na-zkousku.html))
+
+**Zadání, owner 2027-01-01:** *„ano, dokresli ty tři chybějící obrazovky / 4. dodelat co jde. / 5. dodelat co IS? / 6. muzes mi dat verzy to shrine. / 8.ano / 9.ano / 10.ano“* ·
+*„jestli mas neco lepsio nez shrine tak sem stim.“*
+
+**Proč ne shrine:** soukromý odkaz (claude.ai/artifact/BAha6uhFTyVmkvLD5Gm6sN) vidí jen ownerův účet, otevře se v telefonu na celou obrazovku, nečeká na nahrání appky a po
+úpravě má stejnou adresu. Soubor je tentýž jako náhled. Menu vpravo nahoře mění účet, počet čtení, stav runy dne, jazyk a velikost textu.
+
+| část | jak je to nakreslené | stav |
+|---|---|---|
+| HOW IT WORKS | na každé obrazovce totéž místo vpravo u názvu; v nápovědě svítí a zavře ji | ✅ W-72 |
+| *Aa* | do lišty se vedle HOW IT WORKS nevejde, je v menu a v prvním okně | 🔶 W-76 |
+| návštěvník | celá runa dne; OPEN THE READING vede na obrazovku s jeho runou, větou z appky (`visitor_join_note`) a SIGN IN; po přihlášení se otevře čtení téže runy | ✅ W-73 · 🔶 podoba |
+| došlá čtení | místo OPEN THE READING věta `err_no_credits`, tlačítko na Rúnakort a na kód; runa dne i věta zůstávají. V CHOOSE YOUR READING je cena dál vidět, řádek je ztlumený. Kameny se před nedostupným čtením nedají táhnout, aby nikdo netáhl runu, kterou neotevře | 🔶 |
+| návrat k runě dne | datum, táž runa a věta bez postupného objevování, BACK TO THE READING po otevřeném čtení, poznámka, dole že zítra čeká nová | 🔶 |
+| pomoc při prvním průchodu | pět kroků: tři u runy dne, dva u čtení (cesty runy, samotné čtení) | 🔶 znění |
+| první Lucerna | svítí na celý obraz a neptá se, oblast bez textu se neukazuje (H213, H332); podoba s pěti oblastmi je v menu | podle karty |
+| hlas | nota u čtení, u odrazu a u první Lucerny (pevné texty, W-35); druhá Lucerna je ticho | 🔶 W-75 |
+| konec čtení | pořadí W-41: ✦, SEE THE REFLECTION, poznámka, DRAW AGAIN; ze čtení otevřeného z runy dne DRAW AGAIN není | 🔶 |
+| islandsky | popisky z appky, z `kostra/rozhrani-v4.is.md` a nové v `popisky13.json`; co v IS není napsané, je šedý pruh | 🔶 |
+
+**Islandština ověřená 2027-01-01:** GreynirCorrect bez skutečného nálezu; slepý korektor našel všechny tři nastražené chyby a jednu skutečnou (*Allt í einu* = „najednou“, opraveno na *Rúnirnar saman*);
+korpus u části obratů neodpověděl (chyba 500: *lestur um rúnina*, *láta hér við sitja*, *á fleiri en einn veg*), ty drží jen korektor a Greynir.
+
+**Změřeno** v prohlížeči na 360 a 430 px, 19 obrazovek × EN a IS × dvě velikosti písma × návštěvník a nejvyšší účet × 0 a 10 čtení: nic nepřetéká do strany, v IS nezůstala anglická
+věta, 0 chyb. **Neověřeno:** skutečný telefon; hlas ve zkušební verzi nehraje.
 
 ## Kde Rúnar klade otázku (2027-01-01, k *„prijde mi ze rikame otazku na hodne mistech“*)
 | místo | dnes | V4 |

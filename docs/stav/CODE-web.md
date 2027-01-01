@@ -1,13 +1,12 @@
 # CODE-web — stav
 **Aktualizováno:** 2027-01-01 · **Téma:** web therunekeeper.com, schránka runar@ a její úlohy, monitoring sítí, příprava nákupu na webu
-**Poslední číslo otázky:** W-74
+**Poslední číslo otázky:** W-76
 
 ## Cíl
 - Web, který Google i lidé najdou, a schránka, ve které nic důležitého nezapadne; stránky pro spuštění připravené (`/heim/`, `/ferdin/`, `/kort/`).
 
 ## Další krok
 - **Rozhraní:** karty `kostra/rozhrani-v4.md` a `kostra/rozhrani-v2.md` (dnešní appka, zatím návrh), obě drží CODE-tune.
-- **Text na střed a zlatý proužek** jsou naživo v appce (v1031) i na webu od 2026-12-30, oboje projité naživo v IS i EN.
 - **Po vydání appky 31. 12. večer** projít naživo IS i EN: světlo na proužku (čtení, runa dne, Kolekce, deník, návod) a zásady soukromí
   otevřené z webu (`#lang=`).
 - **Supabase Pro** (DECISIONS 2026-12-28 (3)) běží i s výkonem Micro; obě zálohy po přechodu ověřené 2026-12-29. Připomínka: úloha
@@ -29,13 +28,12 @@
 
 ## Otázky ownerovi
 <!-- čeká: - **W-N** (datum, k čemu) Otázka? · zodpovězeno: přesunout pod „Zodpovězeno“ s jeho odpovědí, nejvýš 5 posledních -->
-- **W-72** (2027-01-01) V4: HOW IT WORKS stále na jednom místě, vpravo u názvu obrazovky, u runy dne i čtení? (`stranka12.py`)
-- **W-73** (2027-01-01) V4: návštěvník bez účtu vidí celou runu dne, přihlášení až u OPEN THE READING?
-- **W-74** (2027-01-01) Dokreslit tři chybějící obrazovky (návštěvník, došlá čtení, runa dne už vytažená)?
+- **W-75** (2027-01-01) V4: druhá Lucerna zůstane bez hlasu, Rúnar přečte odraz a první Lucernu?
+- **W-76** (2027-01-01) V4: velikost textu (Aa) se přesune do menu, aby vpravo mohlo stát HOW IT WORKS?
 
 ## Zodpovězeno
+- (2027-01-01) W-72, W-73, W-74 „ano“ → V4, zkušební verze `stranka13.py`, soukromý odkaz claude.ai/artifact/BAha6uhFTyVmkvLD5Gm6sN.
 - (2027-01-01) W-70, W-71 „ano, průchod výkladem i předem nastavený výběr sedí“ → V4, materiál pro kartu rozhraní u CODE-tune.
 - (2027-01-01) W-68 „ano, dej do dnešní appky jen HOW IT WORKS“ → předané CODE-tune (ruší W-62) · W-69 první okno „tohle je vyborne. urcite novy navrh“ → V4.
 - (2027-01-01) W-65 „ano, kameny počkají na V4“.
 - (2027-01-01) W-63 stavba A (hlas nad textem), bez názvu výkladu. W-64 jméno s místem, kámen vlevo.
-- (2027-01-01) W-57, W-58 „ano, udělej čekání všude jako v náhledu“ + losování u runy dne jako u čtení → předáno CODE-tune.
