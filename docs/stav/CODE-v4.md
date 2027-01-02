@@ -1,13 +1,13 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-02 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-231
+**Poslední číslo otázky:** V-232
 
 ## Cíl
 - **Schválené texty pro 25 run, napřed EN, IS až na konec (H392).** Kenaz je vzor. „Dokončit Kenaz“ znovu nenavrhovat (H376).
 
 ## Další krok
 - **Platí osekaná verze (H382): tři listy na runu, owner schvaluje jen je.** 1 význam, sféry, napětí → 2 obrazy → 3 čtení, ✦, Zrcadlo, Lucerny, runa dne. Pořadí, zdroje a pravidla: `docs/postup-v4.md`, přečíst celý před každým návrhem.
-- **Hagalaz:** všechny tři listy schválené anglicky (H382, H385, H390), `docs/runy/hagalaz.md`. **Gebo:** list 1 schválený (H406), `docs/runy/gebo.md`, **teď list 2, obrazy**, potom Jera, pak zastávka a vlny (`docs/postup-v4.md`, H397, H398) (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
+- **Hagalaz:** všechny tři listy schválené anglicky (H382, H385, H390), `docs/runy/hagalaz.md`. **Gebo:** list 1 schválený (H406), `docs/runy/gebo.md`, **list 2 (obrazy) čeká na V-232**, potom Jera, pak zastávka a vlny (`docs/postup-v4.md`, H397, H398) (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
 - **Zmrazeno, dokud tyhle tři nejsou hotové:** žádné nové pravidlo, karta, kontrola ani lab; chyba jde do záznamu runy. Neprojde-li list ani napotřetí, zastavit a říct to.
 - Před návrhem o vrstvě i `kostra/vrstvy-v4.md` (H366). Zrcadlo ve zkoušce §8 neprošlo ani jednou: P26 (10 volání, má ownerovo ano) počká na výklady: v jednom čtení je Zrcadlo psané a na modelu se neladí (H293, H134).
 - Řádek karty z 🔶 jen přes `scripts/utils/ano.py` (H247); do appky až po druhém ano.
@@ -23,6 +23,7 @@
 ## Otázky ownerovi
 - Zavřené do hotových tří run, **neptat se** (rozhodne se na textech; číslo drží mapa vrstev): **V-49** · **V-171** · **V-176** · **V-177** · **V-178** · **V-179** · **V-180** · **V-182** · **V-183** · **V-188** · **V-191** · **V-192** · **V-193** · **V-194** · **V-195** · **V-196** · **V-197** · **V-198** · **V-201** · **V-202** · **V-203**.
 - Odložené do přenosu do appky: **V-187** zdarma pro registrované? · **V-189** nadpis FOR TODAY? · **V-199** návštěvník a ✦?
+- **V-232** platí tři obrazy Geba: soup, coat, cup, i s rozkladem? (`docs/runy/gebo.zkouseno.md` #22 až #24)
 - **V-200** méně přidávaného textu natrvalo? (týden změřen 2027-01-01, výsledek předložit)
 - **V-45** která čtení, která se ti líbila, máš na mysli? (Kenaz, neptat se teď)
 
