@@ -1,13 +1,13 @@
 # CODE-v4 — stav
-**Aktualizováno:** 2027-01-01 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-213
+**Aktualizováno:** 2027-01-02 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
+**Poslední číslo otázky:** V-214
 
 ## Cíl
 - **Schválené texty pro 25 run, EN a IS.** Kenaz je vzor. „Dokončit Kenaz“ znovu nenavrhovat (H376).
 
 ## Další krok
 - **Platí osekaná verze (H382): tři listy na runu, owner schvaluje jen je.** 1 význam, sféry, napětí → 2 obrazy → 3 čtení, ✦, Zrcadlo, Lucerny, runa dne. Pořadí, zdroje a pravidla: `docs/postup-v4.md`, přečíst celý před každým návrhem.
-- **Hagalaz:** list 1 schválený, stojí v `docs/runy/hagalaz.md`. **Teď list 2 (obrazy): čeká na V-213,** záznam runy #23 až #26; verze 1 neprošla (H383). Po výběru do hesla oddíl 7 a 7.1. Pak list 3, potom Gebo a Jera od listu 1 (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
+- **Hagalaz:** list 1 schválený, stojí v `docs/runy/hagalaz.md`. **Teď list 2 (obrazy): třetí a poslední verze, čeká na V-214,** záznam runy #24, #32, #33 a tabulka pod nimi. Po ano do hesla oddíl 7, 7.1 a napětí 3.1b. Pak list 3, potom Gebo a Jera od listu 1 (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
 - **Zmrazeno, dokud tyhle tři nejsou hotové:** žádné nové pravidlo, karta, kontrola ani lab; chyba jde do záznamu runy. Neprojde-li list ani napotřetí, zastavit a říct to.
 - Před návrhem o vrstvě i `kostra/vrstvy-v4.md` (H366). Zrcadlo ve zkoušce §8 neprošlo ani jednou: 10 volání (P26) má ownerovo ano, až přijde list 3.
 - Řádek karty z 🔶 jen přes `scripts/utils/ano.py` (H247); do appky až po druhém ano.
@@ -21,12 +21,12 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- **V-213** platí pro Hagalaz obrazy 1, 3 a 4 (dva zpívají, schod, mísa)?
+- **V-214** platí list 2 Hagalazu (vítr, schod, talíř, napětí 3.1b a co je pod obrazy)?
 - Zavřené do hotových tří run, **neptat se** (rozhodne se na textech; číslo drží mapa vrstev): **V-49** · **V-171** · **V-176** · **V-177** · **V-178** · **V-179** · **V-180** · **V-182** · **V-183** · **V-188** · **V-191** · **V-192** · **V-193** · **V-194** · **V-195** · **V-196** · **V-197** · **V-198** · **V-201** · **V-202** · **V-203**.
 - Odložené do přenosu do appky: **V-187** zdarma pro registrované? · **V-189** nadpis FOR TODAY? · **V-199** návštěvník a ✦?
 - **V-200** méně přidávaného textu natrvalo? (týden změřen 2027-01-01, výsledek předložit)
 - **V-45** která čtení, která se ti líbila, máš na mysli? (Kenaz, neptat se teď)
 
 ## Zodpovězeno
-- V-212 → H383; V-210, V-211 → H382; V-186 → H367; V-190 → H368; V-181 → H351; V-163 → H338.
+- V-213 → H384; V-212 → H383; V-210, V-211 → H382; V-186 → H367; V-190 → H368; V-181 → H351; V-163 → H338.
 - V-1 až V-42, R-2 až R-48: registr H206–H246; 132–161 → H295–H334. V-147 → H313: věty pod sférami Kenaze zkoušet jeho čtyřmi otázkami. Změna EN vět → říct CODE-web.

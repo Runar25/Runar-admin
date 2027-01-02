@@ -54,12 +54,34 @@ Written from the approved entry by a writer who had only the package, and by the
 **Score** (two blind readers, 4 to 20: stands for a life · open · lived · felt from inside), all 25 lines mixed: approved Kenaz images 14.6 and 13.4 on average, Kenaz images the owner refused 9.4 and 6.8, first version of Hagalaz 10.3 and 10.2, this version 15.6 and 14.4. So the measure tells the owner’s yes from his no; five of each, one model family.
 | # | label | first tried | score | what became of it | where the detail is |
 |---|---|---|---|---|---|
-| 23 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *Two people are singing, and halfway through the song one voice falls silent.* | 2027-01-01 | 18 · 16 | 🔶 shown to the owner (V-213), recommended · scored as *In the middle of the song, the second voice falls silent.*; a third reader preferred this start, because *second voice* is a term | this record |
-| 24 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *Halfway across the lake, the wind turns.* | 2027-01-01 | 17 · 17 | 🔶 shown to the owner (V-213), the other choice · the boat is not named | this record |
-| 25 | image · Hagalaz · 3.2a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The broken step has a new board, and the foot still skips it.* | 2027-01-01 | 18 · 16 | 🔶 shown to the owner (V-213), recommended | this record |
-| 26 | image · Hagalaz · 3.3a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The bowl hits the floor, and for a moment nobody moves.* | 2027-01-01 | 19 · 19 | 🔶 shown to the owner (V-213), recommended · the highest score of all 25, but the narrowest in life: a single moment | this record |
+| 23 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *Two people are singing, and halfway through the song one voice falls silent.* | 2027-01-01 | 18 · 16 | ❌ H384: *two people certainly not*; a person has to earn their place, and he does not see what they add (T21) · scored as *In the middle of the song, the second voice falls silent.*; a third reader preferred this start, because *second voice* is a term | this record |
+| 24 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *Halfway across the lake, the wind turns.* | 2027-01-01 | 17 · 17 | ✅ H384 with Gemini’s reservations: the thing (boat, oars) comes by sentence 3, and it stays a change nobody steers, not a choice of route · the boat is not named | this record |
+| 25 | image · Hagalaz · 3.2a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The broken step has a new board, and the foot still skips it.* | 2027-01-01 | 18 · 16 | ⇄ #32 · ✅ H384 with Gemini’s reservations: sentences 2 to 4 must not turn into comfort about trust | this record |
+| 26 | image · Hagalaz · 3.3a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The bowl hits the floor, and for a moment nobody moves.* | 2027-01-01 | 19 · 19 | ⇄ #33 · ✅ H384 with Gemini’s reservations: a bowl already opens a Kenaz reading, and what is whole is missing · the highest score of all 25, but the narrowest in life: a single moment | this record |
 | 27 | image · Hagalaz · 3.1a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The first heavy drops fall as the last chair is carried out into the garden.* | 2027-01-01 | 16 · 15 | in store | this record |
 | 28 | image · Hagalaz · 3.2a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The cup has been glued, and the coffee is ready.* | 2027-01-01 | 14 · 14 | in store | this record |
 | 29 | image · Hagalaz · 3.3a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The fence is down after the storm, and the sheep have not noticed yet.* | 2027-01-01 | 15 · 12 | in store · seen from outside | this record |
 | 30 | image · Hagalaz · 3.2a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The mooring rope has a knot in it now, and the wind is rising.* | 2027-01-01 | 12 · 12 | ❌ by the judges, the owner has not seen it · a mooring rope always has a knot | this record |
 | 31 | image · Hagalaz · 3.3a · v2 (replaces v1) · V4 · proposal · package a07a79f4da — *The wind has gone, and half the apples lie in the grass.* | 2027-01-01 | 11 · 9 | ❌ by the judges, the owner has not seen it · everything is over, a view | this record |
+
+### Second sheet, third version: three images and what lies under them (2027-01-02)
+Label: image · Hagalaz · breakdown under the image · v1 (new) · V4 · proposal · package 834a1bbbc4
+**State:** 🔶 shown to the owner (V-214). After his yes it goes to the entry, sections 7 and 7.1, and tension 3.1b to section 3.
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 32 | image · Hagalaz · 3.2a · v3 (tunes #25) · V4 · proposal · package 834a1bbbc4 — *The step that broke has a new board, and the foot still skips it.* | 2027-01-02 | 🔶 V-214 · Gemini’s wording: *broken step* with a new board contradicts itself for a moment, two blind readers stumbled there; one of them finds this one heavier | this record |
+| 33 | image · Hagalaz · 3.3a · v3 (tunes #26) · V4 · proposal · package 834a1bbbc4 — *The plate hits the floor, and for a moment nobody moves.* | 2027-01-02 | 🔶 V-214 · the blind reader put the plate above the bowl and the jug; the people earn their place, without them it is only a broken plate | this record |
+
+| | wind (#24) | step (#32) | plate (#33) |
+|---|---|---|---|
+| tension | 3.1b 🔶 new: *holding to what was begun, and spending strength that was meant for later × giving in to the change, and losing what was set out for* | 3.2a as approved | 3.3a as approved; the image shows the break, sentence 3 brings what is whole |
+| relationships | Something is being arranged together, and news from outside changes what it asks of both. | It was talked through, and one subject is still walked around. | A sentence has slipped out at the table, and the evening is not over. |
+| work and creating | The work is half done when what it was made for changes. | The fault was repaired, and that one place is still checked twice. | One part fails in the middle of the work, and everyone stops. |
+| direction and decisions | A yes has been said and acted on, and the conditions are no longer the ones it was said to. | The way that once failed is open again, and the longer one is still taken. | One part of a plan falls through, and the other parts were leaning on it. |
+| me and my habits | The hour a new routine stood on is suddenly taken. | The old precaution goes on, and nobody has tried going without it. | — |
+| body and energy | The day suddenly asks for strength that was set aside for the evening. | The knee carries again, and on the stairs the other leg still goes first. | One movement suddenly hurts, and the rest of the body waits. |
+| only in the head | Counting what strength is left; why now? | Having seen the new board, and not counting on it. | Hearing the crash again. |
+| what they share | What was enough a moment ago is not enough any more. | It has been mended, and nobody has put their weight on it yet. | Something has just broken, and the first move has not been made. |
+
+**The judge’s objections** (one critical reader, given the core of the rune): wind 3 of 5 for Hagalaz, half Raidho, so 3.1b is not about which way to go; step 2 of 5, *the break is over*; plate 4 of 5. The step stays: the judge was not given sphere 3.2, which the owner approved as happening *later, when it is needed again* (H382). Lines that blamed, consoled or closed the question were rewritten by his notes.
+**If 3.1b does not pass:** #27 (rain on the garden chairs) stands on the approved 3.1a.
