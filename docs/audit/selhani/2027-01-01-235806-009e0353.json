@@ -1,0 +1,11 @@
+{
+ "cas": "2027-01-01 23:58:06",
+ "session": "009e0353-0042-4269-aa26-9eb8b84a51d4",
+ "lane": "CODE-v4",
+ "citace": "https://share.gemini.google/jOcGqz6sanp6\ndva lide urcite ne! uz jsem rikal ze si misto musi zaslouzit. nevim jak to ma obohatit obraz. \nostatni s vyhradami. jak rika gemimni",
+ "co": "Obraz „Two people are singing…“ dostal owner jako doporučený, ačkoli 2026-11-14 řekl, že osoba si musí zasloužit být v obraze („pokud se obraz obejde bez te osoby tak je tam zbytecna“). Psala ho tahle session sama a pravidlo při tom nepoužila; slepí čtenáři se na postavy neptali, takže zpěv prošel s vysokými body.",
+ "kde_bydlelo": "kostra/pravidla-textu.json T21 · docs/postup-obraz.md 2.5 · obojí stálo i v balíčku obrazu Hagalazu (package a07a79f4da)",
+ "trida": "ukázáno-přejito",
+ "zabrani": "docs/runy/hagalaz.zkouseno.md, „Questions for the blind reader“: dvě otázky navíc (obejde se obraz bez osoby? nese jádro této runy, nebo jiné?); krok 4 v docs/postup-v4.md na ně posílá, takže platí i pro Gebo a Jeru. Hranice: hlídá to slepý čtenář, ne stroj; nová kontrola je do hotových tří run zmrazená (H382).",
+ "_co": "Založil hook runar-stiznost.py ze zprávy ownera. Vyplň co (co se zapomnělo), kde_bydlelo (soubor/§ nebo „nikde“), trida (nezapsáno | zapsáno-neukázáno | ukázáno-utopeno | ukázáno-přejito | jiné) a zabrani (co to příště zachytí: kontrola, hook, oblast mapy — ne „budu pamatovat“)."
+}
