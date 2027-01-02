@@ -122,9 +122,9 @@ Found by Gemini in the message the owner pasted: the shadows of the first and th
 From the approved first sheet (entry sections 2, 3, 5). First what the tension is in a life, then the image. Three blind readers; the new images were mixed among images of Hagalaz and Kenaz the owner approved (they got 16 to 19) and refused (12 to 15). Scores 4 to 20, one number for each reader who saw it.
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
-| 22 | image · Gebo · 3.1a · v1 (new) · V4 · proposal · package d003c55e24 — *There is soup left in the pot, and next door the light is on.* | 2027-01-02 | 🔶 V-232, recommended · 16 · 17 · 15; both moves are equally easy, nothing is done yet; *left* may hint at leftovers | this record |
-| 23 | image · Gebo · 3.2a · v2 (tunes the coat below) · V4 · proposal · package d003c55e24 — *Someone lays a coat over your shoulders and stands there in just a sweater.* | 2027-01-02 | 🔶 V-232, recommended · 17 without *just*; lived from inside, what it costs the giver is seen without a word; the person earns their place: no giver, no gift | this record |
-| 24 | image · Gebo · 3.3a · v2 (tunes the second cup below) · V4 · proposal · package d003c55e24 — *The second cup is out again, and no day was ever agreed.* | 2027-01-02 | 🔶 V-232, recommended · first wording 16; *no one has said they are coming* read as loneliness, so the free × fixed side is named instead; this wording has not been read blind | this record |
+| 22 | image · Gebo · 3.1a · v1 (new) · V4 · proposal · package d003c55e24 — *There is soup left in the pot, and next door the light is on.* | 2027-01-02 | ❌ H407, a garden instead: soup and kitchen repeat Kenaz and Hagalaz · 16 · 17 · 15; both moves are equally easy, nothing is done yet; *left* may hint at leftovers | this record |
+| 23 | image · Gebo · 3.2a · v2 (tunes the coat below) · V4 · proposal · package d003c55e24 — *Someone lays a coat over your shoulders and stands there in just a sweater.* | 2027-01-02 | ⇄ #44 without *just* · 17 without *just*; lived from inside, what it costs the giver is seen without a word; the person earns their place: no giver, no gift | this record |
+| 24 | image · Gebo · 3.3a · v2 (tunes the second cup below) · V4 · proposal · package d003c55e24 — *The second cup is out again, and no day was ever agreed.* | 2027-01-02 | ❌ H407: tells him nothing, a riddle without our example · first wording 16; *no one has said they are coming* read as loneliness, so the free × fixed side is named instead; this wording has not been read blind | this record |
 | 25 | image · Gebo · 3.2a · v1 (new) · V4 · proposal · package d003c55e24 — *A jar of jam stands on the doorstep, and it is still warm.* | 2027-01-02 | in store · 16 · 14 · 15; clearest as a gift, but beside the soup it is one story told twice, food between neighbours | this record |
 | 26 | image · Gebo · 3.3a · v1 (new) · V4 · proposal · package d003c55e24 — *The neighbour's dog is waiting at the gate again, and nobody has promised a walk.* | 2027-01-02 | in store · 14 · 16 · 13; one reader put it first, another finds the dog sad | this record |
 | 27 | image · Gebo · 3.1a · v1 (new) · V4 · proposal · package d003c55e24 — *The neighbour's steps are still under snow, and the shovel is already in hand.* | 2027-01-02 | in store · 13 · 16; nearly decided already; *is standing by the door* would open it | this record |
@@ -146,7 +146,7 @@ From the approved first sheet (entry sections 2, 3, 5). First what the tension i
 
 **Seen across all of them:** the third sphere is the weakest; that a habit may slowly fade cannot be seen in any picture, so sentence 3 has to bring it. The soup and the cup are both a kitchen and someone who is not there. *Nobody has…* kept coming back and sounds like a pattern; only the cup keeps a form of it.
 
-**What lies under the three recommended images** (🔶 V-232):
+**What lay under these three images** (replaced below with the images):
 
 **soup** · tension 3.1a · *shared by the stages:* Something is there to give, and nobody has asked for it.
 | stage | the same move in a life |
@@ -177,3 +177,58 @@ From the approved first sheet (entry sections 2, 3, 5). First what the tension i
 | me and my habits | A walk that began as a whim is taken again. |
 | body and energy | The body begins to expect it. |
 | only in the head | Will it be today? |
+
+### Second sheet, second version: three images from three places (2027-01-02, H407)
+The places are a garden, a shoulder out in the cold, a row of seats: none is a kitchen, and none is used by Kenaz or Hagalaz. Four blind readers. **Error of the first version:** the readers were told the meaning before they judged, so nobody noticed that the second cup says nothing by itself. Two readers this time first said what they see; the last two were not told at all that it is about a gift. All four had project background in view and said so, so none was fully blind. Approved images of Hagalaz got 17 from them every time, the refused one 15 to 17.
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 43 | image · Gebo · 3.1a · v3 (replaces the soup) · V4 · proposal · package be0173cdfc — *The garden has given more than you can eat, and the neighbour is by the fence.* | 2027-01-02 | 🔶 V-233, recommended · 16, the best of four wordings, read as *is out by the fence* (17 words, so *out* went); the reader by themselves: *Do I offer some, or is that odd?*; *has given* a little solemn; sharing comes to mind first, asking second | this record |
+| 44 | image · Gebo · 3.2a · v3 (tunes #23) · V4 · proposal · package be0173cdfc — *Someone lays a coat over your shoulders and stands there in a sweater.* | 2027-01-02 | 🔶 V-233, recommended · the owner: it may be · 17 · 17 · 17 · 18; without *just*, which pushed towards guilt; the reader by themselves: *Can I accept this?*; the nearest way to give back is the coat itself | this record |
+| 45 | image · Gebo · 3.3a · v3 (replaces the second cup) · V4 · proposal · package be0173cdfc — *Someone has saved you the seat beside them again, and neither of you ever mentioned it.* | 2027-01-02 | 🔶 V-233, recommended · 17 · 19, the highest of all Gebo images; the reader by themselves: *Is this a thing now? Do they expect me?*, and as the two losses: it becomes a duty, or it stops | this record |
+| 46 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *The garden has given more than you can eat, and there is a light on next door.* | 2027-01-02 | in store · 16; two pictures in one, and 17 words | this record |
+| 47 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *You have more carrots than you can eat, and the neighbour is out by the fence.* | 2027-01-02 | in store · 15 · 15; clear, a little comic, stays about carrots | this record |
+| 48 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *There are more carrots in the basket than you can eat, and the neighbour's gate is open.* | 2027-01-02 | ⇄ #47 · 15 · 16 · 13; the gate pushes towards going over | this record |
+| 49 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *There are more vegetables in the garden than you can eat, and the neighbour is by the fence.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 14; school book | this record |
+| 50 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *The garden has given more than one house can eat, and the basket is full.* | 2027-01-02 | ⇄ #43 · 12 · 12; nobody to give to | this record |
+| 51 | image · Gebo · 3.1a · v3 · V4 · proposal · package be0173cdfc — *The basket of kale is too much for one house, and next door the gate is open.* | 2027-01-02 | note for the Icelandic · 13 · 13; the owner's own example (kale); narrow in English, natural in Iceland | this record |
+| 52 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *The neighbour has cleared the snow from your path again, without a word.* | 2027-01-02 | in store · 16; clear, a winter image, feels almost finished | this record |
+| 53 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *The child next door waves from the window again, and you have begun to look up.* | 2027-01-02 | in store · 15; *When did I start waiting for this?* | this record |
+| 54 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *Someone has left dry wood in the mountain hut again, and there is still no list.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 13 · 11; known to hikers, reads as a rota | this record |
+| 55 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *There is dry wood in the hut again, and no list of whose turn it is.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 11 · 11; a chores quarrel | this record |
+| 56 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *You slow down at the neighbour's gate, and the dog is already on its feet.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 15 · 13; friendly or a threat | this record |
+| 57 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *On the path, the neighbour's dog falls in beside you again.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 13 · 15; pleasant, nobody sees a gift | this record |
+| 58 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *In the hot spring the same faces are back, and still no one has asked for names.* | 2027-01-02 | in store for another rune · 15 · 16; about closeness, not a gift | this record |
+| 59 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *The ladder leans on the fence, and both gardens have begun to use it.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 11 · 13; gardens do not use ladders | this record |
+| 60 | image · Gebo · 3.3a · v3 · V4 · proposal · package be0173cdfc — *The path to your door is clear of snow again, and no one was ever asked.* | 2027-01-02 | ❌ by the judges, the owner has not seen it · 12; sounds like a complaint | this record |
+
+**What lies under the three images** (🔶 V-233):
+
+**garden** · tension 3.1a · *shared by the stages:* Something is there to give, and nobody has asked for it.
+| stage | the same move in a life |
+|---|---|
+| relationships | Someone has gone quiet, and a visit comes to mind before any word from them. |
+| work and creating | A part of someone else's work could be made lighter, and they have not said it is heavy. |
+| direction and decisions | An offer is ready, and it is not known whether it is wanted. |
+| me and my habits | A small favour comes to mind, and often stays a thought. |
+| body and energy | There is still strength at the end of the day, and someone else is still carrying. |
+| only in the head | Do they have enough of their own? |
+
+**coat** · tension 3.2a · *shared by the stages:* Something good has arrived, and someone is going without it.
+| stage | the same move in a life |
+|---|---|
+| relationships | A kindness is done, and it is plain that it cost something. |
+| work and creating | Somebody has quietly taken over a part of the work, and their own is still waiting. |
+| direction and decisions | Someone gives up their turn, and the way is suddenly free. |
+| me and my habits | *You shouldn't have* is said before the thing has been looked at. |
+| body and energy | The warmth is felt at once, and so is the wish to give it back. |
+| only in the head | Are they cold now? |
+
+**seat** · tension 3.3a · *shared by the stages:* It has happened often enough to be counted on, and nobody has promised it.
+| stage | the same move in a life |
+|---|---|
+| relationships | Two people have begun to count on each other, and neither has said so. |
+| work and creating | It has become clear who does which part, and it was never settled. |
+| direction and decisions | What came about by itself could now be promised. |
+| me and my habits | The same place is taken without a thought. |
+| body and energy | The eyes look for them on the way in. |
+| only in the head | Do they expect me? |

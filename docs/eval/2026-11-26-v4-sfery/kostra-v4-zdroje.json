@@ -5844,6 +5844,25 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H407": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "the images of Gebo, docs/runy/gebo.zkouseno.md; no new rule is written before Hagalaz, Gebo and Jera are done (H382)",
+   "vyklad": "Images should come from different places and not repeat a setting. An image has to be clear by itself: the second cup told him nothing. Vegetables from the garden instead of soup; the coat may stay.",
+   "otazka": "three points of one message; the third begins with a question what we mean, and that is his objection",
+   "puvod": {
+    "otisk": "eef3c084cd79",
+    "kde": [
+     "2026-12-30 14:36 session 009e0353",
+     "2027-01-02 17:31 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }
