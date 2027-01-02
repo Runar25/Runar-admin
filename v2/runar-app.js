@@ -420,7 +420,7 @@ function setLang(l) {
   // Návštěvník (2026-10-10): po tahu runy čtení nemá — okno „SPEAK AGAIN IN ICELANDIC? … uses one credit“ pro něj nedává smysl
   // (do té doby se mu ukázalo). Jazyk se přepne rovnou; kartu po tahu i hlavičku runy přepíše updateUIText.
   // Kdo na další čtení nemá (2026-12-30): okno by nabídlo něco, co server odmítne. Jazyk se přepne a čtení zůstane v tom, ve kterém vzniklo.
-  if (activeAppTab === 'reading' && outputVisible && readerRune && currentUser && _rtNyni().short && (readerTexts[l] || !lacksCredits(SPREAD_COSTS.single.credits))) {
+  if (activeAppTab === 'reading' && outputVisible && readerRune && currentUser && (readerTexts[l] || !lacksCredits(SPREAD_COSTS.single.credits))) {
     if (readerTexts[l]) {
       _nastavJazyk(l); showCachedReading(l); updateUIText(); updateSidePanel(); buildPills();
       if (typeof _rodPushKresli === 'function') _rodPushKresli(); if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)

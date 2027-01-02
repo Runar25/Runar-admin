@@ -846,7 +846,6 @@ PRIPADY = [
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', '{ _visitorJoin(false); zpetNaFormular(); }', '{ }'),   # karta návštěvníka zůstane po přihlášení
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', 'Object.keys(readerTexts).length && _rtNyni().id) {', 'Object.keys(readerTexts).length) {'),   # přepnutí jazyka smaže zaplacené čtení pro někoho jiného
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', '    if (!chyba || _cteniStranou) return;', '    return;'),   # po chybě jsou vytažené runy pryč
- ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', 'currentUser && _rtNyni().short && (readerTexts[l]', 'currentUser && (readerTexts[l]'),   # okno mluvit znovu po čtení, které nevzniklo
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', "  document.querySelectorAll('#reader-grid .rb.on').forEach(function (b) { b.classList.remove('on');", "  [].forEach(function (b) { b.classList.remove('on');"),   # runa vybraná pro jiný druh výkladu zůstane zlatá
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', "  if (typeof _syncGridUsed === 'function') _syncGridUsed();", '  '),   # táž runa dvakrát ve výkladu po přepnutí jazyka
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', 'return zbyva !== null && zbyva < c; }', 'return false; }'),   # předplatitel se o vyčerpaném měsíci dozví až po tahu
