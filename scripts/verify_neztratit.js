@@ -200,13 +200,14 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
     }),
     pust.bind(null, '(K) (N)', async () => {
       const hlaseni = [], s = await situace({ ulozena: 3600, profil: { is_tester: true }, odpoved: (u, m, telo) => { if (/bug_reports/.test(u) && m === 'POST') { hlaseni.push(telo); return /refused text/.test(telo) ? { kod: 400, telo: { code: '23514', message: 'check' } } : { kod: 201, telo: [] }; } return null; } }); await s.ev(POMOC);
-      const zpet = `history.back(); await cekej(400);`, klid = `await cekejNa(function () { return !_hist.uklid; }, 1500); await cekej(80);`;
-      const k = await beh(s, `var o = {}; openLine(); await cekej(200); ${zpet} o.okno = !document.getElementById('line-modal').classList.contains('open') && typeof showAppTab === 'function'; ${klid}
-        document.getElementById('side-panel').classList.add('open'); await cekej(200); ${zpet} o.panel = !document.querySelector('.side-panel.open'); ${klid}
+      // Na výsledek se čeká, ne 400 ms: na vytíženém stroji GitHubu dorazil krok zpět později a zkouška spadla bez vady appky (2027-01-02).
+      const zpet = (zavreno) => `history.back(); await cekejNa(function () { return ${zavreno}; }, 3000);`, klid = `await cekejNa(function () { return !_hist.uklid; }, 1500); await cekej(80);`;
+      const k = await beh(s, `var o = {}; openLine(); await cekej(200); ${zpet("!document.getElementById('line-modal').classList.contains('open')")} o.okno = !document.getElementById('line-modal').classList.contains('open') && typeof showAppTab === 'function'; ${klid}
+        document.getElementById('side-panel').classList.add('open'); await cekej(200); ${zpet("!document.querySelector('.side-panel.open')")} o.panel = !document.querySelector('.side-panel.open'); ${klid}
         openLine(); await cekej(150); closeLine(); await cekej(100); ${klid} o.krok = _hist.krok; o.obrazovka = activeAppTab; return o;`);
       ok('(K) zpět telefonu zavře okno i menu na hlavní obrazovce a po zavření nezbude krok navíc', k.okno && k.panel && k.krok === false && k.obrazovka === 'runar', k);
       const n = await beh(s, `var o = {}, ov = document.getElementById('br-ov'); document.getElementById('br-btn').click(); document.getElementById('br-msg').value = 'a long report'; ov.click(); await cekej(300);
-        document.getElementById('br-btn').click(); o.drzi = document.getElementById('br-msg').value; await cekej(200); ${zpet} o.zpet = !ov.classList.contains('on'); ${klid}
+        document.getElementById('br-btn').click(); o.drzi = document.getElementById('br-msg').value; await cekej(200); ${zpet("!ov.classList.contains('on')")} o.zpet = !ov.classList.contains('on'); ${klid}
         document.getElementById('br-btn').click(); document.querySelectorAll('.br-type')[0].click(); var tl = document.getElementById('br-send'); tl.click(); await cekej(500); tl.click(); await cekejNa(function () { return !ov.classList.contains('on'); }, 9000); await cekej(300);
         document.getElementById('br-btn').click(); o.poOdeslani = document.getElementById('br-msg').value; o.lze = !tl.disabled; return o;`);
       ok('(N) hlášení: text přežije zavření, zpět telefonu panel zavře, druhé klepnutí nic nepošle', n.drzi === 'a long report' && n.zpet && hlaseni.length === 1 && n.poOdeslani === '' && n.lze, { n, poslano: hlaseni.length });
