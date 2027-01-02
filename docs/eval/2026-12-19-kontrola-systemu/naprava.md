@@ -1,6 +1,6 @@
 # Jedna náprava, verze 2 (CODE-v4, 2026-12-24)
 
-**Stav:** schváleno ownerem 2026-12-24 (H245, *„Ano, platí“*). Provedené: řádky karet bez ano označené jako návrh. **Krok 1 zapnutý 2026-12-25** (CODE-tune, commit 75416e4, `RUNAR_DECISIONS.md` 2026-12-25 (1); vypínač `hooks/claude/mene-textu.json`): měří se od 26. 12. do 2027-01-01. Věty do CLAUDE.md až po měření. Rozhodnutí: `RUNAR_DECISIONS.md` 2026-12-24 (6).
+**Stav:** schváleno ownerem 2026-12-24 (H245, *„Ano, platí“*). Provedené: řádky karet bez ano označené jako návrh. **Krok 1 zapnutý 2026-12-25** (CODE-tune, commit 75416e4, `RUNAR_DECISIONS.md` 2026-12-25 (1); vypínač `hooks/claude/mene-textu.json`): měří se od 26. 12. do 2027-01-01. **Krok 2 hotový 2027-01-02:** šest vět stojí na začátku CLAUDE.md (owner *„ano“*, T-60; CODE-tune, commit 16c71c1, `RUNAR_DECISIONS.md` 2027-01-02 (5); jestli pomohly, vyhodnotit 2027-01-16). Rozhodnutí: `RUNAR_DECISIONS.md` 2026-12-24 (6).
 **Zadání:** owner 2026-12-24 *„udelej z toho celistvou napravu!“* a k verzi 1 *„podrob to kritice, slava a silna mista! jde to jeste lepe? udelej!“*.
 Verze 1 je v gitu (commit 94cbc20). Měření a dřívější návrhy: [proč to brzdí](../2026-12-24-proc-to-brzdi/README.md) ·
 [pravidla po jednom](pravidla-po-jednom.md) · [kontrola systému](README.md). Čísla níž skládá `mereni_napravy.py` (přepisy od 20. 12.).
@@ -51,7 +51,7 @@ Dřívější pravidla o podobě zpráv (čísla u bodů, celá cesta, žádné 
 **Karty:** řádek bez ownerova „ano“ dostane značku návrh; nic se nemaže; nový říká, který nahrazuje. Kontrola při zápisu: platný řádek jen tehdy, když
 stroj najde moji zprávu s tou větou pod číslem a ownerovu odpověď s „ano“ k tomu číslu.
 
-**Postaveno 2026-12-25** (H247, *„Ano, postav“*): kontrola karet `scripts/verify_kostra_v4.js` + `scripts/utils/ano.py`, záznamy v `docs/eval/2026-11-26-v4-sfery/kostra-v4-ano.json`, pouští ji smoke při odeslání. Ukazuje se anglický text řádku, ne překlad (H248). Šest vět do CLAUDE.md zatím ne (po týdnu měření).
+**Postaveno 2026-12-25** (H247, *„Ano, postav“*): kontrola karet `scripts/verify_kostra_v4.js` + `scripts/utils/ano.py`, záznamy v `docs/eval/2026-11-26-v4-sfery/kostra-v4-ano.json`, pouští ji smoke při odeslání. Ukazuje se anglický text řádku, ne překlad (H248). Šest vět do CLAUDE.md přišlo 2027-01-02.
 
 ### Krok 3 — zpátky k práci a zkouška
 1. Potvrdit jen řádky, které potřebuje **jedno čtení** (asi 10–20, po deseti); s nimi rozpory a věci zapomenuté v labech, které se čtení týkají.
