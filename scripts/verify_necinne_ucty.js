@@ -13,10 +13,12 @@ try { strip = require('node:module').stripTypeScriptTypes; } catch (e) { strip =
 if (typeof strip !== 'function') { console.log('FAIL  tenhle Node neumí stripTypeScriptTypes (potřeba Node ≥ 22.13)'); process.exit(1); }
 const SRC = fs.readFileSync(path.join(ROOT, 'supabase', 'functions', '_shared', 'necinne_ucty.ts'), 'utf8');
 
+const ULOHA = fs.readFileSync(path.join(ROOT, 'supabase', 'functions', 'inactive-accounts', 'index.ts'), 'utf8');
+
 function nacti(src) {
   const ctx = {};
   vm.createContext(ctx);
-  vm.runInContext(strip(src).replace(/^export\s+/gm, '') + '\n;this.M = { rozhodni, denSmazani, email, datum, terminSmazani, rozhodniZadost };', ctx);
+  vm.runInContext(strip(src).replace(/^export\s+/gm, '') + '\n;this.M = { rozhodni, denSmazani, email, datum, terminSmazani, rozhodniZadost, posledniPouziti };', ctx);
   return ctx.M;
 }
 
@@ -62,6 +64,14 @@ function pripady(M) {
   chk('IS jen islandsky + poslední upozornění', /Síðasta áminning/.test(is.text) && /1\. nóvember 2029/.test(is.subject) && !/account/.test(is.text), true);
   chk('neznámý jazyk = oba', /reikningnum/.test(oba.subject) && /account/.test(oba.subject), true);
   chk('odkaz do appky', oba.html.includes('runar-reader.html'), true);
+  // Otevřel appku, která ho drží přihlášeného (2027-01-02): last_sign_in_at stojí, updated_at účtu se posune → účet se nemaže
+  const P = { created_at: '2026-10-01T08:00:00Z', last_sign_in_at: '2026-11-01T10:00:00Z' };
+  chk('použití = poslední přihlášení', M.posledniPouziti(P), '2026-11-01T10:00:00Z');
+  chk('použití = založení, nikdy přihlášen', M.posledniPouziti({ created_at: P.created_at, last_sign_in_at: null }), P.created_at);
+  const otevrel = M.posledniPouziti({ ...P, updated_at: '2029-10-10T08:00:00Z' });
+  chk('použití = otevřená appka bez nového přihlášení', otevrel, '2029-10-10T08:00:00Z');
+  chk('otevřel appku po upozornění → obnovit', M.rozhodni(ucet({ posledni: otevrel }), z2, D('2029-11-02T12:00Z')), 'reset');
+  chk('úloha bere použití, ne jen přihlášení', /posledni: posledniPouziti\(u\)/.test(ULOHA), true);
   // Měkké smazání (2026-11-23): žádost 2026-12-01T10:00Z, lhůta 30 dní.
   const Z = '2026-12-01T10:00:00Z';
   chk('žádost: den 29 čeká', M.rozhodniZadost(Z, '2026-11-30T09:00:00Z', D('2026-12-30T10:00Z')), 'wait');
@@ -77,6 +87,7 @@ let vysl;
 try { vysl = pripady(nacti(SRC)); } catch (e) { console.log('FAIL  opuštěné účty: modul nejde načíst — ' + e.message); process.exit(1); }
 // Samotest: podstrčené vady musí spadnout
 const podvrhy = [
+  ['otevření appky bez nového přihlášení nepozná', SRC.replace('[u.last_sign_in_at, u.updated_at]', '[u.last_sign_in_at]')],
   ['ochrana kreditů vypnutá', SRC.replace('if ((u.kredity || 0) > 0) return "credits";', '')],
   ['lhůta od prvního upozornění vypnutá', SRC.replace('&& t >= prvni + PRVNI_DNI * DEN ', '')],
   ['přihlášení po upozornění nepozná', SRC.replace('if (z && new Date(z.posledni).getTime() !== new Date(u.posledni).getTime()) return "reset";', '')],

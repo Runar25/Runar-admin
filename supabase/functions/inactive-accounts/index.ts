@@ -7,7 +7,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 import { SERVER_KLIC, klicZdroj } from "../_shared/klic.ts";   // serverový klíč Supabase z jednoho místa (2026-11-01, krok 9 plánu)
-import { rozhodni, denSmazani, email, chranen, rozhodniZadost } from "../_shared/necinne_ucty.ts";
+import { rozhodni, denSmazani, email, chranen, rozhodniZadost, posledniPouziti } from "../_shared/necinne_ucty.ts";
 import type { Ucet, Zaznam } from "../_shared/necinne_ucty.ts";
 import { jeAdmin } from "../_shared/admini.ts";
 import { smazUcet } from "../_shared/smaz_ucet.ts";
@@ -53,7 +53,7 @@ serve(async (req) => {
   const vysledek = { ucty: 0, prvni: 0, druhe: 0, smazano: 0, chraneno: 0, obnoveno: 0, zadosti: 0, zruseno: 0, chyb: 0, items: [] as string[], chyby: [] as string[] };
   try {
     // Všechny účty (stránkovaně) + profily + záznamy upozornění.
-    const uzivatele: { id: string; email?: string; last_sign_in_at?: string | null; created_at: string; user_metadata?: { lang?: string } }[] = [];
+    const uzivatele: { id: string; email?: string; last_sign_in_at?: string | null; updated_at?: string | null; created_at: string; user_metadata?: { lang?: string } }[] = [];
     for (let strana = 1; strana < 1000; strana++) {
       const { data, error } = await db.auth.admin.listUsers({ page: strana, perPage: 1000 });
       if (error) throw new Error("listUsers: " + error.message);
@@ -98,7 +98,7 @@ serve(async (req) => {
       if (sZadosti.has(u.id)) continue;   // o smazání požádal sám — rozhodlo se výš
       // deno-lint-ignore no-explicit-any
       const p: any = profil.get(u.id) || {};
-      const ucet: Ucet = { id: u.id, email: u.email ?? null, posledni: u.last_sign_in_at || u.created_at, admin: jeAdmin(u.email),
+      const ucet: Ucet = { id: u.id, email: u.email ?? null, posledni: posledniPouziti(u), admin: jeAdmin(u.email),
         kredity: Number(p.credits_balance) || 0, tier: p.tier ?? null, tester: !!p.is_tester };
       // deno-lint-ignore no-explicit-any
       const zr: any = zaznam.get(u.id);

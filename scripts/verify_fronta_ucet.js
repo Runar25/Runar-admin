@@ -104,6 +104,8 @@ const ok = (c, m) => { console.log((c ? '  ok    ' : '  FAIL  ') + m); if (!c) f
   ok(v.r.text === 'Životní runa.', 'životní runa se dohledá v profilu — ' + v.r.text);
   v = await ztrata({ spadlo: 40000, bezSite: 45000, hotovo: 6000, radek, journal: JED });
   ok(v.r.text === 'Hotové čtení.', 'telefon spal a síť se vrátila později: čtení se dohledá — po ' + v.ceka + ' s');
+  v = await ztrata({ spadlo: 40000, hotovo: 50000, radek, journal: JED });
+  ok(v.r.text === 'Hotové čtení.', 'návrat po půl minutě, server ještě píše: čeká se dál a čtení se dohledá — po ' + v.ceka + ' s');
   v = await ztrata({ spadlo: 100, bezSite: 1e9, journal: JED });
   ok(v.r.error === 'network_error' && v.ceka < 2 && v.dotazu === 1, 'bez signálu od začátku: chyba hned, bez čekání — ' + v.ceka + ' s');
   v = await ztrata({ spadlo: 2000, journal: JED });

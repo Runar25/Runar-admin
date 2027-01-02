@@ -235,3 +235,11 @@
 - **Oprava:** uložení zapíše poznámku do záznamu, který platí teď, a běžící načtení nahradí novým; starší odpověď s runami dne se zahodí, i když patří jinému účtu.
 - **Nosič:** `verify_neztratit.js` (Ě).
 - Affected doc(s): žádný.
+
+## 2027-01-02 (9) — Nepovedené čtení vrátí tah i s runami; volby po přihlášení, iPad a opuštěný účet
+
+- **Rozhodl:** CODE-tune 2027-01-02 podle ownerova pokynu *„pokračuj v hledání dalších děr a oprav je“*.
+- **Čtení:** po chybě se vrátí tah s vybranými runami a další klepnutí to zkusí znovu (do té doby se vybíraly znovu). Předplatitel se o nedostatku dozví před tahem. Po přihlášení kódem se volby odemknou hned. Změna druhu výkladu zruší vybranou runu a táž runa nejde do výkladu dvakrát. Neuložené čtení pro někoho jiného přežije přepnutí jazyka. Ztracená odpověď se hledá 30 s od ztráty, ne od odeslání; opakovaný Ask nese totéž číslo.
+- **Účet a zařízení:** opuštěný je účet, který tři roky nikdo neotevřel; do té doby rozhodovalo jen přihlášení, a kdo zůstal přihlášený, o účet by přišel. iPad, který se hlásí jako Mac, dostane návod k instalaci. Strop 55 s u modelu platí i pro tělo odpovědi.
+- **Nosič:** `verify_cesty_cteni.js` (P až V), `verify_fronta_ucet.js`, `verify_necinne_ucty.js`, `verify_jine_zobrazeni.js` (G).
+- Affected doc(s): RUNAR_PRIVACY.md, kostra/rozhrani-v2.md.

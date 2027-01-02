@@ -20,7 +20,7 @@
 #   python -X utf8 scripts/utils/utoky_github.py --vyber | --pust 1,2,3 | --souhrn     jen na GitHubu (.github/workflows/zkousky-kontrol.yml)
 #   python -X utf8 scripts/utils/utoky_github.py --test            samotest (smoke přes verify_rychle_kontroly.py)
 # Kdyby GitHub nešel: python -X utf8 scripts/protipriklady.py pustí změněné útoky tady jako dřív.
-import datetime, hashlib, importlib.util, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import datetime, hashlib, http.client, importlib.util, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
@@ -48,8 +48,13 @@ def pis(*a): print(*a, flush=True)
 def api(cesta):
     hl = {'User-Agent': 'runar-zkousky', 'Accept': 'application/vnd.github+json'}
     if os.environ.get('GITHUB_TOKEN'): hl['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']   # na GitHubu: jen čtení tohoto repa
-    with urllib.request.urlopen(urllib.request.Request(cesta if cesta.startswith('https') else API + cesta, headers=hl), timeout=30) as r:
-        return json.loads(r.read().decode('utf-8'))
+    for pokus in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(cesta if cesta.startswith('https') else API + cesta, headers=hl), timeout=30) as r:
+                return json.loads(r.read().decode('utf-8'))
+        except http.client.IncompleteRead as e:   # odpověď se cestou utrhla (2027-01-02: --stav skončil výpisem chyby); jako výpadek sítě ji znají volající
+            if pokus == 2: raise urllib.error.URLError('odpověď GitHubu se utrhla') from e
+            time.sleep(2)
 
 
 def behy(stari=170, co=BEH):

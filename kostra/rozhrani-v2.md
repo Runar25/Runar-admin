@@ -19,6 +19,7 @@ Weights: ✅ picked by the owner · 🔧 our technical choice, he has not object
 | Rúnar's screen on a phone turned sideways | Rúnar on the left; name, button, line and quote on the right; everything fits without scrolling | ✅ | D 2026-12-31 (4) |
 | ‹ BACK | in the same row on the left, on every deeper screen, visible while scrolling; the phone's own back does the same and never closes the app; over an open window, the menu or a report it closes that first, on every screen | ✅ | D 2026-12-26 (7), 2026-12-27 (1), (2) |
 | a reading stays | leaving the screen erases neither a started nor a finished reading; a new one begins with START OVER | ✅ | D 2026-12-26 (2), (5) |
+| a reading that did not come | the draw returns with the chosen runes and the reason under the button; the next tap tries again. Whoever has too few readings left is told before the draw, under the chosen spread | 🔧 | D 2027-01-02 (9) |
 | computer | from 1000 px the list is on the left and the text on the right (Journal, Runes Collection) | ✅ | D 2026-12-26 (3) |
 
 ## Type, gold and buttons

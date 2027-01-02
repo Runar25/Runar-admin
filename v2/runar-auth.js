@@ -226,6 +226,7 @@ function updateAuthUI() {
   // jménem (úroveň, e-mail, počet čtení) se plní tady, při KAŽDÉ změně přihlášení. Do té doby jen při uložení jména a překreslení
   // bočního panelu — kdo se přihlásil a nic dalšího neudělal, měl v menu prázdný e-mail.
   if (typeof updateDropdown === 'function') updateDropdown();
+  if (typeof volbyPodleUctu === 'function') volbyPodleUctu();     // zámky voleb ve formuláři čtení (2027-01-02)
   if (typeof _paintReportBtn === 'function') _paintReportBtn();   // ⚑ jen pro přihlášené (2026-10-10, DECISIONS 2026-10-10 (1) bod 2)
   if (typeof _rodPaint === 'function') _rodPaint();               // runa dne jen přihlášeným (2026-11-15, runar-runa-dne.js)
 }
@@ -277,7 +278,8 @@ async function _odhlas() {
 // ── PWA INSTALL ──────────────────────────────────────────
 let _installPrompt = null;
 
-function _isIOS()        { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+// iPad se od iPadOS 13 hlásí jako Mac, pozná se podle dotyku (2027-01-02: do té doby na něm tlačítko INSTALL chybělo, a bez plochy nejsou ani upozornění)
+function _isIOS()        { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 function _isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
 
 window.addEventListener('beforeinstallprompt', e => {

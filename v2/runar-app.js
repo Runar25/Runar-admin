@@ -420,7 +420,7 @@ function setLang(l) {
   // Návštěvník (2026-10-10): po tahu runy čtení nemá — okno „SPEAK AGAIN IN ICELANDIC? … uses one credit“ pro něj nedává smysl
   // (do té doby se mu ukázalo). Jazyk se přepne rovnou; kartu po tahu i hlavičku runy přepíše updateUIText.
   // Kdo na další čtení nemá (2026-12-30): okno by nabídlo něco, co server odmítne. Jazyk se přepne a čtení zůstane v tom, ve kterém vzniklo.
-  if (activeAppTab === 'reading' && outputVisible && readerRune && currentUser && (readerTexts[l] || !lacksCredits(SPREAD_COSTS.single.credits))) {
+  if (activeAppTab === 'reading' && outputVisible && readerRune && currentUser && _rtNyni().short && (readerTexts[l] || !lacksCredits(SPREAD_COSTS.single.credits))) {
     if (readerTexts[l]) {
       _nastavJazyk(l); showCachedReading(l); updateUIText(); updateSidePanel(); buildPills();
       if (typeof _rodPushKresli === 'function') _rodPushKresli(); if (typeof _rodJazyk === 'function') _rodJazyk();   // runa dne v novém jazyce (2026-12-05)
@@ -435,7 +435,8 @@ function setLang(l) {
   if (readerRune && readerTexts[l]) showCachedReading(l);
   // 2026-12-26: čtení zůstává i po odchodu na jinou obrazovku. Přepne-li tam člověk jazyk a čtení v něm není, vrátí se formulář (jako do té
   // doby při každém odchodu) — hlas a Ask by jinak pracovaly s textem v jiném jazyce, než ve kterém appka mluví. Uložené čtení je v deníku.
-  else if (activeAppTab !== 'reading' && Object.keys(readerTexts).length) {
+  // Čtení pro někoho jiného v deníku není (nemá id): zůstane, jak je, i s hlasem a Askem ve svém jazyce (_rtNyni, 2027-01-02).
+  else if (activeAppTab !== 'reading' && Object.keys(readerTexts).length && _rtNyni().id) {
     _resetReadingTab();
     document.getElementById('reader-rune-card').style.display = 'none';
     document.getElementById('reader-setup').style.display = 'block';
@@ -1977,6 +1978,10 @@ function buildGrid() {
     };
     grid.appendChild(btn);
   });
+  // Mřížka se kreslí znovu i uprostřed tahu (přepnutí jazyka): vybraná runa zůstane vybraná a položená ve výkladu nejde vzít podruhé (2027-01-02).
+  if (readerRune) { const b = grid.querySelector('.rb[data-rune="' + readerRune.n + '"]'); if (b) { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); } }
+  if (typeof _syncGridUsed === 'function') _syncGridUsed();
+  _tahStav();
 }
 
 // ─── PILLS ───────────────────────────────────────────────
@@ -1987,20 +1992,28 @@ function buildGrid() {
 // Remap pres INDEX je idempotentni: co uz je v aktualnim jazyce, projde beze zmeny; co v
 // seznamech vubec neni (volny text z gen_batch, 'spread' z DB), se nechava byt — na to ma
 // _domainContext vlastni zachytnou sit. Nalezeno ctenim pri stavbe Ask napovedy, ne testem.
-function _syncPillLang() {
-  if (typeof readerUser === 'undefined' || !readerUser) return;
+function _syncPillLang(u) {   // bez argumentu volby formuláře, jinak kopie voleb hotového čtení (_volbyCteni)
+  u = u || (typeof readerUser === 'undefined' ? null : readerUser);
+  if (!u) return u;
   [['area', typeof AREAS === 'undefined' ? null : AREAS],
    ['seeking', typeof SEEKS === 'undefined' ? null : SEEKS],
    ['intention', typeof INTENTIONS === 'undefined' ? null : INTENTIONS]].forEach(function (p) {
-    var klic = p[0], D = p[1], v = readerUser[klic];
+    var klic = p[0], D = p[1], v = u[klic];
     if (!v || !D) return;
     var i = (D.en || []).indexOf(v);
     if (i === -1) i = (D.is || []).indexOf(v);
     var cil = D[lang] || D.en || [];
-    if (i >= 0 && cil[i]) readerUser[klic] = cil[i];
+    if (i >= 0 && cil[i]) u[klic] = cil[i];
   });
+  return u;
 }
+// Zámky voleb závisí na přihlášení a na tom, jestli je další čtení to volné. Změní-li se to bez načtení stránky (přihlášení kódem z e-mailu, kód
+// z karty), zůstávaly pilulky zamčené jako pro návštěvníka (2027-01-02). Volá updateAuthUI při každé změně účtu.
+var _volbyStav = '';
+function _volbyKlic() { return (currentUser ? 1 : 0) + '|' + _volneCteniDalsi(); }
+function volbyPodleUctu() { if (_volbyStav && _volbyStav !== _volbyKlic()) { buildPills(); _updateAreaSeekLabels(); } }
 function buildPills() {
+  _volbyStav = _volbyKlic();
   _syncPillLang();
   zavojPryc('zavoj-volby');   // stav voleb se mění (přihlášení, karta, jazyk) — starý závoj nepatří k novému
   const _isVisitor = !currentUser;
@@ -2142,6 +2155,7 @@ async function _najdiHotove(journal, mode, od) {
   var id = journal && (ask ? journal.reading_id : journal.id);
   if (!uid || (!id && !zivotni)) return null;
   var hned = Date.now() - od < ZTRACENO_MS.hned;
+  od = Date.now();   // čeká se od chvíle, kdy se odpověď ztratila: po návratu k telefonu za půl minuty se jinak zeptal jednou a vzdal to, ačkoli server ještě psal (2027-01-02)
   for (;;) {
     var r;
     try {
@@ -2228,9 +2242,11 @@ function shouldUseCredit(cena) {
   return userFreeBalance <= 0;
 }
 // Má Rune Seeker na čtení za `cena` jednotek? (2026-10-09 — aby se nedostatek kreditů ukázal PŘED tahem run, ne jako 402 po něm.)
+// Předplatiteli stačí zbytek měsíce (2027-01-02); do té doby se to dozvěděl až po vytažení všech run.
 function lacksCredits(cena) {
-  if (!currentUser || userTier !== 'rune_seeker') return false;
+  if (!currentUser) return false;
   var c = cena || 1;
+  if (userTier !== 'rune_seeker') { var zbyva = _zbyvaCteni(); return zbyva !== null && zbyva < c; }
   return shouldUseCredit(c) ? userCredits < c : false;
 }
 
@@ -2751,6 +2767,8 @@ window.addEventListener('DOMContentLoaded', async () => {
     // Jiný účet v téže stránce (přihlášení v druhém okně, 2026-12-29): životní runa, datum i strom předchozího by zůstaly novému a životní
     // runa se zapisuje navždy. Stránka začne znovu, jako po odhlášení.
     if (prevUser && currentUser && prevUser.id !== currentUser.id) { _zapomenUcet(); nactiZnovu(); return; }
+    // Návštěvník se přihlásil u karty po tahu: karta zmizí a vrátí se formulář, teď s odemčenými volbami (2027-01-02).
+    if (!prevUser && currentUser && document.getElementById('apane-reading').classList.contains('host-drawn')) { _visitorJoin(false); zpetNaFormular(); }
 
     updateAuthUI();
     if (typeof _authKodPoStartu === 'function') _authKodPoStartu(currentUser, event);   // čekající kód z e-mailu (2026-12-17)

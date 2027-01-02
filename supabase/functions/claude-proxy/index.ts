@@ -176,16 +176,17 @@ async function callClaudeWithRetry(
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
-      clearTimeout(timer);
-
-      if (res.ok) {
+      if (res.ok) {   // strop platí i pro tělo odpovědi (2027-01-02): spojení zaseknuté za hlavičkou drželo čtení i jeho zámek bez konce
+        const data = await res.json();
+        clearTimeout(timer);
         tries.push(m);
-        return { ok: true, data: await res.json() };
+        return { ok: true, data };
       }
 
       // Read the body defensively — it may be JSON (Anthropic error) or an HTML
       // gateway page. Never assume .json() succeeds on a non-2xx.
       const raw = await res.text().catch(() => "");
+      clearTimeout(timer);
       lastStatus = res.status;
       lastError = `status ${res.status}: ${raw.slice(0, 300)}`;
       tries.push(m + ":" + res.status);

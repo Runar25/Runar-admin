@@ -17,7 +17,7 @@ const DEN = 24 * 3600 * 1000;
 export type Ucet = {
   id: string;
   email: string | null;
-  posledni: string;            // coalesce(last_sign_in_at, created_at) — ISO
+  posledni: string;            // posledniPouziti() — ISO
   admin: boolean;
   kredity: number;             // user_profiles.credits_balance
   tier: string | null;
@@ -25,6 +25,13 @@ export type Ucet = {
 };
 export type Zaznam = { posledni: string; prvni: string | null; druhe: string | null } | null;   // public.inactive_notices
 export type Akce = "none" | "first" | "second" | "delete" | "protected" | "reset";
+
+// Kdy byl účet naposled použitý. Appka drží přihlášení sama a last_sign_in_at se při tom nemění; updated_at účtu ano, při každém obnovení
+// přihlášení (změřeno na produkci 2027-01-02: sedí na vteřinu s auth.sessions.refreshed_at). Do 2027-01-02 by člověk, který po varovném
+// e-mailu appku otevřel a byl v ní dál přihlášený, o účet za měsíc přišel: otevření ani čtení deníku se nepočítalo, jen nové čtení nebo runa dne.
+export function posledniPouziti(u: { last_sign_in_at?: string | null; updated_at?: string | null; created_at: string }): string {
+  return [u.last_sign_in_at, u.updated_at].reduce<string>((m, k) => k && new Date(k).getTime() > new Date(m).getTime() ? k : m, u.created_at);
+}
 
 export function terminSmazani(posledni: string): Date {
   const d = new Date(posledni);

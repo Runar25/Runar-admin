@@ -9,6 +9,10 @@
 // (J) volby jsou tlačítka se stavem · (K) přepínač upozornění po selhání ukáže vypnuto · (L) hlášení řekne „Sent“, až když je v databázi ·
 // (M) hlas vyžádaný před přepnutím jazyka nehraje přes jiný text a po návratu jde pustit · (N) včerejší runa dne po půlnoci zmizí i při ťuknutí na záložku ·
 // (O) runa dne: hlas starého textu nehraje přes nový ani po odchodu ze záložky.
+// (P) po přihlášení bez načtení stránky jsou volby formuláře odemčené a karta návštěvníka pryč · (Q) čtení pro někoho jiného se neukládá, přepnutí
+// jazyka na jiné obrazovce ho nesmaže · (R) nepovedené čtení vrátí tah i s runami, druhý pokus je nepotřebuje vybírat znovu · (S) pomalý profil
+// po chybě nedrží zámek · (T) změna druhu výkladu nenechá vybranou runu ani živé tlačítko bez účinku · (U) předplatiteli, kterému měsíc nestačí,
+// se to řekne před tahem · (V) text nečeká na zůstatek, volby změněné během čekání se do hotového čtení nedostanou, opakovaný Ask má stejné číslo.
 // Netvrdí nic o tom, co odpoví server, ani o vzhledu.
 //   node scripts/verify_cesty_cteni.js
 'use strict';
@@ -64,6 +68,59 @@ const VIDET = `window.vid = function (i) { var e = document.getElementById(i); r
       ok('(M) hlas vyžádaný před přepnutím jazyka nehraje přes druhý text a po návratu k prvnímu jde pustit', m.jazyk === 'en' && m.id === 'id-en' && !m.prehravac && !m.src && m.text === 'Reading is.' && m.lze && !m.podruhe && m.znovu, m);
       const f = await s.beh(`var z = 0, p = svickaZtisVse; svickaZtisVse = function () { z++; p(); }; resetReader(); return { z: z, setup: vid('reader-setup') };`);
       ok('(F) START OVER zastaví hlas', f.z > 0 && f.setup, f);
+    }),
+    pust('(P)', async () => {
+      const s = await nova(SEEKER);
+      const a = await s.beh(`var u = currentUser; currentUser = null; updateAuthUI(); buildPills(); showAppTab('reading'); startReading(); document.querySelectorAll('#reader-grid .rb')[0].click(); await readRune();
+        var karta = vid('trial-end'); var ses = (await sb.auth.getSession()).data.session; sb.auth._notifyAllSubscribers('SIGNED_IN', ses || { user: u, access_token: 'x' }, false); for (var i = 0; i < 60 && !vid('reader-setup'); i++) await new Promise(function (r) { setTimeout(r, 50); });
+        var p = document.querySelector('#area-pills .pill:not(.pill-locked)'); if (p) p.click();
+        return { karta: karta, po: vid('trial-end'), setup: vid('reader-setup'), zamek: document.getElementById('area-pills').classList.contains('pills-locked'), volba: readerUser.area || '', n: window.__n };`);
+      ok('(P) po přihlášení kódem jsou volby odemčené a místo karty návštěvníka je formulář', a.karta && !a.po && a.setup && !a.zamek && a.volba && a.n === 0, a);
+    }),
+    pust('(Q) (V)', async () => {
+      const s = await nova({ question_consent_at: '2026-01-01T00:00:00Z' });
+      const q = await s.beh(`var puv = callProxy; callProxy = async function () { var r = await puv.apply(null, arguments); r.reading_id = undefined; return r; }; isTester = false; showAppTab('reading'); switchReadingMode('someone');
+        startReading(); document.querySelectorAll('#reader-grid .rb')[0].click(); await readRune(); showAppTab('collection'); setLang('is'); showAppTab('reading');
+        var v = { text: txt('out-short'), vid: vid('out-short'), lang: lang }; callProxy = puv; setLang('en'); resetReader(); switchReadingMode('mine'); return v;`);
+      ok('(Q) neuložené čtení pro někoho jiného přežije přepnutí jazyka na jiné obrazovce', q.lang === 'is' && q.vid && q.text === 'Reading en.', q);
+      const v = await s.beh(`var puv = callProxy, pust, ids = []; syncFreeBalance = function () { return new Promise(function () {}); };
+        callProxy = function () { var a = arguments; return new Promise(function (r) { pust = function () { puv.apply(null, a).then(r); }; }); };
+        showAppTab('reading'); var pil = function (i) { document.querySelectorAll('#area-pills .pill')[i].click(); }; pil(0); startReading(); document.querySelectorAll('#reader-grid .rb')[0].click(); var h = readRune();
+        for (var i = 0; i < 60 && !pust; i++) await new Promise(function (r) { setTimeout(r, 50); }); zpetNaFormular(); pil(1); pust();
+        var hotovo = await Promise.race([h.then(function () { return true; }), new Promise(function (r) { setTimeout(function () { r(false); }, 12000); })]);
+        var oblast = _askCast().area, rady = _askHints().join(' '); _needsQuestionConsent = function () { return false; };
+        callProxy = async function (x, p, m, a, b, j) { ids.push(j && j.ask_entry_id); return { error: 'network_error' }; };
+        for (var k = 0; k < 2; k++) { document.getElementById('ask-input').value = 'What now?'; await askRunar(); } document.getElementById('ask-input').value = 'And then?'; await askRunar();
+        return { hotovo: hotovo, text: txt('out-short'), oblast: oblast === AREAS.en[0], rady: rady.indexOf(AREAS.en[1]) < 0 && rady.indexOf(AREAS.en[0]) >= 0, stejne: !!ids[0] && ids[0] === ids[1], jine: ids[2] !== ids[0] };`);
+      ok('(V) text nečeká na zůstatek, volby hotového čtení jsou ty, se kterými vzniklo, a opakovaný Ask má stejné číslo', v.hotovo && v.text === 'Reading en.' && v.oblast && v.rady && v.stejne && v.jine, v);
+    }),
+    pust('(R) (S)', async () => {
+      const s = await nova({});
+      const r = await s.beh(`showAppTab('reading'); startReading(); _setSpreadMode('norns'); var k = document.querySelectorAll('#reader-grid .rb'); for (var x = 0; x < 3; x++) { k[x].click(); await readRune(); }
+        window.__chyba = 'unavailable'; await readRune(); var a = { tah: vid('reader-grid'), chyba: vid('st-reader') && txt('st-reader'), run: _spreadCount(_spread3Runes), lze: !document.getElementById('btn-speak').disabled };
+        window.__chyba = null; await readRune(); a.text = txt('s3-out'); a.chybaPo = txt('st-reader'); return a;`);
+      ok('(R) nepovedený výklad vrátí tah se všemi runami a druhé klepnutí ho dočte', r.tah && r.chyba && r.run === 3 && r.lze && /Reading en/.test(r.text) && !r.chybaPo, r);
+      const j = await s.beh(`resetReader(); startReading(); document.querySelectorAll('#reader-grid .rb')[2].click(); window.__chyba = 'unavailable'; await readRune(); var zl = document.querySelectorAll('#reader-grid .rb.on').length, runa = readerRune && readerRune.n;
+        setLang('is'); var a = { zl: zl, runa: runa, okno: document.getElementById('lang-switch-modal').classList.contains('open'), lang: lang, poJazyku: (document.querySelector('#reader-grid .rb.on') || { dataset: {} }).dataset.rune };
+        if (a.okno) cancelLangSwitch(); setLang('en'); resetReader(); a.zbyla = txt('st-reader'); return a;`);
+      ok('(R) nepovedená jedna runa: runa zůstane vybraná, jazyk se přepne bez okna a START OVER smaže chybu', j.zl === 1 && j.runa && !j.okno && j.lang === 'is' && j.poJazyku === j.runa && !j.zbyla, j);
+      const z = await s.beh(`window.fetchUserProfile = function () { return new Promise(function () {}); }; fetchUserProfile = window.fetchUserProfile; window.__chyba = 'unavailable'; startReading(); document.querySelectorAll('#reader-grid .rb')[0].click();
+        var h = readRune(); await Promise.race([h, new Promise(function (r) { setTimeout(r, 6000); })]); var bezi = !!_cteniBezi; resetReader(); startReading(); return { bezi: bezi, mrizka: vid('reader-grid') };`);
+      ok('(S) po chybě nedrží čtení pomalý profil: BEGIN ukáže mřížku', !z.bezi && z.mrizka, z);
+    }),
+    pust('(T) (U)', async () => {
+      const s = await nova({});
+      const a = await s.beh(`showAppTab('reading'); startReading(); var b = document.getElementById('btn-speak'), g = function (i) { document.querySelectorAll('#reader-grid .rb')[i].click(); }, st = function () {
+          return { on: document.querySelectorAll('#reader-grid .rb.on').length, off: b.disabled, napis: txt('btn-speak') === t(_speakBtnKey()), info: txt('reader-rune-info') }; }, o = [];
+        g(0); _setSpreadMode('single'); o.push(st()); _setSpreadMode('norns'); g(1); _setSpreadMode('single'); o.push(st()); g(2); o.push(st()); _setSpreadMode('norns'); o.push(st());
+        g(3); await readRune(); setLang('is'); var vol = document.querySelectorAll('#reader-grid .rb')[3].disabled; setLang('en'); return { o: o, vol: vol };`);
+      const cist = (x) => x.on === 0 && x.off && x.napis && !x.info;
+      ok('(T) změna druhu výkladu zruší vybranou runu a tlačítko říká, co udělá', cist(a.o[0]) && cist(a.o[1]) && a.o[2].on === 1 && !a.o[2].off && a.o[2].napis && cist(a.o[3]), a);
+      ok('(T) položená runa nejde po přepnutí jazyka vybrat podruhé', a.vol, a);
+      const u = await s.beh(`isAdmin = function () { return false; }; userTier = 'standard'; userMonthKey = denServeru().slice(0, 7); userMonthUnits = TIERS.standard.monthly_readings - 1; _setSpreadMode('norns');
+        var r = { norny: txt('spread-cost').indexOf(t('err_monthly_limit')) >= 0 }; _setSpreadMode('single'); r.jedna = txt('spread-cost').indexOf(t('err_monthly_limit')) < 0;
+        userMonthUnits++; zpetNaFormular(); startReading(); r.konec = txt('st-setup') === t('err_monthly_limit'); userMonthKey = '2020-01'; startReading(); r.novy = vid('reader-grid'); return r;`);
+      ok('(U) předplatiteli, kterému měsíc nestačí, se to řekne před tahem', u.norny && u.jedna && u.konec && u.novy, u);
     }),
     pust('(E) (J)', async () => {
       const s = await nova(SEEKER);

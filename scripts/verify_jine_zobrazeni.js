@@ -6,6 +6,7 @@
 // (B) vysoký kontrast: tlačítko nabídky, šipka u jména a čáry u noty jsou vidět · (C) tisk: čtení černě, bez lišt a tlačítek ·
 // (D) překladač v prohlížeči, který každý text obalí vlastním prvkem: čtení (celé věty, ne po slovech), význam runy, deník i přepnutí jazyka fungují.
 // (F) nikde v appce nestojí znak, který iPhone kreslí jako barevný obrázek (✉ a ⬇ v nabídce, 2027-01-02) · 
+// (G) iPad, který se hlásí jako Mac: instalace na plochu v nabídce je a návod je pro Safari (2027-01-02) ·
 // (E) HOW IT WORKS u názvu obrazovky (2027-01-01): na 320–1280 px, EN i IS, při písmu 100–200 % i s připnutou nabídkou nesedí na názvu ani na nabídce;
 // kde se slova nevejdou, stojí „?“; plocha pro prst aspoň 44 px · Neumí: skutečný telefon a skutečný překladač; písmo zvětšuje vlastností, kterou používá Chrome na Androidu.
 //   node scripts/verify_jine_zobrazeni.js
@@ -82,6 +83,12 @@ const OKNA = {
         if (!Array.isArray(r) || r.length) vady.push([j, m, r]);
       }
       ok('(F) žádný znak, který iPhone kreslí jako barevný obrázek', !vady.length, vady.slice(0, 5));
+    }),
+    pust('(G)', async () => {
+      const s = await nova('en');
+      const g = await s.beh(`var b = document.getElementById('sp-install-btn'), o = {}, jako = function (p, d) { Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/18.0 Safari/605.1.15', configurable: true }); Object.defineProperty(navigator, 'platform', { value: p, configurable: true }); Object.defineProperty(navigator, 'maxTouchPoints', { value: d, configurable: true }); _installPrompt = null; _updateInstallBtn(); return b.style.display !== 'none'; };
+        o.mac = jako('MacIntel', 0); o.ipad = jako('MacIntel', 5); await installPWA(); o.navod = document.getElementById('install-modal-body').textContent; closeInstallModal(); return o;`);
+      ok('(G) iPad: tlačítko INSTALL v nabídce a návod pro Safari; na Macu bez nabídky prohlížeče nic', g.ipad === true && g.mac === false && /Safari/.test(g.navod), g);
     }),
     pust('(E)', async () => {
       const s = await nova('en'), vady = [], slova = {};

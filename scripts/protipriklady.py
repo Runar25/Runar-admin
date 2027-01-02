@@ -352,7 +352,7 @@ PRIPADY = [
  ('chyti', 'verify_prompt_levers.js', 'v2/runar-character.js', 'regex', r"    _kus\('ADDRESS', 'address \(gender\)', 'whole', _addressContext\(lang\)\),(\r?\n    // _describeRule)", r'\g<1>'),   # 2026-10-22: řádek obalený _kus
  ('chyti', 'verify_readings_db.js', 'v2/runar-readings-admin.js', 'replace', "var rows = (typeof RUNE_IMAGES !== 'undefined') ? RUNE_IMAGES : [];", 'var rows = [];'),
  # kolo 3 / 4j (2026-10-11). Kontroly bez útoku jmenovitě s důvodem → BEZ_UTOKU (od 2026-10-15; do té doby výčet stál tady).
- ('chyti', 'verify_pill_lang.js', 'v2/runar-app.js', 'replace', 'function _syncPillLang() {', 'function _syncPillLang() { return;'),
+ ('chyti', 'verify_pill_lang.js', 'v2/runar-app.js', 'replace', 'function _syncPillLang(u) {', 'function _syncPillLang(u) { return u;'),
  ('chyti', 'verify_prompt_rules_registry.js', 'v2/runar-character.js', 'replace', 'Never name the life rune.', 'Never mention the life rune.'),
  # 2026-10-12 (CODE-tune): úplnost ㉜ — builder bez registru i bez výjimky musí kontrolu shodit; i se jménem s číslicí (regex
  # `build[A-Za-z]+\(` ho neviděl). Jméno složené z kousků, ať ho nenajde kontrola, která hledá jména funkcí i ve scripts/.
@@ -842,6 +842,17 @@ PRIPADY = [
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', "  _hlasMisto(_hlasSmi);", "  svickaZaznelo('cap');"),   # po návratu k jazyku hlas nejde pustit
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', "  if (_rt.hlas) {", "  if (false) {"),   # hlas, který dorazil po přepnutí jazyka, se po návratu žádá znovu
  ('chyti', 'verify_cesty_cteni.js', 'v2/runar-runa-dne.js', 'replace', "if (!a || _rodText.text !== text) return;", "if (!a) return;"),   # hlas runy dne přes text v druhém jazyce
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-auth.js', 'replace', "  if (typeof volbyPodleUctu === 'function') volbyPodleUctu();", '  '),   # po přihlášení zůstanou volby zamčené
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', '{ _visitorJoin(false); zpetNaFormular(); }', '{ }'),   # karta návštěvníka zůstane po přihlášení
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', 'Object.keys(readerTexts).length && _rtNyni().id) {', 'Object.keys(readerTexts).length) {'),   # přepnutí jazyka smaže zaplacené čtení pro někoho jiného
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', '    if (!chyba || _cteniStranou) return;', '    return;'),   # po chybě jsou vytažené runy pryč
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', 'currentUser && _rtNyni().short && (readerTexts[l]', 'currentUser && (readerTexts[l]'),   # okno mluvit znovu po čtení, které nevzniklo
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', "  document.querySelectorAll('#reader-grid .rb.on').forEach(function (b) { b.classList.remove('on');", "  [].forEach(function (b) { b.classList.remove('on');"),   # runa vybraná pro jiný druh výkladu zůstane zlatá
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', "  if (typeof _syncGridUsed === 'function') _syncGridUsed();", '  '),   # táž runa dvakrát ve výkladu po přepnutí jazyka
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'replace', 'return zbyva !== null && zbyva < c; }', 'return false; }'),   # předplatitel se o vyčerpaném měsíci dozví až po tahu
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', '_volbyKopie(_rtNyni().volby || readerUser || {})', '_volbyKopie(readerUser || {})'),   # Ask mluví o oblasti vybrané až po čtení
+ ('chyti', 'verify_cesty_cteni.js', 'v2/runar-reading.js', 'replace', '(_rtQ.pokus && _rtQ.pokus.q === q) ? _rtQ.pokus.id : _uuid()', '_uuid()'),   # opakovaný Ask má nové číslo
+ ('chyti', 'verify_fronta_ucet.js', 'v2/runar-app.js', 'replace', '  od = Date.now();   // čeká se', '  // čeká se'),   # návrat po půl minutě: jeden dotaz a konec
  ('nesmi', 'verify_cesty_cteni.js', 'v2/runar-app.js', 'append', '', '\n// komentář navíc — správný kód\n'),
  ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'pol.find((p) => p?.request_id === req)', 'pol[0]'),
  ('chyti', 'verify_el_historie.js', 'supabase/functions/_shared/el_history.ts', 'replace', 'if (!r.ok) {', 'if (false) {'),
@@ -972,6 +983,7 @@ PRIPADY = [
  ('chyti', 'verify_neztratit.js', 'v2/runar-journal.js', 'replace', 'if (puv && !_jStav.ote) window.scrollBy(', 'if (false) window.scrollBy('),   # velký deník: po poznámce se člověk vrátí jinam
  ('chyti', 'verify_neztratit.js', 'v2/runar-reader.css', 'replace', '{content-visibility:auto;', '{'),   # velký deník: rozměřuje se celý
  ('chyti', 'verify_neztratit.js', 'v2/runar-svicka.js', 'replace', "[a, 'error', naChybu], ", ''),   # Safari a Firefox: nota svítí, i když nahrávka nedorazila
+ ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-auth.js', 'replace', "navigator.maxTouchPoints > 1); }", "navigator.maxTouchPoints > 99); }"),   # iPad bez instalace na plochu
  ('chyti', 'verify_jine_zobrazeni.js', 'v2/runar-app.js', 'replace', '(_SP_KRESBA[m[1]] || escapeHtml(m[1]))', 'escapeHtml(m[1])'),   # iPhone kreslí obálku v nabídce barevně
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', '.appka{overflow-wrap:break-word;}', ''),   # vložený odkaz roztáhne stránku do strany
  ('chyti', 'verify_vstupy.js', 'v2/runar-utils.js', 'replace', ".replace(/&/g, '&amp;').replace(/</g, '&lt;')", ".replace(/&/g, '&amp;')"),   # text se vykoná jako kód
