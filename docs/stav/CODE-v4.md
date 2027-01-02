@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-02 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-220
+**Poslední číslo otázky:** V-221
 
 ## Cíl
 - **Schválené texty pro 25 run, napřed EN, IS až na konec (H392).** Kenaz je vzor. „Dokončit Kenaz“ znovu nenavrhovat (H376).
@@ -22,6 +22,7 @@
 
 ## Otázky ownerovi
 - **V-220** psát k runě v listu 1 i větu pod každou sférou? (H309, H313; appka ji potřebuje, v listech není)
+- **V-221** platí zastávka po Jeře? Kenaz a tři runy za vypínačem v appce · slepá zkouška všech čtyř zamíchaně (runa, stejná stavba, hlas) · Hagalaz islandsky na zkoušku · životní runa Hagalazu jako list 4 · pořadí a dávky zbylých 20 run (Isa, Tiwaz první), Blank zvlášť · kdy druhá čtení (jedno na sféru = 72 celkem)
 - Zavřené do hotových tří run, **neptat se** (rozhodne se na textech; číslo drží mapa vrstev): **V-49** · **V-171** · **V-176** · **V-177** · **V-178** · **V-179** · **V-180** · **V-182** · **V-183** · **V-188** · **V-191** · **V-192** · **V-193** · **V-194** · **V-195** · **V-196** · **V-197** · **V-198** · **V-201** · **V-202** · **V-203**.
 - Odložené do přenosu do appky: **V-187** zdarma pro registrované? · **V-189** nadpis FOR TODAY? · **V-199** návštěvník a ✦?
 - **V-200** méně přidávaného textu natrvalo? (týden změřen 2027-01-01, výsledek předložit)
