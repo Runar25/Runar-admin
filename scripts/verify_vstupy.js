@@ -6,7 +6,7 @@
 // (A) každé čtení z úložiště telefonu vrátí poškozenou hodnotu (kromě přihlášení): appka nastartuje, všechny záložky, jazyk, menu i tah se otevřou
 //     bez výjimky a na obrazovce není „undefined“ ani „NaN“ · (B) totéž s prázdným a s neznámým profilem a s deníkem, kde řádkům chybí hodnoty ·
 // (C) kód opsaný bez pomlček, s mezerami, malými písmeny i s jinou pomlčkou odejde ve správném tvaru, i Enterem a jen jednou; rozepsaný další kód
-//     po úspěchu nezmizí · (D) žádné pole, kam člověk píše, nemá písmo pod 16 px a kód se vejde celý i na 320 px.
+//     po úspěchu nezmizí, ani když se píše, než první projde · (D) žádné pole, kam člověk píše, nemá písmo pod 16 px a kód se vejde celý i na 320 px.
 // (E) odkaz otevřený uvnitř Instagramu, Facebooku a podobných appek: přihlášení nabídne jen kód na e-mail, Google tam končí chybou 403
 //     (2027-01-01); v běžném prohlížeči a v appce z plochy je obojí.
 // Neumí: skutečný iPhone (přiblížení se pozná jen podle velikosti písma, které ho spouští).
@@ -24,6 +24,7 @@ const PODVRH = (h) => `(function () { var psane = {}, g = Storage.prototype.getI
 const PROJDI = `(async () => { var spi = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, v = { pady: [] }, zkus = function (n, f) { try { f(); } catch (e) { v.pady.push(n + ': ' + e.message); } };
   v.start = typeof startHotov !== 'undefined' && !!startHotov && !document.querySelector('.uvod');
   for (var z of ['reading', 'liferune', 'collection', 'journal']) { zkus(z, function () { showAppTab(z); }); await spi(150); if (!document.getElementById('apane-' + z).getClientRects().length) v.pady.push(z + ' není vidět'); }
+  for (var i = 0; i < 80 && !_jNacteno && !_jChyba; i++) await spi(100);   // deník přijde až z databáze
   for (var b of [].slice.call(document.querySelectorAll('#journal-list .j-row'))) { zkus('záznam', function () { otevriZaznam(b.getAttribute('data-k')); }); await spi(50); }
   v.radku = document.querySelectorAll('#journal-list .j-row').length;
   // Účet se musí opravdu načíst a jazyk být známý: chybu při načítání profilu appka spolkne, sama o sobě by nebyla vidět.
@@ -71,8 +72,9 @@ const PROJDI = `(async () => { var spi = function (ms) { return new Promise(func
       for (const k of ['runar7k3mp9qx', ' RUNAR 7K3M P9QX ', 'runar–7k3m—p9qx', 'RUNAR-7K3M-P9QX', 'NECO-JINEHO'])
         await beh(s, `document.getElementById('redeem-input').value = ${JSON.stringify(k)}; await redeemCode();`);
       const tvary = kody.splice(0);
-      const e = await beh(s, `var i = document.getElementById('redeem-input'), en = function () { i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }; i.value = 'RUNAR-7K3M-P9QX'; en(); en();
-        await new Promise(function (r) { setTimeout(r, 600); }); i.value = 'RUNAR-2'; await new Promise(function (r) { setTimeout(r, 4200); }); return { videt: i.getClientRects().length > 0, text: i.value };`);
+      const e = await beh(s, `var i = document.getElementById('redeem-input'), en = function () { i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); }; i.value = 'RUNAR-7K3M-P9QX';
+        var f = window.fetch, st = document.getElementById('st-redeem'); window.fetch = function (u) { var a = arguments; return /redeem-code/.test(String(u)) ? new Promise(function (r) { setTimeout(r, 400); }).then(function () { return f.apply(window, a); }) : f.apply(window, a); };   // pomalá síť: další kód se píše dřív, než první projde
+        en(); en(); i.value = 'RUNAR-2'; for (var n = 0; n < 200 && !/\\bok\\b/.test(st.className); n++) await new Promise(function (r) { setTimeout(r, 50); }); await new Promise(function (r) { setTimeout(r, 4200); }); return { videt: i.getClientRects().length > 0, text: i.value };`);
       ok('(C) kód opsaný z karty odejde ve správném tvaru, Enterem jednou, a rozepsaný další kód nezmizí', tvary.slice(0, 4).every((k) => k === 'RUNAR-7K3M-P9QX') && tvary[4] === 'NECO-JINEHO' && kody.length === 1 && e.videt && e.text === 'RUNAR-2', { tvary, enter: kody, e });
       await s.c('Emulation.setDeviceMetricsOverride', { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
       const d = await beh(s, `var i = document.getElementById('redeem-input'); i.value = 'HAGALAZ-MMMM-WWWW'; await new Promise(function (r) { setTimeout(r, 200); });

@@ -14,10 +14,13 @@
 //   node scripts/verify_cekani.js
 'use strict';
 const { spust } = require('./utils/appka_situace.js');
-// Odpověď proxy se drží, dokud ji zkouška nepustí: pust_({…}).
-const ZAKLAD = `callProxy = function () { return new Promise(function (ok) { window.pust_ = function (o) { ok(Object.assign({ text: 'The gate stands open.', reading_id: 'x' }, o || {})); }; }); };
+// Odpověď proxy se drží, dokud ji zkouška nepustí: pust_({…}). Volání přijde až po dotazech do databáze, proto se na něj čeká: volano(ms) = počkej na
+// volání a pak ještě ms, ať se ustálí obraz (2027-01-02: pevných 250 ms nestačilo na GitHubu, „pust_ is not defined“, appka byla v pořádku).
+const ZAKLAD = `callProxy = function () { return new Promise(function (ok) { window.pust_ = function (o) { window.pust_ = null; ok(Object.assign({ text: 'The gate stands open.', reading_id: 'x' }, o || {})); }; }); };
   loadJournal = function () {}; syncFreeBalance = async function () {}; window.fetchUserProfile = async function () {}; loadLifeRuneFromDB = async function () {};
-  window.cekej = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  window.cekej = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }; window.pust_ = null;
+  window.az_ = async function (f) { for (var i = 0; i < 400 && !f(); i++) await cekej(25); };
+  window.volano = async function (ms) { await az_(function () { return window.pust_; }); await cekej(ms); };
   window.svetla = function (k) { return [].filter.call(document.querySelectorAll(k + ' .obeh'), function (e) { return e.getClientRects().length > 0; }).length; };
   window.videt = function (k) { return [].filter.call(document.querySelectorAll(k), function (e) { return e.getClientRects().length > 0; }); };
   window.kde = function (k) { return JSON.stringify(videt(k).map(function (e) { var r = e.getBoundingClientRect(); return [r.left, r.top + scrollY, r.width].map(Math.round); })); };
@@ -44,25 +47,25 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
         var o = k.querySelector('.obeh').getBoundingClientRect(), c = k.querySelector('.rb-svg').getBoundingClientRect(), rozdil = Math.max(Math.abs(o.left - c.left), Math.abs(o.top - c.top), Math.abs(o.width - c.width));
         pohyb(/^obeh/).forEach(function (x) { x.finish(); }); await cekej(80); return { n: n, rozdil: rozdil, pak: document.querySelectorAll('.rb .obeh').length };`);
       ok('(D) vybraný kámen v mřížce světlo jednou oběhne a leží přesně na něm', d.n === 1 && d.rozdil < 1 && d.pak === 0, d);
-      const b = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); readRune(); await cekej(250);
+      const b = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); var cte = readRune(); await volano(250);
         var o = { svetel: svetla('#layer1-lbl'), bezi: pohyb(/^obeh/).length, hvezd: hvezdy('#reader-output'), napis: document.getElementById('reading-loading-txt').textContent === t('reading_loading'),
           pod: document.getElementById('reading-loading').getBoundingClientRect().top >= document.querySelector('#layer1-lbl .tema-jmeno').getBoundingClientRect().bottom, a: kde('#layer1-lbl .tema-kamen') };
         _hdr && updateUIText(); await cekej(50); o.poJazyku = svetla('#layer1-lbl');
-        pust_(); await cekej(1300); o.b = kde('#layer1-lbl .tema-kamen'); o.pak = svetla('body'); o.ceka = document.getElementById('reading-loading').getClientRects().length; o.text = document.getElementById('out-short').textContent; return o;`);
+        pust_(); await cte; await cekej(800); o.b = kde('#layer1-lbl .tema-kamen'); o.pak = svetla('body'); o.ceka = document.getElementById('reading-loading').getClientRects().length; o.text = document.getElementById('out-short').textContent; return o;`);
       ok('(B) jedna runa: kámen se světlem stojí nad čekáním a s textem se nehne', b.svetel === 1 && b.bezi === 1 && !b.hvezd && b.napis && b.pod && b.a === b.b && b.a !== '[]' && !b.pak && !b.ceka && /gate/.test(b.text), b);
       ok('(G) překreslení hlavičky při čekání světlo nezhasne', b.poJazyku === 1, b.poJazyku);
-      const e = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); readRune(); await cekej(200); pust_({ error: 'overloaded', text: '' }); await cekej(200);
+      const e = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); var cte = readRune(); await volano(0); pust_({ error: 'overloaded', text: '' }); await cte; await cekej(200);
         return { kamenu: document.querySelectorAll('#layer1-lbl .tema-kamen').length, ceka: document.getElementById('reading-loading').getClientRects().length, hlaska: document.getElementById('st-reader').textContent };`);
       ok('(B) text nepřišel: kámen zmizí s čekáním a důvod je vidět', e.kamenu === 0 && !e.ceka && !!e.hlaska, e);
     }),
     pust('(C)', async () => {
       const s = await nova();
       for (const [m, n] of [['norns', 3], ['kriz', 5], ['horseshoe', 7], ['yggdrasil', 9]]) {
-        const c = await s.beh(TAH + `_setSpreadMode('${m}'); var k = document.querySelectorAll('#reader-grid .rb'); for (var x = 0; x < ${n}; x++) { k[x].click(); await readRune(); } readRune(); await cekej(200);
+        const c = await s.beh(TAH + `_setSpreadMode('${m}'); var k = document.querySelectorAll('#reader-grid .rb'); for (var x = 0; x < ${n}; x++) { k[x].click(); await readRune(); } var cte = readRune(); await volano(200);
           var o = { rada: [], naraz: 0, a: kde('.vt .rlbl-stone'), hvezd: hvezdy('#reader-output') };
           for (var i = 0; i <= ${n}; i++) { o.rada.push(videt('.vt .rlbl-glyph').findIndex(function (g) { return !!g.querySelector('.obeh'); })); o.naraz = Math.max(o.naraz, svetla('.vt'));
             pohyb(/^obeh/).forEach(function (a) { a.finish(); }); await cekej(60); }
-          pust_(); await cekej(1300); o.b = kde('.vt .rlbl-stone'); o.pak = svetla('body'); return o;`);
+          pust_(); await cte; await cekej(800); o.b = kde('.vt .rlbl-stone'); o.pak = svetla('body'); return o;`);
         const rada = [...Array(n).keys(), 0].join();
         ok('(C) ' + m + ': kameny stojí ve tvaru výkladu, světlo jde po řadě a s textem se nic nehne', c.rada.join() === rada && c.naraz === 1 && c.a === c.b && JSON.parse(c.a).length === n && !c.hvezd && !c.pak, c);
       }
@@ -72,7 +75,7 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
     pust('(I) (J) (K)', async () => {
       const s = await nova();
       const DLOUHY = 'The gate stands open, and the road waits beyond it. '.repeat(14).trim();
-      const JEDNA = TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); window.cte = readRune(); await cekej(250); `;
+      const JEDNA = TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); window.cte = readRune(); await volano(250); `;
       const i = await s.beh(JEDNA + `var k0 = document.querySelector('#layer1-lbl .obeh'); pust_({ text: ${JSON.stringify(DLOUHY)} });
         for (var n = 0; n < 60 && !document.querySelector('#layer1-lbl.wait-out'); n++) await cekej(10);
         var o = { tyz: document.querySelector('#layer1-lbl .obeh') === k0, slov: 0 }; for (var n = 0; n < 200 && document.querySelectorAll('#out-short .word.on').length < 4; n++) await cekej(20);
@@ -86,7 +89,7 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
         var o = { formular: document.getElementById('reader-setup').style.display, ven: document.getElementById('reader-output').style.display }; await cte; await cekej(200);
         o.zpet = document.getElementById('reader-output').style.display; o.ask = document.getElementById('ask-runar').style.display !== 'none'; return o;`);   // zapnutý, ne viditelný: celé čtení je po START OVER skryté a zkouška by nic neviděla (útok prošel 2027-01-01)
       ok('(J) START OVER při psaní platí hned a staré čtení se nevrátí', j.formular === 'block' && j.ven === 'none' && j.zpet === 'none' && !j.ask, j);
-      const k = await s.beh(TAH + `_setSpreadMode('norns'); var g = document.querySelectorAll('#reader-grid .rb'); for (var x = 0; x < 3; x++) { g[x].click(); await readRune(); } var cte = readRune(); await cekej(200);
+      const k = await s.beh(TAH + `_setSpreadMode('norns'); var g = document.querySelectorAll('#reader-grid .rb'); for (var x = 0; x < 3; x++) { g[x].click(); await readRune(); } var cte = readRune(); await volano(200);
         pust_({ text: JSON.stringify({ reading: 'x', segments: [0, 1, 2].map(function (n) { return { rune: RUNES[n].n, text: 'Part ' + n + ' ' + ${JSON.stringify(DLOUHY)} }; }) }) }); await cekej(1300);
         var out = document.getElementById('s3-out'), casti = out.querySelectorAll('.rseg'), o = { casti: casti.length, pise: out.querySelectorAll('.word:not(.on)').length }; _vtUkaz(0); await cekej(2200);
         o.zlata = getComputedStyle(casti[0].querySelector('.word')).color; var t0 = performance.now(); await cte; o.trvalo = performance.now() - t0 + 3500; await cekej(2000);
@@ -101,11 +104,11 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
       const r = await s.beh(`var e = document.getElementById('sr-say'), rekla = [], c = getComputedStyle(e), o = { role: e.getAttribute('role'), ve: e.getClientRects().length, sirka: e.offsetWidth, skryte: c.display === 'none' || c.visibility !== 'visible' };
         new MutationObserver(function () { if (e.textContent) rekla.push(e.textContent); }).observe(e, { childList: true, characterData: true, subtree: true });
         var ber = function () { var x = rekla.join(' | '); rekla.length = 0; return x; }, runa = function (n) { document.querySelectorAll('#reader-grid .rb')[n].click(); };
-        ${TAH} runa(6); readRune(); await cekej(250); pust_({ text: 'One.' }); await cekej(1100); o.jedna = ber();
-        document.getElementById('ask-runar').style.display = 'block'; document.getElementById('ask-input').value = 'What now?'; _needsQuestionConsent = function () { return false; }; askRunar(); await cekej(250); pust_({ text: 'Two.' }); await cekej(400); o.ask = ber();
-        ${TAH} _setSpreadMode('norns'); for (var x = 0; x < 3; x++) { runa(x); await readRune(); } readRune(); await cekej(250); pust_({ text: 'Three.' }); await cekej(1100); o.vyklad = ber();
-        pust_ = null; showAppTab('runeday'); _rodMa = false; _rodHleda = false; rodMrizka(); _rodNaStav('tah'); document.querySelectorAll('#rod-grid .rb')[2].click(); for (var i = 0; i < 30 && !pust_; i++) await cekej(100); await cekej(250); pust_({ text: 'Four.' }); await cekej(500); o.den = ber();
-        showAppTab('liferune'); _lifeRuneText = ''; generateLifeRuneReading(); await cekej(250); pust_({ text: 'Five.' }); await cekej(500); o.zivotni = ber(); o.ceka = t('reading_loading'); o.posloucha = t('ask_thinking'); return o;`);
+        ${TAH} runa(6); var cte = readRune(); await volano(250); pust_({ text: 'One.' }); await cte; await cekej(300); o.jedna = ber();
+        document.getElementById('ask-runar').style.display = 'block'; document.getElementById('ask-input').value = 'What now?'; _needsQuestionConsent = function () { return false; }; cte = askRunar(); await volano(250); pust_({ text: 'Two.' }); await cte; await cekej(300); o.ask = ber();
+        ${TAH} _setSpreadMode('norns'); for (var x = 0; x < 3; x++) { runa(x); await readRune(); } cte = readRune(); await volano(250); pust_({ text: 'Three.' }); await cte; await cekej(300); o.vyklad = ber();
+        pust_ = null; showAppTab('runeday'); _rodMa = false; _rodHleda = false; rodMrizka(); _rodNaStav('tah'); document.querySelectorAll('#rod-grid .rb')[2].click(); await volano(250); pust_({ text: 'Four.' }); await az_(function () { return _rodStav !== 'ceka'; }); await cekej(300); o.den = ber();
+        showAppTab('liferune'); _lifeRuneText = ''; cte = generateLifeRuneReading(); await volano(250); pust_({ text: 'Five.' }); await cte; await cekej(300); o.zivotni = ber(); o.ceka = t('reading_loading'); o.posloucha = t('ask_thinking'); return o;`);
       const ma = (x, a, b) => x === a + ' | ' + b;
       ok('(L) čtečce appka řekne, že se čeká, a přečte došlý text: jedna runa, výklad, Ask, runa dne, životní runa', r.role === 'status' && r.ve && r.sirka <= 1 && !r.skryte
         && ma(r.jedna, r.ceka, 'One.') && ma(r.ask, r.posloucha, 'Two.') && ma(r.vyklad, r.ceka, 'Three.') && ma(r.den, r.ceka, 'Four.') && ma(r.zivotni, r.ceka, 'Five.'), r);
@@ -121,15 +124,15 @@ const TAH = "resetReader(); showAppTab('reading'); startReading(); ";
         return { hned: hned, vyp: vyp, kamenu: Object.keys(videne).length, runa: _rodCteRunu && RUNES.indexOf(_rodCteRunu), stav: _rodStav, zpet: !document.getElementById('rod-random').disabled };`);
       ok('(E) runa dne: světlo běží po kamenech, padne jen runa, která smí', e.hned && e.vyp && e.kamenu >= 6 && e.runa === 24 && e.stav === 'ceka' && e.zpet, e);
       const f = await s.beh(`var o = { rod: svetla('#rod-state'), rodZnacek: hvezdy('#rod-state'), a: kde('#rod-state .tema-kamen') }; setLang('is'); await cekej(80); o.jazyk = svetla('#rod-state'); setLang('en');
-        pust_(); await cekej(400); o.b = kde('#rod-result .tema-kamen'); return o;`);
+        await volano(0); pust_(); await az_(function () { return _rodStav !== 'ceka'; }); await cekej(300); o.b = kde('#rod-result .tema-kamen'); return o;`);
       ok('(F) runa dne čeká s kamenem, který se s textem nehne, a světlo přežije přepnutí jazyka', f.rod === 1 && !f.rodZnacek && f.jazyk === 1 && f.a === f.b && f.a !== '[]', f);
-      const z = await s.beh(MRIZKA + `rodNahoda(); await cekej(500); document.querySelectorAll('#rod-grid .rb')[2].click(); await cekej(900); var r = RUNES.indexOf(_rodCteRunu); pust_({ text: '', error: 'x' }); await cekej(700); return { r: r, stav: _rodStav, vyp: document.getElementById('rod-random').disabled };`);
+      const z = await s.beh(MRIZKA + `rodNahoda(); await cekej(500); document.querySelectorAll('#rod-grid .rb')[2].click(); await cekej(900); await volano(0); var r = RUNES.indexOf(_rodCteRunu); pust_({ text: '', error: 'x' }); await cekej(700); return { r: r, stav: _rodStav, vyp: document.getElementById('rod-random').disabled };`);
       ok('(E) ťuknutí na kámen los zruší a platí', z.r === 2 && z.stav !== 'ceka' && !z.vyp, z);
-      const l = await s.beh(`showAppTab('liferune'); _lifeRuneText = ''; generateLifeRuneReading(); await cekej(300); var o = { kamen: svetla('#tree-loading'), znacek: hvezdy('#tree-loading') };
+      const l = await s.beh(`showAppTab('liferune'); _lifeRuneText = ''; generateLifeRuneReading(); await volano(300); var o = { kamen: svetla('#tree-loading'), znacek: hvezdy('#tree-loading') };
         pust_(); await cekej(300); _treeCekani(''); o.profil = znacky('#tree-loading'); document.getElementById('tree-loading').style.display = 'none';
         o.jmeno = (_cekaniHtml().match(/znacka-svetlo/g) || []).length; return o;`);
-      const q = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); readRune(); await cekej(150); pust_(); await cekej(1300); document.getElementById('ask-runar').style.display = 'block';
-        document.getElementById('ask-input').value = 'What now?'; _needsQuestionConsent = function () { return false; }; askRunar(); await cekej(150); var n = znacky('#ask-runar'); pust_(); await cekej(400); return { n: n, pak: znacky('#ask-runar') };`);
+      const q = await s.beh(TAH + `document.querySelectorAll('#reader-grid .rb')[6].click(); var cte = readRune(); await volano(0); pust_(); await cte; await cekej(300); document.getElementById('ask-runar').style.display = 'block';
+        document.getElementById('ask-input').value = 'What now?'; _needsQuestionConsent = function () { return false; }; cte = askRunar(); await volano(150); var n = znacky('#ask-runar'); pust_(); await cte; await cekej(200); return { n: n, pak: znacky('#ask-runar') };`);
       ok('(F) životní runa čeká s kamenem, kde kámen není, jde světlo značkou', l.kamen === 1 && !l.znacek && l.profil === 1 && l.jmeno === 1 && q.n === 1 && !q.pak, { l, q });
       await s.c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       const h = await s.beh(MRIZKA + `_rodCteRunu = null; rodNahoda(); for (var i = 0; i < 12 && _rodStav === 'tah'; i++) await cekej(50); await cekej(100);

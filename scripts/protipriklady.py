@@ -961,6 +961,7 @@ PRIPADY = [
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "  else if (e.target.id === 'redeem-input') { e.preventDefault(); redeemCode(); }\n", ''),   # Enter u kódu nic neudělá
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "  if (btn.disabled) return;   // Enter podruhé", "  // Enter podruhé"),   # Enter dvakrát = dva pokusy
  ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "      if (input.value) return;   // píše se další kód", "      // píše se další kód"),   # druhá karta: sekce zmizí pod rukama
+ ('chyti', 'verify_vstupy.js', 'v2/runar-auth.js', 'replace', "if (input.value === code) input.value = '';", "input.value = '';"),   # pomalá síť: rozepsaný další kód smaže úspěch prvního
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ".journey-pr,.redeem-input{font-size:var(--pole);}", ".journey-pr{font-size:var(--pole);}"),   # kód pod 16 px: iPhone přiblíží
  ('chyti', 'verify_vstupy.js', 'v2/runar-reporter.js', 'replace', "'font-size:16px;margin-top:4px}'", "'font-size:14px;margin-top:4px}'"),   # hlášení pod 16 px
  ('chyti', 'verify_vstupy.js', 'v2/runar-reader.css', 'replace', ".redeem-row{display:flex;flex-wrap:wrap;", ".redeem-row{display:flex;"),   # kód na úzkém telefonu není vidět celý

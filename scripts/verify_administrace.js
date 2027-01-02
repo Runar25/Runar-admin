@@ -20,7 +20,7 @@ const ADMIN = fs.readFileSync(path.join(R, 'v2', 'runar-config.js'), 'utf8').mat
   const nova = async (odpoved) => {
     const s = await situace({ ulozena: 3600, stranka: '/runar-shrine.html', email: ADMIN, hotovo: "currentUser && document.querySelectorAll('#teach-grid .rb').length > 20", odpoved });
     await s.ev(`window.txt = function (i) { return (document.getElementById(i) || {}).textContent || ''; }; window.tr = function (i) { return (document.getElementById(i) || {}).className || ''; };
-      window.pockej = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }; 1`);
+      window.pockej = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }; window.az_ = async function (f) { for (var i = 0; i < 200 && !f(); i++) await pockej(50); }; 1`);
     s.beh = (k) => s.ev('(async () => {' + k + '})()'); return s;
   };
   const pust = (nazev, f) => f().catch((e) => ok(nazev + ' doběhla', false, String(e && e.message)));
@@ -69,7 +69,7 @@ const ADMIN = fs.readFileSync(path.join(R, 'v2', 'runar-config.js'), 'utf8').mat
         return null;
       });
       const d = await s.beh(`showTab('codes'); await loadBatches(); await pockej(150); var el = document.getElementById('gc-batches'), tl = el.querySelectorAll('[data-davka]');
-        var pocty = (el.textContent.match(/\\d+\\/\\d+/g) || []).join(); if (tl[1]) { tl[1].click(); await pockej(400); }
+        var pocty = (el.textContent.match(/\\d+\\/\\d+/g) || []).join(); if (tl[1]) { tl[1].click(); await az_(function () { return document.querySelector('#gc-code-list a'); }); }
         return { pocty: pocty, zle: !!window.__zle, img: el.querySelectorAll('img').length, kodu: document.querySelectorAll('#gc-code-list a').length, prvni: (document.querySelector('#gc-code-list a') || {}).textContent, csv: generatedCodes.length };`);
       ok('(D) dávky přes tisíc kódů se sečtou celé a jméno dávky se nevykoná', !d.EXC && d.pocty === '550/1100,50/100' && !d.zle && d.img === 0, d);
       ok('(D) kódy starší dávky jdou zobrazit i stáhnout znovu', d.kodu === 100 && d.csv === 100 && /^K1100/.test(d.prvni || ''), d);
@@ -81,7 +81,7 @@ const ADMIN = fs.readFileSync(path.join(R, 'v2', 'runar-config.js'), 'utf8').mat
     pust('(F) (G)', async () => {
       const CENIK = fs.readFileSync(path.join(R, 'RUNAR_PRICING.md'), 'utf8');
       const s = await nova((u, m, t) => /functions.v1.list-reports/.test(u) ? { telo: /pricing/.test(t) ? { text: CENIK } : { reports: [{ id: '1', type: 'other', message: 'x' }], total: 409 } } : null);
-      const f = await s.beh(`showTab('reports'); await pockej(500); var text = txt('reports-list'); await loadPayback(); return { text: text.slice(0, 80), pb: txt('pb-root').slice(0, 160), chyba: document.querySelectorAll('#pb-root .pb-err').length };`);
+      const f = await s.beh(`showTab('reports'); await az_(function () { return /newest/.test(txt('reports-list')); }); var text = txt('reports-list'); await loadPayback(); return { text: text.slice(0, 80), pb: txt('pb-root').slice(0, 160), chyba: document.querySelectorAll('#pb-root .pb-err').length };`);
       ok('(F) hlášení řeknou, kolik jich je celkem', !f.EXC && /newest 1 of 409/.test(f.text), f);
       ok('(G) PAYBACK na adrese bez docs dostane ceník přes funkci', !f.EXC && f.chyba === 0 && f.pb.length > 40 && !/Reading RUNAR/.test(f.pb), f);
     }),

@@ -49,8 +49,9 @@ const POSUN = (dni) => `(() => { const P = ${dni} * ${DEN}, D = Date; const N = 
     const s = await s0();
     for (const tz of ['America/Los_Angeles', 'Pacific/Kiritimati']) {
       await s.c('Emulation.setTimezoneOverride', { timezoneId: tz }); await s.ev(`showAppTab('runar'); showAppTab('journal')`); await sleep(900);
-      const r = await s.ev(`[...document.querySelectorAll('#apane-journal .j-row')].map((x) => x.textContent)`) || [];
-      if (r.length !== 2 || !r[0].includes(txt(den(0))) || !r[1].includes(txt(den(-1)))) vady.push(tz + ' ' + JSON.stringify(r));
+      let r = [], sedi = false;   // deník přijde z databáze: čeká se na něj, ne na čas (2027-01-02)
+      for (let i = 0; i < 40 && !sedi; i++) { if (i) await sleep(200); r = await s.ev(`[...document.querySelectorAll('#apane-journal .j-row')].map((x) => x.textContent)`) || []; sedi = r.length === 2 && r[0].includes(txt(den(0))) && r[1].includes(txt(den(-1))); }
+      if (!sedi) vady.push(tz + ' ' + JSON.stringify(r));
     }
     ok('(E) deník má u runy dne její den i v Los Angeles a na Kiribati', !vady.length, vady.join(' · '));
   });

@@ -59,11 +59,11 @@ const { spust } = require('./utils/appka_situace.js');
   ], [
     pust.bind(null, '(C)', async () => {
       const db = databaze(), profil = { tier: 'rune_seeker', credits_balance: 0, free_balance: 0 }, s = await situace({ ulozena: 3600, profil, odpoved: db.odpoved });
-      const navrat = `document.dispatchEvent(new Event('visibilitychange')); await cekej(500); return { chybi: lacksCredits(1), kredity: userCredits, ucet: userTier };`;
+      const navrat = (az) => `document.dispatchEvent(new Event('visibilitychange')); for (var i = 0; i < ${az ? 100 : 0} && !(${az || 1}); i++) await cekej(50); await cekej(${az ? 50 : 500}); return { chybi: lacksCredits(1), kredity: userCredits, ucet: userTier };`;
       const v = { pred: await beh(s, 'return { chybi: lacksCredits(1) };') };
-      profil.credits_balance = 5; v.kredity = await beh(s, '_zustatekKdy = 0;' + navrat);
-      const d = db.dotazu; await beh(s, navrat + ''); await beh(s, navrat); v.navic = db.dotazu - d;
-      profil.tier = 'premium'; v.ucet = await beh(s, '_zustatekKdy = 0;' + navrat);
+      profil.credits_balance = 5; v.kredity = await beh(s, '_zustatekKdy = 0;' + navrat('userCredits === 5'));
+      const d = db.dotazu; await beh(s, navrat()); await beh(s, navrat()); v.navic = db.dotazu - d;
+      profil.tier = 'premium'; v.ucet = await beh(s, '_zustatekKdy = 0;' + navrat("userTier === 'premium'"));
       ok('(C) kredity a účet změněné jinde appka po návratu ví a neptá se dokola', v.pred.chybi === true && v.kredity.chybi === false && v.kredity.kredity === 5 && v.navic === 0 && v.ucet.ucet === 'premium', v);
     }),
   ]];

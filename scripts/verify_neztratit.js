@@ -101,6 +101,7 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
         co = odp(403, 'Token has expired or is invalid'); o.spatny = (await kod()) === t('auth_code_bad'); co = null; closeAuthModal(); return o;`);
       ok('(E) kód: výpadek, moc pokusů a špatný kód mají každý svou větu', e.bezSite && e.emailBezSite && e.vypadek && e.moc && e.spatny, e);
       const d = await beh(s, `setLang('is'); setGender('kvk'); ${PRIHLAS} return { rod: userGender, ulozeno: localStorage.getItem('runar_gender') };`);
+      for (let i = 0; i < 80 && b.d.address_gender !== 'kvk'; i++) await sleep(100);   // zápis do databáze doběhne až po přihlášení
       ok('(D) oslovení zvolené před přihlášením zůstane novému účtu', d.rod === 'kvk' && d.ulozeno === 'kvk' && b.d.address_gender === 'kvk', { d, db: b.d.address_gender });
     }),
   ], [
@@ -201,14 +202,14 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       ok('(K) zpět telefonu zavře okno i menu na hlavní obrazovce a po zavření nezbude krok navíc', k.okno && k.panel && k.krok === false && k.obrazovka === 'runar', k);
       const n = await beh(s, `var o = {}, ov = document.getElementById('br-ov'); document.getElementById('br-btn').click(); document.getElementById('br-msg').value = 'a long report'; ov.click(); await cekej(300);
         document.getElementById('br-btn').click(); o.drzi = document.getElementById('br-msg').value; await cekej(200); ${zpet} o.zpet = !ov.classList.contains('on'); ${klid}
-        document.getElementById('br-btn').click(); document.querySelectorAll('.br-type')[0].click(); var tl = document.getElementById('br-send'); tl.click(); await cekej(500); tl.click(); await cekej(1500);
+        document.getElementById('br-btn').click(); document.querySelectorAll('.br-type')[0].click(); var tl = document.getElementById('br-send'); tl.click(); await cekej(500); tl.click(); await cekejNa(function () { return !ov.classList.contains('on'); }, 9000); await cekej(300);
         document.getElementById('br-btn').click(); o.poOdeslani = document.getElementById('br-msg').value; o.lze = !tl.disabled; return o;`);
       ok('(N) hlášení: text přežije zavření, zpět telefonu panel zavře, druhé klepnutí nic nepošle', n.drzi === 'a long report' && n.zpet && hlaseni.length === 1 && n.poOdeslani === '' && n.lze, { n, poslano: hlaseni.length });
       // 2027-01-01: odmítnuté hlášení se nesmí tvářit jako uložené a zkoušet se při každém startu; klávesnice (klik bez pointerdown) zachytí text, který je na obrazovce teď
       const o = await beh(s, `var o = {}, b = document.getElementById('br-btn'); document.getElementById('br-ov').classList.remove('on'); showAppTab('collection'); await cekej(300);
         b.dispatchEvent(new PointerEvent('pointerdown')); b.click(); var stary = document.getElementById('br-flag').textContent; document.getElementById('br-ov').click(); await cekej(200);
         showAppTab('journal'); await cekej(300); b.click(); o.klavesnice = !!stary && document.getElementById('br-flag').textContent !== stary;
-        document.querySelectorAll('.br-type')[0].click(); document.getElementById('br-msg').value = 'refused text'; document.getElementById('br-send').click(); await cekej(1600);
+        document.querySelectorAll('.br-type')[0].click(); document.getElementById('br-msg').value = 'refused text'; document.getElementById('br-send').click(); await cekejNa(function () { return document.getElementById('br-status').textContent === t('err_save_failed'); }, 9000); await cekej(100);
         o.text = document.getElementById('br-msg').value; o.otevrene = document.getElementById('br-ov').classList.contains('on'); o.fronta = JSON.parse(localStorage.getItem('bug_queue') || '[]').length;
         o.vzkaz = document.getElementById('br-status').textContent === t('err_save_failed'); o.lze = !document.getElementById('br-send').disabled; return o;`);
       ok('(N) hlášení odmítnuté databází: text zůstane v okně, appka to řekne a nezkouší ho donekonečna; klávesnice zachytí dnešní obrazovku', o.klavesnice && o.text === 'refused text' && o.otevrene && o.fronta === 0 && o.vzkaz && o.lze, o);
@@ -256,7 +257,7 @@ const PRIHLAS = `openAuthModal(); document.getElementById('auth-email').value = 
       const s = await situace({ ulozena: 3600, odpoved: (u, m) => { if (/rest.v1.rune_day/.test(u) && m === 'GET') return { telo: radek ? [radek] : [] };
         if (/claude-proxy/.test(u) && m === 'POST') { radek = radek || { rune: 'Fehu', text: 'Text of the day.', lang: 'en' }; if (ztrat) { ztrat = false; return { kod: 502, telo: 'x' }; } return { telo: { text: radek.text, rune: radek.rune, stored: true } }; } return null; } }); await s.ev(POMOC);
       const q = await beh(s, `await cekej(300); rodOtevri(); await cekejNa(function () { return _rodStav === 'tah'; }, 4000); document.querySelectorAll('#rod-grid .rb')[0].click(); await cekejNa(function () { return _rodStav === 'uvod'; }, 9000); var po = _rodStav;
-        rodOtevri(); await cekej(1200); return { po: po, stav: _rodStav, runa: _rodText.runa && _rodText.runa.n };`);
+        rodOtevri(); await cekejNa(function () { return _rodStav === 'text'; }, 9000); await cekej(200); return { po: po, stav: _rodStav, runa: _rodText.runa && _rodText.runa.n };`);
       ok('(Q) runa dne: po ztracené odpovědi se ukáže runa, která padla, ne nový tah', q.po === 'uvod' && q.stav === 'text' && q.runa === 'Fehu', q);
     }),
     pust.bind(null, '(R)', async () => {

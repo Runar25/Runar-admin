@@ -462,7 +462,7 @@ async function redeemCode() {
     // 2026-11-01: jen legacy aliasy → rune_seeker. Do té doby i předplatitel (standard/premium) po uplatnění kódu do obnovení stránky
     // vypadal jako Rune Seeker (méně Asků, zamčené volby); server bral tier z DB, takže šlo jen o zobrazení.
     if (userTier === 'credits' || userTier === 'free') userTier = 'rune_seeker';
-    input.value = '';
+    if (input.value === code) input.value = '';   // na pomalé síti se mezitím píše další kód: ten nemazat (2027-01-02)
     const runeMsg = data.rune_name ? ` · ${data.rune_name}` : '';
     setSt('st-redeem',
       tp('redeem_ok_msg', { units: vn('unit', data.credits_added, lang), rune: runeMsg, bal: data.new_balance }),

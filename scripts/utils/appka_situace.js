@@ -7,6 +7,9 @@
 // Zkoušky: const pust = zkousky(ok);   await pust('(A)', async () => { … })   — spadlá zkouška je FAIL jen své zkoušky a karty, které si
 // otevřela, se po ní zavřou (2026-12-31: dřív zůstaly do konce, na konci kontroly běžela celá appka až v 70 kartách naráz).
 // RUNAR_JEN=A,J (jen útoky, protipriklady.py): pustí jen tyhle zkoušky. Takový běh nikdy nekončí zeleně, bez nálezu vrátí 3.
+// RUNAR_POMALU=1200,3: každá odpověď databáze o 1200 ms později a procesor 3× pomalejší. Novou zkoušku takhle pusť: co čeká pevný čas místo na stav,
+// spadne tady, a ne až na strojích GitHubu (2027-01-02: takhle padala verify_cekani.js, dalších šest zkoušek na to čekalo). Výjimka:
+// verify_tlacitko_runy.js, appka tam po chvíli bez odpovědi tlačítko ukáže schválně.
 'use strict';
 const { AsyncLocalStorage } = require('async_hooks');
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os'), cp = require('child_process');
@@ -29,6 +32,7 @@ const PROFIL = { tier: 'standard', credits_balance: 0, free_balance: 0, month_un
   dob_day: 5, dob_month: 5, address_gender: 'kk', is_tester: true, analytics_opt_out: false, tester_consent_at: '2026-01-01T00:00:00Z', question_consent_at: null };
 const HLAV = [{ name: 'Access-Control-Allow-Origin', value: '*' }, { name: 'Access-Control-Allow-Headers', value: '*' }, { name: 'Access-Control-Allow-Methods', value: '*' }, { name: 'Content-Type', value: 'application/json' }];
 
+const [POMALU, BRZDA] = (process.env.RUNAR_POMALU || '0,1').split(',').map(Number);
 const JEN = (process.env.RUNAR_JEN || '').split(',').filter(Boolean), mojeKarty = new AsyncLocalStorage();
 
 async function spust(strop) {
@@ -62,10 +66,12 @@ async function spust(strop) {
       if (!opt) volani.push(met + ' ' + u.replace(/^https?:\/\/[^/]+/, '').split('?')[0]);
       const vl = !opt && odpoved && odpoved(u, met, d.params.request.postData || '');
       const telo = vl ? vl.telo : opt ? {} : tok ? (token503 ? { message: 'test' } : rel(3600)) : /auth.v1.user/.test(u) ? ucet : /user_profiles/.test(u) ? [Object.assign({}, PROFIL, profil)] : /push_subscriptions/.test(u) && met === 'GET' ? odber : [];
-      c('Fetch.fulfillRequest', { requestId: d.params.requestId, responseCode: vl && vl.kod ? vl.kod : tok && token503 ? 503 : 200, responseHeaders: HLAV, body: Buffer.from(JSON.stringify(telo)).toString('base64') });
+      const vydej = () => c('Fetch.fulfillRequest', { requestId: d.params.requestId, responseCode: vl && vl.kod ? vl.kod : tok && token503 ? 503 : 200, responseHeaders: HLAV, body: Buffer.from(JSON.stringify(telo)).toString('base64') });
+      if (POMALU) setTimeout(vydej, POMALU); else vydej();
     };
     for (const x of ['Page', 'Runtime']) await c(x + '.enable');
     await c('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    if (BRZDA > 1) await c('Emulation.setCPUThrottlingRate', { rate: BRZDA });
     await c('Fetch.enable', { patterns: [{ urlPattern: '*supabase.co*' }] });
     await c('Page.addScriptToEvaluateOnNewDocument', { source: `if (!localStorage.getItem('zkouska')) { localStorage.setItem('zkouska','1');
       localStorage.setItem('sb-${ref}-auth-token', ${JSON.stringify(JSON.stringify(rel(ulozena)))}); localStorage.setItem('runar_lang','en'); localStorage.setItem('runar_wts_seen','1'); }
