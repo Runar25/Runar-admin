@@ -1,7 +1,7 @@
 # Co děláme ve V4 a z čeho
 
 **Vlastní jen:** pořadí práce na runě a u každého kroku jediné místo, odkud se bere. Pravidla sama tu nejsou, stojí v jmenovaném souboru.
-**Cíl:** schválené texty pro 25 run, anglicky a islandsky. Kenaz je vzor, další runy se dělají stejně (H208, H375).
+**Cíl:** schválené texty pro 25 run, napřed celé anglicky, islandsky až na konec (H392). Kenaz je vzor, další runy se dělají stejně (H208, H375).
 **Proč tenhle list je (H379):** pořadí nikde nestálo celé a plán pro pět run začal obrazy, ačkoli runy neměly schválené sféry.
 
 ## Tři listy: owner schvaluje jen je (H382)
@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | 1 až 3: význam, tři sféry, napětí | heslo runy, oddíly 2, 3 a 5 |
 | 2 | 4: obrazy a co je pod nimi | heslo runy, oddíl 7 a 7.1 |
-| 3 | 5 až 8 a runa dne: čtení, ✦, Zrcadlo, Lucerny | heslo runy, oddíl 14; potom islandsky (krok 9) |
+| 3 | 5 až 8 a runa dne: čtení, ✦, Zrcadlo, Lucerny | heslo runy, oddíl 14; potom další runa |
 Uvnitř listu se kroky píšou za sebou bez čekání; další list čeká na schválený předchozí.
 
 ## Pořadí: každý krok vzniká z předchozího
@@ -23,7 +23,7 @@ Uvnitř listu se kroky píšou za sebou bez čekání; další list čeká na sc
 | 6 | **myšlenka ✦** (Rune Seeker) | hotové čtení | `docs/eval/2026-11-26-v4-sfery/kostra-v4/myslenka.md` | owner |
 | 7 | **Zrcadlo** (Standard, Premium; místo ✦, nečeká na ni) | hotové čtení | `docs/eval/2026-11-26-v4-sfery/kostra-v4/zrcadlo.md` | owner |
 | 8 | **Lucerna 1 a 2** | Zrcadlo | `docs/eval/2026-11-26-v4-sfery/kostra-v4/lucerna.md` | owner |
-| 9 | **islandsky** | stejný obraz a napětí, nepřekládá se | `docs/pravidla.md` §2 | nástroje, owner |
+| 9 | **islandsky**, až když jsou anglicky schválené všechny runy (H392) | stejný obraz a napětí, nepřekládá se | `docs/pravidla.md` §2 | nástroje; owner islandsky neumí, kdo texty přečte, není rozhodnuté |
 
 Vedle toho: **runa dne** jde z významu runy, na sféry čekat nemusí (`docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md`). **Životní runa** jde z hesla runy a má vlastní stavbu
 (`docs/postup-zivotni-runa.md`). **Výklady** přijdou až po jednotlivém čtení (`docs/eval/2026-11-26-v4-sfery/kostra-v4/vyklady.md`).

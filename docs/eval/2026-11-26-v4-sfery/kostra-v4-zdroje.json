@@ -5594,6 +5594,21 @@
     "priznaky": []
    },
    "jednorazove": "being tried on Hagalaz (docs/runy/hagalaz.zkouseno.md #69 to #71, V-219); that a line may touch a sphere or not already holds in the card of the rune of the day (H121, H355)"
+  },
+  "H392": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "chat 2027-01-02, his answer to question 219 and to the next step I announced.",
+   "jednorazove": "the order of work stands in docs/postup-v4.md (step 9), the lines in docs/runy/hagalaz.md section 14.4",
+   "vyklad": "English first for all runes, Icelandic at the end. He does not speak Icelandic and cannot tune it, so his yes is not a check of the Icelandic. Three lines of the rune of the day that lead to a sphere stand beside the three general ones.",
+   "puvod": {
+    "otisk": "d1180432defc",
+    "kde": [
+     "2027-01-02 13:28 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
