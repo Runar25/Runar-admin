@@ -1,13 +1,13 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-02 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-217
+**Poslední číslo otázky:** V-218
 
 ## Cíl
 - **Schválené texty pro 25 run, EN a IS.** Kenaz je vzor. „Dokončit Kenaz“ znovu nenavrhovat (H376).
 
 ## Další krok
 - **Platí osekaná verze (H382): tři listy na runu, owner schvaluje jen je.** 1 význam, sféry, napětí → 2 obrazy → 3 čtení, ✦, Zrcadlo, Lucerny, runa dne. Pořadí, zdroje a pravidla: `docs/postup-v4.md`, přečíst celý před každým návrhem.
-- **Hagalaz:** listy 1 a 2 schválené (H382, H385), stojí v `docs/runy/hagalaz.md`. **List 3 (K1 vítr, K2 schod, K3 talíř) čeká na V-216 (druhá verze),** záznam runy #34 až #60; platná znění = nejnovější číslo každé části; po ano do hesla oddíl 14, pak islandsky. Potom Gebo a Jera od listu 1 (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
+- **Hagalaz:** listy 1 a 2 schválené (H382, H385), stojí v `docs/runy/hagalaz.md`. **List 3 (K1 vítr, K2 schod, K3 talíř) čeká na V-216 (třetí verze),** záznam runy #34 až #67; platná znění = nejnovější číslo každé části; po ano do hesla oddíl 14, pak islandsky. Potom Gebo a Jera od listu 1 (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
 - **Zmrazeno, dokud tyhle tři nejsou hotové:** žádné nové pravidlo, karta, kontrola ani lab; chyba jde do záznamu runy. Neprojde-li list ani napotřetí, zastavit a říct to.
 - Před návrhem o vrstvě i `kostra/vrstvy-v4.md` (H366). Zrcadlo ve zkoušce §8 neprošlo ani jednou: 10 volání (P26) má ownerovo ano, až přijde list 3.
 - Řádek karty z 🔶 jen přes `scripts/utils/ano.py` (H247); do appky až po druhém ano.
@@ -21,7 +21,8 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- **V-216** platí list 3 Hagalazu po opravách?
+- **V-216** platí list 3 Hagalazu (třetí verze)?
+- **V-218** má Lucerna 1 rozvíjet otázku čtvrté věty, dokud nejsou jeviště? (H389; po ano řádek Lucerny 1 v kartě až po třech runách)
 - **V-217** patří věty runy dne celé runě, ne sféře ani obrazu?
 - Zavřené do hotových tří run, **neptat se** (rozhodne se na textech; číslo drží mapa vrstev): **V-49** · **V-171** · **V-176** · **V-177** · **V-178** · **V-179** · **V-180** · **V-182** · **V-183** · **V-188** · **V-191** · **V-192** · **V-193** · **V-194** · **V-195** · **V-196** · **V-197** · **V-198** · **V-201** · **V-202** · **V-203**.
 - Odložené do přenosu do appky: **V-187** zdarma pro registrované? · **V-189** nadpis FOR TODAY? · **V-199** návštěvník a ✦?

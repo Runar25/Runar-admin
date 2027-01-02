@@ -5533,6 +5533,37 @@
     ]
    },
    "otazka": "The question mark stands inside the instruction (what is the Mirror trying to say? describe it); the instruction itself is plain: take it apart, and let that be the base of Lantern 1."
+  },
+  "H388": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "chat 2027-01-02, his answer to question 216.",
+   "jednorazove": "sentence 3 of the step reading of Hagalaz, docs/runy/hagalaz.zkouseno.md #61; that the reader fills in their own matter already holds (H279)",
+   "vyklad": "Full arms are enough, no object is named: what is carried is for the reader to decide, like the sand in the shoe. The table of the plate reading may stand for other people who wait.",
+   "puvod": {
+    "otisk": "77c20ca91375",
+    "kde": [
+     "2027-01-02 12:42 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
+  },
+  "H389": {
+   "typ": "otázka",
+   "vaha": "direction",
+   "overeno": "chat 2027-01-02, his answer to question 216.",
+   "vyklad": "He sees nothing new in Lantern 1 and asks whether it could open the last question of the reading, and what is decided about areas of life in singles and in spreads. Answer from the record: single, Lantern 1, after the reading, chosen by the person (H123), texts after 25 runes (H213); spread, chosen once before the draw (H227).",
+   "puvod": {
+    "otisk": "3ffe67d41461",
+    "kde": [
+     "2027-01-02 12:42 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "otázka"
+    ]
+   }
   }
  }
 }
