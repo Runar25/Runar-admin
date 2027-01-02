@@ -58,13 +58,16 @@ module.exports = { spust };
 
 if (require.main === module) {
   // Všechny zkoušky, které stojí na appka_situace.js; dvě naráz. Zkouška chování samotného Chromu (strom přístupnosti) se sama vynechá.
-  const slozka = path.join(__dirname, '..'), druhy = process.argv[2] ? [process.argv[2]] : ['webkit', 'firefox'];
-  const prace = [].concat(...druhy.map((d) => fs.readdirSync(slozka).filter((f) => /^verify_.*\.js$/.test(f) && /appka_situace/.test(fs.readFileSync(path.join(slozka, f), 'utf8'))).map((f) => [d, f])));
+  // Stroje GitHubu nemají zvukovou kartu (změřeno 2027-01-02): WebKit tam na hlas čeká věčně, Firefox hlásí OnMediaSinkAudioError. Zkoušky hlasu se
+  // tam vynechají (RUNAR_BEZ_ZVUKU) a pustí je nahraj.py na tomhle počítači: node scripts/utils/jiny_prohlizec.js --hlas
+  const slozka = path.join(__dirname, '..'), jenHlas = process.argv[2] === '--hlas', druhy = process.argv[2] && !jenHlas ? [process.argv[2]] : ['webkit', 'firefox'], HLAS = { 'verify_svicka.js': '', 'verify_neztratit.js': 'J' };
+  const prace = [].concat(...druhy.map((d) => fs.readdirSync(slozka).filter((f) => /^verify_.*\.js$/.test(f) && /appka_situace/.test(fs.readFileSync(path.join(slozka, f), 'utf8'))).map((f) => [d, f]))).filter((x) => (!jenHlas || x[1] in HLAS) && !(process.env.RUNAR_BEZ_ZVUKU && x[1] === 'verify_svicka.js' && (console.log('VYNECHÁNO  ' + x[0] + ' verify_svicka.js: stroj nemá zvukovou kartu, pouští ji nahraj.py'), 1)));
   let zle = 0; const celkem = prace.length, chyby = [];
   const dalsi = () => new Promise((hotovo) => {
     const x = prace.shift(); if (!x) return hotovo();
-    cp.execFile(process.execPath, [path.join(slozka, x[1])], { env: Object.assign({}, process.env, { RUNAR_PROHLIZEC: x[0] }), maxBuffer: 1e8, timeout: 400000 }, (e, out) => {
+    cp.execFile(process.execPath, [path.join(slozka, x[1])], { env: Object.assign({}, process.env, { RUNAR_PROHLIZEC: x[0] }, jenHlas && HLAS[x[1]] ? { RUNAR_JEN: HLAS[x[1]] } : {}), maxBuffer: 1e8, timeout: 400000 }, (e, out) => {
       const radky = String(out).split('\n').filter((r) => /^(FAIL|VYNECHÁNO)/.test(r));
+      if (e && e.code === 3 && jenHlas && HLAS[x[1]] && /^OK .*\(J\)/m.test(String(out)) && !radky.some((r) => r.startsWith('FAIL'))) e = null;   // 3 = běžela jen vybraná část, a ta prošla
       // zatížený stroj GitHubu: co nesedělo, zkusí se ještě jednou, teprve druhá chyba platí (jako utoky_github.py)
       if (e && process.env.GITHUB_ACTIONS && !x[2]) { console.log('      znovu ' + x[0] + ' ' + x[1] + '\n   ' + radky.join('\n   ').slice(0, 1500)); prace.push([x[0], x[1], 1]); return dalsi().then(hotovo); }
       if (e) { zle++; chyby.push('FAIL  ' + x[0] + ' ' + x[1], ...radky.filter((r) => r.startsWith('FAIL')).map((r) => r.slice(0, 700))); }

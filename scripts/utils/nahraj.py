@@ -8,6 +8,7 @@
 #  · Napřed kontroly bez prohlížeče (půl minuty).
 #  · Zkoušky kontrol (útoky) jdou od 2027-01-01 až po nahrání a na GitHubu (owner k T-62; utoky_github.py): z 39 minut braly 32 a zkoušejí
 #    kontroly, ne appku. Commit je na serveru po řádku „✅ NAHRÁNO“; výsledek zkoušek přijde potom a červený ukončí běh s kódem 1.
+#  · Hlas v jádru Safari a ve Firefoxu (jiny_prohlizec.js --hlas) se po nahrání změny appky zkouší tady: stroje GitHubu nemají zvukovou kartu.
 #  · Všechno běží z kopie daného commitu: ve sdíleném stromě jde mezitím psát i commitovat.
 # Smoke v pre-push zůstává celý a rozhoduje; tohle jen řadí práci před ním. Každý běh se zapíše do .git/runar-nahrani.jsonl.
 #   python -X utf8 scripts/utils/nahraj.py              nahraje HEAD (pouštět na pozadí)
@@ -79,6 +80,20 @@ def historie():
     return 0
 
 
+def hlas(zaklad, cil):
+    """Zkoušky hlasu v jiných prohlížečích; 0 = prošly nebo není co zkoušet, 1 = nesedí."""
+    if not git(ROOT, 'diff', '--quiet', zaklad, cil, '--', 'v2', 'scripts/utils/jiny_prohlizec.js', 'scripts/utils/appka_situace.js', 'scripts/verify_svicka.js', 'scripts/verify_neztratit.js').returncode: return 0
+    if not os.path.isdir(os.path.expanduser('~/.runar-prohlizece/prohlizece')): pis('VYNECHÁNO  hlas v Safari a Firefoxu: zkušební prohlížeče tu nejsou'); return 0
+    rodic = tempfile.mkdtemp(prefix='runar-nahraj-').replace('\\', '/'); W = rodic + '/w'
+    try:
+        if git(ROOT, 'worktree', 'add', '--detach', '-q', W, cil).returncode: pis('❔ hlas v Safari a Firefoxu: kopii commitu se nepodařilo vytvořit'); return 1
+        r = subprocess.run(['node', 'scripts/utils/jiny_prohlizec.js', '--hlas'], cwd=W, env=ENV, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        radky = [l for l in r.stdout.split('\n') if 'FAIL' in l]
+        pis('\n'.join(['   ' + l[:400] for l in radky[:8]] + [('❌' if r.returncode else '✅') + ' hlas v Safari a Firefoxu (zkouší se tady)'])); return 1 if r.returncode else 0
+    finally:
+        git(ROOT, 'worktree', 'remove', '--force', W); shutil.rmtree(rodic, ignore_errors=True); git(ROOT, 'worktree', 'prune')
+
+
 def nahraj():
     t0 = time.time(); cil = git(ROOT, 'rev-parse', 'HEAD').stdout.strip()
     def konec(ok, krok, duvod=''):
@@ -112,6 +127,7 @@ def nahraj():
     if doma:
         r = subprocess.run([sys.executable, '-X', 'utf8', 'scripts/protipriklady.py'] + doma, cwd=ROOT, env=ENV, capture_output=True, text=True, encoding='utf-8', errors='replace')
         pis('\n'.join([l for l in r.stdout.split('\n') if l.startswith(('FAIL', 'OK'))][-6:])); kod = 1 if r.returncode else 0
+    kod = hlas(zaklad, cil) or kod
     return U.cekej(cil) or kod
 
 

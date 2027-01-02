@@ -41,5 +41,8 @@ jobs:
         run: |
           npm install --prefix "$HOME/.runar-prohlizece" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
           PLAYWRIGHT_BROWSERS_PATH="$HOME/.runar-prohlizece/prohlizece" node "$HOME/.runar-prohlizece/node_modules/playwright-core/cli.js" install ${{ matrix.p }}
+      - name: Zvuková karta
+        shell: pwsh
+        run: if (-not (Get-CimInstance Win32_SoundDevice)) { 'RUNAR_BEZ_ZVUKU=1' >> $env:GITHUB_ENV }
       - name: Zkoušky
         run: node scripts/utils/jiny_prohlizec.js ${{ matrix.p }}
