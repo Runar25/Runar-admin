@@ -76,8 +76,8 @@ function sloz(text, dnes) {
 }
 
 // Dny stárnou samy: porovnává se obsah bez sloupce „dní“ a bez součtu 🟡 v záhlaví, jinak by soubor „zastaral“ o půlnoci. Součet tu do
-// 2027-01-01 chyběl: položka přešla přes 30 dní a smoke zastavil push všem, aniž se BACKLOG změnil.
-const bezDni = (s) => (s || '').replace(/\| (\d+|\?)( 🟡)? \|/g, '| · |').replace(/^(\*\*Celkem .*) · 🟡 \d+$/m, '$1');
+// 2027-01-01 chyběl: položka přešla přes 30 dní a smoke zastavil push všem, aniž se BACKLOG změnil. Týž den chybělo i minus: položka s termínem v budoucnu (2027-01-08) má dny záporné a po půlnoci zastavila nahrávání.
+const bezDni = (s) => (s || '').replace(/\| (-?\d+|\?)( 🟡)? \|/g, '| · |').replace(/^(\*\*Celkem .*) · 🟡 \d+$/m, '$1');
 
 function dnesni() { return new Date().toISOString().slice(0, 10); }
 function cti(p) { try { return fs.readFileSync(ROOT + p, 'utf8').replace(/\r/g, ''); } catch (e) { return null; } }
@@ -99,6 +99,8 @@ if (require.main === module) {
     chk('7. výslovné „vede“ vyhrává', q[1].lane === 'CODE-web');
     chk('8. o rok později týž přehled sedí, jiná položka ne', sloz(t, '2026-12-20') !== sloz(t, '2027-12-20') && bezDni(sloz(t, '2026-12-20')) === bezDni(sloz(t, '2027-12-20'))
       && bezDni(sloz(t, '2026-12-20')) !== bezDni(sloz(t.replace('Staré', 'Nové'), '2026-12-20')));
+    const u = t + '- [ ] **Termín** CODE-tune 2026-12-28\n';
+    chk('9. termín v budoucnu: přehled sedí i další den', bezDni(sloz(u, '2026-12-20')) === bezDni(sloz(u, '2026-12-21')));
     ok.forEach(([j, v]) => console.log((v ? 'OK    ' : 'FAIL  ') + j));
     process.exit(ok.every(([, v]) => v) ? 0 : 1);
   }

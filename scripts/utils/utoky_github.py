@@ -30,6 +30,8 @@ STROJU, NARAZ = 16, 2        # z 20 strojů účtu zbývají 4 na vydání appky
 PROHLIZEC = re.compile(r'chrome|appka_situace|prohlizec', re.I)
 VAHA_P, VAHA_B, VAHA_START = 25, 2, 45   # s: útok s prohlížečem, bez něj, první běh kontroly na čisté kopii
 DLUH_H = 24
+SDILENE = os.path.join(tempfile.gettempdir(), 'runar-zkousky-behy.json')
+KLICE = ('id', 'head_sha', 'event', 'status', 'conclusion', 'created_at', 'updated_at', 'html_url')
 JEN_DOMA = {'verify_samotesty.py': 'pouští i GreynirCorrect (islandština), který je jen tady',
             'verify_doc_links.js': 'docy smí odkazovat i na soubory, které v gitu schválně nejsou (nastavení, rozdělané skripty)'}
 
@@ -48,8 +50,22 @@ def api(cesta):
         return json.loads(r.read().decode('utf-8'))
 
 
-def behy():
-    return api('workflows/%s/runs?branch=main&per_page=30' % BEH)['workflow_runs']
+def behy(stari=170):
+    """Poslední běhy. Tady se odpověď sdílí mezi všemi čekajícími (soubor v Temp): 2027-01-02 čekalo víc nahrávání naráz a 60 dotazů za hodinu došlo."""
+    kam = SDILENE
+    if not os.environ.get('GITHUB_TOKEN'):
+        try:
+            if 0 <= time.time() - os.path.getmtime(kam) < stari:
+                with open(kam, encoding='utf-8') as f: return json.load(f)
+        except (OSError, ValueError): pass
+    b = api('workflows/%s/runs?branch=main&per_page=30' % BEH)['workflow_runs']
+    if not os.environ.get('GITHUB_TOKEN'):
+        try:
+            tmp = kam + '.' + str(os.getpid())
+            with open(tmp, 'w', encoding='utf-8') as f: json.dump([{k: x[k] for k in KLICE} for x in b], f)
+            os.replace(tmp, kam)   # celý soubor naráz, čte ho i někdo jiný
+        except OSError: pass
+    return b
 
 
 # ── výběr (na GitHubu) ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -218,7 +234,7 @@ def stari_dluhu(b, ted):
 def dluh():
     """Řádek pro smoke. Nedostupný GitHub nahrávání nezastaví (§24: nevím není chyba)."""
     try:
-        b = behy(); h = stari_dluhu(b, datetime.datetime.now(datetime.timezone.utc))
+        b = behy(900); h = stari_dluhu(b, datetime.datetime.now(datetime.timezone.utc))
         if h is None: pis('OK    zkoušky kontrol na GitHubu: nic nevyřešeného'); return 0
         posledni = next(x for x in b if x['status'] == 'completed' and x['conclusion'] not in ('success', 'cancelled', 'skipped'))
         for z in chyby(posledni)[:8]: pis('  ' + z[:400])
@@ -228,7 +244,7 @@ def dluh():
         pis('OK    zkoušky kontrol na GitHubu: teď nejde zjistit (%s)' % str(e)[:80]); return 0
 
 
-def cekej(sha, minut=60, start=15, kazdych=120):
+def cekej(sha, minut=60, start=15, kazdych=180):
     """0 = prošly, 1 = nesedí, 3 = nevím (běh nezačal, GitHub nejde)."""
     t0 = time.time(); videl = False
     while time.time() - t0 < minut * 60:
@@ -292,6 +308,15 @@ def samotest():
     chci('červený běh je základ a jeho kontroly se opakují', zk([f('cancelled', 'z'), f('failure', 'c1'), f('success', 'z1')]) == ('c1', {'verify_x.js'}))
     chci('červený běh bez jmen kontrol se přeskočí', zk([f('failure', 'c2'), f('failure', 'c3'), f('success', 'z1')]) == ('z1', set()) and zk([f('failure', 'c2')]) == (None, set()))
     chci('cizí větev není základ', zk([f('success', 'cizi')]) == (None, set()))
+    global SDILENE, api
+    puv, dotazu = (SDILENE, api), []
+    SDILENE = tempfile.mkdtemp(prefix='utoky-') + '/b.json'
+    api = lambda c: dotazu.append(c) or {'workflow_runs': [dict.fromkeys(KLICE, 1)]}
+    klic = os.environ.pop('GITHUB_TOKEN', None)
+    prvni, druhy = behy(), behy(); os.utime(SDILENE, (1, 1)); behy()
+    SDILENE, api = puv
+    if klic: os.environ['GITHUB_TOKEN'] = klic
+    chci('čekající sdílejí odpověď, stará se nebere', prvni == druhy and len(dotazu) == 2)
     chci('stejná chyba jednou s počtem', slouc(['FAIL a', 'FAIL a', 'FAIL b']) == ['FAIL a (2 útoků)', 'FAIL b'])
     chci('zelený poslední běh = bez dluhu', stari_dluhu([b('success', '2027-01-02'), b('failure', '2027-01-01')], ted) is None)
     chci('dluh se počítá od prvního červeného', stari_dluhu([b(None, '2027-01-03', 'in_progress'), b('failure', '2027-01-02'), b('failure', '2027-01-01'), b('success', '2026-12-31')], ted) == 48)

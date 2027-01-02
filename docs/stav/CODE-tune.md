@@ -8,7 +8,6 @@
 ## Další krok
 - **Náprava systému:** týden změřen 2027-01-01 (26.–31. 12. proti 20.–24. 12.): textu 18 200 → 3 334 znaků na zprávu, zhuštění 22 → 51 na 100 zpráv (horší),
   vracení 63 → 0, protože bylo vypnuté; vada se našla dál zhruba ve stejném podílu zpráv. Vypínač zůstává. Dál podle odpovědi na T-60: šest vět z `docs/eval/2026-12-19-kontrola-systemu/naprava.md` krok 2 do CLAUDE.md a zároveň smazat, co nahrazují.
-- **T-62 ano** (owner 2027-01-01): hotovo; do DECISIONS po archivaci 2. 1.
 - **Přechod na Cloudflare:** hotový (DECISIONS 2026-12-22 (1) a dál); zbývá soukromé repo, F4 a zvuky run ze Storage, vše jen s ano (BACKLOG).
 - **Přihlášení a start appky** (DECISIONS 2026-12-25 (2)): po dalších dnech se podívat do `ops_events` na `repeat sign-in` (prázdné úložiště = maže ho telefon, plné = zmizela relace).
 - **Nový vzhled** (DECISIONS 2026-12-26 (4), (5), 2026-12-27 (2), (7)): počkat, co owner řekne po vyzkoušení v telefonu (start, posun, ‹ BACK a krok zpět na iPhonu, „Aa“, deník, Kolekce a stojan run).

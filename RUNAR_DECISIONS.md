@@ -9,90 +9,6 @@
 
 ---
 
-## 2026-12-31 (1) — Hlas v dnešní appce je světlo na zlatém proužku; svíčka je v záloze
-
-- **Rozhodl:** owner 2026-12-31 (rozhodnutí): *„svetlo 1. jako hlas … oistatni v zaloze“* · *„ano, SEE THE REFLECTION a světlo i do dnešní appky“*. Uzavírá T-34 (svíčka svisle i do čtení a deníku).
-- **Co:** jeden přehrávač všude (čtení, runa dne, Kolekce, deník, návod): v klidu nota uprostřed čáry, za hlasu nota vlevo a po čáře jde světlo; text má celou šířku. Hlas začne hned, svíčka se napřed až 1,4 s zapalovala.
-- **Náš návrh, owner ho ještě neviděl:** čára zůstává za hlasu na očích (nad textem nahoře, pod čtením a v deníku dole), při čekání na hlas světlo u noty dýchá, čas a délka se nepíšou (T-51 až T-53).
-- **Záloha:** svíčka celá v gitu, `git show 87594fd:v2/runar-svicka.js` a `v2/runar-reader.css` tamtéž.
-- **Nosič:** `scripts/verify_svicka.js` (osa, místo, na očích), `scripts/verify_telefon.js` (čekání, posun, zamčená obrazovka), útoky v `scripts/protipriklady.py`. Skutečný telefon nezkoušen.
-- Affected doc(s): `docs/projekt-mapa.md`, `docs/stav/CODE-tune.md`.
-
-## 2026-12-31 (2) — Hlas nikde v rámečku; hlas se po návratu z druhého jazyka neztratí; výpadek není „přihlášení vypršelo“
-
-- **Rozhodl:** owner 2026-12-31 (pokyn): *„nechci nikde zvuk v zvlastnim ramecku. ani poziice neni dobre zvola. nevidim poradne pro co to je.“* a *„pokračuj v hledání dalších děr a oprav je“*.
-- **Hlas:** přehrávač ve čtení je bez rámečku. Podoba vybraná z náhledu `docs/nahledy/2026-12-31-hlas-misto-a-podoba.html` (T-51 až T-53), owner: *„prehravac muze zustat nahore, bez text. mit svoje vyhranene misto na ktere se pripne … nebume byt prusvitne“*, *„jen kolik zbyva ale presne za carou. vycetrovane stred cisel na caru“*. Tedy: vlastní místo pod runou, při rolování připnutý pod lištou, neprůhledný a bez slov; při čekání světlo u noty dýchá; zbývající čas na konci čáry, střed číslic na čáře. Tlačítko: ownerovi se líbí nota a slova hned pod runou (T-55 B, *„pokud chce hlas hned to vidi pokud chce jen text scrooluje dolu“*). Jeho nápad na přehrávač: *„vysuvny z listy … kliknes na notu a otevre se prehravac. uplne v pravo krizek na zavreni“*. Náš návrh podle něj na všech obrazovkách: `docs/nahledy/2026-12-31-hlas-pruh-z-listy.html` (T-56); po potvrzení se postaví naráz.
-- **Návrat k hlasu:** kdo během čekání přepnul jazyk a vrátil se, viděl vypnuté „RÚNAR HAS SPOKEN“, i když hlas neslyšel. Hlas teď zůstává u svého čtení. V runě dne (admin) hlas starého textu nehraje přes nový.
-- **Výpadky:** když neodpoví databáze nebo přihlašovací služba, hlas, dárkový kód, zpráva Rúnarovi a smazání účtu to řeknou jako výpadek (503), ne „příliš mnoho pokusů“ nebo „přihlášení vypršelo“. Společné pravidlo `_shared/prihlaseni.ts`; čtení to umělo od 2026-12-30 (3).
-- **Přelom roku:** zkontrolovaný (měsíční čtení, runa dne, sváteční obrazy, večerní vydání), nic neopravováno. Hlídač smazaných zpráv by se spletl jen 31. srpna, opraveno.
-- **Nosič:** `scripts/verify_cesty_cteni.js` (M), (O), `scripts/verify_server_podvrh.js`, devět útoků v `scripts/protipriklady.py`.
-- Affected doc(s): `kostra/rozhrani-v2.md`, `docs/stav/CODE-tune.md`, `RUNAR_BACKLOG.md`.
-
-## 2026-12-31 (3) — Přehrávač se vysouvá z lišty, nota pod runou stojí pořád
-
-- **Rozhodl:** owner 2026-12-31 (rozhodnutí, T-56): *„ano, postav pruh z lišty a notu pod runou. nevim jestli neni lepsi mizejici notu nechat kde je. prijde mi zbytecne aby mizela a zase se objevovala.“*
-- **Co:** ve čtení, výkladech, runě dne, Kolekci a deníku stojí nota a slova pod runou nad textem a za hlasu se nemění. Přehrávač vyjede pod lištou: nota (pauza), čára, zbývající čas, křížek úplně vpravo; po dohrání se zasune sám. Návod a BEFORE WE BEGIN mají přehrávač v panelu.
-- **Naše volby:** hlas po načtení začne sám (ve čtení do té doby čekal na druhé ťuknutí). Kdo při čekání dá křížek nebo odejde, tomu nezačne a pustí si ho notou. V Kolekci se Rúnarova slova rozvinou pod notou, popis runy zůstane pod nimi. Čtený řádek při zasunutí pruhu neuskočí.
-- **Slova při čekání:** *RÚNAR GATHERS HIS VOICE…* (stálo v náhledu) a *RÚNAR TEKUR TIL MÁLS…* místo „RÚNAR IS SPEAKING…“, které svítilo, i když ještě mlčel.
-- **Hranice:** iPhone smí hlas, který dorazil až po ťuknutí, odmítnout; pak zůstane pruh venku, světlo u noty blikne a stačí ťuknout. Skutečný telefon nezkoušen.
-- **Nosič:** `scripts/verify_svicka.js` (nota, pruh, čas, křížek), `verify_telefon.js`, `verify_vyznam_runy.js` (H), útoky v `scripts/protipriklady.py`.
-- Affected doc(s): `kostra/rozhrani-v2.md`, `docs/projekt-mapa.md`, `docs/stav/CODE-tune.md`, `docs/nahledy/2026-12-31-hlas-misto-a-podoba/README.md`.
-
-## 2026-12-31 (4) — Telefon na šířku, vypršelé přihlášení mimo čtení a falešné potvrzení registrace
-
-- **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
-- **Telefon na šířku:** citát ležel přes Rúnarovo jméno, z fotky zbyl pruh a u výkladu s hlasem zůstalo na text 9 až 83 px. Rúnar teď stojí vlevo a text vpravo, vše bez rolování; za hlasu drží nahoře jen Norny, ostatní tvary odjedou s textem (na výšku platí T-46 beze změny).
-- **Vypršelé přihlášení:** zpráva Rúnarovi, smazání účtu a dárkový kód řekly obecnou chybu a další pokusy byly marné. Teď otevřou přihlášení jako čtení; napsaná zpráva i kód zůstanou.
-- **Registrace na webu:** po dvou pokusech, které selhaly, třetí ukázal „potvrď e-mail“, ač žádný neodešel. Tichý úspěch dostane jen adresa, které potvrzení odešlo, jinak „zkus to později“.
-- **Účet bez profilu:** nepovedlo-li se ho kvůli síti založit při prvním přihlášení, appka ho dál brala jako prázdný účet (nula čtení, jméno ani datum se neuložily). Založí ho při dalším spuštění; nejde-li to, řekne to. V databázi takový účet není (9 z 9 má profil).
-- **Vydání:** verze 1047 (14 najednou) jde ven hned, ne až večer (owner 2026-12-31 *„nahraj ty opravy ted. pokud toho je uz hodne.“*).
-- **Hranice:** na skutečném telefonu nezkoušeno. Jestli se na registraci takhle někdo ztratil, zjistit nejde (adresy se neukládají).
-- **Nosič:** `scripts/verify_na_sirku.js` (smoke ㊮), `scripts/verify_server_podvrh.js` (73 zkoušek), `scripts/verify_neztratit.js` (Z), 15 útoků v `scripts/protipriklady.py`.
-- Affected doc(s): `kostra/rozhrani-v2.md`.
-
-## 2026-12-31 (5) — Poškozené údaje v telefonu appku nezastaví; kód z karty se smí opsat i bez pomlček
-
-- **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
-- **Neznámý jazyk** uložený v telefonu nebo v účtu appku nespustil vůbec. Platí jen `is` a `en`, jinak výchozí. V databázi má dnes každý účet jeden z nich.
-- **Fronty** (neuložená čtení, hlášení): jediná poškozená položka zastavila odeslání všech ostatních. Berou se jen platné.
-- **Kód z karty:** bez pomlček, s mezerami nebo s jinou pomlčkou byl „neexistuje“ a po pěti pokusech čtvrt hodiny čekání. Appka ho srovná sama, Enter ho odešle a rozepsaný druhý kód po úspěchu prvního nezmizí. Psaní uprostřed už nehází kurzor na konec.
-- **iPhone:** pole kódu a hlášení měla 13,6 a 14 px, takže Safari při psaní stránku přiblížilo. Každé pole má aspoň 16 px. Boční menu má výšku i na iOS pod 15.4.
-- **Prošlo bez nálezu:** novější zápisy v JS mají pojistku, velké písmo prohlížeče nic neuřízne, deník a profil s chybějícími hodnotami.
-- **Hranice:** přiblížení se pozná jen podle velikosti písma, na skutečném iPhonu nezkoušeno.
-- **Nosič:** `scripts/verify_vstupy.js` (smoke ㊯), 10 útoků v `scripts/protipriklady.py`.
-- Affected doc(s): žádný.
-
-## 2026-12-31 (6) — Jeden účet na dvou zařízeních: poznámka se nepřepíše a kredity přidané jinde appka po návratu zná
-
-- **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*, *„mas jeste kde hledat dalsi diry?“*.
-- **Poznámka v deníku:** deník otevřený na počítači neví, co člověk mezitím napsal v telefonu, a uložením to tiše přepsal. Appka se teď před uložením podívá do databáze. Změnil-li se text jinde, zůstanou oba pod sebou; smazání starého textu nový nesmaže. Platí u čtení i runy dne.
-- **Kredity a účet:** appka v telefonu zůstává otevřená celé dny a dál tvrdila nula čtení, i když kredity mezitím přibyly jinde. Při návratu si je přečte, nejvýš jednou za minutu.
-- **Prošlo bez nálezu:** runa dne, životní runa, rozbor jména a otázky k čtení (hlídá je server), jména prvků pro čtečku a klávesnice.
-- **Hranice:** dva zápisy v téže vteřině se pořád můžou minout. Na dvou skutečných zařízeních nezkoušeno.
-- **Nosič:** `scripts/verify_dve_zarizeni.js` (smoke ㊰), 7 útoků v `scripts/protipriklady.py`.
-- Affected doc(s): `RUNAR_BACKLOG.md`.
-
-## 2026-12-31 (7) — Runa dne bez popisu runy na začátku; druhé věty Kenazu bez jména runy
-
-- **Rozhodl:** owner 2026-12-31 (rozhodnutí, H351): *„jen jsem chtel z dennich run  odstranit prvni cast kde je popis runy. ale ten popis je tak dobry ze bych ho chtel schovat a pouzit“*, *„udelej to bez kenaz“*.
-- **Runa dne:** všech 296 textů knihovny má popis zvlášť (pole `popis`), člověk dostane zbytek. 29 textů se na popis odkazovalo, ty mají upravené znění. Když text píše model, server popis oddělí a uloží do `rune_day.draws.popis`. Prompt se nezměnil.
-- **Druhá věta:** stálá čtení Kenazu už nelosují „Kenaz shows how …“ (5 vět), prompt v5.61.
-- **Hranice:** texty vytažené před nasazením zůstávají celé, i v deníku. Kde se popis použije, rozhodnuto není.
-- **Nosič:** `scripts/verify_server_podvrh.js` (runa dne na skutečném kódu serveru), `scripts/verify_image_pin.js`, útoky v `scripts/protipriklady.py`.
-- Affected doc(s): `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md`, `docs/eval/2026-11-26-v4-sfery/kostra-v4/single.md`, `RUNAR_BACKLOG.md`.
-
-## 2026-12-31 (8) — Kontroly nesmějí zastavit nahrávání jen proto, že uplynul čas
-
-- **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
-- **Appka přes Nový rok:** s posunutým datem bez vady (nový měsíc, runa dne, deník s rokem u loňských zápisů). Bez vady i v prohlížeči bez úložiště, upozornění a dalších funkcí.
-- **Od 1. 3. by neprošlo žádné nahrání:** vzorky promptu závisejí na ročním období a byly uložené v prosinci. Mají pevné datum a server se s prohlížečem porovnává ve všech šesti obdobích.
-- **Od 19. 1. by neprošlo žádné nahrání:** vypršel by odklad tří dlouhých doců. Zkrácené (BACKLOG, PRICING, EVAL_LOG), odklad obnoven a kontrola varuje 12 dní předem.
-- **Každou půlnoc mohlo přestat projít:** přehled BACKLOGu porovnával i součet položek starších 30 dní, který se mění sám. 2027-01-01 to zastavilo nahrání.
-- **Spotřeba hlasu ve shrine:** období končící 29. až 31. dne začínalo o pár dní později, než mělo.
-- **Hranice:** kontroly v prohlížeči se s jiným datem nepouštěly. Firefox a Safari naživo nezkoušeny.
-- **Nosič:** `scripts/verify_prompt_skladani.js` (smoke ㊌), `scripts/verify_doc_length.js` (smoke ㉝), `scripts/utils/backlog_prehled.js --test` (smoke ㊢).
-- Affected doc(s): `RUNAR_BACKLOG.md`, `RUNAR_PRICING.md`, `RUNAR_EVAL_LOG.md`.
-
 ## 2027-01-01 (1) — Uspaný počítač není zaseknutá kontrola
 
 - **Rozhodl:** owner 2026-12-31 (pokyn): *„pokračuj v hledání dalších děr a oprav je“*.
@@ -246,3 +162,12 @@
 - **Co:** oba řádky nad formulářem pryč (116 px), HOW IT WORKS / SVONA LES RÚNAR vpravo u názvu obrazovky čtení, oba návody jako záložky panelu zpod lišty, text na střed. Kde se slova nevejdou, stojí „?“. **Naše volba, owner ji ještě neviděl:** kadidlo přešlo z nadpisu do záložky BEFORE WE BEGIN; jméno člověka za nadpisem zaniklo s ním; u hotového čtení stojí na tom místě „Aa“.
 - **Nosič:** `verify_zpet.js`, `verify_telefon.js`, `verify_jine_zobrazeni.js` (E), `verify_wts.js`, šest útoků. Skutečný telefon nezkoušen.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`, `RUNAR_DESIGN.md`.
+
+## 2027-01-02 (1) — Zkoušení kontrol běží až po nahrání, na strojích GitHubu
+
+- **Rozhodl:** owner 2027-01-01 (rozhodnutí, T-62): *„přesuň zkoušení kontrol až za nahrání.“* Zároveň chtěl vědět, jestli to jde ještě lépe, i kombinací.
+- **Co:** před nahráním zůstávají všechny kontroly appky (rychlé a celý smoke, asi 6 minut místo 39). Podstrčené chyby, kterými se zkoušejí kontroly samy, pouští po pushi `zkousky-kontrol.yml` až na 16 strojích: jen změněné a ty, které minule nesedly; v noci všechny. Co nesedí déle než 24 hodin, zastaví další nahrání.
+- **Proč GitHub a ne jen „později tady“:** počítač ownera by po nahrání půl hodiny jel dál; víc prohlížečů naráz ho už jednou zaseklo.
+- **Hranice:** zdarma jen u veřejného repa (po převodu na soukromé 2 000 minut měsíčně, Windows dvojnásob, BACKLOG). Dvě kontroly (`JEN_DOMA`) potřebují tenhle počítač a běží tu po nahrání. Zkouška nesmí čekat pevný čas, tamní stroje jsou pomalejší.
+- **Nosič:** `scripts/utils/utoky_github.py` (`--dluh` ve smoke ㊵, samotest), `scripts/utils/nahraj.py`, `.github/workflows/zkousky-kontrol.yml`.
+- Affected doc(s): `docs/pravidla.md`, `RUNAR_UDRZBA.md`, `RUNAR_BACKLOG.md`, `memory/push-jednou-na-ukol.md`.
