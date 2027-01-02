@@ -22,8 +22,8 @@ of steps and the tests. Where a sentence below says the same as a row, the row w
    `docs/eval/2026-10-23-v3-charakter/krok43-obrazy-dnesni-doba.md` section 1 (what he praised, what he rejected and why); **all praised images in one
    place:** `docs/eval/2026-11-26-v4-sfery/knihovna/pochvalene-obrazy.json` (since 2026-12-03, with kind and verified quotation). A praised image is
    not rewritten, a rejected one does not come back.
-2. **The rune's mechanism in one sentence with a verb:** what happens in that side of the rune and between whom. The default source is the owner's rune
-   description (`RUNAR_POPISY_RUN.md` — default, not the only one; V4 kostra H61); but the image is not a transcription of one of his sentences into a landscape.
+2. **The rune's mechanism in one sentence with a verb:** what happens in that side of the rune and between whom. The source is the rune
+   entry `docs/runy/<rune>.md` (H393: no Czech description); but the image is not a transcription of one of its sentences into a landscape.
 2b. **The neighbouring rune:** read the entry's table of what is too much and missing (section 5, *beside*) before choosing the light, the actor or the stage; an image that carries the neighbour's mechanism is the neighbour's image (2026-12-20: a summit lit by sun breaking through clouds was Sowilo, not Kenaz, though Kenaz's entry says so in section 5; the blind reader cannot see it, the writer must).
 3. **Form according to the rune's meaning** (owner 2026-11-14: it depends on the meaning of the rune; surely it does not always have to be a thing): the actor is
    a person, an animal, a thing or an element — the one on whom the mechanism from point 2 is visible. `RUNAR_DESIGN.md` `Typ obrazu` says which form fits which side.
@@ -80,6 +80,9 @@ of steps and the tests. Where a sentence below says the same as a row, the row w
    sources and capacity (Fehu, Uruz, Jera, Othila) · pressure, limit and resistance (Thurisaz, Hagalaz, Nauthiz, Isa, Algiz) · movement, axis and change of phase
    (Raidho, Eihwaz, Ehwaz, Laguz, Dagaz) · awareness, signal and decision (Ansuz, Kenaz, Perth, Tiwaz, Sowilo) · exchange, bonds and ripening (Gebo, Wunjo,
    Berkana, Mannaz, Ingwaz). A rune's entry wins over the group whenever they disagree.
+10. **Scoring a new V4 image** (H383; moved here 2027-01-02 from the record of Hagalaz): the blind reader gets it mixed among images the owner approved and refused, and scores 1 to 5:
+   does it stand for quite different things in a life · does it stop before anything is decided · has nearly everyone been in it · is it lived from inside. Also: is there a person the
+   picture could do without (T21) · does it carry the core of this rune, or of another one. What the scores were: `docs/runy/hagalaz.zkouseno.md`.
 
 ## 4. Who decides
 That the rune can be recognised in the image does not mean the image is good — that is the owner's decision. Whatever from section 3 is not evidenced is shown to the owner

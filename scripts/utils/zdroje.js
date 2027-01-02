@@ -55,8 +55,6 @@ function navrhSfer(runa, cteni) {
   catch (e) { return ''; }
 }
 
-// 2027-01-01: celý popis runy; do té doby dostal pisatel hesla jen odkaz „see the section of …“ a balíček přitom hlásil, že nic nechybí
-const popis = (text, runa) => { const o = text.replace(/\r/g, '').split(/\n(?=## )/).find((x) => x.split('\n')[0].trim() === '## ' + runa); return o ? o.split('\n').slice(1).join('\n').replace(/\n-{3,}\s*$/, '').trim() : ''; };
 
 // ---------- karta: jen platné ----------
 const NEZDROJ_ODDIL = /^#{2,3} (Gaps and open|Open and waiting|Waiting ideas|Sources|Not on this card)/;
@@ -265,7 +263,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
       casti.push('## Production prompt (v2)\nBuild it with the production builders in `v2/runar-character.js` (the same functions the app calls); do not retell it in your own words.');
       continue;
     }
-    if (z === 'RUNAR_POPISY_RUN.md') continue;   // původ jen pro psaní hesla — níž u runy
+    if (z === 'RUNAR_POPISY_RUN.md') { chybi.push(z + ' není zdroj (H393), odeber ho z rozcestníku'); continue; }
     const t = io.cti(z);
     if (t == null) { chybi.push(z + ' (soubor neexistuje)'); continue; }
     if (z.endsWith('.json')) { const p = pravidla(t, druh, vynPravidla); if (p == null) chybi.push(z + ' (nejde přečíst)'); else casti.push('## Rules for every text (' + z + ')\n' + p); continue; }
@@ -296,7 +294,7 @@ function balicek(druh, verze, runy, ucel, io, stitek) {
       if (/spheres/.test(radek.vyznam)) chybi.push('sféry runy ' + runa + ': runa nemá heslo, tedy ani schválené sféry' + navrhSfer(runa, io.cti));
       if (/^collection/.test(radek.vyznam)) casti.push('## ' + runa + ' — Collection text (source for today\'s app)\n' + kol);
       else { interim.push(runa); casti.push('## ' + runa + ' — INTERIM: Collection text (the rune has no entry yet, H179; say so in the draft)\n' + kol); }
-      if (druh === 'rune entry') { const o = io.cti('RUNAR_POPISY_RUN.md'); if (o) casti.push('## ' + runa + ' — origin (RUNAR_POPISY_RUN.md, only for writing the entry; never quoted as approved)\n' + popis(o, runa)); if (!o || !popis(o, runa)) chybi.push('popis runy ' + runa + ' v RUNAR_POPISY_RUN.md'); }
+      // 2027-01-02 (owner H393 „ceske popisy jako zroj je chyba!“): český RUNAR_POPISY_RUN.md sem nejde ani pro psaní hesla; základ je anglický text Kolekce výš
       continue;
     }
     const e = heslo(h);
@@ -513,7 +511,8 @@ function test() {
     chk('22. potřebný řádek je jen návrh → pisatel ho dostane jako pracovní, nezastaví a nestojí mezi „not a source“ (H382)', s1.kod === 0 && /## Working definitions[^\n]*\n\| s3 \| twist/.test(s1.text) &&
       !/## Not a source[\s\S]*single\.md: [^\n]*\bs3\b/.test(s1.text) && !/Working definitions/.test(b.text));
     chk('23. potřebný řádek v kartě vůbec není → MISSING a BLOCKED na prvním řádku', s2.kod === 2 && /^⛔ MISSING/.test(s2.text) && /„s9“/.test(s2.text) && /· BLOCKED ·/.test(s2.text));
-    chk('34. popis runy jde do balíčku celý a jen té runy', popis('# X\n\n## Gebo\n\nGIFT one.\n\ntwo.\n\n---\n\n## Jera\nYEAR\n', 'Gebo') === 'GIFT one.\n\ntwo.' && popis('## Jera\nYEAR\n', 'Gebo') === '');
+    { const s34 = balicek('rune entry', 'V4', ['Jera'], null, io({ 'RUNAR_POPISY_RUN.md': '## Jera\nCZECHTEXT\n', 'kostra/KOSTRA.md': KOSTRA.replace('| single | v2', '| rune entry | V4 | `kostra/runar.md` | entry |\n| single | v2') }));
+      chk('34. český popis runy do balíčku hesla nejde, anglický text Kolekce ano (H393)', s34.kod === 0 && !/CZECHTEXT/.test(s34.text) && /Collection text/.test(s34.text)); }
     chk('24. karta neříká, co je potřeba → MISSING, ne tichá zelená', s3.kod === 2 && /bez kterých řádků/.test(s3.text)); }
   { const bez = balicek('single', 'V4', ['Isa'], 'x', io({ 'docs/runy/isa.md': SOUB['docs/runy/isa.md'].replace('✅ H1', '🔶') }), { cast: 'scene' });
     chk('27. jedno čtení dostane jen obrazy se stavem ✅; bez nich MISSING', /Ice closes the well/.test(b.text) && !/BADIMAGE/.test(b.text) && bez.kod === 2 && /obraz runy Isa/.test(bez.text)); }

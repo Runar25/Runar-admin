@@ -26,7 +26,7 @@ The owner specified: that a person recognises themselves in the text is not wron
 4. "Does it fit?" is not a measure of quality (`RUNAR_DESIGN.md`, `Rúnarův rejstřík`).
 
 ## 2. Before I start
-1. Read the owner's whole rune description in `RUNAR_POPISY_RUN.md` (for Tiwaz and Ehwaz both versions) and write its main axis in one sentence.
+1. Read the English Collection text of the rune (`UI_TEXT.en.coll_rune`; the package "rune entry" holds it) and write its main axis in one sentence. The Czech descriptions are not a source (H393).
 2. Read the analyses of the rune that the owner brought (index `docs/eval/2026-11-26-v4-sfery/konzultace/README.md`). The thought is taken from them,
    not the language: therapy vocabulary, exercises and advice are not taken over (4J9, 4J3).
 3. Read the life-rune card and the rules for every text (`kostra/pravidla-textu.json`). Everything there applies to the life rune, including what holds

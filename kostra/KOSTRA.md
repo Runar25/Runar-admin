@@ -67,7 +67,7 @@ stops. Every draft starts with the package header (purpose, v2 or V4, rune, fing
 | spread | v2 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `RUNAR_SPREADY.md` · `kostra/cteni-v2.md` · `v2/runar-character.js` (production prompt) | collection |
 | life rune | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/zivotni-runa.md` · `docs/postup-zivotni-runa.md` | entry |
 | image | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/postup-obraz.md` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` | entry + spheres |
-| rune entry | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/postup-zivotni-runa.md` · `RUNAR_POPISY_RUN.md` (origin, only for writing the entry) | entry |
+| rune entry | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/sfery-a-obrazy.md` · `docs/postup-zivotni-runa.md` (the English Collection text comes with the package; the Czech descriptions are not a source, H393) | entry |
 | rune of the day | V4 | `kostra/runar.md` · `kostra/pravidla-textu.json` · `docs/eval/2026-11-26-v4-sfery/kostra-v4/runa-dne.md` | entry |
 
 **Label of a draft** (H175, H180) — built by the package script (`--part`, `--relation`, `--n`), never invented:

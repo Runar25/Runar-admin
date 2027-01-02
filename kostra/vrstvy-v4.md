@@ -23,7 +23,7 @@ Who gets which layer: the definition *Who gets what* in `docs/eval/2026-11-26-v4
 | **Life rune** | ✅ a discovery that begins with a portrait | ❓ the text says; whether one question stands at the end is open (82) | ✅ never “you are”; the text is about the rune | 🔶 none of its own; a thing or a person may pass through one part | 🔶 six parts, like the model Tiwaz (the model is ✅, its marks are not) | ⛔ never | — |
 | **Spread** | 🔶 one centre, the other runes shape it | ❓ not decided; comes after the single reading (H6, H26) | 🔶 only with a chosen area; the row on who is addressed does not know it (V-182) | ✅ no | ❓ not decided; comes after the single reading (H6, H26) | ⛔ never | V-182 |
 
-Tried, written outside these layers: **image** ⛔ never
+Tried, written outside these layers: **image** ⛔ never · **rune entry** ⛔ never
 
 In every layer:
 - ✅ predicts nothing — “nothing is predicted” (`pravidla-textu.json`, T01)

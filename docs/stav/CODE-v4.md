@@ -9,7 +9,7 @@
 - **Platí osekaná verze (H382): tři listy na runu, owner schvaluje jen je.** 1 význam, sféry, napětí → 2 obrazy → 3 čtení, ✦, Zrcadlo, Lucerny, runa dne. Pořadí, zdroje a pravidla: `docs/postup-v4.md`, přečíst celý před každým návrhem.
 - **Hagalaz:** všechny tři listy schválené anglicky (H382, H385, H390), `docs/runy/hagalaz.md`. **Teď Gebo od listu 1**, potom Jera (poznámky k nim: lab `docs/eval/2027-01-01-zkousky-definic/README.md` §12, konec).
 - **Zmrazeno, dokud tyhle tři nejsou hotové:** žádné nové pravidlo, karta, kontrola ani lab; chyba jde do záznamu runy. Neprojde-li list ani napotřetí, zastavit a říct to.
-- Před návrhem o vrstvě i `kostra/vrstvy-v4.md` (H366). Zrcadlo ve zkoušce §8 neprošlo ani jednou: 10 volání (P26) má ownerovo ano, až přijde list 3.
+- Před návrhem o vrstvě i `kostra/vrstvy-v4.md` (H366). Zrcadlo ve zkoušce §8 neprošlo ani jednou: P26 (10 volání, má ownerovo ano) počká na výklady: v jednom čtení je Zrcadlo psané a na modelu se neladí (H293, H134).
 - Řádek karty z 🔶 jen přes `scripts/utils/ano.py` (H247); do appky až po druhém ano.
 - Když `--cidlo` hlásí změnu `kostra/rozhrani-v4.md`: přečíst, srovnat karty V4, `node scripts/verify_kostra_v4.js --srovnano`.
 - **Audity:** co zbývá → `docs/eval/2026-12-19-kontrola-systemu/README.md` §17.

@@ -4,6 +4,7 @@
 **What it is:** what a reading stands on: the **forces** of a rune, its **spheres** and its **images**.
 **Where it is used:** the choice of sphere and sentence 1 ([single.md](single.md)); the sphere ties the whole circle together (rune of the day, ✦, Mirror, Lantern).
 **Needed to write — image:** image
+**Needed to write — rune entry:** core of a rune · sphere · name of a sphere · tension — a row here that is not approved reaches the writer as a working definition, and the owner judges the text, not the row (H382). 🔶
 ## Valid in V4 — forces and spheres
 | what | rule and why | state |
 |---|---|---|

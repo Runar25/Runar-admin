@@ -5599,7 +5599,7 @@
    "typ": "rozhodnutí",
    "vaha": "decision",
    "overeno": "chat 2027-01-02, his answer to question 219 and to the next step I announced.",
-   "jednorazove": "the order of work stands in docs/postup-v4.md (step 9), the lines in docs/runy/hagalaz.md section 14.4",
+   "jednorazove": "the order of work stands in docs/postup-v4.md (step 10), the lines in docs/runy/hagalaz.md section 14.4",
    "vyklad": "English first for all runes, Icelandic at the end. He does not speak Icelandic and cannot tune it, so his yes is not a check of the Icelandic. Three lines of the rune of the day that lead to a sphere stand beside the three general ones.",
    "puvod": {
     "otisk": "d1180432defc",
@@ -5609,6 +5609,45 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H393": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "his talk with Gemini 2027-01-02, share XopftHz1Qy8c.",
+   "jednorazove": "stands in docs/postup-v4.md (steps 1 and 10) and kostra/KOSTRA.md (sources of a rune entry)",
+   "vyklad": "The Czech rune descriptions are not a source; a rune entry starts from the English Collection text. Icelandic comes after English because he works in English only.",
+   "puvod": {
+    "otisk": "5808d2a10f6d",
+    "kde": [
+     "2026-12-17 18:53 session 19d97179",
+     "Gemini výměna 81"
+    ],
+    "nejnizsi_shoda": 0.31,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   },
+   "otazka": "said to Gemini in the shared talk, not in a session with Claude, so the transcripts do not hold it; read in the share itself 2027-01-02"
+  },
+  "H394": {
+   "typ": "pokyn",
+   "vaha": "direction",
+   "overeno": "his talk with Gemini 2027-01-02, share XopftHz1Qy8c.",
+   "jednorazove": "the source in the label stands in docs/postup-v4.md, rule 0; the voice is the card kostra/runar.md",
+   "vyklad": "Every text says in two to four words where it comes from, from the rune of the day to Lantern 2. Everything must sound like Rúnar.",
+   "puvod": {
+    "otisk": "f9f76fe5e523",
+    "kde": [
+     "2026-12-14 21:48 session 19d97179",
+     "2026-12-17 18:53 session 19d97179",
+     "2026-12-21 22:50 session 38842d04"
+    ],
+    "nejnizsi_shoda": 0.35,
+    "priznaky": [
+     "nenalezeno"
+    ]
+   },
+   "otazka": "said to Gemini in the shared talk, not in a session with Claude, so the transcripts do not hold it; read in the share itself 2027-01-02"
   }
  }
 }
