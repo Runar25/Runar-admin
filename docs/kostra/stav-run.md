@@ -6,9 +6,9 @@ Další krok = první vrstva podle pořadí vzoru Kenazu, která ještě nemá n
 ## Gebo
 | sféra | napětí | obraz | čtení | ✦ | runa dne | Zrcadlo | Lucerna | další krok |
 |---|---|---|---|---|---|---|---|---|
-| 1 Without Being Asked | ✅ 1 | — · 🔶 5 | — | — | — | — | — | **obraz** (napřed projít čekající nápady karty: N3, N4, N17, N18, N19, N33) |
-| 2 When It Reaches You | ✅ 1 | — · 🔶 3 | — | — | — | — | — | **obraz** (napřed projít čekající nápady karty: N3, N4, N17, N18, N19, N33) |
-| 3 Neither Yours nor Mine | ✅ 1 | — · 🔶 6 | — | — | — | — | — | **obraz** (napřed projít čekající nápady karty: N3, N4, N17, N18, N19, N33) |
+| 1 Without Being Asked | ✅ 1 | ✅ 1 · 🔶 4 | — | — | — | — | — | **čtení** (napřed projít čekající nápady karty: N6, N21, N30) |
+| 2 When It Reaches You | ✅ 1 | ✅ 1 · 🔶 2 | — | — | — | — | — | **čtení** (napřed projít čekající nápady karty: N6, N21, N30) |
+| 3 Neither Yours nor Mine | ✅ 1 | ✅ 1 · 🔶 5 | — | — | — | — | — | **čtení** (napřed projít čekající nápady karty: N6, N21, N30) |
 **Čeká na ownera** (ukázané, bez verdiktu): 
 - #4 · 2027-01-01 · rune of the day · Gebo · question from the rune · v1 (new) · V4 · proposal — *When does a gift start to feel l
 

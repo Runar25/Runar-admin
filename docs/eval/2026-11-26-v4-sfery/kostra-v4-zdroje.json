@@ -5878,6 +5878,21 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H409": {
+   "typ": "rozhodnutí",
+   "vaha": "decision",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "the images and what lies under them stand in docs/runy/gebo.md sections 7 and 7.1",
+   "vyklad": "The three images of Gebo (garden, coat, seat) hold together with the breakdown under them. The readings begin.",
+   "puvod": {
+    "otisk": "a38d2e52f59c",
+    "kde": [
+     "2027-01-02 18:03 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": []
+   }
   }
  }
 }
