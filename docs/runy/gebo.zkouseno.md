@@ -100,7 +100,7 @@ The description is the table of version 3 above, word for word. Changed: the nam
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
 | 17 | rune entry · Gebo · core and spheres · v4 (tunes v3) · V4 · proposal · package 015786fdc7 — description of v3, the three spheres above | 2027-01-02 | replaced by #20: two shadows still belonged to older tensions | this record |
-| 18 | rune entry · Gebo · name of the sphere of receiving · v2 (replaces *For Me?*) · V4 · proposal · package 015786fdc7 — *When It Reaches You* | 2027-01-02 | 🔶 V-230 · clear 4, want to open 4, calm, the same kind of phrase as the two others; can be read as a parcel or news | this record |
+| 18 | rune entry · Gebo · name of the sphere of receiving · v2 (replaces *For Me?*) · V4 · proposal · package 015786fdc7 — *When It Reaches You* | 2027-01-02 | 🔶 V-231 · clear 4, want to open 4, calm, the same kind of phrase as the two others; can be read as a parcel or news | this record |
 | 19 | rune entry · Gebo · name of the sphere of receiving · the ones left out · V4 · proposal · package 015786fdc7 — *For Me?* · *Is This for Me?* · *With Nothing to Give Back* · *Only a Thank You* · *Taking It In* · *Before Giving Back* | 2027-01-02 | *For Me?* in store for the time when names change (H403, H405) · the others ❌ not proposed: a question again · clear, but sounds like poverty · sounds like too little · could be about news · assumes a debt | this record |
 
 ### First sheet, two shadows (2027-01-02)
@@ -115,4 +115,5 @@ Found by Gemini in the message the owner pasted: the shadows of the first and th
 **For the second sheet (Gemini):** asking first is mostly about people, so work, a place or an animal fits the second and the third sphere better; the second side of the first tension leans on usefulness.
 | # | label | first tried | what became of it | where the detail is |
 |---|---|---|---|---|
-| 20 | rune entry · Gebo · core and spheres · v5 (tunes v4) · V4 · proposal · package 015786fdc7 — description of v3, spheres of v4, the two shadows above | 2027-01-02 | 🔶 V-230 | this record |
+| 20 | rune entry · Gebo · core and spheres · v5 (tunes v4) · V4 · proposal · package 015786fdc7 — description of v3, spheres of v4, the two shadows above | 2027-01-02 | replaced by #21: half of the third shadow repeated the second sphere | this record |
+| 21 | rune entry · Gebo · core and spheres · v6 (tunes v5) · V4 · proposal · package 015786fdc7 — description of v3, spheres of v4, the first shadow of v5; the shadow of **Neither Yours nor Mine** is now *counting whose turn it is; or leaving it to chance until it is simply gone* | 2027-01-02 | 🔶 V-231 · the half *no longer noticing that anything is given* said the same as the shadow of the second sphere and left out the first side of its own tension (Gemini, pasted by the owner) | this record |

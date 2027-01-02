@@ -1,6 +1,6 @@
 # CODE-v4 — stav
 **Aktualizováno:** 2027-01-02 · **Téma:** kostra V4 a vše kolem V4, i výklady a kontrola systému (DECISIONS 2026-12-24 (5), předávka `docs/eval/2026-12-19-kontrola-systemu/predavka-v4.md`)
-**Poslední číslo otázky:** V-230
+**Poslední číslo otázky:** V-231
 
 ## Cíl
 - **Schválené texty pro 25 run, napřed EN, IS až na konec (H392).** Kenaz je vzor. „Dokončit Kenaz“ znovu nenavrhovat (H376).
@@ -21,7 +21,7 @@
 - **Kenaz, hlášení 322156bc a 1e9ecdd1** (12-22) přečíst celá před prací na Kenazu; nápady: drobné dráždění, které narůstá · konvice jako naléhavost se svým dosazením (4. věta).
 
 ## Otázky ownerovi
-- **V-230** (dřív V-229) platí list 1 Geba v5: popis, tři sféry, jméno *When It Reaches You*? (`docs/runy/gebo.zkouseno.md` #20, #18); obrazy až po jeho „ano“
+- **V-231** (dřív V-229, V-230) platí list 1 Geba v6: popis, tři sféry, jméno *When It Reaches You*? (`docs/runy/gebo.zkouseno.md` #21, #18); obrazy až po jeho „ano“
 - Zavřené do hotových tří run, **neptat se** (rozhodne se na textech; číslo drží mapa vrstev): **V-49** · **V-171** · **V-176** · **V-177** · **V-178** · **V-179** · **V-180** · **V-182** · **V-183** · **V-188** · **V-191** · **V-192** · **V-193** · **V-194** · **V-195** · **V-196** · **V-197** · **V-198** · **V-201** · **V-202** · **V-203**.
 - Odložené do přenosu do appky: **V-187** zdarma pro registrované? · **V-189** nadpis FOR TODAY? · **V-199** návštěvník a ✦?
 - **V-200** méně přidávaného textu natrvalo? (týden změřen 2027-01-01, výsledek předložit)
