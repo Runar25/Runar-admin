@@ -139,7 +139,7 @@ Co se má dít pokaždé, udělá skript, nebo zastaví práci, když se vynech�
 - **Pasti v příkazech** (hook): heredoc se zpětným lomítkem a značkou bez uvozovek (`<<'E'` na zkoušku projde, T-61), `grep … OK|FAIL … &&` jako podmínka, neviditelný znak v Edit/Write, `cut -c` nad kartou, pravidly textů, rejstříkem nebo heslem runy (H366).
 - **Kontroly:** pre-commit pustí rychlé kontroly na staged soubory; pre-push celý smoke v čisté kopii. Nová kontrola = útok v
   `scripts/protipriklady.py` (`PRIPADY`) nebo důvod v `BEZ_UTOKU` (smoke ㊵). Smoke útoky nepouští: po pushi je zkusí
-  GitHub (`zkousky-kontrol.yml`, owner 2027-01-01, T-62). Nahrává se `scripts/utils/nahraj.py` (memory `push-jednou-na-ukol`).
+  GitHub (`zkousky-kontrol.yml`, DECISIONS 2027-01-02 (1)). Nahrává se `scripts/utils/nahraj.py` (memory `push-jednou-na-ukol`).
 - **Automatické mazání** → registr `MAZANI` (`supabase/functions/_shared/ops_souhrn.ts`) + `ops_events` purge; neviditelné běhy → `BEHY`, selhání e-mailem.
 - **Konverzace se neztrácí:** `node scripts/utils/najdi_v_konverzacich.js "<text>"`. Hooky Claude Code: zdroj `hooks/claude/` v repu
   (hook při dotyku: `scripts/utils/pravidla_pri_dotyku.py`).

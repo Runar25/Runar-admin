@@ -163,11 +163,11 @@
 - **Nosič:** `verify_zpet.js`, `verify_telefon.js`, `verify_jine_zobrazeni.js` (E), `verify_wts.js`, šest útoků. Skutečný telefon nezkoušen.
 - Affected doc(s): `kostra/rozhrani-v2.md`, `kostra/rozhrani-v4.md`, `RUNAR_DESIGN.md`.
 
-## 2027-01-01 (17) — Zkoušení kontrol běží až po nahrání, na strojích GitHubu
+## 2027-01-02 (1) — Zkoušení kontrol běží až po nahrání, na strojích GitHubu
 
 - **Rozhodl:** owner 2027-01-01 (rozhodnutí, T-62): *„přesuň zkoušení kontrol až za nahrání.“* Zároveň chtěl vědět, jestli to jde ještě lépe, i kombinací.
 - **Co:** před nahráním zůstávají všechny kontroly appky (rychlé a celý smoke, asi 6 minut místo 39). Podstrčené chyby, kterými se zkoušejí kontroly samy, pouští po pushi `zkousky-kontrol.yml` až na 16 strojích: jen změněné a ty, které minule nesedly; v noci všechny. Co nesedí déle než 24 hodin, zastaví další nahrání.
 - **Proč GitHub a ne jen „později tady“:** počítač ownera by po nahrání půl hodiny jel dál; víc prohlížečů naráz ho už jednou zaseklo.
 - **Hranice:** zdarma jen u veřejného repa (po převodu na soukromé 2 000 minut měsíčně, Windows dvojnásob, BACKLOG). Dvě kontroly (`JEN_DOMA`) potřebují tenhle počítač a běží tu po nahrání. Zkouška nesmí čekat pevný čas, tamní stroje jsou pomalejší.
 - **Nosič:** `scripts/utils/utoky_github.py` (`--dluh` ve smoke ㊵, samotest), `scripts/utils/nahraj.py`, `.github/workflows/zkousky-kontrol.yml`.
-- Affected doc(s): `docs/pravidla.md`, `RUNAR_UDRZBA.md`, `RUNAR_BACKLOG.md`, `memory/push-jednou-na-ukol.md`.
+- Affected doc(s): `docs/pravidla.md`. Postup údržby, BACKLOG a paměť o nahrávání změnil už commit d2f3268 (1. 1.).
