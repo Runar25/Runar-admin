@@ -22,3 +22,35 @@ A seed is a tension hidden in a rune-of-the-day sentence we already made (two fo
 | 9 | rune of the day · Gebo · six lines from the repaired definition (V-194) · V4 · test of the definition (no package) — *What do you still have only because of who gave it to you?* / *Some people find it much easier to give than to be given something.* / *In a good conversation, it's hard to say who gave and who received.* / *What was given to you that could not have been paid for?* / *A present given because it had to be is still wrapped like any other.* / *There is a thank-you that is meant, and a thank-you that closes the matter.* | 2027-01-01 | 🔶 test only, not offered as texts; blind reader B, noon 1–5: 5 · 2 REWRITE · 3 · 4 · 3 · 3, the rest PASS | `docs/eval/2027-01-01-zkousky-definic/README.md` §3 |
 | 10 | thought, mirror, lantern · Gebo · from the repaired definitions · V4 · test of the definition (no package) — ✦ *Paying back at once can be a way of not receiving.* · *Giving something away and letting go of it are two different things.* · Mirror *When something comes unasked, gladness and the need to give back arrive almost together…* · *Something is given, and the one who gave it still wants to see what becomes of it…* | 2027-01-01 | 🔶 test only, not offered as texts; blind reader B: all PASS | `docs/eval/2027-01-01-zkousky-definic/README.md` §3 |
 | 11 | single, thought, mirror, lantern, rune of the day · Gebo · two whole chains on one image · V4 · trial of the writer’s input (no package) — sentence 1 *A boy slides his last biscuit across the kitchen table to his sister, and no one asked.* · A from the whole system: S2 *Some giving is said aloud, and some is done so quietly that the one who gave may later wonder whether it was seen at all.* S3 *Her hand stops above the biscuit; he is still looking at it.* S4 *Whose is the biscuit now, while it lies between them?* ✦ *What is given gladly can still be missed.* · B from one page: S2 *A gift nobody asked for lands before anyone knows what to say.* S3 *She breaks it in two, and for a moment both halves lie between them.* S4 *Whose is the biscuit while it lies in the middle of the table?* ✦ *A gift is also made by the one who takes it.* (the other layers in the lab) | 2027-01-01 | 🔶 test only, not offered as texts; blind readers: A sentences PASS, Mirror, Lantern 2 and rune of the day REWRITE; B sentences 2, 4, ✦ and Mirror REWRITE; side by side the reader stayed with A in 13 of 18 pairs over three runes | `docs/eval/2027-01-01-zkousky-definic/README.md` §8 |
+
+### First sheet of the rune (2027-01-02)
+Written from the English Collection text (package 015786fdc7). 👤 stands in it · 🔧 ours. Guarded: no picture of hands, not locked into two people (H239), no praise and no blame for a giver or a receiver.
+**Label: rune entry · Gebo · core and spheres · v2 (tunes v1) · V4 · proposal · package 015786fdc7**
+| part | text | origin |
+|---|---|---|
+| core | *Something is given that nobody had to give. Once it is received, something begins between the two sides, and it belongs to both.* | 👤 |
+| 1 | *A gift is given before anything comes back. Help, time or trust is offered with no answer yet. The answer may be late, may be something else, or may not come.* | 👤 · 🔧 last sentence |
+| 2 | *It costs the one who gives. Time, strength or attention given here is not there for something else, even when it is given gladly.* | 👤 what are you willing to give · 🔧 the rest |
+| 3 | *It has to be received, too. What is offered and not taken is not yet a gift. Receiving can be harder than giving.* | 👤 · 🔧 last sentence |
+| 4 | *It keeps no count. Nobody works out who owes whom. The more it is counted, the more it turns into a trade.* | 👤 · 🔧 last sentence |
+| 5 | *It can be refused. What is forced, on either side, is no gift.* | 👤 · 🔧 on either side |
+| 6 | *Something begins between the two sides. It was not there before, and neither side owns it alone.* | 👤 |
+| who | *The two sides need not be two people. Work, an animal or a place can give something back.* | 🔧 (H239) |
+| too much | *So much comes from one side that the other has no room to give.* | 🔧 |
+| missing | *Everything is paid back at once, and little gets to begin.* | 🔧 |
+| not 1 | *What comes back need not be equal, or the same.* | 👤 not a trade · 🔧 the rest |
+| not 2 | *It is not two acting as one; it begins when something passes from one side to the other.* | 🔧 against Ehwaz |
+| not 3 | *It is not about having much or little; it is about what passes between the two sides.* | 🔧 against Fehu |
+
+| sphere | from | when | shadow | one side × other side |
+|---|---|---|---|---|
+| **Nothing in Return** | 1, 2, 4 | it has been given, and nothing has come back yet | giving in order to be owed; or giving nothing until the return is certain | *carrying on without a sign, not knowing whether it arrived × looking for a sign, and no longer giving quite freely* |
+| **Thank You, But** | 3, 5 | it is being offered, or has just been given | taking it without noticing that anything was given; or turning everything down so as to owe nobody | *taking it as it is, and feeling in debt × giving something back at once, and cutting short what could have begun* |
+| **Neither Yours nor Mine** | core, 6 | later, when what began with the gift needs attention | treating it as one’s own; or leaving it to both, so that nobody looks after it | *deciding alone, and it becomes less shared × waiting for the other side, and it may not get done* |
+
+**How it was tried:** a blind judge got version 1 and version 2, each with bad rows planted in it (a verdict in therapy words, a promise that giving comes back, an open heart), and found all of them. From the remarks: what giving costs (2) was added; 4 and *missing* are less absolute; the first tension no longer needs someone who can be asked, so it holds for work or an animal too. After the second reading eight wordings were made plainer; this last wording has not been read blind again. Weakest without a second person: the third tension (a garden cannot decide).
+| # | label | first tried | what became of it | where the detail is |
+|---|---|---|---|---|
+| 12 | rune entry · Gebo · core and spheres · v1 (new) · V4 · proposal · package 015786fdc7 — seven rows, the same three names | 2027-01-02 | ❌ not proposed · blind judge: what giving costs was missing, two rows too absolute, the tension of the first sphere held only between two people who talk | this record |
+| 13 | rune entry · Gebo · core and spheres · v2 (tunes v1) · V4 · proposal · package 015786fdc7 — the table above | 2027-01-02 | 🔶 V-227 | this record |
+| 14 | rune entry · Gebo · names of spheres · v1, the ones left out · V4 · proposal · package 015786fdc7 — *Given, Not Forgotten* · *Hard to Accept* · *Between the Two* | 2027-01-02 | ❌ not proposed · reads like a memorial · reads like bad news · vague | this record |

@@ -5759,6 +5759,24 @@
     "nejnizsi_shoda": 1.0,
     "priznaky": []
    }
+  },
+  "H402": {
+   "typ": "směr",
+   "vaha": "direction",
+   "overeno": "his message in chat 2027-01-02, session 009e0353.",
+   "jednorazove": "the names are in the entries of the runes (docs/runy/hagalaz.md section 3, next docs/runy/gebo.md); the screen belongs to kostra/rozhrani-v4.md",
+   "vyklad": "No sentence under a sphere. A short catching name is enough and explains nothing; where a name alone does not do it, the name is sharpened. In the same message: the line of the rune of the day that leads to 3.3 (#84) and the portrait of Kenaz (#295) hold.",
+   "otazka": "the message also asks whether the sentence explains too much; the two parts taken here are his own answer to it",
+   "puvod": {
+    "otisk": "a5b185133c6f",
+    "kde": [
+     "2027-01-02 15:45 session 009e0353"
+    ],
+    "nejnizsi_shoda": 1.0,
+    "priznaky": [
+     "nejistota"
+    ]
+   }
   }
  }
 }

@@ -138,13 +138,13 @@ Patterns for the writer: copy the craft, never the sentences. The Mirror grows f
 - **Lantern 1:** *What waits can be someone who went quiet when it happened, a plan that was going well, or simply hunger.* (#64)
 - **Lantern 2:** *One loud thing can make everything else seem silent. What is the quietest thing you can hear right now?* (#60)
 
-### 14.4 rune of the day · three for the whole rune, three that lead to a sphere (H390, H392)
+### 14.4 rune of the day · three for the whole rune, three that lead to a sphere (H390, H392, H402)
 - *When something breaks and it is nobody's fault, who gets the blame?* (#49, from N1)
 - *How much of a day rests on things nobody thinks about until they fail?* (#50, from M2)
 - *At what moment does a change stop being a surprise and become the way things are?* (#51, from the core)
 - leads to 3.1: *How much has to change before a plan becomes a different plan?* (#69, from tension 3.1a)
 - leads to 3.2: *How long does a thing stay broken after it has been mended?* (#70, from sphere 3.2)
-- leads to 3.3: *When does "at least" help, and when does it end the conversation?* (#71, from shadow of 3.3)
+- leads to 3.3: *What is left is easy to talk about. When is it time to talk about what is gone?* (#84, H402, from shadow of 3.3)
 
 ### 14.5 life rune · portrait (H399; #83, from the core, M1 to M4 and N1)
 > Hagalaz is hail. Nobody sends for it, and nobody can tell it where to fall.

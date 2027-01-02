@@ -272,7 +272,16 @@ on three other runes and said yes to the rest; he saw only those three, not this
 
 The shape text beside the glyph lives in `UI_TEXT.coll_shape.Kenaz` and is not copied here.
 ### 8.2 Life rune texts
-None yet.
+**Portrait** ✅ (H399, H402; #295, from M1 to M7):
+> Kenaz is a torch. It lights a short stretch of road and whatever it is held up to, and leaves the rest dark.
+>
+> Nothing it shows is new. The thing was standing there all along, and no one could say what it was. Now it has edges.
+>
+> Sometimes it is a thing no one wanted to see, and it cannot be put back into the dark. But what has edges can be taken in hand, and mended or changed.
+>
+> A torch asks for something too. It takes one hand, and unless someone feeds it, it goes out.
+>
+> Kenaz does not say what to do with what it shows. It only makes it hard to look past.
 ### 8.3 Approved definitions
 None yet.
 ### 8.4 Approved texts of the layers
